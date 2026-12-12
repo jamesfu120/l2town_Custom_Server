@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Manages Sin Wardens disappearing and chat.
+ * This class manages the behavior of {@code SinWarden} entities.<br>
+ * It handles their disappearance logic and specific chat messages.
  * @author GKR
  */
 public class SinWardens extends Script
@@ -52,11 +53,24 @@ public class SinWardens extends Script
 	
 	private final Map<Integer, Integer> killedMinionsCount = new ConcurrentHashMap<>();
 	
+	/**
+	 * Private constructor for the {@code SinWardens} class.<br>
+	 * It initializes the script by registering minion IDs.<br>
+	 * This prevents other classes from creating new instances.
+	 */
 	private SinWardens()
 	{
 		addKillId(SIN_WARDEN_MINIONS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for minions and their masters.<br>
+	 * If a master reaches 5 kills, it will speak and die.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -65,23 +79,29 @@ public class SinWardens extends Script
 			final Monster master = npc.asMonster().getLeader();
 			if ((master != null) && !master.isDead())
 			{
-				int killedCount = killedMinionsCount.containsKey(master.getObjectId()) ? killedMinionsCount.get(master.getObjectId()) : 0;
+				final int objectId = master.getObjectId();
+				int killedCount = killedMinionsCount.containsKey(objectId) ? killedMinionsCount.get(objectId) : 0;
 				killedCount++;
 				
 				if (killedCount == 5)
 				{
-					master.broadcastPacket(new NpcSay(master.getObjectId(), ChatType.NPC_GENERAL, master.getId(), "We might need new slaves... I'll be back soon, so wait!"));
+					master.broadcastPacket(new NpcSay(objectId, ChatType.NPC_GENERAL, master.getId(), "We might need new slaves... I'll be back soon, so wait!"));
 					master.doDie(killer);
-					killedMinionsCount.remove(master.getObjectId());
+					killedMinionsCount.remove(objectId);
 				}
 				else
 				{
-					killedMinionsCount.put(master.getObjectId(), killedCount);
+					killedMinionsCount.put(objectId, killedCount);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SinWardens} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SinWardens();

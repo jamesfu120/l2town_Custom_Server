@@ -24,11 +24,11 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
-import quests.Q00579_BasicMissionBlazingSwamp.Q00579_BasicMissionBlazingSwamp;
+import quests.Q00759_TheDwarvenNightmareContinues.Q00759_TheDwarvenNightmareContinues;
 
 /**
  * Waiting for Pa'agrio (789)
@@ -104,6 +104,11 @@ public final class Q00789_WaitingForPaagrio extends Quest
 			}
 			case "quest_accept":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				htmltext = "harpe_zu_hestui_q0789_06.htm";
 				qs.startQuest();
 				break;
@@ -121,11 +126,11 @@ public final class Q00789_WaitingForPaagrio extends Quest
 					{
 						final int magmaCount = (int) (getQuestItemsCount(player, MAGMA_ORE));
 						takeItems(player, MAGMA_ORE, magmaCount);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						addExpAndSp(player, 3015185490L, 7236360);
 						giveItems(player, HARPS_REWARD_BOX, 1);
 						
-						final Quest qsMain = ScriptManager.getInstance().getScript(Q00579_BasicMissionBlazingSwamp.class.getSimpleName());
+						final Quest qsMain = ScriptManager.getInstance().getScript(Q00759_TheDwarvenNightmareContinues.class.getSimpleName());
 						if (qsMain != null)
 						{
 							qsMain.notifyEvent("NOTIFY_Q759", npc, player);
@@ -148,11 +153,11 @@ public final class Q00789_WaitingForPaagrio extends Quest
 					{
 						final int magmaCount = (int) (getQuestItemsCount(player, MAGMA_ORE));
 						takeItems(player, MAGMA_ORE, magmaCount);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						addExpAndSp(player, 6030370980L, 14472720);
 						giveItems(player, HARPS_REWARD_BOX, 2);
 						
-						final Quest qsMain = ScriptManager.getInstance().getScript(Q00579_BasicMissionBlazingSwamp.class.getSimpleName());
+						final Quest qsMain = ScriptManager.getInstance().getScript(Q00759_TheDwarvenNightmareContinues.class.getSimpleName());
 						if (qsMain != null)
 						{
 							qsMain.notifyEvent("NOTIFY_Q759", npc, player);
@@ -175,11 +180,11 @@ public final class Q00789_WaitingForPaagrio extends Quest
 					{
 						final int magmaCount = (int) (getQuestItemsCount(player, MAGMA_ORE));
 						takeItems(player, MAGMA_ORE, magmaCount);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						addExpAndSp(player, 9045556470L, 21709080);
 						giveItems(player, HARPS_REWARD_BOX, 3);
 						
-						final Quest qsMain = ScriptManager.getInstance().getScript(Q00579_BasicMissionBlazingSwamp.class.getSimpleName());
+						final Quest qsMain = ScriptManager.getInstance().getScript(Q00759_TheDwarvenNightmareContinues.class.getSimpleName());
 						if (qsMain != null)
 						{
 							qsMain.notifyEvent("NOTIFY_Q759", npc, player);
@@ -202,7 +207,7 @@ public final class Q00789_WaitingForPaagrio extends Quest
 					{
 						final int magmaCount = (int) (getQuestItemsCount(player, MAGMA_ORE));
 						takeItems(player, MAGMA_ORE, magmaCount);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						addExpAndSp(player, 12060741960L, 28945440);
 						giveItems(player, HARPS_REWARD_BOX, 3);
 						htmltext = event;

@@ -326,6 +326,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="crystal_type" val="EVENT" />
+		<set name="enchant_enabled" val="true" />
 		<stats>
 			<stat type="pAtk">11</stat>
 			<stat type="mAtk">12</stat>
@@ -340,19 +341,25 @@
 		<!-- A weapon enchant scroll that can be used only on Freya's Ice Staff. You cannot use items that increase enchant success rates. Will be deleted when the event ends. -->
 		<set name="icon" val="icon.yogi_scroll_of_enchant_weapon_grade_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_WP" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="48825" name="Giant's Scroll: Enchant Freya's Staff" additionalName="Event" type="EtcItem">
 		<!-- A weapon enchant scroll that can be used only on Freya's Ice Staff. The scroll enchants the weapon randomly between +1 to +3, and can only be used up to +14. Failure to enchant destroys the item. You cannot use items that increase enchant success rates. Will be deleted when the event ends. -->
 		<set name="icon" val="icon.yogi_scroll_of_enchant_weapon_grade_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="GIANT_ENCHT_WP" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="48826" name="Freya's Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain a rare item such as a rare accessory at random. -->
@@ -410,6 +417,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48832" name="Rare Accessory Box" type="EtcItem">
 		<!-- Use it to obtain a Lindvior's Earring, a Blessed Antharas' Earring, and a Blessed Valakas' Necklace. -->
@@ -438,6 +446,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48834" name="Merkios' Mark" type="EtcItem">
 		<!-- An item containing Merkios' magic power. Can be exchanged for special items through Meirin from the Golden Compass Explorers. -->
@@ -447,6 +456,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48835" name="Merkios' Altar Entrance Pass" type="EtcItem">
 		<!-- Extra pass to a daily instanced zone. Double-click to unbind Merkios' Altar. Cannot be used if the instanced zone is not bound. Can be used only once a day outside of the instanced zone. -->
@@ -457,6 +467,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48836" name="Sea of Spores Journal" type="EtcItem">
 		<!-- A journal in which Paterson's Disciple Bacon recorded his findings in the Sea of Spores. He lost the journal while hastily evacuating from the Sea of Spores when it expanded. Gather the records and take them to Paterson's Disciple Bacon at the entrance of the Sea of Spores. -->
@@ -469,6 +480,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48837" name="Dispersing Energy of the Sea of Spores" type="EtcItem">
 		<!-- Part of the Energy of the Sea of Spores obtained from Orfen's Handmaidens Arima and Arimus. It is dispersing as it is unstable. It will be stabilized once Orfen's Handmaidens absorb all the Energy of the Sea of Spores. Gather and take it to Paterson's Disciple Bacon at the entrance of the Sea of Spores. -->
@@ -481,6 +493,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48838" name="Seized Energy of the Sea of Spores" type="EtcItem">
 		<!-- Seized Energy of the Sea of Spores obtained by defeating monsters in the Sea of Spores. Energy of the Sea of Spores usually disperses through the air, but Chorina can use it as an energy source for barriers in the Sea of Spores. Take it to Chorina at the entrance of the Sea of Spores. -->
@@ -493,6 +506,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48839" name="Ultimate Lv. 5 Jewelry Box" type="EtcItem">
 		<!-- Double-click to obtain one level 5 Gem. -->
@@ -650,6 +664,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48847" name="Chronicle Cube - 90 times" type="EtcItem">
 		<!-- Use it to receive a Chronicle Support Box. You can earn 1 Greater Vital Stone (30-day) on the 30th use, 10 Immortal Scroll Preface on the 60th use, and 10 Immortal Scroll Chapter 1 on the 90th use. -->
@@ -660,6 +675,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48848" name="Freya's Ice Rose" additionalName="Event" type="EtcItem">
 		<!-- Dimensional item. When used, increases Max HP/ MP/ CP by 30%, P. Atk./ M. Atk./ P. Def./ M. Def. by 30%, Atk. Spd./ Casting Spd. by 10%, Speed by 20, Attack/ Attribute Resistance by 100, Damage by 10%, P./ M. Skill Power by 10%, Acquired XP/ SP by 30%, and decreases Damage Received by 10% and Skill MP Consumption by 15% for 30 min. Buffs persist after death. Cooldown is 5 min. Cannot stack with Art of Seduction and Pa'agrio's Blessing. Cannot be used in Olympiad. -->
@@ -748,6 +764,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48854" name="1 Billion Adena Box" type="EtcItem">
 		<!-- A gift from Chorong's fortune draw. Use it to earn 1 billion Adena. -->
@@ -916,6 +933,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48866" name="Fantastic Fishing Basic Bundle" type="EtcItem">
 		<!-- Use it to obtain 360 Secret Embryo Bait Coupons and 3 Angler's Blessing (1-hour). -->
@@ -1010,12 +1028,14 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48874" name="Lucky Herb Pouch" type="EtcItem">
 		<!-- A herb pouch filled with luck. For 5 min., increases P. Atk./ M. Atk./ Atk. Spd./ Casting Spd. by 50% and Acquired XP/ SP by 10%. The effect disappears on restart. -->
 		<set name="icon" val="icon.christmas_card_box2" />
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48875" name="Forgotten Spellbook" type="EtcItem">
 		<!-- Double-click to randomly obtain a Forgotten Spellbook Chapter 1, Forgotten Spellbook Chapter 2, or Forgotten Spellbook Chapter 3. The Forgotten Spellbook can boost Forgotten Power: Physical Attack/ Magical Attack/ Armor Defense Skills. -->
@@ -1071,23 +1091,27 @@
 		<!-- A request issued by the Hunter Guild to eliminate Giant Monsters in the Sea of Spores. Characters of level 102 or higher can receive the request by double-clicking the item. -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48880" name="Request - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A request issued by the Hunter Guild to eliminate Giant Monsters in the Shadow of the Mother Tree. Characters of level 102 or higher can receive the request by double-clicking the item. -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48881" name="Request - Sea of Spores" type="EtcItem">
 		<!-- A request issued by the Hunter Guild to eliminate Giant Monsters in the Sea of Spores -->
@@ -1100,6 +1124,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48882" name="Request - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A request issued by the Hunter Guild to eliminate Giant Monsters in the Shadow of the Mother Tree -->
@@ -1112,6 +1137,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48883" name="Letter 2018" additionalName="Event" type="EtcItem">
 		<!-- Gather letters to complete 2018 HAPPY NEW YEAR/ HAPPY NEW YEAR/ HAPPY and take them to Event NPC Happy Dog to get a reward. -->
@@ -1184,6 +1210,7 @@
 		<set name="weight" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48893" name="Bobsleigh Potion" type="EtcItem">
 		<!-- When used, the potion summons a legendary bobsleigh athlete's soul that increases STR by 7, Vitality by 15%, and Acquired XP/ SP by 15% for 30 min. Cannot be used in Olympiad matches to ensure fair play. -->
@@ -1193,6 +1220,7 @@
 		<set name="weight" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48894" name="Figure Skating Potion" type="EtcItem">
 		<!-- When used, the potion summons a legendary figure skater's soul that increases CON/ MEN by 7, Vitality by 15%, and Acquired XP/ SP by 15% for 30 min. Cannot be used in Olympiad matches to ensure fair play. -->
@@ -1202,6 +1230,7 @@
 		<set name="weight" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48895" name="Curling Potion" type="EtcItem">
 		<!-- When used, the potion summons a legendary curling athlete's soul that increases INT by 7, Vitality by 15%, and Acquired XP/ SP by 15% for 30 min. Cannot be used in Olympiad matches to ensure fair play. -->
@@ -1211,6 +1240,7 @@
 		<set name="weight" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48896" name="Happy Dog's Lucky Pouch" type="EtcItem">
 		<!-- A lucky pouch filled with the spirit of gold. Is that loud heartbeat coming from Happy Dog or you? Double-click to obtain a reward. -->

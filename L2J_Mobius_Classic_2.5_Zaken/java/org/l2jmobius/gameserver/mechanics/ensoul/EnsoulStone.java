@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Represents an {@code EnsoulStone} item used within the ensoul mechanic.<br>
+ * This class handles the data and logic associated with these specific stones.
  * @author UnAfraid
  */
 public class EnsoulStone
@@ -28,27 +30,53 @@ public class EnsoulStone
 	private final int _slotType;
 	private final List<Integer> _options = new ArrayList<>();
 	
+	/**
+	 * Creates a new instance of {@code EnsoulStone}.<br>
+	 * This constructor initializes the stone with a specific ID and slot type.
+	 * @param id The unique identifier for the stone.
+	 * @param slotType The type of slot this stone belongs to.
+	 */
 	public EnsoulStone(int id, int slotType)
 	{
 		_id = id;
 		_slotType = slotType;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code EnsoulStone}.<br>
+	 * This value is assigned when the object is created.
+	 * @return The {@code int} ID of the stone.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the type of slot associated with this {@code EnsoulStone}.<br>
+	 * This value identifies which equipment slot the stone can be used in.
+	 * @return The integer value representing the slot type.
+	 */
 	public int getSlotType()
 	{
 		return _slotType;
 	}
 	
+	/**
+	 * Retrieves the list of available options for this {@code EnsoulStone}.<br>
+	 * This method returns all values stored in the internal options list.
+	 * @return a {@code List<Integer>} containing the stone's options.
+	 */
 	public List<Integer> getOptions()
 	{
 		return _options;
 	}
 	
+	/**
+	 * Adds a new value to the list of options.<br>
+	 * This method updates the internal {@code _options} list.
+	 * @param option The integer value to add to the collection.
+	 */
 	public void addOption(int option)
 	{
 		_options.add(option);

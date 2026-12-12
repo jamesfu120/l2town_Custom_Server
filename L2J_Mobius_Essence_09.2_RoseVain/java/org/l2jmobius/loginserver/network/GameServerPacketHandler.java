@@ -38,7 +38,8 @@ import org.l2jmobius.loginserver.network.gameserverpackets.receive.ServerStatus;
 import org.l2jmobius.loginserver.network.gameserverpackets.send.LoginServerFail;
 
 /**
- * Handles routing of packets received from game server connections.
+ * This class handles the routing of packets received from game server connections.<br>
+ * It processes incoming data and directs it to the appropriate logic handlers.
  * @author BazookaRpm
  */
 public class GameServerPacketHandler
@@ -52,10 +53,22 @@ public class GameServerPacketHandler
 		AUTHED
 	}
 	
+	/**
+	 * Private constructor for the {@code GameServerPacketHandler} class.<br>
+	 * This prevents other classes from creating new instances of this handler.
+	 */
 	private GameServerPacketHandler()
 	{
 	}
 	
+	/**
+	 * Processes incoming raw data and routes it to the correct packet class.<br>
+	 * This method checks the connection state and the first byte of the data.<br>
+	 * It returns a new packet instance based on the identified opcode.
+	 * @param data The raw byte array received from the network.
+	 * @param server The {@code GameServerThread} associated with the connection.
+	 * @return A new {@code SimpleReadablePacket} instance or {@code null} if invalid.
+	 */
 	public static SimpleReadablePacket handle(byte[] data, GameServerThread server)
 	{
 		if ((data == null) || (data.length == 0))
@@ -160,6 +173,13 @@ public class GameServerPacketHandler
 		}
 	}
 	
+	/**
+	 * Logs a warning when an unknown opcode is received.<br>
+	 * This method identifies the invalid operation and closes the connection.
+	 * @param opcode The numeric identifier of the received packet.
+	 * @param state The current status of the game server.
+	 * @param server The thread handling the specific connection.
+	 */
 	private static void logInvalidOpcode(int opcode, GameServerState state, GameServerThread server)
 	{
 		LOGGER.warning("Unknown opcode (" + Integer.toHexString(opcode).toUpperCase() + ") in state " + state + " from " + server + ", closing connection.");

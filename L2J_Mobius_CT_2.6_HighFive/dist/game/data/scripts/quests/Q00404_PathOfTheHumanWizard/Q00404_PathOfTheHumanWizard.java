@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00404_PathOfTheHumanWizard;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Human Wizard (404)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00404_PathOfTheHumanWizard extends Quest
 {
@@ -96,40 +100,263 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 					{
 						if (hasQuestItems(player, BEAD_OF_SEASON))
 						{
-							htmltext = "30391-03.htm";
+							htmltext = "parina_q0404_03.htm";
 						}
 						else
 						{
 							qs.startQuest();
-							htmltext = "30391-07.htm";
+							htmltext = "parina_q0404_08.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30391-02.htm";
+						htmltext = "parina_q0404_02.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.WIZARD)
 				{
-					htmltext = "30391-02a.htm";
+					htmltext = "parina_q0404_02a.htm";
 				}
 				else
 				{
-					htmltext = "30391-01.htm";
+					htmltext = "parina_q0404_01.htm";
 				}
 				break;
 			}
-			case "30410-02.html":
+			case "Lizardman_of_wasteland_q0404_02.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30410-03.html":
+			case "lizardman_of_wasteland_q0404_03.html":
 			{
 				giveItems(player, WIND_FEATHER, 1);
 				qs.setCond(6, true);
 				htmltext = event;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated() || qs.isCompleted())
+		{
+			if (npc.getId() == PARINA)
+			{
+				htmltext = "parina_q0404_04.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case PARINA:
+				{
+					if (!hasQuestItems(player, FLAME_EARING, WIND_BANGLE, WATER_NECKLACE, EARTH_RING))
+					{
+						htmltext = "parina_q0404_05.html";
+					}
+					else
+					{
+						giveAdena(player, 163800, true);
+						takeItems(player, FLAME_EARING, -1);
+						takeItems(player, WIND_BANGLE, -1);
+						takeItems(player, WATER_NECKLACE, -1);
+						takeItems(player, EARTH_RING, -1);
+						if (!hasQuestItems(player, BEAD_OF_SEASON))
+						{
+							giveItems(player, BEAD_OF_SEASON, 1);
+						}
+						
+						final int level = player.getLevel();
+						if (level >= 20)
+						{
+							addExpAndSp(player, 320534, 23152);
+						}
+						else if (level == 19)
+						{
+							addExpAndSp(player, 456128, 29850);
+						}
+						else
+						{
+							addExpAndSp(player, 591724, 36548);
+						}
+						
+						qs.exitQuest(false, true);
+						player.sendPacket(new SocialAction(player.getObjectId(), 3));
+						htmltext = "parina_q0404_06.html";
+					}
+					break;
+				}
+				case EARTH_SNAKE:
+				{
+					if (hasQuestItems(player, WATER_NECKLACE) && !hasAtLeastOneQuestItem(player, RUSTY_COIN, EARTH_RING))
+					{
+						if (!hasQuestItems(player, RUSTY_COIN))
+						{
+							giveItems(player, RUSTY_COIN, 1);
+						}
+						
+						qs.setCond(11, true);
+						htmltext = "earth_snake_q0404_01.html";
+					}
+					else if (hasQuestItems(player, RUSTY_COIN))
+					{
+						if (!hasQuestItems(player, RED_SOIL))
+						{
+							htmltext = "earth_snake_q0404_02.html";
+						}
+						else
+						{
+							takeItems(player, RUSTY_COIN, -1);
+							takeItems(player, RED_SOIL, -1);
+							if (!hasQuestItems(player, EARTH_RING))
+							{
+								giveItems(player, EARTH_RING, 1);
+							}
+							
+							qs.setCond(13, true);
+							htmltext = "earth_snake_q0404_03.html";
+						}
+					}
+					else if (hasQuestItems(player, EARTH_RING))
+					{
+						htmltext = "earth_snake_q0404_04.html";
+					}
+					break;
+				}
+				case WASTELAND_LIZARDMAN:
+				{
+					if (hasQuestItems(player, BROKEN_BRONZE_MIRROR))
+					{
+						if (!hasQuestItems(player, WIND_FEATHER))
+						{
+							htmltext = "lizardman_of_wasteland_q0404_01.html";
+						}
+						else
+						{
+							htmltext = "lizardman_of_wasteland_q0404_04.html";
+						}
+					}
+					break;
+				}
+				case FLAME_SALAMANDER:
+				{
+					if (!hasAtLeastOneQuestItem(player, MAP_OF_LUSTER, FLAME_EARING))
+					{
+						if (!hasQuestItems(player, MAP_OF_LUSTER))
+						{
+							giveItems(player, MAP_OF_LUSTER, 1);
+						}
+						
+						qs.setCond(2, true);
+						htmltext = "flame_salamander_q0404_01.html";
+					}
+					else if (hasQuestItems(player, MAP_OF_LUSTER))
+					{
+						if (!hasQuestItems(player, KEY_OF_FLAME))
+						{
+							htmltext = "flame_salamander_q0404_02.html";
+						}
+						else
+						{
+							takeItems(player, MAP_OF_LUSTER, -1);
+							takeItems(player, KEY_OF_FLAME, -1);
+							if (!hasQuestItems(player, FLAME_EARING))
+							{
+								giveItems(player, FLAME_EARING, 1);
+							}
+							
+							qs.setCond(4, true);
+							htmltext = "flame_salamander_q0404_03.html";
+						}
+					}
+					else if (hasQuestItems(player, FLAME_EARING))
+					{
+						htmltext = "flame_salamander_q0404_04.html";
+					}
+					break;
+				}
+				case WIND_SYLPH:
+				{
+					if (hasQuestItems(player, FLAME_EARING) && !hasAtLeastOneQuestItem(player, BROKEN_BRONZE_MIRROR, WIND_BANGLE))
+					{
+						if (!hasQuestItems(player, BROKEN_BRONZE_MIRROR))
+						{
+							giveItems(player, BROKEN_BRONZE_MIRROR, 1);
+						}
+						
+						qs.setCond(5, true);
+						htmltext = "wind_sylph_q0404_01.html";
+					}
+					else if (hasQuestItems(player, BROKEN_BRONZE_MIRROR))
+					{
+						if (!hasQuestItems(player, WIND_FEATHER))
+						{
+							htmltext = "wind_sylph_q0404_02.html";
+						}
+						else
+						{
+							takeItems(player, BROKEN_BRONZE_MIRROR, -1);
+							takeItems(player, WIND_FEATHER, -1);
+							if (!hasQuestItems(player, WIND_BANGLE))
+							{
+								giveItems(player, WIND_BANGLE, 1);
+							}
+							
+							qs.setCond(7, true);
+							htmltext = "wind_sylph_q0404_03.html";
+						}
+					}
+					else if (hasQuestItems(player, WIND_BANGLE))
+					{
+						htmltext = "wind_sylph_q0404_04.html";
+					}
+					break;
+				}
+				case WATER_UNDINE:
+				{
+					if (hasQuestItems(player, WIND_BANGLE) && !hasAtLeastOneQuestItem(player, RAMAS_DIARY, WATER_NECKLACE))
+					{
+						if (!hasQuestItems(player, RAMAS_DIARY))
+						{
+							giveItems(player, RAMAS_DIARY, 1);
+						}
+						
+						qs.setCond(8, true);
+						htmltext = "water_undine_q0404_01.html";
+					}
+					else if (hasQuestItems(player, RAMAS_DIARY))
+					{
+						if (getQuestItemsCount(player, SPARKLE_PEBBLE) < 2)
+						{
+							htmltext = "water_undine_q0404_02.html";
+						}
+						else
+						{
+							takeItems(player, RAMAS_DIARY, -1);
+							takeItems(player, SPARKLE_PEBBLE, -1);
+							if (!hasQuestItems(player, WATER_NECKLACE))
+							{
+								giveItems(player, WATER_NECKLACE, 1);
+							}
+							
+							qs.setCond(10, true);
+							htmltext = "water_undine_q0404_03.html";
+						}
+					}
+					else if (hasQuestItems(player, WATER_NECKLACE))
+					{
+						htmltext = "water_undine_q0404_04.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -167,7 +394,7 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 					if (hasQuestItems(killer, RAMAS_DIARY) && (getQuestItemsCount(killer, SPARKLE_PEBBLE) < 2) && (getRandom(100) < 80))
 					{
 						giveItems(killer, SPARKLE_PEBBLE, 1);
-						if (getQuestItemsCount(killer, SPARKLE_PEBBLE) == 2)
+						if (getQuestItemsCount(killer, SPARKLE_PEBBLE) >= 2)
 						{
 							qs.setCond(9, true);
 						}
@@ -180,228 +407,5 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated() || qs.isCompleted())
-		{
-			if (npc.getId() == PARINA)
-			{
-				htmltext = "30391-04.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case PARINA:
-				{
-					if (!hasQuestItems(player, FLAME_EARING, WIND_BANGLE, WATER_NECKLACE, EARTH_RING))
-					{
-						htmltext = "30391-05.html";
-					}
-					else
-					{
-						giveAdena(player, 163800, true);
-						takeItems(player, FLAME_EARING, 1);
-						takeItems(player, WIND_BANGLE, 1);
-						takeItems(player, WATER_NECKLACE, 1);
-						takeItems(player, EARTH_RING, 1);
-						if (!hasQuestItems(player, BEAD_OF_SEASON))
-						{
-							giveItems(player, BEAD_OF_SEASON, 1);
-						}
-						
-						final int level = player.getLevel();
-						if (level >= 20)
-						{
-							addExpAndSp(player, 320534, 23152);
-						}
-						else if (level == 19)
-						{
-							addExpAndSp(player, 456128, 29850);
-						}
-						else
-						{
-							addExpAndSp(player, 591724, 36548);
-						}
-						
-						qs.exitQuest(false, true);
-						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30391-06.html";
-					}
-					break;
-				}
-				case EARTH_SNAKE:
-				{
-					if (hasQuestItems(player, WATER_NECKLACE) && !hasAtLeastOneQuestItem(player, RUSTY_COIN, EARTH_RING))
-					{
-						if (!hasQuestItems(player, RUSTY_COIN))
-						{
-							giveItems(player, RUSTY_COIN, 1);
-						}
-						
-						qs.setCond(11, true);
-						htmltext = "30409-01.html";
-					}
-					else if (hasQuestItems(player, RUSTY_COIN))
-					{
-						if (!hasQuestItems(player, RED_SOIL))
-						{
-							htmltext = "30409-02.html";
-						}
-						else
-						{
-							takeItems(player, RUSTY_COIN, 1);
-							takeItems(player, RED_SOIL, 1);
-							if (!hasQuestItems(player, EARTH_RING))
-							{
-								giveItems(player, EARTH_RING, 1);
-							}
-							
-							qs.setCond(13, true);
-							htmltext = "30409-03.html";
-						}
-					}
-					else if (hasQuestItems(player, EARTH_RING))
-					{
-						htmltext = "30409-04.html";
-					}
-					break;
-				}
-				case WASTELAND_LIZARDMAN:
-				{
-					if (hasQuestItems(player, BROKEN_BRONZE_MIRROR))
-					{
-						if (!hasQuestItems(player, WIND_FEATHER))
-						{
-							htmltext = "30410-01.html";
-						}
-						else
-						{
-							htmltext = "30410-04.html";
-						}
-					}
-					break;
-				}
-				case FLAME_SALAMANDER:
-				{
-					if (!hasAtLeastOneQuestItem(player, MAP_OF_LUSTER, FLAME_EARING))
-					{
-						if (!hasQuestItems(player, MAP_OF_LUSTER))
-						{
-							giveItems(player, MAP_OF_LUSTER, 1);
-						}
-						
-						qs.setCond(2, true);
-						htmltext = "30411-01.html";
-					}
-					else if (hasQuestItems(player, MAP_OF_LUSTER))
-					{
-						if (!hasQuestItems(player, KEY_OF_FLAME))
-						{
-							htmltext = "30411-02.html";
-						}
-						else
-						{
-							takeItems(player, MAP_OF_LUSTER, 1);
-							takeItems(player, KEY_OF_FLAME, 1);
-							if (!hasQuestItems(player, FLAME_EARING))
-							{
-								giveItems(player, FLAME_EARING, 1);
-							}
-							
-							qs.setCond(4, true);
-							htmltext = "30411-03.html";
-						}
-					}
-					else if (hasQuestItems(player, FLAME_EARING))
-					{
-						htmltext = "30411-04.html";
-					}
-					break;
-				}
-				case WIND_SYLPH:
-				{
-					if (hasQuestItems(player, FLAME_EARING) && !hasAtLeastOneQuestItem(player, BROKEN_BRONZE_MIRROR, WIND_BANGLE))
-					{
-						if (!hasQuestItems(player, BROKEN_BRONZE_MIRROR))
-						{
-							giveItems(player, BROKEN_BRONZE_MIRROR, 1);
-						}
-						
-						qs.setCond(5, true);
-						htmltext = "30412-01.html";
-					}
-					else if (hasQuestItems(player, BROKEN_BRONZE_MIRROR))
-					{
-						if (!hasQuestItems(player, WIND_FEATHER))
-						{
-							htmltext = "30412-02.html";
-						}
-						else
-						{
-							takeItems(player, BROKEN_BRONZE_MIRROR, 1);
-							takeItems(player, WIND_FEATHER, 1);
-							if (!hasQuestItems(player, WIND_BANGLE))
-							{
-								giveItems(player, WIND_BANGLE, 1);
-							}
-							
-							qs.setCond(7, true);
-							htmltext = "30412-03.html";
-						}
-					}
-					else if (hasQuestItems(player, WIND_BANGLE))
-					{
-						htmltext = "30412-04.html";
-					}
-					break;
-				}
-				case WATER_UNDINE:
-				{
-					if (hasQuestItems(player, WIND_BANGLE) && !hasAtLeastOneQuestItem(player, RAMAS_DIARY, WATER_NECKLACE))
-					{
-						if (!hasQuestItems(player, RAMAS_DIARY))
-						{
-							giveItems(player, RAMAS_DIARY, 1);
-						}
-						
-						qs.setCond(8, true);
-						htmltext = "30413-01.html";
-					}
-					else if (hasQuestItems(player, RAMAS_DIARY))
-					{
-						if (getQuestItemsCount(player, SPARKLE_PEBBLE) < 2)
-						{
-							htmltext = "30413-02.html";
-						}
-						else
-						{
-							takeItems(player, RAMAS_DIARY, 1);
-							takeItems(player, SPARKLE_PEBBLE, -1);
-							if (!hasQuestItems(player, WATER_NECKLACE))
-							{
-								giveItems(player, WATER_NECKLACE, 1);
-							}
-							
-							qs.setCond(10, true);
-							htmltext = "30413-03.html";
-						}
-					}
-					else if (hasQuestItems(player, WATER_NECKLACE))
-					{
-						htmltext = "30413-04.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

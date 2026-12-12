@@ -21,9 +21,11 @@
 package org.l2jmobius.gameserver.config.custom;
 
 import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.gameserver.mechanics.captcha.CaptchaPunishment;
 
 /**
- * This class loads all the custom captcha related configurations.
+ * This class loads all the custom captcha related configurations.<br>
+ * It provides access to settings used by the {@code Captcha} system.
  * @author Mobius
  */
 public class CaptchaConfig
@@ -39,10 +41,15 @@ public class CaptchaConfig
 	public static int KILL_COUNTER_RESET_TIME;
 	public static int VALIDATION_TIME;
 	public static int CAPTCHA_ATTEMPTS;
-	public static int PUNISHMENT;
+	public static CaptchaPunishment PUNISHMENT;
 	public static int JAIL_TIME;
 	public static boolean DOUBLE_JAIL_TIME;
 	
+	/**
+	 * Loads the captcha configuration settings from the file.<br>
+	 * This method populates all static fields in {@code CaptchaConfig}.<br>
+	 * It uses a {@code ConfigReader} to read values from the local config path.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CAPTCHA_CONFIG_FILE);
@@ -53,7 +60,7 @@ public class CaptchaConfig
 		KILL_COUNTER_RESET_TIME = config.getInt("KillCounterResetTime", 20) * 60000;
 		VALIDATION_TIME = config.getInt("ValidationTime", 60);
 		CAPTCHA_ATTEMPTS = config.getInt("CaptchaAttempts", 2);
-		PUNISHMENT = config.getInt("Punishment", 0);
+		PUNISHMENT = CaptchaPunishment.findByName(config.getString("Punishment", "TELEPORT"));
 		JAIL_TIME = config.getInt("JailTime", 2);
 		DOUBLE_JAIL_TIME = config.getBoolean("DoubleJailTime", false);
 	}

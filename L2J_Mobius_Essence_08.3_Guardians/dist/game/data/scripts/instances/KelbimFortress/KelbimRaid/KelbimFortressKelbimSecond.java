@@ -20,9 +20,6 @@
  */
 package instances.KelbimFortress.KelbimRaid;
 
-import java.util.concurrent.ScheduledFuture;
-
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -37,6 +34,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import instances.KelbimFortress.KelbimFortressManager;
 
 /**
+ * This class handles the logic for the second phase of the {@code KelbimFortress} raid.<br>
+ * It manages specific NPC behaviors and events triggered during this stage of the instance.
  * @author Index
  */
 public class KelbimFortressKelbimSecond extends Script
@@ -46,6 +45,10 @@ public class KelbimFortressKelbimSecond extends Script
 	private static final SkillHolder FROST_STORM = new SkillHolder(48672, 1);
 	private static final SkillHolder REFLECTION_ARMOR = new SkillHolder(48673, 1);
 	
+	/**
+	 * Initializes the script for the second Kelbim boss.<br>
+	 * Registers necessary event listeners for NPC actions and instance status changes.
+	 */
 	public KelbimFortressKelbimSecond()
 	{
 		setInstanceStatusChangeId(this::onInstanceStatusChange, KelbimFortressManager.INSTANCE_TEMPLATE_ID);
@@ -54,6 +57,31 @@ public class KelbimFortressKelbimSecond extends Script
 		addSpellFinishedId(KELBIM_NPC_ID);
 	}
 	
+	/**
+	 * Handles the periodic status check of Kelbim.
+	 * @param event The name of the timer triggered.
+	 * @param npc The Kelbim {@code Npc} of the status check.
+	 * @param player Always {@code null}.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "KELBIM_CHECK_STATUS":
+			{
+				thinkAction(npc.getInstanceWorld(), npc);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles logic when the status of an instance changes.<br>
+	 * This method manages spawning and despawning NPC groups based on the current world status.<br>
+	 * It checks if the {@code world} is {@code null} before proceeding.
+	 * @param event The {@code OnInstanceStatusChange} event containing the world information.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance world = event.getWorld();
@@ -85,6 +113,16 @@ public class KelbimFortressKelbimSecond extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * This method checks if the attack occurs within a specific instance.<br>
+	 * It schedules a recurring task to update the NPC behavior if required.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -93,12 +131,20 @@ public class KelbimFortressKelbimSecond extends Script
 		{
 			super.onAttack(npc, attacker, damage, isSummon, skill);
 		}
-		else if (!world.getParameters().contains(KelbimFortressManager.TASK_KELBIM_CHECK_STATUS))
+		else if (!hasScriptTimer("KELBIM_CHECK_STATUS", npc))
 		{
-			world.getParameters().set(KelbimFortressManager.TASK_KELBIM_CHECK_STATUS, ThreadPool.scheduleAtFixedRate(() -> thinkAction(world, npc), 2_000, 2_000));
+			startScriptTimer("KELBIM_CHECK_STATUS", 2_000, 2_000, npc);
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} finishes casting a {@code Skill} on a {@code Player}.<br>
+	 * This method checks if the action occurs within the correct instance.<br>
+	 * It starts a periodic task to execute {@code thinkAction} for the {@code Npc}.
+	 * @param npc The {@code Npc} that finished casting the spell.
+	 * @param player The {@code Player} who was targeted by the spell.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -108,12 +154,19 @@ public class KelbimFortressKelbimSecond extends Script
 			return;
 		}
 		
-		if (!world.getParameters().contains(KelbimFortressManager.TASK_KELBIM_CHECK_STATUS))
+		if (!hasScriptTimer("KELBIM_CHECK_STATUS", npc))
 		{
-			world.getParameters().set(KelbimFortressManager.TASK_KELBIM_CHECK_STATUS, ThreadPool.scheduleAtFixedRate(() -> thinkAction(world, npc), 2_000, 2_000));
+			startScriptTimer("KELBIM_CHECK_STATUS", 2_000, 2_000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the instance status to dead if the kill happens in the correct world.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -126,36 +179,42 @@ public class KelbimFortressKelbimSecond extends Script
 		world.setStatus(KelbimFortressManager.KELBIM_DEAD);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} despawns.<br>
+	 * This method cancels and removes the status check task if it exists in the world.<br>
+	 * It ensures the action only occurs within the correct instance template.
+	 * @param npc The {@code Npc} that has despawned.
+	 */
 	@Override
 	public void onNpcDespawn(Npc npc)
 	{
 		super.onNpcDespawn(npc);
+		
 		final Instance world = (npc == null) ? null : npc.getInstanceWorld();
 		if ((world == null) || (world.getTemplateId() != KelbimFortressManager.INSTANCE_TEMPLATE_ID))
 		{
 			return;
 		}
 		
-		if (world.getParameters().contains(KelbimFortressManager.TASK_KELBIM_CHECK_STATUS))
-		{
-			final ScheduledFuture<?> task = world.getParameters().getObject(KelbimFortressManager.TASK_KELBIM_CHECK_STATUS, ScheduledFuture.class, null);
-			if (task != null)
-			{
-				task.cancel(true);
-			}
-			
-			world.getParameters().remove(KelbimFortressManager.TASK_KELBIM_CHECK_STATUS);
-		}
+		cancelScriptTimer("KELBIM_CHECK_STATUS", npc);
 	}
 	
+	/**
+	 * Determines and executes the next action for a specific {@code Npc}.<br>
+	 * It checks if the {@code Npc} can perform actions and then triggers various skills.<br>
+	 * The logic includes casting {@code REFLECTION_ARMOR}, {@code FATAL_STRIKE}, or {@code FROST_STORM} based on random chances.
+	 * @param world The {@code Instance} where the action takes place.
+	 * @param npc The {@code Npc} that will perform the action.
+	 */
 	public static void thinkAction(Instance world, Npc npc)
 	{
 		checkAndAddGuard(world, npc);
 		if (!npc.isCastingNow() && !npc.isMovementDisabled())
 		{
-			if (npc.getEffectList().getBuffInfoBySkillId(REFLECTION_ARMOR.getSkillId()) == null)
+			final int reflectionArmorSkillId = REFLECTION_ARMOR.getSkillId();
+			if (npc.getEffectList().getBuffInfoBySkillId(reflectionArmorSkillId) == null)
 			{
-				SkillCaster.triggerCast(npc, npc, SkillData.getInstance().getSkill(REFLECTION_ARMOR.getSkillId(), REFLECTION_ARMOR.getSkillLevel()));
+				SkillCaster.triggerCast(npc, npc, SkillData.getInstance().getSkill(reflectionArmorSkillId, REFLECTION_ARMOR.getSkillLevel()));
 			}
 			else if (Rnd.get(100_000) < 75_000)
 			{
@@ -168,6 +227,13 @@ public class KelbimFortressKelbimSecond extends Script
 		}
 	}
 	
+	/**
+	 * Checks the health of an {@code Npc} to determine if a guard group should be spawned.<br>
+	 * It compares the current HP percentage against a threshold based on the current guard status.<br>
+	 * If the health is low enough, it increments the guard status and spawns new guards.
+	 * @param world The {@code Instance} where the action occurs.
+	 * @param npc The {@code Npc} being checked for its health status.
+	 */
 	private static void checkAndAddGuard(Instance world, Npc npc)
 	{
 		final int hpPercent = npc.getCurrentHpPercent();
@@ -179,6 +245,11 @@ public class KelbimFortressKelbimSecond extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code KelbimFortressKelbimSecond} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KelbimFortressKelbimSecond();

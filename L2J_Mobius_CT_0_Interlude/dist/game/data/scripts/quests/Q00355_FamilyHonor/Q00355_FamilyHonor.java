@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Family Honor (355)
+ */
 public class Q00355_FamilyHonor extends Quest
 {
 	private static class DropInfo
@@ -106,6 +109,11 @@ public class Q00355_FamilyHonor extends Quest
 		{
 			case "30181-2.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 36))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -164,6 +172,11 @@ public class Q00355_FamilyHonor extends Quest
 			}
 			case "30181-6.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

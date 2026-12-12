@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class handles the event triggered when a player interacts with or talks to their {@code Summon}.<br>
+ * It serves as an event holder for processing specific logic related to summon communication.
  * @author St3eT
  */
 public class OnPlayerSummonTalk implements IBaseEvent
 {
 	private final Summon _summon;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerSummonTalk} event.<br>
+	 * It stores the specific {@code Summon} associated with this talk action.
+	 * @param summon The {@code Summon} entity that is performing the talk.
+	 */
 	public OnPlayerSummonTalk(Summon summon)
 	{
 		_summon = summon;
 	}
 	
+	/**
+	 * Retrieves the {@code Summon} associated with this event.<br>
+	 * This method returns the internal summon object.
+	 * @return the {@code Summon} instance.
+	 */
 	public Summon getSummon()
 	{
 		return _summon;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

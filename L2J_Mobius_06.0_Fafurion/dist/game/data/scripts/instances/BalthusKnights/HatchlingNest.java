@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import quests.Q10552_ChallengeBalthusKnight.Q10552_ChallengeBalthusKnight;
 
 /**
- * Hatchling Nest instance zone.
+ * This class defines the logic for the {@code HatchlingNest} instance zone.<br>
+ * It handles the scripts and mechanics specific to this area.
  * @author Kazumi
  */
 public final class HatchlingNest extends InstanceScript
@@ -46,12 +47,25 @@ public final class HatchlingNest extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 269;
 	
+	/**
+	 * Initializes a new {@code HatchlingNest} instance.<br>
+	 * This constructor sets the base template to {@code 269}.<br>
+	 * It also registers the monster with ID {@code 24089}.
+	 */
 	public HatchlingNest()
 	{
 		super(TEMPLATE_ID);
 		addKillId(HATCHLING);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method checks for the {@code enterInstance} event to grant skills.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing HTML text, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -70,6 +84,14 @@ public final class HatchlingNest extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It displays a message on the player's screen.<br>
+	 * It then calls the superclass implementation of {@code onEnter}.
+	 * @param player The {@code Player} who entered the zone.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter True if this is the first time the player enters, false otherwise.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -77,6 +99,14 @@ public final class HatchlingNest extends InstanceScript
 		super.onEnter(player, instance, firstEnter);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It checks if the player is in a specific instance zone.<br>
+	 * If no hatchlings are alive, it spawns new monsters and shows a message.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -91,6 +121,12 @@ public final class HatchlingNest extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Updates the positions of monsters in a specific list.<br>
+	 * This method moves each living and attackable {@code Npc} to a random location near the middle point room.<br>
+	 * It disables random walking and prevents the monsters from returning to their spawn points.
+	 * @param monsterList The list of {@code Npc} objects to be moved.
+	 */
 	private void moveMonsters(List<Npc> monsterList)
 	{
 		for (Npc monster : monsterList)
@@ -108,6 +144,11 @@ public final class HatchlingNest extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code HatchlingNest} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HatchlingNest();

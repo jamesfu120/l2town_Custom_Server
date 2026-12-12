@@ -263,19 +263,42 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>
+			<value level="1">40</value>
+			<value level="2">85</value>
+			<value level="3">101</value>
+			<value level="4">105</value>
+			<value level="5">108</value>
+			<value level="6">111</value>
+			<value level="7">114</value>
+			<value level="8">117</value>
+			<value level="9">120</value>
+		</magicLevel>
 		<mpConsume>
-			<value level="1">51</value>
-			<value level="2">69</value>
-			<value level="3">72</value>
-			<value level="4">74</value>
-			<value level="5">75</value>
-			<value level="6">76</value>
-			<value level="7">77</value>
-			<value level="8">79</value>
-			<value level="9">80</value>
+			<value level="1">41</value>
+			<value level="2">55</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">62</value>
+			<value level="7">63</value>
+			<value level="8">64</value>
+			<value level="9">65</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">14</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">14</value>
+			<value level="6">14</value>
+			<value level="7">14</value>
+			<value level="8">15</value>
+			<value level="9">15</value>
+		</mpInitialConsume>
 		<reuseDelay>7000</reuseDelay>
 		<reuseDelayGroup>31300</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31301" toLevel="9" name="Funky Star">
 		<!-- Level 1: <font color="ECECEC"><Two-handed sword></font>. Attacks surrounding enemies with colorful figures and a sword dealing M. AoE damage. Power 484. For 10 sec., the enemies' P./ M. Atk. -35%. Base success rate: 70%. Inflicted status: Debilitation. <font color="ECECEC"><Bow></font>. <font color="A3A3A3">Range:</font> <font color="B09B79">800</font>. <font color="A3A3A3">Cooldown:</font> <font color="B09B79">10 sec.</font>. Arches a magic arrow at the target. The arrow deals M. AoE damage and creates a star-shaped figure on hit. Power 484. For 10 sec., the target's P./ M. Def. -35%, Critical Rate for basic attacks and P./ M. skills -20%, Critical Damage for basic attacks and P./ M. skills -20%. Base success rate: 70%. Inflicted status: Debilitation. Requires a two-handed sword or a bow. -->
@@ -541,19 +564,42 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">95</value>
+			<value level="3">101</value>
+			<value level="4">105</value>
+			<value level="5">108</value>
+			<value level="6">111</value>
+			<value level="7">114</value>
+			<value level="8">117</value>
+			<value level="9">120</value>
+		</magicLevel>
 		<mpConsume>
-			<value level="1">67</value>
-			<value level="2">69</value>
-			<value level="3">72</value>
-			<value level="4">74</value>
-			<value level="5">75</value>
-			<value level="6">76</value>
-			<value level="7">77</value>
-			<value level="8">79</value>
-			<value level="9">80</value>
+			<value level="1">54</value>
+			<value level="2">55</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">62</value>
+			<value level="7">63</value>
+			<value level="8">64</value>
+			<value level="9">65</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">14</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">14</value>
+			<value level="6">14</value>
+			<value level="7">14</value>
+			<value level="8">15</value>
+			<value level="9">15</value>
+		</mpInitialConsume>
 		<reuseDelay>7000</reuseDelay>
 		<reuseDelayGroup>31301</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31302" toLevel="1" name="Sweet Signal">
 		<!-- <font color="ECECEC"><Two-handed sword></font>. Summons a magic star-shaped figure that deals M. damage around you. Power 806. The more enemies are in the skill area, the higher the damage dealt. Also, resets the Shining Surprise cooldown. <font color="ECECEC"><Bow></font>. <font color="A3A3A3">Range:</font> <font color="B09B79">800</font>. <font color="A3A3A3">Cooldown:</font> <font color="B09B79">20 sec.</font>. Creates a diamond-shaped figure and shoots a magic arrow through it. The arrow deals M. damage to the target and enemies along the way. Power 806. The more enemies are in the skill area, the higher the damage dealt. High Critical Rate. Consumes 2 Spirit Ore. Requires a two-handed sword or a bow. -->
@@ -568,9 +614,10 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>7000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>270</mpConsume>
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<reuseDelayGroup>31302</reuseDelayGroup>
 	</skill>
@@ -592,14 +639,22 @@
 		<hitTime>5500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>
+			<value level="1">105</value>
+			<value level="2">110</value>
+			<value level="3">115</value>
+			<value level="4">120</value>
+		</magicLevel>
 		<mpConsume>
-			<value level="1">741</value>
-			<value level="2">770</value>
-			<value level="3">801</value>
-			<value level="4">833</value>
+			<value level="1">594</value>
+			<value level="2">623</value>
+			<value level="3">654</value>
+			<value level="4">686</value>
 		</mpConsume>
+		<mpInitialConsume>147</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<reuseDelayGroup>31303</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31304" toLevel="9" name="Figure Fiesta">
 		<!-- Level 1: <font color="ECECEC"><Two-handed sword></font>. Concentrates your magic energy to create a square figure above you. The figure deals M. AoE damage and immobilizes the enemies for 3 sec. Power 152. Low Critical Rate. Base success rate: 60%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). <font color="ECECEC"><Bow></font>. <font color="A3A3A3">Range:</font> <font color="B09B79">800</font>. <font color="A3A3A3">Cooldown:</font> <font color="B09B79">60 sec.</font>. Creates a mark around the target and shoots a magic arrow at it. The arrow deals M. AoE damage and blocks affected enemies for 5 sec. Power 579. Base success rate: 60%. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). Requires a two-handed sword or a bow. -->
@@ -803,19 +858,32 @@
 		<hitTime>4500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">95</value>
+			<value level="3">101</value>
+			<value level="4">104</value>
+			<value level="5">107</value>
+			<value level="6">110</value>
+			<value level="7">113</value>
+			<value level="8">116</value>
+			<value level="9">119</value>
+		</magicLevel>
 		<mpConsume>
-			<value level="1">68</value>
-			<value level="2">70</value>
-			<value level="3">73</value>
-			<value level="4">74</value>
-			<value level="5">76</value>
-			<value level="6">77</value>
-			<value level="7">78</value>
-			<value level="8">79</value>
-			<value level="9">80</value>
+			<value level="1">54</value>
+			<value level="2">56</value>
+			<value level="3">59</value>
+			<value level="4">60</value>
+			<value level="5">62</value>
+			<value level="6">63</value>
+			<value level="7">64</value>
+			<value level="8">65</value>
+			<value level="9">66</value>
 		</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<reuseDelayGroup>31304</reuseDelayGroup>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31305" toLevel="9" name="Trick Fiesta">
 		<!-- Level 1: <font color="ECECEC"><Two-handed sword></font>. Creates a round trap that deals M. damage to nearby enemies and pulls them to you. Power 152. Low Critical Rate. Base success rate: 60%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). <font color="ECECEC"><Bow></font>. <font color="A3A3A3">Range:</font> <font color="B09B79">800</font>. <font color="A3A3A3">Cooldown:</font> <font color="B09B79">120 sec.</font>. Shoots several magic arrows at the target. If your target is a character, removes Invincibility from them. Additionally, deals M. damage to non-invincible targets and applies the Illusion Fiesta effect that blocks any Invincibility effects for 10 sec. Power 350. <font color="ECECEC">Invincibility Removal</font>. In PvP, removes the following buff types from the target. <font color="ECECEC">Invincibility Block</font>. Blocks the following buff types. Effects:. <font color="B09B79">Invincibility. Immunity to debuffs. Debuff barrier. Debuff Resistance bonus</font>. Requires a two-handed sword or a bow. -->
@@ -1021,19 +1089,32 @@
 		<hitTime>4500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">95</value>
+			<value level="3">101</value>
+			<value level="4">104</value>
+			<value level="5">107</value>
+			<value level="6">110</value>
+			<value level="7">113</value>
+			<value level="8">116</value>
+			<value level="9">119</value>
+		</magicLevel>
 		<mpConsume>
-			<value level="1">68</value>
-			<value level="2">70</value>
-			<value level="3">73</value>
-			<value level="4">74</value>
-			<value level="5">76</value>
-			<value level="6">77</value>
-			<value level="7">78</value>
-			<value level="8">79</value>
-			<value level="9">80</value>
+			<value level="1">54</value>
+			<value level="2">56</value>
+			<value level="3">59</value>
+			<value level="4">60</value>
+			<value level="5">62</value>
+			<value level="6">63</value>
+			<value level="7">64</value>
+			<value level="8">65</value>
+			<value level="9">66</value>
 		</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<reuseDelayGroup>31305</reuseDelayGroup>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31306" toLevel="6" name="Twinkle Time">
 		<!-- Level 1: Imbues your weapon with twinkling magic power. For 5 min., M. Skill Power +10%, M. Skill Critical Rate +10%, M. Skill Critical Damage +10%, Max MP +10%. Requires a two-handed sword or a bow. -->
@@ -1269,13 +1350,21 @@
 			<value level="6">117</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">46</value>
-			<value level="2">49</value>
-			<value level="3">51</value>
-			<value level="4">53</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
+			<value level="1">36</value>
+			<value level="2">38</value>
+			<value level="3">40</value>
+			<value level="4">42</value>
+			<value level="5">44</value>
+			<value level="6">46</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">11</value>
+			<value level="3">11</value>
+			<value level="4">11</value>
+			<value level="5">12</value>
+			<value level="6">12</value>
+		</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MaxMp">
@@ -1491,13 +1580,14 @@
 			<value level="6">120</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">87</value>
-			<value level="2">92</value>
-			<value level="3">97</value>
-			<value level="4">102</value>
-			<value level="5">107</value>
-			<value level="6">112</value>
+			<value level="1">70</value>
+			<value level="2">75</value>
+			<value level="3">80</value>
+			<value level="4">85</value>
+			<value level="5">90</value>
+			<value level="6">95</value>
 		</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="MagicCriticalDamage">
@@ -1569,9 +1659,13 @@
 			<value level="2">115</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">670</value>
-			<value level="2">677</value>
+			<value level="1">536</value>
+			<value level="2">542</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">134</value>
+			<value level="2">135</value>
+		</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Reuse">
@@ -1807,6 +1901,17 @@
 		<effectRange>400</effectRange>
 		<hitTime>0</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">90</value>
+			<value level="3">100</value>
+			<value level="4">103</value>
+			<value level="5">106</value>
+			<value level="6">109</value>
+			<value level="7">112</value>
+			<value level="8">115</value>
+			<value level="9">118</value>
+		</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1955,6 +2060,7 @@
 		<abnormalTime>10</abnormalTime>
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="OpTargetPc" />
 		</conditions>
@@ -2079,6 +2185,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31325" toLevel="1" name="Wind Riding Trigger1_RightAngle_EasterlyWind">
 		<!-- When Right Angle Reverse triggers Perfection, the cooldown of Easterly Wind Strike is reset. -->
@@ -2326,7 +2433,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>115</magicLevel> <!-- guessed -->
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2389,6 +2496,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>87</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2474,6 +2582,7 @@
 		<effectPoint>-379</effectPoint>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>13000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="31346" toLevel="5" name="Panther Rush">
 		<!-- Level 1: Rushes toward the enemy, knocks them down for 2 sec. and deals damage equal to 160% of your P. Atk. Cannot be used if the target is too close. Requires a shield. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -2548,6 +2657,13 @@
 		<effectPoint>-5000</effectPoint>
 		<hitTime>800</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">96</value>
+			<value level="2">101</value>
+			<value level="3">106</value>
+			<value level="4">111</value>
+			<value level="5">116</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">53</value>
 			<value level="2">54</value>
@@ -2556,6 +2672,7 @@
 			<value level="5">59</value>
 		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipShield" />
 		</conditions>
@@ -2876,12 +2993,14 @@
 		<icon>icon.skill1064</icon>
 		<operateType>A1</operateType>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="31350" toLevel="1" name="Physical Skill Block">
 		<!-- Blocks physical skills. Base success rate: 60%. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill1064</icon>
 		<operateType>A1</operateType>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="31351" toLevel="14" name="Shield Vocation">
 		<!-- Level 1: Grants a defensive buff to the character and surrounding allies. The effect is determined by the distance to the target. <font color="ECECEC"><Close range> For 5 sec., transfers 14% of damage received by allies to the character. Also gives the character immunity to Confusion/ Danger Zone. <font color="ECECEC"><Long range></font>. Moves the character closer to the target and applies the buff. Requires a shield. -->
@@ -3478,9 +3597,24 @@
 			<value level="13">111</value>
 			<value level="14">116</value>
 		</magicLevel>
-		<mpConsume>85</mpConsume>
+		<mpConsume>
+			<value level="1">85</value>
+			<value level="2">87</value>
+			<value level="3">89</value>
+			<value level="4">91</value>
+			<value level="5">93</value>
+			<value level="6">95</value>
+			<value level="7">97</value>
+			<value level="8">99</value>
+			<value level="9">101</value>
+			<value level="10">103</value>
+			<value level="11">105</value>
+			<value level="12">107</value>
+			<value level="13">109</value>
+			<value level="14">111</value>
+		</mpConsume>
 		<reuseDelay>150000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpNotAffectedBySkill">
 				<skillId>10244</skillId> <!-- Raise Sword -->
@@ -4098,9 +4232,24 @@
 			<value level="13">111</value>
 			<value level="14">116</value>
 		</magicLevel>
-		<mpConsume>85</mpConsume>
+		<mpConsume>
+			<value level="1">85</value>
+			<value level="2">87</value>
+			<value level="3">89</value>
+			<value level="4">91</value>
+			<value level="5">93</value>
+			<value level="6">95</value>
+			<value level="7">97</value>
+			<value level="8">99</value>
+			<value level="9">101</value>
+			<value level="10">103</value>
+			<value level="11">105</value>
+			<value level="12">107</value>
+			<value level="13">109</value>
+			<value level="14">111</value>
+		</mpConsume>
 		<reuseDelay>150000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpNotAffectedBySkill">
 				<skillId>10244</skillId> <!-- Raise Sword -->
@@ -4232,7 +4381,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>711</effectPoint>
 		<hitTime>3000</hitTime>
-		<mpConsume>342</mpConsume>
+		<mpConsume>272</mpConsume>
+		<mpInitialConsume>70</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31357" toLevel="1" name="Blood Requiem - Not Used">
@@ -4302,7 +4452,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>711</effectPoint>
 		<hitTime>3000</hitTime>
-		<mpConsume>342</mpConsume>
+		<mpConsume>272</mpConsume>
+		<mpInitialConsume>70</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31358" toLevel="2" name="Deep Crazy Nocturne - Obscuration - Not Used">
@@ -4313,10 +4464,16 @@
 		<coolTime>500</coolTime>
 		<effectPoint>709</effectPoint>
 		<hitTime>3000</hitTime>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">1032</value>
-			<value level="2">1192</value>
+			<value level="1">826</value>
+			<value level="2">954</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">206</value>
+			<value level="2">238</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31359" toLevel="2" name="Deep Crazy Nocturne - Not Used">
@@ -4327,10 +4484,16 @@
 		<coolTime>500</coolTime>
 		<effectPoint>709</effectPoint>
 		<hitTime>3000</hitTime>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">1032</value>
-			<value level="2">1192</value>
+			<value level="1">826</value>
+			<value level="2">954</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">206</value>
+			<value level="2">238</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31360" toLevel="1" name="Battle Rhapsody - Obscuration - Not Used">
@@ -4400,7 +4563,10 @@
 		<coolTime>500</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>3000</hitTime>
-		<mpConsume>916</mpConsume>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>734</mpConsume>
+		<mpInitialConsume>182</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31361" toLevel="1" name="Battle Rhapsody - Not Used">
@@ -4480,10 +4646,12 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>3000</hitTime>
 		<isMagic>22</isMagic>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>89</magicLevel>
-		<mpConsume>916</mpConsume>
-		<mpInitialConsume>183</mpInitialConsume>
+		<mpConsume>734</mpConsume>
+		<mpInitialConsume>182</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<reuseDelayGroup>19439</reuseDelayGroup>
 		<conditions>
@@ -4799,7 +4967,7 @@
 				<attribute>FIRE,WATER,WIND,EARTH,HOLY,DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -4830,8 +4998,8 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</DERANGEMENT>
-				<PARALYZE>
+				</CONFUSION>
+				<DEBILITATION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -4862,8 +5030,8 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</PARALYZE>
-				<KNOCKDOWN>
+				</DEBILITATION>
+				<INFECTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -4894,7 +5062,71 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</KNOCKDOWN>
+				</INFECTION>
+				<STUPOR>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">0</value>
+					<value level="4">0</value>
+					<value level="5">0</value>
+					<value level="6">3</value>
+					<value level="7">6</value>
+					<value level="8">9</value>
+					<value level="9">12</value>
+					<value level="10">15</value>
+					<value level="11">15</value>
+					<value level="12">15</value>
+					<value level="13">15</value>
+					<value level="14">15</value>
+					<value level="15">15</value>
+					<value level="16">15</value>
+					<value level="17">15</value>
+					<value level="18">15</value>
+					<value level="19">15</value>
+					<value level="20">15</value>
+					<value level="21">15</value>
+					<value level="22">15</value>
+					<value level="23">15</value>
+					<value level="24">15</value>
+					<value level="25">15</value>
+					<value level="26">15</value>
+					<value level="27">15</value>
+					<value level="28">15</value>
+					<value level="29">15</value>
+					<value level="30">15</value>
+				</STUPOR>
+				<PETRIFICATION>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">0</value>
+					<value level="4">0</value>
+					<value level="5">0</value>
+					<value level="6">3</value>
+					<value level="7">6</value>
+					<value level="8">9</value>
+					<value level="9">12</value>
+					<value level="10">15</value>
+					<value level="11">15</value>
+					<value level="12">15</value>
+					<value level="13">15</value>
+					<value level="14">15</value>
+					<value level="15">15</value>
+					<value level="16">15</value>
+					<value level="17">15</value>
+					<value level="18">15</value>
+					<value level="19">15</value>
+					<value level="20">15</value>
+					<value level="21">15</value>
+					<value level="22">15</value>
+					<value level="23">15</value>
+					<value level="24">15</value>
+					<value level="25">15</value>
+					<value level="26">15</value>
+					<value level="27">15</value>
+					<value level="28">15</value>
+					<value level="29">15</value>
+					<value level="30">15</value>
+				</PETRIFICATION>
 				<PULL>
 					<value level="1">0</value>
 					<value level="2">0</value>
@@ -4927,7 +5159,7 @@
 					<value level="29">15</value>
 					<value level="30">15</value>
 				</PULL>
-				<AGGRESSION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -4958,8 +5190,8 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</AGGRESSION>
-				<HATE>
+				</OBSTRUCTION>
+				<DANGER_ZONE>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -4990,74 +5222,10 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</HATE>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">3</value>
-					<value level="7">6</value>
-					<value level="8">9</value>
-					<value level="9">12</value>
-					<value level="10">15</value>
-					<value level="11">15</value>
-					<value level="12">15</value>
-					<value level="13">15</value>
-					<value level="14">15</value>
-					<value level="15">15</value>
-					<value level="16">15</value>
-					<value level="17">15</value>
-					<value level="18">15</value>
-					<value level="19">15</value>
-					<value level="20">15</value>
-					<value level="21">15</value>
-					<value level="22">15</value>
-					<value level="23">15</value>
-					<value level="24">15</value>
-					<value level="25">15</value>
-					<value level="26">15</value>
-					<value level="27">15</value>
-					<value level="28">15</value>
-					<value level="29">15</value>
-					<value level="30">15</value>
-				</KNOCKBACK>
-				<ZONE>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">3</value>
-					<value level="7">6</value>
-					<value level="8">9</value>
-					<value level="9">12</value>
-					<value level="10">15</value>
-					<value level="11">15</value>
-					<value level="12">15</value>
-					<value level="13">15</value>
-					<value level="14">15</value>
-					<value level="15">15</value>
-					<value level="16">15</value>
-					<value level="17">15</value>
-					<value level="18">15</value>
-					<value level="19">15</value>
-					<value level="20">15</value>
-					<value level="21">15</value>
-					<value level="22">15</value>
-					<value level="23">15</value>
-					<value level="24">15</value>
-					<value level="25">15</value>
-					<value level="26">15</value>
-					<value level="27">15</value>
-					<value level="28">15</value>
-					<value level="29">15</value>
-					<value level="30">15</value>
-				</ZONE>
+				</DANGER_ZONE>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -5088,8 +5256,8 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</DERANGEMENT>
-				<PARALYZE>
+				</CONFUSION>
+				<DEBILITATION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -5120,8 +5288,8 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</PARALYZE>
-				<KNOCKDOWN>
+				</DEBILITATION>
+				<INFECTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -5152,7 +5320,71 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</KNOCKDOWN>
+				</INFECTION>
+				<STUPOR>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">0</value>
+					<value level="4">0</value>
+					<value level="5">0</value>
+					<value level="6">3</value>
+					<value level="7">6</value>
+					<value level="8">9</value>
+					<value level="9">12</value>
+					<value level="10">15</value>
+					<value level="11">15</value>
+					<value level="12">15</value>
+					<value level="13">15</value>
+					<value level="14">15</value>
+					<value level="15">15</value>
+					<value level="16">15</value>
+					<value level="17">15</value>
+					<value level="18">15</value>
+					<value level="19">15</value>
+					<value level="20">15</value>
+					<value level="21">15</value>
+					<value level="22">15</value>
+					<value level="23">15</value>
+					<value level="24">15</value>
+					<value level="25">15</value>
+					<value level="26">15</value>
+					<value level="27">15</value>
+					<value level="28">15</value>
+					<value level="29">15</value>
+					<value level="30">15</value>
+				</STUPOR>
+				<PETRIFICATION>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">0</value>
+					<value level="4">0</value>
+					<value level="5">0</value>
+					<value level="6">3</value>
+					<value level="7">6</value>
+					<value level="8">9</value>
+					<value level="9">12</value>
+					<value level="10">15</value>
+					<value level="11">15</value>
+					<value level="12">15</value>
+					<value level="13">15</value>
+					<value level="14">15</value>
+					<value level="15">15</value>
+					<value level="16">15</value>
+					<value level="17">15</value>
+					<value level="18">15</value>
+					<value level="19">15</value>
+					<value level="20">15</value>
+					<value level="21">15</value>
+					<value level="22">15</value>
+					<value level="23">15</value>
+					<value level="24">15</value>
+					<value level="25">15</value>
+					<value level="26">15</value>
+					<value level="27">15</value>
+					<value level="28">15</value>
+					<value level="29">15</value>
+					<value level="30">15</value>
+				</PETRIFICATION>
 				<PULL>
 					<value level="1">0</value>
 					<value level="2">0</value>
@@ -5185,7 +5417,7 @@
 					<value level="29">15</value>
 					<value level="30">15</value>
 				</PULL>
-				<AGGRESSION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -5216,8 +5448,8 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</AGGRESSION>
-				<HATE>
+				</OBSTRUCTION>
+				<DANGER_ZONE>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -5248,71 +5480,7 @@
 					<value level="28">15</value>
 					<value level="29">15</value>
 					<value level="30">15</value>
-				</HATE>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">3</value>
-					<value level="7">6</value>
-					<value level="8">9</value>
-					<value level="9">12</value>
-					<value level="10">15</value>
-					<value level="11">15</value>
-					<value level="12">15</value>
-					<value level="13">15</value>
-					<value level="14">15</value>
-					<value level="15">15</value>
-					<value level="16">15</value>
-					<value level="17">15</value>
-					<value level="18">15</value>
-					<value level="19">15</value>
-					<value level="20">15</value>
-					<value level="21">15</value>
-					<value level="22">15</value>
-					<value level="23">15</value>
-					<value level="24">15</value>
-					<value level="25">15</value>
-					<value level="26">15</value>
-					<value level="27">15</value>
-					<value level="28">15</value>
-					<value level="29">15</value>
-					<value level="30">15</value>
-				</KNOCKBACK>
-				<ZONE>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">3</value>
-					<value level="7">6</value>
-					<value level="8">9</value>
-					<value level="9">12</value>
-					<value level="10">15</value>
-					<value level="11">15</value>
-					<value level="12">15</value>
-					<value level="13">15</value>
-					<value level="14">15</value>
-					<value level="15">15</value>
-					<value level="16">15</value>
-					<value level="17">15</value>
-					<value level="18">15</value>
-					<value level="19">15</value>
-					<value level="20">15</value>
-					<value level="21">15</value>
-					<value level="22">15</value>
-					<value level="23">15</value>
-					<value level="24">15</value>
-					<value level="25">15</value>
-					<value level="26">15</value>
-					<value level="27">15</value>
-					<value level="28">15</value>
-					<value level="29">15</value>
-					<value level="30">15</value>
-				</ZONE>
+				</DANGER_ZONE>
 			</effect>
 			<effect name="CriticalRate">
 				<amount>
@@ -5548,11 +5716,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">270</value>
-			<value level="2">313</value>
-			<value level="3">270</value>
+			<value level="1">215</value>
+			<value level="2">249</value>
+			<value level="3">215</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">55</value>
+			<value level="2">64</value>
+			<value level="3">55</value>
+		</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="31367" toLevel="3" name="Prophecy of Might - Not Used">
@@ -5624,11 +5799,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">270</value>
-			<value level="2">313</value>
-			<value level="3">270</value>
+			<value level="1">215</value>
+			<value level="2">249</value>
+			<value level="3">215</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">55</value>
+			<value level="2">64</value>
+			<value level="3">55</value>
+		</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="31368" toLevel="3" name="Chant of Bison - Obscuration - Not Used">
@@ -5700,11 +5882,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">332</value>
-			<value level="2">385</value>
-			<value level="3">332</value>
+			<value level="1">266</value>
+			<value level="2">308</value>
+			<value level="3">266</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">66</value>
+			<value level="2">77</value>
+			<value level="3">66</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31369" toLevel="3" name="Chant of Bison - Not Used">
@@ -5776,11 +5965,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">332</value>
-			<value level="2">385</value>
-			<value level="3">332</value>
+			<value level="1">266</value>
+			<value level="2">308</value>
+			<value level="3">266</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">66</value>
+			<value level="2">77</value>
+			<value level="3">66</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31370" toLevel="3" name="Song of Assault - Obscuration - Not Used">
@@ -5852,11 +6048,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">140</value>
-			<value level="2">162</value>
-			<value level="3">140</value>
+			<value level="1">112</value>
+			<value level="2">129</value>
+			<value level="3">112</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">33</value>
+			<value level="3">28</value>
+		</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="31371" toLevel="3" name="Song of Assault - Not Used">
@@ -5928,11 +6131,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">140</value>
-			<value level="2">162</value>
-			<value level="3">140</value>
+			<value level="1">112</value>
+			<value level="2">129</value>
+			<value level="3">112</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">33</value>
+			<value level="3">28</value>
+		</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="31372" toLevel="3" name="Crippling Dance - Obscuration - Not Used">
@@ -6004,11 +6214,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">140</value>
-			<value level="2">162</value>
-			<value level="3">140</value>
+			<value level="1">112</value>
+			<value level="2">129</value>
+			<value level="3">112</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">33</value>
+			<value level="3">28</value>
+		</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="31373" toLevel="3" name="Crippling Dance - Not Used">
@@ -6080,11 +6297,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">140</value>
-			<value level="2">162</value>
-			<value level="3">140</value>
+			<value level="1">112</value>
+			<value level="2">129</value>
+			<value level="3">112</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">33</value>
+			<value level="3">28</value>
+		</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="31374" toLevel="3" name="Victories of Pa'agrio - Obscuration - Not Used">
@@ -6096,11 +6320,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>120</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">332</value>
-			<value level="2">385</value>
-			<value level="3">438</value>
+			<value level="1">266</value>
+			<value level="2">308</value>
+			<value level="3">350</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">66</value>
+			<value level="2">77</value>
+			<value level="3">88</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31375" toLevel="3" name="Victories of Pa'agrio - Not Used">
@@ -6112,11 +6343,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>120</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">332</value>
-			<value level="2">385</value>
-			<value level="3">438</value>
+			<value level="1">266</value>
+			<value level="2">308</value>
+			<value level="3">350</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">66</value>
+			<value level="2">77</value>
+			<value level="3">88</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31376" toLevel="3" name="Victories of Pa'agrio - Obscuration - Not Used">
@@ -6128,11 +6366,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>120</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">332</value>
-			<value level="2">385</value>
-			<value level="3">438</value>
+			<value level="1">266</value>
+			<value level="2">308</value>
+			<value level="3">350</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">66</value>
+			<value level="2">77</value>
+			<value level="3">88</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31377" toLevel="3" name="Victories of Pa'agrio - Not Used">
@@ -6144,11 +6389,18 @@
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>120</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">332</value>
-			<value level="2">385</value>
-			<value level="3">438</value>
+			<value level="1">266</value>
+			<value level="2">308</value>
+			<value level="3">350</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">66</value>
+			<value level="2">77</value>
+			<value level="3">88</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="31378" toLevel="5" name="Light Conviction">
@@ -6404,7 +6656,8 @@
 		<isSharedWithSummon>false</isSharedWithSummon>
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>66</mpConsume>
+		<mpConsume>53</mpConsume>
+		<mpInitialConsume>13</mpInitialConsume>
 		<reuseDelay>
 			<value level="1">300000</value>
 			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1020">{base - (subIndex * 1000)}</value>
@@ -6650,6 +6903,7 @@
 		<magicLevel>120</magicLevel>
 		<mpConsume>368</mpConsume>
 		<reuseDelay>300000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -6700,6 +6954,7 @@
 		<magicLevel>120</magicLevel>
 		<mpConsume>368</mpConsume>
 		<reuseDelay>300000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -7222,6 +7477,8 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>120</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PveMagicalSkillDefenceBonus">
 				<amount>-6</amount>

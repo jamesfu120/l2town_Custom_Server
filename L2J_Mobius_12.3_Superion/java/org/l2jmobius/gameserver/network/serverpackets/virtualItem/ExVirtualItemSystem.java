@@ -20,69 +20,111 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets.virtualItem;
 
-import java.util.List;
+import java.util.Collection;
+import java.util.Map;
+import java.util.logging.Logger;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
+import org.l2jmobius.gameserver.data.holders.VirtualItemHolder;
+import org.l2jmobius.gameserver.data.xml.VirtualItemData;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
-import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager.Entry;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
- * @author CostyKiller, Notorion
+ * Answers a {@code RequestExVirtualItemSystem} with the state of the system for a player.<br>
+ * It carries the points, the selection the client asked about and every virtual item the player currently carries.
+ * @author CostyKiller
  */
 public class ExVirtualItemSystem extends ServerPacket
 {
-	private final Player _player;
+	private static final Logger LOGGER = Logger.getLogger(ExVirtualItemSystem.class.getName());
+	
 	private final int _type;
+	private final boolean _result;
+	private final int _remainingTime;
+	private final int _acquiredPoints;
+	private final int _usedPoints;
+	private final int _bonusPoints;
+	private final int _maxPoints;
 	private final int _selectIndexMain;
 	private final int _selectIndexSub;
-	private final long _selectSlot;
-	private final List<Entry> _active;
-	private final int _used;
+	private final int _selectSlot;
+	private final Collection<VirtualItemHolder> _virtualItems;
+	private final Map<Integer, Integer> _slotIndexes;
 	
-	public ExVirtualItemSystem(Player player, int type, int selectIndexMain, int selectIndexSub, long selectSlot)
+	/**
+	 * Constructs a new {@code ExVirtualItemSystem} packet.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param type The type of the request being answered.
+	 * @param result The result of the request, shown by the client.
+	 * @param selectIndexMain The main selection index the client sent.
+	 * @param selectIndexSub The sub selection index the client sent.
+	 * @param selectSlot The window slot the client sent.
+	 * @param virtualItems The virtual items the player currently carries.
+	 * @param slotIndexes The window slot each of those virtual items sits in, mapped by category.
+	 */
+	public ExVirtualItemSystem(Player player, int type, boolean result, int selectIndexMain, int selectIndexSub, int selectSlot, Collection<VirtualItemHolder> virtualItems, Map<Integer, Integer> slotIndexes)
 	{
-		_player = player;
+		final PlayerVariables variables = player.getVariables();
 		_type = type;
+		_result = result;
+		_remainingTime = VirtualItemData.getInstance().getEventRemainingTime();
+		_acquiredPoints = variables.getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0);
+		_usedPoints = variables.getInt(PlayerVariables.ILLUSORY_POINTS_USED, 0);
+		_bonusPoints = variables.getInt(PlayerVariables.ILLUSORY_POINTS_BONUS, 0);
+		_maxPoints = IllusoryEquipmentConfig.getPointsLimit(player.getLevel());
 		_selectIndexMain = selectIndexMain;
 		_selectIndexSub = selectIndexSub;
 		_selectSlot = selectSlot;
-		_active = IllusoryEquipmentManager.getInstance().getActiveEntries(player);
-		_used = IllusoryEquipmentManager.getInstance().getUsedPoints(player);
+		_virtualItems = virtualItems;
+		_slotIndexes = slotIndexes;
 	}
 	
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
+		final int size = _virtualItems.size();
+		final boolean debug = IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DEBUG_ENABLED;
 		ServerPackets.EX_VIRTUALITEM_SYSTEM.writeId(this, buffer);
-		final int acquired = _player.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0);
-		final int cap = IllusoryEquipmentManager.getInstance().getPointCap(_player);
-		
-		buffer.writeByte(_type);
-		buffer.writeByte(true);
-		buffer.writeInt(IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DURATION * 2592000);
-		buffer.writeInt(Math.min(acquired, cap));
-		buffer.writeInt(_used);
-		buffer.writeInt(_selectIndexMain);
-		buffer.writeInt(_selectIndexSub);
-		buffer.writeLong(_selectSlot);
-		buffer.writeInt(_active.size());
-		for (Entry e : _active)
+		buffer.writeByte(_type); // var int cType;
+		buffer.writeByte(_result); // var int cResult;
+		buffer.writeInt(_remainingTime); // var int nEndTime; seconds the window counts down from.
+		buffer.writeInt(_acquiredPoints); // var int nTotalGetVISPoint;
+		buffer.writeInt(_usedPoints); // var int nTotalUsedVISPoint;
+		buffer.writeInt(_maxPoints + _bonusPoints); // var int nVISMaxPoint; the whole allowance, since this client has no separate field for the bonus.
+		buffer.writeInt(_selectIndexMain); // var int nSelectIndexMain;
+		buffer.writeInt(_selectIndexSub); // var int nSelectIndexSub;
+		buffer.writeInt(_selectSlot); // var int nSelectSlot;
+		buffer.writeInt(size); // var int lstVISItemInfoList size;
+		if (debug)
 		{
-			buffer.writeInt(e.main);
-			buffer.writeInt(e.sub);
-			buffer.writeInt(e.slot);
-			buffer.writeInt(e.cost);
-			buffer.writeInt(e.itemId);
-			buffer.writeInt(e.enchant);
+			LOGGER.info("IllusoryEquipment: sending cType=" + _type + " cResult=" + _result + " nEndTime=" + _remainingTime + " nTotalGetVISPoint=" + _acquiredPoints + " nTotalUsedVISPoint=" + _usedPoints + " nVISMaxPoint=" + (_maxPoints + _bonusPoints) + " nSelectIndexMain=" + _selectIndexMain + " nSelectIndexSub=" + _selectIndexSub + " nSelectSlot=" + _selectSlot + " list size=" + size);
 		}
 		
-		_player.sendPacket(new ExVirtualItemSystemBaseInfo(_player));
-		_player.sendPacket(new ExVirtualItemSystemPointInfo(_player, cap - _used));
+		for (VirtualItemHolder virtualItem : _virtualItems)
+		{
+			final int indexMain = virtualItem.getIndexMain();
+			final int indexSub = virtualItem.getIndexSub();
+			final int cost = VirtualItemData.getInstance().getTotalCost(virtualItem);
+			final int itemId = virtualItem.getItemId();
+			final int enchant = virtualItem.getEnchant();
+			final Integer slotIndex = _slotIndexes.get(Integer.valueOf(indexMain));
+			final int slot = slotIndex == null ? 0 : slotIndex.intValue();
+			buffer.writeInt(indexMain); // var int nIndexMain;
+			buffer.writeInt(indexSub); // var int nIndexSub;
+			buffer.writeInt(slot); // var int nSlot; the window slot, not the body part.
+			buffer.writeInt(cost); // var int nCostVISPoint;
+			buffer.writeInt(itemId); // var int nItemClass;
+			buffer.writeInt(enchant); // var int nEnchant;
+			
+			if (debug)
+			{
+				LOGGER.info("IllusoryEquipment: entry nIndexMain=" + indexMain + " nIndexSub=" + indexSub + " nSlot=" + slot + " nCostVISPoint=" + cost + " nItemClass=" + itemId + " nEnchant=" + enchant);
+			}
+		}
 	}
 }

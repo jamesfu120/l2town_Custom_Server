@@ -133,6 +133,11 @@ public class Q00334_TheWishingPotion extends Quest
 		{
 			case "30738-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() <= 29))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ALCHEMY_TEXT_ID, 1);
 				break;
@@ -370,13 +375,13 @@ public class Q00334_TheWishingPotion extends Quest
 						htmltext = "30738-11.htm";
 					}
 				}
-				else if ((cond == 1) && (getQuestItemsCount(player, ALCHEMY_TEXT_ID) == 1))
+				else if ((cond == 1) && (getQuestItemsCount(player, ALCHEMY_TEXT_ID) >= 1))
 				{
 					htmltext = "30738-04.htm";
 				}
 				else if (cond == 2)
 				{
-					if ((getQuestItemsCount(player, SECRET_BOOK_ID) == 1) && (getQuestItemsCount(player, ALCHEMY_TEXT_ID) == 1))
+					if ((getQuestItemsCount(player, SECRET_BOOK_ID) >= 1) && (getQuestItemsCount(player, ALCHEMY_TEXT_ID) >= 1))
 					{
 						htmltext = "30738-05.htm";
 					}
@@ -554,7 +559,7 @@ public class Q00334_TheWishingPotion extends Quest
 	
 	public boolean checkIngr(QuestState st, Player player)
 	{
-		if ((getQuestItemsCount(player, AMBER_SCALE_ID) == 1) && (getQuestItemsCount(player, WIND_SOULSTONE_ID) == 1) && (getQuestItemsCount(player, GLASS_EYE_ID) == 1) && (getQuestItemsCount(player, HORROR_ECTOPLASM_ID) == 1) && (getQuestItemsCount(player, SILENOS_HORN_ID) == 1) && (getQuestItemsCount(player, ANT_SOLDIER_APHID_ID) == 1) && (getQuestItemsCount(player, TYRANTS_CHITIN_ID) == 1) && (getQuestItemsCount(player, BUGBEAR_BLOOD_ID) == 1))
+		if ((getQuestItemsCount(player, AMBER_SCALE_ID) >= 1) && (getQuestItemsCount(player, WIND_SOULSTONE_ID) >= 1) && (getQuestItemsCount(player, GLASS_EYE_ID) >= 1) && (getQuestItemsCount(player, HORROR_ECTOPLASM_ID) >= 1) && (getQuestItemsCount(player, SILENOS_HORN_ID) >= 1) && (getQuestItemsCount(player, ANT_SOLDIER_APHID_ID) >= 1) && (getQuestItemsCount(player, TYRANTS_CHITIN_ID) >= 1) && (getQuestItemsCount(player, BUGBEAR_BLOOD_ID) >= 1))
 		{
 			st.setCond(4, true);
 			return true;

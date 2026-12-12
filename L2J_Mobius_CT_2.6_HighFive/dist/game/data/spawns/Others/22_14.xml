@@ -1,655 +1,1684 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="schuttgart14_2214_01">
+		<territories>
+			<territory name="schuttgart14_2214_01" minZ="-4350" maxZ="-3950">
+				<node x="90451" y="-128694" />
+				<node x="90897" y="-129200" />
+				<node x="91215" y="-128816" />
+				<node x="91451" y="-128910" />
+				<node x="91271" y="-129380" />
+				<node x="91844" y="-129345" />
+				<node x="92400" y="-128726" />
+				<node x="91337" y="-127982" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_02">
+		<territories>
+			<territory name="schuttgart14_2214_02" minZ="-4434" maxZ="-3934">
+				<node x="91923" y="-128332" />
+				<node x="92674" y="-128829" />
+				<node x="93448" y="-128481" />
+				<node x="93577" y="-127631" />
+				<node x="93430" y="-126845" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_03">
+		<territories>
+			<territory name="schuttgart14_2214_03" minZ="-4354" maxZ="-3854">
+				<node x="92137" y="-126786" />
+				<node x="91073" y="-127740" />
+				<node x="91860" y="-128311" />
+				<node x="92842" y="-127394" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_04">
+		<territories>
+			<territory name="schuttgart14_2214_04" minZ="-4354" maxZ="-3854">
+				<node x="91917" y="-126010" />
+				<node x="91750" y="-126417" />
+				<node x="92854" y="-127370" />
+				<node x="93436" y="-126786" />
+				<node x="92543" y="-125881" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_05">
+		<territories>
+			<territory name="schuttgart14_2214_05" minZ="-4350" maxZ="-3850">
+				<node x="91133" y="-126404" />
+				<node x="90846" y="-126518" />
+				<node x="91228" y="-127533" />
+				<node x="91895" y="-125978" />
+				<node x="91041" y="-125983" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_06">
+		<territories>
+			<territory name="schuttgart14_2214_06" minZ="-4326" maxZ="-3926">
+				<node x="90185" y="-126729" />
+				<node x="89695" y="-127697" />
+				<node x="90242" y="-128245" />
+				<node x="91228" y="-127573" />
+				<node x="90651" y="-126086" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_07">
+		<territories>
+			<territory name="schuttgart14_2214_07" minZ="-4538" maxZ="-4138">
+				<node x="84948" y="-122423" />
+				<node x="84388" y="-122778" />
+				<node x="85869" y="-123907" />
+				<node x="86654" y="-123522" />
+				<node x="86167" y="-122367" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_08">
+		<territories>
+			<territory name="schuttgart14_2214_08" minZ="-4558" maxZ="-4158">
+				<node x="85470" y="-121851" />
+				<node x="85903" y="-121961" />
+				<node x="85801" y="-122364" />
+				<node x="86491" y="-122306" />
+				<node x="86875" y="-121907" />
+				<node x="85780" y="-121205" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_09">
+		<territories>
+			<territory name="schuttgart14_2214_09" minZ="-4454" maxZ="-4054">
+				<node x="87884" y="-120880" />
+				<node x="86515" y="-122320" />
+				<node x="87175" y="-123218" />
+				<node x="88049" y="-122693" />
+				<node x="88157" y="-121820" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="1" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="1" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_10">
+		<territories>
+			<territory name="schuttgart14_2214_10" minZ="-4570" maxZ="-4170">
+				<node x="86526" y="-121018" />
+				<node x="86205" y="-121451" />
+				<node x="86893" y="-121895" />
+				<node x="87862" y="-120853" />
+				<node x="86434" y="-120717" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_11">
+		<territories>
+			<territory name="schuttgart14_2214_11" minZ="-4470" maxZ="-4070">
+				<node x="86386" y="-119576" />
+				<node x="85659" y="-119771" />
+				<node x="85854" y="-120643" />
+				<node x="87880" y="-120833" />
+				<node x="87278" y="-120031" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_12">
+		<territories>
+			<territory name="schuttgart14_2214_12" minZ="-4490" maxZ="-4090">
+				<node x="85232" y="-119848" />
+				<node x="84499" y="-120483" />
+				<node x="84263" y="-122287" />
+				<node x="85332" y="-122349" />
+				<node x="85470" y="-121780" />
+				<node x="85916" y="-120872" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_13">
+		<territories>
+			<territory name="schuttgart14_2214_13" minZ="-4686" maxZ="-4286">
+				<node x="92653" y="-122399" />
+				<node x="92601" y="-122775" />
+				<node x="94087" y="-123462" />
+				<node x="94125" y="-121496" />
+				<node x="93284" y="-121438" />
+				<node x="93070" y="-122163" />
+				<node x="92566" y="-121898" />
+				<node x="92296" y="-122288" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_14">
+		<territories>
+			<territory name="schuttgart14_2214_14" minZ="-4702" maxZ="-4302">
+				<node x="94325" y="-122820" />
+				<node x="94524" y="-123420" />
+				<node x="95868" y="-122618" />
+				<node x="94152" y="-121469" />
+				<node x="94135" y="-122881" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_15">
+		<territories>
+			<territory name="schuttgart14_2214_15" minZ="-4650" maxZ="-4250">
+				<node x="95477" y="-122333" />
+				<node x="95701" y="-122044" />
+				<node x="96112" y="-122288" />
+				<node x="96549" y="-121400" />
+				<node x="95884" y="-121598" />
+				<node x="95788" y="-121302" />
+				<node x="94190" y="-121459" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_16">
+		<territories>
+			<territory name="schuttgart14_2214_16" minZ="-4670" maxZ="-4270">
+				<node x="96087" y="-121042" />
+				<node x="96236" y="-121426" />
+				<node x="96572" y="-121357" />
+				<node x="96435" y="-120819" />
+				<node x="96044" y="-120506" />
+				<node x="94714" y="-120846" />
+				<node x="95161" y="-121327" />
+				<node x="95715" y="-121271" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_17">
+		<territories>
+			<territory name="schuttgart14_2214_17" minZ="-4726" maxZ="-4326">
+				<node x="94065" y="-119499" />
+				<node x="95049" y="-120433" />
+				<node x="95862" y="-119972" />
+				<node x="95380" y="-118968" />
+				<node x="94916" y="-118824" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="3" respawnTime="20sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_18">
+		<territories>
+			<territory name="schuttgart14_2214_18" minZ="-4634" maxZ="-4234">
+				<node x="93032" y="-118456" />
+				<node x="92394" y="-119755" />
+				<node x="93436" y="-120393" />
+				<node x="94076" y="-119396" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="4" respawnTime="20sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_19">
+		<territories>
+			<territory name="schuttgart14_2214_19" minZ="-4618" maxZ="-4218">
+				<node x="92228" y="-120319" />
+				<node x="91775" y="-121186" />
+				<node x="92266" y="-122299" />
+				<node x="93254" y="-120668" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_20">
+		<territories>
+			<territory name="schuttgart14_2214_20" minZ="-4630" maxZ="-4230">
+				<node x="94033" y="-119505" />
+				<node x="92868" y="-121362" />
+				<node x="94044" y="-121462" />
+				<node x="95094" y="-121320" />
+				<node x="94524" y="-120665" />
+				<node x="94818" y="-120261" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22801" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Cruel Pincer Golem -->
+		<npc id="22804" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Horrifying Jackhammer Golem -->
+		<npc id="22807" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_21">
+		<territories>
+			<territory name="schuttgart14_2214_21" minZ="-3946" maxZ="-3246">
+				<node x="88057" y="-118853" />
+				<node x="89093" y="-119711" />
+				<node x="89782" y="-118320" />
+				<node x="89463" y="-117389" />
+			</territory>
+		</territories>
+		<npc id="22807" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_22">
+		<territories>
+			<territory name="schuttgart14_2214_22" minZ="-3663" maxZ="-3063">
+				<node x="86202" y="-116990" />
+				<node x="87991" y="-118869" />
+				<node x="89248" y="-117249" />
+				<node x="86992" y="-116224" />
+			</territory>
+		</territories>
+		<npc id="22807" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+		<npc id="22810" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+	</spawn>
+	<spawn name="schuttgart14_2214_24">
+		<territories>
+			<territory name="schuttgart14_2214_24" minZ="-3428" maxZ="-2528">
+				<node x="86328" y="-113875" />
+				<node x="87445" y="-114626" />
+				<node x="88557" y="-113358" />
+				<node x="86605" y="-111884" />
+				<node x="85580" y="-112692" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+		<npc id="22809" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+	</spawn>
+	<spawn name="schuttgart14_2214_25">
+		<territories>
+			<territory name="schuttgart14_2214_25" minZ="-3472" maxZ="-2672">
+				<node x="89957" y="-113621" />
+				<node x="89140" y="-112735" />
+				<node x="87475" y="-114649" />
+				<node x="89072" y="-115086" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+		<npc id="22809" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+	</spawn>
+	<spawn name="schuttgart14_2214_26">
+		<territories>
+			<territory name="schuttgart14_2214_26" minZ="-3516" maxZ="-2716">
+				<node x="89970" y="-113642" />
+				<node x="89133" y="-115083" />
+				<node x="89984" y="-115622" />
+				<node x="91440" y="-114928" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+		<npc id="22809" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+	</spawn>
+	<spawn name="schuttgart14_2214_27">
+		<territories>
+			<territory name="schuttgart14_2214_27" minZ="-3584" maxZ="-2884">
+				<node x="92755" y="-114350" />
+				<node x="92337" y="-112414" />
+				<node x="90115" y="-113699" />
+				<node x="91481" y="-114937" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+		<npc id="22809" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+	</spawn>
+	<spawn name="schuttgart14_2214_28">
+		<territories>
+			<territory name="schuttgart14_2214_28" minZ="-3480" maxZ="-2780">
+				<node x="92289" y="-112379" />
+				<node x="91461" y="-111813" />
+				<node x="89553" y="-112147" />
+				<node x="89131" y="-112679" />
+				<node x="90066" y="-113679" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+		<npc id="22809" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+	</spawn>
+	<spawn name="schuttgart14_2214_29">
+		<territories>
+			<territory name="schuttgart14_2214_29" minZ="-3412" maxZ="-2412">
+				<node x="86639" y="-111869" />
+				<node x="88582" y="-113340" />
+				<node x="89497" y="-112167" />
+				<node x="87837" y="-110895" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22807" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+		<npc id="22809" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+	</spawn>
+	<spawn name="schuttgart14_2214_95">
+		<territories>
+			<territory name="schuttgart14_2214_95" minZ="-3918" maxZ="-3518">
+				<node x="86164" y="-125939" />
+				<node x="87679" y="-126082" />
+				<node x="88580" y="-125517" />
+				<node x="89301" y="-124338" />
+				<node x="88384" y="-124193" />
+				<node x="86883" y="-125040" />
+			</territory>
+		</territories>
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+		<npc id="22807" count="6" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+	</spawn>
+	<spawn name="schuttgart14_2214_96">
+		<territories>
+			<territory name="schuttgart14_2214_96" minZ="-3566" maxZ="-2966">
+				<node x="94914" y="-130462" />
+				<node x="95751" y="-130717" />
+				<node x="96867" y="-128005" />
+				<node x="96041" y="-127250" />
+			</territory>
+		</territories>
+		<npc id="22810" count="6" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="18917" count="1" respawnTime="100sec" respawnRandom="20sec" /> <!-- Pavel Safety Device -->
+	</spawn>
+	<spawn name="schuttgart16_2214_01m1">
+		<parameters>
+			<param name="GroupNum" value="1" />
+			<param name="my_trr" value="22_14_camp_01" />
+			<param name="my_area" value="22_14_camp_01" />
+			<param name="Spot1_x" value="71544" />
+			<param name="Spot1_y" value="-129400" />
+			<param name="Spot1_z" value="-3376" />
+			<param name="Spot1_dir" value="16472" />
+			<param name="Spot2_x" value="70954" />
+			<param name="Spot2_y" value="-128854" />
+			<param name="Spot2_z" value="-3376" />
+			<param name="Spot2_dir" value="16" />
+			<param name="Spot3_x" value="72145" />
+			<param name="Spot3_y" value="-128847" />
+			<param name="Spot3_z" value="-3376" />
+			<param name="Spot3_dir" value="32832" />
+			<param name="Spot4_x" value="71573" />
+			<param name="Spot4_y" value="-128309" />
+			<param name="Spot4_z" value="-3376" />
+			<param name="Spot4_dir" value="49152" />
+		</parameters>
+		<npc id="32656" x="71553" y="-128855" z="-3376" heading="16" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_02m1">
+		<parameters>
+			<param name="GroupNum" value="2" />
+			<param name="my_trr" value="22_14_camp_02" />
+			<param name="my_area" value="22_14_camp_02" />
+			<param name="Spot1_x" value="76147" />
+			<param name="Spot1_y" value="-128372" />
+			<param name="Spot1_z" value="-3168" />
+			<param name="Spot1_dir" value="16152" />
+			<param name="Spot2_x" value="75211" />
+			<param name="Spot2_y" value="-127441" />
+			<param name="Spot2_z" value="-3168" />
+			<param name="Spot2_dir" value="0" />
+			<param name="Spot3_x" value="77005" />
+			<param name="Spot3_y" value="-127406" />
+			<param name="Spot3_z" value="-3168" />
+			<param name="Spot3_dir" value="32784" />
+			<param name="Spot4_x" value="75965" />
+			<param name="Spot4_y" value="-126486" />
+			<param name="Spot4_z" value="-3168" />
+			<param name="Spot4_dir" value="49120" />
+		</parameters>
+		<npc id="32656" x="76154" y="-127437" z="-3168" heading="744" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_03m1">
+		<parameters>
+			<param name="GroupNum" value="3" />
+			<param name="my_trr" value="22_14_camp_03" />
+			<param name="my_area" value="22_14_camp_03" />
+			<param name="Spot1_x" value="70972" />
+			<param name="Spot1_y" value="-126429" />
+			<param name="Spot1_z" value="-3024" />
+			<param name="Spot1_dir" value="19208" />
+			<param name="Spot2_x" value="69916" />
+			<param name="Spot2_y" value="-125838" />
+			<param name="Spot2_z" value="-3024" />
+			<param name="Spot2_dir" value="2840" />
+			<param name="Spot3_x" value="71658" />
+			<param name="Spot3_y" value="-125459" />
+			<param name="Spot3_z" value="-3024" />
+			<param name="Spot3_dir" value="35136" />
+			<param name="Spot4_x" value="70605" />
+			<param name="Spot4_y" value="-124646" />
+			<param name="Spot4_z" value="-3024" />
+			<param name="Spot4_dir" value="52104" />
+		</parameters>
+		<npc id="32656" x="70821" y="-125606" z="-3024" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_04m1">
+		<parameters>
+			<param name="GroupNum" value="4" />
+			<param name="my_trr" value="22_14_camp_04" />
+			<param name="my_area" value="22_14_camp_04" />
+			<param name="Spot1_x" value="67283" />
+			<param name="Spot1_y" value="-123237" />
+			<param name="Spot1_z" value="-2928" />
+			<param name="Spot1_dir" value="12376" />
+			<param name="Spot2_x" value="66736" />
+			<param name="Spot2_y" value="-122007" />
+			<param name="Spot2_z" value="-2928" />
+			<param name="Spot2_dir" value="60576" />
+			<param name="Spot3_x" value="67894" />
+			<param name="Spot3_y" value="-121491" />
+			<param name="Spot3_z" value="-2928" />
+			<param name="Spot3_dir" value="43872" />
+			<param name="Spot4_x" value="68383" />
+			<param name="Spot4_y" value="-122754" />
+			<param name="Spot4_z" value="-2928" />
+			<param name="Spot4_dir" value="27904" />
+		</parameters>
+		<npc id="32656" x="67540" y="-122330" z="-2928" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_05m1">
+		<parameters>
+			<param name="GroupNum" value="5" />
+			<param name="my_trr" value="22_14_camp_05" />
+			<param name="my_area" value="22_14_camp_05" />
+			<param name="Spot1_x" value="74137" />
+			<param name="Spot1_y" value="-122733" />
+			<param name="Spot1_z" value="-3040" />
+			<param name="Spot1_dir" value="13272" />
+			<param name="Spot2_x" value="73289" />
+			<param name="Spot2_y" value="-121769" />
+			<param name="Spot2_z" value="-3040" />
+			<param name="Spot2_dir" value="1024" />
+			<param name="Spot3_x" value="75530" />
+			<param name="Spot3_y" value="-121477" />
+			<param name="Spot3_z" value="-3040" />
+			<param name="Spot3_dir" value="34424" />
+			<param name="Spot4_x" value="74117" />
+			<param name="Spot4_y" value="-120459" />
+			<param name="Spot4_z" value="-3040" />
+			<param name="Spot4_dir" value="52344" />
+		</parameters>
+		<npc id="32656" x="74378" y="-121639" z="-3040" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_06m1">
+		<parameters>
+			<param name="GroupNum" value="6" />
+			<param name="my_trr" value="22_14_camp_06" />
+			<param name="my_area" value="22_14_camp_06" />
+			<param name="Spot1_x" value="69731" />
+			<param name="Spot1_y" value="-119823" />
+			<param name="Spot1_z" value="-2528" />
+			<param name="Spot1_dir" value="16656" />
+			<param name="Spot2_x" value="69080" />
+			<param name="Spot2_y" value="-118977" />
+			<param name="Spot2_z" value="-2528" />
+			<param name="Spot2_dir" value="0" />
+			<param name="Spot3_x" value="71014" />
+			<param name="Spot3_y" value="-119027" />
+			<param name="Spot3_z" value="-2528" />
+			<param name="Spot3_dir" value="31904" />
+			<param name="Spot4_x" value="70300" />
+			<param name="Spot4_y" value="-117942" />
+			<param name="Spot4_z" value="-2528" />
+			<param name="Spot4_dir" value="46208" />
+		</parameters>
+		<npc id="32656" x="70076" y="-118960" z="-2528" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_07m1">
+		<parameters>
+			<param name="GroupNum" value="7" />
+			<param name="my_trr" value="22_14_camp_07" />
+			<param name="my_area" value="22_14_camp_07" />
+			<param name="Spot1_x" value="74312" />
+			<param name="Spot1_y" value="-117583" />
+			<param name="Spot1_z" value="-2288" />
+			<param name="Spot1_dir" value="15280" />
+			<param name="Spot2_x" value="73758" />
+			<param name="Spot2_y" value="-116945" />
+			<param name="Spot2_z" value="-2288" />
+			<param name="Spot2_dir" value="0" />
+			<param name="Spot3_x" value="74475" />
+			<param name="Spot3_y" value="-116260" />
+			<param name="Spot3_z" value="-2288" />
+			<param name="Spot3_dir" value="47456" />
+			<param name="Spot4_x" value="75058" />
+			<param name="Spot4_y" value="-116966" />
+			<param name="Spot4_z" value="-2288" />
+			<param name="Spot4_dir" value="30872" />
+		</parameters>
+		<npc id="32656" x="74373" y="-116917" z="-2288" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_08m1">
+		<parameters>
+			<param name="GroupNum" value="8" />
+			<param name="my_trr" value="22_14_camp_08" />
+			<param name="my_area" value="22_14_camp_08" />
+			<param name="Spot1_x" value="68104" />
+			<param name="Spot1_y" value="-117192" />
+			<param name="Spot1_z" value="-2176" />
+			<param name="Spot1_dir" value="15888" />
+			<param name="Spot2_x" value="69140" />
+			<param name="Spot2_y" value="-116464" />
+			<param name="Spot2_z" value="-2176" />
+			<param name="Spot2_dir" value="28952" />
+			<param name="Spot3_x" value="67311" />
+			<param name="Spot3_y" value="-116374" />
+			<param name="Spot3_z" value="-2152" />
+			<param name="Spot3_dir" value="1280" />
+			<param name="Spot4_x" value="68333" />
+			<param name="Spot4_y" value="-115015" />
+			<param name="Spot4_z" value="-2176" />
+			<param name="Spot4_dir" value="45136" />
+		</parameters>
+		<npc id="32656" x="68120" y="-116111" z="-2176" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_09m1">
+		<parameters>
+			<param name="GroupNum" value="9" />
+			<param name="my_trr" value="22_14_camp_09" />
+			<param name="my_area" value="22_14_camp_09" />
+			<param name="Spot1_x" value="68280" />
+			<param name="Spot1_y" value="-108129" />
+			<param name="Spot1_z" value="-1184" />
+			<param name="Spot1_dir" value="17992" />
+			<param name="Spot2_x" value="67062" />
+			<param name="Spot2_y" value="-107125" />
+			<param name="Spot2_z" value="-1184" />
+			<param name="Spot2_dir" value="64008" />
+			<param name="Spot3_x" value="67838" />
+			<param name="Spot3_y" value="-106143" />
+			<param name="Spot3_z" value="-1184" />
+			<param name="Spot3_dir" value="51232" />
+			<param name="Spot4_x" value="68893" />
+			<param name="Spot4_y" value="-106954" />
+			<param name="Spot4_z" value="-1184" />
+			<param name="Spot4_dir" value="36704" />
+		</parameters>
+		<npc id="32656" x="68089" y="-107238" z="-1184" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_01_n">
+		<territories>
+			<territory name="schuttgart16_2214_01_n" minZ="-3509" maxZ="-2909">
+				<node x="72163" y="-129099" />
+				<node x="72200" y="-128690" />
+				<node x="71550" y="-128840" />
+				<node x="70954" y="-129129" />
+				<node x="71326" y="-129461" />
+				<node x="71909" y="-129402" />
+			</territory>
+		</territories>
+		<npc id="22691" count="1" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22692" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_01_s">
+		<territories>
+			<territory name="schuttgart16_2214_01_s" minZ="-3486" maxZ="-2886">
+				<node x="70897" y="-128711" />
+				<node x="70943" y="-129119" />
+				<node x="71526" y="-128784" />
+				<node x="72202" y="-128683" />
+				<node x="71839" y="-128254" />
+				<node x="71328" y="-128257" />
+			</territory>
+		</territories>
+		<npc id="22691" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22698" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Archer -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_02_n">
+		<territories>
+			<territory name="schuttgart16_2214_02_n" minZ="-3354" maxZ="-2754">
+				<node x="76496" y="-128540" />
+				<node x="77056" y="-128044" />
+				<node x="77180" y="-127184" />
+				<node x="76792" y="-126540" />
+				<node x="75512" y="-128380" />
+			</territory>
+		</territories>
+		<npc id="22691" count="1" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_02_s">
+		<territories>
+			<territory name="schuttgart16_2214_02_s" minZ="-3274" maxZ="-2674">
+				<node x="75056" y="-127536" />
+				<node x="75492" y="-128372" />
+				<node x="76768" y="-126528" />
+				<node x="75916" y="-126304" />
+				<node x="75164" y="-126692" />
+			</territory>
+		</territories>
+		<npc id="22691" count="1" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+	</spawn>
+	<spawn name="schuttgart16_2214_03_n">
+		<territories>
+			<territory name="schuttgart16_2214_03_n" minZ="-3242" maxZ="-2642">
+				<node x="70550" y="-126682" />
+				<node x="71467" y="-126371" />
+				<node x="71799" y="-125481" />
+				<node x="69797" y="-125977" />
+			</territory>
+		</territories>
+		<npc id="22691" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22692" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_03_s">
+		<territories>
+			<territory name="schuttgart16_2214_03_s" minZ="-3242" maxZ="-2642">
+				<node x="69781" y="-125974" />
+				<node x="71808" y="-125461" />
+				<node x="71436" y="-124709" />
+				<node x="70572" y="-124477" />
+				<node x="69896" y="-125121" />
+			</territory>
+		</territories>
+		<npc id="22691" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22698" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Archer -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_04_n">
+		<territories>
+			<territory name="schuttgart16_2214_04_n" minZ="-3102" maxZ="-2502">
+				<node x="67237" y="-123405" />
+				<node x="68005" y="-123297" />
+				<node x="68520" y="-122769" />
+				<node x="68443" y="-121718" />
+				<node x="66568" y="-122945" />
+			</territory>
+		</territories>
+		<npc id="22692" count="4" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+	</spawn>
+	<spawn name="schuttgart16_2214_04_s">
+		<territories>
+			<territory name="schuttgart16_2214_04_s" minZ="-3102" maxZ="-2502">
+				<node x="66555" y="-122928" />
+				<node x="68435" y="-121713" />
+				<node x="67705" y="-121202" />
+				<node x="66854" y="-121362" />
+				<node x="66414" y="-122160" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+		<npc id="22696" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Shaman -->
+	</spawn>
+	<spawn name="schuttgart16_2214_05_n">
+		<territories>
+			<territory name="schuttgart16_2214_05_n" minZ="-3182" maxZ="-2582">
+				<node x="74350" y="-121545" />
+				<node x="72888" y="-122054" />
+				<node x="74092" y="-122942" />
+				<node x="75235" y="-122483" />
+				<node x="75900" y="-121410" />
+			</territory>
+		</territories>
+		<npc id="22692" count="4" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22696" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Shaman -->
+	</spawn>
+	<spawn name="schuttgart16_2214_05_s">
+		<territories>
+			<territory name="schuttgart16_2214_05_s" minZ="-3182" maxZ="-2582">
+				<node x="72986" y="-121007" />
+				<node x="72868" y="-122042" />
+				<node x="74281" y="-121534" />
+				<node x="75911" y="-121398" />
+				<node x="75145" y="-120613" />
+				<node x="74048" y="-120182" />
+			</territory>
+		</territories>
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+		<npc id="22696" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Shaman -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+		<npc id="22692" count="4" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_06_n">
+		<territories>
+			<territory name="schuttgart16_2214_06_n" minZ="-2758" maxZ="-2158">
+				<node x="69206" y="-119762" />
+				<node x="70093" y="-120105" />
+				<node x="71008" y="-119318" />
+				<node x="71154" y="-118851" />
+				<node x="70863" y="-117843" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22696" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Shaman -->
+	</spawn>
+	<spawn name="schuttgart16_2214_06_s">
+		<territories>
+			<territory name="schuttgart16_2214_06_s" minZ="-2758" maxZ="-2158">
+				<node x="69197" y="-119756" />
+				<node x="70851" y="-117835" />
+				<node x="69438" y="-117958" />
+				<node x="68901" y="-118972" />
+			</territory>
+		</territories>
+		<npc id="22691" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_07_n">
+		<territories>
+			<territory name="schuttgart16_2214_07_n" minZ="-2430" maxZ="-1830">
+				<node x="74535" y="-117611" />
+				<node x="75105" y="-117044" />
+				<node x="74823" y="-116307" />
+				<node x="74332" y="-116902" />
+				<node x="73950" y="-117572" />
+			</territory>
+		</territories>
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22692" count="4" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_07_s">
+		<territories>
+			<territory name="schuttgart16_2214_07_s" minZ="-2430" maxZ="-1830">
+				<node x="74347" y="-116858" />
+				<node x="74819" y="-116304" />
+				<node x="74296" y="-116209" />
+				<node x="73741" y="-116477" />
+				<node x="73742" y="-117094" />
+				<node x="73945" y="-117559" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+	</spawn>
+	<spawn name="schuttgart16_2214_08_n">
+		<territories>
+			<territory name="schuttgart16_2214_08_n" minZ="-2298" maxZ="-1698">
+				<node x="67749" y="-117307" />
+				<node x="68779" y="-117115" />
+				<node x="69321" y="-116311" />
+				<node x="68943" y="-115338" />
+				<node x="67023" y="-116766" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22694" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Ragna Orc Commander -->
+	</spawn>
+	<spawn name="schuttgart16_2214_08_s">
+		<territories>
+			<territory name="schuttgart16_2214_08_s" minZ="-2298" maxZ="-1698">
+				<node x="67009" y="-116748" />
+				<node x="68941" y="-115328" />
+				<node x="68243" y="-114868" />
+				<node x="67503" y="-114976" />
+				<node x="66927" y="-115897" />
+			</territory>
+		</territories>
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+	</spawn>
+	<spawn name="schuttgart16_2214_09_n">
+		<territories>
+			<territory name="schuttgart16_2214_09_n" minZ="-1326" maxZ="-726">
+				<node x="69061" y="-107164" />
+				<node x="68839" y="-106768" />
+				<node x="67974" y="-107271" />
+				<node x="67063" y="-107817" />
+				<node x="67702" y="-108273" />
+				<node x="68665" y="-108073" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22694" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Ragna Orc Commander -->
+	</spawn>
+	<spawn name="schuttgart16_2214_09_s">
+		<territories>
+			<territory name="schuttgart16_2214_09_s" minZ="-1326" maxZ="-726">
+				<node x="68634" y="-106361" />
+				<node x="67754" y="-106040" />
+				<node x="67104" y="-106621" />
+				<node x="66922" y="-107145" />
+				<node x="67051" y="-107803" />
+				<node x="68832" y="-106753" />
+			</territory>
+		</territories>
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+	</spawn>
+	<spawn name="schuttgart16_2214_21">
+		<territories>
+			<territory name="schuttgart16_2214_21" minZ="-3686" maxZ="-3086">
+				<node x="72392" y="-130748" />
+				<node x="74528" y="-130836" />
+				<node x="73812" y="-128676" />
+				<node x="71166" y="-129881" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_22">
+		<territories>
+			<territory name="schuttgart16_2214_22" minZ="-3664" maxZ="-3064">
+				<node x="71075" y="-129853" />
+				<node x="73795" y="-128646" />
+				<node x="73389" y="-127626" />
+				<node x="70089" y="-128476" />
+				<node x="70412" y="-129242" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_23">
+		<territories>
+			<territory name="schuttgart16_2214_23" minZ="-3612" maxZ="-3012">
+				<node x="70059" y="-128459" />
+				<node x="73381" y="-127607" />
+				<node x="73273" y="-126518" />
+				<node x="69730" y="-127185" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_24">
+		<territories>
+			<territory name="schuttgart16_2214_24" minZ="-3534" maxZ="-2934">
+				<node x="69688" y="-127172" />
+				<node x="73312" y="-126428" />
+				<node x="71320" y="-123764" />
+				<node x="68800" y="-125760" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_25">
+		<territories>
+			<territory name="schuttgart16_2214_25" minZ="-3478" maxZ="-2878">
+				<node x="68748" y="-125792" />
+				<node x="71300" y="-123760" />
+				<node x="71092" y="-121800" />
+				<node x="66688" y="-124148" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_26">
+		<territories>
+			<territory name="schuttgart16_2214_26" minZ="-3494" maxZ="-2894">
+				<node x="66644" y="-124140" />
+				<node x="71116" y="-121742" />
+				<node x="71235" y="-120431" />
+				<node x="65691" y="-120474" />
+				<node x="65690" y="-123190" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_27">
+		<territories>
+			<territory name="schuttgart16_2214_27" minZ="-3154" maxZ="-2554">
+				<node x="65732" y="-120336" />
+				<node x="71252" y="-120364" />
+				<node x="71356" y="-118612" />
+				<node x="70584" y="-116812" />
+				<node x="65869" y="-118536" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_28">
+		<territories>
+			<territory name="schuttgart16_2214_28" minZ="-2582" maxZ="-1982">
+				<node x="68316" y="-117616" />
+				<node x="70500" y="-116728" />
+				<node x="68260" y="-114188" />
+				<node x="67104" y="-114472" />
+				<node x="66692" y="-117104" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_29">
+		<territories>
+			<territory name="schuttgart16_2214_29" minZ="-2622" maxZ="-2022">
+				<node x="65596" y="-114984" />
+				<node x="68252" y="-114208" />
+				<node x="67480" y="-112500" />
+				<node x="67952" y="-110900" />
+				<node x="65600" y="-111780" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_30">
+		<territories>
+			<territory name="schuttgart16_2214_30" minZ="-3606" maxZ="-3006">
+				<node x="74992" y="-130844" />
+				<node x="76136" y="-130872" />
+				<node x="76152" y="-129764" />
+				<node x="75004" y="-129180" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_31">
+		<territories>
+			<territory name="schuttgart16_2214_31" minZ="-3574" maxZ="-2974">
+				<node x="75036" y="-129200" />
+				<node x="75900" y="-129616" />
+				<node x="76448" y="-128860" />
+				<node x="74412" y="-127932" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_32">
+		<territories>
+			<territory name="schuttgart16_2214_32" minZ="-3470" maxZ="-2870">
+				<node x="76432" y="-128816" />
+				<node x="77260" y="-128596" />
+				<node x="77580" y="-127136" />
+				<node x="77084" y="-126096" />
+				<node x="74471" y="-126444" />
+				<node x="74419" y="-127926" />
+				<node x="74419" y="-127926" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_33">
+		<territories>
+			<territory name="schuttgart16_2214_33" minZ="-3474" maxZ="-2874">
+				<node x="75012" y="-124796" />
+				<node x="76504" y="-124756" />
+				<node x="77256" y="-122572" />
+				<node x="72088" y="-122396" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_34">
+		<territories>
+			<territory name="schuttgart16_2214_34" minZ="-3374" maxZ="-2774">
+				<node x="72196" y="-122328" />
+				<node x="77108" y="-122464" />
+				<node x="76580" y="-120584" />
+				<node x="72690" y="-119928" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_35">
+		<territories>
+			<territory name="schuttgart16_2214_35" minZ="-3070" maxZ="-2470">
+				<node x="73658" y="-119430" />
+				<node x="76513" y="-119830" />
+				<node x="76335" y="-118498" />
+				<node x="75987" y="-117743" />
+				<node x="72854" y="-117829" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_36">
+		<territories>
+			<territory name="schuttgart16_2214_36" minZ="-2626" maxZ="-2026">
+				<node x="72558" y="-116865" />
+				<node x="73096" y="-117765" />
+				<node x="76016" y="-117706" />
+				<node x="75336" y="-116408" />
+				<node x="73933" y="-115824" />
+				<node x="73933" y="-115824" />
+				<node x="71514" y="-116057" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_37">
+		<territories>
+			<territory name="schuttgart16_2214_37" minZ="-2394" maxZ="-1794">
+				<node x="71484" y="-116029" />
+				<node x="73928" y="-115744" />
+				<node x="72912" y="-114000" />
+				<node x="70212" y="-114856" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_38">
+		<territories>
+			<territory name="schuttgart16_2214_38" minZ="-1918" maxZ="-1318">
+				<node x="66080" y="-109772" />
+				<node x="68164" y="-109308" />
+				<node x="69412" y="-107596" />
+				<node x="66200" y="-108120" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="3" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_39">
+		<territories>
+			<territory name="schuttgart16_2214_39" minZ="-1262" maxZ="-662">
+				<node x="66328" y="-108032" />
+				<node x="69388" y="-107596" />
+				<node x="70108" y="-105900" />
+				<node x="66484" y="-105788" />
+			</territory>
+		</territories>
+		<npc id="22701" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_40">
+		<territories>
+			<territory name="schuttgart16_2214_40" minZ="-1222" maxZ="-622">
+				<node x="66616" y="-105804" />
+				<node x="70088" y="-105912" />
+				<node x="70660" y="-105216" />
+				<node x="67932" y="-104412" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="3" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_41">
+		<territories>
+			<territory name="schuttgart16_2214_41" minZ="-1426" maxZ="-826">
+				<node x="70176" y="-107716" />
+				<node x="71544" y="-107424" />
+				<node x="71868" y="-105552" />
+				<node x="70636" y="-105172" />
+			</territory>
+		</territories>
+		<npc id="22701" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_42">
+		<territories>
+			<territory name="schuttgart16_2214_42" minZ="-1122" maxZ="-522">
+				<node x="69552" y="-104920" />
+				<node x="71856" y="-105580" />
+				<node x="72316" y="-104112" />
+				<node x="71112" y="-103256" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_61">
+		<territories>
+			<territory name="schuttgart16_2214_61" minZ="-3519" maxZ="-2919">
+				<node x="72168" y="-129117" />
+				<node x="72204" y="-128685" />
+				<node x="71840" y="-128240" />
+				<node x="71324" y="-128244" />
+				<node x="70896" y="-128712" />
+				<node x="70944" y="-129100" />
+				<node x="71348" y="-129452" />
+				<node x="71900" y="-129400" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_62">
+		<territories>
+			<territory name="schuttgart16_2214_62" minZ="-3342" maxZ="-2742">
+				<node x="77184" y="-127180" />
+				<node x="76764" y="-126524" />
+				<node x="75916" y="-126308" />
+				<node x="75176" y="-126700" />
+				<node x="75072" y="-127552" />
+				<node x="75484" y="-128376" />
+				<node x="76492" y="-128520" />
+				<node x="77052" y="-128036" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_63">
+		<territories>
+			<territory name="schuttgart16_2214_63" minZ="-3242" maxZ="-2642">
+				<node x="71464" y="-126372" />
+				<node x="71788" y="-125476" />
+				<node x="71416" y="-124724" />
+				<node x="70552" y="-124492" />
+				<node x="69876" y="-125136" />
+				<node x="69776" y="-125980" />
+				<node x="70556" y="-126688" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_64">
+		<territories>
+			<territory name="schuttgart16_2214_64" minZ="-3102" maxZ="-2502">
+				<node x="68524" y="-122780" />
+				<node x="68444" y="-121724" />
+				<node x="67708" y="-121192" />
+				<node x="66844" y="-121364" />
+				<node x="66404" y="-122176" />
+				<node x="66568" y="-122952" />
+				<node x="67232" y="-123400" />
+				<node x="68012" y="-123296" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_65">
+		<territories>
+			<territory name="schuttgart16_2214_65" minZ="-3202" maxZ="-2602">
+				<node x="75916" y="-121416" />
+				<node x="75136" y="-120628" />
+				<node x="74040" y="-120200" />
+				<node x="72960" y="-121040" />
+				<node x="72864" y="-122056" />
+				<node x="74087" y="-122960" />
+				<node x="75231" y="-122500" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_66">
+		<territories>
+			<territory name="schuttgart16_2214_66" minZ="-2758" maxZ="-2158">
+				<node x="69187" y="-119774" />
+				<node x="70093" y="-120120" />
+				<node x="71017" y="-119331" />
+				<node x="71171" y="-118853" />
+				<node x="70857" y="-117824" />
+				<node x="69432" y="-117941" />
+				<node x="68884" y="-118969" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_67">
+		<territories>
+			<territory name="schuttgart16_2214_67" minZ="-2466" maxZ="-1866">
+				<node x="75116" y="-117044" />
+				<node x="74824" y="-116300" />
+				<node x="74292" y="-116200" />
+				<node x="73732" y="-116476" />
+				<node x="73736" y="-117096" />
+				<node x="73952" y="-117580" />
+				<node x="74524" y="-117616" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_68">
+		<territories>
+			<territory name="schuttgart16_2214_68" minZ="-2298" maxZ="-1698">
+				<node x="69332" y="-116324" />
+				<node x="68952" y="-115328" />
+				<node x="68240" y="-114852" />
+				<node x="67500" y="-114968" />
+				<node x="66908" y="-115888" />
+				<node x="67004" y="-116766" />
+				<node x="67740" y="-117315" />
+				<node x="68774" y="-117127" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_69">
+		<territories>
+			<territory name="schuttgart16_2214_69" minZ="-1302" maxZ="-702">
+				<node x="68656" y="-108107" />
+				<node x="69063" y="-107170" />
+				<node x="68628" y="-106337" />
+				<node x="67744" y="-106032" />
+				<node x="67090" y="-106616" />
+				<node x="66910" y="-107145" />
+				<node x="67038" y="-107810" />
+				<node x="67700" y="-108282" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart21_2214_31">
+		<territories>
+			<territory name="schuttgart21_2214_31" minZ="-3508" maxZ="-3108">
+				<node x="90881" y="-111469" />
+				<node x="91473" y="-110929" />
+				<node x="91351" y="-110749" />
+				<node x="90611" y="-110591" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_32">
+		<territories>
+			<territory name="schuttgart21_2214_32" minZ="-3476" maxZ="-3076">
+				<node x="90419" y="-110540" />
+				<node x="91434" y="-110759" />
+				<node x="91632" y="-110590" />
+				<node x="91616" y="-110254" />
+				<node x="90733" y="-110135" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_33">
+		<territories>
+			<territory name="schuttgart21_2214_33" minZ="-3448" maxZ="-3048">
+				<node x="90735" y="-110126" />
+				<node x="91613" y="-110244" />
+				<node x="91596" y="-109552" />
+				<node x="90959" y="-109850" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_34">
+		<territories>
+			<territory name="schuttgart21_2214_34" minZ="-3412" maxZ="-3012">
+				<node x="90412" y="-110524" />
+				<node x="90938" y="-109857" />
+				<node x="90521" y="-109482" />
+				<node x="89965" y="-109892" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_35">
+		<territories>
+			<territory name="schuttgart21_2214_35" minZ="-3424" maxZ="-3024">
+				<node x="89497" y="-109718" />
+				<node x="89515" y="-110203" />
+				<node x="90493" y="-109480" />
+				<node x="89709" y="-109480" />
+			</territory>
+		</territories>
+		<npc id="22809" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_36">
+		<territories>
+			<territory name="schuttgart21_2214_36" minZ="-3432" maxZ="-3032">
+				<node x="89882" y="-110652" />
+				<node x="90378" y="-110500" />
+				<node x="89953" y="-109899" />
+				<node x="89503" y="-110224" />
+			</territory>
+		</territories>
+		<npc id="22809" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_46">
+		<territories>
+			<territory name="schuttgart21_2214_46" minZ="-3372" maxZ="-2972">
+				<node x="95443" y="-108395" />
+				<node x="96593" y="-107192" />
+				<node x="96048" y="-106964" />
+				<node x="95190" y="-107791" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_48">
+		<territories>
+			<territory name="schuttgart21_2214_48" minZ="-3388" maxZ="-2988">
+				<node x="95188" y="-104093" />
+				<node x="96018" y="-104920" />
+				<node x="96732" y="-104636" />
+				<node x="95461" y="-103386" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_50">
+		<territories>
+			<territory name="schuttgart21_2214_50" minZ="-3404" maxZ="-3004">
+				<node x="92313" y="-104920" />
+				<node x="93105" y="-104130" />
+				<node x="92833" y="-103432" />
+				<node x="91627" y="-104644" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_52">
+		<territories>
+			<territory name="schuttgart21_2214_52" minZ="-3404" maxZ="-3004">
+				<node x="92879" y="-108414" />
+				<node x="93130" y="-107747" />
+				<node x="92331" y="-106983" />
+				<node x="91718" y="-107232" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_54">
+		<territories>
+			<territory name="schuttgart21_2214_54" minZ="-3412" maxZ="-3012">
+				<node x="93551" y="-107388" />
+				<node x="94815" y="-107382" />
+				<node x="95236" y="-106937" />
+				<node x="94649" y="-106385" />
+				<node x="93693" y="-106385" />
+				<node x="93132" y="-106956" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_55">
+		<territories>
+			<territory name="schuttgart21_2214_55" minZ="-3380" maxZ="-2980">
+				<node x="95257" y="-106932" />
+				<node x="95644" y="-106544" />
+				<node x="95644" y="-105254" />
+				<node x="95345" y="-104948" />
+				<node x="94640" y="-105422" />
+				<node x="94670" y="-106382" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_56">
+		<territories>
+			<territory name="schuttgart21_2214_56" minZ="-3384" maxZ="-2984">
+				<node x="94665" y="-105389" />
+				<node x="95332" y="-104937" />
+				<node x="94803" y="-104451" />
+				<node x="93526" y="-104451" />
+				<node x="92885" y="-105094" />
+				<node x="93577" y="-105388" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_57">
+		<territories>
+			<territory name="schuttgart21_2214_57" minZ="-3373" maxZ="-2973">
+				<node x="93116" y="-106937" />
+				<node x="93687" y="-106366" />
+				<node x="93685" y="-105867" />
+				<node x="92720" y="-105476" />
+				<node x="92731" y="-106541" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_61">
+		<territories>
+			<territory name="schuttgart21_2214_61" minZ="-3384" maxZ="-2984">
+				<node x="87314" y="-108385" />
+				<node x="88464" y="-107182" />
+				<node x="87919" y="-106953" />
+				<node x="87061" y="-107780" />
+			</territory>
+		</territories>
+		<npc id="22809" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_63">
+		<territories>
+			<territory name="schuttgart21_2214_63" minZ="-3392" maxZ="-2992">
+				<node x="87055" y="-104083" />
+				<node x="87885" y="-104910" />
+				<node x="88599" y="-104625" />
+				<node x="87328" y="-103375" />
+			</territory>
+		</territories>
+		<npc id="22809" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_65">
+		<territories>
+			<territory name="schuttgart21_2214_65" minZ="-3412" maxZ="-3012">
+				<node x="84180" y="-104909" />
+				<node x="84972" y="-104120" />
+				<node x="84700" y="-103422" />
+				<node x="83494" y="-104634" />
+			</territory>
+		</territories>
+		<npc id="22809" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_67">
+		<territories>
+			<territory name="schuttgart21_2214_67" minZ="-3512" maxZ="-3112">
+				<node x="84727" y="-108432" />
+				<node x="84993" y="-107737" />
+				<node x="84194" y="-106973" />
+				<node x="83553" y="-107236" />
+			</territory>
+		</territories>
+		<npc id="22809" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_69">
+		<territories>
+			<territory name="schuttgart21_2214_69" minZ="-3396" maxZ="-2996">
+				<node x="85375" y="-107385" />
+				<node x="86639" y="-107379" />
+				<node x="87046" y="-106943" />
+				<node x="86472" y="-106382" />
+				<node x="85506" y="-106372" />
+				<node x="84977" y="-106986" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_70">
+		<territories>
+			<territory name="schuttgart21_2214_70" minZ="-3424" maxZ="-3024">
+				<node x="87070" y="-106947" />
+				<node x="87462" y="-106538" />
+				<node x="87455" y="-105242" />
+				<node x="86511" y="-105731" />
+				<node x="86484" y="-106365" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_71">
+		<territories>
+			<territory name="schuttgart21_2214_71" minZ="-3400" maxZ="-3000">
+				<node x="86459" y="-105465" />
+				<node x="87234" y="-105013" />
+				<node x="86636" y="-104438" />
+				<node x="85350" y="-104418" />
+				<node x="84914" y="-104859" />
+				<node x="85502" y="-105443" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
+	<spawn name="schuttgart21_2214_72">
+		<territories>
+			<territory name="schuttgart21_2214_72" minZ="-3397" maxZ="-2997">
+				<node x="84967" y="-106971" />
+				<node x="85495" y="-106355" />
+				<node x="85502" y="-105469" />
+				<node x="84906" y="-104868" />
+				<node x="84525" y="-105273" />
+				<node x="84535" y="-106528" />
+			</territory>
+		</territories>
+		<npc id="22809" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
+		<npc id="22811" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Great Chaos Golem -->
+		<npc id="22812" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Boom Golem -->
+	</spawn>
 	<spawn name="22_14">
-		<npc id="18807" x="67323" y="-122742" z="-2910" heading="54473" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="68153" y="-116151" z="-2171" heading="58946" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="68224" y="-106385" z="-1152" heading="62331" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="70594" y="-118980" z="-2256" heading="0" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="71255" y="-128949" z="-3360" heading="25665" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="71437" y="-125183" z="-3016" heading="28831" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="74404" y="-116870" z="-2218" heading="32999" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="75030" y="-121053" z="-3024" heading="3449" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="76298" y="-126681" z="-3149" heading="3319" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18917" x="85076" y="-122649" z="-4384" heading="60509" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="85286" y="-121667" z="-4376" heading="51515" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="85961" y="-120534" z="-4360" heading="42922" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="86310" y="-121680" z="-4376" heading="0" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="86679" y="-122406" z="-4392" heading="0" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="86786" y="-125858" z="-3800" heading="33338" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="86878" y="-121542" z="-4368" heading="8057" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="87317" y="-113415" z="-3048" heading="51685" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="87606" y="-112228" z="-3056" heading="17996" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="89013" y="-113119" z="-3376" heading="57947" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="90467" y="-114285" z="-3288" heading="62691" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="90578" y="-112701" z="-3328" heading="23351" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="90890" y="-127190" z="-4248" heading="14976" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="91250" y="-126283" z="-4264" heading="15244" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="91794" y="-128059" z="-4264" heading="51956" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="91835" y="-129019" z="-4224" heading="54754" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="92359" y="-112543" z="-3328" heading="0" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="92651" y="-121408" z="-4536" heading="0" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="92688" y="-119558" z="-4528" heading="32679" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="92725" y="-126985" z="-4240" heading="10683" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="93029" y="-127989" z="-4280" heading="23976" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="93843" y="-122957" z="-4536" heading="0" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="94443" y="-120252" z="-4552" heading="61134" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="94686" y="-119583" z="-4552" heading="19499" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="94743" y="-123116" z="-4552" heading="42725" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="94930" y="-120837" z="-4552" heading="29171" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="18917" x="95283" y="-121571" z="-4552" heading="34569" respawnDelay="60" /> <!-- Pavel Safety Device -->
-		<npc id="22691" x="69156" y="-119348" z="-2527" heading="62044" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="69347" y="-119098" z="-2527" heading="52762" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="70566" y="-125979" z="-3016" heading="64586" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71001" y="-125576" z="-3016" heading="47448" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71035" y="-125020" z="-3016" heading="53724" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71063" y="-126284" z="-3016" heading="36811" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71178" y="-125827" z="-3014" heading="56795" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71575" y="-129300" z="-3360" heading="36144" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71723" y="-128460" z="-3366" heading="48978" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71982" y="-128509" z="-3368" heading="64107" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="75839" y="-126741" z="-3144" heading="8423" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="76010" y="-128396" z="-3160" heading="53750" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22692" x="67121" y="-121552" z="-2912" heading="0" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="67528" y="-115892" z="-2168" heading="3225" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="67563" y="-117049" z="-2168" heading="14767" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="67746" y="-122473" z="-2912" heading="43557" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68078" y="-107435" z="-1160" heading="45947" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68124" y="-122386" z="-2912" heading="29274" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68308" y="-122245" z="-2912" heading="891" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68355" y="-107889" z="-1160" heading="26426" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68368" y="-116812" z="-2168" heading="61033" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68860" y="-116811" z="-2168" heading="40437" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="69165" y="-119542" z="-2528" heading="45397" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="70078" y="-119483" z="-2528" heading="36331" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="70145" y="-119549" z="-2528" heading="60475" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="73758" y="-122488" z="-3024" heading="64544" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74114" y="-122697" z="-3024" heading="38375" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74273" y="-116760" z="-2216" heading="45778" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74332" y="-116705" z="-2216" heading="42109" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74394" y="-116396" z="-2216" heading="63811" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74509" y="-121982" z="-3024" heading="54759" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="75520" y="-127601" z="-3144" heading="5208" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="75883" y="-126956" z="-3144" heading="21073" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22693" x="67035" y="-122749" z="-2912" heading="16561" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="67461" y="-106654" z="-1160" heading="13457" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="67849" y="-107977" z="-1160" heading="51291" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="67874" y="-117107" z="-2168" heading="58165" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="68064" y="-115713" z="-2171" heading="46380" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="68313" y="-107154" z="-1160" heading="30834" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="70388" y="-118995" z="-2526" heading="31800" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="71016" y="-129157" z="-3360" heading="0" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="74793" y="-121547" z="-3024" heading="2152" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="74848" y="-116551" z="-2216" heading="15167" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22694" x="67804" y="-107724" z="-1160" heading="57484" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="67960" y="-116677" z="-2171" heading="63585" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="68348" y="-107022" z="-1160" heading="3742" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="74045" y="-122301" z="-3027" heading="44315" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="74120" y="-116594" z="-2218" heading="57104" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="74497" y="-121033" z="-3027" heading="42878" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="74582" y="-117195" z="-2218" heading="20476" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="75867" y="-127647" z="-3149" heading="12160" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="76085" y="-126794" z="-3149" heading="53796" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22695" x="67139" y="-122627" z="-2910" heading="29990" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67407" y="-121588" z="-2912" heading="28339" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67589" y="-106492" z="-1160" heading="612" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67743" y="-107933" z="-1168" heading="0" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67768" y="-117000" z="-2168" heading="62807" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67964" y="-116916" z="-2168" heading="17922" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="68015" y="-116050" z="-2171" heading="5546" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="68107" y="-107494" z="-1160" heading="42156" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="69287" y="-119393" z="-2528" heading="8459" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="70249" y="-119145" z="-2526" heading="5753" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="71122" y="-129050" z="-3360" heading="29000" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="74201" y="-116888" z="-2218" heading="54058" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="74322" y="-121069" z="-3026" heading="49700" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="74698" y="-121733" z="-3027" heading="49151" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="74741" y="-116656" z="-2216" heading="15162" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="75459" y="-127340" z="-3144" heading="21051" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22696" x="67278" y="-121580" z="-2912" heading="49552" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="67316" y="-122225" z="-2912" heading="41142" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="67546" y="-122061" z="-2912" heading="28099" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="68200" y="-107114" z="-1160" heading="33042" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="69496" y="-119222" z="-2527" heading="53923" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="70398" y="-118921" z="-2526" heading="35402" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="70697" y="-125799" z="-3014" heading="15616" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="73075" y="-121599" z="-3024" heading="4439" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="73890" y="-122129" z="-3024" heading="4030" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="74247" y="-121142" z="-3027" heading="21106" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="74996" y="-121744" z="-3026" heading="31354" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22697" x="67826" y="-116840" z="-2168" heading="7300" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="67954" y="-115849" z="-2171" heading="51061" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="68165" y="-107037" z="-1160" heading="37746" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="70580" y="-125684" z="-3014" heading="5875" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="74492" y="-121271" z="-3027" heading="35958" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="75922" y="-127930" z="-3144" heading="60948" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22698" x="70592" y="-125395" z="-3014" heading="37504" respawnDelay="60" /> <!-- Ragna Orc Archer -->
-		<npc id="22698" x="70780" y="-125652" z="-3014" heading="63221" respawnDelay="60" /> <!-- Ragna Orc Archer -->
-		<npc id="22698" x="71352" y="-128775" z="-3360" heading="0" respawnDelay="60" /> <!-- Ragna Orc Archer -->
-		<npc id="22699" x="67435" y="-116065" z="-2168" heading="19806" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="67710" y="-107534" z="-1160" heading="21576" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="67758" y="-106552" z="-1160" heading="3742" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="68053" y="-116806" z="-2171" heading="62890" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="68161" y="-115826" z="-2171" heading="40356" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74164" y="-121322" z="-3027" heading="2410" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74249" y="-116997" z="-2218" heading="9936" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74251" y="-116447" z="-2218" heading="30212" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74412" y="-121543" z="-3027" heading="23140" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74871" y="-116894" z="-2218" heading="3014" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="76059" y="-126583" z="-3144" heading="16489" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="76390" y="-127366" z="-3144" heading="50582" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22701" x="65909" y="-112284" z="-2048" heading="42615" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="66782" y="-108604" z="-1224" heading="44757" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="66841" y="-111632" z="-2312" heading="12026" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67074" y="-119890" z="-2856" heading="14716" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67099" y="-105693" z="-984" heading="37454" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67337" y="-108159" z="-1168" heading="41676" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67356" y="-113669" z="-2176" heading="38196" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67387" y="-111711" z="-2136" heading="62331" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67524" y="-108583" z="-1286" heading="49803" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67550" y="-116586" z="-2168" heading="36146" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67616" y="-120973" z="-3002" heading="14877" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67742" y="-105002" z="-760" heading="38614" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="68595" y="-106527" z="-1160" heading="64967" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="68777" y="-116358" z="-2168" heading="347" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="68823" y="-119510" z="-2537" heading="6649" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69002" y="-116983" z="-2168" heading="46515" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69699" y="-123978" z="-3195" heading="10677" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69757" y="-116487" z="-2316" heading="60412" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69767" y="-105761" z="-1040" heading="25810" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69875" y="-106197" z="-1000" heading="18878" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70039" y="-104503" z="-816" heading="50706" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70135" y="-104375" z="-800" heading="22654" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70190" y="-120808" z="-2991" heading="58739" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70216" y="-124542" z="-3104" heading="53653" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70405" y="-119775" z="-2579" heading="45274" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70484" y="-122302" z="-3200" heading="5753" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70528" y="-128817" z="-3384" heading="32938" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70744" y="-129643" z="-3424" heading="1796" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70867" y="-120941" z="-2987" heading="41044" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70884" y="-124361" z="-3117" heading="23002" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70916" y="-122984" z="-3200" heading="19675" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70918" y="-105505" z="-1048" heading="1620" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70919" y="-115081" z="-1722" heading="47969" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71383" y="-124474" z="-3101" heading="7829" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71550" y="-105647" z="-1024" heading="45141" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71650" y="-125103" z="-3028" heading="4035" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71700" y="-104645" z="-976" heading="136" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71704" y="-126927" z="-3389" heading="55163" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71994" y="-130080" z="-3390" heading="13357" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72066" y="-127975" z="-3457" heading="8191" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72132" y="-126522" z="-3360" heading="20076" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72249" y="-127397" z="-3536" heading="4680" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72363" y="-130086" z="-3400" heading="52767" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72722" y="-128295" z="-3568" heading="43275" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72802" y="-114514" z="-2024" heading="0" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72897" y="-129761" z="-3552" heading="5696" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72924" y="-129303" z="-3560" heading="21219" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73334" y="-115603" z="-2208" heading="29960" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73521" y="-115276" z="-2144" heading="40953" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73713" y="-116356" z="-2220" heading="24379" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73802" y="-123428" z="-3288" heading="58456" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73922" y="-122193" z="-3024" heading="5644" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73924" y="-129199" z="-3542" heading="755" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="74032" y="-118554" z="-2584" heading="42629" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="74142" y="-123741" z="-3336" heading="33230" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="74413" y="-119051" z="-2660" heading="27478" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75094" y="-123763" z="-3272" heading="47519" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75202" y="-130004" z="-3256" heading="2554" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75266" y="-129261" z="-3464" heading="14517" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75282" y="-129780" z="-3288" heading="0" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75363" y="-117239" z="-2368" heading="26962" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75392" y="-117917" z="-2552" heading="40945" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75514" y="-130200" z="-3144" heading="0" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75598" y="-129963" z="-3168" heading="1588" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75789" y="-117668" z="-2576" heading="0" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75922" y="-128856" z="-3376" heading="59154" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75929" y="-118477" z="-2744" heading="45651" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75955" y="-120865" z="-2950" heading="37908" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="76068" y="-122897" z="-3256" heading="35537" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="76303" y="-122031" z="-3216" heading="50562" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="76553" y="-128871" z="-3353" heading="33906" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="77016" y="-128253" z="-3232" heading="44013" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="77195" y="-128538" z="-3280" heading="408" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="77378" y="-127664" z="-3168" heading="36042" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22702" x="66349" y="-112394" z="-2024" heading="6454" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="66868" y="-112521" z="-2120" heading="2243" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="66973" y="-108050" z="-1209" heading="56046" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="67464" y="-108135" z="-1178" heading="40747" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="67825" y="-108787" z="-1290" heading="31967" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="67947" y="-108506" z="-1216" heading="35567" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="68068" y="-105458" z="-1040" heading="13000" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="68995" y="-105012" z="-1064" heading="58257" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69024" y="-125042" z="-3200" heading="53816" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69061" y="-114954" z="-2183" heading="9672" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69082" y="-118628" z="-2526" heading="53988" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69148" y="-124058" z="-3176" heading="602" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69281" y="-107230" z="-1164" heading="494" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69503" y="-105761" z="-1040" heading="64" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69524" y="-115739" z="-2204" heading="1180" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69917" y="-119949" z="-2607" heading="53832" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="70836" y="-127821" z="-3472" heading="8916" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="71113" y="-106117" z="-1056" heading="7649" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="71282" y="-107109" z="-1072" heading="63171" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="71760" y="-104420" z="-968" heading="0" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="72238" y="-115590" z="-2112" heading="10921" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="72470" y="-129615" z="-3504" heading="25749" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="72652" y="-128568" z="-3544" heading="3829" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73066" y="-115790" z="-2240" heading="46364" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73157" y="-126385" z="-3400" heading="38972" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73213" y="-117124" z="-2432" heading="32767" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73246" y="-126682" z="-3424" heading="18692" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73284" y="-122620" z="-3072" heading="63326" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73286" y="-120670" z="-3026" heading="57931" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="74244" y="-130199" z="-3440" heading="31173" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="74618" y="-118009" z="-2490" heading="48743" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="74981" y="-128482" z="-3416" heading="39974" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="75495" y="-128577" z="-3393" heading="37514" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="75580" y="-129746" z="-3264" heading="36887" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="75937" y="-129714" z="-3312" heading="14598" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="76065" y="-118555" z="-2792" heading="257" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="76187" y="-126978" z="-3144" heading="59356" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="76995" y="-123191" z="-3152" heading="61584" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22801" x="84727" y="-122906" z="-4392" heading="0" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="85033" y="-121822" z="-4376" heading="4651" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="85106" y="-122204" z="-4392" heading="56230" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="85511" y="-123018" z="-4384" heading="31764" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="85875" y="-120523" z="-4368" heading="34713" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="86110" y="-122276" z="-4384" heading="54840" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="86209" y="-122144" z="-4376" heading="46704" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="86229" y="-121546" z="-4384" heading="3086" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="86483" y="-120751" z="-4376" heading="18485" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="86575" y="-121414" z="-4392" heading="47714" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="86946" y="-120376" z="-4376" heading="28181" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="87296" y="-122062" z="-4392" heading="45231" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="90539" y="-127121" z="-4256" heading="43195" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="91023" y="-127425" z="-4256" heading="38646" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="91039" y="-128820" z="-4264" heading="47466" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="91321" y="-126897" z="-4256" heading="10846" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="91606" y="-127974" z="-4272" heading="46898" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="91627" y="-129291" z="-4232" heading="1356" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="91692" y="-126333" z="-4248" heading="1982" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="92223" y="-121734" z="-4504" heading="15086" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="92225" y="-126335" z="-4264" heading="33388" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="92229" y="-126531" z="-4280" heading="47538" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="92290" y="-127607" z="-4256" heading="38205" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="92588" y="-121340" z="-4536" heading="14421" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="93051" y="-128393" z="-4296" heading="52086" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="93162" y="-127905" z="-4280" heading="3707" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="93279" y="-122836" z="-4536" heading="18749" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="93404" y="-122959" z="-4504" heading="31380" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="93444" y="-120223" z="-4544" heading="43838" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="93474" y="-119445" z="-4520" heading="28218" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="93911" y="-121086" z="-4552" heading="55036" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="94086" y="-121329" z="-4552" heading="52803" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="94545" y="-122369" z="-4528" heading="38184" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="94610" y="-121169" z="-4536" heading="50764" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="94830" y="-121861" z="-4528" heading="40716" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="94893" y="-119682" z="-4536" heading="11260" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="94984" y="-119631" z="-4528" heading="40342" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="95216" y="-122393" z="-4544" heading="55762" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="95696" y="-120943" z="-4552" heading="30565" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="95981" y="-121724" z="-4544" heading="53812" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22801" x="96312" y="-120861" z="-4512" heading="13127" respawnDelay="60" /> <!-- Cruel Pincer Golem -->
-		<npc id="22804" x="84501" y="-122829" z="-4384" heading="0" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="84963" y="-122581" z="-4392" heading="26016" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="85015" y="-120964" z="-4368" heading="61959" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="85094" y="-122021" z="-4384" heading="26318" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="85843" y="-121409" z="-4392" heading="56123" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="85903" y="-121542" z="-4384" heading="62981" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="86109" y="-119749" z="-4360" heading="35335" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="86396" y="-121676" z="-4376" heading="34441" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="86692" y="-121251" z="-4384" heading="8502" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="87004" y="-120578" z="-4368" heading="59984" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="87162" y="-121251" z="-4344" heading="11111" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="87379" y="-122034" z="-4392" heading="30701" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="90704" y="-127284" z="-4240" heading="57841" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="90785" y="-127731" z="-4256" heading="20607" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="91078" y="-126477" z="-4280" heading="7949" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="91092" y="-128439" z="-4280" heading="62257" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="91385" y="-126685" z="-4248" heading="16721" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="91400" y="-129270" z="-4248" heading="5056" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="91704" y="-128009" z="-4264" heading="21321" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="91988" y="-127780" z="-4256" heading="8517" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="92290" y="-126277" z="-4280" heading="45689" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="92359" y="-120902" z="-4520" heading="22321" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="92440" y="-121919" z="-4504" heading="55561" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="92483" y="-127005" z="-4256" heading="39303" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="92506" y="-119635" z="-4544" heading="35699" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="92632" y="-128137" z="-4264" heading="12048" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="92769" y="-119572" z="-4528" heading="33393" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="92793" y="-127594" z="-4264" heading="42177" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="93583" y="-122132" z="-4544" heading="25546" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="93876" y="-123128" z="-4512" heading="41862" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="94287" y="-120423" z="-4544" heading="14750" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="94469" y="-120229" z="-4552" heading="56129" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="94571" y="-122257" z="-4520" heading="39372" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="94689" y="-119613" z="-4552" heading="15262" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="94961" y="-120057" z="-4536" heading="24831" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="95244" y="-122643" z="-4528" heading="9187" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="95588" y="-121853" z="-4568" heading="60937" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="96213" y="-121143" z="-4544" heading="15701" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="96297" y="-121718" z="-4496" heading="57814" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22804" x="96323" y="-121160" z="-4536" heading="17250" respawnDelay="60" /> <!-- Horrifying Jackhammer Golem -->
-		<npc id="22807" x="84614" y="-122906" z="-4392" heading="0" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="84644" y="-121421" z="-4392" heading="20969" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="84795" y="-120253" z="-4392" heading="11763" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="84908" y="-120858" z="-4376" heading="1787" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="85105" y="-122917" z="-4392" heading="16554" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="85159" y="-121989" z="-4384" heading="14856" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="85539" y="-123120" z="-4384" heading="57298" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="86005" y="-121705" z="-4392" heading="13915" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="86014" y="-119852" z="-4384" heading="19511" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="86050" y="-123204" z="-4376" heading="63418" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="86080" y="-121800" z="-4392" heading="11850" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="86120" y="-120577" z="-4376" heading="2807" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="86260" y="-113274" z="-2896" heading="9007" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="86649" y="-121048" z="-4392" heading="39981" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="86877" y="-120689" z="-4368" heading="41147" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87010" y="-111850" z="-2952" heading="20514" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87063" y="-116490" z="-3472" heading="7047" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87126" y="-112835" z="-3032" heading="5753" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87150" y="-112051" z="-2968" heading="53654" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87178" y="-117171" z="-3464" heading="56691" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87365" y="-113296" z="-3096" heading="55212" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87385" y="-112151" z="-3008" heading="42507" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87517" y="-116846" z="-3456" heading="7474" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87543" y="-113720" z="-3088" heading="25177" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87559" y="-121091" z="-4344" heading="63738" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87568" y="-125048" z="-3696" heading="0" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87766" y="-121327" z="-4352" heading="64741" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87843" y="-125479" z="-3792" heading="19417" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="87909" y="-121710" z="-4360" heading="0" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="88087" y="-114417" z="-3240" heading="11861" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="88150" y="-125011" z="-3760" heading="62323" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="88305" y="-125382" z="-3808" heading="41426" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="88408" y="-114245" z="-3296" heading="15346" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="88634" y="-119028" z="-3712" heading="29370" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="88748" y="-118163" z="-3624" heading="28518" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="88788" y="-124622" z="-3784" heading="6169" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="88919" y="-118294" z="-3704" heading="9469" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="89009" y="-124711" z="-3824" heading="5583" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="89311" y="-118987" z="-3728" heading="29306" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="89486" y="-114859" z="-3312" heading="18502" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="89904" y="-112664" z="-3336" heading="21849" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="89938" y="-114038" z="-3344" heading="0" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="89984" y="-115112" z="-3312" heading="38998" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="89994" y="-113764" z="-3360" heading="35260" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="90136" y="-128029" z="-4272" heading="57859" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="90200" y="-127308" z="-4256" heading="39402" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="90304" y="-127672" z="-4264" heading="42269" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="90846" y="-128834" z="-4272" heading="34481" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91311" y="-112288" z="-3320" heading="25790" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91375" y="-127017" z="-4248" heading="36766" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91451" y="-126499" z="-4248" heading="29988" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91456" y="-129028" z="-4264" heading="47691" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91461" y="-126222" z="-4256" heading="7579" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91654" y="-128340" z="-4264" heading="60286" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91669" y="-113848" z="-3296" heading="41121" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91699" y="-114685" z="-3344" heading="0" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91729" y="-127462" z="-4264" heading="52802" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91815" y="-127674" z="-4256" heading="62728" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="91976" y="-126264" z="-4256" heading="18445" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="92216" y="-120799" z="-4528" heading="61026" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="92276" y="-121240" z="-4520" heading="6389" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="92297" y="-128031" z="-4272" heading="12329" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="92317" y="-127463" z="-4256" heading="34751" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="92703" y="-121038" z="-4552" heading="45306" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="92750" y="-121429" z="-4552" heading="49351" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="92842" y="-127243" z="-4256" heading="47995" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="92883" y="-128106" z="-4280" heading="30663" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93088" y="-127081" z="-4272" heading="46982" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93219" y="-127925" z="-4272" heading="6789" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93340" y="-122619" z="-4536" heading="53220" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93346" y="-119543" z="-4528" heading="18100" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93394" y="-122618" z="-4536" heading="13606" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93396" y="-119522" z="-4528" heading="25188" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93556" y="-119138" z="-4456" heading="23529" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93646" y="-119366" z="-4472" heading="57505" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93858" y="-123013" z="-4536" heading="49351" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93905" y="-122194" z="-4536" heading="10305" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="93965" y="-121064" z="-4552" heading="9688" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="94210" y="-120063" z="-4552" heading="55544" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="94303" y="-122579" z="-4528" heading="4722" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="94359" y="-119886" z="-4536" heading="8378" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="94441" y="-121013" z="-4552" heading="55115" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="94481" y="-119536" z="-4552" heading="27328" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="94534" y="-123215" z="-4536" heading="16896" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="94903" y="-119364" z="-4536" heading="16721" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="94951" y="-120891" z="-4552" heading="38811" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="95042" y="-122589" z="-4544" heading="47999" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="95104" y="-119596" z="-4536" heading="47973" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="95450" y="-122398" z="-4552" heading="12137" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="95700" y="-121452" z="-4560" heading="58552" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="95942" y="-121914" z="-4552" heading="22080" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="95956" y="-120993" z="-4552" heading="10159" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22807" x="96316" y="-121660" z="-4496" heading="44448" respawnDelay="60" /> <!-- Scout-type Golem No. 28 -->
-		<npc id="22809" x="84168" y="-107232" z="-3320" heading="27141" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="84639" y="-103679" z="-3320" heading="14733" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="85005" y="-105790" z="-3320" heading="11086" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="85286" y="-106985" z="-3320" heading="0" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="85341" y="-105711" z="-3320" heading="0" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="85842" y="-106567" z="-3320" heading="17392" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="85868" y="-104956" z="-3320" heading="56985" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="86011" y="-104883" z="-3320" heading="45937" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="86013" y="-113112" z="-2808" heading="19948" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="86469" y="-112472" z="-2888" heading="19754" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="86555" y="-113064" z="-2936" heading="42888" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="87146" y="-111659" z="-2968" heading="285" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="87252" y="-105502" z="-3320" heading="0" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="87348" y="-105842" z="-3320" heading="0" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="87623" y="-103719" z="-3320" heading="64389" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="87763" y="-113657" z="-3128" heading="49539" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="87879" y="-107376" z="-3320" heading="40423" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="88015" y="-114760" z="-3248" heading="39244" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="88189" y="-114443" z="-3256" heading="39585" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="88339" y="-114223" z="-3272" heading="53369" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="88640" y="-112355" z="-3336" heading="55020" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="88695" y="-114247" z="-3320" heading="19260" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="88714" y="-114407" z="-3320" heading="20567" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="89775" y="-114660" z="-3312" heading="23907" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="89784" y="-109568" z="-3328" heading="26660" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="89933" y="-112538" z="-3352" heading="59933" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="90080" y="-110558" z="-3328" heading="37141" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="90255" y="-114260" z="-3296" heading="31916" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="90323" y="-109680" z="-3328" heading="29845" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="90487" y="-112740" z="-3336" heading="32589" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="90565" y="-109767" z="-3328" heading="8459" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="90982" y="-114407" z="-3328" heading="22743" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="90982" y="-110772" z="-3344" heading="35046" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="91027" y="-110377" z="-3336" heading="10584" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="91286" y="-110856" z="-3416" heading="28606" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="91293" y="-113896" z="-3304" heading="53051" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="91342" y="-109942" z="-3352" heading="61497" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="91420" y="-110462" z="-3400" heading="29202" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="91518" y="-109953" z="-3384" heading="19111" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="92151" y="-104661" z="-3320" heading="23738" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="92255" y="-104392" z="-3320" heading="9131" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="92608" y="-107303" z="-3320" heading="64823" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="92933" y="-106333" z="-3320" heading="11674" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="92986" y="-107672" z="-3320" heading="7878" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="93074" y="-105762" z="-3320" heading="31189" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="93481" y="-107298" z="-3320" heading="55366" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="93812" y="-105097" z="-3320" heading="46517" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="94438" y="-107188" z="-3320" heading="382" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="94715" y="-105343" z="-3320" heading="0" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="95292" y="-107736" z="-3320" heading="34048" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="95390" y="-105645" z="-3320" heading="0" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="95474" y="-105176" z="-3320" heading="4496" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="95496" y="-104008" z="-3320" heading="0" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="96035" y="-104388" z="-3320" heading="0" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22809" x="96262" y="-107303" z="-3320" heading="17140" respawnDelay="60" /> <!-- Guard Golem -->
-		<npc id="22810" x="83946" y="-107177" z="-3320" heading="41128" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="84322" y="-107557" z="-3320" heading="42462" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="84489" y="-107494" z="-3320" heading="19142" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="84490" y="-104153" z="-3320" heading="29486" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="84537" y="-103614" z="-3320" heading="23017" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="84647" y="-104245" z="-3320" heading="11125" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="84987" y="-106213" z="-3320" heading="14521" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="85005" y="-106131" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="85010" y="-105760" z="-3320" heading="47775" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86239" y="-105401" z="-3320" heading="31821" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86357" y="-105164" z="-3320" heading="43326" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86396" y="-107345" z="-3320" heading="62415" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86402" y="-112663" z="-2904" heading="59227" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86419" y="-107035" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86597" y="-106770" z="-3320" heading="16383" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86654" y="-104685" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86663" y="-113218" z="-2976" heading="38771" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86919" y="-111774" z="-2952" heading="37958" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="86967" y="-106029" z="-3320" heading="24797" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87011" y="-116313" z="-3448" heading="25188" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87174" y="-106215" z="-3320" heading="4545" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87202" y="-113543" z="-3040" heading="43592" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87207" y="-105394" z="-3320" heading="6409" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87268" y="-116684" z="-3464" heading="800" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87475" y="-113700" z="-3088" heading="63944" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87509" y="-114338" z="-3096" heading="60487" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87554" y="-118370" z="-3472" heading="55922" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87565" y="-107361" z="-3320" heading="9766" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87614" y="-103764" z="-3320" heading="18119" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87671" y="-112884" z="-3152" heading="5365" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87723" y="-104028" z="-3320" heading="49153" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87730" y="-107815" z="-3320" heading="14386" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87800" y="-103982" z="-3320" heading="18749" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="87923" y="-114602" z="-3216" heading="24205" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="88018" y="-107072" z="-3320" heading="40177" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="88305" y="-114797" z="-3280" heading="56820" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="88337" y="-117740" z="-3400" heading="34751" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="88354" y="-112299" z="-3272" heading="14635" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="88771" y="-109730" z="-3320" heading="13324" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="89817" y="-110018" z="-3328" heading="21360" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="89906" y="-109754" z="-3328" heading="64584" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="89981" y="-110428" z="-3328" heading="30785" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90029" y="-110125" z="-3328" heading="1809" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90073" y="-113493" z="-3328" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90102" y="-114185" z="-3312" heading="51205" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90131" y="-113952" z="-3336" heading="17537" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90349" y="-113692" z="-3376" heading="5609" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90370" y="-109892" z="-3328" heading="34890" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90458" y="-110018" z="-3328" heading="24058" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90602" y="-113624" z="-3368" heading="51554" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90681" y="-110052" z="-3328" heading="61568" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90732" y="-110641" z="-3328" heading="27508" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90858" y="-112935" z="-3328" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="90997" y="-111236" z="-3328" heading="5935" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="91015" y="-110643" z="-3360" heading="55418" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="91173" y="-110027" z="-3352" heading="45596" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="91261" y="-109774" z="-3336" heading="6727" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="91349" y="-110875" z="-3416" heading="62382" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="91423" y="-110284" z="-3400" heading="30059" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="91427" y="-110642" z="-3424" heading="6395" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="91543" y="-110054" z="-3400" heading="55839" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="92282" y="-104256" z="-3320" heading="36816" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="92379" y="-107533" z="-3320" heading="8304" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="92430" y="-104180" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="92558" y="-108059" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="92642" y="-104392" z="-3320" heading="21966" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="92644" y="-107415" z="-3320" heading="12181" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="92970" y="-106273" z="-3320" heading="42990" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="93025" y="-106106" z="-3320" heading="3880" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="93041" y="-105915" z="-3320" heading="47404" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="93831" y="-107019" z="-3320" heading="32662" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="93985" y="-105134" z="-3320" heading="11301" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="94222" y="-106413" z="-3320" heading="16541" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="94431" y="-104537" z="-3320" heading="24277" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="94479" y="-104734" z="-3320" heading="26416" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="94715" y="-106763" z="-3320" heading="44742" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="94790" y="-105546" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="95205" y="-129852" z="-3232" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="95345" y="-106324" z="-3320" heading="50823" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="95399" y="-129852" z="-3288" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="95501" y="-105695" z="-3320" heading="49791" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="95592" y="-108050" z="-3320" heading="13828" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="95721" y="-128551" z="-3424" heading="9309" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="95745" y="-107871" z="-3320" heading="35629" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="95777" y="-107365" z="-3320" heading="1748" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="96112" y="-104844" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="96266" y="-104616" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22810" x="96343" y="-104464" z="-3320" heading="0" respawnDelay="60" /> <!-- Micro Scout Golem -->
-		<npc id="22811" x="83822" y="-104479" z="-3320" heading="44847" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="83977" y="-107410" z="-3320" heading="29935" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="84209" y="-107375" z="-3320" heading="20425" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="84281" y="-104160" z="-3320" heading="5650" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="84734" y="-105910" z="-3320" heading="40654" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="85121" y="-106655" z="-3320" heading="46851" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="85698" y="-107035" z="-3320" heading="0" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="85941" y="-106957" z="-3320" heading="27437" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="86590" y="-105974" z="-3320" heading="36987" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="86603" y="-104529" z="-3320" heading="2888" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="86676" y="-106267" z="-3320" heading="0" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="86799" y="-105208" z="-3320" heading="50700" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="87490" y="-103913" z="-3320" heading="62557" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="87776" y="-103857" z="-3320" heading="61764" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="87964" y="-107339" z="-3320" heading="41574" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="88041" y="-107203" z="-3320" heading="31027" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="89641" y="-110174" z="-3328" heading="23740" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="89898" y="-109668" z="-3328" heading="32195" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="89965" y="-110463" z="-3328" heading="54380" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="90565" y="-110124" z="-3328" heading="39055" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="90630" y="-109881" z="-3328" heading="38478" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="90677" y="-110457" z="-3328" heading="10013" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="90992" y="-110888" z="-3344" heading="35636" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="91481" y="-109837" z="-3368" heading="56719" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="92386" y="-107242" z="-3320" heading="3870" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="92455" y="-104355" z="-3320" heading="21713" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="92501" y="-104327" z="-3320" heading="23544" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="92632" y="-107610" z="-3320" heading="19855" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="92878" y="-105986" z="-3320" heading="8024" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="93050" y="-106232" z="-3320" heading="42932" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="93526" y="-107228" z="-3320" heading="62885" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="93904" y="-104933" z="-3320" heading="13177" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="94493" y="-105105" z="-3320" heading="53941" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="94926" y="-106994" z="-3320" heading="65139" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="95465" y="-108154" z="-3320" heading="59845" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="95573" y="-104008" z="-3320" heading="0" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="95650" y="-103704" z="-3320" heading="0" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22811" x="95971" y="-107746" z="-3320" heading="6395" respawnDelay="60" /> <!-- Great Chaos Golem -->
-		<npc id="22812" x="84201" y="-107208" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="84224" y="-104021" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="84621" y="-105711" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="85146" y="-104685" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="85801" y="-106485" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="86580" y="-106437" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="87440" y="-104302" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="87970" y="-107845" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="89446" y="-109301" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="90781" y="-110004" z="-3328" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="91019" y="-110728" z="-3368" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="91056" y="-110749" z="-3368" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="91337" y="-109904" z="-3352" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="91992" y="-104624" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="92430" y="-104772" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="92908" y="-108201" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="92941" y="-103958" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="93129" y="-105067" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="93392" y="-105842" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="93447" y="-106938" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="95340" y="-106239" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="95342" y="-104084" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="95750" y="-107969" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="95750" y="-107401" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="96112" y="-104312" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="96310" y="-107117" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="22812" x="96420" y="-104616" z="-3320" heading="0" respawnDelay="60" /> <!-- Boom Golem -->
-		<npc id="32016" x="71232" y="-113952" z="-1736" heading="47768" respawnDelay="60" /> <!-- Torrant -->
-		<npc id="32041" x="91374" y="-116884" z="-3920" heading="54750" respawnDelay="60" /> <!-- Yumi -->
-		<npc id="32042" x="90053" y="-109899" z="-3310" heading="51720" respawnDelay="60" /> <!-- Weathermaster -->
-		<npc id="32043" x="94089" y="-105802" z="-3310" heading="57040" respawnDelay="60" /> <!-- Weathermaster -->
-		<npc id="32044" x="86102" y="-105825" z="-3324" heading="53120" respawnDelay="60" /> <!-- Weathermaster -->
-		<npc id="32045" x="96313" y="-110455" z="-3340" heading="50600" respawnDelay="60" /> <!-- Dr. Chaos's Secret Bookshelf -->
-		<npc id="32046" x="90336" y="-107264" z="-3323" heading="57344" respawnDelay="60" /> <!-- Suspicious-Looking Pile of Stones -->
-		<npc id="32047" x="97014" y="-110618" z="-3293" heading="45056" respawnDelay="60" /> <!-- Wendy -->
-		<npc id="32050" x="96848" y="-111076" z="-3344" heading="36864" respawnDelay="60" /> <!-- Parts Box -->
-		<npc id="32069" x="91316" y="-116927" z="-3928" heading="55000" respawnDelay="60" /> <!-- Gutenhagen -->
-		<npc id="32655" x="71136" y="-114412" z="-1736" heading="10816" respawnDelay="60" /> <!-- Chairen -->
-		<npc id="32656" x="67540" y="-122330" z="-2912" heading="0" respawnDelay="60" />
-		<npc id="32656" x="68089" y="-107238" z="-1160" heading="0" respawnDelay="60" />
-		<npc id="32656" x="68120" y="-116111" z="-2168" heading="0" respawnDelay="60" />
-		<npc id="32656" x="70076" y="-118960" z="-2528" heading="0" respawnDelay="60" />
-		<npc id="32656" x="70821" y="-125606" z="-3016" heading="0" respawnDelay="60" />
-		<npc id="32656" x="71553" y="-128855" z="-3360" heading="16" respawnDelay="60" />
-		<npc id="32656" x="74373" y="-116917" z="-2216" heading="0" respawnDelay="60" />
-		<npc id="32656" x="74378" y="-121639" z="-3024" heading="0" respawnDelay="60" />
-		<npc id="32656" x="76154" y="-127437" z="-3144" heading="744" respawnDelay="60" />
+		<npc id="32016" x="71232" y="-113952" z="-1736" heading="47768" respawnTime="60sec" /> <!-- Torrant -->
+		<npc id="32041" x="91374" y="-116884" z="-3920" heading="54750" respawnTime="60sec" /> <!-- Yumi -->
+		<npc id="32042" x="90053" y="-109899" z="-3310" heading="51720" respawnTime="60sec" /> <!-- Weathermaster -->
+		<npc id="32043" x="94089" y="-105802" z="-3310" heading="57040" respawnTime="60sec" /> <!-- Weathermaster -->
+		<npc id="32044" x="86102" y="-105825" z="-3324" heading="53120" respawnTime="60sec" /> <!-- Weathermaster -->
+		<npc id="32045" x="96313" y="-110455" z="-3340" heading="50600" respawnTime="60sec" /> <!-- Dr. Chaos's Secret Bookshelf -->
+		<npc id="32046" x="90336" y="-107264" z="-3323" heading="57344" respawnTime="60sec" /> <!-- Suspicious-Looking Pile of Stones -->
+		<npc id="32047" x="97014" y="-110618" z="-3293" heading="45056" respawnTime="60sec" /> <!-- Wendy -->
+		<npc id="32050" x="96848" y="-111076" z="-3344" heading="36864" respawnTime="60sec" /> <!-- Parts Box -->
+		<npc id="32069" x="91316" y="-116927" z="-3928" heading="55000" respawnTime="60sec" /> <!-- Gutenhagen -->
+		<npc id="32655" x="71136" y="-114412" z="-1736" heading="10816" respawnTime="60sec" /> <!-- Chairen -->
+	</spawn>
+	<spawn name="schuttgart14_2214_23m1">
+		<territories>
+			<territory name="schuttgart14_2214_23" minZ="-3612" maxZ="-2712">
+				<node x="91484" y="-111751" />
+				<node x="89496" y="-112124" />
+				<node x="87856" y="-110852" />
+				<node x="85516" y="-112661" />
+				<node x="86245" y="-113920" />
+				<node x="87919" y="-115001" />
+				<node x="89123" y="-115138" />
+				<node x="89983" y="-115688" />
+				<node x="92802" y="-114382" />
+				<node x="92424" y="-112422" />
+			</territory>
+		</territories>
+		<npc id="22807" count="5" respawnTime="20sec" respawnRandom="5sec" /> <!-- Scout-type Golem No. 28 -->
+		<npc id="22809" count="5" respawnTime="20sec" respawnRandom="5sec" /> <!-- Guard Golem -->
+		<npc id="22810" count="5" respawnTime="20sec" respawnRandom="5sec" /> <!-- Micro Scout Golem -->
 	</spawn>
 </list>

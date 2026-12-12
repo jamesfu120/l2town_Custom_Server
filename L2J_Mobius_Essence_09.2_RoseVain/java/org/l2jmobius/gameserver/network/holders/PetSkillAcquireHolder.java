@@ -25,6 +25,8 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 
 /**
+ * This class holds the data required for acquiring a pet skill.<br>
+ * It serves as a data container for network communication regarding pet skills.
  * @author Berezkin Nikolay, Liamxroy
  */
 public class PetSkillAcquireHolder
@@ -35,6 +37,15 @@ public class PetSkillAcquireHolder
 	private final int _evolve;
 	private final List<ItemHolder> _items;
 	
+	/**
+	 * Creates a new {@code PetSkillAcquireHolder} object.<br>
+	 * This constructor initializes the requirements for acquiring a pet skill.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill to be acquired.
+	 * @param reqLvl The minimum character level required.
+	 * @param evolve The evolution stage required for this skill.
+	 * @param items A list of {@code ItemHolder} objects needed for acquisition.
+	 */
 	public PetSkillAcquireHolder(int skillId, int skillLevel, int reqLvl, int evolve, List<ItemHolder> items)
 	{
 		_skillId = skillId;
@@ -44,26 +55,50 @@ public class PetSkillAcquireHolder
 		_items = items;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the pet skill.<br>
+	 * This value corresponds to the {@code skillId} assigned to this holder.
+	 * @return The integer ID of the skill.
+	 */
 	public int getSkillId()
 	{
 		return _skillId;
 	}
 	
+	/**
+	 * Retrieves the current level of the pet skill.<br>
+	 * This value is stored within the {@code PetSkillAcquireHolder}.
+	 * @return The integer level of the skill.
+	 */
 	public int getSkillLevel()
 	{
 		return _skillLevel;
 	}
 	
+	/**
+	 * Retrieves the required level for a pet skill.<br>
+	 * This value is stored in the {@code _reqLvl} field.
+	 * @return The minimum level required to acquire the skill.
+	 */
 	public int getReqLvl()
 	{
 		return _reqLvl;
 	}
 	
+	/**
+	 * Retrieves the evolution level of the pet skill.<br>
+	 * This value represents how many times the skill has evolved.
+	 * @return The current evolution level as an {@code int}.
+	 */
 	public int getEvolve()
 	{
 		return _evolve;
 	}
 	
+	/**
+	 * Retrieves the list of items required for this skill.
+	 * @return a {@code List} of {@code ItemHolder} objects.
+	 */
 	public List<ItemHolder> getItems()
 	{
 		return _items;

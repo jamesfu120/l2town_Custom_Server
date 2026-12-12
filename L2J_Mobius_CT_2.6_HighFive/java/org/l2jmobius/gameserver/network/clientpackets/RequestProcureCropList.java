@@ -29,6 +29,7 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.UniqueItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.managers.CastleManorManager;
 import org.l2jmobius.gameserver.mechanics.siege.manor.CropProcure;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -36,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to procure a list of crops.<br>
+ * This packet is used by players to interact with crop procurement mechanics.
  * @author l3x
  */
 public class RequestProcureCropList extends ClientPacket
@@ -107,40 +110,43 @@ public class RequestProcureCropList extends ClientPacket
 		
 		int slots = 0;
 		int weight = 0;
+		final PlayerInventory playerInventory = player.getInventory();
 		for (CropHolder i : _items)
 		{
-			final Item item = player.getInventory().getItemByObjectId(i.getObjectId());
-			if ((item == null) || (item.getCount() < i.getCount()) || (item.getId() != i.getId()))
+			final Item item = playerInventory.getItemByObjectId(i.getObjectId());
+			final long iCount = i.getCount();
+			if ((item == null) || (item.getCount() < iCount) || (item.getId() != i.getId()))
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				return;
 			}
 			
 			final CropProcure cp = i.getCropProcure();
-			if ((cp == null) || (cp.getAmount() < i.getCount()))
+			if ((cp == null) || (cp.getAmount() < iCount))
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				return;
 			}
 			
-			final ItemTemplate template = ItemData.getInstance().getTemplate(i.getRewardId());
-			weight += (i.getCount() * template.getWeight());
+			final int iRewardId = i.getRewardId();
+			final ItemTemplate template = ItemData.getInstance().getTemplate(iRewardId);
+			weight += (iCount * template.getWeight());
 			if (!template.isStackable())
 			{
-				slots += i.getCount();
+				slots += iCount;
 			}
-			else if (player.getInventory().getItemByItemId(i.getRewardId()) == null)
+			else if (playerInventory.getItemByItemId(iRewardId) == null)
 			{
 				slots++;
 			}
 		}
 		
-		if (!player.getInventory().validateWeight(weight))
+		if (!playerInventory.validateWeight(weight))
 		{
 			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_WEIGHT_LIMIT);
 			return;
 		}
-		else if (!player.getInventory().validateCapacity(slots))
+		else if (!playerInventory.validateCapacity(slots))
 		{
 			player.sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
 			return;
@@ -153,29 +159,33 @@ public class RequestProcureCropList extends ClientPacket
 		// Proceed the purchase
 		for (CropHolder i : _items)
 		{
-			final long rewardPrice = ItemData.getInstance().getTemplate(i.getRewardId()).getReferencePrice();
+			final int iRewardId = i.getRewardId();
+			final long rewardPrice = ItemData.getInstance().getTemplate(iRewardId).getReferencePrice();
 			if (rewardPrice == 0)
 			{
 				continue;
 			}
 			
-			final long rewardItemCount = i.getPrice() / rewardPrice;
+			final long iPrice = i.getPrice();
+			final int iId = i.getId();
+			final long iCount = i.getCount();
+			final long rewardItemCount = iPrice / rewardPrice;
 			if (rewardItemCount < 1)
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.FAILED_IN_TRADING_S2_OF_S1_CROPS);
-				sm.addItemName(i.getId());
-				sm.addLong(i.getCount());
+				sm.addItemName(iId);
+				sm.addLong(iCount);
 				player.sendPacket(sm);
 				continue;
 			}
 			
 			// Fee for selling to other manors.
-			final long fee = (castleId == i.getManorId()) ? 0 : ((long) (i.getPrice() * 0.05));
+			final long fee = (castleId == i.getManorId()) ? 0 : ((long) (iPrice * 0.05));
 			if ((fee != 0) && (player.getAdena() < fee))
 			{
 				SystemMessage sm = new SystemMessage(SystemMessageId.FAILED_IN_TRADING_S2_OF_S1_CROPS);
-				sm.addItemName(i.getId());
-				sm.addLong(i.getCount());
+				sm.addItemName(iId);
+				sm.addLong(iCount);
 				player.sendPacket(sm);
 				
 				sm = new SystemMessage(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_ADENA);
@@ -184,12 +194,12 @@ public class RequestProcureCropList extends ClientPacket
 			}
 			
 			final CropProcure cp = i.getCropProcure();
-			if (!cp.decreaseAmount(i.getCount()) || ((fee > 0) && !player.reduceAdena(ItemProcessType.FEE, fee, manager, true)) || !player.destroyItem(ItemProcessType.FEE, i.getObjectId(), i.getCount(), manager, true))
+			if (!cp.decreaseAmount(iCount) || ((fee > 0) && !player.reduceAdena(ItemProcessType.FEE, fee, manager, true)) || !player.destroyItem(ItemProcessType.FEE, i.getObjectId(), iCount, manager, true))
 			{
 				continue;
 			}
 			
-			player.addItem(ItemProcessType.REWARD, i.getRewardId(), rewardItemCount, manager, true);
+			player.addItem(ItemProcessType.REWARD, iRewardId, rewardItemCount, manager, true);
 			if (GeneralConfig.ALT_MANOR_SAVE_ALL_ACTIONS)
 			{
 				updateList.add(cp);

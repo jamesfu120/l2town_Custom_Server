@@ -20,10 +20,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of the {@code FocusEnergy} skill effect.<br>
+ * This class modifies character statistics based on the specific requirements of the skill.<br>
+ * It extends {@code AbstractStatAddEffect} to manage these stat changes.
  * @author Sdw
  */
 public class FocusEnergy extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code FocusEnergy} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It specifically applies changes to the {@code Stat.MAX_MOMENTUM} stat.
+	 * @param params The {@code StatSet} containing the values to apply.
+	 */
 	public FocusEnergy(StatSet params)
 	{
 		super(params, Stat.MAX_MOMENTUM);

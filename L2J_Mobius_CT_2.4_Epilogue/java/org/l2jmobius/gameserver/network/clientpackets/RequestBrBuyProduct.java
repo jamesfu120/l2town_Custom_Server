@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExBrGamePoint;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
 /**
+ * Handles a request from the client to purchase a product from the BR shop.<br>
+ * It validates the transaction and sends the appropriate response back to the player.
  * @author Mobius
  */
 public class RequestBrBuyProduct extends ClientPacket
@@ -115,7 +117,8 @@ public class RequestBrBuyProduct extends ClientPacket
 		// Buy Item
 		player.addItem(ItemProcessType.BUY, product.getItemId(), product.getItemCount() * _count, player, true);
 		
-		final StatusUpdate su = new StatusUpdate(player.getObjectId());
+		final int objectId = player.getObjectId();
+		final StatusUpdate su = new StatusUpdate(objectId);
 		su.addAttribute(StatusUpdate.CUR_LOAD, player.getCurrentLoad());
 		player.sendPacket(su);
 		
@@ -127,7 +130,7 @@ public class RequestBrBuyProduct extends ClientPacket
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement("INSERT INTO prime_shop_transactions (charId, productId, quantity) values (?,?,?)"))
 		{
-			statement.setLong(1, player.getObjectId());
+			statement.setLong(1, objectId);
 			statement.setInt(2, product.getProductId());
 			statement.setLong(3, _count);
 			statement.executeUpdate();

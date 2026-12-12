@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00602_ShadowOfLight;
 
@@ -21,12 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Shadow of Light (602)<br>
- * Original Jython script by disKret.
- * @author malyelfik
+ * Shadow of Light (602)
+ * @author Mobius
  */
 public class Q00602_ShadowOfLight extends Quest
 {
@@ -36,6 +38,10 @@ public class Q00602_ShadowOfLight extends Quest
 	// Item
 	private static final int EYE_OF_DARKNESS = 7189;
 	
+	// Misc
+	private static final int MIN_LEVEL = 68;
+	private static final int REQUIRED_EYES = 100;
+	
 	// Monsters
 	private static final int[] MOBS =
 	{
@@ -43,33 +49,15 @@ public class Q00602_ShadowOfLight extends Quest
 		21304
 	};
 	
-	// Reward
+	// Reward: item, adena, exp, sp, and the exclusive upper bound of a getRandom(1000) roll.
 	private static final int[][] REWARD =
 	{
-		{
-			6699,
-			40000,
-			120000,
-			20000
-		},
-		{
-			6698,
-			60000,
-			110000,
-			15000
-		},
-		{
-			6700,
-			40000,
-			150000,
-			10000
-		},
-		{
-			0,
-			100000,
-			140000,
-			11250
-		}
+		// @formatter:off
+		{ 6699, 40000, 120000, 20000, 200 },
+		{ 6698, 60000, 110000, 15000, 400 },
+		{ 6700, 40000, 150000, 10000, 500 },
+		{ 0, 100000, 140000, 11250, 1000 }
+		// @formatter:on
 	};
 	
 	public Q00602_ShadowOfLight()
@@ -90,40 +78,64 @@ public class Q00602_ShadowOfLight extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
-		switch (event)
+		if (event.equals("31683-02.htm"))
 		{
-			case "31683-02.htm":
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				qs.startQuest();
-				break;
+				return null;
 			}
-			case "31683-05.html":
-			{
-				if (getQuestItemsCount(player, EYE_OF_DARKNESS) < 100)
-				{
-					return "31683-06.html";
-				}
-				
-				final int i = getRandom(4);
-				if (i < 3)
-				{
-					giveItems(player, REWARD[i][0], 3);
-				}
-				
-				giveAdena(player, REWARD[i][1], true);
-				addExpAndSp(player, REWARD[i][2], REWARD[i][3]);
-				qs.exitQuest(true, true);
-				break;
-			}
-			default:
-			{
-				htmltext = null;
-				break;
-			}
+			
+			qs.startQuest();
+			return event;
 		}
 		
-		return htmltext;
+		if (!event.equals("31683-05.html") || !qs.isStarted())
+		{
+			return null;
+		}
+		
+		if (getQuestItemsCount(player, EYE_OF_DARKNESS) < REQUIRED_EYES)
+		{
+			return "31683-06.html";
+		}
+		
+		final int roll = getRandom(1000);
+		for (int[] reward : REWARD)
+		{
+			if (roll >= reward[4])
+			{
+				continue;
+			}
+			
+			if (reward[0] != 0)
+			{
+				giveItems(player, reward[0], 3);
+			}
+			
+			giveAdena(player, reward[1], true);
+			addExpAndSp(player, reward[2], reward[3]);
+			break;
+		}
+		
+		qs.exitQuest(true, true);
+		return event;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		if (qs.isCreated())
+		{
+			return (player.getLevel() >= MIN_LEVEL) ? "31683-01.htm" : "31683-00.htm";
+		}
+		
+		if (qs.isStarted())
+		{
+			return qs.isCond(1) ? "31683-03.html" : "31683-04.html";
+		}
+		
+		return getNoQuestMsg(player);
 	}
 	
 	@Override
@@ -135,40 +147,19 @@ public class Q00602_ShadowOfLight extends Quest
 			return;
 		}
 		
-		final int chance = (npc.getId() == MOBS[0]) ? 560 : 800;
-		if (qs.isCond(1) && (getRandom(1000) < chance))
+		if (!qs.isCond(1) || (getRandom(1000) >= ((npc.getId() == MOBS[0]) ? 560 : 800)))
 		{
-			giveItems(player, EYE_OF_DARKNESS, 1);
-			if (getQuestItemsCount(player, EYE_OF_DARKNESS) == 100)
-			{
-				qs.setCond(2, true);
-			}
-			else
-			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= 68) ? "31683-01.htm" : "31683-00.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				htmltext = (qs.isCond(1)) ? "31683-03.html" : "31683-04.html";
-				break;
-			}
+			return;
 		}
 		
-		return htmltext;
+		giveItems(player, EYE_OF_DARKNESS, 1);
+		if (getQuestItemsCount(player, EYE_OF_DARKNESS) >= REQUIRED_EYES)
+		{
+			qs.setCond(2, true);
+		}
+		else
+		{
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

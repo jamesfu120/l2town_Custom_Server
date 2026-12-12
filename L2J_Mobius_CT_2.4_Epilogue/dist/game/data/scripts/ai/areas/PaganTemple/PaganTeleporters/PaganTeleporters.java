@@ -26,8 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Pagan Temple teleport AI.<br>
- * Original Jython script by BiTi.
+ * Handles the artificial intelligence for teleporters within the Pagan Temple area.<br>
+ * This {@code ClassName} manages how NPCs interact with teleportation mechanics.
  * @author Plim
  */
 public class PaganTeleporters extends Script
@@ -55,6 +55,11 @@ public class PaganTeleporters extends Script
 	private static final int FADED_VISITORS_MARK = 8065;
 	private static final int PAGANS_MARK = 8067;
 	
+	/**
+	 * Private constructor for the {@code PaganTeleporters} class.<br>
+	 * This constructor initializes the required NPCs and talk IDs.<br>
+	 * It sets up the starting conditions for the teleport scripts.
+	 */
 	private PaganTeleporters()
 	{
 		addStartNpc(NPCS);
@@ -62,8 +67,15 @@ public class PaganTeleporters extends Script
 		addFirstTalkId(TRIOLS_MIRROR_1, TRIOLS_MIRROR_2);
 	}
 	
+	/**
+	 * Handles specific events for the Pagan Temple teleporters.<br>
+	 * It processes door closing actions based on the provided event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -79,21 +91,35 @@ public class PaganTeleporters extends Script
 				break;
 			}
 		}
-		
-		return "";
 	}
 	
+	/**
+	 * Handles the logic when a player speaks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Npc} has a registered teleport location.<br>
+	 * If a location exists, it teleports the {@code Player} to that spot.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return An empty {@code String}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (TRIOLS_LOCS.containsKey(npc.getId()))
+		final int npcId = npc.getId();
+		if (TRIOLS_LOCS.containsKey(npcId))
 		{
-			player.teleToLocation(TRIOLS_LOCS.get(npc.getId()));
+			player.teleToLocation(TRIOLS_LOCS.get(npcId));
 		}
 		
 		return "";
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks for specific quest items and opens doors based on the NPC ID.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display or the result from the super class.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -107,13 +133,13 @@ public class PaganTeleporters extends Script
 				}
 				
 				DoorData.getInstance().getDoor(19160001).openMe();
-				startQuestTimer("CLOSE_DOOR_1", 10000, null, null);
+				startScriptTimer("CLOSE_DOOR_1", 10000);
 				return "FadedMark.htm";
 			}
 			case 32035:
 			{
 				DoorData.getInstance().getDoor(19160001).openMe();
-				startQuestTimer("CLOSE_DOOR_1", 10000, null, null);
+				startScriptTimer("CLOSE_DOOR_1", 10000);
 				return "FadedMark.htm";
 			}
 			case 32036:
@@ -125,14 +151,14 @@ public class PaganTeleporters extends Script
 				
 				DoorData.getInstance().getDoor(19160010).openMe();
 				DoorData.getInstance().getDoor(19160011).openMe();
-				startQuestTimer("CLOSE_DOOR_2", 10000, null, null);
+				startScriptTimer("CLOSE_DOOR_2", 10000);
 				return "openDoor.htm";
 			}
 			case 32037:
 			{
 				DoorData.getInstance().getDoor(19160010).openMe();
 				DoorData.getInstance().getDoor(19160011).openMe();
-				startQuestTimer("CLOSE_DOOR_2", 10000, null, null);
+				startScriptTimer("CLOSE_DOOR_2", 10000);
 				return "FadedMark.htm";
 			}
 		}
@@ -140,6 +166,11 @@ public class PaganTeleporters extends Script
 		return super.onTalk(npc, player);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code PaganTeleporters} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new PaganTeleporters();

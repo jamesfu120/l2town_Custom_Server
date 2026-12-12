@@ -20,16 +20,29 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 
 /**
- * A castle zone
+ * Represents a specific type of residence area designated as a castle.<br>
+ * This class handles the unique properties and behaviors associated with castle zones.
  * @author durgus
  */
 public class CastleZone extends ResidenceZone
 {
+	/**
+	 * Creates a new instance of {@code CastleZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for the zone.
+	 */
 	public CastleZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * It handles the {@code castleId} key specially by converting it to an integer.<br>
+	 * Other keys are passed to the parent class.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value associated with the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -43,12 +56,22 @@ public class CastleZone extends ResidenceZone
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's status to indicate it is inside the castle.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
 		creature.setInsideZone(ZoneId.CASTLE, true);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the castle zone.<br>
+	 * It updates the creature's status to indicate it is no longer inside the {@code ZoneId.CASTLE}.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

@@ -366,6 +366,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">24</stat>
 			<stat type="mAtk">17</stat>
@@ -395,6 +396,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">29</stat>
 			<stat type="mAtk">17</stat>
@@ -422,6 +424,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">34</stat>
 			<stat type="mAtk">12</stat>
@@ -448,6 +451,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">17</stat>
 			<stat type="mAtk">12</stat>

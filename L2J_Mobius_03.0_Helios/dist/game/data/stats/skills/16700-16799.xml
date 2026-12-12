@@ -270,7 +270,8 @@
 		<targetType>SELF</targetType>
 		<coolTime>300</coolTime>
 		<effectPoint>687</effectPoint>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="16720" toLevel="1" name="Dwelling - Holy Attack Resistance">
@@ -280,7 +281,8 @@
 		<targetType>SELF</targetType>
 		<coolTime>300</coolTime>
 		<effectPoint>687</effectPoint>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="16721" toLevel="1" name="Dwelling - Elemental Resistance">
@@ -290,7 +292,8 @@
 		<targetType>SELF</targetType>
 		<coolTime>300</coolTime>
 		<effectPoint>687</effectPoint>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="16722" toLevel="1" name="Dwelling - Resistance of Saha">
@@ -302,7 +305,8 @@
 		<coolTime>300</coolTime>
 		<effectPoint>687</effectPoint>
 		<isMagic>1</isMagic>
-		<mpConsume>17</mpConsume>
+		<mpConsume>14</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="16723" toLevel="3" name="Powered Giant Strike">
@@ -368,7 +372,8 @@
 		</effectPoint>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic> <!-- Static Skill -->
-		<mpConsume>34</mpConsume>
+		<mpConsume>27</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -776,6 +781,8 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>2000</hitTime>
+		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="16741" toLevel="1" name="Return to the Stronghold">
@@ -784,6 +791,8 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>2000</hitTime>
+		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="16742" toLevel="1" name="Return to the Stronghold">
@@ -792,6 +801,8 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>2000</hitTime>
+		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="16743" toLevel="1" name="Return to the Stronghold">
@@ -800,6 +811,8 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>2000</hitTime>
+		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="16744" toLevel="1" name="Return to the Stronghold">
@@ -808,6 +821,8 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>2000</hitTime>
+		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="16745" toLevel="1" name="Kamael's Origin Dispatch">

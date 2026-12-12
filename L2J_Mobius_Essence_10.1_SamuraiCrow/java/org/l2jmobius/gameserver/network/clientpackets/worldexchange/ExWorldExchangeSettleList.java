@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.worldexchange.WorldExchang
 import org.l2jmobius.gameserver.network.serverpackets.worldexchange.WorldExchangeSettleList;
 
 /**
+ * This packet handles the settlement of items in the World Exchange.<br>
+ * It contains a list of {@code WorldExchangeItemList} objects to be processed by the server.
  * @author Index
  */
 public class ExWorldExchangeSettleList extends ClientPacket

@@ -27,34 +27,60 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
+import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dam Over Time effect implementation.
+ * This class handles the "Damage Over Time" (DoT) effect implementation.<br>
+ * It triggers a specific skill action at defined time intervals during the effect's duration.
  */
 public class CallSkillOnActionTime extends AbstractEffect
 {
 	private final SkillHolder _skill;
 	
+	/**
+	 * Initializes a new effect that triggers a skill over time.<br>
+	 * This constructor extracts the required skill data from the provided {@code StatSet}.<br>
+	 * It sets up the skill holder and the duration in ticks.
+	 * @param params The {@code StatSet} containing configuration values like skill ID, level, and ticks.
+	 */
 	public CallSkillOnActionTime(StatSet params)
 	{
 		_skill = new SkillHolder(params.getInt("skillId"), params.getInt("skillLevel", 1), params.getInt("skillSubLevel", 0));
 		setTicks(params.getInt("ticks"));
 	}
 	
+	/**
+	 * Handles the logic when this effect begins.<br>
+	 * It checks if the skill is a synergy skill.<br>
+	 * If it is not, it stops and blocks the corresponding abnormal type on the target.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!_skill.getSkill().isSynergySkill())
 		{
-			effected.getEffectList().stopEffects(Collections.singleton(_skill.getSkill().getAbnormalType()));
-			effected.getEffectList().addBlockedAbnormalTypes(Collections.singleton(_skill.getSkill().getAbnormalType()));
+			final AbnormalType abnormalType = _skill.getSkill().getAbnormalType();
+			effected.getEffectList().stopEffects(Collections.singleton(abnormalType));
+			effected.getEffectList().addBlockedAbnormalTypes(Collections.singleton(abnormalType));
 		}
 	}
 	
+	/**
+	 * Handles the logic when an effect finishes.<br>
+	 * It removes blocked abnormal types from the {@code effected} creature.<br>
+	 * This only occurs if the skill is not a synergy skill.
+	 * @param effector The creature that cast the effect.
+	 * @param effected The creature that was affected by the effect.
+	 * @param skill The skill used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -64,6 +90,16 @@ public class CallSkillOnActionTime extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method handles the logic for skills triggered over time.<br>
+	 * It checks if the {@code effector} is alive before proceeding.<br>
+	 * If a valid skill exists, it applies effects or triggers casts on nearby targets.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The primary skill being executed.
+	 * @param item The item associated with the action.
+	 * @return {@code true} if the skill is a toggle, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

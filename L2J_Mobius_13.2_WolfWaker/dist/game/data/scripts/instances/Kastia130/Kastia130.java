@@ -29,15 +29,17 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.managers.InstanceManager;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 
 /**
+ * This class handles the logic for the {@code Kastia130} instance.<br>
+ * It manages script events and interactions within this specific zone.
  * @author Mobius, Tanatos
  */
 public class Kastia130 extends InstanceScript
@@ -64,6 +66,11 @@ public class Kastia130 extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 327;
 	
+	/**
+	 * Initializes the {@code Kastia130} instance script.<br>
+	 * This constructor sets up the required NPCs and monster IDs.<br>
+	 * It registers specific talk, spawn, and kill events for the instance.
+	 */
 	public Kastia130()
 	{
 		super(TEMPLATE_ID);
@@ -75,6 +82,14 @@ public class Kastia130 extends InstanceScript
 		addKillId(BOSS);
 	}
 	
+	/**
+	 * Handles specific events for the Kastia instance.<br>
+	 * It manages entry requirements, wave progression, and NPC movement logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return The result of the super method call or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -98,17 +113,34 @@ public class Kastia130 extends InstanceScript
 				enterInstance(player, npc, TEMPLATE_ID);
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("check_status", 10000, null, player);
+					startScriptTimer("check_status", 10000, player);
 				}
 				
 				return null;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the {@code Kastia130} instance.<br>
+	 * It checks the status of the instance and moves the monsters to their spawn points.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} object interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "check_status":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -118,7 +150,7 @@ public class Kastia130 extends InstanceScript
 						world.setStatus(1);
 						showOnScreenMsg(world, NpcStringId.LV_1_2, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						moveMonsters(world.spawnGroup("wave_1"));
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 1:
@@ -130,7 +162,7 @@ public class Kastia130 extends InstanceScript
 							moveMonsters(world.spawnGroup("wave_2"));
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 2:
@@ -142,7 +174,7 @@ public class Kastia130 extends InstanceScript
 							moveMonsters(world.spawnGroup("wave_3"));
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 3:
@@ -154,7 +186,7 @@ public class Kastia130 extends InstanceScript
 							moveMonsters(world.spawnGroup("wave_4"));
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 4:
@@ -166,7 +198,7 @@ public class Kastia130 extends InstanceScript
 							moveMonsters(world.spawnGroup("wave_5"));
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 5:
@@ -178,7 +210,7 @@ public class Kastia130 extends InstanceScript
 							moveMonsters(world.spawnGroup("wave_6"));
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 6:
@@ -191,12 +223,12 @@ public class Kastia130 extends InstanceScript
 							break;
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 				}
 				
-				return null;
+				return;
 			}
 			case "move_to_spawn":
 			{
@@ -205,21 +237,25 @@ public class Kastia130 extends InstanceScript
 				final Location moveTo = new Location(loc.getX() + getRandom(-100, 100), loc.getY() + getRandom(-100, 100), loc.getZ());
 				npc.setRunning();
 				addMoveToDesire(npc, moveTo, 4);
-				startQuestTimer("start_moving", 5000, npc, null);
+				startScriptTimer("start_moving", 5000, npc);
 				break;
 			}
 			case "start_moving":
 			{
 				final Instance world = npc.getInstanceWorld();
 				final String selectedRoute = "routetospawn";
-				WalkingManager.getInstance().startMoving(npc, world.getTemplateParameters().getString(selectedRoute));
+				WalkingTaskManager.getInstance().startMoving(npc, world.getTemplateParameters().getString(selectedRoute));
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Updates the movement state for a list of monsters.<br>
+	 * This method disables random walking and starts a timer to move them to their spawn points.<br>
+	 * It also prevents attackable monsters from returning to their original spawn points.
+	 * @param monsterList The list of {@code Npc} objects to be moved.
+	 */
 	private void moveMonsters(List<Npc> monsterList)
 	{
 		int delay = 500;
@@ -229,12 +265,18 @@ public class Kastia130 extends InstanceScript
 			if (monster.isAttackable() && (world != null))
 			{
 				monster.setRandomWalking(false);
-				startQuestTimer("move_to_spawn", delay, monster, null);
+				startScriptTimer("move_to_spawn", delay, monster);
 				monster.asAttackable().setCanReturnToSpawnPoint(false);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the {@code Npc} belongs to a world.<br>
+	 * If it does, it casts a specific skill on that {@code Npc}.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -245,6 +287,13 @@ public class Kastia130 extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is triggered when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the {@code Creature} is a player and within a specific distance.<br>
+	 * If conditions are met, it makes the {@code Npc} stop moving and target the player.
+	 * @param npc The {@code Npc} that has spotted the creature.
+	 * @param player The {@code Creature} that was seen by the {@code Npc}.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature player)
 	{
@@ -254,7 +303,7 @@ public class Kastia130 extends InstanceScript
 			final double distance = npc.calculateDistance2D(player);
 			if (distance < 900)
 			{
-				WalkingManager.getInstance().cancelMoving(npc);
+				WalkingTaskManager.getInstance().cancelMoving(npc);
 				npc.asMonster().addDamageHate(player, 0, 1000);
 				npc.getAI().setIntentionActive();
 				addAttackDesire(npc, player);
@@ -262,6 +311,14 @@ public class Kastia130 extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the completion logic for the instance.<br>
+	 * It rewards the {@code Player} and spawns a new NPC.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -276,6 +333,11 @@ public class Kastia130 extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Kastia130} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new Kastia130();

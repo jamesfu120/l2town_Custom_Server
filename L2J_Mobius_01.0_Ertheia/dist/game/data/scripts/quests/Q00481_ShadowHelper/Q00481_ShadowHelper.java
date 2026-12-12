@@ -23,8 +23,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -97,6 +97,11 @@ public class Q00481_ShadowHelper extends Quest
 			}
 			case "33302-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -140,7 +145,7 @@ public class Q00481_ShadowHelper extends Quest
 				else
 				{
 					addExpAndSp(player, 240000, 57);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = "33302-08.html";
 				}
 				break;

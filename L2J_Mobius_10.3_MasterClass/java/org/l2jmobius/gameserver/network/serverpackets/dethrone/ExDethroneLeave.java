@@ -26,10 +26,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player leaves the dethrone event.<br>
+ * It informs the user that they are no longer participating in the current session.
  * @author CostyKiller
  */
 public class ExDethroneLeave extends ServerPacket
 {
+	/**
+	 * Creates a new instance of the {@code ExDethroneLeave} packet.<br>
+	 * This packet is used to notify the client about a dethrone event.
+	 */
 	public ExDethroneLeave()
 	{
 	}

@@ -35,7 +35,7 @@ import quests.Q10597_EscapeToTheShadowOfTheMotherTree.Q10597_EscapeToTheShadowOf
 /**
  * With All Your Might (10598)
  * @URL https://l2wiki.com/With_All_Your_Might
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10598_WithAllYourMight extends Quest
 {
@@ -109,12 +109,22 @@ public class Q10598_WithAllYourMight extends Quest
 			}
 			case "34411-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34412-04.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;

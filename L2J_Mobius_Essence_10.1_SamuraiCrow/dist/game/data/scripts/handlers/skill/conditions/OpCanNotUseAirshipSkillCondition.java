@@ -24,14 +24,31 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be used while the player is on an {@code AirShip}.<br>
+ * This condition prevents players from using specific skills during airship travel.<br>
+ * It returns {@code false} if the player is currently riding an {@code AirShip}.
  * @author UnAfraid
  */
 public class OpCanNotUseAirshipSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if an airship skill can be used.<br>
+	 * This constructor initializes the condition using the provided stats.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpCanNotUseAirshipSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition returns {@code true} only if the {@code caster} is a player.<br>
+	 * It also ensures the player is not currently riding an {@code AirShip}.
+	 * @param caster The entity attempting to cast the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

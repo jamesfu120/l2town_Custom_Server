@@ -24,23 +24,42 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
 
+/**
+ * Represents a specialized warehouse used for storing items obtained from gacha systems.<br>
+ * This class extends {@code Warehouse} to provide specific functionality for gacha-related inventory management.
+ */
 public class GachaWarehouse extends Warehouse
 {
 	public static final int MAXIMUM_TEMPORARY_WAREHOUSE_COUNT = 1_100;
 	
 	private final Creature _owner;
 	
+	/**
+	 * Creates a new {@code GachaWarehouse} for a specific player.<br>
+	 * This constructor sets the owner of the warehouse to the provided {@code Player}.
+	 * @param player The {@code Player} who will own this warehouse.
+	 */
 	public GachaWarehouse(Player player)
 	{
 		_owner = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} that owns this warehouse.<br>
+	 * This method returns the internal owner reference.
+	 * @return the {@code Creature} owning this instance.
+	 */
 	@Override
 	protected Creature getOwner()
 	{
 		return _owner;
 	}
 	
+	/**
+	 * Returns the default location for this warehouse.<br>
+	 * This method identifies where the items are stored in the system.
+	 * @return the {@code ItemLocation} representing the gacha storage.
+	 */
 	@Override
 	protected ItemLocation getBaseLocation()
 	{

@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_001" minZ="-2939" maxZ="-2439">
+				<node x="140343" y="163874" />
+				<node x="140020" y="167337" />
+				<node x="136539" y="167213" />
+				<node x="136788" y="163898" />
+			</territory>
+		</territories>
+		<npc id="22263" count="3" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="3" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="3" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_002" minZ="-2954" maxZ="-2454">
+				<node x="142716" y="163878" />
+				<node x="144146" y="167289" />
+				<node x="140049" y="167349" />
+				<node x="140356" y="163866" />
+			</territory>
+		</territories>
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="3" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="3" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="3" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_003" minZ="-2860" maxZ="-2260">
+				<node x="146511" y="163878" />
+				<node x="147473" y="165437" />
+				<node x="144169" y="167263" />
+				<node x="142746" y="163904" />
+			</territory>
+		</territories>
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="3" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="3" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="3" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_004" minZ="-2851" maxZ="-2351">
+				<node x="149224" y="166571" />
+				<node x="148457" y="167657" />
+				<node x="147713" y="165750" />
+				<node x="146534" y="163882" />
+				<node x="148169" y="163899" />
+				<node x="150496" y="166137" />
+			</territory>
+		</territories>
+		<npc id="22265" count="3" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="3" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_005" minZ="-3288" maxZ="-2288">
+				<node x="155244" y="168872" />
+				<node x="155084" y="169620" />
+				<node x="149666" y="166438" />
+				<node x="150800" y="166045" />
+			</territory>
+		</territories>
+		<npc id="22265" count="3" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="3" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_006" minZ="-3749" maxZ="-2949">
+				<node x="157865" y="169463" />
+				<node x="158126" y="171974" />
+				<node x="154922" y="170628" />
+				<node x="155345" y="168624" />
+			</territory>
+		</territories>
+		<npc id="22262" count="2" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="3" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_007" minZ="-3727" maxZ="-3027">
+				<node x="159439" y="177285" />
+				<node x="157149" y="176386" />
+				<node x="155851" y="175521" />
+				<node x="156096" y="174508" />
+				<node x="158565" y="173636" />
+				<node x="158022" y="170701" />
+				<node x="161389" y="173523" />
+				<node x="160095" y="175568" />
+				<node x="160573" y="177427" />
+				<node x="160206" y="178740" />
+			</territory>
+		</territories>
+		<npc id="22261" count="4" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="4" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="4" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="4" respawnTime="30sec" /> <!-- Castalia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_008" minZ="-3678" maxZ="-3078">
+				<node x="153850" y="176744" />
+				<node x="157327" y="178898" />
+				<node x="159548" y="177553" />
+				<node x="160228" y="178850" />
+				<node x="158661" y="180088" />
+				<node x="153706" y="178951" />
+				<node x="153360" y="177385" />
+			</territory>
+		</territories>
+		<npc id="22261" count="3" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="3" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="3" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="3" respawnTime="30sec" /> <!-- Castalia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_009" minZ="-3424" maxZ="-2324">
+				<node x="143485" y="167330" />
+				<node x="146219" y="168987" />
+				<node x="143666" y="169498" />
+				<node x="141182" y="167374" />
+			</territory>
+		</territories>
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="3" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="3" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_010" minZ="-3312" maxZ="-2712">
+				<node x="139089" y="167348" />
+				<node x="138902" y="173814" />
+				<node x="138423" y="173733" />
+				<node x="136824" y="168413" />
+			</territory>
+		</territories>
+		<npc id="22261" count="2" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="2" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="2" respawnTime="30sec" /> <!-- Chrysocolla -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_011" minZ="-3241" maxZ="-2641">
+				<node x="144302" y="171238" />
+				<node x="143678" y="171621" />
+				<node x="139087" y="169114" />
+				<node x="139108" y="168376" />
+				<node x="142956" y="169828" />
+			</territory>
+		</territories>
+		<npc id="22261" count="1" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="2" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="2" respawnTime="30sec" /> <!-- Chrysocolla -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_012" minZ="-3048" maxZ="-2548">
+				<node x="142154" y="171785" />
+				<node x="141726" y="172792" />
+				<node x="138989" y="172219" />
+				<node x="139064" y="170113" />
+			</territory>
+		</territories>
+		<npc id="22261" count="2" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="1" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="2" respawnTime="30sec" /> <!-- Chrysocolla -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_013" minZ="-3597" maxZ="-2997">
+				<node x="139340" y="173997" />
+				<node x="139078" y="175752" />
+				<node x="133491" y="173941" />
+				<node x="133618" y="172853" />
+			</territory>
+		</territories>
+		<npc id="22261" count="1" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="1" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_014" minZ="-3628" maxZ="-2828">
+				<node x="145042" y="174121" />
+				<node x="144900" y="174696" />
+				<node x="140868" y="175278" />
+				<node x="139794" y="174567" />
+				<node x="141509" y="174268" />
+				<node x="143999" y="173896" />
+			</territory>
+		</territories>
+		<npc id="22261" count="2" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="2" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_015" minZ="-3390" maxZ="-2840">
+				<node x="144562" y="177792" />
+				<node x="143950" y="178800" />
+				<node x="139139" y="175799" />
+				<node x="139324" y="174275" />
+			</territory>
+		</territories>
+		<npc id="22261" count="1" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="2" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="3" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="3" respawnTime="30sec" /> <!-- Castalia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_016" minZ="-3498" maxZ="-3098">
+				<node x="138806" y="178876" />
+				<node x="137080" y="178935" />
+				<node x="135735" y="177268" />
+				<node x="136589" y="176180" />
+				<node x="137445" y="176438" />
+				<node x="139170" y="176187" />
+				<node x="139250" y="176752" />
+			</territory>
+		</territories>
+		<npc id="22261" count="1" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="2" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="3" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="3" respawnTime="30sec" /> <!-- Castalia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_017" minZ="-3680" maxZ="-3130">
+				<node x="141343" y="178225" />
+				<node x="141974" y="180264" />
+				<node x="140760" y="180264" />
+				<node x="139455" y="177800" />
+				<node x="139142" y="175836" />
+				<node x="140132" y="176461" />
+			</territory>
+		</territories>
+		<npc id="22261" count="1" respawnTime="30sec" /> <!-- Seychelles -->
+		<npc id="22262" count="2" respawnTime="30sec" /> <!-- Naiad -->
+		<npc id="22263" count="3" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="3" respawnTime="30sec" /> <!-- Castalia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_018" minZ="-3864" maxZ="-3164">
+				<node x="134171" y="178967" />
+				<node x="140708" y="180371" />
+				<node x="142335" y="186406" />
+				<node x="136329" y="186742" />
+			</territory>
+		</territories>
+		<npc id="22258" count="1" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="1" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="2" respawnTime="30sec" /> <!-- Kleopora -->
+		<npc id="22261" count="2" respawnTime="30sec" /> <!-- Seychelles -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_019" minZ="-3803" maxZ="-3203">
+				<node x="140924" y="181429" />
+				<node x="141402" y="183076" />
+				<node x="136081" y="182974" />
+				<node x="135715" y="181484" />
+			</territory>
+		</territories>
+		<npc id="22258" count="1" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="3" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="2" respawnTime="30sec" /> <!-- Kleopora -->
+		<npc id="22261" count="4" respawnTime="30sec" /> <!-- Seychelles -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_020" minZ="-3882" maxZ="-3382">
+				<node x="141438" y="183167" />
+				<node x="142016" y="185394" />
+				<node x="138935" y="185134" />
+				<node x="136369" y="186712" />
+				<node x="135844" y="184870" />
+			</territory>
+		</territories>
+		<npc id="22258" count="2" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="2" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="4" respawnTime="30sec" /> <!-- Kleopora -->
+		<npc id="22261" count="2" respawnTime="30sec" /> <!-- Seychelles -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_021" minZ="-3848" maxZ="-3348">
+				<node x="141250" y="181328" />
+				<node x="148933" y="180268" />
+				<node x="148274" y="186726" />
+				<node x="142402" y="186505" />
+			</territory>
+		</territories>
+		<npc id="22260" count="1" respawnTime="30sec" /> <!-- Kleopora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_022" minZ="-3882" maxZ="-3332">
+				<node x="144914" y="180909" />
+				<node x="145245" y="186574" />
+				<node x="142499" y="186450" />
+				<node x="141297" y="181390" />
+			</territory>
+		</territories>
+		<npc id="22257" count="4" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="3" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="4" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="2" respawnTime="30sec" /> <!-- Kleopora -->
+		<npc id="22261" count="3" respawnTime="30sec" /> <!-- Seychelles -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_023" minZ="-3868" maxZ="-3368">
+				<node x="148798" y="181187" />
+				<node x="148234" y="186661" />
+				<node x="145343" y="186548" />
+				<node x="145093" y="181332" />
+			</territory>
+		</territories>
+		<npc id="22258" count="3" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="3" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22261" count="2" respawnTime="30sec" /> <!-- Seychelles -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_024" minZ="-4015" maxZ="-3215">
+				<node x="153173" y="180305" />
+				<node x="151985" y="187202" />
+				<node x="148379" y="186045" />
+				<node x="148999" y="180298" />
+			</territory>
+		</territories>
+		<npc id="22257" count="2" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="2" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="3" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="3" respawnTime="30sec" /> <!-- Kleopora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_025" minZ="-3865" maxZ="-3465">
+				<node x="152305" y="184927" />
+				<node x="151927" y="187129" />
+				<node x="150531" y="186690" />
+				<node x="148539" y="185155" />
+				<node x="148666" y="183727" />
+				<node x="150263" y="183458" />
+			</territory>
+		</territories>
+		<npc id="22257" count="5" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="5" respawnTime="30sec" /> <!-- White Sand Mirage -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_026" minZ="-3896" maxZ="-3196">
+				<node x="158949" y="183951" />
+				<node x="157599" y="188646" />
+				<node x="152032" y="187180" />
+				<node x="153344" y="178916" />
+				<node x="159381" y="180288" />
+			</territory>
+		</territories>
+		<npc id="22257" count="3" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="2" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="2" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="1" respawnTime="30sec" /> <!-- Kleopora -->
+		<npc id="22261" count="3" respawnTime="30sec" /> <!-- Seychelles -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_027" minZ="-3738" maxZ="-3338">
+				<node x="152779" y="182787" />
+				<node x="154855" y="180603" />
+				<node x="157301" y="180719" />
+				<node x="158865" y="181447" />
+				<node x="156204" y="183127" />
+				<node x="152807" y="183563" />
+			</territory>
+		</territories>
+		<npc id="22258" count="1" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="3" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="2" respawnTime="30sec" /> <!-- Kleopora -->
+		<npc id="22262" count="3" respawnTime="30sec" /> <!-- Naiad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_028" minZ="-3860" maxZ="-3460">
+				<node x="155966" y="186073" />
+				<node x="154886" y="186994" />
+				<node x="152159" y="186465" />
+				<node x="152421" y="184937" />
+				<node x="154842" y="183826" />
+			</territory>
+		</territories>
+		<npc id="22257" count="2" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="3" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22260" count="5" respawnTime="30sec" /> <!-- Kleopora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_029" minZ="-3833" maxZ="-3433">
+				<node x="158345" y="184830" />
+				<node x="156123" y="186313" />
+				<node x="154957" y="183944" />
+				<node x="156822" y="183963" />
+				<node x="158283" y="181908" />
+				<node x="158908" y="183509" />
+			</territory>
+		</territories>
+		<npc id="22257" count="2" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="3" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="3" respawnTime="30sec" /> <!-- Muddy Coral -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_030" minZ="-3908" maxZ="-3508">
+				<node x="157572" y="188601" />
+				<node x="156389" y="188291" />
+				<node x="156171" y="186372" />
+				<node x="156577" y="186052" />
+				<node x="157893" y="187493" />
+			</territory>
+		</territories>
+		<npc id="22257" count="3" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="2" respawnTime="30sec" /> <!-- White Sand Mirage -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_031" minZ="-3867" maxZ="-3467">
+				<node x="137046" y="186748" />
+				<node x="142340" y="186422" />
+				<node x="142932" y="190250" />
+				<node x="139459" y="190308" />
+			</territory>
+		</territories>
+		<npc id="22257" count="1" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="2" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="1" respawnTime="30sec" /> <!-- Muddy Coral -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_032" minZ="-3870" maxZ="-3470">
+				<node x="142796" y="189593" />
+				<node x="140389" y="188139" />
+				<node x="138474" y="188779" />
+				<node x="137203" y="186803" />
+				<node x="142294" y="186467" />
+			</territory>
+		</territories>
+		<npc id="22257" count="2" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="3" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="5" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="3" respawnTime="30sec" /> <!-- Kleopora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_033" minZ="-3859" maxZ="-3359">
+				<node x="142380" y="186524" />
+				<node x="148239" y="186756" />
+				<node x="145795" y="191512" />
+				<node x="142961" y="190218" />
+			</territory>
+		</territories>
+		<npc id="22257" count="1" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="2" respawnTime="30sec" /> <!-- White Sand Mirage -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_035" minZ="-3824" maxZ="-3424">
+				<node x="147670" y="188025" />
+				<node x="149800" y="191252" />
+				<node x="148918" y="193221" />
+				<node x="146356" y="190607" />
+			</territory>
+		</territories>
+		<npc id="22257" count="3" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="4" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="2" respawnTime="30sec" /> <!-- Muddy Coral -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_036" minZ="-3884" maxZ="-3484">
+				<node x="148610" y="186216" />
+				<node x="151639" y="187203" />
+				<node x="150194" y="190459" />
+				<node x="148548" y="189326" />
+				<node x="147727" y="187992" />
+			</territory>
+		</territories>
+		<npc id="22257" count="3" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="2" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="2" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="3" respawnTime="30sec" /> <!-- Kleopora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_037" minZ="-3985" maxZ="-3385">
+				<node x="156012" y="188259" />
+				<node x="156553" y="192427" />
+				<node x="151296" y="194570" />
+				<node x="149016" y="193424" />
+				<node x="151718" y="187182" />
+			</territory>
+		</territories>
+		<npc id="22257" count="2" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="1" respawnTime="30sec" /> <!-- White Sand Mirage -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_038" minZ="-3833" maxZ="-3333">
+				<node x="152271" y="187608" />
+				<node x="155860" y="188844" />
+				<node x="156028" y="191775" />
+				<node x="151056" y="188937" />
+			</territory>
+		</territories>
+		<npc id="22257" count="2" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="3" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="5" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="3" respawnTime="30sec" /> <!-- Kleopora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril16_2423_039" minZ="-3969" maxZ="-3469">
+				<node x="156054" y="191853" />
+				<node x="156487" y="192409" />
+				<node x="152784" y="193915" />
+				<node x="151080" y="192774" />
+				<node x="150235" y="190680" />
+				<node x="150952" y="189053" />
+				<node x="153750" y="191170" />
+			</territory>
+		</territories>
+		<npc id="22257" count="2" respawnTime="30sec" /> <!-- Island Guardian -->
+		<npc id="22258" count="4" respawnTime="30sec" /> <!-- White Sand Mirage -->
+		<npc id="22259" count="4" respawnTime="30sec" /> <!-- Muddy Coral -->
+		<npc id="22260" count="3" respawnTime="30sec" /> <!-- Kleopora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril21_2423_002" minZ="-5153" maxZ="-3253">
+				<node x="145028" y="171296" />
+				<node x="146098" y="170598" />
+				<node x="146661" y="168774" />
+				<node x="148441" y="168567" />
+				<node x="150270" y="168306" />
+				<node x="153351" y="170415" />
+				<node x="153866" y="173263" />
+				<node x="153326" y="176659" />
+				<node x="148785" y="179293" />
+				<node x="145744" y="176693" />
+				<node x="145378" y="173480" />
+				<node x="144610" y="172625" />
+			</territory>
+		</territories>
+		<npc id="32342" count="36" respawnTime="30sec" /> <!-- Eva's Gift Box -->
+	</spawn>
+	<spawn name="24_23">
+		<group>
+			<npc id="18367" x="134928" y="172432" z="-3704" heading="49152" respawnTime="60sec" /> <!-- Prison Guard -->
+			<npc id="18367" x="160528" y="185216" z="-3704" heading="49152" respawnTime="60sec" /> <!-- Prison Guard -->
+			<npc id="18368" x="135120" y="171856" z="-3704" heading="49152" respawnTime="15sec" /> <!-- Prison Guard -->
+			<npc id="18368" x="134768" y="171856" z="-3704" heading="49152" respawnTime="15sec" /> <!-- Prison Guard -->
+			<npc id="18368" x="160384" y="184704" z="-3704" heading="49152" respawnTime="15sec" /> <!-- Prison Guard -->
+			<npc id="18368" x="160704" y="184704" z="-3704" heading="49152" respawnTime="15sec" /> <!-- Prison Guard -->
+			<npc id="32264" x="143472" y="191040" z="-3720" respawnTime="60sec" /> <!-- Kanis -->
+			<npc id="32281" x="149440" y="173392" z="-5016" respawnTime="60sec" /> <!-- Oracle Guide -->
+			<npc id="32349" x="159312" y="183904" z="-3680" heading="34248" respawnTime="60sec" /> <!-- Rignos -->
+		</group>
+	</spawn>
+</list>

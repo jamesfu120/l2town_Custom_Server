@@ -24,12 +24,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class handles the transmission of a list of items to the client.<br>
+ * It is used to synchronize data such as inventory contents or shop listings.
  * @author -Wooden-, UnAfraid, mrTJO
  */
 public class PackageToList extends ServerPacket
 {
 	private final Map<Integer, String> _players;
 	
+	/**
+	 * This constructor initializes a new {@code PackageToList} object.<br>
+	 * It stores the provided map of player data.
+	 * @param chars A {@code Map<Integer, String>} containing the character information.
+	 */
 	public PackageToList(Map<Integer, String> chars)
 	{
 		_players = chars;

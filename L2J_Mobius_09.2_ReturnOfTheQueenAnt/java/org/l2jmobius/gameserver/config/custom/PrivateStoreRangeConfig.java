@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom private store range related configurations.
+ * This class loads all configuration settings related to custom private store ranges.<br>
+ * It provides access to the data required to manage these specific game zones.
  * @author Mobius
  */
 public class PrivateStoreRangeConfig
@@ -35,6 +36,11 @@ public class PrivateStoreRangeConfig
 	public static int SHOP_MIN_RANGE_FROM_PLAYER;
 	public static int SHOP_MIN_RANGE_FROM_NPC;
 	
+	/**
+	 * Loads the configuration settings for private store ranges.<br>
+	 * This method reads values from the {@code PRIVATE_STORE_RANGE_CONFIG_FILE}.<br>
+	 * It updates the {@code SHOP_MIN_RANGE_FROM_PLAYER} and {@code SHOP_MIN_RANGE_FROM_NPC} variables.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PRIVATE_STORE_RANGE_CONFIG_FILE);

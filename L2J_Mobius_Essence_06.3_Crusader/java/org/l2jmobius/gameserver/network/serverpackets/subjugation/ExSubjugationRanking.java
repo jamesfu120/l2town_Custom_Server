@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the transmission of extended subjugation ranking data to the client.<br>
+ * It provides detailed information regarding player rankings within the subjugation system.
  * @author Berezkin Nikolay
  */
 public class ExSubjugationRanking extends ServerPacket
@@ -39,6 +41,13 @@ public class ExSubjugationRanking extends ServerPacket
 	private final int _category;
 	private final SimpleEntry<Integer, Integer> _playerPoints;
 	
+	/**
+	 * Creates a new {@code ExSubjugationRanking} packet.<br>
+	 * This constructor retrieves the top rankings for a specific category.<br>
+	 * It also fetches the player points for the given {@code objectId}.
+	 * @param category The category ID to fetch rankings for.
+	 * @param objectId The unique identifier of the player.
+	 */
 	public ExSubjugationRanking(int category, int objectId)
 	{
 		_ranking = PurgeRankingManager.getInstance().getTop5(category);

@@ -123,7 +123,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>30</amount>
+				<amount>3</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
@@ -484,7 +484,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>120000000</xp>
-				<sp>3240000</sp>
+				<sp>3240</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -659,7 +659,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">

@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.item.enums;
 
+/**
+ * Defines the possible locations where an {@code Item} can be stored.<br>
+ * This enumeration is used to distinguish between different types of item placement, such as inventory or ground.
+ */
 public enum ItemLocation
 {
 	VOID,

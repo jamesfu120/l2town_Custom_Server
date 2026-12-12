@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class holds the data for items received from random crafting rewards.<br>
+ * It serves as a container to manage reward properties during the crafting process.
  * @author Mode
  */
 public class RandomCraftRewardItemHolder
@@ -30,6 +32,14 @@ public class RandomCraftRewardItemHolder
 	private boolean _locked;
 	private int _lockLeft;
 	
+	/**
+	 * Creates a new instance of {@code RandomCraftRewardItemHolder}.<br>
+	 * This constructor initializes the item properties for a reward.
+	 * @param id The unique identifier for the item.
+	 * @param count The total amount of the item.
+	 * @param locked Whether the item is currently locked.
+	 * @param lockLeft The number of remaining lock cycles.
+	 */
 	public RandomCraftRewardItemHolder(int id, long count, boolean locked, int lockLeft)
 	{
 		_id = id;
@@ -38,31 +48,60 @@ public class RandomCraftRewardItemHolder
 		_lockLeft = lockLeft;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this item.<br>
+	 * This value corresponds to the {@code id} provided during construction.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Returns the total number of items.<br>
+	 * This value represents the {@code _count} field.
+	 * @return The count of items as a {@code long}.
+	 */
 	public long getItemCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Checks if the item is currently locked.<br>
+	 * Returns {@code true} if it is locked.<br>
+	 * Returns {@code false} if it is not locked.
+	 * @return The lock status of the item.
+	 */
 	public boolean isLocked()
 	{
 		return _locked;
 	}
 	
+	/**
+	 * Returns the number of remaining locks for this item.<br>
+	 * This value represents how many times the item can still be locked.
+	 * @return The current amount of {@code lockLeft}.
+	 */
 	public int getLockLeft()
 	{
 		return _lockLeft;
 	}
 	
+	/**
+	 * Sets the {@code _locked} status to {@code true}.<br>
+	 * This method prevents the item from being modified.
+	 */
 	public void lock()
 	{
 		_locked = true;
 	}
 	
+	/**
+	 * Decreases the remaining lock count of this item.<br>
+	 * If the count reaches {@code 0}, the locked status is set to {@code false}.
+	 */
 	public void decLock()
 	{
 		_lockLeft--;

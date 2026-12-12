@@ -41,7 +41,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnAttackableK
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
- * @author Mobius
+ * Handles the logic for daily missions related to killing monsters.<br>
+ * It tracks progress and updates {@code DailyMissionDataHolder} when a player kills an {@code Attackable} entity.
+ * @author Mobius, Norvox
  */
 public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 {
@@ -55,13 +57,20 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 	private final String _startHour;
 	private final String _endHour;
 	
+	/**
+	 * Initializes the handler with specific mission data.<br>
+	 * This constructor sets up requirements like amount, level range, and monster IDs.
+	 * @param holder The {@code DailyMissionDataHolder} containing the configuration for this mission.
+	 */
 	public MonsterDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
 		_requiredMissionCompleteId = holder.getRequiredMissionCompleteId();
 		_amount = holder.getRequiredCompletions();
-		_minLevel = holder.getParams().getInt("minLevel", 0);
-		_maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
+		final int minLevel = holder.getParams().getInt("minLevel", 0);
+		_minLevel = minLevel;
+		final int maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
+		_maxLevel = maxLevel;
 		final String ids = holder.getParams().getString("ids", "");
 		if (!ids.isEmpty())
 		{
@@ -79,12 +88,23 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 		_endHour = holder.getParams().getString("endHour", "");
 	}
 	
+	/**
+	 * Initializes the monster daily mission handler.<br>
+	 * This method registers a listener for {@code ON_ATTACKABLE_KILL} events.<br>
+	 * It allows the system to track when players kill monsters.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Monsters().addListener(new ConsumerEventListener(this, EventType.ON_ATTACKABLE_KILL, (OnAttackableKill event) -> onAttackableKill(event), this));
 	}
 	
+	/**
+	 * Checks if the monster daily mission is available for a specific player.<br>
+	 * It verifies if the player has met the required progress to unlock the mission.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the mission is currently available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -112,6 +132,12 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a player kills an attackable monster.<br>
+	 * It checks if the monster is part of the allowed IDs and level range.<br>
+	 * Progress is awarded to the attacker or nearby party members.
+	 * @param event The {@code OnAttackableKill} event containing the attacker and target.
+	 */
 	private void onAttackableKill(OnAttackableKill event)
 	{
 		final Attackable monster = event.getTarget();
@@ -150,6 +176,12 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Updates the progress for a player's daily mission.<br>
+	 * It checks if the player has met the required amount to unlock the mission.<br>
+	 * The status is updated to {@code DailyMissionStatus.AVAILABLE} if successful.
+	 * @param player The {@code Player} whose progress needs to be processed.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);
@@ -158,12 +190,21 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 			if (entry.increaseProgress() >= _amount)
 			{
 				entry.setStatus(DailyMissionStatus.AVAILABLE);
+				storePlayerEntry(entry);
 			}
-			
-			storePlayerEntry(entry);
+			else
+			{
+				// A kill only moves a counter, so it can wait for the batch write.
+				storePlayerEntryAsync(entry);
+			}
 		}
 	}
 	
+	/**
+	 * Checks if the current time falls within the allowed mission window.<br>
+	 * It compares {@code LocalTime.now()} against the configured start and end hours.
+	 * @return {@code true} if the current time is between the limits, otherwise {@code false}.
+	 */
 	private boolean checkTimeInterval()
 	{
 		if (!_startHour.isEmpty() && !_endHour.isEmpty())
@@ -181,6 +222,13 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Verifies if the player has completed a specific required mission.<br>
+	 * This method checks if the current mission entry matches the required ID.<br>
+	 * It also ensures that the mission status is set to {@code COMPLETED}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkRequiredMission(Player player)
 	{
 		final DailyMissionPlayerEntry missionEntry = getPlayerEntry(player.getObjectId(), false);

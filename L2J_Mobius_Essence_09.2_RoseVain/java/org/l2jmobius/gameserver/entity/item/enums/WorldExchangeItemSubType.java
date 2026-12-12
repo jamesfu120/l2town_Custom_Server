@@ -20,8 +20,13 @@
  */
 package org.l2jmobius.gameserver.entity.item.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author Index
+ * Defines the different sub-types for items available in the {@code WorldExchange}.<br>
+ * This enumeration helps categorize specific item variations within the exchange system.
+ * @author Index, Mobius
  */
 public enum WorldExchangeItemSubType
 {
@@ -54,26 +59,43 @@ public enum WorldExchangeItemSubType
 	
 	private final int _id;
 	
+	/**
+	 * Creates a new instance of {@code WorldExchangeItemSubType}.<br>
+	 * This constructor assigns the internal ID to the enum constant.
+	 * @param id The unique integer identifier for the item sub type.
+	 */
 	private WorldExchangeItemSubType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Returns the unique identifier for this {@code WorldExchangeItemSubType}.<br>
+	 * This value is used to map the enum to its database ID.
+	 * @return The integer ID of the item sub type.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
-	public static WorldExchangeItemSubType getWorldExchangeItemSubType(int id)
+	private static final Map<Integer, WorldExchangeItemSubType> BY_ID = new HashMap<>(values().length);
+	static
 	{
 		for (WorldExchangeItemSubType type : values())
 		{
-			if (type.getId() == id)
-			{
-				return type;
-			}
+			BY_ID.put(type.getId(), type);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves the {@code WorldExchangeItemSubType} based on a given ID.<br>
+	 * This method looks up the enum constant from the internal map.
+	 * @param id The unique identifier for the item sub type.
+	 * @return The corresponding {@code WorldExchangeItemSubType} or null if not found.
+	 */
+	public static WorldExchangeItemSubType getWorldExchangeItemSubType(int id)
+	{
+		return BY_ID.get(id);
 	}
 }

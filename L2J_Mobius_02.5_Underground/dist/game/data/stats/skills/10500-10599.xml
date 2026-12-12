@@ -9284,8 +9284,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>93</magicLevel>
-		<mpConsume>200</mpConsume>
-		<mpInitialConsume>200</mpInitialConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>1500</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -10154,7 +10153,8 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>74</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -12058,7 +12058,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpInitialConsume>1</mpInitialConsume>
+		<mpConsume>1</mpConsume>
 		<effects>
 			<effect name="ManaDamOverTime">
 				<power>10</power>

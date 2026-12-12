@@ -21,10 +21,19 @@ import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
+ * Handles skill effects applied to hidden locations.<br>
+ * This class allows skills to interact with specific {@code AffectObject} instances that represent concealed areas.
  * @author Nik
  */
 public class HiddenPlace implements IAffectObjectHandler
 {
+	/**
+	 * Checks if the {@code target} is a valid object for the current effect.<br>
+	 * This method determines if an action can be performed on a specific creature.
+	 * @param creature The creature performing the action.
+	 * @param target The creature being targeted by the action.
+	 * @return {@code true} if the target is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean checkAffectedObject(Creature creature, Creature target)
 	{
@@ -32,6 +41,11 @@ public class HiddenPlace implements IAffectObjectHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the type of {@code AffectObject} associated with this handler.<br>
+	 * This method identifies which specific effect type is being processed.
+	 * @return The {@code AffectObject} enum value for this hidden place.
+	 */
 	@Override
 	public Enum<AffectObject> getAffectObjectType()
 	{

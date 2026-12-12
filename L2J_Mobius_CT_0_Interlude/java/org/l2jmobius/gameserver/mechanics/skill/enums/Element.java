@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Represents the different elemental types used in skill mechanics.<br>
+ * This enum defines how skills interact with various environmental and target properties.
  * @author Mobius
  */
 public enum Element

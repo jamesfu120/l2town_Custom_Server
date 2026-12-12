@@ -31,11 +31,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
- * Static Object affect scope implementation. Used to detect hidden doors.
+ * This class provides an implementation of {@code IAffectScopeHandler} for static objects.<br>
+ * It is primarily used to detect specific entities like hidden doors.
  * @author Nik
  */
 public class StaticObjectScope implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all creatures affected by a skill within a specific range.<br>
+	 * This method filters targets based on the skill's limits and object types.<br>
+	 * It executes a provided action for every valid target found.
+	 * @param creature The creature who cast the skill.
+	 * @param target The primary target of the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action A {@code Consumer} to perform on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -87,6 +97,11 @@ public class StaticObjectScope implements IAffectScopeHandler
 		});
 	}
 	
+	/**
+	 * Retrieves the scope type for this handler.<br>
+	 * It returns the {@code AffectScope} constant associated with static objects.
+	 * @return The {@code AffectScope} enum value representing the scope type.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

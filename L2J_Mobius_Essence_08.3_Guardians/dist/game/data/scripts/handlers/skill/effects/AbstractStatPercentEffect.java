@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class provides a base for effects that modify a {@code Stat} by a percentage.<br>
+ * It allows for dynamic scaling of statistics based on the target's current values.
  * @author Mobius
  */
 public class AbstractStatPercentEffect extends AbstractEffect
@@ -35,6 +37,13 @@ public class AbstractStatPercentEffect extends AbstractEffect
 	private final Stat _stat;
 	protected final double _amount;
 	
+	/**
+	 * Creates a new effect that modifies a specific stat by a percentage.<br>
+	 * This constructor initializes the required values from the provided parameters.<br>
+	 * It ensures that the modifier mode is set to {@code StatModifierType.PER}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 * @param stat The specific {@code Stat} type to be modified.
+	 */
 	public AbstractStatPercentEffect(StatSet params, Stat stat)
 	{
 		_stat = stat;
@@ -51,6 +60,12 @@ public class AbstractStatPercentEffect extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies a percentage increase to a specific stat of a {@code Creature}.<br>
+	 * This method modifies the target's stats based on the provided {@code Skill}.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

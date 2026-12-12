@@ -17,7 +17,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">282</stat>
 			<stat type="mAtk">114</stat>
@@ -44,7 +43,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">156</stat>
 			<stat type="mAtk">83</stat>
@@ -67,14 +65,13 @@
 		<set name="weight" val="1830" />
 		<set name="soulshots" val="6" />
 		<set name="spiritshots" val="2" />
-		<set name="mp_consume" val="2" />
+		<set name="mp_consume" val="4" />
 		<set name="enchant_enabled" val="true" />
 		<set name="reuse_delay" val="820" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">114</stat>
 			<stat type="mAtk">35</stat>
@@ -103,7 +100,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">376</stat>
 			<stat type="mAtk">119</stat>
@@ -132,7 +128,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="KAMAEL" />
 		</conditions>
@@ -163,7 +158,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="KAMAEL" />
 		</conditions>
@@ -195,7 +189,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<and>
 				<player level="81" />
@@ -261,7 +254,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="time" val="7200" />
 		<conditions msgId="1518">
 			<player instanceId="112" />
@@ -286,7 +278,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 	</item>
 	<item id="15312" type="Armor" name="Dawn's Bracelet">
 		<!-- Dawn's bracelet given from the Priest Franz. Precious looking bracelet. Increases weight limit of 5000. Cannot be exchanged, dropped, or destroyed. -->
@@ -301,7 +292,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<skills>
 			<skill id="8337" level="1" /> <!-- Weight Up -->
 		</skills>

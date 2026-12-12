@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.ExRemoveEnchantSup
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ChangedEnchantTargetItemProbabilityList;
 
 /**
+ * Handles the client request to remove a support item from an enchantment.<br>
+ * This packet is used when a player interacts with the {@code ExRemoveEnchantSupportItem} system.
  * @author Sdw
  */
 public class RequestExRemoveEnchantSupportItem extends ClientPacket

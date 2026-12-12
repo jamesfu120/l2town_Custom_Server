@@ -30,10 +30,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.chatbackground.ExChatBackgroundList;
 
 /**
+ * Handles the logic for items that modify the chat background.<br>
+ * This class processes interactions when a player uses a {@code ChatBackground} item.<br>
+ * It updates the visual appearance of the chat interface for the user.
  * @author Liamxroy
  */
 public class ChatBackground implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * This method checks if the user is a {@code Player} and updates their chat background variables.<br>
+	 * It destroys the item upon successful use.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -45,7 +57,8 @@ public class ChatBackground implements IItemHandler
 		
 		final Player player = playable.asPlayer();
 		final PlayerVariables variables = player.getVariables();
-		if (item.getId() == 100326) // First Lv. 94 Achievement Reward - Name Background
+		final int itemId = item.getId();
+		if (itemId == 100326) // First Lv. 94 Achievement Reward - Name Background
 		{
 			if (variables.getBoolean(PlayerVariables.CHAT_BACKGROUND_BLUE, false))
 			{
@@ -56,7 +69,7 @@ public class ChatBackground implements IItemHandler
 			variables.set(PlayerVariables.CHAT_BACKGROUND_BLUE, true);
 			player.sendMessage("Ornaments updated with blue background.");
 		}
-		else if (item.getId() == 100546) // Golden Name Background
+		else if (itemId == 100546) // Golden Name Background
 		{
 			if (variables.getBoolean(PlayerVariables.CHAT_BACKGROUND_YELLOW, false))
 			{

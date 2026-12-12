@@ -8,11 +8,11 @@
 				<walk ground="20" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.368807127" magical="8305.0410766139" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.368807127" magical="8305.0410766139" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3680.1242236025" magical="2133.4167247834" />
 			<attribute>
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
-				<attack type="WATER" value="430" />
+				<defence fire="400" water="450" wind="450" earth="450" holy="450" dark="450" />
+				<attack type="WATER" value="450" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -36,11 +36,11 @@
 				<walk ground="30" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.557386874" magical="8304.9267439379" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.557386874" magical="8304.9267439379" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="3680.1242236025" magical="2133.4167247834" />
 			<attribute>
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
-				<attack type="WATER" value="430" />
+				<defence fire="400" water="450" wind="450" earth="450" holy="450" dark="450" />
+				<attack type="WATER" value="450" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -60,8 +60,8 @@
 		<!-- Source: www.l2wiki.com -->
 		<parameters>
 			<minions name="Privates">
-				<npc id="26104" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="26103" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="26104" count="2" respawnTime="360" weightPoint="1" /> <!-- Berserk Dragon Wizard -->
+				<npc id="26103" count="2" respawnTime="360" weightPoint="1" /> <!-- Berserk Dragon Warrior -->
 			</minions>
 		</parameters>
 		<race>DRAGON</race>
@@ -72,11 +72,11 @@
 				<walk ground="60" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.2311229217" magical="6067.91848418731" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.2311229217" magical="6067.91848418731" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3680.31914893617" magical="2133.50479307926" />
 			<attribute>
-				<attack type="FIRE" value="430" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="450" />
+				<defence fire="450" water="400" wind="450" earth="450" holy="450" dark="450" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -88,99 +88,117 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="45463" min="1" max="1" chance="5" /> <!-- Entrance Pass: Nightmare Kamaloka -->
-				<item id="35338" min="1" max="1" chance="3.00003" /> <!-- Eternal Helmet Ingredient -->
-				<item id="35353" min="1" max="1" chance="3" /> <!-- Eternal Shoe Ingredient -->
-				<item id="35349" min="1" max="1" chance="3" /> <!-- Eternal Circlet Ingredient -->
-				<item id="35339" min="1" max="1" chance="3" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="35345" min="1" max="1" chance="3" /> <!-- Eternal Leather Armor Ingredient -->
-				<item id="35344" min="1" max="1" chance="3" /> <!-- Eternal Leather Helmet Ingredient -->
-				<item id="35346" min="1" max="1" chance="3" /> <!-- Eternal Leather Legging Ingredient -->
-				<item id="35347" min="1" max="1" chance="3" /> <!-- Eternal Leather Glove Ingredient -->
-				<item id="35348" min="1" max="1" chance="3" /> <!-- Eternal Leather Boot Ingredient -->
-				<item id="35340" min="1" max="1" chance="3" /> <!-- Eternal Gaiter Ingredient -->
-				<item id="35352" min="1" max="1" chance="3" /> <!-- Eternal Glove Ingredient -->
-				<item id="35341" min="1" max="1" chance="3" /> <!-- Eternal Gauntlet Ingredient -->
-				<item id="35342" min="1" max="1" chance="3" /> <!-- Eternal Boot Ingredient -->
-				<item id="35354" min="1" max="1" chance="3" /> <!-- Eternal Sigil Ingredient -->
-				<item id="35350" min="1" max="1" chance="3" /> <!-- Eternal Tunic Ingredient -->
-				<item id="35351" min="1" max="1" chance="3" /> <!-- Eternal Stocking Ingredient -->
-				<item id="35343" min="1" max="1" chance="3" /> <!-- Eternal Shield Ingredient -->
-				<item id="35333" min="1" max="1" chance="3" /> <!-- Amaranthine Thrower Fragment -->
-				<item id="35332" min="1" max="1" chance="3" /> <!-- Amaranthine Stormer Fragment -->
-				<item id="35337" min="1" max="1" chance="3" /> <!-- Amaranthine Retributer Fragment -->
-				<item id="35331" min="1" max="1" chance="3" /> <!-- Amaranthine Fighter Fragment -->
-				<item id="35336" min="1" max="1" chance="3" /> <!-- Amaranthine Caster Fragment -->
-				<item id="35330" min="1" max="1" chance="3" /> <!-- Amaranthine Avenger Fragment -->
-				<item id="35327" min="1" max="1" chance="3" /> <!-- Amaranthine Shaper Fragment -->
-				<item id="35335" min="1" max="1" chance="3" /> <!-- Amaranthine Buster Fragment -->
-				<item id="35328" min="1" max="1" chance="3" /> <!-- Amaranthine Cutter Fragment -->
-				<item id="35334" min="1" max="1" chance="3" /> <!-- Amaranthine Shooter Fragment -->
-				<item id="35329" min="1" max="1" chance="3" /> <!-- Amaranthine Slasher Fragment -->
-				<item id="17699" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant CON Dye - CON + 5 -->
-				<item id="17702" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant MEN Dye - Men + 5 -->
-				<item id="17700" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant INT Dye - INT + 5 -->
-				<item id="17698" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant DEX Dye - DEX + 5 -->
-				<item id="17701" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant WIT Dye - Wit + 5 -->
-				<item id="17697" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant STR Dye - STR + 5 -->
-				<item id="35477" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Shoes (60%) -->
-				<item id="35457" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Thrower (60%) -->
-				<item id="35456" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Stormer (60%) -->
-				<item id="35461" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Retributer (60%) -->
-				<item id="35455" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Fighter (60%) -->
-				<item id="35473" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Circlet (60%) -->
-				<item id="35460" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Caster (60%) -->
-				<item id="35463" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Breastplate (60%) -->
-				<item id="35470" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Leggings (60%) -->
-				<item id="35471" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Gloves (60%) -->
-				<item id="35472" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Boots (60%) -->
-				<item id="35469" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Armor (60%) -->
-				<item id="35468" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Helmet (60%) -->
-				<item id="35454" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Avenger (60%) -->
-				<item id="35464" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Gaiters (60%) -->
-				<item id="35451" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Shaper (60%) -->
-				<item id="35476" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Gloves (60%) -->
-				<item id="35459" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Buster (60%) -->
-				<item id="35452" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Cutter (60%) -->
-				<item id="35465" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Gauntlets (60%) -->
-				<item id="35466" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Boots (60%) -->
-				<item id="35478" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Sigil (60%) -->
-				<item id="35458" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Shooter (60%) -->
-				<item id="35474" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Tunic (60%) -->
-				<item id="35462" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Helmet (60%) -->
-				<item id="35475" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Stockings (60%) -->
-				<item id="35467" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Shield (60%) -->
-				<item id="35453" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Slasher (60%) -->
-				<item id="38069" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Shoes Crafting Pack - Robe -->
-				<item id="38049" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Thrower Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Stormer Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Retributer Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Fighter Crafting Pack -->
-				<item id="38065" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Circlet Crafting Pack - Robe -->
-				<item id="38052" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Caster Crafting Pack -->
-				<item id="38055" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38062" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38063" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38064" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
-				<item id="38061" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
-				<item id="38060" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38046" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Avenger Crafting Pack -->
-				<item id="38056" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38043" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Shaper Crafting Pack -->
-				<item id="38068" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Gloves Crafting Pack - Robe -->
-				<item id="38051" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Buster Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Cutter Crafting Pack -->
-				<item id="38057" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38058" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
-				<item id="38070" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Sigil Crafting Pack - Robe -->
-				<item id="38050" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Shooter Crafting Pack -->
-				<item id="38066" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Tunic Crafting Pack - Robe -->
-				<item id="38054" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
-				<item id="38067" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Stockings Crafting Pack - Robe -->
-				<item id="38059" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Shield Crafting Pack - Heavy Armor -->
-				<item id="38045" min="1" max="1" chance="0.0750187546886722" /> <!-- Amaranthine Slasher Crafting Pack -->
+				<group chance="50">
+					<item id="35338" min="1" max="1" chance="3.57" /> <!-- Eternal Helmet Ingredient -->
+					<item id="35339" min="1" max="1" chance="3.57" /> <!-- Eternal Breastplate Ingredient -->
+					<item id="35340" min="1" max="1" chance="3.57" /> <!-- Eternal Gaiter Ingredient -->
+					<item id="35341" min="1" max="1" chance="3.57" /> <!-- Eternal Gauntlet Ingredient -->
+					<item id="35342" min="1" max="1" chance="3.57" /> <!-- Eternal Boot Ingredient -->
+					<item id="35343" min="1" max="1" chance="3.57" /> <!-- Eternal Shield Ingredient -->
+					<item id="35344" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Helmet Ingredient -->
+					<item id="35345" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Armor Ingredient -->
+					<item id="35346" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Legging Ingredient -->
+					<item id="35347" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Glove Ingredient -->
+					<item id="35348" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Boot Ingredient -->
+					<item id="35349" min="1" max="1" chance="3.57" /> <!-- Eternal Circlet Ingredient -->
+					<item id="35350" min="1" max="1" chance="3.57" /> <!-- Eternal Tunic Ingredient -->
+					<item id="35351" min="1" max="1" chance="3.57" /> <!-- Eternal Stocking Ingredient -->
+					<item id="35352" min="1" max="1" chance="3.57" /> <!-- Eternal Glove Ingredient -->
+					<item id="35353" min="1" max="1" chance="3.57" /> <!-- Eternal Shoe Ingredient -->
+					<item id="35354" min="1" max="1" chance="3.57" /> <!-- Eternal Sigil Ingredient -->
+					<item id="35327" min="1" max="1" chance="3.57" /> <!-- Amaranthine Shaper Fragment -->
+					<item id="35328" min="1" max="1" chance="3.58" /> <!-- Amaranthine Cutter Fragment -->
+					<item id="35329" min="1" max="1" chance="3.58" /> <!-- Amaranthine Slasher Fragment -->
+					<item id="35330" min="1" max="1" chance="3.57" /> <!-- Amaranthine Avenger Fragment -->
+					<item id="35331" min="1" max="1" chance="3.57" /> <!-- Amaranthine Fighter Fragment -->
+					<item id="35332" min="1" max="1" chance="3.57" /> <!-- Amaranthine Stormer Fragment -->
+					<item id="35333" min="1" max="1" chance="3.58" /> <!-- Amaranthine Thrower Fragment -->
+					<item id="35334" min="1" max="1" chance="3.57" /> <!-- Amaranthine Shooter Fragment -->
+					<item id="35335" min="1" max="1" chance="3.57" /> <!-- Amaranthine Buster Fragment -->
+					<item id="35336" min="1" max="1" chance="3.58" /> <!-- Amaranthine Caster Fragment -->
+					<item id="35337" min="1" max="1" chance="3.57" /> <!-- Amaranthine Retributer Fragment -->
+				</group>
+				<group chance="5">
+					<item id="35462" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="35463" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="35464" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Gaiters (60%) -->
+					<item id="35465" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+					<item id="35466" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Boots (60%) -->
+					<item id="35467" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Shield (60%) -->
+					<item id="35468" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Helmet (60%) -->
+					<item id="35469" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Armor (60%) -->
+					<item id="35470" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Leggings (60%) -->
+					<item id="35471" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+					<item id="35472" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Boots (60%) -->
+					<item id="35473" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Circlet (60%) -->
+					<item id="35474" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Tunic (60%) -->
+					<item id="35475" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Stockings (60%) -->
+					<item id="35476" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Gloves (60%) -->
+					<item id="35477" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Shoes (60%) -->
+					<item id="35478" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Sigil (60%) -->
+					<item id="35451" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Shaper (60%) -->
+					<item id="35452" min="1" max="1" chance="3.58" /> <!-- Recipe:  Amaranthine Cutter (60%) -->
+					<item id="35453" min="1" max="1" chance="3.58" /> <!-- Recipe:  Amaranthine Slasher (60%) -->
+					<item id="35454" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Avenger (60%) -->
+					<item id="35455" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Fighter (60%) -->
+					<item id="35456" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Stormer (60%) -->
+					<item id="35457" min="1" max="1" chance="3.58" /> <!-- Recipe:  Amaranthine Thrower (60%) -->
+					<item id="35458" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Shooter (60%) -->
+					<item id="35459" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Buster (60%) -->
+					<item id="35460" min="1" max="1" chance="3.58" /> <!-- Recipe:  Amaranthine Caster (60%) -->
+					<item id="35461" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Retributer (60%) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="36586" min="1" max="1" chance="50" /> <!-- Scroll: Modify Armor (R-grade) -->
+					<item id="36574" min="1" max="1" chance="50" /> <!-- Scroll: Modify Weapon (R-grade) -->
+				</group>
+				<group chance="1">
+					<item id="38054" min="1" max="1" chance="5.88" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
+					<item id="38055" min="1" max="1" chance="5.88" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38056" min="1" max="1" chance="5.88" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38057" min="1" max="1" chance="5.88" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38058" min="1" max="1" chance="5.88" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
+					<item id="38059" min="1" max="1" chance="5.88" /> <!-- Eternal Shield Crafting Pack - Heavy Armor -->
+					<item id="38060" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38061" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
+					<item id="38062" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38063" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38064" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
+					<item id="38065" min="1" max="1" chance="5.88" /> <!-- Eternal Circlet Crafting Pack - Robe -->
+					<item id="38066" min="1" max="1" chance="5.88" /> <!-- Eternal Tunic Crafting Pack - Robe -->
+					<item id="38067" min="1" max="1" chance="5.88" /> <!-- Eternal Stockings Crafting Pack - Robe -->
+					<item id="38068" min="1" max="1" chance="5.88" /> <!-- Eternal Gloves Crafting Pack - Robe -->
+					<item id="38069" min="1" max="1" chance="5.88" /> <!-- Eternal Shoes Crafting Pack - Robe -->
+					<item id="38070" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="0.5">
+					<item id="38043" min="1" max="1" chance="9.09" /> <!-- Amaranthine Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="9.09" /> <!-- Amaranthine Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="9.09" /> <!-- Amaranthine Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="9.09" /> <!-- Amaranthine Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="9.09" /> <!-- Amaranthine Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="9.09" /> <!-- Amaranthine Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="9.09" /> <!-- Amaranthine Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="9.09" /> <!-- Amaranthine Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="9.09" /> <!-- Amaranthine Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="9.09" /> <!-- Amaranthine Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="9.1" /> <!-- Amaranthine Retributer Crafting Pack -->
+				</group>
+				<group chance="2.5">
+					<item id="17697" min="1" max="1" chance="17" /> <!-- Lv. 5 Giant STR Dye - STR + 5 -->
+					<item id="17698" min="1" max="1" chance="17" /> <!-- Lv. 5 Giant DEX Dye - DEX + 5 -->
+					<item id="17699" min="1" max="1" chance="16.5" /> <!-- Lv. 5 Giant CON Dye - CON + 5 -->
+					<item id="17700" min="1" max="1" chance="16.5" /> <!-- Lv. 5 Giant INT Dye - INT + 5 -->
+					<item id="17701" min="1" max="1" chance="17" /> <!-- Lv. 5 Giant WIT Dye - Wit + 5 -->
+					<item id="17702" min="1" max="1" chance="16" /> <!-- Lv. 5 Giant MEN Dye - Men + 5 -->
+				</group>
+				<group chance="0.1">
+					<item id="45463" min="1" max="1" chance="100" /> <!-- Entrance Pass: Nightmare Kamaloka -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -197,11 +215,11 @@
 				<walk ground="100" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.368807127" magical="8305.0410766139" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.368807127" magical="8305.0410766139" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3680.1242236025" magical="2133.4167247834" />
 			<attribute>
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
-				<attack type="FIRE" value="430" />
+				<defence fire="450" water="400" wind="450" earth="450" holy="450" dark="450" />
+				<attack type="FIRE" value="450" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -226,11 +244,11 @@
 				<walk ground="92" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.557386874" magical="8304.9267439379" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.557386874" magical="8304.9267439379" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="3680.1242236025" magical="2133.4167247834" />
 			<attribute>
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
-				<attack type="FIRE" value="430" />
+				<defence fire="450" water="400" wind="450" earth="450" holy="450" dark="450" />
+				<attack type="FIRE" value="450" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -257,8 +275,8 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -279,50 +297,38 @@
 			<skill id="14714" level="1" /> <!-- Raid Boss (Lv. 98) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="38023" min="1" max="1" chance="1.4" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="1.4" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="1.4" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="1.4" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="1.4" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="1.4" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="1.4" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="1.4" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="1.4" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="1.4" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="1.4" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="1.4" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="1.4" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+					<item id="19447" min="1" max="1" chance="7" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="70" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="19448" min="1" max="1" chance="80" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="20" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="38023" min="1" max="1" chance="1.00001" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38038" min="1" max="1" chance="1" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="1" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="1" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="1" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="1" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="1" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="1" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="1" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="1" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="1" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="1" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="1" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="1" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="1" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38036" min="1" max="1" chance="1" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="1" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
-				<item id="38069" min="1" max="1" chance="0.5" /> <!-- Eternal Shoes Crafting Pack - Robe -->
-				<item id="38065" min="1" max="1" chance="0.5" /> <!-- Eternal Circlet Crafting Pack - Robe -->
-				<item id="38055" min="1" max="1" chance="0.5" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38062" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38063" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38064" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
-				<item id="38061" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
-				<item id="38060" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38056" min="1" max="1" chance="0.5" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38068" min="1" max="1" chance="0.5" /> <!-- Eternal Gloves Crafting Pack - Robe -->
-				<item id="38057" min="1" max="1" chance="0.5" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38058" min="1" max="1" chance="0.5" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
-				<item id="38070" min="1" max="1" chance="0.5" /> <!-- Eternal Sigil Crafting Pack - Robe -->
-				<item id="38066" min="1" max="1" chance="0.5" /> <!-- Eternal Tunic Crafting Pack - Robe -->
-				<item id="38054" min="1" max="1" chance="0.5" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
-				<item id="38067" min="1" max="1" chance="0.5" /> <!-- Eternal Stockings Crafting Pack - Robe -->
-				<item id="38059" min="1" max="1" chance="0.5" /> <!-- Eternal Shield Crafting Pack - Heavy Armor -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26106" level="98" type="RaidBoss" name="Veridan" title="Wealthy">
 		<race>DEMONIC</race>
@@ -335,8 +341,8 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -357,22 +363,32 @@
 			<skill id="14714" level="1" /> <!-- Raid Boss (Lv. 98) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="3750000" max="6500000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="12500000" max="17500000" chance="100" /> <!-- Adena -->
-				<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
-				<item id="19448" min="1" max="1" chance="8" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="2" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26107" level="98" type="RaidBoss" name="Veridan" title="Wise">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<acquire exp="239026788" sp="56213" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="10.5" mp="22800.1998001998" mpRegen="3.6" />
@@ -380,8 +396,8 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -402,71 +418,30 @@
 			<skill id="14714" level="1" /> <!-- Raid Boss (Lv. 98) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="17527" min="1" max="2" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="2" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35322" min="1" max="3" chance="0.5" /> <!-- Seraph Shoe Ingredient -->
-				<item id="35318" min="1" max="3" chance="0.5" /> <!-- Seraph Circlet Ingredient -->
-				<item id="35308" min="1" max="3" chance="0.5" /> <!-- Seraph Breastplate Ingredient -->
-				<item id="35313" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Helmet Ingredient -->
-				<item id="35314" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="35315" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35316" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Glove Ingredient -->
-				<item id="35317" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Boot Ingredient -->
-				<item id="35309" min="1" max="3" chance="0.5" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35321" min="1" max="3" chance="0.5" /> <!-- Seraph Glove Ingredient -->
-				<item id="35310" min="1" max="3" chance="0.5" /> <!-- Seraph Gauntlet Ingredient -->
-				<item id="35311" min="1" max="3" chance="0.5" /> <!-- Seraph Boot Ingredient -->
-				<item id="35323" min="1" max="3" chance="0.5" /> <!-- Seraph Sigil Ingredient -->
-				<item id="35319" min="1" max="3" chance="0.5" /> <!-- Seraph Tunic Ingredient -->
-				<item id="35307" min="1" max="3" chance="0.5" /> <!-- Seraph Helmet Ingredient -->
-				<item id="35320" min="1" max="3" chance="0.5" /> <!-- Seraph Stocking Ingredient -->
-				<item id="35312" min="1" max="3" chance="0.5" /> <!-- Seraph Shield Ingredient -->
-				<item id="35446" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shoes (60%) -->
-				<item id="35442" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Circlet (60%) -->
-				<item id="35432" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Breastplate (60%) -->
-				<item id="35438" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35439" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35440" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Gloves (60%) -->
-				<item id="35441" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Boots (60%) -->
-				<item id="35437" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Helmet (60%) -->
-				<item id="35433" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="35445" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gloves (60%) -->
-				<item id="35434" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gauntlets (60%) -->
-				<item id="35435" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Boots (60%) -->
-				<item id="35447" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Sigil (60%) -->
-				<item id="35443" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Tunic (60%) -->
-				<item id="35431" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Helmet (60%) -->
-				<item id="35444" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Stockings (60%) -->
-				<item id="35436" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shield (60%) -->
-				<item id="38038" min="1" max="1" chance="0.5" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="0.5" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="0.5" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="0.5" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="0.5" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="0.5" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="0.5" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="0.5" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="0.5" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="0.5" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="0.5" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="0.5" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26108" level="98" type="RaidBoss" name="Veridan" title="Armed">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<acquire exp="239026788" sp="56213" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="10.5" mp="22800.1998001998" mpRegen="3.6" />
@@ -474,7 +449,7 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.60823134085" />
 			<attribute>
 				<attack type="WATER" value="430" />
@@ -496,54 +471,20 @@
 			<skill id="14714" level="1" /> <!-- Raid Boss (Lv. 98) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
+		<dropLists>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="19448" min="1" max="1" chance="80" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="20" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="38023" min="1" max="1" chance="1.00001" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38038" min="1" max="1" chance="1" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="1" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="1" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="1" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="1" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="1" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="1" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="1" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="1" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="1" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="1" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="1" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="1" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="1" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38036" min="1" max="1" chance="1" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="1" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
-				<item id="38069" min="1" max="1" chance="0.5" /> <!-- Eternal Shoes Crafting Pack - Robe -->
-				<item id="38065" min="1" max="1" chance="0.5" /> <!-- Eternal Circlet Crafting Pack - Robe -->
-				<item id="38055" min="1" max="1" chance="0.5" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38062" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38063" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38064" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
-				<item id="38061" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
-				<item id="38060" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38056" min="1" max="1" chance="0.5" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38068" min="1" max="1" chance="0.5" /> <!-- Eternal Gloves Crafting Pack - Robe -->
-				<item id="38057" min="1" max="1" chance="0.5" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38058" min="1" max="1" chance="0.5" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
-				<item id="38070" min="1" max="1" chance="0.5" /> <!-- Eternal Sigil Crafting Pack - Robe -->
-				<item id="38066" min="1" max="1" chance="0.5" /> <!-- Eternal Tunic Crafting Pack - Robe -->
-				<item id="38054" min="1" max="1" chance="0.5" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
-				<item id="38067" min="1" max="1" chance="0.5" /> <!-- Eternal Stockings Crafting Pack - Robe -->
-				<item id="38059" min="1" max="1" chance="0.5" /> <!-- Eternal Shield Crafting Pack - Heavy Armor -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26109" level="98" type="RaidBoss" name="Veridan" title="Wealthy">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<acquire exp="239026788" sp="56213" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="10.5" mp="22800.1998001998" mpRegen="3.6" />
@@ -551,7 +492,7 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.60823134085" />
 			<attribute>
 				<attack type="WATER" value="430" />
@@ -573,22 +514,32 @@
 			<skill id="14714" level="1" /> <!-- Raid Boss (Lv. 98) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="3750000" max="6500000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="12500000" max="17500000" chance="100" /> <!-- Adena -->
-				<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
-				<item id="19448" min="1" max="1" chance="8" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="2" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26110" level="98" type="RaidBoss" name="Veridan" title="Wise">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<acquire exp="239026788" sp="56213" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="10.5" mp="22800.1998001998" mpRegen="3.6" />
@@ -596,7 +547,7 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.60823134085" />
 			<attribute>
 				<attack type="WATER" value="430" />
@@ -618,67 +569,25 @@
 			<skill id="14714" level="1" /> <!-- Raid Boss (Lv. 98) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="17527" min="1" max="2" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="2" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35322" min="1" max="3" chance="0.5" /> <!-- Seraph Shoe Ingredient -->
-				<item id="35318" min="1" max="3" chance="0.5" /> <!-- Seraph Circlet Ingredient -->
-				<item id="35308" min="1" max="3" chance="0.5" /> <!-- Seraph Breastplate Ingredient -->
-				<item id="35313" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Helmet Ingredient -->
-				<item id="35314" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="35315" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35316" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Glove Ingredient -->
-				<item id="35317" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Boot Ingredient -->
-				<item id="35309" min="1" max="3" chance="0.5" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35321" min="1" max="3" chance="0.5" /> <!-- Seraph Glove Ingredient -->
-				<item id="35310" min="1" max="3" chance="0.5" /> <!-- Seraph Gauntlet Ingredient -->
-				<item id="35311" min="1" max="3" chance="0.5" /> <!-- Seraph Boot Ingredient -->
-				<item id="35323" min="1" max="3" chance="0.5" /> <!-- Seraph Sigil Ingredient -->
-				<item id="35319" min="1" max="3" chance="0.5" /> <!-- Seraph Tunic Ingredient -->
-				<item id="35307" min="1" max="3" chance="0.5" /> <!-- Seraph Helmet Ingredient -->
-				<item id="35320" min="1" max="3" chance="0.5" /> <!-- Seraph Stocking Ingredient -->
-				<item id="35312" min="1" max="3" chance="0.5" /> <!-- Seraph Shield Ingredient -->
-				<item id="35446" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shoes (60%) -->
-				<item id="35442" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Circlet (60%) -->
-				<item id="35432" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Breastplate (60%) -->
-				<item id="35438" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35439" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35440" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Gloves (60%) -->
-				<item id="35441" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Boots (60%) -->
-				<item id="35437" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Helmet (60%) -->
-				<item id="35433" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="35445" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gloves (60%) -->
-				<item id="35434" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gauntlets (60%) -->
-				<item id="35435" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Boots (60%) -->
-				<item id="35447" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Sigil (60%) -->
-				<item id="35443" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Tunic (60%) -->
-				<item id="35431" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Helmet (60%) -->
-				<item id="35444" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Stockings (60%) -->
-				<item id="35436" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shield (60%) -->
-				<item id="38038" min="1" max="1" chance="0.5" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="0.5" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="0.5" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="0.5" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="0.5" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="0.5" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="0.5" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="0.5" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="0.5" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="0.5" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="0.5" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="0.5" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26111" level="98" type="RaidBoss" name="Kechi" title="Armed">
 		<race>DEMONIC</race>
@@ -690,8 +599,8 @@
 				<walk ground="26" />
 				<run ground="270" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4329.41176470588" magical="1810.09411420944" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4329.41176470588" magical="1810.09411420944" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="430" />
 				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
@@ -715,42 +624,27 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="19448" min="1" max="1" chance="80" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="20" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="38023" min="1" max="1" chance="1.00001" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38038" min="1" max="1" chance="1" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="1" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="1" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="1" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="1" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="1" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="1" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="1" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="1" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="1" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="1" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="1" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="1" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="1" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38036" min="1" max="1" chance="1" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="1" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
-				<item id="38069" min="1" max="1" chance="0.5" /> <!-- Eternal Shoes Crafting Pack - Robe -->
-				<item id="38065" min="1" max="1" chance="0.5" /> <!-- Eternal Circlet Crafting Pack - Robe -->
-				<item id="38055" min="1" max="1" chance="0.5" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38062" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38063" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38064" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
-				<item id="38061" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
-				<item id="38060" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38056" min="1" max="1" chance="0.5" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38068" min="1" max="1" chance="0.5" /> <!-- Eternal Gloves Crafting Pack - Robe -->
-				<item id="38057" min="1" max="1" chance="0.5" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38058" min="1" max="1" chance="0.5" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
-				<item id="38070" min="1" max="1" chance="0.5" /> <!-- Eternal Sigil Crafting Pack - Robe -->
-				<item id="38066" min="1" max="1" chance="0.5" /> <!-- Eternal Tunic Crafting Pack - Robe -->
-				<item id="38054" min="1" max="1" chance="0.5" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
-				<item id="38067" min="1" max="1" chance="0.5" /> <!-- Eternal Stockings Crafting Pack - Robe -->
-				<item id="38059" min="1" max="1" chance="0.5" /> <!-- Eternal Shield Crafting Pack - Heavy Armor -->
+				<group chance="100">
+					<item id="38023" min="1" max="1" chance="1.4" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="1.4" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="1.4" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="1.4" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="1.4" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="1.4" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="1.4" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="1.4" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="1.4" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="1.4" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="1.4" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="1.4" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="1.4" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+					<item id="19447" min="1" max="1" chance="7" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="70" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -771,8 +665,8 @@
 				<walk ground="26" />
 				<run ground="270" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4329.41176470588" magical="1810.09411420944" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4329.41176470588" magical="1810.09411420944" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="430" />
 				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
@@ -796,10 +690,16 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="57" min="25000000" max="35000000" chance="100" /> <!-- Adena -->
-				<item id="19440" min="2" max="4" chance="100" /> <!-- Gemstone (R-grade) -->
-				<item id="19448" min="1" max="1" chance="8" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="2" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<group chance="100">
+					<item id="57" min="7500000" max="13000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="2" max="4" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -820,8 +720,8 @@
 				<walk ground="26" />
 				<run ground="270" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4329.41176470588" magical="1810.09411420944" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4329.41176470588" magical="1810.09411420944" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="430" />
 				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
@@ -845,59 +745,14 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35322" min="1" max="3" chance="0.5" /> <!-- Seraph Shoe Ingredient -->
-				<item id="35318" min="1" max="3" chance="0.5" /> <!-- Seraph Circlet Ingredient -->
-				<item id="35308" min="1" max="3" chance="0.5" /> <!-- Seraph Breastplate Ingredient -->
-				<item id="35313" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Helmet Ingredient -->
-				<item id="35314" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="35315" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35316" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Glove Ingredient -->
-				<item id="35317" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Boot Ingredient -->
-				<item id="35309" min="1" max="3" chance="0.5" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35321" min="1" max="3" chance="0.5" /> <!-- Seraph Glove Ingredient -->
-				<item id="35310" min="1" max="3" chance="0.5" /> <!-- Seraph Gauntlet Ingredient -->
-				<item id="35311" min="1" max="3" chance="0.5" /> <!-- Seraph Boot Ingredient -->
-				<item id="35323" min="1" max="3" chance="0.5" /> <!-- Seraph Sigil Ingredient -->
-				<item id="35319" min="1" max="3" chance="0.5" /> <!-- Seraph Tunic Ingredient -->
-				<item id="35307" min="1" max="3" chance="0.5" /> <!-- Seraph Helmet Ingredient -->
-				<item id="35320" min="1" max="3" chance="0.5" /> <!-- Seraph Stocking Ingredient -->
-				<item id="35312" min="1" max="3" chance="0.5" /> <!-- Seraph Shield Ingredient -->
-				<item id="35446" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shoes (60%) -->
-				<item id="35442" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Circlet (60%) -->
-				<item id="35432" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Breastplate (60%) -->
-				<item id="35438" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35439" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35440" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Gloves (60%) -->
-				<item id="35441" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Boots (60%) -->
-				<item id="35437" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Helmet (60%) -->
-				<item id="35433" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="35445" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gloves (60%) -->
-				<item id="35434" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gauntlets (60%) -->
-				<item id="35435" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Boots (60%) -->
-				<item id="35447" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Sigil (60%) -->
-				<item id="35443" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Tunic (60%) -->
-				<item id="35431" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Helmet (60%) -->
-				<item id="35444" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Stockings (60%) -->
-				<item id="35436" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shield (60%) -->
-				<item id="38038" min="1" max="1" chance="0.5" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="0.5" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="0.5" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="0.5" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="0.5" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="0.5" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="0.5" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="0.5" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="0.5" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="0.5" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="0.5" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="0.5" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+				<group chance="100">
+					<item id="17527" min="2" max="4" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="2" max="4" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -918,8 +773,8 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -940,43 +795,31 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="19448" min="1" max="1" chance="80" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="20" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="38023" min="1" max="1" chance="1.00001" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38038" min="1" max="1" chance="1" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="1" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="1" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="1" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="1" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="1" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="1" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="1" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="1" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="1" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="1" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="1" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="1" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="1" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38036" min="1" max="1" chance="1" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="1" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
-				<item id="38069" min="1" max="1" chance="0.5" /> <!-- Eternal Shoes Crafting Pack - Robe -->
-				<item id="38065" min="1" max="1" chance="0.5" /> <!-- Eternal Circlet Crafting Pack - Robe -->
-				<item id="38055" min="1" max="1" chance="0.5" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38062" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38063" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38064" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
-				<item id="38061" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
-				<item id="38060" min="1" max="1" chance="0.5" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38056" min="1" max="1" chance="0.5" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38068" min="1" max="1" chance="0.5" /> <!-- Eternal Gloves Crafting Pack - Robe -->
-				<item id="38057" min="1" max="1" chance="0.5" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38058" min="1" max="1" chance="0.5" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
-				<item id="38070" min="1" max="1" chance="0.5" /> <!-- Eternal Sigil Crafting Pack - Robe -->
-				<item id="38066" min="1" max="1" chance="0.5" /> <!-- Eternal Tunic Crafting Pack - Robe -->
-				<item id="38054" min="1" max="1" chance="0.5" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
-				<item id="38067" min="1" max="1" chance="0.5" /> <!-- Eternal Stockings Crafting Pack - Robe -->
-				<item id="38059" min="1" max="1" chance="0.5" /> <!-- Eternal Shield Crafting Pack - Heavy Armor -->
+				<group chance="100">
+					<item id="38023" min="1" max="1" chance="1.4" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="1.4" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="1.4" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="1.4" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="1.4" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="1.4" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="1.2" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="1.4" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="1.4" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="1.4" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="1.4" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="1.4" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="1.4" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="1.4" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+					<item id="19447" min="1" max="1" chance="7" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="70" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="15" />
@@ -994,8 +837,8 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -1016,11 +859,20 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="57" min="25000000" max="35000000" chance="100" /> <!-- Adena -->
-				<item id="19440" min="2" max="4" chance="100" /> <!-- Gemstone (R-grade) -->
-				<item id="19448" min="1" max="1" chance="8" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="2" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<group chance="100">
+					<item id="57" min="7500000" max="13000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="2" max="4" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="15" />
@@ -1038,8 +890,8 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -1060,60 +912,18 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35322" min="1" max="3" chance="0.5" /> <!-- Seraph Shoe Ingredient -->
-				<item id="35318" min="1" max="3" chance="0.5" /> <!-- Seraph Circlet Ingredient -->
-				<item id="35308" min="1" max="3" chance="0.5" /> <!-- Seraph Breastplate Ingredient -->
-				<item id="35313" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Helmet Ingredient -->
-				<item id="35314" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="35315" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35316" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Glove Ingredient -->
-				<item id="35317" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Boot Ingredient -->
-				<item id="35309" min="1" max="3" chance="0.5" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35321" min="1" max="3" chance="0.5" /> <!-- Seraph Glove Ingredient -->
-				<item id="35310" min="1" max="3" chance="0.5" /> <!-- Seraph Gauntlet Ingredient -->
-				<item id="35311" min="1" max="3" chance="0.5" /> <!-- Seraph Boot Ingredient -->
-				<item id="35323" min="1" max="3" chance="0.5" /> <!-- Seraph Sigil Ingredient -->
-				<item id="35319" min="1" max="3" chance="0.5" /> <!-- Seraph Tunic Ingredient -->
-				<item id="35307" min="1" max="3" chance="0.5" /> <!-- Seraph Helmet Ingredient -->
-				<item id="35320" min="1" max="3" chance="0.5" /> <!-- Seraph Stocking Ingredient -->
-				<item id="35312" min="1" max="3" chance="0.5" /> <!-- Seraph Shield Ingredient -->
-				<item id="35446" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shoes (60%) -->
-				<item id="35442" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Circlet (60%) -->
-				<item id="35432" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Breastplate (60%) -->
-				<item id="35438" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35439" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35440" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Gloves (60%) -->
-				<item id="35441" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Boots (60%) -->
-				<item id="35437" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Helmet (60%) -->
-				<item id="35433" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="35445" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gloves (60%) -->
-				<item id="35434" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gauntlets (60%) -->
-				<item id="35435" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Boots (60%) -->
-				<item id="35447" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Sigil (60%) -->
-				<item id="35443" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Tunic (60%) -->
-				<item id="35431" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Helmet (60%) -->
-				<item id="35444" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Stockings (60%) -->
-				<item id="35436" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shield (60%) -->
-				<item id="38038" min="1" max="1" chance="0.5" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="0.5" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="0.5" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="0.5" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="0.5" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="0.5" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="0.5" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="0.5" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="0.5" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="0.5" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="0.5" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="0.5" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+				<group chance="100">
+					<item id="17527" min="2" max="4" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="2" max="4" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="15" />
@@ -1130,7 +940,7 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.6100736137" magical="6633.91546902241" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.6100736137" magical="6633.91546902241" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.50226787385" />
 			<attribute>
 				<attack type="DARK" value="430" />
@@ -1162,7 +972,7 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.6100736137" magical="6633.91546902241" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.6100736137" magical="6633.91546902241" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.50226787385" />
 			<attribute>
 				<attack type="DARK" value="430" />
@@ -1179,11 +989,6 @@
 			<skill id="4441" level="5" /> <!-- Greater Mental Attack Resistance -->
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 		</skillList>
-		<dropLists>
-			<lucky>
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="32" />
@@ -1199,7 +1004,7 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.6100736137" magical="6633.91546902241" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.6100736137" magical="6633.91546902241" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.50226787385" />
 			<attribute>
 				<attack type="DARK" value="430" />
@@ -1216,11 +1021,6 @@
 			<skill id="4441" level="5" /> <!-- Greater Mental Attack Resistance -->
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 		</skillList>
-		<dropLists>
-			<lucky>
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="32" />
@@ -1235,110 +1035,124 @@
 				<walk ground="60" />
 				<run ground="270" />
 			</speed>
-			<attack physical="47220.5573868744" magical="6936.97244026951" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.5573868744" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3680.31914893617" magical="2133.62825644267" />
 		</stats>
+		<dropLists>
+			<drop>
+				<group chance="50">
+					<item id="35338" min="1" max="1" chance="3.57" /> <!-- Eternal Helmet Ingredient -->
+					<item id="35339" min="1" max="1" chance="3.57" /> <!-- Eternal Breastplate Ingredient -->
+					<item id="35340" min="1" max="1" chance="3.57" /> <!-- Eternal Gaiter Ingredient -->
+					<item id="35341" min="1" max="1" chance="3.57" /> <!-- Eternal Gauntlet Ingredient -->
+					<item id="35342" min="1" max="1" chance="3.57" /> <!-- Eternal Boot Ingredient -->
+					<item id="35343" min="1" max="1" chance="3.57" /> <!-- Eternal Shield Ingredient -->
+					<item id="35344" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Helmet Ingredient -->
+					<item id="35345" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Armor Ingredient -->
+					<item id="35346" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Legging Ingredient -->
+					<item id="35347" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Glove Ingredient -->
+					<item id="35348" min="1" max="1" chance="3.57" /> <!-- Eternal Leather Boot Ingredient -->
+					<item id="35349" min="1" max="1" chance="3.57" /> <!-- Eternal Circlet Ingredient -->
+					<item id="35350" min="1" max="1" chance="3.57" /> <!-- Eternal Tunic Ingredient -->
+					<item id="35351" min="1" max="1" chance="3.57" /> <!-- Eternal Stocking Ingredient -->
+					<item id="35352" min="1" max="1" chance="3.57" /> <!-- Eternal Glove Ingredient -->
+					<item id="35353" min="1" max="1" chance="3.57" /> <!-- Eternal Shoe Ingredient -->
+					<item id="35354" min="1" max="1" chance="3.57" /> <!-- Eternal Sigil Ingredient -->
+					<item id="35327" min="1" max="1" chance="3.57" /> <!-- Amaranthine Shaper Fragment -->
+					<item id="35328" min="1" max="1" chance="3.58" /> <!-- Amaranthine Cutter Fragment -->
+					<item id="35329" min="1" max="1" chance="3.58" /> <!-- Amaranthine Slasher Fragment -->
+					<item id="35330" min="1" max="1" chance="3.57" /> <!-- Amaranthine Avenger Fragment -->
+					<item id="35331" min="1" max="1" chance="3.57" /> <!-- Amaranthine Fighter Fragment -->
+					<item id="35332" min="1" max="1" chance="3.57" /> <!-- Amaranthine Stormer Fragment -->
+					<item id="35333" min="1" max="1" chance="3.58" /> <!-- Amaranthine Thrower Fragment -->
+					<item id="35334" min="1" max="1" chance="3.57" /> <!-- Amaranthine Shooter Fragment -->
+					<item id="35335" min="1" max="1" chance="3.57" /> <!-- Amaranthine Buster Fragment -->
+					<item id="35336" min="1" max="1" chance="3.58" /> <!-- Amaranthine Caster Fragment -->
+					<item id="35337" min="1" max="1" chance="3.57" /> <!-- Amaranthine Retributer Fragment -->
+				</group>
+				<group chance="5">
+					<item id="35462" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="35463" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="35464" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Gaiters (60%) -->
+					<item id="35465" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+					<item id="35466" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Boots (60%) -->
+					<item id="35467" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Shield (60%) -->
+					<item id="35468" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Helmet (60%) -->
+					<item id="35469" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Armor (60%) -->
+					<item id="35470" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Leggings (60%) -->
+					<item id="35471" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+					<item id="35472" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Leather Boots (60%) -->
+					<item id="35473" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Circlet (60%) -->
+					<item id="35474" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Tunic (60%) -->
+					<item id="35475" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Stockings (60%) -->
+					<item id="35476" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Gloves (60%) -->
+					<item id="35477" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Shoes (60%) -->
+					<item id="35478" min="1" max="1" chance="3.57" /> <!-- Recipe:  Eternal Sigil (60%) -->
+					<item id="35451" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Shaper (60%) -->
+					<item id="35452" min="1" max="1" chance="3.58" /> <!-- Recipe:  Amaranthine Cutter (60%) -->
+					<item id="35453" min="1" max="1" chance="3.58" /> <!-- Recipe:  Amaranthine Slasher (60%) -->
+					<item id="35454" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Avenger (60%) -->
+					<item id="35455" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Fighter (60%) -->
+					<item id="35456" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Stormer (60%) -->
+					<item id="35457" min="1" max="1" chance="3.58" /> <!-- Recipe:  Amaranthine Thrower (60%) -->
+					<item id="35458" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Shooter (60%) -->
+					<item id="35459" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Buster (60%) -->
+					<item id="35460" min="1" max="1" chance="3.58" /> <!-- Recipe:  Amaranthine Caster (60%) -->
+					<item id="35461" min="1" max="1" chance="3.57" /> <!-- Recipe:  Amaranthine Retributer (60%) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="36586" min="1" max="1" chance="50" /> <!-- Scroll: Modify Armor (R-grade) -->
+					<item id="36574" min="1" max="1" chance="50" /> <!-- Scroll: Modify Weapon (R-grade) -->
+				</group>
+				<group chance="1">
+					<item id="38054" min="1" max="1" chance="5.88" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
+					<item id="38055" min="1" max="1" chance="5.88" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38056" min="1" max="1" chance="5.88" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38057" min="1" max="1" chance="5.88" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38058" min="1" max="1" chance="5.88" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
+					<item id="38059" min="1" max="1" chance="5.88" /> <!-- Eternal Shield Crafting Pack - Heavy Armor -->
+					<item id="38060" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38061" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
+					<item id="38062" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38063" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38064" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
+					<item id="38065" min="1" max="1" chance="5.88" /> <!-- Eternal Circlet Crafting Pack - Robe -->
+					<item id="38066" min="1" max="1" chance="5.88" /> <!-- Eternal Tunic Crafting Pack - Robe -->
+					<item id="38067" min="1" max="1" chance="5.88" /> <!-- Eternal Stockings Crafting Pack - Robe -->
+					<item id="38068" min="1" max="1" chance="5.88" /> <!-- Eternal Gloves Crafting Pack - Robe -->
+					<item id="38069" min="1" max="1" chance="5.88" /> <!-- Eternal Shoes Crafting Pack - Robe -->
+					<item id="38070" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="0.5">
+					<item id="38043" min="1" max="1" chance="9.09" /> <!-- Amaranthine Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="9.09" /> <!-- Amaranthine Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="9.09" /> <!-- Amaranthine Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="9.09" /> <!-- Amaranthine Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="9.09" /> <!-- Amaranthine Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="9.09" /> <!-- Amaranthine Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="9.09" /> <!-- Amaranthine Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="9.09" /> <!-- Amaranthine Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="9.09" /> <!-- Amaranthine Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="9.09" /> <!-- Amaranthine Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="9.1" /> <!-- Amaranthine Retributer Crafting Pack -->
+				</group>
+				<group chance="2.5">
+					<item id="17697" min="1" max="1" chance="17" /> <!-- Lv. 5 Giant STR Dye - STR + 5 -->
+					<item id="17698" min="1" max="1" chance="17" /> <!-- Lv. 5 Giant DEX Dye - DEX + 5 -->
+					<item id="17699" min="1" max="1" chance="16.5" /> <!-- Lv. 5 Giant CON Dye - CON + 5 -->
+					<item id="17700" min="1" max="1" chance="16.5" /> <!-- Lv. 5 Giant INT Dye - INT + 5 -->
+					<item id="17701" min="1" max="1" chance="17" /> <!-- Lv. 5 Giant WIT Dye - Wit + 5 -->
+					<item id="17702" min="1" max="1" chance="16" /> <!-- Lv. 5 Giant MEN Dye - Men + 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="77" />
 			<height normal="120" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17527" min="1" max="1" chance="75" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="36586" min="1" max="1" chance="50" /> <!-- Scroll: Modify Armor (R-grade) -->
-				<item id="36574" min="1" max="1" chance="50" /> <!-- Scroll: Modify Weapon (R-grade) -->
-				<item id="17526" min="1" max="1" chance="25" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35353" min="1" max="1" chance="2" /> <!-- Eternal Shoe Ingredient -->
-				<item id="35349" min="1" max="1" chance="2" /> <!-- Eternal Circlet Ingredient -->
-				<item id="35339" min="1" max="1" chance="2" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="35345" min="1" max="1" chance="2" /> <!-- Eternal Leather Armor Ingredient -->
-				<item id="35344" min="1" max="1" chance="2" /> <!-- Eternal Leather Helmet Ingredient -->
-				<item id="35346" min="1" max="1" chance="2" /> <!-- Eternal Leather Legging Ingredient -->
-				<item id="35347" min="1" max="1" chance="2" /> <!-- Eternal Leather Glove Ingredient -->
-				<item id="35348" min="1" max="1" chance="2" /> <!-- Eternal Leather Boot Ingredient -->
-				<item id="35340" min="1" max="1" chance="2" /> <!-- Eternal Gaiter Ingredient -->
-				<item id="35352" min="1" max="1" chance="2" /> <!-- Eternal Glove Ingredient -->
-				<item id="35341" min="1" max="1" chance="2" /> <!-- Eternal Gauntlet Ingredient -->
-				<item id="35342" min="1" max="1" chance="2" /> <!-- Eternal Boot Ingredient -->
-				<item id="35354" min="1" max="1" chance="2" /> <!-- Eternal Sigil Ingredient -->
-				<item id="35350" min="1" max="1" chance="2" /> <!-- Eternal Tunic Ingredient -->
-				<item id="35338" min="1" max="1" chance="2" /> <!-- Eternal Helmet Ingredient -->
-				<item id="35351" min="1" max="1" chance="2" /> <!-- Eternal Stocking Ingredient -->
-				<item id="35343" min="1" max="1" chance="2" /> <!-- Eternal Shield Ingredient -->
-				<item id="35333" min="1" max="1" chance="2" /> <!-- Amaranthine Thrower Fragment -->
-				<item id="35332" min="1" max="1" chance="2" /> <!-- Amaranthine Stormer Fragment -->
-				<item id="35337" min="1" max="1" chance="2" /> <!-- Amaranthine Retributer Fragment -->
-				<item id="35331" min="1" max="1" chance="2" /> <!-- Amaranthine Fighter Fragment -->
-				<item id="35336" min="1" max="1" chance="2" /> <!-- Amaranthine Caster Fragment -->
-				<item id="35330" min="1" max="1" chance="2" /> <!-- Amaranthine Avenger Fragment -->
-				<item id="35335" min="1" max="1" chance="2" /> <!-- Amaranthine Buster Fragment -->
-				<item id="35328" min="1" max="1" chance="2" /> <!-- Amaranthine Cutter Fragment -->
-				<item id="35334" min="1" max="1" chance="2" /> <!-- Amaranthine Shooter Fragment -->
-				<item id="35329" min="1" max="1" chance="2" /> <!-- Amaranthine Slasher Fragment -->
-				<item id="35327" min="1" max="1" chance="1.99998" /> <!-- Amaranthine Shaper Fragment -->
-				<item id="17699" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant CON Dye - CON + 5 -->
-				<item id="17702" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant MEN Dye - Men + 5 -->
-				<item id="17700" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant INT Dye - INT + 5 -->
-				<item id="17698" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant DEX Dye - DEX + 5 -->
-				<item id="17701" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant WIT Dye - Wit + 5 -->
-				<item id="17697" min="1" max="1" chance="0.3003003003003" /> <!-- Lv. 5 Giant STR Dye - STR + 5 -->
-				<item id="35477" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Shoes (60%) -->
-				<item id="35457" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Thrower (60%) -->
-				<item id="35456" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Stormer (60%) -->
-				<item id="35461" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Retributer (60%) -->
-				<item id="35455" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Fighter (60%) -->
-				<item id="35473" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Circlet (60%) -->
-				<item id="35460" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Caster (60%) -->
-				<item id="35463" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Breastplate (60%) -->
-				<item id="35470" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Leggings (60%) -->
-				<item id="35471" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Gloves (60%) -->
-				<item id="35472" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Boots (60%) -->
-				<item id="35469" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Armor (60%) -->
-				<item id="35468" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Leather Helmet (60%) -->
-				<item id="35454" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Avenger (60%) -->
-				<item id="35464" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Gaiters (60%) -->
-				<item id="35451" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Shaper (60%) -->
-				<item id="35476" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Gloves (60%) -->
-				<item id="35459" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Buster (60%) -->
-				<item id="35452" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Cutter (60%) -->
-				<item id="35465" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Gauntlets (60%) -->
-				<item id="35466" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Boots (60%) -->
-				<item id="35478" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Sigil (60%) -->
-				<item id="35458" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Shooter (60%) -->
-				<item id="35474" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Tunic (60%) -->
-				<item id="35462" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Helmet (60%) -->
-				<item id="35475" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Stockings (60%) -->
-				<item id="35467" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Eternal Shield (60%) -->
-				<item id="35453" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Amaranthine Slasher (60%) -->
-				<item id="38069" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Shoes Crafting Pack - Robe -->
-				<item id="38065" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Circlet Crafting Pack - Robe -->
-				<item id="38055" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38062" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38063" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38064" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
-				<item id="38061" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
-				<item id="38060" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38056" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38068" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Gloves Crafting Pack - Robe -->
-				<item id="38057" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38058" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
-				<item id="38070" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Sigil Crafting Pack - Robe -->
-				<item id="38066" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Tunic Crafting Pack - Robe -->
-				<item id="38054" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
-				<item id="38067" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Stockings Crafting Pack - Robe -->
-				<item id="38059" min="1" max="1" chance="0.0750187546886722" /> <!-- Eternal Shield Crafting Pack - Heavy Armor -->
-				<item id="38049" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Thrower Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Stormer Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Retributer Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Fighter Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Caster Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Avenger Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Shaper Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Buster Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Cutter Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Shooter Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Slasher Crafting Pack -->
-			</drop>
-		</dropLists>
 	</npc>
 </list>

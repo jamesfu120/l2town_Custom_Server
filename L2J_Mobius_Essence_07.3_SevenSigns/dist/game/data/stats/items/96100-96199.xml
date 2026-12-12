@@ -1363,7 +1363,7 @@
 		<!-- An enhanced Circlet of Hero. <font color=eeaa22>Equipped in the left head accessory slot.</font>. <font color=ff6666>Note!</font>. Cannot be enchanted or augmented. -->
 		<set name="icon" val="icon.accessory_barka_karm_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -1440,7 +1440,7 @@
 		<!-- When equipped, unlocks 6 jewel slots. Inventory slots +15. <font color=eeaa22><Permanent item craft></font>. Can be created in the Accessories tab of the Special Craft window. -->
 		<set name="icon" val="icon.etc_bm_brooch_lavianrose_i04" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="brooch" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="10" />

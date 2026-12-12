@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about the VIP Lucky Game to the client.<br>
+ * It is used to update the user interface with relevant game details.
  * @author Mobius
  */
 public class ReceiveVipLuckyGameInfo extends ServerPacket
@@ -36,6 +38,12 @@ public class ReceiveVipLuckyGameInfo extends ServerPacket
 	private final short _adenaAmount;
 	private final short _lcoinCount;
 	
+	/**
+	 * This method initializes the packet with data for a specific player.<br>
+	 * It retrieves the current {@code adena} amount from the {@code Player}.<br>
+	 * It also counts the number of items with ID {@code 91663} in the inventory.
+	 * @param player The {@code Player} object used to fetch game data.
+	 */
 	public ReceiveVipLuckyGameInfo(Player player)
 	{
 		_adenaAmount = (short) player.getAdena(); // Convert to short?

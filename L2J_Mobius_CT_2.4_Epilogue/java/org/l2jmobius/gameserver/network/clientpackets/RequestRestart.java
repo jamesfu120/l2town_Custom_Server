@@ -30,7 +30,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
 import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSignsFestival;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
@@ -45,7 +44,8 @@ import org.l2jmobius.gameserver.network.serverpackets.RestartResponse;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
- * @version $Revision: 1.11.2.1.2.4 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to restart the game server.<br>
+ * This packet triggers the necessary shutdown procedures and notifies the user of the pending restart.
  */
 public class RequestRestart extends ClientPacket
 {
@@ -130,25 +130,25 @@ public class RequestRestart extends ClientPacket
 			Olympiad.getInstance().unRegisterNoble(player);
 		}
 		
-		if (!GeneralConfig.RESTORE_PLAYER_INSTANCE)
+		final Instance world = player.getInstanceWorld();
+		if (world != null)
 		{
-			final int instanceId = player.getInstanceId();
-			if (instanceId > 0)
+			if (GeneralConfig.RESTORE_PLAYER_INSTANCE)
 			{
-				final Instance world = InstanceManager.getInstance().getInstance(instanceId);
-				if (world != null)
-				{
-					player.setInstanceId(0);
-					Location location = world.getExitLoc();
-					if (location == null)
-					{
-						location = MapRegionData.getInstance().getTeleToLocation(player, TeleportWhereType.TOWN);
-					}
-					
-					player.getVariables().set(PlayerVariables.RESTORE_LOCATION, location.getX() + ";" + location.getY() + ";" + location.getZ());
-					world.removePlayer(player.getObjectId());
-				}
+				player.getVariables().set(PlayerVariables.INSTANCE_RESTORE, world.getId());
 			}
+			else
+			{
+				Location location = world.getExitLocation(player);
+				if (location == null)
+				{
+					location = MapRegionData.getInstance().getTeleToLocation(player, TeleportWhereType.TOWN);
+				}
+				
+				player.getVariables().set(PlayerVariables.RESTORE_LOCATION, location.getX() + ";" + location.getY() + ";" + location.getZ());
+			}
+			
+			player.setInstance(null);
 		}
 		
 		final GameClient client = getClient();
@@ -167,8 +167,10 @@ public class RequestRestart extends ClientPacket
 		client.sendPacket(RestartResponse.valueOf(true));
 		
 		// Send character list.
-		final CharSelectionInfo cl = new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1);
-		client.sendPacket(new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1));
+		final String accountName = client.getAccountName();
+		final int playOkID1 = client.getSessionId().playOkID1;
+		final CharSelectionInfo cl = new CharSelectionInfo(accountName, playOkID1);
+		client.sendPacket(new CharSelectionInfo(accountName, playOkID1));
 		client.setCharSelection(cl.getCharInfo());
 	}
 }

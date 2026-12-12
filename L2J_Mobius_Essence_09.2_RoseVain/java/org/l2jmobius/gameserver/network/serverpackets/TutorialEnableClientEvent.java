@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to enable tutorial features.<br>
+ * It allows the game client to activate specific tutorial-related UI or logic.
+ */
 public class TutorialEnableClientEvent extends ServerPacket
 {
 	private int _eventId = 0;
 	
+	/**
+	 * Creates a new {@code TutorialEnableClientEvent} instance.<br>
+	 * This method sets the unique identifier for the tutorial event.
+	 * @param event The ID of the tutorial event to enable.
+	 */
 	public TutorialEnableClientEvent(int event)
 	{
 		_eventId = event;

@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Duelist (73)
  * @author QuangNguyen
  */
 public class Q00073_SagaOfTheDuelist extends Quest

@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren_delf_t20_19_001">
+		<territories>
+			<territory name="oren_delf_t20_19_001" minZ="-3808" maxZ="-3408">
+				<node x="188" y="32968" />
+				<node x="5528" y="32892" />
+				<node x="2876" y="35952" />
+				<node x="196" y="36040" />
+			</territory>
+		</territories>
+		<npc id="20388" count="2" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+		<npc id="20387" count="2" respawnTime="15sec" /> <!-- Balor Orc Fighter Leader -->
+		<npc id="20400" count="2" respawnTime="15sec" /> <!-- Blood Fungus -->
+		<npc id="20433" count="2" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn name="oren_delf_t20_19_002">
+		<territories>
+			<territory name="oren_delf_t20_19_002" minZ="-3760" maxZ="-3260">
+				<node x="324" y="36324" />
+				<node x="2464" y="36224" />
+				<node x="4104" y="38916" />
+				<node x="1656" y="43668" />
+				<node x="276" y="43764" />
+			</territory>
+		</territories>
+		<npc id="20387" count="3" respawnTime="15sec" /> <!-- Balor Orc Fighter Leader -->
+		<npc id="20400" count="4" respawnTime="15sec" /> <!-- Blood Fungus -->
+		<npc id="20433" count="3" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="4" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t20_19_001">
+		<territories>
+			<territory name="oren_t20_19_001" minZ="-3780" maxZ="-3480">
+				<node x="31384" y="33580" />
+				<node x="32520" y="33824" />
+				<node x="32496" y="36848" />
+				<node x="27992" y="37752" />
+				<node x="26292" y="35428" />
+				<node x="27704" y="34468" />
+			</territory>
+		</territories>
+		<npc id="20468" count="3" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20336" count="3" respawnTime="15sec" /> <!-- Green Dryad -->
+	</spawn>
+	<spawn name="oren_t20_19_002">
+		<territories>
+			<territory name="oren_t20_19_002" minZ="-3744" maxZ="-2944">
+				<node x="31020" y="37328" />
+				<node x="32488" y="37064" />
+				<node x="32480" y="45876" />
+				<node x="31756" y="45268" />
+			</territory>
+		</territories>
+		<npc id="20325" count="2" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="2" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t20_19_003">
+		<territories>
+			<territory name="oren_t20_19_003" minZ="-3788" maxZ="-3138">
+				<node x="31032" y="46088" />
+				<node x="32408" y="46608" />
+				<node x="32404" y="51144" />
+				<node x="29484" y="51188" />
+				<node x="27420" y="49124" />
+			</territory>
+		</territories>
+		<npc id="20468" count="3" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20336" count="3" respawnTime="15sec" /> <!-- Green Dryad -->
+	</spawn>
+	<spawn name="oren_t20_19_004">
+		<territories>
+			<territory name="oren_t20_19_004" minZ="-3732" maxZ="-3282">
+				<node x="24620" y="48304" />
+				<node x="27360" y="49132" />
+				<node x="29352" y="51128" />
+				<node x="27272" y="53028" />
+				<node x="25760" y="53600" />
+				<node x="22720" y="52016" />
+				<node x="22376" y="49480" />
+			</territory>
+		</territories>
+		<npc id="20468" count="4" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20336" count="4" respawnTime="15sec" /> <!-- Green Dryad -->
+	</spawn>
+	<spawn name="oren_t20_19_005">
+		<territories>
+			<territory name="oren_t20_19_005" minZ="-3756" maxZ="-3306">
+				<node x="19828" y="45920" />
+				<node x="25008" y="43944" />
+				<node x="24556" y="48204" />
+				<node x="22272" y="49504" />
+				<node x="20928" y="49456" />
+			</territory>
+		</territories>
+		<npc id="20470" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20336" count="5" respawnTime="15sec" /> <!-- Green Dryad -->
+		<npc id="20509" count="4" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn name="oren_t20_19_006">
+		<territories>
+			<territory name="oren_t20_19_006" minZ="-3760" maxZ="-3360">
+				<node x="20920" y="41452" />
+				<node x="27528" y="37580" />
+				<node x="28824" y="40800" />
+				<node x="25184" y="43884" />
+				<node x="23028" y="44644" />
+			</territory>
+		</territories>
+		<npc id="20470" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20469" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Archer -->
+		<npc id="20509" count="8" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn name="oren_t20_19_007">
+		<territories>
+			<territory name="oren_t20_19_007" minZ="-3780" maxZ="-3480">
+				<node x="23692" y="35168" />
+				<node x="26168" y="35520" />
+				<node x="27652" y="37360" />
+				<node x="20796" y="41364" />
+				<node x="19360" y="39032" />
+			</territory>
+		</territories>
+		<npc id="20470" count="8" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20469" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Archer -->
+		<npc id="20509" count="5" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn name="oren_t20_19_008">
+		<territories>
+			<territory name="oren_t20_19_008" minZ="-3880" maxZ="-3480">
+				<node x="16308" y="42092" />
+				<node x="19264" y="39228" />
+				<node x="22932" y="44672" />
+				<node x="19468" y="45708" />
+			</territory>
+		</territories>
+		<npc id="20469" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Archer -->
+		<npc id="20336" count="4" respawnTime="15sec" /> <!-- Green Dryad -->
+		<npc id="20509" count="3" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+	</spawn>
+	<spawn name="oren_t20_19_009">
+		<territories>
+			<territory name="oren_t20_19_009" minZ="-3896" maxZ="-3496">
+				<node x="14852" y="43152" />
+				<node x="17012" y="43196" />
+				<node x="19104" y="46332" />
+				<node x="20056" y="49512" />
+				<node x="16804" y="49856" />
+				<node x="14120" y="45048" />
+			</territory>
+		</territories>
+		<npc id="20471" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+		<npc id="20473" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+		<npc id="20013" count="4" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn name="oren_t20_19_010">
+		<territories>
+			<territory name="oren_t20_19_010" minZ="-3792" maxZ="-3392">
+				<node x="15372" y="50076" />
+				<node x="19548" y="49648" />
+				<node x="20296" y="54032" />
+				<node x="14732" y="55092" />
+				<node x="12328" y="52968" />
+				<node x="13268" y="51184" />
+			</territory>
+		</territories>
+		<npc id="20473" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+		<npc id="20472" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Leader -->
+		<npc id="20013" count="6" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn name="oren_t20_19_011">
+		<territories>
+			<territory name="oren_t20_19_011" minZ="-3792" maxZ="-3242">
+				<node x="9148" y="54120" />
+				<node x="12188" y="53108" />
+				<node x="14540" y="55084" />
+				<node x="11324" y="59320" />
+				<node x="9072" y="57032" />
+			</territory>
+		</territories>
+		<npc id="20019" count="4" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="4" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="4" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn name="oren_t20_19_012">
+		<territories>
+			<territory name="oren_t20_19_012" minZ="-3708" maxZ="-3308">
+				<node x="6448" y="58268" />
+				<node x="8880" y="57192" />
+				<node x="11172" y="59400" />
+				<node x="6536" y="62916" />
+			</territory>
+		</territories>
+		<npc id="20308" count="3" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="3" respawnTime="15sec" /> <!-- Pincer Spider -->
+		<npc id="20036" count="3" respawnTime="15sec" /> <!-- Lirein -->
+	</spawn>
+	<spawn name="oren_t20_19_013">
+		<territories>
+			<territory name="oren_t20_19_013" minZ="-3752" maxZ="-3102">
+				<node x="968" y="57384" />
+				<node x="6284" y="57464" />
+				<node x="6300" y="62956" />
+				<node x="4612" y="65108" />
+				<node x="840" y="65084" />
+			</territory>
+		</territories>
+		<npc id="20036" count="9" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="9" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn name="oren_t20_19_014">
+		<territories>
+			<territory name="oren_t20_19_014" minZ="-3676" maxZ="-3276">
+				<node x="3880" y="52440" />
+				<node x="6108" y="54548" />
+				<node x="6052" y="57284" />
+				<node x="988" y="57268" />
+			</territory>
+		</territories>
+		<npc id="20308" count="4" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20036" count="4" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="4" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn name="oren_t20_19_015">
+		<territories>
+			<territory name="oren_t20_19_015" minZ="-3824" maxZ="-3374">
+				<node x="8556" y="47740" />
+				<node x="11616" y="50580" />
+				<node x="11216" y="51764" />
+				<node x="5988" y="54460" />
+				<node x="4140" y="52600" />
+			</territory>
+		</territories>
+		<npc id="20460" count="4" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="5" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="4" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn name="oren_t20_19_016">
+		<territories>
+			<territory name="oren_t20_19_016" minZ="-3796" maxZ="-3396">
+				<node x="8616" y="47116" />
+				<node x="12416" y="45400" />
+				<node x="14188" y="47848" />
+				<node x="13976" y="49604" />
+				<node x="9992" y="48648" />
+			</territory>
+		</territories>
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="4" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="3" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn name="oren_t20_19_017">
+		<territories>
+			<territory name="oren_t20_19_017" minZ="-3672" maxZ="-3172">
+				<node x="29960" y="52768" />
+				<node x="32368" y="53392" />
+				<node x="32316" y="57764" />
+				<node x="28432" y="59844" />
+				<node x="24808" y="55412" />
+			</territory>
+		</territories>
+		<npc id="20469" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Archer -->
+		<npc id="20509" count="7" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+		<npc id="20473" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+	</spawn>
+	<spawn name="oren_t20_19_018">
+		<territories>
+			<territory name="oren_t20_19_018" minZ="-3792" maxZ="-3392">
+				<node x="28812" y="59908" />
+				<node x="32340" y="57944" />
+				<node x="32376" y="65068" />
+				<node x="30104" y="65128" />
+			</territory>
+		</territories>
+		<npc id="20469" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Archer -->
+		<npc id="20509" count="4" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+		<npc id="20473" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+	</spawn>
+	<spawn name="oren_t20_19_019">
+		<territories>
+			<territory name="oren_t20_19_019" minZ="-3776" maxZ="-3226">
+				<node x="24500" y="61388" />
+				<node x="27340" y="59852" />
+				<node x="28968" y="62872" />
+				<node x="29152" y="65088" />
+				<node x="21928" y="65160" />
+			</territory>
+		</territories>
+		<npc id="20509" count="6" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+		<npc id="20473" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+		<npc id="20472" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Leader -->
+	</spawn>
+	<spawn name="oren_t20_19_020">
+		<territories>
+			<territory name="oren_t20_19_020" minZ="-3664" maxZ="-3014">
+				<node x="18808" y="55952" />
+				<node x="23172" y="54984" />
+				<node x="26876" y="59864" />
+				<node x="24464" y="61272" />
+				<node x="18652" y="58272" />
+			</territory>
+		</territories>
+		<npc id="20473" count="7" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+		<npc id="20472" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Leader -->
+		<npc id="20013" count="8" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn name="oren_t20_19_021">
+		<territories>
+			<territory name="oren_t20_19_021" minZ="-3716" maxZ="-3266">
+				<node x="16580" y="55180" />
+				<node x="18704" y="55320" />
+				<node x="18548" y="58248" />
+				<node x="16668" y="58316" />
+				<node x="14228" y="56900" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="3" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn name="oren_t20_19_022">
+		<territories>
+			<territory name="oren_t20_19_022" minZ="-3772" maxZ="-3372">
+				<node x="7884" y="62572" />
+				<node x="11052" y="60760" />
+				<node x="15564" y="65216" />
+				<node x="6144" y="65204" />
+			</territory>
+		</territories>
+		<npc id="20308" count="4" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20036" count="4" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="4" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn name="oren_t20_19_023">
+		<territories>
+			<territory name="oren_t20_19_023" minZ="-3576" maxZ="-3276">
+				<node x="23320" y="50264" />
+				<node x="25588" y="50032" />
+				<node x="27484" y="51316" />
+				<node x="25148" y="52264" />
+			</territory>
+		</territories>
+		<npc id="20336" count="2" respawnTime="15sec" /> <!-- Green Dryad -->
+		<npc id="20509" count="2" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn name="oren_t20_19_024">
+		<territories>
+			<territory name="oren_t20_19_024" minZ="-3720" maxZ="-3320">
+				<node x="21032" y="46392" />
+				<node x="23768" y="45460" />
+				<node x="23808" y="47452" />
+				<node x="22060" y="48524" />
+			</territory>
+		</territories>
+		<npc id="20509" count="2" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+	</spawn>
+	<spawn name="oren_t20_19_025">
+		<territories>
+			<territory name="oren_t20_19_025" minZ="-3788" maxZ="-3388">
+				<node x="23652" y="36696" />
+				<node x="26168" y="36412" />
+				<node x="24524" y="38088" />
+				<node x="22408" y="38192" />
+			</territory>
+		</territories>
+		<npc id="20336" count="2" respawnTime="15sec" /> <!-- Green Dryad -->
+	</spawn>
+	<spawn name="oren_t20_19_026">
+		<territories>
+			<territory name="oren_t20_19_026" minZ="-3752" maxZ="-3552">
+				<node x="17516" y="42364" />
+				<node x="20336" y="42128" />
+				<node x="21364" y="43660" />
+				<node x="19852" y="45088" />
+			</territory>
+		</territories>
+		<npc id="20509" count="2" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+	</spawn>
+	<spawn name="oren_t20_19_027">
+		<territories>
+			<territory name="oren_t20_19_027" minZ="-3808" maxZ="-3408">
+				<node x="15372" y="45916" />
+				<node x="17324" y="45056" />
+				<node x="17988" y="47652" />
+				<node x="16916" y="48908" />
+			</territory>
+		</territories>
+		<npc id="20472" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Leader -->
+		<npc id="20019" count="2" respawnTime="15sec" /> <!-- Dryad Elder -->
+	</spawn>
+	<spawn name="oren_t20_19_028">
+		<territories>
+			<territory name="oren_t20_19_028" minZ="-3760" maxZ="-3360">
+				<node x="14680" y="51224" />
+				<node x="17828" y="50472" />
+				<node x="18392" y="52812" />
+				<node x="15752" y="53796" />
+			</territory>
+		</territories>
+		<npc id="20019" count="2" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="2" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn name="oren_t20_19_029">
+		<territories>
+			<territory name="oren_t20_19_029" minZ="-3700" maxZ="-3300">
+				<node x="10864" y="53784" />
+				<node x="12028" y="54256" />
+				<node x="10708" y="56504" />
+				<node x="9584" y="55012" />
+			</territory>
+		</territories>
+		<npc id="20466" count="2" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn name="oren_t20_19_030">
+		<territories>
+			<territory name="oren_t20_19_030" minZ="-3604" maxZ="-3204">
+				<node x="2780" y="60260" />
+				<node x="4336" y="61196" />
+				<node x="3860" y="63148" />
+				<node x="2880" y="63516" />
+				<node x="1584" y="62172" />
+			</territory>
+		</territories>
+		<npc id="20466" count="2" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn name="oren_t20_19_031">
+		<territories>
+			<territory name="oren_t20_19_031" minZ="-3640" maxZ="-3240">
+				<node x="2696" y="58668" />
+				<node x="5780" y="58024" />
+				<node x="5376" y="60436" />
+				<node x="3640" y="60104" />
+			</territory>
+		</territories>
+		<npc id="20308" count="1" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20308" count="1" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn name="oren_t20_19_032">
+		<territories>
+			<territory name="oren_t20_19_032" minZ="-3784" maxZ="-3384">
+				<node x="6040" y="51984" />
+				<node x="8968" y="49344" />
+				<node x="11188" y="51008" />
+				<node x="7300" y="53104" />
+			</territory>
+		</territories>
+		<npc id="20036" count="3" respawnTime="15sec" /> <!-- Lirein -->
+	</spawn>
+	<spawn name="oren_t20_19_033">
+		<territories>
+			<territory name="oren_t20_19_033" minZ="-3784" maxZ="-3384">
+				<node x="10308" y="47164" />
+				<node x="12152" y="46240" />
+				<node x="13656" y="48320" />
+				<node x="11080" y="48224" />
+			</territory>
+		</territories>
+		<npc id="20036" count="2" respawnTime="15sec" /> <!-- Lirein -->
+	</spawn>
+	<spawn name="oren_t20_19_034">
+		<territories>
+			<territory name="oren_t20_19_034" minZ="-3628" maxZ="-3078">
+				<node x="29628" y="53648" />
+				<node x="31984" y="54168" />
+				<node x="31788" y="57064" />
+				<node x="29628" y="57580" />
+				<node x="27628" y="55956" />
+			</territory>
+		</territories>
+		<npc id="20336" count="2" respawnTime="15sec" /> <!-- Green Dryad -->
+		<npc id="20509" count="2" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn name="oren_t20_19_035">
+		<territories>
+			<territory name="oren_t20_19_035" minZ="-3524" maxZ="-3224">
+				<node x="21244" y="56736" />
+				<node x="22848" y="55824" />
+				<node x="24528" y="57672" />
+				<node x="21888" y="59156" />
+			</territory>
+		</territories>
+		<npc id="20460" count="2" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20019" count="2" respawnTime="15sec" /> <!-- Dryad Elder -->
+	</spawn>
+	<spawn name="event_t20_19_001">
+		<npc id="20522" count="1" respawnTime="10800sec" respawnRandom="3600sec"> <!-- White Fang -->
+			<locations>
+				<location x="11222" y="47138" z="-3626" heading="0" chance="30" />
+				<location x="17781" y="49469" z="-3663" heading="0" chance="30" />
+				<location x="21864" y="45705" z="-3578" heading="0" chance="40" />
+			</locations>
+		</npc>
+	</spawn>
+</list>

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an {@code ExHomunculus} initialization point request.<br>
+ * It contains the necessary data for the client to set up the homunculus starting position.
  * @author NviX
  */
 public class ExHomunculusInitPointResult extends ServerPacket
@@ -34,6 +36,12 @@ public class ExHomunculusInitPointResult extends ServerPacket
 	private final boolean _success;
 	private final int _type;
 	
+	/**
+	 * This constructor initializes the result of a homunculus initialization point.<br>
+	 * It stores whether the operation was successful and the specific type of the result.
+	 * @param success The status of the initialization, either {@code true} or {@code false}.
+	 * @param type The integer identifier for the type of the result.
+	 */
 	public ExHomunculusInitPointResult(boolean success, int type)
 	{
 		_success = success;

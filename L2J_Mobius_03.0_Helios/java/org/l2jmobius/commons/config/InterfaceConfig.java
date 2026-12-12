@@ -25,7 +25,8 @@ import java.awt.GraphicsEnvironment;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the interface related configurations.
+ * This class handles the loading of all configuration settings related to interfaces.<br>
+ * It provides a centralized way to access these values throughout the application.
  * @author Mobius
  */
 public class InterfaceConfig
@@ -37,6 +38,11 @@ public class InterfaceConfig
 	public static boolean ENABLE_GUI;
 	public static boolean DARK_THEME;
 	
+	/**
+	 * Loads the configuration settings from the interface file.<br>
+	 * This method initializes {@code ENABLE_GUI} and {@code DARK_THEME}.<br>
+	 * It checks if the system is headless before enabling the GUI.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(INTERFACE_CONFIG_FILE);

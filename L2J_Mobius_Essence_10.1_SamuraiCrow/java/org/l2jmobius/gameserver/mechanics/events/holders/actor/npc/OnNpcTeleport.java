@@ -21,22 +21,38 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when an {@code Npc} performs a teleport.<br>
+ * It holds the necessary data for handling teleportation logic within the mechanics system.
  * @author Zealar
  */
 public class OnNpcTeleport implements IBaseEvent
 {
 	private final Npc _npc;
 	
+	/**
+	 * Creates a new {@code OnNpcTeleport} event instance.<br>
+	 * This method initializes the event with a specific {@code Npc}.
+	 * @param npc The {@code Npc} that triggered the teleport event.
+	 */
 	public OnNpcTeleport(Npc npc)
 	{
 		_npc = npc;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.
+	 * @return the {@code Npc} object.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

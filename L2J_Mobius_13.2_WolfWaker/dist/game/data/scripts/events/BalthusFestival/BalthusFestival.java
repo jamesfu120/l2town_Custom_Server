@@ -53,6 +53,8 @@ import org.l2jmobius.gameserver.network.serverpackets.balthusevent.ExBalthusEven
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and lifecycle for the {@code BalthusFestival} event.<br>
+ * This class handles event data loading from XML and processes various game mechanics during the festival.
  * @author Index
  */
 public class BalthusFestival extends LongTimeEvent implements IXmlReader
@@ -79,11 +81,17 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 	// Misc
 	private static final String BALTHUS_BAG_VAR = "BALTHUS_BAG";
 	
+	/**
+	 * Private constructor for the {@code BalthusFestival} class.<br>
+	 * It initializes the festival NPCs and talk IDs.<br>
+	 * It also triggers the initial loading process if the event is active.
+	 */
 	private BalthusFestival()
 	{
 		addStartNpc(FESTIVAL_FAIRY);
 		addFirstTalkId(FESTIVAL_FAIRY);
 		addTalkId(FESTIVAL_FAIRY);
+		addVariableToClear(BALTHUS_BAG_VAR);
 		if (isEventPeriod())
 		{
 			load();
@@ -91,53 +99,15 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
-	@Override
-	public synchronized void load()
-	{
-		parseDatapackFile("data/scripts/events/BalthusFestival/rewards.xml");
-	}
-	
-	@Override
-	public void parseDocument(Document document, File file)
-	{
-		final AtomicInteger i = new AtomicInteger();
-		forEach(document, "list", listNode ->
-		{
-			final StatSet set = new StatSet(parseAttributes(listNode));
-			if (BalthusEventManager.getInstance().getMinLevel() == 0)
-			{
-				BalthusEventManager.getInstance().setEasyMode(set.getBoolean("easyMode", false));
-				BalthusEventManager.getInstance().setMinLevel(set.getInt("minLevel", 85));
-				BalthusEventManager.getInstance().setConsolation(new ItemHolder(set.getInt("id", 49783), set.getInt("count", 100)));
-				BalthusEventManager.getInstance().setMailSubject(set.getString("mailSubject", "Balthus Knight Lottery"));
-				BalthusEventManager.getInstance().setMailContent(set.getString("mailContent", "You win reward in Balthus Event!"));
-			}
-			
-			forEach(listNode, "reward", reward ->
-			{
-				final AtomicInteger j = new AtomicInteger();
-				final Map<Integer, Map<ItemChanceHolder, Double>> tempRewardList = new HashMap<>();
-				final Map<Integer, Integer> rewardTime = new HashMap<>();
-				final StatSet rewardSet = new StatSet(parseAttributes(reward));
-				rewardTime.put(rewardSet.getInt("from"), rewardSet.getInt("to", rewardSet.getInt("from")));
-				forEach(reward, "items", itemNode ->
-				{
-					forEach(itemNode, "item", item ->
-					{
-						final Map<ItemChanceHolder, Double> tempChanceRewardList = new HashMap<>();
-						j.getAndIncrement();
-						final StatSet itemSet = new StatSet(parseAttributes(item));
-						ItemChanceHolder itemChanceHolder = new ItemChanceHolder(itemSet.getInt("id", 57), itemSet.getDouble("chance", 100), itemSet.getInt("count", 100));
-						tempChanceRewardList.put(itemChanceHolder, itemSet.getDouble("lotteryChance", 0.0));
-						tempRewardList.put(j.intValue(), tempChanceRewardList);
-					});
-					i.getAndIncrement();
-					BalthusEventManager.getInstance().addTemplate(i.intValue(), new BalthusEventHolder(rewardTime, tempRewardList));
-				});
-			});
-		});
-	}
-	
+	/**
+	 * Handles specific logic for Balthus Festival events.<br>
+	 * Checks if the event is active before processing any actions.<br>
+	 * Manages rewards, item exchanges, and player notifications based on the event name.
+	 * @param event The unique identifier or name of the event being triggered.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance interacting with the event.
+	 * @return A string representing the HTML content to display, or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -146,17 +116,12 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 			return "Balthus Event disabled.";
 		}
 		
-		if (event.equals("balthusEventBuff" + player.getObjectId()))
-		{
-			BalthusEventManager.getInstance().removePlayer(player);
-			player.sendPacket(new ExBalthusEvent(player));
-		}
-		
 		if (event.equals("get_event_bag"))
 		{
-			if (player.getLevel() < BalthusEventManager.getInstance().getMinLevel())
+			final int minLevel = BalthusEventManager.getInstance().getMinLevel();
+			if (player.getLevel() < minLevel)
 			{
-				return getHtm(player, "34330-7.htm").replace("%require_level%", String.valueOf(BalthusEventManager.getInstance().getMinLevel()));
+				return getHtm(player, "34330-7.htm").replace("%require_level%", String.valueOf(minLevel));
 			}
 			else if (player.getVariables().getBoolean(BALTHUS_BAG_VAR, false))
 			{
@@ -221,12 +186,106 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Handles the timed events of the Balthus Festival.<br>
+	 * It removes the Balthus buff of the player once its timer ends.
+	 * @param event The unique identifier or name of the event being triggered.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance interacting with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (!isEventPeriod())
+		{
+			return;
+		}
+		
+		if (event.equals("balthusEventBuff" + player.getObjectId()))
+		{
+			BalthusEventManager.getInstance().removePlayer(player);
+			player.sendPacket(new ExBalthusEvent(player));
+		}
+	}
+	
+	/**
+	 * Loads the festival reward data from the configuration file.<br>
+	 * This method initializes the necessary rewards for the {@code BalthusFestival}.
+	 */
+	@Override
+	public synchronized void load()
+	{
+		parseDatapackFile("data/scripts/events/BalthusFestival/rewards.xml");
+	}
+	
+	/**
+	 * Parses the provided {@code Document} to configure event settings.<br>
+	 * This method reads rewards and global configurations from an XML file.<br>
+	 * It populates the {@code BalthusEventManager} with data from the {@code list} nodes.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source of the configuration document.
+	 */
+	@Override
+	public void parseDocument(Document document, File file)
+	{
+		final AtomicInteger i = new AtomicInteger();
+		forEach(document, "list", listNode ->
+		{
+			final StatSet set = new StatSet(parseAttributes(listNode));
+			if (BalthusEventManager.getInstance().getMinLevel() == 0)
+			{
+				BalthusEventManager.getInstance().setEasyMode(set.getBoolean("easyMode", false));
+				BalthusEventManager.getInstance().setMinLevel(set.getInt("minLevel", 85));
+				BalthusEventManager.getInstance().setConsolation(new ItemHolder(set.getInt("id", 49783), set.getInt("count", 100)));
+				BalthusEventManager.getInstance().setMailSubject(set.getString("mailSubject", "Balthus Knight Lottery"));
+				BalthusEventManager.getInstance().setMailContent(set.getString("mailContent", "You win reward in Balthus Event!"));
+			}
+			
+			forEach(listNode, "reward", reward ->
+			{
+				final AtomicInteger j = new AtomicInteger();
+				final Map<Integer, Map<ItemChanceHolder, Double>> temanaRewardList = new HashMap<>();
+				final Map<Integer, Integer> rewardTime = new HashMap<>();
+				final StatSet rewardSet = new StatSet(parseAttributes(reward));
+				final int fromValue = rewardSet.getInt("from");
+				rewardTime.put(fromValue, rewardSet.getInt("to", fromValue));
+				forEach(reward, "items", itemNode ->
+				{
+					forEach(itemNode, "item", item ->
+					{
+						final Map<ItemChanceHolder, Double> tempChanceRewardList = new HashMap<>();
+						j.getAndIncrement();
+						final StatSet itemSet = new StatSet(parseAttributes(item));
+						ItemChanceHolder itemChanceHolder = new ItemChanceHolder(itemSet.getInt("id", 57), itemSet.getDouble("chance", 100), itemSet.getInt("count", 100));
+						tempChanceRewardList.put(itemChanceHolder, itemSet.getDouble("lotteryChance", 0.0));
+						temanaRewardList.put(j.intValue(), tempChanceRewardList);
+					});
+					i.getAndIncrement();
+					BalthusEventManager.getInstance().addTemplate(i.intValue(), new BalthusEventHolder(rewardTime, temanaRewardList));
+				});
+			});
+		});
+	}
+	
+	/**
+	 * Determines the dialogue file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * This method constructs a filename based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles the logic when a player uses an item.<br>
+	 * This method checks if the event is active and processes specific skills.<br>
+	 * It starts quest timers and sends packets to the player if requirements are met.
+	 * @param event The {@code OnItemUse} event containing the player and item data.
+	 */
 	@RegisterEvent(EventType.ON_ITEM_USE)
 	@RegisterType(ListenerRegisterType.ITEM)
 	@Id(28609) // Balthus Knights' High-grade Mark
@@ -250,7 +309,7 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 			{
 				if (SKILLS.contains(skill))
 				{
-					startQuestTimer("balthusEventBuff" + player.getObjectId(), skill.getSkill().getAbnormalTime() * 1000, null, player);
+					startScriptTimer("balthusEventBuff" + player.getObjectId(), skill.getSkill().getAbnormalTime() * 1000, player);
 					BalthusEventManager.getInstance().addPlayer(player);
 					player.sendPacket(new ExBalthusEvent(player));
 					break;
@@ -259,6 +318,12 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Handles logic when a player logs into the game.<br>
+	 * This method checks if the event is active and updates player buffs.<br>
+	 * It also registers the player in the {@code BalthusEventManager}.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -279,8 +344,8 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 			final BuffInfo buff = player.getEffectList().getBuffInfoBySkillId(skill.getSkillId());
 			if (buff != null)
 			{
-				cancelQuestTimer("balthusEventBuff" + player.getObjectId(), null, player);
-				startQuestTimer("balthusEventBuff" + player.getObjectId(), buff.getTime() * 1000, null, player);
+				final int objectId = player.getObjectId();
+				startScriptTimer("balthusEventBuff" + objectId, buff.getTime() * 1000, player);
 				BalthusEventManager.getInstance().addPlayer(player);
 			}
 		}
@@ -288,6 +353,13 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 		player.sendPacket(new ExBalthusEvent(player));
 	}
 	
+	/**
+	 * This method handles the logic when a player logs out.<br>
+	 * It checks if the event is currently active.<br>
+	 * It removes the player from the {@code BalthusEventManager}.<br>
+	 * It also cancels any active quest timers for that player.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogout(OnPlayerLogout event)
@@ -303,10 +375,15 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 			return;
 		}
 		
-		cancelQuestTimer("balthusEventBuff" + player.getObjectId(), null, player);
+		cancelScriptTimer("balthusEventBuff" + player.getObjectId(), player);
 		BalthusEventManager.getInstance().removePlayer(player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code BalthusFestival} class.<br>
+	 * It initializes a new instance of the festival manager.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BalthusFestival();

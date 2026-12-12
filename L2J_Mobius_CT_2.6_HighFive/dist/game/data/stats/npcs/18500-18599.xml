@@ -1817,40 +1817,6 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.25</sNpcPropHpRate>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="false" />
-		<dropLists>
-			<drop>
-				<group chance="42.0">
-					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
-					<item id="8601" min="1" max="1" chance="38" /> <!-- Greater Herb of Life -->
-					<item id="8602" min="1" max="1" chance="7" /> <!-- Superior Herb of Life -->
-				</group>
-				<group chance="11.0">
-					<item id="8603" min="1" max="1" chance="19" /> <!-- Herb of Mana -->
-					<item id="8604" min="1" max="1" chance="69" /> <!-- Greater Herb of Mana -->
-					<item id="8605" min="1" max="1" chance="12" /> <!-- Superior Herb of Mana -->
-				</group>
-				<group chance="25.0">
-					<item id="8606" min="1" max="1" chance="20" /> <!-- Herb of Power -->
-					<item id="8608" min="1" max="1" chance="20" /> <!-- Herb of Alacrity -->
-					<item id="8610" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Probability -->
-					<item id="10655" min="1" max="1" chance="20" /> <!-- Herb of Vampiric Rage -->
-					<item id="10656" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Power -->
-				</group>
-				<group chance="10.0">
-					<item id="8607" min="1" max="1" chance="50" /> <!-- Herb of Magic -->
-					<item id="8609" min="1" max="1" chance="50" /> <!-- Herb of Casting Spd. -->
-				</group>
-				<group chance="1.0">
-					<item id="8612" min="1" max="1" chance="33" /> <!-- Herb of the Warrior -->
-					<item id="8613" min="1" max="1" chance="33" /> <!-- Herb of the Mystic -->
-					<item id="8614" min="1" max="1" chance="34" /> <!-- Herb of Recovery -->
-				</group>
-				<group chance="11.0">
-					<item id="8611" min="1" max="1" chance="95" /> <!-- Herb of Speed -->
-					<item id="10657" min="1" max="1" chance="5" /> <!-- Herb of Doubt -->
-				</group>
-			</drop>
-		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="20.4" />
@@ -2466,6 +2432,12 @@
 			<param name="Party_Loyalty" value="1" />
 			<param name="OutOfTerritory" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4157" level="4" /> <!-- NPC Blaze - Magic -->
 			<skill name="Skill02_ID" id="4077" level="4" /> <!-- NPC Aura Burn -->
 		</parameters>
@@ -2543,8 +2515,14 @@
 			<param name="Party_Loyalty" value="1" />
 			<param name="OutOfTerritory" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<param name="Skill03_Target" value="4" />
 			<param name="Skill03_Type" value="3" />
 			<skill name="Skill01_ID" id="4157" level="4" /> <!-- NPC Blaze - Magic -->
@@ -4794,6 +4772,9 @@
 			<param name="IsAggressive" value="1" />
 			<param name="AttackRange" value="2" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="my_item_name" value="960" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 			<param name="my_item_rate" value="0.318" />
@@ -4802,6 +4783,9 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5730" level="3" /> <!-- Made Fireball -->
 			<skill name="Skill02_ID" id="5732" level="3" /> <!-- Flame Strike -->
 		</parameters>
@@ -5621,6 +5605,9 @@
 			<param name="IsAggressive" value="1" />
 			<param name="AttackRange" value="2" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="my_item_name" value="960" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 			<param name="my_item_rate" value="0.3731" />
@@ -5629,6 +5616,9 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5730" level="4" /> <!-- Made Fireball -->
 			<skill name="Skill02_ID" id="5732" level="4" /> <!-- Flame Strike -->
 		</parameters>
@@ -5706,6 +5696,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="AttackRange" value="2" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="my_item_name" value="960" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 			<param name="my_item_rate" value="0.3822" />
@@ -5799,6 +5795,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5734" level="5" /> <!-- Gust of Wind -->
 			<skill name="Skill02_ID" id="5733" level="5" /> <!-- Fear of Steward -->
 			<skill name="Skill03_ID" id="5735" level="5" /> <!-- Curse of Steward -->

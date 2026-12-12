@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
@@ -34,23 +35,40 @@ import org.l2jmobius.gameserver.data.holders.SymbolSealHolder;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class handles the loading and parsing of {@code SymbolSeal} data from XML files.<br>
+ * It maps configuration values to {@link org.l2jmobius.gameserver.data.holders.SymbolSealHolder} objects.
  * @author NviX
  */
 public class SymbolSealData implements IXmlReader
 {
 	private final Map<Integer, List<SymbolSealHolder>> _data = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code SymbolSealData} class.<br>
+	 * This constructor automatically triggers the {@code load()} method.<br>
+	 * It prepares the internal data structures for use.
+	 */
 	protected SymbolSealData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the data from the XML file.<br>
+	 * This method calls {@code parseDatapackFile} to initialize the internal map.
+	 */
 	@Override
 	public void load()
 	{
 		parseDatapackFile("data/SymbolSealData.xml");
 	}
 	
+	/**
+	 * Parses the XML content from a file into the internal data structure.<br>
+	 * This method iterates through all nodes to find class and symbol information.
+	 * @param document The {@code Document} object containing the parsed XML tree.
+	 * @param file The {@code File} object representing the source of the data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -63,15 +81,16 @@ public class SymbolSealData implements IXmlReader
 					if ("class".equalsIgnoreCase(d.getNodeName()))
 					{
 						final int classId = parseInteger(d.getAttributes(), "id");
-						_data.computeIfAbsent(classId, k -> new ArrayList<>());
+						final List<SymbolSealHolder> classData = _data.computeIfAbsent(classId, k -> new ArrayList<>());
 						
 						for (Node cd = d.getFirstChild(); cd != null; cd = cd.getNextSibling())
 						{
 							if ("symbol".equalsIgnoreCase(cd.getNodeName()))
 							{
-								final int symbolId = parseInteger(cd.getAttributes(), "id");
-								final int skillId = parseInteger(cd.getAttributes(), "skillId");
-								_data.get(classId).add(new SymbolSealHolder(symbolId, SkillData.getInstance().getSkill(skillId, 1)));
+								final NamedNodeMap cdAttrs = cd.getAttributes();
+								final int symbolId = parseInteger(cdAttrs, "id");
+								final int skillId = parseInteger(cdAttrs, "skillId");
+								classData.add(new SymbolSealHolder(symbolId, SkillData.getInstance().getSkill(skillId, 1)));
 							}
 						}
 					}
@@ -81,13 +100,12 @@ public class SymbolSealData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a skill associated with a specific class and symbol.
-	 * <p>
-	 * This method looks up the skill based on the provided {@code classId} and {@code symbolId}. If the specified symbol exists within the data for the given class, the corresponding {@link Skill} is returned. If no matching skill is found, {@code null} is returned.
-	 * </p>
-	 * @param classId the ID of the class to look up
-	 * @param symbolId the ID of the symbol within the class to retrieve the skill for
-	 * @return the {@link Skill} associated with the specified class and symbol, or {@code null} if not found
+	 * Retrieves a {@code Skill} based on the provided class and symbol identifiers.<br>
+	 * This method searches the internal data map for a matching entry.<br>
+	 * It returns {@code null} if no matching skill is found.
+	 * @param classId The unique identifier for the character class.
+	 * @param symbolId The unique identifier for the specific symbol.
+	 * @return The {@code Skill} object associated with the IDs, or {@code null}.
 	 */
 	public Skill getSkill(int classId, int symbolId)
 	{
@@ -104,6 +122,11 @@ public class SymbolSealData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code SymbolSealData}.<br>
+	 * This method provides a global access point to the data.
+	 * @return The single instance of {@code SymbolSealData}.
+	 */
 	public static SymbolSealData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

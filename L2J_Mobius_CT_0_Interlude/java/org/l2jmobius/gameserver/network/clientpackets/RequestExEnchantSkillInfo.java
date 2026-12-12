@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.EnchantSkillLearn;
 import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfo;
 
 /**
- * Format chdd c: (id) 0xD0 h: (subid) 0x06 d: skill id d: skill level
+ * This packet is sent by the client to request information about extra enchantment skills.<br>
+ * It allows the server to identify which {@code Skill} data should be displayed based on specific categories.
  * @author -Wooden-
  */
 public class RequestExEnchantSkillInfo extends ClientPacket
@@ -67,12 +68,12 @@ public class RequestExEnchantSkillInfo extends ClientPacket
 			return;
 		}
 		
-		if (!player.isInsideRadius2D(trainer, Npc.INTERACTION_DISTANCE) && !player.isGM())
+		if (!player.isInsideRadius3D(trainer, Npc.INTERACTION_DISTANCE) && !player.isGM())
 		{
 			return;
 		}
 		
-		final Skill skill = SkillData.getInstance().getSkill(_skillId, _skillLevel);
+		final Skill skill = _skillLevel > 100 ? SkillData.getInstance().getSkill(_skillId, SkillData.getInstance().getMaxLevel(_skillId), _skillLevel) : SkillData.getInstance().getSkill(_skillId, _skillLevel);
 		if ((skill == null) || (skill.getId() != _skillId))
 		{
 			return;

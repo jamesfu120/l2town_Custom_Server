@@ -77,7 +77,7 @@ public final class Q10554_GiftForYou extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated())
 		{
 			qs.startQuest();
 			giveItems(player, BK_SUPPLY_ITEM_LIST, 1);
@@ -252,7 +252,7 @@ public final class Q10554_GiftForYou extends Quest
 							player.sendPacket(packet);
 							qs.setCond(3, true);
 							showOnScreenMsg(player, NpcStringId.GO_FIND_AND_TALK_TO_TARTI, ExShowScreenMessage.TOP_CENTER, 10000, false);
-							takeItems(player, BK_SUPPLY_ITEM_LIST, 1);
+							takeItems(player, BK_SUPPLY_ITEM_LIST, -1);
 							showHtmlFile(player, "sivis_balthus_q10554_03.htm");
 							break;
 						}

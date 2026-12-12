@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00359_ForASleeplessDeadman;
 
@@ -26,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * For a Sleepless Deadman (359)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00359_ForASleeplessDeadman extends Quest
 {
@@ -38,7 +42,6 @@ public class Q00359_ForASleeplessDeadman extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 60;
-	private static final int MAX_LEVEL = 67;
 	private static final int REMAINS_COUNT = 60;
 	
 	// Rewards
@@ -66,7 +69,6 @@ public class Q00359_ForASleeplessDeadman extends Quest
 	public Q00359_ForASleeplessDeadman()
 	{
 		super(359);
-		addCondLevel(MIN_LEVEL, MAX_LEVEL, "30857-06.html");
 		addStartNpc(ORVEN);
 		addTalkId(ORVEN);
 		addKillId(MOBS.keySet());
@@ -85,22 +87,32 @@ public class Q00359_ForASleeplessDeadman extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30857-02.htm":
-			case "30857-03.htm":
-			case "30857-04.htm":
+			case "highpriest_orven_q0359_03.htm":
+			case "highpriest_orven_q0359_04.htm":
+			case "highpriest_orven_q0359_05.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30857-05.htm":
+			case "highpriest_orven_q0359_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.setMemoState(1);
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30857-10.html":
+			case "highpriest_orven_q0359_10.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				rewardItems(player, getRandomEntry(REWARDS), 4);
 				qs.exitQuest(true, true);
 				htmltext = event;
@@ -112,23 +124,13 @@ public class Q00359_ForASleeplessDeadman extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, 1, 3, npc);
-		if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, REMAINS_OF_ADEN_RESIDENTS, 1, REMAINS_COUNT, MOBS.get(npc.getId()), true))
-		{
-			qs.setCond(2, true);
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		if (qs.isCreated())
 		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "30857-01.htm" : "30857-06.html";
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "highpriest_orven_q0359_02.htm" : "highpriest_orven_q0359_01.html";
 		}
 		else if (qs.isStarted())
 		{
@@ -136,22 +138,40 @@ public class Q00359_ForASleeplessDeadman extends Quest
 			{
 				if (getQuestItemsCount(player, REMAINS_OF_ADEN_RESIDENTS) < REMAINS_COUNT)
 				{
-					htmltext = "30857-07.html";
+					htmltext = "highpriest_orven_q0359_07.html";
 				}
 				else
 				{
 					takeItems(player, REMAINS_OF_ADEN_RESIDENTS, -1);
 					qs.setMemoState(2);
 					qs.setCond(3, true);
-					htmltext = "30857-08.html";
+					htmltext = "highpriest_orven_q0359_08.html";
 				}
 			}
 			else if (qs.isMemoState(2))
 			{
-				htmltext = "30857-09.html";
+				htmltext = "highpriest_orven_q0359_09.html";
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(player, 1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player rewarded = qs.getPlayer();
+		giveItemRandomly(rewarded, npc, REMAINS_OF_ADEN_RESIDENTS, 1, REMAINS_COUNT, MOBS.get(npc.getId()), true);
+		
+		if (getQuestItemsCount(rewarded, REMAINS_OF_ADEN_RESIDENTS) >= REMAINS_COUNT)
+		{
+			qs.setCond(2, true);
+		}
 	}
 }

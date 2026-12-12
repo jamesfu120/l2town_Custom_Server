@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} attempts to change their character class.<br>
+ * It holds the necessary data for handling class change requests within the game mechanics.
  * @author Sdw
  */
 public class OnPlayerCallToChangeClass implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new event for when a player tries to change their class.<br>
+	 * This method initializes the event with the specific {@code Player} involved.
+	 * @param player The {@code Player} who initiated the class change request.
+	 */
 	public OnPlayerCallToChangeClass(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the class change call.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

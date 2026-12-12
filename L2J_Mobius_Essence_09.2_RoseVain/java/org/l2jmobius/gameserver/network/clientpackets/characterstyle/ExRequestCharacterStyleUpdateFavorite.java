@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.characterstyle.ExCharacterStyleUpdateFavorite;
 
 /**
+ * This packet is sent by the client to update a favorite character style.<br>
+ * It allows the player to manage their saved styles within specific categories.
  * @author Brado
  */
 public class ExRequestCharacterStyleUpdateFavorite extends ClientPacket
@@ -52,7 +54,7 @@ public class ExRequestCharacterStyleUpdateFavorite extends ClientPacket
 		}
 		
 		final CharacterStyleCategoryType category = CharacterStyleCategoryType.getByClientId(_styleType);
-		player.modifyCharacterStyle(category, _styleId, true, _isFavorite);
+		player.getCharacterStyles().modify(category, _styleId, true, _isFavorite);
 		player.sendPacket(ExCharacterStyleUpdateFavorite.STATIC_PACKET_UPDATE);
 	}
 }

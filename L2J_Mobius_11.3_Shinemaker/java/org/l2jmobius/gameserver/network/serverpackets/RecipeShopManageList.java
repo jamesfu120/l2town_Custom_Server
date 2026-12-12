@@ -29,9 +29,14 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.holders.RecipeHolder;
 import org.l2jmobius.gameserver.data.xml.RecipeData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to manage the list of recipes available in a shop.<br>
+ * It synchronizes the {@code RecipeList} between the server and the client.
+ */
 public class RecipeShopManageList extends ServerPacket
 {
 	private final Player _seller;
@@ -39,18 +44,26 @@ public class RecipeShopManageList extends ServerPacket
 	private final Collection<RecipeHolder> _recipes;
 	private List<Entry<Integer, Long>> _manufacture;
 	
+	/**
+	 * Creates a new {@code RecipeShopManageList} packet.<br>
+	 * This method initializes the recipe list based on the seller's type.<br>
+	 * It filters out items that do not match the requested shop category.
+	 * @param seller The {@code Player} who owns the shop.
+	 * @param isDwarven A boolean indicating if the shop is a Dwarven shop.
+	 */
 	public RecipeShopManageList(Player seller, boolean isDwarven)
 	{
 		_seller = seller;
 		_isDwarven = isDwarven;
-		_recipes = (isDwarven && (_seller.getCreateItemLevel() > 0)) ? _seller.getDwarvenRecipeBook() : _seller.getCommonRecipeBook();
-		if (_seller.hasManufactureShop())
+		final RecipeBook recipeBook = _seller.getRecipeBook();
+		_recipes = (isDwarven && (_seller.getCreateItemLevel() > 0)) ? recipeBook.getDwarven() : recipeBook.getCommon();
+		if (recipeBook.hasShop())
 		{
 			_manufacture = new ArrayList<>();
-			for (Entry<Integer, Long> item : _seller.getManufactureItems().entrySet())
+			for (Entry<Integer, Long> item : recipeBook.getShopItems().entrySet())
 			{
 				final RecipeHolder recipe = RecipeData.getInstance().getRecipe(item.getKey());
-				if (((recipe != null) && (recipe.isDwarvenRecipe() == _isDwarven)) && seller.hasRecipeList(recipe.getId()))
+				if (((recipe != null) && (recipe.isDwarvenRecipe() == _isDwarven)) && recipeBook.has(recipe.getId()))
 				{
 					_manufacture.add(item);
 				}

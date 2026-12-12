@@ -16,14 +16,13 @@
 		<attributeType>DARK</attributeType>
 		<attributeValue>20</attributeValue>
 		<basicProperty>MAGIC</basicProperty>
-		<castRange>700</castRange>
 		<effectPoint>-800</effectPoint>
-		<effectRange>1400</effectRange>
 		<fanRange>0;0;900;100</fanRange>
 		<hitCancelTime>0</hitCancelTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">

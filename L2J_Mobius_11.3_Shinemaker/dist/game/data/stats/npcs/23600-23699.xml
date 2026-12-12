@@ -8,7 +8,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="63066" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="80900" magical="7919" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -60,7 +60,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -106,7 +106,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -150,7 +150,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3784032" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="8090" magical="791" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="34520" magical="13980" />
+			<defence physical="34520" magical="13980" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -192,7 +192,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3784032" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="8090" magical="791" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="34520" magical="13980" />
+			<defence physical="34520" magical="13980" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -235,7 +235,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="35" />
 				<run ground="180" />
@@ -278,7 +278,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="35" />
 				<run ground="180" />
@@ -322,7 +322,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="367730" magical="79194" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="3003" magical="1398" />
+			<defence physical="3003" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="48" />
 				<run ground="190" />
@@ -363,7 +363,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="32" />
 				<run ground="180" />
@@ -406,7 +406,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4043" magical="1637" />
+			<defence physical="4043" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -447,7 +447,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -491,7 +491,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="761536.4" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -535,7 +535,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="761536.4" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -576,7 +576,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="761536.4" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -620,7 +620,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="761536.4" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -664,7 +664,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="761536.4" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -676,7 +676,7 @@
 			</attribute>
 			<abnormalResist physical="0" magical="0" />
 		</stats>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="300" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -719,7 +719,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -732,7 +732,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -774,7 +774,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -787,7 +787,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -830,7 +830,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -843,7 +843,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -885,7 +885,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="62786.3665086888" magical="13863.0410742496" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="5132" magical="2388" />
+			<defence physical="5132" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -898,7 +898,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -941,7 +941,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -954,7 +954,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -999,7 +999,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1012,7 +1012,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1058,7 +1058,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1071,7 +1071,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1112,7 +1112,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1125,7 +1125,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1167,7 +1167,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1180,7 +1180,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1222,7 +1222,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1235,7 +1235,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1278,7 +1278,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1291,7 +1291,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1333,7 +1333,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="62786.3665086888" magical="13863.0410742496" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="5132" magical="2388" />
+			<defence physical="5132" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1346,7 +1346,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1389,7 +1389,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1402,7 +1402,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1447,7 +1447,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1460,7 +1460,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="500" aggroRange="400" isAggressive="true">
+		<ai clanHelpRange="500" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1506,7 +1506,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1519,7 +1519,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1560,7 +1560,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1573,7 +1573,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1615,7 +1615,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1628,7 +1628,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1670,7 +1670,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1683,7 +1683,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1726,7 +1726,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1739,7 +1739,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1781,7 +1781,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="62786.3665086888" magical="13863.0410742496" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="5132" magical="2388" />
+			<defence physical="5132" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1794,7 +1794,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1837,7 +1837,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1850,7 +1850,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1895,7 +1895,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -1908,7 +1908,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1954,7 +1954,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1967,7 +1967,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2008,7 +2008,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="4128" magical="3106" />
+			<defence physical="4128" magical="3106" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -2021,7 +2021,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2063,7 +2063,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="32753" magical="16139" />
+			<defence physical="32753" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2076,7 +2076,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2119,7 +2119,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="32753" magical="16139" />
+			<defence physical="32753" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2132,7 +2132,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2175,7 +2175,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="32753" magical="16139" />
+			<defence physical="32753" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2188,7 +2188,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2231,7 +2231,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="266674" magical="47518" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="32722" magical="16139" />
+			<defence physical="32722" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2244,7 +2244,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2288,7 +2288,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="32733" magical="16137" />
+			<defence physical="32733" magical="16137" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -2301,7 +2301,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2347,7 +2347,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="32753" magical="16139" />
+			<defence physical="32753" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2360,7 +2360,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2407,7 +2407,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="32733" magical="16137" />
+			<defence physical="32733" magical="16137" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -2420,7 +2420,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2462,7 +2462,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="32733" magical="16137" />
+			<defence physical="32733" magical="16137" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -2475,7 +2475,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2515,7 +2515,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="32753" magical="16139" />
+			<defence physical="32753" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="200" />
@@ -2531,7 +2531,7 @@
 		<shots soul="2" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.331</sNpcPropHpRate>
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2569,7 +2569,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="266674" magical="47518" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="32722" magical="16139" />
+			<defence physical="32722" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -2585,7 +2585,7 @@
 		<shots soul="2" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.331</sNpcPropHpRate>
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2618,7 +2618,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2631,7 +2631,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai aggroRange="600" isAggressive="true" />
+		<ai aggroRange="700" isAggressive="true" />
 		<skillList>
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 			<skill id="14765" level="3" /> <!-- Vampiric Rage Resistance -->
@@ -2657,7 +2657,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="32753" magical="16139" />
+			<defence physical="32753" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2702,7 +2702,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="471030" hpRegen="12.4" mp="24308" mpRegen="30" />
 			<attack physical="533348" magical="47518" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="32753" magical="16139" />
+			<defence physical="32753" magical="16139" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2747,7 +2747,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2781,7 +2781,7 @@
 			<skill id="23728" level="1" /> <!-- Superior Aggression Aura -->
 			<skill id="23732" level="1" /> <!-- Shield Wave -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2804,7 +2804,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2838,7 +2838,7 @@
 			<skill id="23736" level="1" /> <!-- Jump Attack -->
 			<skill id="23733" level="1" /> <!-- Armor Destruction -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2861,7 +2861,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2874,7 +2874,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="800">
+		<ai clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2918,7 +2918,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -2952,7 +2952,7 @@
 			<skill id="23736" level="1" /> <!-- Jump Attack -->
 			<skill id="23733" level="1" /> <!-- Armor Destruction -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2974,7 +2974,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -3008,7 +3008,7 @@
 			<skill id="23739" level="1" /> <!-- Heart Breaker -->
 			<skill id="23742" level="1" /> <!-- Mass Trick -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3028,7 +3028,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="147799" magical="13056" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="88256" magical="33026" />
+			<defence physical="88256" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3062,7 +3062,7 @@
 			<skill id="23747" level="1" /> <!-- Tornado Shot -->
 			<skill id="23743" level="1" /> <!-- Mass Bullseye -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800">
+		<ai clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3082,7 +3082,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="147799" magical="13056" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="88256" magical="33026" />
+			<defence physical="88256" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3116,7 +3116,7 @@
 			<skill id="23747" level="1" /> <!-- Tornado Shot -->
 			<skill id="23743" level="1" /> <!-- Mass Bullseye -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3141,7 +3141,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="33012" />
+			<defence physical="88051" magical="33012" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -3176,7 +3176,7 @@
 			<skill id="23751" level="1" /> <!-- Magical Charge -->
 			<skill id="23752" level="1" /> <!-- Mass Death Fear -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3201,7 +3201,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -3236,7 +3236,7 @@
 			<skill id="23756" level="1" /> <!-- Assault Rush -->
 			<skill id="23757" level="1" /> <!-- Ultimate Suspension -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3263,7 +3263,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="33012" />
+			<defence physical="88051" magical="33012" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -3296,7 +3296,7 @@
 			<skill id="23759" level="1" /> <!-- Mass Exile -->
 			<skill id="23760" level="1" /> <!-- Spectral Rage -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3321,7 +3321,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="33012" />
+			<defence physical="88051" magical="33012" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -3358,7 +3358,7 @@
 			<skill id="23766" level="1" /> <!-- Mass Dark Veil -->
 			<skill id="23767" level="1" /> <!-- Dark Force -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3383,7 +3383,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2512160" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="33012" />
+			<defence physical="88051" magical="33012" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -3420,7 +3420,7 @@
 			<skill id="23766" level="1" /> <!-- Mass Dark Veil -->
 			<skill id="23767" level="1" /> <!-- Dark Force -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3442,7 +3442,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -3475,7 +3475,7 @@
 			<skill id="23449" level="1" /> <!-- (Gust Blade) -->
 			<skill id="23450" level="1" /> <!-- (Chain Galaxy) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3497,7 +3497,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -3532,7 +3532,7 @@
 			<skill id="23459" level="1" /> <!-- (Sonic Star) -->
 			<skill id="23460" level="1" /> <!-- (Hurricane Storm) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800">
+		<ai clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3554,7 +3554,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -3589,7 +3589,7 @@
 			<skill id="23459" level="1" /> <!-- (Sonic Star) -->
 			<skill id="23460" level="1" /> <!-- (Hurricane Storm) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3611,7 +3611,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -3646,7 +3646,7 @@
 			<skill id="23459" level="1" /> <!-- (Sonic Star) -->
 			<skill id="23460" level="1" /> <!-- (Hurricane Storm) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3667,7 +3667,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -3700,7 +3700,7 @@
 			<skill id="23467" level="1" /> <!-- (Blood Stab) -->
 			<skill id="23468" level="1" /> <!-- (Chain Blow) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3722,7 +3722,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="147799" magical="13056" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="88256" magical="33026" />
+			<defence physical="88256" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3756,7 +3756,7 @@
 			<skill id="23463" level="1" /> <!-- (Recoil Shot) -->
 			<skill id="23466" level="1" /> <!-- (Heavy Arrow Rain) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3778,7 +3778,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="147799" magical="13056" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="88256" magical="33026" />
+			<defence physical="88256" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3812,7 +3812,7 @@
 			<skill id="23463" level="1" /> <!-- (Recoil Shot) -->
 			<skill id="23466" level="1" /> <!-- (Heavy Arrow Rain) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3835,7 +3835,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="33012" />
+			<defence physical="88051" magical="33012" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -3869,7 +3869,7 @@
 			<skill id="23473" level="2" /> <!-- (Unleash Hell) -->
 			<skill id="23470" level="2" /> <!-- (Death Howl) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3892,7 +3892,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88293" magical="33026" />
+			<defence physical="88293" magical="33026" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -3931,7 +3931,7 @@
 			<skill id="23493" level="1" /> <!-- (Horn Melody) -->
 			<skill id="23474" level="1" /> <!-- (Death Strike) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3947,7 +3947,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="33012" />
+			<defence physical="88051" magical="33012" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -3977,7 +3977,7 @@
 			<skill id="14823" level="1" /> <!-- Instant Kill Attack Resistance -->
 			<skill id="14804" level="10" /> <!-- Damage Reflection Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -4000,7 +4000,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="33012" />
+			<defence physical="88051" magical="33012" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -4040,7 +4040,7 @@
 			<skill id="23454" level="1" /> <!-- (Dark Blast) -->
 			<skill id="23456" level="1" /> <!-- (Fairy of Life) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -4063,7 +4063,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5024320" hpRegen="12.4" mp="49380" mpRegen="30" />
 			<attack physical="295598" magical="13056" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="33012" />
+			<defence physical="88051" magical="33012" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -4103,7 +4103,7 @@
 			<skill id="23454" level="1" /> <!-- (Dark Blast) -->
 			<skill id="23456" level="1" /> <!-- (Fairy of Life) -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800">
+		<ai clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -4120,7 +4120,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="58233" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="69119" magical="6936" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4165,7 +4165,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4212,7 +4212,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="58233" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="69119" magical="6936" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4257,7 +4257,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2511960" hpRegen="11.4" mp="47856" mpRegen="30" />
 			<attack physical="582293" magical="88669" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="22935" magical="6926" />
+			<defence physical="22935" magical="6926" evasion="28" />
 			<speed>
 				<walk ground="13" />
 				<run ground="180" />
@@ -4296,7 +4296,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="107542.2" hpRegen="11.4" mp="23928" mpRegen="30" />
 			<attack physical="59091" magical="6084" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2521" magical="1021" />
+			<defence physical="2521" magical="1021" evasion="28" />
 			<speed>
 				<walk ground="25" />
 				<run ground="180" />
@@ -4336,7 +4336,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="645252" hpRegen="11.4" mp="23928" mpRegen="30" />
 			<attack physical="29545.5" magical="6084" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2521" magical="1021" />
+			<defence physical="2521" magical="1021" evasion="28" />
 			<speed>
 				<walk ground="37" />
 				<run ground="180" />
@@ -4375,7 +4375,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="13748700" hpRegen="11.4" mp="47856" mpRegen="30" />
 			<attack physical="543975" magical="95671" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="22935" magical="6926" />
+			<defence physical="22935" magical="6926" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4415,7 +4415,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4455,7 +4455,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="873508.1" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4543,7 +4543,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3871504" hpRegen="11.4" mp="23928" mpRegen="30" />
 			<attack physical="590920" magical="60842" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2521" magical="1021" />
+			<defence physical="2521" magical="1021" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4556,7 +4556,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="800" aggroRange="400">
+		<ai clanHelpRange="800" aggroRange="450">
 			<clanList>
 				<clan>FROST_GOLEM</clan>
 			</clanList>
@@ -4591,7 +4591,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3871504" hpRegen="11.4" mp="23928" mpRegen="30" />
 			<attack physical="590920" magical="60842" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2521" magical="1021" />
+			<defence physical="2521" magical="1021" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4604,7 +4604,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="800" aggroRange="400">
+		<ai clanHelpRange="800" aggroRange="450">
 			<clanList>
 				<clan>FROST_GOLEM</clan>
 			</clanList>
@@ -4678,7 +4678,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="53771" hpRegen="11.4" mp="23928" mpRegen="30" />
 			<attack physical="59091" magical="6084" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2521" magical="1021" />
+			<defence physical="2521" magical="1021" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="180" />
@@ -4691,7 +4691,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" noSleepMode="true" />
-		<ai clanHelpRange="1000" aggroRange="600">
+		<ai clanHelpRange="1000" aggroRange="450">
 			<clanList>
 				<clan>FROST_GOLEM</clan>
 			</clanList>
@@ -4729,7 +4729,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="13748700" hpRegen="11.4" mp="47856" mpRegen="30" />
 			<attack physical="543975" magical="95671" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="22935" magical="6926" />
+			<defence physical="22935" magical="6926" evasion="28" />
 			<speed>
 				<walk ground="54" />
 				<run ground="180" />
@@ -4772,7 +4772,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="11248936" hpRegen="11.4" mp="47856" mpRegen="30" />
 			<attack physical="217417" magical="95671" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="22935" magical="6926" />
+			<defence physical="22935" magical="6926" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -4817,7 +4817,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="753588" hpRegen="11.4" mp="47856" mpRegen="30" />
 			<attack physical="232733.221169036" magical="88669" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="22935" magical="6926" />
+			<defence physical="22935" magical="6926" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -4858,7 +4858,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="753588" hpRegen="11.4" mp="47856" mpRegen="30" />
 			<attack physical="232733.221169036" magical="88669" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="22935" magical="6926" />
+			<defence physical="22935" magical="6926" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -4900,7 +4900,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2260764" hpRegen="11.4" mp="47856" mpRegen="30" />
 			<attack physical="232733.221169036" magical="88669" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="22935" magical="6926" />
+			<defence physical="22935" magical="6926" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -4982,7 +4982,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -5023,7 +5023,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="69065.10308" magical="41590" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -5064,7 +5064,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1747016" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="41590" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -5115,7 +5115,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -5156,7 +5156,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="138130.206161137" magical="13863.0410742496" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
@@ -5196,7 +5196,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="69065.10308" magical="41590" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5898" magical="2388" />
+			<defence physical="5898" magical="2388" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />

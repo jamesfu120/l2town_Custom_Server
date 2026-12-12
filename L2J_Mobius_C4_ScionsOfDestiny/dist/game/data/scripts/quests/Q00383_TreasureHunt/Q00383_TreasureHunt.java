@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Treasure Hunt (383)
+ */
 public class Q00383_TreasureHunt extends Quest
 {
 	// NPCs

@@ -29,9 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
- * Exploration of the Giants' Cave Part 2 (377)<br>
- * Original Jython script by Gnacik.
- * @author nonom
+ * Exploration of the Giants' Cave Part 2 (377)
+ * @author nonom, Mobius
  */
 public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 {
@@ -85,24 +84,41 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 		
 		switch (event)
 		{
-			case "31147-02.htm":
+			case "sobling_q0377_03.htm":
 			{
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "31147-04.html":
-			case "31147-cont.html":
+			case "sobling_q0377_08d.html":
+			case "sobling_q0377_06.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "31147-quit.html":
+			case "sobling_q0377_09.html":
 			{
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = (player.getLevel() >= 79) ? "sobling_q0377_01.htm" : "sobling_q0377_02.html";
+		}
+		else if (qs.isStarted())
+		{
+			htmltext = hasQuestItems(player, BOOK1, BOOK2, BOOK3, BOOK4, BOOK5) ? "sobling_q0377_05.html" : "sobling_q0377_04.html";
 		}
 		
 		return htmltext;
@@ -125,22 +141,5 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 				giveItemRandomly(qs.getPlayer(), npc, TITAN_ANCIENT_BOOK, 1, 0, MOBS2.get(npcId), true);
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			htmltext = (player.getLevel() >= 79) ? "31147-01.htm" : "31147-00.html";
-		}
-		else if (qs.isStarted())
-		{
-			htmltext = hasQuestItems(player, BOOK1, BOOK2, BOOK3, BOOK4, BOOK5) ? "31147-03.html" : "31147-02a.html";
-		}
-		
-		return htmltext;
 	}
 }

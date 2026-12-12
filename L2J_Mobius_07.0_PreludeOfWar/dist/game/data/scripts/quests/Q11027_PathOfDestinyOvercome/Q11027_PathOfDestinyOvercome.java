@@ -120,6 +120,11 @@ public class Q11027_PathOfDestinyOvercome extends Quest
 			}
 			case "34505-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

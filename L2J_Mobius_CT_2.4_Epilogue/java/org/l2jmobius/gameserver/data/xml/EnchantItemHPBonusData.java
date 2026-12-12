@@ -1,24 +1,27 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -31,13 +34,11 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
-import org.l2jmobius.gameserver.mechanics.stats.Stat;
-import org.l2jmobius.gameserver.mechanics.stats.functions.FuncTemplate;
-import org.l2jmobius.gameserver.mechanics.stats.functions.StatFunction;
 
 /**
- * This class holds the Enchant HP Bonus Data.
- * @author MrPoke, Zoey76
+ * This class handles the loading and parsing of HP bonus data for enchanted items from XML files.<br>
+ * It maps specific {@code CrystalType} effects to their corresponding health point increases.
+ * @author MrPoke, Zoey76, Mobius
  */
 public class EnchantItemHPBonusData implements IXmlReader
 {
@@ -46,13 +47,21 @@ public class EnchantItemHPBonusData implements IXmlReader
 	private static final float FULL_ARMOR_MODIFIER = 1.5f; // TODO: Move it to config!
 	
 	/**
-	 * Instantiates a new enchant hp bonus data.
+	 * This is the default constructor for {@code EnchantItemHPBonusData}.<br>
+	 * It initializes the data by calling the {@code load()} method.
 	 */
 	protected EnchantItemHPBonusData()
 	{
 		load();
 	}
 	
+	/**
+	 * This method reads data from an XML file.<br>
+	 * It populates the internal bonus maps using the provided {@code Document}.<br>
+	 * The process identifies specific enchant nodes and their associated values.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source used for identifying the data context.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -78,44 +87,13 @@ public class EnchantItemHPBonusData implements IXmlReader
 				}
 			}
 		}
-		
-		if (!_armorHPBonuses.isEmpty())
-		{
-			final ItemData it = ItemData.getInstance();
-			
-			// Armors
-			final Collection<Integer> armorIds = it.getAllArmorsId();
-			for (Integer itemId : armorIds)
-			{
-				final ItemTemplate item = it.getTemplate(itemId);
-				if ((item != null) && (item.getCrystalType() != CrystalType.NONE))
-				{
-					switch (item.getBodyPart())
-					{
-						case BodyPart.CHEST:
-						case BodyPart.FEET:
-						case BodyPart.GLOVES:
-						case BodyPart.HEAD:
-						case BodyPart.LEGS:
-						case BodyPart.BACK:
-						case BodyPart.FULL_ARMOR:
-						case BodyPart.UNDERWEAR:
-						case BodyPart.L_HAND:
-						case BodyPart.BELT:
-						{
-							item.attach(new FuncTemplate(null, null, StatFunction.ENCHANTHP.getName(), -1, Stat.MAX_HP, 0));
-							break;
-						}
-						default:
-						{
-							break;
-						}
-					}
-				}
-			}
-		}
 	}
 	
+	/**
+	 * Loads the enchantment HP bonus data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of bonuses loaded to the server log.
+	 */
 	@Override
 	public void load()
 	{
@@ -125,20 +103,29 @@ public class EnchantItemHPBonusData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the HP bonus.
-	 * @param item the item
-	 * @return the HP bonus
+	 * Calculates the HP bonus provided by an enchanted item.<br>
+	 * This method checks the crystal type and enchantment level of the {@code Item}.<br>
+	 * It returns a value based on the defined bonuses for that specific item type.
+	 * @param item The {@code Item} to check for bonuses.
+	 * @return The total HP bonus as an {@code int}.
 	 */
 	public int getHPBonus(Item item)
 	{
-		final List<Integer> values = _armorHPBonuses.get(item.getTemplate().getCrystalTypePlus());
-		if ((values == null) || values.isEmpty() || (item.getOlyEnchantLevel() <= 0))
+		final ItemTemplate template = item.getTemplate();
+		final List<Integer> values = _armorHPBonuses.get(template.getCrystalTypePlus());
+		if ((values == null) || values.isEmpty())
 		{
 			return 0;
 		}
 		
-		final int bonus = values.get(Math.min(item.getOlyEnchantLevel(), values.size()) - 1);
-		if (item.getTemplate().getBodyPart() == BodyPart.FULL_ARMOR)
+		final int olyEnchantLevel = item.getOlyEnchantLevel();
+		if (olyEnchantLevel <= 0)
+		{
+			return 0;
+		}
+		
+		final int bonus = values.get(Math.min(olyEnchantLevel, values.size()) - 1);
+		if (template.getBodyPart() == BodyPart.FULL_ARMOR)
 		{
 			return (int) (bonus * FULL_ARMOR_MODIFIER);
 		}
@@ -147,8 +134,9 @@ public class EnchantItemHPBonusData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of EnchantHPBonusData.
-	 * @return single instance of EnchantHPBonusData
+	 * Provides access to the singleton instance of this class.<br>
+	 * Use this method to get the shared data for enchant item HP bonuses.
+	 * @return The single {@code EnchantItemHPBonusData} instance.
 	 */
 	public static EnchantItemHPBonusData getInstance()
 	{

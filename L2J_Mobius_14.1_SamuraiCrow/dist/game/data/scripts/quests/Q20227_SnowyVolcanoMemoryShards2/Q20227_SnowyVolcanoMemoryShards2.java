@@ -20,7 +20,6 @@
  */
 package quests.Q20227_SnowyVolcanoMemoryShards2;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.xml.TeleportListData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -30,9 +29,9 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuestLocation;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuestLocation;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
@@ -118,9 +117,12 @@ public class Q20227_SnowyVolcanoMemoryShards2 extends Quest
 				final NewQuestLocation questLocation = getQuestData().getLocation();
 				if (questState == null)
 				{
-					final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
-					teleportToQuestLocation(player, location);
-					sendAcceptDialog(player);
+					if (questLocation.getStartLocationId() > 0)
+					{
+						final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
+						teleportToQuestLocation(player, location);
+						sendAcceptDialog(player);
+					}
 				}
 				else if (questState.isCond(QuestCondType.STARTED))
 				{
@@ -161,73 +163,55 @@ public class Q20227_SnowyVolcanoMemoryShards2 extends Quest
 			case "useMemoryCrystal":
 			{
 				final QuestState questState = getQuestState(player, false);
+				if ((questState == null) || (npc == null) || !questState.isCond(QuestCondType.STARTED))
+				{
+					break;
+				}
+				
+				final int area = getExplorerArea(npc);
+				if ((area < 0) || (questState.getInt("AREA" + (area + 1) + "_DONE") == 1))
+				{
+					break;
+				}
+				
+				if (!player.destroyItemByItemId(ItemProcessType.QUEST, MEMORY_CRYSTAL, 1, npc, true))
+				{
+					break;
+				}
+				
+				questState.set("AREA" + (area + 1) + "_DONE", 1);
+				questState.setCount(questState.getCount() + 1);
+				
 				final NewQuest data = getQuestData();
-				final int currentCount = questState.getCount();
-				
-				player.getInventory().destroyItemByItemId(ItemProcessType.QUEST, MEMORY_CRYSTAL, 1, player, npc);
-				questState.setCount(currentCount + 1);
-				
-				if (npc.getLocation().equals(EXPLORER_LOCATIONS[0]))
-				{
-					questState.set("AREA1_DONE", 1);
-					htmltext = "explorer-01.html";
-				}
-				else if (npc.getLocation().equals(EXPLORER_LOCATIONS[1]))
-				{
-					questState.set("AREA2_DONE", 1);
-					htmltext = "explorer-02.html";
-				}
-				else if (npc.getLocation().equals(EXPLORER_LOCATIONS[2]))
-				{
-					questState.set("AREA3_DONE", 1);
-					htmltext = "explorer-03.html";
-				}
-				else if (npc.getLocation().equals(EXPLORER_LOCATIONS[3]))
-				{
-					questState.set("AREA4_DONE", 1);
-					htmltext = "explorer-04.html";
-				}
 				if (questState.getCount() >= data.getGoal().getCount())
 				{
 					questState.setCond(QuestCondType.DONE);
 					player.sendPacket(new ExQuestNotification(questState));
 				}
-				return htmltext;
+				return "explorer-0" + (area + 1) + ".html";
 			}
 			case "teleportToNE":
 			{
 				teleportToQuestLocation(player, SEARCH_LOCATIONS[0]);
-				ThreadPool.schedule(() ->
-				{
-					player.broadcastPacket(new ExShowScreenMessage(EXPLORER_MSG[0], 2, 5000, true));
-				}, 2000);
+				startScriptTimer("EXPLORER_MSG_0", 2000, player);
 				break;
 			}
 			case "teleportToW":
 			{
 				teleportToQuestLocation(player, SEARCH_LOCATIONS[1]);
-				ThreadPool.schedule(() ->
-				{
-					player.broadcastPacket(new ExShowScreenMessage(EXPLORER_MSG[1], 2, 5000, true));
-				}, 2000);
+				startScriptTimer("EXPLORER_MSG_1", 2000, player);
 				break;
 			}
 			case "teleportToN":
 			{
 				teleportToQuestLocation(player, SEARCH_LOCATIONS[2]);
-				ThreadPool.schedule(() ->
-				{
-					player.broadcastPacket(new ExShowScreenMessage(EXPLORER_MSG[2], 2, 5000, true));
-				}, 2000);
+				startScriptTimer("EXPLORER_MSG_2", 2000, player);
 				break;
 			}
 			case "teleportToSE":
 			{
 				teleportToQuestLocation(player, SEARCH_LOCATIONS[3]);
-				ThreadPool.schedule(() ->
-				{
-					player.broadcastPacket(new ExShowScreenMessage(EXPLORER_MSG[3], 2, 5000, true));
-				}, 2000);
+				startScriptTimer("EXPLORER_MSG_3", 2000, player);
 				break;
 			}
 			case "32661.html":
@@ -249,9 +233,36 @@ public class Q20227_SnowyVolcanoMemoryShards2 extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "EXPLORER_MSG_0":
+			{
+				player.sendPacket(new ExShowScreenMessage(EXPLORER_MSG[0], 2, 5000, true));
+				break;
+			}
+			case "EXPLORER_MSG_1":
+			{
+				player.sendPacket(new ExShowScreenMessage(EXPLORER_MSG[1], 2, 5000, true));
+				break;
+			}
+			case "EXPLORER_MSG_2":
+			{
+				player.sendPacket(new ExShowScreenMessage(EXPLORER_MSG[2], 2, 5000, true));
+				break;
+			}
+			case "EXPLORER_MSG_3":
+			{
+				player.sendPacket(new ExShowScreenMessage(EXPLORER_MSG[3], 2, 5000, true));
+				break;
+			}
+		}
+	}
+	
+	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		String htmltext = null;
 		final QuestState questState = getQuestState(player, false);
 		if ((questState != null) && !questState.isCompleted())
 		{
@@ -259,41 +270,18 @@ public class Q20227_SnowyVolcanoMemoryShards2 extends Quest
 			{
 				if (ArrayUtil.contains(FROZEN_EXPLORERS, npc.getId()))
 				{
-					if (npc.getLocation().equals(EXPLORER_LOCATIONS[0]))
+					final int area = getExplorerArea(npc);
+					if ((area >= 0) && (questState.getInt("AREA" + (area + 1) + "_DONE") == 1))
 					{
-						if (questState.getInt("AREA1_DONE") == 1)
-						{
-							return htmltext = "explorer-done.html";
-						}
-					}
-					else if (npc.getLocation().equals(EXPLORER_LOCATIONS[1]))
-					{
-						if (questState.getInt("AREA2_DONE") == 1)
-						{
-							return htmltext = "explorer-done.html";
-						}
-					}
-					else if (npc.getLocation().equals(EXPLORER_LOCATIONS[2]))
-					{
-						if (questState.getInt("AREA3_DONE") == 1)
-						{
-							return htmltext = "explorer-done.html";
-						}
-					}
-					else if (npc.getLocation().equals(EXPLORER_LOCATIONS[3]))
-					{
-						if (questState.getInt("AREA4_DONE") == 1)
-						{
-							return htmltext = "explorer-done.html";
-						}
+						return "explorer-done.html";
 					}
 					
-					htmltext = "explorer.html";
-					return htmltext;
+					return "explorer.html";
 				}
 				else if (npc.getId() == TORIAN)
 				{
 					showQuestHtml(player);
+					return null;
 				}
 			}
 			
@@ -309,7 +297,24 @@ public class Q20227_SnowyVolcanoMemoryShards2 extends Quest
 		
 		npc.showChatWindow(player);
 		return null;
+	}
+	
+	/**
+	 * Finds the search area of a Frozen Explorer by its distance to the known explorer locations.
+	 * @param npc the Frozen Explorer
+	 * @return the index in EXPLORER_LOCATIONS, or -1 when the explorer is near none of them
+	 */
+	private int getExplorerArea(Npc npc)
+	{
+		for (int i = 0; i < EXPLORER_LOCATIONS.length; i++)
+		{
+			if (npc.isInsideRadius2D(EXPLORER_LOCATIONS[i], 500))
+			{
+				return i;
+			}
+		}
 		
+		return -1;
 	}
 	
 	/**

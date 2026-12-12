@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request a reward from the monster book.<br>
+ * It handles the logic for granting items or other rewards to the {@code Player}.
  * @author Mobius
  */
 public class RequestMonsterBookReward extends ClientPacket

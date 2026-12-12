@@ -21,303 +21,201 @@
 package quests.Q00694_BreakThroughTheHallOfSuffering;
 
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.managers.InstanceManager;
+import org.l2jmobius.gameserver.managers.SeedOfInfinityManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Break Through the Hall of Suffering (694)
+ * @author Mobius
+ */
 public class Q00694_BreakThroughTheHallOfSuffering extends Quest
 {
+	// NPCs
 	private static final int TEPIOS = 32603;
 	private static final int TEPIOS2 = 32530;
+	
+	// Items
 	private static final int MARK = 13691;
 	private static final int SOE = 736;
+	
+	// Misc
+	private static final int MIN_LEVEL = 75;
+	private static final int MAX_LEVEL = 82;
 	private static final int TEMPLATE_ID = 115;
+	private static final int ATTACK_STAGE = 1;
+	private static final int REENTER_HOUR = 6;
+	
+	// The instance tags the run with the reward it earned, and each reward has its own page.
+	private static final Map<Integer, String> REWARD_PAGES = new HashMap<>();
+	static
+	{
+		REWARD_PAGES.put(13777, "32530-00.html");
+		REWARD_PAGES.put(13778, "32530-01.html");
+		REWARD_PAGES.put(13779, "32530-02.html");
+		REWARD_PAGES.put(13780, "32530-03.html");
+		REWARD_PAGES.put(13781, "32530-04.html");
+		REWARD_PAGES.put(13782, "32530-05.html");
+		REWARD_PAGES.put(13783, "32530-06.html");
+		REWARD_PAGES.put(13784, "32530-07.html");
+		REWARD_PAGES.put(13785, "32530-08.html");
+		REWARD_PAGES.put(13786, "32530-09.html");
+	}
 	
 	public Q00694_BreakThroughTheHallOfSuffering()
 	{
 		super(694, "Break Through the Hall of Suffering");
 		addStartNpc(TEPIOS);
-		addTalkId(TEPIOS);
-		addTalkId(TEPIOS2);
+		addTalkId(TEPIOS, TEPIOS2);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState qs = player.getQuestState(getName());
+		if (!event.equals("32603-02.html"))
+		{
+			return null;
+		}
+		
+		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("32603-02.html"))
+		final int level = player.getLevel();
+		if (!qs.isCreated() || (level < MIN_LEVEL) || (level > MAX_LEVEL))
 		{
-			qs.startQuest();
+			return null;
 		}
 		
-		return htmltext;
+		// Tepios only sends anyone in while the seed is being attacked.
+		if (SeedOfInfinityManager.getCurrentStage() != ATTACK_STAGE)
+		{
+			return "32603-04.html";
+		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			final int level = player.getLevel();
+			if (level < MIN_LEVEL)
 			{
-				if ((player.getLevel() >= 75) && (player.getLevel() <= 82))
-				{
-					htmltext = "32603-01.htm";
-				}
-				else
-				{
-					htmltext = "32603-00.html";
-					qs.exitQuest(true);
-				}
-				break;
+				return "32603-00.html";
 			}
-			case State.STARTED:
+			
+			if (level > MAX_LEVEL)
 			{
-				switch (npc.getId())
+				// Too late for this run, but the proof it grants still opens the next one.
+				if (!hasQuestItems(player, MARK))
 				{
-					case TEPIOS:
-					{
-						htmltext = "32603-01a.html";
-						break;
-					}
-					case TEPIOS2:
-					{
-						final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
-						if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
-						{
-							final int tag = world.getParameters().getInt("tag", -1);
-							if (tag == -1)
-							{
-								htmltext = "32530-11.html";
-							}
-							else if ((player.getParty() != null) && (player.getParty().getLeaderObjectId() == player.getObjectId()))
-							{
-								for (Player member : player.getParty().getMembers())
-								{
-									final QuestState qs1 = member.getQuestState(getName());
-									if (qs1 != null)
-									{
-										if (tag == 13777)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13777, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-00.html";
-											finishInstance(player);
-										}
-										else if (tag == 13778)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13778, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-01.html";
-											finishInstance(player);
-										}
-										else if (tag == 13779)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13779, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-02.html";
-											finishInstance(player);
-										}
-										else if (tag == 13780)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13780, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-03.html";
-											finishInstance(player);
-										}
-										else if (tag == 13781)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13781, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-04.html";
-											finishInstance(player);
-										}
-										else if (tag == 13782)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13782, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-05.html";
-											finishInstance(player);
-										}
-										else if (tag == 13783)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13783, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-06.html";
-											finishInstance(player);
-										}
-										else if (tag == 13784)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13784, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-07.html";
-											finishInstance(player);
-										}
-										else if (tag == 13785)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13785, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-08.html";
-											finishInstance(player);
-										}
-										else if (tag == 13786)
-										{
-											if (getQuestItemsCount(member, MARK) == 0)
-											{
-												giveItems(member, MARK, 1);
-											}
-											
-											giveItems(member, 13786, 1);
-											giveItems(member, SOE, 1);
-											qs1.unset("cond");
-											qs1.exitQuest(true);
-											playSound(member, "ItemSound.quest_finish");
-											htmltext = "32530-09.html";
-											finishInstance(player);
-										}
-										else
-										{
-											htmltext = "32530-11.html";
-										}
-									}
-								}
-							}
-							else
-							{
-								return "32530-10.html";
-							}
-						}
-						else
-						{
-							htmltext = "32530-11.html";
-						}
-						break;
-					}
+					giveItems(player, MARK, 1);
 				}
-				break;
+				
+				return "32603-05.html";
 			}
+			
+			return "32603-01.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (npc.getId() == TEPIOS)
+		{
+			return "32603-01a.html";
+		}
+		
+		final Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
+		if ((world == null) || (world.getTemplateId() != TEMPLATE_ID))
+		{
+			return "32530-11.html";
+		}
+		
+		final int rewardId = world.getParameters().getInt("tag", -1);
+		final String page = REWARD_PAGES.get(rewardId);
+		if (page == null)
+		{
+			return "32530-11.html";
+		}
+		
+		// Only the leader claims, and the whole party is paid off it.
+		final Party party = player.getParty();
+		if ((party == null) || (party.getLeaderObjectId() != player.getObjectId()))
+		{
+			return "32530-10.html";
+		}
+		
+		for (Player member : party.getMembers())
+		{
+			final QuestState memberState = getQuestState(member, false);
+			if (memberState == null)
+			{
+				continue;
+			}
+			
+			if (!hasQuestItems(member, MARK))
+			{
+				giveItems(member, MARK, 1);
+			}
+			
+			giveItems(member, rewardId, 1);
+			giveItems(member, SOE, 1);
+			memberState.exitQuest(true);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_FINISH);
+		}
+		
+		finishInstance(world);
+		return page;
 	}
 	
-	private void finishInstance(Player player)
+	private void finishInstance(Instance world)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
 		final Calendar reenter = Calendar.getInstance();
 		reenter.set(Calendar.MINUTE, 30);
-		if (reenter.get(Calendar.HOUR_OF_DAY) >= 6)
+		if (reenter.get(Calendar.HOUR_OF_DAY) >= REENTER_HOUR)
 		{
 			reenter.add(Calendar.DATE, 1);
 		}
 		
-		reenter.set(Calendar.HOUR_OF_DAY, 6);
+		reenter.set(Calendar.HOUR_OF_DAY, REENTER_HOUR);
 		
 		final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_FROM_HERE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_ENTRY_POSSIBLE_TIME_WITH_THE_COMMAND_INSTANCEZONE);
 		sm.addInstanceName(TEMPLATE_ID);
-		
-		for (Player plr : world.getAllowed())
+		for (Player allowed : world.getAllowed())
 		{
-			if (plr != null)
+			if (allowed == null)
 			{
-				InstanceManager.getInstance().setInstanceTime(plr.getObjectId(), TEMPLATE_ID, reenter.getTimeInMillis());
-				if (plr.isOnline())
-				{
-					plr.sendPacket(sm);
-				}
+				continue;
+			}
+			
+			InstanceManager.getInstance().setReenterPenalty(allowed.getObjectId(), TEMPLATE_ID, reenter.getTimeInMillis());
+			if (allowed.isOnline())
+			{
+				allowed.sendPacket(sm);
 			}
 		}
 		
-		final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
-		inst.setDuration(5 * 60000);
-		inst.setEmptyDestroyTime(0);
+		world.setDuration(5);
 	}
 }

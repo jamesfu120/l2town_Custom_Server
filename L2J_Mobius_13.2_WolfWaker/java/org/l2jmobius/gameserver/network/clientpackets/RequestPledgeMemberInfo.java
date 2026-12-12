@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveMemberInfo;
 
 /**
- * Format: (ch) dS
+ * This packet is sent by the client to request information about members of a pledge.<br>
+ * It allows the server to identify which specific pledge data needs to be returned to the player.
  * @author -Wooden-
  */
 public class RequestPledgeMemberInfo extends ClientPacket

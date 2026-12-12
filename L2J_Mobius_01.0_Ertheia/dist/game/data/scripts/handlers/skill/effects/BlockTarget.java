@@ -24,14 +24,31 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for blocking a specific target during a skill effect.<br>
+ * This class ensures that the target is prevented from performing certain actions or movements.<br>
+ * It extends {@code AbstractEffect} to integrate with the game's skill system.
  * @author UnAfraid
  */
 public class BlockTarget extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code BlockTarget} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public BlockTarget(StatSet params)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It makes the {@code effected} creature untargetable.<br>
+	 * It also clears any active targets pointing at the {@code effected} creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used to trigger this effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -45,6 +62,13 @@ public class BlockTarget extends AbstractEffect
 		});
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It restores the targetability of the {@code effected} creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

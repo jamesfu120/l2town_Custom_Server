@@ -28,9 +28,6 @@
 		<set name="weight" val="220" />
 		<set name="bodypart" val="back" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>

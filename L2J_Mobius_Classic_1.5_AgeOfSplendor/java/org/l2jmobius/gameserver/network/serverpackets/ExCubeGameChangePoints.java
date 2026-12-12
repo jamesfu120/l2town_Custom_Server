@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the synchronization of game change points for the {@code ExCube} system.<br>
+ * It informs the client about updates to specific game state values.
  * @author mrTJO
  */
 public class ExCubeGameChangePoints extends ServerPacket
@@ -30,10 +32,11 @@ public class ExCubeGameChangePoints extends ServerPacket
 	private final int _redPoints;
 	
 	/**
-	 * Change Client Point Counter
-	 * @param timeLeft Time Left before Minigame's End
-	 * @param bluePoints Current Blue Team Points
-	 * @param redPoints Current Red Team Points
+	 * Updates the point counters for the game client.<br>
+	 * This method initializes the remaining time and scores for both teams.
+	 * @param timeLeft The amount of time remaining before the minigame ends.
+	 * @param bluePoints The current score for the blue team.
+	 * @param redPoints The current score for the red team.
 	 */
 	public ExCubeGameChangePoints(int timeLeft, int bluePoints, int redPoints)
 	{

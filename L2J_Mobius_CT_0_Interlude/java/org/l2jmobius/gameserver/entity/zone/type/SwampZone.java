@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
- * another type of zone where your speed is changed
+ * Represents a specific type of zone that modifies the movement speed of entities.<br>
+ * This class defines the behavior for swamp-like environments within the game world.
  * @author Kerberos, Mobius
  */
 public class SwampZone extends ZoneType
@@ -39,6 +40,13 @@ public class SwampZone extends ZoneType
 	private Castle _castle;
 	private int _eventId;
 	
+	/**
+	 * Creates a new {@code SwampZone} instance.<br>
+	 * This constructor initializes the zone with default values.<br>
+	 * The move bonus is set to {@code 0.5}.<br>
+	 * The castle and event IDs are initialized to {@code null} or {@code 0}.
+	 * @param id The unique identifier for this zone.
+	 */
 	public SwampZone(int id)
 	{
 		super(id);
@@ -54,6 +62,13 @@ public class SwampZone extends ZoneType
 		_eventId = 0;
 	}
 	
+	/**
+	 * Updates a specific property of the {@code SwampZone}.<br>
+	 * This method handles values for {@code move_bonus}, {@code castleId}, and {@code eventId}.<br>
+	 * If the name does not match these, it calls the superclass method.
+	 * @param name The name of the parameter to set.
+	 * @param value The string representation of the value to assign.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -75,6 +90,11 @@ public class SwampZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Castle} associated with this zone.<br>
+	 * It fetches the castle from {@code CastleManager} if it is not already loaded.
+	 * @return the {@code Castle} object or {@code null} if no castle exists.
+	 */
 	private Castle getCastle()
 	{
 		if ((_castleId > 0) && (_castle == null))
@@ -85,13 +105,20 @@ public class SwampZone extends ZoneType
 		return _castle;
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the swamp zone.<br>
+	 * It checks if siege conditions apply before updating the creature's status.<br>
+	 * If the creature is a player, it may trigger an event and broadcast their info.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
-		if (getCastle() != null)
+		final Castle castle = getCastle();
+		if (castle != null)
 		{
 			// castle zones active only during siege
-			if (!getCastle().getSiege().isInProgress())
+			if (!castle.getSiege().isInProgress())
 			{
 				return;
 			}
@@ -116,6 +143,12 @@ public class SwampZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the swamp zone.<br>
+	 * It updates the creature's internal state regarding its presence in the zone.<br>
+	 * If the creature is a {@code Player}, it may send an event packet or broadcast information.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -138,6 +171,11 @@ public class SwampZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Retrieves the movement speed bonus for this zone.<br>
+	 * This value is used to modify the speed of creatures entering the area.
+	 * @return The {@code double} value representing the move bonus.
+	 */
 	public double getMoveBonus()
 	{
 		return _move_bonus;

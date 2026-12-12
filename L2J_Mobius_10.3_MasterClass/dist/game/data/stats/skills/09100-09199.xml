@@ -2577,7 +2577,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>500000</sp>
+				<sp>1</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -2596,7 +2596,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>1000000</sp>
+				<sp>1</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -3286,8 +3286,8 @@
 		<effects>
 			<effect name="GiveSp">
 				<sp>
-					<value level="1">5000000</value>
-					<value level="2">10000000</value>
+					<value level="1">5</value>
+					<value level="2">10</value>
 				</sp>
 			</effect>
 		</effects>
@@ -3573,7 +3573,7 @@
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>1000000</sp>
+				<sp>100</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -3642,7 +3642,7 @@
 				<skillLevel>1</skillLevel>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">

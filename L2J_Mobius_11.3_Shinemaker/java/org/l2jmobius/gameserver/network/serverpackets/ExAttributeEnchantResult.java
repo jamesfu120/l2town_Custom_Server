@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to communicate the result of an extra attribute enchantment.<br>
+ * It informs the player whether the enchantment process was successful or failed.
  * @author Mobius
  */
 public class ExAttributeEnchantResult extends ServerPacket
@@ -38,6 +40,17 @@ public class ExAttributeEnchantResult extends ServerPacket
 	private final int _successCount;
 	private final int _failedCount;
 	
+	/**
+	 * Creates a new {@code ExAttributeEnchantResult} packet.<br>
+	 * This packet sends the results of an attribute enchantment to the client.
+	 * @param result The overall status code of the enchantment.
+	 * @param isWeapon A boolean indicating if the item being enchanted is a weapon.
+	 * @param type The {@code AttributeType} being modified.
+	 * @param before The value of the attribute before the enchantment started.
+	 * @param after The value of the attribute after the enchantment finished.
+	 * @param successCount The number of successful enchantment attempts.
+	 * @param failedCount The number of failed enchantment attempts.
+	 */
 	public ExAttributeEnchantResult(int result, boolean isWeapon, AttributeType type, int before, int after, int successCount, int failedCount)
 	{
 		_result = result;

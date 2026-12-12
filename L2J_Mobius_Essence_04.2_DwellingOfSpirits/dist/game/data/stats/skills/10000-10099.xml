@@ -34,9 +34,9 @@
 			<value level="3">84</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">69</value>
-			<value level="2">73</value>
-			<value level="3">77</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
 		</mpConsume>
 		<reuseDelay>15000</reuseDelay>
 		<trait>PULL</trait>
@@ -85,8 +85,6 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>0</isMagic>
-		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicLevel>
 			<value level="1">80</value>
@@ -96,11 +94,11 @@
 			<value level="5">84</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">94</value>
-			<value level="2">94</value>
-			<value level="3">96</value>
-			<value level="4">97</value>
-			<value level="5">99</value>
+			<value level="1">140</value>
+			<value level="2">143</value>
+			<value level="3">155</value>
+			<value level="4">165</value>
+			<value level="5">175</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>60000</reuseDelay>

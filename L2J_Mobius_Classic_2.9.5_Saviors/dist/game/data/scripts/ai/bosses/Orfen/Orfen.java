@@ -47,13 +47,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Orfen grand boss AI handler.<br>
- * Controls Orfen spawn cycle, teleport behavior, minion management and voice reactions.
- * <ul>
- * <li>Restores Orfen state from database and schedules respawn.</li>
- * <li>Spawns and tracks Raikel Leos minions with distance checks.</li>
- * <li>Handles skill reactions, faction heal/attack and HP-based teleports.</li>
- * </ul>
+ * This class handles the AI logic for the {@code Orfen} grand boss.<br>
+ * It manages spawn cycles, minion behavior, and teleport mechanics based on health thresholds.
  * @author BazookaRpm
  */
 public class Orfen extends Script
@@ -105,7 +100,7 @@ public class Orfen extends Script
 	private static final int RIBA_IREN_ORFEN_HEAL_CHANCE = 9;
 	
 	// Skill holders.
-	private static final SkillHolder PARALYSIS = new SkillHolder(4064, 1);
+	private static final SkillHolder PARALYSIS = new SkillHolder(4063, 1);
 	private static final SkillHolder BLOW = new SkillHolder(4067, 4);
 	private static final SkillHolder ORFEN_HEAL = new SkillHolder(4516, 1);
 	
@@ -133,7 +128,10 @@ public class Orfen extends Script
 	private static ZoneType ZONE;
 	
 	/**
-	 * Initializes Orfen AI, restores boss state and schedules respawn if required.
+	 * Private constructor for the {@code Orfen} class.<br>
+	 * Initializes boss IDs and faction relations.<br>
+	 * Sets up the initial spawn state based on current status.<br>
+	 * Handles immediate respawn or timer initialization.
 	 */
 	private Orfen()
 	{
@@ -155,7 +153,7 @@ public class Orfen extends Script
 			// If Orfen is locked until a certain time, start unlock timer if time has not yet expired.
 			if (remainingMillis > 0)
 			{
-				startQuestTimer(EVENT_ORFEN_UNLOCK, remainingMillis, null, null);
+				startScriptTimer(EVENT_ORFEN_UNLOCK, remainingMillis);
 			}
 			else
 			{
@@ -179,8 +177,7 @@ public class Orfen extends Script
 				bossManager.setStatus(ORFEN_NPC_ID, STATUS_ALIVE);
 				spawnBoss(orfen);
 				
-				cancelQuestTimer(EVENT_DISTANCE_CHECK, orfen, null);
-				startQuestTimer(EVENT_DISTANCE_CHECK, 5000, orfen, null, true);
+				startScriptTimer(EVENT_DISTANCE_CHECK, 5000, orfen, true);
 			}
 		}
 		else
@@ -196,72 +193,19 @@ public class Orfen extends Script
 			orfen.setCurrentHpMp(hp, mp);
 			spawnBoss(orfen);
 			
-			cancelQuestTimer(EVENT_DISTANCE_CHECK, orfen, null);
-			startQuestTimer(EVENT_DISTANCE_CHECK, 5000, orfen, null, true);
+			startScriptTimer(EVENT_DISTANCE_CHECK, 5000, orfen, true);
 		}
 	}
 	
 	/**
-	 * Updates Orfen spawn point and teleports it to a predefined location index.
-	 * @param npc Orfen instance.
-	 * @param index Predefined location index.
-	 */
-	public void setSpawnPoint(Npc npc, int index)
-	{
-		cancelQuestTimer(EVENT_DISTANCE_CHECK, npc, null);
-		
-		npc.asAttackable().clearAggroList();
-		npc.getAI().setIntentionIdle();
-		
-		final Spawn spawn = npc.getSpawn();
-		spawn.setLocation(ORFEN_SPAWN_LOCATIONS[index]);
-		npc.teleToLocation(ORFEN_SPAWN_LOCATIONS[index], false);
-		
-		startQuestTimer(EVENT_DISTANCE_CHECK, 5000, npc, null, true);
-	}
-	
-	/**
-	 * Registers Orfen in the boss manager, plays spawn sound and spawns minions.
-	 * @param npc Orfen boss instance.
-	 */
-	public void spawnBoss(GrandBoss npc)
-	{
-		GrandBossManager.getInstance().addBoss(npc);
-		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
-		
-		startQuestTimer(EVENT_CHECK_ORFEN_POSITION, CHECK_POSITION_INTERVAL_MS, npc, null, true);
-		
-		// Spawn minions.
-		final int bossX = npc.getX();
-		final int bossY = npc.getY();
-		final int bossZ = npc.getZ();
-		
-		Attackable minion;
-		
-		minion = addSpawn(RAIKEL_LEOS_NPC_ID, bossX + 100, bossY + 100, bossZ, 0, false, 0).asAttackable();
-		minion.setIsRaidMinion(true);
-		MINIONS.add(minion);
-		
-		minion = addSpawn(RAIKEL_LEOS_NPC_ID, bossX + 100, bossY - 100, bossZ, 0, false, 0).asAttackable();
-		minion.setIsRaidMinion(true);
-		MINIONS.add(minion);
-		
-		minion = addSpawn(RAIKEL_LEOS_NPC_ID, bossX - 100, bossY + 100, bossZ, 0, false, 0).asAttackable();
-		minion.setIsRaidMinion(true);
-		MINIONS.add(minion);
-		
-		minion = addSpawn(RAIKEL_LEOS_NPC_ID, bossX - 100, bossY - 100, bossZ, 0, false, 0).asAttackable();
-		minion.setIsRaidMinion(true);
-		MINIONS.add(minion);
-		
-		startQuestTimer(EVENT_CHECK_MINION_LOCATION, CHECK_MINION_INTERVAL_MS, npc, null, true);
-	}
-	
-	/**
-	 * Handles timed events such as unlock, position checks and minion management.
+	 * Handles specific logic for various boss events.<br>
+	 * This method processes actions like spawning the boss, checking positions, and managing minions.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
 	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -286,8 +230,7 @@ public class Orfen extends Script
 				GrandBossManager.getInstance().setStatus(ORFEN_NPC_ID, STATUS_ALIVE);
 				spawnBoss(orfen);
 				
-				cancelQuestTimer(EVENT_DISTANCE_CHECK, orfen, null);
-				startQuestTimer(EVENT_DISTANCE_CHECK, 5000, orfen, null, true);
+				startScriptTimer(EVENT_DISTANCE_CHECK, 5000, orfen, true);
 				break;
 			}
 			case EVENT_CHECK_ORFEN_POSITION:
@@ -339,7 +282,7 @@ public class Orfen extends Script
 			{
 				if ((npc == null) || npc.isDead())
 				{
-					cancelQuestTimers(EVENT_DISTANCE_CHECK);
+					cancelScriptTimers(EVENT_DISTANCE_CHECK);
 				}
 				else if (npc.calculateDistance2D(npc.getSpawn()) > 10000)
 				{
@@ -349,12 +292,80 @@ public class Orfen extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
 	/**
-	 * Handles skills seen by Orfen and its minions, including teleport reaction.
+	 * Sets the spawn location for a specific {@code Npc}.<br>
+	 * This method updates the {@code Spawn} location and teleports the entity.<br>
+	 * It also resets the aggro list and sets the AI to idle.
+	 * @param npc The {@code Npc} instance to move.
+	 * @param index The index of the spawn location in the internal array.
+	 */
+	public void setSpawnPoint(Npc npc, int index)
+	{
+		cancelScriptTimer(EVENT_DISTANCE_CHECK, npc);
+		
+		npc.asAttackable().clearAggroList();
+		npc.getAI().setIntentionIdle();
+		
+		final Spawn spawn = npc.getSpawn();
+		spawn.setLocation(ORFEN_SPAWN_LOCATIONS[index]);
+		npc.teleToLocation(ORFEN_SPAWN_LOCATIONS[index], false);
+		
+		startScriptTimer(EVENT_DISTANCE_CHECK, 5000, npc, true);
+	}
+	
+	/**
+	 * Spawns the boss into the game world.<br>
+	 * Registers the {@code GrandBoss} with the manager and plays a sound.<br>
+	 * This method also spawns four minions around the boss location.<br>
+	 * It starts timers to monitor both the boss and minion positions.
+	 * @param npc The {@code GrandBoss} instance to spawn.
+	 */
+	public void spawnBoss(GrandBoss npc)
+	{
+		GrandBossManager.getInstance().addBoss(npc);
+		final int x = npc.getX();
+		final int y = npc.getY();
+		final int z = npc.getZ();
+		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), x, y, z));
+		
+		startScriptTimer(EVENT_CHECK_ORFEN_POSITION, CHECK_POSITION_INTERVAL_MS, npc, true);
+		
+		// Spawn minions.
+		final int bossX = x;
+		final int bossY = y;
+		final int bossZ = z;
+		
+		Attackable minion;
+		
+		minion = addSpawn(RAIKEL_LEOS_NPC_ID, bossX + 100, bossY + 100, bossZ, 0, false, 0).asAttackable();
+		minion.setIsRaidMinion(true);
+		MINIONS.add(minion);
+		
+		minion = addSpawn(RAIKEL_LEOS_NPC_ID, bossX + 100, bossY - 100, bossZ, 0, false, 0).asAttackable();
+		minion.setIsRaidMinion(true);
+		MINIONS.add(minion);
+		
+		minion = addSpawn(RAIKEL_LEOS_NPC_ID, bossX - 100, bossY + 100, bossZ, 0, false, 0).asAttackable();
+		minion.setIsRaidMinion(true);
+		MINIONS.add(minion);
+		
+		minion = addSpawn(RAIKEL_LEOS_NPC_ID, bossX - 100, bossY - 100, bossZ, 0, false, 0).asAttackable();
+		minion.setIsRaidMinion(true);
+		MINIONS.add(minion);
+		
+		startScriptTimer(EVENT_CHECK_MINION_LOCATION, CHECK_MINION_INTERVAL_MS, npc, true);
+	}
+	
+	/**
+	 * Handles the reaction of the NPC when it sees a specific skill being cast.<br>
+	 * This method checks if the caster is within range and triggers a teleport or attack response.
+	 * @param npc The {@code Npc} that reacts to the skill.
+	 * @param caster The {@code Player} who performed the skill action.
+	 * @param skill The {@code Skill} object being used by the player.
+	 * @param targets A {@code Collection} of {@code WorldObject} entities targeted by the skill.
+	 * @param isSummon A boolean indicating if the skill was cast by a summon.
 	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
@@ -379,7 +390,13 @@ public class Orfen extends Script
 	}
 	
 	/**
-	 * Handles faction call logic for Raikel Leos and Riba Iren.
+	 * Handles specific faction-based interactions between NPCs.<br>
+	 * This method triggers special skills or behaviors based on which NPC calls another.<br>
+	 * It checks for specific IDs to perform healing or attacking actions.
+	 * @param npc The {@code Npc} that will perform the action.
+	 * @param caller The {@code Npc} that initiated the call.
+	 * @param attacker The {@code Player} who is currently attacking.
+	 * @param isSummon A boolean indicating if the action involves a summon.
 	 */
 	@Override
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isSummon)
@@ -414,7 +431,12 @@ public class Orfen extends Script
 	}
 	
 	/**
-	 * Handles attack events for Orfen and Riba Iren.
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It checks health thresholds to trigger teleportation or healing skills.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
 	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
@@ -452,7 +474,12 @@ public class Orfen extends Script
 	}
 	
 	/**
-	 * Handles Orfen and Raikel Leos death, including respawn scheduling.
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method updates the boss status and schedules the next respawn time.<br>
+	 * It also manages quest timers and minion spawning states.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
 	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
@@ -471,28 +498,33 @@ public class Orfen extends Script
 			final long nextRespawnTime = System.currentTimeMillis() + respawnTime;
 			LOGGER.info("Orfen will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
 			
-			startQuestTimer(EVENT_ORFEN_UNLOCK, respawnTime, null, null);
+			startScriptTimer(EVENT_ORFEN_UNLOCK, respawnTime);
 			
 			// Save respawn time so that the info is maintained past reboots.
 			final StatSet info = GrandBossManager.getInstance().getStatSet(ORFEN_NPC_ID);
 			info.set("respawn_time", nextRespawnTime);
 			GrandBossManager.getInstance().setStatSet(ORFEN_NPC_ID, info);
 			
-			cancelQuestTimer(EVENT_CHECK_MINION_LOCATION, npc, null);
-			cancelQuestTimer(EVENT_CHECK_ORFEN_POSITION, npc, null);
-			startQuestTimer(EVENT_DESPAWN_MINIONS, MINION_DESPAWN_DELAY_MS, null, null);
-			cancelQuestTimers(EVENT_SPAWN_MINION);
+			cancelScriptTimer(EVENT_CHECK_MINION_LOCATION, npc);
+			cancelScriptTimer(EVENT_CHECK_ORFEN_POSITION, npc);
+			startScriptTimer(EVENT_DESPAWN_MINIONS, MINION_DESPAWN_DELAY_MS);
+			cancelScriptTimers(EVENT_SPAWN_MINION);
 			
 			// Stop distance check task.
-			cancelQuestTimers(EVENT_DISTANCE_CHECK);
+			cancelScriptTimers(EVENT_DISTANCE_CHECK);
 		}
 		else if ((GrandBossManager.getInstance().getStatus(ORFEN_NPC_ID) == STATUS_ALIVE) && (npcId == RAIKEL_LEOS_NPC_ID))
 		{
 			MINIONS.remove(npc.asAttackable());
-			startQuestTimer(EVENT_SPAWN_MINION, MINION_RESPAWN_DELAY_MS, npc, null);
+			startScriptTimer(EVENT_SPAWN_MINION, MINION_RESPAWN_DELAY_MS, npc);
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Orfen} class.<br>
+	 * It initializes a new instance of the {@code Orfen} handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Orfen();

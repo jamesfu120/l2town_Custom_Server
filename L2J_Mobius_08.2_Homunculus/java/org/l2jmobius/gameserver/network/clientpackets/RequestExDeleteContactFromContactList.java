@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Format: (ch)S S: Character Name
+ * Handles a request from the client to remove a specific contact from the contact list.<br>
+ * The packet contains the name of the character to be removed.
  * @author UnAfraid, mrTJO
  */
 public class RequestExDeleteContactFromContactList extends ClientPacket

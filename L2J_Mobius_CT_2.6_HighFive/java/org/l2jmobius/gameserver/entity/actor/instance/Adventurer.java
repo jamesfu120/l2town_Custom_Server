@@ -20,17 +20,32 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 
 /**
- * @version $Revision: $ $Date: $
+ * Represents a player-controlled character within the game world.<br>
+ * This class handles the core logic and state for an {@code Adventurer}.<br>
+ * It extends the {@code Folk} class to provide specific behaviors for players.
  * @author Luca Baldi
  */
 public class Adventurer extends Folk
 {
+	/**
+	 * Creates a new {@code Adventurer} instance.<br>
+	 * This constructor initializes the actor using a provided template.<br>
+	 * It also sets the {@code InstanceType} to {@code Adventurer}.
+	 * @param template The {@code NpcTemplate} used to create this adventurer.
+	 */
 	public Adventurer(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.Adventurer);
 	}
 	
+	/**
+	 * Retrieves the file path for an adventurer guild member HTML. <br>
+	 * It constructs a path based on the provided ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate the HTML file.
+	 * @return A {@code String} containing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
 	{

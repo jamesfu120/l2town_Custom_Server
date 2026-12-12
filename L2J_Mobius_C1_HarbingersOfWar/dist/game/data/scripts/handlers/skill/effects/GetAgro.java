@@ -30,15 +30,15 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.groups.Party;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Get Agro effect implementation.
- * @author Adry_85, Mobius, Bazookarpm
+ * Aggression effect making the effected attackable target the effector and call its clan for help.
+ * @author Adry_85, Mobius
  */
 public class GetAgro extends AbstractEffect
 {
@@ -46,35 +46,59 @@ public class GetAgro extends AbstractEffect
 	private final boolean _affectPlayers;
 	private final int _range;
 	
-	public GetAgro(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a {@code GetAgro} effect from the given parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public GetAgro(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_chance = params.getInt("chance", 100);
 		_affectPlayers = params.getBoolean("affectPlayers", false);
 		_range = params.getInt("range", 0);
 	}
 	
+	/**
+	 * Retrieves this effect type.
+	 * @return {@code EffectType.AGGRESSION}.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.AGGRESSION;
 	}
 	
+	/**
+	 * Checks whether the effect applies, based on its configured chance.
+	 * @param effector The {@code Creature} applying the effect.
+	 * @param effected The {@code Creature} targeted.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect should apply, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Rnd.get(100) < _chance;
 	}
 	
+	/**
+	 * Indicates whether this effect applies instantly.
+	 * @return {@code true} always.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Makes the effected attackable target the effector and calls nearby clan members to assist.
+	 * @param effector The {@code Creature} applying the effect.
+	 * @param effected The {@code Creature} the effect is applied to.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected == null)
 		{

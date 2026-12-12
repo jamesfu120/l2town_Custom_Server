@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.adenadistribution.ExDivide
 import org.l2jmobius.gameserver.network.serverpackets.adenadistribution.ExDivideAdenaDone;
 
 /**
+ * Handles the client request to initiate an adena distribution process.<br>
+ * This packet triggers the logic for dividing currency among a group of players.
  * @author Sdw, JankisLT
  */
 public class RequestDivideAdena extends ClientPacket
@@ -96,33 +98,35 @@ public class RequestDivideAdena extends ClientPacket
 		}
 		
 		final List<Player> targets = commandChannel != null ? commandChannel.getMembers() : party.getMembers();
-		if (player.getAdena() < targets.size())
+		final long adena = player.getAdena();
+		final int targetSize = targets.size();
+		if (adena < targetSize)
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_PROCEED_AS_THERE_IS_INSUFFICIENT_ADENA);
 			cancelDistribution(request);
 			return;
 		}
 		
-		if (player.getAdena() < request.getAdenaCount())
+		if (adena < request.getAdenaCount())
 		{
 			player.sendPacket(SystemMessageId.THE_ADENA_IN_POSSESSION_HAS_BEEN_DECREASED_ADENA_DISTRIBUTION_HAS_BEEN_CANCELLED);
 			cancelDistribution(request);
 			return;
 		}
-		else if ((targets.size() != request.getPlayers().size()) || !targets.containsAll(request.getPlayers())) // Any leave or join, not only a smaller count.
+		else if ((targetSize != request.getPlayers().size()) || !targets.containsAll(request.getPlayers())) // Any leave or join, not only a smaller count.
 		{
 			player.sendPacket(SystemMessageId.THE_DISTRIBUTION_PARTICIPANTS_HAVE_CHANGED_ADENA_DISTRIBUTION_HAS_BEEN_CANCELLED);
 			cancelDistribution(request);
 			return;
 		}
-		else if ((_adenaCount < 1) || (player.getAdena() < _adenaCount))
+		else if ((_adenaCount < 1) || (adena < _adenaCount))
 		{
 			player.sendPacket(SystemMessageId.DISTRIBUTION_CANNOT_PROCEED_AS_THERE_IS_INSUFFICIENT_ADENA_FOR_DISTRIBUTION);
 			cancelDistribution(request);
 			return;
 		}
 		
-		final long memberAdenaGet = _adenaCount / targets.size();
+		final long memberAdenaGet = _adenaCount / targetSize;
 		
 		// addAdena cuts a share at the adena limit, and the cut part was lost after the leader paid in full.
 		for (Player target : targets)
@@ -135,7 +139,7 @@ public class RequestDivideAdena extends ClientPacket
 			}
 		}
 		
-		if (player.reduceAdena(ItemProcessType.TRANSFER, memberAdenaGet * targets.size(), player, false))
+		if (player.reduceAdena(ItemProcessType.TRANSFER, memberAdenaGet * targetSize, player, false))
 		{
 			for (Player target : targets)
 			{
@@ -147,7 +151,8 @@ public class RequestDivideAdena extends ClientPacket
 				}
 				
 				target.addAdena(ItemProcessType.TRANSFER, memberAdenaGet, player, false);
-				target.sendPacket(new ExDivideAdenaDone(party.isLeader(target), (commandChannel != null) && commandChannel.isLeader(target), _adenaCount, memberAdenaGet, targets.size(), player.getName()));
+				final boolean isLeader = party.isLeader(target);
+				target.sendPacket(new ExDivideAdenaDone(isLeader, (commandChannel != null) && commandChannel.isLeader(target), _adenaCount, memberAdenaGet, targetSize, player.getName()));
 				target.removeRequest(AdenaDistributionRequest.class);
 			}
 		}
@@ -157,6 +162,12 @@ public class RequestDivideAdena extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Cancels an ongoing adena distribution process.<br>
+	 * It notifies all involved players that the action was stopped.<br>
+	 * It removes the {@code AdenaDistributionRequest} from each player.
+	 * @param request The {@code AdenaDistributionRequest} containing the list of affected players.
+	 */
 	private void cancelDistribution(AdenaDistributionRequest request)
 	{
 		for (Player player : request.getPlayers())

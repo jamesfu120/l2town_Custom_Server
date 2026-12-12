@@ -35,7 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
  * Secret Garden (10964)
- * @author RobikBobik
+ * @author RobikBobik, Mobius
  * @Note: Based on NA server September 2019
  */
 public class Q10964_SecretGarden extends Quest
@@ -93,6 +93,11 @@ public class Q10964_SecretGarden extends Quest
 		{
 			case "30332-01.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				showOnScreenMsg(player, NpcStringId.BEFORE_YOU_GO_FOR_A_BATTLE_CHECK_THE_SKILL_WINDOW_ALT_K_NEW_SKILLS_WILL_HELP_YOU_TO_GET_STRONGER, ExShowScreenMessage.TOP_CENTER, 10000, player.getName());
 				htmltext = event;
@@ -104,6 +109,11 @@ public class Q10964_SecretGarden extends Quest
 			}
 			case "30289-01.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				htmltext = event;
 				break;
 			}

@@ -22,9 +22,10 @@ package org.l2jmobius.gameserver.network.clientpackets.surveillance;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.Set;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.PacketLogger;
@@ -35,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.surveillance.ExUserWatcherTargetList;
 
 /**
+ * Handles a request from the client to add a specific user to the surveillance watcher list.<br>
+ * This packet allows for monitoring player activity by updating the target list.
  * @author MacuK
  */
 public class ExRequestUserWatcherAdd extends ClientPacket
@@ -57,7 +60,7 @@ public class ExRequestUserWatcherAdd extends ClientPacket
 			return;
 		}
 		
-		final int targetId = CharInfoTable.getInstance().getIdByName(_name);
+		final int targetId = PlayerInfoTable.getInstance().getIdByName(_name);
 		if (targetId == -1)
 		{
 			player.sendPacket(SystemMessageId.THAT_CHARACTER_DOES_NOT_EXIST);
@@ -65,20 +68,22 @@ public class ExRequestUserWatcherAdd extends ClientPacket
 		}
 		
 		// You cannot add yourself to your own friend list.
-		if (targetId == player.getObjectId())
+		final int objectId = player.getObjectId();
+		if (targetId == objectId)
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_ADD_YOURSELF_TO_YOUR_SURVEILLANCE_LIST);
 			return;
 		}
 		
 		// Target already in surveillance list.
-		if (player.getSurveillanceList().contains(targetId))
+		final Set<Integer> surveillanceList = player.getSurveillanceList();
+		if (surveillanceList.contains(targetId))
 		{
 			player.sendPacket(SystemMessageId.THE_CHARACTER_HAS_ALREADY_BEEN_ADDED_TO_THE_SURVEILLANCE_LIST);
 			return;
 		}
 		
-		if (player.getSurveillanceList().size() >= 10)
+		if (surveillanceList.size() >= 10)
 		{
 			player.sendPacket(SystemMessageId.MAXIMUM_NUMBER_OF_PEOPLE_ADDED_YOU_CANNOT_ADD_MORE);
 			return;
@@ -87,7 +92,7 @@ public class ExRequestUserWatcherAdd extends ClientPacket
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement("INSERT INTO character_surveillances (charId, targetId) VALUES (?, ?)"))
 		{
-			statement.setInt(1, player.getObjectId());
+			statement.setInt(1, objectId);
 			statement.setInt(2, targetId);
 			statement.execute();
 		}
@@ -101,7 +106,7 @@ public class ExRequestUserWatcherAdd extends ClientPacket
 		final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_ADDED_C1_TO_YOUR_SURVEILLANCE_LIST);
 		sm.addString(_name);
 		player.sendPacket(sm);
-		player.getSurveillanceList().add(targetId);
+		surveillanceList.add(targetId);
 		player.sendPacket(new ExUserWatcherTargetList(player));
 		
 		final Player target = World.getPlayer(targetId);

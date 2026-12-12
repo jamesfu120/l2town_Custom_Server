@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
+/**
+ * Runaway Youth (651)
+ */
 public class Q00651_RunawayYouth extends Quest
 {
 	// NPCs
@@ -73,7 +76,7 @@ public class Q00651_RunawayYouth extends Quest
 				st.startQuest();
 				takeItems(player, SCROLL_OF_ESCAPE, 1);
 				npc.broadcastPacket(new MagicSkillUse(npc, npc, 2013, 1, 3500, 0));
-				startQuestTimer("apparition_npc", 4000, npc, player, false);
+				startScriptTimer("apparition_npc", 4000, npc, player, false);
 				htmltext = "32014-03.htm";
 			}
 			else
@@ -81,7 +84,14 @@ public class Q00651_RunawayYouth extends Quest
 				st.exitQuest(true);
 			}
 		}
-		else if (event.equals("apparition_npc"))
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("apparition_npc"))
 		{
 			int chance = getRandom(3);
 			
@@ -96,10 +106,7 @@ public class Q00651_RunawayYouth extends Quest
 			
 			npc.deleteMe();
 			addSpawn(IVAN, SPAWNS[chance], false, 0);
-			return null;
 		}
-		
-		return htmltext;
 	}
 	
 	@Override

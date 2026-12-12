@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -43,7 +44,8 @@ import quests.Q00726_LightWithinTheDarkness.Q00726_LightWithinTheDarkness;
 import quests.Q00727_HopeWithinTheDarkness.Q00727_HopeWithinTheDarkness;
 
 /**
- * Pailaka (Rune Castle)
+ * This class handles the logic for the {@code PailakaRuneCastle} instance.<br>
+ * It manages the specific mechanics and scripts required for this zone.
  * @author Mobius
  */
 public class PailakaRuneCastle extends InstanceScript
@@ -99,18 +101,60 @@ public class PailakaRuneCastle extends InstanceScript
 	private static final long REENTER = 24 * 3600000; // 24 hours
 	private static final Map<Integer, Long> REENETER_HOLDER = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code PailakaRuneCastle} instance script.<br>
+	 * This constructor sets up the required NPCs for interaction.<br>
+	 * It registers IDs for first talk, general talk, and starting NPCs.
+	 */
 	public PailakaRuneCastle()
 	{
 		super(MANAGERS.values().stream().mapToInt(Integer::valueOf).toArray());
 		addFirstTalkId(VICTIMS);
 		addTalkId(VICTIMS);
-		addTalkId(MANAGERS.keySet());
-		addStartNpc(MANAGERS.keySet());
+		final Set<Integer> managerKeys = MANAGERS.keySet();
+		addTalkId(managerKeys);
+		addStartNpc(managerKeys);
 		addInstanceCreatedId(MANAGERS.values());
 	}
 	
+	/**
+	 * Handles specific script events for the Pailaka Rune Castle instance.<br>
+	 * It manages player ejection.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the event.
+	 * @return A {@code String} value or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "exit":
+			{
+				final Instance world = npc.getInstanceWorld();
+				if (world == null)
+				{
+					return null;
+				}
+				
+				world.ejectPlayer(player);
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific timer events for the Pailaka Rune Castle instance.<br>
+	 * It manages wave progression and monster spawning.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -119,7 +163,7 @@ public class PailakaRuneCastle extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getAliveNpcs(Monster.class).isEmpty())
@@ -130,7 +174,7 @@ public class PailakaRuneCastle extends InstanceScript
 						case 1:
 						case 2:
 						{
-							startQuestTimer("SPAWN_NEXT_WAVE", 20000, null, player, false);
+							startScriptTimer("SPAWN_NEXT_WAVE", 20000, player, false);
 							break;
 						}
 						case 3:
@@ -150,10 +194,10 @@ public class PailakaRuneCastle extends InstanceScript
 					}
 					
 					world.incStatus();
-					return null;
+					return;
 				}
 				
-				startQuestTimer("WAVE_DEFEATED_CHECK", 5000, null, player, false);
+				startScriptTimer("WAVE_DEFEATED_CHECK", 5000, player, false);
 				break;
 			}
 			case "SPAWN_NEXT_WAVE":
@@ -161,7 +205,7 @@ public class PailakaRuneCastle extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				List<Npc> monsters = new ArrayList<>();
@@ -204,9 +248,8 @@ public class PailakaRuneCastle extends InstanceScript
 					}
 				}
 				
-				cancelQuestTimer("FORCE_NEXT_WAVE", null, player);
-				startQuestTimer("FORCE_NEXT_WAVE", 480000, null, player, false); // 8 minutes
-				startQuestTimer("WAVE_DEFEATED_CHECK", 1000, null, player, false);
+				startScriptTimer("FORCE_NEXT_WAVE", 480000, player, false); // 8 minutes
+				startScriptTimer("WAVE_DEFEATED_CHECK", 1000, player, false);
 				break;
 			}
 			case "FORCE_NEXT_WAVE":
@@ -214,33 +257,27 @@ public class PailakaRuneCastle extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() < 3)
 				{
-					cancelQuestTimer("WAVE_DEFEATED_CHECK", null, player);
+					cancelScriptTimer("WAVE_DEFEATED_CHECK", player);
 					world.incStatus();
-					startQuestTimer("SPAWN_NEXT_WAVE", 1000, null, player, false);
+					startScriptTimer("SPAWN_NEXT_WAVE", 1000, player, false);
 				}
-				break;
-			}
-			case "exit":
-			{
-				final Instance world = npc.getInstanceWorld();
-				if (world == null)
-				{
-					return null;
-				}
-				
-				world.ejectPlayer(player);
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the world status and NPC state.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string representing the name of the HTML file to show, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -263,6 +300,13 @@ public class PailakaRuneCastle extends InstanceScript
 		return "victim-03.html";
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is a manager and enters the instance if it is.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return Returns {@code null} after processing the logic.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -276,6 +320,13 @@ public class PailakaRuneCastle extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It sets the re-entry time for the instance.<br>
+	 * It also starts a timer to spawn the first wave of enemies.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -283,14 +334,23 @@ public class PailakaRuneCastle extends InstanceScript
 		REENETER_HOLDER.put(instance.getTemplateId(), System.currentTimeMillis() + REENTER);
 		
 		// Schedule spawn of first wave
-		startQuestTimer("SPAWN_NEXT_WAVE", 120000, null, player, false); // 2 minutes
+		startScriptTimer("SPAWN_NEXT_WAVE", 120000, player, false); // 2 minutes
 	}
 	
+	/**
+	 * Checks if the group meets the requirements to enter a castle or fort.<br>
+	 * It verifies pledge status and entry restrictions based on the instance type.
+	 * @param group The list of players attempting to enter.
+	 * @param npc The NPC being interacted with.
+	 * @param template The template of the instance being accessed.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean validateConditions(List<Player> group, Npc npc, InstanceTemplate template)
 	{
 		final Player groupLeader = group.get(0);
-		if (template.getId() < 89) // Castle
+		final int templateId = template.getId();
+		if (templateId < 89) // Castle
 		{
 			final Castle castle = npc.getCastle();
 			if (castle == null)
@@ -298,16 +358,16 @@ public class PailakaRuneCastle extends InstanceScript
 				showHtmlFile(groupLeader, "noProperPledge.html");
 				return false;
 			}
-			else if (REENETER_HOLDER.containsKey(template.getId()))
+			else if (REENETER_HOLDER.containsKey(templateId))
 			{
-				final long time = REENETER_HOLDER.get(template.getId());
+				final long time = REENETER_HOLDER.get(templateId);
 				if (time > System.currentTimeMillis())
 				{
 					showHtmlFile(groupLeader, "enterRestricted.html");
 					return false;
 				}
 				
-				REENETER_HOLDER.remove(template.getId());
+				REENETER_HOLDER.remove(templateId);
 			}
 		}
 		else // Fort
@@ -328,22 +388,27 @@ public class PailakaRuneCastle extends InstanceScript
 				showHtmlFile(groupLeader, "noCastleContract.html");
 				return false;
 			}
-			else if (REENETER_HOLDER.containsKey(template.getId()))
+			else if (REENETER_HOLDER.containsKey(templateId))
 			{
-				final long time = REENETER_HOLDER.get(template.getId());
+				final long time = REENETER_HOLDER.get(templateId);
 				if (time > System.currentTimeMillis())
 				{
 					showHtmlFile(groupLeader, "enterRestricted.html");
 					return false;
 				}
 				
-				REENETER_HOLDER.remove(template.getId());
+				REENETER_HOLDER.remove(templateId);
 			}
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * This is the entry point for the {@code PailakaRuneCastle} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PailakaRuneCastle();

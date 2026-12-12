@@ -13,18 +13,18 @@ CREATE TABLE IF NOT EXISTS `clanhall` (
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO `clanhall` VALUES
-('22','Moonstone Hall','0','500000','Clan hall located in the Town of Gludio','Gludio','0','2','0'),
-('23','Onyx Hall','0','500000','Clan hall located in the Town of Gludio','Gludio','0','2','0'),
-('24','Topaz Hall','0','500000','Clan hall located in the Town of Gludio','Gludio','0','2','0'),
-('25','Ruby Hall','0','500000','Clan hall located in the Town of Gludio','Gludio','0','2','0'),
-('26','Crystal Hall','0','500000','Clan hall located in Gludin Village','Gludin','0','2','0'),
-('27','Onyx Hall','0','500000','Clan hall located in Gludin Village','Gludin','0','2','0'),
-('28','Sapphire Hall','0','500000','Clan hall located in Gludin Village','Gludin','0','2','0'),
-('29','Moonstone Hall','0','500000','Clan hall located in Gludin Village','Gludin','0','2','0'),
-('30','Emerald Hall','0','500000','Clan hall located in Gludin Village','Gludin','0','2','0'),
-('31','The Atramental Barracks','0','200000','Clan hall located in the Town of Dion','Dion','0','1','0'),
-('32','The Scarlet Barracks','0','200000','Clan hall located in the Town of Dion','Dion','0','1','0'),
-('33','The Viridian Barracks','0','200000','Clan hall located in the Town of Dion','Dion','0','1','0');
+('22','Moonstone Hall','0','100000','Clan hall located in the Town of Gludio','Gludio','0','2','0'),
+('23','Onyx Hall','0','100000','Clan hall located in the Town of Gludio','Gludio','0','2','0'),
+('24','Topaz Hall','0','100000','Clan hall located in the Town of Gludio','Gludio','0','2','0'),
+('25','Ruby Hall','0','100000','Clan hall located in the Town of Gludio','Gludio','0','2','0'),
+('26','Crystal Hall','0','100000','Clan hall located in Gludin Village','Gludin','0','2','0'),
+('27','Onyx Hall','0','100000','Clan hall located in Gludin Village','Gludin','0','2','0'),
+('28','Sapphire Hall','0','100000','Clan hall located in Gludin Village','Gludin','0','2','0'),
+('29','Moonstone Hall','0','100000','Clan hall located in Gludin Village','Gludin','0','2','0'),
+('30','Emerald Hall','0','100000','Clan hall located in Gludin Village','Gludin','0','2','0'),
+('31','The Atramental Barracks','0','100000','Clan hall located in the Town of Dion','Dion','0','1','0'),
+('32','The Scarlet Barracks','0','100000','Clan hall located in the Town of Dion','Dion','0','1','0'),
+('33','The Viridian Barracks','0','100000','Clan hall located in the Town of Dion','Dion','0','1','0');
 -- ('36','The Golden Chamber','0','1000000','Clan hall located in the Town of Aden','Aden','0','3','0'),
 -- ('37','The Silver Chamber','0','1000000','Clan hall located in the Town of Aden','Aden','0','3','0'),
 -- ('38','The Mithril Chamber','0','1000000','Clan hall located in the Town of Aden','Aden','0','3','0'),

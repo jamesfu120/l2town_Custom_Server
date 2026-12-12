@@ -45,7 +45,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Anakim Manager AI - version 2023
+ * This class handles the artificial intelligence for the {@code Anakim} boss.<br>
+ * It manages combat behaviors, skill usage, and special mechanics during encounters.
  * @author Notorion
  */
 public class Anakim extends Script
@@ -103,6 +104,12 @@ public class Anakim extends Script
 	private final Map<Npc, Integer> _hitCounter = new ConcurrentHashMap<>();
 	private long _lastHitTime = 0;
 	
+	/**
+	 * Initializes the {@code Anakim} boss logic.<br>
+	 * Registers all necessary talk IDs and NPC interactions.<br>
+	 * Sets up event listeners for attacks, kills, and skills.<br>
+	 * Checks the current status of the boss to handle respawning or unlocking.
+	 */
 	public Anakim()
 	{
 		addTalkId(EXIST_CUBIC, ANAKIM_CUBIC);
@@ -126,7 +133,7 @@ public class Anakim extends Script
 			final long delay = respawnTime - System.currentTimeMillis();
 			if (delay > 0)
 			{
-				startQuestTimer("unlock_anakim", delay, null, null);
+				startScriptTimer("unlock_anakim", delay);
 			}
 			else
 			{
@@ -139,30 +146,45 @@ public class Anakim extends Script
 		}
 	}
 	
-	private void spawnAnakim()
-	{
-		GrandBossManager.getInstance().setStatus(ANAKIM, ALIVE);
-		
-		if ((_anakimBoss != null) && !_anakimBoss.isDead())
-		{
-			return;
-		}
-		
-		_anakimBoss = addSpawn(ANAKIM, SPAWN_LOC, false, 0);
-		GrandBossManager.getInstance().addBoss((GrandBoss) _anakimBoss);
-		
-		// Immobilize Boss
-		_anakimBoss.setRandomWalking(false);
-		_anakimBoss.setRandomAnimation(false);
-		
-		applyInitialBarrier(_anakimBoss);
-		
-		_lastAction = System.currentTimeMillis();
-		startQuestTimer("check_activity_task", 60000, null, null);
-	}
-	
+	/**
+	 * Handles specific game events for the Anakim boss.<br>
+	 * This method processes the cancellation of the boss timers and the return of a player to town.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "cancel_timers":
+			{
+				cancelScriptTimer("check_activity_task");
+				cancelScriptTimers("END_VULNERABILITY");
+				cancelScriptTimers("END_TIMED_BARRIER");
+				break;
+			}
+			case "exist":
+			{
+				player.teleToLocation(TeleportWhereType.TOWN);
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Anakim boss.<br>
+	 * This method unlocks the boss, checks its activity and reapplies the barriers.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -192,7 +214,7 @@ public class Anakim extends Script
 						manageMinions(_anakimBoss);
 					}
 					
-					startQuestTimer("check_activity_task", 60000, null, null);
+					startScriptTimer("check_activity_task", 60000);
 				}
 				break;
 			}
@@ -212,23 +234,42 @@ public class Anakim extends Script
 				}
 				break;
 			}
-			case "cancel_timers":
-			{
-				cancelQuestTimer("check_activity_task", null, null);
-				cancelQuestTimers("END_VULNERABILITY");
-				cancelQuestTimers("END_TIMED_BARRIER");
-				break;
-			}
-			case "exist":
-			{
-				player.teleToLocation(TeleportWhereType.TOWN);
-				break;
-			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Spawns the Anakim boss into the game world.<br>
+	 * This method initializes the boss state and adds it to the {@code GrandBossManager}.<br>
+	 * It also applies the initial barrier and starts the activity timer.
+	 */
+	private void spawnAnakim()
+	{
+		GrandBossManager.getInstance().setStatus(ANAKIM, ALIVE);
+		
+		if ((_anakimBoss != null) && !_anakimBoss.isDead())
+		{
+			return;
+		}
+		
+		_anakimBoss = addSpawn(ANAKIM, SPAWN_LOC, false, 0);
+		GrandBossManager.getInstance().addBoss((GrandBoss) _anakimBoss);
+		
+		// Immobilize Boss
+		_anakimBoss.setRandomWalking(false);
+		_anakimBoss.setRandomAnimation(false);
+		
+		applyInitialBarrier(_anakimBoss);
+		
+		_lastAction = System.currentTimeMillis();
+		startScriptTimer("check_activity_task", 60000);
+	}
+	
+	/**
+	 * Handles the movement of minions within the boss zone.<br>
+	 * It checks for all living NPCs in the area.<br>
+	 * If an NPC is a minion, it teleports them to a random location near the boss.
+	 * @param boss The {@code Npc} instance representing the boss.
+	 */
 	private void manageMinions(Npc boss)
 	{
 		if (BOSS_ZONE == null)
@@ -252,6 +293,13 @@ public class Anakim extends Script
 		}
 	}
 	
+	/**
+	 * Resets the {@code Anakim} boss to its initial state.<br>
+	 * This method restores health and mana for the {@code Npc}.<br>
+	 * It teleports the boss back to its spawn location and clears all active effects.<br>
+	 * All players in the boss zone are teleported away during this process.
+	 * @param npc The {@code Npc} instance of the boss to reset.
+	 */
 	private void resetAnakim(Npc npc)
 	{
 		if (GrandBossManager.getInstance().getStatus(ANAKIM) != ALIVE)
@@ -282,9 +330,17 @@ public class Anakim extends Script
 		
 		applyInitialBarrier(npc);
 		_lastAction = System.currentTimeMillis();
-		startQuestTimer("check_activity_task", 60000, null, null);
+		startScriptTimer("check_activity_task", 60000);
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks for party requirements and level constraints before teleporting players.<br>
+	 * This method also manages the spawning of the boss based on current status.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML message to display, or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -297,12 +353,27 @@ public class Anakim extends Script
 		return super.onTalk(npc, player);
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the specific HTML file associated with that NPC.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML message.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for zone boundaries and handles specific boss mechanics.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -378,6 +449,14 @@ public class Anakim extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning new entities and updating boss statuses.<br>
+	 * It manages quest timers and respawn data based on which entity died.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -395,12 +474,22 @@ public class Anakim extends Script
 			info.set("respawn_time", respawnTime);
 			GrandBossManager.getInstance().setStatSet(ANAKIM, info);
 			
-			startQuestTimer("unlock_anakim", respawnTime - System.currentTimeMillis(), null, null);
+			startScriptTimer("unlock_anakim", respawnTime - System.currentTimeMillis());
 			
 			_anakimBoss = null;
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} casts a specific {@code Skill}.<br>
+	 * This method checks if the caster is a minion and triggers aggro behavior.<br>
+	 * It forces the minion to target the {@code Player} if certain conditions are met.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A collection of {@code WorldObject} entities targeted by the skill.
+	 * @param isPet Whether the action was performed by a pet.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isPet)
 	{
@@ -423,6 +512,12 @@ public class Anakim extends Script
 		}
 	}
 	
+	/**
+	 * Sets up the initial barrier state for a specific {@code Npc}.<br>
+	 * This method clears existing barriers and makes the entity invulnerable.<br>
+	 * It also applies the required skill effects and resets internal counters.
+	 * @param npc The {@code Npc} instance to receive the initial barrier.
+	 */
 	private void applyInitialBarrier(Npc npc)
 	{
 		cleanBarriers(npc);
@@ -437,10 +532,16 @@ public class Anakim extends Script
 			barrier.applyEffects(npc, npc);
 		}
 		
-		cancelQuestTimer("END_VULNERABILITY", npc, null);
-		cancelQuestTimer("END_TIMED_BARRIER", npc, null);
+		cancelScriptTimer("END_VULNERABILITY", npc);
+		cancelScriptTimer("END_TIMED_BARRIER", npc);
 	}
 	
+	/**
+	 * Applies a timed barrier effect to the specified {@code Npc}.<br>
+	 * This method clears previous barriers and sets the NPC to an invulnerable state.<br>
+	 * It also starts a quest timer to manage the duration of the barrier.
+	 * @param npc The {@code Npc} instance to receive the timed barrier.
+	 */
 	private void applyTimedBarrier(Npc npc)
 	{
 		cleanBarriers(npc);
@@ -455,9 +556,15 @@ public class Anakim extends Script
 			barrier.applyEffects(npc, npc);
 		}
 		
-		startQuestTimer("END_TIMED_BARRIER", TIME_BARRIER_LIMIT, npc, null);
+		startScriptTimer("END_TIMED_BARRIER", TIME_BARRIER_LIMIT, npc);
 	}
 	
+	/**
+	 * Removes all active barriers from the {@code Npc}.<br>
+	 * Sets the boss to a vulnerable state by disabling invulnerability.<br>
+	 * Resets internal counters and starts a timer for the vulnerability period.
+	 * @param npc The {@code Npc} instance to modify.
+	 */
 	private void enterVulnerableState(Npc npc)
 	{
 		cleanBarriers(npc);
@@ -466,9 +573,14 @@ public class Anakim extends Script
 		_hitCounter.put(npc, 0);
 		
 		npc.setInvul(false);
-		startQuestTimer("END_VULNERABILITY", TIME_VULNERABLE, npc, null);
+		startScriptTimer("END_VULNERABILITY", TIME_VULNERABLE, npc);
 	}
 	
+	/**
+	 * Removes active barrier effects from the {@code Npc}.<br>
+	 * This method stops specific skill effects and sets invulnerability to {@code false}.
+	 * @param npc The {@code Npc} instance to clean.
+	 */
 	private void cleanBarriers(Npc npc)
 	{
 		final Skill initialSkill = BARRIER_INITIAL.getSkill();
@@ -486,7 +598,12 @@ public class Anakim extends Script
 		npc.setInvul(false);
 	}
 	
-	// Respawns every Friday at 20:00.
+	/**
+	 * Calculates the timestamp for the next scheduled respawn.<br>
+	 * The boss is set to appear every Friday at 20:00.<br>
+	 * It checks if the time has already passed and moves to the following week if necessary.
+	 * @return The system time in milliseconds for the next spawn event.
+	 */
 	private long getNextRespawnTime()
 	{
 		// Set to Friday 20:00
@@ -505,6 +622,11 @@ public class Anakim extends Script
 		return nextSpawn.getTimeInMillis();
 	}
 	
+	/**
+	 * This is the entry point for the {@code Anakim} class.<br>
+	 * It initializes a new instance of the {@code Anakim} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Anakim();

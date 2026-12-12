@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Shadai AI.
+ * This class defines the artificial intelligence behavior for the {@code Shadai} NPC.<br>
+ * It handles the logic and actions performed by this entity within the game world.
  * @author GKR
  */
 public class Shadai extends Script
@@ -35,24 +36,37 @@ public class Shadai extends Script
 	private static final Location DAY_COORDS = new Location(16882, 238952, 9776);
 	private static final Location NIGHT_COORDS = new Location(9064, 253037, -1928);
 	
+	/**
+	 * Initializes a new instance of the {@code Shadai} class.<br>
+	 * This constructor registers the NPC spawn ID for this script.
+	 */
 	public Shadai()
 	{
 		addSpawnId(SHADAI);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Shadai} NPC.<br>
+	 * This method checks if the NPC needs to move based on the current time of day.<br>
+	 * It validates the position and teleports the NPC if it is out of bounds.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("VALIDATE_POS") && (npc != null))
 		{
 			Location coords = DAY_COORDS;
 			boolean mustRevalidate = false;
-			if ((npc.getX() != NIGHT_COORDS.getX()) && GameTimeTaskManager.getInstance().isNight())
+			final int npcX = npc.getX();
+			if ((npcX != NIGHT_COORDS.getX()) && GameTimeTaskManager.getInstance().isNight())
 			{
 				coords = NIGHT_COORDS;
 				mustRevalidate = true;
 			}
-			else if ((npc.getX() != DAY_COORDS.getX()) && !GameTimeTaskManager.getInstance().isNight())
+			else if ((npcX != DAY_COORDS.getX()) && !GameTimeTaskManager.getInstance().isNight())
 			{
 				mustRevalidate = true;
 			}
@@ -63,13 +77,16 @@ public class Shadai extends Script
 				npc.teleToLocation(coords);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is first created.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("VALIDATE_POS", 60000, npc, null, true);
+		startScriptTimer("VALIDATE_POS", 60000, npc, true);
 	}
 }

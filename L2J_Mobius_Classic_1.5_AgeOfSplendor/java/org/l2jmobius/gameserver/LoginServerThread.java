@@ -82,8 +82,8 @@ import org.l2jmobius.gameserver.network.serverpackets.LoginFail;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Handles communication between the game server and login server.<br>
- * Manages player authentication, server status updates and various administrative functions.
+ * Handles communication between the game server and the login server.<br>
+ * Manages player authentication, server status updates, and various administrative functions.
  */
 public class LoginServerThread extends Thread
 {
@@ -120,6 +120,11 @@ public class LoginServerThread extends Thread
 	private int _status;
 	private String _serverName;
 	
+	/**
+	 * Initializes the {@code LoginServerThread} with configuration settings.<br>
+	 * This constructor sets up network ports, hostnames, and server identification.<br>
+	 * It reads values from the {@code ServerConfig} class.
+	 */
 	protected LoginServerThread()
 	{
 		super("LoginServerThread");
@@ -296,7 +301,7 @@ public class LoginServerThread extends Thread
 							final List<String> playerList = new ArrayList<>();
 							for (Player player : World.getPlayers())
 							{
-								if (!player.isInOfflineMode())
+								if (!player.getOfflineMode().isEnabled())
 								{
 									playerList.add(player.getAccountName());
 								}
@@ -415,10 +420,11 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Adds waiting client and sends authentication request to login server.
-	 * @param accountName the account name
-	 * @param client the game client
-	 * @param key the session key
+	 * Adds a new client to the waiting list.<br>
+	 * Sends an authentication request to the specified client.
+	 * @param accountName The name of the account attempting to log in.
+	 * @param client The {@code GameClient} instance for the connecting user.
+	 * @param key The {@code SessionKey} used for secure communication.
 	 */
 	public void addWaitingClientAndSendRequest(String accountName, GameClient client, SessionKey key)
 	{
@@ -431,8 +437,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Removes waiting client from authentication queue.
-	 * @param client the game client to remove
+	 * Removes a specific client from the waiting list.<br>
+	 * This method searches for the {@code GameClient} in the internal collection.<br>
+	 * If found, it removes the associated {@code WaitingClient} object.
+	 * @param client The {@code GameClient} to be removed from the queue.
 	 */
 	public void removeWaitingClient(GameClient client)
 	{
@@ -456,8 +464,9 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends logout notification for specified account.
-	 * @param account the account name
+	 * Sends a logout packet to the specified account.<br>
+	 * This method removes the player from the active session and disconnects them.
+	 * @param account The {@code String} name of the account to log out.
 	 */
 	public void sendLogout(String account)
 	{
@@ -476,10 +485,13 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Adds game server login entry for account tracking.
-	 * @param account the account name
-	 * @param client the game client
-	 * @return true if account was not already logged in, false otherwise
+	 * Registers a player's connection to the game server.<br>
+	 * This method maps an account name to its corresponding {@code GameClient}.<br>
+	 * It returns {@code true} if the registration was successful.<br>
+	 * It returns {@code false} if the account is already registered.
+	 * @param account The unique identifier for the player's account.
+	 * @param client The {@code GameClient} instance associated with this connection.
+	 * @return {@code true} if the account was added, or {@code false} otherwise.
 	 */
 	public boolean addGameServerLogin(String account, GameClient client)
 	{
@@ -487,9 +499,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends access level change notification to login server.
-	 * @param account the account name
-	 * @param level the new access level
+	 * Sends a packet to update the access level for a specific account.<br>
+	 * This method notifies the client of the new permission level.
+	 * @param account The unique identifier for the user account.
+	 * @param level The new integer value representing the access level.
 	 */
 	public void sendAccessLevel(String account, int level)
 	{
@@ -497,9 +510,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends client trace route information to login server.
-	 * @param account the account name
-	 * @param address the trace route addresses (5 hops)
+	 * Sends a traceroute packet to a specific client.<br>
+	 * This method notifies the player of their network path.
+	 * @param account The unique identifier for the player account.
+	 * @param address An array containing the IP addresses to trace.
 	 */
 	public void sendClientTracert(String account, String[] address)
 	{
@@ -507,10 +521,12 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends mail notification to login server.
-	 * @param account the account name
-	 * @param mailId the mail identifier
-	 * @param args additional mail arguments
+	 * Sends a mail packet to a specific player.<br>
+	 * This method uses the provided account and mail ID to construct the message.<br>
+	 * Any additional arguments are included in the mail content.
+	 * @param account The unique identifier for the player's account.
+	 * @param mailId The unique identifier for the specific mail template.
+	 * @param args Variable arguments used to populate data within the mail template.
 	 */
 	public void sendMail(String account, String mailId, String... args)
 	{
@@ -518,10 +534,11 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends temporary ban notification to login server.
-	 * @param account the account name
-	 * @param ip the IP address to ban
-	 * @param time the ban duration in milliseconds
+	 * Sends a temporary ban notification to the specified account.<br>
+	 * This method creates and sends a {@code TempBan} packet.
+	 * @param account The name of the account to notify.
+	 * @param ip The IP address associated with the ban.
+	 * @param time The duration of the ban in milliseconds.
 	 */
 	public void sendTempBan(String account, String ip, long time)
 	{
@@ -529,9 +546,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Converts hex byte array to hexadecimal string representation.
-	 * @param hex the hex byte array
-	 * @return the hex string
+	 * Converts a byte array into its hexadecimal string representation.<br>
+	 * This method uses {@code BigInteger} to perform the conversion.
+	 * @param hex The byte array containing the data to convert.
+	 * @return A string representing the hexadecimal value.
 	 */
 	private String hexToString(byte[] hex)
 	{
@@ -539,8 +557,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Forcibly kicks player from the game server.
-	 * @param account the account name to kick
+	 * Disconnects a player from the game server.<br>
+	 * This method is used when an account is logged into multiple places.<br>
+	 * It saves the character data and closes the connection.
+	 * @param account The unique identifier of the account to kick.
 	 */
 	private void doKickPlayer(String account)
 	{
@@ -571,8 +591,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Retrieves character count and deletion times for specified account.
-	 * @param account the account name
+	 * Retrieves the number of characters associated with an account.<br>
+	 * It also identifies any characters scheduled for deletion.<br>
+	 * The results are sent back to the client using a {@code ReplyCharacters} packet.
+	 * @param account The name of the account to check.
 	 */
 	private void getCharsOnServer(String account)
 	{
@@ -605,8 +627,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends packet to login server with proper encryption and checksums.
-	 * @param packet the packet to send
+	 * Sends a {@code SimpleWritablePacket} to the connected client.<br>
+	 * This method handles padding, checksum calculation, and encryption.<br>
+	 * It ensures the data is properly formatted before writing to the output stream.
+	 * @param packet The {@code SimpleWritablePacket} to be sent.
 	 */
 	private void sendPacket(SimpleWritablePacket packet)
 	{
@@ -659,8 +683,9 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sets maximum player count and notifies login server.
-	 * @param maxPlayer the maximum player count
+	 * Sets the maximum number of players allowed on the server.<br>
+	 * This method updates the internal limit and notifies clients.
+	 * @param maxPlayer The new maximum player count.
 	 */
 	public void setMaxPlayer(int maxPlayer)
 	{
@@ -669,8 +694,8 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Gets current maximum player count.
-	 * @return the maximum player count
+	 * Retrieves the maximum number of players allowed on the server.
+	 * @return The current value for {@code maxPlayer}.
 	 */
 	public int getMaxPlayer()
 	{
@@ -678,9 +703,11 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends server status update to login server.
-	 * @param id the status attribute identifier
-	 * @param value the status value
+	 * Sends a status update to the client.<br>
+	 * This method creates a {@code ServerStatus} object with a specific attribute.<br>
+	 * It then transmits that packet to the connected user.
+	 * @param id The unique identifier for the status attribute.
+	 * @param value The numerical value associated with the status attribute.
 	 */
 	public void sendServerStatus(int id, int value)
 	{
@@ -690,7 +717,9 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends server type configuration to login server.
+	 * Sends the server type information to the client.<br>
+	 * This method retrieves the {@code SERVER_LIST_TYPE} from {@code ServerConfig}.<br>
+	 * It then wraps this value in a {@code ServerStatus} object and sends it as a packet.
 	 */
 	public void sendServerType()
 	{
@@ -700,11 +729,12 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sends password change request to login server.
-	 * @param accountName the account name
-	 * @param charName the character name
-	 * @param oldpass the current password
-	 * @param newpass the new password
+	 * Sends a password change request to the client.<br>
+	 * This method creates and sends a {@code ChangePassword} packet.
+	 * @param accountName The name of the user account.
+	 * @param charName The name of the character.
+	 * @param oldpass The current password for verification.
+	 * @param newpass The new password to be set.
 	 */
 	public void sendChangePassword(String accountName, String charName, String oldpass, String newpass)
 	{
@@ -712,8 +742,9 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Gets current server status.
-	 * @return the server status code
+	 * Retrieves the current status of the server.<br>
+	 * This value represents the operational state of the instance.
+	 * @return The current server status as an {@code int}.
 	 */
 	public int getServerStatus()
 	{
@@ -721,8 +752,9 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Gets server status as human-readable string.
-	 * @return the status string representation
+	 * Retrieves the human-readable status message.<br>
+	 * This method looks up the string associated with the current {@code _status}.
+	 * @return A {@code String} representing the current server status.
 	 */
 	public String getStatusString()
 	{
@@ -730,8 +762,9 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Gets registered server name.
-	 * @return the server name
+	 * Retrieves the name of the game server.<br>
+	 * This value is used to identify the current instance.
+	 * @return The {@code String} name of the server.
 	 */
 	public String getServerName()
 	{
@@ -739,8 +772,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Sets server status and notifies login server.
-	 * @param status the new server status
+	 * Updates the current operational status of the server.<br>
+	 * This method sends the new status to the server list.<br>
+	 * It validates that the provided value is a valid {@code ServerStatus}.
+	 * @param status The new status code to apply.
 	 */
 	public void setServerStatus(int status)
 	{
@@ -765,9 +800,10 @@ public class LoginServerThread extends Thread
 	}
 	
 	/**
-	 * Gets game client for specified account name.
-	 * @param name the account name
-	 * @return the game client or null if not found
+	 * Retrieves a {@code GameClient} based on the provided account name.<br>
+	 * This method looks up the client in the current server's active accounts map.
+	 * @param name The unique name of the account to find.
+	 * @return The {@code GameClient} associated with the name, or {@code null} if not found.
 	 */
 	public GameClient getClient(String name)
 	{
@@ -816,6 +852,11 @@ public class LoginServerThread extends Thread
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code LoginServerThread}.<br>
+	 * This method provides a global access point to the login server thread.
+	 * @return The active {@code LoginServerThread} instance.
+	 */
 	public static LoginServerThread getInstance()
 	{
 		return SingletonHolder.INSTANCE;

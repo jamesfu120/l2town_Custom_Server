@@ -23,22 +23,42 @@ package org.l2jmobius.gameserver.entity.itemcontainer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
 
+/**
+ * Represents a container that imposes specific penalties on its contents.<br>
+ * This class is used to manage items that are restricted or affected by special rules.<br>
+ * It extends {@code ItemContainer} to provide specialized behavior for penalized items.
+ */
 public class ItemPenalty extends ItemContainer
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ItemPenalty} instance for a specific player.<br>
+	 * This constructor initializes the owner and restores the container state.
+	 * @param player The {@code Player} who owns this penalty container.
+	 */
 	public ItemPenalty(Player player)
 	{
 		_player = player;
 		restore();
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who owns this penalty.<br>
+	 * This method returns the owner associated with the {@code ItemPenalty}.
+	 * @return the {@code Player} object that owns this container.
+	 */
 	@Override
 	public Player getOwner()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Returns the default location for this penalty.<br>
+	 * This method identifies where the item is stored by default.
+	 * @return the {@code ItemLocation} representing a penalty.
+	 */
 	@Override
 	protected ItemLocation getBaseLocation()
 	{

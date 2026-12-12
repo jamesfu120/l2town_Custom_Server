@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.instance.Shuttle;
 
 /**
+ * Manages the logic and movement of {@code Shuttle} entities.<br>
+ * This class handles the background processing for shuttle operations using a {@code Runnable} task.
  * @author UnAfraid
  */
 public class ShuttleEngine implements Runnable
@@ -38,6 +40,12 @@ public class ShuttleEngine implements Runnable
 	private final Door _door1;
 	private final Door _door2;
 	
+	/**
+	 * Initializes a new {@code ShuttleEngine} instance.<br>
+	 * This constructor sets up the shuttle and its associated doors.
+	 * @param data The holder containing configuration data for the shuttle.
+	 * @param shuttle The {@code Shuttle} entity to be managed by this engine.
+	 */
 	public ShuttleEngine(ShuttleDataHolder data, Shuttle shuttle)
 	{
 		_shuttle = shuttle;

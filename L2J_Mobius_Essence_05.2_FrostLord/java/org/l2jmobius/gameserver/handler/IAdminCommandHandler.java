@@ -22,6 +22,11 @@ package org.l2jmobius.gameserver.handler;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Defines the standard operations for handling administrative commands.<br>
+ * This interface allows {@code Player} objects to execute restricted actions via chat or console.<br>
+ * Implementations should handle command parsing and execution logic.
+ */
 public interface IAdminCommandHandler
 {
 	/**

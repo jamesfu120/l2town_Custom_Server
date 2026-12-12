@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the relic system related configurations.
+ * This class loads all configuration settings related to the relic system.<br>
+ * It provides access to data used by {@code RelicSystem} components.
  * @author Mobius
  */
 public class RelicSystemConfig
@@ -40,6 +41,11 @@ public class RelicSystemConfig
 	public static int RELIC_UNCONFIRMED_TIME_LIMIT;
 	public static int RELIC_GUARANTEED_COMPOUND_LIMIT;
 	
+	/**
+	 * Loads the relic system configurations from the configuration file.<br>
+	 * This method populates all static variables with values defined in {@code RELIC_SYSTEM_CONFIG_FILE}.<br>
+	 * It also parses item holders and clears existing lists before adding new data.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(RELIC_SYSTEM_CONFIG_FILE);

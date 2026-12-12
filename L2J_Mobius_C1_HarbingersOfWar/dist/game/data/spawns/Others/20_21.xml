@@ -1,254 +1,1599 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="dg_20_21_03f_004">
+		<npc id="29009" x="17579" y="112644" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29011" x="17911" y="112632" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29010" x="17581" y="112948" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Validus -->
+		<npc id="29009" x="17913" y="112936" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29013" x="18145" y="112725" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Premo -->
+		<npc id="29011" x="18147" y="113029" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29009" x="18428" y="112847" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29011" x="18430" y="113158" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29010" x="17292" y="112736" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Validus -->
+		<npc id="29009" x="17294" y="113040" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29013" x="17013" y="112858" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Premo -->
+		<npc id="29011" x="17015" y="113162" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29009" x="16747" y="112705" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29011" x="16749" y="113009" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29010" x="18676" y="112729" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Validus -->
+		<npc id="29009" x="18678" y="113040" z="-6592" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+	</spawn>
+	<spawn name="dg_20_21_03f_004_02">
+		<npc id="29011" x="17637" y="112581" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29009" x="17822" y="112576" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29012" x="17492" y="112583" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Perum -->
+		<npc id="29011" x="17957" y="112564" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29009" x="17432" y="112679" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29012" x="18051" y="112636" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Perum -->
+		<npc id="29011" x="17729" y="112680" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+	</spawn>
+	<spawn name="dg_20_21_03f_005">
+		<npc id="29009" x="17558" y="112298" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29012" x="17876" y="112293" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Perum -->
+		<npc id="29011" x="17490" y="112160" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29009" x="17738" y="112190" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29012" x="17936" y="112164" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Perum -->
+		<npc id="29011" x="18114" y="112236" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+		<npc id="29009" x="17365" y="112232" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Dicor -->
+		<npc id="29012" x="17620" y="112072" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Perum -->
+		<npc id="29011" x="17843" y="112070" z="-6576" heading="0" respawnTime="10800sec" /> <!-- Susceptor -->
+	</spawn>
+	<spawn name="20_21_Mob01">
+		<territories>
+			<territory name="20_21_Mob01" minZ="-3823" maxZ="-3523">
+				<node x="10123" y="123454" />
+				<node x="20863" y="126958" />
+				<node x="19759" y="128226" />
+				<node x="8967" y="127294" />
+				<node x="7271" y="125630" />
+			</territory>
+		</territories>
+		<npc id="20205" count="3" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20225" count="8" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="3" respawnTime="90sec" /> <!-- Gray Ant -->
+	</spawn>
+	<spawn name="20_21_Mob02">
+		<territories>
+			<territory name="20_21_Mob02" minZ="-3790" maxZ="-3490">
+				<node x="2790" y="116523" />
+				<node x="4298" y="115335" />
+				<node x="10062" y="123387" />
+				<node x="7194" y="125495" />
+				<node x="3182" y="122027" />
+			</territory>
+		</territories>
+		<npc id="20205" count="3" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20225" count="8" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="3" respawnTime="90sec" /> <!-- Gray Ant -->
+	</spawn>
+	<spawn name="20_21_Mob03">
+		<territories>
+			<territory name="20_21_Mob03" minZ="-3840" maxZ="-3440">
+				<node x="12402" y="121969" />
+				<node x="24542" y="122793" />
+				<node x="20874" y="126857" />
+				<node x="10222" y="123429" />
+			</territory>
+		</territories>
+		<npc id="20225" count="5" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="6" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob04">
+		<territories>
+			<territory name="20_21_Mob04" minZ="-3875" maxZ="-3575">
+				<node x="4439" y="115468" />
+				<node x="7463" y="113272" />
+				<node x="12351" y="121988" />
+				<node x="10143" y="123424" />
+			</territory>
+		</territories>
+		<npc id="20225" count="5" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="6" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob05">
+		<territories>
+			<territory name="20_21_Mob05" minZ="-3802" maxZ="-3402">
+				<node x="19746" y="128531" />
+				<node x="24474" y="123443" />
+				<node x="28662" y="126555" />
+				<node x="27070" y="128483" />
+			</territory>
+		</territories>
+		<npc id="20225" count="7" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="4" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob06">
+		<territories>
+			<territory name="20_21_Mob06" minZ="-3805" maxZ="-3005">
+				<node x="30554" y="122820" />
+				<node x="32410" y="124012" />
+				<node x="32406" y="127136" />
+				<node x="28786" y="126788" />
+				<node x="29190" y="124580" />
+			</territory>
+		</territories>
+		<npc id="20225" count="2" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="2" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="5" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob07">
+		<territories>
+			<territory name="20_21_Mob07" minZ="-3796" maxZ="-3396">
+				<node x="26546" y="115281" />
+				<node x="31282" y="114473" />
+				<node x="30574" y="122689" />
+				<node x="28774" y="121973" />
+				<node x="25142" y="119901" />
+			</territory>
+		</territories>
+		<npc id="20226" count="2" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="5" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+		<npc id="20157" count="6" respawnTime="90sec" /> <!-- Marsh Stakato -->
+	</spawn>
+	<spawn name="20_21_Mob08">
+		<territories>
+			<territory name="20_21_Mob08" minZ="-3799" maxZ="-3499">
+				<node x="5560" y="105328" />
+				<node x="9412" y="106340" />
+				<node x="7484" y="113120" />
+				<node x="2788" y="116288" />
+			</territory>
+		</territories>
+		<npc id="20225" count="6" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="4" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob09">
+		<territories>
+			<territory name="20_21_Mob09" minZ="-3751" maxZ="-3251">
+				<node x="6765" y="99377" />
+				<node x="8473" y="99545" />
+				<node x="5873" y="103933" />
+				<node x="4957" y="102949" />
+				<node x="5249" y="99945" />
+			</territory>
+		</territories>
+		<npc id="20225" count="2" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="2" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob10">
+		<territories>
+			<territory name="20_21_Mob10" minZ="-3789" maxZ="-3339">
+				<node x="11167" y="100746" />
+				<node x="15367" y="100638" />
+				<node x="9711" y="106318" />
+			</territory>
+		</territories>
+		<npc id="20226" count="3" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="2" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+		<npc id="20157" count="3" respawnTime="90sec" /> <!-- Marsh Stakato -->
+	</spawn>
+	<spawn name="20_21_Mob11">
+		<territories>
+			<territory name="20_21_Mob11" minZ="-3818" maxZ="-3418">
+				<node x="14630" y="119734" />
+				<node x="25002" y="119914" />
+				<node x="22458" y="122518" />
+				<node x="12478" y="121942" />
+			</territory>
+		</territories>
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+		<npc id="20157" count="5" respawnTime="90sec" /> <!-- Marsh Stakato -->
+		<npc id="20229" count="5" respawnTime="90sec" /> <!-- Stinger Wasp -->
+	</spawn>
+	<spawn name="20_21_Mob12">
+		<territories>
+			<territory name="20_21_Mob12" minZ="-3823" maxZ="-3423">
+				<node x="25428" y="115472" />
+				<node x="26468" y="115300" />
+				<node x="25080" y="119844" />
+				<node x="21348" y="119848" />
+			</territory>
+		</territories>
+		<npc id="20157" count="2" respawnTime="90sec" /> <!-- Marsh Stakato -->
+		<npc id="20229" count="3" respawnTime="90sec" /> <!-- Stinger Wasp -->
+		<npc id="20230" count="3" respawnTime="90sec" /> <!-- Marsh Stakato Worker -->
+	</spawn>
+	<spawn name="20_21_Mob13">
+		<territories>
+			<territory name="20_21_Mob13" minZ="-3796" maxZ="-3496">
+				<node x="26713" y="107057" />
+				<node x="31465" y="109189" />
+				<node x="31261" y="114349" />
+				<node x="25529" y="115413" />
+			</territory>
+		</territories>
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+		<npc id="20157" count="5" respawnTime="90sec" /> <!-- Marsh Stakato -->
+		<npc id="20229" count="3" respawnTime="90sec" /> <!-- Stinger Wasp -->
+		<npc id="20230" count="4" respawnTime="90sec" /> <!-- Marsh Stakato Worker -->
+	</spawn>
+	<spawn name="20_21_Mob14">
+		<territories>
+			<territory name="20_21_Mob14" minZ="-3800" maxZ="-3400">
+				<node x="23844" y="105130" />
+				<node x="26684" y="106870" />
+				<node x="25792" y="112806" />
+				<node x="21584" y="107306" />
+			</territory>
+		</territories>
+		<npc id="20229" count="3" respawnTime="90sec" /> <!-- Stinger Wasp -->
+		<npc id="20230" count="3" respawnTime="90sec" /> <!-- Marsh Stakato Worker -->
+		<npc id="20231" count="6" respawnTime="30sec" /> <!-- Toad Lord -->
+	</spawn>
+	<spawn name="20_21_Mob15">
+		<territories>
+			<territory name="20_21_Mob15" minZ="-3823" maxZ="-3373">
+				<node x="14889" y="101200" />
+				<node x="19129" y="100040" />
+				<node x="23781" y="105124" />
+				<node x="21429" y="107192" />
+				<node x="12329" y="103732" />
+			</territory>
+		</territories>
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+		<npc id="20157" count="6" respawnTime="90sec" /> <!-- Marsh Stakato -->
+		<npc id="20229" count="3" respawnTime="90sec" /> <!-- Stinger Wasp -->
+		<npc id="20230" count="6" respawnTime="30sec" /> <!-- Marsh Stakato Worker -->
+	</spawn>
+	<spawn name="20_21_Mob16">
+		<territories>
+			<territory name="20_21_Mob16" minZ="-3820" maxZ="-3520">
+				<node x="12319" y="103791" />
+				<node x="16839" y="105415" />
+				<node x="7635" y="113007" />
+				<node x="9523" y="106551" />
+			</territory>
+		</territories>
+		<npc id="20157" count="4" respawnTime="90sec" /> <!-- Marsh Stakato -->
+		<npc id="20229" count="6" respawnTime="90sec" /> <!-- Stinger Wasp -->
+		<npc id="20230" count="3" respawnTime="90sec" /> <!-- Marsh Stakato Worker -->
+	</spawn>
+	<spawn name="20_21_Mob17">
+		<territories>
+			<territory name="20_21_Mob17" minZ="-3912" maxZ="-3562">
+				<node x="7564" y="113258" />
+				<node x="10200" y="110950" />
+				<node x="14452" y="119790" />
+				<node x="12404" y="121930" />
+			</territory>
+		</territories>
+		<npc id="20227" count="3" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+		<npc id="20157" count="5" respawnTime="90sec" /> <!-- Marsh Stakato -->
+		<npc id="20229" count="4" respawnTime="90sec" /> <!-- Stinger Wasp -->
+	</spawn>
+	<spawn name="20_21_Mob18">
+		<territories>
+			<territory name="20_21_Mob18" minZ="-3804" maxZ="-3404">
+				<node x="10398" y="110860" />
+				<node x="16862" y="105532" />
+				<node x="21286" y="107404" />
+				<node x="11534" y="113436" />
+			</territory>
+		</territories>
+		<npc id="20230" count="4" respawnTime="90sec" /> <!-- Marsh Stakato Worker -->
+		<npc id="20231" count="6" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20232" count="2" respawnTime="90sec" /> <!-- Marsh Stakato Soldier -->
+		<npc id="20234" count="3" respawnTime="90sec" /> <!-- Marsh Stakato Drone -->
+	</spawn>
+	<spawn name="20_21_Mob19">
+		<territories>
+			<territory name="20_21_Mob19" minZ="-3822" maxZ="-3522">
+				<node x="11524" y="113469" />
+				<node x="13944" y="111933" />
+				<node x="15428" y="119705" />
+				<node x="14480" y="119745" />
+			</territory>
+		</territories>
+		<npc id="20230" count="2" respawnTime="90sec" /> <!-- Marsh Stakato Worker -->
+		<npc id="20231" count="3" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20232" count="3" respawnTime="90sec" /> <!-- Marsh Stakato Soldier -->
+	</spawn>
+	<spawn name="20_21_Mob20">
+		<territories>
+			<territory name="20_21_Mob20" minZ="-3801" maxZ="-3451">
+				<node x="15000" y="117273" />
+				<node x="23168" y="117925" />
+				<node x="21208" y="119829" />
+				<node x="15360" y="119681" />
+			</territory>
+		</territories>
+		<npc id="20230" count="2" respawnTime="90sec" /> <!-- Marsh Stakato Worker -->
+		<npc id="20231" count="3" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20232" count="3" respawnTime="90sec" /> <!-- Marsh Stakato Soldier -->
+	</spawn>
+	<spawn name="20_21_Mob21">
+		<territories>
+			<territory name="20_21_Mob21" minZ="-3827" maxZ="-3527">
+				<node x="22190" y="117750" />
+				<node x="21602" y="107558" />
+				<node x="25818" y="112898" />
+				<node x="25446" y="115490" />
+				<node x="23130" y="117922" />
+			</territory>
+		</territories>
+		<npc id="20230" count="4" respawnTime="90sec" /> <!-- Marsh Stakato Worker -->
+		<npc id="20231" count="6" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20232" count="3" respawnTime="90sec" /> <!-- Marsh Stakato Soldier -->
+		<npc id="20234" count="4" respawnTime="90sec" /> <!-- Marsh Stakato Drone -->
+	</spawn>
+	<spawn name="20_21_Mob22">
+		<territories>
+			<territory name="20_21_Mob22" minZ="-3797" maxZ="-3497">
+				<node x="20971" y="107622" />
+				<node x="21583" y="107842" />
+				<node x="21659" y="109902" />
+				<node x="14203" y="111870" />
+			</territory>
+		</territories>
+		<npc id="20231" count="1" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20232" count="2" respawnTime="90sec" /> <!-- Marsh Stakato Soldier -->
+		<npc id="20234" count="1" respawnTime="90sec" /> <!-- Marsh Stakato Drone -->
+	</spawn>
+	<spawn name="20_21_Mob23">
+		<territories>
+			<territory name="20_21_Mob23" minZ="-3835" maxZ="-3435">
+				<node x="16417" y="115350" />
+				<node x="18921" y="115406" />
+				<node x="22109" y="117798" />
+				<node x="14965" y="117290" />
+			</territory>
+		</territories>
+		<npc id="20232" count="1" respawnTime="90sec" /> <!-- Marsh Stakato Soldier -->
+		<npc id="20233" count="2" respawnTime="90sec" /> <!-- Marsh Spider -->
+		<npc id="20234" count="1" respawnTime="90sec" /> <!-- Marsh Stakato Drone -->
+	</spawn>
+	<spawn name="20_21_Mob24">
+		<territories>
+			<territory name="20_21_Mob24" minZ="-3867" maxZ="-3467">
+				<node x="18924" y="112962" />
+				<node x="21692" y="109922" />
+				<node x="22152" y="117782" />
+				<node x="18892" y="115398" />
+			</territory>
+		</territories>
+		<npc id="20232" count="1" respawnTime="90sec" /> <!-- Marsh Stakato Soldier -->
+		<npc id="20233" count="2" respawnTime="90sec" /> <!-- Marsh Spider -->
+		<npc id="20234" count="1" respawnTime="90sec" /> <!-- Marsh Stakato Drone -->
+	</spawn>
+	<spawn name="20_21_Mob25">
+		<territories>
+			<territory name="20_21_Mob25" minZ="-3825" maxZ="-3425">
+				<node x="14729" y="111764" />
+				<node x="21653" y="109892" />
+				<node x="18933" y="112912" />
+				<node x="16697" y="112944" />
+			</territory>
+		</territories>
+		<npc id="20232" count="1" respawnTime="90sec" /> <!-- Marsh Stakato Soldier -->
+		<npc id="20233" count="2" respawnTime="90sec" /> <!-- Marsh Spider -->
+		<npc id="20234" count="1" respawnTime="90sec" /> <!-- Marsh Stakato Drone -->
+	</spawn>
+	<spawn name="20_21_Mob26">
+		<territories>
+			<territory name="20_21_Mob26" minZ="-3826" maxZ="-3226">
+				<node x="23741" y="99630" />
+				<node x="28393" y="99970" />
+				<node x="30005" y="101898" />
+				<node x="27021" y="105038" />
+				<node x="24125" y="103918" />
+			</territory>
+		</territories>
+		<npc id="20228" count="4" respawnTime="90sec" /> <!-- Giant Crimson Ant -->
+		<npc id="20231" count="4" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20233" count="4" respawnTime="90sec" /> <!-- Marsh Spider -->
+	</spawn>
+	<spawn name="20_21_Mob27">
+		<territories>
+			<territory name="20_21_Mob27" minZ="-3765" maxZ="-3265">
+				<node x="28990" y="103055" />
+				<node x="31298" y="104607" />
+				<node x="30462" y="107855" />
+				<node x="28402" y="106955" />
+				<node x="27070" y="105099" />
+			</territory>
+		</territories>
+		<npc id="20228" count="3" respawnTime="90sec" /> <!-- Giant Crimson Ant -->
+		<npc id="20231" count="2" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20233" count="3" respawnTime="90sec" /> <!-- Marsh Spider -->
+	</spawn>
+	<spawn name="20_21_Mob28">
+		<territories>
+			<territory name="20_21_Mob28" minZ="-3799" maxZ="-3499">
+				<node x="26278" y="121073" />
+				<node x="27680" y="121582" />
+				<node x="28712" y="122761" />
+				<node x="28718" y="124463" />
+				<node x="27683" y="124931" />
+				<node x="26188" y="124363" />
+				<node x="25466" y="123177" />
+				<node x="25259" y="121888" />
+			</territory>
+		</territories>
+		<npc id="20226" count="2" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20228" count="3" respawnTime="90sec" /> <!-- Giant Crimson Ant -->
+		<npc id="20229" count="2" respawnTime="90sec" /> <!-- Stinger Wasp -->
+	</spawn>
+	<spawn name="20_21_Mob29">
+		<territories>
+			<territory name="20_21_Mob29" minZ="-3780" maxZ="-3480">
+				<node x="8238" y="101342" />
+				<node x="9409" y="101224" />
+				<node x="10000" y="102418" />
+				<node x="9919" y="103791" />
+				<node x="8835" y="104850" />
+				<node x="7510" y="105347" />
+				<node x="6705" y="104685" />
+				<node x="6658" y="103501" />
+				<node x="7107" y="102034" />
+			</territory>
+		</territories>
+		<npc id="20226" count="2" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20228" count="3" respawnTime="90sec" /> <!-- Giant Crimson Ant -->
+		<npc id="20229" count="2" respawnTime="90sec" /> <!-- Stinger Wasp -->
+	</spawn>
+	<spawn name="20_21_Mob30">
+		<territories>
+			<territory name="20_21_Mob30" minZ="-3819" maxZ="-3619">
+				<node x="16095" y="124241" />
+				<node x="20559" y="122865" />
+				<node x="22371" y="124141" />
+				<node x="20195" y="125317" />
+			</territory>
+		</territories>
+		<npc id="20225" count="1" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="1" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="1" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob31">
+		<territories>
+			<territory name="20_21_Mob31" minZ="-3798" maxZ="-3598">
+				<node x="6557" y="117068" />
+				<node x="7697" y="114872" />
+				<node x="8985" y="116704" />
+				<node x="9433" y="119768" />
+			</territory>
+		</territories>
+		<npc id="20225" count="1" respawnTime="90sec" /> <!-- Giant Mist Leech -->
+		<npc id="20226" count="1" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="1" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob32">
+		<territories>
+			<territory name="20_21_Mob32" minZ="-3811" maxZ="-3611">
+				<node x="15247" y="120362" />
+				<node x="17819" y="120122" />
+				<node x="19623" y="121206" />
+				<node x="16071" y="121786" />
+				<node x="14819" y="121362" />
+			</territory>
+		</territories>
+		<npc id="20157" count="1" respawnTime="90sec" /> <!-- Marsh Stakato -->
+		<npc id="20229" count="1" respawnTime="90sec" /> <!-- Stinger Wasp -->
+	</spawn>
+	<spawn name="20_21_Mob33">
+		<territories>
+			<territory name="20_21_Mob33" minZ="-3794" maxZ="-3594">
+				<node x="4850" y="111321" />
+				<node x="7862" y="108809" />
+				<node x="7510" y="111521" />
+				<node x="6062" y="113057" />
+			</territory>
+		</territories>
+		<npc id="20226" count="1" respawnTime="90sec" /> <!-- Gray Ant -->
+		<npc id="20227" count="1" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+	</spawn>
+	<spawn name="20_21_Mob34">
+		<territories>
+			<territory name="20_21_Mob34" minZ="-3797" maxZ="-3597">
+				<node x="16472" y="116617" />
+				<node x="18548" y="116529" />
+				<node x="20620" y="118289" />
+				<node x="18172" y="119129" />
+				<node x="16448" y="118493" />
+			</territory>
+		</territories>
+		<npc id="20231" count="1" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20233" count="1" respawnTime="90sec" /> <!-- Marsh Spider -->
+	</spawn>
+	<spawn name="20_21_Mob35">
+		<territories>
+			<territory name="20_21_Mob35" minZ="-3793" maxZ="-3593">
+				<node x="21029" y="112460" />
+				<node x="23109" y="111128" />
+				<node x="24769" y="112980" />
+				<node x="24697" y="115012" />
+				<node x="21733" y="115316" />
+			</territory>
+		</territories>
+		<npc id="20231" count="2" respawnTime="30sec" /> <!-- Toad Lord -->
+		<npc id="20233" count="2" respawnTime="90sec" /> <!-- Marsh Spider -->
+	</spawn>
+	<spawn name="20_21_Mob36">
+		<territories>
+			<territory name="20_21_Mob36" minZ="-3797" maxZ="-3597">
+				<node x="26712" y="109659" />
+				<node x="29372" y="108747" />
+				<node x="30520" y="111035" />
+				<node x="27392" y="113327" />
+			</territory>
+		</territories>
+		<npc id="20229" count="2" respawnTime="90sec" /> <!-- Stinger Wasp -->
+		<npc id="20231" count="2" respawnTime="30sec" /> <!-- Toad Lord -->
+	</spawn>
+	<spawn name="20_21_Mob37">
+		<territories>
+			<territory name="20_21_Mob37" minZ="-3806" maxZ="-3606">
+				<node x="18860" y="104017" />
+				<node x="20784" y="102801" />
+				<node x="23040" y="105233" />
+				<node x="20804" y="106197" />
+			</territory>
+		</territories>
+		<npc id="20229" count="2" respawnTime="90sec" /> <!-- Stinger Wasp -->
+		<npc id="20231" count="2" respawnTime="30sec" /> <!-- Toad Lord -->
+	</spawn>
+	<spawn name="20_21_Mob38">
+		<territories>
+			<territory name="20_21_Mob38" minZ="-3803" maxZ="-3603">
+				<node x="14926" y="103309" />
+				<node x="17750" y="101017" />
+				<node x="19410" y="102745" />
+				<node x="16974" y="104177" />
+			</territory>
+		</territories>
+		<npc id="20227" count="1" respawnTime="90sec" /> <!-- Horror Mist Ripper -->
+		<npc id="20157" count="1" respawnTime="90sec" /> <!-- Marsh Stakato -->
+		<npc id="20229" count="1" respawnTime="90sec" /> <!-- Stinger Wasp -->
+	</spawn>
+	<spawn name="20_21_Mob39">
+		<territories>
+			<territory name="20_21_Mob39" minZ="-3745" maxZ="-3545">
+				<node x="25162" y="101488" />
+				<node x="27470" y="100528" />
+				<node x="28558" y="102004" />
+				<node x="27570" y="103316" />
+			</territory>
+		</territories>
+		<npc id="20234" count="2" respawnTime="90sec" /> <!-- Marsh Stakato Drone -->
+	</spawn>
+	<spawn name="dg_20_21_01f_001">
+		<npc id="20213" x="15342" y="111355" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="14048" y="110375" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="14567" y="111062" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="14300" y="110805" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="14819" y="110800" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="14888" y="111267" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="14243" y="111251" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="15040" y="111597" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="14595" y="111425" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20214" x="14736" y="111682" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="14260" y="111614" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="13951" y="111431" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="13988" y="111017" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="13941" y="110687" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="14387" y="110514" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="14770" y="110467" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="15153" y="110588" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="15137" y="111013" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_002">
+		<npc id="20215" x="15289" y="109401" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="15284" y="109784" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14886" y="109417" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="14881" y="109800" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="14304" y="109433" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14299" y="109816" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="13691" y="109418" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="13686" y="109801" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="12512" y="109403" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12507" y="109786" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="11941" y="109419" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11936" y="109802" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_003">
+		<npc id="20215" x="12881" y="107925" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="13296" y="107930" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="12876" y="108528" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="13291" y="108533" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="12882" y="109152" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="13296" y="109157" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12866" y="110133" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="13281" y="110138" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="12872" y="110788" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="13286" y="110794" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="12909" y="111339" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="13323" y="111344" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_004">
+		<npc id="20217" x="14708" y="107558" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20214" x="14450" y="107669" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="14687" y="107980" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="14192" y="107538" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="13871" y="107670" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="14108" y="107886" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="13881" y="108113" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="14340" y="108076" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="14609" y="108408" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="14593" y="108740" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="14272" y="108862" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="13909" y="108804" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="14188" y="108620" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="13930" y="108425" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="14262" y="108346" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+	</spawn>
+	<spawn name="dg_20_21_005">
+		<npc id="20213" x="12283" y="110362" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="12277" y="111621" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="12262" y="110994" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="12056" y="110694" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="12041" y="111311" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="11857" y="111643" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="11535" y="111511" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="11225" y="111664" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="11283" y="111333" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="11710" y="111222" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="11926" y="110943" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="11352" y="111012" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="11189" y="110733" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="11647" y="110780" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="11916" y="110480" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="11521" y="110465" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="11211" y="110386" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_006">
+		<npc id="20213" x="12256" y="107590" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="11987" y="107869" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="12245" y="108096" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="12103" y="108397" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="12267" y="108760" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="11903" y="108829" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="11709" y="108539" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="11746" y="108197" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="11604" y="107865" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="11746" y="107555" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="11320" y="107581" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="11146" y="107945" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="11383" y="108161" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="11199" y="108409" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="11310" y="108741" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_007">
+		<npc id="20213" x="20141" y="111348" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="21400" y="110254" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="21478" y="110563" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="20961" y="110286" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="21039" y="110649" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="20159" y="110256" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="20521" y="110423" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="20253" y="110705" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="20642" y="110775" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="20214" y="110995" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="20540" y="111144" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="20574" y="111488" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="20315" y="111709" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="20883" y="111709" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="20988" y="111254" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="21279" y="110995" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="21553" y="111295" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="21364" y="111568" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_008">
+		<npc id="20215" x="22192" y="107648" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="22541" y="107634" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="22208" y="108113" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22557" y="108100" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="22194" y="108681" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="22544" y="108668" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22181" y="109335" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="22531" y="109322" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="22183" y="109873" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22533" y="109860" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="22199" y="110513" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="22549" y="110500" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22171" y="111095" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20216" x="22521" y="111082" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="22158" y="111662" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22508" y="111649" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+	</spawn>
+	<spawn name="dg_20_21_01f_009">
+		<npc id="20217" x="21412" y="109179" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20214" x="21526" y="108795" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="21027" y="108882" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="20768" y="109129" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="20669" y="108666" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="21253" y="108540" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="21508" y="108254" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="21134" y="108074" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="20733" y="108224" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="20287" y="108541" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="20330" y="108992" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20214" x="20266" y="108129" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="20841" y="107861" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="21443" y="107824" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20213" x="21095" y="107565" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="20436" y="107794" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="20541" y="107535" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+	</spawn>
+	<spawn name="dg_20_21_01f_010">
+		<npc id="20213" x="24128" y="110158" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="24231" y="110425" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23874" y="110337" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="23613" y="110171" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="23170" y="110274" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23472" y="110411" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="23956" y="110618" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="24257" y="110781" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23554" y="110702" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="23189" y="110648" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="23318" y="110942" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23862" y="110888" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="24182" y="111069" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="23608" y="111128" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23209" y="111265" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="23952" y="111255" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="24237" y="111462" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="24028" y="111703" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="23628" y="111485" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20217" x="23332" y="111631" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_011">
+		<npc id="20213" x="23406" y="109144" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="23223" y="108831" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23612" y="108864" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="23905" y="109132" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="24250" y="108905" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23963" y="108661" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="23537" y="108521" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="23233" y="108347" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23621" y="108224" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="24018" y="108301" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="24311" y="108438" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="24206" y="107995" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="23798" y="107916" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="23363" y="108010" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23509" y="107722" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="24079" y="107747" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20214" x="23792" y="107546" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Excuro -->
+		<npc id="20217" x="23237" y="107536" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_012">
+		<npc id="20213" x="15274" y="116934" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="15110" y="116548" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14792" y="116812" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="15057" y="117187" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="15132" y="117640" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14712" y="117869" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="14129" y="118039" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="13966" y="117722" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14392" y="117900" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="14793" y="117497" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="14493" y="116538" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14038" y="116631" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="13909" y="116955" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="14318" y="116791" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14215" y="117090" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="14564" y="117063" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="14443" y="117464" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14015" y="117394" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_013">
+		<npc id="20215" x="12880" y="120656" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="12505" y="120646" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12858" y="120219" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="12484" y="120209" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12874" y="119593" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="12500" y="119584" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12890" y="118930" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="12516" y="118920" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12881" y="118329" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="12507" y="118320" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12871" y="117704" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="12497" y="117694" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12887" y="117128" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="12513" y="117119" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="12878" y="116666" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="12504" y="116657" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_014">
+		<npc id="20216" x="15215" y="120336" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="15205" y="120680" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="14841" y="120352" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="14831" y="120696" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14479" y="120356" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="14470" y="120699" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="14105" y="120359" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="14096" y="120702" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="13693" y="120363" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="13684" y="120706" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+	</spawn>
+	<spawn name="dg_20_21_01f_015">
+		<npc id="20216" x="11902" y="120231" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11566" y="120342" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="11250" y="120243" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="11530" y="120042" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11837" y="119909" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="11230" y="119857" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="11551" y="119690" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11892" y="119523" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="11244" y="119505" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="11545" y="119284" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11892" y="119138" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="11211" y="119147" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+	</spawn>
+	<spawn name="dg_20_21_01f_016">
+		<npc id="20216" x="11864" y="116552" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11499" y="116653" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="11141" y="116534" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="11213" y="116854" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11843" y="116877" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="11513" y="116992" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="11261" y="117163" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11800" y="117222" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="11533" y="117329" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="11819" y="117508" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="11519" y="117682" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="11280" y="117491" z="-12096" heading="0" respawnTime="240sec" /> <!-- Premo -->
+	</spawn>
+	<spawn name="dg_20_21_017">
+		<npc id="20213" x="21532" y="116567" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="21316" y="116892" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="21448" y="117346" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="21503" y="117801" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="21132" y="118010" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="21071" y="117562" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="20983" y="117101" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="21025" y="116653" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="20590" y="116888" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="20606" y="117291" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="20570" y="117745" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="20238" y="117954" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20213" x="20125" y="117455" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Porta -->
+		<npc id="20216" x="20167" y="117019" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="20885" y="117967" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_018">
+		<npc id="20215" x="22642" y="120635" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="22268" y="120637" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22618" y="120185" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="22244" y="120187" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22622" y="119621" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="22247" y="119623" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22609" y="118924" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="22235" y="118927" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22625" y="118322" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="22251" y="118324" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22602" y="117680" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="22228" y="117683" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22618" y="117052" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="22244" y="117054" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20215" x="22634" y="116578" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Mordeo -->
+		<npc id="20217" x="22260" y="116580" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_019">
+		<npc id="20216" x="21090" y="120613" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="21029" y="120242" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="20697" y="120606" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="20223" y="120622" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="20626" y="120264" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="20229" y="120125" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="20696" y="119896" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="21086" y="119809" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="20935" y="119451" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="21067" y="119158" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="20670" y="119174" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="20441" y="119628" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="20186" y="119322" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+	</spawn>
+	<spawn name="dg_20_21_01f_020">
+		<npc id="20216" x="24157" y="119239" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="24279" y="119575" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="23821" y="119520" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="23423" y="119251" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="23226" y="119552" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="23526" y="119769" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="24063" y="119820" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="24280" y="120121" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="23811" y="120018" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="23282" y="120082" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="23535" y="120382" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="23954" y="120386" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="24159" y="120639" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="23772" y="120643" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="23291" y="120659" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+	</spawn>
+	<spawn name="dg_20_21_01f_021">
+		<npc id="20216" x="23344" y="116768" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="23798" y="116558" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="24181" y="116788" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="23771" y="117005" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="23348" y="117175" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="24217" y="117132" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="23996" y="117373" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="23550" y="117472" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="23270" y="117689" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="23855" y="117776" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="24273" y="117709" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="24147" y="118116" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20216" x="23618" y="118108" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Ricenseo -->
+		<npc id="20217" x="23291" y="117994" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+	</spawn>
+	<spawn name="dg_20_21_01f_022">
+		<npc id="20217" x="14641" y="118605" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="14941" y="118755" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20217" x="15241" y="118604" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="15257" y="119038" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20217" x="14705" y="119054" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Krator -->
+		<npc id="20218" x="14988" y="119253" z="-12096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+	</spawn>
+	<spawn name="dg_20_21_02f_001">
+		<npc id="20218" x="14915" y="108666" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20219" x="15352" y="108654" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="14893" y="109232" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="15329" y="109220" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20218" x="14904" y="109683" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20219" x="15341" y="109671" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20218" x="14915" y="110211" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20222" x="15352" y="110198" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+	</spawn>
+	<spawn name="dg_20_21_02f_002">
+		<npc id="20220" x="13706" y="111384" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="13121" y="111400" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12478" y="111388" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="11849" y="111389" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="13779" y="108564" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="13194" y="108580" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12551" y="108567" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="11922" y="108569" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="13937" y="110799" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="13924" y="110012" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="13926" y="109212" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="11733" y="110714" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="11720" y="109928" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="11722" y="109128" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12209" y="109085" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="13228" y="109029" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="13329" y="109532" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="12701" y="109362" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12259" y="109808" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="12633" y="110397" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="12205" y="110599" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="12493" y="110930" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12996" y="110831" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="13399" y="110561" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="13271" y="110061" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+	</spawn>
+	<spawn name="dg_20_21_02f_003">
+		<npc id="20222" x="13568" y="112224" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="13810" y="112240" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="13570" y="112680" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="13813" y="112696" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="13573" y="113043" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="13816" y="113059" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="13575" y="113406" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="13818" y="113422" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="13565" y="113729" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="13808" y="113745" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="13567" y="114052" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="13810" y="114068" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="13570" y="114455" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="13813" y="114471" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="13573" y="114765" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="13816" y="114781" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="13575" y="115128" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="13818" y="115144" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+	</spawn>
+	<spawn name="dg_20_21_004">
+		<npc id="20136" x="13543" y="115978" z="-9008" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20136" x="13880" y="115954" z="-9008" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+	</spawn>
+	<spawn name="dg_20_21_02f_005">
+		<npc id="20222" x="11651" y="116025" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="11876" y="116022" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="11667" y="115547" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="11892" y="115544" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="11656" y="115203" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="11882" y="115200" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="11659" y="114858" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="11884" y="114855" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="11661" y="114514" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="11887" y="114511" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="11664" y="114143" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="11889" y="114140" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="11653" y="113772" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="11879" y="113769" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="11656" y="113454" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="11881" y="113451" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="11658" y="113097" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="11884" y="113094" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+	</spawn>
+	<spawn name="dg_20_21_02f_006">
+		<npc id="20136" x="11578" y="112301" z="-9008" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20136" x="11954" y="112277" z="-9008" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+	</spawn>
+	<spawn name="dg_20_21_02f_007">
+		<npc id="20220" x="11600" y="116864" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="12187" y="116860" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12813" y="116838" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="13477" y="116835" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="11596" y="119700" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="12184" y="119697" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12810" y="119675" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="13474" y="119672" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="13662" y="119097" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="13678" y="118332" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="13656" y="117662" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="11537" y="119069" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="11515" y="118437" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="11531" y="117691" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="11996" y="117416" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="12999" y="117311" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="13153" y="117811" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="12546" y="117706" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12095" y="118120" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="12042" y="118638" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20220" x="12231" y="119087" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="12921" y="119103" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="12678" y="118755" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="13127" y="118356" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+	</spawn>
+	<spawn name="dg_20_21_02f_008">
+		<npc id="20222" x="14889" y="118304" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="15318" y="118294" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20218" x="14879" y="118746" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20219" x="15308" y="118736" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20218" x="14895" y="119175" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20222" x="15324" y="119165" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20218" x="14885" y="119552" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20219" x="15314" y="119542" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+	</spawn>
+	<spawn name="dg_20_21_02f_009">
+		<npc id="20222" x="20058" y="118303" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="20528" y="118305" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20218" x="20088" y="118717" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20219" x="20558" y="118720" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20218" x="20077" y="119160" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20222" x="20546" y="119162" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20218" x="20079" y="119561" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20219" x="20548" y="119563" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+	</spawn>
+	<spawn name="dg_20_21_010">
+		<npc id="20222" x="22256" y="116832" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20220" x="21543" y="116738" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="21353" y="117042" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="21850" y="116921" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="22292" y="117088" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="21841" y="117228" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="21458" y="117409" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20220" x="22203" y="117493" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="22205" y="117853" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="22015" y="118144" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="21440" y="117954" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="21538" y="118272" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="21417" y="118604" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20220" x="21776" y="118538" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="22246" y="118416" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="22124" y="118707" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+	</spawn>
+	<spawn name="dg_20_21_02f_011">
+		<npc id="20222" x="23652" y="116756" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="23915" y="116758" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="23654" y="117033" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="23918" y="117035" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="23643" y="117365" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="23906" y="117367" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="23645" y="117739" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="23908" y="117741" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="23647" y="118071" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="23911" y="118073" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="23650" y="118444" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="23913" y="118446" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="23652" y="118735" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="23915" y="118737" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+	</spawn>
+	<spawn name="dg_20_21_012">
+		<npc id="20136" x="23563" y="119437" z="-8985" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20136" x="24019" y="119412" z="-8985" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+	</spawn>
+	<spawn name="dg_20_21_02f_013">
+		<npc id="20221" x="23770" y="113371" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="23778" y="113834" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="23769" y="114355" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20221" x="23777" y="114867" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="21570" y="113352" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="21577" y="113815" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20221" x="21569" y="114335" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="21576" y="114848" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="22281" y="113403" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20221" x="23005" y="113431" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="22215" y="114822" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="22938" y="114850" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20221" x="23202" y="114347" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="23289" y="113880" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="22798" y="113802" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20221" x="22200" y="113853" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="22099" y="114388" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20136" x="22433" y="114274" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+	</spawn>
+	<spawn name="dg_20_21_02f_014">
+		<npc id="20222" x="23173" y="109468" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20220" x="23710" y="109474" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="23890" y="109817" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="23425" y="109761" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20220" x="23124" y="110043" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20222" x="23519" y="110151" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="23882" y="110310" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20220" x="23888" y="110714" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="23495" y="110792" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="23123" y="110573" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20220" x="23169" y="111038" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20222" x="23226" y="111432" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20220" x="23559" y="111183" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Dicor -->
+		<npc id="20221" x="23933" y="111280" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+	</spawn>
+	<spawn name="dg_20_21_02f_015">
+		<npc id="20222" x="21419" y="110151" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="21692" y="110147" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="21425" y="110486" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="21698" y="110481" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20219" x="21430" y="110851" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="21703" y="110847" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="21416" y="111196" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20221" x="21688" y="111192" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+		<npc id="20222" x="21411" y="111490" z="-9028" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20221" x="21684" y="111485" z="-9028" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Perum -->
+	</spawn>
+	<spawn name="dg_20_21_02f_016">
+		<npc id="20136" x="21369" y="109350" z="-8985" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+		<npc id="20136" x="21755" y="109356" z="-8985" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Death Knight -->
+	</spawn>
+	<spawn name="dg_20_21_02f_017">
+		<npc id="20222" x="20125" y="108474" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="20470" y="108459" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20218" x="20131" y="108901" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20219" x="20476" y="108886" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20222" x="20137" y="109308" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+		<npc id="20219" x="20481" y="109293" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Validus -->
+		<npc id="20218" x="20132" y="109704" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Premo -->
+		<npc id="20222" x="20477" y="109689" z="-9056" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Torfe -->
+	</spawn>
+	<spawn name="quest_030919_20_21_001">
+		<territories>
+			<territory name="quest_030919_20_21_001" minZ="-3809" maxZ="-3609">
+				<node x="22966" y="118844" />
+				<node x="23166" y="118844" />
+				<node x="23166" y="119044" />
+				<node x="22966" y="119044" />
+			</territory>
+		</territories>
+		<npc id="27104" count="1" respawnTime="180sec" /> <!-- Shadow Turen -->
+	</spawn>
+	<spawn name="t20_21_qmob_031130">
+		<npc id="27139" x="9209" y="127105" z="-3640" heading="0" respawnTime="180sec" /> <!-- Secret Keeper Tree -->
+	</spawn>
 	<spawn name="20_21">
-		<npc id="20136" x="11781" y="118125" z="-9044" heading="0" respawnDelay="38" /> <!-- Death Knight -->
-		<npc id="20136" x="12667" y="116799" z="-9043" heading="63450" respawnDelay="38" /> <!-- Death Knight -->
-		<npc id="20136" x="13101" y="118824" z="-9065" heading="13256" respawnDelay="38" /> <!-- Death Knight -->
-		<npc id="20136" x="15011" y="119111" z="-9044" heading="43951" respawnDelay="38" /> <!-- Death Knight -->
-		<npc id="20136" x="19989" y="119150" z="-9044" heading="0" respawnDelay="38" /> <!-- Death Knight -->
-		<npc id="20136" x="21655" y="117347" z="-9044" heading="20022" respawnDelay="38" /> <!-- Death Knight -->
-		<npc id="20136" x="22391" y="113750" z="-9044" heading="0" respawnDelay="38" /> <!-- Death Knight -->
-		<npc id="20136" x="22391" y="114106" z="-9044" heading="0" respawnDelay="38" /> <!-- Death Knight -->
-		<npc id="20213" x="11598" y="120256" z="-12085" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="11682" y="116808" z="-12082" heading="29599" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="12519" y="116858" z="-12082" heading="55207" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="12530" y="117248" z="-12084" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="12596" y="119292" z="-12082" heading="51189" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="13598" y="120486" z="-12089" heading="26672" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="13956" y="116683" z="-12085" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="13991" y="120502" z="-12089" heading="708" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="14306" y="120464" z="-12085" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="14615" y="118589" z="-12085" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="14709" y="120464" z="-12085" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="15086" y="120504" z="-12085" heading="16839" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="20780" y="117510" z="-12085" heading="11450" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="20802" y="119835" z="-12085" heading="10216" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="20823" y="116818" z="-12085" heading="48181" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="22438" y="120072" z="-12082" heading="16103" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="22505" y="119271" z="-12082" heading="50283" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="23267" y="116799" z="-12130" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="23273" y="119461" z="-12130" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="23468" y="117511" z="-12130" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20213" x="23777" y="120351" z="-12130" heading="0" respawnDelay="35" /> <!-- Porta -->
-		<npc id="20214" x="11101" y="117501" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="11431" y="119309" z="-12082" heading="59159" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="11598" y="119544" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="11805" y="116967" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="12001" y="119900" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="12541" y="118690" z="-12082" heading="1974" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="12608" y="118321" z="-12082" heading="15828" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="12806" y="117757" z="-12133" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="14157" y="117039" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="14257" y="117573" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="14559" y="116683" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="14817" y="118945" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="14862" y="117573" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="15118" y="118767" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="15219" y="119301" z="-12085" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="20344" y="117416" z="-12089" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="20378" y="119391" z="-12131" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="20479" y="119925" z="-12131" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="20545" y="116704" z="-12131" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="20983" y="120459" z="-12131" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="21048" y="116882" z="-12131" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="21051" y="117263" z="-12085" heading="61111" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="22430" y="118923" z="-12082" heading="27132" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="22447" y="118347" z="-12082" heading="15918" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="23091" y="116717" z="-12133" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="23172" y="119995" z="-12130" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="23770" y="116621" z="-12130" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="23770" y="116977" z="-12130" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20214" x="24273" y="117155" z="-12130" heading="0" respawnDelay="35" /> <!-- Excuro -->
-		<npc id="20215" x="11202" y="117679" z="-12085" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="11433" y="117035" z="-12085" heading="52750" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="11464" y="117483" z="-12085" heading="15904" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="11699" y="119722" z="-12085" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="11844" y="117731" z="-12085" heading="41390" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="11899" y="119366" z="-12085" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="12712" y="116921" z="-12082" heading="48833" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="20076" y="119925" z="-12131" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="20700" y="120319" z="-12085" heading="17447" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="21377" y="117213" z="-12085" heading="52445" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="22521" y="118157" z="-12082" heading="48762" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="23191" y="116895" z="-12133" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="23670" y="117155" z="-12130" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="23675" y="119461" z="-12130" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="23833" y="119946" z="-12085" heading="16788" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="24072" y="117511" z="-12130" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20215" x="24178" y="119639" z="-12130" heading="0" respawnDelay="41" /> <!-- Mordeo -->
-		<npc id="20216" x="11255" y="110556" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="11383" y="108568" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="11618" y="109700" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="11767" y="107765" z="-12085" heading="62495" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="12118" y="109750" z="-12082" heading="44477" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="12126" y="109581" z="-12082" heading="32478" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="12161" y="111090" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="12261" y="110912" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="12849" y="110222" z="-12082" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="12948" y="108558" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="12966" y="108158" z="-12082" heading="22603" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="13053" y="108995" z="-12082" heading="50095" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="13111" y="111487" z="-12082" heading="16426" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="13332" y="110581" z="-12082" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14107" y="111159" z="-12085" heading="36942" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14147" y="108471" z="-12085" heading="34726" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14224" y="109699" z="-12082" heading="1593" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14284" y="107892" z="-12085" heading="47044" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14385" y="110475" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14554" y="108473" z="-12085" heading="7614" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14565" y="110754" z="-12085" heading="51588" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14627" y="111101" z="-12085" heading="5483" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14760" y="107877" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="14922" y="111354" z="-12085" heading="13516" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="15090" y="111009" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="20403" y="108183" z="-12121" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="20792" y="111287" z="-12085" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="20993" y="110931" z="-12089" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="21009" y="108895" z="-12121" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="21208" y="108183" z="-12121" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="21268" y="111053" z="-12085" heading="62437" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="22336" y="110646" z="-12082" heading="16243" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="23258" y="110433" z="-12130" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="23304" y="107879" z="-12129" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="23661" y="110789" z="-12130" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20216" x="23807" y="107701" z="-12129" heading="0" respawnDelay="35" /> <!-- Ricenseo -->
-		<npc id="20217" x="11786" y="108212" z="-12085" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="12189" y="108212" z="-12085" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="12561" y="109894" z="-12084" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="13106" y="110501" z="-12082" heading="16775" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="14800" y="111440" z="-12085" heading="64731" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="14990" y="110831" z="-12085" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="14999" y="109706" z="-12082" heading="65192" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="20403" y="107827" z="-12121" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="20792" y="110931" z="-12089" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="20892" y="110397" z="-12089" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="21310" y="108361" z="-12121" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="22352" y="109573" z="-12082" heading="15767" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="22370" y="108546" z="-12133" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="23258" y="110789" z="-12130" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20217" x="23707" y="108235" z="-12129" heading="0" respawnDelay="35" /> <!-- Krator -->
-		<npc id="20218" x="11558" y="111090" z="-12085" heading="0" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20218" x="11988" y="108212" z="-12085" heading="0" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20218" x="12060" y="110912" z="-12085" heading="0" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20218" x="14055" y="108055" z="-12085" heading="0" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20218" x="14447" y="108528" z="-12085" heading="27816" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20218" x="21511" y="108361" z="-12121" heading="0" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20218" x="21621" y="108950" z="-12082" heading="0" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20218" x="23606" y="108769" z="-12129" heading="0" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20218" x="23762" y="110967" z="-12130" heading="0" respawnDelay="35" /> <!-- Premo -->
-		<npc id="20219" x="11777" y="109891" z="-9043" heading="17299" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="12365" y="108543" z="-9044" heading="0" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="12768" y="108899" z="-9044" heading="0" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="12940" y="109581" z="-9065" heading="10897" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="13343" y="109935" z="-9065" heading="53441" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="15104" y="109632" z="-9044" heading="49908" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="15138" y="109987" z="-9044" heading="15761" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="15320" y="109151" z="-9044" heading="53177" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="20237" y="108775" z="-9044" heading="48963" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="20261" y="109439" z="-9044" heading="10415" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20219" x="20730" y="108653" z="-9043" heading="45701" respawnDelay="38" /> <!-- Validus -->
-		<npc id="20220" x="12695" y="114616" z="-9029" heading="47419" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20220" x="12722" y="113816" z="-9029" heading="49152" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20220" x="12723" y="115227" z="-9029" heading="50498" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20220" x="14909" y="109193" z="-9044" heading="0" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20220" x="15117" y="108947" z="-9044" heading="47982" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20220" x="15158" y="109311" z="-9044" heading="49352" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20220" x="19920" y="108970" z="-9044" heading="0" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20220" x="20406" y="108992" z="-9044" heading="10737" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20220" x="20424" y="108792" z="-9044" heading="0" respawnDelay="38" /> <!-- Dicor -->
-		<npc id="20221" x="12495" y="109575" z="-9065" heading="32908" respawnDelay="38" /> <!-- Perum -->
-		<npc id="20221" x="12518" y="110605" z="-9065" heading="15736" respawnDelay="38" /> <!-- Perum -->
-		<npc id="20221" x="13692" y="113580" z="-9065" heading="15080" respawnDelay="38" /> <!-- Perum -->
-		<npc id="20221" x="21410" y="110124" z="-9044" heading="0" respawnDelay="38" /> <!-- Perum -->
-		<npc id="20221" x="21657" y="114330" z="-9045" heading="18596" respawnDelay="38" /> <!-- Perum -->
-		<npc id="20221" x="22291" y="114284" z="-9044" heading="0" respawnDelay="38" /> <!-- Perum -->
-		<npc id="20221" x="23172" y="110278" z="-9044" heading="48161" respawnDelay="38" /> <!-- Perum -->
-		<npc id="20221" x="23771" y="110185" z="-9044" heading="15750" respawnDelay="38" /> <!-- Perum -->
-		<npc id="20222" x="11744" y="116964" z="-9043" heading="43309" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="11793" y="113177" z="-9065" heading="14028" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="11794" y="115134" z="-9065" heading="9032" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="12038" y="118158" z="-9065" heading="43378" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="12064" y="108721" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="12224" y="109903" z="-9065" heading="61732" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="12377" y="118649" z="-9065" heading="10615" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="12590" y="117662" z="-9065" heading="56506" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="12900" y="118927" z="-9065" heading="19501" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="13181" y="110489" z="-9065" heading="15100" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="13471" y="108721" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="13513" y="116897" z="-9043" heading="65350" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="13671" y="113088" z="-9065" heading="17682" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="13701" y="114277" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="13705" y="114741" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="13740" y="112712" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="14838" y="118325" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="14858" y="119238" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="15241" y="118681" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="15242" y="119037" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="20055" y="118609" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="20155" y="119143" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="20338" y="118208" z="-9043" heading="51361" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="20357" y="118787" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="21437" y="110600" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="21564" y="111207" z="-9043" heading="15480" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="21798" y="117516" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="21895" y="117202" z="-9044" heading="5856" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="21952" y="113328" z="-9043" heading="60384" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="21999" y="117516" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="22159" y="114225" z="-9065" heading="856" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="22191" y="114818" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="22735" y="113464" z="-9044" heading="32333" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="23336" y="111062" z="-9044" heading="19211" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="23378" y="110073" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="23566" y="111028" z="-9044" heading="7606" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20222" x="23881" y="109539" z="-9044" heading="0" respawnDelay="38" /> <!-- Torfe -->
-		<npc id="20265" x="31278" y="129190" z="-3050" heading="45745" respawnDelay="24" /> <!-- Monster Eye Searcher -->
-		<npc id="20751" x="11654" y="108410" z="-12085" heading="53776" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20751" x="12451" y="109580" z="-12082" heading="11548" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20751" x="13685" y="109655" z="-12082" heading="30875" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20751" x="14272" y="108143" z="-12085" heading="65401" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20751" x="21032" y="108398" z="-12085" heading="53866" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20751" x="21393" y="107749" z="-12082" heading="10892" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20751" x="22306" y="107868" z="-12082" heading="3705" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20751" x="23512" y="108536" z="-12085" heading="49775" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20751" x="23949" y="111244" z="-12085" heading="16419" respawnDelay="45" /> <!-- Snipe -->
-		<npc id="20753" x="11790" y="112310" z="-8996" heading="48260" respawnDelay="45" /> <!-- Dark Lord -->
-		<npc id="20753" x="12250" y="118982" z="-9065" heading="14512" respawnDelay="45" /> <!-- Dark Lord -->
-		<npc id="20753" x="12956" y="117593" z="-9065" heading="883" respawnDelay="45" /> <!-- Dark Lord -->
-		<npc id="20753" x="21794" y="118218" z="-9044" heading="11077" respawnDelay="45" /> <!-- Dark Lord -->
-		<npc id="20753" x="22499" y="114762" z="-9046" heading="10589" respawnDelay="45" /> <!-- Dark Lord -->
-		<npc id="20753" x="23074" y="114081" z="-9065" heading="12978" respawnDelay="45" /> <!-- Dark Lord -->
-		<npc id="27104" x="23031" y="118953" z="-3704" heading="8192" respawnDelay="180" /> <!-- Shadow Turen -->
-		<npc id="27139" x="9209" y="127105" z="-3640" heading="0" respawnDelay="180" /> <!-- Secret Keeper Tree -->
-		<npc id="29009" x="16647" y="112937" z="-6580" heading="40331" respawnDelay="10800" /> <!-- Dicor -->
-		<npc id="29009" x="17148" y="112858" z="-6580" heading="57835" respawnDelay="10800" /> <!-- Dicor -->
-		<npc id="29009" x="17154" y="113014" z="-6580" heading="29087" respawnDelay="10800" /> <!-- Dicor -->
-		<npc id="29009" x="17606" y="113113" z="-6580" heading="26830" respawnDelay="10800" /> <!-- Dicor -->
-		<npc id="29009" x="17757" y="112745" z="-6580" heading="3284" respawnDelay="10800" /> <!-- Dicor -->
-		<npc id="29009" x="17850" y="112815" z="-6580" heading="17095" respawnDelay="10800" /> <!-- Dicor -->
-		<npc id="29009" x="17929" y="112803" z="-6580" heading="33302" respawnDelay="10800" /> <!-- Dicor -->
-		<npc id="29010" x="16520" y="113202" z="-6580" heading="29114" respawnDelay="10800" /> <!-- Validus -->
-		<npc id="29011" x="16598" y="112883" z="-6580" heading="31074" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="17148" y="112911" z="-6580" heading="38585" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="17396" y="112971" z="-6580" heading="5105" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="17502" y="112768" z="-6580" heading="2402" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="17765" y="112901" z="-6580" heading="28258" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="17938" y="113076" z="-6580" heading="2173" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="18047" y="112844" z="-6580" heading="11434" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="18265" y="112945" z="-6580" heading="7190" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="18322" y="112799" z="-6580" heading="44702" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="18644" y="112923" z="-6580" heading="1210" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29011" x="18928" y="113431" z="-6580" heading="11033" respawnDelay="10800" /> <!-- Susceptor -->
-		<npc id="29012" x="16567" y="113363" z="-6580" heading="23545" respawnDelay="10800" /> <!-- Perum -->
-		<npc id="29012" x="16914" y="113013" z="-6580" heading="3435" respawnDelay="10800" /> <!-- Perum -->
-		<npc id="29012" x="18086" y="112977" z="-6580" heading="36221" respawnDelay="10800" /> <!-- Perum -->
-		<npc id="29012" x="18263" y="112789" z="-6580" heading="65137" respawnDelay="10800" /> <!-- Perum -->
-		<npc id="29012" x="18789" y="113082" z="-6580" heading="309" respawnDelay="10800" /> <!-- Perum -->
-		<npc id="29013" x="18324" y="113037" z="-6580" heading="33345" respawnDelay="10800" /> <!-- Premo -->
-		<npc id="29013" x="18649" y="113055" z="-6580" heading="14832" respawnDelay="10800" /> <!-- Premo -->
-		<npc id="30621" x="10580" y="118027" z="-3672" heading="59000" respawnDelay="60" /> <!-- Nikola -->
-		<npc id="30622" x="15443" y="119719" z="-12086" heading="32325" respawnDelay="60" /> <!-- Box Of Titan -->
-		<npc id="30637" x="23066" y="118944" z="-3705" heading="8192" respawnDelay="60" /> <!-- Belthus -->
-		<npc id="30673" x="16460" y="113488" z="-3575" heading="0" respawnDelay="60" /> <!-- Lorain -->
-		<npc id="31843" x="17719" y="115430" z="-6582" heading="0" respawnDelay="180" /> <!-- Teleport Cube -->
+		<npc id="30621" x="10580" y="118027" z="-3672" heading="59000" respawnTime="60sec" /> <!-- Nikola -->
+		<npc id="30622" x="15443" y="119719" z="-12086" heading="32325" respawnTime="60sec" /> <!-- Box Of Titan -->
+		<npc id="30637" x="23066" y="118944" z="-3705" heading="8192" respawnTime="60sec" /> <!-- Belthus -->
+		<npc id="30673" x="16460" y="113488" z="-3575" heading="0" respawnTime="60sec" /> <!-- Lorain -->
+		<npc id="31843" x="17719" y="115430" z="-6582" heading="0" respawnTime="180sec" /> <!-- Teleport Cube -->
+	</spawn>
+	<spawn name="party_20_21_dg_01f_001">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="14924" y="111363" z="-12089" heading="0" chance="30" />
+				<location x="14619" y="111044" z="-12089" heading="0" chance="40" />
+				<location x="14116" y="110767" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="14105" y="111325" z="-12089" heading="0" chance="30" />
+				<location x="14803" y="111149" z="-12089" heading="0" chance="40" />
+				<location x="15006" y="110741" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_002">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="15217" y="109623" z="-12086" heading="0" chance="30" />
+				<location x="14601" y="109629" z="-12086" heading="0" chance="40" />
+				<location x="13575" y="109621" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="12759" y="109628" z="-12086" heading="0" chance="30" />
+				<location x="12190" y="109622" z="-12086" heading="0" chance="40" />
+				<location x="11761" y="109647" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_003">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="13082" y="107620" z="-12086" heading="0" chance="30" />
+				<location x="13085" y="108234" z="-12086" heading="0" chance="40" />
+				<location x="13096" y="109180" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="13081" y="110085" z="-12086" heading="0" chance="30" />
+				<location x="13008" y="110878" z="-12086" heading="0" chance="40" />
+				<location x="13101" y="111682" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_004">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="14746" y="107716" z="-12089" heading="0" chance="20" />
+				<location x="14009" y="107824" z="-12089" heading="0" chance="30" />
+				<location x="13991" y="108395" z="-12089" heading="0" chance="20" />
+				<location x="14469" y="108575" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_005">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="12282" y="110943" z="-12086" heading="0" chance="30" />
+				<location x="11633" y="110721" z="-12089" heading="0" chance="40" />
+				<location x="11438" y="111238" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="11766" y="110833" z="-12089" heading="0" chance="30" />
+				<location x="11685" y="111434" z="-12089" heading="0" chance="40" />
+				<location x="12181" y="110873" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_006">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="12170" y="107883" z="-12089" heading="0" chance="30" />
+				<location x="11781" y="108540" z="-12089" heading="0" chance="40" />
+				<location x="11392" y="108472" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="12178" y="108479" z="-12089" heading="0" chance="30" />
+				<location x="11310" y="107946" z="-12089" heading="0" chance="40" />
+				<location x="11689" y="107870" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_007">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="20375" y="111314" z="-12089" heading="0" chance="30" />
+				<location x="20952" y="110886" z="-12089" heading="0" chance="40" />
+				<location x="21347" y="110505" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="20359" y="110564" z="-12089" heading="0" chance="30" />
+				<location x="20839" y="111133" z="-12089" heading="0" chance="40" />
+				<location x="21391" y="111447" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_008">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="22344" y="107651" z="-12086" heading="0" chance="30" />
+				<location x="22349" y="108221" z="-12086" heading="0" chance="40" />
+				<location x="22342" y="109101" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="22344" y="110168" z="-12086" heading="0" chance="30" />
+				<location x="22330" y="110691" z="-12086" heading="0" chance="40" />
+				<location x="22365" y="111353" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_009">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="21225" y="108985" z="-12086" heading="0" chance="30" />
+				<location x="20713" y="108538" z="-12089" heading="0" chance="40" />
+				<location x="20868" y="108043" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="21354" y="107735" z="-12086" heading="0" chance="30" />
+				<location x="21426" y="108396" z="-12086" heading="0" chance="40" />
+				<location x="20861" y="108365" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_010">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="24180" y="110481" z="-12089" heading="0" chance="20" />
+				<location x="24169" y="111433" z="-12089" heading="0" chance="30" />
+				<location x="23348" y="111472" z="-12089" heading="0" chance="20" />
+				<location x="23427" y="110792" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_011">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="23327" y="108885" z="-12089" heading="0" chance="20" />
+				<location x="23331" y="107939" z="-12089" heading="0" chance="30" />
+				<location x="23990" y="108126" z="-12089" heading="0" chance="20" />
+				<location x="24223" y="108906" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_012">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="14593" y="117857" z="-12089" heading="0" chance="30" />
+				<location x="15244" y="117183" z="-12086" heading="0" chance="40" />
+				<location x="14765" y="116996" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="14017" y="116876" z="-12089" heading="0" chance="30" />
+				<location x="14373" y="117465" z="-12089" heading="0" chance="40" />
+				<location x="13988" y="117833" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_013">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="12682" y="120382" z="-12086" heading="0" chance="30" />
+				<location x="12677" y="119634" z="-12086" heading="0" chance="40" />
+				<location x="12674" y="118855" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="12679" y="118154" z="-12086" heading="0" chance="30" />
+				<location x="12692" y="117356" z="-12086" heading="0" chance="40" />
+				<location x="12672" y="116795" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_014">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="14906" y="120467" z="-12089" heading="0" chance="50" />
+				<location x="13797" y="120648" z="-12089" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_015">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="11564" y="120438" z="-12087" heading="0" chance="50" />
+				<location x="11515" y="119441" z="-12089" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_016">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="11265" y="117652" z="-12089" heading="0" chance="50" />
+				<location x="11770" y="116977" z="-12089" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_017">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="21439" y="116682" z="-12086" heading="0" chance="30" />
+				<location x="20946" y="117353" z="-12089" heading="0" chance="40" />
+				<location x="20390" y="117724" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="21416" y="116760" z="-12089" heading="0" chance="30" />
+				<location x="20821" y="117279" z="-12089" heading="0" chance="40" />
+				<location x="20747" y="117656" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_018">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="22433" y="120581" z="-12086" heading="0" chance="30" />
+				<location x="22422" y="119830" z="-12086" heading="0" chance="40" />
+				<location x="22423" y="119223" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="22449" y="118433" z="-12086" heading="0" chance="30" />
+				<location x="22440" y="117405" z="-12086" heading="0" chance="40" />
+				<location x="22454" y="116660" z="-12086" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_019">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="21089" y="120412" z="-12089" heading="0" chance="30" />
+				<location x="20330" y="120410" z="-12089" heading="0" chance="40" />
+				<location x="20268" y="119887" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_020">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="23624" y="120240" z="-12089" heading="0" chance="30" />
+				<location x="23834" y="119934" z="-12089" heading="0" chance="40" />
+				<location x="23390" y="119663" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_021">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="23368" y="116981" z="-12089" heading="0" chance="30" />
+				<location x="23741" y="117274" z="-12089" heading="0" chance="40" />
+				<location x="24180" y="117805" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_01f_022">
+		<npc id="20751" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Snipe -->
+			<locations>
+				<location x="14937" y="118653" z="-12089" heading="0" chance="30" />
+				<location x="15195" y="119218" z="-12089" heading="0" chance="40" />
+				<location x="14669" y="119301" z="-12089" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_001">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="15058" y="108780" z="-9047" heading="0" chance="50" />
+				<location x="15138" y="109754" z="-9048" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_002">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="13283" y="110202" z="-9069" heading="0" chance="30" />
+				<location x="12562" y="110548" z="-9069" heading="0" chance="40" />
+				<location x="12272" y="110015" z="-9069" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="12112" y="109309" z="-9064" heading="0" chance="30" />
+				<location x="12858" y="109364" z="-9069" heading="0" chance="40" />
+				<location x="13415" y="109767" z="-9069" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_003">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="13655" y="112486" z="-9069" heading="0" chance="30" />
+				<location x="13687" y="113734" z="-9069" heading="0" chance="40" />
+				<location x="13728" y="114592" z="-9069" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_005">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="11815" y="115720" z="-9069" heading="0" chance="30" />
+				<location x="11762" y="114632" z="-9069" heading="0" chance="40" />
+				<location x="11784" y="113189" z="-9069" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_007">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="13142" y="117676" z="-9069" heading="0" chance="30" />
+				<location x="12172" y="117541" z="-9069" heading="0" chance="40" />
+				<location x="12726" y="118754" z="-9069" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="12416" y="119284" z="-9062" heading="0" chance="30" />
+				<location x="13706" y="119070" z="-9047" heading="0" chance="40" />
+				<location x="13009" y="117776" z="-9069" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_008">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="15113" y="118750" z="-9048" heading="0" chance="50" />
+				<location x="15165" y="119249" z="-9048" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_009">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="20499" y="118829" z="-9048" heading="0" chance="50" />
+				<location x="20299" y="119531" z="-9048" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_010">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="22024" y="117080" z="-9048" heading="0" chance="30" />
+				<location x="21453" y="117905" z="-9048" heading="0" chance="40" />
+				<location x="22218" y="118435" z="-9048" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_011">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="23765" y="117288" z="-9047" heading="0" chance="50" />
+				<location x="23784" y="118526" z="-9047" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_013">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="23831" y="113901" z="-9047" heading="0" chance="30" />
+				<location x="23030" y="114202" z="-9069" heading="0" chance="40" />
+				<location x="22563" y="113391" z="-9047" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="21753" y="113419" z="-9047" heading="0" chance="30" />
+				<location x="22443" y="114892" z="-9047" heading="0" chance="40" />
+				<location x="23186" y="114080" z="-9069" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_014">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="23231" y="109981" z="-9048" heading="0" chance="30" />
+				<location x="23703" y="110035" z="-9048" heading="0" chance="40" />
+				<location x="23430" y="111140" z="-9048" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_015">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="21567" y="110335" z="-9047" heading="0" chance="50" />
+				<location x="21560" y="111024" z="-9047" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_20_21_dg_02f_017">
+		<npc id="20753" count="1" respawnTime="900sec" respawnRandom="240sec"> <!-- Dark Lord -->
+			<locations>
+				<location x="20309" y="108637" z="-9048" heading="0" chance="50" />
+				<location x="20315" y="109391" z="-9048" heading="0" chance="50" />
+			</locations>
+		</npc>
 	</spawn>
 </list>

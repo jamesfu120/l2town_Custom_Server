@@ -20,6 +20,7 @@
  */
 package quests.Q00372_LegacyOfInsolence;
 
+import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,6 +28,10 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Legacy Of Insolence (372)
+ * @author Skache
+ */
 public class Q00372_LegacyOfInsolence extends Quest
 {
 	// NPCs
@@ -37,45 +42,61 @@ public class Q00372_LegacyOfInsolence extends Quest
 	private static final int DESMOND = 30855;
 	
 	// Monsters
+	private static final int HALLATES_INSPECTOR = 20825;
+	private static final int PLATINUM_TRIBE_LORD = 20829;
 	private static final int[][] MONSTERS_DROPS =
 	{
 		// @formatter:off
 		{20817, 20821, 20825, 20829, 21069, 21063}, // npcId
 		{5966, 5966, 5966, 5967, 5968, 5969}, // parchment (red, blue, black, white)
 		{300000, 400000, 460000, 400000, 250000, 250000} // rate
-	};
-	
-	// Items
-	private static final int[][] SCROLLS =
-	{
-		{5989, 6001}, // Walderal => 13 blueprints => parts, recipes.
-		{5984, 5988}, // Holly -> 5x Imperial Genealogy -> Dark Crystal parts/Adena
-		{5979, 5983}, // Patrin -> 5x Ancient Epic -> Tallum parts/Adena
-		{5972, 5978}, // Claudia -> 7x Revelation of the Seals -> Nightmare parts/Adena
-		{5972, 5978}, // Desmond -> 7x Revelation of the Seals -> Majestic parts/Adena
-	};
-	
-	// Rewards matrice.
-	private static final int[][][] REWARDS_MATRICE =
-	{
-		// Walderal DC choice
-		{{13, 5496},{26, 5508},{40, 5525},{58, 5368},{76, 5392},{100, 5426}},
-		// Walderal Tallum choice
-		{{13, 5497},{26, 5509},{40, 5526},{58, 5370},{76, 5394},{100, 5428}},
-		// Walderal NM choice
-		{{20, 5502},{40, 5514},{58, 5527},{73, 5380},{87, 5404},{100, 5430}},
-		// Walderal Maja choice
-		{{20, 5503},{40, 5515},{58, 5528},{73, 5382},{87, 5406},{100, 5432}},
-		// Holly DC parts + adenas.
-		{{33, 5496},{66, 5508},{89, 5525},{100, 57}},
-		// Patrin Tallum parts + adenas.
-		{{33, 5497},{66, 5509},{89, 5526},{100, 57}},
-		// Claudia NM parts + adenas.
-		{{35, 5502},{70, 5514},{87, 5527},{100, 57}},
-		// Desmond Maja choice
-		{{35, 5503},{70, 5515},{87, 5528},{100, 57}}
 		// @formatter:on
 	};
+	
+	// Quest items
+	private static final int FIRST_BLUEPRINT = 5989;
+	private static final int LAST_BLUEPRINT = 6001;
+	private static final int FIRST_IMPERIAL_GENEALOGY = 5984;
+	private static final int LAST_IMPERIAL_GENEALOGY = 5988;
+	private static final int FIRST_ANCIENT_EPIC = 5979;
+	private static final int LAST_ANCIENT_EPIC = 5983;
+	private static final int FIRST_REVELATION_OF_THE_SEALS = 5972;
+	private static final int LAST_REVELATION_OF_THE_SEALS = 5978;
+	
+	// Dark Crystal rewards
+	private static final int DARK_CRYSTAL_BOOTS_LINING = 5496;
+	private static final int DARK_CRYSTAL_GLOVES_DESIGN = 5508;
+	private static final int DARK_CRYSTAL_HELMET_DESIGN = 5525;
+	private static final int DARK_CRYSTAL_BOOTS_RECIPE = 5368;
+	private static final int DARK_CRYSTAL_GLOVES_RECIPE = 5392;
+	private static final int DARK_CRYSTAL_HELMET_RECIPE = 5426;
+	
+	// Tallum rewards
+	private static final int TALLUM_BOOTS_LINING = 5497;
+	private static final int TALLUM_GLOVES_DESIGN = 5509;
+	private static final int TALLUM_HELM_DESIGN = 5526;
+	private static final int TALLUM_BOOTS_RECIPE = 5370;
+	private static final int TALLUM_GLOVES_RECIPE = 5394;
+	private static final int TALLUM_HELMET_RECIPE = 5428;
+	
+	// Nightmare rewards
+	private static final int NIGHTMARE_BOOTS_LINING = 5502;
+	private static final int NIGHTMARE_GAUNTLETS_DESIGN = 5514;
+	private static final int NIGHTMARE_HELM_DESIGN = 5527;
+	private static final int NIGHTMARE_BOOTS_RECIPE = 5380;
+	private static final int NIGHTMARE_GAUNTLETS_RECIPE = 5404;
+	private static final int NIGHTMARE_HELM_RECIPE = 5430;
+	
+	// Majestic rewards
+	private static final int MAJESTIC_BOOTS_LINING = 5503;
+	private static final int MAJESTIC_GAUNTLETS_DESIGN = 5515;
+	private static final int MAJESTIC_CIRCLET_DESIGN = 5528;
+	private static final int MAJESTIC_BOOTS_RECIPE = 5382;
+	private static final int MAJESTIC_GAUNTLETS_RECIPE = 5406;
+	private static final int MAJESTIC_CIRCLET_RECIPE = 5432;
+	
+	// Adena reward given by Holly, Patrin, Claudia and Desmond.
+	private static final int ADENA_REWARD = 4000;
 	
 	public Q00372_LegacyOfInsolence()
 	{
@@ -95,7 +116,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30844-04.htm"))
+		if (event.equals("30844-04.htm") && st.isCreated() && (player.getLevel() >= 59))
 		{
 			st.startQuest();
 		}
@@ -108,20 +129,49 @@ public class Q00372_LegacyOfInsolence extends Quest
 		}
 		else if (event.equals("30844-07.htm"))
 		{
-			for (int blueprint = 5989; blueprint <= 6001; blueprint++)
+			if (!hasBlueprints(player))
 			{
-				if (!hasQuestItems(player, blueprint))
-				{
-					htmltext = "30844-06.htm";
-					break;
-				}
+				htmltext = "30844-06.htm";
 			}
 		}
-		else if (event.startsWith("30844-07-"))
+		else if (StringUtil.isNumeric(event) && st.isStarted() && (Integer.parseInt(event) >= 0) && (Integer.parseInt(event) < 4))
 		{
-			checkAndRewardItems(player, 0, Integer.parseInt(event.substring(9, 10)), WALDERAL);
+			if (!hasBlueprints(player))
+			{
+				htmltext = "30844-07a.htm";
+			}
+			else
+			{
+				takeQuestItems(player, FIRST_BLUEPRINT, LAST_BLUEPRINT);
+				
+				switch (Integer.parseInt(event))
+				{
+					case 0:
+					{
+						rewardDarkCrystal(player);
+						break;
+					}
+					case 1:
+					{
+						rewardTallum(player);
+						break;
+					}
+					case 2:
+					{
+						rewardNightmare(player);
+						break;
+					}
+					case 3:
+					{
+						rewardMajestic(player);
+						break;
+					}
+				}
+				
+				htmltext = "30844-07-" + event + ".htm";
+			}
 		}
-		else if (event.equals("30844-09.htm"))
+		else if (event.equals("30844-09.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -153,22 +203,58 @@ public class Q00372_LegacyOfInsolence extends Quest
 					}
 					case HOLLY:
 					{
-						htmltext = checkAndRewardItems(player, 1, 4, HOLLY);
+						if (!hasQuestItemSet(player, FIRST_IMPERIAL_GENEALOGY, LAST_IMPERIAL_GENEALOGY))
+						{
+							htmltext = "30839-01.htm";
+						}
+						else
+						{
+							takeQuestItems(player, FIRST_IMPERIAL_GENEALOGY, LAST_IMPERIAL_GENEALOGY);
+							rewardHolly(player);
+							htmltext = "30839-02.htm";
+						}
 						break;
 					}
 					case PATRIN:
 					{
-						htmltext = checkAndRewardItems(player, 2, 5, PATRIN);
+						if (!hasQuestItemSet(player, FIRST_ANCIENT_EPIC, LAST_ANCIENT_EPIC))
+						{
+							htmltext = "30929-01.htm";
+						}
+						else
+						{
+							takeQuestItems(player, FIRST_ANCIENT_EPIC, LAST_ANCIENT_EPIC);
+							rewardPatrin(player);
+							htmltext = "30929-02.htm";
+						}
 						break;
 					}
 					case CLAUDIA:
 					{
-						htmltext = checkAndRewardItems(player, 3, 6, CLAUDIA);
+						if (!hasQuestItemSet(player, FIRST_REVELATION_OF_THE_SEALS, LAST_REVELATION_OF_THE_SEALS))
+						{
+							htmltext = "31001-01.htm";
+						}
+						else
+						{
+							takeQuestItems(player, FIRST_REVELATION_OF_THE_SEALS, LAST_REVELATION_OF_THE_SEALS);
+							rewardClaudia(player);
+							htmltext = "31001-02.htm";
+						}
 						break;
 					}
 					case DESMOND:
 					{
-						htmltext = checkAndRewardItems(player, 4, 7, DESMOND);
+						if (!hasQuestItemSet(player, FIRST_REVELATION_OF_THE_SEALS, LAST_REVELATION_OF_THE_SEALS))
+						{
+							htmltext = "30855-01.htm";
+						}
+						else
+						{
+							takeQuestItems(player, FIRST_REVELATION_OF_THE_SEALS, LAST_REVELATION_OF_THE_SEALS);
+							rewardDesmond(player);
+							htmltext = "30855-02.htm";
+						}
 						break;
 					}
 				}
@@ -182,13 +268,14 @@ public class Q00372_LegacyOfInsolence extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getRandomPartyMemberState(player, -1, 3, npc);
-		if (st == null)
+		// The inspector and the platinum tribe lord drop only for their killer, the others for a random party member.
+		final int npcId = npc.getId();
+		final QuestState st = ((npcId == HALLATES_INSPECTOR) || (npcId == PLATINUM_TRIBE_LORD)) ? getQuestState(player, false) : getRandomPartyMemberState(player, -1, 1, npc);
+		if ((st == null) || !st.isStarted())
 		{
 			return;
 		}
 		
-		final int npcId = npc.getId();
 		for (int i = 0; i < MONSTERS_DROPS[0].length; i++)
 		{
 			if ((MONSTERS_DROPS[0][i] == npcId) && (getRandom(1000000) < MONSTERS_DROPS[2][i]))
@@ -201,38 +288,359 @@ public class Q00372_LegacyOfInsolence extends Quest
 		}
 	}
 	
-	private static String checkAndRewardItems(Player player, int itemType, int rewardType, int npcId)
+	/**
+	 * Checks whether the player holds the 13 blueprints of the Tower of Insolence.
+	 * @param player the player to check
+	 * @return {@code true} if every blueprint is held, {@code false} otherwise
+	 */
+	private static boolean hasBlueprints(Player player)
 	{
-		// Retrieve array with items to check.
-		final int[] itemsToCheck = SCROLLS[itemType];
-		
-		// Check set of items.
-		for (int item = itemsToCheck[0]; item <= itemsToCheck[1]; item++)
+		return hasQuestItemSet(player, FIRST_BLUEPRINT, LAST_BLUEPRINT);
+	}
+	
+	/**
+	 * Checks whether the player holds at least one of every item of the given range.
+	 * @param player the player to check
+	 * @param firstItem the first item of the set
+	 * @param lastItem the last item of the set
+	 * @return {@code true} if every item is held, {@code false} otherwise
+	 */
+	private static boolean hasQuestItemSet(Player player, int firstItem, int lastItem)
+	{
+		for (int item = firstItem; item <= lastItem; item++)
 		{
 			if (!hasQuestItems(player, item))
 			{
-				return npcId + ((npcId == WALDERAL) ? "-07a.htm" : "-01.htm");
+				return false;
 			}
 		}
 		
-		// Remove set of items.
-		for (int item = itemsToCheck[0]; item <= itemsToCheck[1]; item++)
+		return true;
+	}
+	
+	/**
+	 * Takes one of every item of the given range.
+	 * @param player the player to take the items from
+	 * @param firstItem the first item of the set
+	 * @param lastItem the last item of the set
+	 */
+	private static void takeQuestItems(Player player, int firstItem, int lastItem)
+	{
+		for (int item = firstItem; item <= lastItem; item++)
 		{
 			takeItems(player, item, 1);
 		}
-		
-		// Retrieve array with rewards.
-		final int[][] rewards = REWARDS_MATRICE[rewardType];
+	}
+	
+	/**
+	 * Rewards the Dark Crystal choice of Walderal.<br>
+	 * Grants a single part, the three parts at once, a single recipe or the three recipes at once.
+	 * @param player the player to reward
+	 */
+	private static void rewardDarkCrystal(Player player)
+	{
 		final int chance = getRandom(100);
-		for (int[] reward : rewards)
+		if (chance < 10)
 		{
-			if (chance < reward[0])
-			{
-				rewardItems(player, reward[1], 1);
-				return npcId + "-02.htm";
-			}
+			rewardItems(player, DARK_CRYSTAL_BOOTS_LINING, 1);
 		}
-		
-		return npcId + ((npcId == WALDERAL) ? "-07a.htm" : "-01.htm");
+		else if (chance < 20)
+		{
+			rewardItems(player, DARK_CRYSTAL_GLOVES_DESIGN, 1);
+		}
+		else if (chance < 30)
+		{
+			rewardItems(player, DARK_CRYSTAL_HELMET_DESIGN, 1);
+		}
+		else if (chance < 40)
+		{
+			rewardItems(player, DARK_CRYSTAL_BOOTS_LINING, 1);
+			rewardItems(player, DARK_CRYSTAL_GLOVES_DESIGN, 1);
+			rewardItems(player, DARK_CRYSTAL_HELMET_DESIGN, 1);
+		}
+		else if (chance < 51)
+		{
+			rewardItems(player, DARK_CRYSTAL_BOOTS_RECIPE, 1);
+		}
+		else if (chance < 62)
+		{
+			rewardItems(player, DARK_CRYSTAL_GLOVES_RECIPE, 1);
+		}
+		else if (chance < 79)
+		{
+			rewardItems(player, DARK_CRYSTAL_HELMET_RECIPE, 1);
+		}
+		else
+		{
+			rewardItems(player, DARK_CRYSTAL_BOOTS_RECIPE, 1);
+			rewardItems(player, DARK_CRYSTAL_GLOVES_RECIPE, 1);
+			rewardItems(player, DARK_CRYSTAL_HELMET_RECIPE, 1);
+		}
+	}
+	
+	/**
+	 * Rewards the Tallum choice of Walderal.<br>
+	 * Grants a single part, the three parts at once, a single recipe or the three recipes at once.
+	 * @param player the player to reward
+	 */
+	private static void rewardTallum(Player player)
+	{
+		final int chance = getRandom(100);
+		if (chance < 10)
+		{
+			rewardItems(player, TALLUM_BOOTS_LINING, 1);
+		}
+		else if (chance < 20)
+		{
+			rewardItems(player, TALLUM_GLOVES_DESIGN, 1);
+		}
+		else if (chance < 30)
+		{
+			rewardItems(player, TALLUM_HELM_DESIGN, 1);
+		}
+		else if (chance < 40)
+		{
+			rewardItems(player, TALLUM_BOOTS_LINING, 1);
+			rewardItems(player, TALLUM_GLOVES_DESIGN, 1);
+			rewardItems(player, TALLUM_HELM_DESIGN, 1);
+		}
+		else if (chance < 51)
+		{
+			rewardItems(player, TALLUM_BOOTS_RECIPE, 1);
+		}
+		else if (chance < 62)
+		{
+			rewardItems(player, TALLUM_GLOVES_RECIPE, 1);
+		}
+		else if (chance < 79)
+		{
+			rewardItems(player, TALLUM_HELMET_RECIPE, 1);
+		}
+		else
+		{
+			rewardItems(player, TALLUM_BOOTS_RECIPE, 1);
+			rewardItems(player, TALLUM_GLOVES_RECIPE, 1);
+			rewardItems(player, TALLUM_HELMET_RECIPE, 1);
+		}
+	}
+	
+	/**
+	 * Rewards the Nightmare choice of Walderal.<br>
+	 * Grants a single part, the three parts at once, a single recipe or the three recipes at once.
+	 * @param player the player to reward
+	 */
+	private static void rewardNightmare(Player player)
+	{
+		final int chance = getRandom(100);
+		if (chance < 17)
+		{
+			rewardItems(player, NIGHTMARE_BOOTS_LINING, 1);
+		}
+		else if (chance < 34)
+		{
+			rewardItems(player, NIGHTMARE_GAUNTLETS_DESIGN, 1);
+		}
+		else if (chance < 49)
+		{
+			rewardItems(player, NIGHTMARE_HELM_DESIGN, 1);
+		}
+		else if (chance < 58)
+		{
+			rewardItems(player, NIGHTMARE_BOOTS_LINING, 1);
+			rewardItems(player, NIGHTMARE_GAUNTLETS_DESIGN, 1);
+			rewardItems(player, NIGHTMARE_HELM_DESIGN, 1);
+		}
+		else if (chance < 70)
+		{
+			rewardItems(player, NIGHTMARE_BOOTS_RECIPE, 1);
+		}
+		else if (chance < 82)
+		{
+			rewardItems(player, NIGHTMARE_GAUNTLETS_RECIPE, 1);
+		}
+		else if (chance < 92)
+		{
+			rewardItems(player, NIGHTMARE_HELM_RECIPE, 1);
+		}
+		else
+		{
+			rewardItems(player, NIGHTMARE_BOOTS_RECIPE, 1);
+			rewardItems(player, NIGHTMARE_GAUNTLETS_RECIPE, 1);
+			rewardItems(player, NIGHTMARE_HELM_RECIPE, 1);
+		}
+	}
+	
+	/**
+	 * Rewards the Majestic choice of Walderal.<br>
+	 * Grants a single part, the three parts at once, a single recipe or the three recipes at once.
+	 * @param player the player to reward
+	 */
+	private static void rewardMajestic(Player player)
+	{
+		final int chance = getRandom(100);
+		if (chance < 17)
+		{
+			rewardItems(player, MAJESTIC_BOOTS_LINING, 1);
+		}
+		else if (chance < 34)
+		{
+			rewardItems(player, MAJESTIC_GAUNTLETS_DESIGN, 1);
+		}
+		else if (chance < 49)
+		{
+			rewardItems(player, MAJESTIC_CIRCLET_DESIGN, 1);
+		}
+		else if (chance < 58)
+		{
+			rewardItems(player, MAJESTIC_BOOTS_LINING, 1);
+			rewardItems(player, MAJESTIC_GAUNTLETS_DESIGN, 1);
+			rewardItems(player, MAJESTIC_CIRCLET_DESIGN, 1);
+		}
+		else if (chance < 70)
+		{
+			rewardItems(player, MAJESTIC_BOOTS_RECIPE, 1);
+		}
+		else if (chance < 82)
+		{
+			rewardItems(player, MAJESTIC_GAUNTLETS_RECIPE, 1);
+		}
+		else if (chance < 92)
+		{
+			rewardItems(player, MAJESTIC_CIRCLET_RECIPE, 1);
+		}
+		else
+		{
+			rewardItems(player, MAJESTIC_BOOTS_RECIPE, 1);
+			rewardItems(player, MAJESTIC_GAUNTLETS_RECIPE, 1);
+			rewardItems(player, MAJESTIC_CIRCLET_RECIPE, 1);
+		}
+	}
+	
+	/**
+	 * Rewards the Imperial Genealogy set handed to Holly.<br>
+	 * Grants a single Dark Crystal part, the three parts at once or adena.
+	 * @param player the player to reward
+	 */
+	private static void rewardHolly(Player player)
+	{
+		final int chance = getRandom(100);
+		if (chance < 30)
+		{
+			rewardItems(player, DARK_CRYSTAL_BOOTS_LINING, 1);
+		}
+		else if (chance < 60)
+		{
+			rewardItems(player, DARK_CRYSTAL_GLOVES_DESIGN, 1);
+		}
+		else if (chance < 80)
+		{
+			rewardItems(player, DARK_CRYSTAL_HELMET_DESIGN, 1);
+		}
+		else if (chance < 90)
+		{
+			rewardItems(player, DARK_CRYSTAL_BOOTS_LINING, 1);
+			rewardItems(player, DARK_CRYSTAL_GLOVES_DESIGN, 1);
+			rewardItems(player, DARK_CRYSTAL_HELMET_DESIGN, 1);
+		}
+		else
+		{
+			giveAdena(player, ADENA_REWARD, true);
+		}
+	}
+	
+	/**
+	 * Rewards the Ancient Epic set handed to Patrin.<br>
+	 * Grants a single Tallum part, the three parts at once or adena.
+	 * @param player the player to reward
+	 */
+	private static void rewardPatrin(Player player)
+	{
+		final int chance = getRandom(100);
+		if (chance < 30)
+		{
+			rewardItems(player, TALLUM_BOOTS_LINING, 1);
+		}
+		else if (chance < 60)
+		{
+			rewardItems(player, TALLUM_GLOVES_DESIGN, 1);
+		}
+		else if (chance < 80)
+		{
+			rewardItems(player, TALLUM_HELM_DESIGN, 1);
+		}
+		else if (chance < 90)
+		{
+			rewardItems(player, TALLUM_BOOTS_LINING, 1);
+			rewardItems(player, TALLUM_GLOVES_DESIGN, 1);
+			rewardItems(player, TALLUM_HELM_DESIGN, 1);
+		}
+		else
+		{
+			giveAdena(player, ADENA_REWARD, true);
+		}
+	}
+	
+	/**
+	 * Rewards the Revelation of the Seals set handed to Claudia.<br>
+	 * Grants a single Nightmare part, the three parts at once or adena.
+	 * @param player the player to reward
+	 */
+	private static void rewardClaudia(Player player)
+	{
+		final int chance = getRandom(100);
+		if (chance < 31)
+		{
+			rewardItems(player, NIGHTMARE_BOOTS_LINING, 1);
+		}
+		else if (chance < 62)
+		{
+			rewardItems(player, NIGHTMARE_GAUNTLETS_DESIGN, 1);
+		}
+		else if (chance < 75)
+		{
+			rewardItems(player, NIGHTMARE_HELM_DESIGN, 1);
+		}
+		else if (chance < 83)
+		{
+			rewardItems(player, NIGHTMARE_BOOTS_LINING, 1);
+			rewardItems(player, NIGHTMARE_GAUNTLETS_DESIGN, 1);
+			rewardItems(player, NIGHTMARE_HELM_DESIGN, 1);
+		}
+		else
+		{
+			giveAdena(player, ADENA_REWARD, true);
+		}
+	}
+	
+	/**
+	 * Rewards the Revelation of the Seals set handed to Desmond.<br>
+	 * Grants a single Majestic part, the three parts at once or adena.
+	 * @param player the player to reward
+	 */
+	private static void rewardDesmond(Player player)
+	{
+		final int chance = getRandom(100);
+		if (chance < 31)
+		{
+			rewardItems(player, MAJESTIC_BOOTS_LINING, 1);
+		}
+		else if (chance < 62)
+		{
+			rewardItems(player, MAJESTIC_GAUNTLETS_DESIGN, 1);
+		}
+		else if (chance < 75)
+		{
+			rewardItems(player, MAJESTIC_CIRCLET_DESIGN, 1);
+		}
+		else if (chance < 83)
+		{
+			rewardItems(player, MAJESTIC_BOOTS_LINING, 1);
+			rewardItems(player, MAJESTIC_GAUNTLETS_DESIGN, 1);
+			rewardItems(player, MAJESTIC_CIRCLET_DESIGN, 1);
+		}
+		else
+		{
+			giveAdena(player, ADENA_REWARD, true);
+		}
 	}
 }

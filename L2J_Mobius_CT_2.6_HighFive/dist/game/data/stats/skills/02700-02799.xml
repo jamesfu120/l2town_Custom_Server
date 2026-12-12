@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2700" levels="1" name="Giran Dwarf Mercenary">
+	<skill id="2700" toLevel="1" name="Giran Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -14,16 +14,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13597</itemConsumeId> <!-- Transformation Scroll: Giran Dwarf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -31,7 +26,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2701" levels="1" name="Giran Kamael Mercenary">
+	<skill id="2701" toLevel="1" name="Giran Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -45,16 +40,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13598</itemConsumeId> <!-- Transformation Scroll: Giran Kamael Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -62,7 +52,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2702" levels="1" name="Giran Knight Mercenary">
+	<skill id="2702" toLevel="1" name="Giran Knight Mercenary">
 		<!-- Transforms into a Knight Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -76,16 +66,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13599</itemConsumeId> <!-- Transformation Scroll: Giran Knight Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -93,7 +78,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2703" levels="1" name="Giran Archer Mercenary">
+	<skill id="2703" toLevel="1" name="Giran Archer Mercenary">
 		<!-- Transforms into an Archer Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -107,16 +92,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13600</itemConsumeId> <!-- Transformation Scroll: Giran Archer Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -124,7 +104,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2704" levels="1" name="Giran Wizard Mercenary">
+	<skill id="2704" toLevel="1" name="Giran Wizard Mercenary">
 		<!-- Transforms into a Wizard Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -138,16 +118,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13601</itemConsumeId> <!-- Transformation Scroll: Giran Wizard Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -155,7 +130,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2705" levels="1" name="Giran Kamael Captain Mercenary">
+	<skill id="2705" toLevel="1" name="Giran Kamael Captain Mercenary">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -169,16 +144,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13602</itemConsumeId> <!-- Transformation Scroll: Giran Kamael Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -186,7 +156,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2706" levels="1" name="Giran Knight Captain Mercenary">
+	<skill id="2706" toLevel="1" name="Giran Knight Captain Mercenary">
 		<!-- Transforms into a Knight Captain Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -200,16 +170,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13603</itemConsumeId> <!-- Transformation Scroll: Giran Knight Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -217,7 +182,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2707" levels="1" name="Giran Commander Mercenary">
+	<skill id="2707" toLevel="1" name="Giran Commander Mercenary">
 		<!-- Transforms into a Commander Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -231,16 +196,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13604</itemConsumeId> <!-- Transformation Scroll: Giran Commander Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -248,7 +208,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2708" levels="1" name="Oren Human Mercenary">
+	<skill id="2708" toLevel="1" name="Oren Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -262,16 +222,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13605</itemConsumeId> <!-- Transformation Scroll: Oren Human Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -279,7 +234,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2709" levels="1" name="Oren Elf Mercenary">
+	<skill id="2709" toLevel="1" name="Oren Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -293,16 +248,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13606</itemConsumeId> <!-- Transformation Scroll: Oren Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -310,7 +260,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2710" levels="1" name="Oren Dark Elf Mercenary">
+	<skill id="2710" toLevel="1" name="Oren Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -324,16 +274,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13607</itemConsumeId> <!-- Transformation Scroll: Oren Dark Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -341,7 +286,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2711" levels="1" name="Oren Orc Mercenary">
+	<skill id="2711" toLevel="1" name="Oren Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -355,16 +300,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13608</itemConsumeId> <!-- Transformation Scroll: Oren Orc Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -372,7 +312,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2712" levels="1" name="Oren Dwarf Mercenary">
+	<skill id="2712" toLevel="1" name="Oren Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -386,16 +326,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13609</itemConsumeId> <!-- Transformation Scroll: Oren Dwarf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -403,7 +338,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2713" levels="1" name="Oren Kamael Mercenary">
+	<skill id="2713" toLevel="1" name="Oren Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -417,16 +352,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13610</itemConsumeId> <!-- Transformation Scroll: Oren Kamael Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -434,7 +364,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2714" levels="1" name="Oren Knight Mercenary">
+	<skill id="2714" toLevel="1" name="Oren Knight Mercenary">
 		<!-- Transforms into a Knight Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -448,16 +378,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13611</itemConsumeId> <!-- Transformation Scroll: Oren Knight Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -465,7 +390,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2715" levels="1" name="Oren Archer Mercenary">
+	<skill id="2715" toLevel="1" name="Oren Archer Mercenary">
 		<!-- Transforms into an Archer Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -479,16 +404,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13612</itemConsumeId> <!-- Transformation Scroll: Oren Archer Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -496,7 +416,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2716" levels="1" name="Oren Wizard Mercenary">
+	<skill id="2716" toLevel="1" name="Oren Wizard Mercenary">
 		<!-- Transforms into a Wizard Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -510,16 +430,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13613</itemConsumeId> <!-- Transformation Scroll: Oren Wizard Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -527,7 +442,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2717" levels="1" name="Oren Kamael Captain Mercenary">
+	<skill id="2717" toLevel="1" name="Oren Kamael Captain Mercenary">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -541,16 +456,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13614</itemConsumeId> <!-- Transformation Scroll: Oren Kamael Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -558,7 +468,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2718" levels="1" name="Oren Knight Captain Mercenary">
+	<skill id="2718" toLevel="1" name="Oren Knight Captain Mercenary">
 		<!-- Transforms into a Knight Captain Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -572,16 +482,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13615</itemConsumeId> <!-- Transformation Scroll: Oren Knight Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -589,7 +494,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2719" levels="1" name="Oren Commander Mercenary">
+	<skill id="2719" toLevel="1" name="Oren Commander Mercenary">
 		<!-- Transforms into a Commander Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -603,16 +508,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13616</itemConsumeId> <!-- Transformation Scroll: Oren Commander Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="84" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -620,7 +520,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2720" levels="1" name="Aden Human Mercenary">
+	<skill id="2720" toLevel="1" name="Aden Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -634,16 +534,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13617</itemConsumeId> <!-- Transformation Scroll: Aden Human Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -651,7 +546,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2721" levels="1" name="Aden Elf Mercenary">
+	<skill id="2721" toLevel="1" name="Aden Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -665,16 +560,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13618</itemConsumeId> <!-- Transformation Scroll: Aden Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -682,7 +572,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2722" levels="1" name="Aden Dark Elf Mercenary">
+	<skill id="2722" toLevel="1" name="Aden Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -696,16 +586,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13619</itemConsumeId> <!-- Transformation Scroll: Aden Dark Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -713,7 +598,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2723" levels="1" name="Aden Orc Mercenary">
+	<skill id="2723" toLevel="1" name="Aden Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -727,16 +612,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13620</itemConsumeId> <!-- Transformation Scroll: Aden Orc Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -744,7 +624,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2724" levels="1" name="Aden Dwarf Mercenary">
+	<skill id="2724" toLevel="1" name="Aden Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -758,16 +638,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13621</itemConsumeId> <!-- Transformation Scroll: Aden Dwarf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -775,7 +650,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2725" levels="1" name="Aden Kamael Mercenary">
+	<skill id="2725" toLevel="1" name="Aden Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -789,16 +664,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13622</itemConsumeId> <!-- Transformation Scroll: Aden Kamael Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -806,7 +676,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2726" levels="1" name="Aden Knight Mercenary">
+	<skill id="2726" toLevel="1" name="Aden Knight Mercenary">
 		<!-- Transforms into a Knight Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -820,16 +690,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13623</itemConsumeId> <!-- Transformation Scroll: Aden Knight Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -837,7 +702,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2727" levels="1" name="Aden Archer Mercenary">
+	<skill id="2727" toLevel="1" name="Aden Archer Mercenary">
 		<!-- Transforms into an Archer Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -851,16 +716,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13624</itemConsumeId> <!-- Transformation Scroll: Aden Archer Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -868,7 +728,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2728" levels="1" name="Aden Wizard Mercenary">
+	<skill id="2728" toLevel="1" name="Aden Wizard Mercenary">
 		<!-- Transforms into a Wizard Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -882,16 +742,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13625</itemConsumeId> <!-- Transformation Scroll: Aden Wizard Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -899,7 +754,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2729" levels="1" name="Aden Kamael Captain Mercenary">
+	<skill id="2729" toLevel="1" name="Aden Kamael Captain Mercenary">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -913,16 +768,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13626</itemConsumeId> <!-- Transformation Scroll: Aden Kamael Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -930,7 +780,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2730" levels="1" name="Aden Knight Captain Mercenary">
+	<skill id="2730" toLevel="1" name="Aden Knight Captain Mercenary">
 		<!-- Transforms into a Knight Captain Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -944,16 +794,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13627</itemConsumeId> <!-- Transformation Scroll: Aden Knight Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -961,7 +806,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2731" levels="1" name="Aden Commander Mercenary">
+	<skill id="2731" toLevel="1" name="Aden Commander Mercenary">
 		<!-- Transforms into a Commander Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -975,16 +820,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13628</itemConsumeId> <!-- Transformation Scroll: Aden Commander Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="85" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -992,7 +832,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2732" levels="1" name="Innadril Human Mercenary">
+	<skill id="2732" toLevel="1" name="Innadril Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1006,16 +846,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13629</itemConsumeId> <!-- Transformation Scroll: Innadril Human Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1023,7 +858,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2733" levels="1" name="Innadril Elf Mercenary">
+	<skill id="2733" toLevel="1" name="Innadril Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1037,16 +872,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13630</itemConsumeId> <!-- Transformation Scroll: Innadril Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1054,7 +884,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2734" levels="1" name="Innadril Dark Elf Mercenary">
+	<skill id="2734" toLevel="1" name="Innadril Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1068,16 +898,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13631</itemConsumeId> <!-- Transformation Scroll: Innadril Dark Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1085,7 +910,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2735" levels="1" name="Innadril Orc Mercenary">
+	<skill id="2735" toLevel="1" name="Innadril Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1099,16 +924,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13632</itemConsumeId> <!-- Transformation Scroll: Innadril Orc Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1116,7 +936,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2736" levels="1" name="Innadril Dwarf Mercenary">
+	<skill id="2736" toLevel="1" name="Innadril Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1130,16 +950,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13633</itemConsumeId> <!-- Transformation Scroll: Innadril Dwarf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1147,7 +962,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2737" levels="1" name="Innadril Kamael Mercenary">
+	<skill id="2737" toLevel="1" name="Innadril Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1161,16 +976,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13634</itemConsumeId> <!-- Transformation Scroll: Innadril Kamael Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1178,7 +988,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2738" levels="1" name="Innadril Knight Mercenary">
+	<skill id="2738" toLevel="1" name="Innadril Knight Mercenary">
 		<!-- Transforms into a Knight Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1192,16 +1002,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13635</itemConsumeId> <!-- Transformation Scroll: Innadril Knight Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1209,7 +1014,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2739" levels="1" name="Innadril Archer Mercenary">
+	<skill id="2739" toLevel="1" name="Innadril Archer Mercenary">
 		<!-- Transforms into an Archer Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1223,16 +1028,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13636</itemConsumeId> <!-- Transformation Scroll: Innadril Archer Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1240,7 +1040,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2740" levels="1" name="Innadril Wizard Mercenary">
+	<skill id="2740" toLevel="1" name="Innadril Wizard Mercenary">
 		<!-- Transforms into a Wizard Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1254,16 +1054,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13637</itemConsumeId> <!-- Transformation Scroll: Innadril Wizard Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1271,7 +1066,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2741" levels="1" name="Innadril Kamael Captain Mercenary">
+	<skill id="2741" toLevel="1" name="Innadril Kamael Captain Mercenary">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1285,16 +1080,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13638</itemConsumeId> <!-- Transformation Scroll: Innadril Kamael Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1302,7 +1092,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2742" levels="1" name="Innadril Knight Captain Mercenary">
+	<skill id="2742" toLevel="1" name="Innadril Knight Captain Mercenary">
 		<!-- Transforms into a Knight Captain Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1316,16 +1106,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13639</itemConsumeId> <!-- Transformation Scroll: Innadril Knight Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1333,7 +1118,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2743" levels="1" name="Innadril Commander Mercenary">
+	<skill id="2743" toLevel="1" name="Innadril Commander Mercenary">
 		<!-- Transforms into a Commander Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1347,16 +1132,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13640</itemConsumeId> <!-- Transformation Scroll: Innadril Commander Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="86" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1364,7 +1144,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2744" levels="1" name="Goddard Human Mercenary">
+	<skill id="2744" toLevel="1" name="Goddard Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1378,16 +1158,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13641</itemConsumeId> <!-- Transformation Scroll: Goddard Human Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1395,7 +1170,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2745" levels="1" name="Goddard Elf Mercenary">
+	<skill id="2745" toLevel="1" name="Goddard Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1409,16 +1184,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13642</itemConsumeId> <!-- Transformation Scroll: Goddard Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1426,7 +1196,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2746" levels="1" name="Goddard Dark Elf Mercenary">
+	<skill id="2746" toLevel="1" name="Goddard Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1440,16 +1210,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13643</itemConsumeId> <!-- Transformation Scroll: Goddard Dark Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1457,7 +1222,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2747" levels="1" name="Goddard Orc Mercenary">
+	<skill id="2747" toLevel="1" name="Goddard Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1471,16 +1236,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13644</itemConsumeId> <!-- Transformation Scroll: Goddard Orc Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1488,7 +1248,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2748" levels="1" name="Goddard Dwarf Mercenary">
+	<skill id="2748" toLevel="1" name="Goddard Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1502,16 +1262,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13645</itemConsumeId> <!-- Transformation Scroll: Goddard Dwarf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1519,7 +1274,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2749" levels="1" name="Goddard Kamael Mercenary">
+	<skill id="2749" toLevel="1" name="Goddard Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1533,16 +1288,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13646</itemConsumeId> <!-- Transformation Scroll: Goddard Kamael Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1550,7 +1300,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2750" levels="1" name="Goddard Knight Mercenary">
+	<skill id="2750" toLevel="1" name="Goddard Knight Mercenary">
 		<!-- Transforms into a Knight Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1564,16 +1314,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13647</itemConsumeId> <!-- Transformation Scroll: Goddard Knight Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1581,7 +1326,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2751" levels="1" name="Goddard Archer Mercenary">
+	<skill id="2751" toLevel="1" name="Goddard Archer Mercenary">
 		<!-- Transforms into an Archer Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1595,16 +1340,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13648</itemConsumeId> <!-- Transformation Scroll: Goddard Archer Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1612,7 +1352,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2752" levels="1" name="Goddard Wizard Mercenary">
+	<skill id="2752" toLevel="1" name="Goddard Wizard Mercenary">
 		<!-- Transforms into a Wizard Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1626,16 +1366,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13649</itemConsumeId> <!-- Transformation Scroll: Goddard Wizard Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1643,7 +1378,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2753" levels="1" name="Goddard Kamael Captain Mercenary">
+	<skill id="2753" toLevel="1" name="Goddard Kamael Captain Mercenary">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1657,16 +1392,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13650</itemConsumeId> <!-- Transformation Scroll: Goddard Kamael Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1674,7 +1404,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2754" levels="1" name="Goddard Knight Captain Mercenary">
+	<skill id="2754" toLevel="1" name="Goddard Knight Captain Mercenary">
 		<!-- Transforms into a Knight Captain Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1688,16 +1418,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13651</itemConsumeId> <!-- Transformation Scroll: Goddard Knight Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1705,7 +1430,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2755" levels="1" name="Goddard Commander Mercenary">
+	<skill id="2755" toLevel="1" name="Goddard Commander Mercenary">
 		<!-- Transforms into a Commander Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1719,16 +1444,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13652</itemConsumeId> <!-- Transformation Scroll: Goddard Commander Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="87" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1736,7 +1456,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2756" levels="1" name="Rune Human Mercenary">
+	<skill id="2756" toLevel="1" name="Rune Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1750,16 +1470,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13653</itemConsumeId> <!-- Transformation Scroll: Rune Human Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1767,7 +1482,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2757" levels="1" name="Rune Elf Mercenary">
+	<skill id="2757" toLevel="1" name="Rune Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1781,16 +1496,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13654</itemConsumeId> <!-- Transformation Scroll: Rune Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1798,7 +1508,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2758" levels="1" name="Rune Dark Elf Mercenary">
+	<skill id="2758" toLevel="1" name="Rune Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1812,16 +1522,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13655</itemConsumeId> <!-- Transformation Scroll: Rune Dark Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1829,7 +1534,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2759" levels="1" name="Rune Orc Mercenary">
+	<skill id="2759" toLevel="1" name="Rune Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1843,16 +1548,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13656</itemConsumeId> <!-- Transformation Scroll: Rune Orc Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1860,7 +1560,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2760" levels="1" name="Rune Dwarf Mercenary">
+	<skill id="2760" toLevel="1" name="Rune Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1874,16 +1574,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13657</itemConsumeId> <!-- Transformation Scroll: Rune Dwarf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1891,7 +1586,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2761" levels="1" name="Rune Kamael Mercenary">
+	<skill id="2761" toLevel="1" name="Rune Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1905,16 +1600,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13658</itemConsumeId> <!-- Transformation Scroll: Rune Kamael Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1922,7 +1612,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2762" levels="1" name="Rune Knight Mercenary">
+	<skill id="2762" toLevel="1" name="Rune Knight Mercenary">
 		<!-- Transforms into a Knight Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1936,16 +1626,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13659</itemConsumeId> <!-- Transformation Scroll: Rune Knight Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1953,7 +1638,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2763" levels="1" name="Rune Archer Mercenary">
+	<skill id="2763" toLevel="1" name="Rune Archer Mercenary">
 		<!-- Transforms into an Archer Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1967,16 +1652,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13660</itemConsumeId> <!-- Transformation Scroll: Rune Archer Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1984,7 +1664,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2764" levels="1" name="Rune Wizard Mercenary">
+	<skill id="2764" toLevel="1" name="Rune Wizard Mercenary">
 		<!-- Transforms into a Wizard Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1998,16 +1678,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13661</itemConsumeId> <!-- Transformation Scroll: Rune Wizard Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2015,7 +1690,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2765" levels="1" name="Rune Kamael Captain Mercenary">
+	<skill id="2765" toLevel="1" name="Rune Kamael Captain Mercenary">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2029,16 +1704,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13662</itemConsumeId> <!-- Transformation Scroll: Rune Kamael Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2046,7 +1716,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2766" levels="1" name="Rune Knight Captain Mercenary">
+	<skill id="2766" toLevel="1" name="Rune Knight Captain Mercenary">
 		<!-- Transforms into a Knight Captain Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2060,16 +1730,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13663</itemConsumeId> <!-- Transformation Scroll: Rune Knight Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2077,7 +1742,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2767" levels="1" name="Rune Commander Mercenary">
+	<skill id="2767" toLevel="1" name="Rune Commander Mercenary">
 		<!-- Transforms into a Commander Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2091,16 +1756,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13664</itemConsumeId> <!-- Transformation Scroll: Rune Commander Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="88" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2108,7 +1768,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2768" levels="1" name="Schuttgart Human Mercenary">
+	<skill id="2768" toLevel="1" name="Schuttgart Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2122,16 +1782,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13665</itemConsumeId> <!-- Transformation Scroll: Schuttgart Human Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2139,7 +1794,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2769" levels="1" name="Schuttgart Elf Mercenary">
+	<skill id="2769" toLevel="1" name="Schuttgart Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2153,16 +1808,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13666</itemConsumeId> <!-- Transformation Scroll: Schuttgart Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2170,7 +1820,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2770" levels="1" name="Schuttgart Dark Elf Mercenary">
+	<skill id="2770" toLevel="1" name="Schuttgart Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2184,16 +1834,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13667</itemConsumeId> <!-- Transformation Scroll: Schuttgart Dark Elf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2201,7 +1846,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2771" levels="1" name="Schuttgart Orc Mercenary">
+	<skill id="2771" toLevel="1" name="Schuttgart Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2215,16 +1860,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13668</itemConsumeId> <!-- Transformation Scroll: Schuttgart Orc Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2232,7 +1872,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2772" levels="1" name="Schuttgart Dwarf Mercenary">
+	<skill id="2772" toLevel="1" name="Schuttgart Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2246,16 +1886,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13669</itemConsumeId> <!-- Transformation Scroll: Schuttgart Dwarf Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2263,7 +1898,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2773" levels="1" name="Schuttgart Kamael Mercenary">
+	<skill id="2773" toLevel="1" name="Schuttgart Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2277,16 +1912,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13670</itemConsumeId> <!-- Transformation Scroll: Schuttgart Kamael Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2294,7 +1924,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2774" levels="1" name="Schuttgart Knight Mercenary">
+	<skill id="2774" toLevel="1" name="Schuttgart Knight Mercenary">
 		<!-- Transforms into a Knight Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2308,16 +1938,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13671</itemConsumeId> <!-- Transformation Scroll: Schuttgart Knight Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2325,7 +1950,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2775" levels="1" name="Schuttgart Archer Mercenary">
+	<skill id="2775" toLevel="1" name="Schuttgart Archer Mercenary">
 		<!-- Transforms into an Archer Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2339,16 +1964,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13672</itemConsumeId> <!-- Transformation Scroll: Schuttgart Archer Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2356,7 +1976,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2776" levels="1" name="Schuttgart Wizard Mercenary">
+	<skill id="2776" toLevel="1" name="Schuttgart Wizard Mercenary">
 		<!-- Transforms into a Wizard Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2370,16 +1990,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13673</itemConsumeId> <!-- Transformation Scroll: Schuttgart Wizard Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2387,7 +2002,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2777" levels="1" name="Schuttgart Kamael Captain Mercenary">
+	<skill id="2777" toLevel="1" name="Schuttgart Kamael Captain Mercenary">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2401,16 +2016,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13674</itemConsumeId> <!-- Transformation Scroll: Schuttgart Kamael Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2418,7 +2028,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2778" levels="1" name="Schuttgart Knight Captain Mercenary">
+	<skill id="2778" toLevel="1" name="Schuttgart Knight Captain Mercenary">
 		<!-- Transforms into a Knight Captain Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2432,16 +2042,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13675</itemConsumeId> <!-- Transformation Scroll: Schuttgart Knight Captain Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2449,7 +2054,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2779" levels="1" name="Schuttgart Commander Mercenary">
+	<skill id="2779" toLevel="1" name="Schuttgart Commander Mercenary">
 		<!-- Transforms into a Commander Mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2463,16 +2068,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13676</itemConsumeId> <!-- Transformation Scroll: Schuttgart Commander Mercenary -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="89" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2480,7 +2080,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2780" levels="1" name="Magician's Will">
+	<skill id="2780" toLevel="1" name="Magician's Will">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2489,14 +2089,32 @@
 		<itemConsumeId>14219</itemConsumeId> <!-- Forgotten Scroll - Magician's Will -->
 		<learnSkillId>945</learnSkillId>
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="945" />
-				</not>
-				<player class_id_restriction="94, 95, 96, 97, 98, 103, 104, 105, 110, 111, 112, 115, 116" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>945</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>ARCHMAGE</item>
+					<item>SOULTAKER</item>
+					<item>ARCANA_LORD</item>
+					<item>CARDINAL</item>
+					<item>HIEROPHANT</item>
+					<item>MYSTIC_MUSE</item>
+					<item>ELEMENTAL_MASTER</item>
+					<item>EVA_SAINT</item>
+					<item>STORM_SCREAMER</item>
+					<item>SPECTRAL_MASTER</item>
+					<item>SHILLIEN_SAINT</item>
+					<item>DOMINATOR</item>
+					<item>DOOMCRYER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2505,7 +2123,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2781" levels="1" name="Silent Mind">
+	<skill id="2781" toLevel="1" name="Silent Mind">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2513,14 +2131,22 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14220</itemConsumeId> <!-- Forgotten Scroll - Silent Mind -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="946" />
-				</not>
-				<player class_id_restriction="92, 102, 109" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>946</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>SAGITTARIUS</item>
+					<item>MOONLIGHT_SENTINEL</item>
+					<item>GHOST_SENTINEL</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2529,7 +2155,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2782" levels="1" name="Turn Stone">
+	<skill id="2782" toLevel="1" name="Turn Stone">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2537,14 +2163,25 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14221</itemConsumeId> <!-- Forgotten Scroll - Turn Stone -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1540" />
-				</not>
-				<player class_id_restriction="97, 98, 105, 112, 115, 116" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1540</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>CARDINAL</item>
+					<item>HIEROPHANT</item>
+					<item>EVA_SAINT</item>
+					<item>SHILLIEN_SAINT</item>
+					<item>DOMINATOR</item>
+					<item>DOOMCRYER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2553,7 +2190,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2783" levels="1" name="Lucky Strike">
+	<skill id="2783" toLevel="1" name="Lucky Strike">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2561,14 +2198,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14222</itemConsumeId> <!-- This Forgotten Scroll can be used by Fortune Seekers level 83 and above to learn Lucky Strike. -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="947" />
-				</not>
-				<player class_id_restriction="117" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>947</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>FORTUNE_SEEKER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2577,7 +2220,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2784" levels="1" name="Eye for Eye">
+	<skill id="2784" toLevel="1" name="Eye for Eye">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2585,14 +2228,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14223</itemConsumeId> <!-- This Forgotten Scroll can be used by Doombringers level 83 and above to learn Eye for Eye. -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="948" />
-				</not>
-				<player class_id_restriction="131" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>948</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>DOOMBRINGER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2601,7 +2250,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2785" levels="1" name="Curse of Desparion">
+	<skill id="2785" toLevel="1" name="Curse of Desparion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2609,14 +2258,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14224</itemConsumeId> <!-- Forgotten Scroll - Curse of Desparion -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1541" />
-				</not>
-				<player class_id_restriction="95" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1541</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>SOULTAKER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2625,7 +2280,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2786" levels="1" name="Counter Critical">
+	<skill id="2786" toLevel="1" name="Counter Critical">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2633,14 +2288,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14225</itemConsumeId> <!-- Forgotten Scroll - Counter Critical -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1542" />
-				</not>
-				<player class_id_restriction="98" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1542</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>HIEROPHANT</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2649,7 +2310,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2787" levels="1" name="Onslaught of Pa'agrio">
+	<skill id="2787" toLevel="1" name="Onslaught of Pa'agrio">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2657,14 +2318,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14226</itemConsumeId> <!-- Forgotten Scroll - Onslaught of Pa'agrio -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="949" />
-				</not>
-				<player class_id_restriction="115" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>949</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>DOMINATOR</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2673,7 +2340,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2788" levels="1" name="Great Fury">
+	<skill id="2788" toLevel="1" name="Great Fury">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2681,14 +2348,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14227</itemConsumeId> <!-- Forgotten Scroll - Great Fury -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1543" />
-				</not>
-				<player class_id_restriction="116" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1543</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>DOOMCRYER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2697,7 +2370,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2789" levels="1" name="Final Flying Form">
+	<skill id="2789" toLevel="1" name="Final Flying Form">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2705,14 +2378,24 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13552</itemConsumeId> <!-- Spellbook - Flying Final Form -->
 		<magicLevel>840</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="840" />
-				</not>
-				<player class_id_restriction="131, 132, 133, 134, 136" />
-				<player level="75" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>840</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>DOOMBRINGER</item>
+					<item>MALE_SOUL_HOUND</item>
+					<item>FEMALE_SOUL_HOUND</item>
+					<item>TRICKSTER</item>
+					<item>JUDICATOR</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>75</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2721,7 +2404,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2790" levels="1" name="Aura Bird - Falcon">
+	<skill id="2790" toLevel="1" name="Aura Bird - Falcon">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2729,13 +2412,13 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13553</itemConsumeId> <!-- Spellbook - Aurabird Falcon -->
 		<magicLevel>841</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="841" />
-				</not>
-				<player level="75" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>841</skillId>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>75</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2744,7 +2427,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2791" levels="1" name="Aura Bird - Owl">
+	<skill id="2791" toLevel="1" name="Aura Bird - Owl">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -2752,13 +2435,13 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13554</itemConsumeId> <!-- Spellbook - Aurabird Owl -->
 		<magicLevel>842</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="842" />
-				</not>
-				<player level="75" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>842</skillId>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>75</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -2767,8 +2450,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2792" levels="2" name="High Quality Stone of Stamina">
-		<table name="#hpHeal">15 25</table>
+	<skill id="2792" toLevel="2" name="High Quality Stone of Stamina">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>100</effectPoint>
@@ -2778,12 +2460,14 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="HealPercent">
-				<power>#hpHeal</power>
+				<power>
+					<value level="1">15</value>
+					<value level="2">25</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2793" levels="2" name="High Quality Stone of Mana">
-		<table name="#mpHeal">11 18</table>
+	<skill id="2793" toLevel="2" name="High Quality Stone of Mana">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>100</effectPoint>
@@ -2793,13 +2477,14 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="ManaHealPercent">
-				<power>#mpHeal</power>
+				<power>
+					<value level="1">11</value>
+					<value level="2">18</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2794" levels="2" name="High Quality Stone of Recovery">
-		<table name="#hpHeal">15 25</table>
-		<table name="#mpHeal">11 18</table>
+	<skill id="2794" toLevel="2" name="High Quality Stone of Recovery">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>100</effectPoint>
@@ -2809,14 +2494,20 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="HealPercent">
-				<power>#hpHeal</power>
+				<power>
+					<value level="1">15</value>
+					<value level="2">25</value>
+				</power>
 			</effect>
 			<effect name="ManaHealPercent">
-				<power>#mpHeal</power>
+				<power>
+					<value level="1">11</value>
+					<value level="2">18</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2795" levels="1" name="Stone of Destruction">
+	<skill id="2795" toLevel="1" name="Stone of Destruction">
 		<!-- P. Atk. is temporarily increased. -->
 		<icon>icon.stone_1_i00</icon>
 		<operateType>A2</operateType>
@@ -2828,12 +2519,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.12</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>12</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2796" levels="1" name="Stone of Invincibility">
+	<skill id="2796" toLevel="1" name="Stone of Invincibility">
 		<!-- P. Def. is temporarily increased. -->
 		<icon>icon.stone_2_i00</icon>
 		<operateType>A2</operateType>
@@ -2845,12 +2538,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.12</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>12</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2797" levels="1" name="Stone of Great Speed">
+	<skill id="2797" toLevel="1" name="Stone of Great Speed">
 		<!-- Atk. Spd. and Casting Spd. are increased. -->
 		<icon>icon.stone_3_i00</icon>
 		<operateType>A2</operateType>
@@ -2862,13 +2557,19 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.33</mul>
-				<mul stat="mAtkSpd">1.3</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2798" levels="1" name="Stone of Speed">
+	<skill id="2798" toLevel="1" name="Stone of Speed">
 		<!-- Speed is temporarily increased. Effect 2. -->
 		<icon>icon.stone_8_i00</icon>
 		<operateType>A2</operateType>
@@ -2880,12 +2581,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2799" levels="1" name="Stone of Concentration">
+	<skill id="2799" toLevel="1" name="Stone of Concentration">
 		<!-- Critical attack rate is temporarily increased. Effect 2. -->
 		<icon>icon.stone_7_i00</icon>
 		<operateType>A2</operateType>
@@ -2897,8 +2600,10 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.25</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>

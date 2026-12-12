@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneDailyMissionInfo;
 
 /**
+ * This packet is sent by the client to request information about daily missions.<br>
+ * It allows the server to return {@code ExDethroneDailyMissionInfo} data to the player.
  * @author CostyKiller
  */
 public class RequestExDethroneDailyMissionInfo extends ClientPacket

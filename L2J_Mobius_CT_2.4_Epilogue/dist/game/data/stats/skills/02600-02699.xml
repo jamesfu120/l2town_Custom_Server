@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2600" levels="1" name="Gran Kain's Echo Crystal - Theme of Solitude">
+	<skill id="2600" toLevel="1" name="Gran Kain's Echo Crystal - Theme of Solitude">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2601" levels="1" name="Gran Kain's Echo Crystal - Theme of the Feast">
+	<skill id="2601" toLevel="1" name="Gran Kain's Echo Crystal - Theme of the Feast">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2602" levels="1" name="Gran Kain's Echo Crystal - Theme of Celebration">
+	<skill id="2602" toLevel="1" name="Gran Kain's Echo Crystal - Theme of Celebration">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2603" levels="1" name="Gran Kain's Echo Crystal - Theme of Comedy">
+	<skill id="2603" toLevel="1" name="Gran Kain's Echo Crystal - Theme of Comedy">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2604" levels="1" name="Gran Kain's Firework">
+	<skill id="2604" toLevel="1" name="Gran Kain's Firework">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13268</itemConsumeId> <!-- Gran Kain's Firework -->
 		<magicLevel>1</magicLevel>
-		<reuseDelay>1000</reuseDelay>
+		<reuseDelay>1500</reuseDelay>
 	</skill>
-	<skill id="2605" levels="1" name="Gran Kain's Large Firework">
+	<skill id="2605" toLevel="1" name="Gran Kain's Large Firework">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -42,16 +42,16 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="2606" levels="1" name="Gran Kain's Gift Box">
+	<skill id="2606" toLevel="1" name="Gran Kain's Gift Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -96,9 +96,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2607" levels="1" name="Pailaka Door Key">
+	<skill id="2607" toLevel="1" name="Pailaka Door Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -106,8 +106,17 @@
 		<itemConsumeId>13150</itemConsumeId> <!-- Pailaka All-Purpose Key -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="22110100,22110101,22110102,22110103,22110104,22110105" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>22110100</item>
+					<item>22110101</item>
+					<item>22110102</item>
+					<item>22110103</item>
+					<item>22110104</item>
+					<item>22110105</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -116,55 +125,146 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2608" levels="3" name="Red Crystal of Fantasy">
-		<table name="#amount">50000 100000 200000</table>
-		<table name="#itemConsumeId">13386 13387 13388</table>
+	<skill id="2608" toLevel="3" name="Red Crystal of Fantasy">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">13386</value>
+			<value level="2">13387</value>
+			<value level="3">13388</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player level="76" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>76</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="GiveSp">
-				<sp>#amount</sp>
+				<sp>
+					<value level="1">50000</value>
+					<value level="2">100000</value>
+					<value level="3">200000</value>
+				</sp>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2609" levels="20" name="Escape - Talking Island Village">
-		<table name="#coordX">-84200 46915 9723 -45208 115158 -80831 -12728 15633 17860 83378 105760 111388 82916 85289 117052 146818 147922 43840 87326 -118092</table>
-		<table name="#coordY">244566 51441 15576 -112502 -178170 149808 122726 142962 170191 147999 113064 219331 53210 16225 76884 25807 -55316 -47779 -143370 46955</table>
-		<table name="#coordZ">-3728 -2976 -4568 -240 -880 -3040 -3112 -2696 -3496 -3400 -3176 -3544 -1488 -3672 -2688 -2008 -2728 -792 -1319 342</table>
-		<table name="#itemConsumeId">13395 13396 13397 13398 13399 13400 13401 13402 13403 13404 13405 13406 13407 13408 13409 13410 13411 13412 13413 13414</table>
+	<skill id="2609" toLevel="20" name="Escape - Talking Island Village">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">13395</value>
+			<value level="2">13396</value>
+			<value level="3">13397</value>
+			<value level="4">13398</value>
+			<value level="5">13399</value>
+			<value level="6">13400</value>
+			<value level="7">13401</value>
+			<value level="8">13402</value>
+			<value level="9">13403</value>
+			<value level="10">13404</value>
+			<value level="11">13405</value>
+			<value level="12">13406</value>
+			<value level="13">13407</value>
+			<value level="14">13408</value>
+			<value level="15">13409</value>
+			<value level="16">13410</value>
+			<value level="17">13411</value>
+			<value level="18">13412</value>
+			<value level="19">13413</value>
+			<value level="20">13414</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
-				<x>#coordX</x>
-				<y>#coordY</y>
-				<z>#coordZ</z>
+				<x>
+					<value level="1">-84200</value>
+					<value level="2">46915</value>
+					<value level="3">9723</value>
+					<value level="4">-45208</value>
+					<value level="5">115158</value>
+					<value level="6">-80831</value>
+					<value level="7">-12728</value>
+					<value level="8">15633</value>
+					<value level="9">17860</value>
+					<value level="10">83378</value>
+					<value level="11">105760</value>
+					<value level="12">111388</value>
+					<value level="13">82916</value>
+					<value level="14">85289</value>
+					<value level="15">117052</value>
+					<value level="16">146818</value>
+					<value level="17">147922</value>
+					<value level="18">43840</value>
+					<value level="19">87326</value>
+					<value level="20">-118092</value>
+				</x>
+				<y>
+					<value level="1">244566</value>
+					<value level="2">51441</value>
+					<value level="3">15576</value>
+					<value level="4">-112502</value>
+					<value level="5">-178170</value>
+					<value level="6">149808</value>
+					<value level="7">122726</value>
+					<value level="8">142962</value>
+					<value level="9">170191</value>
+					<value level="10">147999</value>
+					<value level="11">113064</value>
+					<value level="12">219331</value>
+					<value level="13">53210</value>
+					<value level="14">16225</value>
+					<value level="15">76884</value>
+					<value level="16">25807</value>
+					<value level="17">-55316</value>
+					<value level="18">-47779</value>
+					<value level="19">-143370</value>
+					<value level="20">46955</value>
+				</y>
+				<z>
+					<value level="1">-3728</value>
+					<value level="2">-2976</value>
+					<value level="3">-4568</value>
+					<value level="4">-240</value>
+					<value level="5">-880</value>
+					<value level="6">-3040</value>
+					<value level="7">-3112</value>
+					<value level="8">-2696</value>
+					<value level="9">-3496</value>
+					<value level="10">-3400</value>
+					<value level="11">-3176</value>
+					<value level="12">-3544</value>
+					<value level="13">-1488</value>
+					<value level="14">-3672</value>
+					<value level="15">-2688</value>
+					<value level="16">-2008</value>
+					<value level="17">-2728</value>
+					<value level="18">-792</value>
+					<value level="19">-1319</value>
+					<value level="20">342</value>
+				</z>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2610" levels="1" name="Register Bookmark (Event)">
+	<skill id="2610" toLevel="1" name="Register Bookmark (Event)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -172,35 +272,35 @@
 		<itemConsumeId>13301</itemConsumeId> <!-- My Teleport Spellbook (Event) -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2611" levels="1" name="Large Firework">
+	<skill id="2611" toLevel="1" name="Large Firework">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="2612" levels="1" name="Large Firework">
+	<skill id="2612" toLevel="1" name="Large Firework">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="2613" levels="1" name="Large Firework">
+	<skill id="2613" toLevel="1" name="Large Firework">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="2614" levels="1" name="Large Firework">
+	<skill id="2614" toLevel="1" name="Large Firework">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="2615" levels="1" name="Destroyed Darkness Fragment Powder">
+	<skill id="2615" toLevel="1" name="Destroyed Darkness Fragment Powder">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -208,14 +308,18 @@
 		<itemConsumeId>13853</itemConsumeId> <!-- Destroyed Darkness Fragment Powder -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<player npcIdRadius="32529,300,true" />
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+			<condition name="OpExistNpc">
+				<npcIds>
+					<item>32529</item>
+				</npcIds>
+				<range>300</range>
+				<isAround>true</isAround>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -224,7 +328,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2616" levels="1" name="Bond Sealant">
+	<skill id="2616" toLevel="1" name="Bond Sealant">
 		<!-- A block is adhered to the floor and cannot move. -->
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
@@ -236,7 +340,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
-	<skill id="2617" levels="1" name="Stun Planter">
+	<skill id="2617" toLevel="1" name="Stun Planter">
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -247,7 +351,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
-	<skill id="2618" levels="1" name="Stun Land Mine">
+	<skill id="2618" toLevel="1" name="Stun Land Mine">
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -258,7 +362,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
-	<skill id="2619" levels="1" name="Extra Entrance Pass - Kamaloka (Hall of the Abyss) (Event)">
+	<skill id="2619" toLevel="1" name="Extra Entrance Pass - Kamaloka (Hall of the Abyss) (Event)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -266,7 +370,7 @@
 		<itemConsumeId>13297</itemConsumeId> <!-- Extra Entrance Pass - Kamaloka (Hall of the Abyss) (Event) -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2620" levels="1" name="Extra Entrance Pass - Near Kamaloka (Event)">
+	<skill id="2620" toLevel="1" name="Extra Entrance Pass - Near Kamaloka (Event)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -274,7 +378,7 @@
 		<itemConsumeId>13298</itemConsumeId> <!-- Extra Entrance Pass - Near Kamaloka (Event) -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2621" levels="1" name="Extra Entrance Pass - Kamaloka (Labyrinth of the Abyss) (Event)">
+	<skill id="2621" toLevel="1" name="Extra Entrance Pass - Kamaloka (Labyrinth of the Abyss) (Event)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -282,7 +386,7 @@
 		<itemConsumeId>13299</itemConsumeId> <!-- Extra Entrance Pass - Kamaloka (Labyrinth of the Abyss) (Event) -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2622" levels="1" name="Summon Life-size Decoy">
+	<skill id="2622" toLevel="1" name="Summon Life-size Decoy">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>2000</hitTime>
@@ -298,7 +402,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2623" levels="1" name="Alkaline Therapy">
+	<skill id="2623" toLevel="1" name="Alkaline Therapy">
 		<!-- User is covered in an ointment that reduces lethal de-buff effects within the Hall of Erosion. -->
 		<icon>icon.etc_potion_of_acumen2_i00</icon>
 		<operateType>A2</operateType>
@@ -310,7 +414,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2624" levels="1" name="Life Aid Banding">
+	<skill id="2624" toLevel="1" name="Life Aid Banding">
 		<!-- Confers increased resistance to bleed damage, poison and altered conditions caused by the Death Worm within the Seed of Infinity. -->
 		<icon>icon.etc_piece_of_cloth_white_i00</icon>
 		<operateType>A2</operateType>
@@ -322,25 +426,25 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2625" levels="1" name="Enbalming">
+	<skill id="2625" toLevel="1" name="Enbalming">
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2626" levels="1" name="Lighting Incense">
+	<skill id="2626" toLevel="1" name="Lighting Incense">
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2627" levels="1" name="Elixir Miracle">
+	<skill id="2627" toLevel="1" name="Elixir Miracle">
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2628" levels="1" name="Structure Scarab">
+	<skill id="2628" toLevel="1" name="Structure Scarab">
 		<!-- Allows user to retain buffs and de-buffs following death and resurrection. Blessing of Noblesse and Amulet of Luck disappear, however. Consumes 1 Structure Scarab. -->
 		<icon>icon.etc_beetle_i00</icon>
 		<operateType>A2</operateType>
@@ -359,29 +463,41 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2629" levels="1" name="Ancient Treasure Sack">
+	<skill id="2629" toLevel="1" name="Ancient Treasure Sack">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2630" levels="1" name="Presentation - Collect Items">
+	<skill id="2630" toLevel="1" name="Presentation - Collect Items">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>900</castRange>
 		<effectRange>1200</effectRange>
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>6000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player flyMounted="true" />
-				<target npcId="18684,18685,18686,18687,18688,18689,18690,18691,18692" />
-			</and>
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>18684</item>
+					<item>18685</item>
+					<item>18686</item>
+					<item>18687</item>
+					<item>18688</item>
+					<item>18689</item>
+					<item>18690</item>
+					<item>18691</item>
+					<item>18692</item>
+				</npcIds>
+			</condition>
+			<condition name="OpFlyMounted">
+				<flyMounted>true</flyMounted>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2631" levels="1" name="Scroll of Transformation - Frog">
+	<skill id="2631" toLevel="1" name="Scroll of Transformation - Frog">
 		<!-- Transformed into a frog. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -393,7 +509,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -401,7 +517,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2632" levels="1" name="Scroll of Transformation - Young Child">
+	<skill id="2632" toLevel="1" name="Scroll of Transformation - Young Child">
 		<!-- Transformed into a young child. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -413,7 +529,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -421,9 +537,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2633" levels="1" name="Elmore-Aden's Holy Water">
+	<skill id="2633" toLevel="1" name="Elmore-Aden's Holy Water">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-100000</effectPoint>
 		<effectRange>400</effectRange>
@@ -431,8 +547,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="17240101,17240105,17240109" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>17240101</item>
+					<item>17240105</item>
+					<item>17240109</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -441,9 +563,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2634" levels="1" name="Court Magician's Blessing">
+	<skill id="2634" toLevel="1" name="Court Magician's Blessing">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-100000</effectPoint>
 		<effectRange>400</effectRange>
@@ -451,8 +573,13 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="17240103,17240107" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>17240103</item>
+					<item>17240107</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -461,58 +588,62 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2635" levels="1" name="Blessing of Fire">
+	<skill id="2635" toLevel="1" name="Blessing of Fire">
 		<!-- Blessing of fire. Fire attribute is bestowed on physical attacks. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
 		<abnormalType>HOLY_ATTACK</abnormalType>
-		<element>0</element> <!-- Fire -->
+		<attributeType>FIRE</attributeType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="firePower">20</add>
+			<effect name="StatModify">
+				<stat>firePower</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2636" levels="1" name="Blessing of Earth">
+	<skill id="2636" toLevel="1" name="Blessing of Earth">
 		<!-- Blessing of earth. Earth attribute is bestowed on physical attacks. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
 		<abnormalType>HOLY_ATTACK</abnormalType>
-		<element>3</element> <!-- Earth -->
+		<attributeType>EARTH</attributeType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthPower">20</add>
+			<effect name="StatModify">
+				<stat>earthPower</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2637" levels="1" name="Scroll: Enchant Weapon (Event)">
+	<skill id="2637" toLevel="1" name="Scroll: Enchant Weapon (Event)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2638" levels="1" name="Five-year anniversary event box">
+	<skill id="2638" toLevel="1" name="Five-year anniversary event box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13426</itemConsumeId> <!-- Small Mineral Box -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -539,18 +670,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2639" levels="1" name="Five-year anniversary event box">
+	<skill id="2639" toLevel="1" name="Five-year anniversary event box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13423</itemConsumeId> <!-- Medium Mineral Box -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -577,18 +708,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2640" levels="1" name="Five-year anniversary event box">
+	<skill id="2640" toLevel="1" name="Five-year anniversary event box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13428</itemConsumeId> <!-- Small Libation Box -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -630,18 +761,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2641" levels="1" name="Five-Year Anniversary Event Box">
+	<skill id="2641" toLevel="1" name="Five-Year Anniversary Event Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13427</itemConsumeId> <!-- Medium Libation Box -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -683,18 +814,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2642" levels="1" name="Five-Year Anniversary Event Box">
+	<skill id="2642" toLevel="1" name="Five-Year Anniversary Event Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13424</itemConsumeId> <!-- Large Libation Box -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -736,18 +867,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2643" levels="1" name="Five-Year Anniversary Event Box">
+	<skill id="2643" toLevel="1" name="Five-Year Anniversary Event Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13425</itemConsumeId> <!-- Small Parchment Box -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -798,18 +929,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2644" levels="1" name="Five-Year Anniversary Event Box">
+	<skill id="2644" toLevel="1" name="Five-Year Anniversary Event Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13422</itemConsumeId> <!-- Medium Parchment Box -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -860,7 +991,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2645" levels="1" name="Multi-Colored Honey Rice Cake">
+	<skill id="2645" toLevel="1" name="Multi-Colored Honey Rice Cake">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -870,11 +1001,11 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2646" levels="1" name="Honey Wheat Cake">
+	<skill id="2646" toLevel="1" name="Honey Wheat Cake">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -883,71 +1014,114 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2647" levels="1" name="Energy Star Stone">
+	<skill id="2647" toLevel="1" name="Energy Star Stone">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13277</itemConsumeId> <!-- Energy Star Stone -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player canRefuelAirship="25" />
+		<conditions>
+			<condition name="CanRefuelAirship">
+				<amount>1</amount>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RefuelAirship">
-				<value>25</value>
+				<value fromLevel="1" toLevel="1">25</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2648" levels="1" name="High Quality Energy Star Stone">
+	<skill id="2648" toLevel="1" name="High Quality Energy Star Stone">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13278</itemConsumeId> <!-- High Quality Energy Star Stone -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player canRefuelAirship="100" />
+		<conditions>
+			<condition name="CanRefuelAirship">
+				<amount>1</amount>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RefuelAirship">
-				<value>100</value>
+				<value fromLevel="1" toLevel="1">100</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2649" levels="9" name="Escape - Gludin Village">
-		<table name="#coordX">-80831 15633 83378 111388 82916 146818 147922 43840 87326</table>
-		<table name="#coordY">149808 142962 147999 219331 53210 25807 -55316 -47779 -143370</table>
-		<table name="#coordZ">-3040 -2696 -3400 -3544 -1488 -2008 -2728 -792 -1319</table>
-		<table name="#itemConsumeId">13731 13732 13733 13736 13734 13735 13737 13738 13739</table>
+	<skill id="2649" toLevel="9" name="Escape - Gludin Village">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">13731</value>
+			<value level="2">13732</value>
+			<value level="3">13733</value>
+			<value level="4">13736</value>
+			<value level="5">13734</value>
+			<value level="6">13735</value>
+			<value level="7">13737</value>
+			<value level="8">13738</value>
+			<value level="9">13739</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
-				<x>#coordX</x>
-				<y>#coordY</y>
-				<z>#coordZ</z>
+				<x>
+					<value level="1">-80831</value>
+					<value level="2">15633</value>
+					<value level="3">83378</value>
+					<value level="4">111388</value>
+					<value level="5">82916</value>
+					<value level="6">146818</value>
+					<value level="7">147922</value>
+					<value level="8">43840</value>
+					<value level="9">87326</value>
+				</x>
+				<y>
+					<value level="1">149808</value>
+					<value level="2">142962</value>
+					<value level="3">147999</value>
+					<value level="4">219331</value>
+					<value level="5">53210</value>
+					<value level="6">25807</value>
+					<value level="7">-55316</value>
+					<value level="8">-47779</value>
+					<value level="9">-143370</value>
+				</y>
+				<z>
+					<value level="1">-3040</value>
+					<value level="2">-2696</value>
+					<value level="3">-3400</value>
+					<value level="4">-3544</value>
+					<value level="5">-1488</value>
+					<value level="6">-2008</value>
+					<value level="7">-2728</value>
+					<value level="8">-792</value>
+					<value level="9">-1319</value>
+				</z>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2650" levels="1" name="Summon Imperial Phoenix">
+	<skill id="2650" toLevel="1" name="Summon Imperial Phoenix">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -955,14 +1129,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14200</itemConsumeId> <!-- Forgotten Scroll - Summon Imperial Phoenix -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="912" />
-				</not>
-				<player class_id_restriction="90" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>912</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>PHOENIX_KNIGHT</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -971,7 +1151,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2651" levels="1" name="Deflect Magic">
+	<skill id="2651" toLevel="1" name="Deflect Magic">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -979,14 +1159,25 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14207</itemConsumeId> <!-- Forgotten Scroll - Deflect Magic -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="913" />
-				</not>
-				<player class_id_restriction="90, 91, 99, 100, 106, 107" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>913</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>PHOENIX_KNIGHT</item>
+					<item>HELL_KNIGHT</item>
+					<item>EVA_TEMPLAR</item>
+					<item>SWORD_MUSE</item>
+					<item>SHILLIEN_TEMPLAR</item>
+					<item>SPECTRAL_DANCER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -995,7 +1186,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2652" levels="1" name="Song of Purification">
+	<skill id="2652" toLevel="1" name="Song of Purification">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1003,14 +1194,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14198</itemConsumeId> <!-- Forgotten Scroll - Song of Purification -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="914" />
-				</not>
-				<player class_id_restriction="100" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>914</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>SWORD_MUSE</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1019,7 +1216,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2653" levels="1" name="Dance of Berserker">
+	<skill id="2653" toLevel="1" name="Dance of Berserker">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1027,14 +1224,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14199</itemConsumeId> <!-- Forgotten Scroll - Dance of Berserker -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="915" />
-				</not>
-				<player class_id_restriction="107" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>915</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>SPECTRAL_DANCER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1043,7 +1246,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2654" levels="1" name="Final Circlet">
+	<skill id="2654" toLevel="1" name="Final Circlet">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1051,14 +1254,26 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14208</itemConsumeId> <!-- Forgotten Scroll - Final Secret -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="917" />
-				</not>
-				<player class_id_restriction="88, 89, 113, 114, 117, 118, 131" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>917</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>DUELIST</item>
+					<item>DREADNOUGHT</item>
+					<item>TITAN</item>
+					<item>GRAND_KHAVATARI</item>
+					<item>FORTUNE_SEEKER</item>
+					<item>MAESTRO</item>
+					<item>DOOMBRINGER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1067,7 +1282,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2655" levels="1" name="Maximum Force Focus">
+	<skill id="2655" toLevel="1" name="Maximum Force Focus">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1075,14 +1290,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14201</itemConsumeId> <!-- Forgotten Scroll - Maximum Force Focus -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="918" />
-				</not>
-				<player class_id_restriction="114" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>918</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>GRAND_KHAVATARI</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1091,7 +1312,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2656" levels="1" name="Maximum Sonic Focus">
+	<skill id="2656" toLevel="1" name="Maximum Sonic Focus">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1099,14 +1320,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14202</itemConsumeId> <!-- Forgotten Scroll - Maximum Sonic Focus -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="919" />
-				</not>
-				<player class_id_restriction="88" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>919</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>DUELIST</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1115,7 +1342,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2657" levels="1" name="Hide">
+	<skill id="2657" toLevel="1" name="Hide">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1123,14 +1350,22 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14209</itemConsumeId> <!-- Forgotten Scroll - Hide -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="922" />
-				</not>
-				<player class_id_restriction="93, 101, 108" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>922</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>ADVENTURER</item>
+					<item>WIND_RIDER</item>
+					<item>GHOST_HUNTER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1139,7 +1374,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2658" levels="1" name="Dual Dagger Mastery">
+	<skill id="2658" toLevel="1" name="Dual Dagger Mastery">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1147,14 +1382,23 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14210</itemConsumeId> <!-- Forgotten Scroll - Dual Dagger Mastery -->
 		<magicLevel>81</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="923" />
-				</not>
-				<player class_id_restriction="93, 101, 108, 117" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>923</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>ADVENTURER</item>
+					<item>WIND_RIDER</item>
+					<item>GHOST_HUNTER</item>
+					<item>FORTUNE_SEEKER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1163,7 +1407,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2659" levels="1" name="Seven Arrow">
+	<skill id="2659" toLevel="1" name="Seven Arrow">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1171,14 +1415,22 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14211</itemConsumeId> <!-- Forgotten Scroll - Seven Arrow -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="924" />
-				</not>
-				<player class_id_restriction="92, 102, 109" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>924</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>SAGITTARIUS</item>
+					<item>MOONLIGHT_SENTINEL</item>
+					<item>GHOST_SENTINEL</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1187,7 +1439,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2660" levels="1" name="Enlightenment">
+	<skill id="2660" toLevel="1" name="Enlightenment">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1195,14 +1447,25 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14212</itemConsumeId> <!-- Forgotten Scroll - Enlightenment - Wizard -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1532" />
-				</not>
-				<player class_id_restriction="94, 95, 103, 110, 132, 133" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1532</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>ARCHMAGE</item>
+					<item>SOULTAKER</item>
+					<item>MYSTIC_MUSE</item>
+					<item>STORM_SCREAMER</item>
+					<item>MALE_SOUL_HOUND</item>
+					<item>FEMALE_SOUL_HOUND</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1211,7 +1474,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2661" levels="1" name="Enlightenment">
+	<skill id="2661" toLevel="1" name="Enlightenment">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1219,14 +1482,25 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14213</itemConsumeId> <!-- Forgotten Scroll - Enlightenment - Healer -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1533" />
-				</not>
-				<player class_id_restriction="97, 98, 105, 112, 115, 116" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1533</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>CARDINAL</item>
+					<item>HIEROPHANT</item>
+					<item>EVA_SAINT</item>
+					<item>SHILLIEN_SAINT</item>
+					<item>DOMINATOR</item>
+					<item>DOOMCRYER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1235,7 +1509,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2662" levels="1" name="Chant of Movement">
+	<skill id="2662" toLevel="1" name="Chant of Movement">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1243,14 +1517,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14214</itemConsumeId> <!-- Forgotten Scroll - Chant of Movement -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1535" />
-				</not>
-				<player class_id_restriction="52, 116" />
-				<player level="72" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1535</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>WARCRYER</item>
+					<item>DOOMCRYER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>72</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1259,7 +1540,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2663" levels="1" name="Combat of Pa'agrio">
+	<skill id="2663" toLevel="1" name="Combat of Pa'agrio">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1267,14 +1548,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14215</itemConsumeId> <!-- Forgotten Scroll - Combat of Pa'agrio -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1536" />
-				</not>
-				<player class_id_restriction="51, 115" />
-				<player level="70" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1536</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>OVERLORD</item>
+					<item>DOMINATOR</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>70</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1283,7 +1571,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2664" levels="1" name="Critical of Pa'agrio">
+	<skill id="2664" toLevel="1" name="Critical of Pa'agrio">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1291,14 +1579,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14216</itemConsumeId> <!-- Forgotten Scroll - Critical of Paagrio -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1537" />
-				</not>
-				<player class_id_restriction="51, 115" />
-				<player level="74" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1537</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>OVERLORD</item>
+					<item>DOMINATOR</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>74</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1307,7 +1602,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2665" levels="1" name="Condition of Pa'agrio">
+	<skill id="2665" toLevel="1" name="Condition of Pa'agrio">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1315,14 +1610,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14217</itemConsumeId> <!-- Forgotten Scroll - Condition of Paagrio -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1538" />
-				</not>
-				<player class_id_restriction="51, 115" />
-				<player level="72" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1538</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>OVERLORD</item>
+					<item>DOMINATOR</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>72</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1331,7 +1633,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2666" levels="1" name="Duel Blow">
+	<skill id="2666" toLevel="1" name="Duel Blow">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1339,14 +1641,22 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14218</itemConsumeId> <!-- Forgotten Scroll - Dual Blow -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="928" />
-				</not>
-				<player class_id_restriction="93, 101, 108" />
-				<player level="81" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>928</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>ADVENTURER</item>
+					<item>WIND_RIDER</item>
+					<item>GHOST_HUNTER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>81</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1355,7 +1665,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2667" levels="1" name="Spirit of the Cat">
+	<skill id="2667" toLevel="1" name="Spirit of the Cat">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1363,14 +1673,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14204</itemConsumeId> <!-- Forgotten Scroll - Spirit of the Cat -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="929" />
-				</not>
-				<player class_id_restriction="96" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>929</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>ARCANA_LORD</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1379,7 +1695,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2668" levels="1" name="Spirit of the Phantom">
+	<skill id="2668" toLevel="1" name="Spirit of the Phantom">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1387,14 +1703,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14206</itemConsumeId> <!-- Forgotten Scroll - Spirit of the Phantom -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="930" />
-				</not>
-				<player class_id_restriction="111" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>930</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>SPECTRAL_MASTER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1403,7 +1725,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2669" levels="1" name="Spirit of the Unicorn">
+	<skill id="2669" toLevel="1" name="Spirit of the Unicorn">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -1411,14 +1733,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14205</itemConsumeId> <!-- Forgotten Scroll - Spirit of the Unicorn -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="931" />
-				</not>
-				<player class_id_restriction="104" />
-				<player level="83" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>931</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>ELEMENTAL_MASTER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>83</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -1427,7 +1755,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2670" levels="1" name="Scroll of Transformation - Red">
+	<skill id="2670" toLevel="1" name="Scroll of Transformation - Red">
 		<!-- Transforms caster into a member of the red team. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1439,7 +1767,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1447,7 +1775,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2671" levels="1" name="Scroll of Transformation - Blue">
+	<skill id="2671" toLevel="1" name="Scroll of Transformation - Blue">
 		<!-- Transforms caster into a member of the blue team. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1459,7 +1787,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1467,7 +1795,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2672" levels="1" name="Gludio Human Mercenary">
+	<skill id="2672" toLevel="1" name="Gludio Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1481,16 +1809,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13569</itemConsumeId> <!-- Gludio Human Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1498,7 +1821,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2673" levels="1" name="Gludio Elf Mercenary">
+	<skill id="2673" toLevel="1" name="Gludio Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1512,16 +1835,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13570</itemConsumeId> <!-- Gludio Efl Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1529,7 +1847,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2674" levels="1" name="Gludio Dark Elf Mercenary">
+	<skill id="2674" toLevel="1" name="Gludio Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1543,16 +1861,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13571</itemConsumeId> <!-- Gludio Dark Elf Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1560,7 +1873,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2675" levels="1" name="Gludio Orc Mercenary">
+	<skill id="2675" toLevel="1" name="Gludio Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1574,16 +1887,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13572</itemConsumeId> <!-- Gludio Orc Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1591,7 +1899,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2676" levels="1" name="Gludio Dwarf Mercenary">
+	<skill id="2676" toLevel="1" name="Gludio Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1605,16 +1913,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13573</itemConsumeId> <!-- Gludio Dwarf Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1622,7 +1925,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2677" levels="1" name="Gludio Kamael Mercenary">
+	<skill id="2677" toLevel="1" name="Gludio Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1636,16 +1939,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13574</itemConsumeId> <!-- Gludio Kamael Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1653,7 +1951,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2678" levels="1" name="Gludio Royal Guard Captain">
+	<skill id="2678" toLevel="1" name="Gludio Royal Guard Captain">
 		<!-- Transforms into a Royal Guard Captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1667,16 +1965,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13575</itemConsumeId> <!-- Gludio Knight Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1684,7 +1977,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2679" levels="1" name="Gludio Archer Captain">
+	<skill id="2679" toLevel="1" name="Gludio Archer Captain">
 		<!-- Transforms into an Archer Captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1698,16 +1991,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13576</itemConsumeId> <!-- Gludio Archer Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1715,7 +2003,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2680" levels="1" name="Gludio Magic Leader">
+	<skill id="2680" toLevel="1" name="Gludio Magic Leader">
 		<!-- Transforms into a Magic Leader. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1729,16 +2017,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13577</itemConsumeId> <!-- Gludio Wizard Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1746,7 +2029,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2681" levels="1" name="Gludio Kamael Guard Captain">
+	<skill id="2681" toLevel="1" name="Gludio Kamael Guard Captain">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1760,16 +2043,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13578</itemConsumeId> <!-- Gludio White Captain Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1777,7 +2055,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2682" levels="1" name="Gludio Knight of Dawn">
+	<skill id="2682" toLevel="1" name="Gludio Knight of Dawn">
 		<!-- Transforms into a Knight of Dawn. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1791,16 +2069,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13579</itemConsumeId> <!-- Gludio Knight Captain Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1808,7 +2081,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2683" levels="1" name="Gludio Fortress Captain">
+	<skill id="2683" toLevel="1" name="Gludio Fortress Captain">
 		<!-- Transforms into a Fortress Captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1822,16 +2095,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13580</itemConsumeId> <!-- Gludio Commander Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="81" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1839,7 +2107,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2684" levels="1" name="Dion Human Mercenary">
+	<skill id="2684" toLevel="1" name="Dion Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1853,16 +2121,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13581</itemConsumeId> <!-- Dion Human Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1870,7 +2133,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2685" levels="1" name="Dion Elf Mercenary">
+	<skill id="2685" toLevel="1" name="Dion Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1884,16 +2147,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13582</itemConsumeId> <!-- Dion Elf Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1901,7 +2159,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2686" levels="1" name="Dion Dark Elf Mercenary">
+	<skill id="2686" toLevel="1" name="Dion Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1915,16 +2173,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13583</itemConsumeId> <!-- Dion Dark Elf Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1932,7 +2185,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2687" levels="1" name="Dion Orc Mercenary">
+	<skill id="2687" toLevel="1" name="Dion Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1946,16 +2199,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13584</itemConsumeId> <!-- Dion Orc Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1963,7 +2211,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2688" levels="1" name="Dion Dwarf Mercenary">
+	<skill id="2688" toLevel="1" name="Dion Dwarf Mercenary">
 		<!-- Transforms into a Dwarf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1977,16 +2225,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13585</itemConsumeId> <!-- Dion Dwarf Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1994,7 +2237,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2689" levels="1" name="Dion Kamael Mercenary">
+	<skill id="2689" toLevel="1" name="Dion Kamael Mercenary">
 		<!-- Transforms into a Kamael mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2008,16 +2251,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13586</itemConsumeId> <!-- Dion Kamael Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2025,7 +2263,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2690" levels="1" name="Dion Royal Guard Captain">
+	<skill id="2690" toLevel="1" name="Dion Royal Guard Captain">
 		<!-- Transforms into a Royal Guard Captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2039,16 +2277,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13587</itemConsumeId> <!-- Dion Knight Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2056,7 +2289,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2691" levels="1" name="Dion Archer Captain">
+	<skill id="2691" toLevel="1" name="Dion Archer Captain">
 		<!-- Transforms into an Archer Captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2070,16 +2303,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13588</itemConsumeId> <!-- Dion Archer Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2087,7 +2315,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2692" levels="1" name="Dion Magic Leader">
+	<skill id="2692" toLevel="1" name="Dion Magic Leader">
 		<!-- Transforms into a Magic Leader. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2101,16 +2329,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13589</itemConsumeId> <!-- Dion Wizard Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2118,7 +2341,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2693" levels="1" name="Dion Kamael Guard Captain">
+	<skill id="2693" toLevel="1" name="Dion Kamael Guard Captain">
 		<!-- Transforms into a Kamael guard captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2132,16 +2355,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13590</itemConsumeId> <!-- Dion White Captain Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2149,7 +2367,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2694" levels="1" name="Dion Knight of Dawn">
+	<skill id="2694" toLevel="1" name="Dion Knight of Dawn">
 		<!-- Transforms into a Knight of Dawn. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2163,16 +2381,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13591</itemConsumeId> <!-- Dion Knight Captain Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2180,7 +2393,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2695" levels="1" name="Dion Fortress Captain">
+	<skill id="2695" toLevel="1" name="Dion Fortress Captain">
 		<!-- Transforms into a Fortress Captain. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2194,16 +2407,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13592</itemConsumeId> <!-- Dion Commander Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="82" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2211,7 +2419,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2696" levels="1" name="Giran Human Mercenary">
+	<skill id="2696" toLevel="1" name="Giran Human Mercenary">
 		<!-- Transforms into a human mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2225,16 +2433,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13593</itemConsumeId> <!-- Giran Human Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2242,7 +2445,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2697" levels="1" name="Giran Elf Mercenary">
+	<skill id="2697" toLevel="1" name="Giran Elf Mercenary">
 		<!-- Transforms into an Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2256,16 +2459,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13594</itemConsumeId> <!-- Giran Elf Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2273,7 +2471,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2698" levels="1" name="Giran Dark Elf Mercenary">
+	<skill id="2698" toLevel="1" name="Giran Dark Elf Mercenary">
 		<!-- Transforms into a Dark Elf mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2287,16 +2485,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13595</itemConsumeId> <!-- Giran Dark Elf Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2304,7 +2497,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2699" levels="1" name="Giran Orc Mercenary">
+	<skill id="2699" toLevel="1" name="Giran Orc Mercenary">
 		<!-- Transforms into an Orc mercenary. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -2318,16 +2511,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13596</itemConsumeId> <!-- Giran Orc Mercenary Transformation Scroll -->
 		<magicLevel>-2</magicLevel>
+		<mpConsume>31</mpConsume>
 		<reuseDelay>14400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
-			<player canTransform="true" />
-		</conditions>
-		<conditions msgId="2955">
-			<and>
-				<player siegeZone="147" />
-				<player siegeSide="83" />
-			</and>
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">

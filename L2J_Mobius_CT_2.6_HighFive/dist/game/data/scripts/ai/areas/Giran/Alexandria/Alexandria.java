@@ -28,7 +28,9 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Alexandria (Armor Merchant) AI.
+ * This class defines the artificial intelligence for the NPC {@code Alexandria}.<br>
+ * It handles the behavior of the Armor Merchant in the Giran area.<br>
+ * The logic is implemented as a {@code Script} to manage interactions and movements.
  * @author xban1x
  */
 public class Alexandria extends Script
@@ -74,6 +76,10 @@ public class Alexandria extends Script
 		AGATHIONS.put("littleDevil", Arrays.asList(LITTLE_DEVILS));
 	}
 	
+	/**
+	 * Initializes the {@code Alexandria} script.<br>
+	 * Registers the NPC ID and talk IDs for this entity.
+	 */
 	private Alexandria()
 	{
 		addStartNpc(ALEXANDRIA);
@@ -81,6 +87,14 @@ public class Alexandria extends Script
 		addFirstTalkId(ALEXANDRIA);
 	}
 	
+	/**
+	 * Handles specific events for the Alexandria NPC.<br>
+	 * It processes item rewards and HTML responses based on the event name.
+	 * @param event The unique identifier for the script event.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -96,7 +110,8 @@ public class Alexandria extends Script
 			int chance3 = 0;
 			for (ItemChanceHolder agathion : AGATHIONS.get(event))
 			{
-				chance3 += agathion.getChance();
+				final double agathionChance = agathion.getChance();
+				chance3 += agathionChance;
 				if ((chance2 <= chance) && (chance < chance3))
 				{
 					if (takeAllItems(player, REQUIRED_ITEMS))
@@ -116,7 +131,7 @@ public class Alexandria extends Script
 					break;
 				}
 				
-				chance2 += agathion.getChance();
+				chance2 += agathionChance;
 			}
 		}
 		
@@ -139,12 +154,24 @@ public class Alexandria extends Script
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction when a player talks to the NPC.<br>
+	 * It returns the path to the specific dialogue file for this NPC.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the filename of the dialogue.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Alexandria} class.<br>
+	 * It initializes a new instance of the {@code Alexandria} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Alexandria();

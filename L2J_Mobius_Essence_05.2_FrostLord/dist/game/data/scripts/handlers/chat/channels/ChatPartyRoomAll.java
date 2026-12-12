@@ -28,8 +28,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Party Room All chat handler.
- * @author durgus, JankisLT
+ * Handles chat messages sent to the "All" channel within a party room.<br>
+ * This class ensures that messages are correctly processed and distributed to all members of the party.
+ * @author durgus, Mobius
  */
 public class ChatPartyRoomAll implements IChatHandler
 {
@@ -38,11 +39,28 @@ public class ChatPartyRoomAll implements IChatHandler
 		ChatType.PARTYROOM_ALL,
 	};
 	
+	/**
+	 * Handles chat messages sent in the party room command channel.<br>
+	 * This method checks if the player is the leader and not banned before broadcasting.<br>
+	 * It sends a {@code CreatureSay} packet to all members of the command channel.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the target recipient, if any.
+	 * @param text The actual content of the chat message.
+	 * @param shareLocation Whether to include the player's location in the broadcast.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
 		if (activeChar.isInParty() && activeChar.getParty().isInCommandChannel() && activeChar.getParty().isLeader(activeChar))
 		{
+			// The command channel chat only works once the channel is activated by five parties.
+			if (activeChar.getParty().getCommandChannel().getParties().size() < 5)
+			{
+				activeChar.sendPacket(SystemMessageId.THE_COMMAND_CHANNEL_IS_ACTIVATED_ONLY_WHEN_THERE_ARE_AT_LEAST_5_PARTIES_PARTICIPATING);
+				return;
+			}
+			
 			if (activeChar.isChatBanned() && GeneralConfig.BAN_CHAT_CHANNELS.contains(type))
 			{
 				activeChar.sendPacket(SystemMessageId.CHATTING_IS_CURRENTLY_PROHIBITED_IF_YOU_TRY_TO_CHAT_BEFORE_THE_PROHIBITION_IS_REMOVED_THE_PROHIBITION_TIME_WILL_INCREASE_EVEN_FURTHER);
@@ -59,6 +77,11 @@ public class ChatPartyRoomAll implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of chat types handled by this class.<br>
+	 * This method returns an array of {@code ChatType}.
+	 * @return An array containing the supported {@code ChatType} values.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

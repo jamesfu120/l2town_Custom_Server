@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to display a complete list of members within a pledge.<br>
+ * It provides all necessary data for the client to render the full membership list.
+ */
 public class PledgeShowMemberListAll extends ServerPacket
 {
 	private final Clan _clan;
@@ -37,6 +41,12 @@ public class PledgeShowMemberListAll extends ServerPacket
 	private final Collection<ClanMember> _members;
 	private int _pledgeType;
 	
+	/**
+	 * This packet shows the full list of members for a specific clan.<br>
+	 * It is sent to a {@code Player} to display all current participants.
+	 * @param clan The {@code Clan} object containing the member list.
+	 * @param player The {@code Player} who will receive this information.
+	 */
 	public PledgeShowMemberListAll(Clan clan, Player player)
 	{
 		_clan = clan;
@@ -70,6 +80,12 @@ public class PledgeShowMemberListAll extends ServerPacket
 		_player.updateUserInfo();
 	}
 	
+	/**
+	 * Writes the pledge data into the provided buffer.<br>
+	 * This method handles the serialization of clan and member information.
+	 * @param mainOrSubpledge The type identifier for the pledge.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
 	private void writePledge(int mainOrSubpledge, WriteBuffer buffer)
 	{
 		ServerPackets.PLEDGE_SHOW_MEMBER_LIST_ALL.writeId(this, buffer);

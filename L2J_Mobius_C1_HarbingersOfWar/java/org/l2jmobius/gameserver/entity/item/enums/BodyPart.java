@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 
 /**
+ * Defines the various body parts of an entity.<br>
+ * This enumeration is used to identify specific locations for equipment and effects on a character.
  * @author Mobius
  */
 public enum BodyPart
@@ -79,8 +81,13 @@ public enum BodyPart
 			// Only map paperdoll slots that are valid.
 			if ((bodyPart._paperdollSlot >= 0) && (bodyPart._paperdollSlot < Inventory.PAPERDOLL_TOTALSLOTS))
 			{
-				BODY_PARTS_BY_MASK.put(bodyPart._mask, bodyPart);
 				BODY_PARTS_BY_PAPERDOLL_SLOT.putIfAbsent(bodyPart._paperdollSlot, bodyPart);
+			}
+			
+			// Map the mask the client names when it takes an item off.
+			if (bodyPart._mask > 0)
+			{
+				BODY_PARTS_BY_MASK.put(Integer.valueOf(bodyPart._mask), bodyPart);
 			}
 			
 			// Map all bodypart names.
@@ -92,10 +99,11 @@ public enum BodyPart
 	}
 	
 	/**
-	 * Constructor for the body part enumeration.
-	 * @param mask bit flag for the body part
-	 * @param paperdollSlot the paperdoll slot index, -1 for special cases with no direct mapping
-	 * @param names the body part names
+	 * Constructs a new {@code BodyPart} enum constant.<br>
+	 * This constructor initializes the internal properties of the body part.
+	 * @param mask The bitmask value associated with this body part.
+	 * @param paperdollSlot The inventory slot index for the paperdoll system.
+	 * @param names A variable number of strings representing the display names or identifiers.
 	 */
 	private BodyPart(int mask, int paperdollSlot, String... names)
 	{
@@ -105,8 +113,9 @@ public enum BodyPart
 	}
 	
 	/**
-	 * Gets the body part's bit flag value.
-	 * @return the body part mask
+	 * Retrieves the bitmask associated with this {@code BodyPart}.<br>
+	 * This value is used to identify specific body parts in bitwise operations.
+	 * @return The integer mask for the current {@code BodyPart}.
 	 */
 	public int getMask()
 	{
@@ -114,8 +123,9 @@ public enum BodyPart
 	}
 	
 	/**
-	 * Gets the paperdoll slot index for this body part.
-	 * @return the paperdoll slot index, or -1 if this body part doesn't map directly to a slot
+	 * Retrieves the paperdoll slot index for this body part.<br>
+	 * This value is used to determine where an item appears on the character model.
+	 * @return The integer ID of the paperdoll slot.
 	 */
 	public int getPaperdollSlot()
 	{
@@ -123,9 +133,10 @@ public enum BodyPart
 	}
 	
 	/**
-	 * Gets the paperdoll index from a body part.<br>
-	 * @param bodyPart the body part enum
-	 * @return the paperdoll index, or -1 if not found
+	 * Retrieves the correct paperdoll slot index for a given {@code BodyPart}.<br>
+	 * This method handles special cases where multiple parts map to a single slot.
+	 * @param bodyPart The {@code BodyPart} to look up.
+	 * @return The integer index of the corresponding paperdoll slot.
 	 */
 	public static int getPaperdollIndex(BodyPart bodyPart)
 	{
@@ -148,19 +159,20 @@ public enum BodyPart
 	}
 	
 	/**
-	 * Gets a body part by its bit flag value.
-	 * @param mask the body part mask
-	 * @return the body part corresponding to the mask, or {@code NONE} if not found
+	 * Converts a bitmask into its corresponding {@code BodyPart}.<br>
+	 * @param mask The mask of the body part.
+	 * @return The {@code BodyPart} of the given mask, or {@code null} when no body part carries it.
 	 */
 	public static BodyPart fromMask(int mask)
 	{
-		return BODY_PARTS_BY_MASK.getOrDefault(mask, NONE);
+		return BODY_PARTS_BY_MASK.get(Integer.valueOf(mask));
 	}
 	
 	/**
-	 * Gets a body part by the paperdoll slot index.
-	 * @param slot the paperdoll slot index
-	 * @return the body part corresponding to the paperdoll slot, or {@code null} if not found
+	 * Converts a paperdoll slot index into its corresponding {@code BodyPart}.<br>
+	 * This method looks up the body part based on the provided integer slot.
+	 * @param slot The inventory slot index to check.
+	 * @return The matching {@code BodyPart} or {@code null} if no match is found.
 	 */
 	public static BodyPart fromPaperdollSlot(int slot)
 	{
@@ -168,9 +180,11 @@ public enum BodyPart
 	}
 	
 	/**
-	 * Gets a body part for an equipped item.
-	 * @param item the equipped item
-	 * @return the body part corresponding to the equipped item, or {@code null} if not found
+	 * Converts an {@code Item} into its corresponding {@code BodyPart}.<br>
+	 * This method determines the body part based on the item's location slot.<br>
+	 * It returns {@code NONE} if the provided {@code item} is {@code null}.
+	 * @param item The {@code Item} to check for a body part.
+	 * @return The {@code BodyPart} associated with the item, or {@code NONE}.
 	 */
 	public static BodyPart fromItem(Item item)
 	{
@@ -194,9 +208,10 @@ public enum BodyPart
 	}
 	
 	/**
-	 * Gets a body part by the body part name.
-	 * @param name the body part name
-	 * @return the body part corresponding to the body part name, or {@code null} if not found
+	 * Converts a string name into its corresponding {@code BodyPart}.<br>
+	 * This method looks up the name in the internal registry.
+	 * @param name The name of the body part to look up.
+	 * @return The matching {@code BodyPart} or {@code null} if not found.
 	 */
 	public static BodyPart fromName(String name)
 	{

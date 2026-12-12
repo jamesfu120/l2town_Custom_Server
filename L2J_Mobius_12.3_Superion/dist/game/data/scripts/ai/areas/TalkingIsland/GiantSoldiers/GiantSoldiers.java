@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Giant's Soldiers AI.
+ * This class defines the artificial intelligence behavior for {@code GiantSoldiers}.<br>
+ * It handles the logic and actions performed by these NPCs within their specific area.
  * @author Gladicek
  */
 public class GiantSoldiers extends Script
@@ -43,6 +44,11 @@ public class GiantSoldiers extends Script
 	// Location
 	private static final Location NEAR_PANTHEON = new Location(-114371, 260183, -1192);
 	
+	/**
+	 * Initializes the {@code GiantSoldiers} script.<br>
+	 * This constructor registers all required NPCs and spawn IDs.<br>
+	 * It sets up the initial behavior for the giant soldiers.
+	 */
 	public GiantSoldiers()
 	{
 		addStartNpc(LAKSIAN, BELOA, SKIA, RANLOF, ROVIEL, ASIN, SEKNUS, DRELL, CELLPHINE);
@@ -51,6 +57,14 @@ public class GiantSoldiers extends Script
 		addSpawnId(BELOA);
 	}
 	
+	/**
+	 * Handles specific events for the giant soldiers script.<br>
+	 * It manages dialogue sequences, timers, and teleportation logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The HTML text if applicable, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -62,54 +76,6 @@ public class GiantSoldiers extends Script
 		String htmltext = null;
 		switch (event)
 		{
-			case "CHAT_MESSAGE_1A":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WE_SAW_PEOPLE_USE_SAYUNE_OTHER_THAN_THE_GIANT_S_MINIONS, 1000);
-				startQuestTimer("CHAT_MESSAGE_2A", 2000, npc, null);
-				break;
-			}
-			case "CHAT_MESSAGE_1B":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IT_S_BECAUSE_THEY_HAVE_BECOME_AWAKEN_THE_POWER_OF_THE_GIANT_S, 1000);
-				startQuestTimer("CHAT_MESSAGE_2B", 1500, npc, null);
-				break;
-			}
-			case "CHAT_MESSAGE_2A":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DUH_YOU_CAN_T_USE_SAYUNE_WITHOUT_THE_POWER_OF_THE_GIANTS_IN_THE_FIRST_PLACE, 1000);
-				startQuestTimer("CHAT_MESSAGE_3A", 15000, npc, null);
-				break;
-			}
-			case "CHAT_MESSAGE_2B":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_THINK_THAT_S_WHY_MANY_PEOPLE_COME_TO_VISIT_CELPHINE, 1000);
-				startQuestTimer("CHAT_MESSAGE_3B", 15000, npc, null);
-				break;
-			}
-			case "CHAT_MESSAGE_3A":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.AFTER_YE_SAGIRA_FELL_THERE_WERE_MANY_SACRIFICES_MADE, 1000);
-				startQuestTimer("CHAT_MESSAGE_4A", 1500, npc, null);
-				break;
-			}
-			case "CHAT_MESSAGE_3B":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DIDN_T_THAT_RELEASE_THE_SEAL_ON_HERMUNCUS, 1000);
-				startQuestTimer("CHAT_MESSAGE_4B", 2000, npc, null);
-				break;
-			}
-			case "CHAT_MESSAGE_4A":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THAT_S_THE_RUMOR_BUT_NOTHING_TO_CONFIRM_IT, 1000);
-				startQuestTimer("CHAT_MESSAGE_1A", 15000, npc, null);
-				break;
-			}
-			case "CHAT_MESSAGE_4B":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IT_S_GOT_TO_BE_TRUE_WE_NEED_TO_FIND_IT, 1000);
-				startQuestTimer("CHAT_MESSAGE_1B", 15000, npc, null);
-				break;
-			}
 			case "33485-1.html":
 			{
 				htmltext = event;
@@ -125,6 +91,79 @@ public class GiantSoldiers extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the timers of the giant soldiers script.<br>
+	 * It manages the dialogue sequences.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (npc == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "CHAT_MESSAGE_1A":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WE_SAW_PEOPLE_USE_SAYUNE_OTHER_THAN_THE_GIANT_S_MINIONS, 1000);
+				startScriptTimer("CHAT_MESSAGE_2A", 2000, npc);
+				break;
+			}
+			case "CHAT_MESSAGE_1B":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IT_S_BECAUSE_THEY_HAVE_BECOME_AWAKEN_THE_POWER_OF_THE_GIANT_S, 1000);
+				startScriptTimer("CHAT_MESSAGE_2B", 1500, npc);
+				break;
+			}
+			case "CHAT_MESSAGE_2A":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DUH_YOU_CAN_T_USE_SAYUNE_WITHOUT_THE_POWER_OF_THE_GIANTS_IN_THE_FIRST_PLACE, 1000);
+				startScriptTimer("CHAT_MESSAGE_3A", 15000, npc);
+				break;
+			}
+			case "CHAT_MESSAGE_2B":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_THINK_THAT_S_WHY_MANY_PEOPLE_COME_TO_VISIT_CELPHINE, 1000);
+				startScriptTimer("CHAT_MESSAGE_3B", 15000, npc);
+				break;
+			}
+			case "CHAT_MESSAGE_3A":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.AFTER_YE_SAGIRA_FELL_THERE_WERE_MANY_SACRIFICES_MADE, 1000);
+				startScriptTimer("CHAT_MESSAGE_4A", 1500, npc);
+				break;
+			}
+			case "CHAT_MESSAGE_3B":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DIDN_T_THAT_RELEASE_THE_SEAL_ON_HERMUNCUS, 1000);
+				startScriptTimer("CHAT_MESSAGE_4B", 2000, npc);
+				break;
+			}
+			case "CHAT_MESSAGE_4A":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THAT_S_THE_RUMOR_BUT_NOTHING_TO_CONFIRM_IT, 1000);
+				startScriptTimer("CHAT_MESSAGE_1A", 15000, npc);
+				break;
+			}
+			case "CHAT_MESSAGE_4B":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IT_S_GOT_TO_BE_TRUE_WE_NEED_TO_FIND_IT, 1000);
+				startScriptTimer("CHAT_MESSAGE_1B", 15000, npc);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} is first spawned.<br>
+	 * It initializes specific quest timers based on the NPC ID.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -132,23 +171,35 @@ public class GiantSoldiers extends Script
 		{
 			case LAKSIAN:
 			{
-				startQuestTimer("CHAT_MESSAGE_1A", 1500, npc, null);
+				startScriptTimer("CHAT_MESSAGE_1A", 1500, npc);
 				break;
 			}
 			case BELOA:
 			{
-				startQuestTimer("CHAT_MESSAGE_1B", 2500, npc, null);
+				startScriptTimer("CHAT_MESSAGE_1B", 2500, npc);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code GiantSoldiers} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new GiantSoldiers();

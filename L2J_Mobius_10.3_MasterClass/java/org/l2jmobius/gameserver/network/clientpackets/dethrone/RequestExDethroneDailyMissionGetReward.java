@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneDailyMi
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneDailyMissionInfo;
 
 /**
+ * Handles the client request to claim rewards for completed ExDethrone daily missions.<br>
+ * This packet triggers the reward distribution logic for the player's daily mission progress.
  * @author CostyKiller
  */
 public class RequestExDethroneDailyMissionGetReward extends ClientPacket

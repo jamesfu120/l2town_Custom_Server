@@ -19,18 +19,26 @@ package org.l2jmobius.gameserver.network.serverpackets.luckygame;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
-import org.l2jmobius.gameserver.network.enums.LuckyGameType;
+import org.l2jmobius.gameserver.network.enums.LuckyGameBettingType;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to initiate a new lucky game.<br>
+ * It handles the starting sequence for the {@code LuckyGame} system.
  * @author Sdw
  */
 public class ExStartLuckyGame extends ServerPacket
 {
-	private final LuckyGameType _type;
+	private final LuckyGameBettingType _type;
 	private final int _ticketCount;
 	
-	public ExStartLuckyGame(LuckyGameType type, long ticketCount)
+	/**
+	 * This constructor initializes a new {@code ExStartLuckyGame} packet.<br>
+	 * It sets the game type and the number of tickets used.
+	 * @param type The {@code LuckyGameBettingType} for this game instance.
+	 * @param ticketCount The total number of tickets to be processed.
+	 */
+	public ExStartLuckyGame(LuckyGameBettingType type, long ticketCount)
 	{
 		_type = type;
 		_ticketCount = (int) ticketCount;
@@ -40,7 +48,7 @@ public class ExStartLuckyGame extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_START_LUCKY_GAME.writeId(this, buffer);
-		buffer.writeInt(_type.ordinal());
+		buffer.writeInt(_type.getClientId());
 		buffer.writeInt(_ticketCount);
 	}
 }

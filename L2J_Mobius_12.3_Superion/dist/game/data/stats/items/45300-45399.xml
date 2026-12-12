@@ -53,6 +53,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="100" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">26</stat>
@@ -74,6 +75,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18182" level="1" /> <!-- Battle Rations -->
 		</skills>
@@ -85,6 +87,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18191" level="1" /> <!-- Reward Capsule -->
 		</skills>
@@ -96,6 +99,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18194" level="1" /> <!-- L2B2's Gift Box -->
 		</skills>
@@ -107,6 +111,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45379" name="Monster Research" additionalName="Event" type="EtcItem">
 		<!-- A report on the monsters of Aden. Take these to L2B2 for rewards. -->
@@ -114,6 +119,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45380" name="Depleted Plasma Gun" additionalName="1-hour" type="Weapon">
 		<!-- Looks like the energy pack is nearly drained, but it can use Confusion. 1-hour. -->
@@ -127,6 +133,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="time" val="60" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">26</stat>
@@ -151,6 +158,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="time" val="60" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">26</stat>

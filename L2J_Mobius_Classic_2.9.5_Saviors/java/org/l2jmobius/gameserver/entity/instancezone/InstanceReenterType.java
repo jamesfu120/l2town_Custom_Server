@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.instancezone;
 
 /**
+ * Defines the different types of behaviors for re-entering an instance zone.<br>
+ * This enum helps determine how a player should be handled when entering an existing instance.
  * @author FallenAngel
  */
 public enum InstanceReenterType

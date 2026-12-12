@@ -25,7 +25,6 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -113,10 +112,14 @@ public class Q00144_PailakaInjuredDragon extends Quest
 		{
 			case "start":
 			{
-				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (player.getLevel() <= MAX_LEVEL))
+				if (qs.isCreated())
 				{
-					qs.startQuest();
-					qs.setMemoState(1);
+					final int level = player.getLevel();
+					if ((level >= MIN_LEVEL) && (level <= MAX_LEVEL))
+					{
+						qs.startQuest();
+						qs.setMemoState(1);
+					}
 				}
 				
 				htmltext = "32499-07.html";
@@ -129,11 +132,12 @@ public class Q00144_PailakaInjuredDragon extends Quest
 					// Ask to hear more
 					case KETRA_ORC_SHAMAN:
 					{
-						if (player.getLevel() < MIN_LEVEL)
+						final int level = player.getLevel();
+						if (level < MIN_LEVEL)
 						{
 							htmltext = "32499-03.htm";
 						}
-						else if (player.getLevel() > MAX_LEVEL)
+						else if (level > MAX_LEVEL)
 						{
 							htmltext = "32499-04z.htm";
 						}
@@ -203,11 +207,10 @@ public class Q00144_PailakaInjuredDragon extends Quest
 							npc.doCast(PAILAKA_REWARD_ENERGY_REPLENISHING.getSkill());
 							qs.exitQuest(false, true);
 							
-							final Instance instance = InstanceManager.getInstance().getInstance(npc.getInstanceId());
+							final Instance instance = npc.getInstanceWorld();
 							if (instance != null)
 							{
-								instance.setDuration(GeneralConfig.INSTANCE_FINISH_TIME);
-								instance.setEmptyDestroyTime(0);
+								instance.setDuration(GeneralConfig.INSTANCE_FINISH_TIME / 60000);
 							}
 							
 							htmltext = "32512-02z.html";
@@ -352,7 +355,7 @@ public class Q00144_PailakaInjuredDragon extends Quest
 					{
 						npc.getVariables().set("i_ai0", npc.getVariables().getInt("i_ai0", 0) + 1);
 						npc.setTarget(player);
-						npc.doCast(BUFFS[-(Integer.valueOf(event) + 1)].getSkill());
+						npc.doCast(BUFFS[-(Integer.parseInt(event) + 1)].getSkill());
 						
 						if (buffCount == (MAX_BUFFS - 1))
 						{

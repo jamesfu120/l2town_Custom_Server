@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends decoration information for a Clan Hall to the client.<br>
+ * It contains details regarding the visual layout and features of the residence.
  * @author Steuf
  */
 public class AgitDecoInfo extends ServerPacket
 {
 	private final AbstractResidence _residense;
 	
+	/**
+	 * Creates a new {@code AgitDecoInfo} packet.<br>
+	 * This constructor initializes the packet with specific residence data.
+	 * @param residense The {@code AbstractResidence} object to be included in the packet.
+	 */
 	public AgitDecoInfo(AbstractResidence residense)
 	{
 		_residense = residense;

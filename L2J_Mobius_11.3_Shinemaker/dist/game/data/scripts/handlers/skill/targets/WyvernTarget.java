@@ -23,17 +23,35 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
- * TODO: Target while riding wyvern.
+ * Handles target selection logic for skills used while riding a wyvern.<br>
+ * This class ensures that the {@code TargetType} is correctly processed during wyvern mounts.
  * @author Nik
  */
 public class WyvernTarget implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the specific target type for this handler.<br>
+	 * This method identifies which {@code TargetType} is associated with wyvern targeting.
+	 * @return The {@code TargetType} enum value representing the wyvern target.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.WYVERN_TARGET;
 	}
 	
+	/**
+	 * Determines the target for a specific skill action.<br>
+	 * This method evaluates the interaction between a {@code Creature} and a {@code WorldObject}.<br>
+	 * It considers various flags to decide if the action should be forced or moved.
+	 * @param creature The actor performing the action.
+	 * @param selectedTarget The object currently targeted by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to bypass normal requirements for using the skill.
+	 * @param dontMove Whether to prevent the actor from moving during the action.
+	 * @param sendMessage Whether to broadcast a message to other players.
+	 * @return The resulting {@code WorldObject} target or {@code null}.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

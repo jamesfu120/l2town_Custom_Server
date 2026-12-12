@@ -23,9 +23,9 @@ package quests.Q00752_UncoverTheSecret;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10386_MysteriousJourney.Q10386_MysteriousJourney;
@@ -33,7 +33,7 @@ import quests.Q10386_MysteriousJourney.Q10386_MysteriousJourney;
 /**
  * Uncover the Secret (752)
  * @URL https://l2wiki.com/Uncover_the_Secret
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00752_UncoverTheSecret extends Quest
 {
@@ -95,15 +95,25 @@ public class Q00752_UncoverTheSecret extends Quest
 			}
 			case "33780-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33780-05.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, SCROLL, 1);
 				addExpAndSp(player, 408665250, 98079);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}

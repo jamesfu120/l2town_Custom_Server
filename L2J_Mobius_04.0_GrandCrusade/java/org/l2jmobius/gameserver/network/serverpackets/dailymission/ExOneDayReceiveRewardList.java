@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide a list of rewards for completed daily missions.<br>
+ * It allows players to view the items or currency they can receive from their {@code DailyMissionData}.
  * @author Mobius
  */
 public class ExOneDayReceiveRewardList extends ServerPacket
@@ -48,13 +50,20 @@ public class ExOneDayReceiveRewardList extends ServerPacket
 	private final int _weekRemainTime;
 	private final int _monthRemainTime;
 	
+	/**
+	 * Creates a new reward list packet for the player.<br>
+	 * It calculates the remaining time until the next daily, weekly, and monthly resets.
+	 * @param player The {@code Player} who will receive the rewards.
+	 * @param sendRewards Set to {@code true} to include mission data in the packet, or {@code false} to send an empty list.
+	 */
 	public ExOneDayReceiveRewardList(Player player, boolean sendRewards)
 	{
 		_player = player;
 		_rewards = sendRewards ? DailyMissionData.getInstance().getDailyMissionData(player) : Collections.emptyList();
-		_dayRemainTime = (int) ((DAILY_REUSE_PATTERN.next(System.currentTimeMillis()) - System.currentTimeMillis()) / 1000);
-		_weekRemainTime = (int) ((WEEKLY_REUSE_PATTERN.next(System.currentTimeMillis()) - System.currentTimeMillis()) / 1000);
-		_monthRemainTime = (int) ((MONTHLY_REUSE_PATTERN.next(System.currentTimeMillis()) - System.currentTimeMillis()) / 1000);
+		final long currentTime = System.currentTimeMillis();
+		_dayRemainTime = (int) ((DAILY_REUSE_PATTERN.next(currentTime) - currentTime) / 1000);
+		_weekRemainTime = (int) ((WEEKLY_REUSE_PATTERN.next(currentTime) - currentTime) / 1000);
+		_monthRemainTime = (int) ((MONTHLY_REUSE_PATTERN.next(currentTime) - currentTime) / 1000);
 	}
 	
 	@Override

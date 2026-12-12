@@ -21,28 +21,45 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mana Damage Over Time effect implementation.
+ * Handles the application of mana damage over time to a target.<br>
+ * This {@code ManaDamOverTime} class manages how mana is depleted continuously during an active effect.
  */
 public class ManaDamOverTime extends AbstractEffect
 {
 	private final double _power;
 	
-	public ManaDamOverTime(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code ManaDamOverTime} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It also extracts the power value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ManaDamOverTime(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * Handles the periodic mana damage logic for this effect.<br>
+	 * It checks if the target is alive before applying damage.<br>
+	 * If a toggle skill lacks enough mana, it sends a notification and stops.<br>
+	 * Otherwise, it reduces the target's current mana.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the skill is a toggle and continues, {@code false} otherwise.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead())
 		{

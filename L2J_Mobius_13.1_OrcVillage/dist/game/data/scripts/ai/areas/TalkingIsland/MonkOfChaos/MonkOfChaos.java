@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExAcquirableSkillListByClass;
 
 /**
- * Monk of Chaos AI.
+ * This class handles the artificial intelligence for the {@code MonkOfChaos} NPC.<br>
+ * It defines the behaviors and logic specific to this entity within the Talking Island area.
  * @author Sdw, Mobius
  */
 public class MonkOfChaos extends Script
@@ -58,6 +59,10 @@ public class MonkOfChaos extends Script
 		PlayerVariables.REVELATION_SKILL_2_DUAL_CLASS
 	};
 	
+	/**
+	 * Initializes the {@code MonkOfChaos} script.<br>
+	 * Registers the NPC ID and talk IDs to the system.
+	 */
 	private MonkOfChaos()
 	{
 		addStartNpc(MONK_OF_CHAOS);
@@ -65,6 +70,14 @@ public class MonkOfChaos extends Script
 		addFirstTalkId(MONK_OF_CHAOS);
 	}
 	
+	/**
+	 * Handles specific events for the Monk of Chaos script.<br>
+	 * It processes skill learning and cancellation logic based on player status.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display as a result.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -125,7 +138,8 @@ public class MonkOfChaos extends Script
 					break;
 				}
 				
-				final String[] varNames = player.isDualClassActive() ? DUALCLASS_REVELATION_VAR_NAMES : REVELATION_VAR_NAMES;
+				final boolean isDualClassActive = player.isDualClassActive();
+				final String[] varNames = isDualClassActive ? DUALCLASS_REVELATION_VAR_NAMES : REVELATION_VAR_NAMES;
 				int count = 0;
 				for (String varName : varNames)
 				{
@@ -149,7 +163,7 @@ public class MonkOfChaos extends Script
 				
 				takeItems(player, 57, CANCEL_FEE);
 				
-				for (SkillLearn skillLearn : SkillTreeData.getInstance().getAllRevelationSkills(player, player.isDualClassActive() ? SubclassType.DUALCLASS : SubclassType.BASECLASS))
+				for (SkillLearn skillLearn : SkillTreeData.getInstance().getAllRevelationSkills(player, isDualClassActive ? SubclassType.DUALCLASS : SubclassType.BASECLASS))
 				{
 					final Skill skill = player.getKnownSkill(skillLearn.getSkillId());
 					if (skill != null)
@@ -163,7 +177,7 @@ public class MonkOfChaos extends Script
 					player.getVariables().remove(varName);
 				}
 				
-				giveItems(player, player.isDualClassActive() ? CHAOS_POMANDER_DUALCLASS : CHAOS_POMANDER, count);
+				giveItems(player, isDualClassActive ? CHAOS_POMANDER_DUALCLASS : CHAOS_POMANDER, count);
 				htmltext = "canceled.html";
 				break;
 			}
@@ -172,12 +186,24 @@ public class MonkOfChaos extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to load.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code MonkOfChaos} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MonkOfChaos();

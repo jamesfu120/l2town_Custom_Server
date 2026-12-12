@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneCheckName;
 
 /**
+ * This packet is sent by the client to request a name check for an ex-dethroned player.<br>
+ * It allows the server to verify specific details before proceeding with the dethrone process.
  * @author Negrito8
  */
 public class RequestExDethroneCheckName extends ClientPacket
@@ -84,6 +86,13 @@ public class RequestExDethroneCheckName extends ClientPacket
 		player.sendPacket(new ExDethroneCheckName(result));
 	}
 	
+	/**
+	 * Retrieves the unique character ID associated with a specific conquest name.<br>
+	 * This method queries the database for a matching value in {@code PlayerVariables}.<br>
+	 * It returns the ID if found, or -1 if no match exists or an error occurs.
+	 * @param name The conquest name to search for.
+	 * @return The character ID of the owner, or -1 if not found.
+	 */
 	private int getIdByName(String name)
 	{
 		int id = -1;
@@ -114,6 +123,13 @@ public class RequestExDethroneCheckName extends ClientPacket
 		return -1;
 	}
 	
+	/**
+	 * Checks if a name contains any forbidden words.<br>
+	 * It compares the input against the {@code PlayerConfig.FORBIDDEN_NAMES} list.<br>
+	 * The check is case-insensitive.
+	 * @param name The name to validate.
+	 * @return {@code true} if the name is restricted, {@code false} otherwise.
+	 */
 	private boolean checkRestrictedNames(String name)
 	{
 		if (PlayerConfig.FORBIDDEN_NAMES.length > 0)

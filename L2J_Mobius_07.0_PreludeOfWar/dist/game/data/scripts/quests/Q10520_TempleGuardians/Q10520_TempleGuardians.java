@@ -31,8 +31,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10516_UnveiledFafurionTemple.Q10516_UnveiledFafurionTemple;
@@ -72,7 +72,7 @@ public final class Q10520_TempleGuardians extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "okayti_q10520_05.htm";
@@ -150,7 +150,7 @@ public final class Q10520_TempleGuardians extends Quest
 					{
 						if (qs.isCond(2))
 						{
-							qs.exitQuest(QuestType.ONE_TIME, true);
+							qs.exitQuest(QuestFinishType.ONE_TIME, true);
 							giveItems(player, Inventory.ADENA_ID, 4_190_158L);
 							addExpAndSp(player, 166685607000L, 166685580);
 							showHtmlFile(player, "okayti_q10520_08.htm", npc);

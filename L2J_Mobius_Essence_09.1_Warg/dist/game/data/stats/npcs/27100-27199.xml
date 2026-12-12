@@ -2108,7 +2108,7 @@
 			<skill id="4415" level="9" /> <!-- Bow -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
+		<ai type="ARCHER" aggroRange="450" clanHelpRange="300" isAggressive="true" />
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />

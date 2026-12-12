@@ -23,13 +23,13 @@ package quests.Q10383_FergasonsOffer;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 import quests.Q10381_ToTheSeedOfHellfire.Q10381_ToTheSeedOfHellfire;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  */
 public class Q10383_FergasonsOffer extends Quest
 {
@@ -70,7 +70,7 @@ public class Q10383_FergasonsOffer extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = null;
+		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -79,32 +79,37 @@ public class Q10383_FergasonsOffer extends Quest
 		
 		switch (event)
 		{
-			case "sofa_sizraku_q10383_02.htm":
-			case "maestro_ferguson_q10383_02.html":
-			case "maestro_ferguson_q10383_03.html":
-			{
-				htmltext = event;
-				break;
-			}
 			case "sofa_sizraku_q10383_03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
-				htmltext = event;
 				break;
 			}
 			case "maestro_ferguson_q10383_04.html":
 			{
-				qs.setCond(2, true);
-				htmltext = event;
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
+				qs.setCond(2);
 				break;
 			}
 			case "sofa_aku_q10383_03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				takeItems(player, UNSTABLE_PETRA, -1L);
 				addExpAndSp(player, 951127800, 435041400);
 				giveAdena(player, 3256740, true);
-				qs.exitQuest(QuestType.ONE_TIME, true);
-				htmltext = event;
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				break;
 			}
 		}
@@ -170,8 +175,7 @@ public class Q10383_FergasonsOffer extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isCond(2) && qs.isStarted() && giveItemRandomly(killer, npc, UNSTABLE_PETRA, 1, 20, 0.75, true))
 		{
-			qs.setCond(0);
-			qs.setCond(3, true);
+			qs.setCond(3);
 		}
 	}
 }

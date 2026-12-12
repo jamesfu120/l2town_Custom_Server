@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
- * All teleport types.
+ * Defines the different types of destinations for player teleports.<br>
+ * This enum is used to determine where a player should be moved during a teleport action.
  * @author xban1x
  */
 public enum TeleportWhereType

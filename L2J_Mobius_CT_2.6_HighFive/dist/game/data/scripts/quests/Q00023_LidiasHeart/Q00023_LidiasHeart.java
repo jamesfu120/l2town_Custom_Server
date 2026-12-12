@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00023_LidiasHeart;
 
@@ -22,6 +26,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
@@ -31,7 +36,7 @@ import quests.Q00024_InhabitantsOfTheForestOfTheDead.Q00024_InhabitantsOfTheFore
 
 /**
  * Lidia's Heart (23)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00023_LidiasHeart extends Quest
 {
@@ -70,18 +75,6 @@ public class Q00023_LidiasHeart extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN".equals(event))
-		{
-			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if (npc0 != null)
-			{
-				npc0.getVariables().set("SPAWNED", false);
-			}
-			
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -93,21 +86,21 @@ public class Q00023_LidiasHeart extends Quest
 		{
 			case "ACCEPT":
 			{
-				if (player.getLevel() < MIN_LEVEL)
+				if (qs.isCreated())
 				{
-					htmltext = "31328-02.htm";
-				}
-				else
-				{
-					if (!hasQuestItems(player, MAP_FOREST_OF_THE_DEAD))
+					final QuestState q22 = player.getQuestState(Q00022_TragedyInVonHellmannForest.class.getSimpleName());
+					if ((player.getLevel() < MIN_LEVEL) || (q22 == null) || !q22.isCompleted())
+					{
+						htmltext = "31328-02.htm";
+					}
+					else
 					{
 						giveItems(player, MAP_FOREST_OF_THE_DEAD, 1);
+						giveItems(player, SILVER_KEY, 1);
+						qs.startQuest();
+						qs.setMemoState(1);
+						htmltext = "31328-03.htm";
 					}
-					
-					giveItems(player, SILVER_KEY, 1);
-					qs.startQuest();
-					qs.setMemoState(1);
-					htmltext = "31328-03.htm";
 				}
 				break;
 			}
@@ -183,11 +176,11 @@ public class Q00023_LidiasHeart extends Quest
 				if (qs.isMemoState(8) || qs.isMemoState(9))
 				{
 					playSound(player, QuestSound.SKILLSOUND_HORROR_02);
-					if (!npc.getVariables().getBoolean("SPAWNED", false))
+					final NpcVariables variables = npc.getVariables();
+					if (!variables.getBoolean("SPAWNED", false))
 					{
-						npc.getVariables().set("SPAWNED", true);
-						final Npc ghost = addSpawn(npc, GHOST_OF_VON_HELLMANN, GHOST_SPAWN, false, 0);
-						ghost.getVariables().set("npc0", npc);
+						variables.set("SPAWNED", true);
+						addSpawn(npc, GHOST_OF_VON_HELLMANN, GHOST_SPAWN, false, 0).getVariables().set("npc0", npc);
 						htmltext = event;
 					}
 					else
@@ -218,7 +211,7 @@ public class Q00023_LidiasHeart extends Quest
 			{
 				if (qs.isMemoState(8))
 				{
-					takeItems(player, LIDIAS_DIARY, 1);
+					takeItems(player, LIDIAS_DIARY, -1);
 					qs.setMemoState(9);
 					qs.setCond(7);
 					htmltext = event;
@@ -293,13 +286,32 @@ public class Q00023_LidiasHeart extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ("DESPAWN".equals(event))
+		{
+			if ((npc != null) && (npc.getId() == GHOST_OF_VON_HELLMANN))
+			{
+				final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+				if (npc0 != null)
+				{
+					npc0.getVariables().set("SPAWNED", false);
+				}
+				
+				npc.deleteMe();
+			}
+		}
+	}
+	
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
+		final int npcId = npc.getId();
 		if (qs.isCreated())
 		{
-			if (npc.getId() == HIGH_PRIEST_INNOCENTIN)
+			if (npcId == HIGH_PRIEST_INNOCENTIN)
 			{
 				final QuestState q22 = player.getQuestState(Q00022_TragedyInVonHellmannForest.class.getSimpleName());
 				if ((q22 != null) && q22.isCompleted())
@@ -314,7 +326,7 @@ public class Q00023_LidiasHeart extends Quest
 		}
 		else if (qs.isStarted())
 		{
-			switch (npc.getId())
+			switch (npcId)
 			{
 				case HIGH_PRIEST_INNOCENTIN:
 				{
@@ -356,32 +368,28 @@ public class Q00023_LidiasHeart extends Quest
 				}
 				case TRADER_VIOLET:
 				{
-					switch (qs.getMemoState())
+					final int memoState = qs.getMemoState();
+					if (memoState == 10)
 					{
-						case 10:
+						if (hasQuestItems(player, SILVER_KEY))
 						{
-							if (hasQuestItems(player, SILVER_KEY))
-							{
-								qs.setMemoState(11);
-								qs.setCond(9, true);
-								htmltext = "31386-01.html";
-							}
-							break;
+							qs.setMemoState(11);
+							qs.setCond(9, true);
+							htmltext = "31386-01.html";
 						}
-						case 11:
+					}
+					else if (memoState == 11)
+					{
+						if (!hasQuestItems(player, SILVER_SPEAR))
 						{
-							if (!hasQuestItems(player, SILVER_SPEAR))
-							{
-								htmltext = "31386-02.html";
-							}
-							else
-							{
-								giveAdena(player, 350000, true);
-								addExpAndSp(player, 456893, 42112);
-								qs.exitQuest(false, true);
-								htmltext = "31386-03.html";
-							}
-							break;
+							htmltext = "31386-02.html";
+						}
+						else
+						{
+							giveAdena(player, 350000, true);
+							addExpAndSp(player, 456893, 42112);
+							qs.exitQuest(false, true);
+							htmltext = "31386-03.html";
 						}
 					}
 					break;
@@ -415,20 +423,14 @@ public class Q00023_LidiasHeart extends Quest
 					{
 						htmltext = "31524-01.html";
 					}
-					else if (memoState == 9)
+					else if ((memoState == 9) && !hasQuestItems(player, SILVER_KEY))
 					{
-						if (!hasQuestItems(player, SILVER_KEY))
-						{
-							htmltext = "31524-05.html";
-						}
+						htmltext = "31524-05.html";
 					}
-					else if ((memoState == 9) || (memoState == 10))
+					else if (((memoState == 9) || (memoState == 10)) && hasQuestItems(player, SILVER_KEY))
 					{
-						if (hasQuestItems(player, SILVER_KEY))
-						{
-							qs.setMemoState(10);
-							htmltext = "31524-06.html";
-						}
+						qs.setMemoState(10);
+						htmltext = "31524-06.html";
 					}
 					break;
 				}
@@ -492,14 +494,14 @@ public class Q00023_LidiasHeart extends Quest
 		}
 		else if (qs.isCompleted())
 		{
-			if (npc.getId() == HIGH_PRIEST_INNOCENTIN)
+			if (npcId == HIGH_PRIEST_INNOCENTIN)
 			{
 				htmltext = getAlreadyCompletedMsg(player);
 			}
-			else if (npc.getId() == TRADER_VIOLET)
+			else if (npcId == TRADER_VIOLET)
 			{
 				final QuestState q24 = player.getQuestState(Q00024_InhabitantsOfTheForestOfTheDead.class.getSimpleName());
-				if (q24 == null)
+				if ((q24 == null) || q24.isCreated())
 				{
 					htmltext = "31386-04.html";
 				}
@@ -512,7 +514,7 @@ public class Q00023_LidiasHeart extends Quest
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("DESPAWN", 300000, npc, null);
+		startScriptTimer("DESPAWN", 300000, npc);
 		npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.WHO_AWOKE_ME));
 	}
 }

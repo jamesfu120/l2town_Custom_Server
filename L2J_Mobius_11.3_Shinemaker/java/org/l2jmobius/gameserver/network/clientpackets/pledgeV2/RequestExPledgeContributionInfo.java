@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeContributionInfo;
 
 /**
+ * This packet is sent by the client to request experience contribution information for a pledge.<br>
+ * It allows the client to retrieve data regarding how much experience has been contributed to a specific pledge.
  * @author Mobius
  */
 public class RequestExPledgeContributionInfo extends ClientPacket

@@ -1245,7 +1245,7 @@
 			<stat type="pDef">200</stat>
 		</stats>
 		<skills>
-			<skill id="83221" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Upper/ Lower Armor -->
+			<skill id="83216" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Upper Armor -->
 			<skill id="83125" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 6 Item Effect -->
 			<skill id="83126" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 7 Item Effect -->
 			<skill id="83127" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 8 Item Effect -->
@@ -1269,7 +1269,7 @@
 			<stat type="pDef">175</stat>
 		</stats>
 		<skills>
-			<skill id="83221" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Upper/ Lower Armor -->
+			<skill id="83218" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Lower Armor -->
 			<skill id="83149" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 6 Item Effect -->
 			<skill id="83150" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 7 Item Effect -->
 			<skill id="83151" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 8 Item Effect -->
@@ -1314,7 +1314,7 @@
 		</stats>
 		<skills>
 			<skill id="83223" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83209" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Boots - 6 Item Effect -->
+			<skill id="83197" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Gloves - 6 Item Effect -->
 			<skill id="83210" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Boots - 7 Item Effect -->
 			<skill id="83211" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1420,7 +1420,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="1" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="1" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98895" name="Talisman of Hellbound Lv. 2" additionalName="Sealed" type="Armor">
@@ -1436,7 +1436,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="2" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="2" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98896" name="Talisman of Hellbound Lv. 3" additionalName="Sealed" type="Armor">
@@ -1452,7 +1452,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="3" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="3" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98897" name="Talisman of Hellbound Lv. 4" additionalName="Sealed" type="Armor">
@@ -1468,7 +1468,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="4" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="4" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98898" name="Talisman of Hellbound Lv. 5" additionalName="Sealed" type="Armor">
@@ -1484,7 +1484,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="5" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="5" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98899" name="Talisman of Hellbound Lv. 6" additionalName="Sealed" type="Armor">
@@ -1500,7 +1500,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="6" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="6" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 </list>

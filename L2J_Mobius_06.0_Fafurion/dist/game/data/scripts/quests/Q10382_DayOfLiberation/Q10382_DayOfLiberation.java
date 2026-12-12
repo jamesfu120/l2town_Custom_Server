@@ -23,13 +23,13 @@ package quests.Q10382_DayOfLiberation;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 import quests.Q10381_ToTheSeedOfHellfire.Q10381_ToTheSeedOfHellfire;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  */
 public class Q10382_DayOfLiberation extends Quest
 {
@@ -56,7 +56,7 @@ public class Q10382_DayOfLiberation extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = null;
+		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -65,26 +65,28 @@ public class Q10382_DayOfLiberation extends Quest
 		
 		switch (event)
 		{
-			case "sofa_sizraku_q10382_02.htm":
-			case "sofa_sizraku_q10382_09.html":
-			{
-				htmltext = event;
-				break;
-			}
 			case "sofa_sizraku_q10382_03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set(Integer.toString(TAUTI), 0);
-				htmltext = event;
 				break;
 			}
 			case "sofa_sizraku_q10382_10.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 951127800, 435041400);
 				giveAdena(player, 3256740, true);
 				giveItems(player, TAUTIS_BRACELET, 1);
-				qs.exitQuest(QuestType.ONE_TIME, true);
-				htmltext = event;
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				break;
 			}
 		}
@@ -126,7 +128,7 @@ public class Q10382_DayOfLiberation extends Quest
 		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
 		if (qs != null)
 		{
-			qs.setCond(2, true);
+			qs.setCond(2);
 		}
 	}
 }

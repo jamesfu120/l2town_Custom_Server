@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.magiclamp.ExMagicLampGameInfoUI;
 
 /**
+ * This class handles the {@code ExMagicLampGameInfo} packet sent from the server to the client.<br>
+ * It provides necessary game information related to the Magic Lamp system.
  * @author L2CCCP
  */
 public class ExMagicLampGameInfo extends ClientPacket

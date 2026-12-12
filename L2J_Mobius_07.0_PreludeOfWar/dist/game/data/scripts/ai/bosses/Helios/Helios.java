@@ -22,9 +22,7 @@ package ai.bosses.Helios;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.data.holders.SpawnHolder;
 import org.l2jmobius.gameserver.entity.Location;
@@ -43,6 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the artificial intelligence and behavior for the {@code Helios} boss.<br>
+ * It manages specific combat mechanics, skills, and interactions during encounters.
  * @author Mobius, NviX
  */
 public class Helios extends Script
@@ -144,11 +144,12 @@ public class Helios extends Script
 	private boolean _helios80 = false;
 	private boolean _helios50 = false;
 	private boolean _announce = false;
-	protected ScheduledFuture<?> _blueSpearTask;
-	protected ScheduledFuture<?> _redSpearTask;
-	protected ScheduledFuture<?> _leopoldTask;
-	protected ScheduledFuture<?> _debuffTask;
 	
+	/**
+	 * Initializes the {@code Helios} script.<br>
+	 * Registers attack and kill IDs for the boss.<br>
+	 * Sets up the boss zone and handles spawning logic.
+	 */
 	private Helios()
 	{
 		addAttackId(HELIOS1, HELIOS2, HELIOS3);
@@ -165,7 +166,7 @@ public class Helios extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("unlock_helios", time, null, null);
+				startScriptTimer("unlock_helios", time);
 			}
 			else
 			{
@@ -182,165 +183,16 @@ public class Helios extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific script events for the Helios boss encounter.<br>
+	 * This method manages transitions between different raid stages and spawns minions or environmental effects.
+	 * @param event The name of the event to trigger, such as "beginning" or "stage2".
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		if ((npc.getId() == HELIOS1) && !_announce)
-		{
-			_announce = true;
-			_debuffTask = ThreadPool.scheduleAtFixedRate(() -> _bossZone.getPlayersInside().forEach(player -> AUDIENCE_DEBUFF.getSkill().applyEffects(player, player)), 5000, 20000);
-			World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.THE_ADEN_WARRIORS_BEGIN_BATTLE_WITH_THE_GIANT_EMPEROR_HELIOS, ExShowScreenMessage.TOP_CENTER, 10000, true));
-		}
-		
-		if ((npc.getId() == HELIOS1) && !_stage1 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
-		{
-			_stage1 = true;
-			HELIOS_RAGE1.getSkill().applyEffects(_bossInstance, _bossInstance);
-		}
-		
-		if ((npc.getId() == HELIOS2) && !_activated)
-		{
-			_activated = true;
-			HELIOS_RAGE1.getSkill().applyEffects(_bossInstance, _bossInstance);
-			_blueSpearTask = ThreadPool.scheduleAtFixedRate(() ->
-			{
-				int count = _bossZone.getPlayersInside().size();
-				if (count > 0)
-				{
-					Player randomPlayer = _bossZone.getPlayersInside().get(getRandom(count));
-					if (_blueLightning != null)
-					{
-						_blueLightning.setTarget(randomPlayer);
-						_blueLightning.doCast(BLUE_LIGHTNING_SPEAR.getSkill());
-					}
-				}
-				
-				_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.HELIOS_PICKS_UP_THE_BLUE_LIGHTNING_SPEAR_AND_BEGINS_GATHERING_HIS_POWER, ExShowScreenMessage.TOP_CENTER, 10000, true));
-			}, 10000, 120000);
-			_redSpearTask = ThreadPool.scheduleAtFixedRate(() ->
-			{
-				int count = _bossZone.getPlayersInside().size();
-				if (count > 0)
-				{
-					Player randomPlayer = _bossZone.getPlayersInside().get(getRandom(count));
-					if (_redLightning != null)
-					{
-						_redLightning.setTarget(randomPlayer);
-						_redLightning.doCast(RED_LIGHTNING_SPEAR.getSkill());
-					}
-				}
-				
-				_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.HELIOS_PICKS_UP_THE_RED_LIGHTNING_SPEAR_AND_BEGINS_GATHERING_HIS_POWER, ExShowScreenMessage.TOP_CENTER, 10000, true));
-			}, 30000, 120000);
-			_leopoldTask = ThreadPool.scheduleAtFixedRate(() ->
-			{
-				int count = _bossZone.getPlayersInside().size();
-				if (count > 0)
-				{
-					Player randomPlayer = _bossZone.getPlayersInside().get(getRandom(count));
-					if (_leopold != null)
-					{
-						_leopold.setTarget(randomPlayer);
-						int rnd = getRandom(100);
-						if (rnd < 16)
-						{
-							_leopold.doCast(LEOPOLD_BOMB.getSkill());
-						}
-						else if (rnd < 32)
-						{
-							_leopold.doCast(LEOPOLD_PLASMA_BOMB.getSkill());
-						}
-						else if (rnd < 48)
-						{
-							_leopold.doCast(LEOPOLD_ENERGY_BOMB.getSkill());
-						}
-						else if (rnd < 64)
-						{
-							_leopold.doCast(LEOPOLD_MINI_GUN.getSkill());
-						}
-						else if (rnd < 80)
-						{
-							_leopold.doCast(LEOPOLD_SPRAY_SHOT.getSkill());
-						}
-						else
-						{
-							_leopold.doCast(LEOPOLD_HARPOON.getSkill());
-						}
-					}
-				}
-			}, 5000, 10000);
-		}
-		
-		if ((npc.getId() == HELIOS2) && !_stage2 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
-		{
-			_stage2 = true;
-			HELIOS_RAGE2.getSkill().applyEffects(_bossInstance, _bossInstance);
-		}
-		
-		if ((npc.getId() == HELIOS3) && !_activated)
-		{
-			_activated = true;
-			HELIOS_RAGE3.getSkill().applyEffects(_bossInstance, _bossInstance);
-			_leopoldTask = ThreadPool.scheduleAtFixedRate(() ->
-			{
-				int count = _bossZone.getPlayersInside().size();
-				if (count > 0)
-				{
-					Player randomPlayer = _bossZone.getPlayersInside().get(getRandom(count));
-					if (_leopold != null)
-					{
-						_leopold.setTarget(randomPlayer);
-						int rnd = getRandom(100);
-						if (rnd < 16)
-						{
-							_leopold.doCast(LEOPOLD_BOMB.getSkill());
-						}
-						else if (rnd < 32)
-						{
-							_leopold.doCast(LEOPOLD_PLASMA_BOMB.getSkill());
-						}
-						else if (rnd < 48)
-						{
-							_leopold.doCast(LEOPOLD_ENERGY_BOMB.getSkill());
-						}
-						else if (rnd < 64)
-						{
-							_leopold.doCast(LEOPOLD_MINI_GUN.getSkill());
-						}
-						else if (rnd < 80)
-						{
-							_leopold.doCast(LEOPOLD_SPRAY_SHOT.getSkill());
-						}
-						else
-						{
-							_leopold.doCast(LEOPOLD_HARPOON.getSkill());
-						}
-					}
-				}
-			}, 5000, 10000);
-		}
-		
-		if ((npc.getId() == HELIOS3) && !_helios80 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.8)))
-		{
-			_helios80 = true;
-			addSpawn(LEOPOLD_ORIGIN, LEOPOLD_ORIGIN_LOC, false, 0);
-			addSpawn(ENUMA_ELISH_ORIGIN, ENUMA_ELISH_ORIGIN_LOC, false, 0);
-			_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_KAMAEL_ORIGINS_ABOVE_THE_THRONE_OF_HELIOS_BEGIN_TO_SOAR, ExShowScreenMessage.TOP_CENTER, 10000, true));
-		}
-		else if ((npc.getId() == HELIOS3) && !_helios50 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
-		{
-			_helios50 = true;
-			HELIOS_RAGE4.getSkill().applyEffects(_bossInstance, _bossInstance);
-			_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.HELIOS_USES_THE_PRANARACH_SHIELD_OF_LIGHT_TO_MINIMIZE_DAMAGE, ExShowScreenMessage.TOP_CENTER, 10000, true));
-			_bossInstance.abortCast();
-			_bossInstance.doCast(PRANARACH.getSkill());
-		}
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		String htmltext = null;
 		switch (event)
 		{
 			case "unlock_helios":
@@ -352,7 +204,8 @@ public class Helios extends Script
 			}
 			case "beginning":
 			{
-				if (GrandBossManager.getInstance().getStatus(HELIOS3) == WAITING)
+				final int status = GrandBossManager.getInstance().getStatus(HELIOS3);
+				if (status == WAITING)
 				{
 					GrandBossManager.getInstance().setStatus(HELIOS3, FIGHTING);
 					_bossInstance = addSpawn(HELIOS1, HELIOS_SPAWN_LOC.getX(), HELIOS_SPAWN_LOC.getY(), HELIOS_SPAWN_LOC.getZ(), HELIOS_SPAWN_LOC.getHeading(), false, 0, false);
@@ -361,7 +214,7 @@ public class Helios extends Script
 						_minionSpawns.add(addSpawn(spawn.getNpcId(), spawn.getLocation()));
 					}
 					
-					startQuestTimer("resetRaid", HELIOS_RAID_DURATION * 60 * 60 * 1000, _bossInstance, null);
+					startScriptTimer("resetRaid", HELIOS_RAID_DURATION * 60 * 60 * 1000, _bossInstance);
 				}
 				break;
 			}
@@ -386,7 +239,7 @@ public class Helios extends Script
 					_minionSpawns.add(addSpawn(spawn.getNpcId(), spawn.getLocation()));
 				}
 				
-				startQuestTimer("spheresSpawn", 10000, null, null);
+				startScriptTimer("spheresSpawn", 10000);
 				break;
 			}
 			case "stage3":
@@ -394,7 +247,7 @@ public class Helios extends Script
 				_activated = false;
 				_bossInstance = addSpawn(HELIOS3, HELIOS_SPAWN_LOC.getX(), HELIOS_SPAWN_LOC.getY(), HELIOS_SPAWN_LOC.getZ(), HELIOS_SPAWN_LOC.getHeading(), false, 0, false);
 				_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.HELIOS_APPEARANCE_CHANGES_AND_HE_BEGINS_TO_GROW_STRONGER, ExShowScreenMessage.TOP_CENTER, 10000, true));
-				startQuestTimer("leopoldSpawn", 10000, null, null);
+				startScriptTimer("leopoldSpawn", 10000);
 				break;
 			}
 			case "spheresSpawn":
@@ -404,7 +257,7 @@ public class Helios extends Script
 				_blueLightning.setInvul(true);
 				_redLightning.setInvul(true);
 				_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_ENUMA_ELISH_SPEAR_ON_THE_THRONE_OF_HELIOS_IS_PREPARED_AND_PLACED_IN_POSITION, ExShowScreenMessage.TOP_CENTER, 10000, true));
-				startQuestTimer("protectorsSpawn", 10000, null, null);
+				startScriptTimer("protectorsSpawn", 10000);
 				break;
 			}
 			case "protectorsSpawn":
@@ -412,7 +265,7 @@ public class Helios extends Script
 				_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.MIMILLION_AND_MIMILLUS_APPEAR_IN_ORDER_TO_PROTECT_THE_ENUMA_ELISH_OF_RED_LIGHTNING_AND_THE_ENUMA_ELISH_OF_BLUE_LIGHTNING, ExShowScreenMessage.TOP_CENTER, 10000, true));
 				addSpawn(MIMILLION, MIMILLION_LOC, false, 0);
 				addSpawn(MIMILLUS, MIMILLUS_LOC, false, 0);
-				startQuestTimer("leopoldSpawn", 10000, null, null);
+				startScriptTimer("leopoldSpawn", 10000);
 				break;
 			}
 			case "leopoldSpawn":
@@ -421,11 +274,154 @@ public class Helios extends Script
 				_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SIEGE_CANNON_LEOPOLD_ON_THE_THRONE_OF_HELIOS_BEGINS_TO_PREPARE_TO_FIRE, ExShowScreenMessage.TOP_CENTER, 10000, true));
 				break;
 			}
+			case "AUDIENCE_DEBUFF":
+			{
+				_bossZone.getPlayersInside().forEach(zonePlayer -> AUDIENCE_DEBUFF.getSkill().applyEffects(zonePlayer, zonePlayer));
+				break;
+			}
+			case "BLUE_SPEAR":
+			{
+				final int count = _bossZone.getPlayersInside().size();
+				if (count > 0)
+				{
+					Player randomPlayer = _bossZone.getPlayersInside().get(getRandom(count));
+					if (_blueLightning != null)
+					{
+						_blueLightning.setTarget(randomPlayer);
+						_blueLightning.doCast(BLUE_LIGHTNING_SPEAR.getSkill());
+					}
+				}
+				
+				_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.HELIOS_PICKS_UP_THE_BLUE_LIGHTNING_SPEAR_AND_BEGINS_GATHERING_HIS_POWER, ExShowScreenMessage.TOP_CENTER, 10000, true));
+				break;
+			}
+			case "RED_SPEAR":
+			{
+				final int count = _bossZone.getPlayersInside().size();
+				if (count > 0)
+				{
+					Player randomPlayer = _bossZone.getPlayersInside().get(getRandom(count));
+					if (_redLightning != null)
+					{
+						_redLightning.setTarget(randomPlayer);
+						_redLightning.doCast(RED_LIGHTNING_SPEAR.getSkill());
+					}
+				}
+				
+				_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.HELIOS_PICKS_UP_THE_RED_LIGHTNING_SPEAR_AND_BEGINS_GATHERING_HIS_POWER, ExShowScreenMessage.TOP_CENTER, 10000, true));
+				break;
+			}
+			case "LEOPOLD_ATTACK":
+			{
+				final int count = _bossZone.getPlayersInside().size();
+				if (count > 0)
+				{
+					Player randomPlayer = _bossZone.getPlayersInside().get(getRandom(count));
+					if (_leopold != null)
+					{
+						_leopold.setTarget(randomPlayer);
+						int rnd = getRandom(100);
+						if (rnd < 16)
+						{
+							_leopold.doCast(LEOPOLD_BOMB.getSkill());
+						}
+						else if (rnd < 32)
+						{
+							_leopold.doCast(LEOPOLD_PLASMA_BOMB.getSkill());
+						}
+						else if (rnd < 48)
+						{
+							_leopold.doCast(LEOPOLD_ENERGY_BOMB.getSkill());
+						}
+						else if (rnd < 64)
+						{
+							_leopold.doCast(LEOPOLD_MINI_GUN.getSkill());
+						}
+						else if (rnd < 80)
+						{
+							_leopold.doCast(LEOPOLD_SPRAY_SHOT.getSkill());
+						}
+						else
+						{
+							_leopold.doCast(LEOPOLD_HARPOON.getSkill());
+						}
+					}
+				}
+				break;
+			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the health and ID of the target to trigger boss phases.<br>
+	 * It manages special effects, scheduled tasks, and world broadcasts based on damage events.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the target.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		final int npcId = npc.getId();
+		if ((npcId == HELIOS1) && !_announce)
+		{
+			_announce = true;
+			startScriptTimer("AUDIENCE_DEBUFF", 5000, 20000);
+			World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.THE_ADEN_WARRIORS_BEGIN_BATTLE_WITH_THE_GIANT_EMPEROR_HELIOS, ExShowScreenMessage.TOP_CENTER, 10000, true));
+		}
+		
+		if ((npcId == HELIOS1) && !_stage1 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
+		{
+			_stage1 = true;
+			HELIOS_RAGE1.getSkill().applyEffects(_bossInstance, _bossInstance);
+		}
+		
+		if ((npcId == HELIOS2) && !_activated)
+		{
+			_activated = true;
+			HELIOS_RAGE1.getSkill().applyEffects(_bossInstance, _bossInstance);
+			startScriptTimer("BLUE_SPEAR", 10000, 120000);
+			startScriptTimer("RED_SPEAR", 30000, 120000);
+			startScriptTimer("LEOPOLD_ATTACK", 5000, 10000);
+		}
+		
+		if ((npcId == HELIOS2) && !_stage2 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
+		{
+			_stage2 = true;
+			HELIOS_RAGE2.getSkill().applyEffects(_bossInstance, _bossInstance);
+		}
+		
+		if ((npcId == HELIOS3) && !_activated)
+		{
+			_activated = true;
+			HELIOS_RAGE3.getSkill().applyEffects(_bossInstance, _bossInstance);
+			startScriptTimer("LEOPOLD_ATTACK", 5000, 10000);
+		}
+		
+		if ((npcId == HELIOS3) && !_helios80 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.8)))
+		{
+			_helios80 = true;
+			addSpawn(LEOPOLD_ORIGIN, LEOPOLD_ORIGIN_LOC, false, 0);
+			addSpawn(ENUMA_ELISH_ORIGIN, ENUMA_ELISH_ORIGIN_LOC, false, 0);
+			_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_KAMAEL_ORIGINS_ABOVE_THE_THRONE_OF_HELIOS_BEGIN_TO_SOAR, ExShowScreenMessage.TOP_CENTER, 10000, true));
+		}
+		else if ((npcId == HELIOS3) && !_helios50 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
+		{
+			_helios50 = true;
+			HELIOS_RAGE4.getSkill().applyEffects(_bossInstance, _bossInstance);
+			_bossZone.broadcastPacket(new ExShowScreenMessage(NpcStringId.HELIOS_USES_THE_PRANARACH_SHIELD_OF_LIGHT_TO_MINIMIZE_DAMAGE, ExShowScreenMessage.TOP_CENTER, 10000, true));
+			_bossInstance.abortCast();
+			_bossInstance.doCast(PRANARACH.getSkill());
+		}
+	}
+	
+	/**
+	 * Cleans up the boss zone and active tasks.<br>
+	 * This method removes all {@code Npc} entities from the current zone.<br>
+	 * It also cancels and nullifies various scheduled tasks like spears and debuffs.
+	 */
 	private void clean()
 	{
 		_bossZone.getCharactersInside().forEach(mob ->
@@ -435,31 +431,20 @@ public class Helios extends Script
 				mob.deleteMe();
 			}
 		});
-		if (_blueSpearTask != null)
-		{
-			_blueSpearTask.cancel(true);
-			_blueSpearTask = null;
-		}
-		
-		if (_redSpearTask != null)
-		{
-			_redSpearTask.cancel(true);
-			_redSpearTask = null;
-		}
-		
-		if (_leopoldTask != null)
-		{
-			_leopoldTask.cancel(true);
-			_leopoldTask = null;
-		}
-		
-		if (_debuffTask != null)
-		{
-			_debuffTask.cancel(true);
-			_debuffTask = null;
-		}
+		cancelScriptTimers("BLUE_SPEAR");
+		cancelScriptTimers("RED_SPEAR");
+		cancelScriptTimers("LEOPOLD_ATTACK");
+		cancelScriptTimers("AUDIENCE_DEBUFF");
 	}
 	
+	/**
+	 * Handles the logic that occurs when an {@code Npc} is killed.<br>
+	 * This method triggers specific effects based on which NPC was defeated.<br>
+	 * It manages boss transitions, movie playback, and respawn timers.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -487,7 +472,7 @@ public class Helios extends Script
 			{
 				_bossInstance.deleteMe();
 				_bossZone.getPlayersInside().forEach(player -> playMovie(player, Movie.SC_HELIOS_TRANS_A));
-				startQuestTimer("stage2", 15000, null, null);
+				startScriptTimer("stage2", 15000);
 				break;
 			}
 			case HELIOS2:
@@ -499,7 +484,7 @@ public class Helios extends Script
 				}
 				
 				_bossZone.getPlayersInside().forEach(player -> playMovie(player, Movie.SC_HELIOS_TRANS_B));
-				startQuestTimer("stage3", 15000, null, null);
+				startScriptTimer("stage3", 15000);
 				break;
 			}
 			case HELIOS3:
@@ -515,12 +500,17 @@ public class Helios extends Script
 				final StatSet info = GrandBossManager.getInstance().getStatSet(HELIOS3);
 				info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 				GrandBossManager.getInstance().setStatSet(HELIOS3, info);
-				startQuestTimer("unlock_helios", respawnTime, null, null);
+				startScriptTimer("unlock_helios", respawnTime);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Helios} class.<br>
+	 * It initializes a new instance of the {@code Helios} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Helios();

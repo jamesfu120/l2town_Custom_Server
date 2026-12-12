@@ -22,17 +22,34 @@ import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if a creature is currently using an item of a specific slot type.<br>
+ * This condition verifies that the {@code Creature} has an active {@code Weapon} or other equipment in the required category.
  * @author NosBit
  */
 public class ConditionUsingSlotType extends Condition
 {
 	private final int _mask;
 	
+	/**
+	 * Creates a new {@code ConditionUsingSlotType} instance.<br>
+	 * This constructor sets the required slot type bitmask.
+	 * @param mask The integer bitmask representing the allowed slot types.
+	 */
 	public ConditionUsingSlotType(int mask)
 	{
 		_mask = mask;
 	}
 	
+	/**
+	 * Checks if the effector's active weapon matches a specific slot type.<br>
+	 * This method verifies that the {@code effector} is a player and has an active weapon.<br>
+	 * It then compares the weapon's body part mask against the internal {@code _mask}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if the weapon matches the required mask, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

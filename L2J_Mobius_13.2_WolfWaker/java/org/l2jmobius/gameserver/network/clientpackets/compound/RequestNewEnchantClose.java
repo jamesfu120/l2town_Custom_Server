@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.request.CompoundRequest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to close a new enchantment request.<br>
+ * It signals that the player has finished interacting with the enchantment interface.
  * @author UnAfraid
  */
 public class RequestNewEnchantClose extends ClientPacket

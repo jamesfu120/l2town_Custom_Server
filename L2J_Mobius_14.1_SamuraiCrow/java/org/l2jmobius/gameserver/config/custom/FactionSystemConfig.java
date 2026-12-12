@@ -24,7 +24,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * This class loads all the custom faction system related configurations.
+ * This class loads all configuration settings for the custom faction system.<br>
+ * It provides access to data used by {@code FactionSystem} to manage factions and their properties.
  * @author Mobius
  */
 public class FactionSystemConfig
@@ -49,6 +50,10 @@ public class FactionSystemConfig
 	public static boolean FACTION_BALANCE_ONLINE_PLAYERS;
 	public static int FACTION_BALANCE_PLAYER_EXCEED_LIMIT;
 	
+	/**
+	 * Loads the faction system settings from the configuration file.<br>
+	 * This method populates all static fields in {@code FactionSystemConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FACTION_SYSTEM_CONFIG_FILE);

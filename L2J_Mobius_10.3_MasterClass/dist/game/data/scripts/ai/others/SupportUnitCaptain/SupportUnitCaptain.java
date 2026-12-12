@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.clientpackets.RequestAcquireSkill;
 
 /**
- * Support Unit Captain AI.
+ * This class defines the artificial intelligence for the {@code SupportUnitCaptain} NPC.<br>
+ * It handles the specific behaviors and logic required for this unit type.
  * @author St3eT
  */
 public class SupportUnitCaptain extends Script
@@ -120,6 +121,10 @@ public class SupportUnitCaptain extends Script
 		10423, // Blue Talisman - Self-Destruction
 	};
 	
+	/**
+	 * Initializes the {@code SupportUnitCaptain} script.<br>
+	 * Registers the required NPCs and talk IDs for this script.
+	 */
 	private SupportUnitCaptain()
 	{
 		addStartNpc(UNIT_CAPTAIN);
@@ -127,6 +132,14 @@ public class SupportUnitCaptain extends Script
 		addFirstTalkId(UNIT_CAPTAIN);
 	}
 	
+	/**
+	 * Handles specific events for the Support Unit Captain NPC.<br>
+	 * It manages HTML responses, item rewards, and skill access based on clan ownership.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance interacting with the player.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML content or file name to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -270,6 +283,13 @@ public class SupportUnitCaptain extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Player} belongs to the clan that owns the fortress.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string containing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -277,6 +297,11 @@ public class SupportUnitCaptain extends Script
 		return ((player.getClan() != null) && (player.getClanId() == fortOwner)) ? "unitcaptain.html" : "unitcaptain-04.html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SupportUnitCaptain} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SupportUnitCaptain();

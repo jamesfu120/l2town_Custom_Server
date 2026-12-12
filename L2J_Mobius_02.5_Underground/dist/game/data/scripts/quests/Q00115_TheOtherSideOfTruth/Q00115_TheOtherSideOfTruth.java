@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00115_TheOtherSideOfTruth;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * The Other Side of Truth (115)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00115_TheOtherSideOfTruth extends Quest
 {
@@ -69,6 +73,11 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 		{
 			case "32020-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -153,8 +162,8 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 				{
 					if (hasQuestItems(player, PIECE_OF_TABLET))
 					{
-						giveAdena(player, 115673, true);
-						addExpAndSp(player, 493595, 40442);
+						giveAdena(player, 193350, true);
+						addExpAndSp(player, 956590, 229);
 						qs.exitQuest(false, true);
 						htmltext = "32020-25.html";
 					}
@@ -173,8 +182,8 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 				{
 					if (hasQuestItems(player, PIECE_OF_TABLET))
 					{
-						giveAdena(player, 115673, true);
-						addExpAndSp(player, 493595, 40442);
+						giveAdena(player, 193350, true);
+						addExpAndSp(player, 956590, 229);
 						qs.exitQuest(false, true);
 						htmltext = "32020-27.html";
 					}
@@ -213,13 +222,12 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 				{
 					case ICE_SCULPTURE1:
 					{
-						if (qs.isCond(7) && ((qs.getInt("ex") % 2) <= 1))
+						if (qs.isCond(7))
 						{
-							int ex = qs.getInt("ex");
-							if ((ex == 6) || (ex == 10) || (ex == 12))
+							final int ex = qs.getInt("ex");
+							if (((ex % 2) <= 1) && ((ex == 6) || (ex == 10) || (ex == 12)))
 							{
-								ex++;
-								qs.set("ex", ex);
+								qs.set("ex", ex + 1);
 								giveItems(player, PIECE_OF_TABLET, 1);
 								htmltext = event;
 							}
@@ -228,13 +236,12 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 					}
 					case ICE_SCULPTURE2:
 					{
-						if (qs.isCond(7) && ((qs.getInt("ex") % 4) <= 1))
+						if (qs.isCond(7))
 						{
-							int ex = qs.getInt("ex");
-							if ((ex == 5) || (ex == 9) || (ex == 12))
+							final int ex = qs.getInt("ex");
+							if (((ex % 4) <= 1) && ((ex == 5) || (ex == 9) || (ex == 12)))
 							{
-								ex += 2;
-								qs.set("ex", ex);
+								qs.set("ex", ex + 2);
 								giveItems(player, PIECE_OF_TABLET, 1);
 								htmltext = event;
 							}
@@ -243,13 +250,12 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 					}
 					case ICE_SCULPTURE3:
 					{
-						if (qs.isCond(7) && ((qs.getInt("ex") % 8) <= 3))
+						if (qs.isCond(7))
 						{
-							int ex = qs.getInt("ex");
-							if ((ex == 3) || (ex == 9) || (ex == 10))
+							final int ex = qs.getInt("ex");
+							if (((ex % 8) <= 3) && ((ex == 3) || (ex == 9) || (ex == 10)))
 							{
-								ex += 4;
-								qs.set("ex", ex);
+								qs.set("ex", ex + 4);
 								giveItems(player, PIECE_OF_TABLET, 1);
 								htmltext = event;
 							}
@@ -258,13 +264,12 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 					}
 					case ICE_SCULPTURE4:
 					{
-						if (qs.isCond(7) && (qs.getInt("ex") <= 7))
+						if (qs.isCond(7))
 						{
-							int ex = qs.getInt("ex");
-							if ((ex == 3) || (ex == 5) || (ex == 6))
+							final int ex = qs.getInt("ex");
+							if ((ex <= 7) && ((ex == 3) || (ex == 5) || (ex == 6)))
 							{
-								ex += 8;
-								qs.set("ex", ex);
+								qs.set("ex", ex + 8);
 								giveItems(player, PIECE_OF_TABLET, 1);
 								htmltext = event;
 							}
@@ -280,13 +285,12 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 				{
 					case ICE_SCULPTURE1:
 					{
-						if (qs.isCond(7) && ((qs.getInt("ex") % 2) <= 1))
+						if (qs.isCond(7))
 						{
-							int ex = qs.getInt("ex");
-							if ((ex == 6) || (ex == 10) || (ex == 12))
+							final int ex = qs.getInt("ex");
+							if (((ex % 2) <= 1) && ((ex == 6) || (ex == 10) || (ex == 12)))
 							{
-								ex++;
-								qs.set("ex", ex);
+								qs.set("ex", ex + 1);
 								htmltext = event;
 							}
 						}
@@ -294,13 +298,12 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 					}
 					case ICE_SCULPTURE2:
 					{
-						if (qs.isCond(7) && ((qs.getInt("ex") % 4) <= 1))
+						if (qs.isCond(7))
 						{
-							int ex = qs.getInt("ex");
-							if ((ex == 5) || (ex == 9) || (ex == 12))
+							final int ex = qs.getInt("ex");
+							if (((ex % 4) <= 1) && ((ex == 5) || (ex == 9) || (ex == 12)))
 							{
-								ex += 2;
-								qs.set("ex", ex);
+								qs.set("ex", ex + 2);
 								htmltext = event;
 							}
 						}
@@ -308,13 +311,12 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 					}
 					case ICE_SCULPTURE3:
 					{
-						if (qs.isCond(7) && ((qs.getInt("ex") % 8) <= 3))
+						if (qs.isCond(7))
 						{
-							int ex = qs.getInt("ex");
-							if ((ex == 3) || (ex == 9) || (ex == 12))
+							final int ex = qs.getInt("ex");
+							if (((ex % 8) <= 3) && ((ex == 3) || (ex == 9) || (ex == 12)))
 							{
-								ex += 4;
-								qs.set("ex", ex);
+								qs.set("ex", ex + 4);
 								htmltext = event;
 							}
 						}
@@ -322,13 +324,12 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 					}
 					case ICE_SCULPTURE4:
 					{
-						if (qs.isCond(7) && (qs.getInt("ex") <= 7))
+						if (qs.isCond(7))
 						{
-							int ex = qs.getInt("ex");
-							if ((ex == 3) || (ex == 5) || (ex == 6))
+							final int ex = qs.getInt("ex");
+							if ((ex <= 7) && ((ex == 3) || (ex == 5) || (ex == 6)))
 							{
-								ex += 8;
-								qs.set("ex", ex);
+								qs.set("ex", ex + 8);
 								htmltext = event;
 							}
 						}
@@ -480,8 +481,8 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 								}
 								else
 								{
-									giveAdena(player, 115673, true);
-									addExpAndSp(player, 493595, 40442);
+									giveAdena(player, 193350, true);
+									addExpAndSp(player, 956590, 229);
 									qs.exitQuest(false, true);
 									htmltext = "32020-30.html";
 								}
@@ -571,9 +572,9 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 						{
 							case 7:
 							{
-								if ((qs.getInt("ex") % 2) <= 1)
+								final int ex = qs.getInt("ex");
+								if ((ex % 2) <= 1)
 								{
-									int ex = qs.getInt("ex");
 									if ((ex == 6) || (ex == 10) || (ex == 12))
 									{
 										htmltext = "32021-01.html";
@@ -584,8 +585,7 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 									}
 									else
 									{
-										ex++;
-										qs.set("ex", ex);
+										qs.set("ex", ex + 1);
 										htmltext = "32021-07.html";
 									}
 								}
@@ -622,9 +622,9 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 						{
 							case 7:
 							{
-								if ((qs.getInt("ex") % 4) <= 1)
+								final int ex = qs.getInt("ex");
+								if ((ex % 4) <= 1)
 								{
-									int ex = qs.getInt("ex");
 									if ((ex == 5) || (ex == 9) || (ex == 12))
 									{
 										htmltext = "32021-01.html";
@@ -635,8 +635,7 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 									}
 									else
 									{
-										ex += 2;
-										qs.set("ex", ex);
+										qs.set("ex", ex + 2);
 										htmltext = "32021-07.html";
 									}
 								}
@@ -673,9 +672,9 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 						{
 							case 7:
 							{
-								if ((qs.getInt("ex") % 8) <= 3)
+								final int ex = qs.getInt("ex");
+								if ((ex % 8) <= 3)
 								{
-									int ex = qs.getInt("ex");
 									if ((ex == 3) || (ex == 9) || (ex == 10))
 									{
 										htmltext = "32021-01.html";
@@ -686,8 +685,7 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 									}
 									else
 									{
-										ex += 4;
-										qs.set("ex", ex);
+										qs.set("ex", ex + 4);
 										htmltext = "32021-07.html";
 									}
 								}
@@ -724,9 +722,9 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 						{
 							case 7:
 							{
-								if (qs.getInt("ex") <= 7)
+								final int ex = qs.getInt("ex");
+								if (ex <= 7)
 								{
-									int ex = qs.getInt("ex");
 									if ((ex == 3) || (ex == 5) || (ex == 6))
 									{
 										htmltext = "32021-01.html";
@@ -737,8 +735,7 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 									}
 									else
 									{
-										ex += 8;
-										qs.set("ex", ex);
+										qs.set("ex", ex + 8);
 										htmltext = "32021-07.html";
 									}
 								}

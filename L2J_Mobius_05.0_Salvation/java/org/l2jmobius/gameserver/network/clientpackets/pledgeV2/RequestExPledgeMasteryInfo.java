@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMasteryInfo;
 
 /**
+ * This packet is sent by the client to request mastery information for an experience pledge.<br>
+ * It allows the client to retrieve specific details regarding {@code ExPledgeMasteryInfo}.
  * @author Mobius
  */
 public class RequestExPledgeMasteryInfo extends ClientPacket

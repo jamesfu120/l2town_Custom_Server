@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameRequestReady;
 import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameTeamList;
 
 /**
- * Handys Block Checker Event AI.
+ * This class handles the artificial intelligence for the Handys Block Checker event.<br>
+ * It manages the logic required to run the event script.
  * @authors BiggBoss, Gigiikun
  */
 public class HandysBlockCheckerEvent extends Script
@@ -39,12 +40,25 @@ public class HandysBlockCheckerEvent extends Script
 	private static final int A_MANAGER_3 = 32523;
 	private static final int A_MANAGER_4 = 32524;
 	
+	/**
+	 * Initializes the {@code HandysBlockCheckerEvent} script.<br>
+	 * It registers the required first talk IDs.<br>
+	 * It starts the participant queue in {@code HandysBlockCheckerManager}.
+	 */
 	public HandysBlockCheckerEvent()
 	{
 		addFirstTalkId(A_MANAGER_1, A_MANAGER_2, A_MANAGER_3, A_MANAGER_4);
 		HandysBlockCheckerManager.getInstance().startUpParticipantsQueue();
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the arena is full or currently being prepared.<br>
+	 * If available, it adds the player to the arena and updates the game state.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Returns {@code null} after processing the logic.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -81,11 +95,24 @@ public class HandysBlockCheckerEvent extends Script
 		return null;
 	}
 	
+	/**
+	 * Checks if a specific arena has reached its maximum capacity.<br>
+	 * It returns {@code true} if there are exactly 12 players in the arena.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param arena The unique identifier for the arena to check.
+	 * @return {@code true} if the arena is full, {@code false} otherwise.
+	 */
 	private boolean eventIsFull(int arena)
 	{
 		return HandysBlockCheckerManager.getInstance().getHolder(arena).getAllPlayers().size() == 12;
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It checks if the block checker event is enabled in {@code GeneralConfig}.<br>
+	 * If enabled, it initializes a new {@code HandysBlockCheckerEvent} instance.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		if (GeneralConfig.ENABLE_BLOCK_CHECKER_EVENT)

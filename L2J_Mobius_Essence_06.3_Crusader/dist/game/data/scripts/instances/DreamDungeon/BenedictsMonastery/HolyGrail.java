@@ -26,17 +26,32 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the logic for the {@code HolyGrail} object within the Benedicts Monastery instance.<br>
+ * This script manages player interactions and specific behaviors associated with this item.
  * @author Index
  */
 public class HolyGrail extends Script
 {
 	private static final int HOLY_GRAIL = 18674;
 	
+	/**
+	 * This is a private constructor for the {@code HolyGrail} class.<br>
+	 * It initializes the script by registering the first talk ID.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private HolyGrail()
 	{
 		addFirstTalkId(HOLY_GRAIL);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the current instance is the correct dungeon zone.<br>
+	 * It updates the instance status to start the boss fight if required.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The result of the base {@code onFirstTalk} method call.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -54,6 +69,11 @@ public class HolyGrail extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code HolyGrail} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HolyGrail();

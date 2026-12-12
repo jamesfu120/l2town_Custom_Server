@@ -56,6 +56,7 @@
 		<set name="price" val="5000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37545" name="Large Snowball" type="EtcItem">
 		<!-- Obtained from Large Squash. They say it brings good luck. Can be sold in any store or given to Aden Reconstruction Society. -->
@@ -64,6 +65,7 @@
 		<set name="price" val="30000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37546" name="Rudolf's Gift 2015" additionalName="Lv. 1" type="EtcItem">
 		<!-- Santa's Reward. Inside there is Snowy Squash Nectar (10 pcs.). Will be removed after the event is over. -->
@@ -74,6 +76,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37543" min="10" max="10" chance="100" /> <!-- Snowy Squash Nectar -->
 		</capsuled_items>
@@ -87,6 +90,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37543" min="15" max="15" chance="100" /> <!-- Snowy Squash Nectar -->
 		</capsuled_items>
@@ -100,6 +104,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37543" min="25" max="25" chance="100" /> <!-- Snowy Squash Nectar -->
 		</capsuled_items>
@@ -113,6 +118,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37543" min="60" max="60" chance="100" /> <!-- Snowy Squash Nectar -->
 		</capsuled_items>
@@ -124,6 +130,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37551" name="Christmas Present" type="EtcItem">
 		<!-- Double-click to acquire one of the following: Bottle of Orfen's Soul, Bottle of Frintezza's Soul, Bottle of Queen Ant's Soul, or Bottle of Baium's Soul. -->
@@ -133,6 +140,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37552" name="Snowy Squash Seed" type="EtcItem">
 		<!-- Double-click to have a Snowy Young Squash appear. -->

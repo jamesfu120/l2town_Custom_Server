@@ -66,7 +66,6 @@ import org.l2jmobius.gameserver.mechanics.events.listeners.AbstractEventListener
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.mechanics.script.Event;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
@@ -82,7 +81,8 @@ import org.l2jmobius.gameserver.util.MapUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Team vs Team event.
+ * Manages the logic for a Team vs Team (TvT) competitive event.<br>
+ * This class handles the mechanics, rules, and progression of matches between opposing groups.
  * @author Mobius
  */
 public class TvT extends Event
@@ -154,71 +154,32 @@ public class TvT extends Event
 	private static Npc MANAGER_NPC_INSTANCE = null;
 	private static boolean TEAM_FORFEIT = false;
 	
+	/**
+	 * Private constructor for the {@code TvT} class.<br>
+	 * It initializes required talk IDs and zone IDs.<br>
+	 * It also calls {@code loadConfig()} to prepare the system.
+	 */
 	private TvT()
 	{
 		addTalkId(MANAGER);
 		addFirstTalkId(MANAGER);
-		addExitZoneId(BLUE_PEACE_ZONE.getId(), RED_PEACE_ZONE.getId());
-		addEnterZoneId(BLUE_PEACE_ZONE.getId(), RED_PEACE_ZONE.getId());
+		final int BLUE_PEACE_ZONEId = BLUE_PEACE_ZONE.getId();
+		final int RED_PEACE_ZONEId = RED_PEACE_ZONE.getId();
+		addExitZoneId(BLUE_PEACE_ZONEId, RED_PEACE_ZONEId);
+		addEnterZoneId(BLUE_PEACE_ZONEId, RED_PEACE_ZONEId);
 		
 		loadConfig();
 	}
 	
-	private void loadConfig()
-	{
-		new IXmlReader()
-		{
-			@Override
-			public void load()
-			{
-				parseDatapackFile(HTML_PATH + "config.xml");
-			}
-			
-			@Override
-			public void parseDocument(Document document, File file)
-			{
-				final AtomicInteger count = new AtomicInteger(0);
-				forEach(document, "event", eventNode ->
-				{
-					final StatSet att = new StatSet(parseAttributes(eventNode));
-					final String name = att.getString("name");
-					for (Node node = document.getDocumentElement().getFirstChild(); node != null; node = node.getNextSibling())
-					{
-						switch (node.getNodeName())
-						{
-							case "schedule":
-							{
-								final StatSet attributes = new StatSet(parseAttributes(node));
-								final String pattern = attributes.getString("pattern");
-								final SchedulingPattern schedulingPattern = new SchedulingPattern(pattern);
-								final StatSet params = new StatSet();
-								params.set("Name", name);
-								params.set("SchedulingPattern", pattern);
-								final long delay = schedulingPattern.getDelayToNextFromNow();
-								getTimers().addTimer("Schedule" + count.incrementAndGet(), params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
-								break;
-							}
-						}
-					}
-				});
-			}
-		}.load();
-	}
-	
-	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
-	{
-		if (event.startsWith("Schedule"))
-		{
-			eventStart(null);
-			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
-			final long delay = schedulingPattern.getDelayToNextFromNow();
-			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
-		}
-	}
-	
+	/**
+	 * Handles specific events for the Team Vs Team event.<br>
+	 * It processes actions like registration, teleportation, and buffing.<br>
+	 * Returns a {@code String} representing the HTML file to display to the player.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing the filename for the UI, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{ // Event not participating, no starting or started return null.
@@ -306,6 +267,39 @@ public class TvT extends Event
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles events triggered by the game timer.<br>
+	 * This method checks if an event should be scheduled based on its name.<br>
+	 * It calculates the delay and adds it to the internal timer system.
+	 * @param event The unique identifier for the timer event.
+	 * @param params A {@code StatSet} containing configuration data like patterns and names.
+	 * @param npc The {@code Npc} associated with this event, if any.
+	 * @param player The {@code Player} associated with this event, if any.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("Schedule"))
+		{
+			eventStart(null);
+			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
+			final long delay = schedulingPattern.getDelayToNextFromNow();
+			startScriptTimer(event, params, delay + 5000); // Added 5 seconds to prevent overlapping.
+			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+		}
+		
+		if (!IS_PARTICIPATING() && !IS_STARTING() && !IS_STARTED())
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "TeleportToArena":
 			{
 				// Set state to STARTING.
@@ -335,7 +329,7 @@ public class TvT extends Event
 					
 					// Set state INACTIVE
 					setState(EventState.INACTIVE);
-					return null;
+					return;
 				}
 				
 				// Create the instance.
@@ -465,12 +459,12 @@ public class TvT extends Event
 				PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.INITIALIZE, MapUtil.sortByValue(PLAYER_SCORES, true)));
 				
 				// Schedule start.
-				startQuestTimer("5", (WAIT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (WAIT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (WAIT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (WAIT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (WAIT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("StartFight", WAIT_TIME * 60000, null, null);
+				startScriptTimer("5", (WAIT_TIME * 60000) - 5000);
+				startScriptTimer("4", (WAIT_TIME * 60000) - 4000);
+				startScriptTimer("3", (WAIT_TIME * 60000) - 3000);
+				startScriptTimer("2", (WAIT_TIME * 60000) - 2000);
+				startScriptTimer("1", (WAIT_TIME * 60000) - 1000);
+				startScriptTimer("StartFight", WAIT_TIME * 60000);
 				break;
 			}
 			case "StartFight":
@@ -492,17 +486,17 @@ public class TvT extends Event
 				broadcastScreenMessageWithEffect("The fight has began!", 5);
 				
 				// Schedule finish.
-				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000, null, null);
-				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000, null, null);
-				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000, null, null);
-				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000, null, null);
-				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000, null, null);
-				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("EndFight", FIGHT_TIME * 60000, null, null);
+				startScriptTimer("10", (FIGHT_TIME * 60000) - 10000);
+				startScriptTimer("9", (FIGHT_TIME * 60000) - 9000);
+				startScriptTimer("8", (FIGHT_TIME * 60000) - 8000);
+				startScriptTimer("7", (FIGHT_TIME * 60000) - 7000);
+				startScriptTimer("6", (FIGHT_TIME * 60000) - 6000);
+				startScriptTimer("5", (FIGHT_TIME * 60000) - 5000);
+				startScriptTimer("4", (FIGHT_TIME * 60000) - 4000);
+				startScriptTimer("3", (FIGHT_TIME * 60000) - 3000);
+				startScriptTimer("2", (FIGHT_TIME * 60000) - 2000);
+				startScriptTimer("1", (FIGHT_TIME * 60000) - 1000);
+				startScriptTimer("EndFight", FIGHT_TIME * 60000);
 				break;
 			}
 			case "EndFight":
@@ -591,8 +585,8 @@ public class TvT extends Event
 					}
 				}
 				
-				startQuestTimer("ScoreBoard", 3500, null, null);
-				startQuestTimer("TeleportOut", 7000, null, null);
+				startScriptTimer("ScoreBoard", 3500);
+				startScriptTimer("TeleportOut", 7000);
 				break;
 			}
 			case "ScoreBoard":
@@ -747,10 +741,63 @@ public class TvT extends Event
 			final int minutesLeft = Integer.parseInt(event.split(":")[1]);
 			World.broadcastToAllOnlinePlayers("TvT Event: Registration opened for " + minutesLeft + " minutes.");
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Loads the configuration from the XML file.<br>
+	 * This method parses the event data and schedules them based on their patterns.<br>
+	 * It initializes the timers for all events defined in the config.
+	 */
+	private void loadConfig()
+	{
+		new IXmlReader()
+		{
+			@Override
+			public void load()
+			{
+				parseDatapackFile(HTML_PATH + "config.xml");
+			}
+			
+			@Override
+			public void parseDocument(Document document, File file)
+			{
+				final AtomicInteger count = new AtomicInteger(0);
+				forEach(document, "event", eventNode ->
+				{
+					final StatSet att = new StatSet(parseAttributes(eventNode));
+					final String name = att.getString("name");
+					for (Node node = document.getDocumentElement().getFirstChild(); node != null; node = node.getNextSibling())
+					{
+						switch (node.getNodeName())
+						{
+							case "schedule":
+							{
+								final StatSet attributes = new StatSet(parseAttributes(node));
+								final String pattern = attributes.getString("pattern");
+								final SchedulingPattern schedulingPattern = new SchedulingPattern(pattern);
+								final StatSet params = new StatSet();
+								params.set("Name", name);
+								params.set("SchedulingPattern", pattern);
+								final long delay = schedulingPattern.getDelayToNextFromNow();
+								startScriptTimer("Schedule" + count.incrementAndGet(), params, delay + 5000); // Added 5 seconds to prevent overlapping.
+								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+								break;
+							}
+						}
+					}
+				});
+			}
+		}.load();
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It checks if the player is registered and returns the appropriate HTML file.<br>
+	 * If the player is not participating, it returns {@code null}.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML file to display, or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -769,15 +816,23 @@ public class TvT extends Event
 				return "manager-buffheal.html";
 			}
 			
-			startQuestTimer("manager-cancel", 5, npc, player);
+			startScriptTimer("manager-cancel", 5, npc, player);
 			return "manager-cancel.html";
 		}
 		
 		// Player is not registered.
-		startQuestTimer("manager-register", 5, npc, player);
+		startScriptTimer("manager-register", 5, npc, player);
 		return "manager-register.html";
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a player participating in an event.<br>
+	 * Players are teleported back if they enter enemy peace zones.<br>
+	 * Activity timers are reset for players entering their own team's peace zones.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -810,6 +865,13 @@ public class TvT extends Event
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player} participating in an event.<br>
+	 * It cancels specific quest timers and removes the ghost walking effect for that player.
+	 * @param creature The {@code Creature} that exited the zone.
+	 * @param zone The {@code ZoneType} that was exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -818,8 +880,9 @@ public class TvT extends Event
 			final Player player = creature.asPlayer();
 			if (player.isOnEvent())
 			{
-				cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-				cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
+				final int objectId = player.getObjectId();
+				cancelScriptTimer("KickPlayer" + objectId, player);
+				cancelScriptTimer("KickPlayerWarning" + objectId, player);
 				
 				// Removed invulnerability shield.
 				if (player.isAffectedBySkill(GHOST_WALKING))
@@ -830,6 +893,13 @@ public class TvT extends Event
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} meets all requirements to join the event.<br>
+	 * It validates level, inventory weight, and current status like flying or dueling.<br>
+	 * The method returns {@code false} if any condition is not met.
+	 * @param player The {@code Player} to check for registration eligibility.
+	 * @return {@code true} if the player can register, otherwise {@code false}.
+	 */
 	private boolean canRegister(Player player)
 	{
 		if (PLAYER_LIST.contains(player))
@@ -838,13 +908,14 @@ public class TvT extends Event
 			return false;
 		}
 		
-		if (player.getLevel() < MINIMUM_PARTICIPANT_LEVEL)
+		final int level = player.getLevel();
+		if (level < MINIMUM_PARTICIPANT_LEVEL)
 		{
 			player.sendMessage("Your level is too low to participate.");
 			return false;
 		}
 		
-		if (player.getLevel() > MAXIMUM_PARTICIPANT_LEVEL)
+		if (level > MAXIMUM_PARTICIPANT_LEVEL)
 		{
 			player.sendMessage("Your level is too high to participate.");
 			return false;
@@ -927,36 +998,75 @@ public class TvT extends Event
 		return true;
 	}
 	
+	/**
+	 * Sends a message to the player's screen.<br>
+	 * The message appears in the center of the top area.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param message The text content to display on the screen.
+	 * @param duration The time in seconds for which the message should be visible.
+	 */
 	private void sendScreenMessage(Player player, String message, int duration)
 	{
 		player.sendPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, false));
 	}
 	
+	/**
+	 * Sends a message to the center of the screen for all players in {@code PVP_WORLD}.<br>
+	 * The message will be displayed for a specific amount of time.
+	 * @param message The text content to display on the screen.
+	 * @param duration The time in seconds that the message should remain visible.
+	 */
 	private void broadcastScreenMessage(String message, int duration)
 	{
 		PVP_WORLD.broadcastPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, false));
 	}
 	
+	/**
+	 * Sends a visual message to all players in the {@code PVP_WORLD}.<br>
+	 * This method includes a special visual effect.
+	 * @param message The text content to display on the screen.
+	 * @param duration The time in seconds that the message should remain visible.
+	 */
 	private void broadcastScreenMessageWithEffect(String message, int duration)
 	{
 		PVP_WORLD.broadcastPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, true));
 	}
 	
+	/**
+	 * Sends a score update message to all players in the world.<br>
+	 * This method displays the current scores for both teams on the screen.<br>
+	 * The message appears at the bottom right for 15000 milliseconds.
+	 */
 	private void broadcastScoreMessage()
 	{
 		PVP_WORLD.broadcastPacket(new ExShowScreenMessage("Blue: " + BLUE_SCORE + " - Red: " + RED_SCORE, ExShowScreenMessage.BOTTOM_RIGHT, 15000, 0, true, false));
 	}
 	
+	/**
+	 * Registers a listener for the {@code ON_PLAYER_LOGOUT} event.<br>
+	 * This ensures that {@code onPlayerLogout} is called when the player leaves.
+	 * @param player The {@code Player} to attach the listener to.
+	 */
 	private void addLogoutListener(Player player)
 	{
 		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
 	}
 	
+	/**
+	 * Registers a listener to track when the specified player dies.<br>
+	 * This allows the system to trigger {@code onPlayerDeath} logic.
+	 * @param player The {@code Player} instance to monitor.
+	 */
 	private void addDeathListener(Player player)
 	{
 		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, (OnCreatureDeath event) -> onPlayerDeath(event), this));
 	}
 	
+	/**
+	 * Removes the event listeners associated with this class from a specific player.<br>
+	 * It unregisters listeners for both {@code ON_PLAYER_LOGOUT} and {@code ON_CREATURE_DEATH} events.
+	 * @param player The {@code Player} object to remove listeners from.
+	 */
 	private void removeListeners(Player player)
 	{
 		for (AbstractEventListener listener : player.getListeners(EventType.ON_PLAYER_LOGOUT))
@@ -976,32 +1086,50 @@ public class TvT extends Event
 		}
 	}
 	
+	/**
+	 * Resets the activity timers for a specific {@code Player}.<br>
+	 * This method cancels existing kick and warning timers.<br>
+	 * It then restarts them based on current inactivity settings.
+	 * @param player The {@code Player} whose timers need to be reset.
+	 */
 	private void resetActivityTimers(Player player)
 	{
-		cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-		cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
-		startQuestTimer("KickPlayer" + player.getObjectId(), IS_STARTED() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 60000), null, player);
-		startQuestTimer("KickPlayerWarning" + player.getObjectId(), IS_STARTED() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 60000), null, player);
+		final int objectId = player.getObjectId();
+		cancelScriptTimer("KickPlayer" + objectId, player);
+		cancelScriptTimer("KickPlayerWarning" + objectId, player);
+		startScriptTimer("KickPlayer" + objectId, IS_STARTED() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 60000), player);
+		startScriptTimer("KickPlayerWarning" + objectId, IS_STARTED() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 60000), player);
 	}
 	
+	/**
+	 * Handles the logic for when a team forfeits the match.<br>
+	 * Sets the {@code TEAM_FORFEIT} flag to {@code true}.<br>
+	 * Cancels all active countdown timers and starts the final end fight timer.<br>
+	 * Broadcasts a forfeit message to all players.
+	 */
 	private void manageForfeit()
 	{
 		TEAM_FORFEIT = true;
-		cancelQuestTimer("10", null, null);
-		cancelQuestTimer("9", null, null);
-		cancelQuestTimer("8", null, null);
-		cancelQuestTimer("7", null, null);
-		cancelQuestTimer("6", null, null);
-		cancelQuestTimer("5", null, null);
-		cancelQuestTimer("4", null, null);
-		cancelQuestTimer("3", null, null);
-		cancelQuestTimer("2", null, null);
-		cancelQuestTimer("1", null, null);
-		cancelQuestTimer("EndFight", null, null);
-		startQuestTimer("EndFight", 10000, null, null);
+		cancelScriptTimer("10");
+		cancelScriptTimer("9");
+		cancelScriptTimer("8");
+		cancelScriptTimer("7");
+		cancelScriptTimer("6");
+		cancelScriptTimer("5");
+		cancelScriptTimer("4");
+		cancelScriptTimer("3");
+		cancelScriptTimer("2");
+		cancelScriptTimer("1");
+		startScriptTimer("EndFight", 10000);
 		broadcastScreenMessageWithEffect("Enemy team forfeit!", 7);
 	}
 	
+	/**
+	 * Handles the logic when a player logs out of the game.<br>
+	 * This method removes the player from all active team lists and scores.<br>
+	 * It also checks if the remaining players trigger a forfeit condition.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	private void onPlayerLogout(OnPlayerLogout event)
 	{
@@ -1019,13 +1147,22 @@ public class TvT extends Event
 		}
 		
 		// Manage forfeit.
-		if ((BLUE_TEAM.isEmpty() && !RED_TEAM.isEmpty()) || //
-			(RED_TEAM.isEmpty() && !BLUE_TEAM.isEmpty()))
+		final boolean blueTeamEmpty = BLUE_TEAM.isEmpty();
+		final boolean redTeamEmpty = RED_TEAM.isEmpty();
+		if ((blueTeamEmpty && !redTeamEmpty) || //
+			(redTeamEmpty && !blueTeamEmpty))
 		{
 			manageForfeit();
 		}
 	}
 	
+	/**
+	 * This method handles the logic when a player dies during a match.<br>
+	 * It checks if the kill was between opposing teams.<br>
+	 * If it was a valid team kill, it updates the scores and broadcasts the results.<br>
+	 * It also starts a resurrection timer for the killed player.
+	 * @param event The {@code OnCreatureDeath} event containing the attacker and target information.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	public void onPlayerDeath(OnCreatureDeath event)
 	{
@@ -1033,9 +1170,11 @@ public class TvT extends Event
 		{
 			final Player killedPlayer = event.getTarget().asPlayer();
 			final Player killer = event.getAttacker().asPlayer();
+			final Team killerTeam = killer.getTeam();
+			final Team killedTeam = killedPlayer.getTeam();
 			
 			// Confirm Blue team kill.
-			if ((killer.getTeam() == Team.BLUE) && (killedPlayer.getTeam() == Team.RED))
+			if ((killerTeam == Team.BLUE) && (killedTeam == Team.RED))
 			{
 				PLAYER_SCORES.put(killer, PLAYER_SCORES.get(killer) + 1);
 				BLUE_SCORE++;
@@ -1044,7 +1183,7 @@ public class TvT extends Event
 			}
 			
 			// Confirm Red team kill.
-			if ((killer.getTeam() == Team.RED) && (killedPlayer.getTeam() == Team.BLUE))
+			if ((killerTeam == Team.RED) && (killedTeam == Team.BLUE))
 			{
 				PLAYER_SCORES.put(killer, PLAYER_SCORES.get(killer) + 1);
 				RED_SCORE++;
@@ -1053,10 +1192,18 @@ public class TvT extends Event
 			}
 			
 			// Auto release after 10 seconds.
-			startQuestTimer("ResurrectPlayer", 10000, null, killedPlayer);
+			startScriptTimer("ResurrectPlayer", 10000, killedPlayer);
 		}
 	}
 	
+	/**
+	 * Starts the Team Vs Team event.<br>
+	 * This method sets the state to {@code PARTICIPATING}.<br>
+	 * It clears previous timers and player data.<br>
+	 * It spawns the manager NPC and starts the registration timer.
+	 * @param eventMaker The {@code Player} who initiated the event start.
+	 * @return {@code true} if the event started successfully.
+	 */
 	@Override
 	public boolean eventStart(Player eventMaker)
 	{
@@ -1064,13 +1211,7 @@ public class TvT extends Event
 		setState(EventState.PARTICIPATING);
 		
 		// Cancel timers. (In case event started immediately after another event was canceled.).
-		for (List<QuestTimer> timers : getQuestTimers().values())
-		{
-			for (QuestTimer timer : timers)
-			{
-				timer.cancel();
-			}
-		}
+		cancelAllScriptTimers();
 		
 		// Register the event at AntiFeedManager and clean it for just in case if the event is already registered.
 		if (DualboxCheckConfig.DUALBOX_CHECK_MAX_L2EVENT_PARTICIPANTS_PER_IP > 0)
@@ -1087,7 +1228,7 @@ public class TvT extends Event
 		
 		// Spawn event manager.
 		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000);
-		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000, null, null);
+		startScriptTimer("TeleportToArena", REGISTRATION_TIME * 60000);
 		
 		// Send message to players.
 		World.broadcastToAllOnlinePlayers("TvT Event: Registration opened for " + REGISTRATION_TIME + " minutes.");
@@ -1101,13 +1242,19 @@ public class TvT extends Event
 			if (REGISTRATION_TIME > warn)
 			{
 				final long delay = (REGISTRATION_TIME - warn) * 60000L;
-				startQuestTimer("RegistrationWarn:" + warn, delay, null, null);
+				startScriptTimer("RegistrationWarn:" + warn, delay);
 			}
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Stops the current event and cleans up all resources.<br>
+	 * This method deletes the manager NPC and cancels all active timers.<br>
+	 * It also resets participant statuses and destroys the PVP world.
+	 * @return {@code true} if the event was successfully stopped.
+	 */
 	@Override
 	public boolean eventStop()
 	{
@@ -1115,13 +1262,7 @@ public class TvT extends Event
 		MANAGER_NPC_INSTANCE.deleteMe();
 		
 		// Cancel timers.
-		for (List<QuestTimer> timers : getQuestTimers().values())
-		{
-			for (QuestTimer timer : timers)
-			{
-				timer.cancel();
-			}
-		}
+		cancelAllScriptTimers();
 		
 		// Remove participants.
 		for (Player participant : PLAYER_LIST)
@@ -1166,8 +1307,9 @@ public class TvT extends Event
 	}
 	
 	/**
-	 * Sets the CtF Event state.
-	 * @param state as EventState
+	 * Updates the current state of the event.<br>
+	 * This method uses a synchronized block to ensure thread safety.
+	 * @param state The new {@code EventState} to set.
 	 */
 	public static void setState(EventState state)
 	{
@@ -1178,8 +1320,9 @@ public class TvT extends Event
 	}
 	
 	/**
-	 * Is CtF Event inactive
-	 * @return true if event is inactive(waiting for next event cycle), otherwise false
+	 * Checks if the current event state is inactive.<br>
+	 * This method returns {@code true} if the status is {@code INACTIVE}.
+	 * @return {@code true} if the event is inactive, {@code false} otherwise.
 	 */
 	public static boolean IS_INACTIVE()
 	{
@@ -1193,8 +1336,10 @@ public class TvT extends Event
 	}
 	
 	/**
-	 * Is CtF Event in participation.
-	 * @return true if event is in participation progress, otherwise false
+	 * Checks if the current event state is active.<br>
+	 * This method returns {@code true} if players are currently participating in the event.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if participating, {@code false} otherwise.
 	 */
 	public static boolean IS_PARTICIPATING()
 	{
@@ -1208,8 +1353,9 @@ public class TvT extends Event
 	}
 	
 	/**
-	 * Is CtF Event starting
-	 * @return true if event is starting up(setting up fighting spot, teleport players etc.), otherwise false
+	 * Checks if the event is currently in the starting phase.<br>
+	 * This method accesses the internal state to verify if it matches {@code EventState.STARTING}.
+	 * @return {@code true} if the event is starting, {@code false} otherwise.
 	 */
 	public static boolean IS_STARTING()
 	{
@@ -1223,8 +1369,10 @@ public class TvT extends Event
 	}
 	
 	/**
-	 * Is CtF Event started?
-	 * @return true if event is started, otherwise false
+	 * Checks if the event has currently started.<br>
+	 * This method returns {@code true} if the state is {@code STARTED}.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if the event is active, {@code false} if it is not.
 	 */
 	public static boolean IS_STARTED()
 	{
@@ -1237,12 +1385,24 @@ public class TvT extends Event
 		return isStarted;
 	}
 	
+	/**
+	 * Checks if a specific player is allowed to bypass an event.<br>
+	 * This method currently always returns {@code false}.
+	 * @param player The {@code Player} object to check.
+	 * @param bypass The name of the bypass to verify.
+	 * @return {@code false} for all requests.
+	 */
 	@Override
 	public boolean eventBypass(Player player, String bypass)
 	{
 		return false;
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It initializes the {@code TvT} class to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TvT();

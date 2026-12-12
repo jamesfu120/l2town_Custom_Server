@@ -21,7 +21,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -29,29 +29,49 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dam Over Time effect implementation.
+ * This class handles the Damage Over Time (DoT) effect logic.<br>
+ * It applies periodic damage to a target creature over a specified duration.
  */
 public class DamOverTime extends AbstractEffect
 {
 	private final boolean _canKill;
 	private final double _power;
 	
-	public DamOverTime(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code DamOverTime} effect.<br>
+	 * This constructor initializes the damage over time logic with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public DamOverTime(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_canKill = params.getBoolean("canKill", false);
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for damage over time.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DMG_OVER_TIME;
 	}
 	
+	/**
+	 * Handles the periodic damage logic for a Damage Over Time effect.<br>
+	 * It checks if the target is alive before applying damage.<br>
+	 * It ensures that non-lethal skills do not kill the target by capping the damage.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the skill is a toggle, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead())
 		{
@@ -59,7 +79,8 @@ public class DamOverTime extends AbstractEffect
 		}
 		
 		double damage = _power * getTicksMultiplier();
-		if (damage >= (effected.getCurrentHp() - 1))
+		final double currentHp = effected.getCurrentHp();
+		if (damage >= (currentHp - 1))
 		{
 			if (skill.isToggle())
 			{
@@ -71,12 +92,12 @@ public class DamOverTime extends AbstractEffect
 			if (!_canKill)
 			{
 				// Fix for players dying by DOTs if HP < 1 since reduceCurrentHP method will kill them.
-				if (effected.getCurrentHp() <= 1)
+				if (currentHp <= 1)
 				{
 					return skill.isToggle();
 				}
 				
-				damage = effected.getCurrentHp() - 1;
+				damage = currentHp - 1;
 			}
 		}
 		

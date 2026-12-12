@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of real damage to a target.<br>
+ * It calculates and applies direct damage that bypasses most defensive stats.
  * @author Sdw, Mobius
  */
 public class RealDamage extends AbstractEffect
@@ -37,6 +39,12 @@ public class RealDamage extends AbstractEffect
 	private final double _power;
 	private final StatModifierType _mode;
 	
+	/**
+	 * Creates a new {@code RealDamage} effect.<br>
+	 * This constructor initializes the damage power and mode from a {@code StatSet}.<br>
+	 * It will throw an exception if the {@code amount} key is present in the parameters.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public RealDamage(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -48,12 +56,26 @@ public class RealDamage extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of a skill to a target.<br>
+	 * This method calculates and applies real damage based on the effect's power and mode.<br>
+	 * It handles various checks such as death, invulnerability, and attackability before applying damage.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

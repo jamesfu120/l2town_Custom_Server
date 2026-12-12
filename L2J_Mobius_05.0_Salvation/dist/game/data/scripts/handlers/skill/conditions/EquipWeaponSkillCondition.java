@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is currently wielding a weapon of a specific type.<br>
+ * This condition ensures that a {@code Skill} can only be used when the required equipment is equipped.
  * @author Sdw
  */
 public class EquipWeaponSkillCondition implements ISkillCondition
 {
 	private int _weaponTypesMask = 0;
 	
+	/**
+	 * Creates a new condition to check if a specific weapon is equipped.<br>
+	 * It uses the provided {@code StatSet} to determine which {@code WeaponType} masks are required.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public EquipWeaponSkillCondition(StatSet params)
 	{
 		final List<WeaponType> weaponTypes = params.getEnumList("weaponType", WeaponType.class);
@@ -45,6 +52,14 @@ public class EquipWeaponSkillCondition implements ISkillCondition
 		}
 	}
 	
+	/**
+	 * Checks if the {@code caster} is holding a valid weapon.<br>
+	 * The weapon must match the required types defined in this condition.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

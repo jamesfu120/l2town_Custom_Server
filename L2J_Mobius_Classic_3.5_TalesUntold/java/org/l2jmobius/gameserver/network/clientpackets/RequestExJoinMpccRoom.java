@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoom;
 import org.l2jmobius.gameserver.managers.MatchingRoomManager;
 
 /**
+ * Handles the client request to join a specific {@code MatchingRoom} for MPCC.<br>
+ * This packet allows players to enter an existing room or create a new one if necessary.
  * @author Sdw
  */
 public class RequestExJoinMpccRoom extends ClientPacket

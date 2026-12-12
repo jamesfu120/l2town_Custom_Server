@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the specific AI logic and behaviors for the {@code LandsOfShadow} area.<br>
+ * It manages creature spawning and environmental interactions within this zone.
  * @author Liamxroy
  */
 public class LandsOfShadow extends Script
@@ -75,6 +77,10 @@ public class LandsOfShadow extends Script
 		22916,
 	};
 	
+	/**
+	 * Initializes the {@code LandsOfShadow} script.<br>
+	 * This constructor registers the required monster IDs and zone IDs.
+	 */
 	public LandsOfShadow()
 	{
 		addKillId(MONSTERS);
@@ -85,8 +91,16 @@ public class LandsOfShadow extends Script
 		addEnterZoneId(ZONE_5.getId());
 	}
 	
+	/**
+	 * Handles specific script events to manage world spawns and zones.<br>
+	 * This method updates the visibility of mother trees and saplings based on the provided event name.<br>
+	 * It also toggles zone effects and manages quest timers for different areas.
+	 * @param event The name of the event to trigger, such as "spawn1" or "despawn1".
+	 * @param npc The {@code Npc} entity associated with the event.
+	 * @param player The {@code Player} entity associated with the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -95,7 +109,7 @@ public class LandsOfShadow extends Script
 				SPAWN_MOTHER_TREE_1.getGroups().forEach(SpawnGroup::spawnAll);
 				SPAWN_SAPLING_1.getGroups().forEach(SpawnGroup::despawnAll);
 				enableZones(BUFF_ZONE_1);
-				startQuestTimer("despawn1", 1800000, null, null);
+				startScriptTimer("despawn1", 1800000);
 				break;
 			}
 			case "despawn1":
@@ -111,7 +125,7 @@ public class LandsOfShadow extends Script
 				SPAWN_MOTHER_TREE_2.getGroups().forEach(SpawnGroup::spawnAll);
 				SPAWN_SAPLING_2.getGroups().forEach(SpawnGroup::despawnAll);
 				enableZones(BUFF_ZONE_2);
-				startQuestTimer("despawn2", 1800000, null, null);
+				startScriptTimer("despawn2", 1800000);
 				break;
 			}
 			case "despawn2":
@@ -127,7 +141,7 @@ public class LandsOfShadow extends Script
 				SPAWN_MOTHER_TREE_3.getGroups().forEach(SpawnGroup::spawnAll);
 				SPAWN_SAPLING_3.getGroups().forEach(SpawnGroup::despawnAll);
 				enableZones(BUFF_ZONE_3);
-				startQuestTimer("despawn3", 1800000, null, null);
+				startScriptTimer("despawn3", 1800000);
 				break;
 			}
 			case "despawn3":
@@ -143,7 +157,7 @@ public class LandsOfShadow extends Script
 				SPAWN_MOTHER_TREE_4.getGroups().forEach(SpawnGroup::spawnAll);
 				SPAWN_SAPLING_4.getGroups().forEach(SpawnGroup::despawnAll);
 				enableZones(BUFF_ZONE_4);
-				startQuestTimer("despawn4", 1800000, null, null);
+				startScriptTimer("despawn4", 1800000);
 				break;
 			}
 			case "despawn4":
@@ -159,7 +173,7 @@ public class LandsOfShadow extends Script
 				SPAWN_MOTHER_TREE_5.getGroups().forEach(SpawnGroup::spawnAll);
 				SPAWN_SAPLING_5.getGroups().forEach(SpawnGroup::despawnAll);
 				enableZones(BUFF_ZONE_5);
-				startQuestTimer("despawn5", 1800000, null, null);
+				startScriptTimer("despawn5", 1800000);
 				break;
 			}
 			case "despawn5":
@@ -171,10 +185,15 @@ public class LandsOfShadow extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method tracks kills to trigger quest timers based on specific zones.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -187,7 +206,7 @@ public class LandsOfShadow extends Script
 					final int count = KILL_COUNTER_1.incrementAndGet();
 					if (count >= 50)
 					{
-						startQuestTimer("spawn1", 1000, null, null);
+						startScriptTimer("spawn1", 1000);
 					}
 				}
 			}
@@ -198,7 +217,7 @@ public class LandsOfShadow extends Script
 					final int count = KILL_COUNTER_2.incrementAndGet();
 					if (count >= 50)
 					{
-						startQuestTimer("spawn2", 1000, null, null);
+						startScriptTimer("spawn2", 1000);
 					}
 				}
 			}
@@ -209,7 +228,7 @@ public class LandsOfShadow extends Script
 					final int count = KILL_COUNTER_3.incrementAndGet();
 					if (count >= 50)
 					{
-						startQuestTimer("spawn3", 1000, null, null);
+						startScriptTimer("spawn3", 1000);
 					}
 				}
 			}
@@ -220,7 +239,7 @@ public class LandsOfShadow extends Script
 					final int count = KILL_COUNTER_4.incrementAndGet();
 					if (count >= 50)
 					{
-						startQuestTimer("spawn4", 1000, null, null);
+						startScriptTimer("spawn4", 1000);
 					}
 				}
 			}
@@ -231,28 +250,49 @@ public class LandsOfShadow extends Script
 					final int count = KILL_COUNTER_5.incrementAndGet();
 					if (count >= 50)
 					{
-						startQuestTimer("spawn5", 1000, null, null);
+						startScriptTimer("spawn5", 1000);
 					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It handles the logic for zone-specific events.
+	 * @param character The {@code Creature} that entered the zone.
+	 * @param zone The type of the {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature character, ZoneType zone)
 	{
 	}
 	
+	/**
+	 * Activates a specific game zone.<br>
+	 * This method sets the {@code enabled} state of the provided {@code ZoneType} to {@code true}.
+	 * @param zone The {@code ZoneType} to enable.
+	 */
 	private void enableZones(ZoneType zone)
 	{
 		zone.setEnabled(true);
 	}
 	
+	/**
+	 * This method turns off a specific area.<br>
+	 * It sets the {@code enabled} status of the provided zone to {@code false}.
+	 * @param zone The {@code ZoneType} that should be disabled.
+	 */
 	private void disableZones(ZoneType zone)
 	{
 		zone.setEnabled(false);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code LandsOfShadow} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LandsOfShadow();

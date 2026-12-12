@@ -1,42 +1,39 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00288_HandleWithCare;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Handle With Care (288)
- * @author Zoey76
+ * @author Zoey76, Mobius
  */
 public class Q00288_HandleWithCare extends Quest
 {
 	// NPC
 	private static final int ANKUMI = 32741;
-	
-	// Monster
-	private static final int SEER_UGOROS = 18863;
 	
 	// Items
 	private static final int HIGH_GRADE_LIZARD_SCALE = 15497;
@@ -44,14 +41,12 @@ public class Q00288_HandleWithCare extends Quest
 	private static final int SCROLL_ENCHANT_WEAPON_S_GRADE = 959;
 	private static final int SCROLL_ENCHANT_ARMOR_S_GRADE = 960;
 	private static final int HOLY_CRYSTAL = 9557;
-	private static final ItemHolder[] REWARDS =
+	private static final ItemHolder[] SCROLL_REWARDS =
 	{
 		new ItemHolder(SCROLL_ENCHANT_WEAPON_S_GRADE, 1),
 		new ItemHolder(SCROLL_ENCHANT_ARMOR_S_GRADE, 1),
 		new ItemHolder(SCROLL_ENCHANT_ARMOR_S_GRADE, 2),
-		new ItemHolder(SCROLL_ENCHANT_ARMOR_S_GRADE, 3),
-		new ItemHolder(HOLY_CRYSTAL, 1),
-		new ItemHolder(HOLY_CRYSTAL, 2)
+		new ItemHolder(SCROLL_ENCHANT_ARMOR_S_GRADE, 3)
 	};
 	
 	// Misc
@@ -62,7 +57,6 @@ public class Q00288_HandleWithCare extends Quest
 		super(288);
 		addStartNpc(ANKUMI);
 		addTalkId(ANKUMI);
-		addKillId(SEER_UGOROS);
 		registerQuestItems(HIGH_GRADE_LIZARD_SCALE, MIDDLE_GRADE_LIZARD_SCALE);
 	}
 	
@@ -75,151 +69,115 @@ public class Q00288_HandleWithCare extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
 		switch (event)
 		{
 			case "32741-03.htm":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					htmltext = event;
+					break;
 				}
-				break;
+				
+				return event;
 			}
 			case "32741-04.html":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					qs.startQuest();
-					htmltext = event;
+					break;
 				}
-				break;
+				
+				qs.startQuest();
+				return event;
 			}
 			case "32741-08.html":
 			{
-				if (qs.isCond(2) || qs.isCond(3))
+				if (!qs.isCond(2) && !qs.isCond(3))
 				{
-					ItemHolder reward = null;
-					if (hasQuestItems(player, MIDDLE_GRADE_LIZARD_SCALE))
-					{
-						takeItems(player, MIDDLE_GRADE_LIZARD_SCALE, 1);
-						final int rnd = getRandom(10);
-						if (rnd == 0)
-						{
-							reward = REWARDS[0];
-						}
-						else if (rnd < 4)
-						{
-							reward = REWARDS[1];
-						}
-						else if (rnd < 6)
-						{
-							reward = REWARDS[2];
-						}
-						else if (rnd < 7)
-						{
-							reward = REWARDS[3];
-						}
-						else if (rnd < 9)
-						{
-							reward = REWARDS[4];
-						}
-						else
-						{
-							reward = REWARDS[5];
-						}
-					}
-					else if (hasQuestItems(player, HIGH_GRADE_LIZARD_SCALE))
-					{
-						takeItems(player, HIGH_GRADE_LIZARD_SCALE, 1);
-						final int rnd = getRandom(10);
-						if (rnd == 0)
-						{
-							reward = REWARDS[0];
-						}
-						else if (rnd < 5)
-						{
-							reward = REWARDS[1];
-						}
-						else if (rnd < 8)
-						{
-							reward = REWARDS[2];
-						}
-						else
-						{
-							reward = REWARDS[3];
-						}
-						
-						giveItems(player, REWARDS[4]);
-					}
-					
-					if (reward != null)
-					{
-						giveItems(player, reward);
-					}
-					
-					qs.exitQuest(true, true);
-					htmltext = event;
 					break;
 				}
+				
+				if (hasQuestItems(player, HIGH_GRADE_LIZARD_SCALE))
+				{
+					takeItems(player, HIGH_GRADE_LIZARD_SCALE, -1);
+					
+					// Retail rolls the scroll tier one in ten and always adds a single holy crystal on top.
+					final int roll = getRandom(10);
+					if (roll == 0)
+					{
+						giveItems(player, SCROLL_REWARDS[0]);
+					}
+					else if (roll < 5)
+					{
+						giveItems(player, SCROLL_REWARDS[1]);
+					}
+					else if (roll < 8)
+					{
+						giveItems(player, SCROLL_REWARDS[2]);
+					}
+					else
+					{
+						giveItems(player, SCROLL_REWARDS[3]);
+					}
+					
+					giveItems(player, HOLY_CRYSTAL, 1);
+				}
+				else if (hasQuestItems(player, MIDDLE_GRADE_LIZARD_SCALE))
+				{
+					takeItems(player, MIDDLE_GRADE_LIZARD_SCALE, -1);
+					
+					// Retail rolls only one in six here, so the richer tiers its ladder still lists can never come up.
+					final int roll = getRandom(6);
+					if (roll == 0)
+					{
+						giveItems(player, SCROLL_REWARDS[0]);
+					}
+					else if (roll < 4)
+					{
+						giveItems(player, SCROLL_REWARDS[1]);
+					}
+					else
+					{
+						giveItems(player, SCROLL_REWARDS[2]);
+					}
+				}
+				else
+				{
+					break;
+				}
+				
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false))
-		{
-			if (!hasQuestItems(killer, MIDDLE_GRADE_LIZARD_SCALE))
-			{
-				giveItems(killer, MIDDLE_GRADE_LIZARD_SCALE, 1);
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				qs.setCond(2, true);
-			}
-			else if (!hasQuestItems(killer, HIGH_GRADE_LIZARD_SCALE))
-			{
-				giveItems(killer, HIGH_GRADE_LIZARD_SCALE, 1);
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				qs.setCond(3, true);
-			}
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() < MIN_LEVEL) ? "32741-01.html" : "32741-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.isCond(1) && !hasQuestItems(player, HIGH_GRADE_LIZARD_SCALE) && !hasQuestItems(player, MIDDLE_GRADE_LIZARD_SCALE))
-				{
-					htmltext = "32741-05.html";
-				}
-				else if (qs.isCond(2) && hasQuestItems(player, MIDDLE_GRADE_LIZARD_SCALE))
-				{
-					htmltext = "32741-06.html";
-				}
-				
-				if (qs.isCond(2) && hasQuestItems(player, HIGH_GRADE_LIZARD_SCALE))
-				{
-					htmltext = "32741-07.html";
-				}
-				break;
-			}
+			return (player.getLevel() < MIN_LEVEL) ? "32741-01.html" : "32741-02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (qs.isCond(2) && hasQuestItems(player, MIDDLE_GRADE_LIZARD_SCALE))
+		{
+			return "32741-06.html";
+		}
+		
+		if (qs.isCond(3) && hasQuestItems(player, HIGH_GRADE_LIZARD_SCALE))
+		{
+			return "32741-07.html";
+		}
+		
+		return qs.isCond(1) ? "32741-05.html" : getNoQuestMsg(player);
 	}
 }

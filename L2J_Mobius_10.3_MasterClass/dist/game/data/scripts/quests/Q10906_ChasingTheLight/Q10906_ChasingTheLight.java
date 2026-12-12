@@ -78,6 +78,11 @@ public class Q10906_ChasingTheLight extends Quest
 		{
 			case "34599-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if ((player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();

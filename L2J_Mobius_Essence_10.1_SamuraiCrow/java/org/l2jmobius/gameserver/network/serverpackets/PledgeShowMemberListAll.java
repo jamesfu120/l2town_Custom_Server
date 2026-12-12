@@ -26,8 +26,8 @@ import java.util.stream.Collectors;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.ServerConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.Clan.SubPledge;
@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a complete list of members within a pledge.<br>
+ * It provides all necessary data for the client to render the full membership list.
  * @author Mobius
  */
 public class PledgeShowMemberListAll extends ServerPacket
@@ -51,25 +53,33 @@ public class PledgeShowMemberListAll extends ServerPacket
 	private String _allyMasterName = "";
 	private String _allyClansNames = "";
 	
+	/**
+	 * Initializes a packet to show all members of a specific pledge.<br>
+	 * This method sets up the member list and leader information based on whether it is a sub-pledge.
+	 * @param clan The {@code Clan} object containing the member data.
+	 * @param pledge The {@code SubPledge} object for the specific group.
+	 * @param isSubPledge A boolean indicating if this is a sub-pledge.
+	 */
 	private PledgeShowMemberListAll(Clan clan, SubPledge pledge, boolean isSubPledge)
 	{
 		_clan = clan;
 		_pledge = pledge;
 		_pledgeId = _pledge == null ? 0 : _pledge.getId();
-		_leaderName = pledge == null ? clan.getLeaderName() : CharInfoTable.getInstance().getNameById(pledge.getLeaderId());
+		_leaderName = pledge == null ? clan.getLeaderName() : PlayerInfoTable.getInstance().getNameById(pledge.getLeaderId());
 		_name = pledge == null ? clan.getName() : pledge.getName();
 		_members = _clan.getMembers();
 		_isSubPledge = isSubPledge;
 		
 		if (clan.getAllyId() != 0)
 		{
-			final Clan leaderAlyClan = ClanTable.getInstance().getClan(clan.getAllyId());
+			final int allyId = clan.getAllyId();
+			final Clan leaderAlyClan = ClanTable.getInstance().getClan(allyId);
 			if (leaderAlyClan.getLeader() != null)
 			{
 				_allyMasterName = leaderAlyClan.getName();
 				_allyMasterLeaderName = leaderAlyClan.getLeaderName();
 				
-				final List<Clan> allies = ClanTable.getInstance().getClanAllies(clan.getAllyId());
+				final List<Clan> allies = ClanTable.getInstance().getClanAllies(allyId);
 				if ((allies != null) && !allies.isEmpty())
 				{
 					_allyClansNames = allies.stream().map(Clan::getName).filter(clanFilterName -> !clanFilterName.equalsIgnoreCase(_allyMasterName)).collect(Collectors.joining(", "));
@@ -78,6 +88,12 @@ public class PledgeShowMemberListAll extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Sends the list of all pledge members to a specific player.<br>
+	 * This method checks if the {@code Player} belongs to a {@code Clan}.<br>
+	 * It iterates through all sub-pledges and sends the corresponding packets.
+	 * @param player The {@code Player} who will receive the packets.
+	 */
 	public static void sendAllTo(Player player)
 	{
 		final Clan clan = player.getClan();

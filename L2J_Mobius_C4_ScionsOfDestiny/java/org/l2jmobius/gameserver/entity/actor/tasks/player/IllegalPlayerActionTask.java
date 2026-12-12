@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
- * Task that handles illegal player actions.
+ * This task handles the logic for processing illegal player actions.<br>
+ * It manages punishments and consequences when a {@code Player} performs prohibited activities.
  */
 public class IllegalPlayerActionTask implements Runnable
 {
@@ -44,6 +45,14 @@ public class IllegalPlayerActionTask implements Runnable
 	private final IllegalActionPunishmentType _punishment;
 	private final Player _actor;
 	
+	/**
+	 * Creates a new task to handle an illegal player action.<br>
+	 * This constructor sets the actor, message, and punishment type.<br>
+	 * It also triggers the initial logic for the specific punishment.
+	 * @param actor The {@code Player} who performed the illegal action.
+	 * @param message A descriptive {@code String} message about the action.
+	 * @param punishment The {@code IllegalActionPunishmentType} to apply.
+	 */
 	public IllegalPlayerActionTask(Player actor, String message, IllegalActionPunishmentType punishment)
 	{
 		_message = message;

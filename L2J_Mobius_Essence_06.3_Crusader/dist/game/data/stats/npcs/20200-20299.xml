@@ -40,7 +40,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false" />
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="30" grown="15.5" />
 			<height normal="40" grown="48.5" />
@@ -89,7 +89,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false" />
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="13" />
 			<height normal="21" />
@@ -138,7 +138,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false" />
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="10" />
 			<height normal="33.5" />
@@ -623,7 +623,7 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>OL_MAHUM</clan>
 			</clanList>
@@ -653,7 +653,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="23" />
 				<run ground="23" />
@@ -707,7 +707,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1063.54199060681" hpRegen="5.5" mp="504.8" mpRegen="2.1" />
 			<attack physical="187.11878" magical="127.77787" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="160.69002" magical="117.58598" />
+			<defence physical="160.69002" magical="117.58598" evasion="10" />
 			<speed>
 				<walk ground="90" />
 				<run ground="174" />
@@ -759,7 +759,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1108.45623972656" hpRegen="5.5" mp="531" mpRegen="2.1" />
 			<attack physical="198.34591" magical="135.44454" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="164.88513" magical="120.65578" />
+			<defence physical="164.88513" magical="120.65578" evasion="10" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -803,6 +803,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4157" level="4" />
 			<skill name="Skill02_ID" id="4160" level="4" />
 			<skill name="Skill03_ID" id="4076" level="3" />
@@ -813,7 +819,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1154.31374327461" hpRegen="5.5" mp="557.4" mpRegen="2.1" />
 			<attack physical="210.04832" magical="143.43577" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="169.13417" magical="123.76505" />
+			<defence physical="169.13417" magical="123.76505" evasion="10" />
 			<speed>
 				<walk ground="90" />
 				<run ground="174" />
@@ -869,7 +875,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1201.08570061422" hpRegen="5.5" mp="584" mpRegen="2.1" />
 			<attack physical="222.23112" magical="151.75505" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="173.43552" magical="126.91259" />
+			<defence physical="173.43552" magical="126.91259" evasion="10" />
 			<speed>
 				<walk ground="23" />
 				<run ground="23" />
@@ -922,7 +928,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1248.74044783714" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
 			<attack physical="234.89829" magical="160.40508" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="177.78746" magical="130.09715" />
+			<defence physical="177.78746" magical="130.09715" evasion="10" />
 			<speed>
 				<walk ground="55" />
 				<run ground="174" />
@@ -979,7 +985,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1297.24344275991" hpRegen="5.5" mp="637.8" mpRegen="2.1" />
 			<attack physical="248.0526" magical="169.38777" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="182.18816" magical="133.31739" />
+			<defence physical="182.18816" magical="133.31739" evasion="10" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -1029,6 +1035,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4155" level="4" />
 			<skill name="Skill02_ID" id="4160" level="4" />
 			<skill name="Skill03_ID" id="4098" level="4" />
@@ -1039,7 +1051,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1346.55725878612" hpRegen="5.5" mp="665" mpRegen="2.1" />
 			<attack physical="261.69549" magical="178.7041" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="186.63569" magical="136.5719" />
+			<defence physical="186.63569" magical="136.5719" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -1091,7 +1103,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1396.64158795631" hpRegen="5.5" mp="692.4" mpRegen="2.1" />
 			<attack physical="275.82705" magical="188.35412" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="191.12803" magical="139.8592" />
+			<defence physical="191.12803" magical="139.8592" evasion="10" />
 			<speed>
 				<walk ground="20" />
 				<run ground="20" />
@@ -1146,7 +1158,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1447.45325347694" hpRegen="5.5" mp="720" mpRegen="2.1" />
 			<attack physical="290.44588" magical="198.33688" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="195.66302" magical="143.17771" />
+			<defence physical="195.66302" magical="143.17771" evasion="10" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -1225,7 +1237,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>MANDRAGORA</clan>
 			</clanList>
@@ -1802,7 +1814,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23925.95" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1627.23706201287" magical="1111.19198517759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.1865344" magical="307.4742656" />
+			<defence physical="420.1865344" magical="307.4742656" evasion="14" />
 			<speed>
 				<walk ground="15" />
 				<run ground="174" />
@@ -1861,7 +1873,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="24246.2" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1921,7 +1933,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="24246.2" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="174" />
@@ -1995,7 +2007,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="24246.2" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1766.86854720512" magical="1206.54217207818" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="431.4497024" magical="315.7161728" />
+			<defence physical="431.4497024" magical="315.7161728" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2020,7 +2032,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai clanHelpRange="300" aggroRange="600">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 			</clanList>
@@ -2068,7 +2080,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="24246.2" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1844.02134215877" magical="1259.22752534588" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="436.96" magical="319.7483648" />
+			<defence physical="436.96" magical="319.7483648" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2139,7 +2151,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="24246.2" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1844.02134215877" magical="1259.22752534588" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="436.96" magical="319.7483648" />
+			<defence physical="436.96" magical="319.7483648" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -2221,7 +2233,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23925.95" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1627.23706201287" magical="1111.19198517759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.1865344" magical="307.4742656" />
+			<defence physical="420.1865344" magical="307.4742656" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -2247,7 +2259,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450" />
+		<ai clanHelpRange="300" aggroRange="600" />
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -2276,7 +2288,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23925.95" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1627.23706201287" magical="1111.19198517759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.1865344" magical="307.4742656" />
+			<defence physical="420.1865344" magical="307.4742656" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -2340,7 +2352,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23925.95" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -2403,7 +2415,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23925.95" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2428,7 +2440,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai clanHelpRange="300" aggroRange="600">
 			<clanList>
 				<clan>SUCCUBUS</clan>
 			</clanList>
@@ -2471,7 +2483,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7864.557" hpRegen="8.5" mp="2137.842" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2525,7 +2537,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="24246.2" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1844.02134215877" magical="1259.22752534588" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="436.96" magical="319.7483648" />
+			<defence physical="436.96" magical="319.7483648" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -2550,7 +2562,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai clanHelpRange="300" aggroRange="600">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 				<ignoreNpcId>20236</ignoreNpcId> <!-- Cave Servant -->
@@ -2999,7 +3011,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ORC</clan>
 			</clanList>
@@ -3052,7 +3064,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="ARCHER" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="ARCHER" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ORC</clan>
 			</clanList>
@@ -3106,7 +3118,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>ORC</clan>
 			</clanList>
@@ -3163,7 +3175,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ORC</clan>
 			</clanList>
@@ -3217,7 +3229,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>ORC</clan>
 			</clanList>
@@ -3722,7 +3734,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7864.557" hpRegen="8.5" mp="2137.842" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3776,7 +3788,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7864.557" hpRegen="8.5" mp="2137.842" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="140" />
@@ -3830,7 +3842,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7975.316" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1766.86854720512" magical="1206.54217207818" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="431.4497024" magical="315.7161728" />
+			<defence physical="431.4497024" magical="315.7161728" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3856,7 +3868,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai clanHelpRange="300" aggroRange="600">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 			</clanList>
@@ -3884,7 +3896,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7975.316" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1766.86854720512" magical="1206.54217207818" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="431.4497024" magical="315.7161728" />
+			<defence physical="431.4497024" magical="315.7161728" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3934,7 +3946,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8082.278" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1844.02134215877" magical="1259.22752534588" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="436.96" magical="319.7483648" />
+			<defence physical="436.96" magical="319.7483648" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="120" />
@@ -3998,7 +4010,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7975.316" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1766.86854720512" magical="1206.54217207818" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="431.4497024" magical="315.7161728" />
+			<defence physical="431.4497024" magical="315.7161728" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="110" />
@@ -4023,7 +4035,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai clanHelpRange="300" aggroRange="600">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 				<ignoreNpcId>20236</ignoreNpcId> <!-- Cave Servant -->
@@ -4061,7 +4073,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7750" hpRegen="8.5" mp="2093.42" mpRegen="3" />
 			<attack physical="1627.23706201287" magical="1111.19198517759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.1865344" magical="307.4742656" />
+			<defence physical="420.1865344" magical="307.4742656" evasion="14" />
 			<speed>
 				<walk ground="15" />
 				<run ground="120" />
@@ -4112,7 +4124,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8082.278" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1844.02134215877" magical="1259.22752534588" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="436.96" magical="319.7483648" />
+			<defence physical="436.96" magical="319.7483648" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="110" />
@@ -4161,7 +4173,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7750" hpRegen="8.5" mp="2093.42" mpRegen="3" />
 			<attack physical="1627.23706201287" magical="1111.19198517759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.1865344" magical="307.4742656" />
+			<defence physical="420.1865344" magical="307.4742656" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="100" />
@@ -4185,7 +4197,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -4208,7 +4220,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7864.557" hpRegen="8.5" mp="2137.842" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="70" />
@@ -4256,7 +4268,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7864.557" hpRegen="8.5" mp="2137.842" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="100" />
@@ -4281,7 +4293,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="600" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>SUCCUBUS</clan>
 			</clanList>
@@ -4309,7 +4321,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7864.557" hpRegen="8.5" mp="2137.842" mpRegen="3" />
 			<attack physical="1691.95163397728" magical="1155.38365006349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="425.8567808" magical="311.6235136" />
+			<defence physical="425.8567808" magical="311.6235136" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="100" />
@@ -4334,7 +4346,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>SUCCUBUS</clan>
 			</clanList>
@@ -4361,7 +4373,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8082.278" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1844.02134215877" magical="1259.22752534588" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="436.96" magical="319.7483648" />
+			<defence physical="436.96" magical="319.7483648" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="70" />
@@ -4412,7 +4424,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7750" hpRegen="8.5" mp="2093.42" mpRegen="3" />
 			<attack physical="1627.23706201287" magical="1111.19198517759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.1865344" magical="307.4742656" />
+			<defence physical="420.1865344" magical="307.4742656" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="100" />
@@ -4436,7 +4448,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
+		<ai aggroRange="600" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -4460,7 +4472,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7975.316" hpRegen="8.5" mp="2182.53" mpRegen="3" />
 			<attack physical="1766.86854720512" magical="1206.54217207818" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="431.4497024" magical="315.7161728" />
+			<defence physical="431.4497024" magical="315.7161728" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="120" />
@@ -4643,7 +4655,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -4695,7 +4707,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -4745,7 +4757,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -4794,7 +4806,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="ARCHER" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -4844,7 +4856,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -4894,7 +4906,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -4922,7 +4934,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="37" />
 				<run ground="140" />
@@ -4944,7 +4956,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>

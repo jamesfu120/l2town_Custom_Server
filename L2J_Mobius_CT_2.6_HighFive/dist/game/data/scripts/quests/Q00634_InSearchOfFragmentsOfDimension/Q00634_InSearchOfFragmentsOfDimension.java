@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00634_InSearchOfFragmentsOfDimension;
 
@@ -23,7 +27,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * In Search of Fragments of Dimension (634)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 {
@@ -59,15 +63,12 @@ public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 		21209, // Hallowed Seer
 		21210, // Vault Guardian
 		21211, // Vault Seer
-		21212, // Hallowed Sentinel
 		21213, // Hallowed Monk
 		21214, // Vault Sentinel
 		21215, // Vault Monk
-		21216, // Overlord of the Holy Lands
 		21217, // Hallowed Priest
 		21218, // Vault Overlord
 		21219, // Vault Priest
-		21220, // Sepulcher Archon
 		21221, // Sepulcher Inquisitor
 		21222, // Sepulcher Archon
 		21223, // Sepulcher Inquisitor
@@ -79,10 +80,6 @@ public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 		21229, // Sepulcher Preacher
 		21230, // Sepulcher Guard
 		21231, // Sepulcher Preacher
-		21232, // Barrow Guardian
-		21233, // Barrow Seer
-		21234, // Grave Guardian
-		21235, // Grave Seer
 		21236, // Barrow Sentinel
 		21237, // Barrow Monk
 		21238, // Grave Sentinel
@@ -103,7 +100,6 @@ public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 		21253, // Crypt Preacher
 		21254, // Tomb Guard
 		21255, // Tomb Preacher
-		21256, // Underground Werewolf
 	};
 	
 	public Q00634_InSearchOfFragmentsOfDimension()
@@ -128,6 +124,11 @@ public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 		{
 			case "31494-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -156,20 +157,6 @@ public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
-		if (qs != null)
-		{
-			final int i0 = (int) ((0.15 * npc.getLevel()) + 1.6);
-			if (getRandom(100) < 10)
-			{
-				giveItemRandomly(qs.getPlayer(), npc, DIMENSIONAL_FRAGMENT, i0, 0, 1, true);
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -184,5 +171,19 @@ public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(player, -1, 2, npc);
+		if ((qs == null) || (getRandom(100) >= 10))
+		{
+			return;
+		}
+		
+		// The fragment count scales with the level of what died.
+		giveItemRandomly(qs.getPlayer(), npc, DIMENSIONAL_FRAGMENT, (int) ((0.15 * npc.getLevel()) + 1.6), 0, 1, true);
 	}
 }

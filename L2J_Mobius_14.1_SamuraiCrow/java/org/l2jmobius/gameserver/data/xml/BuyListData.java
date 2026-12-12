@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.mechanics.buylist.Product;
 import org.l2jmobius.gameserver.mechanics.buylist.ProductList;
 
 /**
+ * This class handles the loading and parsing of buy list data from XML files.<br>
+ * It populates {@code ProductList} objects used by the game server's buying mechanics.
  * @author NosBit
  */
 public class BuyListData implements IXmlReader
@@ -47,11 +49,20 @@ public class BuyListData implements IXmlReader
 	
 	private final Map<Integer, ProductList> _buyLists = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code BuyListData} class.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected BuyListData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all buy list data into memory.<br>
+	 * This method clears existing lists and reads them from XML files.<br>
+	 * It also updates product counts and restock times from the database.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -106,6 +117,13 @@ public class BuyListData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the XML content of a specific buy list file.<br>
+	 * This method extracts items and allowed NPCs into a {@code ProductList}.<br>
+	 * It identifies the list ID based on the filename.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} object representing the source XML file.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -164,17 +182,34 @@ public class BuyListData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if the provided {@code File} is a valid XML data file.<br>
+	 * It verifies that the file exists and matches the required naming pattern.
+	 * @param file The {@code File} object to validate.
+	 * @return {@code true} if the file is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isValidXmlFile(File file)
 	{
 		return (file != null) && file.isFile() && XML_FILE_PATTERN.matcher(file.getName().toLowerCase()).matches();
 	}
 	
+	/**
+	 * Retrieves a specific {@code ProductList} based on its unique ID.<br>
+	 * This method looks up the list in the internal cache.
+	 * @param listId The unique identifier for the product list to retrieve.
+	 * @return The {@code ProductList} associated with the given {@code listId}, or {@code null} if it does not exist.
+	 */
 	public ProductList getBuyList(int listId)
 	{
 		return _buyLists.get(listId);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code BuyListData}.<br>
+	 * This method provides a global access point to the data manager.
+	 * @return The single instance of {@code BuyListData}.
+	 */
 	public static BuyListData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
+/**
+ * Dangerous Seduction (170)
+ */
 public class Q00170_DangerousSeduction extends Quest
 {
 	// Item
@@ -52,7 +55,7 @@ public class Q00170_DangerousSeduction extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30305-04.htm"))
+		if (event.equals("30305-04.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 21))
 		{
 			st.startQuest();
 		}

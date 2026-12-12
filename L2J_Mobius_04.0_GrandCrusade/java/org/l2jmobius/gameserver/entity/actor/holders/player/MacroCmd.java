@@ -19,7 +19,7 @@ package org.l2jmobius.gameserver.entity.actor.holders.player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.MacroType;
 
 /**
- * Macro Cmd DTO.
+ * Holds the data for a single macro command.
  * @author Zoey76
  */
 public class MacroCmd
@@ -30,6 +30,14 @@ public class MacroCmd
 	private final int _d2; // shortcut
 	private final String _cmd;
 	
+	/**
+	 * Creates a macro command with the given entry, type and data values.
+	 * @param entry The entry id.
+	 * @param type The {@code MacroType}.
+	 * @param d1 The first data value (skill id or page).
+	 * @param d2 The second data value (shortcut index).
+	 * @param cmd The command string.
+	 */
 	public MacroCmd(int entry, MacroType type, int d1, int d2, String cmd)
 	{
 		_entry = entry;
@@ -40,8 +48,8 @@ public class MacroCmd
 	}
 	
 	/**
-	 * Gets the entry index.
-	 * @return the entry index
+	 * Retrieves the entry id.
+	 * @return The entry id as an {@code int}.
 	 */
 	public int getEntry()
 	{
@@ -49,8 +57,8 @@ public class MacroCmd
 	}
 	
 	/**
-	 * Gets the macro type.
-	 * @return the macro type
+	 * Retrieves the macro type.
+	 * @return The {@code MacroType}.
 	 */
 	public MacroType getType()
 	{
@@ -58,8 +66,8 @@ public class MacroCmd
 	}
 	
 	/**
-	 * Gets the skill ID, item ID, page ID, depending on the marco use.
-	 * @return the first value
+	 * Retrieves the first data value (skill id or page).
+	 * @return The value as an {@code int}.
 	 */
 	public int getD1()
 	{
@@ -67,8 +75,8 @@ public class MacroCmd
 	}
 	
 	/**
-	 * Gets the skill level, shortcut ID, depending on the marco use.
-	 * @return the second value
+	 * Retrieves the second data value (shortcut index).
+	 * @return The value as an {@code int}.
 	 */
 	public int getD2()
 	{
@@ -76,8 +84,8 @@ public class MacroCmd
 	}
 	
 	/**
-	 * Gets the command.
-	 * @return the command
+	 * Retrieves the command string.
+	 * @return The command as a {@code String}.
 	 */
 	public String getCmd()
 	{

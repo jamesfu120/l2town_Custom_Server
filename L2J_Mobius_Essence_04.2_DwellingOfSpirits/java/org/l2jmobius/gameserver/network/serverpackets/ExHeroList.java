@@ -31,12 +31,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet is sent to the client to provide a list of heroes participating in an {@code Olympiad}.<br>
+ * It contains information about each {@code Hero} and their current statistics.<br>
+ * Use this class to synchronize the hero list with the game client.
  * @author Mobius
  */
 public class ExHeroList extends ServerPacket
 {
 	private final Map<Integer, StatSet> _heroList;
 	
+	/**
+	 * Creates a new instance of {@code ExHeroList}.<br>
+	 * This constructor initializes the internal hero list.<br>
+	 * It retrieves data from the {@code Hero} singleton.
+	 */
 	public ExHeroList()
 	{
 		_heroList = Hero.getInstance().getHeroes();

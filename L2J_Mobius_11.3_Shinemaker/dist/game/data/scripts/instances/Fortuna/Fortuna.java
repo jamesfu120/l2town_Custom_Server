@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * This class handles the logic for the {@code Fortuna} instance.<br>
+ * It manages script events, NPC interactions, and player progression within this specific zone.
  * @author Mobius, Stayway
  * @URL https://l2wiki.com/Fortuna
  * @VIDEO https://www.youtube.com/watch?v=OeDVPu-STY4
@@ -47,6 +49,11 @@ public class Fortuna extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 179;
 	
+	/**
+	 * Initializes the {@code Fortuna} instance script.<br>
+	 * Sets up the required NPCs and interaction IDs.<br>
+	 * Configures the starting conditions for the instance.
+	 */
 	public Fortuna()
 	{
 		super(TEMPLATE_ID);
@@ -56,6 +63,14 @@ public class Fortuna extends InstanceScript
 		addKillId(RON);
 	}
 	
+	/**
+	 * Handles various events for the Fortuna instance.<br>
+	 * It manages quest timers, NPC spawning, and world status updates based on specific event keys.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return A {@code String} representing the result or original event name.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -73,7 +88,7 @@ public class Fortuna extends InstanceScript
 				enterInstance(player, npc, TEMPLATE_ID);
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("start_fortuna", 60000, player.getInstanceWorld().getNpc(INSTANCE_IZAEL), null);
+					startScriptTimer("start_fortuna", 60000, player.getInstanceWorld().getNpc(INSTANCE_IZAEL));
 				}
 				
 				return null;
@@ -96,100 +111,117 @@ public class Fortuna extends InstanceScript
 				
 				return null;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the {@code Fortuna} instance.<br>
+	 * It starts the instance, checks the status of the fight and pauses the bosses.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} the timer is bound to.
+	 * @param player The {@code Player} the timer is bound to.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "start_fortuna":
 			{
-				startQuestTimer("check_fortuna_status", 1000, npc, null);
-				return null;
+				startScriptTimer("check_fortuna_status", 1000, npc);
+				return;
 			}
 			case "boss_1_pause":
 			{
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(11);
 				world.spawnGroup("fortuna_11");
 				showOnScreenMsg(world, NpcStringId.BLOODSUCKING_CREATURES_ABSORB_THE_LIGHT_AND_FILL_IT_INTO_DARKNESS, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				startQuestTimer("check_fortuna_status", 5000, npc, null);
-				return null;
+				startScriptTimer("check_fortuna_status", 5000, npc);
+				return;
 			}
 			case "boss_2_pause":
 			{
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(16);
 				world.spawnGroup("fortuna_16");
 				showOnScreenMsg(world, NpcStringId.WE_NEED_A_LITTLE_MORE, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				startQuestTimer("check_fortuna_status", 5000, npc, null);
-				return null;
+				startScriptTimer("check_fortuna_status", 5000, npc);
+				return;
 			}
 			case "boss_3_pause":
 			{
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(19);
 				world.spawnGroup("fortuna_19");
 				showOnScreenMsg(world, NpcStringId.BLOODSUCKING_CREATURES_WAKE_THE_SOLDIERS_NOW, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				startQuestTimer("check_fortuna_status", 5000, npc, null);
-				return null;
+				startScriptTimer("check_fortuna_status", 5000, npc);
+				return;
 			}
 			case "boss_4_pause":
 			{
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(23);
 				world.spawnGroup("fortuna_23");
 				showOnScreenMsg(world, NpcStringId.DARKNESS_SWALLOW_EVERYTHING_AWAY, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				startQuestTimer("check_fortuna_status", 5000, npc, null);
-				return null;
+				startScriptTimer("check_fortuna_status", 5000, npc);
+				return;
 			}
 			case "boss_5_pause":
 			{
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(26);
 				world.spawnGroup("fortuna_26");
 				showOnScreenMsg(world, NpcStringId.I_NOW_HAVE_TO_GO_AND_HANDLE_IT, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				startQuestTimer("check_fortuna_status", 5000, npc, null);
-				return null;
+				startScriptTimer("check_fortuna_status", 5000, npc);
+				return;
 			}
 			case "boss_6_pause":
 			{
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(27);
 				world.spawnGroup("fortuna_last_boss");
 				showOnScreenMsg(world, NpcStringId.SILENT_HORROR, ExShowScreenMessage.BOTTOM_RIGHT, 6000, true);
-				return null;
+				return;
 			}
 			case "check_fortuna_status":
 			{
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -199,7 +231,7 @@ public class Fortuna extends InstanceScript
 						world.setStatus(1);
 						world.spawnGroup("fortuna_1");
 						showOnScreenMsg(world, NpcStringId.WHO_DARE_TO_INTERRUPT_OUR_REST, ExShowScreenMessage.TOP_CENTER, 10000, true);
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 1:
@@ -210,7 +242,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_2");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 2:
@@ -221,7 +253,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_3");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 3:
@@ -233,7 +265,7 @@ public class Fortuna extends InstanceScript
 							showOnScreenMsg(world, NpcStringId.THOSE_WHO_CAME_HERE_LOOKING_FOR_CURSED_ONES_WELCOME, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						}
 						
-						startQuestTimer("check_fortuna_status", 15000, npc, null);
+						startScriptTimer("check_fortuna_status", 15000, npc);
 						break;
 					}
 					case 4:
@@ -244,7 +276,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_5");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 5:
@@ -256,7 +288,7 @@ public class Fortuna extends InstanceScript
 							showOnScreenMsg(world, NpcStringId.LET_S_SEE_HOW_MUCH_YOU_CAN_ENDURE, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						}
 						
-						startQuestTimer("check_fortuna_status", 15000, npc, null);
+						startScriptTimer("check_fortuna_status", 15000, npc);
 						break;
 					}
 					case 6:
@@ -267,7 +299,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_7");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 7:
@@ -278,7 +310,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_8");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 8:
@@ -289,7 +321,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_9");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 9:
@@ -301,18 +333,18 @@ public class Fortuna extends InstanceScript
 							showOnScreenMsg(world, NpcStringId.WEEPING_YUI_APPEARS, ExShowScreenMessage.BOTTOM_RIGHT, 6000, true);
 						}
 						
-						startQuestTimer("check_fortuna_status", 35000, npc, null);
+						startScriptTimer("check_fortuna_status", 35000, npc);
 						break;
 					}
 					case 10:
 					{
 						if (world.getAliveNpcCount() == 1)
 						{
-							startQuestTimer("boss_1_pause", 30000, npc, null);
+							startScriptTimer("boss_1_pause", 30000, npc);
 						}
 						else
 						{
-							startQuestTimer("check_fortuna_status", 5000, npc, null);
+							startScriptTimer("check_fortuna_status", 5000, npc);
 						}
 						break;
 					}
@@ -324,7 +356,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_12");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 12:
@@ -335,7 +367,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_13");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 13:
@@ -346,7 +378,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_14");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 14:
@@ -358,18 +390,18 @@ public class Fortuna extends InstanceScript
 							showOnScreenMsg(world, NpcStringId.ENRAGED_MASTER_KINEN, ExShowScreenMessage.BOTTOM_RIGHT, 6000, true);
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 15:
 					{
 						if (world.getAliveNpcCount() == 1)
 						{
-							startQuestTimer("boss_2_pause", 30000, npc, null);
+							startScriptTimer("boss_2_pause", 30000, npc);
 						}
 						else
 						{
-							startQuestTimer("check_fortuna_status", 5000, npc, null);
+							startScriptTimer("check_fortuna_status", 5000, npc);
 						}
 						break;
 					}
@@ -381,7 +413,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_17");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 17:
@@ -393,18 +425,18 @@ public class Fortuna extends InstanceScript
 							showOnScreenMsg(world, NpcStringId.MAGICAL_WARRIOR_KONYAR_APPEARS, ExShowScreenMessage.BOTTOM_RIGHT, 6000, true);
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 18:
 					{
 						if (world.getAliveNpcCount() == 1)
 						{
-							startQuestTimer("boss_3_pause", 30000, npc, null);
+							startScriptTimer("boss_3_pause", 30000, npc);
 						}
 						else
 						{
-							startQuestTimer("check_fortuna_status", 5000, npc, null);
+							startScriptTimer("check_fortuna_status", 5000, npc);
 						}
 						break;
 					}
@@ -417,7 +449,7 @@ public class Fortuna extends InstanceScript
 							showOnScreenMsg(world, NpcStringId.THIS_IS_ONLY_THE_START, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 20:
@@ -428,7 +460,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_21");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 21:
@@ -440,18 +472,18 @@ public class Fortuna extends InstanceScript
 							showOnScreenMsg(world, NpcStringId.SIR_LESYINDA_OF_THE_BLACK_SHADOW_APPEARS, ExShowScreenMessage.BOTTOM_RIGHT, 6000, true);
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 22:
 					{
 						if (world.getAliveNpcCount() == 1)
 						{
-							startQuestTimer("boss_4_pause", 30000, npc, null);
+							startScriptTimer("boss_4_pause", 30000, npc);
 						}
 						else
 						{
-							startQuestTimer("check_fortuna_status", 5000, npc, null);
+							startScriptTimer("check_fortuna_status", 5000, npc);
 						}
 						break;
 					}
@@ -463,7 +495,7 @@ public class Fortuna extends InstanceScript
 							world.spawnGroup("fortuna_24");
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 24:
@@ -475,19 +507,19 @@ public class Fortuna extends InstanceScript
 							showOnScreenMsg(world, NpcStringId.MUKSHU_THE_COWARD_AND_BLIND_HORNAFI_APPEARS, ExShowScreenMessage.BOTTOM_RIGHT, 6000, true);
 						}
 						
-						startQuestTimer("check_fortuna_status", 5000, npc, null);
+						startScriptTimer("check_fortuna_status", 5000, npc);
 						break;
 					}
 					case 25:
 					{
 						if (world.getAliveNpcCount() == 1)
 						{
-							startQuestTimer("boss_5_pause", 30000, npc, null);
+							startScriptTimer("boss_5_pause", 30000, npc);
 							showOnScreenMsg(world, NpcStringId.DARKNESS_SWALLOW_EVERYTHING_AWAY, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						}
 						else
 						{
-							startQuestTimer("check_fortuna_status", 5000, npc, null);
+							startScriptTimer("check_fortuna_status", 5000, npc);
 						}
 						break;
 					}
@@ -495,24 +527,30 @@ public class Fortuna extends InstanceScript
 					{
 						if (world.getAliveNpcCount() == 1)
 						{
-							startQuestTimer("boss_6_pause", 30000, npc, null);
+							startScriptTimer("boss_6_pause", 30000, npc);
 							showOnScreenMsg(world, NpcStringId.I_NOW_HAVE_TO_GO_AND_HANDLE_IT, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						}
 						else
 						{
-							startQuestTimer("check_fortuna_status", 5000, npc, null);
+							startScriptTimer("check_fortuna_status", 5000, npc);
 						}
 						break;
 					}
 				}
 				
-				return null;
+				return;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method checks if the {@code Npc} belongs to an instance world.<br>
+	 * If it does, the instance will be finished.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon A boolean indicating if the {@code Npc} was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -522,12 +560,24 @@ public class Fortuna extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the required .htm file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Fortuna} script.<br>
+	 * It initializes a new instance of the {@code Fortuna} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Fortuna();

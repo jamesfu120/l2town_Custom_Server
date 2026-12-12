@@ -40,13 +40,20 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * An olympiad stadium
+ * Represents a specific zone configuration for an olympiad stadium.<br>
+ * This class handles the unique behaviors and settings required for olympiad events.
  * @author durgus, DS
  */
 public class OlympiadStadiumZone extends ZoneRespawn
 {
 	private List<Location> _spectatorLocations;
 	
+	/**
+	 * Creates a new {@code OlympiadStadiumZone} instance.<br>
+	 * This constructor initializes the zone with a specific ID.<br>
+	 * It also loads or creates the default settings for this zone.
+	 * @param id The unique identifier for the stadium zone.
+	 */
 	public OlympiadStadiumZone(int id)
 	{
 		super(id);
@@ -86,17 +93,32 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Retrieves the configuration settings for this zone.<br>
+	 * This method returns a {@code Settings} object.
+	 * @return the {@code Settings} of the current zone.
+	 */
 	@Override
 	public Settings getSettings()
 	{
 		return (Settings) super.getSettings();
 	}
 	
+	/**
+	 * Adds a new task to the olympiad stadium settings.<br>
+	 * This method links an {@code OlympiadGameTask} to the current zone.
+	 * @param task The {@code OlympiadGameTask} to be registered.
+	 */
 	public void registerTask(OlympiadGameTask task)
 	{
 		getSettings().setTask(task);
 	}
 	
+	/**
+	 * Opens all closed doors in the current instance.<br>
+	 * This method iterates through every {@code Door} object.<br>
+	 * It calls {@code openMe()} on any door that is not already open.
+	 */
 	public void openDoors()
 	{
 		for (Door door : InstanceManager.getInstance().getInstance(getInstanceId()).getDoors())
@@ -108,6 +130,12 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Closes all open doors in the current instance.<br>
+	 * This method iterates through every {@code Door} object.<br>
+	 * It checks if the door is not {@code null} and currently open.<br>
+	 * If both conditions are met, it calls {@code closeMe()} on that door.
+	 */
 	public void closeDoors()
 	{
 		for (Door door : InstanceManager.getInstance().getInstance(getInstanceId()).getDoors())
@@ -119,6 +147,11 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Spawns the buffer NPCs within the current instance.<br>
+	 * This method checks all {@code Npc} objects in the zone.<br>
+	 * It triggers {@code spawnMe()} for any {@code OlympiadManager} that is not yet spawned.
+	 */
 	public void spawnBuffers()
 	{
 		for (Npc buffer : InstanceManager.getInstance().getInstance(getInstanceId()).getNpcs())
@@ -130,6 +163,11 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Removes all active buffers from the current instance.<br>
+	 * This method iterates through all {@code Npc} objects in the zone.<br>
+	 * It checks if an {@code OlympiadManager} is spawned and calls its decay method.
+	 */
 	public void deleteBuffers()
 	{
 		for (Npc buffer : InstanceManager.getInstance().getInstance(getInstanceId()).getNpcs())
@@ -141,29 +179,46 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Sends the current olympiad information to relevant players.<br>
+	 * This method identifies observers and opponents within the same instance.<br>
+	 * It then sends an {@code ExOlympiadUserInfo} packet to those targets.
+	 * @param player The {@code Player} whose status needs to be broadcast.
+	 */
 	public void broadcastStatusUpdate(Player player)
 	{
 		final ExOlympiadUserInfo packet = new ExOlympiadUserInfo(player);
 		for (Player target : getPlayersInside())
 		{
-			if ((target != null) && (target.inObserverMode() || (target.getOlympiadSide() != player.getOlympiadSide())) && (target.getInstanceId() == player.getInstanceId()))
+			if ((target != null) && (target.getObserverMode().isActive() || (target.getOlympiadSide() != player.getOlympiadSide())) && (target.getInstanceId() == player.getInstanceId()))
 			{
 				target.sendPacket(packet);
 			}
 		}
 	}
 	
+	/**
+	 * Sends a specific packet to all players in observer mode.<br>
+	 * This method checks if the player is currently observing the zone.<br>
+	 * It ensures the player belongs to the correct instance before sending.
+	 * @param packet The {@code ServerPacket} to be sent to the observers.
+	 */
 	public void broadcastPacketToObservers(ServerPacket packet)
 	{
 		for (Player creature : getPlayersInside())
 		{
-			if ((creature != null) && creature.inObserverMode() && (creature.getInstanceId() == getInstanceId()))
+			if ((creature != null) && creature.getObserverMode().isActive() && (creature.getInstanceId() == getInstanceId()))
 			{
 				creature.sendPacket(packet);
 			}
 		}
 	}
 	
+	/**
+	 * Sends a packet to all players currently inside this zone.<br>
+	 * It checks if the player belongs to the same instance before sending.
+	 * @param packet The {@code ServerPacket} to be sent to the players.
+	 */
 	@Override
 	public void broadcastPacket(ServerPacket packet)
 	{
@@ -176,6 +231,12 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Creature} is affected by this zone.<br>
+	 * It verifies the creature's instance ID matches the current zone.
+	 * @param creature The {@code Creature} to check.
+	 * @return {@code true} if the creature is affected, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean isAffected(Creature creature)
 	{
@@ -192,6 +253,13 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		return false;
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters the zone.<br>
+	 * It sets the PVP status and checks for olympiad requirements.<br>
+	 * Players who do not meet the entry criteria will be kicked.<br>
+	 * Pets are automatically unsummoned if they are present.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -212,7 +280,7 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		if (player != null)
 		{
 			// only participants, observers and GMs allowed
-			if (!player.isGM() && !player.isInOlympiadMode() && !player.inObserverMode())
+			if (!player.isGM() && !player.isInOlympiadMode() && !player.getObserverMode().isActive())
 			{
 				ThreadPool.execute(new KickPlayer(player));
 			}
@@ -227,6 +295,12 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves the zone.<br>
+	 * It updates the {@code ZoneId} status for the creature.<br>
+	 * It sends specific packets if a player leaves during an active olympiad task.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -239,6 +313,11 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Updates the zone status for all characters currently inside this zone.<br>
+	 * It checks if an olympiad battle has started based on the zone settings.<br>
+	 * Players receive a system message and updated PVP status depending on the battle state.
+	 */
 	public void updateZoneStatusForCharactersInside()
 	{
 		if (getSettings().getOlympiadTask() == null)
@@ -305,11 +384,20 @@ public class OlympiadStadiumZone extends ZoneRespawn
 			}
 			
 			_player.teleToLocation(TeleportWhereType.TOWN);
-			_player.setInstanceId(0);
+			_player.setInstanceById(0);
 			_player = null;
 		}
 	}
 	
+	/**
+	 * Parses a location from the configuration file.<br>
+	 * It handles specific types like {@code spectatorSpawn}.<br>
+	 * If the type is not recognized, it uses the parent class logic.
+	 * @param x The X coordinate of the location.
+	 * @param y The Y coordinate of the location.
+	 * @param z The Z coordinate of the location.
+	 * @param type The type of location to parse.
+	 */
 	@Override
 	public void parseLoc(int x, int y, int z, String type)
 	{
@@ -328,6 +416,11 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Retrieves the list of locations where spectators can spawn.<br>
+	 * This method returns all predefined spectator points in the stadium.
+	 * @return a {@code List} of {@code Location} objects representing spectator spawns.
+	 */
 	public List<Location> getSpectatorSpawns()
 	{
 		return _spectatorLocations;

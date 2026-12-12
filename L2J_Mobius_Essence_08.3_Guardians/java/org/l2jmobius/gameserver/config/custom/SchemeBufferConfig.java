@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom scheme buffer related configurations.
+ * This class handles the loading of all custom scheme buffer related configurations.<br>
+ * It provides access to settings used by the {@code SchemeBuffer} system.
  * @author Mobius
  */
 public class SchemeBufferConfig
@@ -36,6 +37,10 @@ public class SchemeBufferConfig
 	public static int BUFFER_ITEM_ID;
 	public static int BUFFER_STATIC_BUFF_COST;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates the static variables in {@code SchemeBufferConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(SCHEME_BUFFER_CONFIG_FILE);

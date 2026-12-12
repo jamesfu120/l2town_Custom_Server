@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom captcha related configurations.
+ * This class loads all the custom captcha related configurations.<br>
+ * It provides access to settings used by the {@code Captcha} system.
  * @author Mobius
  */
 public class CaptchaConfig
@@ -39,6 +40,11 @@ public class CaptchaConfig
 	public static int KILL_COUNTER_RESET_TIME;
 	public static int VALIDATION_TIME;
 	
+	/**
+	 * Loads the captcha configuration settings from the file.<br>
+	 * This method populates all static fields in {@code CaptchaConfig}.<br>
+	 * It uses a {@code ConfigReader} to read values from the local config path.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CAPTCHA_CONFIG_FILE);

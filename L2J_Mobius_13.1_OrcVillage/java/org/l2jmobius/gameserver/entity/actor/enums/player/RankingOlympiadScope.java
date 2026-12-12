@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the scope for ranking systems within the Olympiad event.<br>
+ * This enum determines which players or groups are included in specific rankings.
  * @author Berezkin Nikolay
  */
 public enum RankingOlympiadScope
@@ -32,11 +34,21 @@ public enum RankingOlympiadScope
 	
 	final private int _id;
 	
+	/**
+	 * Creates a new instance of {@code RankingOlympiadScope}.<br>
+	 * This constructor initializes the internal ID.
+	 * @param id The unique identifier for the scope.
+	 */
 	private RankingOlympiadScope(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code RankingOlympiadScope}.<br>
+	 * This value is used to distinguish between different scope types.
+	 * @return The integer ID of the scope.
+	 */
 	public int getId()
 	{
 		return _id;

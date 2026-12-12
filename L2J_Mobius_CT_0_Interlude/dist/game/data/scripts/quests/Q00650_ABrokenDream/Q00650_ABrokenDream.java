@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00117_TheOceanOfDistantStars.Q00117_TheOceanOfDistantStars;
 
+/**
+ * A Broken Dream (650)
+ */
 public class Q00650_ABrokenDream extends Quest
 {
 	// NPC
@@ -37,6 +40,8 @@ public class Q00650_ABrokenDream extends Quest
 	// Monsters
 	private static final int CREWMAN = 22027;
 	private static final int VAGABOND = 22028;
+	private static final int CREWMAN_CHANCE = 575; // Out of 1000.
+	private static final int VAGABOND_CHANCE = 515; // Out of 1000.
 	
 	// Item
 	private static final int DREAM_FRAGMENT = 8514;
@@ -64,6 +69,11 @@ public class Q00650_ABrokenDream extends Quest
 		{
 			case "32054-01a.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -77,6 +87,11 @@ public class Q00650_ABrokenDream extends Quest
 			}
 			case "32054-05.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
@@ -120,16 +135,11 @@ public class Q00650_ABrokenDream extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
+		if ((qs != null) && (getRandom(1000) < (npc.getId() == CREWMAN ? CREWMAN_CHANCE : VAGABOND_CHANCE)))
 		{
-			return;
-		}
-		
-		if (getRandom(100) < 25)
-		{
-			giveItems(player, DREAM_FRAGMENT, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			giveItems(qs.getPlayer(), DREAM_FRAGMENT, 1);
+			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

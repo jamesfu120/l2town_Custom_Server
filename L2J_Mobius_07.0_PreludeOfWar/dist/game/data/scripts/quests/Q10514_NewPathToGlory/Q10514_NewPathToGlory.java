@@ -132,6 +132,11 @@ public class Q10514_NewPathToGlory extends Quest
 			}
 			case "30070-05.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_4))
 				{
 					qs.startQuest();

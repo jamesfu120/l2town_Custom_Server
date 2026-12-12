@@ -36,6 +36,7 @@ import org.l2jmobius.gameserver.data.holders.RecipeStatHolder;
 import org.l2jmobius.gameserver.data.xml.ItemData;
 import org.l2jmobius.gameserver.data.xml.RecipeData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
@@ -60,22 +61,39 @@ import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
+/**
+ * Manages the crafting and manufacturing systems for items within the game.<br>
+ * This class handles recipe data, item creation processes, and player interactions with crafting mechanics.
+ */
 public class RecipeManager
 {
 	protected static final Map<Integer, RecipeItemMaker> _activeMakers = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code RecipeManager}.<br>
+	 * This constructor is protected to prevent external instantiation.
+	 */
 	protected RecipeManager()
 	{
 		// Prevent external initialization.
 	}
 	
+	/**
+	 * Requests the opening of a recipe book for a specific player.<br>
+	 * This method checks if the player is currently busy manufacturing an item.<br>
+	 * If they are busy, it sends a warning message to the player.<br>
+	 * Otherwise, it sends the appropriate list of recipes based on the craft type.
+	 * @param player The {@code Player} who is requesting to see the book.
+	 * @param isDwarvenCraft A boolean indicating if the {@code true} value represents Dwarven crafting or {@code false} for common crafting.
+	 */
 	public void requestBookOpen(Player player, boolean isDwarvenCraft)
 	{
 		// Check if player is trying to alter recipe book while engaged in manufacturing.
+		final RecipeBook recipeBook = player.getRecipeBook();
 		if (!_activeMakers.containsKey(player.getObjectId()))
 		{
 			final RecipeBookItemList response = new RecipeBookItemList(isDwarvenCraft, player.getMaxMp());
-			response.addRecipes(isDwarvenCraft ? player.getDwarvenRecipeBook() : player.getCommonRecipeBook());
+			response.addRecipes(isDwarvenCraft ? recipeBook.getDwarven() : recipeBook.getCommon());
 			player.sendPacket(response);
 			return;
 		}
@@ -83,11 +101,24 @@ public class RecipeManager
 		player.sendPacket(SystemMessageId.YOU_MAY_NOT_ALTER_YOUR_RECIPE_BOOK_WHILE_ENGAGED_IN_MANUFACTURING);
 	}
 	
+	/**
+	 * Cancels the current item manufacturing process for a player.<br>
+	 * This removes the {@code Player} from the active makers list.
+	 * @param player The {@code Player} who is currently crafting an item.
+	 */
 	public void requestMakeItemAbort(Player player)
 	{
 		_activeMakers.remove(player.getObjectId()); // TODO: anything else here?
 	}
 	
+	/**
+	 * Initiates the manufacturing process for a specific item.<br>
+	 * This method validates the recipe and checks if the manufacturer is allowed to craft it.<br>
+	 * It then starts the crafting task in a background thread or executes it immediately.
+	 * @param manufacturer The {@code Player} who will perform the crafting.
+	 * @param recipeListId The unique identifier for the {@code RecipeList}.
+	 * @param player The {@code Player} who requested the manufacturing action.
+	 */
 	public void requestManufactureItem(Player manufacturer, int recipeListId, Player player)
 	{
 		final RecipeList recipeList = RecipeData.getInstance().getValidRecipeList(player, recipeListId);
@@ -96,7 +127,8 @@ public class RecipeManager
 			return;
 		}
 		
-		if (!manufacturer.getDwarvenRecipeBook().contains(recipeList) && !manufacturer.getCommonRecipeBook().contains(recipeList))
+		final RecipeBook recipeBook = manufacturer.getRecipeBook();
+		if (!recipeBook.getDwarven().contains(recipeList) && !recipeBook.getCommon().contains(recipeList))
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " sent a false recipe id.", GeneralConfig.DEFAULT_PUNISH);
 			return;
@@ -124,6 +156,13 @@ public class RecipeManager
 		}
 	}
 	
+	/**
+	 * Initiates the process of crafting an item for a specific player.<br>
+	 * This method validates if the player is allowed to craft based on their current state and recipe ownership.<br>
+	 * It handles the creation logic either immediately or via a thread pool depending on server configuration.
+	 * @param player The {@code Player} who is requesting to make the item.
+	 * @param recipeListId The unique identifier for the {@code RecipeList} to be used.
+	 */
 	public void requestMakeItem(Player player, int recipeListId)
 	{
 		// Check if player is trying to operate a private store or private workshop while engaged in combat.
@@ -139,14 +178,16 @@ public class RecipeManager
 			return;
 		}
 		
-		if (!player.getDwarvenRecipeBook().contains(recipeList) && !player.getCommonRecipeBook().contains(recipeList))
+		final RecipeBook recipeBook = player.getRecipeBook();
+		if (!recipeBook.getDwarven().contains(recipeList) && !recipeBook.getCommon().contains(recipeList))
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " sent a false recipe id.", GeneralConfig.DEFAULT_PUNISH);
 			return;
 		}
 		
 		// Check if player is busy (possible if alt game creation is enabled).
-		if (PlayerConfig.ALT_GAME_CREATION && _activeMakers.containsKey(player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if (PlayerConfig.ALT_GAME_CREATION && _activeMakers.containsKey(objectId))
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.S2_S1);
 			sm.addItemName(recipeList.getItemId());
@@ -160,7 +201,7 @@ public class RecipeManager
 		{
 			if (PlayerConfig.ALT_GAME_CREATION)
 			{
-				_activeMakers.put(player.getObjectId(), maker);
+				_activeMakers.put(objectId, maker);
 				ThreadPool.schedule(maker, 100);
 			}
 			else
@@ -247,7 +288,7 @@ public class RecipeManager
 			// Check that customer can afford to pay for creation services.
 			if (_player != _target)
 			{
-				final ManufactureItem item = _player.getManufactureItems().get(_recipeList.getId());
+				final ManufactureItem item = _player.getRecipeBook().getShopItems().get(_recipeList.getId());
 				if (item == null) // A recipe known but not offered in the workshop was made for free (price 0).
 				{
 					abort();
@@ -409,8 +450,7 @@ public class RecipeManager
 			_items = listItems(true); // This line actually takes materials from inventory.
 			if (_items == null)
 			{
-				// handle possible cheaters here
-				// (they click craft then try to get rid of items in order to get free craft).
+				// Handle potential cheaters who attempt to discard items after clicking craft to obtain free crafts.
 				// The customer already paid above: give the fee back, nothing was made.
 				if ((_target != _player) && (_price > 0))
 				{
@@ -789,6 +829,11 @@ public class RecipeManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code RecipeManager}.<br>
+	 * This provides a global access point to manage crafting recipes.
+	 * @return The active {@code RecipeManager} instance.
+	 */
 	public static RecipeManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

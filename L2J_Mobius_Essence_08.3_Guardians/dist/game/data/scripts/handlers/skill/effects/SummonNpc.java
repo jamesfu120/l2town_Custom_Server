@@ -50,7 +50,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Npc effect implementation.
+ * This class handles the logic for summoning an {@code Npc} as a skill effect.<br>
+ * It manages the spawning of entities based on defined data and locations.
  * @author Zoey76, Liamxroy
  */
 public class SummonNpc extends AbstractEffect
@@ -66,6 +67,12 @@ public class SummonNpc extends AbstractEffect
 	private final int _skillDelay;
 	private final List<SkillHolder> _skills = new ArrayList<>(1);
 	
+	/**
+	 * Creates a new instance of the {@code SummonNpc} effect.<br>
+	 * This constructor initializes all properties using values from a {@code StatSet}.<br>
+	 * It sets parameters like NPC ID, count, and behavior flags.
+	 * @param params The {@code StatSet} containing all configuration data for the summon.
+	 */
 	public SummonNpc(StatSet params)
 	{
 		_despawnDelay = params.getInt("despawnDelay", 0);
@@ -87,18 +94,37 @@ public class SummonNpc extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON_NPC;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant summon effect for a specific skill.<br>
+	 * This method handles spawning NPCs, decoys, or effect points based on the skill data.<br>
+	 * It validates the target and determines the correct spawn coordinates.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger the summon.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -114,7 +140,7 @@ public class SummonNpc extends AbstractEffect
 		}
 		
 		final Player player = effector.asPlayer();
-		if (player.inObserverMode())
+		if (player.getObserverMode().isActive())
 		{
 			return;
 		}
@@ -294,8 +320,10 @@ public class SummonNpc extends AbstractEffect
 				
 				// npc.setSummoner(player);
 				player.setRecallCreature(npc);
-				npc.setName(npcTemplate.getName());
-				npc.setTitle(npcTemplate.getName());
+				
+				final String templateName = npcTemplate.getName();
+				npc.setName(templateName);
+				npc.setTitle(templateName);
 				if (_despawnDelay > 0)
 				{
 					if (skillTask != null)
@@ -308,10 +336,18 @@ public class SummonNpc extends AbstractEffect
 				}
 				
 				npc.broadcastInfo();
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Schedules a recurring task to apply skills to nearby players.<br>
+	 * This method checks for visible {@code Player} objects within a range of 300.<br>
+	 * It broadcasts and applies effects based on the creature's skill holders.
+	 * @param creature The {@code Creature} that will trigger the skill effects.
+	 * @return A {@code ScheduledFuture} representing the periodic task.
+	 */
 	private ScheduledFuture<?> skillTask(Creature creature)
 	{
 		return ThreadPool.scheduleAtFixedRate(() -> World.forEachVisibleObjectInRange(creature, Player.class, 300, nearby ->

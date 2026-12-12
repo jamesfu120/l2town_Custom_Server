@@ -33,18 +33,32 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerHe
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for the daily mission related to enchanting Henna.<br>
+ * It listens for {@code OnPlayerHennaEnchant} events to track player progress.
  * @author Liamxroy
  */
 public class EnchantHennaDailyMissionHandler extends AbstractDailyMissionHandler
 {
 	private final int _amount;
 	
+	/**
+	 * Initializes the handler for the Henna Enchant daily mission.<br>
+	 * This constructor sets up the required completion amount from the provided data.
+	 * @param holder The {@code DailyMissionDataHolder} containing the mission configuration.
+	 */
 	public EnchantHennaDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
 		_amount = holder.getRequiredCompletions();
 	}
 	
+	/**
+	 * Checks if the player can currently perform this daily mission.<br>
+	 * It verifies if the mission status is set to {@code AVAILABLE}.<br>
+	 * This may involve checking if the required progress amount has been met.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the mission is available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -72,19 +86,37 @@ public class EnchantHennaDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Initializes the handler by registering necessary event listeners.<br>
+	 * This method sets up the {@code ON_PLAYER_HENNA_ENCHANT} listener.<br>
+	 * It ensures that mission progress is tracked correctly.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Players().addListener(new ConsumerEventListener(this, EventType.ON_PLAYER_HENNA_ENCHANT, (Consumer<OnPlayerHennaEnchant>) this::onPlayerHennaEnchant, this));
 	}
 	
+	/**
+	 * Handles the logic when a player enchants henna.<br>
+	 * This method retrieves the player's daily mission data.<br>
+	 * It then calls {@code processMission} to update the progress.
+	 * @param event The {@code OnPlayerHennaEnchant} event containing the player information.
+	 */
 	private void onPlayerHennaEnchant(OnPlayerHennaEnchant event)
 	{
 		final Player player = event.getPlayer();
-		final DailyMissionPlayerEntry missionData = getPlayerEntry(event.getPlayer().getObjectId(), true);
+		final DailyMissionPlayerEntry missionData = getPlayerEntry(player.getObjectId(), true);
 		processMission(missionData, player);
 	}
 	
+	/**
+	 * Updates the progress of a specific daily mission for a player.<br>
+	 * This method checks if the mission is currently unavailable.<br>
+	 * It increases the progress and changes the status to {@code AVAILABLE} if the required amount is met.
+	 * @param missionData The data entry containing the current mission progress.
+	 * @param player The {@code Player} object associated with the mission.
+	 */
 	private void processMission(DailyMissionPlayerEntry missionData, Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);

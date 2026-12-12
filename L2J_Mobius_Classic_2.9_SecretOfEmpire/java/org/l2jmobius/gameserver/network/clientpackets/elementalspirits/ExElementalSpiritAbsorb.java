@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritAbsorb;
 
 /**
+ * Handles the client-side packet for absorbing an elemental spirit.<br>
+ * This packet is triggered when a player uses an {@code ElementalSpiritAbsorbItemHolder} to gain a new spirit.
  * @author JoeAlisson
  */
 public class ExElementalSpiritAbsorb extends ClientPacket
@@ -85,6 +87,14 @@ public class ExElementalSpiritAbsorb extends ClientPacket
 		player.sendPacket(new ElementalSpiritAbsorb(player, _type, canAbsorb));
 	}
 	
+	/**
+	 * Verifies if the player can perform an absorption action.<br>
+	 * Checks for store mode, battle status, and spirit level limits.<br>
+	 * Validates that the required items are available in the inventory.
+	 * @param player The {@code Player} attempting the action.
+	 * @param spirit The {@code ElementalSpirit} being modified.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
 	private boolean checkConditions(Player player, ElementalSpirit spirit)
 	{
 		if (player.isInStoreMode())

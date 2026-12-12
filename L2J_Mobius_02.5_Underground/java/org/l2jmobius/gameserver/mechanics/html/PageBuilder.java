@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.html.pagehandlers.DefaultPageHandler;
 import org.l2jmobius.gameserver.mechanics.html.styles.DefaultStyle;
 
 /**
+ * Provides a fluent API for constructing and configuring HTML pages.<br>
+ * It simplifies the creation of complex page structures by chaining various configuration methods.
  * @author UnAfraid
  * @param <T>
  */
@@ -39,6 +41,13 @@ public class PageBuilder<T>
 	private IHtmlStyle _style = DefaultStyle.INSTANCE;
 	private IBodyHandler<T> _bodyHandler;
 	
+	/**
+	 * Creates a new instance of {@code PageBuilder}.<br>
+	 * This constructor initializes the internal data for page construction.
+	 * @param elements The collection of items to be displayed on the pages.
+	 * @param elementsPerPage The maximum number of items allowed per page.
+	 * @param bypass A string used to determine if certain formatting rules should be skipped.
+	 */
 	private PageBuilder(Collection<T> elements, int elementsPerPage, String bypass)
 	{
 		_elements = elements;
@@ -46,12 +55,25 @@ public class PageBuilder<T>
 		_bypass = bypass;
 	}
 	
+	/**
+	 * Sets the current page number for the builder.<br>
+	 * The value will be at least {@code 0}.
+	 * @param currentPage The page number to set.
+	 * @return This {@code PageBuilder} instance.
+	 */
 	public PageBuilder<T> currentPage(int currentPage)
 	{
 		_currentPage = Math.max(currentPage, 0);
 		return this;
 	}
 	
+	/**
+	 * Sets the handler for processing the body of the page.<br>
+	 * This method assigns a custom {@code IBodyHandler} to the builder.<br>
+	 * The provided {@code bodyHandler} must not be {@code null}.
+	 * @param bodyHandler The handler used to process the body content.
+	 * @return The current {@code PageBuilder} instance for chaining.
+	 */
 	public PageBuilder<T> bodyHandler(IBodyHandler<T> bodyHandler)
 	{
 		Objects.requireNonNull(bodyHandler, "Body Handler cannot be null!");
@@ -59,6 +81,13 @@ public class PageBuilder<T>
 		return this;
 	}
 	
+	/**
+	 * Sets the custom handler for managing pages.<br>
+	 * This method updates the internal {@code IPageHandler} instance.<br>
+	 * It returns the current {@code PageBuilder} object to allow for method chaining.
+	 * @param pageHandler The new {@code IPageHandler} implementation to use.
+	 * @return The current {@code PageBuilder} instance.
+	 */
 	public PageBuilder<T> pageHandler(IPageHandler pageHandler)
 	{
 		Objects.requireNonNull(pageHandler, "Page Handler cannot be null!");
@@ -66,6 +95,13 @@ public class PageBuilder<T>
 		return this;
 	}
 	
+	/**
+	 * Sets the custom formatter for handling bypasses.<br>
+	 * This method updates the internal {@code _formatter} field.<br>
+	 * It returns the current {@code PageBuilder} instance to allow for method chaining.
+	 * @param formatter The {@code I BypassFormatter} to use for formatting.
+	 * @return The current {@code PageBuilder} instance.
+	 */
 	public PageBuilder<T> formatter(IBypassFormatter formatter)
 	{
 		Objects.requireNonNull(formatter, "Formatter cannot be null!");
@@ -73,6 +109,13 @@ public class PageBuilder<T>
 		return this;
 	}
 	
+	/**
+	 * Sets the visual style for the page.<br>
+	 * This method updates the internal {@code IHtmlStyle} object.<br>
+	 * It returns the current {@code PageBuilder} instance to allow for method chaining.
+	 * @param style The new {@code IHtmlStyle} to apply to the page.
+	 * @return The current {@code PageBuilder} instance.
+	 */
 	public PageBuilder<T> style(IHtmlStyle style)
 	{
 		Objects.requireNonNull(style, "Style cannot be null!");
@@ -80,12 +123,20 @@ public class PageBuilder<T>
 		return this;
 	}
 	
+	/**
+	 * Constructs the final {@code PageResult} based on current settings.<br>
+	 * It calculates total pages and applies the pagination template.<br>
+	 * The method ensures the current page is within valid bounds.<br>
+	 * It uses the body handler to generate the content string.
+	 * @return A new {@code PageResult} containing the generated HTML components.
+	 */
 	public PageResult build()
 	{
 		Objects.requireNonNull(_bodyHandler, "Body was not set!");
 		
 		final StringBuilder pagerTemplate = new StringBuilder();
-		final int pages = (_elements.size() / _elementsPerPage) + ((_elements.size() % _elementsPerPage) > 0 ? 1 : 0);
+		final int elementSize = _elements.size();
+		final int pages = (elementSize / _elementsPerPage) + ((elementSize % _elementsPerPage) > 0 ? 1 : 0);
 		if (pages > 1)
 		{
 			_pageHandler.apply(_bypass, _currentPage, pages - 1, pagerTemplate, _formatter, _style);
@@ -103,11 +154,31 @@ public class PageBuilder<T>
 		return new PageResult(pages, pagerTemplate, sb);
 	}
 	
+	/**
+	 * Creates a new {@code PageBuilder} instance.<br>
+	 * This method initializes the builder with a collection of items.<br>
+	 * It sets the number of items to show per page and the bypass string.
+	 * @param <T> The type of elements in the collection.
+	 * @param elements The collection of items to be displayed on the pages.
+	 * @param elementsPerPage The maximum number of items allowed on a single page.
+	 * @param bypass A string used to identify specific bypass rules.
+	 * @return A new {@code PageBuilder} instance configured with the provided values.
+	 */
 	public static <T> PageBuilder<T> newBuilder(Collection<T> elements, int elementsPerPage, String bypass)
 	{
 		return new PageBuilder<>(elements, elementsPerPage, bypass.trim());
 	}
 	
+	/**
+	 * Creates a new {@code PageBuilder} instance.<br>
+	 * This method initializes the builder with an array of items.<br>
+	 * It sets the number of items to show per page and the bypass string.
+	 * @param <T> The type of elements in the list.
+	 * @param elements An array of objects to be displayed on the pages.
+	 * @param elementsPerPage The maximum number of elements allowed on a single page.
+	 * @param bypass A string used to identify specific bypass rules.
+	 * @return A new {@code PageBuilder} instance configured with the provided data.
+	 */
 	public static <T> PageBuilder<T> newBuilder(T[] elements, int elementsPerPage, String bypass)
 	{
 		return new PageBuilder<>(Arrays.asList(elements), elementsPerPage, bypass.trim());

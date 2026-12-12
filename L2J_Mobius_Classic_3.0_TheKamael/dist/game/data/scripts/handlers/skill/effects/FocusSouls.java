@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Focus Souls effect implementation.
+ * This class handles the logic for the {@code FocusSouls} skill effect.<br>
+ * It manages how the effect interacts with entities and modifies game stats.
  * @author nBd, Adry_85
  */
 public class FocusSouls extends AbstractEffect
@@ -35,18 +36,37 @@ public class FocusSouls extends AbstractEffect
 	private final int _charge;
 	private final SoulType _type;
 	
+	/**
+	 * Creates a new instance of the {@code FocusSouls} effect.<br>
+	 * It initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public FocusSouls(StatSet params)
 	{
 		_charge = params.getInt("charge", 0);
 		_type = params.getEnum("type", SoulType.class, SoulType.LIGHT);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of this skill to a target.<br>
+	 * It increases the soul count of the {@code effected} creature if they are a {@code Player}.<br>
+	 * The amount added depends on the current charge and maximum souls.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

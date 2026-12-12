@@ -80,10 +80,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -167,10 +167,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -254,10 +254,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -341,10 +341,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -428,10 +428,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -515,10 +515,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -582,10 +582,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -669,10 +669,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -756,10 +756,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKBACK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -843,10 +843,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -930,10 +930,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1017,10 +1017,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1104,10 +1104,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1171,10 +1171,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<PARALYZE>100</PARALYZE>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1258,10 +1258,10 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="AttackTrait">
-				<DISARM>100</DISARM>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="Speed">
 				<value level="1">100</value>
@@ -1309,10 +1309,11 @@
 			<value level="3">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">74</value>
-			<value level="3">75</value>
+			<value level="1">59</value>
+			<value level="2">60</value>
+			<value level="3">61</value>
 		</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -1350,6 +1351,7 @@
 		<coolTime>500</coolTime>
 		<effectPoint>707</effectPoint>
 		<hitTime>1500</hitTime>
+		<mpConsume>32</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
@@ -1370,7 +1372,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1800</abnormalTime>
-		<abnormalType>STEEL_MIND</abnormalType>
+		<abnormalType>DWARF_GOLEM</abnormalType>
 		<abnormalVisualEffect>PMENTAL_TRAIL</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<coolTime>30000</coolTime>
@@ -1431,7 +1433,8 @@
 			<value level="4">118</value>
 			<value level="5">119</value>
 		</magicLevel>
-		<mpConsume>151</mpConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>

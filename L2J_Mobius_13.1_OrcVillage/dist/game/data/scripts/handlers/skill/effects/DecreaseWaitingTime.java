@@ -31,23 +31,46 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculu
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of reducing a skill's waiting time.<br>
+ * It modifies the {@code PlayerVariables} to decrease the cooldown period for specific skills.
  * @author CostyKiller
  */
 public class DecreaseWaitingTime extends AbstractEffect
 {
 	private final long _time;
 	
+	/**
+	 * This constructor initializes the effect with a specific time value.<br>
+	 * It retrieves the {@code time} property from the provided {@code StatSet}.<br>
+	 * If no value is found, it defaults to {@code 0}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public DecreaseWaitingTime(StatSet params)
 	{
 		_time = params.getLong("time", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for decreasing homunculus waiting time.<br>
+	 * This method checks if the player has a valid creation in progress.<br>
+	 * It validates the remaining time before updating the {@code PlayerVariables}.<br>
+	 * If requirements are met, it reduces the wait time and sends a packet to the player.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill being used.
+	 * @param item The item consumed to trigger the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

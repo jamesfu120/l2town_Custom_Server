@@ -37,7 +37,7 @@ import quests.Q10379_AnUninvitedGuest.Q10379_AnUninvitedGuest;
 /**
  * The Executioner's Execution (10380)
  * @URL https://l2wiki.com/The_Executioner%27s_Execution
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10380_TheExecutionersExecution extends Quest
 {
@@ -94,6 +94,11 @@ public class Q10380_TheExecutionersExecution extends Quest
 			}
 			case "warden_endrigo_q10380_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, ENDRIGO, NpcStringId.IT_IS_TIME_TO_PUT_THIS_TO_AN_END_ARE_YOU_READY));
 				htmltext = event;
@@ -101,6 +106,11 @@ public class Q10380_TheExecutionersExecution extends Quest
 			}
 			case "warden_endrigo_q10380_10.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, ENDRIGO, NpcStringId.YOU_DEFEATED_THE_GUILLOTINE_OF_DEATH_I_THINK_THAT_WAS_TRULY_AMAZING));
 				giveItems(player, GLORIOUS_T_SHIRT, 1);
 				addExpAndSp(player, 1022967090, 245512);

@@ -519,7 +519,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>12</mpConsume>
+		<mpConsume>9</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="6132" toLevel="1" name="Decrease Atk. Spd.">
@@ -542,7 +543,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="6133" toLevel="1" name="Mysterious Effect">
@@ -587,7 +589,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>15</mpConsume>
+		<mpConsume>12</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="6135" toLevel="1" name="Mutant Curse">
@@ -709,7 +712,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 	</skill>
 	<skill id="6141" toLevel="1" name="Source of Marsh">
 		<icon>icon.skill0000</icon>
@@ -797,7 +801,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>74</mpConsume>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="6144" toLevel="1" name="Ancient Beam">
@@ -812,7 +817,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>74</mpConsume>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="6145" toLevel="1" name="Earth Wyrm's Evil Aura">
@@ -828,7 +834,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>74</mpConsume>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 	</skill>
 	<skill id="6146" toLevel="1" name="Forfeiture of Will">
@@ -1157,7 +1164,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<trait>HOLD</trait>
 	</skill>

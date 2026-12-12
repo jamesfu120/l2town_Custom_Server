@@ -24,12 +24,12 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * @author QuangNguyen
+ * @author QuangNguyen, Mobius
  */
 public class Q00933_ExploringTheWestWingOfTheDungeonOfAbyss extends Quest
 {
@@ -81,6 +81,11 @@ public class Q00933_ExploringTheWestWingOfTheDungeonOfAbyss extends Quest
 			
 			case "31774-04.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= 40)
 				{
 					qs.startQuest();
@@ -90,6 +95,11 @@ public class Q00933_ExploringTheWestWingOfTheDungeonOfAbyss extends Quest
 			}
 			case "31775-04.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= 40)
 				{
 					qs.startQuest();
@@ -99,9 +109,14 @@ public class Q00933_ExploringTheWestWingOfTheDungeonOfAbyss extends Quest
 			}
 			case "end.htm":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				player.addExpAndSp(250000, 7700);
 				rewardItems(player, POD);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				break;
 			}
 		}

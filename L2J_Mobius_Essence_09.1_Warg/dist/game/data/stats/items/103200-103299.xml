@@ -143,6 +143,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50831" level="1" /> <!-- 21st Anniversary Game History Pack -->
+		</skills>
 	</item>
 	<item id="103212" name="Black Hat - Gracia" additionalName="Sealed" type="Armor">
 		<!-- A chapeau that is given those who has been playing Lineage 2 for a long time. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -156,6 +159,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50832" level="1" /> <!-- 21st Anniversary Game History Pack -->
+		</skills>
 	</item>
 	<item id="103213" name="Rad Hat - Destruction" additionalName="Sealed" type="Armor">
 		<!-- A chapeau that is given those who has been playing Lineage 2 for a long time. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -169,6 +175,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50833" level="1" /> <!-- 21st Anniversary Game History Pack -->
+		</skills>
 	</item>
 	<item id="103214" name="Golden Hat - Aden" additionalName="Sealed" type="Armor">
 		<!-- A chapeau that is given those who has been playing Lineage 2 for a long time. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -182,6 +191,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50834" level="1" /> <!-- 21st Anniversary Game History Pack -->
+		</skills>
 	</item>
 	<item id="103215" name="+6 ~ +8 Special Armor Pack" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -979,6 +991,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="1" /> <!-- Wolf's Rune Lv. 1 -->
+		</skills>
 	</item>
 	<item id="103293" name="Wolf's Rune Lv. 2 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font> P. Atk. <font color="FFBB00">+20</font> M. Atk. <font color="FFBB00">+20</font> P. Def. <font color="FFBB00">+20</font> M. Def. <font color="FFBB00">+20</font> Max HP <font color="FFBB00">+20</font> Max MP <font color="FFBB00">+20</font> Acquired XP <font color="FFBB00">+2%</font> Acquired SP <font color="FFBB00">+2%</font> MP Recovery Rate <font color="FFBB00">+2</font> -->
@@ -988,6 +1003,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="2" /> <!-- Wolf's Rune Lv. 2 -->
+		</skills>
 	</item>
 	<item id="103294" name="Wolf's Rune Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font> P. Atk. <font color="FFBB00">+30</font> M. Atk. <font color="FFBB00">+30</font> P. Def. <font color="FFBB00">+30</font> M. Def. <font color="FFBB00">+30</font> Max HP <font color="FFBB00">+30</font> Max MP <font color="FFBB00">+30</font> Acquired XP <font color="FFBB00">+3%</font> Acquired SP <font color="FFBB00">+3%</font> MP Recovery Rate <font color="FFBB00">+3</font> -->
@@ -997,6 +1015,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="3" /> <!-- Wolf's Rune Lv. 3 -->
+		</skills>
 	</item>
 	<item id="103295" name="Wolf's Rune Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font> P. Atk. <font color="FFBB00">+40</font> M. Atk. <font color="FFBB00">+40</font> P. Def. <font color="FFBB00">+40</font> M. Def. <font color="FFBB00">+40</font> Max HP <font color="FFBB00">+40</font> Max MP <font color="FFBB00">+40</font> Acquired XP <font color="FFBB00">+4%</font> Acquired SP <font color="FFBB00">+4%</font> MP Recovery Rate <font color="FFBB00">+4</font> -->
@@ -1006,6 +1027,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="4" /> <!-- Wolf's Rune Lv. 4 -->
+		</skills>
 	</item>
 	<item id="103296" name="Wolf's Rune Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font> P. Atk. <font color="FFBB00">+50</font> M. Atk. <font color="FFBB00">+50</font> P. Def. <font color="FFBB00">+50</font> M. Def. <font color="FFBB00">+50</font> Max HP <font color="FFBB00">+50</font> Max MP <font color="FFBB00">+50</font> Acquired XP <font color="FFBB00">+5%</font> Acquired SP <font color="FFBB00">+5%</font> MP Recovery Rate <font color="FFBB00">+5</font> -->
@@ -1015,6 +1039,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="5" /> <!-- Wolf's Rune Lv. 5 -->
+		</skills>
 	</item>
 	<item id="103297" name="Wolf's Rune Lv. 6 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font> P. Atk. <font color="FFBB00">+60</font> M. Atk. <font color="FFBB00">+60</font> P. Def. <font color="FFBB00">+60</font> M. Def. <font color="FFBB00">+60</font> Max HP <font color="FFBB00">+60</font> Max MP <font color="FFBB00">+60</font> Acquired XP <font color="FFBB00">+6%</font> Acquired SP <font color="FFBB00">+6%</font> MP Recovery Rate <font color="FFBB00">+6</font> -->
@@ -1024,6 +1051,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="6" /> <!-- Wolf's Rune Lv. 6 -->
+		</skills>
 	</item>
 	<item id="103298" name="Wolf's Rune Lv. 7 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font> P. Atk. <font color="FFBB00">+70</font> M. Atk. <font color="FFBB00">+70</font> P. Def. <font color="FFBB00">+70</font> M. Def. <font color="FFBB00">+70</font> Max HP <font color="FFBB00">+70</font> Max MP <font color="FFBB00">+70</font> Acquired XP <font color="FFBB00">+7%</font> Acquired SP <font color="FFBB00">+7%</font> MP Recovery Rate <font color="FFBB00">+7</font> -->
@@ -1033,6 +1063,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="7" /> <!-- Wolf's Rune Lv. 7 -->
+		</skills>
 	</item>
 	<item id="103299" name="Wolf's Rune Lv. 8 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font> P. Atk. <font color="FFBB00">+80</font> M. Atk. <font color="FFBB00">+80</font> P. Def. <font color="FFBB00">+80</font> M. Def. <font color="FFBB00">+80</font> Max HP <font color="FFBB00">+80</font> Max MP <font color="FFBB00">+80</font> Acquired XP <font color="FFBB00">+8%</font> Acquired SP <font color="FFBB00">+8%</font> MP Recovery Rate <font color="FFBB00">+8</font> -->
@@ -1042,5 +1075,8 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="8" /> <!-- Wolf's Rune Lv. 8 -->
+		</skills>
 	</item>
 </list>

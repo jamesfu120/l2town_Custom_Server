@@ -1,360 +1,600 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/EnchantItemData.xsd">
-	<!-- Scrolls: Enchant Weapon -->
-	<enchant id="959" targetGrade="S" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant A-grade Weapon -->
 	<enchant id="729" targetGrade="A" maxEnchant="16" safeEnchant="4" />
-	<enchant id="93976" targetGrade="A" maxEnchant="16" safeEnchant="4" />
-	<enchant id="947" targetGrade="B" maxEnchant="16" safeEnchant="4" />
-	<enchant id="93406" targetGrade="B" maxEnchant="16" safeEnchant="4" />
-	<enchant id="951" targetGrade="C" maxEnchant="16" safeEnchant="4" />
-	<enchant id="93408" targetGrade="C" maxEnchant="16" safeEnchant="4" />
-	<enchant id="955" targetGrade="D" maxEnchant="16" safeEnchant="4" />
-	<enchant id="93410" targetGrade="D" maxEnchant="16" safeEnchant="4" />
 
-	<!-- Scrolls: Enchant Armor -->
-	<enchant id="960" targetGrade="S" maxEnchant="16" safeEnchant="4" />
+	<!-- Scroll: Enchant A-grade Armor -->
 	<enchant id="730" targetGrade="A" maxEnchant="16" safeEnchant="4" />
-	<enchant id="93977" targetGrade="A" maxEnchant="16" safeEnchant="4" />
-	<enchant id="948" targetGrade="B" maxEnchant="16" safeEnchant="4" />
-	<enchant id="93407" targetGrade="B" maxEnchant="16" safeEnchant="4" />
-	<enchant id="952" targetGrade="C" maxEnchant="16" safeEnchant="4" />
-	<enchant id="93409" targetGrade="C" maxEnchant="16" safeEnchant="4" />
-	<enchant id="956" targetGrade="D" maxEnchant="16" safeEnchant="4" scrollGroupId="0" /> <!-- Default scroll groups binding. -->
-	<enchant id="93411" targetGrade="D" maxEnchant="16" safeEnchant="4" scrollGroupId="0" /> <!-- Default scroll groups binding. -->
 
-	<!-- Blessed Scrolls: Enchant Weapon -->
-	<enchant id="6577" targetGrade="S" maxEnchant="16" />
+	<!-- Scroll: Enchant B-grade Weapon -->
+	<enchant id="947" targetGrade="B" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant B-grade Armor -->
+	<enchant id="948" targetGrade="B" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant C-grade Weapon -->
+	<enchant id="951" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant C-grade Armor -->
+	<enchant id="952" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Weapon -->
+	<enchant id="955" targetGrade="D" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Armor -->
+	<enchant id="956" targetGrade="D" maxEnchant="16" safeEnchant="4" scrollGroupId="0" />
+
+	<!-- Scroll: Enchant S-grade Weapon -->
+	<enchant id="959" targetGrade="S" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant S-grade Armor -->
+	<enchant id="960" targetGrade="S" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Protecting Scroll: Enchant A-grade Weapon -->
 	<enchant id="6569" targetGrade="A" maxEnchant="16" />
+
+	<!-- Protecting Scroll: Enchant A-grade Armor -->
+	<enchant id="6570" targetGrade="A" maxEnchant="16" />
+
+	<!-- Protecting Scroll: Enchant B-grade Weapon -->
 	<enchant id="6571" targetGrade="B" maxEnchant="16" />
+
+	<!-- Protecting Scroll: Enchant B-grade Armor -->
+	<enchant id="6572" targetGrade="B" maxEnchant="16" />
+
+	<!-- Protecting Scroll: Enchant C-grade Weapon -->
 	<enchant id="6573" targetGrade="C" maxEnchant="16" />
+
+	<!-- Protecting Scroll: Enchant C-grade Armor -->
+	<enchant id="6574" targetGrade="C" maxEnchant="16" />
+
+	<!-- Protecting Scroll: Enchant D-grade Weapon -->
 	<enchant id="6575" targetGrade="D" maxEnchant="16" />
 
-	<enchant id="22221" targetGrade="S" maxEnchant="7" />
-	<enchant id="22223" targetGrade="A" maxEnchant="7" />
-	<enchant id="49486" targetGrade="B" maxEnchant="7" />
-	<enchant id="49484" targetGrade="C" maxEnchant="7" />
-	<enchant id="49482" targetGrade="D" maxEnchant="7" />
-
-	<!-- Blessed Scrolls: Enchant Armor -->
-	<enchant id="6578" targetGrade="S" maxEnchant="16" />
-	<enchant id="6570" targetGrade="A" maxEnchant="16" />
-	<enchant id="6572" targetGrade="B" maxEnchant="16" />
-	<enchant id="6574" targetGrade="C" maxEnchant="16" />
+	<!-- Protecting Scroll: Enchant D-grade Armor -->
 	<enchant id="6576" targetGrade="D" maxEnchant="16" />
 
-	<enchant id="22222" targetGrade="S" maxEnchant="6" />
-	<enchant id="22224" targetGrade="A" maxEnchant="6" />
-	<enchant id="49485" targetGrade="B" maxEnchant="6" />
-	<enchant id="49483" targetGrade="C" maxEnchant="6" />
-	<enchant id="49481" targetGrade="D" maxEnchant="6" />
+	<!-- Protecting Scroll: Enchant S-grade Weapon -->
+	<enchant id="6577" targetGrade="S" maxEnchant="16" />
 
-	<!-- Improved Scrolls: Enchant Weapon -->
-	<enchant id="33810" targetGrade="S" maxEnchant="16" />
-	<enchant id="33809" targetGrade="A" maxEnchant="16" />
-	<enchant id="33808" targetGrade="B" maxEnchant="16" />
-	<enchant id="33807" targetGrade="C" maxEnchant="16" />
+	<!-- Protecting Scroll: Enchant S-grade Armor -->
+	<enchant id="6578" targetGrade="S" maxEnchant="16" />
+
+	<!-- Stable Scroll: Enchant S-grade Weapon -->
+	<enchant id="22221" targetGrade="S" maxEnchant="7" />
+
+	<!-- Stable Scroll: Enchant S-grade Armor -->
+	<enchant id="22222" targetGrade="S" maxEnchant="6" />
+
+	<!-- Stable Scroll: Enchant A-grade Weapon -->
+	<enchant id="22223" targetGrade="A" maxEnchant="7" />
+
+	<!-- Stable Scroll: Enchant A-grade Armor -->
+	<enchant id="22224" targetGrade="A" maxEnchant="6" />
+
+	<!-- Scroll: Enchant D-grade Weapon [Not Available] -->
+	<enchant id="29015" targetGrade="D" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Armor [Not Available] -->
+	<enchant id="29016" targetGrade="D" maxEnchant="16" safeEnchant="4" scrollGroupId="0" />
+
+	<!-- Scroll: Enchant C-grade Weapon [Not Available] -->
+	<enchant id="29017" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant C-grade Armor [Not Available] -->
+	<enchant id="29018" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Weapon [Not Available] -->
+	<enchant id="29019" targetGrade="D" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Armor [Not Available] -->
+	<enchant id="29020" targetGrade="D" maxEnchant="16" safeEnchant="4" scrollGroupId="0" />
+
+	<!-- Scroll: Enchant C-grade Weapon [Not Available] -->
+	<enchant id="29021" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant C-grade Armor [Not Available] -->
+	<enchant id="29022" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Weapon [Not Available] -->
+	<enchant id="29547" targetGrade="D" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Armor [Not Available] -->
+	<enchant id="29548" targetGrade="D" maxEnchant="16" safeEnchant="4" scrollGroupId="0" />
+
+	<!-- Improved Scroll: Enchant D-grade Weapon -->
 	<enchant id="33806" targetGrade="D" maxEnchant="16" />
 
-	<!-- Improved Scrolls: Enchant Armor -->
-	<enchant id="33816" targetGrade="S" maxEnchant="16" />
-	<enchant id="33815" targetGrade="A" maxEnchant="16" />
-	<enchant id="33814" targetGrade="B" maxEnchant="16" />
-	<enchant id="33813" targetGrade="C" maxEnchant="16" />
+	<!-- Improved Scroll: Enchant C-grade Weapon -->
+	<enchant id="33807" targetGrade="C" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant B-grade Weapon -->
+	<enchant id="33808" targetGrade="B" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant A-grade Weapon -->
+	<enchant id="33809" targetGrade="A" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant S-grade Weapon -->
+	<enchant id="33810" targetGrade="S" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant D-grade Armor -->
 	<enchant id="33812" targetGrade="D" maxEnchant="16" />
 
-	<!-- Improved Scrolls: Enchant Armor -->
-	<enchant id="93269" targetGrade="A" maxEnchant="16" />
-	<enchant id="93256" targetGrade="A" maxEnchant="16" />
+	<!-- Improved Scroll: Enchant C-grade Armor -->
+	<enchant id="33813" targetGrade="C" maxEnchant="16" />
 
-	<!-- Improved Scrolls: Enchant Weapon -->
-	<enchant id="93268" targetGrade="A" maxEnchant="16" />
-	<enchant id="93255" targetGrade="A" maxEnchant="16" />
+	<!-- Improved Scroll: Enchant B-grade Armor -->
+	<enchant id="33814" targetGrade="B" maxEnchant="16" />
 
-	<!-- Cursed Scrolls: Enchant Weapon -->
-	<enchant id="93257" targetGrade="A" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="93270" targetGrade="A" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95700" targetGrade="B" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95706" targetGrade="B" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95702" targetGrade="C" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95708" targetGrade="C" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95704" targetGrade="D" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95710" targetGrade="D" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+	<!-- Improved Scroll: Enchant A-grade Armor -->
+	<enchant id="33815" targetGrade="A" maxEnchant="16" />
 
-	<!-- Cursed Scrolls: Enchant Armor -->
-	<enchant id="93258" targetGrade="A" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="93271" targetGrade="A" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95701" targetGrade="B" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95707" targetGrade="B" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95703" targetGrade="C" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95709" targetGrade="C" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95705" targetGrade="D" minEnchant="2" maxEnchant="16" safeEnchant="16" />
-	<enchant id="95711" targetGrade="D" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+	<!-- Improved Scroll: Enchant S-grade Armor -->
+	<enchant id="33816" targetGrade="S" maxEnchant="16" />
 
-	<!-- Fire Dragon Pendant -->
+	<!-- Scroll: Enchant Weapon (C-grade) - Event -->
+	<enchant id="34070" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant Weapon (D-grade) - Event -->
+	<enchant id="34072" targetGrade="D" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant Agathion -->
+	<enchant id="48046" maxEnchant="10" safeEnchant="3">
+		<item id="48048" /> <!-- Agathion Virgo -->
+		<item id="48049" /> <!-- Agathion Capricorn -->
+		<item id="48050" /> <!-- Agathion Libra -->
+		<item id="48052" /> <!-- Agathion Taurus -->
+		<item id="48053" /> <!-- Agathion Leo -->
+		<item id="48054" /> <!-- Agathion Gemini -->
+		<item id="48055" /> <!-- Agathion Scorpio -->
+		<item id="48056" /> <!-- Agathion Aquarius -->
+		<item id="48058" /> <!-- Agathion Sagittarius -->
+		<item id="93128" /> <!-- Agathion Ignis - Sealed -->
+		<item id="93129" /> <!-- Agathion Nebula - Sealed -->
+		<item id="93130" /> <!-- Agathion Procella - Sealed -->
+		<item id="93131" /> <!-- Agathion Petram - Sealed -->
+		<item id="93132" /> <!-- Agathion Joy - Sealed -->
+	</enchant>
+
+	<!-- Scroll: Enchant High-grade Agathion -->
+	<enchant id="48047" maxEnchant="8" safeEnchant="3" randomEnchantMin="1" randomEnchantMax="3">
+		<item id="48048" /> <!-- Agathion Virgo -->
+		<item id="48049" /> <!-- Agathion Capricorn -->
+		<item id="48050" /> <!-- Agathion Libra -->
+		<item id="48052" /> <!-- Agathion Taurus -->
+		<item id="48053" /> <!-- Agathion Leo -->
+		<item id="48054" /> <!-- Agathion Gemini -->
+		<item id="48055" /> <!-- Agathion Scorpio -->
+		<item id="48056" /> <!-- Agathion Aquarius -->
+		<item id="48058" /> <!-- Agathion Sagittarius -->
+		<item id="93128" /> <!-- Agathion Ignis - Sealed -->
+		<item id="93129" /> <!-- Agathion Nebula - Sealed -->
+		<item id="93130" /> <!-- Agathion Procella - Sealed -->
+		<item id="93131" /> <!-- Agathion Petram - Sealed -->
+		<item id="93132" /> <!-- Agathion Joy - Sealed -->
+	</enchant>
+
+	<!-- Pendant Polish -->
 	<enchant id="49469" maxEnchant="10" safeEnchant="3">
-		<item id="49467" />
-		<item id="49468" />
+		<item id="49467" /> <!-- Fire Dragon Pendant - Sealed -->
+		<item id="49468" /> <!-- Earth Dragon Pendant - Sealed -->
 	</enchant>
 
-	<!-- Fire Dragon Pendant -->
+	<!-- Shining Pendant Polish -->
 	<enchant id="49470" maxEnchant="8" safeEnchant="3">
-		<item id="49467" />
-		<item id="49468" />
-	</enchant>
-	<!-- Pendant Matte Varnish -->
-	<enchant id="90137" maxEnchant="6" safeEnchant="3">
-		<item id="49467" />
-		<item id="49468" />
-	</enchant>
-	<!-- Pendant Shiny Varnish -->
-	<enchant id="90138" maxEnchant="9" safeEnchant="3">
-		<item id="49467" />
-		<item id="49468" />
+		<item id="49467" /> <!-- Fire Dragon Pendant - Sealed -->
+		<item id="49468" /> <!-- Earth Dragon Pendant - Sealed -->
 	</enchant>
 
-	<!-- Savior Scroll: Enchant Weapon -->
+	<!-- Stable Scroll: Enchant D-grade Armor -->
+	<enchant id="49481" targetGrade="D" maxEnchant="6" />
+
+	<!-- Stable Scroll: Enchant D-grade Weapon -->
+	<enchant id="49482" targetGrade="D" maxEnchant="7" />
+
+	<!-- Stable Scroll: Enchant C-grade Armor -->
+	<enchant id="49483" targetGrade="C" maxEnchant="6" />
+
+	<!-- Stable Scroll: Enchant C-grade Weapon -->
+	<enchant id="49484" targetGrade="C" maxEnchant="7" />
+
+	<!-- Stable Scroll: Enchant B-grade Armor -->
+	<enchant id="49485" targetGrade="B" maxEnchant="6" />
+
+	<!-- Stable Scroll: Enchant B-grade Weapon -->
+	<enchant id="49486" targetGrade="B" maxEnchant="7" />
+
+	<!-- Scroll: Enchant Armor (A-grade) [Event] -->
+	<enchant id="70356" targetGrade="A" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant Weapon (B-grade) [Event] -->
+	<enchant id="70543" targetGrade="B" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant Weapon (A-grade) [Event] -->
+	<enchant id="70764" targetGrade="A" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Improved Scroll: Enchant Weapon (A-grade) [Event] -->
+	<enchant id="70766" targetGrade="A" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Weapon (A-grade) [Event] -->
+	<enchant id="70809" targetGrade="A" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (A-grade) [Event] -->
+	<enchant id="70810" targetGrade="A" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Cloak -->
+	<enchant id="70885" maxEnchant="10">
+		<item id="70877" /> <!-- Elmoreden Cloak -->
+		<item id="70878" /> <!-- Aden Cloak -->
+		<item id="70879" /> <!-- Elmore Cloak -->
+		<item id="70880" /> <!-- Ferios Cloak -->
+		<item id="70881" /> <!-- Elmoreden Cloak - Legendary -->
+		<item id="70882" /> <!-- Aden Cloak - Legendary -->
+		<item id="70883" /> <!-- Elmore Cloak - Legendary -->
+		<item id="70884" /> <!-- Ferios Cloak - Legendary -->
+	</enchant>
+
+	<!-- Scroll: Enchant Cloak - Legendary -->
+	<enchant id="70886" minEnchant="10" maxEnchant="20">
+		<item id="70881" /> <!-- Elmoreden Cloak - Legendary -->
+		<item id="70882" /> <!-- Aden Cloak - Legendary -->
+		<item id="70883" /> <!-- Elmore Cloak - Legendary -->
+		<item id="70884" /> <!-- Ferios Cloak - Legendary -->
+	</enchant>
+
+	<!-- Scroll: Enchant Fishing Weapon -->
+	<enchant id="71328" maxEnchant="17">
+		<item id="90957" /> <!-- Blue Mackerel: Dual Swords (Event) -->
+	</enchant>
+
+	<!-- Matte Pendant Polish -->
+	<enchant id="90137" maxEnchant="6" safeEnchant="3">
+		<item id="49467" /> <!-- Fire Dragon Pendant - Sealed -->
+		<item id="49468" /> <!-- Earth Dragon Pendant - Sealed -->
+	</enchant>
+
+	<!-- Glittering Pendant Polish -->
+	<enchant id="90138" maxEnchant="9" safeEnchant="3">
+		<item id="49467" /> <!-- Fire Dragon Pendant - Sealed -->
+		<item id="49468" /> <!-- Earth Dragon Pendant - Sealed -->
+	</enchant>
+
+	<!-- Savior Scroll: Enchant Weapon - Sealed -->
 	<enchant id="90149" targetGrade="C" maxEnchant="10">
-		<item id="90150" />
-		<item id="90151" />
-		<item id="90152" />
-		<item id="90153" />
-		<item id="90154" />
-		<item id="90867" />
-		<item id="90868" />
-		<item id="90869" />
-		<item id="90870" />
-		<item id="90871" />
+		<item id="90150" /> <!-- Savior's Dual Sword - 30-day -->
+		<item id="90151" /> <!-- Savior's Staff - 30-day -->
+		<item id="90152" /> <!-- Savior's Bow - 30-day -->
+		<item id="90153" /> <!-- Savior's Dagger - 30-day -->
+		<item id="90154" /> <!-- Savior's Spear - 30-day -->
+		<item id="90867" /> <!-- Savior's Dual Sword - 120 days -->
+		<item id="90868" /> <!-- Savior's Staff - 120 days -->
+		<item id="90869" /> <!-- Savior's Bow - 120 days -->
+		<item id="90870" /> <!-- Savior's Dagger - 120 days -->
+		<item id="90871" /> <!-- Savior's Spear - 120 days -->
 	</enchant>
 
 	<!-- Scroll: Enchant Fishing Weapon -->
 	<enchant id="90958" maxEnchant="17">
-		<item id="90957" />
+		<item id="90957" /> <!-- Blue Mackerel: Dual Swords (Event) -->
 	</enchant>
 
 	<!-- Improved Scroll: Enchant Fishing Weapon -->
 	<enchant id="90959" maxEnchant="17" randomEnchantMin="1" randomEnchantMax="3">
-		<item id="90957" />
+		<item id="90957" /> <!-- Blue Mackerel: Dual Swords (Event) -->
 	</enchant>
 
-	<!-- Scroll: Enchant Savior's Earring -->
+	<!-- Stable Scroll: Enchant Agathion -->
+	<enchant id="90963" maxEnchant="10" safeEnchant="3">
+		<item id="48048" /> <!-- Agathion Virgo -->
+		<item id="48049" /> <!-- Agathion Capricorn -->
+		<item id="48050" /> <!-- Agathion Libra -->
+		<item id="48052" /> <!-- Agathion Taurus -->
+		<item id="48053" /> <!-- Agathion Leo -->
+		<item id="48054" /> <!-- Agathion Gemini -->
+		<item id="48055" /> <!-- Agathion Scorpio -->
+		<item id="48056" /> <!-- Agathion Aquarius -->
+		<item id="48058" /> <!-- Agathion Sagittarius -->
+		<item id="93128" /> <!-- Agathion Ignis - Sealed -->
+		<item id="93129" /> <!-- Agathion Nebula - Sealed -->
+		<item id="93130" /> <!-- Agathion Procella - Sealed -->
+		<item id="93131" /> <!-- Agathion Petram - Sealed -->
+		<item id="93132" /> <!-- Agathion Joy - Sealed -->
+	</enchant>
+
+	<!-- Scroll: Enchant Savior's Earring - Sealed -->
 	<enchant id="90990" maxEnchant="7">
-		<item id="90987" />
-		<item id="90988" />
-		<item id="91243" />
+		<item id="90987" /> <!-- Savior's Earring - Sealed -->
+		<item id="90988" /> <!-- Shining Savior's Earring -->
+		<item id="91243" /> <!-- Shining Savior's Earring - Sealed -->
 	</enchant>
 
 	<!-- Balthus Knights' Varnish -->
 	<enchant id="90995" maxEnchant="10">
-		<item id="90993" />
-		<item id="90994" />
-		<item id="91006" />
-	</enchant>
-	<!-- Balthus Knights' Shining Varnish -->
-	<enchant id="90997" maxEnchant="8">
-		<item id="90993" />
-		<item id="90994" />
-		<item id="91006" />
-	</enchant>
-	<!-- Balthus Knights' Glittering Varnish -->
-	<enchant id="90998" maxEnchant="9">
-		<item id="90993" />
-		<item id="90994" />
-		<item id="91006" />
+		<item id="90993" /> <!-- Damaged Antharas' Earring -->
+		<item id="90994" /> <!-- Damaged Baium's Ring -->
+		<item id="91006" /> <!-- Damaged Zaken's Earring -->
 	</enchant>
 
-	<!-- Sibi's Weapon Enchant Scroll -->
-	<enchant id="91155" maxEnchant="23">
-		<item id="91154" />
+	<!-- Balthus Knights' Matte Varnish -->
+	<enchant id="90996" maxEnchant="6">
+		<item id="90993" /> <!-- Damaged Antharas' Earring -->
+		<item id="90994" /> <!-- Damaged Baium's Ring -->
+		<item id="91006" /> <!-- Damaged Zaken's Earring -->
+	</enchant>
+
+	<!-- Balthus Knights' Shining Varnish -->
+	<enchant id="90997" maxEnchant="8">
+		<item id="90993" /> <!-- Damaged Antharas' Earring -->
+		<item id="90994" /> <!-- Damaged Baium's Ring -->
+		<item id="91006" /> <!-- Damaged Zaken's Earring -->
+	</enchant>
+
+	<!-- Balthus Knights' Glittering Varnish -->
+	<enchant id="90998" maxEnchant="9">
+		<item id="90993" /> <!-- Damaged Antharas' Earring -->
+		<item id="90994" /> <!-- Damaged Baium's Ring -->
+		<item id="91006" /> <!-- Damaged Zaken's Earring -->
 	</enchant>
 
 	<!-- Radiant Spirit's Varnish -->
 	<enchant id="91124" maxEnchant="9">
-		<item id="94682" />
+		<item id="94682" /> <!-- Necklace of Spirits -->
 	</enchant>
 
-	<!-- Spirit's Varnish -->
+	<!-- Sibi's Weapon Enchant Scroll -->
+	<enchant id="91155" maxEnchant="23">
+		<item id="91154" /> <!-- Sibi's Samurai Black Long Sword - Sealed -->
+	</enchant>
+
+	<!-- Scroll: Enchant Spirit Accessory -->
 	<enchant id="91187" maxEnchant="10">
-		<item id="94682" />
+		<item id="94682" /> <!-- Necklace of Spirits -->
 	</enchant>
 
-	<!-- Blessed Spirit's Varnish -->
+	<!-- Blessed Scroll: Enchant Spirit Accessory -->
 	<enchant id="91188" maxEnchant="10">
-		<item id="94682" />
+		<item id="94682" /> <!-- Necklace of Spirits -->
 	</enchant>
 
-	<!-- Sayha's Cloak -->
+	<!-- Scroll: Enchant Sayha's Cloak -->
 	<enchant id="91213" maxEnchant="10">
-		<item id="91210" />
-		<item id="91211" />
-		<item id="91212" />
+		<item id="91210" /> <!-- Black Sayha's Cloak -->
+		<item id="91211" /> <!-- White Sayha's Cloak -->
+		<item id="91212" /> <!-- Red Sayha's Cloak -->
 	</enchant>
 
-	<!-- Sayha's Cloak -->
+	<!-- Radiant Scroll: Enchant Sayha's Cloak -->
 	<enchant id="91214" maxEnchant="9">
-		<item id="91210" />
-		<item id="91211" />
-		<item id="91212" />
+		<item id="91210" /> <!-- Black Sayha's Cloak -->
+		<item id="91211" /> <!-- White Sayha's Cloak -->
+		<item id="91212" /> <!-- Red Sayha's Cloak -->
 	</enchant>
 
-	<!-- Sayha's Cloak -->
+	<!-- Shining Scroll: Enchant Sayha's Cloak -->
 	<enchant id="91215" maxEnchant="7">
-		<item id="91210" />
-		<item id="91211" />
-		<item id="91212" />
+		<item id="91210" /> <!-- Black Sayha's Cloak -->
+		<item id="91211" /> <!-- White Sayha's Cloak -->
+		<item id="91212" /> <!-- Red Sayha's Cloak -->
 	</enchant>
 
 	<!-- Dragon Varnish -->
 	<enchant id="91249" maxEnchant="5">
-		<item id="91244" />
-		<item id="91245" />
-		<item id="91246" />
-		<item id="91247" />
-	</enchant>
-	<!-- Radiant Dragon Varnish -->
-	<enchant id="91250" maxEnchant="5">
-		<item id="91244" />
-		<item id="91245" />
-		<item id="91246" />
-		<item id="91247" />
+		<item id="91244" /> <!-- Dragon Pendant Lv. 1 -->
+		<item id="91245" /> <!-- Dragon Pendant Lv. 2 -->
+		<item id="91246" /> <!-- Dragon Pendant Lv. 3 -->
+		<item id="91247" /> <!-- Dragon Pendant Lv. 4 -->
 	</enchant>
 
-	<!-- Scroll: Enchant Excalibur -->
+	<!-- Radiant Dragon Varnish -->
+	<enchant id="91250" maxEnchant="5">
+		<item id="91244" /> <!-- Dragon Pendant Lv. 1 -->
+		<item id="91245" /> <!-- Dragon Pendant Lv. 2 -->
+		<item id="91246" /> <!-- Dragon Pendant Lv. 3 -->
+		<item id="91247" /> <!-- Dragon Pendant Lv. 4 -->
+	</enchant>
+
+	<!-- Scroll: Enchant Yogi's Weapon - Sealed -->
 	<enchant id="91575" maxEnchant="15">
-		<item id="91574" />
+		<item id="91574" /> <!-- Yogi's Weapon - Sealed -->
+	</enchant>
+
+	<!-- Stable Scroll: Enchant High-grade Agathion -->
+	<enchant id="91623" maxEnchant="10" safeEnchant="3">
+		<item id="48048" /> <!-- Agathion Virgo -->
+		<item id="48049" /> <!-- Agathion Capricorn -->
+		<item id="48050" /> <!-- Agathion Libra -->
+		<item id="48052" /> <!-- Agathion Taurus -->
+		<item id="48053" /> <!-- Agathion Leo -->
+		<item id="48054" /> <!-- Agathion Gemini -->
+		<item id="48055" /> <!-- Agathion Scorpio -->
+		<item id="48056" /> <!-- Agathion Aquarius -->
+		<item id="48058" /> <!-- Agathion Sagittarius -->
+		<item id="93128" /> <!-- Agathion Ignis - Sealed -->
+		<item id="93129" /> <!-- Agathion Nebula - Sealed -->
+		<item id="93130" /> <!-- Agathion Procella - Sealed -->
+		<item id="93131" /> <!-- Agathion Petram - Sealed -->
+		<item id="93132" /> <!-- Agathion Joy - Sealed -->
 	</enchant>
 
 	<!-- Scroll: Enchant Special Sayha's Cloak -->
 	<enchant id="91722" maxEnchant="10">
-		<item id="91719" />
-		<item id="91720" />
-		<item id="91721" />
+		<item id="91719" /> <!-- Special Black Sayha's Cloak -->
+		<item id="91720" /> <!-- Special White Sayha's Cloak -->
+		<item id="91721" /> <!-- Special Red Sayha's Cloak -->
 	</enchant>
 
-	<!-- Talisman of Aden -->
+	<!-- Scroll: Enchant Talisman of Aden - Sealed -->
 	<enchant id="91756" maxEnchant="10" safeEnchant="1">
-		<item id="91745" />
+		<item id="91745" /> <!-- Talisman of Aden - Sealed -->
 	</enchant>
 
-	<!-- Dragon Belt -->
+	<!-- Scroll: Enchant Dragon Belt - Sealed -->
 	<enchant id="91863" maxEnchant="10">
-		<item id="91862" />
-	</enchant>
-	<!-- Scroll: Enchant Dragon Belt -->
-	<enchant id="95596" maxEnchant="9">
-		<item id="91862" />
+		<item id="91862" /> <!-- Dragon Belt - Sealed -->
 	</enchant>
 
-	<!-- Enchant Scroll (PA Event) -->
+	<!-- Enchant Scroll (PA Event) - Sealed -->
 	<enchant id="91867" maxEnchant="10">
-		<item id="91866" />
+		<item id="91866" /> <!-- Caliburs (PA Event) - Sealed -->
 	</enchant>
 
-	<!-- Special Enchant Scroll (PA Event) -->
+	<!-- Special Enchant Scroll (PA Event) - Sealed -->
 	<enchant id="91868" maxEnchant="7">
-		<item id="91866" />
+		<item id="91866" /> <!-- Caliburs (PA Event) - Sealed -->
 	</enchant>
 
-	<!-- Talisman of Baium -->
+	<!-- Scroll: Enchant Talisman of Baium -->
 	<enchant id="91951" maxEnchant="5">
-		<item id="49683" />
-		<item id="94119" />
+		<item id="49683" /> <!-- Talisman of Baium -->
+		<item id="94119" /> <!-- Talisman of Baium - Sealed -->
 	</enchant>
 
 	<!-- Scroll: Enchant Ring of Insolence -->
 	<enchant id="91966" maxEnchant="10">
-		<item id="91952" />
-		<item id="95718" />
-	</enchant>
-	<!-- Scroll: Enchant Ring of Insolence - Sealed -->
-	<enchant id="95720" maxEnchant="10">
-		<item id="91952" />
-		<item id="95718" />
+		<item id="91952" /> <!-- Ring of Insolence -->
+		<item id="95718" /> <!-- Ring of Insolence - Sealed -->
 	</enchant>
 
 	<!-- Scroll: Enchant Dragon Valley's Earring -->
 	<enchant id="91967" maxEnchant="10">
-		<item id="91953" />
-		<item id="95719" />
-	</enchant>
-	<!-- Scroll: Enchant Dragon Valley's Earring - Sealed -->
-	<enchant id="95721" maxEnchant="10">
-		<item id="91953" />
-		<item id="95719" />
+		<item id="91953" /> <!-- Dragon Valley's Earring -->
+		<item id="95719" /> <!-- Dragon Valley's Earring - Sealed -->
 	</enchant>
 
-	<!-- Scroll: Enchant Talisman of Eva -->
+	<!-- Scroll: Enchant Talisman of Eva - Sealed -->
 	<enchant id="92017" maxEnchant="10">
-		<item id="92018" />
+		<item id="92018" /> <!-- Talisman of Eva - Sealed -->
 	</enchant>
 
-	<!-- Talisman of Speed -->
+	<!-- Scroll: Enchant Talisman of Speed - Sealed -->
 	<enchant id="92402" maxEnchant="10">
-		<item id="92403" />
+		<item id="92403" /> <!-- Talisman of Speed - Sealed -->
 	</enchant>
 
-	<!-- Scroll Enchant Aden Weapon -->
+	<!-- Scroll: Enchant Aden's Weapon - Sealed -->
 	<enchant id="93038" targetGrade="D" safeEnchant="4" maxEnchant="10" bonusRate="100">
-		<item id="93028" />
-		<item id="93029" />
-		<item id="93030" />
-		<item id="93031" />
-		<item id="93032" />
-		<item id="93033" />
-		<item id="93034" />
-		<item id="93035" />
-		<item id="93036" />
-		<item id="94897" />
+		<item id="93028" /> <!-- Aden's Sword - Sealed -->
+		<item id="93029" /> <!-- Aden's Dagger - Sealed -->
+		<item id="93030" /> <!-- Aden's Bow - Sealed -->
+		<item id="93031" /> <!-- Aden's Club - Sealed -->
+		<item id="93032" /> <!-- Aden's Two-handed Sword - Sealed -->
+		<item id="93033" /> <!-- Aden's Two-handed Blunt Weapon - Sealed -->
+		<item id="93034" /> <!-- Aden's Spear - Sealed -->
+		<item id="93035" /> <!-- Aden's Fists - Sealed -->
+		<item id="93036" /> <!-- Aden's Rapier - Sealed -->
+		<item id="94897" /> <!-- Aden's Pistols - Sealed -->
 	</enchant>
 
-	<!-- Traveler's Agathion - Griffin -->
+	<!-- Scroll: Enchant Adventurer's Agathion Griffin - Sealed -->
 	<enchant id="93040" maxEnchant="10" safeEnchant="3">
-		<item id="91935" />
+		<item id="91935" /> <!-- Adventurer's Agathion Griffin - Sealed -->
 	</enchant>
 
-	<!-- Adventurer's Sheep Hat -->
+	<!-- Adventurer's Scroll: Enchant Hair Accessory - Sealed -->
 	<enchant id="93043" maxEnchant="10" safeEnchant="4">
-		<item id="93044" />
+		<item id="93044" /> <!-- Adventurer's Sheep Hat - Sealed -->
 	</enchant>
 
-	<!-- Adventurer's Cloak -->
+	<!-- Scroll: Enchant Adventurer's Cloak - Sealed -->
 	<enchant id="93045" maxEnchant="10" safeEnchant="3">
-		<item id="93041" />
+		<item id="93041" /> <!-- Adventurer's Cloak - Sealed -->
 	</enchant>
 
-	<!-- Adventurer's Belt -->
+	<!-- Scroll: Enchant Adventurer's Belt - Sealed -->
 	<enchant id="93046" maxEnchant="10" safeEnchant="3">
-		<item id="93042" />
+		<item id="93042" /> <!-- Adventurer's Belt - Sealed -->
 	</enchant>
 
-	<!-- Cloak of Protection -->
+	<!-- Scroll: Enchant Agathion - Sealed -->
+	<enchant id="93133" maxEnchant="10" safeEnchant="3">
+		<item id="48048" /> <!-- Agathion Virgo -->
+		<item id="48049" /> <!-- Agathion Capricorn -->
+		<item id="48050" /> <!-- Agathion Libra -->
+		<item id="48052" /> <!-- Agathion Taurus -->
+		<item id="48053" /> <!-- Agathion Leo -->
+		<item id="48054" /> <!-- Agathion Gemini -->
+		<item id="48055" /> <!-- Agathion Scorpio -->
+		<item id="48056" /> <!-- Agathion Aquarius -->
+		<item id="48058" /> <!-- Agathion Sagittarius -->
+		<item id="93128" /> <!-- Agathion Ignis - Sealed -->
+		<item id="93129" /> <!-- Agathion Nebula - Sealed -->
+		<item id="93130" /> <!-- Agathion Procella - Sealed -->
+		<item id="93131" /> <!-- Agathion Petram - Sealed -->
+		<item id="93132" /> <!-- Agathion Joy - Sealed -->
+	</enchant>
+
+	<!-- Improved Scroll: Enchant A-grade Weapon -->
+	<enchant id="93255" targetGrade="A" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant A-grade Armor -->
+	<enchant id="93256" targetGrade="A" maxEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant A-grade Weapon -->
+	<enchant id="93257" targetGrade="A" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant A-grade Armor -->
+	<enchant id="93258" targetGrade="A" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Improved Scroll: Enchant A-grade Weapon - Sealed -->
+	<enchant id="93268" targetGrade="A" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant A-grade Armor - Sealed -->
+	<enchant id="93269" targetGrade="A" maxEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant A-grade Weapon - Sealed -->
+	<enchant id="93270" targetGrade="A" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant A-grade Armor - Sealed -->
+	<enchant id="93271" targetGrade="A" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Scroll: Enchant Cloak of Protection - Sealed -->
 	<enchant id="93302" maxEnchant="10">
-		<item id="93301" />
-	</enchant>
-	<!-- Cloak of Protection -->
-	<enchant id="95597" maxEnchant="9">
-		<item id="93301" />
+		<item id="93301" /> <!-- Cloak of Protection - Sealed -->
 	</enchant>
 
-	<!-- Talisman of Authority -->
+	<!-- Scroll: Enchant Talisman of Authority - Sealed -->
 	<enchant id="93329" maxEnchant="10">
-		<item id="91061" />
+		<item id="91061" /> <!-- Talisman of Authority - Sealed -->
 	</enchant>
+
+	<!-- Scroll: Enchant B-grade Weapon - Sealed -->
+	<enchant id="93406" targetGrade="B" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant B-grade Armor - Sealed -->
+	<enchant id="93407" targetGrade="B" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant C-grade Weapon - Sealed -->
+	<enchant id="93408" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant C-grade Armor - Sealed -->
+	<enchant id="93409" targetGrade="C" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Weapon - Sealed -->
+	<enchant id="93410" targetGrade="D" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant D-grade Armor - Sealed -->
+	<enchant id="93411" targetGrade="D" maxEnchant="16" safeEnchant="4" scrollGroupId="0" />
 
 	<!-- Scroll: Enchant Death Knight's Flame Sword -->
 	<enchant id="93931" targetGrade="A" maxEnchant="10">
 		<item id="93864" /> <!-- Death Knight's Flame Sword -->
 	</enchant>
+
+	<!-- Scroll: Enchant Death Knight's Flame Sword - Sealed -->
 	<enchant id="93932" targetGrade="A" maxEnchant="10">
 		<item id="93864" /> <!-- Death Knight's Flame Sword -->
 	</enchant>
 
-	<!-- Circlet of Hero -->
+	<!-- Scroll: Enchant A-grade Weapon - Sealed -->
+	<enchant id="93976" targetGrade="A" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant A-grade Armor - Sealed -->
+	<enchant id="93977" targetGrade="A" maxEnchant="16" safeEnchant="4" />
+
+	<!-- Scroll: Enchant Circlet of Hero - Sealed -->
 	<enchant id="94169" maxEnchant="10">
-		<item id="94166" />
-	</enchant>
-	<!-- Scroll: Enchant Circlet of Hero -->
-	<enchant id="95598" maxEnchant="9">
-		<item id="94166" />
+		<item id="94166" /> <!-- Circlet of Hero - Sealed -->
 	</enchant>
 
 	<!-- Scroll: Enchant Rare Accessories -->
@@ -368,7 +608,7 @@
 		<item id="91550" /> <!-- Frintezza's Necklace -->
 	</enchant>
 
-	<!-- Scroll: Enchant Rare Accessories (Event) -->
+	<!-- Scroll: Enchant Rare Accessories - Sealed -->
 	<enchant id="94384" maxEnchant="5" safeEnchant="1">
 		<item id="6660" /> <!-- Queen Ant's Ring -->
 		<item id="6661" /> <!-- Orfen's Earring -->
@@ -382,136 +622,115 @@
 	<!-- Improved Scroll: Enchant Rare Accessories -->
 	<enchant id="94385" maxEnchant="5" safeEnchant="1">
 		<item id="49580" /> <!-- Baium's Ring -->
-		<item id="91550" /> <!-- Frintezza's Necklace -->
 		<item id="90992" /> <!-- Antharas' Earring -->
+		<item id="91550" /> <!-- Frintezza's Necklace -->
 	</enchant>
 
-	<!-- Improved Scroll: Enchant Rare Accessories (Event) -->
+	<!-- Improved Scroll: Enchant Rare Accessories - Sealed -->
 	<enchant id="94386" maxEnchant="5" safeEnchant="1">
 		<item id="49580" /> <!-- Baium's Ring -->
 		<item id="90992" /> <!-- Antharas' Earring -->
 		<item id="91550" /> <!-- Frintezza's Necklace -->
 	</enchant>
 
-	<!-- Artisan's Scroll: Enchant Ring of Insolence - Sealed -->
-	<enchant id="95738" maxEnchant="10" scrollGroupId="3">
-		<item id="91952" />
-		<item id="95718" />
-	</enchant>
-	<!-- Artisan's Scroll: Enchant Dragon Valley's Earring - Sealed -->
-	<enchant id="95739" maxEnchant="10" scrollGroupId="3">
-		<item id="91953" />
-		<item id="95719" />
-	</enchant>
-	<!-- Artisan's Scroll: Enchant Talisman of Aden - Sealed -->
-	<enchant id="95740" maxEnchant="10" safeEnchant="1">
-		<item id="91745" />
-	</enchant>
-
 	<!-- Scroll: Enchant Necklace of Spirits -->
 	<enchant id="94683" maxEnchant="10" safeEnchant="1">
-		<item id="94682" />
+		<item id="94682" /> <!-- Necklace of Spirits -->
 	</enchant>
 
-	<!-- Enchannt Hellbound Ring -->
+	<!-- Scroll: Enchant Hellbound Ring -->
 	<enchant id="94719" maxEnchant="10">
 		<item id="94718" /> <!-- Hellbound Ring -->
 	</enchant>
 
-	<!-- Scroll: Enchant Clan Equipment -->
+	<!-- Scroll: Enchant Dragon Belt (Time-limited) - Sealed -->
+	<enchant id="95596" maxEnchant="9">
+		<item id="91862" /> <!-- Dragon Belt - Sealed -->
+	</enchant>
+
+	<!-- Scroll: Enchant Cloak of Protection (Time-limited) - Sealed -->
+	<enchant id="95597" maxEnchant="9">
+		<item id="93301" /> <!-- Cloak of Protection - Sealed -->
+	</enchant>
+
+	<!-- Scroll: Enchant Circlet of Hero (Time-limited) - Sealed -->
+	<enchant id="95598" maxEnchant="9">
+		<item id="94166" /> <!-- Circlet of Hero - Sealed -->
+	</enchant>
+
+	<!-- Scroll: Enchant Clan Equipment - Sealed -->
 	<enchant id="95638" maxEnchant="10">
-		<item id="95636" />
-		<item id="95637" />
+		<item id="95636" /> <!-- Clan Cloak - Sealed -->
+		<item id="95637" /> <!-- Clan Circlet - Sealed -->
 	</enchant>
 
-	<!-- Adventurer's Talisman -->
+	<!-- Scroll: Enchant Adventurer's Talisman - Sealed -->
 	<enchant id="95688" maxEnchant="1" safeEnchant="1">
-		<item id="91937" />
+		<item id="91937" /> <!-- Adventurer's Talisman - Sealed -->
 	</enchant>
 
-	<!-- Enchant Spirit - Zodiac Agathion -->
-	<enchant id="48046" maxEnchant="10" safeEnchant="3">
-		<item id="93128" /> <!-- Agathion Ignis -->
-		<item id="93129" /> <!-- Agathion Nebula -->
-		<item id="93130" /> <!-- Agathion Procella -->
-		<item id="93131" /> <!-- Agathion Petram -->
-		<item id="93132" /> <!-- Agathion Joy -->
-		<item id="48048" /> <!-- Agathion Virgo -->
-		<item id="48049" /> <!-- Agathion Capricorn -->
-		<item id="48050" /> <!-- Agathion Libra -->
-		<item id="48052" /> <!-- Agathion Taurus -->
-		<item id="48053" /> <!-- Agathion Leo -->
-		<item id="48054" /> <!-- Agathion Gemini -->
-		<item id="48055" /> <!-- Agathion Scorpio -->
-		<item id="48056" /> <!-- Agathion Aquarius -->
-		<item id="48058" /> <!-- Agathion Sagittarius -->
+	<!-- Cursed Scroll: Enchant B-grade Weapon -->
+	<enchant id="95700" targetGrade="B" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant B-grade Armor -->
+	<enchant id="95701" targetGrade="B" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant C-grade Weapon -->
+	<enchant id="95702" targetGrade="C" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant C-grade Armor -->
+	<enchant id="95703" targetGrade="C" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant D-grade Weapon -->
+	<enchant id="95704" targetGrade="D" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant D-grade Armor -->
+	<enchant id="95705" targetGrade="D" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant B-grade Weapon - Sealed -->
+	<enchant id="95706" targetGrade="B" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant B-grade Armor - Sealed -->
+	<enchant id="95707" targetGrade="B" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant C-grade Weapon - Sealed -->
+	<enchant id="95708" targetGrade="C" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant C-grade Armor - Sealed -->
+	<enchant id="95709" targetGrade="C" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant D-grade Weapon - Sealed -->
+	<enchant id="95710" targetGrade="D" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Cursed Scroll: Enchant D-grade Armor - Sealed -->
+	<enchant id="95711" targetGrade="D" minEnchant="2" maxEnchant="16" safeEnchant="16" />
+
+	<!-- Scroll: Enchant Ring of Insolence - Sealed -->
+	<enchant id="95720" maxEnchant="10">
+		<item id="91952" /> <!-- Ring of Insolence -->
+		<item id="95718" /> <!-- Ring of Insolence - Sealed -->
 	</enchant>
-	<!-- Quality Agathion Enchant Scroll -->
-	<enchant id="48047" maxEnchant="8" safeEnchant="3" randomEnchantMin="1" randomEnchantMax="3">
-		<item id="93128" /> <!-- Agathion Ignis -->
-		<item id="93129" /> <!-- Agathion Nebula -->
-		<item id="93130" /> <!-- Agathion Procella -->
-		<item id="93131" /> <!-- Agathion Petram -->
-		<item id="93132" /> <!-- Agathion Joy -->
-		<item id="48048" /> <!-- Agathion Virgo -->
-		<item id="48049" /> <!-- Agathion Capricorn -->
-		<item id="48050" /> <!-- Agathion Libra -->
-		<item id="48052" /> <!-- Agathion Taurus -->
-		<item id="48053" /> <!-- Agathion Leo -->
-		<item id="48054" /> <!-- Agathion Gemini -->
-		<item id="48055" /> <!-- Agathion Scorpio -->
-		<item id="48056" /> <!-- Agathion Aquarius -->
-		<item id="48058" /> <!-- Agathion Sagittarius -->
+
+	<!-- Scroll: Enchant Dragon Valley's Earring - Sealed -->
+	<enchant id="95721" maxEnchant="10">
+		<item id="91953" /> <!-- Dragon Valley's Earring -->
+		<item id="95719" /> <!-- Dragon Valley's Earring - Sealed -->
 	</enchant>
-	<!-- Solid Scroll: Enchant Agathion -->
-	<enchant id="90963" maxEnchant="10" safeEnchant="3">
-		<item id="93128" /> <!-- Agathion Ignis -->
-		<item id="93129" /> <!-- Agathion Nebula -->
-		<item id="93130" /> <!-- Agathion Procella -->
-		<item id="93131" /> <!-- Agathion Petram -->
-		<item id="93132" /> <!-- Agathion Joy -->
-		<item id="48048" /> <!-- Agathion Virgo -->
-		<item id="48049" /> <!-- Agathion Capricorn -->
-		<item id="48050" /> <!-- Agathion Libra -->
-		<item id="48052" /> <!-- Agathion Taurus -->
-		<item id="48053" /> <!-- Agathion Leo -->
-		<item id="48054" /> <!-- Agathion Gemini -->
-		<item id="48055" /> <!-- Agathion Scorpio -->
-		<item id="48056" /> <!-- Agathion Aquarius -->
-		<item id="48058" /> <!-- Agathion Sagittarius -->
+
+	<!-- Artisan's Scroll: Enchant Ring of Insolence - Sealed -->
+	<enchant id="95738" maxEnchant="10" scrollGroupId="3">
+		<item id="91952" /> <!-- Ring of Insolence -->
+		<item id="95718" /> <!-- Ring of Insolence - Sealed -->
 	</enchant>
-	<!-- Stable Scroll: Enchant High Quality Agathion -->
-	<enchant id="91623" maxEnchant="10" safeEnchant="3">
-		<item id="93128" /> <!-- Agathion Ignis -->
-		<item id="93129" /> <!-- Agathion Nebula -->
-		<item id="93130" /> <!-- Agathion Procella -->
-		<item id="93131" /> <!-- Agathion Petram -->
-		<item id="93132" /> <!-- Agathion Joy -->
-		<item id="48048" /> <!-- Agathion Virgo -->
-		<item id="48049" /> <!-- Agathion Capricorn -->
-		<item id="48050" /> <!-- Agathion Libra -->
-		<item id="48052" /> <!-- Agathion Taurus -->
-		<item id="48053" /> <!-- Agathion Leo -->
-		<item id="48054" /> <!-- Agathion Gemini -->
-		<item id="48055" /> <!-- Agathion Scorpio -->
-		<item id="48056" /> <!-- Agathion Aquarius -->
-		<item id="48058" /> <!-- Agathion Sagittarius -->
+
+	<!-- Artisan's Scroll: Enchant Dragon Valley's Earring - Sealed -->
+	<enchant id="95739" maxEnchant="10" scrollGroupId="3">
+		<item id="91953" /> <!-- Dragon Valley's Earring -->
+		<item id="95719" /> <!-- Dragon Valley's Earring - Sealed -->
 	</enchant>
-	<!-- Scroll: Enchant Agathion -->
-	<enchant id="93133" maxEnchant="10" safeEnchant="3">
-		<item id="93128" /> <!-- Agathion Ignis -->
-		<item id="93129" /> <!-- Agathion Nebula -->
-		<item id="93130" /> <!-- Agathion Procella -->
-		<item id="93131" /> <!-- Agathion Petram -->
-		<item id="93132" /> <!-- Agathion Joy -->
-		<item id="48048" /> <!-- Agathion Virgo -->
-		<item id="48049" /> <!-- Agathion Capricorn -->
-		<item id="48050" /> <!-- Agathion Libra -->
-		<item id="48052" /> <!-- Agathion Taurus -->
-		<item id="48053" /> <!-- Agathion Leo -->
-		<item id="48054" /> <!-- Agathion Gemini -->
-		<item id="48055" /> <!-- Agathion Scorpio -->
-		<item id="48056" /> <!-- Agathion Aquarius -->
-		<item id="48058" /> <!-- Agathion Sagittarius -->
+
+	<!-- Artisan's Scroll: Enchant Talisman of Aden - Sealed -->
+	<enchant id="95740" maxEnchant="10" safeEnchant="1">
+		<item id="91745" /> <!-- Talisman of Aden - Sealed -->
 	</enchant>
 </list>

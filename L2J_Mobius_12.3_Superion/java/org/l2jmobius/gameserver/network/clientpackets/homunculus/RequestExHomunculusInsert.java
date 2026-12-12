@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusIns
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusBirthInfo;
 
 /**
+ * This packet is sent by the client to request the insertion of an {@code ExHomunculus}.<br>
+ * It handles the logic for placing a homunculus into the game world.
  * @author Mobius
  */
 public class RequestExHomunculusInsert extends ClientPacket
@@ -57,9 +59,10 @@ public class RequestExHomunculusInsert extends ClientPacket
 		{
 			case 0:
 			{
-				if ((player.getCurrentHp() > HomunculusCreationData.getInstance().getDefaultTemplate().getHPFeeCountByUse()) && (hpPoints < HomunculusCreationData.getInstance().getDefaultTemplate().getHPFeeCount()))
+				final double currentHp = player.getCurrentHp();
+				if ((currentHp > HomunculusCreationData.getInstance().getDefaultTemplate().getHPFeeCountByUse()) && (hpPoints < HomunculusCreationData.getInstance().getDefaultTemplate().getHPFeeCount()))
 				{
-					int newHp = (int) (player.getCurrentHp()) - HomunculusCreationData.getInstance().getDefaultTemplate().getHPFeeCountByUse();
+					int newHp = (int) (currentHp) - HomunculusCreationData.getInstance().getDefaultTemplate().getHPFeeCountByUse();
 					player.setCurrentHp(newHp, true);
 					hpPoints += 1;
 					player.getVariables().set(PlayerVariables.HOMUNCULUS_HP_POINTS, hpPoints);
@@ -72,9 +75,10 @@ public class RequestExHomunculusInsert extends ClientPacket
 			}
 			case 1:
 			{
-				if ((player.getSp() >= HomunculusCreationData.getInstance().getDefaultTemplate().getSPFeeCountByUse()) && (spPoints < HomunculusCreationData.getInstance().getDefaultTemplate().getSPFeeCount()))
+				final long sp = player.getSp();
+				if ((sp >= HomunculusCreationData.getInstance().getDefaultTemplate().getSPFeeCountByUse()) && (spPoints < HomunculusCreationData.getInstance().getDefaultTemplate().getSPFeeCount()))
 				{
-					player.setSp(player.getSp() - HomunculusCreationData.getInstance().getDefaultTemplate().getSPFeeCountByUse());
+					player.setSp(sp - HomunculusCreationData.getInstance().getDefaultTemplate().getSPFeeCountByUse());
 					spPoints += 1;
 					player.getVariables().set(PlayerVariables.HOMUNCULUS_SP_POINTS, spPoints);
 				}
@@ -86,9 +90,10 @@ public class RequestExHomunculusInsert extends ClientPacket
 			}
 			case 2:
 			{
-				if ((player.getVitalityPoints() >= HomunculusCreationData.getInstance().getDefaultTemplate().getVPFeeByUse()) && (vpPoints < HomunculusCreationData.getInstance().getDefaultTemplate().getVPFeeCount()))
+				final int vitalityPoints = player.getVitalityPoints();
+				if ((vitalityPoints >= HomunculusCreationData.getInstance().getDefaultTemplate().getVPFeeByUse()) && (vpPoints < HomunculusCreationData.getInstance().getDefaultTemplate().getVPFeeCount()))
 				{
-					int newVitality = player.getVitalityPoints() - HomunculusCreationData.getInstance().getDefaultTemplate().getVPFeeByUse();
+					int newVitality = vitalityPoints - HomunculusCreationData.getInstance().getDefaultTemplate().getVPFeeByUse();
 					player.setVitalityPoints(newVitality, true);
 					vpPoints += 1;
 					player.getVariables().set(PlayerVariables.HOMUNCULUS_VP_POINTS, vpPoints);

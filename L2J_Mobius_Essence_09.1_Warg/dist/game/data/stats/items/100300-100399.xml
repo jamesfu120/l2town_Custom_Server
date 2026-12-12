@@ -633,7 +633,7 @@
 			<stat type="pDef">201</stat>
 		</stats>
 		<skills>
-			<skill id="83218" level="4" type="ON_BLESSING" /> <!-- Lower Armor Blessing Effect -->
+			<skill id="83216" level="4" type="ON_BLESSING" /> <!-- Blessing Effect: Upper Armor -->
 			<skill id="83128" level="1" type="ON_BLESSING" type_value="6" /> <!-- Upper Armor of Protection (Heavy/ Light) - 6 Item Effect -->
 			<skill id="83129" level="1" type="ON_BLESSING" type_value="7" /> <!-- Upper Armor of Protection (Heavy/ Light) - 7 Item Effect -->
 			<skill id="83130" level="1" type="ON_BLESSING" type_value="8" /> <!-- Upper Armor of Protection (Heavy/ Light) - 8 Item Effect -->
@@ -679,7 +679,7 @@
 			<stat type="pDef">201</stat>
 		</stats>
 		<skills>
-			<skill id="83218" level="4" type="ON_BLESSING" /> <!-- Lower Armor Blessing Effect -->
+			<skill id="83216" level="4" type="ON_BLESSING" /> <!-- Blessing Effect: Upper Armor -->
 			<skill id="83128" level="1" type="ON_BLESSING" type_value="6" /> <!-- Upper Armor of Protection (Heavy/ Light) - 6 Item Effect -->
 			<skill id="83129" level="1" type="ON_BLESSING" type_value="7" /> <!-- Upper Armor of Protection (Heavy/ Light) - 7 Item Effect -->
 			<skill id="83130" level="1" type="ON_BLESSING" type_value="8" /> <!-- Upper Armor of Protection (Heavy/ Light) - 8 Item Effect -->
@@ -749,9 +749,9 @@
 			<stat type="maxMp">400</stat>
 		</stats>
 		<skills>
-			<skill id="83219" level="4" type="ON_BLESSING" /> <!-- Lower Armor Blessing Effect -->
+			<skill id="83219" level="4" type="ON_BLESSING" /> <!-- Blessing Effect: Lower Armor -->
 			<skill id="83164" level="1" type="ON_BLESSING" type_value="6" /> <!-- Lower Armor of Protection (Robe) - 6 Item Effect -->
-			<skill id="83141" level="1" type="ON_BLESSING" type_value="7" /> <!-- Upper Armor of Protection (Robe) - 7 Item Effect -->
+			<skill id="83165" level="1" type="ON_BLESSING" type_value="7" /> <!-- Lower Armor of Protection (Robe) - 7 Item Effect -->
 			<skill id="83166" level="1" type="ON_BLESSING" type_value="8" /> <!-- Lower Armor of Protection (Robe) - 8 Item Effect -->
 		</skills>
 	</item>
@@ -799,9 +799,9 @@
 			<stat type="maxMp">400</stat>
 		</stats>
 		<skills>
-			<skill id="83219" level="4" type="ON_BLESSING" /> <!-- Lower Armor Blessing Effect -->
+			<skill id="83219" level="4" type="ON_BLESSING" /> <!-- Blessing Effect: Lower Armor -->
 			<skill id="83164" level="1" type="ON_BLESSING" type_value="6" /> <!-- Lower Armor of Protection (Robe) - 6 Item Effect -->
-			<skill id="83141" level="1" type="ON_BLESSING" type_value="7" /> <!-- Upper Armor of Protection (Robe) - 7 Item Effect -->
+			<skill id="83165" level="1" type="ON_BLESSING" type_value="7" /> <!-- Lower Armor of Protection (Robe) - 7 Item Effect -->
 			<skill id="83166" level="1" type="ON_BLESSING" type_value="8" /> <!-- Lower Armor of Protection (Robe) - 8 Item Effect -->
 		</skills>
 	</item>
@@ -841,8 +841,8 @@
 			<stat type="pDef">75</stat>
 		</stats>
 		<skills>
-			<skill id="83223" level="4" type="ON_BLESSING" /> <!-- Boot Blessing Effect -->
-			<skill id="83212" level="1" type="ON_BLESSING" type_value="6" /> <!-- Boots of Protection - 6 Item Effect -->
+			<skill id="83223" level="4" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
+			<skill id="83200" level="1" type="ON_BLESSING" type_value="6" /> <!-- Gloves of Protection - 6 Item Effect -->
 			<skill id="83213" level="1" type="ON_BLESSING" type_value="7" /> <!-- Boots of Protection - 7 Item Effect -->
 			<skill id="83214" level="1" type="ON_BLESSING" type_value="8" /> <!-- Boots of Protection - 8 Item Effect -->
 		</skills>
@@ -887,8 +887,8 @@
 			<stat type="pDef">75</stat>
 		</stats>
 		<skills>
-			<skill id="83223" level="4" type="ON_BLESSING" /> <!-- Boot Blessing Effect -->
-			<skill id="83212" level="1" type="ON_BLESSING" type_value="6" /> <!-- Boots of Protection - 6 Item Effect -->
+			<skill id="83223" level="4" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
+			<skill id="83200" level="1" type="ON_BLESSING" type_value="6" /> <!-- Gloves of Protection - 6 Item Effect -->
 			<skill id="83213" level="1" type="ON_BLESSING" type_value="7" /> <!-- Boots of Protection - 7 Item Effect -->
 			<skill id="83214" level="1" type="ON_BLESSING" type_value="8" /> <!-- Boots of Protection - 8 Item Effect -->
 		</skills>

@@ -19,6 +19,7 @@ package org.l2jmobius.gameserver.network.clientpackets.appearance;
 import org.l2jmobius.gameserver.data.xml.AppearanceItemData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.request.ShapeShiftingItemRequest;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.appearance.AppearanceStone;
 import org.l2jmobius.gameserver.entity.item.appearance.AppearanceType;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
@@ -31,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.appearance.ExPutShapeShift
 import org.l2jmobius.gameserver.network.serverpackets.appearance.ExPutShapeShiftingTargetItemResult;
 
 /**
+ * Handles the client request to attempt placing an enchantment support item for shape-shifting.<br>
+ * This packet processes the interaction between a {@code ShapeShiftingItemRequest} and its associated support items.
  * @author UnAfraid
  */
 public class RequestExTryToPutShapeShiftingEnchantSupportItem extends ClientPacket
@@ -71,7 +74,8 @@ public class RequestExTryToPutShapeShiftingEnchantSupportItem extends ClientPack
 			return;
 		}
 		
-		if ((stone.getOwnerId() != player.getObjectId()) || (targetItem.getOwnerId() != player.getObjectId()) || (extractItem.getOwnerId() != player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if ((stone.getOwnerId() != objectId) || (targetItem.getOwnerId() != objectId) || (extractItem.getOwnerId() != objectId))
 		{
 			player.removeRequest(ShapeShiftingItemRequest.class);
 			return;
@@ -84,7 +88,8 @@ public class RequestExTryToPutShapeShiftingEnchantSupportItem extends ClientPack
 			return;
 		}
 		
-		if ((extractItem.getItemLocation() != ItemLocation.INVENTORY) && (extractItem.getItemLocation() != ItemLocation.PAPERDOLL))
+		final ItemLocation extractItemLocation = extractItem.getItemLocation();
+		if ((extractItemLocation != ItemLocation.INVENTORY) && (extractItemLocation != ItemLocation.PAPERDOLL))
 		{
 			player.removeRequest(ShapeShiftingItemRequest.class);
 			return;
@@ -117,7 +122,7 @@ public class RequestExTryToPutShapeShiftingEnchantSupportItem extends ClientPack
 			return;
 		}
 		
-		if ((extractItem.getItemLocation() != ItemLocation.INVENTORY) && (extractItem.getItemLocation() != ItemLocation.PAPERDOLL))
+		if ((extractItemLocation != ItemLocation.INVENTORY) && (extractItemLocation != ItemLocation.PAPERDOLL))
 		{
 			player.sendPacket(ExPutShapeShiftingExtractionItemResult.FAILED);
 			player.removeRequest(ShapeShiftingItemRequest.class);
@@ -131,14 +136,18 @@ public class RequestExTryToPutShapeShiftingEnchantSupportItem extends ClientPack
 			return;
 		}
 		
-		if ((extractItem.getTemplate().getBodyPart() != targetItem.getTemplate().getBodyPart()) && ((extractItem.getTemplate().getBodyPart() != BodyPart.FULL_ARMOR) || (targetItem.getTemplate().getBodyPart() != BodyPart.CHEST)))
+		final ItemTemplate extractTemplate = extractItem.getTemplate();
+		final ItemTemplate targetTemplate = targetItem.getTemplate();
+		final BodyPart extractBodyPart = extractTemplate.getBodyPart();
+		final BodyPart targetBodyPart = targetTemplate.getBodyPart();
+		if ((extractBodyPart != targetBodyPart) && ((extractBodyPart != BodyPart.FULL_ARMOR) || (targetBodyPart != BodyPart.CHEST)))
 		{
 			player.sendPacket(SystemMessageId.THIS_ITEM_DOES_NOT_MEET_REQUIREMENTS);
 			player.sendPacket(ExPutShapeShiftingExtractionItemResult.FAILED);
 			return;
 		}
 		
-		if (extractItem.getTemplate().getCrystalType().isGreater(targetItem.getTemplate().getCrystalType()))
+		if (extractTemplate.getCrystalType().isGreater(targetTemplate.getCrystalType()))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_EXTRACT_FROM_ITEMS_THAT_ARE_HIGHER_GRADE_THAN_ITEMS_TO_BE_MODIFIED);
 			player.sendPacket(ExPutShapeShiftingExtractionItemResult.FAILED);

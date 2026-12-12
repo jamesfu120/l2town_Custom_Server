@@ -26,12 +26,17 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
-import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Skirmish with the Orcs (105)
+ * @author Mobius
+ */
 public class Q00105_SkirmishWithOrcs extends Quest
 {
-	// Monster
+	// NPC
+	private static final int KENDELL = 30218;
+	
+	// Monsters
 	private static final int KABOO_CHIEF_UOPH = 27059;
 	private static final int KABOO_CHIEF_KRACHA = 27060;
 	private static final int KABOO_CHIEF_BATOH = 27061;
@@ -41,7 +46,7 @@ public class Q00105_SkirmishWithOrcs extends Quest
 	private static final int KABOO_CHIEF_KAMUT = 27067;
 	private static final int KABOO_CHIEF_MURTIKA = 27068;
 	
-	// Item
+	// Items
 	private static final int KENDELL_ORDER_1 = 1836;
 	private static final int KENDELL_ORDER_2 = 1837;
 	private static final int KENDELL_ORDER_3 = 1838;
@@ -54,52 +59,52 @@ public class Q00105_SkirmishWithOrcs extends Quest
 	private static final int KABOO_CHIEF_TORC_2 = 1845;
 	
 	// Rewards
-	// private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
-	// private static final int SOULSHOT_FOR_BEGINNERS = 5789;
 	private static final int RED_SUNSET_STAFF = 754;
 	private static final int RED_SUNSET_SWORD = 981;
-	private static final int LESSER_HEALING_POT = 1060;
-	private static final int ECHO_BATTLE = 4412;
-	private static final int ECHO_LOVE = 4413;
-	private static final int ECHO_SOLITUDE = 4414;
-	private static final int ECHO_FEAST = 4415;
-	private static final int ECHO_CELEBRATION = 4416;
+	
+	// Misc
+	private static final int MIN_LEVEL = 10;
 	
 	public Q00105_SkirmishWithOrcs()
 	{
 		super(105, "Skirmish with the Orcs");
 		registerQuestItems(KENDELL_ORDER_1, KENDELL_ORDER_2, KENDELL_ORDER_3, KENDELL_ORDER_4, KENDELL_ORDER_5, KENDELL_ORDER_6, KENDELL_ORDER_7, KENDELL_ORDER_8, KABOO_CHIEF_TORC_1, KABOO_CHIEF_TORC_2);
-		addStartNpc(30218); // Kendell
-		addTalkId(30218);
+		addStartNpc(KENDELL);
+		addTalkId(KENDELL);
 		addKillId(KABOO_CHIEF_UOPH, KABOO_CHIEF_KRACHA, KABOO_CHIEF_BATOH, KABOO_CHIEF_TANUKIA, KABOO_CHIEF_TUREL, KABOO_CHIEF_ROKO, KABOO_CHIEF_KAMUT, KABOO_CHIEF_MURTIKA);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("30218-03.htm"))
+		if (event.equals("30218-04.htm"))
 		{
-			st.startQuest();
-			giveItems(player, getRandom(1836, 1839), 1); // Kendell's orders 1 to 4.
+			return event;
 		}
 		
-		return htmltext;
+		if (!event.equals("30218-03.htm") || !qs.isCreated() || (player.getRace() != Race.ELF) || (player.getLevel() < MIN_LEVEL))
+		{
+			return null;
+		}
+		
+		qs.startQuest();
+		giveItems(player, getRandom(KENDELL_ORDER_1, KENDELL_ORDER_4), 1);
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		String htmltext = getNoQuestMsg(player);
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.CREATED:
 			{
@@ -107,7 +112,7 @@ public class Q00105_SkirmishWithOrcs extends Quest
 				{
 					htmltext = "30218-00.htm";
 				}
-				else if (player.getLevel() < 10)
+				else if (player.getLevel() < MIN_LEVEL)
 				{
 					htmltext = "30218-01.htm";
 				}
@@ -119,74 +124,36 @@ public class Q00105_SkirmishWithOrcs extends Quest
 			}
 			case State.STARTED:
 			{
-				final int cond = st.getCond();
-				if (cond == 1)
-				{
-					htmltext = "30218-05.htm";
-				}
-				else if (cond == 2)
+				// Retail reads the carried items rather than the journal step, in this exact order.
+				if (hasQuestItems(player, KABOO_CHIEF_TORC_1))
 				{
 					htmltext = "30218-06.htm";
-					st.setCond(3, true);
-					takeItems(player, KABOO_CHIEF_TORC_1, 1);
+					takeItems(player, KABOO_CHIEF_TORC_1, -1);
 					takeItems(player, KENDELL_ORDER_1, 1);
 					takeItems(player, KENDELL_ORDER_2, 1);
 					takeItems(player, KENDELL_ORDER_3, 1);
 					takeItems(player, KENDELL_ORDER_4, 1);
-					giveItems(player, getRandom(1840, 1843), 1); // Kendell's orders 5 to 8.
+					giveItems(player, getRandom(KENDELL_ORDER_5, KENDELL_ORDER_8), 1);
+					qs.setCond(3, true);
 				}
-				else if (cond == 3)
+				else if (hasAtLeastOneQuestItem(player, KENDELL_ORDER_1, KENDELL_ORDER_2, KENDELL_ORDER_3, KENDELL_ORDER_4))
 				{
-					htmltext = "30218-07.htm";
+					htmltext = "30218-05.htm";
 				}
-				else if (cond == 4)
+				else if (hasQuestItems(player, KABOO_CHIEF_TORC_2))
 				{
 					htmltext = "30218-08.htm";
-					takeItems(player, KABOO_CHIEF_TORC_2, 1);
+					takeItems(player, KABOO_CHIEF_TORC_2, -1);
 					takeItems(player, KENDELL_ORDER_5, 1);
 					takeItems(player, KENDELL_ORDER_6, 1);
 					takeItems(player, KENDELL_ORDER_7, 1);
 					takeItems(player, KENDELL_ORDER_8, 1);
-					
-					if (player.isMageClass())
-					{
-						giveItems(player, RED_SUNSET_STAFF, 1);
-					}
-					else
-					{
-						giveItems(player, RED_SUNSET_SWORD, 1);
-					}
-					
-					// Give newbie reward if player is eligible
-					if (player.isNewbie())
-					{
-						int newPlayerRewardsReceived = player.getVariables().getInt(PlayerVariables.NEWBIE_SHOTS_RECEIVED, 0);
-						if (newPlayerRewardsReceived < 2)
-						{
-							st.showQuestionMark(26);
-							if (player.isMageClass())
-							{
-								st.playTutorialVoice("tutorial_voice_027");
-								// giveItems(player, SPIRITSHOT_FOR_BEGINNERS, 3000);
-								player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-							}
-							else
-							{
-								st.playTutorialVoice("tutorial_voice_026");
-								// giveItems(player, SOULSHOT_FOR_BEGINNERS, 7000);
-								player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-							}
-						}
-					}
-					
-					rewardItems(player, LESSER_HEALING_POT, 100);
-					giveItems(player, ECHO_BATTLE, 10);
-					giveItems(player, ECHO_LOVE, 10);
-					giveItems(player, ECHO_SOLITUDE, 10);
-					giveItems(player, ECHO_FEAST, 10);
-					giveItems(player, ECHO_CELEBRATION, 10);
-					player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
-					st.exitQuest(false, true);
+					giveItems(player, player.isMageClass() ? RED_SUNSET_STAFF : RED_SUNSET_SWORD, 1);
+					qs.exitQuest(false, true);
+				}
+				else if (hasAtLeastOneQuestItem(player, KENDELL_ORDER_5, KENDELL_ORDER_6, KENDELL_ORDER_7, KENDELL_ORDER_8))
+				{
+					htmltext = "30218-07.htm";
 				}
 				break;
 			}
@@ -201,10 +168,10 @@ public class Q00105_SkirmishWithOrcs extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted())
 		{
 			return;
 		}
@@ -212,37 +179,68 @@ public class Q00105_SkirmishWithOrcs extends Quest
 		switch (npc.getId())
 		{
 			case KABOO_CHIEF_UOPH:
+			{
+				rewardTorc(qs, killer, KENDELL_ORDER_1, KABOO_CHIEF_TORC_1, 2);
+				break;
+			}
 			case KABOO_CHIEF_KRACHA:
+			{
+				rewardTorc(qs, killer, KENDELL_ORDER_2, KABOO_CHIEF_TORC_1, 2);
+				break;
+			}
 			case KABOO_CHIEF_BATOH:
+			{
+				rewardTorc(qs, killer, KENDELL_ORDER_3, KABOO_CHIEF_TORC_1, 2);
+				break;
+			}
 			case KABOO_CHIEF_TANUKIA:
 			{
-				if (st.isCond(1) && hasQuestItems(player, npc.getId() - 25223)) // npcId - 25223 = itemId to verify.
-				{
-					st.setCond(2, true);
-					giveItems(player, KABOO_CHIEF_TORC_1, 1);
-				}
+				rewardTorc(qs, killer, KENDELL_ORDER_4, KABOO_CHIEF_TORC_1, 2);
 				break;
 			}
 			case KABOO_CHIEF_TUREL:
+			{
+				rewardTorc(qs, killer, KENDELL_ORDER_5, KABOO_CHIEF_TORC_2, 4);
+				break;
+			}
 			case KABOO_CHIEF_ROKO:
 			{
-				if (st.isCond(3) && hasQuestItems(player, npc.getId() - 25224)) // npcId - 25224 = itemId to verify.
-				{
-					st.setCond(4, true);
-					giveItems(player, KABOO_CHIEF_TORC_2, 1);
-				}
+				rewardTorc(qs, killer, KENDELL_ORDER_6, KABOO_CHIEF_TORC_2, 4);
 				break;
 			}
 			case KABOO_CHIEF_KAMUT:
+			{
+				rewardTorc(qs, killer, KENDELL_ORDER_7, KABOO_CHIEF_TORC_2, 4);
+				break;
+			}
 			case KABOO_CHIEF_MURTIKA:
 			{
-				if (st.isCond(3) && hasQuestItems(player, npc.getId() - 25225)) // npcId - 25225 = itemId to verify.
-				{
-					st.setCond(4, true);
-					giveItems(player, KABOO_CHIEF_TORC_2, 1);
-				}
+				rewardTorc(qs, killer, KENDELL_ORDER_8, KABOO_CHIEF_TORC_2, 4);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
+	}
+	
+	/**
+	 * Hands out the torc of a slain Kaboo chief when the killer carries the matching order.
+	 * @param qs the quest state of the killer
+	 * @param player the killer
+	 * @param orderId the order naming this chief
+	 * @param torcId the torc this chief carries
+	 * @param cond the journal step reached once the torc is taken
+	 */
+	private void rewardTorc(QuestState qs, Player player, int orderId, int torcId, int cond)
+	{
+		if (!hasQuestItems(player, orderId) || hasQuestItems(player, torcId))
+		{
+			return;
+		}
+		
+		giveItems(player, torcId, 1);
+		qs.setCond(cond, true);
 	}
 }

@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.captcha;
 
 /**
+ * Represents a single block of texture used in the captcha system.<br>
+ * It stores the visual data required to render a challenge for users.
  * @author JoeAlisson
  */
 public class TextureBlock
@@ -32,6 +34,10 @@ public class TextureBlock
 	private short _minColor;
 	private short _maxColor;
 	
+	/**
+	 * Creates a new instance of {@code TextureBlock}.<br>
+	 * Initializes the internal color arrays with default values.
+	 */
 	public TextureBlock()
 	{
 		for (int i = 0; i < 16; i++)
@@ -45,6 +51,11 @@ public class TextureBlock
 		}
 	}
 	
+	/**
+	 * Creates a {@code TextureBlock} from an array of pixel data.<br>
+	 * This method parses the raw colors and generates the internal palette.
+	 * @param buffer An array of integers representing the pixel colors.
+	 */
 	public void of(int[] buffer)
 	{
 		int maxDistance = -1;
@@ -72,6 +83,11 @@ public class TextureBlock
 		computePalette();
 	}
 	
+	/**
+	 * Calculates the color palette for this texture block.<br>
+	 * It populates the {@code _palette} array using the minimum and maximum colors.<br>
+	 * It also generates two intermediate blended colors.
+	 */
 	private void computePalette()
 	{
 		_palette[0] = colorAt(_maxColorIndex);
@@ -88,6 +104,11 @@ public class TextureBlock
 		_palette[3].b = ((2 * _palette[1].b) + _palette[0].b) / 3;
 	}
 	
+	/**
+	 * Calculates the minimum and maximum colors from the {@code _colors} array.<br>
+	 * It converts the selected {@code ARGB} values into {@code short} RGB565 format.<br>
+	 * This method ensures that {@code _maxColor} is always greater than or equal to {@code _minColor}.
+	 */
 	private void computMinMaxColor()
 	{
 		_maxColor = _colors[_maxColorIndex].toShortRGB565();
@@ -105,26 +126,55 @@ public class TextureBlock
 		}
 	}
 	
+	/**
+	 * Calculates the distance between two colors.<br>
+	 * This method uses the Euclidean distance formula on RGB values.<br>
+	 * It returns the sum of the squared differences for red, green, and blue components.
+	 * @param c1 The first {@code ARGB} color.
+	 * @param c2 The second {@code ARGB} color.
+	 * @return The calculated distance as an {@code int}.
+	 */
 	private int euclidianDistance(ARGB c1, ARGB c2)
 	{
 		return ((c1.r - c2.r) * (c1.r - c2.r)) + ((c1.g - c2.g) * (c1.g - c2.g)) + ((c1.b - c2.b) * (c1.b - c2.b));
 	}
 	
+	/**
+	 * Retrieves the highest color value from the texture block.<br>
+	 * This value is calculated during the initialization of the {@code TextureBlock}.
+	 * @return The maximum color as a {@code short}.
+	 */
 	public short getMaxColor()
 	{
 		return _maxColor;
 	}
 	
+	/**
+	 * Retrieves the minimum color value from the texture block.<br>
+	 * This value is calculated during the initialization of the {@code TextureBlock}.
+	 * @return The smallest color value as a {@code short}.
+	 */
 	public short getMinColor()
 	{
 		return _minColor;
 	}
 	
+	/**
+	 * Retrieves the {@code ARGB} color at a specific position.<br>
+	 * This method looks up the color using the provided index.
+	 * @param index The position in the texture to retrieve.
+	 * @return The {@code ARGB} color found at the specified index.
+	 */
 	public ARGB colorAt(int index)
 	{
 		return _colors[index];
 	}
 	
+	/**
+	 * Retrieves the color palette used by this {@code TextureBlock}.<br>
+	 * This array contains the primary colors of the texture.
+	 * @return an array of {@code ARGB} objects representing the palette.
+	 */
 	public ARGB[] getPalette()
 	{
 		return _palette;

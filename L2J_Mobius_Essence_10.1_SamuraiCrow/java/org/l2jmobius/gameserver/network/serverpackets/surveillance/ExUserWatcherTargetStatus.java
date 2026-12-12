@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the client on the current status of a target being watched by an {@code ExUserWatcher}.<br>
+ * It provides information regarding whether the target is currently visible or active.
  * @author MacuK
  */
 public class ExUserWatcherTargetStatus extends ServerPacket
@@ -33,6 +35,12 @@ public class ExUserWatcherTargetStatus extends ServerPacket
 	private final String _name;
 	private final boolean _online;
 	
+	/**
+	 * Creates a new {@code ExUserWatcherTargetStatus} packet.<br>
+	 * This packet sends the status of a specific user to the client.
+	 * @param name The display name of the target user.
+	 * @param online The current online status of the target user. Use {@code true} if they are online and {@code false} otherwise.
+	 */
 	public ExUserWatcherTargetStatus(String name, boolean online)
 	{
 		_name = name;

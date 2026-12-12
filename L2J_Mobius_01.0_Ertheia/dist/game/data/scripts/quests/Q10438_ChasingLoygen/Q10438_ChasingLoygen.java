@@ -80,6 +80,11 @@ public class Q10438_ChasingLoygen extends Quest
 			}
 			case "32742-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

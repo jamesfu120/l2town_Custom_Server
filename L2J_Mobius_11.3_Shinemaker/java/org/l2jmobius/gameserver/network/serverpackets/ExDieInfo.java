@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide information about a character's death.<br>
+ * It contains details regarding the {@code Clan} and items lost during the event.
  * @author Mobius
  */
 public class ExDieInfo extends ServerPacket
@@ -37,6 +39,12 @@ public class ExDieInfo extends ServerPacket
 	private final Collection<Item> _droppedItems;
 	private final Collection<DamageTakenHolder> _lastDamageTaken;
 	
+	/**
+	 * Creates a new {@code ExDieInfo} packet.<br>
+	 * This packet contains information about items dropped and damage taken upon death.
+	 * @param droppedItems The collection of {@code Item} objects that were dropped.
+	 * @param lastDamageTaken The collection of {@code DamageTakenHolder} objects representing the final damage received.
+	 */
 	public ExDieInfo(Collection<Item> droppedItems, Collection<DamageTakenHolder> lastDamageTaken)
 	{
 		_droppedItems = droppedItems;

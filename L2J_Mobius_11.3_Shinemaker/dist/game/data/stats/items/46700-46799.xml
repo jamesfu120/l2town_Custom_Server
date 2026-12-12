@@ -234,6 +234,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18580" level="1" /> <!-- Extra Pass: Nightmare Kamaloka -->
 		</skills>
@@ -576,6 +577,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -595,6 +597,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -614,6 +617,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -633,6 +637,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -652,6 +657,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -671,6 +677,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -700,6 +707,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18241" level="1" /> <!-- Blue Mackerel -->
 		</skills>
@@ -731,6 +739,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -773,6 +782,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -843,6 +853,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46744" name="Varka's Badge: General" type="EtcItem">
 		<!-- A badge of a Varka General from the Varka Silenos Barracks. Take it to Giant's Minion Hansen in the Varka Silenos Barracks to get a reward. -->
@@ -853,6 +864,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46745" name="Ketra's Badge: Soldier" type="EtcItem">
 		<!-- Badge of a Ketra Soldier. Take it to Giant's Minion Lugonnes in the Ketra Orc Outpost to get a reward. -->
@@ -863,6 +875,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46746" name="Ketra's Badge: General" type="EtcItem">
 		<!-- Badge of a Ketra General. Take it to Giant's Minion Lugonnes in the Ketra Orc Outpost to get a reward. -->
@@ -873,6 +886,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46747" name="Shinedust" type="EtcItem">
 		<!-- Dust from Shining Stone. Collect a certain amount and purify to gain the same effects as a Shining Stone. -->
@@ -883,6 +897,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46748" name="Giant's Shining Stone" type="EtcItem">
 		<!-- A Shine Stone that the Giant's Minion Retbach created by collecting Shinedust. This can be used on the Root of the Lesser Giant to induce evolution. -->
@@ -895,6 +910,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18583" level="1" /> <!-- Inject Shining Energy -->
 		</skills>
@@ -908,6 +924,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46750" name="Resistance Mark Lv. 1" type="EtcItem">
 		<!-- Obtained as a reward for fighting against the Giants in the Giant's Cave alongside with Kamael. Collect 40 of these and go to Kekropus to get Mark of Resistance Lv. 2. -->
@@ -958,6 +975,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46756" name="Minion's Report" type="EtcItem">
 		<!-- A report sent by the Giant's Minion Retbach to Hermuncus. -->
@@ -968,6 +986,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46757" name="Giants' Relic Key" type="EtcItem">
 		<!-- Key that can be used to open the 7 doors concealing the Giant's Relics on the lower level of the Giants's Cave. -->
@@ -975,6 +994,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46758" name="Steel Requiem Weapon Coupon" type="EtcItem">
 		<!-- Can be exchanged for a Requiem Weapon through the Adventurers' Guide in each village. -->
@@ -984,6 +1004,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46759" name="Steel Apocalypse Weapon Coupon" type="EtcItem">
 		<!-- Can be exchanged for an Apocalypse Weapon through the Adventurers' Guide in each village. -->
@@ -993,6 +1014,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46760" name="Steel Armor Pack" type="EtcItem">
 		<!-- Double-click to obtain either Immortal or Twilight Armor. -->
@@ -1005,6 +1027,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18584" level="1" /> <!-- Steel Armor Pack -->
 		</skills>
@@ -1019,6 +1042,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18585" level="1" /> <!-- Schumadriba's Reward Pack -->
 		</skills>
@@ -1033,6 +1057,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18586" level="1" /> <!-- Schumadriba's Top-grade Reward Box -->
 		</skills>
@@ -1049,6 +1074,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1418,6 +1444,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18595" level="1" /> <!-- Blue Dynasty Transformation -->
 		</skills>
@@ -1433,6 +1460,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18596" level="1" /> <!-- Red Zubei Transformation -->
 		</skills>
@@ -1447,6 +1475,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46786" name="Key to the Dimension Dissolver's Prison" type="EtcItem">
 		<!-- A key that opens the door to the Dimension Dissolver's Prison sealed deep within the Interworld Rift. -->
@@ -1456,6 +1485,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46787" name="Remnant of the Rift" type="EtcItem">
 		<!-- Traces found while exploring the Interworld Rift. This mark shows how many times you have participated in the daily mission 'Exploring the Dimension - 30-day Search Operation'. -->
@@ -1478,6 +1508,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46789" name="Fairy Blood" type="EtcItem">
 		<!-- Blood of the Reckless Fairy. Required to create a potion to calm the reckless energy of Fairies and Satyrs. Collect these and take them to a Fairy Citizen to receive a reward. -->
@@ -1489,6 +1520,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46790" name="Satyr Blood" type="EtcItem">
 		<!-- Blood of the Reckless Satyr. Required to create a potion to calm the reckless energy of Fairies and Satyrs. Collect these and take them to a Fairy Citizen to receive a reward. -->
@@ -1500,6 +1532,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46791" name="Paulina's Sword of Revolution" type="Weapon">
 		<!-- Sword of Revolution imbued with the energy of Paulina. Cannot be enchanted, upgraded with Soul Crystal, augmented, and imbued with an attribute. <Special Option>. Atk. Spd. +5%, Critical Rate for standard attacks +30. -->

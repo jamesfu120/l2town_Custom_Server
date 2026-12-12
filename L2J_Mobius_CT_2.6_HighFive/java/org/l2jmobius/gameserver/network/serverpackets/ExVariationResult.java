@@ -24,12 +24,23 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet represents the result of an {@code ExVariation} action.<br>
+ * It is sent from the server to the client to communicate the outcome of a specific variation request.
+ */
 public class ExVariationResult extends ServerPacket
 {
 	private final int _stat12;
 	private final int _stat34;
 	private final int _unk3;
 	
+	/**
+	 * Constructs a new {@code ExVariationResult} object.<br>
+	 * This constructor initializes the internal state of the packet.
+	 * @param unk1 The first integer value for the variation result.
+	 * @param unk2 The second integer value for the variation result.
+	 * @param unk3 The third integer value for the variation result.
+	 */
 	public ExVariationResult(int unk1, int unk2, int unk3)
 	{
 		_stat12 = unk1;

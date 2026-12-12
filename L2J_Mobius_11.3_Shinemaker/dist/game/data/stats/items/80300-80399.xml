@@ -75,6 +75,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39421" level="1" /> <!-- Water Dragon's Lucky Coupon -->
 		</skills>
@@ -144,6 +145,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="12" /> <!-- Scroll of Escape: Interworld Rift -->
 		</skills>
@@ -159,6 +161,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="13" /> <!-- Scroll of Escape: Raider's Crossroads -->
 		</skills>
@@ -174,6 +177,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="14" /> <!-- Scroll of Escape: Parnassus -->
 		</skills>
@@ -322,7 +326,7 @@
 		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="R110" />
-		<set name="crystal_count" val="4476" />
+		<set name="crystal_count" val="5595" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="920" />
 		<set name="price" val="88681000" />
@@ -384,6 +388,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80323" name="Minion's Symbol" type="EtcItem">
 		<!-- A mark that only a few of Fafurion's best minions can receive. It also indicates that they are still under Fafurion's influence. Gather the marks and take them to Lupicia at the entrance of Fafurion Temple. -->
@@ -396,6 +401,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80324" name="Fragment of Power" type="EtcItem">
 		<!-- A Fragment of Power obtained by defeating Fafurion's minions. It still contains the power that Fafurion bestowed upon his men guarding his temple. Gather the fragments and take them to Lupicia at the entrance of Fafurion Temple. -->
@@ -408,6 +414,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80325" name="Deformed Claw" type="EtcItem">
 		<!-- Proof of the secret relationship between Krofins and Fafurion. The deformed claws indicate that Fafurion has bestowed some of his power upon the Krofins. Gather the claws and take them to Lionel Hunter in Heine. -->
@@ -420,6 +427,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80326" name="Broken Contract Fragments" type="EtcItem">
 		<!-- Proof that the contract between the priestess kin and Fafurion is weakening after the death of Priestess Parme. This fragment of the contract may lead you to find clues to Fafurion. Gather them and take them to Lionel Hunter in Heine. -->
@@ -432,6 +440,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80327" name="Recipe: Krishna Dual Sword (60%)" type="EtcItem">
 		<!-- For Dwarves only. A recipe for Krishna Dual Swords. Requires Create Item Lv. 15. The success rate is 60%. -->
@@ -1868,6 +1877,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39423" level="1" /> <!-- Giant's Stone: Enchant Bloody Armor -->
 		</skills>
@@ -1879,6 +1889,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39424" level="1" /> <!-- Giant's Stone: Enchant Bloody Weapon -->
 		</skills>

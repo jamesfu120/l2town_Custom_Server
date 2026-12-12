@@ -19,7 +19,8 @@ package instances.ChambersOfDelusion;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * Chamber of Delusion Square.
+ * Represents the square area within the Chambers of Delusion instance.<br>
+ * This class defines the layout and properties for this specific zone.
  * @author GKR
  */
 public class ChamberOfDelusionSquare extends Chamber
@@ -46,12 +47,22 @@ public class ChamberOfDelusionSquare extends Chamber
 	};
 	private static final int INSTANCEID = 131;
 	
+	/**
+	 * This is the private constructor for {@code ChamberOfDelusionSquare}.<br>
+	 * It initializes the instance with required IDs and entry points.<br>
+	 * It calls the superclass constructor to set up the environment.
+	 */
 	private ChamberOfDelusionSquare()
 	{
 		super(INSTANCEID, ENTRANCE_GATEKEEPER, ROOM_GATEKEEPER_FIRST, ROOM_GATEKEEPER_LAST, AENKINEL, BOX);
 		ROOM_ENTER_POINTS = ENTER_POINTS;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ChamberOfDelusionSquare} class.<br>
+	 * It initializes a new instance of the chamber.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ChamberOfDelusionSquare();

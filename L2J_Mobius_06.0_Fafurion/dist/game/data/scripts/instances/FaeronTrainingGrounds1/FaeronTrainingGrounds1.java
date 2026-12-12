@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 import quests.Q10735_ASpecialPower.Q10735_ASpecialPower;
 
 /**
- * Fearon Training Grounds Instance Zone.
+ * Defines the logic and behavior for the {@code FaeronTrainingGrounds1} instance zone.<br>
+ * This class handles the script execution for players entering this specific training area.
  * @author Sdw, malyelfik, Mobius
  */
 public class FaeronTrainingGrounds1 extends InstanceScript
@@ -55,6 +56,11 @@ public class FaeronTrainingGrounds1 extends InstanceScript
 	private static final int SP_REWARD = 0;
 	private static final int NG_SPIRITSHOTS_REWARD = 2509;
 	
+	/**
+	 * Initializes the {@code FaeronTrainingGrounds1} instance script.<br>
+	 * Sets up the required NPCs and monsters for this zone.<br>
+	 * Configures specific interaction IDs for players.
+	 */
 	public FaeronTrainingGrounds1()
 	{
 		super(TEMPLATE_ID);
@@ -64,6 +70,15 @@ public class FaeronTrainingGrounds1 extends InstanceScript
 		addAttackId(RATEL);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * It checks the quest state of the {@code Player}.<br>
+	 * It processes actions like entering, exiting, or showing HTML content.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The HTML text to display, or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -118,12 +133,27 @@ public class FaeronTrainingGrounds1 extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles the dialogue logic when a player talks to an {@code Npc}.<br>
+	 * It checks the current quest state and updates progress based on conditions.<br>
+	 * This method may spawn monsters, give rewards, or show tutorial windows.
+	 * @param npc The {@code Npc} that the player is interacting with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The path to the HTML file to be displayed to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -193,6 +223,16 @@ public class FaeronTrainingGrounds1 extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} attacks an {@code Npc}.<br>
+	 * This method checks if a specific {@code Skill} is used.<br>
+	 * It applies extra damage to certain targets based on their maximum health.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param player The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt by the attack.
+	 * @param isSummon Indicates if the attacker is a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon, Skill skill)
 	{
@@ -206,6 +246,14 @@ public class FaeronTrainingGrounds1 extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a monster is killed by a player.<br>
+	 * This method updates the quest state based on the specific NPC killed.<br>
+	 * It also displays messages to the player for certain targets.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the target was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -221,10 +269,6 @@ public class FaeronTrainingGrounds1 extends InstanceScript
 			switch (npc.getId())
 			{
 				case FLOATO:
-				{
-					onKillStateChange(player, qs);
-					break;
-				}
 				case FLOATO2:
 				{
 					onKillStateChange(player, qs);
@@ -240,6 +284,13 @@ public class FaeronTrainingGrounds1 extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Updates the quest progress when a monster is killed.<br>
+	 * This method tracks the kill count and triggers rewards or sounds.<br>
+	 * It also updates the NPC log for the player.
+	 * @param player The {@code Player} who performed the action.
+	 * @param qs The current {@code QuestState} of the quest.
+	 */
 	private void onKillStateChange(Player player, QuestState qs)
 	{
 		int _killCount = qs.getMemoStateEx(Q10735_ASpecialPower.KILL_COUNT) + 1;
@@ -254,6 +305,11 @@ public class FaeronTrainingGrounds1 extends InstanceScript
 		qs.getQuest().sendNpcLogList(player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code FaeronTrainingGrounds1} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FaeronTrainingGrounds1();

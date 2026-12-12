@@ -19,6 +19,7 @@ package quests.Q00086_SagaOfTheHierophant;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Hierophant (86)
  * @author Emperorc
  */
 public class Q00086_SagaOfTheHierophant extends AbstractSagaQuest

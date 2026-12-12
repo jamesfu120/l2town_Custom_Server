@@ -1329,8 +1329,10 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+				<group chance="100">
+					<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+					<item id="10433" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1369,8 +1371,10 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+				<group chance="100">
+					<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+					<item id="10433" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1409,8 +1413,10 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+				<group chance="100">
+					<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+					<item id="10433" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1449,8 +1455,10 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+				<group chance="100">
+					<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+					<item id="10433" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1489,8 +1497,10 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
-				<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+				<group chance="100">
+					<item id="10432" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Life -->
+					<item id="10433" min="1" max="1" chance="50" /> <!-- Kertang's Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1706,23 +1716,33 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.25</sNpcPropHpRate>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="20.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18545" level="45" type="Monster" name="Ancient Giants' Experiment" title="Event Monster">
 		<parameters>
@@ -1768,18 +1788,20 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>8</sNpcPropHpRate>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="117.4419">
+					<item id="354" min="1" max="1" chance="0.6196" /> <!-- Chain Mail Shirt -->
+					<item id="1959" min="96" max="288" chance="32.4262" /> <!-- Chain Mail Shirt Material -->
+					<item id="381" min="1" max="1" chance="0.9912" /> <!-- Chain Gaiters -->
+					<item id="1960" min="105" max="315" chance="65.963" /> <!-- Chain Gaiter Fragment -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" grown="18" />
 			<height normal="25" grown="30.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="381" min="1" max="1" chance="1.159" /> <!-- Chain Gaiters -->
-				<item id="354" min="1" max="1" chance="0.75" /> <!-- Chain Mail Shirt -->
-				<item id="1960" min="105" max="315" chance="78.66" /> <!-- Chain Gaiter Fragment -->
-				<item id="1959" min="96" max="288" chance="37.31" /> <!-- Chain Mail Shirt Material -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18546" level="45" type="Monster" name="Ancient Giants' Experiment" title="Event Monster">
 		<parameters>
@@ -1830,18 +1852,20 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai type="MAGE" clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="15.3097">
+					<item id="226" min="1" max="1" chance="0.7044" /> <!-- Cursed Dagger -->
+					<item id="2070" min="192" max="576" chance="49.2956" /> <!-- Cursed Dagger Blade -->
+					<item id="232" min="1" max="1" chance="0.7044" /> <!-- Dark Elven Dagger -->
+					<item id="2072" min="52" max="156" chance="49.2956" /> <!-- Dark Elven Dagger Edge -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="20" grown="25" />
 			<height normal="31" grown="37.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="226" min="1" max="1" chance="0.3" /> <!-- Cursed Dagger -->
-				<item id="232" min="1" max="1" chance="0.3" /> <!-- Dark Elven Dagger -->
-				<item id="2070" min="192" max="576" chance="7.613" /> <!-- Cursed Dagger Blade -->
-				<item id="2072" min="52" max="156" chance="7.588" /> <!-- Dark Elven Dagger Edge -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18547" level="45" type="Monster" name="Ancient Giants' Experiment" title="Event Monster">
 		<parameters>
@@ -1856,8 +1880,8 @@
 			<param name="Party_Loyalty" value="1" />
 			<param name="OutOfTerritory" value="1" />
 			<minions name="Privates">
-				<npc id="18548" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="18549" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="18548" count="1" respawnTime="0" weightPoint="1" /> <!-- Ancient Giants' Experiment -->
+				<npc id="18549" count="1" respawnTime="0" weightPoint="1" /> <!-- Ancient Giants' Experiment -->
 			</minions>
 			<skill name="Skill01_ID" id="4157" level="4" />
 			<skill name="Skill02_ID" id="4077" level="4" />
@@ -1890,32 +1914,22 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai type="MAGE" clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="260.7523">
+					<item id="71" min="1" max="1" chance="0.4797" /> <!-- Flamberge -->
+					<item id="2059" min="14" max="42" chance="31.4113" /> <!-- Flamberge Blade -->
+					<item id="72" min="1" max="1" chance="0.4797" /> <!-- Stormbringer -->
+					<item id="2060" min="40" max="120" chance="33.5748" /> <!-- Stormbringer Blade -->
+					<item id="7887" min="1" max="1" chance="0.4797" /> <!-- Mysterious Sword -->
+					<item id="8334" min="81" max="243" chance="33.5748" /> <!-- Mysterious Sword Blade -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="14.5" grown="18" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="62" min="1" max="1" chance="0.3" /> <!-- Reinforced Mithril Boots -->
-				<item id="2429" min="1" max="1" chance="0.3" /> <!-- Chain Boots -->
-				<item id="2430" min="1" max="1" chance="0.3" /> <!-- Karmian Boots -->
-				<item id="2431" min="1" max="1" chance="0.3" /> <!-- Plated Leather Boots -->
-				<item id="2432" min="1" max="1" chance="0.3" /> <!-- Dwarven Chain Boots -->
-				<item id="2433" min="1" max="1" chance="0.3" /> <!-- Boots of Seal -->
-				<item id="2452" min="1" max="1" chance="0.3" /> <!-- Reinforced Mithril Gloves -->
-				<item id="2453" min="1" max="1" chance="0.3" /> <!-- Chain Gloves -->
-				<item id="2454" min="1" max="1" chance="0.3" /> <!-- Karmian Gloves -->
-				<item id="2941" min="3" max="9" chance="18.44" /> <!-- Boots of Seal Pattern -->
-				<item id="2937" min="1" max="3" chance="17.93" /> <!-- Chain Boot Fragment -->
-				<item id="2940" min="3" max="9" chance="17.91" /> <!-- Dwarven Chain Boot Fragment -->
-				<item id="2942" min="4" max="12" chance="17.67" /> <!-- Reinforced Mithril Glove Design -->
-				<item id="2943" min="4" max="12" chance="17.43" /> <!-- Chain Glove Design -->
-				<item id="2939" min="2" max="6" chance="17.34" /> <!-- Plated Leather Boot Lining -->
-				<item id="2944" min="1" max="1" chance="17.13" /> <!-- Karmian Glove Fabric -->
-				<item id="1958" min="1" max="3" chance="17.07" /> <!-- Reinforced Mithril Boot Design -->
-				<item id="2938" min="2" max="6" chance="17.02" /> <!-- Karmian Boot Fabric -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18548" level="45" type="Monster" name="Ancient Giants' Experiment">
 		<parameters>
@@ -1957,20 +1971,22 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.5</sNpcPropHpRate>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="67.4764">
+					<item id="96" min="1" max="1" chance="0.4753" /> <!-- Scythe -->
+					<item id="2062" min="40" max="120" chance="32.858" /> <!-- Scythe Edge -->
+					<item id="298" min="1" max="1" chance="0.4753" /> <!-- Orcish Glaive -->
+					<item id="2075" min="81" max="243" chance="32.858" /> <!-- Orcish Glaive Blade -->
+					<item id="302" min="1" max="1" chance="0.4753" /> <!-- Body Slasher -->
+					<item id="2076" min="14" max="42" chance="32.8581" /> <!-- Body Slasher Blade -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="14.5" grown="18" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="96" min="1" max="1" chance="0.3" /> <!-- Scythe -->
-				<item id="298" min="1" max="1" chance="0.3" /> <!-- Orcish Glaive -->
-				<item id="302" min="1" max="1" chance="0.3" /> <!-- Body Slasher -->
-				<item id="2076" min="14" max="42" chance="22.93" /> <!-- Body Slasher Blade -->
-				<item id="2075" min="81" max="243" chance="22.28" /> <!-- Orcish Glaive Blade -->
-				<item id="2062" min="40" max="120" chance="21.61" /> <!-- Scythe Edge -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18549" level="45" type="Monster" name="Ancient Giants' Experiment">
 		<parameters>
@@ -2017,6 +2033,30 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.5</sNpcPropHpRate>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="163.6187">
+					<item id="62" min="1" max="1" chance="0.2489" /> <!-- Reinforced Mithril Boots -->
+					<item id="1958" min="1" max="3" chance="10.8622" /> <!-- Reinforced Mithril Boot Design -->
+					<item id="2429" min="1" max="1" chance="0.2489" /> <!-- Chain Boots -->
+					<item id="2937" min="1" max="3" chance="10.8622" /> <!-- Chain Boot Fragment -->
+					<item id="2430" min="1" max="1" chance="0.2489" /> <!-- Karmian Boots -->
+					<item id="2938" min="2" max="6" chance="10.8622" /> <!-- Karmian Boot Fabric -->
+					<item id="2431" min="1" max="1" chance="0.2489" /> <!-- Plated Leather Boots -->
+					<item id="2939" min="2" max="6" chance="10.8622" /> <!-- Plated Leather Boot Lining -->
+					<item id="2432" min="1" max="1" chance="0.2489" /> <!-- Dwarven Chain Boots -->
+					<item id="2940" min="3" max="9" chance="10.8622" /> <!-- Dwarven Chain Boot Fragment -->
+					<item id="2433" min="1" max="1" chance="0.2489" /> <!-- Boots of Seal -->
+					<item id="2941" min="3" max="9" chance="10.8622" /> <!-- Boots of Seal Pattern -->
+					<item id="2452" min="1" max="1" chance="0.2489" /> <!-- Reinforced Mithril Gloves -->
+					<item id="2942" min="4" max="12" chance="10.8622" /> <!-- Reinforced Mithril Glove Design -->
+					<item id="2453" min="1" max="1" chance="0.2489" /> <!-- Chain Gloves -->
+					<item id="2943" min="4" max="12" chance="10.8622" /> <!-- Chain Glove Design -->
+					<item id="2454" min="1" max="1" chance="0.2489" /> <!-- Karmian Gloves -->
+					<item id="2944" min="1" max="1" chance="10.8623" /> <!-- Karmian Glove Fabric -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="14.5" grown="18" />
@@ -2069,6 +2109,26 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="176.1955">
+					<item id="75" min="1" max="1" chance="0.1694" /> <!-- Caliburs -->
+					<item id="2089" min="9" max="27" chance="14.1163" /> <!-- Caliburs Edge -->
+					<item id="76" min="1" max="1" chance="0.1694" /> <!-- Sword of Delusion -->
+					<item id="2090" min="1" max="3" chance="14.1163" /> <!-- Delusional Blade -->
+					<item id="77" min="1" max="1" chance="0.1694" /> <!-- Tsurugi -->
+					<item id="2091" min="2" max="6" chance="14.1163" /> <!-- Tsurugi Blade -->
+					<item id="84" min="1" max="1" chance="0.1694" /> <!-- Homunkulus' Sword -->
+					<item id="2092" min="2" max="6" chance="14.1163" /> <!-- Homunkulus' Sword Blade -->
+					<item id="134" min="1" max="1" chance="0.1694" /> <!-- Sword of Nightmare -->
+					<item id="2095" min="3" max="9" chance="14.1163" /> <!-- Sword of Nightmare Blade -->
+					<item id="145" min="1" max="1" chance="0.1694" /> <!-- Sword of Whispering Death -->
+					<item id="2096" min="3" max="9" chance="14.1163" /> <!-- Sword of Whispering Death Blade -->
+					<item id="7882" min="1" max="1" chance="0.1694" /> <!-- Pa'agrian Sword -->
+					<item id="8329" min="4" max="12" chance="14.1164" /> <!-- Pa'agrian Sword Blade -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" grown="25" />
 			<height normal="45" grown="52" />
@@ -2086,8 +2146,8 @@
 			<param name="Party_Loyalty" value="1" />
 			<param name="OutOfTerritory" value="1" />
 			<minions name="Privates">
-				<npc id="18552" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="18553" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="18552" count="1" respawnTime="0" weightPoint="1" /> <!-- Cruma Phantom -->
+				<npc id="18553" count="1" respawnTime="0" weightPoint="1" /> <!-- Cruma Phantom -->
 			</minions>
 			<param name="Skill03_Probablity" value="2000" />
 			<param name="Skill03_Check_Dist" value="1" />
@@ -2126,6 +2186,30 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="159.1469">
+					<item id="162" min="1" max="1" chance="0.1445" /> <!-- War Axe -->
+					<item id="2097" min="1" max="3" chance="12.0366" /> <!-- War Axe Blade -->
+					<item id="174" min="1" max="1" chance="0.1445" /> <!-- Nirvana Axe -->
+					<item id="2098" min="1" max="3" chance="12.0366" /> <!-- Nirvana Axe Blade -->
+					<item id="196" min="1" max="1" chance="0.1445" /> <!-- Stick of Eternity -->
+					<item id="2099" min="2" max="6" chance="12.0366" /> <!-- Stick of Eternity Shaft -->
+					<item id="197" min="1" max="1" chance="0.1445" /> <!-- Paradia Staff -->
+					<item id="2100" min="2" max="6" chance="12.0366" /> <!-- Paradia Staff Head -->
+					<item id="199" min="1" max="1" chance="0.1445" /> <!-- Pa'agrio Hammer -->
+					<item id="2102" min="3" max="9" chance="12.0366" /> <!-- Pa'agrio Hammer Head -->
+					<item id="200" min="1" max="1" chance="0.1445" /> <!-- Sage's Staff -->
+					<item id="2103" min="3" max="9" chance="12.0366" /> <!-- Sage's Staff Head -->
+					<item id="201" min="1" max="1" chance="0.1445" /> <!-- Club of Nature -->
+					<item id="2104" min="4" max="12" chance="12.0366" /> <!-- Club of Nature Head -->
+					<item id="202" min="1" max="1" chance="0.1445" /> <!-- Mace of Underworld -->
+					<item id="2105" min="4" max="12" chance="12.0366" /> <!-- Mace of Underworld Head -->
+					<item id="7898" min="1" max="1" chance="0.1445" /> <!-- Karik Horn -->
+					<item id="8345" min="1" max="1" chance="2.4067" /> <!-- Karik Horn Piece -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="20" grown="25" />
 			<height normal="35" grown="41.5" />
@@ -2142,6 +2226,12 @@
 			<param name="Party_Loyalty" value="1" />
 			<param name="OutOfTerritory" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4157" level="4" />
 			<skill name="Skill02_ID" id="4077" level="4" />
 		</parameters>
@@ -2175,6 +2265,14 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="14.0371">
+					<item id="283" min="1" max="1" chance="1.1859" /> <!-- Akat Longbow -->
+					<item id="2109" min="60" max="180" chance="98.8141" /> <!-- Akat Longbow Shaft -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="32" />
@@ -2196,6 +2294,12 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill03_Target" value="4" />
 			<param name="Skill03_Type" value="3" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4157" level="4" />
 			<skill name="Skill02_ID" id="4033" level="4" />
 			<skill name="Skill03_ID" id="4065" level="4" />
@@ -2232,6 +2336,18 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="1073.2941">
+					<item id="854" min="1" max="1" chance="0.4653" /> <!-- Earring of Seal -->
+					<item id="1914" min="81" max="243" chance="29.614" /> <!-- Earring of Seal Gemstone -->
+					<item id="885" min="1" max="1" chance="0.6977" /> <!-- Ring of Ages -->
+					<item id="1915" min="28" max="84" chance="46.4431" /> <!-- Ring of Ages Gemstone -->
+					<item id="917" min="1" max="1" chance="0.349" /> <!-- Necklace of Mermaid -->
+					<item id="1916" min="20" max="60" chance="22.4309" /> <!-- Necklace of Mermaid Teardrop -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="35" />
@@ -2274,20 +2390,22 @@
 		<exCrtEffect>true</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="315.0648">
+					<item id="25" min="1" max="1" chance="2.9026" /> <!-- Piece Bone Breastplate -->
+					<item id="1926" min="7" max="21" chance="35.8867" /> <!-- Piece Bone Breastplate Fragment -->
+					<item id="26" min="1" max="1" chance="1.8788" /> <!-- Bronze Breastplate -->
+					<item id="32" min="1" max="1" chance="4.6442" /> <!-- Piece Bone Gaiters -->
+					<item id="1928" min="24" max="72" chance="51.6769" /> <!-- Piece Bone Gaiter Fragment -->
+					<item id="34" min="1" max="1" chance="3.0108" /> <!-- Bronze Gaiters -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="53" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="32" min="1" max="1" chance="14.69" /> <!-- Piece Bone Gaiters -->
-				<item id="34" min="1" max="1" chance="9.447" /> <!-- Bronze Gaiters -->
-				<item id="25" min="1" max="1" chance="9.175" /> <!-- Piece Bone Breastplate -->
-				<item id="26" min="1" max="1" chance="5.918" /> <!-- Bronze Breastplate -->
-				<item id="1926" min="7" max="21" chance="100" /> <!-- Piece Bone Breastplate Fragment -->
-				<item id="1928" min="24" max="72" chance="100" /> <!-- Piece Bone Gaiter Fragment -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18555" level="26" type="Monster" name="Ol Ariosh" title="Kaneus">
 		<parameters>
@@ -2323,16 +2441,18 @@
 		<exCrtEffect>true</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="3.4574">
+					<item id="432" min="1" max="1" chance="38.4419" /> <!-- Cursed Tunic -->
+					<item id="465" min="1" max="1" chance="61.5581" /> <!-- Cursed Stockings -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="16" />
 			<height normal="33.2" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="465" min="1" max="1" chance="2.149" /> <!-- Cursed Stockings -->
-				<item id="432" min="1" max="1" chance="1.358" /> <!-- Cursed Tunic -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18556" level="26" type="Monster" name="Ariosh's Subordinate">
 		<parameters>
@@ -2369,20 +2489,6 @@
 			<radius normal="14" grown="16" />
 			<height normal="27" grown="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18557" level="26" type="Monster" name="Ranc Deumus" title="Kaneus">
 		<parameters>
@@ -2422,24 +2528,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="11.3447">
+					<item id="432" min="1" max="1" chance="19.2209" /> <!-- Cursed Tunic -->
+					<item id="465" min="1" max="1" chance="30.7791" /> <!-- Cursed Stockings -->
+					<item id="432" min="1" max="1" chance="19.2209" /> <!-- Cursed Tunic -->
+					<item id="465" min="1" max="1" chance="30.7791" /> <!-- Cursed Stockings -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="34.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18558" level="33" type="Monster" name="Crimson Hatu Otis" title="Kaneus">
 		<parameters>
@@ -2474,21 +2576,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="516.0088">
+					<item id="63" min="1" max="1" chance="2.8426" /> <!-- Gauntlets -->
+					<item id="553" min="1" max="1" chance="2.8426" /> <!-- Iron Boots -->
+					<item id="1940" min="60" max="180" chance="82.9444" /> <!-- Iron Boot Design -->
+					<item id="2422" min="1" max="1" chance="2.8426" /> <!-- Reinforced Leather Boots -->
+					<item id="2423" min="1" max="1" chance="2.8426" /> <!-- Boots of Knowledge -->
+					<item id="2446" min="1" max="1" chance="2.8426" /> <!-- Reinforced Leather Gloves -->
+					<item id="2447" min="1" max="1" chance="2.8426" /> <!-- Gloves of Knowledge -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="19" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2446" min="1" max="1" chance="15.36" /> <!-- Reinforced Leather Gloves -->
-				<item id="2423" min="1" max="1" chance="15.11" /> <!-- Boots of Knowledge -->
-				<item id="2447" min="1" max="1" chance="14.71" /> <!-- Gloves of Knowledge -->
-				<item id="2422" min="1" max="1" chance="14.55" /> <!-- Reinforced Leather Boots -->
-				<item id="553" min="1" max="1" chance="14.16" /> <!-- Iron Boots -->
-				<item id="63" min="1" max="1" chance="14.13" /> <!-- Gauntlets -->
-				<item id="1940" min="60" max="180" chance="100" /> <!-- Iron Boot Design -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18559" level="36" type="Monster" name="Seer Flouros" title="Kaneus">
 		<parameters>
@@ -2524,16 +2628,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="17.3086">
+					<item id="47" min="1" max="1" chance="20.5823" /> <!-- Helmet -->
+					<item id="628" min="1" max="1" chance="29.4177" /> <!-- Hoplon -->
+					<item id="47" min="1" max="1" chance="20.5823" /> <!-- Helmet -->
+					<item id="628" min="1" max="1" chance="29.4177" /> <!-- Hoplon -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="43" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="628" min="1" max="2" chance="5.024" /> <!-- Hoplon -->
-				<item id="47" min="1" max="2" chance="3.623" /> <!-- Helmet -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18560" level="36" type="Monster" name="Flouros' Subordinate">
 		<parameters>
@@ -2569,20 +2677,6 @@
 			<radius normal="21" />
 			<height normal="43" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18561" level="36" type="Monster" name="Granitick Duerga" title="Kaneus">
 		<parameters>
@@ -2618,24 +2712,22 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="50.3519">
+					<item id="83" min="1" max="1" chance="2.6764" /> <!-- Sword of Magic -->
+					<item id="124" min="1" max="1" chance="1.9828" /> <!-- Two-Handed Sword -->
+					<item id="2026" min="60" max="180" chance="88.6989" /> <!-- Two-handed Sword Blade -->
+					<item id="127" min="1" max="1" chance="1.9828" /> <!-- Crimson Sword -->
+					<item id="130" min="1" max="1" chance="1.9828" /> <!-- Elven Sword -->
+					<item id="144" min="1" max="1" chance="2.6763" /> <!-- Sword of Occult -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18562" level="43" type="Monster" name="Blade Otis" title="Kaneus">
 		<parameters>
@@ -2675,18 +2767,24 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="3472.2403">
+					<item id="353" min="1" max="1" chance="0.3929" /> <!-- Half Plate Armor -->
+					<item id="1950" min="16" max="48" chance="19.1707" /> <!-- Half Plate Temper -->
+					<item id="380" min="1" max="1" chance="0.6287" /> <!-- Plate Gaiters -->
+					<item id="1951" min="6" max="18" chance="29.8077" /> <!-- Plate Gaiter Fragment -->
+					<item id="353" min="1" max="1" chance="0.3929" /> <!-- Half Plate Armor -->
+					<item id="1950" min="22" max="66" chance="19.1707" /> <!-- Half Plate Temper -->
+					<item id="380" min="1" max="1" chance="0.6287" /> <!-- Plate Gaiters -->
+					<item id="1951" min="10" max="30" chance="29.8077" /> <!-- Plate Gaiter Fragment -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="35.1" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="380" min="1" max="2" chance="22.8" /> <!-- Plate Gaiters -->
-				<item id="353" min="1" max="2" chance="12.97" /> <!-- Half Plate Armor -->
-				<item id="1950" min="16" max="114" chance="100" /> <!-- Half Plate Temper -->
-				<item id="1951" min="6" max="48" chance="100" /> <!-- Plate Gaiter Fragment -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18563" level="43" type="Monster" name="Otis' Subordinate">
 		<parameters>
@@ -2724,20 +2822,6 @@
 			<radius normal="9" grown="11" />
 			<height normal="24" grown="26.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18564" level="46" type="Monster" name="Weird Bunei" title="Kaneus">
 		<parameters>
@@ -2777,16 +2861,20 @@
 		<exCrtEffect>true</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="74.6794">
+					<item id="281" min="1" max="1" chance="0.7883" /> <!-- Crystallized Ice Bow -->
+					<item id="2074" min="192" max="576" chance="49.2117" /> <!-- Crystallized Ice Bow Shaft -->
+					<item id="281" min="1" max="1" chance="0.7883" /> <!-- Crystallized Ice Bow -->
+					<item id="2074" min="52" max="156" chance="49.2117" /> <!-- Crystallized Ice Bow Shaft -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="55" />
 			<height normal="80.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="281" min="1" max="2" chance="0.75" /> <!-- Crystallized Ice Bow -->
-				<item id="2074" min="192" max="732" chance="37.58" /> <!-- Crystallized Ice Bow Shaft -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18565" level="46" type="Monster" name="Brave Martim" title="Kaneus">
 		<parameters>
@@ -2828,20 +2916,22 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="7481.3657">
+					<item id="631" min="1" max="1" chance="0.816" /> <!-- Eldarake -->
+					<item id="1964" min="40" max="120" chance="33.6273" /> <!-- Eldarake Temper -->
+					<item id="2413" min="1" max="1" chance="0.5712" /> <!-- Chain Hood -->
+					<item id="2936" min="14" max="42" chance="30.5422" /> <!-- Chain Hood Pattern -->
+					<item id="2495" min="1" max="1" chance="0.816" /> <!-- Chain Shield -->
+					<item id="2945" min="81" max="243" chance="33.6273" /> <!-- Chain Shield Fragment -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="66" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="631" min="1" max="1" chance="61.35" /> <!-- Eldarake -->
-				<item id="2495" min="1" max="1" chance="60.19" /> <!-- Chain Shield -->
-				<item id="2413" min="1" max="1" chance="42.83" /> <!-- Chain Hood -->
-				<item id="1964" min="40" max="120" chance="100" /> <!-- Eldarake Temper -->
-				<item id="2936" min="14" max="42" chance="100" /> <!-- Chain Hood Pattern -->
-				<item id="2945" min="81" max="243" chance="100" /> <!-- Chain Shield Fragment -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18566" level="53" type="Monster" name="Kaim Abigore" title="Kaneus">
 		<parameters>
@@ -2877,16 +2967,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="42.9306">
+					<item id="266" min="1" max="1" chance="0.5929" /> <!-- Great Pata -->
+					<item id="2120" min="192" max="576" chance="49.4071" /> <!-- Great Pata Blade -->
+					<item id="266" min="1" max="1" chance="0.5929" /> <!-- Great Pata -->
+					<item id="2120" min="52" max="156" chance="49.4071" /> <!-- Great Pata Blade -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="36" />
 			<height normal="60" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="266" min="1" max="2" chance="0.3" /> <!-- Great Pata -->
-				<item id="2120" min="192" max="732" chance="21.53" /> <!-- Great Pata Blade -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18567" level="53" type="Monster" name="Abigore's Subordinate">
 		<parameters>
@@ -2921,25 +3015,11 @@
 			<radius normal="15" />
 			<height normal="28" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18568" level="56" type="Monster" name="Knight Montagnar" title="Kaneus">
 		<parameters>
 			<minions name="Privates">
-				<npc id="18569" count="6" respawnTime="360" weightPoint="1" />
+				<npc id="18569" count="6" respawnTime="360" weightPoint="1" /> <!-- Montagnar's Subordinate -->
 			</minions>
 			<param name="Skill01_Probablity" value="20" />
 			<skill name="Skill01" id="5043" level="7" />
@@ -2971,22 +3051,32 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="3409.9975">
+					<item id="357" min="1" max="1" chance="0.0676" /> <!-- Zubei's Breastplate -->
+					<item id="4056" min="3" max="9" chance="9.7668" /> <!-- Zubei's Breastplate Part -->
+					<item id="383" min="1" max="1" chance="0.1082" /> <!-- Zubei's Gaiters -->
+					<item id="4057" min="2" max="6" chance="15.0206" /> <!-- Zubei's Gaiter Material -->
+					<item id="2376" min="1" max="1" chance="0.0676" /> <!-- Avadon Breastplate -->
+					<item id="4064" min="3" max="9" chance="9.7668" /> <!-- Avadon Breastplate Part -->
+					<item id="2379" min="1" max="1" chance="0.1082" /> <!-- Avadon Gaiters -->
+					<item id="4065" min="1" max="3" chance="15.0942" /> <!-- Avadon Gaiter Material -->
+					<item id="357" min="1" max="1" chance="0.0676" /> <!-- Zubei's Breastplate -->
+					<item id="4056" min="4" max="12" chance="9.7668" /> <!-- Zubei's Breastplate Part -->
+					<item id="383" min="1" max="1" chance="0.1082" /> <!-- Zubei's Gaiters -->
+					<item id="4057" min="2" max="6" chance="15.0206" /> <!-- Zubei's Gaiter Material -->
+					<item id="2376" min="1" max="1" chance="0.0676" /> <!-- Avadon Breastplate -->
+					<item id="4064" min="4" max="12" chance="9.7668" /> <!-- Avadon Breastplate Part -->
+					<item id="2379" min="1" max="1" chance="0.1082" /> <!-- Avadon Gaiters -->
+					<item id="4065" min="1" max="3" chance="15.0942" /> <!-- Avadon Gaiter Material -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="28.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2379" min="1" max="2" chance="3.719" /> <!-- Avadon Gaiters -->
-				<item id="383" min="1" max="2" chance="3.683" /> <!-- Zubei's Gaiters -->
-				<item id="357" min="1" max="2" chance="2.354" /> <!-- Zubei's Breastplate -->
-				<item id="2376" min="1" max="2" chance="2.296" /> <!-- Avadon Breastplate -->
-				<item id="4056" min="3" max="21" chance="100" /> <!-- Zubei's Breastplate Part -->
-				<item id="4057" min="2" max="12" chance="100" /> <!-- Zubei's Gaiter Material -->
-				<item id="4064" min="3" max="21" chance="100" /> <!-- Avadon Breastplate Part -->
-				<item id="4065" min="1" max="6" chance="100" /> <!-- Avadon Gaiter Material -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18569" level="56" type="Monster" name="Montagnar's Subordinate">
 		<race>ANIMAL</race>
@@ -3016,20 +3106,6 @@
 			<radius normal="7" />
 			<height normal="13" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18570" level="56" type="Monster" name="Summer Yaganitan" title="Kaneus">
 		<parameters>
@@ -3070,20 +3146,22 @@
 		<exCrtEffect>true</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="738.7152">
+					<item id="78" min="1" max="1" chance="0.1988" /> <!-- Great Sword -->
+					<item id="4104" min="40" max="120" chance="33.1345" /> <!-- Great Sword Blade -->
+					<item id="142" min="1" max="1" chance="0.1988" /> <!-- Keshanberk -->
+					<item id="4107" min="81" max="243" chance="33.1345" /> <!-- Keshanberk Blade -->
+					<item id="148" min="1" max="1" chance="0.1988" /> <!-- Sword of Valhalla -->
+					<item id="4108" min="14" max="42" chance="33.1346" /> <!-- Sword of Valhalla Blade -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="39" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="78" min="1" max="1" chance="1.508" /> <!-- Great Sword -->
-				<item id="148" min="1" max="1" chance="1.495" /> <!-- Sword of Valhalla -->
-				<item id="142" min="1" max="1" chance="1.457" /> <!-- Keshanberk -->
-				<item id="4104" min="40" max="120" chance="100" /> <!-- Great Sword Blade -->
-				<item id="4107" min="81" max="243" chance="100" /> <!-- Keshanberk Blade -->
-				<item id="4108" min="14" max="42" chance="100" /> <!-- Sword of Valhalla Blade -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18571" level="63" type="Monster" name="Venomous Storace" title="Kaneus">
 		<parameters>
@@ -3115,22 +3193,32 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="4011.0781">
+					<item id="2398" min="1" max="1" chance="0.0655" /> <!-- Blue Wolf Tunic -->
+					<item id="4084" min="3" max="9" chance="10.5652" /> <!-- Blue Wolf Tunic Fabric -->
+					<item id="2399" min="1" max="1" chance="0.0655" /> <!-- Tunic of Doom -->
+					<item id="4085" min="3" max="9" chance="10.5652" /> <!-- Tunic of Doom Pattern -->
+					<item id="2403" min="1" max="1" chance="0.1048" /> <!-- Blue Wolf Stockings -->
+					<item id="4086" min="1" max="3" chance="14.2645" /> <!-- Blue Wolf Stocking Pattern -->
+					<item id="2404" min="1" max="1" chance="0.1048" /> <!-- Stockings of Doom -->
+					<item id="4087" min="1" max="3" chance="14.2645" /> <!-- Stockings of Doom Pattern -->
+					<item id="2398" min="1" max="1" chance="0.0655" /> <!-- Blue Wolf Tunic -->
+					<item id="4084" min="4" max="12" chance="10.5652" /> <!-- Blue Wolf Tunic Fabric -->
+					<item id="2399" min="1" max="1" chance="0.0655" /> <!-- Tunic of Doom -->
+					<item id="4085" min="4" max="12" chance="10.5652" /> <!-- Tunic of Doom Pattern -->
+					<item id="2403" min="1" max="1" chance="0.1048" /> <!-- Blue Wolf Stockings -->
+					<item id="4086" min="2" max="6" chance="14.2645" /> <!-- Blue Wolf Stocking Pattern -->
+					<item id="2404" min="1" max="1" chance="0.1048" /> <!-- Stockings of Doom -->
+					<item id="4087" min="2" max="6" chance="14.2645" /> <!-- Stockings of Doom Pattern -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="72" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2403" min="1" max="2" chance="4.222" /> <!-- Blue Wolf Stockings -->
-				<item id="2404" min="1" max="2" chance="4.216" /> <!-- Stockings of Doom -->
-				<item id="2398" min="1" max="2" chance="2.645" /> <!-- Blue Wolf Tunic -->
-				<item id="2399" min="1" max="2" chance="2.598" /> <!-- Tunic of Doom -->
-				<item id="4084" min="3" max="21" chance="100" /> <!-- Blue Wolf Tunic Fabric -->
-				<item id="4085" min="3" max="21" chance="100" /> <!-- Tunic of Doom Pattern -->
-				<item id="4086" min="1" max="9" chance="100" /> <!-- Blue Wolf Stocking Pattern -->
-				<item id="4087" min="1" max="9" chance="100" /> <!-- Stockings of Doom Pattern -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18572" level="63" type="Monster" name="Storace's Subordinate">
 		<parameters>
@@ -3168,20 +3256,6 @@
 			<radius normal="12" />
 			<height normal="54" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18573" level="66" type="Monster" name="Kel Bilette" title="Kaneus">
 		<parameters>
@@ -3219,22 +3293,32 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="8892.0653">
+					<item id="601" min="1" max="1" chance="0.0893" /> <!-- Sealed Doom Boots -->
+					<item id="4099" min="1" max="3" chance="12.4107" /> <!-- Sealed Doom Boot Fragment -->
+					<item id="2439" min="1" max="1" chance="0.0893" /> <!-- Sealed Blue Wolf Boots -->
+					<item id="4090" min="1" max="3" chance="12.4107" /> <!-- Sealed Blue Wolf Boot Design -->
+					<item id="2475" min="1" max="1" chance="0.0893" /> <!-- Sealed Doom Gloves -->
+					<item id="4091" min="2" max="6" chance="12.4107" /> <!-- Sealed Doom Glove Fragment -->
+					<item id="2487" min="1" max="1" chance="0.0893" /> <!-- Sealed Blue Wolf Gloves -->
+					<item id="4096" min="2" max="6" chance="12.4107" /> <!-- Sealed Blue Wolf Glove Fabric -->
+					<item id="601" min="1" max="1" chance="0.0893" /> <!-- Sealed Doom Boots -->
+					<item id="4099" min="3" max="9" chance="12.4107" /> <!-- Sealed Doom Boot Fragment -->
+					<item id="2439" min="1" max="1" chance="0.0893" /> <!-- Sealed Blue Wolf Boots -->
+					<item id="4090" min="3" max="9" chance="12.4107" /> <!-- Sealed Blue Wolf Boot Design -->
+					<item id="2475" min="1" max="1" chance="0.0893" /> <!-- Sealed Doom Gloves -->
+					<item id="4091" min="4" max="12" chance="12.4107" /> <!-- Sealed Doom Glove Fragment -->
+					<item id="2487" min="1" max="1" chance="0.0893" /> <!-- Sealed Blue Wolf Gloves -->
+					<item id="4096" min="4" max="12" chance="12.4107" /> <!-- Sealed Blue Wolf Glove Fabric -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="19" />
 			<height normal="48" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2475" min="1" max="2" chance="7.95" /> <!-- Sealed Doom Gloves -->
-				<item id="2439" min="1" max="2" chance="7.948" /> <!-- Sealed Blue Wolf Boots -->
-				<item id="2487" min="1" max="2" chance="7.888" /> <!-- Sealed Blue Wolf Gloves -->
-				<item id="601" min="1" max="2" chance="7.877" /> <!-- Sealed Doom Boots -->
-				<item id="4090" min="1" max="12" chance="100" /> <!-- Sealed Blue Wolf Boot Design -->
-				<item id="4091" min="2" max="18" chance="100" /> <!-- Sealed Doom Glove Fragment -->
-				<item id="4096" min="2" max="18" chance="100" /> <!-- Sealed Blue Wolf Glove Fabric -->
-				<item id="4099" min="1" max="12" chance="100" /> <!-- Sealed Doom Boot Fragment -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18574" level="66" type="Monster" name="Bilette's Subordinate">
 		<parameters>
@@ -3271,20 +3355,6 @@
 			<radius normal="13" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18575" level="66" type="Monster" name="Warlord Tamuze" title="Kaneus">
 		<parameters>
@@ -3323,24 +3393,36 @@
 		<exCrtEffect>true</exCrtEffect>
 		<sNpcPropHpRate>0.5</sNpcPropHpRate>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="653.5769">
+					<item id="171" min="1" max="1" chance="0.0596" /> <!-- Deadman's Glory -->
+					<item id="4116" min="1" max="3" chance="9.9404" /> <!-- Deadman's Glory Stone -->
+					<item id="175" min="1" max="1" chance="0.0596" /> <!-- Art of Battle Axe -->
+					<item id="4117" min="1" max="3" chance="9.9404" /> <!-- Art of Battle Axe Blade -->
+					<item id="210" min="1" max="1" chance="0.0596" /> <!-- Staff of Evil Spirits -->
+					<item id="4118" min="2" max="6" chance="9.9404" /> <!-- Evil Spirit Head -->
+					<item id="7893" min="1" max="1" chance="0.0596" /> <!-- Kaim Vanul's Bones -->
+					<item id="8340" min="2" max="6" chance="9.9404" /> <!-- Bones Head of Kaim Vanul -->
+					<item id="7901" min="1" max="1" chance="0.0596" /> <!-- Star Buster -->
+					<item id="8348" min="3" max="9" chance="9.9404" /> <!-- Star Buster Head -->
+					<item id="171" min="1" max="1" chance="0.0596" /> <!-- Deadman's Glory -->
+					<item id="4116" min="3" max="9" chance="9.9404" /> <!-- Deadman's Glory Stone -->
+					<item id="175" min="1" max="1" chance="0.0596" /> <!-- Art of Battle Axe -->
+					<item id="4117" min="4" max="12" chance="9.9404" /> <!-- Art of Battle Axe Blade -->
+					<item id="210" min="1" max="1" chance="0.0596" /> <!-- Staff of Evil Spirits -->
+					<item id="4118" min="4" max="12" chance="9.9404" /> <!-- Evil Spirit Head -->
+					<item id="7893" min="1" max="1" chance="0.0596" /> <!-- Kaim Vanul's Bones -->
+					<item id="8340" min="1" max="1" chance="9.9404" /> <!-- Bones Head of Kaim Vanul -->
+					<item id="7901" min="1" max="1" chance="0.0596" /> <!-- Star Buster -->
+					<item id="8348" min="1" max="1" chance="9.9404" /> <!-- Star Buster Head -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="22" />
 			<height normal="43" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="171" min="1" max="2" chance="0.3" /> <!-- Deadman's Glory -->
-				<item id="175" min="1" max="2" chance="0.3" /> <!-- Art of Battle Axe -->
-				<item id="210" min="1" max="2" chance="0.3" /> <!-- Staff of Evil Spirits -->
-				<item id="7893" min="1" max="2" chance="0.3" /> <!-- Kaim Vanul's Bones -->
-				<item id="7901" min="1" max="2" chance="0.3" /> <!-- Star Buster -->
-				<item id="4116" min="1" max="12" chance="66.26" /> <!-- Deadman's Glory Stone -->
-				<item id="4117" min="1" max="15" chance="65.12" /> <!-- Art of Battle Axe Blade -->
-				<item id="8348" min="3" max="10" chance="64.82" /> <!-- Star Buster Head -->
-				<item id="4118" min="2" max="18" chance="64.21" /> <!-- Evil Spirit Head -->
-				<item id="8340" min="2" max="7" chance="64.05" /> <!-- Bones Head of Kaim Vanul -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18576" level="66" type="Monster" name="Tamuze's Subordinate">
 		<parameters>
@@ -3377,20 +3459,6 @@
 			<radius normal="9" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18577" level="73" type="Monster" name="White Allosce" title="Kaneus">
 		<parameters>
@@ -3426,20 +3494,22 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="1165.9069">
+					<item id="6323" min="1" max="1" chance="0.1698" /> <!-- Sealed Phoenix Necklace -->
+					<item id="6343" min="14" max="42" chance="24.2618" /> <!-- Sealed Phoenix Necklace Beads -->
+					<item id="6324" min="1" max="1" chance="0.2264" /> <!-- Sealed Phoenix Earring -->
+					<item id="6341" min="81" max="243" chance="31.4722" /> <!-- Sealed Phoenix Earring Gemstone -->
+					<item id="6325" min="1" max="1" chance="0.3397" /> <!-- Sealed Phoenix Ring -->
+					<item id="6345" min="40" max="120" chance="43.5301" /> <!-- Sealed Phoenix Ring Gemstone -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6325" min="1" max="1" chance="4.002" /> <!-- Sealed Phoenix Ring -->
-				<item id="6324" min="1" max="1" chance="2.625" /> <!-- Sealed Phoenix Earring -->
-				<item id="6323" min="1" max="1" chance="1.919" /> <!-- Sealed Phoenix Necklace -->
-				<item id="6341" min="81" max="243" chance="100" /> <!-- Sealed Phoenix Earring Gemstone -->
-				<item id="6343" min="14" max="42" chance="100" /> <!-- Sealed Phoenix Necklace Beads -->
-				<item id="6345" min="40" max="120" chance="100" /> <!-- Sealed Phoenix Ring Gemstone -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18578" level="73" type="Monster" name="Allosce's Subordinate">
 		<parameters>
@@ -3473,20 +3543,6 @@
 			<radius normal="21" />
 			<height normal="43" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18579" level="70" type="Monster" name="Hunting Ground Keeper">
 		<parameters>
@@ -3533,15 +3589,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3593,15 +3659,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3651,15 +3727,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3715,15 +3801,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3773,15 +3869,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3832,15 +3938,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3892,15 +4008,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3950,15 +4076,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3982,6 +4118,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5730" level="3" />
 			<skill name="Skill02_ID" id="5732" level="3" />
 		</parameters>
@@ -4011,15 +4153,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4072,15 +4224,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4130,15 +4292,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4191,15 +4363,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4250,15 +4432,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4314,15 +4506,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4377,15 +4579,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4440,15 +4652,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4506,15 +4728,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4569,15 +4801,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4601,6 +4843,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5730" level="4" />
 			<skill name="Skill02_ID" id="5732" level="4" />
 		</parameters>
@@ -4635,15 +4883,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4667,6 +4925,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5730" level="5" />
 			<skill name="Skill02_ID" id="5731" level="5" />
 			<skill name="Skill03_ID" id="5732" level="5" />
@@ -4678,8 +4942,8 @@
 			<attack physical="1640.80459770115" magical="753.496942178936" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="362.31884057971" magical="264.946282141296" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -4703,15 +4967,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4733,6 +5007,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5734" level="5" />
 			<skill name="Skill02_ID" id="5733" level="5" />
 			<skill name="Skill03_ID" id="5735" level="5" />
@@ -4744,8 +5024,8 @@
 			<attack physical="1640.80459770115" magical="753.496942178936" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="362.31884057971" magical="264.946282141296" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="76" />
@@ -4769,15 +5049,25 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>

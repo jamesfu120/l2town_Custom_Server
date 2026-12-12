@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ShowMiniMap;
 
 /**
- * sample format d
- * @version $Revision: 1 $ $Date: 2005/04/10 00:17:44 $
+ * This packet is sent by the client to request that the server display the mini-map.<br>
+ * It triggers the {@code ShowMiniMap} server response for the player.
  */
 public class RequestShowMiniMap extends ClientPacket
 {

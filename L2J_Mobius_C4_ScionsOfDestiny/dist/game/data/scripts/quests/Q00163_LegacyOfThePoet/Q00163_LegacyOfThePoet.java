@@ -75,6 +75,11 @@ public class Q00163_LegacyOfThePoet extends Quest
 				}
 				case "30220-05.htm":
 				{
+					if (!qs.isCreated() || (player.getRace() == Race.DARK_ELF) || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;

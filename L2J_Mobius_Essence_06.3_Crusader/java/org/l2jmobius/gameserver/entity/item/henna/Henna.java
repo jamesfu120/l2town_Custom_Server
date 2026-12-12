@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Class for the Henna object.
+ * Represents the {@code Henna} item object in the game.<br>
+ * This class handles the logic and properties associated with henna items.
  * @author Zoey76
  */
 public class Henna
@@ -46,6 +47,12 @@ public class Henna
 	private final List<Skill> _skills;
 	private final Set<Integer> _wearClass;
 	
+	/**
+	 * Creates a new {@code Henna} instance using the provided data.<br>
+	 * This constructor initializes all internal fields from a {@code StatSet}.<br>
+	 * It sets values for dyes, stats, fees, and durations.
+	 * @param set The {@code StatSet} containing the configuration data.
+	 */
 	public Henna(StatSet set)
 	{
 		_dyeId = set.getInt("dyeId");
@@ -67,7 +74,9 @@ public class Henna
 	}
 	
 	/**
-	 * @return the dye Id.
+	 * Retrieves the unique identifier for the dye.<br>
+	 * This value is used to identify which specific dye is being applied.
+	 * @return The {@code int} ID of the dye.
 	 */
 	public int getDyeId()
 	{
@@ -75,25 +84,41 @@ public class Henna
 	}
 	
 	/**
-	 * @return the item Id, required for this dye.
+	 * Returns the unique identifier for the dye item.<br>
+	 * This value corresponds to the {@code _dyeItemId} field.
+	 * @return The ID of the dye item as an {@code int}.
 	 */
 	public int getDyeItemId()
 	{
 		return _dyeItemId;
 	}
 	
+	/**
+	 * Retrieves the value of a specific base statistic.<br>
+	 * It checks if the {@code BaseStat} exists in the internal map.<br>
+	 * If the stat is not found, it returns {@code 0}.
+	 * @param stat The {@code BaseStat} type to look up.
+	 * @return The integer value of the requested statistic.
+	 */
 	public int getBaseStats(BaseStat stat)
 	{
 		return !_baseStats.containsKey(stat) ? 0 : _baseStats.get(stat).intValue();
 	}
 	
+	/**
+	 * Retrieves the map of base statistics for this {@code Henna}.<br>
+	 * Each {@code BaseStat} is mapped to its corresponding integer value.
+	 * @return a {@code Map} containing all {@code BaseStat} entries.
+	 */
 	public Map<BaseStat, Integer> getBaseStats()
 	{
 		return _baseStats;
 	}
 	
 	/**
-	 * @return the wear fee, cost for adding this dye to the player.
+	 * Returns the cost to wear this {@code Henna}.<br>
+	 * This value represents the fee in currency.
+	 * @return The amount of the wear fee.
 	 */
 	public int getWearFee()
 	{
@@ -101,7 +126,9 @@ public class Henna
 	}
 	
 	/**
-	 * @return the wear count, the required count to add this dye to the player.
+	 * Returns the total number of times this item can be worn.<br>
+	 * This value is retrieved from the internal {@code _wearCount} field.
+	 * @return The maximum wear count as an {@code int}.
 	 */
 	public int getWearCount()
 	{
@@ -109,7 +136,9 @@ public class Henna
 	}
 	
 	/**
-	 * @return the cancel fee, cost for removing this dye from the player.
+	 * Returns the cost to cancel this {@code Henna}.<br>
+	 * This value is stored in the internal fee variable.
+	 * @return The cancellation fee as an {@code int}.
 	 */
 	public int getCancelFee()
 	{
@@ -117,7 +146,9 @@ public class Henna
 	}
 	
 	/**
-	 * @return the cancel count, the retrieved amount of dye items after removing the dye.
+	 * Retrieves the number of times this {@code Henna} has been cancelled.<br>
+	 * This value is used to track usage limits.
+	 * @return The current cancel count as an {@code int}.
 	 */
 	public int getCancelCount()
 	{
@@ -125,7 +156,9 @@ public class Henna
 	}
 	
 	/**
-	 * @return the duration of this dye.
+	 * Retrieves the duration of the henna effect.<br>
+	 * This value represents how long the effect lasts.
+	 * @return The total duration as an {@code int}.
 	 */
 	public int getDuration()
 	{
@@ -133,7 +166,9 @@ public class Henna
 	}
 	
 	/**
-	 * @param skillList the list of skills related to this dye.
+	 * Adds a list of skills to the current {@code Henna} object.<br>
+	 * This method updates the internal skill collection.
+	 * @param skillList The list of {@code Skill} objects to add.
 	 */
 	public void setSkills(List<Skill> skillList)
 	{
@@ -141,7 +176,9 @@ public class Henna
 	}
 	
 	/**
-	 * @return the skills related to this dye.
+	 * Retrieves the list of skills associated with this {@code Henna}.<br>
+	 * This method returns all active skills provided to the object.
+	 * @return a {@code List} containing all {@code Skill} objects.
 	 */
 	public List<Skill> getSkills()
 	{
@@ -149,7 +186,9 @@ public class Henna
 	}
 	
 	/**
-	 * @return the list with the allowed classes to wear this dye.
+	 * Retrieves the set of allowed classes for this {@code Henna}.<br>
+	 * This list determines which character classes can wear the item.
+	 * @return a {@code Set} of {@code Integer} IDs representing the allowed classes.
 	 */
 	public Set<Integer> getAllowedWearClass()
 	{
@@ -157,8 +196,10 @@ public class Henna
 	}
 	
 	/**
-	 * @param player the player trying to wear this dye.
-	 * @return {@code true} if the player is allowed to wear this dye, {@code false} otherwise.
+	 * Checks if the {@code Player} is allowed to wear this item.<br>
+	 * It returns {@code true} if all classes are allowed or if the player's class level is in the allowed set.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the player can wear the item, {@code false} otherwise.
 	 */
 	public boolean isAllowedClass(Player player)
 	{
@@ -166,13 +207,20 @@ public class Henna
 	}
 	
 	/**
-	 * @param wearClassIds the list of classes that can wear this dye.
+	 * Updates the list of allowed wear classes.<br>
+	 * This method adds all IDs from the provided list to the internal set.
+	 * @param wearClassIds The list of {@code Integer} IDs to add.
 	 */
 	public void setWearClassIds(List<Integer> wearClassIds)
 	{
 		_wearClass.addAll(wearClassIds);
 	}
 	
+	/**
+	 * Retrieves the current pattern level of the {@code Henna}.<br>
+	 * This value represents the complexity or tier of the design.
+	 * @return The integer value of the pattern level.
+	 */
 	public int getPatternLevel()
 	{
 		return _patternLevel;

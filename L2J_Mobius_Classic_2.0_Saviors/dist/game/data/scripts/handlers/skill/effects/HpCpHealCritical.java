@@ -21,14 +21,26 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for critical healing effects that affect {@code HP} and {@code CP}.<br>
+ * This class determines how critical hits modify the healing amount applied to a target.
  * @author Sdw
  */
 public class HpCpHealCritical extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code HpCpHealCritical} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public HpCpHealCritical(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * This value is used to identify specific properties of the {@code HpCpHealCritical} effect.
+	 * @return The {@code long} mask representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

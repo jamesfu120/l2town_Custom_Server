@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom Walker bot protection related configurations.
+ * This class loads all configuration settings related to {@code WalkerBotProtection}.<br>
+ * It provides access to the rules used to detect and prevent botting behavior.
  * @author Mobius
  */
 public class WalkerBotProtectionConfig
@@ -34,6 +35,11 @@ public class WalkerBotProtectionConfig
 	// Constants
 	public static boolean L2WALKER_PROTECTION;
 	
+	/**
+	 * Loads the configuration settings for walker bot protection.<br>
+	 * This method reads values from the {@code WALKER_BOT_PROTECTION_CONFIG_FILE}.<br>
+	 * It updates the {@code L2WALKER_PROTECTION} variable.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(WALKER_BOT_PROTECTION_CONFIG_FILE);

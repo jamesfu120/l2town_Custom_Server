@@ -21,40 +21,67 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Skill Turning effect implementation.
+ * This class handles the logic for the skill turning effect.<br>
+ * It manages how characters are affected when they are turned by a skill.
  */
 public class SkillTurning extends AbstractEffect
 {
 	private final int _chance;
 	
-	public SkillTurning(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code SkillTurning} effect.<br>
+	 * This constructor initializes the conditions and stat sets for the skill.<br>
+	 * It also extracts the success chance from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public SkillTurning(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the skill effect succeeds based on a probability check.<br>
+	 * It uses either a static chance or a dynamic calculation depending on the configuration.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being executed.
+	 * @return {@code true} if the success check passes, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It checks if the {@code effected} creature is valid and not the same as the {@code effector}.<br>
+	 * If the conditions are met, it interrupts the casting of the {@code effected} creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || (effected == effector) || effected.isRaid())
 		{

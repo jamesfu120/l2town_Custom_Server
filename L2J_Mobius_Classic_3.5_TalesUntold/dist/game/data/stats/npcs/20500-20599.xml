@@ -46,10 +46,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="15" />
-			<height normal="33" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -78,6 +74,10 @@
 				<item id="1932" min="1" max="1" chance="13.2931" /> <!-- Bone Helmet Design -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="33" />
+		</collision>
 	</npc>
 	<npc id="20501" level="29" type="Monster" name="Turek Orc Priest">
 		<parameters>
@@ -127,10 +127,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="13.5" />
-			<height normal="34.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -158,10 +154,10 @@
 					<item id="92910" min="1" max="1" chance="1.9299" /> <!-- Crafting Herb: Old Fabric Piece -->
 					<item id="92914" min="1" max="1" chance="0.0643" /> <!-- Crafting Herb: Parts Pouch -->
 					<item id="2153" min="1" max="1" chance="3.0013" /> <!-- Recipe: Tiger's Eye -->
-					<item id="4473" min="1" max="1" chance="0.1103" /> <!-- Dye of DEX <Dex +1 Str -1> - 1st Class Transfer -->
-					<item id="4474" min="1" max="1" chance="0.1103" /> <!-- Dye of DEX <Dex +1 CON -1> - 1st Class Transfer -->
-					<item id="4475" min="1" max="1" chance="0.1103" /> <!-- Dye of INT <Int +1 Men -1> - 1st Class Transfer -->
-					<item id="4476" min="1" max="1" chance="0.1104" /> <!-- Dye of INT <Int +1 Wit -1> - 1st Class Transfer -->
+					<item id="4473" min="1" max="1" chance="0.1103" /> <!-- Dye of DEX (Dex +1 Str -1) - 1st Class Transfer -->
+					<item id="4474" min="1" max="1" chance="0.1103" /> <!-- Dye of DEX (Dex +1 CON -1) - 1st Class Transfer -->
+					<item id="4475" min="1" max="1" chance="0.1103" /> <!-- Dye of INT (Int +1 Men -1) - 1st Class Transfer -->
+					<item id="4476" min="1" max="1" chance="0.1104" /> <!-- Dye of INT (Int +1 Wit -1) - 1st Class Transfer -->
 				</group>
 			</drop>
 			<spoil>
@@ -169,6 +165,10 @@
 				<item id="1933" min="1" max="1" chance="7.7775" /> <!-- Dark Stocking Fabric -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13.5" />
+			<height normal="34.5" />
+		</collision>
 	</npc>
 	<npc id="20502" level="15" type="Monster" name="Twink Puma">
 		<parameters>
@@ -204,10 +204,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
-		<collision>
-			<radius normal="14" />
-			<height normal="14.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -236,6 +232,10 @@
 				<item id="1871" min="1" max="1" chance="71.9656" /> <!-- Charcoal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="14.5" />
+		</collision>
 	</npc>
 	<npc id="20504" level="14" type="Monster" name="Dread Soldier">
 		<parameters>
@@ -279,10 +279,6 @@
 				<clan>SKELETON</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" grown="13" />
-			<height normal="25" grown="31" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -309,6 +305,10 @@
 				<item id="2010" min="1" max="1" chance="2.8584" /> <!-- Brandish Blade -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" grown="13" />
+			<height normal="25" grown="31" />
+		</collision>
 	</npc>
 	<npc id="20505" level="20" type="Monster" name="Ruin Bat">
 		<parameters>
@@ -353,15 +353,11 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="10" />
-			<height normal="42" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -390,6 +386,10 @@
 				<item id="1800" min="1" max="1" chance="13.1675" /> <!-- Recipe: Piece Bone Breastplate -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="42" />
+		</collision>
 	</npc>
 	<npc id="20506" level="17" type="Monster" name="Ruin Imp">
 		<parameters>
@@ -434,10 +434,6 @@
 				<clan>DEMONIC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="10" />
-			<height normal="30" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -464,6 +460,10 @@
 				<item id="1924" min="1" max="1" chance="10.4443" /> <!-- Leather Helmet Design -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="30" />
+		</collision>
 	</npc>
 	<npc id="20507" level="21" type="Monster" name="Ruin Imp Elder">
 		<parameters>
@@ -515,10 +515,6 @@
 				<clan>DEMONIC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="10" />
-			<height normal="30" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -546,6 +542,10 @@
 				<item id="1866" min="1" max="1" chance="56.672" /> <!-- Suede -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="30" />
+		</collision>
 	</npc>
 	<npc id="20508" level="17" type="Monster" name="Plunder Tarantula">
 		<parameters>
@@ -586,10 +586,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="26" />
-			<height normal="25.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -618,6 +614,10 @@
 				<item id="1866" min="1" max="1" chance="21.5849" /> <!-- Suede -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="26" />
+			<height normal="25.5" />
+		</collision>
 	</npc>
 	<npc id="20509" level="9" type="Monster" name="Spore Fungus">
 		<parameters>
@@ -659,10 +659,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="15" />
-			<height normal="22.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -690,6 +686,10 @@
 				<item id="1129" min="1" max="1" chance="8.592" /> <!-- Crude Leather Shoes -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="22.5" />
+		</collision>
 	</npc>
 	<npc id="20510" level="12" type="Monster" name="Puma">
 		<parameters>
@@ -725,10 +725,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="14" />
-			<height normal="14.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -756,6 +752,10 @@
 				<item id="1923" min="1" max="1" chance="13.5598" /> <!-- Leather Stocking Pattern -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="14.5" />
+		</collision>
 	</npc>
 	<npc id="20511" level="19" type="Monster" name="Pitchstone Golem">
 		<parameters>
@@ -802,10 +802,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="20" />
-			<height normal="31" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -831,6 +827,10 @@
 				<item id="1897" min="1" max="1" chance="6.4953" /> <!-- Necklace of Wisdom Chain -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="31" />
+		</collision>
 	</npc>
 	<npc id="20512" level="35" type="Monster" name="Field Stalker">
 		<parameters>
@@ -873,7 +873,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>MONSTER_EYE</clan>
 			</clanList>
@@ -897,7 +897,6 @@
 		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="150" /> <!-- rhand: Elemental Sword -->
 		<acquire exp="2278" sp="85" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="705.138521256333" hpRegen="4.5" mp="358.32" mpRegen="1.8" />
@@ -927,7 +926,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>SKELETON</clan>
 			</clanList>
@@ -974,15 +973,11 @@
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>SKELETON</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" grown="13" />
-			<height normal="25" grown="31" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1006,6 +1001,10 @@
 				<item id="1872" min="1" max="1" chance="47.9771" /> <!-- Animal Bone Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" grown="13" />
+			<height normal="25" grown="31" />
+		</collision>
 	</npc>
 	<npc id="20515" level="16" type="Monster" name="Skeleton Infantryman">
 		<parameters>
@@ -1045,15 +1044,11 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>SKELETON</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" grown="13" />
-			<height normal="25" grown="31" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1077,6 +1072,10 @@
 				<item id="2013" min="1" max="1" chance="0.6748" /> <!-- Forest Bow Shaft -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" grown="13" />
+			<height normal="25" grown="31" />
+		</collision>
 	</npc>
 	<npc id="20516" level="14" type="Monster" name="Skeleton Sentinel">
 		<parameters>
@@ -1115,7 +1114,7 @@
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>SKELETON</clan>
 			</clanList>
@@ -1162,15 +1161,11 @@
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>SKELETON</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" grown="13" />
-			<height normal="25" grown="31" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1194,6 +1189,10 @@
 				<item id="1921" min="1" max="1" chance="21.8772" /> <!-- Leather Shoe Texture -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" grown="13" />
+			<height normal="25" grown="31" />
+		</collision>
 	</npc>
 	<npc id="20518" level="13" type="Monster" name="Skeleton Hunter Archer">
 		<parameters>
@@ -1232,15 +1231,11 @@
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="ARCHER" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="ARCHER" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>SKELETON</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" />
-			<height normal="27" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1264,6 +1259,10 @@
 				<item id="1864" min="1" max="1" chance="71.3695" /> <!-- Stem -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="27" />
+		</collision>
 	</npc>
 	<npc id="20519" level="27" type="Monster" name="Skeleton Pikeman">
 		<parameters>
@@ -1307,7 +1306,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>SKELETON</clan>
 			</clanList>
@@ -1319,6 +1318,9 @@
 	</npc>
 	<npc id="20520" level="10" type="Monster" name="Pirate Captain Uthanka">
 		<parameters>
+			<minions name="Privates">
+				<npc id="20445" count="3" respawnTime="0" weightPoint="1" /> <!-- Uthanka Pirate -->
+			</minions>
 			<param name="MoveAroundSocial" value="75" />
 			<param name="MoveAroundSocial1" value="75" />
 			<param name="MoveAroundSocial2" value="75" />
@@ -1410,10 +1412,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="20" />
-			<height normal="31" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1441,6 +1439,10 @@
 				<item id="1897" min="1" max="1" chance="9.8076" /> <!-- Necklace of Wisdom Chain -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="31" />
+		</collision>
 	</npc>
 	<npc id="20522" level="10" type="Monster" name="White Fang">
 		<parameters>
@@ -1483,7 +1485,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" />
+		<ai aggroRange="450" clanHelpRange="300" />
 		<collision>
 			<radius normal="13" />
 			<height normal="10.8" />
@@ -1523,7 +1525,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.5</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="13" />
 			<height normal="9" />
@@ -1563,10 +1565,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="13" />
-			<height normal="9" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1591,6 +1589,10 @@
 				<item id="1872" min="1" max="1" chance="12.1649" /> <!-- Animal Bone Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="9" />
+		</collision>
 	</npc>
 	<npc id="20526" level="15" type="Monster" name="Obsidian Golem">
 		<parameters>
@@ -1636,10 +1638,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="20" />
-			<height normal="31" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1669,6 +1667,10 @@
 				<item id="1921" min="1" max="1" chance="26.6825" /> <!-- Leather Shoe Texture -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="31" />
+		</collision>
 	</npc>
 	<npc id="20527" level="4" type="Monster" name="Snow Wolf">
 		<parameters>
@@ -1703,7 +1705,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>WOLF</clan>
 			</clanList>
@@ -1748,10 +1750,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="10" />
-			<height normal="16.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1779,6 +1777,10 @@
 				<item id="1922" min="1" max="1" chance="8.825" /> <!-- Leather Tunic Pattern -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="16.5" />
+		</collision>
 	</npc>
 	<npc id="20529" level="1" type="Monster" name="Young Brown Keltir">
 		<parameters>
@@ -1813,11 +1815,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1844,6 +1842,10 @@
 				<item id="1121" min="1" max="3" chance="70.0464" /> <!-- Apprentice's Shoes -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20530" level="1" type="Monster" name="Young Red Keltir">
 		<parameters>
@@ -1879,10 +1881,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1906,6 +1904,10 @@
 				<item id="1867" min="1" max="1" chance="13.0753" /> <!-- Animal Skin -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20531" level="1" type="Monster" name="Young Prairie Keltir">
 		<parameters>
@@ -1941,10 +1943,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1968,6 +1966,10 @@
 				<item id="1872" min="1" max="1" chance="13.0753" /> <!-- Animal Bone Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20532" level="2" type="Monster" name="Brown Keltir">
 		<parameters>
@@ -2002,11 +2004,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2031,6 +2029,10 @@
 				<item id="35" min="1" max="1" chance="30.4973" /> <!-- Cloth Shoes -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20533" level="2" type="Monster" name="Longtail Keltir">
 		<parameters>
@@ -2066,10 +2068,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2093,6 +2091,10 @@
 				<item id="1872" min="1" max="1" chance="7.5227" /> <!-- Animal Bone Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20534" level="2" type="Monster" name="Red Keltir">
 		<parameters>
@@ -2128,10 +2130,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2157,6 +2155,10 @@
 				<item id="1868" min="1" max="1" chance="11.284" /> <!-- Thread -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20535" level="2" type="Monster" name="Prairie Keltir">
 		<parameters>
@@ -2192,10 +2194,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2220,6 +2218,10 @@
 				<item id="36" min="1" max="1" chance="30.4973" /> <!-- Leather Sandals -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20536" level="3" type="Monster" name="Elder Brown Keltir">
 		<parameters>
@@ -2254,11 +2256,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2283,6 +2281,10 @@
 				<item id="18" min="1" max="1" chance="34.4919" /> <!-- Leather Shield -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20537" level="3" type="Monster" name="Elder Red Keltir">
 		<parameters>
@@ -2318,10 +2320,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2345,6 +2343,10 @@
 				<item id="1867" min="1" max="1" chance="8.9679" /> <!-- Animal Skin -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20538" level="3" type="Monster" name="Elder Prairie Keltir">
 		<parameters>
@@ -2380,10 +2382,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2407,6 +2405,10 @@
 				<item id="1786" min="1" max="1" chance="5.3807" /> <!-- Recipe: Broadsword -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20539" level="3" type="Monster" name="Elder Longtail Keltir">
 		<parameters>
@@ -2442,10 +2444,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2469,6 +2467,10 @@
 				<item id="41" min="1" max="1" chance="48.9157" /> <!-- Cloth Cap -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20540" level="12" type="Monster" name="Gemstone Beast">
 		<parameters>
@@ -2504,10 +2506,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="14" />
-			<height normal="14.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2536,6 +2534,10 @@
 				<item id="1865" min="1" max="1" chance="34.1293" /> <!-- Varnish -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="14.5" />
+		</collision>
 	</npc>
 	<npc id="20541" level="17" type="Monster" name="Ore Bat">
 		<parameters>
@@ -2577,10 +2579,6 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="10" />
-			<height normal="33.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2608,6 +2606,10 @@
 				<item id="1925" min="1" max="1" chance="21.7596" /> <!-- Leather Glove Lining -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="33.5" />
+		</collision>
 	</npc>
 	<npc id="20542" level="19" type="Monster" name="Skeleton Longbowman">
 		<!-- l2WIKI: https://l2wiki.com/classic/Skeleton_Longbowman -->
@@ -2647,11 +2649,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="ARCHER" aggroRange="500" clanHelpRange="300" />
-		<collision>
-			<radius normal="11" />
-			<height normal="27" />
-		</collision>
+		<ai type="ARCHER" aggroRange="450" clanHelpRange="300" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2676,6 +2674,10 @@
 				<item id="734" min="1" max="1" chance="4.7764" /> <!-- Wind Walk Potion -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="27" />
+		</collision>
 	</npc>
 	<npc id="20543" level="20" type="Monster" name="Ghost">
 		<parameters>
@@ -2713,11 +2715,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" />
-		<collision>
-			<radius normal="8" />
-			<height normal="22" />
-		</collision>
+		<ai aggroRange="450" clanHelpRange="300" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2745,6 +2743,10 @@
 				<item id="908" min="1" max="1" chance="0.5869" /> <!-- Necklace of Wisdom -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="8" />
+			<height normal="22" />
+		</collision>
 	</npc>
 	<npc id="20544" level="3" type="Monster" name="Elder Keltir">
 		<parameters>
@@ -2779,11 +2781,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2809,6 +2807,10 @@
 				<item id="1872" min="1" max="1" chance="9.0053" /> <!-- Animal Bone Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20545" level="1" type="Monster" name="Young Keltir">
 		<parameters>
@@ -2843,11 +2845,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2872,6 +2870,10 @@
 				<item id="21" min="1" max="1" chance="13.3422" /> <!-- Shirt -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="20546" level="34" type="Monster" name="Turek Orc Elder">
 		<parameters>
@@ -2920,10 +2922,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="13.5" />
-			<height normal="34.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2955,6 +2953,10 @@
 				<item id="2979" min="1" max="1" chance="10.3322" /> <!-- Recipe: Manticore Skin Gloves -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13.5" />
+			<height normal="34.5" />
+		</collision>
 	</npc>
 	<npc id="20547" level="23" type="Monster" name="Ol Mahum Support Troop">
 		<parameters>
@@ -3001,10 +3003,6 @@
 				<clan>OL_MAHUM</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="14" />
-			<height normal="29.2" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3030,6 +3028,10 @@
 				<item id="2151" min="1" max="1" chance="24.3933" /> <!-- Recipe: Necklace of Devotion -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="29.2" />
+		</collision>
 	</npc>
 	<npc id="20548" level="23" type="Monster" name="Ol Mahum Deserter">
 		<parameters>
@@ -3076,10 +3078,6 @@
 				<clan>OL_MAHUM</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="13.5" />
-			<height normal="25" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3105,6 +3103,10 @@
 				<item id="1930" min="1" max="1" chance="11.293" /> <!-- Boot Lining -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13.5" />
+			<height normal="25" />
+		</collision>
 	</npc>
 	<npc id="20549" level="34" type="Monster" name="Ol Mahum Lord">
 		<parameters>
@@ -3154,10 +3156,6 @@
 				<clan>OL_MAHUM</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="14" grown="16" />
-			<height normal="27" grown="32" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3187,6 +3185,10 @@
 				<item id="1938" min="1" max="1" chance="5.1006" /> <!-- Mithril Banded Mail Material -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" grown="16" />
+			<height normal="27" grown="32" />
+		</collision>
 	</npc>
 	<npc id="20550" level="36" type="Monster" name="Guardian Basilisk">
 		<parameters>
@@ -3234,10 +3236,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="34" />
-			<height normal="25" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3270,6 +3268,10 @@
 				<item id="394" min="1" max="1" chance="0.0565" /> <!-- Reinforced Leather Shirt -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="34" />
+			<height normal="25" />
+		</collision>
 	</npc>
 	<npc id="20551" level="37" type="Monster" name="Road Scavenger">
 		<parameters>
@@ -3317,10 +3319,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="14" />
-			<height normal="25" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3352,6 +3350,10 @@
 				<item id="2034" min="1" max="1" chance="0.4635" /> <!-- Sword of Revolution Blade -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="25" />
+		</collision>
 	</npc>
 	<npc id="20552" level="38" type="Monster" name="Fettered Soul">
 		<parameters>
@@ -3399,10 +3401,6 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="12" />
-			<height normal="21" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3430,6 +3428,10 @@
 				<item id="2195" min="1" max="1" chance="2.0895" /> <!-- Recipe: Half Plate Armor -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="21" />
+		</collision>
 	</npc>
 	<npc id="20553" level="39" type="Monster" name="Windsus">
 		<parameters>
@@ -3475,10 +3477,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="35" />
-			<height normal="27" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3508,6 +3506,10 @@
 				<item id="2033" min="1" max="1" chance="0.5044" /> <!-- Winged Spear Blade -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="35" />
+			<height normal="27" />
+		</collision>
 	</npc>
 	<npc id="20554" level="40" type="Monster" name="Grandis">
 		<parameters>
@@ -3530,7 +3532,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="45" />
 				<run ground="174" />
@@ -3557,10 +3559,6 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
-		<collision>
-			<radius normal="17" grown="20" />
-			<height normal="39" grown="48" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3590,6 +3588,10 @@
 				<item id="1865" min="1" max="1" chance="46.1471" /> <!-- Varnish -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="17" grown="20" />
+			<height normal="39" grown="48" />
+		</collision>
 	</npc>
 	<npc id="20555" level="40" type="Monster" name="Giant Fungus">
 		<parameters>
@@ -3609,7 +3611,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -3640,10 +3642,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="15" />
-			<height normal="31.3" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3679,6 +3677,10 @@
 				<item id="2991" min="1" max="1" chance="2.4416" /> <!-- Recipe: Karmian Boots -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="31.3" />
+		</collision>
 	</npc>
 	<npc id="20556" level="41" type="Monster" name="Giant Monster Eye">
 		<!-- L2wiki: https://l2wiki.com/classic/Giant_Monster_Eye -->
@@ -3700,7 +3702,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1063.54199060681" hpRegen="5.5" mp="504.8" mpRegen="2.1" />
 			<attack physical="187.11878" magical="127.77787" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="160.69002" magical="117.58598" />
+			<defence physical="160.69002" magical="117.58598" evasion="10" />
 			<speed>
 				<walk ground="90" />
 				<run ground="174" />
@@ -3725,15 +3727,11 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="29" />
-			<height normal="60" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3764,6 +3762,10 @@
 				<item id="1957" min="1" max="1" chance="5.1032" /> <!-- Assault Boot Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="29" />
+			<height normal="60" />
+		</collision>
 	</npc>
 	<npc id="20557" level="42" type="Monster" name="Dire Wyrm">
 		<!-- L2wiki: https://l2wiki.com/classic/Dire_Wyrm -->
@@ -3783,7 +3785,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1108.45623972656" hpRegen="5.5" mp="531" mpRegen="2.1" />
 			<attack physical="198.34591" magical="135.44454" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="164.88513" magical="120.65578" />
+			<defence physical="164.88513" magical="120.65578" evasion="10" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -3807,10 +3809,6 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="500" clanHelpRange="300" />
-		<collision>
-			<radius normal="29" />
-			<height normal="72" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3845,6 +3843,10 @@
 				<item id="2206" min="1" max="1" chance="0.6115" /> <!-- Recipe: Reinforced Mithril Shirt -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="29" />
+			<height normal="72" />
+		</collision>
 	</npc>
 	<npc id="20558" level="43" type="Monster" name="Rotting tree">
 		<parameters>
@@ -3864,7 +3866,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1154.31374327461" hpRegen="5.5" mp="557.4" mpRegen="2.1" />
 			<attack physical="210.04832" magical="143.43577" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="169.13417" magical="123.76505" />
+			<defence physical="169.13417" magical="123.76505" evasion="10" />
 			<speed>
 				<walk ground="55" />
 				<run ground="174" />
@@ -3892,10 +3894,6 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="35" grown="42" />
-			<height normal="80" grown="96" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3927,6 +3925,10 @@
 				<item id="2300" min="1" max="1" chance="0.1133" /> <!-- Recipe: Scythe -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="35" grown="42" />
+			<height normal="80" grown="96" />
+		</collision>
 	</npc>
 	<npc id="20559" level="44" type="Monster" name="Rotting Golem">
 		<!-- L2wiki: https://l2wiki.com/classic/Rotting_Golem -->
@@ -3947,7 +3949,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1201.08570061422" hpRegen="5.5" mp="584" mpRegen="2.1" />
 			<attack physical="222.23112" magical="151.75505" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="173.43552" magical="126.91259" />
+			<defence physical="173.43552" magical="126.91259" evasion="10" />
 			<speed>
 				<walk ground="23" />
 				<run ground="23" />
@@ -3974,11 +3976,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="22" />
-			<height normal="43.4" />
-		</collision>
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4008,6 +4006,10 @@
 				<item id="2303" min="1" max="1" chance="0.1096" /> <!-- Recipe: Skull Graver -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="22" />
+			<height normal="43.4" />
+		</collision>
 	</npc>
 	<npc id="20560" level="45" type="Monster" name="Trisalim">
 		<!-- L2wiki: https://l2wiki.com/classic/Trisalim -->
@@ -4027,7 +4029,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1248.74044783714" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
 			<attack physical="234.89829" magical="160.40508" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="177.78746" magical="130.09715" />
+			<defence physical="177.78746" magical="130.09715" evasion="10" />
 			<speed>
 				<walk ground="72" />
 				<run ground="174" />
@@ -4050,11 +4052,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="26" />
-			<height normal="25.5" />
-		</collision>
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4086,6 +4084,10 @@
 				<item id="2309" min="1" max="1" chance="0.0964" /> <!-- Recipe: Needle Wolverine -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="26" />
+			<height normal="25.5" />
+		</collision>
 	</npc>
 	<npc id="20561" level="46" type="Monster" name="Trisalim Tarantula">
 		<!-- L2wiki: https://l2wiki.com/classic/Trisalim_Tarantula -->
@@ -4106,7 +4108,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1297.24344275991" hpRegen="5.5" mp="637.8" mpRegen="2.1" />
 			<attack physical="248.0526" magical="169.38777" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="182.18816" magical="133.31739" />
+			<defence physical="182.18816" magical="133.31739" evasion="10" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -4134,10 +4136,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="27" />
-			<height normal="25.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4169,6 +4167,10 @@
 				<item id="2251" min="1" max="1" chance="4.9133" /> <!-- Recipe: Steel Arrow -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="27" />
+			<height normal="25.5" />
+		</collision>
 	</npc>
 	<npc id="20562" level="47" type="Monster" name="Spore Zombie">
 		<!-- L2wiki: https://l2wiki.com/classic/Spore_Zombie -->
@@ -4189,7 +4191,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1346.55725878612" hpRegen="5.5" mp="665" mpRegen="2.1" />
 			<attack physical="261.69549" magical="178.7041" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="186.63569" magical="136.5719" />
+			<defence physical="186.63569" magical="136.5719" evasion="10" />
 			<speed>
 				<walk ground="15" />
 				<run ground="15" />
@@ -4215,15 +4217,11 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="12" />
-			<height normal="27.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4257,6 +4255,10 @@
 				<item id="2351" min="1" max="1" chance="0.0526" /> <!-- Recipe: Scorpion -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="27.5" />
+		</collision>
 	</npc>
 	<npc id="20563" level="40" type="Monster" name="Manashen Gargoyle">
 		<parameters>
@@ -4276,7 +4278,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="140" />
 				<run ground="174" />
@@ -4308,10 +4310,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="16" />
-			<height normal="50" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4352,6 +4350,10 @@
 				<item id="1941" min="1" max="1" chance="1.8429" /> <!-- Brigandine Temper -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="16" />
+			<height normal="50" />
+		</collision>
 	</npc>
 	<npc id="20564" level="41" type="Monster" name="Reinforced Monster Eye">
 		<parameters>
@@ -4373,7 +4375,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1063.54199060681" hpRegen="5.5" mp="504.8" mpRegen="2.1" />
 			<attack physical="187.11878" magical="127.77787" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="160.69002" magical="117.58598" />
+			<defence physical="160.69002" magical="117.58598" evasion="10" />
 			<speed>
 				<walk ground="90" />
 				<run ground="174" />
@@ -4406,10 +4408,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="21" />
-			<height normal="43" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4440,6 +4438,10 @@
 				<item id="2306" min="1" max="1" chance="0.1997" /> <!-- Recipe: Stick of Faith -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="21" />
+			<height normal="43" />
+		</collision>
 	</npc>
 	<npc id="20565" level="42" type="Monster" name="Reinforced Stone Golem">
 		<parameters>
@@ -4459,7 +4461,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1108.45623972656" hpRegen="5.5" mp="531" mpRegen="2.1" />
 			<attack physical="198.34591" magical="135.44454" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="164.88513" magical="120.65578" />
+			<defence physical="164.88513" magical="120.65578" evasion="10" />
 			<speed>
 				<walk ground="23" />
 				<run ground="23" />
@@ -4492,10 +4494,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="20" />
-			<height normal="40.3" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4520,6 +4518,10 @@
 				<item id="1865" min="1" max="3" chance="55.6759" /> <!-- Varnish -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="40.3" />
+		</collision>
 	</npc>
 	<npc id="20566" level="43" type="Monster" name="Reinforced Steel Golem">
 		<parameters>
@@ -4539,7 +4541,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1154.31374327461" hpRegen="5.5" mp="557.4" mpRegen="2.1" />
 			<attack physical="210.04832" magical="143.43577" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="169.13417" magical="123.76505" />
+			<defence physical="169.13417" magical="123.76505" evasion="10" />
 			<speed>
 				<walk ground="20" />
 				<run ground="20" />
@@ -4572,10 +4574,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="18" />
-			<height normal="34" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4605,6 +4603,10 @@
 				<item id="3000" min="1" max="1" chance="2.8957" /> <!-- Recipe: Dwarven Chain Shield -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="18" />
+			<height normal="34" />
+		</collision>
 	</npc>
 	<npc id="20567" level="44" type="Monster" name="Reinforced Gargoyle">
 		<parameters>
@@ -4624,7 +4626,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1201.08570061422" hpRegen="5.5" mp="584" mpRegen="2.1" />
 			<attack physical="222.23112" magical="151.75505" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="173.43552" magical="126.91259" />
+			<defence physical="173.43552" magical="126.91259" evasion="10" />
 			<speed>
 				<walk ground="140" />
 				<run ground="174" />
@@ -4656,10 +4658,6 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="16" />
-			<height normal="50" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4685,6 +4683,10 @@
 				<item id="3004" min="1" max="1" chance="2.7127" /> <!-- Recipe: Rind Leather Gloves -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="16" />
+			<height normal="50" />
+		</collision>
 	</npc>
 	<npc id="20568" level="45" type="Monster" name="Formor">
 		<parameters>
@@ -4703,7 +4705,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1248.74044783714" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
 			<attack physical="234.89829" magical="160.40508" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="177.78746" magical="130.09715" />
+			<defence physical="177.78746" magical="130.09715" evasion="10" />
 			<speed>
 				<walk ground="55" />
 				<run ground="174" />
@@ -4730,10 +4732,6 @@
 				<clan>BEAST</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="21" grown="25" />
-			<height normal="35" grown="43" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4778,6 +4776,10 @@
 				<item id="2313" min="1" max="1" chance="0.096" /> <!-- Recipe: Orcish Glaive -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="21" grown="25" />
+			<height normal="35" grown="43" />
+		</collision>
 	</npc>
 	<npc id="20569" level="46" type="Monster" name="Formor Elder">
 		<parameters>
@@ -4797,7 +4799,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1297.24344275991" hpRegen="5.5" mp="637.8" mpRegen="2.1" />
 			<attack physical="248.0526" magical="169.38777" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="182.18816" magical="133.31739" />
+			<defence physical="182.18816" magical="133.31739" evasion="10" />
 			<speed>
 				<walk ground="55" />
 				<run ground="174" />
@@ -4825,10 +4827,6 @@
 				<clan>BEAST</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="21" grown="25" />
-			<height normal="35" grown="43" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4864,6 +4862,10 @@
 				<item id="1961" min="1" max="1" chance="1.4233" /> <!-- Reinforced Mithril Shirt Fabric -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="21" grown="25" />
+			<height normal="35" grown="43" />
+		</collision>
 	</npc>
 	<npc id="20570" level="47" type="Monster" name="Tarlk Bugbear">
 		<parameters>
@@ -4884,7 +4886,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1346.55725878612" hpRegen="5.5" mp="665" mpRegen="2.1" />
 			<attack physical="261.69549" magical="178.7041" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="186.63569" magical="136.5719" />
+			<defence physical="186.63569" magical="136.5719" evasion="10" />
 			<speed>
 				<walk ground="55" />
 				<run ground="174" />
@@ -4911,10 +4913,6 @@
 				<clan>BUGBEAR</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="17" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -4945,6 +4943,10 @@
 				<item id="2166" min="1" max="1" chance="1.0576" /> <!-- Recipe: Earring of Seal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="20571" level="48" type="Monster" name="Tarlk Bugbear Warrior">
 		<parameters>
@@ -4965,7 +4967,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1396.64158795631" hpRegen="5.5" mp="692.4" mpRegen="2.1" />
 			<attack physical="275.82705" magical="188.35412" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="191.12803" magical="139.8592" />
+			<defence physical="191.12803" magical="139.8592" evasion="10" />
 			<speed>
 				<walk ground="55" />
 				<run ground="174" />
@@ -4993,10 +4995,6 @@
 				<clan>BUGBEAR</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="17" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5041,6 +5039,10 @@
 				<item id="1971" min="1" max="1" chance="2.0061" /> <!-- Great Helmet Material -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="20572" level="49" type="Monster" name="Tarlk Bugbear Captain">
 		<parameters>
@@ -5061,7 +5063,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1447.45325347694" hpRegen="5.5" mp="720" mpRegen="2.1" />
 			<attack physical="290.44588" magical="198.33688" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="195.66302" magical="143.17771" />
+			<defence physical="195.66302" magical="143.17771" evasion="10" />
 			<speed>
 				<walk ground="55" />
 				<run ground="174" />
@@ -5089,10 +5091,6 @@
 				<clan>BUGBEAR</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="15" />
-			<height normal="40" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5120,6 +5118,10 @@
 				<item id="2327" min="1" max="1" chance="0.077" /> <!-- Recipe: Caliburs -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="40" />
+		</collision>
 	</npc>
 	<npc id="20573" level="50" type="Monster" name="Tarlk Basilisk">
 		<parameters>
@@ -5138,7 +5140,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1498.94623198693" hpRegen="5.5" mp="747.8" mpRegen="2.1" />
 			<attack physical="305.54906" magical="208.6504" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="200.23844" magical="146.5258" />
+			<defence physical="200.23844" magical="146.5258" evasion="10" />
 			<speed>
 				<walk ground="35" />
 				<run ground="174" />
@@ -5161,10 +5163,6 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="34" />
-			<height normal="25" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5197,6 +5195,10 @@
 				<item id="2235" min="1" max="1" chance="0.3429" /> <!-- Recipe: Mithril Helmet -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="34" />
+			<height normal="25" />
+		</collision>
 	</npc>
 	<npc id="20574" level="51" type="Monster" name="Elder Tarlk Basilisk">
 		<parameters>
@@ -5215,7 +5217,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1551.07168578515" hpRegen="6.5" mp="775.8" mpRegen="2.4" />
 			<attack physical="321.13207" magical="219.29157" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="204.85194" magical="149.90176" />
+			<defence physical="204.85194" magical="149.90176" evasion="10" />
 			<speed>
 				<walk ground="35" />
 				<run ground="174" />
@@ -5238,10 +5240,6 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
-		<collision>
-			<radius normal="34" />
-			<height normal="25" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5280,6 +5278,10 @@
 				<item id="2169" min="1" max="1" chance="0.5585" /> <!-- Recipe: Necklace of Seal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="34" />
+			<height normal="25" />
+		</collision>
 	</npc>
 	<npc id="20575" level="54" type="Monster" name="Oel Mahum Warrior">
 		<parameters>
@@ -5299,7 +5301,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1710.71326882197" hpRegen="6.5" mp="861" mpRegen="2.4" />
 			<attack physical="370.68904" magical="253.13256" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="218.89589" magical="160.17851" />
+			<defence physical="218.89589" magical="160.17851" evasion="10" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -5326,10 +5328,6 @@
 				<clan>OEL_MAHUM</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="20" />
-			<height normal="38" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5356,6 +5354,10 @@
 				<item id="1918" min="1" max="1" chance="2.2775" /> <!-- Nassen's Earring Gemstone -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="38" />
+		</collision>
 	</npc>
 	<npc id="20576" level="55" type="Monster" name="Oel Mahum Shaman">
 		<parameters>
@@ -5378,7 +5380,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1764.82565992283" hpRegen="6.5" mp="889.8" mpRegen="2.4" />
 			<attack physical="388.11142" magical="265.02979" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="223.6362" magical="163.64727" />
+			<defence physical="223.6362" magical="163.64727" evasion="10" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -5409,10 +5411,6 @@
 				<clan>OEL_MAHUM</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="15" />
-			<height normal="34" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5443,6 +5441,10 @@
 				<item id="5530" min="1" max="1" chance="0.9906" /> <!-- Berserker Blade Edge -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="34" />
+		</collision>
 	</npc>
 	<npc id="20577" level="35" type="Monster" name="Leto Lizardman">
 		<parameters>
@@ -5489,10 +5491,6 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" />
-			<height normal="32" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5522,6 +5520,10 @@
 				<item id="2030" min="1" max="1" chance="0.4966" /> <!-- Tome of Blood Page -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="32" />
+		</collision>
 	</npc>
 	<npc id="20578" level="36" type="Monster" name="Leto Lizardman Archer">
 		<parameters>
@@ -5568,10 +5570,6 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" />
-			<height normal="30" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5600,6 +5598,10 @@
 				<item id="1939" min="1" max="1" chance="3.7473" /> <!-- Mithril Banded Gaiter Material -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="30" />
+		</collision>
 	</npc>
 	<npc id="20579" level="37" type="Monster" name="Leto Lizardman Soldier">
 		<parameters>
@@ -5646,10 +5648,6 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" />
-			<height normal="32" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5691,6 +5689,10 @@
 				<item id="1946" min="1" max="1" chance="5.9284" /> <!-- Rip Gauntlet Pattern -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="32" />
+		</collision>
 	</npc>
 	<npc id="20580" level="38" type="Monster" name="Leto Lizardman Warrior">
 		<parameters>
@@ -5738,10 +5740,6 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="13" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5771,6 +5769,10 @@
 				<item id="1881" min="1" max="1" chance="10.918" /> <!-- Coarse Bone Powder -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="20581" level="39" type="Monster" name="Leto Lizardman Shaman">
 		<parameters>
@@ -5823,10 +5825,6 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="13" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5853,6 +5851,10 @@
 				<item id="2036" min="1" max="1" chance="0.4597" /> <!-- Skull Breaker Head -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="20582" level="40" type="Monster" name="Leto Lizardman Overlord">
 		<parameters>
@@ -5872,7 +5874,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="53" />
 				<run ground="174" />
@@ -5900,10 +5902,6 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="20" />
-			<height normal="40" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -5934,6 +5932,10 @@
 				<item id="1894" min="1" max="1" chance="2.9537" /> <!-- Quality Leather -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="40" />
+		</collision>
 	</npc>
 	<npc id="20583" level="40" type="Monster" name="Timak Orc">
 		<parameters>
@@ -5953,7 +5955,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -5980,10 +5982,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="9" />
-			<height normal="21.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6008,6 +6006,10 @@
 				<item id="2157" min="1" max="1" chance="3.8297" /> <!-- Recipe: Onyx Beast's Eye Earring -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9" />
+			<height normal="21.5" />
+		</collision>
 	</npc>
 	<npc id="20584" level="41" type="Monster" name="Timak Orc Archer">
 		<parameters>
@@ -6028,7 +6030,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1063.54199060681" hpRegen="5.5" mp="504.8" mpRegen="2.1" />
 			<attack physical="187.11878" magical="127.77787" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="160.69002" magical="117.58598" />
+			<defence physical="160.69002" magical="117.58598" evasion="10" />
 			<speed>
 				<walk ground="45" />
 				<run ground="174" />
@@ -6056,10 +6058,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" />
-			<height normal="21.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6084,6 +6082,10 @@
 				<item id="2211" min="1" max="1" chance="1.015" /> <!-- Recipe: Plated Leather Armor -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="21.5" />
+		</collision>
 	</npc>
 	<npc id="20585" level="42" type="Monster" name="Timak Orc Soldier">
 		<parameters>
@@ -6104,7 +6106,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1108.45623972656" hpRegen="5.5" mp="531" mpRegen="2.1" />
 			<attack physical="198.34591" magical="135.44454" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="164.88513" magical="120.65578" />
+			<defence physical="164.88513" magical="120.65578" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -6132,10 +6134,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="9" />
-			<height normal="21.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6167,6 +6165,10 @@
 				<item id="2308" min="1" max="1" chance="0.2036" /> <!-- Recipe: Cursed Dagger -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9" />
+			<height normal="21.5" />
+		</collision>
 	</npc>
 	<npc id="20586" level="43" type="Monster" name="Timak Orc Warrior">
 		<parameters>
@@ -6187,7 +6189,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1154.31374327461" hpRegen="5.5" mp="557.4" mpRegen="2.1" />
 			<attack physical="210.04832" magical="143.43577" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="169.13417" magical="123.76505" />
+			<defence physical="169.13417" magical="123.76505" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -6215,10 +6217,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="10" />
-			<height normal="20" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6245,6 +6243,10 @@
 				<item id="2314" min="1" max="1" chance="0.3418" /> <!-- Recipe: Body Slasher -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="20" />
+		</collision>
 	</npc>
 	<npc id="20587" level="44" type="Monster" name="Timak Orc Shaman">
 		<parameters>
@@ -6267,7 +6269,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1201.08570061422" hpRegen="5.5" mp="584" mpRegen="2.1" />
 			<attack physical="222.23112" magical="151.75505" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="173.43552" magical="126.91259" />
+			<defence physical="173.43552" magical="126.91259" evasion="10" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -6297,10 +6299,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" />
-			<height normal="16" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6342,6 +6340,10 @@
 				<item id="1953" min="1" max="1" chance="1.3989" /> <!-- Sage's Rag Lining -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="16" />
+		</collision>
 	</npc>
 	<npc id="20588" level="45" type="Monster" name="Timak Orc Prefect">
 		<parameters>
@@ -6366,7 +6368,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1248.74044783714" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
 			<attack physical="234.89829" magical="160.40508" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="177.78746" magical="130.09715" />
+			<defence physical="177.78746" magical="130.09715" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -6398,10 +6400,6 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="12" grown="14.5" />
-			<height normal="24" grown="28.8" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6439,6 +6437,10 @@
 				<item id="2324" min="1" max="1" chance="0.1538" /> <!-- Recipe: Noble Elven Bow -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" grown="14.5" />
+			<height normal="24" grown="28.8" />
+		</collision>
 	</npc>
 	<npc id="20589" level="50" type="Monster" name="Fline" element="EARTH">
 		<parameters>
@@ -6458,7 +6460,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1498.94623198693" hpRegen="5.5" mp="747.8" mpRegen="2.1" />
 			<attack physical="305.54906" magical="208.6504" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="200.23844" magical="146.5258" />
+			<defence physical="200.23844" magical="146.5258" evasion="10" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -6485,15 +6487,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="400" isAggressive="false">
+		<ai type="BALANCED" aggroRange="0" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6521,10 +6519,10 @@
 					<item id="952" min="1" max="1" chance="0.9519" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
 					<item id="49570" min="1" max="1" chance="0.1428" /> <!-- Spellbook: Mass Curse Gloom -->
 					<item id="2232" min="1" max="1" chance="0.4103" /> <!-- Recipe: Drake Leather Armor -->
-					<item id="4555" min="1" max="1" chance="0.2856" /> <!-- Greater Dye of CON <Con +1 Str -1> - 2nd Class Transfer -->
-					<item id="4556" min="1" max="1" chance="0.2856" /> <!-- Greater Dye of CON <Con +1 DEX -1> - 2nd Class Transfer -->
-					<item id="4561" min="1" max="1" chance="0.2856" /> <!-- Greater Dye of MEN <Men +1 Int -1> - 2nd Class Transfer -->
-					<item id="4562" min="1" max="1" chance="0.2854" /> <!-- Greater Dye of MEN <Men +1 Wit -1> - 2nd Class Transfer -->
+					<item id="4555" min="1" max="1" chance="0.2856" /> <!-- Greater Dye of CON (Con +1 Str -1) - 2nd Class Transfer -->
+					<item id="4556" min="1" max="1" chance="0.2856" /> <!-- Greater Dye of CON (Con +1 DEX -1) - 2nd Class Transfer -->
+					<item id="4561" min="1" max="1" chance="0.2856" /> <!-- Greater Dye of MEN (Men +1 Int -1) - 2nd Class Transfer -->
+					<item id="4562" min="1" max="1" chance="0.2854" /> <!-- Greater Dye of MEN (Men +1 Wit -1) - 2nd Class Transfer -->
 				</group>
 			</drop>
 			<spoil>
@@ -6532,6 +6530,10 @@
 				<item id="1978" min="1" max="1" chance="5.4047" /> <!-- Tower Shield Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="20590" level="51" type="Monster" name="Liele" element="EARTH">
 		<parameters>
@@ -6551,7 +6553,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1551.07168578515" hpRegen="6.5" mp="775.8" mpRegen="2.4" />
 			<attack physical="321.13207" magical="219.29157" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="204.85194" magical="149.90176" />
+			<defence physical="204.85194" magical="149.90176" evasion="10" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -6578,15 +6580,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="12" />
-			<height normal="27" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6623,6 +6621,10 @@
 				<item id="4044" min="1" max="1" chance="5.7321" /> <!-- Thons -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="27" />
+		</collision>
 	</npc>
 	<npc id="20591" level="52" type="Monster" name="Valley Treant" element="EARTH">
 		<parameters>
@@ -6642,7 +6644,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1603.77800520503" hpRegen="6.5" mp="804" mpRegen="2.4" />
 			<attack physical="337.18867" magical="230.25615" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="209.50106" magical="153.30378" />
+			<defence physical="209.50106" magical="153.30378" evasion="10" />
 			<speed>
 				<walk ground="12" />
 				<run ground="12" />
@@ -6671,15 +6673,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="23" />
-			<height normal="90" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6703,14 +6701,18 @@
 					<item id="92917" min="1" max="1" chance="0.0243" /> <!-- Crafting Herb: Metal Ingot -->
 					<item id="8389" min="1" max="1" chance="0.1455" /> <!-- Spellbook: Greater Shield -->
 					<item id="8388" min="1" max="1" chance="0.1455" /> <!-- Spellbook: Greater Might -->
-					<item id="4589" min="1" max="1" chance="0.2425" /> <!-- Greater Dye of STR <STR +2 CON -2> - 2nd Class Transfer -->
-					<item id="4590" min="1" max="1" chance="0.2425" /> <!-- Greater Dye of STR <STR +2 DEX -2> - 2nd Class Transfer -->
+					<item id="4589" min="1" max="1" chance="0.2425" /> <!-- Greater Dye of STR (STR +2 CON -2) - 2nd Class Transfer -->
+					<item id="4590" min="1" max="1" chance="0.2425" /> <!-- Greater Dye of STR (STR +2 DEX -2) - 2nd Class Transfer -->
 				</group>
 			</drop>
 			<spoil>
 				<item id="4044" min="1" max="1" chance="6.3401" /> <!-- Thons -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="23" />
+			<height normal="90" />
+		</collision>
 	</npc>
 	<npc id="20592" level="53" type="Monster" name="Satyr" element="EARTH">
 		<parameters>
@@ -6730,7 +6732,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1657.01086128246" hpRegen="6.5" mp="832.4" mpRegen="2.4" />
 			<attack physical="353.71092" magical="241.5387" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="214.18326" magical="156.73001" />
+			<defence physical="214.18326" magical="156.73001" evasion="10" />
 			<speed>
 				<walk ground="45" />
 				<run ground="174" />
@@ -6759,10 +6761,6 @@
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="14" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6791,14 +6789,18 @@
 					<item id="6350" min="1" max="1" chance="0.2902" /> <!-- Amulet: Pa'agrio's Honor -->
 					<item id="49429" min="1" max="1" chance="0.1451" /> <!-- Spellbook: Hide -->
 					<item id="49568" min="1" max="1" chance="0.1451" /> <!-- Spellbook: Sonic Move -->
-					<item id="4591" min="1" max="1" chance="0.2418" /> <!-- Greater Dye of CON <Con +2 Str -2> - 2nd Class Transfer -->
-					<item id="4592" min="1" max="1" chance="0.2419" /> <!-- Greater Dye of CON <Con +2 DEX -2> - 2nd Class Transfer -->
+					<item id="4591" min="1" max="1" chance="0.2418" /> <!-- Greater Dye of CON (Con +2 Str -2) - 2nd Class Transfer -->
+					<item id="4592" min="1" max="1" chance="0.2419" /> <!-- Greater Dye of CON (Con +2 DEX -2) - 2nd Class Transfer -->
 				</group>
 			</drop>
 			<spoil>
 				<item id="4044" min="1" max="1" chance="8.7843" /> <!-- Thons -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="20593" level="54" type="Monster" name="Unicorn" element="EARTH">
 		<parameters>
@@ -6818,7 +6820,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1710.71326882197" hpRegen="6.5" mp="861" mpRegen="2.4" />
 			<attack physical="370.68904" magical="253.13256" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="218.89589" magical="160.17851" />
+			<defence physical="218.89589" magical="160.17851" evasion="10" />
 			<speed>
 				<walk ground="46" />
 				<run ground="174" />
@@ -6843,15 +6845,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>3</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="14" />
-			<height normal="30" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6878,14 +6876,18 @@
 					<item id="92917" min="1" max="1" chance="0.024" /> <!-- Crafting Herb: Metal Ingot -->
 					<item id="952" min="1" max="1" chance="0.9608" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
 					<item id="49562" min="1" max="1" chance="0.2883" /> <!-- Spellbook: Spirit Sharing -->
-					<item id="4593" min="1" max="1" chance="0.2402" /> <!-- Greater Dye of DEX <Dex +2 Str -2> - 2nd Class Transfer -->
-					<item id="4594" min="1" max="1" chance="0.2403" /> <!-- Greater Dye of DEX <Dex +2 CON -2> - 2nd Class Transfer -->
+					<item id="4593" min="1" max="1" chance="0.2402" /> <!-- Greater Dye of DEX (Dex +2 Str -2) - 2nd Class Transfer -->
+					<item id="4594" min="1" max="1" chance="0.2403" /> <!-- Greater Dye of DEX (Dex +2 CON -2) - 2nd Class Transfer -->
 				</group>
 			</drop>
 			<spoil>
 				<item id="4044" min="1" max="1" chance="9.1617" /> <!-- Thons -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="30" />
+		</collision>
 	</npc>
 	<npc id="20594" level="55" type="Monster" name="Forest Runner" element="EARTH">
 		<parameters>
@@ -6904,7 +6906,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1764.82565992283" hpRegen="6.5" mp="889.8" mpRegen="2.4" />
 			<attack physical="388.11142" magical="265.02979" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="223.6362" magical="163.64727" />
+			<defence physical="223.6362" magical="163.64727" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -6930,15 +6932,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="12" />
-			<height normal="25.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -6962,14 +6960,18 @@
 					<item id="92917" min="1" max="1" chance="0.0243" /> <!-- Crafting Herb: Metal Ingot -->
 					<item id="5811" min="1" max="1" chance="0.0728" /> <!-- Spellbook: Mass Slow -->
 					<item id="49425" min="1" max="1" chance="0.1456" /> <!-- Spellbook: Immortal Life -->
-					<item id="4595" min="1" max="1" chance="0.2427" /> <!-- Greater Dye of INT <Int +2 Men -2> - 2nd Class Transfer -->
-					<item id="4596" min="1" max="1" chance="0.2427" /> <!-- Greater Dye of INT <Int +2 Wit -2> - 2nd Class Transfer -->
+					<item id="4595" min="1" max="1" chance="0.2427" /> <!-- Greater Dye of INT (Int +2 Men -2) - 2nd Class Transfer -->
+					<item id="4596" min="1" max="1" chance="0.2427" /> <!-- Greater Dye of INT (Int +2 Wit -2) - 2nd Class Transfer -->
 				</group>
 			</drop>
 			<spoil>
 				<item id="4042" min="1" max="1" chance="3.5992" /> <!-- Enria -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="25.5" />
+		</collision>
 	</npc>
 	<npc id="20595" level="56" type="Monster" name="Fline Elder" element="EARTH">
 		<parameters>
@@ -6989,7 +6991,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1819.28596798157" hpRegen="6.5" mp="918.8" mpRegen="2.4" />
 			<attack physical="405.96455" magical="277.22116" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="228.40135" magical="167.1342" />
+			<defence physical="228.40135" magical="167.1342" evasion="10" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -7016,15 +7018,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="11" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -7048,14 +7046,18 @@
 					<item id="92917" min="1" max="1" chance="0.0242" /> <!-- Crafting Herb: Metal Ingot -->
 					<item id="49430" min="1" max="1" chance="0.2902" /> <!-- Spellbook: Mystic Immunity -->
 					<item id="6351" min="1" max="1" chance="0.2902" /> <!-- Amulet: Ritual of Life -->
-					<item id="4597" min="1" max="1" chance="0.2418" /> <!-- Greater Dye of MEN <Men +2 Int -2> - 2nd Class Transfer -->
-					<item id="4598" min="1" max="1" chance="0.2419" /> <!-- Greater Dye of MEN <Men +2 Wit -2> - 2nd Class Transfer -->
+					<item id="4597" min="1" max="1" chance="0.2418" /> <!-- Greater Dye of MEN (Men +2 Int -2) - 2nd Class Transfer -->
+					<item id="4598" min="1" max="1" chance="0.2419" /> <!-- Greater Dye of MEN (Men +2 Wit -2) - 2nd Class Transfer -->
 				</group>
 			</drop>
 			<spoil>
 				<item id="4043" min="1" max="1" chance="5.7836" /> <!-- Asofe -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="20596" level="57" type="Monster" name="Liele Elder" element="EARTH">
 		<parameters>
@@ -7075,7 +7077,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1874.02972214133" hpRegen="6.5" mp="948" mpRegen="2.4" />
 			<attack physical="424.23295" magical="289.69611" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="233.18839" magical="170.63714" />
+			<defence physical="233.18839" magical="170.63714" evasion="10" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -7130,7 +7132,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1928.99015211091" hpRegen="6.5" mp="977.4" mpRegen="2.4" />
 			<attack physical="442.8992" magical="302.44274" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="237.99429" magical="174.1539" />
+			<defence physical="237.99429" magical="174.1539" evasion="10" />
 			<speed>
 				<walk ground="12" />
 				<run ground="12" />
@@ -7159,15 +7161,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>3</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="23" />
-			<height normal="90" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -7197,6 +7195,10 @@
 				<item id="4043" min="1" max="1" chance="9.899" /> <!-- Asofe -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="23" />
+			<height normal="90" />
+		</collision>
 	</npc>
 	<npc id="20598" level="59" type="Monster" name="Satyr Elder" element="EARTH">
 		<parameters>
@@ -7216,7 +7218,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1984.09830322793" hpRegen="6.5" mp="1007" mpRegen="2.4" />
 			<attack physical="461.94387" magical="315.44778" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="242.81593" magical="177.68216" />
+			<defence physical="242.81593" magical="177.68216" evasion="10" />
 			<speed>
 				<walk ground="45" />
 				<run ground="174" />
@@ -7240,15 +7242,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>3</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="14" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -7280,6 +7278,10 @@
 				<item id="4043" min="1" max="1" chance="6.7664" /> <!-- Asofe -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="20599" level="60" type="Monster" name="Elder the Unicorn" element="EARTH">
 		<parameters>
@@ -7299,7 +7301,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2039.28316159136" hpRegen="6.5" mp="1036.8" mpRegen="2.4" />
 			<attack physical="481.34551" magical="328.69659" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="247.65008" magical="181.21958" />
+			<defence physical="247.65008" magical="181.21958" evasion="14" />
 			<speed>
 				<walk ground="46" />
 				<run ground="174" />
@@ -7324,15 +7326,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>3</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="14" />
-			<height normal="30" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -7366,5 +7364,9 @@
 				<item id="4970" min="1" max="1" chance="0.123" /> <!-- Recipe: Arthro Nail (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="30" />
+		</collision>
 	</npc>
 </list>

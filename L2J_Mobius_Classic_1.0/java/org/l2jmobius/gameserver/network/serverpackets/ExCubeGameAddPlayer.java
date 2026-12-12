@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to notify the client that a new player has joined the game world.<br>
+ * It handles the synchronization of {@code Player} data for the connected clients.
  * @author mrTJO
  */
 public class ExCubeGameAddPlayer extends ServerPacket
@@ -30,9 +32,10 @@ public class ExCubeGameAddPlayer extends ServerPacket
 	private final boolean _isRedTeam;
 	
 	/**
-	 * Add Player To Minigame Waiting List
-	 * @param player Player Instance
-	 * @param isRedTeam Is Player from Red Team?
+	 * Adds a {@code Player} to the minigame waiting list.<br>
+	 * This method identifies which team the player belongs to.
+	 * @param player The {@code Player} instance to add.
+	 * @param isRedTeam Set to {@code true} if the player is on the red team, or {@code false} otherwise.
 	 */
 	public ExCubeGameAddPlayer(Player player, boolean isRedTeam)
 	{

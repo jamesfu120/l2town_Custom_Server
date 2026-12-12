@@ -108,8 +108,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>74</magicLevel>
-		<mpConsume>218</mpConsume>
-		<mpInitialConsume>54</mpInitialConsume>
+		<mpConsume>217</mpConsume>
+		<mpInitialConsume>55</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<conditions>
@@ -140,8 +140,8 @@
 		<hitTime>2500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>212</mpConsume>
-		<mpInitialConsume>53</mpInitialConsume>
+		<mpConsume>217</mpConsume>
+		<mpInitialConsume>48</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<conditions>
@@ -1475,8 +1475,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>40</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<targetConditions>
 			<condition name="OpCheckCastRange">
@@ -1504,8 +1503,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>40</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<trait>SHOCK</trait>
 		<targetConditions>
@@ -1539,8 +1537,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>40</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
 		<trait>BLEED</trait>
@@ -1563,8 +1560,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>80</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="OpCheckCastRange">
@@ -1585,8 +1582,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>80</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="OpCheckCastRange">
@@ -1756,8 +1753,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>80</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
 	<skill id="7083" toLevel="1" name="Test - Trap Skill">

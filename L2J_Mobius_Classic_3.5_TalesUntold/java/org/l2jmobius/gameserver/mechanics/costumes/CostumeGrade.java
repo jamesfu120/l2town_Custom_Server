@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.costumes;
 
 /**
+ * Defines the different rarity levels or tiers for costumes.<br>
+ * This enum is used to categorize costumes within the game mechanics.
  * @author JoeAlisson
  */
 public enum CostumeGrade

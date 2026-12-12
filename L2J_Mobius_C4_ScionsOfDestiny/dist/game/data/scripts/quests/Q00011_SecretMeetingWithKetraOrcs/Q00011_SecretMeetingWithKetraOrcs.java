@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Secret Meeting With Ketra Orcs (11)
+ */
 public class Q00011_SecretMeetingWithKetraOrcs extends Quest
 {
 	// NPCs
@@ -58,18 +61,33 @@ public class Q00011_SecretMeetingWithKetraOrcs extends Quest
 		{
 			case "31296-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 74))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31256-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				giveItems(player, MUNITIONS_BOX, 1);
 				st.setCond(2, true);
 				break;
 			}
 			case "31371-02.htm":
 			{
-				takeItems(player, MUNITIONS_BOX, 1);
+				if (!st.isCond(2) || !hasQuestItems(player, MUNITIONS_BOX))
+				{
+					break;
+				}
+				
+				takeItems(player, MUNITIONS_BOX, -1);
 				addExpAndSp(player, 79761, 0);
 				st.exitQuest(false, true);
 				break;

@@ -32,27 +32,52 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Rebalance HP effect implementation.
+ * This class handles the {@code RebalanceHP} skill effect.<br>
+ * It manages the logic for redistributing health points between targets.
  * @author Adry_85, earendil, Brado
  */
 public class RebalanceHP extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code RebalanceHP} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for the effect.
+	 */
 	public RebalanceHP(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.REBALANCE_HP;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the rebalance health effect instantly to all affected targets.<br>
+	 * This method calculates a shared HP percentage for party members and their summons.<br>
+	 * It then adjusts each target's current health based on that shared percentage.
+	 * @param effector The {@code Creature} who casts the skill.
+	 * @param effected The {@code Creature} who is primarily affected by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used to trigger the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -34,14 +34,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SpecialCamera;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * AI for Dr. Chaos boss in Pavel's Ruins.<br>
- * Handles paranoia behavior, cinematic transformation and respawn logic.
- * <ul>
- * <li>Detects players staying near Dr. Chaos and escalates paranoia over time.</li>
- * <li>Triggers a cinematic sequence and spawns the Chaos Golem when he becomes angry.</li>
- * <li>Persists boss state and respawn time using the GrandBossManager table.</li>
- * <li>Handles spawning and despawning of both Dr. Chaos and his Chaos Golem form.</li>
- * </ul>
+ * This class manages the AI behavior for the {@code DrChaos} boss in Pavel's Ruins.<br>
+ * It handles paranoia escalation, cinematic transformations into a Chaos Golem, and respawn logic via {@code GrandBossManager}.<br>
+ * The script also controls the spawning and despawning of both boss forms.
  * @author BazookaRpm
  */
 public class DrChaos extends Script
@@ -89,7 +84,9 @@ public class DrChaos extends Script
 	private int _paranoiaCountdown;
 	
 	/**
-	 * Instantiates the Dr. Chaos AI and restores boss state from persistent storage.
+	 * Initializes the {@code DrChaos} script and registers necessary NPC IDs.<br>
+	 * This constructor sets up spawn and attack identifiers for both boss forms.<br>
+	 * It also checks the current status of the Chaos Golem to handle respawning or transformation logic.
 	 */
 	public DrChaos()
 	{
@@ -109,7 +106,7 @@ public class DrChaos extends Script
 				final long remaining = info.getLong("respawn_time") - System.currentTimeMillis();
 				if (remaining > 0)
 				{
-					startQuestTimer("reset_drchaos", remaining, null, null, false);
+					startScriptTimer("reset_drchaos", remaining, false);
 				}
 				else
 				{
@@ -142,7 +139,7 @@ public class DrChaos extends Script
 				golem.setRunning();
 				
 				_lastGolemAttackTime = System.currentTimeMillis();
-				startQuestTimer("golem_despawn", GOLEM_DESPAWN_CHECK_DELAY_MS, golem, null, true);
+				startScriptTimer("golem_despawn", GOLEM_DESPAWN_CHECK_DELAY_MS, golem, true);
 			}
 			else
 			{
@@ -158,14 +155,15 @@ public class DrChaos extends Script
 	}
 	
 	/**
-	 * Handles scheduled events and quest timers for Dr. Chaos and the Chaos Golem.
-	 * @param event The event name.
-	 * @param npc The NPC associated with the event.
-	 * @param player The player associated with the event.
-	 * @return The HTML text to return, if any.
+	 * Handles specific logic for various boss events.<br>
+	 * This method processes actions like spawning the golem and managing paranoia levels.<br>
+	 * It also handles cinematic camera effects and NPC movement.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
 	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -184,8 +182,8 @@ public class DrChaos extends Script
 					GrandBossManager.getInstance().setStatus(CHAOS_GOLEM_NPC_ID, STATUS_NORMAL);
 					
 					// Cancel the despawn timer associated with the golem.
-					cancelQuestTimer("golem_despawn", chaos, null);
-					cancelQuestTimers("DISTANCE_CHECK");
+					cancelScriptTimer("golem_despawn", chaos);
+					cancelScriptTimers("DISTANCE_CHECK");
 					
 					npc.deleteMe();
 				}
@@ -217,13 +215,13 @@ public class DrChaos extends Script
 			{
 				final GrandBoss golem = (GrandBoss) addSpawn(CHAOS_GOLEM_NPC_ID, CHAOS_GOLEM_SPAWN_LOCATION, false, 0, false);
 				GrandBossManager.getInstance().addBoss(golem);
-				startQuestTimer("DISTANCE_CHECK", DISTANCE_CHECK_DELAY_MS, golem, null, true);
+				startScriptTimer("DISTANCE_CHECK", DISTANCE_CHECK_DELAY_MS, golem, true);
 				golem.broadcastPacket(new SpecialCamera(npc, 30, 200, 20, 6000, 700, 8000, 0, 0, 0, 0, 0));
 				golem.broadcastPacket(new SocialAction(npc.getObjectId(), 1));
 				golem.broadcastPacket(new PlaySound(1, "Rm03_A", 0, 0, 0, 0, 0));
 				
 				_lastGolemAttackTime = System.currentTimeMillis();
-				startQuestTimer("golem_despawn", GOLEM_DESPAWN_CHECK_DELAY_MS, golem, null, true);
+				startScriptTimer("golem_despawn", GOLEM_DESPAWN_CHECK_DELAY_MS, golem, true);
 				
 				npc.deleteMe();
 				break;
@@ -267,7 +265,7 @@ public class DrChaos extends Script
 			{
 				if ((npc == null) || npc.isDead())
 				{
-					cancelQuestTimers("DISTANCE_CHECK");
+					cancelScriptTimers("DISTANCE_CHECK");
 				}
 				else if (npc.calculateDistance2D(npc.getSpawn()) > DISTANCE_CHECK_LIMIT)
 				{
@@ -280,15 +278,15 @@ public class DrChaos extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
 	/**
-	 * Handles first talk interactions, advancing Dr. Chaos paranoia and dialog.
-	 * @param npc The NPC being spoken to.
-	 * @param player The player initiating the conversation.
-	 * @return The HTML dialog content.
+	 * Handles the dialogue sequence when a player first speaks to the NPC.<br>
+	 * It checks the current paranoia level and returns the appropriate HTML message.<br>
+	 * If the countdown reaches zero, it triggers the boss becoming angry.
+	 * @param npc The {@code Npc} instance of Doctor Chaos.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML dialogue or an empty string.
 	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
@@ -320,37 +318,40 @@ public class DrChaos extends Script
 	}
 	
 	/**
-	 * Initializes paranoia countdown and distance checks when Dr. Chaos spawns.
-	 * @param npc The spawned Dr. Chaos NPC.
+	 * Initializes the boss state when it first appears in the world.<br>
+	 * Sets the initial paranoia countdown and starts necessary timers.<br>
+	 * This method prepares the {@code Npc} for its active behavior.
+	 * @param npc The {@code Npc} instance that was just spawned.
 	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		_paranoiaCountdown = PARANOIA_INITIAL_TIME_SECONDS;
 		
-		startQuestTimer("paranoia_activity", PARANOIA_TICK_DELAY_MS, npc, null, true);
+		startScriptTimer("paranoia_activity", PARANOIA_TICK_DELAY_MS, npc, true);
 		
-		cancelQuestTimer("DISTANCE_CHECK", npc, null);
-		startQuestTimer("DISTANCE_CHECK", DISTANCE_CHECK_DELAY_MS, npc, null, true);
+		startScriptTimer("DISTANCE_CHECK", DISTANCE_CHECK_DELAY_MS, npc, true);
 	}
 	
 	/**
-	 * Handles Chaos Golem death, schedules Dr. Chaos respawn and stores respawn time.
-	 * @param npc The Chaos Golem NPC that died.
-	 * @param player The killer player.
-	 * @param isPet True if the killer is a pet.
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method manages boss respawn timers and updates the {@code GrandBossManager}.<br>
+	 * It also cancels active quest timers related to the boss.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
 	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		cancelQuestTimer("golem_despawn", npc, null);
+		cancelScriptTimer("golem_despawn", npc);
 		npc.broadcastSay(ChatType.NPC_GENERAL, "Urggh! You will pay dearly for this insult.");
 		
 		final long respawnTime = (BASE_RESPAWN_HOURS + getRandom(-RANDOM_RESPAWN_VARIATION_HOURS, RANDOM_RESPAWN_VARIATION_HOURS)) * MILLIS_PER_HOUR;
 		
 		final GrandBossManager bossManager = GrandBossManager.getInstance();
 		bossManager.setStatus(CHAOS_GOLEM_NPC_ID, STATUS_DEAD);
-		startQuestTimer("reset_drchaos", respawnTime, null, null, false);
+		startScriptTimer("reset_drchaos", respawnTime, false);
 		
 		StatSet info = bossManager.getStatSet(CHAOS_GOLEM_NPC_ID);
 		if (info == null)
@@ -360,15 +361,16 @@ public class DrChaos extends Script
 		info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 		bossManager.setStatSet(CHAOS_GOLEM_NPC_ID, info);
 		
-		cancelQuestTimers("DISTANCE_CHECK");
+		cancelScriptTimers("DISTANCE_CHECK");
 	}
 	
 	/**
-	 * Handles Chaos Golem attacks, with random taunts during combat and inactivity reset.
-	 * @param npc The Chaos Golem NPC.
-	 * @param victim The attacked player.
-	 * @param damage The inflicted damage.
-	 * @param isPet True if the attacker is a pet.
+	 * Handles the logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * This method updates the last attack time and occasionally triggers random NPC dialogue.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param victim The {@code Player} receiving the damage.
+	 * @param damage The amount of damage dealt to the victim.
+	 * @param isPet Whether the attack was performed by a pet.
 	 */
 	@Override
 	public void onAttack(Npc npc, Player victim, int damage, boolean isPet)
@@ -408,8 +410,11 @@ public class DrChaos extends Script
 	}
 	
 	/**
-	 * Launches the full cinematic sequence and transforms Dr. Chaos into his Chaos Golem form.
-	 * @param npc The Dr. Chaos NPC.
+	 * Triggers the transition when the NPC becomes angry.<br>
+	 * Updates the {@code GrandBossManager} status to {@code STATUS_CRAZY}.<br>
+	 * Cancels the paranoia quest timer and moves the {@code Npc} to a specific location.<br>
+	 * Plays a dialogue message and starts several new quest timers.
+	 * @param npc The {@code Npc} instance that is becoming angry.
 	 */
 	private void crazyMidgetBecomesAngry(Npc npc)
 	{
@@ -417,19 +422,24 @@ public class DrChaos extends Script
 		{
 			GrandBossManager.getInstance().setStatus(CHAOS_GOLEM_NPC_ID, STATUS_CRAZY);
 			
-			cancelQuestTimer("paranoia_activity", npc, null);
+			cancelScriptTimer("paranoia_activity", npc);
 			
 			npc.getAI().setIntentionMoveTo(CHAOS_BOX_LOCATION);
 			npc.broadcastSay(ChatType.NPC_GENERAL, "Fools! Why haven't you fled yet? Prepare to learn a lesson!");
 			
-			startQuestTimer("1", 2000, npc, null, false);
-			startQuestTimer("2", 4000, npc, null, false);
-			startQuestTimer("3", 6500, npc, null, false);
-			startQuestTimer("4", 12500, npc, null, false);
-			startQuestTimer("5", 17000, npc, null, false);
+			startScriptTimer("1", 2000, npc, false);
+			startScriptTimer("2", 4000, npc, false);
+			startScriptTimer("3", 6500, npc, false);
+			startScriptTimer("4", 12500, npc, false);
+			startScriptTimer("5", 17000, npc, false);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code DrChaos} script.<br>
+	 * It initializes a new instance of the {@code DrChaos} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DrChaos();

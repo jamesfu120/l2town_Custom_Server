@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated to reset player's current charges.
+ * This task is responsible for resetting the current charges of a {@code Player}.<br>
+ * It ensures that the player's charge count is returned to its default state.
  * @author UnAfraid
  */
 public class ResetChargesTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new task to reset the charges of a specific player.<br>
+	 * This constructor initializes the task with the target {@code Player}.
+	 * @param player The {@code Player} whose charges will be reset.
+	 */
 	public ResetChargesTask(Player player)
 	{
 		_player = player;

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to Game Masters to display detailed information about a character.<br>
+ * It contains data such as attributes, appearance, and experience for the target {@code Player}.
  * @author Mobius
  */
 public class GMViewCharacterInfo extends ServerPacket
@@ -41,6 +43,12 @@ public class GMViewCharacterInfo extends ServerPacket
 	private final int _flyWalkSpd;
 	private final double _moveMultiplier;
 	
+	/**
+	 * Creates a new {@code GMViewCharacterInfo} packet for a specific player.<br>
+	 * This constructor calculates the movement speeds based on the player's current stats.<br>
+	 * It adjusts the values using the player's movement speed multiplier.
+	 * @param player The {@code Player} object used to gather character data.
+	 */
 	public GMViewCharacterInfo(Player player)
 	{
 		_player = player;
@@ -49,8 +57,9 @@ public class GMViewCharacterInfo extends ServerPacket
 		_walkSpd = (int) Math.round(player.getWalkSpeed() / _moveMultiplier);
 		_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / _moveMultiplier);
 		_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = player.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = player.isFlying() ? _walkSpd : 0;
+		final boolean isFlying = player.isFlying();
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 	}
 	
 	@Override
@@ -90,30 +99,15 @@ public class GMViewCharacterInfo extends ServerPacket
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_RFINGER));
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_LFINGER));
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_HEAD));
-		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_RHAND));
+		final int paperdollRhand = _player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_RHAND);
+		buffer.writeInt(paperdollRhand);
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_LHAND));
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_GLOVES));
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_CHEST));
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_LEGS));
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_FEET));
 		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_CLOAK));
-		buffer.writeInt(_player.getInventory().getPaperdollObjectId(Inventory.PAPERDOLL_RHAND));
-		
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_UNDER));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_REAR));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_LEAR));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_NECK));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_RFINGER));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_LFINGER));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_HEAD));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_RHAND));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_LHAND));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_GLOVES));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_CHEST));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_LEGS));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_FEET));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_CLOAK));
-		buffer.writeInt(_player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_RHAND));
+		buffer.writeInt(paperdollRhand);
 		
 		buffer.writeInt((int) _player.getPAtk(null));
 		buffer.writeInt((int) _player.getPAtkSpd());

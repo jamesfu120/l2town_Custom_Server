@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify that a fishing action has ended.<br>
+ * It handles the completion of the fishing process for a {@code Player}.
  * @author -Wooden-
  */
 public class ExFishingEnd extends ServerPacket
@@ -30,6 +32,12 @@ public class ExFishingEnd extends ServerPacket
 	private final boolean _win;
 	private final Creature _creature;
 	
+	/**
+	 * This packet handles the end of an exceptional fishing event.<br>
+	 * It informs the client whether the player won or lost.
+	 * @param win The result of the fishing event, either {@code true} or {@code false}.
+	 * @param character The {@code Player} who participated in the event.
+	 */
 	public ExFishingEnd(boolean win, Player character)
 	{
 		_win = win;

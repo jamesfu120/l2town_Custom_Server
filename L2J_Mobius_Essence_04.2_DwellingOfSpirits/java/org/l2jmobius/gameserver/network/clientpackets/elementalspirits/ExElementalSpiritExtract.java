@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritExtract;
 
 /**
+ * Handles the client request to extract an {@code ElementalSpirit}.<br>
+ * This packet processes the extraction logic and sends the corresponding server response.<br>
+ * It interacts with the player's current spirit data and item processing.
  * @author JoeAlisson
  */
 public class ExElementalSpiritExtract extends ClientPacket
@@ -65,9 +68,10 @@ public class ExElementalSpiritExtract extends ClientPacket
 		if (canExtract)
 		{
 			final int amount = spirit.getExtractAmount();
-			player.sendPacket(new SystemMessage(SystemMessageId.EXTRACTED_S1_S2_SUCCESSFULLY).addItemName(spirit.getExtractItem()).addInt(amount));
+			final int extractItem = spirit.getExtractItem();
+			player.sendPacket(new SystemMessage(SystemMessageId.EXTRACTED_S1_S2_SUCCESSFULLY).addItemName(extractItem).addInt(amount));
 			spirit.reduceLevel();
-			player.addItem(ItemProcessType.REWARD, spirit.getExtractItem(), amount, player, true);
+			player.addItem(ItemProcessType.REWARD, extractItem, amount, player, true);
 			
 			final UserInfo userInfo = new UserInfo(player);
 			userInfo.addComponentType(UserInfoType.ATT_SPIRITS);
@@ -77,6 +81,14 @@ public class ExElementalSpiritExtract extends ClientPacket
 		player.sendPacket(new ElementalSpiritExtract(player, _type, canExtract));
 	}
 	
+	/**
+	 * Verifies if the player meets all requirements to extract an elemental spirit.<br>
+	 * This checks the spirit level, inventory space, and current player state.<br>
+	 * It also validates if the player has enough currency for the extraction fee.
+	 * @param player The {@code Player} attempting the action.
+	 * @param spirit The {@code ElementalSpirit} to be processed.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	private boolean checkConditions(Player player, ElementalSpirit spirit)
 	{
 		if ((spirit.getLevel() < 2) || (spirit.getExtractAmount() < 1))

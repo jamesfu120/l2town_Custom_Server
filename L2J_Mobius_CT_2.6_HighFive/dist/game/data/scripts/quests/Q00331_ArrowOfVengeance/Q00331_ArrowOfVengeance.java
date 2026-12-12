@@ -1,34 +1,39 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00331_ArrowOfVengeance;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Arrow for Vengeance (331)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00331_ArrowOfVengeance extends Quest
 {
@@ -41,12 +46,15 @@ public class Q00331_ArrowOfVengeance extends Quest
 	private static final int WYRMS_TOOTH = 1454;
 	
 	// Monster
+	private static final int HARPY = 20145;
+	private static final int MEDUSA = 20158;
+	private static final int WYRM = 20176;
 	private static final Map<Integer, Integer> MONSTERS = new HashMap<>();
 	static
 	{
-		MONSTERS.put(20145, 59); // Harpy
-		MONSTERS.put(20158, 61); // Medusa
-		MONSTERS.put(20176, 60); // Wyrm
+		MONSTERS.put(HARPY, 59);
+		MONSTERS.put(MEDUSA, 61);
+		MONSTERS.put(WYRM, 60);
 	}
 	
 	// Misc
@@ -70,28 +78,33 @@ public class Q00331_ArrowOfVengeance extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (event)
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "beltkem_q0331_03.htm":
 			{
-				case "30125-03.htm":
+				if (qs.isCreated())
 				{
 					qs.startQuest();
 					htmltext = event;
-					break;
 				}
-				case "30125-06.html":
-				{
-					qs.exitQuest(true, true);
-					htmltext = event;
-					break;
-				}
-				case "30125-07.html":
-				{
-					htmltext = event;
-					break;
-				}
+				break;
+			}
+			case "beltkem_q0331_06.html":
+			{
+				qs.exitQuest(true, true);
+				htmltext = event;
+				break;
+			}
+			case "beltkem_q0331_07.html":
+			{
+				htmltext = event;
+				break;
 			}
 		}
 		
@@ -102,62 +115,64 @@ public class Q00331_ArrowOfVengeance extends Quest
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = player.getLevel() < MIN_LEVEL ? "30125-01.htm" : "30125-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				final long harpyFeathers = getQuestItemsCount(player, HARPY_FEATHER);
-				final long medusaVenoms = getQuestItemsCount(player, MEDUSA_VENOM);
-				final long wyrmsTeeth = getQuestItemsCount(player, WYRMS_TOOTH);
-				if ((harpyFeathers + medusaVenoms + wyrmsTeeth) > 0)
-				{
-					giveAdena(player, ((harpyFeathers * HARPY_FEATHER_ADENA) + (medusaVenoms * MEDUSA_VENOM_ADENA) + (wyrmsTeeth * WYRMS_TOOTH_ADENA) + ((harpyFeathers + medusaVenoms + wyrmsTeeth) >= BONUS_COUNT ? BONUS : 0)), true);
-					takeItems(player, -1, HARPY_FEATHER, MEDUSA_VENOM, WYRMS_TOOTH);
-					htmltext = "30125-05.html";
-				}
-				else
-				{
-					htmltext = "30125-04.html";
-				}
-				break;
-			}
+			return player.getLevel() < MIN_LEVEL ? "beltkem_q0331_01.htm" : "beltkem_q0331_02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final long harpyFeathers = getQuestItemsCount(player, HARPY_FEATHER);
+		final long medusaVenoms = getQuestItemsCount(player, MEDUSA_VENOM);
+		final long wyrmsTeeth = getQuestItemsCount(player, WYRMS_TOOTH);
+		final long total = harpyFeathers + medusaVenoms + wyrmsTeeth;
+		if (total == 0)
+		{
+			return "beltkem_q0331_04.html";
+		}
+		
+		giveAdena(player, ((harpyFeathers * HARPY_FEATHER_ADENA) + (medusaVenoms * MEDUSA_VENOM_ADENA) + (wyrmsTeeth * WYRMS_TOOTH_ADENA) + ((total >= BONUS_COUNT) ? BONUS : 0)), true);
+		takeItems(player, -1, HARPY_FEATHER, MEDUSA_VENOM, WYRMS_TOOTH);
+		return "beltkem_q0331_05.html";
 	}
 	
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && (getRandom(100) < MONSTERS.get(npc.getId())))
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
 		{
-			switch (npc.getId())
-			{
-				case 20145:
-				{
-					giveItems(player, HARPY_FEATHER, 1);
-					break;
-				}
-				case 20158:
-				{
-					giveItems(player, MEDUSA_VENOM, 1);
-					break;
-				}
-				case 20176:
-				{
-					giveItems(player, WYRMS_TOOTH, 1);
-					break;
-				}
-			}
-			
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
 		}
+		
+		final int npcId = npc.getId();
+		if (getRandom(100) >= MONSTERS.get(npcId))
+		{
+			return;
+		}
+		
+		switch (npcId)
+		{
+			case HARPY:
+			{
+				giveItems(player, HARPY_FEATHER, 1);
+				break;
+			}
+			case MEDUSA:
+			{
+				giveItems(player, MEDUSA_VENOM, 1);
+				break;
+			}
+			case WYRM:
+			{
+				giveItems(player, WYRMS_TOOTH, 1);
+				break;
+			}
+		}
+		
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

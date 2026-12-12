@@ -32,6 +32,10 @@ import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles a request from the client to move a player to a specific {@code Location}.<br>
+ * This packet processes movement logic and validates the destination coordinates.
+ */
 public class MoveToLocation extends ClientPacket
 {
 	private int _targetX;
@@ -92,9 +96,10 @@ public class MoveToLocation extends ClientPacket
 		}
 		
 		// Check for possible door logout and move over exploit. Also checked at ValidatePosition.
-		if (DoorData.getInstance().checkIfDoorsBetween(player.getLastServerPosition(), player.getLocation(), player.getInstanceId()))
+		final Location lastServerPosition = player.getLastServerPosition();
+		if (DoorData.getInstance().checkIfDoorsBetween(lastServerPosition, player.getLocation(), player.getInstanceWorld()))
 		{
-			player.stopMove(player.getLastServerPosition());
+			player.stopMove(lastServerPosition);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
@@ -120,15 +125,17 @@ public class MoveToLocation extends ClientPacket
 				return;
 			}
 			
-			final int dx = _originX - player.getX();
-			final int dy = _originY - player.getY();
+			final int playerX = player.getX();
+			final int playerY = player.getY();
+			final int dx = _originX - playerX;
+			final int dy = _originY - playerY;
 			if (((dx * dx) + (dy * dy)) < 1000000) // 1000 distance ^2
 			{
 				player.setSyncedXYZ(_originX, _originY, _originZ);
 			}
 			
 			player.setCursorKeyMovement(true);
-			player.setLastServerPosition(player.getX(), player.getY(), player.getZ());
+			player.setLastServerPosition(playerX, playerY, player.getZ());
 		}
 		
 		final int teleMode = player.getTeleMode();

@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Monsters.GemDragon;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -46,7 +45,8 @@ import quests.Q10553_WhatMattersMoreThanAbility.Q10553_WhatMattersMoreThanAbilit
 import quests.Q10555_ChargeAtAntharas.Q10555_ChargeAtAntharas;
 
 /**
- * Gem Dragon AI
+ * This class defines the artificial intelligence behavior for the {@code GemDragon} monster.<br>
+ * It handles specific actions and logic for this creature within its respective instance.
  * @author Kazumi
  */
 public final class GemDragon extends Script
@@ -63,6 +63,11 @@ public final class GemDragon extends Script
 	private static final SkillHolder BALTHUS_KNIGHT_YOKE = new SkillHolder(32167, 1);
 	private static final SkillHolder BALTHUS_KNIGHT_YOKE_RELEASE = new SkillHolder(32168, 1);
 	
+	/**
+	 * Initializes the {@code GemDragon} monster configuration.<br>
+	 * This constructor registers the required attack and spawn IDs.<br>
+	 * It also sets up the kill IDs for specific boss encounters.
+	 */
 	public GemDragon()
 	{
 		addAttackId(GEM_DRAGON);
@@ -70,6 +75,29 @@ public final class GemDragon extends Script
 		addKillId(GEM_DRAGON_ANTHARAS);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CONTINUE_GEM_DRAGON":
+			{
+				ScriptManager.getInstance().getScript(AntharasNest.class.getSimpleName()).onEvent("continueGemDragonsAttack", npc, player);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * It checks if the attacker is using a specific skill.<br>
+	 * If no skill is used but the NPC is affected, it shows a message to the {@code Player}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, which may be {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -79,6 +107,14 @@ public final class GemDragon extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It checks if the player has completed specific quest conditions.<br>
+	 * If requirements are met, it schedules a delayed event for the {@code AntharasNest} instance.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill occurred via a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -90,16 +126,20 @@ public final class GemDragon extends Script
 				final Quest instance = ScriptManager.getInstance().getScript(AntharasNest.class.getSimpleName());
 				if (instance != null)
 				{
-					ThreadPool.schedule(() ->
-					{
-						instance.onEvent("continueGemDragonsAttack", npc, killer);
-					}, 4000); // 4 sec
-					
+					// Four seconds before the nest continues the Gem Dragon attack.
+					startScriptTimer("CONTINUE_GEM_DRAGON", 4000L, npc, killer);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles damage received by a creature.<br>
+	 * This method checks for specific quest conditions and skill effects.<br>
+	 * It can modify the resulting damage or trigger special actions.
+	 * @param event The {@code OnCreatureDamageReceived} event containing details about the attack.
+	 * @return A {@code DamageReturn} object with modified values, or {@code null} if no changes occur.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DAMAGE_RECEIVED)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(GEM_DRAGON)
@@ -140,6 +180,12 @@ public final class GemDragon extends Script
 		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors based on the NPC ID and instance type.<br>
+	 * For example, it can trigger skills or set attack targets.
+	 * @param npc The {@code Npc} that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -168,6 +214,11 @@ public final class GemDragon extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code GemDragon} class.<br>
+	 * It initializes a new instance of the {@code GemDragon} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GemDragon();

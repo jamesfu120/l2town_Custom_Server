@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00161_FruitOfTheMotherTree;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Fruit of the Mother Tree (161)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00161_FruitOfTheMotherTree extends Quest
 {
@@ -57,27 +61,14 @@ public class Q00161_FruitOfTheMotherTree extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
-		switch (event)
+		if (event.equals("andellria_q0312_04.htm"))
 		{
-			case "30362-04.htm":
-			{
-				qs.startQuest();
-				giveItems(player, ANDELLRIAS_LETTER, 1);
-				break;
-			}
-			case "30371-03.html":
-			{
-				break;
-			}
-			default:
-			{
-				htmltext = null;
-				break;
-			}
+			qs.startQuest();
+			giveItems(player, ANDELLRIAS_LETTER, 1);
+			return event;
 		}
 		
-		return htmltext;
+		return event.equals("thalya_q0312_03.html") ? event : null;
 	}
 	
 	@Override
@@ -85,56 +76,48 @@ public class Q00161_FruitOfTheMotherTree extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (npc.getId() == THALIA)
 		{
-			case ANDELLIA:
+			if (qs.isCond(1) && hasQuestItems(player, ANDELLRIAS_LETTER))
 			{
-				switch (qs.getState())
+				takeItems(player, ANDELLRIAS_LETTER, -1);
+				giveItems(player, MOTHERTREE_FRUIT, 1);
+				qs.setCond(2, true);
+				htmltext = "thalya_q0312_01.html";
+			}
+			else if (qs.isCond(2) && hasQuestItems(player, MOTHERTREE_FRUIT))
+			{
+				htmltext = "thalya_q0312_02.html";
+			}
+			
+			return htmltext;
+		}
+		
+		switch (qs.getState())
+		{
+			case State.CREATED:
+			{
+				htmltext = (player.getRace() == Race.ELF) ? (player.getLevel() >= MIN_LEVEL) ? "andellria_q0312_03.htm" : "andellria_q0312_02.htm" : "andellria_q0312_00.htm";
+				break;
+			}
+			case State.STARTED:
+			{
+				if (qs.isCond(1))
 				{
-					case State.CREATED:
-					{
-						htmltext = (player.getRace() == Race.ELF) ? (player.getLevel() >= MIN_LEVEL) ? "30362-03.htm" : "30362-02.htm" : "30362-01.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						if (qs.isCond(1))
-						{
-							htmltext = "30362-05.html";
-						}
-						else if (qs.isCond(2) && hasQuestItems(player, MOTHERTREE_FRUIT))
-						{
-							giveAdena(player, 1000, true);
-							addExpAndSp(player, 1000, 0);
-							qs.exitQuest(false, true);
-							htmltext = "30362-06.html";
-						}
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = getAlreadyCompletedMsg(player);
-						break;
-					}
+					htmltext = "andellria_q0312_05.html";
+				}
+				else if (qs.isCond(2) && hasQuestItems(player, MOTHERTREE_FRUIT))
+				{
+					giveAdena(player, 1000, true);
+					addExpAndSp(player, 1000, 0);
+					qs.exitQuest(false, true);
+					htmltext = "andellria_q0312_06.html";
 				}
 				break;
 			}
-			case THALIA:
+			case State.COMPLETED:
 			{
-				if (qs.isStarted())
-				{
-					if (qs.isCond(1) && hasQuestItems(player, ANDELLRIAS_LETTER))
-					{
-						takeItems(player, ANDELLRIAS_LETTER, -1);
-						giveItems(player, MOTHERTREE_FRUIT, 1);
-						qs.setCond(2, true);
-						htmltext = "30371-01.html";
-					}
-					else if (qs.isCond(2) && hasQuestItems(player, MOTHERTREE_FRUIT))
-					{
-						htmltext = "30371-02.html";
-					}
-				}
+				htmltext = getAlreadyCompletedMsg(player);
 				break;
 			}
 		}

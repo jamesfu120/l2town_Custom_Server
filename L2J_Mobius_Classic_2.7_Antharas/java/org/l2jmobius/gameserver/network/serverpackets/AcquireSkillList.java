@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of skills that can be acquired.<br>
+ * It contains data necessary for the client to display available skill options.
  * @author Mobius
  */
 public class AcquireSkillList extends ServerPacket
@@ -42,6 +44,12 @@ public class AcquireSkillList extends ServerPacket
 	private Player _player;
 	private Collection<SkillLearn> _learnable;
 	
+	/**
+	 * Creates a new {@code AcquireSkillList} packet for a specific player.<br>
+	 * This method determines which skills the player can currently learn.<br>
+	 * It checks if the player is transformed or has restricted class changes.
+	 * @param player The {@code Player} object to fetch skills for.
+	 */
 	public AcquireSkillList(Player player)
 	{
 		if (!player.isSubclassLocked()) // Changing class.
@@ -72,12 +80,13 @@ public class AcquireSkillList extends ServerPacket
 		buffer.writeShort(_learnable.size());
 		for (SkillLearn skill : _learnable)
 		{
-			buffer.writeInt(skill.getSkillId());
+			final int skillId = skill.getSkillId();
+			buffer.writeInt(skillId);
 			buffer.writeShort(skill.getSkillLevel()); // Main writeD, Classic writeH.
 			buffer.writeLong(skill.getLevelUpSp());
 			buffer.writeByte(skill.getGetLevel());
 			buffer.writeByte(0); // Skill dual class level.
-			buffer.writeByte(_player.getKnownSkill(skill.getSkillId()) == null);
+			buffer.writeByte(_player.getKnownSkill(skillId) == null);
 			
 			buffer.writeByte(skill.getRequiredItems().size());
 			for (ItemHolder item : skill.getRequiredItems())

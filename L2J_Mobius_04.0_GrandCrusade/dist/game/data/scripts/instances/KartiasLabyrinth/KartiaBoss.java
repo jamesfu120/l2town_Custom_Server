@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kartia Boss AI.
+ * This class handles the artificial intelligence for the {@code KartiaBoss} entity.<br>
+ * It defines the behaviors and logic for this boss within the {@code KartiasLabyrinth} instance.
  * @author flanagak
  */
 public class KartiaBoss extends Script
@@ -58,6 +59,10 @@ public class KartiaBoss extends Script
 	private static final int FIGHTER_GROUP_95 = 19235;
 	private static final int MAGE_GROUP_95 = 19236;
 	
+	/**
+	 * Private constructor for the {@code KartiaBoss} class.<br>
+	 * It initializes the boss spawn IDs and registers event listeners.
+	 */
 	private KartiaBoss()
 	{
 		addSpawnId(BOSSES);
@@ -65,14 +70,26 @@ public class KartiaBoss extends Script
 		setCreatureAttackedId(this::onCreatureAttacked, BOSSES);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It initializes the repeating timers for the NPC.
+	 * @param npc The {@code Npc} instance that was just created.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		getTimers().addRepeatingTimer("NPC_SAY", 20000, npc, null);
+		startScriptTimer("NPC_SAY", 20000, npc, true);
 	}
 	
+	/**
+	 * Handles periodic timer events for the boss.<br>
+	 * This method checks if specific conditions are met to trigger actions like dialogue.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that owns this script.
+	 * @param player The {@code Player} instance involved in the interaction.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_SAY") && npc.isTargetable())
 		{
@@ -80,13 +97,25 @@ public class KartiaBoss extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is killed.<br>
+	 * This method triggers a specific shout and cancels timers for the target NPC.
+	 * @param event The {@code OnCreatureDeath} event containing the target information.
+	 */
 	public void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
 		npc.broadcastSay(ChatType.NPC_SHOUT, NpcStringId.NO_HOW_COULD_THIS_BE_I_CAN_T_GO_BACK_TO_NIHIL_LIKE_THIS);
-		getTimers().cancelTimersOf(npc);
+		cancelScriptTimersOf(npc);
 	}
 	
+	/**
+	 * Handles logic when a creature is attacked.<br>
+	 * This method checks the health of the target {@code Npc}.<br>
+	 * It spawns minions at specific health thresholds.<br>
+	 * It uses script values to ensure minions only spawn once per phase.
+	 * @param event The {@code OnCreatureAttacked} event containing the target information.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final Npc npc = event.getTarget().asNpc();
@@ -107,6 +136,12 @@ public class KartiaBoss extends Script
 		}
 	}
 	
+	/**
+	 * Spawns minions based on the boss level and party type.<br>
+	 * It checks the {@code cartia_level} and {@code party_type} parameters.<br>
+	 * The method adds three fighters and three mages if both types are valid.
+	 * @param npc The {@code Npc} instance used to determine spawn parameters.
+	 */
 	public void spawnMinions(Npc npc)
 	{
 		final StatSet param = npc.getParameters();
@@ -138,14 +173,20 @@ public class KartiaBoss extends Script
 		
 		if ((fighter > 0) && (mage > 0))
 		{
+			final int npcInstanceId = npc.getInstanceId();
 			for (int i = 0; i < 3; i++)
 			{
-				addSpawn(fighter, npc, true, 0, false, npc.getInstanceId());
-				addSpawn(mage, npc, true, 0, false, npc.getInstanceId());
+				addSpawn(fighter, npc, true, 0, false, npcInstanceId);
+				addSpawn(mage, npc, true, 0, false, npcInstanceId);
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code KartiaBoss} class.<br>
+	 * It initializes a new instance of the boss script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KartiaBoss();

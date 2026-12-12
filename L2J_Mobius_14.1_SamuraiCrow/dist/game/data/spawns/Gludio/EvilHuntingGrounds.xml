@@ -1,42 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_01" minZ="-3832" maxZ="-3032">
+				<node x="-20928" y="98480" />
+				<node x="-15540" y="98376" />
+				<node x="-17040" y="102480" />
+				<node x="-19416" y="101496" />
+			</territory>
+		</territories>
+		<npc id="20028" count="5" respawnTime="30sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_02" minZ="-3632" maxZ="-2232">
+				<node x="-15440" y="98408" />
+				<node x="-12488" y="98384" />
+				<node x="-13264" y="102632" />
+				<node x="-16636" y="101676" />
+			</territory>
+		</territories>
+		<npc id="20028" count="4" respawnTime="30sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_04" minZ="-3796" maxZ="-2296">
+				<node x="-7564" y="116652" />
+				<node x="-2776" y="115216" />
+				<node x="-5656" y="121756" />
+				<node x="-6296" y="121904" />
+			</territory>
+		</territories>
+		<npc id="20358" count="2" respawnTime="30sec" /> <!-- Ratman Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_06" minZ="-3916" maxZ="-2516">
+				<node x="-6888" y="102688" />
+				<node x="-5968" y="101288" />
+				<node x="-3816" y="100204" />
+				<node x="-192" y="102464" />
+				<node x="-196" y="103664" />
+				<node x="-5328" y="104428" />
+			</territory>
+		</territories>
+		<npc id="20358" count="7" respawnTime="30sec" /> <!-- Ratman Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_07" minZ="-4064" maxZ="-2564">
+				<node x="-5264" y="104808" />
+				<node x="-316" y="103952" />
+				<node x="-380" y="108424" />
+				<node x="-6756" y="108288" />
+			</territory>
+		</territories>
+		<npc id="20358" count="5" respawnTime="30sec" /> <!-- Ratman Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_08" minZ="-3972" maxZ="-2472">
+				<node x="-6760" y="108756" />
+				<node x="-560" y="108744" />
+				<node x="-548" y="114180" />
+				<node x="-7600" y="116580" />
+				<node x="-8472" y="114620" />
+			</territory>
+		</territories>
+		<npc id="20358" count="12" respawnTime="30sec" /> <!-- Ratman Hunter -->
+	</spawn>
 	<spawn name="EvilHuntingGrounds">
 		<group>
-			<npc id="20028" x="-13341" y="99494" z="-3072" heading="15093" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20028" x="-14152" y="101352" z="-2704" heading="6065" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20028" x="-15817" y="98991" z="-3304" heading="24492" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20028" x="-14634" y="99044" z="-3208" heading="52220" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20028" x="-14914" y="100759" z="-2824" heading="8850" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20028" x="-17834" y="98497" z="-3560" heading="22982" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20028" x="-18956" y="100009" z="-3664" heading="24575" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20028" x="-19494" y="100753" z="-3640" heading="49972" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20028" x="-20286" y="98688" z="-3712" heading="2379" respawnTime="60sec" /> <!-- Pincher -->
-			<npc id="20358" x="-6920" y="118010" z="-3272" heading="34223" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-6854" y="118670" z="-3296" heading="43350" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-7552" y="114267" z="-3432" heading="15005" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-5217" y="113580" z="-3344" heading="24667" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-2336" y="114292" z="-3568" heading="36726" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-4614" y="111303" z="-3336" heading="24944" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-6287" y="110422" z="-3184" heading="41299" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-1487" y="110535" z="-3680" heading="52276" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-2046" y="111484" z="-3648" heading="45135" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-964" y="110414" z="-3704" heading="57137" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-1651" y="112481" z="-3704" heading="38613" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-3192" y="110266" z="-3440" heading="18570" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-864" y="109955" z="-3680" heading="26016" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-1209" y="109764" z="-3680" heading="55154" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-1509" y="106983" z="-3608" heading="56424" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-4982" y="106046" z="-3040" heading="5808" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-2169" y="105385" z="-3504" heading="51876" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-3080" y="105749" z="-3344" heading="32796" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-5629" y="104031" z="-2928" heading="39735" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-5062" y="102993" z="-3096" heading="5938" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-2241" y="103104" z="-3544" heading="21131" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-1890" y="103702" z="-3568" heading="11897" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-1538" y="103061" z="-3624" heading="54589" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-1093" y="104426" z="-3656" heading="42345" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-4519" y="101478" z="-3328" heading="49162" respawnTime="60sec" /> <!-- Ratman Hunter -->
-			<npc id="20358" x="-2285" y="102038" z="-3592" heading="36435" respawnTime="60sec" /> <!-- Ratman Hunter -->
 			<npc id="27528" x="-4091" y="117129" z="-3344" heading="11873" respawnTime="60sec" /> <!-- Skeleton Warrior - Quest Monster -->
 			<npc id="27528" x="-4461" y="116953" z="-3344" heading="25467" respawnTime="60sec" /> <!-- Skeleton Warrior - Quest Monster -->
 			<npc id="27528" x="-5041" y="117306" z="-3344" heading="19209" respawnTime="60sec" /> <!-- Skeleton Warrior - Quest Monster -->

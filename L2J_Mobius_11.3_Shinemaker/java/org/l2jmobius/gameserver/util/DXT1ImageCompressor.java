@@ -30,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.captcha.TextureBlock;
 import org.l2jmobius.gameserver.mechanics.captcha.TextureBlock.ARGB;
 
 /**
- * https://docs.microsoft.com/pt-br/windows/desktop/direct3d10/d3d10-graphics-programming-guide-resources-block-compression#compression-algorithms http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.215.7942&rep=rep1&type=pdf
+ * Compresses images into the DXT1 texture format.
  * @author JoeAlisson
  */
 public class DXT1ImageCompressor
@@ -48,6 +48,11 @@ public class DXT1ImageCompressor
 	private static final int DXT1 = 0X31545844;
 	private static final int PIXEL_FORMAT_SIZE = 32;
 	
+	/**
+	 * Compresses the given image into a DXT1-format byte array.
+	 * @param image the image to compress
+	 * @return the compressed DXT1 data
+	 */
 	public byte[] compress(BufferedImage image)
 	{
 		final int height = image.getHeight();
@@ -77,6 +82,11 @@ public class DXT1ImageCompressor
 		return buffer.array();
 	}
 	
+	/**
+	 * Computes the encoded per-pixel palette color indices for the block.
+	 * @param block the block holding pixels and palette
+	 * @return the packed color indices
+	 */
 	private int computColorIndexes(TextureBlock block)
 	{
 		final ARGB[] palette = block.getPalette();
@@ -112,11 +122,22 @@ public class DXT1ImageCompressor
 	/*
 	 * return 1 if a > b, 0 otherwise
 	 */
+	/**
+	 * Returns 1 if the first value is greater than the second, otherwise 0.
+	 * @param a the first value
+	 * @param b the second value
+	 * @return 1 if {@code a > b}, otherwise 0
+	 */
 	private int compare(int a, int b)
 	{
 		return (b - a) >>> 31;
 	}
 	
+	/**
+	 * Writes the DXT1 DDS file header for the given image into the buffer.
+	 * @param image the source image supplying the dimensions
+	 * @param buffer the destination buffer
+	 */
 	private void writeHeader(BufferedImage image, ByteBuffer buffer)
 	{
 		buffer.putInt(DDS);
@@ -147,6 +168,14 @@ public class DXT1ImageCompressor
 		buffer.putInt(0); // Reserved 2 not used
 	}
 	
+	/**
+	 * Extracts a 4x4 pixel region from the image into the texture block, clamping at image edges.
+	 * @param image the source image
+	 * @param x the starting x-coordinate
+	 * @param y the starting y-coordinate
+	 * @param buffer the scratch array for pixel data
+	 * @param block the block receiving the extracted pixels
+	 */
 	private void extractBlock(BufferedImage image, int x, int y, int[] buffer, TextureBlock block)
 	{
 		final int blockWidth = Math.min(image.getWidth() - x, 4);

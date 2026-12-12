@@ -44,14 +44,9 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.serverpackets.ShortcutRegister;
 
 /**
- * Manages initial shortcut and macro configurations for new player characters.<br>
- * Loads configuration data from XML files and provides shortcuts based on player class.
- * <ul>
- * <li>Class-specific shortcut configurations for different player classes.</li>
- * <li>Global shortcut settings available to all players.</li>
- * <li>Macro preset definitions with commands and parameters.</li>
- * <li>Automatic shortcut registration for skills, items, and macros.</li>
- * </ul>
+ * Manages the initial shortcut and macro configurations for new player characters.<br>
+ * This class loads configuration data from XML files to provide class-specific and global shortcuts.<br>
+ * It handles automatic registration for skills, items, and macros based on the {@code PlayerClass}.
  * @author Zoey76, Mobius
  */
 public class InitialShortcutData implements IXmlReader
@@ -65,11 +60,20 @@ public class InitialShortcutData implements IXmlReader
 	// Macro Configuration.
 	private final Map<Integer, Macro> _macroPresets = new HashMap<>();
 	
+	/**
+	 * Initializes the shortcut data by loading configurations.<br>
+	 * This constructor calls the {@code load()} method to prepare the data.
+	 */
 	protected InitialShortcutData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the initial configuration data from XML files.<br>
+	 * This method clears existing data and parses the required datapacks.<br>
+	 * It populates global shortcuts, class-specific shortcuts, and macro presets.
+	 */
 	@Override
 	public void load()
 	{
@@ -78,11 +82,18 @@ public class InitialShortcutData implements IXmlReader
 		
 		parseDatapackFile("data/stats/players/initialShortcuts.xml");
 		
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _initialGlobalShortcutList.size() + " initial global shortcut data.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _initialShortcutData.size() + " initial shortcut data.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _macroPresets.size() + " macro presets.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _initialGlobalShortcutList.size() + " initial global shortcut data.");
+		LOGGER.info(simpleName + ": Loaded " + _initialShortcutData.size() + " initial shortcut data.");
+		LOGGER.info(simpleName + ": Loaded " + _macroPresets.size() + " macro presets.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load shortcut and macro data.<br>
+	 * This method reads XML nodes to populate global shortcuts, class-specific shortcuts, and macro presets.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} associated with the loaded configuration.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -213,9 +224,10 @@ public class InitialShortcutData implements IXmlReader
 	}
 	
 	/**
-	 * Registers all available shortcuts for the specified player including global and class-specific shortcuts.<br>
-	 * Validates item availability, skill knowledge, and macro definitions before registration.
-	 * @param player the {@link Player} for whom to register the shortcuts.
+	 * Registers all global and class-specific shortcuts for a given player.<br>
+	 * This method checks if the required items, skills, or macros exist before registration.<br>
+	 * It sends a {@code ShortcutRegister} packet to the client for each valid shortcut.
+	 * @param player The {@code Player} instance to receive the shortcuts.
 	 */
 	public void registerAllShortcuts(Player player)
 	{
@@ -228,7 +240,8 @@ public class InitialShortcutData implements IXmlReader
 		for (Shortcut shortcut : _initialGlobalShortcutList)
 		{
 			int shortcutId = shortcut.getId();
-			switch (shortcut.getType())
+			final ShortcutType shortcutType = shortcut.getType();
+			switch (shortcutType)
 			{
 				case ITEM:
 				{
@@ -263,18 +276,20 @@ public class InitialShortcutData implements IXmlReader
 			}
 			
 			// Register shortcut.
-			final Shortcut newShortcut = new Shortcut(shortcut.getSlot(), shortcut.getPage(), shortcut.getType(), shortcutId, shortcut.getLevel());
+			final Shortcut newShortcut = new Shortcut(shortcut.getSlot(), shortcut.getPage(), shortcutType, shortcutId, shortcut.getLevel());
 			player.sendPacket(new ShortcutRegister(newShortcut));
 			player.registerShortcut(newShortcut);
 		}
 		
 		// Register class specific shortcuts.
-		if (_initialShortcutData.containsKey(player.getPlayerClass()))
+		final PlayerClass playerClass = player.getPlayerClass();
+		if (_initialShortcutData.containsKey(playerClass))
 		{
-			for (Shortcut shortcut : _initialShortcutData.get(player.getPlayerClass()))
+			for (Shortcut shortcut : _initialShortcutData.get(playerClass))
 			{
 				int shortcutId = shortcut.getId();
-				switch (shortcut.getType())
+				final ShortcutType shortcutType = shortcut.getType();
+				switch (shortcutType)
 				{
 					case ITEM:
 					{
@@ -289,7 +304,7 @@ public class InitialShortcutData implements IXmlReader
 					}
 					case SKILL:
 					{
-						if (!player.getSkills().containsKey(shortcut.getId()))
+						if (!player.getSkills().containsKey(shortcutId))
 						{
 							continue;
 						}
@@ -309,13 +324,18 @@ public class InitialShortcutData implements IXmlReader
 				}
 				
 				// Register shortcut.
-				final Shortcut newShortcut = new Shortcut(shortcut.getSlot(), shortcut.getPage(), shortcut.getType(), shortcutId, shortcut.getLevel());
+				final Shortcut newShortcut = new Shortcut(shortcut.getSlot(), shortcut.getPage(), shortcutType, shortcutId, shortcut.getLevel());
 				player.sendPacket(new ShortcutRegister(newShortcut));
 				player.registerShortcut(newShortcut);
 			}
 		}
 	}
 	
+	/**
+	 * Provides the singleton instance of {@code InitialShortcutData}.<br>
+	 * Use this method to access the global shortcut configuration manager.
+	 * @return The single instance of {@code InitialShortcutData}.
+	 */
 	public static InitialShortcutData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

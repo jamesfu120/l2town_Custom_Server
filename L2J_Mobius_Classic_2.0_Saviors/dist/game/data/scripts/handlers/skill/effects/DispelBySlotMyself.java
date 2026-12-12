@@ -29,13 +29,19 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dispel By Slot effect implementation.
+ * This class handles the {@code DispelBySlot} effect applied to the caster.<br>
+ * It removes specific status effects from the player based on defined slot constraints.
  * @author Gnacik, Zoey76, Adry_85
  */
 public class DispelBySlotMyself extends AbstractEffect
 {
 	private final Set<AbnormalType> _dispelAbnormals;
 	
+	/**
+	 * Creates a new instance of the {@code DispelBySlotMyself} effect.<br>
+	 * It initializes the set of abnormal types to be dispelled based on the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public DispelBySlotMyself(StatSet params)
 	{
 		final String dispel = params.getString("dispel");
@@ -53,18 +59,37 @@ public class DispelBySlotMyself extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DISPEL_BY_SLOT;
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a dispel skill.<br>
+	 * It removes specific abnormal effects from the target creature.<br>
+	 * This method checks if any abnormalities are defined before processing.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger the dispel.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

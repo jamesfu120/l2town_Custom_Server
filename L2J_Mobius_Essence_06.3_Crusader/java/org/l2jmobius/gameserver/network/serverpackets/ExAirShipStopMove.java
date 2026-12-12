@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.actor.instance.AirShip;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to stop the movement of an {@code AirShip}.<br>
+ * It is used to synchronize the transition from a moving state to a stationary state.
+ */
 public class ExAirShipStopMove extends ServerPacket
 {
 	private final int _playerId;
@@ -34,6 +38,15 @@ public class ExAirShipStopMove extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * This packet stops the movement of an {@code AirShip}.<br>
+	 * It updates the position of the ship for the player.
+	 * @param player The {@code Player} who is controlling the ship.
+	 * @param ship The {@code AirShip} that needs to stop moving.
+	 * @param x The new X coordinate for the ship.
+	 * @param y The new Y coordinate for the ship.
+	 * @param z The new Z coordinate for the ship.
+	 */
 	public ExAirShipStopMove(Player player, AirShip ship, int x, int y, int z)
 	{
 		_playerId = player.getObjectId();

@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * This class defines the AI behavior for the {@code FireSpirit} boss.<br>
+ * It handles the logic for its unique actions and interactions within the game world.
  * @author Mobius
  */
 public class FireSpirit extends Script
@@ -58,12 +60,25 @@ public class FireSpirit extends Script
 	private static final int FIRE_SPIRIT_DESPAWN_DELAY = 1800000; // 30 minutes.
 	private static final int ENRAGED_SPAWN_CHANCE = 10;
 	
+	/**
+	 * Private constructor for the {@code FireSpirit} class.<br>
+	 * This constructor initializes the script IDs.<br>
+	 * It registers the first talk ID and kill IDs.
+	 */
 	private FireSpirit()
 	{
 		addFirstTalkId(FIRE_SPIRIT);
 		addKillId(VALATION, VULCAN, ENRAGED_VULCAN);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code FireSpirit} NPC.<br>
+	 * This method processes teleportation and currency checks based on the event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance involved in the action.
+	 * @return A {@code null} value after processing the logic.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -121,6 +136,13 @@ public class FireSpirit extends Script
 		return null;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to an {@code Npc} for the first time.<br>
+	 * The result depends on which zone the {@code Player} is currently standing in.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -137,6 +159,13 @@ public class FireSpirit extends Script
 		return "34445-02.htm";
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method manages specific spawn behaviors based on the kill event.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -148,6 +177,11 @@ public class FireSpirit extends Script
 		addSpawn(FIRE_SPIRIT, npc, true, FIRE_SPIRIT_DESPAWN_DELAY);
 	}
 	
+	/**
+	 * This is the entry point for the {@code FireSpirit} class.<br>
+	 * It initializes a new instance of {@code FireSpirit}.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FireSpirit();

@@ -26,17 +26,31 @@ import java.util.List;
 import org.l2jmobius.commons.util.Rnd;
 
 /**
+ * This class serves as a container for grouping related game options.<br>
+ * It allows the server to manage and organize multiple {@code OptionData} objects together.
  * @author Pere, Mobius
  */
 public class OptionDataGroup
 {
 	private final List<OptionDataCategory> _categories;
 	
+	/**
+	 * Creates a new {@code OptionDataGroup} using a list of categories.<br>
+	 * This constructor initializes the internal collection of {@code OptionDataCategory} objects.
+	 * @param categories The list of categories to include in this group.
+	 */
 	public OptionDataGroup(List<OptionDataCategory> categories)
 	{
 		_categories = categories;
 	}
 	
+	/**
+	 * Retrieves a random {@code Options} object based on an item ID.<br>
+	 * This method selects an effect from the available categories.<br>
+	 * It ensures that only relevant categories for the given {@code itemId} are considered.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return The randomly selected {@code Options} object, or {@code null} if no effect is found.
+	 */
 	Options getRandomEffect(int itemId)
 	{
 		final List<OptionDataCategory> exclutions = new ArrayList<>();
@@ -55,13 +69,14 @@ public class OptionDataGroup
 					continue;
 				}
 				
-				if (category.getChance() >= random)
+				final double chance = category.getChance();
+				if (chance >= random)
 				{
 					result = category.getRandomOptions();
 					break;
 				}
 				
-				random -= category.getChance();
+				random -= chance;
 			}
 		}
 		while ((result == null) && (exclutions.size() < _categories.size()));

@@ -1291,9 +1291,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1335,9 +1332,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1379,9 +1373,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1407,9 +1398,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1451,9 +1439,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>

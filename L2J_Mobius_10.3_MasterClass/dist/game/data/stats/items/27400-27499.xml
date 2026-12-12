@@ -1225,6 +1225,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27486" name="Extra Pass: Kartia's Labyrinth Lv. 90 (Solo)" additionalName="Event" type="EtcItem">
 		<!-- A pass for adventurers from the Kartia Research Center. Double-click to reset the instance zone timer for the Lv. 90 solo dungeon. -->
@@ -1233,6 +1234,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27487" name="Extra Pass: Kartia's Labyrinth Lv. 95 (Solo)" additionalName="Event" type="EtcItem">
 		<!-- A pass for adventurers from the Kartia Research Center. Double-click to reset the instance zone timer for the Lv. 95 solo dungeon. -->
@@ -1241,6 +1243,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27488" name="Extra Pass: Kartia's Labyrinth Lv. 85 (Party)" additionalName="Event" type="EtcItem">
 		<!-- A pass for adventurers from the Kartia Research Center. Double-click to reset the instance zone timer for the Lv. 85 party dungeon. -->
@@ -1249,6 +1252,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27489" name="Extra Pass: Kartia's Labyrinth Lv. 90 (Party)" additionalName="Event" type="EtcItem">
 		<!-- A pass for adventurers from the Kartia Research Center. Double-click to reset the instance zone timer for the Lv. 90 party dungeon. -->
@@ -1257,6 +1261,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27490" name="Extra Pass: Kartia's Labyrinth Lv. 95 (Party)" additionalName="Event" type="EtcItem">
 		<!-- A pass for adventurers from the Kartia Research Center. Double-click to reset the instance zone timer for the Lv. 95 party dungeon. -->
@@ -1265,6 +1270,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27491" name="Rare Accessory Pack" additionalName="Underground" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Antharas' Earring, Valakas' Necklace, Baium's Ring, Zaken's Earring, Queen Ant's Ring, Frintezza's Necklace, Orfen's Earring, Freya's Necklace. -->
@@ -1276,6 +1282,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27563" level="1" /> <!-- Rare Accessory Pack -->
 		</skills>
@@ -1290,6 +1297,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27564" level="1" /> <!-- Greater Rare Accessory Pack -->
 		</skills>
@@ -1304,6 +1312,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27565" level="1" /> <!-- Soul Bottle Pack -->
 		</skills>
@@ -1318,6 +1327,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27566" level="1" /> <!-- Soul Crystal Coupon Pack -->
 		</skills>
@@ -1332,6 +1342,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27567" level="1" /> <!-- Talisman of Abundance Pack -->
 		</skills>
@@ -1346,6 +1357,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27568" level="1" /> <!-- Spirit Stone Pack -->
 		</skills>
@@ -1360,6 +1372,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27569" level="1" /> <!-- Head Accessory Box -->
 		</skills>
@@ -1374,6 +1387,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27570" level="1" /> <!-- Pendant Box -->
 		</skills>
@@ -1388,6 +1402,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27571" level="1" /> <!-- Ingredient Box -->
 		</skills>

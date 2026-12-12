@@ -274,11 +274,11 @@
 					<item id="1930" min="1" max="1" chance="85.8951" /> <!-- Boot Lining -->
 					<item id="51" min="1" max="1" chance="7.0525" /> <!-- Bracer -->
 				</group>
-				<group chance="3.239300012588501">
-					<item id="1880" min="1" max="1" chance="6.6865" /> <!-- Steel -->
-					<item id="1881" min="1" max="1" chance="8.9153" /> <!-- Coarse Bone Powder -->
-					<item id="1882" min="1" max="1" chance="14.8588" /> <!-- Leather -->
-					<item id="3032" min="1" max="1" chance="2.6746" /> <!-- Recipe: Spiritshot D -->
+				<group chance="1.0733000040054321">
+					<item id="1880" min="1" max="1" chance="20.179399490356445" /> <!-- Steel -->
+					<item id="1881" min="1" max="1" chance="26.905799865722656" /> <!-- Coarse Bone Powder -->
+					<item id="1882" min="1" max="1" chance="44.842899322509766" /> <!-- Leather -->
+					<item id="3032" min="1" max="1" chance="8.071800231933594" /> <!-- Recipe: Spiritshot D -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -607,14 +607,14 @@
 				<group chance="0.007600000128149986">
 					<item id="259" min="1" max="1" chance="100" /> <!-- Single-Edged Jamadhr -->
 				</group>
-				<group chance="3.299299955368042">
-					<item id="1876" min="1" max="1" chance="14.3525" /> <!-- Mithril Ore -->
-					<item id="1880" min="1" max="1" chance="7.1762" /> <!-- Steel -->
-					<item id="1877" min="1" max="1" chance="2.8705" /> <!-- Adamantite Nugget -->
-					<item id="1881" min="1" max="1" chance="9.5683" /> <!-- Coarse Bone Powder -->
-					<item id="1882" min="1" max="1" chance="15.9472" /> <!-- Leather -->
-					<item id="2183" min="1" max="1" chance="4.7212" /> <!-- Recipe: Mithril Banded Mail -->
-					<item id="2274" min="1" max="1" chance="0.5126" /> <!-- Recipe: Skull Breaker -->
+				<group chance="1.8194999694824219">
+					<item id="1876" min="1" max="1" chance="26.02519989013672" /> <!-- Mithril Ore -->
+					<item id="1880" min="1" max="1" chance="13.012499809265137" /> <!-- Steel -->
+					<item id="1877" min="1" max="1" chance="5.204999923706055" /> <!-- Adamantite Nugget -->
+					<item id="1881" min="1" max="1" chance="17.350099563598633" /> <!-- Coarse Bone Powder -->
+					<item id="1882" min="1" max="1" chance="28.916799545288086" /> <!-- Leather -->
+					<item id="2183" min="1" max="1" chance="8.56089973449707" /> <!-- Recipe: Mithril Banded Mail -->
+					<item id="2274" min="1" max="1" chance="0.9294999837875366" /> <!-- Recipe: Skull Breaker -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -2154,9 +2154,9 @@
 			<param name="MoveAroundSocial1" value="50" />
 			<param name="MoveAroundSocial2" value="60" />
 			<minions name="Privates">
-				<npc id="20936" count="1" respawnTime="300" weightPoint="1" />
-				<npc id="20937" count="1" respawnTime="300" weightPoint="1" />
-				<npc id="20938" count="1" respawnTime="300" weightPoint="1" />
+				<npc id="20936" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="20937" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="20938" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -5264,8 +5264,8 @@
 					<item id="12229" min="1" max="1" chance="3.9179" /> <!-- Common Item - Sealed Tallum Gloves -->
 					<item id="5509" min="1" max="1" chance="21.0821" /> <!-- Sealed Tallum Gloves Design -->
 				</group>
-				<group chance="4.078499794006348">
-					<item id="12770" min="1" max="1" chance="50" /> <!-- Forgotten Scroll - Evasion Haste -->
+				<group chance="2.039299964904785">
+					<item id="12770" min="1" max="1" chance="100" /> <!-- Forgotten Scroll - Evasion Haste -->
 				</group>
 				<group chance="20.0">
 					<item id="8601" min="1" max="1" chance="70" /> <!-- Greater Herb of Life -->
@@ -6126,19 +6126,19 @@
 					<item id="5288" min="1" max="1" chance="0.4271" /> <!-- Sealed Dark Crystal Gaiters -->
 					<item id="5524" min="1" max="1" chance="46.8548" /> <!-- Sealed Dark Crystal Gaiters Pattern -->
 				</group>
-				<group chance="43.82849884033203">
-					<item id="1869" min="2" max="6" chance="9.6948" /> <!-- Iron Ore -->
-					<item id="1870" min="2" max="6" chance="7.7558" /> <!-- Coal -->
-					<item id="1871" min="1" max="1" chance="38.779" /> <!-- Charcoal -->
-					<item id="1872" min="1" max="3" chance="25.8527" /> <!-- Animal Bone -->
-					<item id="1867" min="1" max="3" chance="17.2351" /> <!-- Animal Skin -->
+				<group chance="43.82889938354492">
+					<item id="1869" min="2" max="6" chance="9.694700241088867" /> <!-- Iron Ore -->
+					<item id="1870" min="2" max="6" chance="7.75570011138916" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="38.77859878540039" /> <!-- Charcoal -->
+					<item id="1872" min="1" max="3" chance="25.852399826049805" /> <!-- Animal Bone -->
+					<item id="1867" min="1" max="3" chance="17.234899520874023" /> <!-- Animal Skin -->
 					<item id="4985" min="1" max="1" chance="0.1099" /> <!-- Recipe: Leather Armor of Doom (60%) -->
 					<item id="8314" min="1" max="1" chance="0.0212" /> <!-- Recipe: Spiritual Eye (60%) -->
 					<item id="8730" min="1" max="1" chance="0.4309" /> <!-- Life Stone - Level 67 -->
 					<item id="8740" min="1" max="1" chance="0.1077" /> <!-- Mid-Grade Life Stone - Level 67 -->
 					<item id="8750" min="1" max="1" chance="0.0108" /> <!-- High-Grade Life Stone - Level 67 -->
 					<item id="8760" min="1" max="1" chance="0.0021" /> <!-- Top-Grade Life Stone - Level 67 -->
-					<item id="10303" min="1" max="1" chance="0.0059" /> <!-- Transformation Sealbook: Veil Master -->
+					<item id="10303" min="1" max="1" chance="0.0010000000474974513" /> <!-- Transformation Sealbook: Veil Master -->
 				</group>
 			</drop>
 			<spoil>
@@ -7966,19 +7966,19 @@
 					<item id="202" min="1" max="1" chance="0.1359" /> <!-- Mace of Underworld -->
 					<item id="2105" min="1" max="1" chance="12.0267" /> <!-- Mace of Underworld Head -->
 				</group>
-				<group chance="16.606800079345703">
-					<item id="1871" min="1" max="1" chance="32.0421" /> <!-- Charcoal -->
-					<item id="1866" min="1" max="1" chance="21.3614" /> <!-- Suede -->
-					<item id="1877" min="1" max="1" chance="1.2817" /> <!-- Adamantite Nugget -->
-					<item id="4041" min="1" max="1" chance="0.2786" /> <!-- Mold Hardener -->
-					<item id="4040" min="1" max="1" chance="0.6408" /> <!-- Mold Lubricant -->
-					<item id="2231" min="1" max="1" chance="0.1381" /> <!-- Recipe: Full Plate Armor -->
-					<item id="5155" min="1" max="1" chance="0.0641" /> <!-- Recipe: Soulshot (B) Compressed Package (100%) -->
-					<item id="8725" min="1" max="1" chance="0.8901" /> <!-- Life Stone - Level 52 -->
-					<item id="8735" min="1" max="1" chance="0.2225" /> <!-- Mid-Grade Life Stone - Level 52 -->
-					<item id="8745" min="1" max="1" chance="0.0223" /> <!-- High-Grade Life Stone - Level 52 -->
-					<item id="8755" min="1" max="1" chance="0.0045" /> <!-- Top-Grade Life Stone - Level 52 -->
-					<item id="1832" min="1" max="1" chance="35.6022" /> <!-- Greater Antidote -->
+				<group chance="15.36929988861084">
+					<item id="1871" min="1" max="1" chance="34.62200164794922" /> <!-- Charcoal -->
+					<item id="1866" min="1" max="1" chance="23.081300735473633" /> <!-- Suede -->
+					<item id="1877" min="1" max="1" chance="1.3848999738693237" /> <!-- Adamantite Nugget -->
+					<item id="4041" min="1" max="1" chance="0.3009999990463257" /> <!-- Mold Hardener -->
+					<item id="4040" min="1" max="1" chance="0.6923999786376953" /> <!-- Mold Lubricant -->
+					<item id="2231" min="1" max="1" chance="0.14920000731945038" /> <!-- Recipe: Full Plate Armor -->
+					<item id="5155" min="1" max="1" chance="0.06930000334978104" /> <!-- Recipe: Soulshot (B) Compressed Package (100%) -->
+					<item id="8725" min="1" max="1" chance="0.9617999792098999" /> <!-- Life Stone - Level 52 -->
+					<item id="8735" min="1" max="1" chance="0.24040000140666962" /> <!-- Mid-Grade Life Stone - Level 52 -->
+					<item id="8745" min="1" max="1" chance="0.02410000003874302" /> <!-- High-Grade Life Stone - Level 52 -->
+					<item id="8755" min="1" max="1" chance="0.004900000058114529" /> <!-- Top-Grade Life Stone - Level 52 -->
+					<item id="1832" min="1" max="1" chance="38.46870040893555" /> <!-- Greater Antidote -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->

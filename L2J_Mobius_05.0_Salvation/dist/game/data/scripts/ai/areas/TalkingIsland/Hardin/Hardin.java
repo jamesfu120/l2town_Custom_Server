@@ -44,7 +44,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import quests.Q10472_WindsOfFateEncroachingShadows.Q10472_WindsOfFateEncroachingShadows;
 
 /**
- * Hardin (Agent of Chaos) AI.
+ * Defines the artificial intelligence behavior for the Hardin (Agent of Chaos) NPC.<br>
+ * This class handles the specific actions and logic for this character within its designated area.
  * @author Mobius
  */
 public class Hardin extends Script
@@ -58,12 +59,24 @@ public class Hardin extends Script
 	private static final int CHAOS_POMANDER = 37374;
 	private static final int CHAOS_POMANDER_DUAL_CLASS = 37375;
 	
+	/**
+	 * Initializes the {@code Hardin} script.<br>
+	 * Registers the starting NPC and first talk ID for this character.
+	 */
 	private Hardin()
 	{
 		addStartNpc(HARDIN);
 		addFirstTalkId(HARDIN);
 	}
 	
+	/**
+	 * Handles events for the Hardin NPC script.<br>
+	 * It processes class list requests and handles character class changes.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML message to be sent to the player or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -76,21 +89,21 @@ public class Hardin extends Script
 		if (event.equals("list"))
 		{
 			final StringBuilder classes = new StringBuilder();
-			final PlayerClass playerBaseTemplate = player.getBaseTemplate().getPlayerClass();
 			for (PlayerClass c : PlayerClass.values())
 			{
 				if ((((c.level() != 4) && (c.getRace() != Race.ERTHEIA)) //
 					|| (PlayerConfig.HARDIN_ENABLE_ERTHEIAS && (c.getRace() == Race.ERTHEIA) && (c.level() != 3))) //
 					|| (!PlayerConfig.HARDIN_ENABLE_ERTHEIAS && (c.getRace() == Race.ERTHEIA)) //
-					|| (c == player.getPlayerClass()) //
-					|| (c == playerBaseTemplate))
+					|| (c == player.getPlayerClass()))
 				{
 					continue;
 				}
 				
-				if (!player.isDualClassActive() || (player.isDualClassActive() && PlayerConfig.HARDIN_ENABLE_DUALCLASS_CHECKS))
+				final boolean isDualActive = player.isDualClassActive();
+				if (!isDualActive || (isDualActive && PlayerConfig.HARDIN_ENABLE_DUALCLASS_CHECKS))
 				{
-					if (!PlayerConfig.HARDIN_ENABLE_ALL_RACES && (c.getRace() != player.getPlayerClass().getRace()))
+					final PlayerClass playerClass = player.getPlayerClass();
+					if (!PlayerConfig.HARDIN_ENABLE_ALL_RACES && (c.getRace() != playerClass.getRace()))
 					{
 						continue;
 					}
@@ -103,7 +116,7 @@ public class Hardin extends Script
 					if (PlayerConfig.HARDIN_SAME_AWAKEN_GROUP)
 					{
 						final String original = c.toString().contains("_") ? c.toString().substring(0, c.toString().indexOf('_') - 1) : c.toString();
-						final String search = player.getPlayerClass().toString().contains("_") ? player.getPlayerClass().toString().substring(0, player.getPlayerClass().toString().indexOf('_') - 1) : player.getPlayerClass().toString();
+						final String search = playerClass.toString().contains("_") ? playerClass.toString().substring(0, playerClass.toString().indexOf('_') - 1) : playerClass.toString();
 						if (!original.equals(search))
 						{
 							continue;
@@ -112,12 +125,13 @@ public class Hardin extends Script
 					
 					if (PlayerConfig.HARDIN_RETAIL_LIMITATIONS)
 					{
-						if ((c == PlayerClass.TYRR_MAESTRO) && (player.getRace() != Race.DWARF))
+						final Race playerRace = player.getRace();
+						if ((c == PlayerClass.TYRR_MAESTRO) && (playerRace != Race.DWARF))
 						{
 							continue;
 						}
 						
-						if ((c == PlayerClass.ISS_DOMINATOR) && (player.getRace() != Race.ORC))
+						if ((c == PlayerClass.ISS_DOMINATOR) && (playerRace != Race.ORC))
 						{
 							continue;
 						}
@@ -139,13 +153,14 @@ public class Hardin extends Script
 		else if (event.contains("try"))
 		{
 			// Take item
-			takeItems(player, player.isDualClassActive() ? CHAOS_ESSENCE_DUAL_CLASS : CHAOS_ESSENCE, 1);
+			final boolean isDualActive = player.isDualClassActive();
+			takeItems(player, isDualActive ? CHAOS_ESSENCE_DUAL_CLASS : CHAOS_ESSENCE, 1);
 			
 			// Give item
-			giveItems(player, player.isDualClassActive() ? CHAOS_POMANDER_DUAL_CLASS : CHAOS_POMANDER, 2);
+			giveItems(player, isDualActive ? CHAOS_POMANDER_DUAL_CLASS : CHAOS_POMANDER, 2);
 			
 			// Save original ClassId
-			if (!player.isDualClassActive() && (player.getOriginalClass() == null))
+			if (!isDualActive && (player.getOriginalClass() == null))
 			{
 				player.setOriginalClass(player.getPlayerClass());
 			}
@@ -159,7 +174,7 @@ public class Hardin extends Script
 			
 			// Change class
 			player.setPlayerClass(newClass.getId());
-			if (player.isDualClassActive())
+			if (isDualActive)
 			{
 				player.getSubClasses().get(player.getClassIndex()).setPlayerClass(player.getActiveClass());
 			}
@@ -199,6 +214,14 @@ public class Hardin extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and an {@code Npc}.<br>
+	 * It retrieves the appropriate HTML message for the {@code Player}.<br>
+	 * If no specific message is found, it returns a default file.
+	 * @param npc The {@code Npc} entity involved in the conversation.
+	 * @param player The {@code Player} entity initiating the talk.
+	 * @return The name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -206,6 +229,12 @@ public class Hardin extends Script
 		return htmltext == null ? "33870-01.html" : htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML message to display based on player requirements.<br>
+	 * It checks for race, quest progress, class type, and item ownership.
+	 * @param player The {@code Player} object to check.
+	 * @return A {@code String} representing the filename of the HTML message or {@code null}.
+	 */
 	private String getHtmlMessage(Player player)
 	{
 		if (player.getRace() == Race.ERTHEIA)
@@ -256,6 +285,11 @@ public class Hardin extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Hardin} class.<br>
+	 * It initializes a new instance of the {@code Hardin} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Hardin();

@@ -38,6 +38,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAutoSoulShot;
 import org.l2jmobius.gameserver.network.serverpackets.ShortcutInit;
 import org.l2jmobius.gameserver.network.serverpackets.ShortcutRegister;
 
+/**
+ * Manages a player shortcut bar entries with database persistence.
+ */
 public class Shortcuts
 {
 	private static final Logger LOGGER = Logger.getLogger(Shortcuts.class.getName());
@@ -45,16 +48,30 @@ public class Shortcuts
 	private final Player _owner;
 	private final Map<Integer, Shortcut> _shortcuts = new ConcurrentHashMap<>();
 	
+	/**
+	 * Creates a shortcut manager owned by the given player.
+	 * @param owner The owning {@code Player}.
+	 */
 	public Shortcuts(Player owner)
 	{
 		_owner = owner;
 	}
 	
+	/**
+	 * Retrieves all registered shortcuts.
+	 * @return A {@code Collection} of all {@code Shortcut} objects.
+	 */
 	public Collection<Shortcut> getAllShortcuts()
 	{
 		return _shortcuts.values();
 	}
 	
+	/**
+	 * Retrieves the valid shortcut at the given slot and page.
+	 * @param slot The slot index.
+	 * @param page The page number.
+	 * @return The {@code Shortcut} if found and valid, or {@code null}.
+	 */
 	public Shortcut getShortcut(int slot, int page)
 	{
 		Shortcut sc = _shortcuts.get(slot + (page * MAX_SHORTCUTS_PER_BAR));
@@ -69,6 +86,10 @@ public class Shortcuts
 		return sc;
 	}
 	
+	/**
+	 * Registers a shortcut in memory and the database, validating item-type entries against the inventory.
+	 * @param shortcut The {@code Shortcut} to register.
+	 */
 	public void registerShortcut(Shortcut shortcut)
 	{
 		// Verify shortcut.
@@ -86,6 +107,11 @@ public class Shortcuts
 		registerShortcutInDb(shortcut, _shortcuts.put(shortcut.getSlot() + (shortcut.getPage() * MAX_SHORTCUTS_PER_BAR), shortcut));
 	}
 	
+	/**
+	 * Persists a shortcut to the database, removing any previous entry first.
+	 * @param shortcut The new {@code Shortcut} to save.
+	 * @param oldShortcut The previous {@code Shortcut} to remove, or {@code null}.
+	 */
 	private void registerShortcutInDb(Shortcut shortcut, Shortcut oldShortcut)
 	{
 		if (oldShortcut != null)
@@ -112,6 +138,11 @@ public class Shortcuts
 		}
 	}
 	
+	/**
+	 * Removes the shortcut at the given slot and page from memory and the database.
+	 * @param slot The slot index.
+	 * @param page The page number.
+	 */
 	public void deleteShortcut(int slot, int page)
 	{
 		final Shortcut old = _shortcuts.remove(slot + (page * MAX_SHORTCUTS_PER_BAR));
@@ -138,6 +169,10 @@ public class Shortcuts
 		}
 	}
 	
+	/**
+	 * Removes the item-type shortcut matching the given object id.
+	 * @param objectId The object id of the associated item.
+	 */
 	public void deleteShortcutByObjectId(int objectId)
 	{
 		for (Shortcut shortcut : _shortcuts.values())
@@ -150,6 +185,10 @@ public class Shortcuts
 		}
 	}
 	
+	/**
+	 * Removes a shortcut record from the database.
+	 * @param shortcut The {@code Shortcut} to remove.
+	 */
 	private void deleteShortcutFromDb(Shortcut shortcut)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -167,6 +206,10 @@ public class Shortcuts
 		}
 	}
 	
+	/**
+	 * Reloads the owner shortcuts from the database and validates item entries against the inventory.
+	 * @return {@code true} if restoration succeeded, {@code false} on error.
+	 */
 	public boolean restoreMe()
 	{
 		_shortcuts.clear();
@@ -217,19 +260,20 @@ public class Shortcuts
 	}
 	
 	/**
-	 * Updates the shortcut bars with the new skill.
-	 * @param skillId the skill Id to search and update.
-	 * @param skillLevel the skill level to update.
-	 * @param skillSubLevel the skill sub level to update.
+	 * Refreshes the level and sub-level of every shortcut bound to the given skill and notifies the player.
+	 * @param skillId The skill id to update.
+	 * @param skillLevel The new skill level.
+	 * @param skillSubLevel The new skill sub-level.
 	 */
 	public void updateShortcuts(int skillId, int skillLevel, int skillSubLevel)
 	{
 		// Update all the shortcuts for this skill.
 		for (Shortcut sc : _shortcuts.values())
 		{
-			if ((sc.getId() == skillId) && (sc.getType() == ShortcutType.SKILL))
+			final int scId = sc.getId();
+			if ((scId == skillId) && (sc.getType() == ShortcutType.SKILL))
 			{
-				final Shortcut newsc = new Shortcut(sc.getSlot(), sc.getPage(), sc.getType(), sc.getId(), skillLevel, skillSubLevel, 1);
+				final Shortcut newsc = new Shortcut(sc.getSlot(), sc.getPage(), sc.getType(), scId, skillLevel, skillSubLevel, 1);
 				_owner.sendPacket(new ShortcutRegister(newsc, _owner));
 				_owner.registerShortcut(newsc);
 			}

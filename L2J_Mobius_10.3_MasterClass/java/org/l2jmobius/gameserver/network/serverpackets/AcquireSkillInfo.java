@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about a skill that a player has acquired.<br>
+ * It is used to notify the client when a new {@code CommonSkill} is learned.
  * @author Mobius
  */
 public class AcquireSkillInfo extends ServerPacket
@@ -65,10 +67,11 @@ public class AcquireSkillInfo extends ServerPacket
 	}
 	
 	/**
-	 * Constructor for the acquire skill info object.
-	 * @param player
-	 * @param skillType the skill learning type.
-	 * @param skillLearn the skill learn.
+	 * Creates a new {@code AcquireSkillInfo} packet for a specific player.<br>
+	 * This constructor initializes the skill data and required items.
+	 * @param player The {@code Player} who is learning the skill.
+	 * @param skillType The {@code AcquireSkillType} used to learn the skill.
+	 * @param skillLearn The {@code SkillLearn} object containing skill details.
 	 */
 	public AcquireSkillInfo(Player player, AcquireSkillType skillType, SkillLearn skillLearn)
 	{
@@ -93,12 +96,12 @@ public class AcquireSkillInfo extends ServerPacket
 	}
 	
 	/**
-	 * Special constructor for Alternate Skill Learning system.<br>
-	 * Sets a custom amount of SP.
-	 * @param player
-	 * @param skillType the skill learning type.
-	 * @param skillLearn the skill learn.
-	 * @param sp the custom SP amount.
+	 * Creates a new {@code AcquireSkillInfo} packet for a specific skill.<br>
+	 * This constructor initializes the required items and skill costs.
+	 * @param player The {@code Player} who is learning the skill.
+	 * @param skillType The {@code AcquireSkillType} of the skill.
+	 * @param skillLearn The {@code SkillLearn} object containing skill details.
+	 * @param sp The amount of skill points required to learn the skill.
 	 */
 	public AcquireSkillInfo(Player player, AcquireSkillType skillType, SkillLearn skillLearn, int sp)
 	{

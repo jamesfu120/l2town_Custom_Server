@@ -237,6 +237,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47714" name="Rare Accessory Spirit Stone" type="EtcItem">
 		<!-- Ordinary Mineral that has been petrified by a creature's physical or magical damage. Used when augmenting Rare accessories. -->
@@ -260,6 +261,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="25" max="25" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -298,6 +300,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47718" name="Defensive Battery Bolt" type="EtcItem">
 		<!-- A bolt specifically for use in defensive batteries, received as a prize for successfully defending Ishuma while the batteries were constructed. -->
@@ -308,6 +311,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47719" name="Defensive Battery Nut" type="EtcItem">
 		<!-- A nut specifically for use in defensive batteries, received as a prize for successfully defending Ishuma while the batteries were constructed. -->
@@ -318,6 +322,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47720" name="Defensive Battery Cannonball" type="EtcItem">
 		<!-- A cannonball for use in Keucereus defensive batteries. Only people who possess this cannonball are qualified to operate the Keucereus defensive batteries. -->
@@ -328,6 +333,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47721" name="Wounded Soldier Relief Goods" type="EtcItem">
 		<!-- Relief material taken from Embryo. It will be collected and used as a relief material for the military base defense group. -->
@@ -339,6 +345,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47722" name="Certification of War" type="EtcItem">
 		<!-- Obtained by defeating the Embryo attacking the Keucereus Corps base. It is evidence of the successful Stage 2 defense. -->
@@ -349,6 +356,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47723" name="Victory's Badge" type="EtcItem">
 		<!-- Obtained by defeating the Embryo attacking the Keucereus Corps base. It is evidence of the successful Stage 2 defense. -->
@@ -359,6 +367,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47724" name="Mark of Embryo" type="EtcItem">
 		<!-- Obtained by defeating the Embryo attacking the Keucereus Corps base. It is evidence of the successful Stage 3 defense. -->
@@ -369,6 +378,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47725" name="Proof of Leadership" type="EtcItem">
 		<!-- Obtained by defeating the Embryo attacking the Keucereus Corps base. It is evidence of the successful Stage 3 defense. -->
@@ -379,6 +389,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47726" name="Defense Battery Gunpowder" type="EtcItem">
 		<!-- The gunpowder used in the production of shells for the Keucereus Corps base. It is a necessary material to make shells. -->
@@ -390,6 +401,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47727" name="Temporary Bandage" type="EtcItem">
 		<!-- A popular bandage taken from the Embryo. This can be used in Gracia to heal injuries. -->
@@ -402,6 +414,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18729" level="1" /> <!-- Treat Wounded Soldier -->
 		</skills>
@@ -417,6 +430,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18731" level="1" /> <!-- Activate Protection Battery -->
 		</skills>
@@ -433,6 +447,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18732" level="1" /> <!-- Low-grade Keucereus Defense Supply Box -->
 		</skills>
@@ -449,6 +464,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18732" level="2" /> <!-- High-grade Keucereus Defense Supply Box -->
 		</skills>
@@ -465,6 +481,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18732" level="3" /> <!-- Low-grade Keucereus Defense Success Reward Box -->
 		</skills>
@@ -481,6 +498,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18732" level="4" /> <!-- High-grade Keucereus Defense Success Reward Box -->
 		</skills>
@@ -496,6 +514,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18733" level="1" /> <!-- Guardian Captain Isburg Elimination Commemorative Supply Items -->
 		</skills>
@@ -609,6 +628,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47740" name="Advanced Aria's Bracelet" additionalName="CON+4" type="Armor">
 		<!-- Advanced Aria's Bracelet. Activates 5 talisman slots when equipped. Has the HP+531 CON+4 functions. -->
@@ -717,6 +737,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18738" level="1" /> <!-- +10 Amaranthine Weapon Box -->
 		</skills>
@@ -732,6 +753,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18740" level="1" /> <!-- +8 Eternal Armor Box -->
 		</skills>
@@ -761,6 +783,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35567" min="2" max="2" chance="75" /> <!-- Dark Armor Enhancement Stone -->
 		</capsuled_items>
@@ -776,6 +799,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18642" level="12" /> <!-- Top-grade/ Superior Seed Bracelet Pack -->
 		</skills>
@@ -864,6 +888,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18746" level="1" /> <!-- Dragon's Attribute Potion -->
 		</skills>
@@ -877,6 +902,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18747" level="1" /> <!-- Dragon's Attribute Potion (XP) -->
 		</skills>
@@ -973,6 +999,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47765" name="Red Libra Request - Fairy Settlement" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Fairy Settlement. Characters of level 85 to level 95 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -984,6 +1011,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47766" name="Red Libra Request - Isle of Souls" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Isle of Souls. Characters of level 90 to level 99 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -995,6 +1023,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47767" name="Red Libra Request - Seal of Shilen" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Seal of Shilen. Characters of level 90 to level 99 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -1006,6 +1035,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47768" name="Red Libra Request - Monsters from Three Areas" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Cemetery. the Pagan Temple, and Blazing Swamp. Characters of level 95 to level 101 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -1017,6 +1047,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47769" name="Red Libra Request - Raider's Crossroads" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Raider's Crossroads. Characters of level 95 to level 101 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -1028,6 +1059,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47770" name="Red Libra Request - Hellbound" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Hellbound. Characters of level 97 to level 103 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -1039,61 +1071,72 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47771" name="Red Libra Request - Enchanted Valley" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Enchanted Valley. Receive the request by double-clicking the item. Can be played once a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47772" name="Red Libra Request - Giant's Cave" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Giant's Cave. Receive the request by double-clicking the item. Can be played once a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47773" name="Red Libra Request - Garden of Spirits" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Garden of Spirits. Receive the request by double-clicking the item. Can be played once a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47774" name="Red Libra Request - Atelia Fortress" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Atelia Fortress. Receive the request by double-clicking the item. Can be played once a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47775" name="Red Libra Request - Superion" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Superion. Receive the request by double-clicking the item. Can be played once a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47776" name="Red Libra Request - Altar of Evil" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Altar of Evil and Bloody Swampland. -->
@@ -1104,6 +1147,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47777" name="Red Libra Request - Fairy Settlement" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Fairy Settlement. -->
@@ -1114,6 +1158,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47778" name="Red Libra Request - Isle of Souls" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Isle of Souls. -->
@@ -1124,6 +1169,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47779" name="Red Libra Request - Seal of Shilen" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Seal of Shilen. -->
@@ -1134,6 +1180,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47780" name="Red Libra Request - Monsters from Three Areas" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Cemetery. the Pagan Temple, and Blazing Swamp. -->
@@ -1144,6 +1191,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47781" name="Red Libra Request - Raider's Crossroads" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Raider's Crossroads. -->
@@ -1154,6 +1202,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47782" name="Red Libra Request - Hellbound" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Hellbound. -->
@@ -1164,6 +1213,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47783" name="Red Libra Request - Enchanted Valley" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Enchanted Valley. -->
@@ -1174,6 +1224,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47784" name="Red Libra Request - Giant's Cave" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Giant's Cave. -->
@@ -1184,6 +1235,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47785" name="Red Libra Request - Garden of Spirits" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Garden of Spirits. -->
@@ -1194,6 +1246,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47786" name="Red Libra Request - Atelia Fortress" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Atelia Fortress. -->
@@ -1204,6 +1257,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47787" name="Red Libra Request - Superion" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Superion. -->
@@ -1214,6 +1268,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47788" name="Pink's Style Potion - Kelbim Light Armor" type="EtcItem">
 		<!-- Pink's style potion. Transforms your appearance to wearing a Kelbim Light Armor for 1 hour. -->
@@ -1226,6 +1281,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18761" level="1" /> <!-- Red Libra's Appearance Potion - Kelbim's Light Armor -->
 		</skills>
@@ -1241,6 +1297,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18762" level="1" /> <!-- Red Libra's Appearance Potion - Freya's Robe -->
 		</skills>
@@ -1253,6 +1310,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18763" level="1" /> <!-- Pink's Style Potion - Blue Dynasty Armor -->
 		</skills>
@@ -1265,6 +1323,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18764" level="1" /> <!-- Pink's Style Potion - White Assassin Suit -->
 		</skills>
@@ -1280,6 +1339,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18765" level="1" /> <!-- Red Libra's Appearance Potion - Formal Wear -->
 		</skills>
@@ -1295,6 +1355,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18766" level="1" /> <!-- Red Libra's Appearance Potion - Vampiric Outfit -->
 		</skills>
@@ -1307,6 +1368,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18767" level="1" /> <!-- Pink's Style Potion - Robin Hood Costume -->
 		</skills>
@@ -1322,6 +1384,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18768" level="1" /> <!-- Red Libra's Appearance Potion - Magician Garment -->
 		</skills>
@@ -1330,44 +1393,52 @@
 		<!-- A request issued by the Red Libra Merchants to eliminate Incarnation of Gluttony Kalios (Group) in Kartia's Labyrinth (level 95 party). Characters of level 95 to level 105 can receive the request by double-clicking the item. Can be played twice a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47797" name="Red Libra Request - Crystal Prison (Baylor)" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate Warden Baylor in the Crystal Prison. Characters of level 97 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47798" name="Red Libra Request - Nightmare Kamaloka" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate Betrayed Dark Rider in Nightmare Kamaloka. Characters of level 99 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47799" name="Red Libra Request - Embryo Command Post" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate Commander Burnstein in the Embryo Command Post. Characters of level 100 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

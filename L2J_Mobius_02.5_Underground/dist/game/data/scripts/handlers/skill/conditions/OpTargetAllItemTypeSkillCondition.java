@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if the skill target is of a specific item type.<br>
+ * This condition validates whether all targeted objects match the required {@code ItemType}.
+ */
 public class OpTargetAllItemTypeSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for skills that target all items of a specific type.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpTargetAllItemTypeSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates the requirements for using the skill.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} that is the target of the skill.
+	 * @return {@code true} if the skill can be used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

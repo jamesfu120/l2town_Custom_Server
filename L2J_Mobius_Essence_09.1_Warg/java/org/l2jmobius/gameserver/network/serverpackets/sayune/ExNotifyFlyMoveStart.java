@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client that a character has started flying.<br>
+ * It is used to synchronize flight movement states between the server and the client.
  * @author UnAfraid
  */
 public class ExNotifyFlyMoveStart extends ServerPacket
 {
 	public static final ExNotifyFlyMoveStart STATIC_PACKET = new ExNotifyFlyMoveStart();
 	
+	/**
+	 * Private constructor for the {@code ExNotifyFlyMoveStart} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExNotifyFlyMoveStart.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExNotifyFlyMoveStart()
 	{
 	}

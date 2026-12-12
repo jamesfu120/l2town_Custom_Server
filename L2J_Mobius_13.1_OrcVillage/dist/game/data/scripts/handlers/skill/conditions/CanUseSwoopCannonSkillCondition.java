@@ -28,14 +28,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the requirements for using the Swoop Cannon skill are met.<br>
+ * This condition validates whether a {@code Creature} can execute the specific skill action.
  * @author Mobius
  */
 public class CanUseSwoopCannonSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code CanUseSwoopCannonSkillCondition}.<br>
+	 * This constructor initializes the condition using specific statistics.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public CanUseSwoopCannonSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition verifies if the player is currently inside a siege zone.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

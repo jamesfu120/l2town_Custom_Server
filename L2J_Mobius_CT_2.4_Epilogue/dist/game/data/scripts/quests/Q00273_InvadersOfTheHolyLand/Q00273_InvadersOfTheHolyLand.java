@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00273_InvadersOfTheHolyLand;
 
@@ -27,13 +31,12 @@ import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Invaders of the Holy Land (273)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00273_InvadersOfTheHolyLand extends Quest
 {
@@ -41,12 +44,17 @@ public class Q00273_InvadersOfTheHolyLand extends Quest
 	private static final int VARKEES = 30566;
 	
 	// Monsters
+	private static final int RAKECLAW_IMP = 20311;
+	private static final int RAKECLAW_IMP_HUNTER = 20312;
+	private static final int RAKECLAW_IMP_CHIEFTAIN = 20313;
+	
+	// Monster id to black soulstone chance out of 100; the remainder yields a red one.
 	private static final Map<Integer, Integer> MONSTERS = new HashMap<>();
 	static
 	{
-		MONSTERS.put(20311, 90); // Rakeclaw Imp
-		MONSTERS.put(20312, 87); // Rakeclaw Imp Hunter
-		MONSTERS.put(20313, 77); // Rakeclaw Imp Chieftain
+		MONSTERS.put(RAKECLAW_IMP, 90);
+		MONSTERS.put(RAKECLAW_IMP_HUNTER, 87);
+		MONSTERS.put(RAKECLAW_IMP_CHIEFTAIN, 77);
 	}
 	
 	// Items
@@ -57,6 +65,8 @@ public class Q00273_InvadersOfTheHolyLand extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 6;
 	private static final int GUIDE_MISSION = 41;
+	private static final int SOULSHOT_REWARD_FLAG = 57;
+	private static final int BONUS_COUNT = 10;
 	
 	public Q00273_InvadersOfTheHolyLand()
 	{
@@ -71,110 +81,129 @@ public class Q00273_InvadersOfTheHolyLand extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (event)
+			return null;
+		}
+		
+		switch (event)
+		{
+			case "30566-04.htm":
 			{
-				case "30566-04.htm":
+				if (qs.isCreated() && (player.getRace() == Race.ORC) && (player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();
-					htmltext = event;
-					break;
+					return event;
 				}
-				case "30566-08.html":
+				break;
+			}
+			case "30566-08.html":
+			{
+				if (qs.isStarted())
 				{
 					qs.exitQuest(true, true);
-					htmltext = event;
-					break;
+					return event;
 				}
-				case "30566-09.html":
-				{
-					htmltext = event;
-					break;
-				}
+				break;
+			}
+			case "30566-09.html":
+			{
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if (qs != null)
-		{
-			if (getRandom(100) <= MONSTERS.get(npc.getId()))
-			{
-				giveItems(killer, BLACK_SOULSTONE, 1);
-			}
-			else
-			{
-				giveItems(killer, RED_SOULSTONE, 1);
-			}
-			
-			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (player.getRace() != Race.ORC)
 			{
-				htmltext = (player.getRace() == Race.ORC) ? (player.getLevel() >= MIN_LEVEL) ? "30566-03.htm" : "30566-02.htm" : "30566-01.htm";
-				break;
+				return "30566-01.htm";
 			}
-			case State.STARTED:
+			
+			return (player.getLevel() >= MIN_LEVEL) ? "30566-03.htm" : "30566-02.htm";
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final long black = getQuestItemsCount(player, BLACK_SOULSTONE);
+		final long red = getQuestItemsCount(player, RED_SOULSTONE);
+		if ((black + red) == 0)
+		{
+			return "30566-05.html";
+		}
+		
+		// Retail pays the 1800 bonus on ten red stones alone, and the 1500 one only when no red was brought.
+		final long bonus;
+		if (red >= BONUS_COUNT)
+		{
+			bonus = 1800;
+		}
+		else if ((red == 0) && (black >= BONUS_COUNT))
+		{
+			bonus = 1500;
+		}
+		else
+		{
+			bonus = 0;
+		}
+		
+		giveAdena(player, (red * 10) + (black * 3) + bonus, true);
+		takeItems(player, -1, BLACK_SOULSTONE, RED_SOULSTONE);
+		
+		if ((player.getLevel() < 25) && (getOneTimeQuestFlag(player, SOULSHOT_REWARD_FLAG) == 0))
+		{
+			giveItems(player, SOULSHOTS_NO_GRADE_FOR_ROOKIES);
+			playSound(player, "tutorial_voice_026");
+			setOneTimeQuestFlag(player, SOULSHOT_REWARD_FLAG, 1);
+		}
+		
+		// Newbie Guide.
+		final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+		if (newbieGuide != null)
+		{
+			final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+			if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
 			{
-				if (hasAtLeastOneQuestItem(player, BLACK_SOULSTONE, RED_SOULSTONE))
+				setNRMemo(newbieGuideQs, GUIDE_MISSION);
+				setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1000);
+				showOnScreenMsg(player, "Acquisition of Soulshot for beginners complete. \\n Go find the Newbie Guide.", 2, 5000);
+			}
+			else
+			{
+				final int memoState = getNRMemoState(newbieGuideQs, GUIDE_MISSION);
+				if (((memoState % 10000) / 1000) != 1)
 				{
-					final long black = getQuestItemsCount(player, BLACK_SOULSTONE);
-					final long red = getQuestItemsCount(player, RED_SOULSTONE);
-					giveAdena(player, (red * 10) + (black * 3) + ((red > 0) ? (((red + black) >= 10) ? 1800 : 0) : ((black >= 10) ? 1500 : 0)), true);
-					takeItems(player, -1, BLACK_SOULSTONE, RED_SOULSTONE);
-					
-					if ((player.getLevel() < 25) && (getOneTimeQuestFlag(player, 57) == 0))
-					{
-						giveItems(player, SOULSHOTS_NO_GRADE_FOR_ROOKIES);
-						playSound(player, "tutorial_voice_026");
-						setOneTimeQuestFlag(player, 57, 1);
-					}
-					
-					// Newbie Guide.
-					final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-					if (newbieGuide != null)
-					{
-						final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-						if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-						{
-							setNRMemo(newbieGuideQs, GUIDE_MISSION);
-							setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1000);
-							showOnScreenMsg(player, "Acquisition of Soulshot for beginners complete. \\n Go find the Newbie Guide.", 2, 5000);
-						}
-						else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 10000) / 1000) != 1)
-						{
-							setNRMemo(newbieGuideQs, GUIDE_MISSION);
-							setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 1000);
-							showOnScreenMsg(player, "Acquisition of Soulshot for beginners complete. \\n Go find the Newbie Guide.", 2, 5000);
-						}
-					}
-					
-					htmltext = (red > 0) ? "30566-07.html" : "30566-06.html";
+					setNRMemoState(newbieGuideQs, GUIDE_MISSION, memoState + 1000);
+					showOnScreenMsg(player, "Acquisition of Soulshot for beginners complete. \\n Go find the Newbie Guide.", 2, 5000);
 				}
-				else
-				{
-					htmltext = "30566-05.html";
-				}
-				break;
 			}
 		}
 		
-		return htmltext;
+		return (red > 0) ? "30566-07.html" : "30566-06.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail spreads the hunter and chieftain drops over the party, the plain imp goes to the killer alone.
+		final int npcId = npc.getId();
+		final QuestState qs = (npcId == RAKECLAW_IMP) ? getQuestState(killer, false) : getRandomPartyMemberState(killer, -1, 1, npc);
+		if ((qs == null) || !qs.isStarted())
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, (getRandom(100) <= MONSTERS.get(npcId).intValue()) ? BLACK_SOULSTONE : RED_SOULSTONE, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

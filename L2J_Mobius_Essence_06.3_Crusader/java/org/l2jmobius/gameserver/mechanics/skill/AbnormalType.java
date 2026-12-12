@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.mechanics.skill;
 import java.util.logging.Logger;
 
 /**
- * Abnormal type enumerate.
+ * This class is an enumeration of different abnormal status types.<br>
+ * It defines the various states that can be applied to characters within the game mechanics.
  * @author Zoey76, Mobius
  */
 public enum AbnormalType
@@ -36,6 +37,7 @@ public enum AbnormalType
 	ARCANE_PROTECTION(-1),
 	ARMOR_ELEMENT_ALL(-1),
 	ATTACK_TIME_DOWN_SPECIAL(-1),
+	ATTACK_UP(-1),
 	AURA(-1),
 	AVOID_SKILL_SPECIAL(-1),
 	BARRIER(-1),
@@ -90,6 +92,7 @@ public enum AbnormalType
 	DEATH_PENALTY_BLOCK(-1),
 	DEATH_PENALTY_GD(-1),
 	DEATHWORM(-1),
+	DEFENCE_UP(-1),
 	DEPORT(-1),
 	DISTRUST(-1),
 	DITTY(-1),
@@ -167,6 +170,7 @@ public enum AbnormalType
 	RACE_KAMAEL1(-1),
 	RACE_ORC1(-1),
 	RACE_ORC2(-1),
+	RAGE_BUFF(-1),
 	REFLECT_MAGIC_DD(-1),
 	RESIST_CHEAT_DEATH(-1),
 	RHAPSODY(-1),
@@ -214,6 +218,7 @@ public enum AbnormalType
 	SYNERGY_TIR(-1),
 	SYNERGY_WYNN(-1),
 	SYNERGY_YR(-1),
+	SYSTEM_EVENT_BUF1(-1),
 	TIME_BOMB(-1),
 	TURN_CRYSTAL(-1),
 	VAMPIRIC_ATTACK_SPECIAL(-1),
@@ -612,15 +617,21 @@ public enum AbnormalType
 	
 	protected static final Logger LOGGER = Logger.getLogger(AbnormalType.class.getName());
 	
+	/**
+	 * Creates a new {@code AbnormalType} instance.<br>
+	 * This constructor assigns the unique identifier to the internal field.
+	 * @param clientId The unique ID for this abnormal type.
+	 */
 	AbnormalType(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
 	/**
-	 * Get the enumerate for the given String.
-	 * @param type the abnormal type to get
-	 * @return the abnormal type
+	 * Converts a string representation into its corresponding {@code AbnormalType}.<br>
+	 * If the provided string is invalid, it returns {@code AbnormalType#NONE}.
+	 * @param type The name of the abnormal type as a string.
+	 * @return The matching {@code AbnormalType} or {@code NONE} if not found.
 	 */
 	public static AbnormalType getAbnormalType(String type)
 	{
@@ -635,14 +646,19 @@ public enum AbnormalType
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this abnormal type.<br>
+	 * This value was provided during the construction of the {@code AbnormalType}.
+	 * @return The integer ID associated with this type.
+	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
 	/**
-	 * Verify if this enumerate is default.
-	 * @return {@code true} if this enumerate is none, {@code false} otherwise
+	 * Checks if the current abnormal type is {@code NONE}.
+	 * @return {@code true} if the type is {@code NONE}, otherwise {@code false}.
 	 */
 	public boolean isNone()
 	{

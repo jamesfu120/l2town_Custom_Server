@@ -24,10 +24,10 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanInfo;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
-import org.l2jmobius.gameserver.network.clientpackets.RequestAllyInfo;
 
 /**
- * Sent in response to {@link RequestAllyInfo}, if applicable.<br>
+ * This packet is sent in response to a {@code RequestAllyInfo} request.<br>
+ * It contains the necessary information regarding an alliance for the client.
  * @author afk5min
  */
 public class AllianceInfo extends ServerPacket
@@ -39,6 +39,12 @@ public class AllianceInfo extends ServerPacket
 	private final String _leaderP;
 	private final ClanInfo[] _allies;
 	
+	/**
+	 * Creates a new {@code AllianceInfo} object based on an alliance ID.<br>
+	 * This constructor fetches the leader details and all member clans from the database.<br>
+	 * It calculates the total and online counts for the entire alliance.
+	 * @param allianceId The unique identifier of the alliance to load.
+	 */
 	public AllianceInfo(int allianceId)
 	{
 		final Clan leader = ClanTable.getInstance().getClan(allianceId);
@@ -83,31 +89,60 @@ public class AllianceInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Retrieves the name of the alliance.
+	 * @return The {@code String} name of the alliance.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the total number of members in the alliance.<br>
+	 * This value represents the full count of participants.
+	 * @return The total member count as an {@code int}.
+	 */
 	public int getTotal()
 	{
 		return _total;
 	}
 	
+	/**
+	 * Retrieves the number of online members in the alliance.<br>
+	 * This value represents the current active count.
+	 * @return The number of online members as an {@code int}.
+	 */
 	public int getOnline()
 	{
 		return _online;
 	}
 	
+	/**
+	 * Retrieves the character name of the alliance leader.<br>
+	 * This value is stored in the {@code _leaderC} field.
+	 * @return The name of the leader as a {@code String}.
+	 */
 	public String getLeaderC()
 	{
 		return _leaderC;
 	}
 	
+	/**
+	 * Retrieves the name of the leader's character.<br>
+	 * This value is stored in the {@code _leaderP} field.
+	 * @return The name of the leader's character as a {@code String}.
+	 */
 	public String getLeaderP()
 	{
 		return _leaderP;
 	}
 	
+	/**
+	 * Retrieves the list of all allies in the alliance.<br>
+	 * This method returns an array of {@code ClanInfo} objects.
+	 * @return An array containing all {@code ClanInfo} for the allies.
+	 */
 	public ClanInfo[] getAllies()
 	{
 		return _allies;

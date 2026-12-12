@@ -93,6 +93,11 @@ public class Q10998_LoserPriest2 extends Quest
 			}
 			case "30650-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(1);
 				qs.setCond(2);

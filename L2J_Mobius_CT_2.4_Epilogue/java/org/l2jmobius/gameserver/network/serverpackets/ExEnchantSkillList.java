@@ -29,16 +29,30 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.EnchantSkillType;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends a list of available enchantment skills to the client.<br>
+ * It is used to populate the user interface with valid {@code Skill} options for enchanting.
+ */
 public class ExEnchantSkillList extends ServerPacket
 {
 	private final EnchantSkillType _type;
 	private final List<Skill> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExEnchantSkillList} for a specific enchantment type.<br>
+	 * This constructor initializes the internal list of skills.
+	 * @param type The {@code EnchantSkillType} to associate with this list.
+	 */
 	public ExEnchantSkillList(EnchantSkillType type)
 	{
 		_type = type;
 	}
 	
+	/**
+	 * Adds a new {@code Skill} to the internal list.<br>
+	 * This method updates the collection of skills for this packet.
+	 * @param skill The {@code Skill} object to be added.
+	 */
 	public void addSkill(Skill skill)
 	{
 		_skills.add(skill);
@@ -53,7 +67,7 @@ public class ExEnchantSkillList extends ServerPacket
 		for (Skill skill : _skills)
 		{
 			buffer.writeInt(skill.getId());
-			buffer.writeInt(skill.getLevel());
+			buffer.writeInt(skill.getSubLevel() > 0 ? skill.getSubLevel() : skill.getLevel());
 		}
 	}
 }

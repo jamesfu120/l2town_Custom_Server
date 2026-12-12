@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if the player has sufficient energy to use a specific skill.<br>
+ * This condition is used by {@code Skill} objects to validate requirements related to Agathion energy.
+ */
 public class OpAgathionEnergySkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for the Agathion energy skill.<br>
+	 * This constructor initializes the required stats from a {@code StatSet}.
+	 * @param params The set of statistics used to check the skill condition.
+	 */
 	public OpAgathionEnergySkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates all requirements for the action.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the action.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

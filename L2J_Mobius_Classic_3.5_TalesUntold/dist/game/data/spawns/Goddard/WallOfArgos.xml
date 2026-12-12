@@ -1,5 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="giran25_2516_06" minZ="-3101" maxZ="-2501">
+				<node x="191027" y="-62338" />
+				<node x="190092" y="-61101" />
+				<node x="189180" y="-62285" />
+				<node x="188638" y="-63931" />
+				<node x="190791" y="-63729" />
+			</territory>
+		</territories>
+		<npc id="21813" count="2" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21816" count="2" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21817" count="1" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21818" count="2" respawnTime="12sec" respawnRandom="5sec" />
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran25_2516_07" minZ="-3170" maxZ="-2470">
+				<node x="187725" y="-61104" />
+				<node x="186401" y="-60744" />
+				<node x="184619" y="-62777" />
+				<node x="185707" y="-64058" />
+				<node x="187536" y="-63985" />
+			</territory>
+		</territories>
+		<npc id="21814" count="6" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21816" count="4" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21817" count="5" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21820" count="6" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21821" count="9" respawnTime="12sec" respawnRandom="5sec" />
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran25_2516_18" minZ="-3662" maxZ="-2962">
+				<node x="166790" y="-47579" />
+				<node x="168506" y="-45375" />
+				<node x="166301" y="-45231" />
+				<node x="165591" y="-47190" />
+			</territory>
+		</territories>
+		<npc id="21813" count="3" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21815" count="2" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21818" count="2" respawnTime="12sec" respawnRandom="5sec" />
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran25_2516_el_18" minZ="-3662" maxZ="-2962">
+				<node x="166790" y="-47579" />
+				<node x="168506" y="-45375" />
+				<node x="166301" y="-45231" />
+				<node x="165591" y="-47190" />
+			</territory>
+		</territories>
+		<npc id="21764" count="1" respawnTime="3min" respawnRandom="5min" />
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran25_2516_p9" minZ="-3403" maxZ="-2803">
+				<node x="186376" y="-46112" />
+				<node x="188042" y="-43978" />
+				<node x="186748" y="-41976" />
+				<node x="184957" y="-42657" />
+				<node x="184345" y="-44395" />
+			</territory>
+		</territories>
+		<npc id="21822" count="2" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21823" count="2" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21824" count="2" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21826" count="2" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21828" count="2" respawnTime="12sec" respawnRandom="5sec" />
+		<npc id="21830" count="2" respawnTime="12sec" respawnRandom="5sec" />
+	</spawn>
 	<spawn name="argos_npc">
 		<group>
 			<npc id="34049" x="164427" y="-47837" z="-3528" heading="58088" respawnTime="60sec" />
@@ -840,67 +912,10 @@
 	</spawn>
 	<spawn name="argos_monster_static">
 		<group>
-			<npc id="21813" x="190455" y="-62846" z="-2920" heading="41699" respawnTime="60sec" />
-			<npc id="21813" x="190478" y="-63682" z="-2880" heading="48978" respawnTime="60sec" />
-			<npc id="21813" x="166834" y="-46122" z="-3536" heading="43416" respawnTime="60sec" />
-			<npc id="21813" x="166432" y="-45469" z="-3512" heading="25158" respawnTime="60sec" />
-			<npc id="21813" x="167604" y="-45440" z="-3512" heading="57014" respawnTime="60sec" />
-			<npc id="21814" x="186944" y="-63893" z="-2856" heading="5526" respawnTime="60sec" />
-			<npc id="21814" x="186631" y="-61975" z="-2936" heading="63434" respawnTime="60sec" />
-			<npc id="21814" x="187099" y="-63728" z="-2896" heading="4145" respawnTime="60sec" />
-			<npc id="21814" x="186676" y="-62565" z="-2896" heading="43351" respawnTime="60sec" />
-			<npc id="21814" x="185573" y="-62759" z="-2968" heading="45859" respawnTime="60sec" />
-			<npc id="21814" x="186944" y="-61913" z="-2896" heading="48590" respawnTime="60sec" />
-			<npc id="21815" x="168012" y="-45556" z="-3424" heading="17680" respawnTime="60sec" />
-			<npc id="21815" x="168056" y="-45473" z="-3424" heading="19689" respawnTime="60sec" />
-			<npc id="21816" x="187265" y="-61941" z="-2872" heading="53865" respawnTime="60sec" />
-			<npc id="21816" x="187254" y="-63398" z="-2928" heading="16518" respawnTime="60sec" />
-			<npc id="21816" x="186634" y="-63233" z="-2912" heading="59006" respawnTime="60sec" />
-			<npc id="21816" x="190498" y="-61913" z="-2952" heading="37605" respawnTime="60sec" />
-			<npc id="21816" x="189106" y="-62731" z="-2760" heading="3039" respawnTime="60sec" />
-			<npc id="21816" x="186807" y="-61497" z="-2920" heading="10136" respawnTime="60sec" />
-			<npc id="21817" x="190609" y="-63358" z="-2920" heading="4375" respawnTime="60sec" />
-			<npc id="21817" x="186995" y="-61074" z="-2912" heading="45985" respawnTime="60sec" />
-			<npc id="21817" x="186479" y="-61418" z="-2960" heading="61829" respawnTime="60sec" />
-			<npc id="21817" x="186519" y="-61466" z="-2952" heading="7261" respawnTime="60sec" />
-			<npc id="21817" x="187254" y="-62738" z="-2888" heading="53177" respawnTime="60sec" />
-			<npc id="21817" x="186634" y="-62078" z="-2936" heading="3579" respawnTime="60sec" />
-			<npc id="21818" x="166469" y="-46394" z="-3544" heading="51776" respawnTime="60sec" />
-			<npc id="21818" x="190465" y="-61887" z="-2952" heading="1763" respawnTime="60sec" />
-			<npc id="21818" x="167189" y="-45488" z="-3520" heading="57345" respawnTime="60sec" />
-			<npc id="21818" x="190626" y="-62605" z="-2944" heading="31838" respawnTime="60sec" />
-			<npc id="21820" x="187564" y="-61748" z="-2872" heading="48999" respawnTime="60sec" />
-			<npc id="21820" x="187564" y="-62573" z="-2880" heading="1326" respawnTime="60sec" />
-			<npc id="21820" x="187653" y="-61847" z="-2872" heading="58458" respawnTime="60sec" />
-			<npc id="21820" x="186266" y="-63433" z="-2872" heading="42709" respawnTime="60sec" />
-			<npc id="21820" x="186530" y="-62133" z="-2936" heading="29929" respawnTime="60sec" />
-			<npc id="21820" x="187254" y="-62243" z="-2864" heading="37615" respawnTime="60sec" />
 			<npc id="21774" x="186507" y="-62162" z="-2936" heading="0" respawnTime="60sec" />
 			<npc id="21774" x="187111" y="-63521" z="-2912" heading="0" respawnTime="60sec" />
 			<npc id="21774" x="186519" y="-63264" z="-2912" heading="0" respawnTime="60sec" />
 			<npc id="21774" x="186826" y="-61511" z="-2920" heading="0" respawnTime="60sec" />
-			<npc id="21821" x="187409" y="-62078" z="-2856" heading="10538" respawnTime="60sec" />
-			<npc id="21821" x="186634" y="-61088" z="-2936" heading="52664" respawnTime="60sec" />
-			<npc id="21821" x="186634" y="-61583" z="-2936" heading="65159" respawnTime="60sec" />
-			<npc id="21821" x="187409" y="-61418" z="-2928" heading="50513" respawnTime="60sec" />
-			<npc id="21821" x="186450" y="-61059" z="-2952" heading="8602" respawnTime="60sec" />
-			<npc id="21821" x="186479" y="-63563" z="-2864" heading="60978" respawnTime="60sec" />
-			<npc id="21821" x="186920" y="-61477" z="-2912" heading="11341" respawnTime="60sec" />
-			<npc id="21821" x="187189" y="-62865" z="-2896" heading="16847" respawnTime="60sec" />
-			<npc id="21821" x="186634" y="-62903" z="-2904" heading="21931" respawnTime="60sec" />
-			<npc id="21823" x="186652" y="-44169" z="-3136" heading="39239" respawnTime="60sec" />
-			<npc id="21823" x="184713" y="-43640" z="-3232" heading="6406" respawnTime="60sec" />
-			<npc id="21824" x="185340" y="-44732" z="-3224" heading="42511" respawnTime="60sec" />
-			<npc id="21824" x="186383" y="-45307" z="-3152" heading="62698" respawnTime="60sec" />
-			<npc id="21826" x="185818" y="-44114" z="-3184" heading="6978" respawnTime="60sec" />
-			<npc id="21826" x="186300" y="-45856" z="-3208" heading="64924" respawnTime="60sec" />
-			<npc id="21822" x="186416" y="-42875" z="-3152" heading="56756" respawnTime="60sec" />
-			<npc id="21822" x="186020" y="-45011" z="-3200" heading="47430" respawnTime="60sec" />
-			<npc id="21830" x="185510" y="-44284" z="-3176" heading="27591" respawnTime="60sec" />
-			<npc id="21830" x="185078" y="-43701" z="-3208" heading="45986" respawnTime="60sec" />
-			<npc id="21828" x="185074" y="-43015" z="-3224" heading="36059" respawnTime="60sec" />
-			<npc id="21828" x="186438" y="-45804" z="-3184" heading="419" respawnTime="60sec" />
-			<npc id="21764" x="166599" y="-46747" z="-3568" heading="16644" respawnTime="60sec" />
 			<npc id="21765" x="167766" y="-46175" z="-3536" heading="40913" respawnTime="60sec" />
 		</group>
 	</spawn>

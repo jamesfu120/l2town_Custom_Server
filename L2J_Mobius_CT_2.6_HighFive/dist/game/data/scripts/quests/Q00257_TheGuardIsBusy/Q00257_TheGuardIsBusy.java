@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00257_TheGuardIsBusy;
 
@@ -35,7 +39,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * The Guard is Busy (257)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00257_TheGuardIsBusy extends Quest
 {
@@ -100,25 +104,32 @@ public class Q00257_TheGuardIsBusy extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
+		
+		String htmltext = null;
 		
 		switch (event)
 		{
 			case "30039-03.htm":
 			{
-				qs.startQuest();
-				giveItems(player, GLUDIO_LORDS_MARK, 1);
-				htmltext = event;
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					giveItems(player, GLUDIO_LORDS_MARK, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30039-05.html":
 			{
-				qs.exitQuest(true, true);
-				htmltext = event;
+				if (qs.isStarted())
+				{
+					qs.exitQuest(true, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30039-06.html":
@@ -129,26 +140,6 @@ public class Q00257_TheGuardIsBusy extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if (qs == null)
-		{
-			return;
-		}
-		
-		for (MobDrop drop : MONSTERS.get(npc.getId()))
-		{
-			if (drop.getDrop())
-			{
-				giveItems(killer, drop);
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				break;
-			}
-		}
 	}
 	
 	@Override
@@ -165,58 +156,85 @@ public class Q00257_TheGuardIsBusy extends Quest
 			}
 			case State.STARTED:
 			{
-				if (hasAtLeastOneQuestItem(player, ORC_AMULET, ORC_NECKLACE, WEREWOLF_FANG))
-				{
-					final long amulets = getQuestItemsCount(player, ORC_AMULET);
-					final long common = getQuestItemsCount(player, ORC_NECKLACE, WEREWOLF_FANG);
-					giveAdena(player, ((amulets * 10) + (common * 20) + (((amulets + common) >= 10) ? 1000 : 0)), true);
-					takeItems(player, -1, ORC_AMULET, ORC_NECKLACE, WEREWOLF_FANG);
-					
-					if ((player.getLevel() < 25) && (getOneTimeQuestFlag(player, 57) == 0))
-					{
-						if (player.isMageClass())
-						{
-							giveItems(player, SPIRITSHOTS_NO_GRADE_FOR_ROOKIES);
-							playSound(player, "tutorial_voice_027");
-						}
-						else
-						{
-							giveItems(player, SOULSHOTS_NO_GRADE_FOR_ROOKIES);
-							playSound(player, "tutorial_voice_026");
-						}
-						
-						setOneTimeQuestFlag(player, 57, 1);
-					}
-					
-					// Newbie Guide.
-					final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-					if (newbieGuide != null)
-					{
-						final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-						if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-						{
-							setNRMemo(newbieGuideQs, GUIDE_MISSION);
-							setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1000);
-							showOnScreenMsg(player, NpcStringId.ACQUISITION_OF_SOULSHOT_FOR_BEGINNERS_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-						}
-						else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 10000) / 1000) != 1)
-						{
-							setNRMemo(newbieGuideQs, GUIDE_MISSION);
-							setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 1000);
-							showOnScreenMsg(player, NpcStringId.ACQUISITION_OF_SOULSHOT_FOR_BEGINNERS_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-						}
-					}
-					
-					htmltext = "30039-07.html";
-				}
-				else
+				if (!hasAtLeastOneQuestItem(player, ORC_AMULET, ORC_NECKLACE, WEREWOLF_FANG))
 				{
 					htmltext = "30039-04.html";
+					break;
 				}
+				
+				final long amulets = getQuestItemsCount(player, ORC_AMULET);
+				final long common = getQuestItemsCount(player, ORC_NECKLACE, WEREWOLF_FANG);
+				giveAdena(player, ((amulets * 10) + (common * 20) + (((amulets + common) >= 10) ? 1000 : 0)), true);
+				takeItems(player, -1, ORC_AMULET, ORC_NECKLACE, WEREWOLF_FANG);
+				
+				if ((player.getLevel() < 25) && (getOneTimeQuestFlag(player, 57) == 0))
+				{
+					if (player.isMageClass())
+					{
+						giveItems(player, SPIRITSHOTS_NO_GRADE_FOR_ROOKIES);
+						playSound(player, "tutorial_voice_027");
+					}
+					else
+					{
+						giveItems(player, SOULSHOTS_NO_GRADE_FOR_ROOKIES);
+						playSound(player, "tutorial_voice_026");
+					}
+					
+					setOneTimeQuestFlag(player, 57, 1);
+				}
+				
+				// Newbie Guide.
+				final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+				if (newbieGuide != null)
+				{
+					final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+					if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
+					{
+						setNRMemo(newbieGuideQs, GUIDE_MISSION);
+						setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1000);
+						showOnScreenMsg(player, NpcStringId.ACQUISITION_OF_SOULSHOT_FOR_BEGINNERS_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
+					}
+					else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 10000) / 1000) != 1)
+					{
+						setNRMemo(newbieGuideQs, GUIDE_MISSION);
+						setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 1000);
+						showOnScreenMsg(player, NpcStringId.ACQUISITION_OF_SOULSHOT_FOR_BEGINNERS_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
+					}
+				}
+				
+				htmltext = "30039-07.html";
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public boolean checkPartyMember(Player member, Npc npc)
+	{
+		final QuestState qs = getQuestState(member, false);
+		return (qs != null) && qs.isStarted() && hasQuestItems(member, GLUDIO_LORDS_MARK);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail picks one party member near the kill who is on the quest and still carries the mark.
+		final Player member = getRandomPartyMember(killer, npc);
+		if (member == null)
+		{
+			return;
+		}
+		
+		for (MobDrop drop : MONSTERS.get(npc.getId()))
+		{
+			if (drop.getDrop())
+			{
+				giveItems(member, drop);
+				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				break;
+			}
+		}
 	}
 }

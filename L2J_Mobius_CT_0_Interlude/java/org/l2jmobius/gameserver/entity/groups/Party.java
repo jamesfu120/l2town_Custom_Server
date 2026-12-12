@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.groups;
 
@@ -62,8 +66,9 @@ import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * This class serves as a container for player parties.
- * @author nuocnam
+ * This class serves as a container for player parties.<br>
+ * It manages the grouping of {@code Player} entities and handles party-related logic.
+ * @author nuocnam, Mobius
  */
 public class Party extends AbstractPlayerGroup
 {
@@ -72,7 +77,7 @@ public class Party extends AbstractPlayerGroup
 	// @formatter:off
 	private static final double[] BONUS_EXP_SP =
 	{
-		1.0, 1.10, 1.20, 1.30, 1.40, 1.50, 2.0, 2.10, 2.20
+		1.0, 1.30, 1.39, 1.50, 1.54, 1.58, 1.63, 1.67
 	};
 	// @formatter:on
 	
@@ -91,9 +96,12 @@ public class Party extends AbstractPlayerGroup
 	private boolean _disbanding = false;
 	
 	/**
-	 * Construct a new Party object with a single member - the leader.
-	 * @param leader the leader of this party
-	 * @param partyDistributionType the item distribution rule of this party
+	 * Creates a new {@code Party} instance.<br>
+	 * This constructor initializes the party with a leader and a distribution type.<br>
+	 * It also sets the initial party level based on the leader's level.<br>
+	 * Finally, it increments the global party count in the {@code World}.
+	 * @param leader The {@code Player} who will lead the party.
+	 * @param partyDistributionType The type of distribution to use for the party.
 	 */
 	public Party(Player leader, PartyDistributionType partyDistributionType)
 	{
@@ -103,8 +111,8 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Check if another player can start invitation process.
-	 * @return {@code true} if this party waits for a response on an invitation, {@code false} otherwise
+	 * Checks if there is a pending invitation for this party.
+	 * @return {@code true} if an invitation is waiting, {@code false} otherwise.
 	 */
 	public boolean getPendingInvitation()
 	{
@@ -112,9 +120,10 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Set invitation process flag and store time for expiration.<br>
-	 * Happens when a player joins party or declines to join.
-	 * @param value the pending invitation state to set
+	 * Updates the status of a pending invitation.<br>
+	 * This method sets whether an invitation is currently waiting.<br>
+	 * It also resets the timeout for the request based on current game ticks.
+	 * @param value The new status to set for the pending invitation.
 	 */
 	public void setPendingInvitation(boolean value)
 	{
@@ -123,9 +132,9 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Check if a player invitation request is expired.
-	 * @return {@code true} if time is expired, {@code false} otherwise
-	 * @see org.l2jmobius.gameserver.entity.actor.Player#isRequestExpired()
+	 * Checks if the current invitation request has timed out.<br>
+	 * It compares the pending invite timeout against the current game ticks.
+	 * @return {@code true} if the request is expired, {@code false} otherwise.
 	 */
 	public boolean isInvitationRequestExpired()
 	{
@@ -133,17 +142,19 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Get a random member from this party.
-	 * @param itemId the ID of the item for which the member must have inventory space
-	 * @param target the object of which the member must be within a certain range (must not be null)
-	 * @return a random member from this party or {@code null} if none of the members have inventory space for the specified item
+	 * Selects a random party member who can receive an item.<br>
+	 * The member must have enough inventory space for the {@code itemId}.<br>
+	 * The member must also be within the allowed range of the {@code target}.
+	 * @param itemId The unique identifier of the item to check.
+	 * @param target The creature used to calculate the distance range.
+	 * @return A random {@code Player} from the valid members, or {@code null} if none are found.
 	 */
 	private Player getCheckedRandomMember(int itemId, Creature target)
 	{
 		final List<Player> availableMembers = new ArrayList<>();
 		for (Player member : _members)
 		{
-			if (member.getInventory().validateCapacityByItemId(itemId) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, target, member, true))
+			if (!member.isDead() && member.getInventory().validateCapacityByItemId(itemId) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, target, member, true))
 			{
 				availableMembers.add(member);
 			}
@@ -153,10 +164,12 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * get next item looter
-	 * @param itemId
-	 * @param target
-	 * @return
+	 * Finds the next eligible party member to receive a specific item.<br>
+	 * It iterates through members in a round-robin sequence.<br>
+	 * A member is selected if they have inventory space and are within range of the target.
+	 * @param itemId The unique identifier of the item to be looted.
+	 * @param target The creature being looted from.
+	 * @return The {@code Player} who qualifies as the next looter, or {@code null} if no one is eligible.
 	 */
 	private Player getCheckedNextLooter(int itemId, Creature target)
 	{
@@ -171,7 +184,7 @@ public class Party extends AbstractPlayerGroup
 			try
 			{
 				member = _members.get(_itemLastLoot);
-				if (member.getInventory().validateCapacityByItemId(itemId) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, target, member, true))
+				if (!member.isDead() && member.getInventory().validateCapacityByItemId(itemId) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, target, member, true))
 				{
 					return member;
 				}
@@ -186,12 +199,14 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * get next item looter
-	 * @param player
-	 * @param itemId
-	 * @param spoil
-	 * @param target
-	 * @return
+	 * Determines the specific {@code Player} who should receive a loot item.<br>
+	 * It selects a member based on the current distribution type and spoil status.<br>
+	 * If no valid looter is found, it defaults to the provided {@code player}.
+	 * @param player The player who initiated the action.
+	 * @param itemId The unique identifier of the item being looted.
+	 * @param spoil Whether the loot should be distributed even if it is a spoil item.
+	 * @param target The creature from which the loot is being taken.
+	 * @return The {@code Player} selected to receive the loot.
 	 */
 	private Player getActualLooter(Player player, int itemId, boolean spoil, Creature target)
 	{
@@ -231,7 +246,10 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Broadcasts UI update and User Info for new party leader.
+	 * Notifies all party members about a new leader.<br>
+	 * This method clears the old party window for every member.<br>
+	 * It then sends an updated {@code PartySmallWindowAll} packet to each member.<br>
+	 * Finally, it triggers a broadcast of user information to everyone in the group.
 	 */
 	public void broadcastToPartyMembersNewLeader()
 	{
@@ -268,9 +286,10 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Send a Server->Client packet to all other Player of the Party.
-	 * @param player
-	 * @param packet
+	 * Sends a {@code ServerPacket} to all members of the party.<br>
+	 * The packet is sent to everyone except the original {@code Player}.
+	 * @param player The player who initiated the broadcast.
+	 * @param packet The packet to be sent to other party members.
 	 */
 	public void broadcastToPartyMembers(Player player, ServerPacket packet)
 	{
@@ -284,8 +303,10 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * adds new member to party
-	 * @param player
+	 * Adds a new {@code Player} to the party.<br>
+	 * This method updates the member list and synchronizes data for all members.<br>
+	 * It also handles pet synchronization and adjusts the party level if necessary.
+	 * @param player The {@code Player} to be added to the party.
 	 */
 	public void addPartyMember(Player player)
 	{
@@ -297,8 +318,7 @@ public class Party extends AbstractPlayerGroup
 		// add player to party
 		_members.add(player);
 		
-		// sends new member party window for all members
-		// we do all actions before adding member to a list, this speeds things up a little
+		// Sends the new member party window for all members; performing all actions before adding the member to the list speeds things up slightly.
 		player.sendPacket(new PartySmallWindowAll(player, this));
 		
 		// sends pets/summons of party members
@@ -338,9 +358,10 @@ public class Party extends AbstractPlayerGroup
 		// }
 		
 		// adjust party level
-		if (player.getLevel() > _partyLvl)
+		final int playerLevel = player.getLevel();
+		if (playerLevel > _partyLvl)
 		{
-			_partyLvl = player.getLevel();
+			_partyLvl = playerLevel;
 		}
 		
 		// update partySpelled
@@ -389,9 +410,11 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Removes a party member using its name.
-	 * @param name player the player to be removed from the party.
-	 * @param type the message type {@link PartyMessageType}.
+	 * Removes a member from the party based on their name.<br>
+	 * This method finds the {@code Player} by the provided {@code name}.<br>
+	 * It then calls the overloaded version of this method using that player.
+	 * @param name The name of the player to remove from the party.
+	 * @param type The type of message to send during removal.
 	 */
 	public void removePartyMember(String name, PartyMessageType type)
 	{
@@ -399,9 +422,12 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Removes a party member instance.
-	 * @param player the player to be removed from the party.
-	 * @param type the message type {@link PartyMessageType}.
+	 * Removes a {@code Player} from the party based on the specified {@code PartyMessageType}.<br>
+	 * This method handles disbanding logic if necessary.<br>
+	 * It also updates party levels and notifies other members of the change.<br>
+	 * Any active skills or duel statuses for the player are handled during removal.
+	 * @param player The {@code Player} to be removed from the group.
+	 * @param type The reason for removal such as {@code PartyMessageType.LEFT} or {@code PartyMessageType.EXPELLED}.
 	 */
 	public void removePartyMember(Player player, PartyMessageType type)
 	{
@@ -487,6 +513,13 @@ public class Party extends AbstractPlayerGroup
 				msg.addString(getLeader().getName());
 				broadcastPacket(msg);
 				broadcastToPartyMembersNewLeader();
+				if (isInCommandChannel() && _commandChannel.isLeader(player))
+				{
+					_commandChannel.setLeader(getLeader());
+					msg = new SystemMessage(SystemMessageId.COMMAND_CHANNEL_AUTHORITY_HAS_BEEN_TRANSFERRED_TO_S1);
+					msg.addString(_commandChannel.getLeader().getName());
+					_commandChannel.broadcastPacket(msg);
+				}
 			}
 			else if (_members.size() == 1)
 			{
@@ -525,12 +558,22 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Disperse a party and send a message to all its members.
+	 * Dissolves the current party and removes all members.<br>
+	 * This method sets the {@code _disbanding} flag to {@code true}.<br>
+	 * It broadcasts a system message to all members.<br>
+	 * Finally, it updates the global party count in {@code World}.
 	 */
 	public void disbandParty()
 	{
 		_disbanding = true;
 		broadcastPacket(new SystemMessage(SystemMessageId.THE_PARTY_HAS_DISPERSED));
+		
+		// The command channel closes when the party of its creator is disbanded.
+		if (isInCommandChannel() && _commandChannel.isLeader(getLeader()))
+		{
+			_commandChannel.disbandChannel();
+		}
+		
 		for (Player member : _members)
 		{
 			if (member != null)
@@ -541,14 +584,22 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Change party leader (used for string arguments)
-	 * @param name the name of the player to set as the new party leader
+	 * Updates the current leader of the party.<br>
+	 * This method finds a {@code Player} by their name and sets them as the new leader.
+	 * @param name The name of the player who will become the new leader.
 	 */
 	public void changePartyLeader(String name)
 	{
 		setLeader(getPlayerByName(name));
 	}
 	
+	/**
+	 * Sets the specified {@code Player} as the new leader of the party.<br>
+	 * This method checks if the player is already a member and not in a duel.<br>
+	 * It swaps leadership roles between the old leader and the new leader.<br>
+	 * If the player is not a member, an error message is sent to them.
+	 * @param player The {@code Player} who will become the new party leader.
+	 */
 	@Override
 	public void setLeader(Player player)
 	{
@@ -568,12 +619,14 @@ public class Party extends AbstractPlayerGroup
 					_members.set(0, player);
 					_members.set(p1, temp);
 					SystemMessage msg = new SystemMessage(SystemMessageId.S1_HAS_BECOME_THE_PARTY_LEADER);
-					msg.addString(getLeader().getName());
+					
+					final Player leader = getLeader();
+					msg.addString(leader.getName());
 					broadcastPacket(msg);
 					broadcastToPartyMembersNewLeader();
 					if (isInCommandChannel() && _commandChannel.isLeader(temp))
 					{
-						_commandChannel.setLeader(getLeader());
+						_commandChannel.setLeader(leader);
 						msg = new SystemMessage(SystemMessageId.COMMAND_CHANNEL_AUTHORITY_HAS_BEEN_TRANSFERRED_TO_S1);
 						msg.addString(_commandChannel.getLeader().getName());
 						_commandChannel.broadcastPacket(msg);
@@ -593,9 +646,11 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Finds a player in the party by their name.
-	 * @param name The name of the player to find.
-	 * @return The player with the matching name, or {@code null} if no player with that name is in the party.
+	 * Finds a {@code Player} within the party by their name.<br>
+	 * The search is case-insensitive.<br>
+	 * Returns {@code null} if no matching player is found.
+	 * @param name The name of the player to search for.
+	 * @return The matching {@code Player} object or {@code null}.
 	 */
 	public Player getPlayerByName(String name)
 	{
@@ -611,9 +666,12 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Distributes an item to party members.
-	 * @param player The player initiating the distribution.
-	 * @param item The item to be distributed.
+	 * Distributes an {@code Item} to the correct player.<br>
+	 * If the item is adena, it distributes the amount to the {@code Player}.<br>
+	 * Otherwise, it identifies the actual looter and adds the item to their inventory.<br>
+	 * It also broadcasts a message to party members when an item is obtained.
+	 * @param player The {@code Player} who triggered the distribution.
+	 * @param item The {@code Item} to be distributed.
 	 */
 	public void distributeItem(Player player, Item item)
 	{
@@ -636,6 +694,14 @@ public class Party extends AbstractPlayerGroup
 			msg.addInt(item.getCount());
 			broadcastToPartyMembers(target, msg);
 		}
+		else if (item.getEnchantLevel() > 0)
+		{
+			final SystemMessage msg = new SystemMessage(SystemMessageId.S1_HAS_OBTAINED_S2_S3);
+			msg.addString(target.getName());
+			msg.addInt(item.getEnchantLevel());
+			msg.addItemName(item);
+			broadcastToPartyMembers(target, msg);
+		}
 		else
 		{
 			final SystemMessage msg = new SystemMessage(SystemMessageId.S1_HAS_OBTAINED_S2);
@@ -646,12 +712,15 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Distributes item loot between party members.
-	 * @param player the reference player
-	 * @param itemId the item ID
-	 * @param itemCount the item count
-	 * @param spoil {@code true} if it's spoil loot
-	 * @param target the NPC target
+	 * Distributes an item to the correct party member.<br>
+	 * This method handles special logic for {@code Inventory.ADENA_ID}.<br>
+	 * It identifies the looter and adds the items to their inventory.<br>
+	 * A broadcast message is sent to all party members if the count is greater than 1.
+	 * @param player The player who triggered the distribution action.
+	 * @param itemId The unique identifier of the item to distribute.
+	 * @param itemCount The number of items to give to the looter.
+	 * @param spoil Whether the items were picked up using a sweeper.
+	 * @param target The {@code Attackable} entity associated with the loot.
 	 */
 	public void distributeItem(Player player, int itemId, int itemCount, boolean spoil, Attackable target)
 	{
@@ -683,11 +752,12 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Method overload for {@link Party#distributeItem(Player, int, int, boolean, Attackable)}
-	 * @param player the reference player
-	 * @param item the item holder
-	 * @param spoil {@code true} if it's spoil loot
-	 * @param target the NPC target
+	 * Distributes an item to the appropriate party members.<br>
+	 * This method handles loot distribution based on the provided rules.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param item The {@code ItemHolder} containing the item to be distributed.
+	 * @param spoil Whether the {@code spoil} flag is active for this distribution.
+	 * @param target The {@code Attackable} entity that was defeated.
 	 */
 	public void distributeItem(Player player, ItemHolder item, boolean spoil, Attackable target)
 	{
@@ -695,10 +765,12 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Distribute adena to party members who are in range of the target.
-	 * @param player The player responsible for the kill or loot (used as reference).
-	 * @param adena Total amount of adena to distribute.
-	 * @param target The target creature (used for range checking).
+	 * Distributes a specific amount of adena among eligible party members.<br>
+	 * Only members within the allowed range of the target will receive rewards.<br>
+	 * The total amount is split as evenly as possible among these members.
+	 * @param player The player who triggered the distribution.
+	 * @param adena The total amount of adena to be shared.
+	 * @param target The creature used to determine the reward range.
 	 */
 	public void distributeAdena(Player player, int adena, Creature target)
 	{
@@ -715,13 +787,14 @@ public class Party extends AbstractPlayerGroup
 		}
 		
 		// If no members are eligible or there is no adena to distribute, exit early.
-		if (toReward.isEmpty() || (adena <= 0))
+		final int toRewardSize = toReward.size();
+		if (toRewardSize == 0 || (adena <= 0))
 		{
 			return;
 		}
 		
-		final int baseShare = adena / toReward.size(); // Calculate the base share of adena each eligible member will receive.
-		final int remainder = adena % toReward.size(); // Calculate the leftover adena that can't be evenly split (remainder).
+		final int baseShare = adena / toRewardSize; // Calculate the base share of adena each eligible member will receive.
+		final int remainder = adena % toRewardSize; // Calculate the leftover adena that can't be evenly split (remainder).
 		final Map<Player, Integer> adenaDistribution = new HashMap<>(); // Map to track how much adena each member will receive.
 		
 		// Assign the base share to every eligible member initially.
@@ -733,10 +806,10 @@ public class Party extends AbstractPlayerGroup
 		// Distribute the leftover adena (1 adena each) to some members starting from a random index.
 		if (remainder > 0)
 		{
-			final int randomIndex = Rnd.get(toReward.size());
+			final int randomIndex = Rnd.get(toRewardSize);
 			for (int i = 0; i < remainder; i++)
 			{
-				final Player member = toReward.get((randomIndex + i) % toReward.size());
+				final Player member = toReward.get((randomIndex + i) % toRewardSize);
 				adenaDistribution.put(member, adenaDistribution.get(member) + 1); // Increase the member's share by 1 to include remainder.
 			}
 		}
@@ -754,35 +827,34 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Distribute Experience and SP rewards to Player Party members in the known area of the last attacker.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <li>Get the Player owner of the Servitor (if necessary)</li>
-	 * <li>Calculate the Experience and SP reward distribution rate</li>
-	 * <li>Add Experience and SP to the Player</li><br>
-	 * @param xpRewardValue The Experience reward to distribute
-	 * @param spRewardValue The SP reward to distribute
-	 * @param rewardedMembers The list of Player to reward
-	 * @param topLvl
-	 * @param partyDmg
-	 * @param target
+	 * Distributes experience and skill points to party members.<br>
+	 * This method calculates rewards based on member levels and bonuses.<br>
+	 * It also handles vitality point updates for valid participants.
+	 * @param xpRewardValue The base amount of experience to distribute.
+	 * @param spRewardValue The base amount of skill points to distribute.
+	 * @param rewardedMembers The list of players eligible to receive rewards.
+	 * @param topLvl The maximum level cap for reward calculation.
+	 * @param partyDmg The total damage dealt by the party.
+	 * @param target The {@code Attackable} entity that was defeated.
 	 */
 	public void distributeXpAndSp(double xpRewardValue, double spRewardValue, List<Player> rewardedMembers, int topLvl, long partyDmg, Attackable target)
 	{
 		final List<Player> validMembers = getValidMembers(rewardedMembers, topLvl, target);
-		double xpReward = xpRewardValue * getExpBonus(validMembers.size());
-		double spReward = spRewardValue * getSpBonus(validMembers.size());
+		final int validMemberSize = validMembers.size();
+		double xpReward = xpRewardValue * getExpBonus(validMemberSize);
+		double spReward = spRewardValue * getSpBonus(validMemberSize);
 		int sqLevelSum = 0;
 		int averagePartyMemberLevel = 0;
 		for (Player member : validMembers)
 		{
-			sqLevelSum += member.getLevel() * member.getLevel();
-			averagePartyMemberLevel += member.getLevel();
+			final int level = member.getLevel();
+			sqLevelSum += level * level;
+			averagePartyMemberLevel += level;
 		}
 		
-		averagePartyMemberLevel /= Math.max(1, validMembers.size());
+		averagePartyMemberLevel /= Math.max(1, validMemberSize);
 		
-		final float vitalityPoints = (target.getVitalityPoints(averagePartyMemberLevel, partyDmg) * RatesConfig.RATE_PARTY_XP) / validMembers.size();
+		final float vitalityPoints = (target.getVitalityPoints(averagePartyMemberLevel, partyDmg) * RatesConfig.RATE_PARTY_XP) / validMemberSize;
 		final boolean useVitalityRate = target.useVitalityRate();
 		for (Player member : rewardedMembers)
 		{
@@ -796,12 +868,13 @@ public class Party extends AbstractPlayerGroup
 			{
 				// The servitor penalty
 				final float penalty = member.hasServitor() ? member.getSummon().asServitor().getExpMultiplier() : 1;
-				final double sqLevel = member.getLevel() * member.getLevel();
+				final int level = member.getLevel();
+				final double sqLevel = level * level;
 				final double preCalculation = (sqLevel / sqLevelSum) * penalty;
 				
 				// Add the XP/SP points to the requested party member.
-				double addexp = Math.round(member.calcStat(Stat.EXPSP_RATE, xpReward * preCalculation, null, null));
-				final double addsp = member.calcStat(Stat.EXPSP_RATE, spReward * preCalculation, null, null);
+				double addexp = Math.round(member.getStat().getValue(Stat.EXPSP_RATE, xpReward * preCalculation));
+				final double addsp = member.getStat().getValue(Stat.EXPSP_RATE, spReward * preCalculation);
 				addexp = calculateExpSpPartyCutoff(member.asPlayer(), topLvl, addexp, addsp, useVitalityRate);
 				if (addexp > 0)
 				{
@@ -816,10 +889,22 @@ public class Party extends AbstractPlayerGroup
 		}
 	}
 	
+	/**
+	 * Calculates and applies experience and skill point rewards for a party member.<br>
+	 * It adjusts the values based on class multipliers and premium status.<br>
+	 * The method also handles level difference penalties if configured.
+	 * @param player The {@code Player} receiving the rewards.
+	 * @param topLvl The highest level among all party members.
+	 * @param addExpValue The base experience amount to be added.
+	 * @param addSpValue The base skill point amount to be added.
+	 * @param vit Whether the reward should be distributed based on vitality.
+	 * @return The final amount of experience awarded to the player.
+	 */
 	private double calculateExpSpPartyCutoff(Player player, int topLvl, double addExpValue, double addSpValue, boolean vit)
 	{
-		double addExp = addExpValue * ClassBalanceConfig.EXP_AMOUNT_MULTIPLIERS[player.getPlayerClass().getId()];
-		double addSp = addSpValue * ClassBalanceConfig.SP_AMOUNT_MULTIPLIERS[player.getPlayerClass().getId()];
+		final int playerClassId = player.getPlayerClass().getId();
+		double addExp = addExpValue * ClassBalanceConfig.EXP_AMOUNT_MULTIPLIERS[playerClassId];
+		double addSp = addSpValue * ClassBalanceConfig.SP_AMOUNT_MULTIPLIERS[playerClassId];
 		
 		// Premium rates
 		if (player.hasPremiumStatus())
@@ -856,7 +941,9 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * refresh party level
+	 * Updates the party level based on its members.<br>
+	 * This method finds the highest level among all current {@code Player} objects in the group.<br>
+	 * The result is stored in the {@code _partyLvl} field.
 	 */
 	public void recalculatePartyLevel()
 	{
@@ -869,15 +956,25 @@ public class Party extends AbstractPlayerGroup
 				continue;
 			}
 			
-			if (member.getLevel() > newLevel)
+			final int memberLevel = member.getLevel();
+			if (memberLevel > newLevel)
 			{
-				newLevel = member.getLevel();
+				newLevel = memberLevel;
 			}
 		}
 		
 		_partyLvl = newLevel;
 	}
 	
+	/**
+	 * Filters a list of players to find those eligible for experience rewards.<br>
+	 * This method checks members against the target based on configured XP cutoff rules.<br>
+	 * It supports various methods like level differences, percentages, and automatic scaling.
+	 * @param members The list of {@code Player} objects to evaluate.
+	 * @param topLvl The highest level among the group for comparison.
+	 * @param target The {@code Attackable} entity being targeted by the players.
+	 * @return A list of {@code Player} objects that meet the criteria.
+	 */
 	private List<Player> getValidMembers(List<Player> members, int topLvl, Attackable target)
 	{
 		final List<Player> validMembers = new ArrayList<>();
@@ -923,7 +1020,8 @@ public class Party extends AbstractPlayerGroup
 					sqLevelSum += (member.getLevel() * member.getLevel());
 				}
 				
-				int i = members.size() - 1;
+				final int listSize = members.size();
+				int i = listSize - 1;
 				if (i < 1)
 				{
 					return members;
@@ -937,7 +1035,7 @@ public class Party extends AbstractPlayerGroup
 				for (Player member : members)
 				{
 					final int sqLevel = member.getLevel() * member.getLevel();
-					if ((target.getInstanceId() == member.getInstanceId()) && (sqLevel >= (sqLevelSum / (members.size() * members.size()))))
+					if ((target.getInstanceId() == member.getInstanceId()) && (sqLevel >= (sqLevelSum / (listSize * listSize))))
 					{
 						validMembers.add(member);
 					}
@@ -971,6 +1069,14 @@ public class Party extends AbstractPlayerGroup
 		return validMembers;
 	}
 	
+	/**
+	 * Calculates the experience point bonus based on the number of party members.<br>
+	 * It returns a multiplier from the {@code BONUS_EXP_SP} array.<br>
+	 * If there is only one member, it returns 1.<br>
+	 * If the count exceeds the maximum index, it uses the last available bonus.
+	 * @param membersCount The total number of members in the party.
+	 * @return The experience point multiplier as a {@code double}.
+	 */
 	private double getBaseExpSpBonus(int membersCount)
 	{
 		int i = membersCount - 1;
@@ -987,59 +1093,114 @@ public class Party extends AbstractPlayerGroup
 		return BONUS_EXP_SP[i];
 	}
 	
+	/**
+	 * Calculates the experience bonus based on the number of party members.<br>
+	 * It applies a multiplier if there are 2 or more members.
+	 * @param membersCount The total number of members in the party.
+	 * @return The calculated experience bonus as a {@code double}.
+	 */
 	private double getExpBonus(int membersCount)
 	{
 		return (membersCount < 2) ? getBaseExpSpBonus(membersCount) : (getBaseExpSpBonus(membersCount) * RatesConfig.RATE_PARTY_XP);
 	}
 	
+	/**
+	 * Calculates the SP bonus for a party based on its size.<br>
+	 * It applies a multiplier from {@code RatesConfig} if there are 2 or more members.
+	 * @param membersCount The number of members in the party.
+	 * @return The calculated SP bonus as a {@code double}.
+	 */
 	private double getSpBonus(int membersCount)
 	{
 		return (membersCount < 2) ? getBaseExpSpBonus(membersCount) : (getBaseExpSpBonus(membersCount) * RatesConfig.RATE_PARTY_SP);
 	}
 	
+	/**
+	 * Retrieves the current level of the party.
+	 * @return The integer value representing the party level.
+	 */
 	@Override
 	public int getLevel()
 	{
 		return _partyLvl;
 	}
 	
+	/**
+	 * Retrieves the current distribution type of the party.<br>
+	 * This determines how loot or other rewards are shared among members.
+	 * @return the {@code PartyDistributionType} of this party.
+	 */
 	public PartyDistributionType getDistributionType()
 	{
 		return _distributionType;
 	}
 	
+	/**
+	 * Checks if the current entity is associated with a command channel.<br>
+	 * It returns {@code true} if the internal command channel is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if in a command channel, {@code false} otherwise.
+	 */
 	public boolean isInCommandChannel()
 	{
 		return _commandChannel != null;
 	}
 	
+	/**
+	 * Retrieves the current {@code CommandChannel}.
+	 * @return The {@code CommandChannel} associated with this object.
+	 */
 	public CommandChannel getCommandChannel()
 	{
 		return _commandChannel;
 	}
 	
+	/**
+	 * Sets the command channel for this object.<br>
+	 * This defines which channel is used to receive commands.
+	 * @param channel The {@code CommandChannel} to be assigned.
+	 */
 	public void setCommandChannel(CommandChannel channel)
 	{
 		_commandChannel = channel;
 	}
 	
+	/**
+	 * Checks if the entity is currently inside a dimensional rift.<br>
+	 * It returns {@code true} if the internal rift reference is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if in a rift, {@code false} otherwise.
+	 */
 	public boolean isInDimensionalRift()
 	{
 		return _dr != null;
 	}
 	
+	/**
+	 * Sets the {@code DimensionalRift} instance for this group.<br>
+	 * This method updates the internal {@code _dr} field with the provided object.
+	 * @param dr The {@code DimensionalRift} to assign.
+	 */
 	public void setDimensionalRift(DimensionalRift dr)
 	{
 		_dr = dr;
 	}
 	
+	/**
+	 * Retrieves the current {@code DimensionalRift} instance.<br>
+	 * This method returns the rift object associated with this group.
+	 * @return the {@code DimensionalRift} object.
+	 */
 	public DimensionalRift getDimensionalRift()
 	{
 		return _dr;
 	}
 	
 	/**
-	 * @return the leader of this party
+	 * Retrieves the leader of the party.<br>
+	 * This method returns the first member in the internal list.<br>
+	 * It returns {@code null} if there are no members or an error occurs.
+	 * @return the {@code Player} who is the leader, or {@code null} if none exists.
 	 */
 	@Override
 	public Player getLeader()
@@ -1063,7 +1224,8 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * @return a list of all members of this party
+	 * Retrieves all members currently in the party.
+	 * @return a {@code List} of {@code Player} objects.
 	 */
 	@Override
 	public List<Player> getMembers()
@@ -1072,9 +1234,10 @@ public class Party extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Check whether the leader of this party is the same as the leader of the specified party (which essentially means they're the same group).
-	 * @param party the other party to check against
-	 * @return {@code true} if this party equals the specified party, {@code false} otherwise
+	 * Checks if this party is the same as another party.<br>
+	 * It compares the leader object IDs of both parties.
+	 * @param party The other {@code Party} to compare with.
+	 * @return {@code true} if the parties have the same leader ID, {@code false} otherwise.
 	 */
 	public boolean equals(Party party)
 	{

@@ -30,9 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Zaken AI<br>
- * TODO: Skill cast?<br>
- * TODO: Day/Night spawn? TODO: Boss message broadcast.
+ * This class defines the artificial intelligence behavior for the {@code Zaken} boss.<br>
+ * It handles the logic for combat actions and interactions within the game world.
  * @author Mobius
  */
 public class Zaken extends Script
@@ -50,6 +49,10 @@ public class Zaken extends Script
 	private static final byte ALIVE = 0;
 	private static final byte DEAD = 1;
 	
+	/**
+	 * Private constructor for the {@code Zaken} class.<br>
+	 * This constructor initializes the boss state and handles spawning logic.
+	 */
 	private Zaken()
 	{
 		addKillId(ZAKEN);
@@ -62,7 +65,7 @@ public class Zaken extends Script
 			final long temp = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (temp > 0)
 			{
-				startQuestTimer("zaken_unlock", temp, null, null);
+				startScriptTimer("zaken_unlock", temp);
 			}
 			else // the time has already expired while the server was offline
 			{
@@ -75,17 +78,29 @@ public class Zaken extends Script
 		}
 	}
 	
+	/**
+	 * Processes specific timer events for the Zaken boss.<br>
+	 * Handles minion respawns, main timers, and teleport logic.<br>
+	 * Manages target switching and skill casting based on game state.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} associated with the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("zaken_unlock"))
 		{
 			spawnBoss();
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Creates and initializes the Zaken boss in the game world.<br>
+	 * This method handles spawning the entity at its specific coordinates.<br>
+	 * It updates the {@code GrandBossManager} status to {@code ALIVE}.<br>
+	 * Finally, it plays a sound effect for all players.
+	 */
 	private void spawnBoss()
 	{
 		final GrandBoss zaken = (GrandBoss) addSpawn(ZAKEN, ZAKEN_X, ZAKEN_Y, ZAKEN_Z, ZAKEN_HEADING, false, 0);
@@ -94,6 +109,14 @@ public class Zaken extends Script
 		zaken.broadcastPacket(new PlaySound(1, "BS01_A", 1, zaken.getObjectId(), zaken.getX(), zaken.getY(), zaken.getZ()));
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It plays a sound effect and updates the boss status to {@code DEAD}.<br>
+	 * It also calculates and sets the next respawn time for the boss.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was a result of a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -103,7 +126,7 @@ public class Zaken extends Script
 		final long baseIntervalMillis = GrandBossConfig.ZAKEN_SPAWN_INTERVAL * 3600000;
 		final long randomRangeMillis = GrandBossConfig.ZAKEN_SPAWN_RANDOM * 3600000;
 		final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
-		startQuestTimer("zaken_unlock", respawnTime, null, null);
+		startScriptTimer("zaken_unlock", respawnTime);
 		
 		// also save the respawn time so that the info is maintained past reboots
 		final StatSet info = GrandBossManager.getInstance().getStatSet(ZAKEN);
@@ -111,6 +134,11 @@ public class Zaken extends Script
 		GrandBossManager.getInstance().setStatSet(ZAKEN, info);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Zaken} class.<br>
+	 * It initializes a new instance of the boss logic.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Zaken();

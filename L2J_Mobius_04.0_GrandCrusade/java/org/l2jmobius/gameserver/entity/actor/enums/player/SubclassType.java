@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of subclasses available to a player.<br>
+ * This enumeration is used to categorize and identify specific character roles within the game.
  * @author Sdw
  */
 public enum SubclassType

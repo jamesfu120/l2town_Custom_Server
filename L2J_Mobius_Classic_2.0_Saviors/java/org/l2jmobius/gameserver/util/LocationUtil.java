@@ -27,16 +27,16 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.interfaces.ILocational;
 
 /**
- * Utility class providing a set of methods for spatial calculations between locations and objects.
+ * Utility methods for spatial distance, angle, heading and positioning calculations.
  * @author Mobius
  */
 public class LocationUtil
 {
 	/**
-	 * Calculates the angle between two locations, with the first location as the origin.
-	 * @param origin the origin location
-	 * @param target the target location
-	 * @return the angle in degrees from the origin to the target location, relative to the horizontal line
+	 * Calculates the angle in degrees from an origin to a target location.
+	 * @param origin starting reference location
+	 * @param target destination location
+	 * @return the angle in degrees
 	 */
 	public static double calculateAngleFrom(ILocational origin, ILocational target)
 	{
@@ -44,12 +44,12 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Calculates the angle between two sets of coordinates, with the first coordinate pair as the origin.
-	 * @param originX the x-coordinate of the origin
-	 * @param originY the y-coordinate of the origin
-	 * @param targetX the x-coordinate of the target location
-	 * @param targetY the y-coordinate of the target location
-	 * @return the angle in degrees from the origin to the target location, relative to the horizontal line
+	 * Calculates the angle in degrees (0-360) from an origin point to a target point.
+	 * @param originX starting x-coordinate
+	 * @param originY starting y-coordinate
+	 * @param targetX destination x-coordinate
+	 * @param targetY destination y-coordinate
+	 * @return the angle in degrees
 	 */
 	public static double calculateAngleFrom(int originX, int originY, int targetX, int targetY)
 	{
@@ -63,10 +63,10 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Calculates the heading angle in client format from one location to another.
-	 * @param origin the origin location
-	 * @param target the target location
-	 * @return the heading in client format from the origin to the target location
+	 * Calculates the game heading from an origin to a target location.
+	 * @param origin starting location
+	 * @param target destination location
+	 * @return the heading
 	 */
 	public static int calculateHeadingFrom(ILocational origin, ILocational target)
 	{
@@ -74,12 +74,12 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Calculates the heading angle in client format between two sets of coordinates.
-	 * @param originX the x-coordinate of the origin
-	 * @param originY the y-coordinate of the origin
-	 * @param targetX the x-coordinate of the target location
-	 * @param targetY the y-coordinate of the target location
-	 * @return the heading in client format from the origin to the target location
+	 * Calculates the game heading from an origin point to a target point.
+	 * @param originX starting x-coordinate
+	 * @param originY starting y-coordinate
+	 * @param targetX destination x-coordinate
+	 * @param targetY destination y-coordinate
+	 * @return the heading
 	 */
 	public static int calculateHeadingFrom(int originX, int originY, int targetX, int targetY)
 	{
@@ -93,10 +93,10 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Calculates the heading angle in client format based on a specified direction vector.
-	 * @param deltaX the x-component of the direction vector
-	 * @param deltaY the y-component of the direction vector
-	 * @return the heading in client format based on the specified direction vector
+	 * Calculates the game heading from coordinate deltas.
+	 * @param deltaX difference in the x-coordinate
+	 * @param deltaY difference in the y-coordinate
+	 * @return the heading
 	 */
 	public static int calculateHeadingFrom(double deltaX, double deltaY)
 	{
@@ -110,9 +110,9 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Converts a heading value from client format to degrees.
-	 * @param clientHeading the client-specific heading value
-	 * @return the corresponding angle in degrees
+	 * Converts a raw client heading into degrees.
+	 * @param clientHeading raw heading value from the client
+	 * @return the heading in degrees
 	 */
 	public static double convertHeadingToDegree(int clientHeading)
 	{
@@ -120,16 +120,16 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Calculates the distance between two sets of coordinates, with options to include the Z-axis and return the squared distance.
-	 * @param x1 the x-coordinate of the first point
-	 * @param y1 the y-coordinate of the first point
-	 * @param z1 the z-coordinate of the first point
-	 * @param x2 the x-coordinate of the second point
-	 * @param y2 the y-coordinate of the second point
-	 * @param z2 the z-coordinate of the second point
-	 * @param includeZ if {@code true}, includes the Z-axis in the distance calculation
-	 * @param squared if {@code true}, returns the squared distance; otherwise, returns the actual distance
-	 * @return the distance between the two points, squared if specified
+	 * Calculates the distance between two 3D points with optional height and squared result.
+	 * @param x1 x of the first point
+	 * @param y1 y of the first point
+	 * @param z1 z of the first point
+	 * @param x2 x of the second point
+	 * @param y2 y of the second point
+	 * @param z2 z of the second point
+	 * @param includeZ whether to include the z axis
+	 * @param squared whether to return the squared distance
+	 * @return the distance
 	 */
 	public static double calculateDistance(double x1, double y1, double z1, double x2, double y2, double z2, boolean includeZ, boolean squared)
 	{
@@ -141,12 +141,12 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Calculates the distance between two locations, with options to include the Z-axis and return the squared distance.
-	 * @param loc1 the first location
-	 * @param loc2 the second location
-	 * @param includeZ if {@code true}, includes the Z-axis in the distance calculation
-	 * @param squared if {@code true}, returns the squared distance; otherwise, returns the actual distance
-	 * @return the distance between the two locations, squared if specified
+	 * Calculates the distance between two locations with optional height and squared result.
+	 * @param loc1 first location
+	 * @param loc2 second location
+	 * @param includeZ whether to include the z coordinate
+	 * @param squared whether to return the squared distance
+	 * @return the distance
 	 */
 	public static double calculateDistance(ILocational loc1, ILocational loc2, boolean includeZ, boolean squared)
 	{
@@ -154,12 +154,12 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Checks if two objects are within a specified range of each other, with options to include the Z-axis. Takes into account each object's collision radius if they are creatures.
-	 * @param range the maximum allowable distance between the two objects
-	 * @param obj1 the first object
-	 * @param obj2 the second object
-	 * @param includeZ if {@code true}, includes the Z-axis in the range check
-	 * @return {@code true} if the two objects are within the specified range, {@code false} otherwise
+	 * Checks whether two world objects are within range, accounting for creature collision radii.
+	 * @param range maximum allowed distance
+	 * @param obj1 first object
+	 * @param obj2 second object
+	 * @param includeZ whether to include the z coordinate
+	 * @return {@code true} if within range, {@code false} otherwise
 	 */
 	public static boolean checkIfInRange(int range, WorldObject obj1, WorldObject obj2, boolean includeZ)
 	{
@@ -183,11 +183,11 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Checks if a target object, identified by its object ID, is within a specified radius of a given object.
-	 * @param obj the reference object
-	 * @param targetObjId the object ID of the target
-	 * @param radius the maximum allowable distance between the objects
-	 * @return {@code true} if the target object is within the specified radius of the reference object, {@code false} otherwise
+	 * Checks whether a world object is within range of another object resolved by its id.
+	 * @param obj source object
+	 * @param targetObjId identifier of the target object
+	 * @param radius maximum allowed distance
+	 * @return {@code true} if found and within range, {@code false} otherwise
 	 */
 	public static boolean isInsideRangeOfObjectId(WorldObject obj, int targetObjId, int radius)
 	{
@@ -196,11 +196,11 @@ public class LocationUtil
 	}
 	
 	/**
-	 * Creates a random location around the specified center location.
-	 * @param center the center location
-	 * @param minRadius the minimum allowable distance from the center to pick a point
-	 * @param maxRadius the maximum allowable distance from the center to pick a point
-	 * @return a random location between minRange and maxRange of the center location
+	 * Generates a random location around a center point within a radius range.
+	 * @param center origin location
+	 * @param minRadius minimum distance from the center
+	 * @param maxRadius maximum distance from the center
+	 * @return a new {@code Location} at the random coordinates
 	 */
 	public static Location getRandomLocation(ILocational center, int minRadius, int maxRadius)
 	{

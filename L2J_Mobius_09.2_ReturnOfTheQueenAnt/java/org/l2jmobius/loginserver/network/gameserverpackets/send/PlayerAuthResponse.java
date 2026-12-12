@@ -19,10 +19,18 @@ package org.l2jmobius.loginserver.network.gameserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
+ * This packet is sent to the client to provide a response regarding a player's authentication attempt.<br>
+ * It informs the client whether the login process was successful or failed.
  * @author -Wooden-
  */
 public class PlayerAuthResponse extends SimpleWritablePacket
 {
+	/**
+	 * Creates a new {@code PlayerAuthResponse} packet.<br>
+	 * This constructor initializes the response for a specific account.
+	 * @param account The name of the user account.
+	 * @param response The success status of the authentication. Use {@code true} for success and {@code false} for failure.
+	 */
 	public PlayerAuthResponse(String account, boolean response)
 	{
 		writeByte(0x03);

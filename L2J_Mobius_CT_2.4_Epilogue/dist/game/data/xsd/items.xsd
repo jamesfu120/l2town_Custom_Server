@@ -40,10 +40,12 @@
 													<xs:element maxOccurs="unbounded" name="player">
 														<xs:complexType>
 															<xs:attribute name="castle" type="xs:byte" use="optional" />
+															<xs:attribute name="academy" type="xs:boolean" use="optional" />
 															<xs:attribute name="pledgeClass" type="xs:byte" use="optional" />
 															<xs:attribute name="races" type="xs:string" use="optional" />
 															<xs:attribute name="clanHall" type="xs:byte" use="optional" />
 															<xs:attribute name="isHero" type="xs:boolean" use="optional" />
+															<xs:attribute name="isNoble" type="xs:boolean" use="optional" />
 															<xs:attribute name="categoryType" type="xs:string" use="optional" />
 															<xs:attribute name="subclass" type="xs:boolean" use="optional" />
 															<xs:attribute name="level" type="xs:unsignedByte" use="optional" />
@@ -61,8 +63,10 @@
 												<xs:attribute name="isPvpFlagged" type="xs:boolean" use="optional" />
 												<xs:attribute name="categoryType" type="xs:string" use="optional" />
 												<xs:attribute name="isHero" type="xs:boolean" use="optional" />
+												<xs:attribute name="isNoble" type="xs:boolean" use="optional" />
 												<xs:attribute name="sex" type="xs:unsignedByte" use="optional" />
 												<xs:attribute name="pkCount" type="xs:unsignedByte" use="optional" />
+												<xs:attribute name="academy" type="xs:boolean" use="optional" />
 												<xs:attribute name="pledgeClass" type="xs:unsignedByte" use="optional" />
 												<xs:attribute name="level" type="xs:unsignedByte" use="optional" />
 												<xs:attribute name="clanHall" type="xs:string" use="optional" />

@@ -4,8 +4,11 @@
 		<fee step="1">
 			<requiredItem id="97147" count="1" /> <!-- Hidden Power Booster -->
 			<dailyCount>20</dailyCount>
-			<enchantExp count="0" chance="50" />
-			<enchantExp count="1" chance="50" />
+			<enchantExp count="1" chance="60" />
+			<enchantExp count="2" chance="23" />
+			<enchantExp count="3" chance="11" />
+			<enchantExp count="4" chance="4" />
+			<enchantExp count="5" chance="2" />
 		</fee>
 	</enchantFees>
 	<resetCount>

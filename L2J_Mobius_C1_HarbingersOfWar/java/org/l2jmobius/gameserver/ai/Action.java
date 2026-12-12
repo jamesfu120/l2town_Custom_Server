@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.ai;
 
 /**
- * Enum representing possible actions that can occur for an AI character.
+ * This enum represents the various types of actions an AI character can perform.<br>
+ * It is used by the AI system to determine behavior and state transitions.
  */
 public enum Action
 {
@@ -35,13 +36,7 @@ public enum Action
 	AGGRESSION,
 	
 	/** Actor is stunned and cannot act. */
-	STUNNED,
-	
-	/** Actor is paralyzed or petrified and cannot move or act. */
-	PARALYZED,
-	
-	/** Actor starts or stops sleeping. */
-	SLEEPING,
+	BLOCKED,
 	
 	/** Actor is rooted and cannot move. */
 	ROOTED,
@@ -51,9 +46,6 @@ public enum Action
 	
 	/** Previous action was completed, ready for the next. */
 	READY_TO_ACT,
-	
-	/** User's command, such as using combat magic or changing weapons. */
-	USER_CMD,
 	
 	/** Actor arrived at the assigned location. */
 	ARRIVED,

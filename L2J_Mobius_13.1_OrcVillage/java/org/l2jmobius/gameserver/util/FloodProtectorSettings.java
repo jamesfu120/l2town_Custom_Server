@@ -21,7 +21,7 @@
 package org.l2jmobius.gameserver.util;
 
 /**
- * Flood protector settings
+ * Holds configurable limits and punishment rules for a single flood protector type.
  * @author fordfrog, Mobius
  */
 public class FloodProtectorSettings
@@ -33,61 +33,109 @@ public class FloodProtectorSettings
 	private String _punishmentType;
 	private long _punishmentTime;
 	
+	/**
+	 * Creates settings for the given flood protector type.
+	 * @param floodProtectorType type of flood protection
+	 */
 	public FloodProtectorSettings(String floodProtectorType)
 	{
 		_floodProtectorType = floodProtectorType;
 	}
 	
+	/**
+	 * Returns the flood protector type.
+	 * @return the flood protector type
+	 */
 	public String getFloodProtectorType()
 	{
 		return _floodProtectorType;
 	}
 	
+	/**
+	 * Returns the protection interval.
+	 * @return the protection interval
+	 */
 	public int getProtectionInterval()
 	{
 		return _protectionInterval;
 	}
 	
+	/**
+	 * Sets the protection interval.
+	 * @param protectionInterval interval to set
+	 */
 	public void setProtectionInterval(int protectionInterval)
 	{
 		_protectionInterval = protectionInterval;
 	}
 	
+	/**
+	 * Sets whether flooding events are logged.
+	 * @param logFlooding {@code true} to enable logging, {@code false} to disable
+	 */
 	public void setLogFlooding(boolean logFlooding)
 	{
 		_logFlooding = logFlooding;
 	}
 	
+	/**
+	 * Indicates whether flooding events are logged.
+	 * @return {@code true} if logging is enabled, {@code false} otherwise
+	 */
 	public boolean isLogFlooding()
 	{
 		return _logFlooding;
 	}
 	
+	/**
+	 * Sets the violation count that triggers punishment.
+	 * @param punishmentLimit limit to set
+	 */
 	public void setPunishmentLimit(int punishmentLimit)
 	{
 		_punishmentLimit = punishmentLimit;
 	}
 	
+	/**
+	 * Returns the violation count that triggers punishment.
+	 * @return the punishment limit
+	 */
 	public int getPunishmentLimit()
 	{
 		return _punishmentLimit;
 	}
 	
+	/**
+	 * Sets the punishment type applied for flooding.
+	 * @param punishmentType punishment type to set
+	 */
 	public void setPunishmentType(String punishmentType)
 	{
 		_punishmentType = punishmentType;
 	}
 	
+	/**
+	 * Returns the punishment type applied for flooding.
+	 * @return the punishment type
+	 */
 	public String getPunishmentType()
 	{
 		return _punishmentType;
 	}
 	
+	/**
+	 * Sets the punishment duration.
+	 * @param punishmentTime duration in milliseconds
+	 */
 	public void setPunishmentTime(long punishmentTime)
 	{
 		_punishmentTime = punishmentTime;
 	}
 	
+	/**
+	 * Returns the punishment duration.
+	 * @return the punishment time
+	 */
 	public long getPunishmentTime()
 	{
 		return _punishmentTime;

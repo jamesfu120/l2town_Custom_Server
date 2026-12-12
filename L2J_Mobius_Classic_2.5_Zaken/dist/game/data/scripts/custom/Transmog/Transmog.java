@@ -44,6 +44,7 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.events.Containers;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.ListenersContainer;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerItemAdd;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogout;
@@ -55,6 +56,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
+ * Handles the transmogrification system for player equipment.<br>
+ * This class manages how items appear on a {@code Player} without affecting their base stats. It processes item data and updates visual representations based on configuration settings.
  * @author Mobius
  */
 public class Transmog extends Script
@@ -64,6 +67,11 @@ public class Transmog extends Script
 	private static final String LOAD_SQL = "SELECT itemId FROM character_transmogs WHERE owner=? ORDER BY itemId ASC;";
 	private static final String SAVE_SQL = "REPLACE INTO character_transmogs (owner,itemId) VALUE (?,?)";
 	
+	/**
+	 * Initializes the {@code Transmog} class.<br>
+	 * Registers necessary NPCs and talk IDs.<br>
+	 * Sets up event listeners if {@code TransmogConfig.ENABLE_TRANSMOG} is true.
+	 */
 	private Transmog()
 	{
 		addStartNpc(NPC);
@@ -72,12 +80,22 @@ public class Transmog extends Script
 		
 		if (TransmogConfig.ENABLE_TRANSMOG)
 		{
-			Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_ITEM_ADD, (OnPlayerItemAdd event) -> onPlayerItemAdd(event), this));
-			Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_LOGIN, (OnPlayerLogin event) -> onPlayerLogin(event), this));
-			Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
+			final ListenersContainer players = Containers.Players();
+			players.addListener(new ConsumerEventListener(players, EventType.ON_PLAYER_ITEM_ADD, (OnPlayerItemAdd event) -> onPlayerItemAdd(event), this));
+			players.addListener(new ConsumerEventListener(players, EventType.ON_PLAYER_LOGIN, (OnPlayerLogin event) -> onPlayerLogin(event), this));
+			players.addListener(new ConsumerEventListener(players, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
 		}
 	}
 	
+	/**
+	 * Handles various transmog-related events for players interacting with an {@code Npc}.<br>
+	 * It processes menu navigation, removing transmogs, and setting new transmogs.<br>
+	 * The method also generates dynamic HTML content to display available transmogs.
+	 * @param event The specific action or command string sent by the player.
+	 * @param npc The {@code Npc} entity triggering the event.
+	 * @param player The {@code Player} performing the action.
+	 * @return A {@code String} representing the HTML content to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -223,9 +241,16 @@ public class Transmog extends Script
 			HtmlUtil.sendCBHtml(player, content);
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the logic when a player adds an item to their inventory.<br>
+	 * This method checks if the item is eligible for the transmog system.<br>
+	 * If valid, it adds the item's display ID to the player's collection.<br>
+	 * A notification message is sent to the player upon successful addition.
+	 * @param event The {@code OnPlayerItemAdd} event containing the player and item data.
+	 */
 	public void onPlayerItemAdd(OnPlayerItemAdd event)
 	{
 		final ItemTemplate itemTemplate = event.getItem().getTemplate();
@@ -255,6 +280,12 @@ public class Transmog extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method loads the transmog data from the database for the current player.<br>
+	 * It stores the loaded items in the {@code PLAYER_TRANSMOGS} map.
+	 * @param event The {@code OnPlayerLogin} event containing the player information.
+	 */
 	private void onPlayerLogin(OnPlayerLogin event)
 	{
 		final Player player = event.getPlayer();
@@ -290,6 +321,12 @@ public class Transmog extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player logs out of the game.<br>
+	 * This method saves all active transmogs to the database.<br>
+	 * It also removes the player from the temporary memory cache.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	private void onPlayerLogout(OnPlayerLogout event)
 	{
 		final Player player = event.getPlayer();
@@ -319,6 +356,13 @@ public class Transmog extends Script
 		PLAYER_TRANSMOGS.remove(playerObjectId);
 	}
 	
+	/**
+	 * Converts a string event name into its corresponding {@code BodyPart}.<br>
+	 * This method maps specific slot identifiers to the correct enum value.<br>
+	 * It returns {@code BodyPart.NONE} if the provided string does not match any known part.
+	 * @param event The string identifier for the body part or equipment slot.
+	 * @return The corresponding {@code BodyPart} enum constant.
+	 */
 	private BodyPart getBodypart(String event)
 	{
 		switch (event)
@@ -378,6 +422,12 @@ public class Transmog extends Script
 		}
 	}
 	
+	/**
+	 * Checks if the provided slot name is a valid transmog location.<br>
+	 * It compares the input against a list of allowed body parts and equipment slots.
+	 * @param slot The name of the slot to validate.
+	 * @return {@code true} if the slot is valid, otherwise {@code false}.
+	 */
 	private boolean isValidSlot(String slot)
 	{
 		switch (slot)
@@ -404,12 +454,24 @@ public class Transmog extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic for when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It returns the filename of the dialogue to display.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Transmog} class.<br>
+	 * It initializes a new instance of the {@code Transmog} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Transmog();

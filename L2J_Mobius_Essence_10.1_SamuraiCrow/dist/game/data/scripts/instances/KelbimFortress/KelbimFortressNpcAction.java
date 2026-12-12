@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 
 /**
+ * Handles specific NPC actions within the {@code KelbimFortress} instance.<br>
+ * This class defines behaviors for NPCs interacting with players in this zone.
  * @author Index
  */
 public class KelbimFortressNpcAction extends Script
@@ -99,19 +101,33 @@ public class KelbimFortressNpcAction extends Script
 		new Location(-56814, 59018, -269),
 	};
 	
+	/**
+	 * Initializes the {@code KelbimFortressNpcAction} script.<br>
+	 * This constructor registers all required dialogue IDs for NPCs.<br>
+	 * It populates both first talk and general talk actions.
+	 */
 	public KelbimFortressNpcAction()
 	{
 		addFirstTalkId(ON_ACTION_DIALOGUE.keySet());
 		addTalkId(ON_KELBIM_STATUS.keySet());
 	}
 	
+	/**
+	 * Handles specific events for NPCs within the Kelbim Fortress instance.<br>
+	 * This method checks if the player can enter the fortress and processes teleport requests.<br>
+	 * It delegates logic to specific handlers based on the NPC ID and event type.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} object interacting with the NPC.
+	 * @return A string representing the HTML response or the result of the super method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final Instance world = (player == null) || (npc == null) ? null : player.getInstanceWorld();
 		if ((event == null) || (npc == null) || (world == null) || (world.getTemplateId() != KelbimFortressManager.INSTANCE_TEMPLATE_ID))
 		{
-			return super.onEvent(event, npc, player);
+			return null;
 		}
 		
 		if (!KelbimFortressManager.isAvailableToEnter(player))
@@ -136,30 +152,54 @@ public class KelbimFortressNpcAction extends Script
 			return handle18829(world, event, npc, player, id, isKelbimTeleport);
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the logic for specific NPC action 18828.<br>
+	 * It manages player teleportation and status checks based on current progress.
+	 * @param world The {@code Instance} where the action occurs.
+	 * @param event The name of the triggered {@code String} event.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @param id An {@code AtomicInteger} tracking the current progress ID.
+	 * @param isKelbimTeleport An {@code AtomicBoolean} indicating if a teleport occurred.
+	 * @return A {@code String} containing the dialogue key or {@code null}.
+	 */
 	private String handle18828(Instance world, String event, Npc npc, Player player, AtomicInteger id, AtomicBoolean isKelbimTeleport)
 	{
-		if ((id.get() == -1) || ((id.get() >= 3) && (world.getStatus() < KelbimFortressManager.KELBIM_SECOND)))
+		final int currentId = id.get();
+		if ((currentId == -1) || ((currentId >= 3) && (world.getStatus() < KelbimFortressManager.KELBIM_SECOND)))
 		{
 			world.ejectPlayer(player);
 			return ON_KELBIM_STATUS.get(npc.getId()).getKey();
 		}
 		
-		if (id.get() >= 3)
+		if (currentId >= 3)
 		{
-			id.set(id.get() - 3);
+			id.set(currentId - 3);
 			isKelbimTeleport.set(true);
 		}
-		else if ((player.getAdena() > TELEPORT_LOCATIONS_18828.get(id.get()).getKey()) && player.reduceAdena(ItemProcessType.FEE, TELEPORT_LOCATIONS_18828.get(id.get()).getKey(), npc, true))
+		else if ((player.getAdena() > TELEPORT_LOCATIONS_18828.get(currentId).getKey()) && player.reduceAdena(ItemProcessType.FEE, TELEPORT_LOCATIONS_18828.get(currentId).getKey(), npc, true))
 		{
-			player.teleToLocation(TELEPORT_LOCATIONS_18828.get(id.get()).getValue(), false, world);
+			player.teleToLocation(TELEPORT_LOCATIONS_18828.get(currentId).getValue(), false, world);
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Handles the logic for NPC action 18829.<br>
+	 * It checks if the player is eligible to teleport based on the instance status and ID.<br>
+	 * If valid, it deducts adena from the {@code Player} and teleports them to a new location.
+	 * @param world The current {@code Instance} where the action occurs.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} performing the action.
+	 * @param id An {@code AtomicInteger} representing the specific teleport index.
+	 * @param isKelbimTeleport An {@code AtomicBoolean} indicating if this is a Kelbim teleport.
+	 * @return A string containing the dialogue key or {@code null}.
+	 */
 	private String handle18829(Instance world, String event, Npc npc, Player player, AtomicInteger id, AtomicBoolean isKelbimTeleport)
 	{
 		if ((id.get() == -1) || (world.getStatus() < KelbimFortressManager.KELBIM_SECOND))
@@ -179,6 +219,14 @@ public class KelbimFortressNpcAction extends Script
 		return null;
 	}
 	
+	/**
+	 * Determines the dialogue to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the player is allowed to enter the fortress and returns the appropriate dialogue key.<br>
+	 * If conditions are not met, it falls back to the default behavior.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the dialogue file or key to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -191,6 +239,11 @@ public class KelbimFortressNpcAction extends Script
 		return KelbimFortressManager.isAvailableToEnter(player) ? (world.getStatus() >= KelbimFortressManager.KELBIM_SECOND) && ON_KELBIM_STATUS.containsKey(npc.getId()) ? ON_KELBIM_STATUS.get(npc.getId()).getValue() : ON_ACTION_DIALOGUE.get(npc.getId()).getValue() : ON_ACTION_DIALOGUE.get(npc.getId()).getKey();
 	}
 	
+	/**
+	 * This is the entry point for the application.<br>
+	 * It initializes a new instance of {@code KelbimFortressNpcAction}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new KelbimFortressNpcAction();

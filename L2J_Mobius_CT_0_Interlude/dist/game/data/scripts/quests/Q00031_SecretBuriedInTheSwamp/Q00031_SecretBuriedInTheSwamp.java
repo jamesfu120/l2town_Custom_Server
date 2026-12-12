@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Secret Buried in the Swamp (31)
+ */
 public class Q00031_SecretBuriedInTheSwamp extends Quest
 {
 	// NPCs
@@ -61,43 +64,83 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 		{
 			case "31555-01.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 66))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31665-01.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, KRORIN_JOURNAL, 1);
 				break;
 			}
 			case "31555-04.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, KRORIN_JOURNAL))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "31661-01.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				break;
 			}
 			case "31662-01.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				break;
 			}
 			case "31663-01.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				break;
 			}
 			case "31664-01.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				break;
 			}
 			case "31555-07.htm":
 			{
-				takeItems(player, KRORIN_JOURNAL, 1);
+				if (!st.isCond(7) || !hasQuestItems(player, KRORIN_JOURNAL))
+				{
+					break;
+				}
+				
+				takeItems(player, KRORIN_JOURNAL, -1);
 				giveAdena(player, 40000, true);
 				addExpAndSp(player, 130000, 0);
 				st.exitQuest(false, true);

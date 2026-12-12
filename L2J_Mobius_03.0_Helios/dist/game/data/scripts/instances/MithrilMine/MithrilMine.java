@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import quests.Q10284_AcquisitionOfDivineSword.Q10284_AcquisitionOfDivineSword;
 
 /**
- * Mithril Mine instance zone.
+ * Defines the logic and behavior for the {@code MithrilMine} instance zone.<br>
+ * This class handles the specific scripts required for players entering this area.
  * @author Adry_85
  */
 public class MithrilMine extends InstanceScript
@@ -52,6 +53,10 @@ public class MithrilMine extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 138;
 	
+	/**
+	 * Initializes the {@code MithrilMine} instance script.<br>
+	 * Sets up the required NPCs and interaction IDs for this zone.
+	 */
 	public MithrilMine()
 	{
 		super(TEMPLATE_ID);
@@ -61,8 +66,15 @@ public class MithrilMine extends InstanceScript
 		addTalkId(TARUN, KRUN, KEGOR);
 	}
 	
+	/**
+	 * Handles specific timer events for the Mithril Mine instance.<br>
+	 * This method processes logic for buffs, timers, and finishing sequences.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} object interacting with the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -74,7 +86,7 @@ public class MithrilMine extends InstanceScript
 					npc.doCast(BLESS_OF_SWORD.getSkill());
 				}
 				
-				startQuestTimer("BUFF", 30000, npc, player);
+				startScriptTimer("BUFF", 30000, npc, player);
 				break;
 			}
 			case "TIMER":
@@ -110,10 +122,16 @@ public class MithrilMine extends InstanceScript
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the dialogue logic when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method checks the quest progress of the {@code Q10284_AcquisitionOfDivineSword} quest.<br>
+	 * It returns specific HTML files based on the current memo state or falls back to the default behavior.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the dialogue file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -137,6 +155,14 @@ public class MithrilMine extends InstanceScript
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed.<br>
+	 * It checks the specific ID of the dead {@code Npc}.<br>
+	 * It updates quest progress or finishes the instance based on the kill count.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the {@code Npc} was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -157,10 +183,10 @@ public class MithrilMine extends InstanceScript
 					final QuestState qs = player.getQuestState(Q10284_AcquisitionOfDivineSword.class.getSimpleName());
 					if ((qs != null) && qs.isMemoState(2))
 					{
-						cancelQuestTimer("BUFF", npc, player);
+						cancelScriptTimer("BUFF", npc, player);
 						qs.setMemoState(3);
 						qs.setCond(6, true);
-						startQuestTimer("FINISH", 3000, npc, player);
+						startScriptTimer("FINISH", 3000, npc, player);
 						world.finishInstance();
 					}
 				}
@@ -168,6 +194,13 @@ public class MithrilMine extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * This method checks quest progress and manages item rewards or instance entry.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -197,8 +230,8 @@ public class MithrilMine extends InstanceScript
 					takeItems(talker, COLD_RESISTANCE_POTION, -1);
 					qs.setCond(5, true);
 					npc.setScriptValue(1);
-					startQuestTimer("TIMER", 3000, npc, talker);
-					startQuestTimer("BUFF", 3500, npc, talker);
+					startScriptTimer("TIMER", 3000, npc, talker);
+					startScriptTimer("BUFF", 3500, npc, talker);
 					return "18846-02.html";
 				}
 				break;
@@ -208,6 +241,11 @@ public class MithrilMine extends InstanceScript
 		return super.onTalk(npc, talker);
 	}
 	
+	/**
+	 * This is the entry point for the {@code MithrilMine} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MithrilMine();

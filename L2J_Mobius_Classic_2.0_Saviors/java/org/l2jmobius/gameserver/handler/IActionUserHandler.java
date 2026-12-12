@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.data.holders.ActionDataHolder;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This interface defines the contract for handling actions performed by a {@code Player}.<br>
+ * It allows the server to process specific user interactions and update the corresponding {@code ActionDataHolder}.
  * @author UnAfraid
  */
 public interface IActionUserHandler

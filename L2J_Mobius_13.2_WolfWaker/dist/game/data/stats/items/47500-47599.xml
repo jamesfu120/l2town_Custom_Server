@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47502" name="Superior Giant's Codex Chapter 1 - Fragment" type="EtcItem">
 		<!-- A single page from Superior Giant's Codex Chapter 1. Ten of these pages can be exchanged for Superior Giant's Codex Chapter 1 through Lias in the Dimensional Rift. -->
@@ -157,6 +158,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47512" name="Attacker's Soul" type="EtcItem">
 		<!-- The soul of the Attacker that attempts to attack through the Dimensional Rift. Collect these and take them to the Dimensional Researcher Lias. -->
@@ -168,6 +170,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47513" name="Request - Altar of Evil" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Bloody Swampland and the Altar of Evil. Required level: 85-93. Double-click to accept. -->
@@ -179,6 +182,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47514" name="Request - Gludio Territory" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Gludio Territory. Required level: 85-93. Double-click to accept. -->
@@ -190,6 +194,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47515" name="Request - Turek Orc Campsite" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Orc Barracks. Required level: 87-97. Double-click to accept. -->
@@ -201,6 +206,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47516" name="Request - Elven Forest" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Elven Forest and the Shadow of the Mother Tree. Required level: 88-98. Double-click to accept. -->
@@ -212,6 +218,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47517" name="Request - Fairy Settlement" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Fairy Settlement. Required level: 88-98. Double-click to accept. -->
@@ -223,6 +230,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47518" name="Request - Garden of Beasts" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Garden of Beasts. Required level: 89-99. Double-click to accept. -->
@@ -234,6 +242,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47519" name="Request - North of the Town of Giran" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Gorgon Flower Garden and Breka's Stronghold. Required level: 92-102. Double-click to accept. -->
@@ -245,6 +254,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47520" name="Request - Cruma Marshlands" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Bloody Swampland. Required level: 92-102. Double-click to accept. -->
@@ -256,6 +266,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47521" name="Request - Field of Silence" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat mighty monsters in the Field of Silence and Field of Whispers. Required level: 102+. Double-click to accept. -->
@@ -267,6 +278,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47522" name="Request - The Immortal Plateau" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Immortal Plateau. Required level: 93-103. Double-click to accept. -->
@@ -278,6 +290,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47523" name="Request - Isle of Souls" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters on the Isle of Souls. Required level: 93-103. Double-click to accept. -->
@@ -289,6 +302,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47524" name="Request - Cemetery" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Seal of Shillien and the Cemetery. Required level: 93-103. Double-click to accept. -->
@@ -300,6 +314,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47525" name="Request - Valley of Saints" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Valley of Saints. Required level: 93-103. Double-click to accept. -->
@@ -311,6 +326,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47526" name="Request - Southern Region, Isle of Prayer" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the south of the Isle of Prayer. Required level: 96-106. Double-click to accept. -->
@@ -322,6 +338,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47527" name="Request - Northern Region, Isle of Prayer" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the north of the Isle of Prayer. Required level: 96-106. Double-click to accept. -->
@@ -333,6 +350,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47528" name="Request - Garden of Spirits" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters in the Garden of Spirits. Required level: 100-110. Double-click to accept. -->
@@ -344,6 +362,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47529" name="Request - Atelia Fortress" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat strong monsters near the Atelia Fortress. Required level: 100-110. Double-click to accept. -->
@@ -355,6 +374,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47530" name="Request - Altar of Evil" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Bloody Swampland and the Altar of Evil. -->
@@ -366,6 +386,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47531" name="Request - Gludio Territory" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Gludio Territory. -->
@@ -377,6 +398,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47532" name="Request - Turek Orc Campsite" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Orc Barracks. -->
@@ -388,6 +410,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47533" name="Request - Elven Forest" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Elven Forest and Shadow of the Mother Tree. -->
@@ -399,6 +422,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47534" name="Request - Fairy Settlement" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Fairy Settlement. -->
@@ -410,6 +434,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47535" name="Request - Garden of Beasts" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Garden of Beasts. -->
@@ -421,6 +446,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47536" name="Request - North of the Town of Giran" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Gorgon Flower Garden and Breka's Stronghold. -->
@@ -432,6 +458,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47537" name="Request - Cruma Marshlands" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Bloody Swampland. -->
@@ -443,6 +470,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47538" name="Request - Field of Silence" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Field of Silence and the Field of Whispers. -->
@@ -454,6 +482,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47539" name="Request - The Immortal Plateau" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters on the Immortal Plateau. -->
@@ -465,6 +494,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47540" name="Request - Isle of Souls" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters on the Isle of Souls. -->
@@ -476,6 +506,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47541" name="Request - Cemetery" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters at the Seal of Shillien and Cemetery. -->
@@ -487,6 +518,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47542" name="Request - Valley of Saints" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Valley of Saints. -->
@@ -498,6 +530,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47543" name="Request - Southern Region, Isle of Prayer" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the south of the Isle of Prayer. -->
@@ -509,6 +542,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47544" name="Request - Northern Region, Isle of Prayer" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the north of the Isle of Prayer. -->
@@ -520,6 +554,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47545" name="Request - Garden of Spirits" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters around the Garden of Spirits. -->
@@ -531,6 +566,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47546" name="Request - Atelia Fortress" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Atelia Fortress. -->
@@ -542,6 +578,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47547" name="Corroded Bait" type="EtcItem">
 		<!-- A common bait that is not used anymore. Can be sold to a shop. -->
@@ -581,6 +618,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47550" name="Ugly Fish" type="EtcItem">
 		<!-- Can be exchanged for a fish dish through the Fishing Guild members. -->
@@ -588,6 +626,7 @@
 		<set name="price" val="5000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47551" name="Nimble Fish" type="EtcItem">
 		<!-- Can be exchanged for a fish dish or an appearance stone through the Fishing Guildsmen. -->
@@ -595,6 +634,7 @@
 		<set name="price" val="10000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47552" name="Powerful Fish" type="EtcItem">
 		<!-- Can be exchanged for Elcyum Powder through the Fishing Guild members. -->
@@ -603,6 +643,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47553" name="Blue Box" type="EtcItem">
 		<!-- Double-click to obtain an item. -->
@@ -616,6 +657,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45494" min="1" max="1" chance="100" /> <!-- Sturdy Fishing Rod -->
 			<item id="38154" min="50" max="50" chance="100" /> <!-- Fishing Shot -->
@@ -636,6 +678,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39720" min="1" max="1" chance="27" /> <!-- Freya's Luck Potion -->
 			<item id="45494" min="1" max="1" chance="3" /> <!-- Sturdy Fishing Rod -->
@@ -657,6 +700,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38154" min="50" max="50" chance="16.666666666667" /> <!-- Fishing Shot -->
 			<item id="39720" min="1" max="1" chance="16.666666666667" /> <!-- Freya's Luck Potion -->
@@ -673,6 +717,7 @@
 		<set name="price" val="1000000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47557" name="Master Fishing Rod Lv. 1" type="Weapon">
 		<!-- Fishing time -10 sec. A rod upgraded by the Fishing Guild Leader Santiago himself. Fishing Shots required: 1. -->
@@ -788,6 +833,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47563" name="Seed Bracelet Pack" type="EtcItem">
 		<!-- Double-click to obtain Elementary Seed Bracelet. -->
@@ -799,6 +845,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48060" min="1" max="1" chance="100" /> <!-- Elementary Seed Bracelet -->
 		</capsuled_items>
@@ -814,6 +861,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18664" level="1" /> <!-- Reward for Defeating the Giant Monsters -->
 		</skills>
@@ -829,6 +877,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18664" level="2" /> <!-- Reward for Defeating the Giant Monsters -->
 		</skills>
@@ -844,6 +893,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18664" level="3" /> <!-- Reward for Defeating the Giant Monsters -->
 		</skills>
@@ -859,6 +909,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18664" level="4" /> <!-- Reward for Defeating the Giant Monsters -->
 		</skills>
@@ -874,6 +925,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18664" level="5" /> <!-- Reward for Defeating the Giant Monsters -->
 		</skills>
@@ -889,6 +941,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18664" level="6" /> <!-- Reward for Defeating the Giant Monsters -->
 		</skills>
@@ -904,6 +957,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18664" level="7" /> <!-- Reward for Defeating the Giant Monsters -->
 		</skills>
@@ -921,6 +975,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="weight" val="10" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47551" min="5" max="5" chance="100" /> <!-- Nimble Fish -->
 			<item id="47562" min="2" max="2" chance="100" /> <!-- Santiago's Reel Fragment -->
@@ -940,6 +995,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="weight" val="10" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47551" min="5" max="5" chance="100" /> <!-- Nimble Fish -->
 			<item id="47552" min="1" max="1" chance="100" /> <!-- Powerful Fish -->
@@ -959,6 +1015,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47574" name="PA Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain an item. -->
@@ -971,6 +1028,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18666" level="1" /> <!-- PA Treasure Box -->
 		</skills>
@@ -1019,6 +1077,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18670" level="1" /> <!-- Gran Kain's Elixir -->
 		</skills>
@@ -1029,6 +1088,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47580" name="Practice Fishing Rod" additionalName="1-hour" type="Weapon">
 		<!-- A shoddy fishing rod that has been given to you for practice. It's fine for practice, though. -->
@@ -1061,6 +1121,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18673" level="1" /> <!-- Transformation Scroll: Clay Statue -->
 		</skills>
@@ -1073,6 +1134,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18674" level="1" /> <!-- Transformation Scroll: Beautiful Clay Statue -->
 		</skills>
@@ -1085,6 +1147,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18675" level="1" /> <!-- Transformation Scroll: Solid Clay Statue -->
 		</skills>
@@ -1097,6 +1160,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18676" level="1" /> <!-- Transformation Scroll: Old Clay Statue -->
 		</skills>
@@ -1109,6 +1173,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18677" level="1" /> <!-- Transformation Scroll: Pig -->
 		</skills>
@@ -1121,6 +1186,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18678" level="1" /> <!-- Transformation Scroll: Rabbit -->
 		</skills>
@@ -1133,6 +1199,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18679" level="1" /> <!-- Transformation Scroll: Queen Ant -->
 		</skills>
@@ -1145,6 +1212,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18680" level="1" /> <!-- Transformation Scroll: Orfen -->
 		</skills>
@@ -1157,6 +1225,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18681" level="1" /> <!-- Transformation Scroll: Anakim -->
 		</skills>
@@ -1169,6 +1238,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18682" level="1" /> <!-- Transformation Scroll: Lilith -->
 		</skills>
@@ -1182,6 +1252,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18683" level="1" /> <!-- Appearance Stone: Cat Fighter -->
 		</skills>
@@ -1195,6 +1266,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18684" level="1" /> <!-- Appearance Stone: Warm Bear Paws -->
 		</skills>
@@ -1208,6 +1280,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18685" level="1" /> <!-- Appearance Stone: Boxing Glove -->
 		</skills>
@@ -1221,6 +1294,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18686" level="1" /> <!-- Appearance Stone: Cupid's Bow -->
 		</skills>
@@ -1234,6 +1308,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18687" level="1" /> <!-- Appearance Stone: Wedding Bouquet - One-handed Blunt Weapon -->
 		</skills>
@@ -1247,6 +1322,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18688" level="1" /> <!-- Appearance Stone: Pig Lollipop -->
 		</skills>

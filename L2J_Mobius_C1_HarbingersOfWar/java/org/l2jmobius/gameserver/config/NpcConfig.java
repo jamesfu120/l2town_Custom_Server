@@ -28,7 +28,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 
 /**
- * This class loads all the NPC related configurations.
+ * This class handles the loading of all NPC-related configuration data.<br>
+ * It provides access to settings defined in the server configuration files.
  * @author Mobius
  */
 public class NpcConfig
@@ -61,6 +62,8 @@ public class NpcConfig
 	public static int AGGRO_DISTANCE_CHECK_RAID_RANGE;
 	public static boolean AGGRO_DISTANCE_CHECK_INSTANCES;
 	public static boolean AGGRO_DISTANCE_CHECK_RESTORE_LIFE;
+	public static boolean LONG_RANGE_GUARD;
+	public static boolean AGGRO_TERRITORY_CHECK;
 	public static boolean GUARD_ATTACK_AGGRO_MOB;
 	public static boolean ALLOW_WYVERN_UPGRADER;
 	public static double RAID_HP_REGEN_MULTIPLIER;
@@ -75,13 +78,18 @@ public class NpcConfig
 	public static Map<Integer, Integer> MINIONS_RESPAWN_TIME;
 	public static boolean FORCE_DELETE_MINIONS;
 	public static boolean RAID_DISABLE_CURSE;
-	public static int RAID_CHAOS_TIME;
+	public static int RAID_DROP_PROTECTION_TIME;
+	public static long RAID_BOSS_RESET_TIME;
 	public static int GRAND_CHAOS_TIME;
-	public static int MINION_CHAOS_TIME;
 	public static int INVENTORY_MAXIMUM_PET;
 	public static double PET_HP_REGEN_MULTIPLIER;
 	public static double PET_MP_REGEN_MULTIPLIER;
 	
+	/**
+	 * Loads all NPC configurations from the configuration file.<br>
+	 * This method populates static fields with values defined in {@code NPC.ini}.<br>
+	 * It handles various data types including booleans, integers, floats, and doubles.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(NPC_CONFIG_FILE);
@@ -107,6 +115,8 @@ public class NpcConfig
 		AGGRO_DISTANCE_CHECK_RAID_RANGE = config.getInt("AggroDistanceCheckRaidRange", 3000);
 		AGGRO_DISTANCE_CHECK_INSTANCES = config.getBoolean("AggroDistanceCheckInstances", false);
 		AGGRO_DISTANCE_CHECK_RESTORE_LIFE = config.getBoolean("AggroDistanceCheckRestoreLife", true);
+		LONG_RANGE_GUARD = config.getBoolean("LongRangeGuard", false);
+		AGGRO_TERRITORY_CHECK = config.getBoolean("AggroTerritoryCheck", false);
 		GUARD_ATTACK_AGGRO_MOB = config.getBoolean("GuardAttackAggroMob", false);
 		ALLOW_WYVERN_UPGRADER = config.getBoolean("AllowWyvernUpgrader", false);
 		RAID_HP_REGEN_MULTIPLIER = config.getDouble("RaidHpRegenMultiplier", 100) / 100;
@@ -128,6 +138,7 @@ public class NpcConfig
 			{
 				LOGGER.warning(StringUtil.concat("[CustomMinionsRespawnTime]: invalid config property -> CustomMinionsRespawnTime \"", prop, "\""));
 			}
+			
 			try
 			{
 				MINIONS_RESPAWN_TIME.put(Integer.parseInt(propSplit[0]), Integer.parseInt(propSplit[1]));
@@ -143,9 +154,9 @@ public class NpcConfig
 		
 		FORCE_DELETE_MINIONS = config.getBoolean("ForceDeleteMinions", false);
 		RAID_DISABLE_CURSE = config.getBoolean("DisableRaidCurse", false);
-		RAID_CHAOS_TIME = config.getInt("RaidChaosTime", 10);
+		RAID_DROP_PROTECTION_TIME = config.getInt("RaidDropProtectionTime", 15) * 1000;
+		RAID_BOSS_RESET_TIME = config.getInt("RaidBossResetTime", 0) * 60000L;
 		GRAND_CHAOS_TIME = config.getInt("GrandChaosTime", 10);
-		MINION_CHAOS_TIME = config.getInt("MinionChaosTime", 10);
 		INVENTORY_MAXIMUM_PET = config.getInt("MaximumSlotsForPet", 12);
 		PET_HP_REGEN_MULTIPLIER = config.getDouble("PetHpRegenMultiplier", 100) / 100;
 		PET_MP_REGEN_MULTIPLIER = config.getDouble("PetMpRegenMultiplier", 100) / 100;

@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * This class handles the logic for the {@code ResidenceOfKingIgnis} instance.<br>
+ * It manages the progression, events, and NPC behaviors specific to this dungeon.
  * @author RobikBobik
  * @NOTE: Retail like working - I get informations from wiki and youtube video.
  */
@@ -51,6 +53,10 @@ public class ResidenceOfKingIgnis extends InstanceScript
 	private static final int TEMPLATE_ID = 195;
 	private static final Map<Player, Integer> _playerFireRage = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code ResidenceOfKingIgnis} instance script.<br>
+	 * Sets up the required NPCs and interaction IDs for this zone.
+	 */
 	public ResidenceOfKingIgnis()
 	{
 		super(TEMPLATE_ID);
@@ -61,6 +67,14 @@ public class ResidenceOfKingIgnis extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method processes logic for entering the zone and using special skills.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -102,6 +116,23 @@ public class ResidenceOfKingIgnis extends InstanceScript
 				npc.broadcastSay(ChatType.NPC_SHOUT, "I help you only when you affected by Fire Rage skill.");
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events triggered within the instance.<br>
+	 * This method processes the fire rage casting of the {@code Npc}.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "CAST_FIRE_RAGE":
 			{
 				if (SkillCaster.checkUseConditions(npc, FIRE_RAGE.getSkill()))
@@ -111,16 +142,31 @@ public class ResidenceOfKingIgnis extends InstanceScript
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * This method is triggered during combat events.
+	 * @param npc The target {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in this hit.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		startQuestTimer("CAST_FIRE_RAGE", 1000, npc, null);
+		startScriptTimer("CAST_FIRE_RAGE", 1000, npc);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It checks if the {@code Instance} world exists.<br>
+	 * If it exists, the instance is finished.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the target was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -131,6 +177,11 @@ public class ResidenceOfKingIgnis extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code ResidenceOfKingIgnis} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ResidenceOfKingIgnis();

@@ -24,7 +24,7 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -32,30 +32,54 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Rebalance HP effect implementation.
+ * This class handles the {@code RebalanceHP} skill effect.<br>
+ * It manages the logic for redistributing health points between targets.
  * @author Adry_85, earendil, Brado
  */
 public class RebalanceHP extends AbstractEffect
 {
-	public RebalanceHP(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code RebalanceHP} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for the effect.
+	 */
+	public RebalanceHP(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.REBALANCE_HP;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the rebalance health effect instantly to all affected targets.<br>
+	 * This method calculates a shared HP percentage for party members and their summons.<br>
+	 * It then adjusts each target's current health based on that shared percentage.
+	 * @param effector The {@code Creature} who casts the skill.
+	 * @param effected The {@code Creature} who is primarily affected by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used to trigger the effect.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effector.isPlayer() || !effector.isInParty())
 		{
@@ -64,7 +88,7 @@ public class RebalanceHP extends AbstractEffect
 		
 		double fullHP = 0;
 		double currentHPs = 0;
-		for (WorldObject object : skill.getTargetList(effector, false))
+		for (WorldObject object : skill.getTargetsAffected(effector, effected))
 		{
 			if (object.isPlayer())
 			{
@@ -75,17 +99,26 @@ public class RebalanceHP extends AbstractEffect
 					currentHPs += member.getCurrentHp();
 				}
 				
-				final Summon summon = member.getSummon();
+				final Summon summon = member.getPet();
 				if ((summon != null) && (!summon.isDead() && LocationUtil.checkIfInRange(skill.getAffectRange(), effector, summon, true)))
 				{
 					fullHP += summon.getMaxHp();
 					currentHPs += summon.getCurrentHp();
 				}
+				
+				for (Summon servitors : member.getServitors().values())
+				{
+					if (!servitors.isDead() && LocationUtil.checkIfInRange(skill.getAffectRange(), effector, servitors, true))
+					{
+						fullHP += servitors.getMaxHp();
+						currentHPs += servitors.getCurrentHp();
+					}
+				}
 			}
 		}
 		
 		final double percentHP = currentHPs / fullHP;
-		for (WorldObject object : skill.getTargetList(effector, false))
+		for (WorldObject object : skill.getTargetsAffected(effector, effected))
 		{
 			if (object.isPlayer())
 			{
@@ -109,7 +142,7 @@ public class RebalanceHP extends AbstractEffect
 					member.setCurrentHp(newHP);
 				}
 				
-				final Summon summon = member.getSummon();
+				final Summon summon = member.getPet();
 				if ((summon != null) && (!summon.isDead() && LocationUtil.checkIfInRange(skill.getAffectRange(), effector, summon, true)))
 				{
 					double newHP = summon.getMaxHp() * percentHP;
@@ -127,6 +160,28 @@ public class RebalanceHP extends AbstractEffect
 					}
 					
 					summon.setCurrentHp(newHP);
+				}
+				
+				for (Summon servitors : member.getServitors().values())
+				{
+					if (!servitors.isDead() && LocationUtil.checkIfInRange(skill.getAffectRange(), effector, servitors, true))
+					{
+						double newHP = servitors.getMaxHp() * percentHP;
+						if (newHP > servitors.getCurrentHp()) // The target gets healed.
+						{
+							// The heal will be blocked if the current HP passes the limit.
+							if (servitors.getCurrentHp() > servitors.getMaxRecoverableHp())
+							{
+								newHP = servitors.getCurrentHp();
+							}
+							else if (newHP > servitors.getMaxRecoverableHp())
+							{
+								newHP = servitors.getMaxRecoverableHp();
+							}
+						}
+						
+						servitors.setCurrentHp(newHP);
+					}
 				}
 			}
 		}

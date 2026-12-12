@@ -23,6 +23,9 @@ package org.l2jmobius.gameserver.entity.item.enums;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Rarity ranks for unique gacha items (UR, SR, R).
+ */
 public enum UniqueGachaRank
 {
 	RANK_UR(1),
@@ -40,16 +43,29 @@ public enum UniqueGachaRank
 		}
 	}
 	
+	/**
+	 * Creates a rank with the given client id.
+	 * @param clientId The client-side rank id.
+	 */
 	UniqueGachaRank(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
+	/**
+	 * Resolves a rank from its client id.
+	 * @param clientId The client id to match.
+	 * @return The matching {@code UniqueGachaRank}, or {@code null} if none.
+	 */
 	public static UniqueGachaRank getRankByClientId(int clientId)
 	{
 		return VALUES.get(clientId);
 	}
 	
+	/**
+	 * Retrieves this rank client id.
+	 * @return The client id as an {@code int}.
+	 */
 	public int getClientId()
 	{
 		return _clientId;

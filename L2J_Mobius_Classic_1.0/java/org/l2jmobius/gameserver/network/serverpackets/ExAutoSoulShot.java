@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to handle the execution of an auto soul shot.<br>
+ * It informs the game client that a character has performed a specific automated skill action.
+ */
 public class ExAutoSoulShot extends ServerPacket
 {
 	private final int _itemId;
@@ -32,9 +36,11 @@ public class ExAutoSoulShot extends ServerPacket
 	private final int _type;
 	
 	/**
-	 * @param itemId
-	 * @param enable
-	 * @param type
+	 * Creates a new {@code ExAutoSoulShot} packet.<br>
+	 * This packet handles the automatic soul shot mechanic.
+	 * @param itemId The unique identifier for the item.
+	 * @param enable Set to {@code true} to activate or {@code false} to deactivate the feature.
+	 * @param type The specific type of the soul shot action.
 	 */
 	public ExAutoSoulShot(int itemId, boolean enable, int type)
 	{

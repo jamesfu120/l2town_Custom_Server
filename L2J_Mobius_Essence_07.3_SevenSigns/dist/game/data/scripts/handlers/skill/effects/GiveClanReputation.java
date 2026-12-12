@@ -31,24 +31,44 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Give Clan reputation effect implementation.
+ * This class handles the logic for granting clan reputation to a player.<br>
+ * It is an implementation of {@code AbstractEffect} used when a skill triggers a reputation gain.
  * @author Mobius
  */
 public class GiveClanReputation extends AbstractEffect
 {
 	private final int _reputation;
 	
+	/**
+	 * Creates a new effect to grant clan reputation.<br>
+	 * This constructor initializes the reputation amount from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public GiveClanReputation(StatSet params)
 	{
 		_reputation = params.getInt("reputation", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the reputation gain effect immediately.<br>
+	 * This method checks if both creatures are players and have a valid clan.<br>
+	 * It updates the clan reputation score and sends a message to all online members.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

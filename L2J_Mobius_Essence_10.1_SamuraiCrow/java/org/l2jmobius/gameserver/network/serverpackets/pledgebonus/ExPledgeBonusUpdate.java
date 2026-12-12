@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the client with information regarding pledge bonuses.<br>
+ * It synchronizes the current {@code ClanRewardType} data for the player.
  * @author UnAfraid
  */
 public class ExPledgeBonusUpdate extends ServerPacket
@@ -30,6 +32,12 @@ public class ExPledgeBonusUpdate extends ServerPacket
 	private final ClanRewardType _type;
 	private final int _value;
 	
+	/**
+	 * This constructor creates a new {@code ExPledgeBonusUpdate} packet.<br>
+	 * It sets the reward type and the corresponding numerical value.
+	 * @param type The {@code ClanRewardType} of the bonus.
+	 * @param value The integer amount for the bonus.
+	 */
 	public ExPledgeBonusUpdate(ClanRewardType type, int value)
 	{
 		_type = type;

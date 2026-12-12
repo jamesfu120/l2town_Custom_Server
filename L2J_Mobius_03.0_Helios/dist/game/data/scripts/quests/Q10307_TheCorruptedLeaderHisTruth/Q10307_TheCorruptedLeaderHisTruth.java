@@ -23,8 +23,8 @@ package quests.Q10307_TheCorruptedLeaderHisTruth;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 import quests.Q10306_TheCorruptedLeader.Q10306_TheCorruptedLeader;
@@ -33,7 +33,7 @@ import quests.Q10306_TheCorruptedLeader.Q10306_TheCorruptedLeader;
  * The Corrupted Leader: His Truth (10307)
  * @URL https://l2wiki.com/The_Corrupted_Leader:_His_Truth
  * @VIDEO https://www.youtube.com/watch?v=MI5Hyu7TtLw
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10307_TheCorruptedLeaderHisTruth extends Quest
 {
@@ -81,23 +81,38 @@ public class Q10307_TheCorruptedLeaderHisTruth extends Quest
 			}
 			case "32896-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "32896-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "32895-04.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= MIN_LEVEL)
 				{
 					addExpAndSp(player, 11779522, 2827);
 					giveItems(player, ENCHANT_ARMOR_R, 5);
-					qs.exitQuest(QuestType.ONE_TIME, true);
+					qs.exitQuest(QuestFinishType.ONE_TIME, true);
 					htmltext = event;
 				}
 				else

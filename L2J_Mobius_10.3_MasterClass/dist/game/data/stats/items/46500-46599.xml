@@ -7,6 +7,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46501" name="Pantheon's Soul Crystal Lv. 13" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -15,6 +16,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46502" name="Pantheon's Soul Crystal Lv. 14" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -23,6 +25,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46503" name="Pantheon's Soul Crystal Lv. 15" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -31,6 +34,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46504" name="Lionel's Soul Crystal Lv. 1" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -39,6 +43,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46505" name="Lionel's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -47,6 +52,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46506" name="Lionel's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -55,6 +61,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46507" name="Lionel's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -63,6 +70,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46508" name="Lionel's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -71,6 +79,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46509" name="Lionel's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -79,6 +88,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46510" name="Lionel's Soul Crystal Lv. 7" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -87,6 +97,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46511" name="Lionel's Soul Crystal Lv. 8" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -95,6 +106,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46512" name="Lionel's Soul Crystal Lv. 9" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -103,6 +115,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46513" name="Lionel's Soul Crystal Lv. 10" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -111,6 +124,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46514" name="Lionel's Soul Crystal Lv. 11" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -119,6 +133,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46515" name="Lionel's Soul Crystal Lv. 12" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -127,6 +142,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46516" name="Lionel's Soul Crystal Lv. 13" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -135,6 +151,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46517" name="Lionel's Soul Crystal Lv. 14" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -143,6 +160,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46518" name="Lionel's Soul Crystal Lv. 15" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Gives two options: 1) adds the Max HP bonus and a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP -->
@@ -151,6 +169,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46519" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-4. -->
@@ -158,6 +177,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46520" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-5. -->
@@ -165,6 +185,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46521" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-6. -->
@@ -172,6 +193,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46522" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-7. -->
@@ -179,6 +201,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46523" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-8. -->
@@ -186,6 +209,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46524" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-9. -->
@@ -193,6 +217,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46525" name="Practice Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster, given to you by a blacksmith for practice. Double-click to summon an Evil Spirit that can be absorbed with Practice Soul Crystal Lv. 1. -->
@@ -205,6 +230,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46526" name="Practice Soul Crystal Lv. 1" type="EtcItem">
 		<!-- A Soul Crystal received from a blacksmith for practice. Use this to bestow an effect on to the Practice Stormbringer you received from the blacksmith. -->
@@ -217,6 +243,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46527" name="Agathion Joy" type="Armor">
 		<!-- Summons Agathion Joy. <Active Skill>. 1. Agathion Teleport: Teleports you to the Town of Aden/ Town of Rune/ Talking Island Village/ Town of Giran/ Town of Goddard/ Town of Schuttgart. (Cooldown: 30 min). <Item Skill>. 1. Chase Down: Speed +66 for 15 sec. <Item Skill>. 2. Sneak: Monsters do not attack first. -->
@@ -245,6 +272,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;66;120" />
 		<set name="material" val="BRONZE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -291,6 +319,7 @@
 		<set name="weight" val="100" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46532" name="For NPC_Right Hand Ladle" type="Weapon">
 		<!-- For NPC. -->
@@ -321,6 +350,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46534" name="Gretel's Friend Summon Candy" additionalName="Event" type="EtcItem">
 		<!-- Item imbued with Gretel's magic. Can summon a friend every 30 min. Target a party member and double-click to use the skill. -->
@@ -333,6 +363,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="ELIXIR" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46535" name="Rare Accessory Pack" additionalName="7-day" type="EtcItem">
 		<!-- Double-click to obtain one of the following 7-day accessories: Blessed Antharas' Earring, Blessed Valakas' Necklace, Tauti's Ring, Earth Wyrm's Heart Ring, Blessed Zaken's Earring. Cannot be used in the Olympiad. -->
@@ -348,6 +379,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18531" level="1" /> <!-- Rare Accessory Pack -->
 		</skills>
@@ -364,6 +396,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18532" level="1" /> <!-- Expertise Rune Pack -->
 		</skills>
@@ -557,6 +590,7 @@
 		<set name="weight" val="20" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46553" name="Mystic Soul Crystal" type="EtcItem">
 		<!-- A crystal that contains the soul of a protagonist of one of the stories told in the Mystic Tavern. Imbues your weapon with this protagonist's power. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -564,6 +598,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46554" name="Flame Flower" type="EtcItem">
 		<!-- Mystic Tavern - Item that can only be used in Tauti's dungeon. Use it near the Sealed Tablet to reduce the defense of the tablet. Deleted in 1 h. after acquisition. -->
@@ -575,6 +610,7 @@
 		<set name="material" val="PAPER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18513" level="1" /> <!-- Summon Flame Flower -->
 		</skills>
@@ -586,6 +622,7 @@
 		<set name="etcitem_type" val="ELIXIR" />
 		<set name="weight" val="5" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18514" level="1" /> <!-- Seal Altar of Earth -->
 		</skills>
@@ -597,6 +634,7 @@
 		<set name="etcitem_type" val="ELIXIR" />
 		<set name="weight" val="5" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18516" level="1" /> <!-- Seal Wind Altar -->
 		</skills>
@@ -619,6 +657,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46559" name="Leona's Reward Box" type="EtcItem">
 		<!-- Reward box received from Leona Blackbird for helping her in Hellbound. Double-click to open. -->
@@ -628,6 +667,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46560" name="Kurtiz's Reward Box" type="EtcItem">
 		<!-- A reward box received from Captain Curtis for helping him with monsters of the Nightmare Kamaloka. Double-click to open. -->
@@ -639,6 +679,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18555" level="1" /> <!-- Curtis' Reward Box -->
 		</skills>
@@ -666,6 +707,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46564" name="Scroll of Escape: Mystic Tavern" type="EtcItem">
 		<!-- Teleports you to the Mystic Tavern. -->
@@ -678,6 +720,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -692,6 +735,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46566" name="Soul Crystal Lv. 2 Coupon" type="EtcItem">
 		<!-- Can be used for obtaining Kain's Soul Crystal Lv. 2 or Mermoden's Soul Crystal Lv. 2 via the blacksmith in any town. -->
@@ -700,6 +744,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46567" name="Soul Crystal Lv. 3 Coupon" type="EtcItem">
 		<!-- Can be used for obtaining Kain's Soul Crystal Lv. 3 or Mermoden's Soul Crystal Lv. 3 via the blacksmith in any town. -->
@@ -708,6 +753,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46568" name="Soul Crystal Lv. 4 Coupon" type="EtcItem">
 		<!-- Can be used for obtaining Kain's Soul Crystal Lv. 4 or Mermoden's Soul Crystal Lv. 4 via the blacksmith in any town. -->
@@ -716,6 +762,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46569" name="Soul Crystal Lv. 5 Coupon" type="EtcItem">
 		<!-- Can be used for obtaining Kain's Soul Crystal Lv. 5 or Mermoden's Soul Crystal Lv. 5 via the blacksmith in any town. -->
@@ -724,6 +771,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46570" name="Soul Crystal Coupon Pack Lv. 5" type="EtcItem">
 		<!-- Double-click to obtain Soul Crystal Coupon Lv. 5. There's a chance that you might not get anything at all. -->
@@ -736,6 +784,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LEATHER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46569" min="1" max="1" chance="10" /> <!-- Soul Crystal Lv. 5 Coupon -->
 		</capsuled_items>
@@ -946,6 +995,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46590" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-11. -->
@@ -954,6 +1004,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46591" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-12. -->
@@ -962,6 +1013,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46592" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-13. -->
@@ -970,6 +1022,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46593" name="Sealed Soul Crystal" additionalName="Not used" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Double-click to summon an Evil Spirit that can be absorbed with Soul Crystal Lv. 1-14. -->
@@ -978,6 +1031,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46594" name="Ice Crystal Shard" additionalName="Mystic Tavern - Freya" type="EtcItem">
 		<!-- Shard of a shattered Ice Crystal that made knights and monsters of the Labyrinth violent. Because of it, Melisa's health has deteriorated. Collect these and take them to Sayan. -->

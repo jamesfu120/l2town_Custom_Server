@@ -671,7 +671,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="5273" level="1" /> <!-- Power Strike -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -725,7 +725,7 @@
 			<skill id="16547" level="10" /> <!-- Danger Zone Resistance -->
 			<skill id="5298" level="1" /> <!-- Power Shot -->
 		</skillList>
-		<ai type="ARCHER" aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai type="ARCHER" aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -779,7 +779,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="5275" level="1" /> <!-- Spinning Slasher -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -833,7 +833,7 @@
 			<skill id="4438" level="5" /> <!-- Greater Sleep Resistance -->
 			<skill id="5312" level="1" /> <!-- Blaze -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -887,7 +887,7 @@
 			<skill id="4438" level="5" /> <!-- Greater Sleep Resistance -->
 			<skill id="4002" level="1" /> <!-- Blood Siphon -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -998,7 +998,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="5336" level="1" /> <!-- Spinning Slasher -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23133" level="104" type="Monster" name="Etina's Priest">
 		<parameters>
@@ -1055,7 +1055,7 @@
 			<skill id="4438" level="5" /> <!-- Greater Sleep Resistance -->
 			<skill id="4002" level="1" /> <!-- Blood Siphon -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23134" level="104" type="Monster" name="Etina's Guardian">
 		<parameters>
@@ -1112,7 +1112,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="5334" level="1" /> <!-- Power Strike -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23135" level="104" type="Monster" name="Etina's Avenger">
 		<parameters>
@@ -1169,7 +1169,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="5334" level="1" /> <!-- Power Strike -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23136" level="104" type="Monster" name="Etina's Agent">
 		<parameters>
@@ -1226,7 +1226,7 @@
 			<skill id="4438" level="5" /> <!-- Greater Sleep Resistance -->
 			<skill id="5373" level="1" /> <!-- Blaze -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23137" level="104" type="Monster" name="Etina's Darkness">
 		<parameters>
@@ -1283,7 +1283,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="6093" level="1" /> <!-- Panther Hide -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23138" level="104" type="Monster" name="Etina's Executor" title="Watchman of the Altar">
 		<parameters>
@@ -1333,7 +1333,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="6093" level="1" /> <!-- Panther Hide -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23139" level="103" type="Monster" name="Embryo Researcher">
 		<parameters>
@@ -1384,7 +1384,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="5328" level="1" /> <!-- Unholy Strike -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_LOW</clan>
 			</clanList>
@@ -1438,7 +1438,7 @@
 			<skill id="16547" level="10" /> <!-- Danger Zone Resistance -->
 			<skill id="5298" level="1" /> <!-- Power Shot -->
 		</skillList>
-		<ai type="ARCHER" aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai type="ARCHER" aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_LOW</clan>
 			</clanList>
@@ -1493,7 +1493,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="5273" level="1" /> <!-- Power Strike -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_LOW</clan>
 			</clanList>
@@ -1548,7 +1548,7 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="5273" level="1" /> <!-- Power Strike -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_LOW</clan>
 			</clanList>

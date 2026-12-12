@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.clandungeon.ExDungeonRankingList;
 
 /**
+ * This packet is sent by the client to request a ranking list for a specific dungeon.<br>
+ * It allows the server to identify which dungeon's leaderboard the player wants to view.
  * @author Serenitty
  */
 public class RequestDungeonRankingList extends ClientPacket

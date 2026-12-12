@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventInf
 import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventRareReward;
 
 /**
+ * Handles the client request to claim a rare reward from the Cross Event.<br>
+ * This packet triggers the logic to grant items or rewards based on the player's eligibility.
  * @author Smoto
  */
 public class RequestCrossEventRareReward extends ClientPacket
@@ -47,9 +49,8 @@ public class RequestCrossEventRareReward extends ClientPacket
 	@Override
 	protected void runImpl()
 	{
-		// The available count was never checked (unlimited rare rewards); an empty list (event off) recursed forever.
 		final Player player = getPlayer();
-		if ((player == null) || CrossEventManager.getInstance().getAdvancedRewardList().isEmpty() || (player.getCrossRewardsCount() < 1))
+		if ((player == null) || CrossEventManager.getInstance().getAdvancedRewardList().isEmpty() || (player.getCrossEventProgress().getAdvancedRewardCount() < 1)) // An empty list (event off) recursed forever.
 		{
 			return;
 		}
@@ -63,11 +64,17 @@ public class RequestCrossEventRareReward extends ClientPacket
 		final ItemHolder reward = new ItemHolder(item.getItemId(), item.getCount());
 		player.sendPacket(new ExCrossEventRareReward(true, reward.getId()));
 		
-		player.setCrossAdvancedRewardCount(-1);
+		player.getCrossEventProgress().addAdvancedRewardCount(-1);
 		player.addItem(ItemProcessType.REWARD, reward, player, true);
 		player.sendPacket(new ExCrossEventInfo(player));
 	}
 	
+	/**
+	 * Determines a rare reward for the cross event.<br>
+	 * It checks all advanced rewards against their drop chances.<br>
+	 * If no rewards are selected, it calls itself recursively to ensure a result is returned.
+	 * @return a {@code CrossEventAdvancedRewardHolder} object representing the selected reward.
+	 */
 	private CrossEventAdvancedRewardHolder getRareReward()
 	{
 		final List<CrossEventAdvancedRewardHolder> tempList = new ArrayList<>();

@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Sweet Whispers (15)
+ */
 public class Q00015_SweetWhispers extends Quest
 {
 	// NPCs
@@ -54,16 +57,31 @@ public class Q00015_SweetWhispers extends Quest
 		{
 			case "31302-01.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31518-01.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "31517-01.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 60217, 0);
 				st.exitQuest(false, true);
 				break;

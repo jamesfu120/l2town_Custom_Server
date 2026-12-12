@@ -22,25 +22,35 @@ package org.l2jmobius.gameserver.network.serverpackets.relics;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet confirms the successful exchange of relics between players.<br>
+ * It is sent to the client to notify them that the transaction has been completed.
  * @author CostyKiller
  */
 public class ExRelicsExchangeConfirm extends ServerPacket
 {
-	private final Player _player;
 	private final int _index;
 	private final int _relicId;
+	private final boolean _success;
 	
+	/**
+	 * Confirms the exchange of a specific relic for a player.<br>
+	 * This packet handles the final step of the relic exchange process.
+	 * @param player The {@code Player} who is performing the exchange.
+	 * @param index The position or index of the relic in the inventory.
+	 * @param relicId The unique identifier for the relic being exchanged.
+	 */
 	public ExRelicsExchangeConfirm(Player player, int index, int relicId)
 	{
-		_player = player;
 		_index = index;
 		_relicId = relicId;
+		
+		// Confirming touches the relic list, the database and the account, so it happens here rather than while the packet is written on the network thread.
+		_success = player.getRelicList().confirmExchange(index, relicId);
 	}
 	
 	@Override
@@ -48,24 +58,8 @@ public class ExRelicsExchangeConfirm extends ServerPacket
 	{
 		ServerPackets.EX_RELICS_EXCHANGE_CONFIRM.writeId(this, buffer);
 		
-		final PlayerRelicData pendingRelic = _player.getPendingRelic(_index, _relicId);
-		final PlayerRelicData registeredRelic = pendingRelic != null ? _player.confirmPendingRelic(pendingRelic) : null;
-
 		buffer.writeInt(_index);
-		buffer.writeByte(registeredRelic != null);
+		buffer.writeByte(_success);
 		buffer.writeInt(_relicId);
-		
-		if (registeredRelic == null)
-		{
-			return;
-		}
-		
-		_player.sendPacket(new ExRelicsUpdateList(1, registeredRelic.getRelicId(), registeredRelic.getRelicLevel(), registeredRelic.getRelicCount()));
-		if (!_player.isRelicRegistered(registeredRelic.getRelicId(), registeredRelic.getRelicLevel()))
-		{
-			_player.sendPacket(new ExRelicsCollectionUpdate(_player, registeredRelic.getRelicId(), registeredRelic.getRelicLevel()));
-		}
-		_player.sendPacket(new ExRelicsList(_player));
-		_player.sendPacket(new ExRelicsExchangeList(_player));
 	}
 }

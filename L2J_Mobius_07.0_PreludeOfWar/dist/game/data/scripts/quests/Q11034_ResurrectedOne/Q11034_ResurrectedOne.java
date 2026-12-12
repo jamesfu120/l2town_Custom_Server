@@ -94,6 +94,11 @@ public class Q11034_ResurrectedOne extends Quest
 			}
 			case "33177-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new ExTutorialShowId(19)); // Adventurers Guide
 				htmltext = event;

@@ -155,6 +155,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46312" name="Emergency Whistle - Barton" type="EtcItem">
 		<!-- Send a signal to Barton, who will use the Berserker skill. Using the Berserker skill will increase Barton's Debuff Resistance/ Speed/ P. Atk./ P. Accuracy/ P. Def./ Atk. Spd./ Critical Damage. Recovre 20% of HP when killing the opponent. Additionally, P. Atk. +10% and Critical Rate +100 when HP is below 60%. P. Atk. +30% and Critical Rate +300 when HP is below 30%. The whistle disappears after 2 uses. -->
@@ -167,6 +168,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46313" name="Emergency Whistle - Hayuk" type="EtcItem">
 		<!-- Send a signal to Hayuk, who will use the Phoenix Arrow skill. The whistle disappears after 2 uses. -->
@@ -179,6 +181,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46314" name="Emergency Whistle - Elise" type="EtcItem">
 		<!-- Send a signal to Elise, who will use the Celestial Party Protection skill. The whistle disappears after 2 uses. -->
@@ -191,6 +194,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46315" name="Emergency Whistle - Eliyah" type="EtcItem">
 		<!-- Send a signal to Eliyah, who will use the Shadow Hell skill. The whistle disappears after 2 uses. -->
@@ -203,6 +207,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46316" name="System Control Room Key" type="EtcItem">
 		<!-- Key to get to Core in the Cruma Tower. Key to the System Control Room. -->
@@ -213,6 +218,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46317" name="Shadow Shaper" type="Weapon">
 		<!-- Weapon of the Ashen Shadow Revolutionaries. Can only be enchanted up to +10 with a Scroll: Enchant Shadow Weapon. Soul Crystal enhancement, augmentation, crystallization, modification is impossible. -->
@@ -1168,6 +1174,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46346" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Virgo - 30-day -->
 		</capsuled_items>
@@ -1183,6 +1190,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46347" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Capricorn - 30-day -->
 		</capsuled_items>
@@ -1198,6 +1206,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46348" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Libra - 30-day -->
 		</capsuled_items>
@@ -1213,6 +1222,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46349" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Aries - 30-day -->
 		</capsuled_items>
@@ -1228,6 +1238,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46350" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Taurus - 30-day -->
 		</capsuled_items>
@@ -1243,6 +1254,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46351" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Leo - 30-day -->
 		</capsuled_items>
@@ -1258,6 +1270,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46352" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Gemini - 30-day -->
 		</capsuled_items>
@@ -1273,6 +1286,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46353" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Scorpio - 30-day -->
 		</capsuled_items>
@@ -1288,6 +1302,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46354" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Aquarius - 30-day -->
 		</capsuled_items>
@@ -1303,6 +1318,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45372" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Pisces - 30-day -->
 		</capsuled_items>
@@ -1318,6 +1334,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46355" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Sagittarius - 30-day -->
 		</capsuled_items>
@@ -1333,6 +1350,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46356" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Cancer - 30-day -->
 		</capsuled_items>
@@ -1349,6 +1367,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18503" level="1" /> <!-- Blessed Zodiac Agathion Pack (30-day) -->
 		</skills>
@@ -1375,6 +1394,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46372" name="Revolutionaries' Strategic Map Piece" type="EtcItem">
 		<!-- Part of the map that shows the strategy of the Ashen Shadow Revolutionaries. If you've collected them all, take them to Sir Klaus Vasper. -->
@@ -1387,6 +1407,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46373" name="Transport Goods" type="EtcItem">
 		<!-- Goods that Blacksmith Kluto has requested from you. If you've collected them all, take them to Blacksmith Kluto. -->
@@ -1399,6 +1420,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46374" name="Destroyed Mark Fragment" type="EtcItem">
 		<!-- Proof that you've completed that Yuyuria has requested from you. If you've collected them all, take them to Wanderer Yuyuria. -->
@@ -1411,6 +1433,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46375" name="Gludin Hero's Reward Box" type="EtcItem">
 		<!-- Reward box given in exchange for saving Gludin from danger. Double-click to use. -->
@@ -1423,6 +1446,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18496" level="1" /> <!-- Gludin Hero's Reward Box -->
 		</skills>
@@ -1437,6 +1461,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46377" name="Frozen One-handed Sword" type="Weapon">
 		<set name="icon" val="BranchSys3.iconWeapon.g_tears_sword_i00" />

@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Hero chat handler.
+ * This class handles the {@code Hero} voice chat channel.<br>
+ * It processes messages sent specifically for hero-related interactions.
  * @author durgus, JankisLT
  */
 public class ChatHeroVoice implements IChatHandler
@@ -41,6 +42,15 @@ public class ChatHeroVoice implements IChatHandler
 		ChatType.HERO_VOICE,
 	};
 	
+	/**
+	 * Handles chat messages sent through the hero voice channel.<br>
+	 * This method validates permissions and sends the message to eligible players.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the intended recipient, if any.
+	 * @param text The content of the chat message.
+	 * @param shareLocation Whether to include the sender's location in the packet.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
@@ -95,6 +105,11 @@ public class ChatHeroVoice implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of supported chat types for this handler.<br>
+	 * This method returns the internal {@code CHAT_TYPES} array.
+	 * @return an array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

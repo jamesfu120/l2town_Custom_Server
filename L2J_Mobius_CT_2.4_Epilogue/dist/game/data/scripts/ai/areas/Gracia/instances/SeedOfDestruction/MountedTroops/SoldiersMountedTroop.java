@@ -32,7 +32,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -45,7 +44,8 @@ import org.l2jmobius.gameserver.util.PolygonTerritory;
 import quests.Q00693_DefeatingDragonkinRemnants.Q00693_DefeatingDragonkinRemnants;
 
 /**
- * Gracia SoD Soldiers Mounted Troop Instance
+ * Handles the logic for the Soldiers Mounted Troop instance in the Gracia Seed of Destruction area.<br>
+ * This {@code InstanceScript} manages the spawning and behavior of mounted troop NPCs within the specific instance zone.
  * @author Lomka, Mobius
  */
 public final class SoldiersMountedTroop extends InstanceScript
@@ -91,9 +91,9 @@ public final class SoldiersMountedTroop extends InstanceScript
 		HALL_2_SPAWNS.put(DEFEATED_TROOPS_MAGIC_SOLDIER, 3);
 	}
 	
-	// @formatter:off
 	private static final int[][] HALL_ZONE_1_COORDINATES =
 	{
+		// @formatter:off
 		{-240766, 219168, -10178, -9978},
 		{-240755, 220795, -10178, -9978},
 		{-240667, 220889, -10178, -9978},
@@ -114,11 +114,17 @@ public final class SoldiersMountedTroop extends InstanceScript
 		{-239034, 219195, -10175, -9975},
 		{-238924, 219067, -10175, -9975},
 		{-238445, 219065, -10175, -9975},
+		// @formatter:on
 	};
-	// @formatter:on
 	
+	/**
+	 * Initializes the {@code SoldiersMountedTroop} instance script.<br>
+	 * This constructor sets up starting NPCs and kill IDs.<br>
+	 * It also defines the coordinates for the hall zones.
+	 */
 	public SoldiersMountedTroop()
 	{
+		super(TEMPLATE_ID);
 		addStartNpc(EDRIC);
 		addTalkId(EDRIC);
 		addKillId(DOORMAN, REMNANT_MACHINE);
@@ -133,6 +139,14 @@ public final class SoldiersMountedTroop extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method processes logic for entering the area or killing a doorman.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string representing the HTML message to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -144,18 +158,12 @@ public final class SoldiersMountedTroop extends InstanceScript
 				{
 					for (Player partyMember : player.getParty().getMembers())
 					{
-						InstanceManager.getInstance().setInstanceTime(partyMember.getObjectId(), TEMPLATE_ID, System.currentTimeMillis());
-						enterInstance(partyMember, TEMPLATE_ID);
+						enterInstance(partyMember, npc, TEMPLATE_ID);
+						InstanceManager.getInstance().setReenterPenalty(partyMember.getObjectId(), TEMPLATE_ID, System.currentTimeMillis() + 86400000); // 24 hours
 					}
 					
 					return "32527-entrance.html";
 				}
-				break;
-			}
-			case "DOORMAN_KILLED":
-			{
-				openDoor(DOORS[0], npc.getInstanceId());
-				openDoor(DOORS[1], npc.getInstanceId());
 				break;
 			}
 		}
@@ -163,7 +171,35 @@ public final class SoldiersMountedTroop extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the timers of the instance script.<br>
+	 * It opens the doors when the door man is killed.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} involved in the timer.
+	 * @param player The {@code Player} involved in the timer.
+	 */
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DOORMAN_KILLED":
+			{
+				final int npcInstanceId = npc.getInstanceId();
+				openDoor(DOORS[0], npcInstanceId);
+				openDoor(DOORS[1], npcInstanceId);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Verifies if the {@code Player} meets all requirements to enter the instance.<br>
+	 * Checks for party membership, leader status, and player limits.<br>
+	 * Validates minimum level, proximity, cooldowns, and transformation states.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
 	protected boolean checkConditions(Player player)
 	{
 		final Party party = player.getParty();
@@ -203,7 +239,7 @@ public final class SoldiersMountedTroop extends InstanceScript
 				return false;
 			}
 			
-			if (System.currentTimeMillis() < (InstanceManager.getInstance().getInstanceTime(partyMember.getObjectId(), TEMPLATE_ID) + 86400000 /* 24 hours */))
+			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember, TEMPLATE_ID))
 			{
 				final NpcHtmlMessage packet = new NpcHtmlMessage();
 				packet.setHtml(getHtm(player, "32527-instance-lock.html"));
@@ -225,18 +261,27 @@ public final class SoldiersMountedTroop extends InstanceScript
 		return true;
 	}
 	
+	/**
+	 * Handles logic when a player enters the instance.<br>
+	 * It adds the player to the allowed list of the {@code Instance}.<br>
+	 * If it is the first entrance, it spawns initial mobs and sets up the environment.
+	 * @param player The {@code Player} entering the instance.
+	 * @param world The {@code Instance} where the action occurs.
+	 * @param firstEntrance A boolean indicating if this is the players first time entering.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	protected void onEnter(Player player, Instance world, boolean firstEntrance)
 	{
 		world.addAllowed(player);
 		if (firstEntrance)
 		{
 			final Party party = player.getParty();
-			final Attackable doorMan = (Attackable) addSpawn(DOORMAN, DOORMAN_SPAWN_LOC, false, 0, false, world.getInstanceId());
+			final int worldInstanceId = world.getId();
+			final Attackable doorMan = (Attackable) addSpawn(DOORMAN, DOORMAN_SPAWN_LOC, false, 0, false, worldInstanceId);
 			doorMan.setRandomWalking(true);
 			world.setParameter("doorMan", doorMan);
 			
-			final Attackable remnantMachine = (Attackable) addSpawn(REMNANT_MACHINE, REMNANT_MACHINE_LOC, false, 0, false, world.getInstanceId());
+			final Attackable remnantMachine = (Attackable) addSpawn(REMNANT_MACHINE, REMNANT_MACHINE_LOC, false, 0, false, worldInstanceId);
 			remnantMachine.disableCoreAI(true);
 			remnantMachine.setImmobilized(true);
 			world.setParameter("remnantMachine", remnantMachine);
@@ -248,7 +293,7 @@ public final class SoldiersMountedTroop extends InstanceScript
 				{
 					final Location location = _hallZone1.getRandomPoint();
 					location.setHeading(getRandom(65536));
-					final Attackable spawn = (Attackable) addSpawn(entry.getKey(), location, false, 0, false, world.getInstanceId());
+					final Attackable spawn = (Attackable) addSpawn(entry.getKey(), location, false, 0, false, worldInstanceId);
 					spawn.setRandomWalking(true);
 				}
 			}
@@ -260,15 +305,15 @@ public final class SoldiersMountedTroop extends InstanceScript
 				{
 					final Location location = _hallZone2.getRandomPoint();
 					location.setHeading(getRandom(65536));
-					final Attackable spawn = (Attackable) addSpawn(entry.getKey(), location, false, 0, false, world.getInstanceId());
+					final Attackable spawn = (Attackable) addSpawn(entry.getKey(), location, false, 0, false, worldInstanceId);
 					spawn.setRandomWalking(true);
 				}
 			}
 			
 			// Spawn temporary teleporter.
-			addSpawn(SEED_CONTROLLER, ENTER_TELEPORT_LOC, false, 0, false, world.getInstanceId());
-			closeDoor(DOORS[0], world.getInstanceId());
-			closeDoor(DOORS[1], world.getInstanceId());
+			addSpawn(SEED_CONTROLLER, ENTER_TELEPORT_LOC, false, 0, false, worldInstanceId);
+			closeDoor(DOORS[0], worldInstanceId);
+			closeDoor(DOORS[1], worldInstanceId);
 			
 			if (party != null)
 			{
@@ -281,17 +326,25 @@ public final class SoldiersMountedTroop extends InstanceScript
 						qs.setMemoState(2);
 						qs.set("members", party.getMemberCount());
 						world.addAllowed(players);
-						teleportPlayer(players, ENTER_TELEPORT_LOC, world.getInstanceId(), true);
+						teleportPlayer(players, ENTER_TELEPORT_LOC, worldInstanceId, true);
 					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for the door man and remnant machines.<br>
+	 * It updates quest states and instance timers based on the kill.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getWorld(npc.getInstanceId());
+		final Instance world = InstanceManager.getInstance().getInstance(npc.getInstanceId());
 		if (world == null)
 		{
 			return;
@@ -300,7 +353,7 @@ public final class SoldiersMountedTroop extends InstanceScript
 		final Attackable doorMan = world.getParameters().getObject("doorMan", Attackable.class);
 		if (npc == doorMan)
 		{
-			startQuestTimer("DOORMAN_KILLED", 2000, npc, null);
+			startScriptTimer("DOORMAN_KILLED", 2000, npc);
 		}
 		
 		if (npc.getId() == REMNANT_MACHINE)
@@ -316,7 +369,7 @@ public final class SoldiersMountedTroop extends InstanceScript
 				for (Player member : party.getMembers())
 				{
 					final QuestState qs = member.getQuestState(Q00693_DefeatingDragonkinRemnants.class.getSimpleName());
-					if ((qs != null) && (member.getInstanceId() == world.getInstanceId()))
+					if ((qs != null) && (member.getInstanceId() == world.getId()))
 					{
 						qs.setMemoState(3);
 					}
@@ -324,13 +377,12 @@ public final class SoldiersMountedTroop extends InstanceScript
 			}
 			
 			// Finish Instance.
-			cancelQuestTimers("FAILED_IN_TIME");
+			cancelScriptTimers("FAILED_IN_TIME");
 			
 			final Instance instance = InstanceManager.getInstance().getInstance(npc.getInstanceId());
 			if (instance != null)
 			{
-				instance.setDuration(GeneralConfig.INSTANCE_FINISH_TIME);
-				instance.setEmptyDestroyTime(0);
+				instance.setDuration(GeneralConfig.INSTANCE_FINISH_TIME / 60000);
 			}
 		}
 	}

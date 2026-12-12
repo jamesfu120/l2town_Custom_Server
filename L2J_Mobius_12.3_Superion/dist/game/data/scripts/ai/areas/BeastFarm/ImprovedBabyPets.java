@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Improved Baby Pets AI.
+ * This class handles the improved artificial intelligence for baby pets.<br>
+ * It manages specific behaviors and interactions for these entities within the game world.
  * @author St3eT
  */
 public class ImprovedBabyPets extends Script
@@ -48,21 +49,33 @@ public class ImprovedBabyPets extends Script
 	// Skills
 	private static final int PET_CONTROL = 5771;
 	
+	/**
+	 * Initializes the {@code ImprovedBabyPets} script.<br>
+	 * Registers the required NPC IDs for baby pets.
+	 */
 	private ImprovedBabyPets()
 	{
 		addSummonSpawnId(BABY_PETS);
 	}
 	
+	/**
+	 * Handles specific events for the baby pet system.<br>
+	 * This method manages healing and buffing logic based on the {@code event} type.<br>
+	 * It checks the status of the {@code Player} and their associated summon.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (player != null)
 		{
 			final Summon summon = player.getPet();
 			if (summon == null)
 			{
-				cancelQuestTimer("HEAL", null, player);
-				cancelQuestTimer("BUFF", null, player);
+				cancelScriptTimer("HEAL", player);
+				cancelScriptTimer("BUFF", player);
 			}
 			else if (event.equals("HEAL") && player.isInCombat() && !summon.isHungry())
 			{
@@ -106,25 +119,44 @@ public class ImprovedBabyPets extends Script
 				}
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when a new {@code Summon} is spawned.<br>
+	 * It starts timers to manage healing and buffing for the owner.
+	 * @param summon The {@code Summon} entity that was just created.
+	 */
 	@Override
 	public void onSummonSpawn(Summon summon)
 	{
-		startQuestTimer("HEAL", 5000, null, summon.getOwner(), true);
-		startQuestTimer("BUFF", 10000, null, summon.getOwner(), true);
+		final Player owner = summon.getOwner();
+		startScriptTimer("HEAL", 5000, owner, true);
+		startScriptTimer("BUFF", 10000, owner, true);
 	}
 	
+	/**
+	 * This method is called when a player logs out of the game.<br>
+	 * It stops any active quest timers for the logging out player.<br>
+	 * Specifically, it cancels the {@code HEAL} and {@code BUFF} timers.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onPlayerLogout(OnPlayerLogout event)
 	{
-		cancelQuestTimer("HEAL", null, event.getPlayer());
-		cancelQuestTimer("BUFF", null, event.getPlayer());
+		final Player player = event.getPlayer();
+		cancelScriptTimer("HEAL", player);
+		cancelScriptTimer("BUFF", player);
 	}
 	
+	/**
+	 * Checks if a {@code Summon} can cast a specific buff based on its template parameters.<br>
+	 * It validates the owner status, skill conditions, and target requirements.
+	 * @param summon The {@code Summon} entity attempting to cast the buff.
+	 * @param stepNumber The current step index for the AI sequence.
+	 * @param buffNumber The specific buffer index within that step.
+	 * @return {@code true} if the buff was successfully initiated, {@code false} otherwise.
+	 */
 	private boolean castBuff(Summon summon, int stepNumber, int buffNumber)
 	{
 		final Player owner = summon.getOwner();
@@ -164,6 +196,14 @@ public class ImprovedBabyPets extends Script
 		return false;
 	}
 	
+	/**
+	 * Executes a healing skill for a specific pet.<br>
+	 * This method checks if the conditions are met to cast a heal based on the provided step and number.<br>
+	 * It determines the correct target and updates the pet's follow status if necessary.
+	 * @param summon The {@code Summon} entity that will perform the action.
+	 * @param stepNumber The specific AI step index to check for healing logic.
+	 * @param healNumber The specific healing skill identifier within that step.
+	 */
 	private void castHeal(Summon summon, int stepNumber, int healNumber)
 	{
 		final boolean previousFollowStatus = summon.getFollowStatus();
@@ -190,6 +230,11 @@ public class ImprovedBabyPets extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code ImprovedBabyPets} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ImprovedBabyPets();

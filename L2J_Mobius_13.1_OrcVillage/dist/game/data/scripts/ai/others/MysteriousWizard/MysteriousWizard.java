@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code MysteriousWizard} NPC.<br>
+ * It handles the specific actions and logic executed by this entity within the game world.
  * @author Mobius
  */
 public class MysteriousWizard extends Script
 {
 	private static final int MYSTERIOUS_WIZARD = 31522;
 	
+	/**
+	 * Private constructor for the {@code MysteriousWizard} class.<br>
+	 * It initializes the script with the required first talk ID.<br>
+	 * This constructor should not be called from outside the class.
+	 */
 	private MysteriousWizard()
 	{
 		addFirstTalkId(MYSTERIOUS_WIZARD);
@@ -39,17 +46,26 @@ public class MysteriousWizard extends Script
 		addTalkId(MYSTERIOUS_WIZARD);
 	}
 	
+	/**
+	 * Determines the correct dialogue file to display when a player talks to the NPC for the first time.<br>
+	 * It checks if the player is in the Fortress of the Dead instance.<br>
+	 * It also checks the current progress of the {@code Q10751_WindsOfFateEncounters} quest.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The name of the HTML file to be displayed as a {@code String}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{
-			if (world.getTemplateId() == 254) // Fortress of the Dead
+			final int templateId = world.getTemplateId();
+			if (templateId == 254) // Fortress of the Dead
 			{
 				return "31522-01.html";
 			}
-			else if (world.getTemplateId() == 255) // Chamber of Prophecies
+			else if (templateId == 255) // Chamber of Prophecies
 			{
 				return "31522.html";
 			}
@@ -58,6 +74,11 @@ public class MysteriousWizard extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code MysteriousWizard} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MysteriousWizard();

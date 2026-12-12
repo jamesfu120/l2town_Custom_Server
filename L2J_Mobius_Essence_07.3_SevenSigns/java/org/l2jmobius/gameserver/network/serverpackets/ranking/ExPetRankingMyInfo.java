@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet sends the personal ranking information of a player's pet to the client.<br>
+ * It contains specific data regarding the user's own entry in the {@code ExPetRanking} system.
  * @author Berezkin Nikolay
  */
 public class ExPetRankingMyInfo extends ServerPacket
@@ -44,14 +46,26 @@ public class ExPetRankingMyInfo extends ServerPacket
 	private final Map<Integer, StatSet> _rankingList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
+	/**
+	 * Creates a new {@code ExPetRankingMyInfo} packet for a specific player and pet.<br>
+	 * This constructor retrieves the ranking data for the given {@code petId}.<br>
+	 * It fetches both current and snapshot rankings from the {@code RankManager}.
+	 * @param player The {@code Player} who will receive this information.
+	 * @param petId The unique identifier of the pet to rank.
+	 */
 	public ExPetRankingMyInfo(Player player, int petId)
 	{
 		_player = player;
 		_petId = petId;
-		_ranking = RankManager.getInstance().getPetRankList().entrySet().stream().filter(it -> it.getValue().getInt("controlledItemObjId") == petId).findFirst().orElse(null);
-		_snapshotRanking = RankManager.getInstance().getSnapshotPetRankList().entrySet().stream().filter(it -> it.getValue().getInt("controlledItemObjId") == petId).findFirst().orElse(null);
-		_rankingList = RankManager.getInstance().getPetRankList();
-		_snapshotList = RankManager.getInstance().getSnapshotPetRankList();
+		
+		final Map<Integer, StatSet> rankingList = RankManager.getInstance().getPetRankList();
+		_ranking = rankingList.entrySet().stream().filter(it -> it.getValue().getInt("controlledItemObjId") == petId).findFirst().orElse(null);
+		
+		final Map<Integer, StatSet> snapshotList = RankManager.getInstance().getSnapshotPetRankList();
+		_snapshotRanking = snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("controlledItemObjId") == petId).findFirst().orElse(null);
+		
+		_rankingList = rankingList;
+		_snapshotList = snapshotList;
 	}
 	
 	@Override
@@ -68,9 +82,10 @@ public class ExPetRankingMyInfo extends ServerPacket
 		{
 			int typeRank = 1;
 			boolean found = false;
+			final int petEvolveIndex = _player.getPetEvolve(_petId).getIndex();
 			for (StatSet ss : _rankingList.values())
 			{
-				if (ss.getInt("petType", -1) == PetDataTable.getInstance().getTypeByIndex(_player.getPetEvolve(_petId).getIndex()))
+				if (ss.getInt("petType", -1) == PetData.getInstance().getTypeByIndex(petEvolveIndex))
 				{
 					if (ss.getInt("controlledItemObjId", -1) == _petId)
 					{
@@ -92,7 +107,7 @@ public class ExPetRankingMyInfo extends ServerPacket
 			boolean snapshotFound = false;
 			for (StatSet ss : _snapshotList.values())
 			{
-				if (ss.getInt("petType", -1) == PetDataTable.getInstance().getTypeByIndex(_player.getPetEvolve(_petId).getIndex()))
+				if (ss.getInt("petType", -1) == PetData.getInstance().getTypeByIndex(petEvolveIndex))
 				{
 					if (ss.getInt("controlledItemObjId", -1) == _petId)
 					{

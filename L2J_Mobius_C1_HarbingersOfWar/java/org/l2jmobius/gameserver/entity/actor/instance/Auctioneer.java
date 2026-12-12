@@ -37,13 +37,20 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.entity.residences.ClanHallAuction;
 import org.l2jmobius.gameserver.entity.residences.ClanHallAuction.Bidder;
 import org.l2jmobius.gameserver.managers.ClanHallAuctionManager;
+import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Represents an NPC that manages the auction system within clan halls.<br>
+ * This class handles interactions between players and the {@code ClanHallAuction} system.<br>
+ * It facilitates bidding, listing items, and managing auction states.
+ */
 public class Auctioneer extends Npc
 {
 	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -53,14 +60,30 @@ public class Auctioneer extends Npc
 	private static final int COND_BUSY_BECAUSE_OF_SIEGE = 1;
 	private static final int COND_REGULAR = 3;
 	
+	private static final String AUCTION_CANCEL_VAR = "AuctionCancel_";
+	private static final long AUCTION_CANCEL_BLOCK = 604800000L;
+	
 	private final Map<Integer, ClanHallAuction> _pendingAuctions = new ConcurrentHashMap<>();
 	
+	/**
+	 * Creates a new {@code Auctioneer} instance.<br>
+	 * This constructor initializes the NPC using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code Auctioneer}.
+	 * @param template The {@code NpcTemplate} used to create this NPC.
+	 */
 	public Auctioneer(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.Auctioneer);
 	}
 	
+	/**
+	 * Processes bypass commands sent by a {@code Player}.<br>
+	 * This method handles auction-related actions like listing, bidding, and confirming.<br>
+	 * It validates the current game conditions before executing the requested command.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command to be processed.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -92,6 +115,11 @@ public class Auctioneer extends Npc
 			
 			if (actualCommand.equalsIgnoreCase("auction"))
 			{
+				if (!player.hasAccess(ClanAccess.HALL_AUCTION))
+				{
+					return;
+				}
+				
 				if (val.isEmpty())
 				{
 					return;
@@ -100,6 +128,12 @@ public class Auctioneer extends Npc
 				try
 				{
 					final int days = Integer.parseInt(val);
+					if ((days != 1) && (days != 3) && (days != 7))
+					{
+						player.sendMessage("Invalid auction duration!");
+						return;
+					}
+					
 					try
 					{
 						int bid = 0;
@@ -108,7 +142,17 @@ public class Auctioneer extends Npc
 							bid = Math.min(Integer.parseInt(st.nextToken()), MAX_ADENA);
 						}
 						
-						final ClanHallAuction a = new ClanHallAuction(player.getClan().getHideoutId(), player.getClan(), days * 86400000, bid, ClanHallTable.getInstance().getClanHallByOwner(player.getClan()).getName());
+						// Bids are positive adena amounts.
+						if (bid <= 0)
+						{
+							player.sendMessage("Invalid bid!");
+							return;
+						}
+						
+						// The seller description is the rest of the bypass, html tags are removed.
+						final String[] params = command.split(" ", 4);
+						final String description = params.length < 4 ? "" : params[3].replace("<", "").replace(">", "").trim();
+						final ClanHallAuction a = new ClanHallAuction(player.getClan().getHideoutId(), player.getClan(), days * 86400000, bid, ClanHallTable.getInstance().getClanHallByOwner(player.getClan()).getName(), description);
 						if (_pendingAuctions.get(a.getId()) != null)
 						{
 							_pendingAuctions.remove(a.getId());
@@ -123,7 +167,7 @@ public class Auctioneer extends Npc
 						html.replace("%AGIT_AUCTION_END%", Instant.ofEpochMilli(a.getEndDate()).atZone(ZoneId.systemDefault()).format(DATE_FORMAT));
 						html.replace("%AGIT_AUCTION_MINBID%", String.valueOf(a.getStartingBid()));
 						html.replace("%AGIT_AUCTION_MIN%", String.valueOf(a.getStartingBid()));
-						html.replace("%AGIT_AUCTION_DESC%", ClanHallTable.getInstance().getClanHallByOwner(player.getClan()).getDesc());
+						html.replace("%AGIT_AUCTION_DESC%", a.getDescription());
 						html.replace("%AGIT_LINK_BACK%", "bypass -h npc_" + getObjectId() + "_sale2");
 						html.replace("%objectId%", String.valueOf((getObjectId())));
 						player.sendPacket(html);
@@ -141,11 +185,23 @@ public class Auctioneer extends Npc
 			}
 			else if (actualCommand.equalsIgnoreCase("confirmAuction"))
 			{
+				if (!player.hasAccess(ClanAccess.HALL_AUCTION))
+				{
+					return;
+				}
+				
+				if (hasCanceledAuctionRecently(player))
+				{
+					return;
+				}
+				
 				try
 				{
 					final ClanHallAuction a = _pendingAuctions.get(player.getClan().getHideoutId());
-					a.confirmAuction();
-					_pendingAuctions.remove(player.getClan().getHideoutId());
+					if (a.confirmAuction(player))
+					{
+						_pendingAuctions.remove(player.getClan().getHideoutId());
+					}
 				}
 				catch (Exception e)
 				{
@@ -181,7 +237,7 @@ public class Auctioneer extends Npc
 						html.replace("%AGIT_AUCTION_REMAIN%", ((a.getEndDate() - System.currentTimeMillis()) / 3600000) + " hours " + (((a.getEndDate() - System.currentTimeMillis()) / 60000) % 60) + " minutes");
 						html.replace("%AGIT_AUCTION_MINBID%", String.valueOf(a.getStartingBid()));
 						html.replace("%AGIT_AUCTION_COUNT%", String.valueOf(a.getBidders().size()));
-						html.replace("%AGIT_AUCTION_DESC%", ClanHallTable.getInstance().getAuctionableHallById(a.getItemId()).getDesc());
+						html.replace("%AGIT_AUCTION_DESC%", a.getDescription());
 						html.replace("%AGIT_LINK_BACK%", "bypass -h npc_" + getObjectId() + "_list");
 						html.replace("%AGIT_LINK_BIDLIST%", "bypass -h npc_" + getObjectId() + "_bidlist " + a.getId());
 						html.replace("%AGIT_LINK_RE%", "bypass -h npc_" + getObjectId() + "_bid1 " + a.getId());
@@ -201,6 +257,20 @@ public class Auctioneer extends Npc
 			}
 			else if (actualCommand.equalsIgnoreCase("bid"))
 			{
+				final Clan clan = player.getClan();
+				if ((clan == null) || !player.isClanLeader() || (clan.getLevel() < 2))
+				{
+					player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_THE_AUTHORITY_TO_PARTICIPATE_IN_AN_AUCTION);
+					return;
+				}
+				
+				// No bids during the dissolution grace period.
+				if (clan.getDissolvingExpiryTime() > System.currentTimeMillis())
+				{
+					player.sendPacket(SystemMessageId.YOU_CANNOT_PARTICIPATE_IN_AN_AUCTION);
+					return;
+				}
+				
 				if (val.isEmpty())
 				{
 					return;
@@ -209,12 +279,28 @@ public class Auctioneer extends Npc
 				try
 				{
 					final int auctionId = Integer.parseInt(val);
+					
+					// One auction per clan at a time.
+					final int auctionBiddedAt = clan.getAuctionBiddedAt();
+					if (((auctionBiddedAt > 0) && (auctionBiddedAt != auctionId)) || (clan.getHideoutId() > 0))
+					{
+						player.sendPacket(SystemMessageId.YOU_HAVE_ALREADY_SUBMITTED_A_BID);
+						return;
+					}
+					
 					try
 					{
 						int bid = 0;
 						if (st.countTokens() >= 1)
 						{
 							bid = Math.min(Integer.parseInt(st.nextToken()), MAX_ADENA);
+						}
+						
+						// Bids are positive adena amounts.
+						if (bid <= 0)
+						{
+							player.sendMessage("Invalid bid!");
+							return;
 						}
 						
 						ClanHallAuctionManager.getInstance().getAuction(auctionId).setBid(player, bid);
@@ -232,9 +318,16 @@ public class Auctioneer extends Npc
 			}
 			else if (actualCommand.equalsIgnoreCase("bid1"))
 			{
-				if ((player.getClan() == null) || (player.getClan().getLevel() < 2))
+				if ((player.getClan() == null) || !player.isClanLeader() || (player.getClan().getLevel() < 2))
 				{
 					player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_THE_AUTHORITY_TO_PARTICIPATE_IN_AN_AUCTION);
+					return;
+				}
+				
+				// No bids during the dissolution grace period.
+				if (player.getClan().getDissolvingExpiryTime() > System.currentTimeMillis())
+				{
+					player.sendPacket(SystemMessageId.YOU_CANNOT_PARTICIPATE_IN_AN_AUCTION);
 					return;
 				}
 				
@@ -253,11 +346,10 @@ public class Auctioneer extends Npc
 				{
 					final String filename = "data/html/auction/AgitBid1.htm";
 					
-					long minimumBid = ClanHallAuctionManager.getInstance().getAuction(Integer.parseInt(val)).getHighestBidderMaxBid();
-					if (minimumBid == 0)
-					{
-						minimumBid = ClanHallAuctionManager.getInstance().getAuction(Integer.parseInt(val)).getStartingBid();
-					}
+					// Bids are hidden, the minimum is the starting bid or the own bid when rebidding.
+					final ClanHallAuction auction = ClanHallAuctionManager.getInstance().getAuction(Integer.parseInt(val));
+					final Bidder ownBid = auction.getBidders().get(player.getClanId());
+					final long minimumBid = ownBid == null ? auction.getStartingBid() : ownBid.getBid();
 					
 					final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
 					html.setFile(player, filename);
@@ -379,7 +471,7 @@ public class Auctioneer extends Npc
 				final Map<Integer, Bidder> bidders = ClanHallAuctionManager.getInstance().getAuction(auctionId).getBidders();
 				for (Bidder b : bidders.values())
 				{
-					biders += "<tr><td>" + b.getClanName() + "</td><td>" + b.getName() + "</td><td>" + b.getTimeBid().get(Calendar.YEAR) + "/" + (b.getTimeBid().get(Calendar.MONTH) + 1) + "/" + b.getTimeBid().get(Calendar.DATE) + "</td><td>" + b.getBid() + "</td></tr>";
+					biders += "<tr><td>" + b.getClanName() + "</td><td>" + b.getName() + "</td><td>" + b.getTimeBid().get(Calendar.YEAR) + "/" + (b.getTimeBid().get(Calendar.MONTH) + 1) + "/" + b.getTimeBid().get(Calendar.DATE) + "</td></tr>";
 				}
 				
 				final String filename = "data/html/auction/AgitBidderList.htm";
@@ -413,7 +505,7 @@ public class Auctioneer extends Npc
 						html.replace("%AGIT_AUCTION_REMAIN%", ((a.getEndDate() - System.currentTimeMillis()) / 3600000) + " hours " + (((a.getEndDate() - System.currentTimeMillis()) / 60000) % 60) + " minutes");
 						html.replace("%AGIT_AUCTION_MINBID%", String.valueOf(a.getStartingBid()));
 						html.replace("%AGIT_AUCTION_MYBID%", String.valueOf(a.getBidders().get(player.getClanId()).getBid()));
-						html.replace("%AGIT_AUCTION_DESC%", ClanHallTable.getInstance().getAuctionableHallById(a.getItemId()).getDesc());
+						html.replace("%AGIT_AUCTION_DESC%", a.getDescription());
 						html.replace("%objectId%", String.valueOf(getObjectId()));
 						html.replace("%AGIT_LINK_BACK%", "bypass -h npc_" + getObjectId() + "_start");
 					}
@@ -443,7 +535,7 @@ public class Auctioneer extends Npc
 						html.replace("%AGIT_AUCTION_REMAIN%", ((a.getEndDate() - System.currentTimeMillis()) / 3600000) + " hours " + (((a.getEndDate() - System.currentTimeMillis()) / 60000) % 60) + " minutes");
 						html.replace("%AGIT_AUCTION_MINBID%", String.valueOf(a.getStartingBid()));
 						html.replace("%AGIT_AUCTION_BIDCOUNT%", String.valueOf(a.getBidders().size()));
-						html.replace("%AGIT_AUCTION_DESC%", ClanHallTable.getInstance().getAuctionableHallById(a.getItemId()).getDesc());
+						html.replace("%AGIT_AUCTION_DESC%", a.getDescription());
 						html.replace("%AGIT_LINK_BACK%", "bypass -h npc_" + getObjectId() + "_start");
 						html.replace("%id%", String.valueOf(a.getId()));
 						html.replace("%objectId%", String.valueOf(getObjectId()));
@@ -537,11 +629,19 @@ public class Auctioneer extends Npc
 			}
 			else if (actualCommand.equalsIgnoreCase("doCancelAuction"))
 			{
-				if (ClanHallAuctionManager.getInstance().getAuction(player.getClan().getHideoutId()) != null)
+				if (!player.hasAccess(ClanAccess.HALL_AUCTION))
 				{
-					ClanHallAuctionManager.getInstance().getAuction(player.getClan().getHideoutId()).cancelAuction();
+					return;
+				}
+				
+				final ClanHallAuction auction = ClanHallAuctionManager.getInstance().getAuction(player.getClan().getHideoutId());
+				if (auction != null)
+				{
+					auction.cancelAuction();
+					GlobalVariablesManager.getInstance().set(AUCTION_CANCEL_VAR + player.getClanId(), System.currentTimeMillis());
 					player.sendMessage("Your auction has been canceled");
 				}
+				
 				return;
 			}
 			else if (actualCommand.equalsIgnoreCase("sale2"))
@@ -564,6 +664,11 @@ public class Auctioneer extends Npc
 					html.setFile(player, filename);
 					html.replace("%objectId%", String.valueOf(getObjectId()));
 					player.sendPacket(html);
+					return;
+				}
+				
+				if (hasCanceledAuctionRecently(player))
+				{
 					return;
 				}
 				
@@ -636,6 +741,12 @@ public class Auctioneer extends Npc
 		super.onBypassFeedback(player, command);
 	}
 	
+	/**
+	 * Opens the auction interface for a specific player.<br>
+	 * This method checks if the auction is currently available.<br>
+	 * It sends the correct {@code NpcHtmlMessage} based on the current game state.
+	 * @param player The {@code Player} who will view the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
@@ -651,14 +762,20 @@ public class Auctioneer extends Npc
 			filename = "data/html/auction/auction.htm";
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		html.replace("%npcId%", String.valueOf(getId()));
 		html.replace("%npcname%", getName());
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Checks if the current environment allows for auction activity.<br>
+	 * It verifies if a castle is active and whether a siege is currently in progress.
+	 * @return an {@code int} representing the status condition.
+	 */
 	private int validateCondition()
 	{
 		if ((getCastle() != null) && (getCastle().getResidenceId() > 0))
@@ -674,6 +791,13 @@ public class Auctioneer extends Npc
 		return COND_ALL_FALSE;
 	}
 	
+	/**
+	 * Determines the name of the town picture based on the player's location.<br>
+	 * It checks the {@code MapRegionData} to find the nearest town ID.<br>
+	 * The method returns a string representing the town name.
+	 * @param plyr The {@code Player} object used to determine the current location.
+	 * @return A {@code String} containing the name of the nearest town.
+	 */
 	private String getPictureName(Player plyr)
 	{
 		final int nearestTownId = MapRegionData.getInstance().getMapRegionLocId(plyr);
@@ -719,5 +843,21 @@ public class Auctioneer extends Npc
 		}
 		
 		return nearestTown;
+	}
+	
+	/**
+	 * Clans that cancelled a clan hall sale cannot put a hall up for auction again for 7 days.
+	 * @param player the player whose clan wants to sell its hall
+	 * @return {@code true} if the clan cancelled a sale less than 7 days ago, the player is told so
+	 */
+	private boolean hasCanceledAuctionRecently(Player player)
+	{
+		if ((GlobalVariablesManager.getInstance().getLong(AUCTION_CANCEL_VAR + player.getClanId(), 0) + AUCTION_CANCEL_BLOCK) > System.currentTimeMillis())
+		{
+			player.sendPacket(SystemMessageId.IT_HAS_NOT_YET_BEEN_SEVEN_DAYS_SINCE_CANCELING_AN_AUCTION);
+			return true;
+		}
+		
+		return false;
 	}
 }

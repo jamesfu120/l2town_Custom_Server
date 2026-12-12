@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a physical defense bonus to an actor's armor.<br>
+ * It modifies the {@code Stat} values associated with physical protection when triggered by a skill effect.
  * @author Norvox
  */
 public class ArmorBonusPhysicalDefence extends AbstractStatEffect
@@ -35,6 +37,12 @@ public class ArmorBonusPhysicalDefence extends AbstractStatEffect
 	private final int _paperdollSlot;
 	private final ArmorPhysicalDefenceType _defenceType;
 	
+	/**
+	 * Creates a new instance of {@code ArmorBonusPhysicalDefence}.<br>
+	 * This constructor initializes the effect based on provided parameters.<br>
+	 * It determines the specific armor slot and defense type from the input set.
+	 * @param params The {@code StatSet} containing configuration data for this effect.
+	 */
 	public ArmorBonusPhysicalDefence(StatSet params)
 	{
 		super(params, Stat.ARMOR_BONUS_PHYSICAL_DEFENCE);
@@ -121,12 +129,27 @@ public class ArmorBonusPhysicalDefence extends AbstractStatEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * It verifies that the {@code effected} creature is wearing an item in the correct slot.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the target has an item in the required slot, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canPump(Creature effector, Creature effected, Skill skill)
 	{
 		return effected.asPlayer().getInventory().getPaperdollItem(_paperdollSlot) != null;
 	}
 	
+	/**
+	 * Applies a physical defense bonus to the target.<br>
+	 * This method updates the {@code Stat} of the {@code effected} creature.<br>
+	 * It uses the amount defined in this effect instance.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered the effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

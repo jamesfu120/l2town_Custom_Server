@@ -272,6 +272,16 @@
 		<!-- Max P. Critical increases. Applies when a dagger or dual dagger is equipped. -->
 		<icon>icon.skill0819</icon>
 		<operateType>P</operateType>
+		<effects>
+			<effect name="AddMaxPhysicalCriticalRate">
+				<amount>50</amount>
+				<mode>DIFF</mode>
+				<weaponType>
+					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
+				</weaponType>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="10653" toLevel="1" name="Shadow Evasion">
 		<!-- Becomes immune from all debuffs and evades physical and magic skills at a 50% probability for 10 seconds. Unable to cast Shadow Hide. Requires dagger/dual dagger. -->

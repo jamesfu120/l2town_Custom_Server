@@ -34,17 +34,32 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player is currently participating in a siege.<br>
+ * This condition validates whether the {@code Creature} is involved in an active {@code Siege} or {@code FortSiege}.
  * @author dontknowdontcare
  */
 public class OpInSiegeSkillCondition implements ISkillCondition
 {
 	private final Set<Integer> _residenceIds = new HashSet<>();
 	
+	/**
+	 * Creates a new condition to check if an action occurs during a siege.<br>
+	 * It initializes the required residence IDs from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public OpInSiegeSkillCondition(StatSet params)
 	{
 		_residenceIds.addAll(params.getList("residenceIds", Integer.class));
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This method verifies if the {@code caster} meets the required siege conditions.
+	 * @param caster The creature attempting to cast the skill.
+	 * @param skill The skill being used.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
@@ -59,6 +74,13 @@ public class OpInSiegeSkillCondition implements ISkillCondition
 		return false;
 	}
 	
+	/**
+	 * Checks if the {@code caster} is currently inside a valid active siege zone.<br>
+	 * This method verifies both fort and castle sieges based on the provided {@code id}.
+	 * @param caster The {@code Creature} performing the action.
+	 * @param id The unique identifier for the siege.
+	 * @return {@code true} if the {@code caster} is inside an active siege zone, otherwise {@code false}.
+	 */
 	private boolean valid(Creature caster, int id)
 	{
 		final FortSiege fortSiege = FortSiegeManager.getInstance().getSiege(id);

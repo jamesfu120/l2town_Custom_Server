@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Sagittarius (82)
  * @author QuangNguyen
  */
 public class Q00082_SagaOfTheSagittarius extends Quest

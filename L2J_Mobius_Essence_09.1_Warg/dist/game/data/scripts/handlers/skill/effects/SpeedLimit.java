@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a speed limit effect to an entity.<br>
+ * It ensures that movement speeds do not exceed a specific defined threshold.
  * @author dontknowdontcare
  */
 public class SpeedLimit extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code SpeedLimit} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public SpeedLimit(StatSet params)
 	{
 		super(params, Stat.SPEED_LIMIT);

@@ -40,11 +40,15 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.network.holders.TradeList;
 import org.l2jmobius.gameserver.network.serverpackets.ExPrivateStoreSetWholeMsg;
 import org.l2jmobius.gameserver.util.FormatUtil;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
+ * Manages the logic for selling buffs within the game world.<br>
+ * It handles data loading and processing for buff sales based on {@code SellBuffsConfig}.<br>
+ * This class ensures that players can interact with sellable buffs correctly.
  * @author St3eT
  */
 public class SellBuffsManager implements IXmlReader
@@ -54,11 +58,20 @@ public class SellBuffsManager implements IXmlReader
 	private static final Set<Integer> ALLOWED_BUFFS = new HashSet<>();
 	private static final String HTML_FOLDER = "data/html/mods/SellBuffs/";
 	
+	/**
+	 * Initializes a new instance of the {@code SellBuffsManager}.<br>
+	 * This constructor calls the {@code load()} method to prepare the manager.
+	 */
 	protected SellBuffsManager()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the sell buffs configuration from the data files.<br>
+	 * This method checks if {@code SellBuffsConfig.SELLBUFF_ENABLED} is true.<br>
+	 * It clears the existing list and parses the allowed buffs from {@code data/SellBuffData.xml}.
+	 */
 	@Override
 	public void load()
 	{
@@ -70,6 +83,12 @@ public class SellBuffsManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to identify allowed skills.<br>
+	 * It extracts IDs from all {@code skill} tags and adds them to the internal set.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -83,11 +102,10 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Sends the sell menu HTML to the specified player.
-	 * <p>
-	 * This displays either a menu for starting to sell buffs or a message indicating that the player is already selling buffs.
-	 * </p>
-	 * @param player the {@link Player} to display the menu to
+	 * Opens the sell buffs menu for a specific player.<br>
+	 * It checks if the player is currently selling buffs to determine which HTML file to display.<br>
+	 * The resulting HTML content is then sent to the player via the {@code CommunityBoardHandler}.
+	 * @param player The {@code Player} who will receive the sell menu.
 	 */
 	public void sendSellMenu(Player player)
 	{
@@ -96,12 +114,10 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Sends the buff choice menu to the specified player.
-	 * <p>
-	 * The menu displays a list of available buffs that the player can choose to sell.
-	 * </p>
-	 * @param player the {@link Player} to display the menu to
-	 * @param index the starting index for paginated buff options
+	 * Sends the buff choice menu to a specific player.<br>
+	 * This method retrieves the HTML template and replaces the list placeholder with skill data.
+	 * @param player The {@code Player} who will receive the menu.
+	 * @param index The {@code int} index used to determine which skills to display.
 	 */
 	public void sendBuffChoiceMenu(Player player, int index)
 	{
@@ -111,8 +127,10 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Sends the buff edit menu to the specified player, allowing them to modify prices or remove buffs from their sell list.
-	 * @param player the {@link Player} to display the edit menu to
+	 * Opens the buff editing menu for a specific player.<br>
+	 * This method retrieves the base HTML and replaces the list placeholder with the generated edit menu.<br>
+	 * It then sends the final result to the {@code Player}.
+	 * @param player The {@code Player} who will receive the menu.
 	 */
 	public void sendBuffEditMenu(Player player)
 	{
@@ -122,10 +140,12 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Sends the buff purchase menu to a player, showing the buffs available for purchase from a seller.
-	 * @param player the {@link Player} to display the menu to
-	 * @param seller the {@link Player} selling the buffs
-	 * @param index the starting index for paginated buff options
+	 * Sends the buff purchase menu to a specific player.<br>
+	 * This method displays the list of buffs available from a seller.<br>
+	 * It replaces the placeholder in the HTML template with the generated menu content.
+	 * @param player The {@code Player} who will receive the menu.
+	 * @param seller The {@code Player} who is currently selling the buffs.
+	 * @param index The specific {@code int} index of the buff to display.
 	 */
 	public void sendBuffMenu(Player player, Player seller, int index)
 	{
@@ -140,28 +160,32 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Initiates the buff selling process for the specified player.
-	 * <p>
-	 * The player is set up to sell buffs, with a private store type and title, and a sell menu is displayed.
-	 * </p>
-	 * @param player the {@link Player} who wants to start selling buffs
-	 * @param title the title of the buff store
+	 * Starts the sell buffs process for a specific player.<br>
+	 * This method puts the {@code Player} into a sitting position and enables their selling status.<br>
+	 * It sets the private store type to {@code PrivateStoreType.PACKAGE_SELL} and updates the list title.<br>
+	 * Finally, it broadcasts the updated information and opens the sell menu for the player.
+	 * @param player The {@code Player} who will start selling buffs.
+	 * @param title The display name for the sell list.
 	 */
 	public void startSellBuffs(Player player, String title)
 	{
 		player.sitDown();
 		player.setSellingBuffs(true);
 		player.setPrivateStoreType(PrivateStoreType.PACKAGE_SELL);
-		player.getSellList().setTitle(title);
-		player.getSellList().setPackaged(true);
+		final TradeList sellList = player.getSellList();
+		sellList.setTitle(title);
+		sellList.setPackaged(true);
 		player.broadcastUserInfo();
 		player.broadcastPacket(new ExPrivateStoreSetWholeMsg(player));
 		sendSellMenu(player);
 	}
 	
 	/**
-	 * Stops the buff selling process for the specified player and resets the store type.
-	 * @param player the {@link Player} who wants to stop selling buffs
+	 * Stops the active sell buffs process for a specific player.<br>
+	 * This method resets the player's selling status and private store type.<br>
+	 * It also forces the player to stand up and updates their information.<br>
+	 * Finally, it sends the default sell menu to the player.
+	 * @param player The {@code Player} whose sell buffs are being stopped.
 	 */
 	public void stopSellBuffs(Player player)
 	{
@@ -173,10 +197,12 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Builds an HTML-formatted menu listing available buffs from the specified seller.
-	 * @param seller the {@link Player} selling the buffs
-	 * @param index the starting index for paginated buff options
-	 * @return a string of HTML representing the buff menu
+	 * Constructs the HTML string for the buff selling menu.<br>
+	 * It generates a paginated table of buffs available from a specific seller.<br>
+	 * The method includes MP gauges, skill icons, costs, and navigation buttons.
+	 * @param seller The {@code Player} who is currently selling the buffs.
+	 * @param index The current page index for pagination.
+	 * @return A {@code String} containing the formatted HTML menu.
 	 */
 	private String buildBuffMenu(Player seller, int index)
 	{
@@ -226,6 +252,7 @@ public class SellBuffsManager implements IXmlReader
 		sb.append("<td fixwidth=\"20\"></td>");
 		sb.append("</tr>");
 		
+		final int sellerObjectId = seller.getObjectId();
 		for (SellBuffHolder holder : sellList)
 		{
 			final Skill skill = seller.getKnownSkill(holder.getSkillId());
@@ -236,15 +263,17 @@ public class SellBuffsManager implements IXmlReader
 			}
 			
 			final ItemTemplate item = ItemData.getInstance().getTemplate(SellBuffsConfig.SELLBUFF_PAYMENT_ID);
+			final int skillId = skill.getId();
+			final int skillLevel = skill.getLevel();
 			
 			sb.append("<tr>");
 			sb.append("<td fixwidth=\"20\"></td>");
 			sb.append("<td align=center><img src=\"" + skill.getIcon() + "\" width=\"32\" height=\"32\"></td>");
-			sb.append("<td align=left>" + skill.getName() + (skill.getLevel() > 100 ? "<font color=\"LEVEL\"> + " + (skill.getLevel() % 100) + "</font></td>" : "</td>"));
-			sb.append("<td align=center>" + ((skill.getLevel() > 100) ? SkillData.getInstance().getMaxLevel(skill.getId()) : skill.getLevel()) + "</td>");
+			sb.append("<td align=left>" + skill.getName() + (skillLevel > 100 ? "<font color=\"LEVEL\"> + " + (skillLevel % 100) + "</font></td>" : "</td>"));
+			sb.append("<td align=center>" + ((skillLevel > 100) ? SkillData.getInstance().getMaxLevel(skillId) : skillLevel) + "</td>");
 			sb.append("<td align=center> <font color=\"1E90FF\">" + (skill.getMpConsume() * SellBuffsConfig.SELLBUFF_MP_MULTIPLER) + "</font></td>");
 			sb.append("<td align=center> " + FormatUtil.formatAdena(holder.getPrice()) + " <font color=\"LEVEL\"> " + (item != null ? item.getName() : "") + "</font> </td>");
-			sb.append("<td align=center fixwidth=\"50\"><button value=\"Buy Buff\" action=\"bypass -h sellbuffbuyskill " + seller.getObjectId() + " " + skill.getId() + " " + index + "\" width=\"85\" height=\"26\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+			sb.append("<td align=center fixwidth=\"50\"><button value=\"Buy Buff\" action=\"bypass -h sellbuffbuyskill " + sellerObjectId + " " + skillId + " " + index + "\" width=\"85\" height=\"26\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
 			sb.append("</tr>");
 			sb.append("<tr><td><br><br></td></tr>");
 		}
@@ -270,12 +299,12 @@ public class SellBuffsManager implements IXmlReader
 		
 		if (previousIndex > -1)
 		{
-			sb.append("<td align=left><button value=\"Previous Page\" action=\"bypass -h sellbuffbuymenu " + seller.getObjectId() + " " + previousIndex + "\" width=\"100\" height=\"30\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+			sb.append("<td align=left><button value=\"Previous Page\" action=\"bypass -h sellbuffbuymenu " + sellerObjectId + " " + previousIndex + "\" width=\"100\" height=\"30\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
 		}
 		
 		if (nextIndex > -1)
 		{
-			sb.append("<td align=right><button value=\"Next Page\" action=\"bypass -h sellbuffbuymenu " + seller.getObjectId() + " " + nextIndex + "\" width=\"100\" height=\"30\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+			sb.append("<td align=right><button value=\"Next Page\" action=\"bypass -h sellbuffbuymenu " + sellerObjectId + " " + nextIndex + "\" width=\"100\" height=\"30\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
 		}
 		sb.append("</tr>");
 		sb.append("</table>");
@@ -283,9 +312,12 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Builds an HTML-formatted menu for editing buffs the player has listed for sale.
-	 * @param player the {@link Player} editing their buff list
-	 * @return a string of HTML representing the edit menu
+	 * Constructs the HTML string for the buff editing menu.<br>
+	 * It displays a table of buffs currently being sold by the player.<br>
+	 * If no buffs are found, it shows an empty message.<br>
+	 * Otherwise, it lists each skill with its icon, name, level, and price.
+	 * @param player The {@code Player} who owns the selling buffs.
+	 * @return A {@code String} containing the generated HTML content.
 	 */
 	private String buildEditMenu(Player player)
 	{
@@ -305,7 +337,8 @@ public class SellBuffsManager implements IXmlReader
 		sb.append("<td fixwidth=\"20\"></td>");
 		sb.append("</tr>");
 		
-		if (player.getSellingBuffs().isEmpty())
+		final List<SellBuffHolder> sellingBuffs = player.getSellingBuffs();
+		if (sellingBuffs.isEmpty())
 		{
 			sb.append("</table>");
 			sb.append("<br><br><br>");
@@ -313,7 +346,7 @@ public class SellBuffsManager implements IXmlReader
 		}
 		else
 		{
-			for (SellBuffHolder holder : player.getSellingBuffs())
+			for (SellBuffHolder holder : sellingBuffs)
 			{
 				final Skill skill = player.getKnownSkill(holder.getSkillId());
 				if (skill == null)
@@ -321,15 +354,18 @@ public class SellBuffsManager implements IXmlReader
 					continue;
 				}
 				
+				final int skillId = skill.getId();
+				final int skillLevel = skill.getLevel();
+				
 				sb.append("<tr>");
 				sb.append("<td fixwidth=\"20\"></td>");
 				sb.append("<td align=center><img src=\"" + skill.getIcon() + "\" width=\"32\" height=\"32\"></td>"); // Icon
-				sb.append("<td align=left>" + skill.getName() + (skill.getLevel() > 100 ? "<font color=\"LEVEL\"> + " + (skill.getLevel() % 100) + "</font></td>" : "</td>")); // Name + enchant
-				sb.append("<td align=center>" + ((skill.getLevel() > 100) ? SkillData.getInstance().getMaxLevel(skill.getId()) : skill.getLevel()) + "</td>"); // Level
+				sb.append("<td align=left>" + skill.getName() + (skillLevel > 100 ? "<font color=\"LEVEL\"> + " + (skillLevel % 100) + "</font></td>" : "</td>")); // Name + enchant
+				sb.append("<td align=center>" + ((skillLevel > 100) ? SkillData.getInstance().getMaxLevel(skillId) : skillLevel) + "</td>"); // Level
 				sb.append("<td align=center> " + FormatUtil.formatAdena(holder.getPrice()) + " </td>"); // Price show
-				sb.append("<td align=center><edit var=\"price_" + skill.getId() + "\" width=120 type=\"number\"></td>"); // Price edit
-				sb.append("<td align=center><button value=\"Edit\" action=\"bypass -h sellbuffchangeprice " + skill.getId() + " $price_" + skill.getId() + "\" width=\"85\" height=\"26\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
-				sb.append("<td align=center><button value=\" X \" action=\"bypass -h sellbuffremove " + skill.getId() + "\" width=\"26\" height=\"26\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+				sb.append("<td align=center><edit var=\"price_" + skillId + "\" width=120 type=\"number\"></td>"); // Price edit
+				sb.append("<td align=center><button value=\"Edit\" action=\"bypass -h sellbuffchangeprice " + skillId + " $price_" + skillId + "\" width=\"85\" height=\"26\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+				sb.append("<td align=center><button value=\" X \" action=\"bypass -h sellbuffremove " + skillId + "\" width=\"26\" height=\"26\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
 				sb.append("</tr>");
 				sb.append("<tr><td><br><br></td></tr>");
 			}
@@ -340,10 +376,12 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Builds an HTML-formatted menu listing available skills the player can add to their buff sell list.
-	 * @param player the {@link Player} adding skills to their sell list
-	 * @param index the starting index for paginated skill options
-	 * @return a string of HTML representing the skill menu
+	 * Constructs the HTML string for the skill selection menu.<br>
+	 * It filters skills based on allowed buffs and current list status.<br>
+	 * The method handles pagination by showing 10 items per page.
+	 * @param player The {@code Player} whose skills are being displayed.
+	 * @param index The current page index for the skill list.
+	 * @return A string containing the formatted HTML for the menu.
 	 */
 	private String buildSkillMenu(Player player, int index)
 	{
@@ -367,9 +405,10 @@ public class SellBuffsManager implements IXmlReader
 			}
 		}
 		
-		if ((count > 10) && (count > (index + 10)))
+		final int indexPlusTen = index + 10;
+		if ((count > 10) && (count > indexPlusTen))
 		{
-			nextIndex = index + 10;
+			nextIndex = indexPlusTen;
 		}
 		
 		if (index >= 10)
@@ -399,13 +438,15 @@ public class SellBuffsManager implements IXmlReader
 		{
 			for (Skill skill : skillList)
 			{
+				final int skillId = skill.getId();
+				final int skillLevel = skill.getLevel();
 				sb.append("<tr>");
 				sb.append("<td fixwidth=\"20\"></td>");
 				sb.append("<td align=center><img src=\"" + skill.getIcon() + "\" width=\"32\" height=\"32\"></td>");
-				sb.append("<td align=left>" + skill.getName() + (skill.getLevel() > 100 ? "<font color=\"LEVEL\"> + " + (skill.getLevel() % 100) + "</font></td>" : "</td>"));
-				sb.append("<td align=center>" + ((skill.getLevel() > 100) ? SkillData.getInstance().getMaxLevel(skill.getId()) : skill.getLevel()) + "</td>");
-				sb.append("<td align=center><edit var=\"price_" + skill.getId() + "\" width=120 type=\"number\"></td>");
-				sb.append("<td align=center fixwidth=\"50\"><button value=\"Add Buff\" action=\"bypass -h sellbuffaddskill " + skill.getId() + " $price_" + skill.getId() + "\" width=\"85\" height=\"26\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+				sb.append("<td align=left>" + skill.getName() + (skillLevel > 100 ? "<font color=\"LEVEL\"> + " + (skillLevel % 100) + "</font></td>" : "</td>"));
+				sb.append("<td align=center>" + ((skillLevel > 100) ? SkillData.getInstance().getMaxLevel(skillId) : skillLevel) + "</td>");
+				sb.append("<td align=center><edit var=\"price_" + skillId + "\" width=120 type=\"number\"></td>");
+				sb.append("<td align=center fixwidth=\"50\"><button value=\"Add Buff\" action=\"bypass -h sellbuffaddskill " + skillId + " $price_" + skillId + "\" width=\"85\" height=\"26\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
 				sb.append("</tr>");
 				sb.append("<tr><td><br><br></td></tr>");
 			}
@@ -430,10 +471,11 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Checks if a specific skill is already in the player's buff sell list.
-	 * @param player the {@link Player} to check
-	 * @param skill the {@link Skill} to verify
-	 * @return {@code true} if the skill is in the player's sell list, {@code false} otherwise
+	 * Checks if a specific {@code Skill} is currently in the player's sell list.<br>
+	 * It iterates through all active selling buffs for the given {@code Player}.
+	 * @param player The {@code Player} who owns the sell list.
+	 * @param skill The {@code Skill} to check against the list.
+	 * @return {@code true} if the skill is found in the list, otherwise {@code false}.
 	 */
 	public boolean isInSellList(Player player, Skill skill)
 	{
@@ -449,12 +491,11 @@ public class SellBuffsManager implements IXmlReader
 	}
 	
 	/**
-	 * Determines if the player can start selling buffs based on various conditions.
-	 * <p>
-	 * Checks for restrictions such as being in an event, in a chaotic state, mounted, or in a restricted zone.
-	 * </p>
-	 * @param player the {@link Player} attempting to sell buffs
-	 * @return {@code true} if the player meets all conditions to start selling buffs, {@code false} otherwise
+	 * Checks if a {@code Player} is allowed to start selling buffs.<br>
+	 * This method validates the player's current state and location.<br>
+	 * It returns {@code false} if any restrictions are met.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player can sell buffs, otherwise {@code false}.
 	 */
 	public boolean canStartSellBuffs(Player player)
 	{
@@ -507,6 +548,11 @@ public class SellBuffsManager implements IXmlReader
 		return true;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code SellBuffsManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code SellBuffsManager} instance.
+	 */
 	public static SellBuffsManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

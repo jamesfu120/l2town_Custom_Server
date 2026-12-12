@@ -20,11 +20,17 @@ import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Change Fishing Mastery dummy effect implementation.
+ * This class provides a dummy implementation for the {@code ChangeFishingMastery} effect.<br>
+ * It serves as a placeholder for handling fishing mastery changes within the skill system.
  * @author Zoey76
  */
 public class ChangeFishingMastery extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of {@code ChangeFishingMastery}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values to apply.
+	 */
 	public ChangeFishingMastery(StatSet params)
 	{
 	}

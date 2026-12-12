@@ -23,9 +23,19 @@ package org.l2jmobius.gameserver.entity.actor.instance;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 
+/**
+ * Represents a specific type of monster that appears within rift instances.<br>
+ * This class handles the unique behavior and properties of these invaders.
+ */
 public class RiftInvader extends Monster
 {
 	// Not longer needed since rift monster targeting control now is handled by the room zones for any mob.
+	/**
+	 * Creates a new {@code RiftInvader} instance.<br>
+	 * This constructor initializes the monster using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code RiftInvader}.
+	 * @param template The {@code NpcTemplate} used to define the monster's properties.
+	 */
 	public RiftInvader(NpcTemplate template)
 	{
 		super(template);

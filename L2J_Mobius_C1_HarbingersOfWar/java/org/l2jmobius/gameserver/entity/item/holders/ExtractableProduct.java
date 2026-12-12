@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.holders;
 
 /**
+ * Represents a product that can be extracted from an item.<br>
+ * This class defines the data required for extraction processes within the game.
  * @author JIV, Mobius
  */
 public class ExtractableProduct
@@ -33,13 +35,14 @@ public class ExtractableProduct
 	private final int _maxEnchant;
 	
 	/**
-	 * Create Extractable product
-	 * @param id create item id
-	 * @param min item count max
-	 * @param max item count min
-	 * @param chance chance for creating
-	 * @param minEnchant item min enchant
-	 * @param maxEnchant item max enchant
+	 * Creates a new instance of {@code ExtractableProduct}.<br>
+	 * This constructor initializes the item properties for extraction.
+	 * @param id The unique identifier for the product.
+	 * @param min The minimum quantity of the product.
+	 * @param max The maximum quantity of the product.
+	 * @param chance The probability of creating the product as a double between 0.0 and 1.0.
+	 * @param minEnchant The minimum enchantment level.
+	 * @param maxEnchant The maximum enchantment level.
 	 */
 	public ExtractableProduct(int id, int min, int max, double chance, int minEnchant, int maxEnchant)
 	{
@@ -51,31 +54,61 @@ public class ExtractableProduct
 		_maxEnchant = maxEnchant;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code ExtractableProduct}.<br>
+	 * This value is used to identify the specific product in the system.
+	 * @return The integer ID of the product.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the minimum quantity of the product.<br>
+	 * This value is used during the extraction process.
+	 * @return the minimum count as an {@code int}
+	 */
 	public int getMin()
 	{
 		return _min;
 	}
 	
+	/**
+	 * Retrieves the maximum value for this product.<br>
+	 * This value represents the upper limit of the item count.
+	 * @return the maximum integer value as an {@code int}.
+	 */
 	public int getMax()
 	{
 		return _max;
 	}
 	
+	/**
+	 * Retrieves the success chance for this product.<br>
+	 * This value represents the probability of extraction.
+	 * @return The current chance as an {@code int}.
+	 */
 	public int getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Retrieves the minimum enchantment level.<br>
+	 * This value is used to determine the lowest possible enchant for an extracted product.
+	 * @return The minimum enchantment level as an {@code int}.
+	 */
 	public int getMinEnchant()
 	{
 		return _minEnchant;
 	}
 	
+	/**
+	 * Retrieves the maximum enchantment level for this product.<br>
+	 * This value represents the upper limit of the enchantment range.
+	 * @return The maximum enchantment as an {@code int}.
+	 */
 	public int getMaxEnchant()
 	{
 		return _maxEnchant;

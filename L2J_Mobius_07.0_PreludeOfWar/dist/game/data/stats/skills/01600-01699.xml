@@ -17,7 +17,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>148</mpConsume>
+		<mpConsume>118</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -51,20 +52,20 @@
 		<!-- Attempt to fish at the dock. Put on a fishing rod and bait. -->
 		<icon>icon.skill1312</icon>
 		<operateType>A1</operateType>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 	</skill>
 	<skill id="1602" toLevel="13" name="Reeling">
 		<!-- Reel the fishing line. Use it when the fish is fighting hard. -->
 		<icon>icon.skill1314</icon>
 		<operateType>A1</operateType>
-		<mpConsume>2</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="1603" toLevel="13" name="Pumping">
 		<!-- Pump the fishing line. Use it when the fish is tired. -->
 		<icon>icon.skill1313</icon>
 		<operateType>A1</operateType>
-		<mpConsume>2</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="1604" toLevel="13" name="Fishing Expertise">
@@ -293,7 +294,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>TURN_STONE</trait>
+		<trait>PETRIFICATION</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="DamageBlock">
@@ -331,7 +332,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
@@ -360,7 +361,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
@@ -387,7 +388,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
@@ -415,11 +416,11 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -445,11 +446,11 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -473,11 +474,11 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -502,7 +503,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-50</amount>
@@ -943,7 +944,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
@@ -964,7 +966,8 @@
 		<hitTime>4000</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -1009,7 +1012,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="DispelByCategory">
@@ -1080,13 +1084,13 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1110,7 +1114,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 		</effects>
@@ -1135,7 +1139,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>8000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Disarm" />
 			<effect name="PhysicalAttack">
@@ -1180,7 +1184,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<endEffects>
 			<effect name="CallSkill">
 				<skillId>1674</skillId> <!-- Death -->
@@ -1261,7 +1265,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>44</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
@@ -1372,7 +1376,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
@@ -1401,6 +1406,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -1733,7 +1739,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>1200</reuseDelay>
 		<effects>
 			<effect name="MagicalDamageRange">
@@ -1760,7 +1767,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -1791,9 +1799,10 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpBlink">
 				<direction>BACK</direction>

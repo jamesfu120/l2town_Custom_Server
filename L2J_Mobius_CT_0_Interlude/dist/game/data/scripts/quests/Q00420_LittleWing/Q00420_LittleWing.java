@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
+/**
+ * Little Wing (420)
+ */
 public class Q00420_LittleWing extends Quest
 {
 	// NPCs
@@ -111,23 +114,43 @@ public class Q00420_LittleWing extends Quest
 		{
 			case "30829-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 35))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30610-05.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, FAIRY_STONE_LIST, 1);
 				break;
 			}
 			case "30610-06.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, DELUXE_FAIRY_STONE_LIST, 1);
 				break;
 			}
 			case "30610-12.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				st.set("deluxestone", "1");
 				giveItems(player, FAIRY_STONE_LIST, 1);
@@ -135,6 +158,11 @@ public class Q00420_LittleWing extends Quest
 			}
 			case "30610-13.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				st.set("deluxestone", "1");
 				giveItems(player, DELUXE_FAIRY_STONE_LIST, 1);
@@ -142,6 +170,11 @@ public class Q00420_LittleWing extends Quest
 			}
 			case "30608-03.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, FAIRY_STONE_LIST))
+				{
+					break;
+				}
+				
 				if (!checkItems(player, false))
 				{
 					htmltext = "30608-01.htm"; // Avoid to continue while trade or drop mats before clicking bypass
@@ -153,13 +186,18 @@ public class Q00420_LittleWing extends Quest
 					takeItems(player, GEMSTONE_D, 1);
 					takeItems(player, SILVER_NUGGET, 3);
 					takeItems(player, TOAD_LORD_BACK_SKIN, -1);
-					takeItems(player, FAIRY_STONE_LIST, 1);
+					takeItems(player, FAIRY_STONE_LIST, -1);
 					giveItems(player, FAIRY_STONE, 1);
 				}
 				break;
 			}
 			case "30608-05.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, DELUXE_FAIRY_STONE_LIST))
+				{
+					break;
+				}
+				
 				if (!checkItems(player, true))
 				{
 					htmltext = "30608-01.htm"; // Avoid to continue while trade or drop mats before clicking bypass
@@ -172,7 +210,7 @@ public class Q00420_LittleWing extends Quest
 					takeItems(player, STONE_OF_PURITY, 1);
 					takeItems(player, SILVER_NUGGET, 5);
 					takeItems(player, TOAD_LORD_BACK_SKIN, -1);
-					takeItems(player, DELUXE_FAIRY_STONE_LIST, 1);
+					takeItems(player, DELUXE_FAIRY_STONE_LIST, -1);
 					giveItems(player, DELUXE_FAIRY_STONE, 1);
 				}
 				break;
@@ -188,19 +226,34 @@ public class Q00420_LittleWing extends Quest
 			}
 			case "30747-02.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, FAIRY_STONE))
+				{
+					break;
+				}
+				
 				st.set("mimyu", "1");
-				takeItems(player, FAIRY_STONE, 1);
+				takeItems(player, FAIRY_STONE, -1);
 				break;
 			}
 			case "30747-04.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, DELUXE_FAIRY_STONE))
+				{
+					break;
+				}
+				
 				st.set("mimyu", "1");
-				takeItems(player, DELUXE_FAIRY_STONE, 1);
+				takeItems(player, DELUXE_FAIRY_STONE, -1);
 				giveItems(player, FAIRY_DUST, 1);
 				break;
 			}
 			case "30747-07.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				giveItems(player, JUICE_OF_MONKSHOOD, 1);
 				break;
@@ -247,43 +300,73 @@ public class Q00420_LittleWing extends Quest
 			}
 			case "30748-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, JUICE_OF_MONKSHOOD))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, JUICE_OF_MONKSHOOD, 1);
+				takeItems(player, JUICE_OF_MONKSHOOD, -1);
 				giveItems(player, SCALE_OF_DRAKE_EXARION, 1);
 				break;
 			}
 			case "30749-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, JUICE_OF_MONKSHOOD))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, JUICE_OF_MONKSHOOD, 1);
+				takeItems(player, JUICE_OF_MONKSHOOD, -1);
 				giveItems(player, SCALE_OF_DRAKE_ZWOV, 1);
 				break;
 			}
 			case "30750-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, JUICE_OF_MONKSHOOD))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, JUICE_OF_MONKSHOOD, 1);
+				takeItems(player, JUICE_OF_MONKSHOOD, -1);
 				giveItems(player, SCALE_OF_DRAKE_KALIBRAN, 1);
 				break;
 			}
 			case "30750-05.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, SCALE_OF_DRAKE_KALIBRAN) || (getQuestItemsCount(player, EGG_OF_DRAKE_KALIBRAN) < 19))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				takeItems(player, EGG_OF_DRAKE_KALIBRAN, 19);
-				takeItems(player, SCALE_OF_DRAKE_KALIBRAN, 1);
+				takeItems(player, SCALE_OF_DRAKE_KALIBRAN, -1);
 				break;
 			}
 			case "30751-03.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, JUICE_OF_MONKSHOOD))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, JUICE_OF_MONKSHOOD, 1);
+				takeItems(player, JUICE_OF_MONKSHOOD, -1);
 				giveItems(player, SCALE_OF_WYVERN_SUZET, 1);
 				break;
 			}
 			case "30752-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, JUICE_OF_MONKSHOOD))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, JUICE_OF_MONKSHOOD, 1);
+				takeItems(player, JUICE_OF_MONKSHOOD, -1);
 				giveItems(player, SCALE_OF_WYVERN_SHAMHAI, 1);
 				break;
 			}
@@ -493,7 +576,7 @@ public class Q00420_LittleWing extends Quest
 								htmltext = "30748-04.htm";
 								st.setCond(7, true);
 								takeItems(player, EGG_OF_DRAKE_EXARION, 19);
-								takeItems(player, SCALE_OF_DRAKE_EXARION, 1);
+								takeItems(player, SCALE_OF_DRAKE_EXARION, -1);
 							}
 						}
 						else if (cond == 7)
@@ -519,7 +602,7 @@ public class Q00420_LittleWing extends Quest
 								htmltext = "30749-04.htm";
 								st.setCond(7, true);
 								takeItems(player, EGG_OF_DRAKE_ZWOV, 19);
-								takeItems(player, SCALE_OF_DRAKE_ZWOV, 1);
+								takeItems(player, SCALE_OF_DRAKE_ZWOV, -1);
 							}
 						}
 						else if (cond == 7)
@@ -561,7 +644,7 @@ public class Q00420_LittleWing extends Quest
 								htmltext = "30751-05.htm";
 								st.setCond(7, true);
 								takeItems(player, EGG_OF_WYVERN_SUZET, 19);
-								takeItems(player, SCALE_OF_WYVERN_SUZET, 1);
+								takeItems(player, SCALE_OF_WYVERN_SUZET, -1);
 							}
 						}
 						else if (cond == 7)
@@ -587,7 +670,7 @@ public class Q00420_LittleWing extends Quest
 								htmltext = "30752-04.htm";
 								st.setCond(7, true);
 								takeItems(player, EGG_OF_WYVERN_SHAMHAI, 19);
-								takeItems(player, SCALE_OF_WYVERN_SHAMHAI, 1);
+								takeItems(player, SCALE_OF_WYVERN_SHAMHAI, -1);
 							}
 						}
 						else if (cond == 7)
@@ -763,7 +846,7 @@ public class Q00420_LittleWing extends Quest
 				{
 					st.set("deluxestone", "2");
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					takeItems(player, DELUXE_FAIRY_STONE, 1);
+					takeItems(player, DELUXE_FAIRY_STONE, -1);
 					npc.broadcastSay(ChatType.GENERAL, "The stone... the Elven stone... broke...");
 				}
 				break;

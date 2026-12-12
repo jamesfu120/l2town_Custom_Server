@@ -26,6 +26,7 @@ import org.l2jmobius.gameserver.config.NpcConfig;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -34,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class calculates the final value of the {@code PDefense} stat.<br>
+ * It applies specific logic to determine how physical defense is finalized for a creature.
  * @author UnAfraid, Mobius
  */
 public class PDefenseFinalizer implements IStatFunction
@@ -50,6 +53,15 @@ public class PDefenseFinalizer implements IStatFunction
 		Inventory.PAPERDOLL_HAIR
 	};
 	
+	/**
+	 * Calculates the final physical defense value for a {@code Creature}.<br>
+	 * This method accounts for base stats, enchanted items, and equipment.<br>
+	 * It also applies specific logic for pets, players, and raids.
+	 * @param creature The {@code Creature} to calculate the stat for.
+	 * @param base An {@code OptionalDouble} representing the base value.
+	 * @param stat The {@code Stat} being calculated.
+	 * @return The final calculated physical defense as a {@code double}.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{
@@ -103,10 +115,20 @@ public class PDefenseFinalizer implements IStatFunction
 		return defaultValue(creature, stat, baseValue);
 	}
 	
+	/**
+	 * Calculates the default value for a specific stat.<br>
+	 * This method applies multipliers and additions from the {@code Creature}.<br>
+	 * It also considers move types and template base values.
+	 * @param creature The {@code Creature} providing the stats.
+	 * @param stat The {@code Stat} being calculated.
+	 * @param baseValue The initial {@code double} value to use as a base.
+	 * @return The final calculated {@code double} value.
+	 */
 	private double defaultValue(Creature creature, Stat stat, double baseValue)
 	{
-		final double mul = Math.max(creature.getStat().getMul(stat), 0.5);
-		final double add = creature.getStat().getAdd(stat);
-		return Math.max((baseValue * mul) + add + creature.getStat().getMoveTypeValue(stat, creature.getMoveType()), creature.getTemplate().getBaseValue(stat, 0) * 0.2);
+		final CreatureStat creatureStat = creature.getStat();
+		final double mul = Math.max(creatureStat.getMul(stat), 0.5);
+		final double add = creatureStat.getAdd(stat);
+		return Math.max((baseValue * mul) + add + creatureStat.getMoveTypeValue(stat, creature.getMoveType()), creature.getTemplate().getBaseValue(stat, 0) * 0.2);
 	}
 }

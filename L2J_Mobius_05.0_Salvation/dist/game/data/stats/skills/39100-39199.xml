@@ -24,7 +24,7 @@
 		<abnormalVisualEffect>STEALTH</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<effects>
 			<effect name="ChameleonRest">
 				<power>2</power>
@@ -99,7 +99,8 @@
 		<itemConsumeId>48282</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>91</mpConsume>
+		<mpConsume>73</mpConsume>
+		<mpInitialConsume>18</mpInitialConsume>
 		<reuseDelay>150000</reuseDelay>
 		<conditions>
 			<condition name="OpCanEscape" />

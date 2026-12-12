@@ -17,18 +17,33 @@
 package org.l2jmobius.gameserver.entity.item.holders;
 
 /**
- * A DTO for items; contains item ID, count and chance.
+ * This class serves as a data transfer object (DTO) for representing an item with a specific probability.<br>
+ * It stores the {@code itemId}, the {@code count}, and the associated {@code chance} value.
  * @author xban1x
  */
 public class ItemChanceHolder extends ItemHolder
 {
 	private final double _chance;
 	
+	/**
+	 * Creates a new {@code ItemChanceHolder} with a default count of {@code 1}.<br>
+	 * This constructor simplifies the creation of an item holder when only the ID and chance are known.
+	 * @param id The unique identifier for the item.
+	 * @param chance The probability of the item being selected as a double value.
+	 */
 	public ItemChanceHolder(int id, double chance)
 	{
 		this(id, chance, 1);
 	}
 	
+	/**
+	 * Creates a new {@code ItemChanceHolder} with a specific ID, chance, and count.<br>
+	 * The enchantment level is set to {@code 0}.<br>
+	 * The maintain ingredient flag is set to {@code false}.
+	 * @param id The unique identifier for the item.
+	 * @param chance The probability of the item dropping.
+	 * @param count The number of items to drop.
+	 */
 	public ItemChanceHolder(int id, double chance, long count)
 	{
 		super(id, count);
@@ -36,14 +51,20 @@ public class ItemChanceHolder extends ItemHolder
 	}
 	
 	/**
-	 * Gets the chance.
-	 * @return the drop chance of the item contained in this object
+	 * Retrieves the probability value for this item.<br>
+	 * This value is stored as a {@code double}.
+	 * @return The chance value.
 	 */
 	public double getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Returns a string representation of this {@code ItemChanceHolder}.<br>
+	 * It includes the class name, item ID, count, and chance.
+	 * @return A formatted string describing the holder.
+	 */
 	@Override
 	public String toString()
 	{

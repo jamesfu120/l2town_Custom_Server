@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet informs the client of the result of an item restoration attempt.<br>
+ * It is used to confirm whether the operation was successful or failed.
+ */
 public class ItemRestoreResult extends ServerPacket
 {
 	public static final ItemRestoreResult FAIL = new ItemRestoreResult(1);
@@ -32,6 +36,11 @@ public class ItemRestoreResult extends ServerPacket
 	
 	private final int _type;
 	
+	/**
+	 * Creates a new {@code ItemRestoreResult} packet.<br>
+	 * This constructor sets the result type for an item restoration attempt.
+	 * @param type The integer code representing the result status.
+	 */
 	public ItemRestoreResult(int type)
 	{
 		_type = type;

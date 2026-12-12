@@ -44,7 +44,7 @@ public class Q10411_KekropusLetterTheForestOfTheDead extends LetterQuest
 	// Items
 	private static final int SOE_FOREST_OF_THE_DEAD = 37031; // Scroll of Escape: Forest of the Dead
 	private static final int SOE_TOWN_OF_RUNE = 37118; // Scroll of Escape: Town of Rune
-	private static final int EWA = 729; // Scroll: Enchant Weapon (A-grade)
+	private static final int EWA = 26350; // Scroll: Enchant Weapon (A-grade)
 	
 	// Location
 	private static final Location TELEPORT_LOC = new Location(42682, -47986, -792);
@@ -97,7 +97,7 @@ public class Q10411_KekropusLetterTheForestOfTheDead extends LetterQuest
 				if (qs.isCond(3))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EWA, 2);
+					giveItems(player, EWA, 1);
 					giveStoryQuestReward(player, 91);
 					if (player.getLevel() >= MIN_LEVEL)
 					{

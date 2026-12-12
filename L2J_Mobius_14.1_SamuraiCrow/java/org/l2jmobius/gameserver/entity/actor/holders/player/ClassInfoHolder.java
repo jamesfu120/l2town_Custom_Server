@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.entity.actor.holders.player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 
 /**
- * A holder containing information about a player class.
+ * This class serves as a data container for information related to a player's class.<br>
+ * It stores specific attributes and properties associated with the {@code PlayerClass}.
  * @author Mobius
  */
 public class ClassInfoHolder
@@ -33,10 +34,11 @@ public class ClassInfoHolder
 	private final String _className;
 	
 	/**
-	 * Constructs a new ClassInfoHolder with the specified class information.
-	 * @param playerClass the {@link PlayerClass} representing the player class
-	 * @param parentClass the parent {@link PlayerClass} from which this class evolves, or {@code null} if this is a base class
-	 * @param className the display name of the class
+	 * Creates a new instance of {@code ClassInfoHolder}.<br>
+	 * This constructor initializes the class data for a specific player type.
+	 * @param playerClass The {@code PlayerClass} enum representing the current class.
+	 * @param parentClass The {@code PlayerClass} that this class evolves from, or {@code null} if it is a base class.
+	 * @param className The display name of the class as a {@code String}.
 	 */
 	public ClassInfoHolder(PlayerClass playerClass, PlayerClass parentClass, String className)
 	{
@@ -46,8 +48,9 @@ public class ClassInfoHolder
 	}
 	
 	/**
-	 * Gets the player class type.
-	 * @return the {@link PlayerClass} representing the player current class
+	 * Retrieves the {@code PlayerClass} associated with this holder.<br>
+	 * This method returns the primary class type for the player.
+	 * @return the {@code PlayerClass} of the player.
 	 */
 	public PlayerClass getPlayerClass()
 	{
@@ -55,8 +58,10 @@ public class ClassInfoHolder
 	}
 	
 	/**
-	 * Gets the parent class of this player class.
-	 * @return the parent {@link PlayerClass}, or {@code null} if this is a base class
+	 * Retrieves the parent class of the current player class.<br>
+	 * This is used to determine which class a player evolved from.<br>
+	 * It returns {@code null} if the current class is a base class.
+	 * @return the {@code PlayerClass} of the parent, or {@code null}
 	 */
 	public PlayerClass getParentClass()
 	{
@@ -64,8 +69,9 @@ public class ClassInfoHolder
 	}
 	
 	/**
-	 * Gets the display name of the player class.
-	 * @return the class name as a String
+	 * Retrieves the display name of the player class.<br>
+	 * This method returns the {@code String} value stored in the holder.
+	 * @return the name of the class as a {@code String}.
 	 */
 	public String getClassName()
 	{

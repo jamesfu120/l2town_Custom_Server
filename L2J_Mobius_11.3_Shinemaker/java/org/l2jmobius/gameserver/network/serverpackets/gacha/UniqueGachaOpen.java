@@ -34,6 +34,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client when a player opens a {@code UniqueGacha}.<br>
+ * It contains the results of the gacha pull for the user.
+ */
 public class UniqueGachaOpen extends ServerPacket
 {
 	private static final int SHORT_PACKET_INFO = 2 + 1 + 4 + 8;
@@ -50,6 +54,14 @@ public class UniqueGachaOpen extends ServerPacket
 	private final int _currencyItemId;
 	private final Map<Integer, Long> _gameCosts;
 	
+	/**
+	 * Initializes a new {@code UniqueGachaOpen} packet for a specific player.<br>
+	 * This constructor sets up the gacha data based on the provided mode and info flags.<br>
+	 * It retrieves necessary statistics from the {@code UniqueGachaManager}.
+	 * @param player The {@code Player} who is opening the unique gacha.
+	 * @param fullInfo A flag indicating whether to include full reward details in the packet.
+	 * @param openMode The specific mode used for opening the gacha.
+	 */
 	public UniqueGachaOpen(Player player, int fullInfo, int openMode)
 	{
 		_fullInfo = fullInfo;
@@ -99,6 +111,11 @@ public class UniqueGachaOpen extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes the complete gacha information to the provided buffer.<br>
+	 * This includes visible items, reward items, and currency costs.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
 	private void writeFullInfo(WriteBuffer buffer)
 	{
 		buffer.writeInt(_visibleItems.size()); // show items size // int
@@ -134,6 +151,12 @@ public class UniqueGachaOpen extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes placeholder data to the {@code WriteBuffer}.<br>
+	 * This method is used to maintain the correct packet structure.<br>
+	 * It populates fields with default values like 0.
+	 * @param buffer The {@code WriteBuffer} where the dummy information will be written.
+	 */
 	private void writeDummyInfo(WriteBuffer buffer)
 	{
 		buffer.writeInt(0); // show items size // int
@@ -143,6 +166,14 @@ public class UniqueGachaOpen extends ServerPacket
 		buffer.writeInt(0); // cost amount item info // int
 	}
 	
+	/**
+	 * Calculates the probability of an item being selected.<br>
+	 * This method checks if probabilities are currently visible.<br>
+	 * If they are hidden, it returns {@code 0}.<br>
+	 * Otherwise, it divides the chance by the minimum possible value.
+	 * @param itemChance The raw chance value for the specific item.
+	 * @return The calculated probability as a {@code double}.
+	 */
 	private double getChance(int itemChance)
 	{
 		return _isShowProbability ? (double) ((double) itemChance / (double) UniqueGachaManager.MINIMUM_CHANCE) : 0;

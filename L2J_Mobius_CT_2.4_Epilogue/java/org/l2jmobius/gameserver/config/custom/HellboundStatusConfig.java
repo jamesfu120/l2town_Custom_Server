@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom Hellbound status related configurations.
+ * This class loads all the custom Hellbound status related configurations.<br>
+ * It provides access to settings defined in the configuration files for this feature.
  * @author Mobius
  */
 public class HellboundStatusConfig
@@ -34,6 +35,11 @@ public class HellboundStatusConfig
 	// Constants
 	public static boolean HELLBOUND_STATUS;
 	
+	/**
+	 * Loads the configuration settings for hellbound status.<br>
+	 * This method reads values from the {@code HELLBOUND_STATUS_CONFIG_FILE}.<br>
+	 * It updates the {@code HELLBOUND_STATUS} variable.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(HELLBOUND_STATUS_CONFIG_FILE);

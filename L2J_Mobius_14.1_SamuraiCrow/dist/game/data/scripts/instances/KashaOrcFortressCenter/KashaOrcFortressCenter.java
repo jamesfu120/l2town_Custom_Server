@@ -25,13 +25,15 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 import quests.Q10575_KashasAvatar.Q10575_KashasAvatar;
 
 /**
+ * This class handles the logic for the {@code KashaOrcFortressCenter} instance.<br>
+ * It manages script events and interactions within this specific zone.
  * @author CostyKiller
  */
 public class KashaOrcFortressCenter extends InstanceScript
@@ -53,6 +55,12 @@ public class KashaOrcFortressCenter extends InstanceScript
 	// Template
 	private static final int TEMPLATE_ID = 350;
 	
+	/**
+	 * Initializes the {@code KashaOrcFortressCenter} instance script.<br>
+	 * Sets the template ID to {@code 350}.<br>
+	 * Registers the starting NPC and its first talk interaction.<br>
+	 * Configures the kill event for the boss.
+	 */
 	public KashaOrcFortressCenter()
 	{
 		super(TEMPLATE_ID);
@@ -61,6 +69,14 @@ public class KashaOrcFortressCenter extends InstanceScript
 		addKillId(ATRUS_BOSS);
 	}
 	
+	/**
+	 * Handles specific script events for the Kasha Orc Fortress Center.<br>
+	 * This method processes logic such as entering instances and spawning bosses.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -69,7 +85,7 @@ public class KashaOrcFortressCenter extends InstanceScript
 			case "enterInstance":
 			{
 				enterInstance(player, npc, TEMPLATE_ID);
-				startQuestTimer("START_MESSAGE", 2000, null, player);
+				startScriptTimer("START_MESSAGE", 2000, player);
 				break;
 			}
 			case "reenterInstance":
@@ -81,6 +97,46 @@ public class KashaOrcFortressCenter extends InstanceScript
 				}
 				break;
 			}
+			case "startMission":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (isInInstance(world))
+				{
+					startScriptTimer("PRAY_FOR_ATRUS", 2000, player);
+					npc.decayMe();
+				}
+				break;
+			}
+			case "spawnAtrusBoss":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (isInInstance(world))
+				{
+					showOnScreenMsg(world, NpcStringId.KASHA_S_AVATAR_ATRUS_HAS_APPEARED_KILL_HIM, ExShowScreenMessage.TOP_CENTER, 5000, true);
+					world.spawnGroup("ATRUS_BOSS");
+					startScriptTimer("ATRUS_BOSS_MESSAGE", 7000, player);
+					startScriptTimer("ATRUS_RANDOM_MESSAGE", 30000, player, true);
+					npc.decayMe();
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Kasha Orc Fortress Center.<br>
+	 * This method shows the mission messages and spawns the war spirit of Atrus.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "START_MESSAGE":
 			{
 				final Instance world = player.getInstanceWorld();
@@ -90,23 +146,13 @@ public class KashaOrcFortressCenter extends InstanceScript
 				}
 				break;
 			}
-			case "startMission":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (isInInstance(world))
-				{
-					startQuestTimer("PRAY_FOR_ATRUS", 2000, null, player);
-					npc.decayMe();
-					break;
-				}
-			}
 			case "PRAY_FOR_ATRUS":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.COME_ATRUS_AND_TELL_US_YOUR_STORY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					startQuestTimer("SPAWN_ATRUS_SPIRIT", 7000, null, player);
+					startScriptTimer("SPAWN_ATRUS_SPIRIT", 7000, player);
 					break;
 				}
 			}
@@ -120,26 +166,13 @@ public class KashaOrcFortressCenter extends InstanceScript
 					break;
 				}
 			}
-			case "spawnAtrusBoss":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (isInInstance(world))
-				{
-					showOnScreenMsg(world, NpcStringId.KASHA_S_AVATAR_ATRUS_HAS_APPEARED_KILL_HIM, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					world.spawnGroup("ATRUS_BOSS");
-					startQuestTimer("ATRUS_BOSS_MESSAGE", 7000, null, player);
-					startQuestTimer("ATRUS_RANDOM_MESSAGE", 30000, null, player, true);
-					npc.decayMe();
-					break;
-				}
-			}
 			case "ATRUS_BOSS_MESSAGE":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.S1_IT_WAS_YOU_WHO_RUINED_MY_PLANS_IN_THE_KASHA_ORC_FORTRESS, ExShowScreenMessage.TOP_CENTER, 5000, true, player.getName());
-					startQuestTimer("PLAYER_MESSAGE", 10000, null, player);
+					startScriptTimer("PLAYER_MESSAGE", 10000, player);
 					break;
 				}
 			}
@@ -171,10 +204,15 @@ public class KashaOrcFortressCenter extends InstanceScript
 				}
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method updates quest progress and finishes the instance if specific conditions are met.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -182,8 +220,8 @@ public class KashaOrcFortressCenter extends InstanceScript
 		if (isInInstance(world))
 		{
 			showOnScreenMsg(world, NpcStringId.KASHA_S_AVATAR_ATRUS_IS_DEFEATED_TALK_TO_TARKAI_ZU_DUDA_MARA, ExShowScreenMessage.TOP_CENTER, 5000, true);
-			startQuestTimer("COMPLETE_TASK_MESSAGE", 10000, null, killer);
-			cancelQuestTimer("ATRUS_RANDOM_MESSAGE", null, killer);
+			startScriptTimer("COMPLETE_TASK_MESSAGE", 10000, killer);
+			cancelScriptTimer("ATRUS_RANDOM_MESSAGE", killer);
 			
 			final QuestState questState = killer.getQuestState(Q10575_KashasAvatar.class.getSimpleName());
 			questState.setCount(questState.getCount() + 1);
@@ -193,6 +231,14 @@ public class KashaOrcFortressCenter extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks if the player has started the specific quest.<br>
+	 * If valid, it opens a chat window with the corresponding HTML text.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -224,6 +270,11 @@ public class KashaOrcFortressCenter extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code KashaOrcFortressCenter} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new KashaOrcFortressCenter();

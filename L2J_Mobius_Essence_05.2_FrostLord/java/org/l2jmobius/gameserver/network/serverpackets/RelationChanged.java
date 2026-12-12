@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet notifies the client that a relationship between two actors has changed.<br>
+ * It is used to update social statuses such as friendship or enmity.
  * @author Mobius
  */
 public class RelationChanged extends ServerPacket
@@ -71,6 +73,13 @@ public class RelationChanged extends ServerPacket
 	private final List<Relation> _multi;
 	private byte _mask = 0;
 	
+	/**
+	 * Creates a new {@code RelationChanged} packet for a specific character.<br>
+	 * This updates the relationship status of an entity in the game world.
+	 * @param activeChar The {@code Playable} object representing the character.
+	 * @param relation The bitmask value representing the current relations.
+	 * @param autoattackable A boolean indicating if the character can be targeted by auto-attacks.
+	 */
 	public RelationChanged(Playable activeChar, long relation, boolean autoattackable)
 	{
 		_mask |= SEND_ONE;
@@ -83,12 +92,24 @@ public class RelationChanged extends ServerPacket
 		_multi = null;
 	}
 	
+	/**
+	 * Creates a new instance of {@code RelationChanged}.<br>
+	 * This constructor initializes the packet for multi-packet sending.
+	 */
 	public RelationChanged()
 	{
 		_mask |= SEND_MULTI;
 		_multi = new ArrayList<>();
 	}
 	
+	/**
+	 * Adds a new relation to the packet.<br>
+	 * This method updates the list of relations for the specified character.<br>
+	 * It ignores the update if the character is currently invisible.
+	 * @param activeChar The {@code Playable} entity to associate with the relation.
+	 * @param relation The bitmask representing the type of relation.
+	 * @param autoattackable Whether the character can be targeted by auto-attacks.
+	 */
 	public void addRelation(Playable activeChar, long relation, boolean autoattackable)
 	{
 		if (activeChar.isInvisible())
@@ -124,6 +145,12 @@ public class RelationChanged extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes the relation data into the provided buffer.<br>
+	 * It handles both basic and detailed information based on the mask.
+	 * @param relation The {@code Relation} object containing the data to write.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
 	private void writeRelation(Relation relation, WriteBuffer buffer)
 	{
 		buffer.writeInt(relation._objId);

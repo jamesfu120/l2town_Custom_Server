@@ -44,7 +44,7 @@ public class Q10424_KekropusLetterBelosWhereabouts extends LetterQuest
 	// Items
 	private static final int SOE_TOWN_OF_GODDARD = 37121; // Scroll of Escape: Town of Goddard
 	private static final int SOE_KETRA_ORC_OUTPOST = 37035; // Scroll of Escape: Varka Silenos Barracks
-	private static final int EWS = 959; // Scroll: Enchant Weapon (S-grade)
+	private static final int EWS = 26352; // Scroll: Enchant Weapon (S-grade)
 	
 	// Location
 	private static final Location TELEPORT_LOC = new Location(147491, -56633, -2776);

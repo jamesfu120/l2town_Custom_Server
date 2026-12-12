@@ -1,35 +1,36 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00270_TheOneWhoEndsSilence;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
 import quests.Q10288_SecretMission.Q10288_SecretMission;
 
 /**
  * The One Who Ends Silence (270)
- * @author Zoey76
+ * @author Zoey76, Mobius
  */
 public class Q00270_TheOneWhoEndsSilence extends Quest
 {
@@ -73,13 +74,11 @@ public class Q00270_TheOneWhoEndsSilence extends Quest
 		}
 		
 		String htmltext = null;
-		final long ragsCount = getQuestItemsCount(player, TATTERED_MONK_CLOTHES);
 		switch (event)
 		{
 			case "32757-02.htm":
 			{
-				final QuestState qst = player.getQuestState(Q10288_SecretMission.class.getSimpleName());
-				if ((player.getLevel() >= MIN_LEVEL) && (qst != null) && qst.isCompleted())
+				if (qs.isCreated() && canStart(player))
 				{
 					htmltext = event;
 				}
@@ -87,8 +86,7 @@ public class Q00270_TheOneWhoEndsSilence extends Quest
 			}
 			case "32757-04.html":
 			{
-				final QuestState qst = player.getQuestState(Q10288_SecretMission.class.getSimpleName());
-				if ((player.getLevel() >= MIN_LEVEL) && (qst != null) && qst.isCompleted())
+				if (qs.isCreated() && canStart(player))
 				{
 					qs.startQuest();
 					htmltext = event;
@@ -99,6 +97,7 @@ public class Q00270_TheOneWhoEndsSilence extends Quest
 			{
 				if (qs.isCond(1))
 				{
+					final long ragsCount = getQuestItemsCount(player, TATTERED_MONK_CLOTHES);
 					if (ragsCount == 0)
 					{
 						htmltext = "32757-06.html";
@@ -116,140 +115,34 @@ public class Q00270_TheOneWhoEndsSilence extends Quest
 			}
 			case "rags100":
 			{
-				if (ragsCount >= 100)
-				{
-					if (getRandom(10) < 5)
-					{
-						if (getRandom(1000) < 438)
-						{
-							giveItems(player, 10373 + getRandom(9), 1);
-						}
-						else
-						{
-							giveItems(player, 10397 + getRandom(9), 1);
-						}
-					}
-					else
-					{
-						rewardScroll(player, 1);
-					}
-					
-					takeItems(player, TATTERED_MONK_CLOTHES, 100);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					htmltext = "32757-09.html";
-				}
-				else
-				{
-					htmltext = "32757-10.html";
-				}
+				htmltext = exchangeRags(player, qs, 100);
 				break;
 			}
 			case "rags200":
 			{
-				if (ragsCount >= 200)
-				{
-					if (getRandom(1000) < 549)
-					{
-						giveItems(player, 10373 + getRandom(9), 1);
-					}
-					else
-					{
-						giveItems(player, 10397 + getRandom(9), 1);
-					}
-					
-					rewardScroll(player, 2);
-					takeItems(player, TATTERED_MONK_CLOTHES, 200);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					htmltext = "32757-09.html";
-				}
-				else
-				{
-					htmltext = "32757-10.html";
-				}
+				htmltext = exchangeRags(player, qs, 200);
 				break;
 			}
 			case "rags300":
 			{
-				if (ragsCount >= 300)
-				{
-					giveItems(player, 10373 + getRandom(9), 1);
-					giveItems(player, 10397 + getRandom(9), 1);
-					rewardScroll(player, 3);
-					takeItems(player, TATTERED_MONK_CLOTHES, 300);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					htmltext = "32757-09.html";
-				}
-				else
-				{
-					htmltext = "32757-10.html";
-				}
+				htmltext = exchangeRags(player, qs, 300);
 				break;
 			}
 			case "rags400":
 			{
-				if (ragsCount >= 400)
-				{
-					giveItems(player, 10373 + getRandom(9), 1);
-					giveItems(player, 10397 + getRandom(9), 1);
-					rewardScroll(player, 3);
-					if (getRandom(10) < 5)
-					{
-						if (getRandom(1000) < 438)
-						{
-							giveItems(player, 10373 + getRandom(9), 1);
-						}
-						else
-						{
-							giveItems(player, 10397 + getRandom(9), 1);
-						}
-					}
-					else
-					{
-						rewardScroll(player, 1);
-					}
-					
-					takeItems(player, TATTERED_MONK_CLOTHES, 400);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					htmltext = "32757-09.html";
-				}
-				else
-				{
-					htmltext = "32757-10.html";
-				}
+				htmltext = exchangeRags(player, qs, 400);
 				break;
 			}
 			case "rags500":
 			{
-				if (ragsCount >= 500)
-				{
-					giveItems(player, 10373 + getRandom(9), 1);
-					giveItems(player, 10397 + getRandom(9), 1);
-					rewardScroll(player, 3);
-					if (getRandom(1000) < 549)
-					{
-						giveItems(player, 10373 + getRandom(9), 1);
-					}
-					else
-					{
-						giveItems(player, 10397 + getRandom(9), 1);
-					}
-					
-					rewardScroll(player, 2);
-					takeItems(player, TATTERED_MONK_CLOTHES, 500);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					htmltext = "32757-09.html";
-				}
-				else
-				{
-					htmltext = "32757-10.html";
-				}
+				htmltext = exchangeRags(player, qs, 500);
 				break;
 			}
 			case "exit1":
 			{
 				if (qs.isCond(1))
 				{
-					if (ragsCount >= 1)
+					if (hasQuestItems(player, TATTERED_MONK_CLOTHES))
 					{
 						htmltext = "32757-12.html";
 					}
@@ -276,162 +169,224 @@ public class Q00270_TheOneWhoEndsSilence extends Quest
 	}
 	
 	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		if (qs.isCreated())
+		{
+			return canStart(player) ? "32757-01.htm" : "32757-03.html";
+		}
+		
+		if (qs.isCond(1))
+		{
+			return "32757-05.html";
+		}
+		
+		return getNoQuestMsg(player);
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
+		// Retail registers the killer three times against one entry per party member, then picks one within 1500.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
 		switch (npc.getId())
 		{
 			case SEEKER_SOLINA:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 57, false);
+				giveRags(member, 57, false);
 				break;
 			}
 			case SAVIOR_SOLINA:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 55, false);
+				giveRags(member, 55, false);
 				break;
 			}
 			case ASCETIC_SOLINA:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 59, false);
+				giveRags(member, 59, false);
 				break;
 			}
 			case DIVINITY_JUDGE:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 698, false);
+				giveRags(member, 698, false);
 				break;
 			}
 			case DIVINITY_MANAGER:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 735, false);
+				giveRags(member, 735, false);
 				break;
 			}
 			case DIVINITY_SUPERVISOR:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 903, false);
+				giveRags(member, 903, false);
 				break;
 			}
 			case DIVINITY_WORSHIPPER:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 811, false);
+				giveRags(member, 811, false);
 				break;
 			}
 			case DIVINITY_PROTECTOR:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 884, true);
+				giveRags(member, 884, true);
 				break;
 			}
 			case DIVINITY_FIGHTER:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 893, true);
+				giveRags(member, 893, true);
 				break;
 			}
 			case DIVINITY_MAGUS:
 			{
-				giveItem(getRandomPartyMember(killer, 1), npc, 953, true);
+				giveRags(member, 953, true);
 				break;
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				final QuestState qst = player.getQuestState(Q10288_SecretMission.class.getSimpleName());
-				htmltext = ((player.getLevel() >= MIN_LEVEL) && (qst != null) && qst.isCompleted()) ? "32757-01.htm" : "32757-03.html";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.isCond(1))
-				{
-					htmltext = "32757-05.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 	
 	/**
-	 * Wrapper for this repetitive reward.
-	 * @param player the player.
-	 * @param type the type.
+	 * Retail opens this quest only to a level 82 character who already finished Secret Mission.
+	 * @param player the player to check
+	 * @return {@code true} when the player meets both gates
 	 */
-	private void rewardScroll(Player player, int type)
+	private static boolean canStart(Player player)
 	{
-		int chance;
-		int scrollId = 5593;
-		switch (type)
+		if (player.getLevel() < MIN_LEVEL)
 		{
-			case 1:
+			return false;
+		}
+		
+		final QuestState secretMission = player.getQuestState(Q10288_SecretMission.class.getSimpleName());
+		return (secretMission != null) && secretMission.isCompleted();
+	}
+	
+	/**
+	 * Hands over one exchange tier, then takes the rags and confirms.
+	 * @param player the player exchanging
+	 * @param qs the player's quest state
+	 * @param required the rag count this tier costs
+	 * @return the page to show
+	 */
+	private String exchangeRags(Player player, QuestState qs, int required)
+	{
+		if (!qs.isCond(1) || (getQuestItemsCount(player, TATTERED_MONK_CLOTHES) < required))
+		{
+			return "32757-10.html";
+		}
+		
+		// Retail builds the upper tiers out of the lower ones: 400 is 300 plus 100, 500 is 300 plus 200.
+		if (required >= 300)
+		{
+			giveItems(player, 10373 + getRandom(9), 1);
+			giveItems(player, 10397 + getRandom(9), 1);
+			rewardScroll(player, 3);
+		}
+		
+		if ((required == 100) || (required == 400))
+		{
+			if (getRandom(10) < 5)
 			{
-				chance = getRandom(100);
-				if (chance < 1)
-				{
-					scrollId = 5593;
-				}
-				else if (chance < 28)
-				{
-					scrollId = 5594;
-				}
-				else if (chance < 61)
-				{
-					scrollId = 5595;
-				}
-				else
-				{
-					scrollId = 9898;
-				}
-				break;
+				giveWeapon(player, 438);
 			}
-			case 2:
+			else
 			{
-				chance = getRandom(100);
-				if (chance < 20)
-				{
-					scrollId = 5593;
-				}
-				else if (chance < 40)
-				{
-					scrollId = 5594;
-				}
-				else if (chance < 70)
-				{
-					scrollId = 5595;
-				}
-				else
-				{
-					scrollId = 9898;
-				}
-				break;
+				rewardScroll(player, 1);
 			}
-			case 3:
+		}
+		else if ((required == 200) || (required == 500))
+		{
+			giveWeapon(player, 549);
+			rewardScroll(player, 2);
+		}
+		
+		takeItems(player, TATTERED_MONK_CLOTHES, required);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+		return "32757-09.html";
+	}
+	
+	/**
+	 * Gives one weapon out of the two sets, the roll deciding which set.
+	 * @param player the player to reward
+	 * @param chance the odds out of 1000 of drawing from the first set
+	 */
+	private void giveWeapon(Player player, int chance)
+	{
+		giveItems(player, ((getRandom(1000) < chance) ? 10373 : 10397) + getRandom(9), 1);
+	}
+	
+	/**
+	 * Gives one enchant scroll, the tier deciding the odds.
+	 * @param player the player to reward
+	 * @param tier the exchange tier, 1 the poorest and 3 the richest
+	 */
+	private void rewardScroll(Player player, int tier)
+	{
+		final int scrollId;
+		if (tier == 1)
+		{
+			final int chance = getRandom(100);
+			if (chance < 1)
 			{
-				chance = getRandom(1000);
-				if (chance < 242)
-				{
-					scrollId = 5593;
-				}
-				else if (chance < 486)
-				{
-					scrollId = 5594;
-				}
-				else if (chance < 742)
-				{
-					scrollId = 5595;
-				}
-				else
-				{
-					scrollId = 9898;
-				}
-				break;
+				scrollId = 5593;
+			}
+			else if (chance < 28)
+			{
+				scrollId = 5594;
+			}
+			else if (chance < 61)
+			{
+				scrollId = 5595;
+			}
+			else
+			{
+				scrollId = 9898;
+			}
+		}
+		else if (tier == 2)
+		{
+			final int chance = getRandom(100);
+			if (chance < 20)
+			{
+				scrollId = 5593;
+			}
+			else if (chance < 40)
+			{
+				scrollId = 5594;
+			}
+			else if (chance < 70)
+			{
+				scrollId = 5595;
+			}
+			else
+			{
+				scrollId = 9898;
+			}
+		}
+		else
+		{
+			final int chance = getRandom(1000);
+			if (chance < 242)
+			{
+				scrollId = 5593;
+			}
+			else if (chance < 486)
+			{
+				scrollId = 5594;
+			}
+			else if (chance < 742)
+			{
+				scrollId = 5595;
+			}
+			else
+			{
+				scrollId = 9898;
 			}
 		}
 		
@@ -439,22 +394,18 @@ public class Q00270_TheOneWhoEndsSilence extends Quest
 	}
 	
 	/**
-	 * Gives an item to one random party member with the proper condition, for the given parameters.
-	 * @param player the random player to reward
-	 * @param npc the killed npc
-	 * @param chance the reward chance
-	 * @param atLeastOne if {@code true} it will reward two items if the chance is meet and one if the chance is not meet, if {@code false} if the chance is not meet doesn't reward, otherwise reward one item
+	 * Gives the rags to the already chosen party member.
+	 * @param player the player to reward
+	 * @param chance the reward chance out of 1000
+	 * @param atLeastOne if {@code true} the mob always yields one rag and the chance decides a second
 	 */
-	private void giveItem(Player player, Npc npc, int chance, boolean atLeastOne)
+	private void giveRags(Player player, int chance, boolean atLeastOne)
 	{
-		if ((player != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		final int count = ((getRandom(1000) < chance) ? 1 : 0) + (atLeastOne ? 1 : 0);
+		if (count > 0)
 		{
-			final int count = ((getRandom(1000) < chance) ? 1 : 0) + (atLeastOne ? 1 : 0);
-			if (count > 0)
-			{
-				giveItems(player, TATTERED_MONK_CLOTHES, count);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
+			giveItems(player, TATTERED_MONK_CLOTHES, count);
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

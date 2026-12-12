@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleW
 import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleWarCastleSiegeDefenderList;
 
 /**
+ * Handles the client request to join a specific siege.<br>
+ * This packet is used by players to enter a {@code Castle} for siege warfare.
  * @author KenM, Mobius
  */
 public class RequestJoinSiege extends ClientPacket

@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExPostItemFee;
 
 /**
+ * This packet is sent by the client to request a fee for posting an item.<br>
+ * It allows the server to process and validate the transaction before sending an {@code ExPostItemFee} response.
  * @author Mobius
  */
 public class RequestPostItemFee extends ClientPacket

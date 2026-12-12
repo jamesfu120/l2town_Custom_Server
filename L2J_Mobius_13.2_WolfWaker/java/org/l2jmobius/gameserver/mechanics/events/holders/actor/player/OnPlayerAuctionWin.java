@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} successfully wins an auction.<br>
+ * It holds the necessary data regarding the winning action for further processing.
  * @author CostyKiller
  */
 public class OnPlayerAuctionWin implements IBaseEvent
@@ -33,22 +35,42 @@ public class OnPlayerAuctionWin implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerAuctionWin} event.<br>
+	 * It stores the player who won the auction and the item they received.
+	 * @param player The {@code Player} who won the auction.
+	 * @param item The {@code Item} that was won in the auction.
+	 */
 	public OnPlayerAuctionWin(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this auction win event.
+	 * @return the {@code Player} who won the auction.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this auction win event.<br>
+	 * This method returns the specific item that was won by the player.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns the specific {@code EventType} associated with a player winning an auction.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

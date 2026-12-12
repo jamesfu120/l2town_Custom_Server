@@ -21,8 +21,8 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Effect that blocks damage and heals to HP/MP.<br>
- * Regeneration or DOT shouldn't be blocked, Vampiric Rage and Balance Life as well.
+ * This effect blocks incoming damage and healing to {@code HP} and {@code MP}.<br>
+ * It does not block regeneration, {@code DOT}, Vampiric Rage, or Balance Life.
  * @author Nik
  */
 public class DamageBlock extends AbstractEffect
@@ -30,6 +30,11 @@ public class DamageBlock extends AbstractEffect
 	private final boolean _blockHp;
 	private final boolean _blockMp;
 	
+	/**
+	 * Creates a new {@code DamageBlock} effect.<br>
+	 * This constructor initializes the block settings based on the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public DamageBlock(StatSet params)
 	{
 		final String type = params.getString("type", null);
@@ -37,6 +42,12 @@ public class DamageBlock extends AbstractEffect
 		_blockMp = type.equalsIgnoreCase("BLOCK_MP");
 	}
 	
+	/**
+	 * Retrieves the bitmask for the active effect flags.<br>
+	 * This method determines which types of damage or healing are blocked.<br>
+	 * It checks the {@code _blockHp} and {@code _blockMp} fields to return the correct mask.
+	 * @return The {@code long} value representing the combined {@code EffectFlag} masks.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

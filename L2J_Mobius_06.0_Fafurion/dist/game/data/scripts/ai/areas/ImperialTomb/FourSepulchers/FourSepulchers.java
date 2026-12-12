@@ -33,7 +33,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.Location;
@@ -45,6 +44,7 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.entity.zone.type.EffectZone;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
+import org.l2jmobius.gameserver.interfaces.IPositionable;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -55,11 +55,13 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00620_FourGoblets.Q00620_FourGoblets;
 
 /**
- * Four Selpuchers AI
+ * Handles the artificial intelligence logic for the NPCs in the Four Sepulchers area.<br>
+ * This class manages creature behaviors and interactions within this specific zone.
  * @author Mobius
  */
 public class FourSepulchers extends Script implements IXmlReader
@@ -120,11 +122,11 @@ public class FourSepulchers extends Script implements IXmlReader
 	}
 	
 	// Zones
-	private static final int CONQUEROR_ZONE = 200221;
-	private static final int EMPEROR_ZONE = 200222;
-	private static final int GREAT_SAGES_ZONE = 200224;
-	private static final int JUDGE_ZONE = 200223;
-	private static final Map<Integer, Integer> MANAGER_ZONES = new HashMap<>();
+	private static final ZoneType CONQUEROR_ZONE = ZoneManager.getInstance().getZoneById(200221);
+	private static final ZoneType EMPEROR_ZONE = ZoneManager.getInstance().getZoneById(200222);
+	private static final ZoneType GREAT_SAGES_ZONE = ZoneManager.getInstance().getZoneById(200224);
+	private static final ZoneType JUDGE_ZONE = ZoneManager.getInstance().getZoneById(200223);
+	private static final Map<Integer, ZoneType> MANAGER_ZONES = new HashMap<>();
 	static
 	{
 		MANAGER_ZONES.put(CONQUEROR_MANAGER, CONQUEROR_ZONE);
@@ -143,9 +145,9 @@ public class FourSepulchers extends Script implements IXmlReader
 		STORED_MONSTER_SPAWNS.put(3, new CopyOnWriteArrayList<>());
 		STORED_MONSTER_SPAWNS.put(4, new CopyOnWriteArrayList<>());
 	}
-	// @formatter:off
 	private static final int[][] CHEST_SPAWN_LOCATIONS =
 	{
+		// @formatter:off
 		// sepulcherId, roomNumber, npcLocX, npcLocY, npcLocZ, npcLocHeading
 		{1, 1, 182074, -85579, -7216, 32768},
 		{1, 2, 183868, -85577, -7216, 32768},
@@ -177,8 +179,8 @@ public class FourSepulchers extends Script implements IXmlReader
 		{2, 2, 25150002}, {2, 3, 25150003}, {2, 4, 25150004}, {2, 5, 25150005}, {2, 7, 25150006},
 		{3, 2, 25150032}, {3, 3, 25150033}, {3, 4, 25150034}, {3, 5, 25150035}, {3, 7, 25150036},
 		{4, 2, 25150022}, {4, 3, 25150023}, {4, 4, 25150024}, {4, 5, 25150025}, {4, 7, 25150026},
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	// Skill
 	private static final SkillHolder PETRIFY = new SkillHolder(4616, 1);
@@ -221,8 +223,13 @@ public class FourSepulchers extends Script implements IXmlReader
 	}
 	private static final int PARTY_MEMBER_COUNT = 4;
 	private static final int ENTRY_TIME = 55; // Minute for entry.
-	private static final int EVENT_TIME = 50; // Minutes for the event.
+	private static final int EVENT_TIME = 50; // Minute of the hour the event ends.
 	
+	/**
+	 * Private constructor for the {@code FourSepulchers} class.<br>
+	 * It initializes the quest data and sets up the timers.<br>
+	 * This method is not intended to be called from outside the class.
+	 */
 	private FourSepulchers()
 	{
 		load();
@@ -243,9 +250,18 @@ public class FourSepulchers extends Script implements IXmlReader
 		}
 		
 		calendar.set(Calendar.MINUTE, ENTRY_TIME);
-		startQuestTimer("ANNOUNCE", calendar.getTimeInMillis() - System.currentTimeMillis(), null, null);
+		startScriptTimer("ANNOUNCE", calendar.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Handles various quest events for the Four Sepulchers area.<br>
+	 * It processes logic for entering areas, opening gates, and spawning monsters.<br>
+	 * The method returns an HTML message if a specific event requires it.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} performing the action.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -290,7 +306,9 @@ public class FourSepulchers extends Script implements IXmlReader
 							if ((doorInfo[0] == sepulcherId) && (doorInfo[1] == currentWave))
 							{
 								openDoor(doorInfo[2], 0);
-								ThreadPool.schedule(() -> closeDoor(doorInfo[2], 0), 15000);
+								final StatSet doorParams = new StatSet();
+								doorParams.set("doorId", doorInfo[2]);
+								startScriptTimer("CLOSE_DOOR_" + doorInfo[2], doorParams, 15000);
 								break;
 							}
 						}
@@ -320,33 +338,53 @@ public class FourSepulchers extends Script implements IXmlReader
 				htmltext = getNoQuestMsg(player); // TODO: Replace with proper html?
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timers of the Four Sepulchers area.<br>
+	 * It processes the chest spawns, the victim flight, the statue petrification, the wave checks and the announcements.
+	 * @param event The name of the timer.
+	 * @param params The parameters of the timer.
+	 * @param npc The {@code Npc} involved in the timer.
+	 * @param player The {@code Player} involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "SPAWN_MYSTERIOUS_CHEST":
 			{
 				spawnMysteriousChest(player);
-				return null;
+				return;
 			}
 			case "VICTIM_FLEE":
 			{
 				if ((npc != null) && !npc.isDead())
 				{
-					final Location destination = GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npc.getZ(), npc.getSpawn().getLocation().getX() + getRandom(-400, 400), npc.getSpawn().getLocation().getY() + getRandom(-400, 400), npc.getZ(), npc.getInstanceWorld());
-					if (LocationUtil.calculateDistance(npc, npc.getSpawn().getLocation(), false, false) < 600)
+					final int npcZ = npc.getZ();
+					final IPositionable spawnLoc = npc.getSpawn().getLocation();
+					final Location destination = GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npcZ, spawnLoc.getX() + getRandom(-400, 400), spawnLoc.getY() + getRandom(-400, 400), npcZ, npc.getInstanceWorld());
+					if (LocationUtil.calculateDistance(npc, spawnLoc, false, false) < 600)
 					{
 						npc.getAI().setIntentionMoveTo(destination);
 					}
 					
 					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(VICTIM_MSG));
-					startQuestTimer("VICTIM_FLEE", 3000, npc, null, false);
+					startScriptTimer("VICTIM_FLEE", 3000, npc, false);
 				}
 				
-				return null;
+				return;
 			}
 			case "REMOVE_PETRIFY":
 			{
 				npc.stopSkillEffects(PETRIFY.getSkill());
 				// npc.setTargetable(true);
 				npc.setInvul(false);
-				return null;
+				return;
 			}
 			case "WAVE_DEFEATED_CHECK":
 			{
@@ -383,10 +421,10 @@ public class FourSepulchers extends Script implements IXmlReader
 				}
 				else if (sepulcherId > 0)
 				{
-					startQuestTimer("WAVE_DEFEATED_CHECK", 5000, null, player, false);
+					startScriptTimer("WAVE_DEFEATED_CHECK", 5000, player, false);
 				}
 				
-				return null;
+				return;
 			}
 			case "ANNOUNCE":
 			{
@@ -415,14 +453,32 @@ public class FourSepulchers extends Script implements IXmlReader
 				}
 				
 				calendar.set(Calendar.MINUTE, ENTRY_TIME);
-				startQuestTimer("ANNOUNCE", calendar.getTimeInMillis() - System.currentTimeMillis(), null, null);
+				startScriptTimer("ANNOUNCE", calendar.getTimeInMillis() - System.currentTimeMillis());
+				break;
+			}
+			default:
+			{
+				if (event.startsWith("CLOSE_DOOR_"))
+				{
+					closeDoor(params.getInt("doorId"), 0);
+				}
+				else if (event.startsWith("OUST_PLAYERS_"))
+				{
+					MANAGER_ZONES.get(npc.getId()).oustAllPlayers();
+				}
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the {@code Npc} is a special chest and triggers specific actions.<br>
+	 * If it is a normal {@code Npc}, it returns the corresponding HTML file path.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -431,7 +487,8 @@ public class FourSepulchers extends Script implements IXmlReader
 			return null;
 		}
 		
-		if (npc.getId() == MYSTERIOUS_CHEST)
+		final int npcId = npc.getId();
+		if (npcId == MYSTERIOUS_CHEST)
 		{
 			if (npc.isScriptValue(0))
 			{
@@ -443,7 +500,7 @@ public class FourSepulchers extends Script implements IXmlReader
 			return null;
 		}
 		
-		if (npc.getId() == KEY_CHEST)
+		if (npcId == KEY_CHEST)
 		{
 			if (npc.isScriptValue(0))
 			{
@@ -455,32 +512,47 @@ public class FourSepulchers extends Script implements IXmlReader
 			return null;
 		}
 		
-		return npc.getId() + ".html";
+		return npcId + ".html";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors for certain NPC IDs.<br>
+	 * It handles quest timers and AI states based on the NPC type.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRandomWalking(false);
-		if (npc.getId() == ROOM_3_VICTIM)
+		
+		final int npcId = npc.getId();
+		if (npcId == ROOM_3_VICTIM)
 		{
 			npc.disableCoreAI(true);
 			npc.setRunning();
-			startQuestTimer("VICTIM_FLEE", 1000, npc, null, false);
+			startScriptTimer("VICTIM_FLEE", 1000, npc, false);
 		}
 		
-		if (npc.getId() == ROOM_5_STATUE_GUARD)
+		if (npcId == ROOM_5_STATUE_GUARD)
 		{
 			npc.setTarget(npc);
 			npc.doCast(PETRIFY.getSkill());
 			npc.asAttackable().setCanReturnToSpawnPoint(false);
 			// npc.setTargetable(false);
 			// npc.setInvul(true);
-			cancelQuestTimer("REMOVE_PETRIFY", npc, null);
-			startQuestTimer("REMOVE_PETRIFY", 5 * 60 * 1000, npc, null, false); // 5 minutes
+			startScriptTimer("REMOVE_PETRIFY", 5 * 60 * 1000, npc, false); // 5 minutes
 		}
 	}
 	
+	/**
+	 * This method handles the logic triggered when an {@code Npc} is killed.<br>
+	 * It performs different actions based on the specific ID of the {@code Npc}.<br>
+	 * The behavior changes depending on whether it was a boss, a charm, or a reward chest.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -551,6 +623,14 @@ public class FourSepulchers extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Validates if a player can enter the sepulcher and initiates the event.<br>
+	 * Checks for party leadership, zone capacity, quest progress, and required items.<br>
+	 * Teleports eligible party members to the starting location and updates their inventory.<br>
+	 * Handles door closure, effect zone management, and sets the initial quest progress.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} attempting to enter the area.
+	 */
 	private void tryEnter(Npc npc, Player player)
 	{
 		final int npcId = npc.getId();
@@ -567,7 +647,7 @@ public class FourSepulchers extends Script implements IXmlReader
 			return;
 		}
 		
-		if (!ZoneManager.getInstance().getZoneById(MANAGER_ZONES.get(npcId)).getPlayersInside().isEmpty())
+		if (!MANAGER_ZONES.get(npcId).getPlayersInside().isEmpty())
 		{
 			showHtmlFile(player, npcId + "-FULL.html", npc, null);
 			return;
@@ -589,7 +669,7 @@ public class FourSepulchers extends Script implements IXmlReader
 		
 		// Set the timer to spawn the chest when event start.
 		final int timeUntilNextHour = (60 - currentMinute) * 60 * 1000;
-		startQuestTimer("SPAWN_MYSTERIOUS_CHEST", timeUntilNextHour, npc, player, false);
+		startScriptTimer("SPAWN_MYSTERIOUS_CHEST", timeUntilNextHour, npc, player, false);
 		
 		for (Player mem : party.getMembers())
 		{
@@ -616,7 +696,7 @@ public class FourSepulchers extends Script implements IXmlReader
 		final int sepulcherId = getSepulcherId(player);
 		
 		// Delete any existing spawns.
-		for (Creature creature : ZoneManager.getInstance().getZoneById(MANAGER_ZONES.get(npcId)).getCharactersInside())
+		for (Creature creature : MANAGER_ZONES.get(npcId).getCharactersInside())
 		{
 			if (creature.isMonster() || creature.isRaid() || (creature.isNpc() && ((creature.asNpc().getId() == MYSTERIOUS_CHEST) || (creature.asNpc().getId() == KEY_CHEST) || (creature.asNpc().getId() == TELEPORTER))))
 			{
@@ -672,13 +752,24 @@ public class FourSepulchers extends Script implements IXmlReader
 		
 		showHtmlFile(player, npcId + "-OK.html", npc, null);
 		
-		// Kick all players when/if time is over.
-		ThreadPool.schedule(() -> ZoneManager.getInstance().getZoneById(MANAGER_ZONES.get(npcId)).oustAllPlayers(), EVENT_TIME * 60 * 1000);
+		// Kick all players at minute 50 of the next hour, whatever minute of the entry window they came in.
+		final Calendar kickTime = Calendar.getInstance();
+		kickTime.add(Calendar.HOUR_OF_DAY, 1);
+		kickTime.set(Calendar.MINUTE, EVENT_TIME);
+		kickTime.set(Calendar.SECOND, 0);
+		kickTime.set(Calendar.MILLISECOND, 0);
+		startScriptTimer("OUST_PLAYERS_" + npcId, kickTime.getTimeInMillis() - System.currentTimeMillis(), npc);
 		
 		// Init progress.
 		STORED_PROGRESS.put(sepulcherId, 1); // Start from 1.
 	}
 	
+	/**
+	 * Spawns the next wave of monsters based on the player's current progress.<br>
+	 * It identifies the correct spawn data from {@code ROOM_SPAWN_DATA}.<br>
+	 * This method also handles special zone effects and quest timers for specific waves.
+	 * @param player The {@code Player} who triggered the wave progression.
+	 */
 	private void spawnNextWave(Player player)
 	{
 		final int sepulcherId = getSepulcherId(player);
@@ -704,7 +795,7 @@ public class FourSepulchers extends Script implements IXmlReader
 		
 		if ((currentWave == 2) || (currentWave == 5))
 		{
-			startQuestTimer("WAVE_DEFEATED_CHECK", 5000, null, player, false);
+			startScriptTimer("WAVE_DEFEATED_CHECK", 5000, player, false);
 		}
 		else
 		{
@@ -712,6 +803,12 @@ public class FourSepulchers extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Spawns a {@code MYSTERIOUS_CHEST} for the player.<br>
+	 * This method finds the correct location based on the current wave progress.<br>
+	 * It adds the chest to the world using the {@code addSpawn} helper.
+	 * @param player The {@code Player} who triggered the spawn event.
+	 */
 	private void spawnMysteriousChest(Player player)
 	{
 		final int sepulcherId = getSepulcherId(player);
@@ -726,29 +823,41 @@ public class FourSepulchers extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Spawns a key chest at a specific location.<br>
+	 * If the provided {@code Location} is {@code null}, it spawns at the {@code Player} position.
+	 * @param player The {@code Player} who triggered the spawn.
+	 * @param loc The {@code Location} where the chest should appear.
+	 */
 	private void spawnKeyChest(Player player, Location loc)
 	{
 		addSpawn(KEY_CHEST, loc != null ? loc : player);
 	}
 	
+	/**
+	 * Determines which sepulcher the player is currently inside.<br>
+	 * It checks the player's location against specific zone IDs.
+	 * @param player The {@code Player} to check.
+	 * @return An {@code int} representing the sepulcher ID, or 0 if none are found.
+	 */
 	private int getSepulcherId(Player player)
 	{
-		if (ZoneManager.getInstance().getZoneById(CONQUEROR_ZONE).getPlayersInside().contains(player))
+		if (CONQUEROR_ZONE.getPlayersInside().contains(player))
 		{
 			return 1;
 		}
 		
-		if (ZoneManager.getInstance().getZoneById(EMPEROR_ZONE).getPlayersInside().contains(player))
+		if (EMPEROR_ZONE.getPlayersInside().contains(player))
 		{
 			return 2;
 		}
 		
-		if (ZoneManager.getInstance().getZoneById(GREAT_SAGES_ZONE).getPlayersInside().contains(player))
+		if (GREAT_SAGES_ZONE.getPlayersInside().contains(player))
 		{
 			return 3;
 		}
 		
-		if (ZoneManager.getInstance().getZoneById(JUDGE_ZONE).getPlayersInside().contains(player))
+		if (JUDGE_ZONE.getPlayersInside().contains(player))
 		{
 			return 4;
 		}
@@ -756,6 +865,15 @@ public class FourSepulchers extends Script implements IXmlReader
 		return 0;
 	}
 	
+	/**
+	 * Displays an HTML message to a specific player.<br>
+	 * The method constructs the file path and replaces placeholders if a member is provided.<br>
+	 * It then sends the resulting packet to the player.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param file The name of the HTML file to display.
+	 * @param npc The {@code Npc} associated with the message.
+	 * @param member The {@code Player} whose name may be used as a replacement for %member%.
+	 */
 	private void showHtmlFile(Player player, String file, Npc npc, Player member)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
@@ -768,6 +886,11 @@ public class FourSepulchers extends Script implements IXmlReader
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Loads the configuration data for the Four Sepulchers area.<br>
+	 * This method clears existing data and parses the XML file from the datapack.<br>
+	 * It logs the total number of spawn zones loaded to the logger.
+	 */
 	@Override
 	public void load()
 	{
@@ -776,6 +899,13 @@ public class FourSepulchers extends Script implements IXmlReader
 		LOGGER.info("[Four Sepulchers] Loaded " + ROOM_SPAWN_DATA.size() + " spawn zones data.");
 	}
 	
+	/**
+	 * Parses the XML data from a {@code Document} to populate spawn information.<br>
+	 * It looks for {@code list} and {@code spawn} nodes within the file.<br>
+	 * The extracted values are stored in the {@code ROOM_SPAWN_DATA} collection.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the configuration.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -805,6 +935,11 @@ public class FourSepulchers extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This is the entry point for the application.<br>
+	 * It initializes a new instance of {@code FourSepulchers}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new FourSepulchers();

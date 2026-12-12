@@ -87,6 +87,11 @@ public class Q00612_BattleAgainstKetraOrcs extends Quest
 		{
 			case "31377-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -107,6 +112,11 @@ public class Q00612_BattleAgainstKetraOrcs extends Quest
 			}
 			case "31377-09.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}

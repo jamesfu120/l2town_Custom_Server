@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Handles a request from the client to display an HTML message associated with an {@code Npc}.<br>
+ * This packet is used when a player interacts with an NPC that contains custom HTML content.
  * @author zabbix
  */
 public class RequestLinkHtml extends ClientPacket

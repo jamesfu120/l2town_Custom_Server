@@ -24,6 +24,7 @@ import java.util.List;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AutoUseSettingsHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcuts;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -33,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.autoplay.ExActivateAutoSho
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 
 /**
+ * Handles the client request to register a new shortcut.<br>
+ * This packet allows a {@code Player} to save an item or action to their shortcuts list.
  * @author Mobius, JankisLT
  */
 public class RequestShortcutReg extends ClientPacket
@@ -126,8 +129,9 @@ public class RequestShortcutReg extends ClientPacket
 				{
 					case SKILL:
 					{
-						AutoUseTaskManager.getInstance().removeAutoBuff(player, oldShortcut.getId());
-						AutoUseTaskManager.getInstance().removeAutoSkill(player, oldShortcut.getId());
+						final int oldShortcutId = oldShortcut.getId();
+						AutoUseTaskManager.getInstance().removeAutoBuff(player, oldShortcutId);
+						AutoUseTaskManager.getInstance().removeAutoSkill(player, oldShortcutId);
 						break;
 					}
 					case ITEM:
@@ -167,11 +171,12 @@ public class RequestShortcutReg extends ClientPacket
 		player.sendSkillList();
 		
 		// When id is not auto used, deactivate auto shortcuts. Item shortcuts carry the object id, auto use holds item ids.
-		boolean autoUsed = player.getAutoUseSettings().isAutoSkill(_id);
+		final AutoUseSettingsHolder autoUseSettings = player.getAutoUseSettings();
+		boolean autoUsed = autoUseSettings.isAutoSkill(_id);
 		if (_type == ShortcutType.ITEM)
 		{
 			final Item newItem = player.getInventory().getItemByObjectId(_id);
-			autoUsed = (newItem != null) && (player.getAutoUseSettings().getAutoSupplyItems().contains(newItem.getId()) || (player.getAutoUseSettings().getAutoPotionItem() == newItem.getId()) || (player.getAutoUseSettings().getAutoPetPotionItem() == newItem.getId()));
+			autoUsed = (newItem != null) && (autoUseSettings.getAutoSupplyItems().contains(newItem.getId()) || (autoUseSettings.getAutoPotionItem() == newItem.getId()) || (autoUseSettings.getAutoPetPotionItem() == newItem.getId()));
 		}
 		if (!autoUsed)
 		{

@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to send special camera instructions to the client.<br>
+ * It allows the server to control specific camera behaviors for a {@code Creature}.
+ */
 public class SpecialCamera extends ServerPacket
 {
 	private final int _id;
@@ -40,18 +44,20 @@ public class SpecialCamera extends ServerPacket
 	private final int _unk;
 	
 	/**
-	 * Special Camera packet constructor.
-	 * @param creature the creature
-	 * @param force
-	 * @param angle1
-	 * @param angle2
-	 * @param time
-	 * @param range
-	 * @param duration
-	 * @param relYaw
-	 * @param relPitch
-	 * @param isWide
-	 * @param relAngle
+	 * Creates a new {@code SpecialCamera} packet.<br>
+	 * This constructor initializes the camera settings for a specific creature.<br>
+	 * It uses a default value of {@code 0} for the unknown parameter.
+	 * @param creature The {@code Creature} associated with this camera effect.
+	 * @param force The force value applied to the camera.
+	 * @param angle1 The first angle for the camera orientation.
+	 * @param angle2 The second angle for the camera orientation.
+	 * @param time The starting time for the effect.
+	 * @param range The distance range of the camera.
+	 * @param duration How long the camera effect lasts.
+	 * @param relYaw The relative yaw rotation.
+	 * @param relPitch The relative pitch rotation.
+	 * @param isWide A flag indicating if the camera view is wide.
+	 * @param relAngle The relative angle for the camera.
 	 */
 	public SpecialCamera(Creature creature, int force, int angle1, int angle2, int time, int range, int duration, int relYaw, int relPitch, int isWide, int relAngle)
 	{
@@ -59,18 +65,19 @@ public class SpecialCamera extends ServerPacket
 	}
 	
 	/**
-	 * Special Camera Ex packet constructor.
-	 * @param creature the creature
-	 * @param talker
-	 * @param force
-	 * @param angle1
-	 * @param angle2
-	 * @param time
-	 * @param duration
-	 * @param relYaw
-	 * @param relPitch
-	 * @param isWide
-	 * @param relAngle
+	 * Creates a new {@code SpecialCamera} packet for a specific creature.<br>
+	 * This constructor is used when a talker is involved in the camera effect.
+	 * @param creature The {@code Creature} that will be the focus of the camera.
+	 * @param talker The {@code Creature} who initiates the camera action.
+	 * @param force The intensity or strength of the camera movement.
+	 * @param angle1 The first target angle for the camera.
+	 * @param angle2 The second target angle for the camera.
+	 * @param time The starting time for the animation.
+	 * @param duration The total length of the camera effect in milliseconds.
+	 * @param relYaw The relative yaw rotation value.
+	 * @param relPitch The relative pitch rotation value.
+	 * @param isWide A boolean-style integer indicating if the camera view is wide.
+	 * @param relAngle The relative angle for the camera positioning.
 	 */
 	public SpecialCamera(Creature creature, Creature talker, int force, int angle1, int angle2, int time, int duration, int relYaw, int relPitch, int isWide, int relAngle)
 	{
@@ -78,19 +85,20 @@ public class SpecialCamera extends ServerPacket
 	}
 	
 	/**
-	 * Special Camera 3 packet constructor.
-	 * @param creature the creature
-	 * @param force
-	 * @param angle1
-	 * @param angle2
-	 * @param time
-	 * @param range
-	 * @param duration
-	 * @param relYaw
-	 * @param relPitch
-	 * @param isWide
-	 * @param relAngle
-	 * @param unk unknown post-C4 parameter
+	 * Constructs a new {@code SpecialCamera} packet.<br>
+	 * This packet defines specific camera movements for a creature.
+	 * @param creature The {@code Creature} associated with the camera effect.
+	 * @param force The force value of the camera movement.
+	 * @param angle1 The first angle for the camera rotation.
+	 * @param angle2 The second angle for the camera rotation.
+	 * @param time The starting time for the animation.
+	 * @param range The distance range for the camera.
+	 * @param duration The total length of the camera effect in milliseconds.
+	 * @param relYaw The relative yaw value.
+	 * @param relPitch The relative pitch value.
+	 * @param isWide A boolean-like integer indicating if the view is wide.
+	 * @param relAngle The relative angle for the movement.
+	 * @param unk An unknown placeholder value.
 	 */
 	public SpecialCamera(Creature creature, int force, int angle1, int angle2, int time, int range, int duration, int relYaw, int relPitch, int isWide, int relAngle, int unk)
 	{

@@ -26,12 +26,8 @@ import java.util.List;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Reports character count and pending delete timers for an account.<br>
+ * Reports the character count and pending delete timers for a specific account.<br>
  * Each pending delete time is serialized as epoch milliseconds.
- * <ul>
- * <li>Opcode: 0x08.</li>
- * <li>Payload: account (String), chars (byte), pendingCount (byte), times (long[]).</li>
- * </ul>
  * @author BazookaRpm
  */
 public class ReplyCharacters extends SimpleWritablePacket
@@ -45,9 +41,12 @@ public class ReplyCharacters extends SimpleWritablePacket
 	private final List<Long> _timeToDelete;
 	
 	/**
-	 * @param account account name
-	 * @param chars number of characters
-	 * @param timeToDel pending delete times (epoch ms)
+	 * Creates a new {@code ReplyCharacters} packet.<br>
+	 * This constructor initializes the character data for an account.<br>
+	 * It handles {@code null} values by providing default empty values.
+	 * @param account The name of the account.
+	 * @param chars The total number of characters associated with the account.
+	 * @param timeToDel A list of epoch milliseconds representing when characters will be deleted.
 	 */
 	public ReplyCharacters(String account, int chars, List<Long> timeToDel)
 	{
@@ -57,7 +56,9 @@ public class ReplyCharacters extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode, account, counts and delete timers.
+	 * Writes the packet data to the network stream.<br>
+	 * This method serializes the account name, character count, and delete timers.<br>
+	 * It handles {@code null} values in the time list by writing {@code 0L}.
 	 */
 	@Override
 	public void write()

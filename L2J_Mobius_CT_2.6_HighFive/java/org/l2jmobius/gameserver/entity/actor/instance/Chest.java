@@ -22,7 +22,9 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 
 /**
- * This class manages all chest.
+ * Represents a chest entity within the game world.<br>
+ * This class handles the logic for interacting with and opening chests.<br>
+ * It extends {@code Monster} to manage its presence as an interactable object.
  * @author Julian
  */
 public class Chest extends Monster
@@ -30,8 +32,10 @@ public class Chest extends Monster
 	private volatile boolean _specialDrop;
 	
 	/**
-	 * Creates a chest.
-	 * @param template the chest NPC template
+	 * Creates a new {@code Chest} instance.<br>
+	 * This constructor initializes the chest using a provided template.<br>
+	 * It sets the default behavior for chests in the game world.
+	 * @param template The {@code NpcTemplate} used to define the chest properties.
 	 */
 	public Chest(NpcTemplate template)
 	{
@@ -41,6 +45,12 @@ public class Chest extends Monster
 		_specialDrop = false;
 	}
 	
+	/**
+	 * This method is called when the {@code Chest} entity is first created.<br>
+	 * It initializes the internal state of the chest.<br>
+	 * It sets the {@code _specialDrop} flag to {@code false}.<br>
+	 * It ensures that the chest rewards experience points.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -49,11 +59,22 @@ public class Chest extends Monster
 		setMustRewardExpSp(true);
 	}
 	
+	/**
+	 * Enables the special drop flag for this chest.<br>
+	 * Sets the {@code _specialDrop} field to {@code true}.
+	 */
 	public synchronized void setSpecialDrop()
 	{
 		_specialDrop = true;
 	}
 	
+	/**
+	 * Handles the logic for dropping items from a chest.<br>
+	 * This method determines which {@code NpcData} template to use based on specific ID ranges.<br>
+	 * It then calls the parent class method to perform the actual drop.
+	 * @param npcTemplate The template of the NPC being interacted with.
+	 * @param lastAttacker The creature that last attacked the chest.
+	 */
 	@Override
 	public void doItemDrop(NpcTemplate npcTemplate, Creature lastAttacker)
 	{
@@ -64,41 +85,69 @@ public class Chest extends Monster
 			{
 				id += 3536;
 			}
-			else if ((id == 18287) || (id == 18288))
+			else
 			{
-				id = 21671;
-			}
-			else if ((id == 18289) || (id == 18290))
-			{
-				id = 21694;
-			}
-			else if ((id == 18291) || (id == 18292))
-			{
-				id = 21717;
-			}
-			else if ((id == 18293) || (id == 18294))
-			{
-				id = 21740;
-			}
-			else if ((id == 18295) || (id == 18296))
-			{
-				id = 21763;
-			}
-			else if ((id == 18297) || (id == 18298))
-			{
-				id = 21786;
+				switch (id)
+				{
+					case 18287:
+					case 18288:
+					{
+						id = 21671;
+						break;
+					}
+					case 18289:
+					case 18290:
+					{
+						id = 21694;
+						break;
+					}
+					case 18291:
+					case 18292:
+					{
+						id = 21717;
+						break;
+					}
+					case 18293:
+					case 18294:
+					{
+						id = 21740;
+						break;
+					}
+					case 18295:
+					case 18296:
+					{
+						id = 21763;
+						break;
+					}
+					case 18297:
+					case 18298:
+					{
+						id = 21786;
+						break;
+					}
+				}
 			}
 		}
 		
 		super.doItemDrop(NpcData.getInstance().getTemplate(id), lastAttacker);
 	}
 	
+	/**
+	 * Checks if the movement of this chest is currently disabled.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if movement is disabled, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isMovementDisabled()
 	{
 		return true;
 	}
 	
+	/**
+	 * Checks if the chest plays random animations.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the chest has a random animation, otherwise {@code false}.
+	 */
 	@Override
 	public boolean hasRandomAnimation()
 	{

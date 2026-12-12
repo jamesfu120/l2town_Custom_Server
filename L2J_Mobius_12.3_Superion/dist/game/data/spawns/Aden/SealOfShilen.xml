@@ -1,80 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="aden06_2518_06" minZ="-2776" maxZ="-2576">
+				<node x="180192" y="5712" />
+				<node x="181252" y="5704" />
+				<node x="181676" y="6208" />
+				<node x="181632" y="9020" />
+				<node x="179936" y="9036" />
+				<node x="179692" y="8768" />
+				<node x="179720" y="6960" />
+			</territory>
+		</territories>
+		<npc id="23150" count="4" respawnTime="15sec" /> <!-- Hellish Creature -->
+		<npc id="23151" count="6" respawnTime="15sec" /> <!-- Shillien's Messenger -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden06_2518_30" minZ="-3784" maxZ="-3184">
+				<node x="187216" y="17084" />
+				<node x="188904" y="15960" />
+				<node x="190400" y="16356" />
+				<node x="191836" y="21036" />
+				<node x="188032" y="19568" />
+			</territory>
+		</territories>
+		<npc id="23150" count="11" respawnTime="15sec" /> <!-- Hellish Creature -->
+		<npc id="23151" count="7" respawnTime="15sec" /> <!-- Shillien's Messenger -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden06_2518_31" minZ="-3768" maxZ="-3468">
+				<node x="187256" y="22280" />
+				<node x="187724" y="21144" />
+				<node x="191332" y="22760" />
+				<node x="187724" y="24400" />
+			</territory>
+		</territories>
+		<npc id="23150" count="10" respawnTime="15sec" /> <!-- Hellish Creature -->
+		<npc id="23151" count="5" respawnTime="15sec" /> <!-- Shillien's Messenger -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden06_2518_38" minZ="-2796" maxZ="-2396">
+				<node x="181572" y="4164" />
+				<node x="184760" y="4872" />
+				<node x="186044" y="6308" />
+				<node x="184864" y="9172" />
+				<node x="182684" y="9200" />
+			</territory>
+		</territories>
+		<npc id="23150" count="5" respawnTime="15sec" /> <!-- Hellish Creature -->
+		<npc id="23151" count="3" respawnTime="15sec" /> <!-- Shillien's Messenger -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden06_2518_46" minZ="-3732" maxZ="-3532">
+				<node x="188004" y="24516" />
+				<node x="191724" y="22848" />
+				<node x="193000" y="23412" />
+				<node x="188156" y="25572" />
+			</territory>
+		</territories>
+		<npc id="23150" count="5" respawnTime="15sec" /> <!-- Hellish Creature -->
+		<npc id="23151" count="4" respawnTime="15sec" /> <!-- Shillien's Messenger -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden06_2518_47" minZ="-3720" maxZ="-3520">
+				<node x="190956" y="17436" />
+				<node x="191992" y="16712" />
+				<node x="193592" y="21832" />
+				<node x="192348" y="21248" />
+			</territory>
+		</territories>
+		<npc id="23150" count="7" respawnTime="15sec" /> <!-- Hellish Creature -->
+		<npc id="23151" count="6" respawnTime="15sec" /> <!-- Shillien's Messenger -->
+	</spawn>
 	<spawn name="SealOfShilen">
 		<group>
-			<npc id="23150" x="180088" y="7696" z="-2728" heading="29292" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="181055" y="6019" z="-2728" heading="6774" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="180655" y="8925" z="-2728" heading="56975" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="180933" y="8981" z="-2728" heading="18063" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="183508" y="6520" z="-2712" heading="59540" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="182635" y="7932" z="-2728" heading="38234" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="184397" y="8081" z="-2704" heading="65115" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="185276" y="6295" z="-2728" heading="19343" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="184539" y="8255" z="-2704" heading="24722" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188485" y="16384" z="-3744" heading="25805" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="189079" y="16218" z="-3744" heading="26346" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188405" y="17224" z="-3752" heading="58130" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="189304" y="16768" z="-3784" heading="17237" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="190705" y="17725" z="-3720" heading="279" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="187909" y="18996" z="-3608" heading="18480" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188338" y="18714" z="-3624" heading="31852" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188371" y="18490" z="-3624" heading="3075" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188294" y="19020" z="-3616" heading="43645" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="191742" y="18760" z="-3664" heading="44408" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="192436" y="19033" z="-3664" heading="50847" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="190335" y="18819" z="-3720" heading="22844" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="191389" y="18250" z="-3664" heading="39263" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="191032" y="20194" z="-3720" heading="32188" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="191480" y="17992" z="-3664" heading="51385" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="187401" y="22379" z="-3624" heading="28934" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188288" y="22133" z="-3680" heading="41844" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188206" y="22131" z="-3680" heading="24244" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="187742" y="22111" z="-3632" heading="15912" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="189036" y="22639" z="-3712" heading="60856" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="189820" y="22895" z="-3720" heading="47701" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="189247" y="22922" z="-3712" heading="26193" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188271" y="22839" z="-3680" heading="36430" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188850" y="23821" z="-3712" heading="39190" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="191537" y="23400" z="-3664" heading="64765" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="192076" y="23647" z="-3664" heading="56354" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="192330" y="23269" z="-3664" heading="60654" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="192500" y="19815" z="-3664" heading="42934" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="192462" y="21127" z="-3664" heading="30094" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="192592" y="21040" z="-3664" heading="63007" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="188155" y="22977" z="-3680" heading="4677" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="190245" y="23664" z="-3664" heading="37548" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23150" x="190494" y="23936" z="-3664" heading="4657" respawnTime="60sec" /> <!-- Hellish Creature -->
-			<npc id="23151" x="180567" y="6525" z="-2728" heading="149" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="181331" y="6832" z="-2728" heading="25587" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="180770" y="6827" z="-2728" heading="34702" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="180418" y="9012" z="-2728" heading="30513" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="184470" y="6321" z="-2728" heading="13687" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="183149" y="7307" z="-2712" heading="7661" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="183561" y="8908" z="-2720" heading="53654" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="181375" y="7696" z="-2728" heading="15836" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="180484" y="7198" z="-2728" heading="32211" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="188929" y="16025" z="-3728" heading="8670" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="188319" y="16843" z="-3752" heading="44317" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="188072" y="16702" z="-3736" heading="44591" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="188438" y="17018" z="-3760" heading="36723" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="190562" y="19408" z="-3720" heading="17881" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="190806" y="19151" z="-3720" heading="40541" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="191698" y="18461" z="-3664" heading="2513" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="192526" y="18851" z="-3664" heading="17361" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="192086" y="19597" z="-3664" heading="23891" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="192213" y="20167" z="-3664" heading="27315" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="187344" y="22418" z="-3632" heading="35655" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="189988" y="17225" z="-3744" heading="47579" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="192421" y="23381" z="-3664" heading="6599" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="190787" y="22840" z="-3720" heading="64286" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="192790" y="20040" z="-3664" heading="58309" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="192693" y="19845" z="-3664" heading="8732" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="188105" y="22841" z="-3664" heading="21497" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="187594" y="23075" z="-3640" heading="40553" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="187883" y="22986" z="-3648" heading="60122" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="188253" y="24616" z="-3664" heading="63532" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="189249" y="24616" z="-3664" heading="12006" respawnTime="60sec" /> <!-- Shillien's Messenger -->
-			<npc id="23151" x="189249" y="24752" z="-3664" heading="28924" respawnTime="60sec" /> <!-- Shillien's Messenger -->
 			<npc id="33165" x="185732" y="20407" z="-3344" respawnTime="60sec" /> <!-- Aden Vanguard Member -->
 			<npc id="33405" x="193353" y="22608" z="-3624" heading="36900" respawnTime="60sec" /> <!-- Rotating Dimensional Door -->
 			<npc id="33407" x="186170" y="20336" z="-3368" respawnTime="60sec" /> <!-- Quartermaster - Aden Vanguard -->

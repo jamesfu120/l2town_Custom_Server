@@ -25,10 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.mechanics.script.Script;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Hills of Gold AI.
+ * Defines the artificial intelligence behavior for NPCs in the Hills of Gold area.<br>
+ * This {@code HillsOfGold} class handles specific script logic for entities within this zone.
  * @author Mobius
  */
 public class HillsOfGold extends Script
@@ -53,6 +53,11 @@ public class HillsOfGold extends Script
 		23267,
 	};
 	
+	/**
+	 * Initializes the {@code HillsOfGold} script.<br>
+	 * Registers specific attack and spawn IDs for NPCs.<br>
+	 * This sets up the behavior for various golems and fragments.
+	 */
 	public HillsOfGold()
 	{
 		addAttackId(YIN_FRAGMENT);
@@ -60,8 +65,17 @@ public class HillsOfGold extends Script
 		addSpawnId(GOLEMS);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method checks if the {@code Npc} is alive and not in combat.<br>
+	 * It identifies nearby specific golems to increase attack desire.<br>
+	 * It also manages a recurring aggro timer for the entity.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance that owns this script.
+	 * @param player The {@code Player} instance involved in the event, if any.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc != null) && !npc.isDead() && npc.isSpawned())
 		{
@@ -69,7 +83,8 @@ public class HillsOfGold extends Script
 			{
 				World.forEachVisibleObjectInRange(npc, Monster.class, npc.getAggroRange(), nearby ->
 				{
-					if ((nearby.getId() == GOLEM_OF_REPAIRS) || (nearby.getId() == EXCAVATOR_GOLEM) || (nearby.getId() == DRILL_GOLEM))
+					final int nearbyId = nearby.getId();
+					if ((nearbyId == GOLEM_OF_REPAIRS) || (nearbyId == EXCAVATOR_GOLEM) || (nearbyId == DRILL_GOLEM))
 					{
 						addAttackDesire(npc, nearby);
 						return;
@@ -77,30 +92,51 @@ public class HillsOfGold extends Script
 				});
 			}
 			
-			getTimers().addTimer("SPICULA_AGGRO_" + npc.getObjectId(), null, 10000, npc, null);
+			startScriptTimer("SPICULA_AGGRO_" + npc.getObjectId(), 10000, npc);
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers specific events based on the damage dealt.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		final Npc mob1 = addSpawn(SPICULA_ELITE_GUARD, npc.getX(), npc.getY(), npc.getZ(), attacker.getHeading() + 32500, true, npc.getSpawn().getRespawnDelay());
+		final int x = npc.getX();
+		final int y = npc.getY();
+		final int z = npc.getZ();
+		final int heading = attacker.getHeading();
+		final int respawnDelay = npc.getSpawn().getRespawnDelay();
+		final Npc mob1 = addSpawn(SPICULA_ELITE_GUARD, x, y, z, heading + 32500, true, respawnDelay);
 		addAttackDesire(mob1, attacker);
-		final Npc mob2 = addSpawn(SPICULA_ELITE_GUARD, npc.getX(), npc.getY(), npc.getZ(), attacker.getHeading() + 32500, true, npc.getSpawn().getRespawnDelay());
+		final Npc mob2 = addSpawn(SPICULA_ELITE_GUARD, x, y, z, heading + 32500, true, respawnDelay);
 		addAttackDesire(mob2, attacker);
-		final Npc mob3 = addSpawn(SPICULA_ELITE_GUARD, npc.getX(), npc.getY(), npc.getZ(), attacker.getHeading() + 32500, true, npc.getSpawn().getRespawnDelay());
+		final Npc mob3 = addSpawn(SPICULA_ELITE_GUARD, x, y, z, heading + 32500, true, respawnDelay);
 		addAttackDesire(mob3, attacker);
-		final Npc mob4 = addSpawn(SPICULA_ELITE_GUARD, npc.getX(), npc.getY(), npc.getZ(), attacker.getHeading() + 32500, true, npc.getSpawn().getRespawnDelay());
+		final Npc mob4 = addSpawn(SPICULA_ELITE_GUARD, x, y, z, heading + 32500, true, respawnDelay);
 		addAttackDesire(mob4, attacker);
 		npc.deleteMe();
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors based on the NPC ID.<br>
+	 * Spicula types receive a new timer for aggro logic.<br>
+	 * Other NPCs are assigned a display effect.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if ((npc.getId() == SPICULA_1) || (npc.getId() == SPICULA_2))
+		final int npcId = npc.getId();
+		if ((npcId == SPICULA_1) || (npcId == SPICULA_2))
 		{
-			getTimers().addTimer("SPICULA_AGGRO_" + npc.getObjectId(), null, 5000, npc, null);
+			startScriptTimer("SPICULA_AGGRO_" + npc.getObjectId(), 5000, npc);
 		}
 		else
 		{
@@ -108,6 +144,11 @@ public class HillsOfGold extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code HillsOfGold} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new HillsOfGold();

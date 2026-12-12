@@ -9,6 +9,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81401" name="Festival Fairy's Potion - Red Assassin" type="EtcItem">
 		<!-- Changes appearance by wearing Red Assassin Suit for 24 h. -->
@@ -20,6 +21,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39649" level="1" /> <!-- Festival Fairy's Potion - Red Assassin -->
 		</skills>
@@ -34,6 +36,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39650" level="1" /> <!-- Festival Fairy's Potion - Blue Assassin -->
 		</skills>
@@ -48,6 +51,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39651" level="1" /> <!-- Festival Fairy's Potion - Pink Assassin -->
 		</skills>
@@ -62,6 +66,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39652" level="1" /> <!-- Festival Fairy's Potion - Demon Priest -->
 		</skills>
@@ -77,6 +82,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39629" level="1" /> <!-- +8 Blessed Eternal Heavy Armor Set Pack -->
 		</skills>
@@ -92,6 +98,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39630" level="1" /> <!-- +8 Blessed Eternal Light Armor Set Pack -->
 		</skills>
@@ -107,6 +114,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39631" level="1" /> <!-- +8 Blessed Eternal Robe Set Pack -->
 		</skills>
@@ -122,6 +130,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39632" level="1" /> <!-- +10 Blessed Eternal Heavy Armor Set Pack -->
 		</skills>
@@ -137,6 +146,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39633" level="1" /> <!-- +10 Blessed Eternal Light Armor Set Pack -->
 		</skills>
@@ -152,6 +162,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39634" level="1" /> <!-- +10 Blessed Eternal Robe Set Pack -->
 		</skills>
@@ -167,6 +178,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39635" level="1" /> <!-- +14 Blessed Helios Shaper Pack -->
 		</skills>
@@ -182,6 +194,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39636" level="1" /> <!-- +14 Blessed Helios Cutter Pack -->
 		</skills>
@@ -197,6 +210,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39637" level="1" /> <!-- +14 Blessed Helios Slasher Pack -->
 		</skills>
@@ -212,6 +226,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39638" level="1" /> <!-- +14 Blessed Helios Avenger Pack -->
 		</skills>
@@ -227,6 +242,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39639" level="1" /> <!-- +14 Blessed Helios Fighter Pack -->
 		</skills>
@@ -242,6 +258,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39640" level="1" /> <!-- +14 Blessed Helios Stormer Pack -->
 		</skills>
@@ -257,6 +274,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39641" level="1" /> <!-- +14 Blessed Helios Thrower Pack -->
 		</skills>
@@ -272,6 +290,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39642" level="1" /> <!-- +14 Blessed Helios Guardian Pack -->
 		</skills>
@@ -287,6 +306,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39643" level="1" /> <!-- +14 Blessed Helios Buster Pack -->
 		</skills>
@@ -302,6 +322,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39644" level="1" /> <!-- +14 Blessed Helios Caster Pack -->
 		</skills>
@@ -317,6 +338,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39645" level="1" /> <!-- +14 Blessed Helios Retributer Pack -->
 		</skills>
@@ -332,6 +354,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39646" level="1" /> <!-- +14 Blessed Helios Dual Swords Pack -->
 		</skills>
@@ -347,6 +370,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39647" level="1" /> <!-- +14 Blessed Helios Dual Daggers Pack -->
 		</skills>
@@ -362,6 +386,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39648" level="1" /> <!-- +14 Blessed Helios Dual Blunt Weapon Pack -->
 		</skills>
@@ -745,17 +770,17 @@
 		</stats>
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35632" level="11" /> <!-- Secondary Skill: +0 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="12" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: +1 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="13" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: +2 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="14" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: +3 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="15" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: +4 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="16" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: +5 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="17" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: +6 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="18" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: +7 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="19" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: +8 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="20" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: +9 Greater Agathion Fire Dragon -->
-			<skill id="35632" level="21" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: +10 Greater Agathion Fire Dragon -->
+			<skill id="35632" level="12" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: +0 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: +1 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: +2 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: +3 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: +4 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: +5 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: +6 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: +7 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: +8 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: +9 Agathion Greater Fire Dragon -->
+			<skill id="35632" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: +10 Agathion Greater Fire Dragon -->
 			<skill id="35635" level="1" type="ON_EQUIP" /> <!-- Summon Greater Agathion Fire Dragon -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -837,6 +862,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81452" name="Benusta's Shining Reward Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following rewards: adena, a rare item, an R99-/ R110-grade armor or weapon. -->
@@ -932,6 +958,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81454" name="Atlas' Earring" additionalName="Vitality" type="Armor">
 		<!-- 1 common soul crystal and 1 special soul crystal can be inserted. A special earring for mentors. When enchanted, increases Debilitation/ Confusion/ Obstruction/ Stupor/ Infection/ Petrification/ Pull/ Danger Zone Atk. Rate and Resistance, Attribute Resistance, Vampiric Rage effect, Critical Damage for basic attacks and P./ M. skills, and decreases MP Consumption. Effects of two identical earrings do not stack. <Special effect>. Vitality bonus +3%. <Enchanting>. Use Scroll: Enchant Atlas' Earring. <Upgrade>. Upgrade is available after enchanting to +12 -->
@@ -1105,6 +1132,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81462" name="Enhanced Dice" type="EtcItem">
 		<!-- Special dice for the 'Aden Adventure' game. Dice roll value range is from 5 to 6. -->
@@ -1114,6 +1142,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81463" name="Tower of Insolence's Time Stone (Lower Floor)" type="EtcItem">
 		<!-- Adds 60 min. to the hunting time in the Tower of Insolence (Lower Floors). Required level: 110+. -->
@@ -1127,6 +1156,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39657" level="1" /> <!-- Tower of Insolence's Time Stone -->
 		</skills>

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00501_ProofOfClanAlliance;
 
@@ -29,7 +33,6 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -38,7 +41,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Proof of Clan Alliance (501)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q00501_ProofOfClanAlliance extends Quest
 {
@@ -158,7 +161,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				{
 					npc.setTarget(player);
 					npc.doCast(DIE_YOU_FOOL.getSkill());
-					startQuestTimer("SYMBOL_OF_LOYALTY", 4000, npc, player);
+					startScriptTimer("SYMBOL_OF_LOYALTY", 4000, npc, player);
 					htmltext = "30757-03.html";
 				}
 				break;
@@ -230,6 +233,22 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "SYMBOL_OF_LOYALTY":
 			{
 				if (player.isDead() && (qs.getInt("flag") != 2501))
@@ -238,91 +257,6 @@ public class Q00501_ProofOfClanAlliance extends Quest
 					qs.set("flag", 2501);
 				}
 				break;
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs == null)
-		{
-			return;
-		}
-		
-		final Player player = qs.getPlayer();
-		final QuestState lqs = getLeaderQuestState(player, getName());
-		if (lqs != null)
-		{
-			switch (npc.getId())
-			{
-				case OEL_MAHUM_WITCH_DOCTOR:
-				{
-					if ((getRandom(10) == 1) && (lqs.getMemoState() >= 3) && (lqs.getMemoState() < 6))
-					{
-						giveItemRandomly(player, npc, HERB_OF_OEL_MAHUM, 1, 0, 1, true);
-					}
-					break;
-				}
-				case HARIT_LIZARDMAN_SHAMAN:
-				{
-					if ((getRandom(10) == 1) && (lqs.getMemoState() >= 3) && (lqs.getMemoState() < 6))
-					{
-						giveItemRandomly(player, npc, HERB_OF_HARIT, 1, 0, 1, true);
-					}
-					break;
-				}
-				case VANOR_SILENOS_SHAMAN:
-				{
-					if ((getRandom(10) == 1) && (lqs.getMemoState() >= 3) && (lqs.getMemoState() < 6))
-					{
-						giveItemRandomly(player, npc, HERB_OF_VANOR, 1, 0, 1, true);
-					}
-					break;
-				}
-				case BOX_OF_ATHREA_1:
-				case BOX_OF_ATHREA_2:
-				case BOX_OF_ATHREA_3:
-				case BOX_OF_ATHREA_4:
-				case BOX_OF_ATHREA_5:
-				{
-					final Creature summoner = npc.getSummoner();
-					if ((summoner != null) && summoner.isNpc() && lqs.isMemoState(4))
-					{
-						final Npc arthea = summoner.asNpc();
-						if ((lqs.getInt("flag") == 3) && arthea.isScriptValue(15))
-						{
-							lqs.set("flag", lqs.getInt("flag") + 1);
-							npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "##########Bingo!##########"));
-						}
-						else if ((lqs.getInt("flag") == 2) && arthea.isScriptValue(14))
-						{
-							lqs.set("flag", lqs.getInt("flag") + 1);
-							npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "##########Bingo!##########"));
-						}
-						else if ((lqs.getInt("flag") == 1) && arthea.isScriptValue(13))
-						{
-							lqs.set("flag", lqs.getInt("flag") + 1);
-							npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "##########Bingo!##########"));
-						}
-						else if ((lqs.getInt("flag") == 0) && arthea.isScriptValue(12))
-						{
-							lqs.set("flag", lqs.getInt("flag") + 1);
-							npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "##########Bingo!##########"));
-						}
-						else if ((lqs.getInt("flag") < 4) && (getRandom(4) == 0))
-						{
-							lqs.set("flag", lqs.getInt("flag") + 1);
-							npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "##########Bingo!##########"));
-						}
-						
-						arthea.setScriptValue(arthea.getScriptValue() + 1);
-					}
-					break;
-				}
 			}
 		}
 	}
@@ -337,54 +271,49 @@ public class Q00501_ProofOfClanAlliance extends Quest
 		{
 			case SIR_KRISTOF_RODEMAI:
 			{
-				switch (qs.getState())
+				if (qs.isCreated())
 				{
-					case State.CREATED:
+					if (player.isClanLeader())
 					{
-						if (player.isClanLeader())
+						final int clanLevel = player.getClan().getLevel();
+						if (clanLevel < CLAN_MIN_LEVEL)
 						{
-							final Clan clan = player.getClan();
-							if (clan.getLevel() < CLAN_MIN_LEVEL)
+							htmltext = "30756-01.html";
+						}
+						else if (clanLevel == CLAN_MIN_LEVEL)
+						{
+							if (hasQuestItems(player, ALLIANCE_MANIFESTO))
 							{
-								htmltext = "30756-01.html";
-							}
-							else if (clan.getLevel() == CLAN_MIN_LEVEL)
-							{
-								if (hasQuestItems(player, ALLIANCE_MANIFESTO))
-								{
-									htmltext = "30756-03.html";
-								}
-								else
-								{
-									htmltext = "30756-04.html";
-								}
+								htmltext = "30756-03.html";
 							}
 							else
 							{
-								htmltext = "30756-02.html";
+								htmltext = "30756-04.html";
 							}
 						}
 						else
 						{
-							htmltext = "30756-05.html";
+							htmltext = "30756-02.html";
 						}
-						break;
 					}
-					case State.STARTED:
+					else
 					{
-						if (qs.isMemoState(6) && hasQuestItems(player, VOUCHER_OF_FAITH))
-						{
-							takeItems(player, VOUCHER_OF_FAITH, -1);
-							giveItems(player, ALLIANCE_MANIFESTO, 1);
-							addExpAndSp(player, 0, 120000);
-							qs.exitQuest(false);
-							htmltext = "30756-09.html";
-						}
-						else
-						{
-							htmltext = "30756-10.html";
-						}
-						break;
+						htmltext = "30756-05.html";
+					}
+				}
+				else if (qs.isStarted())
+				{
+					if (qs.isMemoState(6) && hasQuestItems(player, VOUCHER_OF_FAITH))
+					{
+						takeItems(player, VOUCHER_OF_FAITH, -1);
+						giveItems(player, ALLIANCE_MANIFESTO, 1);
+						addExpAndSp(player, 0, 120000);
+						qs.exitQuest(false);
+						htmltext = "30756-09.html";
+					}
+					else
+					{
+						htmltext = "30756-10.html";
 					}
 				}
 				break;
@@ -423,7 +352,8 @@ public class Q00501_ProofOfClanAlliance extends Quest
 					{
 						case 3:
 						{
-							if (hasQuestItems(lqs.getPlayer(), ANTIDOTE_RECIPE_LIST) && !hasQuestItems(lqs.getPlayer(), BLOOD_OF_EVA))
+							final Player leader = lqs.getPlayer();
+							if (hasQuestItems(leader, ANTIDOTE_RECIPE_LIST) && !hasQuestItems(leader, BLOOD_OF_EVA))
 							{
 								lqs.set("flag", 0);
 								htmltext = "30758-01.html";
@@ -455,11 +385,12 @@ public class Q00501_ProofOfClanAlliance extends Quest
 			}
 			case KALIS:
 			{
-				if (qs.isMemoState(1) && !hasQuestItems(player, SYMBOL_OF_LOYALTY))
+				final int memoState = qs.getMemoState();
+				if ((memoState == 1) && !hasQuestItems(player, SYMBOL_OF_LOYALTY))
 				{
 					htmltext = "30759-01.html";
 				}
-				else if (qs.isMemoState(2) && (getQuestItemsCount(player, SYMBOL_OF_LOYALTY) < 3))
+				else if ((memoState == 2) && (getQuestItemsCount(player, SYMBOL_OF_LOYALTY) < 3))
 				{
 					htmltext = "30759-05.html";
 				}
@@ -467,7 +398,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				{
 					htmltext = "30759-06.html";
 				}
-				else if (qs.isMemoState(5) && hasQuestItems(player, BLOOD_OF_EVA) && hasQuestItems(player, HERB_OF_VANOR) && hasQuestItems(player, HERB_OF_HARIT) && hasQuestItems(player, HERB_OF_OEL_MAHUM) && hasAbnormal(player))
+				else if ((memoState == 5) && hasQuestItems(player, BLOOD_OF_EVA, HERB_OF_VANOR, HERB_OF_HARIT, HERB_OF_OEL_MAHUM) && hasAbnormal(player))
 				{
 					giveItems(player, VOUCHER_OF_FAITH, 1);
 					giveItems(player, POTION_OF_RECOVERY, 1);
@@ -480,17 +411,17 @@ public class Q00501_ProofOfClanAlliance extends Quest
 					qs.setMemoState(6);
 					htmltext = "30759-08.html";
 				}
-				else if ((qs.isMemoState(3) || qs.isMemoState(4) || qs.isMemoState(5)) && !hasAbnormal(player))
+				else if ((memoState >= 3) && (memoState < 6) && !hasAbnormal(player))
 				{
 					takeItems(player, ANTIDOTE_RECIPE_LIST, -1);
 					qs.setMemoState(1);
 					htmltext = "30759-09.html";
 				}
-				else if ((qs.getMemoState() < 6) && (getQuestItemsCount(player, SYMBOL_OF_LOYALTY) >= 3) && !hasAtLeastOneQuestItem(player, BLOOD_OF_EVA, HERB_OF_VANOR, HERB_OF_HARIT, HERB_OF_OEL_MAHUM) && hasAbnormal(player))
+				else if ((memoState >= 3) && (memoState < 6) && !hasQuestItems(player, BLOOD_OF_EVA, HERB_OF_VANOR, HERB_OF_HARIT, HERB_OF_OEL_MAHUM) && hasAbnormal(player))
 				{
 					htmltext = "30759-10.html";
 				}
-				else if (qs.isMemoState(6))
+				else if (memoState == 6)
 				{
 					htmltext = "30759-11.html";
 				}
@@ -503,37 +434,6 @@ public class Q00501_ProofOfClanAlliance extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	/**
-	 * Verifies if the player has the poison.
-	 * @param player the player to check
-	 * @return {@code true} if the player has {@link AbnormalType#FATAL_POISON} abnormal
-	 */
-	private static boolean hasAbnormal(Player player)
-	{
-		return player.getEffectList().getBuffInfoByAbnormalType(AbnormalType.FATAL_POISON) != null;
-	}
-	
-	/**
-	 * Gets the clan leader's quest state.
-	 * @param player the player
-	 * @param quest the quest name
-	 * @return the clan leader's quest state
-	 */
-	private static QuestState getLeaderQuestState(Player player, String quest)
-	{
-		final Clan clan = player.getClan();
-		if (clan != null)
-		{
-			final Player leader = clan.getLeader().getPlayer();
-			if (leader != null)
-			{
-				return leader.getQuestState(quest);
-			}
-		}
-		
-		return null;
 	}
 	
 	@Override
@@ -578,17 +478,115 @@ public class Q00501_ProofOfClanAlliance extends Quest
 			}
 		}
 		
-		if (candidates.isEmpty())
-		{
-			return null;
-		}
-		
-		qs = candidates.get(getRandom(candidates.size()));
-		if (!LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, qs.getPlayer(), target, true))
+		qs = getRandomEntry(candidates);
+		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, qs.getPlayer(), target, true))
 		{
 			return null;
 		}
 		
 		return qs;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Clan quest items only drop for the character's own killing blow, not a pet's or servitor's.
+		if (isSummon)
+		{
+			return;
+		}
+		
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player player = qs.getPlayer();
+		final QuestState lqs = getLeaderQuestState(player, getName());
+		if (lqs == null)
+		{
+			return;
+		}
+		
+		switch (npc.getId())
+		{
+			case OEL_MAHUM_WITCH_DOCTOR:
+			{
+				final int memoState = lqs.getMemoState();
+				if ((memoState >= 3) && (memoState < 6) && (getRandom(10) == 1))
+				{
+					giveItemRandomly(player, npc, HERB_OF_OEL_MAHUM, 1, 0, 1, true);
+				}
+				break;
+			}
+			case HARIT_LIZARDMAN_SHAMAN:
+			{
+				final int memoState = lqs.getMemoState();
+				if ((memoState >= 3) && (memoState < 6) && (getRandom(10) == 1))
+				{
+					giveItemRandomly(player, npc, HERB_OF_HARIT, 1, 0, 1, true);
+				}
+				break;
+			}
+			case VANOR_SILENOS_SHAMAN:
+			{
+				final int memoState = lqs.getMemoState();
+				if ((memoState >= 3) && (memoState < 6) && (getRandom(10) == 1))
+				{
+					giveItemRandomly(player, npc, HERB_OF_VANOR, 1, 0, 1, true);
+				}
+				break;
+			}
+			case BOX_OF_ATHREA_1:
+			case BOX_OF_ATHREA_2:
+			case BOX_OF_ATHREA_3:
+			case BOX_OF_ATHREA_4:
+			case BOX_OF_ATHREA_5:
+			{
+				final Creature summoner = npc.getSummoner();
+				if ((summoner != null) && summoner.isNpc() && lqs.isMemoState(4))
+				{
+					final Npc arthea = summoner.asNpc();
+					final int flag = lqs.getInt("flag");
+					if (((flag == 3) && arthea.isScriptValue(15)) || ((flag == 2) && arthea.isScriptValue(14)) || ((flag == 1) && arthea.isScriptValue(13)) || ((flag == 0) && arthea.isScriptValue(12)) || ((flag < 4) && (getRandom(4) == 0)))
+					{
+						lqs.set("flag", flag + 1);
+						npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "##########Bingo!##########"));
+					}
+					
+					arthea.setScriptValue(arthea.getScriptValue() + 1);
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Verifies if the player has the poison.
+	 * @param player the player to check
+	 * @return {@code true} if the player has {@link AbnormalType#FATAL_POISON} abnormal
+	 */
+	private static boolean hasAbnormal(Player player)
+	{
+		return player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.FATAL_POISON) != null;
+	}
+	
+	/**
+	 * Gets the clan leader's quest state.
+	 * @param player the player
+	 * @param quest the quest name
+	 * @return the clan leader's quest state
+	 */
+	private static QuestState getLeaderQuestState(Player player, String quest)
+	{
+		final Clan clan = player.getClan();
+		if (clan == null)
+		{
+			return null;
+		}
+		
+		final Player leader = clan.getLeader().getPlayer();
+		return leader == null ? null : leader.getQuestState(quest);
 	}
 }

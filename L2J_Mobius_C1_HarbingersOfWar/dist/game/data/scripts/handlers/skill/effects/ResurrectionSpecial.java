@@ -18,7 +18,6 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -26,48 +25,74 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Resurrection Special effect implementation.
+ * Handles the special effects for resurrection skills.<br>
+ * This class manages how the {@code Resurrection} mechanic behaves when triggered.<br>
+ * It extends {@code AbstractEffect} to provide specific logic for this skill type.
  * @author Zealar
  */
 public class ResurrectionSpecial extends AbstractEffect
 {
 	private final int _power;
 	
-	public ResurrectionSpecial(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code ResurrectionSpecial} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stats.<br>
+	 * It also extracts the power value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ResurrectionSpecial(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getInt("power", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this special effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.RESURRECTION_SPECIAL;
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * This value identifies specific behaviors for the {@code ResurrectionSpecial} effect.
+	 * @return The integer mask corresponding to {@code EffectFlag.RESURRECTION_SPECIAL}.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.RESURRECTION_SPECIAL.getMask();
 	}
 	
+	/**
+	 * This method is called when the effect expires.<br>
+	 * It handles the logic for reviving a player or their pet.<br>
+	 * The action only occurs if specific conditions are met.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
-		if (!effected.isPlayer() && !effected.isPet())
+		final boolean isPlayer = effected.isPlayer();
+		final boolean isPet = effected.isPet();
+		if (!isPlayer && !isPet)
 		{
 			return;
 		}
 		
 		final Player player = effected.asPlayer();
 		final Player caster = effector.asPlayer();
-		if (effected.isPlayer())
+		if (isPlayer)
 		{
 			player.reviveRequest(caster, false, _power);
 		}
 		
-		if (effected.isPet())
+		if (isPet)
 		{
 			player.reviveRequest(player, true, _power);
 		}

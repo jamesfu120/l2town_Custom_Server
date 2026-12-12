@@ -23,8 +23,8 @@ package quests.Q00744_TheAlligatorHunterReturns;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -93,6 +93,11 @@ public final class Q00744_TheAlligatorHunterReturns extends Quest
 			}
 			case "captain_bathia_q0744_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -110,7 +115,7 @@ public final class Q00744_TheAlligatorHunterReturns extends Quest
 				{
 					if (player.getLevel() >= MIN_LEVEL)
 					{
-						qs.exitQuest(QuestType.REPEATABLE, true);
+						qs.exitQuest(QuestFinishType.REPEATABLE, true);
 						addExpAndSp(player, 7574218, 1_380);
 						htmltext = event;
 						break;

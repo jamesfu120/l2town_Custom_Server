@@ -26,11 +26,20 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to verify the position of a {@code WorldObject}.<br>
+ * It ensures that the client's reported location is valid and consistent with the server state.
+ */
 public class ValidateLocation extends ServerPacket
 {
 	private final int _objectId;
 	private final Location _loc;
 	
+	/**
+	 * Validates the location of a specific world object.<br>
+	 * This constructor initializes the packet with data from a {@code WorldObject}.
+	 * @param obj The {@code WorldObject} to validate.
+	 */
 	public ValidateLocation(WorldObject obj)
 	{
 		_objectId = obj.getObjectId();

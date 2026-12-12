@@ -75,6 +75,11 @@ public class Q00374_WhisperOfDreamsPart1 extends Quest
 			{
 				case "30938-01.htm":
 				{
+					if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;

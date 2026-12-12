@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00648_AnIceMerchantsDream;
 
@@ -29,32 +33,10 @@ import quests.Q00115_TheOtherSideOfTruth.Q00115_TheOtherSideOfTruth;
 
 /**
  * An Ice Merchant's Dream (648)
- * @author netvirus, Adry_85
+ * @author Mobius
  */
 public class Q00648_AnIceMerchantsDream extends Quest
 {
-	private static class DropInfo
-	{
-		private final double _firstChance;
-		private final double _secondChance;
-		
-		public DropInfo(double firstChance, double secondChance)
-		{
-			_firstChance = firstChance;
-			_secondChance = secondChance;
-		}
-		
-		public double getFirstChance()
-		{
-			return _firstChance;
-		}
-		
-		public double getSecondChance()
-		{
-			return _secondChance;
-		}
-	}
-	
 	// NPCs
 	private static final int RAFFORTY = 32020;
 	private static final int ICE_SHELF = 32023;
@@ -66,15 +48,16 @@ public class Q00648_AnIceMerchantsDream extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 53;
+	private static final int SILVER_PRICE = 300;
+	private static final int BLACK_PRICE = 1200;
 	
 	// Monsters
 	private static final Map<Integer, DropInfo> MONSTERS = new HashMap<>();
 	static
 	{
 		MONSTERS.put(22080, new DropInfo(0.285, 0.048)); // Massive Maze Bandersnatch
-		MONSTERS.put(22081, new DropInfo(0.443, 0.0)); // Lost Watcher
-		MONSTERS.put(22082, new DropInfo(0.510, 0.0)); // Elder Lost Watcher
-		MONSTERS.put(22083, new DropInfo(0.477, 0.049)); // Baby Panthera
+		MONSTERS.put(22081, new DropInfo(0.443, 0)); // Lost Watcher
+		MONSTERS.put(22082, new DropInfo(0.510, 0)); // Elder Lost Watcher
 		MONSTERS.put(22084, new DropInfo(0.477, 0.049)); // Panthera
 		MONSTERS.put(22085, new DropInfo(0.420, 0.043)); // Lost Gargoyle
 		MONSTERS.put(22086, new DropInfo(0.490, 0.050)); // Lost Gargoyle Youngling
@@ -82,11 +65,9 @@ public class Q00648_AnIceMerchantsDream extends Quest
 		MONSTERS.put(22088, new DropInfo(0.480, 0.049)); // Pronghorn
 		MONSTERS.put(22089, new DropInfo(0.550, 0.056)); // Ice Tarantula
 		MONSTERS.put(22090, new DropInfo(0.570, 0.058)); // Frost Tarantula
-		MONSTERS.put(22091, new DropInfo(0.623, 0.0)); // Lost Iron Golem
-		MONSTERS.put(22092, new DropInfo(0.623, 0.0)); // Frost Iron Golem
+		MONSTERS.put(22092, new DropInfo(0.623, 0)); // Frost Iron Golem
 		MONSTERS.put(22093, new DropInfo(0.910, 0.093)); // Lost Buffalo
 		MONSTERS.put(22094, new DropInfo(0.553, 0.057)); // Frost Buffalo
-		MONSTERS.put(22095, new DropInfo(0.593, 0.061)); // Ursus Cub
 		MONSTERS.put(22096, new DropInfo(0.593, 0.061)); // Ursus
 		MONSTERS.put(22097, new DropInfo(0.693, 0.071)); // Lost Yeti
 		MONSTERS.put(22098, new DropInfo(0.717, 0.074)); // Frost Yeti
@@ -110,273 +91,199 @@ public class Q00648_AnIceMerchantsDream extends Quest
 			return null;
 		}
 		
-		final QuestState q115 = player.getQuestState(Q00115_TheOtherSideOfTruth.class.getSimpleName());
+		if (event.equals("ACCEPT"))
+		{
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+			{
+				return null;
+			}
+			
+			qs.startQuest();
+			
+			// Anyone who already knows the guild's plan is put straight onto the hemocytes.
+			if (!hasHeardTheTruth(player))
+			{
+				return "32020-04.htm";
+			}
+			
+			qs.setCond(2);
+			return "32020-05.htm";
+		}
 		
-		String htmltext = null;
+		if (!qs.isStarted())
+		{
+			return null;
+		}
+		
+		final boolean heard = hasHeardTheTruth(player);
 		switch (event)
 		{
-			case "ACCEPT":
-			{
-				qs.startQuest();
-				if ((q115 != null) && q115.isCompleted())
-				{
-					htmltext = "32020-04.htm";
-				}
-				else
-				{
-					qs.setCond(2);
-					htmltext = "32020-05.htm";
-				}
-				break;
-			}
 			case "ASK":
 			{
-				if (qs.getCond() >= 1)
-				{
-					htmltext = ((q115 != null) && !q115.isCompleted()) ? "32020-14.html" : "32020-15.html";
-				}
-				break;
+				return heard ? "32020-15.html" : "32020-14.html";
 			}
 			case "LATER":
 			{
-				if (qs.getCond() >= 1)
-				{
-					htmltext = ((q115 != null) && !q115.isCompleted()) ? "32020-19.html" : "32020-20.html";
-				}
-				break;
+				return heard ? "32020-20.html" : "32020-19.html";
 			}
 			case "REWARD":
 			{
-				if (qs.getCond() >= 1)
+				final long silver = getQuestItemsCount(player, SILVER_ICE_CRYSTAL);
+				final long black = getQuestItemsCount(player, BLACK_ICE_CRYSTAL);
+				if ((silver + black) == 0)
 				{
-					final long silverCryCount = getQuestItemsCount(player, SILVER_ICE_CRYSTAL);
-					final long blackCryCount = getQuestItemsCount(player, BLACK_ICE_CRYSTAL);
-					if ((silverCryCount + blackCryCount) > 0)
-					{
-						giveAdena(player, (silverCryCount * 300) + (blackCryCount * 1200), true);
-						takeItems(player, -1, SILVER_ICE_CRYSTAL, BLACK_ICE_CRYSTAL);
-						htmltext = ((q115 != null) && !q115.isCompleted()) ? "32020-16.html" : "32020-17.html";
-					}
-					else
-					{
-						htmltext = "32020-18.html";
-					}
+					return "32020-18.html";
 				}
-				break;
+				
+				giveAdena(player, (silver * SILVER_PRICE) + (black * BLACK_PRICE), true);
+				takeItems(player, -1, SILVER_ICE_CRYSTAL, BLACK_ICE_CRYSTAL);
+				return heard ? "32020-17.html" : "32020-16.html";
 			}
 			case "QUIT":
 			{
-				if (qs.getCond() >= 1)
+				// Rafforty only lets go of someone who never heard the plan; the rest get talked round.
+				if (heard)
 				{
-					if ((q115 != null) && !q115.isCompleted())
-					{
-						htmltext = "32020-21.html";
-						qs.exitQuest(true, true);
-					}
-					else
-					{
-						htmltext = "32020-22.html";
-					}
+					return "32020-22.html";
 				}
-				break;
+				
+				qs.exitQuest(true, true);
+				return "32020-21.html";
 			}
 			case "32020-06.html":
 			case "32020-07.html":
 			case "32020-08.html":
 			case "32020-09.html":
 			{
-				if (qs.getCond() >= 1)
-				{
-					htmltext = event;
-				}
-				break;
+				return event;
 			}
 			case "32020-23.html":
 			{
-				if (qs.getCond() >= 1)
-				{
-					qs.exitQuest(true, true);
-					htmltext = event;
-				}
-				break;
+				qs.exitQuest(true, true);
+				return event;
 			}
-			case "32023-04.html":
+			case "101":
 			{
-				if ((qs.getCond() >= 1) && hasQuestItems(player, SILVER_ICE_CRYSTAL) && (qs.getInt("ex") == 0))
+				if (!hasQuestItems(player, SILVER_ICE_CRYSTAL))
 				{
-					qs.set("ex", (getRandom(4) + 1) * 10);
-					htmltext = event;
+					return null;
 				}
-				break;
+				
+				// The crystal is spent whether or not the cut takes.
+				takeItems(player, SILVER_ICE_CRYSTAL, 1);
+				if (getRandom(1000) < 250)
+				{
+					giveItems(player, BLACK_ICE_CRYSTAL, 1);
+					playSound(player, QuestSound.ITEMSOUND_ENCHANT_SUCCESS);
+				}
+				
+				return "32023-03.html";
 			}
-			case "32023-05.html":
+			case "102":
 			{
-				if ((qs.getCond() >= 1) && hasQuestItems(player, SILVER_ICE_CRYSTAL) && (qs.getInt("ex") > 0))
+				if (getQuestItemsCount(player, SILVER_ICE_CRYSTAL) <= 10)
 				{
-					takeItems(player, SILVER_ICE_CRYSTAL, 1);
-					final int val = qs.getInt("ex") + 1;
-					qs.set("ex", val);
-					playSound(player, QuestSound.ITEMSOUND_BROKEN_KEY);
-					htmltext = event;
+					return null;
 				}
-				break;
+				
+				takeItems(player, SILVER_ICE_CRYSTAL, 10);
+				final int roll = getRandom(1000);
+				giveItems(player, BLACK_ICE_CRYSTAL, (roll < 30) ? 5 : (roll < 80) ? 3 : 2);
+				playSound(player, QuestSound.ITEMSOUND_ENCHANT_SUCCESS);
+				return "32023-03.html";
 			}
-			case "32023-06.html":
+			case "103":
 			{
-				if ((qs.getCond() >= 1) && hasQuestItems(player, SILVER_ICE_CRYSTAL) && (qs.getInt("ex") > 0))
+				final long silver = getQuestItemsCount(player, SILVER_ICE_CRYSTAL);
+				if (silver == 0)
 				{
-					takeItems(player, SILVER_ICE_CRYSTAL, 1);
-					final int val = qs.getInt("ex") + 2;
-					qs.set("ex", val);
-					playSound(player, QuestSound.ITEMSOUND_BROKEN_KEY);
-					htmltext = event;
+					return null;
 				}
-				break;
-			}
-			case "REPLY4":
-			{
-				if ((qs.getCond() >= 1) && (qs.getInt("ex") > 0))
-				{
-					final int ex = qs.getInt("ex");
-					final int val1 = ex / 10;
-					final int val2 = ex - (val1 * 10);
-					if (val1 == val2)
-					{
-						htmltext = "32023-07.html";
-						giveItems(player, BLACK_ICE_CRYSTAL, 1);
-						playSound(player, QuestSound.ITEMSOUND_ENCHANT_SUCCESS);
-					}
-					else
-					{
-						htmltext = "32023-08.html";
-						playSound(player, QuestSound.ITEMSOUND_ENCHANT_FAILED);
-					}
-					
-					qs.set("ex", 0);
-				}
-				break;
-			}
-			case "REPLY5":
-			{
-				if ((qs.getCond() >= 1) && (qs.getInt("ex") > 0))
-				{
-					final int ex = qs.getInt("ex");
-					final int val1 = ex / 10;
-					final int val2 = (ex - (val1 * 10)) + 2;
-					if (val1 == val2)
-					{
-						htmltext = "32023-07.html";
-						giveItems(player, BLACK_ICE_CRYSTAL, 1);
-						playSound(player, QuestSound.ITEMSOUND_ENCHANT_SUCCESS);
-					}
-					else
-					{
-						htmltext = "32023-08.html";
-						playSound(player, QuestSound.ITEMSOUND_ENCHANT_FAILED);
-					}
-					
-					qs.set("ex", 0);
-				}
-				break;
+				
+				takeItems(player, SILVER_ICE_CRYSTAL, -1);
+				final int roll = getRandom(1000);
+				giveItems(player, BLACK_ICE_CRYSTAL, silver / ((roll < 30) ? 2 : (roll < 80) ? 3 : 5));
+				playSound(player, QuestSound.ITEMSOUND_ENCHANT_SUCCESS);
+				return "32023-03.html";
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs != null)
-		{
-			final DropInfo info = MONSTERS.get(npc.getId());
-			if (qs.getCond() >= 1)
-			{
-				giveItemRandomly(qs.getPlayer(), npc, SILVER_ICE_CRYSTAL, 1, 0, info.getFirstChance(), true);
-			}
-			
-			if (info.getSecondChance() > 0)
-			{
-				final QuestState qs2 = qs.getPlayer().getQuestState(Q00115_TheOtherSideOfTruth.class.getSimpleName());
-				if ((qs.getCond() >= 2) && (qs2 != null) && qs2.isCompleted())
-				{
-					giveItemRandomly(qs.getPlayer(), npc, SILVER_HEMOCYTE, 1, 0, info.getSecondChance(), true);
-				}
-			}
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		final QuestState qs2 = player.getQuestState(Q00115_TheOtherSideOfTruth.class.getSimpleName());
-		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (npc.getId() == ICE_SHELF)
 		{
-			case RAFFORTY:
+			if (!qs.isStarted())
 			{
-				if (qs.isCreated())
-				{
-					if (player.getLevel() < MIN_LEVEL)
-					{
-						htmltext = "32020-01.htm";
-					}
-					else
-					{
-						htmltext = ((qs2 != null) && qs2.isCompleted()) ? "32020-02.htm" : "32020-03.htm";
-					}
-				}
-				else if (qs.isStarted())
-				{
-					final long hasQuestItems = getQuestItemsCount(player, SILVER_ICE_CRYSTAL, BLACK_ICE_CRYSTAL);
-					if ((qs2 != null) && qs2.isCompleted())
-					{
-						htmltext = (hasQuestItems > 0) ? "32020-13.html" : "32020-11.html";
-						if (qs.isCond(1))
-						{
-							qs.setCond(2, true);
-						}
-					}
-					else
-					{
-						htmltext = (hasQuestItems > 0) ? "32020-12.html" : "32020-10.html";
-					}
-				}
-				break;
+				return "32023-01.html";
 			}
-			case ICE_SHELF:
-			{
-				// TODO: In High Five this quest have an updated reward system.
-				if (qs.isStarted())
-				{
-					if (hasQuestItems(player, SILVER_ICE_CRYSTAL))
-					{
-						final int val = qs.getInt("ex") % 10;
-						if (!qs.isSet("ex") || (val == 0))
-						{
-							htmltext = "32023-03.html";
-							qs.set("ex", 0);
-						}
-						else
-						{
-							htmltext = "32023-09.html";
-						}
-					}
-					else
-					{
-						htmltext = "32023-02.html";
-					}
-				}
-				else
-				{
-					htmltext = "32023-01.html";
-				}
-				break;
-			}
+			
+			return hasQuestItems(player, SILVER_ICE_CRYSTAL) ? "32023-03.html" : "32023-02.html";
 		}
 		
-		return htmltext;
+		final boolean heard = hasHeardTheTruth(player);
+		if (qs.isCreated())
+		{
+			if (player.getLevel() < MIN_LEVEL)
+			{
+				return "32020-01.htm";
+			}
+			
+			return heard ? "32020-02.htm" : "32020-03.htm";
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final boolean carrying = getQuestItemsCount(player, SILVER_ICE_CRYSTAL, BLACK_ICE_CRYSTAL) > 0;
+		if (!heard)
+		{
+			return carrying ? "32020-12.html" : "32020-10.html";
+		}
+		
+		// Finishing the other quest after starting this one moves the hunt on to the hemocytes.
+		if (qs.isCond(1))
+		{
+			qs.setCond(2, true);
+		}
+		
+		return carrying ? "32020-13.html" : "32020-11.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		final DropInfo info = MONSTERS.get(npc.getId());
+		giveItemRandomly(member, npc, SILVER_ICE_CRYSTAL, 1, 0, info.silverChance(), true);
+		
+		final double hemocyteChance = info.hemocyteChance();
+		if ((hemocyteChance > 0) && qs.isCond(2) && hasHeardTheTruth(member))
+		{
+			giveItemRandomly(member, npc, SILVER_HEMOCYTE, 1, 0, hemocyteChance, true);
+		}
+	}
+	
+	private static boolean hasHeardTheTruth(Player player)
+	{
+		final QuestState qs = player.getQuestState(Q00115_TheOtherSideOfTruth.class.getSimpleName());
+		return (qs != null) && qs.isCompleted();
+	}
+	
+	private record DropInfo(double silverChance, double hemocyteChance)
+	{
 	}
 }

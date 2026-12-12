@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.mechanics.buylist.BuyListHolder;
 import org.l2jmobius.gameserver.mechanics.buylist.Product;
 
 /**
- * Loads buy lists for NPCs.
+ * This class handles the loading and parsing of buy list data from XML files.<br>
+ * It populates {@code ProductList} objects used by the game server's buying mechanics.
  * @author NosBit
  */
 public class BuyListData implements IXmlReader
@@ -49,11 +50,20 @@ public class BuyListData implements IXmlReader
 	
 	private final Map<Integer, BuyListHolder> _buyLists = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code BuyListData} class.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected BuyListData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all buy list data into memory.<br>
+	 * This method clears existing lists and reads them from XML files.<br>
+	 * It also updates product counts and restock times from the database.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -102,6 +112,13 @@ public class BuyListData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the XML content of a specific buy list file.<br>
+	 * This method extracts items and allowed NPCs into a {@code ProductList}.<br>
+	 * It identifies the list ID based on the filename.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} object representing the source XML file.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -146,14 +163,15 @@ public class BuyListData implements IXmlReader
 							if (item != null)
 							{
 								final int sellPrice = item.getReferencePrice() / 2;
+								final int listIdStr = buyList.getListId();
 								if (GeneralConfig.CORRECT_PRICES && (price > -1) && (sellPrice > price) && (buyList.getNpcsAllowed() != null))
 								{
-									LOGGER.warning("Buy price " + price + " is less than sell price " + sellPrice + " for ItemID:" + itemId + " of buylist " + buyList.getListId() + ".");
-									buyList.addProduct(new Product(buyList.getListId(), item, sellPrice, restockDelay, count));
+									LOGGER.warning("Buy price " + price + " is less than sell price " + sellPrice + " for ItemID:" + itemId + " of buylist " + listIdStr + ".");
+									buyList.addProduct(new Product(listIdStr, item, sellPrice, restockDelay, count));
 								}
 								else
 								{
-									buyList.addProduct(new Product(buyList.getListId(), item, price, restockDelay, count));
+									buyList.addProduct(new Product(listIdStr, item, price, restockDelay, count));
 								}
 							}
 							else
@@ -183,17 +201,34 @@ public class BuyListData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if the provided {@code File} is a valid XML data file.<br>
+	 * It verifies that the file exists and matches the required naming pattern.
+	 * @param file The {@code File} object to validate.
+	 * @return {@code true} if the file is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isValidXmlFile(File file)
 	{
 		return (file != null) && file.isFile() && XML_FILE_PATTERN.matcher(file.getName().toLowerCase()).matches();
 	}
 	
+	/**
+	 * Retrieves a specific buy list from the loaded data.<br>
+	 * This method looks up the holder using the provided unique identifier.
+	 * @param listId The unique ID of the buy list to retrieve.
+	 * @return The {@code BuyListHolder} associated with the given ID, or {@code null} if not found.
+	 */
 	public BuyListHolder getBuyList(int listId)
 	{
 		return _buyLists.get(listId);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code BuyListData}.<br>
+	 * This method provides a global access point to the data manager.
+	 * @return The single instance of {@code BuyListData}.
+	 */
 	public static BuyListData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

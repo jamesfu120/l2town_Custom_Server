@@ -20,10 +20,10 @@
  */
 package ai.bosses.Trasken;
 
-import java.util.concurrent.ScheduledFuture;
+import java.util.Collection;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.xml.DoorData;
@@ -49,7 +49,8 @@ import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trasken RB
+ * This class handles the artificial intelligence and behavior for the {@code Trasken} boss.<br>
+ * It manages the boss's actions, skills, and interactions within the game world.
  * @author Gigi
  * @date 2017-07-27 - [10:11:22]
  */
@@ -266,9 +267,9 @@ public class Trasken extends Script
 		new Location(88546, -174051, -15981),
 		new Location(87913, -173950, -15981)
 	};
-	// @formatter:off
 	private static final int[][] TAIL_RANDOM_SPAWN =
 	{
+		// @formatter:off
 		{80966, -183780, -9896},
 		{82949, -181947, -9899},
 		{81688, -181059, -9895},
@@ -281,8 +282,8 @@ public class Trasken extends Script
 		{79602, -183321, -9896},
 		{79698, -180859, -9896},
 		{81208, -182095, -9896}
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	// Others
 	protected double _hpTail;
@@ -293,10 +294,14 @@ public class Trasken extends Script
 	private static NoSummonFriendZone _zoneLair2;
 	private int _playersToEnter;
 	protected int _statusZone = 0;
-	protected ScheduledFuture<?> _collapseTask;
 	protected AtomicInteger _killsTie = new AtomicInteger(0);
 	protected AtomicInteger _killsTradjan = new AtomicInteger(0);
 	
+	/**
+	 * Initializes the {@code Trasken} boss instance.<br>
+	 * This constructor sets up required zones and registers various entity IDs.<br>
+	 * It also handles initial door states and checks the current status of the boss.
+	 */
 	public Trasken()
 	{
 		super();
@@ -339,7 +344,7 @@ public class Trasken extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("unlock_trasken", time, null, null);
+				startScriptTimer("unlock_trasken", time);
 			}
 			else
 			{
@@ -352,6 +357,216 @@ public class Trasken extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific game events for the Trasken boss.<br>
+	 * Processes logic for unlocking, exiting, respawning, and aborting fights.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} who triggered or is affected by the event.
+	 * @return The result of the super class event method.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "unlock_trasken":
+			{
+				unlockTrasken();
+				break;
+			}
+			case "exitEarthWyrnCave":
+			{
+				if (npc.getId() == TELEPORT_ORB)
+				{
+					player.teleToLocation(EXIT_LOCATION);
+				}
+				break;
+			}
+			case "RESPAWN_TRASKEN":
+			{
+				if (GrandBossManager.getInstance().getStatus(TRASKEN) == DEAD)
+				{
+					cancelScriptTimer("unlock_trasken");
+					notifyEvent("unlock_trasken", null, null);
+					player.sendMessage(getClass().getSimpleName() + ": Earth Wyrm Trasken has been respawned.");
+				}
+				else
+				{
+					player.sendMessage(getClass().getSimpleName() + ": You can't respawn Earth Wyrm Trasken while he is alive!");
+				}
+				break;
+			}
+			case "ABORT_FIGHT":
+			{
+				if (GrandBossManager.getInstance().getStatus(TRASKEN) == FIGHTING)
+				{
+					GrandBossManager.getInstance().setStatus(TRASKEN, ALIVE);
+					cancelScriptTimer("spawn_rnd", _trasken);
+					cancelScriptTimer("spawn_rnd", _tieTrasken);
+					cancelScriptTimer("finish", npc);
+					player.sendMessage(getClass().getSimpleName() + ": Fight has been aborted!");
+				}
+				else
+				{
+					player.sendMessage(getClass().getSimpleName() + ": You can't abort fight right now!");
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Trasken lair.
+	 * @param event The name of the timer.
+	 * @param params The {@code StatSet} carrying the timer parameters.
+	 * @param npc The {@code Npc} owning the timer.
+	 * @param player The {@code Player} of the timer, if any.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "unlock_trasken":
+			{
+				unlockTrasken();
+				break;
+			}
+			case "finish":
+			{
+				_trasken.doDie(player);
+				_trasken.setDead(true);
+				final List<Player> playersInside = _zoneLair2.getPlayersInside();
+				playersInside.forEach(players -> players.teleToLocation(CENTER_LOCATION));
+				playersInside.forEach(p -> playMovie(p, Movie.SC_EARTHWORM_ENDING));
+				cancelScriptTimer("COLLAPSE");
+				
+				final Collection<Creature> charactersInsideLair = _zoneLair.getCharactersInside();
+				charactersInsideLair.stream().filter(Creature::isNpc).forEach(Creature::deleteMe);
+				charactersInsideLair.stream().filter(WorldObject::isMonster).forEach(cha -> cha.asMonster().getSpawn().stopRespawn());
+				final Collection<Creature> charactersInsideLair2 = _zoneLair2.getCharactersInside();
+				charactersInsideLair2.stream().filter(Creature::isNpc).forEach(Creature::deleteMe);
+				charactersInsideLair2.stream().filter(WorldObject::isMonster).forEach(cha -> cha.asMonster().getSpawn().stopRespawn());
+				startScriptTimer("DECAY", 10000, npc);
+				cancelScriptTimer("finish", npc);
+				
+				GrandBossManager.getInstance().setStatus(TRASKEN, DEAD);
+				
+				final long baseIntervalMillis = GrandBossConfig.TRASKEN_SPAWN_INTERVAL * 3600000;
+				final long randomRangeMillis = GrandBossConfig.TRASKEN_SPAWN_RANDOM * 3600000;
+				final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
+				final StatSet info = GrandBossManager.getInstance().getStatSet(TRASKEN);
+				info.set("respawn_time", System.currentTimeMillis() + respawnTime);
+				
+				GrandBossManager.getInstance().setStatSet(TRASKEN, info);
+				startScriptTimer("unlock_trasken", respawnTime);
+				break;
+			}
+			case "spawn_rnd":
+			{
+				switch (npc.getId())
+				{
+					case TAIL_TRASKEN:
+					{
+						if (_statusZone == 2)
+						{
+							_tieTrasken.doCast(SKILL_TAIL_2.getSkill());
+							_tieTrasken.getSpawn().stopRespawn();
+							_tieTrasken.decayMe();
+							
+							final int[] spawnData = getRandomEntry(TAIL_RANDOM_SPAWN);
+							if (SpawnTable.getInstance().getSpawns(TAIL_TRASKEN) == null)
+							{
+								final StatSet tailParams = new StatSet();
+								tailParams.set("spawnData", spawnData);
+								startScriptTimer("SPAWN_TAIL", tailParams, 5000);
+							}
+							
+							startScriptTimer("spawn_rnd", 30000, _tieTrasken);
+						}
+						break;
+					}
+					case TRASKEN:
+					{
+						if (_statusZone == 3)
+						{
+							_trasken.doCast(SKILL_TRASKEN_FIRST.getSkill());
+							_trasken.getSpawn().stopRespawn();
+							_trasken.decayMe();
+							
+							final int[] spawn1 = getRandomEntry(TRASKEN_RANDOM_SPAWN);
+							if (SpawnTable.getInstance().getSpawns(TRASKEN) == null)
+							{
+								final StatSet traskenParams = new StatSet();
+								traskenParams.set("spawn1", spawn1);
+								startScriptTimer("SPAWN_TRASKEN", traskenParams, 10000);
+							}
+							
+							startScriptTimer("spawn_rnd", 70000, _trasken);
+						}
+						break;
+					}
+				}
+				break;
+			}
+			case "DECAY":
+			{
+				npc.decayMe();
+				break;
+			}
+			case "SPAWN_TAIL":
+			{
+				final int[] spawnData = params.getObject("spawnData", int[].class);
+				_tieTrasken = addSpawn(TAIL_TRASKEN, spawnData[0], spawnData[1], spawnData[2], 0, false, 0, true);
+				_tieTrasken.setCurrentHp(_hpTail);
+				break;
+			}
+			case "SPAWN_TRASKEN":
+			{
+				final int[] spawn1 = params.getObject("spawn1", int[].class);
+				_trasken = addSpawn(TRASKEN, spawn1[0], spawn1[1], spawn1[2], 0, false, 0, true);
+				_trasken.doCast(SKILL_TRASKEN_UP.getSkill());
+				_trasken.setCurrentHp(_hpTrasken);
+				break;
+			}
+			case "COLLAPSE":
+			{
+				fail(true);
+				if (params != null)
+				{
+					final Creature creature = params.getObject("creature", Creature.class);
+					for (int info : EVENT_TRIGGERS)
+					{
+						creature.broadcastPacket(new OnEventTrigger(info, false));
+					}
+				}
+				break;
+			}
+			default:
+			{
+				if (event.startsWith("DELETE_DOOM_"))
+				{
+					params.getObject("doom", Npc.class).deleteMe();
+				}
+				else if (event.startsWith("SLEEP_"))
+				{
+					final Creature creature = params.getObject("creature", Creature.class);
+					creature.broadcastPacket(new ExShowScreenMessage(NpcStringId.YOU_VE_EXCEEDED_THE_MAXIMUM_NUMBER_OF_PERSONNEL, 5, 24000, true));
+					creature.doCast(SKILL_TRASKEN_SLEEP.getSkill());
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Initializes the boss entry requirements based on current player count.<br>
+	 * This method calculates the {@code _playersToEnter} value.<br>
+	 * It checks how many players are currently inside the {@code _zoneLair}.
+	 */
 	private void init()
 	{
 		final int size = _zoneLair.getPlayersInside().size();
@@ -373,14 +588,15 @@ public class Trasken extends Script
 		}
 	}
 	
+	/**
+	 * Resets the internal state of the boss.<br>
+	 * Cancels any active collapse tasks.<br>
+	 * Removes all NPCs from the lair zones and marks them as dead.
+	 */
 	protected void clean()
 	{
 		_statusZone = 0;
-		if (_collapseTask != null)
-		{
-			_collapseTask.cancel(false);
-			_collapseTask = null;
-		}
+		cancelScriptTimer("COLLAPSE");
 		
 		_zoneLair.getCharactersInside().forEach(mob ->
 		{
@@ -400,6 +616,11 @@ public class Trasken extends Script
 		});
 	}
 	
+	/**
+	 * Handles the failure logic for the boss.<br>
+	 * It removes players from specific zones and updates the status.
+	 * @param clean If {@code true}, it calls the {@code clean()} method.
+	 */
 	private void fail(boolean clean)
 	{
 		if (clean)
@@ -412,6 +633,15 @@ public class Trasken extends Script
 		GrandBossManager.getInstance().setStatus(TRASKEN, ALIVE);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates health tracking and triggers specific boss behaviors.<br>
+	 * It may spawn new entities or cause the boss to cast various skills based on its current HP.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who dealt the damage.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -443,7 +673,9 @@ public class Trasken extends Script
 					doom.setTarget(doom);
 					doom.isCastingNow();
 					doom.doCast(SKILL_1.getSkill());
-					ThreadPool.schedule(doom::deleteMe, 15000);
+					final StatSet params = new StatSet();
+					params.set("doom", doom);
+					startScriptTimer("DELETE_DOOM_" + doom.getObjectId(), params, 15000);
 				}
 				
 				final double percent = ((npc.getCurrentHp() - damage) / npc.getMaxHp()) * 100.0;
@@ -485,6 +717,12 @@ public class Trasken extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the specific behavior and stats for different boss entities.<br>
+	 * It sets properties like walking state, target range, and respawn delays.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -552,6 +790,14 @@ public class Trasken extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It handles specific behaviors for different boss IDs.<br>
+	 * Some bosses will target players inside the lair.<br>
+	 * Other bosses may cast skills like root or chain on the creature.
+	 * @param npc The {@code Npc} that spotted the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -560,163 +806,53 @@ public class Trasken extends Script
 			return;
 		}
 		
-		if ((npc.getId() == LAVRA_1) || (npc.getId() == LAVRA_2) || (npc.getId() == LAVRA_3) || (npc.getId() == TRADJAN))
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
-			addAttackPlayerDesire(npc, getRandomEntry(_zoneLair.getPlayersInside()));
-		}
-		else if ((npc.getId() == TIE) || (npc.getId() == BIG_TIE))
-		{
-			if (getRandom(100) < 60)
+			case LAVRA_1:
+			case LAVRA_2:
+			case LAVRA_3:
+			case TRADJAN:
 			{
-				npc.setTarget(creature);
-				npc.doCast(SKILL_TIE_ROOT.getSkill());
-				addAttackPlayerDesire(npc, creature.asPlayable());
+				addAttackPlayerDesire(npc, getRandomEntry(_zoneLair.getPlayersInside()));
+				break;
 			}
-			else
+			case TIE:
+			case BIG_TIE:
 			{
-				npc.setTarget(creature);
-				npc.doCast(SKILL_TIE_CHAIN.getSkill());
-				addAttackPlayerDesire(npc, creature.asPlayable());
+				if (getRandom(100) < 60)
+				{
+					npc.setTarget(creature);
+					npc.doCast(SKILL_TIE_ROOT.getSkill());
+					addAttackPlayerDesire(npc, creature.asPlayable());
+				}
+				else
+				{
+					npc.setTarget(creature);
+					npc.doCast(SKILL_TIE_CHAIN.getSkill());
+					addAttackPlayerDesire(npc, creature.asPlayable());
+				}
+				break;
 			}
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	/**
+	 * Sets Trasken alive again once the respawn timer ends.
+	 */
+	private void unlockTrasken()
 	{
-		switch (event)
-		{
-			case "unlock_trasken":
-			{
-				GrandBossManager.getInstance().setStatus(TRASKEN, ALIVE);
-				break;
-			}
-			case "exitEarthWyrnCave":
-			{
-				if (npc.getId() == TELEPORT_ORB)
-				{
-					player.teleToLocation(EXIT_LOCATION);
-				}
-				break;
-			}
-			case "finish":
-			{
-				_trasken.doDie(player);
-				_trasken.setDead(true);
-				_zoneLair2.getPlayersInside().forEach(players -> players.teleToLocation(CENTER_LOCATION));
-				_zoneLair2.getPlayersInside().forEach(p -> playMovie(p, Movie.SC_EARTHWORM_ENDING));
-				if (_collapseTask != null)
-				{
-					_collapseTask.cancel(true);
-					_collapseTask = null;
-				}
-				
-				_zoneLair.getCharactersInside().stream().filter(Creature::isNpc).forEach(Creature::deleteMe);
-				_zoneLair.getCharactersInside().stream().filter(WorldObject::isMonster).forEach(cha -> cha.asMonster().getSpawn().stopRespawn());
-				_zoneLair2.getCharactersInside().stream().filter(Creature::isNpc).forEach(Creature::deleteMe);
-				_zoneLair2.getCharactersInside().stream().filter(WorldObject::isMonster).forEach(cha -> cha.asMonster().getSpawn().stopRespawn());
-				ThreadPool.schedule(npc::decayMe, 10000);
-				cancelQuestTimer("finish", npc, null);
-				
-				GrandBossManager.getInstance().setStatus(TRASKEN, DEAD);
-				
-				final long baseIntervalMillis = GrandBossConfig.TRASKEN_SPAWN_INTERVAL * 3600000;
-				final long randomRangeMillis = GrandBossConfig.TRASKEN_SPAWN_RANDOM * 3600000;
-				final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
-				final StatSet info = GrandBossManager.getInstance().getStatSet(TRASKEN);
-				info.set("respawn_time", System.currentTimeMillis() + respawnTime);
-				
-				GrandBossManager.getInstance().setStatSet(TRASKEN, info);
-				startQuestTimer("unlock_trasken", respawnTime, null, null);
-				break;
-			}
-			case "spawn_rnd":
-			{
-				switch (npc.getId())
-				{
-					case TAIL_TRASKEN:
-					{
-						if (_statusZone == 2)
-						{
-							_tieTrasken.doCast(SKILL_TAIL_2.getSkill());
-							_tieTrasken.getSpawn().stopRespawn();
-							_tieTrasken.decayMe();
-							
-							final int[] spawn = getRandomEntry(TAIL_RANDOM_SPAWN);
-							if (SpawnTable.getInstance().getSpawns(TAIL_TRASKEN) == null)
-							{
-								ThreadPool.schedule(() ->
-								{
-									_tieTrasken = addSpawn(TAIL_TRASKEN, spawn[0], spawn[1], spawn[2], 0, false, 0, true);
-									_tieTrasken.setCurrentHp(_hpTail);
-								}, 5000);
-							}
-							
-							startQuestTimer("spawn_rnd", 30000, _tieTrasken, null);
-						}
-						break;
-					}
-					case TRASKEN:
-					{
-						if (_statusZone == 3)
-						{
-							_trasken.doCast(SKILL_TRASKEN_FIRST.getSkill());
-							_trasken.getSpawn().stopRespawn();
-							_trasken.decayMe();
-							
-							final int[] spawn1 = getRandomEntry(TRASKEN_RANDOM_SPAWN);
-							if (SpawnTable.getInstance().getSpawns(TRASKEN) == null)
-							{
-								ThreadPool.schedule(() ->
-								{
-									_trasken = addSpawn(TRASKEN, spawn1[0], spawn1[1], spawn1[2], 0, false, 0, true);
-									_trasken.doCast(SKILL_TRASKEN_UP.getSkill());
-									_trasken.setCurrentHp(_hpTrasken);
-								}, 10000);
-							}
-							
-							startQuestTimer("spawn_rnd", 70000, _trasken, null);
-						}
-						break;
-					}
-				}
-				break;
-			}
-			case "RESPAWN_TRASKEN":
-			{
-				if (GrandBossManager.getInstance().getStatus(TRASKEN) == DEAD)
-				{
-					cancelQuestTimer("unlock_trasken", null, null);
-					notifyEvent("unlock_trasken", null, null);
-					player.sendMessage(getClass().getSimpleName() + ": Earth Wyrm Trasken has been respawned.");
-				}
-				else
-				{
-					player.sendMessage(getClass().getSimpleName() + ": You can't respawn Earth Wyrm Trasken while he is alive!");
-				}
-				break;
-			}
-			case "ABORT_FIGHT":
-			{
-				if (GrandBossManager.getInstance().getStatus(TRASKEN) == FIGHTING)
-				{
-					GrandBossManager.getInstance().setStatus(TRASKEN, ALIVE);
-					cancelQuestTimer("spawn_rnd", _trasken, null);
-					cancelQuestTimer("spawn_rnd", _tieTrasken, null);
-					cancelQuestTimer("finish", npc, null);
-					player.sendMessage(getClass().getSimpleName() + ": Fight has been aborted!");
-				}
-				else
-				{
-					player.sendMessage(getClass().getSimpleName() + ": You can't abort fight right now!");
-				}
-				break;
-			}
-		}
-		
-		return super.onEvent(event, npc, player);
+		GrandBossManager.getInstance().setStatus(TRASKEN, ALIVE);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles specific logic based on the ID of the killed {@code Npc}.<br>
+	 * It manages stage progression, respawns, and quest timers.
+	 * @param npc The {@code Npc} that was destroyed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -755,8 +891,8 @@ public class Trasken extends Script
 			{
 				_zoneLair.getPlayersInside().forEach(p -> p.broadcastPacket(new ExShowScreenMessage(NpcStringId.HEART_OF_EARTH_WYRM_HAS_BEEN_DESTROYED, 5, 4000, true)));
 				_zoneLair2.getPlayersInside().forEach(p -> p.broadcastPacket(new ExShowScreenMessage(NpcStringId.HEART_OF_EARTH_WYRM_HAS_BEEN_DESTROYED, 5, 4000, true)));
-				cancelQuestTimer("spawn_rnd", _trasken, null);
-				startQuestTimer("finish", 5000, npc, killer);
+				cancelScriptTimer("spawn_rnd", _trasken);
+				startScriptTimer("finish", 5000, npc, killer);
 				break;
 			}
 			case LAVRA_1:
@@ -781,6 +917,13 @@ public class Trasken extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method triggers events and updates the boss state based on the zone ID.<br>
+	 * It also manages task cancellations and timers for special zones.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -791,11 +934,7 @@ public class Trasken extends Script
 				creature.broadcastPacket(new OnEventTrigger(info, true));
 			}
 			
-			if (_collapseTask != null)
-			{
-				_collapseTask.cancel(true);
-				_collapseTask = null;
-			}
+			cancelScriptTimer("COLLAPSE");
 			
 			_statusZone = 0;
 			nextStage(_statusZone);
@@ -804,34 +943,37 @@ public class Trasken extends Script
 		if ((zone.getId() == ZONE_ID_HEART) && creature.isPlayer())
 		{
 			_zoneLair2.movePlayersTo(HEART_LOCATION);
-			if (_collapseTask != null)
-			{
-				_collapseTask.cancel(true);
-				_collapseTask = null;
-			}
+			cancelScriptTimer("COLLAPSE");
 			
 			final int time = 540000;
 			zone.getPlayersInside().forEach(temp -> temp.sendPacket(new ExSendUIEvent(temp, false, false, 540, 0, NpcStringId.REMAINING_TIME)));
-			_collapseTask = ThreadPool.schedule(() -> fail(true), time);
+			startScriptTimer("COLLAPSE", time);
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * It checks if the creature left the heart zone while it was empty.<br>
+	 * If these conditions are met, it schedules a task to fail the event and broadcast packets.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 * @param zone The {@code ZoneType} that the creature is leaving.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
 		if ((zone.getId() == ZONE_ID_HEART) && zone.getPlayersInside().isEmpty())
 		{
-			_collapseTask = ThreadPool.schedule(() ->
-			{
-				fail(true);
-				for (int info : EVENT_TRIGGERS)
-				{
-					creature.broadcastPacket(new OnEventTrigger(info, false));
-				}
-			}, 900000);
+			final StatSet params = new StatSet();
+			params.set("creature", creature);
+			startScriptTimer("COLLAPSE", params, 900000);
 		}
 	}
 	
+	/**
+	 * Advances the boss fight to a specific stage based on the provided ID.<br>
+	 * This method handles spawning different creatures and starting timers for each phase.
+	 * @param taskId The unique identifier for the stage to trigger.
+	 */
 	private void nextStage(int taskId)
 	{
 		switch (taskId)
@@ -883,18 +1025,18 @@ public class Trasken extends Script
 			{
 				_tieTrasken = addSpawn(TAIL_TRASKEN, CENTER_LOCATION, false, 0, true);
 				_hpTail = _tieTrasken.getCurrentHp();
-				startQuestTimer("spawn_rnd", 3000000, _tieTrasken, null);
+				startScriptTimer("spawn_rnd", 3000000, _tieTrasken);
 				break;
 			}
 			case 3:
 			{
-				cancelQuestTimer("spawn_rnd", _tieTrasken, null);
+				cancelScriptTimer("spawn_rnd", _tieTrasken);
 				
 				_trasken = addSpawn(TRASKEN, CENTER_LOCATION, false, 0, true);
 				_trasken.doCast(SKILL_TRASKEN_UP.getSkill());
 				_hpTrasken = _trasken.getCurrentHp();
 				
-				startQuestTimer("spawn_rnd", 9000000, _trasken, null);
+				startScriptTimer("spawn_rnd", 9000000, _trasken);
 				for (Location loc : LARVA_SPAWN_1)
 				{
 					addSpawn(LAVRA_1, loc, false, 0, true);
@@ -914,6 +1056,12 @@ public class Trasken extends Script
 		}
 	}
 	
+	/**
+	 * Handles the behavior when a creature stays in the area.<br>
+	 * It broadcasts a message and casts a specific buff.<br>
+	 * It also schedules a sleep skill if the player count is exceeded.
+	 * @param creature The {@code Creature} that triggers this action.
+	 */
 	private void traskenStay(Creature creature)
 	{
 		creature.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_EARTH_WYRM_HAS_LOST_CONSCIOUSNESS, 5, 4600, true));
@@ -927,13 +1075,16 @@ public class Trasken extends Script
 			}
 		}
 		
-		ThreadPool.schedule(() ->
-		{
-			creature.broadcastPacket(new ExShowScreenMessage(NpcStringId.YOU_VE_EXCEEDED_THE_MAXIMUM_NUMBER_OF_PERSONNEL, 5, 24000, true));
-			creature.doCast(SKILL_TRASKEN_SLEEP.getSkill());
-		}, 4050);
+		final StatSet params = new StatSet();
+		params.set("creature", creature);
+		startScriptTimer("SLEEP_" + creature.getObjectId(), params, 4050);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Trasken} class.<br>
+	 * It creates a new instance of {@code Trasken}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new Trasken();

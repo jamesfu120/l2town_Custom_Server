@@ -92,6 +92,11 @@ public class Q10791_TheManOfMystery extends Quest
 			}
 			case "33847-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

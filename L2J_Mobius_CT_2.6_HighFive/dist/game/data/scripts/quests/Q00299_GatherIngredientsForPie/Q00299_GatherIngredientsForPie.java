@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00299_GatherIngredientsForPie;
 
@@ -26,11 +30,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Gather Ingredients for Pie (299)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00299_GatherIngredientsForPie extends Quest
 {
@@ -52,11 +55,12 @@ public class Q00299_GatherIngredientsForPie extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 34;
+	private static final int HONEY_COUNT = 100;
 	static
 	{
 		MONSTERS_CHANCES.put(20934, 700); // Wasp Worker
 		MONSTERS_CHANCES.put(20935, 770); // Wasp Leader
-		REWARDS.add(new ItemChanceHolder(57, 400, 2500)); // Adena
+		REWARDS.add(new ItemChanceHolder(57, 400, 25000)); // Adena
 		REWARDS.add(new ItemChanceHolder(1865, 550, 50)); // Varnish
 		REWARDS.add(new ItemChanceHolder(1870, 700, 50)); // Coal
 		REWARDS.add(new ItemChanceHolder(1869, 850, 50)); // Iron Ore
@@ -76,11 +80,12 @@ public class Q00299_GatherIngredientsForPie extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String html = null;
 		if (qs == null)
 		{
-			return html;
+			return null;
 		}
+		
+		String html = null;
 		
 		switch (event)
 		{
@@ -106,16 +111,18 @@ public class Q00299_GatherIngredientsForPie extends Quest
 			}
 			case "30620-03.htm":
 			{
-				if (qs.isCreated())
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					qs.startQuest();
-					html = event;
+					break;
 				}
+				
+				qs.startQuest();
+				html = event;
 				break;
 			}
 			case "30620-06.html":
 			{
-				if (qs.isCond(2) && (getQuestItemsCount(player, HONEY_POUCH) >= 100))
+				if (qs.isCond(2) && (getQuestItemsCount(player, HONEY_POUCH) >= HONEY_COUNT))
 				{
 					takeItems(player, HONEY_POUCH, -1);
 					qs.setCond(3, true);
@@ -171,116 +178,87 @@ public class Q00299_GatherIngredientsForPie extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
-		if ((qs != null) && (getRandom(1000) < MONSTERS_CHANCES.get(npc.getId())) && (getQuestItemsCount(killer, HONEY_POUCH) < 100) && giveItemRandomly(killer, npc, HONEY_POUCH, 1, 2, 100, 1, true))
-		{
-			qs.setCond(2);
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
-		String html = getNoQuestMsg(talker);
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		if (npcId == LARS)
 		{
-			case LARS:
+			if (qs.isCond(3))
 			{
-				switch (qs.getCond())
-				{
-					case 3:
-					{
-						html = "30063-01.html";
-						break;
-					}
-					case 4:
-					{
-						html = "30063-03.html";
-						break;
-					}
-				}
-				break;
+				return "30063-01.html";
 			}
-			case BRIGHT:
+			
+			return qs.isCond(4) ? "30063-03.html" : getNoQuestMsg(talker);
+		}
+		
+		if (npcId == BRIGHT)
+		{
+			if (qs.isCond(5))
 			{
-				switch (qs.getCond())
-				{
-					case 5:
-					{
-						html = "30466-01.html";
-						break;
-					}
-					case 6:
-					{
-						html = "30466-03.html";
-						break;
-					}
-				}
-				break;
+				return "30466-01.html";
 			}
-			case EMILLY:
+			
+			return qs.isCond(6) ? "30466-03.html" : getNoQuestMsg(talker);
+		}
+		
+		if (qs.isCreated())
+		{
+			return (talker.getLevel() >= MIN_LEVEL) ? "30620-01.htm" : "30620-02.htm";
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		switch (qs.getCond())
+		{
+			case 1:
 			{
-				switch (qs.getState())
-				{
-					case State.CREATED:
-					{
-						html = (talker.getLevel() >= MIN_LEVEL) ? "30620-01.htm" : "30620-02.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						switch (qs.getCond())
-						{
-							case 1:
-							{
-								html = "30620-05.html";
-								break;
-							}
-							case 2:
-							{
-								if (getQuestItemsCount(talker, HONEY_POUCH) >= 100)
-								{
-									html = "30620-04.html";
-								}
-								break;
-							}
-							case 3:
-							{
-								html = "30620-08.html";
-								break;
-							}
-							case 4:
-							{
-								if (hasQuestItems(talker, AVELLAN_SPICE))
-								{
-									html = "30620-09.html";
-								}
-								break;
-							}
-							case 5:
-							{
-								html = "30620-12.html";
-								break;
-							}
-							case 6:
-							{
-								if (hasQuestItems(talker, FRUIT_BASKET))
-								{
-									html = "30620-13.html";
-								}
-								break;
-							}
-						}
-						break;
-					}
-				}
-				break;
+				return "30620-05.html";
+			}
+			case 2:
+			{
+				return (getQuestItemsCount(talker, HONEY_POUCH) >= HONEY_COUNT) ? "30620-04.html" : getNoQuestMsg(talker);
+			}
+			case 3:
+			{
+				return "30620-08.html";
+			}
+			case 4:
+			{
+				return hasQuestItems(talker, AVELLAN_SPICE) ? "30620-09.html" : getNoQuestMsg(talker);
+			}
+			case 5:
+			{
+				return "30620-12.html";
+			}
+			case 6:
+			{
+				return hasQuestItems(talker, FRUIT_BASKET) ? "30620-13.html" : getNoQuestMsg(talker);
 			}
 		}
 		
-		return html;
+		return getNoQuestMsg(talker);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail registers the killer once at the top of MY_DYING plus once in the party loop, then picks one within 1500.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		if ((getRandom(1000) < MONSTERS_CHANCES.get(npc.getId()).intValue()) //
+			&& (getQuestItemsCount(member, HONEY_POUCH) < HONEY_COUNT) //
+			&& giveItemRandomly(member, npc, HONEY_POUCH, 1, HONEY_COUNT, 1, true))
+		{
+			qs.setCond(2);
+		}
 	}
 }

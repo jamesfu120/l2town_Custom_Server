@@ -157,6 +157,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91114" name="Old Inventory Expansion Ticket - Lv. 2" type="EtcItem">
 		<!-- Old Inventory Expansion Ticket. It is too old to be used any more. Can be exchanged for a new Inventory Expansion Ticket Lv. 2 from a Fishing Guild Member. -->
@@ -165,6 +166,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91115" name="Old Inventory Expansion Ticket - Lv. 3" type="EtcItem">
 		<!-- Old Inventory Expansion Ticket. It is too old to be used any more. Can be exchanged for a new Inventory Expansion Ticket Lv. 3 from a Fishing Guild Member. -->
@@ -173,6 +175,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91116" name="Nebula's Old Necklace" additionalName="Lv4" type="Armor">
 		<!-- MP +42, Water Defense +80, Attribute XP +15%. Cannot be enchanted. -->
@@ -356,6 +359,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91126" name="Nebula's Breath" type="EtcItem">
 		<!-- Breath of Nebula can be exchanged for Nebula Agathion through Sven. -->
@@ -365,6 +369,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91127" name="Procella's Breath" type="EtcItem">
 		<!-- Breath of Procella can be exchanged for Procella Agathion through Sven. -->
@@ -374,6 +379,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91128" name="Petram's Breath" type="EtcItem">
 		<!-- Breath of Petram can be exchanged for Petram Agathion through Sven. -->
@@ -383,6 +389,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91129" name="Agathion Ignis" type="Armor">
 		<!-- When equipped in main slot of Agathion Bracelet allows use of Special Ability and Summons Ignis Agathion automatically. Increases Fire Attack Strength +100. -->
@@ -506,6 +513,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91138" name="Reinforced Antharas' Earring" type="Armor">
 		<!-- MP +34, Bleed Attack and Resistance +20%, Stun Attack and Resistance +10%, MEN Attack and Resistance +10%, Damage Reflect Resistance +7%, Heal Received +10%, Vampiric Rage +3%, Skill MP Consumption -4%. When two identical earrings are equipped, the effect of only one earring will be applied. Cannot be enchanted. -->
@@ -642,6 +650,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51115" level="1" /> <!-- Top-grade Jewel Box -->
 		</skills>
@@ -654,6 +663,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91150" name="+10 Agathion Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -668,6 +678,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48048" min="1" max="1" minEnchant="10" maxEnchant="10" chance="9.090909090909091" /> <!-- Agathion - Virgo -->
 			<item id="48049" min="1" max="1" minEnchant="10" maxEnchant="10" chance="9.090909090909091" /> <!-- Agathion - Capricorn -->
@@ -695,6 +706,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91123" min="1" max="1" chance="25" /> <!-- Petram Necklace -->
 			<item id="91119" min="1" max="1" chance="25" /> <!-- Ignis Necklace -->
@@ -715,6 +727,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90969" min="1" max="1" chance="50" /> <!-- Blessed Fire Dragon Pendant -->
 			<item id="90970" min="1" max="1" chance="50" /> <!-- Blessed Earth Dragon Pendant -->
@@ -728,6 +741,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91154" name="Sibi's Samurai Black Long Sword" type="Weapon">
 		<!-- Sibis' Black Samurai Long Sword. Take to Sibis when enhanced with Enchant to receive various Rewards. -->
@@ -802,6 +816,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91160" name="Agathion Enchant Scroll Pack" type="EtcItem">
 		<!-- Double-click for a chance to receive one of the following items: Agathion Enchant Scroll, High-grade Agathion Enchant Scroll, Solid Scroll: Enchant Agathion, Agathion's Soul, or a Blessed Agathion's Soul. -->
@@ -811,6 +826,17 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
+		<capsuled_items>
+			<item id="48046" min="2" max="2" chance="62" /> <!-- Agathion Enchant Scroll -->
+			<item id="48047" min="1" max="1" chance="27.5" /> <!-- Quality Agathion Enchant Scroll -->
+			<item id="90963" min="1" max="1" chance="8" /> <!-- Solid Scroll: Enchant Agathion -->
+			<item id="90898" min="1" max="1" chance="2" /> <!-- Agathion's Soul -->
+			<item id="90899" min="1" max="1" chance="0.5" /> <!-- Blessed Agathion's Soul -->
+		</capsuled_items>
 	</item>
 	<item id="91161" name="Agathion Bracelet - Stage 5" type="Armor">
 		<!-- When equipped, opens up 5 Agathion slots, STR/INT/CON/MEN/DEX/WIT +1, MEN/Stun/Sleep/Paralysis Resistance +8%. -->
@@ -859,6 +885,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="1" /> <!-- Anakim Power -->
 		</skills>
@@ -870,6 +897,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="2" /> <!-- Anakim Power -->
 		</skills>
@@ -881,6 +909,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="3" /> <!-- Anakim Power -->
 		</skills>
@@ -892,6 +921,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="4" /> <!-- Anakim Power -->
 		</skills>
@@ -903,6 +933,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="5" /> <!-- Anakim Power -->
 		</skills>
@@ -914,6 +945,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="6" /> <!-- Anakim Power -->
 		</skills>
@@ -925,6 +957,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="7" /> <!-- Anakim Power -->
 		</skills>
@@ -936,6 +969,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="8" /> <!-- Anakim Power -->
 		</skills>
@@ -947,6 +981,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="9" /> <!-- Anakim Power -->
 		</skills>
@@ -958,6 +993,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="10" /> <!-- Anakim Power -->
 		</skills>
@@ -969,6 +1005,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="1" /> <!-- Lilith Power -->
 		</skills>
@@ -980,6 +1017,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="2" /> <!-- Lilith Power -->
 		</skills>
@@ -991,6 +1029,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="3" /> <!-- Lilith Power -->
 		</skills>
@@ -1002,6 +1041,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="4" /> <!-- Lilith Power -->
 		</skills>
@@ -1013,6 +1053,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="5" /> <!-- Lilith Power -->
 		</skills>
@@ -1024,6 +1065,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="6" /> <!-- Lilith Power -->
 		</skills>
@@ -1035,6 +1077,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="7" /> <!-- Lilith Power -->
 		</skills>
@@ -1046,6 +1089,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="8" /> <!-- Lilith Power -->
 		</skills>
@@ -1057,6 +1101,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="9" /> <!-- Lilith Power -->
 		</skills>
@@ -1068,6 +1113,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="10" /> <!-- Lilith Power -->
 		</skills>
@@ -1081,6 +1127,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50148" level="1" /> <!-- Wind Treasure Chest -->
 		</skills>
@@ -1286,6 +1333,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91198" name="Scroll of Escape: Garden of Eva" type="EtcItem">
 		<!-- Move to the Garden of Eva with Magic Scroll.. Note: Can Move to the Garden of Eva through Gatekeeper Clarissa in the Town of Giran. -->
@@ -1297,6 +1345,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91199" name="Scroll of Escape: Land of Winds" type="EtcItem">
 		<!-- Move to the Wind Plateau with Magic Scroll.. Note: Can Move to the Wind Plateau through Gatekeeper Clarissa in the Town of Giran. -->
@@ -1308,5 +1357,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

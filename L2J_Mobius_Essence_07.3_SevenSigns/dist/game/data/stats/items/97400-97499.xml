@@ -1082,6 +1082,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="5" />
 		<stats>
 			<stat type="pDef">30</stat>
 		</stats>

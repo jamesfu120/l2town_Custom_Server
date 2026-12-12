@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the Head-Up Display (HUD) for the Orc Fortress siege.<br>
+ * It provides players with relevant information regarding the current siege status.
  * @author Serenitty
  */
 public class OrcFortressSiegeInfoHUD extends ServerPacket
@@ -35,6 +37,14 @@ public class OrcFortressSiegeInfoHUD extends ServerPacket
 	private final int _nowTime;
 	private final int _remainTime;
 	
+	/**
+	 * Creates a new {@code OrcFortressSiegeInfoHUD} packet.<br>
+	 * This constructor initializes the HUD with specific siege data.
+	 * @param fortressId The unique identifier for the fortress.
+	 * @param siegeState The current state of the siege.
+	 * @param nowTime The current game time.
+	 * @param remainTime The amount of time remaining in the siege.
+	 */
 	public OrcFortressSiegeInfoHUD(int fortressId, int siegeState, int nowTime, int remainTime)
 	{
 		_fortressId = fortressId;

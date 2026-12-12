@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the teleportation logic for a target summon.<br>
+ * This {@code TeleportToSummon} effect moves an actor to the location of a {@code Summon}.
  * @author Liamxroy
  */
 public class TeleportToSummon extends AbstractEffect
@@ -42,30 +44,63 @@ public class TeleportToSummon extends AbstractEffect
 	private final int _summonId;
 	private final double _maxDistance;
 	
+	/**
+	 * This constructor initializes the {@code TeleportToSummon} effect.<br>
+	 * It extracts the maximum distance from the provided {@code StatSet}.<br>
+	 * The default value for the distance is set to -1 if not found.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public TeleportToSummon(StatSet params)
 	{
 		_summonId = params.getInt("summonId", 0);
 		_maxDistance = params.getDouble("distance", -1);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.TELEPORT_TO_TARGET;
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Checks if the effect can be triggered.<br>
+	 * This method verifies if the {@code effected} creature has any servitors.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the target has servitors, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return effected.hasServitors();
 	}
 	
+	/**
+	 * Executes the teleportation logic for an instant effect.<br>
+	 * This method moves the {@code effector} to a position near the summoned creature.<br>
+	 * It validates the distance and updates the location of the {@code effector}.
+	 * @param effector The creature that will be moved.
+	 * @param effected The creature who triggered the skill.
+	 * @param skill The skill being used for this effect.
+	 * @param item The item associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -94,6 +129,14 @@ public class TeleportToSummon extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Teleports the {@code effector} to a location near the {@code summon}.<br>
+	 * The teleport only occurs if the distance is within the allowed limit.<br>
+	 * It also updates the position of the {@code effected} creature.
+	 * @param effector The creature that will be moved.
+	 * @param effected The creature whose zone validation will be updated.
+	 * @param summon The target creature used to determine the destination coordinates.
+	 */
 	public void teleportToSummon(Creature effector, Creature effected, Creature summon)
 	{
 		if ((_maxDistance > 0) && (effector.calculateDistance2D(summon) >= _maxDistance))

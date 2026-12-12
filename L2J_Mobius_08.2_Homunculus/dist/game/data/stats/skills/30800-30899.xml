@@ -145,9 +145,10 @@
 		<hitTime>1080</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<mpConsume>114</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -376,10 +377,10 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>86</mpConsume>
-		<mpInitialConsume>21</mpInitialConsume>
+		<mpConsume>102</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="TargetCancel" />
 		</effects>
@@ -496,8 +497,12 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">112</value>
-			<value level="2">121</value>
+			<value level="2">120</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">31</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -623,22 +628,236 @@
 		</effects>
 	</skill>
 	<skill id="30813" toLevel="1" name="Fantasia Harmony - GM's Blessing">
-		<!-- The GM is always by your side. For 1 h., P. Atk. +25%, M. Atk. +45%, P. Def. +45%, M. Def. +35%, P./ M. Critical Rate +100%, Critical Damage for standard attacks +85%, M. Skill Critical Damage +10%, Atk. Spd. +10%, Casting Spd. +1 h.0, Shield Defense/ Shield Defense Rate +1 h.1, Attribute Attack +1 h.2, Skill Cooldown -1 h.3, M. Skill MP Consumption -1 h.4, Received P. Critical Rate/ Received M. Skill Critical Rate -1 h.5. -->
+		<!-- The GM is always by your side. For 1 h., P. Atk. +25%, M. Atk. +45%, P. Def. +45%, M. Def. +35%, Critical Rate for basic attacks and M. skills +100%, Critical Damage for basic attacks +85%, M. Skill Critical Damage +10%, Atk. Spd. +10%, Casting Spd. +15%, Shield Defense/ Shield Defense Rate +50%, Attribute Attack +100, skill cooldown -20%, Skill MP Consumption -15%, received Critical Rate from basic attacks and M. skills -25%. -->
 		<icon>icon.soul_spirit2</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>6</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_CLASS</abnormalType>
+		<basicProperty>NONE</basicProperty>
 		<castRange>900</castRange>
 		<effectPoint>1</effectPoint>
 		<hitTime>500</hitTime>
+		<isMagic>22</isMagic>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalRate">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalDamage">
+				<amount>85</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalDamage">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ShieldDefence">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ShieldDefenceRate">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceCriticalRate">
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceMagicCriticalRate">
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+			<effect name="AttackAttributeAdd">
+				<amount>100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;INSTINCT;BERSERKER;PA_PD_UP;IMPROVE_SHIELD_RATE_DEFENCE_UP;SHIELD_PROB_UP;SHIELD_DEFENCE_UP;CANCEL_PROB_DOWN;MA_UP_SPECIAL</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;INSTINCT;BERSERKER;PA_PD_UP;IMPROVE_SHIELD_RATE_DEFENCE_UP;SHIELD_PROB_UP;SHIELD_DEFENCE_UP;CANCEL_PROB_DOWN;MA_UP_SPECIAL</slot>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="30814" toLevel="1" name="Fantasia Harmony - GM's Blessing">
-		<!-- The GM is always by your side. For 1 h., P. Atk. +25%, M. Atk. +45%, P. Def. +45%, M. Def. +35%, P./ M. Critical Rate +100%, Critical Damage for standard attacks +85%, M. Skill Critical Damage +10%, Atk. Spd. +10%, Casting Spd. +1 h.0, Shield Defense/ Shield Defense Rate +1 h.1, Attribute Attack +1 h.2, Skill Cooldown -1 h.3, M. Skill MP Consumption -1 h.4, Received P. Critical Rate/ Received M. Skill Critical Rate -1 h.5. -->
+		<!-- The GM is always by your side. For 1 h., P. Atk. +25%, M. Atk. +45%, P. Def. +45%, M. Def. +35%, Critical Rate for basic attacks and M. skills +100%, Critical Damage for basic attacks +85%, M. Skill Critical Damage +10%, Atk. Spd. +10%, Casting Spd. +15%, Shield Defense/ Shield Defense Rate +50%, Attribute Attack +100, skill cooldown -20%, Skill MP Consumption -15%, received Critical Rate from basic attacks and M. skills -25%. -->
 		<icon>icon.soul_spirit2</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalLevel>6</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_CLASS</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>2000</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
 		<effectPoint>1</effectPoint>
 		<hitTime>500</hitTime>
+		<isMagic>22</isMagic>
+		<magicLevel>85</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalRate">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalDamage">
+				<amount>85</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalDamage">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ShieldDefence">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ShieldDefenceRate">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceCriticalRate">
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceMagicCriticalRate">
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+			<effect name="AttackAttributeAdd">
+				<amount>100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;INSTINCT;BERSERKER;PA_PD_UP;IMPROVE_SHIELD_RATE_DEFENCE_UP;SHIELD_PROB_UP;SHIELD_DEFENCE_UP;CANCEL_PROB_DOWN;MA_UP_SPECIAL</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;INSTINCT;BERSERKER;PA_PD_UP;IMPROVE_SHIELD_RATE_DEFENCE_UP;SHIELD_PROB_UP;SHIELD_DEFENCE_UP;CANCEL_PROB_DOWN;MA_UP_SPECIAL</slot>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="30815" toLevel="1" name="Fantasia Melody">
 		<!-- For 30 min., party members' PvP Damage +10%, Received PvP Damage -10%, Attribute Attack +10, Speed +10, HP/ MP Recovery Rate +10%. Consumes 10 Spirit Ore. -->
@@ -765,7 +984,7 @@
 		<coolTime>500</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
-		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>145</mpConsume>
 		<mpInitialConsume>36</mpInitialConsume>
@@ -877,7 +1096,10 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">0</value>
+			<value level="2">50</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -886,11 +1108,11 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">112</value>
-			<value level="2">121</value>
+			<value level="2">120</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">28</value>
-			<value level="2">30</value>
+			<value level="2">31</value>
 		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -1102,7 +1324,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>40</amount>
+				<amount>4</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
@@ -1141,7 +1363,7 @@
 		<abnormalType>SONG_WEAPON</abnormalType>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
-		<affectScope>PARTY</affectScope>
+		<affectScope>PARTY_PLEDGE_ALLY</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
@@ -1152,7 +1374,7 @@
 		<magicLevel>101</magicLevel>
 		<mpConsume>266</mpConsume>
 		<mpInitialConsume>66</mpInitialConsume>
-		<reuseDelay>300000</reuseDelay>
+		<reuseDelay>600000</reuseDelay>
 		<selfEffects>
 			<effect name="CallSkill">
 				<skillId>30848</skillId> <!-- Spirit of Iss -->
@@ -1229,10 +1451,16 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">112</value>
-			<value level="2">121</value>
+			<value level="2">120</value>
 			<value level="3">136</value>
-			<value level="4">151</value>
+			<value level="4">152</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">31</value>
+			<value level="3">34</value>
+			<value level="4">37</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1313,10 +1541,16 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">112</value>
-			<value level="2">121</value>
+			<value level="2">120</value>
 			<value level="3">136</value>
-			<value level="4">151</value>
+			<value level="4">152</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">31</value>
+			<value level="3">34</value>
+			<value level="4">37</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageReceived">
@@ -1349,7 +1583,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>40</amount>
+				<amount>4</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceCriticalDamage">
@@ -1402,10 +1636,16 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">112</value>
-			<value level="2">121</value>
+			<value level="2">120</value>
 			<value level="3">136</value>
-			<value level="4">151</value>
+			<value level="4">152</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">31</value>
+			<value level="3">34</value>
+			<value level="4">37</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1492,10 +1732,16 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">112</value>
-			<value level="2">121</value>
+			<value level="2">120</value>
 			<value level="3">136</value>
-			<value level="4">151</value>
+			<value level="4">152</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">31</value>
+			<value level="3">34</value>
+			<value level="4">37</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1806,17 +2052,13 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<SLEEP>50</SLEEP>
-				<DERANGEMENT>50</DERANGEMENT>
-				<CHANGEBODY>50</CHANGEBODY>
-				<PARALYZE>50</PARALYZE>
-				<SHOCK>50</SHOCK>
-				<CHANGEBODY>50</CHANGEBODY>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
-				<AIRBIND>50</AIRBIND>
-				<TURN_STONE>50</TURN_STONE>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<STUPOR>50</STUPOR>
+				<CONFUSION>50</CONFUSION>
+				<INFECTION>50</INFECTION>
+				<PULL>50</PULL>
+				<DANGER_ZONE>50</DANGER_ZONE>
+				<PETRIFICATION>50</PETRIFICATION>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_ALIGNMENT;ARMOR_UNHOLY;DANCE_OF_LIGHT;SONG_OF_INVOCATION;RESIST_BLEEDING</dispel>
@@ -3173,6 +3415,7 @@
 		<!-- Level 17 - SubLevel 3020 (+200 Range): Sends a breeze that pushes the target towards you for 5 sec. There is a chance to debuff the target once again. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill30014</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="30842" toLevel="17" name="Perfect Compelling Wind">
 		<!-- Sends a breeze that pushes the target towards you for 5 sec. There is a chance to debuff the target once again. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -3598,6 +3841,7 @@
 		<!-- Level 17 - SubLevel 3020 (+200 Range): Sends a breeze that pushes the target towards you for 5 sec. There is a chance to debuff the target once again. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill30014</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="30843" toLevel="17" name="Threatening Wind">
 		<!-- Sends a slashing wind to brand target with Storm Sign Lv. 3. For 2 sec., inflicts Faint on the target. There is a chance to debuff the target once again. Requires a sword or blunt weapon. Consumes 1 Spirit Ore. -->
@@ -4180,6 +4424,25 @@
 		<hitTime>0</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">86</value>
+			<value level="7">88</value>
+			<value level="8">90</value>
+			<value level="9">92</value>
+			<value level="10">94</value>
+			<value level="11">96</value>
+			<value level="12">98</value>
+			<value level="13">101</value>
+			<value level="14">103</value>
+			<value level="15">105</value>
+			<value level="16">107</value>
+			<value level="17">109</value>
+		</magicLevel>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -4636,6 +4899,7 @@
 		<!-- Level 27 - SubLevel 3020 (+8.6% Mind): Summons the storm that deals magic damage to the target with 626 power making them faint for 5 sec. Has a chance to debuff the target once again. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill30004</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="30846" toLevel="27" name="Perfect Hydro Strike">
 		<!-- Level 1: Summons the storm that deals magic damage to the target with 57 power making them faint for 5 sec. Has a chance to debuff the target once again. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -5087,6 +5351,7 @@
 		<!-- Level 27 - SubLevel 3020 (+8.6% Mind): Summons the storm that deals magic damage to the target with 626 power making them faint for 5 sec. Has a chance to debuff the target once again. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill30004</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="30847" toLevel="1" name="Traces of Wind">
 		<!-- For 3 sec., Received Damage -90%, blocks the rest of the damage by consuming MP. -->
@@ -5119,11 +5384,12 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
+		<abnormalType>SPIRIT_ISS</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>707</effectPoint>
 		<isMagic>22</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<reuseDelay>1000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>20</amount>
@@ -5214,6 +5480,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<reuseDelayGroup>10029</reuseDelayGroup>
+		<trait>OBSTRUCTION</trait>
 		<pveEffects>
 			<effect name="GetAgro" />
 			<effect name="AddHate">
@@ -5577,8 +5844,8 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>40</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>66</mpConsume>
-		<mpInitialConsume>16</mpInitialConsume>
+		<mpConsume>65</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<reuseDelayGroup>11347</reuseDelayGroup>
 		<effects>
@@ -5709,11 +5976,9 @@
 		<reuseDelayGroup>30511</reuseDelayGroup>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>30</KNOCKDOWN>
-				<KNOCKBACK>30</KNOCKBACK>
+				<CONFUSION>30</CONFUSION>
 				<PULL>30</PULL>
-				<ZONE>30</ZONE>
-				<AIRBIND>30</AIRBIND>
+				<DANGER_ZONE>30</DANGER_ZONE>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>40</amount>
@@ -5758,7 +6023,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>100</amount>
+				<amount>10</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicalDefence">
@@ -5770,13 +6035,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>90</KNOCKDOWN>
-				<KNOCKBACK>90</KNOCKBACK>
-				<HATE>90</HATE>
+				<CONFUSION>90</CONFUSION>
+				<OBSTRUCTION>90</OBSTRUCTION>
 				<PULL>90</PULL>
-				<ZONE>90</ZONE>
-				<AIRBIND>90</AIRBIND>
-				<AGGRESSION>90</AGGRESSION>
+				<DANGER_ZONE>90</DANGER_ZONE>
 			</effect>
 			<effect name="DefenceTrait">
 				<DAGGER>20</DAGGER>
@@ -5817,6 +6079,7 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+		<mpConsume>32</mpConsume>
 		<removedOnUnequipWeapon>true</removedOnUnequipWeapon>
 		<reuseDelay>300000</reuseDelay>
 		<conditions>
@@ -5850,16 +6113,17 @@
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalTime>1800</abnormalTime>
-		<abnormalType>STEEL_MIND</abnormalType>
+		<abnormalType>DWARF_GOLEM</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+		<mpConsume>32</mpConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
-				<chance>7</chance>
+				<chance>20</chance>
 				<targetType>ENEMY</targetType>
 				<affectScope>SINGLE</affectScope>
 				<skillId>30864</skillId> <!-- Damage Up -->
@@ -5901,7 +6165,7 @@
 		<effectPoint>669</effectPoint>
 		<effectRange>600</effectRange>
 		<hitTime>2000</hitTime>
-		<itemConsumeCount>77777</itemConsumeCount>
+		<itemConsumeCount>65000</itemConsumeCount>
 		<itemConsumeId>57</itemConsumeId> <!-- Adena -->
 		<mpConsume>36</mpConsume>
 		<reuseDelay>300000</reuseDelay>
@@ -5992,17 +6256,13 @@
 		<effects>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="DispelByCategory">
 				<slot>DEBUFF</slot>
@@ -6055,6 +6315,7 @@
 		<effectPoint>1</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>4</isMagic>
+		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DisableSkill">
 				<disable>11759;11758</disable>
@@ -6074,6 +6335,7 @@
 		<effectPoint>1</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>4</isMagic>
+		<magicLevel>89</magicLevel>
 		<effects>
 			<effect name="DisableSkill">
 				<disable>11544;19439;26122;27353;28086;28098</disable>
@@ -6093,6 +6355,7 @@
 		<effectPoint>1</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>4</isMagic>
+		<magicLevel>85</magicLevel>
 	</skill>
 	<skill id="30882" toLevel="1" name="Improved Dual Certification - P. Atk.">
 		<!-- Weapon P. Atk. +50. -->
@@ -6755,5 +7018,6 @@
 		<!-- Level 1 - SubLevel 3020 (+8.6% Hex): A powerful blow knocks down. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10262</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 </list>

@@ -32,12 +32,8 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * This class manages all Monsters.
- * <ul>
- * <li>Minion</li>
- * <li>RaidBoss</li>
- * <li>GrandBoss</li>
- * </ul>
+ * This class represents the base logic for all monster entities in the game.<br>
+ * It manages behaviors for various types including Minions, RaidBosses, and GrandBosses.
  */
 public class Monster extends Attackable
 {
@@ -47,15 +43,10 @@ public class Monster extends Attackable
 	private MinionList _minionList = null;
 	
 	/**
-	 * Constructor of Monster (use Creature and Npc constructor).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Call the Creature constructor to set the _template of the Monster (copy skills from template to object and link _calculators to NPC_STD_CALCULATOR)</li>
-	 * <li>Set the name of the Monster</li>
-	 * <li>Create a RandomAnimation Task that will be launched after the calculated delay if the server allow it</li>
-	 * </ul>
-	 * @param template to apply to the NPC
+	 * Creates a new {@code Monster} instance using the provided template.<br>
+	 * This constructor sets the instance type to {@code InstanceType.Monster}.<br>
+	 * It also enables auto-attack functionality for the monster.
+	 * @param template The {@code NpcTemplate} used to initialize the monster properties.
 	 */
 	public Monster(NpcTemplate template)
 	{
@@ -65,7 +56,10 @@ public class Monster extends Attackable
 	}
 	
 	/**
-	 * Return True if the attacker is not another Monster.
+	 * Determines if the monster can be automatically attacked by a specific creature.<br>
+	 * This method checks various conditions including fake player settings, aggression levels, and entity types.
+	 * @param attacker The {@code Creature} attempting to attack this monster.
+	 * @return {@code true} if the monster is auto-attackable by the provided {@code Creature}, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
@@ -96,7 +90,9 @@ public class Monster extends Attackable
 	}
 	
 	/**
-	 * Return True if the Monster is Aggressive (aggroRange > 0).
+	 * Checks if the monster will attack players.<br>
+	 * It returns {@code true} if the template is aggressive and no passive effects are active.
+	 * @return {@code true} if the monster is currently aggressive, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isAggressive()
@@ -104,6 +100,11 @@ public class Monster extends Attackable
 		return getTemplate().isAggressive() && !isAffected(EffectFlag.PASSIVE);
 	}
 	
+	/**
+	 * This method is called when the monster is first created in the world.<br>
+	 * It initializes the monster's state and links it to its master if one exists.<br>
+	 * It also triggers any dynamic script-based minion spawning logic.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -118,6 +119,10 @@ public class Monster extends Attackable
 		super.onSpawn();
 	}
 	
+	/**
+	 * This method is called when the monster is teleported.<br>
+	 * It ensures that all minions are notified of the master's new location.
+	 */
 	@Override
 	public void onTeleported()
 	{
@@ -129,6 +134,11 @@ public class Monster extends Attackable
 		}
 	}
 	
+	/**
+	 * Removes this monster from the game world.<br>
+	 * This method notifies minions and masters before deletion.
+	 * @return {@code true} if the monster was successfully deleted, {@code false} otherwise.
+	 */
 	@Override
 	public boolean deleteMe()
 	{
@@ -145,27 +155,54 @@ public class Monster extends Attackable
 		return super.deleteMe();
 	}
 	
+	/**
+	 * Retrieves the leader of this monster.<br>
+	 * This method returns the {@code Monster} object assigned as the master.
+	 * @return the {@code Monster} leader or {@code null} if no leader exists.
+	 */
 	@Override
 	public Monster getLeader()
 	{
 		return _master;
 	}
 	
+	/**
+	 * Sets the leader for this {@code Monster}.<br>
+	 * The {@code _master} field is updated to the provided value.
+	 * @param leader The {@code Monster} to be set as the leader.
+	 */
 	public void setLeader(Monster leader)
 	{
 		_master = leader;
 	}
 	
+	/**
+	 * Enables or disables the minion behavior for this monster.<br>
+	 * Setting {@code true} allows the monster to spawn minions.<br>
+	 * Setting {@code false} prevents the monster from spawning minions.
+	 * @param value The boolean state to set for minion activation.
+	 */
 	public void enableMinions(boolean value)
 	{
 		_enableMinions = value;
 	}
 	
+	/**
+	 * Checks if the monster has any minions.<br>
+	 * It returns {@code true} if the {@code _minionList} is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if there are minions, {@code false} otherwise.
+	 */
 	public boolean hasMinions()
 	{
 		return _minionList != null;
 	}
 	
+	/**
+	 * Retrieves the list of minions associated with this monster.<br>
+	 * If the list does not exist, it will be created automatically.
+	 * @return the {@code MinionList} for this monster.
+	 */
 	public MinionList getMinionList()
 	{
 		if (_minionList == null)
@@ -182,12 +219,22 @@ public class Monster extends Attackable
 		return _minionList;
 	}
 	
+	/**
+	 * Checks if the current entity is a monster.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the entity is a monster.
+	 */
 	@Override
 	public boolean isMonster()
 	{
 		return true;
 	}
 	
+	/**
+	 * Casts the current object as a {@code Monster}.<br>
+	 * This method returns the current instance.
+	 * @return the current {@code Monster} instance.
+	 */
 	@Override
 	public Monster asMonster()
 	{
@@ -195,7 +242,10 @@ public class Monster extends Attackable
 	}
 	
 	/**
-	 * @return true if this Monster (or its master) is registered in WalkingManager
+	 * Checks if the monster is a walker.<br>
+	 * If this monster has a master, it returns the master's walker status.<br>
+	 * Otherwise, it returns the default walker status from the parent class.
+	 * @return {@code true} if the entity is a walker, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isWalker()
@@ -204,7 +254,10 @@ public class Monster extends Attackable
 	}
 	
 	/**
-	 * @return {@code true} if this Monster is not raid minion, master state otherwise.
+	 * Checks if the monster can receive a raid curse.<br>
+	 * If this is a raid minion, it delegates the check to its master.<br>
+	 * Otherwise, it uses the default behavior from the parent class.
+	 * @return {@code true} if the curse can be applied, {@code false} otherwise.
 	 */
 	@Override
 	public boolean giveRaidCurse()
@@ -212,6 +265,15 @@ public class Monster extends Attackable
 		return (isRaidMinion() && (_master != null)) ? _master.giveRaidCurse() : super.giveRaidCurse();
 	}
 	
+	/**
+	 * Executes a skill cast for the monster.<br>
+	 * This method prevents monsters from casting positive effects on players.<br>
+	 * It calls the base class implementation if the conditions are met.
+	 * @param skill The {@code Skill} to be cast.
+	 * @param item The {@code Item} used in the cast.
+	 * @param ctrlPressed The state of the {@code true} or {@code false} control key.
+	 * @param shiftPressed The state of the {@code true} or {@code false} shift key.
+	 */
 	@Override
 	public synchronized void doCast(Skill skill, Item item, boolean ctrlPressed, boolean shiftPressed)
 	{

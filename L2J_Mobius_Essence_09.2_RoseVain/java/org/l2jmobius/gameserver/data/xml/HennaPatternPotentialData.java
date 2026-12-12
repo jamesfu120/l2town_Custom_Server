@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of henna pattern potential data from XML files.<br>
+ * It maps specific patterns to their corresponding {@code DyePotential} effects and fees.
  * @author Serenitty
  */
 public class HennaPatternPotentialData implements IXmlReader
@@ -54,11 +56,19 @@ public class HennaPatternPotentialData implements IXmlReader
 	private int MAX_POTEN_LEVEL = 0;
 	private int MAX_POTEN_EXP = 0;
 	
+	/**
+	 * Initializes a new instance of {@code HennaPatternPotentialData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected HennaPatternPotentialData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the henna pattern potential data from the XML file.<br>
+	 * This method clears existing maps and parses the required datapack.
+	 */
 	@Override
 	public void load()
 	{
@@ -68,9 +78,14 @@ public class HennaPatternPotentialData implements IXmlReader
 		_enchancedReset.clear();
 		parseDatapackFile("data/stats/hennaPatternPotential.xml");
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _potenFees.size() + " dye pattern fee data.");
-		
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate data structures.<br>
+	 * This method reads enchant fees, experience points, and hidden potentials from the XML file.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} object representing the source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -217,41 +232,88 @@ public class HennaPatternPotentialData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the fee for a specific potential step.<br>
+	 * This method looks up the {@code DyePotentialFee} associated with the provided step.
+	 * @param step The step number to check.
+	 * @return The {@code DyePotentialFee} for the given step or {@code null}.
+	 */
 	public DyePotentialFee getFee(int step)
 	{
 		return _potenFees.get(step);
 	}
 	
+	/**
+	 * Returns the maximum possible enchantment step for a potential.<br>
+	 * This value is determined by the size of the {@code _potenFees} map.
+	 * @return The total number of available enchantment steps.
+	 */
 	public int getMaxPotenEnchantStep()
 	{
 		return _potenFees.size();
 	}
 	
+	/**
+	 * Retrieves the list of items used for enchantment resets.<br>
+	 * This method returns all {@code ItemHolder} objects stored in the internal reset list.
+	 * @return A {@code List} of {@code ItemHolder} objects.
+	 */
 	public List<ItemHolder> getEnchantReset()
 	{
 		return _enchancedReset;
 	}
 	
+	/**
+	 * Retrieves the experience required for a specific level.<br>
+	 * This value is fetched from the internal {@code _potenExpTable}.
+	 * @param level The target level to check.
+	 * @return The experience amount for the given {@code level}.
+	 */
 	public int getExpForLevel(int level)
 	{
 		return _potenExpTable.get(level);
 	}
 	
+	/**
+	 * Returns the maximum possible potential level.<br>
+	 * This value is retrieved from the internal configuration.
+	 * @return The maximum potential level as an {@code int}.
+	 */
 	public int getMaxPotenLevel()
 	{
 		return MAX_POTEN_LEVEL;
 	}
 	
+	/**
+	 * Returns the maximum experience required for potential.<br>
+	 * This value is retrieved from the {@code MAX_POTEN_EXP} field.
+	 * @return The maximum potential experience as an {@code int}.
+	 */
 	public int getMaxPotenExp()
 	{
 		return MAX_POTEN_EXP;
 	}
 	
+	/**
+	 * Retrieves a {@code DyePotential} object based on its unique ID.<br>
+	 * This method looks up the potential in the internal data map.
+	 * @param potenId The unique identifier for the potential to retrieve.
+	 * @return The {@code DyePotential} associated with the given ID, or {@code null} if not found.
+	 */
 	public DyePotential getPotential(int potenId)
 	{
 		return _potentials.get(potenId);
 	}
 	
+	/**
+	 * Retrieves a {@code Skill} based on the provided potential ID, slot, and level.<br>
+	 * This method checks if the potential exists and matches the specified {@code slotId}.<br>
+	 * It returns {@code null} if the potential is not found or the slot does not match.
+	 * @param potenId The unique identifier for the potential.
+	 * @param slotId The specific slot index to check.
+	 * @param level The level of the skill to retrieve.
+	 * @return The corresponding {@code Skill} object or {@code null}.
+	 */
 	public Skill getPotentialSkill(int potenId, int slotId, int level)
 	{
 		final DyePotential potential = _potentials.get(potenId);
@@ -268,6 +330,13 @@ public class HennaPatternPotentialData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves all skill IDs associated with a specific slot.<br>
+	 * This method filters the available {@code DyePotential} objects.<br>
+	 * It returns a list of IDs matching the provided {@code slotId}.
+	 * @param slotId The unique identifier for the slot to check.
+	 * @return A {@code Collection<Integer>} containing all skill IDs for the given slot.
+	 */
 	public Collection<Integer> getSkillIdsBySlotId(int slotId)
 	{
 		final List<Integer> skillIds = new ArrayList<>();
@@ -282,6 +351,11 @@ public class HennaPatternPotentialData implements IXmlReader
 		return skillIds;
 	}
 	
+	/**
+	 * Provides the global instance of {@code HennaPatternPotentialData}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The single instance of {@code HennaPatternPotentialData}.
+	 */
 	public static HennaPatternPotentialData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

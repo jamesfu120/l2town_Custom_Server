@@ -36,7 +36,7 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 /**
  * Kamael's Technological Advancement (10568)
  * @URL https://l2wiki.com/Kamael%27s_Technological_Advancement
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10568_KamaelsTechnologicalAdvancement extends Quest
 {
@@ -93,12 +93,22 @@ public class Q10568_KamaelsTechnologicalAdvancement extends Quest
 			}
 			case "34243-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34243-09.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, HUNTERS_STONE, 1);
 				addExpAndSp(player, 44442855900L, 44442720);
 				qs.exitQuest(false, true);

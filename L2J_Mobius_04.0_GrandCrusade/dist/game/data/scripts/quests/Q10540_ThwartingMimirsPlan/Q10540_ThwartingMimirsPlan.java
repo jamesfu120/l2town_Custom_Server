@@ -74,6 +74,11 @@ public class Q10540_ThwartingMimirsPlan extends Quest
 			}
 			case "34237-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

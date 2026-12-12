@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * This class acts as a container for a collection of drops associated with an NPC.<br>
+ * It helps manage how items are grouped and handled during loot distribution.
  * @author Mobius
  */
 public class DropGroupHolder
@@ -31,28 +33,49 @@ public class DropGroupHolder
 	private final List<DropHolder> _dropList = new ArrayList<>();
 	private final double _chance;
 	
+	/**
+	 * Creates a new {@code DropGroupHolder} with a specific drop chance.<br>
+	 * This value determines the probability for this group of drops.
+	 * @param chance The probability value to assign to this holder.
+	 */
 	public DropGroupHolder(double chance)
 	{
 		_chance = chance;
 	}
 	
+	/**
+	 * Retrieves the list of drops associated with this group.<br>
+	 * This method returns all {@code DropHolder} objects currently stored in the internal list.
+	 * @return A {@code List} containing all {@code DropHolder} objects.
+	 */
 	public List<DropHolder> getDropList()
 	{
 		return _dropList;
 	}
 	
+	/**
+	 * Adds a new {@code DropHolder} to the internal list.<br>
+	 * This method updates the collection of drops for this group.
+	 * @param holder The {@code DropHolder} object to be added.
+	 */
 	public void addDrop(DropHolder holder)
 	{
 		_dropList.add(holder);
 	}
 	
+	/**
+	 * Returns the probability of this drop group occurring.<br>
+	 * The value is represented as a {@code double}.
+	 * @return The chance value.
+	 */
 	public double getChance()
 	{
 		return _chance;
 	}
 	
 	/**
-	 * Sorts the drop list by chance in ascending order (low to high).
+	 * Sorts the internal list of {@code DropHolder} objects.<br>
+	 * The items are ordered by their chance value in ascending order.
 	 */
 	public void sortByChance()
 	{

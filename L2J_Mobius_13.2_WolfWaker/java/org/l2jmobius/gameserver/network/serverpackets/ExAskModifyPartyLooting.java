@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to request a modification of party looting settings.<br>
+ * It allows the server to communicate changes regarding {@code PartyDistributionType}.
  * @author JIV
  */
 public class ExAskModifyPartyLooting extends ServerPacket
@@ -29,6 +31,13 @@ public class ExAskModifyPartyLooting extends ServerPacket
 	private final String _requestor;
 	private final PartyDistributionType _partyDistributionType;
 	
+	/**
+	 * This packet is used to request a change in how loot is distributed within a party.<br>
+	 * It stores the name of the player making the request.<br>
+	 * It also includes the new {@code PartyDistributionType} to be applied.
+	 * @param name The name of the player requesting the change.
+	 * @param partyDistributionType The type of loot distribution to set.
+	 */
 	public ExAskModifyPartyLooting(String name, PartyDistributionType partyDistributionType)
 	{
 		_requestor = name;

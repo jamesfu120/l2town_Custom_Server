@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Bloody Swampland AI.
+ * This class handles the artificial intelligence for the {@code BloodySwampland} area.<br>
+ * It defines the behaviors and logic for NPCs within this specific zone.
  * @author St3eT
  */
 public class BloodySwampland extends Script
@@ -29,11 +30,24 @@ public class BloodySwampland extends Script
 	// NPCs
 	private static final int COLLECTOR = 23171; // Corpse Collector
 	
+	/**
+	 * Initializes the {@code BloodySwampland} script.<br>
+	 * Registers the {@code COLLECTOR} attack ID.
+	 */
 	public BloodySwampland()
 	{
 		addAttackId(COLLECTOR);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It checks if the {@code Npc} should perform specific actions based on its health.<br>
+	 * This method updates script values and skill desires during combat.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack comes from a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -44,6 +58,11 @@ public class BloodySwampland extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code BloodySwampland} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new BloodySwampland();

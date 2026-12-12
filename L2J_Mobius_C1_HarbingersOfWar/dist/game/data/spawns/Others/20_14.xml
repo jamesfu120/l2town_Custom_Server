@@ -1,147 +1,607 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="20_14">
-		<npc id="20329" x="21306" y="-111396" z="-3296" heading="0" respawnDelay="68" /> <!-- Ghost Guardian -->
-		<npc id="20329" x="21844" y="-111725" z="-3344" heading="0" respawnDelay="68" /> <!-- Ghost Guardian -->
-		<npc id="20329" x="22308" y="-119712" z="-3292" heading="28672" respawnDelay="68" /> <!-- Ghost Guardian -->
-		<npc id="20329" x="22640" y="-112121" z="-3384" heading="0" respawnDelay="68" /> <!-- Ghost Guardian -->
-		<npc id="20329" x="22973" y="-119859" z="-3292" heading="1675" respawnDelay="68" /> <!-- Ghost Guardian -->
-		<npc id="20329" x="23395" y="-115183" z="-3412" heading="60138" respawnDelay="68" /> <!-- Ghost Guardian -->
-		<npc id="20340" x="12824" y="-110048" z="-3448" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="13056" y="-110600" z="-3481" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="13488" y="-109896" z="-3484" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="14284" y="-110622" z="-3392" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="14496" y="-115514" z="-3396" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="14929" y="-111182" z="-3384" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="14999" y="-114519" z="-3321" heading="23577" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="15217" y="-116877" z="-3232" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="15937" y="-118260" z="-3248" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="16427" y="-114895" z="-3168" heading="56795" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="16795" y="-113951" z="-3115" heading="65166" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20340" x="17089" y="-114993" z="-3160" heading="0" respawnDelay="68" /> <!-- Slave Skeleton -->
-		<npc id="20341" x="20844" y="-108155" z="-3076" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="20988" y="-110176" z="-3352" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21120" y="-107722" z="-3076" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21250" y="-109529" z="-3292" heading="6800" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21290" y="-108382" z="-3056" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21292" y="-107611" z="-3088" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21478" y="-108341" z="-3016" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21675" y="-120434" z="-3289" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21740" y="-110558" z="-3340" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21753" y="-107511" z="-3068" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="21897" y="-107729" z="-3084" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="22031" y="-117770" z="-3292" heading="54461" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="22138" y="-107994" z="-3072" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="22459" y="-118984" z="-3332" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="22543" y="-120069" z="-3292" heading="45209" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="23640" y="-116010" z="-3412" heading="49889" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20341" x="23642" y="-118462" z="-3428" heading="0" respawnDelay="68" /> <!-- Undead Slave -->
-		<npc id="20368" x="12962" y="-110450" z="-3481" heading="0" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="13488" y="-110252" z="-3484" heading="0" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="14559" y="-110648" z="-3346" heading="62633" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="14868" y="-114733" z="-3320" heading="0" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="14929" y="-111538" z="-3384" heading="0" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="15000" y="-115692" z="-3396" heading="0" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="15003" y="-114806" z="-3321" heading="48933" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="16445" y="-113970" z="-3115" heading="33070" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="16723" y="-109699" z="-3040" heading="63760" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="16776" y="-109270" z="-3040" heading="14604" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="17120" y="-114809" z="-3117" heading="0" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="17332" y="-114481" z="-3104" heading="60503" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="18710" y="-113141" z="-3280" heading="0" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20368" x="19070" y="-113690" z="-3236" heading="0" respawnDelay="68" /> <!-- Grave Keeper -->
-		<npc id="20374" x="23393" y="-111610" z="-3343" heading="0" respawnDelay="68" /> <!-- Baranka's Guard -->
-		<npc id="20374" x="23455" y="-110455" z="-3384" heading="0" respawnDelay="68" /> <!-- Baranka's Guard -->
-		<npc id="20374" x="23756" y="-110277" z="-3384" heading="0" respawnDelay="68" /> <!-- Baranka's Guard -->
-		<npc id="20375" x="23212" y="-111605" z="-3339" heading="10753" respawnDelay="68" /> <!-- Baranka's Escort -->
-		<npc id="20375" x="23354" y="-110633" z="-3384" heading="0" respawnDelay="68" /> <!-- Baranka's Escort -->
-		<npc id="20375" x="23354" y="-110277" z="-3384" heading="0" respawnDelay="68" /> <!-- Baranka's Escort -->
-		<npc id="20415" x="16007" y="-112618" z="-3138" heading="17217" respawnDelay="68" /> <!-- Scarlet Salamander -->
-		<npc id="20415" x="16409" y="-112974" z="-3260" heading="0" respawnDelay="68" /> <!-- Scarlet Salamander -->
-		<npc id="20415" x="16725" y="-112156" z="-3138" heading="5062" respawnDelay="68" /> <!-- Scarlet Salamander -->
-		<npc id="20415" x="17359" y="-112670" z="-3138" heading="54975" respawnDelay="68" /> <!-- Scarlet Salamander -->
-		<npc id="20415" x="21100" y="-115860" z="-3292" heading="60856" respawnDelay="68" /> <!-- Scarlet Salamander -->
-		<npc id="20416" x="16197" y="-112312" z="-3188" heading="0" respawnDelay="68" /> <!-- Scarlet Salamander Elder -->
-		<npc id="20416" x="16595" y="-112612" z="-3196" heading="0" respawnDelay="68" /> <!-- Scarlet Salamander Elder -->
-		<npc id="20416" x="16610" y="-112974" z="-3260" heading="0" respawnDelay="68" /> <!-- Scarlet Salamander Elder -->
-		<npc id="20416" x="17137" y="-112208" z="-3138" heading="21557" respawnDelay="68" /> <!-- Scarlet Salamander Elder -->
-		<npc id="20416" x="21452" y="-116219" z="-3344" heading="0" respawnDelay="68" /> <!-- Scarlet Salamander Elder -->
-		<npc id="20416" x="21754" y="-116041" z="-3344" heading="0" respawnDelay="68" /> <!-- Scarlet Salamander Elder -->
-		<npc id="20427" x="12884" y="-110252" z="-3484" heading="0" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20427" x="13189" y="-110847" z="-3481" heading="0" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20427" x="13982" y="-110800" z="-3392" heading="0" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20427" x="14828" y="-111716" z="-3384" heading="0" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20427" x="14972" y="-115184" z="-3321" heading="51549" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20427" x="15009" y="-115656" z="-3321" heading="31329" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20427" x="16184" y="-113944" z="-3115" heading="36262" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20427" x="16675" y="-114896" z="-3135" heading="30906" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20427" x="17282" y="-115023" z="-3115" heading="41364" respawnDelay="68" /> <!-- Evil Eye Watcher -->
-		<npc id="20429" x="16245" y="-120101" z="-3200" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="16447" y="-119745" z="-3200" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="16518" y="-109108" z="-3080" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="16707" y="-110038" z="-3025" heading="31120" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="17067" y="-120575" z="-3196" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="18481" y="-120614" z="-3144" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="18535" y="-112800" z="-3228" heading="18617" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="18880" y="-113700" z="-3280" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="19074" y="-119079" z="-3200" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="19358" y="-120406" z="-3160" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20429" x="19646" y="-119469" z="-3161" heading="0" respawnDelay="68" /> <!-- Evil Eye Lookout -->
-		<npc id="20487" x="17255" y="-116711" z="-3160" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman -->
-		<npc id="20487" x="18324" y="-109831" z="-3044" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman -->
-		<npc id="20487" x="18383" y="-108269" z="-3040" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman -->
-		<npc id="20487" x="19055" y="-117646" z="-3176" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman -->
-		<npc id="20487" x="19649" y="-111558" z="-3268" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman -->
-		<npc id="20487" x="19930" y="-113323" z="-3272" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman -->
-		<npc id="20487" x="20227" y="-112141" z="-3232" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman -->
-		<npc id="20488" x="18182" y="-108269" z="-3040" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman Hunter -->
-		<npc id="20488" x="18381" y="-108642" z="-3040" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman Hunter -->
-		<npc id="20488" x="18557" y="-109839" z="-3072" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman Hunter -->
-		<npc id="20488" x="19225" y="-107812" z="-3040" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman Hunter -->
-		<npc id="20488" x="19548" y="-111380" z="-3268" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman Hunter -->
-		<npc id="20488" x="19807" y="-112142" z="-3272" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman Hunter -->
-		<npc id="20488" x="19859" y="-113077" z="-3228" heading="8887" respawnDelay="68" /> <!-- Kuruka Ratman Hunter -->
-		<npc id="20488" x="19881" y="-110684" z="-3328" heading="0" respawnDelay="68" /> <!-- Kuruka Ratman Hunter -->
-		<npc id="20489" x="18213" y="-120374" z="-3192" heading="0" respawnDelay="68" /> <!-- Quicksilver Beast -->
-		<npc id="20489" x="18527" y="-112537" z="-3228" heading="64838" respawnDelay="68" /> <!-- Quicksilver Beast -->
-		<npc id="20489" x="19283" y="-113344" z="-3280" heading="0" respawnDelay="68" /> <!-- Quicksilver Beast -->
-		<npc id="20489" x="19330" y="-117987" z="-3136" heading="0" respawnDelay="68" /> <!-- Quicksilver Beast -->
-		<npc id="20489" x="19446" y="-111982" z="-3233" heading="0" respawnDelay="68" /> <!-- Quicksilver Beast -->
-		<npc id="20489" x="19753" y="-113304" z="-3228" heading="50373" respawnDelay="68" /> <!-- Quicksilver Beast -->
-		<npc id="20489" x="19908" y="-112676" z="-3272" heading="0" respawnDelay="68" /> <!-- Quicksilver Beast -->
-		<npc id="20491" x="14491" y="-109929" z="-3416" heading="0" respawnDelay="68" /> <!-- Crypt Horror -->
-		<npc id="20491" x="16418" y="-109286" z="-3080" heading="0" respawnDelay="68" /> <!-- Crypt Horror -->
-		<npc id="20491" x="16485" y="-110226" z="-3034" heading="62892" respawnDelay="68" /> <!-- Crypt Horror -->
-		<npc id="20491" x="16707" y="-110678" z="-3044" heading="0" respawnDelay="68" /> <!-- Crypt Horror -->
-		<npc id="20491" x="18225" y="-108440" z="-3040" heading="0" respawnDelay="68" /> <!-- Crypt Horror -->
-		<npc id="20491" x="18423" y="-110024" z="-3040" heading="0" respawnDelay="68" /> <!-- Crypt Horror -->
-		<npc id="20491" x="20546" y="-115050" z="-3292" heading="21087" respawnDelay="68" /> <!-- Crypt Horror -->
-		<npc id="20542" x="19171" y="-107435" z="-3040" heading="31668" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="20818" y="-107900" z="-3076" heading="0" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="20849" y="-108087" z="-3008" heading="61567" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="20984" y="-109827" z="-3328" heading="0" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="21182" y="-108448" z="-3003" heading="0" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="21324" y="-110922" z="-3292" heading="59263" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="21451" y="-107689" z="-3068" heading="0" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="21635" y="-108172" z="-3072" heading="0" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="21696" y="-107729" z="-3084" heading="0" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="21711" y="-108400" z="-3000" heading="0" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20542" x="21740" y="-110914" z="-3340" heading="0" respawnDelay="68" /> <!-- Skeleton Longbowman -->
-		<npc id="20543" x="21290" y="-111310" z="-3288" heading="0" respawnDelay="68" /> <!-- Ghost -->
-		<npc id="20543" x="22041" y="-120251" z="-3292" heading="35891" respawnDelay="68" /> <!-- Ghost -->
-		<npc id="20543" x="22080" y="-112159" z="-3300" heading="0" respawnDelay="68" /> <!-- Ghost -->
-		<npc id="20543" x="22474" y="-112201" z="-3339" heading="52079" respawnDelay="68" /> <!-- Ghost -->
-		<npc id="20543" x="23765" y="-115560" z="-3398" heading="16510" respawnDelay="68" /> <!-- Ghost -->
-		<npc id="20543" x="23795" y="-114718" z="-3412" heading="15301" respawnDelay="68" /> <!-- Ghost -->
-		<npc id="20778" x="11530" y="-107034" z="-3504" heading="28915" respawnDelay="180" /> <!-- Ragna Orc Overlord -->
-		<npc id="20778" x="11777" y="-106414" z="-3544" heading="19074" respawnDelay="180" /> <!-- Ragna Orc Overlord -->
-		<npc id="20779" x="11424" y="-106324" z="-3544" heading="32398" respawnDelay="180" /> <!-- Ragna Orc Seer -->
-		<npc id="20779" x="11474" y="-105852" z="-3552" heading="723" respawnDelay="180" /> <!-- Ragna Orc Seer -->
-		<npc id="27041" x="16576" y="-118592" z="-760" heading="0" respawnDelay="300" /> <!-- Baranka's Messenger -->
-		<npc id="27042" x="16447" y="-118523" z="-768" heading="0" respawnDelay="20" /> <!-- Orc Escort -->
-		<npc id="27042" x="16519" y="-118510" z="-768" heading="0" respawnDelay="20" /> <!-- Orc Escort -->
-		<npc id="27042" x="16582" y="-118600" z="-760" heading="0" respawnDelay="20" /> <!-- Orc Escort -->
-		<npc id="27042" x="16591" y="-118669" z="-752" heading="0" respawnDelay="20" /> <!-- Orc Escort -->
-		<npc id="27133" x="16156" y="-119917" z="-3168" heading="0" respawnDelay="180" /> <!-- Evil Eye Lord -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="rion_t20_14_001">
+		<territories>
+			<territory name="rion_t20_14_001" minZ="-3388" maxZ="-2388">
+				<node x="396" y="-127640" />
+				<node x="3136" y="-126500" />
+				<node x="3464" y="-120532" />
+				<node x="1040" y="-119436" />
+				<node x="364" y="-119688" />
+			</territory>
+		</territories>
+		<npc id="20143" count="5" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="8" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="8" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t20_14_002">
+		<territories>
+			<territory name="rion_t20_14_002" minZ="-3336" maxZ="-2086">
+				<node x="3260" y="-127148" />
+				<node x="6500" y="-128716" />
+				<node x="9140" y="-125308" />
+				<node x="3532" y="-122676" />
+			</territory>
+		</territories>
+		<npc id="20143" count="6" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="7" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="6" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t20_14_003">
+		<territories>
+			<territory name="rion_t20_14_003" minZ="-2820" maxZ="-1420">
+				<node x="3768" y="-122744" />
+				<node x="9164" y="-125284" />
+				<node x="11372" y="-123208" />
+				<node x="9132" y="-121264" />
+				<node x="5784" y="-119992" />
+				<node x="3812" y="-121060" />
+			</territory>
+		</territories>
+		<npc id="20143" count="8" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="8" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="6" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t20_14_004">
+		<territories>
+			<territory name="rion_t20_14_004" minZ="-3136" maxZ="-1886">
+				<node x="6476" y="-130768" />
+				<node x="10388" y="-130972" />
+				<node x="9324" y="-125580" />
+				<node x="6416" y="-128988" />
+			</territory>
+		</territories>
+		<npc id="20143" count="4" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="4" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="4" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t20_14_005">
+		<territories>
+			<territory name="rion_t20_14_005" minZ="-2212" maxZ="-962">
+				<node x="10512" y="-130884" />
+				<node x="14492" y="-130944" />
+				<node x="15164" y="-129820" />
+				<node x="14308" y="-126832" />
+				<node x="9644" y="-126112" />
+			</territory>
+		</territories>
+		<npc id="20428" count="5" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="5" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="6" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_14_006">
+		<territories>
+			<territory name="rion_t20_14_006" minZ="-2168" maxZ="-1068">
+				<node x="9684" y="-125988" />
+				<node x="14280" y="-126724" />
+				<node x="15332" y="-125616" />
+				<node x="15048" y="-124416" />
+				<node x="11956" y="-122892" />
+			</territory>
+		</territories>
+		<npc id="20428" count="5" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="3" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="5" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_14_007">
+		<territories>
+			<territory name="rion_t20_14_007" minZ="-3528" maxZ="-2828">
+				<node x="2180" y="-130896" />
+				<node x="6468" y="-130892" />
+				<node x="6424" y="-128680" />
+				<node x="3076" y="-127080" />
+			</territory>
+		</territories>
+		<npc id="20143" count="2" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="2" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="2" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t20_14_008">
+		<territories>
+			<territory name="rion_t20_14_008" minZ="-1832" maxZ="-1432">
+				<node x="18568" y="-130976" />
+				<node x="22048" y="-130984" />
+				<node x="22664" y="-129468" />
+				<node x="21004" y="-128996" />
+				<node x="19348" y="-129676" />
+			</territory>
+		</territories>
+		<npc id="20474" count="2" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="1" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_009">
+		<territories>
+			<territory name="rion_t20_14_009" minZ="-1220" maxZ="-320">
+				<node x="21076" y="-127600" />
+				<node x="22588" y="-126736" />
+				<node x="21972" y="-125600" />
+				<node x="20856" y="-125340" />
+				<node x="20536" y="-127424" />
+			</territory>
+		</territories>
+		<npc id="20474" count="2" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_14_010">
+		<territories>
+			<territory name="rion_t20_14_010" minZ="-956" maxZ="-406">
+				<node x="25712" y="-128236" />
+				<node x="28256" y="-126992" />
+				<node x="29276" y="-124396" />
+				<node x="24072" y="-121376" />
+				<node x="22096" y="-123184" />
+				<node x="23316" y="-126552" />
+			</territory>
+		</territories>
+		<npc id="20474" count="5" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="5" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="5" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+		<npc id="20478" count="5" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_011">
+		<territories>
+			<territory name="rion_t20_14_011" minZ="-972" maxZ="-372">
+				<node x="19028" y="-120460" />
+				<node x="22100" y="-122932" />
+				<node x="24024" y="-121356" />
+				<node x="21668" y="-120008" />
+			</territory>
+		</territories>
+		<npc id="20474" count="1" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="2" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+		<npc id="20478" count="1" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_012">
+		<territories>
+			<territory name="rion_t20_14_012" minZ="-2112" maxZ="-1462">
+				<node x="5440" y="-118744" />
+				<node x="10000" y="-120784" />
+				<node x="10892" y="-119492" />
+				<node x="8424" y="-115948" />
+			</territory>
+		</territories>
+		<npc id="20333" count="3" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="3" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="3" respawnTime="15sec" /> <!-- Kasha Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_013">
+		<territories>
+			<territory name="rion_t20_14_013" minZ="-2800" maxZ="-1900">
+				<node x="3960" y="-119404" />
+				<node x="5296" y="-118632" />
+				<node x="6308" y="-117660" />
+				<node x="3544" y="-115664" />
+				<node x="360" y="-116448" />
+				<node x="324" y="-118324" />
+			</territory>
+		</territories>
+		<npc id="20333" count="3" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="3" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="3" respawnTime="15sec" /> <!-- Kasha Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_014">
+		<territories>
+			<territory name="rion_t20_14_014" minZ="-2244" maxZ="-1594">
+				<node x="6244" y="-117420" />
+				<node x="8212" y="-115348" />
+				<node x="6920" y="-113100" />
+				<node x="4028" y="-112808" />
+				<node x="4144" y="-115688" />
+			</territory>
+		</territories>
+		<npc id="20428" count="3" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="2" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_14_015">
+		<territories>
+			<territory name="rion_t20_14_015" minZ="-2420" maxZ="-1620">
+				<node x="3036" y="-112136" />
+				<node x="6820" y="-112956" />
+				<node x="7980" y="-108752" />
+				<node x="6208" y="-106892" />
+			</territory>
+		</territories>
+		<npc id="20428" count="3" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="5" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_14_016">
+		<territories>
+			<territory name="rion_t20_14_016" minZ="-2812" maxZ="-2262">
+				<node x="160" y="-111692" />
+				<node x="1300" y="-111912" />
+				<node x="3060" y="-109708" />
+				<node x="208" y="-107904" />
+			</territory>
+		</territories>
+		<npc id="20364" count="2" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="2" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_017">
+		<territories>
+			<territory name="rion_t20_14_017" minZ="-2904" maxZ="-2104">
+				<node x="248" y="-107680" />
+				<node x="3112" y="-109648" />
+				<node x="5788" y="-106140" />
+				<node x="3432" y="-103096" />
+				<node x="200" y="-103140" />
+			</territory>
+		</territories>
+		<npc id="20364" count="3" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="oren_t20_14_018">
+		<territories>
+			<territory name="oren_t20_14_018" minZ="-2784" maxZ="-1684">
+				<node x="5792" y="-105892" />
+				<node x="8680" y="-105600" />
+				<node x="8220" y="-102876" />
+				<node x="6712" y="-100884" />
+				<node x="3580" y="-100228" />
+				<node x="3424" y="-103024" />
+			</territory>
+		</territories>
+		<npc id="20364" count="3" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_019">
+		<territories>
+			<territory name="rion_t20_14_019" minZ="-2356" maxZ="-1556">
+				<node x="324" y="-102876" />
+				<node x="3308" y="-102828" />
+				<node x="3512" y="-98596" />
+				<node x="280" y="-98572" />
+			</territory>
+		</territories>
+		<npc id="20364" count="4" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="4" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="4" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_020">
+		<territories>
+			<territory name="rion_t20_14_020" minZ="-2160" maxZ="-1560">
+				<node x="3528" y="-100132" />
+				<node x="6596" y="-100808" />
+				<node x="6180" y="-98504" />
+				<node x="3524" y="-98560" />
+			</territory>
+		</territories>
+		<npc id="20364" count="1" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="1" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="1" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_021">
+		<territories>
+			<territory name="rion_t20_14_021" minZ="-2524" maxZ="-1624">
+				<node x="8660" y="-102272" />
+				<node x="10332" y="-101652" />
+				<node x="10292" y="-98612" />
+				<node x="6776" y="-98572" />
+				<node x="7036" y="-100520" />
+			</territory>
+		</territories>
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+		<npc id="20478" count="3" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_022">
+		<territories>
+			<territory name="rion_t20_14_022" minZ="-972" maxZ="-372">
+				<node x="18124" y="-107836" />
+				<node x="23196" y="-107916" />
+				<node x="24344" y="-104288" />
+				<node x="20696" y="-103472" />
+				<node x="18488" y="-105008" />
+			</territory>
+		</territories>
+		<npc id="20479" count="5" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="5" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+		<npc id="20478" count="5" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_023">
+		<territories>
+			<territory name="rion_t20_14_023" minZ="-808" maxZ="-158">
+				<node x="16924" y="-107292" />
+				<node x="18004" y="-107772" />
+				<node x="18340" y="-104844" />
+				<node x="16056" y="-104476" />
+				<node x="15676" y="-105520" />
+			</territory>
+		</territories>
+		<npc id="20474" count="2" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_14_024">
+		<territories>
+			<territory name="rion_t20_14_024" minZ="-832" maxZ="-432">
+				<node x="24164" y="-102876" />
+				<node x="25368" y="-101864" />
+				<node x="25196" y="-100356" />
+				<node x="23880" y="-102024" />
+			</territory>
+		</territories>
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_025">
+		<territories>
+			<territory name="rion_t20_14_025" minZ="-2920" maxZ="-2370">
+				<node x="6044" y="-126916" />
+				<node x="7228" y="-125940" />
+				<node x="6492" y="-124424" />
+				<node x="4404" y="-124716" />
+			</territory>
+		</territories>
+		<npc id="20364" count="3" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+	</spawn>
+	<spawn name="rion_t20_14_026">
+		<territories>
+			<territory name="rion_t20_14_026" minZ="-1996" maxZ="-1146">
+				<node x="11340" y="-130252" />
+				<node x="13368" y="-130292" />
+				<node x="12416" y="-127672" />
+				<node x="10532" y="-127992" />
+			</territory>
+		</territories>
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_027">
+		<territories>
+			<territory name="rion_t20_14_027" minZ="-2812" maxZ="-2312">
+				<node x="1660" y="-107844" />
+				<node x="3432" y="-106452" />
+				<node x="1860" y="-104116" />
+				<node x="704" y="-105932" />
+			</territory>
+		</territories>
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_028">
+		<territories>
+			<territory name="rion_t20_14_028" minZ="-2732" maxZ="-1982">
+				<node x="5064" y="-104412" />
+				<node x="7412" y="-104164" />
+				<node x="5524" y="-101616" />
+				<node x="3904" y="-102704" />
+			</territory>
+		</territories>
+		<npc id="20478" count="3" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_029">
+		<territories>
+			<territory name="rion_t20_14_029" minZ="-2104" maxZ="-1704">
+				<node x="1004" y="-101520" />
+				<node x="2520" y="-102348" />
+				<node x="3072" y="-100176" />
+				<node x="1820" y="-99376" />
+			</territory>
+		</territories>
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_030">
+		<territories>
+			<territory name="rion_t20_15_030" minZ="-856" maxZ="-556">
+				<node x="20300" y="-106320" />
+				<node x="21684" y="-106692" />
+				<node x="22656" y="-106144" />
+				<node x="22760" y="-105172" />
+				<node x="21744" y="-104144" />
+				<node x="20380" y="-104624" />
+				<node x="19956" y="-105648" />
+			</territory>
+		</territories>
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_14_031">
+		<territories>
+			<territory name="rion_t20_14_031" minZ="-892" maxZ="-592">
+				<node x="24384" y="-124680" />
+				<node x="25044" y="-126792" />
+				<node x="26576" y="-126544" />
+				<node x="27584" y="-125232" />
+				<node x="26704" y="-123556" />
+				<node x="24848" y="-122724" />
+			</territory>
+		</territories>
+		<npc id="20479" count="1" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20478" count="2" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="orc_dungeon010">
+		<npc id="20415" x="16800" y="-112736" z="-3200" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander -->
+		<npc id="20416" x="16560" y="-112656" z="-3200" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander Elder -->
+		<npc id="20416" x="16576" y="-112864" z="-3200" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander Elder -->
+	</spawn>
+	<spawn name="orc_dungeon020">
+		<npc id="20415" x="15904" y="-112544" z="-3160" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander -->
+		<npc id="20415" x="16032" y="-112704" z="-3160" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander -->
+		<npc id="20416" x="16032" y="-112240" z="-3160" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander Elder -->
+	</spawn>
+	<spawn name="orc_dungeon030">
+		<npc id="20415" x="17264" y="-112240" z="-3160" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander -->
+		<npc id="20416" x="17040" y="-112000" z="-3136" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander Elder -->
+		<npc id="20415" x="16800" y="-112224" z="-3160" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander -->
+		<npc id="20416" x="16272" y="-112192" z="-3136" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander Elder -->
+		<npc id="20415" x="16544" y="-111856" z="-3160" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Scarlet Salamander -->
+		<npc id="20340" x="16592" y="-112048" z="-3136" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="17056" y="-112160" z="-3136" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+	</spawn>
+	<spawn name="orc_dungeon040">
+		<npc id="20340" x="18416" y="-112448" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="18784" y="-112400" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="18592" y="-111936" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="18912" y="-113328" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="19728" y="-112016" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20427" x="19312" y="-113536" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20427" x="19552" y="-113200" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20429" x="19856" y="-112944" z="-3200" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20427" x="20032" y="-112480" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20427" x="19808" y="-111408" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20341" x="18672" y="-112800" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+		<npc id="20341" x="19120" y="-111520" z="-3232" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+	</spawn>
+	<spawn name="orc_dungeon050">
+		<npc id="20429" x="20736" y="-115408" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20427" x="20768" y="-114768" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20429" x="21760" y="-115504" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20491" x="21536" y="-115088" z="-3282" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20491" x="21168" y="-115936" z="-3282" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20340" x="20352" y="-114608" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="20976" y="-115216" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="21760" y="-116128" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20341" x="20544" y="-115136" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+	</spawn>
+	<spawn name="orc_dungeon060">
+		<npc id="20340" x="22448" y="-118832" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20429" x="22208" y="-118560" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20429" x="22784" y="-118656" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20491" x="23440" y="-118640" z="-3282" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20341" x="23152" y="-118656" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+	</spawn>
+	<spawn name="orc_dungeon070">
+		<npc id="20340" x="22080" y="-120048" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="22432" y="-120464" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="22784" y="-119696" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="22624" y="-119648" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20491" x="22688" y="-120016" z="-3282" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20491" x="23280" y="-120032" z="-3282" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20491" x="23136" y="-119568" z="-3282" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20491" x="21552" y="-119904" z="-3282" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20427" x="22048" y="-119552" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20429" x="23072" y="-120272" z="-3280" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+	</spawn>
+	<spawn name="orc_dungeon080">
+		<npc id="20491" x="24048" y="-114080" z="-3388" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20491" x="23312" y="-115360" z="-3408" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20491" x="23776" y="-116016" z="-3408" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20429" x="23168" y="-115840" z="-3408" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20427" x="24016" y="-115136" z="-3408" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20427" x="23952" y="-114592" z="-3408" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20429" x="23312" y="-114432" z="-3408" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20341" x="23488" y="-114848" z="-3416" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+		<npc id="20341" x="23792" y="-115568" z="-3401" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+	</spawn>
+	<spawn name="orc_dungeon090">
+		<npc id="20340" x="21264" y="-109568" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="20912" y="-109616" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="21408" y="-109360" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="21008" y="-110192" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="21728" y="-110224" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="21056" y="-110848" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="21600" y="-110736" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="21504" y="-111536" z="-3296" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="21056" y="-110640" z="-3280" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+	</spawn>
+	<spawn name="orc_dungeon100">
+		<npc id="20340" x="23136" y="-110800" z="-3344" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="23312" y="-110784" z="-3344" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="23520" y="-110800" z="-3344" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20487" x="24016" y="-109376" z="-3344" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman -->
+		<npc id="20487" x="23136" y="-109824" z="-3344" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman -->
+		<npc id="20340" x="23968" y="-109920" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20340" x="23520" y="-109808" z="-3344" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20491" x="23616" y="-110416" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Crypt Horror -->
+		<npc id="20340" x="23536" y="-109504" z="-3344" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Slave Skeleton -->
+		<npc id="20375" x="23408" y="-108640" z="-3336" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Baranka's Escort -->
+		<npc id="20375" x="23728" y="-108624" z="-3336" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Baranka's Escort -->
+		<npc id="20375" x="23712" y="-108848" z="-3336" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Baranka's Escort -->
+		<npc id="20374" x="23472" y="-108848" z="-3336" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Baranka's Guard -->
+		<npc id="20374" x="23552" y="-109008" z="-3336" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Baranka's Guard -->
+		<npc id="20488" x="24080" y="-110336" z="-3344" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman Hunter -->
+	</spawn>
+	<spawn name="orc_dungeon110">
+		<npc id="20329" x="18448" y="-107888" z="-3056" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Ghost Guardian -->
+		<npc id="20329" x="18656" y="-107616" z="-3056" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Ghost Guardian -->
+		<npc id="20329" x="18848" y="-107744" z="-3056" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Ghost Guardian -->
+		<npc id="20329" x="18256" y="-107584" z="-3056" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Ghost Guardian -->
+		<npc id="20329" x="19024" y="-107920" z="-3028" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Ghost Guardian -->
+		<npc id="20329" x="18688" y="-107248" z="-3037" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Ghost Guardian -->
+		<npc id="20329" x="18080" y="-108112" z="-3037" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Ghost Guardian -->
+	</spawn>
+	<spawn name="orc_dungeon120">
+		<npc id="20368" x="18640" y="-109968" z="-3030" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Grave Keeper -->
+		<npc id="20368" x="18896" y="-109488" z="-3020" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Grave Keeper -->
+		<npc id="20368" x="18224" y="-109488" z="-3030" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Grave Keeper -->
+		<npc id="20368" x="18608" y="-109616" z="-3030" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Grave Keeper -->
+		<npc id="20368" x="18512" y="-109200" z="-3030" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Grave Keeper -->
+	</spawn>
+	<spawn name="orc_dungeon130">
+		<npc id="20487" x="16400" y="-108416" z="-3024" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman -->
+		<npc id="20487" x="16640" y="-108304" z="-3040" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman -->
+		<npc id="20487" x="16896" y="-108432" z="-3040" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman -->
+		<npc id="20487" x="16624" y="-108736" z="-3040" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman -->
+		<npc id="20488" x="16320" y="-108688" z="-3040" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman Hunter -->
+		<npc id="20488" x="16464" y="-109008" z="-3040" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman Hunter -->
+	</spawn>
+	<spawn name="orc_dungeon140">
+		<npc id="20487" x="14400" y="-109792" z="-3430" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman -->
+		<npc id="20488" x="14688" y="-109856" z="-3360" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman Hunter -->
+	</spawn>
+	<spawn name="orc_dungeon150">
+		<npc id="20488" x="13056" y="-110064" z="-3440" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman Hunter -->
+		<npc id="20488" x="13088" y="-109680" z="-3424" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Kuruka Ratman Hunter -->
+		<npc id="20489" x="13600" y="-110016" z="-3456" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Quicksilver Beast -->
+		<npc id="20489" x="13696" y="-109584" z="-3456" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Quicksilver Beast -->
+		<npc id="20489" x="13360" y="-109520" z="-3456" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Quicksilver Beast -->
+	</spawn>
+	<spawn name="orc_dungeon160">
+		<npc id="20489" x="14960" y="-110864" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Quicksilver Beast -->
+	</spawn>
+	<spawn name="orc_dungeon170">
+		<npc id="20489" x="14960" y="-114032" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Quicksilver Beast -->
+		<npc id="20489" x="14960" y="-114560" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Quicksilver Beast -->
+	</spawn>
+	<spawn name="orc_dungeon180">
+		<npc id="20341" x="15200" y="-115792" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+		<npc id="20341" x="15072" y="-115520" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+		<npc id="20341" x="14608" y="-115536" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+		<npc id="20341" x="14784" y="-115792" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+		<npc id="20341" x="14864" y="-115392" z="-3328" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Undead Slave -->
+	</spawn>
+	<spawn name="orc_dungeon190">
+		<npc id="20489" x="15888" y="-116736" z="-3184" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Quicksilver Beast -->
+		<npc id="20489" x="16000" y="-116992" z="-3184" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Quicksilver Beast -->
+	</spawn>
+	<spawn name="orc_dungeon200">
+		<npc id="20429" x="16176" y="-119504" z="-3152" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20429" x="16272" y="-119232" z="-3152" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20427" x="16000" y="-119184" z="-3152" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+	</spawn>
+	<spawn name="orc_dungeon210">
+		<npc id="20427" x="18896" y="-120384" z="-3152" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20429" x="18624" y="-120256" z="-3152" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+		<npc id="20427" x="18544" y="-120528" z="-3136" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Watcher -->
+		<npc id="20429" x="18352" y="-120384" z="-3152" heading="0" respawnTime="30sec" respawnRandom="15sec" /> <!-- Evil Eye Lookout -->
+	</spawn>
+	<spawn name="quest_t20_14_777">
+		<npc id="27041" x="16576" y="-118592" z="-768" heading="0" respawnTime="300sec" /> <!-- Baranka's Messenger -->
+	</spawn>
+	<spawn name="quest_030919_20_14_001">
+		<territories>
+			<territory name="quest_030919_20_14_001" minZ="-3624" maxZ="-3024">
+				<node x="10900" y="-108040" />
+				<node x="12392" y="-107080" />
+				<node x="12524" y="-106076" />
+				<node x="11524" y="-105636" />
+				<node x="10536" y="-106760" />
+			</territory>
+		</territories>
+		<npc id="20778" count="2" respawnTime="180sec" /> <!-- Ragna Orc Overlord -->
+		<npc id="20779" count="2" respawnTime="180sec" /> <!-- Ragna Orc Seer -->
+	</spawn>
+	<spawn name="quest_030919_20_14_002">
+		<territories>
+			<territory name="quest_030919_20_14_002" minZ="-3196" maxZ="-2996">
+				<node x="16150" y="-119917" />
+				<node x="16612" y="-119812" />
+				<node x="16429" y="-119166" />
+				<node x="15966" y="-119324" />
+			</territory>
+		</territories>
+		<npc id="27133" count="1" respawnTime="180sec" /> <!-- Evil Eye Lord -->
 	</spawn>
 </list>

@@ -26,13 +26,13 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Teleport Device AI.
+ * This class handles the artificial intelligence for the {@code ConquestTeleportDevice}.<br>
+ * It manages how players interact with teleportation devices within conquest areas.
  * @author CostyKiller
  */
 public class ConquestTeleportDevice extends Script
 {
-	// NPCs
-	// private static final int DEVICE1 = 34596; // Teleport Device 1
+	// Teleport Device 1.
 	private static final int DEVICE2 = 34597; // Teleport Device 2
 	
 	// Locations
@@ -45,12 +45,25 @@ public class ConquestTeleportDevice extends Script
 		new Location(-24036, -220963, -3511) // Eigis Seat
 	};
 	
+	/**
+	 * Private constructor for the {@code ConquestTeleportDevice} class.<br>
+	 * This constructor initializes the required talk IDs.<br>
+	 * It registers {@code DEVICE2} as a valid talk ID.
+	 */
 	private ConquestTeleportDevice()
 	{
 		addTalkId(DEVICE2);
 		addFirstTalkId(DEVICE2);
 	}
 	
+	/**
+	 * Handles specific events for the teleport device.<br>
+	 * It teleports a {@code Player} to different locations based on the provided event string.
+	 * @param event The name of the event to trigger, such as "goHunting1".
+	 * @param npc The {@code Npc} entity that triggered the event.
+	 * @param player The {@code Player} who will be teleported.
+	 * @return A {@code null} value or an HTML string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -87,6 +100,14 @@ public class ConquestTeleportDevice extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is a specific teleport device.<br>
+	 * If it matches, it returns the corresponding HTML file path.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} containing the HTML filename or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -98,6 +119,11 @@ public class ConquestTeleportDevice extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ConquestTeleportDevice} class.<br>
+	 * It initializes a new instance of the script to start the application.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new ConquestTeleportDevice();

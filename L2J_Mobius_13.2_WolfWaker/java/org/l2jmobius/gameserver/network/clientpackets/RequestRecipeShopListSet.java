@@ -27,13 +27,13 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.data.holders.RecipeHolder;
 import org.l2jmobius.gameserver.data.xml.ItemData;
 import org.l2jmobius.gameserver.data.xml.RecipeData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -42,7 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.RecipeShopMsg;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
- * RequestRecipeShopListSet client packet class.
+ * This class handles the client request to set or update a list of recipes in a shop.<br>
+ * It allows the client to synchronize specific recipe data with the server's shop state.
  */
 public class RequestRecipeShopListSet extends ClientPacket
 {
@@ -54,7 +55,8 @@ public class RequestRecipeShopListSet extends ClientPacket
 	protected void readImpl()
 	{
 		final int count = readInt();
-		if ((count <= 0) || (count > PlayerConfig.MAX_ITEM_IN_PACKET) || ((count * BATCH_LENGTH) != remaining()))
+		// A manufacture shop lists up to 10 recipes.
+		if ((count <= 0) || (count > 10) || ((count * BATCH_LENGTH) != remaining()))
 		{
 			return;
 		}
@@ -117,6 +119,7 @@ public class RequestRecipeShopListSet extends ClientPacket
 			return;
 		}
 		
+		final RecipeBook recipeBook = player.getRecipeBook();
 		for (Entry<Integer, Long> item : _manufactureRecipes.entrySet())
 		{
 			final int recipeId = item.getKey();
@@ -134,7 +137,7 @@ public class RequestRecipeShopListSet extends ClientPacket
 				return;
 			}
 			
-			if (!player.hasRecipeList(recipe.getId()))
+			if (!recipeBook.has(recipe.getId()))
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! " + player + " of account " + player.getAccountName() + " tried to set recipe which he does not have.", GeneralConfig.DEFAULT_PUNISH);
 				return;
@@ -147,9 +150,9 @@ public class RequestRecipeShopListSet extends ClientPacket
 			}
 		}
 		
-		player.setManufactureItems(_manufactureRecipes);
+		recipeBook.setShopItems(_manufactureRecipes);
 		
-		player.setStoreName(!player.hasManufactureShop() ? "" : player.getStoreName());
+		player.setStoreName(!recipeBook.hasShop() ? "" : player.getStoreName());
 		player.setPrivateStoreType(PrivateStoreType.MANUFACTURE);
 		player.sitDown();
 		player.broadcastUserInfo();

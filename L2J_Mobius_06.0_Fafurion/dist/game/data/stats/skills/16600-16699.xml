@@ -576,7 +576,7 @@
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>12</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">

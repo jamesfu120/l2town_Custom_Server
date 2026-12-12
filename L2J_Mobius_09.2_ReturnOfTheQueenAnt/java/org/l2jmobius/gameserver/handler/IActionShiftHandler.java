@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 
+/**
+ * Handles the logic for shifting actions between different entities.<br>
+ * This interface is used to manage how {@code Player} or {@code WorldObject} interactions are transferred.
+ */
 public interface IActionShiftHandler
 {
 	Logger LOGGER = Logger.getLogger(IActionShiftHandler.class.getName());

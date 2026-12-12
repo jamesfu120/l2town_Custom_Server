@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00351_BlackSwan;
 
@@ -30,7 +34,7 @@ import quests.Q00345_MethodToRaiseTheDead.Q00345_MethodToRaiseTheDead;
 
 /**
  * Black Swan (351)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00351_BlackSwan extends Quest
 {
@@ -83,20 +87,20 @@ public class Q00351_BlackSwan extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30916-02.htm":
-			case "30969-03.html":
+			case "captain_gosta_q0351_03.htm":
+			case "iason_haine_q0351_06.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30916-03.htm":
+			case "captain_gosta_q0351_04.htm":
 			{
 				giveItems(player, ORDER_OF_GOSTA, 1);
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30969-02.html":
+			case "iason_haine_q0351_02.html":
 			{
 				final long lizardFangCount = getQuestItemsCount(player, LIZARD_FANG);
 				if (lizardFangCount == 0)
@@ -108,11 +112,11 @@ public class Q00351_BlackSwan extends Quest
 					final long adenaBonus = (lizardFangCount >= 10) ? 3880 : 0;
 					giveAdena(player, adenaBonus + (20 * lizardFangCount), true);
 					takeItems(player, LIZARD_FANG, -1);
-					htmltext = "30969-04.html";
+					htmltext = "iason_haine_q0351_03.html";
 				}
 				break;
 			}
-			case "30969-05.html":
+			case "iason_haine_q0351_04.html":
 			{
 				final long barrelOfLeagueCount = getQuestItemsCount(player, BARREL_OF_LEAGUE);
 				if (barrelOfLeagueCount == 0)
@@ -125,16 +129,16 @@ public class Q00351_BlackSwan extends Quest
 					giveAdena(player, 3880, true);
 					takeItems(player, BARREL_OF_LEAGUE, -1);
 					qs.setCond(2);
-					htmltext = "30969-06.html";
+					htmltext = "iason_haine_q0351_05.html";
 				}
 				break;
 			}
-			case "30969-07.html":
+			case "iason_haine_q0351_07.html":
 			{
-				htmltext = (!hasQuestItems(player, BARREL_OF_LEAGUE, LIZARD_FANG)) ? event : "30969-08.html";
+				htmltext = (!hasQuestItems(player, BARREL_OF_LEAGUE, LIZARD_FANG)) ? event : "iason_haine_q0351_08.html";
 				break;
 			}
-			case "30969-09.html":
+			case "iason_haine_q0351_09.html":
 			{
 				htmltext = event;
 				qs.exitQuest(true, true);
@@ -143,38 +147,6 @@ public class Q00351_BlackSwan extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			return;
-		}
-		
-		final int random = getRandom(20);
-		if (random < 10)
-		{
-			giveItemRandomly(qs.getPlayer(), npc, LIZARD_FANG, 1, 0, 1, true);
-			if (getRandom(20) == 0)
-			{
-				giveItemRandomly(qs.getPlayer(), npc, BARREL_OF_LEAGUE, 1, 0, 1, false);
-			}
-		}
-		else if (random < 15)
-		{
-			giveItemRandomly(qs.getPlayer(), npc, LIZARD_FANG, 2, 0, 1, true);
-			if (getRandom(20) == 0)
-			{
-				giveItemRandomly(qs.getPlayer(), npc, BARREL_OF_LEAGUE, 1, 0, 1, false);
-			}
-		}
-		else if (getRandom(100) < MONSTER_DROP_CHANCES.get(npc.getId()))
-		{
-			giveItemRandomly(qs.getPlayer(), npc, BARREL_OF_LEAGUE, 1, 0, 1, true);
-		}
 	}
 	
 	@Override
@@ -189,11 +161,11 @@ public class Q00351_BlackSwan extends Quest
 			{
 				if (qs.isCreated())
 				{
-					htmltext = (player.getLevel() >= MIN_LEVEL) ? "30916-01.htm" : "30916-04.html";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "captain_gosta_q0351_02.htm" : "captain_gosta_q0351_01.html";
 				}
 				else if (qs.isStarted())
 				{
-					htmltext = "30916-05.html";
+					htmltext = "captain_gosta_q0351_05.html";
 				}
 				break;
 			}
@@ -201,7 +173,7 @@ public class Q00351_BlackSwan extends Quest
 			{
 				if (qs.isStarted())
 				{
-					htmltext = "30969-01.html";
+					htmltext = "iason_haine_q0351_01.html";
 				}
 				break;
 			}
@@ -209,12 +181,45 @@ public class Q00351_BlackSwan extends Quest
 			{
 				if (qs.isStarted() || ((qs2 != null) && qs2.isStarted()))
 				{
-					htmltext = (hasQuestItems(player, BILL_OF_IASON_HEINE)) ? "30897-01.html" : "30897-02.html";
+					htmltext = (hasQuestItems(player, BILL_OF_IASON_HEINE)) ? "head_blacksmith_roman_q0351_01.html" : "head_blacksmith_roman_q0351_02.html";
 				}
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail draws the killer alone and only while the order is carried.
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || !hasQuestItems(killer, ORDER_OF_GOSTA) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		final int random = getRandom(20);
+		if (random < 10)
+		{
+			giveItemRandomly(killer, npc, LIZARD_FANG, 1, 0, 1, true);
+			if (getRandom(20) == 0)
+			{
+				giveItemRandomly(killer, npc, BARREL_OF_LEAGUE, 1, 0, 1, false);
+			}
+		}
+		else if (random < 15)
+		{
+			giveItemRandomly(killer, npc, LIZARD_FANG, 2, 0, 1, true);
+			if (getRandom(20) == 0)
+			{
+				giveItemRandomly(killer, npc, BARREL_OF_LEAGUE, 1, 0, 1, false);
+			}
+		}
+		else if (getRandom(100) < MONSTER_DROP_CHANCES.get(npc.getId()))
+		{
+			giveItemRandomly(killer, npc, BARREL_OF_LEAGUE, 1, 0, 1, true);
+		}
 	}
 }

@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * Dragon Slayer event AI.
+ * This class handles the artificial intelligence for the {@code DragonSlayer} event.<br>
+ * It manages the behavior and logic of the boss during the encounter.
  * @author CostyKiller
  */
 public class DragonSlayer extends LongTimeEvent
@@ -55,6 +56,11 @@ public class DragonSlayer extends LongTimeEvent
 	private static final ItemHolder REWARD_22_ID_AND_QTY = new ItemHolder(80663, 1); // High-grade Dragon Weapon Pack
 	private static final ItemHolder REWARD_23_ID_AND_QTY = new ItemHolder(29907, 1); // Top-grade Dragon Weapon Pack
 	
+	/**
+	 * Private constructor for the {@code DragonSlayer} class.<br>
+	 * This constructor initializes the event with required NPC IDs.<br>
+	 * It sets up the starting NPC and talk identifiers.
+	 */
 	private DragonSlayer()
 	{
 		addStartNpc(LUNA);
@@ -62,6 +68,14 @@ public class DragonSlayer extends LongTimeEvent
 		addTalkId(LUNA);
 	}
 	
+	/**
+	 * Handles the logic for specific event triggers within the Dragon Slayer quest.<br>
+	 * It checks if a player qualifies for rewards based on their equipment and enchantment levels.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} entity interacting with the NPC.
+	 * @return A string containing the HTML text to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -180,12 +194,24 @@ public class DragonSlayer extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code DragonSlayer} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DragonSlayer();

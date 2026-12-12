@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Solomon AI.
+ * This class defines the artificial intelligence behavior for the {@code Solomon} NPC.<br>
+ * It handles the logic and actions performed by this character within the game world.
  * @author DS
  */
 public class Solomon extends Script
@@ -31,11 +32,23 @@ public class Solomon extends Script
 	// NPCs
 	private static final int SOLOMON = 32355;
 	
+	/**
+	 * Initializes a new instance of the {@code Solomon} class.<br>
+	 * This constructor registers the unique ID for the first talk script.
+	 */
 	public Solomon()
 	{
 		addFirstTalkId(SOLOMON);
 	}
 	
+	/**
+	 * Handles the initial dialogue when a {@code Player} speaks to an {@code Npc}.<br>
+	 * It returns different HTML files based on the current level of {@code HellboundEngine}.<br>
+	 * If no specific conditions are met, it falls back to the default behavior.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

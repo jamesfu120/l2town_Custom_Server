@@ -66,7 +66,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="143.17564" hpRegen="2" mp="100.48" mpRegen="0.9" />
@@ -715,7 +715,7 @@
 			<param name="MoveAroundSocial1" value="124" />
 			<param name="MoveAroundSocial2" value="124" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="4" /> <!-- rhand: Club -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -913,7 +913,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="185.38552" hpRegen="2.5" mp="116.4" mpRegen="1.2" />
@@ -946,7 +946,7 @@
 			<param name="MoveAroundSocial1" value="100" />
 			<param name="MoveAroundSocial2" value="100" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="282.57403" hpRegen="2.5" mp="166.08" mpRegen="1.2" />
@@ -2028,7 +2028,7 @@
 			<param name="MoveAroundSocial1" value="124" />
 			<param name="MoveAroundSocial2" value="124" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">

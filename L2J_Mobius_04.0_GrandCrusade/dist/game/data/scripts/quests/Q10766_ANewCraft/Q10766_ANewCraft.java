@@ -37,7 +37,7 @@ import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 /**
  * A New Craft (10766)
  * @URL https://l2wiki.com/A_New_Craft
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10766_ANewCraft extends Quest
 {
@@ -92,18 +92,33 @@ public class Q10766_ANewCraft extends Quest
 			}
 			case "33943-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33942-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33978-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				player.sendPacket(new TutorialShowHtml(npc.getObjectId(), "..\\L2Text\\QT_026_alchemy_01.htm", TutorialShowHtml.LARGE_WINDOW));
 				htmltext = event;
@@ -111,6 +126,11 @@ public class Q10766_ANewCraft extends Quest
 			}
 			case "33978-05.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				qs.set(Integer.toString(AIR_STONE), 0);
 				qs.set(Integer.toString(WINDY_HEALING_POTION_1), 0);
@@ -201,7 +221,7 @@ public class Q10766_ANewCraft extends Quest
 					}
 					case 3:
 					{
-						if ((getQuestItemsCount(player, AIR_STONE) == 0) || (getQuestItemsCount(player, WINDY_HEALING_POTION_1) == 1))
+						if ((getQuestItemsCount(player, AIR_STONE) == 0) || (getQuestItemsCount(player, WINDY_HEALING_POTION_1) >= 1))
 						{
 							htmltext = "33978-08.html";
 						}

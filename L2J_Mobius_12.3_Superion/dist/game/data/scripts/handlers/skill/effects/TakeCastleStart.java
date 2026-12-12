@@ -27,21 +27,41 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Take Castle Start effect implementation.
+ * This class handles the initial effects triggered when a castle is taken.<br>
+ * It manages the logic for starting the {@code Castle} state transition.
  * @author St3eT
  */
 public class TakeCastleStart extends AbstractEffect
 {
+	/**
+	 * Initializes a new {@code TakeCastleStart} effect.<br>
+	 * This constructor sets up the initial state using provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public TakeCastleStart(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for a specific skill.<br>
+	 * This method checks if the {@code effector} is a player.<br>
+	 * It announces the siege start to players if the conditions are met.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

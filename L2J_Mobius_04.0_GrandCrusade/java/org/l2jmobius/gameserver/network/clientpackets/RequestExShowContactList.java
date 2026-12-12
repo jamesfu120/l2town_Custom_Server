@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowContactList;
 
 /**
- * Format: (ch)
+ * Handles the client request to display the extended contact list.<br>
+ * This packet is used to trigger the visibility of specific contacts in the user interface.
  * @author mrTJO, UnAfraid
  */
 public class RequestExShowContactList extends ClientPacket

@@ -43,7 +43,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450" />
+		<ai type="ARCHER" clanHelpRange="300" aggroRange="450" />
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />
@@ -52,6 +52,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="27" max="62" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -132,6 +134,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="28" max="65" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -206,6 +210,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="30" max="69" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->

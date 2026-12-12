@@ -20,16 +20,18 @@
  */
 package quests.Q00639_GuardiansOfTheHolyGrail;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
-import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Guardians of the Holy Grail (639)<br>
+ * NOTE: This quest is no longer available since Freya(CT2.5)
+ */
 public class Q00639_GuardiansOfTheHolyGrail extends Quest
 {
 	// NPCs
@@ -41,24 +43,24 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 	private static final int SCRIPTURE = 8069;
 	private static final int WATER_BOTTLE = 8070;
 	private static final int HOLY_WATER_BOTTLE = 8071;
-	private static final Map<Integer, Integer> CHANCES = new HashMap<>();
-	static
+	
+	// Monsters
+	private static final int[] MONSTERS =
 	{
-		CHANCES.put(22122, 760000);
-		CHANCES.put(22123, 750000);
-		CHANCES.put(22124, 590000);
-		CHANCES.put(22125, 580000);
-		CHANCES.put(22126, 590000);
-		CHANCES.put(22127, 580000);
-		CHANCES.put(22128, 170000);
-		CHANCES.put(22129, 590000);
-		CHANCES.put(22130, 850000);
-		CHANCES.put(22131, 920000);
-		CHANCES.put(22132, 580000);
-		CHANCES.put(22133, 930000);
-		CHANCES.put(22134, 230000);
-		CHANCES.put(22135, 580000);
-	}
+		22122, // Monastic Pilgrim
+		22123, // Monastic Crusader
+		22124, // Solina Brother
+		22125, // Solina Lay Brother
+		22126, // Silent Seeker
+		22127, // Silent Brother
+		22128, // Monastery Guardian
+		22129, // Warrior Monk
+		22132, // Judge of Light
+		22133, // Guardian of the Grail
+		22134, // Guardian of the Holy Land
+		22135, // Beholder of Light
+	};
+	private static final int DROP_CHANCE = 52;
 	
 	public Q00639_GuardiansOfTheHolyGrail()
 	{
@@ -66,7 +68,7 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 		registerQuestItems(SCRIPTURE, WATER_BOTTLE, HOLY_WATER_BOTTLE);
 		addStartNpc(DOMINIC);
 		addTalkId(DOMINIC, GREMORY, HOLY_GRAIL);
-		addKillId(CHANCES.keySet());
+		addKillId(MONSTERS);
 	}
 	
 	@Override
@@ -92,6 +94,11 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 			}
 			case "31350-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 73))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -106,12 +113,22 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 			}
 			case "31350-09.htm":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
 			}
 			case "32008-05.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				giveItems(player, WATER_BOTTLE, 1);
 				htmltext = event;
@@ -119,8 +136,13 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 			}
 			case "32008-09.htm":
 			{
+				if (!qs.isCond(3) || !hasQuestItems(player, HOLY_WATER_BOTTLE))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
-				takeItems(player, HOLY_WATER_BOTTLE, 1);
+				takeItems(player, HOLY_WATER_BOTTLE, -1);
 				htmltext = event;
 				break;
 			}
@@ -154,8 +176,13 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 			}
 			case "32028-02.htm":
 			{
+				if (!qs.isCond(2) || !hasQuestItems(player, WATER_BOTTLE))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
-				takeItems(player, WATER_BOTTLE, 1);
+				takeItems(player, WATER_BOTTLE, -1);
 				giveItems(player, HOLY_WATER_BOTTLE, 1);
 				htmltext = event;
 				break;
@@ -237,10 +264,14 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
-		if ((qs != null) && (Rnd.get(1000000) < CHANCES.get(npc.getId())))
+		// Every party member on the quest near the monster rolls for a Scripture.
+		for (Player member : killer.isInParty() ? killer.getParty().getMembers() : List.of(killer))
 		{
-			giveItemRandomly(qs.getPlayer(), npc, SCRIPTURE, 1, 0, 1, true);
+			final QuestState qs = member.getQuestState(getName());
+			if ((qs != null) && qs.isStarted() && member.isInsideRadius3D(npc, 1500) && (getRandom(100) < DROP_CHANCE))
+			{
+				giveItemRandomly(member, npc, SCRIPTURE, 1, 0, 1, true);
+			}
 		}
 	}
 }

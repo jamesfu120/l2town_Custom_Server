@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1819_01" minZ="-3476" maxZ="-2976">
+				<node x="-52264" y="39452" />
+				<node x="-50628" y="40272" />
+				<node x="-50824" y="41952" />
+				<node x="-52696" y="42072" />
+			</territory>
+		</territories>
+		<npc id="27036" count="1" respawnTime="8min" /> <!-- Calpico -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1819_02" minZ="-5774" maxZ="-5494">
+				<node x="-48140" y="48206" />
+				<node x="-46647" y="48210" />
+				<node x="-46643" y="50587" />
+				<node x="-48104" y="50586" />
+			</territory>
+		</territories>
+		<npc id="27022" count="1" respawnTime="50sec" respawnRandom="15sec" /> <!-- Merkenis -->
+	</spawn>
+	<spawn name="18_19">
+		<group>
+			<npc id="30418" x="-46464" y="59263" z="-3312" heading="20480" respawnTime="60sec" /> <!-- Annika -->
+			<npc id="31034" x="-34955" y="50590" z="-2656" respawnTime="60sec" /> <!-- Sentry -->
+			<npc id="31034" x="-36379" y="45913" z="-1928" heading="52349" respawnTime="60sec" /> <!-- Sentry -->
+			<npc id="31034" x="-53975" y="58336" z="-1768" respawnTime="60sec" /> <!-- Sentry -->
+			<npc id="31845" x="-36309" y="40197" z="-3304" heading="14752" respawnTime="60sec" /> <!-- Bloody Pixy -->
+			<npc id="31845" x="-42191" y="45436" z="-3240" heading="15046" respawnTime="60sec" /> <!-- Bloody Pixy -->
+			<npc id="31845" x="-37360" y="56348" z="-3120" heading="36150" respawnTime="60sec" /> <!-- Bloody Pixy -->
+			<npc id="31850" x="-42918" y="39890" z="-3232" heading="60000" respawnTime="60sec" /> <!-- Blight Treant -->
+			<npc id="31850" x="-58806" y="63064" z="-3328" respawnTime="60sec" /> <!-- Blight Treant -->
+			<npc id="31850" x="-39795" y="64627" z="-3320" heading="31966" respawnTime="60sec" /> <!-- Blight Treant -->
+		</group>
+	</spawn>
+</list>

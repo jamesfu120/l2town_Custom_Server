@@ -999,6 +999,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40191" name="Entrance Pass: Kartia's Labyrinth Lv. 85 Party" type="EtcItem">
 		<!-- Double-click to reset cooldown to Lv. 85 Kartia's Labyrinth party dungeon. Usable once a day outside instances while on a cooldown. -->
@@ -1009,6 +1010,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40192" name="Entrance Pass: Fortuna" type="EtcItem">
 		<!-- Double-click to reset cooldown to Fortuna's dungeon. Usable once a day outside instances while on a cooldown. -->
@@ -1019,6 +1021,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40193" name="Entrance Pass: Nornil's Garden" type="EtcItem">
 		<!-- Double-click to reset cooldown to Nornil's Garden. Usable once a day outside instances while on a cooldown. -->
@@ -1029,6 +1032,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40194" name="Entrance Pass: Octavis (Normal)" type="EtcItem">
 		<!-- Additional pass to the instance zone. Double-click to reset cooldown to Octavis' (normal) dungeon. Can only be used when on a cooldown to the instance zone. Can only be used once during the set time period outside of the instance zone. -->
@@ -1039,6 +1043,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40195" name="Scroll of Escape: Faeron Village" type="EtcItem">
 		<!-- Teleports you to Faeron Village. -->
@@ -1051,6 +1056,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>

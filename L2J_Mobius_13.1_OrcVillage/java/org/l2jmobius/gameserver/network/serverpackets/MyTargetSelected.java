@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify them that a new target has been selected.<br>
+ * It informs the {@code GameClient} about the specific entity being targeted.
  * @author Mobius
  */
 public class MyTargetSelected extends ServerPacket
@@ -36,8 +38,11 @@ public class MyTargetSelected extends ServerPacket
 	private final int _color;
 	
 	/**
-	 * @param player
-	 * @param target
+	 * Creates a new {@code MyTargetSelected} packet.<br>
+	 * This is used to notify the client about a selected target.<br>
+	 * It calculates the object ID and color based on the player and target.
+	 * @param player The {@code Player} who selected the target.
+	 * @param target The {@code Creature} that was selected.
 	 */
 	public MyTargetSelected(Player player, Creature target)
 	{

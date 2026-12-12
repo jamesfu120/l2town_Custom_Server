@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * Handles the automated broadcasting of messages related to Olympiad events.<br>
+ * It manages periodic announcements to inform players about upcoming or ongoing activities.
  * @author DS
  */
 public class OlympiadAnnouncer implements Runnable
@@ -35,9 +37,10 @@ public class OlympiadAnnouncer implements Runnable
 	public void run()
 	{
 		OlympiadGameTask task;
-		for (int i = OlympiadGameManager.getInstance().getNumberOfStadiums(); --i >= 0; _currentStadium++)
+		final int numberOfStadiums = OlympiadGameManager.getInstance().getNumberOfStadiums();
+		for (int i = numberOfStadiums; --i >= 0; _currentStadium++)
 		{
-			if (_currentStadium >= OlympiadGameManager.getInstance().getNumberOfStadiums())
+			if (_currentStadium >= numberOfStadiums)
 			{
 				_currentStadium = 0;
 			}

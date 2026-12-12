@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Mimir's Elixir (235)
+ */
 public class Q00235_MimirsElixir extends Quest
 {
 	// NPCs
@@ -70,6 +73,11 @@ public class Q00235_MimirsElixir extends Quest
 		{
 			case "30721-06.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 75))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -98,6 +106,11 @@ public class Q00235_MimirsElixir extends Quest
 			}
 			case "30718-03.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}

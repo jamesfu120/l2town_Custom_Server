@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Last Imperial Prince (119)
+ */
 public class Q00119_LastImperialPrince extends Quest
 {
 	// NPCs
@@ -57,6 +60,11 @@ public class Q00119_LastImperialPrince extends Quest
 		{
 			case "31453-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 74))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, ANTIQUE_BROOCH))
 				{
 					st.startQuest();
@@ -72,18 +80,27 @@ public class Q00119_LastImperialPrince extends Quest
 			{
 				if (!hasQuestItems(player, ANTIQUE_BROOCH))
 				{
-					htmltext = "31453-02a.htm";
-					st.exitQuest(true);
+					htmltext = "32009-02a.htm";
 				}
 				break;
 			}
 			case "32009-03.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, ANTIQUE_BROOCH))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "31453-07.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				giveAdena(player, 68787, true);
 				st.exitQuest(false, true);
 				break;

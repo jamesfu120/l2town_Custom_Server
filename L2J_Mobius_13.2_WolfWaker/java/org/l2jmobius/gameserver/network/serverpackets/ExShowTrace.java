@@ -26,17 +26,32 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to display a trace on the client side.<br>
+ * It provides information about an entity's movement or pathing.
  * @author KenM
  */
 public class ExShowTrace extends ServerPacket
 {
 	private final List<Location> _locations = new ArrayList<>();
 	
+	/**
+	 * Adds a new location to the internal list.<br>
+	 * This method creates a {@code Location} object using the provided coordinates.
+	 * @param x The X coordinate of the location.
+	 * @param y The Y coordinate of the location.
+	 * @param z The Z coordinate of the location.
+	 */
 	public void addLocation(int x, int y, int z)
 	{
 		_locations.add(new Location(x, y, z));
 	}
 	
+	/**
+	 * Adds a new location to the list of traces.<br>
+	 * This method extracts coordinates from an {@code ILocational} object.<br>
+	 * It then calls the overloaded {@code addLocation(int, int, int)} method.
+	 * @param loc The {@code ILocational} object containing the coordinates to add.
+	 */
 	public void addLocation(ILocational loc)
 	{
 		addLocation(loc.getX(), loc.getY(), loc.getZ());

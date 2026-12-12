@@ -43,9 +43,9 @@ import org.l2jmobius.gameserver.communitybbs.Manager.ForumsBBSManager;
 import org.l2jmobius.gameserver.config.FeatureConfig;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.sql.CrestTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.data.xml.SkillTreeData;
 import org.l2jmobius.gameserver.entity.World;
@@ -64,6 +64,7 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.clan.OnPla
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.clan.OnPlayerClanLeft;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.clan.OnPlayerClanLvlUp;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
+import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -78,9 +79,20 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeSkillListAdd;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a clan entity within the game world.<br>
+ * This class manages clan-related data, members, and shared mechanics such as warehouses and skills.<br>
+ * It handles all logic for clan progression, leadership, and interactions between players.
+ */
 public class Clan
 {
 	private static final Logger LOGGER = Logger.getLogger(Clan.class.getName());
+	
+	// Community board forums of the clan.
+	public static final String ANNOUNCEMENT_BOARD = "Announcement";
+	public static final String FREE_BOARD = "Free Board";
+	
+	private static final int REPUTATION_MIN_CLAN_LEVEL = 5;
 	
 	// SQL queries
 	private static final String INSERT_CLAN_DATA = "INSERT INTO clan_data (clan_id,clan_name,clan_level,hasCastle,blood_alliance_count,blood_oath_count,ally_id,ally_name,leader_id,crest_id,crest_large_id,ally_crest_id,new_leader_id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)";
@@ -158,8 +170,10 @@ public class Clan
 	private final AtomicInteger _siegeDeaths = new AtomicInteger();
 	
 	/**
-	 * Called if a clan is referenced only by id. In this case all other data needs to be fetched from db
-	 * @param clanId A valid clan Id to create and restore
+	 * Creates a new {@code Clan} instance using the provided unique identifier.<br>
+	 * This constructor initializes the clan's privileges and restores its data from the database.<br>
+	 * It also sets up initial reward bonuses for online members and hunting monsters.
+	 * @param clanId The unique identification number of the clan.
 	 */
 	public Clan(int clanId)
 	{
@@ -170,9 +184,10 @@ public class Clan
 	}
 	
 	/**
-	 * Called only if a new clan is created
-	 * @param clanId A valid clan Id to create
-	 * @param clanName A valid clan name
+	 * Creates a new {@code Clan} instance with a specific ID and name.<br>
+	 * This constructor also initializes the clan privileges.
+	 * @param clanId The unique identifier for the clan.
+	 * @param clanName The display name of the clan.
 	 */
 	public Clan(int clanId, String clanName)
 	{
@@ -182,7 +197,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return Returns the clanId.
+	 * Retrieves the unique identifier for this clan.
+	 * @return the {@code int} ID of the clan.
 	 */
 	public int getId()
 	{
@@ -190,7 +206,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param clanId The clanId to set.
+	 * Sets the unique identifier for this clan.<br>
+	 * This updates the internal {@code _clanId} field.
+	 * @param clanId The new unique ID to assign to the clan.
 	 */
 	public void setClanId(int clanId)
 	{
@@ -198,7 +216,9 @@ public class Clan
 	}
 	
 	/**
-	 * @return Returns the leaderId.
+	 * Retrieves the unique identifier of the clan leader.<br>
+	 * Returns {@code 0} if there is no leader assigned.
+	 * @return The {@code int} object ID of the leader.
 	 */
 	public int getLeaderId()
 	{
@@ -206,7 +226,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return PledgeMember of clan leader.
+	 * Retrieves the current leader of the clan.
+	 * @return the {@code ClanMember} object representing the leader.
 	 */
 	public ClanMember getLeader()
 	{
@@ -214,7 +235,10 @@ public class Clan
 	}
 	
 	/**
-	 * @param leader the leader to set.
+	 * Sets the current leader of the clan.<br>
+	 * This method updates the {@code _leader} field.<br>
+	 * It also adds the new leader to the internal members collection.
+	 * @param leader The {@code ClanMember} object to be set as the new leader.
 	 */
 	public void setLeader(ClanMember leader)
 	{
@@ -222,6 +246,12 @@ public class Clan
 		_members.put(leader.getObjectId(), leader);
 	}
 	
+	/**
+	 * Sets a new leader for the clan.<br>
+	 * This method handles all privilege transfers and updates for both old and new leaders.<br>
+	 * It also notifies listeners and broadcasts the change to online members.
+	 * @param member The {@code ClanMember} who will become the new leader.
+	 */
 	public void setNewLeader(ClanMember member)
 	{
 		final Player newLeader = member.getPlayer();
@@ -313,7 +343,9 @@ public class Clan
 	}
 	
 	/**
-	 * @return the clan leader's name.
+	 * Retrieves the name of the current clan leader.<br>
+	 * If no leader exists, it returns an empty {@code String}.
+	 * @return The name of the leader as a {@code String}.
 	 */
 	public String getLeaderName()
 	{
@@ -327,7 +359,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return the clan name.
+	 * Retrieves the name of the clan.
+	 * @return The {@code String} name of the clan.
 	 */
 	public String getName()
 	{
@@ -335,7 +368,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param name The name to set.
+	 * Sets the name of the clan.<br>
+	 * This updates the internal {@code _name} field with the provided value.
+	 * @param name The new name to assign to the clan.
 	 */
 	public void setName(String name)
 	{
@@ -343,8 +378,9 @@ public class Clan
 	}
 	
 	/**
-	 * Adds a clan member to the clan.
-	 * @param member the clan member.
+	 * Adds a new {@code ClanMember} to the internal collection.<br>
+	 * This method updates the list of members for this clan.
+	 * @param member The {@code ClanMember} object to be added.
 	 */
 	private void addClanMember(ClanMember member)
 	{
@@ -352,9 +388,11 @@ public class Clan
 	}
 	
 	/**
-	 * Adds a clan member to the clan.<br>
-	 * Using a different constructor, to make it easier to read.
-	 * @param player the clan member
+	 * Adds a new {@code Player} to the clan.<br>
+	 * This method creates a {@code ClanMember} object for the player.<br>
+	 * It updates the player's status and sends necessary network packets.<br>
+	 * It also notifies any active listeners of the join event.
+	 * @param player The {@code Player} to be added to the clan.
 	 */
 	public void addClanMember(Player player)
 	{
@@ -376,8 +414,11 @@ public class Clan
 	}
 	
 	/**
-	 * Updates player status in clan.
-	 * @param player the player to be updated.
+	 * Updates the clan membership information for a specific {@code Player}.<br>
+	 * This method creates a new {@code ClanMember} object.<br>
+	 * It also sets the leader if the player is currently the leader.<br>
+	 * Finally, it adds the member to the internal collection.
+	 * @param player The {@code Player} whose clan membership needs updating.
 	 */
 	public void updateClanMember(Player player)
 	{
@@ -391,8 +432,10 @@ public class Clan
 	}
 	
 	/**
-	 * @param name the name of the required clan member.
-	 * @return the clan member for a given name.
+	 * Finds a {@code ClanMember} by their name.<br>
+	 * It searches through all members of the clan.
+	 * @param name The name of the member to find.
+	 * @return The matching {@code ClanMember} object, or {@code null} if no match is found.
 	 */
 	public ClanMember getClanMember(String name)
 	{
@@ -408,8 +451,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param objectId the required clan member object Id.
-	 * @return the clan member for a given {@code objectId}.
+	 * Retrieves a {@code ClanMember} based on their unique object ID.
+	 * @param objectId The unique identifier of the clan member to find.
+	 * @return The {@code ClanMember} associated with the provided {@code objectId}, or {@code null} if not found.
 	 */
 	public ClanMember getClanMember(int objectId)
 	{
@@ -417,8 +461,11 @@ public class Clan
 	}
 	
 	/**
-	 * @param objectId the object Id of the member that will be removed.
-	 * @param clanJoinExpiryTime time penalty to join a clan.
+	 * Removes a member from the clan based on their unique object ID.<br>
+	 * This method handles all necessary cleanup for apprentices, sponsors, and sub-pledge leaders.<br>
+	 * It also updates player skills, titles, and database records if the member is online or offline.
+	 * @param objectId The unique identifier of the clan member to remove.
+	 * @param clanJoinExpiryTime The timestamp used to set the new join expiry time for the player.
 	 */
 	public void removeClanMember(int objectId, long clanJoinExpiryTime)
 	{
@@ -432,8 +479,7 @@ public class Clan
 		final int leadssubpledge = getLeaderSubPledge(objectId);
 		if (leadssubpledge != 0)
 		{
-			// Sub-unit leader withdraws, position becomes vacant and leader
-			// should appoint new via NPC.
+			// The sub-unit leader has withdrawn, leaving the position vacant; the leader should appoint a new one via an NPC.
 			getSubPledge(leadssubpledge).setLeaderId(0);
 			updateSubPledgeInDB(leadssubpledge);
 		}
@@ -537,11 +583,20 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Retrieves all members belonging to this clan.
+	 * @return a {@code Collection} of {@code ClanMember} objects.
+	 */
 	public Collection<ClanMember> getMembers()
 	{
 		return _members.values();
 	}
 	
+	/**
+	 * Retrieves a list of IDs for all members who are currently offline.<br>
+	 * It iterates through the internal member collection to find inactive players.
+	 * @return A {@code List<Integer>} containing the unique object IDs of offline members.
+	 */
 	public List<Integer> getOfflineMembersIds()
 	{
 		final List<Integer> list = new ArrayList<>();
@@ -556,11 +611,22 @@ public class Clan
 		return list;
 	}
 	
+	/**
+	 * Retrieves the total number of members in this clan.<br>
+	 * This method returns the size of the internal member collection.
+	 * @return The count of all members currently in the clan as an {@code int}.
+	 */
 	public int getMembersCount()
 	{
 		return _members.size();
 	}
 	
+	/**
+	 * Calculates the number of members belonging to a specific pledge type.<br>
+	 * It iterates through all current clan members and counts those that match the provided ID.
+	 * @param subpl The pledge type identifier to filter by.
+	 * @return The total count of members with the matching pledge type.
+	 */
 	public int getSubPledgeMembersCount(int subpl)
 	{
 		int result = 0;
@@ -576,8 +642,10 @@ public class Clan
 	}
 	
 	/**
-	 * @param pledgeType the Id of the pledge type.
-	 * @return the maximum number of members allowed for a given {@code pledgeType}.
+	 * Calculates the maximum number of members allowed for a specific pledge type.<br>
+	 * The result depends on both the {@code pledgeType} and the current clan level.
+	 * @param pledgeType The unique identifier for the pledge type.
+	 * @return The maximum number of members as an {@code int}.
 	 */
 	public int getMaxNrOfMembers(int pledgeType)
 	{
@@ -672,8 +740,10 @@ public class Clan
 	}
 	
 	/**
-	 * @param exclude the object Id to exclude from list.
-	 * @return all online members excluding the one with object id {code exclude}.
+	 * Retrieves a list of all online members belonging to this clan.<br>
+	 * It filters out the member with the specified object ID.
+	 * @param exclude The {@code int} object ID of the member to ignore.
+	 * @return A {@code List} of {@code Player} objects who are currently online.
 	 */
 	public List<Player> getOnlineMembers(int exclude)
 	{
@@ -690,7 +760,9 @@ public class Clan
 	}
 	
 	/**
-	 * @return the online clan member count.
+	 * Retrieves the total number of members who are currently online.<br>
+	 * This method iterates through all clan members and checks their status.
+	 * @return The count of online members as an {@code int}.
 	 */
 	public int getOnlineMembersCount()
 	{
@@ -709,7 +781,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return the alliance Id.
+	 * Retrieves the unique identifier of the allied clan.
+	 * @return the {@code int} ID of the ally.
 	 */
 	public int getAllyId()
 	{
@@ -717,7 +790,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return the alliance name.
+	 * Retrieves the name of the clan's ally.
+	 * @return The {@code String} name of the ally.
 	 */
 	public String getAllyName()
 	{
@@ -725,7 +799,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param allyCrestId the alliance crest Id to be set.
+	 * Sets the unique identifier for the alliance crest.<br>
+	 * This value is used to identify which crest belongs to the allied clan.
+	 * @param allyCrestId The {@code int} ID of the alliance crest.
 	 */
 	public void setAllyCrestId(int allyCrestId)
 	{
@@ -733,7 +809,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return the alliance crest Id.
+	 * Retrieves the unique identifier for the clan's ally crest.
+	 * @return the {@code int} value of the ally crest ID.
 	 */
 	public int getAllyCrestId()
 	{
@@ -741,7 +818,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return the clan level.
+	 * Retrieves the current level of the clan.
+	 * @return the current level as an {@code int}
 	 */
 	public int getLevel()
 	{
@@ -749,8 +827,10 @@ public class Clan
 	}
 	
 	/**
-	 * Sets the clan level and updates the clan forum if it's needed.
-	 * @param level the clan level to be set.
+	 * Updates the clan level and initializes the community board.<br>
+	 * This method checks if the level is at least {@code 2}.<br>
+	 * It creates a new forum if it does not already exist.
+	 * @param level The new level to set for the clan.
 	 */
 	private void setLevel(int level)
 	{
@@ -770,7 +850,24 @@ public class Clan
 	}
 	
 	/**
-	 * @return the castle Id for this clan if owns a castle, zero otherwise.
+	 * Retrieves a community board forum of this clan, creating it on first use.
+	 * @param name the board name, {@code ANNOUNCEMENT_BOARD} or {@code FREE_BOARD}.
+	 * @return the board {@code Forum}, or {@code null} while the clan has no forum.
+	 */
+	public Forum getBoard(String name)
+	{
+		if (_forum == null)
+		{
+			return null;
+		}
+		
+		final Forum board = _forum.getChildByName(name);
+		return (board != null) ? board : ForumsBBSManager.getInstance().createNewForum(name, _forum, Forum.CLAN, Forum.CLANMEMBERONLY, getId());
+	}
+	
+	/**
+	 * Retrieves the unique identifier for the castle.
+	 * @return the {@code int} value of the castle ID.
 	 */
 	public int getCastleId()
 	{
@@ -778,7 +875,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return the hideout Id for this clan if owns a hideout, zero otherwise.
+	 * Retrieves the unique identifier for the clan hideout.
+	 * @return the {@code int} ID of the hideout.
 	 */
 	public int getHideoutId()
 	{
@@ -786,7 +884,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param crestId the Id of the clan crest to be set.
+	 * Sets the unique identifier for the clan's crest.<br>
+	 * This value is stored in the {@code _crestId} field.
+	 * @param crestId The new ID to assign to the crest.
 	 */
 	public void setCrestId(int crestId)
 	{
@@ -794,7 +894,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return Returns the clanCrestId.
+	 * Retrieves the unique identifier for the clan crest.
+	 * @return the {@code int} value of the crest ID.
 	 */
 	public int getCrestId()
 	{
@@ -802,7 +903,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param crestLargeId The id of pledge LargeCrest.
+	 * Sets the unique identifier for the large crest.<br>
+	 * This value is used to identify which large crest belongs to the clan.
+	 * @param crestLargeId The {@code int} ID of the large crest.
 	 */
 	public void setCrestLargeId(int crestLargeId)
 	{
@@ -810,7 +913,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return Returns the clan CrestLargeId
+	 * Retrieves the unique identifier for the large crest.
+	 * @return the {@code int} value of the large crest ID.
 	 */
 	public int getCrestLargeId()
 	{
@@ -818,7 +922,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param allyId The allyId to set.
+	 * Sets the unique identifier for the clan's ally.<br>
+	 * This value is stored in the {@code _allyId} field.
+	 * @param allyId The unique ID of the allied clan.
 	 */
 	public void setAllyId(int allyId)
 	{
@@ -826,7 +932,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param allyName The allyName to set.
+	 * Sets the name of the ally for this clan.<br>
+	 * This updates the {@code _allyName} field with the provided value.
+	 * @param allyName The new name to assign to the ally.
 	 */
 	public void setAllyName(String allyName)
 	{
@@ -834,7 +942,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param castleId the castle Id to set.
+	 * Sets the unique identifier for the clan's castle.<br>
+	 * This updates the {@code _castleId} field within the {@code Clan} object.
+	 * @param castleId The new ID to assign to the castle.
 	 */
 	public void setCastleId(int castleId)
 	{
@@ -842,7 +952,9 @@ public class Clan
 	}
 	
 	/**
-	 * @param hideoutId the hideout Id to set.
+	 * Sets the unique identifier for the clan hideout.<br>
+	 * This value is used to associate a specific location with the clan.
+	 * @param hideoutId The {@code int} ID of the hideout.
 	 */
 	public void setHideoutId(int hideoutId)
 	{
@@ -850,8 +962,11 @@ public class Clan
 	}
 	
 	/**
-	 * @param id the Id of the player to be verified.
-	 * @return {code true} if the player belongs to the clan.
+	 * Checks if a member exists in the clan based on their unique identifier.<br>
+	 * The method returns {@code true} if the {@code id} is not {@code 0} and is present in the members list.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param id The unique identifier of the member to check.
+	 * @return {@code true} if the member exists, {@code false} otherwise.
 	 */
 	public boolean isMember(int id)
 	{
@@ -859,7 +974,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return the Blood Alliance count for this clan
+	 * Retrieves the current number of blood alliances.
+	 * @return The total count of blood alliances.
 	 */
 	public int getBloodAllianceCount()
 	{
@@ -867,7 +983,9 @@ public class Clan
 	}
 	
 	/**
-	 * Increase Blood Alliance count by config predefined count and updates the database.
+	 * Increases the blood alliance count for this clan.<br>
+	 * This method retrieves the reward from {@code SiegeManager}.<br>
+	 * It then updates the value in the database.
 	 */
 	public void increaseBloodAllianceCount()
 	{
@@ -876,7 +994,8 @@ public class Clan
 	}
 	
 	/**
-	 * Reset the Blood Alliance count to zero and updates the database.
+	 * Resets the blood alliance count to {@code 0}.<br>
+	 * Updates the database with the new value.
 	 */
 	public void resetBloodAllianceCount()
 	{
@@ -885,7 +1004,9 @@ public class Clan
 	}
 	
 	/**
-	 * Store current Bloood Alliances count in database.
+	 * Updates the blood alliance count for the current clan in the database.<br>
+	 * This method uses a {@code PreparedStatement} to execute an {@code UPDATE} query.<br>
+	 * It logs a warning if any exception occurs during the process.
 	 */
 	public void updateBloodAllianceCountInDB()
 	{
@@ -903,7 +1024,9 @@ public class Clan
 	}
 	
 	/**
-	 * @return the Blood Oath count for this clan
+	 * Retrieves the current number of blood oaths.<br>
+	 * This value represents the total count for the clan.
+	 * @return The total number of blood oaths as an {@code int}.
 	 */
 	public int getBloodOathCount()
 	{
@@ -911,7 +1034,9 @@ public class Clan
 	}
 	
 	/**
-	 * Increase Blood Oath count by config predefined count and updates the database.
+	 * Increases the current blood oath count.<br>
+	 * This method adds a value from {@code FeatureConfig}.<br>
+	 * It also updates the count in the database.
 	 */
 	public void increaseBloodOathCount()
 	{
@@ -920,7 +1045,8 @@ public class Clan
 	}
 	
 	/**
-	 * Reset the Blood Oath count to zero and updates the database.
+	 * Resets the blood oath count to {@code 0}.<br>
+	 * This method also updates the value in the database.
 	 */
 	public void resetBloodOathCount()
 	{
@@ -929,7 +1055,9 @@ public class Clan
 	}
 	
 	/**
-	 * Store current Bloood Alliances count in database.
+	 * Updates the blood oath count for the current clan in the database.<br>
+	 * This method saves the value of {@code _bloodOathCount} to the {@code clan_data} table.<br>
+	 * It uses the unique {@code _clanId} to identify which record to update.
 	 */
 	public void updateBloodOathCountInDB()
 	{
@@ -947,18 +1075,10 @@ public class Clan
 	}
 	
 	/**
-	 * Updates in database clan information:
-	 * <ul>
-	 * <li>Clan leader Id</li>
-	 * <li>Alliance Id</li>
-	 * <li>Alliance name</li>
-	 * <li>Clan's reputation</li>
-	 * <li>Alliance's penalty expiration time</li>
-	 * <li>Alliance's penalty type</li>
-	 * <li>Character's penalty expiration time</li>
-	 * <li>Dissolving expiration time</li>
-	 * <li>Clan's id</li>
-	 * </ul>
+	 * Saves the current state of the clan to the database.<br>
+	 * This method updates all relevant fields in the {@code clan_data} table.<br>
+	 * It handles the connection and execution using a {@code PreparedStatement}.<br>
+	 * Any errors during the update process are logged as severe errors.
 	 */
 	public void updateClanInDB()
 	{
@@ -984,19 +1104,9 @@ public class Clan
 	}
 	
 	/**
-	 * Stores in database clan information:
-	 * <ul>
-	 * <li>Clan Id</li>
-	 * <li>Clan name</li>
-	 * <li>Clan level</li>
-	 * <li>Has castle</li>
-	 * <li>Alliance Id</li>
-	 * <li>Alliance name</li>
-	 * <li>Clan leader Id</li>
-	 * <li>Clan crest Id</li>
-	 * <li>Clan large crest Id</li>
-	 * <li>Alliance crest Id</li>
-	 * </ul>
+	 * Saves the current clan data to the database.<br>
+	 * This method inserts a new record into the clan table.<br>
+	 * It handles all necessary fields including name, level, and leader information.
 	 */
 	public void store()
 	{
@@ -1025,10 +1135,11 @@ public class Clan
 	}
 	
 	/**
-	 * Removes a clan member from this clan.
-	 * @param playerId the clan member object ID to be removed
-	 * @param clanJoinExpiryTime the time penalty for the player to join a new clan
-	 * @param clanCreateExpiryTime the time penalty for the player to create a new clan
+	 * Removes a player from their current clan in the database.<br>
+	 * This method resets all clan-related fields for the specified character.
+	 * @param playerId The unique identifier of the character to update.
+	 * @param clanJoinExpiryTime The expiry time for joining the clan.
+	 * @param clanCreateExpiryTime The expiry time for creating the clan.
 	 */
 	private void removeMemberInDatabase(int playerId, long clanJoinExpiryTime, long clanCreateExpiryTime)
 	{
@@ -1058,6 +1169,11 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Loads the clan data from the database.<br>
+	 * This method populates all fields including names, levels, and crests.<br>
+	 * It also restores sub-pledges, ranks, skills, and notices.
+	 */
 	private void restore()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1134,6 +1250,11 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Loads the clan notice data from the database.<br>
+	 * It updates the {@code _noticeEnabled} and {@code _notice} fields.<br>
+	 * Any errors during the database operation are logged as severe.
+	 */
 	private void restoreNotice()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1155,6 +1276,13 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Saves the clan notice to the database.<br>
+	 * This method handles null values and enforces a maximum length.<br>
+	 * It updates the record if it already exists.
+	 * @param noticeValue The text content of the notice to store.
+	 * @param enabled Whether the notice should be active.
+	 */
 	private void storeNotice(String noticeValue, boolean enabled)
 	{
 		String notice = noticeValue;
@@ -1203,21 +1331,41 @@ public class Clan
 		_noticeEnabled = enabled;
 	}
 	
+	/**
+	 * Enables or disables the clan notice feature.<br>
+	 * This method updates the status of notices for the clan.
+	 * @param enabled The boolean value to set for enabling or disabling notices.
+	 */
 	public void setNoticeEnabled(boolean enabled)
 	{
 		storeNotice(getNotice(), enabled);
 	}
 	
+	/**
+	 * Updates the clan notice message.<br>
+	 * This method stores the provided {@code String} in the database.
+	 * @param notice The new notice text to display.
+	 */
 	public void setNotice(String notice)
 	{
 		storeNotice(notice, _noticeEnabled);
 	}
 	
+	/**
+	 * Checks if the clan notice feature is currently active.
+	 * @return {@code true} if notices are enabled, {@code false} otherwise.
+	 */
 	public boolean isNoticeEnabled()
 	{
 		return _noticeEnabled;
 	}
 	
+	/**
+	 * Retrieves the clan notice message.<br>
+	 * This method removes all HTML-style tags from the text.<br>
+	 * It returns an empty {@code String} if the notice is null or contains specific exploit keywords.
+	 * @return The cleaned notice text as a {@code String}.
+	 */
 	public String getNotice()
 	{
 		if (_notice == null)
@@ -1236,6 +1384,11 @@ public class Clan
 		return _notice.replaceAll("<.*?>", "");
 	}
 	
+	/**
+	 * Loads all clan skills from the database.<br>
+	 * It populates the {@code _skills}, {@code _subPledgeSkills}, and subpledge skill collections.<br>
+	 * This method handles different types of skills based on their {@code sub_pledge_id}.
+	 */
 	private void restoreSkills()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1286,7 +1439,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return all the clan skills.
+	 * Retrieves all skills associated with the clan.
+	 * @return a {@code Collection} of {@code Skill} objects.
 	 */
 	public Collection<Skill> getAllSkills()
 	{
@@ -1294,7 +1448,8 @@ public class Clan
 	}
 	
 	/**
-	 * @return the map containing this clan skills.
+	 * Retrieves the collection of skills associated with this clan.
+	 * @return a {@code Map} where the key is an {@code Integer} and the value is a {@code Skill} object.
 	 */
 	public Map<Integer, Skill> getSkills()
 	{
@@ -1302,38 +1457,48 @@ public class Clan
 	}
 	
 	/**
-	 * Used to add a skill to skill list of this Pledge
-	 * @param newSkill
-	 * @return
+	 * Adds a new {@code Skill} to the collection.<br>
+	 * If a skill with the same ID already exists, it will be replaced.
+	 * @param newSkill The {@code Skill} object to add.
+	 * @return The {@code Skill} that was replaced, or {@code null} if no replacement occurred.
 	 */
 	public Skill addSkill(Skill newSkill)
 	{
 		return newSkill != null ? _skills.put(newSkill.getId(), newSkill) : null;
 	}
 	
+	/**
+	 * Adds a new {@code Skill} to the clan.<br>
+	 * This method uses a default value for the internal parameter.
+	 * @param newSkill The {@code Skill} object to be added.
+	 * @return The newly added {@code Skill} object.
+	 */
 	public Skill addNewSkill(Skill newSkill)
 	{
 		return addNewSkill(newSkill, -2);
 	}
 	
 	/**
-	 * Used to add a new skill to the list, send a packet to all online clan members, update their stats and store it in db
-	 * @param newSkill
-	 * @param subType
-	 * @return
+	 * Adds a new skill to the clan and updates the database.<br>
+	 * This method handles skills for general, sub-pledge, or specific subunit types.<br>
+	 * It also notifies all eligible online members about the new skill.
+	 * @param newSkill The {@code Skill} object to be added.
+	 * @param subType The type of pledge associated with the skill.
+	 * @return The {@code Skill} that was previously in the map, or {@code null} if it was a new entry.
 	 */
 	public Skill addNewSkill(Skill newSkill, int subType)
 	{
 		Skill oldSkill = null;
 		if (newSkill != null)
 		{
+			final int newSkillId = newSkill.getId();
 			if (subType == -2)
 			{
-				oldSkill = _skills.put(newSkill.getId(), newSkill);
+				oldSkill = _skills.put(newSkillId, newSkill);
 			}
 			else if (subType == 0)
 			{
-				oldSkill = _subPledgeSkills.put(newSkill.getId(), newSkill);
+				oldSkill = _subPledgeSkills.put(newSkillId, newSkill);
 			}
 			else
 			{
@@ -1364,7 +1529,7 @@ public class Clan
 					try (PreparedStatement ps = con.prepareStatement("INSERT INTO clan_skills (clan_id,skill_id,skill_level,skill_name,sub_pledge_id) VALUES (?,?,?,?,?)"))
 					{
 						ps.setInt(1, _clanId);
-						ps.setInt(2, newSkill.getId());
+						ps.setInt(2, newSkillId);
 						ps.setInt(3, newSkill.getLevel());
 						ps.setString(4, newSkill.getName());
 						ps.setInt(5, subType);
@@ -1378,28 +1543,30 @@ public class Clan
 			}
 			
 			final SystemMessage sm = new SystemMessage(SystemMessageId.THE_CLAN_SKILL_S1_HAS_BEEN_ADDED);
-			sm.addSkillName(newSkill.getId());
+			sm.addSkillName(newSkillId);
 			
 			for (ClanMember temp : _members.values())
 			{
 				if ((temp != null) && (temp.getPlayer() != null) && temp.isOnline())
 				{
+					final Player player = temp.getPlayer();
 					if (subType == -2)
 					{
-						if (newSkill.getMinPledgeClass() <= temp.getPlayer().getPledgeClass())
+						if (hasRankFor(player, newSkill))
 						{
-							temp.getPlayer().addSkill(newSkill, false); // Skill is not saved to player DB.
-							temp.getPlayer().sendPacket(new PledgeSkillListAdd(newSkill.getId(), newSkill.getLevel()));
-							temp.getPlayer().sendPacket(sm);
-							temp.getPlayer().sendSkillList();
+							player.addSkill(newSkill, false); // Skill is not saved to player DB.
+							player.sendPacket(new PledgeSkillListAdd(newSkillId, newSkill.getLevel()));
+							player.sendPacket(sm);
+							player.sendSkillList();
 						}
 					}
 					else if (temp.getPledgeType() == subType)
 					{
-						temp.getPlayer().addSkill(newSkill, false); // Skill is not saved to player DB.
+						player.addSkill(newSkill, false); // Skill is not saved to player DB.
+						
 						// temp.getPlayer().sendPacket(new ExSubPledgeSkillAdd(subType, newSkill.getId(), newSkill.getLevel()));
-						temp.getPlayer().sendPacket(sm);
-						temp.getPlayer().sendSkillList();
+						player.sendPacket(sm);
+						player.sendSkillList();
 					}
 				}
 			}
@@ -1408,6 +1575,23 @@ public class Clan
 		return oldSkill;
 	}
 	
+	/**
+	 * Checks if a member's rank allows a clan skill, following the pledge skill tree social class.
+	 * @param player The clan member.
+	 * @param skill The clan skill.
+	 * @return {@code true} if the member may use the skill.
+	 */
+	private static boolean hasRankFor(Player player, Skill skill)
+	{
+		final SkillLearn skillLearn = SkillTreeData.getInstance().getPledgeSkill(skill.getId(), skill.getLevel());
+		return (skillLearn == null) || (skillLearn.getSocialClass() == null) || ((player.getPledgeClass() + 1) >= skillLearn.getSocialClass().ordinal());
+	}
+	
+	/**
+	 * Applies active clan skills to all online members.<br>
+	 * This method checks if a member's pledge class meets the required minimum for each skill.<br>
+	 * If the requirement is met, the skill is added to the player without saving it to the database.
+	 */
 	public void addSkillEffects()
 	{
 		for (Skill skill : _skills.values())
@@ -1416,7 +1600,7 @@ public class Clan
 			{
 				try
 				{
-					if ((temp != null) && temp.isOnline() && (skill.getMinPledgeClass() <= temp.getPlayer().getPledgeClass()))
+					if ((temp != null) && temp.isOnline() && hasRankFor(temp.getPlayer(), skill))
 					{
 						temp.getPlayer().addSkill(skill, false);
 					}
@@ -1429,40 +1613,50 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Applies clan-related skills and effects to a {@code Player}.<br>
+	 * This method checks the player's pledge class and social status.<br>
+	 * It grants temporary skills that are not saved to the database.<br>
+	 * If the reputation score is negative, it triggers special skill statuses.
+	 * @param player The {@code Player} object to receive the effects.
+	 */
 	public void addSkillEffects(Player player)
 	{
-		if (player == null)
+		// Clan skills stay off for the whole Olympiad match, they are given back when it ends.
+		if ((player == null) || player.isInOlympiadMode())
 		{
 			return;
 		}
 		
-		final int playerSocialClass = player.getPledgeClass() + 1;
 		for (Skill skill : _skills.values())
 		{
-			final SkillLearn skillLearn = SkillTreeData.getInstance().getPledgeSkill(skill.getId(), skill.getLevel());
-			if ((skillLearn == null) || (skillLearn.getSocialClass() == null) || (playerSocialClass >= skillLearn.getSocialClass().ordinal()))
+			if (hasRankFor(player, skill))
 			{
 				player.addSkill(skill, false); // Skill is not saved to player DB.
 			}
 		}
 		
 		final SubPledge subunit = getSubPledge(player.getPledgeType());
-		if (subunit == null)
+		if (subunit != null)
 		{
-			return;
+			for (Skill skill : subunit.getSkills())
+			{
+				player.addSkill(skill, false); // Skill is not saved to player DB.
+			}
 		}
 		
-		for (Skill skill : subunit.getSkills())
-		{
-			player.addSkill(skill, false); // Skill is not saved to player DB.
-		}
-		
-		if (_reputationScore < 0)
+		if (_reputationScore <= 0)
 		{
 			skillsStatus(player, true);
 		}
 	}
 	
+	/**
+	 * Removes all active skills from the specified {@code Player}.<br>
+	 * This includes standard clan skills and sub-pledge skills.<br>
+	 * The removal process does not save changes to the database.
+	 * @param player The {@code Player} object whose skills will be removed.
+	 */
 	public void removeSkillEffects(Player player)
 	{
 		if (player == null)
@@ -1475,7 +1669,8 @@ public class Clan
 			player.removeSkill(skill, false); // Skill is not saved to player DB.
 		}
 		
-		if (player.getPledgeType() == 0)
+		final int playerPledgeType = player.getPledgeType();
+		if (playerPledgeType == 0)
 		{
 			for (Skill skill : _subPledgeSkills.values())
 			{
@@ -1484,7 +1679,7 @@ public class Clan
 		}
 		else
 		{
-			final SubPledge subunit = getSubPledge(player.getPledgeType());
+			final SubPledge subunit = getSubPledge(playerPledgeType);
 			if (subunit == null)
 			{
 				return;
@@ -1497,6 +1692,13 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Updates the skill status for a specific {@code Player}.<br>
+	 * This method enables or disables skills based on the provided boolean.<br>
+	 * It handles both standard clan skills and sub-pledge skills.
+	 * @param player The {@code Player} whose skills will be updated.
+	 * @param disable Set to {@code true} to disable skills, or {@code false} to enable them.
+	 */
 	public void skillsStatus(Player player, boolean disable)
 	{
 		if (player == null)
@@ -1516,7 +1718,8 @@ public class Clan
 			}
 		}
 		
-		if (player.getPledgeType() == 0)
+		final int pledgeType = player.getPledgeType();
+		if (pledgeType == 0)
 		{
 			for (Skill skill : _subPledgeSkills.values())
 			{
@@ -1532,7 +1735,7 @@ public class Clan
 		}
 		else
 		{
-			final SubPledge subunit = getSubPledge(player.getPledgeType());
+			final SubPledge subunit = getSubPledge(pledgeType);
 			if (subunit != null)
 			{
 				for (Skill skill : subunit.getSkills())
@@ -1550,6 +1753,12 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Sends a packet to all online members of allied clans.<br>
+	 * This method iterates through all allies based on the current clan's ally ID.<br>
+	 * It calls {@code broadcastToOnlineMembers} for each ally found in {@code ClanTable}.
+	 * @param packet The {@code ServerPacket} to be sent to the members.
+	 */
 	public void broadcastToOnlineAllyMembers(ServerPacket packet)
 	{
 		for (Clan clan : ClanTable.getInstance().getClanAllies(getAllyId()))
@@ -1558,120 +1767,238 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Sends a specific packet to all members of the clan who are currently online.<br>
+	 * This method iterates through all registered members and checks their online status.<br>
+	 * If a member is online, the {@code ServerPacket} is delivered to them.
+	 * @param packet The {@code ServerPacket} to be sent to each online member.
+	 */
 	public void broadcastToOnlineMembers(ServerPacket packet)
 	{
 		for (ClanMember member : _members.values())
 		{
 			if ((member != null) && member.isOnline())
 			{
-				member.getPlayer().sendPacket(packet);
+				final Player player = member.getPlayer();
+				if (player != null)
+				{
+					player.sendPacket(packet);
+				}
 			}
 		}
 	}
 	
+	/**
+	 * Sends a chat packet to all online members of the clan.<br>
+	 * It checks if the member is currently online.<br>
+	 * It also ensures the recipient is not blocked by the broadcaster.
+	 * @param packet The {@code CreatureSay} packet to be sent.
+	 * @param broadcaster The {@code Player} who is sending the message.
+	 */
 	public void broadcastCSToOnlineMembers(CreatureSay packet, Player broadcaster)
 	{
 		for (ClanMember member : _members.values())
 		{
-			if ((member != null) && member.isOnline() && !BlockList.isBlocked(member.getPlayer(), broadcaster))
+			if ((member != null) && member.isOnline())
 			{
-				member.getPlayer().sendPacket(packet);
+				final Player memberPlayer = member.getPlayer();
+				if ((memberPlayer != null) && !BlockList.isBlocked(memberPlayer, broadcaster))
+				{
+					memberPlayer.sendPacket(packet);
+				}
 			}
 		}
 	}
 	
+	/**
+	 * Sends a specific packet to all online members of the clan.<br>
+	 * This method excludes the original {@code Player} who triggered the action.<br>
+	 * It iterates through all registered {@code ClanMember} objects.
+	 * @param packet The {@code ServerPacket} to be sent to other members.
+	 * @param player The {@code Player} who initiated the broadcast.
+	 */
 	public void broadcastToOtherOnlineMembers(ServerPacket packet, Player player)
 	{
 		for (ClanMember member : _members.values())
 		{
-			if ((member != null) && member.isOnline() && (member.getPlayer() != player))
+			if ((member != null) && member.isOnline())
 			{
-				member.getPlayer().sendPacket(packet);
+				final Player memberPlayer = member.getPlayer();
+				if ((memberPlayer != null) && (memberPlayer != player))
+				{
+					memberPlayer.sendPacket(packet);
+				}
 			}
 		}
 	}
 	
+	/**
+	 * Returns a string representation of the {@code Clan}.<br>
+	 * The format includes the clan name and the unique ID.
+	 * @return A string containing the name and ID.
+	 */
 	@Override
 	public String toString()
 	{
 		return _name + "[" + _clanId + "]";
 	}
 	
+	/**
+	 * Retrieves the warehouse associated with this clan.
+	 * @return the {@code ItemContainer} object representing the warehouse.
+	 */
 	public ItemContainer getWarehouse()
 	{
 		return _warehouse;
 	}
 	
+	/**
+	 * Checks if this clan is currently at war with another clan.<br>
+	 * It looks up the provided ID in the internal list of enemies.
+	 * @param id The unique identifier of the clan to check.
+	 * @return {@code true} if the clan is at war with the given ID, {@code false} otherwise.
+	 */
 	public boolean isAtWarWith(int id)
 	{
 		return _atWarWith.contains(id);
 	}
 	
+	/**
+	 * Checks if this clan is currently at war with another clan.<br>
+	 * It returns {@code true} if the target clan exists in the war list.<br>
+	 * It returns {@code false} if the clan is not at war or if the input is {@code null}.
+	 * @param clan The {@code Clan} to check against.
+	 * @return {@code true} if a state of war exists, otherwise {@code false}.
+	 */
 	public boolean isAtWarWith(Clan clan)
 	{
 		return _atWarWith.contains(clan.getId());
 	}
 	
+	/**
+	 * Checks if a specific entity is currently attacking the clan.<br>
+	 * This method verifies if the provided {@code id} exists in the internal attacker list.
+	 * @param id The unique identifier of the entity to check.
+	 * @return {@code true} if the entity is an attacker, {@code false} otherwise.
+	 */
 	public boolean isAtWarAttacker(int id)
 	{
 		return _atWarAttackers.contains(id);
 	}
 	
+	/**
+	 * Sets the enemy clan for this entity.<br>
+	 * This method adds the {@code Clan} ID to the internal war list.
+	 * @param clan The {@code Clan} object representing the enemy.
+	 */
 	public void setEnemyClan(Clan clan)
 	{
 		_atWarWith.add(clan.getId());
 	}
 	
+	/**
+	 * Adds a clan to the list of enemies that this clan is at war with.<br>
+	 * This updates the internal state of warring factions.
+	 * @param id The {@code int} ID of the enemy clan.
+	 */
 	public void setEnemyClan(int id)
 	{
 		_atWarWith.add(id);
 	}
 	
+	/**
+	 * Adds a clan to the list of current attackers.<br>
+	 * This method updates the internal state of active enemies.
+	 * @param clan The {@code Clan} object to be added as an attacker.
+	 */
 	public void setAttackerClan(Clan clan)
 	{
 		_atWarAttackers.add(clan.getId());
 	}
 	
+	/**
+	 * Adds a clan to the list of current attackers.<br>
+	 * This method tracks which clans are currently attacking.
+	 * @param clan The {@code int} ID of the clan to add.
+	 */
 	public void setAttackerClan(int clan)
 	{
 		_atWarAttackers.add(clan);
 	}
 	
+	/**
+	 * Removes the specified clan from the war list.<br>
+	 * This method updates the internal state of the current entity.
+	 * @param clan The {@code Clan} object to be removed from the war tracking.
+	 */
 	public void deleteEnemyClan(Clan clan)
 	{
 		_atWarWith.remove(clan.getId());
 	}
 	
+	/**
+	 * Removes a clan from the list of active attackers.<br>
+	 * This method updates the internal state to stop tracking the clan as an attacker.
+	 * @param clan The {@code Clan} object to be removed.
+	 */
 	public void deleteAttackerClan(Clan clan)
 	{
 		_atWarAttackers.remove(clan.getId());
 	}
 	
+	/**
+	 * Retrieves the total number of hired guards.
+	 * @return the count of hired guards as an {@code int}.
+	 */
 	public int getHiredGuards()
 	{
 		return _hiredGuards;
 	}
 	
+	/**
+	 * Increases the count of hired guards for this clan.<br>
+	 * This method updates the {@code _hiredGuards} counter.
+	 */
 	public void incrementHiredGuards()
 	{
 		_hiredGuards++;
 	}
 	
+	/**
+	 * Checks if the clan is currently in a state of war.<br>
+	 * It returns {@code true} if there are any enemies listed.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the clan is at war, {@code false} otherwise.
+	 */
 	public boolean isAtWar()
 	{
 		return (_atWarWith != null) && !_atWarWith.isEmpty();
 	}
 	
+	/**
+	 * Retrieves the list of clan IDs that this clan is currently at war with.
+	 * @return a {@code Set<Integer>} containing the IDs of warring clans.
+	 */
 	public Set<Integer> getWarList()
 	{
 		return _atWarWith;
 	}
 	
+	/**
+	 * Retrieves the list of current attackers.<br>
+	 * This method returns a {@code Set} of unique IDs for entities attacking the clan.
+	 * @return A {@code Set} containing the IDs of all active attackers.
+	 */
 	public Set<Integer> getAttackerList()
 	{
 		return _atWarAttackers;
 	}
 	
+	/**
+	 * Sends the current clan member list to all online members.<br>
+	 * This method refreshes the UI for every player in the clan.<br>
+	 * It clears existing lists and sends a new update packet.
+	 */
 	public void broadcastClanStatus()
 	{
 		for (Player member : getOnlineMembers(0))
@@ -1777,6 +2104,11 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Loads all subpledges for this clan from the database.<br>
+	 * It populates the internal {@code _subPledges} map with data.<br>
+	 * Any errors during the loading process are logged as warnings.
+	 */
 	private void restoreSubPledges()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1805,9 +2137,10 @@ public class Clan
 	}
 	
 	/**
-	 * used to retrieve subPledge by type
-	 * @param pledgeType
-	 * @return
+	 * Retrieves a specific sub-pledge based on its type.<br>
+	 * This method looks up the pledge in the internal collection.
+	 * @param pledgeType The unique identifier for the pledge type.
+	 * @return The {@code SubPledge} object, or {@code null} if it does not exist.
 	 */
 	public SubPledge getSubPledge(int pledgeType)
 	{
@@ -1815,9 +2148,11 @@ public class Clan
 	}
 	
 	/**
-	 * Used to retrieve subPledge by type
-	 * @param pledgeName
-	 * @return
+	 * Retrieves a {@code SubPledge} object based on its name.<br>
+	 * This method searches through all available sub-pledges.<br>
+	 * It performs a case-insensitive comparison of the provided name.
+	 * @param pledgeName The name of the sub-pledge to find.
+	 * @return The matching {@code SubPledge} object, or {@code null} if no match is found.
 	 */
 	public SubPledge getSubPledge(String pledgeName)
 	{
@@ -1833,21 +2168,32 @@ public class Clan
 	}
 	
 	/**
-	 * Used to retrieve all subPledges
-	 * @return
+	 * Retrieves all sub-pledges associated with this clan.<br>
+	 * Returns an empty list if no sub-pledges exist.
+	 * @return A {@code Collection} of {@code SubPledge} objects.
 	 */
 	public Collection<SubPledge> getAllSubPledges()
 	{
 		return _subPledges.values();
 	}
 	
+	/**
+	 * Creates a new sub-pledge for the clan.<br>
+	 * Validates requirements such as pledge type availability and reputation scores.<br>
+	 * Saves the new sub-pledge to the database and updates the clan's reputation score.
+	 * @param player The {@code Player} attempting to create the sub-pledge.
+	 * @param pledgeTypeValue The value associated with the desired pledge type.
+	 * @param leaderId The unique identifier for the sub-pledge leader.
+	 * @param subPledgeName The name of the new sub-pledge.
+	 * @return The created {@code SubPledge} object, or {@code null} if creation fails.
+	 */
 	public SubPledge createSubPledge(Player player, int pledgeTypeValue, int leaderId, String subPledgeName)
 	{
 		SubPledge subPledge = null;
 		final int pledgeType = getAvailablePledgeTypes(pledgeTypeValue);
 		if (pledgeType == 0)
 		{
-			if (pledgeType == SUBUNIT_ACADEMY)
+			if (pledgeTypeValue == SUBUNIT_ACADEMY)
 			{
 				player.sendPacket(SystemMessageId.YOUR_CLAN_HAS_ALREADY_ESTABLISHED_A_CLAN_ACADEMY);
 			}
@@ -1865,8 +2211,7 @@ public class Clan
 			return null;
 		}
 		
-		// Royal Guard 5000 points per each
-		// Order of Knights 10000 points per each
+		// Royal Guards cost 5,000 points each, while Orders of Knights cost 10,000 points each.
 		if ((pledgeType != -1) && (((_reputationScore < FeatureConfig.ROYAL_GUARD_COST) && (pledgeType < SUBUNIT_KNIGHT1)) || ((_reputationScore < FeatureConfig.KNIGHT_UNIT_COST) && (pledgeType > SUBUNIT_ROYAL2))))
 		{
 			player.sendPacket(SystemMessageId.THE_CLAN_REPUTATION_SCORE_IS_TOO_LOW);
@@ -1887,8 +2232,7 @@ public class Clan
 			
 			if (pledgeType != -1)
 			{
-				// Royal Guard 5000 points per each
-				// Order of Knights 10000 points per each
+				// Royal Guards cost 5,000 points each, while Orders of Knights cost 10,000 points each.
 				if (pledgeType < SUBUNIT_KNIGHT1)
 				{
 					setReputationScore(_reputationScore - FeatureConfig.ROYAL_GUARD_COST);
@@ -1905,11 +2249,19 @@ public class Clan
 			LOGGER.log(Level.SEVERE, "Error saving sub clan data: " + e.getMessage(), e);
 		}
 		
-		broadcastToOnlineMembers(new PledgeShowInfoUpdate(_leader.getClan()));
-		broadcastToOnlineMembers(new PledgeReceiveSubPledgeCreated(subPledge, _leader.getClan()));
+		final Clan leaderClan = _leader.getClan();
+		broadcastToOnlineMembers(new PledgeShowInfoUpdate(leaderClan));
+		broadcastToOnlineMembers(new PledgeReceiveSubPledgeCreated(subPledge, leaderClan));
 		return subPledge;
 	}
 	
+	/**
+	 * Determines the next available pledge type based on the current selection.<br>
+	 * This method handles specific logic for sub-unit progression.<br>
+	 * It returns a new {@code int} value or the original input if no special rules apply.
+	 * @param pledgeType The current pledge type identifier to check.
+	 * @return The next available pledge type as an {@code int}.
+	 */
 	public int getAvailablePledgeTypes(int pledgeType)
 	{
 		if (_subPledges.get(pledgeType) != null)
@@ -1951,6 +2303,11 @@ public class Clan
 		return pledgeType;
 	}
 	
+	/**
+	 * Updates the leader information for a specific sub-pledge in the database.<br>
+	 * This method synchronizes the {@code leader_id} and name with the current data.
+	 * @param pledgeType The unique identifier for the sub-pledge to update.
+	 */
 	public void updateSubPledgeInDB(int pledgeType)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1968,6 +2325,11 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Restores the privileges for each rank from the database.<br>
+	 * This method fetches data from the {@code clan_privs} table.<br>
+	 * It updates the {@code _privs} map with values for all valid ranks.
+	 */
 	private void restoreRankPrivs()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1982,6 +2344,7 @@ public class Clan
 				while (rset.next())
 				{
 					final int rank = rset.getInt("rank");
+					
 					// Create a SubPledge object for each record.
 					if (rank == -1)
 					{
@@ -2000,6 +2363,11 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Initializes the default privileges for clan ranks.<br>
+	 * This method populates the {@code _privs} map with {@code RankPrivs} objects.<br>
+	 * It creates entries for rank IDs from 1 to 9.
+	 */
 	public void initializePrivs()
 	{
 		for (int i = 1; i < 10; i++)
@@ -2008,11 +2376,24 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Retrieves the privileges associated with a specific rank.<br>
+	 * If no privileges are found for the given {@code rank}, it returns an empty {@code ClanPrivileges} object.
+	 * @param rank The numerical rank to look up.
+	 * @return The {@code ClanPrivileges} object for the specified rank or a new instance if none exists.
+	 */
 	public ClanPrivileges getRankPrivs(int rank)
 	{
 		return _privs.get(rank) != null ? _privs.get(rank).getPrivs() : new ClanPrivileges();
 	}
 	
+	/**
+	 * Updates the privileges associated with a specific rank.<br>
+	 * This method saves the new privileges to the database.<br>
+	 * It also updates online members who hold this rank and broadcasts the change.
+	 * @param rank The unique identifier for the clan rank.
+	 * @param privs The bitmask representing the permissions for this rank.
+	 */
 	public void setRankPrivs(int rank, int privs)
 	{
 		if (_privs.get(rank) != null)
@@ -2038,8 +2419,9 @@ public class Clan
 			{
 				if (cm.isOnline() && (cm.getPowerGrade() == rank) && (cm.getPlayer() != null))
 				{
-					cm.getPlayer().getClanPrivileges().setMask(privs);
-					cm.getPlayer().updateUserInfo();
+					final Player player = cm.getPlayer();
+					player.getClanPrivileges().setMask(privs);
+					player.updateUserInfo();
 				}
 			}
 			
@@ -2067,24 +2449,35 @@ public class Clan
 	}
 	
 	/**
-	 * @return all RankPrivs.
+	 * Retrieves all privileges associated with the clan rank.<br>
+	 * This method returns a collection of {@code RankPrivs}.<br>
+	 * If no privileges exist, it returns an empty list.
+	 * @return A {@code Collection} of {@code RankPrivs} objects.
 	 */
 	public Collection<RankPrivs> getAllRankPrivs()
 	{
 		return _privs.values();
 	}
 	
+	/**
+	 * Retrieves the unique identifier for a sub-pledge owned by a specific leader.<br>
+	 * It searches through all active sub-pledges to find a match.<br>
+	 * If no matching sub-pledge is found, it returns 0.
+	 * @param leaderId The unique ID of the clan leader to search for.
+	 * @return The {@code int} ID of the sub-pledge or 0 if not found.
+	 */
 	public int getLeaderSubPledge(int leaderId)
 	{
 		int id = 0;
 		for (SubPledge sp : _subPledges.values())
 		{
-			if (sp.getLeaderId() == 0)
+			final int spLeaderId = sp.getLeaderId();
+			if (spLeaderId == 0)
 			{
 				continue;
 			}
 			
-			if (sp.getLeaderId() == leaderId)
+			if (spLeaderId == leaderId)
 			{
 				id = sp.getId();
 			}
@@ -2093,19 +2486,46 @@ public class Clan
 		return id;
 	}
 	
+	/**
+	 * Updates the current reputation score of the clan.<br>
+	 * This method adds the specified amount to the existing score.
+	 * @param value The amount to add to the reputation score.
+	 */
 	public synchronized void addReputationScore(int value)
 	{
+		// Clans below level 5 do not accumulate reputation.
+		if (getLevel() < REPUTATION_MIN_CLAN_LEVEL)
+		{
+			return;
+		}
+		
 		setReputationScore(_reputationScore + value);
 	}
 	
+	/**
+	 * Reduces the current reputation score of the clan.<br>
+	 * This method subtracts the specified amount from the existing score.
+	 * @param value The amount to subtract from the reputation score.
+	 */
 	public synchronized void takeReputationScore(int value)
 	{
+		if (getLevel() < REPUTATION_MIN_CLAN_LEVEL)
+		{
+			return;
+		}
+		
 		setReputationScore(_reputationScore - value);
 	}
 	
+	/**
+	 * Updates the reputation score of the clan.<br>
+	 * This method handles the activation or deactivation of clan skills based on whether the score is positive or negative.<br>
+	 * It also clamps the final value between -100000000 and 100000000.
+	 * @param value The new reputation score to set.
+	 */
 	private void setReputationScore(int value)
 	{
-		if ((_reputationScore >= 0) && (value < 0))
+		if ((_reputationScore > 0) && (value <= 0))
 		{
 			broadcastToOnlineMembers(new SystemMessage(SystemMessageId.SINCE_THE_CLAN_REPUTATION_SCORE_HAS_DROPPED_TO_0_OR_LOWER_YOUR_CLAN_SKILL_S_WILL_BE_DE_ACTIVATED));
 			for (ClanMember member : _members.values())
@@ -2116,7 +2536,7 @@ public class Clan
 				}
 			}
 		}
-		else if ((_reputationScore < 0) && (value >= 0))
+		else if ((_reputationScore <= 0) && (value > 0))
 		{
 			broadcastToOnlineMembers(new SystemMessage(SystemMessageId.CLAN_SKILLS_WILL_NOW_BE_ACTIVATED_SINCE_THE_CLAN_S_REPUTATION_SCORE_IS_0_OR_HIGHER));
 			for (ClanMember member : _members.values())
@@ -2142,26 +2562,50 @@ public class Clan
 		broadcastToOnlineMembers(new PledgeShowInfoUpdate(this));
 	}
 	
+	/**
+	 * Retrieves the current reputation score of the clan.<br>
+	 * This value represents the overall standing of the group.
+	 * @return The current {@code int} reputation score.
+	 */
 	public int getReputationScore()
 	{
 		return _reputationScore;
 	}
 	
+	/**
+	 * Updates the current rank of a clan member.<br>
+	 * This method is synchronized to ensure thread safety during updates.
+	 * @param rank The new {@code int} value for the rank.
+	 */
 	public synchronized void setRank(int rank)
 	{
 		_rank = rank;
 	}
 	
+	/**
+	 * Retrieves the current rank of the clan member.
+	 * @return The integer value representing the rank.
+	 */
 	public int getRank()
 	{
 		return _rank;
 	}
 	
+	/**
+	 * Retrieves the timestamp of when the auction was last bid on.
+	 * @return The time value representing the last bid.
+	 */
 	public int getAuctionBiddedAt()
 	{
 		return _auctionBiddedAt;
 	}
 	
+	/**
+	 * Sets the timestamp of when an auction was bid.<br>
+	 * This method updates the internal field and optionally saves it to the database.
+	 * @param id The new auction bid timestamp.
+	 * @param storeInDb Set to {@code true} to persist the change in the database.
+	 */
 	public void setAuctionBiddedAt(int id, boolean storeInDb)
 	{
 		_auctionBiddedAt = id;
@@ -2182,10 +2626,13 @@ public class Clan
 	}
 	
 	/**
-	 * @param player the clan inviting player.
-	 * @param target the invited player.
-	 * @param pledgeType the pledge type to join.
-	 * @return {core true} if player and target meet various conditions to join a clan.
+	 * Checks if a player can join the clan based on various requirements.<br>
+	 * It verifies permissions, target validity, and cooldown periods.<br>
+	 * It also checks for existing memberships and pledge capacity limits.
+	 * @param player The {@code Player} attempting to perform the action.
+	 * @param target The {@code Player} who wants to join the clan.
+	 * @param pledgeType The type of pledge being joined.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	public boolean checkClanJoinCondition(Player player, Player target, int pledgeType)
 	{
@@ -2234,7 +2681,7 @@ public class Clan
 			return false;
 		}
 		
-		if (((target.getLevel() > 40) || (target.getPlayerClass().level() >= 2)) && (pledgeType == -1))
+		if (((target.getLevel() > 39) || (target.getPlayerClass().level() >= 2)) && (pledgeType == -1))
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_DOES_NOT_MEET_THE_REQUIREMENTS_TO_JOIN_A_CLAN_ACADEMY);
 			sm.addString(target.getName());
@@ -2263,9 +2710,12 @@ public class Clan
 	}
 	
 	/**
-	 * @param player the clan inviting player.
-	 * @param target the invited player.
-	 * @return {core true} if player and target meet various conditions to join a clan.
+	 * Checks if a player can join an alliance with another clan.<br>
+	 * This method validates several conditions including leadership status, penalty timers, and war states.<br>
+	 * It also ensures the target is eligible and that the alliance limit has not been exceeded.
+	 * @param player The {@code Player} attempting to initiate the alliance join.
+	 * @param target The {@code Player} who is the leader of the clan being joined.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	public boolean checkAllyJoinCondition(Player player, Player target)
 	{
@@ -2274,7 +2724,8 @@ public class Clan
 			return false;
 		}
 		
-		if ((player.getAllyId() == 0) || !player.isClanLeader() || (player.getClanId() != player.getAllyId()))
+		final int playerAllyId = player.getAllyId();
+		if ((playerAllyId == 0) || !player.isClanLeader() || (player.getClanId() != playerAllyId))
 		{
 			player.sendPacket(SystemMessageId.THIS_FEATURE_IS_ONLY_AVAILABLE_ALLIANCE_LEADERS);
 			return false;
@@ -2328,8 +2779,8 @@ public class Clan
 			if (targetClan.getAllyPenaltyType() == PENALTY_TYPE_CLAN_LEAVED)
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.S1_CLAN_CANNOT_JOIN_THE_ALLIANCE_BECAUSE_ONE_DAY_HAS_NOT_YET_PASSED_SINCE_IT_LEFT_ANOTHER_ALLIANCE);
-				sm.addString(target.getClan().getName());
-				sm.addString(target.getClan().getAllyName());
+				sm.addString(targetClan.getName());
+				sm.addString(targetClan.getAllyName());
 				player.sendPacket(sm);
 				return false;
 			}
@@ -2347,13 +2798,22 @@ public class Clan
 			return false;
 		}
 		
-		if (leaderClan.isAtWarWith(targetClan.getId()))
+		for (Clan allyClan : ClanTable.getInstance().getClanAllies(playerAllyId))
+		{
+			if (allyClan.isSiegeEnemyOf(targetClan))
+			{
+				player.sendPacket(SystemMessageId.AS_THERE_IS_A_CONFLICT_IN_THE_SIEGE_RELATIONSHIP_WITH_A_CLAN_IN_THE_ALLIANCE_YOU_CANNOT_INVITE_THAT_CLAN_TO_THE_ALLIANCE);
+				return false;
+			}
+		}
+		
+		if (!PlayerConfig.ALT_ALLY_WITH_CLANS_AT_WAR && (leaderClan.isAtWarWith(targetClan.getId()) || targetClan.isAtWarWith(leaderClan.getId())))
 		{
 			player.sendPacket(SystemMessageId.YOU_MAY_NOT_ALLY_WITH_A_CLAN_YOU_ARE_CURRENTLY_AT_WAR_WITH_THAT_WOULD_BE_DIABOLICAL_AND_TREACHEROUS);
 			return false;
 		}
 		
-		if (ClanTable.getInstance().getClanAllies(player.getAllyId()).size() >= PlayerConfig.ALT_MAX_NUM_OF_CLANS_IN_ALLY)
+		if (ClanTable.getInstance().getClanAllies(playerAllyId).size() >= PlayerConfig.ALT_MAX_NUM_OF_CLANS_IN_ALLY)
 		{
 			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_LIMIT);
 			return false;
@@ -2362,42 +2822,85 @@ public class Clan
 		return true;
 	}
 	
+	/**
+	 * Retrieves the expiration time for the ally penalty.<br>
+	 * This value is returned as a {@code long}.
+	 * @return The expiration time of the ally penalty.
+	 */
 	public long getAllyPenaltyExpiryTime()
 	{
 		return _allyPenaltyExpiryTime;
 	}
 	
+	/**
+	 * Retrieves the current penalty type for allies.<br>
+	 * This value determines how penalties are applied to allied entities.
+	 * @return the {@code int} representing the ally penalty type.
+	 */
 	public int getAllyPenaltyType()
 	{
 		return _allyPenaltyType;
 	}
 	
+	/**
+	 * Sets the expiration time for an ally penalty.<br>
+	 * This method updates both the duration and the type of the penalty.
+	 * @param expiryTime The time when the penalty should expire.
+	 * @param penaltyType The specific type of penalty to apply.
+	 */
 	public void setAllyPenaltyExpiryTime(long expiryTime, int penaltyType)
 	{
 		_allyPenaltyExpiryTime = expiryTime;
 		_allyPenaltyType = penaltyType;
 	}
 	
+	/**
+	 * Retrieves the expiration time for the character penalty.<br>
+	 * This value is returned as a {@code long}.
+	 * @return The timestamp when the character penalty expires.
+	 */
 	public long getCharPenaltyExpiryTime()
 	{
 		return _charPenaltyExpiryTime;
 	}
 	
+	/**
+	 * Sets the expiration time for character penalties.<br>
+	 * This value determines when a penalty will no longer apply to a character.
+	 * @param time The new expiry time in milliseconds.
+	 */
 	public void setCharPenaltyExpiryTime(long time)
 	{
 		_charPenaltyExpiryTime = time;
 	}
 	
+	/**
+	 * Retrieves the expiration time for the clan dissolution.<br>
+	 * This value is used to determine when a clan will be fully removed.
+	 * @return The {@code long} timestamp of the dissolution expiry.
+	 */
 	public long getDissolvingExpiryTime()
 	{
 		return _dissolvingExpiryTime;
 	}
 	
+	/**
+	 * Sets the expiration time for the clan dissolution process.<br>
+	 * This value determines when a dissolving clan will be fully removed.
+	 * @param time The expiration time in milliseconds.
+	 */
 	public void setDissolvingExpiryTime(long time)
 	{
 		_dissolvingExpiryTime = time;
 	}
 	
+	/**
+	 * Creates a new alliance for the clan led by the specified player.<br>
+	 * This method checks if the leader meets all requirements such as level and status.<br>
+	 * It also validates that the provided name is unique and follows naming rules.
+	 * @param player The {@code Player} who must be the current clan leader.
+	 * @param allyName The desired name for the new alliance.
+	 */
 	public void createAlly(Player player, String allyName)
 	{
 		if (player == null)
@@ -2423,6 +2926,12 @@ public class Clan
 			return;
 		}
 		
+		if (isInSiegeBattle())
+		{
+			player.sendPacket(SystemMessageId.YOU_CANNOT_CREATE_AN_ALLIANCE_WHILE_PARTICIPATING_IN_A_SIEGE);
+			return;
+		}
+		
 		if ((_allyPenaltyExpiryTime > System.currentTimeMillis()) && (_allyPenaltyType == PENALTY_TYPE_DISSOLVE_ALLY))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_CREATE_A_NEW_ALLIANCE_WITHIN_10_DAYS_AFTER_DISSOLUTION);
@@ -2441,7 +2950,8 @@ public class Clan
 			return;
 		}
 		
-		if ((allyName.length() > 16) || (allyName.length() < 2))
+		final int nameLength = allyName.length();
+		if ((nameLength > 16) || (nameLength < 2))
 		{
 			player.sendPacket(SystemMessageId.INCORRECT_LENGTH_FOR_AN_ALLIANCE_NAME);
 			return;
@@ -2464,6 +2974,12 @@ public class Clan
 		player.sendMessage("Alliance " + allyName + " has been created.");
 	}
 	
+	/**
+	 * Dissolves the current alliance for the player's clan.<br>
+	 * This method checks if the player is a leader and not in a siege zone.<br>
+	 * It removes all alliance links from other clans and updates the database.
+	 * @param player The {@code Player} who is attempting to dissolve the alliance.
+	 */
 	public void dissolveAlly(Player player)
 	{
 		if (_allyId == 0)
@@ -2482,6 +2998,15 @@ public class Clan
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_DISSOLVE_AN_ALLIANCE_WHILE_AN_AFFILIATED_CLAN_IS_PARTICIPATING_IN_A_SIEGE_BATTLE);
 			return;
+		}
+		
+		for (Clan allyClan : ClanTable.getInstance().getClanAllies(_allyId))
+		{
+			if (allyClan.isInSiegeBattle())
+			{
+				player.sendPacket(SystemMessageId.YOU_CANNOT_DISSOLVE_AN_ALLIANCE_WHILE_AN_AFFILIATED_CLAN_IS_PARTICIPATING_IN_A_SIEGE_BATTLE);
+				return;
+			}
 		}
 		
 		broadcastToOnlineAllyMembers(new SystemMessage(SystemMessageId.THE_ALLIANCE_HAS_BEEN_DISSOLVED));
@@ -2505,6 +3030,49 @@ public class Clan
 		updateClanInDB();
 	}
 	
+	/**
+	 * Checks if this clan fights as attacker or defender in a castle siege that is in progress.
+	 * @return {@code true} if the clan takes part in a running siege, {@code false} otherwise.
+	 */
+	public boolean isInSiegeBattle()
+	{
+		for (Siege siege : SiegeManager.getInstance().getSieges())
+		{
+			if (siege.isInProgress() && (siege.checkIsAttacker(this) || siege.checkIsDefender(this)))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Checks if this clan and the given clan are registered on opposite sides of a castle siege.
+	 * @param clan The {@code Clan} to compare with.
+	 * @return {@code true} if one clan attacks where the other defends, {@code false} otherwise.
+	 */
+	public boolean isSiegeEnemyOf(Clan clan)
+	{
+		for (Siege siege : SiegeManager.getInstance().getSieges())
+		{
+			if ((siege.checkIsAttacker(this) && siege.checkIsDefender(clan)) || (siege.checkIsDefender(this) && siege.checkIsAttacker(clan)))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Attempts to increase the current clan level.<br>
+	 * Checks if the {@code Player} is the leader and meets all required costs.<br>
+	 * Deducts necessary resources like SP, Adena, items, or reputation points.<br>
+	 * Updates the clan level and notifies relevant systems on success.
+	 * @param player The {@code Player} attempting to level up the clan.
+	 * @return {@code true} if the level up was successful, {@code false} otherwise.
+	 */
 	public boolean levelUpClan(Player player)
 	{
 		if (!player.isClanLeader())
@@ -2526,12 +3094,13 @@ public class Clan
 			case 0:
 			{
 				// Upgrade to 1
-				if ((player.getSp() >= 20000) && (player.getAdena() >= 650000) && player.reduceAdena(ItemProcessType.FEE, 650000, player.getTarget(), true))
+				final long sp = player.getSp();
+				if ((sp >= 20000) && (player.getAdena() >= 650000) && player.reduceAdena(ItemProcessType.FEE, 650000, player.getTarget(), true))
 				{
-					player.setSp(player.getSp() - 20000);
-					final SystemMessage sp = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
-					sp.addInt(20000);
-					player.sendPacket(sp);
+					player.setSp(sp - 20000);
+					final SystemMessage spMsg = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
+					spMsg.addInt(20000);
+					player.sendPacket(spMsg);
 					increaseClanLevel = true;
 				}
 				break;
@@ -2539,12 +3108,13 @@ public class Clan
 			case 1:
 			{
 				// Upgrade to 2
-				if ((player.getSp() >= 100000) && (player.getAdena() >= 2500000) && player.reduceAdena(ItemProcessType.FEE, 2500000, player.getTarget(), true))
+				final long sp = player.getSp();
+				if ((sp >= 100000) && (player.getAdena() >= 2500000) && player.reduceAdena(ItemProcessType.FEE, 2500000, player.getTarget(), true))
 				{
-					player.setSp(player.getSp() - 100000);
-					final SystemMessage sp = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
-					sp.addInt(100000);
-					player.sendPacket(sp);
+					player.setSp(sp - 100000);
+					final SystemMessage spMsg = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
+					spMsg.addInt(100000);
+					player.sendPacket(spMsg);
 					increaseClanLevel = true;
 				}
 				break;
@@ -2552,12 +3122,13 @@ public class Clan
 			case 2:
 			{
 				// Upgrade to 3
-				if ((player.getSp() >= 350000) && (player.getInventory().getItemByItemId(1419) != null) && player.destroyItemByItemId(ItemProcessType.FEE, 1419, 1, player.getTarget(), false))
+				final long sp = player.getSp();
+				if ((sp >= 350000) && (player.getInventory().getItemByItemId(1419) != null) && player.destroyItemByItemId(ItemProcessType.FEE, 1419, 1, player.getTarget(), false))
 				{
-					player.setSp(player.getSp() - 350000);
-					final SystemMessage sp = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
-					sp.addInt(350000);
-					player.sendPacket(sp);
+					player.setSp(sp - 350000);
+					final SystemMessage spMsg = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
+					spMsg.addInt(350000);
+					player.sendPacket(spMsg);
 					final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_DISAPPEARED);
 					sm.addItemName(1419);
 					player.sendPacket(sm);
@@ -2568,12 +3139,13 @@ public class Clan
 			case 3:
 			{
 				// Upgrade to 4 (itemId 3874 = Alliance Manifesto).
-				if ((player.getSp() >= 1000000) && (player.getInventory().getItemByItemId(3874) != null) && player.destroyItemByItemId(ItemProcessType.FEE, 3874, 1, player.getTarget(), false))
+				final long sp = player.getSp();
+				if ((sp >= 1000000) && (player.getInventory().getItemByItemId(3874) != null) && player.destroyItemByItemId(ItemProcessType.FEE, 3874, 1, player.getTarget(), false))
 				{
-					player.setSp(player.getSp() - 1000000);
-					final SystemMessage sp = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
-					sp.addInt(1000000);
-					player.sendPacket(sp);
+					player.setSp(sp - 1000000);
+					final SystemMessage spMsg = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
+					spMsg.addInt(1000000);
+					player.sendPacket(spMsg);
 					final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_DISAPPEARED);
 					sm.addItemName(3874);
 					player.sendPacket(sm);
@@ -2584,12 +3156,13 @@ public class Clan
 			case 4:
 			{
 				// Upgrade to 5 (itemId 3870 = Seal of Aspiration).
-				if ((player.getSp() >= 2500000) && (player.getInventory().getItemByItemId(3870) != null) && player.destroyItemByItemId(ItemProcessType.FEE, 3870, 1, player.getTarget(), false))
+				final long sp = player.getSp();
+				if ((sp >= 2500000) && (player.getInventory().getItemByItemId(3870) != null) && player.destroyItemByItemId(ItemProcessType.FEE, 3870, 1, player.getTarget(), false))
 				{
-					player.setSp(player.getSp() - 2500000);
-					final SystemMessage sp = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
-					sp.addInt(2500000);
-					player.sendPacket(sp);
+					player.setSp(sp - 2500000);
+					final SystemMessage spMsg = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
+					spMsg.addInt(2500000);
+					player.sendPacket(spMsg);
 					final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_DISAPPEARED);
 					sm.addItemName(3870);
 					player.sendPacket(sm);
@@ -2663,6 +3236,12 @@ public class Clan
 		return true;
 	}
 	
+	/**
+	 * Updates the clan level in the database and memory.<br>
+	 * This method also updates the leader's siege skills based on the new level.<br>
+	 * It broadcasts a notification to all online members about the change.
+	 * @param level The new level to set for the clan.
+	 */
 	public void changeLevel(int level)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -2683,15 +3262,26 @@ public class Clan
 		if (_leader.isOnline())
 		{
 			final Player leader = _leader.getPlayer();
-			if (level > 4)
+			if (level >= SiegeManager.getInstance().getSiegeClanMinLevel())
 			{
 				SiegeManager.getInstance().addSiegeSkills(leader);
-				leader.sendPacket(SystemMessageId.NOW_THAT_YOUR_CLAN_LEVEL_IS_ABOVE_LEVEL_5_IT_CAN_ACCUMULATE_CLAN_REPUTATION_POINTS);
 			}
-			else if (level < 5)
+			else
 			{
 				SiegeManager.getInstance().removeSiegeSkills(leader);
 			}
+			
+			if (level > 4)
+			{
+				leader.sendPacket(SystemMessageId.NOW_THAT_YOUR_CLAN_LEVEL_IS_ABOVE_LEVEL_5_IT_CAN_ACCUMULATE_CLAN_REPUTATION_POINTS);
+			}
+		}
+		
+		// The pledge class of every member depends on the clan level.
+		for (Player member : getOnlineMembers(0))
+		{
+			member.setPledgeClass(ClanMember.calculatePledgeClass(member));
+			member.broadcastUserInfo();
 		}
 		
 		// Notify all the members about it.
@@ -2700,8 +3290,10 @@ public class Clan
 	}
 	
 	/**
-	 * Change the clan crest. If crest id is 0, crest is removed. New crest id is saved to database.
-	 * @param crestId if 0, crest is removed, else new crest id is set and saved to database
+	 * Updates the clan crest to a new identifier.<br>
+	 * This method removes the old crest if one exists.<br>
+	 * It updates the database and broadcasts the change to all online members.
+	 * @param crestId The new unique identifier for the clan crest.
 	 */
 	public void changeClanCrest(int crestId)
 	{
@@ -2731,9 +3323,10 @@ public class Clan
 	}
 	
 	/**
-	 * Change the ally crest. If crest id is 0, crest is removed. New crest id is saved to database.
-	 * @param crestId if 0, crest is removed, else new crest id is set and saved to database
-	 * @param onlyThisClan
+	 * Updates the ally crest for a specific clan or its allies.<br>
+	 * This method modifies the database and broadcasts changes to online players.
+	 * @param crestId The unique identifier of the new crest to apply.
+	 * @param onlyThisClan If {@code true}, only updates the current clan. If {@code false}, it updates all clans associated with the ally.
 	 */
 	public void changeAllyCrest(int crestId, boolean onlyThisClan)
 	{
@@ -2784,8 +3377,10 @@ public class Clan
 	}
 	
 	/**
-	 * Change the large crest. If crest id is 0, crest is removed. New crest id is saved to database.
-	 * @param crestId if 0, crest is removed, else new crest id is set and saved to database
+	 * Updates the large crest associated with this clan.<br>
+	 * This method removes the old crest if it exists and saves the new one to the database.<br>
+	 * It also broadcasts the updated information to all online members.
+	 * @param crestId The unique identifier for the new large crest.
 	 */
 	public void changeLargeCrest(int crestId)
 	{
@@ -2815,10 +3410,11 @@ public class Clan
 	}
 	
 	/**
-	 * Check if this clan can learn the skill for the given skill ID, level.
-	 * @param skillId
-	 * @param skillLevel
-	 * @return {@code true} if skill can be learned.
+	 * Checks if a specific sub-skill can be learned.<br>
+	 * It verifies if the requested level is the next available level for any active sub-pledge.
+	 * @param skillId The unique identifier of the skill to check.
+	 * @param skillLevel The target level of the skill to learn.
+	 * @return {@code true} if the skill can be learned, otherwise {@code false}.
 	 */
 	public boolean isLearnableSubSkill(int skillId, int skillLevel)
 	{
@@ -2863,6 +3459,13 @@ public class Clan
 		return false;
 	}
 	
+	/**
+	 * Checks if a specific skill can be learned as part of a sub-pledge.<br>
+	 * It verifies if the skill is the next logical step in the progression tree.
+	 * @param skill The {@code Skill} object to check.
+	 * @param subType The type of sub-pledge associated with the skill.
+	 * @return {@code true} if the skill is learnable, otherwise {@code false}.
+	 */
 	public boolean isLearnableSubPledgeSkill(Skill skill, int subType)
 	{
 		// academy
@@ -2897,6 +3500,12 @@ public class Clan
 		return false;
 	}
 	
+	/**
+	 * Sets the ID of the new leader for the clan.<br>
+	 * If {@code storeInDb} is {@code true}, it updates the database immediately.
+	 * @param objectId The unique identifier of the new leader.
+	 * @param storeInDb Whether to save this change to the database.
+	 */
 	public void setNewLeaderId(int objectId, boolean storeInDb)
 	{
 		_newLeaderId = objectId;
@@ -2906,46 +3515,87 @@ public class Clan
 		}
 	}
 	
+	/**
+	 * Retrieves the ID of the new clan leader.<br>
+	 * This value is used during the process of changing leadership.
+	 * @return the {@code int} ID of the new leader.
+	 */
 	public int getNewLeaderId()
 	{
 		return _newLeaderId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} object for the new leader.<br>
+	 * This method uses the internal ID to fetch the player from the world.
+	 * @return the {@code Player} instance of the new leader.
+	 */
 	public Player getNewLeader()
 	{
 		return World.getPlayer(_newLeaderId);
 	}
 	
+	/**
+	 * Retrieves the name of the new clan leader.<br>
+	 * This method looks up the name using the {@code _newLeaderId}.
+	 * @return The name of the new leader as a {@code String}.
+	 */
 	public String getNewLeaderName()
 	{
-		return CharInfoTable.getInstance().getNameById(_newLeaderId);
+		return PlayerInfoTable.getInstance().getNameById(_newLeaderId);
 	}
 	
+	/**
+	 * Retrieves the total number of siege kills for this clan.
+	 * @return The current count of siege kills as an {@code int}.
+	 */
 	public int getSiegeKills()
 	{
 		return _siegeKills.get();
 	}
 	
+	/**
+	 * Retrieves the total number of deaths during a siege.
+	 * @return The current count of siege deaths as an {@code int}.
+	 */
 	public int getSiegeDeaths()
 	{
 		return _siegeDeaths.get();
 	}
 	
+	/**
+	 * Increments the total number of siege kills for the clan.<br>
+	 * This method updates the internal counter and returns the new value.
+	 * @return The updated count of siege kills as an {@code int}.
+	 */
 	public int addSiegeKill()
 	{
 		return _siegeKills.incrementAndGet();
 	}
 	
+	/**
+	 * Increments the total number of siege deaths.<br>
+	 * This method updates the internal counter for siege fatalities.
+	 * @return The new total count of siege deaths as an {@code int}.
+	 */
 	public int addSiegeDeath()
 	{
 		return _siegeDeaths.incrementAndGet();
 	}
 	
+	/**
+	 * Resets the siege kills counter to {@code 0}.<br>
+	 * This method clears the current progress for siege kills.
+	 */
 	public void clearSiegeKills()
 	{
 		_siegeKills.set(0);
 	}
 	
+	/**
+	 * Resets the siege death counter to {@code 0}.<br>
+	 * This method clears the current count of deaths recorded during a siege.
+	 */
 	public void clearSiegeDeaths()
 	{
 		_siegeDeaths.set(0);

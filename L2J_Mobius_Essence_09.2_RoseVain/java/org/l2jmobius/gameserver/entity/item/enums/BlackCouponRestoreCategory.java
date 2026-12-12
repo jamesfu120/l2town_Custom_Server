@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.item.enums;
 
+/**
+ * Defines the categories for items that can be restored via black coupons.<br>
+ * This enum is used to identify which types of items are eligible for restoration.
+ */
 public enum BlackCouponRestoreCategory
 {
 	WEAPON(5, 98022),
@@ -30,22 +34,45 @@ public enum BlackCouponRestoreCategory
 	final int _id;
 	final int _couponId;
 	
+	/**
+	 * Creates a new instance of {@code BlackCouponRestoreCategory}.<br>
+	 * This constructor initializes the category with its unique identifiers.
+	 * @param id The unique identifier for the category.
+	 * @param couponId The associated coupon identifier.
+	 */
 	private BlackCouponRestoreCategory(int id, int couponId)
 	{
 		_id = id;
 		_couponId = couponId;
 	}
 	
+	/**
+	 * Retrieves the unique category identifier.<br>
+	 * This value corresponds to the {@code _id} field of the {@code BlackCouponRestoreCategory}.
+	 * @return The integer ID of the category.
+	 */
 	public int getCategoryID()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the coupon.<br>
+	 * This value is used to identify specific types of coupons in the system.
+	 * @return The {@code int} value representing the coupon ID.
+	 */
 	public int getCouponId()
 	{
 		return _couponId;
 	}
 	
+	/**
+	 * Retrieves a {@code BlackCouponRestoreCategory} based on its unique ID.<br>
+	 * This method searches through all available categories.<br>
+	 * It returns the matching category if found.
+	 * @param id The unique identifier of the category to find.
+	 * @return The corresponding {@code BlackCouponRestoreCategory} or {@code null} if no match exists.
+	 */
 	public static BlackCouponRestoreCategory getCategoryById(int id)
 	{
 		for (BlackCouponRestoreCategory category : values())

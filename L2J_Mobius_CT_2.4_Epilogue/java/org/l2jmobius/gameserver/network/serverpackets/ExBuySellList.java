@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items that can be bought or sold from an NPC.<br>
+ * It contains the necessary data for the client to display the merchant's inventory.
  * @author ShanSoft
  */
 public class ExBuySellList extends ServerPacket
@@ -44,6 +46,14 @@ public class ExBuySellList extends ServerPacket
 	private Collection<Item> _refundList = null;
 	private final boolean _done;
 	
+	/**
+	 * Creates a new {@code ExBuySellList} packet for a specific player.<br>
+	 * This constructor initializes the list of products and available items.<br>
+	 * It also captures the current amount of money and refund status.
+	 * @param player The {@code Player} who is interacting with the buy list.
+	 * @param list The {@code BuyListHolder} containing the product information.
+	 * @param done A boolean indicating if the transaction process is finished.
+	 */
 	public ExBuySellList(Player player, BuyListHolder list, boolean done)
 	{
 		_money = player.getAdena();
@@ -67,6 +77,15 @@ public class ExBuySellList extends ServerPacket
 		_done = done;
 	}
 	
+	/**
+	 * Creates a new {@code ExBuySellList} packet for a specific player.<br>
+	 * This constructor initializes the list of products and available items.<br>
+	 * It also sets the tax rate and completion status.
+	 * @param player The {@code Player} who is interacting with the buy list.
+	 * @param list The {@code BuyListHolder} containing the product information.
+	 * @param taxRate The double value representing the current tax rate.
+	 * @param done A boolean indicating if the transaction process is finished.
+	 */
 	public ExBuySellList(Player player, BuyListHolder list, double taxRate, boolean done)
 	{
 		_money = player.getAdena();
@@ -100,13 +119,14 @@ public class ExBuySellList extends ServerPacket
 		buffer.writeShort(_buyList.size());
 		for (Product item : _buyList)
 		{
-			buffer.writeShort(item.getItem().getType1());
+			final int type = item.getItem().getType1();
+			buffer.writeShort(type);
 			buffer.writeInt(0); // objectId
 			buffer.writeInt(item.getItemId());
 			buffer.writeLong(item.getCount() < 0 ? 0 : item.getCount());
 			buffer.writeShort(item.getItem().getType2());
 			buffer.writeShort(0); // ?
-			if (item.getItem().getType1() != ItemTemplate.TYPE1_ITEM_QUESTITEM_ADENA)
+			if (type != ItemTemplate.TYPE1_ITEM_QUESTITEM_ADENA)
 			{
 				buffer.writeInt(item.getItem().getBodyPart().getMask());
 				buffer.writeShort(0); // item enchant level

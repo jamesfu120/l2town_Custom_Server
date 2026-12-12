@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Ranku's AI.
+ * This class defines the artificial intelligence behavior for the {@code Ranku} NPC.<br>
+ * It handles the logic for how this entity interacts with players and other entities in the game world.
  * @author GKR
  */
 public class Ranku extends Script
@@ -42,14 +43,26 @@ public class Ranku extends Script
 	// Misc
 	private static final Set<Integer> MY_TRACKING_SET = ConcurrentHashMap.newKeySet();
 	
+	/**
+	 * Initializes the {@code Ranku} script.<br>
+	 * Registers the required attack and kill IDs for this NPC.
+	 */
 	public Ranku()
 	{
 		addAttackId(RANKU);
 		addKillId(RANKU, MINION);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Ranku} NPC.<br>
+	 * This method checks for a "checkup" event to manage minion health.<br>
+	 * It reduces the HP of tracked minions if they are alive.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance where the event occurred.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("checkup") && (npc.getId() == RANKU) && !npc.isDead())
 		{
@@ -62,12 +75,19 @@ public class Ranku extends Script
 				}
 			}
 			
-			startQuestTimer("checkup", 1000, npc, null);
+			startScriptTimer("checkup", 1000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the target is a specific boss and triggers unique dialogue for its minions.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -78,17 +98,26 @@ public class Ranku extends Script
 				if ((minion != null) && !minion.isDead() && !MY_TRACKING_SET.contains(minion.getObjectId()))
 				{
 					minion.broadcastSay(ChatType.NPC_GENERAL, "Don't kill me please... Something's strangling me...");
-					startQuestTimer("checkup", 1000, npc, null);
+					startScriptTimer("checkup", 1000, npc);
 					MY_TRACKING_SET.add(minion.getObjectId());
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for minions and the main boss.<br>
+	 * It updates tracking sets and can spawn new entities.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (npc.getId() == MINION)
+		final int npcId = npc.getId();
+		if (npcId == MINION)
 		{
 			MY_TRACKING_SET.remove(npc.getObjectId());
 			
@@ -99,7 +128,7 @@ public class Ranku extends Script
 				minion2.teleToLocation(npc.getLocation());
 			}
 		}
-		else if (npc.getId() == RANKU)
+		else if (npcId == RANKU)
 		{
 			for (Monster minion : npc.asMonster().getMinionList().getSpawnedMinions())
 			{

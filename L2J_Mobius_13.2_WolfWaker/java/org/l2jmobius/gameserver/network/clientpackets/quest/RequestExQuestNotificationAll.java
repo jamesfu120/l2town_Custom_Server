@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotificationAll;
 
 /**
+ * This packet is sent by the client to request a notification for all active ExQuests.<br>
+ * It allows the server to synchronize quest information with the player's UI.
  * @author Magik
  */
 public class RequestExQuestNotificationAll extends ClientPacket

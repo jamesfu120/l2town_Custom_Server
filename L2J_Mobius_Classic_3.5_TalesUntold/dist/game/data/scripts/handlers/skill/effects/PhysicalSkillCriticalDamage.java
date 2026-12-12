@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of critical damage modifiers to physical skills.<br>
+ * This class modifies how {@code Stat} values are calculated during a skill effect.<br>
+ * It ensures that critical hits correctly scale based on the character's attributes.
  * @author Sdw
  */
 public class PhysicalSkillCriticalDamage extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code PhysicalSkillCriticalDamage}.<br>
+	 * This effect modifies the physical skill critical damage stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PhysicalSkillCriticalDamage(StatSet params)
 	{
 		super(params, Stat.PHYSICAL_SKILL_CRITICAL_DAMAGE, Stat.PHYSICAL_SKILL_CRITICAL_DAMAGE_ADD);

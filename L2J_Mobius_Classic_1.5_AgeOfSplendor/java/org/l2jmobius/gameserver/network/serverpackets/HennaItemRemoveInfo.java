@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client that a {@code Henna} item has been removed.<br>
+ * It is used to synchronize the removal of henna effects and items from the player's state.
  * @author Mobius
  */
 public class HennaItemRemoveInfo extends ServerPacket
@@ -35,6 +37,12 @@ public class HennaItemRemoveInfo extends ServerPacket
 	private final Player _player;
 	private final Henna _henna;
 	
+	/**
+	 * This constructor initializes a new {@code HennaItemRemoveInfo} packet.<br>
+	 * It stores the specific {@code Henna} item and the {@code Player} who is removing it.
+	 * @param henna The {@code Henna} item to be removed.
+	 * @param player The {@code Player} performing the removal action.
+	 */
 	public HennaItemRemoveInfo(Henna henna, Player player)
 	{
 		_henna = henna;
@@ -52,17 +60,17 @@ public class HennaItemRemoveInfo extends ServerPacket
 		buffer.writeInt(_henna.isAllowedClass(_player.getPlayerClass())); // able to remove or not
 		buffer.writeLong(_player.getAdena());
 		buffer.writeInt(_player.getINT()); // current INT
-		buffer.writeInt(_player.getINT() - _player.getHennaValue(BaseStat.INT)); // equip INT
+		buffer.writeInt(_player.getINT() - _henna.getBaseStats(BaseStat.INT)); // equip INT
 		buffer.writeInt(_player.getSTR()); // current STR
-		buffer.writeInt(_player.getSTR() - _player.getHennaValue(BaseStat.STR)); // equip STR
+		buffer.writeInt(_player.getSTR() - _henna.getBaseStats(BaseStat.STR)); // equip STR
 		buffer.writeInt(_player.getCON()); // current CON
-		buffer.writeInt(_player.getCON() - _player.getHennaValue(BaseStat.CON)); // equip CON
+		buffer.writeInt(_player.getCON() - _henna.getBaseStats(BaseStat.CON)); // equip CON
 		buffer.writeInt(_player.getMEN()); // current MEN
-		buffer.writeInt(_player.getMEN() - _player.getHennaValue(BaseStat.MEN)); // equip MEN
+		buffer.writeInt(_player.getMEN() - _henna.getBaseStats(BaseStat.MEN)); // equip MEN
 		buffer.writeInt(_player.getDEX()); // current DEX
-		buffer.writeInt(_player.getDEX() - _player.getHennaValue(BaseStat.DEX)); // equip DEX
+		buffer.writeInt(_player.getDEX() - _henna.getBaseStats(BaseStat.DEX)); // equip DEX
 		buffer.writeInt(_player.getWIT()); // current WIT
-		buffer.writeInt(_player.getWIT() - _player.getHennaValue(BaseStat.WIT)); // equip WIT
+		buffer.writeInt(_player.getWIT() - _henna.getBaseStats(BaseStat.WIT)); // equip WIT
 		buffer.writeInt(0); // current LUC
 		buffer.writeInt(0); // equip LUC
 		buffer.writeInt(0); // current CHA

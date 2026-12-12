@@ -399,6 +399,9 @@
 		</stats>
 		<skills>
 			<skill id="21326" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Elemental Shirt: Enchant Effect -->
+			<skill id="36050" level="1" type="ON_ENCHANT" type_value="3" /> <!-- 8th Anniversary Event Shirt: Enchant Effect - Fire Resistance -->
+			<skill id="9367" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Pa'agrio's Help -->
+			<skill id="9367" level="2" type="ON_ENCHANT" type_value="8" /> <!-- Pa'agrio's Help -->
 		</skills>
 	</item>
 	<item id="34624" name="Sayha's Shirt" type="Armor">
@@ -421,6 +424,10 @@
 		</stats>
 		<skills>
 			<skill id="21326" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Elemental Shirt: Enchant Effect -->
+			<skill id="36053" level="1" type="ON_ENCHANT" type_value="3" /> <!-- 8th Anniversary Event Shirt: Enchant Effect - Wind Resistance -->
+			<skill id="9371" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Sayha's Portal -->
+			<skill id="9373" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Sayha's Help -->
+			<skill id="9373" level="2" type="ON_ENCHANT" type_value="8" /> <!-- Sayha's Help -->
 		</skills>
 	</item>
 	<item id="34625" name="Eva's Shirt" type="Armor">
@@ -443,6 +450,9 @@
 		</stats>
 		<skills>
 			<skill id="21326" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Elemental Shirt: Enchant Effect -->
+			<skill id="36056" level="1" type="ON_ENCHANT" type_value="3" /> <!-- 8th Anniversary Event Shirt: Enchant Effect - Water Resistance -->
+			<skill id="9365" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Eva's Help -->
+			<skill id="9365" level="2" type="ON_ENCHANT" type_value="8" /> <!-- Eva's Help -->
 		</skills>
 	</item>
 	<item id="34626" name="Maphr's Shirt" type="Armor">
@@ -464,6 +474,9 @@
 		</stats>
 		<skills>
 			<skill id="21326" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Elemental Shirt: Enchant Effect -->
+			<skill id="36059" level="1" type="ON_ENCHANT" type_value="3" /> <!-- 8th Anniversary Event Shirt: Enchant Effect - Earth Resistance -->
+			<skill id="9369" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Power of Maphr -->
+			<skill id="9369" level="2" type="ON_ENCHANT" type_value="8" /> <!-- Power of Maphr -->
 		</skills>
 	</item>
 	<item id="34627" name="Scroll: Enchant Elemental Shirt" type="EtcItem">

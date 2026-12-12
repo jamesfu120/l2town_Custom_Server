@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Etina Helper Elikia AI.
+ * This class defines the artificial intelligence for the {@code EtinaHelperElikia} NPC.<br>
+ * It handles the behavior of this helper during the solo instance.
  * @author CostyKiller
  */
 public class EtinaHelperElikia extends Script
@@ -73,6 +74,10 @@ public class EtinaHelperElikia extends Script
 		293, // Fall of Etina (Solo)
 	};
 	
+	/**
+	 * Initializes the script for {@code EtinaHelperElikia}.<br>
+	 * Registers necessary event listeners and IDs.
+	 */
 	private EtinaHelperElikia()
 	{
 		addSpellFinishedId(ETINA_HELPER_ELIKIA);
@@ -81,8 +86,16 @@ public class EtinaHelperElikia extends Script
 		setInstanceStatusChangeId(this::onInstanceStatusChange, ETINA_SOLO_INSTANCES);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method processes logic when the event name is {@code CHECK_ACTION}.<br>
+	 * It manages movement and target selection based on the player's distance.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance that owns this script.
+	 * @param player The {@code Player} object involved in the interaction.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if ((instance != null) && event.equals("CHECK_ACTION"))
@@ -129,6 +142,12 @@ public class EtinaHelperElikia extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature attacks an entity.<br>
+	 * This method checks if a {@code FriendlyNpc} is attacked by a non-playable character.<br>
+	 * It triggers a warning message if certain random conditions are met.
+	 * @param event The {@code OnCreatureAttacked} event containing the attacker and target details.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final FriendlyNpc npc = (FriendlyNpc) event.getTarget();
@@ -142,16 +161,29 @@ public class EtinaHelperElikia extends Script
 		}
 	}
 	
+	/**
+	 * Handles changes to the instance status.<br>
+	 * This method checks if the instance is in a specific state.<br>
+	 * It adds a repeating timer for {@code ETINA_HELPER_ELIKIA} NPCs when triggered.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final int status = event.getStatus();
 		if ((status == 1) || (status == 2) || (status == 3))
 		{
 			final Instance instance = event.getWorld();
-			instance.getAliveNpcs(ETINA_HELPER_ELIKIA).forEach(etinaHelperElikia -> getTimers().addRepeatingTimer("CHECK_ACTION", 3000, etinaHelperElikia, null));
+			instance.getAliveNpcs(ETINA_HELPER_ELIKIA).forEach(etinaHelperElikia -> startScriptTimer("CHECK_ACTION", 3000, etinaHelperElikia, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the seen entity is a {@code Player}.<br>
+	 * If it is a player, it saves the player object into the NPC variables.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -161,6 +193,11 @@ public class EtinaHelperElikia extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EtinaHelperElikia} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EtinaHelperElikia();

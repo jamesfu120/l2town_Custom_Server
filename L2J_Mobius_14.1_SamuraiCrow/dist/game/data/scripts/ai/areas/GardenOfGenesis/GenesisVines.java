@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Genesis Vines AI.
+ * Handles the artificial intelligence for the {@code GenesisVines} entities.<br>
+ * This script defines the behaviors and actions performed by these vines within the Garden of Genesis area.
  * @author St3eT
  */
 public class GenesisVines extends Script
@@ -36,13 +37,24 @@ public class GenesisVines extends Script
 	private static final SkillHolder VINE_SKILL = new SkillHolder(14092, 1);
 	private static final SkillHolder ROSE_VINE_SKILL = new SkillHolder(14091, 1);
 	
+	/**
+	 * Private constructor for the {@code GenesisVines} class.<br>
+	 * This constructor initializes the script and registers the required spawn IDs.
+	 */
 	private GenesisVines()
 	{
 		addSpawnId(VINE, ROSE_VINE);
 	}
 	
+	/**
+	 * Handles specific events for the {@code GenesisVines} script.<br>
+	 * It manages skill casting logic and NPC deletion based on event types.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("CAST_SKILL") && npc.isScriptValue(1))
 		{
@@ -52,28 +64,37 @@ public class GenesisVines extends Script
 				addSkillCastDesire(npc, npc, skill, 23);
 			}
 			
-			startQuestTimer("CAST_SKILL", 3000, npc, null);
+			startScriptTimer("CAST_SKILL", 3000, npc);
 		}
 		else if (event.equals("DELETE"))
 		{
 			npc.setScriptValue(0);
 			npc.deleteMe();
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} first appears in the world.<br>
+	 * It initializes the NPC by disabling its core AI.<br>
+	 * It sets specific script values and starts new quest timers.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.disableCoreAI(true);
 		npc.setScriptValue(1);
-		cancelQuestTimer("CAST_SKILL", npc, null);
-		cancelQuestTimer("DELETE", npc, null);
-		startQuestTimer("CAST_SKILL", 3000, npc, null);
-		startQuestTimer("DELETE", 150000, npc, null);
+		cancelScriptTimer("CAST_SKILL", npc);
+		cancelScriptTimer("DELETE", npc);
+		startScriptTimer("CAST_SKILL", 3000, npc);
+		startScriptTimer("DELETE", 150000, npc);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code GenesisVines} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GenesisVines();

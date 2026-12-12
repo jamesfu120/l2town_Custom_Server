@@ -32,10 +32,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Saving the Treasure Dealer<br>
- * Raider's Crossroads belongs to the Nerva Orcs who have built many barracks there. Among other buildings, there's a prison where the Treasure Dealer is held captive.<br>
- * When you kill the Nerva Orcs on the Raider's Crossroads, there's a certain probability of getting Nerva's Temporary Prison Key. The key is used to open the door to Nerva's Temporary Prison.<br>
- * If you save Treasure Dealer Kaysen and then talk to him, there's a low probability of getting an additional reward. However, Kaysen may turn into a monster - Nerva Kaiser.<br>
+ * This class handles the logic for saving the Treasure Dealer Kaysen in Raider's Crossroads.<br>
+ * It manages interactions with the NPC after he is freed from Nerva's Temporary Prison.<br>
+ * Players may receive a reward or trigger a transformation into a monster.
  * @author Index
  */
 public class Kaysen extends Script
@@ -65,6 +64,10 @@ public class Kaysen extends Script
 	private static final int REWARD_CHANCE = 10;
 	private static final long EXP_REWARD = 1000000000;
 	
+	/**
+	 * Private constructor for the {@code Kaysen} class.<br>
+	 * This constructor initializes the script data and spawn locations.
+	 */
 	private Kaysen()
 	{
 		addStartNpc(KAYSEN);
@@ -79,23 +82,19 @@ public class Kaysen extends Script
 		}
 	}
 	
+	/**
+	 * Handles various script events for the Kaysen NPC.<br>
+	 * This method processes logic such as shouting, rewards, and transformations.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
-			case "NPC_SHOUT":
-			{
-				if (npc.isSpawned())
-				{
-					World.forFirstVisibleObjectInRange(npc, Door.class, Npc.INTERACTION_DISTANCE, door -> !door.isOpen(), door ->
-					{
-						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.FIND_THE_PRISON_KEY_CARRIED_BY_THE_NERVA_ORCS_AND_GET_ME_OUT_OF_HERE_I_LL_MAKE_IT_WORTH_YOUR_WHILE_I_PROMISE);
-						startQuestTimer("NPC_SHOUT", getRandom(10, 15) * 1000, npc, null);
-					});
-				}
-				break;
-			}
 			case "KAYSEN_OKAY":
 			{
 				if (player.calculateDistance3D(npc) < Npc.INTERACTION_DISTANCE)
@@ -111,27 +110,56 @@ public class Kaysen extends Script
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_THOUGHT_I_D_BE_A_PUSHOVER_DIDN_T_YOU);
 						giveItems(player, REWARD);
-						startQuestTimer("KAYSEN_DELETE", 3000, npc, null);
+						startScriptTimer("KAYSEN_DELETE", 3000, npc);
 					}
 					else
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WHAT_WHAT_S_HAPPENING_TO_MY_BODY_ARGH);
-						startQuestTimer("KAYSEN_TRANSFORM", 3000, npc, null);
+						startScriptTimer("KAYSEN_TRANSFORM", 3000, npc);
 					}
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Kaysen NPC.<br>
+	 * This method processes logic such as shouting, rewards, and transformations.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "NPC_SHOUT":
+			{
+				if (npc.isSpawned())
+				{
+					World.forFirstVisibleObjectInRange(npc, Door.class, Npc.INTERACTION_DISTANCE, door -> !door.isOpen(), door ->
+					{
+						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.FIND_THE_PRISON_KEY_CARRIED_BY_THE_NERVA_ORCS_AND_GET_ME_OUT_OF_HERE_I_LL_MAKE_IT_WORTH_YOUR_WHILE_I_PROMISE);
+						startScriptTimer("NPC_SHOUT", getRandom(10, 15) * 1000, npc);
+					});
 				}
 				break;
 			}
 			case "KAYSEN_DELETE":
 			{
 				npc.deleteMe();
-				startQuestTimer("KAYSEN_RESPAWN", 3600000, npc, null);
+				startScriptTimer("KAYSEN_RESPAWN", 3600000, npc);
 				break;
 			}
 			case "KAYSEN_TRANSFORM":
 			{
 				npc.deleteMe();
 				addSpawn(NERVAS_KAYSEN, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 180000);
-				startQuestTimer("KAYSEN_RESPAWN", 3600000, npc, null);
+				startScriptTimer("KAYSEN_RESPAWN", 3600000, npc);
 				break;
 			}
 			case "KAYSEN_RESPAWN":
@@ -140,10 +168,15 @@ public class Kaysen extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with {@code Kaysen}.<br>
+	 * It checks if the prison door is visible to determine which dialog file to show.
+	 * @param npc The {@code Npc} instance being interacted with.
+	 * @param player The {@code Player} instance initiating the conversation.
+	 * @return A string representing the path to the dialog file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -155,12 +188,25 @@ public class Kaysen extends Script
 		return "19458.html";
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes a quest timer for the NPC to shout.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_SHOUT", getRandom(10, 15) * 1000, npc, null);
+		startScriptTimer("NPC_SHOUT", getRandom(10, 15) * 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method rewards the {@code Player} with experience points based on level differences.<br>
+	 * It also displays a screen message to the player upon success.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was triggered by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -181,6 +227,11 @@ public class Kaysen extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Kaysen} class.<br>
+	 * It initializes a new instance of the {@code Kaysen} script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new Kaysen();

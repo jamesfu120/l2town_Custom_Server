@@ -113,7 +113,7 @@ public class Q00062_PathOfTheTrooper extends Quest
 					if (qs.isCond(2) && (getQuestItemsCount(killer, FELIM_LIZARDMAN_HEAD) < 5))
 					{
 						giveItems(killer, FELIM_LIZARDMAN_HEAD, 1);
-						if (getQuestItemsCount(killer, FELIM_LIZARDMAN_HEAD) == 5)
+						if (getQuestItemsCount(killer, FELIM_LIZARDMAN_HEAD) >= 5)
 						{
 							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -129,7 +129,7 @@ public class Q00062_PathOfTheTrooper extends Quest
 					if (qs.isCond(3) && (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) < 10))
 					{
 						giveItems(killer, VENOMOUS_SPIDERS_LEG, 1);
-						if (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) == 10)
+						if (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) >= 10)
 						{
 							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -203,7 +203,7 @@ public class Q00062_PathOfTheTrooper extends Quest
 						}
 						case 4:
 						{
-							takeItems(player, SHUBAINS_RECOMMENDATION, 1);
+							takeItems(player, SHUBAINS_RECOMMENDATION, -1);
 							qs.setMemoState(5);
 							qs.setCond(5, true);
 							htmltext = "32197-08.html";
@@ -218,7 +218,7 @@ public class Q00062_PathOfTheTrooper extends Quest
 							else
 							{
 								giveAdena(player, 163800, true);
-								takeItems(player, TUMRAN_BUGBEAR_HEART, 1);
+								takeItems(player, TUMRAN_BUGBEAR_HEART, -1);
 								giveItems(player, GWAINS_RECOMMENDATION, 1);
 								final int level = player.getLevel();
 								if (level >= 20)

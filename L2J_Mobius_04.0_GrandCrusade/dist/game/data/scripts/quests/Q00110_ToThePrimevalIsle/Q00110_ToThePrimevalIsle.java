@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00110_ToThePrimevalIsle;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * To the Primeval Isle (110)
- * @author Adry_85, Gladicek
+ * @author Adry_85, Mobius, Altur
  */
 public class Q00110_ToThePrimevalIsle extends Quest
 {
@@ -35,15 +39,11 @@ public class Q00110_ToThePrimevalIsle extends Quest
 	// Item
 	private static final int ANCIENT_BOOK = 8777;
 	
-	// Misc
-	private static final int MIN_LEVEL = 75;
-	
 	public Q00110_ToThePrimevalIsle()
 	{
 		super(110);
 		addStartNpc(ANTON);
 		addTalkId(ANTON, MARQUEZ);
-		addCondMinLevel(MIN_LEVEL, "");
 		registerQuestItems(ANCIENT_BOOK);
 	}
 	
@@ -56,89 +56,96 @@ public class Q00110_ToThePrimevalIsle extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		String htmltext = null;
 		switch (event)
 		{
-			case "31338-03.htm":
-			case "31338-04.htm":
-			case "32113-02.html":
-			case "32113-03.html":
+			case "scroll_seller_anton_q0110_03.htm":
+			case "scroll_seller_anton_q0110_04.htm":
 			{
-				htmltext = event;
+				if (!qs.isCreated())
+				{
+					return null;
+				}
+				
 				break;
 			}
-			case "31338-05.html":
+			case "scroll_seller_anton_q0110_05.html":
 			{
+				if (!qs.isCreated())
+				{
+					return null;
+				}
+				
 				giveItems(player, ANCIENT_BOOK, 1);
 				qs.startQuest();
 				break;
 			}
-			case "32113-04.html":
-			case "32113-05.html":
+			case "marquez_q0110_03.html":
+			case "marquez_q0110_04.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1))
 				{
-					if ((player.getLevel() >= MIN_LEVEL))
-					{
-						giveAdena(player, 189208, true);
-						addExpAndSp(player, 887732, 213);
-						qs.exitQuest(false, true);
-					}
-					else
-					{
-						htmltext = getNoQuestLevelRewardMsg(player);
-					}
-					break;
+					return null;
 				}
+				
 				break;
+			}
+			case "marquez_q0110_05.html":
+			case "marquez_q0110_06.html":
+			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
+				giveAdena(player, 189208, true);
+				addExpAndSp(player, 887732, 213);
+				qs.exitQuest(false, true);
+				break;
+			}
+			default:
+			{
+				return null;
 			}
 		}
 		
-		return htmltext;
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		if (qs == null)
-		{
-			return getNoQuestMsg(player);
-		}
-		
 		String htmltext = getNoQuestMsg(player);
-		
-		switch (qs.getState())
+		switch (npc.getId())
 		{
-			case State.CREATED:
+			case ANTON:
 			{
-				if (npc.getId() == ANTON)
+				switch (qs.getState())
 				{
-					htmltext = "31338-01.htm";
-				}
-				break;
-			}
-			case State.STARTED:
-			{
-				if (npc.getId() == ANTON)
-				{
-					if (qs.isCond(1))
+					case State.CREATED:
 					{
-						htmltext = "32113-06.html";
+						htmltext = (player.getLevel() < 75) ? "scroll_seller_anton_q0110_02.htm" : "scroll_seller_anton_q0110_01.htm";
+						break;
 					}
-				}
-				else if (npc.getId() == MARQUEZ)
-				{
-					if (qs.isCond(1))
+					case State.STARTED:
 					{
-						htmltext = "32113-01.html";
+						htmltext = "scroll_seller_anton_q0110_07.html";
+						break;
+					}
+					case State.COMPLETED:
+					{
+						htmltext = getAlreadyCompletedMsg(player);
+						break;
 					}
 				}
 				break;
 			}
-			case State.COMPLETED:
+			case MARQUEZ:
 			{
-				htmltext = getAlreadyCompletedMsg(player);
+				if (qs.isCond(1))
+				{
+					htmltext = "marquez_q0110_01.html";
+				}
 				break;
 			}
 		}

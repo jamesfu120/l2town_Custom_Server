@@ -37,10 +37,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsSummonResult;
 
 /**
+ * Handles the logic for using a {@code RelicSummonCoupon} item.<br>
+ * This class processes the request to summon relics based on the coupon's data.<br>
+ * It validates the player's ability to use the coupon and triggers the summoning mechanics.
  * @author CostyKiller, Brado
  */
 public class RelicSummonCoupon implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a specific item by a playable entity.<br>
+	 * It checks if the user is a {@code Player} and not currently casting.<br>
+	 * The method also verifies account variables before processing the request.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The item being used.
+	 * @param forceUse Whether the use of the item should be forced.
+	 * @return {@code true} if the item was successfully used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -64,7 +76,7 @@ public class RelicSummonCoupon implements IItemHandler
 		// If you have 100 relics in your confirmation list, restrictions are applied to the relic summoning and compounding functions.
 		// Counted like RequestRelicsCombination (unconfirmed relics are set on summon to index 300), the account variable is never written.
 		int unconfirmedRelics = 0;
-		for (PlayerRelicData relic : player.getRelics())
+		for (PlayerRelicData relic : player.getRelicList().getRelics())
 		{
 			if ((relic.getRelicIndex() >= 300) && (relic.getRelicCount() == 1))
 			{
@@ -96,7 +108,7 @@ public class RelicSummonCoupon implements IItemHandler
 		
 		for (int relicId : obtainedRelics)
 		{
-			player.handleRelicAcquisition(relicId);
+			player.getRelicList().handleAcquisition(relicId);
 			if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 			{
 				player.sendMessage("Summoned relic ID: " + relicId);

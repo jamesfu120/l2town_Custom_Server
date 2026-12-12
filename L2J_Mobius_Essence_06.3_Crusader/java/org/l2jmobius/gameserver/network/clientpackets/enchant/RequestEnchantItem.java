@@ -56,6 +56,9 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.EnchantResult;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.challengepoint.ExEnchantChallengePointInfo;
 
 /**
+ * Handles the client request to enchant an item.<br>
+ * This packet initiates the enchantment process for a specific {@code Item}.<br>
+ * It validates the requirements and triggers the corresponding server-side logic.
  * @author Mobius
  */
 public class RequestEnchantItem extends ClientPacket
@@ -82,13 +85,23 @@ public class RequestEnchantItem extends ClientPacket
 		}
 		
 		final EnchantItemRequest request = player.getRequest(EnchantItemRequest.class);
-		if ((request == null) || request.isProcessing())
+		if (request == null)
 		{
 			return;
 		}
 		
+		// Atomically claim the request so two concurrent enchant packets cannot both pass and over-enchant past the cap.
+		synchronized (request)
+		{
+			if (request.isProcessing())
+			{
+				return;
+			}
+			
+			request.setProcessing(true);
+		}
+		
 		request.setEnchantingItem(_objectId);
-		request.setProcessing(true);
 		
 		if (!player.isOnline() || getClient().isDetached())
 		{
@@ -357,6 +370,9 @@ public class RequestEnchantItem extends ClientPacket
 									player.sendSkillList();
 								}
 							});
+							
+							// Set skills that need a higher enchant apply at once, without a re-equip.
+							player.getInventory().refreshArmorSets(item);
 						}
 						
 						player.broadcastUserInfo(); // Update user info.

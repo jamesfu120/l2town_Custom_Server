@@ -21,6 +21,9 @@ import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 
 /**
+ * Handles the client request to add an expansion alarm for a specific quest.<br>
+ * This packet allows players to set up notifications for quest progress.<br>
+ * It interacts with {@code Quest} objects to manage alarm states.
  * @author Sdw
  */
 public class RequestAddExpandQuestAlarm extends ClientPacket

@@ -657,6 +657,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22039" level="1" /> <!-- Rune of Exp. 30% -->
 		</skills>
@@ -674,6 +675,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22039" level="2" /> <!-- Rune of Exp. 50% -->
 		</skills>
@@ -691,6 +693,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22039" level="1" /> <!-- Rune of Exp. 30% -->
 		</skills>
@@ -708,6 +711,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22039" level="2" /> <!-- Rune of Exp. 50% -->
 		</skills>
@@ -725,6 +729,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22039" level="1" /> <!-- Rune of Exp. 30% -->
 		</skills>
@@ -742,6 +747,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22039" level="2" /> <!-- Rune of Exp. 50% -->
 		</skills>
@@ -759,6 +765,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22040" level="1" /> <!-- Rune of SP 30% -->
 		</skills>
@@ -776,6 +783,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22040" level="2" /> <!-- Rune of SP 50% -->
 		</skills>
@@ -793,6 +801,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22040" level="1" /> <!-- Rune of SP 30% -->
 		</skills>
@@ -810,6 +819,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22040" level="2" /> <!-- Rune of SP 50% -->
 		</skills>
@@ -827,6 +837,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22040" level="1" /> <!-- Rune of SP 30% -->
 		</skills>
@@ -844,6 +855,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22040" level="2" /> <!-- Rune of SP 50% -->
 		</skills>
@@ -861,6 +873,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22041" level="1" /> <!-- Rune of Crystal Level 3 -->
 		</skills>
@@ -878,6 +891,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22041" level="2" /> <!-- Rune of Crystal Level 5 -->
 		</skills>
@@ -895,6 +909,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22041" level="1" /> <!-- Rune of Crystal Level 3 -->
 		</skills>
@@ -912,6 +927,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22041" level="2" /> <!-- Rune of Crystal Level 5 -->
 		</skills>
@@ -929,6 +945,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22041" level="1" /> <!-- Rune of Crystal Level 3 -->
 		</skills>
@@ -946,6 +963,7 @@
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22041" level="2" /> <!-- Rune of Crystal Level 5 -->
 		</skills>
@@ -1882,6 +1900,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_premium" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21051" level="1" /> <!-- Steam Beetle Mount -->
 			<skill id="839" level="1" type="ON_UNEQUIP" /> <!-- Dismount -->

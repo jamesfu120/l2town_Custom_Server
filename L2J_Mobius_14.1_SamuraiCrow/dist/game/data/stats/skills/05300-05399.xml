@@ -96,7 +96,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -177,7 +177,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -269,7 +269,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -345,7 +345,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -416,7 +416,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -491,7 +491,7 @@
 			<value level="8">86</value>
 			<value level="9">87</value>
 		</mpConsume>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -553,7 +553,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -633,7 +633,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -724,7 +724,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -779,22 +779,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -839,22 +839,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -902,22 +902,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -966,22 +966,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1029,22 +1029,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1131,22 +1131,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1195,22 +1195,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1258,22 +1258,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1320,22 +1320,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1369,22 +1369,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1417,22 +1417,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1464,22 +1464,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1513,22 +1513,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1561,22 +1561,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1608,22 +1608,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1657,22 +1657,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1705,22 +1705,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1753,22 +1753,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1817,22 +1817,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1880,22 +1880,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1942,22 +1942,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -1994,22 +1994,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -2087,28 +2087,28 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
 		</mpInitialConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -3321,7 +3321,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -3402,7 +3402,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -3494,7 +3494,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -3570,7 +3570,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="BlockActions">
@@ -3629,7 +3629,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -3705,7 +3705,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="BlockActions">
@@ -3755,7 +3755,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="5369" toLevel="9" name="Poison">
 		<!-- Level 1: Inflicts Poison on the target and decreases HP. Effect 8. Inflicted status: Infection (Bleed, Poison). -->
@@ -3817,7 +3817,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -3908,7 +3908,7 @@
 			<value level="9">87</value>
 		</mpConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5371" toLevel="9" name="Aura Burn">
 		<icon>icon.skill0000</icon>
@@ -3934,22 +3934,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -3994,22 +3994,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4056,22 +4056,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4105,22 +4105,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4168,22 +4168,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4255,22 +4255,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4304,22 +4304,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4352,22 +4352,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4400,22 +4400,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4452,22 +4452,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4500,22 +4500,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4551,22 +4551,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4603,22 +4603,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4651,22 +4651,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4698,22 +4698,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4747,22 +4747,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4795,22 +4795,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4843,22 +4843,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4895,22 +4895,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -4958,22 +4958,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -5020,22 +5020,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -5083,22 +5083,22 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
@@ -5176,28 +5176,28 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 			<value level="4">60</value>
-			<value level="5">62</value>
-			<value level="6">62</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
 			<value level="7">62</value>
 			<value level="8">62</value>
 			<value level="9">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
 			<value level="7">16</value>
 			<value level="8">16</value>
 			<value level="9">16</value>
 		</mpInitialConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -5359,6 +5359,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>75</power>

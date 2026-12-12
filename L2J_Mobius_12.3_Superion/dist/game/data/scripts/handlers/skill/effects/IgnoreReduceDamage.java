@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect that allows a character to ignore damage reduction from enemies.<br>
+ * It modifies the {@code Stat} values during combat calculations to bypass defensive modifiers.
  * @author fruit
  */
 public class IgnoreReduceDamage extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code IgnoreReduceDamage}.<br>
+	 * This effect applies the {@code IGNORE_REDUCE_DAMAGE} stat.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public IgnoreReduceDamage(StatSet params)
 	{
 		super(params, Stat.IGNORE_REDUCE_DAMAGE);

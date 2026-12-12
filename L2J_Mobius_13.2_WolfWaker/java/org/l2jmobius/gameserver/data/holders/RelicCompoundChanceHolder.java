@@ -24,7 +24,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.RelicGrade;
 
 /**
  * Holds the compound chance configuration for a specific relic grade.<br>
- * Maps to the {@code <combineData>} XML element in RelicData.xml.
+ * This class maps to the {@code <combineData>} XML element in {@code RelicData.xml}.
  * @author CostyKiller
  */
 public class RelicCompoundChanceHolder
@@ -35,6 +35,15 @@ public class RelicCompoundChanceHolder
 	private final int _successCommonChance;
 	private final int _successShiningChance;
 	
+	/**
+	 * Creates a new {@code RelicCompoundChanceHolder} instance.<br>
+	 * This constructor initializes the chances for different relic outcomes based on the provided grade.
+	 * @param grade The {@code RelicGrade} this holder applies to.
+	 * @param failCommonChance The chance to fail and receive a common item.
+	 * @param failShiningChance The chance to fail and receive a shining item.
+	 * @param successCommonChance The chance to succeed and receive a common item.
+	 * @param successShiningChance The chance to succeed and receive a shining item.
+	 */
 	public RelicCompoundChanceHolder(RelicGrade grade, int failCommonChance, int failShiningChance, int successCommonChance, int successShiningChance)
 	{
 		_grade = grade;
@@ -44,14 +53,20 @@ public class RelicCompoundChanceHolder
 		_successShiningChance = successShiningChance;
 	}
 	
+	/**
+	 * Retrieves the {@code RelicGrade} associated with this holder.<br>
+	 * This value identifies which grade these chances belong to.
+	 * @return The {@code RelicGrade} of this configuration.
+	 */
 	public RelicGrade getGrade()
 	{
 		return _grade;
 	}
 	
 	/**
-	 * Chance to fail and receive a same-grade COMMON relic.
-	 * @return
+	 * Retrieves the failure chance for a common grade relic.<br>
+	 * This value is used during the compound chance calculation.
+	 * @return The integer value of the fail common chance.
 	 */
 	public int getFailCommonChance()
 	{
@@ -59,8 +74,9 @@ public class RelicCompoundChanceHolder
 	}
 	
 	/**
-	 * Chance to fail and receive a same-grade SHINING relic.
-	 * @return
+	 * Retrieves the chance for a failed shining result.<br>
+	 * This value is specific to the current {@code RelicGrade}.
+	 * @return The integer percentage of the fail shining chance.
 	 */
 	public int getFailShiningChance()
 	{
@@ -68,8 +84,9 @@ public class RelicCompoundChanceHolder
 	}
 	
 	/**
-	 * Chance to succeed and receive a higher-grade COMMON relic.
-	 * @return
+	 * Retrieves the success chance for a common grade relic.<br>
+	 * This value is used during the compound chance calculation.
+	 * @return The {@code int} value representing the success chance.
 	 */
 	public int getSuccessCommonChance()
 	{
@@ -77,8 +94,9 @@ public class RelicCompoundChanceHolder
 	}
 	
 	/**
-	 * Chance to succeed and receive a higher-grade SHINING relic.
-	 * @return
+	 * Retrieves the chance for a successful shining result.<br>
+	 * This value is specific to the current {@code RelicGrade}.
+	 * @return The success shining chance as an {@code int}.
 	 */
 	public int getSuccessShiningChance()
 	{
@@ -86,8 +104,9 @@ public class RelicCompoundChanceHolder
 	}
 	
 	/**
-	 * Total success chance (common + shining upgrade).
-	 * @return
+	 * Calculates the total success chance for this relic grade.<br>
+	 * It adds the common and shining success chances together.
+	 * @return The sum of {@code _successCommonChance} and {@code _successShiningChance}.
 	 */
 	public int getTotalSuccessChance()
 	{

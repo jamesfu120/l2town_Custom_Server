@@ -228,6 +228,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18580" level="1" /> <!-- Extra Pass: Nightmare Kamaloka -->
 		</skills>
@@ -566,6 +567,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -585,6 +587,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -604,6 +607,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -623,6 +627,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -642,6 +647,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -661,6 +667,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -689,6 +696,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46737" name="Practice Bait" type="EtcItem">
 		<!-- Bait used to catch practice fish. Ineffective in catching other types of fish. -->
@@ -717,6 +725,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -756,6 +765,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -826,6 +836,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46744" name="Varka's Badge: General" type="EtcItem">
 		<!-- Badge of Silenos Generals at Varka Silenos Barracks. Take it to Giant's Minion Hansen at Varka Silenos Barracks to receive a reward. -->
@@ -836,6 +847,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46745" name="Ketra's Badge: Soldier" type="EtcItem">
 		<!-- Badge of a Ketra Soldier. Take it to Giant's Minion Lugonnes in the Ketra Orc Outpost to get a reward. -->
@@ -846,6 +858,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46746" name="Ketra's Badge: General" type="EtcItem">
 		<!-- Badge of a Ketra General. Take it to Giant's Minion Lugonnes in the Ketra Orc Outpost to get a reward. -->
@@ -856,6 +869,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46747" name="Shinedust" type="EtcItem">
 		<!-- Dust from Shining Stone. Collect a certain amount and purify to gain the same effects as a Shining Stone. -->
@@ -866,6 +880,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46748" name="Giant's Shining Stone" type="EtcItem">
 		<!-- A Shine Stone that the Giant's Minion Retbach created by collecting Shinedust. This can be used on the Root of the Lesser Giant to induce evolution. -->
@@ -877,6 +892,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46749" name="Resistance Mark" type="EtcItem">
 		<!-- A Mark obtained as a reward for working hard for the safety of Kamael and all races in the Giant's Cave. Collect a certain number of these and take them to Kekropus to be recognized as a member of the Resistance. -->
@@ -887,6 +903,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46750" name="Resistance Mark Lv. 1" type="EtcItem">
 		<!-- Obtained as a reward for fighting against the Giants in the Giant's Cave alongside with Kamael. Collect 40 of these and go to Kekropus to get Mark of Resistance Lv. 2. -->
@@ -937,6 +954,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46756" name="Minion's Report" type="EtcItem">
 		<!-- A report sent by the Giant's Minion Retbach to Hermuncus. -->
@@ -947,6 +965,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46757" name="Giants' Relic Key" type="EtcItem">
 		<!-- Key that can be used to open the 7 doors concealing the Giant's Relics on the lower level of the Giants's Cave. -->
@@ -954,6 +973,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46758" name="Steel Requiem Weapon Coupon" type="EtcItem">
 		<!-- Can be exchanged for a Requiem Weapon through the Adventurers' Guide in each village. -->
@@ -963,6 +983,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46759" name="Steel Apocalypse Weapon Coupon" type="EtcItem">
 		<!-- Can be exchanged for an Apocalypse Weapon through the Adventurers' Guide in each village. -->
@@ -972,6 +993,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46760" name="Steel Armor Pack" type="EtcItem">
 		<!-- Double-click to obtain either Immortal or Twilight Armor. -->
@@ -983,6 +1005,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46761" name="Schumadriba's Reward Pack" type="EtcItem">
 		<!-- A reward box received from Schumadriba for thwarting the evolution of the Giants. You did this by collecting the Shinedust that Giants need to evolve in the upper level of the Giant's Cave. Double-click to view the item. -->
@@ -993,6 +1016,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46762" name="Schumadriba's Advanced Reward Treasure Chest" type="EtcItem">
 		<!-- A reward box received from Schumadriba for defeating the successfully evolved Giants in the lower level of the Giant's Cave. Double-click to view the item. -->
@@ -1003,6 +1027,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46763" name="Scroll of Escape: Giant's Cave" type="EtcItem">
 		<!-- Teleports to Krenaht in the Giant's Cave. -->
@@ -1016,6 +1041,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1328,6 +1354,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46784" name="Red Zubei Transformation Potion" type="EtcItem">
 		<!-- Changes the armor appearance to that of Red Zubei for 1 h. -->
@@ -1339,6 +1366,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46785" name="Spirit Fragment" type="EtcItem">
 		<!-- A fragment of the Spirit Realm, received from the Distorted Spirits inside the Dimensional Crack. -->
@@ -1350,6 +1378,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46786" name="Key to the Dimension Dissolver's Prison" type="EtcItem">
 		<!-- The key that opens the door to the Dimension Dissolver's Prison, sealed deep within the Dimensional Crack. -->
@@ -1359,6 +1388,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46787" name="Remnant of the Rift" type="EtcItem">
 		<!-- A Remnant of the Rift gained after completing daily explorations of the Dimensional Crack. This is a mark indicating how many times you have participated in daily explorations. -->
@@ -1381,6 +1411,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46789" name="Fairy Blood" type="EtcItem">
 		<!-- Blood of the Reckless Fairy. Required to create a potion to calm the reckless energy of Fairies and Satyrs. Collect these and take them to a Fairy Citizen to receive a reward. -->
@@ -1392,6 +1423,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46790" name="Satyr Blood" type="EtcItem">
 		<!-- Blood of the Reckless Satyr. Required to create a potion to calm the reckless energy of Fairies and Satyrs. Collect these and take them to a Fairy Citizen to receive a reward. -->
@@ -1403,6 +1435,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46791" name="Paulina's Sword of Revolution" type="Weapon">
 		<!-- Sword of Revolution imbued with the energy of Paulina. Cannot be enchanted, upgraded with Soul Crystal, augmented, and imbued with an attribute. <Special Option>. Atk. Spd. +5%, Critical Rate for standard attacks +30. -->

@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import quests.Q00111_ElrokianHuntersProof.Q00111_ElrokianHuntersProof;
 
 /**
- * Asamah AI.
+ * This class defines the artificial intelligence behavior for the {@code Asamah} NPC.<br>
+ * It handles the logic and actions performed by this specific entity within the game world.
  * @author Adry_85
  * @since 2.6.0.0
  */
@@ -33,11 +34,24 @@ public class Asamah extends Script
 	// NPC
 	private static final int ASAMAH = 32115;
 	
+	/**
+	 * Constructs a new {@code Asamah} instance.<br>
+	 * This constructor initializes the script and registers the first talk ID.
+	 */
 	public Asamah()
 	{
 		addFirstTalkId(ASAMAH);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Asamah} script.<br>
+	 * It checks if the {@code event} matches certain HTML files.<br>
+	 * If a match is found, it returns the filename as text.
+	 * @param event The name of the event or HTML file being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file if matched, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -50,6 +64,14 @@ public class Asamah extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It checks if the player has completed the {@code Q00111_ElrokianHuntersProof} quest.<br>
+	 * Returns different HTML files based on the quest status.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -57,6 +79,11 @@ public class Asamah extends Script
 		return ((qs != null) && (qs.isCompleted())) ? "32115-01.htm" : "32115-02.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Asamah} application.<br>
+	 * It initializes a new instance of the {@code Asamah} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Asamah();

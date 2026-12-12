@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of accuracy-related effects to a character.<br>
+ * It modifies the {@code Stat} values associated with hit chance and precision.
  * @author Sdw
  */
 public class Accuracy extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code Accuracy} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public Accuracy(StatSet params)
 	{
 		super(params, Stat.ACCURACY_COMBAT);

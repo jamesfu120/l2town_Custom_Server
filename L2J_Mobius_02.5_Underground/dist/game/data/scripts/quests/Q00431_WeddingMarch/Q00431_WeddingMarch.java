@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00431_WeddingMarch;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Wedding March (431)
- * @author eyjine
+ * @author eyjine, Mobius
  */
 public class Q00431_WeddingMarch extends Quest
 {
@@ -66,21 +70,43 @@ public class Q00431_WeddingMarch extends Quest
 		}
 		
 		String htmltext = null;
-		if (event.equalsIgnoreCase("31042-02.htm"))
+		if (event.equalsIgnoreCase("muzyk_q0431_0104.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = event;
 		}
-		else if (event.equalsIgnoreCase("31042-06.html"))
+		else if (event.equalsIgnoreCase("muzyk_q0431_0201.html"))
 		{
 			if (getQuestItemsCount(player, SILVER_CRYSTAL) < CRYSTAL_COUNT)
 			{
-				return "31042-05.html";
+				return "muzyk_q0431_0202.html";
 			}
 			
 			giveItems(player, WEDDING_ECHO_CRYSTAL, 25);
 			qs.exitQuest(true, true);
 			htmltext = event;
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (qs.getState())
+		{
+			case State.CREATED:
+			{
+				htmltext = (player.getLevel() >= MIN_LEVEL) ? "muzyk_q0431_0101.htm" : "muzyk_q0431_0103.htm";
+				break;
+			}
+			case State.STARTED:
+			{
+				htmltext = qs.isCond(1) ? "muzyk_q0431_0106.html" : "muzyk_q0431_0105.html";
+				break;
+			}
 		}
 		
 		return htmltext;
@@ -102,28 +128,5 @@ public class Q00431_WeddingMarch extends Quest
 				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		String htmltext = getNoQuestMsg(player);
-		final QuestState qs = getQuestState(player, true);
-		
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "31042-01.htm" : "31042-00.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				htmltext = qs.isCond(1) ? "31042-03.html" : "31042-04.html";
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

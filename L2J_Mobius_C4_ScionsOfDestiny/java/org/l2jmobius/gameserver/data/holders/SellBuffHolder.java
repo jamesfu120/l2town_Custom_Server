@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
- * Simple class for storing info for Selling Buffs system.
+ * This class serves as a simple data holder for the Selling Buffs system.<br>
+ * It stores relevant information required to manage and process these buffs.
  * @author St3eT
  */
 public class SellBuffHolder
@@ -25,22 +26,43 @@ public class SellBuffHolder
 	private final int _skillId;
 	private int _price;
 	
+	/**
+	 * Creates a new {@code SellBuffHolder} instance.<br>
+	 * This constructor initializes the buff data with a specific ID and cost.
+	 * @param skillId The unique identifier for the skill.
+	 * @param price The amount of currency required to sell the buff.
+	 */
 	public SellBuffHolder(int skillId, int price)
 	{
 		_skillId = skillId;
 		_price = price;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the skill.<br>
+	 * This value is used to identify which buff is being sold.
+	 * @return The {@code int} ID of the skill.
+	 */
 	public int getSkillId()
 	{
 		return _skillId;
 	}
 	
+	/**
+	 * Updates the price of the selling buff.<br>
+	 * This method sets the {@code _price} field to the provided value.
+	 * @param price The new price to set.
+	 */
 	public void setPrice(int price)
 	{
 		_price = price;
 	}
 	
+	/**
+	 * Retrieves the current price of the buff.<br>
+	 * This value is stored in the {@code _price} field.
+	 * @return The price as an {@code int}.
+	 */
 	public int getPrice()
 	{
 		return _price;

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
@@ -36,7 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author DS
+ * Manages the logic and state for the {@code Olympiad} system.<br>
+ * It handles player participation, scoring, and rewards during competitions.
+ * @author DS, Mobius
  */
 public class OlympiadManager
 {
@@ -44,6 +50,11 @@ public class OlympiadManager
 	private final Map<Integer, List<Integer>> _classBasedRegisters;
 	private final List<List<Integer>> _teamsBasedRegisters;
 	
+	/**
+	 * Initializes a new instance of the {@code OlympiadManager}.<br>
+	 * This constructor is protected to ensure only internal classes can create it.<br>
+	 * Use {@code getInstance} instead.
+	 */
 	protected OlympiadManager()
 	{
 		_nonClassBasedRegisters = new CopyOnWriteArrayList<>();
@@ -51,55 +62,97 @@ public class OlympiadManager
 		_teamsBasedRegisters = new CopyOnWriteArrayList<>();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code OlympiadManager}.<br>
+	 * This method provides a global access point to the manager.<br>
+	 * Use this to interact with olympiad mechanics throughout the server.
+	 * @return The single instance of {@code OlympiadManager}.
+	 */
 	public static OlympiadManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;
 	}
 	
+	/**
+	 * Retrieves the list of players registered for non-class based competitions.<br>
+	 * This method returns the internal list of IDs.
+	 * @return a {@code List<Integer>} containing the registered player IDs.
+	 */
 	public List<Integer> getRegisteredNonClassBased()
 	{
 		return _nonClassBasedRegisters;
 	}
 	
+	/**
+	 * Retrieves the map of class-based registrations.<br>
+	 * This map links a class ID to a list of registered player IDs.
+	 * @return A {@code Map<Integer, List<Integer>>} containing all class-based registrations.
+	 */
 	public Map<Integer, List<Integer>> getRegisteredClassBased()
 	{
 		return _classBasedRegisters;
 	}
 	
+	/**
+	 * Retrieves the list of teams that have registered for competition.<br>
+	 * Each inner {@code List<Integer>} contains the IDs of players in a team.
+	 * @return A {@code List<List<Integer>>} containing all registered teams.
+	 */
 	public List<List<Integer>> getRegisteredTeamsBased()
 	{
 		return _teamsBasedRegisters;
 	}
 	
+	/**
+	 * Checks if there are enough registered players for each class.<br>
+	 * It filters the {@code _classBasedRegisters} based on the {@code OlympiadConfig.OLYMPIAD_CLASSED} limit.
+	 * @return A list of lists containing player IDs that meet the registration requirements, or {@code null} if none do.
+	 */
 	protected List<List<Integer>> hasEnoughRegisteredClassed()
 	{
 		List<List<Integer>> result = null;
 		for (Entry<Integer, List<Integer>> classList : _classBasedRegisters.entrySet())
 		{
-			if ((classList.getValue() != null) && (classList.getValue().size() >= OlympiadConfig.OLYMPIAD_CLASSED))
+			final List<Integer> value = classList.getValue();
+			if ((value != null) && (value.size() >= OlympiadConfig.OLYMPIAD_CLASSED))
 			{
 				if (result == null)
 				{
 					result = new CopyOnWriteArrayList<>();
 				}
 				
-				result.add(classList.getValue());
+				result.add(value);
 			}
 		}
 		
 		return result;
 	}
 	
+	/**
+	 * Checks if the number of non-class based registrations meets the required amount.<br>
+	 * It compares the size of {@code _nonClassBasedRegisters} against the value in {@code OlympiadConfig.OLYMPIAD_NONCLASSED}.
+	 * @return {@code true} if there are enough registered players, otherwise {@code false}.
+	 */
 	protected boolean hasEnoughRegisteredNonClassed()
 	{
 		return _nonClassBasedRegisters.size() >= OlympiadConfig.OLYMPIAD_NONCLASSED;
 	}
 	
+	/**
+	 * Checks if the number of registered teams meets the required amount.<br>
+	 * It compares the size of {@code _teamsBasedRegisters} against {@code OlympiadConfig.OLYMPIAD_TEAMS}.
+	 * @return {@code true} if there are enough teams, otherwise {@code false}.
+	 */
 	protected boolean hasEnoughRegisteredTeams()
 	{
 		return _teamsBasedRegisters.size() >= OlympiadConfig.OLYMPIAD_TEAMS;
 	}
 	
+	/**
+	 * Clears all registered players from the olympiad system.<br>
+	 * This method empties both class-based and non-class-based register sets.<br>
+	 * It also clears the data in {@code AntiFeedManager}.
+	 */
 	protected void clearRegistered()
 	{
 		_nonClassBasedRegisters.clear();
@@ -108,11 +161,27 @@ public class OlympiadManager
 		AntiFeedManager.getInstance().clear(AntiFeedManager.OLYMPIAD_ID);
 	}
 	
+	/**
+	 * Checks if a specific {@code Player} is currently registered.<br>
+	 * This method returns {@code true} if the player is in the registry.<br>
+	 * It returns {@code false} otherwise.
+	 * @param noble The {@code Player} to check.
+	 * @return {@code true} if the player is registered, {@code false} otherwise.
+	 */
 	public boolean isRegistered(Player noble)
 	{
 		return isRegistered(noble, noble, false);
 	}
 	
+	/**
+	 * Checks if a specific noble is already registered in the olympiad.<br>
+	 * It checks both class-based and non-class-based registration lists.<br>
+	 * If {@code showMessage} is {@code true}, it sends a notification to the player.
+	 * @param noble The {@code Player} object to check for registration status.
+	 * @param player The {@code Player} who will receive the message if one is shown.
+	 * @param showMessage A boolean flag indicating whether to send a system message.
+	 * @return {@code true} if the noble is registered, otherwise {@code false}.
+	 */
 	private boolean isRegistered(Player noble, Player player, boolean showMessage)
 	{
 		final Integer objId = noble.getObjectId();
@@ -161,11 +230,26 @@ public class OlympiadManager
 		return false;
 	}
 	
+	/**
+	 * Checks if a {@code Player} is currently involved in any competition.<br>
+	 * This method returns {@code true} if the player is registered or actively competing.
+	 * @param noble The {@code Player} to check.
+	 * @return {@code true} if the player is part of a competition, {@code false} otherwise.
+	 */
 	public boolean isRegisteredInComp(Player noble)
 	{
 		return isRegistered(noble, noble, false) || isInCompetition(noble, noble, false);
 	}
 	
+	/**
+	 * Checks if a specific noble is currently participating in an olympiad.<br>
+	 * It iterates through all active stadiums to find the player.<br>
+	 * If found, it may send a system message to the other player based on the {@code showMessage} flag.
+	 * @param noble The player whose competition status is being checked.
+	 * @param player The player who will receive a notification if {@code showMessage} is {@code true}.
+	 * @param showMessage Determines whether to send a packet to the second player.
+	 * @return {@code true} if the noble is in a game, otherwise {@code false}.
+	 */
 	private boolean isInCompetition(Player noble, Player player, boolean showMessage)
 	{
 		if (!Olympiad._inCompPeriod)
@@ -221,6 +305,14 @@ public class OlympiadManager
 		return false;
 	}
 	
+	/**
+	 * Registers a player for an olympiad competition.<br>
+	 * This method checks if the player is eligible to join based on time, match limits, and current status.<br>
+	 * It handles both class-based and non-class-based registration types.
+	 * @param player The {@code Player} attempting to register.
+	 * @param type The {@code CompetitionType} of the olympiad.
+	 * @return {@code true} if the registration was successful, {@code false} otherwise.
+	 */
 	public boolean registerNoble(Player player, CompetitionType type)
 	{
 		if (!Olympiad._inCompPeriod)
@@ -232,6 +324,12 @@ public class OlympiadManager
 		if (Olympiad.getInstance().getMillisToCompEnd() < 600000)
 		{
 			player.sendPacket(SystemMessageId.PARTICIPATION_REQUESTS_ARE_NO_LONGER_BEING_ACCEPTED);
+			return false;
+		}
+		
+		if (player.isFishing())
+		{
+			player.sendPacket(SystemMessageId.YOU_CANNOT_DO_THAT_WHILE_FISHING);
 			return false;
 		}
 		
@@ -327,14 +425,15 @@ public class OlympiadManager
 						return false;
 					}
 					
-					if (Olympiad.getInstance().getRemainingWeeklyMatchesTeam(noble.getObjectId()) < 1)
+					final int objectId = noble.getObjectId();
+					if (Olympiad.getInstance().getRemainingWeeklyMatchesTeam(objectId) < 1)
 					{
 						player.sendPacket(SystemMessageId.THE_TOTAL_NUMBER_OF_MATCHES_THAT_CAN_BE_ENTERED_IN_1_WEEK_IS_60_CLASS_IRRELEVANT_INDIVIDUAL_MATCHES_30_SPECIFIC_MATCHES_AND_10_TEAM_MATCHES);
 						return false;
 					}
 					
-					team.add(noble.getObjectId());
-					teamPoints += Olympiad.getInstance().getNoblePoints(noble.getObjectId());
+					team.add(objectId);
+					teamPoints += Olympiad.getInstance().getNoblePoints(objectId);
 				}
 				
 				if (teamPoints < 10)
@@ -363,6 +462,13 @@ public class OlympiadManager
 		return true;
 	}
 	
+	/**
+	 * Removes a player from the Olympiad waiting list.<br>
+	 * This method checks if the {@code Player} is eligible and currently registered.<br>
+	 * It handles both class-based and non-class-based registrations.
+	 * @param noble The {@code Player} to be removed from the registration.
+	 * @return {@code true} if the player was successfully unregistered, otherwise {@code false}.
+	 */
 	public boolean unRegisterNoble(Player noble)
 	{
 		if (!Olympiad._inCompPeriod)
@@ -402,10 +508,11 @@ public class OlympiadManager
 			return true;
 		}
 		
-		final List<Integer> classed = _classBasedRegisters.get(noble.getBaseClass());
+		final int baseClass = noble.getBaseClass();
+		final List<Integer> classed = _classBasedRegisters.get(baseClass);
 		if ((classed != null) && classed.remove(objId))
 		{
-			_classBasedRegisters.put(noble.getBaseClass(), classed);
+			_classBasedRegisters.put(baseClass, classed);
 			
 			if (DualboxCheckConfig.DUALBOX_CHECK_MAX_OLYMPIAD_PARTICIPANTS_PER_IP > 0)
 			{
@@ -429,6 +536,12 @@ public class OlympiadManager
 		return false;
 	}
 	
+	/**
+	 * Removes a {@code Player} from the active competition registers.<br>
+	 * This method handles cleanup if the player disconnects during an active game.<br>
+	 * It removes the player's unique ID from both class-based and non-class-based sets.
+	 * @param player The {@code Player} object to be removed from the records.
+	 */
 	public void removeDisconnectedCompetitor(Player player)
 	{
 		final OlympiadGameTask task = OlympiadGameManager.getInstance().getOlympiadTask(player.getOlympiadGameId());
@@ -466,6 +579,14 @@ public class OlympiadManager
 	 * @return true if all requirements are met
 	 */
 	// TODO: move to the bypass handler after reworking points system
+	/**
+	 * Verifies if a {@code Player} meets all requirements to participate in the Olympiad.<br>
+	 * This method checks for noble status, subclass activity, cursed weapons, and inventory limits.<br>
+	 * It also validates event participation, registration status, and point requirements.
+	 * @param noble The {@code Player} being checked for eligibility.
+	 * @param player The {@code Player} who is attempting to perform the action.
+	 * @return {@code true} if the character meets all criteria; {@code false} otherwise.
+	 */
 	private boolean checkNoble(Player noble, Player player)
 	{
 		SystemMessage sm;
@@ -583,6 +704,11 @@ public class OlympiadManager
 		}
 	}
 	
+	/**
+	 * Calculates the total number of registered opponents.<br>
+	 * This counts both non-class based and class based registers.
+	 * @return The total count of all registered opponents.
+	 */
 	public int getCountOpponents()
 	{
 		return _nonClassBasedRegisters.size() + _classBasedRegisters.size() + _teamsBasedRegisters.size();

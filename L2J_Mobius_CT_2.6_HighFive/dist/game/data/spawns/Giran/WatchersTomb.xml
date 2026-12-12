@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="giran06_cave_01">
+		<territories>
+			<territory name="giran06_cave_01" minZ="-3500" maxZ="-2500">
+				<node x="79988" y="104495" />
+				<node x="78777" y="105646" />
+				<node x="78989" y="107200" />
+				<node x="81543" y="106601" />
+			</territory>
+		</territories>
+		<npc id="20242" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Dustwind Gargoyle -->
+		<npc id="20134" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Cave Maiden -->
+		<npc id="20246" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Cave Keeper -->
+		<npc id="21084" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Bloody Lady -->
+	</spawn>
+	<spawn name="giran06_cave_02">
+		<territories>
+			<territory name="giran06_cave_02" minZ="-3500" maxZ="-2500">
+				<node x="78039" y="104825" />
+				<node x="78093" y="106342" />
+				<node x="74032" y="106676" />
+				<node x="73889" y="105509" />
+				<node x="75463" y="104704" />
+			</territory>
+		</territories>
+		<npc id="20239" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Cave Servant Captain -->
+		<npc id="20238" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20236" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Cave Servant -->
+		<npc id="20235" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Shackle -->
+		<npc id="20237" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Cave Servant Archer -->
+	</spawn>
+	<spawn name="giran06_cave_03">
+		<territories>
+			<territory name="giran06_cave_03" minZ="-3500" maxZ="-2500">
+				<node x="78584" y="106115" />
+				<node x="74450" y="106748" />
+				<node x="75027" y="109423" />
+				<node x="78477" y="108061" />
+			</territory>
+		</territories>
+		<npc id="20146" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Headless Knight -->
+		<npc id="20246" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Cave Keeper -->
+		<npc id="20240" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Royal Cave Servant -->
+		<npc id="20134" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Cave Maiden -->
+		<npc id="20241" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20235" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Shackle -->
+	</spawn>
+	<spawn name="giran06_cave_04">
+		<territories>
+			<territory name="giran06_cave_04" minZ="-3500" maxZ="-2500">
+				<node x="77126" y="109012" />
+				<node x="77133" y="108538" />
+				<node x="75360" y="108268" />
+				<node x="75277" y="109079" />
+			</territory>
+		</territories>
+		<npc id="20626" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Maluk Berserker -->
+		<npc id="21091" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Bloody Keeper -->
+		<npc id="21092" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Bloody Mystic -->
+	</spawn>
+	<spawn name="giran06_cave_05">
+		<territories>
+			<territory name="giran06_cave_05" minZ="-3500" maxZ="-2500">
+				<node x="75551" y="109391" />
+				<node x="74618" y="111313" />
+				<node x="75546" y="112211" />
+				<node x="77656" y="110186" />
+			</territory>
+		</territories>
+		<npc id="20625" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Maluk Knight -->
+		<npc id="20627" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Maluk Lord -->
+		<npc id="20629" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Karik -->
+		<npc id="21090" count="4" respawnTime="40sec" respawnRandom="10sec" /> <!-- Bloody Guardian -->
+		<npc id="20761" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Pytan -->
+		<npc id="20628" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Limal Karinness -->
+	</spawn>
+</list>

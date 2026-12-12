@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.worldexchange.WorldExchangeTotalList;
 
 /**
+ * This packet handles the transmission of a complete list of world exchange items to the client.<br>
+ * It allows the client to display all available items in the {@code WorldExchange} interface.
  * @author Index
  */
 public class ExWorldExchangeTotalList extends ClientPacket

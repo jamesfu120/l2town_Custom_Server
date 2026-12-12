@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import instances.DreamDungeon.CatGuildsLair.CatGuildsLair;
 
 /**
+ * This class manages the logic and events for the {@code DraconidFortress} instance.<br>
+ * It handles specific script behaviors, NPC interactions, and status changes within this dungeon.
  * @author Index
  */
 public class DraconidFortress extends InstanceScript
@@ -88,6 +90,10 @@ public class DraconidFortress extends InstanceScript
 		12240029,
 	};
 	
+	/**
+	 * Private constructor for the {@code DraconidFortress} class.<br>
+	 * It initializes the instance script with required monster IDs and status changes.
+	 */
 	private DraconidFortress()
 	{
 		super(INSTANCE_ID);
@@ -98,6 +104,12 @@ public class DraconidFortress extends InstanceScript
 		setInstanceStatusChangeId(this::onInstanceStatusChange, INSTANCE_ID);
 	}
 	
+	/**
+	 * This method handles changes to the instance status.<br>
+	 * It triggers specific actions based on the current progress of the dungeon.<br>
+	 * Actions include spawning monsters, opening doors, and broadcasting messages.
+	 * @param event The {@code OnInstanceStatusChange} object containing the current status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
@@ -160,6 +172,12 @@ public class DraconidFortress extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Spawns the boss for the current instance.<br>
+	 * It selects a random boss type and broadcasts a message to all players.<br>
+	 * The spawned boss is set to have no respawn.
+	 * @param instance The {@code Instance} where the boss will be created.
+	 */
 	private void spawnBoss(Instance instance)
 	{
 		final boolean random = Rnd.nextBoolean();
@@ -173,6 +191,12 @@ public class DraconidFortress extends InstanceScript
 		instance.spawnGroup(bossTemplate).forEach(n -> n.getSpawn().stopRespawn());
 	}
 	
+	/**
+	 * Removes the {@code DREAM_WATCHER} title from monsters in the instance.<br>
+	 * This method identifies all NPCs in the {@code DraconidMonsters} group.<br>
+	 * It kills any monster that currently holds the specific tag.
+	 * @param instance The {@code Instance} where the tags should be removed.
+	 */
 	private void removeRandomTag(Instance instance)
 	{
 		final List<Npc> monsterList = new CopyOnWriteArrayList<>(instance.getNpcsOfGroup("DraconidMonsters"));
@@ -185,6 +209,13 @@ public class DraconidFortress extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Assigns random titles to a selection of monsters within the instance.<br>
+	 * This method selects up to 4 monsters from specific groups based on whether it is the first time.<br>
+	 * If no monsters are found, the instance will be destroyed.
+	 * @param instance The {@code Instance} where titles will be set.
+	 * @param isFirst A boolean indicating if this is the first time the action occurs.
+	 */
 	private void setRandomTitles(Instance instance, boolean isFirst)
 	{
 		final Set<Npc> randomNpcs = new HashSet<>();
@@ -222,6 +253,14 @@ public class DraconidFortress extends InstanceScript
 		randomNpcs.clear();
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the instance status based on specific progress requirements.<br>
+	 * It handles logic for killing dream watchers and followers.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Whether the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -248,7 +287,8 @@ public class DraconidFortress extends InstanceScript
 					break;
 				}
 				
-				if ((npc.getTitleString() == null) || !npc.getTitleString().equals(DREAM_WATCHER))
+				final NpcStringId titleString = npc.getTitleString();
+				if ((titleString == null) || !titleString.equals(DREAM_WATCHER))
 				{
 					return;
 				}
@@ -289,7 +329,8 @@ public class DraconidFortress extends InstanceScript
 			}
 			case BOSS_FIGHT:
 			{
-				if ((npc.getTemplate().getId() == TIAD) || (npc.getTemplate().getId() == BAINT))
+				final int templateId = npc.getTemplate().getId();
+				if ((templateId == TIAD) || (templateId == BAINT))
 				{
 					if (!CatGuildsLair.calculateChanceForCatLair(instance))
 					{
@@ -301,6 +342,13 @@ public class DraconidFortress extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It ensures that all doors are closed and broadcasts their information.<br>
+	 * It then calls the superclass implementation.
+	 * @param instance The {@code Instance} object being created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -317,6 +365,11 @@ public class DraconidFortress extends InstanceScript
 		super.onInstanceCreated(instance, player);
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code DraconidFortress} class.<br>
+	 * It initializes a new instance of the {@code DraconidFortress} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DraconidFortress();

@@ -25,374 +25,629 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Adapted from FirstTeam Interlude
+ * Coins of Magic (336)
+ * @author Mobius
  */
 public class Q00336_CoinsOfMagic extends Quest
 {
+	// NPCs
+	private static final int PANO = 30078;
+	private static final int COLLOB = 30092;
+	private static final int RALFORD = 30165;
+	private static final int HAGGER = 30183;
+	private static final int STAN = 30200;
+	private static final int SORINT = 30232;
+	private static final int LORAIN = 30673;
+	private static final int DUNING = 30688;
+	private static final int PAGE = 30696;
+	private static final int BERNARD = 30702;
+	private static final int FERRIS = 30847;
+	
+	// Monsters
+	private static final int HEADLESS_KNIGHT = 20146;
+	private static final int OEL_MAHUM = 20161;
+	private static final int SHACKLE = 20235;
+	private static final int ROYAL_CAVE_SERVANT = 20240;
+	private static final int MALRUK_SUCCUBUS_TUREN = 20245;
+	private static final int TIMAK_ORC = 20583;
+	private static final int TIMAK_ORC_ARCHER = 20584;
+	private static final int TIMAK_ORC_SOLDIER = 20585;
+	private static final int TIMAK_ORC_SHAMAN = 20587;
+	private static final int FORMOR = 20568;
+	private static final int FORMOR_ELDER = 20569;
+	private static final int TARLK_BUGBEAR_HIGH_WARRIOR = 20572;
+	private static final int OEL_MAHUM_WARRIOR = 20575;
+	private static final int LAKIN = 20604;
+	private static final int HARIT_LIZARDMAN_SHAMAN = 20644;
+	private static final int HARIT_LIZARDMAN_MATRIARCH = 20645;
+	private static final int HATAR_HANISHEE = 20663;
+	private static final int TORTURED_UNDEAD = 20678;
+	private static final int VANOR_SILENOS_SHAMAN = 20685;
+	
+	// Quest items
 	private static final int COIN_DIAGRAM = 3811;
 	private static final int KALDIS_COIN = 3812;
 	private static final int MEMBERSHIP_1 = 3813;
 	private static final int MEMBERSHIP_2 = 3814;
 	private static final int MEMBERSHIP_3 = 3815;
+	
+	// Coins
 	private static final int BLOOD_MEDUSA = 3472;
 	private static final int BLOOD_WEREWOLF = 3473;
 	private static final int BLOOD_BASILISK = 3474;
 	private static final int BLOOD_DREVANUL = 3475;
 	private static final int BLOOD_SUCCUBUS = 3476;
+	private static final int BLOOD_DRAGON = 3477;
+	private static final int BERETH_BLOOD_DRAGON = 3478;
+	private static final int MANAK_BLOOD_WEREWOLF = 3479;
+	private static final int NIA_BLOOD_MEDUSA = 3480;
+	private static final int GOLD_DRAGON = 3481;
 	private static final int GOLD_WYVERN = 3482;
 	private static final int GOLD_KNIGHT = 3483;
 	private static final int GOLD_GIANT = 3484;
 	private static final int GOLD_DRAKE = 3485;
 	private static final int GOLD_WYRM = 3486;
+	private static final int BERETH_GOLD_DRAGON = 3487;
+	private static final int MANAK_GOLD_GIANT = 3488;
+	private static final int NIA_GOLD_WYVERN = 3489;
 	private static final int SILVER_UNICORN = 3490;
 	private static final int SILVER_FAIRY = 3491;
 	private static final int SILVER_DRYAD = 3492;
+	private static final int SILVER_DRAGON = 3493;
 	private static final int SILVER_GOLEM = 3494;
 	private static final int SILVER_UNDINE = 3495;
-	// private static final int[] BASIC_COINS =
-	// {
-	// BLOOD_MEDUSA,
-	// GOLD_WYVERN,
-	// SILVER_UNICORN
-	// };
-	private static final int SORINT = 30232;
-	private static final int BERNARD = 30702;
-	private static final int PAGE = 30696;
-	private static final int HAGGER = 30183;
-	private static final int STAN = 30200;
-	private static final int RALFORD = 30165;
-	private static final int FERRIS = 30847;
-	private static final int COLLOB = 30092;
-	private static final int PANO = 30078;
-	private static final int DUNING = 30688;
-	private static final int LORAIN = 30673;
-	private static final int TIMAK_ORC_ARCHER = 20584;
-	private static final int TIMAK_ORC_SOLDIER = 20585;
-	private static final int TIMAK_ORC_SHAMAN = 20587;
-	private static final int LAKIN = 20604;
-	private static final int TORTURED_UNDEAD = 20678;
-	private static final int HATAR_HANISHEE = 20663;
-	private static final int SHACKLE = 20235;
-	private static final int TIMAK_ORC = 20583;
-	private static final int HEADLESS_KNIGHT = 20146;
-	private static final int ROYAL_CAVE_SERVANT = 20240;
-	private static final int MALRUK_SUCCUBUS_TUREN = 20245;
-	private static final int FORMOR = 20568;
-	private static final int FORMOR_ELDER = 20569;
-	private static final int VANOR_SILENOS_SHAMAN = 20685;
-	private static final int TARLK_BUGBEAR_HIGH_WARRIOR = 20572;
-	private static final int OEL_MAHUM = 20161;
-	private static final int OEL_MAHUM_WARRIOR = 20575;
-	private static final int HARIT_LIZARDMAN_MATRIARCH = 20645;
-	private static final int HARIT_LIZARDMAN_SHAMAN = 20644;
-	// private static final int GRAVE_LICH = 21003;
-	// private static final int DOOM_SERVANT = 21006;
-	// private static final int DOOM_ARCHER = 21008;
-	// private static final int DOOM_KNIGHT = 20674;
-	// private static final int KOOKABURRA2 = 21276;
-	// private static final int KOOKABURRA3 = 21275;
-	// private static final int KOOKABURRA4 = 21274;
-	// private static final int ANTELOPE2 = 21278;
-	// private static final int ANTELOPE3 = 21279;
-	// private static final int ANTELOPE4 = 21280;
-	// private static final int BANDERSNATCH2 = 21282;
-	// private static final int BANDERSNATCH3 = 21284;
-	// private static final int BANDERSNATCH4 = 21283;
-	// private static final int BUFFALO2 = 21287;
-	// private static final int BUFFALO3 = 21288;
-	// private static final int BUFFALO4 = 21286;
-	// private static final int CLAWS_OF_SPLENDOR = 21521;
-	// private static final int WISDOM_OF_SPLENDOR = 21526;
-	// private static final int PUNISHMENT_OF_SPLENDOR = 21531;
-	// private static final int WAILING_OF_SPLENDOR = 21539;
-	// private static final int HUNGERED_CORPSE = 20954;
-	// private static final int BLOODY_GHOST = 20960;
-	// private static final int NIHIL_INVADER = 20957;
-	// private static final int DARK_GUARD = 20959;
-	// @formatter:off
-	private static final int[][] PROMOTE =
+	private static final int BERETH_SILVER_DRAGON = 3496;
+	private static final int MANAK_SILVER_DRYAD = 3497;
+	private static final int NIA_SILVER_FAIRY = 3498;
+	
+	// Prizes
+	private static final int POLEAXE = 95;
+	private static final int SWORD_OF_LIMIT = 132;
+	private static final int INFERNO_STAFF = 198;
+	private static final int WOLVERINE_NEEDLE = 230;
+	private static final int KNIGHT_SHIELD = 632;
+	private static final int MOONSTONE_EARRING = 852;
+	private static final int EARRING_OF_PROTECTION = 853;
+	private static final int RING_OF_PROTECTION = 884;
+	private static final int NECKLACE_OF_PROTECTION = 916;
+	private static final int SHINING_CIRCLET = 1149;
+	private static final int BOOTS_OF_SEAL = 2433;
+	private static final int DWARVEN_CHAIN_GLOVES = 2456;
+	
+	// Misc
+	private static final int MIN_LEVEL = 40;
+	
+	// The six coins a member has to gather before Sorint raises them one grade.
+	private static final int[] GRADE_3_COINS =
 	{
-		new int[0],
-		new int[0], {SILVER_DRYAD, BLOOD_BASILISK, BLOOD_SUCCUBUS, SILVER_UNDINE, GOLD_GIANT, GOLD_WYRM}, {BLOOD_WEREWOLF, GOLD_DRAKE, SILVER_FAIRY, BLOOD_DREVANUL, GOLD_KNIGHT, SILVER_GOLEM}
+		BLOOD_WEREWOLF,
+		BLOOD_DREVANUL,
+		GOLD_KNIGHT,
+		GOLD_DRAKE,
+		SILVER_FAIRY,
+		SILVER_GOLEM
 	};
-	private static final int[][] EXCHANGE_LEVEL =
+	private static final int[] GRADE_2_COINS =
 	{
-		{PAGE, 3}, {LORAIN, 3}, {HAGGER, 3}, {RALFORD, 2}, {STAN, 2}, {DUNING, 2}, {FERRIS, 1}, {COLLOB, 1}, {PANO, 1}
+		BLOOD_BASILISK,
+		BLOOD_SUCCUBUS,
+		GOLD_GIANT,
+		GOLD_WYRM,
+		SILVER_DRYAD,
+		SILVER_UNDINE
 	};
-	private static final int[][] DROPLIST =
+	
+	// Coin sets Sorint asks for in exchange for each prize, as item id and count pairs.
+	private static final int[] INFERNO_STAFF_COST =
 	{
-		{TIMAK_ORC_ARCHER, BLOOD_MEDUSA}, {TIMAK_ORC_SOLDIER, BLOOD_MEDUSA}, {TIMAK_ORC_SHAMAN, 3472}, {LAKIN, 3472}, {TORTURED_UNDEAD, 3472}, {HATAR_HANISHEE, 3472}, {TIMAK_ORC, GOLD_WYVERN}, {SHACKLE, GOLD_WYVERN}, {HEADLESS_KNIGHT, GOLD_WYVERN},
-		{ROYAL_CAVE_SERVANT, GOLD_WYVERN}, {MALRUK_SUCCUBUS_TUREN, GOLD_WYVERN}, {FORMOR, SILVER_UNICORN}, {FORMOR_ELDER, SILVER_UNICORN}, {VANOR_SILENOS_SHAMAN, SILVER_UNICORN}, {TARLK_BUGBEAR_HIGH_WARRIOR, SILVER_UNICORN}, {OEL_MAHUM, SILVER_UNICORN}, {OEL_MAHUM_WARRIOR, SILVER_UNICORN}
+		BERETH_BLOOD_DRAGON,
+		1,
+		GOLD_DRAGON,
+		2,
+		SILVER_UNDINE,
+		2
 	};
-	// private static final int[] MONSTERS =
-	// {
-	// 	GRAVE_LICH, DOOM_SERVANT, DOOM_ARCHER, DOOM_KNIGHT, KOOKABURRA2, KOOKABURRA3, KOOKABURRA4, ANTELOPE2, ANTELOPE3, ANTELOPE4, BANDERSNATCH2, BANDERSNATCH3, BANDERSNATCH4, BUFFALO2, BUFFALO3, BUFFALO4, CLAWS_OF_SPLENDOR, WISDOM_OF_SPLENDOR, PUNISHMENT_OF_SPLENDOR, WAILING_OF_SPLENDOR, HUNGERED_CORPSE, BLOODY_GHOST, NIHIL_INVADER, DARK_GUARD
-	// };
-	// @formatter:on
+	private static final int[] WOLVERINE_NEEDLE_COST =
+	{
+		BERETH_SILVER_DRAGON,
+		1,
+		MANAK_BLOOD_WEREWOLF,
+		2,
+		MANAK_SILVER_DRYAD,
+		1
+	};
+	private static final int[] POLEAXE_COST =
+	{
+		BERETH_SILVER_DRAGON,
+		1,
+		BLOOD_DRAGON,
+		2,
+		SILVER_DRAGON,
+		2
+	};
+	private static final int[] SWORD_OF_LIMIT_COST =
+	{
+		BERETH_BLOOD_DRAGON,
+		1,
+		BERETH_SILVER_DRAGON,
+		1,
+		BERETH_GOLD_DRAGON,
+		1
+	};
+	private static final int[] BOOTS_OF_SEAL_COST =
+	{
+		BLOOD_BASILISK,
+		1,
+		SILVER_UNDINE,
+		1
+	};
+	private static final int[] KNIGHT_SHIELD_COST =
+	{
+		GOLD_WYRM,
+		1,
+		BLOOD_SUCCUBUS,
+		1,
+		NIA_SILVER_FAIRY,
+		1
+	};
+	private static final int[] DWARVEN_CHAIN_GLOVES_COST =
+	{
+		GOLD_GIANT,
+		1,
+		SILVER_DRYAD,
+		1,
+		NIA_GOLD_WYVERN,
+		1
+	};
+	private static final int[] SHINING_CIRCLET_COST =
+	{
+		MANAK_BLOOD_WEREWOLF,
+		1,
+		MANAK_GOLD_GIANT,
+		1,
+		MANAK_SILVER_DRYAD,
+		1
+	};
+	private static final int[] MOONSTONE_EARRING_COST =
+	{
+		NIA_BLOOD_MEDUSA,
+		1,
+		BLOOD_WEREWOLF,
+		6,
+		SILVER_GOLEM,
+		6
+	};
+	private static final int[] EARRING_OF_PROTECTION_COST =
+	{
+		NIA_GOLD_WYVERN,
+		1,
+		BLOOD_DREVANUL,
+		8,
+		SILVER_FAIRY,
+		7
+	};
+	private static final int[] RING_OF_PROTECTION_COST =
+	{
+		NIA_SILVER_FAIRY,
+		1,
+		GOLD_KNIGHT,
+		5,
+		GOLD_DRAKE,
+		4
+	};
+	private static final int[] NECKLACE_OF_PROTECTION_COST =
+	{
+		NIA_BLOOD_MEDUSA,
+		3,
+		NIA_GOLD_WYVERN,
+		4,
+		NIA_SILVER_FAIRY,
+		3
+	};
 	
 	public Q00336_CoinsOfMagic()
 	{
 		super(336, "Coins of Magic");
+		registerQuestItems(COIN_DIAGRAM, KALDIS_COIN, MEMBERSHIP_1, MEMBERSHIP_2, MEMBERSHIP_3);
 		addStartNpc(SORINT);
 		addTalkId(SORINT, BERNARD, PAGE, HAGGER, STAN, RALFORD, FERRIS, COLLOB, PANO, DUNING, LORAIN);
-		for (int[] mob : DROPLIST)
-		{
-			addKillId(mob[0]);
-		}
-		
-		// addKillId(MONSTERS);
-		addKillId(HARIT_LIZARDMAN_MATRIARCH);
-		addKillId(HARIT_LIZARDMAN_SHAMAN);
-		registerQuestItems(COIN_DIAGRAM, KALDIS_COIN, MEMBERSHIP_1, MEMBERSHIP_2, MEMBERSHIP_3);
+		addKillId(HEADLESS_KNIGHT, OEL_MAHUM, SHACKLE, ROYAL_CAVE_SERVANT, MALRUK_SUCCUBUS_TUREN, TIMAK_ORC, TIMAK_ORC_ARCHER, TIMAK_ORC_SOLDIER, TIMAK_ORC_SHAMAN, FORMOR, FORMOR_ELDER, TARLK_BUGBEAR_HIGH_WARRIOR, OEL_MAHUM_WARRIOR, LAKIN, HARIT_LIZARDMAN_SHAMAN, HARIT_LIZARDMAN_MATRIARCH, HATAR_HANISHEE, TORTURED_UNDEAD, VANOR_SILENOS_SHAMAN);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		final int cond = st.getCond();
-		if ("30702-06.htm".equals(event))
+		switch (event)
 		{
-			if (cond < 7)
+			case "30232-03.htm":
+			case "30232-08.htm":
+			case "30232-09.htm":
+			case "30232-18.htm":
+			case "30232-19.htm":
+			case "30232-19a.htm":
+			case "30232-19b.htm":
+			case "30232-19c.htm":
+			case "30232-19d.htm":
+			case "30232-20.htm":
+			case "30232-20a.htm":
+			case "30232-20b.htm":
+			case "30232-20c.htm":
+			case "30232-20d.htm":
+			case "30232-21.htm":
+			case "30232-21a.htm":
+			case "30232-21b.htm":
+			case "30232-21c.htm":
+			case "30232-21d.htm":
+			case "30232-22.htm":
+			case "30232-23.htm":
+			case "30702-02.htm":
+			case "30702-06.htm":
 			{
-				st.setCond(7);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
+				return event;
 			}
-		}
-		else if ("30232-22.htm".equals(event))
-		{
-			if (cond < 6)
+			case "30232-05.htm":
 			{
-				st.setCond(6);
-			}
-		}
-		else if ("30232-23.htm".equals(event))
-		{
-			if (cond < 5)
-			{
-				st.setCond(5);
-			}
-		}
-		else if ("30702-02.htm".equals(event))
-		{
-			st.setCond(2);
-		}
-		else if ("30232-05.htm".equals(event))
-		{
-			st.startQuest();
-			giveItems(player, COIN_DIAGRAM, 1);
-		}
-		else if ("30232-04.htm".equals(event) || "30232-18a.htm".equals(event))
-		{
-			st.exitQuest(true);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_GIVEUP);
-		}
-		else if ("raise".equals(event))
-		{
-			htmltext = promote(st);
-		}
-		
-		return htmltext;
-	}
-	
-	private String promote(QuestState st)
-	{
-		final int grade = st.getInt("grade");
-		String html;
-		if (grade == 1)
-		{
-			html = "30232-15.htm";
-		}
-		else
-		{
-			int h = 0;
-			for (int i : PROMOTE[grade])
-			{
-				if (getQuestItemsCount(st.getPlayer(), i) > 0)
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					++h;
-				}
-			}
-			
-			if (h == 6)
-			{
-				final Player player = st.getPlayer();
-				for (int i : PROMOTE[grade])
-				{
-					takeItems(player, i, 1);
+					return null;
 				}
 				
-				html = "30232-" + (19 - grade) + ".htm";
-				takeItems(player, KALDIS_COIN + grade, -1);
-				giveItems(player, COIN_DIAGRAM + grade, 1);
-				st.set("grade", String.valueOf(grade - 1));
-				if (grade == 3)
+				qs.startQuest();
+				giveItems(player, COIN_DIAGRAM, 1);
+				return event;
+			}
+			case "30232-04.htm":
+			{
+				return qs.isCreated() ? event : null;
+			}
+			case "30232-18a.htm":
+			{
+				if (!qs.isStarted())
 				{
-					st.setCond(9);
-				}
-				else if (grade == 2)
-				{
-					st.setCond(11);
+					return null;
 				}
 				
-				playSound(player, QuestSound.ITEMSOUND_QUEST_FANFARE_MIDDLE);
+				qs.exitQuest(true);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_GIVEUP);
+				return event;
 			}
-			else
+			case "30702-03.htm":
+			case "30702-04.htm":
 			{
-				html = "30232-" + (16 - grade) + ".htm";
-				if (grade == 3)
+				if (!qs.isCond(1))
 				{
-					st.setCond(8);
+					return null;
 				}
-				else if (grade == 2)
-				{
-					st.setCond(9);
-				}
+				
+				qs.setCond(2, true);
+				return event;
+			}
+			case "raise":
+			{
+				return promote(player);
+			}
+			case "trade20":
+			{
+				return trade(player, INFERNO_STAFF, INFERNO_STAFF_COST);
+			}
+			case "trade21":
+			{
+				return trade(player, WOLVERINE_NEEDLE, WOLVERINE_NEEDLE_COST);
+			}
+			case "trade22":
+			{
+				return trade(player, POLEAXE, POLEAXE_COST);
+			}
+			case "trade23":
+			{
+				return trade(player, SWORD_OF_LIMIT, SWORD_OF_LIMIT_COST);
+			}
+			case "trade24":
+			{
+				return trade(player, BOOTS_OF_SEAL, BOOTS_OF_SEAL_COST);
+			}
+			case "trade25":
+			{
+				return trade(player, KNIGHT_SHIELD, KNIGHT_SHIELD_COST);
+			}
+			case "trade26":
+			{
+				return trade(player, DWARVEN_CHAIN_GLOVES, DWARVEN_CHAIN_GLOVES_COST);
+			}
+			case "trade27":
+			{
+				return trade(player, SHINING_CIRCLET, SHINING_CIRCLET_COST);
+			}
+			case "trade28":
+			{
+				return trade(player, MOONSTONE_EARRING, MOONSTONE_EARRING_COST);
+			}
+			case "trade29":
+			{
+				return trade(player, EARRING_OF_PROTECTION, EARRING_OF_PROTECTION_COST);
+			}
+			case "trade30":
+			{
+				return trade(player, RING_OF_PROTECTION, RING_OF_PROTECTION_COST);
+			}
+			case "trade31":
+			{
+				return trade(player, NECKLACE_OF_PROTECTION, NECKLACE_OF_PROTECTION_COST);
+			}
+			default:
+			{
+				return null;
 			}
 		}
-		
-		return html;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
-		final QuestState st = getQuestState(player, true);
-		
+		final QuestState qs = getQuestState(player, true);
 		final int npcId = npc.getId();
-		final int id = st.getState();
-		final int grade = st.getInt("grade");
+		if (qs.isCreated())
+		{
+			return npcId == SORINT ? (player.getLevel() < MIN_LEVEL ? "30232-01.htm" : "30232-02.htm") : getNoQuestMsg(player);
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final int grade = getGrade(player);
 		switch (npcId)
 		{
 			case SORINT:
 			{
-				if (id == State.CREATED)
+				if (hasQuestItems(player, COIN_DIAGRAM))
 				{
-					if (st.getPlayer().getLevel() < 40)
+					if (!hasQuestItems(player, KALDIS_COIN))
 					{
-						htmltext = "30232-01.htm";
-						st.exitQuest(true);
+						return "30232-06.htm";
 					}
-					else
+					
+					takeItems(player, COIN_DIAGRAM, -1);
+					takeItems(player, KALDIS_COIN, -1);
+					giveItems(player, MEMBERSHIP_3, 1);
+					qs.setCond(3, true);
+					return "30232-07.htm";
+				}
+				
+				switch (grade)
+				{
+					case 3:
 					{
-						htmltext = "30232-02.htm";
+						return "30232-10.htm";
 					}
-				}
-				else if (getQuestItemsCount(player, COIN_DIAGRAM) > 0)
-				{
-					if (getQuestItemsCount(player, KALDIS_COIN) > 0)
+					case 2:
 					{
-						takeItems(player, KALDIS_COIN, -1);
-						takeItems(player, COIN_DIAGRAM, -1);
-						giveItems(player, MEMBERSHIP_3, 1);
-						st.set("grade", "3");
-						st.setCond(4);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_FANFARE_MIDDLE);
-						htmltext = "30232-07.htm";
+						return "30232-11.htm";
 					}
-					else
+					case 1:
 					{
-						htmltext = "30232-06.htm";
+						return "30232-12.htm";
+					}
+					default:
+					{
+						return getNoQuestMsg(player);
 					}
 				}
-				else if (grade == 3)
-				{
-					htmltext = "30232-12.htm";
-				}
-				else if (grade == 2)
-				{
-					htmltext = "30232-11.htm";
-				}
-				else if (grade == 1)
-				{
-					htmltext = "30232-10.htm";
-				}
-				break;
 			}
 			case BERNARD:
 			{
-				if ((getQuestItemsCount(player, COIN_DIAGRAM) > 0) && (grade == 0))
+				if (qs.isCond(1) && hasQuestItems(player, COIN_DIAGRAM))
 				{
-					htmltext = "30702-01.htm";
+					return "30702-01.htm";
 				}
-				else if (grade == 3)
+				
+				if (grade > 0)
 				{
-					htmltext = "30702-05.htm";
+					return "30702-05.htm";
 				}
+				
+				return qs.isCond(2) ? "30702-02a.htm" : getNoQuestMsg(player);
+			}
+			case PAGE:
+			case LORAIN:
+			case HAGGER:
+			{
+				// The three grade 3 traders deal with every member.
+				return grade > 0 ? npcId + "-01.htm" : getNoQuestMsg(player);
+			}
+			case RALFORD:
+			case STAN:
+			case DUNING:
+			{
+				if (grade == 0)
+				{
+					return getNoQuestMsg(player);
+				}
+				
+				return grade <= 2 ? npcId + "-01.htm" : npcId + "-54.htm";
+			}
+			case FERRIS:
+			case COLLOB:
+			case PANO:
+			{
+				if (grade == 0)
+				{
+					return getNoQuestMsg(player);
+				}
+				
+				return grade == 1 ? npcId + "-01.htm" : npcId + "-54.htm";
+			}
+			default:
+			{
+				return getNoQuestMsg(player);
+			}
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted())
+		{
+			return;
+		}
+		
+		switch (npc.getId())
+		{
+			case HARIT_LIZARDMAN_MATRIARCH:
+			case HARIT_LIZARDMAN_SHAMAN:
+			{
+				if (qs.isCond(2) && !hasQuestItems(killer, KALDIS_COIN) && (getRandom(2) == 1))
+				{
+					giveItems(killer, KALDIS_COIN, 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+				break;
+			}
+			case TIMAK_ORC:
+			case TIMAK_ORC_ARCHER:
+			case TIMAK_ORC_SOLDIER:
+			case LAKIN:
+			case TORTURED_UNDEAD:
+			case HATAR_HANISHEE:
+			{
+				dropCoin(qs, killer, BLOOD_MEDUSA);
+				break;
+			}
+			case TIMAK_ORC_SHAMAN:
+			case SHACKLE:
+			case HEADLESS_KNIGHT:
+			case ROYAL_CAVE_SERVANT:
+			case MALRUK_SUCCUBUS_TUREN:
+			{
+				dropCoin(qs, killer, GOLD_WYVERN);
+				break;
+			}
+			case FORMOR:
+			case FORMOR_ELDER:
+			case VANOR_SILENOS_SHAMAN:
+			case TARLK_BUGBEAR_HIGH_WARRIOR:
+			case OEL_MAHUM:
+			case OEL_MAHUM_WARRIOR:
+			{
+				dropCoin(qs, killer, SILVER_UNICORN);
 				break;
 			}
 			default:
 			{
-				for (int[] e : EXCHANGE_LEVEL)
-				{
-					if ((npcId == e[0]) && (grade <= e[1]))
-					{
-						htmltext = npcId + "-01.htm";
-					}
-				}
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	/**
+	 * Drops one basic coin for a guild member. Retail pays the same one in ten on every coin monster.
+	 * @param qs the quest state of the killer
+	 * @param player the killer
+	 * @param itemId the coin this monster carries
+	 */
+	private void dropCoin(QuestState qs, Player player, int itemId)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		if (!qs.isCond(3) || (getRandom(10) >= 1))
 		{
 			return;
 		}
 		
-		final int cond = st.getCond();
-		final int npcId = npc.getId();
-		if ((npcId == HARIT_LIZARDMAN_MATRIARCH) || (npcId == HARIT_LIZARDMAN_SHAMAN))
+		giveItems(player, itemId, 1);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+	}
+	
+	/**
+	 * Reads the membership grade off the card the player carries.
+	 * @param player the talking player
+	 * @return 1, 2 or 3 for a member, 0 for somebody who has not joined yet
+	 */
+	private int getGrade(Player player)
+	{
+		if (hasQuestItems(player, MEMBERSHIP_1))
 		{
-			if ((cond == 2) && (getRandom(1000) < 63))
-			{
-				giveItems(player, KALDIS_COIN, 1);
-				st.setCond(3);
-			}
-			return;
+			return 1;
 		}
 		
-		final int grade = st.getInt("grade");
-		final int chance = (npc.getLevel() + (grade * 3)) - 20;
-		for (int[] e : DROPLIST)
+		if (hasQuestItems(player, MEMBERSHIP_2))
 		{
-			if (e[0] == npcId)
+			return 2;
+		}
+		
+		return hasQuestItems(player, MEMBERSHIP_3) ? 3 : 0;
+	}
+	
+	/**
+	 * Trades a full set of six coins for the next membership card up.
+	 * @param player the talking player
+	 * @return the page Sorint answers with
+	 */
+	private String promote(Player player)
+	{
+		final int grade = getGrade(player);
+		if (grade == 1)
+		{
+			return "30232-15.htm";
+		}
+		
+		if (grade == 0)
+		{
+			return null;
+		}
+		
+		final int[] coins = grade == 3 ? GRADE_3_COINS : GRADE_2_COINS;
+		for (int coin : coins)
+		{
+			if (!hasQuestItems(player, coin))
 			{
-				if (getRandom(100) < chance)
-				{
-					giveItems(player, e[1], 1);
-				}
-				return;
+				return grade == 3 ? "30232-13.htm" : "30232-14.htm";
 			}
 		}
 		
-		// TODO: getBaseHpConsumeRate was 0.
-		// for (int u : MONSTERS)
-		// {
-		// if (u == npcId)
-		// {
-		// if (getRandom(100) < (chance * npc.getTemplate().getBaseHpConsumeRate()))
-		// {
-		// giveItems(player, getRandomEntry(BASIC_COINS), 1);
-		// }
-		// return null;
-		// }
-		// }
+		for (int coin : coins)
+		{
+			takeItems(player, coin, 1);
+		}
+		
+		takeItems(player, grade == 3 ? MEMBERSHIP_3 : MEMBERSHIP_2, -1);
+		giveItems(player, grade == 3 ? MEMBERSHIP_2 : MEMBERSHIP_1, 1);
+		return grade == 3 ? "30232-16.htm" : "30232-17.htm";
+	}
+	
+	/**
+	 * Trades a set of coins for one of Sorint's prize items.
+	 * @param player the talking player
+	 * @param rewardId the prize asked for
+	 * @param cost coin id and count pairs the prize is worth
+	 * @return the page Sorint answers with
+	 */
+	private String trade(Player player, int rewardId, int[] cost)
+	{
+		for (int i = 0; i < cost.length; i += 2)
+		{
+			if (getQuestItemsCount(player, cost[i]) < cost[i + 1])
+			{
+				return "30232-24.htm";
+			}
+		}
+		
+		for (int i = 0; i < cost.length; i += 2)
+		{
+			takeItems(player, cost[i], cost[i + 1]);
+		}
+		
+		giveItems(player, rewardId, 1);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+		return "30232-24a.htm";
 	}
 }

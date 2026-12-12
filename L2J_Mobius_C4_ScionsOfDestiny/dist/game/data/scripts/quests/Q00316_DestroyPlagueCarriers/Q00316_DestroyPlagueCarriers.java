@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Destroy Plague Carriers (316)
+ */
 public class Q00316_DestroyPlagueCarriers extends Quest
 {
 	// Monsters
@@ -59,11 +62,11 @@ public class Q00316_DestroyPlagueCarriers extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30155-04.htm"))
+		if (event.equals("30155-04.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 18))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30155-08.htm"))
+		else if (event.equals("30155-08.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a {@code PlayerRandomCraft} to the client.<br>
+ * It is used to update the UI with specific crafting details.
  * @author Mode
  */
 public class ExCraftInfo extends ServerPacket
 {
 	private final PlayerRandomCraft _randomCraft;
 	
+	/**
+	 * Creates a new {@code ExCraftInfo} packet for a specific player.<br>
+	 * This constructor retrieves the {@code PlayerRandomCraft} data from the provided {@code Player}.
+	 * @param player The {@code Player} object used to fetch the craft information.
+	 */
 	public ExCraftInfo(Player player)
 	{
 		_randomCraft = player.getRandomCraft();

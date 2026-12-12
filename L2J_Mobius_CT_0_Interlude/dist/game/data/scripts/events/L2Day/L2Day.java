@@ -22,6 +22,7 @@ package events.L2Day;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -29,7 +30,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * L2 Day event AI.
+ * This class handles the artificial intelligence for the {@code L2Day} event.<br>
+ * It manages the logic and behaviors associated with this specific long-time event.
  * @author Mobius
  */
 public class L2Day extends LongTimeEvent
@@ -96,13 +98,27 @@ public class L2Day extends LongTimeEvent
 		new ItemChanceHolder(6662, 0, 1), // Ring of Core
 	};
 	
+	/**
+	 * Private constructor for the {@code L2Day} class.<br>
+	 * This constructor initializes the event by registering NPCs.<br>
+	 * It populates the starting, first talk, and regular talk IDs.
+	 */
 	private L2Day()
 	{
-		addStartNpc(MANAGERS.keySet());
-		addFirstTalkId(MANAGERS.keySet());
-		addTalkId(MANAGERS.keySet());
+		final Set<Integer> managersKeys = MANAGERS.keySet();
+		addStartNpc(managersKeys);
+		addFirstTalkId(managersKeys);
+		addTalkId(managersKeys);
 	}
 	
+	/**
+	 * Handles the logic for specific event actions.<br>
+	 * It checks player items and provides rewards based on the {@code event} type.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} performing the action.
+	 * @return The HTML text to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -204,12 +220,24 @@ public class L2Day extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display based on the interaction.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "manager-1.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code L2Day} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new L2Day();

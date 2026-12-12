@@ -30,9 +30,6 @@
 		<set name="weight" val="220" />
 		<set name="bodypart" val="back" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -275,6 +272,7 @@
 		<set name="bodypart" val="lbracelet" />
 		<set name="material" val="SILVER" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13901" level="1" /> <!-- Shadow Blue -->
 		</skills>
@@ -313,6 +311,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27758" level="1" /> <!-- Extra Pass: Embryo Command Post -->
 		</skills>
@@ -330,6 +329,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="1440" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18559" level="1" /> <!-- Extra Pass: Nightmare Kamaloka -->
 		</skills>
@@ -581,6 +581,7 @@
 		<set name="icon" val="icon.etc_ticket_red_i00" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46642" name="Proof of Red" additionalName="Event" type="EtcItem">
 		<!-- Red Libra-exclusive item. A certificate given to those who complete the request of the Red Libra Temple. It is used to change a dual class through Elder Green or exchange a weapon through Artisan Black. -->
@@ -590,6 +591,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46643" name="Rudy" additionalName="Event" type="EtcItem">
 		<!-- Red Libra item. Oil made by Grocer Pink. Collect 1320 of these and take them to Grocer Pink to receive Lv.5 Giant Dyes (10 pcs.). -->
@@ -598,6 +600,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46644" name="Red Libra Supplies Lv. 1" additionalName="Event" type="EtcItem">
 		<!-- Red Libra Guild item. Obtained for helping Bodyguard Blue. Double-click to obtain a random item. -->
@@ -607,6 +610,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46645" name="Red Libra Supplies Lv. 2" additionalName="Event" type="EtcItem">
 		<!-- Red Libra Guild item. Obtained for helping Bodyguard Blue. Double-click to obtain a random item. -->
@@ -616,6 +620,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46646" name="Red Libra Supplies Lv. 3" additionalName="Event" type="EtcItem">
 		<!-- Red Libra Guild item. Obtained for helping Bodyguard Blue. Double-click to obtain a random item. -->
@@ -625,6 +630,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46647" name="Red Libra Supplies Lv. 4" additionalName="Event" type="EtcItem">
 		<!-- Red Libra Guild item. Obtained for helping Bodyguard Blue. Double-click to obtain a random item. -->
@@ -634,6 +640,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46648" name="Red Libra Talisman - Resurrection" additionalName="Event" type="Armor">
 		<!-- Red Libra-exclusive item. When used, it resurrects all dead party members and additionally restores 100% XP. Cannot be used in Olympiad. -->
@@ -644,6 +651,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="bodypart" val="deco1" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46649" name="Red Libra Talisman - Restoration" additionalName="Event" type="Armor">
 		<!-- Red Libra-exclusive item. When used, it restores all party members' HP/ MP/ CP completely and has a chance to remove debuffs from them. Cannot be used in Olympiad. -->
@@ -654,6 +662,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="bodypart" val="deco1" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46650" name="Red Libra Talisman - Cancel" additionalName="Event" type="Armor">
 		<!-- Red Libra-exclusive item. When used, it removes debuffs from all party members and makes them immune to debuffs for 7 sec. Cannot be used in Olympiad. -->
@@ -664,6 +673,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="bodypart" val="deco1" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46651" name="Red Libra Talisman - Speed" additionalName="Event" type="Armor">
 		<!-- Red Libra-exclusive item. When used, it increases all party members' Speed by 70 for 10 sec. Cannot be used in Olympiad. -->
@@ -674,6 +684,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="bodypart" val="deco1" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46652" name="Red Libra Talisman - Resistance" additionalName="Event" type="Armor">
 		<!-- Red Libra item. When used, Received damage -10%. Cannot be used in Olympiad. -->
@@ -684,6 +695,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="bodypart" val="deco1" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46653" name="Elysium Shaper" additionalName="Event" type="Weapon">
 		<!-- Red Libra-exclusive item. A weapon widely used in Elysium. However. it cannot be enchanted in Aden. Cannot be used in Olympiad. -->
@@ -700,6 +712,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">773</stat>
 			<stat type="mAtk">384</stat>
@@ -726,6 +739,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">884</stat>
 			<stat type="mAtk">384</stat>
@@ -752,6 +766,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1075</stat>
 			<stat type="mAtk">384</stat>
@@ -778,6 +793,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">884</stat>
 			<stat type="mAtk">384</stat>
@@ -805,6 +821,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1075</stat>
 			<stat type="mAtk">384</stat>
@@ -833,6 +850,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="BRONZE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">884</stat>
 			<stat type="mAtk">384</stat>
@@ -861,6 +879,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1740</stat>
 			<stat type="mAtk">384</stat>
@@ -888,6 +907,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1567</stat>
 			<stat type="mAtk">384</stat>
@@ -915,6 +935,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">707</stat>
 			<stat type="mAtk">513</stat>
@@ -942,6 +963,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">707</stat>
 			<stat type="mAtk">513</stat>
@@ -970,6 +992,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">861</stat>
 			<stat type="mAtk">564</stat>
@@ -998,6 +1021,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1075</stat>
 			<stat type="mAtk">384</stat>
@@ -1025,6 +1049,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">884</stat>
 			<stat type="mAtk">384</stat>
@@ -1051,6 +1076,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1075</stat>
 			<stat type="mAtk">384</stat>
@@ -1069,6 +1095,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46668" name="La Vie En Rose's Radiant Brooch" type="Armor">
 		<!-- When equipped, activates 5 Jewel Slots. Inventory Slots +12. <Enhancing>. Can be enhanced to La Vie En Rose's Brooch Lv. 3 through Shadai in Heine. -->
@@ -1407,6 +1434,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27776" level="1" /> <!-- Extra Pass: Embryo Command Post -->
 		</skills>

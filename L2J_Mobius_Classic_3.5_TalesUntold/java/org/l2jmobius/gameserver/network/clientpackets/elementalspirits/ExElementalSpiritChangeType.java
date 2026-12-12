@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritInfo;
 
 /**
+ * This class represents a client packet for changing the type of an {@code ElementalSpirit}.<br>
+ * It is used to handle requests from the client regarding spirit transformations.
  * @author JoeAlisson
  */
 public class ExElementalSpiritChangeType extends ClientPacket

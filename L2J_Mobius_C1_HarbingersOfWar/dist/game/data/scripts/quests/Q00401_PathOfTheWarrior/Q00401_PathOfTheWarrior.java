@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Warrior (401)
+ */
 public class Q00401_PathOfTheWarrior extends Quest
 {
 	// Items
@@ -80,22 +83,22 @@ public class Q00401_PathOfTheWarrior extends Quest
 				htmltext = "30010-04.htm";
 			}
 		}
-		else if (event.equals("30010-06.htm"))
+		else if (event.equals("30010-06.htm") && st.isCreated() && (player.getPlayerClass() == PlayerClass.FIGHTER) && (player.getLevel() >= 19))
 		{
 			st.startQuest();
 			giveItems(player, AURON_LETTER, 1);
 		}
-		else if (event.equals("30253-02.htm"))
+		else if (event.equals("30253-02.htm") && st.isCond(1) && hasQuestItems(player, AURON_LETTER))
 		{
 			st.setCond(2, true);
-			takeItems(player, AURON_LETTER, 1);
+			takeItems(player, AURON_LETTER, -1);
 			giveItems(player, WARRIOR_GUILD_MARK, 1);
 		}
-		else if (event.equals("30010-11.htm"))
+		else if (event.equals("30010-11.htm") && st.isCond(4) && hasQuestItems(player, RUSTED_BRONZE_SWORD_2, SIMPLON_LETTER))
 		{
 			st.setCond(5, true);
-			takeItems(player, RUSTED_BRONZE_SWORD_2, 1);
-			takeItems(player, SIMPLON_LETTER, 1);
+			takeItems(player, RUSTED_BRONZE_SWORD_2, -1);
+			takeItems(player, SIMPLON_LETTER, -1);
 			giveItems(player, RUSTED_BRONZE_SWORD_3, 1);
 		}
 		
@@ -172,7 +175,7 @@ public class Q00401_PathOfTheWarrior extends Quest
 							htmltext = "30253-04.htm";
 							st.setCond(4, true);
 							takeItems(player, RUSTED_BRONZE_SWORD_1, 10);
-							takeItems(player, WARRIOR_GUILD_MARK, 1);
+							takeItems(player, WARRIOR_GUILD_MARK, -1);
 							giveItems(player, RUSTED_BRONZE_SWORD_2, 1);
 							giveItems(player, SIMPLON_LETTER, 1);
 						}

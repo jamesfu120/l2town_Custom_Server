@@ -25,12 +25,15 @@ import java.util.List;
 
 import org.l2jmobius.gameserver.data.holders.VirtualItemHolder;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
+import org.l2jmobius.gameserver.network.serverpackets.virtualItem.ExVirtualItemSystem;
 
 /**
- * @author CostyKiller, Notorion
+ * Handles the client request to interact with the {@code ExVirtualItemSystem}.<br>
+ * The window opens with type 1, applies a virtual item with type 2 and resets with type 3,<br>
+ * a single slot when the selected category is given, every slot at once when it is zero.
+ * @author CostyKiller
  */
 public class RequestExVirtualItemSystem extends ClientPacket
 {
@@ -38,6 +41,12 @@ public class RequestExVirtualItemSystem extends ClientPacket
 	private int _selectIndexMain;
 	private int _selectIndexSub;
 	private long _selectSlot;
+	// private int _indexMain;
+	// private int _indexSub;
+	// private long _slot;
+	// private int _costVISPoint;
+	// private int _itemClass;
+	// private int _enchant;
 	private final List<VirtualItemHolder> _updateVisItemInfo = new ArrayList<>();
 	
 	@Override
@@ -47,21 +56,16 @@ public class RequestExVirtualItemSystem extends ClientPacket
 		_selectIndexMain = readInt();
 		_selectIndexSub = readInt();
 		_selectSlot = readInt();
-		if (remaining() >= 2)
-		{
-			readShort(); // Always 26
-		}
+		readShort(); // Always 26
+		// _indexMain = readInt();
+		// _indexSub = readInt();
+		// _slot = readInt();
+		// _costVISPoint = readInt();
+		// _itemClass = readInt();
+		// _enchant = readInt();
 		
-		while (remaining() >= 24)
-		{
-			final int indexMain = readInt();
-			final int indexSub = readInt();
-			final int slot = readInt();
-			final int costVISPoint = readInt();
-			final int itemClass = readInt();
-			final int enchant = readInt();
-			_updateVisItemInfo.add(new VirtualItemHolder(indexMain, slot, indexSub, itemClass, enchant, costVISPoint));
-		}
+		// final VirtualItemHolder virtualItem = new VirtualItemHolder(_nIndexMain, _nSlot, _nIndexSub, _nItemClass, _nEnchant, _nCostVISPoint);
+		// _updateVisItemInfo.add(virtualItem);
 	}
 	
 	@Override
@@ -91,6 +95,6 @@ public class RequestExVirtualItemSystem extends ClientPacket
 			return;
 		}
 		
-		IllusoryEquipmentManager.getInstance().handleRequest(player, _type, _selectIndexMain, _selectIndexSub, _selectSlot, _updateVisItemInfo);
+		player.sendPacket(new ExVirtualItemSystem(player, _type, _selectIndexMain, _selectIndexSub, _selectSlot, _updateVisItemInfo));
 	}
 }

@@ -27,6 +27,7 @@ import java.util.Map;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.Armor;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
@@ -34,6 +35,10 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * This class serves as a base for all network packets related to the item refining system.<br>
+ * It provides common functionality for handling refinement requests between the client and the server.
+ */
 public abstract class AbstractRefinePacket extends ClientPacket
 {
 	public static final int GRADE_NONE = 0;
@@ -197,18 +202,25 @@ public abstract class AbstractRefinePacket extends ClientPacket
 		_lifeStones.put(16178, new LifeStone(GRADE_ACC, 13));
 	}
 	
+	/**
+	 * Retrieves a {@code LifeStone} object based on the provided ID.<br>
+	 * This method looks up the stone in the internal cache.
+	 * @param itemId The unique identifier for the life stone.
+	 * @return The corresponding {@code LifeStone} instance or {@code null} if not found.
+	 */
 	protected static LifeStone getLifeStone(int itemId)
 	{
 		return _lifeStones.get(itemId);
 	}
 	
 	/**
-	 * Checks player, source item, lifestone and gemstone validity for augmentation process
-	 * @param player
-	 * @param item
-	 * @param refinerItem
-	 * @param gemStones
-	 * @return
+	 * Checks if the player can perform a refinement action with the provided items.<br>
+	 * This method validates ownership, location, and required quantities of gemstones.
+	 * @param player The {@code Player} attempting the action.
+	 * @param item The {@code Item} being refined.
+	 * @param refinerItem The {@code Item} used as a refiner.
+	 * @param gemStones The {@code Item} containing gemstones for the process.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
 	 */
 	protected static boolean isValid(Player player, Item item, Item refinerItem, Item gemStones)
 	{
@@ -247,11 +259,12 @@ public abstract class AbstractRefinePacket extends ClientPacket
 	}
 	
 	/**
-	 * Checks player, source item and lifestone validity for augmentation process
-	 * @param player
-	 * @param item
-	 * @param refinerItem
-	 * @return
+	 * Checks if a player can use a specific refiner item on an object.<br>
+	 * This method verifies ownership, location, and level requirements.
+	 * @param player The {@code Player} attempting the action.
+	 * @param item The {@code Item} being refined.
+	 * @param refinerItem The {@code Item} used as a refiner.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	protected static boolean isValid(Player player, Item item, Item refinerItem)
 	{
@@ -279,13 +292,15 @@ public abstract class AbstractRefinePacket extends ClientPacket
 		}
 		
 		// weapons can't be augmented with accessory ls
-		if ((item.getTemplate() instanceof Weapon) && (ls.getGrade() == GRADE_ACC))
+		final ItemTemplate template = item.getTemplate();
+		final int grade = ls.getGrade();
+		if ((template instanceof Weapon) && (grade == GRADE_ACC))
 		{
 			return false;
 		}
 		
 		// and accessory can't be augmented with weapon ls
-		if ((item.getTemplate() instanceof Armor) && (ls.getGrade() != GRADE_ACC))
+		if ((template instanceof Armor) && (grade != GRADE_ACC))
 		{
 			return false;
 		}
@@ -300,10 +315,12 @@ public abstract class AbstractRefinePacket extends ClientPacket
 	}
 	
 	/**
-	 * Check both player and source item conditions for augmentation process
-	 * @param player
-	 * @param item
-	 * @return
+	 * Checks if a {@code Player} can perform an action on a specific {@code Item}.<br>
+	 * This method verifies ownership, item type restrictions, and location.<br>
+	 * It also checks against the augmentation blacklist.
+	 * @param player The {@code Player} attempting the action.
+	 * @param item The {@code Item} being checked for validity.
+	 * @return {@code true} if the operation is valid, {@code false} otherwise.
 	 */
 	protected static boolean isValid(Player player, Item item)
 	{
@@ -353,7 +370,8 @@ public abstract class AbstractRefinePacket extends ClientPacket
 			return false;
 		}
 		
-		if (item.getTemplate().getCrystalType().isLesser(CrystalType.C))
+		final ItemTemplate template = item.getTemplate();
+		if (template.getCrystalType().isLesser(CrystalType.C))
 		{
 			return false;
 		}
@@ -372,9 +390,9 @@ public abstract class AbstractRefinePacket extends ClientPacket
 			}
 		}
 		
-		if (item.getTemplate() instanceof Weapon)
+		if (template instanceof Weapon)
 		{
-			switch (((Weapon) item.getTemplate()).getItemType())
+			switch (((Weapon) template).getItemType())
 			{
 				case NONE:
 				case FISHINGROD:
@@ -387,10 +405,10 @@ public abstract class AbstractRefinePacket extends ClientPacket
 				}
 			}
 		}
-		else if (item.getTemplate() instanceof Armor)
+		else if (template instanceof Armor)
 		{
 			// Only accessories can be augmented.
-			switch (item.getTemplate().getBodyPart())
+			switch (template.getBodyPart())
 			{
 				case BodyPart.LR_FINGER:
 				case BodyPart.LR_EAR:
@@ -406,7 +424,7 @@ public abstract class AbstractRefinePacket extends ClientPacket
 		}
 		else
 		{
-			return false; // neither weapon nor armor ?
+			return false; // Neither weapon nor armor?
 		}
 		
 		// blacklist check
@@ -419,9 +437,11 @@ public abstract class AbstractRefinePacket extends ClientPacket
 	}
 	
 	/**
-	 * Check if player's conditions valid for augmentation process
-	 * @param player
-	 * @return
+	 * Checks if the {@code Player} is in a valid state to perform an augmentation.<br>
+	 * This method verifies that the player is not dead, trading, fishing, or sitting.<br>
+	 * It also ensures the player is not currently processing other transactions.
+	 * @param player The {@code Player} object to validate.
+	 * @return {@code true} if the player can proceed with the action, {@code false} otherwise.
 	 */
 	protected static boolean isValid(Player player)
 	{
@@ -475,8 +495,10 @@ public abstract class AbstractRefinePacket extends ClientPacket
 	}
 	
 	/**
-	 * @param itemGrade
-	 * @return GemStone itemId based on item grade
+	 * Retrieves the internal ID for a gemstone based on the provided crystal grade.<br>
+	 * This method maps specific {@code CrystalType} values to their corresponding item IDs.
+	 * @param itemGrade The grade of the crystal used to determine the gemstone type.
+	 * @return The integer ID of the gemstone, or {@code 0} if no match is found.
 	 */
 	protected static int getGemStoneId(CrystalType itemGrade)
 	{
@@ -505,10 +527,11 @@ public abstract class AbstractRefinePacket extends ClientPacket
 	}
 	
 	/**
-	 * Different for weapon and accessory augmentation.
-	 * @param itemGrade
-	 * @param lifeStoneGrade
-	 * @return GemStone count based on item grade and life stone grade
+	 * Calculates the number of gemstones required for a specific item grade.<br>
+	 * This value depends on the {@code CrystalType} provided.
+	 * @param itemGrade The {@code CrystalType} of the item being refined.
+	 * @param lifeStoneGrade The grade level of the life stone used.
+	 * @return The total count of gemstones required as an {@code int}.
 	 */
 	protected static int getGemStoneCount(CrystalType itemGrade, int lifeStoneGrade)
 	{

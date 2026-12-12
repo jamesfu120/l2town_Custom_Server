@@ -21,22 +21,38 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * An Undying Zone
+ * Represents a zone where creatures are prevented from dying.<br>
+ * This {@code UndyingZone} type ensures that entities remain alive within its boundaries.
  * @author UnAfraid
  */
 public class UndyingZone extends ZoneType
 {
+	/**
+	 * Creates a new instance of an {@code UndyingZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public UndyingZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's status to indicate it is inside the undying area.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
 		creature.setInsideZone(ZoneId.UNDYING, true);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the creature's status to indicate it is no longer inside the undying area.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

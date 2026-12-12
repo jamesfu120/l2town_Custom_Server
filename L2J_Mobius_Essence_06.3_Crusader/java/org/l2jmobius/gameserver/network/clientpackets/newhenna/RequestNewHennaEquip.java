@@ -23,6 +23,7 @@ package org.l2jmobius.gameserver.network.clientpackets.newhenna;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.data.xml.HennaData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.henna.Henna;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -35,6 +36,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaEquip;
 
 /**
+ * Handles the client request to equip a new {@code Henna} item.<br>
+ * This packet processes the logic for applying henna effects to the player.<br>
+ * It validates the request and sends the appropriate server responses.
  * @author Index, Serenitty
  */
 public class RequestNewHennaEquip extends ClientPacket
@@ -63,7 +67,8 @@ public class RequestNewHennaEquip extends ClientPacket
 			return;
 		}
 		
-		if (player.getHennaEmptySlots() == 0)
+		final HennaList hennas = player.getHennaList();
+		if (hennas.getEmptySlots() == 0)
 		{
 			PacketLogger.warning(player + ": Invalid Henna error 0 Id " + _symbolId + " " + _slotId);
 			player.sendPacket(SystemMessageId.YOU_CANNOT_MAKE_A_PATTERN);
@@ -89,12 +94,15 @@ public class RequestNewHennaEquip extends ClientPacket
 		}
 		
 		final long count = player.getInventory().getInventoryItemCount(henna.getDyeItemId(), -1);
-		if (henna.isAllowedClass(player) && (count >= henna.getWearCount()) && (player.getAdena() >= henna.getWearFee()) && player.addHenna(_slotId, henna))
+		if (henna.isAllowedClass(player) && (count >= henna.getWearCount()) && (player.getAdena() >= henna.getWearFee()) && hennas.add(_slotId, henna))
 		{
 			player.destroyItemByItemId(ItemProcessType.FEE, henna.getDyeItemId(), henna.getWearCount(), player, true);
+			
+			// Keep the item reference, paying the exact amount destroys the stack.
+			final Item adenaItem = player.getInventory().getAdenaInstance();
 			player.getInventory().reduceAdena(ItemProcessType.FEE, henna.getWearFee(), player, player.getLastFolkNPC());
 			final InventoryUpdate iu = new InventoryUpdate();
-			iu.addModifiedItem(player.getInventory().getAdenaInstance());
+			iu.addItem(adenaItem);
 			player.sendInventoryUpdate(iu);
 			player.sendPacket(new NewHennaEquip(_slotId, henna.getDyeId(), true));
 			player.sendPacket(SystemMessageId.PATTERN_WAS_MADE);

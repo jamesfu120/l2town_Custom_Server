@@ -19,6 +19,7 @@ package quests.Q00071_SagaOfEvasTemplar;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of Eva's Templar (71)
  * @author Emperorc
  */
 public class Q00071_SagaOfEvasTemplar extends AbstractSagaQuest

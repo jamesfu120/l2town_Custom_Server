@@ -23,6 +23,9 @@ package org.l2jmobius.gameserver.entity.item.enums;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 
 /**
+ * Defines the different quality levels for items in the game.<br>
+ * This enumeration is used to categorize items based on their rarity and power.<br>
+ * It helps determine visual effects, drop rates, and other item properties.
  * @author UnAfraid, Mobius
  */
 public enum ItemGrade
@@ -35,6 +38,12 @@ public enum ItemGrade
 	S,
 	R;
 	
+	/**
+	 * Converts a {@code CrystalType} into its corresponding {@code ItemGrade}.<br>
+	 * This method maps specific crystal types to their general quality levels.
+	 * @param type The {@code CrystalType} to convert.
+	 * @return The matching {@code ItemGrade} or {@code null} if no match is found.
+	 */
 	public static ItemGrade valueOf(CrystalType type)
 	{
 		switch (type)

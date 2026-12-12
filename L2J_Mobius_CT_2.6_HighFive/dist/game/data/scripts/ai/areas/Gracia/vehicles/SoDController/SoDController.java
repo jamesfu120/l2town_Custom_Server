@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 
 import ai.areas.Gracia.vehicles.AirShipController;
 
+/**
+ * Manages the behavior and logic for Ships of Destiny (SoD) vehicles.<br>
+ * This class extends {@code AirShipController} to provide specific functionality for this vehicle type.
+ */
 public class SoDController extends AirShipController
 {
 	private static final int DOCK_ZONE = 50601;
@@ -60,6 +64,11 @@ public class SoDController extends AirShipController
 		100
 	};
 	
+	/**
+	 * Initializes the {@code SoDController} with default settings.<br>
+	 * This constructor sets up NPC IDs, zone boundaries, and pathing data.<br>
+	 * It also configures the ship's spawn location and teleport tables.
+	 */
 	public SoDController()
 	{
 		addStartNpc(CONTROLLER_ID);

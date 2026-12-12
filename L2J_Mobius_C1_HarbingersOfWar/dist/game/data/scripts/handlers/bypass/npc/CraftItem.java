@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the logic for crafting items via NPC bypass commands.<br>
+ * It processes {@code RecipeData} to create new items for a {@code Player}.<br>
+ * This class ensures that all required materials are consumed during the process.
  * @author Mobius
  */
 public class CraftItem implements IBypassHandler
@@ -43,6 +46,15 @@ public class CraftItem implements IBypassHandler
 		"CraftItem"
 	};
 	
+	/**
+	 * Handles the command to craft an item based on a provided ID.<br>
+	 * Checks for required skills, materials, and mana before attempting crafting.<br>
+	 * Returns {@code true} if the command was processed successfully.
+	 * @param command The full command string containing the recipe item ID.
+	 * @param player The {@code Player} who is executing the command.
+	 * @param target The {@code Creature} that is the target of the action.
+	 * @return {@code true} if the crafting process was completed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -123,6 +135,11 @@ public class CraftItem implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

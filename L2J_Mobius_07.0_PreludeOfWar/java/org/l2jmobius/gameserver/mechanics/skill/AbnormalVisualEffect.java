@@ -20,8 +20,12 @@
  */
 package org.l2jmobius.gameserver.mechanics.skill;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * Abnormal Visual Effect enumerated.
+ * This enum defines the various types of abnormal visual effects.<br>
+ * It is used to identify specific visual states for skills and mechanics.
  * @author NosBit, Mobius
  */
 public enum AbnormalVisualEffect
@@ -44,7 +48,7 @@ public enum AbnormalVisualEffect
 	CHANGE_TEXTURE(16),
 	BIG_BODY(17),
 	FLOATING_ROOT(18),
-	DANCE_ROOT(19),
+	DANCE_STUN(19),
 	GHOST_STUN(20),
 	STEALTH(21),
 	SEIZURE1(22),
@@ -312,6 +316,8 @@ public enum AbnormalVisualEffect
 	FIREWORKS_014T(317),
 	FIREWORKS_015T(318),
 	P_CAKE_AVE(319),
+	AVE_ZARICHE(321),
+	AVE_AKA_MANAFM(322),
 	ZARICHE_PRISION_AVE(323),
 	RUDOLPH(324),
 	XMAS_HEART_AVE(325),
@@ -488,35 +494,43 @@ public enum AbnormalVisualEffect
 	
 	private final int _clientId;
 	
+	/**
+	 * Creates a new instance of {@code AbnormalVisualEffect}.<br>
+	 * This constructor sets the internal client identifier.
+	 * @param clientId The unique ID used by the game client to display the effect.
+	 */
 	AbnormalVisualEffect(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
 	/**
-	 * Gets the client id.
-	 * @return the client id
+	 * Retrieves the unique client identifier for this effect.<br>
+	 * This value is used to identify the visual effect on the client side.
+	 * @return The {@code int} ID of the client effect.
 	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
+	private static final Map<String, AbnormalVisualEffect> NAME_LOOKUP = new HashMap<>(AbnormalVisualEffect.values().length);
+	static
+	{
+		for (AbnormalVisualEffect ave : values())
+		{
+			NAME_LOOKUP.put(ave.name().toLowerCase(), ave);
+		}
+	}
+	
 	/**
-	 * Finds abnormal visual effect by name.
-	 * @param name the name
-	 * @return The abnormal visual effect if it is found, {@code null} otherwise
+	 * Finds an {@code AbnormalVisualEffect} by its string name.<br>
+	 * The search is case-insensitive.
+	 * @param name The name of the effect to find.
+	 * @return The matching {@code AbnormalVisualEffect} or {@code null} if not found.
 	 */
 	public static AbnormalVisualEffect findByName(String name)
 	{
-		for (AbnormalVisualEffect abnormalVisualEffect : values())
-		{
-			if (abnormalVisualEffect.name().equalsIgnoreCase(name))
-			{
-				return abnormalVisualEffect;
-			}
-		}
-		
-		return null;
+		return name == null ? null : NAME_LOOKUP.get(name.toLowerCase());
 	}
 }

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExReplyDominionInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowOwnthingPos;
 
 /**
+ * This packet is sent by the client to request information about a dominion.<br>
+ * It allows the server to identify which dominion data needs to be returned to the player.
  * @author JIV
  */
 public class RequestDominionInfo extends ClientPacket

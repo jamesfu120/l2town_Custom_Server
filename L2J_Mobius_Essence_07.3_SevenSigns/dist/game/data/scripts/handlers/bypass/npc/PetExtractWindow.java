@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.pet.ShowPetExtractSystem;
 
 /**
+ * Handles the bypass request to open the pet extraction window.<br>
+ * This class allows players to interact with the {@code ShowPetExtractSystem} UI.
  * @author Geremy
  */
 public class PetExtractWindow implements IBypassHandler
@@ -35,6 +37,15 @@ public class PetExtractWindow implements IBypassHandler
 		"pet_extract_window",
 	};
 	
+	/**
+	 * Handles specific commands sent by a {@code Player}.<br>
+	 * This method checks if the command matches the required bypass string.<br>
+	 * It also verifies that the {@code target} is an NPC.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -52,6 +63,11 @@ public class PetExtractWindow implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the internal {@code COMMANDS} array.
+	 * @return an array of {@code String} values representing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

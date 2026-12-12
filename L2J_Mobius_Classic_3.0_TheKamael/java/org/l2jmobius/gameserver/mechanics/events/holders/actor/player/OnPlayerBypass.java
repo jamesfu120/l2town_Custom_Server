@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} bypasses a specific mechanic.<br>
+ * It holds the necessary data for handling bypass logic within the game engine.
  * @author UnAfraid
  */
 public class OnPlayerBypass implements IBaseEvent
@@ -28,22 +30,44 @@ public class OnPlayerBypass implements IBaseEvent
 	private final Player _player;
 	private final String _command;
 	
+	/**
+	 * Creates a new {@code OnPlayerBypass} event.<br>
+	 * This method stores the player who performed the action.<br>
+	 * It also saves the specific command used for the bypass.
+	 * @param player The {@code Player} instance that triggered the event.
+	 * @param command The {@code String} command provided by the player.
+	 */
 	public OnPlayerBypass(Player player, String command)
 	{
 		_player = player;
 		_command = command;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the bypass action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the command string associated with this event.<br>
+	 * This value was provided when the {@code OnPlayerBypass} object was created.
+	 * @return The {@code String} representation of the command.
+	 */
 	public String getCommand()
 	{
 		return _command;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

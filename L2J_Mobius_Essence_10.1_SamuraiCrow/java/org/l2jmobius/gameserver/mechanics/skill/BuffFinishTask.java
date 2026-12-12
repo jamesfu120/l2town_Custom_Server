@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 
 /**
+ * Handles the logic for completing a buff effect on a {@code Creature}.<br>
+ * This task is executed when a skill's duration expires or is removed.<br>
+ * It ensures that all associated mechanics are properly cleaned up.
  * @author Mobius
  */
 public class BuffFinishTask
@@ -58,6 +61,11 @@ public class BuffFinishTask
 		}
 	}
 	
+	/**
+	 * Removes a specific {@code BuffInfo} from the active tracking list.<br>
+	 * If no buffs remain, it cancels the background task.
+	 * @param info The {@code BuffInfo} object to remove.
+	 */
 	public synchronized void removeBuffInfo(BuffInfo info)
 	{
 		_buffInfos.remove(info);
@@ -69,6 +77,12 @@ public class BuffFinishTask
 		}
 	}
 	
+	/**
+	 * Adds a new {@code BuffInfo} object to the tracking system.<br>
+	 * This method starts the background task if it is not already running.<br>
+	 * It ensures that buff durations are monitored correctly.
+	 * @param info The {@code BuffInfo} to be added.
+	 */
 	public synchronized void addBuffInfo(BuffInfo info)
 	{
 		_buffInfos.put(info, new AtomicInteger());
@@ -79,6 +93,11 @@ public class BuffFinishTask
 		}
 	}
 	
+	/**
+	 * Starts the background task to manage buff expirations.<br>
+	 * This method initializes the {@code _stopped} flag to {@code false}.<br>
+	 * It schedules a new runnable if there are active buffs and no task is running.
+	 */
 	public synchronized void start()
 	{
 		_stopped = false;
@@ -89,6 +108,11 @@ public class BuffFinishTask
 		}
 	}
 	
+	/**
+	 * Stops the background task for processing buff finishes.<br>
+	 * Sets the {@code _stopped} flag to {@code true}.<br>
+	 * Cancels the active {@code ScheduledFuture} if it exists.
+	 */
 	public synchronized void stop()
 	{
 		_stopped = true;

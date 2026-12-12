@@ -21,6 +21,7 @@ import java.util.StringTokenizer;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
@@ -31,7 +32,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Admin Castle manage admin commands.
+ * This class handles administrative commands related to the castle siege system.<br>
+ * It allows administrators to interact with {@code Castle} mechanics and manage siege-related data.
  * @author St3eT
  */
 public class AdminCastle implements IAdminCommandHandler
@@ -41,6 +43,13 @@ public class AdminCastle implements IAdminCommandHandler
 		"admin_castlemanage",
 	};
 	
+	/**
+	 * Processes admin commands related to castle management.<br>
+	 * It handles actions like starting sieges, changing owners, and switching sides.
+	 * @param command The full command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -67,9 +76,10 @@ public class AdminCastle implements IAdminCommandHandler
 					return false;
 				}
 				
+				final int residenceId = castle.getResidenceId();
 				if (!st.hasMoreTokens())
 				{
-					showCastleMenu(activeChar, castle.getResidenceId());
+					showCastleMenu(activeChar, residenceId);
 				}
 				else
 				{
@@ -153,7 +163,7 @@ public class AdminCastle implements IAdminCommandHandler
 								activeChar.sendSysMessage("Castle siege is not currently in progress!");
 							}
 							
-							showCastleMenu(activeChar, castle.getResidenceId());
+							showCastleMenu(activeChar, residenceId);
 							break;
 						}
 						case "setOwner":
@@ -184,7 +194,7 @@ public class AdminCastle implements IAdminCommandHandler
 								}
 							}
 							
-							showCastleMenu(activeChar, castle.getResidenceId());
+							showCastleMenu(activeChar, residenceId);
 							break;
 						}
 						case "takeCastle":
@@ -199,16 +209,17 @@ public class AdminCastle implements IAdminCommandHandler
 								activeChar.sendSysMessage("Error during removing castle!");
 							}
 							
-							showCastleMenu(activeChar, castle.getResidenceId());
+							showCastleMenu(activeChar, residenceId);
 							break;
 						}
 						case "switchSide":
 						{
-							if (castle.getSide() == CastleSide.DARK)
+							final CastleSide currentSide = castle.getSide();
+							if (currentSide == CastleSide.DARK)
 							{
 								castle.setSide(CastleSide.LIGHT);
 							}
-							else if (castle.getSide() == CastleSide.LIGHT)
+							else if (currentSide == CastleSide.LIGHT)
 							{
 								castle.setSide(CastleSide.DARK);
 							}
@@ -217,7 +228,7 @@ public class AdminCastle implements IAdminCommandHandler
 								activeChar.sendSysMessage("You can't switch sides when is castle neutral!");
 							}
 							
-							showCastleMenu(activeChar, castle.getResidenceId());
+							showCastleMenu(activeChar, residenceId);
 							break;
 						}
 					}
@@ -234,6 +245,13 @@ public class AdminCastle implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Displays the management menu for a specific castle to an admin.<br>
+	 * It retrieves the castle data and sends an {@code NpcHtmlMessage} to the player.<br>
+	 * The message is populated with details like the name, owner, and side of the castle.
+	 * @param player The {@code Player} who will receive the menu packet.
+	 * @param castleId The unique identifier for the castle to display.
+	 */
 	private void showCastleMenu(Player player, int castleId)
 	{
 		final Castle castle = CastleManager.getInstance().getCastleById(castleId);
@@ -251,11 +269,29 @@ public class AdminCastle implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Checks if the {@code Player} has a valid target.<br>
+	 * The target must be another {@code Player}.<br>
+	 * The target must also belong to a {@code Clan}.
+	 * @param player The {@code Player} who is performing the action.
+	 * @return {@code true} if the target meets all requirements, otherwise {@code false}.
+	 */
 	private boolean checkTarget(Player player)
 	{
-		return ((player.getTarget() != null) && player.getTarget().isPlayer() && (player.getTarget().asPlayer().getClan() != null));
+		final WorldObject target = player.getTarget();
+		if (target != null)
+		{
+			return (target.isPlayer() && (target.asPlayer().getClan() != null));
+		}
+		
+		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

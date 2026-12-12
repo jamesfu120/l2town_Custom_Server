@@ -17,14 +17,14 @@
 package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Support for "Chat with Friends" dialog. <br />
- * Add new friend or delete.
+ * This class handles the network packets for the "Chat with Friends" dialog.<br>
+ * It manages actions such as adding a new friend or deleting an existing one.
  * @author JIV
  */
 public class FriendPacket extends ServerPacket
@@ -35,14 +35,16 @@ public class FriendPacket extends ServerPacket
 	private final String _name;
 	
 	/**
-	 * @param action - true for adding, false for remove
-	 * @param objId
+	 * Creates a new {@code FriendPacket} to handle friend list updates.<br>
+	 * This packet is used for adding or removing friends from the list.
+	 * @param action Set to {@code true} to add a friend and {@code false} to remove one.
+	 * @param objId The unique identifier of the player being modified.
 	 */
 	public FriendPacket(boolean action, int objId)
 	{
 		_action = action;
 		_objid = objId;
-		_name = CharInfoTable.getInstance().getNameById(objId);
+		_name = PlayerInfoTable.getInstance().getNameById(objId);
 		_online = World.getPlayer(objId) != null;
 	}
 	

@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for Mana Regeneration effects.<br>
+ * This class manages how {@code Stat} values are modified over time to restore mana.
  * @author Sdw
  */
 public class MpRegen extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code MpRegen} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the regeneration values.
+	 */
 	public MpRegen(StatSet params)
 	{
 		super(params, Stat.REGENERATE_MP_RATE);

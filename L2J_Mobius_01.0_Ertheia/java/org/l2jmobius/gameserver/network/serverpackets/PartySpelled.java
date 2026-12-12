@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to clients to notify them when a party member casts a spell.<br>
+ * It contains the details of the {@code Skill} used and the affected {@code Creature}.
  * @author Mobius
  */
 public class PartySpelled extends ServerPacket
@@ -39,11 +41,21 @@ public class PartySpelled extends ServerPacket
 	private final List<Skill> _effects2 = new ArrayList<>();
 	private final Creature _creature;
 	
+	/**
+	 * Creates a new {@code PartySpelled} packet for a specific creature.<br>
+	 * This constructor initializes the packet with the provided {@code Creature} object.
+	 * @param creature The {@code Creature} that cast the spell.
+	 */
 	public PartySpelled(Creature creature)
 	{
 		_creature = creature;
 	}
 	
+	/**
+	 * Adds a new buff effect to the list of effects.<br>
+	 * This method updates the internal collection of {@code BuffInfo}.
+	 * @param info The {@code BuffInfo} object to be added.
+	 */
 	public void addSkill(BuffInfo info)
 	{
 		if ((info != null) && info.isInUse())
@@ -52,6 +64,11 @@ public class PartySpelled extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Adds a new {@code Skill} to the list of effects.<br>
+	 * This method updates the internal collection used for party spells.
+	 * @param skill The {@code Skill} object to be added.
+	 */
 	public void addSkill(Skill skill)
 	{
 		if (skill != null)

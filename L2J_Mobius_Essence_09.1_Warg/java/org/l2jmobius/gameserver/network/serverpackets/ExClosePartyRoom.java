@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify it that a party room has been closed.<br>
+ * It handles the synchronization of the UI state when a room is no longer accessible.
  * @author Gnacik
  */
 public class ExClosePartyRoom extends ServerPacket
 {
 	public static final ExClosePartyRoom STATIC_PACKET = new ExClosePartyRoom();
 	
+	/**
+	 * This is a private constructor for the {@code ExClosePartyRoom} class.<br>
+	 * It prevents other classes from creating new instances of this packet.<br>
+	 * The static instance {@code STATIC_PACKET} should be used instead.
+	 */
 	private ExClosePartyRoom()
 	{
 	}

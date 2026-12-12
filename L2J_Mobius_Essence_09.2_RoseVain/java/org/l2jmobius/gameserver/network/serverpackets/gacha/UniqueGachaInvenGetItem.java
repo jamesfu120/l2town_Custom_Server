@@ -25,10 +25,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to retrieve a specific item from the unique gacha inventory.<br>
+ * It allows the game client to display or process items obtained through the unique gacha system.
+ */
 public class UniqueGachaInvenGetItem extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * Creates a new {@code UniqueGachaInvenGetItem} packet.<br>
+	 * This constructor sets the internal result based on the provided boolean.<br>
+	 * If the input is {@code true}, the result is set to {@code 1}.<br>
+	 * If the input is {@code false}, the result is set to {@code 0}.
+	 * @param result The success status of the operation.
+	 */
 	public UniqueGachaInvenGetItem(boolean result)
 	{
 		_result = result ? 1 : 0;

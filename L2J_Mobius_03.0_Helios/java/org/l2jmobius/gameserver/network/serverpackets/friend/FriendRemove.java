@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify them that a friend has been removed.<br>
+ * It handles the removal of a specific friend from the player's social list.
  * @author UnAfraid
  */
 public class FriendRemove extends ServerPacket
@@ -29,6 +31,12 @@ public class FriendRemove extends ServerPacket
 	private final int _responce;
 	private final String _charName;
 	
+	/**
+	 * This packet handles the removal of a friend from a player's list.<br>
+	 * It sends the result of the operation to the client.
+	 * @param charName The name of the character being removed.
+	 * @param responce The status code of the removal operation.
+	 */
 	public FriendRemove(String charName, int responce)
 	{
 		_responce = responce;

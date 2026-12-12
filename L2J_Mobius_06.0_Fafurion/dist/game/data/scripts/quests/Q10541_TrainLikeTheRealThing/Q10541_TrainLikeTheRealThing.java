@@ -43,7 +43,7 @@ import quests.Q10321_QualificationsOfTheSeeker.Q10321_QualificationsOfTheSeeker;
 /**
  * Train Like the Real Thing (10541)
  * @URL https://l2wiki.com/Train_Like_the_Real_Thing
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10541_TrainLikeTheRealThing extends Quest
 {
@@ -108,6 +108,11 @@ public class Q10541_TrainLikeTheRealThing extends Quest
 			}
 			case "32974-04.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				showOnScreenMsg(player, NpcStringId.ATTACK_THE_TRAINING_DUMMY, ExShowScreenMessage.TOP_CENTER, 8000);
 				htmltext = event;
@@ -115,6 +120,11 @@ public class Q10541_TrainLikeTheRealThing extends Quest
 			}
 			case "buff":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				if (player.isMageClass())
 				{
 					applyBuffs(npc, player, WIZARD.getSkill());

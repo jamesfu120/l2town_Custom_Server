@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
- * This class describes a RecipeList component (1 line of the recipe : Item-Quantity needed).
+ * This class represents a single entry within a {@code RecipeList}.<br>
+ * It stores the specific item and quantity required for a crafting recipe.
  */
 public class RecipeHolder
 {
@@ -32,9 +33,10 @@ public class RecipeHolder
 	private final int _quantity;
 	
 	/**
-	 * Constructor of RecipeHolder (create a new line in a RecipeList).
-	 * @param itemId
-	 * @param quantity
+	 * Creates a new {@code RecipeHolder} instance.<br>
+	 * This represents one line in a recipe list.
+	 * @param itemId The unique identifier for the required item.
+	 * @param quantity The amount of the item needed.
 	 */
 	public RecipeHolder(int itemId, int quantity)
 	{
@@ -43,7 +45,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the Identifier of the RecipeHolder Item needed.
+	 * Retrieves the unique identifier for the item.<br>
+	 * This value corresponds to the {@code _itemId} field.
+	 * @return The integer ID of the item.
 	 */
 	public int getItemId()
 	{
@@ -51,7 +55,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the Item quantity needed of the RecipeHolder.
+	 * Returns the amount of items required for this recipe.<br>
+	 * This value is retrieved from the internal {@code _quantity} field.
+	 * @return The quantity as an {@code int}.
 	 */
 	public int getQuantity()
 	{

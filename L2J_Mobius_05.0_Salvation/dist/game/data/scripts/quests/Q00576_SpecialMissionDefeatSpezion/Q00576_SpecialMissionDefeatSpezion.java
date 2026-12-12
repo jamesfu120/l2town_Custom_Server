@@ -78,12 +78,22 @@ public class Q00576_SpecialMissionDefeatSpezion extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveItems(player, SCROLL_OF_ESCAPE_PRISON_OF_DARKNESS, 1);
 				addExpAndSp(player, 646727130, 646710);

@@ -23,8 +23,16 @@ package org.l2jmobius.log.filter;
 import java.util.logging.Filter;
 import java.util.logging.LogRecord;
 
+/**
+ * Filters log records, passing only enchant.items-logger events.
+ */
 public class EnchantItemFilter implements Filter
 {
+	/**
+	 * Tests whether the record originates from the enchant.items logger.
+	 * @param record the log record to test
+	 * @return {@code true} if loggable, {@code false} otherwise
+	 */
 	@Override
 	public boolean isLoggable(LogRecord record)
 	{

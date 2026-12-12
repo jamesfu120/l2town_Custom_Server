@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10386_MysteriousJourney;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
  * Mysterious Journey (10386)
- * @author St3eT
+ * @author St3eT, Mobius
  */
 public class Q10386_MysteriousJourney extends Quest
 {
@@ -74,6 +78,11 @@ public class Q10386_MysteriousJourney extends Quest
 			}
 			case "30499-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, VACCINE_BOX, 1);
 				playMovie(player, Movie.SC_SOULISLAND_QUEST);
@@ -82,6 +91,11 @@ public class Q10386_MysteriousJourney extends Quest
 			}
 			case "33780-04.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				if (qs.isCond(1))
 				{
 					qs.setCond(2, true);
@@ -91,17 +105,27 @@ public class Q10386_MysteriousJourney extends Quest
 			}
 			case "33797-03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if (qs.isCond(2))
 				{
 					qs.setCond(0);
 					qs.setCond(3, true);
-					takeItems(player, VACCINE_BOX, 1);
+					takeItems(player, VACCINE_BOX, -1);
 					htmltext = event;
 				}
 				break;
 			}
 			case "33796-03.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				if (qs.isCond(3))
 				{
 					qs.setCond(4, true);

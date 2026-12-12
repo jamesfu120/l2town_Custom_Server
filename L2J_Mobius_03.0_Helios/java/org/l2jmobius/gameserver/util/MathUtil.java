@@ -21,17 +21,16 @@
 package org.l2jmobius.gameserver.util;
 
 /**
- * Utility class for basic arithmetic operations with support for byte, short, int, and double types.<br>
- * Provides methods for addition, multiplication, division, and clamping values.
+ * Utility methods for arithmetic, division, clamping, range scaling, distance and power operations.
  * @author Mobius
  */
 public class MathUtil
 {
 	/**
-	 * Adds two byte values.
-	 * @param a the first byte value
-	 * @param b the second byte value
-	 * @return the sum of {@code a} and {@code b} as a byte
+	 * Adds two {@code byte} values, casting the result to {@code byte}.
+	 * @param a first value to add
+	 * @param b second value to add
+	 * @return sum of the values as a {@code byte}
 	 */
 	public static byte add(byte a, byte b)
 	{
@@ -39,10 +38,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Adds two short values.
-	 * @param a the first short value
-	 * @param b the second short value
-	 * @return the sum of {@code a} and {@code b} as a short
+	 * Adds two {@code short} values, casting the result to {@code short}.
+	 * @param a first value to add
+	 * @param b second value to add
+	 * @return sum of the values as a {@code short}
 	 */
 	public static short add(short a, short b)
 	{
@@ -50,10 +49,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Adds two int values.
-	 * @param a the first int value
-	 * @param b the second int value
-	 * @return the sum of {@code a} and {@code b} as an int
+	 * Adds two {@code int} values.
+	 * @param a first value to add
+	 * @param b second value to add
+	 * @return sum of the values
 	 */
 	public static int add(int a, int b)
 	{
@@ -61,10 +60,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Adds two double values.
-	 * @param a the first double value
-	 * @param b the second double value
-	 * @return the sum of {@code a} and {@code b} as a double
+	 * Adds two {@code double} values.
+	 * @param a first value to add
+	 * @param b second value to add
+	 * @return sum of the values
 	 */
 	public static double add(double a, double b)
 	{
@@ -72,10 +71,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Multiplies two byte values.
-	 * @param a the first byte value
-	 * @param b the second byte value
-	 * @return the product of {@code a} and {@code b} as a byte
+	 * Multiplies two {@code byte} values, casting the result to {@code byte}.
+	 * @param a first factor
+	 * @param b second factor
+	 * @return product of the values as a {@code byte}
 	 */
 	public static byte mul(byte a, byte b)
 	{
@@ -83,10 +82,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Multiplies two short values.
-	 * @param a the first short value
-	 * @param b the second short value
-	 * @return the product of {@code a} and {@code b} as a short
+	 * Multiplies two {@code short} values, casting the result to {@code short}.
+	 * @param a first factor
+	 * @param b second factor
+	 * @return product of the values as a {@code short}
 	 */
 	public static short mul(short a, short b)
 	{
@@ -94,10 +93,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Multiplies two int values.
-	 * @param a the first int value
-	 * @param b the second int value
-	 * @return the product of {@code a} and {@code b} as an int
+	 * Multiplies two {@code int} values.
+	 * @param a first factor
+	 * @param b second factor
+	 * @return product of the values
 	 */
 	public static int mul(int a, int b)
 	{
@@ -105,10 +104,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Multiplies two double values.
-	 * @param a the first double value
-	 * @param b the second double value
-	 * @return the product of {@code a} and {@code b} as a double
+	 * Multiplies two {@code double} values.
+	 * @param a first factor
+	 * @param b second factor
+	 * @return product of the values
 	 */
 	public static double mul(double a, double b)
 	{
@@ -116,10 +115,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Divides one byte by another.
-	 * @param a the dividend byte value
-	 * @param b the divisor byte value
-	 * @return the result of {@code a} divided by {@code b} as a byte
+	 * Divides one {@code byte} by another using integer division.
+	 * @param a dividend
+	 * @param b divisor
+	 * @return quotient as a {@code byte}
 	 * @throws ArithmeticException if {@code b} is zero
 	 */
 	public static byte div(byte a, byte b)
@@ -133,10 +132,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Divides one short by another.
-	 * @param a the dividend short value
-	 * @param b the divisor short value
-	 * @return the result of {@code a} divided by {@code b} as a short
+	 * Divides one {@code short} by another using integer division.
+	 * @param a dividend
+	 * @param b divisor
+	 * @return quotient as a {@code short}
 	 * @throws ArithmeticException if {@code b} is zero
 	 */
 	public static short div(short a, short b)
@@ -150,10 +149,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Divides one int by another.
-	 * @param a the dividend int value
-	 * @param b the divisor int value
-	 * @return the result of {@code a} divided by {@code b} as an int
+	 * Divides one {@code int} by another using integer division.
+	 * @param a dividend
+	 * @param b divisor
+	 * @return quotient as an {@code int}
 	 * @throws ArithmeticException if {@code b} is zero
 	 */
 	public static int div(int a, int b)
@@ -167,10 +166,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Divides one double by another.
-	 * @param a the dividend double value
-	 * @param b the divisor double value
-	 * @return the result of {@code a} divided by {@code b} as a double
+	 * Divides one {@code double} by another using floating-point division.
+	 * @param a dividend
+	 * @param b divisor
+	 * @return quotient
 	 * @throws ArithmeticException if {@code b} is zero
 	 */
 	public static double div(double a, double b)
@@ -184,11 +183,11 @@ public class MathUtil
 	}
 	
 	/**
-	 * Clamps an integer to a specified range.
-	 * @param value the value to clamp
-	 * @param min the minimum allowable value
-	 * @param max the maximum allowable value
-	 * @return the clamped value, ensuring it is within the range [{@code min}, {@code max}]
+	 * Restricts an {@code int} to the inclusive range between two bounds.
+	 * @param value value to clamp
+	 * @param min minimum allowed value
+	 * @param max maximum allowed value
+	 * @return clamped value
 	 */
 	public static int clamp(int value, int min, int max)
 	{
@@ -196,11 +195,11 @@ public class MathUtil
 	}
 	
 	/**
-	 * Clamps a long to a specified range.
-	 * @param value the long value to clamp
-	 * @param min the minimum allowable value
-	 * @param max the maximum allowable value
-	 * @return the clamped value, ensuring it is within the range [{@code min}, {@code max}]
+	 * Restricts a {@code long} to the inclusive range between two bounds.
+	 * @param value value to clamp
+	 * @param min minimum allowed value
+	 * @param max maximum allowed value
+	 * @return clamped value
 	 */
 	public static long clamp(long value, long min, long max)
 	{
@@ -208,11 +207,11 @@ public class MathUtil
 	}
 	
 	/**
-	 * Clamps a float to a specified range.
-	 * @param value the float value to clamp
-	 * @param min the minimum allowable value
-	 * @param max the maximum allowable value
-	 * @return the clamped value, ensuring it is within the range [{@code min}, {@code max}]
+	 * Restricts a {@code float} to the inclusive range between two bounds.
+	 * @param value value to clamp
+	 * @param min minimum allowed value
+	 * @param max maximum allowed value
+	 * @return clamped value
 	 */
 	public static float clamp(float value, float min, float max)
 	{
@@ -220,11 +219,11 @@ public class MathUtil
 	}
 	
 	/**
-	 * Clamps a double to a specified range.
-	 * @param value the double value to clamp
-	 * @param min the minimum allowable value
-	 * @param max the maximum allowable value
-	 * @return the clamped value, ensuring it is within the range [{@code min}, {@code max}]
+	 * Restricts a {@code double} to the inclusive range between two bounds.
+	 * @param value value to clamp
+	 * @param min minimum allowed value
+	 * @param max maximum allowed value
+	 * @return clamped value
 	 */
 	public static double clamp(double value, double min, double max)
 	{
@@ -232,13 +231,13 @@ public class MathUtil
 	}
 	
 	/**
-	 * Scales an integer value from one range to another.
-	 * @param value the value to scale
-	 * @param sourceMin the minimum of the source range
-	 * @param sourceMax the maximum of the source range
-	 * @param targetMin the minimum of the target range
-	 * @param targetMax the maximum of the target range
-	 * @return the scaled value within the target range
+	 * Clamps an {@code int} to the source range and linearly maps it to the target range.
+	 * @param value value to scale
+	 * @param sourceMin minimum bound of the source range
+	 * @param sourceMax maximum bound of the source range
+	 * @param targetMin minimum bound of the target range
+	 * @param targetMax maximum bound of the target range
+	 * @return scaled value as an {@code int}
 	 */
 	public static int scaleToRange(int value, int sourceMin, int sourceMax, int targetMin, int targetMax)
 	{
@@ -247,13 +246,13 @@ public class MathUtil
 	}
 	
 	/**
-	 * Scales a long value from one range to another.
-	 * @param value the value to scale
-	 * @param sourceMin the minimum of the source range
-	 * @param sourceMax the maximum of the source range
-	 * @param targetMin the minimum of the target range
-	 * @param targetMax the maximum of the target range
-	 * @return the scaled value within the target range
+	 * Clamps a {@code long} to the source range and linearly maps it to the target range.
+	 * @param value value to scale
+	 * @param sourceMin minimum bound of the source range
+	 * @param sourceMax maximum bound of the source range
+	 * @param targetMin minimum bound of the target range
+	 * @param targetMax maximum bound of the target range
+	 * @return scaled value as a {@code long}
 	 */
 	public static long scaleToRange(long value, long sourceMin, long sourceMax, long targetMin, long targetMax)
 	{
@@ -262,13 +261,13 @@ public class MathUtil
 	}
 	
 	/**
-	 * Scales a double value from one range to another.
-	 * @param value the value to scale
-	 * @param sourceMin the minimum of the source range
-	 * @param sourceMax the maximum of the source range
-	 * @param targetMin the minimum of the target range
-	 * @param targetMax the maximum of the target range
-	 * @return the scaled value within the target range
+	 * Clamps a {@code double} to the source range and linearly maps it to the target range.
+	 * @param value value to scale
+	 * @param sourceMin minimum bound of the source range
+	 * @param sourceMax maximum bound of the source range
+	 * @param targetMin minimum bound of the target range
+	 * @param targetMax maximum bound of the target range
+	 * @return scaled value as a {@code double}
 	 */
 	public static double scaleToRange(double value, double sourceMin, double sourceMax, double targetMin, double targetMax)
 	{
@@ -277,9 +276,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Returns the index of the minimum value in an array of integers.
-	 * @param array the array of integers to search
-	 * @return the index of the minimum value
+	 * Returns the index of the first occurrence of the smallest value in an array.
+	 * @param array values to search
+	 * @return index of the smallest value
 	 */
 	public static int getIndexOfMinValue(int... array)
 	{
@@ -296,9 +295,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Returns the index of the maximum value in an array of integers.
-	 * @param array the array of integers to search
-	 * @return the index of the maximum value
+	 * Returns the index of the first occurrence of the largest value in an array.
+	 * @param array values to search
+	 * @return index of the largest value
 	 */
 	public static int getIndexOfMaxValue(int... array)
 	{
@@ -315,9 +314,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Finds the minimum value in an array of integers.
-	 * @param values the array of integers
-	 * @return the minimum value in the array
+	 * Returns the smallest of the given {@code int} values.
+	 * @param values values to compare
+	 * @return smallest value
 	 */
 	public static int min(int... values)
 	{
@@ -334,9 +333,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Finds the maximum value in an array of integers.
-	 * @param values the array of integers
-	 * @return the maximum value in the array
+	 * Returns the largest of the given {@code int} values.
+	 * @param values values to compare
+	 * @return largest value
 	 */
 	public static int max(int... values)
 	{
@@ -353,9 +352,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Finds the minimum value in an array of longs.
-	 * @param values the array of longs
-	 * @return the minimum value in the array
+	 * Returns the smallest of the given {@code long} values.
+	 * @param values values to compare
+	 * @return smallest value
 	 */
 	public static long min(long... values)
 	{
@@ -372,9 +371,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Finds the maximum value in an array of longs.
-	 * @param values the array of longs
-	 * @return the maximum value in the array
+	 * Returns the largest of the given {@code long} values.
+	 * @param values values to compare
+	 * @return largest value
 	 */
 	public static long max(long... values)
 	{
@@ -391,9 +390,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Finds the minimum value in an array of floats.
-	 * @param values the array of floats
-	 * @return the minimum value in the array
+	 * Returns the smallest of the given {@code float} values, treating {@code NaN} as the smallest.
+	 * @param values values to compare
+	 * @return smallest value
 	 */
 	public static float min(float... values)
 	{
@@ -410,9 +409,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Finds the maximum value in an array of floats.
-	 * @param values the array of floats
-	 * @return the maximum value in the array
+	 * Returns the largest of the given {@code float} values, treating {@code NaN} as the largest.
+	 * @param values values to compare
+	 * @return largest value
 	 */
 	public static float max(float... values)
 	{
@@ -429,9 +428,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Finds the minimum value in an array of doubles.
-	 * @param values the array of doubles
-	 * @return the minimum value in the array
+	 * Returns the smallest of the given {@code double} values, treating {@code NaN} as the smallest.
+	 * @param values values to compare
+	 * @return smallest value
 	 */
 	public static double min(double... values)
 	{
@@ -448,9 +447,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Finds the maximum value in an array of doubles.
-	 * @param values the array of doubles
-	 * @return the maximum value in the array
+	 * Returns the largest of the given {@code double} values, treating {@code NaN} as the largest.
+	 * @param values values to compare
+	 * @return largest value
 	 */
 	public static double max(double... values)
 	{
@@ -467,11 +466,9 @@ public class MathUtil
 	}
 	
 	/**
-	 * Computes {@code base} raised to the power of an integer {@code exp} using exponentiation by squaring.<br>
-	 * Performs O(log n) multiplications and avoids the {@link Math#pow(double, double)} transcendental slow path,<br>
-	 * which is required for arbitrary fractional exponents but unnecessary when the exponent is known to be integral.
-	 * @param base the base value
-	 * @param exp the integer exponent (may be negative)
+	 * Raises a base to an integer exponent via exponentiation by squaring, supporting negative and zero exponents.
+	 * @param base base value
+	 * @param exp exponent
 	 * @return {@code base} raised to {@code exp}
 	 */
 	public static double pow(double base, int exp)
@@ -500,11 +497,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Computes the 2D hypotenuse {@code sqrt(dx*dx + dy*dy)} without the IEEE 754 overflow scaling that {@link Math#hypot(double, double)} performs.<br>
-	 * Faster than {@code Math.hypot} (a JNI call into fdlibm) when overflow scaling is not required.
-	 * @param dx the X delta
-	 * @param dy the Y delta
-	 * @return {@code sqrt(dx*dx + dy*dy)}
+	 * Computes the Euclidean distance for two {@code double} deltas.
+	 * @param dx horizontal distance
+	 * @param dy vertical distance
+	 * @return Euclidean distance
 	 */
 	public static double hypot(double dx, double dy)
 	{
@@ -512,11 +508,11 @@ public class MathUtil
 	}
 	
 	/**
-	 * Computes the 3D hypotenuse {@code sqrt(dx*dx + dy*dy + dz*dz)}.
-	 * @param dx the X delta
-	 * @param dy the Y delta
-	 * @param dz the Z delta
-	 * @return {@code sqrt(dx*dx + dy*dy + dz*dz)}
+	 * Computes the Euclidean distance for three {@code double} deltas.
+	 * @param dx x-coordinate difference
+	 * @param dy y-coordinate difference
+	 * @param dz z-coordinate difference
+	 * @return Euclidean distance
 	 */
 	public static double hypot(double dx, double dy, double dz)
 	{
@@ -524,11 +520,10 @@ public class MathUtil
 	}
 	
 	/**
-	 * Computes the 2D hypotenuse for int deltas.<br>
-	 * Widens to double before squaring to avoid int overflow (game-coordinate deltas up to ±250000 squared exceed {@link Integer#MAX_VALUE}).
-	 * @param dx the X delta
-	 * @param dy the Y delta
-	 * @return {@code sqrt(dx*dx + dy*dy)}
+	 * Computes the Euclidean distance for two {@code int} deltas.
+	 * @param dx horizontal distance
+	 * @param dy vertical distance
+	 * @return Euclidean distance
 	 */
 	public static double hypot(int dx, int dy)
 	{
@@ -538,12 +533,11 @@ public class MathUtil
 	}
 	
 	/**
-	 * Computes the 3D hypotenuse for int deltas.<br>
-	 * Widens to double before squaring to avoid int overflow.
-	 * @param dx the X delta
-	 * @param dy the Y delta
-	 * @param dz the Z delta
-	 * @return {@code sqrt(dx*dx + dy*dy + dz*dz)}
+	 * Computes the Euclidean distance for three {@code int} deltas.
+	 * @param dx x-coordinate difference
+	 * @param dy y-coordinate difference
+	 * @param dz z-coordinate difference
+	 * @return Euclidean distance
 	 */
 	public static double hypot(int dx, int dy, int dz)
 	{

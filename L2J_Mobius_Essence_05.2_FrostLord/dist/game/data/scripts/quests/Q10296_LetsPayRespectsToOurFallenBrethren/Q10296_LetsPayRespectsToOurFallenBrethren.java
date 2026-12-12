@@ -111,6 +111,11 @@ public class Q10296_LetsPayRespectsToOurFallenBrethren extends Quest
 			}
 			case "30857-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 58))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SOE_FIELDS_OF_MASSACRE);
 				htmltext = event;
@@ -208,5 +213,4 @@ public class Q10296_LetsPayRespectsToOurFallenBrethren extends Quest
 		
 		return super.getNpcLogList(player);
 	}
-	
 }

@@ -73,7 +73,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="886.09975" hpRegen="4.5" mp="447.96" mpRegen="1.8" />
@@ -160,7 +160,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="925.85879" hpRegen="4.5" mp="463.32" mpRegen="1.8" />
@@ -695,7 +695,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>FAIRY</race>
+		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="847.31754" hpRegen="4.5" mp="432.72" mpRegen="1.8" />
@@ -1123,7 +1123,7 @@
 			<param name="MoveAroundSocial1" value="149" />
 			<param name="MoveAroundSocial2" value="149" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1436,7 +1436,7 @@
 			<param name="MoveAroundSocial1" value="149" />
 			<param name="MoveAroundSocial2" value="149" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1466,7 +1466,7 @@
 			<param name="MoveAroundSocial1" value="149" />
 			<param name="MoveAroundSocial2" value="149" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1496,7 +1496,7 @@
 			<param name="MoveAroundSocial1" value="149" />
 			<param name="MoveAroundSocial2" value="149" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1526,7 +1526,7 @@
 			<param name="MoveAroundSocial1" value="149" />
 			<param name="MoveAroundSocial2" value="149" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1556,7 +1556,7 @@
 			<param name="MoveAroundSocial1" value="149" />
 			<param name="MoveAroundSocial2" value="149" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1677,7 +1677,7 @@
 			<param name="MoveAroundSocial1" value="60" />
 			<param name="MoveAroundSocial2" value="20" />
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="772.73802" hpRegen="4.5" mp="402.6" mpRegen="1.8" />
@@ -1928,7 +1928,7 @@
 			<param name="MoveAroundSocial1" value="100" />
 			<param name="MoveAroundSocial2" value="100" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1094.28943" hpRegen="5.5" mp="557.4" mpRegen="2.1" />
@@ -2046,7 +2046,7 @@
 			<param name="MoveAroundSocial1" value="124" />
 			<param name="MoveAroundSocial2" value="124" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2075,7 +2075,7 @@
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
 		</parameters>
-		<race>FAIRY</race>
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1933.24044" hpRegen="6.5" mp="1036.8" mpRegen="2.4" />
@@ -2108,7 +2108,7 @@
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
 		</parameters>
-		<race>FAIRY</race>
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1933.24044" hpRegen="6.5" mp="1036.8" mpRegen="2.4" />
@@ -2141,7 +2141,7 @@
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
 		</parameters>
-		<race>FAIRY</race>
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1933.24044" hpRegen="6.5" mp="1036.8" mpRegen="2.4" />
@@ -3097,7 +3097,7 @@
 			<param name="MoveAroundSocial2" value="0" />
 			<skill name="PhysicalSpecial" id="4073" level="4" /> <!-- Stun -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="966.57792" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
@@ -3135,7 +3135,7 @@
 			<param name="MoveAroundSocial2" value="0" />
 			<skill name="PhysicalSpecial" id="4073" level="4" /> <!-- Stun -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="966.57792" hpRegen="4.5" mp="478.8" mpRegen="1.8" />

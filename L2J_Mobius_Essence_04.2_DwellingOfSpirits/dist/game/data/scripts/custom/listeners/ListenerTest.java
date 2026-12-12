@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.scripting.annotations.Disabled;
 
 /**
- * An example usage of Listeners.
+ * This class serves as an example of how to use the {@code Listener} system.<br>
+ * It demonstrates basic event handling within a {@code Script}.
  * @author UnAfraid
  */
 @Disabled
@@ -51,10 +52,14 @@ public class ListenerTest extends Script
 		22228
 	};
 	
+	/**
+	 * Initializes the listeners for {@code ListenerTest}.<br>
+	 * Registers a preset listener for specific IDs.<br>
+	 * Performs manual registration for player dialogue answers.
+	 */
 	private ListenerTest()
 	{
-		// Method preset listener registration
-		// An set function which is a Consumer it has one parameter and doesn't returns anything!
+		// This method registers a preset listener using a Consumer that takes one parameter and returns nothing.
 		setAttackableAttackId(this::onAttackableAttack, ELPIES);
 		
 		// Manual listener registration
@@ -62,8 +67,9 @@ public class ListenerTest extends Script
 	}
 	
 	/**
-	 * This method will be invoked as soon as an Attackable (Rabbits 20432 and 22228) is being attacked from Player (a player)
-	 * @param event
+	 * Handles the logic when an attackable entity is attacked.<br>
+	 * Logs details about the attacker, target, damage, and skill used.
+	 * @param event The {@code OnAttackableAttack} event containing attack data.
 	 */
 	private void onAttackableAttack(OnAttackableAttack event)
 	{
@@ -76,6 +82,11 @@ public class ListenerTest extends Script
 	 * @param event
 	 */
 	// Annotation listener registration
+	/**
+	 * Handles the logic when a creature dies.<br>
+	 * Logs the attacker and the target to the console.
+	 * @param event The {@code OnCreatureDeath} event containing kill details.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(20432)
@@ -86,9 +97,9 @@ public class ListenerTest extends Script
 	}
 	
 	/**
-	 * This method will be invoked as soon as Siege of castle ids 1-9 starts<br>
-	 * This listener is registered into individual castle container.
-	 * @param event
+	 * Handles the logic when a castle siege begins.<br>
+	 * Logs the name and residence ID of the starting castle to the console.
+	 * @param event The {@code OnCastleSiegeStart} event containing siege details.
 	 */
 	@RegisterEvent(EventType.ON_CASTLE_SIEGE_START)
 	@RegisterType(ListenerRegisterType.CASTLE)
@@ -99,9 +110,9 @@ public class ListenerTest extends Script
 	}
 	
 	/**
-	 * This method will be invoked as soon as Ancient Adena (5575) item is created on player's inventory (As new item!).<br>
-	 * This listener is registered into individual items container.
-	 * @param event
+	 * Handles the logic when a new item is created.<br>
+	 * Logs the details of the created item and the associated actor.
+	 * @param event The {@code OnItemCreate} event containing item and character data.
 	 */
 	@RegisterEvent(EventType.ON_ITEM_CREATE)
 	@RegisterType(ListenerRegisterType.ITEM)
@@ -112,10 +123,10 @@ public class ListenerTest extends Script
 	}
 	
 	/**
-	 * Prioritized event notification<br>
-	 * This method will be invoked as soon as creature from level range between 1 and 10 dies.<br>
-	 * This listener is registered into individual npcs container.
-	 * @param event
+	 * Handles the logic for when a creature is killed.<br>
+	 * This method gives a player a random item with a 30% chance.<br>
+	 * It checks if the attacker is a playable character and the target is attackable.
+	 * @param event The {@code OnCreatureDeath} event containing kill details.
 	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.NPC)
@@ -138,9 +149,9 @@ public class ListenerTest extends Script
 	}
 	
 	/**
-	 * This method will be invoked as soon a a player logs into the game.<br>
-	 * This listener is registered into global players container.
-	 * @param event
+	 * Handles the logic when a player logs into the game.<br>
+	 * Logs a message to the console identifying the player who joined.
+	 * @param event The {@code OnPlayerLogin} event containing player data.
 	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
@@ -150,12 +161,10 @@ public class ListenerTest extends Script
 	}
 	
 	/**
-	 * Prioritized event notification - Ensuring that this listener will be the first to receive notification.<br>
-	 * Also this method interrupts notification to other listeners and taking over return if somehow it wasn't the first one to set.<br>
-	 * This method will be invoked as soon a a creature dies.<br>
-	 * This listener is registered into global players container.
-	 * @param event
-	 * @return termination return preventing the base code execution if needed.
+	 * Handles the logic when a player dies.<br>
+	 * This method checks if the target is a GM and prevents their death if they are.
+	 * @param event The {@code OnCreatureDeath} event containing the creature that died.
+	 * @return A {@code TerminateReturn} object with all values set to {@code true} if the death was prevented, otherwise {@code null}.
 	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
@@ -171,6 +180,11 @@ public class ListenerTest extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ListenerTest} class.<br>
+	 * It creates a new instance of {@code ListenerTest}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new ListenerTest();

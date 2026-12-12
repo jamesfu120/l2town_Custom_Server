@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Meeting With The Golden Ram (18)
+ */
 public class Q00018_MeetingWithTheGoldenRam extends Quest
 {
 	// NPCs
@@ -59,18 +62,33 @@ public class Q00018_MeetingWithTheGoldenRam extends Quest
 		{
 			case "31314-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 66))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31315-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, SUPPLY_BOX, 1);
 				break;
 			}
 			case "31555-02.htm":
 			{
-				takeItems(player, SUPPLY_BOX, 1);
+				if (!st.isCond(2) || !hasQuestItems(player, SUPPLY_BOX))
+				{
+					break;
+				}
+				
+				takeItems(player, SUPPLY_BOX, -1);
 				giveAdena(player, 15000, true);
 				addExpAndSp(player, 50000, 0);
 				st.exitQuest(false, true);

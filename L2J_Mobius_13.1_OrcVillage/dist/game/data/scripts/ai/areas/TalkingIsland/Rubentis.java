@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Rubentis AI.
+ * This class defines the artificial intelligence behavior for the {@code Rubentis} NPC.<br>
+ * It handles the logic and interactions for this character on Talking Island.
  * @author St3eT
  */
 public class Rubentis extends Script
@@ -34,13 +35,24 @@ public class Rubentis extends Script
 	// NPC
 	private static final int RUBENTIS = 33120;
 	
+	/**
+	 * Private constructor for the {@code Rubentis} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Rubentis()
 	{
 		addSpawnId(RUBENTIS);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Rubentis} script.<br>
+	 * It processes movement and shouting logic for NPCs.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_MOVE"))
 		{
@@ -50,7 +62,7 @@ public class Rubentis extends Script
 				addMoveToDesire(npc, GeoEngine.getInstance().getValidLocation(npc.getLocation().getX(), npc.getLocation().getY(), npc.getLocation().getZ(), randomLoc.getX(), randomLoc.getY(), randomLoc.getZ(), npc.getInstanceWorld()), 23);
 			}
 			
-			startQuestTimer("NPC_MOVE", 10000 + (getRandom(5) * 1000), npc, null);
+			startScriptTimer("NPC_MOVE", 10000 + (getRandom(5) * 1000), npc);
 		}
 		else if (event.equals("NPC_SHOUT"))
 		{
@@ -64,19 +76,28 @@ public class Rubentis extends Script
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ONLY_THE_STRONG_SURVIVE_AT_RUINS_OF_YE_SAGIRA);
 			}
 			
-			startQuestTimer("NPC_SHOUT", 10000 + (getRandom(5) * 1000), npc, null);
+			startScriptTimer("NPC_SHOUT", 10000 + (getRandom(5) * 1000), npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes several quest timers for the NPC.<br>
+	 * These timers trigger specific actions like moving or shouting.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_MOVE", 10000 + (getRandom(5) * 1000), npc, null);
-		startQuestTimer("NPC_SHOUT", 10000 + (getRandom(5) * 1000), npc, null);
+		startScriptTimer("NPC_MOVE", 10000 + (getRandom(5) * 1000), npc);
+		startScriptTimer("NPC_SHOUT", 10000 + (getRandom(5) * 1000), npc);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Rubentis} class.<br>
+	 * It initializes a new instance of the {@code Rubentis} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Rubentis();

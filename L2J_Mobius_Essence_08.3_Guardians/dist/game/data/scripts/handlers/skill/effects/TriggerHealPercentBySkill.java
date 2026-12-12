@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger heal percent by skill effect implementation.
+ * This class handles the logic for a skill effect that heals a creature based on a percentage.<br>
+ * It triggers when a specific {@code Skill} is completed by an actor.
  * @author NasSeKa
  */
 public class TriggerHealPercentBySkill extends AbstractEffect
@@ -45,6 +46,12 @@ public class TriggerHealPercentBySkill extends AbstractEffect
 	private final int _chance;
 	private final int _power;
 	
+	/**
+	 * Creates a new instance of the heal percent effect.<br>
+	 * It initializes the effect using values from a {@code StatSet}.<br>
+	 * The constructor sets the skill ID, chance, and power levels.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public TriggerHealPercentBySkill(StatSet params)
 	{
 		_castSkillId = params.getInt("castSkillId");
@@ -52,6 +59,15 @@ public class TriggerHealPercentBySkill extends AbstractEffect
 		_power = params.getInt("power", 0);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the required conditions are met to register a listener.<br>
+	 * If valid, it adds an event listener to the {@code effected} creature.
+	 * @param effector The creature that triggers the effect.
+	 * @param effected The creature that receives the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -63,18 +79,37 @@ public class TriggerHealPercentBySkill extends AbstractEffect
 		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_FINISH_CAST, (OnCreatureSkillFinishCast event) -> onSkillUseEvent(event), this));
 	}
 	
+	/**
+	 * This method is called when the effect finishes.<br>
+	 * It removes the specific skill finish cast listener from the {@code effected} creature.<br>
+	 * This ensures that the effect does not trigger multiple times for the same action.
+	 * @param effector The {@code Creature} who performed the action.
+	 * @param effected The {@code Creature} who received the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_SKILL_FINISH_CAST, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.HEAL;
 	}
 	
+	/**
+	 * Handles the logic when a creature finishes casting a skill.<br>
+	 * This method checks if the casted skill matches the required ID.<br>
+	 * It then calculates and applies a healing amount to the target player based on the defined power and chance.
+	 * @param event The {@code OnCreatureSkillFinishCast} event containing the skill and target information.
+	 */
 	private void onSkillUseEvent(OnCreatureSkillFinishCast event)
 	{
 		if (_castSkillId != event.getSkill().getId())
@@ -103,7 +138,8 @@ public class TriggerHealPercentBySkill extends AbstractEffect
 		final double power = _power;
 		final boolean full = (power == 100.0);
 		
-		amount = full ? player.getMaxHp() : (player.getMaxHp() * power) / 100.0;
+		final long maxHp = player.getMaxHp();
+		amount = full ? maxHp : (maxHp * power) / 100.0;
 		
 		// Prevents overheal.
 		amount = Math.min(amount, Math.max(0, player.getMaxRecoverableHp() - player.getCurrentHp()));

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the AI behavior for the {@code MutantStakatoCrog} boss.<br>
+ * It handles the logic for its unique actions and patterns during combat.
  * @author Tanatos
  */
 public class MutantStakatoCrog extends Script
@@ -51,6 +53,11 @@ public class MutantStakatoCrog extends Script
 	
 	private int _location;
 	
+	/**
+	 * Private constructor for the {@code MutantStakatoCrog} class.<br>
+	 * This constructor initializes the spawning schedule for the boss.<br>
+	 * It schedules all events defined in the {@code SPAWN_EVENTS} array.
+	 */
 	private MutantStakatoCrog()
 	{
 		for (SpawnEvent event : SPAWN_EVENTS)
@@ -61,8 +68,16 @@ public class MutantStakatoCrog extends Script
 		LOGGER.info("Mutant Stakato Crog will spawn at 13:00, 16:00 and 20:00.");
 	}
 	
+	/**
+	 * Handles specific timer events for the {@code MutantStakatoCrog} script.<br>
+	 * This method checks if the {@code event} matches a known spawn trigger.<br>
+	 * If matched, it spawns an NPC and schedules the next event.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance associated with the timer.
+	 * @param player The {@code Player} instance involved in the action.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		for (SpawnEvent spawnEvent : SPAWN_EVENTS)
 		{
@@ -75,14 +90,18 @@ public class MutantStakatoCrog extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Schedules a new entity to appear at a specific time.<br>
+	 * This method calculates the delay based on the {@code SpawnEvent} data.<br>
+	 * It then starts a quest timer to trigger the spawn.
+	 * @param spawnEvent The event containing the name and time for the spawn.
+	 */
 	private void scheduleSpawn(SpawnEvent spawnEvent)
 	{
 		final Calendar time = TimeUtil.getNextTime(spawnEvent.hour, spawnEvent.minute);
-		startQuestTimer(spawnEvent.name, time.getTimeInMillis() - System.currentTimeMillis(), null, null);
+		startScriptTimer(spawnEvent.name, time.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
 	private static class SpawnEvent
@@ -99,6 +118,11 @@ public class MutantStakatoCrog extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code MutantStakatoCrog} class.<br>
+	 * It initializes a new instance of the script to start the process.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MutantStakatoCrog();

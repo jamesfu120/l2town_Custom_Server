@@ -11,7 +11,7 @@
 			<skill name="DeBuff2" id="5197" level="2" /> <!-- Pet Hex -->
 			<skill name="Heal" id="5195" level="3" /> <!-- Pet Greater Heal -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2295.48154" hpRegen="7.5" mp="1251" mpRegen="2.7" />
@@ -59,7 +59,7 @@
 			<skill name="DeBuff2" id="5199" level="2" /> <!-- Pet Curse Gloom -->
 			<skill name="Heal" id="5200" level="2" /> <!-- Pet Recharge -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2295.48154" hpRegen="7.5" mp="1251" mpRegen="2.7" />
@@ -107,7 +107,7 @@
 			<skill name="DeBuff2" id="5197" level="3" /> <!-- Pet Hex -->
 			<skill name="Heal" id="5195" level="3" /> <!-- Pet Greater Heal -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2395.45533" hpRegen="7.5" mp="1314" mpRegen="2.7" />
@@ -155,7 +155,7 @@
 			<skill name="DeBuff2" id="5199" level="3" /> <!-- Pet Curse Gloom -->
 			<skill name="Heal" id="5200" level="3" /> <!-- Pet Recharge -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2395.45533" hpRegen="7.5" mp="1314" mpRegen="2.7" />
@@ -203,7 +203,7 @@
 			<skill name="DeBuff2" id="5197" level="1" /> <!-- Pet Hex -->
 			<skill name="Heal" id="5195" level="3" /> <!-- Pet Greater Heal -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2193.43142" hpRegen="7.5" mp="1188.8" mpRegen="2.7" />
@@ -251,7 +251,7 @@
 			<skill name="DeBuff2" id="5199" level="1" /> <!-- Pet Curse Gloom -->
 			<skill name="Heal" id="5200" level="1" /> <!-- Pet Recharge -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2193.43142" hpRegen="7.5" mp="1188.8" mpRegen="2.7" />
@@ -307,12 +307,12 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2145" sp="200" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="253165" hpRegen="13.43" mp="9999" mpRegen="3.09" />
-			<attack physical="4500" magical="3240" random="50" critical="4" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4500" magical="3240" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="3000" magical="2820" />
 			<speed>
 				<walk ground="30" />
@@ -349,12 +349,12 @@
 			<skill name="DeBuff2" id="5197" level="2" /> <!-- Pet Hex -->
 			<skill name="Heal" id="5195" level="6" /> <!-- Pet Greater Heal -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2145" sp="200" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="253165" hpRegen="13.43" mp="9999" mpRegen="3.09" />
-			<attack physical="4500" magical="3240" random="50" critical="4" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4500" magical="3240" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="3000" magical="2820" />
 			<speed>
 				<walk ground="30" />
@@ -365,6 +365,14 @@
 		<status undying="false" />
 		<skillList>
 			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="5186" level="1" /> <!-- Pet Haste -->
+			<skill id="5187" level="1" /> <!-- Pet Vampiric Rage -->
+			<skill id="5188" level="1" /> <!-- Pet Regeneration -->
+			<skill id="5189" level="1" /> <!-- Pet Blessed Body -->
+			<skill id="5191" level="1" /> <!-- Pet Guidance -->
+			<skill id="5195" level="3" /> <!-- Pet Greater Heal -->
+			<skill id="5196" level="2" /> <!-- Pet Wind Shackle -->
+			<skill id="5197" level="2" /> <!-- Pet Hex -->
 		</skillList>
 		<shots soul="2" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
@@ -399,12 +407,12 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2275" sp="218" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="253165" hpRegen="13.43" mp="9999" mpRegen="3.09" />
-			<attack physical="4500" magical="3240" random="50" critical="4" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4500" magical="3240" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="3000" magical="2820" />
 			<speed>
 				<walk ground="28" />
@@ -441,12 +449,12 @@
 			<skill name="DeBuff2" id="5197" level="3" /> <!-- Pet Hex -->
 			<skill name="Heal" id="5195" level="6" /> <!-- Pet Greater Heal -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2275" sp="218" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="253165" hpRegen="13.43" mp="9999" mpRegen="3.09" />
-			<attack physical="4500" magical="3240" random="50" critical="4" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4500" magical="3240" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="3000" magical="2820" />
 			<speed>
 				<walk ground="28" />
@@ -457,6 +465,14 @@
 		<status undying="false" />
 		<skillList>
 			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="5186" level="1" /> <!-- Pet Haste -->
+			<skill id="5187" level="1" /> <!-- Pet Vampiric Rage -->
+			<skill id="5188" level="1" /> <!-- Pet Regeneration -->
+			<skill id="5189" level="1" /> <!-- Pet Blessed Body -->
+			<skill id="5191" level="1" /> <!-- Pet Guidance -->
+			<skill id="5195" level="3" /> <!-- Pet Greater Heal -->
+			<skill id="5196" level="3" /> <!-- Pet Wind Shackle -->
+			<skill id="5197" level="3" /> <!-- Pet Hex -->
 		</skillList>
 		<shots soul="2" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
@@ -492,12 +508,12 @@
 			<skill name="SelfRangeDDMagic" id="4571" level="6" /> <!-- NPC Blazing Circle -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2019" sp="183" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="253165" hpRegen="13.43" mp="9999" mpRegen="3.09" />
-			<attack physical="4500" magical="3240" random="50" critical="4" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4500" magical="3240" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="3000" magical="2820" />
 			<speed>
 				<walk ground="13" />
@@ -534,12 +550,12 @@
 			<skill name="DeBuff2" id="5199" level="1" /> <!-- Pet Curse Gloom -->
 			<skill name="Heal" id="5200" level="1" /> <!-- Pet Recharge -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2019" sp="183" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="253165" hpRegen="13.43" mp="9999" mpRegen="3.09" />
-			<attack physical="4500" magical="3240" random="50" critical="4" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4500" magical="3240" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="3000" magical="2820" />
 			<speed>
 				<walk ground="13" />
@@ -550,6 +566,14 @@
 		<status undying="false" />
 		<skillList>
 			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="5190" level="1" /> <!-- Pet Blessed Soul -->
+			<skill id="5192" level="1" /> <!-- Pet Wind Walk -->
+			<skill id="5193" level="1" /> <!-- Pet Acumen -->
+			<skill id="5194" level="1" /> <!-- Pet Empower -->
+			<skill id="5198" level="1" /> <!-- Pet Slow -->
+			<skill id="5199" level="1" /> <!-- Pet Curse Gloom -->
+			<skill id="5200" level="1" /> <!-- Pet Recharge -->
+			<skill id="5201" level="1" /> <!-- Pet Concentration -->
 		</skillList>
 		<shots soul="2" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>

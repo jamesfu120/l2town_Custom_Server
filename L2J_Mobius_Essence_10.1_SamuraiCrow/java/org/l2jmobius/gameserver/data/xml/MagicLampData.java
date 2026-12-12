@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.data.holders.MagicLampDataHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of {@code MagicLampData} from XML files.<br>
+ * It populates a {@code MagicLampDataHolder} with configuration values defined in the data files.
  * @author Serenitty
  */
 public class MagicLampData implements IXmlReader
@@ -42,11 +44,20 @@ public class MagicLampData implements IXmlReader
 	private static final Logger LOGGER = Logger.getLogger(MagicLampData.class.getName());
 	private static final List<MagicLampDataHolder> LAMPS = new ArrayList<>();
 	
+	/**
+	 * This is the default constructor for {@code MagicLampData}.<br>
+	 * It initializes the data by calling the {@code load()} method.
+	 */
 	protected MagicLampData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the magic lamp data from the configuration files.<br>
+	 * This method clears existing lists and parses the {@code data/MagicLampData.xml} file.<br>
+	 * It logs the total number of lamps loaded to the server console.
+	 */
 	@Override
 	public void load()
 	{
@@ -55,6 +66,12 @@ public class MagicLampData implements IXmlReader
 		LOGGER.info("MagicLampData: Loaded " + LAMPS.size() + " magic lamps exp types.");
 	}
 	
+	/**
+	 * Parses the XML content from a file to populate lamp data.<br>
+	 * It reads nodes from the {@code Document} and adds them to internal lists.
+	 * @param document The {@code Document} object containing the parsed XML structure.
+	 * @param file The {@code File} source used for the parsing operation.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -64,8 +81,9 @@ public class MagicLampData implements IXmlReader
 			final Node n = list.item(i);
 			if ("levelRange".equalsIgnoreCase(n.getNodeName()))
 			{
-				final int minLevel = parseInteger(n.getAttributes(), "fromLevel");
-				final int maxLevel = parseInteger(n.getAttributes(), "toLevel");
+				final NamedNodeMap nAttrs = n.getAttributes();
+				final int minLevel = parseInteger(nAttrs, "fromLevel");
+				final int maxLevel = parseInteger(nAttrs, "toLevel");
 				final NodeList lamps = n.getChildNodes();
 				for (int j = 0; j < lamps.getLength(); j++)
 				{
@@ -87,11 +105,22 @@ public class MagicLampData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the list of all magic lamps.<br>
+	 * This method returns the internal collection of {@code MagicLampDataHolder} objects.
+	 * @return a {@code List} containing all loaded {@code MagicLampDataHolder} instances.
+	 */
 	public List<MagicLampDataHolder> getLamps()
 	{
 		return LAMPS;
 	}
 	
+	/**
+	 * Retrieves the global instance of {@code MagicLampData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access shared lamp data throughout the server.
+	 * @return The single instance of {@code MagicLampData}.
+	 */
 	public static MagicLampData getInstance()
 	{
 		return Singleton.INSTANCE;

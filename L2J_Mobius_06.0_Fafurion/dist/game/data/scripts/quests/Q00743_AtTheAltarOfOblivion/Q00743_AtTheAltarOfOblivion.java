@@ -30,9 +30,9 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerItemAdd;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10832_EnergyOfSadnessAndAnger.Q10832_EnergyOfSadnessAndAnger;
@@ -40,7 +40,7 @@ import quests.Q10832_EnergyOfSadnessAndAnger.Q10832_EnergyOfSadnessAndAnger;
 /**
  * At the Altar of Oblivion (743)
  * @URL https://l2wiki.com/At_the_Altar_of_Oblivion
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00743_AtTheAltarOfOblivion extends Quest
 {
@@ -109,12 +109,22 @@ public class Q00743_AtTheAltarOfOblivion extends Quest
 			}
 			case "34054-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34054-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, WIND_CRYSTAL, 3);
 				addExpAndSp(player, 5555356987L, 5555340);
 				addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 100);
@@ -155,7 +165,7 @@ public class Q00743_AtTheAltarOfOblivion extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

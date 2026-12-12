@@ -37,6 +37,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39464" level="1" /> <!-- Anniversary Mini Cake -->
 		</skills>
@@ -63,6 +64,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39461" level="1" /> <!-- Anniversary Firecracker -->
 		</skills>
@@ -78,7 +80,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39467" level="1" /> <!-- Amazing Anniversary Gift -->
+			<skill id="39467" level="3" /> <!-- Anniversary Gift Box -->
 		</skills>
 	</item>
 	<item id="80606" name="Anniversary Gift Box" type="EtcItem">
@@ -92,7 +94,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39467" level="1" /> <!-- Amazing Anniversary Gift -->
+			<skill id="39467" level="4" /> <!-- Anniversary Gift Box -->
 		</skills>
 	</item>
 	<item id="80607" name="Anniversary Attendance Box" type="EtcItem">
@@ -106,7 +108,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39467" level="1" /> <!-- Amazing Anniversary Gift -->
+			<skill id="39467" level="5" /> <!-- Anniversary Attendance Box -->
 		</skills>
 	</item>
 	<item id="80608" name="Anniversary Attendance Box" type="EtcItem">
@@ -134,7 +136,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39467" level="1" /> <!-- Amazing Anniversary Gift -->
+			<skill id="39467" level="7" /> <!-- Anniversary Firecracker Box -->
 		</skills>
 	</item>
 	<item id="80610" name="Ultimate Jewelry Box Lv. 3" additionalName="Event" type="EtcItem">
@@ -162,7 +164,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39468" level="1" /> <!-- Ultimate Jewelry Box Lv. 3 -->
+			<skill id="39468" level="2" /> <!-- Ultimate Jewelry Box Lv. 1 -->
 		</skills>
 	</item>
 	<item id="80612" name="Freya's Ice Rose" additionalName="Event" type="EtcItem">
@@ -210,7 +212,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="2" /> <!-- Anniversary Ring Gift Box -->
 		</skills>
 	</item>
 	<item id="80615" name="Anniversary Necklace Gift Box" type="EtcItem">
@@ -224,7 +226,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="3" /> <!-- Anniversary Necklace Gift Box -->
 		</skills>
 	</item>
 	<item id="80616" name="Anniversary Soul Crystal Gift Box" type="EtcItem">
@@ -238,7 +240,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="4" /> <!-- Anniversary Soul Crystal Gift Box -->
 		</skills>
 	</item>
 	<item id="80617" name="+7 Agathion Anniversary Gift Box" type="EtcItem">
@@ -252,7 +254,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="12" /> <!-- +7 Agathion Anniversary Gift Box -->
 		</skills>
 	</item>
 	<item id="80618" name="Lv. 5 Jewel Anniversary Gift Box" type="EtcItem">
@@ -266,7 +268,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="5" /> <!-- Lv. 5 Jewel Anniversary Gift Box -->
 		</skills>
 	</item>
 	<item id="80619" name="Dark/ Bloody Weapon Enhancement Stone Gift Box" additionalName="Event" type="EtcItem">
@@ -280,7 +282,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="6" /> <!-- Anniversary Dark/ Bloody Weapon Enhancement Stone Gift Box -->
 		</skills>
 	</item>
 	<item id="80620" name="Anniversary Talisman Gift Box" type="EtcItem">
@@ -308,7 +310,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="8" /> <!-- Anniversary Rare Accessory Gift Box -->
 		</skills>
 	</item>
 	<item id="80622" name="Anniversary Soul Crystal Gift Box" type="EtcItem">
@@ -322,7 +324,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="9" /> <!-- Anniversary Soul Crystal Gift Box -->
 		</skills>
 	</item>
 	<item id="80623" name="+3 Agathion Anniversary Gift Box" type="EtcItem">
@@ -336,7 +338,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="13" /> <!-- +3 Agathion Anniversary Gift Box -->
 		</skills>
 	</item>
 	<item id="80624" name="Anniversary Seed Bracelet Gift Box" type="EtcItem">
@@ -350,7 +352,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="10" /> <!-- Anniversary Seed Bracelet Gift Box -->
 		</skills>
 	</item>
 	<item id="80625" name="Anniversary Talisman Gift Box" type="EtcItem">
@@ -378,7 +380,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39469" level="1" /> <!-- Anniversary Earring Gift Box -->
+			<skill id="39469" level="14" /> <!-- +5 Zodiac Agathion Anniversary Gift Box -->
 		</skills>
 	</item>
 	<item id="80627" name="Soul Crystal Box Lv. 1" additionalName="Event" type="EtcItem">
@@ -545,6 +547,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39474" level="1" /> <!-- Freya's Summoning Stick -->
 		</skills>
@@ -1044,6 +1047,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80665" name="Abyssal Invitation" type="EtcItem">
 		<!-- An invitation obtained after defeating the Tanta Lizardmen Guard. Take it to Batracos and you can enter an area where Tanta Seer Uguros lurks. -->
@@ -1055,6 +1059,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80666" name="Fried Fish" additionalName="P. Atk." type="EtcItem">
 		<!-- For 10 min., P. Atk. +4%. Effects of different fish dishes do not stack. -->
@@ -1063,6 +1068,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39209" level="1" /> <!-- Fried Fish -->
 		</skills>
@@ -1074,6 +1080,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39210" level="1" /> <!-- Steamed Fish -->
 		</skills>
@@ -1085,6 +1092,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39211" level="1" /> <!-- Grilled Fish -->
 		</skills>
@@ -1096,6 +1104,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39212" level="1" /> <!-- Braised Fish -->
 		</skills>
@@ -1199,6 +1208,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39480" level="1" /> <!-- Scroll of Escape: Tarti -->
 		</skills>
@@ -1214,6 +1224,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39481" level="1" /> <!-- Scroll of Escape: Silvan -->
 		</skills>
@@ -1229,6 +1240,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39482" level="1" /> <!-- Scroll of Escape: Kallesin -->
 		</skills>
@@ -1244,6 +1256,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39483" level="1" /> <!-- Scroll of Escape: Zenath -->
 		</skills>
@@ -1259,6 +1272,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39484" level="1" /> <!-- Scroll of Escape: Pio -->
 		</skills>
@@ -1274,6 +1288,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39485" level="1" /> <!-- Scroll of Escape: Reclous -->
 		</skills>

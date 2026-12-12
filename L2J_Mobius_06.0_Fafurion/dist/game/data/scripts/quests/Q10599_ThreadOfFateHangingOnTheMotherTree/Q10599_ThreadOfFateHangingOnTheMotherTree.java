@@ -40,7 +40,7 @@ import quests.Q10852_TheMotherTreeRevivalProject.Q10852_TheMotherTreeRevivalProj
 /**
  * Thread of Fate Hanging on the Mother Tree (10599)
  * @URL https://l2wiki.com/Thread_of_Fate_Hanging_on_the_Mother_Tree
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10599_ThreadOfFateHangingOnTheMotherTree extends Quest
 {
@@ -106,12 +106,22 @@ public class Q10599_ThreadOfFateHangingOnTheMotherTree extends Quest
 			}
 			case "34412-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34412-07.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;

@@ -41,7 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PackageToList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
 /**
- * Dimensional Merchant AI.
+ * This class handles the artificial intelligence for the {@code DimensionalMerchant}.<br>
+ * It manages the behaviors and interactions of this specific NPC.
  * @author St3eT, Mobius
  */
 public class DimensionalMerchant extends Script
@@ -80,6 +81,10 @@ public class DimensionalMerchant extends Script
 		MINION_EXCHANGE.put("mafum", 20920); // Enhanced Rose Necklace: Mafum
 	}
 	
+	/**
+	 * Private constructor for the {@code DimensionalMerchant} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs required for the script.
+	 */
 	private DimensionalMerchant()
 	{
 		addStartNpc(MERCHANT);
@@ -87,6 +92,14 @@ public class DimensionalMerchant extends Script
 		addTalkId(MERCHANT);
 	}
 	
+	/**
+	 * Handles specific events triggered by the Dimensional Merchant.<br>
+	 * It processes HTML requests, item rewards, and premium list checks.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -123,7 +136,7 @@ public class DimensionalMerchant extends Script
 			}
 			case "getDimensonalItem":
 			{
-				if (player.getPremiumItemList().isEmpty())
+				if (player.getPremiumItemList().getItems().isEmpty())
 				{
 					player.sendPacket(SystemMessageId.THERE_ARE_NO_MORE_DIMENSIONAL_ITEMS_TO_BE_FOUND);
 				}
@@ -201,6 +214,17 @@ public class DimensionalMerchant extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the process of exchanging a coupon for a minion.<br>
+	 * It checks if the {@code Player} has the required item.<br>
+	 * If successful, it removes the coupon and gives the corresponding minion.<br>
+	 * It also automatically activates the pet if the player does not have one.
+	 * @param player The {@code Player} receiving the items.
+	 * @param event The unique identifier for the specific minion type.
+	 * @param couponId The standard item ID for the coupon.
+	 * @param eventCouponId The special item ID for the event coupon.
+	 * @return A string representing the HTML message to display to the player.
+	 */
 	private String giveMinion(Player player, String event, int couponId, int eventCouponId)
 	{
 		if (hasAtLeastOneQuestItem(player, couponId, eventCouponId))
@@ -221,6 +245,12 @@ public class DimensionalMerchant extends Script
 		return "32478-07.html";
 	}
 	
+	/**
+	 * Handles the logic when a player uses a bypass command.<br>
+	 * This method checks if the command starts with {@code COMMAND_BYPASS}.<br>
+	 * If it does, it triggers the corresponding event for that player.
+	 * @param event The {@code OnPlayerBypass} event containing the player and their command.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_BYPASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerBypass(OnPlayerBypass event)
@@ -232,12 +262,24 @@ public class DimensionalMerchant extends Script
 		}
 	}
 	
+	/**
+	 * Determines the HTML file to display when a player talks to the NPC for the first time.<br>
+	 * It returns the ID of the {@code Npc} followed by the .html extension.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code DimensionalMerchant} class.<br>
+	 * It initializes a new instance of the merchant script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new DimensionalMerchant();

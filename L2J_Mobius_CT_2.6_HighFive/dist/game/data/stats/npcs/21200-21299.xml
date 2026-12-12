@@ -705,16 +705,16 @@
 					<item id="5288" min="1" max="1" chance="0.4271" /> <!-- Sealed Dark Crystal Gaiters -->
 					<item id="5524" min="1" max="1" chance="46.8548" /> <!-- Sealed Dark Crystal Gaiters Pattern -->
 				</group>
-				<group chance="42.05440139770508">
-					<item id="1873" min="1" max="1" chance="29.4574" /> <!-- Silver Nugget -->
-					<item id="1868" min="3" max="9" chance="24.5478" /> <!-- Thread -->
-					<item id="1876" min="1" max="1" chance="14.7287" /> <!-- Mithril Ore -->
-					<item id="1895" min="1" max="1" chance="21.041" /> <!-- Metallic Fiber -->
-					<item id="4042" min="1" max="1" chance="1.2274" /> <!-- Enria -->
-					<item id="5282" min="1" max="1" chance="0.0327" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
-					<item id="8732" min="1" max="1" chance="0.6137" /> <!-- Life Stone - Level 76 -->
-					<item id="8742" min="1" max="1" chance="0.1534" /> <!-- Mid-Grade Life Stone - Level 76 -->
-					<item id="8752" min="1" max="1" chance="0.0153" /> <!-- High-Grade Life Stone - Level 76 -->
+				<group chance="38.61330032348633">
+					<item id="1873" min="1" max="1" chance="32.08259963989258" /> <!-- Silver Nugget -->
+					<item id="1868" min="3" max="9" chance="26.73550033569336" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="16.04129981994629" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="22.916099548339844" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="1.3367999792099" /> <!-- Enria -->
+					<item id="5282" min="1" max="1" chance="0.035599999129772186" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
+					<item id="8732" min="1" max="1" chance="0.66839998960495" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.1670999974012375" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.016699999570846558" /> <!-- High-Grade Life Stone - Level 76 -->
 				</group>
 			</drop>
 			<spoil>
@@ -4654,16 +4654,16 @@
 					<item id="5298" min="1" max="1" chance="0.4313" /> <!-- Sealed Dark Crystal Leggings -->
 					<item id="5482" min="1" max="1" chance="47.5363" /> <!-- Sealed Dark Crystal Leggings Design -->
 				</group>
-				<group chance="38.79560089111328">
-					<item id="1873" min="1" max="1" chance="29.4574" /> <!-- Silver Nugget -->
-					<item id="1868" min="3" max="9" chance="24.5478" /> <!-- Thread -->
-					<item id="1876" min="1" max="1" chance="14.7287" /> <!-- Mithril Ore -->
-					<item id="1895" min="1" max="1" chance="21.041" /> <!-- Metallic Fiber -->
-					<item id="4042" min="1" max="1" chance="1.2274" /> <!-- Enria -->
-					<item id="5282" min="1" max="1" chance="0.0327" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
-					<item id="8732" min="1" max="1" chance="0.6137" /> <!-- Life Stone - Level 76 -->
-					<item id="8742" min="1" max="1" chance="0.1534" /> <!-- Mid-Grade Life Stone - Level 76 -->
-					<item id="8752" min="1" max="1" chance="0.0153" /> <!-- High-Grade Life Stone - Level 76 -->
+				<group chance="35.62110137939453">
+					<item id="1873" min="1" max="1" chance="32.08259963989258" /> <!-- Silver Nugget -->
+					<item id="1868" min="3" max="9" chance="26.73550033569336" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="16.04129981994629" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="22.916099548339844" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="1.3367999792099" /> <!-- Enria -->
+					<item id="5282" min="1" max="1" chance="0.035599999129772186" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
+					<item id="8732" min="1" max="1" chance="0.66839998960495" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.1670999974012375" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.016699999570846558" /> <!-- High-Grade Life Stone - Level 76 -->
 				</group>
 			</drop>
 			<spoil>
@@ -5062,7 +5062,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="21260" level="50" type="Monster" name="Betrayer Orc Hero">
+	<npc id="21260" level="50" type="FriendlyNpc" name="Betrayer Orc Hero">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
@@ -5092,7 +5092,7 @@
 			</speed>
 			<hitTime>540</hitTime>
 		</stats>
-		<status undying="false" canBeSown="true" />
+		<status undying="false" canBeSown="true" talkable="false" />
 		<skillList>
 			<skill id="4073" level="5" /> <!-- Stun -->
 			<skill id="4085" level="1" /> <!-- Critical Damage -->

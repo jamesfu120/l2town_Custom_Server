@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionUsingItemType.
+ * Checks if a creature is currently using an item of a specific type.<br>
+ * This condition validates the {@code ArmorType} or other relevant categories associated with an item.
  * @author mkizub, naker
  */
 public class ConditionUsingItemType extends Condition
@@ -38,8 +39,10 @@ public class ConditionUsingItemType extends Condition
 	private final int _mask;
 	
 	/**
-	 * Instantiates a new condition using item type.
-	 * @param mask the mask
+	 * Creates a new {@code ConditionUsingItemType} instance.<br>
+	 * This constructor initializes the condition based on a bitmask.<br>
+	 * It determines if the item is armor by checking specific bits.
+	 * @param mask The bitmask used to define the allowed item types.
 	 */
 	public ConditionUsingItemType(int mask)
 	{
@@ -47,6 +50,16 @@ public class ConditionUsingItemType extends Condition
 		_armor = (_mask & (ArmorType.MAGIC.mask() | ArmorType.LIGHT.mask() | ArmorType.HEAVY.mask())) != 0;
 	}
 	
+	/**
+	 * Checks if the effector meets the required item type conditions.<br>
+	 * This method validates the equipment or inventory of the {@code Creature}.<br>
+	 * It considers specific armor slots and masks based on the internal configuration.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The template of the item involved.
+	 * @return {@code true} if the conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

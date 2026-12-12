@@ -112,6 +112,11 @@ public class Q00211_TrialOfTheChallenger extends Quest
 			}
 			case "30644-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

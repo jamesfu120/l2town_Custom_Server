@@ -11,6 +11,7 @@
 		<set name="time" val="28800" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9947" level="1" /> <!-- Anniversary Cube - Event (20-day) -->
 		</skills>
@@ -26,6 +27,7 @@
 		<set name="time" val="14400" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9948" level="1" /> <!-- Anniversary Cube - Event (10-day) -->
 		</skills>
@@ -41,6 +43,7 @@
 		<set name="time" val="7200" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9949" level="1" /> <!-- Anniversary Cube - Event (5-day) -->
 		</skills>
@@ -166,6 +169,7 @@
 		<set name="commissionItemType" val="POTION" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9955" level="1" /> <!-- Strawberry Cake (HP) -->
 		</skills>
@@ -182,6 +186,7 @@
 		<set name="etcitem_type" val="ELIXIR" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9956" level="1" /> <!-- Blueberry Cake (MP) -->
 		</skills>
@@ -199,6 +204,7 @@
 		<set name="commissionItemType" val="POTION" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9957" level="1" /> <!-- Cheesecake (CP) -->
 		</skills>
@@ -213,6 +219,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39764" level="1" /> <!-- Musician's Melody - Letter Collector -->
 			<skill id="9964" level="1" /> <!-- Letter Collector's Warrior's Harmony -->
@@ -228,6 +235,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39764" level="1" /> <!-- Musician's Melody - Letter Collector -->
 			<skill id="9966" level="1" /> <!-- Letter Collector's Wizard's Harmony -->
@@ -243,6 +251,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39764" level="1" /> <!-- Musician's Melody - Letter Collector -->
 			<skill id="9965" level="1" /> <!-- Letter Collector's Knight's Harmony -->
@@ -251,7 +260,7 @@
 	<item id="37014" name="Arcana Reaper" type="Weapon">
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="weapon_type" val="BOW" />
 		<set name="crystal_type" val="D" />
 		<set name="soulshots" val="2" />
@@ -273,7 +282,7 @@
 	<item id="37015" name="Elemental Reaper" type="Weapon">
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="weapon_type" val="BOW" />
 		<set name="crystal_type" val="D" />
 		<set name="soulshots" val="2" />
@@ -295,7 +304,7 @@
 	<item id="37016" name="Spectral Reaper" type="Weapon">
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="weapon_type" val="BOW" />
 		<set name="crystal_type" val="D" />
 		<set name="soulshots" val="2" />
@@ -323,6 +332,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17050" level="1" /> <!-- Scroll of Escape: Raider's Crossroads -->
 		</skills>
@@ -336,6 +346,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17051" level="1" /> <!-- Scroll of Escape: Land of Chaos -->
 		</skills>
@@ -349,6 +360,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17049" level="1" /> <!-- Scroll of Escape: Gainak -->
 		</skills>
@@ -368,6 +380,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="30297" min="1" max="1" chance="20" /> <!-- Superior Giant's Codex Manuscript -->
 			<item id="30298" min="1" max="1" chance="20" /> <!-- Superior Giant's Codex Manuscript - Mastery -->
@@ -394,6 +407,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36554" min="1" max="1" chance="25" /> <!-- Corroded High-grade Armor Fragment -->
 			<item id="37023" min="1" max="1" chance="25" /> <!-- Eternal Material Pouch -->
@@ -419,6 +433,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37023" min="1" max="1" chance="15" /> <!-- Eternal Material Pouch -->
 			<item id="37024" min="1" max="1" chance="15" /> <!-- Eternal Recipe Pouch -->
@@ -443,6 +458,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35342" min="1" max="1" chance="6" /> <!-- Corroded Eternal Boots Material -->
 			<item id="35339" min="1" max="1" chance="6" /> <!-- Corroded Eternal Breastplate Ingredient -->
@@ -478,6 +494,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35466" min="1" max="1" chance="6" /> <!-- Recipe: Eternal Boots (60%) -->
 			<item id="35463" min="1" max="1" chance="6" /> <!-- Recipe: Eternal Breastplate (60%) -->
@@ -509,6 +526,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9967" level="1" /> <!-- Scroll of Escape: Alligator Island -->
 		</skills>
@@ -523,6 +541,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9968" level="1" /> <!-- Scroll of Escape: Outlaw Forest -->
 		</skills>
@@ -537,6 +556,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9969" level="1" /> <!-- Scroll of Escape: Sea of Spores -->
 		</skills>
@@ -551,6 +571,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9970" level="1" /> <!-- Scroll of Escape: Forsaken Plains -->
 		</skills>
@@ -565,6 +586,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -582,6 +604,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -599,6 +622,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -616,6 +640,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -633,6 +658,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9974" level="1" /> <!-- Scroll of Escape: Wall of Argos -->
 		</skills>
@@ -647,6 +673,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9975" level="1" /> <!-- Scroll of Escape: Varka Silenos Barracks -->
 		</skills>
@@ -661,6 +688,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9976" level="1" /> <!-- Scroll of Escape: Ketra Orc Outpost -->
 		</skills>
@@ -675,6 +703,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9977" level="1" /> <!-- Scroll of Escape: Den of Evil -->
 		</skills>
@@ -689,6 +718,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9978" level="1" /> <!-- Scroll of Escape: Sel Mahum Training Grounds -->
 		</skills>
@@ -703,6 +733,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9979" level="1" /> <!-- Scroll of Escape: Plains of the Lizardmen -->
 		</skills>
@@ -717,6 +748,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9980" level="1" /> <!-- Scroll of Escape: Field of Silence -->
 		</skills>
@@ -731,6 +763,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9981" level="1" /> <!-- Scroll of Escape: Field of Whispers -->
 		</skills>
@@ -808,6 +841,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9984" level="1" /> <!-- Anniversary Cube (1-time) -->
 		</skills>
@@ -1313,6 +1347,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13494" level="1" /> <!-- Appearance Stone: Monster Weapon - Theor's Sword -->
 		</skills>
@@ -1328,6 +1363,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13495" level="1" /> <!-- Appearance Stone: Monster Weapon - Sword of Corruption -->
 		</skills>
@@ -1343,6 +1379,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13496" level="1" /> <!-- Appearance Stone: Monster Weapon - Octavis' Sword -->
 		</skills>
@@ -1358,6 +1395,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13497" level="1" /> <!-- Appearance Stone: Monster Weapon - Tegaffe's Dual Swords -->
 		</skills>
@@ -1373,6 +1411,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13498" level="1" /> <!-- Appearance Stone: Monster Weapon - Seknus' Magic Sword -->
 		</skills>
@@ -1388,6 +1427,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13499" level="1" /> <!-- Appearance Stone: Monster Weapon - Tebot's Axe -->
 		</skills>
@@ -1403,6 +1443,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13500" level="1" /> <!-- Appearance Stone: Monster Weapon - Glakias' Hammer -->
 		</skills>
@@ -1418,6 +1459,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13501" level="1" /> <!-- Appearance Stone: Monster Weapon - Tebot's Dual Swords -->
 		</skills>
@@ -1433,6 +1475,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13502" level="1" /> <!-- Appearance Stone: Monster Weapon - Drakos' Dagger -->
 		</skills>
@@ -1448,6 +1491,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13503" level="1" /> <!-- Appearance Stone: Monster Weapon - Drakos' Dual Daggers -->
 		</skills>
@@ -1463,6 +1507,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13504" level="1" /> <!-- Appearance Stone: Monster Weapon - Guillotine's Greatsword -->
 		</skills>
@@ -1478,6 +1523,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13505" level="1" /> <!-- Appearance Stone: Monster Weapon - Thesakar's Spear -->
 		</skills>
@@ -1493,6 +1539,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13506" level="1" /> <!-- Appearance Stone: Monster Weapon - Mimilead's Staff -->
 		</skills>
@@ -1508,6 +1555,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13507" level="1" /> <!-- Appearance Stone: Monster Weapon - Satyr's Staff -->
 		</skills>
@@ -1523,6 +1571,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13508" level="1" /> <!-- Appearance Stone: Monster Weapon - Kanadis' Hand -->
 		</skills>
@@ -1538,6 +1587,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13509" level="1" /> <!-- Appearance Stone: Monster Weapon - Kanadis' Bow -->
 		</skills>
@@ -1553,6 +1603,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13510" level="1" /> <!-- Appearance Stone: Monster Weapon - Centaur's Bow -->
 		</skills>
@@ -1568,6 +1619,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13511" level="1" /> <!-- Appearance Stone: Monster Weapon - Spicula's Crossbow -->
 		</skills>
@@ -1583,6 +1635,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13512" level="1" /> <!-- Appearance Stone: Monster Weapon - Theor's Shield -->
 		</skills>
@@ -1598,6 +1651,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13513" level="1" /> <!-- Appearance Stone: Monster Weapon - Shield of Corruption -->
 		</skills>
@@ -1648,6 +1702,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37092" name="Dimensional Cloak of Light" type="Armor">
 		<!-- A cloak that symbolizes glory and light. With the power of another dimension, characters of all levels can equip it. P. Def. +50, M. Def. +40, STR +2, DEX +2, CON +2, INT +2, WIT +2, MEN +2, received PvP damage -5%. Enables the Escape: Castle skill. -->
@@ -1659,9 +1714,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="mDef">40</stat>
@@ -1681,9 +1733,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="mDef">40</stat>
@@ -1706,6 +1755,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45931" min="1" max="1" chance="44.79" /> <!-- High-grade Augmenting Stone: Weapon -->
 			<item id="45931" min="1" max="1" chance="8.95" /> <!-- High-grade Augmenting Stone: Weapon -->
@@ -1726,6 +1776,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45931" min="1" max="1" chance="44.79" /> <!-- High-grade Augmenting Stone: Weapon -->
 			<item id="45931" min="1" max="1" chance="8.95" /> <!-- High-grade Augmenting Stone: Weapon -->
@@ -1746,6 +1797,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45931" min="1" max="1" chance="44.79" /> <!-- High-grade Augmenting Stone: Weapon -->
 			<item id="45931" min="1" max="1" chance="8.95" /> <!-- High-grade Augmenting Stone: Weapon -->
@@ -1764,6 +1816,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="120000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9985" level="7" /> <!-- High-grade R-grade Elixir of Life -->
 		</skills>
@@ -1779,6 +1832,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="120000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9986" level="7" /> <!-- High-grade R-grade Elixir of Mind -->
 		</skills>
@@ -1794,6 +1848,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="120000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9987" level="7" /> <!-- High-grade R-grade Elixir of CP -->
 		</skills>

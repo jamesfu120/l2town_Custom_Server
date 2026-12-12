@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player leaves an {@code ExTrainingZone}.<br>
+ * It informs the game client to update the user interface accordingly.
  * @author Sdw
  */
 public class ExTrainingZone_Leaving extends ServerPacket

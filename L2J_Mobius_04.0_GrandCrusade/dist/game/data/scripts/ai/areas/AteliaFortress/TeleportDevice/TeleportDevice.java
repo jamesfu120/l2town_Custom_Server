@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Kingdom's Royal Guard Teleport Device
+ * Represents the Kingdom's Royal Guard Teleport Device.<br>
+ * This {@code Script} handles the teleportation logic for players interacting with the device.
  * @author Gigi
  * @date 2018-04-30 - [23:32:48]
  */
@@ -42,12 +43,25 @@ public class TeleportDevice extends Script
 	private static final Location LOCATION3 = new Location(-44060, 40139, -1432);
 	private static final Location LOCATION4 = new Location(-57242, 43811, -1552);
 	
+	/**
+	 * Private constructor for the {@code TeleportDevice} class.<br>
+	 * This constructor initializes the required talk IDs for the script.
+	 */
 	private TeleportDevice()
 	{
 		addFirstTalkId(TELEPORT_DEVICE);
 		addTalkId(TELEPORT_DEVICE);
 	}
 	
+	/**
+	 * Handles specific events for the teleport device.<br>
+	 * It checks if the {@code Player} has a high enough faction level.<br>
+	 * If they do, it teleports them to different locations based on the event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} interacting with the device.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string representing a message or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -83,12 +97,24 @@ public class TeleportDevice extends Script
 		return null;
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the filename of the dialogue UI.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34242.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code TeleportDevice} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TeleportDevice();

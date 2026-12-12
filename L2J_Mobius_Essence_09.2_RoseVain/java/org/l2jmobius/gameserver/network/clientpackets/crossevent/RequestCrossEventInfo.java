@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventDat
 import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventInfo;
 
 /**
+ * This packet is sent by the client to request information about a cross event.<br>
+ * It allows the server to provide the necessary {@code ExCrossEventInfo} data to the player.
  * @author Smoto
  */
 public class RequestCrossEventInfo extends ClientPacket

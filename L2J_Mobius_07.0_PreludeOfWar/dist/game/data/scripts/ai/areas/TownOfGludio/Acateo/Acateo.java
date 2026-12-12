@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Acateo AI.
+ * This class defines the artificial intelligence behavior for the {@code Acateo} NPC.<br>
+ * It handles the specific logic and actions for this character within the Town of Gludio area.
  * @author Gladicek
  */
 public class Acateo extends Script
@@ -32,6 +33,11 @@ public class Acateo extends Script
 	// Item
 	private static final int ACADEMY_CIRCLET = 8181;
 	
+	/**
+	 * Private constructor for the {@code Acateo} class.<br>
+	 * This constructor initializes the NPC IDs and talk events.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Acateo()
 	{
 		addStartNpc(ACATEO);
@@ -39,6 +45,16 @@ public class Acateo extends Script
 		addTalkId(ACATEO);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Acateo} NPC.<br>
+	 * It checks if a {@code Player} can receive an item based on their current inventory.<br>
+	 * If the event is {@code give_circlet}, it grants the required item and returns a response.<br>
+	 * Otherwise, it passes the event to the parent class.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string representing the HTML response to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -53,15 +69,27 @@ public class Acateo extends Script
 			return "33905-2.html";
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method determines the dialogue to show when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It checks if the player is an academy member to choose the correct HTML file.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return player.isAcademyMember() ? "33905-1.html" : "33905.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Acateo} class.<br>
+	 * It initializes a new instance of the {@code Acateo} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Acateo();

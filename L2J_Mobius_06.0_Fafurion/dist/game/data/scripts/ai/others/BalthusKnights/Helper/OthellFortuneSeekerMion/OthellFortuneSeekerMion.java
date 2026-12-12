@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Helper.OthellFortuneSeekerMion;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -31,9 +30,11 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Othell Fortune Seeker Mion AI
+ * This class defines the artificial intelligence for the {@code OthellFortuneSeekerMion} NPC.<br>
+ * It handles the behavior and logic for this specific character within the game world.
  * @author Kazumi
  */
 public final class OthellFortuneSeekerMion extends Script
@@ -53,12 +54,117 @@ public final class OthellFortuneSeekerMion extends Script
 	private static final int p_CheckInterval = 3000;
 	private static final int p_TalkInterval = 15000;
 	
+	/**
+	 * Initializes the {@code OthellFortuneSeekerMion} script.<br>
+	 * This constructor registers the required spawn IDs and talk IDs.<br>
+	 * It sets up the NPC behavior for Mion.
+	 */
 	public OthellFortuneSeekerMion()
 	{
 		addSpawnId(MION, INVISIBLE_NPC);
 		addFirstTalkId(MION);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						if (Rnd.get(1000) <= 333)
+						{
+							final Npc antharas = instance.getNpc(ANTHARAS);
+							npc.setTarget(antharas);
+							switch (Rnd.get(2))
+							{
+								case 1:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), ShadowIllusionSkill, 20000);
+									break;
+								}
+								default:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), AngelOfDeathSkill, 20000);
+									break;
+								}
+							}
+						}
+						else
+						{
+							final Npc antharas = instance.getNpc(ANTHARAS);
+							addAttackDesire(npc, antharas);
+						}
+					}
+				}
+				break;
+			}
+			case "TALK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						switch (Rnd.get(1, 4))
+						{
+							case 1:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_1", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.FIND_THE_ENEMY_S_WEAKNESS_AND_EXPLOIT_IT_THAT_CAN_BE_CRUCIAL);
+								break;
+							}
+							case 2:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_2", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_IS_THE_CHANCE_TO_FIRE_OUR_MOST_POWERFUL_ATTACK_AT_THE_ENEMY);
+								break;
+							}
+							case 3:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_3", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ATTACKING_THE_ENEMY_FROM_BEHIND_CAN_BE_QUITE_EFFECTIVE);
+								break;
+							}
+							case 4:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_4", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IN_MOMENTS_OF_DANGER_WE_CAN_HIDE);
+								break;
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "START_ATTACK":
+			{
+				final Npc antharas = params.getObject("antharas", Npc.class);
+				npc.setRandomWalking(false);
+				npc.setTarget(antharas);
+				npc.setRunning();
+				addAttackDesire(npc, antharas);
+				break;
+			}
+			case "DECAY_MION":
+			{
+				npc.decayMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the behavior for specific NPCs based on their IDs.<br>
+	 * It sets up tasks and conditions for the Mion and Invisible NPC entities.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -72,20 +178,16 @@ public final class OthellFortuneSeekerMion extends Script
 				{
 					npc.setInvul(true);
 					npc.setTalkable(false);
-					final Npc antharas = instance.getNpc(ANTHARAS);
-					ThreadPool.schedule(new CheckTask(npc, instance), p_CheckInterval);
+					final StatSet params = new StatSet();
+					params.set("antharas", instance.getNpc(ANTHARAS));
+					startScriptTimer("CHECK", p_CheckInterval, p_CheckInterval, npc);
 					if (instance.getFirstPlayer().getPlayerClass() == PlayerClass.OTHELL_ROGUE)
 					{
-						ThreadPool.schedule(new TalkTask(npc, instance), p_TalkInterval);
+						startScriptTimer("TALK", p_TalkInterval, p_TalkInterval, npc);
 					}
 					
-					ThreadPool.schedule(() ->
-					{
-						npc.setRandomWalking(false);
-						npc.setTarget(antharas);
-						npc.setRunning();
-						addAttackDesire(npc, antharas);
-					}, 7000L); // 7 sec
+					// Seven seconds before Mion attacks Antharas.
+					startScriptTimer("START_ATTACK", params, 7000L, npc);
 				}
 				break;
 			}
@@ -104,10 +206,8 @@ public final class OthellFortuneSeekerMion extends Script
 					}
 					else
 					{
-						ThreadPool.schedule(() ->
-						{
-							mion.decayMe();
-						}, 5000L); // 5 sec
+						// Five seconds before Mion decays.
+						startScriptTimer("DECAY_MION", 5000L, mion);
 					}
 				}
 				break;
@@ -115,105 +215,13 @@ public final class OthellFortuneSeekerMion extends Script
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					if (Rnd.get(1000) <= 333)
-					{
-						final Npc antharas = _instance.getNpc(ANTHARAS);
-						_npc.setTarget(antharas);
-						switch (Rnd.get(2))
-						{
-							case 1:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), ShadowIllusionSkill, 20000);
-								break;
-							}
-							default:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), AngelOfDeathSkill, 20000);
-								break;
-							}
-						}
-					}
-					else
-					{
-						final Npc antharas = _instance.getNpc(ANTHARAS);
-						addAttackDesire(_npc, antharas);
-					}
-				}
-			}
-		}
-	}
-	
-	private class TalkTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public TalkTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new TalkTask(_npc, _instance), p_TalkInterval);
-					switch (Rnd.get(1, 4))
-					{
-						case 1:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_1", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.FIND_THE_ENEMY_S_WEAKNESS_AND_EXPLOIT_IT_THAT_CAN_BE_CRUCIAL);
-							break;
-						}
-						case 2:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_2", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_IS_THE_CHANCE_TO_FIRE_OUR_MOST_POWERFUL_ATTACK_AT_THE_ENEMY);
-							break;
-						}
-						case 3:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_3", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ATTACKING_THE_ENEMY_FROM_BEHIND_CAN_BE_QUITE_EFFECTIVE);
-							break;
-						}
-						case 4:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_4", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IN_MOMENTS_OF_DANGER_WE_CAN_HIDE);
-							break;
-						}
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * Handles the initial interaction between an {@code Npc} and a {@code Player}.<br>
+	 * This method determines what happens when a player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A string representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -222,6 +230,11 @@ public final class OthellFortuneSeekerMion extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code OthellFortuneSeekerMion} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new OthellFortuneSeekerMion();

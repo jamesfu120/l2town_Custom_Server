@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
- * An instantly executed event when Creature is killed by Creature.
+ * This class represents an instantly executed event that occurs when a {@code Creature} is killed by another {@code Creature}.<br>
+ * It serves as a data holder for processing logic related to creature-on-creature deaths.
  * @author UnAfraid
  */
 public class OnCreatureDeath implements IBaseEvent
@@ -29,22 +30,43 @@ public class OnCreatureDeath implements IBaseEvent
 	private final Creature _attacker;
 	private final Creature _target;
 	
+	/**
+	 * This constructor initializes a new {@code OnCreatureDeath} event.<br>
+	 * It sets the creature that performed the kill and the creature that died.
+	 * @param attacker The {@code Creature} that dealt the killing blow.
+	 * @param target The {@code Creature} that was killed.
+	 */
 	public OnCreatureDeath(Creature attacker, Creature target)
 	{
 		_attacker = attacker;
 		_target = target;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} that initiated the attack.<br>
+	 * This method returns the attacker associated with this death event.
+	 * @return the {@code Creature} who attacked the target.
+	 */
 	public Creature getAttacker()
 	{
 		return _attacker;
 	}
 	
+	/**
+	 * Retrieves the creature that was killed.<br>
+	 * This method returns the {@code target} of the death event.
+	 * @return the {@code Creature} that died
+	 */
 	public Creature getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

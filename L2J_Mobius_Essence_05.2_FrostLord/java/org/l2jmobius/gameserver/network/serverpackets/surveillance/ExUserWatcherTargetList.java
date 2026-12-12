@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -32,17 +32,25 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send a list of targets to the client for the surveillance system.<br>
+ * It contains information about players that are currently being watched.
  * @author MacuK
  */
 public class ExUserWatcherTargetList extends ServerPacket
 {
 	private final List<TargetInfo> _info = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExUserWatcherTargetList} for a specific player.<br>
+	 * This constructor populates the target list based on the player's surveillance data.<br>
+	 * It gathers information such as names, online status, levels, and class IDs.
+	 * @param player The {@code Player} whose surveillance list will be processed.
+	 */
 	public ExUserWatcherTargetList(Player player)
 	{
 		for (int objId : player.getSurveillanceList())
 		{
-			final String name = CharInfoTable.getInstance().getNameById(objId);
+			final String name = PlayerInfoTable.getInstance().getNameById(objId);
 			final Player target = World.getPlayer(objId);
 			boolean online = false;
 			int level = 0;
@@ -55,8 +63,8 @@ public class ExUserWatcherTargetList extends ServerPacket
 			}
 			else
 			{
-				level = CharInfoTable.getInstance().getLevelById(objId);
-				classId = CharInfoTable.getInstance().getClassIdById(objId);
+				level = PlayerInfoTable.getInstance().getLevelById(objId);
+				classId = PlayerInfoTable.getInstance().getClassIdById(objId);
 			}
 			
 			_info.add(new TargetInfo(name, online, level, classId));

@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Lets drink to code!
+ * This packet handles queries related to the {@code GameGuard} anti-cheat system.<br>
+ * It is used to communicate security status between the server and the client.
  * @author zabbix
  */
 public class GameGuardQuery extends ServerPacket
 {
 	public static final GameGuardQuery STATIC_PACKET = new GameGuardQuery();
 	
+	/**
+	 * Private constructor for the {@code GameGuardQuery} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the {@code STATIC_PACKET} constant.
+	 */
 	private GameGuardQuery()
 	{
 	}

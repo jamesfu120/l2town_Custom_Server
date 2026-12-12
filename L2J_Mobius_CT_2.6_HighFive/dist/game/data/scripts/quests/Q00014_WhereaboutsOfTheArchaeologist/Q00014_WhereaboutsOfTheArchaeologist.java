@@ -27,9 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Whereabouts of the Archaeologist (14)<br>
- * Original Jython script by disKret.
- * @author nonom
+ * Whereabouts of the Archaeologist (14)
+ * @author nonom, Mobius
  */
 public class Q00014_WhereaboutsOfTheArchaeologist extends Quest
 {
@@ -51,34 +50,35 @@ public class Q00014_WhereaboutsOfTheArchaeologist extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		switch (event)
+		String htmltext = event;
+		
+		if (event.equals("31263-02.html"))
 		{
-			case "31263-02.html":
+			if (!qs.isCreated() || (player.getLevel() < 74))
 			{
-				qs.startQuest();
-				giveItems(player, LETTER, 1);
-				break;
+				return null;
 			}
-			case "31538-01.html":
+			
+			qs.startQuest();
+			giveItems(player, LETTER, 1);
+		}
+		else if (event.equals("31538-01.html"))
+		{
+			if (qs.isCond(1) && hasQuestItems(player, LETTER))
 			{
-				if (qs.isCond(1) && hasQuestItems(player, LETTER))
-				{
-					giveAdena(player, 136928, true);
-					addExpAndSp(player, 325881, 32524);
-					qs.exitQuest(false, true);
-				}
-				else
-				{
-					htmltext = "31538-02.html";
-				}
-				break;
+				giveAdena(player, 136928, true);
+				addExpAndSp(player, 325881, 32524);
+				qs.exitQuest(false, true);
+			}
+			else
+			{
+				htmltext = "31538-02.html";
 			}
 		}
 		
@@ -111,18 +111,13 @@ public class Q00014_WhereaboutsOfTheArchaeologist extends Quest
 			{
 				if (qs.isCond(1))
 				{
-					switch (npcId)
+					if (npcId == LIESEL)
 					{
-						case LIESEL:
-						{
-							htmltext = "31263-02.html";
-							break;
-						}
-						case GHOST_OF_ADVENTURER:
-						{
-							htmltext = "31538-00.html";
-							break;
-						}
+						htmltext = "31263-02.html";
+					}
+					else if ((npcId == GHOST_OF_ADVENTURER) && hasQuestItems(player, LETTER))
+					{
+						htmltext = "31538-00.html";
 					}
 				}
 				break;

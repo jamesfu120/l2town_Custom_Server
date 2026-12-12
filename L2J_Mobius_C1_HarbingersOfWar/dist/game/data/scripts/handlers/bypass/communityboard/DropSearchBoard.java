@@ -48,6 +48,8 @@ import org.l2jmobius.gameserver.handler.IParseBoardHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ShowMiniMap;
 
 /**
+ * Handles the logic for searching items dropped by NPCs.<br>
+ * This class processes community board commands to display drop information based on specific criteria.
  * @author yksdtc
  */
 public class DropSearchBoard implements IParseBoardHandler
@@ -102,11 +104,20 @@ public class DropSearchBoard implements IParseBoardHandler
 		BLOCK_ID.add(Inventory.ADENA_ID);
 	}
 	
+	/**
+	 * Initializes a new instance of the {@code DropSearchBoard} class.<br>
+	 * This constructor triggers the initial building of the drop index.
+	 */
 	public DropSearchBoard()
 	{
 		buildDropIndex();
 	}
 	
+	/**
+	 * Initializes the internal drop index by scanning all NPC templates.<br>
+	 * It processes drop groups, drop lists, and spoil lists from {@code NpcData}.<br>
+	 * The resulting list is sorted by the NPC level.
+	 */
 	private void buildDropIndex()
 	{
 		NpcData.getInstance().getTemplates(npc -> npc.getDropGroups() != null).forEach(npcTemplate ->
@@ -138,23 +149,39 @@ public class DropSearchBoard implements IParseBoardHandler
 		DROP_INDEX_CACHE.values().forEach(l -> l.sort((d1, d2) -> Byte.compare(d1.npcLevel, d2.npcLevel)));
 	}
 	
+	/**
+	 * Adds an {@code NpcTemplate} to the search index for a specific item.<br>
+	 * This method updates the {@code DROP_INDEX_CACHE} with new data.<br>
+	 * It skips processing if the item is already in the {@code BLOCK_ID} list.
+	 * @param npcTemplate The template of the NPC that drops the item.
+	 * @param dropHolder The holder containing the specific drop information.
+	 */
 	private void addToDropList(NpcTemplate npcTemplate, DropHolder dropHolder)
 	{
-		if (BLOCK_ID.contains(dropHolder.getItemId()))
+		final int itemId = dropHolder.getItemId();
+		if (BLOCK_ID.contains(itemId))
 		{
 			return;
 		}
 		
-		List<CBDropHolder> dropList = DROP_INDEX_CACHE.get(dropHolder.getItemId());
+		List<CBDropHolder> dropList = DROP_INDEX_CACHE.get(itemId);
 		if (dropList == null)
 		{
 			dropList = new ArrayList<>();
-			DROP_INDEX_CACHE.put(dropHolder.getItemId(), dropList);
+			DROP_INDEX_CACHE.put(itemId, dropList);
 		}
 		
 		dropList.add(new CBDropHolder(npcTemplate, dropHolder));
 	}
 	
+	/**
+	 * Processes commands for the Community Board system.<br>
+	 * It handles item searches and drop information requests.<br>
+	 * The method updates the UI based on the provided command parameters.
+	 * @param command The raw command string sent by the player.
+	 * @param player The {@code Player} instance who executed the command.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -389,8 +416,11 @@ public class DropSearchBoard implements IParseBoardHandler
 	}
 	
 	/**
-	 * @param itemName
-	 * @return
+	 * This method generates an HTML table row for items matching a specific name.<br>
+	 * It searches through the drop index and limits the results to 16 items.<br>
+	 * If no matches are found, it returns a default "No Match" message.
+	 * @param itemName The name of the item to search for.
+	 * @return A string containing the HTML representation of the search results.
 	 */
 	private String buildItemSearchResult(String itemName)
 	{
@@ -445,11 +475,12 @@ public class DropSearchBoard implements IParseBoardHandler
 				icon = "icon.etc_question_mark_i00";
 			}
 			
+			final int itemId = item.getId();
 			builder.append("<td>");
-			builder.append("<button value=\".\" action=\"bypass _bbs_search_drop " + item.getId() + " 1 $order $level\" width=32 height=32 back=\"" + icon + "\" fore=\"" + icon + "\">");
+			builder.append("<button value=\".\" action=\"bypass _bbs_search_drop " + itemId + " 1 $order $level\" width=32 height=32 back=\"" + icon + "\" fore=\"" + icon + "\">");
 			builder.append("</td>");
 			builder.append("<td width=200>");
-			builder.append("&#").append(item.getId()).append(';');
+			builder.append("&#").append(itemId).append(';');
 			builder.append("</td>");
 			
 			if (i == 2)
@@ -476,8 +507,10 @@ public class DropSearchBoard implements IParseBoardHandler
 	}
 	
 	/**
-	 * @param params
-	 * @return
+	 * Constructs a formatted item name from an array of strings.<br>
+	 * This method skips the first element and joins the rest with spaces.
+	 * @param params The array of strings containing the name components.
+	 * @return A single string representing the joined item name.
 	 */
 	private String buildItemName(String[] params)
 	{
@@ -490,6 +523,11 @@ public class DropSearchBoard implements IParseBoardHandler
 		return joiner.toString();
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns the static {@code COMMAND} array.
+	 * @return an array of {@code String} objects representing all valid commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

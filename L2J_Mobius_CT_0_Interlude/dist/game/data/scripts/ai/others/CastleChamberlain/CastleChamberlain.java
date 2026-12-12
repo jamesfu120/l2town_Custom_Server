@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.CastleChamberlain;
 
@@ -59,8 +63,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.FormatUtil;
 
 /**
- * Castle Chamberlain AI.
- * @author malyelfik
+ * Handles the artificial intelligence for the {@code CastleChamberlain} NPC.<br>
+ * This class defines the behaviors and logic for this specific entity within the game world.
+ * @author malyelfik, Mobius
  */
 public class CastleChamberlain extends Script
 {
@@ -129,6 +134,10 @@ public class CastleChamberlain extends Script
 		new SkillHolder(4360, 1), // Death Whisper Lv.1
 	};
 	
+	/**
+	 * Private constructor for the {@code CastleChamberlain} class.<br>
+	 * This constructor initializes the NPC data and talk IDs.
+	 */
 	private CastleChamberlain()
 	{
 		addStartNpc(NPC);
@@ -136,6 +145,14 @@ public class CastleChamberlain extends Script
 		addFirstTalkId(NPC);
 	}
 	
+	/**
+	 * Creates an {@code NpcHtmlMessage} for a specific NPC.<br>
+	 * This method retrieves the HTML content based on the provided file name.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param npc The {@code Npc} that is sending the message.
+	 * @param htmlFile The name of the HTML file to load.
+	 * @return The generated {@code NpcHtmlMessage} packet.
+	 */
 	private NpcHtmlMessage getHtmlPacket(Player player, Npc npc, String htmlFile)
 	{
 		final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
@@ -143,6 +160,17 @@ public class CastleChamberlain extends Script
 		return packet;
 	}
 	
+	/**
+	 * Generates and sends an HTML confirmation message for castle functions.<br>
+	 * It checks if the {@code Player} is the owner and has management permissions.<br>
+	 * The specific HTML content depends on the function type and level.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param castle The {@code Castle} object associated with the action.
+	 * @param func The unique identifier for the castle function.
+	 * @param level The current level of the function.
+	 * @return Returns {@code null} if the packet is sent successfully, otherwise returns an HTML file path.
+	 */
 	private String funcConfirmHtml(Player player, Npc npc, Castle castle, int func, int level)
 	{
 		if (isOwner(player, npc) && player.hasAccess(ClanAccess.CASTLE_MANAGE_FUNCTIONS))
@@ -174,6 +202,15 @@ public class CastleChamberlain extends Script
 		return "chamberlain-21.html";
 	}
 	
+	/**
+	 * Replaces specific placeholders in an {@code NpcHtmlMessage} based on a castle function.<br>
+	 * It updates values like depth, cost, expiration, and reset status.<br>
+	 * If the function is null, it uses default placeholder replacements.
+	 * @param castle The {@code Castle} object containing the siege data.
+	 * @param html The {@code NpcHtmlMessage} to be modified.
+	 * @param func The unique identifier for the {@code Castle.CastleFunction}.
+	 * @param str The string prefix used for the placeholders in the HTML content.
+	 */
 	private void funcReplace(Castle castle, NpcHtmlMessage html, int func, String str)
 	{
 		final CastleFunction function = castle.getFunction(func);
@@ -196,6 +233,13 @@ public class CastleChamberlain extends Script
 		}
 	}
 	
+	/**
+	 * Calculates the cost for a specific castle function based on the level.<br>
+	 * It checks the {@code func} type and returns the corresponding fee from {@code FeatureConfig}.
+	 * @param func The unique identifier for the castle function.
+	 * @param level The level used to determine which fee tier to apply.
+	 * @return The calculated cost as an {@code int}.
+	 */
 	private int getFunctionFee(int func, int level)
 	{
 		int fee = 0;
@@ -231,6 +275,12 @@ public class CastleChamberlain extends Script
 		return fee;
 	}
 	
+	/**
+	 * Retrieves the fee ratio for a specific castle function.<br>
+	 * This method maps the {@code func} ID to its corresponding value from {@code FeatureConfig}.
+	 * @param func The unique identifier for the castle function.
+	 * @return The long value representing the fee ratio.
+	 */
 	private long getFunctionRatio(int func)
 	{
 		long ratio = 0;
@@ -266,6 +316,14 @@ public class CastleChamberlain extends Script
 		return ratio;
 	}
 	
+	/**
+	 * Calculates the cost to upgrade a specific structure.<br>
+	 * This method retrieves prices from {@code FeatureConfig} based on the door type and level.<br>
+	 * It also applies multipliers based on the current seal owner.
+	 * @param type The category of the structure, such as outer door, inner door, or wall.
+	 * @param level The target level for the upgrade.
+	 * @return The price required for the upgrade as an {@code int}.
+	 */
 	private int getDoorUpgradePrice(int type, int level)
 	{
 		int price = 0;
@@ -356,6 +414,12 @@ public class CastleChamberlain extends Script
 		return price;
 	}
 	
+	/**
+	 * Retrieves the name of the owner for a specific seal.<br>
+	 * This method currently returns a default value.
+	 * @param seal The unique identifier of the seal.
+	 * @return A {@code String} representing the owner's name.
+	 */
 	private String getSealOwner(int seal)
 	{
 		String result;
@@ -381,6 +445,12 @@ public class CastleChamberlain extends Script
 		return result;
 	}
 	
+	/**
+	 * Retrieves the current tax limit based on the seal owner.<br>
+	 * This method checks the {@code SevenSigns} instance to determine the correct value.<br>
+	 * It returns different limits for {@code CABAL_DAWN}, {@code CABAL_DUSK}, or a default value.
+	 * @return the current tax limit as an {@code int}.
+	 */
 	private int getTaxLimit()
 	{
 		final int taxLimit;
@@ -406,6 +476,12 @@ public class CastleChamberlain extends Script
 		return taxLimit;
 	}
 	
+	/**
+	 * Calculates the cost to upgrade a trap based on its level.<br>
+	 * This method retrieves values from {@code FeatureConfig}.
+	 * @param level The current level of the trap.
+	 * @return The price required for the upgrade as an {@code int}.
+	 */
 	private int getTrapUpgradePrice(int level)
 	{
 		int price = 0;
@@ -450,11 +526,27 @@ public class CastleChamberlain extends Script
 		return price;
 	}
 	
+	/**
+	 * Checks if the {@code Player} has ownership rights over an {@code Npc}.<br>
+	 * This is true if the player is a GM or belongs to the clan that owns the castle.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} associated with the castle.
+	 * @return {@code true} if the player is an owner, {@code false} otherwise.
+	 */
 	private boolean isOwner(Player player, Npc npc)
 	{
 		return player.isGM() || ((player.getClan() != null) && (player.getClanId() == npc.getCastle().getOwnerId()));
 	}
 	
+	/**
+	 * Handles various interactions and events for the Castle Chamberlain NPC.<br>
+	 * It processes commands like upgrading doors, managing traps, and viewing fort statuses.<br>
+	 * The method checks player permissions and clan ownership before executing actions.
+	 * @param event The specific action or HTML file requested by the player.
+	 * @param npc The {@code Npc} instance interacting with the player.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string representing the HTML response or a default error message.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -481,7 +573,7 @@ public class CastleChamberlain extends Script
 					{
 						htmltext = "chamberlain-08.html";
 					}
-					else if (!SevenSigns.getInstance().isCompResultsPeriod())
+					else if (!SevenSigns.getInstance().isSealValidationPeriod())
 					{
 						htmltext = "chamberlain-26.html";
 					}
@@ -553,6 +645,11 @@ public class CastleChamberlain extends Script
 					{
 						final int type = Integer.parseInt(st.nextToken());
 						final int level = Integer.parseInt(st.nextToken());
+						if ((type < 1) || (type > 3) || ((level != 2) && (level != 3) && (level != 5)))
+						{
+							break;
+						}
+						
 						final int price = getDoorUpgradePrice(type, level);
 						final int[] doors = new int[2];
 						for (int i = 0; i <= st.countTokens(); i++)
@@ -653,6 +750,11 @@ public class CastleChamberlain extends Script
 					{
 						final int trapIndex = Integer.parseInt(st.nextToken());
 						final int level = Integer.parseInt(st.nextToken());
+						if ((level < 1) || (level > 4))
+						{
+							break;
+						}
+						
 						final int price = getTrapUpgradePrice(level);
 						final int currentLevel = castle.getTrapUpgradeLevel(trapIndex);
 						if (currentLevel >= level)
@@ -738,7 +840,7 @@ public class CastleChamberlain extends Script
 					{
 						final NpcHtmlMessage html = getHtmlPacket(player, npc, "castlesettaxrate.html");
 						html.replace("%tax_rate%", Integer.toString(castle.getTaxPercent()));
-						html.replace("%next_tax_rate%", "0"); // TODO: Implement me!
+						html.replace("%next_tax_rate%", Integer.toString(castle.getNextTaxPercent()));
 						html.replace("%tax_limit%", Integer.toString(getTaxLimit()));
 						player.sendPacket(html);
 					}
@@ -747,7 +849,7 @@ public class CastleChamberlain extends Script
 				{
 					final NpcHtmlMessage html = getHtmlPacket(player, npc, "chamberlain-03.html");
 					html.replace("%tax_rate%", Integer.toString(castle.getTaxPercent()));
-					html.replace("%next_tax_rate%", "0"); // TODO: Implement me!
+					html.replace("%next_tax_rate%", Integer.toString(castle.getNextTaxPercent()));
 					player.sendPacket(html);
 				}
 				else
@@ -776,7 +878,7 @@ public class CastleChamberlain extends Script
 						}
 						else
 						{
-							castle.setTaxPercent(tax);
+							castle.setNextTaxPercent(tax);
 							html = getHtmlPacket(player, npc, "castleaftersettaxrate.html");
 							html.replace("%next_tax_rate%", Integer.toString(tax));
 						}
@@ -850,13 +952,8 @@ public class CastleChamberlain extends Script
 				if (isOwner(player, npc) && player.hasAccess(ClanAccess.CASTLE_VAULT))
 				{
 					final int amount = (st.hasMoreTokens()) ? Integer.parseInt(st.nextToken()) : 0;
-					if (amount <= 0)
+					if ((amount > 0) && castle.addToTreasuryNoTax((-1) * amount))
 					{
-						htmltext = "chamberlain-01.html";
-					}
-					else if (amount <= castle.getTreasury())
-					{
-						castle.addToTreasuryNoTax((-1) * amount);
 						giveAdena(player, amount, false);
 						htmltext = "chamberlain-01.html";
 					}
@@ -1348,6 +1445,14 @@ public class CastleChamberlain extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines which HTML file to display when a player talks to the NPC for the first time.<br>
+	 * It checks if the {@code Player} is the owner of the {@code Npc}.<br>
+	 * Returns different files based on ownership status.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -1355,6 +1460,13 @@ public class CastleChamberlain extends Script
 	}
 	
 	// @formatter:off
+	/**
+	 * Handles the bypass events for the Manor system.<br>
+	 * This method checks if the player is the owner of the NPC.<br>
+	 * It processes different requests such as seed and crop information.<br>
+	 * It also handles manor settings while checking for maintenance status.
+	 * @param event The {@code OnNpcManorBypass} event containing request details.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MANOR_BYPASS)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id({35100, 35142, 35184, 35226, 35274,	35316, 35363, 35509, 35555})
@@ -1375,22 +1487,22 @@ public class CastleChamberlain extends Script
 			final int castleId = (event.getManorId() == -1) ? npc.getCastle().getResidenceId() : event.getManorId();
 			switch (event.getRequest())
 			{
-				case 3: // Seed info
+				case 3: // Seed info.
 				{
 					player.sendPacket(new ExShowSeedInfo(castleId, event.isNextPeriod(), true));
 					break;
 				}
-				case 4: // Crop info
+				case 4: // Crop info.
 				{
 					player.sendPacket(new ExShowCropInfo(castleId, event.isNextPeriod(), true));
 					break;
 				}
-				case 5: // Basic info
+				case 5: // Basic info.
 				{
 					player.sendPacket(new ExShowManorDefaultInfo(true));
 					break;
 				}
-				case 7: // Seed settings
+				case 7: // Seed settings.
 				{
 					if (manor.isManorApproved())
 					{
@@ -1401,7 +1513,7 @@ public class CastleChamberlain extends Script
 					player.sendPacket(new ExShowSeedSetting(castleId));
 					break;
 				}
-				case 8: // Crop settings
+				case 8: // Crop settings.
 				{
 					if (manor.isManorApproved())
 					{
@@ -1415,11 +1527,17 @@ public class CastleChamberlain extends Script
 				default:
 				{
 					LOGGER.warning(getClass().getSimpleName() + ": " + player + " send unknown request id " + event.getRequest() + "!");
+					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code CastleChamberlain} class.<br>
+	 * It initializes a new instance of the class to start the program.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleChamberlain();

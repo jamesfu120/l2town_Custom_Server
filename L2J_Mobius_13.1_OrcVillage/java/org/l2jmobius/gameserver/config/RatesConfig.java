@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.npc.DropType;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.DropHolder;
 
 /**
- * This class loads all the rates related configurations.
+ * This class loads all the rate-related configurations for the game server.<br>
+ * It provides a centralized way to access various multipliers and drop rates.
  * @author Mobius
  */
 public class RatesConfig
@@ -123,6 +124,11 @@ public class RatesConfig
 	public static int DYE_ENCHANT_RESET_FEE_ITEM_ID;
 	public static int DYE_ENCHANT_RESET_FEE_ITEM_COUNT;
 	
+	/**
+	 * Loads all game rates from the configuration file.<br>
+	 * This method populates static variables with values from {@code Rates.ini}.<br>
+	 * It handles default values and specific logic for instance and karma rates.
+	 */
 	public static void load()
 	{
 		final ConfigReader ratesConfig = new ConfigReader(RATES_CONFIG_FILE);

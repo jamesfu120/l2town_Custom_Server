@@ -21,9 +21,7 @@
 package ai.areas.GardenOfAuthority;
 
 import java.util.Calendar;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -41,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
+ * Manages the logic and events for the Garden of Authority area.<br>
+ * This class handles specific scripts, NPC behaviors, and environmental effects within this zone.
  * @autor Serenitty
  * @URL https://l2central.info/essence/notices/1645.html?lang=en
  */
@@ -86,8 +86,12 @@ public class GardenOfAuthority extends Script
 	
 	private boolean _inProgress = false;
 	private Npc _boss;
-	private static ScheduledFuture<?> _despawnTask;
 	
+	/**
+	 * Private constructor for the {@code GardenOfAuthority} class.<br>
+	 * This method initializes the script by registering IDs and zones.<br>
+	 * It also schedules the start task to run daily at midnight.
+	 */
 	private GardenOfAuthority()
 	{
 		addKillId(BOSS);
@@ -110,15 +114,29 @@ public class GardenOfAuthority extends Script
 			startTime.add(Calendar.DAY_OF_YEAR, 1);
 		}
 		
-		ThreadPool.scheduleAtFixedRate(this::start, startTime.getTimeInMillis() - currentTime, 86400000); // 86400000 = 1 day
+		// One day between each start.
+		startScriptTimer("DAILY_START", startTime.getTimeInMillis() - currentTime, 86400000);
 	}
 	
+	/**
+	 * Initializes the script execution.<br>
+	 * Sets the {@code _inProgress} flag to {@code true}.<br>
+	 * Calls the {@code handleEffects()} method.
+	 */
 	private void start()
 	{
 		_inProgress = true;
 		handleEffects();
 	}
 	
+	/**
+	 * Handles specific events for the Garden of Authority script.<br>
+	 * This method checks for teleportation requests and processes them accordingly.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -136,9 +154,33 @@ public class GardenOfAuthority extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DAILY_START":
+			{
+				start();
+				break;
+			}
+			case "DESPAWN_BOSS":
+			{
+				despawnBoss();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player} and manages effects or teleportation.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The type of {@code ZoneType} entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -158,19 +200,34 @@ public class GardenOfAuthority extends Script
 		
 		for (ZoneType cubeArea : ZONES)
 		{
-			if ((zone == cubeArea) && creature.isPlayer() && (_inProgress))
+			if ((zone == cubeArea) && creature.isPlayer() && _inProgress)
 			{
 				player.teleToLocation(-51348, 83629, -5089);
 			}
 		}
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method returns the HTML content for the specific NPC dialogue.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} containing the HTML dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return getHtm(player, "34405.htm");
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles rewards and spawns new entities.<br>
+	 * It also triggers specific zone events.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -184,6 +241,11 @@ public class GardenOfAuthority extends Script
 		}
 	}
 	
+	/**
+	 * Sends an earthquake effect to all players in the zone.<br>
+	 * This method iterates through every {@code Player} inside {@code ZONE_GENERAL}.<br>
+	 * It triggers a new {@code Earthquake} packet for each player.
+	 */
 	private void sendEarthquake()
 	{
 		for (Player player : ZONE_GENERAL.getPlayersInside())
@@ -192,11 +254,20 @@ public class GardenOfAuthority extends Script
 		}
 	}
 	
+	/**
+	 * Creates the boss entity in the game world.<br>
+	 * This method uses {@code addSpawn} to initialize the boss at its designated location.
+	 */
 	private void spawnBoss()
 	{
 		_boss = addSpawn(BOSS, BOSS_LOCATION, false, 0, true);
 	}
 	
+	/**
+	 * Removes the boss from the game world.<br>
+	 * Resets the internal progress state to {@code false}.<br>
+	 * Broadcasts an event trigger for all teleport stage cubes.
+	 */
 	private void despawnBoss()
 	{
 		_inProgress = false;
@@ -207,6 +278,10 @@ public class GardenOfAuthority extends Script
 		}
 	}
 	
+	/**
+	 * Removes the boss entity from the game world.<br>
+	 * This method also cancels any active despawn tasks.
+	 */
 	private void deleteBoss()
 	{
 		if (_boss != null)
@@ -214,12 +289,15 @@ public class GardenOfAuthority extends Script
 			_boss.deleteMe();
 		}
 		
-		if (_despawnTask != null)
-		{
-			_despawnTask.cancel(true);
-		}
+		cancelScriptTimer("DESPAWN_BOSS");
 	}
 	
+	/**
+	 * Gives a random reward to the player for defeating monsters.<br>
+	 * The method selects an item based on a percentage chance.<br>
+	 * It also broadcasts a system message to the zone.
+	 * @param player The {@code Player} who receives the reward.
+	 */
 	private void lastHitRewardMonsters(Player player)
 	{
 		final int rnd = Rnd.get(100);
@@ -243,6 +321,13 @@ public class GardenOfAuthority extends Script
 		player.addItem(ItemProcessType.QUEST, reward, 1, player, true);
 	}
 	
+	/**
+	 * Manages the visual and mechanical effects for the event.<br>
+	 * It broadcasts a screen message to all players in {@code ZONE_GENERAL}.<br>
+	 * It triggers specific events for all IDs in {@code TELEPORT_STAGE_CUBES}.<br>
+	 * This method also calls {@code sendEarthquake()} and {@code spawnBoss()}.<br>
+	 * Finally, it schedules the {@code despawnBoss} task to run after {@code COMBAT_DURATION}.
+	 */
 	private void handleEffects()
 	{
 		ZONE_GENERAL.broadcastPacket(new ExShowScreenMessage(NpcStringId.EMPRESS_OF_JUDGMENT_RADIN_HAS_APPEARED, ExShowScreenMessage.TOP_CENTER, 17000, true));
@@ -254,9 +339,16 @@ public class GardenOfAuthority extends Script
 		sendEarthquake();
 		spawnBoss();
 		
-		_despawnTask = ThreadPool.schedule(this::despawnBoss, COMBAT_DURATION);
+		startScriptTimer("DESPAWN_BOSS", COMBAT_DURATION);
 	}
 	
+	/**
+	 * Validates and processes the teleport request for a player.<br>
+	 * Checks if the {@code Player} has enough adena to pay the fee.<br>
+	 * Teleports the player to the destination based on the provided {@code locationId}.
+	 * @param player The {@code Player} attempting to use the teleporter.
+	 * @param locationId The unique identifier for the target teleport location.
+	 */
 	private void teleportCheck(Player player, int locationId)
 	{
 		int requiredMoney = 0;
@@ -286,6 +378,11 @@ public class GardenOfAuthority extends Script
 		player.teleToLocation(location);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code GardenOfAuthority} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GardenOfAuthority();

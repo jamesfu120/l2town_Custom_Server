@@ -15,7 +15,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2313.74622796964" hpRegen="7.5" mp="1188.8" mpRegen="2.7" />
 			<attack physical="1081.89379375" magical="523.38888525" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="299.079363" magical="218.853294" />
+			<defence physical="299.079363" magical="218.853294" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="200" />
@@ -38,7 +38,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -96,7 +96,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2367.80290477825" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
 			<attack physical="1153.9788282" magical="547.9204896" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="304.400272" magical="222.746909" />
+			<defence physical="304.400272" magical="222.746909" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -119,7 +119,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -173,7 +173,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2367.80290477825" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
 			<attack physical="1153.9788282" magical="547.9204896" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="304.400272" magical="222.746909" />
+			<defence physical="304.400272" magical="222.746909" evasion="14" />
 			<speed>
 				<walk ground="48" />
 				<run ground="200" />
@@ -198,7 +198,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -257,7 +257,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2421.39403210377" hpRegen="7.5" mp="1251" mpRegen="2.7" />
 			<attack physical="1228.73102605" magical="572.95935785" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="309.707761" magical="226.630701" />
+			<defence physical="309.707761" magical="226.630701" evasion="14" />
 			<speed>
 				<walk ground="56" />
 				<run ground="190" />
@@ -282,7 +282,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -336,7 +336,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2421.39403210377" hpRegen="7.5" mp="1251" mpRegen="2.7" />
 			<attack physical="1228.73102605" magical="572.95935785" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="309.707761" magical="226.630701" />
+			<defence physical="309.707761" magical="226.630701" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -361,7 +361,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai type="MAGE" aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai type="MAGE" aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -421,7 +421,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2474.43773844242" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
 			<attack physical="1306.1078591" magical="598.495535" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="314.99765" magical="230.501612" />
+			<defence physical="314.99765" magical="230.501612" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -447,7 +447,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -500,7 +500,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2474.43773844242" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
 			<attack physical="1306.1078591" magical="598.495535" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="314.99765" magical="230.501612" />
+			<defence physical="314.99765" magical="230.501612" evasion="14" />
 			<speed>
 				<walk ground="65" />
 				<run ground="200" />
@@ -525,7 +525,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -586,7 +586,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2526.85161916379" hpRegen="7.5" mp="1314" mpRegen="2.7" />
 			<attack physical="1386.0554136" magical="624.51810135" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="320.265693" magical="234.356529" />
+			<defence physical="320.265693" magical="234.356529" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="200" />
@@ -610,7 +610,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -662,7 +662,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2526.85161916379" hpRegen="7.5" mp="1314" mpRegen="2.7" />
 			<attack physical="1386.0554136" magical="624.51810135" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="320.265693" magical="234.356529" />
+			<defence physical="320.265693" magical="234.356529" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="165" />
@@ -685,7 +685,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -750,7 +750,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2629.45885739491" hpRegen="8.5" mp="1377.8" mpRegen="3" />
 			<attack physical="1553.38771115" magical="677.97384545" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="330.718949" magical="242.005775" />
+			<defence physical="330.718949" magical="242.005775" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="190" />
@@ -773,7 +773,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -835,7 +835,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2679.48661343362" hpRegen="8.5" mp="1410" mpRegen="3" />
 			<attack physical="1640.604735" magical="705.3803757" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="335.895417" magical="245.793691" />
+			<defence physical="335.895417" magical="245.793691" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -860,7 +860,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai type="BALANCED" aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -928,7 +928,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2679.48661343362" hpRegen="8.5" mp="1410" mpRegen="3" />
 			<attack physical="1640.604735" magical="705.3803757" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="335.895417" magical="245.793691" />
+			<defence physical="335.895417" magical="245.793691" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -954,7 +954,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -1015,7 +1015,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2728.55377387479" hpRegen="8.5" mp="1442.4" mpRegen="3" />
 			<attack physical="1730.0567669" magical="733.21998035" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="341.032549" magical="249.55282" />
+			<defence physical="341.032549" magical="249.55282" evasion="14" />
 			<speed>
 				<walk ground="65" />
 				<run ground="190" />
@@ -1040,7 +1040,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -1107,7 +1107,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2728.55377387479" hpRegen="8.5" mp="1442.4" mpRegen="3" />
 			<attack physical="1730.0567669" magical="733.21998035" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="341.032549" magical="249.55282" />
+			<defence physical="341.032549" magical="249.55282" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="190" />
@@ -1130,7 +1130,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -1190,7 +1190,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2776.57843923523" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="1821.6290576" magical="761.4768854" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="346.125857" magical="253.279884" />
+			<defence physical="346.125857" magical="253.279884" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="160" />
@@ -1213,7 +1213,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -1278,7 +1278,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2776.57843923523" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="1821.6290576" magical="761.4768854" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="346.125857" magical="253.279884" />
+			<defence physical="346.125857" magical="253.279884" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="190" />
@@ -1301,7 +1301,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -1364,7 +1364,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="1915.1945505" magical="790.13441925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="351.170853" magical="256.971583" />
+			<defence physical="351.170853" magical="256.971583" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="160" />
@@ -1389,7 +1389,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -1456,7 +1456,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="1915.1945505" magical="790.13441925" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="351.170853" magical="256.971583" />
+			<defence physical="351.170853" magical="256.971583" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="200" />
@@ -1479,7 +1479,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -1543,7 +1543,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2313.74622796964" hpRegen="7.5" mp="1188.8" mpRegen="2.7" />
 			<attack physical="1081.89379375" magical="523.38888525" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="299.079363" magical="218.853294" />
+			<defence physical="299.079363" magical="218.853294" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="175" />
@@ -1628,7 +1628,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2367.80290477825" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
 			<attack physical="1153.9788282" magical="547.9204896" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="304.400272" magical="222.746909" />
+			<defence physical="304.400272" magical="222.746909" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="165" />
@@ -1708,7 +1708,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2367.80290477825" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
 			<attack physical="1153.9788282" magical="547.9204896" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="304.400272" magical="222.746909" />
+			<defence physical="304.400272" magical="222.746909" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -1793,7 +1793,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2421.39403210377" hpRegen="7.5" mp="1251" mpRegen="2.7" />
 			<attack physical="1228.73102605" magical="572.95935785" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="309.707761" magical="226.630701" />
+			<defence physical="309.707761" magical="226.630701" evasion="14" />
 			<speed>
 				<walk ground="140" />
 				<run ground="170" />
@@ -1874,7 +1874,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2421.39403210377" hpRegen="7.5" mp="1251" mpRegen="2.7" />
 			<attack physical="1228.73102605" magical="572.95935785" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="309.707761" magical="226.630701" />
+			<defence physical="309.707761" magical="226.630701" evasion="14" />
 			<speed>
 				<walk ground="65" />
 				<run ground="170" />
@@ -1900,7 +1900,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -1961,7 +1961,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2474.43773844242" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
 			<attack physical="1306.1078591" magical="598.495535" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="314.99765" magical="230.501612" />
+			<defence physical="314.99765" magical="230.501612" evasion="14" />
 			<speed>
 				<walk ground="65" />
 				<run ground="180" />
@@ -1985,7 +1985,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -2040,7 +2040,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2474.43773844242" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
 			<attack physical="1306.1078591" magical="598.495535" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="314.99765" magical="230.501612" />
+			<defence physical="314.99765" magical="230.501612" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="145" />
@@ -2124,7 +2124,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2526.85161916379" hpRegen="7.5" mp="1314" mpRegen="2.7" />
 			<attack physical="1386.0554136" magical="624.51810135" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="320.265693" magical="234.356529" />
+			<defence physical="320.265693" magical="234.356529" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="170" />
@@ -2207,7 +2207,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2526.85161916379" hpRegen="7.5" mp="1314" mpRegen="2.7" />
 			<attack physical="1386.0554136" magical="624.51810135" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="320.265693" magical="234.356529" />
+			<defence physical="320.265693" magical="234.356529" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="145" />
@@ -2293,7 +2293,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2629.45885739491" hpRegen="8.5" mp="1377.8" mpRegen="3" />
 			<attack physical="1553.38771115" magical="677.97384545" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="330.718949" magical="242.005775" />
+			<defence physical="330.718949" magical="242.005775" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="155" />
@@ -2378,7 +2378,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2679.48661343362" hpRegen="8.5" mp="1410" mpRegen="3" />
 			<attack physical="1640.604735" magical="705.3803757" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="335.895417" magical="245.793691" />
+			<defence physical="335.895417" magical="245.793691" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="175" />
@@ -2469,7 +2469,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2679.48661343362" hpRegen="8.5" mp="1410" mpRegen="3" />
 			<attack physical="1640.604735" magical="705.3803757" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="335.895417" magical="245.793691" />
+			<defence physical="335.895417" magical="245.793691" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2555,7 +2555,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2728.55377387479" hpRegen="8.5" mp="1442.4" mpRegen="3" />
 			<attack physical="1730.0567669" magical="733.21998035" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="341.032549" magical="249.55282" />
+			<defence physical="341.032549" magical="249.55282" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -2581,7 +2581,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai type="BALANCED" aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai type="BALANCED" aggroRange="0" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -2649,7 +2649,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2728.55377387479" hpRegen="8.5" mp="1442.4" mpRegen="3" />
 			<attack physical="1730.0567669" magical="733.21998035" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="341.032549" magical="249.55282" />
+			<defence physical="341.032549" magical="249.55282" evasion="14" />
 			<speed>
 				<walk ground="56" />
 				<run ground="180" />
@@ -2675,7 +2675,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -2734,7 +2734,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2776.57843923523" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="1821.6290576" magical="761.4768854" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="346.125857" magical="253.279884" />
+			<defence physical="346.125857" magical="253.279884" evasion="14" />
 			<speed>
 				<walk ground="65" />
 				<run ground="190" />
@@ -2758,7 +2758,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="800" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -2825,7 +2825,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2776.57843923523" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="1821.6290576" magical="761.4768854" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="346.125857" magical="253.279884" />
+			<defence physical="346.125857" magical="253.279884" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="190" />
@@ -2849,7 +2849,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>4</sNpcPropHpRate>
-		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>C_DUNGEON</clan>
 			</clanList>
@@ -2913,7 +2913,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="1915.1945505" magical="790.13441925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="351.170853" magical="256.971583" />
+			<defence physical="351.170853" magical="256.971583" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="160" />
@@ -3004,7 +3004,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="1915.1945505" magical="790.13441925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="351.170853" magical="256.971583" />
+			<defence physical="351.170853" magical="256.971583" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="190" />
@@ -3086,7 +3086,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1108.45623972656" hpRegen="5.5" mp="531" mpRegen="2.1" />
 			<attack physical="198.34591" magical="135.44454" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="164.88513" magical="120.65578" />
+			<defence physical="164.88513" magical="120.65578" evasion="10" />
 			<speed>
 				<walk ground="22" />
 				<run ground="174" />
@@ -3154,7 +3154,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1154.31374327461" hpRegen="5.5" mp="557.4" mpRegen="2.1" />
 			<attack physical="210.04832" magical="143.43577" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="169.13417" magical="123.76505" />
+			<defence physical="169.13417" magical="123.76505" evasion="10" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -3200,7 +3200,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1108.45623972656" hpRegen="5.5" mp="531" mpRegen="2.1" />
 			<attack physical="198.34591" magical="135.44454" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="164.88513" magical="120.65578" />
+			<defence physical="164.88513" magical="120.65578" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -3255,7 +3255,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1154.31374327461" hpRegen="5.5" mp="557.4" mpRegen="2.1" />
 			<attack physical="210.04832" magical="143.43577" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="169.13417" magical="123.76505" />
+			<defence physical="169.13417" magical="123.76505" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -3309,7 +3309,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1201.08570061422" hpRegen="5.5" mp="584" mpRegen="2.1" />
 			<attack physical="222.23112" magical="151.75505" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="173.43552" magical="126.91259" />
+			<defence physical="173.43552" magical="126.91259" evasion="10" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -3365,7 +3365,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1248.74044783714" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
 			<attack physical="234.89829" magical="160.40508" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="177.78746" magical="130.09715" />
+			<defence physical="177.78746" magical="130.09715" evasion="10" />
 			<speed>
 				<walk ground="45" />
 				<run ground="174" />
@@ -3421,7 +3421,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1297.24344275991" hpRegen="5.5" mp="637.8" mpRegen="2.1" />
 			<attack physical="248.0526" magical="169.38777" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="182.18816" magical="133.31739" />
+			<defence physical="182.18816" magical="133.31739" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -3477,7 +3477,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1346.55725878612" hpRegen="5.5" mp="665" mpRegen="2.1" />
 			<attack physical="261.69549" magical="178.7041" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="186.63569" magical="136.5719" />
+			<defence physical="186.63569" magical="136.5719" evasion="10" />
 			<speed>
 				<walk ground="27" />
 				<run ground="174" />
@@ -3533,7 +3533,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1297.24344275991" hpRegen="5.5" mp="637.8" mpRegen="2.1" />
 			<attack physical="248.0526" magical="169.38777" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="182.18816" magical="133.31739" />
+			<defence physical="182.18816" magical="133.31739" evasion="10" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -3584,7 +3584,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1346.55725878612" hpRegen="5.5" mp="665" mpRegen="2.1" />
 			<attack physical="261.69549" magical="178.7041" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="186.63569" magical="136.5719" />
+			<defence physical="186.63569" magical="136.5719" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -3635,7 +3635,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1396.64158795631" hpRegen="5.5" mp="692.4" mpRegen="2.1" />
 			<attack physical="275.82705" magical="188.35412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="191.12803" magical="139.8592" />
+			<defence physical="191.12803" magical="139.8592" evasion="10" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -3686,7 +3686,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1447.45325347694" hpRegen="5.5" mp="720" mpRegen="2.1" />
 			<attack physical="290.44588" magical="198.33688" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="195.66302" magical="143.17771" />
+			<defence physical="195.66302" magical="143.17771" evasion="10" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -3741,7 +3741,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2776.57843923523" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="773.81598" magical="528.41601" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="314.65987" magical="230.25444" />
+			<defence physical="314.65987" magical="230.25444" evasion="14" />
 			<speed>
 				<walk ground="52" />
 				<run ground="174" />
@@ -3794,7 +3794,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2776.57843923523" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="773.81598" magical="528.41601" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="314.65987" magical="230.25444" />
+			<defence physical="314.65987" magical="230.25444" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -3838,7 +3838,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="319.24623" magical="233.61053" />
+			<defence physical="319.24623" magical="233.61053" evasion="14" />
 			<speed>
 				<walk ground="38" />
 				<run ground="174" />
@@ -3878,7 +3878,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="319.24623" magical="233.61053" />
+			<defence physical="319.24623" magical="233.61053" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -3945,7 +3945,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="43" />
 				<run ground="174" />
@@ -4013,7 +4013,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1248.74044783714" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
 			<attack physical="234.89829" magical="160.40508" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="177.78746" magical="130.09715" />
+			<defence physical="177.78746" magical="130.09715" evasion="10" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -4063,7 +4063,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1764.82565992283" hpRegen="6.5" mp="889.8" mpRegen="2.4" />
 			<attack physical="388.11142" magical="265.02979" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="223.6362" magical="163.64727" />
+			<defence physical="223.6362" magical="163.64727" evasion="10" />
 			<speed>
 				<walk ground="53" />
 				<run ground="174" />
@@ -4097,7 +4097,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2313.74622796964" hpRegen="7.5" mp="1188.8" mpRegen="2.7" />
 			<attack physical="582.81759" magical="397.98887" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
-			<defence physical="271.89033" magical="198.95754" />
+			<defence physical="271.89033" magical="198.95754" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -4132,7 +4132,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2313.74622796964" hpRegen="7.5" mp="1188.8" mpRegen="2.7" />
 			<attack physical="582.81759" magical="397.98887" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="271.89033" magical="198.95754" />
+			<defence physical="271.89033" magical="198.95754" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -4189,7 +4189,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3443.016" hpRegen="10.2" mp="2311.2" mpRegen="3.6" />
 			<attack physical="1319.072" magical="675.568" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="388.54" magical="245.226" />
+			<defence physical="388.54" magical="245.226" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="130" />
@@ -4271,7 +4271,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3443.016" hpRegen="10.2" mp="2311.2" mpRegen="3.6" />
 			<attack physical="1319.072" magical="675.568" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="388.54" magical="245.226" />
+			<defence physical="388.54" magical="245.226" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="180" />
@@ -4348,7 +4348,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3496.312" hpRegen="10.2" mp="2361" mpRegen="3.6" />
 			<attack physical="1370.304" magical="701.808" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.92" magical="248.6208" />
+			<defence physical="393.92" magical="248.6208" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="180" />
@@ -4422,7 +4422,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3496.312" hpRegen="10.2" mp="2361" mpRegen="3.6" />
 			<attack physical="1370.304" magical="701.808" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="393.92" magical="248.6208" />
+			<defence physical="393.92" magical="248.6208" evasion="14" />
 			<speed>
 				<walk ground="37" />
 				<run ground="125" />
@@ -4496,7 +4496,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3496.312" hpRegen="10.2" mp="2361" mpRegen="3.6" />
 			<attack physical="1370.304" magical="701.808" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="393.92" magical="248.6208" />
+			<defence physical="393.92" magical="248.6208" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="175" />
@@ -4571,7 +4571,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3547.976" hpRegen="10.2" mp="2411.1" mpRegen="3.6" />
 			<attack physical="1424.8" magical="729.712" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.24" magical="251.9742" />
+			<defence physical="399.24" magical="251.9742" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="145" />
@@ -4647,7 +4647,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3547.976" hpRegen="10.2" mp="2411.1" mpRegen="3.6" />
 			<attack physical="1424.8" magical="729.712" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.24" magical="251.9742" />
+			<defence physical="399.24" magical="251.9742" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="165" />
@@ -4722,7 +4722,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3547.976" hpRegen="10.2" mp="2411.1" mpRegen="3.6" />
 			<attack physical="1424.8" magical="729.712" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.24" magical="251.9742" />
+			<defence physical="399.24" magical="251.9742" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="185" />
@@ -4792,7 +4792,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3597.92" hpRegen="10.2" mp="2461.5" mpRegen="3.6" />
 			<attack physical="1487.888" magical="762.024" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="404.48" magical="255.2862" />
+			<defence physical="404.48" magical="255.2862" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="145" />
@@ -4859,7 +4859,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3597.92" hpRegen="10.2" mp="2461.5" mpRegen="3.6" />
 			<attack physical="1487.888" magical="762.024" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="404.48" magical="255.2862" />
+			<defence physical="404.48" magical="255.2862" evasion="14" />
 			<speed>
 				<walk ground="23" />
 				<run ground="40" />
@@ -4935,7 +4935,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3646.048" hpRegen="10.2" mp="2512.2" mpRegen="3.6" />
 			<attack physical="1552.864" magical="795.304" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="258.5499" />
+			<defence physical="409.65" magical="258.5499" evasion="14" />
 			<speed>
 				<walk ground="13" />
 				<run ground="60" />
@@ -5014,7 +5014,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3646.048" hpRegen="10.2" mp="2512.2" mpRegen="3.6" />
 			<attack physical="1552.864" magical="795.304" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="258.5499" />
+			<defence physical="409.65" magical="258.5499" evasion="14" />
 			<speed>
 				<walk ground="35" />
 				<run ground="185" />
@@ -5094,7 +5094,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3443.016" hpRegen="10.2" mp="2311.2" mpRegen="3.6" />
 			<attack physical="1319.072" magical="675.568" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="388.54" magical="245.226" />
+			<defence physical="388.54" magical="245.226" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="150" />
@@ -5172,7 +5172,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3496.312" hpRegen="10.2" mp="2361" mpRegen="3.6" />
 			<attack physical="1370.304" magical="701.808" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.92" magical="248.6208" />
+			<defence physical="393.92" magical="248.6208" evasion="14" />
 			<speed>
 				<walk ground="37" />
 				<run ground="155" />
@@ -5236,7 +5236,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3547.976" hpRegen="10.2" mp="2411.1" mpRegen="3.6" />
 			<attack physical="1424.8" magical="729.712" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.24" magical="251.9742" />
+			<defence physical="399.24" magical="251.9742" evasion="14" />
 			<speed>
 				<walk ground="41" />
 				<run ground="190" />
@@ -5300,7 +5300,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3547.976" hpRegen="10.2" mp="2411.1" mpRegen="3.6" />
 			<attack physical="1424.8" magical="729.712" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.24" magical="251.9742" />
+			<defence physical="399.24" magical="251.9742" evasion="14" />
 			<speed>
 				<walk ground="35" />
 				<run ground="140" />
@@ -5364,7 +5364,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
 			<attack physical="1009.3950039" magical="719.599557852" random="10" critical="4" accuracy="10.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="373.969485" magical="261.022284" />
+			<defence physical="373.969485" magical="261.022284" evasion="14" />
 			<speed>
 				<walk ground="38" />
 				<run ground="150" />
@@ -5397,7 +5397,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3646.048" hpRegen="10.2" mp="2512.2" mpRegen="3.6" />
 			<attack physical="1552.864" magical="795.304" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="258.5499" />
+			<defence physical="409.65" magical="258.5499" evasion="14" />
 			<speed>
 				<walk ground="57" />
 				<run ground="195" />
@@ -5461,7 +5461,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="332.70061" magical="243.45587" />
+			<defence physical="332.70061" magical="243.45587" evasion="14" />
 			<speed>
 				<walk ground="1" />
 				<run ground="1" />
@@ -5496,7 +5496,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
 			<attack physical="985.66600746" magical="699.2575207596" random="5" critical="8" accuracy="5" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="367.3536375" magical="253.534464" />
+			<defence physical="367.3536375" magical="253.534464" evasion="14" />
 			<speed>
 				<walk ground="1" />
 				<run ground="1" />
@@ -5532,7 +5532,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="332.70061" magical="243.45587" />
+			<defence physical="332.70061" magical="243.45587" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="165" />
@@ -5565,7 +5565,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.70061" magical="243.45587" />
+			<defence physical="332.70061" magical="243.45587" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="165" />
@@ -5600,7 +5600,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
 			<attack physical="938.20801458" magical="656.66638089" random="10" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="354.8183475" magical="239.180922" />
+			<defence physical="354.8183475" magical="239.180922" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="140" />
@@ -5633,7 +5633,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
 			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="361.0859925" magical="246.330714" />
+			<defence physical="361.0859925" magical="246.330714" evasion="14" />
 			<speed>
 				<walk ground="35" />
 				<run ground="185" />
@@ -5666,7 +5666,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3597.92" hpRegen="10.2" mp="2461.5" mpRegen="3.6" />
 			<attack physical="1487.888" magical="762.024" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="404.48" magical="255.2862" />
+			<defence physical="404.48" magical="255.2862" evasion="14" />
 			<speed>
 				<walk ground="41" />
 				<run ground="190" />
@@ -5730,7 +5730,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3646.048" hpRegen="10.2" mp="2512.2" mpRegen="3.6" />
 			<attack physical="1552.864" magical="795.304" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="258.5499" />
+			<defence physical="409.65" magical="258.5499" evasion="14" />
 			<speed>
 				<walk ground="57" />
 				<run ground="185" />
@@ -6032,7 +6032,7 @@
 		<stats str="79" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1019.59695680077" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -6064,7 +6064,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="33003.982801143" hpRegen="113.419259781018" mp="1708.8" mpRegen="3" />
 			<attack physical="5883.7041177888" magical="4065.07551523469" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="572.839225223529" magical="628.768339764706" />
+			<defence physical="572.839225223529" magical="628.768339764706" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -6097,7 +6097,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="33003.982801143" hpRegen="113.419259781018" mp="1708.8" mpRegen="3" />
 			<attack physical="5883.7041177888" magical="4065.07551523469" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="572.839225223529" magical="628.768339764706" />
+			<defence physical="572.839225223529" magical="628.768339764706" evasion="14" />
 			<speed>
 				<walk ground="64" />
 				<run ground="180" />
@@ -6129,7 +6129,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3461.77253215841" hpRegen="8.5" mp="1708.8" mpRegen="3" />
 			<attack physical="1112.35801218417" magical="768.532752324125" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="358.024515764706" magical="261.986808235294" />
+			<defence physical="358.024515764706" magical="261.986808235294" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="100" />
@@ -6161,7 +6161,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3461.77253215841" hpRegen="8.5" mp="1708.8" mpRegen="3" />
 			<attack physical="1112.35801218417" magical="768.532752324125" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.024515764706" magical="261.986808235294" />
+			<defence physical="358.024515764706" magical="261.986808235294" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="100" />
@@ -6193,7 +6193,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3461.77253215841" hpRegen="8.5" mp="1708.8" mpRegen="3" />
 			<attack physical="1112.35801218417" magical="768.532752324125" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="358.024515764706" magical="261.986808235294" />
+			<defence physical="358.024515764706" magical="261.986808235294" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />

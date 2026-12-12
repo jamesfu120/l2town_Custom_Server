@@ -24,10 +24,21 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class handles the final calculation of the {@code PAccuracy} stat.<br>
+ * It ensures that accuracy values are correctly processed before being applied to a {@code Creature}.
  * @author UnAfraid
  */
 public class PAccuracyFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final accuracy value for a specific creature.<br>
+	 * This method computes the value based on the creature's level and dexterity.<br>
+	 * It also includes bonuses from weapons and enchanted gloves if applicable.
+	 * @param creature The {@code Creature} instance to calculate stats for.
+	 * @param base The {@code OptionalDouble} representing the base stat value.
+	 * @param stat The {@code Stat} type being calculated.
+	 * @return The final calculated accuracy as a {@code double}.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{
@@ -77,6 +88,13 @@ public class PAccuracyFinalizer implements IStatFunction
 		return Stat.defaultValue(creature, stat, baseValue);
 	}
 	
+	/**
+	 * Calculates the accuracy bonus for a body part based on its enchantment.<br>
+	 * This method considers both the level and whether the item is blessed.
+	 * @param enchantLevel The current level of the enchantment.
+	 * @param isBlessed Whether the item has the blessed property.
+	 * @return The calculated bonus as a {@code double}.
+	 */
 	@Override
 	public double calcEnchantBodyPartBonus(int enchantLevel, boolean isBlessed)
 	{

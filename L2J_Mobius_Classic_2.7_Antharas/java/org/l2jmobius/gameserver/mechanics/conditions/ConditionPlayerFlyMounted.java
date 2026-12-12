@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerFlyMounted.
+ * Checks if a player is currently flying while mounted on another creature.<br>
+ * This condition returns {@code true} only when both flight and mounting requirements are met.
  * @author Kerberos
  */
 public class ConditionPlayerFlyMounted extends Condition
@@ -29,14 +30,25 @@ public class ConditionPlayerFlyMounted extends Condition
 	private final boolean _value;
 	
 	/**
-	 * Instantiates a new condition player fly mounted.
-	 * @param value the value
+	 * Creates a new instance of {@code ConditionPlayerFlyMounted}.<br>
+	 * This condition checks if a player is currently flying while mounted.
+	 * @param value the boolean state to set for this condition.
 	 */
 	public ConditionPlayerFlyMounted(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the condition is met based on the effector's flying status.<br>
+	 * This method returns {@code true} if the effector is not a player.<br>
+	 * If the effector is a player, it compares their flying mounted state to the stored value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is satisfied, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

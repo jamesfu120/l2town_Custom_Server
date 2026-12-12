@@ -1493,7 +1493,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<skill name="W_FiendArcher" id="4141" level="4" /> <!-- NPC Wind Fist -->
 		</parameters>
-		<race>DEMONIC</race>
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="10604" sp="772" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2000,6 +2000,26 @@
 				<clan>UNDEAD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1896" max="3653" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="36.4516">
+					<item id="1867" min="4" max="12" chance="45.4754" /> <!-- Animal Skin -->
+					<item id="1872" min="7" max="21" chance="24.2535" /> <!-- Animal Bone -->
+					<item id="1882" min="3" max="9" chance="10.1057" /> <!-- Leather -->
+					<item id="1894" min="1" max="1" chance="9.57379" /> <!-- Crafted Leather -->
+					<item id="2169" min="1" max="1" chance="4.82942" /> <!-- Recipe: Necklace of Binding -->
+					<item id="4042" min="1" max="1" chance="4.54767" /> <!-- Enria -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1539" min="1" max="1" chance="83.1383" /> <!-- Greater Healing Potion -->
+				<item id="1882" min="1" max="2" chance="83.1383" /> <!-- Leather -->
+				<item id="4601" min="1" max="1" chance="0.8314" /> <!-- Greater Dye of Strength (Str+3 Con-3) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="34.5" />
@@ -3267,7 +3287,7 @@
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="98" /> <!-- rhand: Halberd -->
 		<acquire exp="1777" sp="111" />
@@ -4065,7 +4085,7 @@
 			<height normal="28" grown="33" />
 		</collision>
 	</npc>
-	<npc id="21652" level="79" type="Monster" name="Scarlet Stakato Noble">
+	<npc id="21652" level="78" type="Monster" name="Scarlet Stakato Noble">
 		<parameters>
 			<param name="MoveAroundSocial" value="62" />
 			<param name="MoveAroundSocial1" value="62" />
@@ -4077,13 +4097,13 @@
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="30" />
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="235" /> <!-- rhand: Bloody Orchid -->
 		<acquire exp="45730" sp="5195" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="5" critical="12" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="8" accuracy="1" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="25" />
@@ -4136,7 +4156,7 @@
 			<height normal="39" />
 		</collision>
 	</npc>
-	<npc id="21653" level="80" type="Monster" name="Assassin Beetle">
+	<npc id="21653" level="78" type="Monster" name="Assassin Beetle">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4151,7 +4171,7 @@
 		<acquire exp="32340" sp="3815" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="45" />
@@ -4206,7 +4226,7 @@
 			<height normal="54.5" />
 		</collision>
 	</npc>
-	<npc id="21654" level="80" type="Monster" name="Necromancer of Destruction">
+	<npc id="21654" level="78" type="Monster" name="Necromancer of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="114" />
 			<param name="MoveAroundSocial1" value="114" />
@@ -4221,7 +4241,7 @@
 		<acquire exp="38226" sp="4565" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="70" />
@@ -4280,7 +4300,7 @@
 			<height normal="48" />
 		</collision>
 	</npc>
-	<npc id="21655" level="80" type="Monster" name="Arimanes of Destruction">
+	<npc id="21655" level="78" type="Monster" name="Arimanes of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -4296,7 +4316,7 @@
 		<acquire exp="33976" sp="4105" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="35" />
@@ -4354,7 +4374,7 @@
 			<height normal="57.75" grown="69" />
 		</collision>
 	</npc>
-	<npc id="21656" level="80" type="Monster" name="Ashuras of Destruction">
+	<npc id="21656" level="78" type="Monster" name="Ashuras of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -4369,7 +4389,7 @@
 		<acquire exp="59677" sp="7380" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="10.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="373.969485" magical="261.022284" evasion="2" />
 			<speed>
 				<walk ground="41" />
@@ -4429,7 +4449,7 @@
 			<height normal="49" />
 		</collision>
 	</npc>
-	<npc id="21657" level="80" type="Monster" name="Magma Drake">
+	<npc id="21657" level="78" type="Monster" name="Magma Drake">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
@@ -4444,7 +4464,7 @@
 		<acquire exp="51686" sp="6468" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="268.304676" evasion="7" />
 			<speed>
 				<walk ground="57" />
@@ -4551,18 +4571,19 @@
 				<group chance="70">
 					<item id="57" min="1203" max="2433" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="0.3289">
-					<item id="79" min="1" max="1" chance="0.205" /> <!-- Sword of Damascus -->
-					<item id="4114" min="1" max="1" chance="58.4058" /> <!-- Sword of Damascus Blade -->
+				<group chance="0.0007">
+					<item id="79" min="1" max="1" chance="100" /> <!-- Sword of Damascus -->
 				</group>
-				<group chance="26.6432">
-					<item id="1882" min="1" max="1" chance="10.4548" /> <!-- Leather -->
-					<item id="1881" min="1" max="1" chance="6.2729" /> <!-- Coarse Bone Powder -->
-					<item id="1880" min="1" max="1" chance="4.7047" /> <!-- Steel -->
-					<item id="1877" min="1" max="1" chance="1.8818" /> <!-- Adamantite Nugget -->
-					<item id="1876" min="1" max="1" chance="9.4091" /> <!-- Mithril Ore -->
-					<item id="1807" min="1" max="1" chance="0.063" /> <!-- Recipe: Soulshot: A Grade -->
-					<item id="1343" min="10" max="30" chance="67.2092" /> <!-- Silver Arrow -->
+				<group chance="19.1518">
+					<item id="4114" min="1" max="1" chance="1.00304" /> <!-- Sword of Damascus Blade -->
+					<item id="5392" min="1" max="1" chance="0.34514" /> <!-- Recipe: Sealed Dark Crystal Gloves(60%) -->
+					<item id="1882" min="1" max="1" chance="10.6559" /> <!-- Leather -->
+					<item id="1881" min="1" max="1" chance="5.80154" /> <!-- Coarse Bone Powder -->
+					<item id="1880" min="1" max="1" chance="4.5014" /> <!-- Steel -->
+					<item id="1877" min="1" max="1" chance="1.72882" /> <!-- Adamantite Nugget -->
+					<item id="1876" min="1" max="1" chance="9.32393" /> <!-- Mithril Ore -->
+					<item id="1807" min="1" max="1" chance="0.08615" /> <!-- Recipe: Soulshot: A Grade -->
+					<item id="1343" min="10" max="30" chance="65.268" /> <!-- Silver Arrow -->
 				</group>
 			</drop>
 			<spoil>

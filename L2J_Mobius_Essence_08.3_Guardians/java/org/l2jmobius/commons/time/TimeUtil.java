@@ -34,19 +34,20 @@ public class TimeUtil
 {
 	/**
 	 * Parses a string duration (e.g., "5days", "2hours") into a {@link Duration} object.
-	 * @param durationString the string representing the duration with a numeric value and time unit (e.g., "5days", "10hours", "2weeks").
+	 * @param durationString the string representing the duration as a numeric value followed by a time unit; supported units are sec, min, hour, day, week, month and year (e.g., "5days", "10hours", "2weeks").
 	 * @return a {@link Duration} object representing the specified duration.
 	 * @throws IllegalArgumentException if the input format is invalid or the unit is unrecognized.
 	 */
 	public static Duration parseDuration(String durationString)
 	{
 		int index = 0;
-		while ((index < durationString.length()) && Character.isDigit(durationString.charAt(index)))
+		final int stringLength = durationString.length();
+		while ((index < stringLength) && Character.isDigit(durationString.charAt(index)))
 		{
 			index++;
 		}
 		
-		if ((index == 0) || (index == durationString.length()))
+		if ((index == 0) || (index == stringLength))
 		{
 			throw new IllegalArgumentException("Invalid duration format: " + durationString);
 		}
@@ -108,7 +109,22 @@ public class TimeUtil
 	}
 	
 	/**
-	 * Formats a duration in milliseconds into a user-friendly string, specifying the number of days, hours, minutes, seconds, and milliseconds (if any).
+	 * Rounds a duration up to the nearest whole second. This avoids displaying a value that is lower than the actual remaining time, since any fraction of a second would otherwise be discarded.
+	 * @param millis the duration in milliseconds.
+	 * @return the duration in milliseconds, rounded up to the nearest second, or zero when the given duration is not positive.
+	 */
+	public static long roundUpToSecond(long millis)
+	{
+		if (millis < 1)
+		{
+			return 0;
+		}
+		
+		return ((millis + 999) / 1000) * 1000;
+	}
+	
+	/**
+	 * Formats a duration in milliseconds into a user-friendly string, specifying the number of days, hours, minutes, seconds, and milliseconds (if any). Each unit is pluralized when its value is greater than one.
 	 * @param millis the duration in milliseconds.
 	 * @return a formatted string representing the duration.
 	 */
@@ -158,9 +174,10 @@ public class TimeUtil
 		}
 		
 		// Remove the trailing comma and space, if present.
-		if ((sb.length() > 2) && (sb.charAt(sb.length() - 2) == ','))
+		final int length = sb.length();
+		if ((length > 2) && (sb.charAt(length - 2) == ','))
 		{
-			sb.setLength(sb.length() - 2);
+			sb.setLength(length - 2);
 		}
 		
 		return sb.toString();
@@ -170,7 +187,7 @@ public class TimeUtil
 	 * Formats a date into a string based on the provided format pattern.
 	 * @param date the {@link Date} object to format.
 	 * @param format the date format pattern (e.g., "dd/MM/yyyy").
-	 * @return a formatted date string or null if the date is null.
+	 * @return a formatted date string, or null if the date is null.
 	 */
 	public static String formatDate(Date date, String format)
 	{
@@ -180,7 +197,7 @@ public class TimeUtil
 	/**
 	 * Formats a date to a string in the "dd/MM/yyyy" format.
 	 * @param date the {@link Date} object to format.
-	 * @return a formatted date string or null if the date is null.
+	 * @return a formatted date string, or null if the date is null.
 	 */
 	public static String getDateString(Date date)
 	{
@@ -190,7 +207,7 @@ public class TimeUtil
 	/**
 	 * Formats a date to a string in the "dd/MM/yyyy HH:mm:ss" format.
 	 * @param date the {@link Date} object to format.
-	 * @return a formatted date-time string or null if the date is null.
+	 * @return a formatted date-time string, or null if the date is null.
 	 */
 	public static String getDateTimeString(Date date)
 	{
@@ -199,7 +216,7 @@ public class TimeUtil
 	
 	/**
 	 * Formats a timestamp (in milliseconds) to a string in the "dd/MM/yyyy" format.
-	 * @param millis the timestamp in milliseconds.
+	 * @param millis the timestamp in milliseconds since the epoch.
 	 * @return a formatted date string.
 	 */
 	public static String getDateString(long millis)
@@ -209,7 +226,7 @@ public class TimeUtil
 	
 	/**
 	 * Formats a timestamp (in milliseconds) to a string in the "dd/MM/yyyy HH:mm:ss" format.
-	 * @param millis the timestamp in milliseconds.
+	 * @param millis the timestamp in milliseconds since the epoch.
 	 * @return a formatted date-time string.
 	 */
 	public static String getDateTimeString(long millis)

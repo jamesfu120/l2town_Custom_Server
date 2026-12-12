@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00370_AnElderSowsSeeds;
 
@@ -27,7 +31,7 @@ import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
  * An Elder Sows Seeds (370)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00370_AnElderSowsSeeds extends Quest
 {
@@ -66,13 +70,6 @@ public class Q00370_AnElderSowsSeeds extends Quest
 	}
 	
 	@Override
-	public boolean checkPartyMember(Player member, Npc npc)
-	{
-		final QuestState qs = getQuestState(member, false);
-		return ((qs != null) && qs.isStarted());
-	}
-	
-	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
@@ -84,16 +81,16 @@ public class Q00370_AnElderSowsSeeds extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30612-02.htm":
-			case "30612-03.htm":
-			case "30612-06.html":
-			case "30612-07.html":
-			case "30612-09.html":
+			case "sage_kasian_q0370_03.htm":
+			case "sage_kasian_q0370_04.htm":
+			case "sage_kasian_q0370_06.html":
+			case "sage_kasian_q0370_06a.html":
+			case "sage_kasian_q0370_09.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30612-04.htm":
+			case "sage_kasian_q0370_05.htm":
 			{
 				qs.startQuest();
 				htmltext = event;
@@ -105,16 +102,16 @@ public class Q00370_AnElderSowsSeeds extends Quest
 				{
 					if (exchangeChapters(player, false))
 					{
-						htmltext = "30612-08.html";
+						htmltext = "sage_kasian_q0370_08.html";
 					}
 					else
 					{
-						htmltext = "30612-11.html";
+						htmltext = "sage_kasian_q0370_07.html";
 					}
 				}
 				break;
 			}
-			case "30612-10.html":
+			case "sage_kasian_q0370_10.html":
 			{
 				if (qs.isStarted())
 				{
@@ -127,6 +124,47 @@ public class Q00370_AnElderSowsSeeds extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "sage_kasian_q0370_02.htm" : "sage_kasian_q0370_01.html";
+		}
+		else if (qs.isStarted())
+		{
+			htmltext = "sage_kasian_q0370_06.html";
+		}
+		
+		return htmltext;
+	}
+	
+	private boolean exchangeChapters(Player player, boolean takeAllItems)
+	{
+		final long waterChapters = getQuestItemsCount(player, CHAPTER_OF_WATER);
+		final long earthChapters = getQuestItemsCount(player, CHAPTER_OF_EARTH);
+		final long windChapters = getQuestItemsCount(player, CHAPTER_OF_WIND);
+		final long fireChapters = getQuestItemsCount(player, CHAPTER_OF_FIRE);
+		final long minCount = MathUtil.min(waterChapters, earthChapters, windChapters, fireChapters);
+		if (minCount > 0)
+		{
+			giveAdena(player, minCount * 3600, true);
+		}
+		
+		final long countToTake = (takeAllItems ? -1 : minCount);
+		takeItems(player, (int) countToTake, CHAPTER_OF_WATER, CHAPTER_OF_EARTH, CHAPTER_OF_WIND, CHAPTER_OF_FIRE);
+		return (minCount > 0);
+	}
+	
+	@Override
+	public boolean checkPartyMember(Player member, Npc npc)
+	{
+		final QuestState qs = getQuestState(member, false);
+		return ((qs != null) && qs.isStarted());
 	}
 	
 	@Override
@@ -153,39 +191,5 @@ public class Q00370_AnElderSowsSeeds extends Quest
 				giveItemRandomly(qs.getPlayer(), npc, SPELLBOOK_PAGE, 1, 0, MOBS2.get(npcId), true);
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "30612-01.htm" : "30612-05.html";
-		}
-		else if (qs.isStarted())
-		{
-			htmltext = "30612-06.html";
-		}
-		
-		return htmltext;
-	}
-	
-	private boolean exchangeChapters(Player player, boolean takeAllItems)
-	{
-		final long waterChapters = getQuestItemsCount(player, CHAPTER_OF_WATER);
-		final long earthChapters = getQuestItemsCount(player, CHAPTER_OF_EARTH);
-		final long windChapters = getQuestItemsCount(player, CHAPTER_OF_WIND);
-		final long fireChapters = getQuestItemsCount(player, CHAPTER_OF_FIRE);
-		final long minCount = MathUtil.min(waterChapters, earthChapters, windChapters, fireChapters);
-		if (minCount > 0)
-		{
-			giveAdena(player, minCount * 3600, true);
-		}
-		
-		final long countToTake = (takeAllItems ? -1 : minCount);
-		takeItems(player, (int) countToTake, CHAPTER_OF_WATER, CHAPTER_OF_EARTH, CHAPTER_OF_WIND, CHAPTER_OF_FIRE);
-		return (minCount > 0);
 	}
 }

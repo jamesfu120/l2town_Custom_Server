@@ -6,6 +6,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90001" name="Best Dye of INT (INT + 4 MEN - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -13,6 +14,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90002" name="Best Dye of INT (INT + 4 WIT - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -20,6 +22,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90003" name="Best Dye of MEN (MEN + 4 INT - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -27,6 +30,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90004" name="Best Dye of MEN (MEN + 4 WIT - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -34,6 +38,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90005" name="Best Dye of WIT (WIT + 4 INT - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -41,6 +46,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90006" name="Best Dye of WIT (WIT + 4 MEN - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -48,6 +54,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90007" name="Plain Life Stone" additionalName="Event" type="EtcItem">
 		<!-- Use to augment a weapon. Standard mineral formed inside a monster by Physical and Magic hits. Serves as a material for weapon augmentation. Augmentation requires 100 Gemstones (D-grade). -->
@@ -60,6 +67,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90008" name="Remnant Ashes" type="EtcItem">
 		<!-- An item you got from a prisoner of the Dungeon of Abyss. -->
@@ -71,6 +79,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90009" name="Image of Evil" type="EtcItem">
 		<!-- An item you got from an especially dangerous prisoner of the Dungeon of Abyss. -->
@@ -82,6 +91,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90010" name="Key to the West Wing of the Dungeon of Abyss" type="EtcItem">
 		<!-- Key to the door in the West Wing of the Dungeon of Abyss. -->
@@ -91,6 +101,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90011" name="Key to the East Wing of the Dungeon of Abyss" type="EtcItem">
 		<!-- Key to the door in the East Wing of the Dungeon of Abyss. -->
@@ -100,6 +111,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90012" name="Low-grade Life Stone" type="EtcItem">
 		<!-- Use to augment a weapon. Standard mineral formed inside a monster by Physical and Magic hits. Serves as a material for weapon augmentation. Augmentation requires 100 Gemstones (D-grade). -->
@@ -109,6 +121,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90013" name="Mid-grade Life Stone" type="EtcItem">
 		<!-- Use to augment a weapon. Standard mineral formed inside a monster by Physical and Magic hits. Serves as a material for weapon augmentation. Augmentation requires 200 Gemstones (C-grade). -->
@@ -118,6 +131,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90014" name="High-grade Life Stone" type="EtcItem">
 		<!-- Use to augment a weapon. Standard mineral formed inside a monster by Physical and Magic hits. Serves as a material for weapon augmentation. Augmentation requires 200 Gemstones (B-grade). -->
@@ -127,6 +141,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90015" name="Top-grade Life Stone" type="EtcItem">
 		<!-- Use to augment a weapon. Standard mineral formed inside a monster by Physical and Magic hits. Serves as a material for weapon augmentation. Augmentation requires 200 Gemstones (A-grade). -->
@@ -136,6 +151,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90016" name="Shining Life Stone" type="EtcItem">
 		<!-- Use to augment a weapon. Standard mineral formed inside a monster by Physical and Magic hits. Serves as a material for weapon augmentation. Augmentation requires 200 Gemstones (S-grade). -->
@@ -145,6 +161,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90017" name="Weapons Ingredient Box (A-grade)" type="EtcItem">
 		<!-- Double-click to receive one of A-grade Weapon Ingredients. -->
@@ -154,6 +171,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39200" level="1" /> <!-- Weapons Ingredient Box - A-grade -->
 		</skills>
@@ -166,6 +184,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90019" name="Symbol of Monster Arena" type="EtcItem">
 		<!-- A mark granted to those who have showed great valor in the Monster Arena. Can be traded for a special item with Arena Manager Lau. -->
@@ -175,6 +194,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90020" name="Box of Best Dye" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Double-click to obtain 1 random item. -->
@@ -184,6 +204,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39201" level="1" /> <!-- Box of Superior Dye -->
 		</skills>
@@ -305,6 +326,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90029" name="Mid-grade Clasp" type="EtcItem">
 		<!-- A magic clasp which improves Belt's properties. Arena Manager Lau can enhance the Belt. -->
@@ -312,6 +334,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90030" name="High-grade Clasp" type="EtcItem">
 		<!-- A magic clasp which improves Belt's properties. Arena Manager Lau can enhance the Belt. -->
@@ -319,6 +342,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90031" name="Top-grade Clasp" type="EtcItem">
 		<!-- A magic clasp which improves Belt's properties. Arena Manager Lau can enhance the Belt. -->
@@ -326,6 +350,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90032" name="Elixir of Life" type="EtcItem">
 		<!-- Restores a large amount of HP. Cooldown: 3 minutes. -->
@@ -379,6 +404,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39202" level="1" /> <!-- Spellbok Box -->
 		</skills>
@@ -392,6 +418,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39203" level="1" /> <!-- Life Stone Pack -->
 		</skills>
@@ -438,6 +465,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90039" name="Spellbook: Mount Pegasus" type="EtcItem">
 		<!-- Allows you to learn Riding the Pegasus. Required item for level 76 characters who have completed the 3rd class transfer to learn the skill. -->
@@ -447,6 +475,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90040" name="Spellbook: Mount Saber Tooth Cougar" type="EtcItem">
 		<!-- Allows you to learn Mount Saber Tooth Cougar. Required item for level 76 characters who have completed the 3rd class transfer to learn the skill. -->
@@ -456,6 +485,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90041" name="Spellbook: Mount Kukuru" type="EtcItem">
 		<!-- Allows you to learn Mount Kukuru. Required item for level 76 characters who have completed the 3rd class transfer to learn the skill. -->
@@ -465,6 +495,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90042" name="Spellbook: Mount Black Bear" type="EtcItem">
 		<!-- Allows you to learn Mount Black Bear. Required item for level 76 characters who have completed the 3rd class transfer to learn the skill. -->
@@ -474,6 +505,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90043" name="Dark Assassin Transformation Potion" type="EtcItem">
 		<!-- Transforms you into Dark Assassin. <Transformation Effect>. P. Atk. +2%. M. Atk. +2%. P. Def. +2%. M. Def. +2%. P. Accuracy +1. M. Accuracy +1. Max HP +5%. Max MP +5%. Atk. Spd. +3%. Speed +4. M. Critical Rate +1. - Duration: 20 minutes. - Buff remains at death -->
@@ -513,6 +545,7 @@
 		<set name="icon" val="icon.etc_hidden_1st_page_i00" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90046" name="Scroll: Vengeance" type="EtcItem">
 		<!-- Scroll needed to learn Vengeance. -->
@@ -520,6 +553,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90047" name="Scroll: Touch of Life" type="EtcItem">
 		<!-- Scroll needed to learn Touch of Life. -->
@@ -527,6 +561,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90048" name="Scroll: Touch of Death" type="EtcItem">
 		<!-- Scroll needed to learn Touch of Death. -->
@@ -534,6 +569,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90049" name="Scroll: Shield of Faith" type="EtcItem">
 		<!-- Scroll needed to learn Shield of Faith. -->
@@ -541,6 +577,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90050" name="Scroll: Shield of Sacrifice" type="EtcItem">
 		<!-- Scroll needed to learn Shield of Sacrifice. -->
@@ -548,6 +585,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90051" name="Scroll: Insane Crusher" type="EtcItem">
 		<!-- Scroll needed to learn Insane Crusher. -->
@@ -555,6 +593,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90052" name="Scroll: Eva's Protection" type="EtcItem">
 		<!-- Scroll needed to learn Eva's Protection. -->
@@ -562,6 +601,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90053" name="Scroll: Mass Lightning Strike" type="EtcItem">
 		<!-- Scroll needed to learn Mass Lightning Strike. -->
@@ -569,6 +609,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90054" name="Scroll: Clear Movements" type="EtcItem">
 		<!-- Scroll needed to learn Reset Movement. -->
@@ -576,6 +617,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90055" name="Scroll: Critical Wound" type="EtcItem">
 		<!-- Scroll needed to learn Critical Wound. -->
@@ -583,6 +625,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90056" name="Scroll: Focus Power" type="EtcItem">
 		<!-- Scroll needed to learn Focus Power. -->
@@ -590,6 +633,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90057" name="Scroll: Focus Chance" type="EtcItem">
 		<!-- Scroll needed to learn Focus Chance. -->
@@ -597,6 +641,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90058" name="Scroll: Focus Death" type="EtcItem">
 		<!-- Scroll needed to learn Focus Death. -->
@@ -604,6 +649,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90059" name="Scroll: Mirage" type="EtcItem">
 		<!-- Scroll needed to learn Mirage. -->
@@ -611,6 +657,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90060" name="Scroll: Evasion" type="EtcItem">
 		<!-- Scroll needed to learn Evasion. -->
@@ -618,6 +665,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90061" name="Scroll: Counterattack" type="EtcItem">
 		<!-- Scroll needed to learn Counterattack. -->
@@ -625,6 +673,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90062" name="Scroll: Real Target" type="EtcItem">
 		<!-- Scroll needed to learn Real Target. -->
@@ -632,6 +681,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90063" name="Scroll: Death Sting" type="EtcItem">
 		<!-- Scroll needed to learn Death Sting. -->
@@ -639,6 +689,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90064" name="Scroll: Flame Hawk" type="EtcItem">
 		<!-- Scroll needed to learn Flame Hawk. -->
@@ -646,6 +697,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90065" name="Scroll: Arrow Rain" type="EtcItem">
 		<!-- Scroll needed to learn Arrow Rain. -->
@@ -653,6 +705,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90066" name="Scroll: Ghost Piercing" type="EtcItem">
 		<!-- Scroll needed to learn Ghost Piercing. -->
@@ -660,6 +713,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90067" name="Scroll: Sonic Barrier" type="EtcItem">
 		<!-- Scroll needed to learn Sonic Barrier. -->
@@ -667,6 +721,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90068" name="Scroll: Indestructible Sound" type="EtcItem">
 		<!-- Scroll needed to learn Indestructible Sound. -->
@@ -674,6 +729,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90069" name="Scroll: Maximum Sonic Focus" type="EtcItem">
 		<!-- Scroll needed to learn Maximum Sonic Focus. -->
@@ -681,6 +737,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90070" name="Scroll: Force Barrier" type="EtcItem">
 		<!-- Scroll needed to learn Force Barrier. -->
@@ -688,6 +745,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90071" name="Scroll: Rush" type="EtcItem">
 		<!-- Scroll needed to learn Rush. -->
@@ -696,6 +754,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90072" name="Scroll: Maximum Force Focus" type="EtcItem">
 		<!-- Scroll needed to learn Maximum Force Focus. -->
@@ -703,6 +762,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90073" name="Scroll: Destroyer's Roar" type="EtcItem">
 		<!-- Scroll needed to learn Destroyer's Roar. -->
@@ -710,6 +770,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90074" name="Scroll: Over the Body" type="EtcItem">
 		<!-- Scroll needed to learn Over the Body. -->
@@ -717,6 +778,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90075" name="Scroll: Demolition Impact" type="EtcItem">
 		<!-- Scroll needed to learn Demolition Impact. -->
@@ -724,6 +786,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90076" name="Scroll: Stun Blast" type="EtcItem">
 		<!-- Scroll needed to learn Stun Blast. -->
@@ -731,6 +794,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90077" name="Scroll: Spear Howl" type="EtcItem">
 		<!-- Scroll needed to learn Spear Howl. -->
@@ -738,6 +802,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90078" name="Scroll: Armor Crush" type="EtcItem">
 		<!-- Scroll needed to learn Armor Crush. -->
@@ -745,6 +810,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90079" name="Scroll: Spoil Crush" type="EtcItem">
 		<!-- Scroll needed to learn Spoil Crush. -->
@@ -752,6 +818,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90080" name="Scroll: Final Secret" type="EtcItem">
 		<!-- Scroll needed to learn Final Secret. -->
@@ -759,6 +826,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90081" name="Scroll: Arcane Power" type="EtcItem">
 		<!-- Scroll needed to learn Arcane Power. -->
@@ -766,6 +834,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90082" name="Scroll: Fire Vortex Buster" type="EtcItem">
 		<!-- Scroll needed to learn Fire Vortex Buster. -->
@@ -773,6 +842,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90083" name="Scroll: Ice Vortex Crusher" type="EtcItem">
 		<!-- Scroll needed to learn the Ice Vortex Cruster. -->
@@ -780,6 +850,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90084" name="Scroll: Wind Vortex Slug" type="EtcItem">
 		<!-- Scroll needed to learn Wind Vortex Slug. -->
@@ -787,6 +858,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90085" name="Scroll: Arcane Chaos" type="EtcItem">
 		<!-- Scroll needed to learn Arcane Chaos. -->
@@ -794,6 +866,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90086" name="Scroll: Arcane Shield" type="EtcItem">
 		<!-- Scroll needed to learn Arcane Shield. -->
@@ -801,6 +874,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90087" name="Scroll: Curse of Doom" type="EtcItem">
 		<!-- Scroll needed to learn Curse of Doom. -->
@@ -808,6 +882,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90088" name="Scroll: Curse of Abyss" type="EtcItem">
 		<!-- Scroll needed to learn Curse of Abyss. -->
@@ -815,6 +890,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90089" name="Scroll: Vampiric Mist" type="EtcItem">
 		<!-- Scroll needed to learn Vampiric Mist. -->
@@ -822,6 +898,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90090" name="Scroll: Song of Renewal" type="EtcItem">
 		<!-- Scroll needed to learn Song of Renewal. -->
@@ -830,6 +907,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90091" name="Scroll: Champion Song" type="EtcItem">
 		<!-- Scroll needed to learn Champion Song. -->
@@ -838,6 +916,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90092" name="Scroll: Song of Silence" type="EtcItem">
 		<!-- Scroll needed to learn Song of Silence. -->
@@ -846,6 +925,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90093" name="Scroll: Song of Purification" type="EtcItem">
 		<!-- Scroll needed to learn Song of Purification. -->
@@ -854,6 +934,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90094" name="Scroll: Dance of Shadows" type="EtcItem">
 		<!-- Scroll needed to learn Dance of Shadows. -->
@@ -862,6 +943,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90095" name="Scroll: Dance of Siren" type="EtcItem">
 		<!-- Scroll needed to learn Dance of Siren. -->
@@ -870,6 +952,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90096" name="Scroll: Dance of Medusa" type="EtcItem">
 		<!-- Scroll needed to learn Dance of Medusa. -->
@@ -878,6 +961,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90097" name="Scroll: Dance of Berserker" type="EtcItem">
 		<!-- Scroll needed to learn Dance of Berserker. -->
@@ -886,6 +970,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90098" name="Scroll: Prophecy of Fire" type="EtcItem">
 		<!-- Scroll needed to learn Prophecy of Fire. -->
@@ -893,6 +978,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90099" name="Scroll: Block Shield" type="EtcItem">
 		<!-- Scroll needed to learn Block Shield. -->
@@ -900,5 +986,6 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

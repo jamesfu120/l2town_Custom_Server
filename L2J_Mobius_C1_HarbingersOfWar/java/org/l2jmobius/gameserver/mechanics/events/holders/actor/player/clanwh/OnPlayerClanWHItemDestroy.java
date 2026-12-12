@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when an {@code Item} is destroyed within a player's Clan Warehouse.<br>
+ * It allows for custom logic to be executed during the destruction of warehouse contents.
  * @author UnAfraid
  */
 public class OnPlayerClanWHItemDestroy implements IBaseEvent
@@ -32,6 +34,14 @@ public class OnPlayerClanWHItemDestroy implements IBaseEvent
 	private final long _count;
 	private final ItemContainer _container;
 	
+	/**
+	 * This constructor initializes the event for when a clan warehouse item is destroyed.<br>
+	 * It stores all necessary data regarding the player, the item, and its location.
+	 * @param player The {@code Player} who triggered the destruction.
+	 * @param item The specific {@code Item} that was removed from the warehouse.
+	 * @param count The amount of the {@code Item} destroyed.
+	 * @param container The {@code ItemContainer} where the item was located.
+	 */
 	public OnPlayerClanWHItemDestroy(Player player, Item item, long count, ItemContainer container)
 	{
 		_player = player;
@@ -40,26 +50,51 @@ public class OnPlayerClanWHItemDestroy implements IBaseEvent
 		_container = container;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was destroyed.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Returns the number of items destroyed.<br>
+	 * This value is stored in the {@code _count} field.
+	 * @return The total count of the destroyed items as a {@code long}.
+	 */
 	public long getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the {@code ItemContainer} associated with this event.<br>
+	 * This is the container where the item was destroyed.
+	 * @return the {@code ItemContainer} instance.
+	 */
 	public ItemContainer getContainer()
 	{
 		return _container;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

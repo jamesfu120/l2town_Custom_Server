@@ -76,6 +76,11 @@ public class Q10703_BottleOfIstinasSoul extends Quest
 			}
 			case "33293-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

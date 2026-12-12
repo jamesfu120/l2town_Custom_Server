@@ -16,91 +16,131 @@
  */
 package org.l2jmobius.gameserver.entity.instancezone;
 
-import java.io.File;
-import java.io.IOException;
-import java.time.DayOfWeek;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import javax.xml.parsers.DocumentBuilderFactory;
-
-import org.w3c.dom.Document;
-import org.w3c.dom.NamedNodeMap;
-import org.w3c.dom.Node;
-
+import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GeneralConfig;
-import org.l2jmobius.gameserver.data.holders.InstanceReenterTimeHolder;
 import org.l2jmobius.gameserver.data.xml.DoorData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
-import org.l2jmobius.gameserver.entity.WorldRegion;
+import org.l2jmobius.gameserver.entity.WorldObject;
+import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.templates.DoorTemplate;
+import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
+import org.l2jmobius.gameserver.entity.spawns.SpawnGroup;
+import org.l2jmobius.gameserver.entity.spawns.SpawnTemplate;
+import org.l2jmobius.gameserver.interfaces.ILocational;
 import org.l2jmobius.gameserver.managers.InstanceManager;
-import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
+import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
+import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceCreated;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceDestroy;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceEnter;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceLeave;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceStatusChange;
+import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
+import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
+import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Main class for game instances.
- * @author evill33t, GodKratos
+ * A private instance world holding its players, NPCs, doors, spawns and lifecycle timers.
+ * @author malyelfik
  */
 public class Instance
 {
 	private static final Logger LOGGER = Logger.getLogger(Instance.class.getName());
 	
+	// Basic instance parameters
 	private final int _id;
-	private int _templateId = -1;
-	private int _ejectTime = GeneralConfig.EJECT_DEAD_PLAYER_TIME;
-	/** Allow random walk for NPCs, global parameter. */
-	private boolean _allowRandomWalk = true;
-	private final Collection<Integer> _players = ConcurrentHashMap.newKeySet();
-	private final Collection<Npc> _npcs = ConcurrentHashMap.newKeySet();
-	private final Collection<StatSet> _doorTemplates = ConcurrentHashMap.newKeySet();
-	private final Map<Integer, Door> _doors = new ConcurrentHashMap<>();
-	private final Collection<StatSet> _spawnTemplates = ConcurrentHashMap.newKeySet();
-	private Collection<Location> _enterLocations = ConcurrentHashMap.newKeySet();
-	private Location _exitLocation = null;
-	private boolean _allowSummon = true;
-	private long _emptyDestroyTime = -1;
-	private long _lastLeft = -1;
-	private long _instanceStartTime = -1;
-	private long _instanceEndTime = -1;
-	private boolean _isPvP = false;
-	private boolean _showTimer = false;
-	private boolean _isTimerIncrease = true;
-	private String _timerText = "";
+	private final InstanceTemplate _template;
+	private final long _startTime;
+	private long _endTime;
 	
-	// Instance reset data
-	private InstanceReenterType _type = InstanceReenterType.NONE;
-	private final List<InstanceReenterTimeHolder> _resetData = new ArrayList<>();
+	// Advanced instance parameters
+	private final Set<Integer> _allowed = ConcurrentHashMap.newKeySet(); // Player ids which can enter to instance.
+	private final Set<Player> _players = ConcurrentHashMap.newKeySet(); // Players inside instance
+	private final Set<Npc> _npcs = ConcurrentHashMap.newKeySet(); // Spawned NPCs inside instance
+	private final Map<Integer, Door> _doors = new HashMap<>(); // Spawned doors inside instance
+	private final StatSet _parameters = new StatSet();
 	
-	// Instance remove buffs data
-	private InstanceRemoveBuffType _removeBuffType = InstanceRemoveBuffType.NONE;
-	private final List<Integer> _exceptionList = new ArrayList<>();
+	// Timers
+	private final Map<Integer, ScheduledFuture<?>> _ejectDeadTasks = new ConcurrentHashMap<>();
+	private ScheduledFuture<?> _cleanUpTask = null;
+	private ScheduledFuture<?> _emptyDestroyTask = null;
+	private final List<SpawnTemplate> _spawns;
 	
-	protected ScheduledFuture<?> _checkTimeUpTask = null;
-	protected final Map<Integer, ScheduledFuture<?>> _ejectDeadTasks = new ConcurrentHashMap<>();
-	
-	public Instance(int id)
+	/**
+	 * Creates an instance from a template, registers it with the {@code InstanceManager}, spawns doors and default entities, and notifies scripts.
+	 * @param id the unique identifier for this instance
+	 * @param template the {@code InstanceTemplate} used to configure the instance
+	 * @param player the {@code Player} who triggered the creation
+	 */
+	public Instance(int id, InstanceTemplate template, Player player)
 	{
+		// Set basic instance info.
 		_id = id;
-		_instanceStartTime = System.currentTimeMillis();
+		_template = template;
+		_startTime = System.currentTimeMillis();
+		
+		final List<SpawnTemplate> templateSpawns = template.getSpawns();
+		_spawns = new ArrayList<>(templateSpawns.size());
+		
+		// Clone and add the spawn templates.
+		for (SpawnTemplate spawn : templateSpawns)
+		{
+			_spawns.add(spawn.clone());
+		}
+		
+		// Register world to instance manager.
+		InstanceManager.getInstance().register(this);
+		
+		// Set duration, spawns, status, etc..
+		setDuration(_template.getDuration());
+		setStatus(0);
+		spawnDoors();
+		
+		// Initialize instance spawns.
+		for (SpawnTemplate spawnTemplate : _spawns)
+		{
+			if (spawnTemplate.isSpawningByDefault())
+			{
+				spawnTemplate.spawnAll(this);
+			}
+		}
+		
+		// Notify DP scripts
+		if (!isDynamic() && EventDispatcher.getInstance().hasListener(EventType.ON_INSTANCE_CREATED, _template))
+		{
+			EventDispatcher.getInstance().notifyEventAsync(new OnInstanceCreated(this, player), _template);
+		}
 	}
 	
 	/**
-	 * @return the ID of this instance.
+	 * Retrieves the unique id of this instance.
+	 * @return the {@code int} id of the instance
 	 */
 	public int getId()
 	{
@@ -108,306 +148,688 @@ public class Instance
 	}
 	
 	/**
-	 * Get template ID of instance world.
-	 * @return instance template ID
+	 * Retrieves the display name of this instance from its template.
+	 * @return the name as a {@code String}
 	 */
-	public int getTemplateId()
+	public String getName()
 	{
-		return _templateId;
+		return _template.getName();
 	}
 	
 	/**
-	 * @return the eject time
+	 * Indicates whether this instance is dynamic (template id is {@code -1}).
+	 * @return {@code true} if dynamic, {@code false} otherwise
 	 */
-	public int getEjectTime()
+	public boolean isDynamic()
 	{
-		return _ejectTime;
+		return _template.getId() == -1;
 	}
 	
 	/**
-	 * @param ejectTime the player eject time upon death
+	 * Sets or removes a parameter, removing the key when {@code value} is {@code null}.
+	 * @param key the parameter name
+	 * @param value the data to store, or {@code null} to delete the entry
 	 */
-	public void setEjectTime(int ejectTime)
+	public void setParameter(String key, Object value)
 	{
-		_ejectTime = ejectTime;
-	}
-	
-	/**
-	 * @return whether summon friend type skills are allowed for this instance
-	 */
-	public boolean isSummonAllowed()
-	{
-		return _allowSummon;
-	}
-	
-	/**
-	 * Sets the status for the instance for summon friend type skills
-	 * @param value
-	 */
-	public void setAllowSummon(boolean value)
-	{
-		_allowSummon = value;
-	}
-	
-	/**
-	 * Returns true if entire instance is PvP zone
-	 * @return
-	 */
-	public boolean isPvP()
-	{
-		return _isPvP;
-	}
-	
-	/**
-	 * Sets PvP zone status of the instance
-	 * @param value
-	 */
-	public void setPvP(boolean value)
-	{
-		_isPvP = value;
-	}
-	
-	/**
-	 * Set the instance duration task
-	 * @param duration in milliseconds
-	 */
-	public void setDuration(int duration)
-	{
-		if (_checkTimeUpTask != null)
+		if (value == null)
 		{
-			_checkTimeUpTask.cancel(true);
+			_parameters.remove(key);
+		}
+		else
+		{
+			_parameters.set(key, value);
+		}
+	}
+	
+	/**
+	 * Sets a {@code boolean} parameter for this instance.
+	 * @param key the parameter name
+	 * @param value the {@code boolean} value to assign
+	 */
+	public void setParameter(String key, boolean value)
+	{
+		_parameters.set(key, Boolean.valueOf(value));
+	}
+	
+	/**
+	 * Retrieves the parameters of this instance.
+	 * @return a {@code StatSet} of all parameters
+	 */
+	public StatSet getParameters()
+	{
+		return _parameters;
+	}
+	
+	/**
+	 * Retrieves the current status, returning {@code 0} when the status key is absent.
+	 * @return the status as an {@code int}
+	 */
+	public int getStatus()
+	{
+		return _parameters.getInt("INSTANCE_STATUS", 0);
+	}
+	
+	/**
+	 * Checks whether the current status matches the given value.
+	 * @param status the status to check against
+	 * @return {@code true} if the status matches, {@code false} otherwise
+	 */
+	public boolean isStatus(int status)
+	{
+		return getStatus() == status;
+	}
+	
+	/**
+	 * Sets the status parameter and notifies status-change listeners.
+	 * @param value the new status value
+	 */
+	public void setStatus(int value)
+	{
+		_parameters.set("INSTANCE_STATUS", value);
+		
+		if (EventDispatcher.getInstance().hasListener(EventType.ON_INSTANCE_STATUS_CHANGE, _template))
+		{
+			EventDispatcher.getInstance().notifyEventAsync(new OnInstanceStatusChange(this, value), _template);
+		}
+	}
+	
+	/**
+	 * Increments the current status by {@code 1} and applies it.
+	 * @return the updated status as an {@code int}
+	 */
+	public int incStatus()
+	{
+		final int status = getStatus() + 1;
+		setStatus(status);
+		return status;
+	}
+	
+	/**
+	 * Adds a player to the allowed list if not already present.
+	 * @param player the {@code Player} to add
+	 */
+	public void addAllowed(Player player)
+	{
+		final Integer playerId = player.getObjectId();
+		if (!_allowed.contains(playerId))
+		{
+			_allowed.add(playerId);
+		}
+	}
+	
+	/**
+	 * Checks whether a player is allowed in this instance.
+	 * @param player the {@code Player} to check
+	 * @return {@code true} if allowed, {@code false} otherwise
+	 */
+	public boolean isAllowed(Player player)
+	{
+		return _allowed.contains(player.getObjectId());
+	}
+	
+	/**
+	 * Retrieves all allowed players still active in the world.
+	 * @return a {@code List} of valid {@code Player} instances
+	 */
+	public List<Player> getAllowed()
+	{
+		final List<Player> allowed = new ArrayList<>(_allowed.size());
+		for (int playerId : _allowed)
+		{
+			final Player player = World.getPlayer(playerId);
+			if (player != null)
+			{
+				allowed.add(player);
+			}
 		}
 		
-		_checkTimeUpTask = ThreadPool.schedule(new CheckTimeUp(duration), 500);
-		_instanceEndTime = System.currentTimeMillis() + duration + 500;
+		return allowed;
 	}
 	
 	/**
-	 * Set time before empty instance will be removed
-	 * @param time in milliseconds
+	 * Adds a player to this instance and cancels any pending empty-destroy task.
+	 * @param player the {@code Player} to add
 	 */
-	public void setEmptyDestroyTime(long time)
+	public void addPlayer(Player player)
 	{
-		_emptyDestroyTime = time;
-	}
-	
-	/**
-	 * Checks if the player exists within this instance
-	 * @param objectId
-	 * @return true if player exists in instance
-	 */
-	public boolean containsPlayer(int objectId)
-	{
-		return _players.contains(objectId);
-	}
-	
-	/**
-	 * Adds the specified player to the instance
-	 * @param objectId Players object ID
-	 */
-	public void addPlayer(int objectId)
-	{
-		_players.add(objectId);
-	}
-	
-	/**
-	 * Removes the specified player from the instance list.
-	 * @param objectId the player's object Id
-	 */
-	public void removePlayer(Integer objectId)
-	{
-		_players.remove(objectId);
-		if (!_players.isEmpty() || (_emptyDestroyTime < 0))
+		_players.add(player);
+		if (_emptyDestroyTask != null)
 		{
-			return;
-		}
-		
-		_lastLeft = System.currentTimeMillis();
-		setDuration((int) (_instanceEndTime - System.currentTimeMillis() - 500));
-	}
-	
-	public void addNpc(Npc npc)
-	{
-		_npcs.add(npc);
-	}
-	
-	public void removeNpc(Npc npc)
-	{
-		if (npc.getSpawn() != null)
-		{
-			npc.getSpawn().stopRespawn();
-		}
-		
-		_npcs.remove(npc);
-	}
-	
-	/**
-	 * Adds a door into the instance
-	 * @param set - StatSet for initializing door
-	 */
-	public void addDoor(StatSet set)
-	{
-		if (_doorTemplates.contains(set))
-		{
-			LOGGER.warning("Door ID " + set.getInt("DoorId") + " already exists in instance " + _id);
-			return;
-		}
-		
-		_doorTemplates.add(set);
-	}
-	
-	/**
-	 * Spawn doors inside instance world.
-	 */
-	public void spawnDoors()
-	{
-		for (StatSet template : _doorTemplates)
-		{
-			// Create new door instance.
-			final int doorId = template.getInt("DoorId");
-			final StatSet doorTemplate = DoorData.getInstance().getDoorTemplate(doorId);
-			final Door newdoor = new Door(new DoorTemplate(doorTemplate));
-			newdoor.setInstanceId(_id);
-			newdoor.setCurrentHp(newdoor.getMaxHp());
-			newdoor.spawnMe(newdoor.getTemplate().getX(), newdoor.getTemplate().getY(), newdoor.getTemplate().getZ());
-			_doors.put(doorId, newdoor);
+			_emptyDestroyTask.cancel(false);
+			_emptyDestroyTask = null;
 		}
 	}
 	
-	public Collection<Integer> getPlayers()
+	/**
+	 * Removes a player and, when none remain, destroys or schedules destruction of the instance.
+	 * @param player the {@code Player} to remove
+	 */
+	public void removePlayer(Player player)
+	{
+		_players.remove(player);
+		if (_players.isEmpty())
+		{
+			final long emptyTime = _template.getEmptyDestroyTime();
+			if ((_template.getDuration() == 0) || (emptyTime == 0))
+			{
+				destroy();
+			}
+			else if ((emptyTime >= 0) && (_emptyDestroyTask == null))
+			{
+				_emptyDestroyTask = ThreadPool.schedule(this::destroy, emptyTime);
+			}
+		}
+	}
+	
+	/**
+	 * Checks whether a player is currently in this instance.
+	 * @param player the {@code Player} to check
+	 * @return {@code true} if present, {@code false} otherwise
+	 */
+	public boolean containsPlayer(Player player)
+	{
+		return _players.contains(player);
+	}
+	
+	/**
+	 * Retrieves all players currently in this instance.
+	 * @return a {@code Set} of {@code Player}
+	 */
+	public Set<Player> getPlayers()
 	{
 		return _players;
 	}
 	
-	public Collection<Npc> getNpcs()
+	/**
+	 * Retrieves the number of players currently in this instance.
+	 * @return the player count as an {@code int}
+	 */
+	public int getPlayersCount()
 	{
-		return _npcs;
+		return _players.size();
 	}
 	
+	/**
+	 * Retrieves the first player in this instance, or {@code null} if none.
+	 * @return the first {@code Player}, or {@code null}
+	 */
+	public Player getFirstPlayer()
+	{
+		for (Player player : _players)
+		{
+			return player;
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Finds a player in this instance by object id.
+	 * @param id the player object id
+	 * @return the matching {@code Player}, or {@code null} if not found
+	 */
+	public Player getPlayerById(int id)
+	{
+		for (Player player : _players)
+		{
+			if (player.getObjectId() == id)
+			{
+				return player;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Retrieves all players within a 3D radius of the given center.
+	 * @param object the {@code ILocational} center
+	 * @param radius the distance from the center
+	 * @return a {@code List} of {@code Player} within the radius
+	 */
+	public List<Player> getPlayersInsideRadius(ILocational object, int radius)
+	{
+		final List<Player> result = new ArrayList<>();
+		for (Player player : _players)
+		{
+			if (player.isInsideRadius3D(object, radius))
+			{
+				result.add(player);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Spawns every door defined in the template and registers it.
+	 */
+	private void spawnDoors()
+	{
+		for (DoorTemplate template : _template.getDoors().values())
+		{
+			// Create new door instance.
+			_doors.put(template.getId(), DoorData.getInstance().spawnDoor(template, this));
+		}
+	}
+	
+	/**
+	 * Retrieves all doors of this instance.
+	 * @return a {@code Collection} of {@code Door}
+	 */
 	public Collection<Door> getDoors()
 	{
 		return _doors.values();
 	}
 	
+	/**
+	 * Retrieves a door by its id.
+	 * @param id the door id
+	 * @return the matching {@code Door}, or {@code null} if not found
+	 */
 	public Door getDoor(int id)
 	{
 		return _doors.get(id);
 	}
 	
-	public long getInstanceEndTime()
-	{
-		return _instanceEndTime;
-	}
-	
-	public long getInstanceStartTime()
-	{
-		return _instanceStartTime;
-	}
-	
-	public boolean isShowTimer()
-	{
-		return _showTimer;
-	}
-	
-	public boolean isTimerIncrease()
-	{
-		return _isTimerIncrease;
-	}
-	
-	public String getTimerText()
-	{
-		return _timerText;
-	}
-	
 	/**
-	 * @return the spawn location for this instance to be used when enter in instance
+	 * Opens or closes the door with the given id, doing nothing when it is not found.
+	 * @param id the door id
+	 * @param open {@code true} to open, {@code false} to close
 	 */
-	public Collection<Location> getEnterLocs()
+	public void openCloseDoor(int id, boolean open)
 	{
-		return _enterLocations;
-	}
-	
-	/**
-	 * Sets the spawn location for this instance to be used when enter in instance
-	 * @param loc
-	 */
-	public void addEnterLoc(Location loc)
-	{
-		_enterLocations.add(loc);
-	}
-	
-	/**
-	 * @return the spawn location for this instance to be used when leaving the instance
-	 */
-	public Location getExitLoc()
-	{
-		return _exitLocation;
-	}
-	
-	/**
-	 * Sets the spawn location for this instance to be used when leaving the instance
-	 * @param loc
-	 */
-	public void setExitLoc(Location loc)
-	{
-		_exitLocation = loc;
-	}
-	
-	public void removePlayers()
-	{
-		for (Integer objectId : _players)
+		final Door door = _doors.get(id);
+		if (door != null)
 		{
-			final Player player = World.getPlayer(objectId);
-			if ((player != null) && (player.getInstanceId() == _id))
+			if (open)
 			{
-				player.setInstanceId(0);
-				if (_exitLocation != null)
+				if (!door.isOpen())
 				{
-					player.teleToLocation(_exitLocation, true);
+					door.openMe();
 				}
-				else
+			}
+			else if (door.isOpen())
+			{
+				door.closeMe();
+			}
+		}
+	}
+	
+	/**
+	 * Checks whether a spawn group with the given name exists, case-insensitively.
+	 * @param name the spawn group name
+	 * @return {@code true} if found, {@code false} otherwise
+	 */
+	public boolean isSpawnGroupExist(String name)
+	{
+		for (SpawnTemplate spawnTemplate : _spawns)
+		{
+			for (SpawnGroup group : spawnTemplate.getGroups())
+			{
+				if (name.equalsIgnoreCase(group.getName()))
 				{
-					player.teleToLocation(TeleportWhereType.TOWN);
+					return true;
 				}
 			}
 		}
 		
+		return false;
+	}
+	
+	/**
+	 * Retrieves all spawn groups matching the given name.
+	 * @param name the spawn group name
+	 * @return a {@code List} of matching {@code SpawnGroup}, or empty if none
+	 */
+	public List<SpawnGroup> getSpawnGroup(String name)
+	{
+		final List<SpawnGroup> spawns = new ArrayList<>();
+		for (SpawnTemplate spawnTemplate : _spawns)
+		{
+			spawns.addAll(spawnTemplate.getGroupsByName(name));
+		}
+		
+		return spawns;
+	}
+	
+	/**
+	 * Retrieves all NPCs of the named spawn group.
+	 * @param name the spawn group name
+	 * @return a {@code List} of {@code Npc} in that group
+	 */
+	public List<Npc> getNpcsOfGroup(String name)
+	{
+		return getNpcsOfGroup(name, null);
+	}
+	
+	/**
+	 * Retrieves the NPCs of the named spawn group matching the filter.
+	 * @param groupName the spawn group name
+	 * @param filterValue the {@code Predicate} filter; when {@code null}, all non-null NPCs are returned
+	 * @return a {@code List} of matching {@code Npc}
+	 */
+	public List<Npc> getNpcsOfGroup(String groupName, Predicate<Npc> filterValue)
+	{
+		Predicate<Npc> filter = filterValue;
+		if (filter == null)
+		{
+			filter = Objects::nonNull;
+		}
+		
+		final List<Npc> npcs = new ArrayList<>();
+		for (SpawnTemplate spawnTemplate : _spawns)
+		{
+			for (SpawnGroup group : spawnTemplate.getGroupsByName(groupName))
+			{
+				for (NpcSpawnTemplate npcTemplate : group.getSpawns())
+				{
+					for (Npc npc : npcTemplate.getSpawnedNpcs())
+					{
+						if (filter.test(npc))
+						{
+							npcs.add(npc);
+						}
+					}
+				}
+			}
+		}
+		
+		return npcs;
+	}
+	
+	/**
+	 * Retrieves the first NPC of the named spawn group matching the filter.
+	 * @param groupName the spawn group name
+	 * @param filterValue the {@code Predicate} filter; when {@code null}, defaults to a non-null check
+	 * @return the first matching {@code Npc}, or {@code null} if none
+	 */
+	public Npc getNpcOfGroup(String groupName, Predicate<Npc> filterValue)
+	{
+		Predicate<Npc> filter = filterValue;
+		if (filter == null)
+		{
+			filter = Objects::nonNull;
+		}
+		
+		for (SpawnTemplate spawnTemplate : _spawns)
+		{
+			for (SpawnGroup group : spawnTemplate.getGroupsByName(groupName))
+			{
+				for (NpcSpawnTemplate npcTemplate : group.getSpawns())
+				{
+					for (Npc npc : npcTemplate.getSpawnedNpcs())
+					{
+						if (filter.test(npc))
+						{
+							return npc;
+						}
+					}
+				}
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Spawns every NPC of the named spawn group, returning empty when the group is absent.
+	 * @param name the spawn group name
+	 * @return a {@code List} of spawned {@code Npc}
+	 */
+	public List<Npc> spawnGroup(String name)
+	{
+		final List<SpawnGroup> spawns = getSpawnGroup(name);
+		if (spawns == null)
+		{
+			LOGGER.warning("Spawn group " + name + " doesn't exist for instance " + _template.getName() + " (" + _id + ")!");
+			return Collections.emptyList();
+		}
+		
+		final List<Npc> npcs = new ArrayList<>();
+		try
+		{
+			for (SpawnGroup holder : spawns)
+			{
+				holder.spawnAll(this);
+				holder.getSpawns().forEach(spawn -> npcs.addAll(spawn.getSpawnedNpcs()));
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("Unable to spawn group " + name + " inside instance " + _template.getName() + " (" + _id + ")");
+		}
+		
+		return npcs;
+	}
+	
+	/**
+	 * Despawns every entity of the named spawn group, logging a warning when it does not exist.
+	 * @param name the spawn group name
+	 */
+	public void despawnGroup(String name)
+	{
+		final List<SpawnGroup> spawns = getSpawnGroup(name);
+		if (spawns == null)
+		{
+			LOGGER.warning("Spawn group " + name + " doesn't exist for instance " + _template.getName() + " (" + _id + ")!");
+			return;
+		}
+		
+		try
+		{
+			spawns.forEach(SpawnGroup::despawnAll);
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("Unable to spawn group " + name + " inside instance " + _template.getName() + " (" + _id + ")");
+		}
+	}
+	
+	/**
+	 * Retrieves all NPCs currently in this instance.
+	 * @return a {@code Set} of {@code Npc}
+	 */
+	public Set<Npc> getNpcs()
+	{
+		return _npcs;
+	}
+	
+	/**
+	 * Retrieves all NPCs whose id matches one of the given ids.
+	 * @param id the ids to search for
+	 * @return a {@code List} of matching {@code Npc}
+	 */
+	public List<Npc> getNpcs(int... id)
+	{
+		final List<Npc> result = new ArrayList<>();
+		for (Npc npc : _npcs)
+		{
+			if (ArrayUtil.contains(id, npc.getId()))
+			{
+				result.add(npc);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Retrieves all NPCs of the given type, optionally filtered by id.
+	 * @param <T> the {@code Creature} subtype
+	 * @param clazz the class to filter by
+	 * @param ids the ids to retrieve, or none for all of the type
+	 * @return a {@code List} of matching NPCs
+	 */
+	@SafeVarargs
+	@SuppressWarnings("unchecked")
+	public final <T extends Creature> List<T> getNpcs(Class<T> clazz, int... ids)
+	{
+		final List<T> result = new ArrayList<>();
+		for (Npc npc : _npcs)
+		{
+			if (((ids.length == 0) || ArrayUtil.contains(ids, npc.getId())) && clazz.isInstance(npc))
+			{
+				result.add((T) npc);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Retrieves all NPCs whose current HP is above {@code 0}.
+	 * @return a {@code List} of living {@code Npc}
+	 */
+	public List<Npc> getAliveNpcs()
+	{
+		final List<Npc> result = new ArrayList<>();
+		for (Npc npc : _npcs)
+		{
+			if (npc.getCurrentHp() > 0)
+			{
+				result.add(npc);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Retrieves all living NPCs whose id matches one of the given ids.
+	 * @param id the ids to filter by
+	 * @return a {@code List} of matching living {@code Npc}
+	 */
+	public List<Npc> getAliveNpcs(int... id)
+	{
+		final List<Npc> result = new ArrayList<>();
+		for (Npc npc : _npcs)
+		{
+			if ((npc.getCurrentHp() > 0) && ArrayUtil.contains(id, npc.getId()))
+			{
+				result.add(npc);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Retrieves all living NPCs of the given type, optionally filtered by id.
+	 * @param <T> the {@code Creature} subtype
+	 * @param clazz the class to filter by
+	 * @param ids optional ids to include
+	 * @return a {@code List} of matching living NPCs
+	 */
+	@SafeVarargs
+	@SuppressWarnings("unchecked")
+	public final <T extends Creature> List<T> getAliveNpcs(Class<T> clazz, int... ids)
+	{
+		final List<T> result = new ArrayList<>();
+		for (Npc npc : _npcs)
+		{
+			if ((((ids.length == 0) || ArrayUtil.contains(ids, npc.getId())) && (npc.getCurrentHp() > 0)) && clazz.isInstance(npc))
+			{
+				result.add((T) npc);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Counts the NPCs whose current HP is above {@code 0}.
+	 * @return the count of living NPCs
+	 */
+	public int getAliveNpcCount()
+	{
+		int count = 0;
+		for (Npc npc : _npcs)
+		{
+			if (npc.getCurrentHp() > 0)
+			{
+				count++;
+			}
+		}
+		
+		return count;
+	}
+	
+	/**
+	 * Counts the living NPCs whose id matches one of the given ids.
+	 * @param id the ids to check
+	 * @return the count of matching living NPCs
+	 */
+	public int getAliveNpcCount(int... id)
+	{
+		int count = 0;
+		for (Npc npc : _npcs)
+		{
+			if ((npc.getCurrentHp() > 0) && ArrayUtil.contains(id, npc.getId()))
+			{
+				count++;
+			}
+		}
+		
+		return count;
+	}
+	
+	/**
+	 * Retrieves an NPC in this instance by its id.
+	 * @param id the NPC object id
+	 * @return the matching {@code Npc}, or {@code null} if not found
+	 */
+	public Npc getNpc(int id)
+	{
+		for (Npc npc : _npcs)
+		{
+			if (npc.getId() == id)
+			{
+				return npc;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Adds an NPC to this instance.
+	 * @param npc the {@code Npc} to add
+	 */
+	public void addNpc(Npc npc)
+	{
+		_npcs.add(npc);
+	}
+	
+	/**
+	 * Removes an NPC from this instance.
+	 * @param npc the {@code Npc} to remove
+	 */
+	public void removeNpc(Npc npc)
+	{
+		_npcs.remove(npc);
+	}
+	
+	/**
+	 * Ejects every player and clears the player collection.
+	 */
+	private void removePlayers()
+	{
+		_players.forEach(this::ejectPlayer);
 		_players.clear();
 	}
 	
-	public void removeNpcs()
-	{
-		for (Npc mob : _npcs)
-		{
-			if (mob != null)
-			{
-				if (mob.getSpawn() != null)
-				{
-					mob.getSpawn().stopRespawn();
-				}
-				
-				mob.deleteMe();
-			}
-		}
-		
-		_npcs.clear();
-	}
-	
-	public void removeDoors()
+	/**
+	 * Decays every door and clears the door collection.
+	 */
+	private void removeDoors()
 	{
 		for (Door door : _doors.values())
 		{
 			if (door != null)
 			{
-				final WorldRegion region = door.getWorldRegion();
 				door.decayMe();
-				
-				if (region != null)
-				{
-					region.removeVisibleObject(door);
-				}
-				
-				World.removeObject(door);
 			}
 		}
 		
@@ -415,483 +837,313 @@ public class Instance
 	}
 	
 	/**
-	 * Spawns group of instance NPCs
-	 * @param groupName - name of group from XML definition to spawn
-	 * @return list of spawned NPCs
+	 * Despawns all spawn templates, stops every NPC respawn, deletes the NPCs and clears the collection.
 	 */
-	public List<Npc> spawnGroup(String groupName)
+	public void removeNpcs()
 	{
-		final List<Npc> spawnedNpcs = new ArrayList<>();
-		for (StatSet set : _spawnTemplates)
+		_spawns.forEach(SpawnTemplate::despawnAll);
+		for (Npc npc : _npcs)
 		{
-			if (set.getString("spawnGroup").equals(groupName))
+			// A script built spawn is not one of the templates, so deleting the npc would only have it come back.
+			final Spawn spawn = npc.getSpawn();
+			if (spawn != null)
 			{
-				try
-				{
-					final Spawn spawnDat = new Spawn(set.getInt("npcId"));
-					spawnDat.setXYZ(set.getInt("x"), set.getInt("y"), set.getInt("z"));
-					spawnDat.setAmount(1);
-					spawnDat.setHeading(set.getInt("heading"));
-					spawnDat.setRespawnDelay(set.getInt("respawn"), set.getInt("respawnRandom"));
-					spawnDat.setInstanceId(_id);
-					spawnDat.setRandomWalking(set.getBoolean("allowRandomWalk"));
-					final Npc spawned = spawnDat.doSpawn(false);
-					if ((set.getInt("delay") >= 0) && spawned.isAttackable())
-					{
-						spawned.asAttackable().setOnKillDelay(set.getInt("delay"));
-					}
-					
-					if (set.getInt("respawn") == 0)
-					{
-						spawnDat.stopRespawn();
-					}
-					else
-					{
-						spawnDat.startRespawn();
-					}
-					
-					spawnedNpcs.add(spawned);
-				}
-				catch (Exception e)
-				{
-					LOGGER.warning("Problem with Instance: " + e.toString());
-				}
+				spawn.stopRespawn();
 			}
+			
+			npc.deleteMe();
 		}
 		
-		return spawnedNpcs;
+		_npcs.clear();
 	}
 	
-	public void loadInstanceTemplate(int templateId)
+	/**
+	 * Sets the remaining lifetime, scheduling cleanup or destroying immediately; a negative value never ends.
+	 * @param minutes the minutes before the instance is destroyed
+	 */
+	public void setDuration(int minutes)
 	{
-		// TODO: Cache templates.
-		Document document = null;
-		final File xml = new File("." + File.separator + "data" + File.separator + "instances" + File.separator + InstanceManager.getInstance().getInstanceTemplateFileName(templateId));
-		try
+		// Instance never ends
+		if (minutes < 0)
 		{
-			final DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-			factory.setValidating(false);
-			factory.setIgnoringComments(true);
-			document = factory.newDocumentBuilder().parse(xml);
-			for (Node n = document.getFirstChild(); n != null; n = n.getNextSibling())
+			_endTime = -1;
+			return;
+		}
+		
+		// Stop running tasks
+		final long millis = TimeUnit.MINUTES.toMillis(minutes);
+		if (_cleanUpTask != null)
+		{
+			_cleanUpTask.cancel(true);
+			_cleanUpTask = null;
+		}
+		
+		if ((_emptyDestroyTask != null) && (millis < _emptyDestroyTask.getDelay(TimeUnit.MILLISECONDS)))
+		{
+			_emptyDestroyTask.cancel(true);
+			_emptyDestroyTask = null;
+		}
+		
+		// Set new cleanup task.
+		_endTime = System.currentTimeMillis() + millis;
+		if (minutes < 1) // Destroy instance
+		{
+			destroy();
+		}
+		else
+		{
+			sendWorldDestroyMessage(minutes);
+			if (minutes <= 5) // Message 1 minute before destroy
 			{
-				if ("instance".equalsIgnoreCase(n.getNodeName()))
-				{
-					parseInstance(n);
-				}
+				_cleanUpTask = ThreadPool.schedule(this::cleanUp, millis - 60000);
 			}
-		}
-		catch (IOException e)
-		{
-			LOGGER.log(Level.WARNING, "Instance: can not find " + xml.getAbsolutePath() + " ! " + e.getMessage(), e);
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, "Instance: error while loading " + xml.getAbsolutePath() + " ! " + e.getMessage(), e);
-		}
-	}
-	
-	private void parseInstance(Node node) throws Exception
-	{
-		Node n = node;
-		_templateId = Integer.parseInt(n.getAttributes().getNamedItem("id").getNodeValue());
-		Node a = n.getAttributes().getNamedItem("ejectTime");
-		if (a != null)
-		{
-			_ejectTime = 1000 * Integer.parseInt(a.getNodeValue());
-		}
-		
-		a = n.getAttributes().getNamedItem("allowRandomWalk");
-		if (a != null)
-		{
-			_allowRandomWalk = Boolean.parseBoolean(a.getNodeValue());
-		}
-		
-		for (n = n.getFirstChild(); n != null; n = n.getNextSibling())
-		{
-			switch (n.getNodeName().toLowerCase())
+			else // Message 5 minutes before destroy
 			{
-				case "activitytime":
-				{
-					a = n.getAttributes().getNamedItem("val");
-					if (a != null)
-					{
-						_checkTimeUpTask = ThreadPool.schedule(new CheckTimeUp(Integer.parseInt(a.getNodeValue()) * 60000), 15000);
-						_instanceEndTime = System.currentTimeMillis() + (Long.parseLong(a.getNodeValue()) * 60000) + 15000;
-					}
-					break;
-				}
-				case "allowsummon":
-				{
-					a = n.getAttributes().getNamedItem("val");
-					if (a != null)
-					{
-						setAllowSummon(Boolean.parseBoolean(a.getNodeValue()));
-					}
-					break;
-				}
-				case "emptydestroytime":
-				{
-					a = n.getAttributes().getNamedItem("val");
-					if (a != null)
-					{
-						_emptyDestroyTime = Long.parseLong(a.getNodeValue()) * 1000;
-					}
-					break;
-				}
-				case "showtimer":
-				{
-					a = n.getAttributes().getNamedItem("val");
-					if (a != null)
-					{
-						_showTimer = Boolean.parseBoolean(a.getNodeValue());
-					}
-					
-					a = n.getAttributes().getNamedItem("increase");
-					if (a != null)
-					{
-						_isTimerIncrease = Boolean.parseBoolean(a.getNodeValue());
-					}
-					
-					a = n.getAttributes().getNamedItem("text");
-					if (a != null)
-					{
-						_timerText = a.getNodeValue();
-					}
-					break;
-				}
-				case "pvpinstance":
-				{
-					a = n.getAttributes().getNamedItem("val");
-					if (a != null)
-					{
-						setPvP(Boolean.parseBoolean(a.getNodeValue()));
-					}
-					break;
-				}
-				case "doorlist":
-				{
-					for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
-					{
-						int doorId = 0;
-						if ("door".equalsIgnoreCase(d.getNodeName()))
-						{
-							doorId = Integer.parseInt(d.getAttributes().getNamedItem("id").getNodeValue());
-							final StatSet set = new StatSet();
-							set.set("DoorId", doorId);
-							for (Node bean = d.getFirstChild(); bean != null; bean = bean.getNextSibling())
-							{
-								if ("set".equalsIgnoreCase(bean.getNodeName()))
-								{
-									final NamedNodeMap attrs = bean.getAttributes();
-									final String setname = attrs.getNamedItem("name").getNodeValue();
-									final String value = attrs.getNamedItem("val").getNodeValue();
-									set.set(setname, value);
-								}
-							}
-							
-							addDoor(set);
-						}
-					}
-					break;
-				}
-				case "spawnlist":
-				{
-					for (Node group = n.getFirstChild(); group != null; group = group.getNextSibling())
-					{
-						if ("group".equalsIgnoreCase(group.getNodeName()))
-						{
-							final String spawnGroup = group.getAttributes().getNamedItem("name").getNodeValue();
-							for (Node d = group.getFirstChild(); d != null; d = d.getNextSibling())
-							{
-								int npcId = 0;
-								int x = 0;
-								int y = 0;
-								int z = 0;
-								int heading = 0;
-								int respawn = 0;
-								int respawnRandom = 0;
-								int delay = -1;
-								Boolean allowRandomWalk = null;
-								if ("npc".equalsIgnoreCase(d.getNodeName()))
-								{
-									npcId = Integer.parseInt(d.getAttributes().getNamedItem("id").getNodeValue());
-									x = Integer.parseInt(d.getAttributes().getNamedItem("x").getNodeValue());
-									y = Integer.parseInt(d.getAttributes().getNamedItem("y").getNodeValue());
-									z = Integer.parseInt(d.getAttributes().getNamedItem("z").getNodeValue());
-									if (d.getAttributes().getNamedItem("heading") != null)
-									{
-										heading = Integer.parseInt(d.getAttributes().getNamedItem("heading").getNodeValue());
-									}
-									
-									if (d.getAttributes().getNamedItem("respawn") != null)
-									{
-										respawn = Integer.parseInt(d.getAttributes().getNamedItem("respawn").getNodeValue());
-									}
-									
-									if (d.getAttributes().getNamedItem("onKillDelay") != null)
-									{
-										delay = Integer.parseInt(d.getAttributes().getNamedItem("onKillDelay").getNodeValue());
-									}
-									
-									if (d.getAttributes().getNamedItem("respawnRandom") != null)
-									{
-										respawnRandom = Integer.parseInt(d.getAttributes().getNamedItem("respawnRandom").getNodeValue());
-									}
-									
-									if (d.getAttributes().getNamedItem("allowRandomWalk") != null)
-									{
-										allowRandomWalk = Boolean.parseBoolean(d.getAttributes().getNamedItem("allowRandomWalk").getNodeValue());
-									}
-									
-									final StatSet spawnSet = new StatSet();
-									spawnSet.set("spawnGroup", spawnGroup);
-									spawnSet.set("npcId", npcId);
-									spawnSet.set("x", x);
-									spawnSet.set("y", y);
-									spawnSet.set("z", z);
-									spawnSet.set("heading", heading);
-									spawnSet.set("delay", delay);
-									spawnSet.set("respawn", respawn);
-									spawnSet.set("respawnRandom", respawnRandom);
-									if (allowRandomWalk == null)
-									{
-										spawnSet.set("allowRandomWalk", !_allowRandomWalk);
-									}
-									else
-									{
-										spawnSet.set("allowRandomWalk", !allowRandomWalk);
-									}
-									
-									_spawnTemplates.add(spawnSet);
-								}
-							}
-						}
-					}
-					break;
-				}
-				case "exitpoint":
-				{
-					final int x = Integer.parseInt(n.getAttributes().getNamedItem("x").getNodeValue());
-					final int y = Integer.parseInt(n.getAttributes().getNamedItem("y").getNodeValue());
-					final int z = Integer.parseInt(n.getAttributes().getNamedItem("z").getNodeValue());
-					_exitLocation = new Location(x, y, z);
-					break;
-				}
-				case "spawnpoints":
-				{
-					_enterLocations = new ArrayList<>();
-					for (Node loc = n.getFirstChild(); loc != null; loc = loc.getNextSibling())
-					{
-						if (loc.getNodeName().equals("Location"))
-						{
-							try
-							{
-								final int x = Integer.parseInt(loc.getAttributes().getNamedItem("x").getNodeValue());
-								final int y = Integer.parseInt(loc.getAttributes().getNamedItem("y").getNodeValue());
-								final int z = Integer.parseInt(loc.getAttributes().getNamedItem("z").getNodeValue());
-								_enterLocations.add(new Location(x, y, z));
-							}
-							catch (Exception e)
-							{
-								LOGGER.log(Level.WARNING, "Error parsing instance xml: " + e.getMessage(), e);
-							}
-						}
-					}
-					break;
-				}
-				case "reenter":
-				{
-					a = n.getAttributes().getNamedItem("additionStyle");
-					if (a != null)
-					{
-						_type = InstanceReenterType.valueOf(a.getNodeValue());
-					}
-					
-					for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
-					{
-						long time = -1;
-						DayOfWeek day = null;
-						int hour = -1;
-						int minute = -1;
-						if ("reset".equalsIgnoreCase(d.getNodeName()))
-						{
-							a = d.getAttributes().getNamedItem("time");
-							if (a != null)
-							{
-								time = Long.parseLong(a.getNodeValue());
-								if (time > 0)
-								{
-									_resetData.add(new InstanceReenterTimeHolder(time));
-									break;
-								}
-							}
-							else if (time == -1)
-							{
-								a = d.getAttributes().getNamedItem("day");
-								if (a != null)
-								{
-									day = DayOfWeek.valueOf(a.getNodeValue().toUpperCase());
-								}
-								
-								a = d.getAttributes().getNamedItem("hour");
-								if (a != null)
-								{
-									hour = Integer.parseInt(a.getNodeValue());
-								}
-								
-								a = d.getAttributes().getNamedItem("minute");
-								if (a != null)
-								{
-									minute = Integer.parseInt(a.getNodeValue());
-								}
-								
-								_resetData.add(new InstanceReenterTimeHolder(day, hour, minute));
-							}
-						}
-					}
-					break;
-				}
-				case "removebuffs":
-				{
-					a = n.getAttributes().getNamedItem("type");
-					if (a != null)
-					{
-						_removeBuffType = InstanceRemoveBuffType.valueOf(a.getNodeValue().toUpperCase());
-					}
-					
-					for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
-					{
-						if ("skill".equalsIgnoreCase(d.getNodeName()))
-						{
-							a = d.getAttributes().getNamedItem("id");
-							if (a != null)
-							{
-								_exceptionList.add(Integer.parseInt(a.getNodeValue()));
-							}
-						}
-					}
-					break;
-				}
+				_cleanUpTask = ThreadPool.schedule(this::cleanUp, millis - (5 * 60000));
 			}
 		}
 	}
 	
-	protected void doCheckTimeUp(int value)
+	/**
+	 * Shuts down the instance, cancelling tasks, removing players, doors and NPCs, and unregistering it.
+	 */
+	public synchronized void destroy()
 	{
-		CreatureSay cs = null;
-		int timeLeft;
-		int interval;
-		int remaining = value;
-		if (_players.isEmpty() && (_emptyDestroyTime == 0))
+		if (_cleanUpTask != null)
 		{
-			remaining = 0;
-			interval = 500;
+			_cleanUpTask.cancel(false);
+			_cleanUpTask = null;
 		}
-		else if (_players.isEmpty() && (_emptyDestroyTime > 0))
+		
+		if (_emptyDestroyTask != null)
 		{
-			final Long emptyTimeLeft = (_lastLeft + _emptyDestroyTime) - System.currentTimeMillis();
-			if (emptyTimeLeft <= 0)
+			_emptyDestroyTask.cancel(false);
+			_emptyDestroyTask = null;
+		}
+		
+		_ejectDeadTasks.values().forEach(t -> t.cancel(true));
+		_ejectDeadTasks.clear();
+		
+		// Notify DP scripts
+		if (!isDynamic() && EventDispatcher.getInstance().hasListener(EventType.ON_INSTANCE_DESTROY, _template))
+		{
+			EventDispatcher.getInstance().notifyEvent(new OnInstanceDestroy(this), _template);
+		}
+		
+		// Set reenter time when empty time is positive and reenter type is ON_FINISH.
+		if ((_template.getEmptyDestroyTime() > 0) && (_template.getReenterType() == InstanceReenterType.ON_FINISH))
+		{
+			setReenterTime();
+		}
+		
+		removePlayers();
+		removeDoors();
+		removeNpcs();
+		
+		InstanceManager.getInstance().unregister(getId());
+	}
+	
+	/**
+	 * Ejects a player to the template exit location, or to a town when none is defined.
+	 * @param player the {@code Player} to remove
+	 */
+	public void ejectPlayer(Player player)
+	{
+		final Instance world = player.getInstanceWorld();
+		if ((world != null) && world.equals(this))
+		{
+			final Location loc = _template.getExitLocation(player);
+			if (loc != null)
 			{
-				interval = 0;
-				remaining = 0;
-			}
-			else if ((remaining > 300000) && (emptyTimeLeft > 300000))
-			{
-				interval = 300000;
-				remaining -= 300000;
-			}
-			else if ((remaining > 60000) && (emptyTimeLeft > 60000))
-			{
-				interval = 60000;
-				remaining -= 60000;
-			}
-			else if ((remaining > 30000) && (emptyTimeLeft > 30000))
-			{
-				interval = 30000;
-				remaining -= 30000;
+				player.teleToLocation(loc, null);
 			}
 			else
 			{
-				interval = 10000;
-				remaining -= 10000;
+				player.teleToLocation(TeleportWhereType.TOWN, null);
 			}
-		}
-		else if (remaining > 300000)
-		{
-			timeLeft = remaining / 60000;
-			interval = 300000;
-			for (Integer playerId : _players)
-			{
-				final Player player = World.getPlayer(playerId);
-				if ((player != null) && player.isOnline() && (player.getInstanceId() == _id))
-				{
-					player.sendMessage("This dungeon will expire in " + timeLeft + " minute(s). You will be forced out of the dungeon when the time expires.");
-				}
-			}
-			remaining -= 300000;
-		}
-		else if (remaining > 60000)
-		{
-			timeLeft = remaining / 60000;
-			interval = 60000;
-			for (Integer playerId : _players)
-			{
-				final Player player = World.getPlayer(playerId);
-				if ((player != null) && player.isOnline() && (player.getInstanceId() == _id))
-				{
-					player.sendMessage("This dungeon will expire in " + timeLeft + " minute(s). You will be forced out of the dungeon when the time expires.");
-				}
-			}
-			remaining -= 60000;
-		}
-		else if (remaining > 30000)
-		{
-			timeLeft = remaining / 1000;
-			interval = 30000;
-			cs = new CreatureSay(null, ChatType.ALLIANCE, "Notice", timeLeft + " seconds left.");
-			remaining -= 30000;
-		}
-		else
-		{
-			timeLeft = remaining / 1000;
-			interval = 10000;
-			cs = new CreatureSay(null, ChatType.ALLIANCE, "Notice", timeLeft + " seconds left.");
-			remaining -= 10000;
-		}
-		
-		if (cs != null)
-		{
-			for (Integer objectId : _players)
-			{
-				final Player player = World.getPlayer(objectId);
-				if ((player != null) && (player.getInstanceId() == _id))
-				{
-					player.sendPacket(cs);
-				}
-			}
-		}
-		
-		cancelTimer();
-		if (remaining >= 10000)
-		{
-			_checkTimeUpTask = ThreadPool.schedule(new CheckTimeUp(remaining), interval);
-		}
-		else
-		{
-			_checkTimeUpTask = ThreadPool.schedule(new TimeUp(), interval);
 		}
 	}
 	
-	public void cancelTimer()
+	/**
+	 * Sends the given packets to every player in this instance.
+	 * @param packets the {@code ServerPacket} objects to send
+	 */
+	public void broadcastPacket(ServerPacket... packets)
 	{
-		if (_checkTimeUpTask != null)
+		for (Player player : _players)
 		{
-			_checkTimeUpTask.cancel(true);
+			for (ServerPacket packet : packets)
+			{
+				player.sendPacket(packet);
+			}
 		}
 	}
 	
-	public void cancelEjectDeadPlayer(Player player)
+	/**
+	 * Retrieves the creation time of this instance.
+	 * @return the start time as a {@code long}
+	 */
+	public long getStartTime()
+	{
+		return _startTime;
+	}
+	
+	/**
+	 * Retrieves the time elapsed since this instance was created.
+	 * @return the elapsed time in milliseconds
+	 */
+	public long getElapsedTime()
+	{
+		return System.currentTimeMillis() - _startTime;
+	}
+	
+	/**
+	 * Retrieves the time remaining until expiry, or {@code -1} when it has no end time.
+	 * @return the remaining time in milliseconds, or {@code -1}
+	 */
+	public long getRemainingTime()
+	{
+		return (_endTime == -1) ? -1 : (_endTime - System.currentTimeMillis());
+	}
+	
+	/**
+	 * Retrieves the end time of this instance.
+	 * @return the end time as a {@code long}
+	 */
+	public long getEndTime()
+	{
+		return _endTime;
+	}
+	
+	/**
+	 * Sets the re-entry time using the value from the template.
+	 */
+	public void setReenterTime()
+	{
+		setReenterTime(_template.calculateReenterTime());
+	}
+	
+	/**
+	 * Persists and applies the re-entry restriction and notifies allowed players.
+	 * @param time the timestamp when re-entry is allowed
+	 */
+	public void setReenterTime(long time)
+	{
+		// Cannot store reenter data for instance without template id.
+		final int templateId = _template.getId();
+		if ((templateId == -1) && (time > 0))
+		{
+			return;
+		}
+		
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("INSERT IGNORE INTO character_instance_time (charId,instanceId,time) VALUES (?,?,?)"))
+		{
+			// Save to database
+			for (Integer playerId : _allowed)
+			{
+				ps.setInt(1, playerId);
+				ps.setInt(2, templateId);
+				ps.setLong(3, time);
+				ps.addBatch();
+			}
+			
+			ps.executeBatch();
+			
+			// Save to memory and send message to player.
+			final int templateIdLocal = getTemplateId();
+			final String instanceName = _template.getName();
+			String msg = "Instant zone: $s1's entry has been restricted. You can check the next possible entry time by using the command '/instancezone.'";
+			if ((instanceName != null) && !instanceName.isEmpty())
+			{
+				msg = msg.replace("$s1", instanceName);
+			}
+			else
+			{
+				msg = msg.replace(" $s1's", "");
+			}
+			
+			final String sendMessage = msg;
+			_allowed.forEach(playerId ->
+			{
+				InstanceManager.getInstance().setReenterPenalty(playerId, templateIdLocal, time);
+				final Player player = World.getPlayer(playerId);
+				if ((player != null) && player.isOnline())
+				{
+					player.sendMessage(sendMessage);
+				}
+			});
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "Could not insert character instance reenter data: ", e);
+		}
+	}
+	
+	/**
+	 * Finishes the instance after the configured delay.
+	 */
+	public void finishInstance()
+	{
+		finishInstance(GeneralConfig.INSTANCE_FINISH_TIME);
+	}
+	
+	/**
+	 * Finishes the instance, updating re-entry time when required and setting the new duration.
+	 * @param delay the new duration to set
+	 */
+	public void finishInstance(int delay)
+	{
+		// Set re-enter for players.
+		if (_template.getReenterType() == InstanceReenterType.ON_FINISH)
+		{
+			setReenterTime();
+		}
+		
+		// Change instance duration
+		setDuration(delay);
+	}
+	
+	// ---------------------------------------------
+	// Listeners
+	// ---------------------------------------------
+	/**
+	 * Handles a player death, scheduling an ejection task when configured and the player is not on an event.
+	 * @param player the {@code Player} who died
+	 */
+	public void onDeath(Player player)
+	{
+		if (player.isOnEvent())
+		{
+			return;
+		}
+		
+		final int ejectTime = _template.getEjectTime();
+		if (ejectTime > 0)
+		{
+			// Send message
+			player.sendMessage("If you are not resurrected within " + ejectTime + " minutes, you will be expelled from the instance zone.");
+			
+			// Start eject task
+			final ScheduledFuture<?> oldTAsk = _ejectDeadTasks.put(player.getObjectId(), ThreadPool.schedule(() ->
+			{
+				if (player.isDead())
+				{
+					ejectPlayer(player.asPlayer());
+				}
+			}, ejectTime * 60 * 1000)); // Minutes to milliseconds.
+			if (oldTAsk != null)
+			{
+				oldTAsk.cancel(true);
+			}
+		}
+	}
+	
+	/**
+	 * Cancels and removes the scheduled ejection task for the given player.
+	 * @param player the {@code Player} whose ejection task is stopped
+	 */
+	public void doRevive(Player player)
 	{
 		final ScheduledFuture<?> task = _ejectDeadTasks.remove(player.getObjectId());
 		if (task != null)
@@ -901,87 +1153,277 @@ public class Instance
 	}
 	
 	/**
-	 * This method is called when player dies inside instance.
-	 * @param player
+	 * Handles a world object entering or leaving, managing registration, buffs, return location, NPC spawning and events.
+	 * @param object the {@code WorldObject} changing state
+	 * @param enter {@code true} if entering, {@code false} if leaving
 	 */
-	public void notifyDeath(Player player)
+	public void onInstanceChange(WorldObject object, boolean enter)
 	{
-		if (!player.isOnEvent() && (_ejectTime > 0))
+		if (object.isPlayer())
 		{
-			// Proper system message doesn't exist in epilogue client.
-			player.sendMessage("If you are not resurrected within " + (_ejectTime / 1000 / 60) + " minutes, you will be expelled from the instance zone.");
-			
-			// Start eject task
-			_ejectDeadTasks.put(player.getObjectId(), ThreadPool.schedule(() ->
+			final Player player = object.asPlayer();
+			if (enter)
 			{
-				if (player.isDead() && (player.getInstanceId() == _id))
+				addPlayer(player);
+				
+				// Cancel _emptyDestroyTask when remaining time is bigger than empty time.
+				final long emptyTime = _template.getEmptyDestroyTime();
+				if ((_emptyDestroyTask != null) && (emptyTime > 0) && (getRemainingTime() > emptyTime))
 				{
-					player.setInstanceId(0);
-					if (_exitLocation != null)
-					{
-						player.teleToLocation(_exitLocation, true);
-					}
-					else
-					{
-						player.teleToLocation(TeleportWhereType.TOWN);
-					}
+					_emptyDestroyTask.cancel(false);
+					_emptyDestroyTask = null;
 				}
-			}, _ejectTime));
+				
+				// Set origin return location if enabled.
+				if (_template.getExitLocationType() == InstanceTeleportType.ORIGIN)
+				{
+					player.getVariables().set(PlayerVariables.INSTANCE_ORIGIN, player.getX() + ";" + player.getY() + ";" + player.getZ());
+				}
+				
+				// Remove player buffs
+				if (_template.isRemoveBuffEnabled())
+				{
+					_template.removePlayerBuff(player);
+				}
+				
+				// Notify DP scripts
+				if (!isDynamic() && EventDispatcher.getInstance().hasListener(EventType.ON_INSTANCE_ENTER, _template))
+				{
+					EventDispatcher.getInstance().notifyEventAsync(new OnInstanceEnter(player, this), _template);
+				}
+			}
+			else
+			{
+				removePlayer(player);
+				
+				// Notify DP scripts
+				if (!isDynamic() && EventDispatcher.getInstance().hasListener(EventType.ON_INSTANCE_LEAVE, _template))
+				{
+					EventDispatcher.getInstance().notifyEventAsync(new OnInstanceLeave(player, this), _template);
+				}
+			}
+		}
+		else if (object.isNpc())
+		{
+			final Npc npc = object.asNpc();
+			if (enter)
+			{
+				addNpc(npc);
+			}
+			else
+			{
+				final Spawn npcSpawn = npc.getSpawn();
+				if (npcSpawn != null)
+				{
+					npcSpawn.stopRespawn();
+				}
+				
+				removeNpc(npc);
+			}
 		}
 	}
 	
-	public class CheckTimeUp implements Runnable
+	/**
+	 * Handles a player logout, removing them and marking for restore or moving them and any pet to the exit location.
+	 * @param player the {@code Player} logging out
+	 */
+	public void onPlayerLogout(Player player)
 	{
-		private final int _remaining;
-		
-		public CheckTimeUp(int remaining)
+		removePlayer(player);
+		if (GeneralConfig.RESTORE_PLAYER_INSTANCE)
 		{
-			_remaining = remaining;
+			player.getVariables().set(PlayerVariables.INSTANCE_RESTORE, _id);
 		}
-		
-		@Override
-		public void run()
+		else
 		{
-			doCheckTimeUp(_remaining);
+			final Location loc = getExitLocation(player);
+			if (loc != null)
+			{
+				player.setLocationInvisible(loc);
+				
+				// If player has death pet, put him out of instance world.
+				final Summon pet = player.getPet();
+				if (pet != null)
+				{
+					pet.teleToLocation(loc, true);
+				}
+			}
 		}
 	}
 	
-	public class TimeUp implements Runnable
+	// ----------------------------------------------
+	// Template methods
+	// ----------------------------------------------
+	/**
+	 * Retrieves the parameters defined in the template.
+	 * @return the template {@code StatSet}
+	 */
+	public StatSet getTemplateParameters()
 	{
-		@Override
-		public void run()
-		{
-			InstanceManager.getInstance().destroyInstance(getId());
-		}
+		return _template.getParameters();
 	}
 	
+	/**
+	 * Retrieves the id of the template for this instance.
+	 * @return the template id as an {@code int}
+	 */
+	public int getTemplateId()
+	{
+		return _template.getId();
+	}
+	
+	/**
+	 * Retrieves the re-entry type from the template.
+	 * @return the {@code InstanceReenterType}
+	 */
 	public InstanceReenterType getReenterType()
 	{
-		return _type;
+		return _template.getReenterType();
 	}
 	
-	public void setReenterType(InstanceReenterType type)
+	/**
+	 * Indicates whether PvP is enabled in this instance.
+	 * @return {@code true} if PvP is allowed, {@code false} otherwise
+	 */
+	public boolean isPvP()
 	{
-		_type = type;
+		return _template.isPvP();
 	}
 	
-	public List<InstanceReenterTimeHolder> getReenterData()
+	/**
+	 * Indicates whether players may use summons in this instance.
+	 * @return {@code true} if summoning is permitted, {@code false} otherwise
+	 */
+	public boolean isPlayerSummonAllowed()
 	{
-		return _resetData;
+		return _template.isPlayerSummonAllowed();
 	}
 	
-	public boolean isRemoveBuffEnabled()
+	/**
+	 * Retrieves the entry location from the template.
+	 * @return the entry {@code Location}
+	 */
+	public Location getEnterLocation()
 	{
-		return _removeBuffType != InstanceRemoveBuffType.NONE;
+		return _template.getEnterLocation();
 	}
 	
-	public InstanceRemoveBuffType getRemoveBuffType()
+	/**
+	 * Retrieves the entry points from the template.
+	 * @return a {@code List} of entry {@code Location}
+	 */
+	public List<Location> getEnterLocations()
 	{
-		return _removeBuffType;
+		return _template.getEnterLocations();
 	}
 	
-	public List<Integer> getBuffExceptionList()
+	/**
+	 * Retrieves the exit location for the given player.
+	 * @param player the {@code Player} to resolve for
+	 * @return the exit {@code Location}
+	 */
+	public Location getExitLocation(Player player)
 	{
-		return _exceptionList;
+		return _template.getExitLocation(player);
+	}
+	
+	/**
+	 * Retrieves the experience rate from the template.
+	 * @return the experience rate as a {@code float}
+	 */
+	public float getExpRate()
+	{
+		return _template.getExpRate();
+	}
+	
+	/**
+	 * Retrieves the SP rate from the template.
+	 * @return the SP rate as a {@code float}
+	 */
+	public float getSPRate()
+	{
+		return _template.getSPRate();
+	}
+	
+	/**
+	 * Retrieves the party experience rate from the template.
+	 * @return the party experience rate as a {@code float}
+	 */
+	public float getExpPartyRate()
+	{
+		return _template.getExpPartyRate();
+	}
+	
+	/**
+	 * Retrieves the party SP rate from the template.
+	 * @return the party SP rate as a {@code float}
+	 */
+	public float getSPPartyRate()
+	{
+		return _template.getSPPartyRate();
+	}
+	
+	// ----------------------------------------------
+	// Tasks
+	// ----------------------------------------------
+	/**
+	 * Reschedules cleanup, scheduling destruction when one minute or less remains, otherwise re-running in five minutes.
+	 */
+	private void cleanUp()
+	{
+		if (_cleanUpTask != null)
+		{
+			_cleanUpTask.cancel(true);
+		}
+		
+		if (getRemainingTime() <= TimeUnit.MINUTES.toMillis(1))
+		{
+			sendWorldDestroyMessage(1);
+			_cleanUpTask = ThreadPool.schedule(this::destroy, 60 * 1000); // 1 minute
+		}
+		else
+		{
+			sendWorldDestroyMessage(5);
+			_cleanUpTask = ThreadPool.schedule(this::cleanUp, 5 * 60 * 1000); // 5 minutes
+		}
+	}
+	
+	/**
+	 * Broadcasts a destruction warning when the delay is {@code 5} minutes or less.
+	 * @param delay the minutes until destruction
+	 */
+	private void sendWorldDestroyMessage(int delay)
+	{
+		// Dimensional wrap does not show timer after 5 minutes.
+		if (delay > 5)
+		{
+			return;
+		}
+		
+		for (Player player : getPlayers())
+		{
+			player.sendMessage("This dungeon will expire in " + delay + " minute(s). You will be forced out of the dungeon when the time expires.");
+		}
+	}
+	
+	/**
+	 * Compares by instance id.
+	 * @param obj the object to compare
+	 * @return {@code true} if equal, {@code false} otherwise
+	 */
+	@Override
+	public boolean equals(Object obj)
+	{
+		return (obj instanceof Instance) && (((Instance) obj).getId() == getId());
+	}
+	
+	/**
+	 * Returns a string of the form {@code name(id)}.
+	 * @return a string with the name and id
+	 */
+	@Override
+	public String toString()
+	{
+		return _template.getName() + "(" + _id + ")";
 	}
 }

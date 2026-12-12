@@ -69,6 +69,11 @@ public class Q10381_ToTheSeedOfHellfire extends Quest
 			}
 			case "32548-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HURRY_AND_GO_FIND_COMMANDER_KBALDIR);
 				break;

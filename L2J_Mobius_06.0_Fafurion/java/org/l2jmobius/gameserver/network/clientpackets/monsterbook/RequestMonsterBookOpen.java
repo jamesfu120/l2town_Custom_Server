@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.monsterbook.ExMonsterBook;
 import org.l2jmobius.gameserver.network.serverpackets.monsterbook.ExMonsterBookOpenResult;
 
 /**
+ * This packet is sent by the client to request opening a monster book.<br>
+ * It allows the server to process the request and return an {@code ExMonsterBookOpenResult}.
  * @author Mobius
  */
 public class RequestMonsterBookOpen extends ClientPacket

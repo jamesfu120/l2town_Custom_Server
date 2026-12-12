@@ -24,17 +24,33 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player meets the specific requirements for an Oath Pledge skill.<br>
+ * This condition validates whether the {@code Creature} is eligible to use the associated {@code Skill}.
  * @author UnAfraid
  */
 public class OpPledgeSkillCondition implements ISkillCondition
 {
 	private final int _level;
 	
+	/**
+	 * Creates a new {@code OpPledgeSkillCondition} using the provided statistics.<br>
+	 * This constructor extracts the required level from the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the skill requirements.
+	 */
 	public OpPledgeSkillCondition(StatSet params)
 	{
 		_level = params.getInt("level");
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the requirements to use a specific {@code skill}.<br>
+	 * This method verifies that the {@code caster} belongs to a {@code Clan}.<br>
+	 * It also checks if the {@code Clan} level is high enough.
+	 * @param caster The creature attempting to cast the skill.
+	 * @param skill The skill being used.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

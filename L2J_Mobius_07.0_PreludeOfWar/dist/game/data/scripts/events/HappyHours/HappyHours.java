@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages the logic for the {@code HappyHours} in-game event.<br>
+ * This class handles periodic rewards and notifications for players during active events.
  * @author Mobius
  */
 public class HappyHours extends LongTimeEvent
@@ -49,6 +51,10 @@ public class HappyHours extends LongTimeEvent
 	private static final int REWARD_INTERVAL = 60 * 60 * 1000; // 1 hour
 	private static long _lastRewardTime = System.currentTimeMillis();
 	
+	/**
+	 * Private constructor for the {@code HappyHours} class.<br>
+	 * This constructor initializes the event by registering required NPCs and talk IDs.
+	 */
 	private HappyHours()
 	{
 		addStartNpc(SIBI);
@@ -56,6 +62,14 @@ public class HappyHours extends LongTimeEvent
 		addTalkId(SIBI);
 	}
 	
+	/**
+	 * Handles specific logic for the Happy Hours event.<br>
+	 * It processes different event types like giving items or distributing rewards.
+	 * @param event The unique identifier for the event action to perform.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} entity interacting with the event.
+	 * @return A string representing the HTML text to display or a specific event key.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -82,13 +96,31 @@ public class HappyHours extends LongTimeEvent
 				giveItems(player, SUPPLY_BOX, 1);
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timer events of the {@code HappyHours} event.<br>
+	 * It gives the Sibi's coins to the players transformed during the event period.
+	 * @param event The name of the timer that fired.
+	 * @param npc The {@code Npc} entity bound to the timer.
+	 * @param player The {@code Player} entity bound to the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "REWARD_SIBI_COINS":
 			{
 				if (isEventPeriod())
 				{
-					if ((System.currentTimeMillis() - (_lastRewardTime + REWARD_INTERVAL)) > 0) // Exploit check - Just in case.
+					final long currentTime = System.currentTimeMillis();
+					if ((currentTime - (_lastRewardTime + REWARD_INTERVAL)) > 0) // Exploit check - Just in case.
 					{
-						_lastRewardTime = System.currentTimeMillis();
+						_lastRewardTime = currentTime;
 						final ExShowScreenMessage screenMsg = new ExShowScreenMessage("You obtained 20 Sibi's coins.", ExShowScreenMessage.TOP_CENTER, 7000, 0, true, true);
 						final SystemMessage systemMsg = new SystemMessage(SystemMessageId.YOU_VE_OBTAINED_S1_LUCKY_COINS);
 						systemMsg.addInt(20);
@@ -106,29 +138,45 @@ public class HappyHours extends LongTimeEvent
 				}
 				else
 				{
-					cancelQuestTimers("REWARD_SIBI_COINS");
+					cancelScriptTimers("REWARD_SIBI_COINS");
 				}
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method is triggered when a player speaks to the NPC for the first time.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity that the player interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34262.htm";
 	}
 	
+	/**
+	 * Initializes the happy hours event.<br>
+	 * This method calls the superclass {@code startEvent()} logic.<br>
+	 * It cancels existing script timers and starts a new timer for rewards.
+	 */
 	@Override
 	protected void startEvent()
 	{
 		super.startEvent();
-		cancelQuestTimers("REWARD_SIBI_COINS");
-		startQuestTimer("REWARD_SIBI_COINS", REWARD_INTERVAL + 1000, null, null, true);
+		cancelScriptTimers("REWARD_SIBI_COINS");
+		startScriptTimer("REWARD_SIBI_COINS", REWARD_INTERVAL + 1000, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code HappyHours} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new HappyHours();

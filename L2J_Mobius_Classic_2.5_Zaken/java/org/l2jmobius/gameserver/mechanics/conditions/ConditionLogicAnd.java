@@ -21,7 +21,9 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionLogicAnd.
+ * This class represents a logical AND condition for game mechanics.<br>
+ * It evaluates to {@code true} only if all nested conditions are met.<br>
+ * Use this {@code ConditionLogicAnd} to group multiple requirements together.
  * @author mkizub
  */
 public class ConditionLogicAnd extends Condition
@@ -30,8 +32,10 @@ public class ConditionLogicAnd extends Condition
 	public Condition[] conditions = _emptyConditions;
 	
 	/**
-	 * Adds the.
-	 * @param condition the condition
+	 * Adds a new {@code Condition} to the list of requirements.<br>
+	 * This method ignores the request if the provided {@code condition} is {@code null}.<br>
+	 * It also links the current listener to the new {@code Condition}.
+	 * @param condition The {@code Condition} to be added.
 	 */
 	public void add(Condition condition)
 	{
@@ -52,6 +56,11 @@ public class ConditionLogicAnd extends Condition
 		conditions = tmp;
 	}
 	
+	/**
+	 * Sets the listener for this condition.<br>
+	 * This method also updates the listeners for all nested conditions.
+	 * @param listener The {@code ConditionListener} to set.
+	 */
 	@Override
 	void setListener(ConditionListener listener)
 	{
@@ -73,6 +82,17 @@ public class ConditionLogicAnd extends Condition
 		super.setListener(listener);
 	}
 	
+	/**
+	 * Checks if all registered conditions are met.<br>
+	 * It iterates through the {@code conditions} array.<br>
+	 * If any condition fails, it returns {@code false}.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if all conditions pass, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

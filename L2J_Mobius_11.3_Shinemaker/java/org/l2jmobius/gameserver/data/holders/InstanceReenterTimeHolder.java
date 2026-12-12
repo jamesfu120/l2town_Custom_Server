@@ -20,7 +20,8 @@ import java.time.DayOfWeek;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Simple class for storing Reenter Data for Instances.
+ * This class serves as a simple data holder for instance re-entry information.<br>
+ * It stores the specific timing data required to manage when an instance can be entered again.
  * @author FallenAngel
  */
 public class InstanceReenterTimeHolder
@@ -30,11 +31,23 @@ public class InstanceReenterTimeHolder
 	private int _minute = -1;
 	private long _time = -1;
 	
+	/**
+	 * Creates a new {@code InstanceReenterTimeHolder} using a time value.<br>
+	 * This constructor converts the input from minutes to milliseconds.
+	 * @param time The time in minutes to be stored.
+	 */
 	public InstanceReenterTimeHolder(long time)
 	{
 		_time = TimeUnit.MINUTES.toMillis(time);
 	}
 	
+	/**
+	 * Creates a new {@code InstanceReenterTimeHolder} with a specific time.<br>
+	 * This constructor sets the day, hour, and minute for instance re-entry.
+	 * @param day The {@code DayOfWeek} for the re-entry.
+	 * @param hour The hour of the day as an integer.
+	 * @param minute The minute of the hour as an integer.
+	 */
 	public InstanceReenterTimeHolder(DayOfWeek day, int hour, int minute)
 	{
 		_day = day;
@@ -42,21 +55,41 @@ public class InstanceReenterTimeHolder
 		_minute = minute;
 	}
 	
+	/**
+	 * Retrieves the stored time value.<br>
+	 * This method returns the internal {@code long} timestamp.
+	 * @return The current time as a {@code long}.
+	 */
 	public long getTime()
 	{
 		return _time;
 	}
 	
+	/**
+	 * Retrieves the day of the week for this instance.<br>
+	 * This method returns the {@code DayOfWeek} value stored in the holder.
+	 * @return The {@code DayOfWeek} associated with the reenter time.
+	 */
 	public DayOfWeek getDay()
 	{
 		return _day;
 	}
 	
+	/**
+	 * Retrieves the current hour stored in this holder.<br>
+	 * This value is part of the instance reenter time configuration.
+	 * @return The hour as an {@code int}.
+	 */
 	public int getHour()
 	{
 		return _hour;
 	}
 	
+	/**
+	 * Retrieves the current minute value.<br>
+	 * This method returns the minute stored in this {@code InstanceReenterTimeHolder}.
+	 * @return The minute as an {@code int}.
+	 */
 	public int getMinute()
 	{
 		return _minute;

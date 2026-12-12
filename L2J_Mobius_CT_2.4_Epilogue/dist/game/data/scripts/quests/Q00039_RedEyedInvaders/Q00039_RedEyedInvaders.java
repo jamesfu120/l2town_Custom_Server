@@ -28,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Red-eyed Invaders (39)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00039_RedEyedInvaders extends Quest
 {
@@ -160,7 +160,7 @@ public class Q00039_RedEyedInvaders extends Quest
 					}
 					case 3:
 					{
-						htmltext = "30332-04.html";
+						htmltext = hasAllItems(talker, true, LIZ_NECKLACE_A, LIZ_NECKLACE_B) ? "30332-04.html" : "30332-03.html";
 						break;
 					}
 					case 4:
@@ -170,7 +170,7 @@ public class Q00039_RedEyedInvaders extends Quest
 					}
 					case 5:
 					{
-						htmltext = "30332-08.html";
+						htmltext = hasAllItems(talker, true, LIZ_PERFUME, LIZ_GEM) ? "30332-08.html" : "30332-07.html";
 						break;
 					}
 				}
@@ -205,7 +205,13 @@ public class Q00039_RedEyedInvaders extends Quest
 			case MALE_LIZARDMAN:
 			{
 				final QuestState qs = getRandomPartyMemberState(killer, 2, 3, npc);
-				if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, LIZ_NECKLACE_A.getId(), 1, LIZ_NECKLACE_A.getCount(), 0.5, true) && hasItem(qs.getPlayer(), LIZ_NECKLACE_B))
+				if (qs == null)
+				{
+					break;
+				}
+				
+				final Player looter = qs.getPlayer();
+				if (giveItemRandomly(looter, npc, LIZ_NECKLACE_A.getId(), 1, LIZ_NECKLACE_A.getCount(), 0.5, true) && hasItem(looter, LIZ_NECKLACE_B))
 				{
 					qs.setCond(3);
 				}
@@ -213,48 +219,66 @@ public class Q00039_RedEyedInvaders extends Quest
 			}
 			case MALE_LIZARDMAN_SCOUT:
 			{
-				if (getRandomBoolean())
+				final QuestState necklaceState = getRandomPartyMemberState(killer, 2, 3, npc);
+				if (necklaceState != null)
 				{
-					final QuestState qs = getRandomPartyMemberState(killer, 2, 3, npc);
-					if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, LIZ_NECKLACE_A.getId(), 1, LIZ_NECKLACE_A.getCount(), 0.5, true) && hasItem(qs.getPlayer(), LIZ_NECKLACE_B))
+					final Player looter = necklaceState.getPlayer();
+					if (giveItemRandomly(looter, npc, LIZ_NECKLACE_A.getId(), 1, LIZ_NECKLACE_A.getCount(), 0.5, true) && hasItem(looter, LIZ_NECKLACE_B))
 					{
-						qs.setCond(3);
+						necklaceState.setCond(3);
 					}
+					break;
 				}
-				else
+				
+				final QuestState perfumeState = getRandomPartyMemberState(killer, 4, 3, npc);
+				if (perfumeState == null)
 				{
-					final QuestState qs = getRandomPartyMemberState(killer, 4, 3, npc);
-					if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, LIZ_PERFUME.getId(), 1, LIZ_PERFUME.getCount(), 0.25, true) && hasItem(qs.getPlayer(), LIZ_GEM))
-					{
-						qs.setCond(5);
-					}
+					break;
+				}
+				
+				final Player looter = perfumeState.getPlayer();
+				if (giveItemRandomly(looter, npc, LIZ_PERFUME.getId(), 1, LIZ_PERFUME.getCount(), 0.25, true) && hasItem(looter, LIZ_GEM))
+				{
+					perfumeState.setCond(5);
 				}
 				break;
 			}
 			case MALE_LIZARDMAN_GUARD:
 			{
-				if (getRandomBoolean())
+				final QuestState necklaceState = getRandomPartyMemberState(killer, 2, 3, npc);
+				if (necklaceState != null)
 				{
-					final QuestState qs = getRandomPartyMemberState(killer, 2, 3, npc);
-					if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, LIZ_NECKLACE_B.getId(), 1, LIZ_NECKLACE_B.getCount(), 0.5, true) && hasItem(qs.getPlayer(), LIZ_NECKLACE_A))
+					final Player looter = necklaceState.getPlayer();
+					if (giveItemRandomly(looter, npc, LIZ_NECKLACE_B.getId(), 1, LIZ_NECKLACE_B.getCount(), 0.5, true) && hasItem(looter, LIZ_NECKLACE_A))
 					{
-						qs.setCond(3);
+						necklaceState.setCond(3);
 					}
+					break;
 				}
-				else
+				
+				final QuestState perfumeState = getRandomPartyMemberState(killer, 4, 3, npc);
+				if (perfumeState == null)
 				{
-					final QuestState qs = getRandomPartyMemberState(killer, 4, 3, npc);
-					if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, LIZ_PERFUME.getId(), 1, LIZ_PERFUME.getCount(), 0.3, true) && hasItem(qs.getPlayer(), LIZ_GEM))
-					{
-						qs.setCond(5);
-					}
+					break;
+				}
+				
+				final Player looter = perfumeState.getPlayer();
+				if (giveItemRandomly(looter, npc, LIZ_PERFUME.getId(), 1, LIZ_PERFUME.getCount(), 0.3, true) && hasItem(looter, LIZ_GEM))
+				{
+					perfumeState.setCond(5);
 				}
 				break;
 			}
 			case GIANT_ARANE:
 			{
 				final QuestState qs = getRandomPartyMemberState(killer, 4, 3, npc);
-				if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, LIZ_GEM.getId(), 1, LIZ_GEM.getCount(), 0.3, true) && hasItem(qs.getPlayer(), LIZ_PERFUME))
+				if (qs == null)
+				{
+					break;
+				}
+				
+				final Player looter = qs.getPlayer();
+				if (giveItemRandomly(looter, npc, LIZ_GEM.getId(), 1, LIZ_GEM.getCount(), 0.5, true) && hasItem(looter, LIZ_PERFUME))
 				{
 					qs.setCond(5);
 				}

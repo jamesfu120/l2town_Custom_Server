@@ -983,7 +983,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1397,7 +1397,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2617,9 +2617,10 @@
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate> <!-- Guessed -->
-			<value fromLevel="1" toLevel="12">15</value>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>
+			<value fromLevel="1" toLevel="12">90</value>
 			<value fromLevel="6" toLevel="12" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectLimit>5-12</affectLimit>
@@ -2660,7 +2661,7 @@
 			<value level="12">165</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2691,6 +2692,7 @@
 				<speed>333</speed>
 				<animationSpeed>333</animationSpeed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDefence" fromLevel="6" toLevel="12" fromSubLevel="3001" toSubLevel="3020">
 				<amount>
 					<value fromLevel="6" toLevel="12" fromSubLevel="3001" toSubLevel="3020">{-0.6 - (0.4 * subIndex)}</value>
@@ -3196,7 +3198,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3547,6 +3549,34 @@
 		<effectRange>300</effectRange>
 		<hitTime>100</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">40</value>
+			<value level="2">44</value>
+			<value level="3">48</value>
+			<value level="4">52</value>
+			<value level="5">56</value>
+			<value level="6">60</value>
+			<value level="7">64</value>
+			<value level="8">68</value>
+			<value level="9">72</value>
+			<value level="10">76</value>
+			<value level="11">78</value>
+			<value level="12">80</value>
+			<value level="13">82</value>
+			<value level="14">84</value>
+			<value level="15">86</value>
+			<value level="16">88</value>
+			<value level="17">90</value>
+			<value level="18">92</value>
+			<value level="19">94</value>
+			<value level="20">96</value>
+			<value level="21">98</value>
+			<value level="22">101</value>
+			<value level="23">103</value>
+			<value level="24">105</value>
+			<value level="25">107</value>
+			<value level="26">109</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">13</value>
 			<value level="2">14</value>
@@ -3577,6 +3607,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>7000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3924,6 +3955,37 @@
 		<effectRange>300</effectRange>
 		<hitTime>100</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">28</value>
+			<value level="3">36</value>
+			<value level="4">42</value>
+			<value level="5">46</value>
+			<value level="6">50</value>
+			<value level="7">54</value>
+			<value level="8">60</value>
+			<value level="9">62</value>
+			<value level="10">66</value>
+			<value level="11">70</value>
+			<value level="12">74</value>
+			<value level="13">77</value>
+			<value level="14">79</value>
+			<value level="15">81</value>
+			<value level="16">83</value>
+			<value level="17">85</value>
+			<value level="18">87</value>
+			<value level="19">89</value>
+			<value level="20">91</value>
+			<value level="21">93</value>
+			<value level="22">95</value>
+			<value level="23">97</value>
+			<value level="24">99</value>
+			<value level="25">101</value>
+			<value level="26">103</value>
+			<value level="27">105</value>
+			<value level="28">107</value>
+			<value level="29">109</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">7</value>
 			<value level="2">9</value>
@@ -4390,7 +4452,7 @@
 		<reuseDelayGroup>30511</reuseDelayGroup>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -4398,16 +4460,7 @@
 					<value level="5">30</value>
 					<value level="6">35</value>
 					<value level="7">40</value>
-				</KNOCKDOWN>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">25</value>
-					<value level="5">30</value>
-					<value level="6">35</value>
-					<value level="7">40</value>
-				</KNOCKBACK>
+				</CONFUSION>
 				<PULL>
 					<value level="1">0</value>
 					<value level="2">15</value>
@@ -4417,7 +4470,7 @@
 					<value level="6">35</value>
 					<value level="7">40</value>
 				</PULL>
-				<ZONE>
+				<DANGER_ZONE>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -4425,16 +4478,7 @@
 					<value level="5">30</value>
 					<value level="6">35</value>
 					<value level="7">40</value>
-				</ZONE>
-				<AIRBIND>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">25</value>
-					<value level="5">30</value>
-					<value level="6">35</value>
-					<value level="7">40</value>
-				</AIRBIND>
+				</DANGER_ZONE>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -4769,7 +4813,7 @@
 			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
 			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1020">{base + 10 + (subIndex - 10 * 0.5)}</value>
 		</abnormalTime>
-		<abnormalType>NONE</abnormalType>
+		<abnormalType>GRAVITY_SPACE</abnormalType>
 		<abnormalVisualEffect>SPACEREF</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
@@ -4847,17 +4891,13 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="DispelByCategory">
 				<slot>DEBUFF</slot>
@@ -5174,6 +5214,21 @@
 		<effectPoint>-379</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">87</value>
+			<value level="3">89</value>
+			<value level="4">91</value>
+			<value level="5">93</value>
+			<value level="6">95</value>
+			<value level="7">97</value>
+			<value level="8">99</value>
+			<value level="9">101</value>
+			<value level="10">103</value>
+			<value level="11">105</value>
+			<value level="12">107</value>
+			<value level="13">109</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">73</value>
 			<value level="2">74</value>
@@ -5665,6 +5720,21 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">86</value>
+			<value level="3">88</value>
+			<value level="4">90</value>
+			<value level="5">92</value>
+			<value level="6">94</value>
+			<value level="7">96</value>
+			<value level="8">98</value>
+			<value level="9">101</value>
+			<value level="10">103</value>
+			<value level="11">105</value>
+			<value level="12">107</value>
+			<value level="13">109</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">1479</value>
 			<value level="2">1487</value>
@@ -5681,7 +5751,7 @@
 			<value level="13">1604</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -5748,7 +5818,7 @@
 		<magicLevel>98</magicLevel>
 		<mpConsume>772</mpConsume>
 		<reuseDelay>600000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -5759,7 +5829,7 @@
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -5893,12 +5963,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>90</KNOCKDOWN>
-				<KNOCKBACK>90</KNOCKBACK>
+				<CONFUSION>90</CONFUSION>
 				<PULL>90</PULL>
-				<ZONE>90</ZONE>
-				<AIRBIND>90</AIRBIND>
-				<AGGRESSION>90</AGGRESSION>
+				<DANGER_ZONE>90</DANGER_ZONE>
+				<OBSTRUCTION>90</OBSTRUCTION>
 			</effect>
 			<effect name="AutoAttackDamageBonus">
 				<amount>400</amount>
@@ -6040,7 +6108,7 @@
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 	</skill>
 	<skill id="30526" toLevel="1" name="Heavy Punch">
 		<!-- There is a chance to deal damage equal to 30% of the target's HP after a standard attack. Requires a fist weapon. -->
@@ -6053,7 +6121,7 @@
 		</passiveConditions>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
-				<chance>7</chance>
+				<chance>20</chance>
 				<targetType>ENEMY</targetType>
 				<affectScope>SINGLE</affectScope>
 				<skillId>30861</skillId> <!-- Damage Up -->
@@ -6517,6 +6585,25 @@
 		<effectPoint>-379</effectPoint>
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">86</value>
+			<value level="7">88</value>
+			<value level="8">90</value>
+			<value level="9">92</value>
+			<value level="10">94</value>
+			<value level="11">96</value>
+			<value level="12">98</value>
+			<value level="13">101</value>
+			<value level="14">103</value>
+			<value level="15">105</value>
+			<value level="16">107</value>
+			<value level="17">109</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">34</value>
 			<value level="2">35</value>
@@ -6681,17 +6768,13 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -6840,7 +6923,6 @@
 					<value fromLevel="8" toLevel="14">45</value>
 					<value level="15">47</value>
 					<value level="16">48</value>
-					<value level="18">50</value>
 				</amount>
 				<mode>PER</mode>
 				<weaponType>
@@ -7358,24 +7440,19 @@
 		</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>30</HOLD>
-				<DERANGEMENT>30</DERANGEMENT>
+				<OBSTRUCTION>30</OBSTRUCTION>
+				<CONFUSION>
+					<value level="1">0</value>
+					<value level="2">30</value>
+				</CONFUSION>
 				<PULL>
 					<value level="1">0</value>
 					<value level="2">30</value>
 				</PULL>
-				<ZONE>
+				<DANGER_ZONE>
 					<value level="1">0</value>
 					<value level="2">30</value>
-				</ZONE>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">30</value>
-				</KNOCKBACK>
-				<KNOCKDOWN>
-					<value level="1">0</value>
-					<value level="2">30</value>
-				</KNOCKDOWN>
+				</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -7878,7 +7955,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>7000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>

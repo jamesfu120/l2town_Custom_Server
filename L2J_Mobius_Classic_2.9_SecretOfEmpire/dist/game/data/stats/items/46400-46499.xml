@@ -6,6 +6,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46459" name="Mermoden's Soul Crystal - Stage 1" type="EtcItem">
 		<!-- A crystal filled with a monster's soul. Adds special properties to a weapon. You can enhance the level of a crystal by combining. -->
@@ -13,6 +14,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46474" name="Leona's Soul Crystal - Stage 1" type="EtcItem">
 		<!-- A crystal filled with a monster's soul. Adds special properties to a weapon. You can enhance the level of a crystal by combining. -->
@@ -20,6 +22,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46489" name="Pantheon's Soul Crystal - Stage 1" type="EtcItem">
 		<!-- A crystal filled with a monster's soul. Adds special properties to a weapon. You can enhance the level of a crystal by combining. -->
@@ -27,5 +30,6 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

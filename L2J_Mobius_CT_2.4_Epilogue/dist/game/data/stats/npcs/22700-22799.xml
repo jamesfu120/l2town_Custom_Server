@@ -139,6 +139,12 @@
 	<npc id="22702" level="82" type="Monster" name="Varangka's Destroyer">
 		<parameters>
 			<param name="DeBuffProb" value="2000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4158" level="9" /> <!-- NPC Prominence - Magic -->
 			<skill name="Skill02_ID" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="DeBuff" id="4046" level="9" /> <!-- Sleep -->
@@ -839,6 +845,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" /> <!-- NPC(party) -Magic Range Long Range DD - Fire -->
 			<skill name="Skill02_ID" id="5375" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Fire -->
 			<skill name="Skill03_ID" id="4046" level="10" /> <!-- Sleep -->
@@ -1665,6 +1677,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" /> <!-- NPC(party) -Magic Range Long Range DD - Fire -->
 			<skill name="Skill02_ID" id="5375" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Fire -->
 			<skill name="Skill03_ID" id="4046" level="10" /> <!-- Sleep -->
@@ -2496,6 +2514,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" /> <!-- NPC(party) -Magic Range Long Range DD - Fire -->
 			<skill name="Skill02_ID" id="5375" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Fire -->
 			<skill name="Skill03_ID" id="4046" level="10" /> <!-- Sleep -->

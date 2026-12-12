@@ -337,11 +337,15 @@
 		<!-- Level 4: With a 100% chance, removes invincibility/ debuff immunity from the target, when using skills in PvP. Duration: 30 sec. Cannot be used on monsters. The skill cooldown is fixed. Consumes 1000 Spirit Ore. -->
 		<icon>branchicon.g_dye_monarch_ability_i01</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1000</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="29511" toLevel="1" name="Forgotten Lord's Curse">
 		<!-- For 30 sec., removes buffs from the target. Cannot be used on monsters. The skill cooldown is fixed. Consumes 1000 Spirit Ore. -->
 		<icon>branchicon.g_dye_monarch_debuff_i01</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1000</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="29512" toLevel="1" name="Dream Spell Potion">
 		<!-- For 30 min., acquired XP/ SP +10%, CHA +2, P./ M. Def. +15%. The effect is removed upon entering the Olympiad or the Ceremony of Chaos. -->

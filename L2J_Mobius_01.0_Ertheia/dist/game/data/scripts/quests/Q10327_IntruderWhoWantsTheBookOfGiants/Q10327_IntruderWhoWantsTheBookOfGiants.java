@@ -41,10 +41,16 @@ public class Q10327_IntruderWhoWantsTheBookOfGiants extends Quest
 	
 	// Items
 	private static final int THE_WAR_OF_GODS_AND_GIANTS = 17575;
+	private static final int APPRENTICE_EARRING = 112;
 	
 	// Misc
 	private static final int MAX_LEVEL = 20;
-	private static final int APPRENTICE_EARRING = 112;
+	
+	// Rewards
+	private static final int EXP_REWARD = 7800;
+	private static final int SP_REWARD = 5;
+	private static final int ADENA_REWARD = 16000;
+	private static final int EARRINGS_REWARD = 2;
 	
 	public Q10327_IntruderWhoWantsTheBookOfGiants()
 	{
@@ -75,6 +81,11 @@ public class Q10327_IntruderWhoWantsTheBookOfGiants extends Quest
 			}
 			case "32972-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -84,9 +95,9 @@ public class Q10327_IntruderWhoWantsTheBookOfGiants extends Quest
 				if (qs.isCond(3))
 				{
 					showOnScreenMsg(player, NpcStringId.ACCESSORIES_HAVE_BEEN_ADDED_TO_YOUR_INVENTORY, ExShowScreenMessage.TOP_CENTER, 4500);
-					giveAdena(player, 160, true);
-					giveItems(player, APPRENTICE_EARRING, 2);
-					addExpAndSp(player, 7800, 5);
+					giveAdena(player, ADENA_REWARD, true);
+					giveItems(player, APPRENTICE_EARRING, EARRINGS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}

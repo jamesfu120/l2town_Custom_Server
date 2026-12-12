@@ -22,16 +22,15 @@ package ai.others.CursedWeaponAttack;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Logger;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.MapRegionData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.mechanics.events.Containers;
@@ -45,13 +44,14 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Handles the mechanics of Cursed Weapon attacks and the Prison of Souls system. <br>
- * CursedWeaponAttack AI -
- * @version Prelude of War 2019
+ * Handles the mechanics for {@code CursedWeaponAttack} and the Prison of Souls system.<br>
+ * This class manages specific AI behaviors related to cursed weapon interactions.
  * @author Notorion
  */
 public class CursedWeaponAttack extends Script
@@ -82,24 +82,18 @@ public class CursedWeaponAttack extends Script
 		final int skillId;
 		final AtomicInteger hitCount = new AtomicInteger(0);
 		final int victimObjectId;
-		volatile ScheduledFuture<?> teleportTask;
 		
 		PrisonData(int skillId, int objId)
 		{
 			this.skillId = skillId;
 			this.victimObjectId = objId;
 		}
-		
-		synchronized void cancelTask()
-		{
-			if ((teleportTask != null) && !teleportTask.isDone())
-			{
-				teleportTask.cancel(false);
-				teleportTask = null;
-			}
-		}
 	}
 	
+	/**
+	 * Initializes the {@code CursedWeaponAttack} script.<br>
+	 * Registers global listeners for skill use, attacks, logins, and logouts.
+	 */
 	public CursedWeaponAttack()
 	{
 		LOGGER.info("CursedWeaponAttack initialized: registering global event Cursed Weapons Defense.");
@@ -117,6 +111,52 @@ public class CursedWeaponAttack extends Script
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_PLAYER_LOGIN, event -> onPlayerLogin((OnPlayerLogin) event), this));
 	}
 	
+	/**
+	 * Handles the timer events of the Prison of Souls system.
+	 * @param event The name of the timer event.
+	 * @param params The {@code StatSet} parameters associated with the event.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "HOLDER_CLEANUP_ZARICHE":
+			case "HOLDER_CLEANUP_AKAMANAH":
+			{
+				player.stopSkillEffects(SkillFinishType.REMOVED, event.equals("HOLDER_CLEANUP_ZARICHE") ? SKILL_ID_ZARICHE : SKILL_ID_AKAMANAH);
+				
+				// Extra visual cleanup for safety.
+				player.getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.ZARICHE_PRISION_AVE);
+				
+				// player.sendMessage("The prison effect does not work on another cursed weapon holder.");
+				break;
+			}
+			case "PRISON_END":
+			{
+				executePrisonEnd(params.getObject("data", PrisonData.class));
+				break;
+			}
+			default:
+			{
+				if (event.startsWith("PRISON_IMMUNITY_"))
+				{
+					_prisoners.remove(Integer.valueOf(event.substring("PRISON_IMMUNITY_".length())));
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when a creature uses a skill.<br>
+	 * This method checks if the caster is a {@code Player}.<br>
+	 * It manages imprisonment effects for specific skills.<br>
+	 * It also handles magic attacks against existing prisoners.
+	 * @param event The {@code OnCreatureSkillUse} event containing the skill and caster data.
+	 */
 	public void onCreatureSkillUse(OnCreatureSkillUse event)
 	{
 		if (!event.getCaster().isPlayer())
@@ -147,22 +187,15 @@ public class CursedWeaponAttack extends Script
 			// Holder protection block.
 			if (victim.isCursedWeaponEquipped())
 			{
-				ThreadPool.schedule(() ->
-				{
-					victim.stopSkillEffects(skill);
-					
-					// Extra visual cleanup for safety.
-					victim.getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.ZARICHE_PRISION_AVE);
-					
-					// victim.sendMessage("The prison effect does not work on another cursed weapon holder.");
-				}, 500);
+				startScriptTimer((skillId == SKILL_ID_ZARICHE) ? "HOLDER_CLEANUP_ZARICHE" : "HOLDER_CLEANUP_AKAMANAH", 500, victim);
 				
 				caster.sendPacket(ActionFailed.STATIC_PACKET);
 				return;
 			}
 			
-			final PrisonData newData = new PrisonData(skillId, victim.getObjectId());
-			final PrisonData existing = _prisoners.putIfAbsent(victim.getObjectId(), newData);
+			final int objectId = victim.getObjectId();
+			final PrisonData newData = new PrisonData(skillId, objectId);
+			final PrisonData existing = _prisoners.putIfAbsent(objectId, newData);
 			
 			if (existing != null)
 			{
@@ -173,7 +206,9 @@ public class CursedWeaponAttack extends Script
 			
 			// LOGGER.info("CursedWeaponAttack: " + victim.getName() + " imprisoned. Timer set to 120s.");
 			
-			newData.teleportTask = ThreadPool.schedule(() -> executePrisonEnd(newData), DURATION_SECONDS * 1000);
+			final StatSet prisonParams = new StatSet();
+			prisonParams.set("data", newData);
+			startScriptTimer("PRISON_END", prisonParams, DURATION_SECONDS * 1000, null, victim);
 			return;
 		}
 		
@@ -184,6 +219,12 @@ public class CursedWeaponAttack extends Script
 		}
 	}
 	
+	/**
+	 * This method handles the logic when a creature performs an attack.<br>
+	 * It checks if the target is a {@code Player}.<br>
+	 * If valid, it triggers the hit check for prisoners.
+	 * @param event The {@code OnCreatureAttack} event containing attacker and target data.
+	 */
 	public void onCreatureAttack(OnCreatureAttack event)
 	{
 		if (_prisoners.isEmpty())
@@ -200,6 +241,13 @@ public class CursedWeaponAttack extends Script
 		checkHit(target.asPlayer(), event.getAttacker());
 	}
 	
+	/**
+	 * Checks if a {@code Player} has been hit enough times to break the curse.<br>
+	 * It increments the hit counter for the victim.<br>
+	 * If the limit is reached, it calls the {@code liberate} method.
+	 * @param victim The {@code Player} who was struck by an attack.
+	 * @param attacker The {@code Creature} that performed the attack.
+	 */
 	private void checkHit(Player victim, Creature attacker)
 	{
 		final PrisonData data = _prisoners.get(victim.getObjectId());
@@ -219,11 +267,19 @@ public class CursedWeaponAttack extends Script
 		}
 	}
 	
+	/**
+	 * Releases a {@code Player} from their current prison state.<br>
+	 * This method cancels active tasks and removes the victim from the prisoner list.<br>
+	 * It also stops any specific skill effects associated with the prison.
+	 * @param victim The {@code Player} being released.
+	 * @param data The {@code PrisonData} containing information about the current imprisonment.
+	 * @param attacker The {@code Creature} that triggered the liberation.
+	 */
 	private void liberate(Player victim, PrisonData data, Creature attacker)
 	{
 		// LOGGER.info("CursedWeaponAttack: " + victim.getName() + " RELEASED!");
 		
-		data.cancelTask();
+		cancelScriptTimer("PRISON_END", victim);
 		_prisoners.remove(victim.getObjectId());
 		
 		final Skill s = SkillData.getInstance().getSkill(data.skillId, 1);
@@ -259,6 +315,12 @@ public class CursedWeaponAttack extends Script
 		// }
 	}
 	
+	/**
+	 * Handles the completion of a prison effect for a victim.<br>
+	 * It removes visual effects and teleports the player to a town.<br>
+	 * The method also schedules the removal of the prisoner record after a delay.
+	 * @param expectedData The data containing the details of the imprisonment to end.
+	 */
 	private void executePrisonEnd(PrisonData expectedData)
 	{
 		try
@@ -323,13 +385,17 @@ public class CursedWeaponAttack extends Script
 		}
 		finally
 		{
-			ThreadPool.schedule(() ->
-			{
-				_prisoners.remove(expectedData.victimObjectId);
-			}, 2000); // Seconds of immunity against new imprisonment.
+			// Two seconds of immunity against new imprisonment.
+			startScriptTimer("PRISON_IMMUNITY_" + expectedData.victimObjectId, 2000);
 		}
 	}
 	
+	/**
+	 * This method is called when a player logs out of the game.<br>
+	 * It checks if the logging out player is currently in prison.<br>
+	 * If they are, it removes them from the prisoner list and cancels their task.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	public void onPlayerLogout(OnPlayerLogout event)
 	{
 		if (_prisoners.isEmpty())
@@ -340,10 +406,16 @@ public class CursedWeaponAttack extends Script
 		final PrisonData data = _prisoners.remove(event.getPlayer().getObjectId());
 		if (data != null)
 		{
-			data.cancelTask();
+			cancelScriptTimer("PRISON_END", event.getPlayer());
 		}
 	}
 	
+	/**
+	 * This method is called when a player logs into the game.<br>
+	 * It checks if the player has specific active buffs.<br>
+	 * If they do, it reactivates their prison task based on the remaining buff time.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	public void onPlayerLogin(OnPlayerLogin event)
 	{
 		final Player player = event.getPlayer();
@@ -379,12 +451,20 @@ public class CursedWeaponAttack extends Script
 		// LOGGER.info("CursedWeaponAttack: Fugitive " + player.getName() + " recaptured. Remaining time: " + (remainingTime / 1000) + "s");
 		
 		// 3. Reactivate the task in the script.
-		final PrisonData newData = new PrisonData(skillId, player.getObjectId());
-		_prisoners.put(player.getObjectId(), newData);
+		final int objectId = player.getObjectId();
+		final PrisonData newData = new PrisonData(skillId, objectId);
+		_prisoners.put(objectId, newData);
 		
-		newData.teleportTask = ThreadPool.schedule(() -> executePrisonEnd(newData), remainingTime);
+		final StatSet params = new StatSet();
+		params.set("data", newData);
+		startScriptTimer("PRISON_END", params, remainingTime, null, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code CursedWeaponAttack} class.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CursedWeaponAttack();

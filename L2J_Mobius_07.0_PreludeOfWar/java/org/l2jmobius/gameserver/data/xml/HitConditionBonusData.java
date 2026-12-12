@@ -21,10 +21,8 @@
 package org.l2jmobius.gameserver.data.xml;
 
 import java.io.File;
-import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
-import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
@@ -33,102 +31,149 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Position;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * @author Nik, Mobius
+ * This class handles the loading and parsing of hit condition bonuses from XML files.<br>
+ * It defines specific bonuses applied to creatures based on their current status or conditions.<br>
+ * The configuration is published as a single snapshot only after the source XML passes validation, so a failed reload keeps the active bonuses instead of mixing old and new values.
+ * @author BazookaRpm
  */
 public class HitConditionBonusData implements IXmlReader
 {
-	private static final Logger LOGGER = Logger.getLogger(HitConditionBonusData.class.getName());
+	// Bonus State.
+	private volatile ConditionBonuses _bonuses = new ConditionBonuses(0, 0, 0, 0, 0, 0);
 	
-	private int _frontBonus = 0;
-	private int _sideBonus = 0;
-	private int _backBonus = 0;
-	private int _highBonus = 0;
-	private int _lowBonus = 0;
-	private int _darkBonus = 0;
-	
+	/**
+	 * Initializes a new instance of {@code HitConditionBonusData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected HitConditionBonusData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the hit condition bonus data from the XML file.<br>
+	 * The active bonuses are replaced only when the file parses and validates successfully.
+	 */
 	@Override
 	public void load()
 	{
+		final ConditionBonuses previous = _bonuses;
 		parseDatapackFile("data/stats/hitConditionBonus.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded hit condition bonuses.");
+		if (_bonuses == previous)
+		{
+			LOGGER.warning("HitConditionBonusData: No hit condition bonuses were loaded. Keeping the active configuration.");
+			return;
+		}
+		
+		LOGGER.info("HitConditionBonusData: Loaded hit condition bonuses.");
 	}
 	
+	/**
+	 * Parses the XML data from a {@code Document} and publishes a validated set of bonuses.<br>
+	 * Every supported bonus must be present and carry a numeric value, otherwise the file is rejected.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
-		// Iterate through child elements of the root node.
-		for (Node d = document.getFirstChild().getFirstChild(); d != null; d = d.getNextSibling())
+		if (document == null)
 		{
-			// Get the value of the "val" attribute for each node.
-			final NamedNodeMap attrs = d.getAttributes();
+			LOGGER.warning("HitConditionBonusData: Cannot parse a null XML document.");
+			return;
+		}
+		
+		final Node rootNode = document.getDocumentElement();
+		if ((rootNode == null) || !"hitConditionBonus".equalsIgnoreCase(rootNode.getNodeName()))
+		{
+			throw new IllegalArgumentException("HitConditionBonusData: Invalid root node in " + getFilePath(file) + ". Expected hitConditionBonus.");
+		}
+		
+		Integer front = null;
+		Integer side = null;
+		Integer back = null;
+		Integer high = null;
+		Integer low = null;
+		Integer dark = null;
+		for (Node bonusNode = rootNode.getFirstChild(); bonusNode != null; bonusNode = bonusNode.getNextSibling())
+		{
+			if (bonusNode.getNodeType() != Node.ELEMENT_NODE)
+			{
+				continue;
+			}
 			
-			// Set the corresponding bonus based on the node name.
-			switch (d.getNodeName())
+			// A missing val attribute leaves the value null, which the completeness check below reports.
+			final Integer value = parseInteger(bonusNode.getAttributes(), "val");
+			switch (bonusNode.getNodeName())
 			{
 				case "front":
 				{
-					_frontBonus = parseInteger(attrs, "val");
+					front = value;
 					break;
 				}
 				case "side":
 				{
-					_sideBonus = parseInteger(attrs, "val");
+					side = value;
 					break;
 				}
 				case "back":
 				{
-					_backBonus = parseInteger(attrs, "val");
+					back = value;
 					break;
 				}
 				case "high":
 				{
-					_highBonus = parseInteger(attrs, "val");
+					high = value;
 					break;
 				}
 				case "low":
 				{
-					_lowBonus = parseInteger(attrs, "val");
+					low = value;
 					break;
 				}
 				case "dark":
 				{
-					_darkBonus = parseInteger(attrs, "val");
+					dark = value;
 					break;
 				}
 			}
 		}
+		
+		if ((front == null) || (side == null) || (back == null) || (high == null) || (low == null) || (dark == null))
+		{
+			throw new IllegalArgumentException("HitConditionBonusData: Incomplete hit condition bonuses in " + getFilePath(file) + ".");
+		}
+		
+		_bonuses = new ConditionBonuses(front.intValue(), side.intValue(), back.intValue(), high.intValue(), low.intValue(), dark.intValue());
 	}
 	
 	/**
-	 * Calculates the condition bonus for the attacker against the target.
-	 * @param attacker the attacking character.
-	 * @param target the attacked character.
-	 * @return the bonus multiplier of the attacker against the target.
+	 * Calculates the damage multiplier based on environmental and positional conditions.<br>
+	 * This method checks height differences, time of day, and relative positions.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
+	 * @return The final calculated bonus as a {@code double}.
 	 */
 	public double getConditionBonus(Creature attacker, Creature target)
 	{
+		final ConditionBonuses bonuses = _bonuses;
 		double mod = 100d;
 		
 		// Apply height difference bonus.
 		final int heightDifference = attacker.getZ() - target.getZ();
 		if (heightDifference > 50)
 		{
-			mod += _highBonus;
+			mod += bonuses._high;
 		}
 		else if (heightDifference < -50)
 		{
-			mod += _lowBonus;
+			mod += bonuses._low;
 		}
 		
-		// Apply night-time bonus.
+		// Apply night-time bonus. There is no rain support yet.
 		if (GameTimeTaskManager.getInstance().isNight())
 		{
-			mod += _darkBonus;
+			mod += bonuses._dark;
 		}
 		
 		// Apply positional bonus.
@@ -136,17 +181,17 @@ public class HitConditionBonusData implements IXmlReader
 		{
 			case SIDE:
 			{
-				mod += _sideBonus;
+				mod += bonuses._side;
 				break;
 			}
 			case BACK:
 			{
-				mod += _backBonus;
+				mod += bonuses._back;
 				break;
 			}
 			default:
 			{
-				mod += _frontBonus;
+				mod += bonuses._front;
 				break;
 			}
 		}
@@ -155,9 +200,49 @@ public class HitConditionBonusData implements IXmlReader
 		return Math.max(mod / 100d, 0);
 	}
 	
+	/**
+	 * Converts a {@code File} object into its absolute path string.<br>
+	 * Returns the string {@code <unknown>} if the input is {@code null}.
+	 * @param file The {@code File} to describe.
+	 * @return The absolute path, or {@code <unknown>} when the file is not available.
+	 */
+	private String getFilePath(File file)
+	{
+		return file != null ? file.getAbsolutePath() : "<unknown>";
+	}
+	
+	/**
+	 * Retrieves the singleton instance of {@code HitConditionBonusData}.<br>
+	 * This method provides a global access point to the shared data.
+	 * @return The single instance of {@code HitConditionBonusData}.
+	 */
 	public static HitConditionBonusData getInstance()
 	{
 		return SingletonHolder.INSTANCE;
+	}
+	
+	/**
+	 * Stores one complete set of hit condition bonuses.<br>
+	 * Readers take the whole set with a single field read, so they never observe a half-applied reload.
+	 */
+	private static class ConditionBonuses
+	{
+		private final int _front;
+		private final int _side;
+		private final int _back;
+		private final int _high;
+		private final int _low;
+		private final int _dark;
+		
+		ConditionBonuses(int front, int side, int back, int high, int low, int dark)
+		{
+			_front = front;
+			_side = side;
+			_back = back;
+			_high = high;
+			_low = low;
+			_dark = dark;
+		}
 	}
 	
 	private static class SingletonHolder

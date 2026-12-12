@@ -37,7 +37,7 @@ import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 
 /**
  * More Experience (10967)
- * @author RobikBobik
+ * @author RobikBobik, Mobius
  */
 public class Q10291_MoreExperience extends Quest
 {
@@ -97,6 +97,11 @@ public class Q10291_MoreExperience extends Quest
 			}
 			case "30332-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SOE_ABANDNED_CAMP);
 				htmltext = event;
@@ -104,6 +109,11 @@ public class Q10291_MoreExperience extends Quest
 			}
 			case "30332-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				showOnScreenMsg(player, NpcStringId.YOU_VE_GOT_ADVENTURER_S_BROOCH_AND_ADVENTURER_S_ROUGH_JEWEL_COMPLETE_THE_TUTORIAL_AND_TRY_TO_ENCHASE_THE_JEWEL, ExShowScreenMessage.TOP_CENTER, 10000);
 				addExpAndSp(player, player.getLevel() < MAX_LEVEL ? (ExperienceData.getInstance().getExpForLevel(MAX_LEVEL) + 100) - player.getExp() : 0, 117500);
 				giveItems(player, ADVENTURERS_BROOCH);

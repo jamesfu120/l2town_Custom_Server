@@ -46,6 +46,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * Handles the logic for the {@code BattleWithKeber} world event.<br>
+ * This class manages the spawning of NPCs and coordinates player participation during the battle.
  * @author Index
  */
 public class BattleWithKeber extends LongTimeEvent
@@ -190,6 +192,11 @@ public class BattleWithKeber extends LongTimeEvent
 	private static final AtomicReference<SpawnTemplate> SPAWN_TEMPLATE = new AtomicReference<>();
 	private static final List<Integer> MINION_MAX_COUNT = new CopyOnWriteArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code BattleWithKeber} class.<br>
+	 * This constructor initializes the event settings if it is currently active.<br>
+	 * It registers necessary IDs and sets up the initial spawn templates.
+	 */
 	private BattleWithKeber()
 	{
 		if (isEventPeriod())
@@ -203,7 +210,7 @@ public class BattleWithKeber extends LongTimeEvent
 			addSpawnId(KEBER_LOW, KEBER_MIDDLE, KEBER_HIGH, KISHAN, NOMA, SPALL);
 			addSpawnId(NORMAL_MINIONS);
 			addSpawnId(ELITE_MINIONS);
-			startQuestTimer("KEBER_EVENT_START", getMsTimeForEventStage(1), null, null);
+			startScriptTimer("KEBER_EVENT_START", getMsTimeForEventStage(1));
 			SPAWN_TEMPLATE.set(SpawnData.getInstance().getSpawnByName("KEBER_MINIONS"));
 			if (SPAWN_TEMPLATE.get() != null)
 			{
@@ -214,6 +221,14 @@ public class BattleWithKeber extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles specific logic for various event triggers.<br>
+	 * It processes HTML responses, teleportation requests, and quest stage transitions.
+	 * @param event The unique identifier for the current event trigger.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance interacting with the event.
+	 * @return A {@code String} containing HTML content or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -240,6 +255,22 @@ public class BattleWithKeber extends LongTimeEvent
 				player.teleToLocation((requestLocation == 1 ? PLAINS_OF_GLORY_TELEPORT : requestLocation == 2 ? WAR_TORN_PLAINS_TELEPORT : SILENT_VALLEY_TELEPORT));
 				return "34216-03.html";
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Runs the stages of the Keber event: the start, the boss stage and the end.
+	 * @param event The name of the timer to process.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance interacting with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "KEBER_EVENT_START":
 			{
 				World.forEachVisibleObject(player, Npc.class, wo ->
@@ -255,8 +286,8 @@ public class BattleWithKeber extends LongTimeEvent
 				MINION_KILL_COUNTER.set(1, 0);
 				MINION_KILL_COUNTER.set(2, 0);
 				SPAWN_TEMPLATE.get().getGroups().forEach(SpawnGroup::spawnAll);
-				cancelQuestTimer("KEBER_EVENT_START", null, null);
-				startQuestTimer("KEBER_EVENT_BOSS_STAGE", getMsTimeForEventStage(2), null, null);
+				cancelScriptTimer("KEBER_EVENT_START");
+				startScriptTimer("KEBER_EVENT_BOSS_STAGE", getMsTimeForEventStage(2));
 				break;
 			}
 			case "KEBER_EVENT_BOSS_STAGE":
@@ -269,8 +300,8 @@ public class BattleWithKeber extends LongTimeEvent
 					addSpawn(summonedBossId, spawnLoc, false, 5 * 60 * 1000); // 5 minutes
 				}
 				
-				cancelQuestTimer("KEBER_EVENT_BOSS_STAGE", null, null);
-				startQuestTimer("KEBER_EVENT_END", getMsTimeForEventStage(3), null, null);
+				cancelScriptTimer("KEBER_EVENT_BOSS_STAGE");
+				startScriptTimer("KEBER_EVENT_END", getMsTimeForEventStage(3));
 				break;
 			}
 			case "KEBER_EVENT_END":
@@ -287,28 +318,39 @@ public class BattleWithKeber extends LongTimeEvent
 					}
 				});
 				
-				cancelQuestTimer("KEBER_EVENT_END", null, null);
-				startQuestTimer("KEBER_EVENT_START", getMsTimeForEventStage(1), null, null);
+				cancelScriptTimer("KEBER_EVENT_END");
+				startScriptTimer("KEBER_EVENT_START", getMsTimeForEventStage(1));
 				changeNpcSpawn(3, true, true);
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the specific HTML file path for the initial interaction.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34216-01.html";
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is spawned.<br>
+	 * This method manages minion spawning rules and boss behaviors.<br>
+	 * It checks for event status and monster counts to determine if an {@code Npc} should be deleted or replaced.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		final int type = getFieldType(npc.getId());
-		final boolean eventIsPending = (getQuestTimer("KEBER_EVENT_START", null, null) != null) && getQuestTimer("KEBER_EVENT_START", null, null).isActive();
-		final boolean eventOnBossStage = (getQuestTimer("KEBER_EVENT_END", null, null) != null) && getQuestTimer("KEBER_EVENT_END", null, null).isActive();
+		final boolean eventIsPending = hasScriptTimer("KEBER_EVENT_START");
+		final boolean eventOnBossStage = hasScriptTimer("KEBER_EVENT_END");
 		if ((type != -1) && (npc.getId() == NORMAL_MINIONS.get(type)))
 		{
 			if (eventIsPending || eventOnBossStage)
@@ -348,14 +390,23 @@ public class BattleWithKeber extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the logic that occurs when an {@code Npc} is killed.<br>
+	 * It updates kill counters for minions and processes loot rewards for players.<br>
+	 * If a boss is defeated, it triggers special broadcasts and spawn changes.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was performed by a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (NORMAL_MINIONS.contains(npc.getId()) || ELITE_MINIONS.contains(npc.getId()))
+		final int npcId = npc.getId();
+		if (NORMAL_MINIONS.contains(npcId) || ELITE_MINIONS.contains(npcId))
 		{
-			final int type = getFieldType(npc.getId());
+			final int type = getFieldType(npcId);
 			int count = MINION_KILL_COUNTER.get(type);
-			if ((count >= ELITE_MONSTER_COUNT) && ELITE_MINIONS.contains(npc.getId()))
+			if ((count >= ELITE_MONSTER_COUNT) && ELITE_MINIONS.contains(npcId))
 			{
 				MINION_KILL_COUNTER.addAndGet(type, 1);
 			}
@@ -366,7 +417,7 @@ public class BattleWithKeber extends LongTimeEvent
 		}
 		else
 		{
-			final Set<ItemChanceHolder> monsterDrop = ((npc.getTemplate().getLevel() > (killer.getLevel() - 15)) && (npc.getTemplate().getLevel() < (killer.getLevel() + 15))) ? NPC_DROP.getOrDefault(npc.getId(), MINION_DROP) : new HashSet<>();
+			final Set<ItemChanceHolder> monsterDrop = ((npc.getTemplate().getLevel() > (killer.getLevel() - 15)) && (npc.getTemplate().getLevel() < (killer.getLevel() + 15))) ? NPC_DROP.getOrDefault(npcId, MINION_DROP) : new HashSet<>();
 			for (ItemChanceHolder drop : monsterDrop)
 			{
 				if (getRandom(100) < drop.getChance())
@@ -382,9 +433,9 @@ public class BattleWithKeber extends LongTimeEvent
 				}
 			}
 			
-			if (BOSSES.contains(npc.getId()))
+			if (BOSSES.contains(npcId))
 			{
-				changeNpcSpawn(getFieldType(npc.getId()), true, false);
+				changeNpcSpawn(getFieldType(npcId), true, false);
 				World.broadcastToVisiblePlayers(killer, new ExShowScreenMessage(BROADCAST_MESSAGES.get(EVENT_MESSAGE_KILL), ExShowScreenMessage.TOP_CENTER, 10000, killer.getName()));
 				killer.sendPacket(new ExShowScreenMessage(BROADCAST_MESSAGES.get(EVENT_MESSAGE_TO_KILLER), ExShowScreenMessage.TOP_CENTER, 5000));
 				World.forFirstVisibleObject(npc, Npc.class, crystal -> crystal.getId() == KEBER_SEAL_STONE, crystal ->
@@ -395,6 +446,13 @@ public class BattleWithKeber extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Calculates the remaining time in milliseconds for a specific event stage.<br>
+	 * It adjusts the target time based on the provided {@code type}.<br>
+	 * If the calculated time has already passed, it adds one day to the result.
+	 * @param type The integer representing the event stage type.
+	 * @return The remaining time in milliseconds until the next stage occurs.
+	 */
 	private long getMsTimeForEventStage(int type)
 	{
 		final Calendar returnTime = Calendar.getInstance();
@@ -424,9 +482,11 @@ public class BattleWithKeber extends LongTimeEvent
 	}
 	
 	/**
-	 * Because value is set and we know all ids, it can be used to get fast access to any field monster.
-	 * @param npcId
-	 * @return 0 - Plains, 1 - War-Torn, 2 - Silent Valley
+	 * Determines the difficulty level of an NPC based on its unique ID.<br>
+	 * It maps specific IDs to a numeric field type.<br>
+	 * Returns -1 if the ID does not match any known category.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return An integer representing the field type, or -1 if not found.
 	 */
 	private int getFieldType(int npcId)
 	{
@@ -446,6 +506,14 @@ public class BattleWithKeber extends LongTimeEvent
 		return -1;
 	}
 	
+	/**
+	 * Updates the NPC spawn status based on the event type.<br>
+	 * This method handles removing or deleting specific monsters from the world.<br>
+	 * It can also clear all active spawn groups if requested.
+	 * @param type The identifier for the current event stage.
+	 * @param delete Determines whether to permanently delete the objects.
+	 * @param removeAll If {@code true}, it despawns all groups in the template.
+	 */
 	private void changeNpcSpawn(int type, boolean delete, boolean removeAll)
 	{
 		if (removeAll)
@@ -455,40 +523,48 @@ public class BattleWithKeber extends LongTimeEvent
 		
 		for (WorldObject wo : World.getVisibleObjects())
 		{
-			if (!wo.isMonster())
+			final boolean isMonster = wo.isMonster();
+			if (!isMonster)
 			{
 				continue;
 			}
 			
+			final int woId = wo.getId();
 			if (((type == 0) || (type == 3)) //
-				&& ((!removeAll && (NORMAL_MINIONS.get(0) == wo.getId())) //
-					|| (ELITE_MINIONS.get(0) == wo.getId()) //
-					|| (BRAINWASHED_MINIONS.get(0) == wo.getId()) //
-					|| (removeAll && ((KISHAN == wo.getId()) || (KEBER_LOW == wo.getId())))))
+				&& ((!removeAll && (NORMAL_MINIONS.get(0) == woId)) //
+					|| (ELITE_MINIONS.get(0) == woId) //
+					|| (BRAINWASHED_MINIONS.get(0) == woId) //
+					|| (removeAll && ((KISHAN == woId) || (KEBER_LOW == woId)))))
 			{
 				removeSpawn(wo, delete);
 			}
 			
 			if (((type == 1) || (type == 3)) //
-				&& ((!removeAll && (NORMAL_MINIONS.get(1) == wo.getId())) //
-					|| (ELITE_MINIONS.get(1) == wo.getId()) //
-					|| (BRAINWASHED_MINIONS.get(1) == wo.getId()) //
-					|| (removeAll && ((NOMA == wo.getId()) || (KEBER_MIDDLE == wo.getId())))))
+				&& ((!removeAll && (NORMAL_MINIONS.get(1) == woId)) //
+					|| (ELITE_MINIONS.get(1) == woId) //
+					|| (BRAINWASHED_MINIONS.get(1) == woId) //
+					|| (removeAll && ((NOMA == woId) || (KEBER_MIDDLE == woId)))))
 			{
 				removeSpawn(wo, delete);
 			}
 			
 			if (((type == 2) || (type == 3)) //
-				&& ((!removeAll && (NORMAL_MINIONS.get(2) == wo.getId())) //
-					|| (ELITE_MINIONS.get(2) == wo.getId()) //
-					|| (BRAINWASHED_MINIONS.get(2) == wo.getId()) //
-					|| (removeAll && ((SPALL == wo.getId()) || (KEBER_HIGH == wo.getId())))))
+				&& ((!removeAll && (NORMAL_MINIONS.get(2) == woId)) //
+					|| (ELITE_MINIONS.get(2) == woId) //
+					|| (BRAINWASHED_MINIONS.get(2) == woId) //
+					|| (removeAll && ((SPALL == woId) || (KEBER_HIGH == woId)))))
 			{
 				removeSpawn(wo, delete);
 			}
 		}
 	}
 	
+	/**
+	 * Stops the respawn of a specific {@code WorldObject}.<br>
+	 * Deletes the object if requested and certain conditions are met.
+	 * @param wo The {@code WorldObject} to process.
+	 * @param delete Whether to attempt deleting the object from the world.
+	 */
 	private void removeSpawn(WorldObject wo, boolean delete)
 	{
 		final Npc npc = (wo.asNpc());
@@ -499,6 +575,11 @@ public class BattleWithKeber extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code BattleWithKeber} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BattleWithKeber();

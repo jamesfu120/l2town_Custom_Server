@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the logic for applying a burning effect to entities.<br>
+ * It manages how the {@code BurningBuff} interacts with players and NPCs in the Primeval Isle area.
  * @author petryxa
  */
 public class BurningBuff extends Script
@@ -37,11 +39,25 @@ public class BurningBuff extends Script
 	// Skill
 	private static final SkillHolder BURNING = new SkillHolder(48054, 1);
 	
+	/**
+	 * Private constructor for the {@code BurningBuff} class.<br>
+	 * It initializes the script by registering the required attack ID.
+	 */
 	private BurningBuff()
 	{
 		addAttackId(TYRANNOSAURUS);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the {@code Player} has the burning effect.<br>
+	 * If they do not, it applies the burning effect to them.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt by the attack.
+	 * @param isSummon Indicates if the attacker is a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -51,6 +67,11 @@ public class BurningBuff extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code BurningBuff} class.<br>
+	 * It initializes a new instance of the script to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BurningBuff();

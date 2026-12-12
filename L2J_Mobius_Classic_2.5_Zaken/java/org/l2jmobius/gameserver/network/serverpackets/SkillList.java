@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of available skills to the client.<br>
+ * It is used to populate the skill window or other UI elements that display skills.
  * @author Mobius
  */
 public class SkillList extends ServerPacket
@@ -57,11 +59,27 @@ public class SkillList extends ServerPacket
 		buffer.writeInt(_lastLearnedSkillId);
 	}
 	
+	/**
+	 * Adds a new skill to the internal list.<br>
+	 * This method creates a {@code Skill} object using the provided parameters.
+	 * @param id The unique identifier for the skill.
+	 * @param reuseDelayGroup The group ID for the skill's reuse delay.
+	 * @param level The current level of the skill.
+	 * @param subLevel The current sub-level of the skill.
+	 * @param passive Set to {@code true} if the skill is a passive ability.
+	 * @param disabled Set to {@code true} if the skill is currently disabled.
+	 * @param enchanted Set to {@code true} if the skill has been enchanted.
+	 */
 	public void addSkill(int id, int reuseDelayGroup, int level, int subLevel, boolean passive, boolean disabled, boolean enchanted)
 	{
 		_skills.add(new Skill(id, reuseDelayGroup, level, subLevel, passive, disabled, enchanted));
 	}
 	
+	/**
+	 * Updates the ID of the most recently learned skill.<br>
+	 * This value is used to track progress in the skill list.
+	 * @param lastLearnedSkillId The unique identifier for the last skill learned.
+	 */
 	public void setLastLearnedSkillId(int lastLearnedSkillId)
 	{
 		_lastLearnedSkillId = lastLearnedSkillId;

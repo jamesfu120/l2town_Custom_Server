@@ -32,12 +32,19 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target of a {@code Skill} belongs to a specific {@code Race}.<br>
+ * This condition ensures that a skill can only be cast on creatures of the correct type.
  * @author UnAfraid, Mobius
  */
 public class TargetRaceSkillCondition implements ISkillCondition
 {
 	private final Set<Race> _races = EnumSet.noneOf(Race.class);
 	
+	/**
+	 * Creates a new condition to check the race of a target.<br>
+	 * This constructor extracts the required race from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the "race" enum value.
+	 */
 	public TargetRaceSkillCondition(StatSet params)
 	{
 		final List<Race> races = params.getEnumList("race", Race.class);
@@ -51,6 +58,15 @@ public class TargetRaceSkillCondition implements ISkillCondition
 		}
 	}
 	
+	/**
+	 * Checks if the skill can be used on a specific target.<br>
+	 * It verifies that the target is a {@code Creature}.<br>
+	 * It also checks if the target belongs to the required race.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object being targeted.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

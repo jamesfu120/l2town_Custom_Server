@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
+/**
+ * Defines the different types of warehouse lists available in the game.<br>
+ * This enum is used to categorize and identify specific warehouse categories for network communication.
+ */
 public enum WarehouseListType
 {
 	WEAPON,

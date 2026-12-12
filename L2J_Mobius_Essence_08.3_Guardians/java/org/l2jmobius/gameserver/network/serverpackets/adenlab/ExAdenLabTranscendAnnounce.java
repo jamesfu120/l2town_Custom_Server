@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet announces the transcendence of a character in the Aden Lab.<br>
+ * It is sent to clients to synchronize the visual or state changes associated with this event.
  * @author Mobius
  */
 public class ExAdenLabTranscendAnnounce extends ServerPacket
@@ -34,6 +36,13 @@ public class ExAdenLabTranscendAnnounce extends ServerPacket
 	private final int _bossId;
 	private final byte _enchant;
 	
+	/**
+	 * This method creates a new {@code ExAdenLabTranscendAnnounce} packet.<br>
+	 * It is used to announce transcendence information in the Aden Lab.
+	 * @param name The name of the character or entity.
+	 * @param bossId The unique identifier for the boss.
+	 * @param enchant The enchantment level of the item.
+	 */
 	public ExAdenLabTranscendAnnounce(String name, int bossId, byte enchant)
 	{
 		_name = name;

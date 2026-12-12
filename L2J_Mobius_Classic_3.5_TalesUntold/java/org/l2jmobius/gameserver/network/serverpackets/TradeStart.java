@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to initiate a trade between two players.<br>
+ * It contains the necessary data to open the trade window and display items.
  * @author Mobius
  */
 public class TradeStart extends AbstractItemPacket
@@ -41,6 +43,13 @@ public class TradeStart extends AbstractItemPacket
 	private final Collection<Item> _itemList;
 	private int _mask = 0;
 	
+	/**
+	 * Initializes a new trade start packet.<br>
+	 * This constructor sets the sender type and identifies the player.<br>
+	 * It also determines the trade partner and available items.
+	 * @param sendType The type of message being sent.
+	 * @param player The {@code Player} who is initiating the trade.
+	 */
 	public TradeStart(int sendType, Player player)
 	{
 		_sendType = sendType;
@@ -49,22 +58,26 @@ public class TradeStart extends AbstractItemPacket
 		_itemList = _player.getInventory().getAvailableItems(true, (_player.isGM() && GeneralConfig.GM_TRADE_RESTRICTED_ITEMS), false);
 		if (_partner != null)
 		{
-			if (player.getFriendList().contains(_partner.getObjectId()))
+			final int objectId = _partner.getObjectId();
+			if (player.getFriends().contains(objectId))
 			{
 				_mask |= 0x01;
 			}
 			
-			if ((player.getClanId() > 0) && (player.getClanId() == _partner.getClanId()))
+			final int clanId = player.getClanId();
+			if ((clanId > 0) && (clanId == _partner.getClanId()))
 			{
 				_mask |= 0x02;
 			}
 			
-			if ((MentorManager.getInstance().getMentee(player.getObjectId(), _partner.getObjectId()) != null) || (MentorManager.getInstance().getMentee(_partner.getObjectId(), player.getObjectId()) != null))
+			final int playerObjectId = player.getObjectId();
+			if ((MentorManager.getInstance().getMentee(playerObjectId, objectId) != null) || (MentorManager.getInstance().getMentee(objectId, playerObjectId) != null))
 			{
 				_mask |= 0x04;
 			}
 			
-			if ((player.getAllyId() > 0) && (player.getAllyId() == _partner.getAllyId()))
+			final int playerAllyId = player.getAllyId();
+			if ((playerAllyId > 0) && (playerAllyId == _partner.getAllyId()))
 			{
 				_mask |= 0x08;
 			}
@@ -89,8 +102,9 @@ public class TradeStart extends AbstractItemPacket
 		buffer.writeByte(_sendType);
 		if (_sendType == 2)
 		{
-			buffer.writeInt(_itemList.size());
-			buffer.writeInt(_itemList.size());
+			final int itemListSize = _itemList.size();
+			buffer.writeInt(itemListSize);
+			buffer.writeInt(itemListSize);
 			for (Item item : _itemList)
 			{
 				writeItem(item, buffer);

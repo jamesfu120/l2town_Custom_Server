@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated to dismount player from pet.
+ * This task handles the logic for dismounting a {@code Player} from a pet.<br>
+ * It ensures the transition between mounted and unmounted states is processed correctly.
  * @author UnAfraid
  */
 public class DismountTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new task to dismount a player from their pet.<br>
+	 * This constructor initializes the task with the target {@code Player}.
+	 * @param player The {@code Player} who will be dismounted.
+	 */
 	public DismountTask(Player player)
 	{
 		_player = player;

@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionItemId.
+ * This class represents a condition based on an item ID.<br>
+ * It is used to check if a specific {@code ItemTemplate} exists or meets certain criteria.
  * @author mkizub
  */
 public class ConditionItemId extends Condition
@@ -29,8 +30,9 @@ public class ConditionItemId extends Condition
 	private final int _itemId;
 	
 	/**
-	 * Instantiates a new condition item id.
-	 * @param itemId the item id
+	 * Creates a new instance of {@code ConditionItemId}.<br>
+	 * This constructor sets the required item ID for the condition.
+	 * @param itemId The unique identifier for the item.
 	 */
 	public ConditionItemId(int itemId)
 	{
@@ -38,8 +40,14 @@ public class ConditionItemId extends Condition
 	}
 	
 	/**
-	 * Test impl.
-	 * @return true, if successful
+	 * Checks if the provided {@code ItemTemplate} matches a specific ID.<br>
+	 * This method returns {@code true} if the item is not {@code null} and its ID matches the stored value.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template to check.
+	 * @return {@code true} if the item ID matches, otherwise {@code false}.
 	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)

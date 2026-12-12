@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00050_LanoscosSpecialBait.Q00050_LanoscosSpecialBait;
 
+/**
+ * Chest Caught With A Bait Of Wind (27)
+ */
 public class Q00027_ChestCaughtWithABaitOfWind extends Quest
 {
 	// NPCs
@@ -63,11 +66,21 @@ public class Q00027_ChestCaughtWithABaitOfWind extends Quest
 		{
 			case "31570-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 27))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31570-07.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, LARGE_BLUE_TREASURE_CHEST))
 				{
 					st.setCond(2);
@@ -82,10 +95,15 @@ public class Q00027_ChestCaughtWithABaitOfWind extends Quest
 			}
 			case "31434-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, STRANGE_BLUEPRINT))
 				{
 					htmltext = "31434-02.htm";
-					takeItems(player, STRANGE_BLUEPRINT, 1);
+					takeItems(player, STRANGE_BLUEPRINT, -1);
 					giveItems(player, BLACK_PEARL_RING, 1);
 					st.exitQuest(false, true);
 				}

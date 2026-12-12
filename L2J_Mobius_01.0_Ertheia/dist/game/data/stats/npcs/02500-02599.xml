@@ -5,7 +5,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2676" mp="1507" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -31,7 +31,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2676" mp="1507" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -41,7 +41,7 @@
 				<run ground="160" />
 			</speed>
 		</stats>
-		<ai isAggressive="false" />
+		<ai aggroRange="300" isAggressive="false" />
 		<skillList>
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
@@ -56,7 +56,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2676" mp="1507" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -66,7 +66,7 @@
 				<run ground="160" />
 			</speed>
 		</stats>
-		<ai isAggressive="false" />
+		<ai aggroRange="300" isAggressive="false" />
 		<skillList>
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
@@ -809,17 +809,24 @@
 				<clan>NPC_TO_PC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="35">
+					<item id="57" min="100" max="200" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="35">
+					<item id="22" min="1" max="1" chance="50" /> <!-- Leather Shirt -->
+					<item id="29" min="1" max="1" chance="50" /> <!-- Leather Pants -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1866" min="1" max="1" chance="35" /> <!-- Corroded Suede -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="30" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="22" min="1" max="1" chance="17.5" /> <!-- Leather Shirt -->
-				<item id="29" min="1" max="1" chance="17.5" /> <!-- Leather Pants -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="2527" level="80" type="Monster" name="Ancient Kartia Researcher" title="50% Drop">
 		<parameters>
@@ -857,17 +864,24 @@
 				<clan>NPC_TO_PC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="50">
+					<item id="57" min="100" max="200" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="50">
+					<item id="22" min="1" max="1" chance="50" /> <!-- Leather Shirt -->
+					<item id="29" min="1" max="1" chance="50" /> <!-- Leather Pants -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1866" min="1" max="1" chance="50" /> <!-- Corroded Suede -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="30" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="22" min="1" max="1" chance="25" /> <!-- Leather Shirt -->
-				<item id="29" min="1" max="1" chance="25" /> <!-- Leather Pants -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="2528" level="85" type="Folk" name="">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->

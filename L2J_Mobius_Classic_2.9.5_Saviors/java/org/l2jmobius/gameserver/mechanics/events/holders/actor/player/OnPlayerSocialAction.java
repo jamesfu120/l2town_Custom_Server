@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} performs a social action.<br>
+ * It holds the necessary data for processing interactions between players in the game world.
  * @author St3eT
  */
 public class OnPlayerSocialAction implements IBaseEvent
@@ -28,22 +30,43 @@ public class OnPlayerSocialAction implements IBaseEvent
 	private final Player _player;
 	private final int _socialActionId;
 	
+	/**
+	 * Creates a new {@code OnPlayerSocialAction} event.<br>
+	 * This object stores the player who performed an action.<br>
+	 * It also records the specific ID of that social action.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param socialActionId The unique identifier for the social action.
+	 */
 	public OnPlayerSocialAction(Player player, int socialActionId)
 	{
 		_player = player;
 		_socialActionId = socialActionId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this social action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the social action.<br>
+	 * This ID identifies which specific social interaction occurred.
+	 * @return The {@code int} value of the social action ID.
+	 */
 	public int getSocialActionId()
 	{
 		return _socialActionId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this action.
+	 */
 	@Override
 	public EventType getType()
 	{

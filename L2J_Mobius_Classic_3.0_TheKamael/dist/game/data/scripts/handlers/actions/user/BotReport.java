@@ -23,11 +23,21 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IActionUserHandler;
 
 /**
- * Bot Report button player action handler.
+ * Handles the player action for clicking the bot report button.<br>
+ * This class processes reports submitted by users regarding automated behavior.
  * @author Nik
  */
 public class BotReport implements IActionUserHandler
 {
+	/**
+	 * Handles the action when a player reports a bot.<br>
+	 * Checks if the feature is enabled in {@code GeneralConfig}.<br>
+	 * Sends a message to the {@code Player} if it is disabled.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed True if the {@code Ctrl} key was held down.
+	 * @param shiftPressed True if the {@code Shift} key was held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet represents the result of an equipment upgrade attempt.<br>
+ * It is sent to the client to communicate whether the upgrade succeeded or failed.
  * @author Mobius
  */
 public class ExUpgradeSystemResult extends AbstractItemPacket
@@ -33,6 +35,12 @@ public class ExUpgradeSystemResult extends AbstractItemPacket
 	private final int _objectId;
 	private final int _success;
 	
+	/**
+	 * Creates a new {@code ExUpgradeSystemResult} packet.<br>
+	 * This packet sends the result of an equipment upgrade to the client.
+	 * @param objectId The unique identifier of the item being upgraded.
+	 * @param success The status of the upgrade attempt.
+	 */
 	public ExUpgradeSystemResult(int objectId, int success)
 	{
 		_objectId = objectId;

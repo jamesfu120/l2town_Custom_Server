@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -46,7 +45,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Guillotine AI
+ * This class handles the artificial intelligence for the {@code Guillotine} boss.<br>
+ * It manages the boss's behaviors, skills, and interactions during combat.
  * @author Notorion
  */
 public class Guillotine extends Script
@@ -100,6 +100,11 @@ public class Guillotine extends Script
 	private static final SkillHolder SLAVE3_DEATH_SKILL = new SkillHolder(34466, 1);
 	private final Map<Npc, Boolean> _deathSkillUsed = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code Guillotine} script.<br>
+	 * Registers attack and kill IDs for the boss and its slaves.<br>
+	 * Schedules the periodic spawning of the boss based on a weekly timer.
+	 */
 	public Guillotine()
 	{
 		addAttackId(SLAVE1_NPC_ID, SLAVE2_NPC_ID, SLAVE3_NPC_ID);
@@ -126,9 +131,50 @@ public class Guillotine extends Script
 			calendarGuillotineStart.add(Calendar.WEEK_OF_YEAR, 1);
 		}
 		
-		ThreadPool.scheduleAtFixedRate(this::spawnGuillotine, calendarGuillotineStart.getTimeInMillis() - currentTime, 604800000);
+		startScriptTimer("SPAWN_GUILLOTINE", calendarGuillotineStart.getTimeInMillis() - currentTime, 604800000);
 	}
 	
+	/**
+	 * Handles specific timer events for the {@code Guillotine} script.<br>
+	 * It checks if the boss is in the arena and monitors its health when requested.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.startsWith("DELETE_NPC_"))
+		{
+			npc.deleteMe();
+			return;
+		}
+		
+		switch (event)
+		{
+			case "SPAWN_GUILLOTINE":
+			{
+				spawnGuillotine();
+				break;
+			}
+			case "check_arena":
+			{
+				if (_spawnedMainBoss != null)
+				{
+					checkBossInArena();
+					checkBossHP();
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Spawns the main boss and initializes its state.<br>
+	 * This method removes existing spawns for {@code MAIN_BOSS_ID}.<br>
+	 * It creates a new {@code Npc} and sets global variables to true.<br>
+	 * Finally, it applies the initial barrier effects and starts quest timers.
+	 */
 	private void spawnGuillotine()
 	{
 		final Spawn oldSpawn = SpawnTable.getInstance().getAnySpawn(MAIN_BOSS_ID);
@@ -157,9 +203,9 @@ public class Guillotine extends Script
 			LIMIT_BARRIER.getSkill().applyEffects(_spawnedMainBoss, _spawnedMainBoss);
 			_spawnedMainBoss.setInvul(true);
 			_barrierActivated = true;
-			startQuestTimer("guillotine_barrier_start", 1000, _spawnedMainBoss, null);
+			startScriptTimer("guillotine_barrier_start", 1000, _spawnedMainBoss);
 			
-			startQuestTimer("check_arena", 10000, null, null, true);
+			startScriptTimer("check_arena", 10000, true);
 		}
 		catch (Exception e)
 		{
@@ -167,18 +213,15 @@ public class Guillotine extends Script
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if ("check_arena".equals(event) && (_spawnedMainBoss != null))
-		{
-			checkBossInArena();
-			checkBossHP();
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for specific boss mechanics like barriers and zone requirements.<br>
+	 * It also triggers slave-specific behaviors if the target is not the main boss.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -209,9 +252,17 @@ public class Guillotine extends Script
 		handleSlaveLogic(npc);
 	}
 	
+	/**
+	 * Processes the logic for slave NPCs.<br>
+	 * It checks if the {@code Npc} is one of the three specific slaves.<br>
+	 * It prevents the NPC from dying by resetting its health to 2 if it reaches 1.<br>
+	 * It triggers a death skill if the HP percentage falls below 30.
+	 * @param npc The {@code Npc} instance to process.
+	 */
 	private void handleSlaveLogic(Npc npc)
 	{
-		if ((npc.getId() == SLAVE1_NPC_ID) || (npc.getId() == SLAVE2_NPC_ID) || (npc.getId() == SLAVE3_NPC_ID))
+		final int npcId = npc.getId();
+		if ((npcId == SLAVE1_NPC_ID) || (npcId == SLAVE2_NPC_ID) || (npcId == SLAVE3_NPC_ID))
 		{
 			final double currentHp = npc.getCurrentHp();
 			final double maxHp = npc.getMaxHp();
@@ -228,6 +279,12 @@ public class Guillotine extends Script
 		}
 	}
 	
+	/**
+	 * Triggers a special death skill for an {@code Npc}.<br>
+	 * This method ensures the skill is only used once per entity.<br>
+	 * It schedules the removal of the {@code Npc} after the animation finishes.
+	 * @param npc The {@code Npc} instance that will perform the death skill.
+	 */
 	private void applyDeathSkill(Npc npc)
 	{
 		if (_deathSkillUsed.getOrDefault(npc, false))
@@ -260,10 +317,14 @@ public class Guillotine extends Script
 		if ((skillToUse != null) && (skillToUse.getSkill() != null))
 		{
 			SkillCaster.triggerCast(npc, npc, skillToUse.getSkill());
-			ThreadPool.schedule(npc::deleteMe, 1500);
+			startScriptTimer("DELETE_NPC_" + npc.getObjectId(), 1500, npc);
 		}
 	}
 	
+	/**
+	 * Verifies if the main boss is currently inside the arena zone.<br>
+	 * If the boss is outside the {@code ARENA_ZONE}, it teleports back to the {@code SPAWN_LOCATION}.
+	 */
 	private void checkBossInArena()
 	{
 		if ((ARENA_ZONE != null) && (_spawnedMainBoss != null) && !ARENA_ZONE.isInsideZone(_spawnedMainBoss))
@@ -272,6 +333,11 @@ public class Guillotine extends Script
 		}
 	}
 	
+	/**
+	 * Checks the current health of the main boss.<br>
+	 * Triggers different spawn events for clones and slaves based on health percentages.<br>
+	 * Manages the lifecycle of temporary clones by deleting them at specific thresholds.
+	 */
 	private void checkBossHP()
 	{
 		if (_spawnedMainBoss != null)
@@ -389,6 +455,14 @@ public class Guillotine extends Script
 		}
 	}
 	
+	/**
+	 * Spawns a specific number of slave NPCs around the main boss.<br>
+	 * The slaves are placed at random positions within a circular area.
+	 * @param npcId The unique identifier for the slave NPC to spawn.
+	 * @param count The total number of slaves to create.
+	 * @param minRadius The minimum distance from the boss for spawning.
+	 * @param maxRadius The maximum distance from the boss for spawning.
+	 */
 	private void spawnSlavesAroundBoss(int npcId, int count, int minRadius, int maxRadius)
 	{
 		final Location bossLoc = _spawnedMainBoss.getLocation();
@@ -403,6 +477,11 @@ public class Guillotine extends Script
 		}
 	}
 	
+	/**
+	 * Spawns temporary clones at specific locations.<br>
+	 * Clears the existing {@code _clonesTemp94} list before spawning new ones.<br>
+	 * Uses the {@code CLONESTEMP94_NPC_ID} to create each clone.
+	 */
 	private void spawnClonesTemp94()
 	{
 		final Location[] cloneLocations94 =
@@ -421,6 +500,10 @@ public class Guillotine extends Script
 		}
 	}
 	
+	/**
+	 * Spawns specific clones at predefined locations.<br>
+	 * These clones are added to the {@code _clonesTemp75} map for tracking.
+	 */
 	private void spawnClonesTemp75()
 	{
 		final Location[] cloneLocations75 =
@@ -437,6 +520,11 @@ public class Guillotine extends Script
 		}
 	}
 	
+	/**
+	 * Spawns the temporary clones at specific locations.<br>
+	 * This method populates the {@code _clonesTemp42} map with new {@code Npc} instances.<br>
+	 * It uses a predefined array of {@code Location} coordinates.
+	 */
 	private void spawnClonesTemp42()
 	{
 		final Location[] cloneLocations42 =
@@ -453,6 +541,11 @@ public class Guillotine extends Script
 		}
 	}
 	
+	/**
+	 * Spawns clones at specific predefined locations.<br>
+	 * This method adds multiple {@code Location} objects to the spawn list.<br>
+	 * It also broadcasts a screen message to players.
+	 */
 	private void spawnClones95()
 	{
 		final Location[] cloneLocations95 =
@@ -470,6 +563,11 @@ public class Guillotine extends Script
 		_spawnedMainBoss.broadcastPacket(new ExShowScreenMessage(NpcStringId.GUILLOTINE_SUMMONS_HIS_CLONE, ExShowScreenMessage.TOP_CENTER, 10000, true));
 	}
 	
+	/**
+	 * Spawns clones at specific predefined locations.<br>
+	 * It iterates through a set of {@code Location} coordinates to add them to the world.<br>
+	 * A screen message is broadcasted to players when the process completes.
+	 */
 	private void spawnClones75()
 	{
 		final Location[] cloneLocations75 =
@@ -488,6 +586,11 @@ public class Guillotine extends Script
 		_spawnedMainBoss.broadcastPacket(new ExShowScreenMessage(NpcStringId.GUILLOTINE_SUMMONS_HIS_CLONE, ExShowScreenMessage.TOP_CENTER, 10000, true));
 	}
 	
+	/**
+	 * Spawns clones at specific predefined locations.<br>
+	 * This method adds {@code CLONE_NPC_ID} to the current spawn list.<br>
+	 * It also broadcasts a screen message to all players.
+	 */
 	private void spawnClones50()
 	{
 		final Location[] cloneLocations50 =
@@ -505,17 +608,32 @@ public class Guillotine extends Script
 		_spawnedMainBoss.broadcastPacket(new ExShowScreenMessage(NpcStringId.GUILLOTINE_SUMMONS_HIS_CLONE, ExShowScreenMessage.TOP_CENTER, 10000, true));
 	}
 	
+	/**
+	 * Checks if the Guillotine boss is currently active.<br>
+	 * It returns {@code true} if the main boss has been spawned.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if the boss exists, {@code false} otherwise.
+	 */
 	public boolean isGuillotineActive()
 	{
 		return _spawnedMainBoss != null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the cleanup logic specifically for the main boss.<br>
+	 * If the main boss dies, it removes all active clones and slaves from the world.<br>
+	 * It also updates global variables and resets spawning flags.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		if (npc.getId() == MAIN_BOSS_ID)
 		{
-			cancelQuestTimers("check_arena");
+			cancelScriptTimers("check_arena");
 			
 			World.forEachVisibleObject(npc, Npc.class, spawnedNpc ->
 			{
@@ -538,6 +656,11 @@ public class Guillotine extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Guillotine} class.<br>
+	 * It initializes a new instance of the {@code Guillotine} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Guillotine();

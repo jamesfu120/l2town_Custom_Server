@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the {@code bloodycoin} chat command for players.<br>
+ * This class allows users to interact with the Bloody Coin system via a text command.
  * @author CostyKiller
  */
 public class BloodyCoinCommand implements IUserCommandHandler
@@ -37,6 +39,14 @@ public class BloodyCoinCommand implements IUserCommandHandler
 		180
 	};
 	
+	/**
+	 * Handles the execution of a specific user command.<br>
+	 * It checks if the {@code player} meets the required level for the Bloody Coin system.<br>
+	 * If requirements are met, it displays the current conquest statistics to the player.
+	 * @param id The unique identifier of the command being executed.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -70,6 +80,11 @@ public class BloodyCoinCommand implements IUserCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * These IDs are used to identify which commands this class processes.
+	 * @return an {@code int[]} array containing the valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

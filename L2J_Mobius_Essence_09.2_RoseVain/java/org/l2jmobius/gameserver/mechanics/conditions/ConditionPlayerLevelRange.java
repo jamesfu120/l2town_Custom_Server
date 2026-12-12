@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if a player's level falls within a specific range.<br>
+ * This {@code Condition} is used to validate the character level of an actor.
  * @author Zoey76
  */
 public class ConditionPlayerLevelRange extends Condition
@@ -28,14 +30,24 @@ public class ConditionPlayerLevelRange extends Condition
 	private final int[] _levels;
 	
 	/**
-	 * Instantiates a new condition player levels range.
-	 * @param levels the {@code levels} range.
+	 * Creates a new {@code ConditionPlayerLevelRange} object.<br>
+	 * This condition checks if a player's level falls within a specific range.
+	 * @param levels An array of integers representing the minimum and maximum levels.
 	 */
 	public ConditionPlayerLevelRange(int[] levels)
 	{
 		_levels = levels;
 	}
 	
+	/**
+	 * Checks if the {@code effector} level is within a specific range.<br>
+	 * This method validates the level of the creature performing the action.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if the level is within range, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

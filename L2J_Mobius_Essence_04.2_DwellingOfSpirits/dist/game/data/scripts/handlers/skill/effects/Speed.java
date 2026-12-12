@@ -19,6 +19,7 @@ package handlers.skill.effects;
 import java.util.List;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionUsingItemType;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
@@ -28,6 +29,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of speed modifiers to a {@code Creature}.<br>
+ * This effect adjusts movement and action speeds based on specific skill mechanics.
  * @author Sdw
  */
 public class Speed extends AbstractEffect
@@ -36,6 +39,11 @@ public class Speed extends AbstractEffect
 	private final StatModifierType _mode;
 	private ConditionUsingItemType _condition;
 	
+	/**
+	 * Creates a new {@code Speed} effect using the provided parameters.<br>
+	 * This constructor initializes the amount, mode, and weapon type conditions.
+	 * @param params The {@code StatSet} containing all configuration values.
+	 */
 	public Speed(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
@@ -66,31 +74,40 @@ public class Speed extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies a speed modification to the target creature.<br>
+	 * This method checks if the effect conditions are met before updating stats.<br>
+	 * It adjusts various movement speeds based on the defined mode and amount.
+	 * @param effected The {@code Creature} receiving the speed change.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
-		if (_condition == null || _condition.test(effected, effected, skill))
+		if ((_condition == null) || _condition.test(effected, effected, skill))
 		{
 			switch (_mode)
 			{
 				case DIFF:
 				{
-					effected.getStat().mergeAdd(Stat.RUN_SPEED, _amount);
-					effected.getStat().mergeAdd(Stat.WALK_SPEED, _amount);
-					effected.getStat().mergeAdd(Stat.SWIM_RUN_SPEED, _amount);
-					effected.getStat().mergeAdd(Stat.SWIM_WALK_SPEED, _amount);
-					effected.getStat().mergeAdd(Stat.FLY_RUN_SPEED, _amount);
-					effected.getStat().mergeAdd(Stat.FLY_WALK_SPEED, _amount);
+					final CreatureStat stat = effected.getStat();
+					stat.mergeAdd(Stat.RUN_SPEED, _amount);
+					stat.mergeAdd(Stat.WALK_SPEED, _amount);
+					stat.mergeAdd(Stat.SWIM_RUN_SPEED, _amount);
+					stat.mergeAdd(Stat.SWIM_WALK_SPEED, _amount);
+					stat.mergeAdd(Stat.FLY_RUN_SPEED, _amount);
+					stat.mergeAdd(Stat.FLY_WALK_SPEED, _amount);
 					break;
 				}
 				case PER:
 				{
-					effected.getStat().mergeMul(Stat.RUN_SPEED, (_amount / 100) + 1);
-					effected.getStat().mergeMul(Stat.WALK_SPEED, (_amount / 100) + 1);
-					effected.getStat().mergeMul(Stat.SWIM_RUN_SPEED, (_amount / 100) + 1);
-					effected.getStat().mergeMul(Stat.SWIM_WALK_SPEED, (_amount / 100) + 1);
-					effected.getStat().mergeMul(Stat.FLY_RUN_SPEED, (_amount / 100) + 1);
-					effected.getStat().mergeMul(Stat.FLY_WALK_SPEED, (_amount / 100) + 1);
+					final CreatureStat stat = effected.getStat();
+					stat.mergeMul(Stat.RUN_SPEED, (_amount / 100) + 1);
+					stat.mergeMul(Stat.WALK_SPEED, (_amount / 100) + 1);
+					stat.mergeMul(Stat.SWIM_RUN_SPEED, (_amount / 100) + 1);
+					stat.mergeMul(Stat.SWIM_WALK_SPEED, (_amount / 100) + 1);
+					stat.mergeMul(Stat.FLY_RUN_SPEED, (_amount / 100) + 1);
+					stat.mergeMul(Stat.FLY_WALK_SPEED, (_amount / 100) + 1);
 					break;
 				}
 			}

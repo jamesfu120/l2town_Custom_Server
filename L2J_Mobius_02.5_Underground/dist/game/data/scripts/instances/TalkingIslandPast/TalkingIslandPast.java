@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import quests.Q10385_RedThreadOfFate.Q10385_RedThreadOfFate;
 
 /**
- * Talking Island (Past) instance zone.
+ * Defines the configuration and logic for the Talking Island (Past) instance zone.<br>
+ * This class handles the specific behaviors and scripts associated with this area.
  * @author Gladicek, Trevor The Third
  */
 public class TalkingIslandPast extends InstanceScript
@@ -57,6 +58,11 @@ public class TalkingIslandPast extends InstanceScript
 	// Zones
 	private static final int TALKING_ISLAND_ZONE = 12035;
 	
+	/**
+	 * Initializes the {@code TalkingIslandPast} instance script.<br>
+	 * This constructor registers the required NPCs and zone IDs.<br>
+	 * It sets up the initial state for the talking island area.
+	 */
 	public TalkingIslandPast()
 	{
 		super(TEMPLATE_ID);
@@ -66,6 +72,14 @@ public class TalkingIslandPast extends InstanceScript
 		addCreatureSeeId(INVISIBLE_TI_NPC);
 	}
 	
+	/**
+	 * Handles specific events that occur within the instance.<br>
+	 * This method manages entering and exiting the instance zone.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -82,15 +96,43 @@ public class TalkingIslandPast extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "MSG":
+			{
+				showOnScreenMsg(player, NpcStringId.TALK_TO_THE_MYSTERIOUS_DARK_KNIGHT, ExShowScreenMessage.TOP_CENTER, 5000);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the first interaction between a player and an {@code Npc}.<br>
+	 * It returns the path to the dialogue file for that specific NPC.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML filename of the dialogue.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It checks for specific quest conditions to spawn a special NPC.<br>
+	 * If requirements are met, it starts the NPC following the player and shows messages.
+	 * @param player The {@code Player} who entered the zone.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean indicating if this is the first time the player has entered.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -101,12 +143,18 @@ public class TalkingIslandPast extends InstanceScript
 			knight.getAI().startFollow(player);
 			knight.setRunning();
 			showOnScreenMsg(player, NpcStringId.A_MYSTERIOUS_DARK_KNIGHT_IS_HERE, ExShowScreenMessage.TOP_CENTER, 5000);
-			getTimers().addTimer("MSG", null, 5000, null, player, n -> showOnScreenMsg(n.getPlayer(), NpcStringId.TALK_TO_THE_MYSTERIOUS_DARK_KNIGHT, ExShowScreenMessage.TOP_CENTER, 5000));
+			startScriptTimer("MSG", 5000, player);
 		}
 		
 		super.onEnter(player, instance, firstEnter);
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves the instance zone.<br>
+	 * If the {@code Creature} is a player, they are teleported to the town location.
+	 * @param creature The {@code Creature} that exited the zone.
+	 * @param zone The {@code ZoneType} of the zone being exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -117,6 +165,13 @@ public class TalkingIslandPast extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is triggered when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a {@code Player} who meets specific quest conditions.<br>
+	 * If requirements are met, it spawns a mysterious dark knight to follow the player.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} being seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -133,11 +188,16 @@ public class TalkingIslandPast extends InstanceScript
 				knight.getAI().startFollow(player);
 				knight.setRunning();
 				showOnScreenMsg(player, NpcStringId.A_MYSTERIOUS_DARK_KNIGHT_IS_HERE, ExShowScreenMessage.TOP_CENTER, 5000);
-				getTimers().addTimer("MSG", null, 5000, npc, player, n -> showOnScreenMsg(n.getPlayer(), NpcStringId.TALK_TO_THE_MYSTERIOUS_DARK_KNIGHT, ExShowScreenMessage.TOP_CENTER, 5000));
+				startScriptTimer("MSG", 5000, npc, player);
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code TalkingIslandPast} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new TalkingIslandPast();

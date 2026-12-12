@@ -32,16 +32,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * This class manages all Grand Bosses.
- * @version $Revision: 1.0.0.0 $ $Date: 2006/06/16 $
+ * This class manages the behavior and logic for all Grand Bosses.<br>
+ * It serves as a specialized entity type for high-level boss encounters.
  */
 public class GrandBoss extends Monster
 {
 	private boolean _useRaidCurse = true;
 	
 	/**
-	 * Creates a grand boss.
-	 * @param template the grand boss NPC template
+	 * Creates a new {@code GrandBoss} instance.<br>
+	 * This constructor initializes the boss with specific raid properties.<br>
+	 * It sets the {@code InstanceType} to {@code GrandBoss}.<br>
+	 * It marks the entity as a raid and makes it non-lethalable.
+	 * @param template The {@code NpcTemplate} used to create this boss.
 	 */
 	public GrandBoss(NpcTemplate template)
 	{
@@ -51,6 +54,11 @@ public class GrandBoss extends Monster
 		setLethalable(false);
 	}
 	
+	/**
+	 * This method is called when the {@code GrandBoss} instance is first created.<br>
+	 * It disables random walking for this entity.<br>
+	 * It also calls the {@code onSpawn()} method of the parent class.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -58,6 +66,13 @@ public class GrandBoss extends Monster
 		super.onSpawn();
 	}
 	
+	/**
+	 * Handles the logic when this boss dies.<br>
+	 * It rewards the {@code killer} if they are a playable character.<br>
+	 * Rewards include raid points and party messages.
+	 * @param killer The creature that killed the boss.
+	 * @return {@code true} if the death was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -76,20 +91,22 @@ public class GrandBoss extends Monster
 				party.broadcastPacket(msg);
 				for (Player member : party.getMembers())
 				{
-					RaidBossPointsManager.getInstance().addPoints(member, getId(), (getLevel() / 2) + Rnd.get(-5, 5));
+					final int id = getId();
+					RaidBossPointsManager.getInstance().addPoints(member, id, (getLevel() / 2) + Rnd.get(-5, 5));
 					if (member.isNoble())
 					{
-						Hero.getInstance().setRBkilled(member.getObjectId(), getId());
+						Hero.getInstance().setRBkilled(member.getObjectId(), id);
 					}
 				}
 			}
 			else
 			{
 				player.sendPacket(msg);
-				RaidBossPointsManager.getInstance().addPoints(player, getId(), (getLevel() / 2) + Rnd.get(-5, 5));
+				final int id = getId();
+				RaidBossPointsManager.getInstance().addPoints(player, id, (getLevel() / 2) + Rnd.get(-5, 5));
 				if (player.isNoble())
 				{
-					Hero.getInstance().setRBkilled(player.getObjectId(), getId());
+					Hero.getInstance().setRBkilled(player.getObjectId(), id);
 				}
 			}
 		}
@@ -97,23 +114,46 @@ public class GrandBoss extends Monster
 		return true;
 	}
 	
+	/**
+	 * Calculates the vitality points for a specific level and damage amount.<br>
+	 * This method returns a modified value based on the {@code Monster} class logic.
+	 * @param level The current level of the entity.
+	 * @param damage The amount of damage received.
+	 * @return The calculated vitality points as a {@code float}.
+	 */
 	@Override
 	public float getVitalityPoints(int level, long damage)
 	{
 		return -super.getVitalityPoints(level, damage) / 100;
 	}
 	
+	/**
+	 * Checks if the vitality rate should be applied.<br>
+	 * This method returns a {@code boolean} value.
+	 * @return {@code true} if the vitality rate is active, otherwise {@code false}.
+	 */
 	@Override
 	public boolean useVitalityRate()
 	{
 		return false;
 	}
 	
+	/**
+	 * Sets whether the boss applies a raid curse.<br>
+	 * Use {@code true} to enable the curse effect.<br>
+	 * Use {@code false} to disable the curse effect.
+	 * @param value The boolean state to set for the raid curse.
+	 */
 	public void setUseRaidCurse(boolean value)
 	{
 		_useRaidCurse = value;
 	}
 	
+	/**
+	 * Checks if the raid curse is currently active.<br>
+	 * This method returns the current state of the {@code _useRaidCurse} flag.
+	 * @return {@code true} if the raid curse is enabled, {@code false} otherwise.
+	 */
 	@Override
 	public boolean giveRaidCurse()
 	{

@@ -33,29 +33,43 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4" max="11" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.059">
+					<item id="36522" min="1" max="1" chance="99.6032" /> <!-- Silver -->
+					<item id="36864" min="1" max="1" chance="0.3968" /> <!-- Recipe: Iron Ore - Downgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36521" min="1" max="1" chance="5.7089" /> <!-- Iron Ore -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4" max="11" chance="70" /> <!-- Adena -->
-				<item id="36522" min="1" max="1" chance="0.075" /> <!-- Silver -->
-				<item id="36864" min="1" max="1" chance="0.0009" /> <!-- Recipe: Iron Ore - Downgrade -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36521" min="1" max="1" chance="5.685" /> <!-- Iron Ore -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21101" level="24" type="Monster" name="Langk Lizardman Shaman">
 		<parameters>
@@ -102,30 +116,44 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7" max="16" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4605">
+					<item id="36527" min="1" max="1" chance="36.4434" /> <!-- Synthetic Fiber -->
+					<item id="36872" min="1" max="1" chance="0.1452" /> <!-- Recipe: Fiber - Downgrade -->
+					<item id="6035" min="1" max="1" chance="63.4114" /> <!-- Magic Haste Potion -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36526" min="1" max="1" chance="24.1873" /> <!-- Fiber -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="7" max="16" chance="70" /> <!-- Adena -->
-				<item id="6035" min="1" max="1" chance="0.3" /> <!-- Magic Haste Potion -->
-				<item id="36527" min="1" max="1" chance="0.3" /> <!-- Synthetic Fiber -->
-				<item id="36872" min="1" max="1" chance="0.0009" /> <!-- Recipe: Fiber - Downgrade -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36526" min="1" max="1" chance="23.7" /> <!-- Fiber -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21102" level="30" type="Monster" name="Watchman of the Plains">
 		<parameters>
@@ -171,29 +199,43 @@
 				<clan>MONSTER_EYE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="9" max="21" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0938">
+					<item id="36547" min="1" max="1" chance="16.9737" /> <!-- Weapon Fragment -->
+					<item id="36537" min="1" max="1" chance="83.0263" /> <!-- Leather Braid -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="10.0579" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="20" grown="24" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="9" max="21" chance="70" /> <!-- Adena -->
-				<item id="36537" min="1" max="1" chance="0.075" /> <!-- Leather Braid -->
-				<item id="36547" min="1" max="1" chance="0.03" /> <!-- Weapon Fragment -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="10.42" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21103" level="31" type="Monster" name="Roughly Hewn Rock Golem">
 		<parameters>
@@ -237,31 +279,45 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="10" max="22" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.348">
+					<item id="36522" min="1" max="1" chance="2.6497" /> <!-- Silver -->
+					<item id="36552" min="1" max="1" chance="0.3117" /> <!-- Armor Fragment -->
+					<item id="36542" min="1" max="1" chance="1.2323" /> <!-- Silver Wire -->
+					<item id="1061" min="1" max="1" chance="95.8063" /> <!-- Major Healing Potion -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="10.4758" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="10" max="22" chance="70" /> <!-- Adena -->
-				<item id="1061" min="1" max="1" chance="2.245" /> <!-- Major Healing Potion -->
-				<item id="36522" min="1" max="1" chance="0.075" /> <!-- Silver -->
-				<item id="36542" min="1" max="1" chance="0.03" /> <!-- Silver Wire -->
-				<item id="36552" min="1" max="1" chance="0.0075" /> <!-- Armor Fragment -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="10.35" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21104" level="32" type="Monster" name="Delu Lizardman Supplier">
 		<parameters>
@@ -300,31 +356,45 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="12" max="27" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.0689">
+					<item id="36527" min="1" max="1" chance="7.2248" /> <!-- Synthetic Fiber -->
+					<item id="36557" min="1" max="1" chance="1.0114" /> <!-- Accessory Gem -->
+					<item id="36547" min="1" max="1" chance="0.3371" /> <!-- Weapon Fragment -->
+					<item id="1061" min="1" max="1" chance="91.4267" /> <!-- Major Healing Potion -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="13.0658" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="12" max="27" chance="70" /> <!-- Adena -->
-				<item id="1061" min="1" max="1" chance="2.832" /> <!-- Major Healing Potion -->
-				<item id="36527" min="1" max="1" chance="0.3" /> <!-- Synthetic Fiber -->
-				<item id="36547" min="1" max="1" chance="0.03" /> <!-- Weapon Fragment -->
-				<item id="36557" min="1" max="1" chance="0.03" /> <!-- Accessory Gem -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="12.86" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21105" level="33" type="Monster" name="Delu Lizardman Special Agent">
 		<parameters>
@@ -366,30 +436,44 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450" />
+		<ai type="ARCHER" clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="14" max="32" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0384">
+					<item id="36562" min="1" max="1" chance="45.3333" /> <!-- Greater Cokes -->
+					<item id="36552" min="1" max="1" chance="54.6667" /> <!-- Armor Fragment -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="15.0192" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="14" max="32" chance="70" /> <!-- Adena -->
-				<item id="36552" min="1" max="1" chance="0.03" /> <!-- Armor Fragment -->
-				<item id="36562" min="1" max="1" chance="0.03" /> <!-- Greater Cokes -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="14.42" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21106" level="34" type="Monster" name="Cursed Watchman">
 		<parameters>
@@ -437,30 +521,44 @@
 				<clan>MONSTER_EYE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="11" max="27" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3668">
+					<item id="36517" min="1" max="1" chance="71.2591" /> <!-- Leather -->
+					<item id="36537" min="1" max="1" chance="17.8148" /> <!-- Leather Braid -->
+					<item id="36557" min="1" max="1" chance="10.9261" /> <!-- Accessory Gem -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="12.6544" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="20" grown="24" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="11" max="27" chance="70" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="0.3" /> <!-- Leather -->
-				<item id="36537" min="1" max="1" chance="0.075" /> <!-- Leather Braid -->
-				<item id="36557" min="1" max="1" chance="0.03" /> <!-- Accessory Gem -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="12.29" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21107" level="35" type="Monster" name="Delu Lizardman Commander">
 		<parameters>
@@ -501,29 +599,43 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
 		<ai clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="25" max="56" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.348">
+					<item id="36522" min="1" max="1" chance="91.1115" /> <!-- Silver -->
+					<item id="36562" min="1" max="1" chance="8.8885" /> <!-- Greater Cokes -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="26.6956" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="30" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="25" max="56" chance="70" /> <!-- Adena -->
-				<item id="36522" min="1" max="1" chance="0.3" /> <!-- Silver -->
-				<item id="36562" min="1" max="1" chance="0.03" /> <!-- Greater Cokes -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="25.91" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21110" level="69" type="Monster" name="Swamp Predator">
 		<parameters>
@@ -566,33 +678,47 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="48" max="111" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.025">
+					<item id="1807" min="1" max="1" chance="49.4608" /> <!-- Recipe: Soulshot (A-grade) -->
+					<item id="3035" min="1" max="1" chance="49.4608" /> <!-- Recipe: Spiritshot (A-grade) -->
+					<item id="36915" min="1" max="1" chance="0.6352" /> <!-- Recipe: Weapon Fragment - Downgrade -->
+					<item id="36903" min="1" max="1" chance="0.4432" /> <!-- Recipe: Silver Wire - Downgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.3813" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0003" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0015" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="35" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="48" max="111" chance="70" /> <!-- Adena -->
-				<item id="1807" min="1" max="1" chance="0.03" /> <!-- Recipe: Soulshot (A-grade) -->
-				<item id="3035" min="1" max="1" chance="0.03" /> <!-- Recipe: Spiritshot (A-grade) -->
-				<item id="36903" min="1" max="1" chance="0.0009" /> <!-- Recipe: Silver Wire - Downgrade -->
-				<item id="36915" min="1" max="1" chance="0.0009" /> <!-- Recipe: Weapon Fragment - Downgrade -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.3" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.0009" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21111" level="70" type="Monster" name="Lava Wyrm">
 		<parameters>
@@ -631,33 +757,47 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="50" max="116" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0151">
+					<item id="5166" min="1" max="1" chance="85.5871" /> <!-- Recipe: Blessed Spiritshot Compressed Package (A-grade) -->
+					<item id="36873" min="1" max="1" chance="4.7108" /> <!-- Recipe: Synthetic Fiber - Downgrade -->
+					<item id="36916" min="1" max="1" chance="5.715" /> <!-- Recipe: Weapon Fragment - Upgrade -->
+					<item id="36904" min="1" max="1" chance="3.9871" /> <!-- Recipe: Silver Wire - Upgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.3997" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0003" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0016" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="72" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="50" max="116" chance="70" /> <!-- Adena -->
-				<item id="5166" min="1" max="1" chance="0.03" /> <!-- Recipe: Blessed Spiritshot Compressed Package (A-grade) -->
-				<item id="36873" min="1" max="1" chance="0.0009" /> <!-- Recipe: Synthetic Fiber - Downgrade -->
-				<item id="36904" min="1" max="1" chance="0.0009" /> <!-- Recipe: Silver Wire - Upgrade -->
-				<item id="36916" min="1" max="1" chance="0.0009" /> <!-- Recipe: Weapon Fragment - Upgrade -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.3" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.0009" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21112" level="71" type="Monster" name="Hames Orc Foot Soldier">
 		<parameters>
@@ -700,33 +840,47 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="61" max="141" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0324">
+					<item id="5281" min="1" max="1" chance="48.5928" /> <!-- Recipe: Greater Blessed Spiritshot Compressed Package (A-grade) -->
+					<item id="3956" min="1" max="1" chance="48.5928" /> <!-- Recipe: Blessed Spiritshot (A-grade) -->
+					<item id="36923" min="1" max="1" chance="0.5507" /> <!-- Recipe: Armor Fragment - Downgrade -->
+					<item id="36905" min="1" max="1" chance="2.2637" /> <!-- Recipe: Silver Wire - Combination -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.4857" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0004" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0019" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="61" max="141" chance="70" /> <!-- Adena -->
-				<item id="3956" min="1" max="1" chance="0.03" /> <!-- Recipe: Blessed Spiritshot (A-grade) -->
-				<item id="5281" min="1" max="1" chance="0.03" /> <!-- Recipe: Greater Blessed Spiritshot Compressed Package (A-grade) -->
-				<item id="36905" min="1" max="1" chance="0.0009" /> <!-- Recipe: Silver Wire - Combination -->
-				<item id="36923" min="1" max="1" chance="0.0009" /> <!-- Recipe: Armor Fragment - Downgrade -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.3" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.0009" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21113" level="72" type="Monster" name="Hames Orc Sniper">
 		<parameters>
@@ -769,34 +923,48 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="68" max="158" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0432">
+					<item id="3035" min="1" max="1" chance="32.5546" /> <!-- Recipe: Spiritshot (A-grade) -->
+					<item id="5156" min="1" max="1" chance="32.5546" /> <!-- Recipe: Soulshot Compressed Package (A-grade) -->
+					<item id="5166" min="1" max="1" chance="32.5546" /> <!-- Recipe: Blessed Spiritshot Compressed Package (A-grade) -->
+					<item id="36924" min="1" max="1" chance="1.918" /> <!-- Recipe: Armor Fragment - Upgrade -->
+					<item id="36915" min="1" max="1" chance="0.4182" /> <!-- Recipe: Weapon Fragment - Downgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.5425" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0004" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0022" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="68" max="158" chance="70" /> <!-- Adena -->
-				<item id="3035" min="1" max="1" chance="0.03" /> <!-- Recipe: Spiritshot (A-grade) -->
-				<item id="5156" min="1" max="1" chance="0.03" /> <!-- Recipe: Soulshot Compressed Package (A-grade) -->
-				<item id="5166" min="1" max="1" chance="0.03" /> <!-- Recipe: Blessed Spiritshot Compressed Package (A-grade) -->
-				<item id="36915" min="1" max="1" chance="0.0009" /> <!-- Recipe: Weapon Fragment - Downgrade -->
-				<item id="36924" min="1" max="1" chance="0.0009" /> <!-- Recipe: Armor Fragment - Upgrade -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.75" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.0009" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21115" level="74" type="Monster" name="Hames Orc Shaman">
 		<parameters>
@@ -843,34 +1011,48 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="56" max="131" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0289">
+					<item id="5281" min="1" max="1" chance="40.4377" /> <!-- Recipe: Greater Blessed Spiritshot Compressed Package (A-grade) -->
+					<item id="5166" min="1" max="1" chance="40.4377" /> <!-- Recipe: Blessed Spiritshot Compressed Package (A-grade) -->
+					<item id="36932" min="1" max="1" chance="8.1005" /> <!-- Recipe: Accessory Gem - Upgrade -->
+					<item id="36858" min="1" max="1" chance="10.566" /> <!-- Recipe: Leather - Upgrade -->
+					<item id="36923" min="1" max="1" chance="0.4581" /> <!-- Recipe: Armor Fragment - Downgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.4512" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0003" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0018" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="56" max="131" chance="70" /> <!-- Adena -->
-				<item id="5166" min="1" max="1" chance="0.03" /> <!-- Recipe: Blessed Spiritshot Compressed Package (A-grade) -->
-				<item id="5281" min="1" max="1" chance="0.03" /> <!-- Recipe: Greater Blessed Spiritshot Compressed Package (A-grade) -->
-				<item id="36858" min="1" max="1" chance="0.003" /> <!-- Recipe: Leather - Upgrade -->
-				<item id="36932" min="1" max="1" chance="0.003" /> <!-- Recipe: Accessory Gem - Upgrade -->
-				<item id="36923" min="1" max="1" chance="0.0009" /> <!-- Recipe: Armor Fragment - Downgrade -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.3" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.0009" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21116" level="75" type="Monster" name="Hames Orc Prefect">
 		<parameters>
@@ -923,33 +1105,47 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="89" max="207" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0059">
+					<item id="729" min="1" max="1" chance="65.5533" /> <!-- Scroll: Enchant Weapon (A-grade) -->
+					<item id="36939" min="1" max="1" chance="3.6961" /> <!-- Recipe: Greater Cokes - Downgrade -->
+					<item id="36865" min="1" max="1" chance="7.577" /> <!-- Recipe: Silver - Downgrade -->
+					<item id="36924" min="1" max="1" chance="23.1736" /> <!-- Recipe: Armor Fragment - Upgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.7144" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0005" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0028" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14" />
 			<height normal="24" grown="28.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="89" max="207" chance="70" /> <!-- Adena -->
-				<item id="729" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (A-grade) -->
-				<item id="36924" min="1" max="1" chance="0.003" /> <!-- Recipe: Armor Fragment - Upgrade -->
-				<item id="36865" min="1" max="1" chance="0.0009" /> <!-- Recipe: Silver - Downgrade -->
-				<item id="36939" min="1" max="1" chance="0.0009" /> <!-- Recipe: Greater Cokes - Downgrade -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.75" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.0009" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21117" level="19" type="Monster" name="Kasha Imp">
 		<parameters>
@@ -986,16 +1182,35 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="4" max="10" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.1458">
+					<item id="734" min="1" max="1" chance="100" /> <!-- Wind Walk Potion -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="4.8506" /> <!-- Thread -->
+			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="10" />
@@ -1038,16 +1253,35 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="5" max="11" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6046">
+					<item id="6035" min="1" max="1" chance="100" /> <!-- Magic Haste Potion -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="5.119" /> <!-- Thread -->
+			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="14" />
@@ -1094,16 +1328,44 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="6" max="13" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="6.333">
+					<item id="36556" min="1" max="1" chance="4.3567" /> <!-- Accessory Gem (Low-grade) -->
+					<item id="36551" min="1" max="1" chance="1.2813" /> <!-- Armor Fragment (Low-grade) -->
+					<item id="36561" min="1" max="1" chance="1.0623" /> <!-- Cokes -->
+					<item id="36526" min="1" max="1" chance="30.8755" /> <!-- Fiber -->
+					<item id="36516" min="1" max="1" chance="28.4054" /> <!-- Worn Leather -->
+					<item id="36536" min="1" max="1" chance="7.1014" /> <!-- Worn Leather Braid -->
+					<item id="36521" min="1" max="1" chance="10.9252" /> <!-- Iron Ore -->
+					<item id="36541" min="1" max="1" chance="5.0724" /> <!-- Steel Wire -->
+					<item id="36531" min="1" max="1" chance="9.4685" /> <!-- Thread -->
+					<item id="36546" min="1" max="1" chance="1.4513" /> <!-- Weapon Fragment (Low-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="6.3465" /> <!-- Thread -->
+			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="12" />
@@ -1156,16 +1418,44 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="7" max="17" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="8.1457">
+					<item id="36556" min="1" max="1" chance="4.3567" /> <!-- Accessory Gem (Low-grade) -->
+					<item id="36551" min="1" max="1" chance="1.2813" /> <!-- Armor Fragment (Low-grade) -->
+					<item id="36561" min="1" max="1" chance="1.0623" /> <!-- Cokes -->
+					<item id="36526" min="1" max="1" chance="30.8755" /> <!-- Fiber -->
+					<item id="36516" min="1" max="1" chance="28.4054" /> <!-- Worn Leather -->
+					<item id="36536" min="1" max="1" chance="7.1014" /> <!-- Worn Leather Braid -->
+					<item id="36521" min="1" max="1" chance="10.9252" /> <!-- Iron Ore -->
+					<item id="36541" min="1" max="1" chance="5.0724" /> <!-- Steel Wire -->
+					<item id="36531" min="1" max="1" chance="9.4685" /> <!-- Thread -->
+					<item id="36546" min="1" max="1" chance="1.4513" /> <!-- Weapon Fragment (Low-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="8.163" /> <!-- Thread -->
+			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="10" />
@@ -1212,16 +1502,44 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="7" max="15" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.1477">
+					<item id="36556" min="1" max="1" chance="4.3567" /> <!-- Accessory Gem (Low-grade) -->
+					<item id="36551" min="1" max="1" chance="1.2813" /> <!-- Armor Fragment (Low-grade) -->
+					<item id="36561" min="1" max="1" chance="1.0623" /> <!-- Cokes -->
+					<item id="36526" min="1" max="1" chance="30.8755" /> <!-- Fiber -->
+					<item id="36516" min="1" max="1" chance="28.4054" /> <!-- Worn Leather -->
+					<item id="36536" min="1" max="1" chance="7.1014" /> <!-- Worn Leather Braid -->
+					<item id="36521" min="1" max="1" chance="10.9252" /> <!-- Iron Ore -->
+					<item id="36541" min="1" max="1" chance="5.0724" /> <!-- Steel Wire -->
+					<item id="36531" min="1" max="1" chance="9.4685" /> <!-- Thread -->
+					<item id="36546" min="1" max="1" chance="1.4513" /> <!-- Weapon Fragment (Low-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="7.1629" /> <!-- Thread -->
+			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="13" />
@@ -1268,16 +1586,44 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="7" max="16" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.5493">
+					<item id="36556" min="1" max="1" chance="4.3567" /> <!-- Accessory Gem (Low-grade) -->
+					<item id="36551" min="1" max="1" chance="1.2813" /> <!-- Armor Fragment (Low-grade) -->
+					<item id="36561" min="1" max="1" chance="1.0623" /> <!-- Cokes -->
+					<item id="36526" min="1" max="1" chance="30.8755" /> <!-- Fiber -->
+					<item id="36516" min="1" max="1" chance="28.4054" /> <!-- Worn Leather -->
+					<item id="36536" min="1" max="1" chance="7.1014" /> <!-- Worn Leather Braid -->
+					<item id="36521" min="1" max="1" chance="10.9252" /> <!-- Iron Ore -->
+					<item id="36541" min="1" max="1" chance="5.0724" /> <!-- Steel Wire -->
+					<item id="36531" min="1" max="1" chance="9.4685" /> <!-- Thread -->
+					<item id="36546" min="1" max="1" chance="1.4513" /> <!-- Weapon Fragment (Low-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="7.5653" /> <!-- Thread -->
+			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="17" />
@@ -1331,16 +1677,44 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="9" max="21" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="9.9327">
+					<item id="36556" min="1" max="1" chance="4.3567" /> <!-- Accessory Gem (Low-grade) -->
+					<item id="36551" min="1" max="1" chance="1.2813" /> <!-- Armor Fragment (Low-grade) -->
+					<item id="36561" min="1" max="1" chance="1.0623" /> <!-- Cokes -->
+					<item id="36526" min="1" max="1" chance="30.8755" /> <!-- Fiber -->
+					<item id="36516" min="1" max="1" chance="28.4054" /> <!-- Worn Leather -->
+					<item id="36536" min="1" max="1" chance="7.1014" /> <!-- Worn Leather Braid -->
+					<item id="36521" min="1" max="1" chance="10.9252" /> <!-- Iron Ore -->
+					<item id="36541" min="1" max="1" chance="5.0724" /> <!-- Steel Wire -->
+					<item id="36531" min="1" max="1" chance="9.4685" /> <!-- Thread -->
+					<item id="36546" min="1" max="1" chance="1.4513" /> <!-- Weapon Fragment (Low-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="9.9537" /> <!-- Thread -->
+			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="14" />
@@ -1382,20 +1756,24 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4" max="10" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5271">
+					<item id="36561" min="1" max="1" chance="47.3" /> <!-- Cokes -->
+					<item id="735" min="1" max="1" chance="52.7" /> <!-- Haste Potion -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="4.7035" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="33.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4" max="10" chance="70" /> <!-- Adena -->
-				<item id="735" min="1" max="1" chance="0.3" /> <!-- Haste Potion -->
-				<item id="36561" min="1" max="1" chance="0.3" /> <!-- Cokes -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="4.771" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21125" level="19" type="Monster" name="Northern Trimden">
 		<parameters>
@@ -1427,16 +1805,17 @@
 		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="4" max="10" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5842">
+					<item id="36562" min="1" max="1" chance="0.9716" /> <!-- Greater Cokes -->
+					<item id="734" min="1" max="1" chance="99.0284" /> <!-- Wind Walk Potion -->
+				</group>
 			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="4.8984" /> <!-- Thread -->
+			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="27" />
@@ -1476,19 +1855,23 @@
 				<clan>WEREWOLF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5" max="11" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0116">
+					<item id="36562" min="1" max="1" chance="100" /> <!-- Greater Cokes -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="5.0184" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="29.7" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="5" max="11" chance="70" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="0.03" /> <!-- Greater Cokes -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="5.005" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21127" level="21" type="Monster" name="Northern Goblin">
 		<parameters>
@@ -1528,21 +1911,25 @@
 				<clan>GOBLIN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6" max="13" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3147">
+					<item id="36562" min="1" max="1" chance="1.5578" /> <!-- Greater Cokes -->
+					<item id="1804" min="1" max="1" chance="19.0533" /> <!-- Recipe: Soulshot (D-grade) -->
+					<item id="6035" min="1" max="1" chance="79.3889" /> <!-- Magic Haste Potion -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="6.3465" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="4" />
 			<height normal="15" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6" max="13" chance="70" /> <!-- Adena -->
-				<item id="6035" min="1" max="1" chance="0.3" /> <!-- Magic Haste Potion -->
-				<item id="1804" min="1" max="1" chance="0.075" /> <!-- Recipe: Soulshot (D-grade) -->
-				<item id="36562" min="1" max="1" chance="0.003" /> <!-- Greater Cokes -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="6.325" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21128" level="22" type="Monster" name="Spine Golem">
 		<parameters>
@@ -1586,19 +1973,23 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6" max="14" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0156">
+					<item id="36562" min="1" max="1" chance="100" /> <!-- Greater Cokes -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="6.7254" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6" max="14" chance="70" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="0.03" /> <!-- Greater Cokes -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="6.731" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21129" level="23" type="Monster" name="Kerope Werewolf Chief">
 		<parameters>
@@ -1642,21 +2033,25 @@
 				<clan>WEREWOLF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7" max="15" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3552">
+					<item id="36562" min="1" max="1" chance="1.5578" /> <!-- Greater Cokes -->
+					<item id="3032" min="1" max="1" chance="19.0533" /> <!-- Recipe: Spiritshot (D-grade) -->
+					<item id="6035" min="1" max="1" chance="79.3889" /> <!-- Magic Haste Potion -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="7.1629" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="29.7" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="7" max="15" chance="70" /> <!-- Adena -->
-				<item id="6035" min="1" max="1" chance="0.3" /> <!-- Magic Haste Potion -->
-				<item id="3032" min="1" max="1" chance="0.075" /> <!-- Recipe: Spiritshot (D-grade) -->
-				<item id="36562" min="1" max="1" chance="0.0075" /> <!-- Greater Cokes -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="7.127" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21130" level="24" type="Monster" name="Northern Goblin Captain">
 		<parameters>
@@ -1696,21 +2091,25 @@
 				<clan>GOBLIN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7" max="16" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.673">
+					<item id="36562" min="1" max="1" chance="0.8684" /> <!-- Greater Cokes -->
+					<item id="5273" min="1" max="1" chance="10.6212" /> <!-- Recipe: Greater Spiritshot Compressed Package (D-grade) -->
+					<item id="734" min="1" max="1" chance="88.5104" /> <!-- Wind Walk Potion -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="7.5653" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="4" />
 			<height normal="15" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="7" max="16" chance="70" /> <!-- Adena -->
-				<item id="734" min="1" max="1" chance="0.75" /> <!-- Wind Walk Potion -->
-				<item id="5273" min="1" max="1" chance="0.075" /> <!-- Recipe: Greater Spiritshot Compressed Package (D-grade) -->
-				<item id="36562" min="1" max="1" chance="0.0075" /> <!-- Greater Cokes -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="7.503" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21131" level="25" type="Monster" name="Reinforced Spine Golem">
 		<parameters>
@@ -1758,18 +2157,22 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7" max="16" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0181">
+					<item id="36562" min="1" max="1" chance="100" /> <!-- Greater Cokes -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="7.7944" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="7" max="16" chance="70" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="0.03" /> <!-- Greater Cokes -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="7.823" /> <!-- Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 </list>

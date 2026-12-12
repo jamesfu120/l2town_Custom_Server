@@ -20,7 +20,6 @@
  */
 package ai.others.PrisonManager;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -36,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserExit;
 import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserInfo;
 
 /**
+ * Manages the logic and state for players who are currently imprisoned.<br>
+ * This class handles entering, exiting, and tracking information for prisoners within a {@code ScriptZone}.
  * @author Fakee
  */
 public class PrisonManager extends Script
@@ -60,14 +61,31 @@ public class PrisonManager extends Script
 	private static final Location EXIT_LOCATION2 = new Location(59317, -43502, -2992);
 	private static final Location EXIT_LOCATION3 = new Location(60026, -44630, -2992);
 	
+	/**
+	 * Initializes the {@code PrisonManager} script.<br>
+	 * This constructor registers all required NPC talk IDs and zone entry/exit IDs.
+	 */
 	public PrisonManager()
 	{
 		addFirstTalkId(MORENDO, POMPOSO, DOLLOROSO, DOLCE, CANTABILE, AMOROSO, DELICATO, COMODO);
 		addTalkId(MORENDO, POMPOSO, DOLLOROSO, DOLCE, CANTABILE, AMOROSO, DELICATO, COMODO);
-		addEnterZoneId(PRISON_ZONE_1.getId(), PRISON_ZONE_2.getId(), PRISON_ZONE_3.getId(), PRISON_ENTER_ZONE.getId(), PRISON_ENTER_ZONE2.getId());
-		addExitZoneId(PRISON_ZONE_1.getId(), PRISON_ZONE_2.getId(), PRISON_ZONE_3.getId(), PRISON_ENTER_ZONE2.getId());
+		final int PRISON_ZONE_1Id = PRISON_ZONE_1.getId();
+		final int PRISON_ZONE_2Id = PRISON_ZONE_2.getId();
+		final int PRISON_ZONE_3Id = PRISON_ZONE_3.getId();
+		final int PRISON_ENTER_ZONE2Id = PRISON_ENTER_ZONE2.getId();
+		addEnterZoneId(PRISON_ZONE_1Id, PRISON_ZONE_2Id, PRISON_ZONE_3Id, PRISON_ENTER_ZONE.getId(), PRISON_ENTER_ZONE2Id);
+		addExitZoneId(PRISON_ZONE_1Id, PRISON_ZONE_2Id, PRISON_ZONE_3Id, PRISON_ENTER_ZONE2Id);
 	}
 	
+	/**
+	 * Handles specific events related to the prison system.<br>
+	 * It processes point collection for players.<br>
+	 * The method returns the name of the HTML file to display or {@code null}.
+	 * @param event The identifier of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the system.
+	 * @return A {@code String} representing the HTML content or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -97,21 +115,23 @@ public class PrisonManager extends Script
 					break;
 				}
 				
-				if (player.getVariables().getInt(PlayerVariables.PRISON_2_POINTS, 0) >= 108)
+				final int prison2Points = player.getVariables().getInt(PlayerVariables.PRISON_2_POINTS, 0);
+				if (prison2Points >= 108)
 				{
 					break;
 				}
 				
-				player.getVariables().set(PlayerVariables.PRISON_2_POINTS, player.getVariables().getInt(PlayerVariables.PRISON_2_POINTS, 0) + 1);
+				player.getVariables().set(PlayerVariables.PRISON_2_POINTS, prison2Points + 1);
 				player.getVariables().storeMe();
 				
 				player.sendPacket(new ExPrisonUserInfo(player, 2));
 				
-				if (npc.getId() == 34640)
+				final int npcId = npc.getId();
+				if (npcId == 34640)
 				{
 					htmltext = "34640-no.html";
 				}
-				else if (npc.getId() == 34638)
+				else if (npcId == 34638)
 				{
 					htmltext = "34638-no.html";
 				}
@@ -126,21 +146,23 @@ public class PrisonManager extends Script
 					break;
 				}
 				
-				if (player.getVariables().getInt(PlayerVariables.PRISON_3_POINTS, 0) >= 54)
+				final int prison3Points = player.getVariables().getInt(PlayerVariables.PRISON_3_POINTS, 0);
+				if (prison3Points >= 54)
 				{
 					break;
 				}
 				
-				player.getVariables().set(PlayerVariables.PRISON_3_POINTS, player.getVariables().getInt(PlayerVariables.PRISON_3_POINTS, 0) + 1);
+				player.getVariables().set(PlayerVariables.PRISON_3_POINTS, prison3Points + 1);
 				player.getVariables().storeMe();
 				
 				player.sendPacket(new ExPrisonUserInfo(player, 3));
 				
-				if (npc.getId() == 34637)
+				final int npcId = npc.getId();
+				if (npcId == 34637)
 				{
 					htmltext = "34637-no.html";
 				}
-				else if (npc.getId() == 34639)
+				else if (npcId == 34639)
 				{
 					htmltext = "34639-no.html";
 				}
@@ -148,6 +170,23 @@ public class PrisonManager extends Script
 				npc.doDie(null);
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the prison timers of the players.<br>
+	 * It checks the prison zone of the player and releases the player once the prison time is over.
+	 * @param event The identifier of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the system.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "PRISON_ZONE_CHECK":
 			{
 				if (PRISON_ZONE_1.isCharacterInZone(player))
@@ -176,7 +215,7 @@ public class PrisonManager extends Script
 						player.getVariables().set(PlayerVariables.PRISON_WAIT_TIME, System.currentTimeMillis() + 300000);
 						player.getVariables().storeMe();
 						player.sendPacket(new ExPrisonUserInfo(player, 2));
-						startQuestTimer("PRISON_ZONE_CHECK", 300000, null, player);
+						startScriptTimer("PRISON_ZONE_CHECK", 300000, player);
 					}
 				}
 				else if (PRISON_ZONE_3.isCharacterInZone(player))
@@ -196,16 +235,38 @@ public class PrisonManager extends Script
 						player.getVariables().set(PlayerVariables.PRISON_WAIT_TIME, System.currentTimeMillis() + 300000);
 						player.getVariables().storeMe();
 						player.sendPacket(new ExPrisonUserInfo(player, 3));
-						startQuestTimer("PRISON_ZONE_CHECK", 300000, null, player);
+						startScriptTimer("PRISON_ZONE_CHECK", 300000, player);
 					}
 				}
 				break;
 			}
+			case "PRISON_EXIT_TELEPORT":
+			{
+				final int pkKills = player.getPkKills();
+				if ((pkKills >= 10) && (pkKills < 35))
+				{
+					player.teleToLocation(61414, -42632, -2992);
+				}
+				else if ((pkKills >= 35) && (pkKills < 40))
+				{
+					player.teleToLocation(59147, -42547, -3000);
+				}
+				else if (pkKills >= 40)
+				{
+					player.teleToLocation(58969, -44995, -2992);
+				}
+				break;
+			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player} and processes prison-related events.<br>
+	 * It manages reputation, quest timers, and teleportation based on the zone ID.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -213,7 +274,9 @@ public class PrisonManager extends Script
 		{
 			final Player player = creature.asPlayer();
 			final long currentTime = System.currentTimeMillis();
-			final int waitTime = (int) (player.getVariables().getLong(PlayerVariables.PRISON_WAIT_TIME, 0) / 1000);
+			// Zero means no prison time is left, so the branches below never schedule a timer for a date that has passed.
+			final long prisonEndTime = player.getVariables().getLong(PlayerVariables.PRISON_WAIT_TIME, 0);
+			final int waitTime = (int) (prisonEndTime / 1000);
 			
 			if (zone.getId() == PRISON_ZONE_1.getId())
 			{
@@ -231,7 +294,10 @@ public class PrisonManager extends Script
 					player.sendPacket(new ExPrisonUserInfo(player, 1));
 					player.sendPacket(new ExPrisonUserEnter(1));
 					player.sendPacket(SystemMessageId.THE_DEATH_MELODY_HAS_FOUND_A_WARRIOR_WHOSE_SOUL_IS_CURSED_AND_BROUGH_THEM_TO_THE_CURSED_VILLAGE);
-					startQuestTimer("PRISON_ZONE_CHECK", player.getVariables().getLong(PlayerVariables.PRISON_WAIT_TIME, 0) - currentTime, null, player);
+					if (prisonEndTime > currentTime)
+					{
+						startScriptTimer("PRISON_ZONE_CHECK", prisonEndTime - currentTime, player);
+					}
 				}
 			}
 			else if (zone.getId() == PRISON_ZONE_2.getId())
@@ -253,7 +319,7 @@ public class PrisonManager extends Script
 						player.getVariables().set(PlayerVariables.PRISON_WAIT_TIME, currentTime + 300000);
 						player.getVariables().storeMe();
 						player.sendPacket(new ExPrisonUserInfo(player, 3));
-						startQuestTimer("PRISON_ZONE_CHECK", 300000, null, player);
+						startScriptTimer("PRISON_ZONE_CHECK", 300000, player);
 					}
 				}
 				else
@@ -261,7 +327,10 @@ public class PrisonManager extends Script
 					player.sendPacket(new ExPrisonUserInfo(player, 2));
 					player.sendPacket(new ExPrisonUserEnter(2));
 					player.sendPacket(SystemMessageId.THE_DEATH_MELODY_HAS_FOUND_A_WARRIOR_WHOSE_SOUL_IS_CURSED_AND_BROUGH_THEM_TO_THE_CURSED_VILLAGE);
-					startQuestTimer("PRISON_ZONE_CHECK", player.getVariables().getLong(PlayerVariables.PRISON_WAIT_TIME, 0) - currentTime, null, player);
+					if (prisonEndTime > currentTime)
+					{
+						startScriptTimer("PRISON_ZONE_CHECK", prisonEndTime - currentTime, player);
+					}
 				}
 			}
 			else if (zone.getId() == PRISON_ZONE_3.getId())
@@ -283,7 +352,7 @@ public class PrisonManager extends Script
 						player.getVariables().set(PlayerVariables.PRISON_WAIT_TIME, currentTime + 300000);
 						player.getVariables().storeMe();
 						player.sendPacket(new ExPrisonUserInfo(player, 3));
-						startQuestTimer("PRISON_ZONE_CHECK", 300000, null, player);
+						startScriptTimer("PRISON_ZONE_CHECK", 300000, player);
 					}
 				}
 				else
@@ -291,7 +360,10 @@ public class PrisonManager extends Script
 					player.sendPacket(new ExPrisonUserInfo(player, 3));
 					player.sendPacket(new ExPrisonUserEnter(3));
 					player.sendPacket(SystemMessageId.THE_DEATH_MELODY_HAS_FOUND_A_WARRIOR_WHOSE_SOUL_IS_CURSED_AND_BROUGH_THEM_TO_THE_CURSED_VILLAGE);
-					startQuestTimer("PRISON_ZONE_CHECK", player.getVariables().getLong(PlayerVariables.PRISON_WAIT_TIME, 0) - currentTime, null, player);
+					if (prisonEndTime > currentTime)
+					{
+						startScriptTimer("PRISON_ZONE_CHECK", prisonEndTime - currentTime, player);
+					}
 				}
 			}
 			else if (zone.getId() == PRISON_ENTER_ZONE.getId())
@@ -305,6 +377,13 @@ public class PrisonManager extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player} and processes prison-related actions.<br>
+	 * It may trigger teleports based on PK kills or send exit packets to the client.
+	 * @param creature The {@code Creature} that exited the zone.
+	 * @param zone The {@code ZoneType} that was just exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -314,22 +393,7 @@ public class PrisonManager extends Script
 			if (player.getVariables().getLong(PlayerVariables.PRISON_WAIT_TIME, 0) > 0)
 			{
 				// Wait exit zone to finish and teleport player.
-				ThreadPool.schedule(() ->
-				{
-					final int pkKills = player.getPkKills();
-					if ((pkKills >= 10) && (pkKills < 35))
-					{
-						player.teleToLocation(61414, -42632, -2992);
-					}
-					else if ((pkKills >= 35) && (pkKills < 40))
-					{
-						player.teleToLocation(59147, -42547, -3000);
-					}
-					else if (pkKills >= 40)
-					{
-						player.teleToLocation(58969, -44995, -2992);
-					}
-				}, 100);
+				startScriptTimer("PRISON_EXIT_TELEPORT", 100, player);
 			}
 			else if ((zone.getId() == PRISON_ZONE_1.getId()) || (zone.getId() == PRISON_ZONE_2.getId()) || (zone.getId() == PRISON_ZONE_3.getId()))
 			{
@@ -343,12 +407,24 @@ public class PrisonManager extends Script
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code PrisonManager} class.<br>
+	 * It initializes a new instance of the manager to start the system.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PrisonManager();

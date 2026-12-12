@@ -332,7 +332,7 @@
 			<value level="5">32</value>
 			<value level="6">33</value>
 			<value level="7">34</value>
-			<value level="8">32</value>
+			<value level="8">35</value>
 			<value level="9">36</value>
 			<value level="10">37</value>
 			<value level="11">38</value>
@@ -1602,8 +1602,10 @@
 			<value level="4">80</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="1">11</value>
+			<value level="2">14</value>
+			<value level="3">19</value>
+			<value level="4">22</value>
 		</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
@@ -1913,6 +1915,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1946,13 +1949,14 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>77</magicLevel>
-		<mpConsume>47</mpConsume>
+		<mpConsume>43</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>8000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2053,7 +2057,7 @@
 		<hitTime>2000</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>157</mpConsume>
+		<mpConsume>143</mpConsume>
 		<reuseDelay>900000</reuseDelay>
 		<conditions>
 			<condition name="RemainCpPer">
@@ -2517,12 +2521,12 @@
 			<value level="3">66</value>
 			<value level="4">69</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">50</value>
 			<value level="2">56</value>
 			<value level="3">62</value>
 			<value level="4">70</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -3215,6 +3219,9 @@
 				</power>
 				<overHit>true</overHit>
 				<chanceBoost>200</chanceBoost>
+			</effect>
+			<effect name="Lethal">
+				<halfLethal>10</halfLethal>
 			</effect>
 		</effects>
 	</skill>

@@ -459,7 +459,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>52</power>
@@ -497,7 +497,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>67</power>
@@ -529,7 +529,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -557,7 +557,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDefence">
 				<amount>-23</amount>
@@ -588,7 +588,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1745,11 +1745,10 @@
 			<value level="2">93</value>
 			<value level="3">98</value>
 		</magicLevel>
-		<mpConsume>400</mpConsume>
-		<mpInitialConsume>100</mpInitialConsume>
+		<mpInitialConsume>500</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23382" toLevel="1" name="Jermann - Flow of Destruction">
 		<!-- Momentarily teleports forward for 300 units. -->
@@ -1765,8 +1764,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>200</mpConsume>
-		<mpInitialConsume>50</mpInitialConsume>
+		<mpInitialConsume>250</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -1786,8 +1784,7 @@
 		<hitTime>500</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>400</mpConsume>
-		<mpInitialConsume>100</mpInitialConsume>
+		<mpInitialConsume>500</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
@@ -1810,8 +1807,7 @@
 			<value level="2">93</value>
 			<value level="3">98</value>
 		</magicLevel>
-		<mpConsume>400</mpConsume>
-		<mpInitialConsume>100</mpInitialConsume>
+		<mpInitialConsume>500</mpInitialConsume>
 		<reuseDelay>50000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
@@ -1836,8 +1832,7 @@
 			<value level="2">93</value>
 			<value level="3">98</value>
 		</magicLevel>
-		<mpConsume>200</mpConsume>
-		<mpInitialConsume>50</mpInitialConsume>
+		<mpInitialConsume>250</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<specialLevel>-2</specialLevel>
 		<staticReuse>true</staticReuse>
@@ -1865,8 +1860,7 @@
 			<value level="2">93</value>
 			<value level="3">98</value>
 		</magicLevel>
-		<mpConsume>400</mpConsume>
-		<mpInitialConsume>100</mpInitialConsume>
+		<mpInitialConsume>500</mpInitialConsume>
 		<reuseDelay>12000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
@@ -1962,7 +1956,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-2</magicLevel>
 		<specialLevel>-2</specialLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23391" toLevel="1" name="Great Mysterious Power of Ancient Kartia's Labyrinth">
 		<!-- Accept this great power to make it yours. Refuse, and you will suffer grave consequences. -->
@@ -1981,7 +1975,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-2</magicLevel>
 		<specialLevel>-2</specialLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23392" toLevel="1" name="Stabilized Power of Ancient Kartia's Labyrinth">
 		<!-- Stabilize the Ancient Kartia's Labyrinth to consistently increase your HP. -->
@@ -1999,7 +1993,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-2</magicLevel>
 		<specialLevel>-2</specialLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23393" toLevel="1" name="Self-destruction">
 		<!-- DD +DOT -->
@@ -2040,7 +2034,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>91</magicLevel>
-		<mpConsume>2000</mpConsume>
+		<mpInitialConsume>2000</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
@@ -2063,8 +2057,7 @@
 		<isMagic>4</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>91</magicLevel>
-		<mpConsume>400</mpConsume>
-		<mpInitialConsume>100</mpInitialConsume>
+		<mpInitialConsume>500</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<staticReuse>true</staticReuse>
@@ -2090,8 +2083,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>91</magicLevel>
-		<mpConsume>400</mpConsume>
-		<mpInitialConsume>100</mpInitialConsume>
+		<mpInitialConsume>500</mpInitialConsume>
 		<reuseDelay>25000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
@@ -2109,8 +2101,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>91</magicLevel>
-		<mpConsume>400</mpConsume>
-		<mpInitialConsume>100</mpInitialConsume>
+		<mpInitialConsume>500</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
@@ -2137,7 +2128,7 @@
 			<value level="3">98</value>
 		</magicLevel>
 		<staticReuse>true</staticReuse>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23399" toLevel="3" name="Freezing Cold">
 		<!-- Momentarily decreases Speed and consistently decreases HP. -->
@@ -2162,6 +2153,6 @@
 			<value level="3">98</value>
 		</magicLevel>
 		<staticReuse>true</staticReuse>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 </list>

@@ -21,25 +21,32 @@ import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.interfaces.ILocational;
 
 /**
- * Holds depending between NPCs spawn point and route
+ * This class manages the relationship between {@code Npc} spawn points and their associated routes.<br>
+ * It ensures that NPCs are correctly linked to specific paths based on their location.
  * @author GKR
  */
 public class NpcRoutesHolder
 {
 	private final Map<String, String> _correspondences;
 	
+	/**
+	 * Creates a new instance of {@code NpcRoutesHolder}.<br>
+	 * Initializes the internal map for NPC route correspondences.
+	 */
 	public NpcRoutesHolder()
 	{
 		_correspondences = new HashMap<>();
 	}
 	
 	/**
-	 * Add correspondence between specific route and specific spawn point
-	 * @param routeName name of route
-	 * @param loc Location of spawn point
+	 * Adds a new route to the internal mapping.<br>
+	 * This method links a {@code Location} to a specific {@code routeName}.
+	 * @param routeName The name of the route to assign.
+	 * @param loc The {@code Location} where the route is registered.
 	 */
 	public void addRoute(String routeName, Location loc)
 	{
@@ -47,14 +54,18 @@ public class NpcRoutesHolder
 	}
 	
 	/**
-	 * @param npc
-	 * @return route name for given NPC.
+	 * Retrieves the route name associated with a specific {@code Npc}.<br>
+	 * This method checks if the {@code Npc} has a valid spawn point.<br>
+	 * It returns an empty string if no route is found or if the spawn is null.
+	 * @param npc The {@code Npc} entity to check for a route name.
+	 * @return The name of the route as a {@code String}, or an empty string if none exists.
 	 */
 	public String getRouteName(Npc npc)
 	{
-		if (npc.getSpawn() != null)
+		final Spawn spawn = npc.getSpawn();
+		if (spawn != null)
 		{
-			final String key = getUniqueKey(npc.getSpawn().getLocation());
+			final String key = getUniqueKey(spawn.getLocation());
 			return _correspondences.getOrDefault(key, "");
 		}
 		
@@ -62,8 +73,11 @@ public class NpcRoutesHolder
 	}
 	
 	/**
-	 * @param loc
-	 * @return unique text string for given Location.
+	 * Generates a unique identifier for a specific location.<br>
+	 * This key is created by combining the X, Y, and Z coordinates.<br>
+	 * It helps identify distinct points in the game world.
+	 * @param loc The {@code ILocational} object containing the coordinates.
+	 * @return A {@code String} representing the unique coordinate key.
 	 */
 	private String getUniqueKey(ILocational loc)
 	{

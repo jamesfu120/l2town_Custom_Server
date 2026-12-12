@@ -173,6 +173,11 @@ public class Q11025_PathOfDestinyProving extends Quest
 			}
 			case "34505-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < LEVEL_20))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(1, true);
 				giveStoryBuffReward(npc, player);
@@ -546,7 +551,7 @@ public class Q11025_PathOfDestinyProving extends Quest
 							giveItems(killer, SECRET_MATERIAL, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
-						else if (getQuestItemsCount(killer, SECRET_MATERIAL) == 14)
+						else if (getQuestItemsCount(killer, SECRET_MATERIAL) >= 14)
 						{
 							giveItems(killer, SECRET_MATERIAL, 1);
 							qs.setCond(2, true);
@@ -587,7 +592,7 @@ public class Q11025_PathOfDestinyProving extends Quest
 							giveItems(killer, BREATH_OF_DEATH, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
-						else if (getQuestItemsCount(killer, BREATH_OF_DEATH) == 14)
+						else if (getQuestItemsCount(killer, BREATH_OF_DEATH) >= 14)
 						{
 							qs.setCond(8, true);
 							showOnScreenMsg(killer, NpcStringId.USE_TELEPORTATION_CUBE_IN_YOUR_INVENTORY_TALK_TO_TARTI_TO_COMPLETE_THE_QUEST, ExShowScreenMessage.TOP_CENTER, 10000);

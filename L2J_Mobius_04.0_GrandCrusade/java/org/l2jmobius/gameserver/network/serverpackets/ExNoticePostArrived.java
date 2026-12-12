@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when an exceptional notice has arrived.<br>
+ * It handles the delivery of specific server-side notifications to the player.
  * @author Migi
  */
 public class ExNoticePostArrived extends ServerPacket
@@ -28,6 +30,12 @@ public class ExNoticePostArrived extends ServerPacket
 	private static final ExNoticePostArrived STATIC_PACKET_TRUE = new ExNoticePostArrived(true);
 	private static final ExNoticePostArrived STATIC_PACKET_FALSE = new ExNoticePostArrived(false);
 	
+	/**
+	 * Creates an {@code ExNoticePostArrived} instance based on a boolean value.<br>
+	 * This method returns a pre-defined static packet object.
+	 * @param result The boolean value to determine which packet to return.
+	 * @return An {@code ExNoticePostArrived} object corresponding to the provided {@code result}.
+	 */
 	public static ExNoticePostArrived valueOf(boolean result)
 	{
 		return result ? STATIC_PACKET_TRUE : STATIC_PACKET_FALSE;
@@ -35,6 +43,11 @@ public class ExNoticePostArrived extends ServerPacket
 	
 	private final boolean _showAnim;
 	
+	/**
+	 * Creates a new {@code ExNoticePostArrived} packet.<br>
+	 * This method sets whether an animation should be displayed to the client.
+	 * @param showAnimation The boolean value determining if the animation is shown.
+	 */
 	public ExNoticePostArrived(boolean showAnimation)
 	{
 		_showAnim = showAnimation;

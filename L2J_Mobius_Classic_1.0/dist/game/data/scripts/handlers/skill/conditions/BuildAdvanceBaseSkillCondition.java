@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if the player has learned a specific advanced base skill.<br>
+ * This condition ensures that a {@code Skill} can only be used if its prerequisite is met.
+ */
 public class BuildAdvanceBaseSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code BuildAdvanceBaseSkillCondition}.<br>
+	 * This constructor initializes the condition using a set of statistics.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public BuildAdvanceBaseSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates all requirements for the action.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the action.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

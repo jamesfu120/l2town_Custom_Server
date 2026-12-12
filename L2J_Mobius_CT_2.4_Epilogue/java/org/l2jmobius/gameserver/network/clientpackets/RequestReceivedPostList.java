@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowReceivedPostList;
 
 /**
+ * This packet is sent by the client to request a list of received posts.<br>
+ * It allows the player to view their history of interactions or messages.
  * @author Migi, DS
  */
 public class RequestReceivedPostList extends ClientPacket

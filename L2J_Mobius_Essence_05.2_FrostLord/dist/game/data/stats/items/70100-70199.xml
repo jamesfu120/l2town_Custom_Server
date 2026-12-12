@@ -12,6 +12,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">19</stat>
 			<stat type="maxMp">42</stat>
@@ -28,6 +29,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39043" level="1" /> <!-- Side Effect -->
 			<skill id="39044" level="1" /> <!-- Holiday Hat -->
@@ -93,6 +95,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55237" level="1" /> <!-- Scroll: Vampiric Rage -->
 		</skills>
@@ -110,6 +113,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55241" level="1" /> <!-- Scroll: Mana Regeneration -->
 		</skills>
@@ -125,6 +129,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55246" level="1" /> <!-- Rune of Boost -->
 		</skills>
@@ -143,6 +148,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55242" level="1" /> <!-- Scroll: Berserker Spirit -->
 		</skills>
@@ -159,6 +165,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -178,6 +185,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -239,6 +247,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="time" val="10080" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35011" level="1" /> <!-- Refined Romantic Chapeau: Teleport -->
 			<skill id="55047" level="1" /> <!-- Romantic Chapeau - Blessed Body -->
@@ -295,6 +304,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70116" name="Golden Mermaid's Fancy Fishing Rod" additionalName="1-day" type="Weapon">
 		<!-- Available for 1 day. Consumes 1 Fishing Shot. Acquired XP/ SP +50% while fishing. Activates the skill to teleport to Giran/ Gludin Harbor. Cooldown: 1 min. -->
@@ -309,6 +319,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="1440" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -330,6 +341,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -352,6 +364,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -374,6 +387,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -394,6 +408,7 @@
 		<set name="weight" val="1000" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -412,6 +427,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70122" name="Full Plate Helmet Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Full Plate Helmet. -->
@@ -422,6 +438,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70123" name="Full Plate Shield Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Full Plate Shield. -->
@@ -432,6 +449,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70124" name="Drake Leather Armor Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Drake Leather Armor. -->
@@ -442,6 +460,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70125" name="Drake Leather Boots Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Drake Leather Boots. -->
@@ -452,6 +471,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70126" name="Divine Tunic Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Divine Tunic. -->
@@ -462,6 +482,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70127" name="Divine Stockings Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Divine Stockings. -->
@@ -472,6 +493,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70128" name="Divine Gloves Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Divine Gloves. -->
@@ -482,6 +504,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70129" name="Doom Shield Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Doom Shield. -->
@@ -492,6 +515,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70130" name="Doom Plate Armor Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Doom Plate Armor. -->
@@ -502,6 +526,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70131" name="Doom Helmet Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Doom Helmet. -->
@@ -512,6 +537,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70132" name="Doom Gloves Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Doom Gloves. -->
@@ -522,6 +548,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70133" name="Doom Boots Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Doom Boots. -->
@@ -532,6 +559,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70134" name="Blue Wolf Breastplate Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Blue Wolf Breastplate. -->
@@ -542,6 +570,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70135" name="Blue Wolf Gaiters Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Blue Wolf Gaiters. -->
@@ -552,6 +581,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70136" name="Blue Wolf Helmet Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Blue Wolf Helmet. -->
@@ -562,6 +592,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70137" name="Blue Wolf Gloves Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Blue Wolf Gloves. -->
@@ -572,6 +603,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70138" name="Blue Wolf Boots Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Blue Wolf Boots. -->
@@ -582,6 +614,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70139" name="Doom Leather Armor Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Doom Leather Armor. -->
@@ -592,6 +625,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70140" name="Avadon Robe Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients for making Avadon Robe. -->
@@ -602,6 +636,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70141" name="Avadon Circlet Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients for making Avadon Circlet. -->
@@ -612,6 +647,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70142" name="Avadon Gloves Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Full Plate Armor. -->
@@ -622,6 +658,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70143" name="Avadon Boots Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients for making Avadon Boots. -->
@@ -632,6 +669,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70144" name="Blue Wolf Tunic Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Blue Wolf Tunic. -->
@@ -642,6 +680,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70145" name="Blue Wolf Stockings Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Blue Wolf Stockings. -->
@@ -652,6 +691,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70146" name="Black Ore Necklace Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Black Ore Necklace. -->
@@ -662,6 +702,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70147" name="Black Ore Ring Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Black Ore Ring. -->
@@ -672,6 +713,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70148" name="Black Ore Earring Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Black Ore Earring. -->
@@ -682,6 +724,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70149" name="Brigandine Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Brigandine. -->
@@ -692,6 +735,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70150" name="Brigandine Gaiters Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Brigandine Gaiters. -->
@@ -702,6 +746,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70151" name="Brigandine Helmet Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Brigandine Helmet. -->
@@ -712,6 +757,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70152" name="Brigandine Shield Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Brigandine Shield. -->
@@ -722,6 +768,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70153" name="Manticore Skin Shirt Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Manticore Skin Shirt. -->
@@ -732,6 +779,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70154" name="Manticore Skin Gaiters Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Manticore Skin Gaiters. -->
@@ -742,6 +790,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70155" name="Manticore Skin Boots Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Manticore Skin Boots. -->
@@ -752,6 +801,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70156" name="Mithril Tunic Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Mithril Tunic. -->
@@ -762,6 +812,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70157" name="Mithril Stockings Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Mithril Stockings. -->
@@ -772,6 +823,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70158" name="Elven Mithril Gloves Crafting Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain all the ingredients necessary for making Elven Mithril Gloves. -->
@@ -782,6 +834,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70159" name="Mana Recovery Potion" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Instantly recovers MP without a continuous effect. Cannot be used when MP is full. -->
@@ -789,16 +842,18 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="5" />
+		<set name="reuse_delay" val="500" />
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="POTION" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
 		<skills>
-			<skill id="26030" level="1" /> <!-- Mana Potion -->
+			<skill id="55142" level="1" /> <!-- MP Potion -->
 		</skills>
 	</item>
 	<item id="70160" name="1st Anniversary Coin" additionalName="Not Available" type="EtcItem">
@@ -807,6 +862,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70161" name="My Teleport Pack" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 1 My Teleport Book, 3 My Teleports, or 10 My Teleport Scrolls. -->
@@ -816,6 +872,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70162" name="Valakas Treasure Chest" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click the chest to get one of the treasures, gathered by Fire Dragon Valakas. -->
@@ -824,6 +881,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70163" name="Energy of Development" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For 10 min., acquired XP/ SP while hunting +5%. -->
@@ -835,6 +893,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55273" level="1" /> <!-- Energy of Development -->
 		</skills>
@@ -849,6 +908,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55273" level="2" /> <!-- Powerful Energy of Development -->
 		</skills>
@@ -863,6 +923,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55273" level="3" /> <!-- Great Energy of Development -->
 		</skills>
@@ -877,6 +938,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55274" level="1" /> <!-- Energy of Speed -->
 		</skills>
@@ -891,6 +953,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55274" level="2" /> <!-- Powerful Energy of Speed -->
 		</skills>
@@ -905,6 +968,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55274" level="3" /> <!-- Great Energy of Speed -->
 		</skills>
@@ -919,6 +983,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55275" level="1" /> <!-- Energy of Accuracy -->
 		</skills>
@@ -933,6 +998,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55275" level="2" /> <!-- Powerful Energy of Accuracy -->
 		</skills>
@@ -947,6 +1013,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55275" level="3" /> <!-- Great Energy of Accuracy -->
 		</skills>
@@ -959,6 +1026,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70173" name="Decayed Coin" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A coin which decayed over time. You can find it in the Ruins of Agony once in a while. -->
@@ -968,6 +1036,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70174" name="Shabby Coin" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A coin worn off due to frequent use. It was lying in the Abandoned Camp. -->
@@ -977,6 +1046,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70175" name="Crude Coin" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. This coin was hastily crafted by an amateurish Orc. You can find it in Orc Barracks once in a while/ -->
@@ -986,6 +1056,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70176" name="Old Coin" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A very old coin. Someone dropped it Cruma Tower long ago. -->
@@ -995,6 +1066,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70177" name="Box of Tears" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A box saturated with grief. You can find it in the Ruins of Agony once in a while. -->
@@ -1005,6 +1077,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70178" name="Decayed Box" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A box which decayed over time. You can find it in the Ruins of Agony once in a while. -->
@@ -1015,6 +1088,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70179" name="Shabby Box" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A box from the Abandoned Camp, shabby and very old. -->
@@ -1025,6 +1099,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70180" name="Crude Box" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. This box was hastily crafted by an amateurish Orc. You can find it in Orc Barracks once in a while. -->
@@ -1035,6 +1110,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70181" name="Old Box" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A very old box. Someone dropped it Cruma Tower long ago. -->
@@ -1045,6 +1121,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70182" name="Devi's Ring (15-day)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Available for 15 d. HP +20, M. Atk. +3, P. Atk. +5. Effects of two identical rings do not stack. -->
@@ -1059,6 +1136,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="useSkillDisTime" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">20</stat>
 		</stats>
@@ -1077,6 +1155,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">20</stat>
 		</stats>
@@ -1093,6 +1172,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">30</stat>
 			<stat type="maxMp">10</stat>
@@ -1109,6 +1189,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">30</stat>
 			<stat type="maxMp">10</stat>
@@ -1127,6 +1208,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="useSkillDisTime" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="maxMp">20</stat>
@@ -1146,6 +1228,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="maxMp">20</stat>
@@ -1164,6 +1247,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">41</stat>
 			<stat type="mAtk">43</stat>
@@ -1187,6 +1271,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">41</stat>
 			<stat type="mAtk">43</stat>
@@ -1210,6 +1295,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">41</stat>
 			<stat type="mAtk">43</stat>
@@ -1233,6 +1319,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">41</stat>
 			<stat type="mAtk">43</stat>

@@ -36,6 +36,11 @@ import org.l2jmobius.gameserver.managers.ItemAuctionManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExItemAuctionInfoPacket;
 
+/**
+ * Handles the bypass command for creating a link to an item auction.<br>
+ * It allows players to generate a clickable link for a specific {@code ItemAuctionInstance}.<br>
+ * This handler processes the input and sends the corresponding {@code ExItemAuctionInfoPacket} to the player.
+ */
 public class ItemAuctionLink implements IBypassHandler
 {
 	private static final DateTimeFormatter SDF = DateTimeFormatter.ofPattern("HH:mm:ss dd.MM.yyyy");
@@ -45,6 +50,14 @@ public class ItemAuctionLink implements IBypassHandler
 		"ItemAuction"
 	};
 	
+	/**
+	 * Processes commands sent to an NPC for the item auction system.<br>
+	 * This method handles requests like showing current auctions or canceling bids.
+	 * @param command The full command string sent by the player.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @param target The {@code Creature} NPC being interacted with.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -132,6 +145,11 @@ public class ItemAuctionLink implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

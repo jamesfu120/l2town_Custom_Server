@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import quests.Q10320_LetsGoToTheCentralSquare.Q10320_LetsGoToTheCentralSquare;
 
 /**
- * Pantheon AI.
+ * This class handles the artificial intelligence for NPCs located in the {@code Pantheon} area.<br>
+ * It manages specific behaviors and interactions for entities within this zone.
  * @author Gladicek
  */
 public class Pantheon extends Script
@@ -42,6 +43,11 @@ public class Pantheon extends Script
 	// Misc
 	private static final int MIN_LEVEL = 20;
 	
+	/**
+	 * Private constructor for the {@code Pantheon} class.<br>
+	 * This prevents other classes from creating new instances of this script.<br>
+	 * It initializes the required IDs for spawning and talking.
+	 */
 	private Pantheon()
 	{
 		addSpawnId(PANTHEON);
@@ -50,6 +56,14 @@ public class Pantheon extends Script
 		addTalkId(PANTHEON);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Pantheon} script.<br>
+	 * It processes teleport requests and level checks.
+	 * @param event The unique identifier for the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -73,16 +87,39 @@ public class Pantheon extends Script
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timer events for the {@code Pantheon} script.<br>
+	 * It broadcasts a message from the NPC.
+	 * @param event The unique identifier for the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer event.
+	 * @param player The {@code Player} instance involved in the timer event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "TEXT_SPAM":
 			{
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IS_IT_BETTER_TO_END_DESTINY_OR_START_DESTINY);
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the player has started the tutorial quest.<br>
+	 * If not, it displays a message on the player's screen.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -95,12 +132,22 @@ public class Pantheon extends Script
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} is first created in the world.<br>
+	 * It initializes a quest timer for the specific NPC instance.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("TEXT_SPAM", 10000, npc, null, true);
+		startScriptTimer("TEXT_SPAM", 10000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Pantheon} class.<br>
+	 * It initializes a new instance of the {@code Pantheon} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Pantheon();

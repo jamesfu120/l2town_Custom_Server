@@ -24,12 +24,24 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client of the maximum regeneration rate.<br>
+ * It is used to synchronize the character's recovery stats with the game client.
+ */
 public class ExRegenMax extends ServerPacket
 {
 	private final int _count;
 	private final int _time;
 	private final double _hpRegen;
 	
+	/**
+	 * Creates a new {@code ExRegenMax} packet.<br>
+	 * This constructor initializes the regeneration values for the client.<br>
+	 * The {@code hpRegen} value is multiplied by {@code 0.90} during initialization.
+	 * @param count The number of items or units affected.
+	 * @param time The duration of the effect in seconds.
+	 * @param hpRegen The base health regeneration amount.
+	 */
 	public ExRegenMax(int count, int time, double hpRegen)
 	{
 		_count = count;

@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Helper.AeoreEvasSaintElena;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -35,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Aeore Eva's Saint Elena AI
+ * This class handles the artificial intelligence for the {@code AeoreEvaSaintElena} NPC.<br>
+ * It defines the behaviors and actions performed by this specific entity within the game world.
  * @author Kazumi
  */
 public final class AeoreEvasSaintElena extends Script
@@ -55,12 +55,137 @@ public final class AeoreEvasSaintElena extends Script
 	private static final int p_HpCheckInterval = 1000;
 	private static final int p_FirstHPCheckInterval = 4000;
 	
+	/**
+	 * Initializes the {@code AeoreEvasSaintElena} script.<br>
+	 * This constructor registers the required NPC IDs and talk IDs.<br>
+	 * It sets up the behavior for both visible and invisible entities.
+	 */
 	public AeoreEvasSaintElena()
 	{
 		addSpawnId(ELENA, INVISIBLE_NPC);
 		addFirstTalkId(ELENA);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						startScriptTimer("CHECK", p_CheckInterval, npc);
+						final Player c_ai0 = npc.getVariables().getObject("PLAYER_OBJECT", Player.class);
+						if (c_ai0 != null)
+						{
+							final double distance = npc.calculateDistance2D(c_ai0);
+							if (distance > 300)
+							{
+								final Location loc = new Location(c_ai0.getX(), c_ai0.getY(), c_ai0.getZ() + 50);
+								final Location randLoc = new Location(loc.getX() + getRandom(-100, 100), loc.getY() + getRandom(-100, 100), loc.getZ());
+								if (distance > 600)
+								{
+									npc.teleToLocation(loc);
+								}
+								else
+								{
+									npc.setRunning();
+								}
+								
+								addMoveToDesire(npc, randLoc, 23);
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "HP_CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						startScriptTimer("HP_CHECK", p_HpCheckInterval, npc);
+						final Player c_ai0 = npc.getVariables().getObject("PLAYER_OBJECT", Player.class);
+						if ((c_ai0 != null) && !c_ai0.isDead() && (c_ai0.getCurrentHpPercent() < 80))
+						{
+							npc.setTarget(c_ai0);
+							addSkillCastDesire(npc, npc.getTarget(), BrilliantHealSkill, 100000);
+						}
+						else if ((c_ai0 != null) && !c_ai0.isDead() && (c_ai0.getCurrentMpPercent() < 40))
+						{
+							npc.setTarget(c_ai0);
+							addSkillCastDesire(npc, npc.getTarget(), BrilliantRechargeSkill, 100000);
+						}
+					}
+				}
+				break;
+			}
+			case "TALK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						startScriptTimer("TALK", p_TalkInterval, npc);
+						switch (Rnd.get(1, 4))
+						{
+							case 1:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_1", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WE_VE_GOT_TO_STAY_ALIVE_UNTIL_THE_VERY_END);
+								break;
+							}
+							case 2:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_2", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HEY_YOU_WON_T_BE_HEALED_IF_YOU_STRAY_TOO_FAR_AWAY);
+								break;
+							}
+							case 3:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_3", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_CHOICE_YOU_MAKE_AT_THE_MOST_CRITICAL_MOMENT_WILL_DECIDE_EVERYONE_S_FATE);
+								break;
+							}
+							case 4:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_4", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DARN_IT_WHAT_IS_THAT_NOW_I_WASN_T_TOLD_ABOUT_THIS);
+								break;
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "SALVATION":
+			{
+				npc.setTarget(npc.getVariables().getObject("PLAYER_OBJECT", Player.class));
+				addSkillCastDesire(npc, npc.getTarget(), SalvationSkill, 100000);
+				// npc.say(1717915); // Everyone's life depends on the decisions you make in battle.
+				break;
+			}
+			case "DECAY":
+			{
+				npc.decayMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the behavior for specific NPC IDs.<br>
+	 * It sets up tasks and properties based on the current instance and player class.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -77,24 +202,20 @@ public final class AeoreEvasSaintElena extends Script
 					npc.setTalkable(false);
 					npc.setRandomWalking(false);
 					npc.setRunning();
-					ThreadPool.schedule(new CheckTask(npc, instance), p_CheckInterval);
-					ThreadPool.schedule(new HpCheckTask(npc, instance), (p_HpCheckInterval + p_FirstHPCheckInterval));
+					startScriptTimer("CHECK", p_CheckInterval, npc);
+					startScriptTimer("HP_CHECK", p_HpCheckInterval + p_FirstHPCheckInterval, npc);
 					
 					final Player player = instance.getFirstPlayer();
 					if (player != null)
 					{
 						if (player.getPlayerClass() == PlayerClass.AEORE_HEALER)
 						{
-							ThreadPool.schedule(new TalkTask(npc, instance), p_TalkInterval);
+							startScriptTimer("TALK", p_TalkInterval, npc);
 						}
 						
 						npcVars.set("PLAYER_OBJECT", player);
-						ThreadPool.schedule(() ->
-						{
-							npc.setTarget(player);
-							addSkillCastDesire(npc, npc.getTarget(), SalvationSkill, 100000);
-							// npc.say(1717915); // Everyone's life depends on the decisions you make in battle.
-						}, 2000L); // 2 sec
+						// Two seconds before Elena casts the Salvation skill.
+						startScriptTimer("SALVATION", 2000L, npc);
 					}
 				}
 				break;
@@ -114,10 +235,8 @@ public final class AeoreEvasSaintElena extends Script
 					}
 					else
 					{
-						ThreadPool.schedule(() ->
-						{
-							elena.decayMe();
-						}, 5000L); // 5 sec
+						// Five seconds before Elena decays out of sight.
+						startScriptTimer("DECAY", 5000L, elena);
 					}
 				}
 				break;
@@ -125,6 +244,13 @@ public final class AeoreEvasSaintElena extends Script
 		}
 	}
 	
+	/**
+	 * Handles the dialogue for the first time a player talks to an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the filename of the dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -133,139 +259,11 @@ public final class AeoreEvasSaintElena extends Script
 		return htmltext;
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					final StatSet npcVars = _npc.getVariables();
-					final Player c_ai0 = npcVars.getObject("PLAYER_OBJECT", Player.class);
-					if (c_ai0 != null)
-					{
-						final double distance = _npc.calculateDistance2D(c_ai0);
-						if (distance > 300)
-						{
-							final Location loc = new Location(c_ai0.getX(), c_ai0.getY(), c_ai0.getZ() + 50);
-							final Location randLoc = new Location(loc.getX() + getRandom(-100, 100), loc.getY() + getRandom(-100, 100), loc.getZ());
-							if (distance > 600)
-							{
-								_npc.teleToLocation(loc);
-							}
-							else
-							{
-								_npc.setRunning();
-							}
-							
-							addMoveToDesire(_npc, randLoc, 23);
-						}
-					}
-				}
-			}
-		}
-	}
-	
-	private class HpCheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public HpCheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new HpCheckTask(_npc, _instance), p_HpCheckInterval);
-					final StatSet npcVars = _npc.getVariables();
-					final Player c_ai0 = npcVars.getObject("PLAYER_OBJECT", Player.class);
-					if ((c_ai0 != null) && !c_ai0.isDead() && (c_ai0.getCurrentHpPercent() < 80))
-					{
-						_npc.setTarget(c_ai0);
-						addSkillCastDesire(_npc, _npc.getTarget(), BrilliantHealSkill, 100000);
-					}
-					else if ((c_ai0 != null) && !c_ai0.isDead() && (c_ai0.getCurrentMpPercent() < 40))
-					{
-						_npc.setTarget(c_ai0);
-						addSkillCastDesire(_npc, _npc.getTarget(), BrilliantRechargeSkill, 100000);
-					}
-				}
-			}
-		}
-	}
-	
-	private class TalkTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public TalkTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new TalkTask(_npc, _instance), p_TalkInterval);
-					switch (Rnd.get(1, 4))
-					{
-						case 1:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_1", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WE_VE_GOT_TO_STAY_ALIVE_UNTIL_THE_VERY_END);
-							break;
-						}
-						case 2:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_2", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HEY_YOU_WON_T_BE_HEALED_IF_YOU_STRAY_TOO_FAR_AWAY);
-							break;
-						}
-						case 3:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_3", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_CHOICE_YOU_MAKE_AT_THE_MOST_CRITICAL_MOMENT_WILL_DECIDE_EVERYONE_S_FATE);
-							break;
-						}
-						case 4:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_4", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DARN_IT_WHAT_IS_THAT_NOW_I_WASN_T_TOLD_ABOUT_THIS);
-							break;
-						}
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * This is the entry point for the {@code AeoreEvasSaintElena} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new AeoreEvasSaintElena();

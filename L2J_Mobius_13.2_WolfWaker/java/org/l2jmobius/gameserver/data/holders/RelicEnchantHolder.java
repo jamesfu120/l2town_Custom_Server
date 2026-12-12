@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class acts as a data holder for relic enchantment information.<br>
+ * It stores the specific properties and values associated with an enchanted relic.
  * @author Brado
  */
 public class RelicEnchantHolder
@@ -30,9 +32,11 @@ public class RelicEnchantHolder
 	private final int _skillLevel;
 	
 	/**
-	 * @param enchantLevel
-	 * @param skillId
-	 * @param skillLevel
+	 * Creates a new {@code RelicEnchantHolder} instance.<br>
+	 * This constructor initializes the enchantment and skill data.
+	 * @param enchantLevel The level of the relic enchantment.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
 	 */
 	public RelicEnchantHolder(int enchantLevel, int skillId, int skillLevel)
 	{
@@ -41,16 +45,31 @@ public class RelicEnchantHolder
 		_skillLevel = skillLevel;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the skill.<br>
+	 * This value is used to identify which skill is associated with this enchantment.
+	 * @return The {@code int} ID of the skill.
+	 */
 	public int getSkillId()
 	{
 		return _skillId;
 	}
 	
+	/**
+	 * Retrieves the current enchantment level.<br>
+	 * This value is stored in the {@code RelicEnchantHolder}.
+	 * @return The integer value of the enchantment level.
+	 */
 	public int getEnchantLevel()
 	{
 		return _enchantLevel;
 	}
 	
+	/**
+	 * Retrieves the current level of the skill.<br>
+	 * This value is stored within the {@code RelicEnchantHolder}.
+	 * @return The integer value representing the skill level.
+	 */
 	public int getSkillLevel()
 	{
 		return _skillLevel;

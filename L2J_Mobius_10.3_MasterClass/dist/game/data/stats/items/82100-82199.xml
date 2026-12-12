@@ -696,15 +696,16 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<capsuled_items>
-			<item id="48957" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - P. Atk. - Attack -->
-			<item id="48958" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - M. Atk. - Attack -->
-			<item id="48959" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - Atk. Spd. - Attack -->
-			<item id="48960" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - Casting Spd. - Attack -->
-			<item id="80647" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - Critical Damage for Basic Attacks - Attack -->
-			<item id="80649" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - M. Skill Critical Damage - Attack -->
-			<item id="81430" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - Attribute Attack - Attack -->
-			<item id="81431" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - P. Skill Power - Attack -->
-			<item id="81432" min="1" max="1" minEnchant="1" maxEnchant="1" chance="11.11" /> <!-- Artifact - M. Skill Power - Attack -->
+			<item id="48957" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - P. Atk. - Attack -->
+			<item id="48958" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - M. Atk. - Attack -->
+			<item id="48959" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - Atk. Spd. - Attack -->
+			<item id="48960" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - Casting Spd. - Attack -->
+			<item id="80647" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - Critical Damage for Basic Attacks - Attack -->
+			<item id="80649" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - M. Skill Critical Damage - Attack -->
+			<item id="81430" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - Attribute Attack - Attack -->
+			<item id="81431" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - P. Skill Power - Attack -->
+			<item id="81432" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.09" /> <!-- Artifact - M. Skill Power - Attack -->
+			<item id="83616" min="1" max="1" minEnchant="1" maxEnchant="1" chance="9.10" /> <!-- Artifact - Basic Attack Power - Attack -->
 		</capsuled_items>
 	</item>
 	<item id="82159" name="+3 Attack Artifact Pack" additionalName="Event" type="EtcItem">
@@ -721,15 +722,16 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<capsuled_items>
-			<item id="48957" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - P. Atk. - Attack -->
-			<item id="48958" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - M. Atk. - Attack -->
-			<item id="48959" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - Atk. Spd. - Attack -->
-			<item id="48960" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - Casting Spd. - Attack -->
-			<item id="80647" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - Critical Damage for Basic Attacks - Attack -->
-			<item id="80649" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - M. Skill Critical Damage - Attack -->
-			<item id="81430" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - Attribute Attack - Attack -->
-			<item id="81431" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - P. Skill Power - Attack -->
-			<item id="81432" min="1" max="1" minEnchant="3" maxEnchant="3" chance="11.11" /> <!-- Artifact - M. Skill Power - Attack -->
+			<item id="48957" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - P. Atk. - Attack -->
+			<item id="48958" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - M. Atk. - Attack -->
+			<item id="48959" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - Atk. Spd. - Attack -->
+			<item id="48960" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - Casting Spd. - Attack -->
+			<item id="80647" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - Critical Damage for Basic Attacks - Attack -->
+			<item id="80649" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - M. Skill Critical Damage - Attack -->
+			<item id="81430" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - Attribute Attack - Attack -->
+			<item id="81431" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - P. Skill Power - Attack -->
+			<item id="81432" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.09" /> <!-- Artifact - M. Skill Power - Attack -->
+			<item id="83616" min="1" max="1" minEnchant="3" maxEnchant="3" chance="9.10" /> <!-- Artifact - Basic Attack Power - Attack -->
 		</capsuled_items>
 	</item>
 	<item id="82160" name="+1 Defense Artifact Pack" additionalName="Event" type="EtcItem">

@@ -23,18 +23,34 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Player Can Refuel Airship condition implementation.
+ * This class checks if a {@code Player} is allowed to refuel an airship.<br>
+ * It validates the requirements for performing the refueling action.
  * @author Adry_85
  */
 public class ConditionPlayerCanRefuelAirship extends Condition
 {
 	private final int _value;
 	
+	/**
+	 * Creates a new condition to check if a player can refuel an airship.<br>
+	 * This constructor sets the required threshold for the refueling action.
+	 * @param value The numeric value used to validate the refueling condition.
+	 */
 	public ConditionPlayerCanRefuelAirship(int value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if a player can refuel their airship.<br>
+	 * This method verifies the player owns a {@code ControllableAirShip}.<br>
+	 * It also ensures that adding fuel will not exceed the maximum capacity.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if the refueling is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

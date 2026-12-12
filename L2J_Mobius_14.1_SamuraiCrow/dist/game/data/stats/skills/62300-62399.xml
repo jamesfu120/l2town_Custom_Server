@@ -247,6 +247,7 @@
 		<operateType>A1</operateType>
 		<isDebuff>true</isDebuff>
 		<castRange>1000</castRange>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62336" toLevel="1" name="Baluan's Cooldown Increase">
 		<!-- For 5 sec., the target's P./ M. Skill Cooldown +100%. Inflicted status: Debilitation. -->
@@ -255,6 +256,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isDebuff>true</isDebuff>
 		<castRange>1000</castRange>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62337" toLevel="1" name="Ignel's Power Shot">
 		<operateType>A1</operateType>

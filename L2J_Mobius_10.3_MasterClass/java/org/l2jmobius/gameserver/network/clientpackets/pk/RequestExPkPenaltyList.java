@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pk.ExPkPenaltyList;
 
 /**
+ * This packet is sent by the client to request a list of extra penalty information.<br>
+ * It allows the client to retrieve data related to {@code ExPkPenaltyList}.
  * @author Mobius
  */
 public class RequestExPkPenaltyList extends ClientPacket

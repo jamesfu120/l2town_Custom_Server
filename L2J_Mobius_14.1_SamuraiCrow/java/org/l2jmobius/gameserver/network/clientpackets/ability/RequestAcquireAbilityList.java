@@ -43,6 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillList;
 
 /**
+ * This packet is sent by the client to request a list of available abilities.<br>
+ * It allows the server to determine which skills the player can currently learn or acquire.
  * @author Mobius
  */
 public class RequestAcquireAbilityList extends ClientPacket

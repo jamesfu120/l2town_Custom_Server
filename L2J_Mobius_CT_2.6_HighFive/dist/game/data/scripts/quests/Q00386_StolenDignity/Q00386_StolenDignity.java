@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00386_StolenDignity;
 
@@ -32,7 +36,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Stolen Dignity (386)
- * @author Zealar
+ * @author Zealar, Mobius
  */
 public class Q00386_StolenDignity extends Quest
 {
@@ -114,34 +118,6 @@ public class Q00386_StolenDignity extends Quest
 	}
 	
 	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		final String htmltext = getNoQuestMsg(player);
-		if (npc.getId() == WAREHOUSE_KEEPER_ROMP)
-		{
-			if (qs.isCreated())
-			{
-				if (player.getLevel() >= 58)
-				{
-					return "30843-01.htm";
-				}
-				
-				return "30843-04.html";
-			}
-			
-			if (getQuestItemsCount(player, Q_STOLEN_INF_ORE) < 100)
-			{
-				return "30843-06.html";
-			}
-			
-			return "30843-07.html";
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
@@ -154,7 +130,7 @@ public class Q00386_StolenDignity extends Quest
 				qs.startQuest();
 				qs.showQuestionMark(336);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				return "30843-05.htm";
+				return "warehouse_keeper_romp_q0386_05.htm";
 			}
 			
 			if (event.contains(".html"))
@@ -167,20 +143,20 @@ public class Q00386_StolenDignity extends Quest
 			{
 				case 3:
 				{
-					return "30843-09a.html";
+					return "warehouse_keeper_romp_q0386_09a.htm";
 				}
 				case 5:
 				{
-					return "30843-03.html";
+					return "warehouse_keeper_romp_q0386_03.html";
 				}
 				case 6:
 				{
 					qs.exitQuest(true);
-					return "30843-08.html";
+					return "warehouse_keeper_romp_q0386_08.html";
 				}
 				case 9:
 				{
-					return "30843-09.htm";
+					return "warehouse_keeper_romp_q0386_09.html";
 				}
 				case 8:
 				{
@@ -188,10 +164,10 @@ public class Q00386_StolenDignity extends Quest
 					{
 						takeItems(player, Q_STOLEN_INF_ORE, 100);
 						createBingoBoard(qs);
-						return "30843-12.html";
+						return "warehouse_keeper_romp_q0386_12.html";
 					}
 					
-					return "30843-11.html";
+					return "warehouse_keeper_romp_q0386_11.html";
 				}
 				case 10:
 				case 11:
@@ -204,7 +180,7 @@ public class Q00386_StolenDignity extends Quest
 				case 18:
 				{
 					selectBingoNumber(qs, (ask - 10) + 1);
-					return fillBoard(qs, getHtm(player, "30843-13.html"));
+					return fillBoard(qs, getHtm(player, "warehouse_keeper_romp_q0386_13.html"));
 				}
 				case 19:
 				{
@@ -281,7 +257,7 @@ public class Q00386_StolenDignity extends Quest
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
 	private String takeHtml(Player player, QuestState qs, int num)
@@ -294,19 +270,19 @@ public class Q00386_StolenDignity extends Quest
 			i3 = getBingoSelectCount(qs);
 			if (i3 == 2)
 			{
-				html = getHtm(player, "30843-14.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_14.html");
 			}
 			else if (i3 == 3)
 			{
-				html = getHtm(player, "30843-16.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_16.html");
 			}
 			else if (i3 == 4)
 			{
-				html = getHtm(player, "30843-18.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_18.html");
 			}
 			else if (i3 == 5)
 			{
-				html = getHtm(player, "30843-20.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_20.html");
 			}
 			
 			return fillBoard(qs, html);
@@ -315,19 +291,19 @@ public class Q00386_StolenDignity extends Quest
 		i3 = getBingoSelectCount(qs);
 		if (i3 == 1)
 		{
-			html = getHtm(player, "30843-15.html");
+			html = getHtm(player, "warehouse_keeper_romp_q0386_15.html");
 		}
 		else if (i3 == 2)
 		{
-			html = getHtm(player, "30843-17.html");
+			html = getHtm(player, "warehouse_keeper_romp_q0386_17.html");
 		}
 		else if (i3 == 3)
 		{
-			html = getHtm(player, "30843-19.html");
+			html = getHtm(player, "warehouse_keeper_romp_q0386_19.html");
 		}
 		else if (i3 == 4)
 		{
-			html = getHtm(player, "30843-21.html");
+			html = getHtm(player, "warehouse_keeper_romp_q0386_21.html");
 		}
 		
 		return fillBoard(qs, html);
@@ -375,22 +351,22 @@ public class Q00386_StolenDignity extends Quest
 			if ((i3 == 3) && (getBingoSelectCount(qs) == 6))
 			{
 				reward(player, qs, 4);
-				html = getHtm(player, "30843-22.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_22.html");
 			}
 			else if ((i3 == 0) && (getBingoSelectCount(qs) == 6))
 			{
 				reward(player, qs, 10);
-				html = getHtm(player, "30843-24.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_24.html");
 			}
 			else
 			{
-				html = getHtm(player, "30843-23.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_23.html");
 			}
 			
 			return colorBoard(qs, html);
 		}
 		
-		return fillBoard(qs, getHtm(player, "30843-25.html"));
+		return fillBoard(qs, getHtm(player, "warehouse_keeper_romp_q0386_25.html"));
 	}
 	
 	private void reward(Player player, QuestState qs, int count)
@@ -698,6 +674,34 @@ public class Q00386_StolenDignity extends Quest
 	}
 	
 	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		final String htmltext = getNoQuestMsg(player);
+		if (npc.getId() == WAREHOUSE_KEEPER_ROMP)
+		{
+			if (qs.isCreated())
+			{
+				if (player.getLevel() >= 58)
+				{
+					return "warehouse_keeper_romp_q0386_01.htm";
+				}
+				
+				return "warehouse_keeper_romp_q0386_04.html";
+			}
+			
+			if (getQuestItemsCount(player, Q_STOLEN_INF_ORE) < 100)
+			{
+				return "warehouse_keeper_romp_q0386_06.html";
+			}
+			
+			return "warehouse_keeper_romp_q0386_07.html";
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getRandomPlayerFromParty(killer, npc);
@@ -915,16 +919,16 @@ public class Q00386_StolenDignity extends Quest
 		
 		if (player.isInParty())
 		{
-			player.getParty().getMembers().forEach(pm ->
+			for (Player member : player.getParty().getMembers())
 			{
-				final QuestState qss = getQuestState(pm, false);
-				if ((qss != null) && qss.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, pm, true))
+				final QuestState memberQuestState = getQuestState(member, false);
+				if ((memberQuestState != null) && memberQuestState.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, member, true))
 				{
-					candidates.add(qss);
+					candidates.add(memberQuestState);
 				}
-			});
+			}
 		}
 		
-		return candidates.isEmpty() ? null : candidates.get(getRandom(candidates.size()));
+		return getRandomEntry(candidates);
 	}
 }

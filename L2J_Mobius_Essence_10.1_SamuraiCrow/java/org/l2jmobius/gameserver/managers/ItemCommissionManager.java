@@ -50,6 +50,7 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.itemcontainer.Mail;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.mechanics.commission.CommissionItem;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.MailType;
@@ -62,6 +63,8 @@ import org.l2jmobius.gameserver.network.serverpackets.commission.ExResponseCommi
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExResponseCommissionRegister;
 
 /**
+ * Manages the logic for items associated with commissions.<br>
+ * This class handles item registration, deletion, and information retrieval for commission tasks.
  * @author NosBit, Ren
  */
 public class ItemCommissionManager
@@ -91,6 +94,11 @@ public class ItemCommissionManager
 	
 	private final Map<Long, CommissionItem> _commissionItems = new ConcurrentSkipListMap<>();
 	
+	/**
+	 * Initializes the {@code ItemCommissionManager}.<br>
+	 * This constructor loads all commission items from the database.<br>
+	 * It also schedules expiration tasks for active sales.
+	 */
 	protected ItemCommissionManager()
 	{
 		final Map<Integer, Item> itemInstances = new HashMap<>();
@@ -125,13 +133,14 @@ public class ItemCommissionManager
 					
 					final CommissionItem commissionItem = new CommissionItem(commissionId, itemInstance, rs.getLong("price_per_unit"), rs.getTimestamp("start_time").toInstant(), rs.getByte("duration_in_days"), rs.getByte("discount_in_percentage"));
 					_commissionItems.put(commissionItem.getCommissionId(), commissionItem);
-					if (commissionItem.getEndTime().isBefore(Instant.now()))
+					final Instant now = Instant.now();
+					if (commissionItem.getEndTime().isBefore(now))
 					{
 						expireSale(commissionItem);
 					}
 					else
 					{
-						commissionItem.setSaleEndTask(ThreadPool.schedule(() -> expireSale(commissionItem), Duration.between(Instant.now(), commissionItem.getEndTime()).toMillis()));
+						commissionItem.setSaleEndTask(ThreadPool.schedule(() -> expireSale(commissionItem), Duration.between(now, commissionItem.getEndTime()).toMillis()));
 					}
 				}
 			}
@@ -143,9 +152,12 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Shows the player the auctions filtered by filter.
-	 * @param player the player
-	 * @param filter the filter
+	 * Displays a list of available auctions to a specific player.<br>
+	 * The list is filtered based on the provided criteria.<br>
+	 * If no items match the filter, an empty response is sent.<br>
+	 * Results are sent in chunks if they exceed the maximum size.
+	 * @param player The {@code Player} who will receive the auction list.
+	 * @param filter A {@code Predicate} used to determine which {@code ItemTemplate} objects to include.
 	 */
 	public void showAuctions(Player player, Predicate<ItemTemplate> filter)
 	{
@@ -168,8 +180,9 @@ public class ItemCommissionManager
 			return;
 		}
 		
-		int chunks = commissionItems.size() / ExResponseCommissionList.MAX_CHUNK_SIZE;
-		if (commissionItems.size() > (chunks * ExResponseCommissionList.MAX_CHUNK_SIZE))
+		final int size = commissionItems.size();
+		int chunks = size / ExResponseCommissionList.MAX_CHUNK_SIZE;
+		if (size > (chunks * ExResponseCommissionList.MAX_CHUNK_SIZE))
 		{
 			chunks++;
 		}
@@ -181,8 +194,10 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Shows the player his auctions.
-	 * @param player the player
+	 * Displays the auction items owned by a specific player.<br>
+	 * This method finds all active commissions belonging to the {@code Player}.<br>
+	 * It sends a packet to the player containing their listed items or an empty list message.
+	 * @param player The {@code Player} who will receive the auction information.
 	 */
 	public void showPlayerAuctions(Player player)
 	{
@@ -210,13 +225,15 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Registers an item for the given player.
-	 * @param player the player
-	 * @param itemObjectId the item object id
-	 * @param itemCount the item count
-	 * @param pricePerUnit the price per unit
-	 * @param durationType the duration type
-	 * @param discountInPercentage the discount type
+	 * Registers an item for sale in the auction house.<br>
+	 * This method validates the player's inventory, checks registration fees, and handles option consumption.<br>
+	 * It then saves the commission to the database and schedules its expiration.
+	 * @param player The {@code Player} who is registering the item.
+	 * @param itemObjectId The unique ID of the item template.
+	 * @param itemCount The number of items to register.
+	 * @param pricePerUnit The cost for a single unit of the item.
+	 * @param durationType The type of duration selected by the player.
+	 * @param discountInPercentage The percentage discount applied to the sale.
 	 */
 	public void registerItem(Player player, int itemObjectId, long itemCount, long pricePerUnit, int durationType, byte discountInPercentage)
 	{
@@ -264,17 +281,18 @@ public class ItemCommissionManager
 			}
 			
 			final long registrationFee = (long) Math.max(MIN_REGISTRATION_AND_SALE_FEE, (totalPrice * REGISTRATION_FEE_PER_DAY) * Math.min(durationInDays, 7));
-			if (!player.getInventory().reduceAdena(ItemProcessType.FEE, registrationFee, player, null))
+			final PlayerInventory playerInventory = player.getInventory();
+			if (!playerInventory.reduceAdena(ItemProcessType.FEE, registrationFee, player, null))
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_ADENA_TO_REGISTER_THE_ITEM);
 				player.sendPacket(ExResponseCommissionRegister.FAILED);
 				return;
 			}
 			
-			itemInstance = player.getInventory().detachItem(ItemProcessType.TRANSFER, itemInstance, itemCount, ItemLocation.COMMISSION, player, null);
+			itemInstance = playerInventory.detachItem(ItemProcessType.TRANSFER, itemInstance, itemCount, ItemLocation.COMMISSION, player, null);
 			if (itemInstance == null)
 			{
-				player.getInventory().addAdena(ItemProcessType.REFUND, registrationFee, player, null);
+				playerInventory.addAdena(ItemProcessType.REFUND, registrationFee, player, null);
 				player.sendPacket(SystemMessageId.THE_ITEM_HAS_FAILED_TO_BE_REGISTERED);
 				player.sendPacket(ExResponseCommissionRegister.FAILED);
 				return;
@@ -320,7 +338,6 @@ public class ItemCommissionManager
 						player.getLastCommissionInfos().put(itemInstance.getId(), new ExResponseCommissionInfo(itemInstance.getId(), pricePerUnit, itemCount, (byte) durationType));
 						player.sendPacket(SystemMessageId.THE_ITEM_HAS_BEEN_REGISTERED);
 						player.sendPacket(ExResponseCommissionRegister.SUCCEED);
-						
 					}
 				}
 			}
@@ -334,9 +351,11 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Deletes an item and returns it to the player.
-	 * @param player the player
-	 * @param commissionId the commission id
+	 * Removes a commission item from the auction.<br>
+	 * This method checks if the {@code Player} owns the item and meets weight requirements.<br>
+	 * If successful, the item is returned to the player's inventory.
+	 * @param player The {@code Player} attempting to delete the item.
+	 * @param commissionId The unique identifier of the commission to remove.
 	 */
 	public void deleteItem(Player player, long commissionId)
 	{
@@ -383,9 +402,11 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Buys the item for the given player.
-	 * @param player the player
-	 * @param commissionId the commission id
+	 * Allows a {@code Player} to purchase an item from a commission.<br>
+	 * The method checks for sufficient weight and adena before completing the sale.<br>
+	 * It handles price calculations, fee deductions, and mail notifications for the seller.
+	 * @param player The {@code Player} attempting to buy the item.
+	 * @param commissionId The unique identifier of the commission item to purchase.
 	 */
 	public void buyItem(Player player, long commissionId)
 	{
@@ -413,7 +434,8 @@ public class ItemCommissionManager
 		}
 		
 		final long totalPrice = itemInstance.getCount() * commissionItem.getPricePerUnit();
-		if (!player.getInventory().reduceAdena(ItemProcessType.FEE, totalPrice, player, null))
+		final PlayerInventory playerInventory = player.getInventory();
+		if (!playerInventory.reduceAdena(ItemProcessType.FEE, totalPrice, player, null))
 		{
 			player.sendPacket(SystemMessageId.NOT_ENOUGH_ADENA);
 			player.sendPacket(ExResponseCommissionBuyItem.FAILED);
@@ -422,7 +444,7 @@ public class ItemCommissionManager
 		
 		if ((_commissionItems.remove(commissionId) == null) || !commissionItem.getSaleEndTask().cancel(false))
 		{
-			player.getInventory().addAdena(ItemProcessType.REFUND, totalPrice, player, null);
+			playerInventory.addAdena(ItemProcessType.REFUND, totalPrice, player, null);
 			player.sendPacket(SystemMessageId.ITEM_PURCHASE_HAS_FAILED);
 			player.sendPacket(ExResponseCommissionBuyItem.FAILED);
 			return;
@@ -440,19 +462,20 @@ public class ItemCommissionManager
 			MailManager.getInstance().sendMessage(mail);
 			
 			player.sendPacket(new ExResponseCommissionBuyItem(commissionItem));
-			player.getInventory().addItem(ItemProcessType.BUY, commissionItem.getItemInstance(), player, null);
+			playerInventory.addItem(ItemProcessType.BUY, itemInstance, player, null);
 		}
 		else
 		{
-			player.getInventory().addAdena(ItemProcessType.REFUND, totalPrice, player, null);
+			playerInventory.addAdena(ItemProcessType.REFUND, totalPrice, player, null);
 			player.sendPacket(ExResponseCommissionBuyItem.FAILED);
 		}
 	}
 	
 	/**
-	 * Deletes a commission item from database.
-	 * @param commissionId the commission item
-	 * @return {@code true} if the item was deleted successfully, {@code false} otherwise
+	 * Removes a specific commission item from the database.<br>
+	 * This method executes a delete query using the provided unique identifier.
+	 * @param commissionId The unique ID of the commission item to remove.
+	 * @return {@code true} if the deletion was successful, otherwise {@code false}.
 	 */
 	private boolean deleteItemFromDB(long commissionId)
 	{
@@ -474,12 +497,14 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Expires the sale of a commission item and sends the item back to the player.
-	 * @param commissionItem the comission item
+	 * Removes a sale from the active list and deletes it from the database.<br>
+	 * If successful, it sends a return mail to the original owner of the item.
+	 * @param commissionItem The {@code CommissionItem} that has expired.
 	 */
 	private void expireSale(CommissionItem commissionItem)
 	{
-		if ((_commissionItems.remove(commissionItem.getCommissionId()) != null) && deleteItemFromDB(commissionItem.getCommissionId()))
+		final long commissionId = commissionItem.getCommissionId();
+		if ((_commissionItems.remove(commissionId) != null) && deleteItemFromDB(commissionId))
 		{
 			final MailMessage mail = new MailMessage(commissionItem.getItemInstance().getOwnerId(), commissionItem.getItemInstance(), MailType.COMMISSION_ITEM_RETURNED);
 			MailManager.getInstance().sendMessage(mail);
@@ -487,9 +512,10 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Gets the commission item.
-	 * @param commissionId the commission id to get
-	 * @return the commission item if it exists, {@code null} otherwise
+	 * Retrieves a {@code CommissionItem} based on its unique identifier.<br>
+	 * This method looks up the item in the internal cache.
+	 * @param commissionId The unique ID of the commission item to find.
+	 * @return The {@code CommissionItem} associated with the provided ID, or {@code null} if not found.
 	 */
 	public CommissionItem getCommissionItem(long commissionId)
 	{
@@ -497,8 +523,10 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * @param objectId
-	 * @return {@code true} if player with the objectId has commission items, {@code false} otherwise
+	 * Checks if any commission items match the given ID.<br>
+	 * It searches through all active commission items.
+	 * @param objectId The unique identifier of the item to check.
+	 * @return {@code true} if a matching item is found, otherwise {@code false}.
 	 */
 	public boolean hasCommissionItems(int objectId)
 	{
@@ -514,15 +542,19 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * @param player the player
-	 * @param itemId the item id
-	 * @return {@code true} if the player has commissioned a specific item id, {@code false} otherwise.
+	 * Checks if a specific player has an item currently listed in the commission system.<br>
+	 * It searches through all active commissions to find a match for the given {@code itemId}.
+	 * @param player The {@code Player} object to check.
+	 * @param itemId The unique identifier of the item template.
+	 * @return {@code true} if the player owns an item with that ID in a commission, otherwise {@code false}.
 	 */
 	public boolean hasCommissionedItemId(Player player, int itemId)
 	{
+		final int playerId = player.getObjectId();
 		for (CommissionItem item : _commissionItems.values())
 		{
-			if ((item.getItemInstance().getOwnerId() == player.getObjectId()) && (item.getItemInstance().getTemplate().getId() == itemId))
+			final Item itemInstance = item.getItemInstance();
+			if ((itemInstance.getOwnerId() == playerId) && (itemInstance.getTemplate().getId() == itemId))
 			{
 				return true;
 			}
@@ -532,9 +564,11 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Checks if the player is allowed to interact with commission manager.
-	 * @param player the player
-	 * @return {@code true} if the player is allowed to interact, {@code false} otherwise
+	 * Checks if a {@code Player} is close enough to interact with an NPC.<br>
+	 * This method verifies the distance between the player and the last interacted folk NPC.<br>
+	 * It returns {@code true} only if the NPC is a {@code CommissionManager}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player can interact, otherwise {@code false}.
 	 */
 	public static boolean isPlayerAllowedToInteract(Player player)
 	{
@@ -548,8 +582,9 @@ public class ItemCommissionManager
 	}
 	
 	/**
-	 * Gets the single instance.
-	 * @return the single instance
+	 * Retrieves the singleton instance of {@code ItemCommissionManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code ItemCommissionManager} instance.
 	 */
 	public static ItemCommissionManager getInstance()
 	{

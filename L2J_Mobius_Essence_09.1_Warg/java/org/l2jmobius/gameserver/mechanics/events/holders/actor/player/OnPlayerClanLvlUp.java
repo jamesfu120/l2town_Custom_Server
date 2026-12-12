@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} reaches a new clan level.<br>
+ * It handles the logic associated with a {@code Clan} leveling up.
  * @author UnAfraid
  */
 public class OnPlayerClanLvlUp implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerClanLvlUp implements IBaseEvent
 	private final Player _player;
 	private final Clan _clan;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerClanLvlUp} event.<br>
+	 * It sets the specific {@code Player} and {@code Clan} involved in the level up.
+	 * @param player The {@code Player} who triggered the clan level increase.
+	 * @param clan The {@code Clan} that reached a new level.
+	 */
 	public OnPlayerClanLvlUp(Player player, Clan clan)
 	{
 		_player = player;
 		_clan = clan;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the clan level up.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Clan} associated with this event.<br>
+	 * This method returns the clan that leveled up.
+	 * @return The {@code Clan} object.
+	 */
 	public Clan getClan()
 	{
 		return _clan;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

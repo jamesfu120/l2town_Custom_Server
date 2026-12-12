@@ -30,9 +30,11 @@ import java.util.StringTokenizer;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.holders.RelicDataHolder;
 import org.l2jmobius.gameserver.data.xml.RelicData;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RelicGrade;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsCollectionUpdate;
@@ -40,7 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsUpdateList;
 
 /**
- * Admin Relic Menu
+ * Handles administrative commands for managing relics.<br>
+ * This class provides the logic for the admin relic menu interface.
  * @author CostyKiller
  */
 public class AdminRelics implements IAdminCommandHandler
@@ -55,19 +58,28 @@ public class AdminRelics implements IAdminCommandHandler
 	// Track current page per grade
 	private static final Map<String, Integer> CURRENT_PAGES = new HashMap<>();
 	
+	/**
+	 * Processes admin commands related to relics.<br>
+	 * Validates the target player before executing any action.<br>
+	 * Handles menu navigation and relic distribution.
+	 * @param command The command string sent by the administrator.
+	 * @param activeChar The {@code Player} object of the administrator sending the command.
+	 * @return {@code true} if the command was processed successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
-		if ((activeChar.getTarget() == null) || !activeChar.getTarget().isPlayer())
+		final WorldObject activeCharTarget = activeChar.getTarget();
+		if ((activeCharTarget == null) || !activeCharTarget.isPlayer())
 		{
 			activeChar.sendMessage("Invalid target!");
 			return false;
 		}
-		Player target = activeChar.getTarget().asPlayer();
+		Player target = activeCharTarget.asPlayer();
 		
 		if (command.startsWith("admin_relic_menu"))
 		{
-			// Reset all pages
+			// Reset all pages.
 			String playerKey = activeChar.getName();
 			CURRENT_PAGES.put(playerKey + "_1", 0);
 			CURRENT_PAGES.put(playerKey + "_2", 0);
@@ -87,7 +99,7 @@ public class AdminRelics implements IAdminCommandHandler
 			String playerKey = activeChar.getName() + "_" + grade;
 			int currentPage = CURRENT_PAGES.getOrDefault(playerKey, 0);
 			
-			// Get total pages for this grade (1 relic per page)
+			// Get total pages for this grade (1 relic per page).
 			List<RelicDataHolder> gradeRelics = getRelicsByGrade(grade);
 			int maxPages = gradeRelics.size();
 			
@@ -142,9 +154,10 @@ public class AdminRelics implements IAdminCommandHandler
 				return false;
 			}
 			
-			// Give the relic to target
+			// Give the relic to target.
 			final List<PlayerRelicData> updatedRelics = new ArrayList<>();
-			Collection<PlayerRelicData> storedRelics = target.getRelics();
+			final RelicList relicList = target.getRelicList();
+			Collection<PlayerRelicData> storedRelics = relicList.getRelics();
 			
 			PlayerRelicData existingRelic = null;
 			for (PlayerRelicData relicData : storedRelics)
@@ -169,7 +182,7 @@ public class AdminRelics implements IAdminCommandHandler
 				updatedRelics.add(newRelic);
 			}
 			
-			target.storeRelics();
+			relicList.store();
 			target.sendPacket(new ExRelicsList(target)); // Update confirmed relic list relics count.
 			
 			if (!updatedRelics.isEmpty())
@@ -177,7 +190,7 @@ public class AdminRelics implements IAdminCommandHandler
 				target.sendPacket(new ExRelicsUpdateList(updatedRelics));
 			}
 			
-			if (!target.isRelicRegistered(relicId, 0))
+			if (!relicList.isRegistered(relicId, 0))
 			{
 				// Auto-Add to relic collections on summon.
 				target.sendPacket(new ExRelicsCollectionUpdate(target, relicId, 0)); // Update collection list.
@@ -202,9 +215,12 @@ public class AdminRelics implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Get relics by grade (1=NOGRADE, 2=DGRADE, 3=CGRADE, 4=BGRADE, 5=AGRADE)
-	 * @param grade
-	 * @return
+	 * Retrieves a list of relics based on the provided grade.<br>
+	 * This method converts the integer to a {@code RelicGrade}.<br>
+	 * It returns an empty list if the grade is invalid.<br>
+	 * The resulting list is sorted by relic ID.
+	 * @param grade The numeric grade used to filter the relics.
+	 * @return A sorted {@code List} of {@code RelicDataHolder} objects.
 	 */
 	private List<RelicDataHolder> getRelicsByGrade(int grade)
 	{
@@ -220,34 +236,49 @@ public class AdminRelics implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Map admin menu grade index to RelicGrade enum
-	 * @param grade
-	 * @return
+	 * Converts a numeric grade into its corresponding {@code RelicGrade} enum value.<br>
+	 * This method maps specific integers to the correct relic tier.
+	 * @param grade The integer value representing the relic grade.
+	 * @return The matching {@code RelicGrade} or {@code null} if the input is invalid.
 	 */
 	private RelicGrade getRelicGrade(int grade)
 	{
 		switch (grade)
 		{
 			case 1:
+			{
 				return RelicGrade.NOGRADE;
+			}
 			case 2:
+			{
 				return RelicGrade.DGRADE;
+			}
 			case 3:
+			{
 				return RelicGrade.CGRADE;
+			}
 			case 4:
+			{
 				return RelicGrade.BGRADE;
+			}
 			case 5:
+			{
 				return RelicGrade.AGRADE;
+			}
 			default:
+			{
 				return null;
+			}
 		}
 	}
 	
 	/**
-	 * Generate HTML for a specific grade with pagination
-	 * @param admin
-	 * @param grade
-	 * @return
+	 * Generates the HTML content for a specific relic grade section.<br>
+	 * This method handles pagination and displays one relic per page.<br>
+	 * It includes navigation buttons and an input field to give relics.
+	 * @param admin The {@code Player} who is viewing the menu.
+	 * @param grade The integer representing the relic grade to display.
+	 * @return A {@code String} containing the formatted HTML table.
 	 */
 	private String generateRelicSectionByGrade(Player admin, int grade)
 	{
@@ -259,7 +290,7 @@ public class AdminRelics implements IAdminCommandHandler
 		List<RelicDataHolder> gradeRelics = getRelicsByGrade(grade);
 		
 		// Pagination - 1 relic per page
-		int totalPages = gradeRelics.size();
+		final int totalPages = gradeRelics.size();
 		
 		// Make sure currentPage is valid
 		if (currentPage >= totalPages)
@@ -305,7 +336,7 @@ public class AdminRelics implements IAdminCommandHandler
 		{
 			html.append("<tr><td colspan=3 align=center><font color=\"FF0000\">No relics available</font></td></tr>");
 		}
-		else if (currentPage < gradeRelics.size())
+		else if (currentPage < totalPages)
 		{
 			RelicDataHolder relic = gradeRelics.get(currentPage);
 			int relicId = relic.getRelicId();
@@ -330,9 +361,11 @@ public class AdminRelics implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Show relic menu to admin
-	 * @param activeChar
-	 * @param target
+	 * Displays the admin relic menu to a specific player.<br>
+	 * It loads an HTML template and replaces placeholders with dynamic data.<br>
+	 * The final message is sent as an {@code NpcHtmlMessage}.
+	 * @param activeChar The player who will view the menu.
+	 * @param target The player whose name will be displayed in the menu.
 	 */
 	private void showRelicMenu(Player activeChar, Player target)
 	{
@@ -349,33 +382,49 @@ public class AdminRelics implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Get grade name
-	 * @param grade
-	 * @return
+	 * Converts a numeric grade into its corresponding display name.<br>
+	 * This method maps specific integers to strings like {@code D-Grade}.<br>
+	 * It returns {@code Unknown Grade} if the input does not match known values.
+	 * @param grade The integer value representing the relic grade.
+	 * @return The string name of the grade.
 	 */
 	private String getGradeName(int grade)
 	{
 		switch (grade)
 		{
 			case 1:
+			{
 				return "NoGrade";
+			}
 			case 2:
+			{
 				return "D-Grade";
+			}
 			case 3:
+			{
 				return "C-Grade";
+			}
 			case 4:
+			{
 				return "B-Grade";
+			}
 			case 5:
+			{
 				return "A-Grade";
+			}
 			default:
+			{
 				return "Unknown Grade";
+			}
 		}
 	}
 	
 	/**
-	 * Sanitize text for HTML display by removing problematic characters
-	 * @param text
-	 * @return
+	 * Cleans the input string to prevent HTML injection.<br>
+	 * It replaces special characters and removes invisible control characters.<br>
+	 * The method also trims whitespace from both ends of the result.
+	 * @param text The raw string to be cleaned.
+	 * @return A sanitized version of the input string or an empty string if {@code null}.
 	 */
 	private String sanitizeHtmlText(String text)
 	{
@@ -400,9 +449,11 @@ public class AdminRelics implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Sanitize text for console messages (no HTML encoding needed)
-	 * @param text
-	 * @return
+	 * Cleans the input string by removing hidden or control characters.<br>
+	 * It also removes leading and trailing whitespace from the result.<br>
+	 * If the input is {@code null} or empty, it returns an empty string.
+	 * @param text The raw string to be cleaned.
+	 * @return The sanitized version of the input string.
 	 */
 	private String sanitizeText(String text)
 	{
@@ -420,6 +471,11 @@ public class AdminRelics implements IAdminCommandHandler
 		return text.trim();
 	}
 	
+	/**
+	 * Retrieves the list of available admin relic commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

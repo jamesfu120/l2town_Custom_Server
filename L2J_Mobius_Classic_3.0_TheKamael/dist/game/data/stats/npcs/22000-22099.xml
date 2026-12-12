@@ -10,8 +10,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -23,14 +23,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="210" /> <!-- Staff of Evil Spirits -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -42,16 +43,35 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="78" /> <!-- Great Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="252" max="589" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.8399">
+					<item id="887" min="1" max="1" chance="0.7927" /> <!-- Adamantite Ring -->
+					<item id="4050" min="1" max="1" chance="99.2073" /> <!-- Adamantite Ring Wire -->
+				</group>
+				<group chance="21.6054">
+					<item id="1869" min="1" max="1" chance="90.9091" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="9.0909" /> <!-- Steel -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4938" min="1" max="1" chance="2.7663" /> <!-- Recipe: Adamantite Ring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -67,8 +87,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -86,10 +106,32 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="222" max="517" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.142">
+					<item id="95" min="1" max="1" chance="0.8486" /> <!-- Poleaxe -->
+					<item id="2093" min="1" max="1" chance="99.1514" /> <!-- Poleaxe Blade -->
+				</group>
+				<group chance="9.5321">
+					<item id="1869" min="1" max="1" chance="90.5832" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="9.0583" /> <!-- Steel -->
+					<item id="2331" min="1" max="1" chance="0.2107" /> <!-- Recipe: Poleaxe -->
+					<item id="2360" min="1" max="1" chance="0.1478" /> <!-- Recipe: Orcish Poleaxe -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1874" min="1" max="1" chance="2.1836" /> <!-- Oriharukon Ore -->
+				<item id="4042" min="1" max="1" chance="0.5459" /> <!-- Enria -->
+				<item id="4039" min="1" max="1" chance="1.0918" /> <!-- Mold Glue -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -99,16 +141,36 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="84" /> <!-- Homunkulus' Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="271" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.673">
+					<item id="856" min="1" max="1" chance="0.6253" /> <!-- Adamantite Earring -->
+					<item id="4049" min="1" max="1" chance="99.3747" /> <!-- Adamantite Earring Gemstone -->
+				</group>
+				<group chance="20.6625">
+					<item id="1873" min="1" max="1" chance="27.2727" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="68.1818" /> <!-- Iron Ore -->
+					<item id="1874" min="1" max="1" chance="4.5455" /> <!-- Oriharukon Ore -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4937" min="1" max="1" chance="1.9842" /> <!-- Recipe: Adamantite Earring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -118,16 +180,36 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="84" /> <!-- Homunkulus' Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="271" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.673">
+					<item id="856" min="1" max="1" chance="0.6253" /> <!-- Adamantite Earring -->
+					<item id="4049" min="1" max="1" chance="99.3747" /> <!-- Adamantite Earring Gemstone -->
+				</group>
+				<group chance="20.6625">
+					<item id="1873" min="1" max="1" chance="27.2727" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="68.1818" /> <!-- Iron Ore -->
+					<item id="1874" min="1" max="1" chance="4.5455" /> <!-- Oriharukon Ore -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4937" min="1" max="1" chance="1.9842" /> <!-- Recipe: Adamantite Earring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -143,10 +225,29 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="271" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.673">
+					<item id="856" min="1" max="1" chance="0.6253" /> <!-- Adamantite Earring -->
+					<item id="4049" min="1" max="1" chance="99.3747" /> <!-- Adamantite Earring Gemstone -->
+				</group>
+				<group chance="20.6625">
+					<item id="1873" min="1" max="1" chance="27.2727" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="68.1818" /> <!-- Iron Ore -->
+					<item id="1874" min="1" max="1" chance="4.5455" /> <!-- Oriharukon Ore -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4937" min="1" max="1" chance="1.9842" /> <!-- Recipe: Adamantite Earring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -162,10 +263,29 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="271" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2372">
+					<item id="918" min="1" max="1" chance="0.6342" /> <!-- Adamantite Necklace -->
+					<item id="4051" min="1" max="1" chance="99.3658" /> <!-- Adamantite Necklace Chain -->
+				</group>
+				<group chance="20.6625">
+					<item id="1873" min="1" max="1" chance="27.2727" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="68.1818" /> <!-- Iron Ore -->
+					<item id="1874" min="1" max="1" chance="4.5455" /> <!-- Oriharukon Ore -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4939" min="1" max="1" chance="1.4881" /> <!-- Recipe: Adamantite Necklace (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -175,14 +295,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="3939" /> <!-- Monster Only (Bensh) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -194,16 +315,38 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="242" /> <!-- Soulfire Dirk -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="304" max="709" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.5329">
+					<item id="895" min="1" max="1" chance="0.7518" /> <!-- Black Ore Ring -->
+					<item id="4053" min="1" max="1" chance="99.2482" /> <!-- Black Ore Ring Gemstone -->
+				</group>
+				<group chance="29.8374">
+					<item id="1866" min="1" max="1" chance="21.148" /> <!-- Suede -->
+					<item id="1876" min="1" max="1" chance="6.3444" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="9.0634" /> <!-- Metallic Fiber -->
+					<item id="1870" min="1" max="1" chance="31.7221" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="31.7221" /> <!-- Charcoal -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4973" min="1" max="1" chance="1.4571" /> <!-- Recipe: Black Ore Earring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -213,16 +356,39 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="202" /> <!-- Mace of Underworld -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="390" max="911" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5815">
+					<item id="926" min="1" max="1" chance="0.8188" /> <!-- Black Ore Necklace -->
+					<item id="4054" min="1" max="1" chance="99.1812" /> <!-- Black Ore Necklace Beads -->
+				</group>
+				<group chance="20.5201">
+					<item id="1866" min="1" max="1" chance="21.1413" /> <!-- Suede -->
+					<item id="1876" min="1" max="1" chance="6.3424" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="9.0606" /> <!-- Metallic Fiber -->
+					<item id="1870" min="1" max="1" chance="31.712" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="31.712" /> <!-- Charcoal -->
+					<item id="90012" min="1" max="1" chance="0.0317" /> <!-- Low-grade Life Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4975" min="1" max="1" chance="0.9031" /> <!-- Recipe: Black Ore Necklace (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -238,10 +404,31 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="304" max="709" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.5329">
+					<item id="895" min="1" max="1" chance="0.7518" /> <!-- Black Ore Ring -->
+					<item id="4053" min="1" max="1" chance="99.2482" /> <!-- Black Ore Ring Gemstone -->
+				</group>
+				<group chance="29.8374">
+					<item id="1866" min="1" max="1" chance="21.148" /> <!-- Suede -->
+					<item id="1876" min="1" max="1" chance="6.3444" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="9.0634" /> <!-- Metallic Fiber -->
+					<item id="1870" min="1" max="1" chance="31.7221" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="31.7221" /> <!-- Charcoal -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4973" min="1" max="1" chance="1.4571" /> <!-- Recipe: Black Ore Earring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -251,16 +438,38 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="242" /> <!-- Soulfire Dirk -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="304" max="709" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.5329">
+					<item id="895" min="1" max="1" chance="0.7518" /> <!-- Black Ore Ring -->
+					<item id="4053" min="1" max="1" chance="99.2482" /> <!-- Black Ore Ring Gemstone -->
+				</group>
+				<group chance="29.8374">
+					<item id="1866" min="1" max="1" chance="21.148" /> <!-- Suede -->
+					<item id="1876" min="1" max="1" chance="6.3444" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="9.0634" /> <!-- Metallic Fiber -->
+					<item id="1870" min="1" max="1" chance="31.7221" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="31.7221" /> <!-- Charcoal -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4973" min="1" max="1" chance="1.4571" /> <!-- Recipe: Black Ore Earring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -276,10 +485,31 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="304" max="709" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.5329">
+					<item id="895" min="1" max="1" chance="0.7518" /> <!-- Black Ore Ring -->
+					<item id="4053" min="1" max="1" chance="99.2482" /> <!-- Black Ore Ring Gemstone -->
+				</group>
+				<group chance="29.8374">
+					<item id="1866" min="1" max="1" chance="21.148" /> <!-- Suede -->
+					<item id="1876" min="1" max="1" chance="6.3444" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="9.0634" /> <!-- Metallic Fiber -->
+					<item id="1870" min="1" max="1" chance="31.7221" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="31.7221" /> <!-- Charcoal -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4973" min="1" max="1" chance="1.4571" /> <!-- Recipe: Black Ore Earring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -295,10 +525,31 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="377" max="881" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0094">
+					<item id="864" min="1" max="1" chance="0.6076" /> <!-- Black Ore Earring -->
+					<item id="4052" min="1" max="1" chance="99.3924" /> <!-- Black Ore Earring Piece -->
+				</group>
+				<group chance="23.8196">
+					<item id="1866" min="1" max="1" chance="21.148" /> <!-- Suede -->
+					<item id="1876" min="1" max="1" chance="6.3444" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="9.0634" /> <!-- Metallic Fiber -->
+					<item id="1870" min="1" max="1" chance="31.7221" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="31.7221" /> <!-- Charcoal -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4974" min="1" max="1" chance="1.7449" /> <!-- Recipe: Black Ore Ring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -308,16 +559,38 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="377" max="881" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0094">
+					<item id="864" min="1" max="1" chance="0.6076" /> <!-- Black Ore Earring -->
+					<item id="4052" min="1" max="1" chance="99.3924" /> <!-- Black Ore Earring Piece -->
+				</group>
+				<group chance="23.8196">
+					<item id="1866" min="1" max="1" chance="21.148" /> <!-- Suede -->
+					<item id="1876" min="1" max="1" chance="6.3444" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="9.0634" /> <!-- Metallic Fiber -->
+					<item id="1870" min="1" max="1" chance="31.7221" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="31.7221" /> <!-- Charcoal -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4974" min="1" max="1" chance="1.7449" /> <!-- Recipe: Black Ore Ring (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -327,14 +600,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="284" /> <!-- Dark Elven Longbow -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -346,14 +620,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="79" /> <!-- Damascus Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -365,14 +640,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="79" /> <!-- Damascus Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -384,14 +660,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -409,8 +686,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -428,8 +705,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -441,14 +718,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -460,14 +738,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -479,14 +758,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -504,8 +784,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -517,14 +797,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -542,8 +823,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -555,14 +836,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -580,8 +862,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -593,14 +875,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -618,8 +901,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -631,14 +914,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -650,14 +934,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -669,14 +954,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -694,8 +980,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -713,8 +999,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -732,8 +1018,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -751,8 +1037,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -770,8 +1056,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -783,14 +1069,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="84" /> <!-- Homunkulus' Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -802,14 +1089,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="210" /> <!-- Staff of Evil Spirits -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -821,14 +1109,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="76" /> <!-- Sword of Delusion -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -897,6 +1186,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="3939" /> <!-- Monster Only (Bensh) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
@@ -916,6 +1206,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="242" /> <!-- Soulfire Dirk -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
@@ -935,6 +1226,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="79" /> <!-- Damascus Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
@@ -954,6 +1246,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
@@ -973,6 +1266,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
@@ -992,6 +1286,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="91986" /> <!-- Monster Only (Grail Apostle Spear) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
@@ -1011,6 +1306,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
@@ -1030,6 +1326,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="6717" /> <!-- Monster Only (Einhasad Warrior) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
@@ -1049,6 +1346,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="6718" /> <!-- Monster Only (Einhasad Shaman) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>

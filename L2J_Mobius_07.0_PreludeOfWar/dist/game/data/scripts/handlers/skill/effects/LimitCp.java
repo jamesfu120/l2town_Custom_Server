@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for limiting a character's {@code CP} stat.<br>
+ * It ensures that the value does not exceed a specific predefined threshold.
  * @author Sdw
  */
 public class LimitCp extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code LimitCp} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It targets the {@code Stat.MAX_RECOVERABLE_CP} stat.
+	 * @param params The set of statistics used to configure the effect.
+	 */
 	public LimitCp(StatSet params)
 	{
 		super(params, Stat.MAX_RECOVERABLE_CP);

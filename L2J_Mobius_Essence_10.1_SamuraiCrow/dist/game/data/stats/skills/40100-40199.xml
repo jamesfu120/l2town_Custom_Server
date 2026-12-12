@@ -8,14 +8,14 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>91669</itemConsumeId> <!-- Blue Lantern -->
+		<itemConsumeId>93069</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>500</reuseDelay>
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>300000</xp>
-				<sp>8100</sp>
+				<sp>810</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -27,14 +27,14 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>91670</itemConsumeId> <!-- Blue Lantern -->
+		<itemConsumeId>93070</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>500</reuseDelay>
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>100000</xp>
-				<sp>2700</sp>
+				<sp>270</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -46,14 +46,14 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>91671</itemConsumeId> <!-- Blue Lantern -->
+		<itemConsumeId>93071</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>500</reuseDelay>
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>50000</xp>
-				<sp>1350</sp>
+				<sp>135</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -153,7 +153,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>30</amount>
+				<amount>3</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
@@ -387,7 +387,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>12000000</xp>
-				<sp>324000</sp>
+				<sp>32400</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -406,7 +406,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>3600000</xp>
-				<sp>97200</sp>
+				<sp>9720</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -425,7 +425,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>1200000</xp>
-				<sp>32400</sp>
+				<sp>3240</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -444,7 +444,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>600000</xp>
-				<sp>16200</sp>
+				<sp>1620</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -463,7 +463,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>12000000</xp>
-				<sp>324000</sp>
+				<sp>32400</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -482,7 +482,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>3600000</xp>
-				<sp>97200</sp>
+				<sp>9720</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -501,7 +501,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>1200000</xp>
-				<sp>32400</sp>
+				<sp>3240</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -520,7 +520,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>600000</xp>
-				<sp>16200</sp>
+				<sp>1620</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -688,7 +688,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">

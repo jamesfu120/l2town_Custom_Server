@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.holders;
 
 /**
- * An object for holding template id and chance
+ * This class serves as a data container to hold a specific template ID and its associated chance.<br>
+ * It is used to simplify passing these two values together throughout the skill mechanics system.
  * @author Nik
  */
 public class TemplateChanceHolder
@@ -26,6 +27,13 @@ public class TemplateChanceHolder
 	private final int _minChance;
 	private final int _maxChance;
 	
+	/**
+	 * Creates a new {@code TemplateChanceHolder} instance.<br>
+	 * This constructor initializes the template ID and the chance range.
+	 * @param templateId The unique identifier for the template.
+	 * @param minChance The minimum possible chance value.
+	 * @param maxChance The maximum possible chance value.
+	 */
 	public TemplateChanceHolder(int templateId, int minChance, int maxChance)
 	{
 		_templateId = templateId;
@@ -33,16 +41,32 @@ public class TemplateChanceHolder
 		_maxChance = maxChance;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the template.<br>
+	 * This value is stored within the {@code TemplateChanceHolder}.
+	 * @return The {@code int} value of the template ID.
+	 */
 	public int getTemplateId()
 	{
 		return _templateId;
 	}
 	
+	/**
+	 * Determines if a given value falls within the allowed range.<br>
+	 * It checks if {@code chance} is between {@code _minChance} and {@code _maxChance}.
+	 * @param chance The value to check against the limits.
+	 * @return {@code true} if the value is within the valid range, otherwise {@code false}.
+	 */
 	public boolean calcChance(int chance)
 	{
 		return (_maxChance > chance) && (chance >= _minChance);
 	}
 	
+	/**
+	 * Returns a string representation of this {@code TemplateChanceHolder}.<br>
+	 * It displays the template ID and the chance range.
+	 * @return A formatted string containing the holder's data.
+	 */
 	@Override
 	public String toString()
 	{

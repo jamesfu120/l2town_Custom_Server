@@ -66,8 +66,7 @@
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>50</BLEED>
-				<POISON>50</POISON>
+				<INFECTION>50</INFECTION>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_ALIGNMENT;ARMOR_UNHOLY;DANCE_OF_LIGHT;SONG_OF_INVOCATION;RESIST_BLEEDING</dispel>
@@ -107,9 +106,9 @@
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<DERANGEMENT>50</DERANGEMENT>
-				<SLEEP>50</SLEEP>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<CONFUSION>50</CONFUSION>
+				<STUPOR>50</STUPOR>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_PROTECTION;RESIST_DEBUFF_DISPEL</dispel>
@@ -144,13 +143,13 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>100</PARALYZE>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -422,21 +421,14 @@
 		<effects>
 			<!-- TODO p_abnormal_rate_limit -->
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<DERANGEMENT>100</DERANGEMENT>
-				<SHOCK>100</SHOCK>
-				<PHYSICAL_BLOCKADE>100</PHYSICAL_BLOCKADE>
-				<KNOCKBACK>100</KNOCKBACK>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<DANGER_ZONE>100</DANGER_ZONE>
 				<PULL>100</PULL>
-				<DISARM>100</DISARM>
-				<TURN_STONE>100</TURN_STONE>
-				<SLEEP>100</SLEEP>
+				<PETRIFICATION>100</PETRIFICATION>
+				<STUPOR>100</STUPOR>
 				<BOSS>100</BOSS>
-				<AIRBIND>100</AIRBIND>
-				<DEPORT>100</DEPORT>
-				<PARALYZE>100</PARALYZE>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKDOWN>100</KNOCKDOWN>
 			</effect>
 		</effects>
 	</skill>
@@ -881,7 +873,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="RealDamage">
 				<power>1</power>
@@ -906,7 +898,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="RealDamage">
 				<power>1</power>
@@ -939,7 +931,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -969,21 +961,20 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AirBind" />
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1357,7 +1348,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>60000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9516</power>
@@ -1391,7 +1382,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
 		<reuseDelay>60000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>11162</power>
@@ -1425,7 +1416,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<reuseDelay>60000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>12809</power>
@@ -1576,7 +1567,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1604,7 +1595,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1632,7 +1623,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1792,7 +1783,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>11159</power>
@@ -1803,11 +1794,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<HOLD>100</HOLD>
-				<AIRBIND>100</AIRBIND>
-				<SHOCK>100</SHOCK>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1838,7 +1827,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>13102</power>
@@ -1849,11 +1838,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<HOLD>100</HOLD>
-				<AIRBIND>100</AIRBIND>
-				<SHOCK>100</SHOCK>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1884,7 +1871,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>15046</power>
@@ -1895,11 +1882,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<HOLD>100</HOLD>
-				<AIRBIND>100</AIRBIND>
-				<SHOCK>100</SHOCK>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2239,7 +2224,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>24888</power>
@@ -2276,7 +2261,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>26565</power>
@@ -2313,7 +2298,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>28242</power>
@@ -2437,7 +2422,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>300000</reuseDelay>
-		<trait>DEPORT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2476,7 +2461,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
 		<reuseDelay>300000</reuseDelay>
-		<trait>DEPORT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2516,7 +2501,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<reuseDelay>300000</reuseDelay>
-		<trait>DEPORT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2622,6 +2607,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -2648,6 +2634,7 @@
 		<magicLevel>90</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -2674,6 +2661,7 @@
 		<magicLevel>95</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />

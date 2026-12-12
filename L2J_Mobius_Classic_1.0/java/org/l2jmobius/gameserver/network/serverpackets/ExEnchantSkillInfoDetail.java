@@ -30,9 +30,10 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillEnchantType;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
-import org.l2jmobius.gameserver.util.SkillEnchantConverter;
 
 /**
+ * This packet provides detailed information about a specific enchantment skill.<br>
+ * It is used to send comprehensive data regarding the {@code EnchantSkillType} to the client.
  * @author Mobius
  */
 public class ExEnchantSkillInfoDetail extends ServerPacket
@@ -42,12 +43,22 @@ public class ExEnchantSkillInfoDetail extends ServerPacket
 	private final int _skillLevel;
 	private final EnchantSkillHolder _enchantSkillHolder;
 	
+	/**
+	 * Creates a new {@code ExEnchantSkillInfoDetail} packet.<br>
+	 * This constructor initializes the skill details for a specific player.<br>
+	 * It calculates the correct skill level based on the provided sub-level.
+	 * @param type The {@code SkillEnchantType} of the enchantment.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The base level of the skill.
+	 * @param skillSubLevel The specific sub-level used to determine the final level and holder.
+	 * @param player The {@code Player} instance associated with this packet.
+	 */
 	public ExEnchantSkillInfoDetail(SkillEnchantType type, int skillId, int skillLevel, int skillSubLevel, Player player)
 	{
 		_type = type;
 		_skillId = skillId;
-		_skillLevel = skillSubLevel > 1000 ? SkillEnchantConverter.levelToErtheia(skillSubLevel) : skillLevel;
-		_enchantSkillHolder = EnchantSkillGroupsData.getInstance().getEnchantSkillHolder(skillSubLevel % 1000);
+		_skillLevel = skillSubLevel > 100 ? skillSubLevel : skillLevel;
+		_enchantSkillHolder = EnchantSkillGroupsData.getInstance().getEnchantSkillHolder(skillSubLevel % 100);
 	}
 	
 	@Override

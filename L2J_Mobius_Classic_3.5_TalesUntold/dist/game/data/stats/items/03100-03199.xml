@@ -8,6 +8,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3101" name="Spellbook: Death Whisper" type="EtcItem">
 		<!-- Spellbook needed to learn Death Whisper. Used by Prophets and Shillien Elders. Required level: 40 -->
@@ -18,6 +19,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3102" name="Spellbook: Blessed Shield" type="EtcItem">
 		<!-- Spellbook needed to learn Blessed Shield. Used by Prophets and Elven Elders. Required level: 40 -->
@@ -27,6 +29,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3103" name="Amulet: Pa'agrio's Wisdom" type="EtcItem">
 		<!-- Amulet required for the Pa'agrio's Wisdom spell. Used by Overlords. Required level: 40 -->
@@ -36,6 +39,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3104" name="Amulet: Pa'agrio's Glory" type="EtcItem">
 		<!-- Amulet required for the Pa'agrio's Glory spell. Used by Overlords. Required level: 40 -->
@@ -45,6 +49,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3105" name="Amulet: Seal of Winter" type="EtcItem">
 		<!-- Amulet required for the Seal of Winter spell. Used by Overlords. Required level: 40 -->
@@ -54,6 +59,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3106" name="Amulet: Seal of Flame" type="EtcItem">
 		<!-- Amulet required for the Seal of Flame spell. Used by Overlords. Required level: 48 -->
@@ -63,6 +69,7 @@
 		<set name="price" val="4600" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3107" name="Amulet: Seal of Gloom" type="EtcItem">
 		<!-- Amulet required for the Seal of Gloom spell. Used by Overlords. Required level: 44 -->
@@ -72,6 +79,7 @@
 		<set name="price" val="3850" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3108" name="Amulet: Seal of Mirage" type="EtcItem">
 		<!-- Amulet required for the Seal of Mirage spell. Used by Overlords. Required level: 44 -->
@@ -81,6 +89,7 @@
 		<set name="price" val="3850" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3109" name="Amulet: Seal of Silence" type="EtcItem">
 		<!-- Amulet required for the Seal of Silence spell. Used by Overlords. Required level: 48 -->
@@ -91,6 +100,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3110" name="Amulet: Seal of Scourge" type="EtcItem">
 		<!-- Amulet required for the Seal of Scourge spell. Used by Overlords. Required level: 40 -->
@@ -100,6 +110,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3111" name="Amulet: Seal of Suspension" type="EtcItem">
 		<!-- Amulet required for the Seal of Suspension spell. Used by Overlords. Required level: 48 -->
@@ -110,6 +121,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3112" name="Amulet: Pa'agrio's Vision" type="EtcItem">
 		<!-- Amulet required for the Pa'agrio's Vision spell. Used by Overlords. Required level: 44 -->
@@ -119,6 +131,7 @@
 		<set name="price" val="3850" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3113" name="Amulet: Pa'agrio's Protection" type="EtcItem">
 		<!-- Amulet required for the Pa'agrio's Protection spell. Used by Overlords. Required level: 40 -->
@@ -128,6 +141,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3114" name="Amulet: Steal Essence" type="EtcItem">
 		<!-- Amulet required for the Steal Essence spell. Used by Warcryers and Overlords. Required level: 40 -->
@@ -137,6 +151,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3115" name="Amulet: Freezing Flame" type="EtcItem">
 		<!-- Amulet required for the Freezing Flame spell. Used by Warcryers. Required level: 40 -->
@@ -146,6 +161,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3116" name="Amulet: Chant of Fury" type="EtcItem">
 		<!-- Amulet required for the Chant of Fury spell. Used by Warcryers. Required level: 48 -->
@@ -156,6 +172,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3117" name="Amulet: Chant of Evasion" type="EtcItem">
 		<!-- Amulet required for the Chant of Evasion spell. Used by Warcryers. Required level: 40 -->
@@ -165,6 +182,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3118" name="Amulet: Chant of Rage" type="EtcItem">
 		<!-- Amulet required for the Chant of Rage spell. Used by Warcryers. Required level: 44 -->
@@ -175,6 +193,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3119" name="Mark of Guildsman" type="EtcItem">
 		<!-- Mark given to those who have passed the Trial of the Guildsman. Occupation change related item. -->
@@ -187,6 +206,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3120" name="Valkon's Recommendation" type="EtcItem">
 		<!-- Recommendation letter written by Warehouse Keeper Valkon from Giran. Take this and go to Blacksmith Altran of the Talking Island Village. -->
@@ -199,6 +219,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3121" name="Mandragora Berry" type="EtcItem">
 		<!-- The fruit of mandragoras, known for their uses in treating ailments. -->
@@ -211,6 +232,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3122" name="Altran's Instructions" type="EtcItem">
 		<!-- Blacksmith Altran's instructions. The instructions are to gather materials and create 7 journeyman's rings. -->
@@ -223,6 +245,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3123" name="Altran's 1st Recommendation" type="EtcItem">
 		<!-- Recommendation letter written by Blacksmith Altran. Take this and go to Warehouse Keeper Norman of the Village of Gludin. -->
@@ -235,6 +258,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3124" name="Altran's 1st Recommendation" type="EtcItem">
 		<!-- Recommendation letter written by Blacksmith Altran. Take this and go to Blacksmith Pinter of the Town of Gludio. -->
@@ -247,6 +271,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3125" name="Norman's Instructions" type="EtcItem">
 		<!-- Instructions of Warehouse Keeper Norman from the Village of Gludin. The instructions are to go to Blacksmith Duning of Hunters Village and bring back the key. -->
@@ -259,6 +284,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3126" name="Norman's Receipt" type="EtcItem">
 		<!-- Receipt of Warehouse Keeper Norman from the Village of Gludin. Take this and go to Blacksmith Duning of the Hunters Village. -->
@@ -271,6 +297,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3127" name="Duning's Instructions" type="EtcItem">
 		<!-- Blacksmith Duning's instructions. It gives an order to recover 30 keys from Breka orcs. -->
@@ -283,6 +310,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3128" name="Duning's Key" type="EtcItem">
 		<!-- Mithril key recovered from Breka orcs. Collect 30 and take them to Blacksmith Duning. -->
@@ -295,6 +323,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3129" name="Norman's List" type="EtcItem">
 		<!-- List of Warehouse Keeper Norman from the Village of Gludin. Procure Grey Bone Powder by slaying a Lesser Ghoul or a Lesser Strain on the Execution Grounds -->
@@ -307,6 +336,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3130" name="Grey Bone Powder" type="EtcItem">
 		<!-- The powder collected from the bones of Lesser Ghoul and Lesser Strain dwelling on the Execution Grounds. Gather 70 of these and take them to Warehouse Keeper Norman in the Village of Gludin. -->
@@ -319,6 +349,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3131" name="Granite Whetstone" type="EtcItem">
 		<!-- Whetstone made from the fragments of Lesser Granite Golem dwelling on the Execution Grounds. Gather 70 of these and take them to Warehouse Keeper Norman in the Village of Gludin. -->
@@ -331,6 +362,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3132" name="Red Pigment" type="EtcItem">
 		<!-- Red Pigment obtained by slaying the Lesser Corpse Tracker dwelling on the Execution Grounds. Gather 70 of these and take them to Warehouse Keeper Norman in the Village of Gludin. -->
@@ -343,6 +375,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3133" name="Braided Yarn" type="EtcItem">
 		<!-- Braided Yarn obtained by slaying Silenos on the Plains of Dion. Gather 70 of these and take them to Warehouse Keeper Norman in the Village of Gludin. -->
@@ -355,6 +388,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3134" name="Journeyman Gem" type="EtcItem">
 		<!-- Material used to make the journeyman's ring. -->
@@ -367,6 +401,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3135" name="Pinter's Instructions" type="EtcItem">
 		<!-- Instructions of Blacksmith Pinter: Gather 70 amber beads. You can get them by slaying a Wastelands Lizardman and an Ant from the Ant Nest, but there is another way too. -->
@@ -379,6 +414,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3136" name="Amber Bead" type="EtcItem">
 		<!-- Bead-shaped piece of amber. Collect 70 of these and take them to Blacksmith Pinter in Gludio. -->
@@ -391,6 +427,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3137" name="Amber Lump" type="EtcItem">
 		<!-- Unrefined lump of amber. The material used in creating the Amber Bead. -->
@@ -403,6 +440,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3138" name="Journeyman Deco Beads" type="EtcItem">
 		<!-- Ingredient item used to make a journeyman's ring. -->
@@ -415,6 +453,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3139" name="Journeyman Ring" type="EtcItem">
 		<!-- To pass the Trial of the Guildsman, you must create 7 of these rings. Take the completed rings to Warehouse Keeper Valkon in Giran. -->
@@ -427,6 +466,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3140" name="Mark of Life" type="EtcItem">
 		<!-- Mark given to those who have passed the Testimony of Life. Occupation change related item. -->
@@ -439,6 +479,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3141" name="Cardien's Letter" type="EtcItem">
 		<!-- Letter by Master Cardien. Take this and go to Hierarch Asterios of the Elven Village. -->
@@ -451,6 +492,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3142" name="Camomile Charm" type="EtcItem">
 		<!-- A charm given by Hierarch Asterios of the Elven Village. Take it to Master Cardien in the Town of Dion. -->
@@ -463,6 +505,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3143" name="Hierarch's Letter" type="EtcItem">
 		<!-- Letter given by Hierarch Asterios of the Elven Village. Take this and go to Thalia, who lives on the eastern shores of Iris Lake. -->
@@ -475,6 +518,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3144" name="Moonflower Charm" type="EtcItem">
 		<!-- A charm given by Hierarch Asterios of the Elven Village. Keep it while searching for the Water of Life. -->
@@ -487,6 +531,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3145" name="Cup blueprint" type="EtcItem">
 		<!-- Diagram of the grail, given by Thalia. Take this and go to Blacksmith Pushkin of Town of Giran. -->
@@ -499,6 +544,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3146" name="Thalia's 1st Letter" type="EtcItem">
 		<!-- Thalia's letter. Take this and go to Arkenia, who is at the Altar of Rites. -->
@@ -511,6 +557,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3147" name="Thalia's 1st Letter" type="EtcItem">
 		<!-- Thalia's letter. Take this and go to Isael Silvershadow of the Hunter's Village. -->
@@ -523,6 +570,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3148" name="Thalia's Instructions" type="EtcItem">
 		<!-- Letter containing Thalia's instructions. The instructions are to come back after reaching level 38. -->
@@ -535,6 +583,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3149" name="Pushkin's List" type="EtcItem">
 		<!-- List given by Blacksmith Pushkin from Giran. He needs 10 pieces of Pure Mithril Ore obtained by slaying a Guardian Basilisk in Death Pass, 20 units of Ant Soldier Acid obtained by slaying Ant Soldiers in the Ant Nest, 20 Wyrm's Fangs obtained by slaying Wyrms in the Gorgon Flower Garden. -->
@@ -547,6 +596,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3150" name="Pure Mithril Cup" type="EtcItem">
 		<!-- Cup crafted by Blacksmith Pushkin of Giran that is made of pure mithril. Take this back to Thalia who can be found on an eastern shore of Iris Lake. -->
@@ -559,6 +609,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3151" name="Arkenia's Contract" type="EtcItem">
 		<!-- Contract written by Arkenia. The contract states that she will give stardust in return for Andariel's book from the Village of Gludin. -->
@@ -571,6 +622,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3152" name="Arkenia's Instructions" type="EtcItem">
 		<!-- Arkenia's instructions. The instructions are to bring back Andariel's book from the Temple of Einhasad in the Village of Gludin. -->
@@ -583,6 +635,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3153" name="Adonius' list" type="EtcItem">
 		<!-- List given by Priest Adonius of the Village of Gludin. 20 sample of Spider Ichor from a Marsh Spider dwelling in Cruma Marshlands, 20 Harpy's Feathers from a Harpy nesting in the Gorgon Flower Garden. -->
@@ -595,6 +648,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3154" name="Andariel's Scriptures Copy" type="EtcItem">
 		<!-- Andariel's Scriptures Copy given by Priest Adonius of the Village of Gludin. Take it to Witch Arkenia at the Altar of Rites in the Dark Elven Forest. -->
@@ -607,6 +661,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3155" name="Stardust" type="EtcItem">
 		<!-- The silver dust received from Witch Arkenia at the Altar of Rites. Take it to Thalia at the eastern shore or Iris Lake. -->
@@ -619,6 +674,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3156" name="Isael's Instructions" type="EtcItem">
 		<!-- Orders of Isael Silvershadow from Hunters Village. Collect 6 pieces of Talin's Spear from Leto Lizardman Shamans and Leto Lizardman Chiefs on the Plains of the Lizardmen. -->
@@ -631,6 +687,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3157" name="Isael's Letter" type="EtcItem">
 		<!-- Letter given by Isael Silvershadow from Hunters Village. Take this, along with Talin's Spear, back to Thalia at the eastern shore or Iris Lake. -->
@@ -643,6 +700,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3158" name="Grail of Purity" type="EtcItem">
 		<!-- A cup of Pure Mithril. Gather Tears of Unicorn in the Cup and take it back to Thalia at the eastern shore or Iris Lake. -->
@@ -655,6 +713,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3159" name="Tears of Unicorn" type="EtcItem">
 		<!-- The tears shed by Eva's unicorn when it was killed with Talin's Spear. Take this back to Thalia at the eastern shore or Iris Lake. -->
@@ -667,6 +726,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3160" name="Water of Life" type="EtcItem">
 		<!-- Water of Life. It has the power to rejuvenate the Tree of Life. Take it to Hierarch Asterios in Elven Village. -->
@@ -679,6 +739,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3161" name="Pure Mithril Ore" type="EtcItem">
 		<!-- The ore of pure mithril. Gather 10 of these, along with the rest of the ingredients, and take them back to Blacksmith Pushkin in Giran. -->
@@ -691,6 +752,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3162" name="Ant Soldier Acid" type="EtcItem">
 		<!-- The acid collected from ant soldiers at the Ant Nest after slaying them. Gather 20 bottles of this, along with the rest of the ingredients, and take them back to Blacksmith Pushkin in Giran. -->
@@ -703,6 +765,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3163" name="Wyrm's Talon" type="EtcItem">
 		<!-- The talon of a Wyrm from the Gorgon Flower Garden obtained after slaying it. Gather 20 of these, along with the rest of the ingredients, and take them back to Blacksmith Pushkin in Giran. -->
@@ -715,6 +778,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3164" name="Spider Ichor" type="EtcItem">
 		<!-- The ichor of a marsh spider. Gather 20 units of this and take them back to Priest Adonius in the Village of Gludin. -->
@@ -727,6 +791,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3165" name="Harpy's Feather" type="EtcItem">
 		<!-- The down feathers obtained after slaying a harpy. Gather 20 of these and take them back to Priest Adonius in the Village of Gludin. -->
@@ -739,6 +804,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3166" name="Talin's Spear Blade" type="EtcItem">
 		<!-- The blade portion of Talin's Spear. Take this, along with the remaining portions of the spear, back to Isael Silvershadow in Hunters Village. -->
@@ -751,6 +817,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3167" name="Talin's Spear Shaft" type="EtcItem">
 		<!-- The shaft portion of Talin's Spear. Take this, along with the remaining portions of the spear, back to Isael Silvershadow in Hunters Village. -->
@@ -763,6 +830,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3168" name="Talin's Ruby" type="EtcItem">
 		<!-- Decorative jewel that adorned Talin's Spear. Take this, along with the remaining portions of the spear, back to Isael Silvershadow in Hunters Village. -->
@@ -775,6 +843,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3169" name="Talin's Aquamarine" type="EtcItem">
 		<!-- Decorative jewel that adorned Talin's Spear. Take this, along with the remaining portions of the spear, back to Isael Silvershadow in Hunters Village. -->
@@ -787,6 +856,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3170" name="Talin's Amethyst" type="EtcItem">
 		<!-- Decorative jewel that adorned Talin's Spear. Take this, along with the remaining portions of the spear, back to Isael Silvershadow in Hunters Village. -->
@@ -799,6 +869,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3171" name="Talin's Peridot" type="EtcItem">
 		<!-- Decorative jewel that adorned Talin's Spear. Take this, along with the remaining portions of the spear, back to Isael Silvershadow in Hunters Village. -->
@@ -811,6 +882,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3172" name="Mark of Fate" type="EtcItem">
 		<!-- Mark given to those who have passed the Testimony of Fate. Item for occupational change. -->
@@ -823,6 +895,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3173" name="Kaira's Letter" type="EtcItem">
 		<!-- Letter sent by Magister Kaira to Brother Metheus from the Temple of Einhasad of Giran. -->
@@ -835,6 +908,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3174" name="Metheus' Funeral Jar" type="EtcItem">
 		<!-- Jar for storing the remains of the dead. Take this to the Execution Grounds and search for the remains of Metheus' sister. -->
@@ -847,6 +921,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3175" name="Kassandra's Remains" type="EtcItem">
 		<!-- The remains of Kassandra, Metheus' sister. Take this back to Brother Metheus of the Temple of Einhasad of Giran. -->
@@ -859,6 +934,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3176" name="Herbology Textbook" type="EtcItem">
 		<!-- Textbook of various herbs and their usages. It also contains information about the deadly Poison belladonna. -->
@@ -871,6 +947,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3177" name="Ixia's List" type="EtcItem">
 		<!-- Obtain 10 units of each of the following items: Medusa's Blood from slaying Medusa in the Gorgon Flower Garden, Marsh Spider Fluids from slaying a Marsh Spider in Cruma Marshlands, Corpse Tracker Dung from slaying a Corpse Tracker on the Execution Grounds, Tyrant's Blood from slaying Tyrant in the Wastelands, and Nightshade Root from slaying a Marsh Stakato in Cruma Marshlands. -->
@@ -883,6 +960,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3178" name="Medusa's Blood" type="EtcItem">
 		<!-- The bottled blood of a medusa. Collect 10 of these and take them back to Master Ixia in Dion. -->
@@ -895,6 +973,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3179" name="Marsh Spider Fluids" type="EtcItem">
 		<!-- The bottled fluids of a marsh spider. Collect 10 of these and take them back to Master Ixia in Dion. -->
@@ -907,6 +986,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3180" name="Corpse Tracker Dung" type="EtcItem">
 		<!-- The dung of Corpse Tracker bats. Collect 10 of these and take them back to Master Ixia in Dion. -->
@@ -919,6 +999,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3181" name="Tyrant's Blood" type="EtcItem">
 		<!-- The bottled blood of Tyrant. Collect 10 of these and take them back to Master Ixia in Dion. -->
@@ -931,6 +1012,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3182" name="Nightshade Root" type="EtcItem">
 		<!-- The roots of the rare nightshade herb. Collect 10 of these and take them back to Master Ixia in Dion. -->
@@ -943,6 +1025,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3183" name="Belladonna" type="EtcItem">
 		<!-- Legendary Poison that can kill a bull with a single drop. Take this to Brother Metheus of the Temple of Einhasad in Giran. -->
@@ -955,6 +1038,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3184" name="Alders' Skull" type="EtcItem">
 		<!-- The skull of Alders, who drafted the copy of Kaysha's Revelations. Take this to Magister Kaira in Giran. -->
@@ -967,6 +1051,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3185" name="Alders' Skull" type="EtcItem">
 		<!-- Skull of Priest Alders. Take it to Magister Roa, a distant descendant of the priest. Magister Roa can be found in the Mystic Guild of Giran. -->
@@ -979,6 +1064,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3186" name="Alders' Receipt" type="EtcItem">
 		<!-- The receipt for the item that Alder entrusted to the warehouse. Take this and go to the warehouse in the Village of Gludin. -->
@@ -991,6 +1077,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3187" name="Revelations Manuscript" type="EtcItem">
 		<!-- Copy of Kaysha's Revelations. Take this to Magister Kaira in Giran. -->
@@ -1003,6 +1090,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3188" name="Kaira's Instructions" type="EtcItem">
 		<!-- Note where the instructions of Magister Kaira of Giran are written. The instructions are to come back after reaching level 38. -->
@@ -1015,6 +1103,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3189" name="Kaira's Recommendation" type="EtcItem">
 		<!-- Recommendation letter written by Magister Kaira of Giran. Take it to Hierarch Thifiell of the Dark Elf Village. -->
@@ -1027,6 +1116,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3190" name="Palus Charm" type="EtcItem">
 		<!-- Charm given by Tetrarch Thifiell to keep in possession until the Initiation Ceremony of the Shillien Circle is complete. -->
@@ -1039,6 +1129,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3191" name="Thifiell's Letter" type="EtcItem">
 		<!-- Letter from Tetrarch Thifiell to Arkenia. Arkenia is at the Dark Elven Initiation Altar. -->
@@ -1051,6 +1142,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3192" name="Arkenia's Note" type="EtcItem">
 		<!-- Arkenia's Note stating that she needs Red Fairy Dust and Blight Treant Sap. You can obtain them by killing a Bloody Pixy and Blight Treant at the east of Dark Elf Village near Shilen Temple. -->
@@ -1063,6 +1155,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3193" name="Pixy Garnet" type="EtcItem">
 		<!-- Garnet given by the Bloody Pixy as a token of promise. Bring one skull each of four different races. For this, you need to slay Grandis in Death Pass, Karul Bugbear in Hunters Village, Breka Orc Prefect in Breka's Stronghold and Leto Lizardman Overlord on the Plains of the Lizardmen. -->
@@ -1075,6 +1168,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3194" name="Grandis' Skull" type="EtcItem">
 		<!-- The skull of Grandis. Bring this to the Bloody Pixy who can be found at the east of Dark Elf Village near Shilen Temple. -->
@@ -1087,6 +1181,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3195" name="Karul Bugbear Skull" type="EtcItem">
 		<!-- The skull of Karul Bugbear. Bring this to the Bloody Pixy who can be found at the east of Dark Elf Village near Shilen Temple. -->
@@ -1099,6 +1194,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3196" name="Breka Overlord Skull" type="EtcItem">
 		<!-- The skull of Breka Overload. Bring this to the Bloody Pixy who can be found at the east of Dark Elf Village near Shilen Temple. -->
@@ -1111,6 +1207,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3197" name="Leto Overlord Skull" type="EtcItem">
 		<!-- The skull of Leto Lizardman Overlord. Bring this to the Bloody Pixy who can be found at the east of Dark Elf Village near Shilen Temple. -->
@@ -1123,6 +1220,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3198" name="Red Fairy Dust" type="EtcItem">
 		<!-- Red fairy dust given by the Bloody Pixy. Take this to Arkenia at the Altar of Rites. -->
@@ -1135,6 +1233,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3199" name="Blight Treant Seed" type="EtcItem">
 		<!-- Seed given by a Blight Treant as a mark of promise. Slay the Black Willow Lurker and bring back its leaf. Black Willow Lurker can be found in a Swampland at the south of Dark Elf Village. -->
@@ -1147,5 +1246,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Opens the CommandChannel Information window
+ * This packet is used to open the CommandChannel Information window.<br>
+ * It sends a request to the client to display specific configuration details.
  * @author chris_00
  */
 public class ExOpenMPCC extends ServerPacket
 {
 	public static final ExOpenMPCC STATIC_PACKET = new ExOpenMPCC();
 	
+	/**
+	 * Private constructor for the {@code ExOpenMPCC} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the {@code STATIC_PACKET} constant.
+	 */
 	private ExOpenMPCC()
 	{
 	}

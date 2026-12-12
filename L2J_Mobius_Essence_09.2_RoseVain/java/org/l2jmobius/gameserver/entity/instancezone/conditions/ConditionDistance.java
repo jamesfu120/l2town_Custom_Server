@@ -23,17 +23,34 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Distance instance condition
+ * This class checks if an entity is within a specific distance from a target.<br>
+ * It is used to evaluate spatial requirements for {@code InstanceTemplate} conditions.
  * @author malyelfik
  */
 public class ConditionDistance extends Condition
 {
+	/**
+	 * Creates a new {@code ConditionDistance} instance.<br>
+	 * This constructor initializes the distance check requirements.<br>
+	 * It sets a default system message for invalid locations.
+	 * @param template The {@code InstanceTemplate} associated with this condition.
+	 * @param parameters The {@code StatSet} containing specific configuration values.
+	 * @param onlyLeader Determines if the condition applies only to the party leader.
+	 * @param showMessageAndHtml Determines if a message and HTML should be displayed.
+	 */
 	public ConditionDistance(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, onlyLeader, showMessageAndHtml);
 		setSystemMessage(SystemMessageId.C1_IS_TOO_FAR_FROM_THE_INSTANCE_ZONE_ENTRANCE, (message, player) -> message.addString(player.getName()));
 	}
 	
+	/**
+	 * Checks if a {@code Player} is within a specific distance of an {@code Npc}.<br>
+	 * The distance value is retrieved from the configuration parameters.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} used as the center point.
+	 * @return {@code true} if the player is inside the radius, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Player player, Npc npc)
 	{

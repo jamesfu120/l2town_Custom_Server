@@ -30,7 +30,8 @@ import quests.Q10875_ForReputation.Q10875_ForReputation;
 import quests.Q10881_ForThePride.Q10881_ForThePride;
 
 /**
- * Custom Faction Certificates AI.
+ * This class handles the custom AI logic for Faction Certificates.<br>
+ * It manages how NPCs interact with players regarding faction-related rewards and scripts.
  * @author CostyKiller
  */
 public class FactionCertificates extends Script
@@ -52,12 +53,25 @@ public class FactionCertificates extends Script
 	// Other
 	private static final int FACTION_LEVEL = 6;
 	
+	/**
+	 * Private constructor for the {@code FactionCertificates} class.<br>
+	 * This constructor initializes the required NPCs and talk IDs.
+	 */
 	private FactionCertificates()
 	{
 		addStartNpc(LEONA_BLACKBIRD, KEKROPUS, IRENE, FERIN, LOGART_VAN_DIKE);
 		addTalkId(LEONA_BLACKBIRD, KEKROPUS, IRENE, FERIN, LOGART_VAN_DIKE);
 	}
 	
+	/**
+	 * Handles events for the Faction Certificates script.<br>
+	 * This method checks if a {@code Player} is eligible to receive a certificate based on their faction level.<br>
+	 * It grants the correct item and returns the corresponding HTML text.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} entity interacting with the player.
+	 * @param player The {@code Player} who is triggering the event.
+	 * @return A {@code String} containing the HTML text to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -123,6 +137,11 @@ public class FactionCertificates extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code FactionCertificates} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FactionCertificates();

@@ -22,11 +22,23 @@ package org.l2jmobius.gameserver.entity.actor.holders.creature;
 
 import org.l2jmobius.gameserver.entity.Location;
 
+/**
+ * Represents a specific coordinate point within a vehicle's path.<br>
+ * This class extends {@code Location} to provide spatial data for navigation.<br>
+ * It is used by the game server to define waypoints for moving creatures.
+ */
 public class VehiclePathPoint extends Location
 {
 	private final int _moveSpeed;
 	private final int _rotationSpeed;
 	
+	/**
+	 * Creates a new {@code VehiclePathPoint} at the specified coordinates.<br>
+	 * This constructor sets default values for movement and rotation speeds.
+	 * @param x The X coordinate of the point.
+	 * @param y The Y coordinate of the point.
+	 * @param z The Z coordinate of the point.
+	 */
 	public VehiclePathPoint(int x, int y, int z)
 	{
 		super(x, y, z);
@@ -34,6 +46,15 @@ public class VehiclePathPoint extends Location
 		_rotationSpeed = 4000;
 	}
 	
+	/**
+	 * Creates a new {@code VehiclePathPoint} at specific coordinates.<br>
+	 * This constructor sets the movement and rotation speeds for the path point.
+	 * @param x The X coordinate of the location.
+	 * @param y The Y coordinate of the location.
+	 * @param z The Z coordinate of the location.
+	 * @param moveSpeed The speed at which the vehicle moves.
+	 * @param rotationSpeed The speed at which the vehicle rotates.
+	 */
 	public VehiclePathPoint(int x, int y, int z, int moveSpeed, int rotationSpeed)
 	{
 		super(x, y, z);
@@ -41,11 +62,21 @@ public class VehiclePathPoint extends Location
 		_rotationSpeed = rotationSpeed;
 	}
 	
+	/**
+	 * Returns the movement speed of this path point.<br>
+	 * This value determines how fast a vehicle moves through this location.
+	 * @return the current {@code moveSpeed} as an {@code int}.
+	 */
 	public int getMoveSpeed()
 	{
 		return _moveSpeed;
 	}
 	
+	/**
+	 * Gets the current rotation speed of the vehicle.<br>
+	 * This value determines how fast the vehicle turns.
+	 * @return The rotation speed as an {@code int}.
+	 */
 	public int getRotationSpeed()
 	{
 		return _rotationSpeed;

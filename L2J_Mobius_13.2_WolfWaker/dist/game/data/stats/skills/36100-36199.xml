@@ -1395,7 +1395,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">10</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -1408,8 +1408,8 @@
 					<value level="10">30</value>
 					<value level="11">30</value>
 					<value level="12">30</value>
-				</SLEEP>
-				<DERANGEMENT>
+				</STUPOR>
+				<CONFUSION>
 					<value level="1">10</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -1422,24 +1422,10 @@
 					<value level="10">30</value>
 					<value level="11">30</value>
 					<value level="12">30</value>
-				</DERANGEMENT>
-				<SHOCK>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">20</value>
-					<value level="4">20</value>
-					<value level="5">20</value>
-					<value level="6">20</value>
-					<value level="7">25</value>
-					<value level="8">25</value>
-					<value level="9">25</value>
-					<value level="10">30</value>
-					<value level="11">30</value>
-					<value level="12">30</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">10</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -1452,8 +1438,8 @@
 					<value level="10">30</value>
 					<value level="11">30</value>
 					<value level="12">30</value>
-				</SLEEP>
-				<DERANGEMENT>
+				</STUPOR>
+				<CONFUSION>
 					<value level="1">10</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -1466,21 +1452,7 @@
 					<value level="10">30</value>
 					<value level="11">30</value>
 					<value level="12">30</value>
-				</DERANGEMENT>
-				<SHOCK>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">20</value>
-					<value level="4">20</value>
-					<value level="5">20</value>
-					<value level="6">20</value>
-					<value level="7">25</value>
-					<value level="8">25</value>
-					<value level="9">25</value>
-					<value level="10">30</value>
-					<value level="11">30</value>
-					<value level="12">30</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="VitalityExpRate">
 				<amount>

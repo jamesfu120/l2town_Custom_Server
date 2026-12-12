@@ -28,12 +28,23 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
+import org.l2jmobius.gameserver.network.holders.TradeList;
 
+/**
+ * This packet is sent to the client to initiate a trade between two players.<br>
+ * It contains the necessary data to open the trade window and display items.
+ */
 public class TradeStart extends ServerPacket
 {
 	private final Player _player;
 	private final Collection<Item> _itemList;
 	
+	/**
+	 * Initializes a new {@code TradeStart} packet for a specific player.<br>
+	 * This method identifies the trade partner and gathers available items.<br>
+	 * It also calculates a bitmask based on various social relationships.
+	 * @param player The {@code Player} who is initiating the trade.
+	 */
 	public TradeStart(Player player)
 	{
 		_player = player;
@@ -43,21 +54,24 @@ public class TradeStart extends ServerPacket
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
-		if ((_player.getActiveTradeList() == null) || (_player.getActiveTradeList().getPartner() == null))
+		final TradeList activeTradeList = _player.getActiveTradeList();
+		if ((activeTradeList == null) || (activeTradeList.getPartner() == null))
 		{
 			return;
 		}
 		
 		ServerPackets.TRADE_START.writeId(this, buffer);
-		buffer.writeInt(_player.getActiveTradeList().getPartner().getObjectId());
+		buffer.writeInt(activeTradeList.getPartner().getObjectId());
 		buffer.writeShort(_itemList.size());
 		for (Item item : _itemList)
 		{
-			buffer.writeShort(item.getTemplate().getType1()); // item type1
+			final int type1 = item.getTemplate().getType1(); // item type1
+			buffer.writeShort(type1);
 			buffer.writeInt(item.getObjectId());
 			buffer.writeInt(item.getId());
 			buffer.writeLong(item.getCount());
-			buffer.writeShort(item.getTemplate().getType2()); // item type2
+			final int type2 = item.getTemplate().getType2(); // item type2
+			buffer.writeShort(type2);
 			buffer.writeShort(0); // ?
 			buffer.writeInt(item.getTemplate().getBodyPart().getMask()); // rev 415 slot 0006-lr.ear 0008-neck 0030-lr.finger 0040-head 0080-?? 0100-l.hand 0200-gloves 0400-chest 0800-pants 1000-feet 2000-?? 4000-r.hand 8000-r.hand
 			buffer.writeShort(item.getEnchantLevel()); // enchant level

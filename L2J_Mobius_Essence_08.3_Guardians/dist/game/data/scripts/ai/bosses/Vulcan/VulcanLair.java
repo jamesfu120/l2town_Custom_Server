@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
+ * This class handles the logic for the {@code Vulcan} boss lair.<br>
+ * It manages specific events and behaviors triggered within this zone.
  * @author Mobius
  */
 public class VulcanLair extends Script
@@ -37,11 +39,23 @@ public class VulcanLair extends Script
 	// Other
 	private static final int VULKAN_LAIR_EMITTER_ID = 26141130;
 	
+	/**
+	 * Private constructor for the {@code VulcanLair} class.<br>
+	 * This prevents other classes from creating new instances of this script.<br>
+	 * It initializes the zone ID registration during object creation.
+	 */
 	private VulcanLair()
 	{
 		addEnterZoneId(VULKAN_LAIR_ZONE.getId());
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific zone.<br>
+	 * It checks if the creature is a player.<br>
+	 * If it is a player, it sends an event trigger packet for the Vulcan Lair emitter.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -51,6 +65,11 @@ public class VulcanLair extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code VulcanLair} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new VulcanLair();

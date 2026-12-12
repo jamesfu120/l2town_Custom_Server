@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.serverpackets.ExCastleState;
 
 /**
- * Shows castle side effect in cities.
+ * This class handles the visual representation of castle side effects within cities.<br>
+ * It ensures that players can see relevant siege information in urban areas.
  * @author Gigi
  * @date 2019-05-14 - [12:47:33]
  */
@@ -47,11 +48,22 @@ public class CastleSideEffect extends Script
 		11035, // Shuttgard
 	};
 	
+	/**
+	 * Initializes the {@code CastleSideEffect} script.<br>
+	 * This constructor registers specific zone IDs for side effect processing.
+	 */
 	public CastleSideEffect()
 	{
 		addEnterZoneId(ZONE_ID);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a new zone.<br>
+	 * It checks if the character is a player.<br>
+	 * If they are, it sends the current castle states to them.
+	 * @param character The {@code Creature} that entered the zone.
+	 * @param zone The type of {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature character, ZoneType zone)
 	{
@@ -64,6 +76,11 @@ public class CastleSideEffect extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code CastleSideEffect} class.<br>
+	 * It initializes a new instance of the script to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleSideEffect();

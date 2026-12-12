@@ -1831,7 +1831,7 @@
 		<!-- Shiny party hat. When equipped, allows to use the Blessed Body skill. -->
 		<set name="icon" val="BranchSys.icon.br_party_hat_gold_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
 		<set name="is_tradable" val="false" />

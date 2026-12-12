@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
@@ -22,6 +26,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
@@ -36,19 +41,30 @@ import org.l2jmobius.gameserver.network.enums.StatusUpdateType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Nik
+ * This class handles the loading and parsing of recipe data from XML files.<br>
+ * It maps raw configuration data into {@code RecipeHolder} objects for use in the game server.
+ * @author Nik, BazookaRpm
  */
 public class RecipeData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(RecipeData.class.getName());
 	
-	private final Map<Integer, RecipeHolder> _recipes = new HashMap<>();
+	private final Map<Integer, RecipeHolder> _recipes = new ConcurrentHashMap<>();
 	
+	/**
+	 * Creates a new instance of the {@code RecipeData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to initialize data.
+	 */
 	protected RecipeData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the recipe data from the XML file.<br>
+	 * This method clears existing data and parses {@code data/Recipes.xml}.<br>
+	 * It logs the total number of loaded recipes to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -57,12 +73,16 @@ public class RecipeData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _recipes.size() + " recipes.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the internal recipe data.<br>
+	 * This method reads XML nodes to create and store {@code RecipeHolder} objects.<br>
+	 * It handles ingredients, production stats, and success rates from the file.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the parsed data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
-		StatSet set;
-		Node att;
-		NamedNodeMap attrs;
 		for (Node n = document.getFirstChild(); n != null; n = n.getNextSibling())
 		{
 			if ("list".equalsIgnoreCase(n.getNodeName()))
@@ -71,14 +91,7 @@ public class RecipeData implements IXmlReader
 				{
 					if ("recipe".equalsIgnoreCase(d.getNodeName()))
 					{
-						attrs = d.getAttributes();
-						set = new StatSet();
-						for (int i = 0; i < attrs.getLength(); i++)
-						{
-							att = attrs.item(i);
-							set.set(att.getNodeName(), att.getNodeValue());
-						}
-						
+						final StatSet set = new StatSet(parseAttributes(d));
 						final int recipeId = set.getInt("id");
 						List<ItemHolder> materials = Collections.emptyList();
 						List<ItemChanceHolder> productGroup = Collections.emptyList();
@@ -87,26 +100,33 @@ public class RecipeData implements IXmlReader
 						
 						for (Node c = d.getFirstChild(); c != null; c = c.getNextSibling())
 						{
-							if ("materials".equalsIgnoreCase(c.getNodeName()))
+							final String cName = c.getNodeName();
+							if ("materials".equalsIgnoreCase(cName))
 							{
 								materials = getItemList(c);
 							}
-							else if ("product".equalsIgnoreCase(c.getNodeName()))
+							else if ("product".equalsIgnoreCase(cName))
 							{
-								productGroup = getItemList(c).stream().map(ItemChanceHolder.class::cast).toList();
+								final List<ItemHolder> products = getItemList(c);
+								productGroup = new ArrayList<>(products.size());
+								for (ItemHolder product : products)
+								{
+									productGroup.add((ItemChanceHolder) product);
+								}
 							}
-							else if ("npcFee".equalsIgnoreCase(c.getNodeName()))
+							else if ("npcFee".equalsIgnoreCase(cName))
 							{
 								npcFee = getItemList(c);
 							}
-							else if ("statUse".equalsIgnoreCase(c.getNodeName()))
+							else if ("statUse".equalsIgnoreCase(cName))
 							{
 								for (Node b = c.getFirstChild(); b != null; b = b.getNextSibling())
 								{
 									if ("stat".equalsIgnoreCase(b.getNodeName()))
 									{
-										final StatusUpdateType stat = StatusUpdateType.valueOf(b.getAttributes().getNamedItem("name").getNodeValue());
-										final double value = Double.parseDouble(b.getAttributes().getNamedItem("val").getNodeValue());
+										final NamedNodeMap bAttrs = b.getAttributes();
+										final StatusUpdateType stat = StatusUpdateType.valueOf(bAttrs.getNamedItem("name").getNodeValue());
+										final double value = Double.parseDouble(bAttrs.getNamedItem("val").getNodeValue());
 										statUse.put(stat, value);
 									}
 								}
@@ -120,6 +140,13 @@ public class RecipeData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method parses a list of items from an XML node.<br>
+	 * It iterates through all child nodes to find elements named "item".<br>
+	 * Each item is converted into either an {@code ItemHolder} or an {@code ItemChanceHolder}.
+	 * @param c The {@code Node} containing the item definitions.
+	 * @return A {@code List} of populated {@code ItemHolder} objects.
+	 */
 	private List<ItemHolder> getItemList(Node c)
 	{
 		final List<ItemHolder> items = new ArrayList<>();
@@ -127,12 +154,13 @@ public class RecipeData implements IXmlReader
 		{
 			if ("item".equalsIgnoreCase(b.getNodeName()))
 			{
-				final int itemId = Integer.parseInt(b.getAttributes().getNamedItem("id").getNodeValue());
-				final long itemCount = Long.parseLong(b.getAttributes().getNamedItem("count").getNodeValue());
+				final NamedNodeMap bAttrs = b.getAttributes();
+				final int itemId = Integer.parseInt(bAttrs.getNamedItem("id").getNodeValue());
+				final long itemCount = Long.parseLong(bAttrs.getNamedItem("count").getNodeValue());
 				
-				if (b.getAttributes().getNamedItem("chance") != null)
+				if (bAttrs.getNamedItem("chance") != null)
 				{
-					final double chance = Double.parseDouble(b.getAttributes().getNamedItem("chance").getNodeValue());
+					final double chance = Double.parseDouble(bAttrs.getNamedItem("chance").getNodeValue());
 					items.add(new ItemChanceHolder(itemId, chance, itemCount));
 				}
 				else
@@ -146,25 +174,41 @@ public class RecipeData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the recipe associated with a specific recipe item ID.
-	 * @param itemId the ID of the recipe item to search for
-	 * @return the {@code RecipeHolder} containing the recipe details for the specified recipe item ID, or {@code null} if there is no recipe data associated with this item ID
+	 * Retrieves a {@code RecipeHolder} based on the provided item ID.<br>
+	 * This method searches through all loaded recipes to find a match.<br>
+	 * It returns {@code null} if no recipe is found for that ID.
+	 * @param itemId The unique identifier of the item to search for.
+	 * @return The matching {@code RecipeHolder} or {@code null}.
 	 */
 	public RecipeHolder getRecipeByRecipeItemId(int itemId)
 	{
-		return _recipes.values().stream().filter(r -> r.getItemId() == itemId).findAny().orElse(null);
+		for (RecipeHolder recipe : _recipes.values())
+		{
+			if (recipe.getItemId() == itemId)
+			{
+				return recipe;
+			}
+		}
+		
+		return null;
 	}
 	
 	/**
-	 * Retrieves the recipe associated with a specific recipe ID.
-	 * @param recipeId the ID of the recipe (not the recipe item ID) to search for
-	 * @return the {@code RecipeHolder} containing all necessary information for crafting the recipe, or {@code null} if there is no data associated with this recipe ID
+	 * Retrieves a specific recipe based on its unique identifier.<br>
+	 * This method looks up the data in the internal map.
+	 * @param recipeId The unique ID of the recipe to find.
+	 * @return The {@code RecipeHolder} associated with the given ID, or {@code null} if not found.
 	 */
 	public RecipeHolder getRecipe(int recipeId)
 	{
 		return _recipes.get(recipeId);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code RecipeData}.<br>
+	 * Use this method to get the global data container for recipes.
+	 * @return The single shared instance of {@code RecipeData}.
+	 */
 	public static RecipeData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

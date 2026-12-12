@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Lanosco's Special Bait (50)
+ */
 public class Q00050_LanoscosSpecialBait extends Quest
 {
 	// Item
@@ -54,11 +57,11 @@ public class Q00050_LanoscosSpecialBait extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31570-03.htm"))
+		if (event.equals("31570-03.htm") && st.isCreated() && (player.getLevel() >= 27))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31570-07.htm"))
+		else if (event.equals("31570-07.htm") && st.isCond(2) && hasQuestItems(player, ESSENCE_OF_WIND))
 		{
 			htmltext = "31570-06.htm";
 			takeItems(player, ESSENCE_OF_WIND, -1);
@@ -84,7 +87,7 @@ public class Q00050_LanoscosSpecialBait extends Quest
 			}
 			case State.STARTED:
 			{
-				htmltext = (getQuestItemsCount(player, ESSENCE_OF_WIND) == 100) ? "31570-04.htm" : "31570-05.htm";
+				htmltext = (getQuestItemsCount(player, ESSENCE_OF_WIND) >= 100) ? "31570-04.htm" : "31570-05.htm";
 				break;
 			}
 			case State.COMPLETED:

@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets.raidbossinfo;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request information about raid servers.<br>
+ * It allows the game client to retrieve and display relevant data for available raids.
  * @author Mobius
  */
 public class RequestRaidServerInfo extends ClientPacket

@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a speed bonus to an actor.<br>
+ * This effect modifies the {@code BaseStat} for movement speed.<br>
+ * It is used by skills and items to increase character mobility.
  * @author Sdw
  */
 public class StatBonusSpeed extends AbstractEffect
@@ -36,6 +39,12 @@ public class StatBonusSpeed extends AbstractEffect
 	private final Double _stat;
 	private final Condition _armorTypeCondition;
 	
+	/**
+	 * Creates a new {@code StatBonusSpeed} effect.<br>
+	 * This constructor initializes the speed bonus based on provided parameters.<br>
+	 * It sets the target stat and any required armor type conditions.
+	 * @param params The {@code StatSet} containing configuration data for this effect.
+	 */
 	public StatBonusSpeed(StatSet params)
 	{
 		_stat = Double.valueOf(params.getEnum("stat", BaseStat.class, BaseStat.DEX).ordinal());
@@ -62,6 +71,13 @@ public class StatBonusSpeed extends AbstractEffect
 		_armorTypeCondition = armorTypesMask != 0 ? new ConditionUsingItemType(armorTypesMask) : null;
 	}
 	
+	/**
+	 * Applies a speed bonus to the target creature.<br>
+	 * This method checks if the armor type condition is met before applying the effect.<br>
+	 * The {@code Stat.STAT_BONUS_SPEED} value is merged into the creature's stats.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

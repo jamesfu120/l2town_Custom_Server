@@ -1,42 +1,1188 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn zone="giran06_cave_01">
-		<territory minZ="-3500" maxZ="-2500">
-			<node x="79988" y="104495" />
-			<node x="78777" y="105646" />
-			<node x="78989" y="107200" />
-			<node x="81543" y="106601" />
-		</territory>
-		<npc id="20242" count="1" respawnDelay="36" chaseRange="2500" /> <!-- Dustwind Gargoyle -->
-		<npc id="20134" count="5" respawnDelay="22" chaseRange="2500" /> <!-- Cave Maiden -->
-		<npc id="20246" count="5" respawnDelay="22" chaseRange="2500" /> <!-- Cave Keeper -->
-		<npc id="18001" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Blood Queen -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="giran03_2221_p05">
+		<npc id="22820" x="83436" y="119240" z="-2984" heading="0" respawnTime="180sec" respawnRandom="20sec" /> <!-- Mesmer Drake -->
 	</spawn>
-	<spawn zone="giran06_cave_02">
-		<territory minZ="-3500" maxZ="-2500">
-			<node x="78039" y="104825" />
-			<node x="78093" y="106342" />
-			<node x="74032" y="106676" />
-			<node x="73889" y="105509" />
-			<node x="75463" y="104704" />
-		</territory>
-		<npc id="20239" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Cave Servant Captain -->
-		<npc id="20238" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Cave Servant Warrior -->
-		<npc id="20236" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Cave Servant -->
-		<npc id="20235" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Shackle -->
-		<npc id="20237" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Cave Servant Archer -->
+	<spawn name="giran03_2221_p08">
+		<npc id="22859" x="88316" y="120508" z="-3056" heading="0" respawnTime="240sec" respawnRandom="20sec" /> <!-- Howl -->
 	</spawn>
-	<spawn zone="giran06_cave_03">
-		<territory minZ="-3500" maxZ="-2000">
-			<node x="78584" y="106115" />
-			<node x="74450" y="106748" />
-			<node x="75027" y="109423" />
-			<node x="78477" y="108061" />
-		</territory>
-		<npc id="20146" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Headless Knight -->
-		<npc id="20246" count="5" respawnDelay="22" chaseRange="2500" /> <!-- Cave Keeper -->
-		<npc id="20240" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Royal Cave Servant -->
-		<npc id="20134" count="5" respawnDelay="22" chaseRange="2500" /> <!-- Cave Maiden -->
-		<npc id="20241" count="2" respawnDelay="36" chaseRange="2500" /> <!-- Hunter Gargoyle -->
+	<spawn name="giran03_2221_p09">
+		<territories>
+			<territory name="giran03_2221_p09" minZ="-3120" maxZ="-2720">
+				<node x="90900" y="119360" />
+				<node x="91680" y="117772" />
+				<node x="92420" y="117964" />
+				<node x="92604" y="119884" />
+				<node x="91676" y="120892" />
+				<node x="90476" y="120840" />
+				<node x="89628" y="120516" />
+			</territory>
+		</territories>
+		<npc id="22860" count="5" respawnTime="60sec" respawnRandom="20sec"> <!-- Hungry Parasitic Leech -->
+			<minions>
+				<minion id="22860" count="1" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran03_2221_p09_1">
+		<territories>
+			<territory name="giran03_2221_p09_1" minZ="-3286" maxZ="-2886">
+				<node x="90479" y="118118" />
+				<node x="90926" y="118574" />
+				<node x="90326" y="119378" />
+				<node x="89262" y="119048" />
+			</territory>
+		</territories>
+		<npc id="22860" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Hungry Parasitic Leech -->
+	</spawn>
+	<spawn name="giran03_2221_p15">
+		<territories>
+			<territory name="giran03_2221_p15" minZ="-3092" maxZ="-2692">
+				<node x="92500" y="117964" />
+				<node x="93840" y="117732" />
+				<node x="94516" y="117852" />
+				<node x="94588" y="118436" />
+				<node x="94068" y="118956" />
+				<node x="92656" y="119808" />
+			</territory>
+		</territories>
+		<npc id="22829" count="2" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+	</spawn>
+	<spawn name="giran03_2221_p20">
+		<territories>
+			<territory name="giran03_2221_p20" minZ="-3288" maxZ="-2888">
+				<node x="89944" y="111952" />
+				<node x="90692" y="112044" />
+				<node x="90480" y="113772" />
+				<node x="89496" y="113408" />
+				<node x="88868" y="112656" />
+				<node x="88952" y="112228" />
+			</territory>
+		</territories>
+		<npc id="22860" count="4" respawnTime="60sec" respawnRandom="20sec"> <!-- Hungry Parasitic Leech -->
+			<minions>
+				<minion id="22860" count="1" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran03_2221_p21">
+		<npc id="22859" x="88268" y="112044" z="-3272" heading="0" respawnTime="240sec" respawnRandom="20sec" /> <!-- Howl -->
+	</spawn>
+	<spawn name="giran03_2221_p25">
+		<npc id="22820" x="81661" y="114385" z="-3320" heading="0" respawnTime="240sec" respawnRandom="20sec" /> <!-- Mesmer Drake -->
+	</spawn>
+	<spawn name="giran03_2221_p37">
+		<territories>
+			<territory name="giran03_2221_p37" minZ="-3140" maxZ="-2740">
+				<node x="94668" y="112056" />
+				<node x="95508" y="112076" />
+				<node x="95704" y="112612" />
+				<node x="95316" y="113020" />
+				<node x="95116" y="112996" />
+			</territory>
+		</territories>
+		<npc id="22829" count="1" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+	</spawn>
+	<spawn name="giran03_2221_p38">
+		<territories>
+			<territory name="giran03_2221_p38" minZ="-3172" maxZ="-2772">
+				<node x="93984" y="112092" />
+				<node x="94648" y="112056" />
+				<node x="95088" y="113008" />
+				<node x="94220" y="113840" />
+			</territory>
+		</territories>
+		<npc id="22829" count="1" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+	</spawn>
+	<spawn name="giran03_2221_p44">
+		<npc id="22859" x="80892" y="109452" z="-3056" heading="0" respawnTime="240sec" respawnRandom="20sec" /> <!-- Howl -->
+	</spawn>
+	<spawn name="giran03_2221_p46">
+		<npc id="22820" x="86716" y="108236" z="-3120" heading="0" respawnTime="240sec" respawnRandom="20sec" /> <!-- Mesmer Drake -->
+	</spawn>
+	<spawn name="giran03_2221_p47">
+		<npc id="22834" x="88040" y="106648" z="-3168" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Dust Dragon Tracker -->
+	</spawn>
+	<spawn name="giran03_2221_p50">
+		<npc id="22834" x="94092" y="107564" z="-3024" heading="0" respawnTime="240sec" respawnRandom="20sec" /> <!-- Dust Dragon Tracker -->
+	</spawn>
+	<spawn name="giran03_2321_20">
+		<npc id="22832" x="124768" y="109220" z="-3056" heading="0" respawnTime="300sec" /> <!-- Dragon Scout of the Valley -->
+	</spawn>
+	<spawn name="giran03_2321_24">
+		<npc id="22832" x="116956" y="110272" z="-2984" heading="0" respawnTime="300sec" /> <!-- Dragon Scout of the Valley -->
+	</spawn>
+	<spawn name="giran03_2321_32">
+		<npc id="22831" x="110556" y="111224" z="-3128" heading="0" respawnTime="300sec" /> <!-- Dragon Tracker of the Valley -->
+	</spawn>
+	<spawn name="giran03_2321_45">
+		<npc id="22832" x="115676" y="114476" z="-3096" heading="0" respawnTime="300sec" /> <!-- Dragon Scout of the Valley -->
+	</spawn>
+	<spawn name="giran03_2321_p15">
+		<territories>
+			<territory name="giran03_2321_p15" minZ="-3940" maxZ="-3540">
+				<node x="120552" y="114740" />
+				<node x="123116" y="113948" />
+				<node x="124612" y="114496" />
+				<node x="124724" y="115740" />
+				<node x="122812" y="117540" />
+				<node x="118760" y="117116" />
+				<node x="118592" y="116236" />
+			</territory>
+		</territories>
+		<npc id="22827" count="1" respawnTime="200sec" respawnRandom="20sec" /> <!-- Batwing Drake -->
+		<npc id="22827" x="120960" y="116176" z="-3584" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Batwing Drake -->
+		<npc id="22828" count="1" respawnTime="200sec" respawnRandom="20sec" /> <!-- Parasitic Leech -->
+	</spawn>
+	<spawn name="giran03_2321_p26">
+		<npc id="22834" x="114348" y="110080" z="-3000" heading="0" respawnTime="360sec" respawnRandom="20sec" /> <!-- Dust Dragon Tracker -->
+	</spawn>
+	<spawn name="giran03_2321_p27">
+		<npc id="22834" x="111720" y="110228" z="-3024" heading="0" respawnTime="360sec" respawnRandom="20sec" /> <!-- Dust Dragon Tracker -->
+	</spawn>
+	<spawn name="giran03_2321_p36">
+		<npc id="22834" x="108508" y="117164" z="-3056" heading="0" respawnTime="360sec" respawnRandom="20sec" /> <!-- Dust Dragon Tracker -->
+	</spawn>
+	<spawn name="giran03_2321_p43">
+		<npc id="22833" x="112452" y="118372" z="-3072" heading="0" respawnTime="360sec" respawnRandom="20sec" /> <!-- Sand Drake Tracker -->
+	</spawn>
+	<spawn name="giran07_2321_01">
+		<territories>
+			<territory name="giran07_2321_01" minZ="-3093" maxZ="-2693">
+				<node x="116594" y="110371" />
+				<node x="115922" y="110265" />
+				<node x="116074" y="109718" />
+				<node x="116667" y="109720" />
+			</territory>
+		</territories>
+		<npc id="22862" count="2" respawnTime="180sec" respawnRandom="20sec" /> <!-- Drakos Hunter -->
+		<npc id="22823" count="1" respawnTime="180sec" respawnRandom="20sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_02">
+		<territories>
+			<territory name="giran07_2321_02" minZ="-3125" maxZ="-2725">
+				<node x="109737" y="114008" />
+				<node x="109791" y="113009" />
+				<node x="108643" y="112895" />
+				<node x="108965" y="114008" />
+			</territory>
+		</territories>
+		<npc id="22862" count="2" respawnTime="180sec" respawnRandom="20sec" /> <!-- Drakos Hunter -->
+		<npc id="22823" count="2" respawnTime="180sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_03">
+		<territories>
+			<territory name="giran07_2321_03" minZ="-3154" maxZ="-2754">
+				<node x="108535" y="116245" />
+				<node x="108776" y="115587" />
+				<node x="109493" y="115708" />
+				<node x="109344" y="116505" />
+			</territory>
+		</territories>
+		<npc id="22862" count="2" respawnTime="180sec" respawnRandom="20sec" /> <!-- Drakos Hunter -->
+		<npc id="22823" count="1" respawnTime="180sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_04">
+		<territories>
+			<territory name="giran07_2321_04" minZ="-3293" maxZ="-2893">
+				<node x="108630" y="117855" />
+				<node x="109085" y="116744" />
+				<node x="108390" y="116550" />
+				<node x="108207" y="117499" />
+			</territory>
+		</territories>
+		<npc id="22862" count="2" respawnTime="180sec" respawnRandom="20sec" /> <!-- Drakos Hunter -->
+		<npc id="22823" count="2" respawnTime="180sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_05">
+		<territories>
+			<territory name="giran07_2321_05" minZ="-3689" maxZ="-2889">
+				<node x="126191" y="112369" />
+				<node x="125653" y="110703" />
+				<node x="124310" y="111141" />
+				<node x="125077" y="112201" />
+			</territory>
+		</territories>
+		<npc id="22862" count="3" respawnTime="200sec" respawnRandom="30sec" /> <!-- Drakos Hunter -->
+		<npc id="22823" count="4" respawnTime="240sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_07">
+		<territories>
+			<territory name="giran07_2321_07" minZ="-3193" maxZ="-2693">
+				<node x="105425" y="117682" />
+				<node x="104727" y="117069" />
+				<node x="104532" y="117362" />
+				<node x="105236" y="117937" />
+			</territory>
+		</territories>
+		<npc id="22823" count="2" respawnTime="180sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_08">
+		<territories>
+			<territory name="giran07_2321_08" minZ="-3167" maxZ="-2667">
+				<node x="103047" y="115442" />
+				<node x="103426" y="115275" />
+				<node x="104035" y="116487" />
+				<node x="103767" y="116895" />
+			</territory>
+		</territories>
+		<npc id="22823" count="2" respawnTime="180sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_09">
+		<territories>
+			<territory name="giran07_2321_09" minZ="-3265" maxZ="-2765">
+				<node x="107115" y="117794" />
+				<node x="106021" y="117871" />
+				<node x="106115" y="118070" />
+				<node x="107044" y="118016" />
+			</territory>
+		</territories>
+		<npc id="22823" count="3" respawnTime="180sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_11">
+		<territories>
+			<territory name="giran07_2321_11" minZ="-3205" maxZ="-2805">
+				<node x="124043" y="109285" />
+				<node x="123933" y="107862" />
+				<node x="125135" y="108967" />
+				<node x="125373" y="110103" />
+				<node x="124714" y="110549" />
+			</territory>
+		</territories>
+		<npc id="22823" count="2" respawnTime="240sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_12">
+		<territories>
+			<territory name="giran07_2321_12" minZ="-3114" maxZ="-2714">
+				<node x="121022" y="107441" />
+				<node x="122442" y="107382" />
+				<node x="123953" y="108115" />
+				<node x="123987" y="109263" />
+				<node x="122255" y="109407" />
+			</territory>
+		</territories>
+		<npc id="22823" count="2" respawnTime="240sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_13">
+		<territories>
+			<territory name="giran07_2321_13" minZ="-3162" maxZ="-2762">
+				<node x="116283" y="109582" />
+				<node x="118413" y="109562" />
+				<node x="118575" y="110895" />
+				<node x="117645" y="111645" />
+				<node x="116747" y="110857" />
+			</territory>
+		</territories>
+		<npc id="22823" count="2" respawnTime="240sec" /> <!-- Drakos Assassin -->
+	</spawn>
+	<spawn name="giran07_2321_14">
+		<territories>
+			<territory name="giran07_2321_14" minZ="-3114" maxZ="-2714">
+				<node x="112507" y="109313" />
+				<node x="113913" y="109402" />
+				<node x="113213" y="110642" />
+				<node x="111585" y="110947" />
+				<node x="111545" y="110045" />
+			</territory>
+		</territories>
+		<npc id="22822" count="2" respawnTime="180sec" respawnRandom="20sec" /> <!-- Drakos Warrior -->
+	</spawn>
+	<spawn name="giran07_2321_15">
+		<territories>
+			<territory name="giran07_2321_15" minZ="-3187" maxZ="-2787">
+				<node x="113509" y="111533" />
+				<node x="114622" y="111375" />
+				<node x="115493" y="112095" />
+				<node x="114622" y="113194" />
+				<node x="112987" y="113133" />
+				<node x="112807" y="112195" />
+			</territory>
+		</territories>
+		<npc id="22822" count="1" respawnTime="180sec" /> <!-- Drakos Warrior -->
+	</spawn>
+	<spawn name="giran07_2321_16">
+		<territories>
+			<territory name="giran07_2321_16" minZ="-3245" maxZ="-2845">
+				<node x="110265" y="110385" />
+				<node x="111483" y="109985" />
+				<node x="111533" y="110923" />
+				<node x="110351" y="112062" />
+				<node x="109891" y="110783" />
+			</territory>
+		</territories>
+		<npc id="22822" count="2" respawnTime="180sec" respawnRandom="20sec" /> <!-- Drakos Warrior -->
+	</spawn>
+	<spawn name="giran07_2321_17">
+		<territories>
+			<territory name="giran07_2321_17" minZ="-3205" maxZ="-2805">
+				<node x="124223" y="109243" />
+				<node x="124728" y="109881" />
+				<node x="125176" y="109612" />
+				<node x="124510" y="108877" />
+			</territory>
+		</territories>
+		<npc id="22822" count="2" respawnTime="200sec" respawnRandom="30sec" /> <!-- Drakos Warrior -->
+	</spawn>
+	<spawn name="giran07_2321_18">
+		<territories>
+			<territory name="giran07_2321_18" minZ="-3114" maxZ="-2714">
+				<node x="124094" y="109193" />
+				<node x="124444" y="108658" />
+				<node x="122953" y="108124" />
+				<node x="123317" y="108947" />
+			</territory>
+		</territories>
+		<npc id="22822" count="3" respawnTime="200sec" respawnRandom="30sec" /> <!-- Drakos Warrior -->
+	</spawn>
+	<spawn name="giran07_2321_19">
+		<territories>
+			<territory name="giran07_2321_19" minZ="-3150" maxZ="-2750">
+				<node x="119742" y="108502" />
+				<node x="120973" y="107415" />
+				<node x="122253" y="109453" />
+				<node x="120485" y="110727" />
+			</territory>
+		</territories>
+		<npc id="22822" count="4" respawnTime="200sec" respawnRandom="20sec" /> <!-- Drakos Warrior -->
+	</spawn>
+	<spawn name="giran07_2321_20">
+		<territories>
+			<territory name="giran07_2321_20" minZ="-3122" maxZ="-2722">
+				<node x="118462" y="109567" />
+				<node x="119713" y="108497" />
+				<node x="120453" y="110785" />
+				<node x="120374" y="111473" />
+				<node x="119754" y="111535" />
+				<node x="118645" y="110849" />
+			</territory>
+		</territories>
+		<npc id="22822" count="3" respawnTime="200sec" respawnRandom="30sec" /> <!-- Drakos Warrior -->
+	</spawn>
+	<spawn name="giran07_2321_21">
+		<territories>
+			<territory name="giran07_2321_21" minZ="-3164" maxZ="-2764">
+				<node x="116886" y="110657" />
+				<node x="117900" y="111294" />
+				<node x="118386" y="110596" />
+				<node x="117245" y="110035" />
+			</territory>
+		</territories>
+		<npc id="22822" count="3" respawnTime="200sec" respawnRandom="20sec" /> <!-- Drakos Warrior -->
+	</spawn>
+	<spawn name="giran07_2321_22">
+		<territories>
+			<territory name="giran07_2321_22" minZ="-3125" maxZ="-2725">
+				<node x="114135" y="109089" />
+				<node x="115524" y="109577" />
+				<node x="115334" y="110425" />
+				<node x="113225" y="110855" />
+			</territory>
+		</territories>
+		<npc id="22824" count="3" respawnTime="200sec" respawnRandom="20sec" /> <!-- Drakos Guardian -->
+	</spawn>
+	<spawn name="giran07_2321_23">
+		<territories>
+			<territory name="giran07_2321_23" minZ="-3186" maxZ="-2786">
+				<node x="113507" y="111533" />
+				<node x="114621" y="111375" />
+				<node x="115491" y="112095" />
+				<node x="114622" y="113197" />
+				<node x="112987" y="113133" />
+				<node x="112807" y="112194" />
+			</territory>
+		</territories>
+		<npc id="22824" count="2" respawnTime="200sec" respawnRandom="20sec" /> <!-- Drakos Guardian -->
+	</spawn>
+	<spawn name="giran07_2321_24">
+		<territories>
+			<territory name="giran07_2321_24" minZ="-2962" maxZ="-2562">
+				<node x="111535" y="111202" />
+				<node x="112603" y="110894" />
+				<node x="113135" y="111545" />
+				<node x="112575" y="112114" />
+				<node x="110602" y="112247" />
+			</territory>
+		</territories>
+		<npc id="22824" count="2" respawnTime="200sec" respawnRandom="20sec" /> <!-- Drakos Guardian -->
+	</spawn>
+	<spawn name="giran07_2321_25">
+		<territories>
+			<territory name="giran07_2321_25" minZ="-2923" maxZ="-2523">
+				<node x="110933" y="112325" />
+				<node x="112413" y="112114" />
+				<node x="112441" y="112843" />
+				<node x="110542" y="113243" />
+			</territory>
+		</territories>
+		<npc id="22824" count="2" respawnTime="200sec" respawnRandom="20sec" /> <!-- Drakos Guardian -->
+	</spawn>
+	<spawn name="giran07_2321_26">
+		<territories>
+			<territory name="giran07_2321_26" minZ="-3170" maxZ="-2770">
+				<node x="111773" y="117786" />
+				<node x="113893" y="116761" />
+				<node x="113881" y="117645" />
+				<node x="113329" y="118245" />
+				<node x="112133" y="118803" />
+				<node x="111746" y="118475" />
+			</territory>
+		</territories>
+		<npc id="22824" count="2" respawnTime="200sec" respawnRandom="30sec" /> <!-- Drakos Guardian -->
+	</spawn>
+	<spawn name="giran07_2321_27">
+		<territories>
+			<territory name="giran07_2321_27" minZ="-3345" maxZ="-2945">
+				<node x="114387" y="114355" />
+				<node x="116255" y="114135" />
+				<node x="116827" y="114543" />
+				<node x="116722" y="114862" />
+				<node x="114423" y="116062" />
+				<node x="114135" y="114743" />
+			</territory>
+		</territories>
+		<npc id="22824" count="2" respawnTime="200sec" respawnRandom="30sec" /> <!-- Drakos Guardian -->
+	</spawn>
+	<spawn name="giran07_2321_28">
+		<territories>
+			<territory name="giran07_2321_28" minZ="-3764" maxZ="-3364">
+				<node x="99877" y="110187" />
+				<node x="100578" y="110526" />
+				<node x="100540" y="111068" />
+				<node x="99937" y="110560" />
+			</territory>
+		</territories>
+		<npc id="22826" count="2" respawnTime="240sec" /> <!-- Scorpion Bones -->
+	</spawn>
+	<spawn name="giran07_2321_29">
+		<territories>
+			<territory name="giran07_2321_29" minZ="-3815" maxZ="-3415">
+				<node x="101625" y="110809" />
+				<node x="102967" y="110772" />
+				<node x="102973" y="112853" />
+				<node x="101314" y="113023" />
+				<node x="101200" y="112337" />
+				<node x="100320" y="111684" />
+			</territory>
+		</territories>
+		<npc id="22826" count="3" respawnTime="240sec" /> <!-- Scorpion Bones -->
+	</spawn>
+	<spawn name="giran07_2321_30">
+		<territories>
+			<territory name="giran07_2321_30" minZ="-3805" maxZ="-3405">
+				<node x="101251" y="114495" />
+				<node x="101238" y="112804" />
+				<node x="102519" y="112875" />
+				<node x="102015" y="114424" />
+			</territory>
+		</territories>
+		<npc id="22826" count="3" respawnTime="240sec"> <!-- Scorpion Bones -->
+			<minions>
+				<minion id="22826" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_31">
+		<territories>
+			<territory name="giran07_2321_31" minZ="-3789" maxZ="-3389">
+				<node x="100996" y="115528" />
+				<node x="101051" y="116667" />
+				<node x="101691" y="116530" />
+				<node x="101441" y="115366" />
+			</territory>
+		</territories>
+		<npc id="22826" count="1" respawnTime="240sec"> <!-- Scorpion Bones -->
+			<minions>
+				<minion id="22826" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_32">
+		<territories>
+			<territory name="giran07_2321_32" minZ="-3775" maxZ="-3375">
+				<node x="102214" y="118565" />
+				<node x="101716" y="117500" />
+				<node x="101027" y="116945" />
+				<node x="100748" y="118927" />
+			</territory>
+		</territories>
+		<npc id="22826" count="6" respawnTime="240sec" /> <!-- Scorpion Bones -->
+	</spawn>
+	<spawn name="giran07_2321_33">
+		<territories>
+			<territory name="giran07_2321_33" minZ="-3805" maxZ="-3405">
+				<node x="100785" y="119509" />
+				<node x="101063" y="120922" />
+				<node x="103087" y="120198" />
+				<node x="102454" y="119185" />
+			</territory>
+		</territories>
+		<npc id="22861" count="3" respawnTime="180sec" /> <!-- Hard Scorpion Bones -->
+		<npc id="22826" count="5" respawnTime="240sec" /> <!-- Scorpion Bones -->
+	</spawn>
+	<spawn name="giran07_2321_34">
+		<territories>
+			<territory name="giran07_2321_34" minZ="-3810" maxZ="-3310">
+				<node x="101149" y="122323" />
+				<node x="104025" y="119725" />
+				<node x="105766" y="119927" />
+				<node x="107585" y="123018" />
+				<node x="105013" y="124624" />
+				<node x="102407" y="124849" />
+			</territory>
+		</territories>
+		<npc id="22861" count="2" respawnTime="200sec" /> <!-- Hard Scorpion Bones -->
+		<npc id="22825" count="2" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Scorpion Bones -->
+		<npc id="22826" count="3" respawnTime="240sec" respawnRandom="20sec"> <!-- Scorpion Bones -->
+			<minions>
+				<minion id="22826" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_35">
+		<territories>
+			<territory name="giran07_2321_35" minZ="-3765" maxZ="-3365">
+				<node x="107902" y="121334" />
+				<node x="106418" y="121772" />
+				<node x="106848" y="122499" />
+				<node x="108551" y="122070" />
+			</territory>
+		</territories>
+		<npc id="22825" x="106912" y="120836" z="-3600" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Scorpion Bones -->
+		<npc id="22825" x="107208" y="121948" z="-3600" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Scorpion Bones -->
+		<npc id="22826" count="2" respawnTime="240sec" respawnRandom="20sec"> <!-- Scorpion Bones -->
+			<minions>
+				<minion id="22826" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_36">
+		<territories>
+			<territory name="giran07_2321_36" minZ="-3785" maxZ="-3385">
+				<node x="109682" y="121638" />
+				<node x="110302" y="123356" />
+				<node x="111979" y="122283" />
+			</territory>
+		</territories>
+		<npc id="22861" count="4" respawnTime="200sec" /> <!-- Hard Scorpion Bones -->
+	</spawn>
+	<spawn name="giran07_2321_38">
+		<territories>
+			<territory name="giran07_2321_38" minZ="-3808" maxZ="-3408">
+				<node x="116831" y="118749" />
+				<node x="116752" y="117540" />
+				<node x="117540" y="116975" />
+				<node x="118886" y="117006" />
+				<node x="118077" y="116097" />
+				<node x="115853" y="117124" />
+				<node x="116215" y="118657" />
+			</territory>
+		</territories>
+		<npc id="22827" count="2" respawnTime="240sec" respawnRandom="20sec" /> <!-- Batwing Drake -->
+		<npc id="22828" count="2" respawnTime="240sec" respawnRandom="20sec" /> <!-- Parasitic Leech -->
+	</spawn>
+	<spawn name="giran07_2321_40">
+		<territories>
+			<territory name="giran07_2321_40" minZ="-3885" maxZ="-3485">
+				<node x="119283" y="112215" />
+				<node x="122615" y="112343" />
+				<node x="122814" y="112563" />
+				<node x="119283" y="112535" />
+			</territory>
+		</territories>
+		<npc id="22827" count="2" respawnTime="200sec" respawnRandom="30sec" /> <!-- Batwing Drake -->
+		<npc id="22828" count="1" respawnTime="240sec" respawnRandom="20sec" /> <!-- Parasitic Leech -->
+	</spawn>
+	<spawn name="giran07_2321_41">
+		<territories>
+			<territory name="giran07_2321_41" minZ="-3245" maxZ="-2845">
+				<node x="122410" y="120752" />
+				<node x="122148" y="119226" />
+				<node x="123703" y="119060" />
+			</territory>
+		</territories>
+		<npc id="22827" count="3" respawnTime="240sec" respawnRandom="20sec" /> <!-- Batwing Drake -->
+		<npc id="22828" count="2" respawnTime="240sec" respawnRandom="20sec" /> <!-- Parasitic Leech -->
+	</spawn>
+	<spawn name="giran07_2321_42">
+		<territories>
+			<territory name="giran07_2321_42" minZ="-3793" maxZ="-3293">
+				<node x="115113" y="119645" />
+				<node x="115242" y="119645" />
+				<node x="115115" y="119813" />
+				<node x="114963" y="119844" />
+			</territory>
+		</territories>
+		<npc id="22860" count="14" respawnTime="300sec" respawnRandom="20sec" /> <!-- Hungry Parasitic Leech -->
+	</spawn>
+	<spawn name="giran07_2321_43">
+		<territories>
+			<territory name="giran07_2321_43" minZ="-3905" maxZ="-3405">
+				<node x="117926" y="117842" />
+				<node x="117973" y="117823" />
+				<node x="118185" y="118054" />
+				<node x="118005" y="118075" />
+			</territory>
+		</territories>
+		<npc id="22860" count="14" respawnTime="300sec" respawnRandom="20sec" /> <!-- Hungry Parasitic Leech -->
+	</spawn>
+	<spawn name="giran07_2321_45">
+		<territories>
+			<territory name="giran07_2321_45" minZ="-3910" maxZ="-3510">
+				<node x="116586" y="119122" />
+				<node x="118324" y="118243" />
+				<node x="118624" y="119586" />
+				<node x="117113" y="120907" />
+				<node x="116782" y="120803" />
+			</territory>
+		</territories>
+		<npc id="22860" count="3" respawnTime="300sec" respawnRandom="20sec"> <!-- Hungry Parasitic Leech -->
+			<minions>
+				<minion id="22860" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_47">
+		<territories>
+			<territory name="giran07_2321_47" minZ="-3815" maxZ="-3415">
+				<node x="124490" y="115552" />
+				<node x="125652" y="115354" />
+				<node x="125597" y="114510" />
+				<node x="124533" y="114441" />
+			</territory>
+		</territories>
+		<npc id="22828" count="3" respawnTime="240sec" respawnRandom="20sec" /> <!-- Parasitic Leech -->
+	</spawn>
+	<spawn name="giran07_2321_48">
+		<territories>
+			<territory name="giran07_2321_48" minZ="-3665" maxZ="-2865">
+				<node x="115103" y="122507" />
+				<node x="116975" y="122427" />
+				<node x="118155" y="122707" />
+				<node x="118187" y="123283" />
+				<node x="117454" y="123853" />
+				<node x="116123" y="123773" />
+			</territory>
+		</territories>
+		<npc id="22828" count="2" respawnTime="240sec" respawnRandom="20sec" /> <!-- Parasitic Leech -->
+	</spawn>
+	<spawn name="giran07_2321_49">
+		<territories>
+			<territory name="giran07_2321_49" minZ="-3150" maxZ="-2750">
+				<node x="118117" y="122687" />
+				<node x="119465" y="121354" />
+				<node x="120254" y="122715" />
+				<node x="118186" y="122943" />
+			</territory>
+		</territories>
+		<npc id="22828" count="2" respawnTime="240sec" respawnRandom="20sec" /> <!-- Parasitic Leech -->
+	</spawn>
+	<spawn name="giran07_2321_53">
+		<territories>
+			<territory name="giran07_2321_53" minZ="-3880" maxZ="-3480">
+				<node x="76948" y="116416" />
+				<node x="77352" y="116580" />
+				<node x="77032" y="117608" />
+				<node x="76296" y="118196" />
+				<node x="75488" y="117260" />
+				<node x="76500" y="116596" />
+			</territory>
+		</territories>
+		<npc id="22815" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Drakos -->
+		<npc id="22858" count="2" respawnTime="80sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_54">
+		<territories>
+			<territory name="giran07_2321_54" minZ="-3872" maxZ="-3272">
+				<node x="77464" y="116616" />
+				<node x="79124" y="115396" />
+				<node x="80000" y="116880" />
+				<node x="78908" y="117384" />
+				<node x="77152" y="117520" />
+			</territory>
+		</territories>
+		<npc id="22815" count="2" respawnTime="80sec" respawnRandom="20sec" /> <!-- Drakos -->
+		<npc id="22858" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_55">
+		<territories>
+			<territory name="giran07_2321_55" minZ="-3792" maxZ="-3192">
+				<node x="79128" y="115328" />
+				<node x="80616" y="115132" />
+				<node x="81652" y="116420" />
+				<node x="81324" y="116744" />
+				<node x="80052" y="116876" />
+			</territory>
+		</territories>
+		<npc id="22815" count="2" respawnTime="80sec" respawnRandom="20sec" /> <!-- Drakos -->
+		<npc id="22858" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_56">
+		<territories>
+			<territory name="giran07_2321_56" minZ="-3112" maxZ="-2712">
+				<node x="82736" y="117036" />
+				<node x="84836" y="116980" />
+				<node x="86648" y="119832" />
+				<node x="85036" y="121536" />
+				<node x="83824" y="121388" />
+				<node x="82692" y="120152" />
+			</territory>
+		</territories>
+		<npc id="22815" count="7" respawnTime="36sec" respawnRandom="20sec" /> <!-- Drakos -->
+		<npc id="22858" count="6" respawnTime="36sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_57">
+		<territories>
+			<territory name="giran07_2321_57" minZ="-3188" maxZ="-2788">
+				<node x="83276" y="117216" />
+				<node x="84768" y="117184" />
+				<node x="85652" y="119172" />
+				<node x="85056" y="119192" />
+			</territory>
+		</territories>
+		<npc id="22815" count="4" respawnTime="36sec" respawnRandom="20sec" /> <!-- Drakos -->
+		<npc id="22858" count="4" respawnTime="60sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_58">
+		<territories>
+			<territory name="giran07_2321_58" minZ="-3140" maxZ="-2740">
+				<node x="84864" y="119400" />
+				<node x="87824" y="120304" />
+				<node x="86656" y="120620" />
+				<node x="85808" y="120740" />
+			</territory>
+		</territories>
+		<npc id="22815" count="3" respawnTime="36sec" respawnRandom="20sec" /> <!-- Drakos -->
+		<npc id="22858" count="3" respawnTime="60sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_59">
+		<territories>
+			<territory name="giran07_2321_59" minZ="-3144" maxZ="-2744">
+				<node x="87772" y="118816" />
+				<node x="88880" y="118944" />
+				<node x="88268" y="119676" />
+				<node x="87040" y="119928" />
+			</territory>
+		</territories>
+		<npc id="22815" count="1" respawnTime="36sec" respawnRandom="20sec" /> <!-- Drakos -->
+		<npc id="22858" count="1" respawnTime="60sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_60">
+		<territories>
+			<territory name="giran07_2321_60" minZ="-3336" maxZ="-2936">
+				<node x="81664" y="116360" />
+				<node x="82692" y="116992" />
+				<node x="82616" y="118068" />
+				<node x="81244" y="116900" />
+			</territory>
+		</territories>
+		<npc id="22815" count="1" respawnTime="36sec" respawnRandom="20sec" /> <!-- Drakos -->
+		<npc id="22858" count="1" respawnTime="36sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_61">
+		<territories>
+			<territory name="giran07_2321_61" minZ="-3108" maxZ="-2908">
+				<node x="85480" y="121108" />
+				<node x="88060" y="118624" />
+				<node x="88876" y="118896" />
+				<node x="89600" y="120520" />
+				<node x="88112" y="121556" />
+				<node x="86556" y="121452" />
+			</territory>
+		</territories>
+		<npc id="22815" count="6" respawnTime="60sec" /> <!-- Drakos -->
+		<npc id="22858" count="7" respawnTime="36sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_62">
+		<territories>
+			<territory name="giran07_2321_62" minZ="-3408" maxZ="-3208">
+				<node x="88368" y="111832" />
+				<node x="88884" y="112236" />
+				<node x="88788" y="112724" />
+				<node x="86820" y="112368" />
+				<node x="87068" y="111828" />
+			</territory>
+		</territories>
+		<npc id="22815" count="8" respawnTime="60sec" /> <!-- Drakos -->
+	</spawn>
+	<spawn name="giran07_2321_63">
+		<territories>
+			<territory name="giran07_2321_63" minZ="-3432" maxZ="-3032">
+				<node x="86128" y="111472" />
+				<node x="87024" y="111800" />
+				<node x="86740" y="112376" />
+				<node x="85116" y="112384" />
+				<node x="84444" y="111776" />
+			</territory>
+		</territories>
+		<npc id="22815" count="8" respawnTime="36sec" respawnRandom="20sec" /> <!-- Drakos -->
+	</spawn>
+	<spawn name="giran07_2321_64">
+		<territories>
+			<territory name="giran07_2321_64" minZ="-3168" maxZ="-2768">
+				<node x="82500" y="112732" />
+				<node x="84224" y="111716" />
+				<node x="84984" y="112408" />
+				<node x="83100" y="113536" />
+			</territory>
+		</territories>
+		<npc id="22815" count="8" respawnTime="60sec" /> <!-- Drakos -->
+	</spawn>
+	<spawn name="giran07_2321_65">
+		<territories>
+			<territory name="giran07_2321_65" minZ="-3916" maxZ="-3516">
+				<node x="79404" y="114156" />
+				<node x="80428" y="113160" />
+				<node x="81068" y="114352" />
+				<node x="80552" y="115148" />
+				<node x="79176" y="115296" />
+			</territory>
+		</territories>
+		<npc id="22815" count="1" respawnTime="80sec" /> <!-- Drakos -->
+		<npc id="22858" count="2" respawnTime="80sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_66">
+		<territories>
+			<territory name="giran07_2321_66" minZ="-3652" maxZ="-3052">
+				<node x="81228" y="114188" />
+				<node x="82056" y="113852" />
+				<node x="82440" y="114096" />
+				<node x="81884" y="114620" />
+				<node x="81076" y="114556" />
+			</territory>
+		</territories>
+		<npc id="22815" count="4" respawnTime="60sec" respawnRandom="20sec" /> <!-- Drakos -->
+	</spawn>
+	<spawn name="giran07_2321_67">
+		<territories>
+			<territory name="giran07_2321_67" minZ="-3760" maxZ="-3460">
+				<node x="80788" y="112160" />
+				<node x="81388" y="111524" />
+				<node x="81636" y="112152" />
+				<node x="80680" y="113420" />
+				<node x="80448" y="113236" />
+			</territory>
+		</territories>
+		<npc id="22858" count="8" respawnTime="36sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_68">
+		<territories>
+			<territory name="giran07_2321_68" minZ="-3848" maxZ="-3448">
+				<node x="83044" y="109872" />
+				<node x="84540" y="110064" />
+				<node x="83900" y="111280" />
+				<node x="83084" y="112092" />
+				<node x="82356" y="112228" />
+				<node x="81616" y="112100" />
+				<node x="81432" y="111480" />
+				<node x="81572" y="110688" />
+			</territory>
+		</territories>
+		<npc id="22858" count="9" respawnTime="36sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_69">
+		<territories>
+			<territory name="giran07_2321_69" minZ="-3852" maxZ="-3452">
+				<node x="84588" y="110088" />
+				<node x="86032" y="109736" />
+				<node x="88312" y="110092" />
+				<node x="88320" y="111316" />
+				<node x="84064" y="111148" />
+			</territory>
+		</territories>
+		<npc id="22858" count="8" respawnTime="36sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_70">
+		<territories>
+			<territory name="giran07_2321_70" minZ="-3824" maxZ="-3424">
+				<node x="88336" y="110824" />
+				<node x="89912" y="110784" />
+				<node x="90828" y="111044" />
+				<node x="90328" y="111612" />
+				<node x="88508" y="111624" />
+			</territory>
+		</territories>
+		<npc id="22858" count="8" respawnTime="36sec" respawnRandom="20sec" /> <!-- Necromancer of the Valley -->
+	</spawn>
+	<spawn name="giran07_2321_71">
+		<territories>
+			<territory name="giran07_2321_71" minZ="-3264" maxZ="-2864">
+				<node x="80300" y="109580" />
+				<node x="80884" y="109108" />
+				<node x="82516" y="108676" />
+				<node x="82416" y="109584" />
+				<node x="81156" y="110376" />
+				<node x="80704" y="110340" />
+			</territory>
+		</territories>
+		<npc id="22815" count="9" respawnTime="36sec" respawnRandom="20sec" /> <!-- Drakos -->
+	</spawn>
+	<spawn name="giran07_2321_72">
+		<territories>
+			<territory name="giran07_2321_72" minZ="-3284" maxZ="-2884">
+				<node x="82580" y="109476" />
+				<node x="82808" y="108372" />
+				<node x="83460" y="108396" />
+				<node x="84344" y="109660" />
+			</territory>
+		</territories>
+		<npc id="22815" count="9" respawnTime="36sec" respawnRandom="20sec" /> <!-- Drakos -->
+	</spawn>
+	<spawn name="giran07_2321_73">
+		<territories>
+			<territory name="giran07_2321_73" minZ="-3272" maxZ="-2872">
+				<node x="83572" y="108336" />
+				<node x="84840" y="107312" />
+				<node x="87048" y="106568" />
+				<node x="87364" y="109264" />
+				<node x="84372" y="109652" />
+			</territory>
+		</territories>
+		<npc id="22830" count="7" respawnTime="60sec" respawnRandom="20sec" /> <!-- Gem Dragon -->
+	</spawn>
+	<spawn name="giran07_2321_74">
+		<territories>
+			<territory name="giran07_2321_74" minZ="-3756" maxZ="-3356">
+				<node x="94100" y="109176" />
+				<node x="95696" y="109288" />
+				<node x="95856" y="110252" />
+				<node x="95484" y="110636" />
+				<node x="94316" y="110636" />
+			</territory>
+		</territories>
+		<npc id="22830" count="3" respawnTime="180sec" respawnRandom="20sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_75">
+		<territories>
+			<territory name="giran07_2321_75" minZ="-3820" maxZ="-3220">
+				<node x="95764" y="109684" />
+				<node x="97044" y="109216" />
+				<node x="98024" y="109296" />
+				<node x="97996" y="109652" />
+				<node x="96292" y="110400" />
+				<node x="95848" y="110220" />
+			</territory>
+		</territories>
+		<npc id="22830" count="3" respawnTime="180sec" respawnRandom="20sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_76">
+		<territories>
+			<territory name="giran07_2321_76" minZ="-3152" maxZ="-2752">
+				<node x="90872" y="106408" />
+				<node x="91996" y="107432" />
+				<node x="92148" y="108612" />
+				<node x="91348" y="108560" />
+				<node x="90892" y="108372" />
+			</territory>
+		</territories>
+		<npc id="22830" count="3" respawnTime="120sec" respawnRandom="20sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_77">
+		<territories>
+			<territory name="giran07_2321_77" minZ="-3140" maxZ="-2840">
+				<node x="92004" y="107476" />
+				<node x="92824" y="107416" />
+				<node x="93540" y="107484" />
+				<node x="93568" y="107732" />
+				<node x="92052" y="107912" />
+			</territory>
+		</territories>
+		<npc id="22830" count="1" respawnTime="120sec" respawnRandom="20sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_78">
+		<territories>
+			<territory name="giran07_2321_78" minZ="-3096" maxZ="-2896">
+				<node x="93540" y="107484" />
+				<node x="94460" y="107372" />
+				<node x="94868" y="107908" />
+				<node x="93860" y="107844" />
+				<node x="93568" y="107744" />
+			</territory>
+		</territories>
+		<npc id="22830" count="1" respawnTime="120sec" respawnRandom="20sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="giran07_2321_79">
+		<territories>
+			<territory name="giran07_2321_79" minZ="-3236" maxZ="-2836">
+				<node x="94552" y="107508" />
+				<node x="96172" y="107624" />
+				<node x="96176" y="107888" />
+				<node x="95916" y="108172" />
+				<node x="94916" y="107920" />
+			</territory>
+		</territories>
+		<npc id="22830" count="1" respawnTime="120sec" respawnRandom="20sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+	</spawn>
+	<spawn name="DragonValleySingles">
+		<npc id="22830" x="88932" y="107336" z="-3104" heading="0" respawnTime="120sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22830" x="89764" y="105740" z="-3216" heading="0" respawnTime="120sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22830" x="88784" y="105920" z="-3136" heading="0" respawnTime="120sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22830" x="88016" y="106512" z="-3160" heading="0" respawnTime="120sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22830" x="89832" y="107584" z="-3068" heading="0" respawnTime="120sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22830" x="88144" y="108304" z="-3056" heading="0" respawnTime="120sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22830" x="89008" y="108336" z="-3024" heading="0" respawnTime="120sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22829" x="91046" y="112735" z="-3016" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+		<npc id="22829" x="90816" y="113896" z="-2980" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+		<npc id="22829" x="93884" y="114411" z="-3079" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+		<npc id="22824" x="114847" y="115004" z="-3192" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="110642" y="113101" z="-2784" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="110924" y="112018" z="-2800" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="113902" y="114976" z="-3172" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="113723" y="115645" z="-3232" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="112754" y="115805" z="-3200" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="112563" y="116495" z="-3072" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="111907" y="116163" z="-3060" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="111953" y="117167" z="-2988" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22824" x="113053" y="115125" z="-3200" heading="0" respawnTime="180sec" /> <!-- Drakos Guardian -->
+		<npc id="22825" x="107123" y="120074" z="-3600" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Noxious Scorpions -->
+		<npc id="22825" x="108362" y="120914" z="-3600" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Noxious Scorpion -->
+		<npc id="22825" x="108313" y="121933" z="-3600" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Noxious Scorpion -->
+		<npc id="22825" x="104482" y="120785" z="-3616" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Noxious Scorpion -->
+		<npc id="22825" x="102446" y="122367" z="-3564" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Noxious Scorpion -->
+		<npc id="22825" x="104276" y="122164" z="-3732" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Noxious Scorpion -->
+		<npc id="22825" x="106193" y="122737" z="-3568" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Noxious Scorpion -->
+		<npc id="22825" x="103213" y="124227" z="-3664" heading="0" respawnTime="200sec" respawnRandom="20sec" /> <!-- Giant Noxious Scorpion -->
+		<npc id="22827" x="122002" y="115042" z="-3664" heading="0" respawnTime="240sec" /> <!-- Batwing Drake -->
+		<npc id="22827" x="123443" y="115725" z="-3568" heading="0" respawnTime="240sec" /> <!-- Batwing Drake -->
+	</spawn>
+	<spawn name="DragonValleyPatrollers">
+		<npc id="22833" x="120496" y="108532" z="-2944" heading="0" respawnTime="360sec" respawnRandom="20sec" /> <!-- Sand Drake Tracker -->
+	</spawn>
+	<spawn name="DragonValleyNPCs">
+		<npc id="30754" x="73211" y="118492" z="-3722" heading="40960" respawnTime="60sec" /> <!-- Gilmore -->
+		<npc id="32870" x="73306" y="118423" z="-3737" heading="40960" respawnTime="60sec" /> <!-- Separated Soul - Entrance to Dragon Valley -->
+		<npc id="31045" x="99368" y="109880" z="-3680" heading="21220" respawnTime="60sec" /> <!-- Kitzka -->
+		<npc id="32890" x="99409" y="109910" z="-3708" heading="27131" respawnTime="60sec" /> <!-- Ruiman -->
+		<npc id="32865" x="99032" y="110328" z="-3691" heading="57343" respawnTime="60sec" /> <!-- Separated Soul - The Center of Dragon Valley -->
+		<npc id="32866" x="117237" y="113777" z="-3087" heading="38837" respawnTime="60sec" /> <!-- Separated Soul - Deep inside Dragon Valley (North) -->
+		<npc id="32867" x="113290" y="120727" z="-3736" heading="7579" respawnTime="60sec" /> <!-- Separated Soul - Deep inside Dragon Valley (South) -->
+		<npc id="32871" x="92225" y="113873" z="-2986" heading="0" respawnTime="60sec" /> <!-- Dragon Vortex -->
+		<npc id="32871" x="110105" y="125489" z="-3647" heading="0" respawnTime="60sec" /> <!-- Dragon Vortex -->
+		<npc id="32871" x="121172" y="113335" z="-3793" heading="0" respawnTime="60sec" /> <!-- Dragon Vortex -->
+		<npc id="32871" x="108939" y="111987" z="-3073" heading="0" respawnTime="60sec" /> <!-- Dragon Vortex -->
+		<npc id="30755" x="131176" y="114676" z="-3720" heading="32277" respawnTime="60sec" /> <!-- Theodric -->
+		<npc id="32891" x="131145" y="114182" z="-3704" heading="32277" respawnTime="60sec" /> <!-- Separated Soul - Entrance of Antharas' Lair -->
+	</spawn>
+	<spawn name="giran03_2221_p19m1">
+		<territories>
+			<territory name="giran03_2221_p19" minZ="-3288" maxZ="-2888">
+				<node x="93176" y="111524" />
+				<node x="93964" y="112256" />
+				<node x="94272" y="114428" />
+				<node x="93752" y="115284" />
+				<node x="92640" y="116028" />
+				<node x="91232" y="115116" />
+				<node x="90540" y="113980" />
+				<node x="90744" y="112236" />
+				<node x="91840" y="111280" />
+			</territory>
+		</territories>
+		<npc id="22829" x="92960" y="111983" z="-2937" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+		<npc id="22829" x="91810" y="111843" z="-2918" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+		<npc id="22829" x="93836" y="112387" z="-2969" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+		<npc id="22829" x="93888" y="113232" z="-3048" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+		<npc id="22829" x="92642" y="115669" z="-3163" heading="0" respawnTime="120sec" respawnRandom="20sec" /> <!-- Emerald Drake -->
+	</spawn>
+	<spawn name="giran03_2221_p47m1">
+		<territories>
+			<territory name="giran03_2221_p47" minZ="-3320" maxZ="-2820">
+				<node x="87184" y="106572" />
+				<node x="89336" y="104996" />
+				<node x="90676" y="106520" />
+				<node x="90500" y="108316" />
+				<node x="90132" y="108840" />
+				<node x="87716" y="108484" />
+			</territory>
+		</territories>
+		<npc id="22830" x="90208" y="108160" z="-3036" heading="0" respawnTime="120sec" respawnRandom="20sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22830" count="1" respawnTime="120sec" respawnRandom="20sec"> <!-- Gem Dragon -->
+			<minions>
+				<minion id="22830" count="2" />
+			</minions>
+		</npc>
+		<npc id="22830" count="2" respawnTime="120sec" respawnRandom="20sec" /> <!-- Gem Dragon -->
+	</spawn>
+	<spawn name="giran03_2321_p15_1m1">
+		<territories>
+			<territory name="giran03_2321_p15_1" minZ="-3724" maxZ="-3424">
+				<node x="122796" y="115704" />
+				<node x="122956" y="115528" />
+				<node x="122956" y="115660" />
+				<node x="122872" y="115780" />
+			</territory>
+		</territories>
+		<npc id="22860" count="14" respawnTime="300sec" respawnRandom="20sec" /> <!-- Hungry Parasitic Leech -->
+	</spawn>
+	<spawn name="DragonValleyParades">
+		<!-- The watchers of the fourteen parade sites, one per retail event maker, see DragonValleyParades.xml -->
+		<npc id="32723" x="90459" y="120761" z="-2960" heading="50504" respawnTime="60sec" /> <!-- Parade watcher of giran03_2221_09 -->
+		<npc id="32723" x="93110" y="111366" z="-2936" heading="25280" respawnTime="60sec" /> <!-- Parade watcher of giran03_2221_19 -->
+		<npc id="32723" x="91563" y="109541" z="-3704" heading="248" respawnTime="60sec" /> <!-- Parade watcher of giran03_2221_31 -->
+		<npc id="32723" x="90734" y="106231" z="-3088" heading="24488" respawnTime="60sec" /> <!-- Parade watcher of giran03_2221_47 -->
+		<npc id="32723" x="101578" y="110546" z="-3648" heading="16368" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_02 -->
+		<npc id="32723" x="110480" y="121632" z="-3680" heading="27816" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_09_event -->
+		<npc id="32723" x="112078" y="122904" z="-3712" heading="52240" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_11 -->
+		<npc id="32723" x="122141" y="113458" z="-3808" heading="63888" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_15 -->
+		<npc id="32723" x="120450" y="112338" z="-3664" heading="17352" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_16_event -->
+		<npc id="32723" x="124117" y="111817" z="-3040" heading="2344" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_19_01 -->
+		<npc id="32723" x="125846" y="111064" z="-3040" heading="41488" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_19_02 -->
+		<npc id="32723" x="117668" y="109610" z="-2848" heading="14600" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_24_event -->
+		<npc id="32723" x="108507" y="113011" z="-3048" heading="64254" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_34_event -->
+		<npc id="32723" x="107958" y="117417" z="-3012" heading="7408" respawnTime="60sec" /> <!-- Parade watcher of giran03_2321_36_event -->
 	</spawn>
 </list>

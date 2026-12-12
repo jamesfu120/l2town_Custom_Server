@@ -26,12 +26,10 @@ import org.l2jmobius.commons.network.ConnectionConfig;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 
 /**
- * Base class for all packets sent to clients.<br>
- * All packets carry a 2-byte little-endian header that encodes the total packet length.<br>
- * <br>
- * <b>Broadcast optimisation:</b> when a packet will be sent to multiple clients, call {@link #sendInBroadcast()} before the first {@link Client#writePacket} call.<br>
- * The packet data is then written once into a {@link WriteBuffer}, a heap {@code byte[]} snapshot is cached on this packet instance, and every subsequent recipient gets a fresh {@link WriteBuffer} seeded from that snapshot. Each client still encrypts its own copy independently.
- * @param <T> the client type associated with this packet
+ * This is the base class for all packets sent to clients.<br>
+ * It handles a 2-byte little-endian header that encodes the total packet length.<br>
+ * Use {@code sendInBroadcast()} to optimize sending the same data to multiple recipients.
+ * @param <T> The client type associated with this packet.
  * @author Mobius
  */
 public abstract class WritablePacket<T extends Client<Connection<T>>>
@@ -40,21 +38,26 @@ public abstract class WritablePacket<T extends Client<Connection<T>>>
 	
 	/**
 	 * Cached snapshot of the serialized packet bytes for broadcast reuse.<br>
-	 * Populated on the first send when {@link #_broadcast} is {@code true}; every later send bulk-copies these bytes into a fresh per-client {@link WriteBuffer}. Guarded by {@code this} (synchronized on the WritablePacket instance).
+	 * Populated on the first send when {@link #_broadcast} is {@code true}; every later send bulk-copies these bytes into a fresh per-client {@link WriteBuffer}. Guarded by {@code this} (synchronized on this {@code WritablePacket} instance).
 	 */
 	private byte[] _broadcastCacheBytes;
 	private int _broadcastCacheLength;
 	
+	/**
+	 * Creates a new instance of this packet.<br>
+	 * This is the default constructor for {@code WritablePacket}.
+	 */
 	protected WritablePacket()
 	{
 	}
 	
 	/**
-	 * Produces the buffer containing this packet's encoded data for the given client.<br>
-	 * For broadcast packets the first call populates a shared byte-array cache; subsequent calls seed a fresh per-client {@link WriteBuffer} from that cache so each client can encrypt independently.
-	 * @param client the recipient client
-	 * @return a {@link WriteBuffer} whose logical limit is the packet length
-	 * @throws Exception if the {@link #write} implementation signals a failure
+	 * Writes the packet data into a {@code WriteBuffer}.<br>
+	 * This method handles both standard and broadcast writes.<br>
+	 * It returns the buffer used for the operation.
+	 * @param client The {@code Client} instance to write the data to.
+	 * @return The populated {@code WriteBuffer}.
+	 * @throws Exception If the packet's {@code write(...)} method returns false.
 	 */
 	public WriteBuffer writeData(T client) throws Exception
 	{
@@ -67,10 +70,13 @@ public abstract class WritablePacket<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Broadcast path: returns a fresh per-client buffer seeded from the shared cache, building the cache on the first call.
-	 * @param client the recipient client
-	 * @return per-client buffer populated with the cached bytes
-	 * @throws Exception if the underlying write fails on first cache population
+	 * Writes the packet data to a {@code WriteBuffer}.<br>
+	 * This method checks if a broadcast cache already exists.<br>
+	 * If it exists, it returns a new buffer seeded from that cache.<br>
+	 * Otherwise, it writes the data and saves it to the cache for future use.
+	 * @param client The {@code Client} instance used to write the data.
+	 * @return A {@code WriteBuffer} containing the serialized packet data.
+	 * @throws Exception If the packet's {@code write(...)} method returns false.
 	 */
 	private synchronized WriteBuffer writeDataWithCache(T client) throws Exception
 	{
@@ -86,10 +92,12 @@ public abstract class WritablePacket<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Writes packet data into a fresh {@link WriteBuffer} sized by the per-class historical maximum.
-	 * @param client the recipient client
-	 * @return buffer containing the written packet data, positioned at 0 with limit at packet end
-	 * @throws Exception if {@link #write} returns {@code false}
+	 * Prepares a {@code WriteBuffer} for the given client.<br>
+	 * This method initializes the buffer and attempts to write the packet data.<br>
+	 * If writing fails, it releases resources and throws an {@code Exception}.
+	 * @param client The {@code Client} instance used to write the data.
+	 * @return A populated {@code WriteBuffer} if successful.
+	 * @throws Exception If the {@code write(...)} method returns false.
 	 */
 	private WriteBuffer writeDataToBuffer(T client) throws Exception
 	{
@@ -106,9 +114,10 @@ public abstract class WritablePacket<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Writes the 2-byte packet-length header at offset 0 of {@code buffer}.
-	 * @param buffer the buffer whose first 2 bytes receive the total length
-	 * @param header the total packet length (including the 2-byte header itself)
+	 * Writes the packet header to the provided buffer.<br>
+	 * The header is stored at the start of the buffer as a 2-byte little-endian short.
+	 * @param buffer The {@code WriteBuffer} where the header will be written.
+	 * @param header The integer value of the header to write.
 	 */
 	public void writeHeader(WriteBuffer buffer, int header)
 	{
@@ -116,9 +125,9 @@ public abstract class WritablePacket<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Marks this packet as a broadcast packet.<br>
-	 * Must be called <em>before</em> the first {@link Client#writePacket} invocation.<br>
-	 * After this call, packet data is written once and the resulting bytes are cached on this instance for reuse across all recipients.
+	 * Enables broadcast optimization for this packet.<br>
+	 * Once enabled, the serialized bytes are cached on the first send and reused for each subsequent recipient.<br>
+	 * Call this before sending the packet to multiple clients.
 	 */
 	public void sendInBroadcast()
 	{
@@ -126,10 +135,10 @@ public abstract class WritablePacket<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Returns whether this packet may be silently discarded when the client's send queue exceeds the configured drop threshold.<br>
-	 * The default implementation always returns {@code false} (never drop).
-	 * @param client the recipient client
-	 * @return {@code true} if the packet is expendable and may be dropped under pressure
+	 * Checks if the packet is allowed to be dropped for a specific client.<br>
+	 * This default implementation always returns {@code false}; override it to allow dropping.
+	 * @param client The {@code Client} instance to check.
+	 * @return {@code true} if the packet can be dropped, otherwise {@code false}.
 	 */
 	public boolean canBeDropped(T client)
 	{
@@ -139,12 +148,17 @@ public abstract class WritablePacket<T extends Client<Connection<T>>>
 	/**
 	 * Writes the packet's payload into {@code buffer}.<br>
 	 * The buffer's position is already set to {@link ConnectionConfig#HEADER_SIZE} on entry; the implementation should write all payload bytes and return {@code true} on success.
-	 * @param client the recipient client (available for per-client customisation)
-	 * @param buffer the buffer to write payload data into
-	 * @return {@code true} if the packet was written successfully; {@code false} to cancel sending
+	 * @param client The recipient client, available for per-client customization.
+	 * @param buffer The buffer to write payload data into.
+	 * @return {@code true} if the packet was written successfully; {@code false} to cancel sending.
 	 */
 	protected abstract boolean write(T client, WriteBuffer buffer);
 	
+	/**
+	 * Returns a string representation of this object.<br>
+	 * This method returns the simple name of the current class.
+	 * @return The simple name of the class as a {@code String}.
+	 */
 	@Override
 	public String toString()
 	{

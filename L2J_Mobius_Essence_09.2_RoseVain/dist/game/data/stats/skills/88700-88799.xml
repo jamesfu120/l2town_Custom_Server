@@ -222,6 +222,11 @@
 		<icon>icon.skill0768</icon>
 		<operateType>A1</operateType>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>
+			<value level="1">5</value>
+			<value level="2">10</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>900000</reuseDelay>
 		<mpConsume>
 			<value level="1">36</value>
@@ -234,6 +239,11 @@
 		<icon>icon.skill0769</icon>
 		<operateType>A1</operateType>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>
+			<value level="1">5</value>
+			<value level="2">10</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>900000</reuseDelay>
 		<mpConsume>
 			<value level="1">36</value>
@@ -246,6 +256,11 @@
 		<icon>icon.skill0770</icon>
 		<operateType>A1</operateType>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>
+			<value level="1">5</value>
+			<value level="2">10</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>900000</reuseDelay>
 		<mpConsume>
 			<value level="1">36</value>
@@ -259,6 +274,8 @@
 		<castRange>40</castRange>
 		<hitTime>1000</hitTime>
 		<coolTime>500</coolTime>
+		<itemConsumeCount>15</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>20000</reuseDelay>
 		<effectPoint>-2000</effectPoint>
 		<mpConsume>100</mpConsume>
@@ -270,6 +287,8 @@
 		<castRange>40</castRange>
 		<hitTime>1000</hitTime>
 		<coolTime>500</coolTime>
+		<itemConsumeCount>15</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>20000</reuseDelay>
 		<effectPoint>-2000</effectPoint>
 		<mpConsume>100</mpConsume>
@@ -281,6 +300,8 @@
 		<castRange>40</castRange>
 		<hitTime>1000</hitTime>
 		<coolTime>500</coolTime>
+		<itemConsumeCount>15</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>20000</reuseDelay>
 		<effectPoint>-2000</effectPoint>
 		<mpConsume>100</mpConsume>

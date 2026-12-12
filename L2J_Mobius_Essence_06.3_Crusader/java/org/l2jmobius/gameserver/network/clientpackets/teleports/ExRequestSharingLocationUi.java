@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.teleports.ExShowSharingLocationUi;
 
 /**
+ * Handles the client request to display the location sharing user interface.<br>
+ * This packet is sent by the client to initiate the {@code ExShowSharingLocationUi} sequence.
  * @author Norvox
  */
 public class ExRequestSharingLocationUi extends ClientPacket

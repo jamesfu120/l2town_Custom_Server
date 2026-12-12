@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Etina Helper Leona AI.
+ * This class defines the artificial intelligence for the {@code EtinaHelperLeona} NPC.<br>
+ * It handles the behavior of Leona as a helper during the solo instance.
  * @author CostyKiller
  */
 public class EtinaHelperLeona extends Script
@@ -79,6 +80,11 @@ public class EtinaHelperLeona extends Script
 		293, // Fall of Etina (Solo)
 	};
 	
+	/**
+	 * Initializes the {@code EtinaHelperLeona} script.<br>
+	 * Registers necessary event listeners for the NPC.<br>
+	 * Sets up IDs for spells, vision, and attacks.
+	 */
 	private EtinaHelperLeona()
 	{
 		addSpellFinishedId(ETINA_HELPER_LEONA);
@@ -87,8 +93,16 @@ public class EtinaHelperLeona extends Script
 		setInstanceStatusChangeId(this::onInstanceStatusChange, ETINA_SOLO_INSTANCES);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method manages movement and combat logic based on the {@code CHECK_ACTION} event.<br>
+	 * It updates the NPC's target and position relative to the player.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance that is executing the script.
+	 * @param player The {@code Player} object involved in the interaction.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if ((instance != null) && event.equals("CHECK_ACTION"))
@@ -135,6 +149,12 @@ public class EtinaHelperLeona extends Script
 		}
 	}
 	
+	/**
+	 * This method handles logic when a creature is attacked.<br>
+	 * It checks if the target is a {@code FriendlyNpc} and not currently in combat.<br>
+	 * It triggers specific dialogue based on the ID of the attacking NPC.
+	 * @param event The {@code OnCreatureAttacked} event containing attacker and target data.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final FriendlyNpc npc = (FriendlyNpc) event.getTarget();
@@ -178,17 +198,30 @@ public class EtinaHelperLeona extends Script
 		}
 	}
 	
+	/**
+	 * Handles changes to the instance status.<br>
+	 * This method checks if the instance is in a specific state.<br>
+	 * It adds a repeating timer for {@code ETINA_HELPER_LEONA} NPCs if the condition is met.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current status and world data.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final int status = event.getStatus();
 		if ((status == 1) || (status == 2) || (status == 3))
 		{
 			final Instance instance = event.getWorld();
-			instance.getAliveNpcs(ETINA_HELPER_LEONA).forEach(etinaHelperLeona -> getTimers().addRepeatingTimer("CHECK_ACTION", 3000, etinaHelperLeona, null));
-			// instance.getAliveNpcs(ETINA_HELPER_LEONA).forEach(etinaHelperLeona -> getTimers().addRepeatingTimer("USE_SKILL", 6000, etinaHelperLeona, null));
+			instance.getAliveNpcs(ETINA_HELPER_LEONA).forEach(etinaHelperLeona -> startScriptTimer("CHECK_ACTION", 3000, etinaHelperLeona, true));
+			// instance.getAliveNpcs(ETINA_HELPER_LEONA).forEach(etinaHelperLeona -> startScriptTimer("USE_SKILL", 6000, etinaHelperLeona, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the seen entity is a {@code Player}.<br>
+	 * If it is a player, it saves the player object into the NPC variables.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -198,6 +231,11 @@ public class EtinaHelperLeona extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EtinaHelperLeona} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new EtinaHelperLeona();

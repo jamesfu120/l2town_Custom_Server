@@ -959,6 +959,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70765" name="Shining Pendant Polish" additionalName="Event" type="EtcItem">
 		<!-- Shiny Polish, enhancing pendants characteristics. Can be used on a pendant enchanted up to +8. If an enchantment is failed, the pendent doesn't disappear and has the previous level of enchantment. Cannot be exchanged, dropped or sold in a private store. Can be stored in a private warehouse. -->
@@ -980,6 +983,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="etcitem_type" val="GIANT_ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70767" name="Special Dragon's Fruit" additionalName="3 hours" type="EtcItem">
 		<!-- For 20 minutes, P./ M. Atk. +12%, P./ M. Def. +15%, Max. HP/ CP/ MP +25%, HP/ MP Recovery Bonus +30%. P./ M. Critical Rate +10, P./ M. Critical Damage +5%.Vampiric Rage Effect +5%. Acquired XP/ SPed through hunting +10%. Cooldown is 1 minute. Effect remains after death. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->

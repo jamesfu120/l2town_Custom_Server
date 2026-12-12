@@ -286,6 +286,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39370" level="2" /> <!-- Gale Scroll -->
 		</skills>
@@ -387,6 +388,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80419" name="Artifact Pack" type="EtcItem">
 		<!-- Double-click to obtain Attack/ Defense/ Support/ Balance Artifact Pack. -->
@@ -458,6 +460,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80425" name="+1 Attack Artifact Pack" type="EtcItem">
 		<!-- Double-click to obtain an attack artifact enchanted to +1. -->
@@ -594,6 +597,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="2" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="2" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -610,6 +614,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="2" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="2" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -626,6 +631,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="2" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="2" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -642,6 +648,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="3" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="3" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -658,6 +665,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="3" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="3" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -674,6 +682,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="3" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="3" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -757,6 +766,7 @@
 		<set name="bodypart" val="lhand" />
 		<set name="price" val="35000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80446" name="Maestro's Gift Box" type="EtcItem">
 		<!-- Double-click to obtain Honey Vitality Beer and Nevit's Gold Hourglass. Additionally, there is a chance to obtain the Master's Special Box or Master's Elite Box. -->
@@ -819,6 +829,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="15325" level="1" /> <!-- Hour of Penitence -->
 		</skills>
@@ -835,6 +846,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="15326" level="1" /> <!-- Hour of Penitence -->
 		</skills>
@@ -851,6 +863,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="15327" level="1" /> <!-- Hour of Penitence -->
 		</skills>
@@ -865,6 +878,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80454" name="Red Libra Request - Field of Whispers" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters in the Field of Whispers. Double-click to accept. Can only be used once a day. -->
@@ -876,6 +890,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80455" name="Red Libra Request - Field of Silence" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters in the Field of Silence. -->
@@ -887,6 +902,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80456" name="Red Libra Request - Field of Whispers" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters in the Field of Whispers. -->
@@ -898,6 +914,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80457" name="Soul Crystal Box Lv. 3" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Lionel's, Leona's, Pantheon's, Mermoden's or Kain's Soul Crystal Lv. 3. -->
@@ -1637,6 +1654,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39441" level="1" /> <!-- Golden Sweets -->
 		</skills>
@@ -1651,6 +1669,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39442" level="1" /> <!-- Five-colored Sweets -->
 		</skills>
@@ -1666,6 +1685,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39443" level="1" /> <!-- Golden Orc Potion -->
 		</skills>

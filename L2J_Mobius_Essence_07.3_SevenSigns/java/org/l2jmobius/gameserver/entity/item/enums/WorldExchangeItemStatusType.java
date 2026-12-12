@@ -20,8 +20,13 @@
  */
 package org.l2jmobius.gameserver.entity.item.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author Index
+ * Defines the possible states for items within the world exchange system.<br>
+ * This enum helps track whether an item is available, locked, or currently being processed.
+ * @author Index, Mobius
  */
 public enum WorldExchangeItemStatusType
 {
@@ -32,26 +37,43 @@ public enum WorldExchangeItemStatusType
 	
 	private final int _id;
 	
+	/**
+	 * Creates a new instance of {@code WorldExchangeItemStatusType}.<br>
+	 * This constructor assigns the internal ID to the enum constant.
+	 * @param id The unique integer identifier for the status type.
+	 */
 	private WorldExchangeItemStatusType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Returns the unique identifier for this {@code WorldExchangeItemStatusType}.<br>
+	 * This value is used to map the status to its corresponding integer ID.
+	 * @return The integer {@code id} associated with this enum constant.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
-	public static WorldExchangeItemStatusType getWorldExchangeItemStatusType(int id)
+	private static final Map<Integer, WorldExchangeItemStatusType> BY_ID = new HashMap<>(values().length);
+	static
 	{
 		for (WorldExchangeItemStatusType type : values())
 		{
-			if (type.getId() == id)
-			{
-				return type;
-			}
+			BY_ID.put(type.getId(), type);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves the {@code WorldExchangeItemStatusType} based on a unique ID.<br>
+	 * This method looks up the status from an internal map.
+	 * @param id The integer ID of the status to retrieve.
+	 * @return The corresponding {@code WorldExchangeItemStatusType} or null if not found.
+	 */
+	public static WorldExchangeItemStatusType getWorldExchangeItemStatusType(int id)
+	{
+		return BY_ID.get(id);
 	}
 }

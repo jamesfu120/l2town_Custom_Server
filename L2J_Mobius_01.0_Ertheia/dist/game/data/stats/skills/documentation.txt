@@ -4,26 +4,26 @@ AbsorbDamage: Absorbs given amount of damage. Immune message is displayed when d
 AbstractConditionalHpEffect: Abstract class for managing conditional HP stats. Skills like Frenzy, Final Fortress, etc.
 AbstractStatAddEffect: Abstract class for managing stat adding.
 AbstractStatEffect: Abstract class for managing stats.
-AbstractStatPercentEffect: Abstract class for managing stat percentages. (l2jmobius)
+AbstractStatPercentEffect: Abstract class for managing stat percentages.
 Accuracy: P. Accuracy stat.
 AddHate: Instant effect that increases target's hate towards you.
-AddMaxMagicCriticalRate: Stat that overrides the default config MAX_MCRIT_RATE. (l2jmobius)
-AddMaxPhysicalCriticalRate: Stat that overrides the default config MAX_PCRIT_RATE. (l2jmobius)
-AddMaxPhysicalSkillCriticalRate: Stat that overrides the default config MAX_PSKILLCRIT_RATE. (l2jmobius)
-AddPcCafePoints: Increase PcCafe points permanently. (l2jmobius)
-AddSkillBySkill: Add skill when other skill already exists. (l2jmobius)
+AddMaxMagicCriticalRate: Stat that overrides the default config MAX_MCRIT_RATE.
+AddMaxPhysicalCriticalRate: Stat that overrides the default config MAX_PCRIT_RATE.
+AddMaxPhysicalSkillCriticalRate: Stat that overrides the default config MAX_PSKILLCRIT_RATE.
+AddPcCafePoints: Increase PcCafe points permanently.
+AddSkillBySkill: Add skill when other skill already exists.
 AddTeleportBookmarkSlot: Instant effect that increases the amount of My Teleport slots.
-AdditionalPotionCp: Increases the amount of CP heal gained from potions or elixirs. (l2jmobius)
-AdditionalPotionHp: Increases the amount of HP heal gained from potions or elixirs. (l2jmobius)
-AdditionalPotionMp: Increases the amount of MP heal gained from potions or elixirs. (l2jmobius)
-AirBind: Used by airbind chain skills. (l2jmobius)
-ApplySkillEffects: Apply skill effects directly on effected without animations. (l2jmobius)
+AdditionalPotionCp: Increases the amount of CP heal gained from potions or elixirs.
+AdditionalPotionHp: Increases the amount of HP heal gained from potions or elixirs.
+AdditionalPotionMp: Increases the amount of MP heal gained from potions or elixirs.
+AirBind: Used by airbind chain skills.
+ApplySkillEffects: Apply skill effects directly on effected without animations.
 AreaDamage: Topography (Danger Zone) resistance stat.
 AttackAttribute: Stat that increases specific attack attribute.
 AttackAttributeAdd: Stat that increases all attack attribute.
 AttackBehind: Enables all attacks regardless of position to land towards the back.
 AttackTrait: Stat that manages all attack traits.
-AutoAttackDamageBonus: Auto attack damage modifier. (l2jmobius)
+AutoAttackDamageBonus: Auto attack damage modifier.
 Backstab: Inflicts physical damage according to the backstab formula.
 Betray: Causes the target summon to attack its owner.
 Blink: Teleport to location effect.
@@ -37,19 +37,20 @@ BlockEscape: Blocks teleportation
 BlockMove: Blocks movement. Root.
 BlockParty: Party ban effect (Bot Report button stuff)
 BlockResurrection: Blocked target from getting ressurected.
-BlockSkill: Blocks usage of given skill magic types or specific skill ids. (l2jmobius)
+BlockSkill: Blocks usage of given skill magic types or specific skill ids.
 BlockTarget: Causes the target to become untargetable.
 Bluff: Rotates the target so you face its back.
-BonusDropAdena: Bonus amount for dropped adena. (l2jmobius)
-BonusDropAmount: Bonus amount for dropped items. (l2jmobius)
-BonusDropRate: Bonus chance for dropping items. (l2jmobius)
-BonusSpoilRate: Bonus chance for acquiring spoil items. (l2jmobius)
+BonusDropAdena: Bonus amount for dropped adena.
+BonusDropAmount: Bonus amount for dropped items.
+BonusDropRate: Bonus chance for dropping items.
+BonusSpoilRate: Bonus chance for acquiring spoil items.
+BookmarkTeleport: Finishes a My Teleport cast and moves the player to the bookmark chosen before the cast.
 Breath: Underwater breathing stat.
 BuffBlock: Blocks target from receiving buffs.
-CallLearnedSkill: Calls existing learned skill. (l2jmobius)
+CallLearnedSkill: Calls existing learned skill.
 CallParty: Recalls whole party.
 CallPc: Recalls a Player.
-CallRandomSkill: Triggers a random skill. (l2jmobius)
+CallRandomSkill: Triggers a random skill.
 CallSkill: Triggers a specified skill.
 CallSkillOnActionTime: Triggers a specified skill every given amount of time.
 CallTargetParty: Recalls the whole party of the target.
@@ -60,9 +61,9 @@ ChangeFishingMastery: Empty effect.
 ChangeHairColor: Changes the Player's hair color.
 ChangeHairStyle: Changes the Player's Hair style.
 CheapShot: Oldschool cheap shot SA effect. Has a chance to consume less soulshots during attack.
-CheatDeath: Trigger this effect instead of player dying. (l2jmobius)
+CheatDeath: Trigger this effect instead of player dying.
 ClassChange: Switch to the given subclass index. Main class, Dual class, Sub-class 1, Sub-Class 2.
-Compelling: Force target to move at caster. (l2jmobius)
+Compelling: Force target to move at caster.
 Confuse: Causes the target to attack random target.
 ConsumeBody: Removes target NPC's corpse.
 ConvertItem: Kamael's Change Weapon skill effect.
@@ -72,7 +73,7 @@ CpHeal: Increases current CP by a given amount.
 CpHealOverTime: Increases current CP by a given amount over time.
 CpHealPercent: Increases current CP by a given percentage amount.
 CpRegen: CP Regeneration stat.
-CraftRate: Craft success rate bonus. (l2jmobius)
+CraftRate: Craft success rate bonus.
 CraftingCritical: Crafting critical stat.
 CriticalDamage: Critical Damage stat.
 CriticalDamagePosition: Critical Damage depending on position stat.
@@ -84,7 +85,7 @@ DamOverTime: Damage over time effect. Magic Critical results in 10 times amount 
 DamOverTimePercent: Damage percentage of HP over time.
 DamageBlock: Blocks Hp or Mp damage/heal.
 DamageByAttack: An effect that changes damage taken from an attack.
-DamageEnabledByClass: Prevents other classes from damaging the effected. (l2jmobius)
+DamageEnabledByClass: Prevents other classes from damaging the effected.
 DamageShield: Reflect damage percentage stat.
 DamageShieldResist: Reflect damage percentage resist.
 DeathLink: Inflicts magical damage proportional to your current HP.
@@ -94,14 +95,14 @@ DefenceCriticalDamage: Critical Damage resist stat.
 DefenceCriticalRate: Critical Rate resist stat.
 DefenceMagicCriticalDamage: Magic Critical Damage resist stat.
 DefenceMagicCriticalRate: Magic Critical Rate resist stat.
-DefencePhysicalSkillCriticalDamage: Physical skill Critical Damage resist stat. (l2jmobius)
+DefencePhysicalSkillCriticalDamage: Physical skill Critical Damage resist stat.
 DefenceTrait: Stat that manages all defence traits.
 DeleteHate: Has a chance to delete target's hate towards everyone.
 DeleteHateOfMe: Has a chance to delete target's hate towards you.
 DeleteTopAgro: Has a chance to delete target's most hated from the list.
 DetectHiddenObjects: Finds hidden doors
 Detection: Detects hidden creatures.
-DisableSkill: Disables effectors known skills specified by skill ID. (l2jmobius)
+DisableSkill: Disables effectors known skills specified by skill ID.
 DisableTargeting: Disables your target's ability to target.
 Disarm: Removes the weapon of target player.
 Disarmor: Removes the armor of target player.
@@ -110,12 +111,12 @@ DispelByCategory: Removes given amount of target's effects from a BUFF/DEBUFF ca
 DispelBySlot: Removes given amount of target's effects by specified AbnormalType and maximum abnormal level.
 DispelBySlotMyself: Removes given amount of effects by specified AbnormalType
 DispelBySlotProbability: Removes given amount of effects by specified AbnormalType at a given rate.
-Distrust: Make the monsters attack each other. (l2jmobius)
+Distrust: Make the monsters attack each other.
 DoubleCast: Triggers Fire, Water, Wind, Earth stance and enables the ability to cast two skills at once.
-DragonWeaponDefence: Dragon weapon defence stat. (l2jmobius)
-DuelistFury: Synergy effect for Faceoff effect. (l2jmobius)
+DragonWeaponDefence: Dragon weapon defence stat.
+DuelistFury: Synergy effect for Faceoff effect.
 EnableCloak: See/unsee cloaks.
-EnchantRate: Enchant rate modifier, does not work for non grade items. (l2jmobius)
+EnchantRate: Enchant rate modifier, does not work for non grade items.
 EnergyDamage: Physical damage based on Momentum formula. Triple Sonic Slash, Double Sonic Slash etc.
 EnlargeAbnormalSlot: Increase the amount of buff slots.
 EnlargeSlot: Increases the amount of inventory, warehouse, recipe or trade slots.
@@ -125,13 +126,13 @@ Faceoff: Focuses attacking a given target with all other damage blocked.
 FakeDeath: Plays dead to avoid enemy NPC aggression.
 FatalBlow: Physical attack based on blow formula. Deadly Blow, Lethal Blow etc.
 FatalBlowRate: Blow land rate stat.
-FatalBlowRateDefence: Blow land rate defence stat. (l2jmobius)
+FatalBlowRateDefence: Blow land rate defence stat.
 Fear: Causes the target to run away. Does not block it though.
 Feed: Gives food to pet.
-FishingExpSpBonus: Bonus Exp and SP from fishing. (l2jmobius)
+FishingExpSpBonus: Bonus Exp and SP from fishing.
 Flag: Starts pvpflag.
-FlipBlock: Effect for Handy's Block Checker Event. (l2jmobius)
-FlyAway: Fly away effect handler. (l2jmobius)
+FlipBlock: Effect for Handy's Block Checker Event.
+FlyAway: Fly away effect handler.
 FocusEnergy: Max momentum stat.
 FocusMaxMomentum: Increases momentum to its maximum.
 FocusMomentum: Increases momentum by a given value.
@@ -139,12 +140,13 @@ FocusSouls: Increases souls by a given value.
 GetAgro: Causes enemy NPC to attack you.
 GetDamageLimit: Sets the maximum amount of damage you can receive.
 GetMomentum: Increases momentum by a given value at fixed rate.
-GiveClanReputation: Gives clan reputation points to a players clan. (l2jmobius)
-GiveExpAndSp: Gives a given amount of XP and SP. (l2jmobius)
-GiveFame: Gives a given amount of Fame. (l2jmobius)
+GiveClanReputation: Gives clan reputation points to a players clan.
+GiveExpAndSp: Gives a given amount of XP and SP.
+GiveFame: Gives a given amount of Fame.
+GiveItemByExp: Gives an item when a certain amount of EXP is gathered.
 GiveRecommendation: Gives recommendations to a player. Blue name.
 GiveSp: Gives a given amount of SP.
-GiveXp: Gives a given amount of XP. (l2jmobius)
+GiveXp: Gives a given amount of XP.
 Grow: Sets NPC collision to its growth collision.
 HairAccessorySet: See/Unsee hair accessory.
 Harvesting: Manor's harvesting seed.
@@ -161,15 +163,15 @@ HpByLevel: recovers certain amount of HP, but current implementation is wrong...
 HpCpHeal: Increases current HP by a given amount. If the given amount exceeds maximum HP, it increases current CP with the rest value as well.
 HpCpHealCritical: HpCp heal effects always trigger Magic Critical Hit.
 HpDrain: Magical attack that absorbs given percentage of the damage inflicted as HP.
-HpLimit: Increase a character's max hp limit (l2jmobius)
+HpLimit: Increase a character's max hp limit
 HpRegen: HP Regeneration stat.
 HpToOwner: DOT effect that absorbs HP over time.
 IgnoreDeath: Become undying. Hp cannot decrease below 1.
-ImmobileDamageBonus: Bonus damage to immobile targets. (l2jmobius)
-ImmobileDamageResist: Resist damage while immobile. (l2jmobius)
+ImmobileDamageBonus: Bonus damage to immobile targets.
+ImmobileDamageResist: Resist damage while immobile.
 ImmobilePetBuff: Causes your pet to become immobilized.
 InstantKillResist: Resist against Lethal strike.
-JewelSlot: Jewel slot effect handler. (l2jmobius)
+JewelSlot: Jewel slot effect handler.
 KarmaCount: Sets current Karma.
 KnockBack: Knocks back or knocks down target.
 Lethal: Upon success sets enemy Player's CP to 1 and enemy NPC's HP to 50%.
@@ -193,7 +195,7 @@ MagicalDamageOverTime: Magical attack over time.
 MagicalDamageRange: Magical damage effect that is blocked by shield. Has percentage range of the amount of shield p.def to act as m.def
 MagicalDefence: M. Def stat.
 MagicalEvasion: M. Evasion stat.
-MagicalSkillPower: Magical Skill Power stat. (l2jmobius)
+MagicalSkillPower: Magical Skill Power stat.
 MagicalSoulDamage: Magical damage based on souls formula.
 MagicalSuccessResistance: Magic resist stat (magic attack 50% effective or 1 damage)
 ManaCharge: Mana Recharge stat.
@@ -212,7 +214,7 @@ MpRegen: MP Regeneration stat.
 MpShield: Transfers given percentage of damage as mana damage. Mana Shield.
 MpVampiricAttack: Absorbs given percentage of mana during attack.
 Mute: Prevents target from using magical skills. Silence.
-NightStatModify: Modify a specific stat at night time. (l2jmobius)
+NightStatModify: Modify a specific stat at night time.
 NoblesseBless: Does not remove buffs upon death except itself.
 OpenChest: Opens a treasure chest.
 OpenCommonRecipeBook: Shows the common recipe book window.
@@ -233,7 +235,7 @@ PhysicalEvasion: P. Evasion stat.
 PhysicalMute: Prevents the usage of physical skills. Shield Slam.
 PhysicalShieldAngleAll: Causes the shield to block at 360 degree angle.
 PhysicalSkillCriticalDamage: Physical skill critical damage stat.
-PhysicalSkillCriticalRate: Physical skill critical rate stat. (l2jmobius)
+PhysicalSkillCriticalRate: Physical skill critical rate stat.
 PhysicalSkillPower: Physical Skill Power stat.
 PhysicalSoulDamage: Physical damage depending on souls.
 PkCount: Increases PK kills.
@@ -248,11 +250,11 @@ PvePhysicalAttackDamageBonus: Autoattack damage stat against NPCs.
 PvePhysicalAttackDefenceBonus: Autoattack defence stat when taking damage from NPCs.
 PvePhysicalSkillDamageBonus: Physical skill damage stat against NPCs.
 PvePhysicalSkillDefenceBonus: Physical skill defence stat when taking damage from NPCs.
-PveRaidMagicalSkillDamageBonus: Magical skill damage stat against Raidbosses. (l2jmobius)
+PveRaidMagicalSkillDamageBonus: Magical skill damage stat against Raidbosses.
 PveRaidMagicalSkillDefenceBonus: Magical skill defence stat when taking damage from Raidboss NPCs.
-PveRaidPhysicalAttackDamageBonus: Autoattack damage stat against Raidbosses. (l2jmobius)
+PveRaidPhysicalAttackDamageBonus: Autoattack damage stat against Raidbosses.
 PveRaidPhysicalAttackDefenceBonus: Autoattack defence stat when taking damage from Raidboss NPCs.
-PveRaidPhysicalSkillDamageBonus: Physical skill damage stat against Raidbosses. (l2jmobius)
+PveRaidPhysicalSkillDamageBonus: Physical skill damage stat against Raidbosses.
 PveRaidPhysicalSkillDefenceBonus: Physical skill defence stat when taking damage from Raidboss NPCs.
 PvpMagicalSkillDamageBonus: Magical skill damage stat against Players and Summons.
 PvpMagicalSkillDefenceBonus: Magical skill defence stat when taking damage from Players and Summons.
@@ -262,20 +264,20 @@ PvpPhysicalSkillDamageBonus: Physical skill damage stat against Players and Summ
 PvpPhysicalSkillDefenceBonus: Physical skill defence stat when taking damage from Players and Summons.
 RandomizeHate: Target NPC stops hating you and starts hating random target with your hate.
 RealDamage: Static damage.
-RealDamageResist: Resist modifier for RealDamage effect. (l2jmobius)
-RearDamage: Multiplier for damage done from behind the target. (l2jmobius)
+RealDamageResist: Resist modifier for RealDamage effect.
+RearDamage: Multiplier for damage done from each given position of the target.
 RebalanceHP: Balances targets' current HP.
 RebalanceHPSummon: Balances targets' current HP for summons.
-RecoverVitalityInPeaceZone: Recover periodically vitality when player is in a peace zone. (l2jmobius)
+RecoverVitalityInPeaceZone: Recover periodically vitality when player is in a peace zone.
 Recovery: Decreases death penalty level.
 ReduceCancel: Magic skill casting interruption stat.
-ReduceDamage: Reduce damage effect handler. (l2jmobius)
+ReduceDamage: Reduce damage effect handler.
 ReduceDropPenalty: Reduces EXP lost and death penalty chance.
 ReflectMagic: Deflects magical damage back to the attacker.
 ReflectSkill: Deflects physical/magical debuffs back to the attacker.
 RefuelAirship: Increases Airship's fuel.
 Relax: Sits down and increases HP regeneration until full.
-ResetInstanceEntry: Resets instance re-entry time. (l2jmobius)
+ResetInstanceEntry: Resets instance re-entry time.
 ResistAbnormalByCategory: Buff/debuff resist stat.
 ResistDispelByCategory: Buff/Debuff cancellation resist.
 ResistSkill: Become invulnerable against given skills.
@@ -284,24 +286,24 @@ RestorationRandom: Creates items randomly from a specified list. Its multiplied 
 Resurrection: Resurrects target Player or Summon.
 ResurrectionSpecial: Resurrects target Player or Summon only in specified instance IDs.
 Reuse: Decreases skill reuse time based on its magic type.
-ReuseSkillById: Resets reuse time for the skill with the specific id. (l2jmobius)
-Ride: Ride NPC effect. (l2jmobius)
+ReuseSkillById: Resets reuse time for the skill with the specific id.
+Ride: Ride NPC effect.
 Root: Stops movement.
-SacrificeSummon: Sacrifices the players summon. (l2jmobius)
+SacrificeSummon: Sacrifices the players summon.
 SafeFallHeight: Minimum falling height for taking damage stat.
 SendSystemMessageToClan: Sends the specified SystemMessageId to the clan.
 ServitorShare: Servitor share effect.
-SetCp: Sets current CP to the given amount. (l2jmobius)
+SetCp: Sets current CP to the given amount.
 SetHp: Sets current HP to the given amount.
 SetSkill: Adds a skill to the Player and saves it in the database.
 ShieldDefence: Shield P. Def stat.
 ShieldDefenceRate: Shield block success rate stat.
-ShotsBonus: Additional shot damage bonus. (l2jmobius)
+ShotsBonus: Additional shot damage bonus.
 SilentMove: Prevents aggressive mobs from attacking you when entering aggression range.
 SkillEvasion: Skill evasion stat.
 SkillMastery: Activates double debuff or cooldown reset critical based on the specified stat.
 SkillMasteryRate: Bonus chance for skill mastery stat.
-SkillPowerAdd: Adds set ammount of power to skills. (l2jmobius)
+SkillPowerAdd: Adds set ammount of power to skills.
 SkillTurning: Stops target's casting.
 SkillTurningOverTime: Stops target's casting at a fixed rate.
 SoulBlow: Physical attack based on blow formula with bonus damage from souls.
@@ -309,14 +311,14 @@ SoulEating: Absorbs souls when taking exp from mobs and sets max soul count.
 Sow: Planting a seed into NPC target. Manor stuff.
 SpModify: Bonus SP stat.
 Speed: Speed stat.
-SpeedLimit: Increase a character's max Speed limit. (l2jmobius)
+SpeedLimit: Increase a character's max Speed limit.
 SphericBarrier: Blocks damage and buff/debuff incoming from outside the specified range.
 Spoil: Spoils a mob activating its extra sweep drop.
-StatAddForLevel: Adds a fixed amount of a Stat for a specific player level. (l2jmobius)
+StatAddForLevel: Adds a fixed amount of a Stat for a specific player level.
 StatBonusSkillCritical: Changes skill critical rate to depend on the specified base stat.
 StatBonusSpeed: Changes Speed stat to depend on the specified base stat.
 StatByMoveType: Adds stat based on your movement type (standing, running, walking).
-StatMulForLevel: Multiplies a fixed amount of a Stat for a specific player level. (l2jmobius)
+StatMulForLevel: Multiplies a fixed amount of a Stat for a specific player level.
 StatUp: Increases the specified base stat.
 StealAbnormal: Steals enemy's buffs.
 Summon: Summons a servitor.
@@ -340,7 +342,7 @@ TargetMe: Changes your enemy's target to you.
 TargetMeProbability: Changes your enemy's target to you with a given probability.
 Teleport: Teleports to a specified XYZ location.
 TeleportToNpc: Teleports to a specified Npc Id.
-TeleportToPlayer: Teleports to targeted player. (l2jmobius)
+TeleportToPlayer: Teleports to targeted player.
 TeleportToSummon: Teleports to your summon.
 TeleportToTarget: Teleports to your target.
 TransferDamageToPlayer: Transfers portion of incoming damage from target to you.
@@ -349,17 +351,17 @@ TransferHate: Transfers Npc's hate from you to your target.
 Transformation: Transforms into the specified transformation id and gives its template skills.
 TrapDetect: Detects a hidden trap.
 TrapRemove: Removes a trap.
-TriggerSkill: Triggers a specified skill. (l2jmobius)
+TriggerSkill: Triggers a specified skill.
 TriggerSkillByAvoid: Triggers a specified skill when you avoid autoattack damage.
 TriggerSkillByDamageDealt: Triggers a specified skill when you deal damage.
 TriggerSkillByDamageReceived: Triggers a specified skill when you receive damage.
 TriggerSkillByDeathBlow: Triggers a specified skill when you land a death blow (killing a creature).
-TriggerSkillByHpPercent: Triggers a specified skill based on effected HP percent. (l2jmobius)
+TriggerSkillByHpPercent: Triggers a specified skill based on effected HP percent.
 TriggerSkillByKill: Triggers a specified skill when you kill a creature.
 TriggerSkillByMagicType: Triggers skill when you finish casting a skill with a specified magic type.
 TriggerSkillBySkill: Triggers skill when you finish casting a specified skill.
 TriggerSkillBySkillDamage: Triggers skill when you finish casting a skill that does damage.
-TriggerSkillWithDelay: Triggers specified skills with specified delay. (l2jmobius)
+TriggerSkillWithDelay: Triggers specified skills with specified delay.
 TwoHandedBluntBonus: P. Atk and accuracy bonus while using Two Handed Blunt weapon.
 TwoHandedSwordBonus: P. Atk and accuracy bonus while using Two Handed Sword weapon.
 Unsummon: Unsummons a target summon.
@@ -368,7 +370,7 @@ UnsummonServitors: Unsummons target servitors.
 Untargetable: Becomes untargetable.
 VampiricAttack: Increases current HP when dealing damage.
 VampiricDefence: Resist stat towards VampiricAttack
-VitalityExpRate: Sets the vitality exp rate. (l2jmobius)
+VitalityExpRate: Sets the vitality exp rate.
 VitalityPointUp: Increases vitality points.
 VitalityPointsRate: Vitality points consume rate.
 WeightLimit: Maximum weight stat.

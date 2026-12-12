@@ -23,12 +23,9 @@ package org.l2jmobius.loginserver.controller;
 import java.util.Objects;
 
 /**
- * Immutable snapshot of login account information used by the login server.<br>
- * Encapsulates the account login name, password hash, access level and last selected server.
- * <ul>
- * <li>Normalizes the login name to lower case.</li>
- * <li>Enforces non-null and non-empty login and password hash.</li>
- * </ul>
+ * Represents an immutable snapshot of account information used by the login server.<br>
+ * This class encapsulates the login name, password hash, access level, and last selected server.<br>
+ * It ensures that the login name is normalized to lower case and validates that credentials are not {@code null} or empty.
  * @author BazookaRpm
  */
 public class AccountInfo
@@ -46,13 +43,13 @@ public class AccountInfo
 	private final int _lastServer;
 	
 	/**
-	 * Creates a new immutable account information instance.
-	 * @param login the account login name
-	 * @param passwordHash the encoded password hash
-	 * @param accessLevel the account access level
-	 * @param lastServer the last server identifier used by this account
-	 * @throws NullPointerException if {@code login} or {@code passwordHash} is {@code null}
-	 * @throws IllegalArgumentException if {@code login} or {@code passwordHash} is empty
+	 * Creates a new instance of {@code AccountInfo}.<br>
+	 * This constructor initializes the account details.<br>
+	 * It ensures that the login name is converted to lower case.
+	 * @param login The unique login name for the account.
+	 * @param passwordHash The encoded hash of the user's password.
+	 * @param accessLevel The permission level assigned to the account.
+	 * @param lastServer The ID of the server the user visited last.
 	 */
 	public AccountInfo(String login, String passwordHash, int accessLevel, int lastServer)
 	{
@@ -66,11 +63,11 @@ public class AccountInfo
 	}
 	
 	/**
-	 * Ensures that the provided string is not empty.
-	 * @param value the value to validate
-	 * @param argumentName the argument name used in exception messages
-	 * @return the validated value
-	 * @throws IllegalArgumentException if {@code value} is empty
+	 * Validates that a string is not empty.<br>
+	 * Throws an {@code IllegalArgumentException} if the input is empty.
+	 * @param value The string to check.
+	 * @param argumentName The name of the argument to display in the exception message.
+	 * @return The original string if it is not empty.
 	 */
 	private static String requireNonEmpty(String value, String argumentName)
 	{
@@ -82,9 +79,10 @@ public class AccountInfo
 	}
 	
 	/**
-	 * Verifies that the provided password hash matches the stored hash.
-	 * @param passwordHash the password hash to verify
-	 * @return {@code true} if the hash matches, {@code false} otherwise
+	 * Verifies if the provided password hash matches the stored one.<br>
+	 * This method compares two {@code String} values for equality.
+	 * @param passwordHash The hash to check against the stored value.
+	 * @return {@code true} if the hashes match, {@code false} otherwise.
 	 */
 	public boolean checkPassHash(String passwordHash)
 	{
@@ -92,8 +90,9 @@ public class AccountInfo
 	}
 	
 	/**
-	 * Gets the normalized account login name.
-	 * @return the login name in lower case
+	 * Retrieves the login name of the account.<br>
+	 * The returned string is normalized to lower case.
+	 * @return the {@code String} representing the account login.
 	 */
 	public String getLogin()
 	{
@@ -101,8 +100,9 @@ public class AccountInfo
 	}
 	
 	/**
-	 * Gets the access level of this account.
-	 * @return the access level
+	 * Retrieves the access level for this account.<br>
+	 * This value determines the permissions granted to the user.
+	 * @return the current {@code int} access level
 	 */
 	public int getAccessLevel()
 	{
@@ -110,8 +110,9 @@ public class AccountInfo
 	}
 	
 	/**
-	 * Gets the identifier of the last server used by this account.
-	 * @return the last server identifier
+	 * Retrieves the identifier of the last game server used by this account.<br>
+	 * This value is stored as an {@code int}.
+	 * @return the ID of the last selected server.
 	 */
 	public int getLastServer()
 	{
@@ -119,8 +120,9 @@ public class AccountInfo
 	}
 	
 	/**
-	 * Returns a string representation of this account without exposing the password hash.
-	 * @return a string representation of this account info
+	 * Returns a string representation of the {@code AccountInfo} object.<br>
+	 * This includes the login name, access level, and last server ID.
+	 * @return A string containing the account details.
 	 */
 	@Override
 	public String toString()

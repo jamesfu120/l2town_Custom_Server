@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Defines the different types of traits available in the game.<br>
+ * This enum is used to categorize various character attributes and modifiers.
  * @author UnAfraid, NosBit
  */
 public enum TraitType
@@ -121,16 +123,31 @@ public enum TraitType
 		_weaknesses.add(SPIRIT_WEAKNESS);
 	}
 	
+	/**
+	 * Retrieves a list of all weakness traits.<br>
+	 * This method returns the predefined collection of {@code TraitType} values that represent weaknesses.
+	 * @return A {@code List} containing all {@code TraitType} weakness entries.
+	 */
 	public static List<TraitType> getAllWeakness()
 	{
 		return _weaknesses;
 	}
 	
+	/**
+	 * Creates a new {@code TraitType} instance with a specific category.<br>
+	 * The category determines if the trait is a weapon, weakness, or resistance.
+	 * @param type The integer value representing the trait category.
+	 */
 	TraitType(int type)
 	{
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the category value of this {@code TraitType}.<br>
+	 * The value represents whether it is a weapon, weakness, or resistance.
+	 * @return the integer type associated with this trait.
+	 */
 	public int getType()
 	{
 		return _type;

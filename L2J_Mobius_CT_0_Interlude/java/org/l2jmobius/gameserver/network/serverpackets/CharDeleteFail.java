@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a character deletion attempt fails.<br>
+ * It contains information regarding the specific reason for the failure.
+ */
 public class CharDeleteFail extends ServerPacket
 {
 	public static final int REASON_DELETION_FAILED = 1;
@@ -32,6 +36,11 @@ public class CharDeleteFail extends ServerPacket
 	
 	private final int _error;
 	
+	/**
+	 * This constructor creates a new {@code CharDeleteFail} packet.<br>
+	 * It sets the error code for the failed deletion attempt.
+	 * @param errorCode The specific reason why the character deletion failed.
+	 */
 	public CharDeleteFail(int errorCode)
 	{
 		_error = errorCode;

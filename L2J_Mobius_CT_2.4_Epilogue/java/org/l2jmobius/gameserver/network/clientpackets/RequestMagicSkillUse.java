@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles the request from a client to use a magic skill.<br>
+ * This packet is processed by the server to execute the corresponding {@code Skill} logic.
+ */
 public class RequestMagicSkillUse extends ClientPacket
 {
 	private int _magicId;
@@ -132,6 +136,6 @@ public class RequestMagicSkillUse extends ClientPacket
 			player.getAI().setIntentionMoveTo(player.getLocation());
 		}
 		
-		player.useMagic(skill, _ctrlPressed, _shiftPressed);
+		player.useMagic(skill, null, _ctrlPressed, _shiftPressed);
 	}
 }

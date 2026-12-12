@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00237_WindsOfChange;
 
@@ -26,9 +30,8 @@ import quests.Q00238_SuccessFailureOfBusiness.Q00238_SuccessFailureOfBusiness;
 import quests.Q00239_WontYouJoinUs.Q00239_WontYouJoinUs;
 
 /**
- * Winds of Change (237)<br>
- * Original Jython script by Bloodshed.
- * @author Joxit
+ * Winds of Change (237)
+ * @author Joxit, Mobius
  */
 public class Q00237_WindsOfChange extends Quest
 {
@@ -70,38 +73,44 @@ public class Q00237_WindsOfChange extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30899-02.htm":// FLAUEN
-			case "30899-03.htm":
-			case "30899-04.htm":
-			case "30899-05.htm":
-			case "30969-03.html":// IASON
-			case "30969-03a.html":
-			case "30969-03b.html":
-			case "30969-04.html":
-			case "30969-08.html":
-			case "30969-08a.html":
-			case "30969-08b.html":
-			case "30969-08c.html":
-			case "30897-02.html":// ROMAN
-			case "30925-02.html":// MORELYN
+			case "gatekeeper_flauen_q0237_04.htm":// FLAUEN
+			case "gatekeeper_flauen_q0237_05.htm":
+			case "gatekeeper_flauen_q0237_06.htm":
+			case "gatekeeper_flauen_q0237_07.htm":
+			case "iason_haine_q0237_03.html":// IASON
+			case "iason_haine_q0237_05.html":
+			case "iason_haine_q0237_06.html":
+			case "iason_haine_q0237_07.html":
+			case "iason_haine_q0237_11.html":
+			case "iason_haine_q0237_12.html":
+			case "iason_haine_q0237_13.html":
+			case "iason_haine_q0237_14.html":
+			case "head_blacksmith_roman_q0237_02.html":// ROMAN
+			case "highpriestess_morelyn_q0237_02.html":// MORELYN
 			{
 				htmltext = event;
 				break;
 			}
-			case "30899-06.html":
+			case "gatekeeper_flauen_q0237_08.html":
 			{
-				qs.startQuest();
-				giveItems(player, FLAUENS_LETTER, 1);
-				htmltext = event;
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					giveItems(player, FLAUENS_LETTER, 1);
+					htmltext = event;
+				}
 				break;
 			}
-			case "30969-02.html":
+			case "iason_haine_q0237_02.html":
 			{
-				takeItems(player, FLAUENS_LETTER, -1);
-				htmltext = event;
+				if (qs.isCond(1) && hasQuestItems(player, FLAUENS_LETTER))
+				{
+					takeItems(player, FLAUENS_LETTER, -1);
+					htmltext = event;
+				}
 				break;
 			}
-			case "30969-05.html":
+			case "iason_haine_q0237_08.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -110,7 +119,7 @@ public class Q00237_WindsOfChange extends Quest
 				}
 				break;
 			}
-			case "30897-03.html":
+			case "head_blacksmith_roman_q0237_03.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -119,7 +128,7 @@ public class Q00237_WindsOfChange extends Quest
 				}
 				break;
 			}
-			case "30925-03.html":
+			case "highpriestess_morelyn_q0237_03.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -128,7 +137,7 @@ public class Q00237_WindsOfChange extends Quest
 				}
 				break;
 			}
-			case "30969-09.html":
+			case "iason_haine_q0237_15.html":
 			{
 				if (qs.isCond(4))
 				{
@@ -138,7 +147,7 @@ public class Q00237_WindsOfChange extends Quest
 				}
 				break;
 			}
-			case "30969-10.html":
+			case "iason_haine_q0237_16.html":
 			{
 				if (qs.isCond(4))
 				{
@@ -148,22 +157,28 @@ public class Q00237_WindsOfChange extends Quest
 				}
 				break;
 			}
-			case "32641-02.html":
+			case "gakka_q0237_02.html":
 			{
-				giveAdena(player, 213876, true);
-				giveItems(player, VICINITY_OF_FOS, 1);
-				addExpAndSp(player, 892773, 60012);
-				qs.exitQuest(false, true);
-				htmltext = event;
+				if (qs.isCond(5) && hasQuestItems(player, DOSKOZER_LETTER))
+				{
+					giveAdena(player, 213876, true);
+					giveItems(player, VICINITY_OF_FOS, 1);
+					addExpAndSp(player, 892773, 60012);
+					qs.exitQuest(false, true);
+					htmltext = event;
+				}
 				break;
 			}
-			case "32643-02.html":
+			case "minehr_q0237_02.html":
 			{
-				giveAdena(player, 213876, true);
-				giveItems(player, SUPPORT_CERTIFICATE, 1);
-				addExpAndSp(player, 892773, 60012);
-				qs.exitQuest(false, true);
-				htmltext = event;
+				if (qs.isCond(6) && hasQuestItems(player, ATHENIA_LETTER))
+				{
+					giveAdena(player, 213876, true);
+					giveItems(player, SUPPORT_CERTIFICATE, 1);
+					addExpAndSp(player, 892773, 60012);
+					qs.exitQuest(false, true);
+					htmltext = event;
+				}
 				break;
 			}
 		}
@@ -185,12 +200,12 @@ public class Q00237_WindsOfChange extends Quest
 				{
 					case State.COMPLETED:
 					{
-						htmltext = "30899-09.html";
+						htmltext = "gatekeeper_flauen_q0237_02.html";
 						break;
 					}
 					case State.CREATED:
 					{
-						htmltext = (talker.getLevel() >= MIN_LEVEL) ? "30899-01.htm" : "30899-00.html";
+						htmltext = (talker.getLevel() >= MIN_LEVEL) ? "gatekeeper_flauen_q0237_01.htm" : "gatekeeper_flauen_q0237_03.html";
 						break;
 					}
 					case State.STARTED:
@@ -200,23 +215,23 @@ public class Q00237_WindsOfChange extends Quest
 							case 1:
 							case 4:
 							{
-								htmltext = "30899-07.html";
+								htmltext = "gatekeeper_flauen_q0237_09.html";
 								break;
 							}
 							case 2:
 							{
-								htmltext = "30899-10.html";
+								htmltext = "gatekeeper_flauen_q0237_10.html";
 								break;
 							}
 							case 3:
 							{
-								htmltext = "30899-11.html";
+								htmltext = "gatekeeper_flauen_q0237_11.html";
 								break;
 							}
 							case 5:
 							case 6:
 							{
-								htmltext = "30899-08.html";
+								htmltext = "gatekeeper_flauen_q0237_12.html";
 								break;
 							}
 						}
@@ -227,71 +242,55 @@ public class Q00237_WindsOfChange extends Quest
 			}
 			case IASON:
 			{
-				if (qs.isCompleted())
+				switch (qs.getCond())
 				{
-					htmltext = Quest.getNoQuestMsg(talker);
-				}
-				else
-				{
-					switch (qs.getCond())
+					case 1:
 					{
-						case 1:
-						{
-							htmltext = "30969-01.html";
-							break;
-						}
-						case 2:
-						{
-							htmltext = "30969-06.html";
-							break;
-						}
-						case 4:
-						{
-							htmltext = "30969-07.html";
-							break;
-						}
-						case 5:
-						case 6:
-						{
-							htmltext = "30969-11.html";
-							break;
-						}
+						htmltext = "iason_haine_q0237_01.html";
+						break;
+					}
+					case 2:
+					{
+						htmltext = "iason_haine_q0237_09.html";
+						break;
+					}
+					case 4:
+					{
+						htmltext = "iason_haine_q0237_10.html";
+						break;
+					}
+					case 5:
+					case 6:
+					{
+						htmltext = "iason_haine_q0237_17.html";
+						break;
 					}
 				}
 				break;
 			}
 			case ROMAN:
 			{
-				switch (qs.getCond())
+				final int romanCond = qs.getCond();
+				if (romanCond == 2)
 				{
-					case 2:
-					{
-						htmltext = "30897-01.html";
-						break;
-					}
-					case 3:
-					case 4:
-					{
-						htmltext = "30897-04.html";
-						break;
-					}
+					htmltext = "head_blacksmith_roman_q0237_01.html";
+				}
+				else if (romanCond > 2)
+				{
+					htmltext = "head_blacksmith_roman_q0237_04.html";
 				}
 				break;
 			}
 			case MORELYN:
 			{
-				switch (qs.getCond())
+				final int morelynCond = qs.getCond();
+				if (morelynCond == 3)
 				{
-					case 3:
-					{
-						htmltext = "30925-01.html";
-						break;
-					}
-					case 4:
-					{
-						htmltext = "30925-04.html";
-						break;
-					}
+					htmltext = "highpriestess_morelyn_q0237_01.html";
+				}
+				else if (morelynCond > 3)
+				{
+					htmltext = "highpriestess_morelyn_q0237_04.html";
 				}
 				break;
 			}
@@ -299,16 +298,16 @@ public class Q00237_WindsOfChange extends Quest
 			{
 				if (qs.isCompleted())
 				{
-					final QuestState q238 = qs.getPlayer().getQuestState(Q00238_SuccessFailureOfBusiness.class.getSimpleName());
-					htmltext = (hasQuestItems(qs.getPlayer(), VICINITY_OF_FOS) || ((q238 != null) && q238.isCompleted())) ? "32641-03.html" : "32641-05.html";
+					final QuestState q238 = talker.getQuestState(Q00238_SuccessFailureOfBusiness.class.getSimpleName());
+					htmltext = (hasQuestItems(talker, VICINITY_OF_FOS) || ((q238 != null) && q238.isCompleted())) ? "gakka_q0237_05.html" : "gakka_q0237_06.html";
 				}
 				else if (qs.isCond(5))
 				{
-					htmltext = "32641-01.html";
+					htmltext = "gakka_q0237_01.html";
 				}
 				else if (qs.isCond(6))
 				{
-					htmltext = "32641-04.html";
+					htmltext = "gakka_q0237_04.html";
 				}
 				break;
 			}
@@ -316,16 +315,16 @@ public class Q00237_WindsOfChange extends Quest
 			{
 				if (qs.isCompleted())
 				{
-					final QuestState q239 = qs.getPlayer().getQuestState(Q00239_WontYouJoinUs.class.getSimpleName());
-					htmltext = (hasQuestItems(qs.getPlayer(), SUPPORT_CERTIFICATE) || ((q239 != null) && q239.isCompleted())) ? "32643-03.html" : "32643-05.html";
+					final QuestState q239 = talker.getQuestState(Q00239_WontYouJoinUs.class.getSimpleName());
+					htmltext = (hasQuestItems(talker, SUPPORT_CERTIFICATE) || ((q239 != null) && q239.isCompleted())) ? "minehr_q0237_05.html" : "minehr_q0237_06.html";
 				}
 				else if (qs.isCond(5))
 				{
-					htmltext = "32643-04.html";
+					htmltext = "minehr_q0237_04.html";
 				}
 				else if (qs.isCond(6))
 				{
-					htmltext = "32643-01.html";
+					htmltext = "minehr_q0237_01.html";
 				}
 				break;
 			}

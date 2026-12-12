@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusPoi
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * Handles the client request to enchant a homunculus skill.<br>
+ * This packet is sent when a player attempts to upgrade a specific skill on their homunculus.
  * @author Mobius
  */
 public class RequestExEnchantHomunculusSkill extends ClientPacket
@@ -55,7 +57,8 @@ public class RequestExEnchantHomunculusSkill extends ClientPacket
 			return;
 		}
 		
-		if (player.getSp() < SP_COST)
+		final long currentSp = player.getSp();
+		if (currentSp < SP_COST)
 		{
 			return;
 		}
@@ -68,7 +71,7 @@ public class RequestExEnchantHomunculusSkill extends ClientPacket
 		}
 		
 		player.getVariables().set(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, points - 1);
-		player.setSp(player.getSp() - SP_COST);
+		player.setSp(currentSp - SP_COST);
 		player.sendPacket(new ExEnchantHomunculusSkillResult(player, _slot, _skillNumber));
 		player.sendPacket(new ExHomunculusHPSPVP(player));
 		player.sendPacket(new ExShowHomunculusList(player));

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.managers.WorldExchangeManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet handles the result of a world exchange settlement.<br>
+ * It informs the client whether the transaction was successful or failed.
  * @author Index
  */
 public class ExWorldExchangeSettleRecvResult extends ClientPacket

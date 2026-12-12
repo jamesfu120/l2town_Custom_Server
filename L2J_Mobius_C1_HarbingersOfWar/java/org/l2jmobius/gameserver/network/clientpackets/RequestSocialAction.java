@@ -27,6 +27,11 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * This packet is sent by the client to request a social action from another player.<br>
+ * It handles interactions such as trading, party invitations, or private store requests.<br>
+ * The server validates the request before broadcasting the resulting {@code SocialAction} to relevant players.
+ */
 public class RequestSocialAction extends ClientPacket
 {
 	private int _actionId;
@@ -42,6 +47,12 @@ public class RequestSocialAction extends ClientPacket
 	{
 		final Player player = getPlayer();
 		if (player == null)
+		{
+			return;
+		}
+		
+		// Social actions are impossible while riding.
+		if (player.isMounted())
 		{
 			return;
 		}

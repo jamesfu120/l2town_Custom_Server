@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of parties currently waiting in the matching room to the client.<br>
+ * It allows players to see other groups that are also searching for matches.
  * @author Mobius
  */
 public class ExListPartyMatchingWaitingRoom extends ServerPacket
@@ -45,11 +47,20 @@ public class ExListPartyMatchingWaitingRoom extends ServerPacket
 	private final int _size;
 	private final List<Player> _players = new ArrayList<>();
 	
+	/**
+	 * Creates a packet containing a paginated list of players in the matching waiting room.<br>
+	 * This method filters players based on level range, character classes, and search queries.
+	 * @param page The current page number to retrieve.
+	 * @param minLevel The minimum required player level.
+	 * @param maxLevel The maximum allowed player level.
+	 * @param classIds A list of {@code PlayerClass} types to include in the results.
+	 * @param query A string used to filter players by name or other criteria.
+	 */
 	public ExListPartyMatchingWaitingRoom(int page, int minLevel, int maxLevel, List<PlayerClass> classIds, String query)
 	{
 		final List<Player> players = MatchingRoomManager.getInstance().getPlayerInWaitingList(minLevel, maxLevel, classIds, query);
 		_size = players.size();
-		final int startIndex = Math.max(0, (page - 1) * NUM_PER_PAGE); // Page 0 or below threw on a negative index.
+		final int startIndex = (Math.max(page, 1) - 1) * NUM_PER_PAGE;
 		int chunkSize = _size - startIndex;
 		if (chunkSize > NUM_PER_PAGE)
 		{

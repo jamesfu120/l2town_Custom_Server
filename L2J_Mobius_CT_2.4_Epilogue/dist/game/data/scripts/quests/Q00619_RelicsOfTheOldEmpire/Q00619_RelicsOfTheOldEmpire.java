@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00619_RelicsOfTheOldEmpire;
 
@@ -27,39 +31,10 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
  * Relics of the Old Empire (619)
- * @author Adry_85, jurchiks
+ * @author Mobius
  */
 public class Q00619_RelicsOfTheOldEmpire extends Quest
 {
-	private static class DropInfo
-	{
-		public double _dropChance;
-		public int _doubleItemChance;
-		public boolean _dropEntrancePass;
-		
-		public DropInfo(double dropChance, int doubleItemChance, boolean dropEntrancePass)
-		{
-			_dropChance = dropChance;
-			_doubleItemChance = doubleItemChance;
-			_dropEntrancePass = dropEntrancePass;
-		}
-		
-		public double getDropChance()
-		{
-			return _dropChance;
-		}
-		
-		public int getDoubleItemChance()
-		{
-			return _doubleItemChance;
-		}
-		
-		public boolean getDropEntrancePass()
-		{
-			return _dropEntrancePass;
-		}
-	}
-	
 	// NPC
 	private static final int GHOST_OF_ADVENTURER = 31538;
 	
@@ -166,7 +141,7 @@ public class Q00619_RelicsOfTheOldEmpire extends Quest
 		MOBS.put(18148, new DropInfo(0.72, 0, false)); // r2_warrior
 		MOBS.put(18149, new DropInfo(0.63, 0, false)); // r2_bomb
 		MOBS.put(18166, new DropInfo(0.92, 0, false)); // r3_warrior
-		MOBS.put(18167, new DropInfo(0.92, 0, false)); // r3_warrior_longatk1_h
+		MOBS.put(18167, new DropInfo(0.90, 0, false)); // r3_warrior_longatk1_h
 		MOBS.put(18168, new DropInfo(0.93, 0, false)); // r3_warrior_longatk2
 		MOBS.put(18169, new DropInfo(0.90, 0, false)); // r3_warrior_selfbuff
 		MOBS.put(18170, new DropInfo(0.90, 0, false)); // r3_wizard_h
@@ -181,8 +156,8 @@ public class Q00619_RelicsOfTheOldEmpire extends Quest
 		MOBS.put(18179, new DropInfo(0.99, 0, false)); // r43_roomboss_strong
 		MOBS.put(18180, new DropInfo(1.00, 22, false)); // r43_roomboss_weak
 		MOBS.put(18181, new DropInfo(0.93, 0, false)); // r43_roomboss_teleport
+		MOBS.put(18182, new DropInfo(0.99, 0, false)); // r44_roomboss_strong
 		MOBS.put(18183, new DropInfo(1.00, 22, false)); // r44_roomboss_weak
-		MOBS.put(18183, new DropInfo(0.99, 0, false)); // r44_roomboss_strong
 		MOBS.put(18184, new DropInfo(0.93, 0, false)); // r44_roomboss_teleport
 		MOBS.put(18185, new DropInfo(1.00, 23, false)); // r4_healer_srddmagic
 		MOBS.put(18186, new DropInfo(1.00, 24, false)); // r4_hearler_srdebuff
@@ -239,6 +214,11 @@ public class Q00619_RelicsOfTheOldEmpire extends Quest
 		{
 			case "31538-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -250,16 +230,23 @@ public class Q00619_RelicsOfTheOldEmpire extends Quest
 			}
 			case "31538-06.html":
 			{
-				if (getQuestItemsCount(player, BROKEN_RELIC_PART) >= REQUIRED_RELIC_COUNT)
+				if (!qs.isStarted() || (getQuestItemsCount(player, BROKEN_RELIC_PART) < REQUIRED_RELIC_COUNT))
 				{
-					rewardItems(player, getRandomEntry(RECIPES), 1);
-					takeItems(player, BROKEN_RELIC_PART, REQUIRED_RELIC_COUNT);
-					htmltext = event;
+					break;
 				}
+				
+				giveItems(player, getRandomEntry(RECIPES), 1);
+				takeItems(player, BROKEN_RELIC_PART, REQUIRED_RELIC_COUNT);
+				htmltext = event;
 				break;
 			}
 			case "31538-08.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
@@ -267,40 +254,6 @@ public class Q00619_RelicsOfTheOldEmpire extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
-		if (qs != null)
-		{
-			final int npcId = npc.getId();
-			if (ArrayUtil.contains(ARCHON_OF_HALISHA, npcId))
-			{
-				final int itemCount = ((getRandom(100) < 79) ? 4 : 3);
-				giveItemRandomly(player, npc, BROKEN_RELIC_PART, itemCount, 0, 1, true);
-			}
-			else
-			{
-				final DropInfo info = MOBS.get(npcId);
-				final int itemCount;
-				if (info.getDoubleItemChance() > 0)
-				{
-					itemCount = ((getRandom(100) < info.getDoubleItemChance()) ? 2 : 1);
-				}
-				else
-				{
-					itemCount = 1;
-				}
-				
-				giveItemRandomly(player, npc, BROKEN_RELIC_PART, itemCount, 0, info.getDropChance(), true);
-				if (info.getDropEntrancePass())
-				{
-					giveItemRandomly(player, npc, ENTRANCE_PASS_TO_THE_SEPULCHER, 1, 0, 1.0 / 30, false);
-				}
-			}
-		}
 	}
 	
 	@Override
@@ -318,5 +271,36 @@ public class Q00619_RelicsOfTheOldEmpire extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		// Retail draws the killer and every party member holding the quest at the same weight.
+		final QuestState qs = getRandomPartyMemberState(player, -1, 1, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(ARCHON_OF_HALISHA, npcId))
+		{
+			giveItemRandomly(member, npc, BROKEN_RELIC_PART, (getRandom(100) < 79) ? 4 : 3, 0, 1, true);
+			return;
+		}
+		
+		final DropInfo info = MOBS.get(npcId);
+		giveItemRandomly(member, npc, BROKEN_RELIC_PART, (getRandom(100) < info.doubleChance()) ? 2 : 1, 0, info.chance(), true);
+		if (info.entrancePass())
+		{
+			giveItemRandomly(member, npc, ENTRANCE_PASS_TO_THE_SEPULCHER, 1, 0, 1.0 / 30, false);
+		}
+	}
+	
+	// The relic chance, the chance of that relic coming in a pair, and whether the mob also drops the pass.
+	private record DropInfo(double chance, int doubleChance, boolean entrancePass)
+	{
 	}
 }

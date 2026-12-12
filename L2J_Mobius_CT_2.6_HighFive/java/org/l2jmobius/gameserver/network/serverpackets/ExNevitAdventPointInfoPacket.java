@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the transmission of information regarding {@code ExNevitAdventPoint} data.<br>
+ * It is used to synchronize specific point details between the server and the client.
  * @author mochitto
  */
 public class ExNevitAdventPointInfoPacket extends ServerPacket
 {
 	private final int _points;
 	
+	/**
+	 * Creates a new {@code ExNevitAdventPointInfoPacket} instance.<br>
+	 * This packet stores the number of advent points for a player.
+	 * @param points The amount of points to set in the packet.
+	 */
 	public ExNevitAdventPointInfoPacket(int points)
 	{
 		_points = points;

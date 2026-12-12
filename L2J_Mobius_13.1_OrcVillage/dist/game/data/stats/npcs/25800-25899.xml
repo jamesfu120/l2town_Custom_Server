@@ -69,7 +69,7 @@
 		<stats str="164" int="188" dex="48" wit="71" con="111" men="149">
 			<vitals hp="1277698.80533405" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="42936.9452133851" magical="5005.58282010264" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2959.60951220743" magical="1625.94816873311" />
+			<defence physical="2959.60951220743" magical="1625.94816873311" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="270" />
@@ -266,7 +266,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="236165.677256816" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="45027.4086463771" magical="7933.39078546243" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3607.74748074426" magical="2081.35112045963" />
+			<defence physical="3607.74748074426" magical="2081.35112045963" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -339,7 +339,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="236165.677256816" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="45027.4086463771" magical="7933.39078546243" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3607.74748074426" magical="2081.35112045963" />
+			<defence physical="3607.74748074426" magical="2081.35112045963" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -513,7 +513,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="242366.202507064" hpRegen="108.35639820142" mp="610.8" mpRegen="2.1" />
 			<attack physical="667.348949019213" magical="142.928040387499" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="533.36238" magical="260.2" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="150" />
@@ -553,7 +553,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="242366.202507064" hpRegen="108.35639820142" mp="610.8" mpRegen="2.1" />
 			<attack physical="667.348949019213" magical="142.928040387499" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="533.36238" magical="260.2" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="150" />
@@ -609,7 +609,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="242366.202507064" hpRegen="108.35639820142" mp="610.8" mpRegen="2.1" />
 			<attack physical="667.348949019213" magical="142.928040387499" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="533.36238" magical="260.2" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="300" />
@@ -1678,6 +1678,8 @@
 				</group>
 				<group chance="30">
 					<item id="17527" min="1" max="1" chance="100" /> <!-- Scroll: Enchant R-grade Armor -->
+				</group>
+				<group chance="4.6">
 					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 - Weapon -->
@@ -1686,6 +1688,8 @@
 				</group>
 				<group chance="100">
 					<item id="36586" min="1" max="1" chance="100" /> <!-- Scroll: Modify R-grade Armor -->
+				</group>
+				<group chance="3.842">
 					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 - Weapon -->
@@ -1939,7 +1943,7 @@
 			<skill id="14519" level="1" /> <!-- Fire Pit of Hell -->
 			<skill id="14520" level="1" /> <!-- Ice Box of Hell -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="400">
+		<ai clanHelpRange="400" aggroRange="300">
 			<clanList>
 				<clan>EMBRYO_BOSS</clan>
 			</clanList>
@@ -2147,6 +2151,8 @@
 					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 1 - Weapon -->
 					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 1 - Weapon -->
 					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 1 - Weapon -->
+				</group>
+				<group chance="11.5728">
 					<item id="17330" min="1" max="1" chance="3.763" /> <!-- Apocalypse Thrower -->
 					<item id="17334" min="1" max="1" chance="3.763" /> <!-- Apocalypse Retributer -->
 					<item id="17347" min="1" max="1" chance="46.237" /> <!-- Twilight Leather Gloves - Light armor -->
@@ -2154,6 +2160,8 @@
 				</group>
 				<group chance="5.5708">
 					<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant R-grade Weapon -->
+				</group>
+				<group chance="4.059">
 					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 - Weapon -->
@@ -2636,6 +2644,8 @@
 					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 1 - Weapon -->
 					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 1 - Weapon -->
 					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 1 - Weapon -->
+				</group>
+				<group chance="18.9591">
 					<item id="17290" min="1" max="1" chance="1.812" /> <!-- Requiem Shaper -->
 					<item id="17291" min="1" max="1" chance="1.812" /> <!-- Requiem Cutter -->
 					<item id="17296" min="1" max="1" chance="1.812" /> <!-- Requiem Thrower -->
@@ -2650,6 +2660,8 @@
 				<group chance="31.2985">
 					<item id="17526" min="1" max="1" chance="7.246" /> <!-- Scroll: Enchant R-grade Weapon -->
 					<item id="17527" min="1" max="1" chance="92.754" /> <!-- Scroll: Enchant R-grade Armor -->
+				</group>
+				<group chance="4.059">
 					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 - Weapon -->
@@ -2782,6 +2794,8 @@
 				<group chance="100">
 					<item id="17526" min="1" max="1" chance="40" /> <!-- Scroll: Enchant R-grade Weapon -->
 					<item id="17527" min="1" max="1" chance="60" /> <!-- Scroll: Enchant R-grade Armor -->
+				</group>
+				<group chance="0.381">
 					<item id="46447" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 4 - Weapon -->
 					<item id="46462" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 4 - Weapon -->
 					<item id="46477" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 4 - Weapon -->
@@ -2790,6 +2804,8 @@
 				</group>
 				<group chance="100">
 					<item id="36586" min="1" max="1" chance="100" /> <!-- Scroll: Modify R-grade Armor -->
+				</group>
+				<group chance="0.317">
 					<item id="46448" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 5 - Weapon -->
 					<item id="46463" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 5 - Weapon -->
 					<item id="46478" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 5 - Weapon -->
@@ -2802,6 +2818,8 @@
 					<item id="46479" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 6 - Weapon -->
 					<item id="46494" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 6 - Weapon -->
 					<item id="46509" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 6 - Weapon -->
+				</group>
+				<group chance="20">
 					<item id="48568" min="3" max="3" chance="100" /> <!-- Guard Agathion Fragment -->
 				</group>
 				<group chance="0.063">
@@ -2924,6 +2942,8 @@
 				<group chance="100">
 					<item id="17526" min="1" max="1" chance="40" /> <!-- Scroll: Enchant R-grade Weapon -->
 					<item id="17527" min="1" max="1" chance="60" /> <!-- Scroll: Enchant R-grade Armor -->
+				</group>
+				<group chance="0.381">
 					<item id="46447" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 4 - Weapon -->
 					<item id="46462" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 4 - Weapon -->
 					<item id="46477" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 4 - Weapon -->
@@ -2932,6 +2952,8 @@
 				</group>
 				<group chance="100">
 					<item id="36586" min="1" max="1" chance="100" /> <!-- Scroll: Modify R-grade Armor -->
+				</group>
+				<group chance="0.317">
 					<item id="46448" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 5 - Weapon -->
 					<item id="46463" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 5 - Weapon -->
 					<item id="46478" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 5 - Weapon -->
@@ -2944,6 +2966,8 @@
 					<item id="46479" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 6 - Weapon -->
 					<item id="46494" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 6 - Weapon -->
 					<item id="46509" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 6 - Weapon -->
+				</group>
+				<group chance="20">
 					<item id="48568" min="3" max="3" chance="100" /> <!-- Guard Agathion Fragment -->
 				</group>
 				<group chance="0.063">
@@ -3216,6 +3240,8 @@
 				</group>
 				<group chance="100">
 					<item id="36586" min="1" max="1" chance="100" /> <!-- Scroll: Modify R-grade Armor -->
+				</group>
+				<group chance="0.055">
 					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 - Weapon -->
@@ -3351,6 +3377,8 @@
 				<group chance="100">
 					<item id="17526" min="1" max="1" chance="50" /> <!-- Scroll: Enchant R-grade Weapon -->
 					<item id="17527" min="1" max="1" chance="50" /> <!-- Scroll: Enchant R-grade Armor -->
+				</group>
+				<group chance="0.284">
 					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 - Weapon -->
@@ -3359,6 +3387,8 @@
 				</group>
 				<group chance="50">
 					<item id="36586" min="1" max="1" chance="100" /> <!-- Scroll: Modify R-grade Armor -->
+				</group>
+				<group chance="0.239">
 					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 - Weapon -->
@@ -3480,6 +3510,8 @@
 				<group chance="100">
 					<item id="17526" min="1" max="1" chance="50" /> <!-- Scroll: Enchant R-grade Weapon -->
 					<item id="17527" min="1" max="1" chance="50" /> <!-- Scroll: Enchant R-grade Armor -->
+				</group>
+				<group chance="0.284">
 					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 - Weapon -->
@@ -3488,6 +3520,8 @@
 				</group>
 				<group chance="100">
 					<item id="36586" min="1" max="1" chance="100" /> <!-- Scroll: Modify R-grade Armor -->
+				</group>
+				<group chance="0.239">
 					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 - Weapon -->
@@ -3609,6 +3643,8 @@
 				<group chance="100">
 					<item id="17526" min="1" max="1" chance="50" /> <!-- Scroll: Enchant R-grade Weapon -->
 					<item id="17527" min="1" max="1" chance="50" /> <!-- Scroll: Enchant R-grade Armor -->
+				</group>
+				<group chance="0.322">
 					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 - Weapon -->
 					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 - Weapon -->
@@ -3617,6 +3653,8 @@
 				</group>
 				<group chance="100">
 					<item id="36586" min="1" max="1" chance="100" /> <!-- Scroll: Modify R-grade Armor -->
+				</group>
+				<group chance="0.268">
 					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 - Weapon -->
 					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 - Weapon -->
@@ -3859,7 +3897,7 @@
 			<skill id="15599" level="1" /> <!-- Cyclone -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<collision>
 			<radius normal="60" />
 			<height normal="50" />
@@ -3872,7 +3910,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="322249137" hpRegen="36277" mp="47100" mpRegen="30" />
 			<attack physical="47220" magical="8305" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="11040" magical="5333" />
+			<defence physical="11040" magical="5333" evasion="10" />
 			<speed>
 				<walk ground="100" />
 				<run ground="270" />
@@ -3901,7 +3939,7 @@
 			<skill id="15638" level="1" /> <!-- Lindvior -->
 			<skill id="14804" level="10" /> <!-- Damage Reflection Resistance -->
 		</skillList>
-		<ai clanHelpRange="300" aggroRange="300" />
+		<ai clanHelpRange="300" aggroRange="2000" />
 		<collision>
 			<radius normal="350" />
 			<height normal="210" />

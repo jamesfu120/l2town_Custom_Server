@@ -29,7 +29,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Angel spawns...when one of the angels in the keys dies, the other angel will spawn.
+ * Handles the logic for spawning a {@code PolymorphingAngel}.<br>
+ * This script ensures that when one angel from a set of keys dies, the remaining angel spawns.<br>
+ * It manages the lifecycle and appearance of these specific entities.
  */
 public class PolymorphingAngel extends Script
 {
@@ -43,11 +45,23 @@ public class PolymorphingAngel extends Script
 		ANGELSPAWNS.put(21070, 21071);
 	}
 	
+	/**
+	 * This is a private constructor for the {@code PolymorphingAngel} class.<br>
+	 * It initializes the script by registering specific NPC IDs to be tracked.<br>
+	 * It ensures that the spawning logic is set up when the object is created.
+	 */
 	private PolymorphingAngel()
 	{
 		addKillId(ANGELSPAWNS.keySet());
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning a new entity based on the death of the current one.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -55,6 +69,11 @@ public class PolymorphingAngel extends Script
 		newNpc.setRunning();
 	}
 	
+	/**
+	 * This is the entry point for the {@code PolymorphingAngel} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PolymorphingAngel();

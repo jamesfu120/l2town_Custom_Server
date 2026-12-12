@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide the result of an {@code ExMultiSell} action.<br>
+ * It contains information regarding whether the transaction was successful or failed.
  * @author Index
  */
 public class ExMultiSellResult extends ServerPacket
@@ -33,6 +35,13 @@ public class ExMultiSellResult extends ServerPacket
 	private final int _type;
 	private final int _count;
 	
+	/**
+	 * Constructs a new {@code ExMultiSellResult} object.<br>
+	 * This constructor initializes the result of a multi-sell action.
+	 * @param success The status code indicating if the operation succeeded.
+	 * @param type The specific type of item or transaction involved.
+	 * @param count The quantity associated with the transaction.
+	 */
 	public ExMultiSellResult(int success, int type, int count)
 	{
 		_success = success;

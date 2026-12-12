@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Sodian AI.
+ * This class defines the artificial intelligence behavior for the {@code Sodian} NPC.<br>
+ * It handles the logic for how this entity interacts with players on Talking Island.
  * @author Gladicek
  */
 public class Sodian extends Script
@@ -38,28 +39,47 @@ public class Sodian extends Script
 		NpcStringId.INCREDIBLE_WEAPONS_FOR_SALE
 	};
 	
+	/**
+	 * Private constructor for the {@code Sodian} class.<br>
+	 * This constructor initializes the script and registers its spawn ID.
+	 */
 	private Sodian()
 	{
 		addSpawnId(SODIAN);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Sodian} NPC.<br>
+	 * This method processes logic like broadcasting text messages.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAM_TEXT") && (npc != null))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, SODIAN_SHOUT[getRandom(2)], 1000);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just created.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("SPAM_TEXT", 8000, npc, null, true);
+		startScriptTimer("SPAM_TEXT", 8000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Sodian} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Sodian();

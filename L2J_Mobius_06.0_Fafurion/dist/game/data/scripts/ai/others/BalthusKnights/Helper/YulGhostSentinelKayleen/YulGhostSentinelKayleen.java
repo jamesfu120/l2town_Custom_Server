@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Helper.YulGhostSentinelKayleen;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -31,9 +30,11 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Yul Ghost Sentinel Kayleen AI
+ * This class defines the artificial intelligence behavior for the {@code YulGhostSentinelKayleen} NPC.<br>
+ * It handles the specific actions and logic required for this entity within the game world.
  * @author Kazumi
  */
 public final class YulGhostSentinelKayleen extends Script
@@ -53,12 +54,119 @@ public final class YulGhostSentinelKayleen extends Script
 	private static final int p_CheckInterval = 3000;
 	private static final int p_TalkInterval = 15000;
 	
+	/**
+	 * Initializes the {@code YulGhostSentinelKayleen} script.<br>
+	 * It registers the required spawn IDs and talk IDs for the NPC.
+	 */
 	public YulGhostSentinelKayleen()
 	{
 		addSpawnId(KAYLEEN, INVISIBLE_NPC);
 		addFirstTalkId(KAYLEEN);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "TALK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						switch (Rnd.get(1, 4))
+						{
+							case 1:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_1", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WE_MUST_STAY_STRONG_SO_OUR_COMRADES_CAN_FIND_STRENGTH_IN_US);
+								break;
+							}
+							case 2:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_2", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.A_POWERFUL_ATTACK_AND_A_CRITICAL_WOUND);
+								break;
+							}
+							case 3:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_3", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DON_T_GET_DISTRACTED_ATTACK);
+								break;
+							}
+							case 4:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_4", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TRUST_YOUR_COMRADES_AND_NEVER_STOP_ATTACKING);
+								break;
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "START_ATTACK":
+			{
+				startScriptTimer("CHECK", p_CheckInterval, p_CheckInterval, npc);
+				final Npc antharas = params.getObject("antharas", Npc.class);
+				npc.setRandomWalking(false);
+				npc.setTargetable(false);
+				npc.setTarget(antharas);
+				npc.setRunning();
+				addAttackDesire(npc, antharas);
+				break;
+			}
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						if (Rnd.get(1000) <= 333)
+						{
+							final Npc antharas = instance.getNpc(ANTHARAS);
+							npc.setTarget(antharas);
+							switch (Rnd.get(2))
+							{
+								case 1:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), MultipleArrowSkill, 20000);
+									break;
+								}
+								default:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), PhoenixArrowSkill, 20000);
+									break;
+								}
+							}
+						}
+						else
+						{
+							final Npc antharas = instance.getNpc(ANTHARAS);
+							addAttackDesire(npc, antharas);
+						}
+					}
+				}
+				break;
+			}
+			case "DECAY_KAYLEEN":
+			{
+				npc.decayMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the behavior for specific NPC IDs based on the current instance.<br>
+	 * It sets properties like invulnerability and targetable status.<br>
+	 * It schedules various tasks such as talking or moving.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -73,20 +181,15 @@ public final class YulGhostSentinelKayleen extends Script
 					npc.setInvul(true);
 					npc.setTalkable(false);
 					final Npc antharas = instance.getNpc(ANTHARAS);
+					final StatSet params = new StatSet();
+					params.set("antharas", antharas);
 					if (instance.getFirstPlayer().getPlayerClass() == PlayerClass.YUL_ARCHER)
 					{
-						ThreadPool.schedule(new TalkTask(npc, instance), p_TalkInterval);
+						startScriptTimer("TALK", p_TalkInterval, p_TalkInterval, npc);
 					}
 					
-					ThreadPool.schedule(() ->
-					{
-						ThreadPool.schedule(new CheckTask(npc, instance), p_CheckInterval);
-						npc.setRandomWalking(false);
-						npc.setTargetable(false);
-						npc.setTarget(antharas);
-						npc.setRunning();
-						addAttackDesire(npc, antharas);
-					}, 14000L); // 14 sec
+					// Fourteen seconds before Kayleen attacks Antharas.
+					startScriptTimer("START_ATTACK", params, 14000L, npc);
 				}
 				break;
 			}
@@ -106,10 +209,8 @@ public final class YulGhostSentinelKayleen extends Script
 					}
 					else
 					{
-						ThreadPool.schedule(() ->
-						{
-							kayleen.decayMe();
-						}, 5000L); // 5 sec
+						// Five seconds before Kayleen decays.
+						startScriptTimer("DECAY_KAYLEEN", 5000L, kayleen);
 					}
 				}
 				break;
@@ -117,105 +218,13 @@ public final class YulGhostSentinelKayleen extends Script
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					if (Rnd.get(1000) <= 333)
-					{
-						final Npc antharas = _instance.getNpc(ANTHARAS);
-						_npc.setTarget(antharas);
-						switch (Rnd.get(2))
-						{
-							case 1:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), MultipleArrowSkill, 20000);
-								break;
-							}
-							default:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), PhoenixArrowSkill, 20000);
-								break;
-							}
-						}
-					}
-					else
-					{
-						final Npc antharas = _instance.getNpc(ANTHARAS);
-						addAttackDesire(_npc, antharas);
-					}
-				}
-			}
-		}
-	}
-	
-	private class TalkTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public TalkTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new TalkTask(_npc, _instance), p_TalkInterval);
-					switch (Rnd.get(1, 4))
-					{
-						case 1:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_1", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WE_MUST_STAY_STRONG_SO_OUR_COMRADES_CAN_FIND_STRENGTH_IN_US);
-							break;
-						}
-						case 2:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_2", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.A_POWERFUL_ATTACK_AND_A_CRITICAL_WOUND);
-							break;
-						}
-						case 3:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_3", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DON_T_GET_DISTRACTED_ATTACK);
-							break;
-						}
-						case 4:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_4", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TRUST_YOUR_COMRADES_AND_NEVER_STOP_ATTACKING);
-							break;
-						}
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * Handles the initial interaction between an {@code Npc} and a {@code Player}.<br>
+	 * This method determines what happens when a player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -224,6 +233,11 @@ public final class YulGhostSentinelKayleen extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code YulGhostSentinelKayleen} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new YulGhostSentinelKayleen();

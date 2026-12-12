@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom sayune for all related configurations.
+ * This class handles the loading of custom {@code sayune} data for all related configurations.<br>
+ * It ensures that global configuration settings are correctly initialized from the source files.
  * @author Mobius
  */
 public class SayuneForAllConfig
@@ -34,6 +35,11 @@ public class SayuneForAllConfig
 	// Constants
 	public static boolean FREE_JUMPS_FOR_ALL;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * It populates the {@code FREE_JUMPS_FOR_ALL} constant.<br>
+	 * This method should be called during the server startup.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(SAYUNE_FOR_ALL_CONFIG_FILE);

@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the historical ranking data for a specific character to the client.<br>
+ * It contains information retrieved from the {@code RankingHistoryDataHolder}.
  * @author Serenitty, Brado, Enryu
  */
 public class ExRankingCharHistory extends ServerPacket
@@ -37,6 +39,11 @@ public class ExRankingCharHistory extends ServerPacket
 	private final Player _player;
 	private final Collection<RankingHistoryDataHolder> _history;
 	
+	/**
+	 * Creates a new {@code ExRankingCharHistory} packet for a specific player.<br>
+	 * This constructor initializes the history data from the provided {@code Player}.
+	 * @param player The {@code Player} object associated with this ranking history.
+	 */
 	public ExRankingCharHistory(Player player)
 	{
 		_player = player;

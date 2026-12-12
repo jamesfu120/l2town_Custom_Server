@@ -25,17 +25,33 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player is allowed to refuel an airship.<br>
+ * This condition validates the requirements for using a refueling skill on a {@code ControllableAirShip}.
  * @author Sdw
  */
 public class CanRefuelAirshipSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition to check if an airship can be refueled.<br>
+	 * It initializes the required amount from the provided stats.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CanRefuelAirshipSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use the specified {@code skill} on a {@code target}.<br>
+	 * This method verifies that the player owns a {@code ControllableAirShip}.<br>
+	 * It also ensures that adding the fuel amount will not exceed the ship's maximum capacity.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

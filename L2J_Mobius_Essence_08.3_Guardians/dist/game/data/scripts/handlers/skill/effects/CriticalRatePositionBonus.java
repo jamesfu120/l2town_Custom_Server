@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.util.MathUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a critical rate bonus based on the creature's position.<br>
+ * It modifies the {@code Stat.CRITICAL_RATE} for an actor depending on their current {@code Position}.
  * @author Sdw, Mobius
  */
 public class CriticalRatePositionBonus extends AbstractEffect
@@ -38,18 +40,40 @@ public class CriticalRatePositionBonus extends AbstractEffect
 	private final double _amount;
 	private final Position _position;
 	
+	/**
+	 * Creates a new {@code CriticalRatePositionBonus} effect.<br>
+	 * This constructor initializes the bonus amount and position from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CriticalRatePositionBonus(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 		_position = params.getEnum("position", Position.class, Position.FRONT);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies a bonus to the {@code CRITICAL_RATE} stat of the target creature.<br>
+	 * The bonus is based on the specific {@code Position} defined by this effect.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply the effect.
+	 * @param item The item involved in the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.getStat().mergePositionTypeValue(Stat.CRITICAL_RATE, _position, (_amount / 100) + 1, MathUtil::mul);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the position-based bonus from the {@code effected} creature.<br>
+	 * It handles special cases for 100% resistance and recalculates stats if necessary.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

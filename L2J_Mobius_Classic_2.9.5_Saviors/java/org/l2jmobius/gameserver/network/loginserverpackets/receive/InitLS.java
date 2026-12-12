@@ -22,21 +22,40 @@ package org.l2jmobius.gameserver.network.loginserverpackets.receive;
 
 import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
 
+/**
+ * Handles the initial connection request from a client to the login server.<br>
+ * This packet is used to initialize the communication session between the client and {@code InitLS}.
+ */
 public class InitLS extends SimpleReadablePacket
 {
 	private final int _rev;
 	private final byte[] _key;
 	
+	/**
+	 * Retrieves the revision number of the packet.<br>
+	 * This value is used to verify the version compatibility.
+	 * @return The {@code int} revision value.
+	 */
 	public int getRevision()
 	{
 		return _rev;
 	}
 	
+	/**
+	 * Retrieves the RSA key from this packet.<br>
+	 * This method returns the raw byte array used for decryption.
+	 * @return The {@code byte[]} containing the RSA key.
+	 */
 	public byte[] getRSAKey()
 	{
 		return _key;
 	}
 	
+	/**
+	 * Initializes a new {@code InitLS} packet instance.<br>
+	 * This constructor reads the revision, size, and key from the provided data.
+	 * @param decrypt The raw byte array containing the encrypted packet data.
+	 */
 	public InitLS(byte[] decrypt)
 	{
 		super(decrypt);

@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Warehouse Keeper's Ambition (357)
+ */
 public class Q00357_WarehouseKeepersAmbition extends Quest
 {
 	// Monsters
@@ -73,6 +76,11 @@ public class Q00357_WarehouseKeepersAmbition extends Quest
 		{
 			case "30686-2.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 47))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -98,6 +106,11 @@ public class Q00357_WarehouseKeepersAmbition extends Quest
 			}
 			case "30686-8.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

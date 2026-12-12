@@ -37,6 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillLi
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for changing a player's character class.<br>
+ * This effect manages all necessary updates to the {@code Player} state and related data.<br>
+ * It ensures that visual effects, party status, and skill lists are synchronized correctly.
  * @author Sdw
  */
 public class ClassChange extends AbstractEffect
@@ -44,17 +47,36 @@ public class ClassChange extends AbstractEffect
 	private final int _index;
 	private static final int IDENTITY_CRISIS_SKILL_ID = 1570;
 	
+	/**
+	 * Creates a new {@code ClassChange} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public ClassChange(StatSet params)
 	{
 		_index = params.getInt("index", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the class change effect immediately.<br>
+	 * This method handles the logic for switching a player's active class.<br>
+	 * It validates the player state before applying the new class and updating all necessary data.
+	 * @param effector The creature who initiated the action.
+	 * @param effected The creature who is receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this change.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

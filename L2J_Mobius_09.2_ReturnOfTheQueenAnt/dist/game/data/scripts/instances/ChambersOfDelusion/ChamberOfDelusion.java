@@ -16,15 +16,15 @@
  */
 package instances.ChambersOfDelusion;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ScheduledFuture;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.stream.IntStream;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -41,7 +41,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Chambers of Delusion.
+ * This class handles the logic for the {@code ChambersOfDelusion} instance.<br>
+ * It manages the script events and mechanics specific to this dungeon.
  * @author GKR
  */
 public class ChamberOfDelusion extends InstanceScript
@@ -90,21 +91,35 @@ public class ChamberOfDelusion extends InstanceScript
 		ENTRANCE_GATEKEEPER.put(32663, 132); // Tower
 	}
 	
+	/**
+	 * Initializes the {@code ChamberOfDelusion} instance script.<br>
+	 * This constructor registers all necessary NPCs and IDs for the dungeon.<br>
+	 * It sets up starting points, talkable entities, and interaction handlers.
+	 */
 	public ChamberOfDelusion()
 	{
 		super(ENTRANCE_GATEKEEPER.values().stream().mapToInt(Integer::valueOf).toArray());
-		addStartNpc(ENTRANCE_GATEKEEPER.keySet());
+		final Set<Integer> entranceGatekeeperKeys = ENTRANCE_GATEKEEPER.keySet();
+		addStartNpc(entranceGatekeeperKeys);
 		addStartNpc(ROOM_GATEKEEPERS);
-		addTalkId(ENTRANCE_GATEKEEPER.keySet());
+		addTalkId(entranceGatekeeperKeys);
 		addTalkId(ROOM_GATEKEEPERS);
 		addKillId(AENKINEL);
 		addAttackId(BOX);
 		addSpellFinishedId(BOX);
 		addEventReceivedId(BOX);
-		addInstanceCreatedId(ENTRANCE_GATEKEEPER.values());
-		addInstanceDestroyId(ENTRANCE_GATEKEEPER.values());
+		final Collection<Integer> entranceGatekeeperValues = ENTRANCE_GATEKEEPER.values();
+		addInstanceCreatedId(entranceGatekeeperValues);
+		addInstanceDestroyId(entranceGatekeeperValues);
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the starting room and sets up the banish task.<br>
+	 * The banish task checks for solo players to finish the instance.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -112,28 +127,17 @@ public class ChamberOfDelusion extends InstanceScript
 		changeRoom(instance);
 		
 		// Start banish task
-		final ScheduledFuture<?> banishTask = ThreadPool.scheduleAtFixedRate(() ->
-		{
-			if (instance.getRemainingTime() < 60000)
-			{
-				final ScheduledFuture<?> task = instance.getParameters().getObject("banishTask", ScheduledFuture.class);
-				task.cancel(false);
-			}
-			else
-			{
-				for (Player plr : instance.getAllowed())
-				{
-					if ((plr != null) && plr.isOnline() && !plr.isInParty())
-					{
-						instance.finishInstance(0);
-						break;
-					}
-				}
-			}
-		}, 60000, 60000);
-		instance.setParameter("banishTask", banishTask);
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		startScriptTimer("BANISH_" + instance.getId(), params, 60000, 60000, null, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Instance} is destroyed.<br>
+	 * It stops the room change task for the instance.<br>
+	 * It also cancels any active banish tasks associated with the instance.
+	 * @param instance The {@code Instance} being destroyed.
+	 */
 	@Override
 	public void onInstanceDestroy(Instance instance)
 	{
@@ -141,14 +145,16 @@ public class ChamberOfDelusion extends InstanceScript
 		stopRoomChangeTask(instance);
 		
 		// Stop banish task
-		final ScheduledFuture<?> banish = instance.getParameters().getObject("banishTask", ScheduledFuture.class);
-		if (banish != null)
-		{
-			banish.cancel(true);
-			instance.setParameter("banishTask", null);
-		}
+		cancelScriptTimers("BANISH_" + instance.getId());
 	}
 	
+	/**
+	 * Handles logic when a player enters the instance.<br>
+	 * This method manages item collection for new entries.
+	 * @param player The {@code Player} entering the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -170,6 +176,13 @@ public class ChamberOfDelusion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Moves a player to the correct location inside an instance.<br>
+	 * This method retrieves the current room from the {@code Instance} parameters.<br>
+	 * It then teleports the {@code Player} to the corresponding coordinates.
+	 * @param player The {@code Player} who will be moved.
+	 * @param instance The {@code Instance} containing the teleport data.
+	 */
 	@Override
 	protected void teleportPlayerIn(Player player, Instance instance)
 	{
@@ -178,6 +191,15 @@ public class ChamberOfDelusion extends InstanceScript
 		player.teleToLocation(loc, instance);
 	}
 	
+	/**
+	 * Handles specific events triggered by NPCs within the instance.<br>
+	 * This method checks for room transitions and party requirements.<br>
+	 * It returns an HTML file name if a condition is not met.
+	 * @param event The type of event being triggered.
+	 * @param npc The NPC that triggered the event.
+	 * @param player The player interacting with the NPC.
+	 * @return The name of the HTML message to display, or {@code null} if no message is needed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -241,6 +263,60 @@ public class ChamberOfDelusion extends InstanceScript
 	}
 	
 	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("BANISH_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			if (instance.getRemainingTime() < 60000)
+			{
+				cancelScriptTimer("BANISH_" + instance.getId(), player);
+			}
+			else
+			{
+				for (Player plr : instance.getAllowed())
+				{
+					if ((plr != null) && plr.isOnline() && !plr.isInParty())
+					{
+						instance.finishInstance(0);
+						break;
+					}
+				}
+			}
+		}
+		else if (event.startsWith("ROOM_CHANGE_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			try
+			{
+				// Send earthquake packet
+				for (Player member : world.getPlayers())
+				{
+					member.sendPacket(new Earthquake(member, 20, 10));
+				}
+				
+				// Wait for a while
+				Thread.sleep(5000);
+				
+				// Change room
+				changeRoom(world);
+			}
+			catch (Exception e)
+			{
+				LOGGER.log(Level.WARNING, "Error occurred in room change task: ", e);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is an entrance gatekeeper.<br>
+	 * If it is, the player enters the instance based on the correct template.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return Returns {@code null} after processing the logic.
+	 */
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final int npcId = npc.getId();
@@ -253,15 +329,36 @@ public class ChamberOfDelusion extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles logic after a spell is completed.<br>
+	 * This method checks if the {@code Npc} belongs to specific boxes.<br>
+	 * It triggers death for the {@code Npc} if it uses certain skills.
+	 * @param npc The {@code Npc} that cast or was affected by the skill.
+	 * @param player The {@code Player} who performed the action.
+	 * @param skill The {@code Skill} that was just finished.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
 		if (!npc.isDead() && ArrayUtil.contains(BOX, npc.getId()) && ((skill.getId() == FAIL_SKILL.getSkillId()) || (skill.getId() == SUCCESS_SKILL.getSkillId())))
 		{
-			npc.doDie(player);
+			final int skillId = skill.getId();
+			if ((skillId == FAIL_SKILL.getSkillId()) || (skillId == SUCCESS_SKILL.getSkillId()))
+			{
+				npc.doDie(player);
+			}
 		}
 	}
 	
+	/**
+	 * Handles specific events received between two {@code Npc} entities.<br>
+	 * This method processes logic for special skills or interactions.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The {@code Npc} that initiated the event.
+	 * @param receiver The {@code Npc} that is responding to the event.
+	 * @param reference The {@code WorldObject} associated with this interaction.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -284,6 +381,16 @@ public class ChamberOfDelusion extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles logic when a player or pet attacks an {@code Npc}.<br>
+	 * Checks if the {@code Npc} is low on health and not busy.<br>
+	 * Triggers random item drops and special events based on success chances.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isPet Whether the attack was performed by a pet.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet, Skill skill)
 	{
@@ -322,6 +429,13 @@ public class ChamberOfDelusion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the instance state and spawns new objects.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isPet Whether the kill was performed by a pet instead of the player.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
@@ -346,16 +460,35 @@ public class ChamberOfDelusion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Checks if the current instance is a big chamber.<br>
+	 * It retrieves the {@code isBigRoom} boolean from the template parameters.
+	 * @param world The {@code Instance} to check.
+	 * @return {@code true} if it is a big room, {@code false} otherwise.
+	 */
 	private boolean isBigChamber(Instance world)
 	{
 		return world.getTemplateParameters().getBoolean("isBigRoom");
 	}
 	
+	/**
+	 * Checks if the specified room is the boss room.<br>
+	 * It compares the {@code room} index to the last location in the instance.
+	 * @param world The {@code Instance} object representing the current world.
+	 * @param room The index of the room to check.
+	 * @return {@code true} if it is the boss room, {@code false} otherwise.
+	 */
 	private boolean isBossRoom(Instance world, int room)
 	{
 		return room == (world.getEnterLocations().size() - 1);
 	}
 	
+	/**
+	 * Handles the logic for moving players to a different room within the instance.<br>
+	 * It determines the next room based on current progress and remaining time.<br>
+	 * This method also updates the instance duration if a raid room is reached.
+	 * @param world The {@code Instance} object representing the current game world.
+	 */
 	protected void changeRoom(Instance world)
 	{
 		final StatSet params = world.getParameters();
@@ -414,47 +547,39 @@ public class ChamberOfDelusion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Schedules a task to transition the instance to a new room.<br>
+	 * It calculates the delay based on whether the current area is a boss room.<br>
+	 * The task sends an earthquake packet and waits before calling {@code changeRoom}.
+	 * @param world The {@code Instance} where the change will occur.
+	 * @param bossRoom A boolean indicating if the current room is a boss room.
+	 */
 	protected void scheduleRoomChange(Instance world, boolean bossRoom)
 	{
 		// Schedule next room change only if remaining time is enough
 		final long nextInterval = (bossRoom) ? 60000 : (ROOM_CHANGE_INTERVAL + getRandom(ROOM_CHANGE_RANDOM_TIME)) * 1000;
 		if (world.getRemainingTime() > nextInterval)
 		{
-			final ScheduledFuture<?> roomChangeTask = ThreadPool.schedule(() ->
-			{
-				try
-				{
-					// Send earthquake packet
-					for (Player player : world.getPlayers())
-					{
-						player.sendPacket(new Earthquake(player, 20, 10));
-					}
-					
-					// Wait for a while
-					Thread.sleep(5000);
-					
-					// Change room
-					changeRoom(world);
-				}
-				catch (Exception e)
-				{
-					LOGGER.log(Level.WARNING, "Error occurred in room change task: ", e);
-				}
-			}, nextInterval - 5000);
-			world.setParameter("roomChangeTask", roomChangeTask);
+			final StatSet params = new StatSet();
+			params.set("world", world);
+			startScriptTimer("ROOM_CHANGE_" + world.getId(), params, nextInterval - 5000, null, world.getFirstPlayer());
 		}
 	}
 	
+	/**
+	 * Stops the scheduled room change task for a specific instance.
+	 * @param world The {@code Instance} where the task should be stopped.
+	 */
 	protected void stopRoomChangeTask(Instance world)
 	{
-		final ScheduledFuture<?> task = world.getParameters().getObject("roomChangeTask", ScheduledFuture.class);
-		if (task != null)
-		{
-			task.cancel(true);
-			world.setParameter("roomChangeTask", null);
-		}
+		cancelScriptTimers("ROOM_CHANGE_" + world.getId());
 	}
 	
+	/**
+	 * This is the entry point for the {@code ChamberOfDelusion} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ChamberOfDelusion();

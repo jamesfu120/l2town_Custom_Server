@@ -22,7 +22,7 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerHasCastle.
+ * Condition checking whether the player owns the required castle.
  * @author MrPoke
  */
 public class ConditionPlayerHasCastle extends Condition
@@ -30,8 +30,8 @@ public class ConditionPlayerHasCastle extends Condition
 	private final int _castle;
 	
 	/**
-	 * Instantiates a new condition player has castle.
-	 * @param castle the castle
+	 * Creates a condition matching the given castle id.
+	 * @param castle The castle id, {@code -1} for any, or {@code 0} for none.
 	 */
 	public ConditionPlayerHasCastle(int castle)
 	{
@@ -39,8 +39,12 @@ public class ConditionPlayerHasCastle extends Condition
 	}
 	
 	/**
-	 * Test impl.
-	 * @return true, if successful
+	 * Checks whether the effector is a player whose clan owns the required castle.
+	 * @param effector The acting {@code Creature}.
+	 * @param effected The target {@code Creature}.
+	 * @param skill The {@code Skill} used.
+	 * @param item The {@code ItemTemplate} involved.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
 	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)

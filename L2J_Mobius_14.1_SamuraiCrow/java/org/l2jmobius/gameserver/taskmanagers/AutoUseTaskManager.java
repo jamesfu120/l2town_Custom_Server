@@ -34,6 +34,7 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AutoUseSettingsHolder;
 import org.l2jmobius.gameserver.entity.actor.instance.Guard;
 import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.entity.actor.transform.TransformTemplate;
@@ -57,20 +58,30 @@ import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.EffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.AttachSkillHolder;
+import org.l2jmobius.gameserver.mechanics.skill.replacement.SkillReplacementList;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Manages the background tasks for automatic item and skill usage.<br>
+ * This class handles the logic for players who have enabled auto-use features.<br>
+ * It ensures that items, skills, and buffs are triggered correctly based on configured settings.
  * @author Mobius
  */
 public class AutoUseTaskManager
 {
 	private static final Set<Set<Player>> POOLS = ConcurrentHashMap.newKeySet();
+	private static final Set<Player> AUTO_CASTING = ConcurrentHashMap.newKeySet();
+	private static final Set<Player> ADVANCING_PLAYERS = ConcurrentHashMap.newKeySet();
 	private static final int POOL_SIZE = 200;
 	private static final int TASK_DELAY = 300;
 	private static final int REUSE_MARGIN_TIME = 3;
 	
+	/**
+	 * Initializes a new instance of the {@code AutoUseTaskManager}.<br>
+	 * This constructor is used to set up the manager for handling auto-use tasks.
+	 */
 	protected AutoUseTaskManager()
 	{
 	}
@@ -94,7 +105,7 @@ public class AutoUseTaskManager
 			
 			for (Player player : _players)
 			{
-				if (player.getAutoUseSettings().isEmpty() || !player.isOnline() || (player.isInOfflineMode() && !player.isOfflinePlay()))
+				if (player.getAutoUseSettings().isEmpty() || !player.isOnline() || (player.getOfflineMode().isEnabled() && !player.getOfflineMode().isPlayRunning()))
 				{
 					stopAutoUseTask(player);
 					continue;
@@ -115,7 +126,8 @@ public class AutoUseTaskManager
 				
 				if (GeneralConfig.ENABLE_AUTO_ITEM && !isInPeaceZone)
 				{
-					ITEMS: for (Integer itemId : player.getAutoUseSettings().getAutoSupplyItems())
+					final AutoUseSettingsHolder autoUseSettings = player.getAutoUseSettings();
+					ITEMS: for (Integer itemId : autoUseSettings.getAutoSupplyItems())
 					{
 						if (player.isTeleporting())
 						{
@@ -125,13 +137,13 @@ public class AutoUseTaskManager
 						final Item item = player.getInventory().getItemByItemId(itemId.intValue());
 						if (item == null)
 						{
-							player.getAutoUseSettings().getAutoSupplyItems().remove(itemId);
+							autoUseSettings.getAutoSupplyItems().remove(itemId);
 							continue ITEMS;
 						}
 						
 						if (item.isOlyRestrictedItem() && player.isInOlympiadMode())
 						{
-							player.getAutoUseSettings().getAutoSupplyItems().remove(itemId);
+							autoUseSettings.getAutoSupplyItems().remove(itemId);
 							continue ITEMS;
 						}
 						
@@ -200,9 +212,10 @@ public class AutoUseTaskManager
 									}
 									
 									// Notify events.
-									if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_USE, item.getTemplate()))
+									final ItemTemplate itemTemplate = item.getTemplate();
+									if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_USE, itemTemplate))
 									{
-										EventDispatcher.getInstance().notifyEventAsync(new OnItemUse(player, item), item.getTemplate());
+										EventDispatcher.getInstance().notifyEventAsync(new OnItemUse(player, item), itemTemplate);
 									}
 								}
 							}
@@ -319,118 +332,142 @@ public class AutoUseTaskManager
 						continue;
 					}
 					
-					final int count = player.getAutoUseSettings().getAutoSkills().size();
-					SKILLS: for (int i = 0; i < count; i++)
+					// A cast completion advances the rotation on its own thread, so a pool pass never selects a second skill under it.
+					if (ADVANCING_PLAYERS.add(player))
 					{
-						// Already casting.
-						if (player.isCastingNow())
+						try
 						{
-							break SKILLS;
-						}
-						
-						// Player is teleporting.
-						if (player.isTeleporting())
-						{
-							break SKILLS;
-						}
-						
-						// Acquire next skill.
-						Playable pet = null;
-						final WorldObject target = player.getTarget();
-						final Integer skillId = player.getAutoUseSettings().getNextSkillId();
-						Skill skill = player.getKnownSkill(skillId);
-						if (skill == null)
-						{
-							if (player.hasServitors())
+							final int count = player.getAutoUseSettings().getAutoSkills().size();
+							SKILLS: for (int i = 0; i < count; i++)
 							{
-								SUMMON_SEARCH: for (Summon summon : player.getServitors().values())
+								// Already casting.
+								if (player.isCastingNow())
 								{
-									skill = summon.getKnownSkill(skillId.intValue());
-									if (skill == null)
-									{
-										skill = PetSkillData.getInstance().getKnownSkill(summon, skillId);
-									}
-									
-									if (skill != null)
-									{
-										pet = summon;
-										pet.setTarget(target);
-										break SUMMON_SEARCH;
-									}
-								}
-							}
-							
-							if ((skill == null) && player.hasPet())
-							{
-								pet = player.getPet();
-								skill = pet.getKnownSkill(skillId);
-								if (skill == null)
-								{
-									skill = PetSkillData.getInstance().getKnownSkill(pet.asSummon(), skillId);
-								}
-								
-								if (pet.isSkillDisabled(skill))
-								{
-									player.getAutoUseSettings().incrementSkillOrder();
 									break SKILLS;
 								}
-							}
-							
-							if (skill == null)
-							{
-								player.getAutoUseSettings().getAutoSkills().remove(skillId);
-								player.getAutoUseSettings().resetSkillOrder();
+								
+								// Player is teleporting.
+								if (player.isTeleporting())
+								{
+									break SKILLS;
+								}
+								
+								// Acquire next skill.
+								Playable pet = null;
+								final WorldObject target = player.getTarget();
+								final Integer skillId = player.getAutoUseSettings().getNextSkillId();
+								Skill skill = player.getKnownSkill(skillId);
+								if (skill == null)
+								{
+									if (player.hasServitors())
+									{
+										SUMMON_SEARCH: for (Summon summon : player.getServitors().values())
+										{
+											skill = summon.getKnownSkill(skillId.intValue());
+											if (skill == null)
+											{
+												skill = PetSkillData.getInstance().getKnownSkill(summon, skillId);
+											}
+											
+											if (skill != null)
+											{
+												pet = summon;
+												pet.setTarget(target);
+												break SUMMON_SEARCH;
+											}
+										}
+									}
+									
+									if ((skill == null) && player.hasPet())
+									{
+										pet = player.getPet();
+										skill = pet.getKnownSkill(skillId);
+										if (skill == null)
+										{
+											skill = PetSkillData.getInstance().getKnownSkill(pet.asSummon(), skillId);
+										}
+										
+										if (pet.isSkillDisabled(skill))
+										{
+											player.getAutoUseSettings().incrementSkillOrder();
+											break SKILLS;
+										}
+									}
+									
+									if (skill == null)
+									{
+										final AutoUseSettingsHolder autoUseSettings = player.getAutoUseSettings();
+										autoUseSettings.getAutoSkills().remove(skillId);
+										autoUseSettings.resetSkillOrder();
+										break SKILLS;
+									}
+								}
+								
+								// Casting on self stops movement.
+								if (target == player)
+								{
+									break SKILLS;
+								}
+								
+								// Check negative effect skill target.
+								if ((target == null) || target.asCreature().isDead())
+								{
+									// Remove queued skill.
+									if (player.getQueuedSkill() != null)
+									{
+										player.setQueuedSkill(null, null, false, false);
+									}
+									break SKILLS;
+								}
+								
+								// Peace zone and auto attackable checks.
+								if (target.isInsideZone(ZoneId.PEACE) || !target.isAutoAttackable(player))
+								{
+									break SKILLS;
+								}
+								
+								// Do not attack guards.
+								if (target instanceof Guard)
+								{
+									final int targetMode = player.getAutoPlaySettings().getNextTargetMode();
+									if ((targetMode != 3 /* NPC */) && (targetMode != 0 /* Any Target */))
+									{
+										break SKILLS;
+									}
+								}
+								
+								// Increment skill order.
+								player.getAutoUseSettings().incrementSkillOrder();
+								
+								// Skill use check, against the replacement useMagic will swap in when one is active, since that is the skill whose reuse and conditions apply.
+								final Playable caster = pet != null ? pet : player;
+								final SkillReplacementList replacementList = player.getSkillReplacementListIfPresent();
+								if (!canUseMagic(caster, target, ((pet != null) || (replacementList == null)) ? skill : replacementList.resolveSkill(skill)))
+								{
+									continue SKILLS;
+								}
+								
+								// Use the skill.
+								if (pet != null)
+								{
+									caster.useMagic(skill, null, true, false);
+									break SKILLS;
+								}
+								
+								// A player cast is marked so its completion continues the rotation without waiting for the next pass, unless it neither started nor queued.
+								AUTO_CASTING.add(player);
+								if (!player.useMagic(skill, null, true, false) && (player.getQueuedSkill() == null))
+								{
+									AUTO_CASTING.remove(player);
+								}
+								
 								break SKILLS;
 							}
 						}
-						
-						// Casting on self stops movement.
-						if (target == player)
+						finally
 						{
-							break SKILLS;
+							ADVANCING_PLAYERS.remove(player);
 						}
-						
-						// Check negative effect skill target.
-						if ((target == null) || target.asCreature().isDead())
-						{
-							// Remove queued skill.
-							if (player.getQueuedSkill() != null)
-							{
-								player.setQueuedSkill(null, null, false, false);
-							}
-							break SKILLS;
-						}
-						
-						// Peace zone and auto attackable checks.
-						if (target.isInsideZone(ZoneId.PEACE) || !target.isAutoAttackable(player))
-						{
-							break SKILLS;
-						}
-						
-						// Do not attack guards.
-						if (target instanceof Guard)
-						{
-							final int targetMode = player.getAutoPlaySettings().getNextTargetMode();
-							if ((targetMode != 3 /* NPC */) && (targetMode != 0 /* Any Target */))
-							{
-								break SKILLS;
-							}
-						}
-						
-						// Increment skill order.
-						player.getAutoUseSettings().incrementSkillOrder();
-						
-						// Skill use check.
-						final Playable caster = pet != null ? pet : player;
-						if (!canUseMagic(caster, target, skill))
-						{
-							continue SKILLS;
-						}
-						
-						// Use the skill.
-						caster.useMagic(skill, null, true, false);
-						
-						break SKILLS;
 					}
 					
 					ACTIONS: for (Integer actionId : player.getAutoUseSettings().getAutoActions())
@@ -631,6 +668,12 @@ public class AutoUseTaskManager
 		}
 	}
 	
+	/**
+	 * Starts the automatic item use task for a specific player.<br>
+	 * This method adds the {@code Player} to an existing pool or creates a new one.<br>
+	 * It schedules the task to run at a fixed rate using a thread pool.
+	 * @param player The {@code Player} for whom the auto-use task will be started.
+	 */
 	public synchronized void startAutoUseTask(Player player)
 	{
 		for (Set<Player> pool : POOLS)
@@ -656,10 +699,43 @@ public class AutoUseTaskManager
 		POOLS.add(pool);
 	}
 	
+	/**
+	 * Continues the auto-skill rotation as soon as a marked cast completes, or picks a new target when the cast finished off the current one.
+	 * @param player the player whose cast completed
+	 * @param aborted whether the cast was interrupted
+	 */
+	public void onAutoSkillCastFinished(Player player, boolean aborted)
+	{
+		// Only a marked cast continues the rotation, and an interrupted one is left to the next pass.
+		if (!AUTO_CASTING.remove(player) || aborted || !player.isAutoPlaying())
+		{
+			return;
+		}
+		
+		final WorldObject target = player.getTarget();
+		if ((target == null) || target.asCreature().isDead())
+		{
+			AutoPlayTaskManager.getInstance().pickNextTarget(player);
+		}
+		else
+		{
+			ThreadPool.execute(new AutoUse(Set.of(player)));
+		}
+	}
+	
+	/**
+	 * Stops the auto-use task for a specific player.<br>
+	 * This method resets the skill order in the {@code AutoUseSettingsHolder}.<br>
+	 * It also removes the {@code Player} from all active task pools.
+	 * @param player The {@code Player} whose auto-use task should be stopped.
+	 */
 	public void stopAutoUseTask(Player player)
 	{
-		player.getAutoUseSettings().resetSkillOrder();
-		if (player.getAutoUseSettings().isEmpty() || !player.isOnline() || (player.isInOfflineMode() && !player.isOfflinePlay()))
+		// A cast still in flight must not continue a rotation that was stopped.
+		AUTO_CASTING.remove(player);
+		final AutoUseSettingsHolder autoUseSettings = player.getAutoUseSettings();
+		autoUseSettings.resetSkillOrder();
+		if (autoUseSettings.isEmpty() || !player.isOnline() || (player.getOfflineMode().isEnabled() && !player.getOfflineMode().isPlayRunning()))
 		{
 			for (Set<Player> pool : POOLS)
 			{
@@ -671,66 +747,130 @@ public class AutoUseTaskManager
 		}
 	}
 	
+	/**
+	 * Adds a specific item to the auto-supply list for a player.<br>
+	 * This method also starts the auto-use task for the player.
+	 * @param player The {@code Player} who will receive the auto-supply item.
+	 * @param itemId The unique identifier of the item to add.
+	 */
 	public void addAutoSupplyItem(Player player, int itemId)
 	{
 		player.getAutoUseSettings().getAutoSupplyItems().add(itemId);
 		startAutoUseTask(player);
 	}
 	
+	/**
+	 * Removes a specific item from the player's auto-supply list.<br>
+	 * This method also stops the active auto-use task for the {@code Player}.
+	 * @param player The {@code Player} who owns the auto-supply settings.
+	 * @param itemId The unique identifier of the item to remove.
+	 */
 	public void removeAutoSupplyItem(Player player, int itemId)
 	{
 		player.getAutoUseSettings().getAutoSupplyItems().remove(itemId);
 		stopAutoUseTask(player);
 	}
 	
+	/**
+	 * Sets the specific item used for auto-potions for a player.<br>
+	 * This method updates the {@code AutoUseSettingsHolder} and starts the task.
+	 * @param player The {@code Player} instance to update.
+	 * @param itemId The unique identifier of the potion item.
+	 */
 	public void setAutoPotionItem(Player player, int itemId)
 	{
 		player.getAutoUseSettings().setAutoPotionItem(itemId);
 		startAutoUseTask(player);
 	}
 	
+	/**
+	 * Removes the auto-potion item from the player's settings.<br>
+	 * This method also stops the active auto-use task for the specified player.
+	 * @param player The {@code Player} whose auto-potion item will be removed.
+	 */
 	public void removeAutoPotionItem(Player player)
 	{
 		player.getAutoUseSettings().setAutoPotionItem(0);
 		stopAutoUseTask(player);
 	}
 	
+	/**
+	 * Adds a specific skill to the player's auto-buff list.<br>
+	 * This method also starts the auto-use task for the player.
+	 * @param player The {@code Player} object to modify.
+	 * @param skillId The unique identifier of the skill to add.
+	 */
 	public void addAutoBuff(Player player, int skillId)
 	{
 		player.getAutoUseSettings().getAutoBuffs().add(skillId);
 		startAutoUseTask(player);
 	}
 	
+	/**
+	 * Removes a specific buff from the player's auto-buff settings.<br>
+	 * This method also stops the active auto-use task for the player.
+	 * @param player The {@code Player} instance to modify.
+	 * @param skillId The unique identifier of the skill to remove.
+	 */
 	public void removeAutoBuff(Player player, int skillId)
 	{
 		player.getAutoUseSettings().getAutoBuffs().remove(skillId);
 		stopAutoUseTask(player);
 	}
 	
+	/**
+	 * Adds a specific skill to the player's auto-use list.<br>
+	 * This method also starts the auto-use task for the {@code Player}.
+	 * @param player The {@code Player} who will receive the new skill.
+	 * @param skillId The unique identifier of the skill to add.
+	 */
 	public void addAutoSkill(Player player, Integer skillId)
 	{
 		player.getAutoUseSettings().getAutoSkills().add(skillId);
 		startAutoUseTask(player);
 	}
 	
+	/**
+	 * Removes a specific skill from the player's auto-use settings.<br>
+	 * This method also stops the active auto-use task for the player.
+	 * @param player The {@code Player} whose skills are being modified.
+	 * @param skillId The unique identifier of the skill to remove.
+	 */
 	public void removeAutoSkill(Player player, Integer skillId)
 	{
 		player.getAutoUseSettings().getAutoSkills().remove(skillId);
 		stopAutoUseTask(player);
 	}
 	
+	/**
+	 * Adds a specific action to the player's auto-use settings.<br>
+	 * This method also starts the auto-use task for the player.
+	 * @param player The {@code Player} who will perform the action.
+	 * @param actionId The unique identifier for the action to add.
+	 */
 	public void addAutoAction(Player player, int actionId)
 	{
 		player.getAutoUseSettings().getAutoActions().add(actionId);
 		startAutoUseTask(player);
 	}
 	
+	/**
+	 * Removes a specific auto action from the player's settings.<br>
+	 * This method also stops the active auto use task for the player.
+	 * @param player The {@code Player} whose actions are being modified.
+	 * @param actionId The unique identifier of the action to remove.
+	 */
 	public void removeAutoAction(Player player, int actionId)
 	{
 		player.getAutoUseSettings().getAutoActions().remove(actionId);
 		stopAutoUseTask(player);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code AutoUseTaskManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.
+	 * @return The active {@code AutoUseTaskManager} instance.
+	 */
 	public static AutoUseTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

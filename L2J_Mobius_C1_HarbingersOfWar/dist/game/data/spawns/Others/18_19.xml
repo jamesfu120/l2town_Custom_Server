@@ -1,233 +1,827 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="18_19">
-		<npc id="20022" x="-50562" y="47171" z="-5400" heading="48125" respawnDelay="100" /> <!-- Misery Skeleton -->
-		<npc id="20022" x="-50408" y="47896" z="-5400" heading="26214" respawnDelay="100" /> <!-- Misery Skeleton -->
-		<npc id="20022" x="-49464" y="52667" z="-4888" heading="59783" respawnDelay="100" /> <!-- Misery Skeleton -->
-		<npc id="20022" x="-49359" y="53023" z="-4888" heading="8079" respawnDelay="100" /> <!-- Misery Skeleton -->
-		<npc id="20022" x="-49036" y="53726" z="-4888" heading="60498" respawnDelay="100" /> <!-- Misery Skeleton -->
-		<npc id="20022" x="-48681" y="53154" z="-4888" heading="14583" respawnDelay="100" /> <!-- Misery Skeleton -->
-		<npc id="20022" x="-48542" y="53715" z="-4888" heading="65378" respawnDelay="100" /> <!-- Misery Skeleton -->
-		<npc id="20031" x="-50853" y="45399" z="-5400" heading="47094" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-50832" y="44533" z="-5400" heading="41183" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-50584" y="44898" z="-5400" heading="48995" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-49943" y="43838" z="-5400" heading="6963" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-49530" y="43457" z="-5400" heading="16223" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-47391" y="43134" z="-5400" heading="59810" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-47349" y="43011" z="-5400" heading="8042" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-45264" y="44160" z="-5400" heading="52443" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-45076" y="43797" z="-5400" heading="7185" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-44450" y="44486" z="-5400" heading="11074" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-44015" y="44743" z="-5400" heading="11074" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20031" x="-44006" y="45532" z="-5400" heading="55634" respawnDelay="60" /> <!-- Omen Beast -->
-		<npc id="20034" x="-44662" y="63681" z="-3336" heading="35300" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-43546" y="63009" z="-3320" heading="15930" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-43503" y="62916" z="-3320" heading="55322" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-43431" y="63184" z="-3320" heading="26056" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-43111" y="63476" z="-3320" heading="54100" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-42207" y="63218" z="-3312" heading="11136" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-40767" y="63543" z="-3328" heading="41637" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-40513" y="65324" z="-3328" heading="0" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-40400" y="63037" z="-3328" heading="17389" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-40036" y="64951" z="-3328" heading="43912" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20034" x="-39873" y="64965" z="-3328" heading="27013" respawnDelay="20" /> <!-- Prowler -->
-		<npc id="20041" x="-50777" y="45264" z="-5400" heading="18473" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-50633" y="45215" z="-5400" heading="51518" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-50135" y="43953" z="-5400" heading="4835" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-49754" y="43594" z="-5400" heading="57567" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-49735" y="43457" z="-5400" heading="29157" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-49572" y="43929" z="-5400" heading="0" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-45798" y="43491" z="-5400" heading="26693" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-45503" y="43245" z="-5400" heading="832" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-45488" y="43454" z="-5400" heading="11404" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-45192" y="44029" z="-5400" heading="58793" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-44366" y="45486" z="-5400" heading="48528" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20041" x="-44187" y="45837" z="-5400" heading="34859" respawnDelay="60" /> <!-- Tainted Zombie -->
-		<npc id="20046" x="-49581" y="45076" z="-5400" heading="12892" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-49368" y="45532" z="-5400" heading="45947" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-49345" y="46012" z="-5400" heading="53499" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-49339" y="45338" z="-5400" heading="3852" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-47682" y="43292" z="-5400" heading="41297" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-47250" y="43940" z="-5400" heading="46394" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-47230" y="43197" z="-5400" heading="21219" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-47072" y="43982" z="-5400" heading="45301" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-45805" y="45600" z="-5400" heading="4554" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-45446" y="45966" z="-5400" heading="52895" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-45333" y="43272" z="-5400" heading="61259" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-45091" y="45701" z="-5400" heading="51670" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20046" x="-45087" y="45707" z="-5400" heading="18132" respawnDelay="60" /> <!-- Stink Zombie -->
-		<npc id="20048" x="-49872" y="44748" z="-5400" heading="45448" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-49335" y="45824" z="-5400" heading="14323" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-49267" y="46000" z="-5400" heading="2027" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-49180" y="45324" z="-5400" heading="61932" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-48186" y="46020" z="-5400" heading="36992" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-47978" y="44910" z="-5400" heading="58351" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-47466" y="45441" z="-5400" heading="8079" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-47410" y="43891" z="-5400" heading="40738" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-47406" y="42934" z="-5400" heading="17572" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-45890" y="45282" z="-5400" heading="60102" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-45794" y="45524" z="-5400" heading="39724" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20048" x="-45061" y="45509" z="-5400" heading="60102" respawnDelay="60" /> <!-- Lesser Succubus -->
-		<npc id="20052" x="-48003" y="44962" z="-5400" heading="53659" respawnDelay="60" /> <!-- Lesser Succubus Turen -->
-		<npc id="20052" x="-47851" y="47169" z="-5912" heading="21621" respawnDelay="60" /> <!-- Lesser Succubus Turen -->
-		<npc id="20052" x="-47566" y="49357" z="-5768" heading="19564" respawnDelay="60" /> <!-- Lesser Succubus Turen -->
-		<npc id="20052" x="-47557" y="48535" z="-5720" heading="34557" respawnDelay="60" /> <!-- Lesser Succubus Turen -->
-		<npc id="20052" x="-47318" y="47525" z="-5912" heading="13502" respawnDelay="60" /> <!-- Lesser Succubus Turen -->
-		<npc id="20052" x="-47136" y="49197" z="-5736" heading="25025" respawnDelay="60" /> <!-- Lesser Succubus Turen -->
-		<npc id="20052" x="-46817" y="45186" z="-5400" heading="4041" respawnDelay="60" /> <!-- Lesser Succubus Turen -->
-		<npc id="20057" x="-48102" y="45762" z="-5400" heading="17706" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-48040" y="50044" z="-5696" heading="33007" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-47867" y="47195" z="-5912" heading="11618" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-47631" y="50345" z="-5720" heading="17071" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-47603" y="48344" z="-5656" heading="36337" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-47452" y="47162" z="-5912" heading="16898" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-47302" y="47214" z="-5912" heading="13377" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-47135" y="50132" z="-5720" heading="15960" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-47109" y="50036" z="-5720" heading="41659" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20057" x="-47027" y="47142" z="-5912" heading="28759" respawnDelay="60" /> <!-- Lesser Succubus Tilfo -->
-		<npc id="20348" x="-50643" y="47820" z="-5400" heading="20311" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-50606" y="48893" z="-5912" heading="56048" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-50551" y="49242" z="-5912" heading="10128" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-50355" y="49590" z="-5912" heading="50438" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-50306" y="49464" z="-5912" heading="43885" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-49284" y="52448" z="-4888" heading="16812" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-45665" y="52371" z="-4888" heading="39085" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-45522" y="52186" z="-4888" heading="48458" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-44630" y="49452" z="-5912" heading="18986" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-44551" y="49919" z="-5912" heading="19377" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-44416" y="49866" z="-5912" heading="15590" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-44350" y="47577" z="-5400" heading="41203" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20348" x="-44231" y="49505" z="-5912" heading="29453" respawnDelay="60" /> <!-- Cave Spider -->
-		<npc id="20349" x="-50404" y="54033" z="-4888" heading="19689" respawnDelay="60" /> <!-- Cave Bat -->
-		<npc id="20349" x="-50345" y="53863" z="-4888" heading="48784" respawnDelay="60" /> <!-- Cave Bat -->
-		<npc id="20349" x="-48976" y="52524" z="-4888" heading="21857" respawnDelay="60" /> <!-- Cave Bat -->
-		<npc id="20349" x="-45535" y="53656" z="-4888" heading="27221" respawnDelay="60" /> <!-- Cave Bat -->
-		<npc id="20349" x="-45327" y="53627" z="-4888" heading="17740" respawnDelay="60" /> <!-- Cave Bat -->
-		<npc id="20349" x="-44116" y="53680" z="-4888" heading="3580" respawnDelay="60" /> <!-- Cave Bat -->
-		<npc id="20349" x="-43728" y="53216" z="-4888" heading="48207" respawnDelay="60" /> <!-- Cave Bat -->
-		<npc id="20350" x="-50731" y="45118" z="-5400" heading="27324" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-50579" y="49235" z="-5912" heading="28069" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-50578" y="45095" z="-5400" heading="59546" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-50393" y="45464" z="-5400" heading="14856" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-50012" y="49087" z="-5912" heading="13263" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-49812" y="43028" z="-5400" heading="56324" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-45147" y="43512" z="-5400" heading="22810" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-44631" y="49272" z="-5912" heading="9534" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-44353" y="49281" z="-5912" heading="7819" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-44309" y="44677" z="-5400" heading="31974" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-44301" y="44506" z="-5400" heading="54958" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20350" x="-43861" y="45204" z="-5400" heading="25571" respawnDelay="60" /> <!-- Cave Fang Spider -->
-		<npc id="20379" x="-42315" y="60392" z="-3304" heading="48878" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-41719" y="60012" z="-3288" heading="28179" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-41379" y="59550" z="-3288" heading="24575" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-41037" y="59438" z="-3272" heading="14932" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-40804" y="58590" z="-3280" heading="53122" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-40441" y="58930" z="-3304" heading="63746" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-39700" y="58734" z="-3312" heading="8385" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-39357" y="58518" z="-3312" heading="4196" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-37242" y="55035" z="-3048" heading="59479" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-36358" y="61220" z="-3360" heading="26517" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-36061" y="53723" z="-3232" heading="20937" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-35951" y="58936" z="-3368" heading="20533" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-35873" y="61583" z="-3376" heading="27274" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-35781" y="53711" z="-3240" heading="29608" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-35515" y="64529" z="-3368" heading="30681" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-35187" y="64193" z="-3400" heading="306" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-33942" y="56007" z="-3384" heading="45969" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-33881" y="64436" z="-3496" heading="5760" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-33689" y="54728" z="-3408" heading="55892" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20379" x="-33637" y="59712" z="-3416" heading="53071" respawnDelay="16" /> <!-- Stone Soldier -->
-		<npc id="20380" x="-44740" y="63321" z="-3344" heading="16522" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-44397" y="63440" z="-3336" heading="1756" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-43606" y="62267" z="-3280" heading="14830" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-43203" y="64879" z="-3304" heading="48331" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-43200" y="62987" z="-3320" heading="0" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-42645" y="63840" z="-3312" heading="55087" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-40300" y="64836" z="-3320" heading="15966" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-40215" y="64309" z="-3328" heading="65262" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-40158" y="64946" z="-3328" heading="204" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-39738" y="65283" z="-3320" heading="26952" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-38933" y="63015" z="-3328" heading="5566" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-36564" y="63285" z="-3352" heading="19343" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-36284" y="64485" z="-3344" heading="8481" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-34550" y="64253" z="-3448" heading="9362" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20380" x="-33323" y="62593" z="-3488" heading="20533" respawnDelay="20" /> <!-- Stone Guardian -->
-		<npc id="20381" x="-49462" y="54706" z="-4888" heading="32024" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20381" x="-48678" y="56344" z="-4888" heading="13822" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20381" x="-48612" y="55014" z="-4888" heading="17127" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20381" x="-47689" y="57275" z="-4376" heading="35768" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20381" x="-47492" y="57927" z="-4376" heading="11547" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20381" x="-47463" y="57535" z="-4376" heading="34301" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20381" x="-47361" y="54854" z="-4888" heading="35836" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20381" x="-46159" y="54696" z="-4888" heading="56060" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20381" x="-46132" y="55182" z="-4888" heading="42806" respawnDelay="60" /> <!-- Vaiss Orc -->
-		<npc id="20382" x="-49077" y="55089" z="-4888" heading="7651" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-48917" y="54939" z="-4888" heading="44999" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-48869" y="56340" z="-4888" heading="13023" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-48844" y="56674" z="-4888" heading="18664" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-48328" y="55063" z="-4888" heading="55434" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-47484" y="57856" z="-4376" heading="18193" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-47050" y="54928" z="-4888" heading="16809" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-46644" y="57830" z="-4376" heading="64168" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-46244" y="54410" z="-4888" heading="42041" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20382" x="-45634" y="54966" z="-4888" heading="7152" respawnDelay="60" /> <!-- Vaiss Orc Warrior Leader -->
-		<npc id="20392" x="-42997" y="60854" z="-3280" heading="54587" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-42490" y="60905" z="-3304" heading="28622" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-42258" y="60032" z="-3304" heading="47032" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-40795" y="62548" z="-3328" heading="50489" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-40721" y="60162" z="-3256" heading="7745" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-40700" y="61044" z="-3256" heading="21326" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-39826" y="57193" z="-3216" heading="0" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-39786" y="57735" z="-3200" heading="24265" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-39188" y="58987" z="-3312" heading="8272" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-38930" y="57925" z="-3336" heading="17706" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-36555" y="64386" z="-3336" heading="41584" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-36359" y="63660" z="-3368" heading="16066" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-36271" y="61578" z="-3368" heading="28784" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-35826" y="64240" z="-3376" heading="26325" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-35000" y="65142" z="-3408" heading="18784" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-34865" y="63235" z="-3416" heading="11171" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-34739" y="57905" z="-3376" heading="46929" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-34245" y="60588" z="-3416" heading="55286" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-34193" y="57554" z="-3400" heading="62867" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20392" x="-33549" y="59738" z="-3416" heading="43408" respawnDelay="16" /> <!-- Redeye Bat -->
-		<npc id="20433" x="-37830" y="54467" z="-3280" heading="41744" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-37496" y="54211" z="-3256" heading="18372" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-37320" y="55206" z="-2968" heading="56231" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-36836" y="53525" z="-3248" heading="39404" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-36389" y="54160" z="-3296" heading="58351" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-36321" y="53653" z="-3240" heading="40500" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-35181" y="56710" z="-3360" heading="45269" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-34090" y="54687" z="-3392" heading="24183" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20455" x="-46345" y="52876" z="-4888" heading="45096" respawnDelay="60" /> <!-- Doom Soldier -->
-		<npc id="20455" x="-46018" y="51979" z="-4888" heading="61437" respawnDelay="60" /> <!-- Doom Soldier -->
-		<npc id="20455" x="-45898" y="53007" z="-4888" heading="32410" respawnDelay="60" /> <!-- Doom Soldier -->
-		<npc id="20455" x="-45623" y="52499" z="-4888" heading="28857" respawnDelay="60" /> <!-- Doom Soldier -->
-		<npc id="20455" x="-45482" y="53615" z="-4888" heading="35900" respawnDelay="60" /> <!-- Doom Soldier -->
-		<npc id="20455" x="-45301" y="53581" z="-4888" heading="61831" respawnDelay="60" /> <!-- Doom Soldier -->
-		<npc id="20455" x="-44471" y="47917" z="-5400" heading="17071" respawnDelay="60" /> <!-- Doom Soldier -->
-		<npc id="20455" x="-44279" y="47466" z="-5400" heading="46559" respawnDelay="60" /> <!-- Doom Soldier -->
-		<npc id="20517" x="-50865" y="53875" z="-4888" heading="62580" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-50764" y="53644" z="-4888" heading="59250" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-50699" y="53087" z="-4888" heading="43414" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-50444" y="53175" z="-4888" heading="39441" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-49501" y="55345" z="-4888" heading="0" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-49107" y="55222" z="-4888" heading="6286" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-48922" y="56275" z="-4888" heading="52962" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-46962" y="54575" z="-4888" heading="28710" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-46619" y="54551" z="-4888" heading="3206" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-46016" y="54668" z="-4888" heading="30693" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-44487" y="53638" z="-4888" heading="48129" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-44141" y="53763" z="-4888" heading="56117" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-43815" y="53760" z="-4888" heading="0" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20517" x="-43701" y="53389" z="-4888" heading="0" respawnDelay="60" /> <!-- Skeleton Hunter -->
-		<npc id="20518" x="-50632" y="53187" z="-4888" heading="0" respawnDelay="60" /> <!-- Skeleton Hunter Archer -->
-		<npc id="20518" x="-48633" y="53323" z="-4888" heading="44527" respawnDelay="60" /> <!-- Skeleton Hunter Archer -->
-		<npc id="20518" x="-48409" y="56061" z="-4888" heading="33008" respawnDelay="60" /> <!-- Skeleton Hunter Archer -->
-		<npc id="20518" x="-46479" y="52713" z="-4888" heading="22753" respawnDelay="60" /> <!-- Skeleton Hunter Archer -->
-		<npc id="20518" x="-46363" y="54859" z="-4888" heading="6506" respawnDelay="60" /> <!-- Skeleton Hunter Archer -->
-		<npc id="20518" x="-43872" y="53230" z="-4888" heading="2111" respawnDelay="60" /> <!-- Skeleton Hunter Archer -->
-		<npc id="27022" x="-47938" y="49195" z="-5720" heading="25025" respawnDelay="50" /> <!-- Merkenis -->
-		<npc id="27036" x="-50872" y="40816" z="-3320" heading="47836" respawnDelay="480" /> <!-- Calpico -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren_t18_19_001">
+		<territories>
+			<territory name="oren_t18_19_001" minZ="-3448" maxZ="-2948">
+				<node x="-35896" y="33844" />
+				<node x="-32948" y="34232" />
+				<node x="-32964" y="38528" />
+				<node x="-38212" y="38616" />
+				<node x="-39408" y="34860" />
+			</territory>
+		</territories>
+		<npc id="20385" count="3" respawnTime="15sec" /> <!-- Balor Orc Archer -->
+		<npc id="20328" count="5" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20386" count="4" respawnTime="15sec" /> <!-- Balor Orc Fighter -->
+		<npc id="20321" count="4" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t18_19_002">
+		<territories>
+			<territory name="oren_t18_19_002" minZ="-3340" maxZ="-2690">
+				<node x="-40552" y="35020" />
+				<node x="-39712" y="35000" />
+				<node x="-38524" y="38596" />
+				<node x="-42984" y="40240" />
+				<node x="-45592" y="40036" />
+				<node x="-46472" y="38704" />
+			</territory>
+		</territories>
+		<npc id="20385" count="3" respawnTime="15sec" /> <!-- Balor Orc Archer -->
+		<npc id="20328" count="5" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20386" count="4" respawnTime="15sec" /> <!-- Balor Orc Fighter -->
+		<npc id="20321" count="4" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t18_19_003">
+		<territories>
+			<territory name="oren_t18_19_003" minZ="-3436" maxZ="-3036">
+				<node x="-45652" y="40168" />
+				<node x="-42276" y="40152" />
+				<node x="-41176" y="41944" />
+				<node x="-42536" y="42524" />
+				<node x="-46340" y="42324" />
+				<node x="-47364" y="41536" />
+			</territory>
+		</territories>
+		<npc id="20385" count="2" respawnTime="15sec" /> <!-- Balor Orc Archer -->
+		<npc id="20328" count="2" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20386" count="2" respawnTime="15sec" /> <!-- Balor Orc Fighter -->
+		<npc id="20321" count="2" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t18_19_004">
+		<territories>
+			<territory name="oren_t18_19_004" minZ="-3540" maxZ="-3140">
+				<node x="-52404" y="40168" />
+				<node x="-48800" y="40288" />
+				<node x="-47116" y="42160" />
+				<node x="-53096" y="42132" />
+			</territory>
+		</territories>
+		<npc id="20385" count="2" respawnTime="15sec" /> <!-- Balor Orc Archer -->
+		<npc id="20328" count="2" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20386" count="2" respawnTime="15sec" /> <!-- Balor Orc Fighter -->
+		<npc id="20321" count="2" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t18_19_005">
+		<territories>
+			<territory name="oren_t18_19_005" minZ="-3416" maxZ="-3016">
+				<node x="-38300" y="38744" />
+				<node x="-33084" y="38684" />
+				<node x="-33092" y="42820" />
+				<node x="-34692" y="43844" />
+				<node x="-39116" y="43656" />
+				<node x="-39448" y="39592" />
+			</territory>
+		</territories>
+		<npc id="20385" count="3" respawnTime="15sec" /> <!-- Balor Orc Archer -->
+		<npc id="20386" count="4" respawnTime="15sec" /> <!-- Balor Orc Fighter -->
+		<npc id="20321" count="5" respawnTime="15sec" /> <!-- Goblin Thief -->
+		<npc id="20388" count="4" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+	</spawn>
+	<spawn name="oren_t18_19_006">
+		<territories>
+			<territory name="oren_t18_19_006" minZ="-3396" maxZ="-2946">
+				<node x="-41064" y="42064" />
+				<node x="-39836" y="42340" />
+				<node x="-38524" y="46708" />
+				<node x="-39104" y="48960" />
+				<node x="-40072" y="49736" />
+				<node x="-42892" y="49684" />
+				<node x="-42740" y="42924" />
+			</territory>
+		</territories>
+		<npc id="20388" count="5" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+		<npc id="20387" count="5" respawnTime="15sec" /> <!-- Balor Orc Fighter Leader -->
+		<npc id="20433" count="6" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_007">
+		<territories>
+			<territory name="oren_t18_19_007" minZ="-3400" maxZ="-3000">
+				<node x="-42832" y="49808" />
+				<node x="-38936" y="49788" />
+				<node x="-37404" y="50760" />
+				<node x="-41016" y="56260" />
+				<node x="-43036" y="55432" />
+			</territory>
+		</territories>
+		<npc id="20388" count="6" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+		<npc id="20387" count="5" respawnTime="15sec" /> <!-- Balor Orc Fighter Leader -->
+		<npc id="20433" count="6" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_008">
+		<territories>
+			<territory name="oren_t18_19_008" minZ="-3396" maxZ="-2996">
+				<node x="-43052" y="55428" />
+				<node x="-40976" y="56256" />
+				<node x="-42112" y="58800" />
+				<node x="-43324" y="59540" />
+				<node x="-44980" y="58296" />
+				<node x="-44624" y="56028" />
+			</territory>
+		</territories>
+		<npc id="20387" count="3" respawnTime="15sec" /> <!-- Balor Orc Fighter Leader -->
+		<npc id="20433" count="2" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="3" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_009">
+		<territories>
+			<territory name="oren_t18_19_009" minZ="-3672" maxZ="-3122">
+				<node x="-39716" y="57220" />
+				<node x="-33032" y="56340" />
+				<node x="-33084" y="65188" />
+				<node x="-45280" y="65292" />
+			</territory>
+		</territories>
+		<npc id="20400" count="7" respawnTime="15sec" /> <!-- Blood Fungus -->
+		<npc id="20433" count="7" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="7" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_010">
+		<territories>
+			<territory name="oren_t18_19_010" minZ="-3500" maxZ="-3000">
+				<node x="-37440" y="50772" />
+				<node x="-33072" y="52340" />
+				<node x="-33072" y="56232" />
+				<node x="-39740" y="57200" />
+				<node x="-40752" y="55912" />
+			</territory>
+		</territories>
+		<npc id="20388" count="10" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+		<npc id="20387" count="10" respawnTime="15sec" /> <!-- Balor Orc Fighter Leader -->
+		<npc id="20433" count="10" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_011">
+		<territories>
+			<territory name="oren_t18_19_011" minZ="-3452" maxZ="-3052">
+				<node x="-47084" y="61156" />
+				<node x="-43280" y="62012" />
+				<node x="-44472" y="63900" />
+				<node x="-47184" y="62408" />
+			</territory>
+		</territories>
+		<npc id="20433" count="2" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="2" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_012">
+		<territories>
+			<territory name="oren_t18_19_012" minZ="-3424" maxZ="-3024">
+				<node x="-53036" y="57652" />
+				<node x="-47796" y="59636" />
+				<node x="-48972" y="61308" />
+				<node x="-52576" y="60624" />
+			</territory>
+		</territories>
+		<npc id="20433" count="4" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="4" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_013">
+		<territories>
+			<territory name="oren_t18_19_013" minZ="-3436" maxZ="-3036">
+				<node x="-52492" y="63556" />
+				<node x="-48972" y="62272" />
+				<node x="-47348" y="64648" />
+				<node x="-47576" y="65324" />
+				<node x="-52548" y="65296" />
+			</territory>
+		</territories>
+		<npc id="20433" count="4" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="4" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_014">
+		<territories>
+			<territory name="oren_t18_19_014" minZ="-3480" maxZ="-3280">
+				<node x="-59388" y="62596" />
+				<node x="-52996" y="59008" />
+				<node x="-52616" y="65264" />
+				<node x="-59492" y="65192" />
+			</territory>
+		</territories>
+		<npc id="20433" count="6" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="6" respawnTime="15sec" /> <!-- Stone Soldier -->
+		<npc id="20392" count="6" respawnTime="15sec" /> <!-- Redeye Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_015">
+		<territories>
+			<territory name="oren_t18_19_015" minZ="-3580" maxZ="-3080">
+				<node x="-57700" y="56848" />
+				<node x="-56676" y="56360" />
+				<node x="-55636" y="60372" />
+				<node x="-59704" y="62728" />
+				<node x="-60572" y="61964" />
+				<node x="-60956" y="61076" />
+				<node x="-60588" y="59536" />
+			</territory>
+		</territories>
+		<npc id="20433" count="4" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="4" respawnTime="15sec" /> <!-- Stone Soldier -->
+		<npc id="20392" count="4" respawnTime="15sec" /> <!-- Redeye Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_016">
+		<territories>
+			<territory name="oren_t18_19_016" minZ="-3520" maxZ="-2870">
+				<node x="-52896" y="49660" />
+				<node x="-51784" y="48276" />
+				<node x="-51804" y="56276" />
+				<node x="-55960" y="56516" />
+			</territory>
+		</territories>
+		<npc id="20433" count="4" respawnTime="15sec" /> <!-- Festering Bat -->
+		<npc id="20379" count="4" respawnTime="15sec" /> <!-- Stone Soldier -->
+		<npc id="20392" count="4" respawnTime="15sec" /> <!-- Redeye Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_017">
+		<territories>
+			<territory name="oren_t18_19_017" minZ="-3392" maxZ="-3092">
+				<node x="-35608" y="34800" />
+				<node x="-34012" y="34336" />
+				<node x="-33592" y="36252" />
+				<node x="-34176" y="37932" />
+			</territory>
+		</territories>
+		<npc id="20388" count="2" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+	</spawn>
+	<spawn name="oren_t18_19_018">
+		<territories>
+			<territory name="oren_t18_19_018" minZ="-3196" maxZ="-2696">
+				<node x="-43768" y="37492" />
+				<node x="-40064" y="35568" />
+				<node x="-39692" y="37304" />
+				<node x="-42232" y="38456" />
+			</territory>
+		</territories>
+		<npc id="20388" count="2" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+	</spawn>
+	<spawn name="oren_t18_19_019">
+		<territories>
+			<territory name="oren_t18_19_019" minZ="-3352" maxZ="-3102">
+				<node x="-44944" y="40744" />
+				<node x="-42608" y="40596" />
+				<node x="-42468" y="41840" />
+				<node x="-45168" y="41752" />
+			</territory>
+		</territories>
+		<npc id="20388" count="1" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+	</spawn>
+	<spawn name="oren_t18_19_020">
+		<territories>
+			<territory name="oren_t18_19_020" minZ="-3544" maxZ="-3144">
+				<node x="-52036" y="40500" />
+				<node x="-49448" y="40668" />
+				<node x="-49236" y="41812" />
+				<node x="-52152" y="41640" />
+			</territory>
+		</territories>
+		<npc id="20388" count="1" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+	</spawn>
+	<spawn name="oren_t18_19_021">
+		<territories>
+			<territory name="oren_t18_19_021" minZ="-3468" maxZ="-3168">
+				<node x="-37432" y="41468" />
+				<node x="-34400" y="40156" />
+				<node x="-33632" y="41952" />
+				<node x="-35396" y="42932" />
+				<node x="-37652" y="42804" />
+			</territory>
+		</territories>
+		<npc id="20388" count="1" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+		<npc id="20433" count="2" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_022">
+		<territories>
+			<territory name="oren_t18_19_022" minZ="-3420" maxZ="-3220">
+				<node x="-38844" y="39900" />
+				<node x="-35844" y="39048" />
+				<node x="-34912" y="39936" />
+				<node x="-37892" y="41044" />
+			</territory>
+		</territories>
+		<npc id="20388" count="1" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+	</spawn>
+	<spawn name="oren_t18_19_023">
+		<territories>
+			<territory name="oren_t18_19_023" minZ="-3380" maxZ="-3080">
+				<node x="-41928" y="45036" />
+				<node x="-40500" y="44148" />
+				<node x="-39624" y="46576" />
+				<node x="-40360" y="48888" />
+				<node x="-42108" y="47740" />
+			</territory>
+		</territories>
+		<npc id="20433" count="2" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_024">
+		<territories>
+			<territory name="oren_t18_19_024" minZ="-3360" maxZ="-2960">
+				<node x="-42096" y="52844" />
+				<node x="-39532" y="52248" />
+				<node x="-40252" y="54340" />
+				<node x="-41652" y="55336" />
+			</territory>
+		</territories>
+		<npc id="20433" count="2" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_025">
+		<territories>
+			<territory name="oren_t18_19_025" minZ="-3476" maxZ="-3176">
+				<node x="-39284" y="58620" />
+				<node x="-35092" y="57148" />
+				<node x="-34016" y="59616" />
+				<node x="-35564" y="60828" />
+			</territory>
+		</territories>
+		<npc id="20379" count="3" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_026">
+		<territories>
+			<territory name="oren_t18_19_026" minZ="-3556" maxZ="-3156">
+				<node x="-36508" y="62100" />
+				<node x="-34312" y="61500" />
+				<node x="-33524" y="63580" />
+				<node x="-35492" y="64896" />
+				<node x="-37768" y="64560" />
+			</territory>
+		</territories>
+		<npc id="20379" count="2" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_027">
+		<territories>
+			<territory name="oren_t18_19_027" minZ="-3408" maxZ="-3008">
+				<node x="-55900" y="61900" />
+				<node x="-53736" y="60380" />
+				<node x="-53588" y="63196" />
+				<node x="-54844" y="64472" />
+			</territory>
+		</territories>
+		<npc id="20379" count="2" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_028">
+		<territories>
+			<territory name="oren_t18_19_028" minZ="-3452" maxZ="-3252">
+				<node x="-59388" y="61512" />
+				<node x="-58580" y="60360" />
+				<node x="-56752" y="62868" />
+				<node x="-56512" y="64692" />
+				<node x="-58064" y="64808" />
+			</territory>
+		</territories>
+		<npc id="20392" count="3" respawnTime="15sec" /> <!-- Redeye Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_029">
+		<territories>
+			<territory name="oren_t18_19_029" minZ="-3392" maxZ="-2992">
+				<node x="-59000" y="58600" />
+				<node x="-56704" y="57780" />
+				<node x="-56132" y="60156" />
+				<node x="-57752" y="60676" />
+			</territory>
+		</territories>
+		<npc id="20379" count="2" respawnTime="15sec" /> <!-- Stone Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_001">
+		<npc id="20381" x="-47668" y="57248" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-46516" y="57248" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-47452" y="57440" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-47104" y="57264" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-46800" y="57416" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-47696" y="57632" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-47104" y="57600" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-46528" y="57600" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-47440" y="57760" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-46784" y="57744" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-47712" y="57920" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-47104" y="57904" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-46496" y="57920" z="-4384" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_002">
+		<npc id="20517" x="-45664" y="57184" z="-4390" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-45680" y="57536" z="-4390" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_003">
+		<npc id="20517" x="-48864" y="57744" z="-4386" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_004">
+		<npc id="20517" x="-49600" y="57248" z="-4386" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-49584" y="57552" z="-4386" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_005">
+		<npc id="20381" x="-46256" y="55296" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-45776" y="55312" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-45328" y="55312" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-46096" y="55072" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-45600" y="55088" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-46284" y="54836" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-45344" y="54872" z="-4902" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-46028" y="54576" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-45540" y="54644" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-45328" y="54436" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-45804" y="54424" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-46252" y="54428" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_006">
+		<npc id="20517" x="-47488" y="54400" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-47504" y="54848" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-47044" y="54400" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-47044" y="54928" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-46720" y="54496" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-46704" y="54816" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_007">
+		<npc id="20517" x="-49952" y="54528" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-49632" y="54528" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-49264" y="54528" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-49840" y="54836" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-49424" y="54832" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-49888" y="55200" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-49552" y="55200" z="-4902" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-49200" y="55232" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_008">
+		<npc id="20381" x="-48848" y="54608" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-48416" y="54592" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-48064" y="54768" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-48688" y="54928" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-48864" y="55216" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-48576" y="55424" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-48032" y="55180" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-48128" y="55536" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-48800" y="55664" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-48320" y="55808" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-48176" y="56064" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-48128" y="56464" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-48304" y="56704" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+		<npc id="20382" x="-48560" y="56528" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc Warrior Leader -->
+		<npc id="20517" x="-48848" y="56704" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter -->
+		<npc id="20518" x="-48912" y="56304" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Skeleton Hunter Archer -->
+		<npc id="20381" x="-48816" y="55920" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Vaiss Orc -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_009">
+		<npc id="20349" x="-44416" y="53120" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-43984" y="53104" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-43568" y="53112" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-44304" y="53312" z="-4902" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-43792" y="53328" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-44496" y="53552" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-43568" y="53592" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-44304" y="53744" z="-4902" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-43760" y="53768" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-44496" y="53968" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-44152" y="54056" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-43724" y="54044" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_010">
+		<npc id="20349" x="-46208" y="52000" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-45676" y="51992" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-45984" y="52224" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-45392" y="52196" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-46176" y="52608" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-45376" y="52528" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-45952" y="52880" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-45440" y="52928" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-46192" y="53136" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-45712" y="53184" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-46048" y="53424" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-45472" y="53488" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-45856" y="53696" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-45456" y="53808" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_011">
+		<npc id="20349" x="-46944" y="52784" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-46544" y="52816" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-46864" y="53128" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-46992" y="53488" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-46612" y="53536" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_012">
+		<npc id="20349" x="-51088" y="53136" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-50720" y="53136" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-50256" y="53152" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-50912" y="53424" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-50336" y="53440" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-51068" y="53704" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-50624" y="53856" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-50160" y="53728" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-50176" y="54032" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-50848" y="54064" z="-4902" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_013">
+		<npc id="20349" x="-49040" y="52112" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-48624" y="52272" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-48864" y="52560" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-48592" y="52848" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-49008" y="52992" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-48736" y="53248" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-49008" y="53468" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-48592" y="53684" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_014">
+		<npc id="20349" x="-49648" y="52112" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-49392" y="52368" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-49680" y="52688" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20349" x="-49472" y="52992" z="-4896" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_015">
+		<npc id="20349" x="-44320" y="51664" z="-5158" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-44336" y="51920" z="-5154" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_016">
+		<npc id="20349" x="-50464" y="51680" z="-5158" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Bat -->
+		<npc id="20022" x="-50464" y="51968" z="-5158" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_017">
+		<npc id="20022" x="-44316" y="49952" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-44320" y="49660" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20022" x="-44320" y="48992" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-44320" y="48696" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20022" x="-44320" y="48476" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-44320" y="48236" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20022" x="-44320" y="49256" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-44320" y="49456" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_018">
+		<npc id="20348" x="-44464" y="47856" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-44240" y="47856" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-44320" y="47664" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-44468" y="47472" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-44208" y="47472" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-44352" y="47312" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_019">
+		<npc id="20022" x="-50455" y="49940" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-50459" y="49648" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20022" x="-50459" y="48980" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-50459" y="48684" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20022" x="-50459" y="48464" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-50459" y="48224" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20022" x="-50459" y="49244" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Misery Skeleton -->
+		<npc id="20455" x="-50459" y="49444" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_020">
+		<npc id="20348" x="-50581" y="47892" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-50357" y="47892" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-50437" y="47700" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-50585" y="47508" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-50325" y="47508" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20348" x="-50469" y="47348" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_021">
+		<npc id="20455" x="-44758" y="48925" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20348" x="-44344" y="48928" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20350" x="-43920" y="48912" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20455" x="-44608" y="49176" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20348" x="-44112" y="49168" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20350" x="-44746" y="49458" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20455" x="-44282" y="49430" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20348" x="-43854" y="49470" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20350" x="-44608" y="49632" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20455" x="-44090" y="49666" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20348" x="-44734" y="49936" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20350" x="-44298" y="49917" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20455" x="-43920" y="49920" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_022">
+		<npc id="20031" x="-45456" y="49168" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-45232" y="49152" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-45488" y="49408" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-45232" y="49392" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-45488" y="49664" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-45232" y="49664" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_023">
+		<npc id="20455" x="-50956" y="48917" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20348" x="-50542" y="48920" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20350" x="-50118" y="48904" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20455" x="-50806" y="49168" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20348" x="-50310" y="49160" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20350" x="-50944" y="49450" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20455" x="-50480" y="49422" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20348" x="-50052" y="49462" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20350" x="-50806" y="49624" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20455" x="-50288" y="49658" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+		<npc id="20348" x="-50933" y="49928" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Spider -->
+		<npc id="20350" x="-50496" y="49909" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20455" x="-50118" y="49912" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Doom Soldier -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_024">
+		<npc id="20031" x="-49542" y="49163" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-49318" y="49147" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-49574" y="49403" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-49318" y="49387" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-49574" y="49659" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20031" x="-49318" y="49659" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_025">
+		<npc id="20350" x="-44544" y="44416" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-44160" y="44400" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-43728" y="44400" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-44336" y="44656" z="-5414" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-43872" y="44672" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-44544" y="44912" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-43776" y="44992" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-44352" y="45136" z="-5410" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-43904" y="45216" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-44528" y="45376" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-44160" y="45472" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-43712" y="45488" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-43904" y="45760" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-44464" y="45744" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_026">
+		<npc id="20350" x="-45584" y="45312" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-45232" y="45312" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-45392" y="45552" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-45040" y="45552" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-45584" y="45792" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-45248" y="45776" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-45084" y="45972" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-45568" y="46160" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-45184" y="46240" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-45488" y="46416" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_027">
+		<npc id="20350" x="-46000" y="45344" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-45824" y="45520" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-45952" y="45808" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-45856" y="46128" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_028">
+		<npc id="20350" x="-51120" y="44288" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-50868" y="44488" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-50544" y="44304" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-50352" y="44640" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-50448" y="45040" z="-5414" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-50872" y="44964" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-50352" y="45360" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-50704" y="45288" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-50552" y="45600" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-51024" y="45552" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-51040" y="45264" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-51088" y="44720" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_029">
+		<npc id="20350" x="-49756" y="44672" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-49376" y="44704" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-48912" y="44688" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-49600" y="44912" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-49824" y="45152" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-49328" y="45136" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-48912" y="45104" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-49600" y="45328" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-49808" y="45536" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-49280" y="45584" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-49040" y="45376" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_030">
+		<npc id="20350" x="-49808" y="45840" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-49696" y="46112" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+		<npc id="20041" x="-49520" y="45904" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20350" x="-49184" y="45856" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Cave Fang Spider -->
+		<npc id="20031" x="-49264" y="46112" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Omen Beast -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_031">
+		<npc id="20041" x="-48128" y="44944" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-48144" y="45248" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-47812" y="45140" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-47828" y="45476" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-47476" y="44876" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-47492" y="45232" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-47264" y="45456" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-46784" y="45456" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-46960" y="45168" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-46768" y="44944" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-47188" y="44944" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_032">
+		<npc id="20041" x="-48160" y="45648" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-48112" y="46064" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-47692" y="45904" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-47552" y="46128" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-47280" y="45952" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-47516" y="45648" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_033">
+		<npc id="20041" x="-45680" y="43280" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-45088" y="43280" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-45392" y="43472" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-45680" y="43708" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-45008" y="43740" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-45376" y="44000" z="-5414" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-45696" y="44168" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-45024" y="44200" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_034">
+		<npc id="20041" x="-50084" y="42752" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-49600" y="42752" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-49836" y="43004" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-50144" y="43308" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-49552" y="43340" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-50080" y="43616" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-49636" y="43628" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-50084" y="43908" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-49684" y="43896" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_035">
+		<npc id="20041" x="-47776" y="42832" z="-5410" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-47376" y="42832" z="-5410" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-46944" y="42832" z="-5410" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-47652" y="43112" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-47152" y="43128" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-47824" y="43420" z="-5410" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-47408" y="43420" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-46944" y="43420" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-47636" y="43704" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-47136" y="43720" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+		<npc id="20046" x="-47824" y="43992" z="-5410" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Stink Zombie -->
+		<npc id="20048" x="-47408" y="43992" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20041" x="-46944" y="43992" z="-5408" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Tainted Zombie -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_036">
+		<npc id="20048" x="-48032" y="46576" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20052" x="-47456" y="46576" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Turen -->
+		<npc id="20057" x="-46928" y="46592" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20048" x="-47728" y="46852" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20052" x="-47136" y="46884" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Turen -->
+		<npc id="20057" x="-48032" y="47120" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20048" x="-47408" y="47184" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20052" x="-46832" y="47168" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Turen -->
+		<npc id="20057" x="-47792" y="47456" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20048" x="-47104" y="47504" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20052" x="-48032" y="47728" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Turen -->
+		<npc id="20057" x="-47440" y="47744" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20048" x="-46784" y="47728" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_037">
+		<npc id="20048" x="-48016" y="51008" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20052" x="-47392" y="51008" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Turen -->
+		<npc id="20057" x="-46832" y="51008" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20048" x="-47744" y="51264" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20052" x="-47088" y="51264" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Turen -->
+		<npc id="20057" x="-48064" y="51544" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20048" x="-47392" y="51592" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20052" x="-46816" y="51592" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Turen -->
+		<npc id="20057" x="-47888" y="51920" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20048" x="-47120" y="51888" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+		<npc id="20052" x="-48048" y="52224" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Turen -->
+		<npc id="20057" x="-47456" y="52096" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20048" x="-46768" y="52192" z="-5920" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus -->
+	</spawn>
+	<spawn name="oren_t18_19_dg_038">
+		<npc id="27022" x="-47808" y="49424" z="-5733" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis -->
+		<npc id="20367" x="-47008" y="49424" z="-5733" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47408" y="49008" z="-5730" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47408" y="49824" z="-5733" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47776" y="49056" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47776" y="49792" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47024" y="49808" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47040" y="49072" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47632" y="49216" z="-5753" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47200" y="49216" z="-5760" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47632" y="49632" z="-5753" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47168" y="49648" z="-5748" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47712" y="48736" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47392" y="48736" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47088" y="48736" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47712" y="50128" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47376" y="50112" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47088" y="50112" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-46800" y="49184" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-46800" y="49616" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-48000" y="49232" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-48000" y="49664" z="-5728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-48080" y="48464" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-46672" y="48448" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-46704" y="50368" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-48128" y="50384" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-48272" y="48592" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-48288" y="48976" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-48272" y="49888" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-48288" y="50260" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47888" y="50560" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-47392" y="50560" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-46832" y="50560" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-46496" y="50240" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-46512" y="49904" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-46512" y="48992" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-46512" y="48512" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-48016" y="48320" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+		<npc id="20057" x="-47448" y="48304" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Lesser Succubus Tilfo -->
+		<npc id="20367" x="-46912" y="48288" z="-5664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Merkenis Escort -->
+	</spawn>
+	<spawn name="quset_18_19_001">
+		<npc id="20105" x="-48416" y="55680" z="-4880" heading="0" respawnTime="180sec" /> <!-- Dark Horror -->
+		<npc id="20025" x="-48784" y="55312" z="-4880" heading="0" respawnTime="180sec" /> <!-- Lesser Dark Horror -->
+	</spawn>
+	<spawn name="quest_18_19_002">
+		<npc id="20105" x="-46976" y="54480" z="-4880" heading="0" respawnTime="180sec" /> <!-- Dark Horror -->
+		<npc id="20025" x="-47008" y="54832" z="-4880" heading="0" respawnTime="180sec" /> <!-- Lesser Dark Horror -->
+	</spawn>
+	<spawn name="quest_18_19_003">
+		<territories>
+			<territory name="quest_18_19_003" minZ="-3476" maxZ="-2976">
+				<node x="-52264" y="39452" />
+				<node x="-50628" y="40272" />
+				<node x="-50824" y="41952" />
+				<node x="-52696" y="42072" />
+			</territory>
+		</territories>
+		<npc id="27036" count="1" respawnTime="480sec" /> <!-- Calpico -->
 	</spawn>
 </list>

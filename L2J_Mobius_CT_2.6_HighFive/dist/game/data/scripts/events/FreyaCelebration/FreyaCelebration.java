@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Freya Celebration event AI.
+ * Handles the artificial intelligence for the {@code FreyaCelebration} event.<br>
+ * This class manages the logic and behaviors associated with the celebration.
  * @author Gnacik
  */
 public class FreyaCelebration extends LongTimeEvent
@@ -69,14 +70,27 @@ public class FreyaCelebration extends LongTimeEvent
 		NpcStringId.I_AM_ICE_QUEEN_FREYA_THIS_FEELING_AND_EMOTION_ARE_NOTHING_BUT_A_PART_OF_MELISSA_A_MEMORIES
 	};
 	
+	/**
+	 * Initializes the {@code FreyaCelebration} event configuration.<br>
+	 * This constructor registers the required NPC IDs and interaction triggers.
+	 */
 	private FreyaCelebration()
 	{
 		addStartNpc(FREYA);
 		addFirstTalkId(FREYA);
 		addTalkId(FREYA);
 		addSkillSeeId(FREYA);
+		addVariableToClear(RESET_VAR);
 	}
 	
+	/**
+	 * Handles specific event logic for the Freya Celebration.<br>
+	 * This method processes actions like giving potions based on player inventory and cooldowns.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the event.
+	 * @return A {@code null} value after processing the logic.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -116,6 +130,16 @@ public class FreyaCelebration extends LongTimeEvent
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a specific skill being used.<br>
+	 * This method checks if the {@code npc} is Freya and rewards the {@code caster} with a gift.<br>
+	 * It also triggers random dialogue based on the skill used.
+	 * @param npc The {@code Npc} that observes the action.
+	 * @param caster The {@code Player} who performed the skill.
+	 * @param skill The {@code Skill} object being executed.
+	 * @param targets A list of {@code WorldObject} objects targeted by the skill.
+	 * @param isSummon A boolean indicating if the skill is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -142,12 +166,24 @@ public class FreyaCelebration extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method is triggered when a player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance initiating the conversation.
+	 * @return A {@code String} representing the ID of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "13296.htm";
 	}
 	
+	/**
+	 * This method serves as the entry point for the application.<br>
+	 * It initializes a new instance of {@code FreyaCelebration}.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FreyaCelebration();

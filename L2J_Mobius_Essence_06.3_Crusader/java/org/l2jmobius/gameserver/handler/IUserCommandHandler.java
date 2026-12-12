@@ -24,6 +24,10 @@ import java.util.logging.Logger;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Defines the standard contract for handling user-initiated commands.<br>
+ * This interface allows different command types to be processed by the {@code Player}.
+ */
 public interface IUserCommandHandler
 {
 	Logger LOGGER = Logger.getLogger(IUserCommandHandler.class.getName());

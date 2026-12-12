@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ExChangedEn
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ExChangedEnchantTargetItemProbList.EnchantProbInfo;
 
 /**
+ * Handles the client request to reset an enchantment challenge point.<br>
+ * This packet is sent when a player initiates the process to clear their current progress.
  * @author Serenitty
  */
 public class ExRequestResetEnchantChallengePoint extends ClientPacket

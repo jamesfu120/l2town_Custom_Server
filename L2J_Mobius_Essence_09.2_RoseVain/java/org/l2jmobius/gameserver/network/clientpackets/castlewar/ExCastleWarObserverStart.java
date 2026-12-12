@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles the packet sent when a player begins observing a castle war.<br>
+ * This class notifies the server that the client is entering observer mode for a specific {@code Castle}.
  * @author Mobius
  */
 public class ExCastleWarObserverStart extends ClientPacket
@@ -50,7 +52,7 @@ public class ExCastleWarObserverStart extends ClientPacket
 		}
 		
 		// A second start overwrote the return point (free teleport into the siege); observing also made a fighter invulnerable and left instances.
-		if (player.inObserverMode())
+		if (player.getObserverMode().isActive())
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_USE_THIS_FUNCTION_IN_THE_SPECTATOR_MODE);
 			return;
@@ -90,6 +92,6 @@ public class ExCastleWarObserverStart extends ClientPacket
 			return;
 		}
 		
-		player.enterObserverMode(random.getLocation());
+		player.getObserverMode().enter(random.getLocation());
 	}
 }

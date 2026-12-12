@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.AllyCrest;
 
 /**
+ * This packet is sent by the client to request an {@code AllyCrest} from the server.<br>
+ * It allows the player to obtain a specific crest for their character.
  * @author Mobius
  */
 public class RequestAllyCrest extends ClientPacket

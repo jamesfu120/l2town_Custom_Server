@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="21200" levels="1" name="Age of Three Kingdoms">
+	<skill id="21200" toLevel="1" name="Age of Three Kingdoms">
 		<!-- For 20 minutes, increases Speed by 33, Atk. Spd. by 33%, M. Atk. by 65%, Casting Spd. by 30%, physical P. Atk., and P. Def. by 15%. Reuse Delay 2 hour. Consumes 1 Proof of Friendship upon skill use. -->
 		<icon>BranchSys.icon.br_spirit_skill_i00</icon>
 		<operateType>A2</operateType>
@@ -16,7 +16,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="21201" levels="1" name="Haste">
+	<skill id="21201" toLevel="1" name="Haste">
 		<!-- Increases Atk. Spd. by 33% for 20 minutes. Reuse delay is 1 hour. -->
 		<icon>BranchSys2.icon.br_dragonboat_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -30,7 +30,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 	</skill>
-	<skill id="21202" levels="1" name="Agathion Seal Cancel - Ball Trapping Gnocian">
+	<skill id="21202" toLevel="1" name="Agathion Seal Cancel - Ball Trapping Gnocian">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -44,7 +44,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21203" levels="1" name="Agathion Seal Cancel - Ball Trapping Orodriel">
+	<skill id="21203" toLevel="1" name="Agathion Seal Cancel - Ball Trapping Orodriel">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -58,7 +58,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21204" levels="1" name="Agathion Seal Cancel - Penalty Kick">
+	<skill id="21204" toLevel="1" name="Agathion Seal Cancel - Penalty Kick">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -72,7 +72,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21205" levels="1" name="Agathion Seal Cancel - Ball Trapping Gnocian">
+	<skill id="21205" toLevel="1" name="Agathion Seal Cancel - Ball Trapping Gnocian">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -86,7 +86,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21206" levels="1" name="Agathion Seal Cancel - Ball Trapping Orodriel">
+	<skill id="21206" toLevel="1" name="Agathion Seal Cancel - Ball Trapping Orodriel">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -100,7 +100,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21207" levels="1" name="Agathion Seal Cancel - Penalty Kick">
+	<skill id="21207" toLevel="1" name="Agathion Seal Cancel - Penalty Kick">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -114,7 +114,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21208" levels="1" name="Agathion Seal Cancel - Ball Trapping Gnocian">
+	<skill id="21208" toLevel="1" name="Agathion Seal Cancel - Ball Trapping Gnocian">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -128,7 +128,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21209" levels="1" name="Agathion Seal Cancel - Ball Trapping Orodriel">
+	<skill id="21209" toLevel="1" name="Agathion Seal Cancel - Ball Trapping Orodriel">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -142,7 +142,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21210" levels="1" name="Agathion Seal Cancel - Penalty Kick">
+	<skill id="21210" toLevel="1" name="Agathion Seal Cancel - Penalty Kick">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -156,14 +156,14 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21211" levels="1" name="Blessing of Victory">
+	<skill id="21211" toLevel="1" name="Blessing of Victory">
 		<!-- Increases Speed by 2%. -->
 		<icon>BranchSys2.icon.br_worldcup_hair_i02</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21212" levels="1" name="Agathion Seal Cancel - Granny Tiger">
+	<skill id="21212" toLevel="1" name="Agathion Seal Cancel - Granny Tiger">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -177,7 +177,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21213" levels="1" name="Agathion Seal Cancel - Flower Fairy Spirit">
+	<skill id="21213" toLevel="1" name="Agathion Seal Cancel - Flower Fairy Spirit">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -191,7 +191,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21214" levels="1" name="Agathion Seal Cancel - Cheerleader Orodriel">
+	<skill id="21214" toLevel="1" name="Agathion Seal Cancel - Cheerleader Orodriel">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -205,7 +205,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21215" levels="1" name="Agathion Seal Cancel - Cheerleader Lana">
+	<skill id="21215" toLevel="1" name="Agathion Seal Cancel - Cheerleader Lana">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -219,7 +219,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21216" levels="1" name="Agathion Seal Cancel - Cheerleader Naonin">
+	<skill id="21216" toLevel="1" name="Agathion Seal Cancel - Cheerleader Naonin">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -233,7 +233,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21217" levels="1" name="Agathion Seal Cancel - Cheerleader Mortia">
+	<skill id="21217" toLevel="1" name="Agathion Seal Cancel - Cheerleader Mortia">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -247,7 +247,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21218" levels="1" name="Agathion Seal Cancel - Cheerleader Kaurin">
+	<skill id="21218" toLevel="1" name="Agathion Seal Cancel - Cheerleader Kaurin">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -261,7 +261,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21219" levels="1" name="Agathion Seal Cancel - Cheerleader Meruril">
+	<skill id="21219" toLevel="1" name="Agathion Seal Cancel - Cheerleader Meruril">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -275,7 +275,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21220" levels="1" name="Agathion Seal Cancel - Handy">
+	<skill id="21220" toLevel="1" name="Agathion Seal Cancel - Handy">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -289,7 +289,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21221" levels="1" name="Blessed Resurrection">
+	<skill id="21221" toLevel="1" name="Blessed Resurrection">
 		<!-- Allows the use of Blessed Resurrection. Reuse delay is 12 hours. -->
 		<icon>BranchSys2.icon.br_flag_cap_i00</icon>
 		<operateType>A1</operateType>
@@ -300,57 +300,57 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 	</skill>
-	<skill id="21222" levels="1" name="Resist Elemental">
+	<skill id="21222" toLevel="1" name="Resist Elemental">
 		<!-- For 1 hour, increases Resistance to Fire/Water/Wind/Earth by 20. Reuse delay is 4 hours. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21223" levels="1" name="Ultimate Defense">
+	<skill id="21223" toLevel="1" name="Ultimate Defense">
 		<!-- For 30 seconds, increases one's own P. Def. by 3636, M. Def. by 2727, and Resistance to buff canceling attacks by 80%, and becomes unable to move. Reuse delay is 1 hour. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21224" levels="1" name="Soul of an Adventurer of Immortality's Ability">
+	<skill id="21224" toLevel="1" name="Soul of an Adventurer of Immortality's Ability">
 		<!-- For 5 minutes, receives the soul's help to raise Max HP by 20%, Max MP by 20%, and Speed by 20%. Increases Resistance to de-buffs by 10%. Reuse delay is 1 hour. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21225" levels="1" name="Soul of a Strong Warrior's Ability">
+	<skill id="21225" toLevel="1" name="Soul of a Strong Warrior's Ability">
 		<!-- For 5 minutes, increases Atk. Spd. by 20%, P. Atk. by 10%, and P. Def. by 20% with the soul's help. Bestows the ability to recover as HP 5% of the standard short-range physical damage inflicted on the enemy. Reuse delay is 1 hour. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21226" levels="1" name="Soul of a Wise Magician's Ability">
+	<skill id="21226" toLevel="1" name="Soul of a Wise Magician's Ability">
 		<!-- For 5 minutes, receives the soul's help to raise Casting Spd. by 20%, M. Atk. by 20%, and M. Def. by 20%. Decreases MP consumption for skill use by 5%. Reuse delay is 1 hour. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21227" levels="1" name="Ability of Prominent Adventure's Soul">
+	<skill id="21227" toLevel="1" name="Ability of Prominent Adventure's Soul">
 		<!-- For 5 minutes, receives the soul's help to raise Max HP by 20%, Max MP by 20%, and Speed by 20%. Increases HP Recovery Bonus by 20% and MP Recovery Bonus by 20%. Reuse delay is 1 hour. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21228" levels="1" name="Soul of a Brave Warrior's Ability">
+	<skill id="21228" toLevel="1" name="Soul of a Brave Warrior's Ability">
 		<!-- For 5 minutes, increases Atk. Spd. by 20%, P. Atk. by 10%, and P. Def. by 20% with the soul's help. Increases Critical Damage by 20% and critical rate by 20%. Reuse delay is 1 hour. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21229" levels="1" name="Blood Awakening">
+	<skill id="21229" toLevel="1" name="Blood Awakening">
 		<!-- Combines general attack damage absorption and Atk. Spd. increase for a more advanced blood awakening effect. For 1 hour, increases Atk. Spd. by 33% and bestows the ability to recover as HP 9% of the standard short-range physical damage inflicted on the enemy. Reuse delay is 4 hours. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21230" levels="1" name="Improved Magic">
+	<skill id="21230" toLevel="1" name="Improved Magic">
 		<!-- Combines M. Atk. increase and M. Def. increase to have more advanced magic ability increase effect. For 1 hour, increases M. Atk. by 75% and M. Def. by 30%. Reuse delay is 4 hours. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21231" levels="1" name="Improved Critical Attack">
+	<skill id="21231" toLevel="1" name="Improved Critical Attack">
 		<!-- Combines critical rate increase and Critical Damage increase to have more advanced critical increase effect. For 1 hour, increases critical rate by 30% and Critical Damage by 35%. Reuse delay is 4 hours. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21232" levels="1" name="Shiny Lit Platform">
+	<skill id="21232" toLevel="1" name="Shiny Lit Platform">
 		<!-- Steps onto the shiny lit platform. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -360,16 +360,20 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
 				<id>20004</id>
-				<mul stat="runSpd">1.5</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21233" levels="1" name="Release Seal on Agathion - Singer Dancer">
+	<skill id="21233" toLevel="1" name="Release Seal on Agathion - Singer Dancer">
 		<!-- Removes the seal of Agathion. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -382,7 +386,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21234" levels="1" name="Release Seal on Agathion - Zaken Spirit Sword">
+	<skill id="21234" toLevel="1" name="Release Seal on Agathion - Zaken Spirit Sword">
 		<!-- Removes the seal of Agathion. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -395,17 +399,19 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21235" levels="1" name="7th Anniversary T-shirt: Speed">
+	<skill id="21235" toLevel="1" name="7th Anniversary T-shirt: Speed">
 		<!-- Increases Speed by 7. -->
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">7</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21236" levels="1" name="7th Anniversary T-shirt: Blessed Escape Ability">
+	<skill id="21236" toLevel="1" name="7th Anniversary T-shirt: Blessed Escape Ability">
 		<!-- Allows the use of Blessed Escape every 20 hours. -->
 		<icon>icon.skill1050</icon>
 		<operateType>A1</operateType>
@@ -415,13 +421,21 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>72000000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -429,7 +443,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21237" levels="1" name="7th Anniversary T-shirt: Blessed Protection Ability">
+	<skill id="21237" toLevel="1" name="7th Anniversary T-shirt: Blessed Protection Ability">
 		<!-- Temporarily becomes invincible for 7 seconds. Can be used every 20 hours. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -443,12 +457,12 @@
 			<effect name="Invincible" />
 		</effects>
 	</skill>
-	<skill id="21238" levels="1" name="Jet Bike">
+	<skill id="21238" toLevel="1" name="Jet Bike">
 		<!-- Mounts a jet bike. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21239" levels="1" name="Release Seal on Agathion - Kau">
+	<skill id="21239" toLevel="1" name="Release Seal on Agathion - Kau">
 		<!-- Removes the seal of Agathion. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -461,7 +475,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21240" levels="1" name="Release Seal on Agathion - Tow">
+	<skill id="21240" toLevel="1" name="Release Seal on Agathion - Tow">
 		<!-- Removes the seal of Agathion. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -474,19 +488,21 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21241" levels="1" name="Magic Glasses">
+	<skill id="21241" toLevel="1" name="Magic Glasses">
 		<!-- Increases M. Def. by 70. -->
 		<icon>BranchSys.icon.br_Eye_Glasses_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="mDef">70</add>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>70</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21242" levels="1" name="Zaken's Call">
+	<skill id="21242" toLevel="1" name="Zaken's Call">
 		<!-- Can move to near Zaken's Headquarters. Reuse delay 30 minutes. -->
 		<icon>BranchSys2.Icon.br_zaken_cloak_i00</icon>
 		<operateType>A1</operateType>
@@ -496,13 +512,16 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -512,7 +531,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21243" levels="1" name="Freya's Call">
+	<skill id="21243" toLevel="1" name="Freya's Call">
 		<!-- Can move to near Freya's Headquarters. Reuse delay 30 minutes. -->
 		<icon>BranchSys2.Icon.br_freya_cloak_i00</icon>
 		<operateType>A1</operateType>
@@ -522,13 +541,16 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -538,7 +560,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21244" levels="1" name="Frintezza's Call">
+	<skill id="21244" toLevel="1" name="Frintezza's Call">
 		<!-- Can move to near Frintezza's Headquarters. Reuse delay 30 minutes. -->
 		<icon>BranchSys2.Icon.br_frintessa_cloak_i00</icon>
 		<operateType>A1</operateType>
@@ -548,13 +570,16 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -564,7 +589,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21245" levels="1" name="Release Seal on Agathion - Rudolph">
+	<skill id="21245" toLevel="1" name="Release Seal on Agathion - Rudolph">
 		<!-- Removes the seal of Agathion. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -577,17 +602,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21246" levels="1" name="Rudolph's Vitality">
+	<skill id="21246" toLevel="1" name="Rudolph's Vitality">
 		<!-- For 10 minute(s), Vitality is replenished when Exp. is acquired through hunting. Reuse time is 30 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21247" levels="1" name="Gift from Santa Claus">
+	<skill id="21247" toLevel="1" name="Gift from Santa Claus">
 		<!-- Receives a gift from Santa Claus. It can be used only once a day, and the reuse time is reset every morning at 6:30 AM. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21248" levels="1" name="Release Seal on Agathion - Zinenze">
+	<skill id="21248" toLevel="1" name="Release Seal on Agathion - Zinenze">
 		<!-- Removes the seal of Agathion. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -600,7 +625,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21249" levels="1" name="Release Seal on Agathion - Enze">
+	<skill id="21249" toLevel="1" name="Release Seal on Agathion - Enze">
 		<!-- Removes the seal of Agathion. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -613,18 +638,36 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21250" levels="1" name="Academy Circlet">
+	<skill id="21250" toLevel="1" name="Academy Circlet">
 		<!-- Characters between levels 40 to 75, when worn this item decreases death EXP. Penalty by 50%. -->
 		<icon>icon.accessory_academy_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>40</minLevel>
+				<maxLevel>75</maxLevel>
+			</condition>
+		</passiveConditions>
+		<effects>
+			<effect name="StatModify">
+				<stat>reduceExpLostByMob</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reduceExpLostByPvp</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="21251" levels="1" name="Shiny Party Hat - Greater Body">
+	<skill id="21251" toLevel="1" name="Shiny Party Hat - Greater Body">
 		<!-- Increases Max HP by 35% for 20 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21252" levels="1" name="Hellblade">
+	<skill id="21252" toLevel="1" name="Hellblade">
 		<!-- When attacking, has a chance of inflicting Critical Damage and bleed on the target. -->
 		<icon>BranchSys2.icon.br_wp_Caladbulg_i00</icon>
 		<operateType>P</operateType>
@@ -639,12 +682,12 @@
 				<chance>15</chance>
 				<skillId>23319</skillId>
 				<skillLevel>1</skillLevel> <!-- Blood Seeker -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 				<allowWeapons>ALL</allowWeapons>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21253" levels="1" name="Butcher Blades">
+	<skill id="21253" toLevel="1" name="Butcher Blades">
 		<!-- When attacking, has a chance of inflicting bleed on the target. -->
 		<icon>BranchSys2.icon.br_wp_habus_knife_i00</icon>
 		<operateType>P</operateType>
@@ -659,12 +702,12 @@
 				<chance>15</chance>
 				<skillId>23320</skillId>
 				<skillLevel>1</skillLevel> <!-- Greedy Throat -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 				<allowWeapons>ALL</allowWeapons>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21254" levels="1" name="Claw of Destruction">
+	<skill id="21254" toLevel="1" name="Claw of Destruction">
 		<!-- During a PvP attack, has a chance of inflicting fear on the target and causing them to flee. -->
 		<icon>BranchSys2.icon.br_wp_tiatenon_i00</icon>
 		<operateType>P</operateType>
@@ -679,12 +722,12 @@
 				<chance>15</chance>
 				<skillId>23321</skillId>
 				<skillLevel>1</skillLevel> <!-- Draconic Evolver -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 				<allowWeapons>ALL</allowWeapons>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21255" levels="1" name="Blades of Delusion">
+	<skill id="21255" toLevel="1" name="Blades of Delusion">
 		<!-- Has a chance of decreasing the target's P. Def. when attacking. -->
 		<icon>BranchSys2.icon.br_wp_astarot_i00</icon>
 		<operateType>P</operateType>
@@ -699,12 +742,12 @@
 				<chance>15</chance>
 				<skillId>23322</skillId>
 				<skillLevel>1</skillLevel> <!-- Demonic Desire -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 				<allowWeapons>ALL</allowWeapons>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21256" levels="1" name="Blood Brother">
+	<skill id="21256" toLevel="1" name="Blood Brother">
 		<!-- Has a chance of decreasing the target's P. Def. and inflicting shock. -->
 		<icon>BranchSys2.icon.br_wp_tirbing_i00</icon>
 		<operateType>P</operateType>
@@ -719,12 +762,12 @@
 				<chance>15</chance>
 				<skillId>23323</skillId>
 				<skillLevel>1</skillLevel> <!-- Fury of Darkness -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 				<allowWeapons>ALL</allowWeapons>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21257" levels="1" name="Mardil">
+	<skill id="21257" toLevel="1" name="Mardil">
 		<!-- Has a chance of increasing Casting Spd. and wind attribute attack power when attacked. -->
 		<icon>BranchSys2.icon.br_wp_wind_of_mardil_i00</icon>
 		<operateType>P</operateType>
@@ -742,7 +785,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21258" levels="1" name="Rocking Horse Mount">
+	<skill id="21258" toLevel="1" name="Rocking Horse Mount">
 		<!-- Mounts a rocking horse. -->
 		<abnormalTime>-1</abnormalTime> <!-- FIXME: value unconfirmed -->
 		<operateType>A2</operateType>
@@ -755,7 +798,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21259" levels="1" name="Release Seal on Agathion - Chorong">
+	<skill id="21259" toLevel="1" name="Release Seal on Agathion - Chorong">
 		<!-- Removes the Agathion's seal. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -768,37 +811,37 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21260" levels="1" name="Notifier">
+	<skill id="21260" toLevel="1" name="Notifier">
 		<!-- You can use to learn the number of received gifts and the number of remaining gifts. The gift provision time is reset every morning at 6:30. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21261" levels="1" name="Angry Bunny Necklace">
+	<skill id="21261" toLevel="1" name="Angry Bunny Necklace">
 		<!-- Its effects are MP+250, HP+500, CP+1035, increased P. Atk., increased M. Atk., increase M. Crit Rate, and increased Crit Atk. power. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21262" levels="1" name="Angry Bunny Earring">
+	<skill id="21262" toLevel="1" name="Angry Bunny Earring">
 		<!-- Its effects are HP+250, Vampiric Rage effect, increased accuracy, decreased re-use time for magic skills, and decreased MP consumption for magic skills. When two identical earrings are equipped, only one effect is applied. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21263" levels="1" name="Angry Bunny Ring">
+	<skill id="21263" toLevel="1" name="Angry Bunny Ring">
 		<!-- Its effects are increased Atk. Spd., and increased Casting Spd. When two identical rings are equipped, only one effect is applied. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21264" levels="1" name="Summon Friend">
+	<skill id="21264" toLevel="1" name="Summon Friend">
 		<!-- Summons your friend. The target to be summoned must be equipped with a Shining Couple Ring and be a party member. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21265" levels="1" name="Summon Friend">
+	<skill id="21265" toLevel="1" name="Summon Friend">
 		<!-- Summons your friend. The target to be summoned must be equipped with a Mysterious Friend Summon Bracelet and be a party member. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="21266" levels="1" name="Release Seal on Agathion - Juju">
+	<skill id="21266" toLevel="1" name="Release Seal on Agathion - Juju">
 		<!-- Removes the seal of Agathion. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -811,7 +854,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21267" levels="1" name="Notifier">
+	<skill id="21267" toLevel="1" name="Notifier">
 		<!-- Notifies the number of received gifts and remaining gifts when used. The gift supply time is initialized at 6:30 am every day. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a player uses an extra magic skill on the ground.<br>
+ * It provides the necessary data for the client to display the visual effects of the skill.
  * @author Mobius
  */
 public class ExMagicSkillUseGround extends ServerPacket
@@ -34,6 +36,13 @@ public class ExMagicSkillUseGround extends ServerPacket
 	private final int _skillId;
 	private final Location _location;
 	
+	/**
+	 * This constructor creates a new {@code ExMagicSkillUseGround} packet.<br>
+	 * It is used to notify the client about a magic skill cast on the ground.
+	 * @param playerObjectId The unique ID of the player using the skill.
+	 * @param skillId The unique identifier for the specific skill being used.
+	 * @param location The {@code Location} where the skill was cast.
+	 */
 	public ExMagicSkillUseGround(int playerObjectId, int skillId, Location location)
 	{
 		_playerObjectId = playerObjectId;

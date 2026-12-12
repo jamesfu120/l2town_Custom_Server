@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.actor.instance;
 
@@ -27,16 +31,19 @@ import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSignsFestival;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
- * This class manages all attackable festival NPCs, spawned during the Festival of Darkness.
- * @author Tempy
+ * This class manages all attackable festival NPCs spawned during the Festival of Darkness.<br>
+ * It handles specific behaviors for monsters participating in this event.
+ * @author Tempy, Mobius
  */
 public class FestivalMonster extends Monster
 {
 	protected int _bonusMultiplier = 1;
 	
 	/**
-	 * Creates a festival monster.
-	 * @param template the festival monster NPC template
+	 * Creates a new {@code FestivalMonster} instance.<br>
+	 * This constructor initializes the monster using a provided template.<br>
+	 * It also sets the specific {@code InstanceType}.
+	 * @param template The {@code NpcTemplate} used to define the monster's properties.
 	 */
 	public FestivalMonster(NpcTemplate template)
 	{
@@ -44,13 +51,21 @@ public class FestivalMonster extends Monster
 		setInstanceType(InstanceType.FestivalMonster);
 	}
 	
+	/**
+	 * Sets the multiplier for offering bonuses.<br>
+	 * This value determines how much extra reward is given.
+	 * @param bonusMultiplier the new {@code int} multiplier to apply
+	 */
 	public void setOfferingBonus(int bonusMultiplier)
 	{
 		_bonusMultiplier = bonusMultiplier;
 	}
 	
 	/**
-	 * Return True if the attacker is not another FestivalMonster.
+	 * Checks if the monster can be attacked by a specific creature.<br>
+	 * This method prevents {@code FestivalMonster} instances from attacking each other.
+	 * @param attacker The {@code Creature} attempting to perform an attack.
+	 * @return {@code true} if the monster can be attacked, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
@@ -59,7 +74,9 @@ public class FestivalMonster extends Monster
 	}
 	
 	/**
-	 * All mobs in the festival are aggressive, and have high aggro range.
+	 * Checks if the monster will attack players automatically.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the monster is aggressive.
 	 */
 	@Override
 	public boolean isAggressive()
@@ -68,7 +85,9 @@ public class FestivalMonster extends Monster
 	}
 	
 	/**
-	 * All mobs in the festival really don't need random animation.
+	 * Checks if the monster uses random animations.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the monster has random animations, otherwise {@code false}.
 	 */
 	@Override
 	public boolean hasRandomAnimation()
@@ -77,23 +96,22 @@ public class FestivalMonster extends Monster
 	}
 	
 	/**
-	 * Actions:
-	 * <ul>
-	 * <li>Check if the killing object is a player, and then find the party they belong to.</li>
-	 * <li>Add a blood offering item to the leader of the party.</li>
-	 * <li>Update the party leader's inventory to show the new item addition.</li>
-	 * </ul>
+	 * Handles the item drops for this monster.<br>
+	 * It credits the kill to the {@code Player} behind the {@code lastAttacker}, the owner for a summon.<br>
+	 * If the player is in a party, it gives a festival offering to the leader.<br>
+	 * Finally, it calls the standard drop logic.
+	 * @param lastAttacker The creature that dealt the final blow.
 	 */
 	@Override
 	public void doItemDrop(Creature lastAttacker)
 	{
-		Player killingChar = null;
-		if (!lastAttacker.isPlayer())
+		// A summon's kill counts for its owner.
+		final Player killingChar = lastAttacker.asPlayer();
+		if (killingChar == null)
 		{
 			return;
 		}
 		
-		killingChar = lastAttacker.asPlayer();
 		final Party associatedParty = killingChar.getParty();
 		if (associatedParty == null)
 		{

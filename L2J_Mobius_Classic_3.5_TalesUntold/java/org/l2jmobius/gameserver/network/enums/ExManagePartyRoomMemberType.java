@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Defines the types of members within an exclusive party room.<br>
+ * This enum is used to categorize different roles or statuses for players in a private group.
  * @author Sdw
  */
 public enum ExManagePartyRoomMemberType

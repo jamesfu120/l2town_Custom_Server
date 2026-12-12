@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Grand Feast (378)
+ */
 public class Q00378_GrandFeast extends Quest
 {
 	// NPC
@@ -82,6 +85,11 @@ public class Q00378_GrandFeast extends Quest
 		{
 			case "30594-2.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 20))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}

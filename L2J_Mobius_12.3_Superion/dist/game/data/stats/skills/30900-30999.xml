@@ -80,7 +80,7 @@
 		<effectRange>400</effectRange>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -166,7 +166,7 @@
 		<effectPoint>-100</effectPoint>
 		<effectRange>400</effectRange>
 		<isDebuff>true</isDebuff>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -257,7 +257,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -342,7 +342,7 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -424,13 +424,13 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -514,13 +514,13 @@
 		<effectRange>800</effectRange>
 		<fanRange>0;0;600;60</fanRange>
 		<isDebuff>true</isDebuff>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -582,7 +582,7 @@
 		<fanRange>0;0;1100;50</fanRange>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>250</distance>
@@ -668,13 +668,13 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -754,7 +754,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>100</distance>
@@ -840,13 +840,13 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -932,7 +932,7 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>700</speed>
@@ -1019,13 +1019,13 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1105,11 +1105,11 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1168,13 +1168,13 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>100</PARALYZE>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1259,7 +1259,7 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockAbnormalSlot">
 				<slot>HIDE</slot>
@@ -1269,7 +1269,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1307,8 +1307,6 @@
 		<effectRange>400</effectRange>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic>
-		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>10</magicCriticalRate>
 		<magicLevel>
 			<value level="1">105</value>
@@ -1318,12 +1316,13 @@
 			<value level="5">118</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">74</value>
-			<value level="3">75</value>
-			<value level="4">76</value>
-			<value level="5">77</value>
+			<value level="1">59</value>
+			<value level="2">60</value>
+			<value level="3">61</value>
+			<value level="4">62</value>
+			<value level="5">63</value>
 		</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -1363,6 +1362,7 @@
 		<coolTime>500</coolTime>
 		<effectPoint>707</effectPoint>
 		<hitTime>1500</hitTime>
+		<mpConsume>32</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="ReplaceSkillBySkill">
@@ -1396,7 +1396,11 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
-		<mpConsume>32</mpConsume>
+		<mpConsume>
+			<value level="1">32</value>
+			<value level="2">37</value>
+			<value level="3">32</value>
+		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
@@ -1460,7 +1464,8 @@
 			<value level="4">118</value>
 			<value level="5">119</value>
 		</magicLevel>
-		<mpConsume>151</mpConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="WeaponBonusPhysicalAttack">
@@ -1950,13 +1955,13 @@
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>707</effectPoint>
+		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>
 			<value level="1">192</value>
 			<value level="2">222</value>
 		</mpConsume>
-		<itemConsumeCount>5</itemConsumeCount>
-		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<reuseDelay>300000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -2605,6 +2610,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelayGroup>30957</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2766,6 +2772,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelayGroup>30957</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3143,6 +3150,7 @@
 			<value level="11">57</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3305,7 +3313,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>PULL</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3562,6 +3570,7 @@
 		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<reuseDelayGroup>30963</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3728,6 +3737,7 @@
 		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<reuseDelayGroup>30963</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4052,6 +4062,7 @@
 		<mpConsume>195</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<reuseDelayGroup>30967</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4112,6 +4123,7 @@
 		<mpConsume>195</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<reuseDelayGroup>30967</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4187,6 +4199,7 @@
 		<mpConsume>195</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<reuseDelayGroup>30967</reuseDelayGroup>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4346,7 +4359,7 @@
 			<value level="8">314</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>DANGER_ZONE</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4710,6 +4723,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4796,17 +4810,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="DispelByCategory">
 				<slot>DEBUFF</slot>
@@ -4893,14 +4904,15 @@
 		<basicProperty>PHYSICAL</basicProperty>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
+		<magicLevel>105</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>100</PARALYZE>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -4926,6 +4938,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
 		<reuseDelay>30000</reuseDelay>
+		<trait>DANGER_ZONE</trait>
 		<effects>
 			<effect name="PullBack">
 				<speed>500</speed>
@@ -5001,6 +5014,7 @@
 		<icon>icon.skill30972</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="30980" toLevel="2" name="Spirit Altar">
 		<!-- Level 1: Death Knight gains absolute control over their cursed blood. For 5 min., P. Atk. +20%, P. Skill Power +40%, P. Skill Critical Rate +15%, P. Skill Critical Damage +30%, P./ M. Def. +40%. Consumes 15 Soulstones. Cannot be used with Presence of Mind. Requires a one-handed sword. -->
@@ -5542,11 +5556,20 @@
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>100</itemConsumeCount>
+		<itemConsumeCount>120</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>101</magicLevel>
-		<mpConsume>332</mpConsume>
+		<mpConsume>
+			<value level="1">266</value>
+			<value level="2">308</value>
+			<value level="3">350</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">66</value>
+			<value level="2">77</value>
+			<value level="3">88</value>
+		</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<selfEffects>
 			<effect name="CallSkill">
@@ -5744,9 +5767,12 @@
 		<abnormalLevel>
 			<value level="1">1</value>
 			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
 		</abnormalLevel>
 		<abnormalTime>
-			<value fromLevel="1" toLevel="2">1800</value>
+			<value fromLevel="1" toLevel="5">1800</value>
 			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1020">{base + (subIndex * 90)}</value>
 		</abnormalTime>
 		<abnormalType>BUFF_SPECIAL_ATTACK</abnormalType>
@@ -5768,9 +5794,19 @@
 			<value level="2">105</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">560</value>
-			<value level="2">604</value>
+			<value level="1">448</value>
+			<value level="2">480</value>
+			<value level="3">544</value>
+			<value level="4">608</value>
+			<value level="5">672</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">112</value>
+			<value level="2">124</value>
+			<value level="3">136</value>
+			<value level="4">148</value>
+			<value level="5">160</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -5784,9 +5820,9 @@
 				<amount>
 					<value level="1">100</value>
 					<value level="2">115</value>
-					<value level="3">115</value>
-					<value level="4">115</value>
-					<value level="5">115</value>
+					<value level="3">41</value>
+					<value level="4">43</value>
+					<value level="5">45</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -5794,9 +5830,9 @@
 				<amount>
 					<value level="1">280</value>
 					<value level="2">300</value>
-					<value level="3">300</value>
-					<value level="4">300</value>
-					<value level="5">300</value>
+					<value level="3">66</value>
+					<value level="4">68</value>
+					<value level="5">70</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -5804,9 +5840,9 @@
 				<amount>
 					<value level="1">50</value>
 					<value level="2">100</value>
-					<value level="3">100</value>
-					<value level="4">100</value>
-					<value level="5">100</value>
+					<value level="3">41</value>
+					<value level="4">43</value>
+					<value level="5">45</value>
 				</amount>
 				<attribute>FIRE</attribute>
 			</effect>
@@ -5814,9 +5850,9 @@
 				<amount>
 					<value level="1">50</value>
 					<value level="2">100</value>
-					<value level="3">100</value>
-					<value level="4">100</value>
-					<value level="5">100</value>
+					<value level="3">41</value>
+					<value level="4">43</value>
+					<value level="5">45</value>
 				</amount>
 				<attribute>WATER</attribute>
 			</effect>
@@ -5824,9 +5860,9 @@
 				<amount>
 					<value level="1">50</value>
 					<value level="2">100</value>
-					<value level="3">100</value>
-					<value level="4">100</value>
-					<value level="5">100</value>
+					<value level="3">41</value>
+					<value level="4">43</value>
+					<value level="5">45</value>
 				</amount>
 				<attribute>WIND</attribute>
 			</effect>
@@ -5834,9 +5870,9 @@
 				<amount>
 					<value level="1">50</value>
 					<value level="2">100</value>
-					<value level="3">100</value>
-					<value level="4">100</value>
-					<value level="5">100</value>
+					<value level="3">41</value>
+					<value level="4">43</value>
+					<value level="5">45</value>
 				</amount>
 				<attribute>EARTH</attribute>
 			</effect>
@@ -5844,9 +5880,9 @@
 				<amount>
 					<value level="1">50</value>
 					<value level="2">100</value>
-					<value level="3">100</value>
-					<value level="4">100</value>
-					<value level="5">100</value>
+					<value level="3">41</value>
+					<value level="4">43</value>
+					<value level="5">45</value>
 				</amount>
 				<attribute>DARK</attribute>
 			</effect>
@@ -5854,9 +5890,9 @@
 				<amount>
 					<value level="1">50</value>
 					<value level="2">100</value>
-					<value level="3">100</value>
-					<value level="4">100</value>
-					<value level="5">100</value>
+					<value level="3">41</value>
+					<value level="4">43</value>
+					<value level="5">45</value>
 				</amount>
 				<attribute>HOLY</attribute>
 			</effect>
@@ -5864,9 +5900,9 @@
 				<amount>
 					<value level="1">150</value>
 					<value level="2">150</value>
-					<value level="3">100</value>
-					<value level="4">100</value>
-					<value level="5">100</value>
+					<value level="3">26</value>
+					<value level="4">28</value>
+					<value level="5">30</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -5874,9 +5910,9 @@
 				<amount>
 					<value level="1">140</value>
 					<value level="2">140</value>
-					<value level="3">140</value>
-					<value level="4">140</value>
-					<value level="5">140</value>
+					<value level="3">94</value>
+					<value level="4">97</value>
+					<value level="5">100</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -5884,35 +5920,39 @@
 				<amount>
 					<value level="1">150</value>
 					<value level="2">170</value>
-					<value level="3">170</value>
-					<value level="4">170</value>
-					<value level="5">170</value>
+					<value level="3">35</value>
+					<value level="4">35</value>
+					<value level="5">35</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<value level="1">107</value>
-				<value level="2">110</value>
-				<value level="3">110</value>
-				<value level="4">110</value>
-				<value level="5">110</value>
+				<amount>
+					<value level="1">107</value>
+					<value level="2">110</value>
+					<value level="3">40</value>
+					<value level="4">40</value>
+					<value level="5">40</value>
+				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="CriticalDamage">
-				<value level="1">130</value>
-				<value level="2">150</value>
-				<value level="3">150</value>
-				<value level="4">150</value>
-				<value level="5">150</value>
+				<amount>
+					<value level="1">130</value>
+					<value level="2">150</value>
+					<value level="3">34</value>
+					<value level="4">36</value>
+					<value level="5">38</value>
+				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="PhysicalSkillCriticalDamage">
 				<amount>
 					<value level="1">5</value>
 					<value level="2">10</value>
-					<value level="3">10</value>
-					<value level="4">10</value>
-					<value level="5">10</value>
+					<value level="3">30</value>
+					<value level="4">32</value>
+					<value level="5">34</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -5920,9 +5960,9 @@
 				<amount>
 					<value level="1">5</value>
 					<value level="2">10</value>
-					<value level="3">10</value>
-					<value level="4">10</value>
-					<value level="5">10</value>
+					<value level="3">30</value>
+					<value level="4">32</value>
+					<value level="5">34</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -6084,12 +6124,19 @@
 			<value level="5">105</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">560</value>
-			<value level="2">604</value>
-			<value level="3">680</value>
-			<value level="4">724</value>
-			<value level="5">724</value>
+			<value level="1">448</value>
+			<value level="2">480</value>
+			<value level="3">544</value>
+			<value level="4">576</value>
+			<value level="5">576</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">112</value>
+			<value level="2">124</value>
+			<value level="3">136</value>
+			<value level="4">148</value>
+			<value level="5">148</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -6283,11 +6330,17 @@
 			<value level="4">99</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">560</value>
-			<value level="2">604</value>
-			<value level="3">680</value>
-			<value level="4">756</value>
+			<value level="1">448</value>
+			<value level="2">480</value>
+			<value level="3">544</value>
+			<value level="4">608</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">112</value>
+			<value level="2">124</value>
+			<value level="3">136</value>
+			<value level="4">148</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -6444,13 +6497,6 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>
-			<value level="1">340</value>
-			<value level="2">360</value>
-			<value level="3">380</value>
-			<value level="4">400</value>
-		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">85</value>
@@ -6458,7 +6504,8 @@
 			<value level="3">95</value>
 			<value level="4">99</value>
 		</magicLevel>
-		<mpConsume>52</mpConsume>
+		<mpConsume>44</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -6622,7 +6669,14 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>
+			<value level="1">336</value>
+			<value level="2">400</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">84</value>
+			<value level="2">96</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -6826,7 +6880,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>39</mpConsume>
+		<mpConsume>33</mpConsume>
+		<mpInitialConsume>6</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -6972,7 +7027,14 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>
+			<value level="1">336</value>
+			<value level="2">400</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">84</value>
+			<value level="2">96</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -7176,7 +7238,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>39</mpConsume>
+		<mpConsume>33</mpConsume>
+		<mpInitialConsume>6</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -7322,7 +7385,14 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>
+			<value level="1">336</value>
+			<value level="2">400</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">84</value>
+			<value level="2">96</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">

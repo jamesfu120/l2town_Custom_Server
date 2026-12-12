@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2001" levels="1" name="Red Potion">
+	<skill id="2001" toLevel="1" name="Red Potion">
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -9,12 +9,13 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="HealOverTime" ticks="3">
+			<effect name="HealOverTime">
 				<power>2</power>
+				<ticks>3</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2002" levels="1" name="Healing Drug">
+	<skill id="2002" toLevel="1" name="Healing Drug">
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -23,12 +24,13 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="HealOverTime" ticks="3">
+			<effect name="HealOverTime">
 				<power>1.5</power>
+				<ticks>3</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2003" levels="1" name="Pumpkin Seed">
+	<skill id="2003" toLevel="1" name="Pumpkin Seed">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -45,7 +47,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2004" levels="1" name="Large Pumpkin Seed">
+	<skill id="2004" toLevel="1" name="Large Pumpkin Seed">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -62,9 +64,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2005" levels="1" name="Nectar">
+	<skill id="2005" toLevel="1" name="Nectar">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType> <!-- FIXME: This should be OTHERS -->
+		<targetType>TARGET</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-150</effectPoint>
 		<effectRange>300</effectRange>
@@ -74,31 +76,31 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="2006" levels="1" name="Scroll: Enchant Weapon (Grade A)">
+	<skill id="2006" toLevel="1" name="Scroll: Enchant Weapon (Grade A)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2007" levels="1" name="Scroll: Enchant Armor (Grade A)">
+	<skill id="2007" toLevel="1" name="Scroll: Enchant Armor (Grade A)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2008" levels="1" name="Item - Beast Spirit Shot">
+	<skill id="2008" toLevel="1" name="Item - Beast Spirit Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2009" levels="1" name="Item - Beast Blessed Spirit Shot">
+	<skill id="2009" toLevel="1" name="Item - Beast Blessed Spirit Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2010" levels="1" name="Endeavor Potion">
+	<skill id="2010" toLevel="1" name="Endeavor Potion">
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -107,12 +109,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">4</add>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2011" levels="1" name="Haste Potion">
+	<skill id="2011" toLevel="1" name="Haste Potion">
 		<!-- Increases Speed. Effect 1. -->
 		<icon>icon.etc_potion_green_i00</icon>
 		<operateType>A2</operateType>
@@ -123,12 +127,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">20</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2012" levels="1" name="Potion of Alacrity">
+	<skill id="2012" toLevel="1" name="Potion of Alacrity">
 		<!-- Temporarily increases Atk. Spd. Effect 1. -->
 		<icon>icon.etc_reagent_green_i00</icon>
 		<operateType>A2</operateType>
@@ -139,12 +145,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2013" levels="1" name="Scroll of Escape">
+	<skill id="2013" toLevel="1" name="Scroll of Escape">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
@@ -152,13 +160,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>736</itemConsumeId> <!-- Scroll of Escape -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -166,11 +182,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2014" levels="1" name="Scroll of Resurrection">
+	<skill id="2014" toLevel="1" name="Scroll of Resurrection">
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
 		<castRange>400</castRange>
-		<effectPoint>1</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>600</effectRange>
 		<hitTime>15000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -178,61 +194,61 @@
 		<itemConsumeId>737</itemConsumeId> <!-- Scroll of Resurrection -->
 		<magicLevel>1</magicLevel>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection" />
 		</effects>
 	</skill>
-	<skill id="2015" levels="1" name="Scroll: Enchant Weapon (Grade B)">
+	<skill id="2015" toLevel="1" name="Scroll: Enchant Weapon (Grade B)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2016" levels="1" name="Scroll: Enchant Armor (Grade B)">
+	<skill id="2016" toLevel="1" name="Scroll: Enchant Armor (Grade B)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2017" levels="1" name="Scroll: Enchant Weapon (Grade C)">
+	<skill id="2017" toLevel="1" name="Scroll: Enchant Weapon (Grade C)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2018" levels="1" name="Scroll: Enchant Armor (Grade C)">
+	<skill id="2018" toLevel="1" name="Scroll: Enchant Armor (Grade C)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2019" levels="1" name="Scroll: Enchant Weapon (Grade D)">
+	<skill id="2019" toLevel="1" name="Scroll: Enchant Weapon (Grade D)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2020" levels="1" name="Scroll: Enchant Armor (Grade D)">
+	<skill id="2020" toLevel="1" name="Scroll: Enchant Armor (Grade D)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2021" levels="1" name="Scroll: Enchant Weapon (Grade S)">
+	<skill id="2021" toLevel="1" name="Scroll: Enchant Weapon (Grade S)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2022" levels="1" name="Scroll: Enchant Armor (Grade S)">
+	<skill id="2022" toLevel="1" name="Scroll: Enchant Armor (Grade S)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2023" levels="1" name="Fairy Firecracker">
+	<skill id="2023" toLevel="1" name="Fairy Firecracker">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -240,7 +256,7 @@
 		<itemConsumeId>6403</itemConsumeId> <!-- Elven Firecracker -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2024" levels="1" name="Firecracker">
+	<skill id="2024" toLevel="1" name="Firecracker">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -249,7 +265,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="2025" levels="1" name="Large Firecracker">
+	<skill id="2025" toLevel="1" name="Large Firecracker">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -258,37 +274,37 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="2026" levels="1" name="Scroll: Enchant Weapon (Grade S)">
+	<skill id="2026" toLevel="1" name="Scroll: Enchant Weapon (Grade S)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2027" levels="1" name="Scroll: Enchant Weapon (Grade A)">
+	<skill id="2027" toLevel="1" name="Scroll: Enchant Weapon (Grade A)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2028" levels="1" name="Scroll: Enchant Weapon (Grade B)">
+	<skill id="2028" toLevel="1" name="Scroll: Enchant Weapon (Grade B)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2029" levels="1" name="Scroll: Enchant Weapon (Grade C)">
+	<skill id="2029" toLevel="1" name="Scroll: Enchant Weapon (Grade C)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2030" levels="1" name="Scroll: Enchant Weapon (Grade D)">
+	<skill id="2030" toLevel="1" name="Scroll: Enchant Weapon (Grade D)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2031" levels="1" name="Lesser Healing Potion">
+	<skill id="2031" toLevel="1" name="Lesser Healing Potion">
 		<!-- Increases HP regeneration significantly. Effect 1. -->
 		<icon>icon.etc_lesser_potion_red_i00</icon>
 		<operateType>A2</operateType>
@@ -298,14 +314,15 @@
 		<abnormalType>HP_RECOVER</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
 		<effects>
-			<effect name="HealOverTime" ticks="3">
-				<power>8</power>
+			<effect name="HealOverTime">
+				<power>4</power>
+				<ticks>3</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2032" levels="1" name="Healing Potion">
+	<skill id="2032" toLevel="1" name="Healing Potion">
 		<!-- Increases HP regeneration significantly. Effect 2. -->
 		<icon>icon.etc_potion_scarlet_i00</icon>
 		<operateType>A2</operateType>
@@ -315,67 +332,82 @@
 		<abnormalType>HP_RECOVER</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
 		<effects>
-			<effect name="HealOverTime" ticks="3">
-				<power>24</power>
+			<effect name="HealOverTime">
+				<power>14</power>
+				<ticks>3</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2033" levels="1" name="Item - Beast Soul Shot">
+	<skill id="2033" toLevel="1" name="Item - Beast Soul Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2034" levels="1" name="Greater Haste Potion">
+	<skill id="2034" toLevel="1" name="Greater Haste Potion">
 		<!-- Increases Speed. Effect 2. -->
 		<icon>icon.etc_lesser_potion_green_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>2</abnormalLevel>
-		<abnormalTime>1200</abnormalTime>
+		<abnormalTime>600</abnormalTime>
 		<abnormalType>SPEED_UP</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2035" levels="1" name="Greater Swift Attack Potion">
+	<skill id="2035" toLevel="1" name="Greater Swift Attack Potion">
 		<!-- Increases Atk. Spd. Effect 2. -->
 		<icon>icon.etc_lesser_potion_purple_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>2</abnormalLevel>
-		<abnormalTime>1200</abnormalTime>
+		<abnormalTime>600</abnormalTime>
 		<abnormalType>ATTACK_TIME_DOWN</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2036" levels="2" name="Blessed Scroll of Escape">
-		<table name="#itemConsumeId">1538 3958</table>
+	<skill id="2036" toLevel="2" name="Blessed Scroll of Escape">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">1538</value>
+			<value level="2">3958</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -383,7 +415,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2037" levels="1" name="Greater Healing Potion">
+	<skill id="2037" toLevel="1" name="Greater Healing Potion">
 		<!-- Increases HP regeneration significantly. Effect 3. -->
 		<icon>icon.etc_reagent_white_i00</icon>
 		<operateType>A2</operateType>
@@ -393,14 +425,15 @@
 		<abnormalType>HP_RECOVER</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
 		<effects>
-			<effect name="HealOverTime" ticks="3">
-				<power>50</power>
+			<effect name="HealOverTime">
+				<power>32</power>
+				<ticks>3</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2038" levels="1" name="Quick Healing Potion">
+	<skill id="2038" toLevel="1" name="Quick Healing Potion">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -411,13 +444,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2039" levels="1" name="Soulshot: No Grade">
+	<skill id="2039" toLevel="1" name="Soulshot: No Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2040" levels="1" name="Scroll of Escape: Clan Hall">
+	<skill id="2040" toLevel="1" name="Scroll of Escape: Clan Hall">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
@@ -425,13 +458,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>1829</itemConsumeId> <!-- Scroll of Escape: Clan Hall -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -439,7 +480,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2041" levels="1" name="Scroll of Escape: Castle">
+	<skill id="2041" toLevel="1" name="Scroll of Escape: Castle">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
@@ -447,13 +488,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>1830</itemConsumeId> <!-- Scroll of Escape: Castle -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -461,7 +510,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2042" levels="1" name="Antidote">
+	<skill id="2042" toLevel="1" name="Antidote">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -472,7 +521,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2043" levels="1" name="Greater Antidote">
+	<skill id="2043" toLevel="1" name="Greater Antidote">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -483,7 +532,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2044" levels="1" name="Bandage">
+	<skill id="2044" toLevel="1" name="Bandage">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -494,7 +543,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2045" levels="1" name="Emergency Dressing">
+	<skill id="2045" toLevel="1" name="Emergency Dressing">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -505,42 +554,42 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2046" levels="1" name="Wolves' Necklace">
+	<skill id="2046" toLevel="1" name="Wolves' Necklace">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>5000</hitTime>
-		<isMagic>2</isMagic> <!-- Static Skill -->
+		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="SummonPet" />
 		</effects>
 	</skill>
-	<skill id="2047" levels="1" name="Spiritshot: No Grade">
+	<skill id="2047" toLevel="1" name="Spiritshot: No Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2048" levels="1" name="Wolves' Food">
+	<skill id="2048" toLevel="1" name="Wolves' Food">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<feed>100</feed>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2049" levels="1" name="Blessed Scroll of Resurrection">
+	<skill id="2049" toLevel="1" name="Blessed Scroll of Resurrection">
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
 		<castRange>400</castRange>
-		<effectPoint>1</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>600</effectRange>
-		<hitTime>3000</hitTime>
+		<hitTime>15000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>3936</itemConsumeId> <!-- Blessed Scroll of Resurrection -->
 		<magicLevel>1</magicLevel>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -548,7 +597,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2050" levels="1" name="Scroll of Guidance">
+	<skill id="2050" toLevel="1" name="Scroll of Guidance">
 		<!-- Increases Accuracy. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -562,12 +611,14 @@
 		<itemConsumeId>3926</itemConsumeId> <!-- L2Day - Scroll of Guidance -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">4</add>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2051" levels="1" name="Scroll of Death Whisper">
+	<skill id="2051" toLevel="1" name="Scroll of Death Whisper">
 		<!-- Increases the impact of a critical attack. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -581,12 +632,14 @@
 		<itemConsumeId>3927</itemConsumeId> <!-- L2Day - Scroll of Death Whisper -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2052" levels="1" name="Scroll of Focus">
+	<skill id="2052" toLevel="1" name="Scroll of Focus">
 		<!-- Increases critical attack rate. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -600,12 +653,14 @@
 		<itemConsumeId>3928</itemConsumeId> <!-- L2Day - Scroll of Focus -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2053" levels="1" name="Scroll of Greater Acumen">
+	<skill id="2053" toLevel="1" name="Scroll of Greater Acumen">
 		<!-- Increases Casting Spd. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -619,12 +674,14 @@
 		<itemConsumeId>3929</itemConsumeId> <!-- L2Day - Scroll of Greater Acumen -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.3</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2054" levels="1" name="Scroll of Haste">
+	<skill id="2054" toLevel="1" name="Scroll of Haste">
 		<!-- Increases Atk. Spd. Effect 2. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -638,12 +695,14 @@
 		<itemConsumeId>3930</itemConsumeId> <!-- L2Day - Scroll of Haste -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2055" levels="1" name="Scroll of Agility">
+	<skill id="2055" toLevel="1" name="Scroll of Agility">
 		<!-- Increases Evasion. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -657,12 +716,14 @@
 		<itemConsumeId>3931</itemConsumeId> <!-- L2Day - Scroll of Agility -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>8</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2056" levels="1" name="Scroll of Mystic Empower">
+	<skill id="2056" toLevel="1" name="Scroll of Mystic Empower">
 		<!-- Increases M. Atk. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -676,12 +737,14 @@
 		<itemConsumeId>3932</itemConsumeId> <!-- L2Day - Scroll of Mystic Empower -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2057" levels="1" name="Scroll of Might">
+	<skill id="2057" toLevel="1" name="Scroll of Might">
 		<!-- Increases P. Atk. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -695,12 +758,14 @@
 		<itemConsumeId>3933</itemConsumeId> <!-- L2Day - Scroll of Might -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2058" levels="1" name="Scroll of Wind Walk">
+	<skill id="2058" toLevel="1" name="Scroll of Wind Walk">
 		<!-- Increases Speed. Effect 2. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -714,12 +779,14 @@
 		<itemConsumeId>3934</itemConsumeId> <!-- L2Day - Scroll of Windwalk -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2059" levels="1" name="Scroll of Shield">
+	<skill id="2059" toLevel="1" name="Scroll of Shield">
 		<!-- Increases P. Def. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -733,12 +800,14 @@
 		<itemConsumeId>3935</itemConsumeId> <!-- L2Day - Scroll of Shield -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.15</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2060" levels="1" name="Healing Medicine">
+	<skill id="2060" toLevel="1" name="Healing Medicine">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -749,25 +818,25 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2061" levels="1" name="Blessed Spiritshot: No Grade">
+	<skill id="2061" toLevel="1" name="Blessed Spiritshot: No Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2062" levels="1" name="">
+	<skill id="2062" toLevel="1" name="">
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
 		<castRange>400</castRange>
-		<effectPoint>1</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>600</effectRange>
-		<hitTime>3000</hitTime>
+		<hitTime>15000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>3959</itemConsumeId> <!-- L2Day - Blessed Scroll of Resurrection -->
 		<magicLevel>1</magicLevel>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -775,14 +844,14 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2063" levels="1" name="Hatchling Food">
+	<skill id="2063" toLevel="1" name="Hatchling Food">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<feed>150</feed>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2064" levels="1" name="Scroll of Mana Regeneration">
+	<skill id="2064" toLevel="1" name="Scroll of Mana Regeneration">
 		<!-- Increases MP regeneration. Effect 4 -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -796,8 +865,10 @@
 		<itemConsumeId>4218</itemConsumeId> <!-- L2 Day - Scroll of Mana Regeneration -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="regMp">1.82</add>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>1.82</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

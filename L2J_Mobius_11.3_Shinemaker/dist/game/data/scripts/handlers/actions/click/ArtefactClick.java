@@ -25,18 +25,22 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.handler.IActionClickHandler;
 
+/**
+ * Handles the interaction when a player clicks on an artefact object.<br>
+ * This class processes the logic for interacting with specific world objects.<br>
+ * It ensures that the correct actions are triggered based on the {@code WorldObject} clicked.
+ */
 public class ArtefactClick implements IActionClickHandler
 {
 	/**
-	 * Manage actions when a player click on the Artefact.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <li>Set the Npc as target of the Player player (if necessary)</li>
-	 * <li>Send a Server->Client packet MyTargetSelected to the Player player (display the select window)</li>
-	 * <li>Send a Server->Client packet ValidateLocation to correct the Npc position and heading on the client</li><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b><br>
-	 * <li>Client packet : Action, AttackRequest</li>
+	 * Handles the logic when a {@code Player} interacts with a {@code WorldObject}.<br>
+	 * It checks if the target is valid for the player.<br>
+	 * If the target is not already selected, it sets the target for the {@code Player}.<br>
+	 * If the player is interacting and cannot do so directly, it sets an interaction intention.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being clicked.
+	 * @param interact A boolean indicating if the player is trying to interact.
+	 * @return {@code true} if the action was processed successfully, otherwise {@code false}.
 	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
@@ -60,6 +64,11 @@ public class ArtefactClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance associated with this action.<br>
+	 * This method returns a constant value from {@code InstanceType}.
+	 * @return The {@code InstanceType} for this specific click handler.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

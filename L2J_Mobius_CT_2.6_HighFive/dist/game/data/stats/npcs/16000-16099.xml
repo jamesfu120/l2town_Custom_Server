@@ -3890,10 +3890,11 @@
 	</npc>
 	<npc id="16074" level="55" type="Folk" name="Ball Trapping Gnosian">
 		<!-- TODO: Must be confirmed -->
+		<race>ETC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1673.05473" mp="889.8" />
-			<attack physical="388.11142" magical="265.02979" attackSpeed="253" range="40" />
+			<attack physical="388.11142" magical="265.02979" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="223.6362" magical="163.64727" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3910,10 +3911,11 @@
 	</npc>
 	<npc id="16075" level="55" type="Folk" name="Ball Trapping Orodriel">
 		<!-- TODO: Must be confirmed -->
+		<race>ETC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1673.05473" mp="889.8" />
-			<attack physical="388.11142" magical="265.02979" attackSpeed="253" range="40" />
+			<attack physical="388.11142" magical="265.02979" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="223.6362" magical="163.64727" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3930,10 +3932,11 @@
 	</npc>
 	<npc id="16076" level="55" type="Folk" name="Penalty Kick">
 		<!-- TODO: Must be confirmed -->
+		<race>ETC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1673.05473" mp="889.8" />
-			<attack physical="388.11142" magical="265.02979" attackSpeed="253" range="40" />
+			<attack physical="388.11142" magical="265.02979" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="223.6362" magical="163.64727" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3950,10 +3953,11 @@
 	</npc>
 	<npc id="16077" level="55" type="Folk" name="Antharas">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1673.05473" mp="889.8" />
-			<attack physical="388.11142" magical="265.02979" attackSpeed="253" range="40" />
+			<attack physical="388.11142" magical="265.02979" random="10" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="223.6362" magical="163.64727" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3970,10 +3974,11 @@
 	</npc>
 	<npc id="16078" level="55" type="Folk" name="Nevit's Messenger Kanna">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1673.05473" mp="889.8" />
-			<attack physical="388.11142" magical="265.02979" attackSpeed="253" range="40" />
+			<attack physical="388.11142" magical="265.02979" random="10" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="223.6362" magical="163.64727" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3990,10 +3995,11 @@
 	</npc>
 	<npc id="16079" level="55" type="Folk" name="Guardian of Dawn Kallesin">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1673.05473" mp="889.8" />
-			<attack physical="388.11142" magical="265.02979" attackSpeed="253" range="40" />
+			<attack physical="388.11142" magical="265.02979" random="10" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="223.6362" magical="163.64727" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />

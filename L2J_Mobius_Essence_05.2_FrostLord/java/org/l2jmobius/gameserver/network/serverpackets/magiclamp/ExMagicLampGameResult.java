@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the result of an interaction with a magic lamp.<br>
+ * It informs the client about the outcome of the game action.
  * @author Mobius
  */
 public class ExMagicLampGameResult extends ServerPacket
 {
 	private final Collection<MagicLampHolder> _rewards;
 	
+	/**
+	 * Creates a new {@code ExMagicLampGameResult} object.<br>
+	 * This constructor initializes the result with a set of rewards.
+	 * @param rewards The collection of {@code MagicLampHolder} objects to be given as rewards.
+	 */
 	public ExMagicLampGameResult(Collection<MagicLampHolder> rewards)
 	{
 		_rewards = rewards;

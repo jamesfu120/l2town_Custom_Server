@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Pytan, Knorkiks AI.
+ * This class defines the artificial intelligence behavior for the NPC {@code Pytan}.<br>
+ * It handles the specific actions and logic for this entity within the Lair of Antharas area.
  * @author QuangNguyen
  */
 public class Pytan extends Script
@@ -35,11 +36,23 @@ public class Pytan extends Script
 	private static final int PYTAN = 20761;
 	private static final int KNORIKS = 20405;
 	
+	/**
+	 * Private constructor for the {@code Pytan} class.<br>
+	 * This constructor registers the NPC ID for {@code PYTAN}.
+	 */
 	private Pytan()
 	{
 		addKillId(PYTAN);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for spawning new entities.<br>
+	 * It determines the correct attacker based on whether a summon was used.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -52,6 +65,11 @@ public class Pytan extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Pytan} class.<br>
+	 * It initializes a new instance of the {@code Pytan} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Pytan();

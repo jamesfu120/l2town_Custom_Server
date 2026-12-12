@@ -39,6 +39,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Manages the logic for the Chuseok Harvest Festival event.<br>
+ * This class handles the festival mechanics and activities for players.<br>
+ * It extends {@code LongTimeEvent} to manage its duration.
  * @URL https://l2central.info/main/events_and_promos/1459.html
  * @author CostyKiller
  */
@@ -61,6 +64,12 @@ public class ChuseokHarvestFestival extends LongTimeEvent
 	// Moon Location
 	private static final Location FULL_MOON_LOC = new Location(81241, 148863, -3472);
 	
+	/**
+	 * Initializes the {@code ChuseokHarvestFestival} event.<br>
+	 * This constructor sets up the required NPCs and dialogue IDs.<br>
+	 * It registers the {@code MOON_RABBIT} as a starting NPC.<br>
+	 * It links the initial talk and subsequent dialogues to the {@code FULL_MOON}.
+	 */
 	public ChuseokHarvestFestival()
 	{
 		addStartNpc(MOON_RABBIT);
@@ -68,6 +77,14 @@ public class ChuseokHarvestFestival extends LongTimeEvent
 		addTalkId(MOON_RABBIT, FULL_MOON);
 	}
 	
+	/**
+	 * Handles specific interactions for the Chuseok Harvest Festival event.<br>
+	 * This method processes requests like getting tickets, buffs, or teleporting.
+	 * @param event The identifier of the action being performed.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -142,12 +159,25 @@ public class ChuseokHarvestFestival extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles the daily reset logic for the Chuseok Harvest Festival.<br>
+	 * This method clears event variables for both online and offline players.<br>
+	 * It ensures that progress is reset correctly every day during the event period.
+	 * @param event The {@code OnDailyReset} event object containing reset details.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -178,6 +208,11 @@ public class ChuseokHarvestFestival extends LongTimeEvent
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code ChuseokHarvestFestival} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new ChuseokHarvestFestival();

@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about the daily missions related to the Dethrone system.<br>
+ * It provides the client with necessary data from {@code DailyMissionDataConquest} for a specific player.
  * @author CostyKiller
  */
 public class ExDethroneDailyMissionInfo extends ServerPacket
@@ -39,12 +41,23 @@ public class ExDethroneDailyMissionInfo extends ServerPacket
 	private final Player _player;
 	private final Collection<DailyMissionDataHolder> _rewards;
 	
+	/**
+	 * Creates a new {@code ExDethroneDailyMissionInfo} packet for a specific player.<br>
+	 * This constructor initializes the rewards based on the player's daily mission data.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExDethroneDailyMissionInfo(Player player)
 	{
 		_player = player;
 		_rewards = DailyMissionDataConquest.getInstance().getDailyMissionData(player);
 	}
 	
+	/**
+	 * Creates a new {@code ExDethroneDailyMissionInfo} packet for a specific player.<br>
+	 * This constructor initializes the packet with a single reward from the provided holder.
+	 * @param player The {@code Player} who will receive this information.
+	 * @param holder The {@code DailyMissionDataHolder} containing the mission data.
+	 */
 	public ExDethroneDailyMissionInfo(Player player, DailyMissionDataHolder holder)
 	{
 		_player = player;

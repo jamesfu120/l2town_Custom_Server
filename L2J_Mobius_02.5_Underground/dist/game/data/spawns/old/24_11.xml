@@ -1,5 +1,355 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_01" minZ="-3712" maxZ="-3112">
+				<node x="131244" y="-199788" />
+				<node x="132364" y="-200060" />
+				<node x="133772" y="-199960" />
+				<node x="134412" y="-196972" />
+				<node x="131312" y="-196984" />
+			</territory>
+		</territories>
+		<npc id="20323" count="2" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20521" count="2" respawnTime="20sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="3" respawnTime="20sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_02" minZ="-3748" maxZ="-3148">
+				<node x="131244" y="-207064" />
+				<node x="133204" y="-206512" />
+				<node x="134956" y="-204996" />
+				<node x="135220" y="-203776" />
+				<node x="133360" y="-201068" />
+				<node x="131204" y="-201136" />
+			</territory>
+		</territories>
+		<npc id="20370" count="3" respawnTime="20sec" /> <!-- Barbed Bat -->
+		<npc id="20510" count="3" respawnTime="20sec" /> <!-- Puma -->
+		<npc id="20528" count="3" respawnTime="20sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_03" minZ="-3784" maxZ="-3384">
+				<node x="131208" y="-210156" />
+				<node x="132644" y="-208900" />
+				<node x="132968" y="-207492" />
+				<node x="131248" y="-207992" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="20sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_04" minZ="-3760" maxZ="-3360">
+				<node x="135168" y="-199972" />
+				<node x="138956" y="-201436" />
+				<node x="139132" y="-196896" />
+				<node x="135988" y="-196872" />
+			</territory>
+		</territories>
+		<npc id="20777" count="14" respawnTime="20sec" /> <!-- Hunter Bear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_05" minZ="-3788" maxZ="-3388">
+				<node x="136828" y="-200604" />
+				<node x="138180" y="-203568" />
+				<node x="138832" y="-202756" />
+				<node x="138908" y="-201452" />
+			</territory>
+		</territories>
+		<npc id="20777" count="3" respawnTime="20sec" /> <!-- Hunter Bear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_06" minZ="-3796" maxZ="-3396">
+				<node x="137360" y="-204504" />
+				<node x="137592" y="-203964" />
+				<node x="136940" y="-201716" />
+				<node x="135848" y="-201664" />
+			</territory>
+		</territories>
+		<npc id="20777" count="8" respawnTime="20sec" /> <!-- Hunter Bear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_07" minZ="-3700" maxZ="-2700">
+				<node x="140296" y="-202552" />
+				<node x="142732" y="-204104" />
+				<node x="144784" y="-200932" />
+				<node x="142976" y="-199312" />
+				<node x="140624" y="-199800" />
+			</territory>
+		</territories>
+		<npc id="20403" count="2" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="3" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="3" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_08" minZ="-3608" maxZ="-2608">
+				<node x="142796" y="-204224" />
+				<node x="144692" y="-205856" />
+				<node x="145776" y="-204416" />
+				<node x="143700" y="-202888" />
+			</territory>
+		</territories>
+		<npc id="20502" count="2" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="1" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_09" minZ="-3760" maxZ="-3260">
+				<node x="141056" y="-206992" />
+				<node x="142632" y="-207684" />
+				<node x="142848" y="-206376" />
+				<node x="140916" y="-203720" />
+				<node x="139752" y="-204540" />
+			</territory>
+		</territories>
+		<npc id="20403" count="2" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="1" respawnTime="20sec" /> <!-- Twink Puma -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_10" minZ="-3764" maxZ="-3364">
+				<node x="137432" y="-208624" />
+				<node x="139356" y="-208660" />
+				<node x="140812" y="-206592" />
+				<node x="139692" y="-204516" />
+				<node x="135924" y="-207436" />
+			</territory>
+		</territories>
+		<npc id="20403" count="3" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="2" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="3" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_11" minZ="-3756" maxZ="-3156">
+				<node x="138484" y="-210908" />
+				<node x="142752" y="-211744" />
+				<node x="143860" y="-210364" />
+				<node x="139464" y="-208788" />
+				<node x="138064" y="-208788" />
+			</territory>
+		</territories>
+		<npc id="20403" count="2" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="3" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="3" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_12" minZ="-3752" maxZ="-3152">
+				<node x="141936" y="-209608" />
+				<node x="144156" y="-210404" />
+				<node x="145216" y="-209920" />
+				<node x="145420" y="-209148" />
+				<node x="144464" y="-208296" />
+				<node x="142244" y="-207976" />
+			</territory>
+		</territories>
+		<npc id="20403" count="2" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="2" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="3" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_13" minZ="-3788" maxZ="-3388">
+				<node x="135964" y="-211844" />
+				<node x="137432" y="-211440" />
+				<node x="137180" y="-209696" />
+				<node x="136808" y="-208824" />
+				<node x="135664" y="-208092" />
+			</territory>
+		</territories>
+		<npc id="20502" count="1" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="1" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_14" minZ="-3848" maxZ="-3398">
+				<node x="138152" y="-213716" />
+				<node x="138540" y="-212796" />
+				<node x="138180" y="-211936" />
+				<node x="137488" y="-211492" />
+				<node x="135968" y="-211880" />
+				<node x="136184" y="-212932" />
+				<node x="137096" y="-213704" />
+			</territory>
+		</territories>
+		<npc id="20403" count="1" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="1" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_15" minZ="-3840" maxZ="-3490">
+				<node x="138680" y="-212836" />
+				<node x="141248" y="-213916" />
+				<node x="141812" y="-212548" />
+				<node x="139836" y="-211924" />
+				<node x="138536" y="-212040" />
+			</territory>
+		</territories>
+		<npc id="20403" count="2" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="2" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="3" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_17" minZ="-3724" maxZ="-3324">
+				<node x="145100" y="-211856" />
+				<node x="147540" y="-213580" />
+				<node x="148552" y="-212608" />
+				<node x="145632" y="-211596" />
+			</territory>
+		</territories>
+		<npc id="20403" count="3" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="6" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_18" minZ="-3544" maxZ="-3144">
+				<node x="147816" y="-215268" />
+				<node x="151492" y="-215520" />
+				<node x="150272" y="-213116" />
+				<node x="148672" y="-212720" />
+				<node x="147632" y="-213632" />
+			</territory>
+		</territories>
+		<npc id="20403" count="3" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="2" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="2" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_19" minZ="-3604" maxZ="-2954">
+				<node x="146116" y="-217620" />
+				<node x="147992" y="-218480" />
+				<node x="153624" y="-217424" />
+				<node x="153336" y="-215692" />
+				<node x="147836" y="-215316" />
+			</territory>
+		</territories>
+		<npc id="20403" count="3" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="4" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="3" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_20" minZ="-3624" maxZ="-2624">
+				<node x="148408" y="-211400" />
+				<node x="149880" y="-211636" />
+				<node x="150248" y="-209796" />
+				<node x="150216" y="-208612" />
+				<node x="147372" y="-208720" />
+			</territory>
+		</territories>
+		<npc id="20403" count="3" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="2" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="2" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2411_21" minZ="-3780" maxZ="-3380">
+				<node x="153008" y="-214028" />
+				<node x="153940" y="-212960" />
+				<node x="153312" y="-208984" />
+				<node x="151176" y="-209172" />
+				<node x="151276" y="-211508" />
+			</territory>
+		</territories>
+		<npc id="20403" count="2" respawnTime="20sec" /> <!-- Hunter Tarantula -->
+		<npc id="20502" count="2" respawnTime="20sec" /> <!-- Twink Puma -->
+		<npc id="20508" count="3" respawnTime="20sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart09_2411_22" minZ="-3804" maxZ="-3404">
+				<node x="157424" y="-211716" />
+				<node x="158340" y="-211820" />
+				<node x="159492" y="-210300" />
+				<node x="159324" y="-208908" />
+				<node x="156380" y="-209644" />
+			</territory>
+		</territories>
+		<npc id="21124" count="2" respawnTime="20sec" /> <!-- Red Eye Barbed Bat -->
+		<npc id="21125" count="2" respawnTime="20sec" /> <!-- Northern Trimden -->
+		<npc id="21126" count="2" respawnTime="20sec" /> <!-- Kerope Werewolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart09_2411_23" minZ="-3812" maxZ="-3412">
+				<node x="158600" y="-215100" />
+				<node x="160316" y="-214308" />
+				<node x="161348" y="-213132" />
+				<node x="160672" y="-211972" />
+				<node x="157624" y="-211992" />
+				<node x="156788" y="-214636" />
+				<node x="157580" y="-214992" />
+			</territory>
+		</territories>
+		<npc id="21124" count="2" respawnTime="20sec" /> <!-- Red Eye Barbed Bat -->
+		<npc id="21125" count="2" respawnTime="20sec" /> <!-- Northern Trimden -->
+		<npc id="21126" count="2" respawnTime="20sec" /> <!-- Kerope Werewolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart09_2411_24" minZ="-3768" maxZ="-3168">
+				<node x="155644" y="-219308" />
+				<node x="158572" y="-219180" />
+				<node x="159476" y="-216236" />
+				<node x="155356" y="-215548" />
+			</territory>
+		</territories>
+		<npc id="21124" count="3" respawnTime="20sec" /> <!-- Red Eye Barbed Bat -->
+		<npc id="21125" count="3" respawnTime="20sec" /> <!-- Northern Trimden -->
+		<npc id="21126" count="2" respawnTime="20sec" /> <!-- Kerope Werewolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart09_2411_25" minZ="-3792" maxZ="-3392">
+				<node x="156588" y="-221328" />
+				<node x="159044" y="-220764" />
+				<node x="158968" y="-219320" />
+				<node x="155684" y="-219348" />
+				<node x="155912" y="-220568" />
+			</territory>
+		</territories>
+		<npc id="21124" count="2" respawnTime="20sec" /> <!-- Red Eye Barbed Bat -->
+		<npc id="21125" count="2" respawnTime="20sec" /> <!-- Northern Trimden -->
+		<npc id="21126" count="2" respawnTime="20sec" /> <!-- Kerope Werewolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart09_2411_26" minZ="-3768" maxZ="-3368">
+				<node x="159152" y="-220772" />
+				<node x="160864" y="-220944" />
+				<node x="161796" y="-218864" />
+				<node x="159816" y="-217432" />
+				<node x="159100" y="-218708" />
+			</territory>
+		</territories>
+		<npc id="21124" count="2" respawnTime="20sec" /> <!-- Red Eye Barbed Bat -->
+		<npc id="21125" count="2" respawnTime="20sec" /> <!-- Northern Trimden -->
+		<npc id="21126" count="2" respawnTime="20sec" /> <!-- Kerope Werewolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart09_2411_27" minZ="-3792" maxZ="-3392">
+				<node x="161488" y="-218548" />
+				<node x="163572" y="-217208" />
+				<node x="163640" y="-215356" />
+				<node x="160372" y="-216764" />
+				<node x="160008" y="-217508" />
+			</territory>
+		</territories>
+		<npc id="21124" count="2" respawnTime="20sec" /> <!-- Red Eye Barbed Bat -->
+		<npc id="21125" count="2" respawnTime="20sec" /> <!-- Northern Trimden -->
+		<npc id="21126" count="2" respawnTime="20sec" /> <!-- Kerope Werewolf -->
+	</spawn>
 	<spawn name="24_11">
 		<group>
 			<npc id="30556" x="154132" y="-220070" z="-3400" respawnTime="60sec" /> <!-- Toma -->
@@ -9,178 +359,9 @@
 			<npc id="31035" x="138565" y="-212712" z="-3544" heading="58647" respawnTime="60sec" /> <!-- Defender -->
 			<npc id="31035" x="150281" y="-217843" z="-3432" heading="65028" respawnTime="60sec" /> <!-- Defender -->
 			<npc id="31035" x="160293" y="-218195" z="-3544" heading="60956" respawnTime="60sec" /> <!-- Defender -->
-			<npc id="20323" x="133863" y="-198354" z="-3632" heading="21695" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
-			<npc id="20323" x="132130" y="-199714" z="-3328" heading="59450" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
-			<npc id="20370" x="132140" y="-201469" z="-3448" heading="26784" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20370" x="132834" y="-204603" z="-3576" heading="42757" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20370" x="132816" y="-202387" z="-3648" heading="17990" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20403" x="141887" y="-199927" z="-3368" heading="18332" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="140140" y="-204938" z="-3568" heading="37688" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="143311" y="-201271" z="-3184" heading="19304" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="140899" y="-205438" z="-3680" heading="47598" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="149198" y="-208783" z="-2896" heading="44127" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="143007" y="-210547" z="-3576" heading="25551" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="141923" y="-210173" z="-3232" heading="34351" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="142768" y="-209183" z="-3576" heading="49153" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="145068" y="-209436" z="-3512" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="137679" y="-207080" z="-3544" heading="53580" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="136983" y="-206953" z="-3544" heading="38646" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="136721" y="-207302" z="-3536" heading="18907" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="136352" y="-212828" z="-3528" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="138922" y="-212175" z="-3688" heading="39619" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="140878" y="-212861" z="-3624" heading="47766" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="147008" y="-216821" z="-3168" heading="53373" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="147149" y="-212360" z="-3552" heading="58276" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="149369" y="-214400" z="-3416" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="146992" y="-213184" z="-3664" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="150527" y="-214820" z="-3376" heading="39408" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="150782" y="-214527" z="-3352" heading="27136" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="146374" y="-217637" z="-3312" heading="61144" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="151741" y="-216268" z="-3400" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="148193" y="-212669" z="-3384" heading="4476" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="149519" y="-210767" z="-3288" heading="53663" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="149536" y="-210052" z="-3184" heading="19968" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="152107" y="-210623" z="-3720" heading="13870" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20403" x="152518" y="-209381" z="-3584" heading="27858" respawnTime="20sec" /> <!-- Hunter Tarantula -->
-			<npc id="20502" x="141585" y="-199896" z="-3456" heading="23630" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="142536" y="-199563" z="-3168" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="143746" y="-203572" z="-3208" heading="47078" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="145156" y="-204097" z="-2808" heading="28071" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="143935" y="-201577" z="-3080" heading="17849" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="139615" y="-205836" z="-3664" heading="11301" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="142192" y="-206465" z="-3584" heading="51395" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="148945" y="-208767" z="-2808" heading="62137" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="143045" y="-209552" z="-3688" heading="17329" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="143186" y="-210417" z="-3648" heading="36425" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="142217" y="-209100" z="-3408" heading="38640" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="136532" y="-210435" z="-3496" heading="13752" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="136459" y="-207219" z="-3584" heading="56950" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="141107" y="-211021" z="-3192" heading="57514" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="139720" y="-212095" z="-3720" heading="48834" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="142629" y="-211258" z="-3440" heading="42536" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="140981" y="-213322" z="-3592" heading="31767" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="147382" y="-216214" z="-3064" heading="23831" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="149028" y="-213144" z="-3464" heading="23251" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="147884" y="-216375" z="-3224" heading="42425" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="147702" y="-216775" z="-3272" heading="12678" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="150186" y="-214739" z="-3392" heading="48727" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="150675" y="-217550" z="-3408" heading="51631" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="151964" y="-212183" z="-3680" heading="21642" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="152343" y="-210942" z="-3720" heading="25615" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20502" x="149716" y="-209927" z="-3184" heading="37428" respawnTime="20sec" /> <!-- Twink Puma -->
-			<npc id="20508" x="141323" y="-200939" z="-3520" heading="17501" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="143509" y="-203589" z="-3240" heading="53147" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="143670" y="-201015" z="-3120" heading="43904" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="143656" y="-200280" z="-3024" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="140017" y="-205950" z="-3680" heading="35100" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="140104" y="-205897" z="-3688" heading="37644" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="143587" y="-208880" z="-3672" heading="29079" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="139975" y="-209822" z="-3200" heading="34152" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="142110" y="-209557" z="-3368" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="141753" y="-210530" z="-3192" heading="30785" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="145114" y="-209431" z="-3504" heading="65363" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="138642" y="-210715" z="-3200" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="136231" y="-207463" z="-3600" heading="41894" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="136079" y="-209687" z="-3512" heading="34519" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="137247" y="-211832" z="-3560" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="140949" y="-212637" z="-3696" heading="30105" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="140655" y="-213223" z="-3568" heading="31705" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="141307" y="-213025" z="-3600" heading="29059" respawnTime="20sec" /> <!-- Plunder Tarantula -->
 			<npc id="20508" x="142818" y="-213334" z="-3584" heading="19210" respawnTime="20sec" /> <!-- Plunder Tarantula -->
 			<npc id="20508" x="143454" y="-213525" z="-3552" heading="64751" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="146129" y="-212288" z="-3640" heading="23608" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="146425" y="-212416" z="-3624" heading="782" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="147825" y="-213700" z="-3376" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="148333" y="-209152" z="-2944" heading="35464" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="145616" y="-212095" z="-3592" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="148309" y="-214848" z="-3240" heading="46682" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="149867" y="-211375" z="-3456" heading="15517" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="146820" y="-212788" z="-3624" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="147056" y="-217665" z="-3264" heading="34022" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="147463" y="-217231" z="-3296" heading="10015" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="148824" y="-217479" z="-3480" heading="10724" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="152788" y="-212503" z="-3720" heading="46822" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="153375" y="-211831" z="-3672" heading="55115" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="152954" y="-212532" z="-3720" heading="13595" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="147508" y="-212689" z="-3488" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20508" x="147508" y="-212590" z="-3488" respawnTime="20sec" /> <!-- Plunder Tarantula -->
-			<npc id="20510" x="132421" y="-202126" z="-3560" heading="14557" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20510" x="132404" y="-201981" z="-3536" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20510" x="131922" y="-205864" z="-3528" heading="10207" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20521" x="132780" y="-199202" z="-3456" heading="15562" respawnTime="20sec" /> <!-- Whinstone Golem -->
-			<npc id="20521" x="132982" y="-198520" z="-3616" respawnTime="20sec" /> <!-- Whinstone Golem -->
-			<npc id="20526" x="133972" y="-197134" z="-3640" heading="1142" respawnTime="20sec" /> <!-- Obsidian Golem -->
-			<npc id="20526" x="132400" y="-198977" z="-3480" heading="1039" respawnTime="20sec" /> <!-- Obsidian Golem -->
-			<npc id="20526" x="131718" y="-198520" z="-3496" respawnTime="20sec" /> <!-- Obsidian Golem -->
-			<npc id="20528" x="134968" y="-204857" z="-3696" heading="44310" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="132741" y="-204493" z="-3560" heading="6440" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="131672" y="-202661" z="-3448" heading="2323" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="131709" y="-208163" z="-3568" heading="25194" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="131880" y="-208894" z="-3584" heading="45175" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20777" x="136506" y="-198318" z="-3656" heading="11748" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="136029" y="-198550" z="-3592" heading="27684" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="138352" y="-198484" z="-3536" heading="65297" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="136752" y="-199970" z="-3528" heading="2401" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137023" y="-199734" z="-3512" heading="35324" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="136286" y="-199215" z="-3544" heading="23948" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="135941" y="-200139" z="-3560" heading="57345" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="135455" y="-199543" z="-3592" heading="22276" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="138253" y="-199728" z="-3504" heading="52518" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="138416" y="-200367" z="-3520" heading="25253" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="138527" y="-199475" z="-3504" heading="50641" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="138573" y="-199599" z="-3504" heading="29467" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137893" y="-199447" z="-3552" heading="57345" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="138493" y="-199125" z="-3520" heading="24686" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="138320" y="-201413" z="-3512" heading="11577" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137866" y="-201868" z="-3560" heading="44370" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="138144" y="-202487" z="-3560" heading="13252" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137425" y="-203475" z="-3720" heading="17437" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137231" y="-203901" z="-3616" heading="56870" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137061" y="-202989" z="-3648" heading="9482" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137153" y="-203226" z="-3672" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137066" y="-202516" z="-3696" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137179" y="-203520" z="-3648" heading="14243" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="136464" y="-202111" z="-3592" heading="55175" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="20777" x="137217" y="-203157" z="-3696" heading="52590" respawnTime="20sec" /> <!-- Hunter Bear -->
-			<npc id="21124" x="159325" y="-210225" z="-3632" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="159015" y="-210080" z="-3656" heading="61695" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="159077" y="-213999" z="-3632" heading="43371" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="159319" y="-214379" z="-3592" heading="32214" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="156817" y="-216354" z="-3400" heading="65299" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="156070" y="-215823" z="-3280" heading="17915" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="156308" y="-219167" z="-3584" heading="26416" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="157769" y="-220796" z="-3552" heading="61627" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="158531" y="-220405" z="-3560" heading="33322" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="160105" y="-220522" z="-3488" heading="46272" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="160926" y="-220193" z="-3616" heading="6501" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="162340" y="-217649" z="-3696" heading="19972" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21124" x="162195" y="-216821" z="-3648" heading="7996" respawnTime="120sec" /> <!-- Red Eye Barbed Bat -->
-			<npc id="21125" x="157513" y="-210928" z="-3624" heading="58054" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="157465" y="-211530" z="-3536" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="158156" y="-212292" z="-3464" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="160453" y="-212560" z="-3704" heading="5038" respawnTime="120sec" /> <!-- Northern Trimden -->
 			<npc id="21125" x="160892" y="-212316" z="-3704" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="155925" y="-216132" z="-3296" heading="56613" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="156080" y="-216903" z="-3424" heading="10052" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="159982" y="-217900" z="-3456" heading="19416" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="157736" y="-219001" z="-3720" heading="57345" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="156895" y="-220251" z="-3600" heading="26707" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="157762" y="-221044" z="-3544" heading="65139" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="159772" y="-219304" z="-3480" heading="64347" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="161891" y="-218077" z="-3696" heading="57063" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21125" x="163064" y="-216168" z="-3632" heading="50011" respawnTime="120sec" /> <!-- Northern Trimden -->
-			<npc id="21126" x="160039" y="-214405" z="-3600" heading="40021" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="156156" y="-217053" z="-3456" heading="46713" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="156803" y="-216167" z="-3360" heading="10671" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="159353" y="-219152" z="-3408" heading="52992" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="161075" y="-219001" z="-3656" heading="21219" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="156310" y="-220317" z="-3584" heading="53606" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="158779" y="-220419" z="-3528" heading="8627" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="162149" y="-217736" z="-3704" heading="6711" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="161848" y="-216989" z="-3648" heading="20966" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="159170" y="-209790" z="-3664" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="158677" y="-210706" z="-3624" heading="11378" respawnTime="120sec" /> <!-- Kerope Werewolf -->
-			<npc id="21126" x="160158" y="-212159" z="-3664" heading="59483" respawnTime="120sec" /> <!-- Kerope Werewolf -->
 		</group>
 	</spawn>
 </list>

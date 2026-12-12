@@ -36,8 +36,22 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
+/**
+ * Handles the logic for {@code SoulShots} items.<br>
+ * This class manages how players use these items to trigger specific effects or skills.
+ */
 public class SoulShots implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a Soul Shot item.<br>
+	 * This method validates if the user is a {@code Player} and has a compatible weapon.<br>
+	 * It checks for correct grades, available charges, and active shot status.<br>
+	 * If successful, it consumes the items and triggers the corresponding visual effects.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the Soul Shot was successfully activated, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -89,9 +103,10 @@ public class SoulShots implements IItemHandler
 		
 		// Consume Soul shots if player has enough of them.
 		int count = weaponItem.getSoulShotCount();
-		if ((weaponItem.getReducedSoulShot() > 0) && (Rnd.get(100) < weaponItem.getReducedSoulShotChance()))
+		final int reducedSoulShot = weaponItem.getReducedSoulShot();
+		if ((reducedSoulShot > 0) && (Rnd.get(100) < weaponItem.getReducedSoulShotChance()))
 		{
-			count = weaponItem.getReducedSoulShot();
+			count = reducedSoulShot;
 		}
 		
 		if (!player.destroyItem(ItemProcessType.NONE, item.getObjectId(), count, null, false))

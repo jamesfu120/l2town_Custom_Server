@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Sorrowful Sound of Flute (363)
+ */
 public class Q00363_SorrowfulSoundOfFlute extends Quest
 {
 	// NPCs
@@ -68,23 +71,43 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 		{
 			case "30956-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 15))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30956-05.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				giveItems(player, CLOTHES, 1);
 				break;
 			}
 			case "30956-06.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				giveItems(player, NANARIN_FLUTE, 1);
 				break;
 			}
 			case "30956-07.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				giveItems(player, BLACK_BEER, 1);
 				break;

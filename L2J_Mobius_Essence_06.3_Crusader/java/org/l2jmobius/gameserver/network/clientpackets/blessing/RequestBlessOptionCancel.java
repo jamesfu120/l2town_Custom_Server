@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.blessing.ExBlessOptionCancel;
 
 /**
+ * This packet is sent by the client to cancel a pending blessing option.<br>
+ * It informs the server that the player no longer wishes to proceed with the current selection.
  * @author Horus
  */
 public class RequestBlessOptionCancel extends ClientPacket

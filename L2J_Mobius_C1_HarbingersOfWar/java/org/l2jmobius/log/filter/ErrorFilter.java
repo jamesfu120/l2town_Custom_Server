@@ -23,8 +23,16 @@ package org.l2jmobius.log.filter;
 import java.util.logging.Filter;
 import java.util.logging.LogRecord;
 
+/**
+ * Filters log records, passing only those that carry a thrown exception.
+ */
 public class ErrorFilter implements Filter
 {
+	/**
+	 * Tests whether the record carries a thrown exception.
+	 * @param record the log record to test
+	 * @return {@code true} if the record has a thrown {@code Throwable}, {@code false} otherwise
+	 */
 	@Override
 	public boolean isLoggable(LogRecord record)
 	{

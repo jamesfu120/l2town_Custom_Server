@@ -1,33 +1,35 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00641_AttackSailren;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00126_TheNameOfEvil2.Q00126_TheNameOfEvil2;
 
 /**
  * Attack Sailren! (641)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00641_AttackSailren extends Quest
 {
@@ -39,7 +41,7 @@ public class Q00641_AttackSailren extends Quest
 	private static final int GAZKH = 8784;
 	
 	// Monsters
-	private static int[] MOBS =
+	private static final int[] MOBS =
 	{
 		22196, // Velociraptor
 		22197, // Velociraptor
@@ -48,6 +50,10 @@ public class Q00641_AttackSailren extends Quest
 		22223, // Velociraptor
 		22199, // Pterosaur
 	};
+	
+	// Misc
+	private static final int MIN_LEVEL = 77;
+	private static final int GAZKH_FRAGMENT_COUNT = 30;
 	
 	public Q00641_AttackSailren()
 	{
@@ -64,80 +70,84 @@ public class Q00641_AttackSailren extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
-		switch (event)
+		if (event.equals("32109-0c.htm") || event.equals("32109-1.html"))
 		{
-			case "32109-1.html":
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasSpokenTheNameOfEvil(player))
+			{
+				return null;
+			}
+			
+			// The first page only puts the question; the accept lands on the second.
+			if (event.equals("32109-1.html"))
 			{
 				qs.startQuest();
-				break;
 			}
-			case "32109-2a.html":
-			{
-				if (getQuestItemsCount(player, GAZKH_FRAGMENT) >= 30)
-				{
-					giveItems(player, GAZKH, 1);
-					qs.exitQuest(true, true);
-				}
-				break;
-			}
+			
+			return event;
 		}
 		
-		return event;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember != null)
+		if (event.equals("32109-2a.html"))
 		{
-			final QuestState qs = getQuestState(partyMember, false);
-			if (qs != null)
+			if (!qs.isCond(2) || (getQuestItemsCount(player, GAZKH_FRAGMENT) < GAZKH_FRAGMENT_COUNT))
 			{
-				giveItems(partyMember, GAZKH_FRAGMENT, 1);
-				if (getQuestItemsCount(partyMember, GAZKH_FRAGMENT) < 30)
-				{
-					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-				else
-				{
-					qs.setCond(2, true);
-				}
+				return null;
 			}
+			
+			giveItems(player, GAZKH, 1);
+			qs.exitQuest(true, true);
+			return event;
 		}
+		
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
-		QuestState qs = getQuestState(player, true);
-		
-		switch (qs.getState())
+		final QuestState qs = getQuestState(player, true);
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			// The statue ignores anyone who is both too weak and a stranger to Asamah.
+			final boolean spoken = hasSpokenTheNameOfEvil(player);
+			if (player.getLevel() < MIN_LEVEL)
 			{
-				if (player.getLevel() < 77)
-				{
-					htmltext = "32109-0.htm";
-				}
-				else
-				{
-					qs = player.getQuestState(Q00126_TheNameOfEvil2.class.getSimpleName());
-					htmltext = ((qs != null) && qs.isCompleted()) ? "32109-0a.htm" : "32109-0b.htm";
-				}
-				break;
+				return spoken ? "32109-0.htm" : getNoQuestMsg(player);
 			}
-			case State.STARTED:
-			{
-				htmltext = qs.isCond(1) ? "32109-1a.html" : "32109-2.html";
-				break;
-			}
+			
+			return spoken ? "32109-0a.htm" : "32109-0b.htm";
 		}
 		
-		return htmltext;
+		if (qs.isStarted())
+		{
+			return qs.isCond(1) ? "32109-1a.html" : "32109-2.html";
+		}
+		
+		return getNoQuestMsg(player);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		// The helper plays the middle sound itself once the thirtieth fragment lands.
+		if (giveItemRandomly(qs.getPlayer(), npc, GAZKH_FRAGMENT, 1, GAZKH_FRAGMENT_COUNT, 1, true) && qs.isCond(1))
+		{
+			qs.setCond(2);
+		}
+	}
+	
+	private static boolean hasSpokenTheNameOfEvil(Player player)
+	{
+		final QuestState qs = player.getQuestState(Q00126_TheNameOfEvil2.class.getSimpleName());
+		return (qs != null) && qs.isCompleted();
 	}
 }

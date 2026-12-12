@@ -30,7 +30,8 @@ import org.l2jmobius.commons.util.TraceUtil;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
- * Movement task manager class.
+ * This class manages movement-related tasks for entities in the game world.<br>
+ * It handles the execution of periodic movements to ensure smooth character and NPC motion.
  * @author Mobius
  */
 public class MovementTaskManager
@@ -44,6 +45,11 @@ public class MovementTaskManager
 	private static final int TASK_DELAY_CREATURE = 100;
 	private static final int TASK_DELAY_PLAYER = 50;
 	
+	/**
+	 * Initializes a new instance of the {@code MovementTaskManager}.<br>
+	 * This constructor is protected to restrict instantiation.<br>
+	 * Use {@code getInstance} instead.
+	 */
 	protected MovementTaskManager()
 	{
 	}
@@ -94,8 +100,10 @@ public class MovementTaskManager
 	}
 	
 	/**
-	 * Add a Creature to moving objects of MovementTaskManager.
-	 * @param creature The Creature to add to moving objects of MovementTaskManager.
+	 * Adds a {@code Creature} to the movement task system.<br>
+	 * This method assigns the creature to an appropriate pool based on its type.<br>
+	 * It ensures that moving objects are processed by the background threads.
+	 * @param creature The {@code Creature} to be registered for movement tasks.
 	 */
 	public synchronized void registerMovingObject(Creature creature)
 	{
@@ -149,6 +157,11 @@ public class MovementTaskManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code MovementTaskManager}.<br>
+	 * Use this method to access the global movement task manager.
+	 * @return The single instance of {@code MovementTaskManager}.
+	 */
 	public static MovementTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -13,7 +13,7 @@
 			<defence physical="2231.41361256545" magical="1293.5220223593" />
 			<attribute>
 				<attack type="EARTH" value="400" />
-				<defence fire="400" water="400" wind="350" earth="400" holy="400" dark="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -58,8 +58,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="56" />
@@ -98,8 +98,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -144,8 +144,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<collision>
@@ -169,8 +169,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -209,8 +209,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="65" />
@@ -250,8 +250,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="39" />
@@ -285,8 +285,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="88" />
@@ -320,8 +320,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="39" />
@@ -355,8 +355,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -391,8 +391,8 @@
 			<attack physical="59542.3510592642" magical="9095.40427545412" critical="8" attackSpeed="253" range="400" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -431,8 +431,8 @@
 			<attack physical="94440.7204706402" magical="13873.7978952135" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="250" water="200" wind="250" earth="250" holy="250" dark="250" />
+				<attack type="FIRE" value="300" />
+				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -468,8 +468,8 @@
 			<attack physical="94440.7204706402" magical="13873.7978952135" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="250" water="200" wind="250" earth="250" holy="250" dark="250" />
+				<attack type="FIRE" value="300" />
+				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -505,8 +505,8 @@
 			<attack physical="94440.7204706402" magical="13873.7978952135" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="250" water="200" wind="250" earth="250" holy="250" dark="250" />
+				<attack type="FIRE" value="300" />
+				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -543,8 +543,8 @@
 			<attack physical="94440.7204706402" magical="13873.7978952135" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="250" water="200" wind="250" earth="250" holy="250" dark="250" />
+				<attack type="FIRE" value="300" />
+				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -580,8 +580,8 @@
 			<attack physical="94440.7204706402" magical="13873.7978952135" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="250" water="200" wind="250" earth="250" holy="250" dark="250" />
+				<attack type="FIRE" value="300" />
+				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 		</stats>
 		<skillList>

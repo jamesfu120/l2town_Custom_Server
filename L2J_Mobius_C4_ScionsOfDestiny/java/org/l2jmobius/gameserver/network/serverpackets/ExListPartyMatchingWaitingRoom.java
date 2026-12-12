@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of parties currently waiting in the matching room to the client.<br>
+ * It allows players to see other groups that are also searching for matches.
  * @author Gnacik
  */
 public class ExListPartyMatchingWaitingRoom extends ServerPacket
@@ -37,6 +39,15 @@ public class ExListPartyMatchingWaitingRoom extends ServerPacket
 	private final int _mode;
 	private final List<Player> _members;
 	
+	/**
+	 * Creates a waiting room list for party matching.<br>
+	 * This packet sends the list of available players to a specific user.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param page The current page number of the results.
+	 * @param minLevel The minimum level required for the match.
+	 * @param maxLevel The maximum level allowed for the match.
+	 * @param mode The specific matching mode being used.
+	 */
 	public ExListPartyMatchingWaitingRoom(Player player, int page, int minLevel, int maxLevel, int mode)
 	{
 		_player = player;

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when an attribute is added to an {@code Item}.<br>
+ * It holds the necessary data for processing item attribute modifications.
  * @author NightBR
  */
 public class OnItemAttributeAdd implements IBaseEvent
@@ -33,22 +35,43 @@ public class OnItemAttributeAdd implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * This constructor initializes a new {@code OnItemAttributeAdd} event.<br>
+	 * It stores the {@code Player} who received the attribute.<br>
+	 * It also stores the specific {@code Item} involved in the event.
+	 * @param player The {@code Player} instance associated with this event.
+	 * @param item The {@code Item} instance associated with this event.
+	 */
 	public OnItemAttributeAdd(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that triggered the attribute change.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

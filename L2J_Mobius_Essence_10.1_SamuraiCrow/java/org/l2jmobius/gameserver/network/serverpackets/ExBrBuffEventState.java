@@ -25,10 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Eva's Inferno event packet. info params:<br>
- * type (1 - %, 2 - npcId),<br>
- * value (depending on type: for type 1 - % value; for type 2 - 20573-20575),<br>
- * state (0-1), endtime (only when type 2)
+ * Represents the server packet for Eva's Inferno event state.<br>
+ * It contains information regarding the event type, value, current state, and optional end time.
  */
 public class ExBrBuffEventState extends ServerPacket
 {
@@ -37,6 +35,14 @@ public class ExBrBuffEventState extends ServerPacket
 	private final int _state; // 0-1
 	private final int _endtime; // only when type 2 as unix time in seconds from 1970
 	
+	/**
+	 * Creates a new {@code ExBrBuffEventState} packet.<br>
+	 * This constructor initializes the event data for Eva's Inferno.
+	 * @param type The type of the event, where {@code 1} represents percentage and {@code 2} represents an NPC ID.
+	 * @param value The specific value associated with the type.
+	 * @param state The current state of the event, typically {@code 0} or {@code 1}.
+	 * @param endtime The Unix timestamp for the end time, used only when {@code type} is {@code 2}.
+	 */
 	public ExBrBuffEventState(int type, int value, int state, int endtime)
 	{
 		_type = type;

@@ -26,13 +26,19 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.item.type.ActionType;
+import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
+import org.l2jmobius.gameserver.entity.item.type.ItemType;
+import org.l2jmobius.gameserver.entity.itemcontainer.PetInventory;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.EnchantResult;
 
 /**
- * @version $Revision: 1.3.2.1.2.5 $ $Date: 2005/03/29 23:15:33 $
+ * Handles the client request to give an {@code Item} to a {@code Pet}.<br>
+ * This packet processes the transfer of items from the player's inventory to their pet.<br>
+ * It validates the action and updates the relevant inventories accordingly.
  */
 public class RequestGiveItemToPet extends ClientPacket
 {
@@ -87,9 +93,10 @@ public class RequestGiveItemToPet extends ClientPacket
 			return;
 		}
 		
-		if (_amount > item.getCount())
+		final long itemCount = item.getCount();
+		if (_amount > itemCount)
 		{
-			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to give item with oid " + _objectId + " to pet but has invalid count " + _amount + " item count: " + item.getCount(), GeneralConfig.DEFAULT_PUNISH);
+			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to give item with oid " + _objectId + " to pet but has invalid count " + _amount + " item count: " + itemCount, GeneralConfig.DEFAULT_PUNISH);
 			return;
 		}
 		
@@ -104,6 +111,15 @@ public class RequestGiveItemToPet extends ClientPacket
 			return;
 		}
 		
+		// Pets cannot carry arrows, bolts or shots of any kind.
+		final ItemType itemType = item.getItemType();
+		final ActionType action = item.getTemplate().getDefaultAction();
+		if ((itemType == EtcItemType.ARROW) || (itemType == EtcItemType.BOLT) || (action == ActionType.SOULSHOT) || (action == ActionType.SPIRITSHOT) || (action == ActionType.SUMMON_SOULSHOT) || (action == ActionType.SUMMON_SPIRITSHOT) || (action == ActionType.FISHINGSHOT))
+		{
+			player.sendPacket(SystemMessageId.YOUR_PET_CANNOT_CARRY_THIS_ITEM);
+			return;
+		}
+		
 		final Pet pet = player.getSummon().asPet();
 		if (pet.isDead())
 		{
@@ -111,19 +127,20 @@ public class RequestGiveItemToPet extends ClientPacket
 			return;
 		}
 		
-		if (!pet.getInventory().validateCapacity(item))
+		final PetInventory petInventory = pet.getInventory();
+		if (!petInventory.validateCapacity(item))
 		{
 			player.sendPacket(SystemMessageId.YOUR_PET_CANNOT_CARRY_ANY_MORE_ITEMS);
 			return;
 		}
 		
-		if (!pet.getInventory().validateWeight(item, _amount))
+		if (!petInventory.validateWeight(item, _amount))
 		{
 			player.sendPacket(SystemMessageId.YOUR_PET_CANNOT_CARRY_ANY_MORE_ITEMS);
 			return;
 		}
 		
-		if (player.transferItem(ItemProcessType.TRANSFER, _objectId, _amount, pet.getInventory(), pet) == null)
+		if (player.transferItem(ItemProcessType.TRANSFER, _objectId, _amount, petInventory, pet) == null)
 		{
 			PacketLogger.warning("Invalid item transfer request: " + pet.getName() + "(pet) --> " + player.getName());
 		}

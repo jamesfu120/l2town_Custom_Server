@@ -33,8 +33,22 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * This class handles special items that trigger specific events when used.<br>
+ * It allows for custom logic to be executed by a {@code Player} or other entities.<br>
+ * It implements the {@code IItemHandler} interface to process item interactions.
+ */
 public class EventItem implements IItemHandler
 {
+	/**
+	 * Handles the logic for using specific event items.<br>
+	 * This method checks if the {@code playable} entity is a {@code Player}.<br>
+	 * It processes special items like Handy's Block Checker.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -63,12 +77,20 @@ public class EventItem implements IItemHandler
 			default:
 			{
 				LOGGER.warning("EventItemHandler: Item with id: " + itemId + " is not handled");
+				break;
 			}
 		}
 		
 		return used;
 	}
 	
+	/**
+	 * Checks if the item can be used as a block checker.<br>
+	 * It verifies the player is in a valid arena and applies effects to enemies.
+	 * @param caster The {@code Player} using the item.
+	 * @param item The {@code Item} being used.
+	 * @return {@code true} if the effect was successfully applied, {@code false} otherwise.
+	 */
 	private boolean useBlockCheckerItem(Player caster, Item item)
 	{
 		final int blockCheckerArena = caster.getBlockCheckerArena();

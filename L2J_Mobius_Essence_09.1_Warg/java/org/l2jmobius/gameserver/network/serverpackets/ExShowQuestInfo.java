@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send quest information to the client.<br>
+ * It allows the game client to display specific details about a quest.
  * @author Luca Baldi
  */
 public class ExShowQuestInfo extends ServerPacket
 {
 	public static final ExShowQuestInfo STATIC_PACKET = new ExShowQuestInfo();
 	
+	/**
+	 * Private constructor for the {@code ExShowQuestInfo} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * The {@code STATIC_PACKET} instance is used instead.
+	 */
 	private ExShowQuestInfo()
 	{
 	}

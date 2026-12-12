@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.ai.NextAction;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
+import org.l2jmobius.gameserver.entity.item.Weapon;
+import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
@@ -37,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pet.ExPetSkillList;
 import org.l2jmobius.gameserver.network.serverpackets.pet.PetSummonInfo;
 
 /**
+ * Handles the client request to unequip an item from a pet.<br>
+ * This packet processes the removal of equipment and updates the {@code Pet} state.
  * @author Berezkin Nikolay
  */
 public class ExPetUnequipItem extends ClientPacket
@@ -127,19 +131,21 @@ public class ExPetUnequipItem extends ClientPacket
 		
 		if (item.isEquipable())
 		{
-			if (pet.getInventory().isItemSlotBlocked(item.getTemplate().getBodyPart()))
+			final BodyPart bodyPart = item.getTemplate().getBodyPart();
+			if (pet.getInventory().isItemSlotBlocked(bodyPart))
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_MEET_THE_REQUIRED_CONDITION_TO_EQUIP_THAT_ITEM);
 				return;
 			}
 			
-			switch (item.getTemplate().getBodyPart())
+			switch (bodyPart)
 			{
 				case LR_HAND:
 				case L_HAND:
 				case R_HAND:
 				{
-					if ((player.getActiveWeaponItem() != null) && (player.getActiveWeaponItem().getId() == FortManager.ORC_FORTRESS_FLAG))
+					final Weapon activeWeaponItem = player.getActiveWeaponItem();
+					if ((activeWeaponItem != null) && (activeWeaponItem.getId() == FortManager.ORC_FORTRESS_FLAG))
 					{
 						player.sendPacket(SystemMessageId.YOU_DO_NOT_MEET_THE_REQUIRED_CONDITION_TO_EQUIP_THAT_ITEM);
 						return;
@@ -179,7 +185,7 @@ public class ExPetUnequipItem extends ClientPacket
 				{
 					if (!item.isEquipped() && (player.getInventory().getArtifactSlots() == 0))
 					{
-						final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_DO_NOT_MEET_THE_REQUIRED_CONDITION_TO_EQUIP_THAT_ITEM);
+						final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_CANNOT_EQUIP_S1_WITHOUT_EQUIPPING_A_BROOCH);
 						sm.addItemName(item);
 						player.sendPacket(sm);
 						return;
@@ -211,6 +217,13 @@ public class ExPetUnequipItem extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Updates the stats of a {@code Pet}.<br>
+	 * Sends updated summon information to the {@code Player}.<br>
+	 * Sends the skill list for the {@code Pet} to the {@code Player}.
+	 * @param pet The {@code Pet} instance being updated.
+	 * @param player The {@code Player} receiving the packets.
+	 */
 	private void sendInfos(Pet pet, Player player)
 	{
 		pet.getStat().recalculateStats(true);

@@ -281,6 +281,11 @@ public class Q00611_AllianceWithVarkaSilenos extends Quest
 			}
 			case "31378-26.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, -1, VARKA_MARKS);
 				takeItems(player, -1, VALOR_FEATHER, WISDOM_FEATHER);
 				qs.exitQuest(true, true);

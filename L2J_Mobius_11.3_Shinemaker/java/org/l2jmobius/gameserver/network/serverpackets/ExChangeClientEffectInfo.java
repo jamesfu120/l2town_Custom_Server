@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to synchronize client-side effect information.<br>
+ * It ensures that visual effects are consistent between the server and the {@code GameClient}.
  * @author UnAfraid
  */
 public class ExChangeClientEffectInfo extends ServerPacket
@@ -33,14 +35,11 @@ public class ExChangeClientEffectInfo extends ServerPacket
 	private final int _value;
 	
 	/**
-	 * @param type
-	 *            <ul>
-	 *            <li>0 - ChangeZoneState</li>
-	 *            <li>1 - SetL2Fog</li>
-	 *            <li>2 - postEffectData</li>
-	 *            </ul>
-	 * @param key
-	 * @param value
+	 * Creates a new {@code ExChangeClientEffectInfo} object.<br>
+	 * This constructor initializes the effect data for the client.
+	 * @param type The type of the effect to be changed.
+	 * @param key The unique identifier for the specific effect.
+	 * @param value The numerical value associated with the effect.
 	 */
 	public ExChangeClientEffectInfo(int type, int key, int value)
 	{

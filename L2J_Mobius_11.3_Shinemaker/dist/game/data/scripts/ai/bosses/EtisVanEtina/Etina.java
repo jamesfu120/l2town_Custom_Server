@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class defines the artificial intelligence behavior for the boss {@code Etina}.<br>
+ * It handles the logic for its unique combat patterns and actions as a {@code Script}.
  * @author NviX
  */
 public class Etina extends Script
@@ -45,14 +47,27 @@ public class Etina extends Script
 	private static final SkillHolder WALL_OF_VOID = new SkillHolder(32003, 1);
 	private static final SkillHolder FLASH_OF_DARKNESS = new SkillHolder(32007, 1);
 	
+	/**
+	 * Private constructor for the {@code Etina} class.<br>
+	 * This constructor initializes the attack and spell IDs.<br>
+	 * It registers {@code ETINA1} and {@code ETINA2} to the script.
+	 */
 	private Etina()
 	{
 		addAttackId(ETINA1, ETINA2);
 		addSpellFinishedId(ETINA1, ETINA2);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Etina} boss.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"}.<br>
+	 * If so, it calls the {@code manageSkills} method on the provided {@code Npc}.<br>
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -65,14 +80,23 @@ public class Etina extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the AI parameters based on the current health of the boss.<br>
+	 * It also triggers skill management for specific boss IDs.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		if ((npc.getId() == ETINA1) || (npc.getId() == ETINA2))
+		final int npcId = npc.getId();
+		if ((npcId == ETINA1) || (npcId == ETINA2))
 		{
 			if (skill == null)
 			{
@@ -99,11 +123,27 @@ public class Etina extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method is called when a {@code Creature} deals damage.<br>
+	 * It ensures the boss reacts correctly to the current combat state.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI parameters are being updated.
+	 * @param damage The amount of damage dealt during the attack.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for the {@code Npc} based on an attack.<br>
+	 * This method recalculates aggro values and tracks the primary target.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt by the attack.
+	 * @param aggro The current aggro value of the {@code Npc}.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -126,12 +166,26 @@ public class Etina extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} finishes.<br>
+	 * It handles the logic that occurs immediately after the skill ends.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted or involved.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is eligible to cast a skill based on combat status.<br>
+	 * The method selects a target from quest variables and picks a random skill to use.<br>
+	 * If all conditions are met, it sets the target and performs the cast.
+	 * @param npc The {@code Npc} instance that will manage its skills.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -179,13 +233,17 @@ public class Etina extends Script
 		}
 		
 		if ((skillToCast != null) && SkillCaster.checkUseConditions(npc, skillToCast.getSkill()))
-		
 		{
 			npc.setTarget(player);
 			npc.doCast(skillToCast.getSkill());
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Etina} class.<br>
+	 * It initializes a new instance of the {@code Etina} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Etina();

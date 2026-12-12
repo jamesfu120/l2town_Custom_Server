@@ -660,7 +660,8 @@
 			<value level="1">46</value>
 			<value level="2">64</value>
 		</magicLevel>
-		<mpConsume>25</mpConsume>
+		<mpConsume>20</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="21337" toLevel="1" name="Adenia's Duel Might">
@@ -716,7 +717,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>46</magicLevel>
-		<mpConsume>48</mpConsume>
+		<mpConsume>38</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="21342" toLevel="1" name="Adenia's Magic Barrier">
@@ -734,7 +736,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>46</magicLevel>
-		<mpConsume>48</mpConsume>
+		<mpConsume>38</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="21343" toLevel="1" name="Adenia's Barrier">
@@ -752,7 +755,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>61</magicLevel>
-		<mpConsume>48</mpConsume>
+		<mpConsume>38</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="21344" toLevel="2" name="Adenia's Invincibility">
@@ -805,9 +809,13 @@
 			<value level="2">48</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">110</value>
-			<value level="2">214</value>
+			<value level="1">88</value>
+			<value level="2">171</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">22</value>
+			<value level="2">43</value>
+		</mpInitialConsume>
 		<reuseDelay>3600000</reuseDelay>
 		<conditions>
 			<condition name="OpCanEscape" />
@@ -884,7 +892,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>50</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>3600000</reuseDelay>
 		<conditions>
 			<condition name="OpCanEscape" />
@@ -1079,7 +1088,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
@@ -1209,238 +1218,238 @@
 		<operateType>P</operateType>
 		<abnormalLevel>
 			<value level="1">1</value> <!-- Talisman - Abundance War -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">2</value> <!-- Talisman - Abundance Tactics -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">3</value> <!-- Talisman - Abundance Morale -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">4</value> <!-- Talisman - Abundance Physique -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">5</value> <!-- Talisman - Hunter -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">6</value> <!-- Talisman - Slaughterer -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">7</value> <!-- Talisman - Conquerer -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">8</value> <!-- Talisman - Outlaw -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">9</value> <!-- Talisman - Abundance Lv. 1 (High-grade) -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">10</value> <!-- Talisman - Abundance Lv. 2 (High-grade) -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">11</value> <!-- Talisman - Abundance Lv. 3 (High-grade) -->
-			<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">12</value> <!-- Talisman - Abundance Lv. 4 (High-grade) -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">2</value> <!-- Talisman - Abundance Tactics -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">3</value> <!-- Talisman - Abundance Morale -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">4</value> <!-- Talisman - Abundance Physique -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">5</value> <!-- Talisman - Hunter -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">6</value> <!-- Talisman - Slaughterer -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">7</value> <!-- Talisman - Conquerer -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">8</value> <!-- Talisman - Outlaw -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">9</value> <!-- Talisman - Abundance Lv. 1 (High-grade) -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">10</value> <!-- Talisman - Abundance Lv. 2 (High-grade) -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">11</value> <!-- Talisman - Abundance Lv. 3 (High-grade) -->
+			<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">12</value> <!-- Talisman - Abundance Lv. 4 (High-grade) -->
 		</abnormalLevel>
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="MagicalAttack">
 				<amount>
 					<value level="1">181</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">271</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">271</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">271</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">271</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">271</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">271</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">0</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
 					<value level="1">154</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">231</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">231</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">231</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">231</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">231</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">231</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">0</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">971</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">1051</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">1184</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">1307</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">971</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">1051</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">1184</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">1307</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">552</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">609</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">706</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">799</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">552</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">609</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">706</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">799</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalEvasion">
 				<amount>
 					<value level="1">4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">8</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">9</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">10</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicalEvasion">
 				<amount>
 					<value level="1">4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">8</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">9</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">10</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">17</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">20</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">25</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">17</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">20</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">25</value>
 				</amount>
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">17</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">20</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">25</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">17</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">20</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">25</value>
 				</amount>
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">17</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">20</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">25</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">17</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">20</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">25</value>
 				</amount>
 				<attribute>WIND</attribute>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">17</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">20</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">25</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">17</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">20</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">25</value>
 				</amount>
 				<attribute>EARTH</attribute>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">17</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">20</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">25</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">17</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">20</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">25</value>
 				</amount>
 				<attribute>DARK</attribute>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">17</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">20</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">25</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">17</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">20</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">25</value>
 				</amount>
 				<attribute>HOLY</attribute>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">-10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">-10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">-10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">-13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">-13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">-13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">-13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">-15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">-15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">-15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">-15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">-10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">-10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">-10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">-13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">-13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">-13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">-13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">-15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">-15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">-15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">-15</value>
 				</amount>
 				<slot>DEBUFF</slot>
 				<mode>PER</mode>
@@ -1448,204 +1457,204 @@
 			<effect name="CriticalRate">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">8</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">1</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">13</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">8</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">13</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">1</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceCriticalDamage">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">15</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="PvpMagicalSkillDefenceBonus">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">15</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">1</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="PvpPhysicalSkillDefenceBonus">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">10</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">1</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">15</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">10</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">1</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">15</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">15</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="MaxHp">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">325</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">510</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">531</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">563</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">591</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">325</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">510</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">531</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">563</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">591</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MaxMp">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">325</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">510</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">531</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">563</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">591</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">325</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">510</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">531</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">563</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">591</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">325</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">490</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">510</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">531</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">563</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">591</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">325</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">490</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">510</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">531</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">563</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">591</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="HpRegen">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">5</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">5</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">0</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MpRegen">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">5</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">5</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">0</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CpRegen">
 				<amount>
 					<value level="1">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="4001" toSubLevel="4001">5</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="5001" toSubLevel="5001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="6001" toSubLevel="6001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="7001" toSubLevel="7001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="8001" toSubLevel="8001">7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9001" toSubLevel="9001">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9002" toSubLevel="9002">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9003" toSubLevel="9003">0</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="9004" toSubLevel="9004">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="201">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="301">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="401" toSubLevel="401">5</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="501" toSubLevel="501">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="601" toSubLevel="601">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="701" toSubLevel="701">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="801" toSubLevel="801">7</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="901" toSubLevel="901">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="902" toSubLevel="902">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="903" toSubLevel="903">0</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="904" toSubLevel="904">0</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>

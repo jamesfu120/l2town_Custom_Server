@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client that a character's nickname has been changed.<br>
+ * It is used to update the displayed name of a {@code Creature} in the game world.
  * @author devScarlet
  */
 public class NicknameChanged extends ServerPacket
@@ -29,6 +31,12 @@ public class NicknameChanged extends ServerPacket
 	private final String _title;
 	private final int _objectId;
 	
+	/**
+	 * Creates a new {@code NicknameChanged} packet.<br>
+	 * This packet notifies clients that a creature has changed its title.<br>
+	 * It extracts the object ID and title from the provided {@code Creature}.
+	 * @param creature The {@code Creature} whose nickname change needs to be sent.
+	 */
 	public NicknameChanged(Creature creature)
 	{
 		_objectId = creature.getObjectId();

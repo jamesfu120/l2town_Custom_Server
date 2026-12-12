@@ -27,11 +27,22 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Player Can Take Castle condition implementation.
+ * This class implements the condition to check if a {@code Player} is eligible to take over a castle.<br>
+ * It validates whether the player meets the necessary requirements defined by the game mechanics.
  * @author Adry_85
  */
 public class ConditionPlayerCanTakeCastle extends Condition
 {
+	/**
+	 * Checks if the {@code effector} is allowed to take a castle.<br>
+	 * This method validates player status, clan leadership, and siege conditions.<br>
+	 * It also verifies that the target is within range and part of the correct castle.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being targeted by the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} associated with the action.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

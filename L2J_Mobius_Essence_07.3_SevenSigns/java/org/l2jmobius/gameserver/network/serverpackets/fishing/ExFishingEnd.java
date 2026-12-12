@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client that a fishing action has ended.<br>
+ * It contains the specific {@code FishingEndReason} for why the process stopped.
  * @author -Wooden-
  */
 public class ExFishingEnd extends ServerPacket
@@ -31,6 +33,12 @@ public class ExFishingEnd extends ServerPacket
 	private final Player _player;
 	private final FishingEndReason _reason;
 	
+	/**
+	 * This packet notifies a player that their fishing session has ended.<br>
+	 * It includes the specific reason for the end of the action.
+	 * @param player The {@code Player} who is receiving the notification.
+	 * @param reason The {@code FishingEndReason} explaining why the fishing stopped.
+	 */
 	public ExFishingEnd(Player player, FishingEndReason reason)
 	{
 		_player = player;

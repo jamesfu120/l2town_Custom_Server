@@ -20,8 +20,13 @@
  */
 package org.l2jmobius.gameserver.entity.item.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author Index
+ * Defines the different sorting methods available for items in the {@code WorldExchange}.<br>
+ * This enum helps determine how items are ordered when displayed to players.
+ * @author Index, Mobius
  */
 public enum WorldExchangeSortType
 {
@@ -39,26 +44,43 @@ public enum WorldExchangeSortType
 	
 	private final int _id;
 	
+	/**
+	 * Creates a new instance of {@code WorldExchangeSortType}.<br>
+	 * This constructor assigns an internal identifier to the enum constant.
+	 * @param id The unique integer ID for this sort type.
+	 */
 	private WorldExchangeSortType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Returns the unique identifier for this sort type.<br>
+	 * This value is used to map the enum to its database representation.
+	 * @return The {@code int} ID of the sort type.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
-	public static WorldExchangeSortType getWorldExchangeSortType(int id)
+	private static final Map<Integer, WorldExchangeSortType> BY_ID = new HashMap<>(values().length);
+	static
 	{
 		for (WorldExchangeSortType type : values())
 		{
-			if (type.getId() == id)
-			{
-				return type;
-			}
+			BY_ID.putIfAbsent(type.getId(), type);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves the {@code WorldExchangeSortType} based on a given ID.<br>
+	 * This method looks up the enum value from an internal map.
+	 * @param id The unique identifier for the sort type.
+	 * @return The corresponding {@code WorldExchangeSortType} or null if not found.
+	 */
+	public static WorldExchangeSortType getWorldExchangeSortType(int id)
+	{
+		return BY_ID.get(id);
 	}
 }

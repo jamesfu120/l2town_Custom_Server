@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * My Birthday user command.
+ * Handles the {@code /mybirthday} user command.<br>
+ * This class allows a player to display their birthday information in the game chat.
  * @author JIV
  */
 public class MyBirthday implements IUserCommandHandler
@@ -34,6 +35,14 @@ public class MyBirthday implements IUserCommandHandler
 		126
 	};
 	
+	/**
+	 * Handles the execution of a user command.<br>
+	 * This method checks if the provided {@code id} matches the registered command.<br>
+	 * It sends a birthday message to the {@code Player}.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -53,6 +62,11 @@ public class MyBirthday implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * These IDs are used to identify which commands this class handles.
+	 * @return an {@code int[]} containing the valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

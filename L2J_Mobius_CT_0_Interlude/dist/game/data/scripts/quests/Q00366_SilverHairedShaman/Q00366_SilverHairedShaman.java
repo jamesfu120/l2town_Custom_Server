@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Silver Haired Shaman (366)
+ */
 public class Q00366_SilverHairedShaman extends Quest
 {
 	// NPC
@@ -68,11 +71,11 @@ public class Q00366_SilverHairedShaman extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30111-2.htm"))
+		if (event.equals("30111-2.htm") && st.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30111-6.htm"))
+		else if (event.equals("30111-6.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

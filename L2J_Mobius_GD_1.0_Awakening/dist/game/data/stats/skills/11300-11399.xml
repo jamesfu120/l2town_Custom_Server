@@ -1,0 +1,834 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
+	<skill id="11300" toLevel="6" name="Yoke Status">
+		<!-- Momentarily immobilized midair. -->
+		<icon>icon.skill1042</icon>
+		<operateType>A2</operateType>
+		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>9</abnormalTime>
+		<abnormalType>AIRBIND</abnormalType>
+		<abnormalVisualEffect>AIRBIND</abnormalVisualEffect>
+		<activateRate>100</activateRate>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>500</castRange>
+		<effectPoint>-692</effectPoint>
+		<effectRange>1000</effectRange>
+		<isDebuff>true</isDebuff>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<trait>AIRBIND</trait>
+		<conditions>
+			<condition name="OpCheckCrtEffect" />
+		</conditions>
+		<effects>
+			<effect name="AirBind" />
+			<effect name="BlockActions" />
+			<effect name="BlockControl" />
+			<effect name="DefenceTrait">
+				<AIRBIND>100</AIRBIND>
+				<KNOCKBACK>100</KNOCKBACK>
+				<KNOCKDOWN>100</KNOCKDOWN>
+				<HOLD>100</HOLD>
+				<SLEEP>100</SLEEP>
+				<DERANGEMENT>100</DERANGEMENT>
+				<CHANGEBODY>100</CHANGEBODY>
+				<SHOCK>100</SHOCK>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11301" toLevel="8" name="Dimension Storm">
+		<!-- Level 1: Attack nearby enemies with 152 Power added to M. Atk. -->
+		<!-- Level 2: Attack nearby enemies with 154 Power added to M. Atk. -->
+		<!-- Level 3: Attack nearby enemies with 157 Power added to M. Atk. -->
+		<!-- Level 4: Attack nearby enemies with 161 Power added to M. Atk. -->
+		<!-- Level 5: Attack nearby enemies with 165 Power added to M. Atk. -->
+		<!-- Level 6: Attack nearby enemies with 169 Power added to M. Atk. -->
+		<!-- Level 7: Attack nearby enemies with 173 Power added to M. Atk. -->
+		<!-- Level 8: Attack nearby enemies with 177 Power added to M. Atk. -->
+		<icon>icon.skill0005</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectLimit>5-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>300</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<coolTime>500</coolTime>
+		<effectPoint>-704</effectPoint>
+		<hitTime>2560</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">86</value>
+			<value level="3">88</value>
+			<value level="4">90</value>
+			<value level="5">92</value>
+			<value level="6">94</value>
+			<value level="7">96</value>
+			<value level="8">98</value>
+		</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="MagicalDamage">
+				<power>
+					<value level="1">152</value>
+					<value level="2">154</value>
+					<value level="3">157</value>
+					<value level="4">161</value>
+					<value level="5">165</value>
+					<value level="6">169</value>
+					<value level="7">173</value>
+					<value level="8">177</value>
+				</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11302" toLevel="11" name="Servitor Major Heal">
+		<!-- Level 1: Heals the servitor with 1637 Power. -->
+		<!-- Level 2: Heals the servitor with 1645 Power. -->
+		<!-- Level 3: Heals the servitor with 1658 Power. -->
+		<!-- Level 4: Heals the servitor with 1671 Power. -->
+		<!-- Level 5: Heals the servitor with 1685 Power. -->
+		<!-- Level 6: Heals the servitor with 1698 Power. -->
+		<!-- Level 7: Heals the servitor with 1713 Power. -->
+		<!-- Level 8: Heals the servitor with 1727 Power. -->
+		<!-- Level 101 (+ 1 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Heals the servitor with 1727 Power. Enchant Cost: Decreases MP Consumption. -->
+		<icon>icon.skill1127</icon>
+		<operateType>A1</operateType>
+		<targetType>TARGET</targetType>
+		<affectScope>SINGLE</affectScope>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>1500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">86</value>
+			<value level="3">88</value>
+			<value level="4">90</value>
+			<value level="5">92</value>
+			<value level="6">94</value>
+			<value level="7">96</value>
+			<value level="8">98</value>
+			<value level="9">101</value>
+			<value level="10">103</value>
+			<value level="11">105</value>
+		</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="OpCompanion">
+				<type>MY_SUMMON</type>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="Heal">
+				<power>
+					<value level="1">1637</value>
+					<value level="2">1645</value>
+					<value level="3">1658</value>
+					<value level="4">1671</value>
+					<value level="5">1685</value>
+					<value level="6">1698</value>
+					<value level="7">1713</value>
+					<value level="8">1727</value>
+					<value level="9">1928</value>
+					<value level="10">1944</value>
+					<value level="11">1960</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="101" toSubLevel="130">{base + base / 100 * subIndex}</value>
+				</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11303" toLevel="1" name="Mass Servitor Magic Barrier">
+		<!-- Increases all servitors' M. Def. by 30% for 30 minutes. -->
+		<!-- Level 101 (+ 1 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Increases all servitors' M. Def. by 30% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 201 (+ 1 Time): Increases all servitors' M. Def. by 30% for 33 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 202 (+ 2 Time): Increases all servitors' M. Def. by 30% for 36 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 203 (+ 3 Time): Increases all servitors' M. Def. by 30% for 39 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 204 (+ 4 Time): Increases all servitors' M. Def. by 30% for 42 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 205 (+ 5 Time): Increases all servitors' M. Def. by 30% for 45 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 206 (+ 6 Time): Increases all servitors' M. Def. by 30% for 48 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 207 (+ 7 Time): Increases all servitors' M. Def. by 30% for 51 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 208 (+ 8 Time): Increases all servitors' M. Def. by 30% for 54 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 209 (+ 9 Time): Increases all servitors' M. Def. by 30% for 57 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 210 (+ 10 Time): Increases all servitors' M. Def. by 30% for 60 minutes. Enchant Time: Increases Duration. -->
+		<icon>icon.skill1139</icon>
+		<operateType>A2</operateType>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>1800</abnormalTime>
+		<abnormalType>MD_UP</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>3500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="MagicalDefence">
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11304" toLevel="1" name="Mass Servitor Haste">
+		<!-- Increases all servitors' Atk. Spd. by 34% for 30 minutes. -->
+		<!-- Level 101 (+ 1 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Increases all servitors' Atk. Spd. by 34% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 201 (+ 1 Time): Increases all servitors' Atk. Spd. by 34% for 33 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 202 (+ 2 Time): Increases all servitors' Atk. Spd. by 34% for 36 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 203 (+ 3 Time): Increases all servitors' Atk. Spd. by 34% for 39 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 204 (+ 4 Time): Increases all servitors' Atk. Spd. by 34% for 42 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 205 (+ 5 Time): Increases all servitors' Atk. Spd. by 34% for 45 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 206 (+ 6 Time): Increases all servitors' Atk. Spd. by 34% for 48 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 207 (+ 7 Time): Increases all servitors' Atk. Spd. by 34% for 51 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 208 (+ 8 Time): Increases all servitors' Atk. Spd. by 34% for 54 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 209 (+ 9 Time): Increases all servitors' Atk. Spd. by 34% for 57 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 210 (+ 10 Time): Increases all servitors' Atk. Spd. by 34% for 60 minutes. Enchant Time: Increases Duration. -->
+		<icon>icon.skill1141</icon>
+		<operateType>A2</operateType>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>2</abnormalLevel>
+		<abnormalTime>1800</abnormalTime>
+		<abnormalType>ATTACK_TIME_DOWN</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>3500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttackSpeed">
+				<amount>34</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11305" toLevel="1" name="Mass Servitor Shield">
+		<!-- Increases all servitors' P. Def. by 15% for 30 minutes. -->
+		<!-- Level 101 (+ 1 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Increases all servitors' P. Def. by 15% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 201 (+ 1 Time): Increases all servitors' P. Def. by 15% for 33 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 202 (+ 2 Time): Increases all servitors' P. Def. by 15% for 36 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 203 (+ 3 Time): Increases all servitors' P. Def. by 15% for 39 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 204 (+ 4 Time): Increases all servitors' P. Def. by 15% for 42 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 205 (+ 5 Time): Increases all servitors' P. Def. by 15% for 45 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 206 (+ 6 Time): Increases all servitors' P. Def. by 15% for 48 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 207 (+ 7 Time): Increases all servitors' P. Def. by 15% for 51 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 208 (+ 8 Time): Increases all servitors' P. Def. by 15% for 54 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 209 (+ 9 Time): Increases all servitors' P. Def. by 15% for 57 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 210 (+ 10 Time): Increases all servitors' P. Def. by 15% for 60 minutes. Enchant Time: Increases Duration. -->
+		<icon>icon.skill1140</icon>
+		<operateType>A2</operateType>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>1800</abnormalTime>
+		<abnormalType>PD_UP</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>3500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDefence">
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11306" toLevel="1" name="Mass Servitor Empower">
+		<!-- Increases all servitors' M. Atk. by 79% for 30 minutes. -->
+		<!-- Level 101 (+ 1 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Increases all servitors' M. Atk. by 79% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 201 (+ 1 Time): Increases all servitors' M. Atk. by 79% for 33 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 202 (+ 2 Time): Increases all servitors' M. Atk. by 79% for 36 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 203 (+ 3 Time): Increases all servitors' M. Atk. by 79% for 39 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 204 (+ 4 Time): Increases all servitors' M. Atk. by 79% for 42 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 205 (+ 5 Time): Increases all servitors' M. Atk. by 79% for 45 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 206 (+ 6 Time): Increases all servitors' M. Atk. by 79% for 48 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 207 (+ 7 Time): Increases all servitors' M. Atk. by 79% for 51 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 208 (+ 8 Time): Increases all servitors' M. Atk. by 79% for 54 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 209 (+ 9 Time): Increases all servitors' M. Atk. by 79% for 57 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 210 (+ 10 Time): Increases all servitors' M. Atk. by 79% for 60 minutes. Enchant Time: Increases Duration. -->
+		<icon>icon.skill1059</icon>
+		<operateType>A2</operateType>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>1800</abnormalTime>
+		<abnormalType>MA_UP</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>3500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="MagicalAttack">
+				<amount>79</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11307" toLevel="1" name="Mass Servitor Might">
+		<!-- Increases all servitors' P. Atk. by 17% for 30 minutes. -->
+		<!-- Level 101 (+ 1 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Increases all servitors' P. Atk. by 17% for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 201 (+ 1 Time): Increases all servitors' P. Atk. by 17% for 33 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 202 (+ 2 Time): Increases all servitors' P. Atk. by 17% for 36 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 203 (+ 3 Time): Increases all servitors' P. Atk. by 17% for 39 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 204 (+ 4 Time): Increases all servitors' P. Atk. by 17% for 42 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 205 (+ 5 Time): Increases all servitors' P. Atk. by 17% for 45 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 206 (+ 6 Time): Increases all servitors' P. Atk. by 17% for 48 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 207 (+ 7 Time): Increases all servitors' P. Atk. by 17% for 51 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 208 (+ 8 Time): Increases all servitors' P. Atk. by 17% for 54 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 209 (+ 9 Time): Increases all servitors' P. Atk. by 17% for 57 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 210 (+ 10 Time): Increases all servitors' P. Atk. by 17% for 60 minutes. Enchant Time: Increases Duration. -->
+		<icon>icon.skill1146</icon>
+		<operateType>A2</operateType>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>1800</abnormalTime>
+		<abnormalType>PA_UP</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>3500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>17</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11308" toLevel="1" name="Mass Servitor Wind Walk">
+		<!-- Increases all servitors' Speed by 34 for 30 minutes. -->
+		<!-- Level 101 (+ 1 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Increases all servitors' Speed by 34 for 30 minutes. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 201 (+ 1 Time): Increases all servitors' Speed by 34 for 33 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 202 (+ 2 Time): Increases all servitors' Speed by 34 for 36 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 203 (+ 3 Time): Increases all servitors' Speed by 34 for 39 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 204 (+ 4 Time): Increases all servitors' Speed by 34 for 42 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 205 (+ 5 Time): Increases all servitors' Speed by 34 for 45 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 206 (+ 6 Time): Increases all servitors' Speed by 34 for 48 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 207 (+ 7 Time): Increases all servitors' Speed by 34 for 51 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 208 (+ 8 Time): Increases all servitors' Speed by 34 for 54 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 209 (+ 9 Time): Increases all servitors' Speed by 34 for 57 minutes. Enchant Time: Increases Duration. -->
+		<!-- Level 210 (+ 10 Time): Increases all servitors' Speed by 34 for 60 minutes. Enchant Time: Increases Duration. -->
+		<icon>icon.skill1144</icon>
+		<operateType>A2</operateType>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>2</abnormalLevel>
+		<abnormalTime>1800</abnormalTime>
+		<abnormalType>SPEED_UP</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>3500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="Speed">
+				<amount>34</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11309" toLevel="1" name="Mass Servitor Blessing">
+		<!-- Dispels debuffs on all servitors. -->
+		<!-- Level 101 (+ 1 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Dispels debuffs on all servitors. Enchant Cost: Decreases MP Consumption. -->
+		<icon>icon.skill1301</icon>
+		<operateType>A2</operateType>
+		<targetType>SUMMON</targetType>
+		<abnormalTime>5</abnormalTime>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>3500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>30000</reuseDelay>
+		<effects>
+			<effect name="DispelByCategory">
+				<slot>DEBUFF</slot>
+				<rate>100</rate>
+				<max>10</max>
+			</effect>
+			<effect name="DebuffBlock" />
+			<effect name="Heal" fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="130">
+				<power>
+					<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="101">1936</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="102" toSubLevel="102">2072</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="103" toSubLevel="103">2207</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="104" toSubLevel="104">2342</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="105" toSubLevel="105">2477</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="106" toSubLevel="106">2612</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="107" toSubLevel="107">2747</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="108" toSubLevel="108">2882</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="109" toSubLevel="109">3017</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="110" toSubLevel="110">3152</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="111">3288</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="112" toSubLevel="112">3423</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="113" toSubLevel="113">3558</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="114" toSubLevel="114">3693</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="115" toSubLevel="115">3828</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="116" toSubLevel="116">3964</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="117" toSubLevel="117">4099</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="118" toSubLevel="118">4234</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="119" toSubLevel="119">4369</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="120" toSubLevel="120">4504</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="121" toSubLevel="121">4594</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="122" toSubLevel="122">4684</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="123" toSubLevel="123">4774</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="124" toSubLevel="124">4864</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="125" toSubLevel="125">4955</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="126" toSubLevel="126">5044</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="127" toSubLevel="127">5135</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="128" toSubLevel="128">5224</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="129" toSubLevel="129">5315</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="130" toSubLevel="130">5405</value>
+				</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11310" toLevel="2" name="Mass Servitor Ultimate Defense">
+		<!-- Increases all servitor's P. Def. by 4680 and M. Def. by 4212 for 60 seconds. -->
+		<!-- Level 101 (+ 1 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 102 (+ 2 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 103 (+ 3 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 104 (+ 4 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 105 (+ 5 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 106 (+ 6 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 107 (+ 7 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 108 (+ 8 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 109 (+ 9 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 110 (+ 10 Cost): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Cost: Decreases MP Consumption. -->
+		<!-- Level 201 (+ 1 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 61 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 202 (+ 2 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 62 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 203 (+ 3 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 63 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 204 (+ 4 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 64 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 205 (+ 5 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 65 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 206 (+ 6 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 66 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 207 (+ 7 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 67 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 208 (+ 8 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 68 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 209 (+ 9 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 69 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 210 (+ 10 Time): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 70 seconds. Enchant Time: Increases Duration. -->
+		<!-- Level 301 (+ 1 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 2. -->
+		<!-- Level 302 (+ 2 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 3. -->
+		<!-- Level 303 (+ 3 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 4. -->
+		<!-- Level 304 (+ 4 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 5. -->
+		<!-- Level 305 (+ 5 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 6. -->
+		<!-- Level 306 (+ 6 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 7. -->
+		<!-- Level 307 (+ 7 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 8. -->
+		<!-- Level 308 (+ 8 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 9. -->
+		<!-- Level 309 (+ 9 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 10. -->
+		<!-- Level 310 (+ 10 Wind Walk): Increases all servitors' P. Def. by 4680 and M. Def. by 4212 for 60 seconds. Enchant Wind Walk: Increases Spd. By 11. -->
+		<icon>icon.skill1299</icon>
+		<operateType>A2</operateType>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>2</abnormalLevel>
+		<abnormalTime>
+			<value fromLevel="1" toLevel="2">60</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
+		</abnormalTime>
+		<abnormalType>PD_UP_SPECIAL</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
+		<coolTime>200</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>2000</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>900000</reuseDelay>
+		<effects>
+			<effect name="MagicalDefence">
+				<amount>
+					<value level="1">4212</value>
+					<value level="2">8424</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>
+					<value level="1">4680</value>
+					<value level="2">9360</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalAttack" fromLevel="1" toLevel="2" fromSubLevel="201" toSubLevel="230">
+				<amount>
+					<value fromLevel="1" toLevel="2" fromSubLevel="201" toSubLevel="230">{0.6 + 0.4 * subIndex}</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="IgnoreDeath" />
+		</effects>
+	</skill>
+	<skill id="11311" toLevel="3" name="Naviarope Strike">
+		<!-- Level 1: Inflicts 20633 damage. -->
+		<!-- Level 2: Inflicts 21717 damage. -->
+		<!-- Level 3: Inflicts 22799 damage. -->
+		<icon>icon.skill_transform_etc</icon>
+		<operateType>A1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectScope>SINGLE</affectScope>
+		<castRange>40</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>-704</effectPoint>
+		<effectRange>400</effectRange>
+		<hitTime>1490</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">95</value>
+			<value level="2">97</value>
+			<value level="3">99</value>
+		</magicLevel>
+		<mpConsume>70</mpConsume>
+		<nextAction>ATTACK</nextAction>
+		<reuseDelay>4000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>
+					<value level="1">20633</value>
+					<value level="2">21717</value>
+					<value level="3">22799</value>
+				</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11312" toLevel="3" name="Naviarope Flame">
+		<!-- Level 1: Inflicts 18758 ranged damage. -->
+		<!-- Level 2: Inflicts 19743 ranged damage. -->
+		<!-- Level 3: Inflicts 20727 ranged damage. -->
+		<icon>icon.skill_transform_etc</icon>
+		<operateType>A1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectScope>SINGLE</affectScope>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>-704</effectPoint>
+		<effectRange>1500</effectRange>
+		<hitTime>1490</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">95</value>
+			<value level="2">97</value>
+			<value level="3">99</value>
+		</magicLevel>
+		<mpConsume>70</mpConsume>
+		<nextAction>ATTACK</nextAction>
+		<reuseDelay>4000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>
+					<value level="1">18758</value>
+					<value level="2">19743</value>
+					<value level="3">20727</value>
+				</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11313" toLevel="3" name="Naviarope Explosion">
+		<!-- Level 1: Inflicts 18758 damage to nearby enemies. -->
+		<!-- Level 2: Inflicts 19743 damage to nearby enemies. -->
+		<!-- Level 3: Inflicts 20727 damage to nearby enemies. -->
+		<icon>icon.skill_transform_etc</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectLimit>6-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>200</affectRange> <!-- Guessed -->
+		<affectScope>POINT_BLANK</affectScope>
+		<coolTime>500</coolTime>
+		<effectPoint>-704</effectPoint>
+		<hitTime>1490</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">95</value>
+			<value level="2">97</value>
+			<value level="3">99</value>
+		</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>4000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>
+					<value level="1">18758</value>
+					<value level="2">19743</value>
+					<value level="3">20727</value>
+				</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11314" toLevel="3" name="Corpse Blast">
+		<!-- Detonates a corpse to inflict damage on nearby enemies. -->
+		<icon>icon.skill_transform_debuff</icon>
+		<operateType>A1</operateType>
+		<targetType>NPC_BODY</targetType>
+		<affectLimit>6-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>150</affectRange>
+		<affectScope>RANGE</affectScope>
+		<castRange>400</castRange>
+		<effectPoint>-704</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>1500</hitTime>
+		<isDebuff>true</isDebuff>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">95</value>
+			<value level="2">97</value>
+			<value level="3">99</value>
+		</magicLevel>
+		<mpConsume>70</mpConsume>
+		<reuseDelay>5000</reuseDelay>
+		<conditions>
+			<condition name="ConsumeBody" />
+		</conditions>
+		<effects>
+			<effect name="ConsumeBody" />
+			<effect name="MagicalDamage">
+				<power>
+					<value level="1">370</value>
+					<value level="2">372</value>
+					<value level="3">374</value>
+				</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11315" toLevel="1" name="Summon Defense">
+		<!-- Increases Bow/Crossbow Resistance + 50 and M. Def. + 50%. -->
+		<icon>icon.skill11253</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="DefenceTrait">
+				<BOW>50</BOW>
+				<TWOHANDCROSSBOW>50</TWOHANDCROSSBOW>
+				<CROSSBOW>50</CROSSBOW>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11316" toLevel="1" name="Summon Soulshots">
+		<!-- Summons 1900 Beast Soulshots. Consumes 1 Crystal (R-grade). -->
+		<icon>icon.skill11316</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitTime>3000</hitTime>
+		<isMagic>1</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-Grade) -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpInitialConsume>398</mpInitialConsume>
+		<reuseDelay>60000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="Restoration">
+				<itemId>6645</itemId> <!-- Beast Soulshot -->
+				<itemCount>1900</itemCount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="11317" toLevel="8" name="Servitor Group Heal">
+		<!-- Restores all servitors' HP by 1191. Not in Use. -->
+		<icon>icon.skill1027</icon>
+		<operateType>A1</operateType>
+		<targetType>SUMMON</targetType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1000</affectRange>
+		<affectScope>SUMMON_EXCEPT_MASTER</affectScope>
+		<castRange>900</castRange>
+		<coolTime>500</coolTime>
+		<effectPoint>687</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>6500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">86</value>
+			<value level="3">88</value>
+			<value level="4">90</value>
+			<value level="5">92</value>
+			<value level="6">94</value>
+			<value level="7">96</value>
+			<value level="8">98</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">278</value>
+			<value level="2">280</value>
+			<value level="3">284</value>
+			<value level="4">289</value>
+			<value level="5">293</value>
+			<value level="6">298</value>
+			<value level="7">303</value>
+			<value level="8">308</value>
+		</mpConsume>
+		<reuseDelay>6000</reuseDelay>
+		<effects>
+			<effect name="Heal">
+				<power>
+					<value level="1">1191</value>
+					<value level="2">1196</value>
+					<value level="3">1206</value>
+					<value level="4">1216</value>
+					<value level="5">1226</value>
+					<value level="6">1236</value>
+					<value level="7">1246</value>
+					<value level="8">1256</value>
+				</power>
+			</effect>
+		</effects>
+	</skill>
+</list>

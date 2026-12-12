@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="11" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="60" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="3000" />
-	<exitPoint x="-84757" y="60009" z="-2581" />
+	<time duration="60" empty="50" />
 	<removeBuffs type="ALL" />
+	<locations>
+		<exit type="FIXED">
+			<location x="-84757" y="60009" z="-2581" />
+		</exit>
+	</locations>
 	<doorlist>
 		<door id="16200001" />
 		<door id="16200002" />
@@ -212,30 +214,30 @@
 			<npc id="18483" x="-110474" y="78601" z="-12915" heading="49488" />
 			<npc id="18483" x="-108624" y="77935" z="-12569" heading="15689" />
 			<npc id="18483" x="-108491" y="77928" z="-12574" heading="16383" />
-			<npc id="18478" x="-111357" y="75304" z="-12720" heading="8192" respawn="60" />
-			<npc id="18478" x="-107434" y="75733" z="-12528" heading="24576" respawn="60" />
-			<npc id="18478" x="-107437" y="76155" z="-12528" heading="40959" respawn="60" />
-			<npc id="18478" x="-110472" y="77844" z="-12816" heading="16400" respawn="60" />
-			<npc id="18478" x="-110007" y="78684" z="-12720" heading="56824" respawn="60" />
-			<npc id="18478" x="-108078" y="78637" z="-12720" heading="24576" respawn="60" />
-			<npc id="18478" x="-110881" y="80083" z="-12976" heading="16384" respawn="60" />
-			<npc id="18478" x="-110068" y="80088" z="-12976" heading="16784" respawn="60" />
-			<npc id="18478" x="-106896" y="81680" z="-12912" heading="24576" respawn="60" />
-			<npc id="18478" x="-113889" y="78269" z="-12912" heading="57343" respawn="60" />
-			<npc id="18478" x="-112891" y="78997" z="-12912" heading="8600" respawn="60" />
-			<npc id="18478" x="-110636" y="83476" z="-12880" heading="0" respawn="60" />
-			<npc id="18478" x="-108714" y="82610" z="-12880" heading="56840" respawn="60" />
-			<npc id="18478" x="-107242" y="83637" z="-12880" heading="32768" respawn="60" />
-			<npc id="18478" x="-114291" y="83824" z="-12976" heading="0" respawn="60" />
-			<npc id="18478" x="-110783" y="84258" z="-12976" heading="49151" respawn="60" />
-			<npc id="18478" x="-109472" y="84596" z="-12880" heading="0" respawn="60" />
-			<npc id="18478" x="-107273" y="85553" z="-12976" heading="24576" respawn="60" />
-			<npc id="18478" x="-110421" y="87232" z="-12976" heading="40959" respawn="60" />
-			<npc id="18478" x="-109994" y="86096" z="-12976" heading="32768" respawn="60" />
-			<npc id="18478" x="-112896" y="84223" z="-12880" heading="0" respawn="60" />
-			<npc id="18478" x="-110421" y="87232" z="-12976" heading="40959" respawn="60" />
-			<npc id="18478" x="-110421" y="87232" z="-12976" heading="40959" respawn="60" />
-			<npc id="18478" x="-110421" y="87232" z="-12976" heading="40959" respawn="60" />
+			<npc id="18478" x="-111357" y="75304" z="-12720" heading="8192" respawnTime="60sec" />
+			<npc id="18478" x="-107434" y="75733" z="-12528" heading="24576" respawnTime="60sec" />
+			<npc id="18478" x="-107437" y="76155" z="-12528" heading="40959" respawnTime="60sec" />
+			<npc id="18478" x="-110472" y="77844" z="-12816" heading="16400" respawnTime="60sec" />
+			<npc id="18478" x="-110007" y="78684" z="-12720" heading="56824" respawnTime="60sec" />
+			<npc id="18478" x="-108078" y="78637" z="-12720" heading="24576" respawnTime="60sec" />
+			<npc id="18478" x="-110881" y="80083" z="-12976" heading="16384" respawnTime="60sec" />
+			<npc id="18478" x="-110068" y="80088" z="-12976" heading="16784" respawnTime="60sec" />
+			<npc id="18478" x="-106896" y="81680" z="-12912" heading="24576" respawnTime="60sec" />
+			<npc id="18478" x="-113889" y="78269" z="-12912" heading="57343" respawnTime="60sec" />
+			<npc id="18478" x="-112891" y="78997" z="-12912" heading="8600" respawnTime="60sec" />
+			<npc id="18478" x="-110636" y="83476" z="-12880" heading="0" respawnTime="60sec" />
+			<npc id="18478" x="-108714" y="82610" z="-12880" heading="56840" respawnTime="60sec" />
+			<npc id="18478" x="-107242" y="83637" z="-12880" heading="32768" respawnTime="60sec" />
+			<npc id="18478" x="-114291" y="83824" z="-12976" heading="0" respawnTime="60sec" />
+			<npc id="18478" x="-110783" y="84258" z="-12976" heading="49151" respawnTime="60sec" />
+			<npc id="18478" x="-109472" y="84596" z="-12880" heading="0" respawnTime="60sec" />
+			<npc id="18478" x="-107273" y="85553" z="-12976" heading="24576" respawnTime="60sec" />
+			<npc id="18478" x="-110421" y="87232" z="-12976" heading="40959" respawnTime="60sec" />
+			<npc id="18478" x="-109994" y="86096" z="-12976" heading="32768" respawnTime="60sec" />
+			<npc id="18478" x="-112896" y="84223" z="-12880" heading="0" respawnTime="60sec" />
+			<npc id="18478" x="-110421" y="87232" z="-12976" heading="40959" respawnTime="60sec" />
+			<npc id="18478" x="-110421" y="87232" z="-12976" heading="40959" respawnTime="60sec" />
+			<npc id="18478" x="-110421" y="87232" z="-12976" heading="40959" respawnTime="60sec" />
 			<npc id="25528" x="-110952" y="87174" z="-12976" heading="0" />
 			<npc id="32260" x="-113132" y="87097" z="-12872" heading="0" />
 			<npc id="32261" x="-115030" y="87097" z="-12776" heading="0" />

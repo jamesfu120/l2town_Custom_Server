@@ -37,7 +37,6 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.GrandBossManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.enums.Movie;
@@ -46,7 +45,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kelbim AI
+ * This class handles the artificial intelligence for the {@code Kelbim} boss.<br>
+ * It manages the boss behaviors, skills, and interactions during combat.
  * @author LasTravel
  * @video https://www.youtube.com/watch?v=qVkk2BJoGoU
  */
@@ -114,6 +114,11 @@ public class Kelbim extends Script
 	private static int _bossStage;
 	private static List<Npc> _minions = new ArrayList<>();
 	
+	/**
+	 * Initializes the {@code Kelbim} AI behavior.<br>
+	 * This constructor sets up talk IDs and NPC interactions.<br>
+	 * It also handles door states and boss status updates.
+	 */
 	public Kelbim()
 	{
 		addTalkId(ENTER_DEVICE, TELEPORT_DEVICE);
@@ -130,7 +135,7 @@ public class Kelbim extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("unlock_kelbim", time, null, null);
+				startScriptTimer("unlock_kelbim", time);
 			}
 			else
 			{
@@ -147,8 +152,63 @@ public class Kelbim extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific game events for the Kelbim boss logic.<br>
+	 * This method processes various triggers such as unlocking doors, spawning minions, and managing boss stages.<br>
+	 * It updates the world state based on the provided event string.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "stage_all_spawn_minions":
+			{
+				final int bossX = _kelbimBoss.getX();
+				final int bossY = _kelbimBoss.getY();
+				final int bossZ = _kelbimBoss.getZ();
+				for (int i = 0; i < getRandom((_bossStage * 5) / 2, _bossStage * 5); i++)
+				{
+					final Npc minion = addSpawn(KELBIM_GUARD, bossX, bossY, bossZ, 0, true, 0, true, 0);
+					minion.setRunning();
+					minion.asAttackable().setIsRaidMinion(true);
+					_minions.add(minion);
+				}
+				
+				for (int i = 0; i < getRandom((_bossStage * 2) / 2, _bossStage * 2); i++)
+				{
+					final Npc minion = addSpawn(getRandomEntry(KELBIM_GUARDIANS), bossX, bossY, bossZ, 0, true, 0, true, 0);
+					minion.setRunning();
+					minion.asAttackable().setIsRaidMinion(true);
+					_minions.add(minion);
+				}
+				break;
+			}
+			case "cancel_timers":
+			{
+				if (hasScriptTimer("check_activity_task"))
+				{
+					cancelScriptTimer("check_activity_task");
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Kelbim boss logic.
+	 * @param event The name of the timer event to be processed.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -180,11 +240,11 @@ public class Kelbim extends Script
 						}
 					}
 					
-					startQuestTimer("end_kelbim", 2000, null, null);
+					startScriptTimer("end_kelbim", 2000);
 				}
 				else
 				{
-					startQuestTimer("check_activity_task", 60000, null, null);
+					startScriptTimer("check_activity_task", 60000);
 				}
 				break;
 			}
@@ -193,7 +253,7 @@ public class Kelbim extends Script
 				_bossStage = 1;
 				GrandBossManager.getInstance().setStatus(KELBIM, FIGHTING);
 				playMovie(ZONE.getPlayersInside(), Movie.SC_KELBIM_OPENING);
-				startQuestTimer("stage_1_kelbim_spawn", 25000, null, null);
+				startScriptTimer("stage_1_kelbim_spawn", 25000);
 				break;
 			}
 			case "stage_1_kelbim_spawn":
@@ -201,27 +261,8 @@ public class Kelbim extends Script
 				_kelbimBoss = (GrandBoss) addSpawn(KELBIM, -56340, 60801, -269, 54262, false, 0);
 				GrandBossManager.getInstance().addBoss(_kelbimBoss);
 				_lastAction = System.currentTimeMillis();
-				startQuestTimer("check_activity_task", 60000, null, null);
-				startQuestTimer("stage_all_random_area_attack", getRandom(2, 3) * 60000, null, null);
-				break;
-			}
-			case "stage_all_spawn_minions":
-			{
-				for (int i = 0; i < getRandom((_bossStage * 5) / 2, _bossStage * 5); i++)
-				{
-					final Npc minion = addSpawn(KELBIM_GUARD, _kelbimBoss.getX(), _kelbimBoss.getY(), _kelbimBoss.getZ(), 0, true, 0, true, 0);
-					minion.setRunning();
-					minion.asAttackable().setIsRaidMinion(true);
-					_minions.add(minion);
-				}
-				
-				for (int i = 0; i < getRandom((_bossStage * 2) / 2, _bossStage * 2); i++)
-				{
-					final Npc minion = addSpawn(getRandomEntry(KELBIM_GUARDIANS), _kelbimBoss.getX(), _kelbimBoss.getY(), _kelbimBoss.getZ(), 0, true, 0, true, 0);
-					minion.setRunning();
-					minion.asAttackable().setIsRaidMinion(true);
-					_minions.add(minion);
-				}
+				startScriptTimer("check_activity_task", 60000);
+				startScriptTimer("stage_all_random_area_attack", getRandom(2, 3) * 60000);
 				break;
 			}
 			case "stage_all_random_area_attack":
@@ -258,16 +299,7 @@ public class Kelbim extends Script
 						}
 					}
 					
-					startQuestTimer("stage_all_random_area_attack", getRandom(1, 2) * 60000, null, null);
-				}
-				break;
-			}
-			case "cancel_timers":
-			{
-				final QuestTimer activityTimer = getQuestTimer("check_activity_task", null, null);
-				if (activityTimer != null)
-				{
-					activityTimer.cancel();
+					startScriptTimer("stage_all_random_area_attack", getRandom(1, 2) * 60000);
 				}
 				break;
 			}
@@ -297,10 +329,16 @@ public class Kelbim extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It checks specific NPC IDs to trigger teleports or display HTML messages.<br>
+	 * If no special conditions are met, it calls the superclass method.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string representing the HTML message to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -320,6 +358,15 @@ public class Kelbim extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks for specific conditions like party status and proximity.<br>
+	 * If requirements are met, it initiates the boss quest sequence.<br>
+	 * Otherwise, it returns the appropriate HTML message or default behavior.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -356,7 +403,9 @@ public class Kelbim extends Script
 			{
 				return "34052-3.html";
 			}
-			else if ((members.size() < GrandBossConfig.KELBIM_MIN_PLAYERS) || (members.size() > GrandBossConfig.KELBIM_MAX_PLAYERS))
+			
+			final int memberSize = members.size();
+			if ((memberSize < GrandBossConfig.KELBIM_MIN_PLAYERS) || (memberSize > GrandBossConfig.KELBIM_MAX_PLAYERS))
 			{
 				final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 				packet.setHtml(getHtm(player, "34052-2.html"));
@@ -370,7 +419,7 @@ public class Kelbim extends Script
 					if ((status == ALIVE) && member.isInsideRadius3D(npc, 1000))
 					{
 						GrandBossManager.getInstance().setStatus(KELBIM, WAITING);
-						startQuestTimer("stage_1_start", GrandBossConfig.KELBIM_WAIT_TIME * 60 * 1000, null, null);
+						startScriptTimer("stage_1_start", GrandBossConfig.KELBIM_WAIT_TIME * 60 * 1000);
 						member.teleToLocation(KELBIM_LOCATION, true);
 					}
 					else
@@ -384,6 +433,15 @@ public class Kelbim extends Script
 		return super.onTalk(npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the boss stage based on current health percentages.<br>
+	 * It also triggers specific events as the boss progresses through different stages.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -442,6 +500,13 @@ public class Kelbim extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for boss death and respawn timers.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the final blow.
+	 * @param isPet Indicates if the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -459,10 +524,15 @@ public class Kelbim extends Script
 		final StatSet info = GrandBossManager.getInstance().getStatSet(KELBIM);
 		info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 		GrandBossManager.getInstance().setStatSet(KELBIM, info);
-		startQuestTimer("unlock_kelbim", respawnTime, null, null);
-		startQuestTimer("end_kelbim", 1800000, null, null);
+		startScriptTimer("unlock_kelbim", respawnTime);
+		startScriptTimer("end_kelbim", 1800000);
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Kelbim} class.<br>
+	 * It initializes a new instance of {@code Kelbim}.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Kelbim();

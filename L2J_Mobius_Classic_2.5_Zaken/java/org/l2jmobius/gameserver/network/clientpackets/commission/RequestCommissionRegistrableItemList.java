@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.serverpackets.commission.ExCloseCommissi
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExResponseCommissionItemList;
 
 /**
+ * This packet is sent by the client to request a list of registrable items for a commission.<br>
+ * It allows the server to provide the necessary data for the player to see which items can be submitted.
  * @author NosBit
  */
 public class RequestCommissionRegistrableItemList extends ClientPacket

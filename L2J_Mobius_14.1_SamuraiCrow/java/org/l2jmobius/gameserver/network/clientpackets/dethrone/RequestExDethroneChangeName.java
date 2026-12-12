@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneChangeName;
 
 /**
+ * This packet is sent by the client to request a name change for an {@code ExDethrone} character.<br>
+ * It handles the communication between the player and the server to update the character's identity.
  * @author Negrito8
  */
 public class RequestExDethroneChangeName extends ClientPacket

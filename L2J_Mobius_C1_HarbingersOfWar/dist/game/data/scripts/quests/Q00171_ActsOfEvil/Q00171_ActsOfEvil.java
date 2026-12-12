@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Acts Of Evil (171)
+ */
 public class Q00171_ActsOfEvil extends Quest
 {
 	// NPCs
@@ -86,27 +89,52 @@ public class Q00171_ActsOfEvil extends Quest
 		{
 			case "30381-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 27))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30207-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "30381-04.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				break;
 			}
 			case "30381-07.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, WEAPON_TRADE_CONTRACT))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
-				takeItems(player, WEAPON_TRADE_CONTRACT, 1);
+				takeItems(player, WEAPON_TRADE_CONTRACT, -1);
 				break;
 			}
 			case "30437-03.htm":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				giveItems(player, CARGO_BOX, 1);
 				giveItems(player, CERTIFICATE, 1);
@@ -114,10 +142,15 @@ public class Q00171_ActsOfEvil extends Quest
 			}
 			case "30617-04.htm":
 			{
+				if (!st.isCond(9) || !hasQuestItems(player, ATTACK_DIRECTIVES, CARGO_BOX, CERTIFICATE))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
-				takeItems(player, ATTACK_DIRECTIVES, 1);
-				takeItems(player, CARGO_BOX, 1);
-				takeItems(player, CERTIFICATE, 1);
+				takeItems(player, ATTACK_DIRECTIVES, -1);
+				takeItems(player, CARGO_BOX, -1);
+				takeItems(player, CERTIFICATE, -1);
 				break;
 			}
 		}
@@ -159,10 +192,10 @@ public class Q00171_ActsOfEvil extends Quest
 							{
 								htmltext = "30381-05.htm";
 								st.setCond(6, true);
-								takeItems(player, RANGER_REPORT_1, 1);
-								takeItems(player, RANGER_REPORT_2, 1);
-								takeItems(player, RANGER_REPORT_3, 1);
-								takeItems(player, RANGER_REPORT_4, 1);
+								takeItems(player, RANGER_REPORT_1, -1);
+								takeItems(player, RANGER_REPORT_2, -1);
+								takeItems(player, RANGER_REPORT_3, -1);
+								takeItems(player, RANGER_REPORT_4, -1);
 							}
 							else
 							{
@@ -208,7 +241,7 @@ public class Q00171_ActsOfEvil extends Quest
 							{
 								htmltext = "30207-03.htm";
 								st.setCond(4, true);
-								takeItems(player, TYRA_BILL, 1);
+								takeItems(player, TYRA_BILL, -1);
 							}
 							else
 							{

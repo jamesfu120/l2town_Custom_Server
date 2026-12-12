@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/zones.xsd">
+	<!-- No PvP Zones -->
+	<zone name="toi_hz" type="NoPvPZone" shape="Cuboid" minZ="0" maxZ="0"> <!-- TODO: This is not correct anymore but I can't leave this empty -->
+		<node X="0" Y="0" />
+		<node X="0" Y="0" />
+	</zone>
+	<zone name="Hall_of_Flame_NoPvPZone" type="NoPvPZone" shape="NPoly" minZ="-2532" maxZ="-1">
+		<node X="191598" Y="-108117" />
+		<node X="192990" Y="-106747" />
+		<node X="193653" Y="-105007" />
+		<node X="193000" Y="-103673" />
+		<node X="188027" Y="-103765" />
+		<node X="187921" Y="-105401" />
+		<node X="187661" Y="-106560" />
+		<node X="188090" Y="-107559" />
+		<node X="188760" Y="-108727" />
+		<node X="189865" Y="-108827" />
+		<node X="192009" Y="-108228" />
+	</zone>
+	<zone name="Valakas_No_PvP_Zone" type="NoPvPZone" shape="NPoly" minZ="-2572" maxZ="5428">
+		<node X="196866" Y="-130845" />
+		<node X="229289" Y="-130860" />
+		<node X="229176" Y="-98508" />
+		<node X="196880" Y="-98498" />
+	</zone>
+	
+	<zone name="sakura_isle" type="NoPvPZone" shape="NPoly" minZ="-4000" maxZ="1000">
+		<node X="160393" Y="226833" />
+		<node X="163712" Y="223639" />
+		<node X="163055" Y="214779" />
+		<node X="162616" Y="211366" />
+		<node X="157889" Y="205073" />
+		<node X="152002" Y="203007" />
+		<node X="149466" Y="199750" />
+		<node X="146398" Y="198435" />
+		<node X="140700" Y="205887" />
+		<node X="142171" Y="212462" />
+		<node X="141169" Y="215249" />
+		<node X="143392" Y="217440" />
+		<node X="143361" Y="221542" />
+		<node X="142735" Y="223138" />
+		<node X="144770" Y="225174" />
+		<node X="147463" Y="226989" />
+		<node X="150061" Y="229212" />
+		<node X="155885" Y="229150" />
+	</zone>
+</list>

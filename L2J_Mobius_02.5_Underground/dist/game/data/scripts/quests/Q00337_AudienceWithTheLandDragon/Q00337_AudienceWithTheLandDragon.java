@@ -20,101 +20,84 @@
  */
 package quests.Q00337_AudienceWithTheLandDragon;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Audience with the Land Dragon (337)
- * @URL https://l2wiki.com/Audience_with_the_Land_Dragon
- * @author Gigi
+ * Audience With The Land Dragon (337)
+ * @author ivantotov, Mobius
  */
 public class Q00337_AudienceWithTheLandDragon extends Quest
 {
 	// NPCs
-	private static final int GABRIELLE = 30753; // Town of Giran
-	private static final int KENDRA = 30851; // Town of Aden
-	private static final int ORVEN = 30857; // Town of Aden
-	private static final int CHAKIRIS = 30705; // Hunters Village
-	private static final int KAIENA = 30720; // Ivory Tower
-	private static final int MOKE = 30498; // Gludin Village
-	private static final int HELTON = 30678; // Town of Oren
-	private static final int GILMORE = 30754; // Dragon Valley
-	private static final int THEODRIC = 30755; // Antharas's Lair
+	private static final int WAREHOUSE_CHIEF_MOKE = 30498;
+	private static final int BLACKSMITH_HELTON = 30678;
+	private static final int PREFECT_CHAKIRIS = 30705;
+	private static final int MAGISTER_KAIENA = 30720;
+	private static final int GABRIELLE = 30753;
+	private static final int ANTHARAS_WATCHMAN_GILMORE = 30754;
+	private static final int ANTHARAS_WATCHMAN_THEODRIC = 30755;
+	private static final int MASTER_KENDRA = 30851;
+	private static final int HIGH_PRIEST_ORVEN = 30857;
+	
+	// Items
+	private static final int FEATHER_OF_GABRIELLE = 3852;
+	private static final int MARSH_STALKER_HORN = 3853;
+	private static final int MARSH_DRAKE_TALONS = 3854;
+	private static final int KRANROT_SKIN = 3855;
+	private static final int HAMRUT_LEG = 3856;
+	private static final int REMAINS_OF_SACRAFICE = 3857;
+	private static final int TOTEM_OF_LAND_DRAGON = 3858;
+	private static final int FRAGMENT_OF_ABYSS_JEWEL_1ST = 3859;
+	private static final int FRAGMENT_OF_ABYSS_JEWEL_2ND = 3860;
+	private static final int FRAGMENT_OF_ABYSS_JEWEL_3RD = 3861;
+	private static final int MARA_FANG = 3862;
+	private static final int MUSFEL_FANG = 3863;
+	private static final int MARK_OF_WATCHMAN = 3864;
+	private static final int HERALD_OF_SLAYER = 3890;
+	
+	// Reward
+	private static final int PORTAL_STONE = 3865;
+	
+	// Monster
+	private static final int BLOOD_QUEEN = 18001;
+	private static final int CAVE_MAIDEN = 20134;
+	private static final int CAVE_KEEPER = 20246;
+	private static final int CAVE_KEEPER_HOLD = 20277;
+	private static final int CAVE_MAIDEN_HOLD = 20287;
+	private static final int HARIT_LIZARDMAN_SHAMAN = 20644;
+	private static final int HARIT_LIZARDMAN_MATRIARCH = 20645;
+	private static final int HAMRUT = 20649;
+	private static final int KRANROT = 20650;
+	private static final int MARSH_STALKER = 20679;
+	private static final int MARSH_DRAKE = 20680;
+	
+	// Quest Monster
+	private static final int ABYSSAL_JEWEL_1 = 27165;
+	private static final int ABYSSAL_JEWEL_2 = 27166;
+	private static final int ABYSSAL_JEWEL_3 = 27167;
+	private static final int JEWEL_GUARDIAN_MARA = 27168;
+	private static final int JEWEL_GUARDIAN_MUSFEL = 27169;
+	private static final int JEWEL_GUARDIAN_PYTON = 27170;
+	private static final int GHOST_OF_OFFERING = 27171;
+	private static final int HARIT_LIZARDMAN_ZEALOT = 27172;
 	
 	// Misc
 	private static final int MIN_LEVEL = 50;
-	
-	// Items
-	private static final int FEATHER_OF_GABRIELLE = 3852; // Gabrielle's Feather
-	private static final int MARSH_DRAKE_TALONS = 3854; // Marsh Drake Talons
-	private static final int MARSH_STALKER_HORN = 3853; // Marsh Stalker Horn
-	private static final int KRANROT_SKIN = 3855; // Kranrot Skin
-	private static final int HAMRUT_LEG = 3856; // Hamrut Leg
-	private static final int REMAINS_OF_SACRIFIED = 3857; // Remains of Sacrifice
-	private static final int MARA_FANG = 3862; // Mara Fang
-	private static final int FIRST_FRAGMENT_OF_ABYSS_JEWEL = 3859; // 1st Fragment of Abyssal Jewel
-	private static final int MARK_OF_WATCHMAN = 3864; // Mark of Watchman
-	private static final int SECOND_FRAGMENT_OF_ABYSS_JEWEL = 3860; // 2nd Fragment of Abyssal Jewel
-	private static final int MUSFEL_FANG = 3863; // Musfel Fang
-	private static final int HERALD_OF_SLAYER = 3890; // Badge of slayer
-	private static final int THIRD_FRAGMENT_OF_ABYSS_JEWEL = 3861; // 3rd Fragment of Abyssal Jewe
-	private static final int TOTEM_OF_LAND_DRAGON = 3858; // Totem of Land Dragon
-	private static final int PORTAL_STONE = 3865; // Portal Stone
-	
-	// Monsters
-	private static final int HARIT_LIZARDMAN_ZEALOT = 27172; // Quest Monstr
-	private static final int SACRIFICE_OF_THE_SACRIFICED = 27171; // Quest Monstr
-	private static final int JEWEL_GUARDIAN_MARA = 27168; // Quest Monstr
-	private static final int JEWEL_GUARDIAN_MUSFEL = 27169; // Quest Monstr
-	private static final int JEWEL_GUARDIAN_PYTON = 27170; // Quest Monstr
-	private static final int HARIT_LIZARDMAN_SHAMAN = 20644; // Forest of Mirrors
-	private static final int MARSH_DRAKE = 20680; // Forsaken Plains
-	private static final int MARSH_STALKER = 20679; // Forsaken Plains
-	private static final int KRANROT = 20650; // Forsaken Plains
-	private static final int HAMRUT = 20649; // Forsaken Plains
-	private static final int BLOOD_QUEEN = 18001; // Watchers Tomb
-	private static final int ABYSSAL_JEWEL_1 = 27165; // Windy Hill
-	private static final int ABYSSAL_JEWEL_2 = 27166; // Sea of Spores
-	private static final int ABYSSAL_JEWEL_3 = 27167; // Watchers Tomb,
-	private static final int CAVE_MAIDEN = 20134; // Watchers Tomb,
-	private static final int CAVE_KEEPER = 20246; // Watchers Tomb,
-	// Spawn
-	private static boolean jewel1 = false;
-	private static boolean jewel2 = false;
-	private static boolean jewel3 = false;
-	// @formatter:off
-	private static final int[][] DROPS_ON_KILL =
-	{
-		{SACRIFICE_OF_THE_SACRIFICED, 1, 1, 50, REMAINS_OF_SACRIFIED},
-		{HARIT_LIZARDMAN_ZEALOT, 1, 2, 50, TOTEM_OF_LAND_DRAGON},
-		{KRANROT, 1, 3, 50, KRANROT_SKIN},
-		{HAMRUT, 1, 3, 50, HAMRUT_LEG},
-		{MARSH_DRAKE, 1, 4, 50, MARSH_DRAKE_TALONS},
-		{MARSH_STALKER, 1, 4, 50, MARSH_STALKER_HORN},
-		{JEWEL_GUARDIAN_MARA, 2, 5, 50, MARA_FANG},
-		{JEWEL_GUARDIAN_MUSFEL, 2, 6, 50, MUSFEL_FANG}
-	};
-	private static final int[][] DROP_ON_ATTACK =
-	{
-		{ABYSSAL_JEWEL_1, 2, 5, FIRST_FRAGMENT_OF_ABYSS_JEWEL, 20, JEWEL_GUARDIAN_MARA},
-		{ABYSSAL_JEWEL_2, 2, 6, SECOND_FRAGMENT_OF_ABYSS_JEWEL, 20, JEWEL_GUARDIAN_MUSFEL},
-		{ABYSSAL_JEWEL_3, 4, 7, THIRD_FRAGMENT_OF_ABYSS_JEWEL, 3, JEWEL_GUARDIAN_PYTON}
-	};
-	// @formatter:on
 	
 	public Q00337_AudienceWithTheLandDragon()
 	{
 		super(337);
 		addStartNpc(GABRIELLE);
-		addTalkId(GABRIELLE, ORVEN, KENDRA, CHAKIRIS, KAIENA, MOKE, HELTON, GILMORE, THEODRIC);
+		addTalkId(GABRIELLE, WAREHOUSE_CHIEF_MOKE, BLACKSMITH_HELTON, PREFECT_CHAKIRIS, MAGISTER_KAIENA, ANTHARAS_WATCHMAN_GILMORE, ANTHARAS_WATCHMAN_THEODRIC, MASTER_KENDRA, HIGH_PRIEST_ORVEN);
+		addKillId(BLOOD_QUEEN, CAVE_MAIDEN, CAVE_KEEPER, CAVE_KEEPER_HOLD, CAVE_MAIDEN_HOLD, HARIT_LIZARDMAN_SHAMAN, HARIT_LIZARDMAN_MATRIARCH, HAMRUT, KRANROT, MARSH_STALKER, MARSH_DRAKE, ABYSSAL_JEWEL_1, ABYSSAL_JEWEL_2, ABYSSAL_JEWEL_3, JEWEL_GUARDIAN_MARA, JEWEL_GUARDIAN_MUSFEL, JEWEL_GUARDIAN_PYTON, GHOST_OF_OFFERING, HARIT_LIZARDMAN_ZEALOT);
 		addAttackId(ABYSSAL_JEWEL_1, ABYSSAL_JEWEL_2, ABYSSAL_JEWEL_3);
-		addKillId(BLOOD_QUEEN, SACRIFICE_OF_THE_SACRIFICED, HARIT_LIZARDMAN_SHAMAN, HARIT_LIZARDMAN_ZEALOT, KRANROT, HAMRUT, MARSH_DRAKE, MARSH_STALKER, JEWEL_GUARDIAN_MARA, JEWEL_GUARDIAN_MUSFEL, CAVE_MAIDEN, CAVE_KEEPER, JEWEL_GUARDIAN_PYTON);
-		registerQuestItems(FEATHER_OF_GABRIELLE, MARK_OF_WATCHMAN, REMAINS_OF_SACRIFIED, TOTEM_OF_LAND_DRAGON, KRANROT_SKIN, HAMRUT_LEG, MARSH_DRAKE_TALONS, MARSH_STALKER_HORN, FIRST_FRAGMENT_OF_ABYSS_JEWEL, MARA_FANG, SECOND_FRAGMENT_OF_ABYSS_JEWEL, MUSFEL_FANG, HERALD_OF_SLAYER, THIRD_FRAGMENT_OF_ABYSS_JEWEL);
-		addCondMinLevel(MIN_LEVEL, "noLevel.html");
+		registerQuestItems(FEATHER_OF_GABRIELLE, MARSH_STALKER_HORN, MARSH_DRAKE_TALONS, KRANROT_SKIN, HAMRUT_LEG, REMAINS_OF_SACRAFICE, TOTEM_OF_LAND_DRAGON, FRAGMENT_OF_ABYSS_JEWEL_1ST, FRAGMENT_OF_ABYSS_JEWEL_2ND, FRAGMENT_OF_ABYSS_JEWEL_3RD, MARA_FANG, MUSFEL_FANG, MARK_OF_WATCHMAN, HERALD_OF_SLAYER);
 	}
 	
 	@Override
@@ -123,50 +106,67 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
 		String htmltext = null;
 		switch (event)
 		{
-			case "30753-02.htm":
-			case "30753-03.htm":
-			case "30753-05.html":
+			case "gabrielle_q0337_05.htm":
 			{
-				htmltext = event;
+				if (qs.isCreated())
+				{
+					giveItems(player, FEATHER_OF_GABRIELLE, 1);
+					qs.startQuest();
+					qs.setMemoState(20000);
+					htmltext = event;
+				}
 				break;
 			}
-			case "30753-04.htm":
+			case "gabrielle_q0337_09.html":
 			{
-				qs.startQuest();
-				qs.set("drop1", "1");
-				qs.set("drop2", "1");
-				qs.set("drop3", "1");
-				qs.set("drop4", "1");
-				giveItems(player, FEATHER_OF_GABRIELLE, 1);
-				htmltext = event;
-				break;
-			}
-			case "30753-08.html":
-			{
-				qs.set("drop5", "2");
-				qs.set("drop6", "2");
-				takeItems(player, MARK_OF_WATCHMAN, 4);
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
+				takeItems(player, MARK_OF_WATCHMAN, -1);
+				qs.setMemoState(40000);
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
-			case "30755-05.html":
+			case "watcher_antaras_gilmore_q0337_03.html":
 			{
-				if (hasQuestItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL))
+				if (!qs.isCond(3))
 				{
-					takeItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL, 1);
-					takeItems(player, HERALD_OF_SLAYER, 1);
+					break;
+				}
+				
+				qs.setMemoState(70000);
+				qs.setCond(4, true);
+				htmltext = event;
+				break;
+			}
+			case "watcher_antaras_theodric_q0337_05.html":
+			{
+				if (qs.isMemoState(70000) && hasQuestItems(player, FRAGMENT_OF_ABYSS_JEWEL_3RD))
+				{
 					giveItems(player, PORTAL_STONE, 1);
 					qs.exitQuest(true, true);
 					htmltext = event;
-					break;
 				}
+				break;
+			}
+			case "warehouse_chief_moke_q0337_02.html":
+			case "blacksmith_helton_q0337_01a.html":
+			case "gabrielle_q0337_01a.html":
+			case "gabrielle_q0337_03.htm":
+			case "gabrielle_q0337_04.htm":
+			case "gabrielle_q0337_06a.html":
+			{
+				htmltext = event;
+				break;
 			}
 		}
 		
@@ -174,308 +174,401 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ("DESPAWN".equals(event))
+		{
+			npc.deleteMe();
+		}
+		else if ("DESPAWN_240".equals(event))
+		{
+			npc.deleteMe();
+		}
+	}
+	
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (qs.isCreated())
 		{
-			case GABRIELLE:
+			if (npc.getId() == GABRIELLE)
 			{
-				if (qs.isCreated())
-				{
-					htmltext = "30753-01.htm";
-				}
-				else if (qs.isCond(1) && (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 4))
-				{
-					htmltext = "30753-06.html";
-				}
-				else if (qs.isCond(1) && (getQuestItemsCount(player, MARK_OF_WATCHMAN) >= 4))
-				{
-					htmltext = "30753-07.html";
-				}
-				else if (qs.isCond(2) && (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 2))
-				{
-					htmltext = "30753-10.html";
-				}
-				else if (qs.isCond(2) && (getQuestItemsCount(player, MARK_OF_WATCHMAN) >= 2))
-				{
-					takeItems(player, FEATHER_OF_GABRIELLE, 1);
-					takeItems(player, MARK_OF_WATCHMAN, 1);
-					giveItems(player, HERALD_OF_SLAYER, 1);
-					qs.setCond(3, true);
-					htmltext = "30753-11.html";
-				}
-				else if (qs.isCond(3))
-				{
-					htmltext = "30753-12.html";
-				}
-				else if (qs.isCond(4))
-				{
-					htmltext = "30753-13.html";
-				}
-				else if (qs.isCompleted())
-				{
-					htmltext = getAlreadyCompletedMsg(player);
-				}
-				break;
+				htmltext = (player.getLevel() < MIN_LEVEL) ? "gabrielle_q0337_01.htm" : "gabrielle_q0337_02.htm";
 			}
-			case KENDRA:
+			
+			return htmltext;
+		}
+		
+		final int memoState = qs.getMemoState();
+		if (qs.isStarted())
+		{
+			switch (npc.getId())
 			{
-				if (qs.isCond(1))
+				case GABRIELLE:
 				{
-					if (hasQuestItems(player, TOTEM_OF_LAND_DRAGON))
+					if ((memoState >= 20000) && (memoState < 30000))
 					{
-						takeItems(player, TOTEM_OF_LAND_DRAGON, 1);
-						giveItems(player, MARK_OF_WATCHMAN, 1);
-						qs.unset("drop2");
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						htmltext = "30851-02.html";
+						htmltext = "gabrielle_q0337_06.html";
 					}
-					else
+					else if (memoState == 30000)
 					{
-						htmltext = "30851-01.html";
+						htmltext = "gabrielle_q0337_08.html";
 					}
-				}
-				else if (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 4)
-				{
-					htmltext = "30851-03.html";
-				}
-				else
-				{
-					htmltext = "30851-04.htm";
-				}
-				break;
-			}
-			case ORVEN:
-			{
-				if (qs.isCond(1))
-				{
-					if (qs.getInt("drop1") == 1)
+					else if ((memoState >= 40000) && (memoState < 50000))
 					{
-						if (hasQuestItems(player, REMAINS_OF_SACRIFIED))
+						htmltext = "gabrielle_q0337_10.html";
+					}
+					else if (memoState == 50000)
+					{
+						takeItems(player, FEATHER_OF_GABRIELLE, -1);
+						takeItems(player, MARK_OF_WATCHMAN, -1);
+						giveItems(player, HERALD_OF_SLAYER, 1);
+						qs.setMemoState(60000);
+						qs.setCond(3, true);
+						htmltext = "gabrielle_q0337_11.html";
+					}
+					else if (memoState == 60000)
+					{
+						htmltext = "gabrielle_q0337_12.html";
+					}
+					else if (memoState == 70000)
+					{
+						htmltext = "gabrielle_q0337_13.html";
+					}
+					break;
+				}
+				case WAREHOUSE_CHIEF_MOKE:
+				{
+					if ((memoState == 40000) || (memoState == 40001))
+					{
+						if (hasQuestItems(player, FRAGMENT_OF_ABYSS_JEWEL_1ST, MARA_FANG))
 						{
-							takeItems(player, REMAINS_OF_SACRIFIED, 1);
+							takeItems(player, FRAGMENT_OF_ABYSS_JEWEL_1ST, -1);
+							takeItems(player, MARA_FANG, -1);
 							giveItems(player, MARK_OF_WATCHMAN, 1);
-							qs.unset("drop1");
-							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							htmltext = "30857-02.html";
-						}
-						else
-						{
-							htmltext = "30857-01.html";
-						}
-					}
-					else if (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 4)
-					{
-						htmltext = "30857-03.html";
-					}
-					else
-					{
-						htmltext = "30857-04.html";
-					}
-				}
-				break;
-			}
-			case CHAKIRIS:
-			{
-				if (qs.isCond(1))
-				{
-					if (qs.getInt("drop3") == 1)
-					{
-						if (hasQuestItems(player, KRANROT_SKIN) && hasQuestItems(player, HAMRUT_LEG))
-						{
-							takeItems(player, KRANROT_SKIN, 1);
-							takeItems(player, HAMRUT_LEG, 1);
-							giveItems(player, MARK_OF_WATCHMAN, 1);
-							qs.unset("drop3");
-							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							htmltext = "30705-02.html";
-						}
-						else
-						{
-							htmltext = "30705-01.html";
-						}
-					}
-					else if (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 4)
-					{
-						htmltext = "30705-03.html";
-					}
-					else
-					{
-						htmltext = "30705-04.html";
-					}
-				}
-				break;
-			}
-			case KAIENA:
-			{
-				if (qs.isCond(1))
-				{
-					if (qs.getInt("drop4") == 1)
-					{
-						if (hasQuestItems(player, MARSH_DRAKE_TALONS) && hasQuestItems(player, MARSH_STALKER_HORN))
-						{
-							takeItems(player, MARSH_DRAKE_TALONS, 1);
-							takeItems(player, MARSH_STALKER_HORN, 1);
-							giveItems(player, MARK_OF_WATCHMAN, 1);
-							qs.unset("drop4");
-							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							htmltext = "30720-02.html";
-						}
-						else
-						{
-							htmltext = "30720-01.html";
-						}
-					}
-					else if (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 4)
-					{
-						htmltext = "30720-03.html";
-					}
-					else
-					{
-						htmltext = "30720-04.html";
-					}
-				}
-				break;
-			}
-			case MOKE:
-			{
-				if (qs.isCond(2))
-				{
-					switch (qs.getInt("drop5"))
-					{
-						case 2:
-						{
-							qs.set("drop5", "1");
-							htmltext = "30498-01.html";
-							break;
-						}
-						case 1:
-						{
-							if (hasQuestItems(player, FIRST_FRAGMENT_OF_ABYSS_JEWEL) && hasQuestItems(player, MARA_FANG))
+							if (qs.getMemoState() == 40001)
 							{
-								takeItems(player, FIRST_FRAGMENT_OF_ABYSS_JEWEL, 1);
-								takeItems(player, MARA_FANG, 1);
+								qs.setMemoState(50000);
+							}
+							else
+							{
+								qs.setMemoState(40010);
+							}
+							
+							htmltext = "warehouse_chief_moke_q0337_03.html";
+						}
+						else
+						{
+							htmltext = "warehouse_chief_moke_q0337_01.html";
+						}
+					}
+					else if (memoState == 40010)
+					{
+						htmltext = "warehouse_chief_moke_q0337_04.html";
+					}
+					else if (memoState >= 50000)
+					{
+						htmltext = "warehouse_chief_moke_q0337_05.html";
+					}
+					break;
+				}
+				case BLACKSMITH_HELTON:
+				{
+					if ((memoState == 40000) || (memoState == 40010))
+					{
+						if (hasQuestItems(player, FRAGMENT_OF_ABYSS_JEWEL_2ND, MUSFEL_FANG))
+						{
+							takeItems(player, FRAGMENT_OF_ABYSS_JEWEL_2ND, -1);
+							takeItems(player, MUSFEL_FANG, -1);
+							giveItems(player, MARK_OF_WATCHMAN, 1);
+							if (qs.getMemoState() == 40010)
+							{
+								qs.setMemoState(50000);
+							}
+							else
+							{
+								qs.setMemoState(40001);
+							}
+							
+							htmltext = "blacksmith_helton_q0337_02.html";
+						}
+						else
+						{
+							htmltext = "blacksmith_helton_q0337_01.html";
+						}
+					}
+					else if (memoState == 40001)
+					{
+						htmltext = "blacksmith_helton_q0337_03.html";
+					}
+					else if (memoState >= 50000)
+					{
+						htmltext = "blacksmith_helton_q0337_04.html";
+					}
+					break;
+				}
+				case PREFECT_CHAKIRIS:
+				{
+					switch (qs.getMemoState())
+					{
+						case 21101:
+						case 21000:
+						case 21100:
+						case 21001:
+						case 20101:
+						case 20100:
+						case 20001:
+						case 20000:
+						{
+							if (hasQuestItems(player, KRANROT_SKIN, HAMRUT_LEG))
+							{
+								takeItems(player, KRANROT_SKIN, -1);
+								takeItems(player, HAMRUT_LEG, -1);
 								giveItems(player, MARK_OF_WATCHMAN, 1);
-								qs.unset("drop5");
-								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-								htmltext = "30498-03.html";
+								if ((qs.getMemoState() + 10) == 21111)
+								{
+									qs.setMemoState(30000);
+								}
+								else
+								{
+									qs.setMemoState(qs.getMemoState() + 10);
+								}
+								
+								htmltext = "prefect_chakiris_q0337_02.html";
 							}
 							else
 							{
-								htmltext = "30498-02.html";
+								htmltext = "prefect_chakiris_q0337_01.html";
 							}
 							break;
 						}
-						case 0:
+						case 21110:
+						case 21011:
+						case 21010:
+						case 20111:
+						case 20110:
+						case 20011:
+						case 20010:
 						{
-							if (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 2)
-							{
-								htmltext = "30498-04.html";
-							}
-							else
-							{
-								htmltext = "30498-05.html";
-							}
+							htmltext = "prefect_chakiris_q0337_03.html";
 							break;
 						}
 					}
-				}
-				break;
-			}
-			case HELTON:
-			{
-				if (qs.isCond(2))
-				{
-					switch (qs.getInt("drop6"))
+					
+					if (memoState >= 30000)
 					{
-						case 2:
+						htmltext = "prefect_chakiris_q0337_04.html";
+					}
+					break;
+				}
+				case MAGISTER_KAIENA:
+				{
+					switch (qs.getMemoState())
+					{
+						case 20111:
+						case 20110:
+						case 20101:
+						case 20100:
+						case 20010:
+						case 20011:
+						case 20001:
+						case 20000:
 						{
-							qs.set("drop6", "1");
-							htmltext = "30678-01.html";
-							break;
-						}
-						case 1:
-						{
-							if (hasQuestItems(player, SECOND_FRAGMENT_OF_ABYSS_JEWEL) && hasQuestItems(player, MUSFEL_FANG))
+							if (hasQuestItems(player, MARSH_STALKER_HORN, MARSH_DRAKE_TALONS))
 							{
-								takeItems(player, SECOND_FRAGMENT_OF_ABYSS_JEWEL, 1);
-								takeItems(player, MUSFEL_FANG, 1);
+								takeItems(player, MARSH_STALKER_HORN, -1);
+								takeItems(player, MARSH_DRAKE_TALONS, -1);
 								giveItems(player, MARK_OF_WATCHMAN, 1);
-								qs.unset("drop6");
-								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-								htmltext = "30678-03.html";
+								if ((qs.getMemoState() + 1000) == 21111)
+								{
+									qs.setMemoState(30000);
+								}
+								else
+								{
+									qs.setMemoState(qs.getMemoState() + 1000);
+								}
+								
+								htmltext = "magister_kaiena_q0337_02.html";
 							}
 							else
 							{
-								htmltext = "30678-02.html";
+								htmltext = "magister_kaiena_q0337_01.html";
 							}
 							break;
 						}
-						case 0:
+						case 21110:
+						case 21101:
+						case 21100:
+						case 21011:
+						case 21010:
+						case 21001:
+						case 21000:
 						{
-							if (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 2)
-							{
-								htmltext = "30678-04.html";
-							}
-							else
-							{
-								htmltext = "30678-05.html";
-							}
+							htmltext = "magister_kaiena_q0337_03.html";
 							break;
 						}
 					}
-				}
-				break;
-			}
-			case GILMORE:
-			{
-				if (qs.isCond(2) || qs.isCond(1))
-				{
-					htmltext = "30754-01.html";
-				}
-				else if (qs.isCond(3))
-				{
-					qs.set("drop7", "1");
-					qs.setCond(4, true);
-					htmltext = "30754-02.html";
-				}
-				else if (qs.isCond(4))
-				{
-					if (hasQuestItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL))
+					
+					if (memoState >= 30000)
 					{
-						htmltext = "30754-05.html";
+						htmltext = "magister_kaiena_q0337_04.html";
 					}
-					else
-					{
-						htmltext = "30754-04.html";
-					}
+					break;
 				}
-				break;
-			}
-			case THEODRIC:
-			{
-				if (qs.isCond(1) || qs.isCond(2))
+				case ANTHARAS_WATCHMAN_GILMORE:
 				{
-					htmltext = "30755-01.html";
-				}
-				else if (qs.isCond(3))
-				{
-					htmltext = "30755-02.html";
-				}
-				else if (qs.isCond(4))
-				{
-					if (hasQuestItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL))
+					if (memoState < 60000)
 					{
-						htmltext = "30755-04.html";
+						htmltext = "watcher_antaras_gilmore_q0337_01.html";
 					}
-					else
+					else if (memoState == 60000)
 					{
-						htmltext = "30755-03.html";
+						htmltext = "watcher_antaras_gilmore_q0337_02.html";
 					}
+					else if (memoState == 70000)
+					{
+						if (hasQuestItems(player, FRAGMENT_OF_ABYSS_JEWEL_3RD))
+						{
+							htmltext = "watcher_antaras_gilmore_q0337_05.html";
+						}
+						else
+						{
+							htmltext = "watcher_antaras_gilmore_q0337_04.html";
+						}
+					}
+					break;
 				}
-				break;
+				case ANTHARAS_WATCHMAN_THEODRIC:
+				{
+					if (memoState < 60000)
+					{
+						htmltext = "watcher_antaras_theodric_q0337_01.html";
+					}
+					else if (memoState == 60000)
+					{
+						htmltext = "watcher_antaras_theodric_q0337_02.html";
+					}
+					else if (memoState == 70000)
+					{
+						if (!hasQuestItems(player, FRAGMENT_OF_ABYSS_JEWEL_3RD))
+						{
+							htmltext = "watcher_antaras_theodric_q0337_03.html";
+						}
+						else
+						{
+							htmltext = "watcher_antaras_theodric_q0337_04.html";
+						}
+					}
+					break;
+				}
+				case MASTER_KENDRA:
+				{
+					switch (qs.getMemoState())
+					{
+						case 21110:
+						case 21100:
+						case 21010:
+						case 21000:
+						case 20110:
+						case 20100:
+						case 20010:
+						case 20000:
+						{
+							if (!hasQuestItems(player, TOTEM_OF_LAND_DRAGON))
+							{
+								htmltext = "master_kendra_q0337_01.html";
+							}
+							else
+							{
+								takeItems(player, TOTEM_OF_LAND_DRAGON, -1);
+								giveItems(player, MARK_OF_WATCHMAN, 1);
+								if ((qs.getMemoState() + 1) == 21111)
+								{
+									qs.setMemoState(30000);
+								}
+								else
+								{
+									qs.setMemoState(qs.getMemoState() + 1);
+								}
+								
+								htmltext = "master_kendra_q0337_02.html";
+							}
+							break;
+						}
+						case 21101:
+						case 21011:
+						case 21001:
+						case 20111:
+						case 20101:
+						case 20011:
+						case 20001:
+						{
+							htmltext = "master_kendra_q0337_03.html";
+							break;
+						}
+					}
+					
+					if (memoState >= 30000)
+					{
+						htmltext = "master_kendra_q0337_04.html";
+					}
+					break;
+				}
+				case HIGH_PRIEST_ORVEN:
+				{
+					switch (qs.getMemoState())
+					{
+						case 21011:
+						case 21010:
+						case 21001:
+						case 21000:
+						case 20011:
+						case 20010:
+						case 20001:
+						case 20000:
+						{
+							if (!hasQuestItems(player, REMAINS_OF_SACRAFICE))
+							{
+								htmltext = "highpriest_orven_q0337_01.html";
+							}
+							else
+							{
+								takeItems(player, REMAINS_OF_SACRAFICE, -1);
+								giveItems(player, MARK_OF_WATCHMAN, 1);
+								if ((qs.getMemoState() + 100) == 21111)
+								{
+									qs.setMemoState(30000);
+								}
+								else
+								{
+									qs.setMemoState(qs.getMemoState() + 100);
+								}
+								
+								htmltext = "highpriest_orven_q0337_02.html";
+							}
+							break;
+						}
+						case 21110:
+						case 21101:
+						case 21100:
+						case 20111:
+						case 20110:
+						case 20101:
+						case 20100:
+						{
+							htmltext = "highpriest_orven_q0337_03.html";
+							break;
+						}
+					}
+					
+					if (memoState >= 30000)
+					{
+						htmltext = "highpriest_orven_q0337_04.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -486,85 +579,92 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(attacker, false);
-		if ((qs == null) || (qs.getCond() < 2))
+		if ((qs != null) && qs.isStarted())
 		{
-			return;
-		}
-		
-		final int npcId = npc.getId();
-		for (int[] npcInfo : DROP_ON_ATTACK)
-		{
-			if (npcInfo[0] == npcId)
+			switch (npc.getId())
 			{
-				final double percentHp = ((npc.getCurrentHp() + damage) * 100.0D) / npc.getMaxHp();
-				if (percentHp < 33.0D)
+				case ABYSSAL_JEWEL_1:
 				{
-					final int itemId = npcInfo[3];
-					if (!hasQuestItems(attacker, itemId))
+					if (qs.isMemoState(40000) || (qs.isMemoState(40001)))
 					{
-						giveItems(attacker, itemId, 1);
-						playSound(attacker, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					break;
-				}
-				
-				if (percentHp < 66.0D)
-				{
-					boolean spawn;
-					if (npcId == ABYSSAL_JEWEL_3)
-					{
-						spawn = jewel3;
-					}
-					else if (npcId == ABYSSAL_JEWEL_2)
-					{
-						spawn = jewel2;
-					}
-					else
-					{
-						spawn = jewel1;
-					}
-					
-					if (spawn)
-					{
-						for (int i = 0; i < npcInfo[4]; i++)
+						if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.8)) && (npc.getVariables().getInt("i_quest0") == 0))
 						{
-							final Npc mob = addSpawn(npcInfo[5], npc.getX() + getRandom(-150, 150), npc.getY() + getRandom(-150, 150), npc.getZ(), npc.getHeading(), true, 60000, false);
-							mob.setRunning();
-							mob.asAttackable().addDamageHate(attacker, 0, 500);
-							mob.getAI().setIntentionAttack(attacker);
+							for (int i = 0; i < 20; i++)
+							{
+								addAttackDesire(addSpawn(JEWEL_GUARDIAN_MARA, npc, true, 180000), attacker);
+							}
+							
+							npc.getVariables().set("i_quest0", 1);
+							startScriptTimer("DESPAWN", 900000, npc, attacker);
 						}
 						
-						if (npcId == ABYSSAL_JEWEL_3)
+						if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.4)) && !hasQuestItems(attacker, FRAGMENT_OF_ABYSS_JEWEL_1ST))
 						{
-							jewel3 = false;
+							giveItems(attacker, FRAGMENT_OF_ABYSS_JEWEL_1ST, 1);
+							playSound(attacker, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							startScriptTimer("DESPAWN_240", 240000, npc, attacker);
 						}
-						else if (npcId == ABYSSAL_JEWEL_2)
-						{
-							jewel2 = false;
-						}
-						else
-						{
-							jewel1 = false;
-						}
+					}
+					
+					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.1))
+					{
+						npc.deleteMe();
 					}
 					break;
 				}
-				
-				if (npcId == ABYSSAL_JEWEL_3)
+				case ABYSSAL_JEWEL_2:
 				{
-					jewel3 = true;
+					if (qs.isMemoState(40000) || (qs.isMemoState(40010)))
+					{
+						if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.8)) && (npc.getVariables().getInt("i_quest0") == 0))
+						{
+							for (int i = 0; i < 20; i++)
+							{
+								addAttackDesire(addSpawn(JEWEL_GUARDIAN_MUSFEL, npc, true, 180000), attacker);
+							}
+							
+							npc.getVariables().set("i_quest0", 1);
+							startScriptTimer("DESPAWN", 900000, npc, attacker);
+						}
+						
+						if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.4)) && !hasQuestItems(attacker, FRAGMENT_OF_ABYSS_JEWEL_2ND))
+						{
+							giveItems(attacker, FRAGMENT_OF_ABYSS_JEWEL_2ND, 1);
+							playSound(attacker, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							startScriptTimer("DESPAWN_240", 240000, npc, attacker);
+						}
+					}
+					
+					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.1))
+					{
+						npc.deleteMe();
+					}
 					break;
 				}
-				
-				if (npcId == ABYSSAL_JEWEL_2)
+				case ABYSSAL_JEWEL_3:
 				{
-					jewel2 = true;
-					break;
-				}
-				
-				if (npcId == ABYSSAL_JEWEL_1)
-				{
-					jewel1 = true;
+					if (qs.isMemoState(70000))
+					{
+						if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.8)) && (npc.getVariables().getInt("i_quest0") == 0))
+						{
+							addAttackDesire(addSpawn(JEWEL_GUARDIAN_PYTON, npc, true, 180000), attacker);
+							addAttackDesire(addSpawn(JEWEL_GUARDIAN_PYTON, npc, true, 180000), attacker);
+							addAttackDesire(addSpawn(JEWEL_GUARDIAN_PYTON, npc, true, 180000), attacker);
+							addAttackDesire(addSpawn(JEWEL_GUARDIAN_PYTON, npc, true, 180000), attacker);
+							npc.getVariables().set("i_quest0", 1);
+						}
+						
+						if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.4)) && !hasQuestItems(attacker, FRAGMENT_OF_ABYSS_JEWEL_3RD))
+						{
+							giveItems(attacker, FRAGMENT_OF_ABYSS_JEWEL_3RD, 1);
+							playSound(attacker, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					
+					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.1))
+					{
+						npc.deleteMe();
+					}
 					break;
 				}
 			}
@@ -572,75 +672,253 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = player.getQuestState(getName());
-		if ((qs == null) || (qs.getState() != State.STARTED))
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
 		{
-			return;
-		}
-		
-		switch (npc.getId())
-		{
-			case HAMRUT:
-			case KRANROT:
-			case MARSH_STALKER:
-			case MARSH_DRAKE:
-			case JEWEL_GUARDIAN_MARA:
-			case JEWEL_GUARDIAN_MUSFEL:
-			case SACRIFICE_OF_THE_SACRIFICED:
-			case HARIT_LIZARDMAN_ZEALOT:
+			switch (npc.getId())
 			{
-				for (int[] npcInfo : DROPS_ON_KILL)
+				case BLOOD_QUEEN:
 				{
-					if (npcInfo[0] == npc.getId())
+					switch (qs.getMemoState())
 					{
-						if ((npcInfo[1] != qs.getCond()) || (getRandom(100) >= npcInfo[3]))
+						case 21011:
+						case 21010:
+						case 21001:
+						case 21000:
+						case 20011:
+						case 20010:
+						case 20001:
+						case 20000:
 						{
+							if (!hasQuestItems(killer, REMAINS_OF_SACRAFICE))
+							{
+								for (int i = 0; i < 8; i++)
+								{
+									addSpawn(GHOST_OF_OFFERING, npc, true, 180000);
+								}
+							}
 							break;
 						}
-						
-						final int itemId = npcInfo[4];
-						if (!hasQuestItems(player, itemId))
+					}
+					break;
+				}
+				case CAVE_MAIDEN:
+				case CAVE_KEEPER:
+				case CAVE_KEEPER_HOLD:
+				case CAVE_MAIDEN_HOLD:
+				{
+					if (qs.isMemoState(70000) && !hasQuestItems(killer, FRAGMENT_OF_ABYSS_JEWEL_3RD) && (getRandom(5) == 0))
+					{
+						addSpawn(ABYSSAL_JEWEL_3, npc, true, 180000);
+					}
+					break;
+				}
+				case HARIT_LIZARDMAN_SHAMAN:
+				{
+					switch (qs.getMemoState())
+					{
+						case 21110:
+						case 21100:
+						case 21010:
+						case 21000:
+						case 20110:
+						case 20100:
+						case 20010:
+						case 20000:
 						{
-							giveItems(player, itemId, 1);
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							if (!hasQuestItems(killer, TOTEM_OF_LAND_DRAGON))
+							{
+								addAttackDesire(addSpawn(HARIT_LIZARDMAN_ZEALOT, npc, true, 180000), killer);
+								addAttackDesire(addSpawn(HARIT_LIZARDMAN_ZEALOT, npc, true, 180000), killer);
+								addAttackDesire(addSpawn(HARIT_LIZARDMAN_ZEALOT, npc, true, 180000), killer);
+							}
+							break;
 						}
-						break;
 					}
+					break;
 				}
-				break;
-			}
-			case BLOOD_QUEEN:
-			{
-				if (qs.isCond(1) && (getRandom(100) < 70) && (qs.getInt("drop1") == 1) && !hasQuestItems(player, REMAINS_OF_SACRIFIED))
+				case HARIT_LIZARDMAN_MATRIARCH:
 				{
-					for (int i = 0; i < 10; i++)
+					switch (qs.getMemoState())
 					{
-						addSpawn(SACRIFICE_OF_THE_SACRIFICED, npc.getX() + getRandom(-100, 100), npc.getY() + getRandom(-100, 100), npc.getZ(), npc.getHeading(), true, 60000, false);
+						case 21110:
+						case 21100:
+						case 21010:
+						case 21000:
+						case 20110:
+						case 20100:
+						case 20010:
+						case 20000:
+						{
+							if (!hasQuestItems(killer, TOTEM_OF_LAND_DRAGON) && (getRandom(5) == 0))
+							{
+								addAttackDesire(addSpawn(HARIT_LIZARDMAN_ZEALOT, npc, true, 180000), killer);
+								addAttackDesire(addSpawn(HARIT_LIZARDMAN_ZEALOT, npc, true, 180000), killer);
+								addAttackDesire(addSpawn(HARIT_LIZARDMAN_ZEALOT, npc, true, 180000), killer);
+							}
+							break;
+						}
 					}
+					break;
 				}
-				break;
-			}
-			case HARIT_LIZARDMAN_SHAMAN:
-			{
-				if (qs.isCond(1) && (getRandom(100) < 70) && (qs.getInt("drop2") == 1) && !hasQuestItems(player, TOTEM_OF_LAND_DRAGON))
+				case HAMRUT:
 				{
-					for (int i = 0; i < 3; i++)
+					switch (qs.getMemoState())
 					{
-						addSpawn(HARIT_LIZARDMAN_ZEALOT, npc.getX() + getRandom(-100, 100), npc.getY() + getRandom(-100, 100), npc.getZ(), npc.getHeading(), true, 60000, false);
+						case 21101:
+						case 21100:
+						case 21001:
+						case 21000:
+						case 20101:
+						case 20100:
+						case 20001:
+						case 20000:
+						{
+							if (!hasQuestItems(killer, HAMRUT_LEG))
+							{
+								giveItems(killer, HAMRUT_LEG, 1);
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							}
+							break;
+						}
 					}
+					break;
 				}
-				break;
-			}
-			case CAVE_MAIDEN:
-			case CAVE_KEEPER:
-			{
-				if (qs.isCond(4) && (getRandom(100) < 50) && !hasQuestItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL))
+				case KRANROT:
 				{
-					addSpawn(ABYSSAL_JEWEL_3, npc.getX() + getRandom(-50, 50), npc.getY() + getRandom(-50, 50), npc.getZ(), npc.getHeading(), true, 60000, false);
+					switch (qs.getMemoState())
+					{
+						case 21101:
+						case 21100:
+						case 21001:
+						case 21000:
+						case 20101:
+						case 20100:
+						case 20001:
+						case 20000:
+						{
+							if (!hasQuestItems(killer, KRANROT_SKIN))
+							{
+								giveItems(killer, KRANROT_SKIN, 1);
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							}
+							break;
+						}
+					}
+					break;
 				}
-				break;
+				case MARSH_STALKER:
+				{
+					switch (qs.getMemoState())
+					{
+						case 20111:
+						case 20110:
+						case 20101:
+						case 20100:
+						case 20011:
+						case 20010:
+						case 20001:
+						case 20000:
+						{
+							if (!hasQuestItems(killer, MARSH_STALKER_HORN))
+							{
+								giveItems(killer, MARSH_STALKER_HORN, 1);
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							}
+							break;
+						}
+					}
+					break;
+				}
+				case MARSH_DRAKE:
+				{
+					switch (qs.getMemoState())
+					{
+						case 20111:
+						case 20110:
+						case 20101:
+						case 20100:
+						case 20011:
+						case 20010:
+						case 20001:
+						case 20000:
+						{
+							if (!hasQuestItems(killer, MARSH_DRAKE_TALONS))
+							{
+								giveItems(killer, MARSH_DRAKE_TALONS, 1);
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							}
+							break;
+						}
+					}
+					break;
+				}
+				case JEWEL_GUARDIAN_MARA:
+				{
+					if ((qs.isMemoState(40000) || (qs.isMemoState(40001))) && !hasQuestItems(killer, MARA_FANG))
+					{
+						giveItems(killer, MARA_FANG, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
+				}
+				case JEWEL_GUARDIAN_MUSFEL:
+				{
+					if ((qs.isMemoState(40000) || (qs.isMemoState(40010))) && !hasQuestItems(killer, MUSFEL_FANG))
+					{
+						giveItems(killer, MUSFEL_FANG, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
+				}
+				case GHOST_OF_OFFERING:
+				{
+					switch (qs.getMemoState())
+					{
+						case 21011:
+						case 21010:
+						case 21001:
+						case 21000:
+						case 20011:
+						case 20010:
+						case 20001:
+						case 20000:
+						{
+							if (!hasQuestItems(killer, REMAINS_OF_SACRAFICE))
+							{
+								giveItems(killer, REMAINS_OF_SACRAFICE, 1);
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							}
+							break;
+						}
+					}
+					break;
+				}
+				case HARIT_LIZARDMAN_ZEALOT:
+				{
+					switch (qs.getMemoState())
+					{
+						case 21110:
+						case 21100:
+						case 21010:
+						case 21000:
+						case 20110:
+						case 20100:
+						case 20010:
+						case 20000:
+						{
+							if (!hasQuestItems(killer, TOTEM_OF_LAND_DRAGON))
+							{
+								giveItems(killer, TOTEM_OF_LAND_DRAGON, 1);
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							}
+							break;
+						}
+					}
+					break;
+				}
 			}
 		}
 	}

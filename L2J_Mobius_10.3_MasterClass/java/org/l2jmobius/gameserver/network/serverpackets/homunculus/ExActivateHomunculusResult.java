@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an attempt to activate a homunculus.<br>
+ * It informs the player whether the action was successful or failed.
  * @author Mobius
  */
 public class ExActivateHomunculusResult extends ServerPacket
 {
 	private final boolean _activate;
 	
+	/**
+	 * This constructor creates a result for the homunculus activation request.<br>
+	 * It stores whether the activation was successful or not.
+	 * @param activate The status of the activation as {@code true} or {@code false}.
+	 */
 	public ExActivateHomunculusResult(boolean activate)
 	{
 		_activate = activate;

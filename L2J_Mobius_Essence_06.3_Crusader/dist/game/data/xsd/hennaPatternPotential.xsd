@@ -29,6 +29,33 @@
 						</xs:sequence>
 					</xs:complexType>
 				</xs:element>
+				<xs:element name="privateFees" minOccurs="0" maxOccurs="1">
+					<xs:complexType>
+						<xs:sequence minOccurs="1" maxOccurs="1">
+							<xs:element name="fee" minOccurs="1" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence minOccurs="1" maxOccurs="1">
+										<xs:element name="requiredItem" minOccurs="0" maxOccurs="1">
+											<xs:complexType>
+												<xs:attribute name="id" type="xs:positiveInteger" />
+												<xs:attribute name="count" type="xs:long" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="dailyCount" minOccurs="1" maxOccurs="1" />
+										<xs:element name="enchantExp" minOccurs="1" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:attribute name="count" type="xs:int" />
+												<xs:attribute name="chance" type="xs:double" />
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="step" type="xs:positiveInteger" />
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+						<xs:attribute name="maxLevel" type="xs:nonNegativeInteger" />
+					</xs:complexType>
+				</xs:element>
 				<xs:element name="experiencePoints">
 					<xs:complexType>
 						<xs:sequence minOccurs="1" maxOccurs="1">

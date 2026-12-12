@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.raidbossinfo.ExRaidBossSpawnInfo;
 
 /**
+ * This packet is sent by the client to request information about raid boss spawns.<br>
+ * It allows the server to provide data regarding active or upcoming {@code GrandBoss} instances.
  * @author Mobius
  */
 public class RequestRaidBossSpawnInfo extends ClientPacket
@@ -52,8 +54,7 @@ public class RequestRaidBossSpawnInfo extends ClientPacket
 				_bossIds.add(bossId);
 			}
 			/*
-			 * else { String message = "Could not find spawn info for boss " + bossId; final NpcTemplate template = NpcData.getInstance().getTemplate(bossId); if (template != null) { message += " - " + template.getName() + "."; } else { message += " - NPC template not found."; }
-			 * System.out.println(message); }
+			 * else { String message = "Could not find spawn info for boss " + bossId; final NpcTemplate template = NpcData.getInstance().getTemplate(bossId); if (template != null) { message += " - " + template.getName() + "."; } else { message += " - NPC template not found."; } System.out.println(message); }
 			 */
 		}
 	}

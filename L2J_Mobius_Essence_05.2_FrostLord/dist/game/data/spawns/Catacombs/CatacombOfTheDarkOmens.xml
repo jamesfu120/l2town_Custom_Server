@@ -593,9 +593,19 @@
 		<npc id="21912" count="1" respawnTime="122sec" respawnRandom="40sec" /> <!-- Nephilim Escort -->
 		<npc id="21909" count="1" respawnTime="122sec" respawnRandom="40sec" /> <!-- Sepulcher Hermit -->
 	</spawn>
+	<spawn>
+		<territories>
+			<territory name="ssq04_1918_ssq01" minZ="-4936" maxZ="-4736">
+				<node x="-19386" y="14585" />
+				<node x="-18016" y="14568" />
+				<node x="-18012" y="15236" />
+				<node x="-19394" y="15252" />
+			</territory>
+		</territories>
+		<npc id="21909" count="1" respawnTime="40sec" respawnRandom="5sec" /> <!-- Sepulcher Hermit -->
+	</spawn>
 	<spawn name="19_18">
 		<group>
-			<npc id="21909" x="-18160" y="14637" z="-4896" heading="58537" respawnTime="60sec" /> <!-- Sepulcher Hermit -->
 			<npc id="31085" x="-20004" y="13497" z="-4896" heading="0" respawnTime="60sec" /> <!-- Gatekeeper Ziggurat -->
 			<npc id="31086" x="-19082" y="13509" z="-4896" heading="0" respawnTime="60sec" /> <!-- Gatekeeper Ziggurat -->
 			<npc id="31089" x="-8527" y="19204" z="-4896" heading="0" respawnTime="60sec" /> <!-- Gatekeeper Spirit -->

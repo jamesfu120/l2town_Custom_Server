@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for applying a {@code FatalBlowRate} effect to an entity.<br>
+ * It modifies the character's ability to land fatal blows based on specific stats.
  * @author Sdw
  */
 public class FatalBlowRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code FatalBlowRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public FatalBlowRate(StatSet params)
 	{
 		super(params, Stat.BLOW_RATE);

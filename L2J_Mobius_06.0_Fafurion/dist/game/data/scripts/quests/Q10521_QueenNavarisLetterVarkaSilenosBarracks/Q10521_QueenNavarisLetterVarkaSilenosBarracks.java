@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
@@ -101,7 +101,7 @@ public class Q10521_QueenNavarisLetterVarkaSilenosBarracks extends LetterQuest
 						addExpAndSp(player, 1277640, 306);
 						giveStoryQuestReward(npc, player);
 						showOnScreenMsg(player, NpcStringId.YOU_HAVE_COMPLETED_QUEEN_NAVARI_S_LETTER, ExShowScreenMessage.TOP_CENTER, 8000);
-						qs.exitQuest(QuestType.ONE_TIME, true);
+						qs.exitQuest(QuestFinishType.ONE_TIME, true);
 						htmltext = event;
 					}
 					else

@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90301" name="Plunder Tarantula's Kidney Stone" type="EtcItem">
 		<!-- A transparent stone that can be found in a body of Plunder Tarantula. Very smooth and shiny, used as an adornment. -->
@@ -19,6 +20,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90302" name="New Cleaning Tool's Supply List" type="EtcItem">
 		<!-- Priest Gerald tries to make tools for decorating the inner parts of the Temple that is currently under repairs. This is the list of materials that he needs. -->
@@ -31,6 +33,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90303" name="Bat Bristle" type="EtcItem">
 		<!-- Bristles from the neck of a Barbed Bat. Very soft, used for making brushes. -->
@@ -41,6 +44,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90304" name="Trimden Web" type="EtcItem">
 		<!-- Trimden Web. When its sticky enzyme is removed, it becomes very smooth and gleaming. Used as a fiber for making expensive fabric. -->
@@ -51,6 +55,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90305" name="Kerope Werewolf's Twig Charm" type="EtcItem">
 		<!-- Kerope Werewolf Charm. -->
@@ -61,6 +66,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90306" name="Warrior's Armor" type="Armor">
 		<set name="icon" val="icon.armor_t33_u_i00" />
@@ -142,6 +148,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39257" level="1" /> <!-- Newbie MP Recovery Potion -->
 		</skills>
@@ -808,6 +815,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90359" name="Fortune Brooch" type="EtcItem">
 		<!-- Double-click to obtain Jewel Fortune Box. -->
@@ -817,6 +825,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90360" name="Fortune Topaz Chest" type="EtcItem">
 		<!-- Double-click to obtain Topaz Lv. 1-5. -->
@@ -826,6 +835,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90361" name="Fortune Garnet Chest" type="EtcItem">
 		<!-- Double-click to obtain Garnet Lv. 1-5. -->
@@ -835,6 +845,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39244" level="1" /> <!-- Garnet Fortune Box -->
+		</skills>
 	</item>
 	<item id="90362" name="Fortune Jade Chest" type="EtcItem">
 		<!-- Double-click to obtain Jade Lv. 1-5. -->
@@ -844,6 +859,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39245" level="1" /> <!-- Jade Fortune Box -->
+		</skills>
 	</item>
 	<item id="90363" name="Fortune Ruby Chest" type="EtcItem">
 		<!-- Double-click to obtain Ruby Lv. 1-5. -->
@@ -853,6 +873,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90364" name="Fortune Sapphire Chest" type="EtcItem">
 		<!-- Double-click to obtain Sapphire Lv. 1-5. -->
@@ -862,6 +883,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90365" name="Fortune Diamond Chest" type="EtcItem">
 		<!-- Double-click to obtain Diamond Lv. 1-5. -->
@@ -871,6 +893,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39248" level="1" /> <!-- Diamond Fortune Box -->
+		</skills>
 	</item>
 	<item id="90366" name="Fortune Pearl Chest" type="EtcItem">
 		<!-- Double-click to obtain Pearl Lv. 1-5. -->
@@ -880,6 +907,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90367" name="Fortune Vital Stone Chest" type="EtcItem">
 		<!-- Double-click to obtain Vital Stone Lv. 1-5. -->
@@ -889,6 +917,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90368" name="Shiny Jewelry Box" type="EtcItem">
 		<!-- Double-click to obtain a jewel chest. -->
@@ -898,6 +927,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90369" name="Topaz Chest" type="EtcItem">
 		<!-- Double-click to obtain Topaz Lv. 1. -->
@@ -909,6 +939,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90313" min="1" max="1" chance="100" /> <!-- Topaz Lv. 1 -->
 		</capsuled_items>
@@ -923,6 +954,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90318" min="1" max="1" chance="100" /> <!-- Garnet Lv. 1 -->
 		</capsuled_items>
@@ -937,6 +969,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90323" min="1" max="1" chance="100" /> <!-- Jade Lv. 1 -->
 		</capsuled_items>
@@ -951,6 +984,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90328" min="1" max="1" chance="100" /> <!-- Ruby Lv. 1 -->
 		</capsuled_items>
@@ -965,6 +999,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90333" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 1 -->
 		</capsuled_items>
@@ -979,6 +1014,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90338" min="1" max="1" chance="100" /> <!-- Diamond Lv. 1 -->
 		</capsuled_items>
@@ -993,6 +1029,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90343" min="1" max="1" chance="100" /> <!-- Pearl Lv. 1 -->
 		</capsuled_items>
@@ -1007,6 +1044,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90353" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 1 -->
 		</capsuled_items>
@@ -1021,6 +1059,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90315" min="1" max="1" chance="100" /> <!-- Topaz Lv. 3 -->
 		</capsuled_items>
@@ -1035,6 +1074,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90316" min="1" max="1" chance="100" /> <!-- Topaz Lv. 4 -->
 		</capsuled_items>
@@ -1049,6 +1089,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90317" min="1" max="1" chance="100" /> <!-- Topaz Lv. 5 -->
 		</capsuled_items>
@@ -1063,6 +1104,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90320" min="1" max="1" chance="100" /> <!-- Garnet Lv. 3 -->
 		</capsuled_items>
@@ -1077,6 +1119,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90321" min="1" max="1" chance="100" /> <!-- Garnet Lv. 4 -->
 		</capsuled_items>
@@ -1091,6 +1134,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90322" min="1" max="1" chance="100" /> <!-- Garnet Lv. 5 -->
 		</capsuled_items>
@@ -1105,6 +1149,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90325" min="1" max="1" chance="100" /> <!-- Jade Lv. 3 -->
 		</capsuled_items>
@@ -1119,6 +1164,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90326" min="1" max="1" chance="100" /> <!-- Jade Lv. 4 -->
 		</capsuled_items>
@@ -1133,6 +1179,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90327" min="1" max="1" chance="100" /> <!-- Jade Lv. 5 -->
 		</capsuled_items>
@@ -1147,6 +1194,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90330" min="1" max="1" chance="100" /> <!-- Ruby Lv. 3 -->
 		</capsuled_items>
@@ -1161,6 +1209,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90331" min="1" max="1" chance="100" /> <!-- Ruby Lv. 4 -->
 		</capsuled_items>
@@ -1175,6 +1224,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90332" min="1" max="1" chance="100" /> <!-- Ruby Lv. 5 -->
 		</capsuled_items>
@@ -1189,6 +1239,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90335" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 3 -->
 		</capsuled_items>
@@ -1203,6 +1254,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90336" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 4 -->
 		</capsuled_items>
@@ -1217,6 +1269,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90337" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 5 -->
 		</capsuled_items>
@@ -1231,6 +1284,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90340" min="1" max="1" chance="100" /> <!-- Diamond Lv. 3 -->
 		</capsuled_items>
@@ -1245,6 +1299,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90341" min="1" max="1" chance="100" /> <!-- Diamond Lv. 4 -->
 		</capsuled_items>
@@ -1259,6 +1314,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90342" min="1" max="1" chance="100" /> <!-- Diamond Lv. 5 -->
 		</capsuled_items>
@@ -1273,6 +1329,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90345" min="1" max="1" chance="100" /> <!-- Pearl Lv. 3 -->
 		</capsuled_items>
@@ -1287,6 +1344,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90346" min="1" max="1" chance="100" /> <!-- Pearl Lv. 4 -->
 		</capsuled_items>
@@ -1301,6 +1359,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90347" min="1" max="1" chance="100" /> <!-- Pearl Lv. 5 -->
 		</capsuled_items>
@@ -1315,6 +1374,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90355" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 3 -->
 		</capsuled_items>
@@ -1329,6 +1389,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90356" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 4 -->
 		</capsuled_items>

@@ -286,6 +286,8 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>4</isMagic> <!-- Magic Skill -->
+		<itemConsumeCount>6</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>2000</reuseDelay>
@@ -310,6 +312,8 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>4</isMagic> <!-- Magic Skill -->
+		<itemConsumeCount>6</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
@@ -325,48 +329,64 @@
 		<icon>icon.skill30003</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<itemConsumeCount>12</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 	</skill>
 	<skill id="48114" toLevel="1" name="Baium's Lightning">
 		<!-- Deals major damage to the target and nearby enemies. Can only be used in the Black Anvil Guild Camp. -->
 		<icon>icon.skill0048</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<itemConsumeCount>12</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 	</skill>
 	<skill id="48115" toLevel="1" name="Zaken Dancing Swords">
 		<!-- Deals damage to nearby enemies. Can only be used in the Black Anvil Guild Camp. -->
 		<icon>icon.skill50005</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<itemConsumeCount>8</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 	</skill>
 	<skill id="48116" toLevel="1" name="Zaken's Bloody Tornado">
 		<!-- Deals damage to the target and nearby enemies. Can only be used in the Black Anvil Guild Camp. -->
 		<icon>icon.skill50006</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<itemConsumeCount>8</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 	</skill>
 	<skill id="48117" toLevel="1" name="Anakim's Energy Attack">
 		<!-- Deals significant damage to nearby enemies. Can be used only in the Black Anvil Guild Camp. -->
 		<icon>icon.skill1513</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 	</skill>
 	<skill id="48118" toLevel="1" name="Anakim's Holy Rain">
 		<!-- Deals significant damage to the target and nearby enemies. Can be used only in the Black Anvil Guild Camp. -->
 		<icon>icon.skill1516</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 	</skill>
 	<skill id="48119" toLevel="1" name="Lilith's Dark Bog">
 		<!-- Deals significant damage to nearby enemies. Can be used only in the Black Anvil Guild Camp. -->
 		<icon>icon.skill50003</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 	</skill>
 	<skill id="48120" toLevel="1" name="Lilith's Unholy Strike">
 		<!-- Deals significant damage to the target and nearby enemies. Can be used only in the Black Anvil Guild Camp. -->
 		<icon>icon.skill50004</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>94201</itemConsumeId> <!-- Dark Bezoar (Time-limited) -->
 	</skill>
 	<skill id="48121" toLevel="1" name="Boss' Direct Damage">
 		<!-- Deals P. damage to the target. -->
@@ -674,6 +694,8 @@
 		<!-- Level 3: For 20 min., Casting Spd. +30%. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1085</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48172" toLevel="3" name="Empower">
 		<!-- Level 1: For 20 min., M. Atk. +100. Consumes 3 Spirit Ore. -->
@@ -681,24 +703,32 @@
 		<!-- Level 3: For 20 min., M. Atk. +300. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1059</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48173" toLevel="2" name="Wild Magic">
 		<!-- Level 1: For 20 min., M. Skill Critical Rate +10. Consumes 3 Spirit Ore. -->
 		<!-- Level 2: For 20 min., M. Skill Critical Rate +20. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1303</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48174" toLevel="2" name="Wind Walk">
 		<!-- Level 1: For 20 min., Speed +20. Consumes 3 Spirit Ore. -->
 		<!-- Level 2: For 20 min., Speed +33. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1204</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48175" toLevel="2" name="Magic Barrier">
 		<!-- Level 1: For 20 min., M. Def. +250. Consumes 3 Spirit Ore. -->
 		<!-- Level 2: For 20 min., M. Def. +350. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1036</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48176" toLevel="3" name="Focus">
 		<!-- Level 1: For 20 min., P. Critical Rate +20. Consumes 3 Spirit Ore. -->
@@ -706,6 +736,8 @@
 		<!-- Level 3: For 20 min., P. Critical Rate +40. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1077</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48177" toLevel="3" name="Death Whisper">
 		<!-- Level 1: For 20 min., P. Critical Damage +25%. Consumes 3 Spirit Ore. -->
@@ -713,18 +745,24 @@
 		<!-- Level 3: For 20 min., P. Critical Damage +35%. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1242</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48178" toLevel="2" name="Haste">
 		<!-- Level 1: For 20 min., Atk. Spd. +15%. Consumes 3 Spirit Ore. -->
 		<!-- Level 2: For 20 min., Atk. Spd. +33%. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1086</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48179" toLevel="2" name="Berserker Spirit">
 		<!-- Level 1: For 20 min., Max HP/ MP -20%, P. Atk. +5%, M. Atk. +10%, Atk. Spd. +5%, Casting Spd. +5%, Speed +5. Consumes 3 Spirit Ore. -->
 		<!-- Level 2: For 20 min., Max HP/ MP -15%, P. Atk. +10%, M. Atk. +20%, Atk. Spd. +8%, Casting Spd. +8%, Speed +8. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1062</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48180" toLevel="3" name="Clarity">
 		<!-- Level 1: For 20 min., P. Skill MP Consumption -10%, M. Skill MP Consumption -4%. Consumes 3 Spirit Ore. -->
@@ -732,18 +770,30 @@
 		<!-- Level 3: For 20 min., P. Skill MP Consumption -20%, M. Skill MP Consumption -10%. Consumes 3 Spirit Ore. -->
 		<icon>icon.skill1397</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48181" toLevel="2" name="HP Recovery">
 		<!-- Level 1: Continuously recovers a small amount of HP for 20 min. Consumes 3 Spirit Ore. -->
 		<!-- Level 2: Continuously recovers a large amount of HP for 20 min. The intervals are longer than those of Lv. 1 effect, but more HP is recovered. Consumes 10 Spirit Ore. -->
 		<icon>icon.skill0211</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">10</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48182" toLevel="2" name="MP Recovery">
 		<!-- Level 1: Continuously recovers a small amount of MP for 20 min. Consumes 3 Spirit Ore. -->
 		<!-- Level 2: Continuously recovers a large amount of HP for 20 min. The intervals are longer than those of Lv. 1 effect, but more HP is recovered. Consumes 10 Spirit Ore. -->
 		<icon>icon.skill0213</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">10</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="48183" toLevel="25" name="Red's Luck Lv. 1">
 		<!-- STR/ DEX/ CON +1. INT/ WIT/ MEN +1. The buff is leveling up every hour, also various items are granted. <Rewards>. Lv. 1-8: Sayha's Cookie (3 pcs.). Lv. 9-16: Sayha's Storm Lv. 3 (3 pcs.). Lv. 17-23: Red Libra Coin. Lv. 24: Charging Stone of Random Craft (2 pcs.). Note!. The effect is not renewed after death. Items cannot be obtained if the character is dead. -->
@@ -811,6 +861,7 @@
 		<!-- You are petrified. -->
 		<icon>icon.skill11560</icon>
 		<operateType>A1</operateType>
+		<trait>TURN_STONE</trait>
 	</skill>
 	<skill id="48192" toLevel="1" name="Blessing of Earth">
 		<!-- A temporarily active skill. -->

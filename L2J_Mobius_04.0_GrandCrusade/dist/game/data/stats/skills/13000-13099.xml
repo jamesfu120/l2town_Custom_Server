@@ -1864,8 +1864,12 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="PhysicalAttackRange">
-				<amount>50</amount>
+				<amount>100</amount>
 				<mode>DIFF</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>CROSSBOW</item>
+				</weaponType>
 			</effect>
 			<effect name="PvpPhysicalAttackDamageBonus">
 				<amount>5</amount>

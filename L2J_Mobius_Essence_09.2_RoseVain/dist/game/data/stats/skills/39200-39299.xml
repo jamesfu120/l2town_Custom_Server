@@ -592,7 +592,7 @@
 					<value level="1">370000</value>
 				</xp>
 				<sp>
-					<value level="1">11100</value>
+					<value level="1">1100</value>
 				</sp>
 			</effect>
 		</effects>
@@ -645,7 +645,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttack">
@@ -679,6 +679,10 @@
 			<effect name="StatUp">
 				<amount>1</amount>
 				<stat>CON</stat>
+			</effect>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>MEN</stat>
 			</effect>
 			<effect name="HpRegen">
 				<amount>2.31</amount>
@@ -856,7 +860,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
@@ -2254,23 +2258,77 @@
 	<skill id="39261" toLevel="1" name="Fish Stew - Greater Might">
 		<!-- For 20 min., P. Atk. +4%. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>ATTACK_UP</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
-		<reuseDelay>10000</reuseDelay>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90447</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>60000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39262" toLevel="1" name="Fish Stew - Greater Shield">
-		<!-- For 20 min., P. Def. +5%. -->
+		<!-- For 20 min. P. Def. +5%. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>DEFENCE_UP</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
-		<reuseDelay>10000</reuseDelay>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90448</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>60000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDefence">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39263" toLevel="1" name="Fish Stew - Wild Magic">
-		<!-- For 20 min., M. Skill Critical Rate +10. -->
+		<!-- For 20 min., M. Critical Rate +10. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>MAGIC_CRITICAL_UP</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
-		<reuseDelay>10000</reuseDelay>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90449</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>60000</reuseDelay>
+		<effects>
+			<effect name="MagicCriticalRate">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39264" toLevel="2" name="Fish Stew - Berserker Spirit">
 		<!-- Level 1: For 20 min., Max HP/ MP -20%, P. Atk. +5%, M. Atk. +10%, Atk. Spd. +5%, Casting Spd. +5%, Speed +5. -->
@@ -2357,13 +2415,42 @@
 		</effects>
 	</skill>
 	<skill id="39265" toLevel="3" name="Fish Stew - Decrease Weight">
-		<!-- Level 1: For 20 min., overweight limit +3000. -->
-		<!-- Level 2: For 20 min., overweight limit +6000. -->
-		<!-- Level 3: For 20 min., overweight limit +9000. -->
+		<!-- Level 1: For 20 min. Weight limit +3000. -->
+		<!-- Level 2: For 20 min. Weight limit +6000. -->
+		<!-- Level 3: For 20 min. Weight limit +9000. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>DECREASE_WEIGHT_PENALTY</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
-		<reuseDelay>10000</reuseDelay>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>
+			<value level="1">90452</value>
+			<value level="2">90453</value>
+			<value level="3">90454</value>
+		</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>60000</reuseDelay>
+		<effects>
+			<effect name="WeightPenalty">
+				<amount>
+					<value level="1">3000</value>
+					<value level="2">6000</value>
+					<value level="3">9000</value>
+				</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39266" toLevel="1" name="Shiny Jewelry Box">
 		<icon>icon.skill0000</icon>
@@ -2527,8 +2614,8 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -2906,7 +2993,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">

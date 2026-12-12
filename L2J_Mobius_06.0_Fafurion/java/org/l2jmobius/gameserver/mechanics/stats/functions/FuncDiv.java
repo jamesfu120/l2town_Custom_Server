@@ -22,16 +22,37 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * Returns the initial value divided the function value, if the condition are met.
+ * This class calculates a result by dividing an initial value by a function value.<br>
+ * The calculation is only performed if the specified {@code Condition} is met.
  * @author Zoey76
  */
 public class FuncDiv extends AbstractFunction
 {
+	/**
+	 * Creates a new {@code FuncDiv} instance.<br>
+	 * This function divides the initial value by a specific amount.<br>
+	 * The calculation only occurs if the provided condition is met.
+	 * @param stat The {@code Stat} type associated with this function.
+	 * @param order The priority order of the calculation.
+	 * @param owner The object that owns this function.
+	 * @param value The divisor used in the calculation.
+	 * @param applyCond The {@code Condition} required to trigger the division.
+	 */
 	public FuncDiv(Stat stat, int order, Object owner, double value, Condition applyCond)
 	{
 		super(stat, order, owner, value, applyCond);
 	}
 	
+	/**
+	 * Calculates the final value based on a division operation.<br>
+	 * This method checks if the required conditions are met before applying the math.<br>
+	 * If the condition fails or a division by zero occurs, it returns the original value.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param initVal The initial value to be processed.
+	 * @return The result of the division or the original {@code initVal}.
+	 */
 	@Override
 	public double calc(Creature effector, Creature effected, Skill skill, double initVal)
 	{

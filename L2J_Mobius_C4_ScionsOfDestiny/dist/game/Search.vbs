@@ -27,7 +27,7 @@ file.Close
 Set file = Nothing
 
 'Generate command.
-command = path & "java " & parameters & " -cp ./../libs/* org.l2jmobius.tools.Search"
+command = path & "java --enable-native-access=ALL-UNNAMED " & parameters & " -cp ./../libs/* org.l2jmobius.tools.Search"
 If window = 1 Then
 	command = "cmd /c start ""L2J Mobius - Search"" " & command
 End If

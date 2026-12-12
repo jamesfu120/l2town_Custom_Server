@@ -26,10 +26,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client about the time limit for dying in a restricted hunting zone.<br>
+ * It is used to synchronize the cooldown or restriction period between the server and the player.
  * @author NasSeKa
  */
 public class TimeRestrictFieldDieLimitTime extends ServerPacket
 {
+	/**
+	 * Creates a new instance of the {@code TimeRestrictFieldDieLimitTime} packet.<br>
+	 * This packet is used to communicate time limits for field deaths.
+	 */
 	public TimeRestrictFieldDieLimitTime()
 	{
 	}

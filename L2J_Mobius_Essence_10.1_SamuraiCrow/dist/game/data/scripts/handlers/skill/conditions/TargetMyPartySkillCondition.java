@@ -26,17 +26,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target of a skill is a member of the caster's party.<br>
+ * This condition ensures that the {@code Skill} can only be applied to friendly party members.
  * @author UnAfraid
  */
 public class TargetMyPartySkillCondition implements ISkillCondition
 {
 	private final boolean _includeMe;
 	
+	/**
+	 * Creates a new condition to check if a target is in the same party.<br>
+	 * It uses the provided {@code StatSet} to configure settings.<br>
+	 * The {@code includeMe} flag determines if the caster is included.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public TargetMyPartySkillCondition(StatSet params)
 	{
 		_includeMe = params.getBoolean("includeMe");
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill} on the {@code target}.<br>
+	 * This method verifies if the target belongs to the same party as the caster.<br>
+	 * It also handles special cases for summons and self-targeting based on configuration.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object that is being targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

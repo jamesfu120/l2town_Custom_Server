@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 
 import ai.areas.Gracia.vehicles.AirShipController;
 
+/**
+ * Manages the logic and behavior for Ship of Icarus (SoI) entities.<br>
+ * This class extends {@code AirShipController} to provide specific functionality for this vehicle type.
+ */
 public class SoIController extends AirShipController
 {
 	private static final int DOCK_ZONE = 50600;
@@ -64,6 +68,11 @@ public class SoIController extends AirShipController
 		50
 	};
 	
+	/**
+	 * Initializes the {@code SoIController} with default settings.<br>
+	 * Sets up NPC IDs, zone boundaries, and pathing data.<br>
+	 * Configures ship spawn locations and teleport tables.
+	 */
 	public SoIController()
 	{
 		addStartNpc(CONTROLLER_ID);

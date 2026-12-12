@@ -19,6 +19,8 @@ package org.l2jmobius.loginserver.network.gameserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
+ * This packet is sent to the client when a login attempt fails.<br>
+ * It informs the user that they cannot connect to the game server.
  * @author -Wooden-
  */
 public class LoginServerFail extends SimpleWritablePacket
@@ -31,6 +33,11 @@ public class LoginServerFail extends SimpleWritablePacket
 	public static final int NOT_AUTHED = 6;
 	public static final int REASON_ALREADY_LOGGED8IN = 7;
 	
+	/**
+	 * Sends a packet to the client indicating a login failure.<br>
+	 * This method informs the user why they cannot connect to the server.
+	 * @param reason The specific error code for the failed login attempt.
+	 */
 	public LoginServerFail(int reason)
 	{
 		writeByte(0x01);

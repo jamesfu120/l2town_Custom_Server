@@ -25,7 +25,9 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.groups.PartyMessageType;
 
 /**
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to remove a specific member from a {@code Party}.<br>
+ * This packet is used by players to manage their party composition.<br>
+ * It identifies the target player who should be kicked out of the group.
  */
 public class RequestOustPartyMember extends ClientPacket
 {

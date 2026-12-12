@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the client request to initiate a special play session in the Aden Laboratory.<br>
+ * This packet is processed by the {@code AdenLaboratoryManager} to validate and start the activity.
  * @author SaltyMike
  */
 public class RequestAdenLabSpecialPlay extends ClientPacket

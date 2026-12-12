@@ -33,11 +33,21 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
- * Range affect scope implementation. Gathers objects in area of target origin (including origin itself).
+ * This class provides a range-based implementation for {@code AffectScope}.<br>
+ * It gathers all objects within a specific area around the target origin, including the origin itself.
  * @author Nik
  */
 public class Range implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all creatures affected by a skill within a specific range.<br>
+	 * This method applies a provided action to each valid target found.<br>
+	 * It handles filtering based on distance, visibility, and skill limits.
+	 * @param creature The creature casting the skill.
+	 * @param target The primary target or origin of the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action A {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -120,6 +130,11 @@ public class Range implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the type of affect scope used by this handler.<br>
+	 * This method identifies how the area effect is calculated.
+	 * @return The {@code AffectScope} enum value representing the range type.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

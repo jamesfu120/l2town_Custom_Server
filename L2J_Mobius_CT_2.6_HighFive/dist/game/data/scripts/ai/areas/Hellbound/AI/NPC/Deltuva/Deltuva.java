@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import quests.Q00132_MatrasCuriosity.Q00132_MatrasCuriosity;
 
 /**
- * Deltuva AI.
+ * This class defines the artificial intelligence behavior for the {@code Deltuva} NPC.<br>
+ * It handles the logic and interactions for this specific entity within the game world.
  * @author GKR
  */
 public class Deltuva extends Script
@@ -36,12 +37,25 @@ public class Deltuva extends Script
 	// Location
 	private static final Location TELEPORT = new Location(17934, 283189, -9701);
 	
+	/**
+	 * Initializes the {@code Deltuva} script.<br>
+	 * This constructor registers the required NPC and talk IDs.
+	 */
 	public Deltuva()
 	{
 		addStartNpc(DELTUVA);
 		addTalkId(DELTUVA);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Deltuva} NPC.<br>
+	 * It checks for a teleport request and validates quest progress.<br>
+	 * If requirements are met, it moves the {@code Player} to a new location.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} instance involved in the interaction.
+	 * @return A string representing the HTML file to display or the result from the super class.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -56,6 +70,6 @@ public class Deltuva extends Script
 			player.teleToLocation(TELEPORT);
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 }

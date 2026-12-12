@@ -1,27 +1,288 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_001" minZ="-3764" maxZ="-3564">
+				<node x="135600" y="113736" />
+				<node x="135872" y="113724" />
+				<node x="135708" y="115148" />
+				<node x="135348" y="115012" />
+				<node x="135148" y="114740" />
+				<node x="135096" y="114156" />
+			</territory>
+		</territories>
+		<npc id="20620" count="3" respawnTime="50sec" /> <!-- Cave Beast -->
+		<npc id="20621" count="3" respawnTime="50sec" /> <!-- Death Wave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_002" minZ="-3768" maxZ="-3568">
+				<node x="136232" y="113568" />
+				<node x="137296" y="114224" />
+				<node x="137320" y="114628" />
+				<node x="136224" y="115280" />
+			</territory>
+		</territories>
+		<npc id="20620" count="3" respawnTime="50sec" /> <!-- Cave Beast -->
+		<npc id="20621" count="2" respawnTime="50sec" /> <!-- Death Wave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_003" minZ="-3836" maxZ="-3636">
+				<node x="140400" y="113484" />
+				<node x="140928" y="113748" />
+				<node x="141356" y="114152" />
+				<node x="141140" y="115264" />
+				<node x="140736" y="115708" />
+				<node x="139368" y="114548" />
+				<node x="139376" y="114216" />
+			</territory>
+		</territories>
+		<npc id="20621" count="6" respawnTime="50sec" /> <!-- Death Wave -->
+		<npc id="21084" count="7" respawnTime="50sec" /> <!-- Bloody Lady -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_012" minZ="-3764" maxZ="-3564">
+				<node x="142768" y="113308" />
+				<node x="143164" y="113644" />
+				<node x="142860" y="113992" />
+				<node x="142052" y="113788" />
+				<node x="142408" y="113304" />
+			</territory>
+		</territories>
+		<npc id="20621" count="1" respawnTime="50sec" /> <!-- Death Wave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_028" minZ="-5296" maxZ="-5096">
+				<node x="152956" y="116320" />
+				<node x="154576" y="116988" />
+				<node x="154136" y="117320" />
+				<node x="153464" y="117336" />
+				<node x="152840" y="117044" />
+			</territory>
+		</territories>
+		<npc id="20625" count="1" respawnTime="80sec" /> <!-- Maluk Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_029" minZ="-5296" maxZ="-5096">
+				<node x="152776" y="114924" />
+				<node x="153324" y="114728" />
+				<node x="153816" y="115700" />
+				<node x="153400" y="116508" />
+				<node x="152964" y="116320" />
+			</territory>
+		</territories>
+		<npc id="20625" count="1" respawnTime="80sec" /> <!-- Maluk Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_030" minZ="-5332" maxZ="-5132">
+				<node x="154432" y="115108" />
+				<node x="154920" y="115068" />
+				<node x="154924" y="115892" />
+				<node x="154548" y="116980" />
+				<node x="154024" y="116752" />
+			</territory>
+		</territories>
+		<npc id="20625" count="1" respawnTime="80sec" /> <!-- Maluk Knight -->
+		<npc id="20626" count="1" respawnTime="80sec" /> <!-- Maluk Berserker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_032" minZ="-5528" maxZ="-5328">
+				<node x="150408" y="113888" />
+				<node x="151784" y="114768" />
+				<node x="151804" y="115524" />
+				<node x="151220" y="116100" />
+				<node x="150296" y="116196" />
+				<node x="149824" y="115528" />
+				<node x="149808" y="114452" />
+			</territory>
+		</territories>
+		<npc id="20625" count="2" respawnTime="80sec" /> <!-- Maluk Knight -->
+		<npc id="20626" count="4" respawnTime="80sec" /> <!-- Maluk Berserker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_033" minZ="-5524" maxZ="-5324">
+				<node x="148656" y="114444" />
+				<node x="149276" y="114296" />
+				<node x="149460" y="115484" />
+				<node x="148732" y="115444" />
+				<node x="148368" y="115164" />
+				<node x="148328" y="114772" />
+			</territory>
+		</territories>
+		<npc id="20625" count="1" respawnTime="80sec" /> <!-- Maluk Knight -->
+		<npc id="20626" count="2" respawnTime="80sec" /> <!-- Maluk Berserker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_036" minZ="-5568" maxZ="-5368">
+				<node x="150704" y="110624" />
+				<node x="151496" y="111076" />
+				<node x="151236" y="112316" />
+				<node x="150604" y="112808" />
+				<node x="150072" y="112788" />
+				<node x="149764" y="112140" />
+				<node x="149724" y="111092" />
+			</territory>
+		</territories>
+		<npc id="20625" count="2" respawnTime="80sec" /> <!-- Maluk Knight -->
+		<npc id="20626" count="2" respawnTime="80sec" /> <!-- Maluk Berserker -->
+		<npc id="20627" count="2" respawnTime="80sec" /> <!-- Maluk Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_038" minZ="-5220" maxZ="-5020">
+				<node x="150972" y="108700" />
+				<node x="152164" y="109004" />
+				<node x="151868" y="109488" />
+				<node x="151364" y="109740" />
+				<node x="150424" y="109752" />
+				<node x="150400" y="109348" />
+			</territory>
+		</territories>
+		<npc id="20626" count="2" respawnTime="80sec" /> <!-- Maluk Berserker -->
+		<npc id="20627" count="1" respawnTime="80sec" /> <!-- Maluk Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_039" minZ="-5208" maxZ="-5008">
+				<node x="152928" y="108152" />
+				<node x="153916" y="107960" />
+				<node x="153904" y="109524" />
+				<node x="153224" y="109772" />
+				<node x="152808" y="109456" />
+			</territory>
+		</territories>
+		<npc id="20626" count="1" respawnTime="80sec" /> <!-- Maluk Berserker -->
+		<npc id="20627" count="2" respawnTime="80sec" /> <!-- Maluk Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_040" minZ="-5196" maxZ="-4996">
+				<node x="153752" y="106972" />
+				<node x="154044" y="107232" />
+				<node x="153884" y="107964" />
+				<node x="152904" y="108140" />
+				<node x="152196" y="107968" />
+				<node x="152112" y="107344" />
+			</territory>
+		</territories>
+		<npc id="20627" count="2" respawnTime="80sec" /> <!-- Maluk Lord -->
+		<npc id="20628" count="1" respawnTime="80sec" /> <!-- Limal Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_041" minZ="-5196" maxZ="-4996">
+				<node x="154352" y="108164" />
+				<node x="154680" y="107960" />
+				<node x="154948" y="108340" />
+				<node x="154840" y="108912" />
+				<node x="154592" y="108972" />
+				<node x="154224" y="108676" />
+			</territory>
+		</territories>
+		<npc id="20628" count="1" respawnTime="80sec" /> <!-- Limal Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_047" minZ="-3760" maxZ="-3560">
+				<node x="145900" y="112360" />
+				<node x="147060" y="111896" />
+				<node x="147876" y="111836" />
+				<node x="147716" y="112908" />
+				<node x="146836" y="113124" />
+				<node x="146012" y="112912" />
+			</territory>
+		</territories>
+		<npc id="20628" count="4" respawnTime="40sec" /> <!-- Limal Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_048" minZ="-3760" maxZ="-3560">
+				<node x="148588" y="111508" />
+				<node x="149140" y="111708" />
+				<node x="149340" y="112916" />
+				<node x="148412" y="113048" />
+				<node x="147696" y="112908" />
+				<node x="147876" y="111812" />
+			</territory>
+		</territories>
+		<npc id="20628" count="3" respawnTime="40sec" /> <!-- Limal Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_049" minZ="-3764" maxZ="-3564">
+				<node x="148812" y="115172" />
+				<node x="149432" y="115096" />
+				<node x="149668" y="115928" />
+				<node x="149224" y="116324" />
+				<node x="148604" y="116128" />
+				<node x="148324" y="115600" />
+			</territory>
+		</territories>
+		<npc id="20629" count="3" respawnTime="40sec" /> <!-- Karik -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_050" minZ="-3864" maxZ="-3664">
+				<node x="152188" y="118860" />
+				<node x="153220" y="119020" />
+				<node x="153264" y="119932" />
+				<node x="152800" y="120392" />
+				<node x="151832" y="120284" />
+				<node x="151644" y="119444" />
+			</territory>
+		</territories>
+		<npc id="20629" count="3" respawnTime="40sec" /> <!-- Karik -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_051" minZ="-3856" maxZ="-3656">
+				<node x="154064" y="118196" />
+				<node x="154560" y="118312" />
+				<node x="154764" y="118632" />
+				<node x="154692" y="119188" />
+				<node x="154172" y="119500" />
+				<node x="153412" y="119636" />
+				<node x="153120" y="119056" />
+				<node x="153560" y="118336" />
+			</territory>
+		</territories>
+		<npc id="20629" count="4" respawnTime="40sec" /> <!-- Karik -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_059" minZ="-3743" maxZ="-3543">
+				<node x="149215" y="116324" />
+				<node x="149669" y="115948" />
+				<node x="150339" y="116807" />
+				<node x="149961" y="117135" />
+			</territory>
+		</territories>
+		<npc id="20629" count="2" respawnTime="50sec" /> <!-- Karik -->
+	</spawn>
 	<spawn name="AntharasLair">
 		<group>
 			<npc id="34161" x="132245" y="114303" z="-3727" heading="6411" respawnTime="60sec" /> <!-- Tarr - Lair Merchant -->
 			<npc id="34161" x="145502" y="113344" z="-3720" heading="48000" respawnTime="60sec" /> <!-- Tarr - Lair Merchant -->
 			<npc id="20620" x="135511" y="114338" z="-3727" heading="800" respawnTime="60sec" /> <!-- Cave Beast -->
-			<npc id="20621" x="135648" y="114471" z="-3727" heading="4024" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20622" x="135398" y="114501" z="-3727" heading="35728" respawnTime="60sec" /> <!-- Maluk Soldier -->
 			<npc id="20623" x="135546" y="114646" z="-3727" heading="24301" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="21084" x="135314" y="114709" z="-3727" heading="33758" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20621" x="135169" y="114580" z="-3727" heading="35273" respawnTime="60sec" /> <!-- Death Wave -->
-			<npc id="20620" x="135223" y="114343" z="-3727" heading="44063" respawnTime="60sec" /> <!-- Cave Beast -->
 			<npc id="20622" x="135285" y="114079" z="-3727" heading="50849" respawnTime="60sec" /> <!-- Maluk Soldier -->
 			<npc id="20623" x="135518" y="114116" z="-3727" heading="527" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="21084" x="135725" y="114098" z="-3727" heading="64314" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20622" x="135747" y="113890" z="-3727" heading="26670" respawnTime="60sec" /> <!-- Maluk Soldier -->
-			<npc id="20620" x="135596" y="113838" z="-3727" heading="30084" respawnTime="60sec" /> <!-- Cave Beast -->
 			<npc id="20621" x="136262" y="113672" z="-3727" heading="64358" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20622" x="136306" y="113854" z="-3727" heading="12756" respawnTime="60sec" /> <!-- Maluk Soldier -->
 			<npc id="20623" x="136517" y="113751" z="-3727" heading="61836" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="21084" x="136689" y="113919" z="-3727" heading="5129" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20620" x="136468" y="114035" z="-3727" heading="27963" respawnTime="60sec" /> <!-- Cave Beast -->
-			<npc id="20621" x="136390" y="114238" z="-3727" heading="11829" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20622" x="136628" y="114426" z="-3727" heading="6632" respawnTime="60sec" /> <!-- Maluk Soldier -->
 			<npc id="20623" x="136398" y="114624" z="-3727" heading="21100" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="21084" x="136583" y="114811" z="-3727" heading="7142" respawnTime="60sec" /> <!-- Bloody Lady -->
@@ -30,12 +291,8 @@
 			<npc id="20622" x="136369" y="114878" z="-3727" heading="55710" respawnTime="60sec" /> <!-- Maluk Soldier -->
 			<npc id="20623" x="135820" y="115153" z="-3727" heading="25644" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="21084" x="135834" y="114920" z="-3727" heading="51072" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20620" x="135683" y="114772" z="-3727" heading="11039" respawnTime="60sec" /> <!-- Cave Beast -->
-			<npc id="20621" x="135470" y="114890" z="-3727" heading="28732" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20623" x="136535" y="115012" z="-3727" heading="534" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="21084" x="136810" y="114776" z="-3711" heading="57343" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20620" x="136717" y="114164" z="-3727" heading="44907" respawnTime="60sec" /> <!-- Cave Beast -->
-			<npc id="20621" x="137018" y="114342" z="-3727" heading="7455" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20622" x="137276" y="114541" z="-3721" heading="1446" respawnTime="60sec" /> <!-- Maluk Soldier -->
 			<npc id="20623" x="137562" y="114313" z="-3727" heading="62392" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="21084" x="137519" y="114511" z="-3727" heading="21284" respawnTime="60sec" /> <!-- Bloody Lady -->
@@ -48,48 +305,33 @@
 			<npc id="20623" x="138761" y="114292" z="-3727" heading="61284" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="21084" x="138489" y="114273" z="-3727" heading="31162" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20620" x="138458" y="114485" z="-3727" heading="23561" respawnTime="60sec" /> <!-- Cave Beast -->
-			<npc id="20620" x="136851" y="114506" z="-3719" heading="60220" respawnTime="60sec" /> <!-- Cave Beast -->
 			<npc id="20623" x="137796" y="114373" z="-3727" heading="33444" respawnTime="60sec" /> <!-- Plando -->
 			<npc id="20621" x="138563" y="114359" z="-3727" heading="42053" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="21084" x="137345" y="114333" z="-3727" heading="60097" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20623" x="138604" y="114603" z="-3727" heading="27545" respawnTime="60sec" /> <!-- Plando -->
-			<npc id="20621" x="139744" y="114274" z="-3727" heading="60291" respawnTime="60sec" /> <!-- Death Wave -->
-			<npc id="21084" x="139899" y="114344" z="-3727" heading="4587" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20624" x="139956" y="114188" z="-3727" heading="51992" respawnTime="60sec" /> <!-- Cave Howler -->
 			<npc id="20625" x="140175" y="114127" z="-3727" heading="28095" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="140103" y="114275" z="-3727" heading="34872" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20627" x="140336" y="114261" z="-3727" heading="48735" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="20627" x="140200" y="114822" z="-3727" heading="19129" respawnTime="60sec" /> <!-- Maluk Lord -->
-			<npc id="21084" x="139759" y="114662" z="-3727" heading="32212" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20621" x="139940" y="114572" z="-3727" heading="63697" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20624" x="140143" y="114703" z="-3718" heading="4204" respawnTime="60sec" /> <!-- Cave Howler -->
 			<npc id="20625" x="140371" y="114528" z="-3727" heading="56189" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="140532" y="114318" z="-3727" heading="52459" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20627" x="140458" y="114084" z="-3727" heading="35426" respawnTime="60sec" /> <!-- Maluk Lord -->
-			<npc id="21084" x="140279" y="113930" z="-3727" heading="50073" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20621" x="140464" y="113786" z="-3727" heading="63387" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20624" x="140717" y="113740" z="-3727" heading="13744" respawnTime="60sec" /> <!-- Cave Howler -->
 			<npc id="20625" x="140807" y="114110" z="-3713" heading="9978" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20624" x="141016" y="114056" z="-3718" heading="31470" respawnTime="60sec" /> <!-- Cave Howler -->
 			<npc id="20626" x="141111" y="114368" z="-3726" heading="24468" respawnTime="60sec" /> <!-- Maluk Berserker -->
-			<npc id="21084" x="140812" y="114307" z="-3713" heading="34271" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20626" x="140945" y="114537" z="-3722" heading="5566" respawnTime="60sec" /> <!-- Maluk Berserker -->
-			<npc id="20621" x="141060" y="114788" z="-3727" heading="7065" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20627" x="140697" y="114537" z="-3727" heading="40959" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="20627" x="140796" y="114964" z="-3727" heading="18704" respawnTime="60sec" /> <!-- Maluk Lord -->
-			<npc id="21084" x="140916" y="115218" z="-3727" heading="12211" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20624" x="140660" y="115219" z="-3727" heading="31956" respawnTime="60sec" /> <!-- Cave Howler -->
 			<npc id="20625" x="140470" y="115045" z="-3727" heading="39635" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="140494" y="114790" z="-3727" heading="45627" respawnTime="60sec" /> <!-- Maluk Berserker -->
-			<npc id="20621" x="140610" y="114358" z="-3727" heading="39567" respawnTime="60sec" /> <!-- Death Wave -->
-			<npc id="20621" x="140615" y="114988" z="-3727" heading="14631" respawnTime="60sec" /> <!-- Death Wave -->
-			<npc id="20621" x="141209" y="114463" z="-3727" heading="61809" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20624" x="140753" y="114755" z="-3727" heading="46871" respawnTime="60sec" /> <!-- Cave Howler -->
-			<npc id="21084" x="140556" y="114596" z="-3727" heading="48049" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="21084" x="140294" y="115033" z="-3727" heading="19115" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="21084" x="141439" y="114555" z="-3727" heading="63400" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="21084" x="142191" y="113840" z="-3727" heading="50069" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20621" x="142399" y="113798" z="-3727" heading="46526" respawnTime="60sec" /> <!-- Death Wave -->
 			<npc id="20624" x="142382" y="113525" z="-3706" heading="50221" respawnTime="60sec" /> <!-- Cave Howler -->
 			<npc id="21084" x="142672" y="113635" z="-3727" heading="65268" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20627" x="142348" y="114138" z="-3727" heading="22127" respawnTime="60sec" /> <!-- Maluk Lord -->
@@ -192,7 +434,6 @@
 			<npc id="20407" x="149074" y="115143" z="-3727" heading="5492" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="149242" y="115216" z="-3727" heading="18468" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="149112" y="115338" z="-3727" heading="14580" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20629" x="149264" y="115448" z="-3721" heading="21117" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="149141" y="115527" z="-3718" heading="16837" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="148972" y="115291" z="-3725" heading="41508" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20407" x="148882" y="115377" z="-3727" heading="3355" respawnTime="60sec" /> <!-- Bloody Banshee -->
@@ -205,17 +446,14 @@
 			<npc id="21084" x="148810" y="115939" z="-3713" heading="6894" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="149126" y="115802" z="-3705" heading="61318" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20625" x="148633" y="115597" z="-3727" heading="49063" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20625" x="148979" y="115096" z="-3727" heading="55184" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20407" x="149594" y="116207" z="-3708" heading="5636" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="149508" y="116345" z="-3708" heading="18259" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="20625" x="149725" y="116414" z="-3708" heading="3300" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20625" x="149696" y="116539" z="-3708" heading="18761" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="21085" x="149597" y="116345" z="-3708" heading="40630" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20629" x="149659" y="116664" z="-3708" heading="15640" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="149907" y="116644" z="-3708" heading="9310" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="149915" y="116864" z="-3708" heading="16308" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="21084" x="150113" y="116865" z="-3708" heading="64132" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20629" x="149983" y="116623" z="-3708" heading="31372" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20629" x="149780" y="116289" z="-3708" heading="42066" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="21085" x="150100" y="117106" z="-3699" heading="11982" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20407" x="150376" y="117017" z="-3704" heading="63418" respawnTime="60sec" /> <!-- Bloody Banshee -->
@@ -223,8 +461,6 @@
 			<npc id="20407" x="150246" y="117115" z="-3703" heading="35627" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20625" x="150436" y="117177" z="-3702" heading="2035" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20625" x="150242" y="117342" z="-3702" heading="25354" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20629" x="149144" y="116109" z="-3705" heading="39645" respawnTime="60sec" /> <!-- Karik -->
-			<npc id="20629" x="148966" y="115747" z="-3714" heading="46816" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20407" x="149292" y="115896" z="-3705" heading="41400" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20407" x="149518" y="115902" z="-3708" heading="7391" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20625" x="149469" y="115997" z="-3708" heading="21350" respawnTime="60sec" /> <!-- Maluk Knight -->
@@ -251,14 +487,12 @@
 			<npc id="20625" x="149067" y="113938" z="-3727" heading="1172" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20625" x="149313" y="113333" z="-3727" heading="51929" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20407" x="148212" y="111996" z="-3727" heading="32709" respawnTime="60sec" /> <!-- Bloody Banshee -->
-			<npc id="20628" x="148427" y="111869" z="-3727" heading="56138" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="148361" y="112059" z="-3727" heading="28583" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="148602" y="111889" z="-3715" heading="54728" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="148595" y="112092" z="-3709" heading="18003" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="148820" y="111902" z="-3709" heading="11647" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="148881" y="112141" z="-3727" heading="15045" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20407" x="148754" y="112019" z="-3712" heading="15988" respawnTime="60sec" /> <!-- Bloody Banshee -->
-			<npc id="20628" x="148761" y="112325" z="-3724" heading="21761" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="148526" y="112274" z="-3716" heading="42750" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="148315" y="112346" z="-3711" heading="33796" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="148530" y="112553" z="-3727" heading="49151" respawnTime="60sec" /> <!-- Maluk Lord -->
@@ -269,20 +503,15 @@
 			<npc id="20629" x="148765" y="112487" z="-3727" heading="59777" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20629" x="149006" y="112296" z="-3727" heading="56108" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20407" x="149090" y="112799" z="-3727" heading="14142" respawnTime="60sec" /> <!-- Bloody Banshee -->
-			<npc id="20628" x="148275" y="112462" z="-3711" heading="35597" respawnTime="60sec" /> <!-- Limal Karinness -->
-			<npc id="20628" x="147570" y="112387" z="-3727" heading="44913" respawnTime="60sec" /> <!-- Limal Karinness -->
-			<npc id="20628" x="147284" y="112267" z="-3727" heading="31088" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="147337" y="112518" z="-3727" heading="11664" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="147649" y="112673" z="-3727" heading="15925" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="147451" y="112765" z="-3727" heading="35479" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="20407" x="147203" y="112630" z="-3719" heading="32367" respawnTime="60sec" /> <!-- Bloody Banshee -->
-			<npc id="20628" x="147207" y="112814" z="-3723" heading="8598" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21084" x="146990" y="112765" z="-3727" heading="40959" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20627" x="146954" y="112522" z="-3727" heading="43876" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="20627" x="147109" y="112344" z="-3727" heading="61941" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="147528" y="112109" z="-3727" heading="59272" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20407" x="146547" y="112506" z="-3727" heading="24905" respawnTime="60sec" /> <!-- Bloody Banshee -->
-			<npc id="20628" x="146674" y="112726" z="-3727" heading="11632" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="146853" y="112909" z="-3727" heading="11864" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="146626" y="112903" z="-3727" heading="35032" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="146364" y="112771" z="-3727" heading="27806" respawnTime="60sec" /> <!-- Maluk Lord -->
@@ -304,15 +533,11 @@
 			<npc id="20629" x="146014" y="112540" z="-3727" heading="33926" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="21085" x="153625" y="118733" z="-3807" heading="49497" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="21085" x="153861" y="118535" z="-3808" heading="58164" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20629" x="153867" y="118815" z="-3811" heading="4653" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="21085" x="154136" y="118496" z="-3811" heading="54254" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20629" x="154145" y="118821" z="-3811" heading="20620" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="21085" x="154391" y="118750" z="-3811" heading="62806" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="21085" x="154314" y="119064" z="-3811" heading="22563" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20629" x="154032" y="119059" z="-3811" heading="39417" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20629" x="153904" y="119290" z="-3811" heading="21661" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="21085" x="153690" y="119146" z="-3811" heading="43974" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20629" x="153421" y="119008" z="-3795" heading="22892" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20626" x="153478" y="119247" z="-3811" heading="63325" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20626" x="153694" y="119004" z="-3811" heading="33922" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20626" x="154013" y="118923" z="-3811" heading="61751" respawnTime="60sec" /> <!-- Maluk Berserker -->
@@ -331,10 +556,7 @@
 			<npc id="20407" x="151784" y="120647" z="-3791" heading="23770" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20626" x="152250" y="120592" z="-3811" heading="61341" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="21085" x="152484" y="120317" z="-3811" heading="56510" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20629" x="152767" y="120099" z="-3811" heading="57526" respawnTime="60sec" /> <!-- Karik -->
-			<npc id="20629" x="152837" y="119655" z="-3811" heading="51166" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="21085" x="152444" y="119691" z="-3799" heading="32051" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20629" x="152072" y="119554" z="-3802" heading="33866" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="152738" y="119267" z="-3791" heading="9855" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="20627" x="152599" y="119632" z="-3808" heading="24405" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="152362" y="119946" z="-3808" heading="28303" respawnTime="60sec" /> <!-- Bloody Lady -->
@@ -407,10 +629,7 @@
 			<npc id="20628" x="150701" y="112088" z="-5527" heading="7391" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="150467" y="112033" z="-5527" heading="49952" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="150302" y="112148" z="-5527" heading="22137" respawnTime="60sec" /> <!-- Karik -->
-			<npc id="20627" x="150620" y="112360" z="-5519" heading="6847" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="150282" y="112383" z="-5514" heading="31312" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20625" x="150100" y="111955" z="-5527" heading="44000" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="150348" y="111701" z="-5523" heading="54788" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20628" x="150836" y="111765" z="-5527" heading="14209" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="150850" y="111477" z="-5527" heading="53898" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20407" x="150599" y="111456" z="-5527" heading="38329" respawnTime="60sec" /> <!-- Bloody Banshee -->
@@ -420,19 +639,14 @@
 			<npc id="20407" x="150408" y="111302" z="-5527" heading="63544" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="150733" y="111305" z="-5527" heading="65314" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="150648" y="111643" z="-5527" heading="13297" respawnTime="60sec" /> <!-- Bloody Sniper -->
-			<npc id="20625" x="150663" y="111780" z="-5527" heading="11260" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="150915" y="112014" z="-5527" heading="4174" respawnTime="60sec" /> <!-- Maluk Berserker -->
-			<npc id="20627" x="150793" y="112241" z="-5527" heading="63626" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="20629" x="150828" y="111869" z="-5527" heading="62485" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20629" x="150609" y="111335" z="-5527" heading="40722" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20407" x="151341" y="109059" z="-5151" heading="60699" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="151502" y="109185" z="-5155" heading="13784" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="151381" y="109417" z="-5153" heading="28558" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="151040" y="109490" z="-5148" heading="32887" respawnTime="60sec" /> <!-- Karik -->
-			<npc id="20627" x="150805" y="109430" z="-5151" heading="36924" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="150724" y="109219" z="-5146" heading="55798" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="150966" y="108961" z="-5159" heading="57406" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="151167" y="108975" z="-5159" heading="40959" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="151057" y="109140" z="-5152" heading="22517" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="150904" y="109253" z="-5144" heading="21798" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="151094" y="109330" z="-5143" heading="53988" respawnTime="60sec" /> <!-- Bloody Sniper -->
@@ -440,25 +654,20 @@
 			<npc id="20627" x="151427" y="109321" z="-5154" heading="8231" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="151231" y="109576" z="-5155" heading="16460" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="150787" y="109572" z="-5159" heading="34867" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="150651" y="109352" z="-5159" heading="44902" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="153137" y="108912" z="-5159" heading="26552" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="153305" y="109040" z="-5159" heading="9077" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="153137" y="109190" z="-5157" heading="22313" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="153353" y="109367" z="-5150" heading="16464" respawnTime="60sec" /> <!-- Karik -->
-			<npc id="20627" x="153377" y="109692" z="-5159" heading="7234" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="153605" y="109510" z="-5158" heading="60613" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="153605" y="109215" z="-5159" heading="44418" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="153812" y="109110" z="-5159" heading="59447" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="153594" y="108918" z="-5159" heading="43597" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="153412" y="108967" z="-5159" heading="27410" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="153360" y="108705" z="-5159" heading="34692" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="153151" y="108488" z="-5159" heading="64008" respawnTime="60sec" /> <!-- Karik -->
-			<npc id="20627" x="153541" y="108412" z="-5159" heading="331" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="153686" y="108607" z="-5159" heading="3414" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="153870" y="108738" z="-5159" heading="7880" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="154006" y="108416" z="-5154" heading="55961" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="154224" y="108562" z="-5159" heading="9550" respawnTime="60sec" /> <!-- Bloody Banshee -->
-			<npc id="20628" x="154324" y="108326" z="-5156" heading="44136" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="154637" y="108158" z="-5157" heading="61746" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="154595" y="108396" z="-5159" heading="19398" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="154802" y="108511" z="-5159" heading="6620" respawnTime="60sec" /> <!-- Maluk Lord -->
@@ -469,15 +678,12 @@
 			<npc id="20628" x="153676" y="108248" z="-5157" heading="34401" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="153374" y="108227" z="-5159" heading="36259" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="153086" y="108143" z="-5159" heading="40959" respawnTime="60sec" /> <!-- Karik -->
-			<npc id="20627" x="152992" y="107832" z="-5159" heading="45752" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="153092" y="107556" z="-5153" heading="48218" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="153115" y="107378" z="-5140" heading="46380" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="153369" y="107239" z="-5154" heading="60378" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="153587" y="107198" z="-5159" heading="61118" respawnTime="60sec" /> <!-- Bloody Banshee -->
-			<npc id="20628" x="153834" y="107240" z="-5159" heading="5966" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="153820" y="107539" z="-5159" heading="33401" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="153590" y="107415" z="-5159" heading="42020" respawnTime="60sec" /> <!-- Karik -->
-			<npc id="20627" x="153368" y="107459" z="-5155" heading="32767" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="153267" y="107695" z="-5155" heading="19664" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="153368" y="108023" z="-5159" heading="11780" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="153545" y="107788" z="-5159" heading="53453" respawnTime="60sec" /> <!-- Maluk Berserker -->
@@ -496,14 +702,12 @@
 			<npc id="20627" x="150896" y="115563" z="-5477" heading="8837" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="150767" y="115632" z="-5479" heading="29342" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="150539" y="115566" z="-5479" heading="43018" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="150541" y="115346" z="-5471" heading="48993" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="150578" y="115129" z="-5465" heading="52586" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="150716" y="115017" z="-5469" heading="60182" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="150973" y="115012" z="-5479" heading="3284" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="150914" y="114679" z="-5479" heading="42280" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="151041" y="114480" z="-5464" heading="44440" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="150834" y="114423" z="-5460" heading="37551" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20626" x="150520" y="114304" z="-5467" heading="23569" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="150359" y="114332" z="-5464" heading="36736" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="150179" y="114248" z="-5462" heading="34029" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="150122" y="114467" z="-5479" heading="25188" respawnTime="60sec" /> <!-- Bloody Sniper -->
@@ -511,22 +715,18 @@
 			<npc id="20627" x="149931" y="114827" z="-5479" heading="22441" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="149683" y="114883" z="-5479" heading="30699" respawnTime="60sec" /> <!-- Bloody Lady -->
 			<npc id="20625" x="149772" y="115216" z="-5479" heading="16696" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="150057" y="115476" z="-5479" heading="1784" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="150191" y="115595" z="-5479" heading="21001" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="150235" y="115894" z="-5479" heading="12431" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="150458" y="115780" z="-5479" heading="63051" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="150833" y="115836" z="-5479" heading="1805" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="151142" y="116034" z="-5479" heading="2601" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="151236" y="115735" z="-5479" heading="54918" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20625" x="151266" y="115323" z="-5479" heading="50495" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="151282" y="115015" z="-5479" heading="48567" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="151298" y="114655" z="-5479" heading="51070" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="151622" y="114895" z="-5479" heading="7379" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="151591" y="115150" z="-5479" heading="17031" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="151494" y="115508" z="-5479" heading="19959" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="150219" y="115285" z="-5479" heading="41787" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="150035" y="115009" z="-5479" heading="45041" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20625" x="150370" y="114795" z="-5479" heading="57548" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="150602" y="114559" z="-5479" heading="55355" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="149588" y="114754" z="-5478" heading="31703" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="149237" y="114694" z="-5479" heading="33644" respawnTime="60sec" /> <!-- Limal Karinness -->
@@ -534,14 +734,12 @@
 			<npc id="20629" x="148842" y="114620" z="-5479" heading="24784" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="148649" y="114774" z="-5479" heading="28849" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="20625" x="148574" y="115175" z="-5479" heading="10747" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="148816" y="115316" z="-5479" heading="7676" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="149072" y="115315" z="-5479" heading="65078" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="149321" y="115295" z="-5479" heading="64590" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="149519" y="115068" z="-5479" heading="55968" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="20629" x="149243" y="114926" z="-5479" heading="26267" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="149050" y="114753" z="-5479" heading="40229" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="148875" y="114859" z="-5479" heading="28732" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20626" x="149090" y="115142" z="-5479" heading="5595" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="21085" x="148825" y="115207" z="-5479" heading="29291" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="21085" x="148522" y="114869" z="-5479" heading="35012" respawnTime="60sec" /> <!-- Bloody Sniper -->
 			<npc id="21085" x="150304" y="115003" z="-5479" heading="59588" respawnTime="60sec" /> <!-- Bloody Sniper -->
@@ -567,7 +765,6 @@
 			<npc id="20629" x="153539" y="115145" z="-5255" heading="31905" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="153332" y="115246" z="-5255" heading="21955" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="153253" y="115482" z="-5259" heading="16319" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20625" x="153290" y="115724" z="-5260" heading="8084" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="153412" y="115882" z="-5260" heading="13975" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="153610" y="115721" z="-5260" heading="48742" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="153546" y="115432" z="-5261" heading="40653" respawnTime="60sec" /> <!-- Limal Karinness -->
@@ -581,8 +778,6 @@
 			<npc id="20629" x="154715" y="115989" z="-5261" heading="11985" respawnTime="60sec" /> <!-- Karik -->
 			<npc id="20627" x="154588" y="116067" z="-5261" heading="31528" respawnTime="60sec" /> <!-- Maluk Lord -->
 			<npc id="21084" x="154280" y="115915" z="-5261" heading="24967" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20625" x="154275" y="116174" z="-5261" heading="5992" respawnTime="60sec" /> <!-- Maluk Knight -->
-			<npc id="20626" x="154445" y="116286" z="-5261" heading="7673" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="154527" y="116562" z="-5258" heading="21274" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="154260" y="116552" z="-5258" heading="37043" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21085" x="154343" y="116838" z="-5250" heading="14783" respawnTime="60sec" /> <!-- Bloody Sniper -->
@@ -592,7 +787,6 @@
 			<npc id="20407" x="153430" y="117091" z="-5261" heading="26883" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="153311" y="116869" z="-5261" heading="45889" respawnTime="60sec" /> <!-- Limal Karinness -->
 			<npc id="21084" x="152989" y="116864" z="-5261" heading="27050" respawnTime="60sec" /> <!-- Bloody Lady -->
-			<npc id="20625" x="153011" y="116717" z="-5261" heading="40159" respawnTime="60sec" /> <!-- Maluk Knight -->
 			<npc id="20626" x="153128" y="116429" z="-5261" heading="60791" respawnTime="60sec" /> <!-- Maluk Berserker -->
 			<npc id="20407" x="153393" y="116586" z="-5261" heading="6024" respawnTime="60sec" /> <!-- Bloody Banshee -->
 			<npc id="20628" x="153612" y="116673" z="-5261" heading="3605" respawnTime="60sec" /> <!-- Limal Karinness -->

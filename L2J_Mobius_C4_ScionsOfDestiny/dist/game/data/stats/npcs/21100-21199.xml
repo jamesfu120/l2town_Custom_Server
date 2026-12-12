@@ -1549,7 +1549,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="169" /> <!-- rhand: Skull Breaker -->
 		<acquire exp="954" sp="47" />
@@ -1675,7 +1675,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="640" sp="28" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2669,7 +2669,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2620" sp="124" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2948,7 +2948,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="DDMagic" id="4002" level="3" /> <!-- NPC HP Drain -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="4168" sp="228" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -3091,7 +3091,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="DeBuff" id="4035" level="3" /> <!-- Poison -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="232" /> <!-- rhand: Dark Elven Dagger -->
 		<acquire exp="6444" sp="400" />
@@ -3858,7 +3858,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="DDMagic" id="4002" level="5" /> <!-- NPC HP Drain -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="15103" sp="1288" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4387,7 +4387,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="DDMagic" id="4069" level="7" /> <!-- NPC Curve Beam Cannon -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="135" /> <!-- rhand: Samurai Longsword -->
 		<acquire exp="23759" sp="2476" />
@@ -4531,7 +4531,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21164" level="79" type="Monster" name="Guardian Spirit of Ancient Holy Ground">
+	<npc id="21164" level="78" type="Monster" name="Guardian Spirit of Ancient Holy Ground">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -4544,7 +4544,7 @@
 		<acquire exp="27826" sp="3164" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="40" />
@@ -4602,7 +4602,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="21165" level="80" type="Monster" name="Lesser Ancient Warrior">
+	<npc id="21165" level="78" type="Monster" name="Lesser Ancient Warrior">
 		<parameters>
 			<param name="MoveAroundSocial" value="24" />
 			<param name="MoveAroundSocial1" value="24" />
@@ -4618,7 +4618,7 @@
 		<acquire exp="29512" sp="3484" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="50" critical="1" accuracy="11" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="48" />
@@ -6583,7 +6583,7 @@
 			<height normal="37.5" />
 		</collision>
 	</npc>
-	<npc id="21186" level="80" type="Monster" name="Lilim Court Knight">
+	<npc id="21186" level="78" type="Monster" name="Lilim Court Knight">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -6598,7 +6598,7 @@
 		<acquire exp="39789" sp="4696" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="56" />

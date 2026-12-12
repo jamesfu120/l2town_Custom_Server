@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeBookItemList;
 
+/**
+ * Handles a request from the client to destroy an item within the recipe book.<br>
+ * This packet is used to remove specific entries from the player's {@code RecipeList}.
+ */
 public class RequestRecipeBookDestroy extends ClientPacket
 {
 	private int _recipeID;
@@ -59,14 +63,14 @@ public class RequestRecipeBookDestroy extends ClientPacket
 		
 		// A recipe not in the book only logged a warning.
 		final RecipeHolder rp = RecipeData.getInstance().getRecipe(_recipeID);
-		if ((rp == null) || !player.hasRecipeList(_recipeID))
+		if ((rp == null) || !player.getRecipeBook().has(_recipeID))
 		{
 			player.sendPacket(SystemMessageId.THE_RECIPE_IS_INCORRECT);
 			return;
 		}
 		
 		// Remove the recipe from the list.
-		player.unregisterRecipeList(_recipeID);
+		player.getRecipeBook().unregister(_recipeID);
 		
 		// Send the new recipe book.
 		player.sendPacket(new RecipeBookItemList(player, rp.isDwarvenRecipe()));

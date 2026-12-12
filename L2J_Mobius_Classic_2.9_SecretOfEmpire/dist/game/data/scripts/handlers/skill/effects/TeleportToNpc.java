@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Teleport player/party to summoned npc effect implementation.
+ * Handles the teleportation of a {@code Player} or a {@code Party} to a summoned {@code Npc}.<br>
+ * This class implements the logic for moving entities to a specific NPC location as part of a skill effect.
  * @author Nik
  */
 public class TeleportToNpc extends AbstractEffect
@@ -39,24 +40,49 @@ public class TeleportToNpc extends AbstractEffect
 	private final int _npcId;
 	private final boolean _party;
 	
+	/**
+	 * This constructor initializes the teleport effect.<br>
+	 * It extracts the required data from a {@code StatSet}.<br>
+	 * The values are used to determine the destination and target type.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public TeleportToNpc(StatSet params)
 	{
 		_npcId = params.getInt("npcId");
 		_party = params.getBoolean("party", false);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.TELEPORT_TO_TARGET;
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the teleport effect immediately.<br>
+	 * It moves the target to a summoned NPC location.<br>
+	 * This method handles both individual and party teleportation.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -86,6 +112,13 @@ public class TeleportToNpc extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Moves a {@code Creature} to a specific {@code ILocational} coordinate.<br>
+	 * This method checks if the target is within a certain radius before moving.<br>
+	 * It handles packet broadcasting and state resets during the teleport.
+	 * @param effected The {@code Creature} that will be moved.
+	 * @param location The destination {@code ILocational} for the teleport.
+	 */
 	private void teleport(Creature effected, ILocational location)
 	{
 		if (effected.isInsideRadius2D(location, 900))

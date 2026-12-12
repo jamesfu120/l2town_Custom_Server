@@ -25,17 +25,26 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.ElementalSpirit;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class serves as a base packet for all communications related to {@code ElementalSpirit} entities.<br>
+ * It provides common functionality for handling data between the server and the client regarding these spirits.
  * @author JoeAlisson
  */
 abstract class AbstractElementalSpiritPacket extends ServerPacket
 {
+	/**
+	 * Writes the data of an {@code ElementalSpirit} into a {@code WriteBuffer}.<br>
+	 * This method handles serializing all relevant spirit statistics.
+	 * @param buffer The {@code WriteBuffer} to write the data into.
+	 * @param spirit The {@code ElementalSpirit} object containing the information to save.
+	 */
 	void writeSpiritInfo(WriteBuffer buffer, ElementalSpirit spirit)
 	{
 		buffer.writeByte(spirit.getStage());
 		buffer.writeInt(spirit.getNpcId());
 		buffer.writeLong(spirit.getExperience());
-		buffer.writeLong(spirit.getExperienceToNextLevel());
-		buffer.writeLong(spirit.getExperienceToNextLevel());
+		final long experienceToNextLevel = spirit.getExperienceToNextLevel();
+		buffer.writeLong(experienceToNextLevel);
+		buffer.writeLong(experienceToNextLevel);
 		buffer.writeInt(spirit.getLevel());
 		buffer.writeInt(spirit.getMaxLevel());
 		buffer.writeInt(spirit.getAvailableCharacteristicsPoints());
@@ -43,10 +52,11 @@ abstract class AbstractElementalSpiritPacket extends ServerPacket
 		buffer.writeInt(spirit.getDefensePoints());
 		buffer.writeInt(spirit.getCriticalRatePoints());
 		buffer.writeInt(spirit.getCriticalDamagePoints());
-		buffer.writeInt(spirit.getMaxCharacteristics());
-		buffer.writeInt(spirit.getMaxCharacteristics());
-		buffer.writeInt(spirit.getMaxCharacteristics());
-		buffer.writeInt(spirit.getMaxCharacteristics());
+		final int maxCharacteristics = spirit.getMaxCharacteristics();
+		buffer.writeInt(maxCharacteristics);
+		buffer.writeInt(maxCharacteristics);
+		buffer.writeInt(maxCharacteristics);
+		buffer.writeInt(maxCharacteristics);
 		buffer.writeByte(1); // unk
 		for (int j = 0; j < 1; j++)
 		{

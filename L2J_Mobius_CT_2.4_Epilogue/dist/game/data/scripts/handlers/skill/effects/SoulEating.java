@@ -20,7 +20,7 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.playable.OnPlayableExpChanged;
@@ -32,19 +32,32 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSpawnEmitter;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Soul Eating effect implementation.
+ * This class handles the logic for the {@code SoulEating} skill effect.<br>
+ * It manages how experience is transferred between entities when this effect is active.
  * @author UnAfraid
  */
 public class SoulEating extends AbstractEffect
 {
 	private final int _expNeeded;
 	
-	public SoulEating(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code SoulEating} effect.<br>
+	 * This constructor initializes the effect with required conditions and statistics.<br>
+	 * It also extracts the experience requirement from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public SoulEating(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 		_expNeeded = params.getInt("expNeeded");
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the experience change listener from the {@code effected} creature if it is a {@code Player}.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -54,13 +67,20 @@ public class SoulEating extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method handles the logic when a {@code Playable} entity receives experience.<br>
+	 * It checks if the player can absorb more souls based on their current stats.<br>
+	 * If successful, it increases the soul count and triggers an effect for NPCs.
+	 * @param playable The {@code Playable} entity that received the experience.
+	 * @param exp The amount of experience gained.
+	 */
 	public void onExperienceReceived(Playable playable, long exp)
 	{
 		// TODO: Verify logic.
 		if (playable.isPlayer() && (exp >= _expNeeded))
 		{
 			final Player player = playable.asPlayer();
-			final int maxSouls = (int) player.calcStat(Stat.MAX_SOULS, 0, null, null);
+			final int maxSouls = (int) player.getStat().getValue(Stat.MAX_SOULS, 0);
 			if (player.getChargedSouls() >= maxSouls)
 			{
 				playable.sendPacket(SystemMessageId.SOUL_CANNOT_BE_ABSORBED_ANYMORE);
@@ -77,8 +97,17 @@ public class SoulEating extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It sets up a listener if the {@code effected} creature is a {@code Player}.<br>
+	 * The listener tracks experience changes for the target.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isPlayer())
 		{

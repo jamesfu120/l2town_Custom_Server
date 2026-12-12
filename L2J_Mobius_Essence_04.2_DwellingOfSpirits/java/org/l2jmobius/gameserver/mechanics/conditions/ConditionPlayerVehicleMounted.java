@@ -22,6 +22,9 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if a {@code Player} is currently mounted on a vehicle.<br>
+ * This condition returns {@code true} if the player is riding a mount or vehicle.<br>
+ * It is used to verify movement states for various game mechanics.
  * @author Nyaran
  */
 public class ConditionPlayerVehicleMounted extends Condition
@@ -29,13 +32,25 @@ public class ConditionPlayerVehicleMounted extends Condition
 	private final boolean _value;
 	
 	/**
-	 * @param value the value
+	 * Checks if a player is currently mounted on a vehicle.<br>
+	 * This condition determines the required mounting state.
+	 * @param value The required mounting status, such as {@code true} or {@code false}.
 	 */
 	public ConditionPlayerVehicleMounted(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is currently mounted on a vehicle.<br>
+	 * This method compares the current state against the stored {@code _value}.<br>
+	 * It returns {@code true} if the player is not a {@code Player} instance.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

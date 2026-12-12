@@ -20,14 +20,16 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.3.4.3 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request a list of friends.<br>
+ * It allows the server to identify which players are on the requester's friend list.<br>
+ * The server then responds with the relevant data for {@code RequestFriendList}.
  */
 public class RequestFriendList extends ClientPacket
 {
@@ -51,10 +53,10 @@ public class RequestFriendList extends ClientPacket
 		player.sendPacket(SystemMessageId.FRIENDS_LIST);
 		
 		Player friend = null;
-		for (int id : player.getFriendList())
+		for (int id : player.getFriends().getIds())
 		{
 			// int friendId = rset.getInt("friendId");
-			final String friendName = CharInfoTable.getInstance().getNameById(id);
+			final String friendName = PlayerInfoTable.getInstance().getNameById(id);
 			if (friendName == null)
 			{
 				continue;

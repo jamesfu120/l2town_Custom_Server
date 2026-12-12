@@ -62,6 +62,11 @@ public class Q10326_RespectYourElders extends Quest
 	// Misc
 	private static final int MAX_LEVEL = 20;
 	
+	// Rewards
+	private static final int EXP_REWARD = 6700;
+	private static final int SP_REWARD = 5;
+	private static final int ADENA_REWARD = 14000;
+	
 	public Q10326_RespectYourElders()
 	{
 		super(10326);
@@ -69,7 +74,7 @@ public class Q10326_RespectYourElders extends Quest
 		addTalkId(GALLINT, PANTHEON);
 		addSpawnId(HANDERMONKEY);
 		addMoveFinishedId(HANDERMONKEY);
-		addCondMaxLevel(MAX_LEVEL, "32980-04.html");
+		addCondMaxLevel(MAX_LEVEL, "32980-05.html");
 		addCondCompletedQuest(Q10325_SearchingForNewPower.class.getSimpleName(), "32980-05.html");
 	}
 	
@@ -87,18 +92,25 @@ public class Q10326_RespectYourElders extends Quest
 		{
 			case "32980-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				final Npc handerMonkey = addSpawn(HANDERMONKEY, HANDERMONKEY_SPAWN, false, 300000);
-				startQuestTimer("MOVE_DELAY", 500, handerMonkey, player);
+				startScriptTimer("MOVE_DELAY", 500, handerMonkey, player);
 				break;
 			}
 			case "32972-02.html":
 			{
 				if (qs.isStarted())
 				{
-					giveAdena(player, 140, true);
-					addExpAndSp(player, 6700, 5);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -109,6 +121,16 @@ public class Q10326_RespectYourElders extends Quest
 				htmltext = event;
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "CHECK_PLAYER":
 			{
 				final Player owner = npc.getVariables().getObject("OWNER", Player.class);
@@ -123,7 +145,7 @@ public class Q10326_RespectYourElders extends Quest
 							if (loc_index == 9)
 							{
 								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.GO_GO_GO_CREEK);
-								startQuestTimer("DELETE_NPC", 2000, npc, owner);
+								startScriptTimer("DELETE_NPC", 2000, npc, owner);
 								break;
 							}
 							
@@ -141,7 +163,7 @@ public class Q10326_RespectYourElders extends Quest
 							break;
 						}
 						
-						startQuestTimer("CHECK_PLAYER", 2000, npc, owner);
+						startScriptTimer("CHECK_PLAYER", 2000, npc, owner);
 						if (getRandom(100) < 10)
 						{
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.COME_ON_CREEK);
@@ -170,8 +192,6 @@ public class Q10326_RespectYourElders extends Quest
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -181,7 +201,7 @@ public class Q10326_RespectYourElders extends Quest
 		final Player owner = npc.getVariables().getObject("OWNER", Player.class);
 		if (owner != null)
 		{
-			startQuestTimer("CHECK_PLAYER", 2000, npc, owner);
+			startScriptTimer("CHECK_PLAYER", 2000, npc, owner);
 			npc.setHeading(LocationUtil.calculateHeadingFrom(npc, owner));
 			npc.broadcastPacket(new ExRotation(npc.getObjectId(), npc.getHeading()));
 		}

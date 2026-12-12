@@ -20,7 +20,12 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
+ * Defines the different types of chat messages available in the game.<br>
+ * This enumeration is used to categorize and handle various communication channels.
  * @author St3eT, Mobius
  */
 public enum ChatType
@@ -55,34 +60,43 @@ public enum ChatType
 	
 	private final int _clientId;
 	
+	/**
+	 * Creates a new instance of {@code ChatType}.<br>
+	 * This constructor assigns the unique identifier to the chat type.
+	 * @param clientId The unique ID associated with this chat type.
+	 */
 	private ChatType(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
 	/**
-	 * @return the client id.
+	 * Retrieves the unique identifier for this {@code ChatType}.<br>
+	 * This ID is used to map chat types to their network values.
+	 * @return The integer ID of the chat type.
 	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
+	private static final Map<Integer, ChatType> BY_CLIENT_ID = new HashMap<>(values().length);
+	static
+	{
+		for (ChatType type : values())
+		{
+			BY_CLIENT_ID.put(type.getClientId(), type);
+		}
+	}
+	
 	/**
-	 * Finds the {@code ChatType} by its clientId
-	 * @param clientId the clientId
-	 * @return the {@code ChatType} if it is found, {@code null} otherwise.
+	 * Retrieves a {@code ChatType} based on the provided client ID.<br>
+	 * This method looks up the value in the internal mapping.
+	 * @param clientId The unique identifier for the chat type.
+	 * @return The corresponding {@code ChatType} or {@code null} if not found.
 	 */
 	public static ChatType findByClientId(int clientId)
 	{
-		for (ChatType ChatType : values())
-		{
-			if (ChatType.getClientId() == clientId)
-			{
-				return ChatType;
-			}
-		}
-		
-		return null;
+		return BY_CLIENT_ID.get(clientId);
 	}
 }

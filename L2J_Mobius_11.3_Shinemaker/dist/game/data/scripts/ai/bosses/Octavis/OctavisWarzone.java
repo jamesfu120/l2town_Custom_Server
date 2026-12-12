@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.bosses.Octavis;
 
@@ -25,7 +29,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.entity.zone.type.ScriptZone;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -33,13 +36,15 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowUsm;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Octavis Warzone instance zone.
- * @author St3eT
+ * Defines the logic and behavior for the {@code Octavis} warzone instance.<br>
+ * This class handles the specific mechanics of the zone as an {@code InstanceScript}.
+ * @author St3eT, Mobius
  */
 public class OctavisWarzone extends InstanceScript
 {
@@ -105,6 +110,11 @@ public class OctavisWarzone extends InstanceScript
 	private static final int MAIN_DOOR_1 = 26210002;
 	private static final int MAIN_DOOR_2 = 26210001;
 	
+	/**
+	 * Initializes the {@code OctavisWarzone} instance script.<br>
+	 * This constructor sets up all required NPCs and event IDs.<br>
+	 * It configures the starting conditions for both common and extreme modes.
+	 */
 	public OctavisWarzone()
 	{
 		super(TEMPLATE_ID, EXTREME_TEMPLATE_ID);
@@ -124,6 +134,14 @@ public class OctavisWarzone extends InstanceScript
 		addInstanceCreatedId(TEMPLATE_ID, EXTREME_TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance zone.<br>
+	 * This method processes logic for entering or re-entering instances based on the event name.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return A string representing the result or a HTML file path, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -147,14 +165,23 @@ public class OctavisWarzone extends InstanceScript
 					enterInstance(player, npc, activeInstance.getTemplateId());
 					return "PartyMemberReenter.html";
 				}
+				break;
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles logic for specific timed events within the Octavis Warzone instance.<br>
+	 * This method executes different actions based on the provided {@code event} string.<br>
+	 * It manages stage transitions, NPC behaviors, and cinematic triggers.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} entity associated with the timer.
+	 * @param player The {@code Player} involved in the current instance context.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -182,7 +209,7 @@ public class OctavisWarzone extends InstanceScript
 				world.setParameter("TELEPORT_ACTIVE", true);
 				npc.teleToLocation(BATTLE_LOC);
 				playMovie(world, Movie.SC_OCTABIS_OPENING);
-				getTimers().addTimer("START_STAGE_1", 26500, npc, null);
+				startScriptTimer("START_STAGE_1", 26500, npc);
 				break;
 			}
 			case "START_STAGE_1":
@@ -205,9 +232,9 @@ public class OctavisWarzone extends InstanceScript
 					octavis.sendChannelingEffect(beasts, 1);
 					octavis.setTargetable(false);
 					octavis.asAttackable().setCanReturnToSpawnPoint(false);
-					getTimers().addRepeatingTimer("FOLLOW_BEASTS", 500, octavis, null);
-					getTimers().addRepeatingTimer("BEASTS_CHECK_HP", 5000, beasts, null);
-					WalkingManager.getInstance().startMoving(beasts, "octabis_superpoint");
+					startScriptTimer("FOLLOW_BEASTS", 500, octavis, true);
+					startScriptTimer("BEASTS_CHECK_HP", 5000, beasts, true);
+					WalkingTaskManager.getInstance().startMoving(beasts, "octabis_superpoint");
 				});
 				break;
 			}
@@ -262,7 +289,7 @@ public class OctavisWarzone extends InstanceScript
 				}
 				
 				playMovie(world, Movie.SC_OCTABIS_PHASECH_A);
-				getTimers().addTimer("START_STAGE_2", 12000, null, player);
+				startScriptTimer("START_STAGE_2", 12000, player);
 				break;
 			}
 			case "START_STAGE_2":
@@ -285,7 +312,7 @@ public class OctavisWarzone extends InstanceScript
 				}
 				
 				playMovie(world, Movie.SC_OCTABIS_PHASECH_B);
-				getTimers().addTimer("START_STAGE_3", 15000, null, player);
+				startScriptTimer("START_STAGE_3", 15000, player);
 				break;
 			}
 			case "START_STAGE_3":
@@ -308,7 +335,7 @@ public class OctavisWarzone extends InstanceScript
 				}
 				
 				playMovie(world, Movie.SC_OCTABIS_ENDING);
-				getTimers().addTimer("USM_SCENE_TIMER", 40000, null, player);
+				startScriptTimer("USM_SCENE_TIMER", 40000, player);
 				break;
 			}
 			case "USM_SCENE_TIMER":
@@ -344,7 +371,7 @@ public class OctavisWarzone extends InstanceScript
 					}
 					
 					npcVars.set("SPAWN_INDEX", spawnIndex + 1);
-					getTimers().addTimer("GLADIATOR_START_SPAWN", 3000, npc, null);
+					startScriptTimer("GLADIATOR_START_SPAWN", 3000, npc);
 				}
 				break;
 			}
@@ -382,7 +409,7 @@ public class OctavisWarzone extends InstanceScript
 					addMoveToDesire(beast, LocationUtil.getRandomLocation(BEASTS_RANDOM_POINT, 500, 500), 23);
 				}
 				
-				getTimers().addTimer("BEASTS_MINIONS_SPAWN", 30000 + (getRandom(10) * 1000), npc, null);
+				startScriptTimer("BEASTS_MINIONS_SPAWN", 30000 + (getRandom(10) * 1000), npc);
 				break;
 			}
 			case "MINION_CALL":
@@ -399,7 +426,7 @@ public class OctavisWarzone extends InstanceScript
 					});
 				}
 				
-				getTimers().addTimer("MINION_CALL", 5000 + (getRandom(5) * 1000), npc, null);
+				startScriptTimer("MINION_CALL", 5000 + (getRandom(5) * 1000), npc);
 				break;
 			}
 			case "ATTACK_TIMER":
@@ -418,7 +445,7 @@ public class OctavisWarzone extends InstanceScript
 					}
 				}
 				
-				getTimers().addTimer("ATTACK_TIMER", getRandom(7, 9) * 1000, npc, null);
+				startScriptTimer("ATTACK_TIMER", getRandom(7, 9) * 1000, npc);
 				break;
 			}
 			case "MEDUSA_SKILL_TIMER":
@@ -429,6 +456,15 @@ public class OctavisWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a player attacks an {@code Npc}.<br>
+	 * This method updates visual effects and timers based on the NPC's health.<br>
+	 * It also manages specific behaviors for different stages of the instance.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -436,113 +472,147 @@ public class OctavisWarzone extends InstanceScript
 		if (isInInstance(world))
 		{
 			final int hpPer = npc.getCurrentHpPercent();
-			if (ArrayUtil.contains(OCTAVIS_STAGE_1, npc.getId()))
+			final int npcId = npc.getId();
+			switch (npcId)
 			{
-				if (hpPer >= 90)
+				case 29191: // Common
+				case 29209: // Extreme
 				{
-					npc.setDisplayEffect(0);
-				}
-				else if (hpPer >= 80)
-				{
-					npc.setDisplayEffect(1);
-				}
-				else if (hpPer >= 70)
-				{
-					npc.setDisplayEffect(2);
-				}
-				else if (hpPer >= 60)
-				{
-					npc.setDisplayEffect(3);
-				}
-				else if (hpPer >= 50)
-				{
-					npc.setDisplayEffect(4);
-				}
-				else
-				{
-					npc.setDisplayEffect(5);
-				}
-			}
-			else if (ArrayUtil.contains(OCTAVIS_STAGE_2, npc.getId()))
-			{
-				final StatSet npcVars = npc.getVariables();
-				if (npcVars.getBoolean("START_TIMERS", true))
-				{
-					npcVars.set("START_TIMERS", false);
-					getTimers().addTimer("GLADIATOR_START_SPAWN", 6000, npc, null);
-					getTimers().addTimer("ATTACK_TIMER", 15000, npc, null);
-					getTimers().addTimer("MINION_CALL", 30000, npc, null);
-					
-					// myself->AddTimerEx(Royal_Timer, 30 * 1000);
-					// myself->AddTimerEx(Scan_Timer, 1000);
-					getTimers().addTimer("BEASTS_MINIONS_SPAWN", 1000, npc, null);
-					// myself->AddTimerEx(Gladiator_Fishnet_Timer, 15 * 1000);
-				}
-				
-				final int hpState = npcVars.getInt("HP_STATE", 0);
-				if ((npc.getMaxHp() - npc.getCurrentHp()) > (npc.getMaxHp() * 0.01 * hpState))
-				{
-					final int state = hpState % 5;
-					if (state == 0)
+					if (hpPer >= 90)
 					{
-						npc.setDisplayEffect(5);
-						getTimers().addTimer("MEDUSA_SKILL_TIMER", 15000, npc, null);
+						npc.setDisplayEffect(0);
+					}
+					else if (hpPer >= 80)
+					{
+						npc.setDisplayEffect(1);
+					}
+					else if (hpPer >= 70)
+					{
+						npc.setDisplayEffect(2);
+					}
+					else if (hpPer >= 60)
+					{
+						npc.setDisplayEffect(3);
+					}
+					else if (hpPer >= 50)
+					{
+						npc.setDisplayEffect(4);
 					}
 					else
 					{
-						npc.setDisplayEffect(state);
+						npc.setDisplayEffect(5);
+					}
+					break;
+				}
+				case 29193: // Common
+				case 29211: // Extreme
+				{
+					final StatSet npcVars = npc.getVariables();
+					if (npcVars.getBoolean("START_TIMERS", true))
+					{
+						npcVars.set("START_TIMERS", false);
+						startScriptTimer("GLADIATOR_START_SPAWN", 6000, npc);
+						startScriptTimer("ATTACK_TIMER", 15000, npc);
+						startScriptTimer("MINION_CALL", 30000, npc);
+						
+						// myself->AddTimerEx(Royal_Timer, 30 * 1000);
+						// myself->AddTimerEx(Scan_Timer, 1000);
+						startScriptTimer("BEASTS_MINIONS_SPAWN", 1000, npc);
+						// myself->AddTimerEx(Gladiator_Fishnet_Timer, 15 * 1000);
 					}
 					
-					npcVars.set("HP_STATE", hpState + 1);
+					final int hpState = npcVars.getInt("HP_STATE", 0);
+					final int maxHp = npc.getMaxHp();
+					if ((maxHp - npc.getCurrentHp()) > (maxHp * 0.01 * hpState))
+					{
+						final int state = hpState % 5;
+						if (state == 0)
+						{
+							npc.setDisplayEffect(5);
+							startScriptTimer("MEDUSA_SKILL_TIMER", 15000, npc);
+						}
+						else
+						{
+							npc.setDisplayEffect(state);
+						}
+						
+						npcVars.set("HP_STATE", hpState + 1);
+					}
+					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method checks the ID of the killed NPC to trigger specific stage transitions.<br>
+	 * It manages timer cancellations and despawns other entities based on the current instance state.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			if (ArrayUtil.contains(OCTAVIS_STAGE_1, npc.getId()))
+			final int npcId = npc.getId();
+			switch (npcId)
 			{
-				getTimers().cancelTimer("FOLLOW_BEASTS", npc, null);
-				world.getAliveNpcs(BEASTS).forEach(beast ->
+				case 29191: // Common
+				case 29209: // Extreme
 				{
-					getTimers().cancelTimer("BEASTS_CHECK_HP", beast, null);
-					beast.teleToLocation(new Location(-126920, -234182, -15563)); // Don't even ask, it's pure hack. - St3eT 2k16
-					beast.deleteMe();
-				});
-				getTimers().addTimer("END_STAGE_1", 1000, null, killer);
-			}
-			else if (ArrayUtil.contains(OCTAVIS_STAGE_2, npc.getId()))
-			{
-				// Cancel timers
-				getTimers().cancelTimer("BEASTS_MINIONS_SPAWN", npc, null);
-				getTimers().cancelTimer("MINION_CALL", npc, null);
-				getTimers().cancelTimer("ATTACK_TIMER", npc, null);
-				getTimers().cancelTimer("MEDUSA_SKILL_TIMER", npc, null);
-				
-				// Despawn beasts
-				world.getAliveNpcs(BEASTS_MINIONS).forEach(beast -> beast.doDie(null));
-				
-				// Despawn gladiators
-				for (int i = 1; i < 7; i++)
-				{
-					world.despawnGroup(isExtremeMode(world) ? ("magmeld4_2621_gro" + i + "m1") : ("magmeld4_2621_gmo" + i + "m1"));
+					cancelScriptTimer("FOLLOW_BEASTS", npc);
+					world.getAliveNpcs(BEASTS).forEach(beast ->
+					{
+						cancelScriptTimer("BEASTS_CHECK_HP", beast);
+						beast.teleToLocation(new Location(-126920, -234182, -15563)); // Don't even ask, it's pure hack. - St3eT 2k16
+						beast.deleteMe();
+					});
+					startScriptTimer("END_STAGE_1", 1000, killer);
+					break;
 				}
-				
-				getTimers().addTimer("END_STAGE_2", 3000, null, killer);
-			}
-			else if (ArrayUtil.contains(OCTAVIS_STAGE_3, npc.getId()))
-			{
-				world.finishInstance();
-				getTimers().addTimer("END_STAGE_3", 2000, null, killer);
+				case 29193: // Common
+				case 29211: // Extreme
+				{
+					// Cancel timers
+					cancelScriptTimer("BEASTS_MINIONS_SPAWN", npc);
+					cancelScriptTimer("MINION_CALL", npc);
+					cancelScriptTimer("ATTACK_TIMER", npc);
+					cancelScriptTimer("MEDUSA_SKILL_TIMER", npc);
+					
+					// Despawn beasts
+					world.getAliveNpcs(BEASTS_MINIONS).forEach(beast -> beast.doDie(null));
+					
+					// Despawn gladiators
+					for (int i = 1; i < 7; i++)
+					{
+						world.despawnGroup(isExtremeMode(world) ? ("magmeld4_2621_gro" + i + "m1") : ("magmeld4_2621_gmo" + i + "m1"));
+					}
+					
+					startScriptTimer("END_STAGE_2", 3000, killer);
+					break;
+				}
+				case 29194: // Common
+				case 29212: // Extreme
+				{
+					world.finishInstance();
+					startScriptTimer("END_STAGE_3", 2000, killer);
+					break;
+				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It displays an HTML file to the player based on the instance type.<br>
+	 * The logic checks if the {@code player} is not {@code null}.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -552,6 +622,13 @@ public class OctavisWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is inside an instance.<br>
+	 * If it is, it disables random walking and opens a specific door.<br>
+	 * It also starts a new timer for the NPC.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -560,10 +637,16 @@ public class OctavisWarzone extends InstanceScript
 		{
 			npc.setRandomWalking(false);
 			world.openCloseDoor(npc.getParameters().getInt("My_DoorName", -1), true);
-			getTimers().addTimer("GLADIATOR_MOVING", 3000, npc, null);
+			startScriptTimer("GLADIATOR_MOVING", 3000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes moving.<br>
+	 * It checks if the NPC is inside an instance zone.<br>
+	 * If it is, it opens a specific door based on the NPC parameters.
+	 * @param npc The {@code Npc} that finished its movement.
+	 */
 	@Override
 	public void onMoveFinished(Npc npc)
 	{
@@ -574,6 +657,14 @@ public class OctavisWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes casting a skill on a {@code Player}.<br>
+	 * It checks if the specific skill matches a predefined ID.<br>
+	 * If it matches, it triggers a display effect on the {@code Npc}.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted by the skill.
+	 * @param skill The {@code Skill} object representing the cast spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -583,6 +674,12 @@ public class OctavisWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} detects a {@code Creature}.<br>
+	 * This method checks if the creature is a {@code Player} and triggers door events.
+	 * @param npc The {@code Npc} that sees the target.
+	 * @param creature The {@code Creature} being seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -591,11 +688,18 @@ public class OctavisWarzone extends InstanceScript
 		{
 			npc.setScriptValue(1);
 			world.openCloseDoor(MAIN_DOOR_1, true);
-			getTimers().addTimer("SECOND_DOOR_OPEN", 3000, npc, null);
-			getTimers().addTimer("CLOSE_DOORS", 60000, npc, null);
+			startScriptTimer("SECOND_DOOR_OPEN", 3000, npc);
+			startScriptTimer("CLOSE_DOORS", 60000, npc);
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a player and teleports them to the battle location.<br>
+	 * Teleportation only occurs if the instance has the {@code TELEPORT_ACTIVE} parameter set to {@code true}.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The type of the {@code ZoneType} entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -606,11 +710,22 @@ public class OctavisWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Checks if the current instance is set to extreme mode.<br>
+	 * It compares the template ID of the {@code Instance} with the extreme constant.
+	 * @param instance The {@code Instance} object to check.
+	 * @return {@code true} if it is an extreme mode instance, {@code false} otherwise.
+	 */
 	private boolean isExtremeMode(Instance instance)
 	{
 		return instance.getTemplateId() == EXTREME_TEMPLATE_ID;
 	}
 	
+	/**
+	 * This is the entry point for the {@code OctavisWarzone} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new OctavisWarzone();

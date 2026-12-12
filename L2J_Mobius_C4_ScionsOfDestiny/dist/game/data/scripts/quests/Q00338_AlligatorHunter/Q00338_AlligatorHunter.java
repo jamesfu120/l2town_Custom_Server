@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Alligator Hunter (338)
+ */
 public class Q00338_AlligatorHunter extends Quest
 {
 	// Item
@@ -55,14 +58,19 @@ public class Q00338_AlligatorHunter extends Quest
 		{
 			case "30892-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 40))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30892-05.htm":
 			{
 				final int pelts = getQuestItemsCount(player, ALLIGATOR_PELT);
-				int reward = pelts * 40;
-				if (pelts > 10)
+				int reward = pelts * 60;
+				if (pelts >= 10)
 				{
 					reward += 3430;
 				}
@@ -73,6 +81,11 @@ public class Q00338_AlligatorHunter extends Quest
 			}
 			case "30892-08.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
@@ -107,13 +120,14 @@ public class Q00338_AlligatorHunter extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		// The pelt goes to a random party member on the quest.
+		final Player member = getRandomPartyMember(player, 1);
+		if (member == null)
 		{
 			return;
 		}
 		
-		giveItems(player, ALLIGATOR_PELT, 1);
-		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		giveItems(member, ALLIGATOR_PELT, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

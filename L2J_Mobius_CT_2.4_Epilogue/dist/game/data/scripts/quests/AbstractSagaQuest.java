@@ -50,16 +50,16 @@ public abstract class AbstractSagaQuest extends Quest
 	protected Location[] _npcSpawnLocations;
 	protected String[] _text;
 	private static final Map<Npc, Integer> SPAWN_LIST = new HashMap<>();
-	// @formatter:off
 	private static final int[][] QUEST_CLASSES =
 	{
+		// @formatter:off
 		{ 0x7f }, { 0x80, 0x81 }, { 0x82 }, { 0x05 }, { 0x14 }, { 0x15 },
 		{ 0x02 }, { 0x03 }, { 0x2e }, { 0x30 }, { 0x33 }, { 0x34 }, { 0x08 },
 		{ 0x17 }, { 0x24 }, { 0x09 }, { 0x18 }, { 0x25 }, { 0x10 }, { 0x11 },
 		{ 0x1e }, { 0x0c }, { 0x1b }, { 0x28 }, { 0x0e }, { 0x1c }, { 0x29 },
 		{ 0x0d }, { 0x06 }, { 0x22 }, { 0x21 }, { 0x2b }, { 0x37 }, { 0x39 }
+		// @formatter:on
 	};
-	// @formatter:on
 	private static final int[] ARCHON_HALISHA_NORM =
 	{
 		18212,
@@ -72,31 +72,6 @@ public abstract class AbstractSagaQuest extends Quest
 	public AbstractSagaQuest(int questId, String description)
 	{
 		super(questId, description);
-	}
-	
-	public void registerNPCs()
-	{
-		addStartNpc(_npc[0]);
-		addAttackId(_mob[2]);
-		addAttackId(_mob[1]);
-		addSkillSeeId(_mob[1]);
-		addFirstTalkId(_npc[4]);
-		addTalkId(_npc);
-		addKillId(_mob);
-		final int[] questItemIds = _items.clone();
-		questItemIds[0] = 0;
-		questItemIds[2] = 0; // remove Ice Crystal and Divine Stone of Wisdom
-		registerQuestItems(questItemIds);
-		for (int archonMinion = 21646; archonMinion < 21652; archonMinion++)
-		{
-			addKillId(archonMinion);
-		}
-		
-		addKillId(ARCHON_HALISHA_NORM);
-		for (int guardianAngel = 27214; guardianAngel < 27217; guardianAngel++)
-		{
-			addKillId(guardianAngel);
-		}
 	}
 	
 	@Override
@@ -145,6 +120,10 @@ public abstract class AbstractSagaQuest extends Quest
 			}
 			case "0-2":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
 				if (player.getLevel() < 76)
 				{
 					takeItems(player, _items[10], -1);
@@ -248,7 +227,7 @@ public abstract class AbstractSagaQuest extends Quest
 				st.setCond(18, true);
 				autoChat(npc, _text[13].replace("PLAYERNAME", player.getName()));
 				st.set("Quest0", "0");
-				cancelQuestTimer("Mob_2 has despawned", npc, player);
+				cancelScriptTimer("Mob_2 has despawned", npc, player);
 				deleteSpawn(npc);
 				return null;
 			}
@@ -279,8 +258,8 @@ public abstract class AbstractSagaQuest extends Quest
 				{
 					final Npc mob1 = addSpawn(_mob[0], _npcSpawnLocations[0], false, 0);
 					st.set("spawned", "1");
-					startQuestTimer("Mob_1 Timer 1", 500, mob1, player);
-					startQuestTimer("Mob_1 has despawned", 300000, mob1, player);
+					startScriptTimer("Mob_1 Timer 1", 500, mob1, player);
+					startScriptTimer("Mob_1 has despawned", 300000, mob1, player);
 					addSpawn(st, mob1);
 					htmltext = "7-02.htm";
 				}
@@ -327,10 +306,10 @@ public abstract class AbstractSagaQuest extends Quest
 					st.set("Mob_2", String.valueOf(mob2.getObjectId()));
 					st.set("Quest0", "1");
 					st.set("Quest1", "45");
-					startQuestTimer("Mob_3 Timer 1", 500, mob3, player, true);
-					startQuestTimer("Mob_3 has despawned", 59000, mob3, player);
-					startQuestTimer("Mob_2 Timer 1", 500, mob2, player);
-					startQuestTimer("Mob_2 has despawned", 60000, mob2, player);
+					startScriptTimer("Mob_3 Timer 1", 500, mob3, player, true);
+					startScriptTimer("Mob_3 has despawned", 59000, mob3, player);
+					startScriptTimer("Mob_2 Timer 1", 500, mob2, player);
+					startScriptTimer("Mob_2 has despawned", 60000, mob2, player);
 					htmltext = "10-02.htm";
 				}
 				else if (st.getInt("Quest1") == 45)
@@ -357,24 +336,40 @@ public abstract class AbstractSagaQuest extends Quest
 				htmltext = "11-03.htm";
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState st = getQuestState(player, false);
+		if (st == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "Mob_1 Timer 1":
 			{
 				autoChat(npc, _text[0].replace("PLAYERNAME", player.getName()));
-				return null;
+				return;
 			}
 			case "Mob_1 has despawned":
 			{
 				autoChat(npc, _text[1].replace("PLAYERNAME", player.getName()));
 				st.set("spawned", "0");
 				deleteSpawn(npc);
-				return null;
+				return;
 			}
 			case "Archon Hellisha has despawned":
 			{
 				autoChat(npc, _text[6].replace("PLAYERNAME", player.getName()));
 				st.set("spawned", "0");
 				deleteSpawn(npc);
-				return null;
+				return;
 			}
 			case "Mob_3 Timer 1":
 			{
@@ -385,40 +380,40 @@ public abstract class AbstractSagaQuest extends Quest
 					npc.getAI().setIntentionAttack(mob2);
 					mob2.getAI().setIntentionAttack(npc);
 					autoChat(npc, _text[14].replace("PLAYERNAME", player.getName()));
-					cancelQuestTimer("Mob_3 Timer 1", npc, player);
+					cancelScriptTimer("Mob_3 Timer 1", npc, player);
 				}
 				
-				return null;
+				return;
 			}
 			case "Mob_3 has despawned":
 			{
 				autoChat(npc, _text[15].replace("PLAYERNAME", player.getName()));
 				st.set("Quest0", "2");
 				deleteSpawn(npc);
-				return null;
+				return;
 			}
 			case "Mob_2 Timer 1":
 			{
 				autoChat(npc, _text[7].replace("PLAYERNAME", player.getName()));
-				startQuestTimer("Mob_2 Timer 2", 1500, npc, player);
+				startScriptTimer("Mob_2 Timer 2", 1500, npc, player);
 				if (st.getInt("Quest1") == 45)
 				{
 					st.set("Quest1", "0");
 				}
 				
-				return null;
+				return;
 			}
 			case "Mob_2 Timer 2":
 			{
 				autoChat(npc, _text[8].replace("PLAYERNAME", player.getName()));
-				startQuestTimer("Mob_2 Timer 3", 10000, npc, player);
-				return null;
+				startScriptTimer("Mob_2 Timer 3", 10000, npc, player);
+				return;
 			}
 			case "Mob_2 Timer 3":
 			{
 				if (st.getInt("Quest0") == 0)
 				{
-					startQuestTimer("Mob_2 Timer 3", 13000, npc, player);
+					startScriptTimer("Mob_2 Timer 3", 13000, npc, player);
 					if (getRandomBoolean())
 					{
 						autoChat(npc, _text[9].replace("PLAYERNAME", player.getName()));
@@ -429,7 +424,7 @@ public abstract class AbstractSagaQuest extends Quest
 					}
 				}
 				
-				return null;
+				return;
 			}
 			case "Mob_2 has despawned":
 			{
@@ -452,14 +447,37 @@ public abstract class AbstractSagaQuest extends Quest
 				}
 				else
 				{
-					startQuestTimer("Mob_2 has despawned", 1000, npc, player);
+					startScriptTimer("Mob_2 has despawned", 1000, npc, player);
 				}
 				
-				return null;
+				return;
 			}
 		}
+	}
+	
+	public void registerNPCs()
+	{
+		addStartNpc(_npc[0]);
+		addAttackId(_mob[2]);
+		addAttackId(_mob[1]);
+		addSkillSeeId(_mob[1]);
+		addFirstTalkId(_npc[4]);
+		addTalkId(_npc);
+		addKillId(_mob);
+		final int[] questItemIds = _items.clone();
+		questItemIds[0] = 0;
+		questItemIds[2] = 0; // remove Ice Crystal and Divine Stone of Wisdom
+		registerQuestItems(questItemIds);
+		for (int archonMinion = 21646; archonMinion < 21652; archonMinion++)
+		{
+			addKillId(archonMinion);
+		}
 		
-		return htmltext;
+		addKillId(ARCHON_HALISHA_NORM);
+		for (int guardianAngel = 27214; guardianAngel < 27217; guardianAngel++)
+		{
+			addKillId(guardianAngel);
+		}
 	}
 	
 	@Override
@@ -483,7 +501,7 @@ public abstract class AbstractSagaQuest extends Quest
 				{
 					quest0 = 1;
 					autoChat(npc, _text[17].replace("PLAYERNAME", player.getName()));
-					cancelQuestTimer("Mob_3 has despawned", npc, st2.getPlayer());
+					cancelScriptTimer("Mob_3 has despawned", npc, st2.getPlayer());
 					st.set("Tab", "1");
 					deleteSpawn(npc);
 				}
@@ -493,7 +511,7 @@ public abstract class AbstractSagaQuest extends Quest
 			else if ((npcId == _mob[1]) && (cond == 15) && ((st != st2) || player.isInParty()))
 			{
 				autoChat(npc, _text[5].replace("PLAYERNAME", player.getName()));
-				cancelQuestTimer("Archon Hellisha has despawned", npc, st2.getPlayer());
+				cancelScriptTimer("Archon Hellisha has despawned", npc, st2.getPlayer());
 				st2.set("spawned", "0");
 				deleteSpawn(npc);
 			}
@@ -664,7 +682,7 @@ public abstract class AbstractSagaQuest extends Quest
 						st.setCond(9, true);
 					}
 					
-					cancelQuestTimer("Mob_1 has despawned", npc, st2.getPlayer());
+					cancelScriptTimer("Mob_1 has despawned", npc, st2.getPlayer());
 					st2.set("spawned", "0");
 					deleteSpawn(npc);
 				}
@@ -685,7 +703,7 @@ public abstract class AbstractSagaQuest extends Quest
 						}
 					}
 					
-					cancelQuestTimer("Archon Hellisha has despawned", npc, st2.getPlayer());
+					cancelScriptTimer("Archon Hellisha has despawned", npc, st2.getPlayer());
 					st2.set("spawned", "0");
 					deleteSpawn(npc);
 				}
@@ -696,7 +714,7 @@ public abstract class AbstractSagaQuest extends Quest
 			st = findRightState(npc);
 			if (st != null)
 			{
-				cancelQuestTimer("Mob_1 has despawned", npc, st.getPlayer());
+				cancelScriptTimer("Mob_1 has despawned", npc, st.getPlayer());
 				st.set("spawned", "0");
 				deleteSpawn(npc);
 			}
@@ -706,7 +724,7 @@ public abstract class AbstractSagaQuest extends Quest
 			st = findRightState(npc);
 			if (st != null)
 			{
-				cancelQuestTimer("Archon Hellisha has despawned", npc, st.getPlayer());
+				cancelScriptTimer("Archon Hellisha has despawned", npc, st.getPlayer());
 				st.set("spawned", "0");
 				deleteSpawn(npc);
 			}
@@ -719,7 +737,7 @@ public abstract class AbstractSagaQuest extends Quest
 				st.setCond(18, true);
 				autoChat(npc, _text[13].replace("PLAYERNAME", player.getName()));
 				st.set("Quest0", "0");
-				cancelQuestTimer("Mob_2 has despawned", npc, player);
+				cancelScriptTimer("Mob_2 has despawned", npc, player);
 				deleteSpawn(npc);
 			}
 		}
@@ -747,7 +765,7 @@ public abstract class AbstractSagaQuest extends Quest
 					}
 					
 					autoChat(npc, _text[5].replace("PLAYERNAME", player.getName()));
-					cancelQuestTimer("Archon Hellisha has despawned", npc, st2.getPlayer());
+					cancelScriptTimer("Archon Hellisha has despawned", npc, st2.getPlayer());
 					st2.set("spawned", "0");
 					deleteSpawn(npc);
 				}
@@ -1136,7 +1154,7 @@ public abstract class AbstractSagaQuest extends Quest
 				final Npc archon = addSpawn(_mob[1], xx, yy, zz, -1);
 				addSpawn(st, archon);
 				st.set("spawned", "1");
-				startQuestTimer("Archon Hellisha has despawned", 600000, archon, player);
+				startScriptTimer("Archon Hellisha has despawned", 600000, archon, player);
 				autoChat(archon, _text[13].replace("PLAYERNAME", st.getPlayer().getName()));
 				archon.asAttackable().addDamageHate(st.getPlayer(), 0, 99999);
 				archon.getAI().setIntentionAttack(st.getPlayer());

@@ -34,11 +34,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
- * Dead command channel/party affect scope implementation.
+ * This class handles the effect scope for dead members within a {@code CommandChannel} or {@code Party}.<br>
+ * It determines which entities are affected based on their union status.
  * @author Nik
  */
 public class DeadUnion implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all affected objects based on the dead union scope.<br>
+	 * This method identifies dead players within the same party or command channel.<br>
+	 * It applies a specific action to each valid target found.
+	 * @param creature The {@code Creature} who cast the skill.
+	 * @param target The primary {@code WorldObject} used as the center of the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action A {@code Consumer} to perform on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -110,6 +120,11 @@ public class DeadUnion implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This method identifies how the effect is applied to targets.
+	 * @return The {@code AffectScope} enum value representing the scope type.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

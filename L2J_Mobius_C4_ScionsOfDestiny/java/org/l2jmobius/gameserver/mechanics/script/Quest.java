@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -38,7 +37,6 @@ import java.util.Map.Entry;
 import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.PriorityBlockingQueue;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -89,6 +87,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.PetInventory;
 import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.entity.itemcontainer.PlayerWarehouse;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
+import org.l2jmobius.gameserver.entity.spawns.SpawnGroup;
+import org.l2jmobius.gameserver.entity.spawns.SpawnTemplate;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.interfaces.IPositionable;
 import org.l2jmobius.gameserver.managers.CastleManager;
@@ -152,10 +152,7 @@ import org.l2jmobius.gameserver.mechanics.events.listeners.RunnableEventListener
 import org.l2jmobius.gameserver.mechanics.events.returns.AbstractEventReturn;
 import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
-import org.l2jmobius.gameserver.mechanics.script.timers.IEventTimerCancel;
-import org.l2jmobius.gameserver.mechanics.script.timers.IEventTimerEvent;
-import org.l2jmobius.gameserver.mechanics.script.timers.TimerExecutor;
-import org.l2jmobius.gameserver.mechanics.script.timers.TimerHolder;
+import org.l2jmobius.gameserver.mechanics.script.ScriptTimer.ScriptTimerKey;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.AcquireSkillType;
@@ -175,82 +172,22 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Quest main class.
+ * Main handler for the quest system: loading, execution and progression of all quests.
  * @author Luis Arias, Mobius
  */
-public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String>
+public class Quest
 {
 	public static final Logger LOGGER = Logger.getLogger(Quest.class.getName());
 	
-	private static final String DEFAULT_NO_QUEST_MSG = "<html><body>You are either not on a quest that involves this NPC, or you don't meet this NPC's minimum quest requirements.</body></html>";
+	private static final String DEFAULT_NO_QUEST_MSG = "<html><body>I have no tasks for you right now.</body></html>";
 	private static final String DEFAULT_ALREADY_COMPLETED_MSG = "<html><body>This quest has already been completed.</body></html>";
 	private static final String QUEST_DELETE_FROM_CHAR_QUERY = "DELETE FROM character_quests WHERE charId=? AND name=?";
 	private static final String QUEST_DELETE_FROM_CHAR_QUERY_NON_REPEATABLE_QUERY = "DELETE FROM character_quests WHERE charId=? AND name=? AND var!=?";
 	
-	// Dimensional Diamond Rewards by Class for 2nd class transfer quest (35)
-	protected static final Map<Integer, Integer> DF_REWARD_35 = new HashMap<>();
-	static
-	{
-		DF_REWARD_35.put(1, 61);
-		DF_REWARD_35.put(4, 45);
-		DF_REWARD_35.put(7, 128);
-		DF_REWARD_35.put(11, 168);
-		DF_REWARD_35.put(15, 49);
-		DF_REWARD_35.put(19, 61);
-		DF_REWARD_35.put(22, 128);
-		DF_REWARD_35.put(26, 168);
-		DF_REWARD_35.put(29, 49);
-		DF_REWARD_35.put(32, 61);
-		DF_REWARD_35.put(35, 128);
-		DF_REWARD_35.put(39, 168);
-		DF_REWARD_35.put(42, 49);
-		DF_REWARD_35.put(45, 61);
-		DF_REWARD_35.put(47, 61);
-		DF_REWARD_35.put(50, 49);
-		DF_REWARD_35.put(54, 85);
-		DF_REWARD_35.put(56, 85);
-	}
-	
-	// Dimensional Diamond Rewards by Race for 2nd class transfer quest (37)
-	protected static final Map<Integer, Integer> DF_REWARD_37 = new HashMap<>();
-	static
-	{
-		DF_REWARD_37.put(0, 96);
-		DF_REWARD_37.put(1, 102);
-		DF_REWARD_37.put(2, 98);
-		DF_REWARD_37.put(3, 109);
-		DF_REWARD_37.put(4, 50);
-	}
-	
-	// Dimensional Diamond Rewards by Class for 2nd class transfer quest (39)
-	protected static final Map<Integer, Integer> DF_REWARD_39 = new HashMap<>();
-	static
-	{
-		DF_REWARD_39.put(1, 72);
-		DF_REWARD_39.put(4, 104);
-		DF_REWARD_39.put(7, 96);
-		DF_REWARD_39.put(11, 122);
-		DF_REWARD_39.put(15, 60);
-		DF_REWARD_39.put(19, 72);
-		DF_REWARD_39.put(22, 96);
-		DF_REWARD_39.put(26, 122);
-		DF_REWARD_39.put(29, 45);
-		DF_REWARD_39.put(32, 104);
-		DF_REWARD_39.put(35, 96);
-		DF_REWARD_39.put(39, 122);
-		DF_REWARD_39.put(42, 60);
-		DF_REWARD_39.put(45, 64);
-		DF_REWARD_39.put(47, 72);
-		DF_REWARD_39.put(50, 92);
-		DF_REWARD_39.put(54, 82);
-		DF_REWARD_39.put(56, 23);
-	}
-	
 	private final Map<ListenerRegisterType, Set<Integer>> _registeredIds = new ConcurrentHashMap<>();
 	private final Queue<AbstractEventListener> _listeners = new PriorityBlockingQueue<>();
 	private final Map<Predicate<Player>, String> _startCondition = new LinkedHashMap<>(1);
-	private final Map<String, List<QuestTimer>> _questTimers = new HashMap<>();
-	private TimerExecutor<String> _timerExecutor;
+	private final Map<String, Map<ScriptTimerKey, ScriptTimer>> _scriptTimers = new ConcurrentHashMap<>();
 	
 	private final int _questId;
 	private final String _description;
@@ -259,10 +196,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	public int[] _questItemIds = null;
 	
 	/**
-	 * The Quest object constructor.<br>
-	 * Constructing a quest also calls the {@code init_LoadGlobalData} convenience method.
-	 * @param questId ID of the quest
-	 * @param description client description of the quest
+	 * Creates a new quest with the given id and description.
+	 * @param questId the unique identifier for the quest
+	 * @param description the quest description
 	 */
 	public Quest(int questId, String description)
 	{
@@ -283,53 +219,31 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		onLoad();
 	}
 	
-	@Override
-	public void onTimerEvent(TimerHolder<String> holder)
-	{
-		onTimerEvent(holder.getEvent(), holder.getParams(), holder.getNpc(), holder.getPlayer());
-	}
-	
-	@Override
-	public void onTimerCancel(TimerHolder<String> holder)
-	{
-		onTimerCancel(holder.getEvent(), holder.getParams(), holder.getNpc(), holder.getPlayer());
-	}
-	
+	/**
+	 * Handles a timer of this script with its parameters, by default as a timer without parameters.
+	 * @param event the timer name
+	 * @param params the timer parameters
+	 * @param npc the NPC the timer is bound to
+	 * @param player the player the timer is bound to
+	 */
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		onTimerEvent(event, npc, player);
+	}
+	
+	/**
+	 * Handles a timer of this script that needs no parameters.
+	 * @param event the timer name
+	 * @param npc the NPC the timer is bound to
+	 * @param player the player the timer is bound to
+	 */
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		LOGGER.warning("[" + getClass().getSimpleName() + "]: Timer event arrived at non overriden onTimerEvent method event: " + event + " npc: " + npc + " player: " + player);
 	}
 	
-	public void onTimerCancel(String event, StatSet params, Npc npc, Player player)
-	{
-	}
-	
 	/**
-	 * @return the {@link TimerExecutor} object that manages timers
-	 */
-	public TimerExecutor<String> getTimers()
-	{
-		if (_timerExecutor == null)
-		{
-			synchronized (this)
-			{
-				if (_timerExecutor == null)
-				{
-					_timerExecutor = new TimerExecutor<>(this, this);
-				}
-			}
-		}
-		
-		return _timerExecutor;
-	}
-	
-	public boolean hasTimers()
-	{
-		return _timerExecutor != null;
-	}
-	
-	/**
-	 * Gets the quest ID.
+	 * Retrieves the unique identifier for this quest.
 	 * @return the quest ID
 	 */
 	public int getId()
@@ -338,7 +252,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @return the name of the quest
+	 * Returns the simple class name used to identify the quest type.
+	 * @return the class name
 	 */
 	public String getName()
 	{
@@ -346,7 +261,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @return the client description of the quest
+	 * Retrieves the quest description.
+	 * @return the quest description
 	 */
 	public String getDescription()
 	{
@@ -354,7 +270,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @return Returns the scriptFile.
+	 * Retrieves the file path for this script.
+	 * @return the script file path
 	 */
 	public Path getScriptFile()
 	{
@@ -362,7 +279,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @return the path of the quest script
+	 * Retrieves the internal package path of this class as a directory structure.
+	 * @return the string representation of the class path
 	 */
 	public String getPath()
 	{
@@ -371,8 +289,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Verifies if this is a custom quest.
-	 * @return {@code true} if the quest script is a custom quest, {@code false} otherwise.
+	 * Checks whether this quest is a custom quest.
+	 * @return {@code true} if the quest is custom, {@code false} otherwise
 	 */
 	public boolean isCustomQuest()
 	{
@@ -380,9 +298,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * If a quest is set as custom, it will display it's name in the NPC Quest List.<br>
-	 * Retail quests are unhardcoded to display the name using a client string.
-	 * @param value if {@code true} the quest script will be set as custom quest.
+	 * Sets whether this quest is considered a custom quest.
+	 * @param value the custom status to set
 	 */
 	public void setCustom(boolean value)
 	{
@@ -390,13 +307,17 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @return the NpcStringId of the current quest, used in Quest link bypass
+	 * Retrieves the string identifier for this quest, falling back to a value derived from the quest ID.
+	 * @return the quest string ID
 	 */
 	public int getNpcStringId()
 	{
 		return _questId > 10000 ? _questId - 5000 : _questId;
 	}
 	
+	/**
+	 * Reloads the quest script from the file system, unloading it first.
+	 */
 	public void reload()
 	{
 		unload();
@@ -411,28 +332,25 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		}
 	}
 	
+	/**
+	 * Unloads the quest, removing all active timers and associated data.
+	 */
 	public void unload()
 	{
 		unload(true);
 	}
 	
+	/**
+	 * Unloads the quest, saving state, cancelling timers, and removing registered listeners.
+	 * @param removeFromList set to {@code true} to remove this script from the script manager list
+	 */
 	public void unload(boolean removeFromList)
 	{
 		onSave();
 		
 		// Cancel all pending timers before reloading.
 		// If timers ought to be restarted, the quest can take care of it with its code (example: save global data indicating what timer must be restarted).
-		for (List<QuestTimer> timers : _questTimers.values())
-		{
-			for (QuestTimer timer : timers)
-			{
-				timer.cancel();
-			}
-			
-			timers.clear();
-		}
-		
-		_questTimers.clear();
+		cancelAllScriptTimers();
 		
 		if (removeFromList)
 		{
@@ -441,35 +359,27 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		
 		_listeners.forEach(AbstractEventListener::unregisterMe);
 		_listeners.clear();
-		if (_timerExecutor != null)
-		{
-			_timerExecutor.cancelAllTimers();
-		}
+		cancelAllScriptTimers();
 	}
 	
 	/**
-	 * This method is, by default, called by the constructor of all scripts.<br>
-	 * Children of this class can implement this function in order to define what variables to load and what structures to save them in.<br>
-	 * By default, nothing is loaded.
+	 * Called when the quest script is loaded to initialize necessary data or resources.
 	 */
 	protected void onLoad()
 	{
 	}
 	
 	/**
-	 * The function onSave is, by default, called at shutdown, for all quests, by the ScriptManager.<br>
-	 * Children of this class can implement this function in order to convert their structures<br>
-	 * into <var, value> tuples and make calls to save them to the database, if needed.<br>
-	 * By default, nothing is saved.
+	 * Called when the quest data needs to be saved to handle persistence logic.
 	 */
 	public void onSave()
 	{
 	}
 	
 	/**
-	 * Add a new quest state of this quest to the database.
-	 * @param player the owner of the newly created quest state
-	 * @return the newly created {@link QuestState} object
+	 * Creates a new quest state for the given player initialized with the CREATED status.
+	 * @param player the player who will start the quest
+	 * @return a new quest state instance
 	 */
 	public QuestState newQuestState(Player player)
 	{
@@ -477,13 +387,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get the specified player's {@link QuestState} object for this quest.<br>
-	 * If the player does not have it and initIfNode is {@code true},<br>
-	 * create a new QuestState object and return it, otherwise return {@code null}.
-	 * @param player the player whose QuestState to get
-	 * @param initIfNone if true and the player does not have a QuestState for this quest,<br>
-	 *            create a new QuestState
-	 * @return the QuestState object for this quest or null if it doesn't exist
+	 * Retrieves the current quest state for a player, optionally initializing a new one if none exists.
+	 * @param player the player whose quest state is retrieved
+	 * @param initIfNone whether to initialize a new state if none is found
+	 * @return the quest state, or {@code null} if not initialized
 	 */
 	public QuestState getQuestState(Player player, boolean initIfNone)
 	{
@@ -497,165 +404,364 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a timer to the quest (if it doesn't exist already) and start it.
-	 * @param name the name of the timer (also passed back as "event" in {@link #onEvent(String, Npc, Player)})
-	 * @param time time in ms for when to fire the timer
-	 * @param npc the NPC associated with this timer (can be null)
-	 * @param player the player associated with this timer (can be null)
-	 * @see #startQuestTimer(String, long, Npc, Player, boolean)
+	 * Starts a one-shot script timer that fires the timer event, keeping a running timer with the same name, NPC and player.
+	 * @param name the timer name
+	 * @param time the delay in milliseconds
+	 * @param npc the NPC to bind the timer to, or {@code null}
+	 * @param player the player to bind the timer to, or {@code null}
 	 */
-	public void startQuestTimer(String name, long time, Npc npc, Player player)
+	public void startScriptTimer(String name, long time, Npc npc, Player player)
 	{
-		startQuestTimer(name, time, npc, player, false);
+		startScriptTimer(name, null, time, 0, npc, player);
 	}
 	
 	/**
-	 * Gets the quest timers.
-	 * @return the quest timers
+	 * Starts a script timer that fires the timer event once or at a fixed rate, keeping a running timer with the same name, NPC and player.
+	 * @param name the timer name
+	 * @param time the delay in milliseconds, also the period of a repeating timer
+	 * @param npc the NPC to bind the timer to, or {@code null}
+	 * @param player the player to bind the timer to, or {@code null}
+	 * @param repeating whether the timer fires again after every period
 	 */
-	public Map<String, List<QuestTimer>> getQuestTimers()
+	public void startScriptTimer(String name, long time, Npc npc, Player player, boolean repeating)
 	{
-		return _questTimers;
+		startScriptTimer(name, null, time, repeating ? time : 0, npc, player);
 	}
 	
 	/**
-	 * Add a timer to the quest (if it doesn't exist already) and start it.
-	 * @param name the name of the timer (also passed back as "event" in {@link #onEvent(String, Npc, Player)})
-	 * @param time time in ms for when to fire the timer
-	 * @param npc the NPC associated with this timer (can be null)
-	 * @param player the player associated with this timer (can be null)
-	 * @param repeating indicates whether the timer is repeatable or one-time.<br>
-	 *            If {@code true}, the task is repeated every {@code time} milliseconds until explicitly stopped.
+	 * Starts a script timer that fires the timer event at a fixed rate after a first delay, keeping a running timer with the same name, NPC and player.
+	 * @param name the timer name
+	 * @param delay the delay in milliseconds before the first run
+	 * @param period the period in milliseconds between runs
+	 * @param npc the NPC to bind the timer to, or {@code null}
+	 * @param player the player to bind the timer to, or {@code null}
 	 */
-	public void startQuestTimer(String name, long time, Npc npc, Player player, boolean repeating)
+	public void startScriptTimer(String name, long delay, long period, Npc npc, Player player)
 	{
-		if (name == null)
+		startScriptTimer(name, null, delay, period, npc, player);
+	}
+	
+	/**
+	 * Starts a one-shot script timer with parameters that fires the timer event, keeping a running timer with the same name, NPC and player.
+	 * @param name the timer name
+	 * @param params the parameters passed to the timer event
+	 * @param time the delay in milliseconds
+	 * @param npc the NPC to bind the timer to, or {@code null}
+	 * @param player the player to bind the timer to, or {@code null}
+	 */
+	public void startScriptTimer(String name, StatSet params, long time, Npc npc, Player player)
+	{
+		startScriptTimer(name, params, time, 0, npc, player);
+	}
+	
+	/**
+	 * Starts a one-shot script timer that fires the timer event, keeping a running unbound timer with the same name.
+	 * @param name the timer name
+	 * @param time the delay in milliseconds
+	 */
+	public void startScriptTimer(String name, long time)
+	{
+		startScriptTimer(name, null, time, 0, null, null);
+	}
+	
+	/**
+	 * Starts a one-shot script timer bound to an NPC that fires the timer event, keeping a running timer with the same name and NPC.
+	 * @param name the timer name
+	 * @param time the delay in milliseconds
+	 * @param npc the NPC to bind the timer to
+	 */
+	public void startScriptTimer(String name, long time, Npc npc)
+	{
+		startScriptTimer(name, null, time, 0, npc, null);
+	}
+	
+	/**
+	 * Starts a one-shot script timer bound to a player that fires the timer event, keeping a running timer with the same name and player.
+	 * @param name the timer name
+	 * @param time the delay in milliseconds
+	 * @param player the player to bind the timer to
+	 */
+	public void startScriptTimer(String name, long time, Player player)
+	{
+		startScriptTimer(name, null, time, 0, null, player);
+	}
+	
+	/**
+	 * Starts an unbound script timer that fires the timer event once or at a fixed rate, keeping a running unbound timer with the same name.
+	 * @param name the timer name
+	 * @param time the delay in milliseconds, also the period of a repeating timer
+	 * @param repeating whether the timer fires again after every period
+	 */
+	public void startScriptTimer(String name, long time, boolean repeating)
+	{
+		startScriptTimer(name, null, time, repeating ? time : 0, null, null);
+	}
+	
+	/**
+	 * Starts a script timer bound to an NPC that fires the timer event once or at a fixed rate, keeping a running timer with the same name and NPC.
+	 * @param name the timer name
+	 * @param time the delay in milliseconds, also the period of a repeating timer
+	 * @param npc the NPC to bind the timer to
+	 * @param repeating whether the timer fires again after every period
+	 */
+	public void startScriptTimer(String name, long time, Npc npc, boolean repeating)
+	{
+		startScriptTimer(name, null, time, repeating ? time : 0, npc, null);
+	}
+	
+	/**
+	 * Starts a script timer bound to a player that fires the timer event once or at a fixed rate, keeping a running timer with the same name and player.
+	 * @param name the timer name
+	 * @param time the delay in milliseconds, also the period of a repeating timer
+	 * @param player the player to bind the timer to
+	 * @param repeating whether the timer fires again after every period
+	 */
+	public void startScriptTimer(String name, long time, Player player, boolean repeating)
+	{
+		startScriptTimer(name, null, time, repeating ? time : 0, null, player);
+	}
+	
+	/**
+	 * Starts an unbound one-shot script timer with parameters that fires the timer event, keeping a running unbound timer with the same name.
+	 * @param name the timer name
+	 * @param params the parameters passed to the timer event
+	 * @param time the delay in milliseconds
+	 */
+	public void startScriptTimer(String name, StatSet params, long time)
+	{
+		startScriptTimer(name, params, time, 0, null, null);
+	}
+	
+	/**
+	 * Starts a one-shot script timer with parameters bound to an NPC that fires the timer event, keeping a running timer with the same name and NPC.
+	 * @param name the timer name
+	 * @param params the parameters passed to the timer event
+	 * @param time the delay in milliseconds
+	 * @param npc the NPC to bind the timer to
+	 */
+	public void startScriptTimer(String name, StatSet params, long time, Npc npc)
+	{
+		startScriptTimer(name, params, time, 0, npc, null);
+	}
+	
+	/**
+	 * Starts an unbound script timer that fires the timer event at a fixed rate after a first delay, keeping a running unbound timer with the same name.
+	 * @param name the timer name
+	 * @param delay the delay in milliseconds before the first run
+	 * @param period the period in milliseconds between runs
+	 */
+	public void startScriptTimer(String name, long delay, long period)
+	{
+		startScriptTimer(name, null, delay, period, null, null);
+	}
+	
+	/**
+	 * Starts a script timer bound to an NPC that fires the timer event at a fixed rate after a first delay, keeping a running timer with the same name and NPC.
+	 * @param name the timer name
+	 * @param delay the delay in milliseconds before the first run
+	 * @param period the period in milliseconds between runs
+	 * @param npc the NPC to bind the timer to
+	 */
+	public void startScriptTimer(String name, long delay, long period, Npc npc)
+	{
+		startScriptTimer(name, null, delay, period, npc, null);
+	}
+	
+	/**
+	 * Starts a script timer bound to a player that fires the timer event at a fixed rate after a first delay, keeping a running timer with the same name and player.
+	 * @param name the timer name
+	 * @param delay the delay in milliseconds before the first run
+	 * @param period the period in milliseconds between runs
+	 * @param player the player to bind the timer to
+	 */
+	public void startScriptTimer(String name, long delay, long period, Player player)
+	{
+		startScriptTimer(name, null, delay, period, null, player);
+	}
+	
+	/**
+	 * Starts a script timer, unless a timer with the same name, NPC and player is already running.
+	 * @param name the timer name
+	 * @param params the timer parameters, or {@code null}
+	 * @param delay the delay in milliseconds before the first run
+	 * @param period the period in milliseconds between runs of a repeating timer, or {@code 0} for a one-shot timer
+	 * @param npc the NPC to bind the timer to, or {@code null}
+	 * @param player the player to bind the timer to, or {@code null}
+	 */
+	public void startScriptTimer(String name, StatSet params, long delay, long period, Npc npc, Player player)
+	{
+		_scriptTimers.computeIfAbsent(name, _ -> new ConcurrentHashMap<>()).computeIfAbsent(new ScriptTimerKey(npc, player), _ -> new ScriptTimer(this, name, params, delay, period, npc, player));
+	}
+	
+	/**
+	 * @param name the timer name
+	 * @param npc the NPC, or {@code null}
+	 * @param player the player, or {@code null}
+	 * @return {@code true} when a timer with this name runs for exactly this NPC and player
+	 */
+	public boolean hasScriptTimer(String name, Npc npc, Player player)
+	{
+		final Map<ScriptTimerKey, ScriptTimer> timers = _scriptTimers.get(name);
+		return (timers != null) && timers.containsKey(new ScriptTimerKey(npc, player));
+	}
+	
+	/**
+	 * @param name the timer name
+	 * @return {@code true} when an unbound timer with this name runs
+	 */
+	public boolean hasScriptTimer(String name)
+	{
+		return hasScriptTimer(name, null, null);
+	}
+	
+	/**
+	 * @param name the timer name
+	 * @param npc the NPC
+	 * @return {@code true} when a timer with this name runs for exactly this NPC and no player
+	 */
+	public boolean hasScriptTimer(String name, Npc npc)
+	{
+		return hasScriptTimer(name, npc, null);
+	}
+	
+	/**
+	 * @param name the timer name
+	 * @param player the player
+	 * @return {@code true} when a timer with this name runs for exactly this player and no NPC
+	 */
+	public boolean hasScriptTimer(String name, Player player)
+	{
+		return hasScriptTimer(name, null, player);
+	}
+	
+	/**
+	 * Cancels the timer with this name that runs for exactly this NPC and player.
+	 * @param name the timer name
+	 * @param npc the NPC, or {@code null}
+	 * @param player the player, or {@code null}
+	 */
+	public void cancelScriptTimer(String name, Npc npc, Player player)
+	{
+		final Map<ScriptTimerKey, ScriptTimer> timers = _scriptTimers.get(name);
+		if (timers == null)
 		{
 			return;
 		}
 		
-		synchronized (_questTimers)
+		final ScriptTimer timer = timers.get(new ScriptTimerKey(npc, player));
+		if (timer != null)
 		{
-			_questTimers.computeIfAbsent(name, k -> new CopyOnWriteArrayList<>());
-			
-			// If there exists a timer with this name, allow the timer only if the [npc, player] set is unique nulls act as wildcards.
-			if (getQuestTimer(name, npc, player) == null)
+			timer.cancel();
+		}
+	}
+	
+	/**
+	 * Cancels the unbound timer with this name.
+	 * @param name the timer name
+	 */
+	public void cancelScriptTimer(String name)
+	{
+		cancelScriptTimer(name, null, null);
+	}
+	
+	/**
+	 * Cancels the timer with this name that runs for exactly this NPC and no player.
+	 * @param name the timer name
+	 * @param npc the NPC
+	 */
+	public void cancelScriptTimer(String name, Npc npc)
+	{
+		cancelScriptTimer(name, npc, null);
+	}
+	
+	/**
+	 * Cancels the timer with this name that runs for exactly this player and no NPC.
+	 * @param name the timer name
+	 * @param player the player
+	 */
+	public void cancelScriptTimer(String name, Player player)
+	{
+		cancelScriptTimer(name, null, player);
+	}
+	
+	/**
+	 * Cancels every timer with this name.
+	 * @param name the timer name
+	 */
+	public void cancelScriptTimers(String name)
+	{
+		final Map<ScriptTimerKey, ScriptTimer> timers = _scriptTimers.remove(name);
+		if (timers == null)
+		{
+			return;
+		}
+		
+		for (ScriptTimer timer : timers.values())
+		{
+			timer.cancel();
+		}
+	}
+	
+	/**
+	 * Cancels every timer bound to this NPC.
+	 * @param npc the NPC
+	 */
+	public void cancelScriptTimersOf(Npc npc)
+	{
+		for (Map<ScriptTimerKey, ScriptTimer> timers : _scriptTimers.values())
+		{
+			for (ScriptTimer timer : timers.values())
 			{
-				_questTimers.get(name).add(new QuestTimer(this, name, time, npc, player, repeating));
+				if (timer.getNpc() == npc)
+				{
+					timer.cancel();
+				}
 			}
 		}
 	}
 	
 	/**
-	 * Get a quest timer that matches the provided name and parameters.
-	 * @param name the name of the quest timer to get
-	 * @param npc the NPC associated with the quest timer to get
-	 * @param player the player associated with the quest timer to get
-	 * @return the quest timer that matches the specified parameters or {@code null} if nothing was found
+	 * Cancels every timer of this script.
 	 */
-	public QuestTimer getQuestTimer(String name, Npc npc, Player player)
+	public void cancelAllScriptTimers()
 	{
-		if (name == null)
+		for (Map<ScriptTimerKey, ScriptTimer> timers : _scriptTimers.values())
 		{
-			return null;
-		}
-		
-		final List<QuestTimer> timers = _questTimers.get(name);
-		if ((timers == null) || timers.isEmpty())
-		{
-			return null;
-		}
-		
-		for (QuestTimer timer : timers)
-		{
-			if ((timer != null) && timer.equals(this, name, npc, player))
-			{
-				return timer;
-			}
-		}
-		
-		return null;
-	}
-	
-	/**
-	 * Cancel all quest timers with the specified name.
-	 * @param name the name of the quest timers to cancel
-	 */
-	public void cancelQuestTimers(String name)
-	{
-		if (name == null)
-		{
-			return;
-		}
-		
-		final List<QuestTimer> timers = _questTimers.get(name);
-		if ((timers == null) || timers.isEmpty())
-		{
-			return;
-		}
-		
-		for (QuestTimer timer : timers)
-		{
-			if (timer != null)
+			for (ScriptTimer timer : timers.values())
 			{
 				timer.cancel();
 			}
 		}
 		
-		timers.clear();
+		_scriptTimers.clear();
 	}
 	
 	/**
-	 * Cancel the quest timer that matches the specified name and parameters.
-	 * @param name the name of the quest timer to cancel
-	 * @param npc the NPC associated with the quest timer to cancel
-	 * @param player the player associated with the quest timer to cancel
+	 * @return the running timers of this script by name, each keyed by the NPC and player it is bound to
 	 */
-	public void cancelQuestTimer(String name, Npc npc, Player player)
+	public Map<String, Map<ScriptTimerKey, ScriptTimer>> getScriptTimers()
 	{
-		if (name == null)
-		{
-			return;
-		}
-		
-		final List<QuestTimer> timers = _questTimers.get(name);
-		if ((timers == null) || timers.isEmpty())
-		{
-			return;
-		}
-		
-		for (QuestTimer timer : timers)
-		{
-			if ((timer != null) && timer.equals(this, name, npc, player))
-			{
-				timer.cancel();
-			}
-		}
+		return _scriptTimers;
 	}
 	
 	/**
-	 * Remove a quest timer from the list of all timers.<br>
-	 * Note: does not stop the timer itself!
-	 * @param timer the {@link QuestState} object to remove
+	 * Removes a finished or cancelled timer from this script.
+	 * @param timer the timer
 	 */
-	public void removeQuestTimer(QuestTimer timer)
+	public void removeScriptTimer(ScriptTimer timer)
 	{
-		if (timer == null)
-		{
-			return;
-		}
-		
-		final List<QuestTimer> timers = _questTimers.get(timer.toString());
+		final Map<ScriptTimerKey, ScriptTimer> timers = _scriptTimers.get(timer.getName());
 		if (timers != null)
 		{
-			timers.remove(timer);
+			timers.remove(timer.getKey(), timer);
 		}
 	}
 	
 	// These are methods to call within the core to call the quest events.
 	
 	/**
-	 * @param npc the teleport NPC
+	 * Notifies the system that an NPC has teleported, logging any exception.
+	 * @param npc the NPC that teleported
 	 */
 	public void notifyTeleport(Npc npc)
 	{
@@ -670,9 +776,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param event
-	 * @param npc
-	 * @param player
+	 * Triggers a script event for an NPC and player, disabling simulated talking before execution.
+	 * @param event the name of the event to trigger
+	 * @param npc the involved NPC
+	 * @param player the interacting player
 	 */
 	public void notifyEvent(String event, Npc npc, Player player)
 	{
@@ -691,8 +798,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npc
-	 * @param player
+	 * Handles a player talking to an NPC, displaying start conditions or default dialogue as appropriate.
+	 * @param npc the NPC being interacted with
+	 * @param player the player initiating the conversation
 	 */
 	public void notifyTalk(Npc npc, Player player)
 	{
@@ -720,10 +828,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Override the default NPC dialogs when a quest defines this for the given NPC.<br>
-	 * Note: If the default html for this npc needs to be shown, onFirstTalk should call npc.showChatWindow(player) and then return null.
-	 * @param npc the NPC whose dialogs to override
-	 * @param player the player talking to the NPC
+	 * Triggers the first interaction between an NPC and player and displays the result.
+	 * @param npc the involved NPC
+	 * @param player the player initiating the conversation
 	 */
 	public void notifyFirstTalk(Npc npc, Player player)
 	{
@@ -742,8 +849,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param item
-	 * @param player
+	 * Notifies the player of an interaction with an item and displays the result.
+	 * @param item the item being interacted with
+	 * @param player the player who initiated the interaction
 	 */
 	public void notifyItemTalk(Item item, Player player)
 	{
@@ -762,9 +870,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param item
-	 * @param player
-	 * @return
+	 * Handles dialogue triggered when a player interacts with an item.
+	 * @param item the item being interacted with
+	 * @param player the player who initiated the interaction
+	 * @return the dialogue text, or {@code null} if none exists
 	 */
 	public String onItemTalk(Item item, Player player)
 	{
@@ -772,10 +881,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param eventName - name of event
-	 * @param sender - NPC, who sent event
-	 * @param receiver - NPC, who received event
-	 * @param reference - WorldObject to pass, if needed
+	 * Notifies the script that an event has been received, logging any exception.
+	 * @param eventName the name of the event being triggered
+	 * @param sender the NPC that sent the event
+	 * @param receiver the NPC that received the event
+	 * @param reference a world object associated with the event
 	 */
 	public void notifyEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -790,7 +900,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npc
+	 * Notifies the system that an NPC has finished moving, logging any exception.
+	 * @param npc the NPC that completed its movement
 	 */
 	public void notifyMoveFinished(Npc npc)
 	{
@@ -805,7 +916,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npc
+	 * Notifies the system that an NPC has arrived at a specific node, logging any exception.
+	 * @param npc the NPC that reached the destination
 	 */
 	public void notifyNodeArrived(Npc npc)
 	{
@@ -820,7 +932,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npc
+	 * Notifies the system that an NPC has finished its route, logging any exception.
+	 * @param npc the NPC that completed the route
 	 */
 	public void notifyRouteFinished(Npc npc)
 	{
@@ -835,9 +948,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npc
-	 * @param player
-	 * @return {@code true} if player can see this npc, {@code false} otherwise.
+	 * Notifies the script that a player can see an NPC, returning {@code false} on exception.
+	 * @param npc the NPC being seen
+	 * @param player the player who can see the NPC
+	 * @return {@code true} if the script logic succeeds, otherwise {@code false}
 	 */
 	public boolean notifyOnCanSeeMe(Npc npc, Player player)
 	{
@@ -856,25 +970,23 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// These are methods that java calls to invoke scripts.
 	
 	/**
-	 * This function is called in place of {@link #onAttack(Npc, Player, int, boolean, Skill)} if the former is not implemented.<br>
-	 * If a script contains both onAttack(..) implementations, then this method will never be called unless the script's {@link #onAttack(Npc, Player, int, boolean, Skill)} explicitly calls this method.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC that got attacked the NPC.
-	 * @param attacker this parameter contains a reference to the exact instance of the player who attacked.
-	 * @param damage this parameter represents the total damage that this attack has inflicted to the NPC.
-	 * @param isSummon this parameter if it's {@code false} it denotes that the attacker was indeed the player, else it specifies that the damage was actually dealt by the player's pet.
+	 * Handles the logic when an NPC is attacked by a player.
+	 * @param npc the target NPC being attacked
+	 * @param attacker the player performing the attack
+	 * @param damage the amount of damage dealt
+	 * @param isSummon whether the attack is a summon action
 	 */
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a player attacks an NPC that is registered for the quest.<br>
-	 * If is not overridden by a subclass, then default to the returned value of the simpler (and older) {@link #onAttack(Npc, Player, int, boolean)} override.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC that got attacked.
-	 * @param attacker this parameter contains a reference to the exact instance of the player who attacked the NPC.
-	 * @param damage this parameter represents the total damage that this attack has inflicted to the NPC.
-	 * @param isSummon this parameter if it's {@code false} it denotes that the attacker was indeed the player, else it specifies that the damage was actually dealt by the player's summon
-	 * @param skill parameter is the skill that player used to attack NPC.
+	 * Handles the logic when an NPC is attacked by a player using a skill.
+	 * @param npc the target NPC being attacked
+	 * @param attacker the player performing the attack
+	 * @param damage the amount of damage dealt
+	 * @param isSummon whether the attack comes from a summon
+	 * @param skill the skill used to perform the attack
 	 */
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -882,11 +994,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * This function is called whenever an <b>exact instance</b> of a character who was previously registered for this event dies.<br>
-	 * The registration for {@link #onDeath(Creature, Creature, QuestState)} events <b>is not</b> done via the quest itself, but it is instead handled by the QuestState of a particular player.
-	 * @param killer this parameter contains a reference to the exact instance of the NPC that <b>killed</b> the character.
-	 * @param victim this parameter contains a reference to the exact instance of the character that got killed.
-	 * @param qs this parameter contains a reference to the QuestState of whomever was interested (waiting) for this kill.
+	 * Handles the death event by triggering an event with the killer and the quest state player.
+	 * @param killer the creature that caused the death
+	 * @param victim the creature that was killed
+	 * @param qs the current quest state
 	 */
 	public void onDeath(Creature killer, Creature victim, QuestState qs)
 	{
@@ -894,24 +1005,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * This function is called whenever a player clicks on a link in a quest dialog and whenever a timer fires.<br>
-	 * If the player has a quest state, use it as parameter in the next call, otherwise return null.
-	 * @param event this parameter contains a string identifier for the event.<br>
-	 *            Generally, this string is passed directly via the link.<br>
-	 *            For example:<br>
-	 *            <code>
-	 *            &lt;a action="bypass -h Script 626_ADarkTwilight 31517-01.htm"&gt;hello&lt;/a&gt;
-	 *            </code><br>
-	 *            The above link sets the event variable to "31517-01.htm" for the quest 626_ADarkTwilight.<br>
-	 *            In the case of timers, this will be the name of the timer.<br>
-	 *            This parameter serves as a sort of identifier.
-	 * @param npc this parameter contains a reference to the instance of NPC associated with this event.<br>
-	 *            This may be the NPC registered in a timer, or the NPC with whom a player is speaking, etc.<br>
-	 *            This parameter may be {@code null} in certain circumstances.
-	 * @param player this parameter contains a reference to the player participating in this function.<br>
-	 *            It may be the player speaking to the NPC, or the player who caused a timer to start (and owns that timer).<br>
-	 *            This parameter may be {@code null} in certain circumstances.
-	 * @return the text returned by the event (may be {@code null}, a filename or just text)
+	 * Handles a specific event triggered by an NPC and player.
+	 * @param event the name of the event to handle
+	 * @param npc the involved NPC
+	 * @param player the involved player
+	 * @return {@code null}
 	 */
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -919,20 +1017,68 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * This function is called whenever a player kills a NPC that is registered for the quest.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC that got killed.
-	 * @param killer this parameter contains a reference to the exact instance of the player who killed the NPC.
-	 * @param isSummon this parameter if it's {@code false} it denotes that the attacker was indeed the player, else it specifies that the killer was the player's pet.
+	 * Called when an NPC is killed.
+	 * @param npc the NPC that was killed
+	 * @param killer the player who performed the kill
+	 * @param isSummon whether the kill was from a summon
 	 */
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a player clicks to the "Script" link of an NPC that is registered for the quest.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC that the player is talking with.
-	 * @param talker this parameter contains a reference to the exact instance of the player who is talking to the NPC.
-	 * @return the text returned by the event (may be {@code null}, a filename or just text)
+	 * Called when a spawn is activated.
+	 * @param template the spawn template containing the new spawn data
+	 */
+	
+	public void onSpawnActivate(SpawnTemplate template)
+	{
+	}
+	
+	/**
+	 * Called when a spawn is deactivated.
+	 * @param template the spawn template that was deactivated
+	 */
+	public void onSpawnDeactivate(SpawnTemplate template)
+	{
+	}
+	
+	/**
+	 * Called when an NPC is spawned.
+	 * @param template the spawn template used to create the NPC
+	 * @param group the spawn group the NPC belongs to
+	 * @param npc the newly created NPC
+	 */
+	public void onSpawnNpc(SpawnTemplate template, SpawnGroup group, Npc npc)
+	{
+	}
+	
+	/**
+	 * Called when an NPC is spawned or despawned.
+	 * @param template the spawn template used for the spawn
+	 * @param group the spawn group containing the NPC
+	 * @param npc the NPC being spawned or despawned
+	 */
+	public void onSpawnDespawnNpc(SpawnTemplate template, SpawnGroup group, Npc npc)
+	{
+	}
+	
+	/**
+	 * Called when a template-spawned NPC dies.
+	 * @param template the spawn template used to create the NPC
+	 * @param group the spawn group the NPC belonged to
+	 * @param npc the NPC that died
+	 * @param killer the creature that killed the NPC
+	 */
+	public void onSpawnNpcDeath(SpawnTemplate template, SpawnGroup group, Npc npc, Creature killer)
+	{
+	}
+	
+	/**
+	 * Handles the interaction when a player talks to an NPC.
+	 * @param npc the NPC being interacted with
+	 * @param talker the player who initiated the conversation
+	 * @return the response, or {@code null}
 	 */
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -940,21 +1086,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * This function is called whenever a player talks to an NPC that is registered for the quest.<br>
-	 * That is, it is triggered from the very first click on the NPC, not via another dialog.<br>
-	 * <b>Note 1:</b><br>
-	 * Each NPC can be registered to at most one quest for triggering this function.<br>
-	 * In other words, the same one NPC cannot respond to an "onFirstTalk" request from two different quests.<br>
-	 * Attempting to register an NPC in two different quests for this function will result in one of the two registration being ignored.<br>
-	 * <b>Note 2:</b><br>
-	 * Since a Quest link isn't clicked in order to reach this, a quest state can be invalid within this function.<br>
-	 * The coder of the script may need to create a new quest state (if necessary).<br>
-	 * <b>Note 3:</b><br>
-	 * The returned value of onFirstTalk replaces the default HTML that would have otherwise been loaded from a sub-folder of DatapackRoot/game/data/html/.<br>
-	 * If you wish to show the default HTML, within onFirstTalk do npc.showChatWindow(player) and then return ""
-	 * @param npc this parameter contains a reference to the exact instance of the NPC that the player is talking with.
-	 * @param player this parameter contains a reference to the exact instance of the player who is talking to the NPC.
-	 * @return the text returned by the event (may be {@code null}, a filename or just text)
+	 * Handles the logic when a player talks to an NPC for the first time.
+	 * @param npc the NPC being interacted with
+	 * @param player the player who initiated the conversation
+	 * @return the dialogue or response, or {@code null}
 	 */
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -962,160 +1097,156 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param item
-	 * @param player
-	 * @param event
+	 * Handles an event triggered by a specific item interacting with a player.
+	 * @param item the item that triggered the event
+	 * @param player the player who interacted with the item
+	 * @param event the name of the specific event to handle
 	 */
 	public void onItemEvent(Item item, Player player, String event)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a player request a skill list.<br>
-	 * @param npc this parameter contains a reference to the exact instance of the NPC that the player requested the skill list.
-	 * @param player this parameter contains a reference to the exact instance of the player who requested the skill list.
+	 * Called when an NPC acquires a list of skills for a player.
+	 * @param npc the NPC acquiring the skills
+	 * @param player the player interacting with the NPC
 	 */
 	public void onAcquireSkillList(Npc npc, Player player)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a player request a skill info.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC that the player requested the skill info.
-	 * @param player this parameter contains a reference to the exact instance of the player who requested the skill info.
-	 * @param skill this parameter contains a reference to the skill that the player requested its info.
+	 * Called when a player acquires information about a skill from an NPC.
+	 * @param npc the involved NPC
+	 * @param player the player acquiring the skill info
+	 * @param skill the skill being processed
 	 */
 	public void onAcquireSkillInfo(Npc npc, Player player, Skill skill)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a player acquire a skill.<br>
-	 * @param npc this parameter contains a reference to the exact instance of the NPC that the player requested the skill.
-	 * @param player this parameter contains a reference to the exact instance of the player who requested the skill.
-	 * @param skill this parameter contains a reference to the skill that the player requested.
-	 * @param type the skill learn type
+	 * Handles the logic when a player acquires a skill from an NPC.
+	 * @param npc the NPC that provides the skill
+	 * @param player the player who receives the skill
+	 * @param skill the skill being acquired
+	 * @param type the acquire skill type defining how the skill is obtained
 	 */
 	public void onAcquireSkill(Npc npc, Player player, Skill skill, AcquireSkillType type)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a player casts a skill near a registered NPC (1000 distance).<br>
-	 * <b>Note:</b><br>
-	 * If a skill does damage, both onSkillSee(..) and onAttack(..) will be triggered for the damaged NPC!<br>
-	 * However, only onSkillSee(..) will be triggered if the skill does no damage,<br>
-	 * or if it damages an NPC who has no onAttack(..) registration while near another NPC who has an onSkillSee registration.<br>
-	 * @param npc the NPC that saw the skill
-	 * @param caster the player who cast the skill
-	 * @param skill the actual skill that was used
-	 * @param targets a collection of all objects (can be any type of object, including mobs and players) that were affected by the skill
-	 * @param isSummon if {@code true}, the skill was actually cast by the player's summon, not the player himself
+	 * Handles the logic when an NPC casts a skill that is seen.
+	 * @param npc the NPC casting the skill
+	 * @param caster the player who initiated the action
+	 * @param skill the skill being used
+	 * @param targets the world objects targeted by the skill
+	 * @param isSummon whether the skill is a summon
 	 */
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
 	}
 	
 	/**
-	 * This function is called whenever an NPC finishes casting a skill.
-	 * @param npc the NPC that casted the skill.
-	 * @param player the player who is the target of the skill. Can be {@code null}.
-	 * @param skill the actual skill that was used by the NPC.
+	 * Called when a spell has finished executing.
+	 * @param npc the NPC who cast the spell
+	 * @param player the player who was targeted by the spell
+	 * @param skill the skill representing the spell used
 	 */
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a trap action is performed.
-	 * @param trap this parameter contains a reference to the exact instance of the trap that was activated.
-	 * @param trigger this parameter contains a reference to the exact instance of the character that triggered the action.
-	 * @param action this parameter contains a reference to the action that was triggered.
+	 * Handles the logic for a specific trap action when a creature interacts with a trap.
+	 * @param trap the trap that was triggered
+	 * @param trigger the creature that activated the trap
+	 * @param action the trap action being performed
 	 */
 	public void onTrapAction(Trap trap, Creature trigger, TrapAction action)
 	{
 	}
 	
 	/**
-	 * This function is called whenever an NPC spawns or re-spawns and passes a reference to the newly (re)spawned NPC.<br>
-	 * Currently the only function that has no reference to a player.<br>
-	 * It is useful for initializations, starting quest timers, displaying chat (NpcSay), and more.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC who just (re)spawned.
+	 * Called when an NPC spawns.
+	 * @param npc the NPC that spawned
 	 */
 	public void onSpawn(Npc npc)
 	{
 	}
 	
 	/**
-	 * This function is called whenever an NPC is teleport.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC who just teleport.
+	 * Called when an NPC teleports.
+	 * @param npc the NPC that teleported
 	 */
 	protected void onTeleport(Npc npc)
 	{
 	}
 	
 	/**
-	 * This function is called whenever an NPC is called by another NPC in the same faction.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC who is being asked for help.
-	 * @param caller this parameter contains a reference to the exact instance of the NPC who is asking for help.
-	 * @param attacker this parameter contains a reference to the exact instance of the player who attacked.
-	 * @param isSummon this parameter if it's {@code false} it denotes that the attacker was indeed the player, else it specifies that the attacker was the player's summon.
+	 * Called when an NPC receives a faction call.
+	 * @param npc the NPC receiving the call
+	 * @param caller the NPC initiating the call
+	 * @param attacker the attacking player, if any
+	 * @param isSummon whether triggered by a summon
 	 */
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isSummon)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a player enters an NPC aggression range.
-	 * @param npc this parameter contains a reference to the exact instance of the NPC whose aggression range is being transgressed.
-	 * @param player this parameter contains a reference to the exact instance of the player who is entering the NPC's aggression range.
-	 * @param isSummon this parameter if it's {@code false} it denotes that the character that entered the aggression range was indeed the player, else it specifies that the character was the player's summon.
+	 * Called when a player enters an NPC aggro range.
+	 * @param npc the NPC whose aggro range was entered
+	 * @param player the player who entered
+	 * @param isSummon whether the entity is a summon
 	 */
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
 	}
 	
 	/**
-	 * This function is called whenever an NPC "sees" a creature.
-	 * @param npc the NPC who sees the creature
-	 * @param creature the creature seen by the NPC
+	 * Called when an NPC sees a creature.
+	 * @param npc the observing NPC
+	 * @param creature the spotted creature
 	 */
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a player enters the game.
-	 * @param player this parameter contains a reference to the exact instance of the player who is entering to the world.
+	 * Called when a player enters the world.
+	 * @param player the player who entered
 	 */
 	public void onEnterWorld(Player player)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a character enters a registered zone.
-	 * @param creature this parameter contains a reference to the exact instance of the character who is entering the zone.
-	 * @param zone this parameter contains a reference to the zone.
+	 * Called when a creature enters a zone.
+	 * @param creature the creature that entered
+	 * @param zone the entered zone type
 	 */
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a character exits a registered zone.
-	 * @param creature this parameter contains a reference to the exact instance of the character who is exiting the zone.
-	 * @param zone this parameter contains a reference to the zone.
+	 * Called when a creature leaves a zone.
+	 * @param creature the creature that exited
+	 * @param zone the exited zone type
 	 */
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
 	}
 	
 	/**
-	 * @param eventName - name of event
-	 * @param sender - NPC, who sent event
-	 * @param receiver - NPC, who received event
-	 * @param reference - WorldObject to pass, if needed
-	 * @return
+	 * Handles an event received by the quest script.
+	 * @param eventName the name of the event
+	 * @param sender the NPC that sent the event
+	 * @param receiver the NPC that received the event
+	 * @param reference the world object associated with the event
+	 * @return {@code null}
 	 */
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -1123,34 +1254,35 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * This function is called whenever a NPC finishes moving
-	 * @param npc registered NPC
+	 * Called when an NPC finishes moving.
+	 * @param npc the NPC that completed its move
 	 */
 	public void onMoveFinished(Npc npc)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a walker NPC (controlled by WalkingManager) arrive a walking node
-	 * @param npc registered NPC
+	 * Called when an NPC arrives at a node.
+	 * @param npc the NPC that arrived
 	 */
 	public void onNodeArrived(Npc npc)
 	{
 	}
 	
 	/**
-	 * This function is called whenever a walker NPC (controlled by WalkingManager) arrive to last node
-	 * @param npc registered NPC
+	 * Called when an NPC finishes its route.
+	 * @param npc the NPC that completed its route
 	 */
 	public void onRouteFinished(Npc npc)
 	{
 	}
 	
 	/**
-	 * @param mob
-	 * @param player
-	 * @param isSummon
-	 * @return {@code true} if npc can hate the playable, {@code false} otherwise.
+	 * Determines whether a mob should hate a player.
+	 * @param mob the attackable entity feeling hate
+	 * @param player the player causing the hate
+	 * @param isSummon whether the target is a summon
+	 * @return {@code true} by default
 	 */
 	public boolean onNpcHate(Attackable mob, Player player, boolean isSummon)
 	{
@@ -1158,23 +1290,26 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param summon
+	 * Called when a summon is spawned.
+	 * @param summon the summon that spawned
 	 */
 	public void onSummonSpawn(Summon summon)
 	{
 	}
 	
 	/**
-	 * @param summon
+	 * Called when a summon is talked to.
+	 * @param summon the summon being processed
 	 */
 	public void onSummonTalk(Summon summon)
 	{
 	}
 	
 	/**
-	 * @param npc
-	 * @param player
-	 * @return {@code true} if player can see this npc, {@code false} otherwise.
+	 * Checks whether a player can see an NPC.
+	 * @param npc the NPC to check visibility for
+	 * @param player the player attempting to see the NPC
+	 * @return {@code false} by default
 	 */
 	public boolean onCanSeeMe(Npc npc, Player player)
 	{
@@ -1182,10 +1317,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Show an error message to the specified player.
-	 * @param player the player to whom to send the error (must be a GM)
-	 * @param t the {@link Throwable} to get the message/stacktrace from
-	 * @return {@code false}
+	 * Logs a script error and shows the stack trace to the player if a GM.
+	 * @param player the player who triggered the error
+	 * @param t the throwable containing the error details
+	 * @return {@code true} if the error was shown to the player, {@code false} otherwise
 	 */
 	public boolean showError(Player player, Throwable t)
 	{
@@ -1205,10 +1340,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param player the player to whom to show the result
-	 * @param res the message to show to the player
-	 * @return {@code false} if the message was sent, {@code true} otherwise
-	 * @see #showResult(Player, String, Npc)
+	 * Displays a result message to the player.
+	 * @param player the player who will see the message
+	 * @param res the result text to display
+	 * @return {@code true} if the input is invalid and nothing was shown, {@code false} otherwise
 	 */
 	public boolean showResult(Player player, String res)
 	{
@@ -1216,18 +1351,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Show a message to the specified player.<br>
-	 * <u><i>Concept:</i></u><br>
-	 * Three cases are managed according to the value of the {@code res} parameter:<br>
-	 * <ul>
-	 * <li><u>{@code res} ends with ".htm" or ".html":</u> the contents of the specified HTML file are shown in a dialog window</li>
-	 * <li><u>{@code res} starts with "&lt;html&gt;":</u> the contents of the parameter are shown in a dialog window</li>
-	 * <li><u>all other cases :</u> the text contained in the parameter is shown in chat</li>
-	 * </ul>
-	 * @param player the player to whom to show the result
-	 * @param npc npc to show the result for
-	 * @param res the message to show to the player
-	 * @return {@code false} if the message was sent, {@code true} otherwise
+	 * Displays a result as an HTML file, raw HTML, or plain text based on its content.
+	 * @param player the player who will receive the message
+	 * @param res the content to display
+	 * @param npc the associated NPC, if any
+	 * @return {@code true} if the input is invalid and nothing was shown, {@code false} otherwise
 	 */
 	public boolean showResult(Player player, String res, Npc npc)
 	{
@@ -1256,8 +1384,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Loads all quest states and variables for the specified player.
-	 * @param player the player who is entering the world
+	 * Loads a player quests and quest variables from the database, removing invalid data when autodelete is enabled.
+	 * @param player the player whose quest data is loaded
 	 */
 	public static void playerEnter(Player player)
 	{
@@ -1267,7 +1395,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			PreparedStatement ps1 = con.prepareStatement("SELECT name, value FROM character_quests WHERE charId = ? AND var = ?"))
 		{
 			// Get list of quests owned by the player from database.
-			ps1.setInt(1, player.getObjectId());
+			final int objectId = player.getObjectId();
+			ps1.setInt(1, objectId);
 			ps1.setString(2, "<state>");
 			try (ResultSet rs = ps1.executeQuery())
 			{
@@ -1284,7 +1413,7 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 						LOGGER.finer("Unknown quest " + questId + " for " + player);
 						if (GeneralConfig.AUTODELETE_INVALID_QUEST_DATA)
 						{
-							invalidQuestData.setInt(1, player.getObjectId());
+							invalidQuestData.setInt(1, objectId);
 							invalidQuestData.setString(2, questId);
 							invalidQuestData.executeUpdate();
 						}
@@ -1299,7 +1428,7 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			// Get list of quests owned by the player from the DB in order to add variables used in the quest.
 			try (PreparedStatement ps2 = con.prepareStatement("SELECT name, var, value FROM character_quests WHERE charId = ? AND var <> ?"))
 			{
-				ps2.setInt(1, player.getObjectId());
+				ps2.setInt(1, objectId);
 				ps2.setString(2, "<state>");
 				try (ResultSet rs = ps2.executeQuery())
 				{
@@ -1320,7 +1449,7 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 								
 								if (GeneralConfig.AUTODELETE_INVALID_QUEST_DATA)
 								{
-									invalidQuestDataVar.setInt(1, player.getObjectId());
+									invalidQuestDataVar.setInt(1, objectId);
 									invalidQuestDataVar.setString(2, questId);
 									invalidQuestDataVar.setString(3, var);
 									invalidQuestDataVar.executeUpdate();
@@ -1348,10 +1477,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Insert in the database the quest for the player.
-	 * @param qs the {@link QuestState} object whose variable to insert
-	 * @param var the name of the variable
-	 * @param value the value of the variable
+	 * Inserts or updates a quest variable in the database.
+	 * @param qs the quest state holding player information
+	 * @param var the variable name to store
+	 * @param value the value to assign
 	 */
 	public static void createQuestVarInDb(QuestState qs, String var, String value)
 	{
@@ -1372,10 +1501,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Update the value of the variable "var" for the specified quest in database
-	 * @param qs the {@link QuestState} object whose variable to update
-	 * @param var the name of the variable
-	 * @param value the value of the variable
+	 * Updates a quest variable value in the database.
+	 * @param qs the quest state holding the quest information
+	 * @param var the variable name to update
+	 * @param value the new value to assign
 	 */
 	public static void updateQuestVarInDb(QuestState qs, String var, String value)
 	{
@@ -1395,9 +1524,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Delete a variable of player's quest from the database.
-	 * @param qs the {@link QuestState} object whose variable to delete
-	 * @param var the name of the variable to delete
+	 * Deletes a quest variable from the database.
+	 * @param qs the quest state holding player and quest information
+	 * @param var the variable name to delete
 	 */
 	public static void deleteQuestVarInDb(QuestState qs, String var)
 	{
@@ -1416,9 +1545,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Delete from the database all variables and states of the specified quest state.
-	 * @param qs the {@link QuestState} object whose variables to delete
-	 * @param repeatable if {@code false}, the state variable will be preserved, otherwise it will be deleted as well
+	 * Removes a quest from a character database record, handling repeatable and non-repeatable quests.
+	 * @param qs the quest state holding player and quest details
+	 * @param repeatable whether the quest is repeatable
 	 */
 	public static void deleteQuestInDb(QuestState qs, boolean repeatable)
 	{
@@ -1441,8 +1570,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Create a database record for the specified quest state.
-	 * @param qs the {@link QuestState} object whose data to write in the database
+	 * Saves the current quest state to the database.
+	 * @param qs the quest state to save
 	 */
 	public static void createQuestInDb(QuestState qs)
 	{
@@ -1450,8 +1579,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Update a quest state record of the specified quest state in database.
-	 * @param qs the {@link QuestState} object whose data to update in the database
+	 * Updates the quest state in the database.
+	 * @param qs the quest state to update
 	 */
 	public static void updateQuestInDb(QuestState qs)
 	{
@@ -1459,8 +1588,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param player the player whose language settings to use in finding the html of the right language
-	 * @return the default html for when no quest is available: "You are either not on a quest that involves this NPC.."
+	 * Returns the message shown when a player has no active quests, falling back to a default.
+	 * @param player the player used to fetch cached content
+	 * @return the quest notification message
 	 */
 	public static String getNoQuestMsg(Player player)
 	{
@@ -1469,8 +1599,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param player the player whose language settings to use in finding the html of the right language
-	 * @return the default html for when no quest is already completed: "This quest has already been completed."
+	 * Returns the message for a one-time quest already completed.
+	 * @param player the player attempting to access the quest
+	 * @return the completion message
 	 */
 	public static String getAlreadyCompletedMsg(Player player)
 	{
@@ -1479,8 +1610,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add the quest to the NPC's startQuest
-	 * @param npcIds the IDs of the NPCs to register
+	 * Sets the NPC IDs that start this quest.
+	 * @param npcIds the IDs of the starting NPCs
 	 */
 	public void addStartNpc(int... npcIds)
 	{
@@ -1488,8 +1619,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add the quest to the NPC's startQuest
-	 * @param npcIds the IDs of the NPCs to register
+	 * Sets the NPC IDs that start this quest.
+	 * @param npcIds the IDs of the starting NPCs
 	 */
 	public void addStartNpc(Collection<Integer> npcIds)
 	{
@@ -1497,7 +1628,7 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add the quest to the NPC's first-talk (default action dialog).
+	 * Registers NPC IDs for the first talk event.
 	 * @param npcIds the IDs of the NPCs to register
 	 */
 	public void addFirstTalkId(int... npcIds)
@@ -1506,7 +1637,7 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add the quest to the NPC's first-talk (default action dialog).
+	 * Registers NPC IDs for the first talk event.
 	 * @param npcIds the IDs of the NPCs to register
 	 */
 	public void addFirstTalkId(Collection<Integer> npcIds)
@@ -1515,8 +1646,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add the NPC to the AcquireSkill dialog.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger skill acquisition events.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addAcquireSkillId(int... npcIds)
 	{
@@ -1524,8 +1655,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add the NPC to the AcquireSkill dialog.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger skill acquisition events.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addAcquireSkillId(Collection<Integer> npcIds)
 	{
@@ -1533,26 +1664,26 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add the Item to the notify when player speaks with it.
-	 * @param itemIds the IDs of the Item to register
+	 * Registers item IDs that bypass standard event logic.
+	 * @param itemIds the IDs of the items to bypass
 	 */
 	public void addItemBypassEventId(int... itemIds)
 	{
-		setItemBypassEvenId(event -> onItemEvent(event.getItem(), event.getPlayer(), event.getEvent()), itemIds);
+		setItemBypassEventId(event -> onItemEvent(event.getItem(), event.getPlayer(), event.getEvent()), itemIds);
 	}
 	
 	/**
-	 * Add the Item to the notify when player speaks with it.
-	 * @param itemIds the IDs of the Item to register
+	 * Registers item IDs that bypass standard event logic.
+	 * @param itemIds the IDs of the items to bypass
 	 */
 	public void addItemBypassEventId(Collection<Integer> itemIds)
 	{
-		setItemBypassEvenId(event -> onItemEvent(event.getItem(), event.getPlayer(), event.getEvent()), itemIds);
+		setItemBypassEventId(event -> onItemEvent(event.getItem(), event.getPlayer(), event.getEvent()), itemIds);
 	}
 	
 	/**
-	 * Add the Item to the notify when player speaks with it.
-	 * @param itemIds the IDs of the Item to register
+	 * Registers item IDs that trigger an item talk event.
+	 * @param itemIds the IDs of the items
 	 */
 	public void addItemTalkId(int... itemIds)
 	{
@@ -1560,8 +1691,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add the Item to the notify when player speaks with it.
-	 * @param itemIds the IDs of the Item to register
+	 * Registers item IDs that trigger an item talk event.
+	 * @param itemIds the IDs of the items
 	 */
 	public void addItemTalkId(Collection<Integer> itemIds)
 	{
@@ -1569,8 +1700,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed mob will respond to for attack events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the attack event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addAttackId(int... npcIds)
 	{
@@ -1578,8 +1709,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed mob will respond to for attack events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the attack event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addAttackId(Collection<Integer> npcIds)
 	{
@@ -1587,8 +1718,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed mob will respond to for kill events.
-	 * @param npcIds
+	 * Registers NPC IDs to trigger the kill event and update the player log.
+	 * @param npcIds the IDs of the NPCs to include
 	 */
 	public void addKillId(int... npcIds)
 	{
@@ -1596,8 +1727,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest event to the collection of NPC IDs that will respond to for on kill events.
-	 * @param npcIds the collection of NPC IDs
+	 * Registers NPC IDs to trigger the kill event and update the player log.
+	 * @param npcIds the IDs of the NPCs to track
 	 */
 	public void addKillId(Collection<Integer> npcIds)
 	{
@@ -1605,22 +1736,26 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for Talk Events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs for the talk event.
+	 * @param npcIds the IDs to add
 	 */
 	public void addTalkId(int... npcIds)
 	{
 		setNpcTalkId(npcIds);
 	}
 	
+	/**
+	 * Registers NPC IDs for the talk event.
+	 * @param npcIds the IDs to add
+	 */
 	public void addTalkId(Collection<Integer> npcIds)
 	{
 		setNpcTalkId(npcIds);
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for Teleport Events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger a teleport event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addTeleportId(int... npcIds)
 	{
@@ -1628,8 +1763,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for Teleport Events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger a teleport event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addTeleportId(Collection<Integer> npcIds)
 	{
@@ -1637,8 +1772,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for spawn events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the spawn event.
+	 * @param npcIds the IDs to add
 	 */
 	public void addSpawnId(int... npcIds)
 	{
@@ -1646,8 +1781,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for spawn events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the spawn event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSpawnId(Collection<Integer> npcIds)
 	{
@@ -1655,8 +1790,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for skill see events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the skill see event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSkillSeeId(int... npcIds)
 	{
@@ -1664,8 +1799,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for skill see events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the skill see event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSkillSeeId(Collection<Integer> npcIds)
 	{
@@ -1673,7 +1808,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the spell finished event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSpellFinishedId(int... npcIds)
 	{
@@ -1681,7 +1817,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the spell finished event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSpellFinishedId(Collection<Integer> npcIds)
 	{
@@ -1689,7 +1826,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger a trap action.
+	 * @param npcIds the IDs to apply this action to
 	 */
 	public void addTrapActionId(int... npcIds)
 	{
@@ -1697,7 +1835,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger a trap action.
+	 * @param npcIds the IDs to apply this action to
 	 */
 	public void addTrapActionId(Collection<Integer> npcIds)
 	{
@@ -1705,26 +1844,26 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for faction call events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger faction calls.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addFactionCallId(int... npcIds)
 	{
-		setAttackableFactionIdId(event -> onFactionCall(event.getNpc(), event.getCaller(), event.getAttacker(), event.isSummon()), npcIds);
+		setAttackableFactionCallId(event -> onFactionCall(event.getNpc(), event.getCaller(), event.getAttacker(), event.isSummon()), npcIds);
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for faction call events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger faction calls.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addFactionCallId(Collection<Integer> npcIds)
 	{
-		setAttackableFactionIdId(event -> onFactionCall(event.getNpc(), event.getCaller(), event.getAttacker(), event.isSummon()), npcIds);
+		setAttackableFactionCallId(event -> onFactionCall(event.getNpc(), event.getCaller(), event.getAttacker(), event.isSummon()), npcIds);
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for character see events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger an aggro range entry event.
+	 * @param npcIds the IDs of the NPCs to monitor
 	 */
 	public void addAggroRangeEnterId(int... npcIds)
 	{
@@ -1732,8 +1871,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add this quest to the list of quests that the passed npc will respond to for character see events.
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger an aggro range entry event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addAggroRangeEnterId(Collection<Integer> npcIds)
 	{
@@ -1741,7 +1880,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the creature see event.
+	 * @param npcIds the IDs of the NPCs to track
 	 */
 	public void addCreatureSeeId(int... npcIds)
 	{
@@ -1749,7 +1889,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the creature see event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addCreatureSeeId(Collection<Integer> npcIds)
 	{
@@ -1757,8 +1898,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onEnterZone trigger for zone
-	 * @param zoneId the ID of the zone to register
+	 * Registers a zone ID that triggers the creature enter zone event.
+	 * @param zoneId the ID of the zone to monitor
 	 */
 	public void addEnterZoneId(int zoneId)
 	{
@@ -1766,8 +1907,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onEnterZone trigger for zones
-	 * @param zoneIds the IDs of the zones to register
+	 * Registers zone IDs that trigger the enter zone event.
+	 * @param zoneIds the IDs of the zones
 	 */
 	public void addEnterZoneId(int... zoneIds)
 	{
@@ -1775,8 +1916,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onEnterZone trigger for zones
-	 * @param zoneIds the IDs of the zones to register
+	 * Registers zone IDs that trigger the enter zone event.
+	 * @param zoneIds the IDs of the zones
 	 */
 	public void addEnterZoneId(Collection<Integer> zoneIds)
 	{
@@ -1784,8 +1925,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onExitZone trigger for zone
-	 * @param zoneId the ID of the zone to register
+	 * Registers a zone ID that triggers the exit zone event.
+	 * @param zoneId the ID of the zone to monitor
 	 */
 	public void addExitZoneId(int zoneId)
 	{
@@ -1793,8 +1934,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onExitZone trigger for zones
-	 * @param zoneIds the IDs of the zones to register
+	 * Registers zone IDs that trigger the exit zone event.
+	 * @param zoneIds the IDs of the zones
 	 */
 	public void addExitZoneId(int... zoneIds)
 	{
@@ -1802,8 +1943,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onExitZone trigger for zones
-	 * @param zoneIds the IDs of the zones to register
+	 * Registers zone IDs that trigger the exit zone event.
+	 * @param zoneIds the IDs of the zones
 	 */
 	public void addExitZoneId(Collection<Integer> zoneIds)
 	{
@@ -1811,8 +1952,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onEventReceived trigger for NPC
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that receive event notifications.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addEventReceivedId(int... npcIds)
 	{
@@ -1820,8 +1961,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onEventReceived trigger for NPC
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that receive event notifications.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addEventReceivedId(Collection<Integer> npcIds)
 	{
@@ -1829,8 +1970,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onMoveFinished trigger for NPC
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the move finished event.
+	 * @param npcIds the IDs of the NPCs to monitor
 	 */
 	public void addMoveFinishedId(int... npcIds)
 	{
@@ -1838,8 +1979,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onMoveFinished trigger for NPC
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the move finished event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addMoveFinishedId(Collection<Integer> npcIds)
 	{
@@ -1847,8 +1988,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onNodeArrived trigger for NPC
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the node arrived event.
+	 * @param npcIds the IDs of the NPCs to monitor
 	 */
 	public void addNodeArrivedId(int... npcIds)
 	{
@@ -1856,8 +1997,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onNodeArrived trigger for NPC
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the node arrived event.
+	 * @param npcIds the IDs of the affected NPCs
 	 */
 	public void addNodeArrivedId(Collection<Integer> npcIds)
 	{
@@ -1865,8 +2006,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onRouteFinished trigger for NPC
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the route finished event.
+	 * @param npcIds the IDs of the NPCs to monitor
 	 */
 	public void addRouteFinishedId(int... npcIds)
 	{
@@ -1874,8 +2015,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onRouteFinished trigger for NPC
-	 * @param npcIds the IDs of the NPCs to register
+	 * Registers NPC IDs that trigger the route finished event.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addRouteFinishedId(Collection<Integer> npcIds)
 	{
@@ -1883,8 +2024,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onNpcHate trigger for NPC
-	 * @param npcIds
+	 * Registers NPC IDs that trigger a hate response.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addNpcHateId(int... npcIds)
 	{
@@ -1892,8 +2033,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onNpcHate trigger for NPC
-	 * @param npcIds
+	 * Registers NPC IDs that trigger a hate response.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addNpcHateId(Collection<Integer> npcIds)
 	{
@@ -1901,8 +2042,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onSummonSpawn trigger when summon is spawned.
-	 * @param npcIds
+	 * Registers NPC IDs that trigger summon spawn events.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSummonSpawnId(int... npcIds)
 	{
@@ -1910,8 +2051,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onSummonSpawn trigger when summon is spawned.
-	 * @param npcIds
+	 * Registers NPC IDs that trigger summon spawn events.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSummonSpawnId(Collection<Integer> npcIds)
 	{
@@ -1919,8 +2060,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onSummonTalk trigger when master talked to summon.
-	 * @param npcIds
+	 * Registers NPC IDs that trigger summon talk events.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSummonTalkId(int... npcIds)
 	{
@@ -1928,8 +2069,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Register onSummonTalk trigger when summon is spawned.
-	 * @param npcIds
+	 * Registers NPC IDs that trigger summon talk events.
+	 * @param npcIds the IDs of the NPCs
 	 */
 	public void addSummonTalkId(Collection<Integer> npcIds)
 	{
@@ -1937,8 +2078,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Registers onCanSeeMe trigger whenever an npc info must be sent to player.
-	 * @param npcIds
+	 * Registers NPC IDs that trigger a can-see-me check.
+	 * @param npcIds the IDs of the NPCs to add
 	 */
 	public void addCanSeeMeId(int... npcIds)
 	{
@@ -1946,8 +2087,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Registers onCanSeeMe trigger whenever an npc info must be sent to player.
-	 * @param npcIds
+	 * Registers NPC IDs that trigger a can-see-me check.
+	 * @param npcIds the IDs of the NPCs to add
 	 */
 	public void addCanSeeMeId(Collection<Integer> npcIds)
 	{
@@ -1955,10 +2096,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Use this method to get a random party member from a player's party.<br>
-	 * Useful when distributing rewards after killing an NPC.
-	 * @param player this parameter represents the player whom the party will taken.
-	 * @return {@code null} if {@code player} is {@code null}, {@code player} itself if the player does not have a party, and a random party member in all other cases
+	 * Returns a random party member sharing the player instance, or the player itself when not in a party.
+	 * @param player the reference player
+	 * @return a random party member, the player when partyless, or {@code null} when player is null
 	 */
 	public static Player getRandomPartyMember(Player player)
 	{
@@ -1979,20 +2119,29 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			return player;
 		}
 		
-		Player member = members.get(Rnd.get(members.size()));
-		while (player.getInstanceId() != member.getInstanceId())
+		final List<Player> sameInstance = new ArrayList<>();
+		for (Player partyMember : members)
 		{
-			member = members.get(Rnd.get(members.size()));
+			if (partyMember.getInstanceId() == player.getInstanceId())
+			{
+				sameInstance.add(partyMember);
+			}
 		}
+		if (sameInstance.isEmpty())
+		{
+			return player;
+		}
+		
+		final Player member = sameInstance.get(Rnd.get(sameInstance.size()));
 		
 		return member;
 	}
 	
 	/**
-	 * Get a random party member with required cond value.
-	 * @param player the instance of a player whose party is to be searched
-	 * @param cond the value of the "cond" variable that must be matched
-	 * @return a random party member that matches the specified condition, or {@code null} if no match was found
+	 * Returns a random party member whose cond quest variable equals the given value.
+	 * @param player the reference player
+	 * @param cond the required cond value
+	 * @return a matching random party member, or {@code null} when none match
 	 */
 	public Player getRandomPartyMember(Player player, int cond)
 	{
@@ -2000,15 +2149,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Auxiliary function for party quests.<br>
-	 * Note: This function is only here because of how commonly it may be used by quest developers.<br>
-	 * For any variations on this function, the quest script can always handle things on its own.
-	 * @param player the instance of a player whose party is to be searched
-	 * @param var the quest variable to look for in party members. If {@code null}, it simply unconditionally returns a random party member
-	 * @param value the value of the specified quest variable the random party member must have
-	 * @return a random party member that matches the specified conditions or {@code null} if no match was found.<br>
-	 *         If the {@code var} parameter is {@code null}, a random party member is selected without any conditions.<br>
-	 *         The party member must be within a range of 1500 ingame units of the target of the reference player, or, if no target exists, within the same range of the player itself
+	 * Returns a random party member within party range whose quest variable equals the given value.
+	 * @param player the reference player
+	 * @param var the quest state variable to test; null returns any random member
+	 * @param value the required variable value
+	 * @return a matching random party member, or {@code null} when none match
 	 */
 	public Player getRandomPartyMember(Player player, String var, String value)
 	{
@@ -2075,12 +2220,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Auxiliary function for party quests.<br>
-	 * Note: This function is only here because of how commonly it may be used by quest developers.<br>
-	 * For any variations on this function, the quest script can always handle things on its own.
-	 * @param player the player whose random party member is to be selected
-	 * @param state the quest state required of the random party member
-	 * @return {@code null} if nothing was selected or a random party member that has the specified quest state
+	 * Returns a random party member within party range whose quest state equals the given state.
+	 * @param player the reference player
+	 * @param state the required quest state value
+	 * @return a matching random party member, or {@code null} when none match
 	 */
 	public Player getRandomPartyMemberState(Player player, byte state)
 	{
@@ -2142,13 +2285,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random party member from the specified player's party.<br>
-	 * If the player is not in a party, only the player himself is checked.<br>
-	 * The lucky member is chosen by standard loot roll rules -<br>
-	 * each member rolls a random number, the one with the highest roll wins.
-	 * @param player the player whose party to check
-	 * @param npc the NPC used for distance and other checks (if {@link #checkPartyMember(Player, Npc)} is overriden)
-	 * @return the random party member or {@code null}
+	 * Selects an eligible party member near the NPC by highest random roll.
+	 * @param player the initiating player
+	 * @param npc the target NPC for distance checks
+	 * @return the selected player, or {@code null} when none qualify
 	 */
 	public Player getRandomPartyMember(Player player, Npc npc)
 	{
@@ -2184,11 +2324,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * This method is called for every party member in {@link #getRandomPartyMember(Player, Npc)}.<br>
-	 * It is intended to be overriden by the specific quest implementations.
+	 * Hook for overriding party-member eligibility against an NPC; always true by default.
 	 * @param player the player to check
-	 * @param npc the NPC that was passed to {@link #getRandomPartyMember(Player, Npc)}
-	 * @return {@code true} if this party member passes the check, {@code false} otherwise
+	 * @param npc the NPC to check against
+	 * @return {@code true} by default
 	 */
 	public boolean checkPartyMember(Player player, Npc npc)
 	{
@@ -2196,14 +2335,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random party member from the player's party who has this quest at the specified quest progress.<br>
-	 * If the player is not in a party, only the player himself is checked.
-	 * @param player the player whose random party member state to get
-	 * @param condition the quest progress step the random member should be at (-1 = check only if quest is started)
-	 * @param playerChance how many times more chance does the player get compared to other party members (3 - 3x more chance).<br>
-	 *            On retail servers, the killer usually gets 2-3x more chance than other party members
-	 * @param target the NPC to use for the distance check (can be null)
-	 * @return the {@link QuestState} object of the random party member or {@code null} if none matched the condition
+	 * Returns a random eligible party member quest state matching a condition, weighting the initiating player by chance.
+	 * @param player the reference player
+	 * @param condition the required cond, or -1 to require the quest be started
+	 * @param playerChance the number of pool entries granted to the initiating player
+	 * @param target the NPC target for distance and condition checks
+	 * @return a matching random quest state, or {@code null} when none qualify
 	 */
 	public QuestState getRandomPartyMemberState(Player player, int condition, int playerChance, Npc target)
 	{
@@ -2212,7 +2349,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			return null;
 		}
 		
-		QuestState qs = player.getQuestState(getName());
+		final String name = getName();
+		QuestState qs = player.getQuestState(name);
 		if (!player.isInParty())
 		{
 			return !checkPartyMemberConditions(qs, condition, target) || !checkDistanceToTarget(player, target) ? null : qs;
@@ -2234,7 +2372,7 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 				continue;
 			}
 			
-			qs = member.getQuestState(getName());
+			qs = member.getQuestState(name);
 			if (checkPartyMemberConditions(qs, condition, target))
 			{
 				candidates.add(qs);
@@ -2250,24 +2388,34 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		return !checkDistanceToTarget(qs.getPlayer(), target) ? null : qs;
 	}
 	
+	/**
+	 * Tests whether a quest state is started or matches a cond and passes the party-member check.
+	 * @param qs the quest state to test
+	 * @param condition the required cond, or -1 to require the quest be started
+	 * @param npc the NPC involved
+	 * @return {@code true} when all conditions are met
+	 */
 	private boolean checkPartyMemberConditions(QuestState qs, int condition, Npc npc)
 	{
 		return (qs != null) && ((condition == -1) ? qs.isStarted() : qs.isCond(condition)) && checkPartyMember(qs, npc);
 	}
 	
+	/**
+	 * Tests whether the player is within party range of the target, or the target is null.
+	 * @param player the player to check
+	 * @param target the NPC target
+	 * @return {@code true} when in range or target is null
+	 */
 	private static boolean checkDistanceToTarget(Player player, Npc target)
 	{
 		return (target == null) || LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, player, target, true);
 	}
 	
 	/**
-	 * This method is called for every party member in {@link #getRandomPartyMemberState(Player, int, int, Npc)} if/after all the standard checks are passed.<br>
-	 * It is intended to be overriden by the specific quest implementations.<br>
-	 * It can be used in cases when there are more checks performed than simply a quest condition check,<br>
-	 * for example, if an item is required in the player's inventory.
-	 * @param qs the {@link QuestState} object of the party member
-	 * @param npc the NPC that was passed as the last parameter to {@link #getRandomPartyMemberState(Player, int, int, Npc)}
-	 * @return {@code true} if this party member passes the check, {@code false} otherwise
+	 * Hook for overriding party-member eligibility against an NPC; always true by default.
+	 * @param qs the quest state to check
+	 * @param npc the NPC to check against
+	 * @return {@code true} by default
 	 */
 	public boolean checkPartyMember(QuestState qs, Npc npc)
 	{
@@ -2275,11 +2423,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Send an HTML file to the specified player.
-	 * @param player the player to send the HTML to
-	 * @param filename the name of the HTML file to show
-	 * @return the contents of the HTML file that was sent to the player
-	 * @see #showHtmlFile(Player, String, Npc)
+	 * Sends an HTML file to the player and returns its content.
+	 * @param player the recipient player
+	 * @param filename the file to display
+	 * @return the file content, or {@code null} when not found
 	 */
 	public String showHtmlFile(Player player, String filename)
 	{
@@ -2287,12 +2434,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Send an HTML file to the specified player.
-	 * @param player the player to send the HTML file to
-	 * @param filename the name of the HTML file to show
-	 * @param npc the NPC that is showing the HTML file
-	 * @return the contents of the HTML file that was sent to the player
-	 * @see #showHtmlFile(Player, String, Npc)
+	 * Sends an HTML file to the player as a quest or NPC HTML message and returns its content.
+	 * @param player the recipient player
+	 * @param filename the file to display; a non-.html name uses a quest window
+	 * @param npc the associated NPC, or null
+	 * @return the file content, or {@code null} when not found
 	 */
 	public String showHtmlFile(Player player, String filename, Npc npc)
 	{
@@ -2306,7 +2452,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		{
 			if (npc != null)
 			{
-				content = content.replace("%objectId%", String.valueOf(npc.getObjectId()));
+				final int objectId = npc.getObjectId();
+				content = content.replace("%objectId%", String.valueOf(objectId));
 			}
 			
 			// if (questwindow && (_questId > 0) && (_questId < 20000) && (_questId != 999))
@@ -2318,7 +2465,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			// }
 			// else
 			// {
-			final NpcHtmlMessage npcReply = new NpcHtmlMessage(npc != null ? npc.getObjectId() : 0, content);
+			final int objectId = (npc != null) ? npc.getObjectId() : 0;
+			final NpcHtmlMessage npcReply = new NpcHtmlMessage(objectId, content);
 			npcReply.replace("%playername%", player.getName());
 			player.sendPacket(npcReply);
 			
@@ -2331,9 +2479,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param player for language prefix.
-	 * @param fileName the html file to be get.
-	 * @return the HTML file contents
+	 * Resolves HTML content by searching the script path, then the quest path.
+	 * @param player the player for context-specific content
+	 * @param fileName the file to retrieve
+	 * @return the HTML content, or {@code null} when not found
 	 */
 	public String getHtm(Player player, String fileName)
 	{
@@ -2352,7 +2501,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @return the registered quest items IDs.
+	 * Returns the registered quest item IDs.
+	 * @return the registered item IDs
 	 */
 	public int[] getRegisteredItemIds()
 	{
@@ -2360,8 +2510,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Registers all items that have to be destroyed in case player abort the quest or finish it.
-	 * @param items
+	 * Registers the quest item IDs, logging a severe error for any non-existing item.
+	 * @param items the quest item IDs
 	 */
 	public void registerQuestItems(int... items)
 	{
@@ -2377,14 +2527,18 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Remove all quest items associated with this quest from the specified player's inventory.
-	 * @param player the player whose quest items to remove
+	 * Removes all registered quest items from the player.
+	 * @param player the player whose items are removed
 	 */
 	public void removeRegisteredQuestItems(Player player)
 	{
 		takeItems(player, -1, _questItemIds);
 	}
 	
+	/**
+	 * Enables or disables the login listener that triggers enter-world handling.
+	 * @param value true to register the listener, false to remove existing login listeners
+	 */
 	public void setOnEnterWorld(boolean value)
 	{
 		if (value)
@@ -2404,7 +2558,7 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Gets the start conditions.
+	 * Returns the quest start conditions.
 	 * @return the start conditions
 	 */
 	private Map<Predicate<Player>, String> getStartConditions()
@@ -2413,9 +2567,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Verifies if the player meets all the start conditions.
-	 * @param player the player
-	 * @return {@code true} if all conditions are met
+	 * Tests whether the player satisfies every start condition.
+	 * @param player the player to check
+	 * @return {@code true} when all start conditions pass
 	 */
 	public boolean canStartQuest(Player player)
 	{
@@ -2431,9 +2585,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Gets the HTML for the first starting condition not met.
-	 * @param player the player
-	 * @return the HTML
+	 * Returns the HTML for the first failed start condition, or null when all pass.
+	 * @param player the player to check
+	 * @return the failed condition HTML, or null
 	 */
 	public String getStartConditionHtml(Player player)
 	{
@@ -2449,9 +2603,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a predicate to the start conditions.
-	 * @param questStartRequirement the predicate condition
-	 * @param html the HTML to display if that condition is not met
+	 * Adds a start condition with its failure HTML.
+	 * @param questStartRequirement the predicate the player must satisfy
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondStart(Predicate<Player> questStartRequirement, String html)
 	{
@@ -2459,10 +2613,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a minimum/maximum level start condition to the quest.
-	 * @param minLevel the minimum player's level to start the quest
-	 * @param maxLevel the maximum player's level to start the quest
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring the player level within an inclusive range.
+	 * @param minLevel the minimum level
+	 * @param maxLevel the maximum level
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondLevel(int minLevel, int maxLevel, String html)
 	{
@@ -2470,9 +2624,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a minimum level start condition to the quest.
-	 * @param minLevel the minimum player's level to start the quest
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring at least the given level.
+	 * @param minLevel the minimum level
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondMinLevel(int minLevel, String html)
 	{
@@ -2480,9 +2634,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a minimum/maximum level start condition to the quest.
-	 * @param maxLevel the maximum player's level to start the quest
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring at most the given level.
+	 * @param maxLevel the maximum level
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondMaxLevel(int maxLevel, String html)
 	{
@@ -2490,9 +2644,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a race start condition to the quest.
-	 * @param race the race
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring the given race.
+	 * @param race the required race
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondRace(Race race, String html)
 	{
@@ -2500,9 +2654,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a not-race start condition to the quest.
-	 * @param race the race
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition excluding the given race.
+	 * @param race the excluded race
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondNotRace(Race race, String html)
 	{
@@ -2510,9 +2664,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a quest completed start condition to the quest.
-	 * @param name the quest name
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring the named quest be completed.
+	 * @param name the quest state name
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondCompletedQuest(String name, String html)
 	{
@@ -2520,9 +2674,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a class ID start condition to the quest.
-	 * @param playerClass the class identifier as a {@link PlayerClass} enum value
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring the given player class.
+	 * @param playerClass the required class
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondClassId(PlayerClass playerClass, String html)
 	{
@@ -2530,9 +2684,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a not-class ID start condition to the quest.
-	 * @param playerClass the class identifier as a {@link PlayerClass} enum value
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition excluding the given player class.
+	 * @param playerClass the excluded class
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondNotClassId(PlayerClass playerClass, String html)
 	{
@@ -2540,8 +2694,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a subclass active start condition to the quest.
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring an active subclass.
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondIsSubClassActive(String html)
 	{
@@ -2549,8 +2703,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a not-subclass active start condition to the quest.
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring no active subclass or dual class.
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondIsNotSubClassActive(String html)
 	{
@@ -2558,15 +2712,18 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds a category start condition to the quest.
-	 * @param categoryType the category type
-	 * @param html the HTML to display if the condition is not met
+	 * Adds a start condition requiring membership in the given category.
+	 * @param categoryType the required category
+	 * @param html the HTML shown when the condition fails
 	 */
 	public void addCondInCategory(CategoryType categoryType, String html)
 	{
 		getStartConditions().put(p -> p.isInCategory(categoryType), html);
 	}
 	
+	/**
+	 * Scans public methods for RegisterEvent and RegisterType annotations and registers valid listeners with their ID filters and priority.
+	 */
 	private void initializeAnnotationListeners()
 	{
 		final List<Integer> ids = new ArrayList<>();
@@ -2576,9 +2733,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			{
 				final RegisterEvent listener = method.getAnnotation(RegisterEvent.class);
 				final EventType eventType = listener.value();
-				if (method.getParameterCount() != 1)
+				final int paramCount = method.getParameterCount();
+				if (paramCount != 1)
 				{
-					LOGGER.warning(getClass().getSimpleName() + ": Non properly defined annotation listener on method: " + method.getName() + " expected parameter count is 1 but found: " + method.getParameterCount());
+					LOGGER.warning(getClass().getSimpleName() + ": Non properly defined annotation listener on method: " + method.getName() + " expected parameter count is 1 but found: " + paramCount);
 					continue;
 				}
 				else if (!eventType.isEventClass(method.getParameterTypes()[0]))
@@ -2715,10 +2873,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides callback operation when Attackable dies from a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an attackable-kill consumer for the given NPC IDs, logging a severe error for any non-existing NPC.
+	 * @param callback the consumer run on kill
+	 * @param npcIds the NPC IDs to monitor
+	 * @return the registered listeners
 	 */
 	protected List<AbstractEventListener> setAttackableKillId(Consumer<OnAttackableKill> callback, int... npcIds)
 	{
@@ -2734,10 +2892,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides callback operation when Attackable dies from a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an attackable-kill consumer for the given NPC IDs, logging a severe error for any non-existing NPC.
+	 * @param callback the consumer run on kill
+	 * @param npcIds the NPC IDs to monitor
+	 * @return the registered listeners
 	 */
 	protected List<AbstractEventListener> setAttackableKillId(Consumer<OnAttackableKill> callback, Collection<Integer> npcIds)
 	{
@@ -2755,10 +2913,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when Attackable dies from a player with return type.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers a creature-death function for the given NPC IDs.
+	 * @param callback the function run on death
+	 * @param npcIds the NPC IDs to monitor
+	 * @return the registered listeners
 	 */
 	protected List<AbstractEventListener> addCreatureKillId(Function<OnCreatureDeath, ? extends AbstractEventReturn> callback, int... npcIds)
 	{
@@ -2766,10 +2924,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when Attackable dies from a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers a creature-death consumer for the given NPC IDs.
+	 * @param callback the consumer run on death
+	 * @param npcIds the NPC IDs to monitor
+	 * @return the registered listeners
 	 */
 	protected List<AbstractEventListener> setCreatureKillId(Consumer<OnCreatureDeath> callback, int... npcIds)
 	{
@@ -2777,10 +2935,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Attackable} dies from a {@link Player}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers a creature-death consumer for the given NPC IDs.
+	 * @param callback the consumer run on death
+	 * @param npcIds the NPC IDs to monitor
+	 * @return the registered listeners
 	 */
 	protected List<AbstractEventListener> setCreatureKillId(Consumer<OnCreatureDeath> callback, Collection<Integer> npcIds)
 	{
@@ -2790,10 +2948,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk to {@link Npc} for first time.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_FIRST_TALK callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run on first talk
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcFirstTalkId(Consumer<OnNpcFirstTalk> callback, int... npcIds)
 	{
@@ -2809,10 +2967,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk to {@link Npc} for first time.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_FIRST_TALK callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run on first talk
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcFirstTalkId(Consumer<OnNpcFirstTalk> callback, Collection<Integer> npcIds)
 	{
@@ -2830,9 +2988,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk to {@link Npc}.
-	 * @param npcIds
-	 * @return
+	 * Registers a dummy ON_NPC_TALK listener for the given NPCs, logging any that do not exist.
+	 * @param npcIds NPC identifiers to register
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcTalkId(Collection<Integer> npcIds)
 	{
@@ -2848,9 +3006,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk to {@link Npc}.
-	 * @param npcIds
-	 * @return
+	 * Registers a dummy ON_NPC_TALK listener for the given NPCs, logging any that do not exist.
+	 * @param npcIds NPC identifiers to register
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcTalkId(int... npcIds)
 	{
@@ -2868,10 +3026,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when teleport {@link Npc}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_TELEPORT callback for the given NPCs.
+	 * @param callback action run when an NPC teleports
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcTeleportId(Consumer<OnNpcTeleport> callback, Collection<Integer> npcIds)
 	{
@@ -2879,10 +3037,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when teleport {@link Npc}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_TELEPORT callback for the given NPCs.
+	 * @param callback action run when an NPC teleports
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcTeleportId(Consumer<OnNpcTeleport> callback, int... npcIds)
 	{
@@ -2892,9 +3050,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk to {@link Npc} and must receive quest state.
-	 * @param npcIds
-	 * @return
+	 * Registers a dummy ON_NPC_QUEST_START listener for the given NPCs, logging any that do not exist.
+	 * @param npcIds NPC identifiers to register as quest starters
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcQuestStartId(int... npcIds)
 	{
@@ -2910,9 +3068,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk to {@link Npc} and must receive quest state.
-	 * @param npcIds
-	 * @return
+	 * Registers a dummy ON_NPC_QUEST_START listener for the given NPCs, logging any that do not exist.
+	 * @param npcIds NPC identifiers to register as quest starters
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcQuestStartId(Collection<Integer> npcIds)
 	{
@@ -2930,10 +3088,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when Npc sees skill from a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_SKILL_SEE callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run on the skill-see event
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcSkillSeeId(Consumer<OnNpcSkillSee> callback, int... npcIds)
 	{
@@ -2949,10 +3107,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when Npc sees skill from a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_SKILL_SEE callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run on the skill-see event
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcSkillSeeId(Consumer<OnNpcSkillSee> callback, Collection<Integer> npcIds)
 	{
@@ -2970,10 +3128,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when Npc casts skill on a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_SKILL_FINISHED callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run when the skill finishes
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcSkillFinishedId(Consumer<OnNpcSkillFinished> callback, int... npcIds)
 	{
@@ -2989,10 +3147,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when Npc casts skill on a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_SKILL_FINISHED callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run when the skill finishes
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcSkillFinishedId(Consumer<OnNpcSkillFinished> callback, Collection<Integer> npcIds)
 	{
@@ -3010,10 +3168,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when Npc is spawned.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_SPAWN callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run when an NPC spawns
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcSpawnId(Consumer<OnNpcSpawn> callback, int... npcIds)
 	{
@@ -3029,10 +3187,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when Npc is spawned.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_SPAWN callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run when an NPC spawns
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcSpawnId(Consumer<OnNpcSpawn> callback, Collection<Integer> npcIds)
 	{
@@ -3050,10 +3208,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} receives event from another {@link Npc}
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_EVENT_RECEIVED callback for the given NPCs.
+	 * @param callback action run when the event is received
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcEventReceivedId(Consumer<OnNpcEventReceived> callback, int... npcIds)
 	{
@@ -3061,10 +3219,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} receives event from another {@link Npc}
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_EVENT_RECEIVED callback for the given NPCs.
+	 * @param callback action run when the event is received
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcEventReceivedId(Consumer<OnNpcEventReceived> callback, Collection<Integer> npcIds)
 	{
@@ -3074,10 +3232,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} finishes to move.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_MOVE_FINISHED callback for the given NPCs.
+	 * @param callback action run when movement finishes
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcMoveFinishedId(Consumer<OnNpcMoveFinished> callback, int... npcIds)
 	{
@@ -3085,10 +3243,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} finishes to move.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_MOVE_FINISHED callback for the given NPCs.
+	 * @param callback action run when movement finishes
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcMoveFinishedId(Consumer<OnNpcMoveFinished> callback, Collection<Integer> npcIds)
 	{
@@ -3098,10 +3256,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} arrive to node of its route
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_MOVE_NODE_ARRIVED callback for the given NPCs.
+	 * @param callback action run when an NPC arrives at a node
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcMoveNodeArrivedId(Consumer<OnNpcMoveNodeArrived> callback, int... npcIds)
 	{
@@ -3109,10 +3267,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} arrive to node of its route
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_MOVE_NODE_ARRIVED callback for the given NPCs.
+	 * @param callback action run when an NPC arrives at a node
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcMoveNodeArrivedId(Consumer<OnNpcMoveNodeArrived> callback, Collection<Integer> npcIds)
 	{
@@ -3122,10 +3280,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} finishes to move on its route.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_MOVE_ROUTE_FINISHED callback for the given NPCs.
+	 * @param callback action run when the move route finishes
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcMoveRouteFinishedId(Consumer<OnNpcMoveRouteFinished> callback, int... npcIds)
 	{
@@ -3133,10 +3291,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} finishes to move on its route.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_MOVE_ROUTE_FINISHED callback for the given NPCs.
+	 * @param callback action run when the move route finishes
+	 * @param npcIds NPC identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcMoveRouteFinishedId(Consumer<OnNpcMoveRouteFinished> callback, Collection<Integer> npcIds)
 	{
@@ -3146,10 +3304,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} is about to hate and start attacking a creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_HATE consumer callback for the given NPCs.
+	 * @param callback action run on the hate event
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcHateId(Consumer<OnAttackableHate> callback, int... npcIds)
 	{
@@ -3157,10 +3315,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} is about to hate and start attacking a creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_HATE consumer callback for the given NPCs.
+	 * @param callback action run on the hate event
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcHateId(Consumer<OnAttackableHate> callback, Collection<Integer> npcIds)
 	{
@@ -3168,10 +3326,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} is about to hate and start attacking a creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_HATE function callback for the given NPCs.
+	 * @param callback function run on the hate event
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> addNpcHateId(Function<OnAttackableHate, TerminateReturn> callback, int... npcIds)
 	{
@@ -3179,10 +3337,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} is about to hate and start attacking a creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_HATE function callback for the given NPCs.
+	 * @param callback function run on the hate event
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> addNpcHateId(Function<OnAttackableHate, TerminateReturn> callback, Collection<Integer> npcIds)
 	{
@@ -3192,10 +3350,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} is about to hate and start attacking a creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_CAN_BE_SEEN consumer callback for the given NPCs.
+	 * @param callback action run when an NPC can be seen
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcCanBeSeenId(Consumer<OnNpcCanBeSeen> callback, int... npcIds)
 	{
@@ -3203,10 +3361,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} is about to hate and start attacking a creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_CAN_BE_SEEN consumer callback for the given NPCs.
+	 * @param callback action run when an NPC can be seen
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcCanBeSeenId(Consumer<OnNpcCanBeSeen> callback, Collection<Integer> npcIds)
 	{
@@ -3214,10 +3372,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} is about to hate and start attacking a creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_CAN_BE_SEEN function callback for the given NPCs.
+	 * @param callback function run when an NPC can be seen
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcCanBeSeenId(Function<OnNpcCanBeSeen, TerminateReturn> callback, int... npcIds)
 	{
@@ -3225,10 +3383,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Npc} is about to hate and start attacking a creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_NPC_CAN_BE_SEEN function callback for the given NPCs.
+	 * @param callback function run when an NPC can be seen
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setNpcCanBeSeenId(Function<OnNpcCanBeSeen, TerminateReturn> callback, Collection<Integer> npcIds)
 	{
@@ -3238,10 +3396,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Creature} sees another creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Enables creature-see tracking and registers an ON_CREATURE_SEE callback for the given NPCs.
+	 * @param callback action run when a creature is seen
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCreatureSeeId(Consumer<OnCreatureSee> callback, int... npcIds)
 	{
@@ -3254,10 +3412,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Creature} sees another creature.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Enables creature-see tracking and registers an ON_CREATURE_SEE callback for the given NPCs.
+	 * @param callback action run when a creature is seen
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCreatureSeeId(Consumer<OnCreatureSee> callback, Collection<Integer> npcIds)
 	{
@@ -3272,23 +3430,23 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when Attackable is under attack to other clan mates.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ATTACKABLE_FACTION_CALL callback for the given NPCs.
+	 * @param callback action run on the faction call
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
-	protected List<AbstractEventListener> setAttackableFactionIdId(Consumer<OnAttackableFactionCall> callback, int... npcIds)
+	protected List<AbstractEventListener> setAttackableFactionCallId(Consumer<OnAttackableFactionCall> callback, int... npcIds)
 	{
 		return registerConsumer(callback, EventType.ON_ATTACKABLE_FACTION_CALL, ListenerRegisterType.NPC, npcIds);
 	}
 	
 	/**
-	 * Provides instant callback operation when Attackable is under attack to other clan mates.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ATTACKABLE_FACTION_CALL callback for the given NPCs.
+	 * @param callback action run on the faction call
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
-	protected List<AbstractEventListener> setAttackableFactionIdId(Consumer<OnAttackableFactionCall> callback, Collection<Integer> npcIds)
+	protected List<AbstractEventListener> setAttackableFactionCallId(Consumer<OnAttackableFactionCall> callback, Collection<Integer> npcIds)
 	{
 		return registerConsumer(callback, EventType.ON_ATTACKABLE_FACTION_CALL, ListenerRegisterType.NPC, npcIds);
 	}
@@ -3296,10 +3454,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when Attackable is attacked from a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ATTACKABLE_ATTACK callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run when an attackable is attacked
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setAttackableAttackId(Consumer<OnAttackableAttack> callback, int... npcIds)
 	{
@@ -3315,10 +3473,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when Attackable is attacked from a player.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ATTACKABLE_ATTACK callback for the given NPCs, logging any that do not exist.
+	 * @param callback action run when an attackable is attacked
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setAttackableAttackId(Consumer<OnAttackableAttack> callback, Collection<Integer> npcIds)
 	{
@@ -3336,10 +3494,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} enters in {@link Attackable}'s aggressive range.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ATTACKABLE_AGGRO_RANGE_ENTER callback for the given NPCs.
+	 * @param callback action run on aggro range entry
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setAttackableAggroRangeEnterId(Consumer<OnAttackableAggroRangeEnter> callback, int... npcIds)
 	{
@@ -3347,10 +3505,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Player} enters in {@link Attackable}'s aggressive range.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ATTACKABLE_AGGRO_RANGE_ENTER callback for the given NPCs.
+	 * @param callback action run on aggro range entry
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setAttackableAggroRangeEnterId(Consumer<OnAttackableAggroRangeEnter> callback, Collection<Integer> npcIds)
 	{
@@ -3360,10 +3518,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} learn's a {@link Skill}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_PLAYER_SKILL_LEARN callback for the given NPCs.
+	 * @param callback action run when a player learns a skill
+	 * @param npcIds NPC identifiers that trigger the event
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerSkillLearnId(Consumer<OnPlayerSkillLearn> callback, int... npcIds)
 	{
@@ -3371,10 +3529,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Player} learn's a {@link Skill}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_PLAYER_SKILL_LEARN callback for the given NPCs.
+	 * @param callback action run when a player learns a skill
+	 * @param npcIds NPC identifiers that trigger the event
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerSkillLearnId(Consumer<OnPlayerSkillLearn> callback, Collection<Integer> npcIds)
 	{
@@ -3384,10 +3542,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} summons a servitor or a pet
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_PLAYER_SUMMON_SPAWN callback for the given NPCs.
+	 * @param callback action run when a summon spawns
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerSummonSpawnId(Consumer<OnPlayerSummonSpawn> callback, int... npcIds)
 	{
@@ -3395,10 +3553,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Player} summons a servitor or a pet
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_PLAYER_SUMMON_SPAWN callback for the given NPCs.
+	 * @param callback action run when a summon spawns
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerSummonSpawnId(Consumer<OnPlayerSummonSpawn> callback, Collection<Integer> npcIds)
 	{
@@ -3408,10 +3566,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk with a servitor or a pet
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_PLAYER_SUMMON_TALK callback for the given NPCs.
+	 * @param callback action run when a summon talks
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerSummonTalkId(Consumer<OnPlayerSummonTalk> callback, int... npcIds)
 	{
@@ -3419,10 +3577,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk with a servitor or a pet
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_PLAYER_SUMMON_TALK callback for the given NPCs.
+	 * @param callback action run when a summon talks
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerSummonTalkId(Consumer<OnPlayerSummonSpawn> callback, Collection<Integer> npcIds)
 	{
@@ -3432,9 +3590,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} summons a servitor or a pet
-	 * @param callback
-	 * @return
+	 * Registers a global ON_PLAYER_LOGIN callback.
+	 * @param callback action run when a player logs in
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerLoginId(Consumer<OnPlayerLogin> callback)
 	{
@@ -3444,9 +3602,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} summons a servitor or a pet
-	 * @param callback
-	 * @return
+	 * Registers a global ON_PLAYER_LOGOUT callback.
+	 * @param callback action run when a player logs out
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerLogoutId(Consumer<OnPlayerLogout> callback)
 	{
@@ -3456,10 +3614,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link org.l2jmobius.gameserver.entity.actor.Creature} Enters on a {@link ZoneType}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_CREATURE_ZONE_ENTER callback for the given zones.
+	 * @param callback action run when a creature enters a zone
+	 * @param npcIds zone identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCreatureZoneEnterId(Consumer<OnCreatureZoneEnter> callback, int... npcIds)
 	{
@@ -3467,10 +3625,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link org.l2jmobius.gameserver.entity.actor.Creature} Enters on a {@link ZoneType}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_CREATURE_ZONE_ENTER callback for the given zones.
+	 * @param callback action run when a creature enters a zone
+	 * @param npcIds zone identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCreatureZoneEnterId(Consumer<OnCreatureZoneEnter> callback, Collection<Integer> npcIds)
 	{
@@ -3480,10 +3638,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link org.l2jmobius.gameserver.entity.actor.Creature} Exits on a {@link ZoneType}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_CREATURE_ZONE_EXIT callback for the given zones.
+	 * @param callback action run when a creature exits a zone
+	 * @param npcIds zone identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCreatureZoneExitId(Consumer<OnCreatureZoneExit> callback, int... npcIds)
 	{
@@ -3491,10 +3649,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link org.l2jmobius.gameserver.entity.actor.Creature} Exits on a {@link ZoneType}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_CREATURE_ZONE_EXIT callback for the given zones.
+	 * @param callback action run when a creature exits a zone
+	 * @param npcIds zone identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCreatureZoneExitId(Consumer<OnCreatureZoneExit> callback, Collection<Integer> npcIds)
 	{
@@ -3504,10 +3662,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link org.l2jmobius.gameserver.entity.actor.instance.Trap} acts.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_TRAP_ACTION callback for the given NPCs.
+	 * @param callback action run on the trap action
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setTrapActionId(Consumer<OnTrapAction> callback, int... npcIds)
 	{
@@ -3515,10 +3673,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link org.l2jmobius.gameserver.entity.actor.instance.Trap} acts.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_TRAP_ACTION callback for the given NPCs.
+	 * @param callback action run on the trap action
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setTrapActionId(Consumer<OnTrapAction> callback, Collection<Integer> npcIds)
 	{
@@ -3528,23 +3686,23 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link ItemTemplate} receives an event from {@link Player}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ITEM_BYPASS_EVENT callback for the given items.
+	 * @param callback action run on the item bypass event
+	 * @param npcIds item identifiers to target
+	 * @return registered listeners
 	 */
-	protected List<AbstractEventListener> setItemBypassEvenId(Consumer<OnItemBypassEvent> callback, int... npcIds)
+	protected List<AbstractEventListener> setItemBypassEventId(Consumer<OnItemBypassEvent> callback, int... npcIds)
 	{
 		return registerConsumer(callback, EventType.ON_ITEM_BYPASS_EVENT, ListenerRegisterType.ITEM, npcIds);
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link ItemTemplate} receives an event from {@link Player}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ITEM_BYPASS_EVENT callback for the given items.
+	 * @param callback action run on the item bypass event
+	 * @param npcIds item identifiers to target
+	 * @return registered listeners
 	 */
-	protected List<AbstractEventListener> setItemBypassEvenId(Consumer<OnItemBypassEvent> callback, Collection<Integer> npcIds)
+	protected List<AbstractEventListener> setItemBypassEventId(Consumer<OnItemBypassEvent> callback, Collection<Integer> npcIds)
 	{
 		return registerConsumer(callback, EventType.ON_ITEM_BYPASS_EVENT, ListenerRegisterType.ITEM, npcIds);
 	}
@@ -3552,10 +3710,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk to {@link ItemTemplate}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ITEM_TALK callback for the given items.
+	 * @param callback action run on the item talk event
+	 * @param npcIds item identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setItemTalkId(Consumer<OnItemTalk> callback, int... npcIds)
 	{
@@ -3563,10 +3721,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when {@link Player} talk to {@link ItemTemplate}.
-	 * @param callback
-	 * @param npcIds
-	 * @return
+	 * Registers an ON_ITEM_TALK callback for the given items.
+	 * @param callback action run on the item talk event
+	 * @param npcIds item identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setItemTalkId(Consumer<OnItemTalk> callback, Collection<Integer> npcIds)
 	{
@@ -3576,9 +3734,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when Olympiad match finishes.
-	 * @param callback
-	 * @return
+	 * Registers a global ON_OLYMPIAD_MATCH_RESULT callback.
+	 * @param callback action run on an Olympiad match result
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setOlympiadMatchResult(Consumer<OnOlympiadMatchResult> callback)
 	{
@@ -3588,10 +3746,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when castle siege begins
-	 * @param callback
-	 * @param castleIds
-	 * @return
+	 * Registers an ON_CASTLE_SIEGE_START callback for the given castles.
+	 * @param callback action run when a siege starts
+	 * @param castleIds castle identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCastleSiegeStartId(Consumer<OnCastleSiegeStart> callback, int... castleIds)
 	{
@@ -3599,10 +3757,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when castle siege begins
-	 * @param callback
-	 * @param castleIds
-	 * @return
+	 * Registers an ON_CASTLE_SIEGE_START callback for the given castles.
+	 * @param callback action run when a siege starts
+	 * @param castleIds castle identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCastleSiegeStartId(Consumer<OnCastleSiegeStart> callback, Collection<Integer> castleIds)
 	{
@@ -3612,10 +3770,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when Castle owner has changed during a siege
-	 * @param callback
-	 * @param castleIds
-	 * @return
+	 * Registers an ON_CASTLE_SIEGE_OWNER_CHANGE callback for the given castles.
+	 * @param callback action run when castle ownership changes
+	 * @param castleIds castle identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCastleSiegeOwnerChangeId(Consumer<OnCastleSiegeOwnerChange> callback, int... castleIds)
 	{
@@ -3623,10 +3781,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when Castle owner has changed during a siege
-	 * @param callback
-	 * @param castleIds
-	 * @return
+	 * Registers an ON_CASTLE_SIEGE_OWNER_CHANGE callback for the given castles.
+	 * @param callback action run when castle ownership changes
+	 * @param castleIds castle identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCastleSiegeOwnerChangeId(Consumer<OnCastleSiegeOwnerChange> callback, Collection<Integer> castleIds)
 	{
@@ -3636,10 +3794,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when castle siege ends
-	 * @param callback
-	 * @param castleIds
-	 * @return
+	 * Registers an ON_CASTLE_SIEGE_FINISH callback for the given castles.
+	 * @param callback action run when a siege ends
+	 * @param castleIds castle identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCastleSiegeFinishId(Consumer<OnCastleSiegeFinish> callback, int... castleIds)
 	{
@@ -3647,10 +3805,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when castle siege ends
-	 * @param callback
-	 * @param castleIds
-	 * @return
+	 * Registers an ON_CASTLE_SIEGE_FINISH callback for the given castles.
+	 * @param callback action run when a siege ends
+	 * @param castleIds castle identifiers to monitor
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setCastleSiegeFinishId(Consumer<OnCastleSiegeFinish> callback, Collection<Integer> castleIds)
 	{
@@ -3660,9 +3818,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// ---------------------------------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Provides instant callback operation when player's profession has change
-	 * @param callback
-	 * @return
+	 * Registers a global ON_PLAYER_PROFESSION_CHANGE callback.
+	 * @param callback action run on profession change
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerProfessionChangeId(Consumer<OnPlayerProfessionChange> callback)
 	{
@@ -3670,9 +3828,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Provides instant callback operation when player's cancel profession
-	 * @param callback
-	 * @return
+	 * Registers a global ON_PLAYER_PROFESSION_CANCEL callback.
+	 * @param callback action run on profession cancellation
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> setPlayerProfessionCancelId(Consumer<OnPlayerProfessionCancel> callback)
 	{
@@ -3684,12 +3842,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// --------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Method that registers Function type of listeners (Listeners that need parameters but doesn't return objects)
-	 * @param callback
-	 * @param type
-	 * @param registerType
-	 * @param npcIds
-	 * @return
+	 * Builds and registers a ConsumerEventListener for the given event and NPCs.
+	 * @param callback action run when the event occurs
+	 * @param type event category to listen for
+	 * @param registerType registration scope
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerConsumer(Consumer<? extends IBaseEvent> callback, EventType type, ListenerRegisterType registerType, int... npcIds)
 	{
@@ -3697,12 +3855,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers Function type of listeners (Listeners that need parameters but doesn't return objects)
-	 * @param callback
-	 * @param type
-	 * @param registerType
-	 * @param npcIds
-	 * @return
+	 * Builds and registers a ConsumerEventListener for the given event and NPCs.
+	 * @param callback action run when the event occurs
+	 * @param type event category to listen for
+	 * @param registerType registration scope
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerConsumer(Consumer<? extends IBaseEvent> callback, EventType type, ListenerRegisterType registerType, Collection<Integer> npcIds)
 	{
@@ -3710,12 +3868,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers Function type of listeners (Listeners that need parameters and return objects)
-	 * @param callback
-	 * @param type
-	 * @param registerType
-	 * @param npcIds
-	 * @return
+	 * Builds and registers a FunctionEventListener for the given event and NPCs.
+	 * @param callback function run when the event occurs
+	 * @param type event category to listen for
+	 * @param registerType registration scope
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerFunction(Function<? extends IBaseEvent, ? extends AbstractEventReturn> callback, EventType type, ListenerRegisterType registerType, int... npcIds)
 	{
@@ -3723,12 +3881,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers Function type of listeners (Listeners that need parameters and return objects)
-	 * @param callback
-	 * @param type
-	 * @param registerType
-	 * @param npcIds
-	 * @return
+	 * Builds and registers a FunctionEventListener for the given event and NPCs.
+	 * @param callback function run when the event occurs
+	 * @param type event category to listen for
+	 * @param registerType registration scope
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerFunction(Function<? extends IBaseEvent, ? extends AbstractEventReturn> callback, EventType type, ListenerRegisterType registerType, Collection<Integer> npcIds)
 	{
@@ -3736,12 +3894,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers runnable type of listeners (Listeners that doesn't needs parameters or return objects)
-	 * @param callback
-	 * @param type
-	 * @param registerType
-	 * @param npcIds
-	 * @return
+	 * Builds and registers a RunnableEventListener for the given event and NPCs.
+	 * @param callback task run when the event occurs
+	 * @param type event category that triggers execution
+	 * @param registerType registration scope
+	 * @param npcIds NPC identifiers to target
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerRunnable(Runnable callback, EventType type, ListenerRegisterType registerType, int... npcIds)
 	{
@@ -3749,12 +3907,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers runnable type of listeners (Listeners that doesn't needs parameters or return objects)
-	 * @param callback
-	 * @param type
-	 * @param registerType
-	 * @param npcIds
-	 * @return
+	 * Registers a runnable task as an event listener for a collection of NPCs.
+	 * @param callback task to execute when triggered
+	 * @param type event type that triggers the callback
+	 * @param registerType registration type used
+	 * @param npcIds collection of NPC IDs affected by the listener
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerRunnable(Runnable callback, EventType type, ListenerRegisterType registerType, Collection<Integer> npcIds)
 	{
@@ -3762,13 +3920,13 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers runnable type of listeners (Listeners that doesn't needs parameters or return objects)
-	 * @param callback
-	 * @param type
-	 * @param registerType
-	 * @param priority
-	 * @param npcIds
-	 * @return
+	 * Registers an annotation-based listener for the given event and NPCs.
+	 * @param callback method executed as the callback
+	 * @param type event type to respond to
+	 * @param registerType registration category
+	 * @param priority execution order priority
+	 * @param npcIds NPC IDs the listener applies to
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerAnnotation(Method callback, EventType type, ListenerRegisterType registerType, int priority, int... npcIds)
 	{
@@ -3776,13 +3934,13 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers runnable type of listeners (Listeners that doesn't needs parameters or return objects)
-	 * @param callback
-	 * @param type
-	 * @param registerType
-	 * @param priority
-	 * @param npcIds
-	 * @return
+	 * Registers an annotation-based listener for the given event and a collection of NPCs.
+	 * @param callback method executed when the event occurs
+	 * @param type event type to respond to
+	 * @param registerType registration category
+	 * @param priority execution order of the listener
+	 * @param npcIds collection of NPC IDs this applies to
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerAnnotation(Method callback, EventType type, ListenerRegisterType registerType, int priority, Collection<Integer> npcIds)
 	{
@@ -3790,11 +3948,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers dummy type of listeners (Listeners doesn't gets notification but just used to check if their type present or not)
-	 * @param type
-	 * @param registerType
-	 * @param npcIds
-	 * @return
+	 * Registers a dummy listener for the given event type and NPCs.
+	 * @param type event type to register the dummy listener for
+	 * @param registerType registration type used
+	 * @param npcIds NPC IDs the listeners apply to
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerDummy(EventType type, ListenerRegisterType registerType, int... npcIds)
 	{
@@ -3802,11 +3960,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Method that registers dummy type of listeners (Listeners doesn't gets notification but just used to check if their type present or not)
-	 * @param type
-	 * @param registerType
-	 * @param npcIds
-	 * @return
+	 * Registers a dummy listener for the given event type and a collection of NPCs.
+	 * @param type event type associated with the dummy listener
+	 * @param registerType registration type used
+	 * @param npcIds collection of target NPC IDs
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerDummy(EventType type, ListenerRegisterType registerType, Collection<Integer> npcIds)
 	{
@@ -3818,11 +3976,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	// --------------------------------------------------------------------------------------------------
 	
 	/**
-	 * Generic listener register method
-	 * @param action
-	 * @param registerType
-	 * @param ids
-	 * @return
+	 * Registers a listener built from the given action for the supplied IDs, handling NPC, zone, item, castle, fortress, instance, and global scopes.
+	 * @param action function mapping a listeners container to a listener
+	 * @param registerType registration category
+	 * @param ids identifiers to register; if empty, global types are used
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerListener(Function<ListenersContainer, AbstractEventListener> action, ListenerRegisterType registerType, int... ids)
 	{
@@ -3920,11 +4078,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Generic listener register method
-	 * @param action
-	 * @param registerType
-	 * @param ids
-	 * @return
+	 * Registers a listener built from the given action for a collection of IDs across the supported scopes.
+	 * @param action function mapping a container to a listener
+	 * @param registerType registration category
+	 * @param ids collection of identifiers for specific templates
+	 * @return registered listeners
 	 */
 	protected List<AbstractEventListener> registerListener(Function<ListenersContainer, AbstractEventListener> action, ListenerRegisterType registerType, Collection<Integer> ids)
 	{
@@ -4021,37 +4179,43 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		return listeners;
 	}
 	
+	/**
+	 * Returns the registered IDs for the given listener type, or an empty set if none.
+	 * @param type listener registration category to query
+	 * @return set of registered IDs
+	 */
 	public Set<Integer> getRegisteredIds(ListenerRegisterType type)
 	{
 		return _registeredIds.getOrDefault(type, Collections.emptySet());
 	}
 	
+	/**
+	 * Returns the queue of active listeners.
+	 * @return queue of registered listeners
+	 */
 	public Queue<AbstractEventListener> getListeners()
 	{
 		return _listeners;
 	}
 	
 	/**
-	 * -------------------------------------------------------------------------------------------------------
+	 * Shows on-screen text to the player for the given duration, skipping players that are simulating talking.
+	 * @param player the player receiving the message
+	 * @param text the message content to display
+	 * @param time the display duration in milliseconds
 	 */
 	
-	/**
-	 * Show an on screen message to the player.
-	 * @param player the player to display the message to
-	 * @param text the message to display
-	 * @param time the duration of the message in milliseconds
-	 */
 	public static void showOnScreenMsg(Player player, String text, int time)
 	{
 		player.sendPacket(new ExShowScreenMessage(text, time));
 	}
 	
 	/**
-	 * Show an on screen message to the player.
-	 * @param player the player to display the message to
-	 * @param text the message to display
-	 * @param position the position on the screen
-	 * @param time the duration of the message in milliseconds
+	 * Shows on-screen text to the player at the given position for the given duration.
+	 * @param player the player receiving the message
+	 * @param text the message content to display
+	 * @param position the screen position for the message
+	 * @param time the display duration in milliseconds
 	 */
 	public static void showOnScreenMsg(Player player, String text, int position, int time)
 	{
@@ -4059,12 +4223,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Show an on screen message to the player.
-	 * @param player the player to display the message to
-	 * @param systemMsg the system message to display
-	 * @param position the position of the message on the screen
-	 * @param time the duration of the message in milliseconds
-	 * @param params values of parameters to replace in the system message (like S1, C1 etc.)
+	 * Shows a system-message on-screen at the given position, skipping players that are simulating talking.
+	 * @param player the player receiving the message
+	 * @param systemMsg the identifier for the message type
+	 * @param position the screen position for the message
+	 * @param time the display duration in milliseconds
+	 * @param params arguments inserted into the message template
 	 */
 	public static void showOnScreenMsg(Player player, SystemMessageId systemMsg, int position, int time, String... params)
 	{
@@ -4072,12 +4236,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
-	 * @param pos the object containing the spawn location coordinates
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * Spawns an NPC at the given positionable location.
+	 * @param npcId the identifier of the NPC to spawn
+	 * @param pos the position where the NPC appears
+	 * @return the newly created NPC
 	 */
 	public static Npc addSpawn(int npcId, IPositionable pos)
 	{
@@ -4085,13 +4247,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
-	 * @param pos the object containing the spawn location coordinates
-	 * @param instanceId the ID of the instance to spawn the NPC in (0 - the open world)
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * Spawns an NPC at the given location for a specific instance.
+	 * @param npcId the identifier of the NPC to spawn
+	 * @param pos the spawn location
+	 * @param instanceId the identifier of the instance
+	 * @return the newly created NPC
 	 */
 	public Npc addSpawn(int npcId, Location pos, int instanceId)
 	{
@@ -4099,13 +4259,13 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param summoner the NPC that requires this spawn
-	 * @param npcId the ID of the NPC to spawn
-	 * @param pos the object containing the spawn location coordinates
-	 * @param randomOffset if {@code true}, adds +/- 50~100 to X/Y coordinates of the spawn location
-	 * @param despawnDelay time in milliseconds till the NPC is despawned (0 - only despawned on server shutdown)
-	 * @return the {@link Npc} object of the newly spawned NPC, {@code null} if the NPC doesn't exist
+	 * Spawns an NPC at the given location, optionally with random offset and despawn delay, linked to a summoner.
+	 * @param summoner the NPC summoning the entity
+	 * @param npcId the identifier of the NPC to spawn
+	 * @param pos the position with coordinates and heading
+	 * @param randomOffset whether to apply a random position offset
+	 * @param despawnDelay milliseconds before the entity despawns
+	 * @return the newly created NPC
 	 */
 	public static Npc addSpawn(Npc summoner, int npcId, IPositionable pos, boolean randomOffset, long despawnDelay)
 	{
@@ -4113,13 +4273,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
-	 * @param pos the object containing the spawn location coordinates
-	 * @param isSummonSpawn if {@code true}, displays a summon animation on NPC spawn
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * Spawns an NPC at the given positionable location, optionally as a summon.
+	 * @param npcId the identifier of the NPC type
+	 * @param pos the position with coordinates
+	 * @param isSummonSpawn whether this is a summon spawn
+	 * @return the newly created NPC
 	 */
 	public static Npc addSpawn(int npcId, IPositionable pos, boolean isSummonSpawn)
 	{
@@ -4127,14 +4285,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
-	 * @param pos the object containing the spawn location coordinates
-	 * @param randomOffset if {@code true}, adds +/- 50~100 to X/Y coordinates of the spawn location
-	 * @param despawnDelay time in milliseconds till the NPC is despawned (0 - only despawned on server shutdown)
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * Spawns an NPC at the given positionable location with optional random offset and despawn delay.
+	 * @param npcId the identifier of the NPC to spawn
+	 * @param pos the position with coordinates
+	 * @param randomOffset whether to apply a random position variance
+	 * @param despawnDelay milliseconds before the NPC despawns
+	 * @return the newly created NPC
 	 */
 	public static Npc addSpawn(int npcId, IPositionable pos, boolean randomOffset, long despawnDelay)
 	{
@@ -4142,15 +4298,13 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
-	 * @param pos the object containing the spawn location coordinates
-	 * @param randomOffset if {@code true}, adds +/- 50~100 to X/Y coordinates of the spawn location
-	 * @param despawnDelay time in milliseconds till the NPC is despawned (0 - only despawned on server shutdown)
-	 * @param isSummonSpawn if {@code true}, displays a summon animation on NPC spawn
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * Spawns an NPC at the given positionable location with optional offset, despawn delay, and summon flag.
+	 * @param npcId the identifier of the NPC type
+	 * @param pos the position with coordinates
+	 * @param randomOffset whether to apply a random position offset
+	 * @param despawnDelay milliseconds before the NPC despawns
+	 * @param isSummonSpawn whether the spawn was created by a summon
+	 * @return the newly created spawn
 	 */
 	public static Npc addSpawn(int npcId, IPositionable pos, boolean randomOffset, long despawnDelay, boolean isSummonSpawn)
 	{
@@ -4158,19 +4312,14 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
-	 * @param pos the object containing the spawn location coordinates
-	 * @param randomOffset if {@code true}, adds +/- 50~100 to X/Y coordinates of the spawn location
-	 * @param despawnDelay time in milliseconds till the NPC is despawned (0 - only despawned on server shutdown)
-	 * @param isSummonSpawn if {@code true}, displays a summon animation on NPC spawn
-	 * @param instanceId the ID of the instance to spawn the NPC in (0 - the open world)
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable)
-	 * @see #addSpawn(int, IPositionable, boolean)
-	 * @see #addSpawn(int, IPositionable, boolean, long)
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * Spawns an NPC at the given positionable location with optional offset, despawn delay, summon flag, and instance.
+	 * @param npcId the identifier of the NPC type
+	 * @param pos the position with coordinates
+	 * @param randomOffset whether to apply a random position offset
+	 * @param despawnDelay milliseconds before the NPC despawns
+	 * @param isSummonSpawn whether this is a summoned entity
+	 * @param instanceId the identifier of the world instance
+	 * @return the created NPC
 	 */
 	public static Npc addSpawn(int npcId, IPositionable pos, boolean randomOffset, long despawnDelay, boolean isSummonSpawn, int instanceId)
 	{
@@ -4178,17 +4327,15 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
+	 * Spawns an NPC at the given coordinates with optional random offset and despawn delay.
+	 * @param npcId the identifier of the NPC type to spawn
 	 * @param x the X coordinate of the spawn location
 	 * @param y the Y coordinate of the spawn location
-	 * @param z the Z coordinate (height) of the spawn location
-	 * @param heading the heading of the NPC
-	 * @param randomOffset if {@code true}, adds +/- 50~100 to X/Y coordinates of the spawn location
-	 * @param despawnDelay time in milliseconds till the NPC is despawned (0 - only despawned on server shutdown)
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * @param z the Z coordinate of the spawn location
+	 * @param heading the direction the NPC faces
+	 * @param randomOffset whether to add random variation to the coordinates
+	 * @param despawnDelay milliseconds before the NPC despawns
+	 * @return the newly created NPC
 	 */
 	public static Npc addSpawn(int npcId, int x, int y, int z, int heading, boolean randomOffset, long despawnDelay)
 	{
@@ -4196,15 +4343,13 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
+	 * Spawns an NPC at the given coordinates.
+	 * @param npcId the identifier of the NPC to spawn
 	 * @param x the X coordinate of the spawn location
 	 * @param y the Y coordinate of the spawn location
-	 * @param z the Z coordinate (height) of the spawn location
-	 * @param heading the heading of the NPC
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * @param z the Z coordinate of the spawn location
+	 * @param heading the direction the NPC faces
+	 * @return the newly created NPC
 	 */
 	public static Npc addSpawn(int npcId, int x, int y, int z, int heading)
 	{
@@ -4212,18 +4357,16 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
-	 * @param x the X coordinate of the spawn location
-	 * @param y the Y coordinate of the spawn location
-	 * @param z the Z coordinate (height) of the spawn location
-	 * @param heading the heading of the NPC
-	 * @param randomOffset if {@code true}, adds +/- 50~100 to X/Y coordinates of the spawn location
-	 * @param despawnDelay time in milliseconds till the NPC is despawned (0 - only despawned on server shutdown)
-	 * @param isSummonSpawn if {@code true}, displays a summon animation on NPC spawn
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean, int)
+	 * Spawns an NPC at the given coordinates with optional offset, despawn delay, and summon flag.
+	 * @param npcId the identifier of the NPC type
+	 * @param x the X coordinate of the spawn point
+	 * @param y the Y coordinate of the spawn point
+	 * @param z the Z coordinate of the spawn point
+	 * @param heading the direction the NPC faces
+	 * @param randomOffset whether to add random variation to the coordinates
+	 * @param despawnDelay milliseconds before the NPC despawns
+	 * @param isSummonSpawn whether the spawn was created by a summon
+	 * @return the newly created NPC
 	 */
 	public static Npc addSpawn(int npcId, int x, int y, int z, int heading, boolean randomOffset, long despawnDelay, boolean isSummonSpawn)
 	{
@@ -4231,20 +4374,17 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param npcId the ID of the NPC to spawn
+	 * Spawns an NPC at the given coordinates with optional offset, despawn delay, summon flag, and instance.
+	 * @param npcId the identifier of the NPC type to spawn
 	 * @param x the X coordinate of the spawn location
 	 * @param y the Y coordinate of the spawn location
-	 * @param z the Z coordinate (height) of the spawn location
-	 * @param heading the heading of the NPC
-	 * @param randomOffset if {@code true}, adds +/- 50~100 to X/Y coordinates of the spawn location
-	 * @param despawnDelay time in milliseconds till the NPC is despawned (0 - only despawned on server shutdown)
-	 * @param isSummonSpawn if {@code true}, displays a summon animation on NPC spawn
-	 * @param instanceId the ID of the instance to spawn the NPC in (0 - the open world)
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean)
+	 * @param z the Z coordinate of the spawn location
+	 * @param heading the direction the NPC faces
+	 * @param randomOffset whether to add random variation to the coordinates
+	 * @param despawnDelay milliseconds before the NPC despawns
+	 * @param isSummonSpawn whether the NPC was created via a summon
+	 * @param instanceId the identifier of the NPC instance
+	 * @return the newly created NPC
 	 */
 	public static Npc addSpawn(int npcId, int x, int y, int z, int heading, boolean randomOffset, long despawnDelay, boolean isSummonSpawn, int instanceId)
 	{
@@ -4252,21 +4392,18 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add a temporary spawn of the specified NPC.
-	 * @param summoner the NPC that requires this spawn
-	 * @param npcId the ID of the NPC to spawn
+	 * Spawns and broadcasts an NPC at the given coordinates, applying offset, despawn timer, summon flag, and instance, optionally linked to a summoner.
+	 * @param summoner the owning NPC, or null
+	 * @param npcId the identifier of the NPC type to spawn
 	 * @param xValue the X coordinate of the spawn location
 	 * @param yValue the Y coordinate of the spawn location
-	 * @param zValue the Z coordinate (height) of the spawn location
-	 * @param heading the heading of the NPC
-	 * @param randomOffset if {@code true}, adds +/- 50~100 to X/Y coordinates of the spawn location
-	 * @param despawnDelay time in milliseconds till the NPC is despawned (0 - only despawned on server shutdown)
-	 * @param isSummonSpawn if {@code true}, displays a summon animation on NPC spawn
-	 * @param instanceId the ID of the instance to spawn the NPC in (0 - the open world)
-	 * @return the {@link Npc} object of the newly spawned NPC or {@code null} if the NPC doesn't exist
-	 * @see #addSpawn(int, IPositionable, boolean, long, boolean, int)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long)
-	 * @see #addSpawn(int, int, int, int, int, boolean, long, boolean)
+	 * @param zValue the Z coordinate of the spawn location
+	 * @param heading the direction the NPC should face
+	 * @param randomOffset whether to apply a random offset to X and Y
+	 * @param despawnDelay milliseconds before the NPC despawns
+	 * @param isSummonSpawn whether to treat the NPC as a summon
+	 * @param instanceId the instance id for the spawn
+	 * @return the spawned NPC, or null if the spawn failed
 	 */
 	public static Npc addSpawn(Npc summoner, int npcId, int xValue, int yValue, int zValue, int heading, boolean randomOffset, long despawnDelay, boolean isSummonSpawn, int instanceId)
 	{
@@ -4340,13 +4477,14 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param trapId
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @param heading
-	 * @param instanceId
-	 * @return
+	 * Creates and spawns an invincible trap with full HP and MP at the given coordinates.
+	 * @param trapId the identifier of the NPC template used as a trap
+	 * @param x the X coordinate of the spawn location
+	 * @param y the Y coordinate of the spawn location
+	 * @param z the Z coordinate of the spawn location
+	 * @param heading the direction the trap faces
+	 * @param instanceId the identifier of the trap instance
+	 * @return the newly spawned trap
 	 */
 	public Trap addTrap(int trapId, int x, int y, int z, int heading, int instanceId)
 	{
@@ -4361,9 +4499,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param master
-	 * @param minionId
-	 * @return
+	 * Spawns a minion for the given master monster.
+	 * @param master the monster acting as the minion master
+	 * @param minionId the identifier of the minion type to spawn
+	 * @return the newly created minion
 	 */
 	public Npc addMinion(Monster master, int minionId)
 	{
@@ -4371,10 +4510,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get the amount of an item in player's inventory.
-	 * @param player the player whose inventory to check
-	 * @param itemId the ID of the item whose amount to get
-	 * @return the amount of the specified item in player's inventory
+	 * Returns the total count of the given item in the player inventory.
+	 * @param player the player to check
+	 * @param itemId the identifier of the item
+	 * @return the total number of items found
 	 */
 	public static int getQuestItemsCount(Player player, int itemId)
 	{
@@ -4382,10 +4521,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get the total amount of all specified items in player's inventory.
-	 * @param player the player whose inventory to check
-	 * @param itemIds a list of IDs of items whose amount to get
-	 * @return the summary amount of all listed items in player's inventory
+	 * Returns the combined count of the given items in the player inventory, capped at {@code Long.MAX_VALUE}.
+	 * @param player the player whose inventory is checked
+	 * @param itemIds the identifiers of the items to count
+	 * @return the total sum of counts for all matching items
 	 */
 	public int getQuestItemsCount(Player player, int... itemIds)
 	{
@@ -4401,12 +4540,13 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			{
 				if (item.getId() == itemId)
 				{
-					if ((count + item.getCount()) > Integer.MAX_VALUE)
+					final long itemCount = item.getCount();
+					if ((count + itemCount) > Integer.MAX_VALUE)
 					{
 						return Integer.MAX_VALUE;
 					}
 					
-					count += item.getCount();
+					count += itemCount;
 				}
 			}
 		}
@@ -4415,10 +4555,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Check if the player has the specified item in his inventory.
-	 * @param player the player whose inventory to check for the specified item
-	 * @param item the {@link ItemHolder} object containing the ID and count of the item to check
-	 * @return {@code true} if the player has the required count of the item
+	 * Checks whether the player has the given item, verifying the required count.
+	 * @param player the player to check
+	 * @param item the item to look for
+	 * @return {@code true} if the player has the item
 	 */
 	protected static boolean hasItem(Player player, ItemHolder item)
 	{
@@ -4426,12 +4566,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Check if the player has the required count of the specified item in his inventory.
-	 * @param player the player whose inventory to check for the specified item
-	 * @param item the {@link ItemHolder} object containing the ID and count of the item to check
-	 * @param checkCount if {@code true}, check if each item is at least of the count specified in the ItemHolder,<br>
-	 *            otherwise check only if the player has the item at all
-	 * @return {@code true} if the player has the item
+	 * Checks whether the player has the given item, optionally verifying the required count.
+	 * @param player the player to check
+	 * @param item the required item
+	 * @param checkCount whether to verify the required amount
+	 * @return {@code true} if the requirements are met
 	 */
 	protected static boolean hasItem(Player player, ItemHolder item, boolean checkCount)
 	{
@@ -4449,12 +4588,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Check if the player has all the specified items in his inventory and, if necessary, if their count is also as required.
-	 * @param player the player whose inventory to check for the specified item
-	 * @param checkCount if {@code true}, check if each item is at least of the count specified in the ItemHolder,<br>
-	 *            otherwise check only if the player has the item at all
-	 * @param itemList a list of {@link ItemHolder} objects containing the IDs of the items to check
-	 * @return {@code true} if the player has all the items from the list
+	 * Checks whether the player has every item in the list, optionally verifying counts; returns false for an empty list.
+	 * @param player the player to check
+	 * @param checkCount whether to verify item quantities
+	 * @param itemList the items to validate
+	 * @return {@code true} if all items are present
 	 */
 	protected static boolean hasAllItems(Player player, boolean checkCount, ItemHolder... itemList)
 	{
@@ -4475,10 +4613,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Check for an item in player's inventory.
-	 * @param player the player whose inventory to check for quest items
-	 * @param itemId the ID of the item to check for
-	 * @return {@code true} if the item exists in player's inventory, {@code false} otherwise
+	 * Checks whether the given item exists in the player inventory.
+	 * @param player the player to check
+	 * @param itemId the identifier of the item to find
+	 * @return {@code true} if the item is found
 	 */
 	public static boolean hasQuestItems(Player player, int itemId)
 	{
@@ -4486,10 +4624,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Check for multiple items in player's inventory.
-	 * @param player the player whose inventory to check for quest items
-	 * @param itemIds a list of item IDs to check for
-	 * @return {@code true} if all items exist in player's inventory, {@code false} otherwise
+	 * Checks whether the player has all the given items; returns false for an empty array.
+	 * @param player the player to check
+	 * @param itemIds the identifiers of the required items
+	 * @return {@code true} if all items are found
 	 */
 	public static boolean hasQuestItems(Player player, int... itemIds)
 	{
@@ -4511,10 +4649,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Check for multiple items in player's inventory.
-	 * @param player the player whose inventory to check for quest items
-	 * @param itemIds a list of item IDs to check for
-	 * @return {@code true} if at least one items exist in player's inventory, {@code false} otherwise
+	 * Checks whether the player has any of the given items in their inventory.
+	 * @param player the player whose inventory is checked
+	 * @param itemIds the identifiers of the items to look for
+	 * @return {@code true} if at least one item exists
 	 */
 	public boolean hasAtLeastOneQuestItem(Player player, int... itemIds)
 	{
@@ -4531,11 +4669,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Extensive player ownership check for single or multiple items.<br>
-	 * Checks inventory, warehouse and summon.
-	 * @param player the player to check for quest items
-	 * @param itemIds a list of item IDs to check for
-	 * @return {@code true} if player owns at least one items, {@code false} otherwise.
+	 * Checks whether the player owns any of the given items across inventory, warehouse, pet, servitors, mail attachments, and active auctions.
+	 * @param player the player to check
+	 * @param itemIds the identifiers of the items to look for
+	 * @return {@code true} if at least one item is found
 	 */
 	public boolean ownsAtLeastOneItem(Player player, int... itemIds)
 	{
@@ -4579,10 +4716,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get the enchantment level of an item in player's inventory.
-	 * @param player the player whose item to check
-	 * @param itemId the ID of the item whose enchantment level to get
-	 * @return the enchantment level of the item or 0 if the item was not found
+	 * Returns the enchant level of the given item in the player inventory, or 0 if not found.
+	 * @param player the player to check
+	 * @param itemId the identifier of the item
+	 * @return the enchant level
 	 */
 	public static int getEnchantLevel(Player player, int itemId)
 	{
@@ -4596,10 +4733,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Give Adena to the player.
-	 * @param player the player to whom to give the Adena
+	 * Gives Adena to the player, optionally applying server reward rates.
+	 * @param player the player receiving the Adena
 	 * @param count the amount of Adena to give
-	 * @param applyRates if {@code true} quest rates will be applied to the amount
+	 * @param applyRates whether to apply reward rate logic instead of a direct grant
 	 */
 	public static void giveAdena(Player player, int count, boolean applyRates)
 	{
@@ -4614,9 +4751,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Give a reward to player using multipliers.
-	 * @param player the player to whom to give the item
-	 * @param holder
+	 * Rewards the player with the item described by the given holder.
+	 * @param player the player receiving the items
+	 * @param holder the holder containing the reward data
 	 */
 	public static void rewardItems(Player player, ItemHolder holder)
 	{
@@ -4624,10 +4761,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Give a reward to player using multipliers.
-	 * @param player the player to whom to give the item
-	 * @param itemId the ID of the item to give
-	 * @param countValue the amount of items to give
+	 * Rewards the player with an item, applying type-based reward multipliers.
+	 * @param player the player receiving the items
+	 * @param itemId the identifier of the item to give
+	 * @param countValue the base amount to reward
 	 */
 	public static void rewardItems(Player player, int itemId, int countValue)
 	{
@@ -4705,10 +4842,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Send the system message and the status update packets to the player.
-	 * @param player the player that has got the item
-	 * @param item the item obtain by the player
-	 * @param count the item count
+	 * Sends the appropriate item- or Adena-obtained message and refreshes the player weight and Adena packets.
+	 * @param player the player receiving the message
+	 * @param item the item being rewarded
+	 * @param count the amount of the reward to display
 	 */
 	private static void sendItemGetMessage(Player player, Item item, int count)
 	{
@@ -4744,10 +4881,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Give item/reward to the player
-	 * @param player
-	 * @param itemId
-	 * @param count
+	 * Gives a specific amount of an item to a player.
+	 * @param player the player who will receive the items
+	 * @param itemId the identifier of the item to give
+	 * @param count the number of items to provide
 	 */
 	public static void giveItems(Player player, int itemId, int count)
 	{
@@ -4755,9 +4892,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Give item/reward to the player
-	 * @param player
-	 * @param holder
+	 * Gives items to a player using the id and count from an item holder.
+	 * @param player the player who will receive the items
+	 * @param holder the holder containing the item data
 	 */
 	protected static void giveItems(Player player, ItemHolder holder)
 	{
@@ -4765,10 +4902,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param player
-	 * @param itemId
-	 * @param count
-	 * @param enchantlevel
+	 * Gives a specific amount of an item to a player at the given enchant level.
+	 * @param player the player receiving the items
+	 * @param itemId the identifier of the item template
+	 * @param count the amount of items to give
+	 * @param enchantlevel the enchantment level to apply
 	 */
 	public static void giveItems(Player player, int itemId, int count, int enchantlevel)
 	{
@@ -4807,15 +4945,14 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Give the specified player a set amount of items if he is lucky enough.<br>
-	 * Not recommended to use this for non-stacking items.
-	 * @param player the player to give the item(s) to
-	 * @param itemId the ID of the item to give
-	 * @param amountToGive the amount of items to give
-	 * @param limit the maximum amount of items the player can have. Won't give more if this limit is reached. 0 - no limit.
-	 * @param dropChance the drop chance as a decimal digit from 0 to 1
-	 * @param playSound if true, plays ItemSound.quest_itemget when items are given and ItemSound.quest_middle when the limit is reached
-	 * @return {@code true} if limit > 0 and the limit was reached or if limit <= 0 and items were given; {@code false} in all other cases
+	 * Gives a random amount of an item to a player based on a drop chance, capped by a limit.
+	 * @param player the player who will receive the item
+	 * @param itemId the identifier of the item to give
+	 * @param amountToGive the maximum quantity of the item to give
+	 * @param limit the upper bound for the held amount
+	 * @param dropChance the success rate between 0.0 and 1.0
+	 * @param playSound whether to play a sound effect when the item is given
+	 * @return {@code true} if the item was given, {@code false} otherwise
 	 */
 	public static boolean giveItemRandomly(Player player, int itemId, int amountToGive, int limit, double dropChance, boolean playSound)
 	{
@@ -4823,16 +4960,15 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Give the specified player a set amount of items if he is lucky enough.<br>
-	 * Not recommended to use this for non-stacking items.
-	 * @param player the player to give the item(s) to
-	 * @param npc the NPC that "dropped" the item (can be null)
-	 * @param itemId the ID of the item to give
-	 * @param amountToGive the amount of items to give
-	 * @param limit the maximum amount of items the player can have. Won't give more if this limit is reached. 0 - no limit.
-	 * @param dropChance the drop chance as a decimal digit from 0 to 1
-	 * @param playSound if true, plays ItemSound.quest_itemget when items are given and ItemSound.quest_middle when the limit is reached
-	 * @return {@code true} if limit > 0 and the limit was reached or if limit <= 0 and items were given; {@code false} in all other cases
+	 * Gives a random amount of an item from an npc to a player based on a drop chance, capped by a limit.
+	 * @param player the player who will receive the item
+	 * @param npc the npc that provides the item
+	 * @param itemId the identifier of the item to give
+	 * @param amountToGive the maximum amount of the item to give
+	 * @param limit the upper bound for the held amount
+	 * @param dropChance the probability of the drop occurring
+	 * @param playSound whether to play a sound effect when the item is given
+	 * @return {@code true} if the item was given, {@code false} otherwise
 	 */
 	public static boolean giveItemRandomly(Player player, Npc npc, int itemId, int amountToGive, int limit, double dropChance, boolean playSound)
 	{
@@ -4840,17 +4976,16 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Give the specified player a random amount of items if he is lucky enough.<br>
-	 * Not recommended to use this for non-stacking items.
-	 * @param player the player to give the item(s) to
-	 * @param npc the NPC that "dropped" the item (can be null)
-	 * @param itemId the ID of the item to give
-	 * @param minAmount the minimum amount of items to give
-	 * @param maxAmount the maximum amount of items to give (will give a random amount between min/maxAmount multiplied by quest rates)
-	 * @param limit the maximum amount of items the player can have. Won't give more if this limit is reached. 0 - no limit.
-	 * @param dropChance the drop chance as a decimal digit from 0 to 1
-	 * @param playSound if true, plays ItemSound.quest_itemget when items are given and ItemSound.quest_middle when the limit is reached
-	 * @return {@code true} if limit > 0 and the limit was reached or if limit <= 0 and items were given; {@code false} in all other cases
+	 * Gives a random quest-item amount to a player, applying champion multipliers and respecting the held limit.
+	 * @param player the player who will receive the item
+	 * @param npc the npc associated with the reward
+	 * @param itemId the identifier of the item to give
+	 * @param minAmount the minimum quantity to award
+	 * @param maxAmount the maximum quantity to award
+	 * @param limit the maximum total a player can hold, or 0 for no limit
+	 * @param dropChance the probability between 0.0 and 1.0
+	 * @param playSound whether to play a sound effect on receipt
+	 * @return {@code true} if an item was given or the limit was reached, {@code false} otherwise
 	 */
 	public static boolean giveItemRandomly(Player player, Npc npc, int itemId, int minAmount, int maxAmount, int limit, double dropChance, boolean playSound)
 	{
@@ -4921,11 +5056,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Take an amount of a specified item from player's inventory.
-	 * @param player the player whose item to take
-	 * @param itemId the ID of the item to take
-	 * @param amount the amount to take
-	 * @return {@code true} if any items were taken, {@code false} otherwise
+	 * Removes a quantity of an item from a player inventory, unequipping it first if needed.
+	 * @param player the player who will lose the items
+	 * @param itemId the identifier of the item to remove
+	 * @param amount the quantity to take
+	 * @return {@code true} if removed, {@code false} otherwise
 	 */
 	public static boolean takeItems(Player player, int itemId, int amount)
 	{
@@ -4957,6 +5092,13 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		return true;
 	}
 	
+	/**
+	 * Removes the given amount of an item instance from the player.
+	 * @param player the player who will lose the item
+	 * @param item the item instance to remove
+	 * @param toDelete the amount to remove
+	 * @return {@code true} if removed, {@code false} otherwise
+	 */
 	private static boolean takeItem(Player player, Item item, int toDelete)
 	{
 		if (item.isEquipped())
@@ -4977,10 +5119,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Take a set amount of a specified item from player's inventory.
-	 * @param player the player whose item to take
-	 * @param holder the {@link ItemHolder} object containing the ID and count of the item to take
-	 * @return {@code true} if the item was taken, {@code false} otherwise
+	 * Removes items from a player based on an item holder.
+	 * @param player the player who will lose the items
+	 * @param holder the holder containing the item id and count to remove
+	 * @return {@code true} if the items were removed, {@code false} otherwise
 	 */
 	protected static boolean takeItem(Player player, ItemHolder holder)
 	{
@@ -4988,10 +5130,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Take a set amount of all specified items from player's inventory.
-	 * @param player the player whose items to take
-	 * @param itemList the list of {@link ItemHolder} objects containing the IDs and counts of the items to take
-	 * @return {@code true} if all items were taken, {@code false} otherwise
+	 * Removes a list of items from a player only if all are present.
+	 * @param player the player who will lose the items
+	 * @param itemList the items to remove
+	 * @return {@code true} if all items were removed, {@code false} otherwise
 	 */
 	protected static boolean takeAllItems(Player player, ItemHolder... itemList)
 	{
@@ -5019,11 +5161,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Take an amount of all specified items from player's inventory.
-	 * @param player the player whose items to take
-	 * @param amount the amount to take of each item
-	 * @param itemIds a list or an array of IDs of the items to take
-	 * @return {@code true} if all items were taken, {@code false} otherwise
+	 * Removes a quantity of each of several items from a player inventory.
+	 * @param player the player who will lose the items
+	 * @param amount the quantity of each item to remove
+	 * @param itemIds the ids of the items to take
+	 * @return {@code true} if all items were removed, {@code false} otherwise
 	 */
 	public static boolean takeItems(Player player, int amount, int... itemIds)
 	{
@@ -5040,8 +5182,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Send a packet in order to play a sound to the player.
-	 * @param player the player whom to send the packet
+	 * Plays a sound for a player by sound name.
+	 * @param player the player who will hear the sound
 	 * @param sound the name of the sound to play
 	 */
 	public static void playSound(Player player, String sound)
@@ -5050,9 +5192,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Send a packet in order to play a sound to the player.
-	 * @param player the player whom to send the packet
-	 * @param sound the {@link QuestSound} object of the sound to play
+	 * Plays a quest sound for a player.
+	 * @param player the player who will hear the sound
+	 * @param sound the quest sound to play
 	 */
 	public static void playSound(Player player, QuestSound sound)
 	{
@@ -5060,10 +5202,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Add EXP and SP as quest reward.
-	 * @param player the player whom to reward with the EXP/SP
-	 * @param exp the amount of EXP to give to the player
-	 * @param sp the amount of SP to give to the player
+	 * Adds experience and skill points to a player, applying premium and quest rates and granting PC Cafe points.
+	 * @param player the player receiving the rewards
+	 * @param exp the base amount of experience to add
+	 * @param sp the base amount of skill points to add
 	 */
 	public static void addExpAndSp(Player player, long exp, int sp)
 	{
@@ -5077,15 +5219,14 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			addSp *= PremiumSystemConfig.PREMIUM_RATE_QUEST_SP;
 		}
 		
-		player.addExpAndSp((long) player.calcStat(Stat.EXPSP_RATE, addExp * RatesConfig.RATE_QUEST_REWARD_XP, null, null), (int) player.calcStat(Stat.EXPSP_RATE, addSp * RatesConfig.RATE_QUEST_REWARD_SP, null, null));
+		player.addExpAndSp((long) player.getStat().getValue(Stat.EXPSP_RATE, addExp * RatesConfig.RATE_QUEST_REWARD_XP), (int) player.getStat().getValue(Stat.EXPSP_RATE, addSp * RatesConfig.RATE_QUEST_REWARD_SP));
 		PcCafePointsManager.getInstance().givePcCafePoint(player, (long) (addExp * RatesConfig.RATE_QUEST_REWARD_XP));
 	}
 	
 	/**
-	 * Get a random integer from 0 (inclusive) to {@code max} (exclusive).<br>
-	 * Use this method instead of importing {@link org.l2jmobius.commons.util.Rnd} utility.
-	 * @param max the maximum value for randomization
-	 * @return a random integer number from 0 to {@code max - 1}
+	 * Generates a random integer.
+	 * @param max the upper limit (exclusive)
+	 * @return a random integer between 0 and max
 	 */
 	public static int getRandom(int max)
 	{
@@ -5093,11 +5234,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random integer from {@code min} (inclusive) to {@code max} (inclusive).<br>
-	 * Use this method instead of importing {@link org.l2jmobius.commons.util.Rnd} utility.
-	 * @param min the minimum value for randomization
-	 * @param max the maximum value for randomization
-	 * @return a random integer number from {@code min} to {@code max}
+	 * Generates a random integer within a range.
+	 * @param min the minimum value of the range
+	 * @param max the maximum value of the range
+	 * @return a random integer between min and max
 	 */
 	public static int getRandom(int min, int max)
 	{
@@ -5105,10 +5245,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random long from 0 (inclusive) to {@code max} (exclusive).<br>
-	 * Use this method instead of importing {@link org.l2jmobius.commons.util.Rnd} utility.
-	 * @param max the maximum value for randomization
-	 * @return a random long number from 0 to {@code max - 1}
+	 * Generates a random long.
+	 * @param max the upper limit (exclusive)
+	 * @return a random long between 0 and max
 	 */
 	public static long getRandom(long max)
 	{
@@ -5116,11 +5255,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random long from {@code min} (inclusive) to {@code max} (inclusive).<br>
-	 * Use this method instead of importing {@link org.l2jmobius.commons.util.Rnd} utility.
-	 * @param min the minimum value for randomization
-	 * @param max the maximum value for randomization
-	 * @return a random long number from {@code min} to {@code max}
+	 * Generates a random long within a range.
+	 * @param min the minimum possible value
+	 * @param max the maximum possible value
+	 * @return a random long between min and max
 	 */
 	public static long getRandom(long min, long max)
 	{
@@ -5128,9 +5266,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random boolean.<br>
-	 * Use this method instead of importing {@link org.l2jmobius.commons.util.Rnd} utility.
-	 * @return {@code true} or {@code false} randomly
+	 * Generates a random boolean value.
+	 * @return a randomly selected boolean value
 	 */
 	public static boolean getRandomBoolean()
 	{
@@ -5138,10 +5275,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random entry.
-	 * @param <T>
-	 * @param array of values.
-	 * @return one value from array.
+	 * Selects a random element from the provided array.
+	 * @param <T> the type of elements in the array
+	 * @param array the array of elements to choose from
+	 * @return a random element, or null if the array is empty
 	 */
 	@SuppressWarnings("unchecked")
 	public static <T> T getRandomEntry(T... array)
@@ -5155,10 +5292,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random entry.
-	 * @param <T>
-	 * @param list of values.
-	 * @return one value from list.
+	 * Selects a random element from the provided list.
+	 * @param <T> the type of elements in the list
+	 * @param list the list to select an item from
+	 * @return a random element, or null if the list is empty
 	 */
 	public static <T> T getRandomEntry(List<T> list)
 	{
@@ -5171,9 +5308,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get a random entry.
-	 * @param array of Integers.
-	 * @return one Integer from array.
+	 * Selects a random integer from the provided array.
+	 * @param array the array of integers to choose from
+	 * @return a randomly selected integer from the array
 	 */
 	public static int getRandomEntry(int... array)
 	{
@@ -5181,10 +5318,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Get the ID of the item equipped in the specified inventory slot of the player.
-	 * @param player the player whose inventory to check
-	 * @param slot the location in the player's inventory to check
-	 * @return the ID of the item equipped in the specified inventory slot or 0 if the slot is empty or item is {@code null}.
+	 * Retrieves the item id from a player equipment slot.
+	 * @param player the player to check
+	 * @param slot the index of the equipment slot
+	 * @return the id of the item in that slot, or 0 if empty
 	 */
 	public static int getItemEquipped(Player player, int slot)
 	{
@@ -5192,7 +5329,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @return the number of ticks from the {@link org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager}.
+	 * Retrieves the current number of game ticks.
+	 * @return the current count of game ticks
 	 */
 	public static int getGameTicks()
 	{
@@ -5200,13 +5338,12 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Execute a procedure for each player depending on the parameters.
-	 * @param player the player on which the procedure will be executed
-	 * @param npc the related NPC
-	 * @param isSummon {@code true} if the event that called this method was originated by the player's summon, {@code false} otherwise
-	 * @param includeParty if {@code true}, #actionForEachPlayer(Player, Npc, boolean) will be called with the player's party members
-	 * @param includeCommandChannel if {@code true}, {@link #actionForEachPlayer(Player, Npc, boolean)} will be called with the player's command channel members
-	 * @see #actionForEachPlayer(Player, Npc, boolean)
+	 * Executes an action for a player and optionally their party or command channel members.
+	 * @param player the primary player to perform the action on
+	 * @param npc the npc associated with the action
+	 * @param isSummon whether the action involves a summon
+	 * @param includeParty whether party members should receive the action
+	 * @param includeCommandChannel whether command channel members should receive the action
 	 */
 	public void executeForEachPlayer(Player player, Npc npc, boolean isSummon, boolean includeParty, boolean includeCommandChannel)
 	{
@@ -5237,10 +5374,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Overridable method called from {@link #executeForEachPlayer(Player, Npc, boolean, boolean, boolean)}
-	 * @param player the player on which the action will be run
-	 * @param npc the NPC related to this action
-	 * @param isSummon {@code true} if the event that called this method was originated by the player's summon
+	 * Executes an action for each player involved, intended to be overridden by quest scripts.
+	 * @param player the player the action targets
+	 * @param npc the npc associated with the action
+	 * @param isSummon whether the action involves a summon
 	 */
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
@@ -5248,9 +5385,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Open a door if it is present on the instance and it is not open.
-	 * @param doorId the ID of the door to open
-	 * @param instanceId the ID of the instance the door is in (0 if the door is not not inside an instance)
+	 * Opens a door within an instance if it exists and is closed.
+	 * @param doorId the identifier of the door
+	 * @param instanceId the identifier of the instance
 	 */
 	public void openDoor(int doorId, int instanceId)
 	{
@@ -5266,9 +5403,9 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Close a door if it is present in a specified the instance and it is open.
-	 * @param doorId the ID of the door to close
-	 * @param instanceId the ID of the instance the door is in (0 if the door is not not inside an instance)
+	 * Closes a door within an instance if it exists and is open.
+	 * @param doorId the identifier of the door
+	 * @param instanceId the identifier of the instance
 	 */
 	public void closeDoor(int doorId, int instanceId)
 	{
@@ -5284,10 +5421,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Retrieve a door from an instance or the real world.
-	 * @param doorId the ID of the door to get
-	 * @param instanceId the ID of the instance the door is in (0 if the door is not not inside an instance)
-	 * @return the found door or {@code null} if no door with that ID and instance ID was found
+	 * Retrieves a door, preferring an instance-scoped lookup and falling back to global data.
+	 * @param doorId the identifier of the door
+	 * @param instanceId the identifier of the instance
+	 * @return the door if found, or null
 	 */
 	public Door getDoor(int doorId, int instanceId)
 	{
@@ -5313,10 +5450,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Teleport a player into/out of an instance.
+	 * Teleports the player to the location within the given instance.
 	 * @param player the player to teleport
-	 * @param loc the {@link Location} object containing the destination coordinates
-	 * @param instanceId the ID of the instance to teleport the player to (0 to teleport out of an instance)
+	 * @param loc the destination location
+	 * @param instanceId the identifier of the target instance
 	 */
 	public void teleportPlayer(Player player, Location loc, int instanceId)
 	{
@@ -5324,21 +5461,21 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Teleport a player into/out of an instance.
+	 * Teleports the player to the location within the given instance, optionally applying a random offset.
 	 * @param player the player to teleport
-	 * @param loc the {@link Location} object containing the destination coordinates
-	 * @param instanceId the ID of the instance to teleport the player to (0 to teleport out of an instance)
-	 * @param allowRandomOffset if {@code true}, will randomize the teleport coordinates by +/-Config.MAX_OFFSET_ON_TELEPORT
+	 * @param loc the destination location
+	 * @param instanceId the identifier of the target instance
+	 * @param allowRandomOffset {@code true} to apply a random offset
 	 */
 	public void teleportPlayer(Player player, Location loc, int instanceId, boolean allowRandomOffset)
 	{
-		player.teleToLocation(loc, instanceId, allowRandomOffset ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0);
+		player.teleToLocation(loc, allowRandomOffset ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0, InstanceManager.getInstance().getInstance(instanceId));
 	}
 	
 	/**
-	 * Monster is running and attacking the character.
-	 * @param npc the NPC that performs the attack
-	 * @param target the target of the attack
+	 * Sets an npc to running and orders its AI to attack the target.
+	 * @param npc the npc instance to update
+	 * @param target the creature the npc should attack
 	 */
 	protected void addAttackDesire(Npc npc, Creature target)
 	{
@@ -5346,10 +5483,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Monster is running and attacking the target.
-	 * @param npc the NPC that performs the attack
-	 * @param target the target of the attack
-	 * @param desire the desire to perform the attack
+	 * Orders an npc AI to attack the target with the given desire.
+	 * @param npc the npc that will perform the action
+	 * @param target the creature the npc should attack
+	 * @param desire the amount of desire to add
 	 */
 	protected void addAttackDesire(Npc npc, Creature target, int desire)
 	{
@@ -5363,10 +5500,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds desire to move to the given NPC.
-	 * @param npc the NPC
-	 * @param loc the location
-	 * @param desire the desire
+	 * Orders an npc AI to move toward a location.
+	 * @param npc the npc that will perform the move
+	 * @param loc the target location for the move
+	 * @param desire the priority weight of this movement goal
 	 */
 	protected void addMoveToDesire(Npc npc, Location loc, int desire)
 	{
@@ -5374,10 +5511,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Instantly cast a skill upon the given target.
-	 * @param npc the caster NPC
-	 * @param target the target of the cast
-	 * @param skill the skill to cast
+	 * Targets a playable and casts a skill from a skill holder.
+	 * @param npc the npc performing the action
+	 * @param target the playable entity receiving the skill
+	 * @param skill the holder containing the skill data
 	 */
 	protected void castSkill(Npc npc, Playable target, SkillHolder skill)
 	{
@@ -5386,10 +5523,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Instantly cast a skill upon the given target.
-	 * @param npc the caster NPC
-	 * @param target the target of the cast
-	 * @param skill the skill to cast
+	 * Targets a playable and casts a skill.
+	 * @param npc the npc performing the action
+	 * @param target the playable entity being targeted
+	 * @param skill the skill to be cast
 	 */
 	protected void castSkill(Npc npc, Playable target, Skill skill)
 	{
@@ -5398,11 +5535,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds the desire to cast a skill to the given NPC.
-	 * @param npc the NPC whom cast the skill
-	 * @param target the skill target
-	 * @param skill the skill to cast
-	 * @param desire the desire to cast the skill
+	 * Adds a skill-cast desire for an npc against a creature target using a skill holder.
+	 * @param npc the npc performing the action
+	 * @param target the target of the cast
+	 * @param skill the holder containing the skill data
+	 * @param desire the priority value for this cast
 	 */
 	protected void addSkillCastDesire(Npc npc, Creature target, SkillHolder skill, int desire)
 	{
@@ -5410,11 +5547,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Adds the desire to cast a skill to the given NPC.
-	 * @param npc the NPC whom cast the skill
-	 * @param target the skill target
-	 * @param skill the skill to cast
-	 * @param desire the desire to cast the skill
+	 * Adds a skill-cast desire for an npc against a creature target.
+	 * @param npc the npc performing the action
+	 * @param target the target of the cast
+	 * @param skill the skill to be cast
+	 * @param desire the amount of hate or desire to add
 	 */
 	protected void addSkillCastDesire(Npc npc, Creature target, Skill skill, int desire)
 	{
@@ -5428,19 +5565,19 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Sends the special camera packet to the player.
-	 * @param player the player
-	 * @param creature the watched creature
-	 * @param force
-	 * @param angle1
-	 * @param angle2
-	 * @param time
-	 * @param range
-	 * @param duration
-	 * @param relYaw
-	 * @param relPitch
-	 * @param isWide
-	 * @param relAngle
+	 * Sends a special camera effect to a player.
+	 * @param player the player who will receive the effect
+	 * @param creature the creature the camera focuses on
+	 * @param force the force value for the camera movement
+	 * @param angle1 the first camera angle
+	 * @param angle2 the second camera angle
+	 * @param time the time duration for the effect
+	 * @param range the distance range for the camera
+	 * @param duration the total duration of the effect
+	 * @param relYaw the relative yaw value
+	 * @param relPitch the relative pitch value
+	 * @param isWide whether the camera should be wide
+	 * @param relAngle the relative angle for positioning
 	 */
 	public static void specialCamera(Player player, Creature creature, int force, int angle1, int angle2, int time, int range, int duration, int relYaw, int relPitch, int isWide, int relAngle)
 	{
@@ -5448,18 +5585,18 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Sends the special camera packet to the player.
-	 * @param player
-	 * @param creature
-	 * @param force
-	 * @param angle1
-	 * @param angle2
-	 * @param time
-	 * @param duration
-	 * @param relYaw
-	 * @param relPitch
-	 * @param isWide
-	 * @param relAngle
+	 * Sends a special camera effect to a player relative to the player.
+	 * @param player the player who will receive the effect
+	 * @param creature the creature the camera focuses on
+	 * @param force the strength of the camera movement
+	 * @param angle1 the first camera angle
+	 * @param angle2 the second camera angle
+	 * @param time the starting time for the effect
+	 * @param duration how long the effect lasts
+	 * @param relYaw the relative yaw value
+	 * @param relPitch the relative pitch value
+	 * @param isWide whether the view should be wide
+	 * @param relAngle the relative angle for the effect
 	 */
 	public static void specialCameraEx(Player player, Creature creature, int force, int angle1, int angle2, int time, int duration, int relYaw, int relPitch, int isWide, int relAngle)
 	{
@@ -5467,20 +5604,20 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Sends the special camera packet to the player.
-	 * @param player
-	 * @param creature
-	 * @param force
-	 * @param angle1
-	 * @param angle2
-	 * @param time
-	 * @param range
-	 * @param duration
-	 * @param relYaw
-	 * @param relPitch
-	 * @param isWide
-	 * @param relAngle
-	 * @param unk
+	 * Sends a special camera effect to a player with an extra packet parameter.
+	 * @param player the player who will receive the effect
+	 * @param creature the creature the camera focuses on
+	 * @param force the force of the camera movement
+	 * @param angle1 the first camera angle
+	 * @param angle2 the second camera angle
+	 * @param time the time duration for the transition
+	 * @param range the distance range of the camera
+	 * @param duration the total duration of the effect
+	 * @param relYaw the relative yaw value
+	 * @param relPitch the relative pitch value
+	 * @param isWide whether the camera should be wide
+	 * @param relAngle the relative angle for the camera
+	 * @param unk an unknown parameter used by the packet
 	 */
 	public static void specialCamera3(Player player, Creature creature, int force, int angle1, int angle2, int time, int range, int duration, int relYaw, int relPitch, int isWide, int relAngle, int unk)
 	{
@@ -5488,10 +5625,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param player
-	 * @param x
-	 * @param y
-	 * @param z
+	 * Adds a marker to a player radar.
+	 * @param player the player who will receive the marker
+	 * @param x the x coordinate of the marker
+	 * @param y the y coordinate of the marker
+	 * @param z the z coordinate of the marker
 	 */
 	public static void addRadar(Player player, int x, int y, int z)
 	{
@@ -5499,10 +5637,11 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param player
-	 * @param x
-	 * @param y
-	 * @param z
+	 * Removes a marker from a player radar.
+	 * @param player the player whose radar will be updated
+	 * @param x the x coordinate of the marker to remove
+	 * @param y the y coordinate of the marker to remove
+	 * @param z the z coordinate of the marker to remove
 	 */
 	public void removeRadar(Player player, int x, int y, int z)
 	{
@@ -5510,13 +5649,20 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * @param player
+	 * Removes all markers from a player radar.
+	 * @param player the player whose radar should be cleared
 	 */
 	public void clearRadar(Player player)
 	{
 		player.getRadar().removeAllMarkers();
 	}
 	
+	/**
+	 * Returns the quest state of the clan leader when within range of the npc.
+	 * @param player the clan member
+	 * @param npc the npc used for the distance check
+	 * @return the clan leader quest state, or null
+	 */
 	public QuestState getClanLeaderQuestState(Player player, Npc npc)
 	{
 		// If player is the leader, retrieves directly the qS and bypass others checks.
@@ -5553,6 +5699,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		return null;
 	}
 	
+	/**
+	 * Assigns this quest to the given offline members.
+	 * @param objectsId the object ids of the offline members
+	 */
 	private void setQuestToOfflineMembers(List<Integer> objectsId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -5577,6 +5727,10 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 		}
 	}
 	
+	/**
+	 * Removes this quest from the offline members of the given clan.
+	 * @param clanId the id of the clan
+	 */
 	private void deleteQuestToOfflineMembers(int clanId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -5597,8 +5751,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Sets the current quest to clan offline's members
-	 * @param player the current player (should be clan leader)
+	 * Assigns this quest to all members of the player clan.
+	 * @param player the clan member whose clan is processed
 	 */
 	public void setQuestToClanMembers(Player player)
 	{
@@ -5619,8 +5773,8 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	}
 	
 	/**
-	 * Finish the current quest to a clan's members
-	 * @param player clan's leader
+	 * Finishes this quest for all members of the player clan.
+	 * @param player the clan member whose clan is processed
 	 */
 	public void finishQuestToClan(Player player)
 	{

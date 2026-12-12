@@ -38,6 +38,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.NodeList;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
@@ -50,7 +51,8 @@ import org.l2jmobius.loginserver.network.gameserverpackets.receive.ServerStatus;
 import org.l2jmobius.loginserver.util.Subnet;
 
 /**
- * The Class GameServerTable loads the game server names and initialize the game server tables.
+ * This class is responsible for loading game server names from configuration files.<br>
+ * It initializes the internal data structures used to manage the list of available game servers.
  * @author KenM
  */
 public class GameServerTable implements IXmlReader
@@ -68,7 +70,9 @@ public class GameServerTable implements IXmlReader
 	private KeyPair[] _keyPairs;
 	
 	/**
-	 * Instantiates a new game server table.
+	 * Initializes a new instance of the {@code GameServerTable} class.<br>
+	 * This constructor calls {@code load} and {@code loadRegisteredGameServers}.<br>
+	 * It also initializes the RSA keys for secure communication.
 	 */
 	public GameServerTable()
 	{
@@ -81,6 +85,11 @@ public class GameServerTable implements IXmlReader
 		LOGGER.info("Cached " + _keyPairs.length + " RSA keys for Game Server communication.");
 	}
 	
+	/**
+	 * Loads the game server names from the configuration file.<br>
+	 * This method clears existing data and parses {@code data/servername.xml}.<br>
+	 * It logs the total number of servers loaded to the logger.
+	 */
 	@Override
 	public void load()
 	{
@@ -89,18 +98,27 @@ public class GameServerTable implements IXmlReader
 		LOGGER.info("Loaded " + SERVER_NAMES.size() + " server names.");
 	}
 	
+	/**
+	 * Parses the server information from an XML document.<br>
+	 * This method populates the internal server name map.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the XML document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
 		final NodeList servers = document.getElementsByTagName("server");
 		for (int s = 0; s < servers.getLength(); s++)
 		{
-			SERVER_NAMES.put(parseInteger(servers.item(s).getAttributes(), "id"), parseString(servers.item(s).getAttributes(), "name"));
+			final NamedNodeMap attrs = servers.item(s).getAttributes();
+			SERVER_NAMES.put(parseInteger(attrs, "id"), parseString(attrs, "name"));
 		}
 	}
 	
 	/**
-	 * Inits the RSA keys.
+	 * Initializes the {@code KeyPair} array with new RSA keys.<br>
+	 * These keys are used for secure communication between servers.<br>
+	 * It generates a specific number of keys based on the {@code KEYS_SIZE} constant.
 	 */
 	private void initRSAKeys()
 	{
@@ -121,7 +139,9 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Load registered game servers.
+	 * Loads all registered game servers from the database.<br>
+	 * This method populates the {@code GAME_SERVER_TABLE} map.<br>
+	 * It executes a SQL query to fetch server IDs and hex IDs.
 	 */
 	private void loadRegisteredGameServers()
 	{
@@ -143,8 +163,9 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Gets the registered game servers.
-	 * @return the registered game servers
+	 * Retrieves all game servers currently registered in the system.<br>
+	 * The data is returned as a map where the key is the server ID.
+	 * @return A {@code Map} containing integer IDs and their corresponding {@code GameServerInfo} objects.
 	 */
 	public Map<Integer, GameServerInfo> getRegisteredGameServers()
 	{
@@ -152,9 +173,10 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Gets the registered game server by id.
-	 * @param id the game server Id
-	 * @return the registered game server by id
+	 * Retrieves a {@code GameServerInfo} object using its unique identifier.<br>
+	 * This method looks up the server in the internal registry.
+	 * @param id The unique integer ID of the game server.
+	 * @return The {@code GameServerInfo} associated with the provided ID, or {@code null} if not found.
 	 */
 	public GameServerInfo getRegisteredGameServerById(int id)
 	{
@@ -162,9 +184,10 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Checks for registered game server on id.
-	 * @param id the id
-	 * @return true, if successful
+	 * Checks if a game server is registered with the given ID.<br>
+	 * This method looks up the {@code id} in the internal registry.
+	 * @param id The unique identifier of the game server to check.
+	 * @return {@code true} if the server exists, {@code false} otherwise.
 	 */
 	public boolean hasRegisteredGameServerOnId(int id)
 	{
@@ -172,9 +195,10 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Register with first available id.
-	 * @param gsi the game server information DTO
-	 * @return true, if successful
+	 * Registers a new game server using the first available ID found in the system.<br>
+	 * This method ensures that no two servers share the same identifier.
+	 * @param gsi The {@code GameServerInfo} object to register.
+	 * @return {@code true} if the registration was successful, or {@code false} if no IDs are available.
 	 */
 	public boolean registerWithFirstAvailableId(GameServerInfo gsi)
 	{
@@ -196,10 +220,11 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Register a game server.
-	 * @param id the id
-	 * @param gsi the gsi
-	 * @return true, if successful
+	 * Registers a new game server with the specified ID.<br>
+	 * This method ensures that no two servers share the same ID.
+	 * @param id The unique identifier for the game server.
+	 * @param gsi The {@code GameServerInfo} object containing server details.
+	 * @return {@code true} if the registration was successful, or {@code false} if the ID is already taken.
 	 */
 	public boolean register(int id, GameServerInfo gsi)
 	{
@@ -217,8 +242,9 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Wrapper method.
-	 * @param gsi the game server info DTO.
+	 * Saves the game server information to the database.<br>
+	 * This method uses the data provided in the {@code GameServerInfo} object.
+	 * @param gsi The {@code GameServerInfo} object containing the server details.
 	 */
 	public void registerServerOnDB(GameServerInfo gsi)
 	{
@@ -226,10 +252,11 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Register server on db.
-	 * @param hexId the hex id
-	 * @param id the id
-	 * @param externalHost the external host
+	 * Saves a new game server to the database.<br>
+	 * This method registers the server in memory and inserts its details into the table.
+	 * @param hexId The unique identifier for the server in hexadecimal format.
+	 * @param id The numerical ID assigned to the server.
+	 * @param externalHost The network address where the server is hosted.
 	 */
 	public void registerServerOnDB(byte[] hexId, int id, String externalHost)
 	{
@@ -249,9 +276,10 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Gets the server name by id.
-	 * @param id the id
-	 * @return the server name by id
+	 * Retrieves the name of a game server using its unique identifier.<br>
+	 * This method looks up the {@code id} in the internal server map.
+	 * @param id The unique identification number for the game server.
+	 * @return The name of the server as a {@code String}, or {@code null} if not found.
 	 */
 	public String getServerNameById(int id)
 	{
@@ -259,8 +287,10 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Gets the server names.
-	 * @return the game server names map.
+	 * Retrieves a map of all server names.<br>
+	 * The keys in the {@code Map} are the unique server IDs.<br>
+	 * The values are the corresponding server names.
+	 * @return A {@code Map<Integer, String>} containing all registered server names.
 	 */
 	public Map<Integer, String> getServerNames()
 	{
@@ -268,8 +298,9 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Gets the key pair.
-	 * @return a random key pair.
+	 * Retrieves a random {@code KeyPair} from the internal collection.<br>
+	 * This method uses {@code Rnd} to select an index between 0 and 9.
+	 * @return A randomly selected {@code KeyPair}.
 	 */
 	public KeyPair getKeyPair()
 	{
@@ -277,9 +308,10 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * String to hex.
-	 * @param string the string to convert.
-	 * @return return the hex representation.
+	 * Converts a hexadecimal string into a byte array.<br>
+	 * The input {@code string} must be a valid hex representation.
+	 * @param string The hexadecimal string to convert.
+	 * @return A {@code byte[]} representing the hex value.
 	 */
 	private byte[] stringToHex(String string)
 	{
@@ -287,9 +319,11 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Hex to string.
-	 * @param hex the hex value to convert.
-	 * @return the string representation.
+	 * Converts a byte array into its hexadecimal string representation.<br>
+	 * This method uses {@code BigInteger} to perform the conversion.<br>
+	 * It returns the literal {@code null} as a string if the input is {@code null}.
+	 * @param hex The byte array to be converted.
+	 * @return The resulting hexadecimal string.
 	 */
 	private String hexToString(byte[] hex)
 	{
@@ -425,11 +459,12 @@ public class GameServerTable implements IXmlReader
 		 */
 		public void setStatus(int status)
 		{
-			if (LoginServer.getInstance().getStatus() == ServerStatus.STATUS_DOWN)
+			final int loginServerStatus = LoginServer.getInstance().getStatus();
+			if (loginServerStatus == ServerStatus.STATUS_DOWN)
 			{
 				_status = ServerStatus.STATUS_DOWN;
 			}
-			else if (LoginServer.getInstance().getStatus() == ServerStatus.STATUS_GM_ONLY)
+			else if (loginServerStatus == ServerStatus.STATUS_GM_ONLY)
 			{
 				_status = ServerStatus.STATUS_GM_ONLY;
 			}
@@ -733,8 +768,9 @@ public class GameServerTable implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of GameServerTable.
-	 * @return single instance of GameServerTable
+	 * Retrieves the singleton instance of the {@code GameServerTable}.<br>
+	 * This provides a global access point to the game server data.
+	 * @return The single instance of {@code GameServerTable}.
 	 */
 	public static GameServerTable getInstance()
 	{

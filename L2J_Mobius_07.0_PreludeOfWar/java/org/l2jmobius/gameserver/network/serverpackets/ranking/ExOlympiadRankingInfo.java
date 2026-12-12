@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet contains information regarding the rankings for the Olympiad event.<br>
+ * It provides data about players categorized by their specific ranking scope and category.
  * @author NviX
  */
 public class ExOlympiadRankingInfo extends ServerPacket
@@ -47,6 +49,17 @@ public class ExOlympiadRankingInfo extends ServerPacket
 	private final Map<Integer, StatSet> _playerList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
+	/**
+	 * Creates a new {@code ExOlympiadRankingInfo} packet.<br>
+	 * This constructor initializes the ranking data for a specific player.<br>
+	 * It retrieves the current ranking lists from the {@code RankManager}.
+	 * @param player The {@code Player} object associated with this ranking info.
+	 * @param tabId The identifier for the ranking tab.
+	 * @param rankingType The type of ranking to display.
+	 * @param unk An unknown value used for packet compatibility.
+	 * @param classId The unique identifier for the character class.
+	 * @param serverId The unique identifier for the server.
+	 */
 	public ExOlympiadRankingInfo(Player player, int tabId, int rankingType, int unk, int classId, int serverId)
 	{
 		_player = player;
@@ -125,7 +138,7 @@ public class ExOlympiadRankingInfo extends ServerPacket
 									buffer.writeSizedString(plr.getString("name"));
 									buffer.writeSizedString(plr.getString("clanName"));
 									buffer.writeInt(id2);
-									writeSnapshot(buffer, _snapshotList, player.getInt("charId"), id2);
+									writeSnapshot(buffer, _snapshotList, plr.getInt("charId"), id2);
 									
 									buffer.writeInt(ServerConfig.SERVER_ID);
 									buffer.writeInt(plr.getInt("level"));
@@ -240,14 +253,14 @@ public class ExOlympiadRankingInfo extends ServerPacket
 									buffer.writeInt(id2); // class rank
 									buffer.writeInt(id2);
 									buffer.writeInt(ServerConfig.SERVER_ID);
-									buffer.writeInt(player.getInt("level"));
-									buffer.writeInt(player.getInt("classId"));
-									buffer.writeInt(player.getInt("clanLevel")); // clan level
-									buffer.writeInt(player.getInt("competitions_won")); // win count
-									buffer.writeInt(player.getInt("competitions_lost")); // lose count
-									buffer.writeInt(player.getInt("olympiad_points")); // points
-									buffer.writeInt(player.getInt("count")); // hero counts
-									buffer.writeInt(player.getInt("legend_count")); // legend counts
+									buffer.writeInt(plr.getInt("level"));
+									buffer.writeInt(plr.getInt("classId"));
+									buffer.writeInt(plr.getInt("clanLevel")); // clan level
+									buffer.writeInt(plr.getInt("competitions_won")); // win count
+									buffer.writeInt(plr.getInt("competitions_lost")); // lose count
+									buffer.writeInt(plr.getInt("olympiad_points")); // points
+									buffer.writeInt(plr.getInt("count")); // hero counts
+									buffer.writeInt(plr.getInt("legend_count")); // legend counts
 								}
 							}
 						}
@@ -264,8 +277,7 @@ public class ExOlympiadRankingInfo extends ServerPacket
 	}
 	
 	/**
-	 * Writes the snapshot rank of {@code charId}, or the fallback value when it is not in {@code snapshot}.
-	 * A row missing from the snapshot wrote nothing and shifted every following row.
+	 * Writes the snapshot rank of {@code charId}, or the fallback value when it is not in {@code snapshot}. A row missing from the snapshot wrote nothing and shifted every following row.
 	 * @param buffer the packet buffer
 	 * @param snapshot the snapshot list to search
 	 * @param charId the character to look up

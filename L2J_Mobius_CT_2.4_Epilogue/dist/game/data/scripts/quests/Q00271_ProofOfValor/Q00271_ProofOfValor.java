@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00271_ProofOfValor;
 
@@ -22,11 +26,10 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Proof of Valor (271)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00271_ProofOfValor extends Quest
 {
@@ -46,6 +49,7 @@ public class Q00271_ProofOfValor extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 4;
+	private static final int REQUIRED_FANGS = 50;
 	
 	public Q00271_ProofOfValor()
 	{
@@ -60,81 +64,81 @@ public class Q00271_ProofOfValor extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30577-04.htm"))
+		if ((qs == null) || !event.equalsIgnoreCase("30577-04.htm") || !qs.isCreated() || (player.getRace() != Race.ORC) || (player.getLevel() < MIN_LEVEL))
 		{
-			qs.startQuest();
-			return hasAtLeastOneQuestItem(player, NECKLACE_OF_VALOR, NECKLACE_OF_COURAGE) ? "30577-08.html" : event;
+			return null;
 		}
 		
-		return null;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1))
-		{
-			final long count = getQuestItemsCount(killer, KASHA_WOLF_FANG);
-			final int amount = ((getRandom(100) < 25) && (count < 49)) ? 2 : 1;
-			giveItems(killer, KASHA_WOLF_FANG, amount);
-			if ((count + amount) >= 50)
-			{
-				qs.setCond(2, true);
-			}
-			else
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
+		qs.startQuest();
+		return hasAtLeastOneQuestItem(player, NECKLACE_OF_VALOR, NECKLACE_OF_COURAGE) ? "30577-08.html" : event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (player.getRace() != Race.ORC)
 			{
-				htmltext = (player.getRace() == Race.ORC) ? (player.getLevel() >= MIN_LEVEL) ? (hasAtLeastOneQuestItem(player, NECKLACE_OF_VALOR, NECKLACE_OF_COURAGE)) ? "30577-07.htm" : "30577-03.htm" : "30577-02.htm" : "30577-01.htm";
-				break;
+				return "30577-01.htm";
 			}
-			case State.STARTED:
+			
+			if (player.getLevel() < MIN_LEVEL)
 			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "30577-05.html";
-						break;
-					}
-					case 2:
-					{
-						if (getQuestItemsCount(player, KASHA_WOLF_FANG) >= 50)
-						{
-							if (getRandom(100) <= 13)
-							{
-								rewardItems(player, NECKLACE_OF_VALOR, 1);
-								giveItems(player, HEALING_POTION, 10);
-							}
-							else
-							{
-								rewardItems(player, NECKLACE_OF_COURAGE, 1);
-							}
-							
-							takeItems(player, KASHA_WOLF_FANG, -1);
-							qs.exitQuest(true, true);
-							htmltext = "30577-06.html";
-						}
-						break;
-					}
-				}
-				break;
+				return "30577-02.htm";
 			}
+			
+			return hasAtLeastOneQuestItem(player, NECKLACE_OF_VALOR, NECKLACE_OF_COURAGE) ? "30577-07.htm" : "30577-03.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		// Retail keys the turn-in on the fang count alone, not on the cond.
+		if (getQuestItemsCount(player, KASHA_WOLF_FANG) < REQUIRED_FANGS)
+		{
+			return "30577-05.html";
+		}
+		
+		if (getRandom(100) <= 13)
+		{
+			rewardItems(player, NECKLACE_OF_VALOR, 1);
+			giveItems(player, HEALING_POTION, 10);
+		}
+		else
+		{
+			rewardItems(player, NECKLACE_OF_COURAGE, 1);
+		}
+		
+		takeItems(player, KASHA_WOLF_FANG, -1);
+		qs.exitQuest(true, true);
+		return "30577-06.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail hands the fangs to one party member near the kill who still needs them.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 1, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		final long count = getQuestItemsCount(member, KASHA_WOLF_FANG);
+		final int amount = ((count < (REQUIRED_FANGS - 1)) && (getRandom(100) <= 25)) ? 2 : 1;
+		giveItems(member, KASHA_WOLF_FANG, amount);
+		if ((count + amount) >= REQUIRED_FANGS)
+		{
+			qs.setCond(2, true);
+		}
+		else
+		{
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

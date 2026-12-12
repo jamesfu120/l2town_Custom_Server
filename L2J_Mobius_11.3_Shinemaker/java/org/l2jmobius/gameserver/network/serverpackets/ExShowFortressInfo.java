@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display information about a fortress.<br>
+ * It contains data regarding the current state of a {@code Fort}.
  * @author KenM
  */
 public class ExShowFortressInfo extends ServerPacket
 {
 	public static final ExShowFortressInfo STATIC_PACKET = new ExShowFortressInfo();
 	
+	/**
+	 * Private constructor for the {@code ExShowFortressInfo} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExShowFortressInfo.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExShowFortressInfo()
 	{
 	}

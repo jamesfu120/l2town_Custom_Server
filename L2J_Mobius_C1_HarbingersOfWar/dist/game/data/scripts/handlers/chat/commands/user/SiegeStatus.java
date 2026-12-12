@@ -25,6 +25,9 @@ import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the {@code /siegestatus} chat command for players.<br>
+ * It provides information about current siege events and active zones.<br>
+ * This class interacts with {@code SiegeManager} to retrieve real-time data.
  * @author Tryskell
  */
 public class SiegeStatus implements IUserCommandHandler
@@ -37,6 +40,14 @@ public class SiegeStatus implements IUserCommandHandler
 	private static final String INSIDE_SIEGE_ZONE = "Castle Siege in Progress";
 	private static final String OUTSIDE_SIEGE_ZONE = "No Castle Siege Area";
 	
+	/**
+	 * Handles the command to view current siege status.<br>
+	 * This method checks if the {@code Player} is a noble clan leader.<br>
+	 * It then sends an HTML message showing member locations and kill counts.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -90,6 +101,11 @@ public class SiegeStatus implements IUserCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available command IDs.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing all valid command identifiers.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

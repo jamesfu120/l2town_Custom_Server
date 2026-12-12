@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.handler.VoicedCommandHandler;
 import org.l2jmobius.gameserver.managers.SellBuffsManager;
 
 /**
- * Sell Buffs voiced commands.
+ * Handles the voice commands for selling buffs.<br>
+ * This class processes {@code IVoicedCommandHandler} requests related to the buff selling system.
  * @author St3eT
  */
 public class SellBuffCommandHandler implements IVoicedCommandHandler
@@ -34,6 +35,11 @@ public class SellBuffCommandHandler implements IVoicedCommandHandler
 		"sellbuffs",
 	};
 	
+	/**
+	 * Private constructor for the {@code SellBuffCommandHandler} class.<br>
+	 * This prevents other classes from creating new instances of this handler.<br>
+	 * It ensures that only the intended registration logic is executed.
+	 */
 	private SellBuffCommandHandler()
 	{
 		if (SellBuffsConfig.SELLBUFF_ENABLED)
@@ -42,6 +48,15 @@ public class SellBuffCommandHandler implements IVoicedCommandHandler
 		}
 	}
 	
+	/**
+	 * Handles the execution of voiced commands for selling buffs.<br>
+	 * It checks if the {@code command} matches the allowed list.<br>
+	 * If it matches, it opens the sell menu for the {@code player}.
+	 * @param command The name of the command typed by the user.
+	 * @param player The {@code Player} who executed the command.
+	 * @param params Additional parameters provided with the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, String params)
 	{
@@ -58,12 +73,22 @@ public class SellBuffCommandHandler implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported voiced commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * This is the entry point for the {@code SellBuffCommandHandler} class.<br>
+	 * It initializes a new instance of the handler to start the application.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new SellBuffCommandHandler();

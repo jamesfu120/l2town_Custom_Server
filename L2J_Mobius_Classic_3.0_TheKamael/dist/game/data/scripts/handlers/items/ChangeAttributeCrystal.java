@@ -32,10 +32,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.attributechange.ExChangeAttributeItemList;
 
 /**
+ * Handles the logic for using a {@code ChangeAttributeCrystal} item.<br>
+ * This class processes attribute changes when a player interacts with the crystal.<br>
+ * It ensures that the correct attributes are modified on the {@code Player} entity.
  * @author Mobius
  */
 public class ChangeAttributeCrystal implements IItemHandler
 {
+	/**
+	 * Handles the logic for using an item to change attributes.<br>
+	 * It checks if the user is a {@code Player} and not in store mode.<br>
+	 * It identifies compatible weapons in the inventory to display for selection.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item being used to trigger the change.
+	 * @param forceUse A flag indicating if the action should be forced.
+	 * @return {@code true} if the operation was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -67,8 +79,9 @@ public class ChangeAttributeCrystal implements IItemHandler
 			return false;
 		}
 		
-		player.sendPacket(new ExChangeAttributeItemList(1, item.getId(), itemList));
-		player.sendPacket(new ExChangeAttributeItemList(0, item.getId(), itemList));
+		final int itemId = item.getId();
+		player.sendPacket(new ExChangeAttributeItemList(1, itemId, itemList));
+		player.sendPacket(new ExChangeAttributeItemList(0, itemId, itemList));
 		return true;
 	}
 }

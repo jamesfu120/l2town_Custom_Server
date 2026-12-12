@@ -6,7 +6,7 @@
 		<acquire exp="993837" sp="14907" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="45" />
@@ -14,6 +14,32 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4693" max="10971" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.1105">
+					<item id="5313" min="1" max="1" chance="0.1628" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="24.8372" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5314" min="1" max="1" chance="0.1628" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="24.8372" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5318" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5319" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Boot Lining -->
+				</group>
+				<group chance="10.8431">
+					<item id="1886" min="1" max="1" chance="100" /> <!-- Silver Mold -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="2.9306" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5502" min="1" max="1" chance="2.9306" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5515" min="1" max="1" chance="2.9306" /> <!-- Sealed Majestic Gauntlet Design -->
+				<item id="5503" min="1" max="1" chance="2.9306" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="54.5" />
@@ -26,26 +52,6 @@
 			<skill id="4437" level="4" /> <!-- Greater Bleed Resistance -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5313" min="1" max="1" chance="0.03" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="5314" min="1" max="1" chance="0.03" /> <!-- Sealed Boots of Nightmare -->
-				<item id="5318" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5319" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Boots -->
-				<item id="57" min="10234" max="23880" chance="70" /> <!-- Adena -->
-				<item id="1886" min="1" max="1" chance="26.11" /> <!-- Silver Mold -->
-				<item id="5503" min="1" max="1" chance="4.421" /> <!-- Sealed Majestic Boot Lining -->
-				<item id="5514" min="1" max="1" chance="4.388" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5515" min="1" max="1" chance="4.379" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="5502" min="1" max="1" chance="4.369" /> <!-- Sealed Boots of Nightmare Lining -->
-			</drop>
-			<spoil>
-				<item id="5503" min="1" max="1" chance="21.13" /> <!-- Sealed Majestic Boot Lining -->
-				<item id="5514" min="1" max="1" chance="20.98" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5502" min="1" max="1" chance="20.38" /> <!-- Sealed Boots of Nightmare Lining -->
-				<item id="5515" min="1" max="1" chance="19.46" /> <!-- Sealed Majestic Gauntlet Design -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21401" level="84" type="Monster" name="Hexa Beetle">
 		<race>BUG</race>
@@ -53,7 +59,7 @@
 		<acquire exp="1943222" sp="29148" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="45" />
@@ -78,7 +84,7 @@
 		<acquire exp="993837" sp="14907" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="37" />
@@ -86,6 +92,32 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4693" max="10971" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.1105">
+					<item id="5313" min="1" max="1" chance="0.1628" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="24.8372" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5314" min="1" max="1" chance="0.1628" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="24.8372" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5318" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5319" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Boot Lining -->
+				</group>
+				<group chance="18.0718">
+					<item id="1887" min="1" max="1" chance="100" /> <!-- Varnish of Purity -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="2.9306" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5502" min="1" max="1" chance="2.9306" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5515" min="1" max="1" chance="2.9306" /> <!-- Sealed Majestic Gauntlet Design -->
+				<item id="5503" min="1" max="1" chance="2.9306" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="52.8" />
@@ -98,26 +130,6 @@
 			<skill id="4437" level="4" /> <!-- Greater Bleed Resistance -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5313" min="1" max="1" chance="0.03" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="5314" min="1" max="1" chance="0.03" /> <!-- Sealed Boots of Nightmare -->
-				<item id="5318" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5319" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Boots -->
-				<item id="57" min="10234" max="23880" chance="70" /> <!-- Adena -->
-				<item id="1887" min="1" max="1" chance="43.47" /> <!-- Varnish of Purity -->
-				<item id="5514" min="1" max="1" chance="4.451" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5515" min="1" max="1" chance="4.44" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="5503" min="1" max="1" chance="4.371" /> <!-- Sealed Majestic Boot Lining -->
-				<item id="5502" min="1" max="1" chance="4.355" /> <!-- Sealed Boots of Nightmare Lining -->
-			</drop>
-			<spoil>
-				<item id="5515" min="1" max="1" chance="21.42" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="5514" min="1" max="1" chance="20.94" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5502" min="1" max="1" chance="20.31" /> <!-- Sealed Boots of Nightmare Lining -->
-				<item id="5503" min="1" max="1" chance="20.13" /> <!-- Sealed Majestic Boot Lining -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21403" level="84" type="Monster" name="Katraxith">
 		<race>BUG</race>
@@ -125,7 +137,7 @@
 		<acquire exp="1980478" sp="29707" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="37" />
@@ -152,7 +164,7 @@
 		<acquire exp="993837" sp="14907" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="45" />
@@ -160,6 +172,32 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4693" max="10971" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.1105">
+					<item id="5313" min="1" max="1" chance="0.1628" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="24.8372" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5314" min="1" max="1" chance="0.1628" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="24.8372" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5318" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5319" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Boot Lining -->
+				</group>
+				<group chance="22.179">
+					<item id="1888" min="1" max="1" chance="100" /> <!-- Synthetic Cokes -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="2.9306" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5502" min="1" max="1" chance="2.9306" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5515" min="1" max="1" chance="2.9306" /> <!-- Sealed Majestic Gauntlet Design -->
+				<item id="5503" min="1" max="1" chance="2.9306" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="54.5" />
@@ -172,26 +210,6 @@
 			<skill id="4437" level="4" /> <!-- Greater Bleed Resistance -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5313" min="1" max="1" chance="0.03" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="5314" min="1" max="1" chance="0.03" /> <!-- Sealed Boots of Nightmare -->
-				<item id="5318" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5319" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Boots -->
-				<item id="57" min="10234" max="23880" chance="70" /> <!-- Adena -->
-				<item id="1888" min="1" max="3" chance="28.46" /> <!-- Synthetic Cokes -->
-				<item id="5515" min="1" max="1" chance="4.479" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="5514" min="1" max="1" chance="4.425" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5503" min="1" max="1" chance="4.386" /> <!-- Sealed Majestic Boot Lining -->
-				<item id="5502" min="1" max="1" chance="4.363" /> <!-- Sealed Boots of Nightmare Lining -->
-			</drop>
-			<spoil>
-				<item id="5514" min="1" max="1" chance="21.22" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5503" min="1" max="1" chance="21.16" /> <!-- Sealed Majestic Boot Lining -->
-				<item id="5515" min="1" max="1" chance="20.94" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="5502" min="1" max="1" chance="20.74" /> <!-- Sealed Boots of Nightmare Lining -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21405" level="84" type="Monster" name="Tera Beetle">
 		<race>BUG</race>
@@ -199,7 +217,7 @@
 		<acquire exp="1980478" sp="29707" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="45" />
@@ -227,7 +245,7 @@
 		<acquire exp="691558" sp="10373" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="40" />
@@ -235,6 +253,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3298" max="7710" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4401">
+					<item id="5522" min="1" max="1" chance="49.7511" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="1" max="1" chance="49.7511" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="5316" min="1" max="1" chance="0.2489" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5311" min="1" max="1" chance="0.2489" /> <!-- Sealed Armor of Nightmare -->
+				</group>
+				<group chance="34.2921">
+					<item id="1889" min="1" max="1" chance="100" /> <!-- Synthetic Braid -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5522" min="1" max="1" chance="0.8306" /> <!-- Sealed Armor of Nightmare Pattern -->
+				<item id="5523" min="1" max="1" chance="0.8306" /> <!-- Sealed Majestic Plate Armor Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25" />
@@ -246,20 +284,6 @@
 			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5311" min="1" max="1" chance="0.0075" /> <!-- Sealed Armor of Nightmare -->
-				<item id="5316" min="1" max="1" chance="0.0075" /> <!-- Sealed Majestic Plate Armor -->
-				<item id="57" min="7193" max="16783" chance="70" /> <!-- Adena -->
-				<item id="1889" min="1" max="3" chance="41.36" /> <!-- Synthetic Braid -->
-				<item id="5523" min="1" max="1" chance="1.299" /> <!-- Sealed Majestic Plate Armor Pattern -->
-				<item id="5522" min="1" max="1" chance="1.218" /> <!-- Sealed Armor of Nightmare Pattern -->
-			</drop>
-			<spoil>
-				<item id="5522" min="1" max="1" chance="5.82" /> <!-- Sealed Armor of Nightmare Pattern -->
-				<item id="5523" min="1" max="1" chance="5.819" /> <!-- Sealed Majestic Plate Armor Pattern -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21407" level="84" type="Monster" name="Imperial Knight">
 		<race>UNDEAD</race>
@@ -268,7 +292,7 @@
 		<acquire exp="1375920" sp="20638" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="40" />
@@ -295,7 +319,7 @@
 		<acquire exp="708492" sp="10627" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="50" />
@@ -303,6 +327,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3380" max="7902" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4511">
+					<item id="5522" min="1" max="1" chance="49.7511" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="1" max="1" chance="49.7511" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="5316" min="1" max="1" chance="0.2489" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5311" min="1" max="1" chance="0.2489" /> <!-- Sealed Armor of Nightmare -->
+				</group>
+				<group chance="8.0485">
+					<item id="1890" min="1" max="1" chance="100" /> <!-- Mithril Alloy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5522" min="1" max="1" chance="0.8513" /> <!-- Sealed Armor of Nightmare Pattern -->
+				<item id="5523" min="1" max="1" chance="0.8513" /> <!-- Sealed Majestic Plate Armor Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="28" />
@@ -317,20 +361,6 @@
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 			<skill id="4438" level="2" /> <!-- Greater Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5311" min="1" max="1" chance="0.0075" /> <!-- Sealed Armor of Nightmare -->
-				<item id="5316" min="1" max="1" chance="0.0075" /> <!-- Sealed Majestic Plate Armor -->
-				<item id="57" min="7372" max="17200" chance="70" /> <!-- Adena -->
-				<item id="1890" min="1" max="1" chance="20.11" /> <!-- Mithril Alloy -->
-				<item id="5523" min="1" max="1" chance="1.338" /> <!-- Sealed Majestic Plate Armor Pattern -->
-				<item id="5522" min="1" max="1" chance="1.289" /> <!-- Sealed Armor of Nightmare Pattern -->
-			</drop>
-			<spoil>
-				<item id="5523" min="1" max="1" chance="6" /> <!-- Sealed Majestic Plate Armor Pattern -->
-				<item id="5522" min="1" max="1" chance="5.951" /> <!-- Sealed Armor of Nightmare Pattern -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21409" level="84" type="Monster" name="Imperial Royal Guard">
 		<race>UNDEAD</race>
@@ -339,7 +369,7 @@
 		<acquire exp="1387139" sp="20807" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="50" />
@@ -367,7 +397,7 @@
 		<acquire exp="1010772" sp="15161" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="45" />
@@ -375,6 +405,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4775" max="11163" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8425">
+					<item id="5326" min="1" max="1" chance="0.251" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5487" min="1" max="1" chance="49.749" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5329" min="1" max="1" chance="0.251" /> <!-- Sealed Majestic Robe -->
+					<item id="5488" min="1" max="1" chance="49.749" /> <!-- Sealed Majestic Robe Fabric -->
+				</group>
+				<group chance="1.5678">
+					<item id="1891" min="1" max="1" chance="100" /> <!-- Artisan's Frame -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5487" min="1" max="1" chance="1.5901" /> <!-- Sealed Robe of Nightmare Fabric -->
+				<item id="5488" min="1" max="1" chance="1.5901" /> <!-- Sealed Majestic Robe Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="26.5" />
@@ -389,20 +439,6 @@
 			<skill id="4437" level="4" /> <!-- Greater Bleed Resistance -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5326" min="1" max="1" chance="0.03" /> <!-- Sealed Robe of Nightmare -->
-				<item id="5329" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Robe -->
-				<item id="57" min="10413" max="24297" chance="70" /> <!-- Adena -->
-				<item id="1891" min="1" max="1" chance="3.817" /> <!-- Artisan's Frame -->
-				<item id="5487" min="1" max="1" chance="2.419" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="5488" min="1" max="1" chance="2.38" /> <!-- Sealed Majestic Robe Fabric -->
-			</drop>
-			<spoil>
-				<item id="5487" min="1" max="1" chance="11.29" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="5488" min="1" max="1" chance="10.97" /> <!-- Sealed Majestic Robe Fabric -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21411" level="84" type="Monster" name="Guardian Scarab">
 		<race>BUG</race>
@@ -410,7 +446,7 @@
 		<acquire exp="1991697" sp="29875" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="45" />
@@ -439,7 +475,7 @@
 		<acquire exp="993837" sp="14907" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="37" />
@@ -447,6 +483,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4693" max="10971" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.828">
+					<item id="5326" min="1" max="1" chance="0.251" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5487" min="1" max="1" chance="49.749" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5329" min="1" max="1" chance="0.251" /> <!-- Sealed Majestic Robe -->
+					<item id="5488" min="1" max="1" chance="49.749" /> <!-- Sealed Majestic Robe Fabric -->
+				</group>
+				<group chance="2.2872">
+					<item id="1892" min="1" max="1" chance="100" /> <!-- Blacksmith's Frame -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5487" min="1" max="1" chance="1.5628" /> <!-- Sealed Robe of Nightmare Fabric -->
+				<item id="5488" min="1" max="1" chance="1.5628" /> <!-- Sealed Majestic Robe Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="66" />
@@ -459,20 +515,6 @@
 			<skill id="4437" level="4" /> <!-- Greater Bleed Resistance -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5326" min="1" max="1" chance="0.03" /> <!-- Sealed Robe of Nightmare -->
-				<item id="5329" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Robe -->
-				<item id="57" min="10234" max="23880" chance="70" /> <!-- Adena -->
-				<item id="1892" min="1" max="1" chance="5.632" /> <!-- Blacksmith's Frame -->
-				<item id="5487" min="1" max="1" chance="2.378" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="5488" min="1" max="1" chance="2.31" /> <!-- Sealed Majestic Robe Fabric -->
-			</drop>
-			<spoil>
-				<item id="5487" min="1" max="1" chance="11.45" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="5488" min="1" max="1" chance="10.51" /> <!-- Sealed Majestic Robe Fabric -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21413" level="84" type="Monster" name="Ustralith">
 		<race>BUG</race>
@@ -480,7 +522,7 @@
 		<acquire exp="1980478" sp="29707" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.383556667" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="37" />
@@ -508,7 +550,7 @@
 		<acquire exp="758237" sp="11373" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="80" />
@@ -516,6 +558,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3621" max="8466" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6366">
+					<item id="5320" min="1" max="1" chance="0.2519" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.7481" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.2519" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.7481" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="4.5916">
+					<item id="1893" min="1" max="1" chance="100" /> <!-- Oriharukon -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5480" min="1" max="1" chance="1.2016" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="5481" min="1" max="1" chance="1.2016" /> <!-- Sealed Majestic Leather Armor Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="28.5" />
@@ -526,20 +588,6 @@
 			<skill id="4410" level="17" /> <!-- Very Strong P. Atk. -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5320" min="1" max="1" chance="0.0075" /> <!-- Sealed Leather Armor of Nightmare -->
-				<item id="5323" min="1" max="1" chance="0.0075" /> <!-- Sealed Majestic Leather Armor -->
-				<item id="57" min="7897" max="18427" chance="70" /> <!-- Adena -->
-				<item id="1893" min="1" max="1" chance="11.09" /> <!-- Oriharukon -->
-				<item id="5480" min="1" max="1" chance="1.864" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
-				<item id="5481" min="1" max="1" chance="1.849" /> <!-- Sealed Majestic Leather Armor Fabric -->
-			</drop>
-			<spoil>
-				<item id="5480" min="1" max="1" chance="8.413" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
-				<item id="5481" min="1" max="1" chance="8.335" /> <!-- Sealed Majestic Leather Armor Fabric -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21415" level="84" type="Monster" name="Imperial Assassin">
 		<race>UNDEAD</race>
@@ -548,7 +596,7 @@
 		<acquire exp="1397934" sp="20969" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="80" />
@@ -575,7 +623,7 @@
 		<acquire exp="789989" sp="11849" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="39" />
@@ -583,6 +631,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3775" max="8825" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6637">
+					<item id="5320" min="1" max="1" chance="0.2519" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.7481" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.2519" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.7481" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="20.6581">
+					<item id="1894" min="1" max="1" chance="100" /> <!-- Crafted Leather -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5480" min="1" max="1" chance="1.2527" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="5481" min="1" max="1" chance="1.2527" /> <!-- Sealed Majestic Leather Armor Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="30" />
@@ -595,20 +663,6 @@
 			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5320" min="1" max="1" chance="0.0075" /> <!-- Sealed Leather Armor of Nightmare -->
-				<item id="5323" min="1" max="1" chance="0.0075" /> <!-- Sealed Majestic Leather Armor -->
-				<item id="57" min="8233" max="19209" chance="70" /> <!-- Adena -->
-				<item id="1894" min="1" max="3" chance="25.91" /> <!-- Crafted Leather -->
-				<item id="5481" min="1" max="1" chance="1.938" /> <!-- Sealed Majestic Leather Armor Fabric -->
-				<item id="5480" min="1" max="1" chance="1.832" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
-			</drop>
-			<spoil>
-				<item id="5481" min="1" max="1" chance="8.717" /> <!-- Sealed Majestic Leather Armor Fabric -->
-				<item id="5480" min="1" max="1" chance="8.691" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21417" level="84" type="Monster" name="Imperial Commander">
 		<race>UNDEAD</race>
@@ -617,7 +671,7 @@
 		<acquire exp="1442599" sp="21638" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="39" />
@@ -646,7 +700,7 @@
 		<acquire exp="705317" sp="10579" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="27" />
@@ -654,6 +708,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3365" max="7866" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.5783">
+					<item id="5312" min="1" max="1" chance="0.3068" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="49.6932" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.3068" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="49.6932" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="24.9894">
+					<item id="1895" min="3" max="9" chance="100" /> <!-- Metallic Fiber -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5527" min="1" max="1" chance="2.975" /> <!-- Sealed Helm of Nightmare Design -->
+				<item id="5528" min="1" max="1" chance="2.975" /> <!-- Sealed Majestic Circlet Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
@@ -664,20 +738,6 @@
 			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5312" min="1" max="1" chance="0.03" /> <!-- Sealed Helm of Nightmare -->
-				<item id="5317" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Circlet -->
-				<item id="57" min="7338" max="17122" chance="70" /> <!-- Adena -->
-				<item id="1895" min="12" max="36" chance="14.74" /> <!-- Metallic Fiber -->
-				<item id="5528" min="1" max="1" chance="4.499" /> <!-- Sealed Majestic Circlet Design -->
-				<item id="5527" min="1" max="1" chance="4.433" /> <!-- Sealed Helm of Nightmare Design -->
-			</drop>
-			<spoil>
-				<item id="5528" min="1" max="1" chance="21.41" /> <!-- Sealed Majestic Circlet Design -->
-				<item id="5527" min="1" max="1" chance="20.82" /> <!-- Sealed Helm of Nightmare Design -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21419" level="84" type="Monster" name="Imperial Guard">
 		<race>UNDEAD</race>
@@ -686,7 +746,7 @@
 		<acquire exp="1388620" sp="20829" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17090.342505" hpRegen="8.5" mp="2963.865" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<speed>
 				<walk ground="27" />
@@ -713,7 +773,7 @@
 		<acquire exp="1330194" sp="19952" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="41" />
@@ -721,6 +781,24 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6102" max="14265" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6508">
+					<item id="8678" min="1" max="1" chance="0.1525" /> <!-- Sirra's Blade -->
+					<item id="8712" min="1" max="1" chance="99.8475" /> <!-- Sirra's Blade Edge -->
+				</group>
+				<group chance="1.1896">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8712" min="1" max="1" chance="1.2322" /> <!-- Sirra's Blade Edge -->
+				<item id="8690" min="1" max="1" chance="0.1438" /> <!-- Recipe: Sirra's Blade (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="37.5" />
@@ -731,18 +809,6 @@
 			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8678" min="1" max="1" chance="0.0075" /> <!-- Sirra's Blade -->
-				<item id="57" min="13307" max="31050" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="7.803" /> <!-- Gemstone (A-grade) -->
-				<item id="8712" min="1" max="1" chance="4.953" /> <!-- Sirra's Blade Edge -->
-			</drop>
-			<spoil>
-				<item id="8712" min="1" max="1" chance="11.86" /> <!-- Sirra's Blade Edge -->
-				<item id="8690" min="1" max="1" chance="1.409" /> <!-- Recipe: Sirra's Blade (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21421" level="85" type="Monster" name="Ashuras">
 		<race>DEMONIC</race>
@@ -750,7 +816,7 @@
 		<acquire exp="2640882" sp="39613" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="41" />
@@ -776,7 +842,7 @@
 		<acquire exp="767945" sp="11519" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="80" />
@@ -784,6 +850,24 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3581" max="8372" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2548">
+					<item id="8679" min="1" max="1" chance="0.2286" /> <!-- Sword of Ipos -->
+					<item id="8713" min="1" max="1" chance="99.7714" /> <!-- Sword of Ipos Blade -->
+				</group>
+				<group chance="0.6982">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8713" min="1" max="1" chance="0.4821" /> <!-- Sword of Ipos Blade -->
+				<item id="8692" min="1" max="1" chance="0.0844" /> <!-- Recipe: Sword of Ipos (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23" />
@@ -796,18 +880,6 @@
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 			<skill id="4233" level="1" /> <!-- Vampiric Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8679" min="1" max="1" chance="0.003" /> <!-- Sword of Ipos -->
-				<item id="57" min="7810" max="18223" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="4.547" /> <!-- Gemstone (A-grade) -->
-				<item id="8713" min="1" max="1" chance="1.941" /> <!-- Sword of Ipos Blade -->
-			</drop>
-			<spoil>
-				<item id="8713" min="1" max="1" chance="4.557" /> <!-- Sword of Ipos Blade -->
-				<item id="8692" min="1" max="1" chance="0.75" /> <!-- Recipe: Sword of Ipos (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21423" level="85" type="Monster" name="Imperial Dancer">
 		<race>DEMONIC</race>
@@ -816,7 +888,7 @@
 		<acquire exp="1430983" sp="21464" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="80" />
@@ -843,7 +915,7 @@
 		<acquire exp="1059474" sp="15892" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="41" />
@@ -851,6 +923,24 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4891" max="11434" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.348">
+					<item id="8680" min="1" max="1" chance="0.2286" /> <!-- Barakiel's Axe -->
+					<item id="8714" min="1" max="1" chance="99.7714" /> <!-- Barakiel's Axe Piece -->
+				</group>
+				<group chance="0.9535">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8714" min="1" max="1" chance="0.6584" /> <!-- Barakiel's Axe Piece -->
+				<item id="8694" min="1" max="1" chance="0.1153" /> <!-- Recipe: Barakiel's Axe (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="37.5" />
@@ -862,18 +952,6 @@
 			<skill id="4411" level="15" /> <!-- Strong M. Atk. -->
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8680" min="1" max="1" chance="0.0075" /> <!-- Barakiel's Axe -->
-				<item id="57" min="10666" max="24887" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="6.258" /> <!-- Gemstone (A-grade) -->
-				<item id="8714" min="1" max="1" chance="2.66" /> <!-- Barakiel's Axe Piece -->
-			</drop>
-			<spoil>
-				<item id="8714" min="1" max="1" chance="6.066" /> <!-- Barakiel's Axe Piece -->
-				<item id="8694" min="1" max="1" chance="1.106" /> <!-- Recipe: Barakiel's Axe (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21425" level="85" type="Monster" name="Ashikenas">
 		<race>DEMONIC</race>
@@ -881,7 +959,7 @@
 		<acquire exp="2076464" sp="31146" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="41" />
@@ -907,7 +985,7 @@
 		<acquire exp="1059474" sp="15892" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="31" />
@@ -915,6 +993,24 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4891" max="11434" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.348">
+					<item id="8681" min="1" max="1" chance="0.2286" /> <!-- Behemoth' Tuning Fork -->
+					<item id="8715" min="1" max="1" chance="99.7714" /> <!-- Behemoth' Tuning Fork Piece -->
+				</group>
+				<group chance="0.9535">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8715" min="1" max="1" chance="0.6584" /> <!-- Behemoth' Tuning Fork Piece -->
+				<item id="8696" min="1" max="1" chance="0.1153" /> <!-- Recipe: Behemoth' Tuning Fork (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="50" />
@@ -926,18 +1022,6 @@
 			<skill id="4411" level="15" /> <!-- Strong M. Atk. -->
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8681" min="1" max="1" chance="0.0075" /> <!-- Behemoth' Tuning Fork -->
-				<item id="57" min="10666" max="24887" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="6.159" /> <!-- Gemstone (A-grade) -->
-				<item id="8715" min="1" max="1" chance="2.641" /> <!-- Behemoth' Tuning Fork Piece -->
-			</drop>
-			<spoil>
-				<item id="8715" min="1" max="1" chance="6.145" /> <!-- Behemoth' Tuning Fork Piece -->
-				<item id="8696" min="1" max="1" chance="1.125" /> <!-- Recipe: Behemoth' Tuning Fork (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21427" level="85" type="Monster" name="Abraxian">
 		<race>DEMONIC</race>
@@ -945,7 +1029,7 @@
 		<acquire exp="2076464" sp="31146" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="31" />
@@ -971,7 +1055,7 @@
 		<acquire exp="1357938" sp="20369" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="31" />
@@ -979,6 +1063,24 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6233" max="14572" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4435">
+					<item id="8683" min="1" max="1" chance="0.2286" /> <!-- Tiphon's Spear -->
+					<item id="8717" min="1" max="1" chance="99.7714" /> <!-- Tiphon's Spear Edge -->
+				</group>
+				<group chance="1.2152">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8717" min="1" max="1" chance="0.8391" /> <!-- Tiphon's Spear Edge -->
+				<item id="8700" min="1" max="1" chance="0.1469" /> <!-- Recipe: Tiphon's Spear (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="50" />
@@ -991,18 +1093,6 @@
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 			<skill id="4233" level="1" /> <!-- Vampiric Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8683" min="1" max="1" chance="0.0075" /> <!-- Tiphon's Spear -->
-				<item id="57" min="13593" max="31718" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="7.983" /> <!-- Gemstone (A-grade) -->
-				<item id="8717" min="1" max="1" chance="3.307" /> <!-- Tiphon's Spear Edge -->
-			</drop>
-			<spoil>
-				<item id="8717" min="1" max="1" chance="7.859" /> <!-- Tiphon's Spear Edge -->
-				<item id="8700" min="1" max="1" chance="1.418" /> <!-- Recipe: Tiphon's Spear (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21429" level="85" type="Monster" name="Hasturan">
 		<race>DEMONIC</race>
@@ -1010,7 +1100,7 @@
 		<acquire exp="2673394" sp="40100" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="31" />
@@ -1038,7 +1128,7 @@
 		<acquire exp="1452658" sp="21789" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="35" />
@@ -1046,6 +1136,24 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6681" max="15620" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4754">
+					<item id="8685" min="1" max="1" chance="0.2286" /> <!-- Sobekk's Hurricane -->
+					<item id="8719" min="1" max="1" chance="99.7714" /> <!-- Sobekk's Hurricane Edge -->
+				</group>
+				<group chance="1.3025">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8719" min="1" max="1" chance="0.8995" /> <!-- Sobekk's Hurricane Edge -->
+				<item id="8704" min="1" max="1" chance="0.1575" /> <!-- Recipe: Sobekk's Hurricane (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="57.75" />
@@ -1057,18 +1165,6 @@
 			<skill id="4411" level="17" /> <!-- Very Strong M. Atk. -->
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8685" min="1" max="1" chance="0.0075" /> <!-- Sobekk's Hurricane -->
-				<item id="57" min="14571" max="33999" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="8.441" /> <!-- Gemstone (A-grade) -->
-				<item id="8719" min="1" max="1" chance="3.585" /> <!-- Sobekk's Hurricane Edge -->
-			</drop>
-			<spoil>
-				<item id="8719" min="1" max="1" chance="8.447" /> <!-- Sobekk's Hurricane Edge -->
-				<item id="8704" min="1" max="1" chance="1.456" /> <!-- Recipe: Sobekk's Hurricane (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21431" level="85" type="Monster" name="Ahrimanes">
 		<race>DEMONIC</race>
@@ -1077,7 +1173,7 @@
 		<acquire exp="2697670" sp="40465" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="35" />
@@ -1098,12 +1194,17 @@
 		</skillList>
 	</npc>
 	<npc id="21432" level="85" type="Monster" name="Chakram Beetle">
+		<parameters>
+			<minions name="Privates">
+				<npc id="21433" count="1" respawnTime="0" weightPoint="1" /> <!-- Jamadhr Beetle -->
+			</minions>
+		</parameters>
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<acquire exp="2878656" sp="43179" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="45" />
@@ -1111,6 +1212,27 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91406" min="1" max="1" chance="33" /> <!-- Sepulcher Pass -->
+				<group chance="70">
+					<item id="57" min="7309" max="17087" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6315">
+					<item id="8686" min="1" max="1" chance="0.1255" /> <!-- Themis' Tongue -->
+					<item id="8720" min="1" max="1" chance="54.7558" /> <!-- Themis' Tongue Piece -->
+					<item id="90045" min="1" max="1" chance="45.1187" /> <!-- Magical Tablet -->
+				</group>
+				<group chance="1.4249">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8720" min="1" max="1" chance="0.656" /> <!-- Themis' Tongue Piece -->
+				<item id="90045" min="1" max="1" chance="0.5405" /> <!-- Magical Tablet -->
+				<item id="8706" min="1" max="1" chance="0.1148" /> <!-- Recipe: Themis' Tongue (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="19" />
 			<height normal="54.5" />
@@ -1125,20 +1247,6 @@
 			<skill id="4437" level="4" /> <!-- Greater Bleed Resistance -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8686" min="1" max="1" chance="0.0075" /> <!-- Themis' Tongue -->
-				<item id="57" min="15940" max="37192" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="9.281" /> <!-- Gemstone (A-grade) -->
-				<item id="8720" min="1" max="1" chance="2.596" /> <!-- Themis' Tongue Piece -->
-				<item id="90045" min="1" max="1" chance="2.187" /> <!-- Magical Tablet -->
-			</drop>
-			<spoil>
-				<item id="8720" min="1" max="1" chance="6.155" /> <!-- Themis' Tongue Piece -->
-				<item id="90045" min="1" max="1" chance="5.046" /> <!-- Magical Tablet -->
-				<item id="8706" min="1" max="1" chance="1.059" /> <!-- Recipe: Themis' Tongue (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21433" level="85" type="Monster" name="Jamadhr Beetle">
 		<race>BUG</race>
@@ -1146,7 +1254,7 @@
 		<acquire exp="2669276" sp="40039" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="45" />
@@ -1154,6 +1262,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6318" max="14771" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5459">
+					<item id="8687" min="1" max="1" chance="0.1255" /> <!-- Cabrio's Hand -->
+					<item id="8721" min="1" max="1" chance="54.7558" /> <!-- Cabrio's Hand Head -->
+					<item id="90045" min="1" max="1" chance="45.1187" /> <!-- Magical Tablet -->
+				</group>
+				<group chance="1.2318">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8721" min="1" max="1" chance="0.5671" /> <!-- Cabrio's Hand Head -->
+				<item id="90045" min="1" max="1" chance="0.4673" /> <!-- Magical Tablet -->
+				<item id="8708" min="1" max="1" chance="0.0993" /> <!-- Recipe: Cabrio's Hand (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="43.6" />
@@ -1168,19 +1296,6 @@
 			<skill id="4437" level="4" /> <!-- Greater Bleed Resistance -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8687" min="1" max="1" chance="0.0075" /> <!-- Cabrio's Hand -->
-				<item id="57" min="13779" max="32151" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="8.013" /> <!-- Gemstone (A-grade) -->
-				<item id="8721" min="1" max="1" chance="3.397" /> <!-- Cabrio's Hand Head -->
-			</drop>
-			<spoil>
-				<item id="8721" min="1" max="1" chance="5.298" /> <!-- Cabrio's Hand Head -->
-				<item id="90045" min="1" max="1" chance="4.342" /> <!-- Magical Tablet -->
-				<item id="8708" min="1" max="1" chance="0.75" /> <!-- Recipe: Cabrio's Hand (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21434" level="85" type="Monster" name="Blood Priest">
 		<race>DEMONIC</race>
@@ -1188,7 +1303,7 @@
 		<acquire exp="3792041" sp="56880" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="21574.6007875" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="31" />
@@ -1196,6 +1311,27 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91406" min="1" max="1" chance="33" /> <!-- Sepulcher Pass -->
+				<group chance="70">
+					<item id="57" min="10148" max="23726" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.4712">
+					<item id="8684" min="1" max="1" chance="0.0748" /> <!-- Shyeed's Bow -->
+					<item id="8718" min="1" max="1" chance="32.6553" /> <!-- Shyeed's Bow Shaft -->
+					<item id="2133" min="1" max="1" chance="67.2699" /> <!-- Gemstone (A-grade) -->
+				</group>
+				<group chance="0.7914">
+					<item id="91398" min="1" max="1" chance="100" /> <!-- Manuscript Fragment - Page 2 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8718" min="1" max="1" chance="0.9108" /> <!-- Shyeed's Bow Shaft -->
+				<item id="91398" min="1" max="1" chance="0.7505" /> <!-- Manuscript Fragment - Page 2 -->
+				<item id="8702" min="1" max="1" chance="0.1595" /> <!-- Recipe: Shyeed's Bow (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="50" />
@@ -1209,18 +1345,6 @@
 			<skill id="4413" level="19" /> <!-- Extremely Strong M. Def. -->
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8684" min="1" max="1" chance="0.0075" /> <!-- Shyeed's Bow -->
-				<item id="57" min="22132" max="51642" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="15.59" /> <!-- Gemstone (A-grade) -->
-				<item id="8718" min="1" max="1" chance="3.688" /> <!-- Shyeed's Bow Shaft -->
-			</drop>
-			<spoil>
-				<item id="8718" min="1" max="1" chance="8.532" /> <!-- Shyeed's Bow Shaft -->
-				<item id="8702" min="1" max="1" chance="1.529" /> <!-- Recipe: Shyeed's Bow (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21435" level="85" type="Monster" name="Sacrifice Guide">
 		<race>UNDEAD</race>
@@ -1229,7 +1353,7 @@
 		<acquire exp="1701921" sp="25528" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="39" />
@@ -1237,6 +1361,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4757" max="11122" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6897">
+					<item id="8682" min="1" max="1" chance="0.0748" /> <!-- Naga Storm -->
+					<item id="8716" min="1" max="1" chance="32.6553" /> <!-- Naga Storm Piece -->
+					<item id="2133" min="1" max="1" chance="67.2699" /> <!-- Gemstone (A-grade) -->
+				</group>
+				<group chance="0.371">
+					<item id="91397" min="1" max="1" chance="100" /> <!-- Manuscript Fragment - Page 1 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8716" min="1" max="1" chance="0.427" /> <!-- Naga Storm Piece -->
+				<item id="91397" min="1" max="1" chance="0.3518" /> <!-- Manuscript Fragment - Page 1 -->
+				<item id="8698" min="1" max="1" chance="0.0748" /> <!-- Recipe: Naga Storm (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="30" />
@@ -1250,20 +1394,6 @@
 			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8682" min="1" max="1" chance="0.003" /> <!-- Naga Storm -->
-				<item id="57" min="10375" max="24209" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="7.107" /> <!-- Gemstone (A-grade) -->
-				<item id="8716" min="1" max="1" chance="1.747" /> <!-- Naga Storm Piece -->
-				<item id="91397" min="1" max="1" chance="0.1106" /> <!-- Manuscript Fragment - Page 1 -->
-			</drop>
-			<spoil>
-				<item id="8716" min="1" max="1" chance="3.984" /> <!-- Naga Storm Piece -->
-				<item id="8698" min="1" max="1" chance="0.75" /> <!-- Recipe: Naga Storm (60%) -->
-				<item id="91397" min="1" max="1" chance="0.1049" /> <!-- Manuscript Fragment - Page 1 -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21436" level="85" type="Monster" name="Sacrifice Leader">
 		<race>UNDEAD</race>
@@ -1272,7 +1402,7 @@
 		<acquire exp="1701921" sp="25528" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="39" />
@@ -1280,6 +1410,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4757" max="11122" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6897">
+					<item id="8688" min="1" max="1" chance="0.0748" /> <!-- Daimon Crystal -->
+					<item id="8722" min="1" max="1" chance="32.6553" /> <!-- Daimon Crystal Fragment -->
+					<item id="2133" min="1" max="1" chance="67.2699" /> <!-- Gemstone (A-grade) -->
+				</group>
+				<group chance="0.371">
+					<item id="91397" min="1" max="1" chance="100" /> <!-- Manuscript Fragment - Page 1 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8722" min="1" max="1" chance="0.427" /> <!-- Daimon Crystal Fragment -->
+				<item id="91397" min="1" max="1" chance="0.3518" /> <!-- Manuscript Fragment - Page 1 -->
+				<item id="8710" min="1" max="1" chance="0.0748" /> <!-- Recipe: Daimon Crystal (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="30" />
@@ -1293,20 +1443,6 @@
 			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="8688" min="1" max="1" chance="0.003" /> <!-- Daimon Crystal -->
-				<item id="57" min="10375" max="24209" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="7.12" /> <!-- Gemstone (A-grade) -->
-				<item id="8722" min="1" max="1" chance="1.652" /> <!-- Daimon Crystal Fragment -->
-				<item id="91397" min="1" max="1" chance="0.1106" /> <!-- Manuscript Fragment - Page 1 -->
-			</drop>
-			<spoil>
-				<item id="8722" min="1" max="1" chance="4.044" /> <!-- Daimon Crystal Fragment -->
-				<item id="8710" min="1" max="1" chance="0.75" /> <!-- Recipe: Daimon Crystal (60%) -->
-				<item id="91397" min="1" max="1" chance="0.1049" /> <!-- Manuscript Fragment - Page 1 -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21437" level="85" type="Monster" name="Sacrifice Insect">
 		<race>BUG</race>
@@ -1314,7 +1450,7 @@
 		<acquire exp="2056090" sp="30841" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17259.68063" hpRegen="8.5" mp="3020.505" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<speed>
 				<walk ground="45" />
@@ -1340,7 +1476,7 @@
 		<acquire exp="702678" sp="10540" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="16911.39829" hpRegen="8.5" mp="2907.225" mpRegen="3" />
-			<attack physical="1099.423617" magical="750.7638096" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1099.423617" magical="750.7638096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="353.86144" magical="258.94045" />
 			<speed>
 				<walk ground="40" />
@@ -1364,7 +1500,7 @@
 		<acquire exp="702678" sp="10540" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="16911.39829" hpRegen="8.5" mp="2907.225" mpRegen="3" />
-			<attack physical="1099.423617" magical="750.7638096" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1099.423617" magical="750.7638096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="353.86144" magical="258.94045" />
 			<speed>
 				<walk ground="40" />
@@ -1387,7 +1523,7 @@
 		<acquire exp="702678" sp="10540" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="16911.39829" hpRegen="8.5" mp="2907.225" mpRegen="3" />
-			<attack physical="1099.423617" magical="750.7638096" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1099.423617" magical="750.7638096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="353.86144" magical="258.94045" />
 			<speed>
 				<walk ground="15" />

@@ -27,9 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Parcel Delivery (13)<br>
- * Original Jython script by Emperorc.
- * @author nonom
+ * Parcel Delivery (13)
+ * @author nonom, Mobius
  */
 public class Q00013_ParcelDelivery extends Quest
 {
@@ -55,30 +54,35 @@ public class Q00013_ParcelDelivery extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		switch (event)
+		if (event.equals("31274-02.html"))
 		{
-			case "31274-02.html":
+			if (!qs.isCreated() || (player.getLevel() < 74))
 			{
-				qs.startQuest();
-				giveItems(player, PACKAGE, 1);
-				break;
+				return null;
 			}
-			case "31539-01.html":
+			
+			qs.startQuest();
+			giveItems(player, PACKAGE, 1);
+		}
+		else if (event.equals("31539-01.html"))
+		{
+			if (!qs.isCond(1))
 			{
-				if (qs.isCond(1) && hasQuestItems(player, PACKAGE))
-				{
-					giveAdena(player, 157834, true);
-					addExpAndSp(player, 589092, 58794);
-					qs.exitQuest(false, true);
-				}
-				else
-				{
-					htmltext = "31539-02.html";
-				}
-				break;
+				return null;
+			}
+			
+			if (hasQuestItems(player, PACKAGE))
+			{
+				giveAdena(player, 157834, true);
+				addExpAndSp(player, 589092, 58794);
+				qs.exitQuest(false, true);
+			}
+			else
+			{
+				htmltext = "31539-02.html";
 			}
 		}
 		
@@ -113,9 +117,9 @@ public class Q00013_ParcelDelivery extends Quest
 				{
 					if (npcId == FUNDIN)
 					{
-						htmltext = "31274-02.html";
+						htmltext = "31274-03.html";
 					}
-					else if (npcId == VULCAN)
+					else if ((npcId == VULCAN) && hasQuestItems(player, PACKAGE))
 					{
 						htmltext = "31539-00.html";
 					}

@@ -24,12 +24,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a list of contacts.<br>
+ * It handles the synchronization of contact information for the player.
  * @author UnAfraid, mrTJO
  */
 public class ExShowContactList extends ServerPacket
 {
 	private final Set<String> _contacts;
 	
+	/**
+	 * This constructor initializes the packet for a specific player.<br>
+	 * It retrieves all contacts from the {@code Player} object.<br>
+	 * The data is stored in the internal contact list set.
+	 * @param player The {@code Player} instance whose contact list will be retrieved.
+	 */
 	public ExShowContactList(Player player)
 	{
 		_contacts = player.getContactList().getAllContacts();

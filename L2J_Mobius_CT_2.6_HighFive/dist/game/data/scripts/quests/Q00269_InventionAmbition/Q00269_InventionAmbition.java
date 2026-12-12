@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00269_InventionAmbition;
 
@@ -26,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Invention Ambition (269)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00269_InventionAmbition extends Quest
 {
@@ -71,76 +75,78 @@ public class Q00269_InventionAmbition extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
 		switch (event)
 		{
 			case "32486-03.htm":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
-					htmltext = event;
+					return event;
 				}
 				break;
 			}
 			case "32486-04.htm":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();
-					htmltext = event;
+					return event;
 				}
 				break;
 			}
 			case "32486-07.html":
 			{
-				qs.exitQuest(true, true);
-				htmltext = event;
+				if (qs.isStarted())
+				{
+					qs.exitQuest(true, true);
+					return event;
+				}
 				break;
 			}
 			case "32486-08.html":
 			{
-				htmltext = event;
-				break;
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs != null)
-		{
-			giveItemRandomly(qs.getPlayer(), npc, ENERGY_ORE, 1, 0, MONSTERS.get(npc.getId()), true);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
 		if (qs.isCreated())
 		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "32486-01.htm" : "32486-02.html";
-		}
-		else if (qs.isStarted())
-		{
-			if (hasQuestItems(player, ENERGY_ORE))
-			{
-				final long count = getQuestItemsCount(player, ENERGY_ORE);
-				giveAdena(player, (count * 50) + (count >= 10 ? 2044 : 0), true);
-				takeItems(player, ENERGY_ORE, -1);
-				htmltext = "32486-06.html";
-			}
-			else
-			{
-				htmltext = "32486-05.html";
-			}
+			return (player.getLevel() >= MIN_LEVEL) ? "32486-01.htm" : "32486-02.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final long count = getQuestItemsCount(player, ENERGY_ORE);
+		if (count == 0)
+		{
+			return "32486-05.html";
+		}
+		
+		giveAdena(player, (count * 50) + ((count >= 10) ? 2044 : 0), true);
+		takeItems(player, ENERGY_ORE, -1);
+		return "32486-06.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail registers the killer three times against one entry per party member, then picks one within 1500.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		giveItemRandomly(qs.getPlayer(), npc, ENERGY_ORE, 1, 0, MONSTERS.get(npc.getId()).doubleValue(), true);
 	}
 }

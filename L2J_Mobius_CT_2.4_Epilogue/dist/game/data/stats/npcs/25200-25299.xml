@@ -5046,7 +5046,7 @@
 		<parameters>
 			<minions name="Privates">
 				<npc id="25294" count="1" respawnTime="360" weightPoint="1" /> <!-- Fighter of Hestia -->
-				<npc id="25295" count="3" respawnTime="360" weightPoint="1" /> <!-- Follower of Hestia -->
+				<npc id="25295" count="4" respawnTime="360" weightPoint="1" /> <!-- Follower of Hestia -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="DDMagic_a" id="4194" level="8" /> <!-- BOSS Aura Burn -->

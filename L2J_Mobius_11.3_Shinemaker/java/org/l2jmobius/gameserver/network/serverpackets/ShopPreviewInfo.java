@@ -24,12 +24,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- ** @author Gnacik
+ * This packet provides information about the items displayed in a shop preview.<br>
+ * It is used to update the client's view of available goods.
+ * @author Gnacik
  */
 public class ShopPreviewInfo extends ServerPacket
 {
 	private final Map<Integer, Integer> _itemlist;
 	
+	/**
+	 * Creates a new {@code ShopPreviewInfo} object.<br>
+	 * This constructor initializes the internal list of items.
+	 * @param itemlist A {@code Map<Integer, Integer>} containing the shop items.
+	 */
 	public ShopPreviewInfo(Map<Integer, Integer> itemlist)
 	{
 		_itemlist = itemlist;
@@ -63,6 +70,13 @@ public class ShopPreviewInfo extends ServerPacket
 		buffer.writeInt(getFromList(Inventory.PAPERDOLL_LBRACELET));
 	}
 	
+	/**
+	 * Retrieves a value from the internal item list.<br>
+	 * It uses the provided {@code key} to find the corresponding integer.<br>
+	 * If the {@code key} is not found, it returns {@code 0}.
+	 * @param key The unique identifier for the item to look up.
+	 * @return The integer value associated with the key or {@code 0} if missing.
+	 */
 	private int getFromList(int key)
 	{
 		return (_itemlist.getOrDefault(key, 0));

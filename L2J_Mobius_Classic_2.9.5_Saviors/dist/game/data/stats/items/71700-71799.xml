@@ -447,6 +447,7 @@
 		<!-- When equipped, P./M. Def. +25, P./M. Evasion +1, Max HP/MP/CP +150, Speed +5, Atk. Spd./Casting Spd. +10, XP/SP Gain +5%. Allows use of Dimension Guard - Lv. 1 (temporarily decreases the chance of getting hit by Deadly Stabs). Can be upgraded to a higher-grade Talisman through Veruti in the Town of Giran. When both the Dimensional Power and the Talisman of Border are equipped, only the Dimensional Power is applied. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -456,6 +457,7 @@
 		<!-- When equipped, P./M. Def. +30, P./M. Evasion +2, Max HP/MP/CP +200, Speed +7, Atk. Spd./Casting Spd. +15, XP/SP Gain +7%. Applies the Dimensional Power of Border - Lv. 1 (has a chance to increase Attack Abilities on attack) and allows using the Dimension Guard - Lv. 2 (temporarily decreases the chance of getting hit by Deadly Stabs). Can be upgraded to a higher-grade Talisman through Veruti in the Town of Giran. When both the Dimensional Power and the Talisman of Border are equipped, only the Dimensional Power is applied. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -465,6 +467,7 @@
 		<!-- When equipped, P./M. Def. +35, P./M. Evasion +2, Max HP/MP/CP +250, Speed +7, Atk. Spd./Casting Spd. +15, XP/SP Gain +10%. Applies the Dimensional Power of Border - Lv. 2 (has a chance to increase Attack Abilities on attack) and allows use of Dimension Guard - Lv. 3 (temporarily decreases the chance of getting hit by Deadly Stabs). Can be upgraded to a higher-grade Talisman through Veruti in the Town of Giran. When both the Dimensional Power and the Talisman of Border are equipped, only the Dimensional Power is applied. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -474,6 +477,7 @@
 		<!-- When equipped, P./M. Def. +40, P./M. Evasion +2, Max HP/MP/CP +300, Speed +7, Atk. Spd./Casting Spd. +15, XP/SP Gain +12%. Applies the Dimensional Power of Border - Lv. 3 (has a chance to increase Attack Abilities on attack) and allows use of Dimension Guard - Lv. 4 (temporarily decreases the chance of getting hit by Deadly Stabs). Can be upgraded to a higher-grade Talisman through Veruti in the Town of Giran. When both the Dimensional Power and the Talisman of Border are equipped, only the Dimensional Power is applied. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -510,6 +514,7 @@
 		<!-- When equipped, P./M. Def. +80, P./M. Evasion +4, Max HP/MP/CP +1300, Speed +9, Atk. Spd. +40, Casting Spd. +65, XP/SP Gain +25%. Applies the Dimensional Power of Border - Lv. 7 (has a chance to increase Attack Abilities on attack) and allows use of Dimension Guard - Lv. 8 (temporarily decreases the chance of getting hit by Deadly Stabs and P./M. Critical Damage Received, and increases M. Def). Can be upgraded to a higher-grade Talisman through Veruti in the Town of Giran. When both the Dimensional Power and the Talisman of Border are equipped, only the Dimensional Power is applied. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -519,6 +524,7 @@
 		<!-- When equipped, P./M. Def. +90, P./M. Evasion +4, Max HP/MP/CP +1600, Speed +9, Atk. Spd. +50, Casting Spd. +80, XP/SP Gain +30%. Applies the Dimensional Power of Border - Lv. 8 (has a chance to increase Attack Abilities on attack) and allows use of Dimension Guard - Lv. 9 (temporarily decreases the chance of getting hit by Deadly Stabs and P./M. Critical Damage Received, and increases M. Def). Can be upgraded to a higher-grade Talisman through Veruti in the Town of Giran. When both the Dimensional Power and the Talisman of Border are equipped, only the Dimensional Power is applied. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -528,6 +534,7 @@
 		<!-- When equipped, P./M. Def. +100, P./M. Evasion +5, Max HP/MP/CP +2000, Speed +10, Atk. Spd. +50, Casting Spd. +100, XP/SP Gain +40%. Applies the Dimensional Power of Border - Lv. 9 (has a chance to increase Attack Abilities on attack) and allows se of Dimension Guard - Lv. 10 (temporarily decreases the chance of getting hit by Deadly Stabs and P./M. Critical Damage Received, and increases M. Def). and the Dimensional Barrier (defending enemy attacks 10 times for 15 sec). When both the Dimensional Power and the Talisman of Border are equipped, only the Dimensional Power is applied. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />

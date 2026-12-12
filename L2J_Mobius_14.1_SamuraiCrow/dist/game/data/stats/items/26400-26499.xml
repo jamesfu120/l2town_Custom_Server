@@ -63,6 +63,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27421" level="1" /> <!-- Alien's Material Box -->
 		</skills>
@@ -279,6 +280,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27423" level="1" /> <!-- Peculiar Casket -->
 		</skills>
@@ -291,6 +293,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27424" level="1" /> <!-- Vintage Casket -->
 		</skills>
@@ -303,6 +306,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27425" level="1" /> <!-- Shabby Casket -->
 		</skills>
@@ -424,7 +428,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="deco1" />
 		<skills>
 			<skill id="8864" level="6" /> <!-- Talisman of Longing -->
 		</skills>
@@ -461,6 +465,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27426" level="1" /> <!-- Shadow Shaper Pack -->
 		</skills>
@@ -474,6 +479,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27427" level="1" /> <!-- Shadow Cutter Pack -->
 		</skills>
@@ -487,6 +493,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27428" level="1" /> <!-- Shadow Slasher Pack -->
 		</skills>
@@ -500,6 +507,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27429" level="1" /> <!-- Shadow Fighter Pack -->
 		</skills>
@@ -513,6 +521,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27430" level="1" /> <!-- Shadow Stormer Box -->
 		</skills>
@@ -526,6 +535,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27431" level="1" /> <!-- Shadow Thrower Pack -->
 		</skills>
@@ -539,6 +549,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27432" level="1" /> <!-- Shadow Guardian Pack -->
 		</skills>
@@ -552,6 +563,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27433" level="1" /> <!-- Shadow Buster Box -->
 		</skills>
@@ -565,6 +577,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27434" level="1" /> <!-- Shadow Retributer Box -->
 		</skills>
@@ -578,6 +591,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27435" level="1" /> <!-- Shadow Dual Swords Pack -->
 		</skills>
@@ -841,6 +855,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27436" level="1" /> <!-- Abundance Box -->
 		</skills>
@@ -858,6 +873,7 @@
 		<set name="time" val="4320" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">170</stat>
 		</stats>
@@ -879,6 +895,7 @@
 		<set name="time" val="10080" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">170</stat>
 		</stats>
@@ -900,6 +917,7 @@
 		<set name="time" val="21600" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">170</stat>
 		</stats>
@@ -921,6 +939,7 @@
 		<set name="time" val="43200" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">170</stat>
 		</stats>
@@ -941,6 +960,7 @@
 		<set name="time" val="4320" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27437" level="1" /> <!-- Lindvior's Earring Random Box -->
 		</skills>
@@ -954,6 +974,7 @@
 		<set name="time" val="4320" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27438" level="1" /> <!-- Lindvior's Earring Random Box -->
 		</skills>

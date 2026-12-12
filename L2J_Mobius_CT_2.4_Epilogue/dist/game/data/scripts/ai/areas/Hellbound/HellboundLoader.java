@@ -62,7 +62,8 @@ import quests.Q00130_PathToHellbound.Q00130_PathToHellbound;
 import quests.Q00133_ThatsBloodyHot.Q00133_ThatsBloodyHot;
 
 /**
- * Hellbound class-loader.
+ * This class serves as the loader for the {@code Hellbound} area scripts.<br>
+ * It initializes and manages the various AI entities, zones, and instances within this region.
  * @author Zoey76
  */
 public class HellboundLoader
@@ -120,9 +121,16 @@ public class HellboundLoader
 		Q00133_ThatsBloodyHot.class,
 	};
 	
+	/**
+	 * This is the main entry point for the {@code Hellbound} loader.<br>
+	 * It initializes data, engines, and registers all required scripts.<br>
+	 * The method handles both admin and voiced command handlers.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
-		LOGGER.info(HellboundLoader.class.getSimpleName() + ": Loading Hellbound related scripts:");
+		final String loaderName = HellboundLoader.class.getSimpleName();
+		LOGGER.info(loaderName + ": Loading Hellbound related scripts:");
 		
 		// Data
 		HellboundPointData.getInstance();
@@ -146,7 +154,7 @@ public class HellboundLoader
 			}
 			catch (Exception e)
 			{
-				LOGGER.severe(HellboundLoader.class.getSimpleName() + ": Failed loading " + script.getSimpleName() + ":" + e.getMessage());
+				LOGGER.severe(loaderName + ": Failed loading " + script.getSimpleName() + ":" + e.getMessage());
 			}
 		}
 	}

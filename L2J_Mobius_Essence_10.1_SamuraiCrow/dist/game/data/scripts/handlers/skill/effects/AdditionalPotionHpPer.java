@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the addition of extra health points gained from potions.<br>
+ * It modifies the {@code Stat} value to increase potion effectiveness.
  * @author Liamxroy
  */
 public class AdditionalPotionHpPer extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code AdditionalPotionHpPer}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public AdditionalPotionHpPer(StatSet params)
 	{
 		super(params, Stat.ADDITIONAL_POTION_HP_PER);

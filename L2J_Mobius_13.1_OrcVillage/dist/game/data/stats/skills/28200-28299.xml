@@ -75,17 +75,14 @@
 		<effects>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="DispelByCategory">
 				<slot>DEBUFF</slot>
@@ -560,55 +557,145 @@
 		<!-- Summons Meliodas agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8685</npcId> <!-- Agathion Meliodas -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28239" toLevel="1" name="Summon Agathion Elizabeth">
 		<!-- Summons Agathion Elizabeth. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8686</npcId> <!-- Agathion Elizabeth -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28240" toLevel="1" name="Summon Agathion Hawk">
 		<!-- Summons Hawk agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8687</npcId> <!-- Agathion Hawk -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28241" toLevel="1" name="Summon Agathion Ban">
 		<!-- Summons Ban agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8688</npcId> <!-- Agathion Ban -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28242" toLevel="1" name="Summon Agathion Diane">
 		<!-- Summons Diane agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8689</npcId> <!-- Agathion Diane -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28243" toLevel="1" name="Summon Agathion King">
 		<!-- Summons King agathion -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8690</npcId> <!-- Agathion King -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28244" toLevel="1" name="Summon Agathion Merlin">
 		<!-- Summons Agathion Merlin. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8691</npcId> <!-- Agathion Merlin -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28245" toLevel="1" name="Summon Agathion Gowther">
 		<!-- Summons Gowther agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8692</npcId> <!-- Agathion Gowther -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28246" toLevel="1" name="Summon Agathion Escanor">
 		<!-- Summons Escanor agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8693</npcId> <!-- Agathion Escanor -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="28247" toLevel="9" name="Seven Deadly Sins - Meliodas">
 		<!-- Level 1: Attribute Resistance, Attribute Attack and CHA are increased when the agathion grows. -->

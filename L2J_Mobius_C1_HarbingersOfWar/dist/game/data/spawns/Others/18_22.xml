@@ -1,230 +1,839 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="18_22">
-		<npc id="20038" x="-64570" y="163147" z="-3785" heading="17118" respawnDelay="20" /> <!-- Poison Spider -->
-		<npc id="20043" x="-65331" y="160718" z="-3629" heading="37447" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-63137" y="162561" z="-3739" heading="58170" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-61705" y="163761" z="-3769" heading="749" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20050" x="-42341" y="132260" z="-2952" heading="6149" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-37022" y="141190" z="-3174" heading="22218" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-35982" y="140221" z="-3302" heading="22404" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-35948" y="137644" z="-3604" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-35342" y="137644" z="-3604" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-34298" y="135205" z="-3905" heading="63643" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20053" x="-49868" y="149683" z="-2743" heading="6444" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-49354" y="148422" z="-3164" heading="0" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-48067" y="146574" z="-3085" heading="0" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-47314" y="143340" z="-2888" heading="0" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-47218" y="141785" z="-2941" heading="53845" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-47012" y="143874" z="-2848" heading="0" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-46300" y="148153" z="-2968" heading="2215" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-46260" y="145685" z="-3016" heading="38052" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-46207" y="141691" z="-2862" heading="28874" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-46021" y="140517" z="-2918" heading="19560" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-45287" y="144958" z="-3006" heading="1906" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-45074" y="138187" z="-2867" heading="61497" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20053" x="-44651" y="141678" z="-3020" heading="4785" respawnDelay="27" /> <!-- Ol Mahum Patrol -->
-		<npc id="20055" x="-48138" y="134908" z="-2315" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-48057" y="135260" z="-2315" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-47534" y="134908" z="-2315" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-45070" y="135956" z="-2833" heading="22093" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-44573" y="131746" z="-3176" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-44472" y="131568" z="-3176" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-43795" y="135045" z="-2894" heading="23863" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-42886" y="131376" z="-2837" heading="27370" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-42604" y="133643" z="-2968" heading="10234" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-36458" y="136158" z="-3536" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-36015" y="133185" z="-3085" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-35919" y="131938" z="-2850" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-35858" y="134423" z="-3257" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-35760" y="134949" z="-3339" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-35548" y="133977" z="-3278" heading="34929" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-34292" y="133030" z="-3270" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20055" x="-33734" y="134853" z="-3817" heading="0" respawnDelay="20" /> <!-- Wandering Eye -->
-		<npc id="20058" x="-59687" y="139298" z="-2455" heading="40736" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-57024" y="142156" z="-2804" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-54378" y="146505" z="-2875" heading="21009" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-54070" y="139084" z="-2920" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-53892" y="143078" z="-3004" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-53884" y="137794" z="-2824" heading="47738" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-53816" y="145021" z="-2880" heading="29728" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-52456" y="142112" z="-2996" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-52153" y="139080" z="-2953" heading="61207" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-52076" y="135568" z="-2866" heading="20841" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-52049" y="137202" z="-2874" heading="43669" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-51949" y="134390" z="-3026" heading="4681" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-51544" y="139663" z="-2889" heading="28428" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-51527" y="147061" z="-2275" heading="17682" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-51523" y="137906" z="-2860" heading="2439" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-50810" y="148962" z="-2712" heading="18056" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-50560" y="137328" z="-2864" heading="65054" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-50555" y="143460" z="-2889" heading="15531" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-49994" y="150719" z="-2780" heading="23679" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-49727" y="144522" z="-2640" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-49656" y="148600" z="-3164" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-49563" y="146998" z="-2791" heading="25321" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-49360" y="143242" z="-2644" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-47930" y="147942" z="-2943" heading="28290" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-47759" y="139986" z="-2925" heading="53230" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-47464" y="146218" z="-29200" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-45046" y="143034" z="-3017" heading="63224" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-44536" y="139956" z="-2872" heading="0" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20058" x="-43556" y="141171" z="-2928" heading="63486" respawnDelay="20" /> <!-- Ol Mahum Guard -->
-		<npc id="20059" x="-53490" y="131081" z="-3061" heading="49625" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-52392" y="132627" z="-3190" heading="22409" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-50990" y="131448" z="-3292" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-48862" y="133293" z="-2479" heading="37282" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-48831" y="131138" z="-2485" heading="17109" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-47534" y="135264" z="-2315" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-47332" y="134908" z="-2315" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-47332" y="135620" z="-2315" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-44202" y="133755" z="-2824" heading="32861" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-41005" y="132093" z="-3048" heading="30797" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-36751" y="142470" z="-2964" heading="7696" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-35812" y="147137" z="-3219" heading="47107" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-35645" y="137110" z="-3604" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-35341" y="138938" z="-3372" heading="27801" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-35293" y="141034" z="-3468" heading="16020" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-34564" y="149952" z="-3954" heading="21918" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-33984" y="135888" z="-3919" heading="32688" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-33539" y="137701" z="-3479" heading="3629" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-33152" y="139744" z="-4044" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-32960" y="147880" z="-3982" heading="23224" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-32944" y="143061" z="-3934" heading="14845" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-32899" y="141007" z="-3988" heading="26154" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20061" x="-59339" y="136358" z="-2387" heading="59510" respawnDelay="27" /> <!-- Ol Mahum Straggler -->
-		<npc id="20061" x="-59298" y="138520" z="-2416" heading="0" respawnDelay="27" /> <!-- Ol Mahum Straggler -->
-		<npc id="20061" x="-58487" y="141377" z="-2562" heading="39644" respawnDelay="27" /> <!-- Ol Mahum Straggler -->
-		<npc id="20061" x="-56822" y="142868" z="-2804" heading="0" respawnDelay="27" /> <!-- Ol Mahum Straggler -->
-		<npc id="20061" x="-54812" y="142617" z="-2844" heading="32461" respawnDelay="27" /> <!-- Ol Mahum Straggler -->
-		<npc id="20061" x="-54027" y="140309" z="-2852" heading="31813" respawnDelay="27" /> <!-- Ol Mahum Straggler -->
-		<npc id="20061" x="-53096" y="139389" z="-2922" heading="46490" respawnDelay="27" /> <!-- Ol Mahum Straggler -->
-		<npc id="20061" x="-52817" y="143258" z="-2902" heading="24683" respawnDelay="27" /> <!-- Ol Mahum Straggler -->
-		<npc id="20063" x="-56875" y="137665" z="-2778" heading="12660" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-56283" y="135048" z="-2434" heading="62693" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-55973" y="139307" z="-2504" heading="21403" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-54473" y="139440" z="-2864" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-53723" y="136861" z="-2773" heading="36011" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-35374" y="163836" z="-2818" heading="31190" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20066" x="-58609" y="135970" z="-2437" heading="64902" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-58184" y="137488" z="-2784" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-58140" y="138730" z="-2747" heading="27575" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-57300" y="134414" z="-2680" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-54870" y="136354" z="-2747" heading="60916" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-54634" y="135848" z="-2904" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-53724" y="140620" z="-2856" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-52463" y="137716" z="-2918" heading="45201" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-52068" y="143364" z="-2888" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-50782" y="140112" z="-2854" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-33097" y="162559" z="-2823" heading="30774" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20076" x="-58184" y="137844" z="-2996" heading="0" respawnDelay="27" /> <!-- Ol Mahum Commander -->
-		<npc id="20076" x="-54735" y="136026" z="-2904" heading="0" respawnDelay="27" /> <!-- Ol Mahum Commander -->
-		<npc id="20076" x="-53926" y="140976" z="-2856" heading="0" respawnDelay="27" /> <!-- Ol Mahum Commander -->
-		<npc id="20076" x="-52811" y="138024" z="-2918" heading="36236" respawnDelay="27" /> <!-- Ol Mahum Commander -->
-		<npc id="20076" x="-51828" y="143838" z="-2889" heading="4278" respawnDelay="27" /> <!-- Ol Mahum Commander -->
-		<npc id="20076" x="-50709" y="140056" z="-2858" heading="0" respawnDelay="27" /> <!-- Ol Mahum Commander -->
-		<npc id="20310" x="-65195" y="161740" z="-3708" heading="51110" respawnDelay="21" /> <!-- Brown Bear -->
-		<npc id="20310" x="-64594" y="159928" z="-3662" heading="0" respawnDelay="21" /> <!-- Brown Bear -->
-		<npc id="20310" x="-63604" y="161057" z="-3715" heading="16866" respawnDelay="21" /> <!-- Brown Bear -->
-		<npc id="20310" x="-63420" y="158796" z="-3548" heading="55272" respawnDelay="21" /> <!-- Brown Bear -->
-		<npc id="20310" x="-62036" y="158026" z="-3359" heading="53548" respawnDelay="21" /> <!-- Brown Bear -->
-		<npc id="20359" x="-37233" y="135308" z="-3000" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-36695" y="134792" z="-3040" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-35066" y="132583" z="-3192" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-34892" y="133080" z="-3968" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-34331" y="131807" z="-3162" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-33223" y="134072" z="-3774" heading="37765" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20436" x="-60540" y="136909" z="-2339" heading="31046" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-58986" y="140128" z="-2512" heading="0" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-57549" y="140491" z="-2636" heading="40697" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-54656" y="146789" z="-2875" heading="23477" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-53932" y="145952" z="-2874" heading="55561" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-53832" y="146954" z="-2864" heading="6475" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-53108" y="137084" z="-2904" heading="35682" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-52398" y="138038" z="-2918" heading="8786" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-52309" y="140661" z="-2916" heading="12575" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-51550" y="141934" z="-2996" heading="0" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-51340" y="136731" z="-2891" heading="51469" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-51087" y="139191" z="-2917" heading="15479" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-50430" y="137503" z="-2868" heading="25538" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-49902" y="138473" z="-2886" heading="29289" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20436" x="-49118" y="137337" z="-2679" heading="29969" respawnDelay="27" /> <!-- Ol Mahum Supplier -->
-		<npc id="20437" x="-51869" y="146126" z="-2761" heading="17878" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-51394" y="148400" z="-2702" heading="27942" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-49828" y="144344" z="-2640" heading="0" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-49676" y="142000" z="-2792" heading="0" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-49662" y="143420" z="-2644" heading="0" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-49614" y="140172" z="-2874" heading="28319" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-49072" y="150020" z="-2824" heading="6279" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-48732" y="140400" z="-2808" heading="0" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-48549" y="148778" z="-3164" heading="0" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-48212" y="149589" z="-3002" heading="54076" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-46938" y="147495" z="-2971" heading="1711" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-46407" y="144225" z="-2967" heading="61052" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-45315" y="142039" z="-2976" heading="6748" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-44032" y="140134" z="-2880" heading="0" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20437" x="-43742" y="142064" z="-2983" heading="6573" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
-		<npc id="20438" x="-57931" y="138031" z="-2782" heading="15978" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20438" x="-57779" y="137645" z="-2782" heading="13666" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20438" x="-57375" y="139330" z="-2808" heading="0" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20438" x="-56979" y="136277" z="-2732" heading="57709" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20438" x="-56642" y="140748" z="-2625" heading="16920" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20438" x="-56623" y="140378" z="-2625" heading="19527" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20438" x="-56257" y="138646" z="-2536" heading="0" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20438" x="-54541" y="136472" z="-2748" heading="4951" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20439" x="-60160" y="138075" z="-2346" heading="43557" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-60035" y="136630" z="-2580" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-59613" y="137140" z="-2373" heading="56165" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-59497" y="136085" z="-2426" heading="52894" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-59020" y="135132" z="-2544" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-58017" y="136978" z="-2872" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-57947" y="135536" z="-2444" heading="59164" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-57173" y="139686" z="-2624" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-56965" y="135102" z="-2429" heading="61818" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-56960" y="140976" z="-2776" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-56931" y="138292" z="-2704" heading="21862" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-56408" y="136122" z="-2730" heading="11315" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-55888" y="139860" z="-2764" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-55772" y="143391" z="-2549" heading="5729" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-55682" y="136774" z="-2774" heading="28842" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-55423" y="135714" z="-2734" heading="1481" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-55398" y="133867" z="-2142" heading="50808" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-55172" y="137644" z="-2840" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-54946" y="138466" z="-2914" heading="46596" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-53792" y="142544" z="-3004" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-53483" y="140079" z="-2852" heading="9351" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-52815" y="137942" z="-2918" heading="50087" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-52658" y="137886" z="-2918" heading="11425" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-51884" y="143533" z="-2889" heading="28676" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-51180" y="137400" z="-2880" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-50873" y="142377" z="-2889" heading="2184" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-50567" y="139350" z="-2880" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20439" x="-49764" y="138994" z="-2920" heading="0" respawnDelay="27" /> <!-- Ol Mahum Officer -->
-		<npc id="20548" x="-53165" y="132698" z="-2905" heading="65025" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20548" x="-50312" y="133892" z="-2599" heading="4001" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20548" x="-50162" y="132380" z="-2892" heading="0" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20548" x="-49960" y="132024" z="-2892" heading="0" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20548" x="-49960" y="132380" z="-2892" heading="0" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20548" x="-35528" y="143318" z="-3262" heading="0" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20548" x="-34735" y="144384" z="-3373" heading="45441" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20782" x="-50145" y="151922" z="-2790" heading="22843" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-49948" y="152710" z="-2831" heading="10583" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-49254" y="153430" z="-2946" heading="15484" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-49248" y="152745" z="-2914" heading="43805" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-49167" y="151809" z="-3148" heading="0" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-48865" y="151275" z="-3148" heading="0" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-48362" y="151809" z="-3148" heading="0" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-48261" y="151987" z="-3148" heading="0" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-47822" y="153699" z="-3047" heading="19867" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="20782" x="-47588" y="151263" z="-2936" heading="10018" respawnDelay="45" /> <!-- Ol Mahum Novice -->
-		<npc id="27038" x="-49201" y="147781" z="-2784" heading="14037" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
-		<npc id="27038" x="-48062" y="143345" z="-2954" heading="51023" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
-		<npc id="27038" x="-47803" y="145100" z="-2851" heading="21385" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
-		<npc id="27038" x="-46975" y="144858" z="-2934" heading="29016" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
-		<npc id="27038" x="-46895" y="143118" z="-3071" heading="0" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
-		<npc id="27038" x="-46602" y="144609" z="-2964" heading="17668" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
-		<npc id="27038" x="-46190" y="143296" z="-2928" heading="0" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
-		<npc id="27038" x="-46027" y="145033" z="-3026" heading="11372" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
-		<npc id="27038" x="-45905" y="146758" z="-2964" heading="17318" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="gludio_t18_22_001">
+		<territories>
+			<territory name="gludio_t18_22_001" minZ="-2593" maxZ="-1743">
+				<node x="-65305" y="140263" />
+				<node x="-61341" y="139119" />
+				<node x="-60017" y="140383" />
+				<node x="-61225" y="142335" />
+				<node x="-65369" y="141479" />
+			</territory>
+		</territories>
+		<npc id="20021" count="4" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="4" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="5" respawnTime="35sec" /> <!-- Gora Werewolf -->
+	</spawn>
+	<spawn name="gludio_t18_22_002">
+		<territories>
+			<territory name="gludio_t18_22_002" minZ="-2538" maxZ="-1688">
+				<node x="-62692" y="134231" />
+				<node x="-61280" y="136571" />
+				<node x="-61340" y="139027" />
+				<node x="-63688" y="139731" />
+				<node x="-63860" y="137031" />
+			</territory>
+		</territories>
+		<npc id="20021" count="4" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="5" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="5" respawnTime="35sec" /> <!-- Gora Werewolf -->
+	</spawn>
+	<spawn name="gludio_t18_22_003">
+		<territories>
+			<territory name="gludio_t18_22_003" minZ="-2687" maxZ="-1837">
+				<node x="-63630" y="132720" />
+				<node x="-61750" y="131868" />
+				<node x="-59050" y="133788" />
+				<node x="-61270" y="136468" />
+			</territory>
+		</territories>
+		<npc id="20021" count="4" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="5" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="4" respawnTime="35sec" /> <!-- Gora Werewolf -->
+	</spawn>
+	<spawn name="gludio_t18_22_004">
+		<territories>
+			<territory name="gludio_t18_22_004" minZ="-2801" maxZ="-1801">
+				<node x="-60846" y="132492" />
+				<node x="-58910" y="131900" />
+				<node x="-55114" y="132064" />
+				<node x="-54018" y="133480" />
+				<node x="-58198" y="134328" />
+			</territory>
+		</territories>
+		<npc id="20021" count="5" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="4" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="4" respawnTime="35sec" /> <!-- Gora Werewolf -->
+	</spawn>
+	<spawn name="gludio_t18_22_005">
+		<territories>
+			<territory name="gludio_t18_22_005" minZ="-3205" maxZ="-2005">
+				<node x="-51280" y="131293" />
+				<node x="-46688" y="131197" />
+				<node x="-45736" y="133757" />
+				<node x="-47924" y="135773" />
+				<node x="-49708" y="136033" />
+				<node x="-51360" y="133193" />
+			</territory>
+		</territories>
+		<npc id="20021" count="3" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="6" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="6" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20028" count="3" respawnTime="35sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn name="gludio_t18_22_006">
+		<territories>
+			<territory name="gludio_t18_22_006" minZ="-2753" maxZ="-2153">
+				<node x="-49267" y="136498" />
+				<node x="-45679" y="134226" />
+				<node x="-45663" y="137818" />
+				<node x="-46843" y="139190" />
+				<node x="-48655" y="138910" />
+			</territory>
+		</territories>
+		<npc id="20021" count="4" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="3" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="3" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20028" count="4" respawnTime="35sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn name="gludio_t18_22_007">
+		<territories>
+			<territory name="gludio_t18_22_007" minZ="-3063" maxZ="-2463">
+				<node x="-44848" y="131147" />
+				<node x="-41200" y="131183" />
+				<node x="-40336" y="132255" />
+				<node x="-44068" y="137055" />
+			</territory>
+		</territories>
+		<npc id="20021" count="3" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="5" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="5" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20028" count="5" respawnTime="35sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn name="gludio_t18_22_008">
+		<territories>
+			<territory name="gludio_t18_22_008" minZ="-3412" maxZ="-2612">
+				<node x="-35433" y="131216" />
+				<node x="-33013" y="131196" />
+				<node x="-33045" y="132156" />
+				<node x="-36053" y="134624" />
+				<node x="-36925" y="134200" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_22_009">
+		<territories>
+			<territory name="gludio_t18_22_009" minZ="-3586" maxZ="-2586">
+				<node x="-37324" y="135690" />
+				<node x="-36200" y="136038" />
+				<node x="-34288" y="138730" />
+				<node x="-35100" y="142982" />
+				<node x="-37856" y="141554" />
+			</territory>
+		</territories>
+		<npc id="20310" count="2" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="3" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="3" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_22_010">
+		<territories>
+			<territory name="gludio_t18_22_010" minZ="-3560" maxZ="-2760">
+				<node x="-36997" y="142036" />
+				<node x="-33841" y="143980" />
+				<node x="-33829" y="146256" />
+				<node x="-35637" y="148536" />
+			</territory>
+		</territories>
+		<npc id="20310" count="2" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_22_011">
+		<territories>
+			<territory name="gludio_t18_22_011" minZ="-3599" maxZ="-2599">
+				<node x="-38552" y="152106" />
+				<node x="-37168" y="150762" />
+				<node x="-35636" y="150670" />
+				<node x="-33848" y="152510" />
+				<node x="-33936" y="155942" />
+				<node x="-38504" y="154038" />
+			</territory>
+		</territories>
+		<npc id="20310" count="2" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_22_012">
+		<territories>
+			<territory name="gludio_t18_22_012" minZ="-3983" maxZ="-3083">
+				<node x="-35424" y="135371" />
+				<node x="-33052" y="133151" />
+				<node x="-33104" y="138251" />
+				<node x="-33668" y="138291" />
+				<node x="-35440" y="136291" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_22_013">
+		<territories>
+			<territory name="gludio_t18_22_013" minZ="-4050" maxZ="-3650">
+				<node x="-33609" y="139339" />
+				<node x="-33033" y="139247" />
+				<node x="-33057" y="143467" />
+				<node x="-34169" y="142687" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="1" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_22_014">
+		<territories>
+			<territory name="gludio_t18_22_014" minZ="-4044" maxZ="-3594">
+				<node x="-33332" y="146948" />
+				<node x="-32980" y="146936" />
+				<node x="-32980" y="149144" />
+				<node x="-34736" y="150532" />
+				<node x="-35108" y="150552" />
+				<node x="-34892" y="148708" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_22_015">
+		<territories>
+			<territory name="gludio_t18_22_015" minZ="-3491" maxZ="-2241">
+				<node x="-65364" y="153863" />
+				<node x="-62436" y="154555" />
+				<node x="-61040" y="155367" />
+				<node x="-62964" y="158179" />
+				<node x="-65168" y="158207" />
+			</territory>
+		</territories>
+		<npc id="20021" count="5" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="6" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="6" respawnTime="35sec" /> <!-- Gora Werewolf -->
+	</spawn>
+	<spawn name="gludio_t18_22_016">
+		<territories>
+			<territory name="gludio_t18_22_016" minZ="-3111" maxZ="-2661">
+				<node x="-51874" y="153941" />
+				<node x="-50910" y="154289" />
+				<node x="-51078" y="156693" />
+				<node x="-53234" y="157113" />
+				<node x="-55238" y="155821" />
+			</territory>
+		</territories>
+		<npc id="20021" count="2" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="3" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="2" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20335" count="3" respawnTime="35sec" /> <!-- Grizzly Bear -->
+	</spawn>
+	<spawn name="gludio_t18_22_017">
+		<territories>
+			<territory name="gludio_t18_22_017" minZ="-3072" maxZ="-2622">
+				<node x="-51232" y="150078" />
+				<node x="-47336" y="151130" />
+				<node x="-47584" y="154638" />
+				<node x="-51016" y="153414" />
+			</territory>
+		</territories>
+		<npc id="20021" count="5" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="4" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="6" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20335" count="4" respawnTime="35sec" /> <!-- Grizzly Bear -->
+	</spawn>
+	<spawn name="gludio_t18_22_021">
+		<territories>
+			<territory name="gludio_t18_22_021" minZ="-2318" maxZ="-1918">
+				<node x="-63733" y="140452" />
+				<node x="-62089" y="138524" />
+				<node x="-60921" y="140464" />
+				<node x="-62309" y="140808" />
+			</territory>
+		</territories>
+		<npc id="20032" count="3" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_22_022">
+		<territories>
+			<territory name="gludio_t18_22_022" minZ="-2480" maxZ="-2030">
+				<node x="-61618" y="132474" />
+				<node x="-60170" y="133874" />
+				<node x="-61074" y="135278" />
+				<node x="-62586" y="133474" />
+			</territory>
+		</territories>
+		<npc id="20032" count="2" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_22_023">
+		<territories>
+			<territory name="gludio_t18_22_023" minZ="-2588" maxZ="-2038">
+				<node x="-58598" y="132223" />
+				<node x="-56314" y="132363" />
+				<node x="-56114" y="133467" />
+				<node x="-57898" y="133431" />
+				<node x="-58946" y="132939" />
+			</territory>
+		</territories>
+		<npc id="20032" count="2" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_22_024">
+		<territories>
+			<territory name="gludio_t18_22_024" minZ="-3119" maxZ="-2819">
+				<node x="-42372" y="131923" />
+				<node x="-41448" y="132011" />
+				<node x="-41460" y="132723" />
+				<node x="-42372" y="132743" />
+			</territory>
+		</territories>
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t18_22_025">
+		<territories>
+			<territory name="gludio_t18_22_025" minZ="-3475" maxZ="-3075">
+				<node x="-36254" y="137392" />
+				<node x="-34838" y="138852" />
+				<node x="-35642" y="141476" />
+				<node x="-36746" y="139836" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_22_026">
+		<territories>
+			<territory name="gludio_t18_22_026" minZ="-3552" maxZ="-3152">
+				<node x="-37380" y="152799" />
+				<node x="-35796" y="151707" />
+				<node x="-34584" y="153367" />
+				<node x="-36416" y="153731" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="quest_18_22_001">
+		<territories>
+			<territory name="quest_18_22_001" minZ="-3071" maxZ="-2671">
+				<node x="-46966" y="142770" />
+				<node x="-44626" y="144138" />
+				<node x="-46306" y="147658" />
+				<node x="-48814" y="146894" />
+			</territory>
+		</territories>
+		<npc id="27038" count="10" respawnTime="180sec" /> <!-- Cat's Eye Bandit -->
+	</spawn>
+	<spawn name="quest_18_22_002">
+		<territories>
+			<territory name="quest_18_22_002" minZ="-3592" maxZ="-2692">
+				<node x="-38096" y="150680" />
+				<node x="-34328" y="151308" />
+				<node x="-33952" y="153420" />
+				<node x="-37032" y="154860" />
+				<node x="-39260" y="153648" />
+			</territory>
+		</territories>
+		<npc id="20782" count="15" respawnTime="60sec" /> <!-- Ol Mahum Novice -->
+	</spawn>
+	<spawn name="quest_t18_22_001">
+		<territories>
+			<territory name="quest_t18_22_001" minZ="-3092" maxZ="-2592">
+				<node x="-50769" y="152273" />
+				<node x="-49011" y="152114" />
+				<node x="-48270" y="153477" />
+				<node x="-50302" y="153751" />
+			</territory>
+		</territories>
+		<npc id="27055" count="1" respawnTime="540sec" /> <!-- Zakan -->
+	</spawn>
+	<spawn name="gludio_t18_22_018">
+		<territories>
+			<territory name="gludio_t18_22_018" minZ="-3046" maxZ="-2596">
+				<node x="-48419" y="146107" />
+				<node x="-45923" y="147715" />
+				<node x="-48231" y="150163" />
+				<node x="-49255" y="150467" />
+				<node x="-51159" y="149927" />
+				<node x="-51043" y="148967" />
+			</territory>
+		</territories>
+		<npc id="20053" count="8" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20058" count="6" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+	</spawn>
+	<spawn name="gludio_t18_22_019">
+		<territories>
+			<territory name="gludio_t18_22_019" minZ="-3153" maxZ="-2653">
+				<node x="-46806" y="141825" />
+				<node x="-44106" y="143085" />
+				<node x="-46018" y="146689" />
+				<node x="-48418" y="145881" />
+				<node x="-47798" y="143577" />
+			</territory>
+		</territories>
+		<npc id="20782" count="9" respawnTime="90sec" /> <!-- Ol Mahum Novice -->
+		<npc id="20058" count="7" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+	</spawn>
+	<spawn name="gludio_t18_22_020">
+		<territories>
+			<territory name="gludio_t18_22_020" minZ="-3084" maxZ="-2684">
+				<node x="-44949" y="139274" />
+				<node x="-42789" y="140858" />
+				<node x="-43501" y="143170" />
+				<node x="-46773" y="141738" />
+			</territory>
+		</territories>
+		<npc id="20782" count="6" respawnTime="90sec" /> <!-- Ol Mahum Novice -->
+		<npc id="20058" count="6" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+	</spawn>
+	<spawn name="gludio_t18_22_027">
+		<territories>
+			<territory name="gludio_t18_22_027" minZ="-3001" maxZ="-2801">
+				<node x="-47981" y="146627" />
+				<node x="-47569" y="146947" />
+				<node x="-47777" y="147115" />
+				<node x="-48097" y="147063" />
+				<node x="-48301" y="146719" />
+			</territory>
+		</territories>
+		<npc id="20076" count="2" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_028">
+		<territories>
+			<territory name="gludio_t18_22_028" minZ="-2978" maxZ="-2528">
+				<node x="-49962" y="148408" />
+				<node x="-48198" y="148252" />
+				<node x="-48858" y="149884" />
+				<node x="-50110" y="149844" />
+			</territory>
+		</territories>
+		<npc id="20058" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+	</spawn>
+	<spawn name="gludio_t18_22_029">
+		<territories>
+			<territory name="gludio_t18_22_029" minZ="-3037" maxZ="-2737">
+				<node x="-44906" y="139712" />
+				<node x="-44034" y="140372" />
+				<node x="-44158" y="140792" />
+				<node x="-44578" y="140936" />
+				<node x="-45250" y="140284" />
+			</territory>
+		</territories>
+		<npc id="20076" count="3" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_030">
+		<territories>
+			<territory name="gludio_t18_22_030" minZ="-3048" maxZ="-2848">
+				<node x="-51684" y="139064" />
+				<node x="-49636" y="138832" />
+				<node x="-49024" y="139700" />
+				<node x="-49276" y="141184" />
+				<node x="-50184" y="142648" />
+				<node x="-52228" y="141804" />
+				<node x="-52272" y="140384" />
+			</territory>
+		</territories>
+		<npc id="20053" count="4" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20437" count="4" respawnTime="90sec" /> <!-- Ol Mahum Recruit -->
+		<npc id="20058" count="4" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+		<npc id="20061" count="4" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+	</spawn>
+	<spawn name="gludio_t18_22_031">
+		<territories>
+			<territory name="gludio_t18_22_031" minZ="-2988" maxZ="-2788">
+				<node x="-52328" y="136652" />
+				<node x="-50708" y="136668" />
+				<node x="-49716" y="137156" />
+				<node x="-49488" y="137752" />
+				<node x="-49488" y="138792" />
+				<node x="-53888" y="139144" />
+				<node x="-53136" y="137036" />
+			</territory>
+		</territories>
+		<npc id="20053" count="4" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20437" count="4" respawnTime="90sec" /> <!-- Ol Mahum Recruit -->
+		<npc id="20058" count="4" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+		<npc id="20061" count="4" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+	</spawn>
+	<spawn name="gludio_t18_22_032">
+		<territories>
+			<territory name="gludio_t18_22_032" minZ="-3024" maxZ="-2824">
+				<node x="-54544" y="139260" />
+				<node x="-51816" y="139032" />
+				<node x="-52340" y="141796" />
+				<node x="-53236" y="142840" />
+				<node x="-54368" y="142616" />
+			</territory>
+		</territories>
+		<npc id="20053" count="4" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20437" count="4" respawnTime="90sec" /> <!-- Ol Mahum Recruit -->
+		<npc id="20058" count="4" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+		<npc id="20061" count="4" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+	</spawn>
+	<spawn name="gludio_t18_22_033">
+		<territories>
+			<territory name="gludio_t18_22_033" minZ="-2968" maxZ="-2718">
+				<node x="-52296" y="141820" />
+				<node x="-50220" y="142688" />
+				<node x="-50844" y="145104" />
+				<node x="-52392" y="146644" />
+				<node x="-53072" y="146044" />
+				<node x="-53176" y="142848" />
+			</territory>
+		</territories>
+		<npc id="20053" count="4" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20437" count="4" respawnTime="90sec" /> <!-- Ol Mahum Recruit -->
+		<npc id="20058" count="4" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+		<npc id="20061" count="4" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+	</spawn>
+	<spawn name="gludio_t18_22_034">
+		<territories>
+			<territory name="gludio_t18_22_034" minZ="-2996" maxZ="-2796">
+				<node x="-54572" y="142660" />
+				<node x="-53248" y="142900" />
+				<node x="-53152" y="146036" />
+				<node x="-54376" y="145408" />
+			</territory>
+		</territories>
+		<npc id="20053" count="2" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20437" count="2" respawnTime="90sec" /> <!-- Ol Mahum Recruit -->
+		<npc id="20058" count="1" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+		<npc id="20061" count="1" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+	</spawn>
+	<spawn name="gludio_t18_022_035">
+		<territories>
+			<territory name="gludio_t18_022_035" minZ="-2924" maxZ="-2724">
+				<node x="-54452" y="145496" />
+				<node x="-53224" y="146140" />
+				<node x="-53604" y="147424" />
+				<node x="-55088" y="147200" />
+				<node x="-55240" y="146372" />
+			</territory>
+		</territories>
+		<npc id="20439" count="2" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+		<npc id="20066" count="2" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20438" count="2" respawnTime="90sec" /> <!-- Ol Mahum General -->
+	</spawn>
+	<spawn name="gludio_t18_22_036">
+		<territories>
+			<territory name="gludio_t18_22_036" minZ="-2684" maxZ="-2084">
+				<node x="-52552" y="147112" />
+				<node x="-52000" y="147116" />
+				<node x="-51708" y="147476" />
+				<node x="-52348" y="148040" />
+				<node x="-52776" y="147736" />
+			</territory>
+		</territories>
+		<npc id="20058" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+		<npc id="20436" count="1" respawnTime="90sec" /> <!-- Ol Mahum Supplier -->
+	</spawn>
+	<spawn name="gludio_t18_22_037">
+		<territories>
+			<territory name="gludio_t18_22_037" minZ="-2796" maxZ="-2196">
+				<node x="-51688" y="146332" />
+				<node x="-51112" y="145872" />
+				<node x="-50996" y="146812" />
+				<node x="-51568" y="147360" />
+				<node x="-51860" y="147044" />
+			</territory>
+		</territories>
+		<npc id="20058" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+		<npc id="20436" count="1" respawnTime="90sec" /> <!-- Ol Mahum Supplier -->
+	</spawn>
+	<spawn name="glduio_t18_22_038">
+		<territories>
+			<territory name="glduio_t18_22_038" minZ="-2596" maxZ="-2196">
+				<node x="-50224" y="144360" />
+				<node x="-49436" y="143940" />
+				<node x="-49632" y="145648" />
+				<node x="-50248" y="144756" />
+			</territory>
+		</territories>
+		<npc id="20053" count="2" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20061" count="1" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+	</spawn>
+	<spawn name="gludio_t18_22_039">
+		<territories>
+			<territory name="gludio_t18_22_039" minZ="-2908" maxZ="-2308">
+				<node x="-49280" y="141484" />
+				<node x="-48560" y="142124" />
+				<node x="-49036" y="143792" />
+				<node x="-49752" y="143744" />
+				<node x="-49880" y="142960" />
+			</territory>
+		</territories>
+		<npc id="20437" count="3" respawnTime="90sec" /> <!-- Ol Mahum Recruit -->
+		<npc id="20061" count="2" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+	</spawn>
+	<spawn name="gludio_t18_22_040">
+		<territories>
+			<territory name="gludio_t18_22_040" minZ="-2788" maxZ="-2388">
+				<node x="-48396" y="140396" />
+				<node x="-47616" y="141068" />
+				<node x="-48480" y="142132" />
+				<node x="-49060" y="141636" />
+				<node x="-48884" y="140416" />
+			</territory>
+		</territories>
+		<npc id="20058" count="3" respawnTime="90sec" /> <!-- Ol Mahum Guard -->
+		<npc id="20061" count="1" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+	</spawn>
+	<spawn name="gludio_t18_22_041">
+		<territories>
+			<territory name="gludio_t18_22_041" minZ="-2980" maxZ="-2630">
+				<node x="-54408" y="135320" />
+				<node x="-53152" y="136836" />
+				<node x="-53792" y="138536" />
+				<node x="-55884" y="137008" />
+				<node x="-56520" y="135964" />
+				<node x="-55656" y="135392" />
+			</territory>
+		</territories>
+		<npc id="20436" count="3" respawnTime="90sec" /> <!-- Ol Mahum Supplier -->
+		<npc id="20061" count="3" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+		<npc id="20063" count="3" respawnTime="90sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20439" count="3" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+	</spawn>
+	<spawn name="gludio_t18_22_042">
+		<territories>
+			<territory name="gludio_t18_22_042" minZ="-2840" maxZ="-2590">
+				<node x="-56612" y="136076" />
+				<node x="-55776" y="137176" />
+				<node x="-57472" y="139580" />
+				<node x="-58388" y="138700" />
+				<node x="-58896" y="137228" />
+				<node x="-58104" y="136352" />
+			</territory>
+		</territories>
+		<npc id="20436" count="4" respawnTime="90sec" /> <!-- Ol Mahum Supplier -->
+		<npc id="20061" count="3" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+		<npc id="20063" count="4" respawnTime="90sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20439" count="3" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+	</spawn>
+	<spawn name="gludio_t18_22_043">
+		<territories>
+			<territory name="gludio_t18_22_043" minZ="-2716" maxZ="-2466">
+				<node x="-56632" y="138500" />
+				<node x="-56212" y="138592" />
+				<node x="-55148" y="140808" />
+				<node x="-55748" y="141792" />
+				<node x="-57180" y="141648" />
+				<node x="-57616" y="141028" />
+				<node x="-57476" y="139600" />
+			</territory>
+		</territories>
+		<npc id="20436" count="3" respawnTime="90sec" /> <!-- Ol Mahum Supplier -->
+		<npc id="20061" count="3" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+		<npc id="20063" count="3" respawnTime="90sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20439" count="3" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+	</spawn>
+	<spawn name="gludio_t18_22_044">
+		<territories>
+			<territory name="gludio_t18_22_044" minZ="-2688" maxZ="-2388">
+				<node x="-56552" y="142756" />
+				<node x="-55028" y="143456" />
+				<node x="-55148" y="144076" />
+				<node x="-56564" y="143996" />
+				<node x="-57532" y="143408" />
+				<node x="-57888" y="142480" />
+			</territory>
+		</territories>
+		<npc id="20436" count="2" respawnTime="90sec" /> <!-- Ol Mahum Supplier -->
+		<npc id="20061" count="2" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+		<npc id="20063" count="2" respawnTime="90sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20439" count="2" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+	</spawn>
+	<spawn name="gludio_t18_22_045">
+		<territories>
+			<territory name="gludio_t18_22_045" minZ="-2784" maxZ="-2384">
+				<node x="-59176" y="141148" />
+				<node x="-57696" y="141036" />
+				<node x="-56408" y="142696" />
+				<node x="-58472" y="142168" />
+			</territory>
+		</territories>
+		<npc id="20436" count="2" respawnTime="90sec" /> <!-- Ol Mahum Supplier -->
+		<npc id="20061" count="2" respawnTime="90sec" /> <!-- Ol Mahum Straggler -->
+		<npc id="20063" count="1" respawnTime="90sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20439" count="1" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+	</spawn>
+	<spawn name="gludio_t18_22_046">
+		<territories>
+			<territory name="gludio_t18_22_046" minZ="-2764" maxZ="-2414">
+				<node x="-58456" y="138744" />
+				<node x="-57576" y="139612" />
+				<node x="-57668" y="140964" />
+				<node x="-59100" y="141040" />
+				<node x="-59624" y="139916" />
+			</territory>
+		</territories>
+		<npc id="20439" count="2" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+		<npc id="20066" count="2" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20438" count="2" respawnTime="90sec" /> <!-- Ol Mahum General -->
+	</spawn>
+	<spawn name="gludio_t18_22_047">
+		<territories>
+			<territory name="gludio_t18_22_047" minZ="-2544" maxZ="-2244">
+				<node x="-60668" y="136728" />
+				<node x="-59412" y="137032" />
+				<node x="-59108" y="139220" />
+				<node x="-59704" y="139848" />
+				<node x="-61012" y="138668" />
+			</territory>
+		</territories>
+		<npc id="20439" count="3" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+		<npc id="20066" count="3" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20438" count="3" respawnTime="90sec" /> <!-- Ol Mahum General -->
+	</spawn>
+	<spawn name="gludio_t18_22_048">
+		<territories>
+			<territory name="gludio_t18_22_048" minZ="-2536" maxZ="-2236">
+				<node x="-58144" y="135308" />
+				<node x="-58200" y="135812" />
+				<node x="-59460" y="136964" />
+				<node x="-60508" y="136744" />
+				<node x="-59360" y="135156" />
+			</territory>
+		</territories>
+		<npc id="20439" count="2" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+		<npc id="20066" count="2" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20438" count="2" respawnTime="90sec" /> <!-- Ol Mahum General -->
+	</spawn>
+	<spawn name="gludio_t18_22_049">
+		<territories>
+			<territory name="gludio_t18_22_049" minZ="-2544" maxZ="-2344">
+				<node x="-56784" y="134576" />
+				<node x="-56276" y="134584" />
+				<node x="-55960" y="134880" />
+				<node x="-57208" y="135792" />
+				<node x="-58156" y="135824" />
+				<node x="-58000" y="135460" />
+			</territory>
+		</territories>
+		<npc id="20439" count="2" respawnTime="90sec" /> <!-- Ol Mahum Officer -->
+		<npc id="20066" count="2" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20438" count="1" respawnTime="90sec" /> <!-- Ol Mahum General -->
+	</spawn>
+	<spawn name="gludio_t18_22_050">
+		<territories>
+			<territory name="gludio_t18_22_050" minZ="-2916" maxZ="-2716">
+				<node x="-50736" y="139972" />
+				<node x="-50136" y="140188" />
+				<node x="-50508" y="140872" />
+				<node x="-50908" y="140728" />
+				<node x="-51104" y="140288" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_051">
+		<territories>
+			<territory name="gludio_t18_22_051" minZ="-2964" maxZ="-2764">
+				<node x="-51984" y="143252" />
+				<node x="-51588" y="143468" />
+				<node x="-51744" y="144128" />
+				<node x="-52344" y="143880" />
+				<node x="-52324" y="143456" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_052">
+		<territories>
+			<territory name="gludio_t18_22_052" minZ="-2936" maxZ="-2736">
+				<node x="-54436" y="146228" />
+				<node x="-54032" y="146540" />
+				<node x="-54372" y="146800" />
+				<node x="-54728" y="146572" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="glduio_t18_22_053">
+		<territories>
+			<territory name="glduio_t18_22_053" minZ="-2440" maxZ="-2140">
+				<node x="-51520" y="146700" />
+				<node x="-51116" y="146584" />
+				<node x="-51064" y="146800" />
+				<node x="-51360" y="147052" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_054">
+		<territories>
+			<territory name="gludio_t18_22_054" minZ="-2668" maxZ="-2368">
+				<node x="-49556" y="142736" />
+				<node x="-49084" y="142732" />
+				<node x="-49300" y="143268" />
+				<node x="-49632" y="143160" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_055">
+		<territories>
+			<territory name="gludio_t18_22_055" minZ="-2796" maxZ="-2596">
+				<node x="-54836" y="135984" />
+				<node x="-54448" y="135892" />
+				<node x="-54228" y="136372" />
+				<node x="-54596" y="136684" />
+				<node x="-55072" y="136408" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_056">
+		<territories>
+			<territory name="gludio_t18_22_056" minZ="-2844" maxZ="-2644">
+				<node x="-58340" y="137536" />
+				<node x="-57800" y="137496" />
+				<node x="-57584" y="137988" />
+				<node x="-58096" y="138232" />
+				<node x="-58460" y="137956" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_057">
+		<territories>
+			<territory name="gludio_t18_22_057" minZ="-2688" maxZ="-2488">
+				<node x="-56620" y="140128" />
+				<node x="-56300" y="140492" />
+				<node x="-56492" y="140976" />
+				<node x="-57000" y="140796" />
+				<node x="-57036" y="140328" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_058">
+		<territories>
+			<territory name="gludio_t18_22_058" minZ="-2400" maxZ="-2200">
+				<node x="-60612" y="136864" />
+				<node x="-60164" y="136984" />
+				<node x="-60280" y="137376" />
+				<node x="-60668" y="137320" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_059">
+		<territories>
+			<territory name="gludio_t18_22_059" minZ="-2528" maxZ="-2228">
+				<node x="-59264" y="135292" />
+				<node x="-58464" y="135468" />
+				<node x="-58996" y="135840" />
+				<node x="-59468" y="135668" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
+	</spawn>
+	<spawn name="gludio_t18_22_060">
+		<territories>
+			<territory name="gludio_t18_22_060" minZ="-2976" maxZ="-2776">
+				<node x="-52844" y="137568" />
+				<node x="-52324" y="137568" />
+				<node x="-52312" y="138408" />
+				<node x="-53028" y="138368" />
+				<node x="-53160" y="137904" />
+			</territory>
+		</territories>
+		<npc id="20076" count="4" respawnTime="90sec" /> <!-- Ol Mahum Commander -->
 	</spawn>
 </list>

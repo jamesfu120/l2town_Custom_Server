@@ -880,12 +880,14 @@
 		</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34039" toLevel="4" name="Queen Krosha: Electric Beam">
 		<!-- Attacks with a powerful ray depleting the target of 90% HP, Received Healing -99%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown) -->
 		<icon>icon.skill_crofin_stun</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34040" toLevel="4" name="Queen Krosha: Limit Barrier">
 		<!-- Creates a water barrier. If the barrier is not removed in 30 sec., Queen Krosha will fully recover HP. -->
@@ -926,6 +928,7 @@
 		<icon>icon.skill10262</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34047" toLevel="4" name="Krofin's Great Wave">
 		<!-- Attacks enemies at the front. For 5 sec., P. Atk./ M. Atk./ P. Def./ M. Def. -5%. The more targets get hit, the more powerful the attack. -->
@@ -944,6 +947,7 @@
 		<icon>icon.skill10262</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34050" toLevel="4" name="Krofin's Water Crush">
 		<!-- Being flung away from shock. Attached characters are fine, but long-range characters are affected by this skill. -->
@@ -1321,6 +1325,17 @@
 		<!-- Level 9: Not used. -->
 		<icon>icon.skillraid</icon>
 		<operateType>P</operateType>
+		<trait>
+			<value level="1">NONE</value>
+			<value level="2">NONE</value>
+			<value level="3">CONFUSION</value>
+			<value level="4">CONFUSION</value>
+			<value level="5">CONFUSION</value>
+			<value level="6">CONFUSION</value>
+			<value level="7">CONFUSION</value>
+			<value level="8">CONFUSION</value>
+			<value level="9">NONE</value>
+		</trait>
 	</skill>
 	<skill id="34066" toLevel="1" name="Unholy Power Shot">
 		<!-- A melee physical skill for warriors that knocks 1 monster back. -->
@@ -1390,6 +1405,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34071" toLevel="1" name="Unholy Momentum Flash">
 		<!-- The target's P./ M. Def. -50%. Inflicted status: Debilitation. -->
@@ -1405,6 +1421,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34072" toLevel="1" name="Dark Hand Breaking">
 		<!-- The target's P./ M. Atk. -50%. Inflicted status: Debilitation. -->
@@ -1421,6 +1438,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34073" toLevel="1" name="Unholy Cursed Arrow">
 		<!-- The target's Atk. Spd./ Casting Spd. -500. Inflicted status: Debilitation. -->
@@ -1436,6 +1454,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34074" toLevel="1" name="Unholy Sonic Rage">
 		<!-- The target's P./ M. Def. -50%. Inflicted status: Debilitation. -->
@@ -1451,6 +1470,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34075" toLevel="1" name="Unholy Curse Blast">
 		<!-- The target's P./ M. Atk. -50%. -->
@@ -1482,20 +1502,40 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="34077" toLevel="1" name="Unholy Sonic Flash">
 		<!-- Stuns the target for 10 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0092</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
+		<abnormalType>STUN</abnormalType>
+		<abnormalVisualEffect>STUN</abnormalVisualEffect>
+		<activateRate>80</activateRate>
 		<affectScope>SINGLE</affectScope>
+		<attributeType>DARK</attributeType>
+		<attributeValue>120</attributeValue>
+		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>1100</castRange>
-		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
+		<effectRange>300</effectRange>
 		<hitTime>1000</hitTime>
-		<magicCriticalRate>5</magicCriticalRate>
-		<reuseDelay>0</reuseDelay>
+		<isDebuff>true</isDebuff>
+		<lvlBonusRate>1</lvlBonusRate>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<trait>CONFUSION</trait>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>999</power>
+				<overHit>true</overHit>
+			</effect>
+			<effect name="BlockActions">
+				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="34078" toLevel="1" name="Silence of Darkness">
 		<!-- Blocks skills for 10 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1511,6 +1551,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="34079" toLevel="1" name="Holy Power Shot">
 		<!-- A melee physical skill for warriors that knocks 1 monster back. -->
@@ -1580,6 +1621,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34084" toLevel="1" name="Holy Momentum Flash">
 		<!-- The target's P./ M. Def. -50%. Inflicted status: Debilitation. -->
@@ -1595,6 +1637,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34085" toLevel="1" name="Hand Breaking of Lightning">
 		<!-- The target's P./ M. Atk. -50%. Inflicted status: Debilitation. -->
@@ -1611,6 +1654,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34086" toLevel="1" name="Holy Cursed Arrow">
 		<!-- The target's Atk. Spd./ Casting Spd. -500. Inflicted status: Debilitation. -->
@@ -1626,6 +1670,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34087" toLevel="1" name="Holy Sonic Rage">
 		<!-- The target's P./ M. Def. -50%. Inflicted status: Debilitation. -->
@@ -1641,6 +1686,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34088" toLevel="1" name="Holy Curse Blast">
 		<!-- The target's P./ M. Atk. -50%. -->
@@ -1672,20 +1718,40 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="34090" toLevel="1" name="Holy Sonic Flash">
 		<!-- Stuns the target for 10 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0092</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
+		<abnormalType>STUN</abnormalType>
+		<abnormalVisualEffect>STUN</abnormalVisualEffect>
+		<activateRate>80</activateRate>
 		<affectScope>SINGLE</affectScope>
+		<attributeType>DARK</attributeType>
+		<attributeValue>120</attributeValue>
+		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>1100</castRange>
-		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
+		<effectRange>300</effectRange>
 		<hitTime>1000</hitTime>
-		<magicCriticalRate>5</magicCriticalRate>
-		<reuseDelay>0</reuseDelay>
+		<isDebuff>true</isDebuff>
+		<lvlBonusRate>1</lvlBonusRate>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<trait>CONFUSION</trait>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>999</power>
+				<overHit>true</overHit>
+			</effect>
+			<effect name="BlockActions">
+				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="34091" toLevel="1" name="Silence of Lightning">
 		<!-- Blocks skills for 10 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1701,6 +1767,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="34092" toLevel="1" name="Heaven Seal">
 		<!-- Time and space are separated and don't affect Bathin. Bathin cannot move and cannot be attacked. -->
@@ -1825,11 +1892,12 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>5000</hitTime>
+		<ignoreDebuffResist>true</ignoreDebuffResist>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>120</magicLevel>
 		<reuseDelay>0</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>999</power>

@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for limiting a character's maximum health points.<br>
+ * It ensures that the {@code Stat} value does not exceed a specific defined threshold.
  * @author dontknowdontcare
  */
 public class HpLimit extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code HpLimit} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public HpLimit(StatSet params)
 	{
 		super(params, Stat.HP_LIMIT);

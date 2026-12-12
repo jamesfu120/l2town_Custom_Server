@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
- * @version $Revision: 1.2.2.1.2.4 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to manage items for sale in a private store.<br>
+ * This packet allows players to modify their current sell listings.
  */
 public class RequestPrivateStoreManageSell extends ClientPacket
 {

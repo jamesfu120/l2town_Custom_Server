@@ -1,25 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="rune02_qm2116_01" minZ="-2544" maxZ="-2344">
+				<node x="40098" y="-65475" />
+				<node x="41899" y="-65474" />
+				<node x="41353" y="-64451" />
+				<node x="40118" y="-64899" />
+			</territory>
+		</territories>
+		<npc id="27381" count="15" respawnTime="30sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune03_2116_vampire_verise_001" minZ="-3411" maxZ="-1911">
+				<node x="51228" y="-61755" />
+				<node x="52942" y="-60469" />
+				<node x="53771" y="-59919" />
+				<node x="54013" y="-58972" />
+				<node x="53128" y="-59012" />
+				<node x="52394" y="-59452" />
+				<node x="51994" y="-59863" />
+				<node x="51617" y="-60448" />
+				<node x="49723" y="-60482" />
+				<node x="50143" y="-61472" />
+			</territory>
+		</territories>
+		<npc id="27530" count="2" respawnTime="20sec" respawnRandom="10sec" /> <!-- Vampiric Berise - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune03_2116_vampire_verise_002" minZ="-3376" maxZ="-1876">
+				<node x="50636" y="-59354" />
+				<node x="51631" y="-58552" />
+				<node x="52296" y="-58305" />
+				<node x="52682" y="-57839" />
+				<node x="52442" y="-57706" />
+				<node x="51742" y="-57682" />
+				<node x="51139" y="-57890" />
+				<node x="50672" y="-58188" />
+				<node x="49891" y="-58484" />
+				<node x="49957" y="-58954" />
+			</territory>
+		</territories>
+		<npc id="27530" count="10" respawnTime="20sec" respawnRandom="10sec" /> <!-- Vampiric Berise - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune03_2116_vampire_verise_003" minZ="-2853" maxZ="-1353">
+				<node x="48599" y="-57559" />
+				<node x="49743" y="-57081" />
+				<node x="50374" y="-56967" />
+				<node x="50228" y="-56044" />
+				<node x="50326" y="-55647" />
+				<node x="49705" y="-55887" />
+				<node x="48940" y="-55619" />
+				<node x="48527" y="-56004" />
+				<node x="47854" y="-56689" />
+				<node x="47920" y="-57159" />
+			</territory>
+		</territories>
+		<npc id="27530" count="10" respawnTime="20sec" respawnRandom="10sec" /> <!-- Vampiric Berise - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune03_2116_vampire_verise_004" minZ="-3586" maxZ="-2086">
+				<node x="54000" y="-56587" />
+				<node x="55144" y="-56109" />
+				<node x="55775" y="-55995" />
+				<node x="55629" y="-55072" />
+				<node x="55727" y="-54675" />
+				<node x="55106" y="-54915" />
+				<node x="54341" y="-54647" />
+				<node x="53928" y="-55032" />
+				<node x="53255" y="-55717" />
+				<node x="53321" y="-56187" />
+			</territory>
+		</territories>
+		<npc id="27530" count="10" respawnTime="20sec" respawnRandom="10sec" /> <!-- Vampiric Berise - Quest Monster -->
+	</spawn>
 	<spawn name="ForestOfTheDead" ai="DayNightSpawns">
 		<group>
 			<npc id="19543" x="52107" y="-54328" z="-3152" respawnTime="60sec" /> <!-- Invisible Kekropus NPC -->
 			<npc id="31657" x="46016" y="-36368" z="-1656" respawnTime="60sec" /> <!-- Tablet Of Vision -->
 			<npc id="31656" x="47376" y="-56880" z="-2336" heading="58000" respawnTime="60sec" /> <!-- Tablet Of Vision -->
-			<npc id="27381" x="41268" y="-65322" z="-2456" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="41808" y="-65424" z="-2480" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="40998" y="-65016" z="-2440" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="40998" y="-64863" z="-2432" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="41178" y="-65016" z="-2424" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="41628" y="-65220" z="-2456" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="41628" y="-65322" z="-2464" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="41088" y="-65067" z="-2432" heading="37640" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="41538" y="-65373" z="-2464" heading="15355" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="40368" y="-64914" z="-2416" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="40278" y="-65322" z="-2408" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="40818" y="-64965" z="-2456" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="40818" y="-65373" z="-2456" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="40458" y="-64863" z="-2432" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
-			<npc id="27381" x="40368" y="-65424" z="-2424" respawnTime="60sec" /> <!-- Reckless Wind Spirit - Quest Monster -->
 			<npc id="31526" x="51995" y="-51265" z="-3096" respawnTime="60sec" /> <!-- Broken Bookshelf -->
 			<npc id="31522" x="51878" y="-54796" z="-3160" heading="22912" respawnTime="60sec" /> <!-- Mysterious Wizard -->
 			<npc id="31523" x="51475" y="-54596" z="-3152" heading="11040" respawnTime="60sec" /> <!-- Tombstone -->
@@ -28,38 +92,6 @@
 			<npc id="31535" x="59753" y="-47648" z="-2720" respawnTime="60sec" /> <!-- Broken Bookshelf -->
 			<npc id="31531" x="60162" y="-35900" z="-672" heading="19944" respawnTime="60sec" /> <!-- Tombstone -->
 			<npc id="31530" x="56393" y="-47191" z="-2984" respawnTime="60sec" /> <!-- Box -->
-			<npc id="27530" x="49650" y="-56968" z="-2584" heading="10918" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="49725" y="-56317" z="-2608" heading="8731" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="49841" y="-56186" z="-2616" heading="10327" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="49698" y="-56343" z="-2608" heading="10912" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="53811" y="-55822" z="-3104" heading="46998" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="53722" y="-55646" z="-3072" heading="55370" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="55333" y="-55453" z="-3296" heading="42431" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="55056" y="-55687" z="-3280" heading="40435" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="54566" y="-56154" z="-3360" heading="33736" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="54552" y="-55504" z="-3192" heading="8511" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="53585" y="-55729" z="-3072" heading="65107" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="54070" y="-55206" z="-3064" heading="42393" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="54834" y="-55384" z="-3216" heading="6935" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="54563" y="-54922" z="-3136" heading="31933" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="49412" y="-55986" z="-2640" heading="2594" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="49439" y="-56997" z="-2584" heading="10830" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="48631" y="-56541" z="-2680" heading="36640" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="48546" y="-56588" z="-2680" heading="16232" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="48372" y="-56659" z="-2664" heading="52448" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="48077" y="-56989" z="-2560" heading="18163" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="50421" y="-58618" z="-2768" heading="35278" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="50473" y="-58557" z="-2768" heading="56371" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="50388" y="-58661" z="-2768" heading="899" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="51416" y="-58077" z="-2984" heading="46699" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="52267" y="-58084" z="-3136" heading="22786" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="52353" y="-57889" z="-3240" heading="39518" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="52277" y="-58097" z="-3136" heading="6860" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="52342" y="-57857" z="-3264" heading="57090" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="52295" y="-58066" z="-3144" heading="17480" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="52293" y="-57955" z="-3184" heading="61925" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="52967" y="-59294" z="-3144" heading="31218" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
-			<npc id="27530" x="53659" y="-59278" z="-3280" heading="24064" respawnTime="60sec" /> <!-- Vampiric Berise - Quest Monster -->
 			<npc id="33849" x="52452" y="-54144" z="-3080" heading="34337" respawnTime="60sec" /> <!-- Hatuba - Tracker -->
 			<npc id="33850" x="48344" y="-57268" z="-2656" heading="24022" respawnTime="60sec" /> <!-- Suspicious Vagabond - Mortally Endangered -->
 		</group>

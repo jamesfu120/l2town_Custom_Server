@@ -17,17 +17,28 @@
 package handlers.actions.user;
 
 import org.l2jmobius.gameserver.data.holders.ActionDataHolder;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Servitor move to target player action handler.
+ * Handles the action where a {@code Summon} moves toward a target {@code Player}.<br>
+ * This class processes the movement logic for servitors commanded by users.
  * @author Nik
  */
 public class ServitorMove implements IActionUserHandler
 {
+	/**
+	 * Handles the action to move servitors toward a target.<br>
+	 * Checks if the {@code player} has any active servitors.<br>
+	 * Updates the movement intention of each valid summon.
+	 * @param player The {@code Player} who initiated the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed Whether the {@code ctrl} key is currently pressed.
+	 * @param shiftPressed Whether the {@code shift} key is currently pressed.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -37,11 +48,12 @@ public class ServitorMove implements IActionUserHandler
 			return;
 		}
 		
-		if (player.getTarget() != null)
+		final WorldObject playerTarget = player.getTarget();
+		if (playerTarget != null)
 		{
 			for (Summon summon : player.getServitors().values())
 			{
-				if ((summon != player.getTarget()) && !summon.isMovementDisabled())
+				if ((summon != playerTarget) && !summon.isMovementDisabled())
 				{
 					if (summon.isBetrayed())
 					{
@@ -50,7 +62,7 @@ public class ServitorMove implements IActionUserHandler
 					}
 					
 					summon.setFollowStatus(false);
-					summon.getAI().setIntentionMoveTo(player.getTarget().getLocation());
+					summon.getAI().setIntentionMoveTo(playerTarget.getLocation());
 				}
 			}
 		}

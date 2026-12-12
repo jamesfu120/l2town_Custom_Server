@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10336_DividedSakumKanilov;
 
@@ -26,11 +30,11 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
-import quests.Q10335_RequestToFindSakum.Q10335_RequestToFindSakum;
+import quests.Q10333_DisappearedSakum.Q10333_DisappearedSakum;
 
 /**
  * Divided Sakum, Kanilov (10336)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10336_DividedSakumKanilov extends Quest
 {
@@ -41,10 +45,17 @@ public class Q10336_DividedSakumKanilov extends Quest
 	
 	// Items
 	private static final int SAKUM_SKETCH = 17584;
+	private static final int ENCHANT_WEAPON_D = 955;
 	
 	// Misc
 	private static final int MIN_LEVEL = 27;
 	private static final int MAX_LEVEL = 40;
+	
+	// Rewards
+	private static final int EXP_REWARD = 600000;
+	private static final int SP_REWARD = 120;
+	private static final int ADENA_REWARD = 100000;
+	private static final int ENCHANT_WEAPON_REWARD = 3;
 	
 	public Q10336_DividedSakumKanilov()
 	{
@@ -54,7 +65,7 @@ public class Q10336_DividedSakumKanilov extends Quest
 		addKillId(KANILOV);
 		registerQuestItems(SAKUM_SKETCH);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33509-08.html");
-		addCondCompletedQuest(Q10335_RequestToFindSakum.class.getSimpleName(), "33509-08.html");
+		addCondCompletedQuest(Q10333_DisappearedSakum.class.getSimpleName(), "33509-08.html");
 	}
 	
 	@Override
@@ -77,7 +88,13 @@ public class Q10336_DividedSakumKanilov extends Quest
 			}
 			case "33509-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setMemoStateEx(KANILOV, 0);
 				htmltext = event;
 				break;
 			}
@@ -85,7 +102,9 @@ public class Q10336_DividedSakumKanilov extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					addExpAndSp(player, 500000, 120);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
+					giveItems(player, ENCHANT_WEAPON_D, ENCHANT_WEAPON_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -156,7 +175,7 @@ public class Q10336_DividedSakumKanilov extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
-			qs.set("killed_" + KANILOV, 1);
+			qs.setMemoStateEx(KANILOV, 1);
 			qs.setCond(2, true);
 		}
 	}
@@ -168,7 +187,7 @@ public class Q10336_DividedSakumKanilov extends Quest
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(1);
-			npcLogList.add(new NpcLogListHolder(KANILOV, false, qs.getInt("killed_" + KANILOV)));
+			npcLogList.add(new NpcLogListHolder(KANILOV, false, qs.getMemoStateEx(KANILOV)));
 			return npcLogList;
 		}
 		

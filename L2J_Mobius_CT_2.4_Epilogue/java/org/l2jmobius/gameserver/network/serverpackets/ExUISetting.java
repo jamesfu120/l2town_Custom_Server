@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the synchronization of extended UI settings for a player.<br>
+ * It allows the server to update client-side interface configurations.
  * @author Mobius
  */
 public class ExUISetting extends ServerPacket
@@ -35,6 +37,12 @@ public class ExUISetting extends ServerPacket
 	
 	private final byte[] _uiKeyMapping;
 	
+	/**
+	 * Creates a new {@code ExUISetting} packet for a specific player.<br>
+	 * This constructor retrieves the UI key mapping from the {@code Player} variables.<br>
+	 * If no mapping exists, the internal array is set to {@code null}.
+	 * @param player The {@code Player} object whose settings will be loaded.
+	 */
 	public ExUISetting(Player player)
 	{
 		if (player.getVariables().hasVariable(PlayerVariables.UI_KEY_MAPPING))

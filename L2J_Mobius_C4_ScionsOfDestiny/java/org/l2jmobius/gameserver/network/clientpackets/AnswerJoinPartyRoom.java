@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPartyRoomMember;
 import org.l2jmobius.gameserver.network.serverpackets.PartyMatchDetail;
 
 /**
- * Format: (ch) d
+ * This packet handles the response sent to a client regarding their attempt to join a party room.<br>
+ * It contains the result of the join request and any associated data.
  * @author -Wooden-, Tryskell
  */
 public class AnswerJoinPartyRoom extends ClientPacket
@@ -68,18 +69,20 @@ public class AnswerJoinPartyRoom extends ClientPacket
 		// If answer is positive, join the requester's PartyRoom.
 		if ((_answer == 1) && !partner.isRequestExpired())
 		{
-			final PartyMatchRoom room = PartyMatchRoomList.getInstance().getRoom(partner.getPartyRoom());
+			final int partyRoom = partner.getPartyRoom();
+			final PartyMatchRoom room = PartyMatchRoomList.getInstance().getRoom(partyRoom);
 			if (room == null)
 			{
 				return;
 			}
 			
-			if ((player.getLevel() >= room.getMinLevel()) && (player.getLevel() <= room.getMaxLevel()))
+			final int playerLevel = player.getLevel();
+			if ((playerLevel >= room.getMinLevel()) && (playerLevel <= room.getMaxLevel()))
 			{
 				// Remove from waiting list
 				PartyMatchWaitingList.getInstance().removePlayer(player);
 				
-				player.setPartyRoom(partner.getPartyRoom());
+				player.setPartyRoom(partyRoom);
 				
 				player.sendPacket(new PartyMatchDetail(room));
 				player.sendPacket(new ExPartyRoomMember(room, 0));

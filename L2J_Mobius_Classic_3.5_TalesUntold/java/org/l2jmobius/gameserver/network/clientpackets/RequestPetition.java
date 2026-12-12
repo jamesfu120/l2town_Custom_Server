@@ -28,13 +28,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * <p>
- * Format: (c) Sd
- * <ul>
- * <li>S: content</li>
- * <li>d: type</li>
- * </ul>
- * </p>
+ * This packet is sent by the client to request a petition.<br>
+ * It contains the content of the petition and its specific type.
  * @author -Wooden-, TempyIncursion, JankisLT
  */
 public class RequestPetition extends ClientPacket
@@ -81,7 +76,8 @@ public class RequestPetition extends ClientPacket
 			return;
 		}
 		
-		if (PetitionManager.getInstance().getPendingPetitionCount() >= PlayerConfig.MAX_PETITIONS_PENDING)
+		final int pendingCount = PetitionManager.getInstance().getPendingPetitionCount();
+		if (pendingCount >= PlayerConfig.MAX_PETITIONS_PENDING)
 		{
 			player.sendPacket(SystemMessageId.THE_PETITION_SERVICE_IS_CURRENTLY_UNAVAILABLE_PLEASE_SEND_A_SUPPORT_TICKET_BY_VISITING_HTTPS_SUPPORT_LINEAGE2_COM);
 			return;
@@ -114,7 +110,7 @@ public class RequestPetition extends ClientPacket
 		player.sendPacket(sm);
 		
 		sm = new SystemMessage(SystemMessageId.THERE_ARE_S1_PETITIONS_CURRENTLY_ON_THE_WAITING_LIST);
-		sm.addInt(PetitionManager.getInstance().getPendingPetitionCount());
+		sm.addInt(pendingCount);
 		player.sendPacket(sm);
 	}
 }

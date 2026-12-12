@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00151_CureForFever;
 
@@ -28,7 +32,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Cure for Fever (151)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00151_CureForFever extends Quest
 {
@@ -51,7 +55,6 @@ public class Q00151_CureForFever extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 15;
-	private static final int CHANCE = 0;
 	private static final int GUIDE_MISSION = 41;
 	
 	public Q00151_CureForFever()
@@ -67,7 +70,7 @@ public class Q00151_CureForFever extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30050-03.htm"))
+		if ((qs != null) && event.equalsIgnoreCase("elias_q0259_03.htm"))
 		{
 			qs.startQuest();
 			return event;
@@ -77,100 +80,92 @@ public class Q00151_CureForFever extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1) && (getRandom(5) == CHANCE))
-		{
-			giveItems(killer, POISON_SAC, 1);
-			qs.setCond(2, true);
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (npc.getId() == YOHANES)
 		{
-			case ELLIAS:
+			if (qs.isCond(2) && hasQuestItems(player, POISON_SAC))
 			{
-				switch (qs.getState())
+				qs.setCond(3, true);
+				takeItems(player, POISON_SAC, -1);
+				giveItems(player, FEVER_MEDICINE, 1);
+				htmltext = "yohan_q0259_01.html";
+			}
+			else if (qs.isCond(3) && hasQuestItems(player, FEVER_MEDICINE))
+			{
+				htmltext = "yohan_q0259_02.html";
+			}
+			
+			return htmltext;
+		}
+		
+		switch (qs.getState())
+		{
+			case State.CREATED:
+			{
+				htmltext = (player.getLevel() >= MIN_LEVEL) ? "elias_q0259_02.htm" : "elias_q0259_01.htm";
+				break;
+			}
+			case State.STARTED:
+			{
+				if (qs.isCond(3) && hasQuestItems(player, FEVER_MEDICINE))
 				{
-					case State.CREATED:
+					// Newbie Guide.
+					final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+					if (newbieGuide != null)
 					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? "30050-02.htm" : "30050-01.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						if (qs.isCond(3) && hasQuestItems(player, FEVER_MEDICINE))
+						final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+						if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
 						{
-							// Newbie Guide.
-							final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-							if (newbieGuide != null)
-							{
-								final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-								if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-								{
-									setNRMemo(newbieGuideQs, GUIDE_MISSION);
-									setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
-									showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-								}
-								else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 100000000) / 10000000) != 1)
-								{
-									setNRMemo(newbieGuideQs, GUIDE_MISSION);
-									setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 10000000);
-									showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-								}
-								
-								newbieGuideQs.setState(State.COMPLETED);
-							}
-							
-							giveItems(player, ROUND_SHIELD, 1);
-							addExpAndSp(player, 13106, 613);
-							qs.exitQuest(false, true);
-							htmltext = "30050-06.html";
+							setNRMemo(newbieGuideQs, GUIDE_MISSION);
+							setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
+							showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
 						}
-						else if (qs.isCond(2) && hasQuestItems(player, POISON_SAC))
+						else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 100000000) / 10000000) != 1)
 						{
-							htmltext = "30050-05.html";
+							setNRMemo(newbieGuideQs, GUIDE_MISSION);
+							setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 10000000);
+							showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
 						}
-						else
-						{
-							htmltext = "30050-04.html";
-						}
-						break;
+						
+						newbieGuideQs.setState(State.COMPLETED);
 					}
-					case State.COMPLETED:
-					{
-						htmltext = getAlreadyCompletedMsg(player);
-						break;
-					}
+					
+					giveItems(player, ROUND_SHIELD, 1);
+					addExpAndSp(player, 13106, 613);
+					qs.exitQuest(false, true);
+					htmltext = "elias_q0259_06.html";
+				}
+				else if (qs.isCond(2) && hasQuestItems(player, POISON_SAC))
+				{
+					htmltext = "elias_q0259_05.html";
+				}
+				else
+				{
+					htmltext = "elias_q0259_04.html";
 				}
 				break;
 			}
-			case YOHANES:
+			case State.COMPLETED:
 			{
-				if (qs.isStarted())
-				{
-					if (qs.isCond(2) && hasQuestItems(player, POISON_SAC))
-					{
-						qs.setCond(3, true);
-						takeItems(player, POISON_SAC, -1);
-						giveItems(player, FEVER_MEDICINE, 1);
-						htmltext = "30032-01.html";
-					}
-					else if (qs.isCond(3) && hasQuestItems(player, FEVER_MEDICINE))
-					{
-						htmltext = "30032-02.html";
-					}
-				}
+				htmltext = getAlreadyCompletedMsg(player);
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isCond(1) && (getRandom(5) == 0))
+		{
+			giveItems(killer, POISON_SAC, 1);
+			qs.setCond(2, true);
+		}
 	}
 }

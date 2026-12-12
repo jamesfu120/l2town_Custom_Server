@@ -22,6 +22,9 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * This annotation defines the level ranges for NPC events.<br>
+ * It is used to restrict which NPCs can trigger specific mechanics based on their level.<br>
+ * Use this on methods that handle event logic involving {@code Npc} entities.
  * @author UnAfraid
  */
 @Retention(RetentionPolicy.RUNTIME)

@@ -39,6 +39,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13016" min="2" max="2" chance="6.25" /> <!-- My Teleport Scroll -->
 			<item id="90144" min="1" max="1" chance="6.25" /> <!-- Transformation Scroll: Light Assassin -->
@@ -70,7 +71,6 @@
 		<set name="is_sellable" val="false" />
 		<skills>
 			<skill id="13660" level="4" /> <!-- Brooch Lv. 4 -->
-			<skill id="13661" level="4" /> <!-- Not used - Brooch: Additional Inventory Slots -->
 			<skill id="13650" level="1" type="ON_EQUIP" /> <!-- Not used - Equip Brooch Lv. 4 -->
 			<skill id="13651" level="1" type="ON_UNEQUIP" /> <!-- Not used - Unequip Brooch Lv. 4 -->
 		</skills>
@@ -87,7 +87,6 @@
 		<set name="is_sellable" val="false" />
 		<skills>
 			<skill id="13660" level="5" /> <!-- Brooch Lv. 5 -->
-			<skill id="13661" level="5" /> <!-- Not used - Brooch: Additional Inventory Slots -->
 			<skill id="13648" level="1" type="ON_EQUIP" /> <!-- Not used - Equip Brooch Lv. 5 -->
 			<skill id="13649" level="1" type="ON_UNEQUIP" /> <!-- Not used - Unequip Brooch Lv. 5 -->
 		</skills>
@@ -811,6 +810,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90369" min="1" max="1" chance="10" /> <!-- Topaz Chest -->
 			<item id="90370" min="1" max="1" chance="10" /> <!-- Garnet Chest -->
@@ -831,6 +831,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91357" name="Emerald Lv. 1" additionalName="Sealed" type="Armor">
 		<!-- When equipped, CON +1. Effects of two identical jewels do not stack -->
@@ -992,6 +993,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91357" min="1" max="1" chance="100" /> <!-- Emerald Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1006,6 +1008,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91359" min="1" max="1" chance="100" /> <!-- Emerald Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1020,6 +1023,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91360" min="1" max="1" chance="100" /> <!-- Emerald Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -1034,6 +1038,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91361" min="1" max="1" chance="100" /> <!-- Emerald Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -1045,6 +1050,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91372" name="Good Deeds Bait" additionalName="Sealed" type="EtcItem">
 		<!-- Event fishing bait. Can be used to catch Blue Mackerel or Whale. Gives a low chance to obtain a Good Deeds Coin. -->
@@ -1056,6 +1062,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91373" name="Good Deeds Fishing Kit" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1068,6 +1075,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38154" min="85000" max="85000" chance="100" /> <!-- Fishing Shot -->
 			<item id="49588" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
@@ -1081,6 +1089,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91375" name="Skilled Fisherman's Rune - Professional" additionalName="7-day" type="EtcItem">
 		<!-- Available for 7 d. Required level: 1-76. When in inventory, acquired XP/ SP while fishing +300%. -->
@@ -1090,6 +1099,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51239" level="1" /> <!-- Master Fisherman's Rune - Professional -->
 		</skills>
@@ -1102,6 +1112,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51239" level="2" /> <!-- Master Fisherman's Rune - Master -->
 		</skills>
@@ -1114,6 +1125,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51239" level="3" /> <!-- Master Fisherman's Rune - Expert -->
 		</skills>
@@ -1224,6 +1236,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91385" name="Essence of Orfen" type="EtcItem">
 		<!-- Take it along with Black Ore Earring enchanted for +10 to +12 to Head Blacksmith Ferris in Aden to upgrade it and get Orfen's Earring Lv. 4. -->
@@ -1231,6 +1244,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91386" name="Essence of Core" type="EtcItem">
 		<!-- Take it along with Black Ore Ring enchanted from +10 to +12 to Head Blacksmith Ferris in Aden to get Core's Ring Lv. 4. -->
@@ -1238,6 +1252,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91387" name="Essence of Baium" type="EtcItem">
 		<!-- Take it along with Majestic Ring enchanted for +10 to +12 to Head Blacksmith Ferris in Aden to upgrade it and get Baium's Ring Lv. 4. -->
@@ -1245,6 +1260,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91388" name="Essence of Zaken" type="EtcItem">
 		<!-- Take it along with Phoenix Earring enchanted for +10 to +12 to Head Blacksmith Ferris in Aden to upgrade it and get Zaken's Earring Lv. 4. -->
@@ -1252,6 +1268,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91389" name="Essence of Antharas" type="EtcItem">
 		<!-- Take it along with Majestic Earring enchanted for +10 to +12 to Head Blacksmith Ferris in Aden to upgrade it and get Antharas' Earring Lv. 4. -->
@@ -1259,6 +1276,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91390" name="Topaz Lv. 5" additionalName="15-day" type="Armor">
 		<!-- Available for 15 d. When used, interrupts the target's skill casting. Inflicts 2375 damage in PvP. Effects of two identical jewels do not stack -->
@@ -1298,47 +1316,55 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91393" name="Forgotten Manuscript - Page 1" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Arrows of Light. Outdated and no longer used. -->
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91394" name="Forgotten Manuscript - Page 2" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Arrows of Light. Outdated and no longer used. -->
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91395" name="Forgotten Manuscript - Page 3" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Arrows of Light. Outdated and no longer used. -->
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91396" name="Forgotten Manuscript - Page 4" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Arrows of Light. Outdated and no longer used. -->
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91397" name="Manuscript Fragment - Page 1" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Arrows of Light. Outdated and no longer used. -->
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91398" name="Manuscript Fragment - Page 2" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Arrows of Light. Outdated and no longer used. -->
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91399" name="Manuscript Part - Page 2" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Arrows of Light. Outdated and no longer used. -->
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

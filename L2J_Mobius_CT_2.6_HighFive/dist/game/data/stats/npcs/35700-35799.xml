@@ -607,6 +607,12 @@
 			<param name="fortress_id" value="102" />
 			<param name="IsAggressive" value="1" />
 			<param name="MovingAttack" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<skill name="Skill01_ID" id="5461" level="6" /> <!-- Castle Gunner Shot -->
 			<skill name="Skill02_ID" id="5468" level="6" /> <!-- Castle Gunner Fire -->
@@ -938,6 +944,12 @@
 			<param name="spawn_prob" value="90" />
 			<param name="silhouette" value="35717" /> <!-- Wizard -->
 			<param name="ai_type" value="gludio_fort_b_witch" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<param name="msg_final_skill" value="1300014" />
 			<skill name="final_skill_id" id="5398" level="1" /> <!-- NPC - Combination Force -->
@@ -1011,6 +1023,12 @@
 			<param name="MoveArounding" value="0" />
 			<param name="fortress_id" value="102" />
 			<param name="barrack_id" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<param name="Party_Type" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
@@ -2532,6 +2550,12 @@
 			<param name="fortress_id" value="103" />
 			<param name="IsAggressive" value="1" />
 			<param name="MovingAttack" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<skill name="Skill01_ID" id="5461" level="6" /> <!-- Castle Gunner Shot -->
 			<skill name="Skill02_ID" id="5468" level="6" /> <!-- Castle Gunner Fire -->
@@ -2803,6 +2827,12 @@
 			<param name="spawn_prob" value="90" />
 			<param name="silhouette" value="35750" /> <!-- Wizard -->
 			<param name="ai_type" value="dion_fort_witch" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<param name="msg_final_skill" value="1300014" />
 			<skill name="final_skill_id" id="5398" level="1" /> <!-- NPC - Combination Force -->
@@ -2876,6 +2906,12 @@
 			<param name="MoveArounding" value="0" />
 			<param name="fortress_id" value="103" />
 			<param name="barrack_id" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<param name="Party_Type" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
@@ -4446,6 +4482,12 @@
 			<param name="fortress_id" value="104" />
 			<param name="IsAggressive" value="1" />
 			<param name="MovingAttack" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<skill name="Skill01_ID" id="5461" level="6" /> <!-- Castle Gunner Shot -->
 			<skill name="Skill02_ID" id="5468" level="6" /> <!-- Castle Gunner Fire -->
@@ -4777,6 +4819,12 @@
 			<param name="spawn_prob" value="90" />
 			<param name="silhouette" value="35786" /> <!-- Wizard -->
 			<param name="ai_type" value="giran_fort_witch" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<param name="msg_final_skill" value="1300014" />
 			<skill name="final_skill_id" id="5398" level="1" /> <!-- NPC - Combination Force -->
@@ -4850,6 +4898,12 @@
 			<param name="MoveArounding" value="0" />
 			<param name="fortress_id" value="104" />
 			<param name="barrack_id" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="toggle_buff" id="5432" level="1" /> <!-- Weapon Supply -->
 			<param name="Party_Type" value="1" />
 			<param name="PrivateFollowBoss" value="1" />

@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.mechanics.fishing.FishingMonster;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class holds the Fishing Monsters information.
+ * This class holds the configuration data for fishing monsters.<br>
+ * It parses XML files to populate monster statistics and properties.
  * @author nonom
  */
 public class FishingMonstersData implements IXmlReader
@@ -41,13 +42,19 @@ public class FishingMonstersData implements IXmlReader
 	private final Map<Integer, FishingMonster> _fishingMonstersData = new HashMap<>();
 	
 	/**
-	 * Instantiates a new fishing monsters data.
+	 * Initializes the {@code FishingMonstersData} object.<br>
+	 * This constructor calls the {@code load()} method to populate the data.
 	 */
 	protected FishingMonstersData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the fishing monster data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of monsters loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -56,6 +63,13 @@ public class FishingMonstersData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _fishingMonstersData.size() + " fishing monsters.");
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document}.<br>
+	 * It populates the internal data map with {@code FishingMonster} objects.<br>
+	 * This method reads all attributes within the list nodes.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the XML content.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -84,9 +98,10 @@ public class FishingMonstersData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the fishing monster.
-	 * @param level the fisherman level
-	 * @return a fishing monster given the fisherman level
+	 * Retrieves a {@code FishingMonster} based on the provided level.<br>
+	 * It searches for a monster where the {@code level} falls between its minimum and maximum requirements.
+	 * @param level The player level to check against.
+	 * @return The matching {@code FishingMonster} object, or {@code null} if no match is found.
 	 */
 	public FishingMonster getFishingMonster(int level)
 	{
@@ -102,9 +117,11 @@ public class FishingMonstersData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the fishing monster by Id.
-	 * @param id the fishing monster Id
-	 * @return the fishing monster by Id
+	 * Retrieves a {@code FishingMonster} based on its unique ID.<br>
+	 * This method looks up the monster in the internal data map.<br>
+	 * It returns {@code null} if no monster is found with that ID.
+	 * @param id The unique identifier of the fishing monster to find.
+	 * @return The {@code FishingMonster} object, or {@code null} if not found.
 	 */
 	public FishingMonster getFishingMonsterById(int id)
 	{
@@ -112,8 +129,9 @@ public class FishingMonstersData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of FishingMonsterData.
-	 * @return single instance of FishingMonsterData
+	 * Provides access to the singleton instance of {@code FishingMonstersData}.<br>
+	 * Use this method to retrieve the global data container for fishing monsters.
+	 * @return The single instance of {@code FishingMonstersData}.
 	 */
 	public static FishingMonstersData getInstance()
 	{

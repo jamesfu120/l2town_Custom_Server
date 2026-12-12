@@ -22,6 +22,8 @@ package org.l2jmobius.gameserver.network.serverpackets;
 
 import static org.l2jmobius.gameserver.data.xml.MultisellData.PAGE_SIZE;
 
+import java.util.List;
+
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.holders.MultisellEntryHolder;
 import org.l2jmobius.gameserver.data.holders.PreparedMultisellListHolder;
@@ -35,6 +37,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items from a multisell NPC to the client.<br>
+ * It contains information about the available items and their respective quantities.
  * @author Mobius
  */
 public class MultiSellList extends AbstractItemPacket
@@ -45,6 +49,14 @@ public class MultiSellList extends AbstractItemPacket
 	private final PreparedMultisellListHolder _list;
 	private final boolean _finished;
 	
+	/**
+	 * Creates a new {@code MultiSellList} packet for a specific player.<br>
+	 * This constructor initializes the list data and calculates the remaining items to display.<br>
+	 * It determines if there are more pages left based on the {@code PAGE_SIZE}.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param list The {@code PreparedMultisellListHolder} containing the sell entries.
+	 * @param index The current position in the list to start from.
+	 */
 	public MultiSellList(Player player, PreparedMultisellListHolder list, int index)
 	{
 		_player = player;
@@ -100,11 +112,13 @@ public class MultiSellList extends AbstractItemPacket
 			writeItemAugment(itemEnchantment, buffer);
 			writeItemElemental(itemEnchantment, buffer);
 			writeItemEnsoulOptions(itemEnchantment, buffer);
-			buffer.writeShort(entry.getProducts().size());
+			final List<ItemChanceHolder> products = entry.getProducts();
+			buffer.writeShort(products.size());
 			buffer.writeShort(entry.getIngredients().size());
-			for (ItemChanceHolder product : entry.getProducts())
+			for (ItemChanceHolder product : products)
 			{
-				final ItemTemplate template = ItemData.getInstance().getTemplate(product.getId());
+				final int productId = product.getId();
+				final ItemTemplate template = ItemData.getInstance().getTemplate(productId);
 				final ItemInfo displayItemEnchantment = _list.isMaintainEnchantment() && (itemEnchantment != null) && (template != null) && template.getClass().equals(itemEnchantment.getItem().getClass()) ? itemEnchantment : null;
 				if (template != null)
 				{
@@ -114,7 +128,7 @@ public class MultiSellList extends AbstractItemPacket
 				}
 				else
 				{
-					buffer.writeInt(product.getId());
+					buffer.writeInt(productId);
 					buffer.writeLong(0);
 					buffer.writeShort(65535);
 				}
@@ -129,7 +143,8 @@ public class MultiSellList extends AbstractItemPacket
 			
 			for (ItemChanceHolder ingredient : entry.getIngredients())
 			{
-				final ItemTemplate template = ItemData.getInstance().getTemplate(ingredient.getId());
+				final int ingredientId = ingredient.getId();
+				final ItemTemplate template = ItemData.getInstance().getTemplate(ingredientId);
 				final ItemInfo displayItemEnchantment = (itemEnchantment != null) && (template != null) && template.getClass().equals(itemEnchantment.getItem().getClass()) ? itemEnchantment : null;
 				if (template != null)
 				{
@@ -138,7 +153,7 @@ public class MultiSellList extends AbstractItemPacket
 				}
 				else
 				{
-					buffer.writeInt(ingredient.getId());
+					buffer.writeInt(ingredientId);
 					buffer.writeShort(65535);
 				}
 				

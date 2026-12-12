@@ -25,27 +25,51 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Root effect implementation.
+ * This class handles the logic for root effects in the game.<br>
+ * It manages how creatures are immobilized when affected by a {@code Skill}.
  * @author mkizub
  */
 public class Root extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code Root} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Root(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for the effect flags.<br>
+	 * This method returns the value associated with {@code EffectFlag.ROOTED}.
+	 * @return The {@code long} bitmask representing the root status.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.ROOTED.getMask();
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value representing a root effect.
+	 * @return the {@code EffectType} of this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.ROOT;
 	}
 	
+	/**
+	 * This method is called when a root effect ends.<br>
+	 * It notifies the AI of the {@code effected} creature to rethink its actions.<br>
+	 * This logic only runs if the {@code effected} creature is not a player.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature affected by the root.
+	 * @param skill The skill that caused the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -55,13 +79,29 @@ public class Root extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect can be applied to the target.<br>
+	 * Raid bosses are immune, checked here so that the effect flag is not applied to them either.
+	 * @param effector The {@code Creature} casting the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
-		// Raids are immune, checked here so that the effect flag is not applied to them either.
 		return (effected != null) && !effected.isRaid();
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It stops the movement of the target creature.<br>
+	 * It notifies the AI that the creature is rooted.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill used to apply this effect.
+	 * @param item The item used to trigger the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

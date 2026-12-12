@@ -1,64 +1,389 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/EnchantItemData.xsd">
-	<!-- Scrolls: Enchant Weapon -->
-	<enchant id="959" targetGrade="S" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (A-grade) -->
 	<enchant id="729" targetGrade="A" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (A-grade) -->
+	<enchant id="730" targetGrade="A" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (B-grade) -->
 	<enchant id="947" targetGrade="B" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (B-grade) -->
+	<enchant id="948" targetGrade="B" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (C-grade) -->
 	<enchant id="951" targetGrade="C" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (C-grade) -->
+	<enchant id="952" targetGrade="C" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (D-grade) -->
 	<enchant id="955" targetGrade="D" maxEnchant="16" />
 
-	<!-- Scrolls: Enchant Armor -->
+	<!-- Scroll: Enchant Armor (D-grade) -->
+	<enchant id="956" targetGrade="D" maxEnchant="16" scrollGroupId="0" />
+
+	<!-- Scroll: Enchant Weapon (S-grade) -->
+	<enchant id="959" targetGrade="S" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (S-grade) -->
 	<enchant id="960" targetGrade="S" maxEnchant="16" />
-	<enchant id="730" targetGrade="A" maxEnchant="16" />
-	<enchant id="948" targetGrade="B" maxEnchant="16" />
-	<enchant id="952" targetGrade="C" maxEnchant="16" />
-	<enchant id="956" targetGrade="D" maxEnchant="16" scrollGroupId="0" /> <!-- Default scroll groups binding. -->
 
-	<!-- Blessed Scrolls: Enchant Weapon -->
-	<enchant id="6577" targetGrade="S" maxEnchant="16" />
+	<!-- Blessed Scroll: Enchant Weapon (A-grade) -->
 	<enchant id="6569" targetGrade="A" maxEnchant="16" />
-	<enchant id="6571" targetGrade="B" maxEnchant="16" />
-	<enchant id="6573" targetGrade="C" maxEnchant="16" />
-	<enchant id="6575" targetGrade="D" maxEnchant="16" />
-	<!-- TODO: S -->
-	<enchant id="22223" targetGrade="A" maxEnchant="7" />
-	<enchant id="49486" targetGrade="B" maxEnchant="7" />
-	<enchant id="49484" targetGrade="C" maxEnchant="7" />
-	<enchant id="49482" targetGrade="D" maxEnchant="7" />
 
-	<!-- Blessed Scrolls: Enchant Armor -->
-	<enchant id="6578" targetGrade="S" maxEnchant="16" />
+	<!-- Blessed Scroll: Enchant Armor (A-grade) -->
 	<enchant id="6570" targetGrade="A" maxEnchant="16" />
-	<enchant id="6572" targetGrade="B" maxEnchant="16" />
-	<enchant id="6574" targetGrade="C" maxEnchant="16" />
-	<enchant id="6576" targetGrade="D" maxEnchant="16" />
-	<!-- TODO: S -->
-	<enchant id="22224" targetGrade="A" maxEnchant="6" />
-	<enchant id="49485" targetGrade="B" maxEnchant="6" />
-	<enchant id="49483" targetGrade="C" maxEnchant="6" />
-	<enchant id="49481" targetGrade="D" maxEnchant="6" />
 
-	<!-- Improved Scrolls: Enchant Weapon -->
-	<!-- TODO: S -->
-	<enchant id="33809" targetGrade="A" maxEnchant="16" />
-	<enchant id="33808" targetGrade="B" maxEnchant="16" />
-	<enchant id="33807" targetGrade="C" maxEnchant="16" />
+	<!-- Blessed Scroll: Enchant Weapon (B-grade) -->
+	<enchant id="6571" targetGrade="B" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (B-grade) -->
+	<enchant id="6572" targetGrade="B" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Weapon (C-grade) -->
+	<enchant id="6573" targetGrade="C" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (C-grade) -->
+	<enchant id="6574" targetGrade="C" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Weapon (D-grade) -->
+	<enchant id="6575" targetGrade="D" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (D-grade) -->
+	<enchant id="6576" targetGrade="D" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+	<enchant id="6577" targetGrade="S" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (S-grade) -->
+	<enchant id="6578" targetGrade="S" maxEnchant="16" />
+
+	<!-- Solid Scroll: Enchant Weapon (S-grade) -->
+	<enchant id="22221" targetGrade="S" maxEnchant="7" />
+
+	<!-- Solid Scroll: Enchant Armor (S-grade) -->
+	<enchant id="22222" targetGrade="S" maxEnchant="6" />
+
+	<!-- Solid Scroll: Enchant Weapon (A-grade) -->
+	<enchant id="22223" targetGrade="A" maxEnchant="7" />
+
+	<!-- Solid Scroll: Enchant Armor (A-grade) -->
+	<enchant id="22224" targetGrade="A" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Weapon (D-grade) -->
+	<enchant id="29015" targetGrade="D" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (D-grade) -->
+	<enchant id="29016" targetGrade="D" maxEnchant="16" scrollGroupId="0" />
+
+	<!-- Scroll: Enchant Weapon (C-grade) -->
+	<enchant id="29017" targetGrade="C" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (C-grade) -->
+	<enchant id="29018" targetGrade="C" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Weapon (D-grade) -->
+	<enchant id="29019" targetGrade="D" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (D-grade) -->
+	<enchant id="29020" targetGrade="D" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Weapon (C-grade) -->
+	<enchant id="29021" targetGrade="C" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (C-grade) -->
+	<enchant id="29022" targetGrade="C" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (D-grade) -->
+	<enchant id="29547" targetGrade="D" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (D-grade) -->
+	<enchant id="29548" targetGrade="D" maxEnchant="16" scrollGroupId="0" />
+
+	<!-- Scroll: Enchant Weapon (C-grade) -->
+	<enchant id="29549" targetGrade="C" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (C-grade) -->
+	<enchant id="29550" targetGrade="C" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (B-grade) -->
+	<enchant id="29740" targetGrade="B" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Armor (B-grade) -->
+	<enchant id="29741" targetGrade="B" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Weapon (B-grade) -->
+	<enchant id="29742" targetGrade="B" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (B-grade) -->
+	<enchant id="29743" targetGrade="B" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Weapon (D-grade) -->
 	<enchant id="33806" targetGrade="D" maxEnchant="16" />
 
-	<!-- Improved Scrolls: Enchant Armor -->
-	<!-- TODO: S -->
-	<enchant id="33815" targetGrade="A" maxEnchant="16" />
-	<enchant id="33814" targetGrade="B" maxEnchant="16" />
-	<enchant id="33813" targetGrade="C" maxEnchant="16" />
+	<!-- Improved Scroll: Enchant Weapon (C-grade) -->
+	<enchant id="33807" targetGrade="C" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Weapon (B-grade) -->
+	<enchant id="33808" targetGrade="B" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Weapon (A-grade) -->
+	<enchant id="33809" targetGrade="A" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Weapon (S-grade) -->
+	<enchant id="33810" targetGrade="S" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Armor (D-grade) -->
 	<enchant id="33812" targetGrade="D" maxEnchant="16" />
 
-	<!-- Talisman of Aden -->
-	<enchant id="91756" maxEnchant="10">
-		<item id="91745" />
+	<!-- Improved Scroll: Enchant Armor (C-grade) -->
+	<enchant id="33813" targetGrade="C" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Armor (B-grade) -->
+	<enchant id="33814" targetGrade="B" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Armor (A-grade) -->
+	<enchant id="33815" targetGrade="A" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Armor (S-grade) -->
+	<enchant id="33816" targetGrade="S" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (C-grade) - Event -->
+	<enchant id="34070" targetGrade="C" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (D-grade) - Event -->
+	<enchant id="34072" targetGrade="D" maxEnchant="16" />
+
+	<!-- Agathion Enchant Scroll -->
+	<enchant id="48046" maxEnchant="10" safeEnchant="3">
+		<item id="71303" /> <!-- Agathion Virgo -->
+		<item id="71304" /> <!-- Agathion Capricorn -->
+		<item id="71305" /> <!-- Agathion Libra -->
+		<item id="71306" /> <!-- Agathion Taurus -->
+		<item id="71307" /> <!-- Agathion Leo -->
+		<item id="71308" /> <!-- Agathion Gemini -->
+		<item id="71309" /> <!-- Agathion Scorpio -->
+		<item id="71310" /> <!-- Agathion Aquarius -->
+		<item id="71311" /> <!-- Agathion Sagittarius -->
 	</enchant>
 
-	<!-- Talisman of Eva -->
+	<!-- Quality Agathion Enchant Scroll -->
+	<enchant id="48047" maxEnchant="8" safeEnchant="3" randomEnchantMin="1" randomEnchantMax="3">
+		<item id="48048" /> <!-- Agathion - Virgo -->
+		<item id="48049" /> <!-- Agathion - Capricorn -->
+		<item id="48050" /> <!-- Agathion - Libra -->
+		<item id="48052" /> <!-- Agathion - Taurus -->
+		<item id="48053" /> <!-- Agathion - Leo -->
+		<item id="48054" /> <!-- Agathion - Gemini -->
+		<item id="48055" /> <!-- Agathion - Scorpio -->
+		<item id="48056" /> <!-- Agathion - Aquarius -->
+		<item id="48058" /> <!-- Agathion - Sagittarius -->
+	</enchant>
+
+	<!-- Pendant Polish -->
+	<enchant id="49469" maxEnchant="10" safeEnchant="3">
+		<item id="49467" /> <!-- Fire Dragon Pendant -->
+		<item id="49468" /> <!-- Land Dragon Pendant -->
+	</enchant>
+
+	<!-- Shining Pendant Polish -->
+	<enchant id="49470" maxEnchant="8" safeEnchant="3">
+		<item id="49467" /> <!-- Fire Dragon Pendant -->
+		<item id="49468" /> <!-- Land Dragon Pendant -->
+	</enchant>
+
+	<!-- Solid Scroll: Enchant Armor (D-grade) -->
+	<enchant id="49481" targetGrade="D" maxEnchant="6" />
+
+	<!-- Solid Scroll: Enchant Weapon (D-grade) -->
+	<enchant id="49482" targetGrade="D" maxEnchant="7" />
+
+	<!-- Solid Scroll: Enchant Armor (C-grade) -->
+	<enchant id="49483" targetGrade="C" maxEnchant="6" />
+
+	<!-- Solid Scroll: Enchant Weapon (C-grade) -->
+	<enchant id="49484" targetGrade="C" maxEnchant="7" />
+
+	<!-- Solid Scroll: Enchant Armor (B-grade) -->
+	<enchant id="49485" targetGrade="B" maxEnchant="6" />
+
+	<!-- Solid Scroll: Enchant Weapon (B-grade) -->
+	<enchant id="49486" targetGrade="B" maxEnchant="7" />
+
+	<!-- Scroll: Enchant Armor (A-grade) [Event] -->
+	<enchant id="70356" targetGrade="A" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (B-grade) [Event] -->
+	<enchant id="70543" targetGrade="B" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Weapon (A-grade) [Event] -->
+	<enchant id="70764" targetGrade="A" maxEnchant="16" />
+
+	<!-- Improved Scroll: Enchant Weapon (A-grade) [Event] -->
+	<enchant id="70766" targetGrade="A" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Weapon (A-grade) [Event] -->
+	<enchant id="70809" targetGrade="A" maxEnchant="16" />
+
+	<!-- Blessed Scroll: Enchant Armor (A-grade) [Event] -->
+	<enchant id="70810" targetGrade="A" maxEnchant="16" />
+
+	<!-- Scroll: Enchant Cloak -->
+	<enchant id="70885" maxEnchant="10">
+		<item id="70877" /> <!-- Elmoreden Cloak -->
+		<item id="70878" /> <!-- Aden Cloak -->
+		<item id="70879" /> <!-- Elmore Cloak -->
+		<item id="70880" /> <!-- Ferios Cloak -->
+		<item id="70881" /> <!-- Elmoreden Cloak - Legendary -->
+		<item id="70882" /> <!-- Aden Cloak - Legendary -->
+		<item id="70883" /> <!-- Elmore Cloak - Legendary -->
+		<item id="70884" /> <!-- Ferios Cloak - Legendary -->
+	</enchant>
+
+	<!-- Scroll: Enchant Cloak - Legendary -->
+	<enchant id="70886" minEnchant="10" maxEnchant="20">
+		<item id="70881" /> <!-- Elmoreden Cloak - Legendary -->
+		<item id="70882" /> <!-- Aden Cloak - Legendary -->
+		<item id="70883" /> <!-- Elmore Cloak - Legendary -->
+		<item id="70884" /> <!-- Ferios Cloak - Legendary -->
+	</enchant>
+
+	<!-- Scroll: Enchant Fishing Weapon -->
+	<enchant id="71328" maxEnchant="17">
+		<item id="90957" /> <!-- Blue Mackerel Chest: Dual Sword (Event) -->
+	</enchant>
+
+	<!-- Scroll: Enchant Fishing Weapon -->
+	<enchant id="90958" maxEnchant="17">
+		<item id="90957" /> <!-- Blue Mackerel Chest: Dual Sword (Event) -->
+	</enchant>
+
+	<!-- Improved Scroll: Enchant Fishing Weapon -->
+	<enchant id="90959" maxEnchant="17" randomEnchantMin="1" randomEnchantMax="3">
+		<item id="90957" /> <!-- Blue Mackerel Chest: Dual Sword (Event) -->
+	</enchant>
+
+	<!-- Solid Scroll: Enchant Agathion -->
+	<enchant id="90963" maxEnchant="10" safeEnchant="3">
+		<item id="48048" /> <!-- Agathion - Virgo -->
+		<item id="48049" /> <!-- Agathion - Capricorn -->
+		<item id="48050" /> <!-- Agathion - Libra -->
+		<item id="48052" /> <!-- Agathion - Taurus -->
+		<item id="48053" /> <!-- Agathion - Leo -->
+		<item id="48054" /> <!-- Agathion - Gemini -->
+		<item id="48055" /> <!-- Agathion - Scorpio -->
+		<item id="48056" /> <!-- Agathion - Aquarius -->
+		<item id="48058" /> <!-- Agathion - Sagittarius -->
+	</enchant>
+
+	<!-- Scroll: Enchant Savior's Earring -->
+	<enchant id="90990" maxEnchant="7">
+		<item id="90987" /> <!-- Savior's Earring -->
+		<item id="90988" /> <!-- Shining Savior's Earring -->
+		<item id="91243" /> <!-- Shining Savior's Earring - Event -->
+	</enchant>
+
+	<!-- Balthus Knights' Varnish -->
+	<enchant id="90995" maxEnchant="10">
+		<item id="90993" /> <!-- Damaged Antharas' Earring -->
+		<item id="90994" /> <!-- Damaged Baium's Ring -->
+		<item id="91006" /> <!-- Damaged Zaken's Earring -->
+	</enchant>
+
+	<!-- Balthus Knights' Matte Varnish -->
+	<enchant id="90996" maxEnchant="6">
+		<item id="90993" /> <!-- Damaged Antharas' Earring -->
+		<item id="90994" /> <!-- Damaged Baium's Ring -->
+		<item id="91006" /> <!-- Damaged Zaken's Earring -->
+	</enchant>
+
+	<!-- Balthus Knights' Shining Varnish -->
+	<enchant id="90997" maxEnchant="8">
+		<item id="90993" /> <!-- Damaged Antharas' Earring -->
+		<item id="90994" /> <!-- Damaged Baium's Ring -->
+		<item id="91006" /> <!-- Damaged Zaken's Earring -->
+	</enchant>
+
+	<!-- Balthus Knights' Glittering Varnish -->
+	<enchant id="90998" maxEnchant="9">
+		<item id="90993" /> <!-- Damaged Antharas' Earring -->
+		<item id="90994" /> <!-- Damaged Baium's Ring -->
+		<item id="91006" /> <!-- Damaged Zaken's Earring -->
+	</enchant>
+
+	<!-- Radiant Spirit's Varnish -->
+	<enchant id="91124" maxEnchant="9">
+	</enchant>
+
+	<!-- Sibi's Weapon Enchant Scroll -->
+	<enchant id="91155" maxEnchant="23">
+		<item id="91154" /> <!-- Sibi's Samurai Black Long Sword -->
+	</enchant>
+
+	<!-- Spirit's Varnish -->
+	<enchant id="91187" maxEnchant="10">
+	</enchant>
+
+	<!-- Blessed Spirit's Varnish -->
+	<enchant id="91188" maxEnchant="10">
+	</enchant>
+
+	<!-- Scroll: Enchant Excalibur -->
+	<enchant id="91575" maxEnchant="15">
+		<item id="91574" /> <!-- Saint Sword Excalibur -->
+	</enchant>
+
+	<!-- Stable Scroll: Enchant High Quality Agathion -->
+	<enchant id="91623" maxEnchant="10" safeEnchant="3">
+		<item id="48048" /> <!-- Agathion - Virgo -->
+		<item id="48049" /> <!-- Agathion - Capricorn -->
+		<item id="48050" /> <!-- Agathion - Libra -->
+		<item id="48052" /> <!-- Agathion - Taurus -->
+		<item id="48053" /> <!-- Agathion - Leo -->
+		<item id="48054" /> <!-- Agathion - Gemini -->
+		<item id="48055" /> <!-- Agathion - Scorpio -->
+		<item id="48056" /> <!-- Agathion - Aquarius -->
+		<item id="48058" /> <!-- Agathion - Sagittarius -->
+	</enchant>
+
+	<!-- Scroll: Enchant Special Sayha's Cloak -->
+	<enchant id="91722" maxEnchant="10">
+		<item id="91719" /> <!-- Special Black Sayha's Cloak -->
+		<item id="91720" /> <!-- Special White Sayha's Cloak -->
+		<item id="91721" /> <!-- Special Red Sayha's Cloak -->
+	</enchant>
+
+	<!-- Scroll: Enchant Talisman of Aden -->
+	<enchant id="91756" maxEnchant="10">
+		<item id="91745" /> <!-- Talisman of Aden -->
+	</enchant>
+
+	<!-- Scroll: Enchant Dragon Belt -->
+	<enchant id="91863" maxEnchant="10">
+		<item id="91862" /> <!-- Dragon Belt -->
+	</enchant>
+
+	<!-- Scroll: Enchant Talisman of Baium -->
+	<enchant id="91951" maxEnchant="10" safeEnchant="1">
+		<item id="49683" /> <!-- Talisman of Baium -->
+		<item id="90527" /> <!-- Talisman of Baium - 30 days -->
+	</enchant>
+
+	<!-- Scroll: Enchant Ring of Insolence -->
+	<enchant id="91966" maxEnchant="10" safeEnchant="1">
+		<item id="91952" /> <!-- Ring of Insolence -->
+	</enchant>
+
+	<!-- Scroll: Enchant Dragon Valley's Earring -->
+	<enchant id="91967" maxEnchant="10" safeEnchant="1">
+		<item id="91953" /> <!-- Dragon Valley's Earring -->
+	</enchant>
+
+	<!-- Scroll: Enchant Talisman of Eva -->
 	<enchant id="92017" maxEnchant="10">
-		<item id="92018" />
+		<item id="92018" /> <!-- Talisman of Eva -->
 	</enchant>
 </list>

@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom warehouse sorting related configurations.
+ * This class loads all the custom warehouse sorting related configurations.<br>
+ * It provides access to settings used for organizing items within the warehouse system.
  * @author Mobius
  */
 public class WarehouseSortingConfig
@@ -35,6 +36,10 @@ public class WarehouseSortingConfig
 	public static boolean ENABLE_WAREHOUSESORTING_CLAN;
 	public static boolean ENABLE_WAREHOUSESORTING_PRIVATE;
 	
+	/**
+	 * Loads the warehouse sorting configurations from the configuration file.<br>
+	 * This method populates the {@code ENABLE_WAREHOUSESORTING_CLAN} and {@code ENABLE_WAREHOUSESORTING_PRIVATE} variables.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(WAREHOUSE_SORTING_CONFIG_FILE);

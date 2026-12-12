@@ -88,7 +88,7 @@ public class Q10355_BlacksmithsSoul1 extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if (event.equals("34095-01.htm"))
+		if (event.equals("34095-01.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = event;

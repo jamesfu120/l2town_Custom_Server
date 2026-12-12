@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.QuestList;
 
 /**
- * TODO: Rework and cleanup.
+ * Handles the admin command to display quest information.<br>
+ * This class allows administrators to view and manage {@code Quest} data within the game world.
  * @author Korvin, Zoey76
  */
 public class AdminShowQuests implements IAdminCommandHandler
@@ -56,6 +57,13 @@ public class AdminShowQuests implements IAdminCommandHandler
 		"COMPLETED"
 	};
 	
+	/**
+	 * Processes admin commands for viewing or setting character quests.<br>
+	 * It identifies the target player and executes the corresponding action.
+	 * @param command The full command string provided by the administrator.
+	 * @param activeChar The {@code Player} object who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -154,23 +162,39 @@ public class AdminShowQuests implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Displays the initial quest management menu to an administrator.<br>
+	 * This method sends an {@code NpcHtmlMessage} containing buttons for different quest states.<br>
+	 * It allows the admin to view and edit quests for a specific player.
+	 * @param target The {@code Player} whose quests will be managed.
+	 * @param actor The {@code Player} who is executing the command.
+	 */
 	private void showFirstQuestMenu(Player target, Player actor)
 	{
 		final StringBuilder replyMSG = new StringBuilder("<html><body><table width=270><tr><td width=45><button value=\"Main\" action=\"bypass admin_admin\" width=45 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td><td width=180><center>Player: " + target.getName() + "</center></td><td width=45><button value=\"Back\" action=\"bypass admin_admin6\" width=45 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr></table>");
 		final NpcHtmlMessage adminReply = new NpcHtmlMessage();
 		final int ID = target.getObjectId();
-		replyMSG.append("Quest Menu for <font color=\"LEVEL\">" + target.getName() + "</font> (ID:" + ID + ")<br><center>");
-		replyMSG.append("<table width=250><tr><td><button value=\"CREATED\" action=\"bypass -h admin_charquestmenu " + target.getName() + " 0\" width=85 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
-		replyMSG.append("<tr><td><button value=\"STARTED\" action=\"bypass -h admin_charquestmenu " + target.getName() + " 1\" width=85 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
-		replyMSG.append("<tr><td><button value=\"COMPLETED\" action=\"bypass -h admin_charquestmenu " + target.getName() + " 2\" width=85 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
-		replyMSG.append("<tr><td><br><button value=\"All\" action=\"bypass -h admin_charquestmenu " + target.getName() + " 3\" width=85 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
+		final String name = target.getName();
+		replyMSG.append("Quest Menu for <font color=\"LEVEL\">" + name + "</font> (ID:" + ID + ")<br><center>");
+		replyMSG.append("<table width=250><tr><td><button value=\"CREATED\" action=\"bypass -h admin_charquestmenu " + name + " 0\" width=85 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
+		replyMSG.append("<tr><td><button value=\"STARTED\" action=\"bypass -h admin_charquestmenu " + name + " 1\" width=85 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
+		replyMSG.append("<tr><td><button value=\"COMPLETED\" action=\"bypass -h admin_charquestmenu " + name + " 2\" width=85 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
+		replyMSG.append("<tr><td><br><button value=\"All\" action=\"bypass -h admin_charquestmenu " + name + " 3\" width=85 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
 		replyMSG.append("<tr><td><br><br>Manual Edit by Quest number:<br></td></tr>");
-		replyMSG.append("<tr><td><edit var=\"qn\" width=50 height=15><br><button value=\"Edit\" action=\"bypass -h admin_charquestmenu " + target.getName() + " $qn custom\" width=50 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
+		replyMSG.append("<tr><td><edit var=\"qn\" width=50 height=15><br><button value=\"Edit\" action=\"bypass -h admin_charquestmenu " + name + " $qn custom\" width=50 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
 		replyMSG.append("</table></center></body></html>");
 		adminReply.setHtml(replyMSG.toString());
 		actor.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Displays a quest management menu for a specific player.<br>
+	 * This method generates an HTML interface to view, edit, or delete character quests.<br>
+	 * It handles different display modes based on the provided values array.
+	 * @param target The {@code Player} whose quests will be displayed.
+	 * @param actor The {@code Player} who is executing the command.
+	 * @param val An array of strings containing the menu mode and specific quest identifiers.
+	 */
 	private void showQuestMenu(Player target, Player actor, String[] val)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -334,6 +358,14 @@ public class AdminShowQuests implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Updates or modifies the quest variables for a specific player.<br>
+	 * This method handles actions like creating, deleting, or changing states of quests.<br>
+	 * It also updates the visual quest information for the target player.
+	 * @param target The {@code Player} whose quest data is being modified.
+	 * @param actor The {@code Player} who is performing the action.
+	 * @param val An array of strings containing the quest ID, operation type, and specific values.
+	 */
 	private void setQuestVar(Player target, Player actor, String[] val)
 	{
 		QuestState qs = target.getQuestState(val[0]);
@@ -397,6 +429,11 @@ public class AdminShowQuests implements IAdminCommandHandler
 		showQuestMenu(target, actor, outval);
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

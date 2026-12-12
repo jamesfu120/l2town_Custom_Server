@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * @version $Revision: 1.3.4.3 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request a list of items.<br>
+ * It allows the server to provide the necessary data for displaying an inventory or item list.
  */
 public class RequestItemList extends ClientPacket
 {

@@ -29,19 +29,41 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This effect removes all active {@code Guardian} entities when a creature leaves the game.<br>
+ * It ensures that summoned guardians are properly cleaned up to prevent lingering instances.
  * @author Liamxroy
  */
 public class UnsummonGuardiansOnExit extends AbstractEffect
 {
+	/**
+	 * This constructor initializes the {@code UnsummonGuardiansOnExit} effect.<br>
+	 * It uses a {@code StatSet} to configure the behavior of the effect.
+	 * @param params The set of statistics used to initialize the effect.
+	 */
 	public UnsummonGuardiansOnExit(StatSet params)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It handles the initial logic for unsummoning guardians.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} associated with the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes all {@code Guardian} NPCs summoned by the affected creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

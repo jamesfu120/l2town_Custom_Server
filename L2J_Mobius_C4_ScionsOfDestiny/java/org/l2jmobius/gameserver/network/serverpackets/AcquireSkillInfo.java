@@ -31,14 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Sample: <code>
- * a4
- * 4d000000 01000000 98030000 			Attack Aura, level 1, sp cost
- * 01000000 							number of requirements
- * 05000000 47040000 0100000 000000000	   1 x spellbook advanced ATTACK                                                 .
- * </code> <br>
- * format dddd d (ddQd)
- * @version 1.5
+ * This packet sends information about a skill that a player has acquired.<br>
+ * It is used to notify the client when a new {@code CommonSkill} is learned.
  */
 public class AcquireSkillInfo extends ServerPacket
 {
@@ -68,9 +62,11 @@ public class AcquireSkillInfo extends ServerPacket
 	}
 	
 	/**
-	 * Constructor for the acquire skill info object.
-	 * @param skillType the skill learning type.
-	 * @param skillLearn the skill learn.
+	 * Creates a new {@code AcquireSkillInfo} packet.<br>
+	 * This constructor initializes the skill data from a {@code SkillLearn} object.<br>
+	 * It also processes the required items based on the provided {@code AcquireSkillType}.
+	 * @param skillType The type of skill acquisition.
+	 * @param skillLearn The object containing specific skill details like ID and level.
 	 */
 	public AcquireSkillInfo(AcquireSkillType skillType, SkillLearn skillLearn)
 	{
@@ -89,11 +85,11 @@ public class AcquireSkillInfo extends ServerPacket
 	}
 	
 	/**
-	 * Special constructor for Alternate Skill Learning system.<br>
-	 * Sets a custom amount of SP.
-	 * @param skillType the skill learning type.
-	 * @param skillLearn the skill learn.
-	 * @param sp the custom SP amount.
+	 * Creates a new {@code AcquireSkillInfo} packet.<br>
+	 * This constructor initializes the skill data including requirements and costs.
+	 * @param skillType The type of skill being acquired.
+	 * @param skillLearn The object containing the specific skill level and ID.
+	 * @param sp The amount of SP required to learn the skill.
 	 */
 	public AcquireSkillInfo(AcquireSkillType skillType, SkillLearn skillLearn, int sp)
 	{

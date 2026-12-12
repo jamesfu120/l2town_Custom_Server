@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.cubic.Cubic;
 
 /**
+ * This class handles conditions related to the health of a {@code Creature}.<br>
+ * It allows for checking and evaluating life points within the {@code Cubic} system.
  * @author UnAfraid
  */
 public class HealthCondition implements ICubicCondition
@@ -28,12 +30,27 @@ public class HealthCondition implements ICubicCondition
 	private final int _min;
 	private final int _max;
 	
+	/**
+	 * Creates a new {@code HealthCondition} object.<br>
+	 * This sets the range for health values that satisfy the condition.
+	 * @param min The minimum health value required.
+	 * @param max The maximum health value allowed.
+	 */
 	public HealthCondition(int min, int max)
 	{
 		_min = min;
 		_max = max;
 	}
 	
+	/**
+	 * Checks if the target's health percentage is within a specific range.<br>
+	 * This method returns {@code true} if the target is a {@code Creature} or a door and its current HP percent is between {@code _min} and {@code _max}.<br>
+	 * It returns {@code false} if the target does not meet these criteria.
+	 * @param cubic The {@code Cubic} object associated with this condition.
+	 * @param owner The {@code Creature} that owns the {@code Cubic}.
+	 * @param target The {@code WorldObject} being checked for health requirements.
+	 * @return {@code true} if the target's health is within the required range, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Cubic cubic, Creature owner, WorldObject target)
 	{
@@ -46,6 +63,11 @@ public class HealthCondition implements ICubicCondition
 		return false;
 	}
 	
+	/**
+	 * Returns a string representation of this condition.<br>
+	 * It includes the class name and the min and max values.
+	 * @return A string describing the {@code HealthCondition}.
+	 */
 	@Override
 	public String toString()
 	{

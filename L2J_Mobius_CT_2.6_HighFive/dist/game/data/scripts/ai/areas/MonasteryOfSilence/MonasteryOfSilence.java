@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.areas.MonasteryOfSilence;
 
@@ -26,12 +30,14 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Monastery of Silence AI.
+ * Handles the artificial intelligence for the Monastery of Silence area.<br>
+ * This {@code MonasteryOfSilence} class manages specific behaviors and scripts for NPCs within this zone.
  * @author Kerberos, nonom
  */
 public class MonasteryOfSilence extends Script
@@ -73,6 +79,10 @@ public class MonasteryOfSilence extends Script
 		NpcStringId.WE_RAISE_OUR_BLADES_FOR_THE_GLORY_OF_SOLINA
 	};
 	
+	/**
+	 * Private constructor for the {@code MonasteryOfSilence} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private MonasteryOfSilence()
 	{
 		addSkillSeeId(DIVINITY_CLAN);
@@ -82,8 +92,15 @@ public class MonasteryOfSilence extends Script
 		addSpawnId(SCARECROW);
 	}
 	
+	/**
+	 * Handles specific events for the Monastery of Silence script.<br>
+	 * Processes logic for training, casting skills, and timers.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -93,13 +110,14 @@ public class MonasteryOfSilence extends Script
 				{
 					if ((getRandom(100) < 30) && !character.isDead() && !character.isInCombat())
 					{
-						if ((character.getId() == CAPTAIN) && (getRandom(100) < 10) && npc.isScriptValue(0))
+						final int characterId = character.getId();
+						if ((characterId == CAPTAIN) && (getRandom(100) < 10) && npc.isScriptValue(0))
 						{
 							character.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(SOLINA_KNIGHTS_MSG));
 							character.setScriptValue(1);
-							startQuestTimer("TIMER", 10000, character, null);
+							startScriptTimer("TIMER", 10000, character);
 						}
-						else if (character.getId() == KNIGHT)
+						else if (characterId == KNIGHT)
 						{
 							character.setRunning();
 							character.asAttackable().addDamageHate(npc, 0, 100);
@@ -113,10 +131,11 @@ public class MonasteryOfSilence extends Script
 			{
 				if ((npc != null) && (player != null) && (getRandom(100) < 3))
 				{
-					if (npc.checkDoCastConditions(STUDENT_CANCEL.getSkill()))
+					final Skill skill = STUDENT_CANCEL.getSkill();
+					if (SkillCaster.checkUseConditions(npc, skill))
 					{
 						npc.setTarget(player);
-						npc.doCast(STUDENT_CANCEL.getSkill());
+						npc.doCast(skill);
 					}
 					
 					npc.setScriptValue(0);
@@ -132,10 +151,16 @@ public class MonasteryOfSilence extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles special behaviors when an {@code Npc} attacks a {@code Player}.<br>
+	 * This method triggers specific skills and actions based on the NPC type.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param player The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt during the attack.
+	 * @param isSummon Indicates if the attacker is a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
@@ -145,7 +170,7 @@ public class MonasteryOfSilence extends Script
 		{
 			case KNIGHT:
 			{
-				if ((getRandom(100) < 10) && (mob.getMostHated() == player) && mob.checkDoCastConditions(WARRIOR_THRUSTING.getSkill()))
+				if ((getRandom(100) < 10) && (mob.getMostHated() == player) && SkillCaster.checkUseConditions(mob, WARRIOR_THRUSTING.getSkill()))
 				{
 					npc.setTarget(player);
 					npc.doCast(WARRIOR_THRUSTING.getSkill());
@@ -156,7 +181,7 @@ public class MonasteryOfSilence extends Script
 			{
 				if ((getRandom(100) < 20) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.5)) && npc.isScriptValue(0))
 				{
-					if (npc.checkDoCastConditions(KNIGHT_BLESS.getSkill()))
+					if (SkillCaster.checkUseConditions(npc, KNIGHT_BLESS.getSkill()))
 					{
 						npc.setTarget(npc);
 						npc.doCast(KNIGHT_BLESS.getSkill());
@@ -170,7 +195,7 @@ public class MonasteryOfSilence extends Script
 			}
 			case GUIDE:
 			{
-				if ((getRandom(100) < 3) && (mob.getMostHated() == player) && npc.checkDoCastConditions(ORDEAL_STRIKE.getSkill()))
+				if ((getRandom(100) < 3) && (mob.getMostHated() == player) && SkillCaster.checkUseConditions(npc, ORDEAL_STRIKE.getSkill()))
 				{
 					npc.setTarget(player);
 					npc.doCast(ORDEAL_STRIKE.getSkill());
@@ -179,7 +204,7 @@ public class MonasteryOfSilence extends Script
 			}
 			case SEEKER:
 			{
-				if ((getRandom(100) < 33) && (mob.getMostHated() == player) && npc.checkDoCastConditions(SAVER_STRIKE.getSkill()))
+				if ((getRandom(100) < 33) && (mob.getMostHated() == player) && SkillCaster.checkUseConditions(npc, SAVER_STRIKE.getSkill()))
 				{
 					npc.setTarget(npc);
 					npc.doCast(SAVER_STRIKE.getSkill());
@@ -191,19 +216,35 @@ public class MonasteryOfSilence extends Script
 				if ((mob.getMostHated() == player) && npc.isScriptValue(0))
 				{
 					npc.setScriptValue(1);
-					startQuestTimer("DO_CAST", 20000, npc, player);
+					startScriptTimer("DO_CAST", 20000, npc, player);
 				}
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Determines if an {@code Attackable} mob should target a {@code Player}.<br>
+	 * This check returns {@code true} only if the player is currently holding a weapon.
+	 * @param mob The {@code Attackable} entity that might become hostile.
+	 * @param player The {@code Player} being checked for hostility.
+	 * @param isSummon Indicates if the action involves a summon.
+	 * @return {@code true} if the player has an active weapon, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onNpcHate(Attackable mob, Player player, boolean isSummon)
 	{
 		return player.getActiveWeaponInstance() != null;
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * This method checks if the player is using a weapon and triggers specific skills.<br>
+	 * It also handles dialogue for unauthorized weapons and updates attack desires.
+	 * @param npc The {@code Npc} that has detected the player.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon Indicates if the action involves a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -240,13 +281,13 @@ public class MonasteryOfSilence extends Script
 					if (npc.isScriptValue(0))
 					{
 						npc.setScriptValue(1);
-						startQuestTimer("DO_CAST", 20000, npc, player);
+						startScriptTimer("DO_CAST", 20000, npc, player);
 					}
 					break;
 				}
 			}
 			
-			if ((skill != null) && npc.checkDoCastConditions(skill.getSkill()))
+			if ((skill != null) && SkillCaster.checkUseConditions(npc, skill.getSkill()))
 			{
 				npc.setTarget(player);
 				npc.doCast(skill.getSkill());
@@ -261,6 +302,16 @@ public class MonasteryOfSilence extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a skill used by a {@code Player}.<br>
+	 * This method checks if specific mobs are targeted by aggression skills.<br>
+	 * If triggered, the {@code Npc} will speak and attack the {@code caster}.
+	 * @param npc The {@code Npc} that is reacting to the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object being used.
+	 * @param targets A list of {@code WorldObject} items targeted by the skill.
+	 * @param isSummon A boolean indicating if the skill was cast on a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -278,15 +329,25 @@ public class MonasteryOfSilence extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets the NPC to be invincible and disables its core AI.<br>
+	 * It also manages the quest timers for the entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setInvul(true);
 		npc.disableCoreAI(true);
-		cancelQuestTimer("TRAINING", npc, null);
-		startQuestTimer("TRAINING", 30000, npc, null, true);
+		startScriptTimer("TRAINING", 30000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code MonasteryOfSilence} class.<br>
+	 * It initializes a new instance of the script to start the AI logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MonasteryOfSilence();

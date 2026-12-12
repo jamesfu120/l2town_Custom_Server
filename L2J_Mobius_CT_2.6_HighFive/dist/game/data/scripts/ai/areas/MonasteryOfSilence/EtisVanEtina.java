@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Etis van Etina (Head of the Embryo) AI.
+ * This class defines the artificial intelligence behavior for {@code EtisVanEtina}.<br>
+ * It handles the specific actions and logic for the Head of the Embryo NPC.
  * @author Altur
  */
 public class EtisVanEtina extends Script
@@ -44,6 +45,10 @@ public class EtisVanEtina extends Script
 	private static final int THINK_INTERVAL = 5000;
 	private static final int PHANTOM_BROADCAST_RADIUS = 5000;
 	
+	/**
+	 * Initializes the {@code EtisVanEtina} script.<br>
+	 * Registers the required IDs for spawning, killing, and receiving events.
+	 */
 	private EtisVanEtina()
 	{
 		addSpawnId(ETIS_VAN_ETINA);
@@ -51,16 +56,15 @@ public class EtisVanEtina extends Script
 		addEventReceivedId(ETIS_VAN_ETINA);
 	}
 	
+	/**
+	 * Handles specific logic for the NPC based on triggered events.<br>
+	 * This method manages phase transitions and phantom spawning during the {@code THINK_TIMER}.
+	 * @param event The name of the event being processed.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 */
 	@Override
-	public void onSpawn(Npc npc)
-	{
-		npc.getVariables().set("phase", PHASE_NORMAL);
-		npc.getVariables().set("phantomsAlive", false);
-		startQuestTimer(THINK_TIMER, THINK_INTERVAL, npc, null);
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals(THINK_TIMER) && (npc != null) && !npc.isDead())
 		{
@@ -91,12 +95,34 @@ public class EtisVanEtina extends Script
 				npc.getVariables().set("phantomsAlive", true);
 			}
 			
-			startQuestTimer(THINK_TIMER, THINK_INTERVAL, npc, null);
+			startScriptTimer(THINK_TIMER, THINK_INTERVAL, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes the starting variables for the NPC.<br>
+	 * It also starts a recurring timer to handle AI logic.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		npc.getVariables().set("phase", PHASE_NORMAL);
+		npc.getVariables().set("phantomsAlive", false);
+		startScriptTimer(THINK_TIMER, THINK_INTERVAL, npc);
+	}
+	
+	/**
+	 * Handles events received by the NPC script.<br>
+	 * This method updates internal variables based on specific event names.<br>
+	 * It checks if the {@code receiver} is the boss and marks phantoms as dead.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The NPC that sent the event.
+	 * @param receiver The NPC receiving the event.
+	 * @param reference The {@code WorldObject} associated with the event.
+	 * @return The result of the superclass method call.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -108,13 +134,26 @@ public class EtisVanEtina extends Script
 		return super.onEventReceived(eventName, sender, receiver, reference);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It cancels the active quest timer for the entity.<br>
+	 * It also broadcasts a death event to nearby players.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		cancelQuestTimer(THINK_TIMER, npc, null);
+		cancelScriptTimer(THINK_TIMER, npc);
 		npc.broadcastEvent(EVT_BOSS_DEAD, PHANTOM_BROADCAST_RADIUS, null);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code EtisVanEtina} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EtisVanEtina();

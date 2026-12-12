@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Helper.TyrrDoombringerBrome;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -31,9 +30,11 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Tyrr Doombringer Brome AI
+ * This class defines the artificial intelligence behavior for the {@code TyrrDoombringerBrome} NPC.<br>
+ * It handles the logic for how this specific entity interacts with players and other entities in the game world.
  * @author Kazumi
  */
 public final class TyrrDoombringerBrome extends Script
@@ -53,12 +54,116 @@ public final class TyrrDoombringerBrome extends Script
 	private static final int p_CheckInterval = 3000;
 	private static final int p_TalkInterval = 15000;
 	
+	/**
+	 * Initializes the {@code TyrrDoombringerBrome} script.<br>
+	 * This constructor registers the required spawn and talk IDs.
+	 */
 	public TyrrDoombringerBrome()
 	{
 		addSpawnId(BROME, INVISIBLE_NPC);
 		addFirstTalkId(BROME);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						if (Rnd.get(1000) <= 333)
+						{
+							final Npc antharas = instance.getNpc(ANTHARAS);
+							npc.setTarget(antharas);
+							switch (Rnd.get(2))
+							{
+								case 1:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), SonicStarSkill, 20000);
+									break;
+								}
+								default:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), FuriousSlasherSkill, 20000);
+									break;
+								}
+							}
+						}
+						else
+						{
+							final Npc antharas = instance.getNpc(ANTHARAS);
+							addAttackDesire(npc, antharas);
+						}
+					}
+				}
+				break;
+			}
+			case "TALK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						switch (Rnd.get(1, 4))
+						{
+							case 1:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_1", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HE_MAY_BE_BIG_BUT_HE_S_JUST_AS_SLOW);
+								break;
+							}
+							case 2:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_2", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WAS_WORRIED_WHEN_I_HEARD_THAT_HE_COULD_POLYMORPH_BUT_IT_S_NO_BIG_DEAL_HUH);
+								break;
+							}
+							case 3:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_3", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HEY_ROOKIE_ARE_YOU_NERVOUS);
+								break;
+							}
+							case 4:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_4", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_BATTLE_WILL_NEVER_END_UNLESS_WE_GIVE_EVERYTHING_WE_VE_GOT_INTO_OUR_ATTACKS);
+								break;
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "START_ATTACK":
+			{
+				final Npc antharas = params.getObject("antharas", Npc.class);
+				npc.setRandomWalking(false);
+				npc.setTarget(antharas);
+				npc.setRunning();
+				addAttackDesire(npc, antharas);
+				break;
+			}
+			case "DECAY_BROME":
+			{
+				npc.decayMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors based on the NPC ID.<br>
+	 * It handles logic for both the BROME and INVISIBLE_NPC entities.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -72,20 +177,16 @@ public final class TyrrDoombringerBrome extends Script
 				{
 					npc.setInvul(true);
 					npc.setTalkable(false);
-					final Npc antharas = instance.getNpc(ANTHARAS);
-					ThreadPool.schedule(new CheckTask(npc, instance), p_CheckInterval);
+					final StatSet params = new StatSet();
+					params.set("antharas", instance.getNpc(ANTHARAS));
+					startScriptTimer("CHECK", p_CheckInterval, p_CheckInterval, npc);
 					if (instance.getFirstPlayer().getPlayerClass() == PlayerClass.TYRR_WARRIOR)
 					{
-						ThreadPool.schedule(new TalkTask(npc, instance), p_TalkInterval);
+						startScriptTimer("TALK", p_TalkInterval, p_TalkInterval, npc);
 					}
 					
-					ThreadPool.schedule(() ->
-					{
-						npc.setRandomWalking(false);
-						npc.setTarget(antharas);
-						npc.setRunning();
-						addAttackDesire(npc, antharas);
-					}, 7000L); // 7 sec
+					// Seven seconds before Brome attacks Antharas.
+					startScriptTimer("START_ATTACK", params, 7000L, npc);
 				}
 				break;
 			}
@@ -104,10 +205,8 @@ public final class TyrrDoombringerBrome extends Script
 					}
 					else
 					{
-						ThreadPool.schedule(() ->
-						{
-							brome.decayMe();
-						}, 5000L); // 5 sec
+						// Five seconds before Brome decays.
+						startScriptTimer("DECAY_BROME", 5000L, brome);
 					}
 				}
 				break;
@@ -115,105 +214,13 @@ public final class TyrrDoombringerBrome extends Script
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					if (Rnd.get(1000) <= 333)
-					{
-						final Npc antharas = _instance.getNpc(ANTHARAS);
-						_npc.setTarget(antharas);
-						switch (Rnd.get(2))
-						{
-							case 1:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), SonicStarSkill, 20000);
-								break;
-							}
-							default:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), FuriousSlasherSkill, 20000);
-								break;
-							}
-						}
-					}
-					else
-					{
-						final Npc antharas = _instance.getNpc(ANTHARAS);
-						addAttackDesire(_npc, antharas);
-					}
-				}
-			}
-		}
-	}
-	
-	private class TalkTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public TalkTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new TalkTask(_npc, _instance), p_TalkInterval);
-					switch (Rnd.get(1, 4))
-					{
-						case 1:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_1", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HE_MAY_BE_BIG_BUT_HE_S_JUST_AS_SLOW);
-							break;
-						}
-						case 2:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_2", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WAS_WORRIED_WHEN_I_HEARD_THAT_HE_COULD_POLYMORPH_BUT_IT_S_NO_BIG_DEAL_HUH);
-							break;
-						}
-						case 3:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_3", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HEY_ROOKIE_ARE_YOU_NERVOUS);
-							break;
-						}
-						case 4:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_4", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_BATTLE_WILL_NEVER_END_UNLESS_WE_GIVE_EVERYTHING_WE_VE_GOT_INTO_OUR_ATTACKS);
-							break;
-						}
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * Handles the initial interaction between an {@code Npc} and a {@code Player}.<br>
+	 * This method determines what happens when a player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} instance involved in the conversation.
+	 * @param player The {@code Player} instance who initiated the talk.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -222,6 +229,11 @@ public final class TyrrDoombringerBrome extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code TyrrDoombringerBrome} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TyrrDoombringerBrome();

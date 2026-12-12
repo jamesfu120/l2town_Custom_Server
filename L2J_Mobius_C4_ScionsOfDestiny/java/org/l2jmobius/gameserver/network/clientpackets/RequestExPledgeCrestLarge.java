@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeEmblem;
 
 /**
- * Fomat : chd c: (id) 0xD0 h: (subid) 0x10 d: the crest id This is a trigger
+ * Handles the client request to display a large version of a clan crest.<br>
+ * This packet is used to fetch and render high-quality emblem details for the player.
  * @author -Wooden-
  */
 public class RequestExPledgeCrestLarge extends ClientPacket

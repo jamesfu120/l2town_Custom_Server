@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a temporary increase to a creature's statistics.<br>
+ * It modifies specific {@code Stat} values for a defined duration.
  * @author Mobius
  */
 public class StatUp extends AbstractEffect
@@ -38,6 +40,12 @@ public class StatUp extends AbstractEffect
 	private final Stat _singleStat;
 	private final Set<Stat> _multipleStats;
 	
+	/**
+	 * Creates a new {@code StatUp} effect using the provided parameters.<br>
+	 * This constructor initializes the amount and the specific stats to be modified.<br>
+	 * It handles both single and multiple stat updates based on the input string.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public StatUp(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
@@ -58,6 +66,12 @@ public class StatUp extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies a statistic increase to a target creature.<br>
+	 * This method updates the stats of the {@code effected} entity based on the defined effect amount.
+	 * @param effected The {@code Creature} receiving the stat boost.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

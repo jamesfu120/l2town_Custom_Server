@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import instances.KelbimFortress.KelbimFortressManager;
 
 /**
+ * This class handles the behavior of guards within the {@code KelbimRaid} instance.<br>
+ * It manages how these NPCs interact with players and other entities during the raid.
  * @author Index
  */
 public class KelbimFortressKelbimGuards extends Script
@@ -59,11 +61,25 @@ public class KelbimFortressKelbimGuards extends Script
 		18859
 	};
 	
+	/**
+	 * Initializes the guard behaviors for the Kelbim Fortress.<br>
+	 * This constructor registers the specific {@code GUARD_IDS} to the script.
+	 */
 	public KelbimFortressKelbimGuards()
 	{
 		addAttackId(GUARD_IDS);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the attack occurs within the correct instance world.<br>
+	 * It triggers specific actions for the guards during combat.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the target.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -76,6 +92,14 @@ public class KelbimFortressKelbimGuards extends Script
 		thinkAction(world, npc);
 	}
 	
+	/**
+	 * Determines and executes the next action for a guard NPC.<br>
+	 * It checks if the {@code Npc} is able to perform an action.<br>
+	 * The method selects a skill based on the current world status.<br>
+	 * If a valid skill is found, the {@code Npc} will cast it.
+	 * @param world The {@code Instance} where the action occurs.
+	 * @param npc The {@code Npc} performing the action.
+	 */
 	public void thinkAction(Instance world, Npc npc)
 	{
 		if (!npc.isCastingNow() && !npc.isMovementDisabled())
@@ -90,6 +114,11 @@ public class KelbimFortressKelbimGuards extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the application.<br>
+	 * It initializes a new instance of {@code KelbimFortressKelbimGuards}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new KelbimFortressKelbimGuards();

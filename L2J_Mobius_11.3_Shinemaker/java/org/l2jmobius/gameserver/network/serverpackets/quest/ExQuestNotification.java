@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client about an external quest update.<br>
+ * It is used to synchronize quest progress or status changes with the player.
  * @author Magik
  */
 public class ExQuestNotification extends ServerPacket
 {
 	private final QuestState _questState;
 	
+	/**
+	 * Creates a new {@code ExQuestNotification} packet.<br>
+	 * This constructor initializes the notification with a specific quest state.
+	 * @param questState The {@code QuestState} to be included in the notification.
+	 */
 	public ExQuestNotification(QuestState questState)
 	{
 		_questState = questState;

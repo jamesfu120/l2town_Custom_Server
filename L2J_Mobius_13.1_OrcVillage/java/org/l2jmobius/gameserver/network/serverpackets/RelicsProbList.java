@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of relics and their corresponding drop probabilities to the client.<br>
+ * It is used to synchronize the relic system data with the game client.
  * @author Atronic
  */
 public class RelicsProbList extends ServerPacket
@@ -40,6 +42,12 @@ public class RelicsProbList extends ServerPacket
 	private final int _key;
 	private final Map<Integer, Long> _relics = new HashMap<>();
 	
+	/**
+	 * Creates a new {@code RelicsProbList} packet with specific data.<br>
+	 * This constructor populates the relic probabilities based on the provided key.
+	 * @param type The network type of the packet.
+	 * @param key The identifier used to determine which set of relics to include.
+	 */
 	public RelicsProbList(int type, int key)
 	{
 		_type = type;
@@ -95,76 +103,90 @@ public class RelicsProbList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Calculates the drop chance for a specific relic based on its ID.<br>
+	 * This method checks the {@code _key} to determine the correct grade category.<br>
+	 * It then retrieves the probability from {@code RelicSystemConfig}.
+	 * @param relicId The unique identifier of the relic to check.
+	 * @return The calculated chance as a {@code long} value.
+	 */
 	private long calculateChance(int relicId)
 	{
 		long chance = 0L;
 		
-		if (_key == 1) // No-Grade
+		switch (_key)
 		{
-			if (RelicSystemConfig.NO_GRADE_COMMON_RELICS.contains(relicId))
+			case 1: // No-Grade.
 			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_NO_GRADE * 100000000) / RelicSystemConfig.NO_GRADE_COMMON_RELICS.size();
+				if (RelicSystemConfig.NO_GRADE_COMMON_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_NO_GRADE * 100000000) / RelicSystemConfig.NO_GRADE_COMMON_RELICS.size();
+				}
+				else if (RelicSystemConfig.D_GRADE_COMMON_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_D_GRADE * 100000000) / RelicSystemConfig.D_GRADE_COMMON_RELICS.size();
+				}
+				else if (RelicSystemConfig.D_GRADE_SHINING_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_SHINING_D_GRADE * 100000000) / RelicSystemConfig.D_GRADE_SHINING_RELICS.size();
+				}
+				break;
 			}
-			else if (RelicSystemConfig.D_GRADE_COMMON_RELICS.contains(relicId))
+			case 2: // D-Grade.
 			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_D_GRADE * 100000000) / RelicSystemConfig.D_GRADE_COMMON_RELICS.size();
+				if (RelicSystemConfig.D_GRADE_COMMON_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_D_GRADE_INGREDIENTS_CHANCE_D_GRADE * 100000000) / RelicSystemConfig.D_GRADE_COMMON_RELICS.size();
+				}
+				else if (RelicSystemConfig.D_GRADE_SHINING_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_D_GRADE_INGREDIENTS_CHANCE_SHINING_D_GRADE * 100000000) / RelicSystemConfig.D_GRADE_SHINING_RELICS.size();
+				}
+				else if (RelicSystemConfig.C_GRADE_COMMON_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_D_GRADE_INGREDIENTS_CHANCE_C_GRADE * 100000000) / RelicSystemConfig.C_GRADE_COMMON_RELICS.size();
+				}
+				else if (RelicSystemConfig.C_GRADE_SHINING_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_D_GRADE_INGREDIENTS_CHANCE_SHINING_C_GRADE * 100000000) / RelicSystemConfig.C_GRADE_SHINING_RELICS.size();
+				}
+				break;
 			}
-			else if (RelicSystemConfig.D_GRADE_SHINING_RELICS.contains(relicId))
+			case 3: // C-Grade.
 			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_SHINING_D_GRADE * 100000000) / RelicSystemConfig.D_GRADE_SHINING_RELICS.size();
+				if (RelicSystemConfig.C_GRADE_COMMON_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_C_GRADE_INGREDIENTS_CHANCE_C_GRADE * 100000000) / RelicSystemConfig.C_GRADE_COMMON_RELICS.size();
+				}
+				else if (RelicSystemConfig.C_GRADE_SHINING_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_C_GRADE_INGREDIENTS_CHANCE_SHINING_C_GRADE * 100000000) / RelicSystemConfig.C_GRADE_SHINING_RELICS.size();
+				}
+				else if (RelicSystemConfig.B_GRADE_COMMON_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_C_GRADE_INGREDIENTS_CHANCE_B_GRADE * 100000000) / RelicSystemConfig.B_GRADE_COMMON_RELICS.size();
+				}
+				else if (RelicSystemConfig.B_GRADE_SHINING_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_C_GRADE_INGREDIENTS_CHANCE_SHINING_B_GRADE * 100000000) / RelicSystemConfig.B_GRADE_SHINING_RELICS.size();
+				}
+				break;
 			}
-		}
-		else if (_key == 2) // D-Grade
-		{
-			if (RelicSystemConfig.D_GRADE_COMMON_RELICS.contains(relicId))
+			case 4: // B-Grade.
 			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_D_GRADE_INGREDIENTS_CHANCE_D_GRADE * 100000000) / RelicSystemConfig.D_GRADE_COMMON_RELICS.size();
-			}
-			else if (RelicSystemConfig.D_GRADE_SHINING_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_D_GRADE_INGREDIENTS_CHANCE_SHINING_D_GRADE * 100000000) / RelicSystemConfig.D_GRADE_SHINING_RELICS.size();
-			}
-			else if (RelicSystemConfig.C_GRADE_COMMON_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_D_GRADE_INGREDIENTS_CHANCE_C_GRADE * 100000000) / RelicSystemConfig.C_GRADE_COMMON_RELICS.size();
-			}
-			else if (RelicSystemConfig.C_GRADE_SHINING_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_D_GRADE_INGREDIENTS_CHANCE_SHINING_C_GRADE * 100000000) / RelicSystemConfig.C_GRADE_SHINING_RELICS.size();
-			}
-		}
-		else if (_key == 3) // C-Grade
-		{
-			if (RelicSystemConfig.C_GRADE_COMMON_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_C_GRADE_INGREDIENTS_CHANCE_C_GRADE * 100000000) / RelicSystemConfig.C_GRADE_COMMON_RELICS.size();
-			}
-			else if (RelicSystemConfig.C_GRADE_SHINING_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_C_GRADE_INGREDIENTS_CHANCE_SHINING_C_GRADE * 100000000) / RelicSystemConfig.C_GRADE_SHINING_RELICS.size();
-			}
-			else if (RelicSystemConfig.B_GRADE_COMMON_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_C_GRADE_INGREDIENTS_CHANCE_B_GRADE * 100000000) / RelicSystemConfig.B_GRADE_COMMON_RELICS.size();
-			}
-			else if (RelicSystemConfig.B_GRADE_SHINING_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_C_GRADE_INGREDIENTS_CHANCE_SHINING_B_GRADE * 100000000) / RelicSystemConfig.B_GRADE_SHINING_RELICS.size();
-			}
-		}
-		else if (_key == 4) // B-Grade
-		{
-			if (RelicSystemConfig.B_GRADE_COMMON_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_B_GRADE * 100000000) / RelicSystemConfig.B_GRADE_COMMON_RELICS.size();
-			}
-			else if (RelicSystemConfig.B_GRADE_SHINING_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_SHINING_B_GRADE * 100000000) / RelicSystemConfig.B_GRADE_SHINING_RELICS.size();
-			}
-			else if (RelicSystemConfig.A_GRADE_COMMON_RELICS.contains(relicId))
-			{
-				chance = (RelicSystemConfig.RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_A_GRADE * 100000000) / RelicSystemConfig.A_GRADE_COMMON_RELICS.size();
+				if (RelicSystemConfig.B_GRADE_COMMON_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_B_GRADE * 100000000) / RelicSystemConfig.B_GRADE_COMMON_RELICS.size();
+				}
+				else if (RelicSystemConfig.B_GRADE_SHINING_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_SHINING_B_GRADE * 100000000) / RelicSystemConfig.B_GRADE_SHINING_RELICS.size();
+				}
+				else if (RelicSystemConfig.A_GRADE_COMMON_RELICS.contains(relicId))
+				{
+					chance = (RelicSystemConfig.RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_A_GRADE * 100000000) / RelicSystemConfig.A_GRADE_COMMON_RELICS.size();
+				}
+				break;
 			}
 		}
 		

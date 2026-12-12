@@ -24,18 +24,31 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * A no landing zone
+ * Represents a zone where players and creatures are prohibited from landing.<br>
+ * This type prevents entities from touching the ground within its boundaries.
  * @author durgus
  */
 public class NoLandingZone extends ZoneType
 {
 	private int dismountDelay = 5;
 	
+	/**
+	 * Creates a new {@code NoLandingZone} instance.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public NoLandingZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * This method updates the {@code dismountDelay} if the name matches.<br>
+	 * Otherwise, it passes the values to the parent class.
+	 * @param name The name of the parameter to update.
+	 * @param value The new value to assign to the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -49,6 +62,12 @@ public class NoLandingZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * It handles dismount restrictions and sends messages to players based on their mount type.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -72,6 +91,12 @@ public class NoLandingZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the internal state for players who exit.<br>
+	 * It specifically handles logic for players riding a {@code MountType.WYVERN}.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

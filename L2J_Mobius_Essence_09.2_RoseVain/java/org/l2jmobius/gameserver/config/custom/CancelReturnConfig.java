@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the cancel return related configurations.
+ * This class loads all configuration settings related to the {@code cancelReturn} system.<br>
+ * It provides a centralized way to manage these custom game rules.
  * @author Naker
  */
 public class CancelReturnConfig
@@ -38,6 +39,11 @@ public class CancelReturnConfig
 	public static boolean CANCEL_RETURN_PLAYER_OLYS;
 	public static int TIME_TO_RETURN;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates the static fields in {@code CancelReturnConfig}.<br>
+	 * It reads values for monsters, players, and time limits.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CANCEL_RETURN_CONFIG_FILE);

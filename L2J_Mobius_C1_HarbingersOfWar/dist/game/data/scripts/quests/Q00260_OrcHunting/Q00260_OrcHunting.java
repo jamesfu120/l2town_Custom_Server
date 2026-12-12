@@ -20,17 +20,17 @@
  */
 package quests.Q00260_OrcHunting;
 
-import org.l2jmobius.commons.util.Rnd;
-import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * Orc Hunting (260)
+ * @author Mobius
+ */
 public class Q00260_OrcHunting extends Quest
 {
 	// NPC
@@ -48,9 +48,8 @@ public class Q00260_OrcHunting extends Quest
 	private static final int ORC_AMULET = 1114;
 	private static final int ORC_NECKLACE = 1115;
 	
-	// Newbie Items
-	// private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
-	// private static final int SOULSHOT_FOR_BEGINNERS = 5789;
+	// Misc
+	private static final int MIN_LEVEL = 6;
 	
 	public Q00260_OrcHunting()
 	{
@@ -64,97 +63,79 @@ public class Q00260_OrcHunting extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("30221-03.htm"))
+		switch (event)
 		{
-			st.startQuest();
+			case "30221-07.htm":
+			{
+				return event;
+			}
+			case "30221-03.htm":
+			{
+				if (!qs.isCreated() || (player.getRace() != Race.ELF) || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				qs.startQuest();
+				return event;
+			}
+			case "30221-06.htm":
+			{
+				if (!qs.isStarted())
+				{
+					return null;
+				}
+				
+				qs.exitQuest(true, true);
+				return event;
+			}
+			default:
+			{
+				return null;
+			}
 		}
-		else if (event.equals("30221-06.htm"))
-		{
-			st.exitQuest(true, true);
-		}
-		
-		return htmltext;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		
-		switch (st.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (player.getRace() != Race.ELF)
 			{
-				if (player.getRace() != Race.ELF)
-				{
-					htmltext = "30221-00.htm";
-				}
-				else if (player.getLevel() < 6)
-				{
-					htmltext = "30221-01.htm";
-				}
-				else
-				{
-					htmltext = "30221-02.htm";
-				}
-				break;
+				htmltext = "30221-00.htm";
 			}
-			case State.STARTED:
+			else if (player.getLevel() < MIN_LEVEL)
 			{
-				final int amulet = getQuestItemsCount(player, ORC_AMULET);
-				final int necklace = getQuestItemsCount(player, ORC_NECKLACE);
-				
-				if ((amulet == 0) && (necklace == 0))
-				{
-					htmltext = "30221-04.htm";
-				}
-				else
-				{
-					htmltext = "30221-05.htm";
-					
-					int reward = (amulet * 12) + (necklace * 30);
-					if (!GeneralConfig.ALT_VILLAGES_REPEATABLE_QUEST_REWARD && ((amulet + necklace) >= 10))
-					{
-						reward += 1000;
-					}
-					
-					takeItems(player, ORC_AMULET, -1);
-					takeItems(player, ORC_NECKLACE, -1);
-					giveAdena(player, reward, true);
-					
-					// Give newbie reward if player is eligible.
-					if (player.isNewbie() && (st.getInt("Reward") == 0))
-					{
-						int newPlayerRewardsReceived = player.getVariables().getInt(PlayerVariables.NEWBIE_SHOTS_RECEIVED, 0);
-						if (newPlayerRewardsReceived < 1)
-						{
-							st.showQuestionMark(26);
-							st.set("Reward", "1");
-							
-							if (player.isMageClass())
-							{
-								st.playTutorialVoice("tutorial_voice_027");
-								// giveItems(player, SPIRITSHOT_FOR_BEGINNERS, 3000);
-								player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-							}
-							else
-							{
-								st.playTutorialVoice("tutorial_voice_026");
-								// giveItems(player, SOULSHOT_FOR_BEGINNERS, 6000);
-								player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-							}
-						}
-					}
-				}
-				break;
+				htmltext = "30221-01.htm";
+			}
+			else
+			{
+				htmltext = "30221-02.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			final int amulets = getQuestItemsCount(player, ORC_AMULET);
+			final int necklaces = getQuestItemsCount(player, ORC_NECKLACE);
+			if ((amulets + necklaces) == 0)
+			{
+				htmltext = "30221-04.htm";
+			}
+			else
+			{
+				htmltext = "30221-05.htm";
+				takeItems(player, ORC_AMULET, -1);
+				takeItems(player, ORC_NECKLACE, -1);
+				giveAdena(player, (8 * amulets) + (15 * necklaces), true);
 			}
 		}
 		
@@ -162,10 +143,10 @@ public class Q00260_OrcHunting extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || (getRandom(10) <= 4))
 		{
 			return;
 		}
@@ -173,25 +154,23 @@ public class Q00260_OrcHunting extends Quest
 		switch (npc.getId())
 		{
 			case KABOO_ORC:
-			case KABOO_ORC_GRUNT:
 			case KABOO_ORC_ARCHER:
+			case KABOO_ORC_GRUNT:
 			{
-				if (Rnd.get(10) < 5)
-				{
-					giveItems(player, ORC_AMULET, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
+				giveItems(killer, ORC_AMULET, 1);
+				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				break;
 			}
 			case KABOO_ORC_FIGHTER:
 			case KABOO_ORC_FIGHTER_LEADER:
 			case KABOO_ORC_FIGHTER_LIEUTENANT:
 			{
-				if (Rnd.get(10) < 5)
-				{
-					giveItems(player, ORC_NECKLACE, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
+				giveItems(killer, ORC_NECKLACE, 1);
+				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

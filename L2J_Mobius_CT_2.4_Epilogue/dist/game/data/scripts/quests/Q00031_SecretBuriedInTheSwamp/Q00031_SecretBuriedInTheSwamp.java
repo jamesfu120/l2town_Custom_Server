@@ -31,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Secret Buried in the Swamp (31)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00031_SecretBuriedInTheSwamp extends Quest
 {
@@ -107,7 +107,8 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 			case "31663-02.html":
 			case "31664-02.html":
 			{
-				if (MONUMENTS.contains(npc.getId()) && qs.isCond(MONUMENTS.indexOf(npc.getId()) + 3))
+				final int npcId = npc.getId();
+				if (MONUMENTS.contains(npcId) && qs.isCond(MONUMENTS.indexOf(npcId) + 3))
 				{
 					qs.setCond(qs.getCond() + 1, true);
 					htmltext = event;
@@ -186,18 +187,13 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 			}
 			case CORPSE_OF_DWARF:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(1))
 				{
-					case 1:
-					{
-						htmltext = "31665-01.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "31665-03.html";
-						break;
-					}
+					htmltext = "31665-01.html";
+				}
+				else if (qs.isCond(2))
+				{
+					htmltext = "31665-03.html";
 				}
 				break;
 			}
@@ -206,14 +202,15 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 			case FORGOTTEN_MONUMENT_3:
 			case FORGOTTEN_MONUMENT_4:
 			{
-				final int loc = MONUMENTS.indexOf(npc.getId()) + 3;
+				final int npcId = npc.getId();
+				final int loc = MONUMENTS.indexOf(npcId) + 3;
 				if (qs.isCond(loc))
 				{
-					htmltext = npc.getId() + "-01.html";
+					htmltext = npcId + "-01.html";
 				}
 				else if (qs.isCond(loc + 1))
 				{
-					htmltext = npc.getId() + "-03.html";
+					htmltext = npcId + "-03.html";
 				}
 				break;
 			}

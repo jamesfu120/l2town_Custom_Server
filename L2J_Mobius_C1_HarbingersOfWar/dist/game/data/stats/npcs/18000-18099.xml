@@ -170,7 +170,7 @@
 		<acquire sp="1" exp="240" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1372.185684" hpRegen="5.5" mp="720" mpRegen="2.1" />
-			<attack physical="290" magical="198" random="10" critical="8" accuracy="0" attackSpeed="257" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="290" magical="198" random="10" critical="8" accuracy="0" attackSpeed="257" reuseDelay="1500" type="BOW" range="50" distance="10" width="0" />
 			<defence physical="195" magical="143" />
 			<speed>
 				<walk ground="78" />

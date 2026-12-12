@@ -717,7 +717,8 @@
 		<effectPoint>532</effectPoint>
 		<hitTime>500</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -745,7 +746,8 @@
 		<effectPoint>532</effectPoint>
 		<hitTime>500</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>

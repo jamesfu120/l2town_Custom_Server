@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to request permission to join a specific party room.<br>
+ * It allows the server to handle requests for entering private or group areas.
  * @author Mobius
  */
 public class ExAskJoinPartyRoom extends ServerPacket
@@ -33,6 +35,11 @@ public class ExAskJoinPartyRoom extends ServerPacket
 	private final String _charName;
 	private final String _roomName;
 	
+	/**
+	 * Creates a new {@code ExAskJoinPartyRoom} packet for a specific player.<br>
+	 * This method retrieves the character name and room title from the provided {@code Player}.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public ExAskJoinPartyRoom(Player player)
 	{
 		_charName = player.getName();

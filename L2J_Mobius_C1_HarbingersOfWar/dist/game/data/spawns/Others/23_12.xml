@@ -1,6 +1,513 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="t23_12_001">
+		<territories>
+			<territory name="t23_12_001" minZ="-604" maxZ="-404">
+				<node x="108520" y="-173936" />
+				<node x="109876" y="-173636" />
+				<node x="109132" y="-172528" />
+				<node x="108020" y="-172224" />
+			</territory>
+		</territories>
+		<npc id="18003" count="10" respawnTime="15sec" /> <!-- Bearded Keltir -->
+	</spawn>
+	<spawn name="t23_12_002">
+		<territories>
+			<territory name="t23_12_002" minZ="-592" maxZ="-392">
+				<node x="107460" y="-174188" />
+				<node x="108416" y="-173672" />
+				<node x="108144" y="-172728" />
+				<node x="107124" y="-172800" />
+			</territory>
+		</territories>
+		<npc id="18003" count="10" respawnTime="15sec" /> <!-- Bearded Keltir -->
+	</spawn>
+	<spawn name="t23_12_003">
+		<territories>
+			<territory name="t23_12_003" minZ="-592" maxZ="-342">
+				<node x="108624" y="-176004" />
+				<node x="109472" y="-175020" />
+				<node x="108740" y="-174364" />
+				<node x="107996" y="-174704" />
+			</territory>
+		</territories>
+		<npc id="18003" count="10" respawnTime="15sec" /> <!-- Bearded Keltir -->
+	</spawn>
+	<spawn name="t23_12_004">
+		<territories>
+			<territory name="t23_12_004" minZ="-592" maxZ="-392">
+				<node x="109436" y="-174996" />
+				<node x="110296" y="-174132" />
+				<node x="109976" y="-173776" />
+				<node x="108816" y="-173880" />
+				<node x="108716" y="-174348" />
+			</territory>
+		</territories>
+		<npc id="18003" count="10" respawnTime="15sec" /> <!-- Bearded Keltir -->
+	</spawn>
+	<spawn name="t23_12_005">
+		<territories>
+			<territory name="t23_12_005" minZ="-760" maxZ="-510">
+				<node x="113136" y="-174872" />
+				<node x="113752" y="-174864" />
+				<node x="113716" y="-173764" />
+				<node x="112884" y="-174168" />
+			</territory>
+		</territories>
+		<npc id="20334" count="2" respawnTime="15sec" /> <!-- Gremlin Scavenger -->
+		<npc id="20533" count="2" respawnTime="15sec" /> <!-- Longtail Keltir -->
+	</spawn>
+	<spawn name="t23_12_006">
+		<territories>
+			<territory name="t23_12_006" minZ="-796" maxZ="-446">
+				<node x="114228" y="-173824" />
+				<node x="116176" y="-172672" />
+				<node x="115996" y="-171612" />
+				<node x="114736" y="-172100" />
+			</territory>
+		</territories>
+		<npc id="20539" count="2" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_007">
+		<territories>
+			<territory name="t23_12_007" minZ="-636" maxZ="264">
+				<node x="114348" y="-172128" />
+				<node x="115896" y="-171724" />
+				<node x="115488" y="-170996" />
+				<node x="114512" y="-170600" />
+				<node x="113160" y="-170996" />
+			</territory>
+		</territories>
+		<npc id="20539" count="3" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_008">
+		<territories>
+			<territory name="t23_12_008" minZ="-1104" maxZ="-504">
+				<node x="115048" y="-176036" />
+				<node x="116756" y="-176844" />
+				<node x="117776" y="-176160" />
+				<node x="117588" y="-174132" />
+				<node x="116128" y="-172644" />
+				<node x="114396" y="-173924" />
+				<node x="114400" y="-175000" />
+			</territory>
+		</territories>
+		<npc id="20334" count="6" respawnTime="15sec" /> <!-- Gremlin Scavenger -->
+		<npc id="20533" count="6" respawnTime="15sec" /> <!-- Longtail Keltir -->
+		<npc id="20539" count="6" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+	</spawn>
+	<spawn name="t23_12_009">
+		<territories>
+			<territory name="t23_12_009" minZ="-744" maxZ="156">
+				<node x="117756" y="-174356" />
+				<node x="119368" y="-173524" />
+				<node x="119644" y="-173040" />
+				<node x="118164" y="-171952" />
+				<node x="116276" y="-172636" />
+			</territory>
+		</territories>
+		<npc id="20539" count="5" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+		<npc id="20317" count="5" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_010">
+		<territories>
+			<territory name="t23_12_010" minZ="-2764" maxZ="-1664">
+				<node x="118884" y="-181248" />
+				<node x="120124" y="-180956" />
+				<node x="120664" y="-180248" />
+				<node x="118684" y="-179476" />
+				<node x="118324" y="-179912" />
+			</territory>
+		</territories>
+		<npc id="20334" count="2" respawnTime="15sec" /> <!-- Gremlin Scavenger -->
+		<npc id="20533" count="2" respawnTime="15sec" /> <!-- Longtail Keltir -->
+		<npc id="20539" count="2" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+	</spawn>
+	<spawn name="t23_12_011">
+		<territories>
+			<territory name="t23_12_011" minZ="-2056" maxZ="-1656">
+				<node x="120668" y="-182308" />
+				<node x="122420" y="-181108" />
+				<node x="121768" y="-180468" />
+				<node x="120496" y="-181180" />
+			</territory>
+		</territories>
+		<npc id="20539" count="4" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+		<npc id="20317" count="4" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_dg_012">
+		<territories>
+			<territory name="t23_12_dg_012" minZ="-3376" maxZ="-2526">
+				<node x="118472" y="-186484" />
+				<node x="120324" y="-187960" />
+				<node x="119964" y="-183224" />
+				<node x="118260" y="-183460" />
+				<node x="118084" y="-185216" />
+			</territory>
+		</territories>
+		<npc id="20539" count="7" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+		<npc id="20317" count="8" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_013">
+		<territories>
+			<territory name="t23_12_013" minZ="-2800" maxZ="-1800">
+				<node x="117100" y="-186968" />
+				<node x="118488" y="-187264" />
+				<node x="117324" y="-185896" />
+				<node x="116760" y="-185948" />
+			</territory>
+		</territories>
+		<npc id="20334" count="1" respawnTime="15sec" /> <!-- Gremlin Scavenger -->
+		<npc id="20533" count="1" respawnTime="15sec" /> <!-- Longtail Keltir -->
+		<npc id="20539" count="2" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+	</spawn>
+	<spawn name="t23_12_014">
+		<territories>
+			<territory name="t23_12_014" minZ="-3428" maxZ="-2778">
+				<node x="118484" y="-188576" />
+				<node x="119796" y="-189708" />
+				<node x="120292" y="-187720" />
+				<node x="119076" y="-187444" />
+			</territory>
+		</territories>
+		<npc id="20539" count="2" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+		<npc id="20317" count="3" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_015">
+		<territories>
+			<territory name="t23_12_015" minZ="-2968" maxZ="-2518">
+				<node x="117624" y="-188676" />
+				<node x="118284" y="-188428" />
+				<node x="118904" y="-187656" />
+				<node x="118344" y="-187168" />
+			</territory>
+		</territories>
+		<npc id="20539" count="3" respawnTime="15sec" /> <!-- Elder Longtail Keltir -->
+	</spawn>
+	<spawn name="t23_12_016">
+		<territories>
+			<territory name="t23_12_016" minZ="-2856" maxZ="-2456">
+				<node x="117720" y="-191860" />
+				<node x="118152" y="-192012" />
+				<node x="119196" y="-190264" />
+				<node x="118496" y="-190652" />
+			</territory>
+		</territories>
+		<npc id="20317" count="3" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_017">
+		<territories>
+			<territory name="t23_12_017" minZ="-3688" maxZ="-3088">
+				<node x="120112" y="-194584" />
+				<node x="122312" y="-194352" />
+				<node x="122452" y="-192904" />
+				<node x="119708" y="-190384" />
+				<node x="118644" y="-191828" />
+				<node x="117992" y="-193428" />
+			</territory>
+		</territories>
+		<npc id="20317" count="5" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="5" respawnTime="15sec" /> <!-- Goblin Snooper -->
+		<npc id="20318" count="5" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+	</spawn>
+	<spawn name="t23_12_018">
+		<territories>
+			<territory name="t23_12_018" minZ="-2368" maxZ="-1968">
+				<node x="115136" y="-192544" />
+				<node x="116252" y="-193076" />
+				<node x="117448" y="-193028" />
+				<node x="114936" y="-192180" />
+			</territory>
+		</territories>
+		<npc id="20317" count="3" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_019">
+		<territories>
+			<territory name="t23_12_019" minZ="-3668" maxZ="-3268">
+				<node x="117016" y="-196524" />
+				<node x="119816" y="-196484" />
+				<node x="119988" y="-195984" />
+				<node x="120016" y="-194640" />
+				<node x="117904" y="-193464" />
+				<node x="116952" y="-193900" />
+			</territory>
+		</territories>
+		<npc id="20317" count="4" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="4" respawnTime="15sec" /> <!-- Goblin Snooper -->
+		<npc id="20318" count="5" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+	</spawn>
+	<spawn name="t23_12_020">
+		<territories>
+			<territory name="t23_12_020" minZ="-3636" maxZ="-2986">
+				<node x="115768" y="-196512" />
+				<node x="116928" y="-196436" />
+				<node x="116880" y="-193868" />
+				<node x="115556" y="-193556" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="2" respawnTime="15sec" /> <!-- Goblin Snooper -->
+		<npc id="20318" count="2" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+	</spawn>
+	<spawn name="t23_12_021">
+		<territories>
+			<territory name="t23_12_021" minZ="-2500" maxZ="-2100">
+				<node x="113728" y="-196500" />
+				<node x="114168" y="-196456" />
+				<node x="114868" y="-194688" />
+				<node x="114300" y="-194704" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_022">
+		<territories>
+			<territory name="t23_12_022" minZ="-3708" maxZ="-3458">
+				<node x="120476" y="-196556" />
+				<node x="122936" y="-196512" />
+				<node x="122528" y="-195016" />
+				<node x="121492" y="-194560" />
+				<node x="120828" y="-194772" />
+				<node x="120416" y="-195188" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="3" respawnTime="15sec" /> <!-- Goblin Snooper -->
+		<npc id="20318" count="3" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+	</spawn>
+	<spawn name="t23_12_023">
+		<territories>
+			<territory name="t23_12_023" minZ="-3236" maxZ="-2586">
+				<node x="122076" y="-188252" />
+				<node x="122664" y="-188052" />
+				<node x="123000" y="-187280" />
+				<node x="122928" y="-186432" />
+				<node x="121972" y="-186252" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="2" respawnTime="15sec" /> <!-- Goblin Snooper -->
+	</spawn>
+	<spawn name="t23_12_024">
+		<territories>
+			<territory name="t23_12_024" minZ="-3588" maxZ="-2738">
+				<node x="122524" y="-191120" />
+				<node x="123412" y="-190796" />
+				<node x="123872" y="-190320" />
+				<node x="123672" y="-189592" />
+				<node x="121232" y="-189404" />
+				<node x="121464" y="-190364" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="3" respawnTime="15sec" /> <!-- Goblin Snooper -->
+	</spawn>
+	<spawn name="t23_12_025">
+		<territories>
+			<territory name="t23_12_025" minZ="-3604" maxZ="-2754">
+				<node x="123948" y="-194364" />
+				<node x="125348" y="-194292" />
+				<node x="125428" y="-193352" />
+				<node x="124092" y="-191996" />
+				<node x="123740" y="-192400" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="3" respawnTime="15sec" /> <!-- Goblin Snooper -->
+	</spawn>
+	<spawn name="t23_12_026">
+		<territories>
+			<territory name="t23_12_026" minZ="-3672" maxZ="-3272">
+				<node x="124756" y="-196548" />
+				<node x="126160" y="-196568" />
+				<node x="126012" y="-195848" />
+				<node x="125452" y="-195356" />
+				<node x="123988" y="-195420" />
+			</territory>
+		</territories>
+		<npc id="20446" count="2" respawnTime="15sec" /> <!-- Utuku Orc -->
+		<npc id="20448" count="2" respawnTime="15sec" /> <!-- Utuku Orc Grunt -->
+	</spawn>
+	<spawn name="t23_12_027">
+		<territories>
+			<territory name="t23_12_027" minZ="-3656" maxZ="-3256">
+				<node x="127204" y="-196508" />
+				<node x="130792" y="-196468" />
+				<node x="130804" y="-193928" />
+				<node x="128092" y="-193376" />
+				<node x="126812" y="-194924" />
+			</territory>
+		</territories>
+		<npc id="20318" count="6" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+		<npc id="20448" count="7" respawnTime="15sec" /> <!-- Utuku Orc Grunt -->
+		<npc id="20322" count="7" respawnTime="15sec" /> <!-- Goblin Brigand -->
+	</spawn>
+	<spawn name="t23_12_028">
+		<territories>
+			<territory name="t23_12_028" minZ="-3452" maxZ="-2852">
+				<node x="125416" y="-194164" />
+				<node x="126752" y="-194856" />
+				<node x="128036" y="-193360" />
+				<node x="126860" y="-192676" />
+				<node x="125428" y="-193556" />
+			</territory>
+		</territories>
+		<npc id="20318" count="2" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+		<npc id="20448" count="2" respawnTime="15sec" /> <!-- Utuku Orc Grunt -->
+		<npc id="20322" count="2" respawnTime="15sec" /> <!-- Goblin Brigand -->
+	</spawn>
+	<spawn name="t23_12_029">
+		<territories>
+			<territory name="t23_12_029" minZ="-3552" maxZ="-3152">
+				<node x="128048" y="-193280" />
+				<node x="130808" y="-193816" />
+				<node x="130808" y="-190528" />
+				<node x="128104" y="-190396" />
+				<node x="126980" y="-192544" />
+			</territory>
+		</territories>
+		<npc id="20318" count="6" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+		<npc id="20448" count="6" respawnTime="15sec" /> <!-- Utuku Orc Grunt -->
+		<npc id="20322" count="7" respawnTime="15sec" /> <!-- Goblin Brigand -->
+	</spawn>
+	<spawn name="t23_12_030">
+		<territories>
+			<territory name="t23_12_030" minZ="-3456" maxZ="-2856">
+				<node x="128080" y="-190324" />
+				<node x="130732" y="-190440" />
+				<node x="130716" y="-187988" />
+				<node x="128852" y="-186272" />
+				<node x="126800" y="-188820" />
+			</territory>
+		</territories>
+		<npc id="20318" count="4" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+		<npc id="20448" count="5" respawnTime="15sec" /> <!-- Utuku Orc Grunt -->
+		<npc id="20322" count="5" respawnTime="15sec" /> <!-- Goblin Brigand -->
+	</spawn>
+	<spawn name="t23_12_031">
+		<territories>
+			<territory name="t23_12_031" minZ="-3188" maxZ="-2538">
+				<node x="127628" y="-187628" />
+				<node x="128824" y="-186212" />
+				<node x="128672" y="-183776" />
+				<node x="126928" y="-184652" />
+				<node x="126732" y="-186352" />
+			</territory>
+		</territories>
+		<npc id="20318" count="3" respawnTime="15sec" /> <!-- Black Timber Wolf -->
+		<npc id="20448" count="3" respawnTime="15sec" /> <!-- Utuku Orc Grunt -->
+		<npc id="20322" count="4" respawnTime="15sec" /> <!-- Goblin Brigand -->
+	</spawn>
+	<spawn name="t23_12_032">
+		<territories>
+			<territory name="t23_12_032" minZ="-3396" maxZ="-3096">
+				<node x="128888" y="-181136" />
+				<node x="130860" y="-181408" />
+				<node x="130836" y="-178884" />
+				<node x="129788" y="-178732" />
+				<node x="128860" y="-179528" />
+			</territory>
+		</territories>
+		<npc id="20448" count="4" respawnTime="15sec" /> <!-- Utuku Orc Grunt -->
+		<npc id="20322" count="4" respawnTime="15sec" /> <!-- Goblin Brigand -->
+	</spawn>
+	<spawn name="t23_12_033">
+		<territories>
+			<territory name="t23_12_033" minZ="-3408" maxZ="-3008">
+				<node x="130472" y="-184444" />
+				<node x="130876" y="-185784" />
+				<node x="130852" y="-181472" />
+				<node x="129924" y="-181304" />
+			</territory>
+		</territories>
+		<npc id="20448" count="2" respawnTime="15sec" /> <!-- Utuku Orc Grunt -->
+		<npc id="20322" count="1" respawnTime="15sec" /> <!-- Goblin Brigand -->
+	</spawn>
+	<spawn name="t23_12_034">
+		<territories>
+			<territory name="t23_12_034" minZ="-1636" maxZ="-1036">
+				<node x="124844" y="-180344" />
+				<node x="125268" y="-179892" />
+				<node x="124992" y="-178848" />
+				<node x="123868" y="-178720" />
+				<node x="124232" y="-179684" />
+			</territory>
+		</territories>
+		<npc id="20317" count="3" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_035">
+		<territories>
+			<territory name="t23_12_035" minZ="-1432" maxZ="-1032">
+				<node x="123848" y="-178696" />
+				<node x="125380" y="-178120" />
+				<node x="125916" y="-177116" />
+				<node x="125048" y="-175916" />
+				<node x="123752" y="-176940" />
+			</territory>
+		</territories>
+		<npc id="20317" count="3" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="3" respawnTime="15sec" /> <!-- Goblin Snooper -->
+	</spawn>
+	<spawn name="t23_12_036">
+		<territories>
+			<territory name="t23_12_036" minZ="-1376" maxZ="-976">
+				<node x="125924" y="-177200" />
+				<node x="127684" y="-176536" />
+				<node x="125936" y="-174052" />
+				<node x="124424" y="-174700" />
+			</territory>
+		</territories>
+		<npc id="20317" count="4" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="4" respawnTime="15sec" /> <!-- Goblin Snooper -->
+	</spawn>
+	<spawn name="t23_12_037">
+		<territories>
+			<territory name="t23_12_037" minZ="-1960" maxZ="-1560">
+				<node x="124740" y="-181792" />
+				<node x="126312" y="-180504" />
+				<node x="126280" y="-179820" />
+				<node x="124956" y="-180556" />
+			</territory>
+		</territories>
+		<npc id="20317" count="3" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_038">
+		<territories>
+			<territory name="t23_12_038" minZ="-1960" maxZ="-1760">
+				<node x="126604" y="-179992" />
+				<node x="127444" y="-179916" />
+				<node x="127772" y="-179660" />
+				<node x="127584" y="-178992" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_039">
+		<territories>
+			<territory name="t23_12_039" minZ="-2856" maxZ="-2256">
+				<node x="129888" y="-177292" />
+				<node x="130860" y="-177748" />
+				<node x="130860" y="-176248" />
+				<node x="130556" y="-176324" />
+			</territory>
+		</territories>
+		<npc id="20317" count="1" respawnTime="15sec" /> <!-- Black Wolf -->
+	</spawn>
+	<spawn name="t23_12_040">
+		<territories>
+			<territory name="t23_12_040" minZ="-2108" maxZ="-1458">
+				<node x="130224" y="-174636" />
+				<node x="130860" y="-175372" />
+				<node x="130904" y="-173480" />
+				<node x="129992" y="-173836" />
+			</territory>
+		</territories>
+		<npc id="20317" count="1" respawnTime="15sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="1" respawnTime="15sec" /> <!-- Goblin Snooper -->
+	</spawn>
 	<spawn name="23_12">
-		<npc id="30670" x="125832" y="-180002" z="-1773" heading="57344" respawnDelay="60" /> <!-- Nyakuri -->
+		<npc id="30670" x="125832" y="-180002" z="-1773" heading="57344" respawnTime="60sec" /> <!-- Nyakuri -->
 	</spawn>
 </list>

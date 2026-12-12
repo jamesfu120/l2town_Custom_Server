@@ -23,35 +23,65 @@ package org.l2jmobius.gameserver.entity.itemcontainer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
 
+/**
+ * Represents a player's personal warehouse storage system.<br>
+ * This class handles the management of items stored within a {@code Player} account.<br>
+ * It extends the base functionality provided by {@code Warehouse}.
+ */
 public class PlayerWarehouse extends Warehouse
 {
-	// private static final Logger LOGGER = Logger.getLogger(PcWarehouse.class.getName());
-	
 	private final Player _owner;
 	
+	/**
+	 * Creates a new {@code PlayerWarehouse} instance.<br>
+	 * This constructor assigns the warehouse to a specific player.
+	 * @param owner The {@code Player} who owns this warehouse.
+	 */
 	public PlayerWarehouse(Player owner)
 	{
 		_owner = owner;
 	}
 	
+	/**
+	 * Returns the name of this warehouse.<br>
+	 * The returned value is always {@code Warehouse}.
+	 * @return The name of the warehouse as a {@code String}.
+	 */
 	@Override
 	public String getName()
 	{
 		return "Warehouse";
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who owns this warehouse.<br>
+	 * This method returns the owner assigned during initialization.
+	 * @return the {@code Player} object that owns this warehouse
+	 */
 	@Override
 	public Player getOwner()
 	{
 		return _owner;
 	}
 	
+	/**
+	 * Returns the default location for this warehouse.<br>
+	 * This method always returns {@code ItemLocation.WAREHOUSE}.
+	 * @return the base {@code ItemLocation} of the warehouse.
+	 */
 	@Override
 	public ItemLocation getBaseLocation()
 	{
 		return ItemLocation.WAREHOUSE;
 	}
 	
+	/**
+	 * Checks if adding more items will exceed the warehouse limit.<br>
+	 * This method calculates the total size of current and new items.<br>
+	 * It compares that sum against the owner's maximum capacity.
+	 * @param slots The number of additional slots to add.
+	 * @return {@code true} if the new total is within the limit, {@code false} otherwise.
+	 */
 	@Override
 	public boolean validateCapacity(long slots)
 	{

@@ -25,25 +25,32 @@ import java.util.List;
 import java.util.Map.Entry;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.managers.BattleWithBalokManager;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the ranking of players participating in a Balrog War to the client.<br>
+ * It contains the list of participants and their respective scores.
  * @author Mobius
  */
 public class BalrogWarShowRanking extends ServerPacket
 {
 	private final List<RankHolder> _ranking = new ArrayList<>();
 	
+	/**
+	 * Initializes the ranking data for the Balrog War.<br>
+	 * This constructor fetches the top 150 players from {@code BattleWithBalokManager}.<br>
+	 * It populates the internal list with player names and their respective scores.
+	 */
 	public BalrogWarShowRanking()
 	{
 		int rank = 1;
 		for (Entry<Integer, Integer> entry : BattleWithBalokManager.getInstance().getTopPlayers(150).entrySet())
 		{
-			_ranking.add(new RankHolder(rank++, CharInfoTable.getInstance().getNameById(entry.getKey()), entry.getValue()));
+			_ranking.add(new RankHolder(rank++, PlayerInfoTable.getInstance().getNameById(entry.getKey()), entry.getValue()));
 		}
 	}
 	

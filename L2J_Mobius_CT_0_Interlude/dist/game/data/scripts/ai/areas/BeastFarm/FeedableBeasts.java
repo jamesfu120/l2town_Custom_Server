@@ -20,6 +20,7 @@
  */
 package ai.areas.BeastFarm;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,7 +42,8 @@ import quests.Q00020_BringUpWithLove.Q00020_BringUpWithLove;
 import quests.Q00655_AGrandPlanForTamingWildBeasts.Q00655_AGrandPlanForTamingWildBeasts;
 
 /**
- * Growth-capable mobs: Polymorphing upon successful feeding.
+ * This class handles the logic for growth-capable mobs in the Beast Farm area.<br>
+ * It manages the process of polymorphing these mobs upon a successful feeding action.
  * @author Fulminus, Mobius
  */
 public class FeedableBeasts extends Script
@@ -54,7 +56,8 @@ public class FeedableBeasts extends Script
 	// @formatter:off
 	private static final int[] TAMED_BEASTS =
 	{
-		16013, 16014, 16015, 16016, 16017, 16018
+		16013, 16014, 16015, 16016, 16017, 16018, // Alpen Buffalo, Cougar and Kookaburra
+		16020, 16022, 16024 // Tiny Baby Buffalo, Cougar and Kookaburra
 	};
 	
 	private static final int[] FEEDABLE_BEASTS =
@@ -62,7 +65,8 @@ public class FeedableBeasts extends Script
 		21451, 21452, 21453, 21454, 21455, 21456, 21457, 21458, 21459, 21460, 21461, 21462, 21463, 21464, 21465, 21466, 21467, 21468, 21469, // Alpen Kookaburra
 		21470, 21471, 21472, 21473, 21474, 21475, 21476, 21477, 21478, 21479, 21480, 21481, 21482, 21483, 21484, 21485, 21486, 21487, 21488, // Alpen Buffalo
 		21489, 21490, 21491, 21492, 21493, 21494, 21495, 21496, 21497, 21498, 21499, 21500, 21501, 21502, 21503, 21504, 21505, 21506, 21507, // Alpen Cougar
-		21824, 21825, 21826, 21827, 21828, 21829 // Alpen Kookaburra, Buffalo, Cougar
+		21824, 21825, 21826, 21827, 21828, 21829, // Alpen Kookaburra, Buffalo, Cougar
+		16019, 16021, 16023 // Tiny Baby Buffalo, Cougar and Kookaburra
 	};
 	// @formatter:on
 	
@@ -79,32 +83,11 @@ public class FeedableBeasts extends Script
 	
 	private static final String[][] TEXT =
 	{
-		{
-			"What did you just do to me?",
-			"You want to tame me, huh?",
-			"Do not give me this. Perhaps you will be in danger.",
-			"Bah bah. What is this unpalatable thing?",
-			"My belly has been complaining. This hit the spot.",
-			"What is this? Can I eat it?",
-			"You don't need to worry about me.",
-			"Delicious food, thanks.",
-			"I am starting to like you!",
-			"Gulp!"
-		},
-		{
-			"I do not think you have given up on the idea of taming me.",
-			"That is just food to me. Perhaps I can eat your hand too.",
-			"Will eating this make me fat? Ha ha.",
-			"Why do you always feed me?",
-			"Do not trust me. I may betray you."
-		},
-		{
-			"Destroy!",
-			"Look what you have done!",
-			"Strange feeling...! Evil intentions grow in my heart...!",
-			"It is happening!",
-			"This is sad...Good is sad...!"
-		}
+		// @formatter:off
+		{ "Whatdidyoujustdotome?", "Youwanttotameme, huh?", "Donotgivemethis.Perhapsyouwillbeindanger.", "Bahbah.Whatisthisunpalatablething?", "Mybellyhasbeencomplaining.Thishitthespot.", "Whatisthis?CanIeatit?", "Youdon'tneedtoworryaboutme.", "Deliciousfood, thanks.", "Iamstartingtolikeyou!", "Gulp!" },
+		{ "Idonotthinkyouhavegivenupontheideaoftamingme.", "Thatisjustfoodtome.PerhapsIcaneatyourhandtoo.", "Willeatingthismakemefat?Haha.", "Whydoyoualwaysfeedme?", "Donottrustme.Imaybetrayyou." },
+		{ "Destroy!", "Lookwhatyouhavedone!", "Strangefeeling...!Evilintentionsgrowinmyheart...!", "Itishappening!", "Thisissad...Goodissad...!" }
+		// @formatter:on
 	};
 	
 	private static final String[] SPAWN_CHATS =
@@ -161,6 +144,11 @@ public class FeedableBeasts extends Script
 		}
 	}
 	
+	/**
+	 * Private constructor for the {@code FeedableBeasts} class.<br>
+	 * This constructor initializes the growth data for various monsters.<br>
+	 * It registers specific mobs and their required food types into the system.
+	 */
 	private FeedableBeasts()
 	{
 		addKillId(FEEDABLE_BEASTS);
@@ -333,8 +321,70 @@ public class FeedableBeasts extends Script
 		temp.addMobs(CRYSTAL_SPICE, Cougar_2_2);
 		GROWTH_CAPABLE_MONSTERS.put(21503, temp);
 		GROWTH_CAPABLE_MONSTERS.put(21505, temp);
+		
+		// Tiny Baby Buffalo, Cougar and Kookaburra
+		// @formatter:off
+		final int[][] Tiny_Buffalo = {{ 16019, 16019 }, { 16020, 16020 }};
+		final int[][] Tiny_Cougar = {{ 16021, 16021 }, { 16022, 16022 }};
+		final int[][] Tiny_Kookaburra = {{ 16023, 16023 }, { 16024, 16024 }};
+		// @formatter:on
+		temp = new GrowthCapableMob(2, 100);
+		temp.addMobs(GOLDEN_SPICE, Tiny_Buffalo);
+		GROWTH_CAPABLE_MONSTERS.put(16019, temp);
+		temp = new GrowthCapableMob(2, 100);
+		temp.addMobs(GOLDEN_SPICE, Tiny_Cougar);
+		GROWTH_CAPABLE_MONSTERS.put(16021, temp);
+		temp = new GrowthCapableMob(2, 100);
+		temp.addMobs(GOLDEN_SPICE, Tiny_Kookaburra);
+		GROWTH_CAPABLE_MONSTERS.put(16023, temp);
 	}
 	
+	/**
+	 * Handles specific events for feedable beasts.<br>
+	 * This method processes the polymorph transformation of a Mad Cow.<br>
+	 * It removes old data and spawns the new entity when triggered.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} who triggered the action.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("polymorph Mad Cow") && (npc != null) && (player != null) && MAD_COW_POLYMORPH.containsKey(npc.getId()))
+		{
+			// Remove the feed info from the previous mob.
+			final int objectId = npc.getObjectId();
+			final int playerObjectId = player.getObjectId();
+			if (FEED_INFO.getOrDefault(objectId, 0) == playerObjectId)
+			{
+				FEED_INFO.remove(objectId);
+			}
+			
+			// Despawn the mad cow.
+			npc.deleteMe();
+			
+			// Spawn the new mob.
+			final Attackable nextNpc = addSpawn(MAD_COW_POLYMORPH.get(npc.getId()), npc).asAttackable();
+			
+			// Register the player in the feedinfo for the mob that just spawned.
+			FEED_INFO.put(nextNpc.getObjectId(), playerObjectId);
+			
+			nextNpc.setRunning();
+			nextNpc.addDamageHate(player, 0, 99999);
+			nextNpc.getAI().setIntentionAttack(player);
+		}
+	}
+	
+	/**
+	 * Handles the evolution and spawning of the next {@code Npc} after feeding.<br>
+	 * It determines the new monster type based on growth levels and player class.<br>
+	 * The method deletes the current entity and creates a new one at the same location.<br>
+	 * It also manages quest rewards and tamed beast logic if applicable.
+	 * @param npc The current {@code Npc} being fed.
+	 * @param growthLevel The current level of growth for the monster.
+	 * @param player The {@code Player} who performed the feeding action.
+	 * @param food The type of food used to trigger the evolution.
+	 */
 	private void spawnNext(Npc npc, int growthLevel, Player player, int food)
 	{
 		if (npc.isScriptValue(1))
@@ -389,9 +439,11 @@ public class FeedableBeasts extends Script
 		}
 		
 		// Remove the feedinfo of the mob that got despawned, if any
-		if (FEED_INFO.getOrDefault(npc.getObjectId(), 0) == player.getObjectId())
+		final int objectId = npc.getObjectId();
+		final int playerObjectId = player.getObjectId();
+		if (FEED_INFO.getOrDefault(objectId, 0) == playerObjectId)
 		{
-			FEED_INFO.remove(npc.getObjectId());
+			FEED_INFO.remove(objectId);
 		}
 		
 		// Despawn the old mob
@@ -405,9 +457,10 @@ public class FeedableBeasts extends Script
 		// if this is finally a trained mob, then despawn any other trained mobs that the player might have and initialize the Tamed Beast.
 		if (ArrayUtil.contains(TAMED_BEASTS, nextNpcId))
 		{
-			if ((player.getTrainedBeasts() != null) && !player.getTrainedBeasts().isEmpty())
+			final Collection<TamedBeast> trainedBeasts = player.getTrainedBeasts();
+			if ((trainedBeasts != null) && !trainedBeasts.isEmpty())
 			{
-				for (TamedBeast oldTrained : player.getTrainedBeasts())
+				for (TamedBeast oldTrained : trainedBeasts)
 				{
 					oldTrained.deleteMe();
 				}
@@ -435,16 +488,15 @@ public class FeedableBeasts extends Script
 		}
 		else
 		{
-			// If not trained, the newly spawned mob will automatically be aggro against its feeder
-			// (what happened to "never bite the hand that feeds you" anyway?!)
+			// If not trained, the newly spawned mob will automatically become aggressive toward its feeder.
 			final Attackable nextNpc = addSpawn(nextNpcId, npc).asAttackable();
 			if (MAD_COW_POLYMORPH.containsKey(nextNpcId))
 			{
-				startQuestTimer("polymorph Mad Cow", 10000, nextNpc, player, false);
+				startScriptTimer("polymorph Mad Cow", 10000, nextNpc, player, false);
 			}
 			
 			// Register the player in the feedinfo for the mob that just spawned
-			FEED_INFO.put(nextNpc.getObjectId(), player.getObjectId());
+			FEED_INFO.put(nextNpc.getObjectId(), playerObjectId);
 			
 			nextNpc.setRunning();
 			nextNpc.addDamageHate(player, 0, 99999);
@@ -452,34 +504,16 @@ public class FeedableBeasts extends Script
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if (event.equalsIgnoreCase("polymorph Mad Cow") && (npc != null) && (player != null) && MAD_COW_POLYMORPH.containsKey(npc.getId()))
-		{
-			// remove the feed info from the previous mob
-			if (FEED_INFO.getOrDefault(npc.getObjectId(), 0) == player.getObjectId())
-			{
-				FEED_INFO.remove(npc.getObjectId());
-			}
-			
-			// despawn the mad cow
-			npc.deleteMe();
-			
-			// spawn the new mob
-			final Attackable nextNpc = addSpawn(MAD_COW_POLYMORPH.get(npc.getId()), npc).asAttackable();
-			
-			// register the player in the feedinfo for the mob that just spawned
-			FEED_INFO.put(nextNpc.getObjectId(), player.getObjectId());
-			
-			nextNpc.setRunning();
-			nextNpc.addDamageHate(player, 0, 99999);
-			nextNpc.getAI().setIntentionAttack(player);
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * Handles the logic when a player uses a specific skill on an NPC.<br>
+	 * This method checks if the NPC is a feedable beast and applies growth mechanics.<br>
+	 * It manages food consumption, social actions, and random growth chances.
+	 * @param npc The {@code Npc} being targeted by the skill.
+	 * @param caster The {@code Player} who performed the action.
+	 * @param skill The {@code Skill} used to interact with the NPC.
+	 * @param targets A {@code List} of {@code WorldObject} entities affected by the skill.
+	 * @param isSummon A {@code boolean} indicating if the skill was a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -509,8 +543,7 @@ public class FeedableBeasts extends Script
 			growthLevel = growthData.getGrowthLevel();
 		}
 		
-		// Prevent exploit which allows 2 players to simultaneously raise the same 0-growth beast
-		// If the mob is at 0th level (when it still listens to all feeders) lock it to the first feeder!
+		// Prevent an exploit where two players simultaneously raise the same zero-growth beast by locking it to the first feeder when the mob is at level zero.
 		if ((growthLevel == 0) && FEED_INFO.containsKey(objectId))
 		{
 			return;
@@ -544,7 +577,8 @@ public class FeedableBeasts extends Script
 			// Rare random talk...
 			if (getRandom(20) == 0)
 			{
-				npc.broadcastSay(ChatType.GENERAL, TEXT[growthLevel][getRandom(TEXT[growthLevel].length)]);
+				final String[] growthLevelText = TEXT[growthLevel];
+				npc.broadcastSay(ChatType.GENERAL, growthLevelText[getRandom(growthLevelText.length)]);
 			}
 			
 			if ((growthLevel > 0) && (FEED_INFO.getOrDefault(objectId, 0) != caster.getObjectId()))
@@ -562,6 +596,13 @@ public class FeedableBeasts extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It removes the feeding information for the specific {@code Npc}.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -569,6 +610,11 @@ public class FeedableBeasts extends Script
 		FEED_INFO.remove(npc.getObjectId());
 	}
 	
+	/**
+	 * This is the entry point for the {@code FeedableBeasts} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FeedableBeasts();

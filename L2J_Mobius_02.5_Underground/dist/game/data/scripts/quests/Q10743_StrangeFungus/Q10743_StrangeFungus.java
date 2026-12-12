@@ -86,6 +86,11 @@ public class Q10743_StrangeFungus extends Quest
 			}
 			case "33952-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

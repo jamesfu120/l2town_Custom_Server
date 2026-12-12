@@ -84,6 +84,11 @@ public class Q10784_TheBrokenDevice extends Quest
 			}
 			case "33866-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

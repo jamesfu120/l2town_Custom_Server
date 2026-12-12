@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.zone.ZoneForm;
 
 /**
- * Just dummy zone, needs only for geometry calculations
+ * This class represents a dummy zone used exclusively for geometry calculations.<br>
+ * It serves as a placeholder to define areas where spawning is restricted.
  * @author UnAfraid
  */
 public class BannedSpawnTerritory
@@ -28,22 +29,46 @@ public class BannedSpawnTerritory
 	private final String _name;
 	private final ZoneForm _territory;
 	
+	/**
+	 * Creates a new {@code BannedSpawnTerritory} instance.<br>
+	 * This constructor initializes the zone with a specific name and shape.
+	 * @param name The unique name for this territory.
+	 * @param territory The {@code ZoneForm} defining the physical area of the territory.
+	 */
 	public BannedSpawnTerritory(String name, ZoneForm territory)
 	{
 		_name = name;
 		_territory = territory;
 	}
 	
+	/**
+	 * Retrieves the name of the {@code BannedSpawnTerritory}.<br>
+	 * This value was provided during object creation.
+	 * @return The name as a {@code String}.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Generates a random coordinate within the territory.<br>
+	 * This method delegates the calculation to the {@code ZoneForm} object.
+	 * @return A new {@code Location} object representing a random point.
+	 */
 	public Location getRandomPoint()
 	{
 		return _territory.getRandomPoint();
 	}
 	
+	/**
+	 * Checks if a specific point is within this territory.<br>
+	 * It uses the coordinates provided to perform the calculation.
+	 * @param x The x-coordinate of the point.
+	 * @param y The y-coordinate of the point.
+	 * @param z The z-coordinate of the point.
+	 * @return {@code true} if the point is inside the zone, otherwise {@code false}.
+	 */
 	public boolean isInsideZone(int x, int y, int z)
 	{
 		return _territory.isInsideZone(x, y, z);
@@ -60,6 +85,11 @@ public class BannedSpawnTerritory
 		return _territory.isInsideZone(x, y, _territory.getLowZ());
 	}
 	
+	/**
+	 * Displays the visual representation of this territory.<br>
+	 * This method calls the visualization logic on the underlying {@code ZoneForm}.
+	 * @param z The vertical coordinate used for rendering the zone.
+	 */
 	public void visualizeZone(int z)
 	{
 		_territory.visualizeZone(z);

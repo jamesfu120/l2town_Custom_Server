@@ -4,12 +4,14 @@
 		<!-- For 10 seconds, flusters the target and inflicts damage of 150 every second. -->
 		<icon>icon.skill0773</icon>
 		<operateType>A2</operateType>
-		<targetType>ENEMY</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
-		<affectScope>SINGLE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>200</affectRange>
+		<affectScope>RANGE</affectScope>
 		<attributeType>DARK</attributeType>
 		<attributeValue>20</attributeValue>
 		<basicProperty>MAGIC</basicProperty>

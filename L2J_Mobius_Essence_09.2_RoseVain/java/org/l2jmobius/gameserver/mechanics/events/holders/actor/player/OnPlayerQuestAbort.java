@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} aborts a quest.<br>
+ * It holds the necessary data for handling quest cancellation logic.
  * @author Sdw
  */
 public class OnPlayerQuestAbort implements IBaseEvent
@@ -28,22 +30,42 @@ public class OnPlayerQuestAbort implements IBaseEvent
 	private final Player _player;
 	private final int _questId;
 	
+	/**
+	 * Creates a new {@code OnPlayerQuestAbort} event.<br>
+	 * This event is triggered when a player cancels a specific quest.
+	 * @param player The {@code Player} who aborted the quest.
+	 * @param questId The unique identifier for the quest that was cancelled.
+	 */
 	public OnPlayerQuestAbort(Player player, int questId)
 	{
 		_player = player;
 		_questId = questId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the quest. <br>
+	 * This ID corresponds to the quest that was aborted by the player.
+	 * @return The {@code int} value of the quest ID.
+	 */
 	public int getQuestId()
 	{
 		return _questId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

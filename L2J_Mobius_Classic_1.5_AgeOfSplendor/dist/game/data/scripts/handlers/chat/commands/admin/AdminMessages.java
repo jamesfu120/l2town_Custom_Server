@@ -22,9 +22,8 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Allows Game Masters to test System Messages.<br>
- * admin_msg display the raw message.<br>
- * admin_msgx is an extended version that allows to set parameters.
+ * This class provides commands for Game Masters to test {@code SystemMessage} packets.<br>
+ * The {@code admin_msg} command displays a raw message, while {@code admin_msgx} allows for setting specific parameters.
  * @author Zoey76
  */
 public class AdminMessages implements IAdminCommandHandler
@@ -35,6 +34,14 @@ public class AdminMessages implements IAdminCommandHandler
 		"admin_msgx"
 	};
 	
+	/**
+	 * Processes admin commands for sending system messages.<br>
+	 * This method handles both {@code admin_msg} and {@code admin_msgx} commands.<br>
+	 * It validates the input format and sends the corresponding packet to the player.
+	 * @param command The raw command string entered by the user.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -109,6 +116,11 @@ public class AdminMessages implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Returns a list of all available admin commands.<br>
+	 * This method provides the names for {@code admin_msg} and {@code admin_msgx}.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

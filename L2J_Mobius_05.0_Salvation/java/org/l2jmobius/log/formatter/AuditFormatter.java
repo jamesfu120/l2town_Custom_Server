@@ -31,16 +31,25 @@ import java.util.stream.Collectors;
 
 import org.l2jmobius.commons.util.StringUtil;
 
+/**
+ * Formats log records for audit output.
+ */
 public class AuditFormatter extends Formatter
 {
 	private static final DateTimeFormatter _dateFormat = DateTimeFormatter.ofPattern("dd MMM H:mm:ss");
 	
+	/**
+	 * Formats a log record for audit output, prefixing a timestamp and appending non-null parameters joined by commas.
+	 * @param record the log record to format
+	 * @return the formatted log entry
+	 */
 	@Override
 	public String format(LogRecord record)
 	{
 		final Object[] params = record.getParameters();
-		final StringBuilder output = new StringBuilder(30 + record.getMessage().length() + (params == null ? 0 : params.length * 10));
-		StringUtil.append(output, "[", _dateFormat.format(Instant.ofEpochMilli(record.getMillis()).atZone(ZoneId.systemDefault())), "] ", record.getMessage());
+		final String message = record.getMessage();
+		final StringBuilder output = new StringBuilder(30 + message.length() + (params == null ? 0 : params.length * 10));
+		StringUtil.append(output, "[", _dateFormat.format(Instant.ofEpochMilli(record.getMillis()).atZone(ZoneId.systemDefault())), "] ", message);
 		
 		if (params != null)
 		{

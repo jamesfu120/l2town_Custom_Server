@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to clients to notify them of the results of an {@code Olympiad} match.<br>
+ * It contains information regarding the winners and the final outcome of the competition.
  * @author JIV
  */
 public class ExOlympiadMatchResult extends ServerPacket
@@ -38,6 +40,17 @@ public class ExOlympiadMatchResult extends ServerPacket
 	private final int _round2winner;
 	private final int _round3winner;
 	
+	/**
+	 * Constructs a new {@code ExOlympiadMatchResult} packet.<br>
+	 * This method initializes the match outcome and winner details.
+	 * @param tie The boolean value indicating if the match ended in a tie.
+	 * @param winTeam The ID of the winning team, typically 1 or 2.
+	 * @param winnerList A list containing information about all winners.
+	 * @param loserList A list containing information about all losers.
+	 * @param round1winner The ID of the winner for round 1.
+	 * @param round2winner The ID of the winner for round 2.
+	 * @param round3winner The ID of the winner for round 3.
+	 */
 	public ExOlympiadMatchResult(boolean tie, int winTeam, List<OlympiadInfo> winnerList, List<OlympiadInfo> loserList, int round1winner, int round2winner, int round3winner)
 	{
 		_tie = tie;

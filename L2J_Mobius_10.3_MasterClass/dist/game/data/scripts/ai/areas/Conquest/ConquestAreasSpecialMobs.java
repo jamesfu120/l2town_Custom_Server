@@ -23,7 +23,6 @@ package ai.areas.Conquest;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SpawnData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
@@ -39,14 +38,14 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Conquest Area Special Mobs AI.
+ * This class handles the artificial intelligence for special mobs located in {@code Conquest} areas.<br>
+ * It manages specific behaviors and interactions for these unique entities.
  * @URL https://l2central.info/main/locations/activity/conquest/
  * @author CostyKiller
  */
 public final class ConquestAreasSpecialMobs extends Script
 {
-	// Special Mobs
-	// Soul Flower
+	// Special mobs soul flower.
 	private static final int SOUL_FLOWER_ASA_1 = 19818; // Soul Flower Asa Region 1
 	private static final int SOUL_FLOWER_ASA_2 = 19819; // Soul Flower Asa Region 2
 	private static final int SOUL_FLOWER_ASA_3 = 19820; // Soul Flower Asa Region 3
@@ -94,8 +93,7 @@ public final class ConquestAreasSpecialMobs extends Script
 	private static final int DARIL_PHRAN_SEO = 27709; // Seo Phan
 	private static final int DARIL_PHRAN_CRAIGO = 27710; // Craigo Phran
 	
-	// Trigger Mobs Water Zones
-	// Water Zone Avengers
+	// Trigger mobs in water zones for the Avengers.
 	private static final int TRIGGER_DARIL_WATER_DARIL = 27701; // Daril
 	private static final int TRIGGER_DARIL_WATER_ATRON = 27702; // Atron
 	private static final int TRIGGER_DARIL_PHRAN_DARIL = 27707; // Daril Phran
@@ -218,6 +216,11 @@ public final class ConquestAreasSpecialMobs extends Script
 	private static volatile boolean _animaCanSpawn = true;
 	private static volatile boolean _noxCanSpawn = true;
 	
+	/**
+	 * Private constructor for the {@code ConquestAreasSpecialMobs} class.<br>
+	 * This constructor initializes the required kill triggers and spawn IDs.<br>
+	 * It registers specific mob types for the conquest areas.
+	 */
 	private ConquestAreasSpecialMobs()
 	{
 		addKillId(TRIGGER_DARIL_WATER_DARIL, TRIGGER_DARIL_WATER_ATRON, TRIGGER_DARIL_PHRAN_DARIL, TRIGGER_DARIL_PHRAN_ATRON);
@@ -236,6 +239,52 @@ public final class ConquestAreasSpecialMobs extends Script
 		addSpawnId(DARIL_WATER_SEO, DARIL_WATER_CRAIGO, DARIL_PHRAN_SEO, DARIL_PHRAN_CRAIGO);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DESPAWN_ASA_SOUL_TREE":
+			{
+				_asaCanSpawn = true;
+				ASA_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::despawnAll);
+				if (World.getNpc(SOUL_TREE_ASA) != null)
+				{
+					CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_HAS_DISAPPEARED_FROM_ASA, ExShowScreenMessage.TOP_CENTER, 10000, true));
+				}
+				break;
+			}
+			case "DESPAWN_ANIMA_SOUL_TREE":
+			{
+				_animaCanSpawn = true;
+				ANIMA_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::despawnAll);
+				if (World.getNpc(SOUL_TREE_ANIMA) != null)
+				{
+					CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_HAS_DISAPPEARED_FROM_ANIMA, ExShowScreenMessage.TOP_CENTER, 10000, true));
+				}
+				break;
+			}
+			case "DESPAWN_NOX_SOUL_TREE":
+			{
+				_noxCanSpawn = true;
+				NOX_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::despawnAll);
+				if (World.getNpc(SOUL_TREE_NOX) != null)
+				{
+					CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_HAS_DISAPPEARED_FROM_NOX, ExShowScreenMessage.TOP_CENTER, 10000, true));
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * It checks the ID of the dead {@code Npc} to determine if new mobs should spawn.<br>
+	 * Depending on the ID, it may trigger specific soul tree spawns or add new mobs to the world.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -419,71 +468,69 @@ public final class ConquestAreasSpecialMobs extends Script
 		}
 	}
 	
-	private static void spawnAsaSoulTree()
+	/**
+	 * Spawns the Soul Tree in the ASA region.<br>
+	 * This method handles the spawning logic and schedules a despawn event.<br>
+	 * It also broadcasts messages to players in the {@code CONQUEST_ZONE}.
+	 */
+	private void spawnAsaSoulTree()
 	{
 		if (_asaCanSpawn && (getRandom(100) < TREE_SPAWN_CHANCE))
 		{
 			_asaCanSpawn = false;
-			ThreadPool.schedule(() ->
-			{
-				_asaCanSpawn = true;
-				ASA_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::despawnAll);
-				if (World.getNpc(SOUL_TREE_ASA) != null)
-				{
-					CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_HAS_DISAPPEARED_FROM_ASA, ExShowScreenMessage.TOP_CENTER, 10000, true));
-				}
-			}, 1800000);
+			startScriptTimer("DESPAWN_ASA_SOUL_TREE", 1800000);
 			addSpawn(SOUL_TREE_ASA, ASA_LOC, false, 1800000, false, 0);
 			ASA_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::spawnAll);
 			CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_APPEARS_IN_ASA, ExShowScreenMessage.TOP_CENTER, 10000, true));
 		}
 	}
 	
-	private static void spawnAnimaSoulTree()
+	/**
+	 * Spawns the Anima Soul Tree and its minions.<br>
+	 * This method handles the logic for appearing the tree in the zone.<br>
+	 * It also schedules a despawn event after a specific delay.
+	 */
+	private void spawnAnimaSoulTree()
 	{
 		if (_animaCanSpawn && (getRandom(100) < TREE_SPAWN_CHANCE))
 		{
 			_animaCanSpawn = false;
-			ThreadPool.schedule(() ->
-			{
-				_animaCanSpawn = true;
-				ANIMA_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::despawnAll);
-				if (World.getNpc(SOUL_TREE_ANIMA) != null)
-				{
-					CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_HAS_DISAPPEARED_FROM_ANIMA, ExShowScreenMessage.TOP_CENTER, 10000, true));
-				}
-			}, 1800000);
+			startScriptTimer("DESPAWN_ANIMA_SOUL_TREE", 1800000);
 			addSpawn(SOUL_TREE_ANIMA, ANIMA_LOC, false, 1800000, false, 0);
 			ANIMA_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::spawnAll);
 			CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_APPEARS_IN_ANIMA, ExShowScreenMessage.TOP_CENTER, 10000, true));
 		}
 	}
 	
-	private static void spawnNoxSoulTree()
+	/**
+	 * Spawns the Nox Soul Tree and its minions in the conquest zone.<br>
+	 * This method handles the spawning logic and schedules a despawn event.<br>
+	 * It also broadcasts messages to players when the tree appears or disappears.
+	 */
+	private void spawnNoxSoulTree()
 	{
 		if (_noxCanSpawn && (getRandom(100) < TREE_SPAWN_CHANCE))
 		{
 			_noxCanSpawn = false;
-			ThreadPool.schedule(() ->
-			{
-				_noxCanSpawn = true;
-				NOX_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::despawnAll);
-				if (World.getNpc(SOUL_TREE_NOX) != null)
-				{
-					CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_HAS_DISAPPEARED_FROM_NOX, ExShowScreenMessage.TOP_CENTER, 10000, true));
-				}
-			}, 1800000);
+			startScriptTimer("DESPAWN_NOX_SOUL_TREE", 1800000);
 			addSpawn(SOUL_TREE_NOX, NOX_LOC, false, 1800000, false, 0);
 			NOX_SOUL_TREE_MINIONS.getGroups().forEach(SpawnGroup::spawnAll);
 			CONQUEST_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SOUL_TREE_APPEARS_IN_NOX, ExShowScreenMessage.TOP_CENTER, 10000, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables random walking for the spawned entity.<br>
+	 * It plays specific dialogue based on the {@code Npc} ID.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRandomWalking(false);
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case DARIL_WATER_SEO:
 			case DARIL_PHRAN_SEO:
@@ -499,12 +546,17 @@ public final class ConquestAreasSpecialMobs extends Script
 			}
 		}
 		
-		if (SOUL_FLOWERS.contains(npc.getId()))
+		if (SOUL_FLOWERS.contains(npcId))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.SONG_OF_MOUNTAIN_SOULS);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ConquestAreasSpecialMobs} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ConquestAreasSpecialMobs();

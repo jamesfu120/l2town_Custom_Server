@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of adding extra health to a potion.<br>
+ * It modifies the {@code Stat} values associated with healing items.
  * @author Mobius
  */
 public class AdditionalPotionHp extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code AdditionalPotionHp}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public AdditionalPotionHp(StatSet params)
 	{
 		super(params, Stat.ADDITIONAL_POTION_HP);

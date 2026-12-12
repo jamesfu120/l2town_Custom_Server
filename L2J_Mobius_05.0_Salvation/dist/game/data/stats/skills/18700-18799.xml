@@ -1031,6 +1031,7 @@
 	<skill id="18731" toLevel="1" name="Activate Protection Battery">
 		<icon>icon.skill0246</icon>
 		<operateType>A1</operateType>
+		<targetType>TARGET</targetType>
 		<castRange>100</castRange>
 		<hitTime>180000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->

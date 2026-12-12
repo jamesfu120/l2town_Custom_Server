@@ -27,9 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Secret Meeting With Varka Silenos (12)<br>
- * Original Jython script by Emperorc.
- * @author nonom
+ * Secret Meeting With Varka Silenos (12)
+ * @author nonom, Mobius
  */
 public class Q00012_SecretMeetingWithVarkaSilenos extends Quest
 {
@@ -52,17 +51,23 @@ public class Q00012_SecretMeetingWithVarkaSilenos extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
+		
+		String htmltext = event;
 		
 		switch (event)
 		{
 			case "31296-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -86,6 +91,11 @@ public class Q00012_SecretMeetingWithVarkaSilenos extends Quest
 				{
 					htmltext = "31378-03.html";
 				}
+				break;
+			}
+			default:
+			{
+				htmltext = null;
 				break;
 			}
 		}

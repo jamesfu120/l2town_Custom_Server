@@ -27,7 +27,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 
 /**
- * This class loads all the custom offline trade related configurations.
+ * This class loads all the custom offline trade related configurations.<br>
+ * It provides settings for managing how offline trades behave within the game server.
  * @author Mobius
  */
 public class OfflineTradeConfig
@@ -50,6 +51,11 @@ public class OfflineTradeConfig
 	public static boolean ENABLE_OFFLINE_COMMAND;
 	public static List<AbnormalVisualEffect> OFFLINE_ABNORMAL_EFFECTS = new ArrayList<>();
 	
+	/**
+	 * Loads the configuration settings from the offline trade file.<br>
+	 * This method populates all static fields in {@code OfflineTradeConfig}.<br>
+	 * It reads values for various flags and effects into memory.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(OFFLINE_TRADE_CONFIG_FILE);

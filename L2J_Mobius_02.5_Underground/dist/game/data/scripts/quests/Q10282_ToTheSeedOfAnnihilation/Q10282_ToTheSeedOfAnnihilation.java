@@ -23,13 +23,13 @@ package quests.Q10282_ToTheSeedOfAnnihilation;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * To the Seed of Destruction (10269)
- * @author nonom
+ * @author nonom, Mobius
  */
 public class Q10282_ToTheSeedOfAnnihilation extends Quest
 {
@@ -67,16 +67,26 @@ public class Q10282_ToTheSeedOfAnnihilation extends Quest
 		{
 			case "32733-07.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LV))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SOA_ORDERS, 1);
 				break;
 			}
 			case "32734-02.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				giveAdena(player, 212182, true);
 				giveItems(player, EAR, 5);
 				addExpAndSp(player, 1148480, 275);
-				qs.exitQuest(QuestType.ONE_TIME);
+				qs.exitQuest(QuestFinishType.ONE_TIME);
 				break;
 			}
 		}

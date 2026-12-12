@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class handles the server packet for updating a player's premium status.<br>
+ * It informs the client about whether the {@code Player} has an active premium state.
  * @author GodKratos
  */
 public class ExBrPremiumState extends ServerPacket
@@ -28,6 +30,12 @@ public class ExBrPremiumState extends ServerPacket
 	private final int _objId;
 	private final int _state;
 	
+	/**
+	 * Creates a new {@code ExBrPremiumState} packet.<br>
+	 * This constructor initializes the object with an ID and a specific state.
+	 * @param id The unique identifier for the object.
+	 * @param state The current status of the premium state.
+	 */
 	public ExBrPremiumState(int id, int state)
 	{
 		_objId = id;

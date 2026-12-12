@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Tavern Employee AI.
+ * This class defines the artificial intelligence for a tavern employee.<br>
+ * It handles the behaviors and interactions of NPCs found within the tavern area.
  * @author Edoo
  */
 public class TavernEmployee extends Script
@@ -121,6 +122,10 @@ public class TavernEmployee extends Script
 		NpcStringId.I_THINK_WE_CAN_WAIT_FOR_SOME_MORE_CUSTOMERS,
 	};
 	
+	/**
+	 * Private constructor for the {@code TavernEmployee} class.<br>
+	 * This constructor initializes the spawn IDs for all tavern employees.
+	 */
 	private TavernEmployee()
 	{
 		addSpawnId(LOYEE1);
@@ -131,10 +136,16 @@ public class TavernEmployee extends Script
 		addSpawnId(LOYEE6);
 	}
 	
+	/**
+	 * Handles specific events for the tavern employee.<br>
+	 * It broadcasts random dialogue based on the provided event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance performing the action.
+	 * @param player The {@code Player} who triggered the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = null;
 		switch (event)
 		{
 			case "spam_text1":
@@ -168,46 +179,56 @@ public class TavernEmployee extends Script
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first spawns.<br>
+	 * It disables the ability for players to talk to the NPC.<br>
+	 * It also starts specific text timers based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setTalkable(false);
 		
-		if (npc.getId() == LOYEE1)
+		final int npcId = npc.getId();
+		if (npcId == LOYEE1)
 		{
-			startQuestTimer("spam_text1", 17000, npc, null, true);
+			startScriptTimer("spam_text1", 17000, npc, true);
 		}
 		
-		if (npc.getId() == LOYEE2)
+		if (npcId == LOYEE2)
 		{
-			startQuestTimer("spam_text2", 180000, npc, null, true);
+			startScriptTimer("spam_text2", 180000, npc, true);
 		}
 		
-		if (npc.getId() == LOYEE3)
+		if (npcId == LOYEE3)
 		{
-			startQuestTimer("spam_text3", 16000, npc, null, true);
+			startScriptTimer("spam_text3", 16000, npc, true);
 		}
 		
-		if (npc.getId() == LOYEE4)
+		if (npcId == LOYEE4)
 		{
-			startQuestTimer("spam_text4", 180000, npc, null, true);
+			startScriptTimer("spam_text4", 180000, npc, true);
 		}
 		
-		if (npc.getId() == LOYEE5)
+		if (npcId == LOYEE5)
 		{
-			startQuestTimer("spam_text5", 15000, npc, null, true);
+			startScriptTimer("spam_text5", 15000, npc, true);
 		}
 		
-		if (npc.getId() == LOYEE6)
+		if (npcId == LOYEE6)
 		{
-			startQuestTimer("spam_text6", 18000, npc, null, true);
+			startScriptTimer("spam_text6", 18000, npc, true);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code TavernEmployee} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TavernEmployee();

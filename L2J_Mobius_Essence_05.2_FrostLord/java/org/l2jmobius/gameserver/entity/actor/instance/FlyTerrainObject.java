@@ -26,8 +26,18 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Represents a non-player character that can fly and exists within the game world.<br>
+ * This class extends {@code Npc} to provide specific behavior for flying terrain objects.
+ */
 public class FlyTerrainObject extends Npc
 {
+	/**
+	 * Creates a new {@code FlyTerrainObject} based on the provided template.<br>
+	 * This constructor sets the instance type to {@code InstanceType.FlyTerrainObject}.<br>
+	 * It also ensures that the object is set to flying status.
+	 * @param template The {@code NpcTemplate} used to initialize this object.
+	 */
 	public FlyTerrainObject(NpcTemplate template)
 	{
 		super(template);
@@ -35,12 +45,25 @@ public class FlyTerrainObject extends Npc
 		setFlying(true);
 	}
 	
+	/**
+	 * Handles the action performed by a {@code Player} on this object.<br>
+	 * This method sends an {@code ActionFailed} packet to the player.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param interact A boolean indicating if the interaction was successful.
+	 */
 	@Override
 	public void onAction(Player player, boolean interact)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 	
+	/**
+	 * Handles the action shift logic for a {@code Player}.<br>
+	 * This method checks if the player has GM privileges.<br>
+	 * If they do, it calls the superclass method.<br>
+	 * Otherwise, it sends an {@code ActionFailed.STATIC_PACKET} to the player.
+	 * @param player The {@code Player} attempting to perform the action shift.
+	 */
 	@Override
 	public void onActionShift(Player player)
 	{

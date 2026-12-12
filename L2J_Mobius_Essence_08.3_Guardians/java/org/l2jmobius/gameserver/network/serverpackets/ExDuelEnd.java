@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify them that an Ex Duel has ended.<br>
+ * It handles the synchronization of the duel state between the server and the player.
  * @author KenM
  */
 public class ExDuelEnd extends ServerPacket
@@ -30,6 +32,11 @@ public class ExDuelEnd extends ServerPacket
 	
 	private final boolean _partyDuel;
 	
+	/**
+	 * Creates a new {@code ExDuelEnd} packet.<br>
+	 * This constructor sets the duel type.
+	 * @param isPartyDuel Set to {@code true} for a party duel or {@code false} for a player duel.
+	 */
 	public ExDuelEnd(boolean isPartyDuel)
 	{
 		_partyDuel = isPartyDuel;

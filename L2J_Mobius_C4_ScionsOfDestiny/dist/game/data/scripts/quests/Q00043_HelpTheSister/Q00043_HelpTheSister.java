@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Help The Sister! (43)
+ */
 public class Q00043_HelpTheSister extends Quest
 {
 	// NPCs
@@ -66,11 +69,21 @@ public class Q00043_HelpTheSister extends Quest
 		{
 			case "30829-01.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 26))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30829-03.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, CRAFTED_DAGGER))
 				{
 					st.setCond(2, true);
@@ -80,6 +93,11 @@ public class Q00043_HelpTheSister extends Quest
 			}
 			case "30829-05.htm":
 			{
+				if (!st.isCond(3) || (getQuestItemsCount(player, MAP_PIECE) < 30))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				takeItems(player, MAP_PIECE, 30);
 				giveItems(player, MAP, 1);
@@ -87,12 +105,22 @@ public class Q00043_HelpTheSister extends Quest
 			}
 			case "30097-06.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, MAP))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, MAP, 1);
+				takeItems(player, MAP, -1);
 				break;
 			}
 			case "30829-07.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				giveItems(player, PET_TICKET, 1);
 				st.exitQuest(false, true);
 				break;
@@ -176,7 +204,7 @@ public class Q00043_HelpTheSister extends Quest
 		if ((qs != null) && qs.isCond(2))
 		{
 			giveItems(player, MAP_PIECE, 1);
-			if (getQuestItemsCount(player, MAP_PIECE) == 30)
+			if (getQuestItemsCount(player, MAP_PIECE) >= 30)
 			{
 				qs.setCond(3, true);
 			}

@@ -24,6 +24,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
+ * This interface defines the logic for handling effects based on a specific {@code AffectScope}.<br>
+ * It allows for custom behavior when applying skills or mechanics to targets within a defined area.<br>
+ * Implementations determine how an effect interacts with different types of entities.
  * @author Nik
  */
 public interface IAffectScopeHandler

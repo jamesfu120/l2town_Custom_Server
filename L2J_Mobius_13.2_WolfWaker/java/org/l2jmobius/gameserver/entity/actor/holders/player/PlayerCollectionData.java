@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 /**
+ * This class holds the collection data for a {@code Player}.<br>
+ * It manages various items and objects gathered by the player during gameplay.
  * @author Berezkin Nikolay
  */
 public class PlayerCollectionData
@@ -29,6 +31,13 @@ public class PlayerCollectionData
 	private final int _itemId;
 	private final int _index;
 	
+	/**
+	 * Creates a new instance of {@code PlayerCollectionData}.<br>
+	 * This constructor initializes the data for a specific player item.
+	 * @param collectionId The unique identifier for the collection.
+	 * @param itemId The unique identifier for the item.
+	 * @param index The position of the item within the collection.
+	 */
 	public PlayerCollectionData(int collectionId, int itemId, int index)
 	{
 		_collectionId = collectionId;
@@ -36,16 +45,31 @@ public class PlayerCollectionData
 		_index = index;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the collection.<br>
+	 * This value is used to identify which group of items this data belongs to.
+	 * @return The {@code int} ID of the collection.
+	 */
 	public int getCollectionId()
 	{
 		return _collectionId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item.<br>
+	 * This value is stored within the {@code PlayerCollectionData} object.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the current position of the item in the collection.<br>
+	 * This value is used to identify where the item sits within its group.
+	 * @return The integer index of the item.
+	 */
 	public int getIndex()
 	{
 		return _index;

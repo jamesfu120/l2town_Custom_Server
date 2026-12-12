@@ -2906,7 +2906,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>30</amount>
+				<amount>3</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
@@ -3017,6 +3017,99 @@
 				<slotsPercent>10</slotsPercent>
 			</condition>
 		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="3.125">
+						<item id="49429" count="1" /> <!-- Spellbook: Hide -->
+					</item>
+					<item chance="3.125">
+						<item id="49569" count="1" /> <!-- Spellbook: Sand Bomb -->
+					</item>
+					<item chance="3.125">
+						<item id="49571" count="1" /> <!-- Spellbook: Clear Mind -->
+					</item>
+					<item chance="3.125">
+						<item id="3072" count="1" /> <!-- Spellbook: Purify -->
+					</item>
+					<item chance="3.125">
+						<item id="8891" count="1" /> <!-- Spellbook: Aura Flash -->
+					</item>
+					<item chance="3.125">
+						<item id="49427" count="1" /> <!-- Spellbook: Shield Deflect Magic -->
+					</item>
+					<item chance="3.125">
+						<item id="49562" count="1" /> <!-- Spellbook: Spirit Sharing -->
+					</item>
+					<item chance="3.85">
+						<item id="3052" count="1" /> <!-- Spellbook: Hamstring -->
+					</item>
+					<item chance="3.125">
+						<item id="3047" count="1" /> <!-- Spellbook: Iron Will -->
+					</item>
+					<item chance="3.85">
+						<item id="3044" count="1" /> <!-- Spellbook: Horror -->
+					</item>
+					<item chance="3.85">
+						<item id="3046" count="1" /> <!-- Spellbook: Sacrifice -->
+					</item>
+					<item chance="3.85">
+						<item id="49423" count="1" /> <!-- Spellbook: Dual Weapon Defense -->
+					</item>
+					<item chance="3.85">
+						<item id="49568" count="1" /> <!-- Spellbook: Sonic Move -->
+					</item>
+					<item chance="3.85">
+						<item id="49424" count="1" /> <!-- Spellbook: Fell Swoop -->
+					</item>
+					<item chance="3.85">
+						<item id="3080" count="1" /> <!-- Spellbook: Sleeping Cloud -->
+					</item>
+					<item chance="3.85">
+						<item id="3079" count="1" /> <!-- Spellbook: Cancel -->
+					</item>
+					<item chance="3.85">
+						<item id="3064" count="1" /> <!-- Spellbook: Silence -->
+					</item>
+					<item chance="3.85">
+						<item id="3063" count="1" /> <!-- Spellbook: Anchor -->
+					</item>
+					<item chance="3.85">
+						<item id="3066" count="1" /> <!-- Spellbook: Curse Death Link -->
+					</item>
+					<item chance="3.85">
+						<item id="5811" count="1" /> <!-- Spellbook: Mass Slow -->
+					</item>
+					<item chance="3.85">
+						<item id="49570" count="1" /> <!-- Spellbook: Mass Curse Gloom -->
+					</item>
+					<item chance="3.85">
+						<item id="4922" count="1" /> <!-- Spellbook: Summon Binding Cubic -->
+					</item>
+					<item chance="3.85">
+						<item id="6398" count="1" /> <!-- Spellbook: Body of Avatar -->
+					</item>
+					<item chance="3.85">
+						<item id="4912" count="1" /> <!-- Spellbook: Benediction -->
+					</item>
+					<item chance="3.85">
+						<item id="49431" count="1" /> <!-- Spellbook: Divine Power -->
+					</item>
+					<item chance="2.75">
+						<item id="49430" count="1" /> <!-- Spellbook: Mystic Immunity -->
+					</item>
+					<item chance="3.85">
+						<item id="5816" count="1" /> <!-- Spellbook: Advanced Block -->
+					</item>
+					<item chance="1.475">
+						<item id="8388" count="1" /> <!-- Spellbook: Attack Prowess -->
+					</item>
+					<item chance="1.475">
+						<item id="8389" count="1" /> <!-- Spellbook: Defense Prowess -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54075" toLevel="1" name="Eva's Spellbook Chest">
 		<icon>icon.skill0000</icon>
@@ -3038,6 +3131,60 @@
 				<slotsPercent>10</slotsPercent>
 			</condition>
 		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="6.25">
+						<item id="49429" count="1" /> <!-- Spellbook: Hide -->
+					</item>
+					<item chance="6.25">
+						<item id="49569" count="1" /> <!-- Spellbook: Sand Bomb -->
+					</item>
+					<item chance="6.25">
+						<item id="49571" count="1" /> <!-- Spellbook: Clear Mind -->
+					</item>
+					<item chance="6.25">
+						<item id="3072" count="1" /> <!-- Spellbook: Purify -->
+					</item>
+					<item chance="6.25">
+						<item id="8891" count="1" /> <!-- Spellbook: Aura Flash -->
+					</item>
+					<item chance="6.25">
+						<item id="49427" count="1" /> <!-- Spellbook: Shield Deflect Magic -->
+					</item>
+					<item chance="6.25">
+						<item id="49562" count="1" /> <!-- Spellbook: Spirit Sharing -->
+					</item>
+					<item chance="6.25">
+						<item id="49428" count="1" /> <!-- Spellbook: Aegis -->
+					</item>
+					<item chance="6.25">
+						<item id="3051" count="1" /> <!-- Spellbook: Spirit Barrier -->
+					</item>
+					<item chance="6.25">
+						<item id="3080" count="1" /> <!-- Spellbook: Sleeping Cloud -->
+					</item>
+					<item chance="6.25">
+						<item id="3079" count="1" /> <!-- Spellbook: Cancel -->
+					</item>
+					<item chance="6.25">
+						<item id="3942" count="1" /> <!-- Spellbook: Party Return -->
+					</item>
+					<item chance="6.25">
+						<item id="5816" count="1" /> <!-- Spellbook: Advanced Block -->
+					</item>
+					<item chance="6.25">
+						<item id="4923" count="1" /> <!-- Spellbook: Summon Aqua Cubic -->
+					</item>
+					<item chance="6.25">
+						<item id="3045" count="1" /> <!-- Spellbook: Summon Life Cubic -->
+					</item>
+					<item chance="6.25">
+						<item id="8890" count="1" /> <!-- Spellbook: Summon Attractive Cubic -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54076" toLevel="1" name="Shillien's Spellbook Chest">
 		<icon>icon.skill0000</icon>
@@ -3059,6 +3206,57 @@
 				<slotsPercent>10</slotsPercent>
 			</condition>
 		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="6.25">
+						<item id="49429" count="1" /> <!-- Spellbook: Hide -->
+					</item>
+					<item chance="6.25">
+						<item id="49569" count="1" /> <!-- Spellbook: Sand Bomb -->
+					</item>
+					<item chance="6.25">
+						<item id="49571" count="1" /> <!-- Spellbook: Clear Mind -->
+					</item>
+					<item chance="6.25">
+						<item id="3072" count="1" /> <!-- Spellbook: Purify -->
+					</item>
+					<item chance="6.25">
+						<item id="8891" count="1" /> <!-- Spellbook: Aura Flash -->
+					</item>
+					<item chance="6.25">
+						<item id="49427" count="1" /> <!-- Spellbook: Shield Deflect Magic -->
+					</item>
+					<item chance="6.25">
+						<item id="49562" count="1" /> <!-- Spellbook: Spirit Sharing -->
+					</item>
+					<item chance="6.25">
+						<item id="49428" count="1" /> <!-- Spellbook: Aegis -->
+					</item>
+					<item chance="7.5">
+						<item id="3050" count="1" /> <!-- Spellbook: Hex -->
+					</item>
+					<item chance="7.5">
+						<item id="3055" count="1" /> <!-- Spellbook: Lightning Strike -->
+					</item>
+					<item chance="7.5">
+						<item id="3064" count="1" /> <!-- Spellbook: Silence -->
+					</item>
+					<item chance="7.5">
+						<item id="3089" count="1" /> <!-- Spellbook: Tempest -->
+					</item>
+					<item chance="7.5">
+						<item id="3066" count="1" /> <!-- Spellbook: Curse Death Link -->
+					</item>
+					<item chance="6.25">
+						<item id="3041" count="1" /> <!-- Spellbook: Summon Phantom Cubic -->
+					</item>
+					<item chance="6.25">
+						<item id="4924" count="1" /> <!-- Spellbook: Summon Spark Cubic -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54077" toLevel="1" name="Pa'agrio's Spellbook Chest">
 		<icon>icon.skill0000</icon>
@@ -3080,6 +3278,36 @@
 				<slotsPercent>10</slotsPercent>
 			</condition>
 		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="12.5">
+						<item id="49425" count="1" /> <!-- Spellbook: Dynamic Recovery -->
+					</item>
+					<item chance="12.5">
+						<item id="49426" count="1" /> <!-- Spellbook: Break Duress -->
+					</item>
+					<item chance="12.5">
+						<item id="3109" count="1" /> <!-- Amulet: Seal of Silence -->
+					</item>
+					<item chance="12.5">
+						<item id="3111" count="1" /> <!-- Amulet: Seal of Suspension -->
+					</item>
+					<item chance="12.5">
+						<item id="6351" count="1" /> <!-- Amulet: Ritual of Life -->
+					</item>
+					<item chance="12.5">
+						<item id="6350" count="1" /> <!-- Amulet: Pa'agrio's Honor -->
+					</item>
+					<item chance="12.5">
+						<item id="49433" count="1" /> <!-- Amulet: Chant of Battle -->
+					</item>
+					<item chance="12.5">
+						<item id="6397" count="1" /> <!-- Amulet: Chant of Vampire -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54078" toLevel="1" name="Maphr's Spellbook Chest">
 		<icon>icon.skill0000</icon>
@@ -3101,6 +3329,18 @@
 				<slotsPercent>10</slotsPercent>
 			</condition>
 		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="50">
+						<item id="3940" count="1" /> <!-- Blueprint: Summon Siege Golem -->
+					</item>
+					<item chance="50">
+						<item id="4915" count="1" /> <!-- Blueprint: Summon Wild Hog Cannon -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54079" toLevel="1" name="Dragon Belt Pack">
 		<icon>icon.skill0000</icon>

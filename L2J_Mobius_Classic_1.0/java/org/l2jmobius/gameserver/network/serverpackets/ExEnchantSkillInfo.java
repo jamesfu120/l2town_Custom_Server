@@ -26,9 +26,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.xml.EnchantSkillGroupsData;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
-import org.l2jmobius.gameserver.util.SkillEnchantConverter;
 
 /**
+ * This packet sends information about the enchantment skills to the client.<br>
+ * It is used to synchronize the available skill data for the {@code ExEnchant} system.
  * @author Mobius
  */
 public class ExEnchantSkillInfo extends ServerPacket
@@ -39,6 +40,14 @@ public class ExEnchantSkillInfo extends ServerPacket
 	private final int _skillSubLevel;
 	private final int _currentSubLevel;
 	
+	/**
+	 * Creates a new {@code ExEnchantSkillInfo} object.<br>
+	 * This constructor initializes the skill data and retrieves the associated routes.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The primary level of the skill.
+	 * @param skillSubLevel The maximum sub-level of the skill.
+	 * @param currentSubLevel The current progress of the sub-level.
+	 */
 	public ExEnchantSkillInfo(int skillId, int skillLevel, int skillSubLevel, int currentSubLevel)
 	{
 		_skillId = skillId;
@@ -53,14 +62,14 @@ public class ExEnchantSkillInfo extends ServerPacket
 	{
 		ServerPackets.EX_ENCHANT_SKILL_INFO.writeId(this, buffer);
 		buffer.writeInt(_skillId);
-		buffer.writeInt(_skillSubLevel > 1000 ? SkillEnchantConverter.levelToErtheia(_skillSubLevel) : _skillLevel);
-		buffer.writeInt((_skillSubLevel % 1000) != EnchantSkillGroupsData.MAX_ENCHANT_LEVEL);
-		buffer.writeInt(_skillSubLevel > 1000);
+		buffer.writeInt(_skillSubLevel > 100 ? _skillSubLevel : _skillLevel);
+		buffer.writeInt((_skillSubLevel % 100) != EnchantSkillGroupsData.MAX_ENCHANT_LEVEL);
+		buffer.writeInt(_skillSubLevel > 100);
 		buffer.writeInt(_routes.size());
 		_routes.forEach(route ->
 		{
-			final int subLevel = (_currentSubLevel > 0 ? (route + (_currentSubLevel % 1000)) - 1 : route);
-			buffer.writeInt(subLevel > 1000 ? SkillEnchantConverter.levelToErtheia(subLevel) : subLevel);
+			final int subLevel = (_currentSubLevel > 0 ? (route + (_currentSubLevel % 100)) - 1 : route);
+			buffer.writeInt(subLevel > 100 ? subLevel : subLevel);
 		});
 	}
 }

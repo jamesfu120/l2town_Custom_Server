@@ -758,7 +758,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>130</mpConsume>
+		<mpConsume>78</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -786,7 +786,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>80</mpConsume>
+		<mpConsume>64</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<trait>HOLD</trait>
 	</skill>
@@ -862,7 +863,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>25</mpConsume>
+		<mpConsume>20</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
 		<trait>BLEED</trait>
@@ -890,7 +892,7 @@
 		<affectScope>RANGE</affectScope>
 		<attributeType>DARK</attributeType>
 		<attributeValue>120</attributeValue>
-		<basicProperty>MAGIC</basicProperty>
+		<basicProperty>NONE</basicProperty>
 		<castRange>900</castRange>
 		<effectPoint>-10000</effectPoint>
 		<effectRange>1200</effectRange>
@@ -900,8 +902,22 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>25</mpConsume>
+		<mpConsume>20</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="MagicalDamage">
+				<power>200</power>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>-30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>-90</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="6745" toLevel="1" name="Dark Space">
 		<icon>icon.skill1445</icon>
@@ -923,7 +939,8 @@
 		<isMagic>1</isMagic>
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>25</mpConsume>
+		<mpConsume>20</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -950,7 +967,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>25</mpConsume>
+		<mpConsume>20</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="6747" toLevel="1" name="Dark Blade">
@@ -1161,7 +1179,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>78</mpConsume>
+		<mpConsume>62</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>100</power>
@@ -1182,7 +1201,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>155</mpConsume>
+		<mpConsume>124</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>100</power>
@@ -1211,7 +1231,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>69</mpConsume>
+		<mpConsume>55</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -1236,7 +1257,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>69</mpConsume>
+		<mpConsume>55</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -1333,7 +1355,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>69</mpConsume>
+		<mpConsume>55</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -1430,7 +1453,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>78</mpConsume>
+		<mpConsume>62</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>150</power>
@@ -1451,7 +1475,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>155</mpConsume>
+		<mpConsume>124</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 	</skill>
 	<skill id="6768" toLevel="1" name="Stun Attack">
 		<!-- Inflicts Stun for 5 sec. -->
@@ -1513,7 +1538,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>155</mpConsume>
+		<mpConsume>124</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="BlockActions">
@@ -1534,7 +1560,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>130</mpConsume>
+		<mpConsume>104</mpConsume>
+		<mpInitialConsume>26</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -1602,7 +1629,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>69</mpConsume>
+		<mpConsume>55</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -1706,7 +1734,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>69</mpConsume>
+		<mpConsume>55</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="Speed">
@@ -1758,16 +1787,19 @@
 		<effects>
 			<effect name="DamOverTime">
 				<power>200</power>
-				<ticks>1</ticks>
-			</effect>
-			<effect name="BlockActions">
-				<allowedSkills>10279;10517;11264;11093;1904;1912;13314;13542;30010;30018;30516;461;35016;35045</allowedSkills>
+				<ticks>5</ticks>
 			</effect>
 			<effect name="Speed">
 				<amount>-20</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
+		<endEffects>
+			<effect name="CallSkill">
+				<skillId>6779</skillId>
+				<skillLevel>1</skillLevel>
+			</effect>
+		</endEffects>
 	</skill>
 	<skill id="6778" toLevel="1" name="Devil Strike">
 		<icon>icon.skill0000</icon>
@@ -1796,7 +1828,7 @@
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>10</abnormalTime> <!-- FIXME: value unconfirmed -->
+		<abnormalTime>10</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>

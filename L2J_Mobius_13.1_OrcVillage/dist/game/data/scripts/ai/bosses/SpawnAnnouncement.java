@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
+ * Handles the logic for announcing a boss spawn to all players in the world.<br>
+ * This {@code Script} triggers a global notification when a specific boss entity appears.
  * @author Tanatos
  */
 public class SpawnAnnouncement extends Script
@@ -66,11 +68,21 @@ public class SpawnAnnouncement extends Script
 		NpcStringId.THE_KASHA_ORC_FORTRESS_IS_FILLED_WITH_THE_ENERGY_OF_CHAOS_KASHA_S_AVATAR_ATRUS_HAS_APPEARED
 	};
 	
+	/**
+	 * Initializes a new instance of the {@code SpawnAnnouncement} class.<br>
+	 * This constructor registers all raid bosses into the spawn system.
+	 */
 	public SpawnAnnouncement()
 	{
 		addSpawnId(RAID_BOSSES);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is a raid boss.<br>
+	 * If it is a raid boss, it sends a global message to all players.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -82,6 +94,11 @@ public class SpawnAnnouncement extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SpawnAnnouncement} class.<br>
+	 * It creates a new instance of the script to initialize the system.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SpawnAnnouncement();

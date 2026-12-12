@@ -21,6 +21,8 @@
 package org.l2jmobius.loginserver.network;
 
 /**
+ * Represents the various possible states of a network connection.<br>
+ * This enum is used to track whether a client is currently connecting, authenticated, or disconnected.
  * @author Mobius
  */
 public enum ConnectionState

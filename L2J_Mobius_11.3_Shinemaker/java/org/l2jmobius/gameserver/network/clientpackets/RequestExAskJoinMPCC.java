@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
@@ -24,9 +28,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAskJoinMPCC;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format: (ch) S<br>
- * D0 0D 00 5A 00 77 00 65 00 72 00 67 00 00 00
- * @author chris_00
+ * Handles the client request to join a specific MPCC.<br>
+ * This packet is sent by the client to initiate an entry into a designated area.
+ * @author chris_00, Mobius
  */
 public class RequestExAskJoinMPCC extends ClientPacket
 {
@@ -72,8 +76,7 @@ public class RequestExAskJoinMPCC extends ClientPacket
 				// If activeChars Party is in CC, is activeChar CCLeader?
 				if (activeParty.isInCommandChannel() && activeParty.getCommandChannel().getLeader().equals(player))
 				{
-					// in CC and the CCLeader
-					// target in a party?
+					// Is the entity in CC and the CCLeader target in a party?
 					if (target.isInParty())
 					{
 						// targets party already in a CChannel?
@@ -85,8 +88,7 @@ public class RequestExAskJoinMPCC extends ClientPacket
 						}
 						else
 						{
-							// ready to open a new CC
-							// send request to targets Party's PartyLeader
+							// Ready to open a new CC, send a request to the target party's PartyLeader.
 							askJoinMPCC(player, target);
 						}
 					}
@@ -115,8 +117,7 @@ public class RequestExAskJoinMPCC extends ClientPacket
 						}
 						else
 						{
-							// ready to open a new CC
-							// send request to targets Party's PartyLeader
+							// Ready to open a new CC, send a request to the target party's PartyLeader.
 							askJoinMPCC(player, target);
 						}
 					}
@@ -133,9 +134,23 @@ public class RequestExAskJoinMPCC extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Checks if a player is allowed to invite another player to a Command Channel.<br>
+	 * Validates the requestor's permissions based on clan level, items, or skills.<br>
+	 * Sends an invitation packet to the target leader if all conditions are met.
+	 * @param requestor The {@code Player} who is sending the invitation request.
+	 * @param target The {@code Player} who is being invited to the Command Channel.
+	 */
 	private void askJoinMPCC(Player requestor, Player target)
 	{
-		boolean hasRight = false;
+		// A command channel holds up to 50 parties.
+		if (requestor.getParty().isInCommandChannel() && (requestor.getParty().getCommandChannel().getParties().size() >= 50))
+		{
+			requestor.sendPacket(SystemMessageId.THE_COMMAND_CHANNEL_IS_FULL);
+			return;
+		}
+		
+		boolean hasRight = requestor.getParty().isInCommandChannel(); // Only opening a channel needs the rights below.
 		if (requestor.isClanLeader() && (requestor.getClan().getLevel() >= 5))
 		{
 			// Clan leader of level5 Clan or higher.
@@ -166,9 +181,10 @@ public class RequestExAskJoinMPCC extends ClientPacket
 		{
 			requestor.onTransactionRequest(targetLeader);
 			sm = new SystemMessage(SystemMessageId.C1_IS_INVITING_YOU_TO_A_COMMAND_CHANNEL_DO_YOU_ACCEPT);
-			sm.addString(requestor.getName());
+			final String requestorName = requestor.getName();
+			sm.addString(requestorName);
 			targetLeader.sendPacket(sm);
-			targetLeader.sendPacket(new ExAskJoinMPCC(requestor.getName()));
+			targetLeader.sendPacket(new ExAskJoinMPCC(requestorName));
 			requestor.sendMessage("You invited " + targetLeader.getName() + " to your Command Channel.");
 		}
 		else

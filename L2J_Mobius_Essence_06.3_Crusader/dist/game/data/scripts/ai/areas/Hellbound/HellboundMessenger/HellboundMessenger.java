@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the script logic for the {@code HellboundMessenger} NPC.<br>
+ * It manages interactions and behaviors specific to this messenger within the {@code Hellbound} area.
  * @author Mobius
  */
 public class HellboundMessenger extends Script
@@ -39,6 +41,11 @@ public class HellboundMessenger extends Script
 	// Misc
 	private static final int MINIMUM_LEVEL = 85;
 	
+	/**
+	 * Private constructor for the {@code HellboundMessenger} class.<br>
+	 * This constructor initializes the required NPC IDs and talk IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private HellboundMessenger()
 	{
 		addStartNpc(MESSENGER);
@@ -46,6 +53,14 @@ public class HellboundMessenger extends Script
 		addFirstTalkId(MESSENGER);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code HellboundMessenger}.<br>
+	 * This method checks for teleport requests and level requirements.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display or {@code null} if successful.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -60,15 +75,27 @@ public class HellboundMessenger extends Script
 			return null;
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the filename of the initial HTML dialog.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34196-01.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code HellboundMessenger} class.<br>
+	 * It initializes a new instance of the script to start the application.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new HellboundMessenger();

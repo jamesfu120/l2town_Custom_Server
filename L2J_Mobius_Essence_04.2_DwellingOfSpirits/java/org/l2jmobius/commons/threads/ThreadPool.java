@@ -34,14 +34,9 @@ import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.commons.util.TraceUtil;
 
 /**
- * Provides methods to schedule tasks with delays, fixed rates and immediate execution.<br>
- * Manages multiple thread pools including scheduled tasks, instant execution and high priority scheduling.
- * <ul>
- * <li>Scheduled thread pool for delayed and recurring tasks.</li>
- * <li>Instant thread pool for immediate task execution.</li>
- * <li>High priority scheduled thread pool for critical tasks.</li>
- * <li>Automatic task purging and cleanup mechanisms.</li>
- * </ul>
+ * This class manages multiple thread pools to handle various types of asynchronous tasks.<br>
+ * It provides methods for scheduling delayed, recurring, and high-priority tasks.<br>
+ * It also handles immediate task execution and automatic cleanup mechanisms.
  * @author Mobius
  */
 public class ThreadPool
@@ -60,7 +55,10 @@ public class ThreadPool
 	private static ThreadPoolExecutor INSTANT_POOL;
 	
 	/**
-	 * Initializes thread pool executors and starts maintenance tasks.
+	 * Initializes the thread pools and configuration.<br>
+	 * This method loads settings from {@code ThreadConfig}.<br>
+	 * It sets up the high priority, scheduled, and instant executors.<br>
+	 * It also starts the periodic purge task.
 	 */
 	public static void init()
 	{
@@ -96,7 +94,9 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Purges cancelled tasks from all thread pools to free memory.
+	 * Cleans up the internal thread pools.<br>
+	 * This method removes finished tasks from all active executors.<br>
+	 * It ensures that memory is freed by purging {@code SCHEDULED_POOL}, {@code INSTANT_POOL}, and {@code HIGH_PRIORITY_SCHEDULED_POOL}.
 	 */
 	public static void purge()
 	{
@@ -109,10 +109,11 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Creates and executes a one-shot action that becomes enabled after the given delay.
-	 * @param runnable the task to execute
-	 * @param delay the time from now to delay execution
-	 * @return a ScheduledFuture representing pending completion of the task and whose get() method will return null upon completion
+	 * Schedules a task to be executed after a specific delay.<br>
+	 * The delay is measured in milliseconds.
+	 * @param runnable The {@code Runnable} task to execute.
+	 * @param delay The time in milliseconds to wait before starting the task.
+	 * @return A {@code ScheduledFuture<?>} representing the pending task, or {@code null} if scheduling fails.
 	 */
 	public static ScheduledFuture<?> schedule(Runnable runnable, long delay)
 	{
@@ -128,11 +129,12 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Creates and executes a periodic action that becomes enabled first after the given initial delay.
-	 * @param runnable the task to execute
-	 * @param initialDelay the time to delay first execution
-	 * @param period the period between successive executions
-	 * @return a ScheduledFuture representing pending completion of the task and whose get() method will throw an exception upon cancellation
+	 * Schedules a task to run repeatedly at a fixed rate.<br>
+	 * The task starts after an initial delay and repeats every period.
+	 * @param runnable The {@code Runnable} task to execute.
+	 * @param initialDelay The time in milliseconds to wait before starting the first execution.
+	 * @param period The time in milliseconds between successive executions.
+	 * @return A {@code ScheduledFuture<?>} representing the pending task, or {@code null} if scheduling fails.
 	 */
 	public static ScheduledFuture<?> scheduleAtFixedRate(Runnable runnable, long initialDelay, long period)
 	{
@@ -148,12 +150,12 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Creates and executes a periodic action using high priority thread pool.<br>
-	 * Designed for tasks requiring immediate or high-priority execution.
-	 * @param runnable the task to execute
-	 * @param initialDelay the time to delay first execution
-	 * @param period the period between successive executions
-	 * @return a ScheduledFuture representing pending completion of the task and whose get() method will throw an exception upon cancellation
+	 * Schedules a task to run repeatedly at a fixed rate using the high priority thread pool.<br>
+	 * If the high priority pool is not initialized, it falls back to the standard scheduled pool.
+	 * @param runnable The {@code Runnable} task to execute.
+	 * @param initialDelay The time in milliseconds to wait before starting the first execution.
+	 * @param period The time in milliseconds between successive executions.
+	 * @return A {@code ScheduledFuture<?>} representing the pending task, or {@code null} if scheduling fails.
 	 */
 	public static ScheduledFuture<?> schedulePriorityTaskAtFixedRate(Runnable runnable, long initialDelay, long period)
 	{
@@ -174,8 +176,10 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Executes the given task sometime in the future using the instant thread pool.
-	 * @param runnable the task to execute
+	 * Executes the provided {@code Runnable} task immediately.<br>
+	 * This method uses the internal instant thread pool to run the task.<br>
+	 * Any exception thrown while submitting the task is caught and logged as a warning; exceptions thrown while the task runs are handled by the thread's uncaught exception handler instead.
+	 * @param runnable The {@code Runnable} task to execute.
 	 */
 	public static void execute(Runnable runnable)
 	{
@@ -190,9 +194,12 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Validates delay value to ensure it falls within acceptable bounds.
-	 * @param delay the delay to validate
-	 * @return a valid delay value between MIN_DELAY_MS and ONE_HUNDRED_YEARS_MS
+	 * Checks if the provided {@code delay} is within the allowed range.<br>
+	 * It ensures the value is not less than {@code MIN_DELAY_MS}.<br>
+	 * It also ensures the value does not exceed {@code ONE_HUNDRED_YEARS_MS}.<br>
+	 * If the input is out of bounds, it logs a warning and returns the nearest valid limit.
+	 * @param delay The delay in milliseconds to validate.
+	 * @return The validated delay as a {@code long}.
 	 */
 	private static long validateDelay(long delay)
 	{
@@ -214,7 +221,9 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Shutdown thread pooling system correctly.
+	 * Shuts down all active thread pools managed by {@code ThreadPool}.<br>
+	 * This method attempts to stop the scheduled, instant, and high priority pools.<br>
+	 * It catches any {@code Throwable} during the shutdown process.
 	 */
 	public static void shutdown()
 	{
@@ -235,8 +244,9 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Handles tasks rejected by ThreadPoolExecutor by running them in new thread or current thread.<br>
-	 * Decision based on current thread priority to prevent blocking high priority operations.
+	 * Handles tasks rejected by a {@code ThreadPoolExecutor} by running them in a new thread or the current thread.<br>
+	 * The choice is based on the current thread's priority to avoid blocking high priority operations.<br>
+	 * Tasks rejected after the executor has shut down are discarded.
 	 */
 	private static class RejectedExecutionHandlerImpl implements RejectedExecutionHandler
 	{
@@ -265,16 +275,16 @@ public class ThreadPool
 	}
 	
 	/**
-	 * Wraps a Runnable to handle uncaught exceptions during execution.<br>
-	 * Passes exceptions to the thread's uncaught exception handler for proper error management.
+	 * Wraps a {@code Runnable} to handle uncaught exceptions during execution.<br>
+	 * Exceptions are passed to the thread's uncaught exception handler for proper error management.
 	 */
 	private static class RunnableWrapper implements Runnable
 	{
 		private final Runnable _wrappedRunnable;
 		
 		/**
-		 * Creates a new RunnableWrapper for the specified runnable.
-		 * @param runnable the runnable to wrap
+		 * Creates a new {@code RunnableWrapper} for the specified runnable.
+		 * @param runnable The {@code Runnable} to wrap.
 		 */
 		public RunnableWrapper(Runnable runnable)
 		{

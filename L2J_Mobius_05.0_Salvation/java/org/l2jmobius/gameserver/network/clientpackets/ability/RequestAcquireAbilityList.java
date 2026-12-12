@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillList;
 
 /**
+ * This packet is sent by the client to request a list of available abilities.<br>
+ * It allows the server to determine which skills the player can currently learn or acquire.
  * @author Mobius
  */
 public class RequestAcquireAbilityList extends ClientPacket
@@ -106,7 +108,9 @@ public class RequestAcquireAbilityList extends ClientPacket
 			return;
 		}
 		
-		if ((player.getAbilityPoints() <= 0) || (player.getAbilityPoints() == player.getAbilityPointsUsed()))
+		final int abilityPoints = player.getAbilityPoints();
+		final int abilityPointsUsed = player.getAbilityPointsUsed();
+		if ((abilityPoints <= 0) || (abilityPoints == abilityPointsUsed))
 		{
 			PacketLogger.warning(player + " is trying to learn ability without ability points!");
 			player.removeRequest(AbilityLearnRequest.class);
@@ -209,7 +213,7 @@ public class RequestAcquireAbilityList extends ClientPacket
 			}
 			
 			// Case 3 Learning a skill without having enough points
-			if ((player.getAbilityPoints() - player.getAbilityPointsUsed()) < points)
+			if ((abilityPoints - abilityPointsUsed) < points)
 			{
 				PacketLogger.warning(player + " is trying to learn ability without ability points!");
 				player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -219,7 +223,7 @@ public class RequestAcquireAbilityList extends ClientPacket
 			
 			pointsSpent[learn.getTreeId() - 1] += points;
 			player.addSkill(skill, true);
-			player.setAbilityPointsUsed(player.getAbilityPointsUsed() + points);
+			player.setAbilityPointsUsed(abilityPointsUsed + points);
 		}
 		
 		player.sendPacket(new ExAcquireAPSkillList(player));

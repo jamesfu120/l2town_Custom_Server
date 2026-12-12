@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format:(ch) ddd
+ * This packet is sent by the client to initiate a duel after accepting an invitation.<br>
+ * It signals the {@code DuelManager} to begin the duel process.
  * @author -Wooden-
  */
 public class RequestDuelAnswerStart extends ClientPacket

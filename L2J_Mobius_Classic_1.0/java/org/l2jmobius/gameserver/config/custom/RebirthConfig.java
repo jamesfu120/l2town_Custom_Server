@@ -31,14 +31,9 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * Loads and stores rebirth system configuration values from the custom rebirth configuration file.<br>
- * Provides feature toggles, limits, rewards, visual effects, announcements and configured skill lists.
- * <ul>
- * <li>Loads all rebirth-related settings from Rebirth.ini.</li>
- * <li>Stores parsed skill list definitions for mage and fighter rebirth skills.</li>
- * <li>Stores rebirth skill removal rules and whitelist entries.</li>
- * <li>Exposes configuration values through public static fields for runtime access.</li>
- * </ul>
+ * This class loads and stores the rebirth system configuration from {@code Rebirth.ini}.<br>
+ * It provides access to feature toggles, rewards, skill lists, and other settings via public static fields.<br>
+ * Use this class to retrieve all configured values for the rebirth mechanics at runtime.
  * @author BazookaRpm
  */
 public class RebirthConfig
@@ -95,7 +90,9 @@ public class RebirthConfig
 	public static boolean REBIRTH_GLOBAL_ANNOUNCEMENT_CRITICAL;
 	
 	/**
-	 * Loads all rebirth configuration values from the rebirth configuration file.
+	 * Loads the rebirth configuration from the file.<br>
+	 * This method populates all static fields in {@code RebirthConfig}.<br>
+	 * It reads values like limits, rewards, and skill lists into memory.
 	 */
 	public static void load()
 	{
@@ -132,9 +129,10 @@ public class RebirthConfig
 	}
 	
 	/**
-	 * Parses a semicolon-separated skill list string into a list of entries.
-	 * @param value
-	 * @return The parsed skill list, or an empty list if the value is blank.
+	 * Converts a semicolon-separated string into a {@code List} of strings.<br>
+	 * Returns an empty list if the input is {@code null} or blank.
+	 * @param value The raw string containing skills separated by semicolons.
+	 * @return A {@code List} of individual skill names.
 	 */
 	private static List<String> parseSkillList(String value)
 	{
@@ -147,9 +145,10 @@ public class RebirthConfig
 	}
 	
 	/**
-	 * Parses a comma-separated integer list into a skill id set.
-	 * @param value
-	 * @return The parsed skill id set.
+	 * Converts a comma-separated string into a {@code Set<Integer>}.<br>
+	 * It ignores empty tokens and handles invalid numbers by logging a warning.
+	 * @param value The raw string containing integers separated by commas.
+	 * @return A {@code Set<Integer>} containing the parsed values.
 	 */
 	private static Set<Integer> parseIntegerSet(String value)
 	{
@@ -169,7 +168,7 @@ public class RebirthConfig
 			
 			try
 			{
-				skillIds.add(Integer.valueOf(Integer.parseInt(trimmedToken)));
+				skillIds.add(Integer.valueOf(trimmedToken));
 			}
 			catch (NumberFormatException e)
 			{
@@ -181,9 +180,10 @@ public class RebirthConfig
 	}
 	
 	/**
-	 * Parses a comma-separated protected skill group list.
-	 * @param value
-	 * @return The parsed protected skill groups.
+	 * Converts a comma-separated string into a set of valid skill groups.<br>
+	 * It filters out empty values and ignores any tokens that do not match the allowed categories.
+	 * @param value The raw string containing skill group names separated by commas.
+	 * @return A {@code Set} of normalized, valid skill group strings.
 	 */
 	private static Set<String> parseSkillGroupSet(String value)
 	{

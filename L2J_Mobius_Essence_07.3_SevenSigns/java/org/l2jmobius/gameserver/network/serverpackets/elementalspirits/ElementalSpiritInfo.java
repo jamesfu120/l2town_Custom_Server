@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a network packet containing information about an {@code ElementalSpirit}.<br>
+ * It is used to synchronize the state of the spirit with the game client.
  * @author Magik
  */
 public class ElementalSpiritInfo extends AbstractElementalSpiritPacket
@@ -34,6 +36,12 @@ public class ElementalSpiritInfo extends AbstractElementalSpiritPacket
 	private final Player _player;
 	private final byte _type;
 	
+	/**
+	 * Creates a new {@code ElementalSpiritInfo} packet.<br>
+	 * This constructor initializes the data for an elemental spirit update.
+	 * @param player The {@code Player} who owns the spirit.
+	 * @param packetType The specific type of the packet as a {@code byte}.
+	 */
 	public ElementalSpiritInfo(Player player, byte packetType)
 	{
 		_player = player;

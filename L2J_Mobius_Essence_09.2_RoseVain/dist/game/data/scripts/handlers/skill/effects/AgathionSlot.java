@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of stats to a specific {@code Agathion} slot.<br>
+ * This effect modifies character attributes based on the equipped pet's configuration.
  * @author Mobius
  */
 public class AgathionSlot extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code AgathionSlot} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public AgathionSlot(StatSet params)
 	{
 		super(params, Stat.AGATHION_SLOTS);

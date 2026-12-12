@@ -125,9 +125,9 @@
 	<item id="10079" /> <!-- Battle Manual - Courage -->
 	<item id="10076" /> <!-- Battle Manual - Disarm -->
 	<item id="8616" /> <!-- Spellbook: Summon Friend -->
-	<item id="8890" /> <!-- Spellbook: Summon Attractive Cubic -->
-	<item id="8891" /> <!-- Spellbook: Aura Flash -->
-	<item id="8909" /> <!-- Blueprint: Summon Swoop Cannon -->
-	<item id="8945" /> <!-- Spellbook: Celestial Shield -->
-	<item id="8946" /> <!-- Spellbook: Invocation -->
+	<item id="8890" count="10" restock_delay="60" /> <!-- Spellbook: Summon Attractive Cubic -->
+	<item id="8891" count="10" restock_delay="60" /> <!-- Spellbook: Aura Flash -->
+	<item id="8909" count="5" restock_delay="60" /> <!-- Blueprint: Summon Swoop Cannon -->
+	<item id="8945" count="10" restock_delay="60" /> <!-- Spellbook: Celestial Shield -->
+	<item id="8946" count="10" restock_delay="60" /> <!-- Spellbook: Invocation -->
 </list>

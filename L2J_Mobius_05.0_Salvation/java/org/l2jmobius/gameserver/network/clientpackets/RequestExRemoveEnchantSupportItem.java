@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.serverpackets.ExRemoveEnchantSupportItemResult;
 
 /**
+ * Handles the client request to remove a support item from an enchantment.<br>
+ * This packet is used by {@code Player} objects to manage enchanted items.
  * @author Sdw
  */
 public class RequestExRemoveEnchantSupportItem extends ClientPacket

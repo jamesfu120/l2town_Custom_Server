@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.HennaItemDrawInfo;
 
+/**
+ * This packet is sent by the client to request information about a specific {@code Henna} item.<br>
+ * It allows the server to identify which henna the player is interacting with and return the correct data.
+ */
 public class RequestHennaItemInfo extends ClientPacket
 {
 	private int _symbolId;

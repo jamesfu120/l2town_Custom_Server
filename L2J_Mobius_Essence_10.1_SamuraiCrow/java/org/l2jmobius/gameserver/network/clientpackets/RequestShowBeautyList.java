@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExResponseBeautyList;
 
 /**
+ * This packet is sent by the client to request a list of beauty items.<br>
+ * It allows the server to identify which beauty data should be displayed to the player.
  * @author Sdw
  */
 public class RequestShowBeautyList extends ClientPacket

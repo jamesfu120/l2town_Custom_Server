@@ -1,0 +1,155 @@
+/*
+ * This file is part of the L2J Mobius project.
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+package ai.areas.TalkingIsland.Pantheon;
+
+import org.l2jmobius.gameserver.entity.Location;
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.script.Script;
+import org.l2jmobius.gameserver.network.NpcStringId;
+import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+
+import quests.Q10320_LetsGoToTheCentralSquare.Q10320_LetsGoToTheCentralSquare;
+
+/**
+ * This class handles the artificial intelligence for NPCs located in the {@code Pantheon} area.<br>
+ * It manages specific behaviors and interactions for entities within this zone.
+ * @author Gladicek
+ */
+public class Pantheon extends Script
+{
+	// NPC
+	private static final int PANTHEON = 32972;
+	
+	// Location
+	private static final Location MUSEUM = new Location(-114711, 243911, -7968);
+	
+	// Misc
+	private static final int MIN_LEVEL = 20;
+	
+	/**
+	 * Private constructor for the {@code Pantheon} class.<br>
+	 * This prevents other classes from creating new instances of this script.<br>
+	 * It initializes the required IDs for spawning and talking.
+	 */
+	private Pantheon()
+	{
+		addSpawnId(PANTHEON);
+		addStartNpc(PANTHEON);
+		addFirstTalkId(PANTHEON);
+		addTalkId(PANTHEON);
+	}
+	
+	/**
+	 * Handles specific events triggered by the {@code Pantheon} script.<br>
+	 * It processes teleport requests and level checks.
+	 * @param event The unique identifier for the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		String htmltext = null;
+		switch (event)
+		{
+			case "32972-1.html":
+			{
+				htmltext = event;
+				break;
+			}
+			case "teleport_museum":
+			{
+				if (player.getLevel() < MIN_LEVEL)
+				{
+					htmltext = "32972-noteleport.html";
+				}
+				else
+				{
+					player.teleToLocation(MUSEUM);
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timer events for the {@code Pantheon} script.<br>
+	 * It broadcasts a message from the NPC.
+	 * @param event The unique identifier for the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer event.
+	 * @param player The {@code Player} instance involved in the timer event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "TEXT_SPAM":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IS_IT_BETTER_TO_END_DESTINY_OR_START_DESTINY);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the player has started the tutorial quest.<br>
+	 * If not, it displays a message on the player's screen.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
+	@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		final QuestState qs = player.getQuestState(Q10320_LetsGoToTheCentralSquare.class.getSimpleName());
+		if (qs == null)
+		{
+			showOnScreenMsg(player, NpcStringId.BEGIN_TUTORIAL_QUESTS, ExShowScreenMessage.TOP_CENTER, 4500);
+		}
+		
+		return npc.getId() + ".html";
+	}
+	
+	/**
+	 * This method is called when the {@code Npc} is first created in the world.<br>
+	 * It initializes a quest timer for the specific NPC instance.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		startScriptTimer("TEXT_SPAM", 10000, npc, true);
+	}
+	
+	/**
+	 * This is the entry point for the {@code Pantheon} class.<br>
+	 * It initializes a new instance of the {@code Pantheon} script.
+	 * @param args Command line arguments passed to the application.
+	 */
+	public static void main(String[] args)
+	{
+		new Pantheon();
+	}
+}

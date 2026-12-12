@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
@@ -35,7 +39,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author UnAfraid
+ * This class handles the parsing and storage of {@code Transform} data from XML files.<br>
+ * It maps configuration values to {@link org.l2jmobius.gameserver.entity.actor.transform.TransformTemplate} objects.
+ * @author UnAfraid, BazookaRpm
  */
 public class TransformData implements IXmlReader
 {
@@ -43,11 +49,20 @@ public class TransformData implements IXmlReader
 	
 	private final Map<Integer, Transform> _transformData = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code TransformData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected TransformData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all transformation data from the configuration files.<br>
+	 * This method clears existing data before parsing new entries.<br>
+	 * It logs the total number of loaded templates to the console.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -56,6 +71,13 @@ public class TransformData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _transformData.size() + " transform templates.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the internal transform data.<br>
+	 * This method iterates through the XML structure to extract stats, skills, and items.<br>
+	 * It maps each found transform into the internal storage based on its unique ID.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -67,19 +89,13 @@ public class TransformData implements IXmlReader
 				{
 					if ("transform".equalsIgnoreCase(d.getNodeName()))
 					{
-						NamedNodeMap attrs = d.getAttributes();
-						final StatSet set = new StatSet();
-						for (int i = 0; i < attrs.getLength(); i++)
-						{
-							final Node att = attrs.item(i);
-							set.set(att.getNodeName(), att.getNodeValue());
-						}
-						
+						final StatSet set = new StatSet(parseAttributes(d));
 						final Transform transform = new Transform(set);
 						for (Node cd = d.getFirstChild(); cd != null; cd = cd.getNextSibling())
 						{
-							final boolean isMale = "Male".equalsIgnoreCase(cd.getNodeName());
-							if ("Male".equalsIgnoreCase(cd.getNodeName()) || "Female".equalsIgnoreCase(cd.getNodeName()))
+							final String cdName = cd.getNodeName();
+							final boolean isMale = "Male".equalsIgnoreCase(cdName);
+							if (isMale || "Female".equalsIgnoreCase(cdName))
 							{
 								TransformTemplate templateData = null;
 								for (Node z = cd.getFirstChild(); z != null; z = z.getNextSibling())
@@ -99,10 +115,10 @@ public class TransformData implements IXmlReader
 													case "collision":
 													case "moving":
 													{
-														attrs = s.getAttributes();
-														for (int i = 0; i < attrs.getLength(); i++)
+														final NamedNodeMap commonAttrs = s.getAttributes();
+														for (int i = 0; i < commonAttrs.getLength(); i++)
 														{
-															final Node att = attrs.item(i);
+															final Node att = commonAttrs.item(i);
 															set.set(att.getNodeName(), att.getNodeValue());
 														}
 														break;
@@ -126,9 +142,9 @@ public class TransformData implements IXmlReader
 											{
 												if ("skill".equals(s.getNodeName()))
 												{
-													attrs = s.getAttributes();
-													final int skillId = parseInteger(attrs, "id");
-													final int skillLevel = parseInteger(attrs, "level");
+													final NamedNodeMap skillAttrs = s.getAttributes();
+													final int skillId = parseInteger(skillAttrs, "id");
+													final int skillLevel = parseInteger(skillAttrs, "level");
 													templateData.addSkill(new SkillHolder(skillId, skillLevel));
 												}
 											}
@@ -159,10 +175,10 @@ public class TransformData implements IXmlReader
 											{
 												if ("skill".equals(s.getNodeName()))
 												{
-													attrs = s.getAttributes();
-													final int skillId = parseInteger(attrs, "id");
-													final int skillLevel = parseInteger(attrs, "level");
-													final int minLevel = parseInteger(attrs, "minLevel");
+													final NamedNodeMap skillAttrs = s.getAttributes();
+													final int skillId = parseInteger(skillAttrs, "id");
+													final int skillLevel = parseInteger(skillAttrs, "level");
+													final int minLevel = parseInteger(skillAttrs, "minLevel");
 													templateData.addAdditionalSkill(new AdditionalSkillHolder(skillId, skillLevel, minLevel));
 												}
 											}
@@ -180,9 +196,9 @@ public class TransformData implements IXmlReader
 											{
 												if ("item".equals(s.getNodeName()))
 												{
-													attrs = s.getAttributes();
-													final int itemId = parseInteger(attrs, "id");
-													final boolean allowed = parseBoolean(attrs, "allowed");
+													final NamedNodeMap itemAttrs = s.getAttributes();
+													final int itemId = parseInteger(itemAttrs, "id");
+													final boolean allowed = parseBoolean(itemAttrs, "allowed");
 													templateData.addAdditionalItem(new AdditionalItemHolder(itemId, allowed));
 												}
 											}
@@ -196,21 +212,13 @@ public class TransformData implements IXmlReader
 												transform.setTemplate(isMale, templateData);
 											}
 											
-											final StatSet levelsSet = new StatSet();
 											for (Node s = z.getFirstChild(); s != null; s = s.getNextSibling())
 											{
 												if ("level".equals(s.getNodeName()))
 												{
-													attrs = s.getAttributes();
-													for (int i = 0; i < attrs.getLength(); i++)
-													{
-														final Node att = attrs.item(i);
-														levelsSet.set(att.getNodeName(), att.getNodeValue());
-													}
+													templateData.addLevelData(new TransformLevelData(new StatSet(parseAttributes(s))));
 												}
 											}
-											
-											templateData.addLevelData(new TransformLevelData(levelsSet));
 											break;
 										}
 									}
@@ -226,15 +234,21 @@ public class TransformData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the {@link Transform} instance associated with the specified ID.
-	 * @param id the unique identifier of the transform.
-	 * @return the {@link Transform} instance associated with the ID, or {@code null} if not found.
+	 * Retrieves a {@code Transform} object based on its unique identifier.<br>
+	 * This method looks up the data in the internal cache.
+	 * @param id The unique integer ID of the transform to find.
+	 * @return The corresponding {@code Transform} object, or {@code null} if not found.
 	 */
 	public Transform getTransform(int id)
 	{
 		return _transformData.get(id);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code TransformData}.<br>
+	 * Use this method to get the global data manager for transforms.
+	 * @return The single instance of {@code TransformData}.
+	 */
 	public static TransformData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

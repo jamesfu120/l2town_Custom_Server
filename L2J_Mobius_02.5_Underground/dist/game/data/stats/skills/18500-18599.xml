@@ -151,7 +151,7 @@
 		<castRange>100</castRange>
 		<coolTime>500</coolTime>
 		<hitTime>120000</hitTime>
-		<mpConsume>10</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="18515" toLevel="3" name="Decrease P. Def.">
@@ -173,7 +173,7 @@
 				<amount>
 					<value level="1">-10</value>
 					<value level="2">-30</value>
-					<value level="2">-50</value>
+					<value level="3">-50</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -198,7 +198,7 @@
 		<castRange>100</castRange>
 		<coolTime>500</coolTime>
 		<hitTime>120000</hitTime>
-		<mpConsume>10</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="18517" toLevel="1" name="Top-grade Love Potion - Party">

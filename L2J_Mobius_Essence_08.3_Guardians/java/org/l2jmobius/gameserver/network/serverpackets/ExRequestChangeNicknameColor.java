@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles a request from the client to change the color of their nickname.<br>
+ * It allows for customization of the player's visual identity in the game world.
  * @author Gnacik
  */
 public class ExRequestChangeNicknameColor extends ServerPacket
 {
 	private final int _itemId;
 	
+	/**
+	 * This packet is sent to the server to request a nickname color change.<br>
+	 * It contains the unique identifier for the item used in this action.
+	 * @param itemId The {@code int} ID of the item being used.
+	 */
 	public ExRequestChangeNicknameColor(int itemId)
 	{
 		_itemId = itemId;

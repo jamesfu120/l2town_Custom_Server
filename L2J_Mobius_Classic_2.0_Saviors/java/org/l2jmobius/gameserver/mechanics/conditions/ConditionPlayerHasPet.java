@@ -30,15 +30,17 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerHasPet.
+ * Checks if a {@code Player} currently has an active pet.<br>
+ * This condition is used to verify the presence of a {@code Summon} entity associated with the player.
  */
 public class ConditionPlayerHasPet extends Condition
 {
 	private final List<Integer> _controlItemIds;
 	
 	/**
-	 * Instantiates a new condition player has pet.
-	 * @param itemIds the item ids
+	 * Creates a new condition to check if a player has a specific pet.<br>
+	 * This constructor initializes the required item IDs for the check.
+	 * @param itemIds A {@code List<Integer>} containing the IDs of the items that represent pets.
 	 */
 	public ConditionPlayerHasPet(List<Integer> itemIds)
 	{
@@ -52,6 +54,15 @@ public class ConditionPlayerHasPet extends Condition
 		}
 	}
 	
+	/**
+	 * Checks if the {@code effector} has a valid pet.<br>
+	 * This method verifies that the player's pet is controlled by an item in the allowed list.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

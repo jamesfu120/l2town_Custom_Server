@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00162_CurseOfTheUndergroundFortress;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Curse of the Underground Fortress (162)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00162_CurseOfTheUndergroundFortress extends Quest
 {
@@ -72,70 +76,18 @@ public class Q00162_CurseOfTheUndergroundFortress extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (event)
-			{
-				case "30147-03.htm":
-				{
-					htmltext = event;
-					break;
-				}
-				case "30147-04.htm":
-				{
-					qs.startQuest();
-					htmltext = event;
-					break;
-				}
-			}
+			return null;
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1))
+		if (event.equals("uno_q0314_04.htm"))
 		{
-			if (MONSTERS_SKULLS.containsKey(npc.getId()))
-			{
-				if (getRandom(100) < MONSTERS_SKULLS.get(npc.getId()))
-				{
-					long skulls = getQuestItemsCount(killer, ELF_SKULL);
-					if (skulls < 3)
-					{
-						giveItems(killer, ELF_SKULL, 1);
-						if (((++skulls) >= 3) && (getQuestItemsCount(killer, BONE_FRAGMENT) >= 10))
-						{
-							qs.setCond(2, true);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-				}
-			}
-			else if (MONSTERS_BONES.containsKey(npc.getId()) && (getRandom(100) < MONSTERS_BONES.get(npc.getId())))
-			{
-				long bones = getQuestItemsCount(killer, BONE_FRAGMENT);
-				if (bones < 10)
-				{
-					giveItems(killer, BONE_FRAGMENT, 1);
-					if (((++bones) >= 10) && (getQuestItemsCount(killer, ELF_SKULL) >= 3))
-					{
-						qs.setCond(2, true);
-					}
-					else
-					{
-						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-				}
-			}
+			qs.startQuest();
+			return event;
 		}
+		
+		return event.equals("uno_q0314_03.htm") ? event : null;
 	}
 	
 	@Override
@@ -147,7 +99,7 @@ public class Q00162_CurseOfTheUndergroundFortress extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getRace() != Race.DARK_ELF) ? (player.getLevel() >= MIN_LEVEL) ? "30147-02.htm" : "30147-01.htm" : "30147-00.htm";
+				htmltext = (player.getRace() != Race.DARK_ELF) ? (player.getLevel() >= MIN_LEVEL) ? "uno_q0314_02.htm" : "uno_q0314_01.htm" : "uno_q0314_00.htm";
 				break;
 			}
 			case State.STARTED:
@@ -158,11 +110,11 @@ public class Q00162_CurseOfTheUndergroundFortress extends Quest
 					addExpAndSp(player, 22652, 1004);
 					giveAdena(player, 24000, true);
 					qs.exitQuest(false, true);
-					htmltext = "30147-06.html";
+					htmltext = "uno_q0314_06.html";
 				}
 				else
 				{
-					htmltext = "30147-05.html";
+					htmltext = "uno_q0314_05.html";
 				}
 				break;
 			}
@@ -174,5 +126,56 @@ public class Q00162_CurseOfTheUndergroundFortress extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isCond(1))
+		{
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		final Integer skullChance = MONSTERS_SKULLS.get(npcId);
+		if (skullChance != null)
+		{
+			long skulls = getQuestItemsCount(killer, ELF_SKULL);
+			if ((getRandom(100) < skullChance) && (skulls < 3))
+			{
+				giveItems(killer, ELF_SKULL, 1);
+				if (((++skulls) >= 3) && (getQuestItemsCount(killer, BONE_FRAGMENT) >= 10))
+				{
+					qs.setCond(2, true);
+				}
+				else
+				{
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+			
+			return;
+		}
+		
+		final Integer boneChance = MONSTERS_BONES.get(npcId);
+		if (boneChance == null)
+		{
+			return;
+		}
+		
+		long bones = getQuestItemsCount(killer, BONE_FRAGMENT);
+		if ((getRandom(100) < boneChance) && (bones < 10))
+		{
+			giveItems(killer, BONE_FRAGMENT, 1);
+			if (((++bones) >= 10) && (getQuestItemsCount(killer, ELF_SKULL) >= 3))
+			{
+				qs.setCond(2, true);
+			}
+			else
+			{
+				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
+		}
 	}
 }

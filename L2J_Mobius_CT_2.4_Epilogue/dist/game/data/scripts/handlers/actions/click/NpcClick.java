@@ -33,26 +33,19 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcFirstTalk;
 import org.l2jmobius.gameserver.network.serverpackets.MoveToPawn;
 
+/**
+ * Handles the logic triggered when a {@code Player} clicks on an {@code Npc}.<br>
+ * It manages interactions such as opening dialogues or triggering specific NPC behaviors.
+ */
 public class NpcClick implements IActionClickHandler
 {
 	/**
-	 * Manage actions when a player click on the Npc.<br>
-	 * <br>
-	 * <b><u>Actions on first click on the Npc (Select it)</u>:</b><br>
-	 * <li>Set the Npc as target of the Player player (if necessary)</li>
-	 * <li>Send a Server->Client packet MyTargetSelected to the Player player (display the select window)</li>
-	 * <li>If Npc is autoAttackable, send a Server->Client packet StatusUpdate to the Player in order to update Npc HP bar</li>
-	 * <li>Send a Server->Client packet ValidateLocation to correct the Npc position and heading on the client</li><br>
-	 * <br>
-	 * <b><u>Actions on second click on the Npc (Attack it/Intercat with it)</u>:</b><br>
-	 * <li>Send a Server->Client packet MyTargetSelected to the Player player (display the select window)</li>
-	 * <li>If Npc is autoAttackable, notify the Player AI with ATTACK (after a height verification)</li>
-	 * <li>If Npc is NOT autoAttackable, notify the Player AI with INTERACT (after a distance verification) and show message</li><br>
-	 * <font color=#FF0000><b><u>Caution</u>: Each group of Server->Client packet must be terminated by a ActionFailed packet in order to avoid that client wait an other packet</b></font><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b><br>
-	 * <li>Client packet : Action, AttackRequest</li><br>
-	 * @param player The Player that start an action on the Npc
+	 * Handles the logic when a {@code Player} clicks on a {@code WorldObject}.<br>
+	 * It manages targeting, attacking, and interacting with NPCs.
+	 * @param player The {@code Player} who performed the action.
+	 * @param target The {@code WorldObject} that was clicked.
+	 * @param interact A boolean indicating if the interaction key was pressed.
+	 * @return {@code true} if the action was processed successfully, otherwise {@code false}.
 	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
@@ -80,11 +73,12 @@ public class NpcClick implements IActionClickHandler
 		else if (interact)
 		{
 			// Check if the player is attackable (without a forced attack) and isn't dead.
-			if (target.isAutoAttackable(player) && !target.asCreature().isAlikeDead())
+			final boolean autoAttackable = target.isAutoAttackable(player);
+			if (autoAttackable && !target.asCreature().isAlikeDead())
 			{
 				player.getAI().setIntentionAttack(target);
 			}
-			else if (!target.isAutoAttackable(player))
+			else if (!autoAttackable)
 			{
 				// Calculate the distance between the Player and the Npc.
 				if (!npc.canInteract(player))
@@ -143,6 +137,11 @@ public class NpcClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance for this action.<br>
+	 * This method returns a constant value representing an {@code Npc}.
+	 * @return the {@code InstanceType} associated with this click handler.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutItemResultForVariationMake;
 
 /**
- * Format:(ch) d
+ * This packet is sent by the client to confirm a target item for a augmentation craft.<br>
+ * It contains the {@code long} ID of the item being targeted.
  * @author -Wooden-
  */
 public class RequestConfirmTargetItem extends AbstractRefinePacket

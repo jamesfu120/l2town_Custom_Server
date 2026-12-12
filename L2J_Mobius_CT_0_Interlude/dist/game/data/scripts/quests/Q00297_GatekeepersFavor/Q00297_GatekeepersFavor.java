@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Gatekeeper's Favor (297)
+ */
 public class Q00297_GatekeepersFavor extends Quest
 {
 	// Item
@@ -54,7 +57,7 @@ public class Q00297_GatekeepersFavor extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30540-03.htm"))
+		if (event.equals("30540-03.htm") && st.isCreated() && (player.getLevel() >= 15))
 		{
 			st.startQuest();
 		}

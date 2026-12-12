@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about an extended hero book to the client.<br>
+ * It is used by {@code HeroBookManager} to synchronize specific book data.
  * @author Atronic
  */
 public class ExHeroBookInfo extends ServerPacket
@@ -37,12 +39,19 @@ public class ExHeroBookInfo extends ServerPacket
 	private final int _chance;
 	private final int _maxPoints;
 	
+	/**
+	 * Creates a new {@code ExHeroBookInfo} packet from a hero book holder.<br>
+	 * This constructor initializes the level and points based on the current state of the holder.
+	 * @param holder The {@code HeroBookInfoHolder} containing the data to be sent to the client.
+	 */
 	public ExHeroBookInfo(HeroBookInfoHolder holder)
 	{
-		_level = holder.getCurrentLevel();
-		_points = Math.min(HeroBookManager.getExpForNextLevel(_level), holder.getCurrentExp());
-		final int expForNextLevel = HeroBookManager.getExpForNextLevel(Math.min(holder.getCurrentLevel(), 300));
-		_chance = (int) Math.min(((double) holder.getCurrentExp() / expForNextLevel) * 10000, 10000);
+		final int currentLevel = holder.getCurrentLevel();
+		_level = currentLevel;
+		final int currentExp = holder.getCurrentExp();
+		_points = Math.min(HeroBookManager.getExpForNextLevel(_level), currentExp);
+		final int expForNextLevel = HeroBookManager.getExpForNextLevel(Math.min(currentLevel, 300));
+		_chance = (int) Math.min(((double) currentExp / expForNextLevel) * 10000, 10000);
 		_maxPoints = HeroBookManager.getExpForNextLevel(_level);
 	}
 	

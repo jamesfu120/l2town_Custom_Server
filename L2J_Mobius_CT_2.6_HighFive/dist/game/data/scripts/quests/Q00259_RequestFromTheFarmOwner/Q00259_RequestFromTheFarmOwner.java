@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00259_RequestFromTheFarmOwner;
 
@@ -25,11 +29,10 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Request from the Farm Owner (259)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00259_RequestFromTheFarmOwner extends Quest
 {
@@ -75,12 +78,12 @@ public class Q00259_RequestFromTheFarmOwner extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "30405-03.html":
@@ -111,16 +114,58 @@ public class Q00259_RequestFromTheFarmOwner extends Quest
 			}
 			case "30497-03.html":
 			{
-				qs.startQuest();
-				htmltext = event;
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "30497-06.html":
 			{
-				qs.exitQuest(true, true);
-				htmltext = event;
+				if (qs.isStarted())
+				{
+					qs.exitQuest(true, true);
+					htmltext = event;
+				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		final int npcId = npc.getId();
+		String htmltext = getNoQuestMsg(player);
+		if (npcId == EDMOND)
+		{
+			if (qs.isCreated())
+			{
+				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30497-02.htm" : "30497-01.html";
+			}
+			else if (qs.isStarted())
+			{
+				final long skins = getQuestItemsCount(player, SPIDER_SKIN);
+				if (skins > 0)
+				{
+					giveAdena(player, (skins * SKIN_REWARD) + ((skins >= SKIN_COUNT) ? SKIN_BONUS : 0), true);
+					takeItems(player, SPIDER_SKIN, -1);
+					htmltext = "30497-05.html";
+				}
+				else
+				{
+					htmltext = "30497-04.html";
+				}
+			}
+		}
+		// Marius only offers the exchange while the quest is under way.
+		else if ((npcId == MARIUS) && qs.isStarted())
+		{
+			htmltext = (getQuestItemsCount(player, SPIDER_SKIN) >= SKIN_COUNT) ? "30405-02.html" : "30405-01.html";
 		}
 		
 		return htmltext;
@@ -129,55 +174,15 @@ public class Q00259_RequestFromTheFarmOwner extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getQuestState(killer, false);
-		if (qs != null)
+		// Retail hands the skin to one party member near the kill who is on the quest.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 1, npc);
+		if (qs == null)
 		{
-			giveItems(killer, SPIDER_SKIN, 1);
-			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
-		{
-			case EDMOND:
-			{
-				switch (qs.getState())
-				{
-					case State.CREATED:
-					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? "30497-02.htm" : "30497-01.html";
-						break;
-					}
-					case State.STARTED:
-					{
-						if (hasQuestItems(player, SPIDER_SKIN))
-						{
-							final long skins = getQuestItemsCount(player, SPIDER_SKIN);
-							giveAdena(player, (skins * SKIN_REWARD) + ((skins >= 10) ? SKIN_BONUS : 0), true);
-							takeItems(player, SPIDER_SKIN, -1);
-							htmltext = "30497-05.html";
-						}
-						else
-						{
-							htmltext = "30497-04.html";
-						}
-						break;
-					}
-				}
-				break;
-			}
-			case MARIUS:
-			{
-				htmltext = (getQuestItemsCount(player, SPIDER_SKIN) >= SKIN_COUNT) ? "30405-02.html" : "30405-01.html";
-				break;
-			}
+			return;
 		}
 		
-		return htmltext;
+		final Player member = qs.getPlayer();
+		giveItems(member, SPIDER_SKIN, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

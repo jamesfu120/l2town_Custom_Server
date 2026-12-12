@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.network.serverpackets.alchemy.ExAlchemyConversio
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles the client request to perform an alchemy conversion.<br>
+ * It processes the transformation of items based on {@code AlchemyData}.<br>
+ * This packet is sent by the player when interacting with an alchemy station.
  * @author Sdw
  */
 public class RequestAlchemyConversion extends ClientPacket

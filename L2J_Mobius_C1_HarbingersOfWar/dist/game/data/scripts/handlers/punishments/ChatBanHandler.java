@@ -26,11 +26,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * This class handles chat ban punishment.
+ * This class handles the logic for {@code PunishmentType}.CHAT_BAN punishments.<br>
+ * It manages restricting a player's ability to use the chat system.
  * @author UnAfraid
  */
 public class ChatBanHandler implements IPunishmentHandler
 {
+	/**
+	 * Starts the punishment process for a specific task.<br>
+	 * This method identifies affected players based on the {@code PunishmentTask} data.<br>
+	 * It applies the chat ban to characters, accounts, IP addresses, or hardware IDs.
+	 * @param task The {@code PunishmentTask} containing the details of the punishment.
+	 */
 	@Override
 	public void onStart(PunishmentTask task)
 	{
@@ -88,6 +95,12 @@ public class ChatBanHandler implements IPunishmentHandler
 		}
 	}
 	
+	/**
+	 * This method is called when a punishment task finishes.<br>
+	 * It removes the active chat ban from the affected player or account.<br>
+	 * The logic checks if the target is a character, account, IP, or HWID.
+	 * @param task The {@code PunishmentTask} that has completed.
+	 */
 	@Override
 	public void onEnd(PunishmentTask task)
 	{
@@ -146,9 +159,11 @@ public class ChatBanHandler implements IPunishmentHandler
 	}
 	
 	/**
-	 * Applies all punishment effects from the player.
-	 * @param task
-	 * @param player
+	 * Applies a specific punishment to a {@code Player}.<br>
+	 * It calculates the remaining time for the ban.<br>
+	 * It sends a notification message and an update packet to the player.
+	 * @param task The {@code PunishmentTask} containing the ban details.
+	 * @param player The {@code Player} who will receive the punishment.
 	 */
 	private void applyToPlayer(PunishmentTask task, Player player)
 	{
@@ -184,8 +199,10 @@ public class ChatBanHandler implements IPunishmentHandler
 	}
 	
 	/**
-	 * Removes any punishment effects from the player.
-	 * @param player
+	 * Removes the chat ban from a specific player.<br>
+	 * This method enables chat for the {@code Player}.<br>
+	 * It sends the appropriate system messages to the client.
+	 * @param player The {@code Player} instance to update.
 	 */
 	private void removeFromPlayer(Player player)
 	{
@@ -193,6 +210,11 @@ public class ChatBanHandler implements IPunishmentHandler
 		// player.sendPacket(new EtcStatusUpdate(player));
 	}
 	
+	/**
+	 * Retrieves the type of punishment associated with this handler.<br>
+	 * This method returns a constant value from {@code PunishmentType}.
+	 * @return The {@code PunishmentType} for this specific handler.
+	 */
 	@Override
 	public PunishmentType getType()
 	{

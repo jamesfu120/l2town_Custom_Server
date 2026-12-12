@@ -55,6 +55,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles a request from the client to restart a specific point.<br>
+ * This packet is used to trigger the reset of game mechanics or locations.
  * @author Mobius
  */
 public class RequestRestartPoint extends ClientPacket
@@ -132,10 +134,11 @@ public class RequestRestartPoint extends ClientPacket
 		if ((castle != null) && castle.getSiege().isInProgress() && (player.getClan() != null) && castle.getSiege().checkIsAttacker(player.getClan()))
 		{
 			// Schedule respawn delay for attacker.
-			ThreadPool.schedule(new DeathTask(player), castle.getSiege().getAttackerRespawnDelay());
-			if (castle.getSiege().getAttackerRespawnDelay() > 0)
+			final int attackerRespawnDelay = castle.getSiege().getAttackerRespawnDelay();
+			ThreadPool.schedule(new DeathTask(player), attackerRespawnDelay);
+			if (attackerRespawnDelay > 0)
 			{
-				player.sendMessage("You will be re-spawned in " + (castle.getSiege().getAttackerRespawnDelay() / 1000) + " seconds");
+				player.sendMessage("You will be re-spawned in " + (attackerRespawnDelay / 1000) + " seconds");
 			}
 			return;
 		}
@@ -143,6 +146,12 @@ public class RequestRestartPoint extends ClientPacket
 		portPlayer(player);
 	}
 	
+	/**
+	 * Handles the teleportation logic for a {@code Player} based on requested point types.<br>
+	 * It checks various conditions such as clan ownership and siege status to determine the destination.<br>
+	 * The method also handles experience restoration and resurrection mechanics where applicable.
+	 * @param player The {@code Player} object to be teleported.
+	 */
 	private void portPlayer(Player player)
 	{
 		Location loc = null;
@@ -270,11 +279,17 @@ public class RequestRestartPoint extends ClientPacket
 					return;
 				}
 				
+				// Feather of Blessing can be used once every 5 minutes.
+				if (!player.isGM() && player.isAffectedBySkill(CommonSkill.FEATHER_OF_BLESSING.getId()))
+				{
+					return;
+				}
+				
 				if (player.isGM())
 				{
 					player.doRevive(100);
 				}
-				else if (player.destroyItemByItemId(ItemProcessType.FEE, 10649, 1, player, false) /* || player.destroyItemByItemId("Feather", 13300, 1, player, false) || player.destroyItemByItemId("Feather", 13128, 1, player, false) */)
+				else if (player.destroyItemByItemId(ItemProcessType.FEE, 10649, 1, player, false) || player.destroyItemByItemId(ItemProcessType.FEE, 29148, 1, player, false) /* || player.destroyItemByItemId("Feather", 13300, 1, player, false) || player.destroyItemByItemId("Feather", 13128, 1, player, false) */)
 				{
 					player.doRevive(100);
 					CommonSkill.FEATHER_OF_BLESSING.getSkill().applyEffects(player, player);

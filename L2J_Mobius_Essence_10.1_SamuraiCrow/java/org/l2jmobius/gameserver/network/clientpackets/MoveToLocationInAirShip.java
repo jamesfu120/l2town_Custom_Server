@@ -25,7 +25,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExMoveToLocationInAirShip;
 import org.l2jmobius.gameserver.network.serverpackets.StopMoveInVehicle;
 
 /**
- * format: ddddddd X:%d Y:%d Z:%d OriginX:%d OriginY:%d OriginZ:%d
+ * Handles the client request to move a character to a specific location within an {@code AirShip}.<br>
+ * It processes coordinates for both the target destination and the origin point.<br>
+ * This packet is used to synchronize movement between the player and the vehicle.
  * @author GodKratos
  */
 public class MoveToLocationInAirShip extends ClientPacket

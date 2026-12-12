@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class handles the final calculation of attributes for a {@code Creature}.<br>
+ * It ensures that all modifiers from items and other sources are correctly applied to the final stats.
  * @author UnAfraid
  */
 public class AttributeFinalizer implements IStatFunction
@@ -34,12 +36,27 @@ public class AttributeFinalizer implements IStatFunction
 	private final AttributeType _type;
 	private final boolean _isWeapon;
 	
+	/**
+	 * Creates a new instance of {@code AttributeFinalizer}.<br>
+	 * This constructor initializes the attribute type and weapon status.
+	 * @param type The {@code AttributeType} to be processed.
+	 * @param isWeapon Set to {@code true} if the attribute belongs to a weapon, otherwise {@code false}.
+	 */
 	public AttributeFinalizer(AttributeType type, boolean isWeapon)
 	{
 		_type = type;
 		_isWeapon = isWeapon;
 	}
 	
+	/**
+	 * Calculates the final value of a specific statistic for a {@code Creature}.<br>
+	 * This method adds attributes from equipment based on whether it is a weapon or armor.<br>
+	 * It ensures that both instance and template values are included in the calculation.
+	 * @param creature The {@code Creature} whose stats are being calculated.
+	 * @param base An {@code OptionalDouble} representing the base value of the stat.
+	 * @param stat The {@code Stat} type to be processed.
+	 * @return The final calculated value as a {@code double}.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{

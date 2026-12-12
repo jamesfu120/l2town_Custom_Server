@@ -289,14 +289,12 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<BLEED>50</BLEED>
-				<DERANGEMENT>40</DERANGEMENT>
-				<SHOCK>40</SHOCK>
+				<INFECTION>50</INFECTION>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>40</SHOCK>
-				<DERANGEMENT>40</DERANGEMENT>
-				<BLEED>50</BLEED>
+				<CONFUSION>40</CONFUSION>
+				<INFECTION>50</INFECTION>
 			</effect>
 			<effect name="VampiricAttack">
 				<amount>4</amount>
@@ -351,7 +349,7 @@
 				<dispel>STUN,9</dispel>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -369,10 +367,10 @@
 				<amount>625</amount>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>50</SLEEP>
+				<STUPOR>50</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>50</SLEEP>
+				<STUPOR>50</STUPOR>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>10</amount>
@@ -383,7 +381,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DamageShield">
@@ -442,7 +440,7 @@
 				<dispel>ROOT_MAGICALLY,9;ROOT_PHYSICALLY,9</dispel>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -457,10 +455,10 @@
 				<amount>38</amount>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>50</POISON>
+				<INFECTION>50</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>50</POISON>
+				<INFECTION>50</INFECTION>
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>10</amount>
@@ -494,8 +492,7 @@
 				<amount>-20</amount>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>20</KNOCKDOWN>
-				<KNOCKBACK>20</KNOCKBACK>
+				<CONFUSION>20</CONFUSION>
 				<PULL>20</PULL>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
@@ -595,10 +592,10 @@
 				<chance>30</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>30</SHOCK>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>30</SHOCK>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>30</amount>
@@ -719,12 +716,12 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>40</SLEEP>
-				<HOLD>40</HOLD>
+				<STUPOR>40</STUPOR>
+				<OBSTRUCTION>40</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>40</SLEEP>
-				<HOLD>40</HOLD>
+				<STUPOR>40</STUPOR>
+				<OBSTRUCTION>40</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>30</amount>
@@ -910,7 +907,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -935,7 +933,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -976,7 +975,6 @@
 			</effect>
 			<effect name="MagicMpCost" fromLevel="2" toLevel="5">
 				<amount>
-					<value level="1">0</value>
 					<value level="2">-7</value>
 					<value level="3">-7</value>
 					<value level="4">-7</value>
@@ -1509,7 +1507,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1533,7 +1532,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1585,7 +1585,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1619,12 +1620,13 @@
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>532</effectPoint>
-		<hitCancelTime>500</hitCancelTime>
+		<hitCancelTime>0.5</hitCancelTime>
 		<hitTime>4000</hitTime>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1662,7 +1664,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1700,7 +1703,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1738,7 +1742,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1776,7 +1781,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1814,7 +1820,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1852,7 +1859,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1949,11 +1957,9 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>20</BLEED>
-				<SHOCK>20</SHOCK>
-				<POISON>20</POISON>
-				<PARALYZE>20</PARALYZE>
-				<SLEEP>20</SLEEP>
+				<INFECTION>20</INFECTION>
+				<CONFUSION>20</CONFUSION>
+				<STUPOR>20</STUPOR>
 			</effect>
 			<effect name="MagicMpCost">
 				<amount>-5</amount>
@@ -2034,6 +2040,12 @@
 		<isMagic>4</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<specialLevel>-1</specialLevel>
+		<effects>
+			<effect name="GiveItemByExp">
+				<exp>100000000</exp>
+				<itemId>34741</itemId> <!-- XP Bottle -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="13377" toLevel="1" name="Scroll: XP">
 		<icon>icon.skill0000</icon>
@@ -2273,7 +2285,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>SEED_TALISMAN1,-1</dispel>
@@ -2291,7 +2303,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>SEED_TALISMAN1,-1</dispel>
@@ -2309,7 +2321,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>SEED_TALISMAN1,-1</dispel>
@@ -2327,7 +2339,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>SEED_TALISMAN1,-1</dispel>
@@ -2345,7 +2357,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>SEED_TALISMAN1,-1</dispel>
@@ -2363,7 +2375,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>SEED_TALISMAN1,-1</dispel>

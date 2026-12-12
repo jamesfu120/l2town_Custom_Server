@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Eva's Gift Box AI.
+ * This class handles the artificial intelligence for {@code EvasGiftBox}.<br>
+ * It defines the behaviors and interactions for this specific NPC script.
  * @author St3eT
  */
 public class EvasGiftBox extends Script
@@ -36,11 +37,24 @@ public class EvasGiftBox extends Script
 	private static final int CORAL = 9692; // Red Coral
 	private static final int CRYSTAL = 9693; // Crystal Fragment
 	
+	/**
+	 * Private constructor for the {@code EvasGiftBox} class.<br>
+	 * It initializes the script by registering the NPC ID.<br>
+	 * This prevents other classes from creating new instances.
+	 */
 	private EvasGiftBox()
 	{
 		addKillId(BOX);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special loot drops based on the killer's status.<br>
+	 * The logic checks if the {@code Player} has a specific abnormal type.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -58,6 +72,11 @@ public class EvasGiftBox extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EvasGiftBox} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new EvasGiftBox();

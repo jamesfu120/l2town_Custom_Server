@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of states for an achievement box.<br>
+ * This enum is used to categorize how a player's achievement box behaves or appears.
  * @author Serenitty
  */
 public enum AchievementBoxStateType

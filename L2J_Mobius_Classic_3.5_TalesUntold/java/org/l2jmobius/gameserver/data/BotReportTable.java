@@ -50,6 +50,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This class manages the reporting and tracking of bot-like behavior in the game.<br>
+ * It provides methods to identify, log, and handle suspicious activities based on predefined criteria.
  * @author BiggBoss
  */
 public class BotReportTable
@@ -76,6 +78,11 @@ public class BotReportTable
 	private Map<Integer, ReportedCharData> _reports;
 	private Map<Integer, PunishHolder> _punishments;
 	
+	/**
+	 * Initializes the {@code BotReportTable} instance.<br>
+	 * This constructor checks if bot reporting is enabled in {@code GeneralConfig}.<br>
+	 * It sets up internal registries and loads punishment data from an XML file.
+	 */
 	protected BotReportTable()
 	{
 		if (GeneralConfig.BOTREPORT_ENABLE)
@@ -107,8 +114,9 @@ public class BotReportTable
 	}
 	
 	/**
-	 * Loads all reports of each reported bot into this cache class.<br>
-	 * Warning: Heavy method, used only on server start up
+	 * Loads the reported character data from the database.<br>
+	 * This method populates the internal reports map and updates reporter points.<br>
+	 * It calculates the last reset time based on the configuration settings.
 	 */
 	private void loadReportedCharData()
 	{
@@ -151,7 +159,7 @@ public class BotReportTable
 				{
 					final ReportedCharData rcd = new ReportedCharData();
 					rcd.addReporter(reporter, date);
-					_reports.put(rset.getInt(COLUMN_BOT_ID), rcd);
+					_reports.put(botId, rcd);
 				}
 				
 				if (date > lastResetTime)
@@ -179,8 +187,9 @@ public class BotReportTable
 	}
 	
 	/**
-	 * Save all reports for each reported bot down to database.<br>
-	 * Warning: Heavy method, used only at server shutdown
+	 * Saves the current reported character data to the database.<br>
+	 * This method clears existing records before inserting new ones.<br>
+	 * It iterates through all reports and their respective reporters.
 	 */
 	public void saveReportedCharData()
 	{
@@ -208,9 +217,12 @@ public class BotReportTable
 	}
 	
 	/**
-	 * Attempts to perform a bot report. R/W to ip and char id registry is synchronized. Triggers bot punish management
-	 * @param reporter (Player who issued the report)
-	 * @return True, if the report was registered, False otherwise
+	 * Reports a target character as a bot.<br>
+	 * This method validates the reporter and the target based on game rules.<br>
+	 * It checks for zone restrictions, clan status, and report limits.<br>
+	 * If successful, it updates the report data and notifies the players.
+	 * @param reporter The {@code Player} who is submitting the report.
+	 * @return {@code true} if the report was successfully submitted, {@code false} otherwise.
 	 */
 	public boolean reportBot(Player reporter)
 	{
@@ -221,7 +233,10 @@ public class BotReportTable
 		}
 		
 		final Creature bot = target.asCreature();
-		if ((!bot.isPlayer() && !bot.isFakePlayer()) || (bot.isFakePlayer() && !bot.asNpc().getTemplate().getFakePlayerInfo().isTalkable()) || (target.getObjectId() == reporter.getObjectId()))
+		final boolean isBotPlayer = bot.isPlayer();
+		final boolean isFakePlayer = bot.isFakePlayer();
+		final int objectId = reporter.getObjectId();
+		if ((!isBotPlayer && !isFakePlayer) || (isFakePlayer && !bot.asNpc().getTemplate().getFakePlayerInfo().isTalkable()) || (target.getObjectId() == objectId))
 		{
 			return false;
 		}
@@ -232,27 +247,29 @@ public class BotReportTable
 			return false;
 		}
 		
-		if (bot.isPlayer() && bot.asPlayer().isInOlympiadMode())
+		if (isBotPlayer && bot.asPlayer().isInOlympiadMode())
 		{
 			reporter.sendPacket(SystemMessageId.THIS_CHARACTER_CANNOT_MAKE_A_REPORT_YOU_CANNOT_MAKE_A_REPORT_WHILE_LOCATED_INSIDE_A_PEACE_ZONE_OR_A_BATTLEGROUND_WHILE_YOU_ARE_AN_OPPOSING_CLAN_MEMBER_DURING_A_CLAN_WAR_OR_WHILE_PARTICIPATING_IN_THE_OLYMPIAD);
 			return false;
 		}
 		
-		if ((bot.getClan() != null) && (reporter.getClan() != null) && bot.getClan().isAtWarWith(reporter.getClan()))
+		final Clan botClan = bot.getClan();
+		final Clan reporterClan = reporter.getClan();
+		if ((botClan != null) && (reporterClan != null) && botClan.isAtWarWith(reporterClan))
 		{
 			reporter.sendPacket(SystemMessageId.YOU_CANNOT_REPORT_WHEN_A_CLAN_WAR_HAS_BEEN_DECLARED);
 			return false;
 		}
 		
-		if (bot.isPlayer() && (bot.asPlayer().getExp() == bot.asPlayer().getStat().getStartingExp()))
+		if (isBotPlayer && (bot.asPlayer().getExp() == bot.asPlayer().getStat().getStartingExp()))
 		{
 			reporter.sendPacket(SystemMessageId.YOU_CANNOT_REPORT_A_CHARACTER_WHO_HAS_NOT_ACQUIRED_ANY_XP_AFTER_CONNECTING);
 			return false;
 		}
 		
 		ReportedCharData rcd = _reports.get(bot.getObjectId());
-		ReporterCharData rcdRep = _charRegistry.get(reporter.getObjectId());
-		final int reporterId = reporter.getObjectId();
+		ReporterCharData rcdRep = _charRegistry.get(objectId);
+		final int reporterId = objectId;
 		
 		synchronized (this)
 		{
@@ -277,7 +294,7 @@ public class BotReportTable
 					return false;
 				}
 				
-				if (!GeneralConfig.BOTREPORT_ALLOW_REPORTS_FROM_SAME_CLAN_MEMBERS && rcd.reportedBySameClan(reporter.getClan()))
+				if (!GeneralConfig.BOTREPORT_ALLOW_REPORTS_FROM_SAME_CLAN_MEMBERS && rcd.reportedBySameClan(reporterClan))
 				{
 					reporter.sendPacket(SystemMessageId.THIS_CHARACTER_CANNOT_MAKE_A_REPORT_THE_TARGET_HAS_ALREADY_BEEN_REPORTED_BY_EITHER_YOUR_CLAN_OR_HAS_ALREADY_BEEN_REPORTED_FROM_YOUR_CURRENT_IP);
 					return false;
@@ -286,7 +303,8 @@ public class BotReportTable
 			
 			if (rcdRep != null)
 			{
-				if (rcdRep.getPointsLeft() == 0)
+				final int pointsLeft = rcdRep.getPointsLeft();
+				if (pointsLeft == 0)
 				{
 					reporter.sendPacket(SystemMessageId.YOU_VE_SPENT_ALL_POINTS_THE_POINTS_WILL_BE_RESET_AT_06_30_SO_THAT_YOU_CAN_USE_THEM_AGAIN);
 					return false;
@@ -297,7 +315,7 @@ public class BotReportTable
 				{
 					final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_CAN_MAKE_ANOTHER_REPORT_IN_S1_MINUTE_S_YOU_HAVE_S2_POINT_S_REMAINING_ON_THIS_ACCOUNT);
 					sm.addInt((int) (reuse / 60000));
-					sm.addInt(rcdRep.getPointsLeft());
+					sm.addInt(pointsLeft);
 					reporter.sendPacket(sm);
 					return false;
 				}
@@ -323,15 +341,16 @@ public class BotReportTable
 		}
 		
 		SystemMessage sm = new SystemMessage(SystemMessageId.C1_WAS_REPORTED_AS_A_BOT);
-		sm.addString(bot.getName());
+		final String botName = bot.getName();
+		sm.addString(botName);
 		reporter.sendPacket(sm);
 		
 		sm = new SystemMessage(SystemMessageId.YOU_HAVE_USED_A_REPORT_POINT_ON_C1_YOU_HAVE_S2_POINTS_REMAINING_ON_THIS_ACCOUNT);
-		sm.addString(bot.getName());
+		sm.addString(botName);
 		sm.addInt(rcdRep.getPointsLeft());
 		reporter.sendPacket(sm);
 		
-		if (bot.isPlayer())
+		if (isBotPlayer)
 		{
 			handleReport(bot.asPlayer(), rcd);
 		}
@@ -340,20 +359,23 @@ public class BotReportTable
 	}
 	
 	/**
-	 * Find the punishs to apply to the given bot and triggers the punish method.
-	 * @param bot (Player to be punished)
-	 * @param rcd (RepotedCharData linked to this bot)
+	 * Processes a report for a specific bot.<br>
+	 * This method determines the appropriate punishment based on the report count.<br>
+	 * It applies punishments from both fixed counts and defined ranges.
+	 * @param bot The {@code Player} object representing the bot being reported.
+	 * @param rcd The {@code ReportedCharData} containing information about the report.
 	 */
 	private void handleReport(Player bot, ReportedCharData rcd)
 	{
+		final Integer reportCount = rcd.getReportCount();
 		// Report count punishment
-		punishBot(bot, _punishments.get(rcd.getReportCount()));
+		punishBot(bot, _punishments.get(reportCount));
 		
 		// Range punishments
 		for (Entry<Integer, PunishHolder> entry : _punishments.entrySet())
 		{
 			final int key = entry.getKey();
-			if ((key < 0) && (Math.abs(key) <= rcd.getReportCount()))
+			if ((key < 0) && (Math.abs(key) <= reportCount))
 			{
 				punishBot(bot, entry.getValue());
 			}
@@ -361,9 +383,11 @@ public class BotReportTable
 	}
 	
 	/**
-	 * Applies the given punish to the bot if the action is secure
-	 * @param bot (Player to punish)
-	 * @param ph (PunishHolder containing the debuff and a possible system message to send)
+	 * Applies punishments to a specific bot.<br>
+	 * It executes the effects defined in the {@code PunishHolder}.<br>
+	 * It also sends a system message if one is configured.
+	 * @param bot The {@code Player} object representing the bot to be punished.
+	 * @param ph The {@code PunishHolder} containing the punishment details.
 	 */
 	private void punishBot(Player bot, PunishHolder ph)
 	{
@@ -382,11 +406,13 @@ public class BotReportTable
 	}
 	
 	/**
-	 * Adds a debuff punishment into the punishments record. If skill does not exist, will log it and return
-	 * @param neededReports (report count to trigger this debuff)
-	 * @param skillId
-	 * @param skillLevel
-	 * @param sysMsg (id of a system message to send when applying the punish)
+	 * Adds a new punishment to the system.<br>
+	 * This method links a specific skill and message to a required number of reports.<br>
+	 * It validates that the skill exists before adding it to the internal map.
+	 * @param neededReports The number of reports required to trigger this punishment.
+	 * @param skillId The unique identifier for the skill to be used as punishment.
+	 * @param skillLevel The level of the skill to be used as punishment.
+	 * @param sysMsg The system message ID to display when the punishment is triggered.
 	 */
 	void addPunishment(int neededReports, int skillId, int skillLevel, int sysMsg)
 	{
@@ -401,6 +427,11 @@ public class BotReportTable
 		}
 	}
 	
+	/**
+	 * Resets the points for all reported characters.<br>
+	 * This method sets every character's points to {@code 7}.<br>
+	 * It also triggers a new scheduled task for resetting points.
+	 */
 	void resetPointsAndSchedule()
 	{
 		synchronized (_charRegistry)
@@ -414,6 +445,12 @@ public class BotReportTable
 		scheduleResetPointTask();
 	}
 	
+	/**
+	 * Schedules the {@code ResetPointTask} to run at a specific time.<br>
+	 * It reads the reset hour and minute from {@code GeneralConfig}.<br>
+	 * If the calculated time has already passed today, it schedules for tomorrow.<br>
+	 * A fallback of 24 hours is used if an error occurs during scheduling.
+	 */
 	private void scheduleResetPointTask()
 	{
 		try
@@ -438,15 +475,22 @@ public class BotReportTable
 		}
 	}
 	
+	/**
+	 * Provides the singleton instance of the {@code BotReportTable}.<br>
+	 * Use this method to access the global bot reporting system.
+	 * @return The single instance of {@code BotReportTable}.
+	 */
 	public static BotReportTable getInstance()
 	{
 		return SingletonHolder.INSTANCE;
 	}
 	
 	/**
-	 * Returns a integer representative number from a connection
-	 * @param player (The Player owner of the connection)
-	 * @return int (hashed ip)
+	 * Converts a player's IP address into a unique integer hash.<br>
+	 * This method parses the IP string from the {@code Player} object.<br>
+	 * It combines the four octets into a single bitwise value.
+	 * @param player The {@code Player} whose IP will be hashed.
+	 * @return The resulting integer representation of the IP address.
 	 */
 	private static int hashIp(Player player)
 	{
@@ -462,10 +506,12 @@ public class BotReportTable
 	}
 	
 	/**
-	 * Checks and return if the abstrat barrier specified by an integer (map key) has accomplished the waiting time
-	 * @param map (a Map to study (Int = barrier, Long = fully qualified unix time)
-	 * @param objectId (an existent map key)
-	 * @return true if the time has passed.
+	 * Checks if a specific amount of time has passed for an object.<br>
+	 * It compares the current system time against the stored timestamp in the {@code Map}.<br>
+	 * The method returns {@code true} if no timestamp exists or if the delay exceeds the configured limit.
+	 * @param map A {@code Map} containing object IDs and their corresponding timestamps.
+	 * @param objectId The unique identifier for the object to check.
+	 * @return {@code true} if the time has passed, otherwise {@code false}.
 	 */
 	private static boolean timeHasPassed(Map<Integer, Long> map, int objectId)
 	{

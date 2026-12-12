@@ -56,7 +56,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSubjobInfo;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Red Libra<br>
+ * This class handles the logic for the {@code Red Libra} event.<br>
+ * It manages the progression and mechanics of this specific long-term game event.
  * @URL https://4ga.me/3OsQCDf
  * @author Mobius, Tanatos
  */
@@ -97,13 +98,27 @@ public class RedLibra extends LongTimeEvent
 	private static final int RED_BUFF_PRICE = 100000000;
 	private static final Location ERATON_LOC = new Location(147342, 23750, -1984);
 	
+	/**
+	 * Private constructor for the {@code RedLibra} class.<br>
+	 * This prevents other classes from creating new instances of this event.<br>
+	 * It initializes the required NPCs and talk IDs during class loading.
+	 */
 	private RedLibra()
 	{
 		addStartNpc(RED, GREEN, BLACK, PINK, BLUE);
 		addFirstTalkId(RED, GREEN, BLACK, PINK, BLUE);
 		addTalkId(RED, GREEN, BLACK, PINK, BLUE);
+		addVariableToClear(STONE_OF_DESTINY_VAR, GREEN_BUFF_VAR);
 	}
 	
+	/**
+	 * Handles the logic for specific Red Libra events.<br>
+	 * It returns the appropriate HTML content based on the provided event name.
+	 * @param event The unique identifier for the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity interacting with the event.
+	 * @return A {@code String} containing the HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -293,6 +308,13 @@ public class RedLibra extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player interacts with an NPC menu.<br>
+	 * This method specifically processes requests for reawakening dual classes.<br>
+	 * It checks requirements like level, adena, and inventory space before updating the player's class.<br>
+	 * If successful, it updates the player's active class and provides rewards.
+	 * @param event The {@code OnNpcMenuSelect} event containing the talker, NPC, and request details.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MENU_SELECT)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(GREEN)
@@ -326,7 +348,7 @@ public class RedLibra extends LongTimeEvent
 					player.abortCast();
 					player.stopAllEffectsExceptThoseThatLastThroughDeath();
 					player.stopAllEffects();
-					player.stopCubics();
+					player.getCubicList().stopAll();
 					player.setActiveClass(classIndex);
 					player.sendPacket(new ExSubjobInfo(player, SubclassInfoType.CLASS_CHANGED));
 					player.sendPacket(getNpcHtmlMessage(player, npc, "34211-reawakenSuccess.htm"));
@@ -344,6 +366,13 @@ public class RedLibra extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Retrieves a list of valid dual classes for a specific player.<br>
+	 * It filters out the player's current class and any non-Ertheia races.<br>
+	 * Only classes belonging to the sixth class group are included.
+	 * @param player The {@code Player} object to check for eligibility.
+	 * @return A {@code List} of available {@code PlayerClass} objects.
+	 */
 	public List<PlayerClass> getAvailableDualclasses(Player player)
 	{
 		final List<PlayerClass> dualClasses = new ArrayList<>();
@@ -358,6 +387,14 @@ public class RedLibra extends LongTimeEvent
 		return dualClasses;
 	}
 	
+	/**
+	 * Retrieves a list of valid dual classes for a specific player.<br>
+	 * It filters out the player's current base and dual classes.<br>
+	 * If a category is provided, it only includes classes within that category.
+	 * @param player The {@code Player} object to check.
+	 * @param cType The {@code CategoryType} to filter by, or {@code null} for all categories.
+	 * @return A {@code List} of available {@code PlayerClass} objects.
+	 */
 	private List<PlayerClass> getDualClasses(Player player, CategoryType cType)
 	{
 		final List<PlayerClass> tempList = new ArrayList<>();
@@ -365,7 +402,8 @@ public class RedLibra extends LongTimeEvent
 		final int dualClassId = player.getPlayerClass().getId();
 		for (PlayerClass temp : dualClassList)
 		{
-			if ((temp.getId() != baseClassId) && (temp.getId() != dualClassId) && ((cType == null) || CategoryData.getInstance().isInCategory(cType, temp.getId())))
+			final int tempId = temp.getId();
+			if ((tempId != baseClassId) && (tempId != dualClassId) && ((cType == null) || CategoryData.getInstance().isInCategory(cType, tempId)))
 			{
 				tempList.add(temp);
 			}
@@ -374,12 +412,28 @@ public class RedLibra extends LongTimeEvent
 		return tempList;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It determines which HTML file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-1.htm";
 	}
 	
+	/**
+	 * Retrieves the HTML message for a specific NPC interaction.<br>
+	 * This method loads the content from a file and creates an {@code NpcHtmlMessage}.<br>
+	 * It returns {@code null} if the requested file cannot be found.
+	 * @param player The {@code Player} who is interacting with the NPC.
+	 * @param npc The {@code Npc} entity providing the message.
+	 * @param fileName The name of the HTML file to load.
+	 * @return An {@code NpcHtmlMessage} object containing the loaded text, or {@code null}.
+	 */
 	private NpcHtmlMessage getNpcHtmlMessage(Player player, Npc npc, String fileName)
 	{
 		final String text = getHtm(player, fileName);
@@ -395,6 +449,12 @@ public class RedLibra extends LongTimeEvent
 		return html;
 	}
 	
+	/**
+	 * Handles the logic for the daily server reset.<br>
+	 * This method clears specific account variables for both online and offline players.<br>
+	 * It checks if the current time is within the valid event period before proceeding.
+	 * @param event The {@code OnDailyReset} event object containing reset details.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -425,6 +485,11 @@ public class RedLibra extends LongTimeEvent
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the main entry point for the {@code RedLibra} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RedLibra();

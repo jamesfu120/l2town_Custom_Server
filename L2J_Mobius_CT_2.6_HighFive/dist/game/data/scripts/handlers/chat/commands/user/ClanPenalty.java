@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.chat.commands.user;
 
@@ -26,8 +30,9 @@ import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Clan Penalty user command.
- * @author Tempy
+ * Handles the {@code ClanPenalty} user command.<br>
+ * This class allows players to view or manage penalties associated with a clan.
+ * @author Tempy, Mobius
  */
 public class ClanPenalty implements IUserCommandHandler
 {
@@ -37,6 +42,13 @@ public class ClanPenalty implements IUserCommandHandler
 		100
 	};
 	
+	/**
+	 * Handles the execution of a clan penalty command.<br>
+	 * This method checks for various clan-related restrictions and sends an HTML message to the player.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -45,40 +57,44 @@ public class ClanPenalty implements IUserCommandHandler
 			return false;
 		}
 		
-		boolean penalty = false;
 		final StringBuilder htmlContent = new StringBuilder(500);
-		htmlContent.append("<html><body><center><table width=270 border=0 bgcolor=111111><tr><td width=170>Penalty</td><td width=100 align=center>Expiration Date</td></tr></table><table width=270 border=0><tr>");
-		if (player.getClanJoinExpiryTime() > System.currentTimeMillis())
-		{
-			htmlContent.append("<td width=170>Unable to join a clan.</td><td width=100 align=center>");
-			htmlContent.append(DATE_FORMAT.format(Instant.ofEpochMilli(player.getClanJoinExpiryTime()).atZone(ZoneId.systemDefault())));
-			htmlContent.append("</td>");
-			penalty = true;
-		}
-		
-		if (player.getClanCreateExpiryTime() > System.currentTimeMillis())
-		{
-			htmlContent.append("<td width=170>Unable to create a clan.</td><td width=100 align=center>");
-			htmlContent.append(DATE_FORMAT.format(Instant.ofEpochMilli(player.getClanCreateExpiryTime()).atZone(ZoneId.systemDefault())));
-			htmlContent.append("</td>");
-			penalty = true;
-		}
-		
+		htmlContent.append("<html><body><center><table width=270 border=0 bgcolor=111111><tr><td width=170>Penalty</td><td width=100 align=center>Expiration Date</td></tr></table><table width=270 border=0>");
+		final int headerLength = htmlContent.length();
+		final long currentTime = System.currentTimeMillis();
 		final Clan clan = player.getClan();
-		if ((clan != null) && (clan.getCharPenaltyExpiryTime() > System.currentTimeMillis()))
+		appendPenalty(htmlContent, "Unable to join a clan.", player.getClanJoinExpiryTime(), currentTime);
+		if (clan != null)
 		{
-			htmlContent.append("<td width=170>Unable to invite a clan member.</td><td width=100 align=center>");
-			htmlContent.append(DATE_FORMAT.format(Instant.ofEpochMilli(clan.getCharPenaltyExpiryTime()).atZone(ZoneId.systemDefault())));
-			htmlContent.append("</td>");
-			penalty = true;
+			appendPenalty(htmlContent, "Unable to invite a clan member.", clan.getCharPenaltyExpiryTime(), currentTime);
 		}
 		
-		if (!penalty)
+		appendPenalty(htmlContent, "Unable to create a clan.", player.getClanCreateExpiryTime(), currentTime);
+		if (clan != null)
 		{
-			htmlContent.append("<td width=170>No penalty is imposed.</td><td width=100 align=center></td>");
+			final int allyPenaltyType = clan.getAllyPenaltyType();
+			if ((allyPenaltyType == Clan.PENALTY_TYPE_CLAN_LEAVED) || (allyPenaltyType == Clan.PENALTY_TYPE_CLAN_DISMISSED))
+			{
+				appendPenalty(htmlContent, "Unable to join an alliance.", clan.getAllyPenaltyExpiryTime(), currentTime);
+			}
+			else if (allyPenaltyType == Clan.PENALTY_TYPE_DISMISS_CLAN)
+			{
+				appendPenalty(htmlContent, "Unable to invite a new alliance member.", clan.getAllyPenaltyExpiryTime(), currentTime);
+			}
+			else if (allyPenaltyType == Clan.PENALTY_TYPE_DISSOLVE_ALLY)
+			{
+				appendPenalty(htmlContent, "Unable to create an alliance.", clan.getAllyPenaltyExpiryTime(), currentTime);
+			}
+			
+			appendPenalty(htmlContent, "The request to dissolve the clan is currently being processed. (Restrictions are now going to be imposed on the use of clan functions)", clan.getDissolvingExpiryTime(), currentTime);
 		}
 		
-		htmlContent.append("</tr></table><img src=\"L2UI.SquareWhite\" width=270 height=1></center></body></html>");
+		// Nothing was appended after the header.
+		if (htmlContent.length() == headerLength)
+		{
+			htmlContent.append("<tr><td width=170>No penalty is imposed.</td><td width=100 align=center></td></tr>");
+		}
+		
+		htmlContent.append("</table><img src=\"L2UI.SquareWhite\" width=270 height=1></center></body></html>");
 		
 		final NpcHtmlMessage penaltyHtml = new NpcHtmlMessage();
 		penaltyHtml.setHtml(htmlContent.toString());
@@ -87,6 +103,30 @@ public class ClanPenalty implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Appends one penalty row while the penalty is still running.
+	 * @param html The window being built.
+	 * @param penalty The penalty description.
+	 * @param expiryTime The time the penalty ends.
+	 * @param currentTime The current time.
+	 */
+	private void appendPenalty(StringBuilder html, String penalty, long expiryTime, long currentTime)
+	{
+		if (expiryTime > currentTime)
+		{
+			html.append("<tr><td width=170>");
+			html.append(penalty);
+			html.append("</td><td width=100 align=center>");
+			html.append(DATE_FORMAT.format(Instant.ofEpochMilli(expiryTime).atZone(ZoneId.systemDefault())));
+			html.append("</td></tr>");
+		}
+	}
+	
+	/**
+	 * Retrieves the list of available command IDs.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing all valid command identifiers.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

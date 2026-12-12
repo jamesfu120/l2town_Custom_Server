@@ -37,7 +37,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Forgotten Truth (106)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00106_ForgottenTruth extends Quest
 {
@@ -96,12 +96,12 @@ public class Q00106_ForgottenTruth extends Quest
 		
 		switch (event)
 		{
-			case "30358-04.htm":
+			case "tetrarch_thifiell_q0106_04.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30358-05.htm":
+			case "tetrarch_thifiell_q0106_05.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -114,25 +114,6 @@ public class Q00106_ForgottenTruth extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(2) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true) && (getRandom(100) < 20) && hasQuestItems(killer, ONYX_TALISMAN2))
-		{
-			if (!hasQuestItems(killer, ANCIENT_SCROLL))
-			{
-				giveItems(killer, ANCIENT_SCROLL, 1);
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-			}
-			else if (!hasQuestItems(killer, ANCIENT_CLAY_TABLET))
-			{
-				qs.setCond(3, true);
-				giveItems(killer, ANCIENT_CLAY_TABLET, 1);
-			}
-		}
 	}
 	
 	@Override
@@ -151,11 +132,11 @@ public class Q00106_ForgottenTruth extends Quest
 					{
 						if (talker.getRace() == Race.DARK_ELF)
 						{
-							htmltext = talker.getLevel() >= MIN_LEVEL ? "30358-03.htm" : "30358-02.htm";
+							htmltext = talker.getLevel() >= MIN_LEVEL ? "tetrarch_thifiell_q0106_03.htm" : "tetrarch_thifiell_q0106_02.htm";
 						}
 						else
 						{
-							htmltext = "30358-01.htm";
+							htmltext = "tetrarch_thifiell_q0106_00.htm";
 						}
 						break;
 					}
@@ -163,17 +144,18 @@ public class Q00106_ForgottenTruth extends Quest
 					{
 						if (hasAtLeastOneQuestItem(talker, ONYX_TALISMAN1, ONYX_TALISMAN2) && !hasQuestItems(talker, KARTAS_TRANSLATION))
 						{
-							htmltext = "30358-06.html";
+							htmltext = "tetrarch_thifiell_q0106_06.html";
 						}
 						else if (qs.isCond(4) && hasQuestItems(talker, KARTAS_TRANSLATION))
 						{
-							if ((talker.getLevel() < 25) && talker.isMageClass())
+							final boolean isMage = talker.isMageClass();
+							if ((talker.getLevel() < 25) && isMage)
 							{
 								giveItems(talker, SPIRITSHOTS_NO_GRADE_FOR_ROOKIES);
 								playSound(talker, "tutorial_voice_027");
 							}
 							
-							if (!talker.isMageClass())
+							if (!isMage)
 							{
 								giveItems(talker, SOULSHOTS_NO_GRADE);
 							}
@@ -208,10 +190,10 @@ public class Q00106_ForgottenTruth extends Quest
 							
 							giveAdena(talker, 10266, true);
 							addExpAndSp(talker, 24195, 2074);
-							giveItems(talker, qs.getPlayer().isMageClass() ? ELDRITCH_STAFF : ELDRITCH_DAGGER, 1);
+							giveItems(talker, isMage ? ELDRITCH_STAFF : ELDRITCH_DAGGER, 1);
 							qs.exitQuest(false, true);
 							talker.sendPacket(new SocialAction(talker.getObjectId(), 3));
-							htmltext = "30358-07.html";
+							htmltext = "tetrarch_thifiell_q0106_07.html";
 						}
 						break;
 					}
@@ -236,7 +218,7 @@ public class Q00106_ForgottenTruth extends Quest
 								qs.setCond(2, true);
 								takeItems(talker, ONYX_TALISMAN1, -1);
 								giveItems(talker, ONYX_TALISMAN2, 1);
-								htmltext = "30133-01.html";
+								htmltext = "karta_q0106_01.html";
 							}
 							break;
 						}
@@ -244,7 +226,7 @@ public class Q00106_ForgottenTruth extends Quest
 						{
 							if (hasQuestItems(talker, ONYX_TALISMAN2))
 							{
-								htmltext = "30133-02.html";
+								htmltext = "karta_q0106_02.html";
 							}
 							break;
 						}
@@ -255,7 +237,7 @@ public class Q00106_ForgottenTruth extends Quest
 								qs.setCond(4, true);
 								takeItems(talker, -1, ANCIENT_SCROLL, ANCIENT_CLAY_TABLET, ONYX_TALISMAN2);
 								giveItems(talker, KARTAS_TRANSLATION, 1);
-								htmltext = "30133-03.html";
+								htmltext = "karta_q0106_03.html";
 							}
 							break;
 						}
@@ -263,7 +245,7 @@ public class Q00106_ForgottenTruth extends Quest
 						{
 							if (hasQuestItems(talker, KARTAS_TRANSLATION))
 							{
-								htmltext = "30133-04.html";
+								htmltext = "karta_q0106_04.html";
 							}
 							break;
 						}
@@ -274,5 +256,24 @@ public class Q00106_ForgottenTruth extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isCond(2) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true) && (getRandom(100) < 20) && hasQuestItems(killer, ONYX_TALISMAN2))
+		{
+			if (!hasQuestItems(killer, ANCIENT_SCROLL))
+			{
+				giveItems(killer, ANCIENT_SCROLL, 1);
+				playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			}
+			else if (!hasQuestItems(killer, ANCIENT_CLAY_TABLET))
+			{
+				qs.setCond(3, true);
+				giveItems(killer, ANCIENT_CLAY_TABLET, 1);
+			}
+		}
 	}
 }

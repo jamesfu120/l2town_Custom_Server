@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowFortressMapInfo;
 
 /**
+ * This packet is sent by the client to request information about a fortress map.<br>
+ * It allows the server to identify which specific fort data needs to be displayed to the player.
  * @author KenM
  */
 public class RequestFortressMapInfo extends ClientPacket

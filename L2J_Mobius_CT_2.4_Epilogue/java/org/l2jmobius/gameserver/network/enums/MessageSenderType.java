@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
+/**
+ * Defines the types of entities that can send network messages.<br>
+ * This enumeration helps identify the source of a message within the {@code gameserver}.
+ */
 public enum MessageSenderType
 {
 	PLAYER,

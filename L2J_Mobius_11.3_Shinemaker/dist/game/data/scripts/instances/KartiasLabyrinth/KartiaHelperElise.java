@@ -40,12 +40,13 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.MapUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kartia Helper Elise AI. Healer
+ * This class defines the AI behavior for the {@code KartiaHelperElise} NPC.<br>
+ * It functions as a healer within the instance.<br>
+ * The script manages its actions to support players during gameplay.
  * @author flanagak, Notorion
  */
 public class KartiaHelperElise extends Script
@@ -62,24 +63,6 @@ public class KartiaHelperElise extends Script
 		33609, // Adolph (Kartia 85)
 		33620, // Adolph (Kartia 90)
 		33631, // Adolph (Kartia 95)
-	};
-	private static final int[] KARTIA_BARTON =
-	{
-		33611, // Barton (Kartia 85)
-		33622, // Barton (Kartia 90)
-		33633, // Barton (Kartia 95)
-	};
-	private static final int[] KARTIA_ELIYAH =
-	{
-		33615, // Eliyah (Kartia 85)
-		33626, // Eliyah (Kartia 90)
-		33637, // Eliyah (Kartia 95)
-	};
-	private static final int[] KARTIA_HAYUK =
-	{
-		33613, // Hayuk (Kartia 85)
-		33624, // Hayuk (Kartia 90)
-		33635, // Hayuk (Kartia 95)
 	};
 	private static final int[] KARTIA_FRIENDS =
 	{
@@ -111,6 +94,11 @@ public class KartiaHelperElise extends Script
 		207, // Solo 95
 	};
 	
+	/**
+	 * Initializes the {@code KartiaHelperElise} script.<br>
+	 * Registers necessary event listeners for Elise NPCs.<br>
+	 * Sets up triggers for seeing creatures and instance status changes.
+	 */
 	private KartiaHelperElise()
 	{
 		addCreatureSeeId(KARTIA_ELISE);
@@ -118,8 +106,16 @@ public class KartiaHelperElise extends Script
 		setCreatureKillId(this::onCreatureKill, KARTIA_ELISE);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method processes specific actions like healing and movement logic.<br>
+	 * It checks if the {@code event} matches {@code CHECK_ACTION}.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if ((instance != null) && event.equals("CHECK_ACTION"))
@@ -149,6 +145,13 @@ public class KartiaHelperElise extends Script
 		}
 	}
 	
+	/**
+	 * Checks the health of nearby friends and heals them if necessary.<br>
+	 * If multiple friends are low on health, it uses an area of effect heal.<br>
+	 * If only one friend is low, it uses a single target heal.<br>
+	 * If no healing is needed, it checks if the player needs a mana recharge.
+	 * @param npc The {@code Npc} performing the healing actions.
+	 */
 	private void healFriends(Npc npc)
 	{
 		final Instance instance = npc.getInstanceWorld();
@@ -233,6 +236,11 @@ public class KartiaHelperElise extends Script
 		}
 	}
 	
+	/**
+	 * Handles changes to the status of an instance.<br>
+	 * This method checks if the instance is active and starts timers for specific NPCs.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current world and status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
@@ -248,10 +256,17 @@ public class KartiaHelperElise extends Script
 				}
 			}
 			
-			instance.getAliveNpcs(KARTIA_ELISE).forEach(elise -> getTimers().addRepeatingTimer("CHECK_ACTION", 3000, elise, null));
+			instance.getAliveNpcs(KARTIA_ELISE).forEach(elise -> startScriptTimer("CHECK_ACTION", 3000, elise, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It identifies the target and stores it in the NPC variables.<br>
+	 * The logic checks if the creature is a {@code Player} or a specific friendly ally.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -262,36 +277,64 @@ public class KartiaHelperElise extends Script
 			{
 				npcVars.set("PLAYER_OBJECT", creature.asPlayer());
 			}
-			else if (ArrayUtil.contains(KARTIA_ADOLPH, creature.getId()))
+			else
 			{
-				npcVars.set("ADOLPH_OBJECT", creature);
-			}
-			else if (ArrayUtil.contains(KARTIA_BARTON, creature.getId()))
-			{
-				npcVars.set("BARTON_OBJECT", creature);
-			}
-			else if (ArrayUtil.contains(KARTIA_ELIYAH, creature.getId()))
-			{
-				npcVars.set("ELIYAH_OBJECT", creature);
-			}
-			else if (ArrayUtil.contains(KARTIA_HAYUK, creature.getId()))
-			{
-				npcVars.set("HAYUK_OBJECT", creature);
+				switch (creature.getId())
+				{
+					case 33609: // Adolph (Kartia 85)
+					case 33620: // Adolph (Kartia 90)
+					case 33631: // Adolph (Kartia 95)
+					{
+						npcVars.set("ADOLPH_OBJECT", creature);
+						break;
+					}
+					case 33611: // Barton (Kartia 85)
+					case 33622: // Barton (Kartia 90)
+					case 33633: // Barton (Kartia 95)
+					{
+						npcVars.set("BARTON_OBJECT", creature);
+						break;
+					}
+					case 33615: // Eliyah (Kartia 85)
+					case 33626: // Eliyah (Kartia 90)
+					case 33637: // Eliyah (Kartia 95)
+					{
+						npcVars.set("ELIYAH_OBJECT", creature);
+						break;
+					}
+					case 33613: // Hayuk (Kartia 85)
+					case 33624: // Hayuk (Kartia 90)
+					case 33635: // Hayuk (Kartia 95)
+					{
+						npcVars.set("HAYUK_OBJECT", creature);
+						break;
+					}
+				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is killed.<br>
+	 * This method cancels timers for the target npc and triggers its death animation.
+	 * @param event The {@code OnCreatureDeath} event containing the target information.
+	 */
 	public void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{
-			getTimers().cancelTimersOf(npc);
+			cancelScriptTimersOf(npc);
 			npc.doDie(event.getAttacker());
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code KartiaHelperElise} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KartiaHelperElise();

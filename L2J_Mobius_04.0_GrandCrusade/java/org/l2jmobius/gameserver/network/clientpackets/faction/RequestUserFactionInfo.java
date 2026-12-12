@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.faction.ExFactionInfo;
 
 /**
+ * This packet is sent by the client to request faction information for a specific user.<br>
+ * It allows the server to identify which {@code Player} data needs to be retrieved and returned.
  * @author Mathael
  */
 public class RequestUserFactionInfo extends ClientPacket

@@ -2,19 +2,6 @@
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
 	<spawn>
 		<territories>
-			<territory name="oren29_2218_29" minZ="-5436" maxZ="-5236">
-				<node x="91192" y="14192" />
-				<node x="91420" y="16760" />
-				<node x="90212" y="18308" />
-				<node x="88008" y="17488" />
-				<node x="87660" y="14836" />
-				<node x="89680" y="13016" />
-			</territory>
-		</territories>
-		<npc id="22144" count="4" respawnTime="1min" chaseRange="2000" /> <!-- Turek Orc Prefect -->
-	</spawn>
-	<spawn>
-		<territories>
 			<territory name="gludio15_1721_m1_2" minZ="-3810" maxZ="-3310">
 				<node x="-92791" y="107664" />
 				<node x="-92495" y="107810" />

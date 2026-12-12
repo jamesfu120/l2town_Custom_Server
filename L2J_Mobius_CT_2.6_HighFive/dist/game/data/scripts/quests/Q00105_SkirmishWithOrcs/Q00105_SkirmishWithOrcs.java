@@ -40,7 +40,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Skimirish with Orcs (105)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00105_SkirmishWithOrcs extends Quest
 {
@@ -143,42 +143,6 @@ public class Q00105_SkirmishWithOrcs extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			switch (npc.getId())
-			{
-				case 27059:
-				case 27060:
-				case 27061:
-				case 27062:
-				{
-					if (qs.isCond(1) && hasQuestItems(killer, MONSTER_DROP.get(npc.getId())))
-					{
-						giveItems(killer, KABOO_CHIEFS_1ST_TORQUE, 1);
-						qs.setCond(2, true);
-					}
-					break;
-				}
-				case 27064:
-				case 27065:
-				case 27067:
-				case 27068:
-				{
-					if (qs.isCond(3) && hasQuestItems(killer, MONSTER_DROP.get(npc.getId())))
-					{
-						giveItems(killer, KABOO_CHIEFS_2ST_TORQUE, 1);
-						qs.setCond(4, true);
-					}
-					break;
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
@@ -200,11 +164,6 @@ public class Q00105_SkirmishWithOrcs extends Quest
 			}
 			case State.STARTED:
 			{
-				if (hasAtLeastOneQuestItem(talker, KENDELLS_1ST_ORDER, KENDELLS_2ND_ORDER, KENDELLS_3RD_ORDER, KENDELLS_4TH_ORDER))
-				{
-					htmltext = "30218-06.html";
-				}
-				
 				if (qs.isCond(2) && hasQuestItems(talker, KABOO_CHIEFS_1ST_TORQUE))
 				{
 					for (int i = 0; i < 4; i++)
@@ -212,18 +171,16 @@ public class Q00105_SkirmishWithOrcs extends Quest
 						takeItems(talker, KENDNELLS_ORDERS[i], -1);
 					}
 					
-					takeItems(talker, KABOO_CHIEFS_1ST_TORQUE, 1);
+					takeItems(talker, KABOO_CHIEFS_1ST_TORQUE, -1);
 					giveItems(talker, KENDNELLS_ORDERS[getRandom(4, 7)], 1);
 					qs.setCond(3, true);
 					htmltext = "30218-07.html";
 				}
-				
-				if (hasAtLeastOneQuestItem(talker, KENDELLS_5TH_ORDER, KENDELLS_6TH_ORDER, KENDELLS_7TH_ORDER, KENDELLS_8TH_ORDER))
+				else if (hasAtLeastOneQuestItem(talker, KENDELLS_1ST_ORDER, KENDELLS_2ND_ORDER, KENDELLS_3RD_ORDER, KENDELLS_4TH_ORDER))
 				{
-					htmltext = "30218-08.html";
+					htmltext = "30218-06.html";
 				}
-				
-				if (qs.isCond(4) && hasQuestItems(talker, KABOO_CHIEFS_2ST_TORQUE))
+				else if (qs.isCond(4) && hasQuestItems(talker, KABOO_CHIEFS_2ST_TORQUE))
 				{
 					for (ItemHolder reward : REWARDS)
 					{
@@ -288,6 +245,10 @@ public class Q00105_SkirmishWithOrcs extends Quest
 					qs.exitQuest(false, true);
 					htmltext = "30218-09.html";
 				}
+				else if (hasAtLeastOneQuestItem(talker, KENDELLS_5TH_ORDER, KENDELLS_6TH_ORDER, KENDELLS_7TH_ORDER, KENDELLS_8TH_ORDER))
+				{
+					htmltext = "30218-08.html";
+				}
 				break;
 			}
 			case State.COMPLETED:
@@ -298,5 +259,44 @@ public class Q00105_SkirmishWithOrcs extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		switch (npcId)
+		{
+			case 27059:
+			case 27060:
+			case 27061:
+			case 27062:
+			{
+				if (qs.isCond(1) && hasQuestItems(killer, MONSTER_DROP.get(npcId)))
+				{
+					giveItems(killer, KABOO_CHIEFS_1ST_TORQUE, 1);
+					qs.setCond(2, true);
+				}
+				break;
+			}
+			case 27064:
+			case 27065:
+			case 27067:
+			case 27068:
+			{
+				if (qs.isCond(3) && hasQuestItems(killer, MONSTER_DROP.get(npcId)))
+				{
+					giveItems(killer, KABOO_CHIEFS_2ST_TORQUE, 1);
+					qs.setCond(4, true);
+				}
+				break;
+			}
+		}
 	}
 }

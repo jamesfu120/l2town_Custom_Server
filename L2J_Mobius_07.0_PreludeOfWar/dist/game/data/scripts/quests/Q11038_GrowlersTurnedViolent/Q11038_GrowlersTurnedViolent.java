@@ -84,6 +84,11 @@ public class Q11038_GrowlersTurnedViolent extends Quest
 			}
 			case "33963-02.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

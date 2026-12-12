@@ -27,19 +27,18 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 /**
- * Utility class for performing operations on {@link Map} objects
+ * Utility methods for common operations on {@code Map} objects.
  * @author Mobius
  */
 public class MapUtil
 {
 	/**
-	 * Sorts the provided map by its values in ascending or descending order.<br>
-	 * The returned map preserves the order of sorted entries.
+	 * Returns a new map sorted by value in ascending or descending order.
 	 * @param <K> the type of keys in the map
-	 * @param <V> the type of values in the map, which must be comparable
-	 * @param map the map to be sorted by value
-	 * @param descending if {@code true}, sorts in descending order; otherwise, sorts in ascending order
-	 * @return a new map with entries sorted by values in the specified order, using a {@link LinkedHashMap} to preserve order
+	 * @param <V> the type of values, which must be comparable
+	 * @param map source map to sort
+	 * @param descending whether to sort in descending order
+	 * @return a new {@code Map} sorted by value
 	 */
 	public static <K, V extends Comparable<? super V>> Map<K, V> sortByValue(Map<K, V> map, boolean descending)
 	{
@@ -52,12 +51,11 @@ public class MapUtil
 	}
 	
 	/**
-	 * Sorts the provided map by its values in ascending order.<br>
-	 * The returned map preserves the order of sorted entries.
+	 * Returns a new map sorted by value in ascending order.
 	 * @param <K> the type of keys in the map
-	 * @param <V> the type of values in the map, which must be comparable
-	 * @param map the map to be sorted by value
-	 * @return a new map with entries sorted by values in ascending order, using a {@link LinkedHashMap} to preserve order
+	 * @param <V> the type of values, which must be comparable
+	 * @param map source map to sort
+	 * @return a new {@code Map} sorted by value
 	 */
 	public static <K, V extends Comparable<? super V>> Map<K, V> sortByValue(Map<K, V> map)
 	{

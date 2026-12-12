@@ -120,6 +120,11 @@ public class Q10962_NewHorizons extends Quest
 		{
 			case "34111-01.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

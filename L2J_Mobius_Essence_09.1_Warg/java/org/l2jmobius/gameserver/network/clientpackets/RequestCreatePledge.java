@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the client request to create a new pledge.<br>
+ * This packet processes the creation logic for a player's group.<br>
+ * It ensures all requirements are met before establishing the {@code Pledge}.
  * @author Atronic
  */
 public class RequestCreatePledge extends ClientPacket
@@ -61,6 +64,12 @@ public class RequestCreatePledge extends ClientPacket
 		ClanTable.getInstance().createClan(player, _pledgeName);
 	}
 	
+	/**
+	 * Checks if a given name follows the allowed format.<br>
+	 * It uses the pattern defined in {@code ServerConfig}.
+	 * @param name The name to validate.
+	 * @return {@code true} if the name is valid, {@code false} otherwise.
+	 */
 	private static boolean isValidName(String name)
 	{
 		return ServerConfig.CLAN_NAME_TEMPLATE_PATTERN.matcher(name).matches();

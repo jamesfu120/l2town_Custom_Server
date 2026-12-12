@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMasteryInfo;
 
 /**
+ * Handles the client request to reset a pledge mastery.<br>
+ * This packet allows players to clear their current mastery progress for a specific pledge.
  * @author Mobius
  */
 public class RequestExPledgeMasteryReset extends ClientPacket

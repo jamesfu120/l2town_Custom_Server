@@ -23,12 +23,21 @@ import org.l2jmobius.loginserver.GameServerThread;
 import org.l2jmobius.loginserver.controller.LoginController;
 
 /**
+ * Handles the request to change a user's access level.<br>
+ * This packet is processed by the {@code LoginController} to update permissions.
  * @author -Wooden-
  */
 public class ChangeAccessLevel extends SimpleReadablePacket
 {
 	protected static final Logger LOGGER = Logger.getLogger(ChangeAccessLevel.class.getName());
 	
+	/**
+	 * This constructor initializes a new {@code ChangeAccessLevel} packet.<br>
+	 * It updates the access level for a specific account on the server.<br>
+	 * The method reads the level and account name from the data stream.
+	 * @param decrypt The decrypted byte array containing the packet data.
+	 * @param server The {@code GameServerThread} instance handling the connection.
+	 */
 	public ChangeAccessLevel(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);

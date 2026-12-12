@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsPointInfo;
 
 /**
+ * This packet is sent by the client to request opening the relics user interface.<br>
+ * It triggers the server to send back the necessary data for displaying available relics.
  * @author CostyKiller
  */
 public class RequestRelicsOpenUI extends ClientPacket
@@ -50,7 +52,7 @@ public class RequestRelicsOpenUI extends ClientPacket
 		
 		int activeRelicId = 0;
 		int activeRelicLevel = 0;
-		for (PlayerRelicData relic : player.getRelics())
+		for (PlayerRelicData relic : player.getRelicList().getRelics())
 		{
 			if (relic.getRelicId() == player.getVariables().getInt(PlayerVariables.ACTIVE_RELIC, 0))
 			{

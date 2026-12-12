@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * Manages the history of private store transactions within the game server.<br>
+ * It handles logging and retrieving data regarding items sold or bought in {@code PrivateStore}.
  * @author Mobius
  */
 public class PrivateStoreHistoryManager
@@ -50,6 +52,15 @@ public class PrivateStoreHistoryManager
 	
 	private static final ArrayList<ItemHistoryTransaction> _items = new ArrayList<>();
 	
+	/**
+	 * Records a new transaction in the private store history.<br>
+	 * This method creates an {@code ItemHistoryTransaction} and adds it to the internal list.<br>
+	 * If an error occurs during registration, a warning is logged.
+	 * @param transactionType The type of the private store transaction.
+	 * @param item The {@code Item} being traded.
+	 * @param count The quantity of the item involved in the transaction.
+	 * @param price The total price of the transaction.
+	 */
 	public void registerTransaction(PrivateStoreType transactionType, Item item, long count, long price)
 	{
 		try
@@ -63,6 +74,11 @@ public class PrivateStoreHistoryManager
 		}
 	}
 	
+	/**
+	 * Reloads the transaction history from the database.<br>
+	 * This method clears the current list of {@code ItemHistoryTransaction} objects.<br>
+	 * It then fetches all records from the database and populates the internal list.
+	 */
 	public void restore()
 	{
 		_items.clear();
@@ -86,6 +102,11 @@ public class PrivateStoreHistoryManager
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _items.size() + " items history.");
 	}
 	
+	/**
+	 * Clears all stored transaction data from the internal list.<br>
+	 * Truncates the {@code item_transaction_history} table in the database.<br>
+	 * Logs a message indicating that the weekly reset has occurred.
+	 */
 	public void reset()
 	{
 		_items.clear();
@@ -102,11 +123,23 @@ public class PrivateStoreHistoryManager
 		LOGGER.info(getClass().getSimpleName() + ": weekly reset.");
 	}
 	
+	/**
+	 * Retrieves the history of item transactions.<br>
+	 * This method returns a standard list of records.<br>
+	 * It is a convenience method that calls {@code getHistory(false).}
+	 * @return A {@code List} of {@code ItemHistoryTransaction} objects.
+	 */
 	public List<ItemHistoryTransaction> getHistory()
 	{
 		return getHistory(false);
 	}
 	
+	/**
+	 * Retrieves the history of item transactions.<br>
+	 * If {@code full} is {@code false}, it returns a limited list based on unique items.
+	 * @param full Determines whether to return the complete history or a filtered subset.
+	 * @return A {@code List} of {@code ItemHistoryTransaction} objects.
+	 */
 	public List<ItemHistoryTransaction> getHistory(boolean full)
 	{
 		if (!full)
@@ -124,10 +157,11 @@ public class PrivateStoreHistoryManager
 			for (ItemHistoryTransaction transaction : tempList)
 			{
 				final int itemId = transaction.getItemId();
-				if (uniqueItemIds.get(itemId) < GeneralConfig.STORE_REVIEW_LIMIT)
+				final int count = uniqueItemIds.get(itemId);
+				if (count < GeneralConfig.STORE_REVIEW_LIMIT)
 				{
 					finalList.add(transaction);
-					uniqueItemIds.put(itemId, uniqueItemIds.get(itemId) + 1);
+					uniqueItemIds.put(itemId, count + 1);
 				}
 			}
 			
@@ -137,6 +171,11 @@ public class PrivateStoreHistoryManager
 		return _items;
 	}
 	
+	/**
+	 * Retrieves a list of all transactions sorted by price.<br>
+	 * The items with the highest prices appear first in the list.
+	 * @return A {@code List} of {@code ItemHistoryTransaction} objects sorted by price.
+	 */
 	public List<ItemHistoryTransaction> getTopHighestItem()
 	{
 		final List<ItemHistoryTransaction> list = new ArrayList<>(_items);
@@ -144,18 +183,25 @@ public class PrivateStoreHistoryManager
 		return list;
 	}
 	
+	/**
+	 * Retrieves a list of items from the history sorted by their total quantity.<br>
+	 * This method aggregates counts for duplicate item IDs into single entries.<br>
+	 * The resulting {@code List} is ordered from highest to lowest count.
+	 * @return A {@code List} of {@code ItemHistoryTransaction} objects sorted by quantity.
+	 */
 	public List<ItemHistoryTransaction> getTopMostItem()
 	{
 		final Map<Integer, ItemHistoryTransaction> map = new HashMap<>();
 		for (ItemHistoryTransaction transaction : _items)
 		{
-			if (map.get(transaction.getItemId()) == null)
+			final int itemId = transaction.getItemId();
+			if (map.get(itemId) == null)
 			{
-				map.put(transaction.getItemId(), new ItemHistoryTransaction(transaction.getTransactionType(), transaction.getCount(), transaction.getPrice(), transaction.getItemId(), 0, false));
+				map.put(itemId, new ItemHistoryTransaction(transaction.getTransactionType(), transaction.getCount(), transaction.getPrice(), itemId, 0, false));
 			}
 			else
 			{
-				map.get(transaction.getItemId()).addCount(transaction.getCount());
+				map.get(itemId).addCount(transaction.getCount());
 			}
 		}
 		
@@ -292,6 +338,11 @@ public class PrivateStoreHistoryManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code PrivateStoreHistoryManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.
+	 * @return The single shared instance of {@code PrivateStoreHistoryManager}.
+	 */
 	public static PrivateStoreHistoryManager getInstance()
 	{
 		return PrivateStoreHistoryManager.SingletonHolder.INSTANCE;

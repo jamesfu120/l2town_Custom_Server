@@ -31,12 +31,20 @@ import java.util.concurrent.TimeUnit;
 import org.l2jmobius.commons.config.DatabaseConfig;
 
 /**
+ * This class provides functionality to create and manage backups of the database.<br>
+ * It handles the process of exporting data into files for safe storage.
  * @author Mobius
  */
 public class DatabaseBackup
 {
 	private static final DateTimeFormatter BACKUP_FORMAT = DateTimeFormatter.ofPattern("_yyyy_MM_dd_HH_mm'.sql'");
 	
+	/**
+	 * Executes a backup of the database to a file.<br>
+	 * This method removes old files based on {@code DatabaseConfig.BACKUP_DAYS}.<br>
+	 * It uses the {@code mysqldump} tool to create the backup.
+	 * @param description A string to include in the backup filename.
+	 */
 	public static void performBackup(String description)
 	{
 		// Delete old files.
@@ -78,8 +86,7 @@ public class DatabaseBackup
 		final String mysqldumpPath = System.getProperty("os.name").toLowerCase().contains("win") ? DatabaseConfig.MYSQL_BIN_PATH : "";
 		try
 		{
-			// Java 17
-			// final Process process = Runtime.getRuntime().exec(mysqldumpPath + "mysqldump -u " + Config.DATABASE_LOGIN + (Config.DATABASE_PASSWORD.trim().isEmpty() ? "" : " -p" + Config.DATABASE_PASSWORD) + " "
+			// Execute the mysqldump command using the provided configuration credentials.
 			// + Config.DATABASE_URL.replace("jdbc:mysql://", "").replaceAll(".*\\/|\\?.*", "") + " -r " + Config.BACKUP_PATH + description + BACKUP_FORMAT.format(LocalDateTime.now()));
 			// Java 18
 			final String backupFileName = DatabaseConfig.BACKUP_PATH + description + BACKUP_FORMAT.format(LocalDateTime.now());

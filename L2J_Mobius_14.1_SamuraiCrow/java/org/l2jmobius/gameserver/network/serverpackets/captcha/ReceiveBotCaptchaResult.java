@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet handles the result of a bot captcha verification.<br>
+ * It is sent to the client to notify them whether their captcha submission was successful or failed.
+ */
 public class ReceiveBotCaptchaResult extends ServerPacket
 {
 	public static final ReceiveBotCaptchaResult SUCCESS = new ReceiveBotCaptchaResult(1);
@@ -32,6 +36,11 @@ public class ReceiveBotCaptchaResult extends ServerPacket
 	
 	private final int _answer;
 	
+	/**
+	 * Creates a new {@code ReceiveBotCaptchaResult} object.<br>
+	 * This method initializes the result with a specific answer value.
+	 * @param answer The integer value representing the captcha response.
+	 */
 	private ReceiveBotCaptchaResult(int answer)
 	{
 		_answer = answer;

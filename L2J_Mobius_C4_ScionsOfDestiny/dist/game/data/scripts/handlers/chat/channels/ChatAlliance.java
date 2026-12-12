@@ -22,13 +22,16 @@ package handlers.chat.channels;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.handler.IChatHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Alliance Chat Handler.
+ * Handles chat messages sent through the alliance channel.<br>
+ * This class manages communication between players who belong to the same alliance.<br>
+ * It ensures that messages are correctly processed and distributed to eligible members.
  */
 public class ChatAlliance implements IChatHandler
 {
@@ -37,10 +40,21 @@ public class ChatAlliance implements IChatHandler
 		ChatType.ALLIANCE,
 	};
 	
+	/**
+	 * Handles chat messages sent within an alliance.<br>
+	 * It checks if the player is in a valid alliance and not banned from chatting.<br>
+	 * It also verifies if the player is currently jailed or restricted by configuration.<br>
+	 * If all checks pass, it broadcasts the message to all online members of the alliance.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the chat target.
+	 * @param text The content of the chat message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
-		if ((activeChar.getClan() == null) || ((activeChar.getClan() != null) && (activeChar.getClan().getAllyId() == 0)))
+		final Clan clan = activeChar.getClan();
+		if ((clan == null) || (clan.getAllyId() == 0))
 		{
 			activeChar.sendMessage("You are not in an alliance.");
 			return;
@@ -58,9 +72,14 @@ public class ChatAlliance implements IChatHandler
 			return;
 		}
 		
-		activeChar.getClan().broadcastToOnlineAllyMembers(new CreatureSay(activeChar, type, activeChar.getName(), text));
+		clan.broadcastToOnlineAllyMembers(new CreatureSay(activeChar, type, activeChar.getName(), text));
 	}
 	
+	/**
+	 * Retrieves the list of chat types supported by this handler.<br>
+	 * This method returns an array of {@code ChatType}.
+	 * @return An array containing the allowed {@code ChatType} values.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

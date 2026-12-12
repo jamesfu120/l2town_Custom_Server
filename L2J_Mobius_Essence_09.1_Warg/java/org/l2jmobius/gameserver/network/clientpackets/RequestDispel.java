@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 
 /**
+ * This packet is sent by the client to request the removal of a status effect.<br>
+ * It allows players to dispel {@code AbnormalType} effects from themselves or others.
  * @author Mobius
  */
 public class RequestDispel extends ClientPacket

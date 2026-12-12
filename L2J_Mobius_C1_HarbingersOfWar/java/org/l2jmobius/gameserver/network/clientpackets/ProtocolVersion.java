@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.serverpackets.KeyPacket;
 
 /**
- * @version $Revision: 1.5.2.8.2.8 $ $Date: 2005/04/02 10:43:04 $
+ * This class handles the protocol version check between the client and the server.<br>
+ * It ensures that the {@code GameClient} is running a compatible version of the game software.
  */
 public class ProtocolVersion extends ClientPacket
 {

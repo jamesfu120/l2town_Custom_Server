@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the client request to initiate a pledge war.<br>
+ * This packet is processed by the server to validate and start the {@code ClanWar} for a specific clan.
+ */
 public class RequestStartPledgeWar extends ClientPacket
 {
 	private String _pledgeName;
@@ -74,13 +78,19 @@ public class RequestStartPledgeWar extends ClientPacket
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
+		else if ((clan == playerClan) || (clan.getDissolvingExpiryTime() > System.currentTimeMillis()) || (playerClan.getDissolvingExpiryTime() > System.currentTimeMillis()))
+		{
+			player.sendPacket(SystemMessageId.THE_TARGET_FOR_DECLARATION_IS_WRONG);
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
 		else if ((playerClan.getAllyId() == clan.getAllyId()) && (playerClan.getAllyId() != 0))
 		{
 			player.sendPacket(SystemMessageId.A_DECLARATION_OF_CLAN_WAR_AGAINST_AN_ALLIED_CLAN_CAN_T_BE_MADE);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
-		else if ((clan.getLevel() < 3) || (clan.getMembersCount() < PlayerConfig.ALT_CLAN_MEMBERS_FOR_WAR))
+		else if (!clan.isAtWarWith(playerClan.getId()) && ((clan.getLevel() < 3) || (clan.getMembersCount() < PlayerConfig.ALT_CLAN_MEMBERS_FOR_WAR))) // A clan that declared first can always be answered.
 		{
 			player.sendPacket(SystemMessageId.A_CLAN_WAR_CAN_BE_DECLARED_ONLY_IF_THE_CLAN_IS_LEVEL_THREE_OR_ABOVE_AND_THE_NUMBER_OF_CLAN_MEMBERS_IS_FIFTEEN_OR_GREATER);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -91,6 +101,12 @@ public class RequestStartPledgeWar extends ClientPacket
 			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_ALREADY_BEEN_AT_WAR_WITH_THE_S1_CLAN_5_DAYS_MUST_PASS_BEFORE_YOU_CAN_DECLARE_WAR_AGAIN);
 			sm.addString(clan.getName());
 			player.sendPacket(sm);
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		else if (playerClan.getWarList().size() >= 30)
+		{
+			player.sendPacket(SystemMessageId.A_DECLARATION_OF_WAR_AGAINST_MORE_THAN_30_CLANS_CAN_T_BE_MADE_AT_THE_SAME_TIME);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}

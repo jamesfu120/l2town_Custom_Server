@@ -46,10 +46,17 @@ import org.l2jmobius.gameserver.network.serverpackets.ExLetterCollectorUI;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic for the {@code LetterCollector} event.<br>
+ * This class handles player interactions and data loading for collecting letters.<br>
+ * It extends {@code LongTimeEvent} to manage the lifecycle of the event.
  * @author Mobius
  */
 public class LetterCollector extends LongTimeEvent implements IXmlReader
 {
+	/**
+	 * Private constructor for the {@code LetterCollector} class.<br>
+	 * This constructor initializes the event by registering the required NPCs and talk IDs.
+	 */
 	private LetterCollector()
 	{
 		if (isEventPeriod())
@@ -59,18 +66,33 @@ public class LetterCollector extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Refreshes the reward data from the configuration files.<br>
+	 * This method resets the current fields and calls {@code load()}.
+	 */
 	public void reloadRewards()
 	{
 		LetterCollectorManager.getInstance().resetField();
 		load();
 	}
 	
+	/**
+	 * Loads the reward data from the configuration file.<br>
+	 * This method reads the {@code rewards.xml} datapack.<br>
+	 * It ensures that only one thread can perform this action at a time.
+	 */
 	@Override
 	public synchronized void load()
 	{
 		parseDatapackFile("data/scripts/events/LetterCollector/rewards.xml");
 	}
 	
+	/**
+	 * Parses the configuration data from an XML document.<br>
+	 * This method populates the {@code LetterCollectorManager} with rewards, letters, and level requirements.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} object representing the source of the configuration.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -102,9 +124,10 @@ public class LetterCollector extends LongTimeEvent implements IXmlReader
 					for (String token : letter)
 					{
 						int count = 1;
+						final int tokenId = letters.get(token);
 						for (ItemHolder check : word)
 						{
-							if (check.getId() == letters.get(token))
+							if (check.getId() == tokenId)
 							{
 								count = Math.toIntExact(check.getCount() + 1);
 								word.remove(check);
@@ -112,7 +135,7 @@ public class LetterCollector extends LongTimeEvent implements IXmlReader
 							}
 						}
 						
-						word.add(new ItemHolder(letters.get(token), count));
+						word.add(new ItemHolder(tokenId, count));
 					}
 				});
 				forEach(rewardNode, "rewards", rewardsNode ->
@@ -130,10 +153,10 @@ public class LetterCollector extends LongTimeEvent implements IXmlReader
 						rewards.add(new ItemChanceHolder(itemSet.getInt("id"), chance, itemSet.getLong("count"), (byte) itemSet.getInt("enchantLevel", 0)));
 					});
 				});
-				
 				final LetterCollectorManager lcm = LetterCollectorManager.getInstance();
 				lcm.addWords(id, word);
-				lcm.addRewards(id, new LetterCollectorManager.LetterCollectorRewardHolder(rewards, chanceSum.get() == 0d ? 100d : chanceSum.get()));
+				final double currentChanceSum = chanceSum.get();
+				lcm.addRewards(id, new LetterCollectorManager.LetterCollectorRewardHolder(rewards, currentChanceSum == 0d ? 100d : currentChanceSum));
 				lcm.setLetters(letters);
 				lcm.setMinLevel(minimumLevel.get());
 				lcm.setMaxLevel(maximumLevel.get());
@@ -141,6 +164,12 @@ public class LetterCollector extends LongTimeEvent implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method checks if the event is currently active.<br>
+	 * If active, it sends the {@code ExLetterCollectorUI} packet to the player.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -157,6 +186,11 @@ public class LetterCollector extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code LetterCollector} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LetterCollector();

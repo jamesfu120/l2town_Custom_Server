@@ -22,14 +22,9 @@ package ai.areas.Conquest.SacredFire;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 import java.util.logging.Level;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.ConquestConfig;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -58,9 +53,11 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.dethroneability.ExHolyFireNotify;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Conquest Sacred Fire AI.
+ * Handles the artificial intelligence for the Sacred Fire in the Conquest system.<br>
+ * This class manages the behavior and logic of the {@code SacredFire} entity.
  * @author CostyKiller, -K
  */
 public class SacredFire extends Script
@@ -99,18 +96,16 @@ public class SacredFire extends Script
 	private static final ZoneType FIRE_SOURCE_COMMON_AREA_ZONE = ZoneManager.getInstance().getZoneByName("common_area_fire_source");
 	private static final ZoneType CONQUEST_ZONE = ZoneManager.getInstance().getZoneByName("conquest");
 	
-	// Sacred Fire States
-	// 0 - you can summon the flame / 1 - summoning the flame / 2- summoning flame is finished get reward / 3 - flame is extinguished
+	// Sacred Fire states are: 0 for summoning the flame, 1 for summoning in progress, 2 for completion and reward, and 3 for extinguished.
 	private static final int SUMMONING_STATE = 1;
 	private static final int REWARDING_STATE = 2;
 	private static final int EXTINGUISHED_STATE = 3;
 	
-	// Tasks
-	protected ScheduledFuture<?> _scheduledSuccessfulDefenseRewardTask;
-	protected ScheduledFuture<?> _scheduledSacredFireCountSetupTask;
-	protected Map<Integer, ScheduledFuture<?>> _scheduledSuccessfulDefenseRewardTasksList = new ConcurrentHashMap<>();
-	protected Map<Integer, ScheduledFuture<?>> _scheduledSacredFireCountSetupTasksList = new ConcurrentHashMap<>();
-	
+	/**
+	 * Initializes the {@code SacredFire} manager.<br>
+	 * Registers all necessary NPCs and dialogue IDs.<br>
+	 * Sets up zone exit listeners for conquest areas.
+	 */
 	private SacredFire()
 	{
 		addStartNpc(SACRED_FIRE);
@@ -119,6 +114,15 @@ public class SacredFire extends Script
 		addExitZoneId(CONQUEST_ZONE.getId());
 	}
 	
+	/**
+	 * Handles specific interactions for Sacred Fire objects.<br>
+	 * This method processes events like stealing, upgrading, and protecting the fire.<br>
+	 * It checks player requirements and updates variables or rewards accordingly.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} object involved in the interaction.
+	 * @param player The {@code Player} performing the action.
+	 * @return The HTML text to display, or {@code null} if no specific UI is required.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -162,19 +166,9 @@ public class SacredFire extends Script
 					
 					if (getRandom(100) < STEAL_CHANCE)
 					{
-						final ScheduledFuture<?> defenseRewardTask = _scheduledSuccessfulDefenseRewardTasksList.get(npc.getObjectId());
-						if ((defenseRewardTask != null) && !defenseRewardTask.isCancelled())
-						{
-							defenseRewardTask.cancel(false);
-							_scheduledSuccessfulDefenseRewardTasksList.remove(npc.getObjectId());
-						}
-						
-						final ScheduledFuture<?> countSetupTask = _scheduledSacredFireCountSetupTasksList.get(npc.getObjectId());
-						if ((countSetupTask != null) && !countSetupTask.isCancelled())
-						{
-							countSetupTask.cancel(false);
-							_scheduledSacredFireCountSetupTasksList.remove(npc.getObjectId());
-						}
+						final int npcObjectId = npc.getObjectId();
+						cancelScriptTimer("SACRED_FIRE_REWARD_" + npcObjectId);
+						cancelScriptTimer("SACRED_FIRE_COUNT_SETUP_" + npcObjectId);
 						
 						npc.setDisplayEffect(DESTROYED);
 						npc.decayMe();
@@ -274,11 +268,160 @@ public class SacredFire extends Script
 	}
 	
 	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("SACRED_FIRE_EXIT_"))
+		{
+			final Player owner = params.getObject("owner", Player.class);
+			
+			// Player teleported inside Conquest.
+			if (owner.isInsideZone(ZoneId.CONQUEST))
+			{
+				return;
+			}
+			
+			// Decay spawned sacred fires.
+			for (int i = ConquestConfig.CONQUEST_MAX_SACRED_FIRE_SLOTS_COUNT; i >= 1; i--)
+			{
+				final WorldObject sacredFire = World.findObject(owner.getVariables().getInt("SACRED_FIRE_SLOT_" + i + "_OID", 0));
+				if (sacredFire != null)
+				{
+					sacredFire.asNpc().setDisplayEffect(DESTROYED);
+					sacredFire.asNpc().decayMe();
+					
+					// Only the tasks of this player's fire, other players keep their own.
+					cancelScriptTimer("SACRED_FIRE_REWARD_" + sacredFire.getObjectId());
+					cancelScriptTimer("SACRED_FIRE_COUNT_SETUP_" + sacredFire.getObjectId());
+					
+					if (DEBUG)
+					{
+						LOGGER.info("Sacred Fire Decay. -> " + owner.getObjectId() + " - " + "SACRED_FIRE_SLOT_" + i);
+					}
+				}
+				
+				// Remove Sacred Fire progress if the player exits the conquest zone
+				owner.getVariables().remove("SACRED_FIRE_SLOT_" + i);
+				owner.getVariables().remove("SACRED_FIRE_SLOT_" + i + "_SUMMON_TIME");
+				owner.getVariables().remove("SACRED_FIRE_SLOT_" + i + "_OID");
+				owner.getVariables().remove(PlayerVariables.CONQUEST_SACRED_FIRE_SLOT_COUNT);
+				owner.getVariables().storeMe();
+			}
+			
+			// Custom message.
+			owner.sendMessage("Sacred Fire progress was lost, since you exit the conquest zone");
+			if (DEBUG)
+			{
+				LOGGER.info("Sacred Fire Vars have been reset, since you exit the conquest zone");
+			}
+		}
+		else if (event.startsWith("SACRED_FIRE_REWARD_"))
+		{
+			final Player owner = params.getObject("owner", Player.class);
+			final Npc sacredFire = params.getObject("sacredFire", Npc.class);
+			
+			// Rewards
+			if (owner.isInventoryUnder90(false))
+			{
+				// Set Sacred Fire state to 2 (summoning flame is finished get reward).
+				// Send Flame notify packet
+				owner.sendPacket(new ExHolyFireNotify(2));
+				owner.getVariables().set("SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0), REWARDING_STATE);
+				owner.getVariables().storeMe();
+				final SystemMessage sm = new SystemMessage(SystemMessageId.FIRE_SOURCE_POINTS_S1_PERSONAL_CONQUEST_POINTS_S2_SERVER_CONQUEST_POINTS_S3);
+				
+				// Points rewards.
+				if (ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS != 0)
+				{
+					owner.getVariables().set(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_EXP, owner.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_EXP, 0) + ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS);
+				}
+				
+				// Message update.
+				sm.addInt(ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS != 0 ? ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS : 0);
+				if (ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS != 0)
+				{
+					owner.getVariables().set(PlayerVariables.CONQUEST_PERSONAL_POINTS, owner.getVariables().getLong(PlayerVariables.CONQUEST_PERSONAL_POINTS, 0) + ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS);
+				}
+				
+				// Message update.
+				sm.addLong(ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS != 0 ? ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS : 0);
+				if (ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS != 0)
+				{
+					GlobalVariablesManager.getInstance().set("CONQUEST_SERVER_POINTS", GlobalVariablesManager.getInstance().getLong("CONQUEST_SERVER_POINTS", 0) + ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS);
+				}
+				
+				// Message update.
+				sm.addLong(ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS != 0 ? ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS : 0);
+				owner.sendPacket(sm);
+				
+				// Common items rewards.
+				if (!ConquestConfig.CONQUEST_SACRED_FIRE_REWARDS.isEmpty())
+				{
+					for (ItemHolder reward : ConquestConfig.CONQUEST_SACRED_FIRE_REWARDS)
+					{
+						owner.addItem(ItemProcessType.REWARD, reward.getId(), reward.getCount(), owner, true);
+					}
+				}
+			}
+			else
+			{
+				// Set Sacred Fire state to 3 (flame is extinguished).
+				// Send Flame notify packet
+				owner.sendPacket(new ExHolyFireNotify(2));
+				owner.getVariables().set("SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0), EXTINGUISHED_STATE);
+				owner.getVariables().storeMe();
+				owner.sendPacket(SystemMessageId.YOUR_INVENTORY_S_WEIGHT_SLOT_LIMIT_HAS_BEEN_EXCEEDED_SO_YOU_CANNOT_RECEIVE_THE_REWARD_PLEASE_FREE_UP_SOME_SPACE_AND_TRY_AGAIN);
+			}
+			
+			if (DEBUG)
+			{
+				LOGGER.info("Sacred Fire Reward Task. -> " + owner.getObjectId() + " - " + "SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0));
+			}
+			
+			params.set("slot", sacredFire.getVariables().getInt("SLOT", 0));
+			startScriptTimer("SACRED_FIRE_COUNT_SETUP_" + sacredFire.getObjectId(), params, SACRED_FIRE_COUNT_UPDATE_TIME);
+		}
+		else if (event.startsWith("SACRED_FIRE_COUNT_SETUP_"))
+		{
+			final Player owner = params.getObject("owner", Player.class);
+			final int slot = params.getInt("slot");
+			
+			// Update owner current Sacred Fires count.
+			owner.getVariables().set(PlayerVariables.CONQUEST_SACRED_FIRE_SLOT_COUNT, owner.getVariables().getInt(PlayerVariables.CONQUEST_SACRED_FIRE_SLOT_COUNT, 0) - 1);
+			
+			// Remove previous vars.
+			owner.getVariables().remove("SACRED_FIRE_SLOT_" + slot);
+			owner.getVariables().remove("SACRED_FIRE_SLOT_" + slot + "_SUMMON_TIME");
+			owner.getVariables().remove("SACRED_FIRE_SLOT_" + slot + "_OID");
+			owner.getVariables().storeMe();
+			
+			if (DEBUG)
+			{
+				LOGGER.info("Sacred Fire Count Setup Task. -> " + owner.getObjectId() + " - " + "SACRED_FIRE_SLOT_" + slot);
+			}
+		}
+	}
+	
+	/**
+	 * Determines the dialogue file to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It returns the HTML filename associated with the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
+	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This method handles logic when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If the player is not in the conquest zone, it decays their sacred fires after 5 seconds.<br>
+	 * All related variables and scheduled tasks are cleared for the player.
+	 * @param creature The {@code Creature} that exited the zone.
+	 * @param zone The type of {@code ZoneType} being exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -288,68 +431,17 @@ public class SacredFire extends Script
 		}
 		
 		final Player player = creature.asPlayer();
-		ThreadPool.schedule(() ->
-		{
-			// Player teleported inside Conquest.
-			if (player.isInsideZone(ZoneId.CONQUEST))
-			{
-				return;
-			}
-			
-			// Decay spawned sacred fires.
-			for (int i = ConquestConfig.CONQUEST_MAX_SACRED_FIRE_SLOTS_COUNT; i >= 1; i--)
-			{
-				final WorldObject sacredFire = World.findObject(player.getVariables().getInt("SACRED_FIRE_SLOT_" + i + "_OID", 0));
-				if (sacredFire != null)
-				{
-					sacredFire.asNpc().setDisplayEffect(DESTROYED);
-					sacredFire.asNpc().decayMe();
-					
-					for (Entry<Integer, ScheduledFuture<?>> entry : _scheduledSuccessfulDefenseRewardTasksList.entrySet())
-					{
-						final ScheduledFuture<?> defenseRewardTask = entry.getValue();
-						if ((defenseRewardTask != null) && !defenseRewardTask.isCancelled() && !defenseRewardTask.isDone())
-						{
-							defenseRewardTask.cancel(false);
-						}
-					}
-					
-					_scheduledSuccessfulDefenseRewardTasksList.clear();
-					
-					for (Entry<Integer, ScheduledFuture<?>> entry : _scheduledSacredFireCountSetupTasksList.entrySet())
-					{
-						final ScheduledFuture<?> countSetupTask = entry.getValue();
-						if ((countSetupTask != null) && !countSetupTask.isCancelled() && !countSetupTask.isDone())
-						{
-							countSetupTask.cancel(false);
-						}
-					}
-					
-					_scheduledSacredFireCountSetupTasksList.clear();
-					
-					if (DEBUG)
-					{
-						LOGGER.info("Sacred Fire Decay. -> " + player.getObjectId() + " - " + "SACRED_FIRE_SLOT_" + i);
-					}
-				}
-				
-				// Remove Sacred Fire progress if the player exits the conquest zone
-				player.getVariables().remove("SACRED_FIRE_SLOT_" + i);
-				player.getVariables().remove("SACRED_FIRE_SLOT_" + i + "_SUMMON_TIME");
-				player.getVariables().remove("SACRED_FIRE_SLOT_" + i + "_OID");
-				player.getVariables().remove(PlayerVariables.CONQUEST_SACRED_FIRE_SLOT_COUNT);
-				player.getVariables().storeMe();
-			}
-			
-			// Custom message.
-			player.sendMessage("Sacred Fire progress was lost, since you exit the conquest zone");
-			if (DEBUG)
-			{
-				LOGGER.info("Sacred Fire Vars have been reset, since you exit the conquest zone");
-			}
-		}, 5000);
+		final StatSet params = new StatSet();
+		params.set("owner", player);
+		startScriptTimer("SACRED_FIRE_EXIT_" + player.getObjectId(), params, 5000);
 	}
 	
+	/**
+	 * Handles the logic when a player uses an item.<br>
+	 * It checks if conquest is available before spawning Sacred Fire.<br>
+	 * If requirements are not met, it returns the item to the player.
+	 * @param event The {@code OnItemUse} event containing the player and item details.
+	 */
 	@RegisterEvent(EventType.ON_ITEM_USE)
 	@RegisterType(ListenerRegisterType.ITEM)
 	@Id(SACRED_FIRE_SUMMON_SCROLL)
@@ -366,6 +458,13 @@ public class SacredFire extends Script
 		spawnSacredFire(player);
 	}
 	
+	/**
+	 * Spawns a {@code SacredFire} entity for the specified {@code Player}.<br>
+	 * This method checks if the {@code Player} is in the correct zone and has the required transformation.<br>
+	 * It validates available slots before spawning the fire and scheduling reward tasks.<br>
+	 * If requirements are not met, it sends a message and refunds the scroll to the {@code Player}.
+	 * @param player The {@code Player} attempting to summon the Sacred Fire.
+	 */
 	private void spawnSacredFire(Player player)
 	{
 		// Sacred Fire can only be summoned in the common area of the Fire Source in Conquest's Fire Area (after entering the area your character will turn into a rabbit).
@@ -410,87 +509,10 @@ public class SacredFire extends Script
 				player.getVariables().storeMe();
 				
 				// Tasks
-				_scheduledSuccessfulDefenseRewardTask = ThreadPool.schedule(() ->
-				{
-					// Rewards
-					if (player.isInventoryUnder90(false))
-					{
-						// Set Sacred Fire state to 2 (summoning flame is finished get reward).
-						// Send Flame notify packet
-						player.sendPacket(new ExHolyFireNotify(2));
-						player.getVariables().set("SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0), REWARDING_STATE);
-						player.getVariables().storeMe();
-						final SystemMessage sm = new SystemMessage(SystemMessageId.FIRE_SOURCE_POINTS_S1_PERSONAL_CONQUEST_POINTS_S2_SERVER_CONQUEST_POINTS_S3);
-						
-						// Points rewards.
-						if (ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS != 0)
-						{
-							player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_EXP, player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_EXP, 0) + ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS);
-						}
-						
-						// Message update.
-						sm.addInt(ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS != 0 ? ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS : 0);
-						if (ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS != 0)
-						{
-							player.getVariables().set(PlayerVariables.CONQUEST_PERSONAL_POINTS, player.getVariables().getLong(PlayerVariables.CONQUEST_PERSONAL_POINTS, 0) + ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS);
-						}
-						
-						// Message update.
-						sm.addLong(ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS != 0 ? ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS : 0);
-						if (ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS != 0)
-						{
-							GlobalVariablesManager.getInstance().set("CONQUEST_SERVER_POINTS", GlobalVariablesManager.getInstance().getLong("CONQUEST_SERVER_POINTS", 0) + ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS);
-						}
-						
-						// Message update.
-						sm.addLong(ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS != 0 ? ConquestConfig.CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS : 0);
-						player.sendPacket(sm);
-						
-						// Common items rewards.
-						if (!ConquestConfig.CONQUEST_SACRED_FIRE_REWARDS.isEmpty())
-						{
-							for (ItemHolder reward : ConquestConfig.CONQUEST_SACRED_FIRE_REWARDS)
-							{
-								player.addItem(ItemProcessType.REWARD, reward.getId(), reward.getCount(), player, true);
-							}
-						}
-					}
-					else
-					{
-						// Set Sacred Fire state to 3 (flame is extinguished).
-						// Send Flame notify packet
-						player.sendPacket(new ExHolyFireNotify(2));
-						player.getVariables().set("SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0), EXTINGUISHED_STATE);
-						player.getVariables().storeMe();
-						player.sendPacket(SystemMessageId.YOUR_INVENTORY_S_WEIGHT_SLOT_LIMIT_HAS_BEEN_EXCEEDED_SO_YOU_CANNOT_RECEIVE_THE_REWARD_PLEASE_FREE_UP_SOME_SPACE_AND_TRY_AGAIN);
-					}
-					
-					if (DEBUG)
-					{
-						LOGGER.info("Sacred Fire Reward Task. -> " + player.getObjectId() + " - " + "SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0));
-					}
-					
-					_scheduledSacredFireCountSetupTask = ThreadPool.schedule(() ->
-					{
-						// Update owner current Sacred Fires count.
-						player.getVariables().set(PlayerVariables.CONQUEST_SACRED_FIRE_SLOT_COUNT, player.getVariables().getInt(PlayerVariables.CONQUEST_SACRED_FIRE_SLOT_COUNT, 0) - 1);
-						
-						// Remove previous vars.
-						player.getVariables().remove("SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0));
-						player.getVariables().remove("SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0) + "_SUMMON_TIME");
-						player.getVariables().remove("SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0) + "_OID");
-						player.getVariables().storeMe();
-						
-						if (DEBUG)
-						{
-							LOGGER.info("Sacred Fire Count Setup Task. -> " + player.getObjectId() + " - " + "SACRED_FIRE_SLOT_" + sacredFire.getVariables().getInt("SLOT", 0));
-						}
-					}, SACRED_FIRE_COUNT_UPDATE_TIME);
-					
-					_scheduledSacredFireCountSetupTasksList.put(sacredFire.getObjectId(), _scheduledSacredFireCountSetupTask); // Store the current task for bulk usage on clean.
-				}, LIFETIME);
-				
-				_scheduledSuccessfulDefenseRewardTasksList.put(sacredFire.getObjectId(), _scheduledSuccessfulDefenseRewardTask); // Store the current task for bulk usage on clean.
+				final StatSet params = new StatSet();
+				params.set("owner", player);
+				params.set("sacredFire", sacredFire);
+				startScriptTimer("SACRED_FIRE_REWARD_" + sacredFire.getObjectId(), params, LIFETIME);
 			}
 			else
 			{
@@ -505,6 +527,11 @@ public class SacredFire extends Script
 		}
 	}
 	
+	/**
+	 * Clears the sacred fire variables from the database.<br>
+	 * This method executes a {@code DELETE} query to reset all related slots.<br>
+	 * It logs a warning if the database operation fails.
+	 */
 	private void removeSacredFireVars()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -520,6 +547,11 @@ public class SacredFire extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when the server starts.<br>
+	 * It clears all existing variables related to {@code SacredFire}.
+	 * @param event The {@code OnServerStart} event object.
+	 */
 	@RegisterEvent(EventType.ON_SERVER_START)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onServerStart(OnServerStart event)
@@ -527,6 +559,11 @@ public class SacredFire extends Script
 		removeSacredFireVars();
 	}
 	
+	/**
+	 * Checks if there is a listener for the sacred fire summon event.<br>
+	 * It notifies all registered listeners asynchronously if one exists.
+	 * @param player The {@code Player} who triggered the action.
+	 */
 	private void checkSummonSacredFireListener(Player player)
 	{
 		// Notify to scripts.
@@ -536,6 +573,11 @@ public class SacredFire extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SacredFire} class.<br>
+	 * It initializes a new instance of the {@code SacredFire} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SacredFire();

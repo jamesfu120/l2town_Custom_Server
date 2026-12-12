@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
@@ -65,7 +65,7 @@ public class Q00560_HowToOvercomeFear extends Quest
 	// Misc
 	private static final int REQUIRED_DROP_COUNT = 30;
 	private static final int KILLING_NPCSTRING_ID = NpcStringId.LV_110_HOW_TO_OVERCOME_FEAR_IN_PROGRESS.getId();
-	private static final QuestType QUEST_TYPE = QuestType.DAILY; // REPEATABLE, ONE_TIME, DAILY
+	private static final QuestFinishType QUEST_TYPE = QuestFinishType.DAILY; // REPEATABLE, ONE_TIME, DAILY
 	private static final boolean PARTY_QUEST = true;
 	private static final int KILLING_COND = 1;
 	private static final int FINISH_COND = 2;

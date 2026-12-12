@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class handles the event triggered when a {@code Player} summons an Agathion.<br>
+ * It allows for custom logic to be executed during this specific action.
  * @author Mathael
  */
 public class OnPlayerSummonAgathion implements IBaseEvent
@@ -32,22 +34,43 @@ public class OnPlayerSummonAgathion implements IBaseEvent
 	private final Player _player;
 	private final int _agathionId;
 	
+	/**
+	 * Creates a new event for when a player summons an Agathion.<br>
+	 * This constructor initializes the required data for the event.
+	 * @param player The {@code Player} who performed the summon action.
+	 * @param agathionId The unique identifier of the summoned Agathion.
+	 */
 	public OnPlayerSummonAgathion(Player player, int agathionId)
 	{
 		_player = player;
 		_agathionId = agathionId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who performed the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the summoned Agathion.<br>
+	 * This value was provided during the creation of the {@code OnPlayerSummonAgathion} event.
+	 * @return The {@code int} ID of the Agathion.
+	 */
 	public int getAgathionId()
 	{
 		return _agathionId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns the specific {@code EventType} associated with summoning an Agathion.
+	 * @return the {@code EventType} for this action.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} accepts a quest.<br>
+ * It holds the necessary data for processing quest acceptance logic.
  * @author Magik
  */
 public class OnPlayerQuestAccept implements IBaseEvent
@@ -32,22 +34,42 @@ public class OnPlayerQuestAccept implements IBaseEvent
 	private final Player _player;
 	private final int _questId;
 	
+	/**
+	 * Creates a new event for when a player accepts a quest.<br>
+	 * This constructor initializes the {@code Player} and the {@code questId}.
+	 * @param player The {@code Player} who is accepting the quest.
+	 * @param questId The unique identifier of the quest being accepted.
+	 */
 	public OnPlayerQuestAccept(Player player, int questId)
 	{
 		_player = player;
 		_questId = questId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the accepted quest.<br>
+	 * This value is used to identify which quest the {@code Player} has started.
+	 * @return The {@code int} ID of the quest.
+	 */
 	public int getQuestId()
 	{
 		return _questId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

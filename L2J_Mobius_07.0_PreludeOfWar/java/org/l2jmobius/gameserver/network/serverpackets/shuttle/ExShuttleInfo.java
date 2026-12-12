@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a {@code Shuttle} to the client.<br>
+ * It contains details such as its current location and associated stops.
  * @author UnAfraid
  */
 public class ExShuttleInfo extends ServerPacket
@@ -34,6 +36,12 @@ public class ExShuttleInfo extends ServerPacket
 	private final Shuttle _shuttle;
 	private final List<ShuttleStop> _stops;
 	
+	/**
+	 * Creates a new {@code ExShuttleInfo} packet.<br>
+	 * This constructor initializes the packet with data from a {@code Shuttle}.<br>
+	 * It captures the current list of stops for the shuttle.
+	 * @param shuttle The {@code Shuttle} object containing the information to be sent.
+	 */
 	public ExShuttleInfo(Shuttle shuttle)
 	{
 		_shuttle = shuttle;

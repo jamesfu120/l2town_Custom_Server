@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import quests.Q00230_TestOfTheSummoner.Q00230_TestOfTheSummoner;
 
 /**
- * Servitor AI for quest Test Of The Summoner (230).
+ * This class handles the artificial intelligence for {@code Servitor} entities.<br>
+ * It is specifically designed for quest {@code 230}, known as Test Of The Summoner.
  * @author Zoey76
  */
 public class Servitors extends Script
@@ -82,10 +83,20 @@ public class Servitors extends Script
 		MONSTERS.put(SILHOUETTE_TILFO, Arrays.asList(CRYSTAL_OF_STARTING_6TH, CRYSTAL_OF_INPROGRESS_6TH, CRYSTAL_OF_DEFEAT_6TH));
 	}
 	
+	/**
+	 * Private constructor for the {@code Servitors} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Servitors()
 	{
 	}
 	
+	/**
+	 * This method handles logic when a creature dies.<br>
+	 * It checks if an {@code Npc} killed a {@code Servitor} within a specific range.<br>
+	 * If the conditions are met, it updates the quest items for the owner of the {@code Servitor}.
+	 * @param event The {@code OnCreatureDeath} event containing details about the kill.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.NPC)
 	// @formatter:off
@@ -124,6 +135,11 @@ public class Servitors extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Servitors} class.<br>
+	 * It initializes a new instance of the {@code Servitors} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Servitors();

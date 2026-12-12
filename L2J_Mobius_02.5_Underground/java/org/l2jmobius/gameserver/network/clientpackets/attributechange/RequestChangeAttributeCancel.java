@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.attributechange.ExChangeAttributeFail;
 
 /**
+ * This packet is sent by the client to cancel a pending attribute change request.<br>
+ * It informs the server that the player no longer wishes to proceed with the current transaction.
  * @author Mobius
  */
 public class RequestChangeAttributeCancel extends ClientPacket

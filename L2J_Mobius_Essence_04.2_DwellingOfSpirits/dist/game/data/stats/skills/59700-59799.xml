@@ -209,26 +209,36 @@
 		<!-- For 20 min., Max HP/ MP +5%, P./ M. Accuracy +1, P./ M. Atk. and P./ M. Def. +2%, Atk. Spd. +3%, M. Skill Critical Rate +10, Speed +4. <Item consumption>. 1 Elemental Stone -->
 		<icon>icon.bm2018_ninja_i01</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49543</itemConsumeId> <!-- Elemental Stone -->
 	</skill>
 	<skill id="59718" toLevel="1" name="Cowboy Appearance">
 		<!-- For 20 min., Max HP/ MP +5%, P./ M. Accuracy +1, P./ M. Atk. and P./ M. Def. +2%, Atk. Spd. +3%, M. Skill Critical Rate +10, Speed +4. <Item consumption>. 1 Elemental Stone -->
 		<icon>icon.bm2018_cowboy_i01</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49543</itemConsumeId> <!-- Elemental Stone -->
 	</skill>
 	<skill id="59719" toLevel="1" name="Steampunk-styled Appearance">
 		<!-- For 20 min., Max HP/ MP +5%, P./ M. Accuracy +1, P./ M. Atk. and P./ M. Def. +2%, Atk. Spd. +3%, M. Skill Critical Rate +10, Speed +4. <Item consumption>. 1 Elemental Stone -->
 		<icon>BranchIcon.Icon.g_bm_costume_steampunk</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49543</itemConsumeId> <!-- Elemental Stone -->
 	</skill>
 	<skill id="59720" toLevel="1" name="Qipao Appearance">
 		<!-- For 20 min., Max HP/ MP +5%, P./ M. Accuracy +1, P./ M. Atk. and P./ M. Def. +2%, Atk. Spd. +3%, M. Skill Critical Rate +10, Speed +4. <Item consumption>. 1 Elemental Stone -->
 		<icon>br_L2Icon.qipao_armor_ul_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49543</itemConsumeId> <!-- Elemental Stone -->
 	</skill>
 	<skill id="59721" toLevel="1" name="Traditional Taiwanese Costume Appearance">
 		<!-- For 20 min., Max HP/ MP +5%, P./ M. Accuracy +1, P./ M. Atk. and P./ M. Def. +2%, Atk. Spd. +3%, M. Skill Critical Rate +10, Speed +4. <Item consumption>. 1 Elemental Stone -->
 		<icon>BranchSys3.icon1.g_co_paiwan_u</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49543</itemConsumeId> <!-- Elemental Stone -->
 	</skill>
 	<skill id="59722" toLevel="1" name="">
 		<!-- AUTO GENERATED SKILL TODO: FIX IT -->

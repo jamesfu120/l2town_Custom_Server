@@ -1018,6 +1018,7 @@
 		<set name="time" val="4320" />
 		<set name="useSkillDisTime" val="1" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="5001" /> <!-- Talisman of Abundance -->
 		</skills>
@@ -1034,6 +1035,7 @@
 		<set name="time" val="4320" />
 		<set name="useSkillDisTime" val="1" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="6001" /> <!-- Talisman of Abundance -->
 		</skills>
@@ -1050,6 +1052,7 @@
 		<set name="time" val="4320" />
 		<set name="useSkillDisTime" val="1" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="7001" /> <!-- Talisman of Abundance -->
 		</skills>
@@ -1066,6 +1069,7 @@
 		<set name="time" val="4320" />
 		<set name="useSkillDisTime" val="1" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="8001" /> <!-- Talisman of Abundance -->
 		</skills>
@@ -1102,6 +1106,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9525" level="1" /> <!-- Draco's Hat: Warrior - Blessed Resurrection -->
 			<skill id="9515" level="1" /> <!-- Draco's Hat: Warrior -->
@@ -1120,6 +1125,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9526" level="1" /> <!-- Draco's Hat: Wizard - Blessed Resurrection -->
 			<skill id="9516" level="1" /> <!-- Draco's Hat: Wizard -->
@@ -1155,6 +1161,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">94</stat>
 		</stats>
@@ -1174,6 +1181,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">95</stat>
 		</stats>
@@ -1193,6 +1201,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">71</stat>
 		</stats>
@@ -1212,6 +1221,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">48</stat>
 		</stats>
@@ -1231,6 +1241,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">48</stat>
 		</stats>
@@ -1277,6 +1288,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26215" level="1" /> <!-- Peculiar Casket -->
 		</skills>
@@ -1289,6 +1301,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26216" level="1" /> <!-- Peculiar Casket -->
 		</skills>

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to open the UI for firing an extra ability.<br>
+ * It handles the necessary data required by {@code GameClient} to display the correct interface.
  * @author Liamxroy, CostyKiller, Mobius
  */
 public class ExAbilityFireOpenUI extends ServerPacket
@@ -52,6 +54,11 @@ public class ExAbilityFireOpenUI extends ServerPacket
 	private final int _battleSoulResetCounter;
 	private final int _battleSoulUpgrades;
 	
+	/**
+	 * Initializes the packet with data for the fire ability UI.<br>
+	 * This method retrieves all necessary ability levels and experience from the {@code PlayerVariables} of the provided player.
+	 * @param player The {@code Player} whose variables will be used to populate the packet.
+	 */
 	public ExAbilityFireOpenUI(Player player)
 	{
 		final PlayerVariables variables = player.getVariables();
@@ -114,6 +121,12 @@ public class ExAbilityFireOpenUI extends ServerPacket
 		buffer.writeInt(_battleSoulUpgrades);
 	}
 	
+	/**
+	 * Checks the current levels of all fire ability sets.<br>
+	 * It determines the highest common tier reached by the player.
+	 * @param variables The {@code PlayerVariables} object containing the player data.
+	 * @return The highest achieved level tier, which can be {@code 10}, {@code 6}, {@code 3}, or {@code 0}.
+	 */
 	private int checkAbilitySetLevels(PlayerVariables variables)
 	{
 		if ((variables.getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_LEVEL, 0) == 10) //

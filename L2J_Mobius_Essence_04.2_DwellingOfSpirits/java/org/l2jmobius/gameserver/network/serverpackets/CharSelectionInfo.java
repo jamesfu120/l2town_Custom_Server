@@ -40,7 +40,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.olympiad.Hero;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.PacketLogger;
@@ -48,6 +48,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.CharacterInfoHolder;
 
 /**
+ * This packet provides the client with information regarding a selected character.<br>
+ * It is used to synchronize character data during the selection process.
  * @author Mobius
  */
 public class CharSelectionInfo extends ServerPacket
@@ -134,9 +136,10 @@ public class CharSelectionInfo extends ServerPacket
 	private final List<CharacterInfoHolder> _characterPackages;
 	
 	/**
-	 * Constructor for CharSelectionInfo.
-	 * @param loginName
-	 * @param sessionId
+	 * Creates a new {@code CharSelectionInfo} object for a specific user.<br>
+	 * This constructor loads all character data associated with the provided login name.
+	 * @param loginName The unique name used to identify the account.
+	 * @param sessionId The current network session identifier.
 	 */
 	public CharSelectionInfo(String loginName, int sessionId)
 	{
@@ -146,6 +149,13 @@ public class CharSelectionInfo extends ServerPacket
 		_activeId = -1;
 	}
 	
+	/**
+	 * Creates a new {@code CharSelectionInfo} object with specific character data.<br>
+	 * This constructor initializes the session and loads all characters for the given login name.
+	 * @param loginName The unique name used to identify the user account.
+	 * @param sessionId The current network session identifier.
+	 * @param activeId The ID of the character currently selected by the user.
+	 */
 	public CharSelectionInfo(String loginName, int sessionId, int activeId)
 	{
 		_sessionId = sessionId;
@@ -154,6 +164,11 @@ public class CharSelectionInfo extends ServerPacket
 		_activeId = activeId;
 	}
 	
+	/**
+	 * Retrieves the list of character information for the current session.<br>
+	 * This method returns all loaded {@code CharacterInfoHolder} objects.
+	 * @return a {@code List} containing {@code CharacterInfoHolder} data.
+	 */
 	public List<CharacterInfoHolder> getCharInfo()
 	{
 		return _characterPackages;
@@ -281,6 +296,13 @@ public class CharSelectionInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Retrieves a list of characters associated with a specific login name.<br>
+	 * This method queries the database and populates {@code CharacterInfoHolder} objects.<br>
+	 * It also handles disconnecting offline players if configured in the settings.
+	 * @param loginName The unique account name used to identify the characters.
+	 * @return A {@code List} of {@code CharacterInfoHolder} objects found for the given account.
+	 */
 	private static List<CharacterInfoHolder> loadCharacterSelectInfo(String loginName)
 	{
 		CharacterInfoHolder charInfopackage;
@@ -313,7 +335,7 @@ public class CharSelectionInfo extends ServerPacket
 						if (OfflinePlayConfig.OFFLINE_PLAY_DISCONNECT_SAME_ACCOUNT)
 						{
 							final Player player = World.getPlayer(charInfopackage.getObjectId());
-							if ((player != null) && player.isOfflinePlay())
+							if ((player != null) && player.getOfflineMode().isPlayRunning())
 							{
 								Disconnection.of(player).storeAndDelete();
 							}
@@ -330,6 +352,13 @@ public class CharSelectionInfo extends ServerPacket
 		return characterList;
 	}
 	
+	/**
+	 * Loads the subclass data for a specific character from the database.<br>
+	 * It updates the {@code CharacterInfoHolder} with experience, SP, level, and vitality points.
+	 * @param charInfopackage The holder object where the loaded data will be stored.
+	 * @param objectId The unique identifier for the character.
+	 * @param activeClassId The ID of the currently active subclass.
+	 */
 	private static void loadCharacterSubclassInfo(CharacterInfoHolder charInfopackage, int objectId, int activeClassId)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -354,6 +383,15 @@ public class CharSelectionInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Converts a {@code ResultSet} into a {@code CharacterInfoHolder} object.<br>
+	 * This method extracts character data from the database and populates the holder.<br>
+	 * It also handles character deletion checks and subclass information loading.<br>
+	 * If the character is expired, it removes them from the clan and returns {@code null}.
+	 * @param chardata The {@code ResultSet} containing the raw character data.
+	 * @return A populated {@code CharacterInfoHolder} object or {@code null} if deleted.
+	 * @throws Exception if an error occurs.
+	 */
 	private static CharacterInfoHolder restoreChar(ResultSet chardata) throws Exception
 	{
 		final int objectId = chardata.getInt("charId");
@@ -437,7 +475,7 @@ public class CharSelectionInfo extends ServerPacket
 		if (weaponObjId > 0)
 		{
 			try (Connection con = DatabaseFactory.getConnection();
-				PreparedStatement statement = con.prepareStatement("SELECT mineralId,option1,option2 FROM item_variations WHERE itemId=?"))
+				PreparedStatement statement = con.prepareStatement("SELECT mineralId,option1,option2 FROM item_augmentations WHERE itemId=?"))
 			{
 				statement.setInt(1, weaponObjId);
 				try (ResultSet result = statement.executeQuery())
@@ -449,7 +487,7 @@ public class CharSelectionInfo extends ServerPacket
 						final int option2 = result.getInt("option2");
 						if ((option1 != -1) && (option2 != -1))
 						{
-							charInfopackage.setAugmentation(new VariationInstance(mineralId, option1, option2));
+							charInfopackage.setAugmentation(new AugmentationInstance(mineralId, option1, option2));
 						}
 					}
 				}
@@ -476,12 +514,22 @@ public class CharSelectionInfo extends ServerPacket
 		return charInfopackage;
 	}
 	
+	/**
+	 * Retrieves the standard order of equipment slots for the paperdoll.<br>
+	 * This array defines how items are displayed on the character's visual model.
+	 * @return an {@code int[]} containing the slot indices in their correct display order.
+	 */
 	@Override
 	public int[] getPaperdollOrder()
 	{
 		return PAPERDOLL_ORDER;
 	}
 	
+	/**
+	 * Retrieves the visual ID order for the paperdoll.<br>
+	 * This array defines how items are displayed on the character's equipment slots.
+	 * @return an {@code int[]} containing the visual IDs in their correct order.
+	 */
 	@Override
 	public int[] getPaperdollOrderVisualId()
 	{

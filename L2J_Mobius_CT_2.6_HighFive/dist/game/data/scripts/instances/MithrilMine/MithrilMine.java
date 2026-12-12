@@ -22,8 +22,7 @@ import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
-import org.l2jmobius.gameserver.managers.InstanceManager;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
@@ -33,7 +32,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import quests.Q10284_AcquisitionOfDivineSword.Q10284_AcquisitionOfDivineSword;
 
 /**
- * Mithril Mine instance zone.
+ * Defines the logic and behavior for the {@code MithrilMine} instance zone.<br>
+ * This class handles the specific scripts required for players entering this area.
  * @author Adry_85
  */
 public class MithrilMine extends InstanceScript
@@ -51,8 +51,7 @@ public class MithrilMine extends InstanceScript
 	private static final SkillHolder BLESS_OF_SWORD = new SkillHolder(6286, 1);
 	
 	// Location
-	private static final Location START_LOC = new Location(186852, -173492, -3763, 0, 0);
-	private static final Location EXIT_LOC = new Location(178823, -184303, -347, 0, 0);
+	private static final Location START_LOC = new Location(186852, -173492, -3763, 0);
 	private static final Location[] MOB_SPAWNS =
 	{
 		new Location(185216, -184112, -3308, -15396),
@@ -65,19 +64,29 @@ public class MithrilMine extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 138;
 	
-	private MithrilMine()
+	/**
+	 * Initializes the {@code MithrilMine} instance script.<br>
+	 * Sets up the required NPCs and interaction IDs for this zone.
+	 */
+	public MithrilMine()
 	{
+		super(TEMPLATE_ID);
 		addFirstTalkId(KEGOR);
 		addKillId(KEGOR, MITHRIL_MILLIPEDE);
 		addStartNpc(TARUN, KRUN);
 		addTalkId(TARUN, KRUN, KEGOR);
 	}
 	
+	/**
+	 * Handles specific timer events for the Mithril Mine instance.<br>
+	 * This method processes logic for buffs, timers, and finishing sequences.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} object interacting with the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
-		
 		switch (event)
 		{
 			case "BUFF":
@@ -88,16 +97,17 @@ public class MithrilMine extends InstanceScript
 					npc.doCast(BLESS_OF_SWORD.getSkill());
 				}
 				
-				startQuestTimer("BUFF", 30000, npc, player);
+				startScriptTimer("BUFF", 30000, npc, player);
 				break;
 			}
 			case "TIMER":
 			{
+				final Instance world = npc.getInstanceWorld();
 				if (world != null)
 				{
 					for (Location loc : MOB_SPAWNS)
 					{
-						final Attackable spawnedMob = addSpawn(MITHRIL_MILLIPEDE, loc, false, 0, false, world.getInstanceId()).asAttackable();
+						final Attackable spawnedMob = addSpawn(MITHRIL_MILLIPEDE, loc, false, 0, false, world.getId()).asAttackable();
 						spawnedMob.setScriptValue(1);
 						spawnedMob.setRunning();
 						spawnedMob.getAI().setIntentionAttack(npc);
@@ -120,14 +130,32 @@ public class MithrilMine extends InstanceScript
 						kegor.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_CAN_FINALLY_TAKE_A_BREATHER_BY_THE_WAY_WHO_ARE_YOU_HMM_I_THINK_I_KNOW_WHO_SENT_YOU);
 					}
 				});
-				InstanceManager.getInstance().getInstance(world.getInstanceId()).setDuration(3000);
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It teleports the player to the starting location.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
+	{
+		player.teleToLocation(START_LOC, instance);
+	}
+	
+	/**
+	 * Handles the dialogue logic when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method checks the quest progress of the {@code Q10284_AcquisitionOfDivineSword} quest.<br>
+	 * It returns specific HTML files based on the current memo state or falls back to the default behavior.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the dialogue file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -140,10 +168,7 @@ public class MithrilMine extends InstanceScript
 			}
 			else if (qs.isMemoState(3))
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
-				world.removeAllowed(player);
-				player.setInstanceId(0);
-				player.teleToLocation(EXIT_LOC, 0);
+				finishInstance(player, 0);
 				giveAdena(player, 296425, true);
 				addExpAndSp(player, 921805, 82230);
 				qs.exitQuest(false, true);
@@ -154,37 +179,52 @@ public class MithrilMine extends InstanceScript
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed.<br>
+	 * It checks the specific ID of the dead {@code Npc}.<br>
+	 * It updates quest progress or finishes the instance based on the kill count.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the {@code Npc} was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
-		if (npc.getId() == KEGOR)
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
 		{
-			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HOW_COULD_I_FALL_IN_A_PLACE_LIKE_THIS);
-			InstanceManager.getInstance().getInstance(world.getInstanceId()).setDuration(1000);
-		}
-		else
-		{
-			if (npc.isScriptValue(1))
+			if (npc.getId() == KEGOR)
 			{
-				final int count = world.getParameters().getInt("count", 0);
-				world.setParameter("count", count + 1);
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HOW_COULD_I_FALL_IN_A_PLACE_LIKE_THIS);
+				world.finishInstance(1);
 			}
-			
-			if (world.getParameters().getInt("count", 0) >= 5)
+			else if (npc.isScriptValue(1))
 			{
-				final QuestState qs = player.getQuestState(Q10284_AcquisitionOfDivineSword.class.getSimpleName());
-				if ((qs != null) && qs.isMemoState(2))
+				final int count = world.getParameters().getInt("count", 0) + 1;
+				world.setParameter("count", count);
+				if (count >= 5)
 				{
-					cancelQuestTimer("BUFF", npc, player);
-					qs.setMemoState(3);
-					qs.setCond(6, true);
-					startQuestTimer("FINISH", 3000, npc, player);
+					final QuestState qs = player.getQuestState(Q10284_AcquisitionOfDivineSword.class.getSimpleName());
+					if ((qs != null) && qs.isMemoState(2))
+					{
+						cancelScriptTimer("BUFF", npc, player);
+						qs.setMemoState(3);
+						qs.setCond(6, true);
+						startScriptTimer("FINISH", 3000, npc, player);
+						world.finishInstance();
+					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * This method checks quest progress and manages item rewards or instance entry.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -202,7 +242,7 @@ public class MithrilMine extends InstanceScript
 					}
 					
 					qs.setCond(4, true);
-					enterInstance(talker, TEMPLATE_ID);
+					enterInstance(talker, npc, TEMPLATE_ID);
 				}
 				break;
 			}
@@ -214,8 +254,8 @@ public class MithrilMine extends InstanceScript
 					takeItems(talker, COLD_RESISTANCE_POTION, -1);
 					qs.setCond(5, true);
 					npc.setScriptValue(1);
-					startQuestTimer("TIMER", 3000, npc, talker);
-					startQuestTimer("BUFF", 3500, npc, talker);
+					startScriptTimer("TIMER", 3000, npc, talker);
+					startScriptTimer("BUFF", 3500, npc, talker);
 					return "18846-02.html";
 				}
 				break;
@@ -225,17 +265,11 @@ public class MithrilMine extends InstanceScript
 		return super.onTalk(npc, talker);
 	}
 	
-	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
-	{
-		if (firstEntrance)
-		{
-			world.addAllowed(player);
-		}
-		
-		teleportPlayer(player, START_LOC, world.getInstanceId(), false);
-	}
-	
+	/**
+	 * This is the entry point for the {@code MithrilMine} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MithrilMine();

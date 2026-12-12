@@ -20,10 +20,17 @@ import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 import org.l2jmobius.loginserver.data.GameServerTable;
 
 /**
+ * This packet handles the response sent to a client after an authentication attempt.<br>
+ * It informs the client whether the login was successful or failed.
  * @author -Wooden-
  */
 public class AuthResponse extends SimpleWritablePacket
 {
+	/**
+	 * Creates a new {@code AuthResponse} packet.<br>
+	 * This method initializes the response with specific server details.
+	 * @param serverId The unique identifier for the game server.
+	 */
 	public AuthResponse(int serverId)
 	{
 		writeByte(0x02);

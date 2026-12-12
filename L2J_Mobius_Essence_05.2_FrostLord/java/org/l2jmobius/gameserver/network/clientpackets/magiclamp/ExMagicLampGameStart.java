@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.magiclamp.ExMagicLampGameI
 import org.l2jmobius.gameserver.network.serverpackets.magiclamp.ExMagicLampGameResult;
 
 /**
+ * Handles the initial start packet for the Magic Lamp mini-game.<br>
+ * This packet is sent by the client to initiate the game sequence.
  * @author L2CCCP
  */
 public class ExMagicLampGameStart extends ClientPacket
@@ -106,11 +108,25 @@ public class ExMagicLampGameStart extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Determines if a random event occurs based on a given probability.<br>
+	 * It returns {@code true} if the roll succeeds or if the chance is 100 or higher.
+	 * @param chance The percentage chance for the event to occur.
+	 * @return {@code true} if the event succeeds, otherwise {@code false}.
+	 */
 	private boolean chance(double chance)
 	{
 		return (chance > 0) && ((chance >= 100) || (Rnd.get(100d) <= chance));
 	}
 	
+	/**
+	 * Selects a random element from the provided {@code List}.<br>
+	 * Returns {@code null} if the list is empty.<br>
+	 * Returns the only element if the list size is 1.
+	 * @param <E> The type of elements in the list.
+	 * @param list The {@code List} to pick an item from.
+	 * @return A random element from the list or {@code null}.
+	 */
 	private <E> E getRandom(List<E> list)
 	{
 		if (list.isEmpty())
@@ -118,14 +134,22 @@ public class ExMagicLampGameStart extends ClientPacket
 			return null;
 		}
 		
-		if (list.size() == 1)
+		final int size = list.size();
+		if (size == 1)
 		{
 			return list.get(0);
 		}
 		
-		return list.get(Rnd.get(list.size()));
+		return list.get(Rnd.get(size));
 	}
 	
+	/**
+	 * Calculates the total amount of resources consumed based on the lamp mode.<br>
+	 * It multiplies the base consumption by the provided count.
+	 * @param mode The {@code LampMode} currently selected.
+	 * @param count The number of items to process.
+	 * @return The total calculated consumption value.
+	 */
 	private int calcConsume(LampMode mode, int count)
 	{
 		switch (mode)

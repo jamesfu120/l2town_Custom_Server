@@ -48,29 +48,17 @@
 			<value level="10">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">42</value>
-			<value level="2">52</value>
-			<value level="3">62</value>
-			<value level="4">73</value>
-			<value level="5">78</value>
-			<value level="6">80</value>
-			<value level="7">82</value>
-			<value level="8">84</value>
-			<value level="9">86</value>
-			<value level="10">88</value>
+			<value level="1">52</value>
+			<value level="2">65</value>
+			<value level="3">78</value>
+			<value level="4">91</value>
+			<value level="5">97</value>
+			<value level="6">100</value>
+			<value level="7">102</value>
+			<value level="8">105</value>
+			<value level="9">107</value>
+			<value level="10">110</value>
 		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">10</value>
-			<value level="2">13</value>
-			<value level="3">16</value>
-			<value level="4">18</value>
-			<value level="5">19</value>
-			<value level="6">20</value>
-			<value level="7">20</value>
-			<value level="8">21</value>
-			<value level="9">21</value>
-			<value level="10">22</value>
-		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -142,29 +130,17 @@
 			<value level="10">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">91</value>
-			<value level="2">94</value>
-			<value level="3">98</value>
-			<value level="4">101</value>
-			<value level="5">102</value>
-			<value level="6">103</value>
-			<value level="7">104</value>
-			<value level="8">106</value>
-			<value level="9">106</value>
-			<value level="10">108</value>
+			<value level="1">114</value>
+			<value level="2">118</value>
+			<value level="3">123</value>
+			<value level="4">126</value>
+			<value level="5">127</value>
+			<value level="6">129</value>
+			<value level="7">130</value>
+			<value level="8">132</value>
+			<value level="9">133</value>
+			<value level="10">135</value>
 		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">23</value>
-			<value level="2">24</value>
-			<value level="3">25</value>
-			<value level="4">25</value>
-			<value level="5">25</value>
-			<value level="6">26</value>
-			<value level="7">26</value>
-			<value level="8">26</value>
-			<value level="9">27</value>
-			<value level="10">27</value>
-		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -263,25 +239,15 @@
 			<value level="8">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">58</value>
-			<value level="2">60</value>
-			<value level="3">62</value>
-			<value level="4">63</value>
-			<value level="5">64</value>
-			<value level="6">65</value>
-			<value level="7">66</value>
-			<value level="8">66</value>
+			<value level="1">72</value>
+			<value level="2">75</value>
+			<value level="3">78</value>
+			<value level="4">79</value>
+			<value level="5">80</value>
+			<value level="6">81</value>
+			<value level="7">82</value>
+			<value level="8">83</value>
 		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">14</value>
-			<value level="2">15</value>
-			<value level="3">16</value>
-			<value level="4">16</value>
-			<value level="5">16</value>
-			<value level="6">16</value>
-			<value level="7">16</value>
-			<value level="8">17</value>
-		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -348,6 +314,16 @@
 		<effectRange>1400</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">85</value>
+			<value level="3">88</value>
+			<value level="4">89</value>
+			<value level="5">90</value>
+			<value level="6">91</value>
+			<value level="7">92</value>
+			<value level="8">93</value>
+		</magicLevel>
 		<trait>ROOT_PHYSICALLY</trait>
 		<effects>
 			<effect name="Root" />
@@ -626,14 +602,14 @@
 			<value level="8">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">120</value>
-			<value level="2">123</value>
-			<value level="3">127</value>
-			<value level="4">132</value>
-			<value level="5">135</value>
-			<value level="6">136</value>
-			<value level="7">138</value>
-			<value level="8">139</value>
+			<value level="1">224</value>
+			<value level="2">229</value>
+			<value level="3">238</value>
+			<value level="4">246</value>
+			<value level="5">252</value>
+			<value level="6">254</value>
+			<value level="7">257</value>
+			<value level="8">260</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 		<conditions>
@@ -798,6 +774,7 @@
 		<effectPoint>-5</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>76</magicLevel>
 	</skill>
 	<skill id="47624" toLevel="1" name="Ignite">
 		<!-- You can explode at any moment. When <font color="EFFF04">Fire (Flame Arrow Rain)</font> is applied, activates <font color="EFFF04">Burning Flames</font>. When <font color="EFFF04">Flame Gust</font> is applied, activates <font color="EFFF04">Explosion</font>. -->
@@ -831,6 +808,7 @@
 		<effectPoint>-5</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>76</magicLevel>
 	</skill>
 	<skill id="47626" toLevel="1" name="Breeze">
 		<!-- Wind gusts are tearing you apart. When <font color="EFFF04">Flurry (Storm Arrow Rain)</font> is applied, activates <font color="EFFF04">Tearing Wind</font>. When <font color="EFFF04">Storm</font> is applied, activates <font color="EFFF04">Strong Typhoon</font>. -->
@@ -841,6 +819,7 @@
 		<effectPoint>-5</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>76</magicLevel>
 	</skill>
 	<skill id="47631" toLevel="1" name="Gust">
 		<!-- Strong wind is blowing all around you. When <font color="EFFF04">Fire (Flame Arrow Rain)</font> is applied, activates <font color="EFFF04">Flame Gust</font>. When <font color="EFFF04">Moisture (Water Arrow Rain)</font> is applied, activates <font color="EFFF04">Water Dust</font>. When <font color="EFFF04">Flurry (Storm Arrow Rain)</font> is applied, activates <font color="EFFF04">Storm</font>. -->
@@ -1371,6 +1350,8 @@
 		<hitCancelTime>-1</hitCancelTime>
 		<hitTime>1000</hitTime>
 		<isHidingMessages>true</isHidingMessages>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
 		<mpConsume>400</mpConsume>
@@ -1379,6 +1360,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 			<condition name="OpAffectedBySkill">
@@ -1451,13 +1433,12 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>
-			<value level="1">0</value>
-			<value level="2">0</value>
-			<value level="3">0</value>
-			<value level="4">0</value>
-			<value fromLevel="1" toLevel="4" fromSubLevel="1001" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="4">0</value>
+			<value fromLevel="1" toLevel="4" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="4" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="4" fromSubLevel="1003" toSubLevel="1003">3</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
@@ -1487,17 +1468,17 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">6973</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">8523</value>
 					<value level="2">4833</value>
-					<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1001">5639</value>
-					<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1002">7250</value>
-					<value fromLevel="1" toLevel="2" fromSubLevel="1003" toSubLevel="1003">8862</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">5639</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">7250</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">8862</value>
 					<value level="3">5018</value>
-					<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">5855</value>
-					<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">7528</value>
-					<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">9200</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">5855</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">7528</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">9200</value>
 					<value level="4">5203</value>
-					<value fromLevel="1" toLevel="4" fromSubLevel="1001" toSubLevel="1001">6070</value>
-					<value fromLevel="1" toLevel="4" fromSubLevel="1002" toSubLevel="1002">7805</value>
-					<value fromLevel="1" toLevel="4" fromSubLevel="1003" toSubLevel="1003">9539</value>
+					<value fromLevel="4" toLevel="4" fromSubLevel="1001" toSubLevel="1001">6070</value>
+					<value fromLevel="4" toLevel="4" fromSubLevel="1002" toSubLevel="1002">7805</value>
+					<value fromLevel="4" toLevel="4" fromSubLevel="1003" toSubLevel="1003">9539</value>
 				</power>
 				<ignoreShieldDefence>true</ignoreShieldDefence>
 				<overHit>true</overHit>
@@ -1904,6 +1885,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 			<condition name="NotInUnderwater" />
@@ -1958,6 +1940,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2329,6 +2312,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2400,6 +2384,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2538,6 +2523,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>

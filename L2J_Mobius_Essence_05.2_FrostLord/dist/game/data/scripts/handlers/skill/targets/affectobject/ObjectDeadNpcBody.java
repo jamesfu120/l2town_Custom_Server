@@ -21,10 +21,20 @@ import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
+ * Handles the logic for skills that target a dead NPC body.<br>
+ * This class ensures the effect is applied correctly to the corpse object.
  * @author Nik
  */
 public class ObjectDeadNpcBody implements IAffectObjectHandler
 {
+	/**
+	 * Checks if the {@code target} is a valid object for this effect.<br>
+	 * It returns {@code false} if the {@code creature} and {@code target} are the same.<br>
+	 * The {@code target} must be an NPC and it must be dead.
+	 * @param creature The creature performing the action.
+	 * @param target The creature being checked as a target.
+	 * @return {@code true} if the target is a dead NPC, otherwise {@code false}.
+	 */
 	@Override
 	public boolean checkAffectedObject(Creature creature, Creature target)
 	{
@@ -36,6 +46,11 @@ public class ObjectDeadNpcBody implements IAffectObjectHandler
 		return target.isNpc() && target.isDead();
 	}
 	
+	/**
+	 * Retrieves the type of affect object associated with this handler.<br>
+	 * This method identifies the specific {@code AffectObject} category.
+	 * @return The {@code Enum<AffectObject>} representing the target type.
+	 */
 	@Override
 	public Enum<AffectObject> getAffectObjectType()
 	{

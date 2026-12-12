@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when an {@code ExOlympiad} match has concluded.<br>
+ * It informs the player about the final results of the competition.
  * @author GodKratos
  */
 public class ExOlympiadMatchEnd extends ServerPacket
 {
 	public static final ExOlympiadMatchEnd STATIC_PACKET = new ExOlympiadMatchEnd();
 	
+	/**
+	 * Private constructor for the {@code ExOlympiadMatchEnd} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExOlympiadMatchEnd.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExOlympiadMatchEnd()
 	{
 	}

@@ -335,7 +335,7 @@
 		</conditions>
 		<stats>
 			<stat type="pAtk">23</stat>
-			<stat type="mAtk">24</stat>
+			<stat type="mAtk">22</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -598,7 +598,7 @@
 		</conditions>
 		<stats>
 			<stat type="pAtk">50</stat>
-			<stat type="mAtk">47</stat>
+			<stat type="mAtk">43</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -837,7 +837,7 @@
 		<!-- A Santa Claus hat that was created to celebrate the holiday. This hat can be worn only during the end of year holiday season. It uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.accessory_santas_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -1016,11 +1016,11 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="640" />
-		<set name="price" val="76180" />
+		<set name="price" val="76200" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">37</stat>
@@ -1037,13 +1037,13 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="9870" />
-		<set name="price" val="330070" />
+		<set name="price" val="330000" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1059,13 +1059,13 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="640" />
-		<set name="price" val="50830" />
+		<set name="price" val="50800" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1081,13 +1081,13 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1280" />
-		<set name="price" val="50830" />
+		<set name="price" val="50800" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1105,11 +1105,11 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="5400" />
-		<set name="price" val="247520" />
+		<set name="price" val="247000" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">119</stat>
@@ -1124,11 +1124,11 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="640" />
-		<set name="price" val="50830" />
+		<set name="price" val="50800" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">24</stat>
@@ -1143,11 +1143,11 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1280" />
-		<set name="price" val="50830" />
+		<set name="price" val="50800" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">24</stat>
@@ -1164,13 +1164,13 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="CLOTH" />
 		<set name="weight" val="2450" />
-		<set name="price" val="247520" />
+		<set name="price" val="247000" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1187,13 +1187,13 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="CLOTH" />
 		<set name="weight" val="640" />
-		<set name="price" val="50830" />
+		<set name="price" val="50800" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1209,13 +1209,13 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="CLOTH" />
 		<set name="weight" val="1280" />
-		<set name="price" val="50830" />
+		<set name="price" val="50800" />
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1764">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1319,7 +1319,7 @@
 		<set name="crystal_type" val="A" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="5400" />
-		<set name="price" val="5643300" />
+		<set name="price" val="5080000" />
 		<set name="enchant_enabled" val="true" />
 		<conditions msgId="1518">
 			<player pledgeClass="5" /> <!-- Baron -->
@@ -1444,7 +1444,7 @@
 		<set name="crystal_type" val="A" />
 		<set name="material" val="CLOTH" />
 		<set name="weight" val="570" />
-		<set name="price" val="1736800" />
+		<set name="price" val="1740000" />
 		<set name="enchant_enabled" val="true" />
 		<conditions msgId="1518">
 			<player pledgeClass="5" /> <!-- Baron -->
@@ -1464,7 +1464,7 @@
 		<set name="crystal_type" val="A" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="9780" />
-		<set name="price" val="7524400" />
+		<set name="price" val="6770000" />
 		<set name="enchant_enabled" val="true" />
 		<conditions msgId="1518">
 			<and>
@@ -1486,7 +1486,7 @@
 		<set name="crystal_type" val="A" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="580" />
-		<set name="price" val="1157000" />
+		<set name="price" val="1160000" />
 		<set name="enchant_enabled" val="true" />
 		<conditions msgId="1518">
 			<and>
@@ -1508,7 +1508,7 @@
 		<set name="crystal_type" val="A" />
 		<set name="material" val="BLOOD_STEEL" />
 		<set name="weight" val="1130" />
-		<set name="price" val="1157000" />
+		<set name="price" val="1160000" />
 		<set name="enchant_enabled" val="true" />
 		<conditions msgId="1518">
 			<and>
@@ -1531,7 +1531,7 @@
 		<set name="crystal_type" val="A" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="5400" />
-		<set name="price" val="5643300" />
+		<set name="price" val="5080000" />
 		<set name="enchant_enabled" val="true" />
 		<conditions msgId="1518">
 			<player pledgeClass="5" /> <!-- Baron -->
@@ -1634,7 +1634,7 @@
 		<set name="crystal_type" val="A" />
 		<set name="material" val="BLOOD_STEEL" />
 		<set name="weight" val="1130" />
-		<set name="price" val="1157000" />
+		<set name="price" val="1160000" />
 		<set name="enchant_enabled" val="true" />
 		<conditions msgId="1518">
 			<and>
@@ -1657,7 +1657,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="2100" />
-		<set name="price" val="409500" />
+		<set name="price" val="409000" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="enchant_enabled" val="true" />
@@ -1677,11 +1677,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2577" />
+		<set name="crystal_count" val="2545" />
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="2020" />
-		<set name="price" val="1396200" />
+		<set name="price" val="1400000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -1702,11 +1702,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="1718" />
+		<set name="crystal_count" val="1720" />
 		<set name="crystal_type" val="C" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1980" />
-		<set name="price" val="4295590" />
+		<set name="price" val="4300000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -1727,11 +1727,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="1749" />
+		<set name="crystal_count" val="1746" />
 		<set name="crystal_type" val="B" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1930" />
-		<set name="price" val="13118820" />
+		<set name="price" val="13100000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />
@@ -1752,11 +1752,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;46;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="1465" />
+		<set name="crystal_count" val="1464" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1900" />
-		<set name="price" val="18327400" />
+		<set name="price" val="18300000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />
@@ -1776,11 +1776,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="756" />
+		<set name="crystal_count" val="743" />
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1520" />
-		<set name="price" val="409500" />
+		<set name="price" val="409000" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="enchant_enabled" val="true" />
@@ -1801,11 +1801,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2577" />
+		<set name="crystal_count" val="2545" />
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1450" />
-		<set name="price" val="1396200" />
+		<set name="price" val="1400000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -1827,11 +1827,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="915" />
+		<set name="crystal_count" val="916" />
 		<set name="crystal_type" val="C" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1430" />
-		<set name="price" val="2291770" />
+		<set name="price" val="2290000" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="enchant_enabled" val="true" />
@@ -1853,11 +1853,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2449" />
+		<set name="crystal_count" val="2452" />
 		<set name="crystal_type" val="C" />
 		<set name="material" val="ORIHARUKON" />
 		<set name="weight" val="1380" />
-		<set name="price" val="6127550" />
+		<set name="price" val="6130000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -1879,11 +1879,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="1749" />
+		<set name="crystal_count" val="1746" />
 		<set name="crystal_type" val="B" />
 		<set name="material" val="ORIHARUKON" />
 		<set name="weight" val="1350" />
-		<set name="price" val="13118820" />
+		<set name="price" val="13100000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />
@@ -1904,11 +1904,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2577" />
+		<set name="crystal_count" val="2545" />
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1720" />
-		<set name="price" val="1396200" />
+		<set name="price" val="1400000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -1931,11 +1931,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2449" />
+		<set name="crystal_count" val="2452" />
 		<set name="crystal_type" val="C" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1640" />
-		<set name="price" val="6127550" />
+		<set name="price" val="6130000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -1962,7 +1962,7 @@
 		<set name="crystal_type" val="B" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1620" />
-		<set name="price" val="8684650" />
+		<set name="price" val="8680000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />
@@ -1985,11 +1985,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="1749" />
+		<set name="crystal_count" val="1746" />
 		<set name="crystal_type" val="B" />
 		<set name="material" val="BONE" />
 		<set name="weight" val="1570" />
-		<set name="price" val="13118820" />
+		<set name="price" val="13100000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />
@@ -2012,11 +2012,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="1465" />
+		<set name="crystal_count" val="1464" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="BONE" />
 		<set name="weight" val="1550" />
-		<set name="price" val="18327400" />
+		<set name="price" val="18300000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />
@@ -2039,11 +2039,11 @@
 		<set name="bodypart" val="rhand" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2156" />
+		<set name="crystal_count" val="2160" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1530" />
-		<set name="price" val="26963300" />
+		<set name="price" val="27000000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />
@@ -2065,11 +2065,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2577" />
+		<set name="crystal_count" val="2545" />
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="2100" />
-		<set name="price" val="1396200" />
+		<set name="price" val="1400000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -2091,11 +2091,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2449" />
+		<set name="crystal_count" val="2452" />
 		<set name="crystal_type" val="C" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="2010" />
-		<set name="price" val="6127550" />
+		<set name="price" val="6130000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -2117,11 +2117,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="1718" />
+		<set name="crystal_count" val="1720" />
 		<set name="crystal_type" val="C" />
 		<set name="material" val="ORIHARUKON" />
 		<set name="weight" val="2020" />
-		<set name="price" val="4295590" />
+		<set name="price" val="4300000" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -2143,11 +2143,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="1465" />
+		<set name="crystal_count" val="1464" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1910" />
-		<set name="price" val="18327400" />
+		<set name="price" val="18300000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />

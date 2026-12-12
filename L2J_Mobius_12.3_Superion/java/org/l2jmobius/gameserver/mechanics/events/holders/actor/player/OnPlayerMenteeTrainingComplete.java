@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} successfully completes their mentee training.<br>
+ * It handles the logic required to finalize the training status for the involved actors.
  * @author CostyKiller
  */
 public class OnPlayerMenteeTrainingComplete implements IBaseEvent
@@ -32,22 +34,42 @@ public class OnPlayerMenteeTrainingComplete implements IBaseEvent
 	private final Player _mentor;
 	private final Player _mentee;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerMenteeTrainingComplete} event.<br>
+	 * It sets the required mentor and mentee players for the training completion.
+	 * @param mentor The {@code Player} who is acting as the teacher.
+	 * @param mentee The {@code Player} who is completing the training.
+	 */
 	public OnPlayerMenteeTrainingComplete(Player mentor, Player mentee)
 	{
 		_mentor = mentor;
 		_mentee = mentee;
 	}
 	
+	/**
+	 * Retrieves the mentor associated with this training event.
+	 * @return the {@code Player} who is acting as the mentor.
+	 */
 	public Player getMentor()
 	{
 		return _mentor;
 	}
 	
+	/**
+	 * Retrieves the player who is currently being mentored.<br>
+	 * This method returns the {@code Player} object assigned as the mentee.
+	 * @return the {@code Player} instance of the mentee.
+	 */
 	public Player getMentee()
 	{
 		return _mentee;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

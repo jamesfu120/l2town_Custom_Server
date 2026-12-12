@@ -15,6 +15,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>3700</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32102" toLevel="1" name="Liberation">
 		<!-- Unlocks your ability to show your true self. Increases your P. Atk./ M. Atk./ P. Def./ M. Def. 4 times and HP regen speed 10 times. -->
@@ -30,6 +31,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32104" toLevel="1" name="Aggression">
 		<!-- Provokes the enemy into attacking you as if the enemy is targeting you. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -39,6 +41,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32105" toLevel="1" name="Shock Wave">
 		<!-- Swings a shield to inflict physical damage on nearby enemies knocking them down. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -47,6 +50,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32106" toLevel="1" name="War Cry">
 		<!-- Significantly decreases all nearby enemies' P./ M. Atk. Inflicted status: Debilitation. -->
@@ -55,6 +59,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32107" toLevel="1" name="Multishot">
 		<!-- Inflicts great damage on several enemies. -->
@@ -168,6 +173,7 @@
 		<operateType>A1</operateType>
 		<castRange>3000</castRange>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32116" toLevel="1" name="End of Darkness">
 		<!-- For 1 min., deals damage over time to the enemy in the area of action. Speed -50%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -175,6 +181,7 @@
 		<operateType>A1</operateType>
 		<castRange>3000</castRange>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32117" toLevel="1" name="Knight of Splendor">
 		<!-- A title given to the clan leader and elite clan members with Seal of Light applied. PvP damage +10%. Additionally, P./ M. Def. +500. -->
@@ -362,6 +369,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32128" toLevel="1" name="Double Lariat">
 		<!-- Knocks the target down. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -384,7 +392,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicLevel>108</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>400</speed>
@@ -392,13 +400,14 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
-				<KNOCKDOWN>5</KNOCKDOWN>
-				<SHOCK>5</SHOCK>
-				<AIRBIND>5</AIRBIND>
-				<SLEEP>5</SLEEP>
-				<KNOCKBACK>5</KNOCKBACK>
-				<CHANGEBODY>5</CHANGEBODY>
+				<OBSTRUCTION>5</OBSTRUCTION>
+				<CONFUSION>5</CONFUSION>
+				<DEBILITATION>5</DEBILITATION>
+				<INFECTION>5</INFECTION>
+				<PETRIFICATION>5</PETRIFICATION>
+				<PULL>5</PULL>
+				<DANGER_ZONE>5</DANGER_ZONE>
+				<STUPOR>5</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -444,6 +453,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>7000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32133" toLevel="1" name="Herphah Power Bomber">
 		<!-- Hits the target strongly, dealing damage and knocking it down.. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -455,6 +465,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32134" toLevel="1" name="Herphah Hurricane Storm">
 		<!-- Hits hard the target and enemies around it. -->
@@ -476,6 +487,7 @@
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="32136" toLevel="1" name="Stig's Gust Blade">
 		<!-- Attack nearby enemies physically. -->
@@ -505,6 +517,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -530,6 +543,7 @@
 		<effectPoint>-700</effectPoint>
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32140" toLevel="1" name="Balthus Knights' Furious Slasher">
 		<!-- When using a two-handed sword/ blunt weapon, P. Atk. +30% for 60 sec. Additionally attacks 6 enemies at once with a basic attack. -->
@@ -628,6 +642,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32149" toLevel="1" name="Balthus Ensemble Melody">
 		<!-- Casts Horn, Drum, Organ, and Guitar Melodies all at once on the target. -->
@@ -685,6 +700,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>6700</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32154" toLevel="1" name="Balthus Quadruple Blaster">
 		<icon>icon.skill11067</icon>
@@ -735,6 +751,10 @@
 		</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+		</trait>
 	</skill>
 	<skill id="32159" toLevel="2" name="Balthus Divine Storm">
 		<!-- Level 1: Deals magic damage to nearby enemies locking them inside a storm for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -747,6 +767,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32160" toLevel="1" name="Antharas' Breath - Balthus Knights">
 		<!-- Stuns nearby enemies for 5 sec. -->
@@ -783,6 +804,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32164" toLevel="1" name="Antharas Stun">
 		<!-- Attacks nearby enemies and stuns them for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -806,7 +828,7 @@
 		<magicLevel>1</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1016,7 +1038,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1031,11 +1053,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>5</KNOCKBACK>
-				<SLEEP>5</SLEEP>
-				<HOLD>5</HOLD>
-				<SHOCK>5</SHOCK>
-				<AIRBIND>5</AIRBIND>
+				<CONFUSION>5</CONFUSION>
+				<STUPOR>5</STUPOR>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1137,7 +1157,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1206,7 +1226,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>15964</power>
@@ -1240,7 +1260,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>15964</power>
@@ -1291,6 +1311,10 @@
 		</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>
+			<value level="1">NONE</value>
+			<value level="2">DEBILITATION</value>
+		</trait>
 	</skill>
 	<skill id="32198" toLevel="1" name="Fugue of Rapture">
 		<!-- After hearing Frintezza's performance, Atk. Spd./ Casting Spd. +20%, Speed +60, P./ M. Atk. +100%, decreases P. Def. and M. Atk. -->
@@ -1312,5 +1336,9 @@
 		</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>
+			<value level="1">NONE</value>
+			<value level="2">DEBILITATION</value>
+		</trait>
 	</skill>
 </list>

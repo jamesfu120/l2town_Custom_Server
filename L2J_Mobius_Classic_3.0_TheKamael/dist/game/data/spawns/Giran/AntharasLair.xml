@@ -1,5 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p20" minZ="-3965" maxZ="-3765">
+				<node x="140047" y="117251" />
+				<node x="141174" y="117524" />
+				<node x="141238" y="117933" />
+				<node x="140894" y="119396" />
+				<node x="140351" y="119741" />
+				<node x="139750" y="118884" />
+				<node x="139734" y="118074" />
+			</territory>
+		</territories>
+		<npc id="20761" count="1" /> <!-- Pytan -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p21" minZ="-3965" maxZ="-3765">
+				<node x="142772" y="115884" />
+				<node x="143387" y="116116" />
+				<node x="143764" y="116888" />
+				<node x="143727" y="117831" />
+				<node x="143067" y="118221" />
+				<node x="141508" y="117360" />
+				<node x="142074" y="116185" />
+			</territory>
+		</territories>
+		<npc id="20761" count="1" /> <!-- Pytan -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p85" minZ="-3845" maxZ="-3645">
+				<node x="153046" y="119224" />
+				<node x="153687" y="118400" />
+				<node x="154203" y="118239" />
+				<node x="154685" y="118572" />
+				<node x="154271" y="119391" />
+				<node x="153403" y="119559" />
+			</territory>
+		</territories>
+		<npc id="20761" count="1" /> <!-- Pytan -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t24_21_052hp" minZ="-3850" maxZ="-3650">
+				<node x="152846" y="121567" />
+				<node x="153635" y="121075" />
+				<node x="154654" y="121483" />
+				<node x="154038" y="121912" />
+				<node x="152887" y="122115" />
+			</territory>
+		</territories>
+		<npc id="20761" count="1" /> <!-- Pytan -->
+	</spawn>
 	<spawn name="Karik">
 		<group>
 			<npc id="20629" x="146240" y="112288" z="-3616" heading="0" respawnTime="60sec" /> <!-- Karik -->
@@ -534,13 +587,9 @@
 	</spawn>
 	<spawn name="pytan">
 		<group>
-			<npc id="20761" x="153664" y="121568" z="-3799" heading="0" respawnTime="240sec" respawnRandom="60sec" /> <!-- Pytan -->
-			<npc id="20761" x="142117" y="117012" z="-3920" heading="0" respawnTime="1500sec" respawnRandom="300sec" /> <!-- Pytan -->
-			<npc id="20761" x="140432" y="118256" z="-3920" heading="0" respawnTime="1500sec" respawnRandom="300sec" /> <!-- Pytan -->
 			<npc id="20761" x="149520" y="109456" z="-5223" heading="0" respawnTime="600sec" respawnRandom="300sec" /> <!-- Pytan -->
 			<npc id="20761" x="146608" y="108176" z="-3712" heading="0" respawnTime="600sec" respawnRandom="300sec" /> <!-- Pytan -->
 			<npc id="20761" x="152208" y="121712" z="-3816" heading="0" respawnTime="360sec" respawnRandom="180sec" /> <!-- Pytan -->
-			<npc id="20761" x="153712" y="118768" z="-3816" heading="0" respawnTime="360sec" respawnRandom="180sec" /> <!-- Pytan -->
 		</group>
 	</spawn>
 	<spawn name="24_21_monsters">

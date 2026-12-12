@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00379_FantasyWine;
 
@@ -26,7 +30,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Fantasy Wine (379)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00379_FantasyWine extends Quest
 {
@@ -68,20 +72,20 @@ public class Q00379_FantasyWine extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30074-02.htm":
-			case "30074-03.htm":
-			case "30074-05.html":
+			case "hitsran_q0379_03.htm":
+			case "hitsran_q0379_04.htm":
+			case "hitsran_q0379_05.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30074-04.htm":
+			case "hitsran_q0379_06.htm":
 			{
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30074-11.html":
+			case "hitsran_q0379_11.html":
 			{
 				if (hasAllItems(player, true, LEAF_OF_EUCALYPTUS, STONE_OF_CHILL))
 				{
@@ -95,12 +99,12 @@ public class Q00379_FantasyWine extends Quest
 					else if (random < 9)
 					{
 						item = OLD_WINE_30_YEAR;
-						htmltext = "30074-12.html";
+						htmltext = "hitsran_q0379_12.html";
 					}
 					else
 					{
 						item = OLD_WINE_60_YEAR;
-						htmltext = "30074-13.html";
+						htmltext = "hitsran_q0379_13.html";
 					}
 					
 					giveItems(player, item, 1);
@@ -108,6 +112,40 @@ public class Q00379_FantasyWine extends Quest
 					qs.exitQuest(true, true);
 				}
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "hitsran_q0379_02.htm" : "hitsran_q0379_01.html";
+		}
+		else if (qs.isStarted())
+		{
+			final boolean hasLeafOfEucalyptus = hasItem(player, LEAF_OF_EUCALYPTUS);
+			final boolean hasStoneOfChill = hasItem(player, STONE_OF_CHILL);
+			if (!hasLeafOfEucalyptus && !hasStoneOfChill)
+			{
+				htmltext = "hitsran_q0379_07.html";
+			}
+			else if (hasLeafOfEucalyptus && !hasStoneOfChill)
+			{
+				htmltext = "hitsran_q0379_08.html";
+			}
+			else if (!hasLeafOfEucalyptus)
+			{
+				htmltext = "hitsran_q0379_09.html";
+			}
+			else
+			{
+				htmltext = "hitsran_q0379_10.html";
 			}
 		}
 		
@@ -124,43 +162,12 @@ public class Q00379_FantasyWine extends Quest
 		}
 		
 		final ItemHolder dropItem = ((npc.getId() == ENKU_ORC_CHAMPION) ? LEAF_OF_EUCALYPTUS : STONE_OF_CHILL);
-		if (giveItemRandomly(killer, npc, dropItem.getId(), 1, dropItem.getCount(), 1, true) && hasAllItems(killer, true, LEAF_OF_EUCALYPTUS, STONE_OF_CHILL))
-		{
-			qs.setCond(2);
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "30074-01.htm" : "30074-06.html";
-		}
-		else if (qs.isStarted())
-		{
-			final boolean hasLeafOfEucalyptus = hasItem(player, LEAF_OF_EUCALYPTUS);
-			final boolean hasStoneOfChill = hasItem(player, STONE_OF_CHILL);
-			if (!hasLeafOfEucalyptus && !hasStoneOfChill)
-			{
-				htmltext = "30074-07.html";
-			}
-			else if (hasLeafOfEucalyptus && !hasStoneOfChill)
-			{
-				htmltext = "30074-08.html";
-			}
-			else if (!hasLeafOfEucalyptus)
-			{
-				htmltext = "30074-09.html";
-			}
-			else
-			{
-				htmltext = "30074-10.html";
-			}
-		}
+		final ItemHolder otherItem = ((dropItem == LEAF_OF_EUCALYPTUS) ? STONE_OF_CHILL : LEAF_OF_EUCALYPTUS);
+		giveItemRandomly(killer, npc, dropItem.getId(), 1, dropItem.getCount(), 1, true);
 		
-		return htmltext;
+		if ((getQuestItemsCount(killer, dropItem.getId()) >= dropItem.getCount()) && hasItem(killer, otherItem))
+		{
+			qs.setCond(2, true);
+		}
 	}
 }

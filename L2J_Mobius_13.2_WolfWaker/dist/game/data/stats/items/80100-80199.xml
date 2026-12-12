@@ -782,7 +782,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="R110" />
-		<set name="crystal_count" val="17243" />
+		<set name="crystal_count" val="43108" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1740" />
 		<set name="price" val="2020737500" />
@@ -2973,7 +2973,6 @@
 			<stat type="sDef">653</stat>
 		</stats>
 		<skills>
-			<skill id="8785" level="1" /> <!-- Equip Shield -->
 			<skill id="35294" level="1" /> <!-- Enhancement Effect: Leviathan Shield -->
 		</skills>
 	</item>

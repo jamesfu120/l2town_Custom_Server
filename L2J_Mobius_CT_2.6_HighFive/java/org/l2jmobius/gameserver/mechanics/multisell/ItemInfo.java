@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.item.holders.Elementals;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * This class holds the data required for a {@code multisell} operation.<br>
+ * It stores information about specific items involved in the transaction.
  * @author DS
  */
 public class ItemInfo
@@ -30,6 +32,11 @@ public class ItemInfo
 	private final int _elementPower;
 	private final int[] _elementals = new int[6];
 	
+	/**
+	 * Creates a new {@code ItemInfo} instance from an existing {@code Item}.<br>
+	 * This constructor extracts the enchantment level from the provided object.
+	 * @param item The {@code Item} to use for initialization.
+	 */
 	public ItemInfo(Item item)
 	{
 		_enchantLevel = item.getEnchantLevel();
@@ -44,6 +51,11 @@ public class ItemInfo
 		_elementals[5] = item.getElementDefAttr(Elementals.DARK);
 	}
 	
+	/**
+	 * Creates a new {@code ItemInfo} instance.<br>
+	 * Sets the enchantment level for the item.
+	 * @param enchantLevel The integer value of the enchantment level.
+	 */
 	public ItemInfo(int enchantLevel)
 	{
 		_enchantLevel = enchantLevel;
@@ -58,26 +70,51 @@ public class ItemInfo
 		_elementals[5] = 0;
 	}
 	
+	/**
+	 * Retrieves the current enchantment level of the item.<br>
+	 * This value is stored in the {@code _enchantLevel} field.
+	 * @return The integer value representing the enchantment level.
+	 */
 	public int getEnchantLevel()
 	{
 		return _enchantLevel;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item augment.<br>
+	 * This value is used to identify which specific augment is applied.
+	 * @return The {@code int} ID of the augment.
+	 */
 	public int getAugmentId()
 	{
 		return _augmentId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the element.<br>
+	 * This value is stored as a {@code byte}.
+	 * @return The {@code byte} ID of the element.
+	 */
 	public byte getElementId()
 	{
 		return _elementId;
 	}
 	
+	/**
+	 * Retrieves the power level of the element.<br>
+	 * This value is stored in the {@code _elementPower} field.
+	 * @return The current element power as an {@code int}.
+	 */
 	public int getElementPower()
 	{
 		return _elementPower;
 	}
 	
+	/**
+	 * Retrieves the array of elemental values for this item.<br>
+	 * This method returns the internal {@code _elementals} data.
+	 * @return an {@code int[]} containing the elemental values.
+	 */
 	public int[] getElementals()
 	{
 		return _elementals;

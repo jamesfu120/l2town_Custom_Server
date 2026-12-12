@@ -25,6 +25,8 @@ import static org.l2jmobius.gameserver.entity.actor.enums.player.RankingOlympiad
 import static org.l2jmobius.gameserver.entity.actor.enums.player.RankingOlympiadScope.TOP_50;
 
 /**
+ * Defines the different categories used for ranking players in Olympiad events.<br>
+ * This enum helps organize and filter competition results based on specific criteria.
  * @author Berezkin Nikolay
  */
 public enum RankingOlympiadCategory
@@ -32,6 +34,12 @@ public enum RankingOlympiadCategory
 	SERVER,
 	CLASS;
 	
+	/**
+	 * Retrieves the ranking scope based on the provided group identifier.<br>
+	 * This method checks the current category to determine the correct {@code RankingOlympiadScope}.
+	 * @param id The unique identifier for the group.
+	 * @return The corresponding {@code RankingOlympiadScope} or {@code null} if no match is found.
+	 */
 	public RankingOlympiadScope getScopeByGroup(int id)
 	{
 		switch (this)

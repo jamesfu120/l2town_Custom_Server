@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Creature} leaves a specific zone.<br>
+ * It holds the necessary data for handling logic related to zone transitions.
  * @author UnAfraid
  */
 public class OnCreatureZoneExit implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnCreatureZoneExit implements IBaseEvent
 	private final Creature _creature;
 	private final ZoneType _zone;
 	
+	/**
+	 * Creates a new {@code OnCreatureZoneExit} event.<br>
+	 * This event is triggered when a {@code Creature} leaves a specific {@code ZoneType}.
+	 * @param creature The {@code Creature} that exited the zone.
+	 * @param zone The {@code ZoneType} that was exited.
+	 */
 	public OnCreatureZoneExit(Creature creature, ZoneType zone)
 	{
 		_creature = creature;
 		_zone = zone;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} associated with this event.<br>
+	 * This method returns the entity that triggered the zone exit.
+	 * @return The {@code Creature} object.
+	 */
 	public Creature getCreature()
 	{
 		return _creature;
 	}
 	
+	/**
+	 * Retrieves the {@code ZoneType} associated with this event.<br>
+	 * This identifies which zone the creature exited.
+	 * @return The {@code ZoneType} of the exited zone.
+	 */
 	public ZoneType getZone()
 	{
 		return _zone;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the exit action.
+	 * @return The {@code EventType} for creature zone exit.
+	 */
 	@Override
 	public EventType getType()
 	{

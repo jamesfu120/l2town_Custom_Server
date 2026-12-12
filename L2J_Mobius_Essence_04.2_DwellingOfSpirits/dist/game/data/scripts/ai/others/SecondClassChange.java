@@ -33,13 +33,20 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.classchange.ExClassChangeSetAlarm;
 
 /**
- * Second class change has only level requirement.
+ * Handles the logic for changing a character's second class.<br>
+ * This script checks if the player meets the required level to complete the transition.
  * @author Mobius
  */
 public class SecondClassChange extends Script
 {
 	private static final int LEVEL_REQUIREMENT = 40;
 	
+	/**
+	 * Handles the logic when a player's level changes.<br>
+	 * This method checks if the player meets the requirements for a second class change.<br>
+	 * If the conditions are met, it sends a specific packet to the player.
+	 * @param event The {@code OnPlayerLevelChanged} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LEVEL_CHANGED)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLevelChanged(OnPlayerLevelChanged event)
@@ -58,6 +65,12 @@ public class SecondClassChange extends Script
 		player.sendPacket(ExClassChangeSetAlarm.STATIC_PACKET);
 	}
 	
+	/**
+	 * This method handles logic when a player logs into the game.<br>
+	 * It checks if the player meets the level and category requirements.<br>
+	 * If requirements are met, it sends a class change packet to the player.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -76,6 +89,11 @@ public class SecondClassChange extends Script
 		player.sendPacket(ExClassChangeSetAlarm.STATIC_PACKET);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SecondClassChange} script.<br>
+	 * It initializes a new instance of the class to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SecondClassChange();

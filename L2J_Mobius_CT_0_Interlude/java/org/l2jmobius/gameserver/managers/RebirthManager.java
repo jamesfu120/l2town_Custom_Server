@@ -57,13 +57,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
 /**
  * Manages the complete rebirth system lifecycle for players.<br>
- * Handles rebirth requests, skill selection, persistence, rewards, visual effects and related UI windows.
- * <ul>
- * <li>Processes rebirth validation and rebirth execution.</li>
- * <li>Loads, grants, resets and persists selected rebirth skills.</li>
- * <li>Builds dynamic HTML windows for rebirth menus and skill previews.</li>
- * <li>Applies configured announcements, screen messages and visual effects.</li>
- * </ul>
+ * This class handles rebirth requests, skill selection, persistence, rewards, and visual effects.<br>
+ * It also builds dynamic HTML windows for rebirth menus and manages selected rebirth skills.
  * @author BazookaRpm
  */
 public final class RebirthManager
@@ -91,12 +86,21 @@ public final class RebirthManager
 	private static final Set<Integer> REBIRTH_SKILL_OPERATIONS_IN_PROGRESS = ConcurrentHashMap.newKeySet();
 	
 	/**
-	 * Creates the rebirth manager singleton instance.
+	 * Initializes a new instance of the {@code RebirthManager}.<br>
+	 * This constructor is used to set up the manager for rebirth mechanics.
 	 */
 	protected RebirthManager()
 	{
 	}
 	
+	/**
+	 * Checks if a specific skill belongs to the player's starting class tree.<br>
+	 * It identifies the root class of the {@code Player}.<br>
+	 * It then verifies if the {@code Skill} exists within that class's complete skill tree.
+	 * @param player The {@code Player} object to check.
+	 * @param skill The {@code Skill} instance to verify.
+	 * @return {@code true} if the skill is part of the starting class tree, {@code false} otherwise.
+	 */
 	private boolean isStartingClassSkill(Player player, Skill skill)
 	{
 		if ((player == null) || (skill == null))
@@ -114,26 +118,58 @@ public final class RebirthManager
 		return isSkillInTree(skill, SkillTreeData.getInstance().getCompleteClassSkillTree(rootClass));
 	}
 	
+	/**
+	 * Checks if the given {@code Skill} belongs to the fishing skill tree.<br>
+	 * It uses the global {@code SkillTreeData} instance to perform this check.
+	 * @param skill The {@code Skill} object to verify.
+	 * @return {@code true} if it is a fishing skill, {@code false} otherwise.
+	 */
 	private boolean isFishingSkill(Skill skill)
 	{
 		return isSkillInTree(skill, SkillTreeData.getInstance().getFishingSkillTree());
 	}
 	
+	/**
+	 * Checks if a specific skill belongs to the noble skill tree.<br>
+	 * It uses the {@code SkillTreeData} instance to verify membership.
+	 * @param skill The {@code Skill} object to check.
+	 * @return {@code true} if the skill is part of the noble tree, {@code false} otherwise.
+	 */
 	private boolean isNobleSkill(Skill skill)
 	{
 		return isSkillInTree(skill, SkillTreeData.getInstance().getNobleSkillTree());
 	}
 	
+	/**
+	 * Checks if the given {@code Skill} belongs to the hero skill tree.<br>
+	 * This method verifies the skill against the global {@code SkillTreeData}.
+	 * @param skill The {@code Skill} object to check.
+	 * @return {@code true} if the skill is a hero skill, otherwise {@code false}.
+	 */
 	private boolean isHeroSkill(Skill skill)
 	{
 		return isSkillInTree(skill, SkillTreeData.getInstance().getHeroSkillTree());
 	}
 	
+	/**
+	 * Checks if the given skill belongs to a clan tree.<br>
+	 * This method verifies the skill against the {@code PledgeSkillTree}.
+	 * @param skill The {@code Skill} object to check.
+	 * @return {@code true} if the skill is a clan skill, {@code false} otherwise.
+	 */
 	private boolean isClanSkill(Skill skill)
 	{
 		return isSkillInTree(skill, SkillTreeData.getInstance().getPledgeSkillTree());
 	}
 	
+	/**
+	 * Checks if a specific skill belongs to a protected group.<br>
+	 * This method verifies if the {@code Skill} should be excluded from deletion based on configuration.<br>
+	 * It evaluates various categories such as starting classes, common skills, and special trees.
+	 * @param player The {@code Player} instance to check.
+	 * @param skill The {@code Skill} object to verify.
+	 * @return {@code true} if the skill is protected; {@code false} otherwise.
+	 */
 	private boolean isProtectedByGroup(Player player, Skill skill)
 	{
 		if ((player == null) || (skill == null) || RebirthConfig.REBIRTH_DELETE_PROTECTED_SKILL_GROUPS.isEmpty())
@@ -190,6 +226,14 @@ public final class RebirthManager
 		return false;
 	}
 	
+	/**
+	 * Checks if a specific {@code Skill} exists within a given {@code Map} representing a skill tree.<br>
+	 * It returns {@code false} if either input is {@code null} or the map is empty.<br>
+	 * The method verifies existence by checking for both {@code Integer} and {@code Long} versions of the skill hash code.
+	 * @param skill The {@code Skill} object to search for.
+	 * @param tree The {@code Map} representing the skill tree structure.
+	 * @return {@code true} if the skill is found in the tree, otherwise {@code false}.
+	 */
 	private boolean isSkillInTree(Skill skill, Map<?, ?> tree)
 	{
 		if ((skill == null) || (tree == null) || tree.isEmpty())
@@ -201,6 +245,14 @@ public final class RebirthManager
 		return tree.containsKey(Integer.valueOf((int) skillHashCode)) || tree.containsKey(Long.valueOf(skillHashCode));
 	}
 	
+	/**
+	 * Finds the root class ID for a given class ID.<br>
+	 * It first checks the {@code ROOT_CLASS_IDS} map.<br>
+	 * If not found, it attempts to retrieve the ID from {@code PlayerClass}.<br>
+	 * Returns the original {@code classId} if no mapping exists.
+	 * @param classId The unique identifier of the class.
+	 * @return The root class ID associated with the provided class.
+	 */
 	private int getRootClassId(int classId)
 	{
 		ensureRootClassIdsLoaded();
@@ -219,6 +271,11 @@ public final class RebirthManager
 		return classId;
 	}
 	
+	/**
+	 * Checks if the root class IDs have been loaded into memory.<br>
+	 * If they are not loaded, this method calls {@code loadRootClassIds()} to initialize them.<br>
+	 * It uses a synchronized block to ensure thread safety during the loading process.
+	 */
 	private void ensureRootClassIdsLoaded()
 	{
 		if (ROOT_CLASS_IDS_LOADED)
@@ -238,6 +295,11 @@ public final class RebirthManager
 		}
 	}
 	
+	/**
+	 * Loads the root class IDs from the configuration file.<br>
+	 * This method parses the XML file to map each class to its ultimate parent.<br>
+	 * It populates the {@code ROOT_CLASS_IDS} map for use in rebirth logic.
+	 */
 	private void loadRootClassIds()
 	{
 		final File file = new File(CLASS_LIST_FILE);
@@ -276,6 +338,14 @@ public final class RebirthManager
 		}
 	}
 	
+	/**
+	 * Finds the root class ID by traversing up the inheritance tree.<br>
+	 * It follows parents until it reaches a null or negative ID.<br>
+	 * This method prevents infinite loops using a visited set.
+	 * @param classId The starting class ID to check.
+	 * @param parentClassIds A map linking child class IDs to their parent class IDs.
+	 * @return The final root class ID found during traversal.
+	 */
 	private int resolveRootClassId(int classId, Map<Integer, Integer> parentClassIds)
 	{
 		int currentClassId = classId;
@@ -292,6 +362,15 @@ public final class RebirthManager
 		return classId;
 	}
 	
+	/**
+	 * Retrieves an integer value from a specific attribute of a {@code Node}.<br>
+	 * It returns the {@code defaultValue} if the node, attribute, or value is missing.<br>
+	 * If the attribute value is not a valid number, it also returns the {@code defaultValue}.
+	 * @param node The {@code Node} to search for an attribute.
+	 * @param attributeName The name of the attribute to retrieve.
+	 * @param defaultValue The value to return if parsing fails or data is missing.
+	 * @return The parsed integer value or the provided default.
+	 */
 	private int parseIntAttribute(Node node, String attributeName, int defaultValue)
 	{
 		if ((node == null) || (node.getAttributes() == null) || (node.getAttributes().getNamedItem(attributeName) == null))
@@ -311,9 +390,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Displays the rebirth skill selection window.
-	 * @param player
-	 * @param objectId
+	 * Opens the skill selection window for a player who has performed at least one Rebirth.<br>
+	 * This method generates an HTML interface showing available skills, their costs, and current ownership status.<br>
+	 * It validates the player's rebirth count to determine the maximum number of skills they can select.
+	 * @param player The {@code Player} who will view the selection window.
+	 * @param objectId The unique identifier for the NPC or object sending the message.
 	 */
 	public void displaySkillSelectionWindow(Player player, int objectId)
 	{
@@ -351,7 +432,9 @@ public final class RebirthManager
 			final int skillLevel = getSkillLevel(definition);
 			if (skillLevel <= 0)
 			{
-				LOGGER.warning("Skipping invalid rebirth skill definition in selection window: playerId=" + player.getObjectId() + " playerName=" + player.getName() + " definition=" + definition);
+				final int playerId = player.getObjectId();
+				final String playerName = player.getName();
+				LOGGER.warning("Skipping invalid rebirth skill definition in selection window: playerId=" + playerId + " playerName=" + playerName + " definition=" + definition);
 				continue;
 			}
 			
@@ -359,7 +442,9 @@ public final class RebirthManager
 			final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
 			if (skill == null)
 			{
-				LOGGER.warning("Configured rebirth skill was not found in selection window: playerId=" + player.getObjectId() + " playerName=" + player.getName() + " skillId=" + skillId + " skillLevel=" + skillLevel + " definition=" + definition);
+				final int playerId = player.getObjectId();
+				final String playerName = player.getName();
+				LOGGER.warning("Configured rebirth skill was not found in selection window: playerId=" + playerId + " playerName=" + playerName + " skillId=" + skillId + " skillLevel=" + skillLevel + " definition=" + definition);
 				continue;
 			}
 			
@@ -403,10 +488,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Displays the rebirth skill preview window for a specific skill.
-	 * @param player
-	 * @param objectId
-	 * @param skillId
+	 * Opens a preview window for a specific skill.<br>
+	 * This method allows the player to see details about a skill before selecting it.
+	 * @param player The {@code Player} who will view the window.
+	 * @param objectId The unique identifier of the NPC or object triggering the action.
+	 * @param skillId The specific ID of the skill to be previewed.
 	 */
 	public void displaySkillPreviewWindow(Player player, int objectId, int skillId)
 	{
@@ -419,9 +505,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Displays the rebirth main window.
-	 * @param player
-	 * @param objectId
+	 * Opens the main rebirth skills window for a specific player.<br>
+	 * This method prepares the necessary data and displays the UI to the user.
+	 * @param player The {@code Player} who will view the window.
+	 * @param objectId The unique identifier of the NPC or object triggering the window.
 	 */
 	public void displayMainWindow(Player player, int objectId)
 	{
@@ -432,10 +519,12 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Acquires and persists a rebirth skill for the player.
-	 * @param player
-	 * @param objectId
-	 * @param skillId
+	 * Grants a specific rebirth skill to a player.<br>
+	 * This method validates the player's rebirth count and available skills.<br>
+	 * It consumes the required amount of reward items if the purchase is successful.
+	 * @param player The {@code Player} who is attempting to acquire the skill.
+	 * @param objectId The unique identifier for the NPC or object handling the transaction.
+	 * @param skillId The unique identifier of the rebirth skill to be acquired.
 	 */
 	public void acquireRebirthSkill(Player player, int objectId, int skillId)
 	{
@@ -503,10 +592,13 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Resets a previously acquired rebirth skill.
-	 * @param player
-	 * @param objectId
-	 * @param skillId
+	 * Removes a specific rebirth skill from the player.<br>
+	 * This method checks if the player owns the skill before removing it.<br>
+	 * It also handles item refunds based on the configuration.<br>
+	 * Finally, it updates the UI to show the current skills.
+	 * @param player The {@code Player} who is performing the reset.
+	 * @param objectId The ID of the NPC or object used for the interaction.
+	 * @param skillId The unique identifier of the rebirth skill to remove.
 	 */
 	public void resetRebirthSkill(Player player, int objectId, int skillId)
 	{
@@ -575,12 +667,14 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Builds the acquired rebirth skills HTML block.
-	 * @param player
-	 * @param selectedSkills
-	 * @param skillDefinitionMap
-	 * @param showResetButton
-	 * @return The acquired skills HTML.
+	 * Generates an HTML string representing the list of acquired skills for a player.<br>
+	 * It creates a table layout showing skill icons, names, levels, and costs.<br>
+	 * If {@code showResetButton} is {@code true}, it includes a reset button for each skill.
+	 * @param player The {@code Player} object whose skills are being displayed.
+	 * @param selectedSkills A {@code List} of {@code Integer} IDs representing the chosen skills.
+	 * @param skillDefinitionMap A {@code Map} linking skill IDs to their definition strings.
+	 * @param showResetButton A {@code boolean} indicating whether to include a reset button in the HTML.
+	 * @return A formatted HTML string containing the skill table or a default message if no skills are selected.
 	 */
 	private String buildAcquiredSkillsHtml(Player player, List<Integer> selectedSkills, Map<Integer, String> skillDefinitionMap, boolean showResetButton)
 	{
@@ -597,7 +691,8 @@ public final class RebirthManager
 			final String definition = getSkillDefinition(skillDefinitionMap, skillId);
 			if (definition == null)
 			{
-				LOGGER.warning("Selected rebirth skill definition was not found while building acquired skills HTML: playerId=" + player.getObjectId() + " playerName=" + player.getName() + " skillId=" + skillId);
+				final String playerName = player.getName();
+				LOGGER.warning("Selected rebirth skill definition was not found while building acquired skills HTML: playerId=" + player.getObjectId() + " playerName=" + playerName + " skillId=" + skillId);
 				continue;
 			}
 			
@@ -637,9 +732,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Returns the configured skill pool for the player's class type.
-	 * @param player
-	 * @return The configured skill pool.
+	 * Retrieves the list of available rebirth skills for a specific player.<br>
+	 * It checks if the {@code Player} is a mage to determine which skill set to return.
+	 * @param player The {@code Player} object used to check the character class.
+	 * @return A {@code List<String>} containing the relevant skill definitions.
 	 */
 	private List<String> getSkillPool(Player player)
 	{
@@ -647,10 +743,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Creates a skill definition lookup map indexed by skill id.
-	 * @param skillDefinitions
-	 * @param player
-	 * @return The indexed skill definition map.
+	 * Converts a list of raw skill definitions into a map indexed by skill ID.<br>
+	 * This method validates each definition and logs warnings for invalid or duplicate entries.
+	 * @param skillDefinitions The list of raw strings representing the skills.
+	 * @param player The {@code Player} object associated with these skills.
+	 * @return A {@code Map<Integer, String>} where keys are IDs and values are definitions.
 	 */
 	private Map<Integer, String> createSkillDefinitionMap(List<String> skillDefinitions, Player player)
 	{
@@ -674,9 +771,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Creates a skill membership set from the persisted selected skill list.
-	 * @param skills
-	 * @return The indexed skill set.
+	 * Converts a {@code List} of skill IDs into a {@code Set}.<br>
+	 * This ensures that all skill IDs in the collection are unique.
+	 * @param skills The list of skill IDs to convert.
+	 * @return A new {@code HashSet} containing the unique skill IDs.
 	 */
 	private Set<Integer> createSkillSet(List<Integer> skills)
 	{
@@ -684,10 +782,12 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Loads and sanitizes selected skills against current configuration.
-	 * @param player
-	 * @param skillDefinitionMap
-	 * @return The validated selected skills list.
+	 * Retrieves and validates the list of selected rebirth skills for a player.<br>
+	 * It checks if each stored skill exists within the provided {@code skillDefinitionMap}.<br>
+	 * If any stale skills are found, they are removed from the database.
+	 * @param player The {@code Player} object whose skills are being loaded.
+	 * @param skillDefinitionMap A map containing valid skill IDs and their definitions.
+	 * @return A list of validated skill IDs for the player.
 	 */
 	private List<Integer> loadValidatedSelectedSkills(Player player, Map<Integer, String> skillDefinitionMap)
 	{
@@ -721,10 +821,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Returns the configured skill definition for a skill id.
-	 * @param skillDefinitionMap
-	 * @param skillId
-	 * @return The skill definition, or {@code null} if not found.
+	 * Retrieves the description for a specific skill.<br>
+	 * It looks up the definition using the provided map and ID.
+	 * @param skillDefinitionMap The map containing all skill definitions.
+	 * @param skillId The unique identifier of the skill to find.
+	 * @return The string definition of the skill or {@code null} if not found.
 	 */
 	private String getSkillDefinition(Map<Integer, String> skillDefinitionMap, int skillId)
 	{
@@ -732,9 +833,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Extracts the skill id from a configured skill definition.
-	 * @param definition
-	 * @return The configured skill id, or {@code 0} if invalid.
+	 * Retrieves the unique identifier for a skill from its definition string.<br>
+	 * The method parses the first part of a comma-separated value.<br>
+	 * It returns {@code 0} if the format is invalid or parsing fails.
+	 * @param definition The raw string containing the skill data.
+	 * @return The parsed integer ID of the skill, or {@code 0} on error.
 	 */
 	private int getSkillId(String definition)
 	{
@@ -756,9 +859,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Extracts the skill level from a configured skill definition.
-	 * @param definition
-	 * @return The configured skill level, or {@code 1} if invalid.
+	 * Retrieves the skill level from a given definition string.<br>
+	 * It splits the {@code definition} by commas and parses the second part.<br>
+	 * If parsing fails or the format is incorrect, it returns 1.
+	 * @param definition The raw skill definition string to parse.
+	 * @return The parsed integer level of the skill.
 	 */
 	private int getSkillLevel(String definition)
 	{
@@ -780,9 +885,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Extracts the skill token cost from a configured skill definition.
-	 * @param definition
-	 * @return The configured skill cost, or {@code 1} if invalid.
+	 * Retrieves the cost of a specific skill from its definition string.<br>
+	 * It parses the third part of a comma-separated value.<br>
+	 * Returns {@code 1} if the format is invalid or parsing fails.
+	 * @param definition The raw string containing the skill data.
+	 * @return The integer cost of the skill.
 	 */
 	private int getSkillCost(String definition)
 	{
@@ -804,28 +911,36 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Calculates the token refund amount for a skill reset.
-	 * @param itemCost
-	 * @return The refund amount.
+	 * Calculates the amount of currency to refund based on the configuration.<br>
+	 * It checks the {@code RebirthConfig.REBIRTH_SKILL_REFUND_MODE} value.
+	 * @param itemCost The original cost of the item.
+	 * @return The calculated refund amount as an {@code int}.
 	 */
 	private int getRefundAmount(int itemCost)
 	{
 		switch (RebirthConfig.REBIRTH_SKILL_REFUND_MODE)
 		{
 			case "FULL":
+			{
 				return itemCost;
+			}
 			case "MID":
+			{
 				return itemCost / 2;
+			}
 			default:
+			{
 				return 0;
+			}
 		}
 	}
 	
 	/**
-	 * Returns the player inventory count for a specific item.
-	 * @param player
-	 * @param itemId
-	 * @return The available item count.
+	 * Retrieves the quantity of a specific item in a player's inventory.<br>
+	 * It checks if the item exists and returns its count.
+	 * @param player The {@code Player} whose inventory is being checked.
+	 * @param itemId The unique identifier for the item to count.
+	 * @return The number of items found, or 0 if the item does not exist.
 	 */
 	private long getItemCount(Player player, int itemId)
 	{
@@ -834,8 +949,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Validates and processes a rebirth request.
-	 * @param player
+	 * Initiates the rebirth process for a specific player.<br>
+	 * This method checks all requirements such as level, class status, and item availability.<br>
+	 * If successful, it consumes the required items and increments the player's rebirth count.
+	 * @param player The {@code Player} who is requesting to be reborn.
 	 */
 	public void requestRebirth(Player player)
 	{
@@ -885,10 +1002,12 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Applies the rebirth state change and updates the character.
-	 * @param player
-	 * @param newCount
-	 * @param firstBirth
+	 * Processes the rebirth logic for a player.<br>
+	 * This method updates the database, resets character stats, and handles skill management.<br>
+	 * It also grants rewards and updates the UI after a successful rebirth.
+	 * @param player The {@code Player} instance to perform the rebirth on.
+	 * @param newCount The new rebirth count to assign to the player.
+	 * @param firstBirth A boolean indicating if this is the player's first rebirth.
 	 */
 	private void grantRebirth(Player player, int newCount, boolean firstBirth)
 	{
@@ -978,8 +1097,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Grants configured rebirth reward tokens.
-	 * @param player
+	 * Gives reward tokens to the specified player.<br>
+	 * This method checks if rewards are enabled in {@code RebirthConfig}.<br>
+	 * It adds the items to the inventory and sends a confirmation message.
+	 * @param player The {@code Player} who will receive the reward.
 	 */
 	private void grantRewardTokens(Player player)
 	{
@@ -993,9 +1114,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Displays configured congratulations effects and announcements.
-	 * @param player
-	 * @param rebirthCount
+	 * Displays a congratulatory message to the player after a successful rebirth.<br>
+	 * This method handles social actions, visual effects, and screen messages based on configuration.<br>
+	 * It also broadcasts a global announcement if enabled in the settings.
+	 * @param player The {@code Player} who completed the rebirth process.
+	 * @param rebirthCount The total number of rebirths the player has achieved.
 	 */
 	private void displayCongrats(Player player, int rebirthCount)
 	{
@@ -1008,22 +1131,24 @@ public final class RebirthManager
 			player.broadcastPacket(new MagicSkillUse(player, player, RebirthConfig.REBIRTH_FINISH_EFFECT_SKILL_ID, RebirthConfig.REBIRTH_FINISH_EFFECT_SKILL_LVL, 1, 0));
 		}
 		
-		final String globalAnnouncement = RebirthConfig.REBIRTH_GLOBAL_ANNOUNCEMENT.replace("%player%", player.getName()).replace("%rebirth_count%", String.valueOf(rebirthCount)).replace("%max_rebirth%", String.valueOf(RebirthConfig.REBIRTH_MAX_COUNT));
+		final String name = player.getName();
+		final String globalAnnouncement = RebirthConfig.REBIRTH_GLOBAL_ANNOUNCEMENT.replace("%player%", name).replace("%rebirth_count%", String.valueOf(rebirthCount)).replace("%max_rebirth%", String.valueOf(RebirthConfig.REBIRTH_MAX_COUNT));
 		
 		if (RebirthConfig.REBIRTH_GLOBAL_ANNOUNCEMENT_ENABLED)
 		{
 			World.broadcastToAllOnlinePlayers(globalAnnouncement, RebirthConfig.REBIRTH_GLOBAL_ANNOUNCEMENT_CRITICAL);
 		}
 		
-		player.sendMessage("Congratulations " + player.getName() + "! You have been Reborn!");
+		player.sendMessage("Congratulations " + name + "! You have been Reborn!");
 	}
 	
 	/**
-	 * Routes the player to the post-rebirth UI flow.
-	 * @param player
-	 * @param selectedSkills
-	 * @param rebirthCount
-	 * @param skillDefinitionMap
+	 * Handles the UI logic for a player's rebirth process.<br>
+	 * It displays the main window and sends a notification message.
+	 * @param player The {@code Player} who is performing the rebirth.
+	 * @param selectedSkills A {@code List} of IDs for the skills chosen by the player.
+	 * @param rebirthCount The total number of rebirths performed by the player.
+	 * @param skillDefinitionMap A {@code Map} containing the definitions for each skill.
 	 */
 	private void routePostRebirthUi(Player player, List<Integer> selectedSkills, int rebirthCount, Map<Integer, String> skillDefinitionMap)
 	{
@@ -1032,8 +1157,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Plays configured skill selection visual effects.
-	 * @param player
+	 * Plays the visual effects for the rebirth selection screen.<br>
+	 * This method broadcasts a social action and an optional magic skill effect to other players.<br>
+	 * It uses values defined in {@code RebirthConfig}.
+	 * @param player The {@code Player} who is performing the rebirth selection.
 	 */
 	public void playRebirthSelectFx(Player player)
 	{
@@ -1048,13 +1175,15 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Consumes an item amount from the player inventory.
-	 * @param player
-	 * @param itemId
-	 * @param amount
-	 * @param processType
-	 * @param reason
-	 * @return {@code true} if the item was consumed, {@code false} otherwise.
+	 * Removes a specific quantity of an item from the player's inventory.<br>
+	 * This method validates if the player has enough items before processing.<br>
+	 * It logs a warning if the input parameters are invalid.
+	 * @param player The {@code Player} who will lose the items.
+	 * @param itemId The unique identifier of the item to consume.
+	 * @param amount The quantity of the item to remove.
+	 * @param processType The type of processing used for destruction.
+	 * @param reason A description of why the items are being consumed.
+	 * @return {@code true} if the items were successfully removed, {@code false} otherwise.
 	 */
 	private boolean consumeItem(Player player, int itemId, long amount, ItemProcessType processType, String reason)
 	{
@@ -1077,8 +1206,9 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Grants all selected rebirth skills.
-	 * @param player
+	 * Grants the selected rebirth skills to a specific {@code Player}.<br>
+	 * This method processes the validated skill list for the user.
+	 * @param player The {@code Player} receiving the skills.
 	 */
 	public void grantRebirthSkills(Player player)
 	{
@@ -1087,10 +1217,13 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Grants all selected rebirth skills.
-	 * @param player
-	 * @param skillDefinitionMap
-	 * @param selectedSkills
+	 * Grants selected rebirth skills to a {@code Player}.<br>
+	 * This method checks if the player is eligible based on configuration.<br>
+	 * It iterates through the provided IDs and adds valid skills to the player.<br>
+	 * Finally, it sends an updated skill list to the client.
+	 * @param player The {@code Player} receiving the skills.
+	 * @param skillDefinitionMap A map containing the definitions for each skill ID.
+	 * @param selectedSkills A list of skill IDs that the player has chosen to acquire.
 	 */
 	private void grantRebirthSkills(Player player, Map<Integer, String> skillDefinitionMap, List<Integer> selectedSkills)
 	{
@@ -1122,9 +1255,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Returns the current player rebirth level.
-	 * @param player
-	 * @return The current rebirth count.
+	 * Retrieves the current rebirth level of a specific player.<br>
+	 * This method counts how many times the player has undergone the rebirth process.
+	 * @param player The {@code Player} object to check.
+	 * @return The total number of rebirths for the player as an {@code int}.
 	 */
 	public int getRebirthLevel(Player player)
 	{
@@ -1132,9 +1266,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Loads the persisted rebirth count for a character.
-	 * @param charId
-	 * @return The stored rebirth count.
+	 * Retrieves the number of rebirths for a specific character.<br>
+	 * This method queries the database using the provided {@code charId}.<br>
+	 * It returns 0 if no record is found or if an error occurs.
+	 * @param charId The unique identifier of the character.
+	 * @return The total count of rebirths for the character.
 	 */
 	public int getCount(int charId)
 	{
@@ -1159,9 +1295,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Inserts the first rebirth record for a character.
-	 * @param charId
-	 * @return {@code true} if the insert succeeded, {@code false} otherwise.
+	 * Inserts a new record for the first rebirth into the database.<br>
+	 * This method uses the provided {@code charId} to identify the character.
+	 * @param charId The unique identifier of the character.
+	 * @return {@code true} if the insertion was successful, {@code false} otherwise.
 	 */
 	public boolean insertFirst(int charId)
 	{
@@ -1179,10 +1316,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Updates the stored rebirth count for a character.
-	 * @param charId
-	 * @param newCount
-	 * @return {@code true} if the update succeeded, {@code false} otherwise.
+	 * Updates the rebirth count for a specific character in the database.<br>
+	 * This method attempts to save the {@code newCount} value associated with the given {@code charId}.
+	 * @param charId The unique identifier of the character.
+	 * @param newCount The new rebirth count value to be saved.
+	 * @return {@code true} if the database update was successful, otherwise {@code false}.
 	 */
 	public boolean updateCount(int charId, int newCount)
 	{
@@ -1201,9 +1339,11 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Loads the persisted selected rebirth skills for a character.
-	 * @param charId
-	 * @return The stored selected skill ids.
+	 * Retrieves the list of selected rebirth skills for a specific character.<br>
+	 * This method fetches data from the database using the provided {@code charId}.<br>
+	 * It parses the comma-separated string into a list of integers.
+	 * @param charId The unique identifier of the character.
+	 * @return A {@code List<Integer>} containing the selected skill IDs.
 	 */
 	public List<Integer> getSelectedSkills(int charId)
 	{
@@ -1242,9 +1382,10 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Saves the selected rebirth skills for a character.
-	 * @param charId
-	 * @param skills
+	 * Saves the list of selected rebirth skills for a specific character.<br>
+	 * This method updates the database with the provided skill IDs.
+	 * @param charId The unique identifier of the character.
+	 * @param skills A {@code List} of integers representing the selected skill IDs.
 	 */
 	public void saveSelectedSkills(int charId, List<Integer> skills)
 	{
@@ -1272,14 +1413,16 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Displays the rebirth skill preview window for a specific skill.
-	 * @param player
-	 * @param objectId
-	 * @param skillId
-	 * @param skillDefinitionMap
-	 * @param savedSkills
-	 * @param savedSkillSet
-	 * @param rebirthCount
+	 * Displays a preview window for a specific rebirth skill to the player.<br>
+	 * It checks if the player has enough tokens and meets the selection limits.<br>
+	 * The method generates an HTML message containing skill details and purchase buttons.
+	 * @param player The {@code Player} who will view the preview.
+	 * @param objectId The {@code int} ID of the NPC or object sending the window.
+	 * @param skillId The {@code int} ID of the skill to preview.
+	 * @param skillDefinitionMap A {@code Map<Integer, String>} containing skill definitions.
+	 * @param savedSkills A {@code List<Integer>} of skills already selected by the player.
+	 * @param savedSkillSet A {@code Set<Integer>} for quick lookup of selected skills.
+	 * @param rebirthCount The current number of rebirths the player has completed.
 	 */
 	private void displaySkillPreviewWindow(Player player, int objectId, int skillId, Map<Integer, String> skillDefinitionMap, List<Integer> savedSkills, Set<Integer> savedSkillSet, int rebirthCount)
 	{
@@ -1358,12 +1501,14 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Displays the rebirth main window.
-	 * @param player
-	 * @param objectId
-	 * @param selectedSkills
-	 * @param rebirthCount
-	 * @param skillDefinitionMap
+	 * Displays the main rebirth information window to a player.<br>
+	 * This method generates dynamic HTML content based on the player's current progress.<br>
+	 * It updates the UI with rebirth counts, acquired skills, and available tokens.
+	 * @param player The {@code Player} who will view the window.
+	 * @param objectId The unique identifier for the NPC or object triggering the window.
+	 * @param selectedSkills A {@code List} of integers representing the IDs of chosen skills.
+	 * @param rebirthCount The current number of rebirths completed by the player.
+	 * @param skillDefinitionMap A {@code Map} linking skill IDs to their display names.
 	 */
 	private void displayMainWindow(Player player, int objectId, List<Integer> selectedSkills, int rebirthCount, Map<Integer, String> skillDefinitionMap)
 	{
@@ -1391,8 +1536,9 @@ public final class RebirthManager
 	}
 	
 	/**
-	 * Returns the singleton rebirth manager instance.
-	 * @return The rebirth manager instance.
+	 * Retrieves the singleton instance of the {@code RebirthManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code RebirthManager} instance.
 	 */
 	public static RebirthManager getInstance()
 	{

@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when an attempt to remove an Enchant Two effect fails.<br>
+ * It informs the player that the operation could not be completed.
  * @author UnAfraid
  */
 public class ExEnchantTwoRemoveFail extends ServerPacket
 {
 	public static final ExEnchantTwoRemoveFail STATIC_PACKET = new ExEnchantTwoRemoveFail();
 	
+	/**
+	 * This is a private constructor for the {@code ExEnchantTwoRemoveFail} class.<br>
+	 * It is used to instantiate the {@code STATIC_PACKET} instance.<br>
+	 * No parameters are required for this method.
+	 */
 	private ExEnchantTwoRemoveFail()
 	{
 	}

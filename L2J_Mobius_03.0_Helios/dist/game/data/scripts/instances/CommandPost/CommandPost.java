@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the logic for the {@code CommandPost} instance.<br>
+ * This class manages player interactions and script events within this specific zone.
  * @author NasSeKa, Mobius
  */
 public class CommandPost extends InstanceScript
@@ -98,6 +100,11 @@ public class CommandPost extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 259;
 	
+	/**
+	 * Initializes the {@code CommandPost} instance script.<br>
+	 * Sets up the starting NPC and required interaction IDs.<br>
+	 * Configures event triggers for movement and combat.
+	 */
 	public CommandPost()
 	{
 		super(TEMPLATE_ID);
@@ -108,6 +115,14 @@ public class CommandPost extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles specific events for the Command Post instance.<br>
+	 * It manages entry requirements and updates the dungeon status based on player actions.
+	 * @param event The name of the event to trigger, such as "enterInstance".
+	 * @param npc The {@code Npc} object associated with the current action.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} value, which is always {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -165,16 +180,33 @@ public class CommandPost extends InstanceScript
 				
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("check_status", 3000, null, player);
+					startScriptTimer("check_status", 3000, player);
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timed status checks of the Command Post instance.<br>
+	 * It advances the instance through its floors as the monster groups are cleared.
+	 * @param event The name of the timer, such as "check_status".
+	 * @param npc The {@code Npc} object associated with the timer.
+	 * @param player The {@code Player} who started the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "check_status":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -191,7 +223,7 @@ public class CommandPost extends InstanceScript
 							world.getNpc(GEORK).setTargetable(false);
 						}
 						
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 					case 1:
@@ -235,7 +267,7 @@ public class CommandPost extends InstanceScript
 							}
 						}
 						
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 					case 2:
@@ -261,7 +293,7 @@ public class CommandPost extends InstanceScript
 							world.setParameter("TELEPORTED", teleported);
 						}
 						
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 					case 3:
@@ -274,7 +306,7 @@ public class CommandPost extends InstanceScript
 						}
 						
 						world.setStatus(4);
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 					case 4:
@@ -292,7 +324,7 @@ public class CommandPost extends InstanceScript
 							world.setStatus(5);
 						}
 						
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 					case 5:
@@ -310,7 +342,7 @@ public class CommandPost extends InstanceScript
 							world.setStatus(6);
 						}
 						
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 					case 6:
@@ -328,7 +360,7 @@ public class CommandPost extends InstanceScript
 							world.setStatus(7);
 						}
 						
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 					case 7:
@@ -340,7 +372,7 @@ public class CommandPost extends InstanceScript
 							world.setStatus(8);
 						}
 						
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 					case 8:
@@ -366,17 +398,21 @@ public class CommandPost extends InstanceScript
 							world.setParameter("TELEPORTED", teleported);
 						}
 						
-						startQuestTimer("check_status", 3000, null, player);
+						startScriptTimer("check_status", 3000, player);
 						break;
 					}
 				}
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes moving.<br>
+	 * It checks if the NPC is inside an instance zone.<br>
+	 * If it is, the NPC becomes targetable and starts attacking the nearest player.
+	 * @param npc The {@code Npc} that finished its movement.
+	 */
 	@Override
 	public void onMoveFinished(Npc npc)
 	{
@@ -409,6 +445,14 @@ public class CommandPost extends InstanceScript
 		super.onMoveFinished(npc);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method checks the ID of the defeated {@code Npc} to trigger specific events.<br>
+	 * It can finish the instance or spawn new NPCs based on which boss died.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
@@ -470,10 +514,15 @@ public class CommandPost extends InstanceScript
 				}
 			}
 			
-			startQuestTimer("check_status", 3000, null, player);
+			startScriptTimer("check_status", 3000, player);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code CommandPost} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CommandPost();

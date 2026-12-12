@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if the current location is not within a specific territory.<br>
+ * This condition returns {@code true} if the player is outside of the designated area.
+ */
 public class OpNotTerritorySkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if a skill is not restricted by territory.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpNotTerritorySkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates whether all requirements for the skill are met.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the effect.
+	 * @return {@code true} if the skill can be used, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

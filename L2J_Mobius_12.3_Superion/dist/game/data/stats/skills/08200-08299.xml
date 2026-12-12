@@ -66,7 +66,7 @@
 				<!-- M. Atk +17% -->
 				<!-- Movement Speed +7 -->
 				<!-- Point at which a weight penalty is applied +5759 -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>17</amount>
@@ -161,7 +161,7 @@
 				<!-- Max HP +492 effect -->
 				<!-- Received Increased Heal +3% -->
 				<!-- Darkness resistance is increased +8 -->
-				<SHOCK>13</SHOCK>
+				<CONFUSION>13</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalDefence">
@@ -409,7 +409,7 @@
 				<!-- Max HP +492 Effect -->
 				<!-- Atk. Spd. are increased +2.66% -->
 				<!-- Dark resistance +8 -->
-				<HOLD>13</HOLD>
+				<OBSTRUCTION>13</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalEvasion">
@@ -960,7 +960,7 @@
 				<!-- Max HP +492 -->
 				<!-- Heal Capacity +4% -->
 				<!-- Dark Resistance +8 -->
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalDefence">
@@ -1161,7 +1161,7 @@
 				<!-- Max HP +492 -->
 				<!-- Atk. Spd. +3.24% -->
 				<!-- Dark Resistance +8 -->
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalEvasion">
@@ -1682,8 +1682,8 @@
 		<magicLevel>67</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>17.5</SLEEP>
-				<HOLD>17.5</HOLD>
+				<STUPOR>17.5</STUPOR>
+				<OBSTRUCTION>17.5</OBSTRUCTION>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>0.62</amount>
@@ -1699,8 +1699,8 @@
 		<magicLevel>67</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>17.5</SLEEP>
-				<HOLD>17.5</HOLD>
+				<STUPOR>17.5</STUPOR>
+				<OBSTRUCTION>17.5</OBSTRUCTION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.62</amount>
@@ -1723,8 +1723,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>73</magicLevel>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1815,7 +1815,7 @@
 		<magicLevel>73</magicLevel>
 		<mpConsume>148</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckAbnormal">
 				<type>SEED_OF_CRITICAL</type>
@@ -2068,8 +2068,8 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>63</magicLevel>
-		<mpConsume>94</mpConsume>
-		<mpInitialConsume>23</mpInitialConsume>
+		<mpConsume>93</mpConsume>
+		<mpInitialConsume>24</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -2506,7 +2506,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>83</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckClassList">
 				<classIds>
@@ -2631,8 +2631,8 @@
 				<!-- P. Atk. +5.57% -->
 				<!-- P. Def. +5.57% -->
 				<!-- Max HP by 531 -->
-				<HOLD>70</HOLD>
-				<SLEEP>70</SLEEP>
+				<OBSTRUCTION>70</OBSTRUCTION>
+				<STUPOR>70</STUPOR>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>5.57</amount>
@@ -2662,8 +2662,8 @@
 				<!-- Increases Accuracy by 4 -->
 				<!-- Increases Speed by 5 -->
 				<!-- Resistance to magic damage by 1% -->
-				<HOLD>70</HOLD>
-				<SLEEP>70</SLEEP>
+				<OBSTRUCTION>70</OBSTRUCTION>
+				<STUPOR>70</STUPOR>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -2731,7 +2731,7 @@
 				<!-- Max MP by 354 -->
 				<!-- Increases Evasion by 3 -->
 				<!-- Increases Critical Damage by 172 -->
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -2772,7 +2772,7 @@
 				<!-- Casting Speed 15% -->
 				<!-- MP Recovery Rate by 5.57% -->
 				<!-- decreases the damage to be cancelled by magic by 30 -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>8.47</amount>
@@ -2806,7 +2806,7 @@
 				<!-- decreases the damage to be cancelled by magic by 30 -->
 				<!-- Increases Speed by 7 -->
 				<!-- Decreases MP consumption for magic skills by 3% -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">
@@ -2930,10 +2930,10 @@
 			<effect name="AttackTrait">
 				<!-- Increases critical attack power by 15% -->
 				<!-- Increases accuracy by 2 -->
-				<HOLD>30</HOLD>
+				<OBSTRUCTION>30</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>30</HOLD>
+				<OBSTRUCTION>30</OBSTRUCTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>2</amount>
@@ -2953,12 +2953,10 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>20</SHOCK>
-				<DERANGEMENT>20</DERANGEMENT>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>20</SHOCK>
-				<DERANGEMENT>20</DERANGEMENT>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="VampiricAttack">
 				<amount>4</amount>
@@ -2977,14 +2975,12 @@
 				<!-- Decreases the skill's reuse time by 5% -->
 				<!-- Decreases the skill's reuse time by 5% -->
 				<!-- Reflects 4% of the damage received back to the enemy -->
-				<PARALYZE>15</PARALYZE>
-				<SLEEP>15</SLEEP>
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
-				<SLEEP>15</SLEEP>
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="DamageShield">
 				<amount>4</amount>

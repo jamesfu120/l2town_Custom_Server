@@ -2089,7 +2089,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4073" level="5" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6353" sp="543" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2723,7 +2723,7 @@
 			<!-- <skill name="SelfBuff" id="4091" level="1" /> --> <!-- NPC Ogre Spirit Totem -->
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="98" /> <!-- rhand: Halberd -->
 		<acquire exp="1797" sp="112" />
@@ -2844,7 +2844,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="Skill02_ID" id="4072" level="4" /> <!-- Stun -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="144" /> <!-- rhand: Sword of Occult -->
 		<acquire exp="4550" sp="302" />
@@ -2930,6 +2930,7 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill02_ID" id="4033" level="4" /> <!-- NPC Burn -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -3098,6 +3099,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4154" level="4" /> <!-- NPC MP Drain - Magic -->
 			<skill name="Skill02_ID" id="4160" level="4" /> <!-- NPC Aura Burn - Magic -->
 		</parameters>
@@ -3198,6 +3205,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4078" level="4" /> <!-- NPC Flamestrike -->
 			<skill name="Skill02_ID" id="4065" level="4" /> <!-- NPC Heal -->
 		</parameters>
@@ -3279,6 +3292,9 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4065" level="4" /> <!-- NPC Heal -->
 			<skill name="Skill03_ID" id="4038" level="4" /> <!-- Decrease Atk. Spd. -->
 		</parameters>
@@ -3358,8 +3374,8 @@
 			<param name="MoveAroundSocial1" value="30" />
 			<param name="MoveAroundSocial2" value="90" />
 			<minions name="Privates">
-				<npc id="21059" count="1" max="2" respawnTime="0" />
-				<npc id="21060" count="1" max="2" respawnTime="0" />
+				<npc id="21059" count="2" respawnTime="0" />
+				<npc id="21060" count="2" respawnTime="0" />
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -3368,7 +3384,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15760" sp="1368" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">

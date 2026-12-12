@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="44" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/instance.xsd">
-	<activityTime val="90" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="900" />
-	<exitPoint x="85039" y="147543" z="-3400" />
+	<time duration="90" empty="15" />
+	<locations>
+		<exit type="FIXED">
+			<location x="85039" y="147543" z="-3400" />
+		</exit>
+	</locations>
 	<doorlist>
 		<door id="22110100" />
 		<door id="22110101" />
@@ -32,40 +34,40 @@
 			<!-- Spawned by Script -->
 			<!-- <npc id="18633" x="88108" y="-209252" z="-3744" heading="64255" /> -->
 			<!-- Powder Keg -->
-			<npc id="18622" x="79488" y="-210271" z="-3752" heading="0" respawn="60" />
-			<npc id="18622" x="79488" y="-209488" z="-3752" heading="12288" respawn="60" />
-			<npc id="18622" x="79456" y="-208816" z="-3752" heading="12288" respawn="60" />
-			<npc id="18622" x="79904" y="-208448" z="-3752" heading="0" respawn="60" />
-			<npc id="18622" x="79072" y="-205600" z="-3584" heading="12288" respawn="60" />
-			<npc id="18622" x="78208" y="-205488" z="-3584" heading="12288" respawn="60" />
-			<npc id="18622" x="77872" y="-205648" z="-3584" heading="0" respawn="60" />
-			<npc id="18622" x="79440" y="-205408" z="-3584" heading="0" respawn="60" />
+			<npc id="18622" x="79488" y="-210271" z="-3752" heading="0" respawnTime="60sec" />
+			<npc id="18622" x="79488" y="-209488" z="-3752" heading="12288" respawnTime="60sec" />
+			<npc id="18622" x="79456" y="-208816" z="-3752" heading="12288" respawnTime="60sec" />
+			<npc id="18622" x="79904" y="-208448" z="-3752" heading="0" respawnTime="60sec" />
+			<npc id="18622" x="79072" y="-205600" z="-3584" heading="12288" respawnTime="60sec" />
+			<npc id="18622" x="78208" y="-205488" z="-3584" heading="12288" respawnTime="60sec" />
+			<npc id="18622" x="77872" y="-205648" z="-3584" heading="0" respawnTime="60sec" />
+			<npc id="18622" x="79440" y="-205408" z="-3584" heading="0" respawnTime="60sec" />
 			<!-- Treasure Box -->
-			<npc id="32495" x="74406" y="-217313" z="-3752" heading="0" onKillDelay="100" />
-			<npc id="32495" x="76300" y="-216424" z="-3680" heading="0" onKillDelay="100" />
-			<npc id="32495" x="78560" y="-216378" z="-3592" heading="0" onKillDelay="100" />
-			<npc id="32495" x="81473" y="-218816" z="-3520" heading="0" onKillDelay="100" />
-			<npc id="32495" x="82704" y="-217120" z="-2704" heading="0" onKillDelay="100" />
-			<npc id="32495" x="82448" y="-215440" z="-2704" heading="0" onKillDelay="100" />
-			<npc id="32495" x="82096" y="-215088" z="-3728" heading="0" onKillDelay="100" />
-			<npc id="32495" x="80272" y="-213776" z="-3344" heading="0" onKillDelay="100" />
-			<npc id="32495" x="80164" y="-214350" z="-3592" heading="0" onKillDelay="100" />
-			<npc id="32495" x="83408" y="-213344" z="-3344" heading="0" onKillDelay="100" />
-			<npc id="32495" x="76960" y="-213456" z="-3712" heading="0" onKillDelay="100" />
-			<npc id="32495" x="85952" y="-220466" z="-3728" heading="0" onKillDelay="100" />
-			<npc id="32495" x="84768" y="-217216" z="-2464" heading="0" onKillDelay="100" />
-			<npc id="32495" x="84640" y="-214672" z="-2464" heading="0" onKillDelay="100" />
-			<npc id="32495" x="84304" y="-215038" z="-3024" heading="0" onKillDelay="100" />
-			<npc id="32495" x="85176" y="-213637" z="-3344" heading="0" onKillDelay="100" />
-			<npc id="32495" x="74960" y="-212240" z="-3712" heading="0" onKillDelay="100" />
-			<npc id="32495" x="80752" y="-212080" z="-3424" heading="0" onKillDelay="100" />
-			<npc id="32495" x="75856" y="-205655" z="-3672" heading="0" onKillDelay="100" />
-			<npc id="32495" x="77376" y="-205250" z="-3584" heading="0" onKillDelay="100" />
-			<npc id="32495" x="83232" y="-212496" z="-3424" heading="0" onKillDelay="100" />
-			<npc id="32495" x="86096" y="-215136" z="-2464" heading="0" onKillDelay="100" />
-			<npc id="32495" x="86032" y="-216720" z="-2464" heading="0" onKillDelay="100" />
-			<npc id="32495" x="86768" y="-219195" z="-3712" heading="0" onKillDelay="100" />
-			<npc id="32495" x="86256" y="-220560" z="-3728" heading="0" onKillDelay="100" />
+			<npc id="32495" x="74406" y="-217313" z="-3752" heading="0" />
+			<npc id="32495" x="76300" y="-216424" z="-3680" heading="0" />
+			<npc id="32495" x="78560" y="-216378" z="-3592" heading="0" />
+			<npc id="32495" x="81473" y="-218816" z="-3520" heading="0" />
+			<npc id="32495" x="82704" y="-217120" z="-2704" heading="0" />
+			<npc id="32495" x="82448" y="-215440" z="-2704" heading="0" />
+			<npc id="32495" x="82096" y="-215088" z="-3728" heading="0" />
+			<npc id="32495" x="80272" y="-213776" z="-3344" heading="0" />
+			<npc id="32495" x="80164" y="-214350" z="-3592" heading="0" />
+			<npc id="32495" x="83408" y="-213344" z="-3344" heading="0" />
+			<npc id="32495" x="76960" y="-213456" z="-3712" heading="0" />
+			<npc id="32495" x="85952" y="-220466" z="-3728" heading="0" />
+			<npc id="32495" x="84768" y="-217216" z="-2464" heading="0" />
+			<npc id="32495" x="84640" y="-214672" z="-2464" heading="0" />
+			<npc id="32495" x="84304" y="-215038" z="-3024" heading="0" />
+			<npc id="32495" x="85176" y="-213637" z="-3344" heading="0" />
+			<npc id="32495" x="74960" y="-212240" z="-3712" heading="0" />
+			<npc id="32495" x="80752" y="-212080" z="-3424" heading="0" />
+			<npc id="32495" x="75856" y="-205655" z="-3672" heading="0" />
+			<npc id="32495" x="77376" y="-205250" z="-3584" heading="0" />
+			<npc id="32495" x="83232" y="-212496" z="-3424" heading="0" />
+			<npc id="32495" x="86096" y="-215136" z="-2464" heading="0" />
+			<npc id="32495" x="86032" y="-216720" z="-2464" heading="0" />
+			<npc id="32495" x="86768" y="-219195" z="-3712" heading="0" />
+			<npc id="32495" x="86256" y="-220560" z="-3728" heading="0" />
 			<!-- Begrudged Archer -->
 			<npc id="18623" x="87918" y="-212662" z="-4216" heading="0" />
 			<npc id="18623" x="87898" y="-212572" z="-4216" heading="0" />

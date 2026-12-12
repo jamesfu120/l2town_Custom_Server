@@ -33,9 +33,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Retail AI for Territory Managers.
+ * This class handles the retail AI logic for {@code TerritoryManager} NPCs.<br>
+ * It manages how these entities interact with players and the game world.
  * @author Zoey76
- * @version 1.1
  */
 public class TerritoryManagers extends Script
 {
@@ -60,6 +60,10 @@ public class TerritoryManagers extends Script
 		7593
 	};
 	
+	/**
+	 * Private constructor for the {@code TerritoryManagers} class.<br>
+	 * It initializes the required talk IDs and start NPCs for the territory system.
+	 */
 	private TerritoryManagers()
 	{
 		for (int i = 0; i < 9; i++)
@@ -70,6 +74,15 @@ public class TerritoryManagers extends Script
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks if the player meets the required level and class requirements.<br>
+	 * If requirements are not met, it returns a specific error message.<br>
+	 * Otherwise, it returns the default dialogue for that NPC.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -82,6 +95,14 @@ public class TerritoryManagers extends Script
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles various events for the Territory Manager NPC.<br>
+	 * It processes logic for buying products, making a player noble, and calculating or receiving rewards.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance interacting with the player.
+	 * @param player The {@code Player} instance triggering the event.
+	 * @return A {@code String} containing the HTML text or the original event name.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -94,7 +115,8 @@ public class TerritoryManagers extends Script
 			case "36490-04.html":
 			{
 				// L2J Custom for minimum badges required.
-				final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+				final int objectId = npc.getObjectId();
+				final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 				html.setFile(player, "data/scripts/ai/others/TerritoryManagers/36490-04.html");
 				html.replace("%badge%", String.valueOf(TerritoryWarManager.MINTWBADGEFORNOBLESS));
 				player.sendPacket(html);
@@ -174,8 +196,7 @@ public class TerritoryManagers extends Script
 						qs.exitQuest(false);
 					}
 					
-					// Remove the following items
-					// Caradine's Letter
+					// Remove the following item: Caradine's Letter.
 					deleteIfExist(player, 7678, npc);
 					
 					// Caradine's Letter
@@ -195,7 +216,8 @@ public class TerritoryManagers extends Script
 			case "CalcRewards":
 			{
 				final int[] reward = TerritoryWarManager.getInstance().calcReward(player);
-				final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+				final int objectId = npc.getObjectId();
+				final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 				if (TerritoryWarManager.getInstance().isTWInProgress() || (reward[0] == 0))
 				{
 					html.setFile(player, "data/scripts/ai/others/TerritoryManagers/reward-0a.html");
@@ -218,7 +240,7 @@ public class TerritoryManagers extends Script
 				}
 				
 				html.replace("%territoryId%", String.valueOf(territoryId));
-				html.replace("%objectId%", String.valueOf(npc.getObjectId()));
+				html.replace("%objectId%", String.valueOf(objectId));
 				player.sendPacket(html);
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				break;
@@ -229,7 +251,8 @@ public class TerritoryManagers extends Script
 				final int badgeId = (mappedBadge != null) ? mappedBadge : 57;
 				
 				final int[] reward = TerritoryWarManager.getInstance().calcReward(player);
-				final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+				final int objectId = npc.getObjectId();
+				final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 				if (TerritoryWarManager.getInstance().isTWInProgress() || (reward[0] == 0))
 				{
 					html.setFile(player, "data/scripts/ai/others/TerritoryManagers/reward-0a.html");
@@ -251,7 +274,7 @@ public class TerritoryManagers extends Script
 					TerritoryWarManager.getInstance().resetReward(player);
 				}
 				
-				html.replace("%objectId%", String.valueOf(npc.getObjectId()));
+				html.replace("%objectId%", String.valueOf(objectId));
 				player.sendPacket(html);
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				break;
@@ -267,10 +290,13 @@ public class TerritoryManagers extends Script
 	}
 	
 	/**
-	 * Complete the following quests and delete its quest specific items.
-	 * @param player the active player that will be processed
-	 * @param questId the quest Id of the quest that will be processed
-	 * @param itemIds the item Ids should be deleted
+	 * Handles the completion of a Noblesse quest for a specific player.<br>
+	 * It checks if the quest exists and updates the player's progress.<br>
+	 * If the quest is active, it removes required items from the inventory.<br>
+	 * Finally, it marks the quest as completed.
+	 * @param player The {@code Player} who is completing the quest.
+	 * @param questId The unique identifier for the quest to process.
+	 * @param itemIds An array of {@code int} IDs representing the items to remove.
 	 */
 	private void processNoblesseQuest(Player player, int questId, int[] itemIds)
 	{
@@ -304,10 +330,12 @@ public class TerritoryManagers extends Script
 	}
 	
 	/**
-	 * Deletes the item if exists.
-	 * @param player the player owner of the item that must be deleted
-	 * @param itemId the item Id of the item that must be deleted
-	 * @param npc the npc referencing this deletion
+	 * Checks if a {@code Player} has an item with the specified {@code itemId}.<br>
+	 * Deletes the item from their inventory if it is found.<br>
+	 * The deletion occurs at the location of the provided {@code Npc}.
+	 * @param player The {@code Player} whose inventory will be checked.
+	 * @param itemId The unique ID of the item to remove.
+	 * @param npc The {@code Npc} where the item should be destroyed.
 	 */
 	private void deleteIfExist(Player player, int itemId, Npc npc)
 	{
@@ -318,6 +346,11 @@ public class TerritoryManagers extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TerritoryManagers} class.<br>
+	 * It initializes a new instance of the {@code TerritoryManagers} object.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new TerritoryManagers();

@@ -24,14 +24,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be unlocked based on specific requirements.<br>
+ * This condition validates whether the player meets the criteria to learn a new {@code Skill}.
  * @author Sdw
  */
 public class OpUnlockSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code OpUnlockSkillCondition} instance.<br>
+	 * This constructor initializes the condition using specific statistics.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public OpUnlockSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if a {@code Skill} can be used on a specific {@code WorldObject}.<br>
+	 * The target must not be {@code null}.<br>
+	 * The target must be a door or an instance of {@code Chest}.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

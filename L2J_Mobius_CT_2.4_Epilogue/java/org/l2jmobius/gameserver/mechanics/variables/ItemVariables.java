@@ -35,6 +35,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 
 /**
+ * This class manages custom variables associated with specific items.<br>
+ * It allows for the storage and retrieval of unique data points for each item in the game world.
  * @author UnAfraid, Mobius
  */
 public class ItemVariables extends AbstractVariables
@@ -59,12 +61,24 @@ public class ItemVariables extends AbstractVariables
 	private final AtomicBoolean _scheduledSave = new AtomicBoolean(false);
 	private final int _objectId;
 	
+	/**
+	 * Creates a new {@code ItemVariables} instance for a specific object.<br>
+	 * This constructor initializes the internal ID and loads existing data.
+	 * @param objectId The unique identifier of the item.
+	 */
 	public ItemVariables(int objectId)
 	{
 		_objectId = objectId;
 		restoreMe();
 	}
 	
+	/**
+	 * Checks if any variables exist for a specific object.<br>
+	 * It queries the database to see if there are records associated with the given ID.<br>
+	 * If an error occurs during the query, it returns {@code false}.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if variables exist or no record is found, and {@code false} if a database error occurs.
+	 */
 	public static boolean hasVariables(int objectId)
 	{
 		// Restore previous variables.
@@ -89,6 +103,12 @@ public class ItemVariables extends AbstractVariables
 		return true;
 	}
 	
+	/**
+	 * This method restores the variables for this object from the database.<br>
+	 * It clears any pending changes before loading the data.<br>
+	 * The process uses a {@code SELECT} query to fetch all values.
+	 * @return {@code true} if the restoration was successful, or {@code false} if an error occurred.
+	 */
 	public boolean restoreMe()
 	{
 		clearChangeTracking();
@@ -119,6 +139,12 @@ public class ItemVariables extends AbstractVariables
 		return true;
 	}
 	
+	/**
+	 * Saves the current variable data to the database.<br>
+	 * This method checks if any changes have occurred before saving.<br>
+	 * It schedules an asynchronous save or performs a synchronous save depending on the configuration.
+	 * @return {@code true} if the save was successfully scheduled or performed, and {@code false} otherwise.
+	 */
 	public boolean storeMe()
 	{
 		// No changes, nothing to store.
@@ -162,8 +188,9 @@ public class ItemVariables extends AbstractVariables
 	}
 	
 	/**
-	 * Force an immediate save of the variables.
-	 * @return true if successful, false otherwise.
+	 * Saves the current variable data to the database immediately.<br>
+	 * This method checks if any changes have occurred before saving.
+	 * @return {@code true} if the save was successful, {@code false} otherwise.
 	 */
 	public boolean saveNow()
 	{
@@ -184,8 +211,10 @@ public class ItemVariables extends AbstractVariables
 	}
 	
 	/**
-	 * Synchronous implementation of variable saving with optimized database operations.
-	 * @return true if successful, false otherwise.
+	 * Saves the current variable changes to the database immediately.<br>
+	 * This method handles both deletions and updates in a single sync operation.<br>
+	 * It clears the change tracking if the save is successful.
+	 * @return {@code true} if the data was saved successfully, {@code false} otherwise.
 	 */
 	private boolean saveNowSync()
 	{
@@ -252,6 +281,11 @@ public class ItemVariables extends AbstractVariables
 		}
 	}
 	
+	/**
+	 * Deletes all variables associated with this object from the database.<br>
+	 * This method clears the internal variable set and change tracking.
+	 * @return {@code true} if the deletion was successful, or {@code false} if an error occurred.
+	 */
 	public boolean deleteMe()
 	{
 		_saveLock.lock();

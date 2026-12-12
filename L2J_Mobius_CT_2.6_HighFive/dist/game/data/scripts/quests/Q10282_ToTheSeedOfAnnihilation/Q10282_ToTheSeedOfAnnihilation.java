@@ -24,12 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * To the Seed of Destruction (10269)<br>
- * Original Jython script by Gnacik 2010-08-13 Based on Freya PTS.
- * @author nonom
+ * To the Seed of Destruction (10269)
+ * @author Mobius
  */
 public class Q10282_ToTheSeedOfAnnihilation extends Quest
 {
@@ -39,6 +37,9 @@ public class Q10282_ToTheSeedOfAnnihilation extends Quest
 	
 	// Item
 	private static final int SOA_ORDERS = 15512;
+	
+	// Misc
+	private static final int MIN_LEVEL = 84;
 	
 	public Q10282_ToTheSeedOfAnnihilation()
 	{
@@ -51,76 +52,81 @@ public class Q10282_ToTheSeedOfAnnihilation extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
+			case "32733-02.htm":
+			case "32733-03.htm":
+			case "32733-04.htm":
+			case "32733-05.htm":
+			case "32733-06.htm":
+			{
+				// Kbaldir keeps talking terms open only while the quest is still on offer.
+				return (qs.isCreated() && (player.getLevel() >= MIN_LEVEL)) ? event : null;
+			}
 			case "32733-07.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SOA_ORDERS, 1);
-				break;
+				return event;
 			}
 			case "32734-02.htm":
 			{
+				if (!qs.isCond(1) || !hasQuestItems(player, SOA_ORDERS))
+				{
+					return null;
+				}
+				
 				giveAdena(player, 212182, true);
 				addExpAndSp(player, 1148480, 99110);
-				qs.exitQuest(false);
-				break;
+				qs.exitQuest(false, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		
-		final int npcId = npc.getId();
-		switch (qs.getState())
+		if (npc.getId() == KLEMIS)
 		{
-			case State.COMPLETED:
+			if (qs.isCompleted())
 			{
-				if (npcId == KBALDIR)
-				{
-					htmltext = "32733-09.htm";
-				}
-				else if (npcId == KLEMIS)
-				{
-					htmltext = "32734-03.htm";
-				}
-				break;
+				return "32734-03.htm";
 			}
-			case State.CREATED:
+			
+			if (!qs.isCond(1))
 			{
-				htmltext = (player.getLevel() < 84) ? "32733-00.htm" : "32733-01.htm";
-				break;
+				return getNoQuestMsg(player);
 			}
-			case State.STARTED:
-			{
-				if (qs.isCond(1))
-				{
-					if (npcId == KBALDIR)
-					{
-						htmltext = "32733-08.htm";
-					}
-					else if (npcId == KLEMIS)
-					{
-						htmltext = "32734-01.htm";
-					}
-				}
-				break;
-			}
+			
+			// Klemis wants the orders in hand, not just the word of the man who sent them.
+			return hasQuestItems(player, SOA_ORDERS) ? "32734-01.htm" : "32734-04.htm";
 		}
 		
-		return htmltext;
+		if (qs.isCompleted())
+		{
+			return "32733-09.htm";
+		}
+		
+		if (qs.isCreated())
+		{
+			return (player.getLevel() >= MIN_LEVEL) ? "32733-01.htm" : "32733-00.htm";
+		}
+		
+		return qs.isCond(1) ? "32733-08.htm" : getNoQuestMsg(player);
 	}
 }

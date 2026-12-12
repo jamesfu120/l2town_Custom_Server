@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * A damage zone
+ * Represents a specific area that deals damage to entities within its boundaries.<br>
+ * This {@code DamageZone} class handles the logic for applying periodic or instant damage effects.
  * @author durgus
  */
 public class DamageZone extends ZoneType
@@ -43,6 +44,12 @@ public class DamageZone extends ZoneType
 	private int _reuseTask;
 	protected volatile Future<?> _task;
 	
+	/**
+	 * Creates a new {@code DamageZone} instance.<br>
+	 * This constructor initializes the zone with default damage values.<br>
+	 * It sets the target type to {@code InstanceType.Playable}.
+	 * @param id The unique identifier for this zone.
+	 */
 	public DamageZone(int id)
 	{
 		super(id);
@@ -62,6 +69,14 @@ public class DamageZone extends ZoneType
 		setTargetType(InstanceType.Playable); // default only playabale
 	}
 	
+	/**
+	 * Updates a specific property of the {@code DamageZone}.<br>
+	 * This method parses the {@code value} based on the provided {@code name}.<br>
+	 * It handles properties like damage rates and castle IDs.<br>
+	 * If the name is unknown, it calls the parent class method.
+	 * @param name The name of the property to update.
+	 * @param value The string representation of the new value.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -91,6 +106,13 @@ public class DamageZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It starts a periodic task to apply damage if applicable.<br>
+	 * The task only runs if the zone has active damage parameters.<br>
+	 * It checks for specific siege conditions if the zone belongs to a {@code Castle}.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -118,6 +140,12 @@ public class DamageZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It checks if any creatures remain inside the area.<br>
+	 * If the area is empty, it cancels the active background task.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -128,16 +156,31 @@ public class DamageZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Retrieves the amount of health points lost per second. <br>
+	 * This value is specific to the {@code DamageZone}.
+	 * @return the current {@code _damageHPPerSec} value.
+	 */
 	protected int getHPDamagePerSecond()
 	{
 		return _damageHPPerSec;
 	}
 	
+	/**
+	 * Returns the amount of mana damage dealt per second.<br>
+	 * This value is used to calculate how much {@code MP} a creature loses over time.
+	 * @return the current {@code _damageMPPerSec} value.
+	 */
 	protected int getMPDamagePerSecond()
 	{
 		return _damageMPPerSec;
 	}
 	
+	/**
+	 * Retrieves the {@code Castle} associated with this damage zone.<br>
+	 * It fetches the castle from {@code CastleManager} if it is not already loaded.
+	 * @return the {@code Castle} object, or {@code null} if no castle exists.
+	 */
 	protected Castle getCastle()
 	{
 		if ((_castleId > 0) && (_castle == null))

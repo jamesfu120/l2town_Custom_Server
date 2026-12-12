@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00102_SeaOfSporesFever;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Sea of Spores Fever (102)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00102_SeaOfSporesFever extends Quest
 {
@@ -98,25 +102,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 			return event;
 		}
 		
-		return super.onEvent(event, npc, player);
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(2) && (getRandom(10) < 3))
-		{
-			giveItems(killer, DRYADS_TEAR, 1);
-			if (getQuestItemsCount(killer, DRYADS_TEAR) < 10)
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-			else
-			{
-				qs.setCond(3, true);
-			}
-		}
+		return null;
 	}
 	
 	@Override
@@ -159,7 +145,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 							{
 								if (hasQuestItems(player, COBENDELLS_MEDICINE1))
 								{
-									takeItems(player, COBENDELLS_MEDICINE1, 1);
+									takeItems(player, COBENDELLS_MEDICINE1, -1);
 									giveItems(player, ALBERIUS_LIST, 1);
 									qs.setCond(5);
 									htmltext = "30284-04.html";
@@ -221,7 +207,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 					{
 						if (hasQuestItems(player, ALBERIUS_LETTER))
 						{
-							takeItems(player, ALBERIUS_LETTER, 1);
+							takeItems(player, ALBERIUS_LETTER, -1);
 							giveItems(player, EVERGREEN_AMULET, 1);
 							qs.setCond(2, true);
 							htmltext = "30156-03.html";
@@ -276,20 +262,40 @@ public class Q00102_SeaOfSporesFever extends Quest
 			case VELTRESS:
 			case BERROS:
 			{
-				if (hasQuestItems(player, ALBERIUS_LIST, SENTINELS.get(npc.getId())))
+				final Integer npcId = npc.getId();
+				final Integer medicine = SENTINELS.get(npcId);
+				if (hasQuestItems(player, ALBERIUS_LIST, medicine))
 				{
-					takeItems(player, SENTINELS.get(npc.getId()), -1);
+					takeItems(player, medicine, -1);
 					if (!hasAtLeastOneQuestItem(player, COBENDELLS_MEDICINE1, COBENDELLS_MEDICINE2, COBENDELLS_MEDICINE3, COBENDELLS_MEDICINE4, COBENDELLS_MEDICINE5))
 					{
 						qs.setCond(6);
 					}
 					
-					htmltext = npc.getId() + "-01.html";
+					htmltext = npcId + "-01.html";
 				}
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isCond(2) && (getRandom(10) < 3))
+		{
+			giveItems(killer, DRYADS_TEAR, 1);
+			if (getQuestItemsCount(killer, DRYADS_TEAR) < 10)
+			{
+				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
+			else
+			{
+				qs.setCond(3, true);
+			}
+		}
 	}
 }

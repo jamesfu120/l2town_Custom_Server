@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to synchronize the scene data for an "ExPlay" instance.<br>
+ * It informs the client about the current environment and visual settings.
  * @author devScarlet, mrTJO
  */
 public class ExPlayScene extends ServerPacket
 {
 	public static final ExPlayScene STATIC_PACKET = new ExPlayScene();
 	
+	/**
+	 * Private constructor for the {@code ExPlayScene} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExPlayScene.STATIC_PACKET} to access the shared instance.
+	 */
 	private ExPlayScene()
 	{
 	}

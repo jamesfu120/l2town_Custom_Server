@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00455_WingsOfSand;
 
@@ -23,15 +27,15 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Wings of Sand (455)
- * @author Zoey76
+ * @author Zoey76, Mobius
  */
 public class Q00455_WingsOfSand extends Quest
 {
@@ -63,7 +67,6 @@ public class Q00455_WingsOfSand extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 80;
-	private static final int CHANCE = 350;
 	
 	public Q00455_WingsOfSand()
 	{
@@ -72,25 +75,6 @@ public class Q00455_WingsOfSand extends Quest
 		addTalkId(SEPARATED_SOULS);
 		addKillId(EMERALD_HORN, DUST_RIDER, BLEEDING_FLY, BLACK_DAGGER_WING, SHADOW_SUMMONER, SPIKE_SLASHER, MUSCLE_BOMBER);
 		registerQuestItems(LARGE_BABY_DRAGON);
-	}
-	
-	@Override
-	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false) && (getRandom(1000) < CHANCE))
-		{
-			giveItems(player, LARGE_BABY_DRAGON, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			if (getQuestItemsCount(player, LARGE_BABY_DRAGON) == 1)
-			{
-				qs.setCond(2, true);
-			}
-			else if (getQuestItemsCount(player, LARGE_BABY_DRAGON) == 2)
-			{
-				qs.setCond(3, true);
-			}
-		}
 	}
 	
 	@Override
@@ -116,6 +100,11 @@ public class Q00455_WingsOfSand extends Quest
 				}
 				case "32864-05.htm":
 				{
+					if (!qs.isCreated())
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;
@@ -124,12 +113,6 @@ public class Q00455_WingsOfSand extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		executeForEachPlayer(killer, npc, isSummon, true, false);
 	}
 	
 	@Override
@@ -243,6 +226,27 @@ public class Q00455_WingsOfSand extends Quest
 			}
 		}
 		
-		qs.exitQuest(QuestType.DAILY, true);
+		qs.exitQuest(QuestFinishType.DAILY, true);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		executeForEachPlayer(killer, npc, isSummon, true, false);
+	}
+	
+	@Override
+	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
+	{
+		// Retail hands one to every member in range with room for it, no roll.
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted() || (getQuestItemsCount(player, LARGE_BABY_DRAGON) >= 2) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		{
+			return;
+		}
+		
+		giveItems(player, LARGE_BABY_DRAGON, 1);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		qs.setCond((getQuestItemsCount(player, LARGE_BABY_DRAGON) >= 1) ? 2 : 3, true);
 	}
 }

@@ -47,7 +47,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -298,7 +298,7 @@
 		<itemConsumeId>
 			<value level="1">23338</value>
 			<value level="2">23339</value>
-			<value level="2">23340</value>
+			<value level="3">23340</value>
 		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>

@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
@@ -95,6 +95,11 @@ public class Q00759_TheDwarvenNightmareContinues extends Quest
 			}
 			case "daichir_priest_of_earth_q0759_08.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -106,7 +111,7 @@ public class Q00759_TheDwarvenNightmareContinues extends Quest
 					if (player.getLevel() >= MIN_LEVEL)
 					{
 						final int reward = getRandomEntry(REWARDS);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						giveItems(player, reward, 1);
 						break;
 					}

@@ -267,6 +267,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>180000</reuseDelay>
+		<trait>SHOCK</trait>
 		<conditions>
 			<condition name="OpCheckAbnormal">
 				<type>CHANGEBODY</type>
@@ -301,6 +302,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>180000</reuseDelay>
+		<trait>PARALYZE</trait>
 		<conditions>
 			<condition name="OpCheckAbnormal">
 				<type>CHANGEBODY</type>
@@ -1171,10 +1173,10 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>900</castRange>
+		<castRange>700</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectRange>1200</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>0</lvlBonusRate>
@@ -1182,7 +1184,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>205</mpConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Disarm">
 			</effect>
@@ -1217,10 +1219,10 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>900</castRange>
+		<castRange>700</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectRange>1200</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>0</lvlBonusRate>
@@ -1228,6 +1230,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>205</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Disarmor">
 			</effect>
@@ -1263,10 +1266,10 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>900</castRange>
+		<castRange>700</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectRange>1200</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>0</lvlBonusRate>
@@ -1274,6 +1277,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>205</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="SkillTurningOverTime">
 				<chance>10</chance>
@@ -2138,8 +2142,7 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
-		<mpConsume>160</mpConsume>
-		<mpInitialConsume>40</mpInitialConsume>
+		<mpInitialConsume>200</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="51299" toLevel="10" name="Dimensional Guard">
@@ -2158,8 +2161,7 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
-		<mpConsume>80</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpInitialConsume>100</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 	</skill>
 </list>

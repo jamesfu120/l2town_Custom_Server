@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to display the user interface for the Balrog War.<br>
+ * It handles the visual presentation of the war mechanics for the player.
  * @author Mobius
  */
 public class BalrogWarShowUI extends ServerPacket
@@ -40,6 +42,12 @@ public class BalrogWarShowUI extends ServerPacket
 	private final int _active;
 	private final int _reward;
 	
+	/**
+	 * Initializes the UI data for a player participating in the Balrog War.<br>
+	 * This constructor fetches points, ranks, and rewards from {@code BattleWithBalokManager}.<br>
+	 * It also retrieves specific variables from the {@code Player} object.
+	 * @param player The {@code Player} who will receive this UI update.
+	 */
 	public BalrogWarShowUI(Player player)
 	{
 		_player = player;

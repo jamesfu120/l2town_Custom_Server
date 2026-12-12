@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of craft rate bonuses to a character.<br>
+ * It modifies the {@code Stat} associated with crafting speed or success rates.
  * @author QuangNguyen
  */
 public class CraftRate extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code CraftRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public CraftRate(StatSet params)
 	{
 		super(params, Stat.CRAFT_RATE);

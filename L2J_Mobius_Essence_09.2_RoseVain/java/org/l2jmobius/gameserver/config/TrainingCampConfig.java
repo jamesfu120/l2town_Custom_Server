@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the training camp related configurations.
+ * This class loads all the training camp related configurations.<br>
+ * It provides access to settings used by the {@code TrainingCamp} system.
  * @author Mobius
  */
 public class TrainingCampConfig
@@ -40,6 +41,11 @@ public class TrainingCampConfig
 	public static double TRAINING_CAMP_EXP_MULTIPLIER;
 	public static double TRAINING_CAMP_SP_MULTIPLIER;
 	
+	/**
+	 * Loads the training camp configuration from the file.<br>
+	 * It populates all static fields in {@code TrainingCampConfig}.<br>
+	 * This method should be called during server startup.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(TRAINING_CAMP_CONFIG_FILE);

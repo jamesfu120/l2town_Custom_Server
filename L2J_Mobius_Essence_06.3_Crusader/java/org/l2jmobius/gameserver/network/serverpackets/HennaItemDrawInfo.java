@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information about the visual effects of a {@code Henna} item.<br>
+ * It is sent to the client to handle how the henna drawing appears on a character.
  * @author Mobius
  */
 public class HennaItemDrawInfo extends ServerPacket
@@ -35,6 +37,12 @@ public class HennaItemDrawInfo extends ServerPacket
 	private final Player _player;
 	private final Henna _henna;
 	
+	/**
+	 * Creates a new {@code HennaItemDrawInfo} packet.<br>
+	 * This constructor initializes the data for displaying a {@code Henna} item to a specific {@code Player}.
+	 * @param henna The {@code Henna} item object to be displayed.
+	 * @param player The {@code Player} who will receive this information.
+	 */
 	public HennaItemDrawInfo(Henna henna, Player player)
 	{
 		_henna = henna;

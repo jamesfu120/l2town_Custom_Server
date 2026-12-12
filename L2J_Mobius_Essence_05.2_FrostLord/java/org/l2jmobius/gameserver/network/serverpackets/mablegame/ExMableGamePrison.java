@@ -25,12 +25,23 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet handles the logic for the {@code ExMableGamePrison} feature.<br>
+ * It is used to synchronize prison-related data between the server and the client.
+ */
 public class ExMableGamePrison extends ServerPacket
 {
 	private final int _minDice;
 	private final int _maxDice;
 	private final int _remainCount;
 	
+	/**
+	 * Creates a new {@code ExMableGamePrison} packet.<br>
+	 * This constructor initializes the dice range and remaining count.
+	 * @param minDice The minimum number of dice allowed.
+	 * @param maxDice The maximum number of dice allowed.
+	 * @param remainCount The number of items or turns remaining.
+	 */
 	public ExMableGamePrison(int minDice, int maxDice, int remainCount)
 	{
 		_minDice = minDice;

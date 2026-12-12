@@ -26,14 +26,8 @@ import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 import org.l2jmobius.gameserver.entity.item.type.ItemType;
 
 /**
- * This class contains Item<br>
- * Use to sort Item of :
- * <ul>
- * <li>Armor</li>
- * <li>EtcItem</li>
- * <li>Weapon</li>
- * </ul>
- * @version $Revision: 1.7.2.2.2.5 $ $Date: 2005/04/06 18:25:18 $
+ * This class represents an {@code Item} stored within a warehouse.<br>
+ * It is used to categorize and sort specific types such as Armor, Weapons, and EtcItems.
  */
 public class WarehouseItem
 {
@@ -51,6 +45,12 @@ public class WarehouseItem
 	private final int _mana;
 	private final int _time;
 	
+	/**
+	 * Creates a new {@code WarehouseItem} from an existing {@code Item}.<br>
+	 * This constructor copies all relevant data from the provided {@code Item} object.<br>
+	 * The input {@code item} parameter must not be {@code null}.
+	 * @param item The {@code Item} to copy data from.
+	 */
 	public WarehouseItem(Item item)
 	{
 		_item = item.getTemplate();
@@ -77,7 +77,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the item.
+	 * Retrieves the {@code ItemTemplate} associated with this warehouse item.<br>
+	 * This provides access to the base data of the item.
+	 * @return the {@code ItemTemplate} object.
 	 */
 	public ItemTemplate getItem()
 	{
@@ -85,7 +87,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the unique objectId.
+	 * Retrieves the unique object identifier for this item.<br>
+	 * This value is used to identify specific instances in the warehouse.
+	 * @return The {@code int} object ID of the item.
 	 */
 	public int getObjectId()
 	{
@@ -93,7 +97,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the owner.
+	 * Retrieves the unique identifier of the owner.<br>
+	 * This ID belongs to the player who owns this {@code WarehouseItem}.
+	 * @return The {@code int} value representing the owner's ID.
 	 */
 	public int getOwnerId()
 	{
@@ -101,7 +107,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the location slot.
+	 * Retrieves the specific slot location of the item.<br>
+	 * This value identifies where the item is stored in the warehouse.
+	 * @return The integer value representing the location slot.
 	 */
 	public int getLocationSlot()
 	{
@@ -109,7 +117,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the count.
+	 * Retrieves the total quantity of this item.<br>
+	 * This value represents how many units are stored in the warehouse.
+	 * @return The number of items as a {@code long}.
 	 */
 	public long getCount()
 	{
@@ -117,7 +127,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the first type.
+	 * Retrieves the first type value from the associated {@code ItemTemplate}.<br>
+	 * This value is used to categorize specific item properties.
+	 * @return the integer value of {@code getType1} from the template.
 	 */
 	public int getType1()
 	{
@@ -125,7 +137,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the second type.
+	 * Retrieves the secondary type of the item.<br>
+	 * This value is fetched from the underlying {@code ItemTemplate}.
+	 * @return the integer value of the second type.
 	 */
 	public int getType2()
 	{
@@ -133,7 +147,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the second type.
+	 * Retrieves the {@code ItemType} of this item.<br>
+	 * This value is obtained from the underlying {@code ItemTemplate}.
+	 * @return the {@code ItemType} of the item.
 	 */
 	public ItemType getItemType()
 	{
@@ -141,7 +157,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the ItemId.
+	 * Retrieves the unique identifier for this item.<br>
+	 * This value is obtained from the underlying {@code ItemTemplate}.
+	 * @return The {@code int} ID of the item.
 	 */
 	public int getItemId()
 	{
@@ -149,7 +167,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the part of body used with this item.
+	 * Retrieves the body part associated with this item.<br>
+	 * This value is taken from the underlying {@code ItemTemplate}.
+	 * @return the {@code BodyPart} of the item.
 	 */
 	public BodyPart getBodyPart()
 	{
@@ -157,7 +177,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the enchant level.
+	 * Returns the current enchantment level of the item.<br>
+	 * This value is stored in the {@code _enchant} field.
+	 * @return The integer level of the enchantment.
 	 */
 	public int getEnchantLevel()
 	{
@@ -165,7 +187,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the item grade
+	 * Retrieves the crystal grade of the item.<br>
+	 * This value represents the quality level assigned to the object.
+	 * @return the {@code CrystalType} of the item.
 	 */
 	public CrystalType getItemGrade()
 	{
@@ -173,6 +197,9 @@ public class WarehouseItem
 	}
 	
 	/**
+	 * Checks if the item is a weapon.<br>
+	 * This method returns {@code true} if the item belongs to the {@code Weapon} class.<br>
+	 * It returns {@code false} otherwise.
 	 * @return {@code true} if the item is a weapon, {@code false} otherwise.
 	 */
 	public boolean isWeapon()
@@ -181,7 +208,8 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return {@code true} if the item is an armor, {@code false} otherwise.
+	 * Checks if the item is an instance of {@code Armor}.
+	 * @return {@code true} if the item is armor, {@code false} otherwise.
 	 */
 	public boolean isArmor()
 	{
@@ -189,7 +217,8 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return {@code true} if the item is an etc item, {@code false} otherwise.
+	 * Checks if the item is an instance of {@code EtcItem}.
+	 * @return {@code true} if the item is an {@code EtcItem}, otherwise {@code false}.
 	 */
 	public boolean isEtcItem()
 	{
@@ -197,7 +226,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the name of the item
+	 * Retrieves the display name of the item.<br>
+	 * This method calls {@code getName()} on the internal {@code ItemTemplate}.
+	 * @return The name of the item as a {@code String}.
 	 */
 	public String getItemName()
 	{
@@ -205,7 +236,10 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return {@code true} if the item is augmented, {@code false} otherwise.
+	 * Checks if the item has been augmented.<br>
+	 * Returns {@code true} if the item is augmented.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating the augmentation status.
 	 */
 	public boolean isAugmented()
 	{
@@ -213,7 +247,9 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the augmentation If.
+	 * Retrieves the unique identifier for the item augmentation.<br>
+	 * This value is used to identify which specific augmentation has been applied.
+	 * @return The {@code int} ID of the augmentation.
 	 */
 	public int getAugmentationId()
 	{
@@ -221,35 +257,59 @@ public class WarehouseItem
 	}
 	
 	/**
-	 * @return the name of the item
+	 * Retrieves the display name of the item.<br>
+	 * This method returns the name from the underlying {@code ItemTemplate}.
+	 * @return The name of the item as a {@code String}.
 	 */
 	public String getName()
 	{
 		return _item.getName();
 	}
 	
+	/**
+	 * Retrieves the first custom type value for this item.<br>
+	 * This value is used to store additional specific data.
+	 * @return the value of {@code _customType1} as an {@code int}.
+	 */
 	public int getCustomType1()
 	{
 		return _customType1;
 	}
 	
+	/**
+	 * Retrieves the second custom type value for this item.<br>
+	 * This value is used to store additional metadata.
+	 * @return the value of {@code _customType2} as an {@code int}.
+	 */
 	public int getCustomType2()
 	{
 		return _customType2;
 	}
 	
+	/**
+	 * Retrieves the mana value of the item.<br>
+	 * This value is stored in the {@code _mana} field.
+	 * @return The current mana amount as an {@code int}.
+	 */
 	public int getMana()
 	{
 		return _mana;
 	}
 	
+	/**
+	 * Retrieves the time associated with this warehouse item.<br>
+	 * This value is stored in the internal {@code _time} field.
+	 * @return The current time as an {@code int}.
+	 */
 	public int getTime()
 	{
 		return _time;
 	}
 	
 	/**
-	 * @return the name of the item
+	 * Returns the string representation of the underlying {@code ItemTemplate}.<br>
+	 * This method delegates the call to the internal item template.
+	 * @return The string representation of the item.
 	 */
 	@Override
 	public String toString()

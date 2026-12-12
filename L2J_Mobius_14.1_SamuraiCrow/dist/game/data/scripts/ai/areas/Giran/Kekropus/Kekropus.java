@@ -37,7 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import ai.bosses.Helios.Helios;
 
 /**
- * Kekropus AI
+ * This class defines the artificial intelligence behavior for the {@code Kekropus} boss.<br>
+ * It handles the logic for its actions, interactions, and movements within its designated area.
  * @author Gigi
  */
 public class Kekropus extends Script
@@ -55,6 +56,11 @@ public class Kekropus extends Script
 	private static final int WAITING = 1;
 	private static final int DEAD = 3;
 	
+	/**
+	 * Private constructor for the {@code Kekropus} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs.<br>
+	 * It registers the starting NPC and required dialogue events.
+	 */
 	private Kekropus()
 	{
 		addStartNpc(KEKROPUS);
@@ -62,6 +68,15 @@ public class Kekropus extends Script
 		addFirstTalkId(KEKROPUS);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Kekropus} NPC.<br>
+	 * It processes teleport requests and manages interactions with the Helios boss.<br>
+	 * This method checks player permissions, party status, and level requirements.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string representing the HTML message to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -147,7 +162,7 @@ public class Kekropus extends Script
 				if (status == ALIVE)
 				{
 					GrandBossManager.getInstance().setStatus(HELIOS, WAITING);
-					heliosAI().startQuestTimer("beginning", GrandBossConfig.HELIOS_WAIT_TIME * 60000, null, null);
+					heliosAI().startScriptTimer("beginning", GrandBossConfig.HELIOS_WAIT_TIME * 60000);
 				}
 				break;
 			}
@@ -156,6 +171,14 @@ public class Kekropus extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player talks to the NPC for the first time.<br>
+	 * It plays a random greeting sound based on a generated number.<br>
+	 * The method returns the path to the HTML file to be displayed.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -180,11 +203,21 @@ public class Kekropus extends Script
 		return "34222.html";
 	}
 	
+	/**
+	 * Retrieves the AI script for the {@code Helios} boss.<br>
+	 * This method fetches the quest object from the {@code ScriptManager}.
+	 * @return The {@code Quest} object associated with the {@code Helios} class.
+	 */
 	private Quest heliosAI()
 	{
 		return ScriptManager.getInstance().getScript(Helios.class.getSimpleName());
 	}
 	
+	/**
+	 * This is the entry point for the {@code Kekropus} class.<br>
+	 * It initializes a new instance of the {@code Kekropus} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Kekropus();

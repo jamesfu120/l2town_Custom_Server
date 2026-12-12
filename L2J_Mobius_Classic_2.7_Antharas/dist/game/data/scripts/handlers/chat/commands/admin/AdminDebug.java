@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Provides administrative commands for debugging the game server.<br>
+ * This class allows administrators to perform various diagnostic actions and check system states.
  * @author Mobius
  */
 public class AdminDebug implements IAdminCommandHandler
@@ -63,6 +65,14 @@ public class AdminDebug implements IAdminCommandHandler
 	private static final Map<Player, List<GeoLocation>> PLAYER_MOVE_PATHS = new ConcurrentHashMap<>();
 	private static final int DEBUG_MOVE_DELAY = 100;
 	
+	/**
+	 * Processes administrative debug commands.<br>
+	 * This method handles subcommands for packets, doors, geodata, and movement.<br>
+	 * It toggles debugging states or displays a menu based on the input.
+	 * @param command The full command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -162,6 +172,13 @@ public class AdminDebug implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Displays the debug menu to a specific player.<br>
+	 * This method retrieves the debug HTML from {@code HtmCache}.<br>
+	 * It updates the status of packets, doors, geodata, and movement based on current settings.<br>
+	 * The final message is sent to the {@code Player} as an {@code NpcHtmlMessage}.
+	 * @param player The {@code Player} who will receive the debug menu.
+	 */
 	private void showMenu(Player player)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -215,6 +232,13 @@ public class AdminDebug implements IAdminCommandHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Enables or disables packet debugging for a specific player.<br>
+	 * This updates the global {@code DevelopmentConfig} settings.<br>
+	 * A system message is sent to the player to confirm the change.
+	 * @param player The {@code Player} who will be affected by this setting.
+	 * @param enabled The boolean value to set for debugging ({@code true} to enable, {@code false} to disable).
+	 */
 	private static synchronized void setPacketDebugging(Player player, boolean enabled)
 	{
 		DevelopmentConfig.DEBUG_CLIENT_PACKETS = enabled;
@@ -224,6 +248,13 @@ public class AdminDebug implements IAdminCommandHandler
 		player.sendSysMessage("Packet debugging on console is " + (enabled ? "enabled." : "disabled."));
 	}
 	
+	/**
+	 * Enables or disables door debugging for a specific player.<br>
+	 * This method manages the background task that shows doors near the player.<br>
+	 * It updates the player's status and cleans up resources when disabled.
+	 * @param player The {@code Player} to modify.
+	 * @param enabled The boolean value to set for debugging.
+	 */
 	private static synchronized void setDoorDebugging(Player player, boolean enabled)
 	{
 		final ScheduledFuture<?> task = PLAYER_DOOR_TASKS.get(player);
@@ -266,6 +297,13 @@ public class AdminDebug implements IAdminCommandHandler
 		player.sendSysMessage("Door debugging is " + (enabled ? "enabled." : "disabled."));
 	}
 	
+	/**
+	 * Enables or disables geodata debugging for a specific player.<br>
+	 * This method manages the background tasks used to track and display geogrid data.<br>
+	 * It sends a system message to the {@code Player} to confirm the status change.
+	 * @param player The {@code Player} instance to modify.
+	 * @param enabled The boolean value indicating whether to turn debugging on or off.
+	 */
 	private static synchronized void setGeodataDebugging(Player player, boolean enabled)
 	{
 		final ScheduledFuture<?> task = PLAYER_GEO_TASKS.get(player);
@@ -308,6 +346,13 @@ public class AdminDebug implements IAdminCommandHandler
 		player.sendSysMessage("Geodata debugging is " + (enabled ? "enabled." : "disabled."));
 	}
 	
+	/**
+	 * Enables or disables movement debugging for a specific player.<br>
+	 * This method manages the visual move line and background tasks.<br>
+	 * It sends a system message to the {@code Player} confirming the status.
+	 * @param player The {@code Player} to modify.
+	 * @param enabled The boolean state to set for debugging.
+	 */
 	private static synchronized void setMovementDebugging(Player player, boolean enabled)
 	{
 		final ScheduledFuture<?> task = PLAYER_MOVE_TASKS.get(player);
@@ -358,6 +403,12 @@ public class AdminDebug implements IAdminCommandHandler
 		player.sendSysMessage("Movement debugging is " + (enabled ? "enabled." : "disabled."));
 	}
 	
+	/**
+	 * Draws a visual debug line for the movement path of a {@code Player}.<br>
+	 * This method sends an {@code ExServerPrimitive} packet to show the current destination and path.<br>
+	 * It updates the visual lines only when the path or target location changes.
+	 * @param player The {@code Player} whose movement path will be drawn.
+	 */
 	private static void drawMoveLine(Player player)
 	{
 		if (!player.isMoving())
@@ -372,8 +423,10 @@ public class AdminDebug implements IAdminCommandHandler
 			final List<GeoLocation> prevPath = PLAYER_MOVE_PATHS.get(player);
 			if ((prevPath == null) || !prevPath.equals(path))
 			{
-				final ExServerPrimitive exsp = new ExServerPrimitive("DebugMove", player.getX(), player.getY(), -16000);
-				exsp.addLine(Color.GREEN, player.getX(), player.getY(), player.getZ(), player.getXdestination(), player.getYdestination(), player.getZdestination());
+				final int x = player.getX();
+				final int y = player.getY();
+				final ExServerPrimitive exsp = new ExServerPrimitive("DebugMove", x, y, -16000);
+				exsp.addLine(Color.GREEN, x, y, player.getZ(), player.getXdestination(), player.getYdestination(), player.getZdestination());
 				for (int i = 0; i < (path.size() - 1); i++)
 				{
 					final GeoLocation current = path.get(i);
@@ -388,15 +441,26 @@ public class AdminDebug implements IAdminCommandHandler
 		}
 		else if (!PLAYER_MOVE_TO_LOCATIONS.containsKey(player) || (LocationUtil.calculateDistance(new Location(player.getXdestination(), player.getYdestination(), player.getZdestination()), PLAYER_MOVE_TO_LOCATIONS.get(player), false, false) > 15))
 		{
-			final ExServerPrimitive exsp = new ExServerPrimitive("DebugMove", player.getX(), player.getY(), -16000);
-			exsp.addLine(Color.GREEN, player.getX(), player.getY(), player.getZ(), player.getXdestination(), player.getYdestination(), player.getZdestination());
+			final int x = player.getX();
+			final int y = player.getY();
+			final int xDest = player.getXdestination();
+			final int yDest = player.getYdestination();
+			final int zDest = player.getZdestination();
+			final ExServerPrimitive exsp = new ExServerPrimitive("DebugMove", x, y, -16000);
+			exsp.addLine(Color.GREEN, x, y, player.getZ(), xDest, yDest, zDest);
 			player.sendPacket(exsp);
 			
 			PLAYER_MOVE_PATHS.remove(player);
-			PLAYER_MOVE_TO_LOCATIONS.put(player, new Location(player.getXdestination(), player.getYdestination(), player.getZdestination()));
+			PLAYER_MOVE_TO_LOCATIONS.put(player, new Location(xDest, yDest, zDest));
 		}
 	}
 	
+	/**
+	 * Removes the debug movement line for a specific player.<br>
+	 * This method clears the path data from internal maps.<br>
+	 * It also sends a packet to remove the visual line from the client.
+	 * @param player The {@code Player} whose move line should be cleared.
+	 */
 	private static void clearMoveLine(Player player)
 	{
 		if (PLAYER_MOVE_PATHS.containsKey(player) && player.isMoving())
@@ -404,14 +468,21 @@ public class AdminDebug implements IAdminCommandHandler
 			return;
 		}
 		
-		final ExServerPrimitive exsp = new ExServerPrimitive("DebugMove", player.getX(), player.getY(), -16000);
-		exsp.addLine(Color.BLACK, player.getX(), player.getY(), -16000, player.getX(), player.getY(), -16000);
+		final int x = player.getX();
+		final int y = player.getY();
+		final ExServerPrimitive exsp = new ExServerPrimitive("DebugMove", x, y, -16000);
+		exsp.addLine(Color.BLACK, x, y, -16000, x, y, -16000);
 		player.sendPacket(exsp);
 		
 		PLAYER_MOVE_TO_LOCATIONS.remove(player);
 		PLAYER_MOVE_PATHS.remove(player);
 	}
 	
+	/**
+	 * Retrieves the list of available admin debug commands.<br>
+	 * This method returns the internal array of command strings.
+	 * @return an array of {@code String} containing all valid commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

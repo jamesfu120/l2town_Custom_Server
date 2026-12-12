@@ -1541,7 +1541,7 @@
 	<item id="97973" name="The Best Graduate's Cope" additionalName="Sealed" type="Armor">
 		<set name="icon" val="BranchSys2.icon.g_graduation_cap_gold" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair2" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />

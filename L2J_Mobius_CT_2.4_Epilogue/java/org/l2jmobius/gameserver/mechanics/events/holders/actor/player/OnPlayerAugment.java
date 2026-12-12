@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.options.Augmentation;
 
 /**
+ * This class represents an event triggered when a {@code Player} performs an augment action.<br>
+ * It holds the necessary data for processing augmentation mechanics within the game engine.
  * @author UnAfraid
  */
 public class OnPlayerAugment implements IBaseEvent
@@ -32,6 +34,14 @@ public class OnPlayerAugment implements IBaseEvent
 	private final Augmentation _augmentation;
 	private final boolean _isAugment; // true = is being augmented // false = augment is being removed
 	
+	/**
+	 * Creates a new event for when a player adds or removes an augmentation.<br>
+	 * This constructor initializes the required data for the {@code OnPlayerAugment} event.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param item The {@code Item} being modified.
+	 * @param augment The {@code Augmentation} involved in the change.
+	 * @param isAugment Set to {@code true} if an augmentation is added, or {@code false} if it is removed.
+	 */
 	public OnPlayerAugment(Player player, Item item, Augmentation augment, boolean isAugment)
 	{
 		_player = player;
@@ -40,26 +50,52 @@ public class OnPlayerAugment implements IBaseEvent
 		_isAugment = isAugment;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the augmentation action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item being modified.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the {@code Augmentation} associated with this event.<br>
+	 * This method returns the specific augmentation being added or removed.
+	 * @return the {@code Augmentation} object.
+	 */
 	public Augmentation getAugmentation()
 	{
 		return _augmentation;
 	}
 	
+	/**
+	 * Checks if the event represents an augmentation being added.<br>
+	 * Returns {@code true} if the player is being augmented.<br>
+	 * Returns {@code false} if an augmentation is being removed.
+	 * @return The status of the augmentation action.
+	 */
 	public boolean isAugment()
 	{
 		return _isAugment;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

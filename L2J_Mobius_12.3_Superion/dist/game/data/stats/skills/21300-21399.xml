@@ -264,7 +264,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<targetConditions>
 			<condition name="OpCheckAbnormal">
 				<type>TRANSFORM</type>
@@ -1077,7 +1077,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
@@ -2739,7 +2739,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>TALISMAN_TRIGGER_SPECIAL,-1</dispel>
@@ -2757,7 +2757,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>TALISMAN_TRIGGER_SPECIAL,-1</dispel>
@@ -2775,7 +2775,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>TALISMAN_TRIGGER_SPECIAL,-1</dispel>
@@ -2793,7 +2793,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>TALISMAN_TRIGGER_SPECIAL,-1</dispel>
@@ -3132,13 +3132,14 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>20</DERANGEMENT>
-				<SHOCK>20</SHOCK>
-				<PARALYZE>20</PARALYZE>
-				<POISON>20</POISON>
-				<BLEED>20</BLEED>
-				<SLEEP>20</SLEEP>
-				<HOLD>20</HOLD>
+				<CONFUSION>20</CONFUSION>
+				<DEBILITATION>20</DEBILITATION>
+				<PETRIFICATION>20</PETRIFICATION>
+				<PULL>20</PULL>
+				<DANGER_ZONE>20</DANGER_ZONE>
+				<INFECTION>20</INFECTION>
+				<STUPOR>20</STUPOR>
+				<OBSTRUCTION>20</OBSTRUCTION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-20</amount>

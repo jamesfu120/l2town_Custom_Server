@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.residences;
 
 /**
+ * Defines the different types of residences available in the game.<br>
+ * This enum is used to categorize and identify specific residence properties.
  * @author malyelfik
  */
 public enum ResidenceType

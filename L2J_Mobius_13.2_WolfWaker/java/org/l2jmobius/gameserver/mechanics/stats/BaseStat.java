@@ -27,6 +27,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
+ * Represents the fundamental base statistics for entities in the game.<br>
+ * This enum defines the core attributes used to calculate various mechanics and properties.
  * @author DS
  */
 public enum BaseStat
@@ -47,16 +49,32 @@ public enum BaseStat
 	private final double[] _bonus = new double[MAX_STAT_VALUE];
 	private final Stat _stat;
 	
+	/**
+	 * Creates a new instance of {@code BaseStat}.<br>
+	 * This constructor assigns the underlying {@code Stat} to this enum constant.
+	 * @param stat The {@code Stat} type associated with this base statistic.
+	 */
 	BaseStat(Stat stat)
 	{
 		_stat = stat;
 	}
 	
+	/**
+	 * Retrieves the {@code Stat} associated with this {@code BaseStat}.
+	 * @return The {@code Stat} value.
+	 */
 	public Stat getStat()
 	{
 		return _stat;
 	}
 	
+	/**
+	 * Calculates the current value of a specific stat for a given creature.<br>
+	 * It retrieves the value from the {@code Creature} object.<br>
+	 * If either the {@code Creature} or the internal {@code _stat} is null, it returns 0.
+	 * @param creature The {@code Creature} to calculate the stat for.
+	 * @return The integer value of the stat, or 0 if inputs are invalid.
+	 */
 	public int calcValue(Creature creature)
 	{
 		if ((creature != null) && (_stat != null))
@@ -68,6 +86,14 @@ public enum BaseStat
 		return 0;
 	}
 	
+	/**
+	 * Calculates the bonus value for a specific {@code BaseStat}.<br>
+	 * It retrieves the stat value from the provided {@code Creature}.<br>
+	 * If the value is less than {@code 1}, it returns {@code 1}.<br>
+	 * Returns {@code 1} if the {@code creature} parameter is {@code null}.
+	 * @param creature The {@code Creature} to calculate the bonus for.
+	 * @return The calculated bonus as a {@code double}.
+	 */
 	public double calcBonus(Creature creature)
 	{
 		if (creature != null)
@@ -84,16 +110,35 @@ public enum BaseStat
 		return 1;
 	}
 	
+	/**
+	 * Updates the bonus value at a specific position.<br>
+	 * This method modifies the internal array of this {@code BaseStat}.
+	 * @param index The position in the array to update.
+	 * @param value The new double value to store.
+	 */
 	void setValue(int index, double value)
 	{
 		_bonus[index] = value;
 	}
 	
+	/**
+	 * Retrieves the bonus value for a specific index.<br>
+	 * This method accesses the internal {@code _bonus} array.
+	 * @param index The position in the array to retrieve.
+	 * @return The double value stored at the given {@code index}.
+	 */
 	public double getValue(int index)
 	{
 		return _bonus[index];
 	}
 	
+	/**
+	 * Converts a {@code Stat} into its corresponding {@code BaseStat} enum constant.<br>
+	 * This method searches through all available values to find a match.<br>
+	 * It throws a {@code NoSuchElementException} if the provided stat is not recognized.
+	 * @param stat The {@code Stat} value to convert.
+	 * @return The matching {@code BaseStat} instance.
+	 */
 	public static BaseStat valueOf(Stat stat)
 	{
 		for (BaseStat baseStat : VALUES)

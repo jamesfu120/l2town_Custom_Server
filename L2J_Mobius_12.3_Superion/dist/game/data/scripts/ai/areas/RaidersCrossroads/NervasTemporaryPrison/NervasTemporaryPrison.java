@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * Defines the logic and behavior for the {@code NervasTemporaryPrison} area.<br>
+ * This script handles NPC interactions and environmental mechanics within this specific zone.
  * @author Index
  */
 public class NervasTemporaryPrison extends Script
@@ -54,6 +56,10 @@ public class NervasTemporaryPrison extends Script
 	// Item
 	private static final int NERVA_KEY = 36665;
 	
+	/**
+	 * Initializes the {@code NervasTemporaryPrison} script.<br>
+	 * Registers all necessary NPCs and spawn locations for this area.
+	 */
 	private NervasTemporaryPrison()
 	{
 		addStartNpc(NERVAS_TEMPORARY_PRISON);
@@ -67,6 +73,14 @@ public class NervasTemporaryPrison extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific script events for the prison area.<br>
+	 * It processes actions like opening doors or spawning NPCs.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return A string representing the response or null.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -89,7 +103,7 @@ public class NervasTemporaryPrison extends Script
 					takeItems(player, NERVA_KEY, 1);
 					
 					npc.deleteMe();
-					startQuestTimer("PRISON_RESPAWN", 3600000, npc, null);
+					startScriptTimer("PRISON_RESPAWN", 3600000, npc);
 				}
 				else
 				{
@@ -97,16 +111,37 @@ public class NervasTemporaryPrison extends Script
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the prison area.<br>
+	 * It respawns the prison NPC once the respawn delay has passed.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "PRISON_RESPAWN":
 			{
 				addSpawn(NERVAS_TEMPORARY_PRISON, npc);
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It finds all nearby {@code Door} objects within the interaction distance.<br>
+	 * It closes each of those doors automatically.
+	 * @param npc The {@code Npc} that just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -116,12 +151,24 @@ public class NervasTemporaryPrison extends Script
 		});
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code NervasTemporaryPrison} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new NervasTemporaryPrison();

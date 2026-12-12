@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Format: (chd)
+ * This packet is used to display a confirmation dialog to the client.<br>
+ * The dialog remains visible for {@code 10} seconds.
  * @author mrTJO
  */
 public class ExCubeGameRequestReady extends ServerPacket

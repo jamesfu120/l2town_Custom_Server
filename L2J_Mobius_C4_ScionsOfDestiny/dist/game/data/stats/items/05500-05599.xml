@@ -979,7 +979,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
-		<set name="weight" val="25" />
+		<set name="weight" val="110" />
 		<set name="price" val="200" />
 		<set name="reuse_delay" val="500" />
 		<set name="is_stackable" val="true" />
@@ -996,7 +996,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
-		<set name="weight" val="100" />
+		<set name="weight" val="500" />
 		<set name="price" val="500" />
 		<set name="reuse_delay" val="500" />
 		<set name="is_stackable" val="true" />
@@ -1070,7 +1070,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">207</stat>
-			<stat type="mAtk">157</stat>
+			<stat type="mAtk">143</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1100,7 +1100,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">207</stat>
-			<stat type="mAtk">157</stat>
+			<stat type="mAtk">143</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1130,7 +1130,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">207</stat>
-			<stat type="mAtk">157</stat>
+			<stat type="mAtk">143</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>

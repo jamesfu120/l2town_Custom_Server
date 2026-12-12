@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Guard Soldier AI.
+ * Defines the artificial intelligence behavior for the {@code GuardSoldier} NPC.<br>
+ * This script handles how guards interact with players and other entities on Talking Island.
  * @author Gladicek
  */
 public class GuardSoldier extends Script
@@ -31,13 +32,24 @@ public class GuardSoldier extends Script
 	// NPCs
 	private static final int GUARD_SOLDIER = 33286;
 	
+	/**
+	 * Private constructor for the {@code GuardSoldier} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private GuardSoldier()
 	{
 		addSpawnId(GUARD_SOLDIER);
 	}
 	
+	/**
+	 * Handles specific events for the {@code GuardSoldier}.<br>
+	 * It processes text spam and social actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAM_TEXT") && (npc != null))
 		{
@@ -48,17 +60,25 @@ public class GuardSoldier extends Script
 		{
 			npc.broadcastSocialAction(2);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes specific quest timers for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("SPAM_TEXT", 12000, npc, null, true);
-		startQuestTimer("SOCIAL_ACTION", 15000, npc, null, true);
+		startScriptTimer("SPAM_TEXT", 12000, npc, true);
+		startScriptTimer("SOCIAL_ACTION", 15000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code GuardSoldier} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new GuardSoldier();

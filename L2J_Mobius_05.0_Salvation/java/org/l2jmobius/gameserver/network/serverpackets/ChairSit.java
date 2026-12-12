@@ -25,14 +25,20 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify it that a player has sat down in a chair.<br>
+ * It handles the visual transition for the character's sitting state.
+ */
 public class ChairSit extends ServerPacket
 {
 	private final Player _player;
 	private final int _staticObjectId;
 	
 	/**
-	 * @param player
-	 * @param staticObjectId
+	 * Creates a new {@code ChairSit} packet.<br>
+	 * This packet is used to notify the client that a player is sitting on a chair.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param staticObjectId The unique ID of the chair object.
 	 */
 	public ChairSit(Player player, int staticObjectId)
 	{

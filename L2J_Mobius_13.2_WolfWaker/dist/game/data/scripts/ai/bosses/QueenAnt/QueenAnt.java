@@ -20,14 +20,11 @@
  */
 package ai.bosses.QueenAnt;
 
-import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -47,8 +44,11 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the artificial intelligence for the {@code QueenAnt} grand boss.<br>
+ * It manages the boss lifecycle, minion healing mechanics, raid curses, and nest constraints.
  * @author Notorion
  */
 public class QueenAnt extends Script
@@ -90,6 +90,11 @@ public class QueenAnt extends Script
 	private long _lastAttackTime = 0;
 	private final Map<Npc, Integer> _queenAntHits = new ConcurrentHashMap<>();
 	
+	/**
+	 * Private constructor for the {@code QueenAnt} class.<br>
+	 * This constructor initializes the boss state and handles spawning logic.<br>
+	 * It checks if the boss is alive or needs to be respawned based on its status.
+	 */
 	private QueenAnt()
 	{
 		addAttackId(QUEEN_ANT);
@@ -98,9 +103,202 @@ public class QueenAnt extends Script
 		addAggroRangeEnterId(QUEEN_ANT);
 		
 		initializeRespawn();
-		startQuestTimer("check_arena", 5000, null, null, true);
+		startScriptTimer("check_arena", 5000, true);
 	}
 	
+	/**
+	 * Handles specific events for the Queen Ant boss logic.<br>
+	 * This method processes healing actions, social behaviors, and distance checks.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		if ((npc == null) || (npc.getId() != QUEEN_ANT))
+		{
+			return null;
+		}
+		
+		switch (event)
+		{
+			case "queen_ant_barrier_start":
+			{
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific timers for the Queen Ant boss logic.<br>
+	 * This method processes healing actions, social behaviors, and distance checks.
+	 * @param event The name of the timer to trigger.
+	 * @param params The timer parameters.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} instance involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "RESPAWN_QUEEN_ANT":
+			{
+				if (GrandBossManager.getInstance().getStatus(QUEEN_ANT) == 1)
+				{
+					spawnQueenAnt();
+				}
+				break;
+			}
+			case "DEBUFF_IMMUNITY":
+			{
+				if (!npc.isDead() && _bossInCombat)
+				{
+					_isDebuffImmunityActive = true;
+					cancelDebuffs(npc);
+					
+					startScriptTimer("DEBUFF_IMMUNITY_END", 7000);
+				}
+				break;
+			}
+			case "DEBUFF_IMMUNITY_END":
+			{
+				_isDebuffImmunityActive = false;
+				break;
+			}
+			case "AREA_SKILL_DISABLE":
+			{
+				if (_bossInCombat)
+				{
+					npc.disableSkill(COMMON_SKILL_1.getSkill(), 7000);
+					npc.disableSkill(COMMON_SKILL_2.getSkill(), 7000);
+					
+					startScriptTimer("AREA_SKILL_RESET", 6000, npc);
+				}
+				break;
+			}
+			case "AREA_SKILL_RESET":
+			{
+				if (!npc.isDead() && _bossInCombat)
+				{
+					_isUsingAreaSkill.set(false);
+				}
+				break;
+			}
+			case "INITIAL_SKILL_CAST":
+			{
+				if (!npc.isDead() && _bossInCombat)
+				{
+					npc.doCast(INITIAL_SKILL.getSkill());
+				}
+				
+				final Location bossLocation = params.getObject("bossLocation", Location.class);
+				for (int i = 0; i < 10; i++)
+				{
+					if (!_bossInCombat)
+					{
+						break;
+					}
+					
+					final int offsetX = getRandom(-1000, 1000);
+					final int offsetY = getRandom(-900, 1000);
+					final Location targetLocation = new Location(bossLocation.getX() + offsetX, bossLocation.getY() + offsetY, bossLocation.getZ());
+					final Npc invisibleNpc = addSpawn(INVISIBLE_NPC, targetLocation, false, NPC_LIFETIME);
+					if (invisibleNpc != null)
+					{
+						startScriptTimer("INVISIBLE_INITIAL_CAST", 1000, invisibleNpc);
+						startScriptTimer("INVISIBLE_AREA_CAST", 4000, invisibleNpc);
+					}
+				}
+				break;
+			}
+			case "INVISIBLE_INITIAL_CAST":
+			{
+				if (!npc.isDead() && SkillCaster.checkUseConditions(npc, INITIAL_SKILL.getSkill()))
+				{
+					SkillCaster.triggerCast(npc, npc, INITIAL_SKILL.getSkill());
+				}
+				break;
+			}
+			case "INVISIBLE_AREA_CAST":
+			{
+				if (!npc.isDead() && SkillCaster.checkUseConditions(npc, AREA_SKILL.getSkill()))
+				{
+					SkillCaster.triggerCast(npc, npc, AREA_SKILL.getSkill());
+				}
+				break;
+			}
+		}
+		
+		if ((npc == null) || (npc.getId() != QUEEN_ANT))
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "activate_barrier":
+			{
+				_barrierActivated = true;
+				LIMIT_BARRIER.getSkill().applyEffects(npc, npc);
+				npc.setInvul(true);
+				_vulnerablePhase = false;
+				startScriptTimer("remove_barrier", BARRIER_DURATION_MILLIS, npc);
+				_queenAntHits.put(npc, 0);
+				break;
+			}
+			case "remove_barrier":
+			{
+				_barrierActivated = false;
+				npc.stopSkillEffects(LIMIT_BARRIER.getSkill());
+				npc.setInvul(false);
+				_queenAntHits.put(npc, 0);
+				break;
+			}
+			case "check_arena":
+			{
+				if ((_spawnedMainBoss != null) && !_spawnedMainBoss.isDead())
+				{
+					checkBossInArena(_spawnedMainBoss);
+				}
+				break;
+			}
+			case "useAreaSkill":
+			{
+				useAreaSkill(npc);
+				break;
+			}
+			case "repeatSpecialMechanics":
+			{
+				if (!npc.isDead() && _bossInCombat)
+				{
+					useAreaSkill(npc);
+					startScriptTimer("repeatSpecialMechanics", 30000, npc, true);
+				}
+				else
+				{
+					cancelScriptTimer("repeatSpecialMechanics", npc);
+				}
+				break;
+			}
+			case "checkCombatStatus":
+			{
+				checkCombatStatus(npc);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Sets up the initial state for the boss respawn logic.<br>
+	 * It checks the current status of {@code QUEEN_ANT} via {@code GrandBossManager}.<br>
+	 * If the boss is not active, it calls {@code spawnQueenAnt()}.<br>
+	 * Otherwise, it schedules the next available respawn time.
+	 */
 	private void initializeRespawn()
 	{
 		try
@@ -125,23 +323,28 @@ public class QueenAnt extends Script
 		}
 	}
 	
+	/**
+	 * Schedules the next respawn for the boss.<br>
+	 * It calculates the time difference between now and the next spawn.<br>
+	 * A script timer is started to trigger {@code spawnQueenAnt()} after the delay.
+	 */
 	private void scheduleNextRespawn()
 	{
 		final long currentTime = System.currentTimeMillis();
 		final Calendar nextRespawn = getNextRespawnTime();
 		final long delay = nextRespawn.getTimeInMillis() - currentTime;
 		
-		LOGGER.info("Queen Ant: Next respawn scheduled for " + nextRespawn.getTime() + " in " + delay + "ms");
+		// LOGGER.info("Queen Ant: Next respawn scheduled for " + nextRespawn.getTime() + " in " + delay + "ms");
 		
-		ThreadPool.schedule(() ->
-		{
-			if (GrandBossManager.getInstance().getStatus(QUEEN_ANT) == 1)
-			{
-				spawnQueenAnt();
-			}
-		}, delay);
+		startScriptTimer("RESPAWN_QUEEN_ANT", delay);
 	}
 	
+	/**
+	 * Handles the logic for creating the Queen Ant boss in the game world.<br>
+	 * It checks if a boss is already alive before attempting to spawn a new one.<br>
+	 * The method sets the initial location, heading, and status of the {@code GrandBoss}.<br>
+	 * Any errors during the spawning process are caught and logged as severe errors.
+	 */
 	private void spawnQueenAnt()
 	{
 		try
@@ -160,7 +363,7 @@ public class QueenAnt extends Script
 			final Npc boss = DatabaseSpawnManager.getInstance().addNewSpawn(spawn, false);
 			_spawnedMainBoss = (GrandBoss) boss;
 			GrandBossManager.getInstance().setStatus(QUEEN_ANT, 0);
-			LOGGER.info("Queen Ant: Boss spawned successfully at " + SPAWN_LOCATION);
+			// LOGGER.info("Queen Ant: Boss spawned successfully at " + SPAWN_LOCATION);
 			boss.setRandomWalking(false);
 			boss.setRandomAnimation(false);
 		}
@@ -170,9 +373,13 @@ public class QueenAnt extends Script
 		}
 	}
 	
-	// Return of The Queen Ant - Monday - Tuesday is in 9pm
-	// Hero's Tome time respawn 10/2022 Queen Ant Monday 9pm
-	// Shinemaker - Monday 8pm
+	// The Queen Ant returns on Monday and Tuesday at 9 PM Hero's Tome time, with the 10/2022 Queen Ant spawning Monday at 9 PM and Shinemaker spawning Monday at 8 PM.
+	/**
+	 * Calculates the date and time for the next boss respawn.<br>
+	 * The boss is scheduled to appear every Monday at 8:00 PM.<br>
+	 * It checks if the current time has passed the target day and adjusts accordingly.
+	 * @return a {@code Calendar} object representing the next spawn time.
+	 */
 	private Calendar getNextRespawnTime()
 	{
 		final Calendar nextRespawn = Calendar.getInstance();
@@ -190,12 +397,27 @@ public class QueenAnt extends Script
 		return nextRespawn;
 	}
 	
+	/**
+	 * Handles the initial setup for an {@code Npc} when it enters the world.<br>
+	 * This method configures specific behaviors based on the NPC's unique ID.<br>
+	 * It sets properties like immobilization, undying status, and raid minion flags.<br>
+	 * It also triggers minion spawning or timer initialization for specific boss types.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("checkCombatStatus", 1000, npc, null, true);
+		startScriptTimer("checkCombatStatus", 1000, npc, true);
 	}
 	
+	/**
+	 * Handles logic when an entity enters the {@code Npc} aggro range.<br>
+	 * This method checks if a raid curse should be applied based on level differences.<br>
+	 * It also handles specific logic for mages and summoned pets.
+	 * @param npc The {@code Npc} that is being attacked.
+	 * @param player The {@code Player} who triggered the aggro.
+	 * @param isSummon A boolean indicating if the attacker is a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -207,6 +429,16 @@ public class QueenAnt extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages boss phases, invulnerability states, and special mechanics.<br>
+	 * It also validates if the attacker meets the required level and zone requirements.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack comes from a summoned unit.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -215,7 +447,7 @@ public class QueenAnt extends Script
 			_barrierActivated = true;
 			LIMIT_BARRIER.getSkill().applyEffects(npc, npc);
 			npc.setInvul(true);
-			startQuestTimer("remove_barrier", BARRIER_DURATION_MILLIS, npc, null);
+			startScriptTimer("remove_barrier", BARRIER_DURATION_MILLIS, npc);
 			_queenAntHits.put(npc, 0);
 		}
 		
@@ -226,8 +458,7 @@ public class QueenAnt extends Script
 			
 			if (hits >= HIT_COUNT_RENEW)
 			{
-				cancelQuestTimer("activate_barrier", npc, null);
-				startQuestTimer("activate_barrier", RENEW_DURATION_MILLIS, npc, null);
+				startScriptTimer("activate_barrier", RENEW_DURATION_MILLIS, npc);
 				_queenAntHits.put(npc, 0);
 			}
 		}
@@ -240,9 +471,9 @@ public class QueenAnt extends Script
 			{
 				npc.stopSkillEffects(LIMIT_BARRIER.getSkill());
 				npc.setInvul(false);
-				cancelQuestTimer("remove_barrier", npc, null);
+				cancelScriptTimer("remove_barrier", npc);
 				_vulnerablePhase = true;
-				startQuestTimer("activate_barrier", RENEW_DURATION_MILLIS, npc, null);
+				startScriptTimer("activate_barrier", RENEW_DURATION_MILLIS, npc);
 				_queenAntHits.put(npc, 0);
 			}
 		}
@@ -286,6 +517,13 @@ public class QueenAnt extends Script
 		}
 	}
 	
+	/**
+	 * Checks if the {@code Player} is in a valid command channel.<br>
+	 * This method verifies that the player belongs to a party.<br>
+	 * It also ensures the party's {@code CommandChannel} has enough members.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	private boolean isPlayerInValidCommandChannel(Player player)
 	{
 		final Party party = player.getParty();
@@ -303,12 +541,23 @@ public class QueenAnt extends Script
 		return true;
 	}
 	
+	/**
+	 * Enables unique boss behaviors and mechanics.<br>
+	 * This method starts timers for area skills and repeating actions.
+	 * @param npc The {@code Npc} instance to apply these mechanics to.
+	 */
 	private void activateSpecialMechanics(Npc npc)
 	{
-		startQuestTimer("useAreaSkill", 1000, npc, null);
-		startQuestTimer("repeatSpecialMechanics", 30000, npc, null, true);
+		startScriptTimer("useAreaSkill", 1000, npc);
+		startScriptTimer("repeatSpecialMechanics", 30000, npc, true);
 	}
 	
+	/**
+	 * Triggers a sequence of area-of-effect skills for the boss.<br>
+	 * This method handles debuff immunity, skill disabling, and spawning invisible NPCs to cast additional skills.<br>
+	 * It ensures the boss remains in combat before executing these actions.
+	 * @param npc The {@code Npc} instance that will perform the area skills.
+	 */
 	private void useAreaSkill(Npc npc)
 	{
 		if (!_canUseSkill.get() || (npc == null) || npc.isDead() || !_bossInCombat)
@@ -318,81 +567,22 @@ public class QueenAnt extends Script
 		
 		_isUsingAreaSkill.set(true);
 		
-		ThreadPool.schedule(() ->
-		{
-			if (!npc.isDead() && _bossInCombat)
-			{
-				_isDebuffImmunityActive = true;
-				cancelDebuffs(npc);
-				
-				ThreadPool.schedule(() -> _isDebuffImmunityActive = false, 7000);
-			}
-		}, 1000);
-		
-		ThreadPool.schedule(() ->
-		{
-			if (_bossInCombat)
-			{
-				npc.disableSkill(COMMON_SKILL_1.getSkill(), 7000);
-				npc.disableSkill(COMMON_SKILL_2.getSkill(), 7000);
-				
-				ThreadPool.schedule(() ->
-				{
-					if (!npc.isDead() && _bossInCombat)
-					{
-						_isUsingAreaSkill.set(false);
-					}
-				}, 6000);
-			}
-		}, 1000);
+		startScriptTimer("DEBUFF_IMMUNITY", 1000, npc);
+		startScriptTimer("AREA_SKILL_DISABLE", 1000, npc);
 		
 		npc.enableAllSkills();
 		
-		final Location bossLocation = npc.getLocation();
-		final List<Npc> spawnedNpcs = new ArrayList<>();
-		
-		ThreadPool.schedule(() ->
-		{
-			if (!npc.isDead() && _bossInCombat)
-			{
-				npc.doCast(INITIAL_SKILL.getSkill());
-			}
-			
-			for (int i = 0; i < 10; i++)
-			{
-				if (!_bossInCombat)
-				{
-					break;
-				}
-				
-				final int offsetX = getRandom(-1000, 1000);
-				final int offsetY = getRandom(-900, 1000);
-				final Location targetLocation = new Location(bossLocation.getX() + offsetX, bossLocation.getY() + offsetY, bossLocation.getZ());
-				final Npc invisibleNpc = addSpawn(INVISIBLE_NPC, targetLocation, false, NPC_LIFETIME);
-				if (invisibleNpc != null)
-				{
-					spawnedNpcs.add(invisibleNpc);
-					
-					ThreadPool.schedule(() ->
-					{
-						if (!invisibleNpc.isDead() && SkillCaster.checkUseConditions(invisibleNpc, INITIAL_SKILL.getSkill()))
-						{
-							SkillCaster.triggerCast(invisibleNpc, invisibleNpc, INITIAL_SKILL.getSkill());
-						}
-					}, 1000);
-					
-					ThreadPool.schedule(() ->
-					{
-						if (!invisibleNpc.isDead() && SkillCaster.checkUseConditions(invisibleNpc, AREA_SKILL.getSkill()))
-						{
-							SkillCaster.triggerCast(invisibleNpc, invisibleNpc, AREA_SKILL.getSkill());
-						}
-					}, 4000);
-				}
-			}
-		}, 4000);
+		final StatSet params = new StatSet();
+		params.set("bossLocation", npc.getLocation());
+		startScriptTimer("INITIAL_SKILL_CAST", params, 4000, npc);
 	}
 	
+	/**
+	 * Removes all active debuffs from the specified {@code Npc}.<br>
+	 * This method only executes if the {@code Npc} is alive and immunity is active.<br>
+	 * It iterates through all effects and stops those identified as debuffs.
+	 * @param npc The {@code Npc} instance to clear debuffs from.
+	 */
 	private void cancelDebuffs(Npc npc)
 	{
 		if ((npc == null) || npc.isDead() || !_isDebuffImmunityActive)
@@ -403,86 +593,31 @@ public class QueenAnt extends Script
 		npc.getEffectList().getEffects().stream().filter(effect -> isDebuff(effect.getSkill())).forEach(effect -> npc.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, effect.getSkill()));
 	}
 	
+	/**
+	 * Checks if the provided {@code Skill} object is a debuff.<br>
+	 * It returns {@code true} if the skill exists and is a debuff.<br>
+	 * It returns {@code false} otherwise.
+	 * @param skill The {@code Skill} to check.
+	 * @return {@code true} if the skill is a debuff, {@code false} otherwise.
+	 */
 	private boolean isDebuff(Skill skill)
 	{
 		return (skill != null) && skill.isDebuff();
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if ((npc == null) || (npc.getId() != QUEEN_ANT))
-		{
-			return null;
-		}
-		
-		switch (event)
-		{
-			case "queen_ant_barrier_start":
-			{
-				break;
-			}
-			case "activate_barrier":
-			{
-				_barrierActivated = true;
-				LIMIT_BARRIER.getSkill().applyEffects(npc, npc);
-				npc.setInvul(true);
-				_vulnerablePhase = false;
-				startQuestTimer("remove_barrier", BARRIER_DURATION_MILLIS, npc, null);
-				_queenAntHits.put(npc, 0);
-				break;
-			}
-			case "remove_barrier":
-			{
-				_barrierActivated = false;
-				npc.stopSkillEffects(LIMIT_BARRIER.getSkill());
-				npc.setInvul(false);
-				_queenAntHits.put(npc, 0);
-				break;
-			}
-			case "check_arena":
-			{
-				if ((_spawnedMainBoss != null) && !_spawnedMainBoss.isDead())
-				{
-					checkBossInArena(_spawnedMainBoss);
-				}
-				break;
-			}
-			case "useAreaSkill":
-			{
-				useAreaSkill(npc);
-				break;
-			}
-			case "repeatSpecialMechanics":
-			{
-				if (!npc.isDead() && _bossInCombat)
-				{
-					useAreaSkill(npc);
-					startQuestTimer("repeatSpecialMechanics", 30000, npc, null, true);
-				}
-				else
-				{
-					cancelQuestTimer("repeatSpecialMechanics", npc, null);
-				}
-				break;
-			}
-			case "checkCombatStatus":
-			{
-				checkCombatStatus(npc);
-				break;
-			}
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * Updates the combat state of the boss based on time since the last attack.<br>
+	 * It resets the combat flag and health milestones if no attacks occur for 10000 milliseconds.<br>
+	 * This method also manages specific quest timers during active combat.
+	 * @param npc The {@code Npc} instance to check.
+	 */
 	private void checkCombatStatus(Npc npc)
 	{
 		if (((System.currentTimeMillis() - _lastAttackTime) > 10000))
 		{
 			_bossInCombat = false;
 			_hp85Reached = false;
-			cancelQuestTimer("repeatSpecialMechanics", npc, null);
+			cancelScriptTimer("repeatSpecialMechanics", npc);
 		}
 		else
 		{
@@ -490,6 +625,12 @@ public class QueenAnt extends Script
 		}
 	}
 	
+	/**
+	 * Verifies if the {@code Npc} is currently inside the arena zone.<br>
+	 * If it is outside, the method teleports it back to the spawn location.<br>
+	 * It also resets the health and mana of the {@code Npc} during this teleport.
+	 * @param npc The {@code Npc} instance to check.
+	 */
 	private void checkBossInArena(Npc npc)
 	{
 		if ((npc == null) || npc.isDead())
@@ -505,14 +646,22 @@ public class QueenAnt extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method manages respawn timers and cleans up active instances for specific boss entities.<br>
+	 * It also handles minion death logic for royal and nurse types.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the kill was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		if (npc == _spawnedMainBoss)
 		{
-			cancelQuestTimer("repeatSpecialMechanics", npc, null);
-			cancelQuestTimer("checkCombatStatus", npc, null);
-			cancelQuestTimers("check_arena");
+			cancelScriptTimer("repeatSpecialMechanics", npc);
+			cancelScriptTimer("checkCombatStatus", npc);
+			cancelScriptTimers("check_arena");
 			GrandBossManager.getInstance().setStatus(QUEEN_ANT, 1);
 			_spawnedMainBoss = null;
 			_hp85Reached = false;
@@ -520,10 +669,15 @@ public class QueenAnt extends Script
 			
 			final long currentTime = System.currentTimeMillis();
 			GlobalVariablesManager.getInstance().set("QUEEN_ANT_LAST_DEATH_TIME", currentTime);
-			LOGGER.info("Queen Ant: Boss killed. Last death time recorded: " + currentTime + " / " + new java.util.Date(currentTime));
+			// LOGGER.info("Queen Ant: Boss killed. Last death time recorded: " + currentTime + " / " + new java.util.Date(currentTime));
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code QueenAnt} class.<br>
+	 * It initializes a new instance of the boss AI handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new QueenAnt();

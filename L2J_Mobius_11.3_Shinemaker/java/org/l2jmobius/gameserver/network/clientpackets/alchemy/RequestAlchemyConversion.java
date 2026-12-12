@@ -37,6 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.alchemy.ExAlchemyConversio
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles the client request to perform an alchemy conversion.<br>
+ * It processes the transformation of items based on {@code AlchemyData}.<br>
+ * This packet is sent by the player when interacting with an alchemy station.
  * @author Sdw
  */
 public class RequestAlchemyConversion extends ClientPacket
@@ -53,8 +56,8 @@ public class RequestAlchemyConversion extends ClientPacket
 		readShort();
 		_skillId = readInt();
 		_skillLevel = readInt();
-		// final int ingredientsSize = readInt();
-		// for (int i = 0; i < ingredientsSize; i++)
+		// final int ingredientSize = readInt();
+		// for (int i = 0; i < ingredientSize; i++)
 		// {
 		// _ingredients.add(new ItemHolder(readInt(), readLong()));
 		// }
@@ -197,20 +200,20 @@ public class RequestAlchemyConversion extends ClientPacket
 		// Destroy ingredients.
 		for (ItemHolder ingredient : data.getIngredients())
 		{
-			final Item item = player.getInventory().getItemByItemId(ingredient.getId());
-			player.getInventory().destroyItem(ItemProcessType.FEE, item, ingredient.getCount() * _craftTimes, player, null);
+			final Item item = inventory.getItemByItemId(ingredient.getId());
+			inventory.destroyItem(ItemProcessType.FEE, item, ingredient.getCount() * _craftTimes, player, null);
 		}
 		
 		// Add success items.
 		if (successCount > 0)
 		{
-			player.getInventory().addItem(ItemProcessType.REWARD, data.getProductionSuccess().getId(), data.getProductionSuccess().getCount() * successCount, player, null);
+			inventory.addItem(ItemProcessType.REWARD, data.getProductionSuccess().getId(), data.getProductionSuccess().getCount() * successCount, player, null);
 		}
 		
 		// Add failed items.
 		if (failureCount > 0)
 		{
-			player.getInventory().addItem(ItemProcessType.REWARD, data.getProductionFailure().getId(), data.getProductionFailure().getCount() * failureCount, player, null);
+			inventory.addItem(ItemProcessType.REWARD, data.getProductionFailure().getId(), data.getProductionFailure().getCount() * failureCount, player, null);
 		}
 		
 		// Notify to scripts.
@@ -218,7 +221,7 @@ public class RequestAlchemyConversion extends ClientPacket
 		{
 			for (ItemHolder ingredient : data.getIngredients())
 			{
-				final Item item = player.getInventory().getItemByItemId(ingredient.getId());
+				final Item item = inventory.getItemByItemId(ingredient.getId());
 				EventDispatcher.getInstance().notifyEventAsync(new OnItemCombination(player, item));
 			}
 		}

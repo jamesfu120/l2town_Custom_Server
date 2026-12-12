@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends the details of a specific crop procurement to the client.<br>
+ * It is used to display information about crops within the {@code CastleManorManager}.
  * @author l3x
  */
 public class ExShowProcureCropDetail extends ServerPacket
@@ -36,6 +38,12 @@ public class ExShowProcureCropDetail extends ServerPacket
 	private final int _cropId;
 	private final Map<Integer, CropProcure> _castleCrops = new HashMap<>();
 	
+	/**
+	 * This constructor initializes the packet with a specific crop identifier.<br>
+	 * It gathers all active crops from every castle residence.<br>
+	 * Only crops with an amount greater than {@code 0} are included in the data map.
+	 * @param cropId The unique identifier for the crop to display.
+	 */
 	public ExShowProcureCropDetail(int cropId)
 	{
 		_cropId = cropId;

@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 
 /**
- * Mount user command.
+ * Handles the {@code mount} chat command for players.<br>
+ * This allows a user to summon or dismount their current mount.
  * @author Tempy
  */
 public class Mount implements IUserCommandHandler
@@ -30,6 +31,14 @@ public class Mount implements IUserCommandHandler
 		61
 	};
 	
+	/**
+	 * Handles the execution of a specific user command.<br>
+	 * This method checks if the provided {@code id} matches the expected command ID.<br>
+	 * It then attempts to perform an action for the given {@code Player}.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @return {@code true} if the command was successfully executed, otherwise {@code false}.
+	 */
 	@Override
 	public synchronized boolean onCommand(int id, Player player)
 	{
@@ -41,6 +50,11 @@ public class Mount implements IUserCommandHandler
 		return player.mountPlayer(player.getPet());
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * This method returns the {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing all valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

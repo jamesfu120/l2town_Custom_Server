@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.creature;
 
 /**
- * Creature races enumerated.
+ * This enum defines the different types of races for creatures.<br>
+ * It is used to categorize various non-player entities within the game world.
  * @author Zealar, Mobius
  */
 public enum Race

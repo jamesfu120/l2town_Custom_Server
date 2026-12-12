@@ -42,6 +42,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * This class handles the logic for linking NPC bypasses to specific scripts.<br>
+ * It ensures that when a player interacts with an {@code Npc}, the correct script or quest is triggered.
+ */
 public class ScriptLink implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -49,6 +53,14 @@ public class ScriptLink implements IBypassHandler
 		"Script"
 	};
 	
+	/**
+	 * Handles the execution of a specific command sent by a {@code Player}.<br>
+	 * This method parses the {@code command} string to trigger quest windows or script events.
+	 * @param command The raw command string received from the player.
+	 * @param player The {@code Player} instance who initiated the command.
+	 * @param target The {@code Creature} being interacted with during the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -84,13 +96,12 @@ public class ScriptLink implements IBypassHandler
 	}
 	
 	/**
-	 * Open a choose quest window on client with all quests available of the Npc.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <li>Send a Server->Client NpcHtmlMessage containing the text of the Npc to the Player</li><br>
-	 * @param player The Player that talk with the Npc
-	 * @param npc The table containing quests of the Npc
-	 * @param quests
+	 * Displays a window for the {@code Player} to choose from multiple quests.<br>
+	 * It builds an HTML list based on the provided {@code Collection} of {@code Quest} objects.<br>
+	 * The window shows quest descriptions and their current progress states.
+	 * @param player The {@code Player} who will see the quest selection window.
+	 * @param npc The {@code Npc} that triggered the quest choice.
+	 * @param quests The collection of {@code Quest} objects to display in the list.
 	 */
 	private static void showQuestChooseWindow(Player player, Npc npc, Collection<Quest> quests)
 	{
@@ -139,17 +150,12 @@ public class ScriptLink implements IBypassHandler
 	}
 	
 	/**
-	 * Open a quest window on client with the text of the Npc.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <ul>
-	 * <li>Get the text of the quest state in the folder data/scripts/quests/questId/stateId.htm</li>
-	 * <li>Send a Server->Client NpcHtmlMessage containing the text of the Npc to the Player</li>
-	 * <li>Send a Server->Client ActionFailed to the Player in order to avoid that the client wait another packet</li>
-	 * </ul>
-	 * @param player the Player that talk with the {@code npc}
-	 * @param npc the Npc that chats with the {@code player}
-	 * @param questId the Id of the quest to display the message
+	 * Displays a specific quest window for a {@code Player} when interacting with an {@code Npc}.<br>
+	 * This method checks the player's inventory weight and active quest count before showing content.<br>
+	 * If the quest is not found, it displays a default "no quests" message.
+	 * @param player The {@code Player} who will view the quest window.
+	 * @param npc The {@code Npc} that triggered the interaction.
+	 * @param questId The unique identifier of the quest to display.
 	 */
 	public static void showQuestWindow(Player player, Npc npc, String questId)
 	{
@@ -161,13 +167,14 @@ public class ScriptLink implements IBypassHandler
 		final QuestState qs = player.getQuestState(questId);
 		if (q != null)
 		{
-			if (((q.getId() >= 1) && (q.getId() < 20000)) && ((player.getWeightPenalty() >= 3) || !player.isInventoryUnder90(true)))
+			final int qId = q.getId();
+			if (((qId >= 1) && (qId < 20000)) && ((player.getWeightPenalty() >= 3) || !player.isInventoryUnder90(true)))
 			{
 				player.sendPacket(SystemMessageId.PROGRESS_IN_A_QUEST_IS_POSSIBLE_ONLY_WHEN_YOUR_INVENTORY_S_WEIGHT_AND_VOLUME_ARE_LESS_THAN_80_PERCENT_OF_CAPACITY);
 				return;
 			}
 			
-			if ((qs == null) && (q.getId() >= 1) && (q.getId() < 20000) && (player.getAllActiveQuests().size() > 25))
+			if ((qs == null) && (qId >= 1) && (qId < 20000) && (player.getAllActiveQuests().size() > 25))
 			{
 				final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 				html.setFile(player, "data/html/fullquest.html");
@@ -193,9 +200,12 @@ public class ScriptLink implements IBypassHandler
 	}
 	
 	/**
-	 * @param player
-	 * @param npcId The Identifier of the NPC
-	 * @return a table containing all QuestState from the table _quests in which the Player must talk to the NPC.
+	 * Retrieves the quest states for a specific NPC that a player can talk to.<br>
+	 * This method checks the {@code NpcTemplate} for relevant listeners.<br>
+	 * It returns a list of active {@code QuestState} objects for those quests.
+	 * @param player The {@code Player} who is interacting with the NPC.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return A {@code List} of {@code QuestState} objects to be updated.
 	 */
 	private static List<QuestState> getQuestsForTalk(Player player, int npcId)
 	{
@@ -229,9 +239,11 @@ public class ScriptLink implements IBypassHandler
 	}
 	
 	/**
-	 * Collect awaiting quests/start points and display a QuestChooseWindow (if several available) or QuestWindow.
-	 * @param player the Player that talk with the {@code npc}.
-	 * @param npc the Npc that chats with the {@code player}.
+	 * Displays the quest window for a specific player and NPC.<br>
+	 * This method checks which quests are available for the {@code Player}.<br>
+	 * It handles showing a single quest, multiple choices, or an empty window.
+	 * @param player The {@code Player} who will see the quest window.
+	 * @param npc The {@code Npc} that triggered the quest interaction.
 	 */
 	public static void showQuestWindow(Player player, Npc npc)
 	{
@@ -246,7 +258,8 @@ public class ScriptLink implements IBypassHandler
 				continue;
 			}
 			
-			if ((quest.getId() > 0) && (quest.getId() < 20000))
+			final int questId = quest.getId();
+			if ((questId > 0) && (questId < 20000))
 			{
 				options.add(quest);
 				if (quest.canStartQuest(player))
@@ -261,7 +274,8 @@ public class ScriptLink implements IBypassHandler
 			if (listener.getOwner() instanceof Quest)
 			{
 				final Quest quest = (Quest) listener.getOwner();
-				if ((quest.getId() > 0) && (quest.getId() < 20000))
+				final int questId = quest.getId();
+				if ((questId > 0) && (questId < 20000))
 				{
 					options.add(quest);
 					if (quest.canStartQuest(player))
@@ -290,6 +304,11 @@ public class ScriptLink implements IBypassHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * These commands are used to trigger specific actions.
+	 * @return an array of {@code String} containing all available commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

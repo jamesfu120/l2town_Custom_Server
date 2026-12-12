@@ -67,6 +67,11 @@ public class Q00017_LightAndDarkness extends Quest
 		{
 			case "31517-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, BLOOD_OF_SAINT, 4);
 			}

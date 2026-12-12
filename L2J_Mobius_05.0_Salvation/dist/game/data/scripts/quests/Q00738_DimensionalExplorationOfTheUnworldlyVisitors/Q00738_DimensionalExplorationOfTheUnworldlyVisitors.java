@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10571_StrategicReconciliation.Q10571_StrategicReconciliation;
@@ -98,6 +98,11 @@ public class Q00738_DimensionalExplorationOfTheUnworldlyVisitors extends Quest
 			}
 			case "34360-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -109,7 +114,7 @@ public class Q00738_DimensionalExplorationOfTheUnworldlyVisitors extends Quest
 					giveItems(player, DIMENSIONAL_EXPLORATION_REPORT, 1);
 					addExpAndSp(player, 5_379_299_640L, 5_379_210);
 					addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 100);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				break;
@@ -131,7 +136,7 @@ public class Q00738_DimensionalExplorationOfTheUnworldlyVisitors extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 					break;
 				}
 				
@@ -140,7 +145,7 @@ public class Q00738_DimensionalExplorationOfTheUnworldlyVisitors extends Quest
 			}
 			case State.CREATED:
 			{
-				if (getQuestItemsCount(player, DIMENSIONAL_EXPLORATION_REPORT) == 10)
+				if (getQuestItemsCount(player, DIMENSIONAL_EXPLORATION_REPORT) >= 10)
 				{
 					htmltext = "34360-08.html";
 					break;

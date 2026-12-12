@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutCommissionResultForVariationMake;
 
 /**
- * Format:(ch) dddd
+ * Handles the client request to confirm the creation of a Gem Stone.<br>
+ * This packet is used during the refinement process to finalize the item generation.
  * @author -Wooden-
  */
 public class RequestConfirmGemStone extends AbstractRefinePacket

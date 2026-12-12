@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
+ * This class handles the request to send a package from one player to another.<br>
+ * It validates the action and processes the transfer of items between {@code ItemContainer} objects.
  * @author -Wooden-, UnAfraid, mrTJO
  */
 public class RequestPackageSend extends ClientPacket
@@ -83,7 +85,7 @@ public class RequestPackageSend extends ClientPacket
 		}
 		
 		final Npc manager = player.getLastFolkNPC();
-		if (((manager == null) || !player.isInsideRadius2D(manager, Npc.INTERACTION_DISTANCE)))
+		if (((manager == null) || !player.isInsideRadius3D(manager, Npc.INTERACTION_DISTANCE)))
 		{
 			return;
 		}

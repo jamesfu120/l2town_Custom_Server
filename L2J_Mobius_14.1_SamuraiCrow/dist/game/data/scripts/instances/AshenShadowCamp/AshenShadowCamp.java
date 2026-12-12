@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Manages the logic and progression for the {@code AshenShadowCamp} instance.<br>
+ * This class handles NPC interactions, rewards, and script events within this specific zone.
  * @author Mobius, Liamxroy, Tanatos
  */
 public class AshenShadowCamp extends InstanceScript
@@ -245,6 +247,11 @@ public class AshenShadowCamp extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 319;
 	
+	/**
+	 * Initializes the {@code AshenShadowCamp} instance script.<br>
+	 * This constructor sets up the starting NPCs and spawn IDs.<br>
+	 * It also defines which monsters trigger specific kill events.
+	 */
 	public AshenShadowCamp()
 	{
 		super(TEMPLATE_ID);
@@ -273,6 +280,14 @@ public class AshenShadowCamp extends InstanceScript
 		addKillId(RAIDBOSSES_120);
 	}
 	
+	/**
+	 * Handles various events for the Ashen Shadow Camp instance.<br>
+	 * It manages party entry requirements, difficulty selection, and wave spawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return A {@code String} representing the event result or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -326,47 +341,7 @@ public class AshenShadowCamp extends InstanceScript
 				
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("check_status", 10000, null, player);
-				}
-				break;
-			}
-			case "benusta_texts":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				final int benustaText = world.getParameters().getInt("BENUSTA_TEXT", 0);
-				if (world.getAliveNpcCount(INNER_BENUSTA) > 0)
-				{
-					switch (benustaText)
-					{
-						case 0:
-						{
-							showOnScreenMsg(world, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL);
-							startQuestTimer("benusta_texts", 4000, null, player);
-							world.getParameters().set("BENUSTA_TEXT", 1);
-							break;
-						}
-						case 1:
-						{
-							showOnScreenMsg(world, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY);
-							startQuestTimer("benusta_texts", 4000, null, player);
-							world.getParameters().set("BENUSTA_TEXT", 2);
-							break;
-						}
-						case 2:
-						{
-							showOnScreenMsg(world, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY);
-							world.getParameters().set("BENUSTA_TEXT", 0);
-							break;
-						}
-					}
+					startScriptTimer("check_status", 10000, player);
 				}
 				break;
 			}
@@ -437,12 +412,69 @@ public class AshenShadowCamp extends InstanceScript
 				world.ejectPlayer(player);
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Ashen Shadow Camp instance.<br>
+	 * It drives the Benusta texts and the status checks of the instance.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "benusta_texts":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				final int benustaText = world.getParameters().getInt("BENUSTA_TEXT", 0);
+				if (world.getAliveNpcCount(INNER_BENUSTA) > 0)
+				{
+					switch (benustaText)
+					{
+						case 0:
+						{
+							showOnScreenMsg(world, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL);
+							startScriptTimer("benusta_texts", 4000, player);
+							world.getParameters().set("BENUSTA_TEXT", 1);
+							break;
+						}
+						case 1:
+						{
+							showOnScreenMsg(world, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY);
+							startScriptTimer("benusta_texts", 4000, player);
+							world.getParameters().set("BENUSTA_TEXT", 2);
+							break;
+						}
+						case 2:
+						{
+							showOnScreenMsg(world, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY);
+							world.getParameters().set("BENUSTA_TEXT", 0);
+							break;
+						}
+					}
+				}
+				break;
+			}
 			case "check_status":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				final String instanceLv = world.getParameters().getString("INSTANCE_LEVEL", null);
@@ -455,8 +487,8 @@ public class AshenShadowCamp extends InstanceScript
 							world.spawnGroup("BENUSTA");
 						}
 						
-						startQuestTimer("benusta_texts", 5000, null, player);
-						startQuestTimer("check_status", 5000, null, player);
+						startScriptTimer("benusta_texts", 5000, player);
+						startScriptTimer("check_status", 5000, player);
 						break;
 					}
 					case 1:
@@ -493,17 +525,24 @@ public class AshenShadowCamp extends InstanceScript
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the dialogue logic when a player talks to an {@code Npc} for the first time.<br>
+	 * It determines which HTML file to display based on the NPC ID and player status.<br>
+	 * The method checks if the player is in a party or has GM privileges.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display, or {@code null} if no dialogue is found.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance world = player.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			if (npc.getId() == INNER_BENUSTA)
+			final int npcId = npc.getId();
+			if (npcId == INNER_BENUSTA)
 			{
 				if (player.isInParty())
 				{
@@ -520,7 +559,7 @@ public class AshenShadowCamp extends InstanceScript
 					return "34651.html";
 				}
 			}
-			else if (npc.getId() == EKZITA)
+			else if (npcId == EKZITA)
 			{
 				return "34573.html";
 			}
@@ -529,18 +568,27 @@ public class AshenShadowCamp extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method handles logic triggered when an {@code Npc} is killed.<br>
+	 * It manages wave progression, boss spawning, and reward distribution based on the instance level.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			final Party party = world.getFirstPlayer().getParty();
+			final Player firstPlayer = world.getFirstPlayer();
+			final Party party = firstPlayer != null ? firstPlayer.getParty() : null;
 			final Player randomPlayer = party != null ? party.getRandomPlayer() : null;
 			final String instanceLv = world.getParameters().getString("INSTANCE_LEVEL", null);
 			
 			// Handle Signalman kills - prevent multiple spawns by checking and setting flags.
-			if ((npc.getId() == SIGNALMAN_105) || (npc.getId() == SIGNALMAN_110) || (npc.getId() == SIGNALMAN_115) || (npc.getId() == SIGNALMAN_120))
+			final int npcId = npc.getId();
+			if ((npcId == SIGNALMAN_105) || (npcId == SIGNALMAN_110) || (npcId == SIGNALMAN_115) || (npcId == SIGNALMAN_120))
 			{
 				// Check if we're in wave 1 (status 2) and haven't spawned commander yet.
 				if (world.isStatus(2) && !world.getParameters().getBoolean("COMMANDER_SPAWNED", false))
@@ -603,7 +651,7 @@ public class AshenShadowCamp extends InstanceScript
 				}
 			}
 			// Handle Commander kills - spawn wave 2.
-			else if ((ArrayUtil.contains(COMMANDERS_105, npc.getId())) || (ArrayUtil.contains(COMMANDERS_110, npc.getId())) || (ArrayUtil.contains(COMMANDERS_115, npc.getId())) || (ArrayUtil.contains(COMMANDERS_120, npc.getId())))
+			else if ((ArrayUtil.contains(COMMANDERS_105, npcId)) || (ArrayUtil.contains(COMMANDERS_110, npcId)) || (ArrayUtil.contains(COMMANDERS_115, npcId)) || (ArrayUtil.contains(COMMANDERS_120, npcId)))
 			{
 				world.setStatus(4);
 				switch (instanceLv)
@@ -631,7 +679,7 @@ public class AshenShadowCamp extends InstanceScript
 				}
 			}
 			// Handle Raidboss kills - finish instance.
-			else if ((ArrayUtil.contains(RAIDBOSSES_105, npc.getId())) || (ArrayUtil.contains(RAIDBOSSES_110, npc.getId())) || (ArrayUtil.contains(RAIDBOSSES_115, npc.getId())) || (ArrayUtil.contains(RAIDBOSSES_120, npc.getId())))
+			else if ((ArrayUtil.contains(RAIDBOSSES_105, npcId)) || (ArrayUtil.contains(RAIDBOSSES_110, npcId)) || (ArrayUtil.contains(RAIDBOSSES_115, npcId)) || (ArrayUtil.contains(RAIDBOSSES_120, npcId)))
 			{
 				switch (instanceLv)
 				{
@@ -720,18 +768,35 @@ public class AshenShadowCamp extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It sets the initial party member count in the instance parameters.<br>
+	 * If the {@code player} is not in a party, it defaults to 1.
+	 * @param instance The {@code Instance} being created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
 		instance.getParameters().set("INITIAL_PARTY_MEMBERS", player.getParty() != null ? player.getParty().getMemberCount() : 1);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables the random walking behavior for the spawned {@code Npc}.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRandomWalking(false);
 	}
 	
+	/**
+	 * This is the entry point for the {@code AshenShadowCamp} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AshenShadowCamp();

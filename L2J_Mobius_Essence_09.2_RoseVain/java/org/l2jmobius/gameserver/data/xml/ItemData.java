@@ -41,11 +41,13 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.entity.item.holders.ItemSkillHolder;
 import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
+import org.l2jmobius.gameserver.entity.item.type.ItemType;
 import org.l2jmobius.gameserver.mechanics.skill.AmmunitionSkillList;
 import org.l2jmobius.gameserver.util.DocumentItem;
 
 /**
- * This class serves as a container for all item templates in the game.
+ * This class serves as a container for all item templates in the game.<br>
+ * It manages the collection of {@code ItemTemplate} objects loaded from XML data.
  */
 public class ItemData
 {
@@ -57,6 +59,11 @@ public class ItemData
 	private final Map<Integer, Weapon> _weapons = new HashMap<>();
 	private final List<File> _itemFiles = new ArrayList<>();
 	
+	/**
+	 * Initializes the {@code ItemData} instance.<br>
+	 * This constructor loads all item templates from the default and custom directories.<br>
+	 * It triggers the internal {@code load()} process to populate the data maps.
+	 */
 	protected ItemData()
 	{
 		processDirectory("data/stats/items", _itemFiles);
@@ -68,6 +75,13 @@ public class ItemData
 		load();
 	}
 	
+	/**
+	 * Scans a specific directory for XML files.<br>
+	 * Adds valid files to the provided list.<br>
+	 * Logs a warning if the directory is missing.
+	 * @param dirName The name of the directory to scan.
+	 * @param list The list where found {@code File} objects will be added.
+	 */
 	private void processDirectory(String dirName, List<File> list)
 	{
 		final File dir = new File(ServerConfig.DATAPACK_ROOT, dirName);
@@ -90,6 +104,12 @@ public class ItemData
 		}
 	}
 	
+	/**
+	 * Loads all item templates from the files listed in {@code _itemFiles}.<br>
+	 * It clears existing collections and parses data into categories.<br>
+	 * The method supports multithreaded loading based on {@code ThreadConfig.THREADS_FOR_LOADING}.<br>
+	 * Finally, it populates a fast lookup array using the highest item ID found.
+	 */
 	private void load()
 	{
 		final Collection<ItemTemplate> items = ConcurrentHashMap.newKeySet();
@@ -137,16 +157,18 @@ public class ItemData
 		// Process each loaded item and organize them into their respective collections.
 		for (ItemTemplate item : items)
 		{
-			if (highestId < item.getId())
+			final Integer itemId = item.getId();
+			if (highestId < itemId)
 			{
-				highestId = item.getId();
+				highestId = itemId;
 			}
 			
 			if (item instanceof EtcItem)
 			{
-				_etcItems.put(item.getId(), (EtcItem) item);
+				_etcItems.put(itemId, (EtcItem) item);
 				
-				if ((item.getItemType() == EtcItemType.ARROW) || (item.getItemType() == EtcItemType.BOLT) || (item.getItemType() == EtcItemType.ELEMENTAL_ORB))
+				final ItemType itemType = item.getItemType();
+				if ((itemType == EtcItemType.ARROW) || (itemType == EtcItemType.BOLT) || (itemType == EtcItemType.ELEMENTAL_ORB))
 				{
 					final List<ItemSkillHolder> skills = item.getAllSkills();
 					if (skills != null)
@@ -157,16 +179,17 @@ public class ItemData
 			}
 			else if (item instanceof Armor)
 			{
-				_armors.put(item.getId(), (Armor) item);
+				_armors.put(itemId, (Armor) item);
 			}
 			else
 			{
-				_weapons.put(item.getId(), (Weapon) item);
+				_weapons.put(itemId, (Weapon) item);
 			}
 		}
 		
 		// Log the highest item ID and create a fast lookup array based on this value.
-		LOGGER.info(getClass().getSimpleName() + ": Highest item id used: " + highestId);
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Highest item id used: " + highestId);
 		_allTemplates = new ItemTemplate[highestId + 1];
 		
 		// Populate the fast lookup table with items from each category.
@@ -185,12 +208,20 @@ public class ItemData
 			_allTemplates[item.getId()] = item;
 		}
 		
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _etcItems.size() + " etc items.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _armors.size() + " armor items.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _weapons.size() + " weapon items.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + (_etcItems.size() + _armors.size() + _weapons.size()) + " items in total.");
+		final int etcSize = _etcItems.size();
+		final int armorSize = _armors.size();
+		final int weaponSize = _weapons.size();
+		LOGGER.info(simpleName + ": Loaded " + etcSize + " etc items.");
+		LOGGER.info(simpleName + ": Loaded " + armorSize + " armor items.");
+		LOGGER.info(simpleName + ": Loaded " + weaponSize + " weapon items.");
+		LOGGER.info(simpleName + ": Loaded " + (etcSize + armorSize + weaponSize) + " items in total.");
 	}
 	
+	/**
+	 * Reloads the item data from the configuration files.<br>
+	 * This method calls {@code load()} to refresh all templates.<br>
+	 * It also refreshes the {@code EnchantItemHPBonusData} instance.
+	 */
 	public void reload()
 	{
 		load();
@@ -198,9 +229,11 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns the item template corresponding to the specified item ID.
-	 * @param id the ID of the item to retrieve
-	 * @return the {@link ItemTemplate} associated with the specified ID, or {@code null} if the ID is out of bounds
+	 * Retrieves an {@code ItemTemplate} based on its unique identifier.<br>
+	 * This method checks if the provided {@code id} is within the valid range of the internal array.<br>
+	 * It returns {@code null} if the ID is out of bounds.
+	 * @param id The unique integer ID of the item template to retrieve.
+	 * @return The corresponding {@code ItemTemplate} object, or {@code null} if not found.
 	 */
 	public ItemTemplate getTemplate(int id)
 	{
@@ -213,8 +246,9 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns a set of all armor item IDs available in the collection.
-	 * @return a {@link Set} of integers representing the IDs of all armors
+	 * Retrieves all unique IDs for armor items.<br>
+	 * This method returns the keys from the internal armor map.
+	 * @return a {@code Set<Integer>} containing every armor ID.
 	 */
 	public Set<Integer> getAllArmorsId()
 	{
@@ -222,8 +256,9 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns a collection of all armor items.
-	 * @return a {@link Collection} of {@link Armor} objects representing all loaded armor items
+	 * Retrieves all armor items from the data container.<br>
+	 * This method returns a collection of {@code Armor} objects.
+	 * @return A {@code Collection} containing all loaded {@code Armor} instances.
 	 */
 	public Collection<Armor> getAllArmors()
 	{
@@ -231,8 +266,9 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns a set of all weapon item IDs available in the collection.
-	 * @return a {@link Set} of integers representing the IDs of all weapons
+	 * Retrieves all unique IDs for weapons.<br>
+	 * This method returns the keys from the internal weapon map.
+	 * @return A {@code Set<Integer>} containing every weapon ID.
 	 */
 	public Set<Integer> getAllWeaponsId()
 	{
@@ -240,8 +276,9 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns a collection of all weapon items.
-	 * @return a {@link Collection} of {@link Weapon} objects representing all loaded weapon items
+	 * Retrieves all weapon templates from the data. <br>
+	 * This method returns a collection of {@code Weapon} objects.
+	 * @return A {@code Collection} containing all loaded {@code Weapon} items.
 	 */
 	public Collection<Weapon> getAllWeapons()
 	{
@@ -249,8 +286,9 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns a set of all miscellaneous item IDs (non-armor, non-weapon items) available in the collection.
-	 * @return a {@link Set} of integers representing the IDs of all miscellaneous items
+	 * Retrieves all unique IDs for items categorized as {@code EtcItem}.<br>
+	 * This method returns the keys from the internal collection of miscellaneous items.
+	 * @return A {@code Set} containing all {@code Integer} IDs for {@code EtcItem} objects.
 	 */
 	public Set<Integer> getAllEtcItemsId()
 	{
@@ -258,8 +296,9 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns a collection of all miscellaneous items (non-armor, non-weapon items).
-	 * @return a {@link Collection} of {@link EtcItem} objects representing all loaded miscellaneous items
+	 * Retrieves all items categorized as {@code EtcItem}.<br>
+	 * This method returns the values stored in the internal map.
+	 * @return A {@code Collection} of all {@code EtcItem} objects.
 	 */
 	public Collection<EtcItem> getAllEtcItems()
 	{
@@ -267,8 +306,9 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns an array of all item templates, indexed by item ID for fast lookup.
-	 * @return an array of {@link ItemTemplate} objects, where the index corresponds to the item ID
+	 * Retrieves all loaded item templates.<br>
+	 * This method returns the internal array of {@code ItemTemplate} objects.
+	 * @return an array containing every {@code ItemTemplate} in the game.
 	 */
 	public ItemTemplate[] getAllItems()
 	{
@@ -276,14 +316,20 @@ public class ItemData
 	}
 	
 	/**
-	 * Returns the size of the item template array.
-	 * @return the length of the {@link ItemTemplate} array, representing the maximum item ID + 1
+	 * Returns the total number of items in the template array.<br>
+	 * This value corresponds to the length of {@code _allTemplates}.
+	 * @return The size of the item template array as an {@code int}.
 	 */
 	public int getArraySize()
 	{
 		return _allTemplates.length;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ItemData}.<br>
+	 * This method provides global access to the item data container.
+	 * @return The single instance of {@code ItemData}.
+	 */
 	public static ItemData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

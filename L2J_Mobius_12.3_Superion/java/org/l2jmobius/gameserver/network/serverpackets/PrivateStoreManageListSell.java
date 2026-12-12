@@ -27,8 +27,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
+import org.l2jmobius.gameserver.network.holders.TradeList;
 
 /**
+ * This packet handles the management of items listed for sale in a private store.<br>
+ * It is used to update or synchronize the list of sellable items with the client.
  * @author Mobius
  */
 public class PrivateStoreManageListSell extends AbstractItemPacket
@@ -40,6 +43,14 @@ public class PrivateStoreManageListSell extends AbstractItemPacket
 	private final Collection<TradeItem> _itemList;
 	private final Collection<TradeItem> _sellList;
 	
+	/**
+	 * This method initializes a packet to manage the sell list in a private store.<br>
+	 * It updates the items available for sale based on the {@code Player} inventory.<br>
+	 * The packet includes information about the current adena and item collection.
+	 * @param sendType The type of message being sent to the client.
+	 * @param player The {@code Player} object who owns the private store.
+	 * @param isPackageSale A boolean indicating if the sale is a package sale.
+	 */
 	public PrivateStoreManageListSell(int sendType, Player player, boolean isPackageSale)
 	{
 		_sendType = sendType;
@@ -47,8 +58,9 @@ public class PrivateStoreManageListSell extends AbstractItemPacket
 		_playerAdena = player.getAdena();
 		player.getSellList().updateItems();
 		_packageSale = isPackageSale;
-		_itemList = player.getInventory().getAvailableItems(player.getSellList());
-		_sellList = player.getSellList().getItems();
+		final TradeList sellList = player.getSellList();
+		_itemList = player.getInventory().getAvailableItems(sellList);
+		_sellList = sellList.getItems();
 	}
 	
 	@Override
@@ -58,8 +70,9 @@ public class PrivateStoreManageListSell extends AbstractItemPacket
 		buffer.writeByte(_sendType);
 		if (_sendType == 2)
 		{
-			buffer.writeInt(_itemList.size());
-			buffer.writeInt(_itemList.size());
+			final int itemListSize = _itemList.size();
+			buffer.writeInt(itemListSize);
+			buffer.writeInt(itemListSize);
 			for (TradeItem item : _itemList)
 			{
 				writeItem(item, buffer);

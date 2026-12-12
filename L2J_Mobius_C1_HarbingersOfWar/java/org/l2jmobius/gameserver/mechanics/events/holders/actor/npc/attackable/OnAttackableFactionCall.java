@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a faction call is made on an attackable NPC.<br>
+ * It holds the necessary data for processing interactions between factions and targetable entities.
  * @author UnAfraid
  */
 public class OnAttackableFactionCall implements IBaseEvent
@@ -31,6 +33,14 @@ public class OnAttackableFactionCall implements IBaseEvent
 	private final Player _attacker;
 	private final boolean _isSummon;
 	
+	/**
+	 * Creates a new {@code OnAttackableFactionCall} event.<br>
+	 * This constructor initializes the data for an attack between factions.
+	 * @param npc The target {@code Npc} being attacked.
+	 * @param caller The {@code Npc} that initiated the call.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param isSummon Whether the action was triggered by a summon.
+	 */
 	public OnAttackableFactionCall(Npc npc, Npc caller, Player attacker, boolean isSummon)
 	{
 		_npc = npc;
@@ -39,26 +49,52 @@ public class OnAttackableFactionCall implements IBaseEvent
 		_isSummon = isSummon;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.<br>
+	 * This method returns the target {@code Npc} object.
+	 * @return the {@code Npc} instance.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} that initiated this event.<br>
+	 * This method returns the caller associated with the attackable faction call.
+	 * @return The {@code Npc} who called the event.
+	 */
 	public Npc getCaller()
 	{
 		return _caller;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who initiated the attack.<br>
+	 * This method returns the attacker associated with this event.
+	 * @return the {@code Player} who performed the attack
+	 */
 	public Player getAttacker()
 	{
 		return _attacker;
 	}
 	
+	/**
+	 * Checks if the event was triggered by a summon.<br>
+	 * Returns {@code true} if it is a summon.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The sumon status of the event.
+	 */
 	public boolean isSummon()
 	{
 		return _isSummon;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return The {@code EventType} associated with this call.
+	 */
 	@Override
 	public EventType getType()
 	{

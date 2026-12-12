@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 /**
+ * This class holds data related to cross-server events for a player.<br>
+ * It stores specific state information required to manage participation in these events.
  * @author Smoto
  */
 public class CrossEventHolder
@@ -29,6 +31,13 @@ public class CrossEventHolder
 	private int _horizontal;
 	private int _vertical;
 	
+	/**
+	 * Creates a new instance of {@code CrossEventHolder}.<br>
+	 * This constructor initializes the position data for an event.
+	 * @param cellId The unique identifier for the cell.
+	 * @param horizontal The horizontal coordinate value.
+	 * @param vertical The vertical coordinate value.
+	 */
 	public CrossEventHolder(int cellId, int horizontal, int vertical)
 	{
 		_cellId = cellId;
@@ -36,6 +45,12 @@ public class CrossEventHolder
 		_horizontal = horizontal;
 	}
 	
+	/**
+	 * Creates a new {@code CrossEventHolder} instance.<br>
+	 * This constructor initializes the internal coordinates based on the provided cell ID.<br>
+	 * The valid range for the input is from {@code 0} to {@code 15}.
+	 * @param cellId The unique identifier for the cell.
+	 */
 	public CrossEventHolder(int cellId)
 	{
 		_cellId = cellId;
@@ -140,16 +155,31 @@ public class CrossEventHolder
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this cell.<br>
+	 * This value is assigned when the {@code CrossEventHolder} is created.
+	 * @return The integer ID of the cell.
+	 */
 	public int cellId()
 	{
 		return _cellId;
 	}
 	
+	/**
+	 * Retrieves the vertical coordinate of the cross event.<br>
+	 * This value represents the position on the vertical axis.
+	 * @return The {@code int} value of the vertical coordinate.
+	 */
 	public int getVertical()
 	{
 		return _vertical;
 	}
 	
+	/**
+	 * Retrieves the horizontal position of the cross event.<br>
+	 * This value is stored in the {@code _horizontal} field.
+	 * @return The current horizontal coordinate as an {@code int}.
+	 */
 	public int getHorizontal()
 	{
 		return _horizontal;

@@ -24,20 +24,16 @@ import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
-import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
-import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
-import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
  * Seize Your Destiny (10338)
- * @author Sdw, Mobius
+ * @author Sdw, Mobius, Trevor The Third
  */
 public class Q10338_SeizeYourDestiny extends Quest
 {
@@ -45,20 +41,20 @@ public class Q10338_SeizeYourDestiny extends Quest
 	private static final int CELLPHINE = 33477;
 	private static final int HADEL = 33344;
 	private static final int HERMUNCUS = 33340;
-	
-	// Monsters
 	private static final int HARNAKS_WRAITH = 27445;
 	
 	// Items
-	private static final ItemHolder SCROLL_OF_AFTERLIFE = new ItemHolder(17600, 1);
-	private static final ItemHolder STEEL_DOOR_GUILD_COIN = new ItemHolder(37045, 400);
+	private static final int SCROLL_OF_AFTERLIFE = 17600;
 	
 	// Locations
 	private static final Location RELIQUARY_OF_THE_GIANT = new Location(-114962, 226564, -2864);
 	
 	// Misc
 	private static final String STARTED_CLASS_VAR = "STARTED_CLASS";
-	private static final int MIN_LV = 85;
+	private static final int MIN_LEVEL = 85;
+	
+	// Rewards
+	private static final int SCROLL_REWARD = 1;
 	
 	public Q10338_SeizeYourDestiny()
 	{
@@ -66,10 +62,8 @@ public class Q10338_SeizeYourDestiny extends Quest
 		addStartNpc(CELLPHINE);
 		addTalkId(CELLPHINE, HADEL, HERMUNCUS);
 		addKillId(HARNAKS_WRAITH);
-		addCondNotRace(Race.ERTHEIA, "33477-08.html");
-		addCondNotClassId(PlayerClass.JUDICATOR, "");
-		addCondIsNotSubClassActive("");
-		addCondMinLevel(MIN_LV, "33477-07.html");
+		addCondIsNotSubClassActive("33477-07.html");
+		addCondMinLevel(MIN_LEVEL, "33477-07.html");
 		addCondInCategory(CategoryType.FOURTH_CLASS_GROUP, "33477-07.html");
 	}
 	
@@ -99,11 +93,16 @@ public class Q10338_SeizeYourDestiny extends Quest
 			}
 			case "33477-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 85))
+				{
+					break;
+				}
+				
 				if (!player.isInCategory(CategoryType.SIXTH_CLASS_GROUP))
 				{
-					qs.setSimulated(false);
-					qs.setState(State.CREATED);
 					qs.startQuest();
+					qs.setCond(2); // arrow hack
+					qs.setCond(1);
 					qs.set(STARTED_CLASS_VAR, player.getActiveClass());
 					htmltext = event;
 				}
@@ -123,9 +122,8 @@ public class Q10338_SeizeYourDestiny extends Quest
 				if (qs.isCond(3))
 				{
 					showOnScreenMsg(player, NpcStringId.YOU_MAY_USE_SCROLL_OF_AFTERLIFE_FROM_HERMUNCUS_TO_AWAKEN, ExShowScreenMessage.TOP_CENTER, 10000);
-					giveItems(player, SCROLL_OF_AFTERLIFE);
-					rewardItems(player, STEEL_DOOR_GUILD_COIN);
-					qs.exitQuest(true, true);
+					giveItems(player, SCROLL_OF_AFTERLIFE, SCROLL_REWARD);
+					qs.exitQuest(false, true);
 					htmltext = event;
 				}
 				break;
@@ -148,86 +146,94 @@ public class Q10338_SeizeYourDestiny extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		switch (qs.getState())
 		{
-			case CELLPHINE:
+			case State.CREATED:
 			{
-				if (qs.isStarted())
+				if (npc.getId() == CELLPHINE)
 				{
-					htmltext = "33477-06.html";
+					htmltext = "33477-01.htm";
+					break;
 				}
-				else if (player.isInCategory(CategoryType.SIXTH_CLASS_GROUP) || hasQuestItems(player, SCROLL_OF_AFTERLIFE.getId()))
-				{
-					htmltext = "33477-05.html";
-				}
-				else if (player.getLevel() > 84)
-				{
-					// htmltext = "33477-01.htm";
-					player.sendPacket(new NpcHtmlMessage(npc.getObjectId(), getHtm(player, "33477-01.htm")));
-					htmltext = null;
-				}
-				else
-				{
-					htmltext = "33477-07.html";
-				}
-				break;
 			}
-			case HADEL:
+			case State.STARTED:
 			{
-				if (player.isInCategory(CategoryType.SIXTH_CLASS_GROUP) || hasQuestItems(player, SCROLL_OF_AFTERLIFE.getId()))
+				switch (npc.getId())
 				{
-					htmltext = "33344-07.html";
-				}
-				else if (player.getLevel() < 85)
-				{
-					htmltext = "33344-06.html";
-				}
-				else if ((qs.getInt(STARTED_CLASS_VAR) != player.getActiveClass()) || (player.isSubClassActive() && !player.isDualClassActive()))
-				{
-					htmltext = "33344-09.html";
-				}
-				else
-				{
-					switch (qs.getCond())
+					case CELLPHINE:
 					{
-						case 1:
 						{
-							htmltext = "33344-01.html";
+							htmltext = "33477-06.html";
 							break;
 						}
-						case 2:
-						{
-							htmltext = "33344-08.html";
-							break;
-						}
-						case 3:
+					}
+					case HADEL:
+					{
+						if (player.isInCategory(CategoryType.SIXTH_CLASS_GROUP) || hasQuestItems(player, SCROLL_OF_AFTERLIFE))
 						{
 							htmltext = "33344-07.html";
-							break;
 						}
+						else if (player.getLevel() < 85)
+						{
+							htmltext = "33344-06.html";
+						}
+						else if ((qs.getInt(STARTED_CLASS_VAR) != player.getActiveClass()) || (player.isSubClassActive() && !player.isDualClassActive()))
+						{
+							htmltext = "33344-09.html";
+						}
+						else
+						{
+							switch (qs.getCond())
+							{
+								case 1:
+								{
+									htmltext = "33344-01.html";
+									break;
+								}
+								case 2:
+								{
+									htmltext = "33344-08.html";
+									break;
+								}
+								case 3:
+								{
+									htmltext = "33344-07.html";
+									break;
+								}
+							}
+						}
+						break;
+					}
+					case HERMUNCUS:
+					{
+						if ((qs.getInt(STARTED_CLASS_VAR) != player.getActiveClass()) && !hasQuestItems(player, SCROLL_OF_AFTERLIFE))
+						{
+							htmltext = "33340-04.html";
+						}
+						else if (qs.isCond(3))
+						{
+							htmltext = "33340-01.html";
+						}
+						else if (hasQuestItems(player, SCROLL_OF_AFTERLIFE))
+						{
+							htmltext = "33340-03.html";
+						}
+						else
+						{
+							htmltext = "33340-02.html";
+						}
+						break;
 					}
 				}
 				break;
 			}
-			case HERMUNCUS:
+			case State.COMPLETED:
 			{
-				if ((qs.getInt(STARTED_CLASS_VAR) != player.getActiveClass()) && !hasQuestItems(player, SCROLL_OF_AFTERLIFE.getId()))
+				if (npc.getId() == CELLPHINE)
 				{
-					htmltext = "33340-04.html";
+					htmltext = "33477-05.html";
+					break;
 				}
-				else if (qs.isCond(3))
-				{
-					htmltext = "33340-01.html";
-				}
-				else if (hasQuestItems(player, SCROLL_OF_AFTERLIFE.getId()))
-				{
-					htmltext = "33340-03.html";
-				}
-				else
-				{
-					htmltext = "33340-02.html";
-				}
-				break;
 			}
 		}
 		

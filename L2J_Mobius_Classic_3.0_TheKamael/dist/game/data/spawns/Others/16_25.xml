@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio31_1625_18" minZ="-3045" maxZ="-2645">
+				<node x="-117390" y="229561" />
+				<node x="-117687" y="231805" />
+				<node x="-120184" y="232674" />
+				<node x="-119579" y="229487" />
+			</territory>
+		</territories>
+		<npc id="20106" count="7" respawnTime="27sec" /> <!-- Giant Fang Spider -->
+	</spawn>
 	<spawn name="16_25">
 		<group>
-			<npc id="20106" x="-119279" y="229522" z="-2868" heading="26792" respawnTime="60sec" /> <!-- Giant Fang Spider -->
 			<npc id="20106" x="-119659" y="229810" z="-2877" heading="19450" respawnTime="60sec" /> <!-- Giant Fang Spider -->
-			<npc id="20106" x="-119748" y="230542" z="-2878" heading="18924" respawnTime="60sec" /> <!-- Giant Fang Spider -->
-			<npc id="20106" x="-119714" y="231094" z="-2868" heading="8350" respawnTime="60sec" /> <!-- Giant Fang Spider -->
-			<npc id="20106" x="-119584" y="231030" z="-2872" heading="18070" respawnTime="60sec" /> <!-- Giant Fang Spider -->
-			<npc id="20106" x="-119584" y="231030" z="-2872" heading="1224" respawnTime="60sec" /> <!-- Giant Fang Spider -->
-			<npc id="20106" x="-118467" y="230841" z="-2877" heading="58275" respawnTime="60sec" /> <!-- Giant Fang Spider -->
-			<npc id="20106" x="-117949" y="230862" z="-2927" heading="3143" respawnTime="60sec" /> <!-- Giant Fang Spider -->
 			<npc id="20106" x="-117498" y="231898" z="-2971" heading="9146" respawnTime="60sec" /> <!-- Giant Fang Spider -->
 			<npc id="20106" x="-117034" y="231785" z="-2924" heading="58831" respawnTime="60sec" /> <!-- Giant Fang Spider -->
 			<npc id="20106" x="-116998" y="231214" z="-2935" heading="50898" respawnTime="60sec" /> <!-- Giant Fang Spider -->

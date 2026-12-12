@@ -31,6 +31,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of NPC buffer data from XML files.<br>
+ * It provides a structured way to access configuration values for various NPC types.
  * @author UnAfraid
  */
 class NpcBuffersData implements IXmlReader
@@ -39,11 +41,20 @@ class NpcBuffersData implements IXmlReader
 	
 	private final Map<Integer, NpcBufferData> _npcBuffers = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code NpcBuffersData} class.<br>
+	 * This constructor automatically triggers the {@code load()} method to populate data.
+	 */
 	protected NpcBuffersData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the NPC buffer data from the XML file.<br>
+	 * This method calls {@code parseDatapackFile} to read the configuration.<br>
+	 * It logs the total number of buffers loaded into the system.
+	 */
 	@Override
 	public void load()
 	{
@@ -51,6 +62,12 @@ class NpcBuffersData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _npcBuffers.size() + " buffers data.");
 	}
 	
+	/**
+	 * Parses the XML content from a file to populate NPC buffer data.<br>
+	 * It reads the {@code Document} and stores the results in the internal map.
+	 * @param document The {@code Document} object containing the XML structure.
+	 * @param file The {@code File} source used for parsing the data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -95,16 +112,32 @@ class NpcBuffersData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the buffer data for a specific NPC.<br>
+	 * This method looks up the data using the provided ID.
+	 * @param npcId The unique identifier of the NPC to find.
+	 * @return The {@code NpcBufferData} object, or {@code null} if not found.
+	 */
 	NpcBufferData getNpcBuffer(int npcId)
 	{
 		return _npcBuffers.get(npcId);
 	}
 	
+	/**
+	 * Retrieves all loaded NPC buffer data.<br>
+	 * This method returns a collection of every {@code NpcBufferData} object currently stored in the map.
+	 * @return A {@code Collection} containing all {@code NpcBufferData} objects.
+	 */
 	public Collection<NpcBufferData> getNpcBuffers()
 	{
 		return _npcBuffers.values();
 	}
 	
+	/**
+	 * Retrieves all unique IDs for the NPC buffers.<br>
+	 * This method returns a set of keys from the internal buffer map.
+	 * @return A {@code Set<Integer>} containing all loaded NPC buffer IDs.
+	 */
 	public Set<Integer> getNpcBufferIds()
 	{
 		return _npcBuffers.keySet();

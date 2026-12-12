@@ -30,11 +30,13 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
-import org.l2jmobius.gameserver.mechanics.stats.functions.FuncSet;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
+/**
+ * Test Of The Reformer (227)
+ */
 public class Q00227_TestOfTheReformer extends Quest
 {
 	// NPCs
@@ -82,7 +84,6 @@ public class Q00227_TestOfTheReformer extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_REFORMER = 2821;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	// Checks & Instances
 	private static long _timer;
@@ -134,28 +135,37 @@ public class Q00227_TestOfTheReformer extends Quest
 		{
 			case "30118-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, BOOK_OF_REFORM, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30118-04b.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30118-06.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, BOOK_OF_REFORM, HUGE_NAIL))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, BOOK_OF_REFORM, 1);
-				takeItems(player, HUGE_NAIL, 1);
+				takeItems(player, BOOK_OF_REFORM, -1);
+				takeItems(player, HUGE_NAIL, -1);
 				giveItems(player, LETTER_OF_INTRODUCTION, 1);
 				break;
 			}
 			case "30666-04.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, LETTER_OF_INTRODUCTION))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, LETTER_OF_INTRODUCTION, 1);
+				takeItems(player, LETTER_OF_INTRODUCTION, -1);
 				giveItems(player, SLA_LETTER, 1);
 				break;
 			}
@@ -170,16 +180,21 @@ public class Q00227_TestOfTheReformer extends Quest
 				{
 					// It may only be hunted with low level spells, so it never resists magic whatever magic success formula is configured.
 					final Npc werewolf = addSpawn(CRIMSON_WEREWOLF, -9382, -89852, -2333, 0, false, 299000);
-					werewolf.addStatFunc(new FuncSet(Stat.MAGIC_SUCCESS_RES, 0x100, werewolf, 0, null));
+					werewolf.getStat().addFixedValue(Stat.MAGIC_SUCCESS_RES, 0d);
 					_crimsonWerewolf = true;
 					
 					// Resets Crimson Werewolf
-					startQuestTimer("werewolf_cleanup", 300000, null, player, false);
+					startScriptTimer("werewolf_cleanup", 300000, player, false);
 				}
 				break;
 			}
 			case "30670-03.htm":
 			{
+				if (!st.isCond(14))
+				{
+					break;
+				}
+				
 				st.setCond(15, true);
 				if (!_krudelLizardman)
 				{
@@ -187,18 +202,34 @@ public class Q00227_TestOfTheReformer extends Quest
 					_krudelLizardman = true;
 					
 					// Resets Krudel Lizardman
-					startQuestTimer("lizardman_cleanup", 300000, null, player, false);
+					startScriptTimer("lizardman_cleanup", 300000, player, false);
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState st = getQuestState(player, false);
+		if (st == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "werewolf_despawn":
 			{
 				npc.abortAttack();
 				npc.broadcastSay(ChatType.GENERAL, "Cowardly guy!");
 				npc.decayMe();
 				_crimsonWerewolf = false;
-				cancelQuestTimer("werewolf_cleanup", null, player);
-				return null;
+				cancelScriptTimer("werewolf_cleanup", player);
+				return;
 			}
 			case "ol_mahums_despawn":
 			{
@@ -217,11 +248,11 @@ public class Q00227_TestOfTheReformer extends Quest
 						_olMahumInspector = null;
 					}
 					
-					cancelQuestTimer("ol_mahums_despawn", null, player);
+					cancelScriptTimer("ol_mahums_despawn", player);
 					_timer = 0;
 				}
 				
-				return null;
+				return;
 			}
 			case "betrayer_despawn":
 			{
@@ -231,21 +262,19 @@ public class Q00227_TestOfTheReformer extends Quest
 					_olMahumBetrayer = null;
 				}
 				
-				return null;
+				return;
 			}
 			case "werewolf_cleanup":
 			{
 				_crimsonWerewolf = false;
-				return null;
+				return;
 			}
 			case "lizardman_cleanup":
 			{
 				_krudelLizardman = false;
-				return null;
+				return;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -303,7 +332,7 @@ public class Q00227_TestOfTheReformer extends Quest
 						{
 							htmltext = "30666-06.htm";
 							st.setCond(11, true);
-							takeItems(player, OL_MAHUM_MONEY, 1);
+							takeItems(player, OL_MAHUM_MONEY, -1);
 							giveItems(player, GREETINGS, 3);
 						}
 						else if ((cond > 10) && (cond < 20))
@@ -313,10 +342,10 @@ public class Q00227_TestOfTheReformer extends Quest
 						else if (cond == 20)
 						{
 							htmltext = "30666-07.htm";
-							takeItems(player, KATARI_LETTER, 1);
-							takeItems(player, KAKAN_LETTER, 1);
-							takeItems(player, NYAKURI_LETTER, 1);
-							takeItems(player, RAMUS_LETTER, 1);
+							takeItems(player, KATARI_LETTER, -1);
+							takeItems(player, KAKAN_LETTER, -1);
+							takeItems(player, NYAKURI_LETTER, -1);
+							takeItems(player, RAMUS_LETTER, -1);
 							giveItems(player, MARK_OF_REFORMER, 1);
 							addExpAndSp(player, 164032, 17500);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -333,7 +362,7 @@ public class Q00227_TestOfTheReformer extends Quest
 							if (cond == 5)
 							{
 								st.setCond(6, true);
-								takeItems(player, SLA_LETTER, 1);
+								takeItems(player, SLA_LETTER, -1);
 							}
 							
 							if ((_olMahumPilgrim == null) && (_olMahumInspector == null))
@@ -342,7 +371,7 @@ public class Q00227_TestOfTheReformer extends Quest
 								_olMahumInspector = addSpawn(OL_MAHUM_INSPECTOR, -4034, 40201, -3665, 0, false, 0);
 								
 								// Resets Ol Mahums' instances
-								startQuestTimer("ol_mahums_despawn", 5000, null, player, true);
+								startScriptTimer("ol_mahums_despawn", 5000, player, true);
 								
 								_olMahumInspector.asAttackable().addDamageHate(_olMahumPilgrim, 0, 99999);
 								_olMahumInspector.getAI().setIntentionAttack(_olMahumPilgrim);
@@ -361,7 +390,7 @@ public class Q00227_TestOfTheReformer extends Quest
 								_olMahumPilgrim = addSpawn(OL_MAHUM_PILGRIM, -4015, 40141, -3664, 0, false, 0);
 								
 								// Resets Ol Mahums' instances
-								startQuestTimer("ol_mahums_despawn", 5000, null, player, true);
+								startScriptTimer("ol_mahums_despawn", 5000, player, true);
 							}
 						}
 						else if (cond == 8)
@@ -375,14 +404,14 @@ public class Q00227_TestOfTheReformer extends Quest
 								_olMahumBetrayer.getAI().setIntentionMoveTo(new Location(-7732, 36787, -3709));
 								
 								// Resets Ol Mahum Betrayer's instance
-								startQuestTimer("betrayer_despawn", 40000, null, player, false);
+								startScriptTimer("betrayer_despawn", 40000, player, false);
 							}
 						}
 						else if (cond == 9)
 						{
 							htmltext = "30668-03.htm";
 							st.setCond(10, true);
-							takeItems(player, LETTER_OF_BETRAYER, 1);
+							takeItems(player, LETTER_OF_BETRAYER, -1);
 							giveItems(player, KATARI_LETTER, 1);
 						}
 						else if (cond > 9)
@@ -456,12 +485,12 @@ public class Q00227_TestOfTheReformer extends Quest
 						{
 							htmltext = "30667-03.htm";
 							st.setCond(20, true);
-							takeItems(player, BONE_FRAGMENT_4, 1);
-							takeItems(player, BONE_FRAGMENT_5, 1);
-							takeItems(player, BONE_FRAGMENT_6, 1);
-							takeItems(player, BONE_FRAGMENT_7, 1);
-							takeItems(player, BONE_FRAGMENT_8, 1);
-							takeItems(player, UNDEAD_LIST, 1);
+							takeItems(player, BONE_FRAGMENT_4, -1);
+							takeItems(player, BONE_FRAGMENT_5, -1);
+							takeItems(player, BONE_FRAGMENT_6, -1);
+							takeItems(player, BONE_FRAGMENT_7, -1);
+							takeItems(player, BONE_FRAGMENT_8, -1);
+							takeItems(player, UNDEAD_LIST, -1);
 							giveItems(player, RAMUS_LETTER, 1);
 						}
 						else if (cond > 19)
@@ -490,7 +519,7 @@ public class Q00227_TestOfTheReformer extends Quest
 		if ((npc.getId() == CRIMSON_WEREWOLF) && !isPet && !npc.isScriptValue(1) && ((skill == null) || !ArrayUtil.contains(ALLOWED_SKILLS, skill.getId())))
 		{
 			npc.setScriptValue(1);
-			startQuestTimer("werewolf_despawn", 1000, npc, attacker, false);
+			startScriptTimer("werewolf_despawn", 1000, npc, attacker, false);
 			return;
 		}
 		
@@ -569,7 +598,7 @@ public class Q00227_TestOfTheReformer extends Quest
 				{
 					st.setCond(9, true);
 					giveItems(player, LETTER_OF_BETRAYER, 1);
-					cancelQuestTimer("betrayer_despawn", null, player);
+					cancelScriptTimer("betrayer_despawn", player);
 					_olMahumBetrayer = null;
 				}
 				break;
@@ -579,7 +608,7 @@ public class Q00227_TestOfTheReformer extends Quest
 				if (cond == 12)
 				{
 					st.setCond(13, true);
-					cancelQuestTimer("werewolf_cleanup", null, player);
+					cancelScriptTimer("werewolf_cleanup", player);
 					_crimsonWerewolf = false;
 				}
 				break;
@@ -589,7 +618,7 @@ public class Q00227_TestOfTheReformer extends Quest
 				if (cond == 15)
 				{
 					st.setCond(16, true);
-					cancelQuestTimer("lizardman_cleanup", null, player);
+					cancelScriptTimer("lizardman_cleanup", player);
 					_krudelLizardman = false;
 				}
 				break;

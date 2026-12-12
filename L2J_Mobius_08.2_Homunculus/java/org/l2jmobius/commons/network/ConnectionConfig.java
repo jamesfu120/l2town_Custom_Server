@@ -26,11 +26,12 @@ import java.util.regex.Pattern;
 
 import org.l2jmobius.commons.network.pool.BufferPool;
 import org.l2jmobius.commons.network.pool.ResourcePool;
+import org.l2jmobius.commons.network.protection.ProtectionConfig;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
  * Configures and initializes connection parameters for the network layer.<br>
- * This class handles configuration settings, buffer pools and network properties.
+ * This class handles configuration settings, buffer pools, and network properties.
  * @author Mobius
  */
 public class ConnectionConfig
@@ -53,8 +54,9 @@ public class ConnectionConfig
 	public boolean autoExpandPoolCapacity;
 	
 	/**
-	 * Initializes the connection configuration with the specified socket address.
-	 * @param socketAddress the address to which this configuration applies
+	 * Creates a new {@code ConnectionConfig} instance using the provided socket address.<br>
+	 * This constructor initializes the network settings and resource pools from the configuration file.
+	 * @param socketAddress The {@code SocketAddress} to be used for the connection.
 	 */
 	public ConnectionConfig(SocketAddress socketAddress)
 	{
@@ -81,6 +83,9 @@ public class ConnectionConfig
 		dropPackets = networkConfig.getBoolean("DropPackets", dropPackets);
 		dropPacketThreshold = networkConfig.getInt("DropPacketThreshold", 250);
 		resourcePool.setBufferSegmentSize(networkConfig.getInt("BufferSegmentSize", resourcePool.getSegmentSize()));
+		
+		// Connection protection settings share this configuration file.
+		ProtectionConfig.load(networkConfig);
 		
 		// Set up custom buffer pools from properties.
 		networkConfig.getStringPropertyNames().forEach(property ->

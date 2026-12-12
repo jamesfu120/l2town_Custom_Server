@@ -18,6 +18,12 @@
 			<skill name="Skill01_ID" id="5053" level="6" />
 			<skill name="Skill02_ID" id="4077" level="6" />
 			<param name="Attack_BoostValue" value="135" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
@@ -26,9 +32,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -62,6 +68,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="77.574">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -92,9 +105,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -127,6 +140,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="82.382">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23" />
@@ -157,9 +177,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -192,6 +212,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.2235">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23.5" />
@@ -218,9 +245,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -252,6 +279,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="71">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -282,9 +316,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="10" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -317,6 +351,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70.4766">
+					<item id="9912" min="40" max="154" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14.5" />
 			<height normal="30" />
@@ -345,9 +386,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -380,6 +421,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70.4766">
+					<item id="9912" min="40" max="154" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="27" />
@@ -445,7 +493,7 @@
 			<param name="msg_dying" value="1300003" />
 			<param name="Party_Type" value="2" />
 			<minions name="Privates">
-				<npc id="36108" count="1" respawnTime="3" weightPoint="4" />
+				<npc id="36108" count="1" respawnTime="3" weightPoint="4" /> <!-- Mercenary Private -->
 			</minions>
 			<param name="x0" value="-51654" />
 			<param name="y0" value="93918" />
@@ -484,9 +532,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="679374" hpRegen="391.417777464402" mp="1674" mpRegen="3" />
 			<attack physical="7476.5080117304" magical="5105.4857482389" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="546.2" magical="599.528184" />
+			<defence physical="546.2" magical="599.528184" evasion="28" />
 			<attribute>
-				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -534,9 +582,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2676" hpRegen="8.5" mp="1507" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="319.24623" magical="233.61053" />
+			<defence physical="319.24623" magical="233.61053" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="35" />
@@ -939,7 +987,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="8.5" mp="2355" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
@@ -1183,9 +1231,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1037827" hpRegen="8.5" mp="43380" mpRegen="30" />
 			<attack physical="37184.6066131423" magical="6590.82182407988" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3333.00100834426" magical="1885.60138963509" />
+			<defence physical="3333.00100834426" magical="1885.60138963509" evasion="28" />
 			<attribute>
-				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="29" />
@@ -1217,6 +1265,17 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="40">
+					<item id="35563" min="1" max="1" chance="40" /> <!-- Giant's Energy -->
+					<item id="19440" min="1" max="2" chance="60" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="90">
+					<item id="9912" min="40" max="200" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="26.985" />
@@ -1243,9 +1302,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="80" />
@@ -1277,6 +1336,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="78.165">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="45" />
@@ -1300,9 +1366,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13812" hpRegen="8.5" mp="1988" mpRegen="3" />
 			<attack physical="4186.37204072787" magical="748.3800155032" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="431.257386064511" magical="238.085267564491" />
+			<defence physical="431.257386064511" magical="238.085267564491" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -1332,6 +1398,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="71.857">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -1357,9 +1430,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13256" hpRegen="8.5" mp="1881" mpRegen="3" />
 			<attack physical="3631.33830052703" magical="652.921765425807" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="406.383466826966" magical="221.085839209057" />
+			<defence physical="406.383466826966" magical="221.085839209057" evasion="28" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -1390,6 +1463,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="66.28">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -1415,9 +1495,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13256" hpRegen="8.5" mp="1881" mpRegen="3" />
 			<attack physical="3631.33830052703" magical="652.921765425807" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="406.383466826966" magical="221.085839209057" />
+			<defence physical="406.383466826966" magical="221.085839209057" evasion="28" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -1448,6 +1528,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="67.211">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -1508,6 +1595,12 @@
 			<skill name="Skill01_ID" id="5461" level="6" />
 			<skill name="Skill02_ID" id="5468" level="6" />
 			<param name="Attack_BoostValue" value="135" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
@@ -1515,9 +1608,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1550,6 +1643,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="61.737">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="17.5" />
@@ -1586,9 +1686,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1625,6 +1725,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.137">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23.75" />
@@ -1652,9 +1759,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -1686,6 +1793,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="73.01">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -1711,9 +1825,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -1745,6 +1859,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="73.01">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -1775,6 +1896,12 @@
 			<skill name="send_zen_id" id="5396" level="1" />
 			<skill name="selfheal_skill" id="5457" level="1" />
 			<param name="Attack_BoostValue" value="139" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
@@ -1782,9 +1909,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1820,6 +1947,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.1571">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23.5" />
@@ -1843,6 +1977,12 @@
 			<skill name="Skill01_ID" id="5053" level="6" />
 			<skill name="Skill02_ID" id="4077" level="6" />
 			<param name="Attack_BoostValue" value="135" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
@@ -1851,9 +1991,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -1887,6 +2027,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="77.574">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -1917,9 +2064,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -1952,6 +2099,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="82.382">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23" />
@@ -1982,9 +2136,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2017,6 +2171,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.2235">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23.5" />
@@ -2043,9 +2204,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -2077,6 +2238,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="71">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -2142,7 +2310,7 @@
 			<param name="msg_dying" value="1300003" />
 			<param name="Party_Type" value="2" />
 			<minions name="Privates">
-				<npc id="36139" count="1" respawnTime="3" weightPoint="4" />
+				<npc id="36139" count="1" respawnTime="3" weightPoint="4" /> <!-- Mercenary Private -->
 			</minions>
 			<param name="x0" value="61572" />
 			<param name="y0" value="141942" />
@@ -2181,9 +2349,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="679374" hpRegen="391.417777464402" mp="1674" mpRegen="3" />
 			<attack physical="7476.5080117304" magical="5105.4857482389" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="546.2" magical="599.528184" />
+			<defence physical="546.2" magical="599.528184" evasion="28" />
 			<attribute>
-				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -2231,9 +2399,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2676" hpRegen="8.5" mp="1507" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="319.24623" magical="233.61053" />
+			<defence physical="319.24623" magical="233.61053" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="35" />
@@ -2636,7 +2804,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="8.5" mp="2355" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
@@ -2880,9 +3048,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1037827" hpRegen="8.5" mp="43380" mpRegen="30" />
 			<attack physical="37184.6066131423" magical="6590.82182407988" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3333.00100834426" magical="1885.60138963509" />
+			<defence physical="3333.00100834426" magical="1885.60138963509" evasion="28" />
 			<attribute>
-				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="29" />
@@ -2914,6 +3082,17 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="40">
+					<item id="35563" min="1" max="1" chance="40" /> <!-- Giant's Energy -->
+					<item id="19440" min="1" max="2" chance="60" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="90">
+					<item id="9912" min="40" max="200" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="26.985" />
@@ -2940,9 +3119,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="80" />
@@ -2974,6 +3153,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="78.165">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="45" />
@@ -2997,9 +3183,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13812" hpRegen="8.5" mp="1988" mpRegen="3" />
 			<attack physical="4186.37204072787" magical="748.3800155032" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="431.257386064511" magical="238.085267564491" />
+			<defence physical="431.257386064511" magical="238.085267564491" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3029,6 +3215,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="71.857">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -3054,9 +3247,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13256" hpRegen="8.5" mp="1881" mpRegen="3" />
 			<attack physical="3631.33830052703" magical="652.921765425807" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="406.383466826966" magical="221.085839209057" />
+			<defence physical="406.383466826966" magical="221.085839209057" evasion="28" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3087,6 +3280,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="66.28">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -3112,9 +3312,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13256" hpRegen="8.5" mp="1881" mpRegen="3" />
 			<attack physical="3631.33830052703" magical="652.921765425807" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="406.383466826966" magical="221.085839209057" />
+			<defence physical="406.383466826966" magical="221.085839209057" evasion="28" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3145,6 +3345,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="67.211">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -3205,6 +3412,12 @@
 			<skill name="Skill01_ID" id="5461" level="6" />
 			<skill name="Skill02_ID" id="5468" level="6" />
 			<param name="Attack_BoostValue" value="135" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
@@ -3212,9 +3425,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3247,6 +3460,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="61.737">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="17.5" />
@@ -3283,9 +3503,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3322,6 +3542,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.137">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23.75" />
@@ -3349,9 +3576,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3383,6 +3610,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="73.01">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -3408,9 +3642,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3442,6 +3676,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="73.01">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -3472,6 +3713,12 @@
 			<skill name="send_zen_id" id="5396" level="1" />
 			<skill name="selfheal_skill" id="5457" level="1" />
 			<param name="Attack_BoostValue" value="139" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
@@ -3479,9 +3726,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3517,6 +3764,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.1571">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23.5" />
@@ -3540,6 +3794,12 @@
 			<skill name="Skill01_ID" id="5053" level="6" />
 			<skill name="Skill02_ID" id="4077" level="6" />
 			<param name="Attack_BoostValue" value="135" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
@@ -3548,9 +3808,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3584,6 +3844,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="77.574">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -3614,9 +3881,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3649,6 +3916,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="82.382">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23" />
@@ -3679,9 +3953,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3714,6 +3988,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.2235">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23.5" />
@@ -3740,9 +4021,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3774,6 +4055,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="71">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -3839,7 +4127,7 @@
 			<param name="msg_dying" value="1300003" />
 			<param name="Party_Type" value="2" />
 			<minions name="Privates">
-				<npc id="36170" count="1" respawnTime="3" weightPoint="4" />
+				<npc id="36170" count="1" respawnTime="3" weightPoint="4" /> <!-- Mercenary Private -->
 			</minions>
 			<param name="x0" value="12411" />
 			<param name="y0" value="92659" />
@@ -3878,9 +4166,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="679374" hpRegen="391.417777464402" mp="1674" mpRegen="3" />
 			<attack physical="7476.5080117304" magical="5105.4857482389" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="546.2" magical="599.528184" />
+			<defence physical="546.2" magical="599.528184" evasion="28" />
 			<attribute>
-				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -3928,9 +4216,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2676" hpRegen="8.5" mp="1507" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="319.24623" magical="233.61053" />
+			<defence physical="319.24623" magical="233.61053" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="35" />
@@ -4375,7 +4663,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="8.5" mp="2355" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
@@ -4619,9 +4907,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1037827" hpRegen="8.5" mp="43380" mpRegen="30" />
 			<attack physical="37184.6066131423" magical="6590.82182407988" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3333.00100834426" magical="1885.60138963509" />
+			<defence physical="3333.00100834426" magical="1885.60138963509" evasion="28" />
 			<attribute>
-				<defence fire="120" water="120" wind="120" earth="120" holy="120" dark="120" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="29" />
@@ -4653,6 +4941,17 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="40">
+					<item id="35563" min="1" max="1" chance="40" /> <!-- Giant's Energy -->
+					<item id="19440" min="1" max="2" chance="60" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="90">
+					<item id="9912" min="40" max="200" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="26.985" />
@@ -4679,9 +4978,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="80" />
@@ -4713,6 +5012,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="78.005">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="45" />
@@ -4736,9 +5042,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13812" hpRegen="8.5" mp="1988" mpRegen="3" />
 			<attack physical="4186.37204072787" magical="748.3800155032" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="431.257386064511" magical="238.085267564491" />
+			<defence physical="431.257386064511" magical="238.085267564491" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -4768,6 +5074,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="71.957">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -4793,9 +5106,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13256" hpRegen="8.5" mp="1881" mpRegen="3" />
 			<attack physical="3631.33830052703" magical="652.921765425807" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="406.383466826966" magical="221.085839209057" />
+			<defence physical="406.383466826966" magical="221.085839209057" evasion="28" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -4826,6 +5139,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="66.28">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -4851,9 +5171,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13256" hpRegen="8.5" mp="1881" mpRegen="3" />
 			<attack physical="3631.33830052703" magical="652.921765425807" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="406.383466826966" magical="221.085839209057" />
+			<defence physical="406.383466826966" magical="221.085839209057" evasion="28" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -4884,6 +5204,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="66.211">
+					<item id="9912" min="4" max="12" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -5091,6 +5418,12 @@
 			<skill name="Skill01_ID" id="5461" level="6" />
 			<skill name="Skill02_ID" id="5468" level="6" />
 			<param name="Attack_BoostValue" value="135" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
@@ -5098,9 +5431,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -5133,6 +5466,14 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="48.2776">
+					<item id="9912" min="24" max="72" chance="4" /> <!-- Knight's Epaulette -->
+					<item id="10014" min="1" max="1" chance="96" /> <!-- Control Room Card -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="17.5" />
@@ -5155,9 +5496,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13568" hpRegen="8.5" mp="1952" mpRegen="3" />
 			<attack physical="3992.46856160874" magical="715.083260014663" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="422.801358886775" magical="232.278309819016" />
+			<defence physical="422.801358886775" magical="232.278309819016" evasion="28" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -5188,6 +5529,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="46">
+					<item id="9912" min="4" max="6" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="19" />
@@ -5224,9 +5572,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -5263,6 +5611,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.1571">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23.75" />
@@ -5290,9 +5645,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -5324,6 +5679,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="73.01">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -5349,9 +5711,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13886" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="4393.39231302655" magical="784.547871934874" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="439.882533785801" magical="244.037399253603" />
+			<defence physical="439.882533785801" magical="244.037399253603" evasion="28" />
 			<attribute>
-				<defence fire="40" water="40" wind="40" earth="40" holy="40" dark="40" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -5383,6 +5745,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="73.01">
+					<item id="9912" min="4" max="16" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="24" />
@@ -5413,6 +5782,12 @@
 			<skill name="send_zen_id" id="5396" level="1" />
 			<skill name="selfheal_skill" id="5457" level="1" />
 			<param name="Attack_BoostValue" value="139" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 		</parameters>
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
@@ -5420,9 +5795,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="981460" hpRegen="8.5" mp="41920" mpRegen="30" />
 			<attack physical="33815.7837326838" magical="6015.97783382643" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3203.57651705523" magical="1794.74254813572" />
+			<defence physical="3203.57651705523" magical="1794.74254813572" evasion="28" />
 			<attribute>
-				<defence fire="80" water="80" wind="80" earth="80" holy="80" dark="80" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -5458,6 +5833,13 @@
 				<clan>FORTRESS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="84.1571">
+					<item id="9912" min="140" max="300" chance="100" /> <!-- Knight's Epaulette -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23.5" />

@@ -34,6 +34,7 @@ import org.l2jmobius.gameserver.data.xml.RelicData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -49,6 +50,9 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsUpdateList;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsUpgrade;
 
 /**
+ * Handles the client request to upgrade a relic.<br>
+ * This packet processes the logic for improving a player's relic based on the {@code RelicSystemConfig}.<br>
+ * It validates the requirements and sends back the updated relic data or failure messages.
  * @author CostyKiller, Brado
  */
 public class RequestRelicsUpgrade extends ClientPacket
@@ -98,7 +102,8 @@ public class RequestRelicsUpgrade extends ClientPacket
 			return;
 		}
 		
-		final Collection<PlayerRelicData> storedRelics = player.getRelics();
+		final RelicList relicList = player.getRelicList();
+		final Collection<PlayerRelicData> storedRelics = relicList.getRelics();
 		final PlayerRelicData existingRelic = storedRelics.stream().filter(relic -> (relic.getRelicId() == _relicId) && (relic.getRelicIndex() < 300)).findFirst().orElse(null);
 		if ((existingRelic == null) || (existingRelic.getRelicLevel() != _relicLevel) || (existingRelic.getRelicLevel() >= 4))
 		{
@@ -147,18 +152,21 @@ public class RequestRelicsUpgrade extends ClientPacket
 		final boolean success = Rnd.get(100) < _chance;
 		
 		// Increment the level of the existing relic if successful upgrade.
-		existingRelic.setRelicLevel(success ? existingRelic.getRelicLevel() + 1 : existingRelic.getRelicLevel());
+		final int currentRelicLevel = existingRelic.getRelicLevel();
+		existingRelic.setRelicLevel(success ? currentRelicLevel + 1 : currentRelicLevel);
 		_relicLevel = existingRelic.getRelicLevel();
 		if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 		{
 			player.sendMessage("Relic Id: " + existingRelic.getRelicId() + " " + (success ? "Upgrade successful! Relic is now level: " : "Upgrade failed! Relic is still level: ") + _relicLevel);
 		}
 		
-		player.sendPacket(new ExRelicsUpdateList(1, existingRelic.getRelicId(), existingRelic.getRelicLevel(), existingRelic.getRelicCount())); // Update confirmed relic list with new relic.
-		if (!player.isRelicRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
+		final int relicId = existingRelic.getRelicId();
+		final int relicLevel = existingRelic.getRelicLevel();
+		player.sendPacket(new ExRelicsUpdateList(1, relicId, relicLevel, existingRelic.getRelicCount())); // Update confirmed relic list with new relic.
+		if (!relicList.isRegistered(relicId, relicLevel))
 		{
 			// Auto-Add to relic collections on summon.
-			player.sendPacket(new ExRelicsCollectionUpdate(player, existingRelic.getRelicId(), existingRelic.getRelicLevel())); // Update collection list.
+			player.sendPacket(new ExRelicsCollectionUpdate(player, relicId, relicLevel)); // Update collection list.
 		}
 		
 		// Check relic ingredients.
@@ -185,7 +193,7 @@ public class RequestRelicsUpgrade extends ClientPacket
 		}
 		
 		// Store relics.
-		player.storeRelics();
+		relicList.store();
 		
 		// If the enchanted relic is the currently active one and enchant succeeded,
 		// immediately update the active skill to the new level without requiring reactivation.

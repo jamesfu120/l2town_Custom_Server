@@ -32,6 +32,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of data for the Subjugation Gacha system from XML files.<br>
+ * It provides the necessary configuration to manage gacha rewards and probabilities.
  * @author Berezkin Nikolay
  */
 public class SubjugationGacha implements IXmlReader
@@ -40,11 +42,20 @@ public class SubjugationGacha implements IXmlReader
 	
 	private static final Map<Integer, Map<Integer, Double>> _subjugations = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code SubjugationGacha} class.<br>
+	 * This constructor automatically calls the {@code load()} method to prepare data.
+	 */
 	public SubjugationGacha()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the subjugation gacha data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of items loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -53,6 +64,13 @@ public class SubjugationGacha implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _subjugations.size() + " data.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load subjugation data.<br>
+	 * This method reads the XML structure from a {@code File}.<br>
+	 * It populates the internal map with categories and item rates.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -72,11 +90,22 @@ public class SubjugationGacha implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves the subjugation data for a specific category.<br>
+	 * This method looks up the values based on the provided ID.
+	 * @param category The unique identifier for the category to retrieve.
+	 * @return A {@code Map<Integer, Double>} containing the subjugation data or {@code null} if not found.
+	 */
 	public Map<Integer, Double> getSubjugation(int category)
 	{
 		return _subjugations.get(category);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code SubjugationGacha}.<br>
+	 * Use this method to get the global manager for subjugation data.
+	 * @return The single instance of {@code SubjugationGacha}.
+	 */
 	public static SubjugationGacha getInstance()
 	{
 		return SingletonHolder.INSTANCE;

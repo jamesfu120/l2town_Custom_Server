@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Specialty Liquor Delivery (622)
+ */
 public class Q00622_SpecialtyLiquorDelivery extends Quest
 {
 	// NPCs
@@ -43,7 +46,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 	
 	// Rewards
 	private static final int ADENA = 57;
-	private static final int HASTE_POTION = 1062;
+	private static final int HASTE_POTION = 734;
 	private static final int[] RECIPES =
 	{
 		6847,
@@ -73,12 +76,22 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 		{
 			case "31521-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 68))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, SPECIAL_DRINK, 5);
 				break;
 			}
 			case "31547-02.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, SPECIAL_DRINK))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				takeItems(player, SPECIAL_DRINK, 1);
 				giveItems(player, FEE_OF_SPECIAL_DRINK, 1);
@@ -86,6 +99,11 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 			}
 			case "31546-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, SPECIAL_DRINK))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				takeItems(player, SPECIAL_DRINK, 1);
 				giveItems(player, FEE_OF_SPECIAL_DRINK, 1);
@@ -93,6 +111,11 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 			}
 			case "31545-02.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, SPECIAL_DRINK))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				takeItems(player, SPECIAL_DRINK, 1);
 				giveItems(player, FEE_OF_SPECIAL_DRINK, 1);
@@ -100,6 +123,11 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 			}
 			case "31544-02.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, SPECIAL_DRINK))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				takeItems(player, SPECIAL_DRINK, 1);
 				giveItems(player, FEE_OF_SPECIAL_DRINK, 1);
@@ -107,6 +135,11 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 			}
 			case "31543-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, SPECIAL_DRINK))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				takeItems(player, SPECIAL_DRINK, 1);
 				giveItems(player, FEE_OF_SPECIAL_DRINK, 1);
@@ -114,12 +147,22 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 			}
 			case "31521-06.htm":
 			{
+				if (!st.isCond(6) || (getQuestItemsCount(player, FEE_OF_SPECIAL_DRINK) < 5))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
-				takeItems(player, FEE_OF_SPECIAL_DRINK, 5);
+				takeItems(player, FEE_OF_SPECIAL_DRINK, -1);
 				break;
 			}
 			case "31267-02.htm":
 			{
+				if (!st.isCond(7))
+				{
+					break;
+				}
+				
 				if (getRandom(5) < 1)
 				{
 					giveItems(player, getRandomEntry(RECIPES), 1);
@@ -174,7 +217,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 					}
 					case BEOLIN:
 					{
-						if ((cond == 1) && (getQuestItemsCount(player, SPECIAL_DRINK) == 5))
+						if ((cond == 1) && (getQuestItemsCount(player, SPECIAL_DRINK) >= 5))
 						{
 							htmltext = "31547-01.htm";
 						}
@@ -186,7 +229,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 					}
 					case KUBER:
 					{
-						if ((cond == 2) && (getQuestItemsCount(player, SPECIAL_DRINK) == 4))
+						if ((cond == 2) && (getQuestItemsCount(player, SPECIAL_DRINK) >= 4))
 						{
 							htmltext = "31546-01.htm";
 						}
@@ -198,7 +241,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 					}
 					case CROCUS:
 					{
-						if ((cond == 3) && (getQuestItemsCount(player, SPECIAL_DRINK) == 3))
+						if ((cond == 3) && (getQuestItemsCount(player, SPECIAL_DRINK) >= 3))
 						{
 							htmltext = "31545-01.htm";
 						}
@@ -210,7 +253,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 					}
 					case NAFF:
 					{
-						if ((cond == 4) && (getQuestItemsCount(player, SPECIAL_DRINK) == 2))
+						if ((cond == 4) && (getQuestItemsCount(player, SPECIAL_DRINK) >= 2))
 						{
 							htmltext = "31544-01.htm";
 						}
@@ -222,7 +265,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 					}
 					case PULIN:
 					{
-						if ((cond == 5) && (getQuestItemsCount(player, SPECIAL_DRINK) == 1))
+						if ((cond == 5) && (getQuestItemsCount(player, SPECIAL_DRINK) >= 1))
 						{
 							htmltext = "31543-01.htm";
 						}

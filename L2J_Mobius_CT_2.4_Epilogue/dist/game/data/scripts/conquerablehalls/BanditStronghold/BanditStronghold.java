@@ -32,7 +32,6 @@ import java.util.Map.Entry;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
-import org.l2jmobius.gameserver.ai.SpecialSiegeGuardAI;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.sql.ClanHallTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
@@ -42,12 +41,16 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
+import org.l2jmobius.gameserver.entity.actor.instance.Defender;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.type.ResidenceHallTeleportZone;
+import org.l2jmobius.gameserver.managers.CHSiegeManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
+import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClanType;
 import org.l2jmobius.gameserver.mechanics.siege.clanhalls.ClanHallSiegeEngine;
@@ -57,7 +60,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @author LordWinter
+ * This class handles the siege logic for the {@code BanditStronghold} clan hall.<br>
+ * It manages the specific mechanics, NPC spawning, and progression for this conquerable area.
+ * @author LordWinter, Mobius
  */
 public class BanditStronghold extends ClanHallSiegeEngine
 {
@@ -133,6 +138,11 @@ public class BanditStronghold extends ClanHallSiegeEngine
 	private Clan _winner;
 	private boolean _firstPhase;
 	
+	/**
+	 * Initializes the {@code BanditStronghold} instance.<br>
+	 * This constructor sets up required NPCs and interaction IDs.<br>
+	 * It also identifies the current winner from the {@code ClanTable}.
+	 */
 	public BanditStronghold()
 	{
 		super(BANDIT_STRONGHOLD);
@@ -161,15 +171,31 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		_winner = ClanTable.getInstance().getClan(_hall.getOwnerId());
 	}
 	
+	/**
+	 * Handles various events triggered by players interacting with the Bandit Stronghold.<br>
+	 * It processes registration, member management, and information viewing for clans.<br>
+	 * The method returns the appropriate HTML text based on the event type and player status.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} object involved in the interaction.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing the HTML content to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = event;
 		final Clan clan = player.getClan();
 		
-		if (event.startsWith("Register"))
+		// The owner clan stands on the roster for the whole registration, it registers its defenders and picks its NPC like the challengers.
+		if ((clan != null) && _hall.isRegistering() && (clan.getId() == _hall.getOwnerId()) && !_data.containsKey(clan.getId()) && (event.startsWith("RegisterMember") || event.startsWith("Select_NPC")))
 		{
-			if (!_hall.isRegistering())
+			registerClan(clan);
+		}
+		
+		if (event.startsWith("Register "))
+		{
+			// Registration stays open through the tryout hour before the battle.
+			if (!_hall.isRegistering() && !_hall.isWaitingBattle())
 			{
 				if (_hall.isInSiege())
 				{
@@ -185,9 +211,14 @@ public class BanditStronghold extends ClanHallSiegeEngine
 			{
 				htmltext = "35437-03.htm";
 			}
-			else if (getAttackers().size() >= 5)
+			else if (getChallengerCount() >= 5)
 			{
 				htmltext = "35437-04.htm";
+			}
+			else if (CHSiegeManager.getInstance().isClanBusy(clan, _hall))
+			{
+				player.sendPacket(SystemMessageId.YOUR_APPLICATION_HAS_BEEN_DENIED_BECAUSE_YOU_HAVE_ALREADY_SUBMITTED_A_REQUEST_FOR_ANOTHER_SIEGE_BATTLE);
+				return null;
 			}
 			else if (checkIsAttacker(clan))
 			{
@@ -204,8 +235,11 @@ public class BanditStronghold extends ClanHallSiegeEngine
 				{
 					if (arg[1].equals("wQuest"))
 					{
-						if (player.destroyItemByItemId(ItemProcessType.QUEST, QUEST_REWARD, 1, player, true))
+						// The trophy only counts for the battle its quest was taken for.
+						final QuestState qs = player.getQuestState("Q00504_CompetitionForTheBanditStronghold");
+						if ((qs != null) && qs.isCond(3) && String.valueOf(_hall.getNextSiegeTime()).equals(qs.get("siege")) && player.destroyItemByItemId(ItemProcessType.QUEST, QUEST_REWARD, 1, player, true))
 						{
+							qs.exitQuest(true);
 							registerClan(clan);
 							htmltext = getFlagHtml(_data.get(clan.getId()).flag);
 						}
@@ -231,7 +265,7 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 		else if (event.startsWith("Select_NPC"))
 		{
-			if (!player.isClanLeader())
+			if ((clan == null) || !player.isClanLeader())
 			{
 				htmltext = "35437-09.htm";
 			}
@@ -256,8 +290,9 @@ public class BanditStronghold extends ClanHallSiegeEngine
 					
 					if ((id > 0) && ((htmltext = getAllyHtml(id)) != null))
 					{
-						_data.get(clan.getId()).npc = id;
-						saveNpc(id, clan.getId());
+						final int clanId = clan.getId();
+						_data.get(clanId).npc = id;
+						saveNpc(id, clanId);
 					}
 				}
 				else
@@ -292,7 +327,7 @@ public class BanditStronghold extends ClanHallSiegeEngine
 			{
 				htmltext = "35437-10.htm";
 			}
-			else if (!_hall.isRegistering())
+			else if (!_hall.isRegistering() && !_hall.isWaitingBattle())
 			{
 				htmltext = "35437-02.htm";
 			}
@@ -306,9 +341,16 @@ public class BanditStronghold extends ClanHallSiegeEngine
 			}
 			else
 			{
-				final ClanData data = _data.get(clan.getId());
-				data.players.add(player.getObjectId());
-				saveMember(clan.getId(), player.getObjectId());
+				final int clanId = clan.getId();
+				final ClanData data = _data.get(clanId);
+				final Integer objectId = player.getObjectId();
+				// The leader is listed on clan registration, nobody is stored twice.
+				if (!data.players.contains(objectId))
+				{
+					data.players.add(objectId);
+					saveMember(clanId, objectId);
+				}
+				
 				if (data.npc == 0)
 				{
 					htmltext = "35437-11.htm";
@@ -337,7 +379,7 @@ public class BanditStronghold extends ClanHallSiegeEngine
 					continue;
 				}
 				
-				htmltext = htmltext.replaceAll("%clan" + i + "%", clan.getName());
+				htmltext = htmltext.replaceAll("%clan" + i + "%", attacker.getName());
 				htmltext = htmltext.replaceAll("%clanMem" + i + "%", String.valueOf(clanData.getValue().players.size()));
 				i++;
 			}
@@ -390,10 +432,20 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It checks if the {@code Player} is an attacker to determine which message to send.<br>
+	 * If the {@code Npc} is a messenger, it displays information about the hall owner.<br>
+	 * Otherwise, it handles teleportation tasks and returns the appropriate HTML file.
+	 * @param npc The {@code Npc} that the player is talking to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML message file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (npc.getId() == MESSENGER)
+		final int npcId = npc.getId();
+		if (npcId == MESSENGER)
 		{
 			if (!checkIsAttacker(player.getClan()))
 			{
@@ -410,7 +462,7 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 		else
 		{
-			final int index = npc.getId() - TELEPORT_1;
+			final int index = npcId - TELEPORT_1;
 			if ((index == 0) && _firstPhase)
 			{
 				return "35560-00.htm";
@@ -423,17 +475,27 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		return "";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed during a siege.<br>
+	 * It updates the progress of the current mission based on the kill.<br>
+	 * It handles transitions between different phases of the siege event.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the {@code Npc} was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		if (_hall.isInSiege())
 		{
-			final int npcId = npc.getId();
-			for (int keys : _data.keySet())
+			// Only the clan whose own NPC fell leaves the area, several clans may protect the same NPC type.
+			for (Entry<Integer, ClanData> entry : _data.entrySet())
 			{
-				if (_data.get(keys).npc == npcId)
+				final ClanData data = entry.getValue();
+				if ((data.warrior != null) && (data.warrior.getSpawn() == npc.getSpawn()))
 				{
-					removeParticipant(keys, true);
+					removeParticipant(entry.getKey(), true);
+					break;
 				}
 			}
 			
@@ -442,13 +504,16 @@ public class BanditStronghold extends ClanHallSiegeEngine
 				final List<Integer> clanIds = new ArrayList<>(_data.keySet());
 				if (_firstPhase)
 				{
-					if (((clanIds.size() == 1) && (_hall.getOwnerId() <= 0)) || (_data.get(clanIds.get(0)).npc == 0))
+					final int hallOwnerId = _hall.getOwnerId();
+					if (clanIds.size() == 1)
 					{
+						// Without a previous owner the preliminary winner takes the hall.
 						_missionAccomplished = true;
+						_winner = ClanTable.getInstance().getClan(clanIds.get(0));
 						cancelSiegeTask();
 						endSiege();
 					}
-					else if ((_data.size() == 2) && (_hall.getOwnerId() > 0))
+					else if ((_data.size() == 2) && (hallOwnerId > 0))
 					{
 						cancelSiegeTask();
 						_firstPhase = false;
@@ -490,24 +555,41 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets the AI intention of the {@code Npc} to move toward the center.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.getAI().setIntentionMoveTo(CENTER);
 	}
 	
+	/**
+	 * Retrieves the winning clan of the siege.<br>
+	 * This method returns the {@code Clan} object that won the event.
+	 * @return the winning {@code Clan} object.
+	 */
 	@Override
 	public Clan getWinner()
 	{
 		return _winner;
 	}
 	
+	/**
+	 * Prepares the hall for a new siege event.<br>
+	 * It registers the current owner and banishes all foreign players.<br>
+	 * A system message is broadcast to all online players.<br>
+	 * The siege status is updated and a task is scheduled to start the battle.
+	 */
 	@Override
 	public void prepareOwner()
 	{
-		if (_hall.getOwnerId() > 0)
+		final int ownerId = _hall.getOwnerId();
+		if ((ownerId > 0) && !_data.containsKey(ownerId))
 		{
-			registerClan(ClanTable.getInstance().getClan(_hall.getOwnerId()));
+			registerClan(ClanTable.getInstance().getClan(ownerId));
 		}
 		
 		_hall.banishForeigners();
@@ -519,6 +601,12 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		_siegeTask = ThreadPool.schedule(new SiegeStarts(), 3600000);
 	}
 	
+	/**
+	 * Starts the siege process for the stronghold.<br>
+	 * This method checks if there are enough attackers to proceed.<br>
+	 * It opens the outer doors and teleports the owner's members to the spawn location.<br>
+	 * A scheduled task is created to close the doors and banish non-participants after 300 seconds.
+	 */
 	@Override
 	public void startSiege()
 	{
@@ -562,12 +650,16 @@ public class BanditStronghold extends ClanHallSiegeEngine
 				_hall.openCloseDoor(door, false);
 			}
 			
+			super.startSiege();
 			_hall.getZone().banishNonSiegeParticipants();
-			
-			startSiege();
 		}, 300000);
 	}
 	
+	/**
+	 * This method initializes the siege event for all participating clans.<br>
+	 * It triggers the spawning of NPCs and populates player lists.<br>
+	 * If an error occurs during initialization, it calls {@code endSiege()}.
+	 */
 	@Override
 	public void onSiegeStarts()
 	{
@@ -575,9 +667,30 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		{
 			try
 			{
+				final int clanId = clan.getKey();
 				final ClanData data = clan.getValue();
-				doSpawns(clan.getKey(), data);
+				// The owner clan waits out the preliminary round, its NPC only joins the final round.
+				if (clanId != _hall.getOwnerId())
+				{
+					doSpawns(clanId, data);
+				}
+				
 				fillPlayerList(data);
+				
+				// Only the registered members take part, the rest of the clan stays out of the battle.
+				final Clan participant = ClanTable.getInstance().getClan(clanId);
+				if (participant != null)
+				{
+					for (Player member : participant.getOnlineMembers(0))
+					{
+						if (!data.players.contains(member.getObjectId()))
+						{
+							member.setSiegeState((byte) 0);
+							member.broadcastUserInfo();
+							member.setInHideoutSiege(false);
+						}
+					}
+				}
 			}
 			catch (Exception e)
 			{
@@ -587,12 +700,19 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Ends the current siege event.<br>
+	 * This method clears the hideout ID for the owner's clan if one exists.<br>
+	 * It also releases the hall resources and calls the superclass {@code endSiege} method.
+	 */
 	@Override
 	public void endSiege()
 	{
-		if (_hall.getOwnerId() > 0)
+		// A draw leaves the hall with its previous owner.
+		final int ownerId = _hall.getOwnerId();
+		if ((ownerId > 0) && _missionAccomplished)
 		{
-			final Clan clan = ClanTable.getInstance().getClan(_hall.getOwnerId());
+			final Clan clan = ClanTable.getInstance().getClan(ownerId);
 			clan.setHideoutId(0);
 			_hall.free();
 		}
@@ -600,6 +720,13 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		super.endSiege();
 	}
 	
+	/**
+	 * This method is called when a siege event finishes.<br>
+	 * It removes all participants from the current data set.<br>
+	 * The owner of the hall is removed without teleporting.<br>
+	 * All other participants are removed and teleported away.<br>
+	 * Finally, it clears all internal tables.
+	 */
 	@Override
 	public void onSiegeEnds()
 	{
@@ -621,17 +748,25 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		clearTables();
 	}
 	
+	/**
+	 * Retrieves the correct spawn location for a specific player.<br>
+	 * The owner receives the first primary spawn point.<br>
+	 * Challengers receive a spawn based on their assigned flag.
+	 * @param player The {@code Player} requesting the spawn location.
+	 * @return The {@code Location} where the player should spawn, or {@code null} if no valid location is found.
+	 */
 	@Override
 	public Location getInnerSpawnLoc(Player player)
 	{
 		Location loc = null;
-		if (player.getId() == _hall.getOwnerId())
+		final int clanId = player.getClanId();
+		if (clanId == _hall.getOwnerId())
 		{
 			loc = _hall.getZone().getSpawns().get(0);
 		}
 		else
 		{
-			final ClanData cd = _data.get(player.getId());
+			final ClanData cd = _data.get(clanId);
 			if (cd != null)
 			{
 				final int index = cd.flag - FLAG_RED;
@@ -649,18 +784,35 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		return loc;
 	}
 	
+	/**
+	 * Checks if a player is allowed to plant a flag.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the player can plant a flag, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canPlantFlag()
 	{
 		return false;
 	}
 	
+	/**
+	 * Checks if the door can be attacked automatically.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the door is auto-attackable, otherwise {@code false}.
+	 */
 	@Override
 	public boolean doorIsAutoAttackable()
 	{
 		return false;
 	}
 	
+	/**
+	 * Spawns the flag and warrior NPCs for a specific clan.<br>
+	 * This method handles the placement of entities based on the current siege phase.<br>
+	 * It also configures respawn delays and updates the AI ally list.
+	 * @param clanId The unique identifier for the clan.
+	 * @param data The {@code ClanData} object containing spawn information.
+	 */
 	void doSpawns(int clanId, ClanData data)
 	{
 		try
@@ -691,14 +843,18 @@ public class BanditStronghold extends ClanHallSiegeEngine
 			final Location loc = FLAG_COORDS[index];
 			
 			data.flagInstance = addSpawn(flagTemplate.getId(), loc);
-			data.flagInstance.getSpawn().setRespawnDelay(10000);
-			data.flagInstance.getSpawn().startRespawn();
+			final Spawn flagSpawn = data.flagInstance.getSpawn();
+			flagSpawn.setRespawnDelay(10000);
+			flagSpawn.startRespawn();
 			
 			data.warrior = addSpawn(mahumTemplate.getId(), loc);
-			data.warrior.getSpawn().setRespawnDelay(10000);
-			data.warrior.getSpawn().startRespawn();
+			data.warrior.setCrestClanId(clanId);
+			data.warrior.broadcastInfo();
+			final Spawn warriorSpawn = data.warrior.getSpawn();
+			warriorSpawn.setRespawnDelay(10000);
+			warriorSpawn.startRespawn();
 			
-			((SpecialSiegeGuardAI) data.warrior.getSpawn().getLastSpawn().getAI()).getAlly().addAll(data.players);
+			((Defender) warriorSpawn.getLastSpawn()).getAlly().addAll(data.players);
 		}
 		catch (Exception e)
 		{
@@ -706,6 +862,12 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Populates the {@code playersInstance} list with active {@code Player} objects.<br>
+	 * It iterates through all IDs stored in the {@code data} object.<br>
+	 * Only non-null players are added to the collection.
+	 * @param data The {@code ClanData} containing the player IDs to process.
+	 */
 	private void fillPlayerList(ClanData data)
 	{
 		for (int objId : data.players)
@@ -718,6 +880,20 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * @return the number of registered clans other than the owner clan
+	 */
+	private int getChallengerCount()
+	{
+		return _data.size() - (_data.containsKey(_hall.getOwnerId()) ? 1 : 0);
+	}
+	
+	/**
+	 * Registers a new {@code Clan} as an attacker in the siege.<br>
+	 * This method initializes the {@code SiegeClan} object and updates the internal data maps.<br>
+	 * It also saves the clan flag and leader member to the database.
+	 * @param clan The {@code Clan} object to register.
+	 */
 	private void registerClan(Clan clan)
 	{
 		final int clanId = clan.getId();
@@ -725,29 +901,45 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		getAttackers().put(clanId, sc);
 		
 		final ClanData data = new ClanData();
-		data.flag = ROYAL_FLAG + _data.size();
-		data.players.add(clan.getLeaderId());
+		// Challengers take the five colour flags in order, the owner clan raises the winner flag.
+		data.flag = (clanId == _hall.getOwnerId()) ? ROYAL_FLAG : (FLAG_RED + getChallengerCount());
+		final int leaderId = clan.getLeaderId();
+		data.players.add(leaderId);
 		_data.put(clanId, data);
 		
 		saveClan(clanId, data.flag);
-		saveMember(clanId, clan.getLeaderId());
+		saveMember(clanId, leaderId);
 	}
 	
+	/**
+	 * Stops the respawning of specific entities.<br>
+	 * This method removes the last spawned instances and disables respawns for both the flag and the warrior.
+	 * @param data The {@code ClanData} containing the instance information.
+	 */
 	private void doUnSpawns(ClanData data)
 	{
 		if (data.flagInstance != null)
 		{
-			data.flagInstance.getSpawn().stopRespawn();
-			data.flagInstance.getSpawn().getLastSpawn().deleteMe();
+			final Spawn flagInstanceSpawn = data.flagInstance.getSpawn();
+			flagInstanceSpawn.stopRespawn();
+			flagInstanceSpawn.getLastSpawn().deleteMe();
 		}
 		
 		if (data.warrior != null)
 		{
-			data.warrior.getSpawn().stopRespawn();
-			data.warrior.getSpawn().getLastSpawn().deleteMe();
+			final Spawn warriorSpawn = data.warrior.getSpawn();
+			warriorSpawn.stopRespawn();
+			warriorSpawn.getLastSpawn().deleteMe();
 		}
 	}
 	
+	/**
+	 * Removes a participant from the stronghold data.<br>
+	 * This method cleans up spawns and clears player lists.<br>
+	 * It optionally teleports players to town if requested.
+	 * @param clanId The unique identifier of the clan to remove.
+	 * @param teleport Set to {@code true} to move all participants to town.
+	 */
 	private void removeParticipant(int clanId, boolean teleport)
 	{
 		final ClanData dat = _data.remove(clanId);
@@ -755,19 +947,21 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		{
 			if (dat.flagInstance != null)
 			{
-				dat.flagInstance.getSpawn().stopRespawn();
-				if (dat.flagInstance.getSpawn().getLastSpawn() != null)
+				final Spawn flagSpawn = dat.flagInstance.getSpawn();
+				flagSpawn.stopRespawn();
+				if (flagSpawn.getLastSpawn() != null)
 				{
-					dat.flagInstance.getSpawn().getLastSpawn().deleteMe();
+					flagSpawn.getLastSpawn().deleteMe();
 				}
 			}
 			
 			if (dat.warrior != null)
 			{
-				dat.warrior.getSpawn().stopRespawn();
-				if (dat.warrior.getSpawn().getLastSpawn() != null)
+				final Spawn warriorSpawn = dat.warrior.getSpawn();
+				warriorSpawn.stopRespawn();
+				if (warriorSpawn.getLastSpawn() != null)
 				{
-					dat.warrior.getSpawn().getLastSpawn().deleteMe();
+					warriorSpawn.getLastSpawn().deleteMe();
 				}
 			}
 			
@@ -788,11 +982,22 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Checks if the player is allowed to pay for registration.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the player can pay, {@code false} otherwise.
+	 */
 	public boolean canPayRegistration()
 	{
 		return true;
 	}
 	
+	/**
+	 * Sends the registration page data to the player.<br>
+	 * This method displays the next siege date in an HTML message.<br>
+	 * It replaces a placeholder with the actual time from the hall object.
+	 * @param player The {@code Player} who will receive the message.
+	 */
 	private void sendRegistrationPageDate(Player player)
 	{
 		final NpcHtmlMessage msg = new NpcHtmlMessage(5);
@@ -801,6 +1006,12 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		player.sendPacket(msg);
 	}
 	
+	/**
+	 * Retrieves the HTML filename associated with a specific flag.<br>
+	 * This method maps an integer {@code flag} to its corresponding web page.
+	 * @param flag The unique identifier for the flag.
+	 * @return The name of the HTML file as a {@code String}.
+	 */
 	public String getFlagHtml(int flag)
 	{
 		String result = "35437-14a.htm";
@@ -836,6 +1047,12 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		return result;
 	}
 	
+	/**
+	 * Retrieves the HTML file path for a specific ally.<br>
+	 * This method maps an ally ID to its corresponding web resource.
+	 * @param ally The unique identifier of the ally.
+	 * @return A {@code String} containing the filename or {@code null}.
+	 */
 	public String getAllyHtml(int ally)
 	{
 		String result = null;
@@ -871,6 +1088,11 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		return result;
 	}
 	
+	/**
+	 * Loads the list of attacking clans from the database.<br>
+	 * This method populates the internal attacker data for the current hall.<br>
+	 * It also triggers the loading of individual members for each clan.
+	 */
 	@Override
 	public void loadAttackers()
 	{
@@ -910,6 +1132,12 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Loads the list of attacker members from the database for a specific clan.<br>
+	 * It retrieves all object IDs associated with the provided {@code clanId}.<br>
+	 * The results are added to the existing player list in the internal data map.
+	 * @param clanId The unique identifier of the clan to load members for.
+	 */
 	private void loadAttackerMembers(int clanId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -938,6 +1166,14 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Saves the current clan information to the database.<br>
+	 * This method updates the hall record with the provided {@code clanId} and {@code flag}.<br>
+	 * It handles the database connection and executes the update query.<br>
+	 * If an error occurs, it logs a warning message.
+	 * @param clanId The unique identifier of the clan to save.
+	 * @param flag The specific flag value associated with the clan.
+	 */
 	private void saveClan(int clanId, int flag)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -956,6 +1192,13 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Saves the NPC data to the database.<br>
+	 * This method uses a {@code PreparedStatement} to execute the save query.<br>
+	 * It logs a warning if an exception occurs during the process.
+	 * @param npc The unique identifier for the {@code Npc}.
+	 * @param clanId The unique identifier for the {@code Clan}.
+	 */
 	private void saveNpc(int npc, int clanId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -972,6 +1215,12 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Saves a member to the database for a specific hall.<br>
+	 * This method updates the attacker records using the provided IDs.
+	 * @param clanId The unique identifier of the clan.
+	 * @param objectId The unique identifier of the object or member.
+	 */
 	private void saveMember(int clanId, int objectId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -989,17 +1238,23 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Clears the database records for a specific hall.<br>
+	 * This method removes data from both clan and attacker tables.<br>
+	 * It uses the unique ID of the current hall to identify which rows to delete.
+	 */
 	private void clearTables()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
 		{
 			final PreparedStatement stat1 = con.prepareStatement(SQL_CLEAR_CLAN);
-			stat1.setInt(1, _hall.getId());
+			final int hallId = _hall.getId();
+			stat1.setInt(1, hallId);
 			stat1.execute();
 			stat1.close();
 			
 			final PreparedStatement stat2 = con.prepareStatement(SQL_CLEAR_CLAN_ATTACKERS);
-			stat2.setInt(1, _hall.getId());
+			stat2.setInt(1, hallId);
 			stat2.execute();
 			stat2.close();
 		}
@@ -1019,6 +1274,11 @@ public class BanditStronghold extends ClanHallSiegeEngine
 		Npc flagInstance = null;
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It initializes a new instance of {@code BanditStronghold}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new BanditStronghold();

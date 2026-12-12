@@ -91,6 +91,11 @@ public class Q11021_RedGemNecklace1 extends Quest
 		{
 			case "30564-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

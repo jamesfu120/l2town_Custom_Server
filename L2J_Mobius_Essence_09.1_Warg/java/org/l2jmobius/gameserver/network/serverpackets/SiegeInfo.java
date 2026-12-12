@@ -25,23 +25,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.GameClient;
-import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Shows the Siege Info<br>
- * <br>
- * c = c9<br>
- * d = CastleID<br>
- * d = Show Owner Controls (0x00 default || >=0x02(mask?) owner)<br>
- * d = Owner ClanID<br>
- * S = Owner ClanName<br>
- * S = Owner Clan LeaderName<br>
- * d = Owner AllyID<br>
- * S = Owner AllyName<br>
- * d = current time (seconds)<br>
- * d = Siege time (seconds) (0 for selectable)<br>
- * d = (UNKNOW) Siege Time Select Related?
+ * This packet provides information regarding the current siege status.<br>
+ * It contains details such as the {@code CastleID}, owner clan data, and remaining siege time.
  * @author KenM
  */
 public class SiegeInfo extends ServerPacket
@@ -49,6 +37,12 @@ public class SiegeInfo extends ServerPacket
 	private final Castle _castle;
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code SiegeInfo} packet.<br>
+	 * This packet provides information about a specific siege to a player.
+	 * @param castle The {@code Castle} object containing the siege data.
+	 * @param player The {@code Player} who will receive this information.
+	 */
 	public SiegeInfo(Castle castle, Player player)
 	{
 		_castle = castle;
@@ -63,7 +57,9 @@ public class SiegeInfo extends ServerPacket
 		{
 			buffer.writeInt(_castle.getResidenceId());
 			final int ownerId = _castle.getOwnerId();
-			buffer.writeInt((ownerId == _player.getClanId()) && (_player.isClanLeader()));
+			final int clanId = _player.getClanId();
+			final boolean isClanLeader = _player.isClanLeader();
+			buffer.writeInt((ownerId == clanId) && (isClanLeader));
 			buffer.writeInt(ownerId);
 			if (ownerId > 0)
 			{
@@ -77,7 +73,10 @@ public class SiegeInfo extends ServerPacket
 				}
 				else
 				{
-					PacketLogger.warning("Null owner for castle: " + _castle.getName());
+					buffer.writeString(""); // Clan Name
+					buffer.writeString(""); // Clan Leader Name
+					buffer.writeInt(0); // Ally ID
+					buffer.writeString(""); // Ally Name
 				}
 			}
 			else
@@ -89,7 +88,7 @@ public class SiegeInfo extends ServerPacket
 			}
 			
 			buffer.writeInt((int) (System.currentTimeMillis() / 1000));
-			if (!_castle.isTimeRegistrationOver() && _player.isClanLeader() && (_player.getClanId() == _castle.getOwnerId()))
+			if (!_castle.isTimeRegistrationOver() && isClanLeader && (clanId == ownerId))
 			{
 				final Calendar cal = Calendar.getInstance();
 				cal.setTimeInMillis(_castle.getSiegeDate().getTimeInMillis());

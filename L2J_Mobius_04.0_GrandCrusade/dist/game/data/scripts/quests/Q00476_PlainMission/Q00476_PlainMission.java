@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00476_PlainMission;
 
@@ -23,60 +27,49 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
  * Plain Mission (476)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q00476_PlainMission extends Quest
 {
 	// NPCs
 	private static final int ADVENTURER = 32327;
 	private static final int ANDREI = 31292;
-	private static final int[] GRENDEL =
-	{
-		21290,
-		21291,
-		21292,
-	};
-	private static final int[] BUFFALO =
-	{
-		21286,
-		21287,
-		21288,
-	};
-	private static final int[] ANTELOPE =
-	{
-		21278,
-		21279,
-		21280,
-	};
-	private static final int[] BANDERSNATCH =
-	{
-		21282,
-		21283,
-		21284,
-	};
+	private static final int ANTELOPE = 21278;
+	private static final int ANTELOPE_II = 21279;
+	private static final int ANTELOPE_III = 21280;
+	private static final int BANDERSNATCH = 21282;
+	private static final int BANDERSNATCH_II = 21283;
+	private static final int BANDERSNATCH_III = 21284;
+	private static final int BUFFALO = 21286;
+	private static final int BUFFALO_II = 21287;
+	private static final int BUFFALO_III = 21288;
+	private static final int GRENDEL = 21290;
+	private static final int GRENDEL_II = 21291;
+	private static final int GRENDEL_III = 21292;
 	
 	// Misc
 	private static final int MIN_LEVEL = 65;
 	private static final int MAX_LEVEL = 69;
+	
+	// Rewards
+	private static final int EXP_REWARD = 4685175;
+	private static final int SP_REWARD = 1124;
+	private static final int ADENA_REWARD = 142200;
 	
 	public Q00476_PlainMission()
 	{
 		super(476);
 		addStartNpc(ADVENTURER);
 		addTalkId(ADVENTURER, ANDREI);
-		addKillId(BANDERSNATCH);
-		addKillId(ANTELOPE);
-		addKillId(BUFFALO);
-		addKillId(GRENDEL);
-		addCondLevel(MIN_LEVEL, MAX_LEVEL, "");
+		addKillId(ANTELOPE, ANTELOPE_II, ANTELOPE_III, BANDERSNATCH, BANDERSNATCH_II, BANDERSNATCH_III, BUFFALO, BUFFALO_II, BUFFALO_III, GRENDEL, GRENDEL_II, GRENDEL_III);
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "32327-07.htm");
 	}
 	
 	@Override
@@ -99,7 +92,16 @@ public class Q00476_PlainMission extends Quest
 			}
 			case "32327-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setMemoStateEx(ANTELOPE, 0);
+				qs.setMemoStateEx(BANDERSNATCH, 0);
+				qs.setMemoStateEx(BUFFALO, 0);
+				qs.setMemoStateEx(GRENDEL, 0);
 				htmltext = event;
 				break;
 			}
@@ -126,25 +128,28 @@ public class Q00476_PlainMission extends Quest
 			}
 			case State.STARTED:
 			{
-				if (qs.isCond(1))
+				if (npc.getId() == ADVENTURER)
 				{
-					htmltext = npc.getId() == ADVENTURER ? "32327-05.html" : "31292-03.html";
-				}
-				else if (qs.isCond(2))
-				{
-					if (npc.getId() == ADVENTURER)
+					if (qs.isCond(1))
+					{
+						htmltext = "32327-05.html";
+					}
+					else if (qs.isCond(2))
 					{
 						htmltext = "32327-06.html";
 					}
-					else if (npc.getId() == ANDREI)
+				}
+				else if (npc.getId() == ANDREI)
+				{
+					if (qs.isCond(1))
 					{
-						qs.exitQuest(QuestType.DAILY, true);
-						giveAdena(player, 142_200, true);
-						if (player.getLevel() >= MIN_LEVEL)
-						{
-							addExpAndSp(player, 4_685_175, 1_124);
-						}
-						
+						htmltext = "31292-03.html";
+					}
+					else if (qs.isCond(2))
+					{
+						qs.exitQuest(QuestFinishType.DAILY, true);
+						giveAdena(player, ADENA_REWARD, true);
+						addExpAndSp(player, EXP_REWARD, SP_REWARD);
 						htmltext = "31292-01.html";
 					}
 				}
@@ -174,45 +179,64 @@ public class Q00476_PlainMission extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isCond(1))
 		{
-			int killedAntelope = qs.getInt("killed_" + ANTELOPE[0]);
-			int killedBandersnatch = qs.getInt("killed_" + BANDERSNATCH[0]);
-			int killedBuffalo = qs.getInt("killed_" + BUFFALO[0]);
-			int killedGrendel = qs.getInt("killed_" + GRENDEL[0]);
-			if (ArrayUtil.contains(ANTELOPE, npc.getId()))
+			switch (npc.getId())
 			{
-				if (killedAntelope < 45)
+				case ANTELOPE:
+				case ANTELOPE_II:
+				case ANTELOPE_III:
 				{
-					killedAntelope++;
-					qs.set("killed_" + ANTELOPE[0], killedAntelope);
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					final int killedAntelope = qs.getMemoStateEx(ANTELOPE);
+					if (killedAntelope < 12)
+					{
+						qs.setMemoStateEx(ANTELOPE, killedAntelope + 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
 				}
-			}
-			else if (ArrayUtil.contains(BANDERSNATCH, npc.getId()))
-			{
-				if (killedBandersnatch < 45)
+				case BANDERSNATCH:
+				case BANDERSNATCH_II:
+				case BANDERSNATCH_III:
 				{
-					killedBandersnatch++;
-					qs.set("killed_" + BANDERSNATCH[0], killedBandersnatch);
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					final int killedBandersnatch = qs.getMemoStateEx(BANDERSNATCH);
+					if (killedBandersnatch < 12)
+					{
+						qs.setMemoStateEx(BANDERSNATCH, killedBandersnatch + 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
 				}
-			}
-			else if (ArrayUtil.contains(BUFFALO, npc.getId()))
-			{
-				if (killedBuffalo < 45)
+				case BUFFALO:
+				case BUFFALO_II:
+				case BUFFALO_III:
 				{
-					killedBuffalo++;
-					qs.set("killed_" + BUFFALO[0], killedBuffalo);
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					final int killedBuffalo = qs.getMemoStateEx(BUFFALO);
+					if (killedBuffalo < 12)
+					{
+						qs.setMemoStateEx(BUFFALO, killedBuffalo + 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
 				}
-			}
-			else if (killedGrendel < 45)
-			{
-				killedGrendel++;
-				qs.set("killed_" + GRENDEL[0], killedGrendel);
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				case GRENDEL:
+				case GRENDEL_II:
+				case GRENDEL_III:
+				{
+					final int killedGrendel = qs.getMemoStateEx(GRENDEL);
+					if (killedGrendel < 12)
+					{
+						qs.setMemoStateEx(GRENDEL, killedGrendel + 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
+				}
 			}
 			
-			if ((killedAntelope == 45) && (killedBandersnatch == 45) && (killedBuffalo == 45) && (killedGrendel == 45))
+			final int killedAntelopes = qs.getMemoStateEx(ANTELOPE);
+			final int killedBandersnatches = qs.getMemoStateEx(BANDERSNATCH);
+			final int killedBuffalos = qs.getMemoStateEx(BUFFALO);
+			final int killedGrendels = qs.getMemoStateEx(GRENDEL);
+			
+			if ((killedAntelopes == 45) && (killedBandersnatches == 45) && (killedBuffalos == 45) && (killedGrendels == 45))
 			{
 				qs.setCond(2, true);
 			}
@@ -226,10 +250,10 @@ public class Q00476_PlainMission extends Quest
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(4);
-			npcLogList.add(new NpcLogListHolder(ANTELOPE[0], false, qs.getInt("killed_" + ANTELOPE[0])));
-			npcLogList.add(new NpcLogListHolder(BANDERSNATCH[0], false, qs.getInt("killed_" + BANDERSNATCH[0])));
-			npcLogList.add(new NpcLogListHolder(BUFFALO[0], false, qs.getInt("killed_" + BUFFALO[0])));
-			npcLogList.add(new NpcLogListHolder(GRENDEL[0], false, qs.getInt("killed_" + GRENDEL[0])));
+			npcLogList.add(new NpcLogListHolder(ANTELOPE, false, qs.getMemoStateEx(ANTELOPE)));
+			npcLogList.add(new NpcLogListHolder(BANDERSNATCH, false, qs.getMemoStateEx(BANDERSNATCH)));
+			npcLogList.add(new NpcLogListHolder(BUFFALO, false, qs.getMemoStateEx(BUFFALO)));
+			npcLogList.add(new NpcLogListHolder(GRENDEL, false, qs.getMemoStateEx(GRENDEL)));
 			return npcLogList;
 		}
 		

@@ -22,20 +22,27 @@ package org.l2jmobius.gameserver.taskmanagers;
 
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * Manages the expiration of items based on their remaining lifetime.<br>
+ * This task periodically checks for and removes expired {@code Item} instances from the world.
  * @author Mobius
  */
 public class ItemLifeTimeTaskManager implements Runnable
 {
 	private static final Map<Item, Long> ITEMS = new ConcurrentHashMap<>();
-	private static boolean _working = false;
+	private static final AtomicBoolean WORKING = new AtomicBoolean();
 	
+	/**
+	 * Initializes the task manager.<br>
+	 * This constructor schedules the {@code run} method to execute every {@code 1000} milliseconds.<br>
+	 * It sets up the background thread for managing item lifetimes.
+	 */
 	protected ItemLifeTimeTaskManager()
 	{
 		ThreadPool.scheduleAtFixedRate(this, 1000, 1000);
@@ -44,27 +51,27 @@ public class ItemLifeTimeTaskManager implements Runnable
 	@Override
 	public void run()
 	{
-		if (_working)
+		if (!WORKING.compareAndSet(false, true))
 		{
 			return;
 		}
-		
-		_working = true;
 		
 		try
 		{
 			if (!ITEMS.isEmpty())
 			{
 				final long currentTime = System.currentTimeMillis();
-				final Iterator<Entry<Item, Long>> iterator = ITEMS.entrySet().iterator();
-				Entry<Item, Long> entry;
+				final Iterator<Item> iterator = ITEMS.keySet().iterator();
+				Item item;
+				Long time;
 				
 				while (iterator.hasNext())
 				{
-					entry = iterator.next();
-					if (currentTime > entry.getValue())
+					item = iterator.next();
+					time = ITEMS.get(item);
+					if ((time != null) && (currentTime > time.longValue()))
 					{
-						entry.getKey().endOfLife();
+						item.endOfLife();
 						iterator.remove();
 					}
 				}
@@ -72,20 +79,37 @@ public class ItemLifeTimeTaskManager implements Runnable
 		}
 		finally
 		{
-			_working = false;
+			WORKING.set(false);
 		}
 	}
 	
+	/**
+	 * Adds an {@code Item} to the tracking system.<br>
+	 * It associates the item with a specific end time.<br>
+	 * The item is only added if it is not already present.
+	 * @param item The {@code Item} instance to track.
+	 * @param endTime The timestamp when the item should expire.
+	 */
 	public void add(Item item, long endTime)
 	{
 		ITEMS.putIfAbsent(item, endTime);
 	}
 	
+	/**
+	 * Removes a specific {@code Item} from the active tracking list.<br>
+	 * This method updates the internal map to stop monitoring the item's lifetime.
+	 * @param item The {@code Item} instance to be removed.
+	 */
 	public void remove(Item item)
 	{
 		ITEMS.remove(item);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code ItemLifeTimeTaskManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.
+	 * @return The active {@code ItemLifeTimeTaskManager} instance.
+	 */
 	public static ItemLifeTimeTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

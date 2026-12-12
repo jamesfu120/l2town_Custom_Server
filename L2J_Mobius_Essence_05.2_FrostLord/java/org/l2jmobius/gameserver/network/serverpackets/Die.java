@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a {@code Creature} dies.<br>
+ * It contains information regarding the death event for synchronization.
  * @author Mobius
  */
 public class Die extends ServerPacket
@@ -52,6 +54,12 @@ public class Die extends ServerPacket
 	private int _delayFeather = 0;
 	private Player _player;
 	
+	/**
+	 * Creates a new {@code Die} packet for a specific creature.<br>
+	 * This constructor calculates the death destination and resurrection status based on the {@code Creature}.<br>
+	 * It determines if the entity should return to a village, clan hall, castle, or fortress.
+	 * @param creature The {@code Creature} that has died.
+	 */
 	public Die(Creature creature)
 	{
 		_objectId = creature.getObjectId();
@@ -157,6 +165,14 @@ public class Die extends ServerPacket
 		buffer.writeInt(0);
 	}
 	
+	/**
+	 * Calculates and writes resurrection costs to the buffer based on player level.<br>
+	 * It checks both Adena and L-Coin payment configurations.<br>
+	 * The method determines the correct fee and percentage for the given original value.
+	 * @param buffer The {@code WriteBuffer} used to store the resulting values.
+	 * @param player The {@code Player} whose level and stats are checked.
+	 * @param originalValue The base value used to determine the specific resurrection cost.
+	 */
 	private void getValues(WriteBuffer buffer, Player player, int originalValue)
 	{
 		if ((PlayerConfig.RESURRECT_BY_PAYMENT_FIRST_RESURRECT_VALUES == null) || (PlayerConfig.RESURRECT_BY_PAYMENT_SECOND_RESURRECT_VALUES == null))

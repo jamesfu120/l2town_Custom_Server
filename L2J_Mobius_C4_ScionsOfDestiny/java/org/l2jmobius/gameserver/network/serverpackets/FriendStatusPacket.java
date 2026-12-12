@@ -21,21 +21,30 @@
 package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to update the status of a friend.<br>
+ * It provides information regarding whether a specific friend is currently online or offline.
+ */
 public class FriendStatusPacket extends ServerPacket
 {
 	private final boolean _online;
 	private final int _objid;
 	private final String _name;
 	
+	/**
+	 * Creates a new {@code FriendStatusPacket} for a specific player.<br>
+	 * This constructor retrieves the name and online status based on the provided ID.
+	 * @param objId The unique identifier of the player.
+	 */
 	public FriendStatusPacket(int objId)
 	{
 		_objid = objId;
-		_name = CharInfoTable.getInstance().getNameById(objId);
+		_name = PlayerInfoTable.getInstance().getNameById(objId);
 		_online = World.getPlayer(objId) != null;
 	}
 	

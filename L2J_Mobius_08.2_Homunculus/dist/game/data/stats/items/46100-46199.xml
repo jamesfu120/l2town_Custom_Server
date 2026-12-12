@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46101" name="Treasure Map - Turek Orc's Legacy" additionalName="Not in Use" type="EtcItem">
 		<!-- A map showing the location of some treasure. It says, "Glory to the Turek Orcs". It looks like it is related to the Turek Orcs. -->
@@ -19,6 +20,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46102" name="Zaken's Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain a useful item. -->
@@ -26,6 +28,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18398" level="1" /> <!-- Zaken's Treasure Chest -->
 		</skills>
@@ -36,6 +39,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18399" level="1" /> <!-- Leona Blackbird's Treasure Chest -->
 		</skills>
@@ -46,6 +50,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18400" level="1" /> <!-- Beora's Treasure Chest -->
 		</skills>
@@ -56,6 +61,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18401" level="1" /> <!-- Gladiator's Treasure Chest -->
 		</skills>
@@ -66,6 +72,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18402" level="1" /> <!-- Raymond's Treasure Chest -->
 		</skills>
@@ -76,6 +83,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18403" level="1" /> <!-- Turek Orc's Treasure Chest -->
 		</skills>
@@ -89,6 +97,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18404" level="1" /> <!-- Drake Maul Appearance Stone (30-day) -->
 		</skills>
@@ -102,6 +111,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18405" level="1" /> <!-- Freya's Staff Appearance Stone (30-day) -->
 		</skills>
@@ -115,6 +125,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18406" level="1" /> <!-- Spezion's Claw Appearance Stone (30-day) -->
 		</skills>
@@ -128,6 +139,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18407" level="1" /> <!-- Maliss Stormer Appearance Stone (30-day) -->
 		</skills>
@@ -141,6 +153,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18408" level="1" /> <!-- Steregos' Dagger Appearance Stone (30-day) -->
 		</skills>
@@ -154,6 +167,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18409" level="1" /> <!-- Ron's Dual Blunt Weapon Appearance Stone (30-day) -->
 		</skills>
@@ -167,6 +181,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18420" level="1" /> <!-- Drake Maul Appearance Stone -->
 		</skills>
@@ -180,6 +195,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18421" level="1" /> <!-- Freya's Staff Appearance Stone -->
 		</skills>
@@ -193,6 +209,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18422" level="1" /> <!-- Spezion's Claw Appearance Stone -->
 		</skills>
@@ -206,6 +223,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18423" level="1" /> <!-- Maliss Stormer Appearance Stone -->
 		</skills>
@@ -219,6 +237,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18424" level="1" /> <!-- Steregos' Dagger Appearance Stone -->
 		</skills>
@@ -232,6 +251,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18425" level="1" /> <!-- Ron's Dual Blunt Weapon Appearance Stone -->
 		</skills>
@@ -373,6 +393,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46131" name="Kelbim Exclusive Weapon" type="Weapon">
 		<!-- Exclusive weapon of Kelbim. -->
@@ -406,6 +427,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46133" name="Dark Atelia Neutralizer" type="EtcItem">
 		<!-- A neutralizer that prevents addiction of the by-product that is produced when creating Dark Atelia. All the Embryo in the Atelia Fortress carry this neutralizer. -->
@@ -418,6 +440,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46134" name="Blackbird Report - Glenkinchie" type="EtcItem">
 		<!-- Glenkinchie's report to Elikia. It presents information about the Embryo. -->
@@ -429,6 +452,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46135" name="Blackbird Report - Hurak" type="EtcItem">
 		<!-- Hurak's report to Elikia. It presents information about the Embryo. -->
@@ -440,6 +464,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46136" name="Blackbird Report - Laffian" type="EtcItem">
 		<!-- Laffian's report to Elikia. It presents information about the Embryo. -->
@@ -451,6 +476,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46137" name="Blackbird Report - Sherry" type="EtcItem">
 		<!-- Sherry's report to Elikia. It presents information about the Embryo. -->
@@ -462,6 +488,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46138" name="Low-grade Honorary Member Certificate" type="EtcItem">
 		<!-- A certificate that proves that you are an honorary member of the Aden Vanguard. You haven't been recognized by every member yet. -->
@@ -518,6 +545,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46143" name="Stronghold Repair Tools" type="EtcItem">
 		<!-- Tools to repair the stronghold. Take it to the Aden Stronghold. -->
@@ -529,6 +557,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46144" name="Kelbim's Armor Piece" type="EtcItem">
 		<!-- A piece of the armor that Kelbim was wearing. Kaysia needs it in order to find out what the Embryo are using the Atelia for. Take it to Kaysia in the Town of Oren. -->
@@ -540,6 +569,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46145" name="Black Atelia Powder" type="EtcItem">
 		<!-- Powder from the Giant Atelia that turned black. It will be useful in finding out how it's different from the Atelia of the Wind Spirit Realm. Take it to Kaysia in the Town of Oren. -->
@@ -551,6 +581,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46146" name="Atelia Fortress Stronghold I Teleport Device" additionalName="24-hr" type="EtcItem">
 		<!-- A teleport device that takes you to Stronghold I. It was brought from Aden in order to facilitate movement. Because of the instability in the Atelia Fortress, it can only be used for 24 h. -->
@@ -562,6 +593,7 @@
 		<set name="weight" val="150" />
 		<set name="time" val="1440" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46147" name="Atelia Fortress Stronghold II Teleport Device" additionalName="24-hr" type="EtcItem">
 		<!-- A teleport device that takes you to Stronghold II. It was brought from Aden in order to facilitate movement. Because of the instability in the Atelia Fortress, it can only be used for 24 h. -->
@@ -573,6 +605,7 @@
 		<set name="weight" val="150" />
 		<set name="time" val="1440" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46148" name="Atelia Fortress Stronghold III Teleport Device" additionalName="24-hr" type="EtcItem">
 		<!-- A teleport device that takes you to Stronghold III. It was brought from Aden in order to facilitate movement. Because of the instability in the Atelia Fortress, it can only be used for 24 h. -->
@@ -584,6 +617,7 @@
 		<set name="weight" val="150" />
 		<set name="time" val="1440" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46149" name="Atelia Fortress Stronghold IV Teleport Device" additionalName="24-hr" type="EtcItem">
 		<!-- A teleport device that takes you to Stronghold IV. It was brought from Aden in order to facilitate movement. Because of the instability in the Atelia Fortress, it can only be used for 24 h. -->
@@ -595,6 +629,7 @@
 		<set name="weight" val="150" />
 		<set name="time" val="1440" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46150" name="Superior Giant's Codex - Chapter 1" type="EtcItem">
 		<!-- Superior Giant's Codex. Rare item needed for enchanting skills between +11~+20 after Awakening. -->
@@ -746,6 +781,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46165" name="Ferin's Reward Box" type="EtcItem">
 		<!-- Reward for helping Ferin and her people. Double-click to open. -->
@@ -755,6 +791,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46166" name="Barton's Letter" type="EtcItem">
 		<!-- A letter from the first stronghold's Barton to the Aden Vanguard Captain Adolph. Take it to Adolph in the Blackbird Campsite. -->
@@ -765,6 +802,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46167" name="Hayuk's Letter" type="EtcItem">
 		<!-- A letter from the second stronghold's Hayuk to the Aden Vanguard Captain Adolph. Take it to Adolph in the Blackbird Campsite. -->
@@ -775,6 +813,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46168" name="Elise's Letter" type="EtcItem">
 		<!-- A letter from the third stronghold's Elise to the Aden Vanguard Captain Adolph. Take it to Adolph in the Blackbird Campsite. -->
@@ -785,6 +824,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46169" name="Eliyah's Letter" type="EtcItem">
 		<!-- A letter from the fourth stronghold's Elliyah to the Aden Vanguard Captain Adolph. Take it to Adolph in the Blackbird Campsite. -->
@@ -795,6 +835,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46170" name="Atelia Fortress Protection Box" additionalName="Event" type="EtcItem">
 		<!-- Reward for Drew's Golden Dice event. -->
@@ -896,6 +937,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46179" name="Male Swimwear No.1" type="Armor">
 		<!-- Swimwear for male characters. -->
@@ -962,6 +1004,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46185" name="Agathion - Anakim Holy Barrier" type="Armor">
 		<!-- Charm that summons Agathion Anakim Holy Barrier, which consists of Anakim's 5 spheres. <Item Skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enchant Attribute Attack Boost: Attribute Attack +30 each. 3. Anakim Blessing: XP and SP gained +3%. -->
@@ -971,6 +1014,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17551" level="1" /> <!-- Balanced Power -->
 			<skill id="17552" level="1" /> <!-- Attribute Enchant -->
@@ -990,6 +1034,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17551" level="1" /> <!-- Balanced Power -->
 			<skill id="17552" level="1" /> <!-- Attribute Enchant -->

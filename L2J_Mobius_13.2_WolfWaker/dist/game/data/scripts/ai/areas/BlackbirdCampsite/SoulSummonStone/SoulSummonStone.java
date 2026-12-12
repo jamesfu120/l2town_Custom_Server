@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Soul Summon Stone AI.
+ * This class handles the artificial intelligence for the {@code SoulSummonStone} entity.<br>
+ * It defines the behaviors and logic for this specific scriptable NPC.
  * @author NviX
  */
 public class SoulSummonStone extends Script
@@ -44,6 +45,11 @@ public class SoulSummonStone extends Script
 	// Misc
 	private Npc _boss;
 	
+	/**
+	 * Private constructor for the {@code SoulSummonStone} class.<br>
+	 * It initializes the NPC IDs and script events.<br>
+	 * This method is not intended to be called from outside this class.
+	 */
 	private SoulSummonStone()
 	{
 		addStartNpc(SOUL_SUMMON_STONE);
@@ -52,6 +58,14 @@ public class SoulSummonStone extends Script
 		addKillId(SUMMONED_HARPAS, SUMMONED_GARP, SUMMONED_MORICKS);
 	}
 	
+	/**
+	 * Handles specific events for the Soul Summon Stone script.<br>
+	 * It manages boss spawning logic based on player items and current state.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} representing the HTML file to display or the result of the super method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -89,15 +103,27 @@ public class SoulSummonStone extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34434.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code SoulSummonStone} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SoulSummonStone();

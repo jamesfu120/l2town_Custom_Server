@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is sent to the client to provide a list of available commissions.<br>
+ * It contains data for {@code CommissionItem} objects that the player can view.
  * @author Mobius
  */
 public class ExResponseCommissionList extends AbstractItemPacket
@@ -42,21 +44,49 @@ public class ExResponseCommissionList extends AbstractItemPacket
 	private final int _chunkId;
 	private final int _listIndexStart;
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionList} with an empty list of items.<br>
+	 * This constructor uses the default values for chunk ID and index start.
+	 * @param replyType The type of commission reply to send.
+	 */
 	public ExResponseCommissionList(CommissionListReplyType replyType)
 	{
 		this(replyType, Collections.emptyList(), 0);
 	}
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionList} packet.<br>
+	 * This constructor initializes the packet with a specific reply type and a list of items.<br>
+	 * It sets the default chunk ID to {@code 0}.
+	 * @param replyType The type of commission reply to send.
+	 * @param items The list of {@code CommissionItem} objects to include in the packet.
+	 */
 	public ExResponseCommissionList(CommissionListReplyType replyType, List<CommissionItem> items)
 	{
 		this(replyType, items, 0);
 	}
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionList} packet with a specific chunk ID.<br>
+	 * This constructor sets the initial list index to {@code 0}.
+	 * @param replyType The type of commission reply.
+	 * @param items The list of commission items to include.
+	 * @param chunkId The unique identifier for the current data chunk.
+	 */
 	public ExResponseCommissionList(CommissionListReplyType replyType, List<CommissionItem> items, int chunkId)
 	{
 		this(replyType, items, chunkId, 0);
 	}
 	
+	/**
+	 * Constructs a new {@code ExResponseCommissionList} packet.<br>
+	 * This constructor initializes the packet with specific commission data.<br>
+	 * It is used to send a chunk of items to the client.
+	 * @param replyType The type of the commission reply.
+	 * @param items The list of {@code CommissionItem} objects to include.
+	 * @param chunkId The unique identifier for the current data chunk.
+	 * @param listIndexStart The starting index position within the list.
+	 */
 	public ExResponseCommissionList(CommissionListReplyType replyType, List<CommissionItem> items, int chunkId, int listIndexStart)
 	{
 		_replyType = replyType;

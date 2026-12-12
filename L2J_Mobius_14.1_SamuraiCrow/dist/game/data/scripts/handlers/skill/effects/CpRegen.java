@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the regeneration of {@code CP} over time.<br>
+ * This effect applies a periodic increase to the target's {@code CP} stat.
  * @author Sdw
  */
 public class CpRegen extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code CpRegen} effect.<br>
+	 * This constructor initializes the regeneration rate based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public CpRegen(StatSet params)
 	{
 		super(params, Stat.REGENERATE_CP_RATE);

@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles administrative commands related to the {@code Olympiad} system.<br>
+ * This class allows administrators to manage and interact with active olympiads via chat commands.
  * @author UnAfraid
  */
 public class AdminOlympiad implements IAdminCommandHandler
@@ -45,6 +47,14 @@ public class AdminOlympiad implements IAdminCommandHandler
 		"admin_setolypoints",
 	};
 	
+	/**
+	 * Processes administrative commands related to Olympiad management.<br>
+	 * This method handles adding, removing, and setting noble points for players.<br>
+	 * It also allows starting an Olympiad game between two specific players.
+	 * @param command The raw command string entered by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was successfully executed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -226,6 +236,13 @@ public class AdminOlympiad implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Converts the next token from a {@code StringTokenizer} into an integer.<br>
+	 * It checks if the token is numeric before decoding.<br>
+	 * Returns -1 if the token is not a valid number.
+	 * @param st The {@code StringTokenizer} to read from.
+	 * @return The decoded integer value or -1 if invalid.
+	 */
 	private int parseInt(StringTokenizer st)
 	{
 		final String token = st.nextToken();
@@ -237,9 +254,17 @@ public class AdminOlympiad implements IAdminCommandHandler
 		return Integer.decode(token);
 	}
 	
+	/**
+	 * Retrieves the {@code StatSet} for a specific player.<br>
+	 * If no stats exist, it creates a new set with default values.<br>
+	 * The new set is then saved to the {@code Olympiad} manager.
+	 * @param player The {@code Player} object to retrieve stats for.
+	 * @return The {@code StatSet} associated with the player.
+	 */
 	private StatSet getPlayerSet(Player player)
 	{
-		StatSet statDat = Olympiad.getNobleStats(player.getObjectId());
+		final int objectId = player.getObjectId();
+		StatSet statDat = Olympiad.getNobleStats(objectId);
 		if (statDat == null)
 		{
 			statDat = new StatSet();
@@ -252,12 +277,20 @@ public class AdminOlympiad implements IAdminCommandHandler
 			statDat.set(Olympiad.COMP_DRAWN, 0);
 			statDat.set(Olympiad.COMP_DONE_WEEK, 0);
 			statDat.set("to_save", true);
-			Olympiad.addNobleStats(player.getObjectId(), statDat);
+			Olympiad.addNobleStats(objectId, statDat);
 		}
 		
 		return statDat;
 	}
 	
+	/**
+	 * Verifies if a {@code Player} is eligible for an olympiad action.<br>
+	 * It checks the subclass status, class level, noble points, and registration.<br>
+	 * If any requirement fails, it sends a system message to the {@code activeChar}.
+	 * @param player The {@code Player} being checked.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the player meets all requirements, {@code false} otherwise.
+	 */
 	private boolean checkplayer(Player player, Player activeChar)
 	{
 		if (player.isSubClassActive())
@@ -284,6 +317,11 @@ public class AdminOlympiad implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this class.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

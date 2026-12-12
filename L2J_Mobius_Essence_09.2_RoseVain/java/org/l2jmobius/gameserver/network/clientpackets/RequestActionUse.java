@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopManageList;
 
 /**
- * This class manages the action use request packet.
+ * This class handles the {@code RequestActionUse} packet sent by the client.<br>
+ * It processes requests for using various in-game actions such as items or skills. The packet is used to trigger interactions between the player and the game world.
  * @author Mobius
  */
 public class RequestActionUse extends ClientPacket
@@ -88,14 +89,13 @@ public class RequestActionUse extends ClientPacket
 		
 		// Don't allow to do some action if player is transformed.
 		final Transform transform = player.getTransformation();
-		if (transform != null)
+		if ((transform != null) && !transform.isVisualOnly())
 		{
 			final TransformTemplate transformTemplate = transform.getTemplate(player);
 			final int[] allowedActions = transformTemplate.getBasicActionList();
 			if ((allowedActions == null) || (Arrays.binarySearch(allowedActions, _actionId) < 0))
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
-				PacketLogger.warning(player + " used action which he does not have! Id = " + _actionId + " transform: " + transform.getId());
 				return;
 			}
 		}

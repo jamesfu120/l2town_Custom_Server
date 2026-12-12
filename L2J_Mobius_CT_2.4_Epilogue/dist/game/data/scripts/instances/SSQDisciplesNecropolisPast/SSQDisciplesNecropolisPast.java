@@ -16,7 +16,6 @@
  */
 package instances.SSQDisciplesNecropolisPast;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,8 +24,7 @@ import java.util.Map.Entry;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
-import org.l2jmobius.gameserver.managers.InstanceManager;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
@@ -39,7 +37,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import quests.Q00196_SevenSignsSealOfTheEmperor.Q00196_SevenSignsSealOfTheEmperor;
 
 /**
- * Disciple's Necropolis Past instance zone.
+ * This class manages the logic for the {@code SSQDisciplesNecropolisPast} instance zone.<br>
+ * It handles the script execution for the Disciple's Necropolis Past area.
  * @author Adry_85
  */
 public class SSQDisciplesNecropolisPast extends InstanceScript
@@ -50,13 +49,10 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 	private static final int SHUNAIMAN = 32586;
 	private static final int LEON = 32587;
 	private static final int DISCIPLES_GATEKEEPER = 32657;
+	
+	// Monsters
 	private static final int LILITH = 32715;
-	private static final int LILITHS_STEWARD = 32716;
-	private static final int LILITHS_ELITE = 32717;
 	private static final int ANAKIM = 32718;
-	private static final int ANAKIMS_GUARDIAN = 32719;
-	private static final int ANAKIMS_GUARD = 32720;
-	private static final int ANAKIMS_EXECUTOR = 32721;
 	private static final int LILIM_BUTCHER = 27371;
 	private static final int LILIM_MAGUS = 27372;
 	private static final int LILIM_KNIGHT_ERRANT = 27373;
@@ -66,6 +62,19 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 	private static final int LILIM_SLAYER = 27377;
 	private static final int LILIM_GREAT_MAGUS = 27378;
 	private static final int LILIM_GUARD_KNIGHT = 27379;
+	private static final int[] ANAKIM_GROUP =
+	{
+		ANAKIM,
+		32719,
+		32720,
+		32721
+	};
+	private static final int[] LILITH_GROUP =
+	{
+		LILITH,
+		32716,
+		32717
+	};
 	
 	// Items
 	private static final int SACRED_SWORD_OF_EINHASAD = 15310;
@@ -86,8 +95,7 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 	}
 	
 	// Locations
-	private static final Location ENTER = new Location(-89554, 216078, -7488, 0, 0);
-	private static final Location EXIT = new Location(171895, -17501, -4903, 0, 0);
+	private static final Location ENTER = new Location(-89554, 216078, -7488);
 	
 	// String
 	private static final String[] LILITH_SHOUT =
@@ -110,16 +118,22 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 	static
 	{
 		LILITH_SPAWN.put(LILITH, new Location(-83175, 217021, -7504, 49151));
-		LILITH_SPAWN.put(LILITHS_STEWARD, new Location(-83327, 216938, -7492, 50768));
-		LILITH_SPAWN.put(LILITHS_ELITE, new Location(-83003, 216909, -7492, 4827));
+		LILITH_SPAWN.put(32716, new Location(-83327, 216938, -7492, 50768));
+		LILITH_SPAWN.put(32717, new Location(-83003, 216909, -7492, 4827));
 		ANAKIM_SPAWN.put(ANAKIM, new Location(-83179, 216479, -7504, 16384));
-		ANAKIM_SPAWN.put(ANAKIMS_GUARDIAN, new Location(-83321, 216507, -7492, 16166));
-		ANAKIM_SPAWN.put(ANAKIMS_GUARD, new Location(-83086, 216519, -7495, 15910));
-		ANAKIM_SPAWN.put(ANAKIMS_EXECUTOR, new Location(-83031, 216604, -7492, 17071));
+		ANAKIM_SPAWN.put(32719, new Location(-83321, 216507, -7492, 16166));
+		ANAKIM_SPAWN.put(32720, new Location(-83086, 216519, -7495, 15910));
+		ANAKIM_SPAWN.put(32721, new Location(-83031, 216604, -7492, 17071));
 	}
 	
-	private SSQDisciplesNecropolisPast()
+	/**
+	 * Initializes the {@code SSQDisciplesNecropolisPast} instance script.<br>
+	 * This constructor sets up the required NPCs and interaction IDs.<br>
+	 * It registers specific actions for talking, attacking, and spawning.
+	 */
+	public SSQDisciplesNecropolisPast()
 	{
+		super(TEMPLATE_ID);
 		addAttackId(SEAL_DEVICE);
 		addFirstTalkId(SHUNAIMAN, LEON, DISCIPLES_GATEKEEPER);
 		addKillId(LILIM_BUTCHER, LILIM_MAGUS, LILIM_KNIGHT_ERRANT, LILIM_KNIGHT, SHILENS_EVIL_THOUGHTS1, SHILENS_EVIL_THOUGHTS2, LILIM_SLAYER, LILIM_GREAT_MAGUS, LILIM_GUARD_KNIGHT);
@@ -129,83 +143,17 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		addTalkId(PROMISE_OF_MAMMON, SHUNAIMAN, LEON, DISCIPLES_GATEKEEPER);
 	}
 	
-	protected void spawnNPC(InstanceWorld world)
-	{
-		final List<Npc> lilithGroup = new ArrayList<>();
-		for (Entry<Integer, Location> entry : LILITH_SPAWN.entrySet())
-		{
-			lilithGroup.add(addSpawn(entry.getKey(), entry.getValue(), false, 0, false, world.getInstanceId()));
-		}
-		
-		world.setParameter("lilithGroup", lilithGroup);
-		final List<Npc> anakimGroup = new ArrayList<>();
-		for (Entry<Integer, Location> entry : ANAKIM_SPAWN.entrySet())
-		{
-			anakimGroup.add(addSpawn(entry.getKey(), entry.getValue(), false, 0, false, world.getInstanceId()));
-		}
-		
-		world.setParameter("anakimGroup", anakimGroup);
-	}
-	
-	private synchronized void checkDoors(Npc npc, InstanceWorld world)
-	{
-		final int countKill = world.getParameters().getInt("countKill", 0) + 1;
-		world.setParameter("countKill", countKill);
-		switch (countKill)
-		{
-			case 4:
-			{
-				world.openDoor(DOOR_1);
-				break;
-			}
-			case 10:
-			{
-				world.openDoor(DOOR_2);
-				break;
-			}
-			case 18:
-			{
-				world.openDoor(DOOR_3);
-				break;
-			}
-			case 28:
-			{
-				world.openDoor(DOOR_4);
-				break;
-			}
-			case 40:
-			{
-				world.openDoor(DOOR_5);
-				break;
-			}
-		}
-	}
-	
+	/**
+	 * Handles the timers of the instance zone.<br>
+	 * It processes logic for finishing the quest, teleporting players, and managing combat behaviors.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		if (firstEntrance)
-		{
-			spawnNPC(world);
-			world.addAllowed(player);
-		}
-		
-		teleportPlayer(player, ENTER, world.getInstanceId());
-	}
-	
-	private void makeCast(Npc npc, List<Npc> targets)
-	{
-		npc.setTarget(getRandomEntry(targets));
-		if (SKILLS.containsKey(npc.getId()))
-		{
-			npc.doCast(SKILLS.get(npc.getId()).getSkill());
-		}
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		final Instance world = player.getInstanceWorld();
 		if (world != null)
 		{
 			switch (event)
@@ -216,19 +164,19 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 					{
 						player.abortAttack();
 						playMovie(player, Movie.SSQ_SEALING_EMPEROR_2ND);
-						startQuestTimer("TELEPORT", 27000, null, player);
+						startScriptTimer("TELEPORT", 27000, player);
 					}
 					break;
 				}
 				case "TELEPORT":
 				{
-					player.teleToLocation(ENTER, player.getInstanceId(), 0);
+					player.teleToLocation(ENTER);
 					break;
 				}
 				case "FIGHT":
 				{
-					final List<Npc> anakimGroup = world.getParameters().getList("anakimGroup", Npc.class, new ArrayList<>());
-					final List<Npc> lilithGroup = world.getParameters().getList("lilithGroup", Npc.class, new ArrayList<>());
+					final List<Npc> anakimGroup = world.getNpcs(ANAKIM_GROUP);
+					final List<Npc> lilithGroup = world.getNpcs(LILITH_GROUP);
 					for (Npc caster : anakimGroup)
 					{
 						if ((caster != null) && !caster.isCastingNow())
@@ -238,14 +186,16 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 						
 						if ((caster != null) && (caster.getId() == ANAKIM))
 						{
+							final int casterId = caster.getId();
+							final int objectId = caster.getObjectId();
 							if (caster.isScriptValue(0))
 							{
-								caster.broadcastPacket(new NpcSay(caster.getObjectId(), ChatType.NPC_SHOUT, caster.getId(), "You, such a fool! The victory over this war belongs to Shilien!!!"));
+								caster.broadcastPacket(new NpcSay(objectId, ChatType.NPC_SHOUT, casterId, "You, such a fool! The victory over this war belongs to Shilien!!!"));
 								caster.setScriptValue(1);
 							}
 							else if (getRandom(100) < 10)
 							{
-								caster.broadcastPacket(new NpcSay(caster.getObjectId(), ChatType.NPC_SHOUT, caster.getId(), getRandomEntry(LILITH_SHOUT)));
+								caster.broadcastPacket(new NpcSay(objectId, ChatType.NPC_SHOUT, casterId, getRandomEntry(LILITH_SHOUT)));
 							}
 						}
 					}
@@ -259,12 +209,14 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 						
 						if ((caster != null) && (caster.getId() == 32715))
 						{
+							final int casterId = caster.getId();
+							final int objectId = caster.getObjectId();
 							if (caster.isScriptValue(0))
 							{
-								caster.broadcastPacket(new NpcSay(caster.getObjectId(), ChatType.NPC_SHOUT, caster.getId(), "For the eternity of Einhasad!!!"));
+								caster.broadcastPacket(new NpcSay(objectId, ChatType.NPC_SHOUT, casterId, "For the eternity of Einhasad!!!"));
 								if (LocationUtil.checkIfInRange(2000, caster, player, true))
 								{
-									player.sendPacket(new NpcSay(caster.getObjectId(), ChatType.WHISPER, caster.getId(), "My power's weakening.. Hurry and turn on the sealing device!!!"));
+									player.sendPacket(new NpcSay(objectId, ChatType.WHISPER, casterId, "My power's weakening.. Hurry and turn on the sealing device!!!"));
 								}
 								
 								caster.setScriptValue(1);
@@ -275,28 +227,28 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 								{
 									case 0:
 									{
-										caster.broadcastPacket(new NpcSay(caster.getObjectId(), ChatType.NPC_SHOUT, caster.getId(), "Dear Shillien's offsprings! You are not capable of confronting us!"));
+										caster.broadcastPacket(new NpcSay(objectId, ChatType.NPC_SHOUT, casterId, "Dear Shillien's offsprings! You are not capable of confronting us!"));
 										if (LocationUtil.checkIfInRange(2000, caster, player, true))
 										{
-											player.sendPacket(new NpcSay(caster.getObjectId(), ChatType.WHISPER, caster.getId(), "All 4 sealing devices must be turned on!!!"));
+											player.sendPacket(new NpcSay(objectId, ChatType.WHISPER, casterId, "All 4 sealing devices must be turned on!!!"));
 										}
 										break;
 									}
 									case 1:
 									{
-										caster.broadcastPacket(new NpcSay(caster.getObjectId(), ChatType.NPC_SHOUT, caster.getId(), "I'll show you the real power of Einhasad!"));
+										caster.broadcastPacket(new NpcSay(objectId, ChatType.NPC_SHOUT, casterId, "I'll show you the real power of Einhasad!"));
 										if (LocationUtil.checkIfInRange(2000, caster, player, true))
 										{
-											player.sendPacket(new NpcSay(caster.getObjectId(), ChatType.WHISPER, caster.getId(), "Lilith's attack is getting stronger! Go ahead and turn it on!"));
+											player.sendPacket(new NpcSay(objectId, ChatType.WHISPER, casterId, "Lilith's attack is getting stronger! Go ahead and turn it on!"));
 										}
 										break;
 									}
 									case 2:
 									{
-										caster.broadcastPacket(new NpcSay(caster.getObjectId(), ChatType.NPC_SHOUT, caster.getId(), "Dear Military Force of Light! Go destroy the offsprings of Shillien!!!"));
+										caster.broadcastPacket(new NpcSay(objectId, ChatType.NPC_SHOUT, casterId, "Dear Military Force of Light! Go destroy the offsprings of Shillien!!!"));
 										if (LocationUtil.checkIfInRange(2000, caster, player, true))
 										{
-											player.sendPacket(new NpcSay(caster.getObjectId(), ChatType.WHISPER, caster.getId(), "Dear " + player.getName() + ", give me more strength."));
+											player.sendPacket(new NpcSay(objectId, ChatType.WHISPER, casterId, "Dear " + player.getName() + ", give me more strength."));
 										}
 										break;
 									}
@@ -305,15 +257,103 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 						}
 					}
 					
-					startQuestTimer("FIGHT", 1000, null, player);
+					startScriptTimer("FIGHT", 1000, player);
 					break;
 				}
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method opens specific doors based on the provided count.<br>
+	 * It checks the {@code count} value to determine which door to open.<br>
+	 * The {@code world} instance is used to trigger the door state change.
+	 * @param world The {@code Instance} where the doors are located.
+	 * @param count The number used to decide which door opens.
+	 */
+	private void checkDoors(Instance world, int count)
+	{
+		switch (count)
+		{
+			case 4:
+			{
+				world.openCloseDoor(DOOR_1, true);
+				break;
+			}
+			case 10:
+			{
+				world.openCloseDoor(DOOR_2, true);
+				break;
+			}
+			case 18:
+			{
+				world.openCloseDoor(DOOR_3, true);
+				break;
+			}
+			case 28:
+			{
+				world.openCloseDoor(DOOR_4, true);
+				break;
+			}
+			case 40:
+			{
+				world.openCloseDoor(DOOR_5, true);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles logic when a player enters the instance.<br>
+	 * It spawns the Lilith and Anakim groups on the first entrance.<br>
+	 * The player is then teleported to the starting location.
+	 * @param player The {@code Player} entering the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
+	{
+		if (firstEnter)
+		{
+			for (Entry<Integer, Location> entry : LILITH_SPAWN.entrySet())
+			{
+				addSpawn(entry.getKey(), entry.getValue(), false, 0, false, instance.getId());
+			}
+			
+			for (Entry<Integer, Location> entry : ANAKIM_SPAWN.entrySet())
+			{
+				addSpawn(entry.getKey(), entry.getValue(), false, 0, false, instance.getId());
+			}
+		}
+		
+		player.teleToLocation(ENTER, instance);
+	}
+	
+	/**
+	 * Makes an {@code Npc} perform a skill cast on a random target.<br>
+	 * The method selects one target from the provided list.<br>
+	 * It checks if the {@code Npc} has any skills assigned before casting.
+	 * @param npc The {@code Npc} that will perform the action.
+	 * @param targets A {@code List} of {@code Npc} objects to choose from.
+	 */
+	private void makeCast(Npc npc, List<Npc> targets)
+	{
+		npc.setTarget(targets.get(getRandom(targets.size())));
+		if (SKILLS.containsKey(npc.getId()))
+		{
+			npc.doCast(SKILLS.get(npc.getId()).getSkill());
+		}
+	}
+	
+	/**
+	 * Handles logic when a player enters the aggro range of an {@code Npc}.<br>
+	 * This method triggers specific dialogue for certain monster types.<br>
+	 * It ensures these messages are only broadcast once by checking script values.
+	 * @param npc The {@code Npc} that has been entered.
+	 * @param player The {@code Player} who entered the range.
+	 * @param isSummon Indicates if the entity was summoned.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -361,10 +401,19 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * Checks if the {@code Npc} is low on health to trigger quest rewards.<br>
+	 * Executes random skill casts during the attack.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param player The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		final Instance world = player.getInstanceWorld();
 		if (world != null)
 		{
 			if (npc.isScriptValue(0) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.1)))
@@ -372,8 +421,8 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 				giveItems(player, SEAL_OF_BINDING, 1);
 				player.sendPacket(SystemMessageId.THE_SEALING_DEVICE_GLITTERS_AND_MOVES_ACTIVATION_COMPLETE_NORMALLY);
 				npc.setScriptValue(1);
-				startQuestTimer("FINISH", 1000, npc, player);
-				cancelQuestTimer("FIGHT", npc, player);
+				startScriptTimer("FINISH", 1000, npc, player);
+				cancelScriptTimer("FIGHT", npc, player);
 			}
 			
 			if (getRandom(100) < 50)
@@ -383,19 +432,39 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue to be displayed.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who is initiating the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the kill count in the instance world.<br>
+	 * It also triggers specific NPC dialogue based on the monster type.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the kill was performed by a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		final Instance world = player.getInstanceWorld();
 		if (world != null)
 		{
-			checkDoors(npc, world);
+			synchronized (world)
+			{
+				final int count = world.getParameters().getInt("countKill", 0) + 1;
+				world.setParameter("countKill", count);
+				checkDoors(world, count);
+			}
 		}
 		
 		switch (npc.getId())
@@ -421,12 +490,26 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets the {@code mortal} property of the NPC to {@code false}.<br>
+	 * This prevents the NPC from dying during the instance.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		npc.setMortal(false);
+		npc.setUndying(true);
 	}
 	
+	/**
+	 * Handles the interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method checks the quest progress of the player to trigger specific events.<br>
+	 * It can open doors, play movies, or finish the instance based on the NPC ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A string containing the HTML text to display to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -443,7 +526,7 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 			{
 				if (qs.isCond(3) || qs.isCond(4))
 				{
-					enterInstance(talker, TEMPLATE_ID);
+					enterInstance(talker, npc, TEMPLATE_ID);
 					return "";
 				}
 				break;
@@ -453,9 +536,7 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 				if (qs.getCond() >= 3)
 				{
 					takeItems(talker, SACRED_SWORD_OF_EINHASAD, -1);
-					final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(talker);
-					world.removeAllowed(talker);
-					talker.teleToLocation(EXIT, 0);
+					finishInstance(talker, 0);
 					htmltext = "32587-01.html";
 				}
 				break;
@@ -464,12 +545,12 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 			{
 				if (qs.getCond() >= 3)
 				{
-					final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
+					final Instance world = npc.getInstanceWorld();
 					if (world != null)
 					{
-						world.openDoor(DISCIPLES_NECROPOLIS_DOOR);
+						world.openCloseDoor(DISCIPLES_NECROPOLIS_DOOR, true);
 						playMovie(talker, Movie.SSQ_SEALING_EMPEROR_1ST);
-						startQuestTimer("FIGHT", 1000, null, talker);
+						startScriptTimer("FIGHT", 1000, talker);
 					}
 				}
 				break;
@@ -479,6 +560,11 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SSQDisciplesNecropolisPast} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQDisciplesNecropolisPast();

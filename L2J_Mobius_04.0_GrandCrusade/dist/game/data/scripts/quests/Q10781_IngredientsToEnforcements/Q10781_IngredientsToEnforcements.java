@@ -81,6 +81,11 @@ public class Q10781_IngredientsToEnforcements extends Quest
 			}
 			case "33846-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

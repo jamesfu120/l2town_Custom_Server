@@ -17,12 +17,14 @@
 package org.l2jmobius.gameserver.network.enums;
 
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
-import org.l2jmobius.gameserver.interfaces.IUpdateTypeComponent;
+import org.l2jmobius.gameserver.interfaces.MaskComponent;
 
 /**
+ * Represents the different types of slots available within an {@code Inventory}.<br>
+ * This enum helps identify specific positions or categories for items in a player's inventory.
  * @author UnAfraid
  */
-public enum InventorySlot implements IUpdateTypeComponent
+public enum InventorySlot implements MaskComponent
 {
 	UNDER(Inventory.PAPERDOLL_UNDER),
 	REAR(Inventory.PAPERDOLL_REAR),
@@ -60,16 +62,31 @@ public enum InventorySlot implements IUpdateTypeComponent
 	
 	private final int _paperdollSlot;
 	
+	/**
+	 * Creates a new {@code InventorySlot} instance.<br>
+	 * This constructor initializes the internal slot ID.
+	 * @param paperdollSlot The integer value representing the specific paperdoll position.
+	 */
 	private InventorySlot(int paperdollSlot)
 	{
 		_paperdollSlot = paperdollSlot;
 	}
 	
+	/**
+	 * Retrieves the numerical ID of the inventory slot.<br>
+	 * This value corresponds to the specific {@code paperdollSlot} index.
+	 * @return The integer ID of the slot.
+	 */
 	public int getSlot()
 	{
 		return _paperdollSlot;
 	}
 	
+	/**
+	 * Retrieves the bitmask for this inventory slot.<br>
+	 * This value is used to identify specific slots in network updates.
+	 * @return The integer mask of the current {@code InventorySlot}.
+	 */
 	@Override
 	public int getMask()
 	{

@@ -179,6 +179,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>76</magicLevel>
 		<trait>IMPRISON</trait>
 		<effects>
 			<effect name="Faceoff" />
@@ -243,6 +244,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="DisableSkill">
 				<disable>994;45159;45252;45253;47822;47824;47561;47563;47565</disable>
@@ -265,6 +267,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>76</magicLevel>
 		<trait>IMPRISON</trait>
 		<effects>
 			<effect name="Faceoff" />
@@ -329,6 +332,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="DisableSkill">
 				<disable>994;45159;45252;45253;47822;47824;47561;47563;47565</disable>
@@ -351,6 +355,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>76</magicLevel>
 		<trait>IMPRISON</trait>
 		<effects>
 			<effect name="Faceoff" />

@@ -20,6 +20,12 @@
  */
 package org.l2jmobius.gameserver.entity.clan.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Types of clan crest (pledge, large pledge, ally).
+ */
 public enum CrestType
 {
 	PLEDGE(1),
@@ -28,26 +34,40 @@ public enum CrestType
 	
 	private final int _id;
 	
+	/**
+	 * Creates a crest type with the given id.
+	 * @param id The crest type id.
+	 */
 	CrestType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Retrieves this crest type id.
+	 * @return The id as an {@code int}.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
-	public static CrestType getById(int id)
+	private static final Map<Integer, CrestType> BY_ID = new HashMap<>(values().length);
+	static
 	{
 		for (CrestType crestType : values())
 		{
-			if (crestType.getId() == id)
-			{
-				return crestType;
-			}
+			BY_ID.put(crestType.getId(), crestType);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Resolves a crest type from its id.
+	 * @param id The crest type id.
+	 * @return The matching {@code CrestType}, or {@code null} if none.
+	 */
+	public static CrestType getById(int id)
+	{
+		return BY_ID.get(id);
 	}
 }

@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillLaunched;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Skill Channelizer implementation.
+ * This class handles the logic for skills that require a continuous channeling state.<br>
+ * It manages the execution and timing of these skills over a period of time.
  * @author UnAfraid
  */
 public class SkillChannelizer implements Runnable
@@ -46,26 +47,52 @@ public class SkillChannelizer implements Runnable
 	private Skill _skill;
 	private ScheduledFuture<?> _task = null;
 	
+	/**
+	 * Creates a new {@code SkillChannelizer} instance.<br>
+	 * This constructor initializes the object with a specific creature.<br>
+	 * The provided creature will act as the primary source of the channeling effect.
+	 * @param channelizer The {@code Creature} that performs the skill channeling.
+	 */
 	public SkillChannelizer(Creature channelizer)
 	{
 		_channelizer = channelizer;
 	}
 	
+	/**
+	 * Gets the creature that is currently performing the channeling action.
+	 * @return The {@code Creature} instance acting as the channelizer.
+	 */
 	public Creature getChannelizer()
 	{
 		return _channelizer;
 	}
 	
+	/**
+	 * Retrieves the list of creatures currently affected by channeling.
+	 * @return a {@code List} of {@code Creature} objects.
+	 */
 	public List<Creature> getChannelized()
 	{
 		return _channelized;
 	}
 	
+	/**
+	 * Checks if there are any creatures currently being channelized.<br>
+	 * It returns {@code true} if the list of channelized targets is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the skill has active targets, {@code false} otherwise.
+	 */
 	public boolean hasChannelized()
 	{
 		return _channelized != null;
 	}
 	
+	/**
+	 * Starts the channeling process for a specific skill.<br>
+	 * This method checks if the character is already channeling before starting.<br>
+	 * It schedules the task using the tick settings from the {@code Skill} object.
+	 * @param skill The {@code Skill} to be channeled.
+	 */
 	public void startChanneling(Skill skill)
 	{
 		// Verify for same status.
@@ -89,6 +116,12 @@ public class SkillChannelizer implements Runnable
 		}
 	}
 	
+	/**
+	 * Stops the current channeling process.<br>
+	 * This method cancels the active {@code ScheduledFuture} task.<br>
+	 * It removes all affected creatures from the channelized list.<br>
+	 * The {@code _skill} reference is set to {@code null}.
+	 */
 	public void stopChanneling()
 	{
 		// Verify for same status.
@@ -117,11 +150,22 @@ public class SkillChannelizer implements Runnable
 		_skill = null;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} currently being channeled.<br>
+	 * Returns {@code null} if no skill is active.
+	 * @return The current {@code Skill} object.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;
 	}
 	
+	/**
+	 * Checks if the creature is currently performing a channeling action.<br>
+	 * It returns {@code true} if a task is active.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if channeling, {@code false} otherwise.
+	 */
 	public boolean isChanneling()
 	{
 		return _task != null;
@@ -143,10 +187,11 @@ public class SkillChannelizer implements Runnable
 		
 		try
 		{
-			if (skill.getMpPerChanneling() > 0)
+			final int mpPerChanneling = skill.getMpPerChanneling();
+			if (mpPerChanneling > 0)
 			{
 				// Validate mana per tick.
-				if (_channelizer.getCurrentMp() < skill.getMpPerChanneling())
+				if (_channelizer.getCurrentMp() < mpPerChanneling)
 				{
 					if (_channelizer.isPlayer())
 					{
@@ -158,28 +203,33 @@ public class SkillChannelizer implements Runnable
 				}
 				
 				// Reduce mana per tick.
-				_channelizer.reduceCurrentMp(skill.getMpPerChanneling());
+				_channelizer.reduceCurrentMp(mpPerChanneling);
 			}
 			
 			// Apply channeling skills on the targets.
-			if (skill.getChannelingSkillId() > 0)
+			final int channelingSkillId = skill.getChannelingSkillId();
+			if (channelingSkillId > 0)
 			{
-				final Skill baseSkill = SkillData.getInstance().getSkill(skill.getChannelingSkillId(), 1);
+				final Skill baseSkill = SkillData.getInstance().getSkill(channelingSkillId, 1);
 				if (baseSkill == null)
 				{
-					LOGGER.warning(getClass().getSimpleName() + ": skill " + skill + " couldn't find effect id skill: " + skill.getChannelingSkillId() + " !");
+					LOGGER.warning(getClass().getSimpleName() + ": skill " + skill + " couldn't find effect id skill: " + channelingSkillId + " !");
 					_channelizer.abortCast();
 					return;
 				}
 				
 				final List<Creature> targetList = new ArrayList<>();
-				for (WorldObject chars : skill.getTargetList(_channelizer))
+				final WorldObject target = skill.getTarget(_channelizer, false, false, false);
+				if (target != null)
 				{
-					if (chars.isCreature())
+					skill.forEachTargetAffected(_channelizer, target, o ->
 					{
-						targetList.add(chars.asCreature());
-						chars.asCreature().getSkillChannelized().addChannelizer(skill.getChannelingSkillId(), _channelizer);
-					}
+						if (o.isCreature())
+						{
+							targetList.add(o.asCreature());
+							o.asCreature().getSkillChannelized().addChannelizer(channelingSkillId, _channelizer);
+						}
+					});
 				}
 				
 				if (targetList.isEmpty())
@@ -201,17 +251,17 @@ public class SkillChannelizer implements Runnable
 					}
 					else
 					{
-						final int maxSkillLevel = SkillData.getInstance().getMaxLevel(skill.getChannelingSkillId());
-						final int skillLevel = Math.min(creature.getSkillChannelized().getChannerlizersSize(skill.getChannelingSkillId()), maxSkillLevel);
+						final int maxSkillLevel = SkillData.getInstance().getMaxLevel(channelingSkillId);
+						final int skillLevel = Math.min(creature.getSkillChannelized().getChannerlizersSize(channelingSkillId), maxSkillLevel);
 						if (skillLevel == 0)
 						{
 							continue;
 						}
 						
-						final BuffInfo info = creature.getEffectList().getBuffInfoBySkillId(skill.getChannelingSkillId());
+						final BuffInfo info = creature.getEffectList().getBuffInfoBySkillId(channelingSkillId);
 						if ((info == null) || (info.getSkill().getLevel() < skillLevel))
 						{
-							final Skill channelingSkill = SkillData.getInstance().getSkill(skill.getChannelingSkillId(), skillLevel);
+							final Skill channelingSkill = SkillData.getInstance().getSkill(channelingSkillId, skillLevel);
 							if (channelingSkill == null)
 							{
 								LOGGER.warning(getClass().getSimpleName() + ": Non existent channeling skill requested: " + skill);
@@ -228,7 +278,8 @@ public class SkillChannelizer implements Runnable
 							channelingSkill.applyEffects(_channelizer, creature);
 							
 							// Reduce shots.
-							if (skill.useSpiritShot())
+							final boolean useSpiritShot = skill.useSpiritShot();
+							if (useSpiritShot)
 							{
 								_channelizer.setChargedShot(_channelizer.isChargedShot(ShotType.BLESSED_SPIRITSHOTS) ? ShotType.BLESSED_SPIRITSHOTS : ShotType.SPIRITSHOTS, false);
 							}
@@ -238,7 +289,8 @@ public class SkillChannelizer implements Runnable
 							}
 							
 							// Shots are re-charged every cast.
-							_channelizer.rechargeShots(skill.useSoulShot(), skill.useSpiritShot());
+							final boolean useSoulShot = skill.useSoulShot();
+							_channelizer.rechargeShots(useSoulShot, useSpiritShot);
 						}
 						
 						_channelizer.broadcastSkillPacket(new MagicSkillLaunched(_channelizer, skill.getId(), skill.getLevel(), creature), creature);

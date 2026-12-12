@@ -30,6 +30,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91603" min="1" max="1" chance="100" /> <!-- Doll of Border - Frintezza - 30-day -->
 		</capsuled_items>
@@ -85,6 +86,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 	</item>
 	<item id="91607" name="Advanced Capricorn Agathion" additionalName="Fire Dragon" type="Armor">
 		<!-- Capricorn Agathion imbued with Fire Dragon's soul. Can be summoned when equipped in the main slot. Activates its unique ability when equipped. <Unique Ability>. Increases M. Critical Rate and decreases cooldown of magic, song, and dance skills. Activates Fire Dragon Power from +6. Can be changed to Advanced Capricorn Agathion (Earth Dragon) through NPC Pona. -->
@@ -96,6 +98,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54015" level="1" type="ON_EQUIP" /> <!-- Agathion - Capricorn -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -111,6 +114,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54016" level="1" type="ON_EQUIP" /> <!-- Agathion - Libra -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -126,6 +130,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54009" level="1" type="ON_EQUIP" /> <!-- Agathion - Taurus -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -141,6 +146,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54010" level="1" type="ON_EQUIP" /> <!-- Agathion - Leo -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -156,6 +162,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54011" level="1" type="ON_EQUIP" /> <!-- Agathion - Scorpio -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -171,6 +178,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54014" level="1" type="ON_EQUIP" /> <!-- Agathion - Aquarius -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -186,6 +194,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54012" level="1" type="ON_EQUIP" /> <!-- Agathion - Sagittarius -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -201,6 +210,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54013" level="1" type="ON_EQUIP" /> <!-- Agathion - Virgo -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -216,6 +226,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54015" level="1" type="ON_EQUIP" /> <!-- Agathion - Capricorn -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -231,6 +242,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54016" level="1" type="ON_EQUIP" /> <!-- Agathion - Libra -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -246,6 +258,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54009" level="1" type="ON_EQUIP" /> <!-- Agathion - Taurus -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -261,6 +274,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54010" level="1" type="ON_EQUIP" /> <!-- Agathion - Leo -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -276,6 +290,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54011" level="1" type="ON_EQUIP" /> <!-- Agathion - Scorpio -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -291,6 +306,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54014" level="1" type="ON_EQUIP" /> <!-- Agathion - Aquarius -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -306,6 +322,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54012" level="1" type="ON_EQUIP" /> <!-- Agathion - Sagittarius -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -321,6 +338,7 @@
 		<set name="weight" val="5" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="54017" level="1" type="ON_EQUIP" /> <!-- Agathion - Gemini -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->

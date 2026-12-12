@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2218_01" minZ="-5348" maxZ="-5048">
+				<node x="79892" y="15052" />
+				<node x="82008" y="15024" />
+				<node x="84252" y="20204" />
+				<node x="82604" y="22312" />
+				<node x="80436" y="20496" />
+				<node x="79172" y="18188" />
+			</territory>
+		</territories>
+		<npc id="27098" count="5" respawnTime="3min" /> <!-- Ghost Fire -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2218_02" minZ="-5396" maxZ="-5096">
+				<node x="88572" y="15016" />
+				<node x="91048" y="15508" />
+				<node x="89376" y="20648" />
+				<node x="86664" y="22120" />
+				<node x="86512" y="20164" />
+			</territory>
+		</territories>
+		<npc id="27098" count="4" respawnTime="3min" /> <!-- Ghost Fire -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren29_2218_23" minZ="-5400" maxZ="-5100">
+				<node x="85980" y="10492" />
+				<node x="89420" y="11424" />
+				<node x="89652" y="13040" />
+				<node x="87664" y="14836" />
+				<node x="85692" y="13784" />
+			</territory>
+		</territories>
+		<npc id="20563" count="5" respawnTime="24sec" respawnRandom="5sec" /> <!-- Manashen Gargoyle -->
+		<npc id="20564" count="6" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Monster Eye -->
+		<npc id="20565" count="4" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Stone Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren29_2218_24" minZ="-5343" maxZ="-5143">
+				<node x="82402" y="10252" />
+				<node x="84925" y="10418" />
+				<node x="84940" y="10855" />
+				<node x="85801" y="10823" />
+				<node x="85857" y="12677" />
+				<node x="84859" y="12656" />
+				<node x="84879" y="13557" />
+				<node x="81376" y="14063" />
+			</territory>
+		</territories>
+		<npc id="20563" count="7" respawnTime="24sec" respawnRandom="5sec" /> <!-- Manashen Gargoyle -->
+		<npc id="20564" count="5" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Monster Eye -->
+		<npc id="20565" count="6" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Stone Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren29_2218_25" minZ="-5348" maxZ="-5148">
+				<node x="80608" y="14032" />
+				<node x="82848" y="14204" />
+				<node x="82836" y="17716" />
+				<node x="79636" y="16232" />
+			</territory>
+		</territories>
+		<npc id="20564" count="3" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Monster Eye -->
+		<npc id="20565" count="3" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Stone Golem -->
+		<npc id="20566" count="7" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Steel Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren29_2218_26" minZ="-5356" maxZ="-5156">
+				<node x="79664" y="16248" />
+				<node x="85768" y="19076" />
+				<node x="81972" y="22128" />
+				<node x="79012" y="18196" />
+			</territory>
+		</territories>
+		<npc id="20235" count="8" respawnTime="24sec" respawnRandom="5sec" /> <!-- Shackle -->
+		<npc id="20566" count="5" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Steel Golem -->
+		<npc id="20567" count="4" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Gargoyle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren29_2218_27" minZ="-5360" maxZ="-5160">
+				<node x="87492" y="18724" />
+				<node x="88196" y="21964" />
+				<node x="85752" y="22296" />
+				<node x="81996" y="22184" />
+				<node x="85816" y="19128" />
+			</territory>
+		</territories>
+		<npc id="20235" count="4" respawnTime="24sec" respawnRandom="5sec" /> <!-- Shackle -->
+		<npc id="20565" count="6" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Stone Golem -->
+		<npc id="20567" count="4" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Gargoyle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren29_2218_28" minZ="-5368" maxZ="-5068">
+				<node x="87980" y="17520" />
+				<node x="90184" y="18284" />
+				<node x="89864" y="20844" />
+				<node x="88228" y="21936" />
+				<node x="87536" y="18752" />
+			</territory>
+		</territories>
+		<npc id="20564" count="3" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Monster Eye -->
+		<npc id="20565" count="3" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Stone Golem -->
+		<npc id="20567" count="3" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Gargoyle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren29_2218_29" minZ="-5436" maxZ="-5236">
+				<node x="91192" y="14192" />
+				<node x="91420" y="16760" />
+				<node x="90212" y="18308" />
+				<node x="88008" y="17488" />
+				<node x="87660" y="14836" />
+				<node x="89680" y="13016" />
+			</territory>
+		</territories>
+		<npc id="20564" count="4" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Monster Eye -->
+		<npc id="20565" count="4" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Stone Golem -->
+		<npc id="20566" count="5" respawnTime="24sec" respawnRandom="5sec" /> <!-- Reinforced Steel Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren30_2218_06s" minZ="-3720" maxZ="-3120">
+				<node x="95548" y="11520" />
+				<node x="97332" y="13276" />
+				<node x="94972" y="16864" />
+				<node x="93984" y="13832" />
+			</territory>
+		</territories>
+		<npc id="20569" count="3" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="1" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20571" count="3" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren30_2218_07" minZ="-3748" maxZ="-3148">
+				<node x="92912" y="19272" />
+				<node x="93728" y="19796" />
+				<node x="94420" y="24088" />
+				<node x="91652" y="25852" />
+				<node x="90904" y="21688" />
+			</territory>
+		</territories>
+		<npc id="20568" count="1" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor -->
+		<npc id="20569" count="2" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="2" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren30_2218_07s" minZ="-3684" maxZ="-3284">
+				<node x="93096" y="19640" />
+				<node x="93488" y="22340" />
+				<node x="92056" y="23380" />
+				<node x="91340" y="21996" />
+			</territory>
+		</territories>
+		<npc id="20568" count="4" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor -->
+		<npc id="20569" count="2" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="3" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren30_2218_09" minZ="-3740" maxZ="-3440">
+				<node x="86740" y="27880" />
+				<node x="92640" y="26572" />
+				<node x="94212" y="28916" />
+				<node x="89740" y="30084" />
+				<node x="87108" y="29572" />
+			</territory>
+		</territories>
+		<npc id="20568" count="1" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor -->
+		<npc id="20569" count="2" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="2" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren30_2218_10" minZ="-3760" maxZ="-3460">
+				<node x="85748" y="24320" />
+				<node x="91192" y="23184" />
+				<node x="91656" y="25812" />
+				<node x="85548" y="26744" />
+			</territory>
+		</territories>
+		<npc id="20568" count="1" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor -->
+		<npc id="20569" count="2" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="1" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren30_2218_10s" minZ="-3684" maxZ="-3484">
+				<node x="87092" y="24592" />
+				<node x="89076" y="24576" />
+				<node x="90572" y="24784" />
+				<node x="89820" y="25680" />
+				<node x="86984" y="25836" />
+			</territory>
+		</territories>
+		<npc id="20568" count="4" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor -->
+		<npc id="20569" count="2" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="4" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren30_2218_11" minZ="-3780" maxZ="-3480">
+				<node x="81420" y="28160" />
+				<node x="86660" y="27900" />
+				<node x="87040" y="29600" />
+				<node x="85056" y="29872" />
+			</territory>
+		</territories>
+		<npc id="20570" count="1" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren30_2218_13s" minZ="-3656" maxZ="-3456">
+				<node x="81212" y="23856" />
+				<node x="84432" y="24668" />
+				<node x="83220" y="26232" />
+				<node x="81664" y="26016" />
+			</territory>
+		</territories>
+		<npc id="20569" count="2" respawnTime="25sec" respawnRandom="5sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="1" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20571" count="1" respawnTime="25sec" respawnRandom="5sec" /> <!-- Tarlk Bugbear Warrior -->
+	</spawn>
+	<spawn name="IvoryTower">
+		<group>
+			<npc id="20571" x="85289" y="21907" z="-3528" heading="49593" respawnTime="60sec" /> <!-- Tarlk Bugbear Warrior -->
+			<npc id="30162" x="84814" y="15886" z="-4288" heading="5200" respawnTime="60sec" /> <!-- Karin -->
+			<npc id="30163" x="85982" y="16193" z="-4272" heading="32768" respawnTime="60sec" /> <!-- Rex -->
+			<npc id="30164" x="85655" y="15638" z="-4272" heading="22000" respawnTime="60sec" /> <!-- Ian -->
+			<npc id="30165" x="85004" y="16760" z="-4272" heading="54000" respawnTime="60sec" /> <!-- Ralford -->
+			<npc id="30166" x="85655" y="16767" z="-4272" heading="43500" respawnTime="60sec" /> <!-- Wesley -->
+			<npc id="30169" x="85005" y="15638" z="-4272" heading="11000" respawnTime="60sec" /> <!-- Marty -->
+			<npc id="30170" x="84689" y="16198" z="-4272" respawnTime="60sec" /> <!-- Radic -->
+			<npc id="30171" x="85332" y="16592" z="-2808" heading="48500" respawnTime="60sec" /> <!-- Gaius -->
+			<npc id="30174" x="85675" y="15994" z="-2288" heading="27000" respawnTime="60sec" /> <!-- Arkenias -->
+			<npc id="30175" x="85675" y="15994" z="-1776" heading="27000" respawnTime="60sec" /> <!-- Fairen -->
+			<npc id="30176" x="85675" y="15994" z="-2808" heading="27000" respawnTime="60sec" /> <!-- Valleria -->
+			<npc id="30715" x="84985" y="15991" z="-2808" heading="5300" respawnTime="60sec" /> <!-- Marina -->
+			<npc id="30716" x="85336" y="16194" z="-2800" heading="59500" respawnTime="60sec" /> <!-- Cecile -->
+			<npc id="30717" x="85332" y="16592" z="-2288" heading="48500" respawnTime="60sec" /> <!-- Gauen -->
+			<npc id="30718" x="84985" y="15991" z="-2288" heading="5300" respawnTime="60sec" /> <!-- Joan -->
+			<npc id="30719" x="85336" y="16194" z="-2288" heading="59500" respawnTime="60sec" /> <!-- Mariell -->
+			<npc id="30720" x="85332" y="16592" z="-1776" heading="48500" respawnTime="60sec" /> <!-- Kaiena -->
+			<npc id="30721" x="84985" y="15991" z="-1776" heading="5300" respawnTime="60sec" /> <!-- Ladd -->
+			<npc id="30722" x="85336" y="16194" z="-1768" heading="59500" respawnTime="60sec" /> <!-- Merian -->
+			<npc id="30723" x="85518" y="14911" z="-3512" heading="49152" respawnTime="60sec" /> <!-- Roy -->
+			<npc id="30724" x="85143" y="14911" z="-3512" heading="49152" respawnTime="60sec" /> <!-- Tavillian -->
+			<npc id="30725" x="85149" y="17458" z="-3512" heading="16384" respawnTime="60sec" /> <!-- Yening -->
+			<npc id="30726" x="85516" y="17458" z="-3512" heading="16384" respawnTime="60sec" /> <!-- Tebose -->
+			<npc id="30727" x="85336" y="16194" z="-3672" heading="49152" respawnTime="60sec" /> <!-- Verona -->
+			<npc id="30757" x="95348" y="22298" z="-2880" heading="51149" respawnTime="60sec" /> <!-- Statue of Offering -->
+			<npc id="30759" x="95359" y="22208" z="-2880" heading="47788" respawnTime="60sec" /> <!-- Kalis -->
+			<npc id="30934" x="85881" y="14126" z="-5256" heading="46752" respawnTime="60sec" /> <!-- Marsha -->
+			<npc id="30935" x="82234" y="22257" z="-5248" heading="54112" respawnTime="60sec" /> <!-- Trumpin -->
+			<npc id="31149" x="85515" y="16192" z="-4272" respawnTime="60sec" /> <!-- Alchemist's Mixing Urn -->
+			<npc id="31605" x="85683" y="16395" z="-2808" heading="38240" respawnTime="60sec" /> <!-- Kinsley -->
+			<npc id="31606" x="85713" y="16425" z="-2808" respawnTime="60sec" /> <!-- Alice de Catrina -->
+			<npc id="31811" x="85440" y="16816" z="-3608" heading="16500" respawnTime="60sec" /> <!-- Adventure Guildsman -->
+			<npc id="31812" x="85373" y="16200" z="-3672" heading="49000" respawnTime="60sec" /> <!-- Adventure Guildsman -->
+			<npc id="31813" x="85232" y="15568" z="-3608" heading="49000" respawnTime="60sec" /> <!-- Adventure Guildsman -->
+			<npc id="32323" x="85331" y="15790" z="-2808" heading="16392" respawnTime="60sec" /> <!-- Avant-Garde -->
+		</group>
+	</spawn>
+</list>

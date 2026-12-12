@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a player leaves an {@code Instance}.<br>
+ * It holds the necessary data for handling logic related to instance exits.
  * @author malyelfik
  */
 public class OnInstanceLeave implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnInstanceLeave implements IBaseEvent
 	private final Player _player;
 	private final Instance _instance;
 	
+	/**
+	 * Creates a new {@code OnInstanceLeave} event.<br>
+	 * This event is triggered when a player leaves an instance.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	public OnInstanceLeave(Player player, Instance instance)
 	{
 		_player = player;
 		_instance = instance;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who left the instance.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Instance} associated with this event.<br>
+	 * This method returns the specific world instance where the player left.
+	 * @return The {@code Instance} object.
+	 */
 	public Instance getInstanceWorld()
 	{
 		return _instance;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this instance.
+	 */
 	@Override
 	public EventType getType()
 	{

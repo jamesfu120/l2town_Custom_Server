@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.entity.item.holders;
 import java.util.List;
 
 /**
+ * Represents an item that can be processed to extract specific products.<br>
+ * This class handles the logic for items used in crafting or refining systems.
  * @author -Nemesiss-, Mobius
  */
 public class ExtractableProductItem
@@ -30,6 +32,12 @@ public class ExtractableProductItem
 	private final List<RestorationItemHolder> _items;
 	private final double _chance;
 	
+	/**
+	 * Creates a new {@code ExtractableProductItem} instance.<br>
+	 * This constructor initializes the list of items and the success chance.
+	 * @param items The list of {@code RestorationItemHolder} objects to be extracted.
+	 * @param chance The probability value for the extraction process.
+	 */
 	public ExtractableProductItem(List<RestorationItemHolder> items, double chance)
 	{
 		_items = items;
@@ -37,7 +45,9 @@ public class ExtractableProductItem
 	}
 	
 	/**
-	 * @return the the production list.
+	 * Retrieves the list of restoration items.<br>
+	 * This method returns all items associated with this product.
+	 * @return a {@code List} of {@code RestorationItemHolder} objects.
 	 */
 	public List<RestorationItemHolder> getItems()
 	{
@@ -45,7 +55,9 @@ public class ExtractableProductItem
 	}
 	
 	/**
-	 * @return the chance of the production list.
+	 * Returns the probability of a successful extraction.<br>
+	 * This value is stored as a {@code double}.
+	 * @return The current chance value.
 	 */
 	public double getChance()
 	{

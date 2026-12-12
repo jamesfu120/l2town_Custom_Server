@@ -122,6 +122,11 @@ public class Q10413_EmbryoInTheForestOfTheDead extends Quest
 			}
 			case "33849-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

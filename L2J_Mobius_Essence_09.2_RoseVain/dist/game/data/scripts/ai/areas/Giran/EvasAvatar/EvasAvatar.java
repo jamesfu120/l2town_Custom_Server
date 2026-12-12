@@ -28,10 +28,13 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.script.Script;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the AI behavior for the {@code EvasAvatar} NPC in Giran.<br>
+ * It manages specific script actions and interactions for this entity.
  * @author Liamxroy
  */
 public class EvasAvatar extends Script
@@ -57,6 +60,11 @@ public class EvasAvatar extends Script
 	// Misc
 	private static final double TREE_LEAF_PROBABILITY = 5;
 	
+	/**
+	 * Private constructor for the {@code EvasAvatar} class.<br>
+	 * This constructor initializes the required NPC IDs and talk IDs.<br>
+	 * It ensures that the script is correctly registered in the game world.
+	 */
 	private EvasAvatar()
 	{
 		addStartNpc(EVAS_AVATAR);
@@ -64,6 +72,14 @@ public class EvasAvatar extends Script
 		addTalkId(EVAS_AVATAR);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code EvasAvatar} script.<br>
+	 * This method processes logic such as giving buffs and items to players.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -76,14 +92,15 @@ public class EvasAvatar extends Script
 			
 			takeItems(player, WONDROUS, 1);
 			
-			SkillCaster.triggerCast(npc, player, getBuffForDay().getSkill());
+			final Skill buffSkill = getBuffForDay().getSkill();
+			SkillCaster.triggerCast(npc, player, buffSkill);
 			
 			// Buff players around
 			World.forEachVisibleObjectInRange(npc, Player.class, 500, target ->
 			{
 				if ((target != player) && (target != null) && !target.isDead() && GeoEngine.getInstance().canSeeTarget(npc, target))
 				{
-					getBuffForDay().getSkill().applyEffects(npc, target);
+					buffSkill.applyEffects(npc, target);
 				}
 			});
 			
@@ -97,6 +114,11 @@ public class EvasAvatar extends Script
 		return null;
 	}
 	
+	/**
+	 * Determines which skill buff to provide based on the current day of the week.<br>
+	 * It maps each day to a specific {@code SkillHolder} from the {@code BLESSING_OF_WATER} array.
+	 * @return The {@code SkillHolder} corresponding to the current day.
+	 */
 	private SkillHolder getBuffForDay()
 	{
 		final GregorianCalendar date = new GregorianCalendar();
@@ -135,12 +157,24 @@ public class EvasAvatar extends Script
 		}
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the interaction.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code EvasAvatar} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EvasAvatar();

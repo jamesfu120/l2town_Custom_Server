@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 
 import quests.Q00023_LidiasHeart.Q00023_LidiasHeart;
 
+/**
+ * Inhabitants of the Forest of the Dead (24)
+ * @author Skache
+ */
 public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 {
 	// NPCs
@@ -83,6 +87,11 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 		{
 			case "31389-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 65))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("state", "1");
 				giveItems(player, FLOWER, 1);
@@ -90,11 +99,21 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			}
 			case "31389-08.htm":
 			{
+				if (st.getInt("state") != 2)
+				{
+					break;
+				}
+				
 				st.set("state", "3");
 				break;
 			}
 			case "31389-13.htm":
 			{
+				if (st.getInt("state") != 3)
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				st.set("state", "4");
 				giveItems(player, SILVER_CROSS, 1);
@@ -107,6 +126,11 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			}
 			case "31389-19.htm":
 			{
+				if ((st.getInt("state") != 4) || !hasQuestItems(player, BROKEN_SILVER_CROSS))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				st.set("state", "5");
 				takeItems(player, BROKEN_SILVER_CROSS, -1);
@@ -114,12 +138,22 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			}
 			case "31522-03.htm":
 			{
+				if ((st.getInt("state") != 11) || !hasQuestItems(player, TOTEM))
+				{
+					break;
+				}
+				
 				st.set("state", "12");
 				takeItems(player, TOTEM, -1);
 				break;
 			}
 			case "31522-08.htm":
 			{
+				if (st.getInt("state") != 12)
+				{
+					break;
+				}
+				
 				st.setCond(11, true);
 				st.set("state", "13");
 				break;
@@ -131,12 +165,22 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			}
 			case "31522-21.htm":
 			{
+				if (st.getInt("state") != 14)
+				{
+					break;
+				}
+				
 				giveItems(player, SUSPICIOUS_TOTEM, 1);
 				st.exitQuest(false, true);
 				break;
 			}
 			case "31532-04.htm":
 			{
+				if (st.getInt("state") != 5)
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				st.set("state", "6");
 				giveItems(player, LETTER, 1);
@@ -170,12 +214,22 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			}
 			case "31532-19.htm":
 			{
+				if (st.getInt("state") != 10)
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				st.set("state", "11");
 				break;
 			}
 			case "31531-02.htm":
 			{
+				if ((st.getInt("state") != 1) || !hasQuestItems(player, FLOWER))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				st.set("state", "2");
 				takeItems(player, FLOWER, -1);
@@ -196,14 +250,17 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 		{
 			case State.CREATED:
 			{
-				final QuestState st2 = player.getQuestState(Q00023_LidiasHeart.class.getSimpleName());
-				if ((st2 != null) && st2.isCompleted() && (player.getLevel() >= 65))
+				if (npc.getId() == DORIAN)
 				{
-					htmltext = "31389-01.htm";
-				}
-				else
-				{
-					htmltext = "31389-02.htm";
+					final QuestState st2 = player.getQuestState(Q00023_LidiasHeart.class.getSimpleName());
+					if ((st2 != null) && st2.isCompleted() && (player.getLevel() >= 65))
+					{
+						htmltext = "31389-01.htm";
+					}
+					else
+					{
+						htmltext = "31389-02.htm";
+					}
 				}
 				break;
 			}

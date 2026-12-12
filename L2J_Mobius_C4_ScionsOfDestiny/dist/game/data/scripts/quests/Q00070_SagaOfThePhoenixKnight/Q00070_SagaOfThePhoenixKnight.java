@@ -19,6 +19,7 @@ package quests.Q00070_SagaOfThePhoenixKnight;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Phoenix Knight (70)
  * @author Emperorc
  */
 public class Q00070_SagaOfThePhoenixKnight extends AbstractSagaQuest

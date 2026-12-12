@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player receives a reward from an {@code ExCollection}.<br>
+ * It informs the user of the specific items or rewards granted.
  * @author Mobius
  */
 public class ExCollectionReceiveReward extends ServerPacket
@@ -33,6 +35,12 @@ public class ExCollectionReceiveReward extends ServerPacket
 	private final int _collectionId;
 	private final boolean _success;
 	
+	/**
+	 * This method creates a new {@code ExCollectionReceiveReward} packet.<br>
+	 * It sends information about a reward received from a collection.
+	 * @param collectionId The unique identifier for the collection.
+	 * @param success Whether the reward was successfully claimed.
+	 */
 	public ExCollectionReceiveReward(int collectionId, boolean success)
 	{
 		_collectionId = collectionId;

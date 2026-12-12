@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pledgedonation.ExPledgeDon
 import org.l2jmobius.gameserver.network.serverpackets.pledgedonation.ExPledgeDonationRequest;
 
 /**
+ * Handles the client request to initiate an experience pledge donation.<br>
+ * This packet allows a player to donate items or currency to increase their pledged experience. It triggers the server-side logic for processing the donation and updating {@code PlayerVariables}.
  * @author Berezkin Nikolay
  */
 public class RequestExPledgeDonationRequest extends ClientPacket
@@ -116,13 +118,22 @@ public class RequestExPledgeDonationRequest extends ClientPacket
 			}
 		}
 		
-		player.getVariables().set(PlayerVariables.CLAN_DONATION_POINTS, Math.max(player.getClanDonationPoints() - 1, 0));
+		final int clanDonationPoints = player.getClanDonationPoints() - 1; // The points left, not the count before this donation.
+		player.getVariables().set(PlayerVariables.CLAN_DONATION_POINTS, clanDonationPoints);
 		criticalSuccess(player, clan, _type);
 		player.sendItemList();
-		player.sendPacket(new ExPledgeDonationRequest(true, _type, player.getClanDonationPoints()));
-		player.sendPacket(new ExPledgeDonationInfo(player.getClanDonationPoints(), true));
+		player.sendPacket(new ExPledgeDonationRequest(true, _type, clanDonationPoints));
+		player.sendPacket(new ExPledgeDonationInfo(clanDonationPoints, true));
 	}
 	
+	/**
+	 * Handles the logic for a critical success event during a pledge donation.<br>
+	 * It rewards the {@code Player} with honor coins based on the {@code type}.<br>
+	 * It also sends a mail notification to all members of the {@code Clan}.
+	 * @param player The {@code Player} who received the reward.
+	 * @param clan The {@code Clan} associated with the donation.
+	 * @param type The specific type of pledge donation performed.
+	 */
 	private void criticalSuccess(Player player, Clan clan, int type)
 	{
 		if (type == 1)
@@ -143,6 +154,14 @@ public class RequestExPledgeDonationRequest extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Sends a reward mail to a specific character.<br>
+	 * This happens after a successful pledge donation.<br>
+	 * The mail includes an item attachment based on the amount provided.
+	 * @param charId The unique identifier of the recipient character.
+	 * @param amount The quantity of items to include in the mail.
+	 * @param donator The name of the player who made the donation.
+	 */
 	private void sendMail(int charId, int amount, String donator)
 	{
 		final MailMessage msg = new MailMessage(charId, "Clan Rewards for " + donator + " Donation", "The entire clan receives rewards for " + donator + " donation.", MailType.PLEDGE_DONATION_CRITICAL_SUCCESS);

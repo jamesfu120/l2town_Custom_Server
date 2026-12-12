@@ -20,20 +20,16 @@
  */
 package quests.Q10278_MutatedKaneusHeine;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Mutated Kaneus - Heine (10278)<br>
- * Original Jython script by Gnacik on 2010-06-29.
- * @author nonom
+ * Mutated Kaneus - Heine (10278)
+ * @author Mobius
  */
 public class Q10278_MutatedKaneusHeine extends Quest
 {
@@ -46,6 +42,9 @@ public class Q10278_MutatedKaneusHeine extends Quest
 	// Items
 	private static final int TISSUE_BO = 13834;
 	private static final int TISSUE_WB = 13835;
+	
+	// Misc
+	private static final int MIN_LEVEL = 38;
 	
 	public Q10278_MutatedKaneusHeine()
 	{
@@ -62,130 +61,96 @@ public class Q10278_MutatedKaneusHeine extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
 		switch (event)
 		{
+			case "30916-02.htm":
+			{
+				return (qs.isCreated() && (player.getLevel() >= MIN_LEVEL)) ? event : null;
+			}
 			case "30916-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
-				break;
+				return event;
 			}
 			case "30907-03.htm":
 			{
+				if (!qs.isStarted() || !hasQuestItems(player, TISSUE_BO, TISSUE_WB))
+				{
+					return null;
+				}
+				
 				giveAdena(player, 50000, true);
 				qs.exitQuest(false, true);
-				break;
+				return event;
 			}
 		}
 		
-		return event;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		QuestState qs = getQuestState(killer, false);
-		if (qs == null)
-		{
-			return;
-		}
-		
-		final int npcId = npc.getId();
-		if (killer.getParty() != null)
-		{
-			final List<Player> partyMembers = new ArrayList<>();
-			for (Player member : killer.getParty().getMembers())
-			{
-				qs = getQuestState(member, false);
-				if ((qs != null) && qs.isStarted() && (((npcId == BLADE_OTIS) && !hasQuestItems(member, TISSUE_BO)) || ((npcId == WEIRD_BUNEI) && !hasQuestItems(member, TISSUE_WB))))
-				{
-					partyMembers.add(member);
-				}
-			}
-			
-			if (!partyMembers.isEmpty())
-			{
-				rewardItem(npcId, getRandomEntry(partyMembers));
-			}
-		}
-		else if (qs.isStarted())
-		{
-			rewardItem(npcId, killer);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (npc.getId() == MINEVIA)
 		{
-			case GOSTA:
+			if (qs.isCompleted())
 			{
-				switch (qs.getState())
-				{
-					case State.CREATED:
-					{
-						htmltext = (player.getLevel() > 37) ? "30916-01.htm" : "30916-00.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						htmltext = (hasQuestItems(player, TISSUE_BO) && hasQuestItems(player, TISSUE_WB)) ? "30916-05.htm" : "30916-04.htm";
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = "30916-06.htm";
-						break;
-					}
-				}
-				break;
+				return getAlreadyCompletedMsg(player);
 			}
-			case MINEVIA:
+			
+			if (!qs.isStarted())
 			{
-				switch (qs.getState())
-				{
-					case State.STARTED:
-					{
-						htmltext = (hasQuestItems(player, TISSUE_BO) && hasQuestItems(player, TISSUE_WB)) ? "30907-02.htm" : "30907-01.htm";
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = getAlreadyCompletedMsg(player);
-						break;
-					}
-					default:
-					{
-						break;
-					}
-				}
-				break;
+				return getNoQuestMsg(player);
 			}
+			
+			return hasQuestItems(player, TISSUE_BO, TISSUE_WB) ? "30907-02.htm" : "30907-01.htm";
 		}
 		
-		return htmltext;
+		if (qs.isCompleted())
+		{
+			return "30916-06.htm";
+		}
+		
+		if (qs.isCreated())
+		{
+			return (player.getLevel() >= MIN_LEVEL) ? "30916-01.htm" : "30916-00.htm";
+		}
+		
+		return hasQuestItems(player, TISSUE_BO, TISSUE_WB) ? "30916-05.htm" : "30916-04.htm";
 	}
 	
-	/**
-	 * @param npcId the ID of the killed monster
-	 * @param player
-	 */
-	private void rewardItem(int npcId, Player player)
+	@Override
+	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
-		if ((npcId == BLADE_OTIS) && !hasQuestItems(player, TISSUE_BO))
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(1500, npc, player, false))
 		{
-			giveItems(player, TISSUE_BO, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
 		}
-		else if ((npcId == WEIRD_BUNEI) && !hasQuestItems(player, TISSUE_WB))
+		
+		final int tissue = (npc.getId() == BLADE_OTIS) ? TISSUE_BO : TISSUE_WB;
+		if (hasQuestItems(player, tissue))
 		{
-			giveItems(player, TISSUE_WB, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
 		}
+		
+		giveItems(player, tissue, 1);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail walks the whole party rather than drawing one member, so everyone who still needs the tissue gets it.
+		executeForEachPlayer(killer, npc, isSummon, true, false);
 	}
 }

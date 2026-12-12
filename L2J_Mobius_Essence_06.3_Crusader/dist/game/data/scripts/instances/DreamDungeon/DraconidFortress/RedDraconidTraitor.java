@@ -26,17 +26,31 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the logic for the {@code RedDraconidTraitor} NPC within the Draconid Fortress instance.<br>
+ * This script manages specific interactions and behaviors for this traitor entity.
  * @author Index
  */
 public class RedDraconidTraitor extends Script
 {
 	public static final int RED_DRACONIT_TRAITOR_NPC_ID = 34315;
 	
+	/**
+	 * Private constructor for the {@code RedDraconidTraitor} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private RedDraconidTraitor()
 	{
 		addFirstTalkId(RED_DRACONIT_TRAITOR_NPC_ID);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method updates the instance status based on current progress.<br>
+	 * It ensures the interaction only happens within the correct dungeon instance.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return The result of the base {@code onFirstTalk} method call.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -73,6 +87,11 @@ public class RedDraconidTraitor extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code RedDraconidTraitor} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RedDraconidTraitor();

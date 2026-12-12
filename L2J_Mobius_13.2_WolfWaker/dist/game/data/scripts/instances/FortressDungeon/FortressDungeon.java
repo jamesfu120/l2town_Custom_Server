@@ -17,13 +17,13 @@
 package instances.FortressDungeon;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -33,9 +33,12 @@ import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * <b>Fortress dungeon</b> instance for quest <b>Awl Under Foot (511)</b>
+ * This class defines the {@code FortressDungeon} instance.<br>
+ * It handles the logic for the quest {@code Awl Under Foot (511)}.<br>
+ * It manages the dungeon environment and specific script events.
  * @author malyelfik
  */
 public class FortressDungeon extends InstanceScript
@@ -99,13 +102,19 @@ public class FortressDungeon extends InstanceScript
 	private static final long REENTER = 24 * 3600000; // 24 hours
 	private static final Map<Integer, Long> REENETER_HOLDER = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code FortressDungeon} instance script.<br>
+	 * This constructor sets up the required NPCs, talk IDs, and kill IDs.<br>
+	 * It also registers the instance creation and destruction events.
+	 */
 	public FortressDungeon()
 	{
 		super(NPCS.values().stream().mapToInt(Integer::valueOf).toArray());
 		
 		// NPCs
-		addStartNpc(NPCS.keySet());
-		addTalkId(NPCS.keySet());
+		final Set<Integer> npcKeys = NPCS.keySet();
+		addStartNpc(npcKeys);
+		addTalkId(npcKeys);
 		
 		// Monsters
 		addKillId(RAIDS1);
@@ -113,10 +122,51 @@ public class FortressDungeon extends InstanceScript
 		addKillId(RAIDS3);
 		
 		// Instance
-		addInstanceCreatedId(NPCS.values());
-		addInstanceDestroyId(NPCS.values());
+		final Collection<Integer> npcValues = NPCS.values();
+		addInstanceCreatedId(npcValues);
+		addInstanceDestroyId(npcValues);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("SPAWN_RAID_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			// Get template id of raid.
+			final int npcId;
+			switch (instance.getStatus())
+			{
+				case 0:
+				{
+					npcId = getRandomEntry(RAIDS1);
+					break;
+				}
+				case 1:
+				{
+					npcId = getRandomEntry(RAIDS2);
+					break;
+				}
+				default:
+				{
+					npcId = getRandomEntry(RAIDS3);
+					break;
+				}
+			}
+			
+			// Spawn raid.
+			addSpawn(npcId, SPAWN_LOC, false, 0, false, instance.getId());
+		}
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is registered in the instance map.<br>
+	 * If valid, it triggers the instance entry for the player.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -130,6 +180,15 @@ public class FortressDungeon extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles rewards and instance progression based on the kill.<br>
+	 * If the NPC belongs to a specific raid, it distributes items to quest members.<br>
+	 * Otherwise, it increments the status and spawns a new raid.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the NPC was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -166,11 +225,18 @@ public class FortressDungeon extends InstanceScript
 			else
 			{
 				world.incStatus();
-				spawnRaid(world);
+				spawnRaid(world, player);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It updates the re-entry timer for the specific template.<br>
+	 * It also schedules the spawning of the first raid.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -178,9 +244,18 @@ public class FortressDungeon extends InstanceScript
 		REENETER_HOLDER.put(instance.getTemplateId(), System.currentTimeMillis() + REENTER);
 		
 		// Schedule spawn of first raid
-		spawnRaid(instance);
+		spawnRaid(instance, player);
 	}
 	
+	/**
+	 * Checks if the group meets all requirements to enter the instance.<br>
+	 * It verifies the fort status and re-entry cooldowns.<br>
+	 * If any condition fails, it shows an error message to the leader.
+	 * @param group The list of players attempting to enter.
+	 * @param npc The NPC being interacted with.
+	 * @param template The instance template data.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean validateConditions(List<Player> group, Npc npc, InstanceTemplate template)
 	{
@@ -203,71 +278,51 @@ public class FortressDungeon extends InstanceScript
 		}
 		else if (REENETER_HOLDER.containsKey(template.getId()))
 		{
-			final long time = REENETER_HOLDER.get(template.getId());
+			final int templateId = template.getId();
+			final long time = REENETER_HOLDER.get(templateId);
 			if (time > System.currentTimeMillis())
 			{
 				showHtmlFile(groupLeader, "enterRestricted.html");
 				return false;
 			}
 			
-			REENETER_HOLDER.remove(template.getId());
+			REENETER_HOLDER.remove(templateId);
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * This method is called when the instance is destroyed.<br>
+	 * It stops any active spawn tasks associated with the instance.
+	 * @param instance The {@code Instance} being destroyed.
+	 */
 	@Override
 	public void onInstanceDestroy(Instance instance)
 	{
 		// Stop running spawn task
-		final ScheduledFuture<?> task = instance.getParameters().getObject("spawnTask", ScheduledFuture.class);
-		if ((task != null) && !task.isDone())
-		{
-			task.cancel(true);
-		}
-		
-		instance.setParameter("spawnTask", null);
+		cancelScriptTimers("SPAWN_RAID_" + instance.getId());
 	}
 	
 	/**
-	 * Spawn raid boss according to instance status.
-	 * @param instance instance world where instance should be spawned
+	 * Schedules a task to spawn a raid after a delay.<br>
+	 * The method determines the raid type based on the {@code Instance} status.
+	 * @param instance The {@code Instance} where the raid will be spawned.
+	 * @param player The {@code Player} the timer is bound to.
 	 */
-	private void spawnRaid(Instance instance)
+	private void spawnRaid(Instance instance, Player player)
 	{
-		final ScheduledFuture<?> spawnTask = ThreadPool.schedule(() ->
-		{
-			// Get template id of raid
-			final int npcId;
-			switch (instance.getStatus())
-			{
-				case 0:
-				{
-					npcId = getRandomEntry(RAIDS1);
-					break;
-				}
-				case 1:
-				{
-					npcId = getRandomEntry(RAIDS2);
-					break;
-				}
-				default:
-				{
-					npcId = getRandomEntry(RAIDS3);
-				}
-			}
-			
-			// Spawn raid
-			addSpawn(npcId, SPAWN_LOC, false, 0, false, instance.getId());
-			
-			// Unset spawn task reference
-			instance.setParameter("spawnTask", null);
-		}, 2 * 60 * 1000); // 2 minutes
-		
-		// Save timer to instance world
-		instance.setParameter("spawnTask", spawnTask);
+		// Two minutes.
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		startScriptTimer("SPAWN_RAID_" + instance.getId(), params, 2 * 60 * 1000, null, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code FortressDungeon} class.<br>
+	 * It initializes a new instance of the dungeon script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FortressDungeon();

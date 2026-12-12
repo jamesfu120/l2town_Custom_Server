@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Zealot of Shilen AI.
+ * This class defines the artificial intelligence behavior for the {@code ZealotOfShilen} NPC.<br>
+ * It handles how this specific enemy interacts with players and other entities in the game world.
  * @author nonom, Mobius
  */
 public class ZealotOfShilen extends Script
@@ -40,6 +41,10 @@ public class ZealotOfShilen extends Script
 		32629
 	};
 	
+	/**
+	 * Initializes the {@code ZealotOfShilen} script.<br>
+	 * Registers the required spawn IDs and talk IDs for this NPC type.
+	 */
 	public ZealotOfShilen()
 	{
 		addSpawnId(ZEALOT);
@@ -47,12 +52,20 @@ public class ZealotOfShilen extends Script
 		addFirstTalkId(GUARDS);
 	}
 	
+	/**
+	 * Handles the timer events for the {@code ZealotOfShilen} NPC.<br>
+	 * This method checks if the {@code Npc} should target a nearby monster.<br>
+	 * It updates the {@code Npc} state to running and sets its attack intention.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (npc == null)
 		{
-			return null;
+			return;
 		}
 		
 		if (!npc.isAttackingNow() && !npc.isAlikeDead())
@@ -65,16 +78,29 @@ public class ZealotOfShilen extends Script
 				npc.getAI().setIntentionAttack(nearby);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Npc} is currently attacking the {@code Player}.<br>
+	 * If attacking, it returns the guard dialogue.<br>
+	 * Otherwise, it returns the standard dialogue based on the {@code Npc} ID.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return (npc.isAttackingNow()) ? "32628-01.html" : npc.getId() + ".html";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the behavior of the NPC based on its ID.<br>
+	 * Specific settings are applied to handle walking, invulnerability, and quest timers.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -86,8 +112,7 @@ public class ZealotOfShilen extends Script
 		{
 			npc.setInvul(true);
 			npc.asAttackable().setCanReturnToSpawnPoint(false);
-			cancelQuestTimer("WATCHING", npc, null);
-			startQuestTimer("WATCHING", 10000, npc, null, true);
+			startScriptTimer("WATCHING", 10000, npc, true);
 		}
 	}
 }

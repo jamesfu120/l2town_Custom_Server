@@ -130,7 +130,7 @@
 		<isMagic>1</isMagic>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicLevel>108</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>15000</power>
@@ -177,7 +177,7 @@
 		<effectRange>700</effectRange>
 		<hitTime>1000</hitTime>
 		<magicLevel>108</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckCastRange">
 				<distance>200</distance>
@@ -279,6 +279,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32313" toLevel="1" name="Call of Etina">
 		<icon>icon.skill0000</icon>
@@ -314,6 +315,7 @@
 		<effectPoint>-1</effectPoint>
 		<hitTime>800</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32317" toLevel="1" name="Call of Seven Signs">
 		<!-- Presentation Skill. -->
@@ -444,6 +446,7 @@
 		<effectPoint>-1</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32324" toLevel="1" name="Soul Execution">
 		<!-- Attacks the target with Blood Siphon and decreases received damage for 15 sec. -->
@@ -469,6 +472,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32327" toLevel="1" name="Soul Slash">
 		<!-- Inflicts great physical damage on the target and nearby enemies. -->
@@ -538,6 +542,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32334" toLevel="2" name="Undead Creature">
 		<!-- Level 1: For 30 sec., recovers HP over time. -->
@@ -595,6 +600,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>PULL</trait>
 	</skill>
 	<skill id="32340" toLevel="2" name="Calamity Explosion">
 		<!-- Inflicts Bleed on nearby enemies. Inflicted status: Infection (Bleed, Poison). -->
@@ -605,6 +611,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32341" toLevel="1" name="Atelia's Vicious Strike">
 		<!-- A physical attack on a single target. -->
@@ -813,11 +820,11 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>105</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -876,6 +883,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>10</mpConsume>
 		<reuseDelay>20000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32355" toLevel="1" name="Helios' Authority">
 		<!-- Throws bombs of light at the target and enemies around them, dealing magic damage and decreasing their P./ M. Atk. by 30%, and P./ M. Def. by 50%. -->
@@ -913,6 +921,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32358" toLevel="1" name="Helios Plasma Wall">
 		<!-- Creates a rectangular-shaped wall of electricity dealing magic damage to enemies at a distance. Mana Burn effect +25%. -->
@@ -949,6 +958,7 @@
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32361" toLevel="1" name="Enuma Elish - Blue Lightning">
 		<!-- Helios' blue lightning deals a lot of damage to the target and nearby enemies, consuming their MP. -->
@@ -999,8 +1009,7 @@
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>2</mpInitialConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
 	<skill id="32366" toLevel="1" name="Helios' Lightning of Anger">
@@ -1013,6 +1022,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32367" toLevel="1" name="Shield of Light - Pranarach (100%)">
 		<!-- Summons the Shield of Light that prevents you from dealing more than 100 damage. -->
@@ -1060,6 +1070,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>10</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32371" toLevel="1" name="Leopold Energy Bomb">
 		<!-- Deals a lot of magic damage to the target and nearby enemies. Mana Burn effect 30%. -->
@@ -1109,6 +1120,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32375" toLevel="1" name="Enuma Elish Shot">
 		<!-- Throws a spear of light at the target dealing a lot of physical damage. -->
@@ -1131,6 +1143,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32377" toLevel="1" name="Origin Lightning Harpoon">
 		<!-- Deals a lot of physical damage with the light attack. Decreases P./ M. Def. -->
@@ -1364,7 +1377,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- Fix: Retail Missed -->
@@ -1394,7 +1407,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- Fix: Retail Missed -->
@@ -1423,7 +1436,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- Fix: Retail Missed -->
@@ -1485,6 +1498,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>15000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32394" toLevel="1" name="Mass Howling">
 		<!-- Attacks nearby enemies and knocks them back. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1496,6 +1510,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32395" toLevel="1" name="Chain Blaze">
 		<icon>icon.skill11153</icon>
@@ -1525,6 +1540,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>60000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32398" toLevel="1" name="Armor Break">
 		<!-- Removes the target's armor. Inflicted status: Debilitation. -->
@@ -1536,6 +1552,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32399" toLevel="1" name="Ultimate Evasion">
 		<!-- Greatly increases P./ M. Def., and Buff Cancel Resistance. -->

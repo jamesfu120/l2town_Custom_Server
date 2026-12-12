@@ -26,11 +26,14 @@ import java.util.Map.Entry;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AdenLabProgress;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about the bosses located in the Aden Lab to the client.<br>
+ * It is used to synchronize boss data for the user interface.
  * @author SaltyMike
  */
 public class ExAdenLabBossInfo extends ServerPacket
@@ -42,14 +45,22 @@ public class ExAdenLabBossInfo extends ServerPacket
 	private final int _normalGameDailyCount;
 	private final Map<Byte, Map<Byte, Integer>> _specialSlots = new HashMap<>(); // <pageIndex, <optionIndex, stageLevel>>
 	
+	/**
+	 * Creates a new {@code ExAdenLabBossInfo} packet for a specific boss.<br>
+	 * This constructor initializes the data based on the provided {@code Player}.<br>
+	 * It retrieves current progress and special slots from the player's profile.
+	 * @param bossId The unique identifier for the boss.
+	 * @param player The {@code Player} object containing the lab data.
+	 */
 	public ExAdenLabBossInfo(byte bossId, Player player)
 	{
 		_bossId = bossId;
-		_currentUnlockedSlot = player.getAdenLabCurrentlyUnlockedPage(bossId);
-		_transcendEnchant = player.getAdenLabCurrentTranscendLevel(bossId);
+		final AdenLabProgress adenLab = player.getAdenLabProgress();
+		_currentUnlockedSlot = adenLab.getUnlockedPage(bossId);
+		_transcendEnchant = adenLab.getTranscendLevel(bossId);
 		_normalGameSaleDailyCount = 0; // UNK use-case
 		_normalGameDailyCount = 0; // UNK use-case
-		_specialSlots.putAll(player.getAdenLabSpecialGameStagesConfirmedOptions().isEmpty() ? new HashMap<>() : player.getAdenLabSpecialGameStagesConfirmedOptions().get(bossId)); // slotId (up to 4) + optionGrades (which is the stage)
+		_specialSlots.putAll(adenLab.getConfirmedOptions().isEmpty() ? new HashMap<>() : adenLab.getConfirmedOptions().get(bossId)); // slotId (up to 4) + optionGrades (which is the stage)
 	}
 	
 	@Override

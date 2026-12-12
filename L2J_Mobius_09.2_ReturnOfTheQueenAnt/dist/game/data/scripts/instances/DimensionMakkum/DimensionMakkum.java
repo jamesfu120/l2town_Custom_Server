@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 
 /**
- * Dimension Makkum instance
+ * This class defines the logic and behavior for the {@code DimensionMakkum} instance.<br>
+ * It handles the specific scripts and mechanics required for this dimension.
  * @author Gigi
  */
 public class DimensionMakkum extends InstanceScript
@@ -38,6 +39,11 @@ public class DimensionMakkum extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 10658;
 	
+	/**
+	 * Initializes the {@code DimensionMakkum} instance script.<br>
+	 * Sets up the required NPC IDs for events.<br>
+	 * Configures the template ID for the instance.
+	 */
 	public DimensionMakkum()
 	{
 		super(TEMPLATE_ID);
@@ -46,6 +52,14 @@ public class DimensionMakkum extends InstanceScript
 		addInstanceCreatedId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles specific events within the Dimension Makkum instance.<br>
+	 * This method processes actions like entering or exiting the instance.<br>
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -55,11 +69,6 @@ public class DimensionMakkum extends InstanceScript
 			case "enter_instance":
 			{
 				enterInstance(player, npc, TEMPLATE_ID);
-				break;
-			}
-			case "spawn_piore":
-			{
-				addSpawn(PIORE, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 300000, false, world.getId());
 				break;
 			}
 			case "exitInstance":
@@ -72,15 +81,50 @@ public class DimensionMakkum extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timers of the {@code DimensionMakkum} instance.<br>
+	 * It spawns Piore once the Dimensional Makkum has fallen.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} the timer is bound to.
+	 * @param player The {@code Player} the timer is bound to.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = getPlayerInstance(player);
+		switch (event)
+		{
+			case "spawn_piore":
+			{
+				addSpawn(PIORE, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 300000, false, world.getId());
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It handles the initial setup for the {@code DimensionMakkum} area.<br>
+	 * It ensures that necessary NPCs are spawned correctly.
+	 * @param instance The {@code Instance} object representing the current zone.
+	 * @param player The {@code Player} who entered the instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
 		addSpawn(DIMENSIONAL_MAKKUM, 185064, -9610, -5488, 19610, false, 430000, true, instance.getId());
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles quest progress and finishes the instance.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -90,16 +134,28 @@ public class DimensionMakkum extends InstanceScript
 			return;
 		}
 		
-		startQuestTimer("spawn_piore", 4000, npc, killer);
+		startScriptTimer("spawn_piore", 4000, npc, killer);
 		world.finishInstance();
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the specific NPC.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34290.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code DimensionMakkum} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DimensionMakkum();

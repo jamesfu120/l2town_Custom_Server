@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00051_OFullesSpecialBait.Q00051_OFullesSpecialBait;
 
+/**
+ * Chest Caught With A Bait Of Icy Air (28)
+ */
 public class Q00028_ChestCaughtWithABaitOfIcyAir extends Quest
 {
 	// NPCs
@@ -61,11 +64,21 @@ public class Q00028_ChestCaughtWithABaitOfIcyAir extends Quest
 		{
 			case "31572-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 36))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31572-07.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, BIG_YELLOW_TREASURE_CHEST))
 				{
 					st.setCond(2);
@@ -80,10 +93,15 @@ public class Q00028_ChestCaughtWithABaitOfIcyAir extends Quest
 			}
 			case "31442-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, KIKI_LETTER))
 				{
 					htmltext = "31442-02.htm";
-					takeItems(player, KIKI_LETTER, 1);
+					takeItems(player, KIKI_LETTER, -1);
 					giveItems(player, ELVEN_RING, 1);
 					st.exitQuest(false, true);
 				}

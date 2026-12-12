@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerActiveEffectId.
+ * Checks if a player currently has a specific active effect or buff.<br>
+ * This condition validates the presence of an effect ID on a {@code Creature}.
  */
 public class ConditionPlayerActiveEffectId extends Condition
 {
@@ -34,8 +35,9 @@ public class ConditionPlayerActiveEffectId extends Condition
 	private final int _effectLvl;
 	
 	/**
-	 * Instantiates a new condition player active effect id.
-	 * @param effectId the effect id
+	 * Creates a new {@code ConditionPlayerActiveEffectId} instance.<br>
+	 * This constructor sets the required effect ID and defaults the level to -1.
+	 * @param effectId The unique identifier for the active effect.
 	 */
 	public ConditionPlayerActiveEffectId(int effectId)
 	{
@@ -44,9 +46,10 @@ public class ConditionPlayerActiveEffectId extends Condition
 	}
 	
 	/**
-	 * Instantiates a new condition player active effect id.
-	 * @param effectId the effect id
-	 * @param effectLevel the effect level
+	 * Creates a new instance of {@code ConditionPlayerActiveEffectId}.<br>
+	 * This condition checks for a specific active effect and its level.
+	 * @param effectId The unique identifier for the effect.
+	 * @param effectLevel The required level of the effect.
 	 */
 	public ConditionPlayerActiveEffectId(int effectId, int effectLevel)
 	{
@@ -54,6 +57,15 @@ public class ConditionPlayerActiveEffectId extends Condition
 		_effectLvl = effectLevel;
 	}
 	
+	/**
+	 * Checks if the {@code effector} has a specific active effect.<br>
+	 * It verifies that the effect level meets the required criteria.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the action.
+	 * @param skill The skill being used.
+	 * @param item The item being used.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

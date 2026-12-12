@@ -18,7 +18,6 @@ package ai.areas.Hellbound.AI;
 
 import java.util.List;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.RatesConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -26,11 +25,13 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Chimeras AI.
+ * This class handles the artificial intelligence for {@code Chimera} mobs.<br>
+ * It defines their behaviors and actions within the Hellbound area.
  * @author DS
  */
 public class Chimeras extends Script
@@ -65,6 +66,10 @@ public class Chimeras extends Script
 	// Misc
 	private static final int CONTAINED_LIFE_FORCE_AMOUNT = RatesConfig.RATE_DEATH_DROP_AMOUNT_MULTIPLIER > 1 ? (int) RatesConfig.RATE_DEATH_DROP_AMOUNT_MULTIPLIER : 1; // Retail value is 1
 	
+	/**
+	 * Initializes the {@code Chimeras} script.<br>
+	 * Registers specific NPC IDs for skill detection and spawning.
+	 */
 	public Chimeras()
 	{
 		addSkillSeeId(NPCS);
@@ -72,6 +77,25 @@ public class Chimeras extends Script
 		addSkillSeeId(CELTUS);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "TELEPORT":
+			{
+				npc.teleToLocation(params.getObject("loc", Location.class), false);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the current level is {@code 7}.<br>
+	 * If so, it moves the {@code Npc} to a random location from the predefined list.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -81,11 +105,23 @@ public class Chimeras extends Script
 			if (!npc.isInsideRadius2D(loc, 200))
 			{
 				npc.getSpawn().setLocation(loc);
-				ThreadPool.schedule(new Teleport(npc, loc), 100);
+				final StatSet params = new StatSet();
+				params.set("loc", loc);
+				startScriptTimer("TELEPORT", params, 100, npc);
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a specific skill being used.<br>
+	 * This method checks if the {@code Skill} is a magic bottle and triggers special rewards.<br>
+	 * It handles item drops and trust updates based on the NPC type.
+	 * @param npc The {@code Npc} that is observing the action.
+	 * @param caster The {@code Player} who performed the skill.
+	 * @param skill The {@code Skill} object being used.
+	 * @param targets A list of {@code WorldObject} objects targeted by the skill.
+	 * @param isSummon A boolean indicating if the skill is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -116,24 +152,6 @@ public class Chimeras extends Script
 			}
 			
 			npc.onDecay();
-		}
-	}
-	
-	private static class Teleport implements Runnable
-	{
-		private final Npc _npc;
-		private final Location _loc;
-		
-		public Teleport(Npc npc, Location loc)
-		{
-			_npc = npc;
-			_loc = loc;
-		}
-		
-		@Override
-		public void run()
-		{
-			_npc.teleToLocation(_loc, false);
 		}
 	}
 }

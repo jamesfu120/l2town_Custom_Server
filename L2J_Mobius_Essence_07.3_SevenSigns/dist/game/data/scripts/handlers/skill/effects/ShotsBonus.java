@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a bonus to the number of shots fired.<br>
+ * It modifies the {@code Stat} values associated with projectile counts.
  * @author Mobius
  */
 public class ShotsBonus extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code ShotsBonus} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the bonus values.
+	 */
 	public ShotsBonus(StatSet params)
 	{
 		super(params, Stat.SHOTS_BONUS);

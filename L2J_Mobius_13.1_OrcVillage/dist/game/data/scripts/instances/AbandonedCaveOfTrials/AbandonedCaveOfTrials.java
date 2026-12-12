@@ -25,7 +25,6 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.temporal.TemporalAdjusters;
 
-import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -34,7 +33,7 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
@@ -47,6 +46,8 @@ import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 import quests.Q10543_RescueTheCaptives.Q10543_RescueTheCaptives;
 
 /**
+ * Manages the logic and events for the {@code AbandonedCaveOfTrials} instance.<br>
+ * This class handles script execution, NPC interactions, and quest progression within this specific zone.
  * @author CostyKiller
  */
 public class AbandonedCaveOfTrials extends InstanceScript
@@ -195,6 +196,11 @@ public class AbandonedCaveOfTrials extends InstanceScript
 		NpcStringId.SANTIAGO_S_ROYAL_SOUP_20_PCS
 	};
 	
+	/**
+	 * Initializes the {@code AbandonedCaveOfTrials} instance.<br>
+	 * This constructor sets up the required IDs for quest and solo modes.<br>
+	 * It registers spawns, attacks, and kills for both game modes.
+	 */
 	public AbandonedCaveOfTrials()
 	{
 		super(TEMPLATE_ID_QUEST, TEMPLATE_ID_SOLO);
@@ -213,21 +219,15 @@ public class AbandonedCaveOfTrials extends InstanceScript
 		addKillId(KASHA_ORC_WARDER_DAGGER_QUEST, KASHA_ORC_WARDER_POLE_QUEST, KASHA_ORC_WARDER_ASSISTANT_QUEST, KASHA_ORC_WARDEN_HALKIRK_QUEST);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance activeInstance, Player player)
-	{
-		activeInstance.setParameter("STAGE1_WARDERS_ASSISTANTS_SPAWNED", false);
-		activeInstance.setParameter("STAGE2_WARDERS_ASSISTANTS_SPAWNED", false);
-		activeInstance.setParameter("STAGE3_WARDERS_ASSISTANTS_SPAWNED", false);
-		activeInstance.setParameter("STAGE4_WARDERS_ASSISTANTS_SPAWNED", false);
-	}
-	
-	@Override
-	public void onInstanceLeave(Player player, Instance instance)
-	{
-		player.sendPacket(new ExSendUIEvent(player, true, false, 0, 0, NpcStringId.TIME_LEFT));
-	}
-	
+	/**
+	 * Handles various events triggered within the Abandoned Cave of Trials instance.<br>
+	 * This method processes logic for quest progression, door mechanics, and rewards.<br>
+	 * It returns an HTML string to be displayed or {@code null} if no text is required.
+	 * @param event The unique identifier for the event being triggered.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return A {@code String} containing HTML content or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -280,7 +280,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 				if (questState.isStarted())
 				{
 					enterInstance(player, npc, TEMPLATE_ID_QUEST);
-					startQuestTimer("ENTRY_ANNOUNCE", 2000, null, player);
+					startScriptTimer("ENTRY_ANNOUNCE", 2000, player);
 				}
 				break;
 			}
@@ -301,8 +301,8 @@ public class AbandonedCaveOfTrials extends InstanceScript
 					world.setStatus(STAGE1);
 					player.teleToLocation(ENTER_LOCATION);
 					player.sendPacket(new ExLevelAmbienceChangedInfo(1, 519));
-					startQuestTimer("START_MESSAGE", 2000, null, player);
-					startQuestTimer("DOORS_CLOSED_EFFECTS", 100, null, player);
+					startScriptTimer("START_MESSAGE", 2000, player);
+					startScriptTimer("DOORS_CLOSED_EFFECTS", 100, player);
 				}
 				break;
 			}
@@ -311,7 +311,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (isInInstance(world))
 				{
-					if (world.getAliveNpcCount(MONSTERS) == 0)
+					if (world.getAliveNpcCount((world.getTemplateId() == TEMPLATE_ID_QUEST) ? MONSTERS_QUEST : MONSTERS) == 0)
 					{
 						switch (world.getStatus())
 						{
@@ -345,13 +345,14 @@ public class AbandonedCaveOfTrials extends InstanceScript
 						return htmltext;
 					}
 				}
+				break;
 			}
 			case "freePrisoner":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (isInInstance(world))
 				{
-					if (world.getAliveNpcCount(MONSTERS) == 0)
+					if (world.getAliveNpcCount((world.getTemplateId() == TEMPLATE_ID_QUEST) ? MONSTERS_QUEST : MONSTERS) == 0)
 					{
 						switch (world.getStatus())
 						{
@@ -377,7 +378,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 								player.sendPacket(new ExLevelAmbienceChangedInfo(1, 519));
 								// Close the door to the previous room and add effect
 								world.getDoor(DOOR10).closeMe();
-								startQuestTimer("DOORS_CLOSED_EFFECTS", 100, null, player);
+								startScriptTimer("DOORS_CLOSED_EFFECTS", 100, player);
 								// Spawn third group
 								world.spawnGroup("STAGE3_WARDERS");
 								break;
@@ -392,7 +393,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 								player.sendPacket(new ExLevelAmbienceChangedInfo(1, 520));
 								// Close the door to the previous room and add effect
 								world.getDoor(DOOR12).closeMe();
-								startQuestTimer("DOORS_CLOSED_EFFECTS", 100, null, player);
+								startScriptTimer("DOORS_CLOSED_EFFECTS", 100, player);
 								
 								// Spawn forth group
 								world.spawnGroup("STAGE4_WARDERS");
@@ -407,7 +408,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 								player.sendPacket(new ExLevelAmbienceChangedInfo(1, 519));
 								if (world.getTemplateId() == TEMPLATE_ID_QUEST)
 								{
-									startQuestTimer("ANNOUNCE_STAGE5_QUEST_MSG", 5000, npc, player);
+									startScriptTimer("ANNOUNCE_STAGE5_QUEST_MSG", 5000, npc, player);
 								}
 								world.spawnGroup("STAGE5_MONSTERS");
 								break;
@@ -419,6 +420,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 					}
 					showOnScreenMsg(world, NpcStringId.THE_NEXT_AREA_WILL_BECOME_AVAILABLE_AFTER_YOU_KILL_ALL_THE_MONSTERS_AND_SAVE_THE_PRISONER, ExShowScreenMessage.TOP_CENTER, 5000, true);
 				}
+				break;
 			}
 			case "getReward":
 			{
@@ -475,6 +477,23 @@ public class AbandonedCaveOfTrials extends InstanceScript
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Abandoned Cave of Trials instance.<br>
+	 * It handles the door effects, the entry and start announcements, the assistant spawns and the stage messages.
+	 * @param event The unique identifier for the timer being triggered.
+	 * @param npc The {@code Npc} entity involved in the timer.
+	 * @param player The {@code Player} interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "DOORS_CLOSED_EFFECTS":
 			{
 				final Instance world = player.getInstanceWorld();
@@ -577,10 +596,45 @@ public class AbandonedCaveOfTrials extends InstanceScript
 				break;
 			}
 		}
-		return super.onEvent(event, npc, player);
-		
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the stage parameters for the cave.<br>
+	 * All assistant spawn flags are set to {@code false}.
+	 * @param activeInstance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance activeInstance, Player player)
+	{
+		activeInstance.setParameter("STAGE1_WARDERS_ASSISTANTS_SPAWNED", false);
+		activeInstance.setParameter("STAGE2_WARDERS_ASSISTANTS_SPAWNED", false);
+		activeInstance.setParameter("STAGE3_WARDERS_ASSISTANTS_SPAWNED", false);
+		activeInstance.setParameter("STAGE4_WARDERS_ASSISTANTS_SPAWNED", false);
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} leaves an {@code Instance}.<br>
+	 * This method sends a UI event to the player.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
+	@Override
+	public void onInstanceLeave(Player player, Instance instance)
+	{
+		player.sendPacket(new ExSendUIEvent(player, true, false, 0, 0, NpcStringId.TIME_LEFT));
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the behavior of specific NPCs during combat.<br>
+	 * It can trigger quest timers or modify NPC AI intentions.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -596,7 +650,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 				{
 					if (!world.getParameters().getBoolean("STAGE" + world.getStatus() + "_WARDERS_ASSISTANTS_SPAWNED", false))
 					{
-						startQuestTimer("ANNOUNCE_ASSISTANTS_SPAWN", 1000, npc, attacker);
+						startScriptTimer("ANNOUNCE_ASSISTANTS_SPAWN", 1000, npc, attacker);
 					}
 					npc.asAttackable().setRunning();
 					npc.asAttackable().setTarget(attacker);
@@ -617,6 +671,14 @@ public class AbandonedCaveOfTrials extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method checks the instance type and specific NPC IDs to update quest states.<br>
+	 * It can also trigger timers, spawn new groups, or finish the instance.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -639,7 +701,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 						{
 							if (world.getAliveNpcCount(MONSTERS_QUEST) == 0)
 							{
-								startQuestTimer("ANNOUNCE_ORC_WARDERS_KILL", 1000, npc, killer);
+								startScriptTimer("ANNOUNCE_ORC_WARDERS_KILL", 1000, npc, killer);
 							}
 							break;
 						}
@@ -647,7 +709,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 						{
 							if (world.getAliveNpcCount(MONSTERS) == 0)
 							{
-								startQuestTimer("ANNOUNCE_ORC_WARDERS_KILL", 1000, npc, killer);
+								startScriptTimer("ANNOUNCE_ORC_WARDERS_KILL", 1000, npc, killer);
 							}
 							break;
 						}
@@ -696,6 +758,12 @@ public class AbandonedCaveOfTrials extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures specific behaviors for NPCs based on their IDs and the current instance stage.<br>
+	 * Some NPCs are set to be invincible or targeted at players depending on the world state.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -731,6 +799,14 @@ public class AbandonedCaveOfTrials extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic for when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML dialogue file to display based on the instance type and NPC ID.<br>
+	 * It also handles specific quest conditions, such as checking monster counts or completion rewards.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display in the chat window, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -742,7 +818,8 @@ public class AbandonedCaveOfTrials extends InstanceScript
 			{
 				case TEMPLATE_ID_QUEST:
 				{
-					switch (npc.getId())
+					final int npcId = npc.getId();
+					switch (npcId)
 					{
 						case PRISON_DOOR:
 						{
@@ -759,17 +836,18 @@ public class AbandonedCaveOfTrials extends InstanceScript
 						}
 						case HESTUI_WARRIOR:
 						{
+							final QuestState questState = player.getQuestState(Q10543_RescueTheCaptives.class.getSimpleName());
 							if (world.isStatus(INITIAL_STAGE))
 							{
 								htmltext = "32671-01a.html";
 							}
-							else if (world.getNpc(HESTUI_WARRIOR).getAI().getIntention() == Intention.ATTACK)
+							else if ((questState == null) || (questState.getInt("RAID_KILLED") != 1))
 							{
 								htmltext = "cannotTalk.html";
 							}
 							else
 							{
-								htmltext = npc.getId() + ".html";
+								htmltext = npcId + ".html";
 							}
 							break;
 						}
@@ -777,17 +855,17 @@ public class AbandonedCaveOfTrials extends InstanceScript
 						{
 							if (world.getNpc(HESTUI_WARRIOR) != null)
 							{
-								htmltext = npc.getId() + "-00.html";
+								htmltext = npcId + "-00.html";
 							}
 							else
 							{
-								htmltext = npc.getId() + ".html";
+								htmltext = npcId + ".html";
 							}
 							break;
 						}
 						default:
 						{
-							htmltext = npc.getId() + ".html";
+							htmltext = npcId + ".html";
 							break;
 						}
 					}
@@ -795,7 +873,8 @@ public class AbandonedCaveOfTrials extends InstanceScript
 				}
 				case TEMPLATE_ID_SOLO:
 				{
-					switch (npc.getId())
+					final int npcIdSolo = npc.getId();
+					switch (npcIdSolo)
 					{
 						case PRISON_DOOR:
 						{
@@ -814,7 +893,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 						{
 							if (world.isStatus(INITIAL_STAGE))
 							{
-								htmltext = npc.getId() + ".html";
+								htmltext = npcIdSolo + ".html";
 								break;
 							}
 							else if (world.isStatus(STAGE5))
@@ -855,7 +934,7 @@ public class AbandonedCaveOfTrials extends InstanceScript
 						}
 						default:
 						{
-							htmltext = npc.getId() + ".html";
+							htmltext = npcIdSolo + ".html";
 							break;
 						}
 					}
@@ -868,6 +947,11 @@ public class AbandonedCaveOfTrials extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code AbandonedCaveOfTrials} class.<br>
+	 * It initializes a new instance of the class to start the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AbandonedCaveOfTrials();

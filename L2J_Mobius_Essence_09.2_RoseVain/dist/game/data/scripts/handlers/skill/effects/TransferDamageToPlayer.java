@@ -23,16 +23,30 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Transfer Damage effect implementation.
+ * This class implements the {@code TransferDamage} effect.<br>
+ * It handles the logic for transferring damage from one entity to a player.
  * @author UnAfraid
  */
 public class TransferDamageToPlayer extends AbstractStatAddEffect
 {
+	/**
+	 * This method initializes the {@code TransferDamageToPlayer} effect.<br>
+	 * It uses the provided {@code StatSet} to configure the initial values.<br>
+	 * The effect is linked to the {@code Stat.TRANSFER_DAMAGE_TO_PLAYER} stat.
+	 * @param params The set of statistics used to initialize the effect.
+	 */
 	public TransferDamageToPlayer(StatSet params)
 	{
 		super(params, Stat.TRANSFER_DAMAGE_TO_PLAYER);
 	}
 	
+	/**
+	 * Handles the logic when a skill effect ends.<br>
+	 * This method clears the damage transfer status for playable targets.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} that was affected by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -42,6 +56,15 @@ public class TransferDamageToPlayer extends AbstractStatAddEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It checks if the {@code effected} creature is playable and the {@code effector} is a player.<br>
+	 * If both conditions are met, it sets the damage transfer target on the {@code effected} creature.
+	 * @param effector The creature that initiated the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

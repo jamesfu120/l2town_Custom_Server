@@ -25,18 +25,26 @@ import java.util.List;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.xml.HennaCombinationData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.henna.CombinationHenna;
 import org.l2jmobius.gameserver.entity.item.henna.Henna;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of probabilities for composing {@code Henna} items to the client.<br>
+ * It is used to update the UI with the success rates of various {@code CombinationHenna} recipes.
  * @author Mobius, smo2015
  */
 public class NewHennaComposeProbList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code NewHennaComposeProbList} packet for a specific player.<br>
+	 * This constructor initializes the internal state required to send henna composition probabilities.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public NewHennaComposeProbList(Player player)
 	{
 		_player = player;
@@ -45,19 +53,21 @@ public class NewHennaComposeProbList extends ServerPacket
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
-		final int allHennaSlots = _player.getAvailableHennaSlots();
-		final int emptyHennaSlots = _player.getHennaEmptySlots();
+		final HennaList hennas = _player.getHennaList();
+		final int allHennaSlots = hennas.getAvailableSlots();
+		final int emptyHennaSlots = hennas.getEmptySlots();
 		
 		ServerPackets.EX_NEW_HENNA_COMPOSE_PROB_LIST.writeId(this, buffer);
 		buffer.writeInt(allHennaSlots - emptyHennaSlots);
 		for (int slot = 1; slot <= allHennaSlots; slot++)
 		{
-			final Henna henna = _player.getHenna(slot);
+			final Henna henna = hennas.get(slot);
 			if (henna != null)
 			{
-				final List<CombinationHenna> hennaList = HennaCombinationData.getInstance().getHenna().stream().filter(h -> h.getHenna() == henna.getDyeId()).toList();
+				final int dyeId = henna.getDyeId();
+				final List<CombinationHenna> hennaList = HennaCombinationData.getInstance().getHenna().stream().filter(h -> h.getHenna() == dyeId).toList();
 				
-				buffer.writeInt(henna.getDyeId());
+				buffer.writeInt(dyeId);
 				buffer.writeInt(hennaList.size());
 				
 				for (CombinationHenna item : hennaList)

@@ -1,0 +1,69 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package org.l2jmobius.gameserver.network.clientpackets.castlewar;
+
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
+
+/**
+ * This packet sends information regarding the recruitment of mercenary pledges to the client.<br>
+ * It is used during Castle Siege events to update the UI with relevant pledge data.
+ */
+public class ExPledgeMercenaryRecruitInfoSet extends ClientPacket
+{
+	private boolean _isRecruit;
+	private long _mercenaryReaward;
+	
+	@Override
+	protected void readImpl()
+	{
+		readInt(); // castleId
+		readInt(); // type
+		_isRecruit = readInt() == 1;
+		_mercenaryReaward = readLong();
+	}
+	
+	@Override
+	protected void runImpl()
+	{
+		final Player player = getPlayer();
+		if (player == null)
+		{
+			return;
+		}
+		
+		// Only the leader may set it; a share above 100% paid mercenaries more than the castle treasury held.
+		final Clan clan = player.getClan();
+		if ((clan == null) || !player.isClanLeader() || (_mercenaryReaward < 0) || (_mercenaryReaward > 100))
+		{
+			return;
+		}
+		
+		if (clan.isRecruitMercenary() && !clan.getMapMercenary().isEmpty())
+		{
+			return;
+		}
+		
+		clan.setRecruitMercenary(_isRecruit);
+		clan.setRewardMercenary((int) _mercenaryReaward);
+	}
+}

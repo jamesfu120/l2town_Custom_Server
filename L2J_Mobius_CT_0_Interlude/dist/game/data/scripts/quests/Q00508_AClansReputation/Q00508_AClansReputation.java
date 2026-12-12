@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * A Clan's Reputation (508)
+ */
 public class Q00508_AClansReputation extends Quest
 {
 	// NPC
@@ -45,6 +48,8 @@ public class Q00508_AClansReputation extends Quest
 	private static final int GARGOYLE_LORD_TIPHON = 25255;
 	private static final int LAST_LESSER_GIANT_GLAKI = 25245;
 	private static final int RAHHA = 25051;
+	private static final int KERNONS_FAITHFUL_SERVANT_KELONE = 25263;
+	private static final int PALATANOS_OF_HORRIFIC_POWER = 25249;
 	
 	// Items
 	private static final int NUCLEUS_OF_FLAMESTONE_GIANT = 8494;
@@ -53,17 +58,21 @@ public class Q00508_AClansReputation extends Quest
 	private static final int TIPHON_SHARD = 8280;
 	private static final int GLAKIS_NUCLEUS = 8281;
 	private static final int RAHHAS_FANG = 8282;
+	private static final int SEKINAS_SCALE = 8276;
+	private static final int VERMILION_SHARD = 8278;
 	
-	// Reward list (itemId, minClanPoints, maxClanPoints)
+	// Reward list (raidId, itemId, clanPoints)
 	private static final int[][] REWARD_LIST =
 	{
 		// @formatter:off
-		{PALIBATI_QUEEN_THEMIS, THEMIS_SCALE, 65, 100},
-		{HEKATON_PRIME, NUCLEUS_OF_HEKATON_PRIME, 40, 75},
-		{GARGOYLE_LORD_TIPHON, TIPHON_SHARD, 30, 65},
-		{LAST_LESSER_GIANT_GLAKI, GLAKIS_NUCLEUS, 105, 140},
-		{RAHHA, RAHHAS_FANG, 40, 75},
-		{FLAMESTONE_GIANT, NUCLEUS_OF_FLAMESTONE_GIANT, 60, 95}
+		{PALIBATI_QUEEN_THEMIS, THEMIS_SCALE, 200},
+		{HEKATON_PRIME, NUCLEUS_OF_HEKATON_PRIME, 150},
+		{GARGOYLE_LORD_TIPHON, TIPHON_SHARD, 150},
+		{LAST_LESSER_GIANT_GLAKI, GLAKIS_NUCLEUS, 300},
+		{RAHHA, RAHHAS_FANG, 150},
+		{FLAMESTONE_GIANT, NUCLEUS_OF_FLAMESTONE_GIANT, 250},
+		{KERNONS_FAITHFUL_SERVANT_KELONE, SEKINAS_SCALE, 200},
+		{PALATANOS_OF_HORRIFIC_POWER, VERMILION_SHARD, 250}
 	};
 	
 	// Radar
@@ -74,17 +83,19 @@ public class Q00508_AClansReputation extends Quest
 		{170038, -26236, -3824},
 		{171762, 55028, -5992},
 		{117232, -9476, -3320},
-		{144218, -5816, -4722}
+		{144218, -5816, -4722},
+		{144400, -28192, -1920},
+		{147104, -20560, -3377}
 		// @formatter:on
 	};
 	
 	public Q00508_AClansReputation()
 	{
 		super(508, "A Clan's Reputation");
-		registerQuestItems(THEMIS_SCALE, NUCLEUS_OF_HEKATON_PRIME, TIPHON_SHARD, GLAKIS_NUCLEUS, RAHHAS_FANG, NUCLEUS_OF_FLAMESTONE_GIANT);
+		registerQuestItems(THEMIS_SCALE, NUCLEUS_OF_HEKATON_PRIME, TIPHON_SHARD, GLAKIS_NUCLEUS, RAHHAS_FANG, NUCLEUS_OF_FLAMESTONE_GIANT, SEKINAS_SCALE, VERMILION_SHARD);
 		addStartNpc(SIR_ERIC_RODEMAI);
 		addTalkId(SIR_ERIC_RODEMAI);
-		addKillId(FLAMESTONE_GIANT, PALIBATI_QUEEN_THEMIS, HEKATON_PRIME, GARGOYLE_LORD_TIPHON, LAST_LESSER_GIANT_GLAKI, RAHHA);
+		addKillId(FLAMESTONE_GIANT, PALIBATI_QUEEN_THEMIS, HEKATON_PRIME, GARGOYLE_LORD_TIPHON, LAST_LESSER_GIANT_GLAKI, RAHHA, KERNONS_FAITHFUL_SERVANT_KELONE, PALATANOS_OF_HORRIFIC_POWER);
 	}
 	
 	@Override
@@ -97,7 +108,7 @@ public class Q00508_AClansReputation extends Quest
 			return htmltext;
 		}
 		
-		if (StringUtil.isNumeric(event))
+		if (StringUtil.isNumeric(event) && player.isClanLeader() && (player.getClan().getLevel() >= 5) && (Integer.parseInt(event) >= 1) && (Integer.parseInt(event) <= REWARD_LIST.length))
 		{
 			final int evt = Integer.parseInt(event);
 			st.set("raid", event);
@@ -113,7 +124,7 @@ public class Q00508_AClansReputation extends Quest
 			
 			st.startQuest();
 		}
-		else if (event.equals("30868-7.htm"))
+		else if (event.equals("30868-9.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -155,7 +166,6 @@ public class Q00508_AClansReputation extends Quest
 				{
 					final int item = REWARD_LIST[raid - 1][1];
 					final int count = getQuestItemsCount(player, item);
-					final int reward = getRandom(REWARD_LIST[raid - 1][2], REWARD_LIST[raid - 1][3]);
 					if (count == 0)
 					{
 						htmltext = "30868-" + raid + "a.htm";
@@ -164,6 +174,7 @@ public class Q00508_AClansReputation extends Quest
 					{
 						htmltext = "30868-" + raid + "b.htm";
 						takeItems(player, item, 1);
+						final int reward = REWARD_LIST[raid - 1][2];
 						clan.addReputationScore(reward);
 						player.sendPacket(new SystemMessage(SystemMessageId.YOU_HAVE_SUCCESSFULLY_COMPLETED_A_CLAN_QUEST_S1_POINTS_HAVE_BEEN_ADDED_TO_YOUR_CLAN_S_REPUTATION_SCORE).addInt(reward));
 						clan.broadcastToOnlineMembers(new PledgeShowInfoUpdate(clan));

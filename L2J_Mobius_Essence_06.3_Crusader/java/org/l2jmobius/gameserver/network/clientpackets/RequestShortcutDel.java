@@ -21,12 +21,15 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcuts;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 
 /**
+ * Handles a request from the client to delete a specific shortcut.<br>
+ * This packet is processed by removing the selected {@code Shortcut} from the player's {@code Shortcuts} holder.
  * @author Mobius, JankisLT
  */
 public class RequestShortcutDel extends ClientPacket
@@ -65,12 +68,14 @@ public class RequestShortcutDel extends ClientPacket
 			boolean removed = true;
 			
 			// Keep other similar shortcuts activated.
+			final int oldShortcutId = oldShortcut.getId();
+			final ShortcutType oldShortcutType = oldShortcut.getType();
 			if (oldShortcut.isAutoUse())
 			{
 				player.removeAutoShortcut(_slot, _page);
 				for (Shortcut shortcut : player.getAllShortcuts())
 				{
-					if ((oldShortcut.getId() == shortcut.getId()) && (oldShortcut.getType() == shortcut.getType()))
+					if ((oldShortcutId == shortcut.getId()) && (oldShortcutType == shortcut.getType()))
 					{
 						player.addAutoShortcut(shortcut.getSlot(), shortcut.getPage());
 						removed = false;
@@ -81,18 +86,18 @@ public class RequestShortcutDel extends ClientPacket
 			// Remove auto used ids.
 			if (removed)
 			{
-				switch (oldShortcut.getType())
+				switch (oldShortcutType)
 				{
 					case SKILL:
 					{
-						AutoUseTaskManager.getInstance().removeAutoBuff(player, oldShortcut.getId());
-						AutoUseTaskManager.getInstance().removeAutoSkill(player, oldShortcut.getId());
+						AutoUseTaskManager.getInstance().removeAutoBuff(player, oldShortcutId);
+						AutoUseTaskManager.getInstance().removeAutoSkill(player, oldShortcutId);
 						break;
 					}
 					case ITEM:
 					{
 						// Shortcut id is the object id, auto use holds item ids; a gone item is dropped by the task itself.
-						final Item oldItem = player.getInventory().getItemByObjectId(oldShortcut.getId());
+						final Item oldItem = player.getInventory().getItemByObjectId(oldShortcutId);
 						if (oldItem == null)
 						{
 							break;
@@ -109,7 +114,7 @@ public class RequestShortcutDel extends ClientPacket
 					}
 					case ACTION:
 					{
-						AutoUseTaskManager.getInstance().removeAutoAction(player, oldShortcut.getId());
+						AutoUseTaskManager.getInstance().removeAutoAction(player, oldShortcutId);
 						break;
 					}
 				}

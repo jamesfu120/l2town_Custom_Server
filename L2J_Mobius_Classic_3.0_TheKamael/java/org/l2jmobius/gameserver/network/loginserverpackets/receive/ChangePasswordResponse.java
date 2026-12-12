@@ -24,8 +24,17 @@ import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * This packet handles the server response for a password change request.<br>
+ * It informs the client whether the {@code ChangePassword} operation was successful or failed.
+ */
 public class ChangePasswordResponse extends SimpleReadablePacket
 {
+	/**
+	 * This constructor initializes a {@code ChangePasswordResponse} packet.<br>
+	 * It processes the decrypted data to send a message to a specific player.
+	 * @param decrypt The raw byte array containing the decrypted packet data.
+	 */
 	public ChangePasswordResponse(byte[] decrypt)
 	{
 		super(decrypt);

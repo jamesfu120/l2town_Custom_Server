@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a quest mark on the map.<br>
+ * It helps players identify specific locations related to their active quests.
  * @author Mobius
  */
 public class ExShowQuestMark extends ServerPacket
@@ -32,6 +34,12 @@ public class ExShowQuestMark extends ServerPacket
 	private final int _questId;
 	private final int _questState;
 	
+	/**
+	 * This constructor creates a new {@code ExShowQuestMark} packet.<br>
+	 * It initializes the quest information for the client.
+	 * @param questId The unique identifier of the quest.
+	 * @param questState The current progress state of the quest.
+	 */
 	public ExShowQuestMark(int questId, int questState)
 	{
 		_questId = questId;

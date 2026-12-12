@@ -46,7 +46,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @author l3x, JankisLT
+ * Handles the client request to purchase a seed from a merchant.<br>
+ * This packet validates the player's currency and updates their inventory accordingly.
+ * @author l3x, Mobius
  */
 public class RequestBuySeed extends ClientPacket
 {
@@ -107,6 +109,13 @@ public class RequestBuySeed extends ClientPacket
 		
 		final Castle castle = CastleManager.getInstance().getCastleById(_manorId);
 		if (castle == null)
+		{
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
+		// Seeds are not sold while the castle is under siege.
+		if (castle.getSiege().isInProgress())
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;

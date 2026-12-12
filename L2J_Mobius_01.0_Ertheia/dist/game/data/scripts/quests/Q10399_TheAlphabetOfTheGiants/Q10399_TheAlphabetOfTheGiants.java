@@ -1,24 +1,27 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10399_TheAlphabetOfTheGiants;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -27,34 +30,35 @@ import quests.Q10398_ASuspiciousBadge.Q10398_ASuspiciousBadge;
 
 /**
  * The Alphabet of the Giants (10399)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10399_TheAlphabetOfTheGiants extends Quest
 {
 	// NPCs
 	private static final int BACON = 33846;
-	private static final int[] MONSTERS =
-	{
-		23309, // Corpse Looter Stakato
-		23310, // Lesser Laikel
-	};
+	private static final int CORPSE_LOOTER_STAKATO = 23309;
+	private static final int LESSER_LAIKEL = 23310;
 	
 	// Items
-	private static final int TABLET = 36667; // Giant's Alphabet
-	private static final int EAB = 948; // Scroll: Enchant Armor (B-grade)
+	private static final int GIANTS_ALPHABET = 36667;
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 52;
 	private static final int MAX_LEVEL = 58;
+	
+	// Rewards
+	private static final int EXP_REWARD = 3811500;
+	private static final int SP_REWARD = 914;
+	private static final int GUILD_COINS_REWARD = 37;
 	
 	public Q10399_TheAlphabetOfTheGiants()
 	{
 		super(10399);
 		addStartNpc(BACON);
 		addTalkId(BACON);
-		addKillId(MONSTERS);
-		registerQuestItems(TABLET);
-		addCondNotRace(Race.ERTHEIA, "33846-08.html");
+		addKillId(CORPSE_LOOTER_STAKATO, LESSER_LAIKEL);
+		registerQuestItems(GIANTS_ALPHABET);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33846-07.htm");
 		addCondCompletedQuest(Q10398_ASuspiciousBadge.class.getSimpleName(), "33846-07.htm");
 	}
@@ -78,6 +82,11 @@ public class Q10399_TheAlphabetOfTheGiants extends Quest
 			}
 			case "33846-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -87,13 +96,8 @@ public class Q10399_TheAlphabetOfTheGiants extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAB, 5);
-					giveStoryQuestReward(player, 37);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 3_811_500, 914);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -144,7 +148,7 @@ public class Q10399_TheAlphabetOfTheGiants extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
-			if (giveItemRandomly(killer, npc, TABLET, 1, 20, 1, true))
+			if (giveItemRandomly(killer, npc, GIANTS_ALPHABET, 1, 1, 20, 1, true))
 			{
 				qs.setCond(2);
 			}

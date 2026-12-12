@@ -27,14 +27,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a specific skill is not currently being used in an event.<br>
+ * This condition returns {@code true} if the skill is absent from the active event list.
  * @author Mobius
  */
 public class OpNotInEventSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if a skill is not part of an event.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpNotInEventSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition returns {@code true} only if the {@code caster} is a player.<br>
+	 * It also ensures that the player is not currently participating in an event.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being used.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the player is not on an event, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

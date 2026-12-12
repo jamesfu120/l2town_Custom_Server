@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * The Finest Food (623)
+ */
 public class Q00623_TheFinestFood extends Quest
 {
 	// NPC
@@ -61,7 +64,7 @@ public class Q00623_TheFinestFood extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31521-02.htm"))
+		if (event.equals("31521-02.htm") && st.isCreated())
 		{
 			if (player.getLevel() >= 71)
 			{
@@ -72,7 +75,7 @@ public class Q00623_TheFinestFood extends Quest
 				htmltext = "31521-03.htm";
 			}
 		}
-		else if (event.equals("31521-05.htm"))
+		else if (event.equals("31521-05.htm") && st.isCond(2))
 		{
 			takeItems(player, LEAF_OF_FLAVA, -1);
 			takeItems(player, BUFFALO_MEAT, -1);

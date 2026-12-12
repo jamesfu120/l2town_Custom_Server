@@ -25,23 +25,45 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance enter group min size
+ * This class checks if the minimum required number of players is present to enter an instance.<br>
+ * It ensures that a group meets the {@code minSize} requirement before allowing entry.
  * @author malyelfik
  */
 public class ConditionGroupMin extends Condition
 {
+	/**
+	 * Creates a new {@code ConditionGroupMin} instance.<br>
+	 * This condition checks if a group meets the minimum size requirement to enter an instance.
+	 * @param template The {@code InstanceTemplate} for the zone.
+	 * @param parameters The {@code StatSet} containing configuration values.
+	 * @param onlyLeader Determines if this check applies only to the group leader.
+	 * @param showMessageAndHtml Determines if a message and HTML should be displayed.
+	 */
 	public ConditionGroupMin(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, true, showMessageAndHtml);
 		setSystemMessage(SystemMessageId.YOU_MUST_HAVE_A_MINIMUM_OF_S1_PEOPLE_TO_ENTER_THIS_INSTANCED_ZONE, (msg, _) -> msg.addInt(getLimit()));
 	}
 	
+	/**
+	 * Checks if the current group size meets the minimum requirement.<br>
+	 * This method compares the size of the {@code List} against a predefined limit.
+	 * @param player The {@code Player} who is attempting to perform the action.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param group The {@code List} of players currently in the group.
+	 * @return {@code true} if the group size is greater than or equal to the limit, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean test(Player player, Npc npc, List<Player> group)
 	{
 		return group.size() >= getLimit();
 	}
 	
+	/**
+	 * Retrieves the maximum limit for the group size.<br>
+	 * This value is stored in the {@code parameters} set.
+	 * @return The integer value of the limit.
+	 */
 	public int getLimit()
 	{
 		return getParameters().getInt("limit");

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.balok.BalrogWarShowRanking;
 
 /**
+ * Handles the client-side packet for displaying the ranking of the Balrog War.<br>
+ * This class processes data sent from {@code BattleWithBalokManager} to update the UI rankings.
  * @author Serenitty
  */
 public class ExBalrogWarShowRanking extends ClientPacket

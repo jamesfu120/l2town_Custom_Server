@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.mechanics.captcha.CaptchaGenerator;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.captcha.ReceiveBotCaptchaImage;
 
+/**
+ * This packet is sent by the client to request a new captcha image.<br>
+ * It triggers the server to generate and send a fresh {@code ReceiveBotCaptchaImage} to the player.
+ */
 public class RequestRefreshCaptcha extends ClientPacket
 {
 	private long _captchaId;

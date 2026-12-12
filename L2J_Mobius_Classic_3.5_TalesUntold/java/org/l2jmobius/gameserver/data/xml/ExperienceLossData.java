@@ -31,6 +31,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 
 /**
+ * This class handles the loading and parsing of experience loss configuration from XML files.<br>
+ * It allows for defining specific rules regarding how much experience players lose during certain events.
  * @author Mobius
  */
 public class ExperienceLossData implements IXmlReader
@@ -39,11 +41,20 @@ public class ExperienceLossData implements IXmlReader
 	
 	private final double[] _levelPercentLost = new double[PlayerConfig.PLAYER_MAXIMUM_LEVEL];
 	
+	/**
+	 * Initializes a new instance of the {@code ExperienceLossData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected ExperienceLossData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the experience loss data from the configuration file.<br>
+	 * This method initializes the {@code _levelPercentLost} array with a default value of {@code 1d}.<br>
+	 * It then parses the XML file located at {@code data/stats/players/experienceLoss.xml}.
+	 */
 	@Override
 	public void load()
 	{
@@ -52,6 +63,13 @@ public class ExperienceLossData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + (_levelPercentLost.length - 1) + " levels.");
 	}
 	
+	/**
+	 * Parses experience loss data from an XML file.<br>
+	 * This method populates the internal level percentage array.<br>
+	 * It iterates through all experience nodes in the {@code Document}.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -69,9 +87,11 @@ public class ExperienceLossData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the experience point (XP) percentage lost for a specified level.
-	 * @param level the level for which to retrieve the XP loss percentage.
-	 * @return the XP loss percentage for the specified level.
+	 * Calculates the percentage of experience lost for a specific level.<br>
+	 * This method retrieves the value from the internal data array.<br>
+	 * If the provided {@code level} is too high, it returns the maximum possible loss.
+	 * @param level The character level to check.
+	 * @return The percentage of experience lost as a {@code double}.
 	 */
 	public double getPercentLost(int level)
 	{
@@ -84,6 +104,11 @@ public class ExperienceLossData implements IXmlReader
 		return _levelPercentLost[level];
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ExperienceLossData}.<br>
+	 * This method provides a global access point to the shared data.
+	 * @return The single instance of {@code ExperienceLossData}.
+	 */
 	public static ExperienceLossData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

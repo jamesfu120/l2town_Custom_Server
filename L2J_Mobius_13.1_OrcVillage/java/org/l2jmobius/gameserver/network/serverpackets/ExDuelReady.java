@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to indicate that a duel is ready.<br>
+ * It informs the player that they can proceed with the duel encounter.
  * @author KenM
  */
 public class ExDuelReady extends ServerPacket
@@ -30,6 +32,11 @@ public class ExDuelReady extends ServerPacket
 	
 	private final boolean _partyDuel;
 	
+	/**
+	 * Creates a new {@code ExDuelReady} packet.<br>
+	 * This constructor sets the duel type.
+	 * @param isPartyDuel Set to {@code true} for a party duel or {@code false} for a player duel.
+	 */
 	public ExDuelReady(boolean isPartyDuel)
 	{
 		_partyDuel = isPartyDuel;

@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -28,8 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
- * Support for "Chat with Friends" dialog. <br />
- * This packet is sent only at login.
+ * Supports the "Chat with Friends" dialog functionality.<br>
+ * This {@code L2FriendList} packet is sent to the client only during the login process.
  * @author Tempy
  */
 public class L2FriendList extends ServerPacket
@@ -54,11 +54,17 @@ public class L2FriendList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code L2FriendList} packet for a specific player.<br>
+	 * This method populates the friend list with names, levels, and online statuses.<br>
+	 * It retrieves data from both the active world and the database.
+	 * @param player The {@code Player} object used to fetch the friend list.
+	 */
 	public L2FriendList(Player player)
 	{
-		for (int objId : player.getFriendList())
+		for (int objId : player.getFriends().getIds())
 		{
-			final String name = CharInfoTable.getInstance().getNameById(objId);
+			final String name = PlayerInfoTable.getInstance().getNameById(objId);
 			final Player player1 = World.getPlayer(objId);
 			boolean online = false;
 			int level = 0;
@@ -71,8 +77,8 @@ public class L2FriendList extends ServerPacket
 			}
 			else
 			{
-				level = CharInfoTable.getInstance().getLevelById(objId);
-				classId = CharInfoTable.getInstance().getClassIdById(objId);
+				level = PlayerInfoTable.getInstance().getLevelById(objId);
+				classId = PlayerInfoTable.getInstance().getClassIdById(objId);
 			}
 			
 			_info.add(new FriendInfo(objId, name, online, level, classId));

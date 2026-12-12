@@ -76,6 +76,11 @@ public class Q10454_FinalEmbryoApostle extends Quest
 			}
 			case "34319-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

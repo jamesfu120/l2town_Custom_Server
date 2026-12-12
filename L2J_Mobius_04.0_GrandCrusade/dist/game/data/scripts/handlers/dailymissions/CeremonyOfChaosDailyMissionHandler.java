@@ -27,24 +27,43 @@ import org.l2jmobius.gameserver.mechanics.events.holders.ceremonyofchaos.OnCerem
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to the Ceremony of Chaos.<br>
+ * It processes match results and updates player progress within {@code DailyMissionDataHolder}.
  * @author UnAfraid
  */
 public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHandler
 {
 	private final int _amount;
 	
+	/**
+	 * Initializes the handler for Ceremony of Chaos daily missions.<br>
+	 * It sets up the required completion amount from the provided data.
+	 * @param holder The {@code DailyMissionDataHolder} containing mission details.
+	 */
 	public CeremonyOfChaosDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
 		_amount = holder.getRequiredCompletions();
 	}
 	
+	/**
+	 * Initializes the handler for daily missions.<br>
+	 * This method registers the necessary event listeners.<br>
+	 * It ensures that match results are correctly captured.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(this, EventType.ON_CEREMONY_OF_CHAOS_MATCH_RESULT, (OnCeremonyOfChaosMatchResult event) -> onCeremonyOfChaosMatchResult(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is ready for the player.<br>
+	 * It verifies if the player has met the required progress amount.<br>
+	 * The method returns {@code true} if the mission status is {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if available, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -72,6 +91,12 @@ public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHand
 		return false;
 	}
 	
+	/**
+	 * Handles the results of a Ceremony of Chaos match.<br>
+	 * It updates the progress for all members involved in the event.<br>
+	 * If a player reaches the required amount, their mission status changes to {@code AVAILABLE}.
+	 * @param event The {@code OnCeremonyOfChaosMatchResult} containing the match details.
+	 */
 	private void onCeremonyOfChaosMatchResult(OnCeremonyOfChaosMatchResult event)
 	{
 		event.getMembers().forEach(member ->

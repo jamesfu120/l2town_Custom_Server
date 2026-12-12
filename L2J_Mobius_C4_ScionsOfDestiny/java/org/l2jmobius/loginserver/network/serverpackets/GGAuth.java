@@ -20,24 +20,31 @@
  */
 package org.l2jmobius.loginserver.network.serverpackets;
 
-import org.l2jmobius.loginserver.network.AbstractServerPacket;
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * Format: d d: response
+ * Handles the authentication response sent from the server to the client.<br>
+ * This packet contains two {@code double} values representing the authentication result.
  */
-public class GGAuth extends AbstractServerPacket
+public class GGAuth extends LoginServerPacket
 {
-	public static final int SKIP_GG_AUTH_REQUEST = 0x0b;
+	private final int _response;
 	
+	/**
+	 * This constructor initializes a new {@code GGAuth} packet.<br>
+	 * It sets the internal response value based on the provided integer.
+	 * @param response The integer response to be sent to the client.
+	 */
 	public GGAuth(int response)
 	{
-		writeByte(0x0b);
-		writeInt(response);
+		_response = response;
 	}
 	
 	@Override
-	public byte[] getContent()
+	protected void writeImpl(LoginClient client, WriteBuffer buffer)
 	{
-		return getBytes();
+		buffer.writeByte(0x0b);
+		buffer.writeInt(_response);
 	}
 }

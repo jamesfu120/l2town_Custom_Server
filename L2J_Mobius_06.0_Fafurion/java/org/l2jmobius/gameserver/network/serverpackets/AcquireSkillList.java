@@ -28,6 +28,7 @@ import java.util.List;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.xml.SkillTreeData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
@@ -35,6 +36,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of skills that can be acquired.<br>
+ * It contains data necessary for the client to display available skill options.
  * @author Mobius
  */
 public class AcquireSkillList extends ServerPacket
@@ -42,6 +45,12 @@ public class AcquireSkillList extends ServerPacket
 	private Player _player;
 	private Collection<SkillLearn> _learnable;
 	
+	/**
+	 * Creates a new {@code AcquireSkillList} packet for a specific player.<br>
+	 * This method determines which skills the player can currently learn.<br>
+	 * It checks if the player is transformed or has restricted class changes.
+	 * @param player The {@code Player} object to fetch skills for.
+	 */
 	public AcquireSkillList(Player player)
 	{
 		if (!player.isSubclassLocked()) // Changing class.
@@ -54,8 +63,9 @@ public class AcquireSkillList extends ServerPacket
 			}
 			else
 			{
-				_learnable = SkillTreeData.getInstance().getAvailableSkills(player, player.getPlayerClass(), false, true, false);
-				_learnable.addAll(SkillTreeData.getInstance().getNextAvailableSkills(player, player.getPlayerClass(), false, true, false));
+				final PlayerClass playerClass = player.getPlayerClass();
+				_learnable = SkillTreeData.getInstance().getAvailableSkills(player, playerClass, false, true, false);
+				_learnable.addAll(SkillTreeData.getInstance().getNextAvailableSkills(player, playerClass, false, true, false));
 			}
 		}
 	}

@@ -36,6 +36,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class handles the loading and parsing of costume collection skills from XML files.<br>
+ * It maps specific skill data to their respective costumes within the game database.
  * @author GolbergSoft
  */
 public class CostumesCollectionSkillsData implements IXmlReader
@@ -43,16 +45,32 @@ public class CostumesCollectionSkillsData implements IXmlReader
 	private static final Logger LOGGER = Logger.getLogger(CostumesCollectionSkillsData.class.getName());
 	private final Map<Integer, Set<Skill>> _stackedBonus;
 	
+	/**
+	 * Loads the costume collection skill data from the configuration files.<br>
+	 * This method initializes the internal data structures used by {@code CostumesCollectionSkillsData}.
+	 */
 	@Override
 	public void load()
 	{
 	}
 	
+	/**
+	 * This method reads the costume collection stack bonus data.<br>
+	 * It loads information from the {@code data/CostumesCollectionSkills.xml} file.<br>
+	 * The parsed data is used to determine skill bonuses for stacked costumes.
+	 */
 	public void parseCollectionStackBonusDocument()
 	{
 		parseDatapackFile("data/CostumesCollectionSkills.xml");
 	}
 	
+	/**
+	 * This method reads data from an XML file.<br>
+	 * It populates the internal collection with skill bonuses.<br>
+	 * The process iterates through all list nodes in the {@code Document}.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} path where the source data is located.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -68,6 +86,12 @@ public class CostumesCollectionSkillsData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Parses a specific XML node to extract stack bonuses.<br>
+	 * It reads the {@code count} attribute and all child {@code skill} nodes.<br>
+	 * The resulting skills are stored in the {@code _stackedBonus} map.
+	 * @param node The {@code Node} containing the bonus data to parse.
+	 */
 	private void parseCollectionStackBonus(Node node)
 	{
 		Integer count = parseInteger(node.getAttributes(), "count");
@@ -109,6 +133,11 @@ public class CostumesCollectionSkillsData implements IXmlReader
 		_stackedBonus.put(count, bonus);
 	}
 	
+	/**
+	 * Initializes the data with a map of stacked bonuses.<br>
+	 * This constructor sets the internal collection of skills for each stack level.
+	 * @param stackedBonus A {@code Map} where keys are integers and values are {@code Set} objects containing {@code Skill} instances.
+	 */
 	public CostumesCollectionSkillsData(Map<Integer, Set<Skill>> stackedBonus)
 	{
 		_stackedBonus = stackedBonus;

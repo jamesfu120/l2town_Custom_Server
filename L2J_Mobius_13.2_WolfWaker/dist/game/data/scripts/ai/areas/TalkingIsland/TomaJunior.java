@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Guard Soldier AI.
+ * Defines the artificial intelligence behavior for the Guard Soldier.<br>
+ * This script handles how the NPC interacts with players in the Talking Island area.
  * @author Gladicek
  */
 public class TomaJunior extends Script
@@ -31,13 +32,24 @@ public class TomaJunior extends Script
 	// NPCs
 	private static final int TOMA_JUNIOR = 33571;
 	
+	/**
+	 * Private constructor for the {@code TomaJunior} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private TomaJunior()
 	{
 		addSpawnId(TOMA_JUNIOR);
 	}
 	
+	/**
+	 * Handles specific events for the {@code TomaJunior} script.<br>
+	 * It processes text spam and social actions for an {@code Npc}.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAM_TEXT") && (npc != null))
 		{
@@ -48,17 +60,25 @@ public class TomaJunior extends Script
 		{
 			npc.broadcastSocialAction(6);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes specific quest timers for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("SPAM_TEXT", 9000, npc, null, true);
-		startQuestTimer("SOCIAL_ACTION", 15000, npc, null, true);
+		startScriptTimer("SPAM_TEXT", 9000, npc, true);
+		startScriptTimer("SOCIAL_ACTION", 15000, npc, true);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TomaJunior} script.<br>
+	 * It initializes a new instance of the {@code TomaJunior} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new TomaJunior();

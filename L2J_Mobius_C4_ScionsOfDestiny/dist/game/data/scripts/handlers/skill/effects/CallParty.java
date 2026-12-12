@@ -18,30 +18,49 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Call Party effect implementation.
+ * This class handles the logic for the {@code CallParty} skill effect.<br>
+ * It manages how players are summoned or interacted with during this specific action.
  * @author Adry_85
  */
 public class CallParty extends AbstractEffect
 {
-	public CallParty(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code CallParty} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public CallParty(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is triggered when the effect starts.<br>
+	 * It teleports party members to the location of the {@code effector}.<br>
+	 * The action only occurs if the {@code effector} is currently in a party.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature who was hit by the skill.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effector.isInParty())
 		{

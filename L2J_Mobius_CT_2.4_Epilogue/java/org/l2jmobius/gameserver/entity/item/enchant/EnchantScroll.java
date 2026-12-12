@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.entity.item.type.ItemType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents an item used to apply enchantments to other equipment.<br>
+ * This class handles the logic for processing enchantment scrolls within the game.
  * @author UnAfraid, Mobius
  */
 public class EnchantScroll extends AbstractEnchantItem
@@ -44,6 +46,12 @@ public class EnchantScroll extends AbstractEnchantItem
 	private final int _scrollGroupId;
 	private final Map<Integer, Integer> _items = new HashMap<>();
 	
+	/**
+	 * Creates a new {@code EnchantScroll} instance using the provided stats.<br>
+	 * This constructor initializes specific scroll properties based on the item type.<br>
+	 * It sets flags for weapon, blessed, safe, and giant attributes.
+	 * @param set The {@code StatSet} containing the scroll data.
+	 */
 	public EnchantScroll(StatSet set)
 	{
 		super(set);
@@ -55,6 +63,10 @@ public class EnchantScroll extends AbstractEnchantItem
 		_isSafe = (type == EtcItemType.ANCIENT_CRYSTAL_ENCHANT_AM) || (type == EtcItemType.ANCIENT_CRYSTAL_ENCHANT_WP);
 	}
 	
+	/**
+	 * Checks if this scroll is intended for weapons.
+	 * @return {@code true} if the scroll is a weapon enchant, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isWeapon()
 	{
@@ -62,7 +74,8 @@ public class EnchantScroll extends AbstractEnchantItem
 	}
 	
 	/**
-	 * @return {@code true} for blessed scrolls (enchanted item will remain on failure), {@code false} otherwise
+	 * Checks if this scroll is a blessed type.
+	 * @return {@code true} if the scroll is blessed, {@code false} otherwise.
 	 */
 	public boolean isBlessed()
 	{
@@ -70,7 +83,10 @@ public class EnchantScroll extends AbstractEnchantItem
 	}
 	
 	/**
-	 * @return {@code true} for safe-enchant scrolls (enchant level will remain on failure), {@code false} otherwise
+	 * Checks if the scroll is a safe enchantment.<br>
+	 * This method returns {@code true} if the scroll is marked as safe.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if the scroll is safe, {@code false} otherwise.
 	 */
 	public boolean isSafe()
 	{
@@ -78,24 +94,34 @@ public class EnchantScroll extends AbstractEnchantItem
 	}
 	
 	/**
-	 * Enforces current scroll to use only those items as possible items to enchant
-	 * @param itemId
-	 * @param scrollGroupId
+	 * Adds a specific item to the scroll's list.<br>
+	 * It maps the {@code itemId} to a group ID.<br>
+	 * If the provided {@code scrollGroupId} is less than 0, it uses the default value.
+	 * @param itemId The unique identifier of the item to add.
+	 * @param scrollGroupId The group ID for the item, or -1 to use the default.
 	 */
 	public void addItem(int itemId, int scrollGroupId)
 	{
 		_items.put(itemId, scrollGroupId > -1 ? scrollGroupId : _scrollGroupId);
 	}
 	
+	/**
+	 * Retrieves the list of item IDs associated with this scroll.<br>
+	 * This method returns all keys from the internal {@code _items} map.
+	 * @return a {@code Collection<Integer>} containing the item IDs.
+	 */
 	public Collection<Integer> getItems()
 	{
 		return _items.keySet();
 	}
 	
 	/**
-	 * @param itemToEnchant the item to be enchanted
-	 * @param supportItem the support item used when enchanting (can be null)
-	 * @return {@code true} if this scroll can be used with the specified support item and the item to be enchanted, {@code false} otherwise
+	 * Checks if an item can be enchanted using this scroll.<br>
+	 * It verifies compatibility between the items and any support objects.<br>
+	 * The method ensures that specific requirements like blessed or giant status match.
+	 * @param itemToEnchant The {@code Item} that is being enchanted.
+	 * @param supportItem The {@code EnchantSupportItem} providing extra effects.
+	 * @return {@code true} if the enchantment is valid, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isValid(Item itemToEnchant, EnchantSupportItem supportItem)
@@ -141,9 +167,12 @@ public class EnchantScroll extends AbstractEnchantItem
 	}
 	
 	/**
-	 * @param player
-	 * @param enchantItem
-	 * @return the chance of current scroll's group.
+	 * Calculates the success chance for enchanting a specific item.<br>
+	 * This method checks the scroll group and the current enchant level of the item.<br>
+	 * It returns {@code 100} if the enchantment is safe.
+	 * @param player The {@code Player} attempting the enchantment.
+	 * @param enchantItem The {@code Item} being enchanted.
+	 * @return The success chance as a double, or {@code -1} if an error occurs.
 	 */
 	public double getChance(Player player, Item enchantItem)
 	{
@@ -153,16 +182,19 @@ public class EnchantScroll extends AbstractEnchantItem
 		}
 		
 		final int scrollGroupId = _items.getOrDefault(enchantItem.getId(), _scrollGroupId);
+		final String className = getClass().getSimpleName();
+		final int id = getId();
+		
 		if (EnchantItemGroupsData.getInstance().getScrollGroup(scrollGroupId) == null)
 		{
-			LOGGER.warning(getClass().getSimpleName() + ": Unexistent enchant scroll group specified for enchant scroll: " + getId());
+			LOGGER.warning(className + ": Unexistent enchant scroll group specified for enchant scroll: " + id);
 			return -1;
 		}
 		
 		final EnchantItemGroup group = EnchantItemGroupsData.getInstance().getItemGroup(enchantItem.getTemplate(), scrollGroupId);
 		if (group == null)
 		{
-			LOGGER.warning(getClass().getSimpleName() + ": Couldn't find enchant item group for scroll: " + getId() + " requested by: " + player);
+			LOGGER.warning(className + ": Couldn't find enchant item group for scroll: " + id + " requested by: " + player);
 			return -1;
 		}
 		
@@ -170,10 +202,13 @@ public class EnchantScroll extends AbstractEnchantItem
 	}
 	
 	/**
-	 * @param player
-	 * @param enchantItem
-	 * @param supportItem
-	 * @return the total chance for success rate of this scroll
+	 * Determines the outcome of an enchantment attempt.<br>
+	 * It checks if the items are valid and calculates the final success chance.<br>
+	 * The result considers player stats, scroll bonuses, and support items.
+	 * @param player The {@code Player} attempting the enchantment.
+	 * @param enchantItem The {@code Item} being enchanted.
+	 * @param supportItem The optional {@code EnchantSupportItem} used to boost success rates.
+	 * @return The {@code EnchantResultType} of the operation.
 	 */
 	public EnchantResultType calculateSuccess(Player player, Item enchantItem, EnchantSupportItem supportItem)
 	{

@@ -27,11 +27,14 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.xml.RelicCollectionData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicCollectionData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a player's relic collection to the client.<br>
+ * It contains data retrieved from {@code PlayerRelicCollectionData}.
  * @author CostyKiller
  */
 public class ExRelicsCollectionInfo extends ServerPacket
@@ -39,15 +42,21 @@ public class ExRelicsCollectionInfo extends ServerPacket
 	private final Player _player;
 	private final List<Integer> _relicCollectionIds = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExRelicsCollectionInfo} packet for a specific player.<br>
+	 * This constructor populates the list of unique relic collection IDs owned by the player.
+	 * @param player The {@code Player} object used to retrieve relic data.
+	 */
 	public ExRelicsCollectionInfo(Player player)
 	{
 		_player = player;
 		_relicCollectionIds.clear();
-		for (PlayerRelicCollectionData relicCollection : player.getRelicCollections())
+		for (PlayerRelicCollectionData relicCollection : player.getRelicList().getCollections())
 		{
-			if (!_relicCollectionIds.contains(relicCollection.getRelicCollectionId()))
+			final int relicId = relicCollection.getRelicCollectionId();
+			if (!_relicCollectionIds.contains(relicId))
 			{
-				_relicCollectionIds.add(relicCollection.getRelicCollectionId());
+				_relicCollectionIds.add(relicId);
 			}
 		}
 	}
@@ -59,28 +68,31 @@ public class ExRelicsCollectionInfo extends ServerPacket
 		
 		buffer.writeInt(1); // Page index.
 		buffer.writeInt(82); // Max page.
-		buffer.writeInt(_relicCollectionIds.size());
+		final int relicCollectionIdsSize = _relicCollectionIds.size();
+		buffer.writeInt(relicCollectionIdsSize);
 		
-		for (int i = 1; i <= (_relicCollectionIds.size()); i++)
+		for (int i = 1; i <= relicCollectionIdsSize; i++)
 		{
-			buffer.writeInt(_relicCollectionIds.get(i - 1)); // Collection array position.
+			final int collectionId = _relicCollectionIds.get(i - 1);
+			buffer.writeInt(collectionId); // Collection array position.
 			
 			int completeCount = 0;
-			for (PlayerRelicCollectionData coll : _player.getRelicCollections())
+			final RelicList relicList = _player.getRelicList();
+			for (PlayerRelicCollectionData coll : relicList.getCollections())
 			{
-				if (coll.getRelicCollectionId() == _relicCollectionIds.get(i - 1))
+				if (coll.getRelicCollectionId() == collectionId)
 				{
 					completeCount++;
 				}
 			}
 			
-			final int completedRelicsCount = RelicCollectionData.getInstance().getRelicCollection(_relicCollectionIds.get(i - 1)).getCompleteCount();
+			final int completedRelicsCount = RelicCollectionData.getInstance().getRelicCollection(collectionId).getCompleteCount();
 			buffer.writeByte(completeCount == completedRelicsCount);
 			buffer.writeInt(completeCount);
 			
-			for (PlayerRelicCollectionData collection : _player.getRelicCollections())
+			for (PlayerRelicCollectionData collection : relicList.getCollections())
 			{
-				if (collection.getRelicCollectionId() == _relicCollectionIds.get(i - 1))
+				if (collection.getRelicCollectionId() == collectionId)
 				{
 					buffer.writeInt(collection.getRelicId()); // Relic id.
 					buffer.writeInt(collection.getRelicLevel()); // Relic level.

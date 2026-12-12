@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
 
 /**
- * The Class ConditionPlayerBaseStats.
+ * This class checks if a {@code Player} meets specific requirements based on their base statistics.<br>
+ * It evaluates whether the player's current stats satisfy the conditions defined in {@code BaseStat}.
  * @author mkizub
  */
 public class ConditionPlayerBaseStats extends Condition
@@ -32,10 +33,11 @@ public class ConditionPlayerBaseStats extends Condition
 	private final int _value;
 	
 	/**
-	 * Instantiates a new condition player base stats.
-	 * @param creature the player
-	 * @param stat the stat
-	 * @param value the value
+	 * Creates a new {@code ConditionPlayerBaseStats} instance.<br>
+	 * This condition checks for specific base statistics on a creature.
+	 * @param creature The {@code Creature} to which this condition applies.
+	 * @param stat The {@code BaseStat} type to check.
+	 * @param value The required integer {@code value} for the statistic.
 	 */
 	public ConditionPlayerBaseStats(Creature creature, BaseStat stat, int value)
 	{
@@ -45,8 +47,14 @@ public class ConditionPlayerBaseStats extends Condition
 	}
 	
 	/**
-	 * Test impl.
-	 * @return true, if successful
+	 * Checks if the {@code effector} meets specific base stat requirements.<br>
+	 * This method verifies that a {@code Player} has enough of a required stat.<br>
+	 * It returns {@code false} if the {@code effector} is not a {@code Player}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the player meets the stat requirement, otherwise {@code false}.
 	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)

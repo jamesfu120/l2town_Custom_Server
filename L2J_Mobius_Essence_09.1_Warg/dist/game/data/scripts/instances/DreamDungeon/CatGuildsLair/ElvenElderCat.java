@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the script logic for the {@code ElvenElderCat} NPC.<br>
+ * It defines the interactions and behaviors for this specific entity within the Cat Guilds Lair instance.
  * @author Index
  */
 public class ElvenElderCat extends Script
@@ -36,11 +38,23 @@ public class ElvenElderCat extends Script
 	private static final List<Integer> INSTANCE_IDS = new ArrayList<>(List.of(221, 222, 223, 224));
 	public static final int ELVEN_ELDER_CAT = 18677;
 	
+	/**
+	 * Private constructor for the {@code ElvenElderCat} class.<br>
+	 * This constructor initializes the script and registers the first talk ID.
+	 */
 	private ElvenElderCat()
 	{
 		addFirstTalkId(ELVEN_ELDER_CAT);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the current instance is valid and updates its status.<br>
+	 * It transitions the state to {@code BOSS_FIGHT} if the player meets specific conditions.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The result of the base {@code onFirstTalk} method call.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -58,6 +72,11 @@ public class ElvenElderCat extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code ElvenElderCat} class.<br>
+	 * It initializes a new instance of the {@code ElvenElderCat} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ElvenElderCat();

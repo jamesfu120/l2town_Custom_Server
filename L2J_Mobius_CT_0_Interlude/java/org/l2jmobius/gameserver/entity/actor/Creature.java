@@ -27,11 +27,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.StampedLock;
-import java.util.logging.Level;
+import java.util.function.Predicate;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.threads.ThreadPool;
@@ -41,20 +41,16 @@ import org.l2jmobius.gameserver.ai.CreatureAI;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.cache.RelationCache;
 import org.l2jmobius.gameserver.config.GeoEngineConfig;
-import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.config.NpcConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.PvpConfig;
 import org.l2jmobius.gameserver.config.custom.BossAnnouncementsConfig;
 import org.l2jmobius.gameserver.config.custom.CaptchaConfig;
 import org.l2jmobius.gameserver.config.custom.ChampionMonstersConfig;
-import org.l2jmobius.gameserver.config.custom.ClassBalanceConfig;
 import org.l2jmobius.gameserver.config.custom.FakePlayersConfig;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.data.holders.AccessLevel;
 import org.l2jmobius.gameserver.data.xml.CategoryData;
-import org.l2jmobius.gameserver.data.xml.DoorData;
-import org.l2jmobius.gameserver.data.xml.FenceData;
 import org.l2jmobius.gameserver.data.xml.MapRegionData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.data.xml.SendMessageLocalisationData;
@@ -67,16 +63,13 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Team;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
-import org.l2jmobius.gameserver.entity.actor.holders.creature.InvulSkillHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.Hit;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.IgnoreSkillHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.creature.TimeStamp;
+import org.l2jmobius.gameserver.entity.actor.instance.FriendlyNpc;
 import org.l2jmobius.gameserver.entity.actor.instance.GrandBoss;
-import org.l2jmobius.gameserver.entity.actor.instance.QuestGuard;
-import org.l2jmobius.gameserver.entity.actor.instance.RaidBoss;
 import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.entity.actor.status.CreatureStatus;
-import org.l2jmobius.gameserver.entity.actor.tasks.creature.HitTask;
-import org.l2jmobius.gameserver.entity.actor.tasks.creature.MagicUseTask;
-import org.l2jmobius.gameserver.entity.actor.tasks.creature.QueuedMagicUseTask;
 import org.l2jmobius.gameserver.entity.actor.templates.CreatureTemplate;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.clan.Clan;
@@ -84,6 +77,7 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.Weapon;
+import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -99,11 +93,9 @@ import org.l2jmobius.gameserver.geoengine.pathfinding.PathFinding;
 import org.l2jmobius.gameserver.interfaces.ILocational;
 import org.l2jmobius.gameserver.managers.CaptchaManager;
 import org.l2jmobius.gameserver.managers.IdManager;
-import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
-import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.events.Containers;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
@@ -115,11 +107,11 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatu
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureDeath;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureKilled;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSee;
-import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillUse;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureTeleport;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureTeleported;
-import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcSkillSee;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.attackable.OnAttackableFactionCall;
 import org.l2jmobius.gameserver.mechanics.events.listeners.AbstractEventListener;
+import org.l2jmobius.gameserver.mechanics.events.returns.LocationReturn;
 import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.mechanics.options.OptionSkillHolder;
 import org.l2jmobius.gameserver.mechanics.options.OptionSkillType;
@@ -128,19 +120,17 @@ import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.mechanics.skill.BuffFinishTask;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
-import org.l2jmobius.gameserver.mechanics.skill.EffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCastingType;
 import org.l2jmobius.gameserver.mechanics.skill.SkillChannelized;
 import org.l2jmobius.gameserver.mechanics.skill.SkillChannelizer;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
-import org.l2jmobius.gameserver.mechanics.skill.holders.SkillUseHolder;
-import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
-import org.l2jmobius.gameserver.mechanics.stats.Calculator;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
+import org.l2jmobius.gameserver.mechanics.stats.MoveType;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
-import org.l2jmobius.gameserver.mechanics.stats.functions.AbstractFunction;
 import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -150,9 +140,6 @@ import org.l2jmobius.gameserver.network.serverpackets.Attack;
 import org.l2jmobius.gameserver.network.serverpackets.ChangeMoveType;
 import org.l2jmobius.gameserver.network.serverpackets.ChangeWaitType;
 import org.l2jmobius.gameserver.network.serverpackets.FakePlayerInfo;
-import org.l2jmobius.gameserver.network.serverpackets.MagicSkillCanceled;
-import org.l2jmobius.gameserver.network.serverpackets.MagicSkillLaunched;
-import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.MoveToLocation;
 import org.l2jmobius.gameserver.network.serverpackets.MoveToPawn;
 import org.l2jmobius.gameserver.network.serverpackets.Revive;
@@ -166,50 +153,33 @@ import org.l2jmobius.gameserver.network.serverpackets.StopMove;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.TeleportToLocation;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
+import org.l2jmobius.gameserver.taskmanagers.CreatureAttackTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.CreatureSeeTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.MovementTaskManager;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Mother class of all character objects of the world (PC, NPC...)<br>
- * Creature:<br>
- * <ul>
- * <li>Door</li>
- * <li>Playable</li>
- * <li>Npc</li>
- * <li>StaticObject</li>
- * <li>Trap</li>
- * <li>Vehicle</li>
- * </ul>
- * <b>Concept of CreatureTemplate:</b><br>
- * Each Creature owns generic and static properties (ex : all Keltir have the same number of HP...).<br>
- * All of those properties are stored in a different template for each type of Creature.<br>
- * Each template is loaded once in the server cache memory (reduce memory use).<br>
- * When a new instance of Creature is spawned, server just create a link between the instance and the template.<br>
- * This link is stored in {@link #_template}
- * @version $Revision: 1.53.2.45.2.34 $ $Date: 2005/04/11 10:06:08 $
+ * This class serves as the base class for all character objects in the game world, such as players and NPCs.<br>
+ * It handles core logic for entities including {@code Playable}, {@code Npc}, {@code Trap}, and {@code StaticObject}.<br>
+ * Each instance maintains a link to a {@code CreatureTemplate} to manage shared static properties efficiently.
  */
 public abstract class Creature extends WorldObject
 {
 	public static final Logger LOGGER = Logger.getLogger(Creature.class.getName());
 	
 	private final Set<Creature> _attackByList = ConcurrentHashMap.newKeySet(1);
-	private volatile boolean _isCastingNow = false;
-	private volatile boolean _isCastingSimultaneouslyNow = false;
-	private Skill _lastSkillCast;
-	private Skill _lastSimultaneousSkillCast;
 	
 	private boolean _isDead = false;
 	private boolean _isImmobilized = false;
 	private boolean _isOverloaded = false; // The char is carrying too much.
 	private boolean _isParalyzed = false;
 	private boolean _isPendingRevive = false;
-	private boolean _isRunning = false;
+	private boolean _isRunning = isPlayer();
 	protected boolean _showSummonAnimation = false;
 	protected boolean _isTeleporting = false;
 	private boolean _isInvul = false;
-	private boolean _isMortal = true; // Char will die when HP decreased to 0.
+	private boolean _isUndying = false;
 	private boolean _isFlying = false;
 	
 	private CreatureStat _stat;
@@ -225,20 +195,18 @@ public abstract class Creature extends WorldObject
 	
 	private int _karma = 0;
 	
-	/** Table of Calculators containing all used calculator */
-	private Calculator[] _calculators;
 	/** Map containing all skills of this character. */
-	private final Map<Integer, Skill> _skills = new ConcurrentHashMap<>();
+	private final Map<Integer, Skill> _skills = new ConcurrentSkipListMap<>();
 	/** Map containing the skill reuse time stamps. */
-	private final Map<Integer, TimeStamp> _reuseTimeStampsSkills = new ConcurrentHashMap<>();
+	private final Map<Long, TimeStamp> _reuseTimeStampsSkills = new ConcurrentHashMap<>();
 	/** Map containing the item reuse time stamps. */
 	private final Map<Integer, TimeStamp> _reuseTimeStampsItems = new ConcurrentHashMap<>();
 	/** Map containing all the disabled skills. */
-	private final Map<Integer, Long> _disabledSkills = new ConcurrentHashMap<>();
+	private final Map<Long, Long> _disabledSkills = new ConcurrentHashMap<>();
 	private boolean _allSkillsDisabled;
 	
 	private final byte[] _zones = new byte[ZoneId.getZoneCount()];
-	protected final Location _lastZoneValidateLocation = new Location(getX(), getY(), getZ());
+	protected final Location _lastZoneValidateLocation = new Location(super.getX(), super.getY(), super.getZ());
 	
 	private final StampedLock _attackLock = new StampedLock();
 	
@@ -248,7 +216,7 @@ public abstract class Creature extends WorldObject
 	
 	private final Map<Integer, OptionSkillHolder> _triggerSkills = new ConcurrentHashMap<>(1);
 	
-	private final Map<Integer, InvulSkillHolder> _invulAgainst = new ConcurrentHashMap<>(1);
+	private final Map<Integer, IgnoreSkillHolder> _ignoreSkillEffects = new ConcurrentHashMap<>(1);
 	/** Creatures effect list. */
 	private final EffectList _effectList = new EffectList(this);
 	/** The creature that summons this character. */
@@ -269,24 +237,26 @@ public abstract class Creature extends WorldObject
 	
 	/** Movement data of this Creature */
 	protected MoveData _move;
+	/** Retail: the last 15 positions this creature passed, the newest at the index before {@code _passingIndex}. */
+	private final int[] _passingX = new int[15];
+	private final int[] _passingY = new int[15];
+	private final int[] _passingZ = new int[15];
+	private int _passingIndex;
+	private int _passingCount;
 	private boolean _cursorKeyMovement = false;
+	/** Distance a path end point may sit from its target and still count as having reached it, two geo cells. */
+	private static final int PATH_ENDPOINT_TOLERANCE = 32;
 	
 	/** This creature's target. */
 	private WorldObject _target;
 	/** Represents the time where the attack should end, in nanoseconds. */
 	private volatile long _attackEndTime;
-	private int _disableBowAttackEndTime;
-	
-	private int _castInterruptTime;
-	
-	/** Table of calculators containing all standard NPC calculator (ex : ACCURACY_COMBAT, EVASION_RATE) */
-	private static final Calculator[] NPC_STD_CALCULATOR = Formulas.getStdNPCCalculators();
+	private volatile long _disableRangedAttackEndTime;
 	
 	private volatile CreatureAI _ai = null;
 	
 	/** Future Skill Cast */
-	protected Future<?> _skillCast;
-	protected Future<?> _skillCast2;
+	protected Map<SkillCastingType, SkillCaster> _skillCasters = new ConcurrentHashMap<>();
 	
 	private final Map<Integer, RelationCache> _knownRelations = new ConcurrentHashMap<>();
 	
@@ -296,11 +266,10 @@ public abstract class Creature extends WorldObject
 	/** A list containing the dropped items of this fake player. */
 	private final List<Item> _fakePlayerDrops = new CopyOnWriteArrayList<>();
 	
-	private OnCreatureSkillUse _onCreatureSkillUse = null;
-	
 	/**
-	 * Creates a creature.
-	 * @param template the creature template
+	 * Creates a new {@code Creature} instance using the provided template.<br>
+	 * This constructor automatically assigns a unique ID from the {@code IdManager}.
+	 * @param template The {@code CreatureTemplate} used to initialize the creature.
 	 */
 	public Creature(CreatureTemplate template)
 	{
@@ -308,25 +277,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Constructor of Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * Each Creature owns generic and static properties (ex : all Keltir have the same number of HP...).<br>
-	 * All of those properties are stored in a different template for each type of Creature. Each template is loaded once in the server cache memory (reduce memory use).<br>
-	 * When a new instance of Creature is spawned, server just create a link between the instance and the template This link is stored in <b>_template</b><br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Set the _template of the Creature</li>
-	 * <li>Set _overloaded to false (the character can take more items)</li>
-	 * <li>If Creature is a Npc, copy skills from template to object</li>
-	 * <li>If Creature is a Npc, link _calculators to NPC_STD_CALCULATOR</li>
-	 * <li>If Creature is NOT a Npc, create an empty _skills slot</li>
-	 * <li>If Creature is a Player or Summon, copy basic Calculator set to object</li>
-	 * </ul>
-	 * @param objectId Identifier of the object to initialized
-	 * @param template The CreatureTemplate to apply to the object
+	 * Creates a new {@code Creature} instance using a specific object ID and template.<br>
+	 * This constructor initializes the creature's stats, status, and skills based on the provided {@code CreatureTemplate}.<br>
+	 * It also sets the instance type to {@code InstanceType.Creature} and makes the entity invulnerable by default.
+	 * @param objectId The unique identifier for this creature.
+	 * @param template The {@code CreatureTemplate} used to define the creature's properties.
 	 */
 	public Creature(int objectId, CreatureTemplate template)
 	{
@@ -342,57 +297,49 @@ public abstract class Creature extends WorldObject
 		
 		// Set its template to the new Creature.
 		_template = template;
-		if (isDoor())
+		if (isNpc() || isSummon())
 		{
-			_calculators = Formulas.getStdDoorCalculators();
-		}
-		else if (isNpc())
-		{
-			// Copy the Standard Calculators of the Npc in _calculators.
-			_calculators = NPC_STD_CALCULATOR;
-			
 			// Copy the skills of the Npc from its template to the Creature Instance.
-			// The skills list can be affected by spell effects so it's necessary to make a copy.
+			// The skills list can be affected by spell effects so it's necessary to make a copy
 			// to avoid that a spell affecting a Npc, affects others Npc of the same type too.
 			for (Skill skill : template.getSkills().values())
 			{
 				addSkill(skill);
 			}
 		}
-		else
-		{
-			// If Creature is a Player or a Summon, create the basic calculator set.
-			_calculators = new Calculator[Stat.NUM_STATS];
-			if (isSummon())
-			{
-				// Copy the skills of the Summon from its template to the Creature Instance.
-				// The skills list can be affected by spell effects so it's necessary to make a copy.
-				// to avoid that a spell affecting a Summon, affects others Summon of the same type too.
-				for (Skill skill : template.getSkills().values())
-				{
-					addSkill(skill);
-				}
-			}
-			
-			Formulas.addFuncsToNewCharacter(this);
-		}
 		
 		setInvul(true);
 	}
 	
+	/**
+	 * Retrieves the list of active effects for this creature.
+	 * @return the {@code EffectList} containing all current effects.
+	 */
 	public EffectList getEffectList()
 	{
 		return _effectList;
 	}
 	
 	/**
-	 * @return character inventory, default null, overridden in Playable types and in Npc
+	 * Retrieves the inventory associated with this entity.<br>
+	 * This method currently returns {@code null}.
+	 * @return the {@code Inventory} object or {@code null}.
 	 */
 	public Inventory getInventory()
 	{
 		return null;
 	}
 	
+	/**
+	 * Removes a specific quantity of an item from the inventory based on its ID.<br>
+	 * This method handles the destruction logic for items during various processes.
+	 * @param process The type of process that triggers the item destruction.
+	 * @param itemId The unique identifier of the item to be removed.
+	 * @param count The amount of the item to remove.
+	 * @param reference The {@code WorldObject} associated with this action.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return {@code true} if the operation was successful, {@code false} otherwise.
+	 */
 	public boolean destroyItemByItemId(ItemProcessType process, int itemId, int count, WorldObject reference, boolean sendMessage)
 	{
 		// Default: NPCs consume virtual items for their skills.
@@ -400,6 +347,16 @@ public abstract class Creature extends WorldObject
 		return true;
 	}
 	
+	/**
+	 * Removes a specific quantity of an item from the inventory.<br>
+	 * This method handles the destruction logic based on the provided process type.
+	 * @param process The type of action being performed to destroy the item.
+	 * @param objectId The unique identifier of the item to be removed.
+	 * @param count The amount of the item to remove.
+	 * @param reference The {@code WorldObject} associated with this action.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return {@code true} if the destruction was successful, {@code false} otherwise.
+	 */
 	public boolean destroyItem(ItemProcessType process, int objectId, int count, WorldObject reference, boolean sendMessage)
 	{
 		// Default: NPCs consume virtual items for their skills.
@@ -408,14 +365,15 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Check if the character is in the given zone Id.
-	 * @param zone the zone Id to check
-	 * @return {code true} if the character is in that zone
+	 * Checks if the current entity is located within a specific zone.<br>
+	 * This method evaluates the zone type against the current world instance and internal zone data.
+	 * @param zone The {@code ZoneId} to check against.
+	 * @return {@code true} if the entity is inside the specified zone, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isInsideZone(ZoneId zone)
 	{
-		final Instance instance = InstanceManager.getInstance().getInstance(getInstanceId());
+		final Instance instance = getInstanceWorld();
 		switch (zone)
 		{
 			case PVP:
@@ -433,6 +391,7 @@ public abstract class Creature extends WorldObject
 				{
 					return false;
 				}
+				break;
 			}
 		}
 		
@@ -440,8 +399,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @param zone
-	 * @param state
+	 * Updates the status of whether this entity is inside a specific zone.<br>
+	 * This method increments or decrements the counter for the given {@code ZoneId}.
+	 * @param zone The {@code ZoneId} to update.
+	 * @param state The new state to set. Use {@code true} to enter and {@code false} to exit.
 	 */
 	public void setInsideZone(ZoneId zone, boolean state)
 	{
@@ -459,9 +420,30 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * This will return true if the player is GM,<br>
-	 * but if the player is not GM it will return false.
-	 * @return GM status
+	 * Gets the collision radius of the entity.<br>
+	 * This value is used to determine the physical size for hit detection.<br>
+	 * It returns the default radius from the template.
+	 * @return The current collision radius as a {@code float}.
+	 */
+	public float getCollisionRadius()
+	{
+		return _template.getCollisionRadius();
+	}
+	
+	/**
+	 * Retrieves the collision height of the entity.<br>
+	 * It returns the default template height.
+	 * @return The current collision height as a {@code float}.
+	 */
+	public float getCollisionHeight()
+	{
+		return _template.getCollisionHeight();
+	}
+	
+	/**
+	 * Checks if the entity has Game Master privileges.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the entity is a Game Master, otherwise {@code false}.
 	 */
 	public boolean isGM()
 	{
@@ -469,14 +451,19 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Overridden in Player.
-	 * @return the access level.
+	 * Retrieves the current access level of this entity.<br>
+	 * This method returns {@code null} for all entities.
+	 * @return the {@code AccessLevel} of the entity or {@code null}.
 	 */
 	public AccessLevel getAccessLevel()
 	{
 		return null;
 	}
 	
+	/**
+	 * Initializes the internal values used for updating character status bars.<br>
+	 * This method calculates intervals based on the maximum health of the creature.
+	 */
 	protected void initCharStatusUpdateValues()
 	{
 		_hpUpdateIncCheck = _stat.getMaxHp();
@@ -485,9 +472,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Remove the Creature from the world when the decay task is launched.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: This method DOESN'T REMOVE the object from _allObjects of World </b></font><br>
-	 * <font color=#FF0000><b><u>Caution</u>: This method DOESN'T SEND Server->Client packets to players</b></font>
+	 * Handles the logic for when a creature decays or respawns.<br>
+	 * It checks if the player should be disconnected after death based on {@code PlayerConfig}.<br>
+	 * If not disconnected, it calls {@code decayMe()} and resets the creature's state.<br>
+	 * This includes removing the entity from zones and re-enabling its AI.
 	 */
 	public void onDecay()
 	{
@@ -508,9 +496,18 @@ public abstract class Creature extends WorldObject
 			{
 				region.removeFromZones(this);
 			}
+			
+			// Enable AI.
+			_disabledAI = false;
+			
 		}
 	}
 	
+	/**
+	 * This method is called when the entity is first created in the world.<br>
+	 * It starts the buff finish task and revalidates the current zone.<br>
+	 * It also handles special spawn announcements for bosses and raid monsters.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -525,8 +522,9 @@ public abstract class Creature extends WorldObject
 		{
 			if (BossAnnouncementsConfig.GRANDBOSS_SPAWN_ANNOUNCEMENTS && (!isInInstance() || BossAnnouncementsConfig.GRANDBOSS_INSTANCE_ANNOUNCEMENTS) && !isMinion() && !isRaidMinion())
 			{
-				final String name = NpcData.getInstance().getTemplate(getId()).getName();
-				if ((name != null) && !BossAnnouncementsConfig.RAIDBOSSES_EXCLUDED_FROM_SPAWN_ANNOUNCEMENTS.contains(getId()))
+				final int id = getId();
+				final String name = NpcData.getInstance().getTemplate(id).getName();
+				if ((name != null) && !BossAnnouncementsConfig.RAIDBOSSES_EXCLUDED_FROM_SPAWN_ANNOUNCEMENTS.contains(id))
 				{
 					World.broadcastToAllOnlinePlayers(name + " has spawned!");
 					World.broadcastToAllOnlinePlayersOnScreen(name + " has spawned!");
@@ -535,8 +533,9 @@ public abstract class Creature extends WorldObject
 		}
 		else if (isRaid() && BossAnnouncementsConfig.RAIDBOSS_SPAWN_ANNOUNCEMENTS && (!isInInstance() || BossAnnouncementsConfig.RAIDBOSS_INSTANCE_ANNOUNCEMENTS) && !isMinion() && !isRaidMinion())
 		{
-			final String name = NpcData.getInstance().getTemplate(getId()).getName();
-			if ((name != null) && !BossAnnouncementsConfig.RAIDBOSSES_EXCLUDED_FROM_SPAWN_ANNOUNCEMENTS.contains(getId()))
+			final int id = getId();
+			final String name = NpcData.getInstance().getTemplate(id).getName();
+			if ((name != null) && !BossAnnouncementsConfig.RAIDBOSSES_EXCLUDED_FROM_SPAWN_ANNOUNCEMENTS.contains(id))
 			{
 				World.broadcastToAllOnlinePlayers(name + " has spawned!");
 				World.broadcastToAllOnlinePlayersOnScreen(name + " has spawned!");
@@ -544,6 +543,12 @@ public abstract class Creature extends WorldObject
 		}
 	}
 	
+	/**
+	 * This method is called when a creature finishes teleporting.<br>
+	 * It spawns the creature at its current coordinates.<br>
+	 * It updates the {@code _isTeleporting} state to {@code false}.<br>
+	 * It notifies any listeners for the {@code ON_CREATURE_TELEPORTED} event.
+	 */
 	public synchronized void onTeleported()
 	{
 		if (!_isTeleporting)
@@ -561,8 +566,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Add Creature instance that is attacking to the attacker list.
-	 * @param creature The Creature that attacks this one
+	 * Adds a {@code Creature} to the list of entities currently being attacked.<br>
+	 * This method updates the internal tracking of active targets.
+	 * @param creature The {@code Creature} to add to the attack list.
 	 */
 	public void addAttackerToAttackByList(Creature creature)
 	{
@@ -570,13 +576,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Send a packet to the Creature AND to all Player in the _KnownPlayers of the Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * Player in the detection area of the Creature are identified in <b>_knownPlayers</b>.<br>
-	 * In order to inform other players of state modification on the Creature, server just need to go through known players to send Server->Client Packet
-	 * @param packet
+	 * Sends a packet to all relevant clients.<br>
+	 * This method handles the distribution of data to multiple players.
+	 * @param packet The {@code ServerPacket} object to be sent.
 	 */
 	public void broadcastPacket(ServerPacket packet)
 	{
@@ -592,22 +594,45 @@ public abstract class Creature extends WorldObject
 	}
 	
 	// TODO: Add target logic.
+	/**
+	 * Sends a skill packet to all nearby players.<br>
+	 * This method handles the broadcasting of a {@code ServerPacket} to observers.<br>
+	 * It uses the {@code target} object to determine the location for the broadcast.
+	 * @param packet The {@code ServerPacket} containing the skill data to send.
+	 * @param target The {@code WorldObject} used as the origin point for the broadcast.
+	 */
 	public void broadcastSkillPacket(ServerPacket packet, WorldObject target)
 	{
 		broadcastPacket(packet);
 	}
 	
 	// TODO: Add targets logic.
+	/**
+	 * Sends a skill packet to all specified targets.<br>
+	 * This method handles the distribution of {@code ServerPacket} data.
+	 * @param packet The {@code ServerPacket} to be sent.
+	 * @param targets A {@code Collection} of {@code WorldObject} entities to receive the packet.
+	 */
 	public void broadcastSkillPacket(ServerPacket packet, Collection<WorldObject> targets)
 	{
 		broadcastPacket(packet);
 	}
 	
+	/**
+	 * Sends a notification to all nearby players about the movement.<br>
+	 * This method updates the visual position of the entity for others.
+	 */
 	public void broadcastMoveToLocation()
 	{
 		broadcastMoveToLocation(false);
 	}
 	
+	/**
+	 * Sends a movement packet to nearby clients.<br>
+	 * This method handles different logic for playable characters and non-playable creatures.<br>
+	 * It updates the last broadcast time to prevent spamming packets too frequently.
+	 * @param force If {@code true}, the move is broadcasted immediately regardless of the time elapsed.
+	 */
 	public void broadcastMoveToLocation(boolean force)
 	{
 		final MoveData move = _move;
@@ -632,8 +657,20 @@ public abstract class Creature extends WorldObject
 		else
 		{
 			final CreatureAI ai = hasAI() ? getAI() : null;
-			final Intention intention = ai != null ? ai.getIntention() : null;
-			final WorldObject target = ((intention == Intention.ATTACK) || (intention == Intention.FOLLOW)) ? _target : null;
+			
+			// The client animates the run towards this pawn, so it has to be what the actor is really walking to.
+			// The selected target is not, it stays on whoever the npc cast at last.
+			WorldObject target = null;
+			if (ai != null)
+			{
+				final Intention intention = ai.getIntention();
+				if ((intention == Intention.ATTACK) || (intention == Intention.FOLLOW))
+				{
+					final WorldObject pawn = ai.getTarget();
+					target = (pawn != null) ? pawn : _target;
+				}
+			}
+			
 			if (target != null)
 			{
 				if ((target != this) && !isOnGeodataPath(move))
@@ -648,7 +685,7 @@ public abstract class Creature extends WorldObject
 			else
 			{
 				final WorldRegion region = getWorldRegion();
-				if (((region != null) && region.areNeighborsActive()))
+				if (((region != null) && region.isActive()))
 				{
 					broadcastPacket(new MoveToLocation(this));
 				}
@@ -656,6 +693,12 @@ public abstract class Creature extends WorldObject
 		}
 	}
 	
+	/**
+	 * Sends a social action packet to nearby players.<br>
+	 * This method checks if the entity is playable before broadcasting.<br>
+	 * If not playable, it broadcasts to neighbors if the region is active.
+	 * @param id The unique identifier for the social action.
+	 */
 	public void broadcastSocialAction(int id)
 	{
 		if (isPlayable())
@@ -665,7 +708,7 @@ public abstract class Creature extends WorldObject
 		else
 		{
 			final WorldRegion region = getWorldRegion();
-			if ((region != null) && region.areNeighborsActive())
+			if ((region != null) && region.isActive())
 			{
 				broadcastPacket(new SocialAction(getObjectId(), id));
 			}
@@ -673,7 +716,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return true if hp update should be done, false if not.
+	 * Checks if the current health requires a visual update.<br>
+	 * This method determines if the HP change is significant enough to trigger an update.<br>
+	 * It also handles special cases for very low or maximum health values.
+	 * @return {@code true} if the health needs to be updated, {@code false} otherwise.
 	 */
 	protected boolean needHpUpdate()
 	{
@@ -706,14 +752,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Send the Server->Client packet StatusUpdate with current HP and MP to all other Player to inform.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Create the Server->Client packet StatusUpdate with current HP and MP</li>
-	 * <li>Send the Server->Client packet StatusUpdate with current HP and MP to all Creature called _statusListener that must be informed of HP/MP updates of this Creature</li>
-	 * </ul>
-	 * <font color=#FF0000><b><u>Caution</u>: This method DOESN'T SEND CP information</b></font>
+	 * Sends a status update to all nearby players.<br>
+	 * This method notifies others about the current state of the entity.<br>
+	 * It is used to synchronize visual information across the network.
 	 */
 	public void broadcastStatusUpdate()
 	{
@@ -739,7 +780,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @param text
+	 * Sends a text message to the player.<br>
+	 * This method handles the delivery of a {@code String} message.
+	 * @param text The content of the message to be sent.
 	 */
 	public void sendMessage(String text)
 	{
@@ -747,23 +790,15 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Teleport a Creature and its pet if necessary.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop the movement of the Creature</li>
-	 * <li>Set the x,y,z position of the WorldObject and if necessary modify its _worldRegion</li>
-	 * <li>Send a Server->Client packet TeleportToLocationt to the Creature AND to all Player in its _KnownPlayers</li>
-	 * <li>Modify the position of the pet if necessary</li>
-	 * </ul>
-	 * @param xValue
-	 * @param yValue
-	 * @param zValue
-	 * @param headingValue
-	 * @param instanceId
-	 * @param randomOffset
+	 * Teleports this creature to a specific location.<br>
+	 * This method handles all necessary logic such as canceling actions, updating coordinates, and notifying listeners.
+	 * @param xValue The target X coordinate.
+	 * @param yValue The target Y coordinate.
+	 * @param zValue The target Z coordinate.
+	 * @param headingValue The target heading value.
+	 * @param instanceValue The target {@code Instance} to move the creature into.
 	 */
-	public void teleToLocation(int xValue, int yValue, int zValue, int headingValue, int instanceId, int randomOffset)
+	public void teleToLocation(int xValue, int yValue, int zValue, int headingValue, Instance instanceValue)
 	{
 		// Prevent teleporting for players that disconnected unexpectedly.
 		if (isPlayer() && !asPlayer().isOnline())
@@ -775,6 +810,27 @@ public abstract class Creature extends WorldObject
 		int y = yValue;
 		int z = _isFlying ? zValue : GeoEngine.getInstance().getHeight(x, y, zValue);
 		int heading = headingValue;
+		Instance instance = instanceValue;
+		
+		if (EventDispatcher.getInstance().hasListener(EventType.ON_CREATURE_TELEPORT, this))
+		{
+			final LocationReturn term = EventDispatcher.getInstance().notifyEvent(new OnCreatureTeleport(this, x, y, z, heading, instance), this, LocationReturn.class);
+			if (term != null)
+			{
+				if (term.terminate())
+				{
+					return;
+				}
+				else if (term.overrideLocation())
+				{
+					x = term.getX();
+					y = term.getY();
+					z = term.getZ();
+					heading = term.getHeading();
+					instance = term.getInstance();
+				}
+			}
+		}
 		
 		// Prepare creature for teleport.
 		if (_isPendingRevive)
@@ -783,8 +839,12 @@ public abstract class Creature extends WorldObject
 		}
 		
 		// Abort any client actions, casting and remove target.
-		stopMove(null);
-		abortAttack();
+		sendPacket(ActionFailed.STATIC_PACKET);
+		if (isMoving())
+		{
+			stopMove(null);
+		}
+		
 		abortCast();
 		setTarget(null);
 		
@@ -796,38 +856,20 @@ public abstract class Creature extends WorldObject
 		decayMe();
 		
 		// Adjust position a bit.
-		if (PlayerConfig.OFFSET_ON_TELEPORT_ENABLED || (randomOffset > 0))
-		{
-			x = xValue + Rnd.get(-randomOffset, randomOffset);
-			y = yValue + Rnd.get(-randomOffset, randomOffset);
-			
-			int count = 0;
-			final float collision = Math.min(getTemplate().getCollisionRadius() * 2, randomOffset);
-			while ((count++ < 100) && ((LocationUtil.calculateDistance(xValue, yValue, zValue, x, y, z, true, false) < collision) || !GeoEngine.getInstance().canSeeTarget(xValue, yValue, zValue, x, y, z, instanceId) || !GeoEngine.getInstance().canMoveToTarget(xValue, yValue, zValue, x, y, z, instanceId)))
-			{
-				x = xValue + Rnd.get(-randomOffset, randomOffset);
-				y = yValue + Rnd.get(-randomOffset, randomOffset);
-			}
-			
-			if (!_isFlying)
-			{
-				final Location validLocation = GeoEngine.getInstance().getValidLocation(xValue, yValue, z, x, y, z, instanceId);
-				x = validLocation.getX();
-				y = validLocation.getY();
-				z = validLocation.getZ();
-			}
-		}
-		
 		z += 5;
 		
 		// Send teleport packet where needed.
 		broadcastPacket(new TeleportToLocation(this, x, y, z, heading));
 		
-		// Change instance id.
-		setInstanceId(instanceId);
+		// Change instance world.
+		if (getInstanceWorld() != instance)
+		{
+			setInstance(instance);
+		}
 		
 		// Set the x,y,z position of the WorldObject and if necessary modify its _worldRegion.
 		setXYZ(x, y, z);
+		resetPassingPositions();
 		
 		// Also adjust heading.
 		if (heading != 0)
@@ -853,146 +895,228 @@ public abstract class Creature extends WorldObject
 		revalidateZone(true);
 	}
 	
-	public void teleToLocation(int x, int y, int z, int heading, int instanceId, boolean randomOffset)
-	{
-		teleToLocation(x, y, z, heading, instanceId, (randomOffset) ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0);
-	}
-	
-	public void teleToLocation(int x, int y, int z, int heading, int instanceId)
-	{
-		teleToLocation(x, y, z, heading, instanceId, 0);
-	}
-	
-	public void teleToLocation(int x, int y, int z, int heading, boolean randomOffset)
-	{
-		teleToLocation(x, y, z, heading, -1, (randomOffset) ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0);
-	}
-	
-	public void teleToLocation(int x, int y, int z, int heading)
-	{
-		teleToLocation(x, y, z, heading, -1, 0);
-	}
-	
-	public void teleToLocation(int x, int y, int z, boolean randomOffset)
-	{
-		teleToLocation(x, y, z, 0, -1, (randomOffset) ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0);
-	}
-	
+	/**
+	 * Moves the entity to a specific set of coordinates.<br>
+	 * This method updates the position of the actor in the world.
+	 * @param x The target X coordinate.
+	 * @param y The target Y coordinate.
+	 * @param z The target Z coordinate.
+	 */
 	public void teleToLocation(int x, int y, int z)
 	{
-		teleToLocation(x, y, z, 0, -1, 0);
-	}
-	
-	public void teleToLocation(ILocational loc, int randomOffset)
-	{
-		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), loc.getInstanceId(), randomOffset);
-	}
-	
-	public void teleToLocation(ILocational loc, int instanceId, int randomOffset)
-	{
-		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), instanceId, randomOffset);
-	}
-	
-	public void teleToLocation(ILocational loc, boolean randomOffset)
-	{
-		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), loc.getInstanceId(), (randomOffset) ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0);
-	}
-	
-	public void teleToLocation(ILocational loc)
-	{
-		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), loc.getInstanceId(), 0);
-	}
-	
-	public void teleToLocation(TeleportWhereType teleportWhere)
-	{
-		teleToLocation(MapRegionData.getInstance().getTeleToLocation(this, teleportWhere), true);
-	}
-	
-	private boolean canUseRangeWeapon()
-	{
-		// Check for arrows and MP.
-		if (isPlayer())
-		{
-			final Weapon weaponItem = getActiveWeaponItem();
-			if ((weaponItem == null) || !weaponItem.isBow())
-			{
-				return false;
-			}
-			
-			// Equip arrows needed in left hand and send a Server->Client packet ItemList to the Player then return True.
-			if (!checkAndEquipArrows())
-			{
-				// Cancel the action because the Player have no arrow.
-				getAI().setIntentionIdle();
-				sendPacket(ActionFailed.STATIC_PACKET);
-				sendPacket(SystemMessageId.YOU_HAVE_RUN_OUT_OF_ARROWS);
-				return false;
-			}
-			
-			// Verify if the bow can be use.
-			if (_disableBowAttackEndTime <= GameTimeTaskManager.getInstance().getGameTicks())
-			{
-				// Verify if Player owns enough MP.
-				int mpConsume = weaponItem.getMpConsume();
-				if ((weaponItem.getReducedMpConsume() > 0) && (Rnd.get(100) < weaponItem.getReducedMpConsumeChance()))
-				{
-					mpConsume = weaponItem.getReducedMpConsume();
-				}
-				
-				mpConsume = (int) calcStat(Stat.BOW_MP_CONSUME_RATE, mpConsume, null, null);
-				if (_status.getCurrentMp() < mpConsume)
-				{
-					// If Player doesn't have enough MP, stop the attack.
-					ThreadPool.schedule(() -> getAI().notifyActionReadyToAct(), 1000);
-					sendPacket(SystemMessageId.NOT_ENOUGH_MP);
-					sendPacket(ActionFailed.STATIC_PACKET);
-					return false;
-				}
-				
-				// If Player have enough MP, the bow consumes it.
-				if (mpConsume > 0)
-				{
-					_status.reduceMp(mpConsume);
-				}
-				
-				// Set the period of bow no re-use.
-				_disableBowAttackEndTime = (5 * GameTimeTaskManager.TICKS_PER_SECOND) + GameTimeTaskManager.getInstance().getGameTicks();
-			}
-			else
-			{
-				// Cancel the action because the bow can't be re-use at this moment.
-				ThreadPool.schedule(() -> getAI().notifyActionReadyToAct(), 1000);
-				sendPacket(ActionFailed.STATIC_PACKET);
-				return false;
-			}
-		}
-		else if (isNpc())
-		{
-			if (_disableBowAttackEndTime > GameTimeTaskManager.getInstance().getGameTicks())
-			{
-				return false;
-			}
-		}
-		
-		return true;
+		teleToLocation(x, y, z, 0, getInstanceWorld());
 	}
 	
 	/**
-	 * Launch a physical attack against a target (Simple, Bow, Pole or Dual).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Get the active weapon (always equipped in the right hand)</li>
-	 * <li>If weapon is a bow, check for arrows, MP and bow re-use delay (if necessary, equip the Player with arrows in left hand)</li>
-	 * <li>If weapon is a bow, consume MP and set the new period of bow non re-use</li>
-	 * <li>Get the Attack Speed of the Creature (delay (in milliseconds) before next attack)</li>
-	 * <li>Select the type of attack to start (Simple, Bow, Pole or Dual) and verify if SoulShot are charged then start calculation</li>
-	 * <li>If the Server->Client packet Attack contains at least 1 hit, send the Server->Client packet Attack to the Creature AND to all Player in the _KnownPlayers of the Creature</li>
-	 * <li>Notify AI with READY_TO_ACT</li>
-	 * </ul>
-	 * @param target The Creature targeted
+	 * Moves an entity to a specific set of coordinates.<br>
+	 * This method updates the position of the provided {@code Instance}.
+	 * @param x The target X coordinate.
+	 * @param y The target Y coordinate.
+	 * @param z The target Z coordinate.
+	 * @param instance The {@code Instance} to move.
 	 */
-	public void doAttack(Creature target)
+	public void teleToLocation(int x, int y, int z, Instance instance)
+	{
+		teleToLocation(x, y, z, 0, instance);
+	}
+	
+	/**
+	 * Moves the entity to a specific set of coordinates.<br>
+	 * This method updates the position and rotation of the actor.
+	 * @param x The target X coordinate.
+	 * @param y The target Y coordinate.
+	 * @param z The target Z coordinate.
+	 * @param heading The target rotation angle.
+	 */
+	public void teleToLocation(int x, int y, int z, int heading)
+	{
+		teleToLocation(x, y, z, heading, getInstanceWorld());
+	}
+	
+	/**
+	 * Moves the entity to a specific set of coordinates.<br>
+	 * The method updates the position and rotation of the actor.<br>
+	 * It can optionally apply a random offset to the final location.
+	 * @param x The target X coordinate.
+	 * @param y The target Y coordinate.
+	 * @param z The target Z coordinate.
+	 * @param heading The direction the entity should face.
+	 * @param randomOffset If {@code true}, a random offset is applied to the coordinates.
+	 */
+	public void teleToLocation(int x, int y, int z, int heading, boolean randomOffset)
+	{
+		teleToLocation(x, y, z, heading, (randomOffset) ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0, getInstanceWorld());
+	}
+	
+	/**
+	 * Teleports an entity to a specific set of coordinates.<br>
+	 * This method updates the position and rotation of the target.
+	 * @param x The destination X coordinate.
+	 * @param y The destination Y coordinate.
+	 * @param z The destination Z coordinate.
+	 * @param heading The direction the entity should face.
+	 * @param randomOffset Whether to apply a random position offset.
+	 * @param instance The {@code Instance} where the teleport occurs.
+	 */
+	public void teleToLocation(int x, int y, int z, int heading, boolean randomOffset, Instance instance)
+	{
+		teleToLocation(x, y, z, heading, (randomOffset) ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0, instance);
+	}
+	
+	/**
+	 * Moves the entity to a specific set of coordinates.<br>
+	 * This method updates the position and rotation of the character.
+	 * @param x The target X coordinate.
+	 * @param y The target Y coordinate.
+	 * @param z The target Z coordinate.
+	 * @param heading The direction the entity should face.
+	 * @param randomOffset A value to add a small random variation to the position.
+	 */
+	public void teleToLocation(int x, int y, int z, int heading, int randomOffset)
+	{
+		teleToLocation(x, y, z, heading, randomOffset, getInstanceWorld());
+	}
+	
+	/**
+	 * Teleports an entity to a specific location.<br>
+	 * This method applies a random offset if enabled or requested.<br>
+	 * It ensures the final destination is valid and reachable.
+	 * @param xValue The target X coordinate.
+	 * @param yValue The target Y coordinate.
+	 * @param zValue The target Z coordinate.
+	 * @param heading The direction to face after teleporting.
+	 * @param randomOffset The maximum range for the random position offset.
+	 * @param instance The entity being moved.
+	 */
+	public void teleToLocation(int xValue, int yValue, int zValue, int heading, int randomOffset, Instance instance)
+	{
+		int x = xValue;
+		int y = yValue;
+		int z = zValue;
+		
+		if (PlayerConfig.OFFSET_ON_TELEPORT_ENABLED || (randomOffset > 0))
+		{
+			x = xValue + Rnd.get(-randomOffset, randomOffset);
+			y = yValue + Rnd.get(-randomOffset, randomOffset);
+			
+			int count = 0;
+			final float collision = Math.min(getTemplate().getCollisionRadius() * 2, randomOffset);
+			while ((count++ < 100) && ((LocationUtil.calculateDistance(xValue, yValue, zValue, x, y, z, true, false) < collision) || !GeoEngine.getInstance().canSeeTarget(xValue, yValue, zValue, x, y, z, instance) || !GeoEngine.getInstance().canMoveToTarget(xValue, yValue, zValue, x, y, z, instance)))
+			{
+				x = xValue + Rnd.get(-randomOffset, randomOffset);
+				y = yValue + Rnd.get(-randomOffset, randomOffset);
+			}
+			
+			if (!_isFlying)
+			{
+				final Location validLocation = GeoEngine.getInstance().getValidLocation(xValue, yValue, z, x, y, z, instance);
+				x = validLocation.getX();
+				y = validLocation.getY();
+				z = validLocation.getZ();
+			}
+		}
+		
+		teleToLocation(x, y, z, heading, instance);
+	}
+	
+	/**
+	 * Teleports the entity to a specific location.<br>
+	 * This method uses the coordinates and heading from the provided {@code ILocational} object.
+	 * @param loc The destination location data.
+	 */
+	public void teleToLocation(ILocational loc)
+	{
+		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading());
+	}
+	
+	/**
+	 * Moves an entity to a specific location.<br>
+	 * This method updates the coordinates and heading of the {@code Instance}.
+	 * @param loc The destination coordinates provided by {@code ILocational}.
+	 * @param instance The {@code Instance} to be moved.
+	 */
+	public void teleToLocation(ILocational loc, Instance instance)
+	{
+		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), instance);
+	}
+	
+	/**
+	 * Teleports the entity to a specific location.<br>
+	 * It uses the coordinates and heading from the provided {@code ILocational} object.<br>
+	 * A random offset is applied during the teleportation process.
+	 * @param loc The destination location data.
+	 * @param randomOffset The amount of randomness to apply to the final position.
+	 */
+	public void teleToLocation(ILocational loc, int randomOffset)
+	{
+		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), randomOffset);
+	}
+	
+	/**
+	 * Moves an entity to a specific location.<br>
+	 * The method applies a random offset to the target coordinates.
+	 * @param loc The destination {@code ILocational} object.
+	 * @param randomOffset The amount of randomness to apply to the position.
+	 * @param instance The {@code Instance} where the teleport occurs.
+	 */
+	public void teleToLocation(ILocational loc, int randomOffset, Instance instance)
+	{
+		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), randomOffset, instance);
+	}
+	
+	/**
+	 * Teleports the entity to a specific location.<br>
+	 * It uses the coordinates and heading from the provided {@code ILocational} object.<br>
+	 * If {@code randomOffset} is {@code true}, it applies a random offset based on the configuration.
+	 * @param loc The destination location data.
+	 * @param randomOffset Whether to apply a random position offset during teleportation.
+	 */
+	public void teleToLocation(ILocational loc, boolean randomOffset)
+	{
+		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), (randomOffset) ? PlayerConfig.MAX_OFFSET_ON_TELEPORT : 0);
+	}
+	
+	/**
+	 * Moves an entity to a specific location.<br>
+	 * This method updates the coordinates and heading of the target.
+	 * @param loc The destination {@code ILocational} object.
+	 * @param randomOffset Whether to apply a random offset to the final position.
+	 * @param instance The {@code Instance} where the teleport occurs.
+	 */
+	public void teleToLocation(ILocational loc, boolean randomOffset, Instance instance)
+	{
+		teleToLocation(loc.getX(), loc.getY(), loc.getZ(), loc.getHeading(), randomOffset, instance);
+	}
+	
+	/**
+	 * Teleports the entity to a specific location.<br>
+	 * This method handles the movement logic based on the provided type.
+	 * @param teleportWhere The destination type for the teleport.
+	 */
+	public void teleToLocation(TeleportWhereType teleportWhere)
+	{
+		teleToLocation(teleportWhere, getInstanceWorld());
+	}
+	
+	/**
+	 * Teleports the actor to a specific location based on the provided type.<br>
+	 * This method handles the movement logic for the entity within an {@code Instance}.
+	 * @param teleportWhere The type of teleportation to be performed.
+	 * @param instance The {@code Instance} where the teleportation occurs.
+	 */
+	public void teleToLocation(TeleportWhereType teleportWhere, Instance instance)
+	{
+		teleToLocation(MapRegionData.getInstance().getTeleToLocation(this, teleportWhere), true, instance);
+	}
+	
+	/**
+	 * Executes an attack against a target creature.<br>
+	 * This method validates the attack conditions such as distance, weapon type, and zone restrictions.<br>
+	 * It handles different attack types like bow, pole, and fist while managing combat effects and PvP status.<br>
+	 * If the attack is successful, it broadcasts the result to nearby players.
+	 * @param target The {@code Creature} to be attacked.
+	 */
+	public void doAutoAttack(Creature target)
 	{
 		final long stamp = _attackLock.tryWriteLock();
 		if (stamp == 0)
@@ -1032,7 +1156,7 @@ public abstract class Creature extends WorldObject
 			
 			if (!isAlikeDead())
 			{
-				if ((isNpc() && target.isAlikeDead()) || !isInSurroundingRegion(target))
+				if ((isNpc() && target.isAlikeDead() && !(target.isPlayer() && target.asPlayer().isFakeDeathSeenBy(this))) || !isInSurroundingRegion(target))
 				{
 					getAI().setIntentionActive();
 					sendPacket(ActionFailed.STATIC_PACKET);
@@ -1049,30 +1173,10 @@ public abstract class Creature extends WorldObject
 				}
 			}
 			
-			// Check if attacker's weapon can attack.
-			if (getActiveWeaponItem() != null)
-			{
-				final Weapon wpn = getActiveWeaponItem();
-				if (!wpn.isAttackWeapon() && !isGM())
-				{
-					if (wpn.getItemType() == WeaponType.FISHINGROD)
-					{
-						sendPacket(SystemMessageId.YOU_LOOK_ODDLY_AT_THE_FISHING_POLE_IN_DISBELIEF_AND_REALIZE_THAT_YOU_CAN_T_ATTACK_ANYTHING_WITH_THIS);
-					}
-					else
-					{
-						sendMessage("That weapon cannot perform any attacks.");
-					}
-					
-					sendPacket(ActionFailed.STATIC_PACKET);
-					return;
-				}
-			}
-			
 			final Player player = asPlayer();
 			if (player != null)
 			{
-				if (player.inObserverMode())
+				if (player.getObserverMode().isActive())
 				{
 					sendPacket(SystemMessageId.OBSERVERS_CANNOT_PARTICIPATE);
 					sendPacket(ActionFailed.STATIC_PACKET);
@@ -1110,64 +1214,103 @@ public abstract class Creature extends WorldObject
 				return;
 			}
 			
+			// Get the active weapon item corresponding to the active weapon instance (always equipped in the right hand).
+			final Weapon weaponItem = getActiveWeaponItem();
+			
+			// BOW and CROSSBOW checks.
+			if (weaponItem != null)
+			{
+				if (!weaponItem.isAttackWeapon() && !isGM())
+				{
+					if (weaponItem.getItemType() == WeaponType.FISHINGROD)
+					{
+						sendPacket(SystemMessageId.YOU_LOOK_ODDLY_AT_THE_FISHING_POLE_IN_DISBELIEF_AND_REALIZE_THAT_YOU_CAN_T_ATTACK_ANYTHING_WITH_THIS);
+					}
+					else
+					{
+						sendMessage("That weapon cannot perform any attacks.");
+					}
+					
+					sendPacket(ActionFailed.STATIC_PACKET);
+					return;
+				}
+				
+				// Ranged weapon checks.
+				if (weaponItem.getItemType().isRanged())
+				{
+					// Check if bow delay is still active.
+					if (_disableRangedAttackEndTime > System.nanoTime())
+					{
+						if (isPlayer())
+						{
+							ThreadPool.schedule(() -> getAI().notifyActionReadyToAct(), 300);
+							sendPacket(ActionFailed.STATIC_PACKET);
+						}
+						return;
+					}
+					
+					// Check for arrows and MP.
+					if (isPlayer())
+					{
+						// Check if there are arrows to use or else cancel the attack.
+						if (!checkAndEquipArrows())
+						{
+							// Cancel the action because the Player have no arrow.
+							getAI().setIntentionActive();
+							sendPacket(ActionFailed.STATIC_PACKET);
+							sendPacket(SystemMessageId.YOU_HAVE_RUN_OUT_OF_ARROWS);
+							return;
+						}
+						
+						// Checking if target has moved to peace zone - only for player-bow attacks at the moment.
+						// Other melee is checked in movement code and for offensive spells a check is done every time.
+						if (target.isInsidePeaceZone(this))
+						{
+							getAI().setIntentionActive();
+							sendPacket(SystemMessageId.YOU_MAY_NOT_ATTACK_IN_A_PEACEFUL_ZONE);
+							sendPacket(ActionFailed.STATIC_PACKET);
+							return;
+						}
+						
+						// Check if player has enough MP to shoot.
+						int mpConsume = weaponItem.getMpConsume();
+						final int reducedMp = weaponItem.getReducedMpConsume();
+						if ((reducedMp > 0) && (Rnd.get(100) < weaponItem.getReducedMpConsumeChance()))
+						{
+							mpConsume = reducedMp;
+						}
+						
+						mpConsume = (int) calcStat(Stat.BOW_MP_CONSUME_RATE, mpConsume, null, null);
+						if (_status.getCurrentMp() < mpConsume)
+						{
+							// If Player doesn't have enough MP, stop the attack.
+							ThreadPool.schedule(() -> getAI().notifyActionReadyToAct(), 1000);
+							sendPacket(SystemMessageId.NOT_ENOUGH_MP);
+							sendPacket(ActionFailed.STATIC_PACKET);
+							return;
+						}
+						
+						// If Player have enough MP, the bow consumes it.
+						if (mpConsume > 0)
+						{
+							_status.reduceMp(mpConsume);
+						}
+					}
+				}
+			}
+			
 			// Mobius: Do not move when attack is launched.
 			if (isMoving())
 			{
 				stopMove(getLocation());
 			}
 			
-			final Weapon weaponItem = getActiveWeaponItem();
-			final int timeAtk = calculateTimeBetweenAttacks();
-			final int timeToHit = timeAtk / 2;
-			final Attack attack = new Attack(this, target, isChargedShot(ShotType.SOULSHOTS), (weaponItem != null) ? weaponItem.getCrystalTypePlus().getLevel() : 0);
-			setHeading(LocationUtil.calculateHeadingFrom(this, target));
-			final int reuse = calculateReuseTime(weaponItem);
+			final WeaponType attackType = getAttackType();
+			final boolean isTwoHanded = (weaponItem != null) && (weaponItem.getBodyPart() == BodyPart.LR_HAND);
+			final int timeAtk = Formulas.calculateTimeBetweenAttacks(_stat.getPAtkSpd());
+			final int timeToHit = Formulas.calculateTimeToHit(timeAtk, attackType, isTwoHanded, false);
 			final long currentTime = System.nanoTime();
-			boolean hitted = false;
-			switch (getAttackType())
-			{
-				case BOW:
-				{
-					if (!canUseRangeWeapon())
-					{
-						return;
-					}
-					
-					_attackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(timeToHit + (reuse / 2));
-					hitted = doAttackHitByBow(attack, target, timeAtk, reuse);
-					break;
-				}
-				case POLE:
-				{
-					_attackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(timeAtk);
-					hitted = doAttackHitByPole(attack, target, timeToHit);
-					break;
-				}
-				case FIST:
-				{
-					if (!isPlayer())
-					{
-						_attackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(timeAtk);
-						hitted = doAttackHitSimple(attack, target, timeToHit);
-						break;
-					}
-					// Fallthrough.
-				}
-				case DUAL:
-				case DUALFIST:
-				case DUALDAGGER:
-				{
-					_attackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(timeAtk);
-					hitted = doAttackHitByDual(attack, target, timeToHit);
-					break;
-				}
-				default:
-				{
-					_attackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(timeAtk);
-					hitted = doAttackHitSimple(attack, target, timeToHit);
-					break;
-				}
-			}
+			_attackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(timeAtk);
 			
 			// Precaution. It has happened in the past. Probably impossible to happen now, but will not risk it.
 			if (_attackEndTime < currentTime)
@@ -1175,15 +1318,78 @@ public abstract class Creature extends WorldObject
 				_attackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(Integer.MAX_VALUE);
 			}
 			
-			if (isFakePlayer() && !FakePlayersConfig.FAKE_PLAYER_AUTO_ATTACKABLE && (target.isPlayable() || target.isFakePlayer()))
+			// Make sure that char is facing selected target.
+			// also works: setHeading(Util.convertDegreeToClientHeading(Util.calculateAngleFrom(this, target)));
+			setHeading(LocationUtil.calculateHeadingFrom(this, target));
+			
+			// Always try to charge soulshots.
+			if (!isChargedShot(ShotType.SOULSHOTS))
 			{
-				final Npc npc = asNpc();
-				if (!npc.isScriptValue(1))
+				rechargeShots(true, false);
+			}
+			
+			// Get the Attack Reuse Delay of the Weapon.
+			final Attack attack = generateAttackTargetData(target, weaponItem, attackType);
+			switch (attackType)
+			{
+				case BOW:
 				{
-					npc.setScriptValue(1); // in combat
-					broadcastInfo(); // update flag status
-					ScriptManager.getInstance().getScript("PvpFlaggingStopTask").notifyEvent("FLAG_CHECK", npc, null);
+					// Old method.
+					final int reuse = Formulas.calculateReuseTime(this, weaponItem);
+					
+					// Try to do what is expected by having more attack speed.
+					// final int reuse = (int) (Formulas.calculateReuseTime(this, weaponItem) / (Math.max(1, _stat.getAttackSpeedMultiplier() - 1)));
+					
+					// Consume arrows.
+					reduceArrowCount();
+					
+					// Check if the Creature is a Player.
+					if (isPlayer())
+					{
+						sendPacket(new SetupGauge(getObjectId(), SetupGauge.RED, reuse));
+					}
+					
+					// Calculate and set the disable delay of the bow in function of the Attack Speed.
+					_disableRangedAttackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(reuse);
+					
+					// Precaution. It happened in the past for _attackEndTime. Will not risk it.
+					if (_disableRangedAttackEndTime < currentTime)
+					{
+						_disableRangedAttackEndTime = currentTime + TimeUnit.MILLISECONDS.toNanos(Integer.MAX_VALUE);
+					}
+					
+					CreatureAttackTaskManager.getInstance().onHitTimeNotDual(this, weaponItem, attack, timeToHit, timeAtk);
+					break;
 				}
+				case FIST:
+				{
+					if (!isPlayer())
+					{
+						CreatureAttackTaskManager.getInstance().onHitTimeNotDual(this, weaponItem, attack, timeToHit, timeAtk);
+						break;
+					}
+					// fallthrough
+				}
+				case DUAL:
+				case DUALFIST:
+				case DUALDAGGER:
+				{
+					final int delayForSecondAttack = Formulas.calculateTimeToHit(timeAtk, attackType, isTwoHanded, true) - timeToHit;
+					CreatureAttackTaskManager.getInstance().onFirstHitTimeForDual(this, weaponItem, attack, timeToHit, timeAtk, delayForSecondAttack);
+					break;
+				}
+				default:
+				{
+					CreatureAttackTaskManager.getInstance().onHitTimeNotDual(this, weaponItem, attack, timeToHit, timeAtk);
+					break;
+				}
+			}
+			
+			// If the Server->Client packet Attack contains at least 1 hit, send the Server->Client packet Attack.
+			// to the Creature AND to all Player in the _KnownPlayers of the Creature.
+			if (attack.hasHits())
+			{
+				broadcastPacket(attack);
 			}
 			
 			// Flag the attacker if it's a Player outside a PvP area.
@@ -1215,42 +1421,16 @@ public abstract class Creature extends WorldObject
 				}
 			}
 			
-			// Check if hit isn't missed.
-			if (!hitted)
+			if (isFakePlayer() && !FakePlayersConfig.FAKE_PLAYER_AUTO_ATTACKABLE && (target.isPlayable() || target.isFakePlayer()))
 			{
-				abortAttack(); // Abort the attack of the Creature and send Server->Client ActionFailed packet.
-			}
-			else
-			{
-				// If we didn't miss the hit, discharge the shoulshots, if any.
-				setChargedShot(ShotType.SOULSHOTS, false);
-				if (player != null)
+				final Npc npc = asNpc();
+				if (!npc.isScriptValue(1))
 				{
-					if (player.isCursedWeaponEquipped())
-					{
-						// If hit by a cursed weapon, CP is reduced to 0.
-						if (!target.isInvul())
-						{
-							target.setCurrentCp(0);
-						}
-					}
-					// If a cursed weapon is hit by a Hero, CP is reduced to 0.
-					else if (player.isHero() && target.isPlayer() && target.asPlayer().isCursedWeaponEquipped())
-					{
-						target.setCurrentCp(0);
-					}
+					npc.setScriptValue(1); // in combat
+					broadcastInfo(); // update flag status
+					ScriptManager.getInstance().getScript("PvpFlaggingStopTask").notifyEvent("FLAG_CHECK", npc, null);
 				}
 			}
-			
-			// If the Server->Client packet Attack contains at least 1 hit, send the Server->Client packet Attack.
-			// to the Creature AND to all Player in the _KnownPlayers of the Creature.
-			if (attack.hasHits())
-			{
-				broadcastPacket(attack);
-			}
-			
-			// Notify AI with READY_TO_ACT
-			ThreadPool.schedule(() -> getAI().notifyActionReadyToAct(), timeAtk + reuse);
 		}
 		finally
 		{
@@ -1259,369 +1439,177 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Launch a Bow attack.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Calculate if hit is missed or not</li>
-	 * <li>Consume arrows</li>
-	 * <li>If hit isn't missed, calculate if shield defense is efficient</li>
-	 * <li>If hit isn't missed, calculate if hit is critical</li>
-	 * <li>If hit isn't missed, calculate physical damages</li>
-	 * <li>If the Creature is a Player, Send a Server->Client packet SetupGauge</li>
-	 * <li>Create a new hit task with Medium priority</li>
-	 * <li>Calculate and set the disable delay of the bow in function of the Attack Speed</li>
-	 * <li>Add this hit to the Server-Client packet Attack</li>
-	 * </ul>
-	 * @param attack Server->Client packet Attack in which the hit will be added
-	 * @param target The Creature targeted
-	 * @param sAtk The Attack Speed of the attacker
-	 * @param reuse
-	 * @return True if the hit isn't missed
+	 * Creates an {@code Attack} object based on the provided target and weapon.<br>
+	 * This method calculates hits for dual weapons and handles additional targets.<br>
+	 * It also checks for maximum simultaneous attacks based on character stats.
+	 * @param target The primary {@code Creature} to attack.
+	 * @param weapon The {@code Weapon} being used for the attack.
+	 * @param weaponType The {@code WeaponType} of the equipped weapon.
+	 * @return A new {@code Attack} object containing all calculated hits.
 	 */
-	private boolean doAttackHitByBow(Attack attack, Creature target, int sAtk, int reuse)
+	private Attack generateAttackTargetData(Creature target, Weapon weapon, WeaponType weaponType)
 	{
-		int damage1 = 0;
-		byte shld1 = 0;
-		boolean crit1 = false;
+		final boolean isDual = (WeaponType.DUAL == weaponType) || (WeaponType.DUALFIST == weaponType) || (WeaponType.DUALDAGGER == weaponType);
+		final Attack attack = new Attack(this, target);
+		boolean shotConsumed = false;
 		
-		// Calculate if hit is missed or not.
-		final boolean miss1 = Formulas.calcHitMiss(this, target);
+		// Calculate the main target hit.
+		Hit hit = generateHit(target, weapon, shotConsumed, isDual);
+		attack.addHit(hit);
+		shotConsumed = hit.isShotUsed();
 		
-		// Consume arrows.
-		reduceArrowCount();
-		
-		_move = null;
-		
-		// Check if hit isn't missed.
-		if (!miss1)
+		// Second hit for the dual attack.
+		if (isDual)
 		{
-			// Calculate if shield defense is efficient.
-			shld1 = Formulas.calcShldUse(this, target);
-			
-			// Calculate if hit is critical.
-			crit1 = Formulas.calcCrit(this, target);
-			
-			// Calculate physical damages.
-			damage1 = (int) Formulas.calcPhysDam(this, target, null, shld1, crit1, attack.hasSoulshot());
-			
-			// Bows Ranged Damage Formula (Damage gradually decreases when 60% or lower than full hit range, and increases when 60% or higher).
-			// Full hit range is 500 which is the base bow range, and the 60% of this is 800.
-			if (PlayerConfig.CALCULATE_DISTANCE_BOW_DAMAGE)
+			hit = generateHit(target, weapon, shotConsumed, isDual);
+			attack.addHit(hit);
+			shotConsumed = hit.isShotUsed();
+		}
+		
+		// Without Polearm Mastery (skill 216) max simultaneous attacks is 3 (1 by default + 2 in skill 3599).
+		int attackCountMax = (int) _stat.getValue(Stat.ATTACK_COUNT_MAX, 1);
+		if ((attackCountMax > 1) && !isAffected(EffectFlag.POLEARM_SINGLE_TARGET))
+		{
+			final double headingAngle = LocationUtil.convertHeadingToDegree(getHeading());
+			final int maxRadius = _stat.getPhysicalAttackRange();
+			final int physicalAttackAngle = _stat.getPhysicalAttackAngle();
+			final boolean isFist = (WeaponType.FIST == weaponType) || (WeaponType.DUALFIST == weaponType);
+			final int searchRadius = isFist ? (maxRadius + (int) getCollisionRadius() + 100) : maxRadius;
+			for (Creature obj : World.getVisibleObjectsInRange(this, Creature.class, searchRadius))
 			{
-				damage1 *= (calculateDistance3D(target) / 4000) + 0.8;
-			}
-		}
-		
-		// Check if the Creature is a Player.
-		if (isPlayer())
-		{
-			sendPacket(SystemMessageId.YOU_CAREFULLY_NOCK_AN_ARROW);
-			sendPacket(new SetupGauge(getObjectId(), SetupGauge.RED, sAtk + reuse));
-		}
-		
-		// Create a new hit task with Medium priority.
-		ThreadPool.schedule(new HitTask(this, target, damage1, crit1, miss1, shld1, attack.hasSoulshot(), true), sAtk);
-		
-		// Calculate and set the disable delay of the bow in function of the Attack Speed.
-		final int gameTime = GameTimeTaskManager.getInstance().getGameTicks();
-		_disableBowAttackEndTime = gameTime + ((sAtk + reuse) / GameTimeTaskManager.MILLIS_IN_TICK);
-		
-		// Precaution. It happened in the past for _attackEndTime. Will not risk it.
-		if (_disableBowAttackEndTime < gameTime)
-		{
-			_disableBowAttackEndTime = Integer.MAX_VALUE;
-		}
-		
-		// Add this hit to the Server-Client packet Attack.
-		attack.addHit(target, damage1, miss1, crit1, shld1);
-		
-		// Return true if hit isn't missed.
-		return !miss1;
-	}
-	
-	/**
-	 * Launch a Dual attack.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Calculate if hits are missed or not</li>
-	 * <li>If hits aren't missed, calculate if shield defense is efficient</li>
-	 * <li>If hits aren't missed, calculate if hit is critical</li>
-	 * <li>If hits aren't missed, calculate physical damages</li>
-	 * <li>Create 2 new hit tasks with Medium priority</li>
-	 * <li>Add those hits to the Server-Client packet Attack</li>
-	 * </ul>
-	 * @param attack Server->Client packet Attack in which the hit will be added
-	 * @param target The Creature targeted
-	 * @param sAtk
-	 * @return True if hit 1 or hit 2 isn't missed
-	 */
-	private boolean doAttackHitByDual(Attack attack, Creature target, int sAtk)
-	{
-		int damage1 = 0;
-		int damage2 = 0;
-		byte shld1 = 0;
-		byte shld2 = 0;
-		boolean crit1 = false;
-		boolean crit2 = false;
-		
-		// Calculate if hits are missed or not.
-		final boolean miss1 = Formulas.calcHitMiss(this, target);
-		final boolean miss2 = Formulas.calcHitMiss(this, target);
-		
-		// Check if hit 1 isn't missed.
-		if (!miss1)
-		{
-			// Calculate if shield defense is efficient against hit 1.
-			shld1 = Formulas.calcShldUse(this, target);
-			
-			// Calculate if hit 1 is critical.
-			crit1 = Formulas.calcCrit(this, target);
-			
-			// Calculate physical damages of hit 1.
-			damage1 = (int) Formulas.calcPhysDam(this, target, null, shld1, crit1, attack.hasSoulshot());
-			damage1 /= 2;
-		}
-		
-		// Check if hit 2 isn't missed.
-		if (!miss2)
-		{
-			// Calculate if shield defense is efficient against hit 2.
-			shld2 = Formulas.calcShldUse(this, target);
-			
-			// Calculate if hit 2 is critical.
-			crit2 = Formulas.calcCrit(this, target);
-			
-			// Calculate physical damages of hit 2.
-			damage2 = (int) Formulas.calcPhysDam(this, target, null, shld2, crit2, attack.hasSoulshot());
-			damage2 /= 2;
-		}
-		
-		// Create a new hit task with Medium priority for hit 1.
-		ThreadPool.schedule(new HitTask(this, target, damage1, crit1, miss1, shld1, attack.hasSoulshot(), true), sAtk / 2);
-		
-		// Create a new hit task with Medium priority for hit 2 with a higher delay.
-		ThreadPool.schedule(new HitTask(this, target, damage2, crit2, miss2, shld2, attack.hasSoulshot(), false), sAtk);
-		
-		// Add those hits to the Server-Client packet Attack.
-		attack.addHit(target, damage1, miss1, crit1, shld1);
-		attack.addHit(target, damage2, miss2, crit2, shld2);
-		
-		// Return true if hit 1 or hit 2 isn't missed.
-		return !miss1 || !miss2;
-	}
-	
-	/**
-	 * Launch a Pole attack.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Get all visible objects in a spherical area near the Creature to obtain possible targets</li>
-	 * <li>If possible target is the Creature targeted, launch a simple attack against it</li>
-	 * <li>If possible target isn't the Creature targeted but is attackable, launch a simple attack against it</li>
-	 * </ul>
-	 * @param attack Server->Client packet Attack in which the hit will be added
-	 * @param target
-	 * @param sAtk
-	 * @return True if one hit isn't missed
-	 */
-	private boolean doAttackHitByPole(Attack attack, Creature target, int sAtk)
-	{
-		// Perform the main target hit.
-		boolean hitted = doAttackHitSimple(attack, target, 100, sAtk, true);
-		
-		if (!isAffected(EffectFlag.POLEARM_SINGLE_TARGET))
-		{
-			// Without Polearm Mastery (skill 216) max simultaneous attacks is 3 (1 by default + 2 in skill 3599).
-			int attackCountMax = (int) _stat.calcStat(Stat.ATTACK_COUNT_MAX, 1, null, null);
-			if (attackCountMax > 1)
-			{
-				final double headingAngle = LocationUtil.convertHeadingToDegree(getHeading());
-				final int maxRadius = _stat.getPhysicalAttackRange();
-				final int physicalAttackAngle = _stat.getPhysicalAttackAngle();
-				double attackpercent = 85;
-				for (Creature obj : World.getVisibleObjectsInRange(this, Creature.class, maxRadius))
+				// Skip main target.
+				if (obj == target)
 				{
-					// Skip main target.
-					if (obj == target)
-					{
-						continue;
-					}
-					
-					// Skip dead or fake dead target.
-					if (obj.isAlikeDead())
-					{
-						continue;
-					}
-					
-					// Check if target is auto attackable.
-					if (!obj.isAutoAttackable(this))
-					{
-						continue;
-					}
-					
-					// Check if target is within attack angle, which wraps around 360 degrees.
-					double angleDiff = Math.abs(calculateDirectionTo(obj) - headingAngle) % 360;
-					if (angleDiff > 180)
-					{
-						angleDiff = 360 - angleDiff;
-					}
-					
-					if (angleDiff > physicalAttackAngle)
-					{
-						continue;
-					}
-					
-					if (obj.isPet() && isPlayer() && (obj.asPet().getOwner() == asPlayer()))
-					{
-						continue;
-					}
-					
-					if (isAttackable() && obj.isPlayer() && _target.isAttackable())
-					{
-						continue;
-					}
-					
-					if (isAttackable() && obj.isAttackable() && !asAttackable().isChaos())
-					{
-						continue;
-					}
-					
-					// Launch a simple attack against the additional target.
-					hitted |= doAttackHitSimple(attack, obj, attackpercent, sAtk, false);
-					attackpercent /= 1.15;
-					if (--attackCountMax <= 0)
-					{
-						break;
-					}
+					continue;
+				}
+				
+				// Skip dead or fake dead target.
+				if (obj.isAlikeDead())
+				{
+					continue;
+				}
+				
+				// Check if target is auto attackable.
+				if (!obj.isAutoAttackable(this))
+				{
+					continue;
+				}
+				
+				// Fist reach counts from the edges of the attacker and of the target.
+				if (isFist && !LocationUtil.checkIfInRange(maxRadius, this, obj, false))
+				{
+					continue;
+				}
+				
+				// Check if target is within attack angle, which wraps around 360 degrees.
+				double angleDiff = Math.abs(calculateDirectionTo(obj) - headingAngle) % 360;
+				if (angleDiff > 180)
+				{
+					angleDiff = 360 - angleDiff;
+				}
+				
+				if (angleDiff > physicalAttackAngle)
+				{
+					continue;
+				}
+				
+				if (obj.isPet() && isPlayer() && (obj.asPet().getOwner() == asPlayer()))
+				{
+					continue;
+				}
+				
+				final boolean isAttackable = isAttackable();
+				if (isAttackable && obj.isPlayer() && target.isAttackable())
+				{
+					continue;
+				}
+				
+				if (isAttackable && obj.isAttackable() && !asAttackable().isChaos())
+				{
+					continue;
+				}
+				
+				// Launch a simple attack against the additional target.
+				hit = generateHit(obj, weapon, shotConsumed, false);
+				attack.addHit(hit);
+				shotConsumed = hit.isShotUsed();
+				
+				// Side targets flag the attacker as well.
+				final Player attackerPlayer = asPlayer();
+				if ((attackerPlayer != null) && !attackerPlayer.isInsideZone(ZoneId.PVP) && (attackerPlayer != obj) && (attackerPlayer.getSummon() != obj))
+				{
+					attackerPlayer.updatePvPStatus(obj);
+				}
+				
+				if (--attackCountMax <= 0)
+				{
+					break;
 				}
 			}
 		}
 		
-		// Return true if one hit isn't missed.
-		return hitted;
+		return attack;
 	}
 	
 	/**
-	 * Launch a simple attack.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Calculate if hit is missed or not</li>
-	 * <li>If hit isn't missed, calculate if shield defense is efficient</li>
-	 * <li>If hit isn't missed, calculate if hit is critical</li>
-	 * <li>If hit isn't missed, calculate physical damages</li>
-	 * <li>Create a new hit task with Medium priority</li>
-	 * <li>Add this hit to the Server-Client packet Attack</li>
-	 * </ul>
-	 * @param attack Server->Client packet Attack in which the hit will be added
-	 * @param target The Creature targeted
-	 * @param sAtk
-	 * @return True if the hit isn't missed
+	 * Calculates the result of an attack against a target.<br>
+	 * This method determines if the attack hits, calculates damage, and checks for critical strikes.<br>
+	 * It also handles special mechanics like soulshots and half-damage modifiers.
+	 * @param target The {@code Creature} being attacked.
+	 * @param weapon The {@code Weapon} used to perform the attack.
+	 * @param shotConsumedValue Whether the shot should be considered consumed.
+	 * @param halfDamage Whether the resulting damage should be halved.
+	 * @return A new {@code Hit} object containing all calculation results.
 	 */
-	private boolean doAttackHitSimple(Attack attack, Creature target, int sAtk)
+	private Hit generateHit(Creature target, Weapon weapon, boolean shotConsumedValue, boolean halfDamage)
 	{
-		return doAttackHitSimple(attack, target, 100, sAtk, true);
-	}
-	
-	private boolean doAttackHitSimple(Attack attack, Creature target, double attackpercent, int sAtk, boolean rechargeShots)
-	{
-		int damage1 = 0;
-		byte shld1 = 0;
-		boolean crit1 = false;
+		int damage = 0;
+		byte shld = 0;
+		boolean crit = false;
+		boolean shotConsumed = shotConsumedValue;
+		final boolean miss = Formulas.calcHitMiss(this, target);
+		if (!shotConsumed)
+		{
+			shotConsumed = !miss && isChargedShot(ShotType.SOULSHOTS);
+		}
 		
-		// Calculate if hit is missed or not.
-		final boolean miss1 = Formulas.calcHitMiss(this, target);
+		final int ssGrade = (shotConsumed && (weapon != null)) ? weapon.getCrystalTypePlus().getLevel() : 0;
 		
 		// Check if hit isn't missed.
-		if (!miss1)
+		if (!miss)
 		{
-			// Calculate if shield defense is efficient.
-			shld1 = Formulas.calcShldUse(this, target);
-			
-			// Calculate if hit is critical.
-			crit1 = Formulas.calcCrit(this, target);
-			
-			// Calculate physical damages
-			damage1 = (int) Formulas.calcPhysDam(this, target, null, shld1, crit1, attack.hasSoulshot());
-			if (attackpercent != 100)
+			crit = Formulas.calcCrit(this, target);
+			shld = Formulas.calcShldUse(this, target, null, true, crit);
+			damage = (int) Formulas.calcPhysDam(this, target, null, shld, crit, shotConsumed);
+			if (halfDamage)
 			{
-				damage1 = (int) ((damage1 * attackpercent) / 100);
+				damage /= 2;
 			}
 		}
 		
-		// Create a new hit task with Medium priority.
-		ThreadPool.schedule(new HitTask(this, target, damage1, crit1, miss1, shld1, attack.hasSoulshot(), rechargeShots), sAtk);
-		
-		// Add this hit to the Server-Client packet Attack.
-		attack.addHit(target, damage1, miss1, crit1, shld1);
-		
-		// Return true if hit isn't missed.
-		return !miss1;
+		return new Hit(target, damage, miss, crit, shld, shotConsumed, ssGrade);
 	}
 	
 	/**
-	 * Manage the casting task (casting and interrupt time, re-use delay...) and display the casting bar and animation on client.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Verify the possibility of the the cast : skill is a spell, caster isn't muted...</li>
-	 * <li>Get the list of all targets (ex : area effects) and define the Creature targeted (its stats will be used in calculation)</li>
-	 * <li>Calculate the casting time (base + modifier of MAtkSpd), interrupt time and re-use delay</li>
-	 * <li>Send a Server->Client packet MagicSkillUser (to display casting animation), a packet SetupGauge (to display casting bar) and a system message</li>
-	 * <li>Disable all skills during the casting time (create a task EnableAllSkills)</li>
-	 * <li>Disable the skill during the re-use delay (create a task EnableSkill)</li>
-	 * <li>Create a task MagicUseTask (that will call method onMagicUseTimer) to launch the Magic Skill at the end of the casting time</li>
-	 * </ul>
-	 * @param skill The Skill to use
+	 * Executes the casting logic for a specific skill.<br>
+	 * This method handles the internal processing required to trigger a {@code Skill}.
+	 * @param skill The {@code Skill} object to be cast.
 	 */
 	public void doCast(Skill skill)
 	{
-		beginCast(skill, false);
+		doCast(skill, null, false, false);
 	}
 	
-	public void doSimultaneousCast(Skill skill)
-	{
-		beginCast(skill, true);
-	}
-	
-	public void doCast(Skill skill, Creature target, List<WorldObject> targets)
-	{
-		if (!checkDoCastConditions(skill))
-		{
-			setCastingNow(false);
-			return;
-		}
-		
-		// Override casting type
-		if (skill.isSimultaneousCast())
-		{
-			doSimultaneousCast(skill, target, targets);
-			return;
-		}
-		
-		stopEffectsOnAction();
-		
-		// Recharge AutoSoulShot
-		// this method should not used with Playable
-		beginCast(skill, false, target, targets);
-	}
-	
-	public void doSimultaneousCast(Skill skill, Creature target, List<WorldObject> targets)
-	{
-		if (!checkDoCastConditions(skill))
-		{
-			setCastingSimultaneouslyNow(false);
-			return;
-		}
-		
-		stopEffectsOnAction();
-		
-		beginCast(skill, true, target, targets);
-	}
-	
-	private void beginCast(Skill skill, boolean isSimultaneous)
+	/**
+	 * Executes the casting of a specific skill.<br>
+	 * This method checks if the actor is allowed to cast based on movement and status.<br>
+	 * It determines the correct casting type and attempts to initiate the action.
+	 * @param skill The {@code Skill} to be cast.
+	 * @param item The {@code Item} required for the skill, if any.
+	 * @param ctrlPressed Whether the {@code Ctrl} key is currently held down.
+	 * @param shiftPressed Whether the {@code Shift} key is currently held down.
+	 */
+	public synchronized void doCast(Skill skill, Item item, boolean ctrlPressed, boolean shiftPressed)
 	{
 		// Attackables cannot cast while moving.
 		if (isAttackable() && isMoving())
@@ -1629,565 +1617,26 @@ public abstract class Creature extends WorldObject
 			return;
 		}
 		
-		if (!checkDoCastConditions(skill))
+		// Get proper casting type.
+		SkillCastingType castingType = SkillCastingType.NORMAL;
+		if (skill.canDoubleCast() && isCastingNow(castingType))
 		{
-			if (isSimultaneous)
-			{
-				setCastingSimultaneouslyNow(false);
-			}
-			else
-			{
-				setCastingNow(false);
-			}
-			
-			if (isPlayer())
-			{
-				getAI().setIntentionActive();
-			}
-			return;
+			castingType = SkillCastingType.NORMAL_SECOND;
 		}
 		
-		// Override casting type
-		boolean simultaneously = isSimultaneous;
-		if (skill.isSimultaneousCast() && !simultaneously)
+		// Try casting the skill.
+		final SkillCaster skillCaster = SkillCaster.castSkill(this, _target, skill, item, castingType, ctrlPressed, shiftPressed);
+		if ((skillCaster == null) && isPlayer())
 		{
-			simultaneously = true;
-		}
-		
-		stopEffectsOnAction();
-		
-		// Set the target of the skill in function of Skill Type and Target Type.
-		Creature target = null;
-		
-		// Get all possible targets of the skill in a table in function of the skill target type.
-		final List<WorldObject> targets = skill.getTargetList(this);
-		boolean doit = false;
-		
-		// AURA skills should always be using caster as target.
-		switch (skill.getTargetType())
-		{
-			case AREA_SUMMON: // We need it to correct facing
-			{
-				target = isPlayer() ? asPlayer().getSummon() : null;
-				break;
-			}
-			case AURA:
-			case AURA_CORPSE_MOB:
-			case FRONT_AURA:
-			case BEHIND_AURA:
-			case GROUND:
-			case AURA_FRIENDLY:
-			{
-				target = this;
-				break;
-			}
-			case SELF:
-			case PET:
-			case SERVITOR:
-			case SUMMON:
-			case OWNER_PET:
-			case PARTY:
-			case CLAN:
-			case PARTY_CLAN:
-			case COMMAND_CHANNEL:
-			{
-				doit = true;
-				// Fallthrough.
-			}
-			default:
-			{
-				if (targets.isEmpty())
-				{
-					if (simultaneously)
-					{
-						setCastingSimultaneouslyNow(false);
-					}
-					else
-					{
-						setCastingNow(false);
-					}
-					
-					// Send a Server->Client packet ActionFailed to the Player.
-					if (isPlayer())
-					{
-						sendPacket(ActionFailed.STATIC_PACKET);
-						getAI().setIntentionActive();
-					}
-					return;
-				}
-				
-				if ((skill.isContinuous() && !skill.isDebuff()) || skill.hasEffectType(EffectType.CPHEAL, EffectType.HEAL))
-				{
-					doit = true;
-				}
-				
-				if (doit)
-				{
-					target = targets.get(0).asCreature();
-				}
-				else
-				{
-					target = _target != null ? _target.asCreature() : null;
-				}
-			}
-		}
-		
-		beginCast(skill, simultaneously, target, targets);
-	}
-	
-	private void beginCast(Skill skill, boolean simultaneously, Creature target, List<WorldObject> targets)
-	{
-		if (target == null)
-		{
-			if (simultaneously)
-			{
-				setCastingSimultaneouslyNow(false);
-			}
-			else
-			{
-				setCastingNow(false);
-			}
-			
-			if (isPlayer())
-			{
-				sendPacket(ActionFailed.STATIC_PACKET);
-				getAI().setIntentionActive();
-			}
-			return;
-		}
-		
-		if (EventDispatcher.getInstance().hasListener(EventType.ON_CREATURE_SKILL_USE, this))
-		{
-			if (_onCreatureSkillUse == null)
-			{
-				_onCreatureSkillUse = new OnCreatureSkillUse();
-			}
-			
-			_onCreatureSkillUse.setCaster(this);
-			_onCreatureSkillUse.setSkill(skill);
-			_onCreatureSkillUse.setSimultaneously(simultaneously);
-			_onCreatureSkillUse.setTarget(target);
-			_onCreatureSkillUse.setTargets(targets);
-			final TerminateReturn term = EventDispatcher.getInstance().notifyEvent(_onCreatureSkillUse, this, TerminateReturn.class);
-			if ((term != null) && term.terminate())
-			{
-				if (simultaneously)
-				{
-					setCastingSimultaneouslyNow(false);
-				}
-				else
-				{
-					setCastingNow(false);
-				}
-				
-				if (isPlayer())
-				{
-					sendPacket(ActionFailed.STATIC_PACKET);
-					getAI().setIntentionActive();
-				}
-				return;
-			}
-		}
-		
-		// TODO: Unhardcode using event listeners!
-		if (skill.hasEffectType(EffectType.RESURRECTION) && (isResurrectionBlocked() || target.isResurrectionBlocked()))
-		{
-			sendPacket(SystemMessageId.REJECT_RESURRECTION); // Reject resurrection
-			target.sendPacket(SystemMessageId.REJECT_RESURRECTION); // Reject resurrection
-			if (simultaneously)
-			{
-				setCastingSimultaneouslyNow(false);
-			}
-			else
-			{
-				setCastingNow(false);
-			}
-			
-			if (isPlayer())
-			{
-				getAI().setIntentionActive();
-				sendPacket(ActionFailed.STATIC_PACKET);
-			}
-			return;
-		}
-		
-		// Get the Base Casting Time of the Skills.
-		int skillTime = skill.getHitTime() + skill.getCoolTime();
-		if (!skill.isChanneling() || (skill.getChannelingSkillId() == 0))
-		{
-			// Calculate the Casting Time of the "Non-Static" Skills (with caster PAtk/MAtkSpd).
-			if (!skill.isStatic())
-			{
-				skillTime = Formulas.calcAtkSpd(this, skill, skillTime);
-			}
-			
-			// Calculate the Casting Time of Magic Skills (reduced in 40% if using SPS/BSPS).
-			if (skill.isMagic() && (isChargedShot(ShotType.SPIRITSHOTS) || isChargedShot(ShotType.BLESSED_SPIRITSHOTS)))
-			{
-				skillTime = (int) (0.7 * skillTime);
-			}
-		}
-		
-		// Avoid broken Casting Animation.
-		// Client can't handle less than 550ms Casting Animation in Magic Skills with more than 550ms base.
-		if (skill.isMagic() && ((skill.getHitTime() + skill.getCoolTime()) > 550) && (skillTime < 550))
-		{
-			skillTime = 550;
-		}
-		// Client can't handle less than 500ms Casting Animation in Physical Skills with 500ms base or more.
-		else if (!skill.isStatic() && ((skill.getHitTime() + skill.getCoolTime()) >= 500) && (skillTime < 500))
-		{
-			skillTime = 500;
-		}
-		
-		// Queue herbs and potions.
-		if (_isCastingSimultaneouslyNow && simultaneously)
-		{
-			ThreadPool.schedule(() -> beginCast(skill, simultaneously, target, targets), 100);
-			return;
-		}
-		
-		// Set the _castInterruptTime and casting status (Player already has this true).
-		if (simultaneously)
-		{
-			setCastingSimultaneouslyNow(true);
-		}
-		else
-		{
-			setCastingNow(true);
-		}
-		
-		if (!simultaneously)
-		{
-			_castInterruptTime = -2 + GameTimeTaskManager.getInstance().getGameTicks() + (skillTime / GameTimeTaskManager.MILLIS_IN_TICK);
-			setLastSkillCast(skill);
-		}
-		else
-		{
-			setLastSimultaneousSkillCast(skill);
-		}
-		
-		// Calculate the Reuse Time of the Skill.
-		int reuseDelay;
-		if (skill.isStaticReuse() || skill.isStatic())
-		{
-			reuseDelay = skill.getReuseDelay();
-		}
-		else if (skill.isMagic())
-		{
-			reuseDelay = (int) (skill.getReuseDelay() * calcStat(Stat.MAGIC_REUSE_RATE, 1, null, null));
-			reuseDelay *= 333f / getMAtkSpd(); // Interlude adjustment.
-		}
-		else if (skill.isPhysical())
-		{
-			reuseDelay = (int) (skill.getReuseDelay() * calcStat(Stat.P_REUSE, 1, null, null));
-			reuseDelay *= 333f / getPAtkSpd(); // Interlude adjustment.
-		}
-		else
-		{
-			reuseDelay = (int) (skill.getReuseDelay() * calcStat(Stat.DANCE_REUSE, 1, null, null));
-			reuseDelay *= 333f / getPAtkSpd(); // Interlude adjustment.
-		}
-		
-		if (isPlayable())
-		{
-			reuseDelay = (int) (reuseDelay * ClassBalanceConfig.SKILL_REUSE_MULTIPLIERS[asPlayer().getPlayerClass().getId()]);
-		}
-		
-		// Check if this skill consume mp on start casting.
-		final int initmpcons = _stat.getMpInitialConsume(skill);
-		if (initmpcons > 0)
-		{
-			_status.reduceMp(initmpcons);
-			final StatusUpdate su = new StatusUpdate(this);
-			su.addAttribute(StatusUpdate.CUR_MP, (int) _status.getCurrentMp());
-			sendPacket(su);
-		}
-		
-		// Disable the skill during the re-use delay and create a task EnableSkill with Medium priority to enable it at the end of the re-use delay.
-		if (reuseDelay > 10)
-		{
-			if (Formulas.calcSkillMastery(this, skill))
-			{
-				reuseDelay = 100;
-				if (isPlayable())
-				{
-					sendPacket(SystemMessageId.A_SKILL_IS_READY_TO_BE_USED_AGAIN);
-				}
-			}
-			
-			if (reuseDelay > 1000)
-			{
-				addTimeStamp(skill, reuseDelay);
-			}
-			else
-			{
-				disableSkill(skill, reuseDelay);
-			}
-		}
-		
-		// Make sure that char is facing selected target.
-		if (target != this)
-		{
-			setHeading(LocationUtil.calculateHeadingFrom(this, target));
-		}
-		
-		if (isPlayable())
-		{
-			if ((skill.getItemConsumeId() > 0) && !destroyItemByItemId(null, skill.getItemConsumeId(), skill.getItemConsumeCount(), null, true))
-			{
-				sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
-				abortCast();
-				return;
-			}
-		}
-		
-		if (!skill.isToggle())
-		{
-			// Send a Server->Client packet MagicSkillUser with target, displayId, level, skillTime, reuseDelay.
-			// to the Creature AND to all Player in the _KnownPlayers of the Creature.
-			broadcastSkillPacket(new MagicSkillUse(this, target, skill.getDisplayId(), skill.getDisplayLevel(), skillTime, reuseDelay), target);
-			// Ground skills hit a point instead of the caster, and channel ticks send their own launch packet.
-			if ((skill.getTargetType() != TargetType.GROUND) && (!skill.isChanneling() || (skill.getChannelingSkillId() == 0)))
-			{
-				broadcastSkillPacket(new MagicSkillLaunched(this, skill.getDisplayId(), skill.getDisplayLevel(), targets), targets);
-			}
-		}
-		
-		// Send a system message to the player.
-		if (isPlayer() && !skill.isAbnormalInstant())
-		{
-			SystemMessage sm = null;
-			switch (skill.getId())
-			{
-				case 1312: // Fishing
-				{
-					// Done in Player.startFishing()
-					break;
-				}
-				case 2046: // Wolf Collar
-				{
-					sm = new SystemMessage(SystemMessageId.SUMMONING_YOUR_PET);
-					break;
-				}
-				default:
-				{
-					sm = new SystemMessage(SystemMessageId.USE_S1);
-					sm.addSkillName(skill);
-					break;
-				}
-			}
-			
-			if (sm != null)
-			{
-				sendPacket(sm);
-			}
-		}
-		
-		if (skill.hasEffects(EffectScope.START))
-		{
-			skill.applyEffectScope(EffectScope.START, new BuffInfo(this, target, skill), true, false);
-		}
-		
-		final MagicUseTask mut = new MagicUseTask(this, targets, skill, skillTime, simultaneously);
-		
-		// launch the magic in skillTime milliseconds
-		if (skillTime > 0)
-		{
-			// Send a Server->Client packet SetupGauge with the color of the gauge and the casting time.
-			if (isPlayer() && !simultaneously)
-			{
-				sendPacket(new SetupGauge(getObjectId(), SetupGauge.BLUE, skillTime));
-			}
-			
-			if (skill.isChanneling() && (skill.getChannelingSkillId() > 0))
-			{
-				getSkillChannelizer().startChanneling(skill);
-			}
-			
-			if (simultaneously)
-			{
-				final Future<?> future = _skillCast2;
-				if (future != null)
-				{
-					future.cancel(true);
-					_skillCast2 = null;
-				}
-				
-				// Create a task MagicUseTask to launch the MagicSkill at the end of the casting time (skillTime).
-				// For client animation reasons (party buffs especially) 400 ms before!
-				_skillCast2 = ThreadPool.schedule(mut, Math.max(0, skillTime - 400));
-			}
-			else
-			{
-				final Future<?> future = _skillCast;
-				if (future != null)
-				{
-					future.cancel(true);
-					_skillCast = null;
-				}
-				
-				// Create a task MagicUseTask to launch the MagicSkill at the end of the casting time (skillTime).
-				// For client animation reasons (party buffs especially) 400 ms before!
-				_skillCast = ThreadPool.schedule(mut, Math.max(0, skillTime - 400));
-			}
-		}
-		else
-		{
-			mut.setSkillTime(0);
-			onMagicLaunchedTimer(mut);
+			// Skill casting failed, notify player.
+			sendPacket(ActionFailed.STATIC_PACKET);
+			getAI().setIntentionActive();
 		}
 	}
 	
 	/**
-	 * Check if casting of skill is possible
-	 * @param skill
-	 * @return True if casting is possible
-	 */
-	public boolean checkDoCastConditions(Skill skill)
-	{
-		if ((skill == null) || isSkillDisabled(skill))
-		{
-			// Send a Server->Client packet ActionFailed to the Player.
-			sendPacket(ActionFailed.STATIC_PACKET);
-			return false;
-		}
-		
-		// Check if the caster has enough MP.
-		if (_status.getCurrentMp() < (_stat.getMpConsume(skill) + _stat.getMpInitialConsume(skill)))
-		{
-			// Send a System Message to the caster.
-			sendPacket(SystemMessageId.NOT_ENOUGH_MP);
-			
-			// Send a Server->Client packet ActionFailed to the Player.
-			sendPacket(ActionFailed.STATIC_PACKET);
-			return false;
-		}
-		
-		// Check if the caster has enough HP.
-		if (_status.getCurrentHp() <= skill.getHpConsume())
-		{
-			// Send a System Message to the caster.
-			sendPacket(SystemMessageId.NOT_ENOUGH_HP);
-			
-			// Send a Server->Client packet ActionFailed to the Player.
-			sendPacket(ActionFailed.STATIC_PACKET);
-			return false;
-		}
-		
-		// Skill mute checks.
-		if (!skill.isStatic())
-		{
-			// Check if the skill is a magic spell and if the Creature is not muted.
-			if (skill.isMagic())
-			{
-				if (isMuted())
-				{
-					// Send a Server->Client packet ActionFailed to the Player.
-					sendPacket(ActionFailed.STATIC_PACKET);
-					return false;
-				}
-			}
-			else
-			{
-				// Check if the skill is physical and if the Creature is not physical_muted.
-				if (isPhysicalMuted())
-				{
-					// Send a Server->Client packet ActionFailed to the Player.
-					sendPacket(ActionFailed.STATIC_PACKET);
-					return false;
-				}
-			}
-		}
-		
-		// prevent casting signets to peace zone
-		if (skill.isChanneling() && (skill.getChannelingSkillId() > 0) && !isInInstance())
-		{
-			final ZoneRegion zoneRegion = ZoneManager.getInstance().getRegion(this);
-			boolean canCast = true;
-			if ((skill.getTargetType() == TargetType.GROUND) && isPlayer())
-			{
-				final Location wp = asPlayer().getCurrentSkillWorldPosition();
-				if (!zoneRegion.checkEffectRangeInsidePeaceZone(skill, wp.getX(), wp.getY(), wp.getZ()))
-				{
-					canCast = false;
-				}
-			}
-			else if (!zoneRegion.checkEffectRangeInsidePeaceZone(skill, getX(), getY(), getZ()))
-			{
-				canCast = false;
-			}
-			
-			if (!canCast)
-			{
-				final SystemMessage sm = new SystemMessage(SystemMessageId.S1_CANNOT_BE_USED_DUE_TO_UNSUITABLE_TERMS);
-				sm.addSkillName(skill);
-				sendPacket(sm);
-				return false;
-			}
-		}
-		
-		// Check if the caster's weapon is limited to use only its own skills.
-		if (getActiveWeaponItem() != null)
-		{
-			final Weapon wep = getActiveWeaponItem();
-			if (wep.useWeaponSkillsOnly() && !isGM() && wep.hasSkills())
-			{
-				boolean found = false;
-				for (SkillHolder sh : wep.getSkills())
-				{
-					if (sh.getSkillId() == skill.getId())
-					{
-						found = true;
-					}
-				}
-				
-				if (!found)
-				{
-					if (asPlayer() != null)
-					{
-						sendMessage("That weapon cannot use any other skill except the weapon's skill.");
-					}
-					
-					return false;
-				}
-			}
-		}
-		
-		// Check if the spell consumes an Item.
-		// TODO: combine check and consume
-		if ((skill.getItemConsumeId() > 0) && (getInventory() != null))
-		{
-			// Get the Item consumed by the spell.
-			final Item requiredItems = getInventory().getItemByItemId(skill.getItemConsumeId());
-			
-			// Check if the caster owns enough consumed Item to cast.
-			if ((requiredItems == null) || (requiredItems.getCount() < skill.getItemConsumeCount()))
-			{
-				// Checked: when a summon skill failed, server show required consume item count.
-				if (skill.hasEffectType(EffectType.SUMMON))
-				{
-					final SystemMessage sm = new SystemMessage(SystemMessageId.SUMMONING_A_SERVITOR_COSTS_S2_S1);
-					sm.addItemName(skill.getItemConsumeId());
-					sm.addInt(skill.getItemConsumeCount());
-					sendPacket(sm);
-				}
-				else
-				{
-					// Send a System Message to the caster.
-					sendMessage("There are not enough necessary items to use the skill.");
-				}
-				
-				return false;
-			}
-		}
-		
-		return true;
-	}
-	
-	/**
-	 * Gets the item reuse time stamps map.
-	 * @return the item reuse time stamps map
+	 * Retrieves the timestamps for items that have been reused.
+	 * @return a {@code Map} where the key is the item ID and the value is its {@code TimeStamp}.
 	 */
 	public Map<Integer, TimeStamp> getItemReuseTimeStamps()
 	{
@@ -2195,9 +1644,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Adds a item reuse time stamp.
-	 * @param item the item
-	 * @param reuse the reuse
+	 * Adds an {@code Item} to the list of items with a specific timestamp.<br>
+	 * This method helps track when an item was added or updated.
+	 * @param item The {@code Item} object to be added.
+	 * @param reuse The value used to determine if the timestamp should be reused.
 	 */
 	public void addTimeStampItem(Item item, long reuse)
 	{
@@ -2205,11 +1655,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Adds a item reuse time stamp.<br>
-	 * Used for restoring purposes.
-	 * @param item the item
-	 * @param reuse the reuse
-	 * @param systime the system time
+	 * Adds a new {@code TimeStamp} entry for an item to the internal tracking map.<br>
+	 * This method uses the unique object ID of the {@code Item} as the key.
+	 * @param item The {@code Item} instance to track.
+	 * @param reuse The time value used for calculating reuse.
+	 * @param systime The current system time to record.
 	 */
 	public void addTimeStampItem(Item item, long reuse, long systime)
 	{
@@ -2217,9 +1667,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Gets the item remaining reuse time for a given item object ID.
-	 * @param itemObjId the item object ID
-	 * @return if the item has a reuse time stamp, the remaining time, otherwise -1
+	 * Calculates the remaining time until an item can be reused.<br>
+	 * This method checks the internal timestamp for a specific object.<br>
+	 * It returns the remaining duration in milliseconds.
+	 * @param itemObjId The unique identifier of the item object.
+	 * @return The remaining reuse time in milliseconds, or -1 if no reuse stamp exists.
 	 */
 	public long getItemRemainingReuseTime(int itemObjId)
 	{
@@ -2228,9 +1680,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Gets the item remaining reuse time for a given shared reuse item group.
-	 * @param group the shared reuse item group
-	 * @return if the shared reuse item group has a reuse time stamp, the remaining time, otherwise -1
+	 * Retrieves the remaining delay for a specific reuse group.<br>
+	 * It checks all active timestamps to find the one matching the provided {@code group}.<br>
+	 * If no valid timestamp is found, it returns -1.
+	 * @param group The unique identifier of the reuse group to check.
+	 * @return The number of milliseconds remaining until the action can be reused, or -1 if not applicable.
 	 */
 	public long getReuseDelayOnGroup(int group)
 	{
@@ -2254,18 +1708,29 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Gets the skill reuse time stamps map.
-	 * @return the skill reuse time stamps map
+	 * Clears all stored item reuse timestamps.<br>
+	 * This resets the cooldown tracking for item use.
 	 */
-	public Map<Integer, TimeStamp> getSkillReuseTimeStamps()
+	public void resetTimeStampsItems()
+	{
+		_reuseTimeStampsItems.clear();
+	}
+	
+	/**
+	 * Retrieves the timestamps for skill reuses.<br>
+	 * This method returns a map where the key is the skill ID and the value is the {@code TimeStamp}.
+	 * @return A {@code Map} containing skill IDs and their corresponding reuse timestamps.
+	 */
+	public Map<Long, TimeStamp> getSkillReuseTimeStamps()
 	{
 		return _reuseTimeStampsSkills;
 	}
 	
 	/**
-	 * Adds the skill reuse time stamp.
-	 * @param skill the skill
-	 * @param reuse the delay
+	 * Adds a timestamp to a specific {@code Skill}.<br>
+	 * This method helps track when a skill was last used.
+	 * @param skill The {@code Skill} object to update.
+	 * @param reuse The amount of time the skill must wait before being reused.
 	 */
 	public void addTimeStamp(Skill skill, long reuse)
 	{
@@ -2273,11 +1738,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Adds the skill reuse time stamp.<br>
-	 * Used for restoring purposes.
-	 * @param skill the skill
-	 * @param reuse the reuse
-	 * @param systime the system time
+	 * Adds a timestamp for a specific skill to the reuse tracking map.<br>
+	 * This method records when a skill can be used again based on the provided time values.
+	 * @param skill The {@code Skill} object to be updated.
+	 * @param reuse The cooldown or reuse duration for the skill.
+	 * @param systime The current system time to use as a reference point.
 	 */
 	public void addTimeStamp(Skill skill, long reuse, long systime)
 	{
@@ -2285,8 +1750,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Removes a skill reuse time stamp.
-	 * @param skill the skill to remove
+	 * Removes a skill from the reuse time stamp tracking map.<br>
+	 * This method uses the hash code of the {@code Skill} to identify it.
+	 * @param skill The {@code Skill} object to be removed.
 	 */
 	public void removeTimeStamp(Skill skill)
 	{
@@ -2294,7 +1760,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Removes all skill reuse time stamps.
+	 * Clears all stored skill reuse timestamps.<br>
+	 * This resets the cooldown tracking for skills.
 	 */
 	public void resetTimeStamps()
 	{
@@ -2302,49 +1769,55 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Gets the skill remaining reuse time for a given skill hash code.
-	 * @param hashCode the skill hash code
-	 * @return if the skill has a reuse time stamp, the remaining time, otherwise -1
+	 * Retrieves the remaining time until a skill can be reused.<br>
+	 * It uses the provided {@code hashCode} to look up the specific skill.<br>
+	 * Returns -1 if no reuse time is recorded.
+	 * @param hashCode The unique identifier for the skill.
+	 * @return The remaining time in milliseconds, or -1 if not found.
 	 */
-	public long getSkillRemainingReuseTime(int hashCode)
+	public long getSkillRemainingReuseTime(long hashCode)
 	{
 		final TimeStamp reuseStamp = _reuseTimeStampsSkills.get(hashCode);
 		return reuseStamp != null ? reuseStamp.getRemaining() : -1;
 	}
 	
 	/**
-	 * Verifies if the skill is under reuse time.
-	 * @param hashCode the skill hash code
-	 * @return {@code true} if the skill is under reuse time, {@code false} otherwise
+	 * Checks if a skill is currently on cooldown.<br>
+	 * It verifies if the skill's reuse time has not passed yet.
+	 * @param hashCode The unique identifier for the skill.
+	 * @return {@code true} if the skill is still on cooldown, {@code false} otherwise.
 	 */
-	public boolean hasSkillReuse(int hashCode)
+	public boolean hasSkillReuse(long hashCode)
 	{
 		final TimeStamp reuseStamp = _reuseTimeStampsSkills.get(hashCode);
 		return (reuseStamp != null) && reuseStamp.hasNotPassed();
 	}
 	
 	/**
-	 * Gets the skill reuse time stamp.
-	 * @param hashCode the skill hash code
-	 * @return if the skill has a reuse time stamp, the skill reuse time stamp, otherwise {@code null}
+	 * Retrieves the last time a specific skill was used.<br>
+	 * This method uses the provided hash code to look up the timestamp.
+	 * @param hashCode The unique identifier for the skill.
+	 * @return The {@code TimeStamp} of the last usage, or {@code null} if not found.
 	 */
-	public TimeStamp getSkillReuseTimeStamp(int hashCode)
+	public TimeStamp getSkillReuseTimeStamp(long hashCode)
 	{
 		return _reuseTimeStampsSkills.get(hashCode);
 	}
 	
 	/**
-	 * Gets the disabled skills map.
-	 * @return the disabled skills map
+	 * Retrieves the list of skills that are currently disabled.
+	 * @return a {@code Map<Long, Long>} containing the IDs and counts of disabled skills.
 	 */
-	public Map<Integer, Long> getDisabledSkills()
+	public Map<Long, Long> getDisabledSkills()
 	{
 		return _disabledSkills;
 	}
 	
 	/**
-	 * Enables a skill.
-	 * @param skill the skill to enable
+	 * Enables a specific skill for the actor.<br>
+	 * This method removes the skill from the {@code _disabledSkills} set.<br>
+	 * If the provided {@code Skill} is {@code null}, the method returns immediately.
+	 * @param skill The {@code Skill} object to enable.
 	 */
 	public void enableSkill(Skill skill)
 	{
@@ -2357,10 +1830,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Disables a skill for a given time.<br>
-	 * If delay is lesser or equal than zero, skill will be disabled "forever".
-	 * @param skill the skill to disable
-	 * @param delay delay in milliseconds
+	 * Disables a specific skill for the actor.<br>
+	 * The skill will remain disabled until the specified time passes.<br>
+	 * If {@code delay} is less than or equal to 0, the skill is disabled permanently.
+	 * @param skill The {@code Skill} object to be disabled.
+	 * @param delay The amount of time in milliseconds before the skill becomes available again.
 	 */
 	public void disableSkill(Skill skill, long delay)
 	{
@@ -2373,7 +1847,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Removes all the disabled skills.
+	 * Clears all skills that are currently disabled.<br>
+	 * This method resets the {@code _disabledSkills} collection to an empty state.
 	 */
 	public void resetDisabledSkills()
 	{
@@ -2381,9 +1856,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Verifies if the skill is disabled.
-	 * @param skill the skill
-	 * @return {@code true} if the skill is disabled, {@code false} otherwise
+	 * Checks if a specific skill is currently disabled for the actor.<br>
+	 * This method evaluates global flags, active effects, and cooldown timers.
+	 * @param skill The {@code Skill} object to check.
+	 * @return {@code true} if the skill cannot be used, {@code false} otherwise.
 	 */
 	public boolean isSkillDisabled(Skill skill)
 	{
@@ -2397,7 +1873,7 @@ public abstract class Creature extends WorldObject
 			return true;
 		}
 		
-		final int hashCode = skill.getReuseHashCode();
+		final long hashCode = skill.getReuseHashCode();
 		if (hasSkillReuse(hashCode))
 		{
 			return true;
@@ -2424,7 +1900,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Disables all skills.
+	 * Sets the {@code _allSkillsDisabled} flag to {@code true}.<br>
+	 * This prevents the actor from using any skills.
 	 */
 	public void disableAllSkills()
 	{
@@ -2432,7 +1909,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Enables all skills, except those under reuse time or previously disabled.
+	 * Enables all skills for the actor.<br>
+	 * This method sets the {@code _allSkillsDisabled} flag to {@code false}.
 	 */
 	public void enableAllSkills()
 	{
@@ -2440,19 +1918,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Kill the Creature.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Set target to null and cancel Attack or Cast</li>
-	 * <li>Stop movement</li>
-	 * <li>Stop HP/MP/CP Regeneration task</li>
-	 * <li>Stop all active skills effects in progress on the Creature</li>
-	 * <li>Send the Server->Client packet StatusUpdate with current HP and MP to all other Player to inform</li>
-	 * <li>Notify Creature AI</li>
-	 * </ul>
-	 * @param killer The Creature who killed it
-	 * @return false if the player is already dead.
+	 * Processes the death of this {@code Creature}.<br>
+	 * It sets the health to {@code 0} and marks the entity as dead.<br>
+	 * This method also handles rewards, stops active actions, and notifies relevant systems.
+	 * @param killer The {@code Creature} that caused the death.
+	 * @return {@code true} if the creature was successfully killed, or {@code false} if it was already dead.
 	 */
 	public boolean doDie(Creature killer)
 	{
@@ -2535,7 +2005,9 @@ public abstract class Creature extends WorldObject
 						}
 						
 						// Don't call npcs who are already doing some action (e.g. attacking, casting).
-						if ((called.getAI().getIntention() != Intention.IDLE) && (called.getAI().getIntention() != Intention.ACTIVE))
+						final CreatureAI ai = called.getAI();
+						final Intention intention = ai.getIntention();
+						if ((intention != Intention.IDLE) && (intention != Intention.ACTIVE))
 						{
 							return;
 						}
@@ -2547,7 +2019,7 @@ public abstract class Creature extends WorldObject
 						}
 						
 						// By default, when a faction member calls for help, attack the caller's attacker.
-						called.getAI().notifyActionAggression(killer, 1);
+						ai.notifyActionAggression(killer, 1);
 						
 						if (EventDispatcher.getInstance().hasListener(EventType.ON_ATTACKABLE_FACTION_CALL, called))
 						{
@@ -2585,8 +2057,9 @@ public abstract class Creature extends WorldObject
 		{
 			if (BossAnnouncementsConfig.GRANDBOSS_DEFEAT_ANNOUNCEMENTS && (!isInInstance() || BossAnnouncementsConfig.GRANDBOSS_INSTANCE_ANNOUNCEMENTS) && !isMinion() && !isRaidMinion())
 			{
-				final String name = NpcData.getInstance().getTemplate(getId()).getName();
-				if ((name != null) && !BossAnnouncementsConfig.RAIDBOSSES_EXCLUDED_FROM_DEFEAT_ANNOUNCEMENTS.contains(getId()))
+				final int id = getId();
+				final String name = NpcData.getInstance().getTemplate(id).getName();
+				if ((name != null) && !BossAnnouncementsConfig.RAIDBOSSES_EXCLUDED_FROM_DEFEAT_ANNOUNCEMENTS.contains(id))
 				{
 					World.broadcastToAllOnlinePlayers(name + " has been defeated!");
 					World.broadcastToAllOnlinePlayersOnScreen(name + " has been defeated!");
@@ -2595,8 +2068,9 @@ public abstract class Creature extends WorldObject
 		}
 		else if (isRaid() && BossAnnouncementsConfig.RAIDBOSS_DEFEAT_ANNOUNCEMENTS && (!isInInstance() || BossAnnouncementsConfig.RAIDBOSS_INSTANCE_ANNOUNCEMENTS) && !isMinion() && !isRaidMinion())
 		{
-			final String name = NpcData.getInstance().getTemplate(getId()).getName();
-			if ((name != null) && !BossAnnouncementsConfig.RAIDBOSSES_EXCLUDED_FROM_DEFEAT_ANNOUNCEMENTS.contains(getId()))
+			final int id = getId();
+			final String name = NpcData.getInstance().getTemplate(id).getName();
+			if ((name != null) && !BossAnnouncementsConfig.RAIDBOSSES_EXCLUDED_FROM_DEFEAT_ANNOUNCEMENTS.contains(id))
 			{
 				World.broadcastToAllOnlinePlayers(name + " has been defeated!");
 				World.broadcastToAllOnlinePlayersOnScreen(name + " has been defeated!");
@@ -2606,29 +2080,40 @@ public abstract class Creature extends WorldObject
 		return true;
 	}
 	
+	/**
+	 * Reduces the current activity of the entity.<br>
+	 * This method clears active targets and resets the AI intention to idle if applicable.<br>
+	 * It then calls the parent class implementation.
+	 * @return {@code true} if the decay was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean decayMe()
 	{
 		if (hasAI())
 		{
+			final CreatureAI ai = getAI();
 			if (isAttackable())
 			{
 				getAttackByList().clear();
 				asAttackable().clearAggroList();
-				getAI().setIntentionIdle();
+				ai.setIntentionIdle();
 			}
 			
-			getAI().stopAITask();
+			ai.stopAITask();
 		}
 		
 		// Enable AI.
 		_disabledAI = false;
 		
-		_onCreatureSkillUse = null;
-		
 		return super.decayMe();
 	}
 	
+	/**
+	 * Removes this entity from the game world.<br>
+	 * Stops all active AI tasks and effects.<br>
+	 * Clears summoner references and seen creatures.
+	 * @return {@code true} if the removal was successful.
+	 */
 	public boolean deleteMe()
 	{
 		if (hasAI())
@@ -2655,61 +2140,76 @@ public abstract class Creature extends WorldObject
 		return true;
 	}
 	
-	public void detachAI()
-	{
-		if (isWalker())
-		{
-			return;
-		}
-		
-		setAI(null);
-	}
-	
+	/**
+	 * Calculates and distributes rewards for defeating a specific creature.<br>
+	 * This method handles the logic for loot and experience gains.
+	 * @param killer The {@code Creature} that defeated the target.
+	 */
 	protected void calculateRewards(Creature killer)
 	{
 	}
 	
-	/** Sets HP, MP and CP and revives the Creature. */
+	/**
+	 * Resurrects the entity if it is currently dead.<br>
+	 * This method resets the death status and restores health, mana, or CP based on configuration values.<br>
+	 * It also broadcasts a {@code Revive} packet to other players.<br>
+	 * If the entity is currently teleporting, the revive process is marked as pending.
+	 */
 	public void doRevive()
 	{
-		if (!_isDead)
+		synchronized (this)
 		{
-			return;
-		}
-		
-		if (!_isTeleporting)
-		{
+			if (!_isDead)
+			{
+				return;
+			}
+			
+			if (_isTeleporting)
+			{
+				setIsPendingRevive(true);
+				return;
+			}
+			
 			setIsPendingRevive(false);
 			setDead(false);
-			
-			if ((PlayerConfig.RESPAWN_RESTORE_CP > 0) && (_status.getCurrentCp() < (_stat.getMaxCp() * PlayerConfig.RESPAWN_RESTORE_CP)))
-			{
-				_status.setCurrentCp(_stat.getMaxCp() * PlayerConfig.RESPAWN_RESTORE_CP);
-			}
-			
-			if ((PlayerConfig.RESPAWN_RESTORE_HP > 0) && (_status.getCurrentHp() < (_stat.getMaxHp() * PlayerConfig.RESPAWN_RESTORE_HP)))
-			{
-				_status.setCurrentHp(_stat.getMaxHp() * PlayerConfig.RESPAWN_RESTORE_HP);
-			}
-			
-			if ((PlayerConfig.RESPAWN_RESTORE_MP > 0) && (_status.getCurrentMp() < (_stat.getMaxMp() * PlayerConfig.RESPAWN_RESTORE_MP)))
-			{
-				_status.setCurrentMp(_stat.getMaxMp() * PlayerConfig.RESPAWN_RESTORE_MP);
-			}
-			
-			// Start broadcast status
-			broadcastPacket(new Revive(this));
-			ZoneManager.getInstance().getRegion(this).onRevive(this);
 		}
-		else
+		
+		if (PlayerConfig.RESPAWN_RESTORE_CP > 0)
 		{
-			setIsPendingRevive(true);
+			final double restoreCp = _stat.getMaxCp() * PlayerConfig.RESPAWN_RESTORE_CP;
+			if (_status.getCurrentCp() < restoreCp)
+			{
+				_status.setCurrentCp(restoreCp);
+			}
 		}
+		
+		if (PlayerConfig.RESPAWN_RESTORE_HP > 0)
+		{
+			final double restoreHp = _stat.getMaxHp() * PlayerConfig.RESPAWN_RESTORE_HP;
+			if (_status.getCurrentHp() < restoreHp)
+			{
+				_status.setCurrentHp(restoreHp);
+			}
+		}
+		
+		if (PlayerConfig.RESPAWN_RESTORE_MP > 0)
+		{
+			final double restoreMp = _stat.getMaxMp() * PlayerConfig.RESPAWN_RESTORE_MP;
+			if (_status.getCurrentMp() < restoreMp)
+			{
+				_status.setCurrentMp(restoreMp);
+			}
+		}
+		
+		// Start broadcast status.
+		broadcastPacket(new Revive(this));
+		ZoneManager.getInstance().getRegion(this).onRevive(this);
 	}
 	
 	/**
-	 * Revives the Creature using skill.
-	 * @param revivePower
+	 * Revives the entity using a specific power level.<br>
+	 * This method handles the logic for bringing an actor back to life.
+	 * @param revivePower The amount of power used for the revival process.
 	 */
 	public void doRevive(double revivePower)
 	{
@@ -2717,8 +2217,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Gets this creature's AI.
-	 * @return the AI
+	 * Retrieves the artificial intelligence for this creature.<br>
+	 * This method initializes the {@code CreatureAI} if it is currently null.<br>
+	 * It uses a synchronized block to ensure thread safety during initialization.
+	 * @return The {@code CreatureAI} instance associated with this creature.
 	 */
 	public CreatureAI getAI()
 	{
@@ -2739,15 +2241,36 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Initialize this creature's AI.<br>
-	 * OOP approach to be overridden in child classes.
-	 * @return the new AI
+	 * Initializes the artificial intelligence for this creature.<br>
+	 * This method creates and returns a new {@code CreatureAI} instance.
+	 * @return A new {@code CreatureAI} object associated with this creature.
 	 */
 	protected CreatureAI initAI()
 	{
 		return new CreatureAI(this);
 	}
 	
+	/**
+	 * Removes the current AI from this entity.<br>
+	 * This method is skipped if the entity is a walker.<br>
+	 * It sets the internal AI reference to {@code null}.
+	 */
+	public void detachAI()
+	{
+		if (isWalker())
+		{
+			return;
+		}
+		
+		setAI(null);
+	}
+	
+	/**
+	 * Updates the AI behavior of this creature.<br>
+	 * This method replaces the current {@code CreatureAI} with a new one.<br>
+	 * If the old AI was an instance of {@code AttackableAI}, its task will be stopped automatically.
+	 * @param newAI The new {@code CreatureAI} to assign to this creature.
+	 */
 	public void setAI(CreatureAI newAI)
 	{
 		final CreatureAI oldAI = _ai;
@@ -2760,8 +2283,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Verifies if this creature has an AI,
-	 * @return {@code true} if this creature has an AI, {@code false} otherwise
+	 * Checks if the entity has an active AI component.<br>
+	 * Returns {@code true} if the internal AI object is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the entity has AI, {@code false} otherwise.
 	 */
 	public boolean hasAI()
 	{
@@ -2769,7 +2294,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is RaidBoss or his minion.
+	 * Checks if the current entity is participating in a raid.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the entity is in a raid, otherwise {@code false}.
 	 */
 	public boolean isRaid()
 	{
@@ -2777,7 +2304,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is minion.
+	 * Checks if the current entity is a minion.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the entity is a minion, otherwise {@code false}.
 	 */
 	public boolean isMinion()
 	{
@@ -2785,7 +2314,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is minion of RaidBoss.
+	 * Checks if the current creature is a raid minion.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the creature is a raid minion, otherwise {@code false}.
 	 */
 	public boolean isRaidMinion()
 	{
@@ -2793,40 +2324,28 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return a list of Creature that attacked.
+	 * Retrieves the list of creatures that are currently attacking this entity.
+	 * @return a {@code Set} containing all {@code Creature} objects in the attack list.
 	 */
 	public Set<Creature> getAttackByList()
 	{
 		return _attackByList;
 	}
 	
-	public Skill getLastSimultaneousSkillCast()
-	{
-		return _lastSimultaneousSkillCast;
-	}
-	
-	public void setLastSimultaneousSkillCast(Skill skill)
-	{
-		_lastSimultaneousSkillCast = skill;
-	}
-	
-	public Skill getLastSkillCast()
-	{
-		return _lastSkillCast;
-	}
-	
-	public void setLastSkillCast(Skill skill)
-	{
-		_lastSkillCast = skill;
-	}
-	
+	/**
+	 * Checks if the entity is currently affected by fear.<br>
+	 * This method returns {@code true} if the {@code FEAR} flag is active.
+	 * @return {@code true} if the entity is afraid, {@code false} otherwise.
+	 */
 	public boolean isControlBlocked()
 	{
 		return isAffected(EffectFlag.FEAR);
 	}
 	
 	/**
-	 * @return True if the Creature can't use its skills (ex : stun, sleep...).
+	 * Checks if all skills are currently disabled for this entity.<br>
+	 * This returns {@code true} if the {@code _allSkillsDisabled} flag is set or if there are active block actions.
+	 * @return {@code true} if no skills can be used, {@code false} otherwise.
 	 */
 	public boolean isAllSkillsDisabled()
 	{
@@ -2834,7 +2353,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature can't attack (attackEndTime, attackMute, fake death, stun, sleep, paralyze).
+	 * Checks if the actor is currently unable to perform attacks.<br>
+	 * This returns {@code true} if the actor is attacking or disabled.
+	 * @return {@code true} if the attack is disabled, {@code false} otherwise.
 	 */
 	public boolean isAttackDisabled()
 	{
@@ -2842,25 +2363,29 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is disabled (attackMute, fake death, stun, sleep, paralyze).
+	 * Checks if the actor's AI is currently disabled.<br>
+	 * This returns {@code true} if any disabling conditions are met.<br>
+	 * These conditions include being dead, having muted physical attacks, or performing block actions.
+	 * @return {@code true} if the actor is disabled, {@code false} otherwise.
 	 */
 	public boolean isDisabled()
 	{
 		return _disabledAI || isAlikeDead() || isPhysicalAttackMuted() || isStunned() || isSleeping() || isParalyzed();
 	}
 	
-	public Calculator[] getCalculators()
-	{
-		return _calculators;
-	}
-	
+	/**
+	 * Checks if the creature is currently under a confusion effect.<br>
+	 * This method returns {@code true} if the {@code EffectFlag.CONFUSED} status is active.
+	 * @return {@code true} if confused, {@code false} otherwise.
+	 */
 	public boolean isConfused()
 	{
 		return isAffected(EffectFlag.CONFUSED);
 	}
 	
 	/**
-	 * @return True if the Creature is dead or use fake death.
+	 * Checks if the entity is currently dead.
+	 * @return {@code true} if the entity is dead, {@code false} otherwise.
 	 */
 	public boolean isAlikeDead()
 	{
@@ -2868,45 +2393,79 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is dead.
+	 * Checks if the creature is currently dead.
+	 * @return {@code true} if the creature is dead, {@code false} otherwise.
 	 */
 	public boolean isDead()
 	{
 		return _isDead;
 	}
 	
+	/**
+	 * Updates the death status of the creature.<br>
+	 * Sets the internal {@code _isDead} flag to the provided value.
+	 * @param value The new death state to apply. Use {@code true} if the creature is dead and {@code false} otherwise.
+	 */
 	public void setDead(boolean value)
 	{
 		_isDead = value;
 	}
 	
+	/**
+	 * Checks if the entity is currently immobilized.<br>
+	 * This status prevents the entity from moving freely.
+	 * @return {@code true} if the entity is immobilized, {@code false} otherwise.
+	 */
 	public boolean isImmobilized()
 	{
 		return _isImmobilized;
 	}
 	
+	/**
+	 * Sets whether the entity is currently immobilized.<br>
+	 * Use {@code true} to prevent movement.<br>
+	 * Use {@code false} to allow normal movement.
+	 * @param value The immobilization state to set.
+	 */
 	public void setImmobilized(boolean value)
 	{
 		_isImmobilized = value;
 	}
 	
+	/**
+	 * Checks if the creature is currently muted.<br>
+	 * This method returns {@code true} if the {@code EffectFlag.MUTED} flag is active.
+	 * @return {@code true} if the entity is muted, {@code false} otherwise.
+	 */
 	public boolean isMuted()
 	{
 		return isAffected(EffectFlag.MUTED);
 	}
 	
+	/**
+	 * Checks if the entity is currently under a physical mute effect.<br>
+	 * This method returns {@code true} if the {@code PSYCHICAL_MUTED} flag is active.
+	 * @return {@code true} if the entity is physically muted, {@code false} otherwise.
+	 */
 	public boolean isPhysicalMuted()
 	{
 		return isAffected(EffectFlag.PSYCHICAL_MUTED);
 	}
 	
+	/**
+	 * Checks if the entity is currently affected by a physical attack mute.<br>
+	 * This method returns {@code true} if the {@code PSYCHICAL_ATTACK_MUTED} flag is active.
+	 * @return {@code true} if physical attacks are muted, {@code false} otherwise.
+	 */
 	public boolean isPhysicalAttackMuted()
 	{
 		return isAffected(EffectFlag.PSYCHICAL_ATTACK_MUTED);
 	}
 	
 	/**
-	 * @return True if the Creature can't move (stun, root, sleep, overload, paralyzed).
+	 * Checks if the actor's movement is currently restricted.<br>
+	 * This method returns {@code true} if the actor is blocked, rooted, overloaded, immobilized, dead, or teleporting.
+	 * @return {@code true} if movement is disabled, {@code false} otherwise.
 	 */
 	public boolean isMovementDisabled()
 	{
@@ -2915,65 +2474,209 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature can not be controlled by the player (confused, afraid).
+	 * Checks if the creature is currently unable to perform actions.<br>
+	 * This returns {@code true} if the creature is confused or has its controls blocked.
+	 * @return {@code true} if the creature is out of control, {@code false} otherwise.
 	 */
 	public boolean isOutOfControl()
 	{
 		return isConfused() || isControlBlocked();
 	}
 	
+	/**
+	 * Checks if the entity is currently in an overloaded state.
+	 * @return {@code true} if the entity is overloaded, {@code false} otherwise.
+	 */
 	public boolean isOverloaded()
 	{
 		return _isOverloaded;
 	}
 	
 	/**
-	 * Set the overloaded status of the Creature is overloaded (if True, the Player can't take more item).
-	 * @param value
+	 * Sets whether the entity is currently overloaded.<br>
+	 * This updates the {@code _isOverloaded} state of the creature.
+	 * @param value The new overload status to set.
 	 */
 	public void setOverloaded(boolean value)
 	{
 		_isOverloaded = value;
 	}
 	
+	/**
+	 * Checks if the creature is currently in a paralyzed state.<br>
+	 * This returns {@code true} if the internal flag is set or an active effect exists.
+	 * @return {@code true} if the creature is paralyzed, {@code false} otherwise.
+	 */
 	public boolean isParalyzed()
 	{
 		return _isParalyzed || isAffected(EffectFlag.PARALYZED);
 	}
 	
+	/**
+	 * Sets whether the creature is currently paralyzed.<br>
+	 * Use {@code true} to paralyze the entity.<br>
+	 * Use {@code false} to remove the paralysis effect.
+	 * @param value The state of the paralysis effect.
+	 */
 	public void setParalyzed(boolean value)
 	{
 		_isParalyzed = value;
 	}
 	
+	/**
+	 * Checks if the entity is currently waiting to be revived.<br>
+	 * This returns {@code true} only if the entity is dead and has a pending revive status.
+	 * @return {@code true} if the entity is dead and awaiting revival, {@code false} otherwise.
+	 */
 	public boolean isPendingRevive()
 	{
 		return _isDead && _isPendingRevive;
 	}
 	
+	/**
+	 * Sets whether the entity is currently waiting to be revived.<br>
+	 * This flag determines if a revive action is pending for this object.
+	 * @param value The new status of the pending revive state.
+	 */
 	public void setIsPendingRevive(boolean value)
 	{
 		_isPendingRevive = value;
 	}
 	
+	/**
+	 * Checks if the entity is currently disarmed.<br>
+	 * This method returns {@code true} if the {@code EffectFlag.DISARMED} effect is active.
+	 * @return {@code true} if the entity is disarmed, {@code false} otherwise.
+	 */
 	public boolean isDisarmed()
 	{
 		return isAffected(EffectFlag.DISARMED);
 	}
 	
+	/**
+	 * Retrieves the pet associated with this entity.<br>
+	 * This method currently returns {@code null}.
+	 * @return the {@code Summon} object representing the pet, or {@code null} if no pet exists.
+	 */
+	public Summon getPet()
+	{
+		return null;
+	}
+	
+	/**
+	 * Retrieves the list of servitors associated with this entity.<br>
+	 * This method currently returns an empty map.
+	 * @return a {@code Map<Integer, Summon>} containing the servitors.
+	 */
+	public Map<Integer, Summon> getServitors()
+	{
+		return Collections.emptyMap();
+	}
+	
+	/**
+	 * Retrieves a {@code Summon} associated with the specified object ID.<br>
+	 * This method currently returns {@code null}.
+	 * @param objectId The unique identifier of the object.
+	 * @return The {@code Summon} object or {@code null}.
+	 */
+	public Summon getServitor(int objectId)
+	{
+		return null;
+	}
+	
+	/**
+	 * Checks if the actor currently has a summon active.<br>
+	 * This returns {@code true} if there is a pet or any servitors.
+	 * @return {@code true} if a summon exists, {@code false} otherwise.
+	 */
+	public boolean hasSummon()
+	{
+		return (getPet() != null) || !getServitors().isEmpty();
+	}
+	
+	/**
+	 * Checks if the entity currently has a pet.<br>
+	 * This method returns {@code true} if a pet is linked to this creature.<br>
+	 * It returns {@code false} if no pet exists.
+	 * @return {@code true} if there is a pet, otherwise {@code false}.
+	 */
+	public boolean hasPet()
+	{
+		return getPet() != null;
+	}
+	
+	/**
+	 * Checks if a specific object is currently a servitor.<br>
+	 * This method looks up the {@code objectId} in the internal servitor collection.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if the object is a servitor, {@code false} otherwise.
+	 */
+	public boolean hasServitor(int objectId)
+	{
+		return getServitors().containsKey(objectId);
+	}
+	
+	/**
+	 * Checks if the creature has any servitors.<br>
+	 * It returns {@code true} if the servitor list is not empty.<br>
+	 * It returns {@code false} if there are no servitors.
+	 * @return {@code true} if servitors exist, {@code false} otherwise.
+	 */
+	public boolean hasServitors()
+	{
+		return !getServitors().isEmpty();
+	}
+	
+	/**
+	 * Removes a specific servitor from the list of active servitors.<br>
+	 * This method uses the unique identifier to locate and delete the entry.
+	 * @param objectId The unique ID of the servitor to be removed.
+	 */
+	public void removeServitor(int objectId)
+	{
+		getServitors().remove(objectId);
+	}
+	
+	/**
+	 * Checks if the creature is currently affected by a rooted status.<br>
+	 * This method returns {@code true} if the root effect is active.
+	 * @return {@code true} if the creature is rooted, {@code false} otherwise.
+	 */
 	public boolean isRooted()
 	{
 		return isAffected(EffectFlag.ROOTED);
 	}
 	
 	/**
-	 * @return True if the Creature is running.
+	 * Checks if the actor is currently running.
+	 * @return {@code true} if the actor is running, {@code false} otherwise.
 	 */
 	public boolean isRunning()
 	{
 		return _isRunning;
 	}
 	
+	/**
+	 * Retrieves the current movement type of the creature.<br>
+	 * Only the run and walk states are distinguished, matching the stats this chronicle stores per movement type.
+	 * @return the current {@code MoveType}.
+	 */
+	public MoveType getMoveType()
+	{
+		if (!isMoving())
+		{
+			return MoveType.STANDING;
+		}
+		
+		return _isRunning ? MoveType.RUN : MoveType.WALK;
+	}
+	
+	/**
+	 * Updates the running state of this entity.<br>
+	 * This method synchronizes the internal {@code _isRunning} flag with the provided value.<br>
+	 * It also broadcasts necessary updates to nearby players based on the entity type.
+	 * @param value The new running state to set.
+	 */
 	private void setRunning(boolean value)
 	{
 		if (_isRunning == value)
@@ -2982,7 +2685,8 @@ public abstract class Creature extends WorldObject
 		}
 		
 		_isRunning = value;
-		if (_stat.getRunSpeed() != 0)
+		final double runSpeed = _stat.getRunSpeed();
+		if (runSpeed != 0)
 		{
 			broadcastPacket(new ChangeMoveType(this));
 		}
@@ -3008,7 +2712,7 @@ public abstract class Creature extends WorldObject
 				{
 					player.sendPacket(new FakePlayerInfo(asNpc()));
 				}
-				else if (_stat.getRunSpeed() == 0)
+				else if (runSpeed == 0)
 				{
 					player.sendPacket(new ServerObjectInfo(asNpc(), player));
 				}
@@ -3020,130 +2724,239 @@ public abstract class Creature extends WorldObject
 		}
 	}
 	
-	/** Set the Creature movement type to run and send Server->Client packet ChangeMoveType to all others Player. */
+	/**
+	 * Sets the running state of the actor to {@code true}.<br>
+	 * This method is used to initialize the active status.
+	 */
 	public void setRunning()
 	{
 		setRunning(true);
 	}
 	
+	/**
+	 * Checks if the creature is currently in a sleeping state.<br>
+	 * This method returns {@code true} if the {@code SLEEP} effect flag is active.
+	 * @return {@code true} if the creature is sleeping, {@code false} otherwise.
+	 */
 	public boolean isSleeping()
 	{
 		return isAffected(EffectFlag.SLEEP);
 	}
 	
+	/**
+	 * Checks if the actor is currently in a stunned state.<br>
+	 * This method verifies if the {@code EffectFlag.STUNNED} flag is active.
+	 * @return {@code true} if the actor is stunned, {@code false} otherwise.
+	 */
 	public boolean isStunned()
 	{
 		return isAffected(EffectFlag.STUNNED);
 	}
 	
+	/**
+	 * Checks if the entity has been betrayed.<br>
+	 * This method returns {@code true} if the {@code EffectFlag.BETRAYED} flag is active.
+	 * @return {@code true} if the entity is betrayed, {@code false} otherwise.
+	 */
 	public boolean isBetrayed()
 	{
 		return isAffected(EffectFlag.BETRAYED);
 	}
 	
+	/**
+	 * Checks if the entity is currently in the process of teleporting.<br>
+	 * This state is used to determine if movement or other actions should be restricted.
+	 * @return {@code true} if the entity is teleporting, {@code false} otherwise.
+	 */
 	public boolean isTeleporting()
 	{
 		return _isTeleporting;
 	}
 	
+	/**
+	 * Sets whether the entity is currently in the process of teleporting.<br>
+	 * Use {@code true} to indicate a teleport is happening.<br>
+	 * Use {@code false} to indicate the entity is not teleporting.
+	 * @param value The teleportation state to set.
+	 */
 	public void setTeleporting(boolean value)
 	{
 		_isTeleporting = value;
 	}
 	
+	/**
+	 * Sets whether the entity is currently invulnerable.<br>
+	 * Use {@code true} to make the entity immune to damage.<br>
+	 * Use {@code false} to allow the entity to take damage.
+	 * @param value The invulnerability state to set.
+	 */
 	public void setInvul(boolean value)
 	{
 		_isInvul = value;
 	}
 	
+	/**
+	 * Checks if the entity is currently invulnerable.<br>
+	 * This returns {@code true} if the entity is marked as invulnerable or is currently teleporting.
+	 * @return {@code true} if the entity cannot be damaged, {@code false} otherwise.
+	 */
+	@Override
 	public boolean isInvul()
 	{
 		return _isInvul || _isTeleporting || isAffected(EffectFlag.INVUL);
 	}
 	
-	public void setMortal(boolean value)
+	/**
+	 * Checks if the entity's health points are currently blocked.<br>
+	 * This returns {@code true} if the entity is invincible or has the {@code HP_BLOCK} effect.
+	 * @return {@code true} if health is blocked, {@code false} otherwise.
+	 */
+	public boolean isHpBlocked()
 	{
-		_isMortal = value;
+		return isInvul() || isAffected(EffectFlag.HP_BLOCK);
 	}
 	
-	public boolean isMortal()
+	/**
+	 * Checks if the entity is prevented from escaping.<br>
+	 * This returns {@code true} while the {@code CANNOT_ESCAPE} effect is active or inside a {@code NO_ESCAPE} zone.
+	 * @return {@code true} if escaping is blocked, {@code false} otherwise.
+	 */
+	public boolean cannotEscape()
 	{
-		return _isMortal;
+		return isAffected(EffectFlag.CANNOT_ESCAPE) || isInsideZone(ZoneId.NO_ESCAPE);
 	}
 	
+	/**
+	 * Sets whether the entity is currently in an undying state.<br>
+	 * This determines if the entity can be killed or destroyed.
+	 * @param undying The status to set for the undying property.
+	 */
+	public void setUndying(boolean undying)
+	{
+		_isUndying = undying;
+	}
+	
+	/**
+	 * Checks if the entity is currently in an undying state.<br>
+	 * This returns {@code true} if the entity is immortal or invulnerable.
+	 * @return {@code true} if the entity cannot die, {@code false} otherwise.
+	 */
+	public boolean isUndying()
+	{
+		return _isUndying || isInvul();
+	}
+	
+	/**
+	 * Checks if the current creature is an undead type.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the creature is undead, otherwise {@code false}.
+	 */
 	public boolean isUndead()
 	{
 		return false;
 	}
 	
+	/**
+	 * Checks if the entity is currently prevented from being resurrected.<br>
+	 * This method returns {@code true} if the {@code BLOCK_RESURRECTION} flag is active.
+	 * @return {@code true} if resurrection is blocked, {@code false} otherwise.
+	 */
 	public boolean isResurrectionBlocked()
 	{
 		return isAffected(EffectFlag.BLOCK_RESURRECTION);
 	}
 	
+	/**
+	 * Checks if the current entity is currently in a flying state.
+	 * @return {@code true} if the entity is flying, otherwise {@code false}.
+	 */
 	public boolean isFlying()
 	{
 		return _isFlying;
 	}
 	
+	/**
+	 * Sets whether the entity is currently in flight.<br>
+	 * Use {@code true} to enable flying and {@code false} to disable it.
+	 * @param mode The flight state to apply.
+	 */
 	public void setFlying(boolean mode)
 	{
 		_isFlying = mode;
 	}
 	
+	/**
+	 * Retrieves the current statistics of the creature.<br>
+	 * This method returns the {@code CreatureStat} object associated with this entity.
+	 * @return the {@code CreatureStat} of the creature.
+	 */
 	public CreatureStat getStat()
 	{
 		return _stat;
 	}
 	
 	/**
-	 * Initializes the CharStat class of the WorldObject, is overwritten in classes that require a different CharStat Type.<br>
-	 * Removes the need for instanceof checks.
+	 * Initializes the {@code _stat} object for this creature.<br>
+	 * This method creates a new instance of {@code CreatureStat}.
 	 */
 	public void initCharStat()
 	{
 		_stat = new CreatureStat(this);
 	}
 	
+	/**
+	 * Updates the current stat of the creature.<br>
+	 * This method replaces the existing {@code _stat} with a new {@code CreatureStat}.
+	 * @param value The new {@code CreatureStat} to assign.
+	 */
 	public void setStat(CreatureStat value)
 	{
 		_stat = value;
 	}
 	
+	/**
+	 * Retrieves the current status of the creature.<br>
+	 * This method returns the {@code CreatureStatus} object associated with this entity.
+	 * @return the current {@code CreatureStatus}
+	 */
 	public CreatureStatus getStatus()
 	{
 		return _status;
 	}
 	
 	/**
-	 * Initializes the CharStatus class of the WorldObject, is overwritten in classes that require a different CharStatus Type.<br>
-	 * Removes the need for instanceof checks.
+	 * Initializes the {@code _status} field for this creature.<br>
+	 * This method creates a new instance of {@code CreatureStatus}.
 	 */
 	public void initCharStatus()
 	{
 		_status = new CreatureStatus(this);
 	}
 	
+	/**
+	 * Updates the current status of the creature.<br>
+	 * This method sets the {@code _status} field to the provided value.
+	 * @param value The new {@code CreatureStatus} to assign.
+	 */
 	public void setStatus(CreatureStatus value)
 	{
 		_status = value;
 	}
 	
+	/**
+	 * Retrieves the template associated with this creature.<br>
+	 * This provides access to the base data for the entity.
+	 * @return the {@code CreatureTemplate} of this creature.
+	 */
 	public CreatureTemplate getTemplate()
 	{
 		return _template;
 	}
 	
 	/**
-	 * Set the template of the Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * Each Creature owns generic and static properties (ex : all Keltir have the same number of HP...).<br>
-	 * All of those properties are stored in a different template for each type of Creature.<br>
-	 * Each template is loaded once in the server cache memory (reduce memory use).<br>
-	 * When a new instance of Creature is spawned, server just create a link between the instance and the template This link is stored in <b>_template</b>.
-	 * @param template
+	 * Sets the {@code CreatureTemplate} for this creature.<br>
+	 * This method updates the internal template reference.
+	 * @param template The {@code CreatureTemplate} to assign.
 	 */
 	protected void setTemplate(CreatureTemplate template)
 	{
@@ -3151,7 +2964,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the Title of the Creature.
+	 * Retrieves the display title for this entity.<br>
+	 * This method handles logic for monster levels, aggression tags, and champion titles.<br>
+	 * It also returns the owner's name if the entity is a trap.
+	 * @return The formatted title string or an empty string if no title exists.
 	 */
 	public String getTitle()
 	{
@@ -3159,8 +2975,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Set the Title of the Creature.
-	 * @param value
+	 * Sets the title for this creature.<br>
+	 * If the provided {@code value} is {@code null}, it sets the title to an empty string.<br>
+	 * For players, the title is truncated to 20 characters if it exceeds that length.
+	 * @param value The new title to set.
 	 */
 	public void setTitle(String value)
 	{
@@ -3175,7 +2993,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Set the Creature movement type to walk and send Server->Client packet ChangeMoveType to all others Player.
+	 * Sets the movement state of the creature to walking.<br>
+	 * This method stops the running state and enables walking behavior.
 	 */
 	public void setWalking()
 	{
@@ -3183,8 +3002,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Gets the abnormal visual effects affecting this character.
-	 * @return a map of 32 bits containing all abnormal visual effects in progress for this character
+	 * Retrieves the current count of abnormal visual effects. <br>
+	 * This value represents how many special effects are active on the entity.
+	 * @return The number of active abnormal visual effects as an {@code int}.
 	 */
 	public int getAbnormalVisualEffects()
 	{
@@ -3192,8 +3012,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Gets the special abnormal visual effects affecting this character.
-	 * @return a map of 32 bits containing all special effect in progress for this character
+	 * Retrieves the special abnormal visual effect value.<br>
+	 * This value is used to determine unique visual states for the entity.
+	 * @return The current {@code int} value of the special abnormal visual effect.
 	 */
 	public int getAbnormalVisualEffectSpecial()
 	{
@@ -3201,8 +3022,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Gets the event abnormal visual effects affecting this character.
-	 * @return a map of 32 bits containing all event abnormal visual effects in progress for this character
+	 * Retrieves the current abnormal visual effect event.<br>
+	 * This value indicates if an unusual visual state is active.
+	 * @return The {@code int} value of the abnormal visual effect event.
 	 */
 	public int getAbnormalVisualEffectEvent()
 	{
@@ -3210,9 +3032,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Verify if this creature is affected by the given abnormal visual effect.
-	 * @param ave the abnormal visual effect
-	 * @return {@code true} if the creature is affected by the abnormal visual effect, {@code false} otherwise
+	 * Checks if the actor currently has a specific abnormal visual effect.<br>
+	 * This method verifies the effect against event, special, or standard masks.
+	 * @param ave The {@code AbnormalVisualEffect} to check for.
+	 * @return {@code true} if the effect is active, {@code false} otherwise.
 	 */
 	public boolean hasAbnormalVisualEffect(AbnormalVisualEffect ave)
 	{
@@ -3230,9 +3053,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Adds the abnormal visual effect flags in the binary mask and send Server->Client UserInfo/CharInfo packet.
-	 * @param update if {@code true} update packets will be sent
-	 * @param aves the abnormal visual effects
+	 * Starts abnormal visual effects for the entity.<br>
+	 * This method registers masks from the provided {@code AbnormalVisualEffect} objects.<br>
+	 * It optionally triggers an immediate update of these effects.
+	 * @param update Determines if {@code updateAbnormalEffect()} should be called immediately.
+	 * @param aves A variable number of {@code AbnormalVisualEffect} objects to apply.
 	 */
 	public void startAbnormalVisualEffect(boolean update, AbnormalVisualEffect... aves)
 	{
@@ -3259,9 +3084,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Removes the abnormal visual effect flags from the binary mask and send Server->Client UserInfo/CharInfo packet.
-	 * @param update if {@code true} update packets will be sent
-	 * @param aves the abnormal visual effects
+	 * Stops specific abnormal visual effects for the entity.<br>
+	 * This method removes the masks of the provided {@code AbnormalVisualEffect} objects from the active effect sets.<br>
+	 * If {@code update} is {@code true}, it triggers a refresh of the current abnormal effects.
+	 * @param update Determines whether to call {@code updateAbnormalEffect()} after removing the effects.
+	 * @param aves The array of {@code AbnormalVisualEffect} objects to be stopped.
 	 */
 	public void stopAbnormalVisualEffect(boolean update, AbnormalVisualEffect... aves)
 	{
@@ -3288,7 +3115,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Active the abnormal effect Fake Death flag, notify the Creature AI and send Server->Client UserInfo/CharInfo packet.
+	 * Initiates the fake death state for a player.<br>
+	 * This method stops all current actions like attacking, casting, and moving.<br>
+	 * It also notifies the AI system and broadcasts the status change to other players.
 	 */
 	public void startFakeDeath()
 	{
@@ -3320,14 +3149,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Launch a Stun Abnormal Effect on the Creature.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Calculate the success rate of the Stun Abnormal Effect on this Creature</li>
-	 * <li>If Stun succeed, active the abnormal effect Stun flag, notify the Creature AI and send Server->Client UserInfo/CharInfo packet</li>
-	 * <li>If Stun NOT succeed, send a system message Failed to the Player attacker</li>
-	 * </ul>
+	 * Initiates the stunned state for the creature.<br>
+	 * This method cancels any active attacks or casts.<br>
+	 * It also stops movement and notifies the {@code AI} of the stun status.
 	 */
 	public void startStunning()
 	{
@@ -3335,34 +3159,42 @@ public abstract class Creature extends WorldObject
 		abortAttack();
 		abortCast();
 		stopMove(null);
-		getAI().notifyActionStunned();
+		final CreatureAI ai = getAI();
+		ai.notifyActionBlocked();
 		if (!isSummon())
 		{
-			getAI().setIntentionIdle();
+			ai.setIntentionIdle();
 		}
 		
 		updateAbnormalEffect();
 	}
 	
+	/**
+	 * Starts the paralyze effect on the entity.<br>
+	 * This method cancels any active attacks or casts.<br>
+	 * It also stops movement and notifies the {@code AI} that actions are blocked.
+	 */
 	public void startParalyze()
 	{
 		// Aborts any attacks/casts if paralyzed.
 		abortAttack();
 		abortCast();
 		stopMove(null);
-		getAI().notifyActionParalyzed();
+		getAI().notifyActionBlocked();
 	}
 	
 	/**
-	 * Stop all active skills effects in progress on the Creature.
+	 * Stops all active effects currently applied to this entity.<br>
+	 * This method clears the entire effect list immediately.
 	 */
 	public void stopAllEffects()
 	{
-		_effectList.stopAllEffects();
+		_effectList.stopAllEffects(true);
 	}
 	
 	/**
-	 * Stops all effects, except those that last through death.
+	 * Stops all active effects on the entity.<br>
+	 * Effects that are marked to last through death will remain active.
 	 */
 	public void stopAllEffectsExceptThoseThatLastThroughDeath()
 	{
@@ -3370,23 +3202,29 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Stop and remove the effects corresponding to the skill ID.
-	 * @param type determines the system message that will be sent.
-	 * @param skillId the skill Id
+	 * Stops specific skill effects for the actor.<br>
+	 * This method removes active effects based on a type and ID.
+	 * @param type The {@code SkillFinishType} of the effect to stop.
+	 * @param skillId The unique identifier for the skill.
 	 */
 	public void stopSkillEffects(SkillFinishType type, int skillId)
 	{
 		_effectList.stopSkillEffects(type, skillId);
 	}
 	
-	public void stopEffects(EffectType type)
+	/**
+	 * Stops all active effects that match the specified flag.<br>
+	 * This method updates the internal effect list of the actor.
+	 * @param effectFlag The {@code EffectFlag} to identify which effects should be stopped.
+	 */
+	public void stopEffects(EffectFlag effectFlag)
 	{
-		_effectList.stopEffects(type);
+		_effectList.stopEffects(effectFlag);
 	}
 	
 	/**
-	 * Exits all buffs effects of the skills with "removedOnAnyAction" set.<br>
-	 * Called on any action except movement (attack, cast).
+	 * Stops all active effects that are tied to a specific action.<br>
+	 * This method clears the current state of ongoing actions for the entity.
 	 */
 	public void stopEffectsOnAction()
 	{
@@ -3394,31 +3232,25 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Exits all buffs effects of the skills with "removedOnDamage" set.<br>
-	 * Called on decreasing HP and mana burn.
-	 * @param awake
+	 * Stops all active effects that are triggered by taking damage.<br>
+	 * This method updates the internal {@code EffectList}.
 	 */
-	public void stopEffectsOnDamage(boolean awake)
+	public void stopEffectsOnDamage()
 	{
-		_effectList.stopEffectsOnDamage(awake);
+		_effectList.stopEffectsOnDamage();
 	}
 	
 	/**
-	 * Stop a specified/all Fake Death abnormal Effect.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Delete a specified/all (if effect=null) Fake Death abnormal Effect from Creature and update client magic icon</li>
-	 * <li>Set the abnormal effect flag _fake_death to False</li>
-	 * <li>Notify the Creature AI</li>
-	 * </ul>
-	 * @param removeEffects
+	 * Stops the fake death state for this entity.<br>
+	 * If {@code removeEffects} is {@code true}, it also removes the fake death effects.<br>
+	 * This method updates the character status and broadcasts a revive packet.
+	 * @param removeEffects Determines whether to clear the fake death visual effects.
 	 */
 	public void stopFakeDeath(boolean removeEffects)
 	{
 		if (removeEffects)
 		{
-			stopEffects(EffectType.FAKE_DEATH);
+			stopEffects(EffectFlag.FAKE_DEATH);
 		}
 		
 		// If this is a player instance, start the grace period for this character (grace from mobs only)!
@@ -3431,28 +3263,21 @@ public abstract class Creature extends WorldObject
 		
 		broadcastPacket(new ChangeWaitType(this, ChangeWaitType.WT_STOP_FAKEDEATH));
 		
-		// TODO: Temp hack: players see FD on ppl that are moving: Teleport to someone who uses FD - if he gets up he will fall down again for that client -
-		// even tho he is actually standing... Probably bad info in CharInfo packet?
+		// TODO: Temporary hack where players see a fall damage (FD) state on moving targets; teleporting to an FD user causes them to fall again for that client even if they are standing, possibly due to incorrect data in the CharInfo packet.
 		broadcastPacket(new Revive(this));
 	}
 	
 	/**
-	 * Stop a specified/all Stun abnormal Effect.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Delete a specified/all (if effect=null) Stun abnormal Effect from Creature and update client magic icon</li>
-	 * <li>Set the abnormal effect flag _stuned to False</li>
-	 * <li>Notify the Creature AI</li>
-	 * <li>Send Server->Client UserInfo/CharInfo packet</li>
-	 * </ul>
-	 * @param removeEffects
+	 * Stops the stunning state for the entity.<br>
+	 * If {@code removeEffects} is {@code true}, it also removes stun effects from the effect list.<br>
+	 * Notifies the AI to think if the entity is not a player.
+	 * @param removeEffects Determines whether to remove active stun effects.
 	 */
 	public void stopStunning(boolean removeEffects)
 	{
 		if (removeEffects)
 		{
-			stopEffects(EffectType.STUN);
+			_effectList.stopEffects(AbnormalType.STUN);
 		}
 		
 		if (!isPlayer())
@@ -3466,12 +3291,9 @@ public abstract class Creature extends WorldObject
 	public abstract void updateAbnormalEffect();
 	
 	/**
-	 * Update active skills in progress (In Use and Not In Use because stacked) icons on client.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * All active skills effects in progress (In Use and Not In Use because stacked) are represented by an icon on the client.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: This method ONLY UPDATE the client of the player and not clients of all players in the party.</b></font>
+	 * Updates the visual icons for active effects.<br>
+	 * This method refreshes the display of status effects on the entity.<br>
+	 * It ensures that all current effects are correctly represented.
 	 */
 	public void updateEffectIcons()
 	{
@@ -3479,14 +3301,21 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Updates Effect Icons for this character(player/summon) and his party if any.
-	 * @param partyOnly
+	 * Updates the visual icons for active effects. <br>
+	 * This method refreshes the display of status effects.
+	 * @param partyOnly Set to {@code true} to update only for the current party.
 	 */
 	public void updateEffectIcons(boolean partyOnly)
 	{
 		// overridden
 	}
 	
+	/**
+	 * Checks if the entity is currently affected by a specific skill.<br>
+	 * This method queries the internal effect list for the given {@code skillId}.
+	 * @param skillId The unique identifier of the skill to check.
+	 * @return {@code true} if the entity is affected, otherwise {@code false}.
+	 */
 	public boolean isAffectedBySkill(int skillId)
 	{
 		return _effectList.isAffectedBySkill(skillId);
@@ -3521,269 +3350,12 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Add a Func to the Calculator set of the Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b> A Creature owns a table of Calculators called <b>_calculators</b>.<br>
-	 * Each Calculator (a calculator per state) own a table of Func object.<br>
-	 * A Func object is a mathematical function that permit to calculate the modifier of a state (ex : REGENERATE_HP_RATE...).<br>
-	 * To reduce cache memory use, Npcs who don't have skills share the same Calculator set called <b>NPC_STD_CALCULATOR</b>.<br>
-	 * That's why, if a Npc is under a skill/spell effect that modify one of its state, a copy of the NPC_STD_CALCULATOR must be create in its _calculators before adding new Func object.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>If _calculators is linked to NPC_STD_CALCULATOR, create a copy of NPC_STD_CALCULATOR in _calculators</li>
-	 * <li>Add the Func object to _calculators</li>
-	 * </ul>
-	 * @param function The Func object to add to the Calculator corresponding to the state affected
+	 * Sends updated statistics to all relevant clients.<br>
+	 * This method checks if the entity is spawned and contains valid stats.<br>
+	 * It handles different broadcast logic for players, NPCs, and summons.
+	 * @param stats The list of {@code Stat} objects to be broadcast.
 	 */
-	public void addStatFunc(AbstractFunction function)
-	{
-		if (function == null)
-		{
-			return;
-		}
-		
-		synchronized (this)
-		{
-			// Check if Calculator set is linked to the standard Calculator set of NPC.
-			if (_calculators == NPC_STD_CALCULATOR)
-			{
-				// Create a copy of the standard NPC Calculator set.
-				_calculators = new Calculator[Stat.NUM_STATS];
-				for (int i = 0; i < Stat.NUM_STATS; i++)
-				{
-					if (NPC_STD_CALCULATOR[i] != null)
-					{
-						_calculators[i] = new Calculator(NPC_STD_CALCULATOR[i]);
-					}
-				}
-			}
-			
-			// Select the Calculator of the affected state in the Calculator set.
-			final int stat = function.getStat().ordinal();
-			if (_calculators[stat] == null)
-			{
-				_calculators[stat] = new Calculator();
-			}
-			
-			// Add the Func to the calculator corresponding to the state.
-			_calculators[stat].addFunc(function);
-		}
-	}
-	
-	/**
-	 * Add a list of Funcs to the Calculator set of the Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * A Creature owns a table of Calculators called <b>_calculators</b>.<br>
-	 * Each Calculator (a calculator per state) own a table of Func object.<br>
-	 * A Func object is a mathematic function that permit to calculate the modifier of a state (ex : REGENERATE_HP_RATE...).<br>
-	 * <font color=#FF0000><b><u>Caution</u>: This method is ONLY for Player</b></font><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>Equip an item from inventory</li>
-	 * <li>Learn a new passive skill</li>
-	 * <li>Use an active skill</li>
-	 * </ul>
-	 * @param functions The list of Func objects to add to the Calculator corresponding to the state affected
-	 */
-	public void addStatFuncs(List<AbstractFunction> functions)
-	{
-		final List<Stat> modifiedStats = new ArrayList<>();
-		for (AbstractFunction f : functions)
-		{
-			modifiedStats.add(f.getStat());
-			addStatFunc(f);
-		}
-		
-		broadcastModifiedStats(modifiedStats);
-	}
-	
-	/**
-	 * Remove a Func from the Calculator set of the Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * A Creature owns a table of Calculators called <b>_calculators</b>.<br>
-	 * Each Calculator (a calculator per state) own a table of Func object.<br>
-	 * A Func object is a mathematic function that permit to calculate the modifier of a state (ex : REGENERATE_HP_RATE...).<br>
-	 * To reduce cache memory use, Npcs who don't have skills share the same Calculator set called <b>NPC_STD_CALCULATOR</b>.<br>
-	 * That's why, if a Npc is under a skill/spell effect that modify one of its state, a copy of the NPC_STD_CALCULATOR must be create in its _calculators before addind new Func object.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Remove the Func object from _calculators</li>
-	 * <li>If Creature is a Npc and _calculators is equal to NPC_STD_CALCULATOR, free cache memory and just create a link on NPC_STD_CALCULATOR in _calculators</li>
-	 * </ul>
-	 * @param function The Func object to remove from the Calculator corresponding to the state affected
-	 */
-	public void removeStatFunc(AbstractFunction function)
-	{
-		if (function == null)
-		{
-			return;
-		}
-		
-		// Select the Calculator of the affected state in the Calculator set.
-		final int stat = function.getStat().ordinal();
-		
-		synchronized (this)
-		{
-			if (_calculators[stat] == null)
-			{
-				return;
-			}
-			
-			// Remove the Func object from the Calculator.
-			_calculators[stat].removeFunc(function);
-			
-			if (_calculators[stat].size() == 0)
-			{
-				_calculators[stat] = null;
-			}
-			
-			// If possible, free the memory and just create a link on NPC_STD_CALCULATOR.
-			if (isNpc())
-			{
-				int i = 0;
-				for (; i < Stat.NUM_STATS; i++)
-				{
-					if (!Calculator.equalsCals(_calculators[i], NPC_STD_CALCULATOR[i]))
-					{
-						break;
-					}
-				}
-				
-				if (i >= Stat.NUM_STATS)
-				{
-					_calculators = NPC_STD_CALCULATOR;
-				}
-			}
-		}
-	}
-	
-	/**
-	 * Remove a list of Funcs from the Calculator set of the Player.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * A Creature owns a table of Calculators called <b>_calculators</b>.<br>
-	 * Each Calculator (a calculator per state) own a table of Func object.<br>
-	 * A Func object is a mathematic function that permit to calculate the modifier of a state (ex : REGENERATE_HP_RATE...).<br>
-	 * <font color=#FF0000><b><u>Caution</u>: This method is ONLY for Player</b></font><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>Unequip an item from inventory</li>
-	 * <li>Stop an active skill</li>
-	 * </ul>
-	 * @param functions The list of Func objects to add to the Calculator corresponding to the state affected
-	 */
-	public void removeStatFuncs(AbstractFunction[] functions)
-	{
-		final List<Stat> modifiedStats = new ArrayList<>();
-		for (AbstractFunction f : functions)
-		{
-			modifiedStats.add(f.getStat());
-			removeStatFunc(f);
-		}
-		
-		broadcastModifiedStats(modifiedStats);
-	}
-	
-	/**
-	 * Remove all Func objects with the selected owner from the Calculator set of the Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * A Creature owns a table of Calculators called <b>_calculators</b>.<br>
-	 * Each Calculator (a calculator per state) own a table of Func object.<br>
-	 * A Func object is a mathematic function that permit to calculate the modifier of a state (ex : REGENERATE_HP_RATE...).<br>
-	 * To reduce cache memory use, Npcs who don't have skills share the same Calculator set called <b>NPC_STD_CALCULATOR</b>.<br>
-	 * That's why, if a Npc is under a skill/spell effect that modify one of its state, a copy of the NPC_STD_CALCULATOR must be create in its _calculators before addind new Func object.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Remove all Func objects of the selected owner from _calculators</li>
-	 * <li>If Creature is a Npc and _calculators is equal to NPC_STD_CALCULATOR, free cache memory and just create a link on NPC_STD_CALCULATOR in _calculators</li>
-	 * </ul>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>Unequip an item from inventory</li>
-	 * <li>Stop an active skill</li>
-	 * </ul>
-	 * @param owner The Object(Skill, Item...) that has created the effect
-	 */
-	public void removeStatsOwner(Object owner)
-	{
-		List<Stat> modifiedStats = null;
-		int i = 0;
-		
-		// Go through the Calculator set.
-		synchronized (this)
-		{
-			for (Calculator calc : _calculators)
-			{
-				if (calc != null)
-				{
-					// Delete all Func objects of the selected owner
-					if (modifiedStats != null)
-					{
-						modifiedStats.addAll(calc.removeOwner(owner));
-					}
-					else
-					{
-						modifiedStats = calc.removeOwner(owner);
-					}
-					
-					if (calc.size() == 0)
-					{
-						_calculators[i] = null;
-					}
-				}
-				
-				i++;
-			}
-			
-			// If possible, free the memory and just create a link on NPC_STD_CALCULATOR.
-			if (isNpc())
-			{
-				i = 0;
-				for (; i < Stat.NUM_STATS; i++)
-				{
-					if (!Calculator.equalsCals(_calculators[i], NPC_STD_CALCULATOR[i]))
-					{
-						break;
-					}
-				}
-				
-				if (i >= Stat.NUM_STATS)
-				{
-					_calculators = NPC_STD_CALCULATOR;
-				}
-			}
-			
-			if (isSummon())
-			{
-				if (getCurrentHp() > getMaxHp())
-				{
-					setCurrentHp(getMaxHp());
-				}
-				
-				if (getCurrentMp() > getMaxMp())
-				{
-					setCurrentMp(getMaxMp());
-				}
-			}
-			
-			broadcastModifiedStats(modifiedStats);
-		}
-	}
-	
-	protected void broadcastModifiedStats(List<Stat> stats)
+	public void broadcastModifiedStats(Collection<Stat> stats)
 	{
 		if (!isSpawned())
 		{
@@ -3809,17 +3381,23 @@ public abstract class Creature extends WorldObject
 			final StatusUpdate su = new StatusUpdate(this);
 			for (Stat stat : stats)
 			{
-				if (stat == Stat.POWER_ATTACK_SPEED)
+				switch (stat)
 				{
-					su.addAttribute(StatusUpdate.ATK_SPD, (int) _stat.getPAtkSpd());
-				}
-				else if (stat == Stat.MAGIC_ATTACK_SPEED)
-				{
-					su.addAttribute(StatusUpdate.CAST_SPD, _stat.getMAtkSpd());
-				}
-				else if (stat == Stat.MOVE_SPEED)
-				{
-					broadcastFull = true;
+					case Stat.POWER_ATTACK_SPEED:
+					{
+						su.addAttribute(StatusUpdate.ATK_SPD, (int) _stat.getPAtkSpd());
+						break;
+					}
+					case Stat.MAGIC_ATTACK_SPEED:
+					{
+						su.addAttribute(StatusUpdate.CAST_SPD, _stat.getMAtkSpd());
+						break;
+					}
+					case Stat.MOVE_SPEED:
+					{
+						broadcastFull = true;
+						break;
+					}
 				}
 			}
 			
@@ -3883,7 +3461,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the X destination of the Creature or the X position if not in movement.
+	 * Retrieves the destination X coordinate of the actor.<br>
+	 * If a movement is in progress, it returns the target X value from {@code MoveData}.<br>
+	 * Otherwise, it returns the current X position.
+	 * @return The destination or current X coordinate as an {@code int}.
 	 */
 	public int getXdestination()
 	{
@@ -3897,7 +3478,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the Y destination of the Creature or the Y position if not in movement.
+	 * Retrieves the destination Y coordinate of the actor.<br>
+	 * If a movement is in progress, it returns the target Y value from {@code MoveData}.<br>
+	 * Otherwise, it returns the current Y position.
+	 * @return The destination or current Y coordinate as an {@code int}.
 	 */
 	public int getYdestination()
 	{
@@ -3911,7 +3495,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the Z destination of the Creature or the Z position if not in movement.
+	 * Retrieves the destination Z coordinate for movement.<br>
+	 * If no active move data exists, it returns the current Z coordinate.
+	 * @return the destination or current Z coordinate as an {@code int}.
 	 */
 	public int getZdestination()
 	{
@@ -3925,15 +3511,19 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is in combat.
+	 * Checks if the creature is currently in a state of combat.<br>
+	 * This method returns {@code true} if the entity has an active AI and is auto-attacking.
+	 * @return {@code true} if the entity is attacking, {@code false} otherwise.
 	 */
 	public boolean isInCombat()
 	{
-		return hasAI() && ((getAI().getAttackTarget() != null) || getAI().isAutoAttacking());
+		return hasAI() && getAI().isAutoAttacking();
 	}
 	
 	/**
-	 * @return True if the Creature is moving.
+	 * Checks if the entity is currently in a state of movement.<br>
+	 * It returns {@code true} if the internal move object is not {@code null}.
+	 * @return {@code true} if moving, {@code false} otherwise.
 	 */
 	public boolean isMoving()
 	{
@@ -3941,7 +3531,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is traveling a calculated path.
+	 * Checks if the current movement is following a predefined geodata path.<br>
+	 * This method verifies the {@code MoveData} to see if it aligns with specific paths.
+	 * @return {@code true} if the move is on a geodata path, {@code false} otherwise.
 	 */
 	public boolean isOnGeodataPath()
 	{
@@ -3955,8 +3547,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @param move the MoveData to check (must not be null).
-	 * @return True if the Creature is traveling a calculated path.
+	 * Checks if the movement is currently on a valid geodata path.<br>
+	 * It returns {@code false} if the index is invalid or at the end of the path.
+	 * @param move The {@code MoveData} object containing the current path information.
+	 * @return {@code true} if the movement is still on the path, {@code false} otherwise.
 	 */
 	public boolean isOnGeodataPath(MoveData move)
 	{
@@ -3974,10 +3568,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * This method returns a list of {@link GeoLocation} objects representing the movement path.<br>
-	 * If the move operation is defined (not null), it returns the path from the 'geoPath' field of the move.<br>
-	 * Otherwise, it returns null.
-	 * @return List of {@link GeoLocation} representing the movement path, or null if move is undefined.
+	 * Retrieves the current geographic path for movement.<br>
+	 * This method returns the path data if a move is currently in progress.<br>
+	 * It returns {@code null} if no move is active.
+	 * @return A {@code List} of {@code GeoLocation} objects representing the path, or {@code null}.
 	 */
 	public List<GeoLocation> getGeoPath()
 	{
@@ -3991,53 +3585,60 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is casting.
+	 * Checks if the entity is currently casting a skill.<br>
+	 * It returns {@code true} if there are any active skill casters.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if casting is in progress, {@code false} otherwise.
 	 */
 	public boolean isCastingNow()
 	{
-		return _isCastingNow;
-	}
-	
-	public void setCastingNow(boolean value)
-	{
-		_isCastingNow = value;
-	}
-	
-	public boolean isCastingSimultaneouslyNow()
-	{
-		return _isCastingSimultaneouslyNow;
-	}
-	
-	public void setCastingSimultaneouslyNow(boolean value)
-	{
-		_isCastingSimultaneouslyNow = value;
+		return !_skillCasters.isEmpty();
 	}
 	
 	/**
-	 * @return True if the cast of the Creature can be aborted.
+	 * Checks if the actor is currently casting a specific skill type.<br>
+	 * It looks for the {@code skillCastingType} in the active casting set.
+	 * @param skillCastingType The type of skill to check.
+	 * @return {@code true} if the actor is casting this skill, otherwise {@code false}.
 	 */
-	public boolean canAbortCast()
+	public boolean isCastingNow(SkillCastingType skillCastingType)
 	{
-		return _castInterruptTime > GameTimeTaskManager.getInstance().getGameTicks();
-	}
-	
-	public int getCastInterruptTime()
-	{
-		return _castInterruptTime;
+		return _skillCasters.containsKey(skillCastingType);
 	}
 	
 	/**
-	 * Verifies if the creature is attacking or casting now.
-	 * @return {@code true} if the creature is attacking or casting now, {@code false} otherwise
+	 * Checks if any active skill caster matches the provided criteria.<br>
+	 * It iterates through all current {@code SkillCaster} objects.
+	 * @param filter A {@code Predicate} used to test each {@code SkillCaster}.
+	 * @return {@code true} if at least one caster matches the filter, otherwise {@code false}.
+	 */
+	public boolean isCastingNow(Predicate<SkillCaster> filter)
+	{
+		for (SkillCaster skillCaster : _skillCasters.values())
+		{
+			if (filter.test(skillCaster))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Checks if the entity is currently performing any offensive action.<br>
+	 * This includes normal attacks, ranged attacks, or casting spells.
+	 * @return {@code true} if the entity is attacking or casting, {@code false} otherwise.
 	 */
 	public boolean isAttackingOrCastingNow()
 	{
-		return isAttackingNow() || isRangeAttackingNow() || isCastingNow() || isCastingSimultaneouslyNow();
+		return isAttackingNow() || isRangeAttackingNow() || isCastingNow();
 	}
 	
 	/**
-	 * Verifies if the creature is attacking now.
-	 * @return {@code true} if the creature is attacking now, {@code false} otherwise
+	 * Checks if the entity is currently in an attacking state.<br>
+	 * It compares the current system time against the stored attack end time.
+	 * @return {@code true} if the attack has not finished yet, {@code false} otherwise.
 	 */
 	public boolean isAttackingNow()
 	{
@@ -4045,88 +3646,227 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature is attacking with a ranged weapon.
+	 * Checks if the entity is currently allowed to perform ranged attacks.<br>
+	 * It compares the current system time against the disabled end time.
+	 * @return {@code true} if ranged attacking is enabled, {@code false} otherwise.
 	 */
 	public boolean isRangeAttackingNow()
 	{
-		return _disableBowAttackEndTime > GameTimeTaskManager.getInstance().getGameTicks();
+		return _disableRangedAttackEndTime > System.nanoTime();
 	}
 	
 	/**
-	 * Abort the attack of the Creature and send Server->Client ActionFailed packet.
+	 * Stops the current attack action for this creature.<br>
+	 * This method checks if an attack is currently in progress.<br>
+	 * If true, it calls {@code CreatureAttackTaskManager#abortAttack} and sends a failure packet.
 	 */
 	public void abortAttack()
 	{
 		if (isAttackingNow())
 		{
+			CreatureAttackTaskManager.getInstance().abortAttack(this);
 			sendPacket(ActionFailed.STATIC_PACKET);
 		}
 	}
 	
 	/**
-	 * Abort the cast of the Creature and send Server->Client MagicSkillCanceld/ActionFailed packet.
+	 * Stops all active skill casting for this entity.<br>
+	 * It iterates through every {@code SkillCaster} and calls {@code stopCasting}.<br>
+	 * If the entity is a player, it also clears any queued skills.
 	 */
-	public void abortCast()
+	public void abortAllSkillCasters()
 	{
-		if (_isCastingNow || _isCastingSimultaneouslyNow)
+		for (SkillCaster skillCaster : getSkillCasters())
 		{
-			Future<?> future = _skillCast;
-			
-			// cancels the skill hit scheduled task
-			if (future != null)
-			{
-				future.cancel(true);
-				_skillCast = null;
-			}
-			
-			future = _skillCast2;
-			if (future != null)
-			{
-				future.cancel(true);
-				_skillCast2 = null;
-			}
-			
-			// TODO: Handle removing spawned npc.
-			if (isChanneling())
-			{
-				getSkillChannelizer().stopChanneling();
-			}
-			
-			if (_allSkillsDisabled)
-			{
-				enableAllSkills(); // this remains for forced skill use, e.g. scroll of escape
-			}
-			
-			setCastingNow(false);
-			setCastingSimultaneouslyNow(false);
-			
-			// safeguard for cannot be interrupt any more
-			_castInterruptTime = 0;
+			skillCaster.stopCasting(true);
 			if (isPlayer())
 			{
-				getAI().notifyActionFinishCasting(); // setting back previous intention
+				asPlayer().setQueuedSkill(null, null, false, false);
 			}
-			
-			broadcastPacket(new MagicSkillCanceled(getObjectId())); // broadcast packet to stop animations client-side
-			sendPacket(ActionFailed.STATIC_PACKET); // send an "action failed" packet to the caster
 		}
 	}
 	
 	/**
-	 * Update the position of the Creature during a movement and return True if the movement is finished.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * At the beginning of the move action, all properties of the movement are stored in the MoveData object called <b>_move</b> of the Creature.<br>
-	 * The position of the start point and of the destination permit to estimated in function of the movement speed the time to achieve the destination.<br>
-	 * When the movement is started (ex : by MovetoLocation), this method will be called each 0.1 sec to estimate and update the Creature position on the server.<br>
-	 * Note, that the current server position can differe from the current client position even if each movement is straight foward.<br>
-	 * That's why, client send regularly a Client->Server ValidatePosition packet to eventually correct the gap on the server.<br>
-	 * But, it's always the server position that is used in range calculation. At the end of the estimated movement time,<br>
-	 * the Creature position is automatically set to the destination position even if the movement is not finished.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: The current Z position is obtained FROM THE CLIENT by the Client->Server ValidatePosition Packet.<br>
-	 * But x and y positions must be calculated to avoid that players try to modify their movement speed.</b></font>
-	 * @return True if the movement is finished
+	 * Checks if the current cast should be cancelled.<br>
+	 * This method determines if a skill is of a normal type.
+	 * @return {@code true} if the cast is aborted, {@code false} otherwise.
+	 */
+	public boolean abortCast()
+	{
+		return abortCast(SkillCaster::isAnyNormalType);
+	}
+	
+	/**
+	 * Attempts to interrupt the skill casting of a target. <br>
+	 * It searches for a {@code SkillCaster} that matches the provided filter.<br>
+	 * If found, it stops the cast and clears any queued skills if the caster is a player.
+	 * @param filter A {@code Predicate} used to identify the specific {@code SkillCaster} to interrupt.
+	 * @return {@code true} if a valid {@code SkillCaster} was found and interrupted, otherwise {@code false}.
+	 */
+	public boolean abortCast(Predicate<SkillCaster> filter)
+	{
+		final SkillCaster skillCaster = getSkillCaster(SkillCaster::canAbortCast, filter);
+		if (skillCaster != null)
+		{
+			skillCaster.stopCasting(true);
+			if (isPlayer())
+			{
+				asPlayer().setQueuedSkill(null, null, false, false);
+			}
+			
+			return true;
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Records the current position in the passing ring like retail.<br>
+	 * A step that stays within 1024 of the last entry and is straight reachable from the entry before it replaces the last entry.
+	 */
+	private void addPassingPosition()
+	{
+		final int x = getX();
+		final int y = getY();
+		final int z = getZ();
+		synchronized (_passingX)
+		{
+			if (_passingCount > 0)
+			{
+				final int previous = (_passingIndex + 14) % 15;
+				final int older = _passingCount > 1 ? (_passingIndex + 13) % 15 : previous;
+				final long deltaX = _passingX[previous] - x;
+				final long deltaY = _passingY[previous] - y;
+				if ((((deltaX * deltaX) + (deltaY * deltaY)) < 1048576) && GeoEngine.getInstance().canMoveToTarget(_passingX[older], _passingY[older], _passingZ[older], x, y, z, getInstanceWorld()))
+				{
+					_passingX[previous] = x;
+					_passingY[previous] = y;
+					_passingZ[previous] = z;
+					return;
+				}
+			}
+			
+			_passingX[_passingIndex] = x;
+			_passingY[_passingIndex] = y;
+			_passingZ[_passingIndex] = z;
+			_passingIndex = (_passingIndex + 1) % 15;
+			_passingCount = Math.min(_passingCount + 1, 15);
+		}
+	}
+	
+	/**
+	 * Clears the passing ring, like retail does on a teleport.
+	 */
+	private void resetPassingPositions()
+	{
+		synchronized (_passingX)
+		{
+			_passingIndex = 0;
+			_passingCount = 0;
+		}
+	}
+	
+	/**
+	 * Picks the newest position this creature passed that the chaser reaches straight, like retail.<br>
+	 * With {@code reachTarget} the position must also reach this creature straight.
+	 * @param chaser The {@code Creature} chasing this creature.
+	 * @param reachTarget Whether the position must also reach this creature straight.
+	 * @return The passing {@code Location}, or {@code null} when none fits.
+	 */
+	public Location getPassingPositionOnSight(Creature chaser, boolean reachTarget)
+	{
+		synchronized (_passingX)
+		{
+			int index = (_passingIndex + 14) % 15;
+			for (int i = 0; i < _passingCount; i++)
+			{
+				final int x = _passingX[index];
+				final int y = _passingY[index];
+				final int z = _passingZ[index];
+				
+				// Retail: the straight tests reach at most 4096.
+				if ((chaser.calculateDistance2D(x, y, z) <= 4096) && GeoEngine.getInstance().canMoveToTarget(chaser.getX(), chaser.getY(), chaser.getZ(), x, y, z, getInstanceWorld()) && (!reachTarget || GeoEngine.getInstance().canMoveToTarget(x, y, z, getX(), getY(), getZ(), getInstanceWorld())))
+				{
+					return new Location(x, y, z);
+				}
+				
+				index = (index + 14) % 15;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Retrieves the creature this creature is moving to, when its AI moves to a pawn.
+	 * @return The chased {@code Creature}, or {@code null} when it is not chasing one.
+	 */
+	private Creature getChasedCreature()
+	{
+		if (!hasAI() || (getAI().getClientMovingToPawnOffset() <= 0))
+		{
+			return null;
+		}
+		
+		final WorldObject target = getAI().getTarget();
+		return (target != null) && target.isCreature() && (target != this) ? target.asCreature() : null;
+	}
+	
+	/**
+	 * Retail: a player on the ground walks every move step along the geodata from where it stands and stops where a closed edge blocks it, a drop of more than 100 is a fall.
+	 * @param x The X coordinate of the step.
+	 * @param y The Y coordinate of the step.
+	 * @param z The Z coordinate the move reaches.
+	 * @param zPrev The Z coordinate before the step.
+	 * @param isFloating {@code true} when flying or swimming.
+	 * @return {@code true} if the step was walked in full, {@code false} if the geodata stopped it short.
+	 */
+	private boolean moveStep(int x, int y, int z, int zPrev, boolean isFloating)
+	{
+		if (!isPlayer() || isFloating || asPlayer().isInVehicle() || !GeoEngine.getInstance().hasGeo(x, y))
+		{
+			super.setXYZ(x, y, z);
+			return true;
+		}
+		
+		final Location reached = GeoEngine.getInstance().getValidLocation(getX(), getY(), zPrev, x, y, z, getInstanceWorld());
+		final int drop = zPrev - reached.getZ();
+		if (drop > 100)
+		{
+			asPlayer().fall(drop);
+		}
+		
+		super.setXYZ(reached.getX(), reached.getY(), reached.getZ());
+		return (reached.getX() == x) && (reached.getY() == y);
+	}
+	
+	/**
+	 * Checks whether a click far below and close by is a fall the geodata correction must keep.<br>
+	 * Only a straight line that reaches the clicked spot without crossing a closed geodata edge counts, so an open ledge still lets the player drop down.
+	 * @param curX The current X coordinate.
+	 * @param curY The current Y coordinate.
+	 * @param curZ The current Z coordinate.
+	 * @param x The clicked X coordinate.
+	 * @param y The clicked Y coordinate.
+	 * @param z The clicked Z coordinate.
+	 * @return {@code true} if the move is a fall the geodata correction must not prevent.
+	 */
+	private boolean isFallDestination(int curX, int curY, int curZ, int x, int y, int z)
+	{
+		if ((curZ - z) <= 300)
+		{
+			return false;
+		}
+		
+		final Location reached = GeoEngine.getInstance().getValidLocation(curX, curY, curZ, x, y, z, getInstanceWorld());
+		return (reached.getX() == x) && (reached.getY() == y);
+	}
+	
+	/**
+	 * Updates the current position of the creature based on its movement data.<br>
+	 * This method calculates the new coordinates and handles collision checks with obstacles.<br>
+	 * It also manages AI intentions and teleports the entity if it moves between ground layers.
+	 * @return {@code true} if the creature has arrived at its destination or was stopped by an obstacle, otherwise {@code false}.
 	 */
 	public boolean updatePosition()
 	{
@@ -4158,124 +3898,10 @@ public abstract class Creature extends WorldObject
 			return false;
 		}
 		
-		final int xPrev = getX();
-		final int yPrev = getY();
 		final int zPrev = getZ(); // The z coordinate may be modified by coordinate synchronizations.
 		double dx = move.xDestination - move.xAccurate;
 		double dy = move.yDestination - move.yAccurate;
 		double dz = move.zDestination - zPrev; // Z coordinate will follow client values.
-		
-		if (isPlayer() && !_isFlying)
-		{
-			// In case of cursor movement, avoid moving through obstacles.
-			if (_cursorKeyMovement)
-			{
-				final double angle = LocationUtil.convertHeadingToDegree(getHeading());
-				final double radian = Math.toRadians(angle);
-				final double course = Math.toRadians(180);
-				final double frontDistance = 10 * (_stat.getMoveSpeed() / 100);
-				final int x1 = (int) (Math.cos(Math.PI + radian + course) * frontDistance);
-				final int y1 = (int) (Math.sin(Math.PI + radian + course) * frontDistance);
-				final int x = xPrev + x1;
-				final int y = yPrev + y1;
-				if (!GeoEngine.getInstance().canMoveToTarget(xPrev, yPrev, zPrev, x, y, zPrev, getInstanceId()))
-				{
-					// Stop at the current position, not lastServerPosition (which is where the move started).
-					// Snapping back to lastServerPosition while the client renders the player at the wall causes a large WASD desync that grows with each pivot against geometry.
-					move.onGeodataPathIndex = -1;
-					stopMove(getLocation());
-					return true;
-				}
-			}
-			else // Mouse click movement.
-			{
-				// Stop movement when player has clicked far away and intersected with an obstacle.
-				final double distance = Math.sqrt((dx * dx) + (dy * dy));
-				if (distance > 3000)
-				{
-					final double angle = LocationUtil.convertHeadingToDegree(getHeading());
-					final double radian = Math.toRadians(angle);
-					final double course = Math.toRadians(180);
-					final double frontDistance = 10 * (_stat.getMoveSpeed() / 100);
-					final int x1 = (int) (Math.cos(Math.PI + radian + course) * frontDistance);
-					final int y1 = (int) (Math.sin(Math.PI + radian + course) * frontDistance);
-					final int x = xPrev + x1;
-					final int y = yPrev + y1;
-					if (!GeoEngine.getInstance().canMoveToTarget(xPrev, yPrev, zPrev, x, y, zPrev, getInstanceId()))
-					{
-						move.onGeodataPathIndex = -1;
-						if (hasAI())
-						{
-							if (getAI().isFollowing())
-							{
-								getAI().stopFollow();
-							}
-							
-							getAI().setIntentionIdle();
-						}
-						
-						return true;
-					}
-				}
-				else // Check for nearby doors or fences.
-				{
-					if (hasAI() && (getAI().getIntention() == Intention.ATTACK)) // Support for player attack with direct movement. Tested at retail on May 11th 2023.
-					{
-						final double angle = LocationUtil.convertHeadingToDegree(getHeading());
-						final double radian = Math.toRadians(angle);
-						final double course = Math.toRadians(180);
-						final double frontDistance = 10 * (_stat.getMoveSpeed() / 100);
-						final int x1 = (int) (Math.cos(Math.PI + radian + course) * frontDistance);
-						final int y1 = (int) (Math.sin(Math.PI + radian + course) * frontDistance);
-						final int x = xPrev + x1;
-						final int y = yPrev + y1;
-						if (!GeoEngine.getInstance().canMoveToTarget(xPrev, yPrev, zPrev, x, y, zPrev, getInstanceId()))
-						{
-							move.onGeodataPathIndex = -1;
-							broadcastPacket(new StopMove(this));
-							return true;
-						}
-					}
-					else // Check for nearby doors or fences.
-					{
-						final WorldRegion region = getWorldRegion();
-						if (region != null)
-						{
-							final boolean hasDoors = !region.getDoors().isEmpty();
-							final boolean hasFences = !region.getFences().isEmpty();
-							if (hasDoors || hasFences)
-							{
-								final double angle = LocationUtil.convertHeadingToDegree(getHeading());
-								final double radian = Math.toRadians(angle);
-								final double course = Math.toRadians(180);
-								final double frontDistance = 10 * (_stat.getMoveSpeed() / 100);
-								final int x1 = (int) (Math.cos(Math.PI + radian + course) * frontDistance);
-								final int y1 = (int) (Math.sin(Math.PI + radian + course) * frontDistance);
-								final int x = xPrev + x1;
-								final int y = yPrev + y1;
-								if ((hasDoors && DoorData.getInstance().checkIfDoorsBetween(xPrev, yPrev, zPrev, x, y, zPrev, getInstanceId(), false)) //
-									|| (hasFences && FenceData.getInstance().checkIfFenceBetween(xPrev, yPrev, zPrev, x, y, zPrev, getInstanceId())))
-								{
-									move.onGeodataPathIndex = -1;
-									if (hasAI())
-									{
-										if (getAI().isFollowing())
-										{
-											getAI().stopFollow();
-										}
-										
-										getAI().setIntentionIdle();
-									}
-									
-									stopMove(null);
-									return true;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
 		
 		// Distance from destination.
 		double delta = (dx * dx) + (dy * dy);
@@ -4294,11 +3920,11 @@ public abstract class Creature extends WorldObject
 		final WorldObject target = _target;
 		if ((target != null) && target.isCreature() && hasAI() && (getAI().getIntention() == Intention.ATTACK))
 		{
-			collision = target.asCreature().getTemplate().getCollisionRadius();
+			collision = target.asCreature().getCollisionRadius();
 		}
 		else
 		{
-			collision = getTemplate().getCollisionRadius();
+			collision = getCollisionRadius();
 		}
 		
 		delta = Math.max(0.00001, delta - collision);
@@ -4314,7 +3940,13 @@ public abstract class Creature extends WorldObject
 		if (arrived)
 		{
 			// Set the position of the Creature to the destination.
-			super.setXYZ(move.xDestination, move.yDestination, move.zDestination);
+			if (!moveStep(move.xDestination, move.yDestination, move.zDestination, zPrev, isFloating))
+			{
+				// Retail: a step the geodata blocks ends the move where it stopped.
+				revalidateZone(false);
+				stopMove(null);
+				return true;
+			}
 		}
 		else
 		{
@@ -4328,7 +3960,7 @@ public abstract class Creature extends WorldObject
 				final Spawn spawn = asAttackable().getSpawn();
 				if (spawn != null)
 				{
-					teleToLocation(spawn, getInstanceId(), 0);
+					teleToLocation(spawn, getInstanceWorld());
 					getAttackByList().clear();
 					asAttackable().clearAggroList();
 					getAI().setIntentionIdle();
@@ -4338,10 +3970,22 @@ public abstract class Creature extends WorldObject
 			}
 			
 			// Set the position of the Creature to estimated after parcial move.
-			super.setXYZ((int) move.xAccurate, (int) move.yAccurate, newZ);
+			if (!moveStep((int) move.xAccurate, (int) move.yAccurate, newZ, zPrev, isFloating))
+			{
+				// Retail: a step the geodata blocks ends the move where it stopped.
+				revalidateZone(false);
+				stopMove(null);
+				return true;
+			}
 		}
 		
 		revalidateZone(false);
+		
+		// Retail: every move step goes into the passing ring that chasers follow.
+		if (GeoEngineConfig.PATHFINDING > 0)
+		{
+			addPassingPosition();
+		}
 		
 		// Set the timer of last position update to now.
 		move.moveTimestamp = gameTicks;
@@ -4359,6 +4003,93 @@ public abstract class Creature extends WorldObject
 		return arrived;
 	}
 	
+	/**
+	 * Revalidates the remaining movement against the doors and fences of the surroundings.<br>
+	 * Pathfinding routes around them, but a direct move can still be aimed through one, and these objects are only known once their region is reached.<br>
+	 * The destination is shortened to the last free point, so the creature walks up to the obstacle and stops in front of it.
+	 */
+	public void revalidateMoveDestination()
+	{
+		final MoveData move = _move;
+		if (move == null)
+		{
+			return;
+		}
+		
+		final int curX = getX();
+		final int curY = getY();
+		final int curZ = getZ();
+		
+		// A straight segment check cannot see a door standing uphill, its interpolated height passes below the collision band of the door.<br>
+		// Pathfinding walks cell by cell with the height of each cell, so it is asked instead.
+		// The target is held within reach of the path buffers, so that a path ending short means an obstacle and not merely a target too far away.
+		final int dx = move.xDestination - curX;
+		final int dy = move.yDestination - curY;
+		final double distance = Math.sqrt((dx * dx) + (dy * dy));
+		final int reach = PathFinding.getInstance().getMaxPathDistance();
+		final int targetX;
+		final int targetY;
+		final int targetZ;
+		if (distance > reach)
+		{
+			final double ratio = reach / distance;
+			targetX = curX + (int) (dx * ratio);
+			targetY = curY + (int) (dy * ratio);
+			targetZ = curZ + (int) ((move.zDestination - curZ) * ratio);
+		}
+		else
+		{
+			targetX = move.xDestination;
+			targetY = move.yDestination;
+			targetZ = move.zDestination;
+		}
+		
+		final List<GeoLocation> path = PathFinding.getInstance().findPath(curX, curY, curZ, targetX, targetY, targetZ, getInstanceWorld(), isPlayable());
+		if ((path == null) || path.isEmpty())
+		{
+			return;
+		}
+		
+		// A path reaching its target lands on the target cell, while a blocked one stops far short of it.
+		final GeoLocation lastPoint = path.get(path.size() - 1);
+		final int x = lastPoint.getX();
+		final int y = lastPoint.getY();
+		if ((Math.abs(x - targetX) <= PATH_ENDPOINT_TOLERANCE) && (Math.abs(y - targetY) <= PATH_ENDPOINT_TOLERANCE))
+		{
+			return;
+		}
+		
+		// The path stops short, so the movement ends at the furthest reachable point.
+		move.onGeodataPathIndex = -1; // Set not on geodata path.
+		if ((x == curX) && (y == curY))
+		{
+			// Standing in front of the obstacle already, there is nothing left to walk.
+			if (hasAI())
+			{
+				if (getAI().isFollowing())
+				{
+					getAI().stopFollow();
+				}
+				
+				getAI().setIntentionIdle();
+			}
+			
+			stopMove(null);
+			return;
+		}
+		
+		move.xDestination = x;
+		move.yDestination = y;
+		move.zDestination = lastPoint.getZ();
+		broadcastMoveToLocation(true);
+	}
+	
+	/**
+	 * Updates the current zone status for this entity.<br>
+	 * This method checks if the entity has moved far enough to require a new zone check.<br>
+	 * If {@code force} is {@code true}, it skips the distance check and validates immediately.
+	 * @param force Set to {@code true} to bypass the distance threshold check.
+	 */
 	public void revalidateZone(boolean force)
 	{
 		// This function is called too often from movement code.
@@ -4388,17 +4119,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Stop movement of the Creature (Called by AI Accessor only).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Delete movement data of the Creature</li>
-	 * <li>Set the current position (x,y,z), its current WorldRegion if necessary and its heading</li>
-	 * <li>Remove the WorldObject object from _gmList of GmListTable</li>
-	 * <li>Remove object from _knownObjects and _knownPlayer of all surrounding WorldRegion Creatures</li>
-	 * </ul>
-	 * <font color=#FF0000><b><u>Caution</u>: This method DOESN'T send Server->Client packet StopMove/StopRotation</b></font>
-	 * @param loc
+	 * Stops the movement of the creature.<br>
+	 * This method clears the current movement data.<br>
+	 * It updates the position and heading based on the provided {@code Location}.<br>
+	 * A {@code StopMove} packet is sent to all nearby clients.
+	 * @param loc The new {@code Location} to set for the creature.
 	 */
 	public void stopMove(Location loc)
 	{
@@ -4417,7 +4142,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return Returns the showSummonAnimation.
+	 * Checks if the summon animation should be displayed.
+	 * @return {@code true} if the animation is enabled, {@code false} otherwise.
 	 */
 	public boolean isShowSummonAnimation()
 	{
@@ -4425,7 +4151,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @param showSummonAnimation The showSummonAnimation to set.
+	 * Sets whether the summon animation should be displayed.<br>
+	 * This updates the internal state for summoning effects.
+	 * @param showSummonAnimation The boolean value to set for showing the animation.
 	 */
 	public void setShowSummonAnimation(boolean showSummonAnimation)
 	{
@@ -4433,20 +4161,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Target a WorldObject (add the target to the Creature _target, _knownObject and Creature to _KnownObject of the WorldObject).<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * The WorldObject (including Creature) targeted is identified in <b>_target</b> of the Creature.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Set the _target of Creature to WorldObject</li>
-	 * <li>If necessary, add WorldObject to _knownObject of the Creature</li>
-	 * <li>If necessary, add Creature to _KnownObject of the WorldObject</li>
-	 * <li>If object==null, cancel Attak or Cast</li>
-	 * </ul>
-	 * @param object L2object to target
+	 * Sets the current target for this entity.<br>
+	 * If the provided {@code WorldObject} is {@code null} or not spawned, the target is cleared.
+	 * @param object The {@code WorldObject} to set as the new target.
 	 */
 	public void setTarget(WorldObject object)
 	{
@@ -4460,7 +4177,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the identifier of the WorldObject targeted or -1.
+	 * Retrieves the unique identifier of the current target.<br>
+	 * If there is no active target, it returns {@code 0}.
+	 * @return The {@code int} object ID of the target or {@code 0} if null.
 	 */
 	public int getTargetId()
 	{
@@ -4473,7 +4192,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the WorldObject targeted or null.
+	 * Retrieves the current target of this actor.
+	 * @return the {@code WorldObject} that is currently being targeted, or {@code null} if there is no target.
 	 */
 	public WorldObject getTarget()
 	{
@@ -4481,34 +4201,13 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Calculate movement data for a move to location action and add the Creature to MOVING_OBJECTS of MovementTaskManager (only called by AI Accessor).<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * At the beginning of the move action, all properties of the movement are stored in the MoveData object called <b>_move</b> of the Creature.<br>
-	 * The position of the start point and of the destination permit to estimated in function of the movement speed the time to achieve the destination.<br>
-	 * All Creature in movement are identified in <b>MOVING_OBJECTS</b> of MovementTaskManager that will call the updatePosition method of those Creature each 0.1s.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Get current position of the Creature</li>
-	 * <li>Calculate distance (dx,dy) between current position and destination including offset</li>
-	 * <li>Create and Init a MoveData object</li>
-	 * <li>Set the Creature _move object to MoveData object</li>
-	 * <li>Add the Creature to MOVING_OBJECTS of the MovementTaskManager</li>
-	 * <li>Create a task to notify the AI that Creature arrives at a check point of the movement</li>
-	 * </ul>
-	 * <font color=#FF0000><b><u>Caution</u>: This method DOESN'T send Server->Client packet MoveToPawn/MoveToLocation.</b></font><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>AI : onIntentionMoveTo(Location), onIntentionPickUp(WorldObject), onIntentionInteract(WorldObject)</li>
-	 * <li>FollowTask</li>
-	 * </ul>
-	 * @param xValue The X position of the destination
-	 * @param yValue The Y position of the destination
-	 * @param zValue The Y position of the destination
-	 * @param offsetValue The size of the interaction area of the Creature targeted
+	 * Moves the creature to a specific set of coordinates.<br>
+	 * This method calculates the path and handles movement logic including water, flying, and geodata checks.<br>
+	 * It also manages movement offsets and notifies the AI when the destination is reached.
+	 * @param xValue The target X coordinate.
+	 * @param yValue The target Y coordinate.
+	 * @param zValue The target Z coordinate.
+	 * @param offsetValue The distance to stop from the target location.
 	 */
 	public void moveToLocation(int xValue, int yValue, int zValue, int offsetValue)
 	{
@@ -4564,8 +4263,7 @@ public abstract class Creature extends WorldObject
 		// |   /
 		// |  / distance
 		// | /
-		// |/ angle
-		// X ---------->
+		// The angle is X.
 		// (curx,cury)
 		// @formatter:on
 		
@@ -4575,8 +4273,7 @@ public abstract class Creature extends WorldObject
 		// Check if a movement offset is defined or no distance to go through.
 		if ((offset > 0) || (distance < 1))
 		{
-			// approximation for moving closer when z coordinates are different
-			// TODO: handle Z axis movement better
+			// Approximation for moving closer when Z coordinates are different; TODO: handle Z axis movement better.
 			offset -= Math.abs(dz);
 			if (offset < 5)
 			{
@@ -4613,7 +4310,7 @@ public abstract class Creature extends WorldObject
 		
 		// GEODATA MOVEMENT CHECKS AND PATHFINDING
 		final WorldRegion region = getWorldRegion();
-		move.disregardingGeodata = (region == null) || !region.areNeighborsActive();
+		move.disregardingGeodata = (region == null) || !region.isActive();
 		move.onGeodataPathIndex = -1; // Initialize not on geodata path.
 		if (!move.disregardingGeodata && !_isFlying && !isInWater && !isVehicle() && !_cursorKeyMovement)
 		{
@@ -4624,7 +4321,7 @@ public abstract class Creature extends WorldObject
 			}
 			
 			// Movement checks.
-			if ((GeoEngineConfig.PATHFINDING > 0) && !(this instanceof QuestGuard))
+			if ((GeoEngineConfig.PATHFINDING > 0) && !(this instanceof FriendlyNpc))
 			{
 				int originalX = x;
 				int originalY = y;
@@ -4654,10 +4351,10 @@ public abstract class Creature extends WorldObject
 					|| (!isInVehicle && !isDestinationInWater // Not in vehicle and destination not in water.
 						&& !(isPlayer() && (distance > 3000)) // Should be able to click far away and move.
 						&& !(isMonster() && (Math.abs(dz) > 100) && GeoEngine.getInstance().canSeeTarget(this, _target)) // Monsters can move on ledges.
-						&& !(((curZ - z) > 300) && (distance < 300)))) // Prohibit correcting destination if character wants to fall.
+						&& !((distance < 300) && isFallDestination(curX, curY, curZ, x, y, z)))) // Prohibit correcting destination if character wants to fall.
 				{
 					// Location is different if destination wasn't reached (or just z coord is different).
-					final Location destination = GeoEngine.getInstance().getValidLocation(curX, curY, curZ, x, y, z, getInstanceId());
+					final Location destination = GeoEngine.getInstance().getValidLocation(curX, curY, curZ, x, y, z, getInstanceWorld());
 					x = destination.getX();
 					y = destination.getY();
 					if (!isPlayer())
@@ -4674,59 +4371,32 @@ public abstract class Creature extends WorldObject
 				// Pathfinding checks.
 				if (!directMove && ((originalDistance - distance) > 30) && !isControlBlocked() && !isInVehicle)
 				{
-					// Path calculation -- overrides previous movement check.
-					move.geoPath = PathFinding.getInstance().findPath(curX, curY, curZ, originalX, originalY, originalZ, getInstanceId(), isPlayer());
-					boolean found = (move.geoPath != null) && (move.geoPath.size() > 1);
+					// Retail: a chaser first walks to the newest spot its target passed that sees both of them straight,
+					// and without a path still takes the newest spot it can reach straight.
+					final Creature chased = getChasedCreature();
+					final Location passingPosition = chased == null ? null : chased.getPassingPositionOnSight(this, true);
 					
-					// If path not found and this is an Attackable, attempt to find closest path to destination.
-					if (!found && isAttackable())
+					// Path calculation -- overrides previous movement check.
+					move.geoPath = passingPosition != null ? null : PathFinding.getInstance().findPath(curX, curY, curZ, originalX, originalY, originalZ, getInstanceWorld(), isPlayer());
+					final boolean found = (move.geoPath != null) && (move.geoPath.size() > 1);
+					if (!found)
 					{
-						int xMin = Math.min(curX, originalX);
-						int xMax = Math.max(curX, originalX);
-						int yMin = Math.min(curY, originalY);
-						int yMax = Math.max(curY, originalY);
-						final int maxDiff = Math.min(Math.max(xMax - xMin, yMax - yMin), 500);
-						xMin -= maxDiff;
-						xMax += maxDiff;
-						yMin -= maxDiff;
-						yMax += maxDiff;
-						int destinationX = 0;
-						int destinationY = 0;
-						double shortDistance = Double.MAX_VALUE;
-						double tempDistance;
-						List<GeoLocation> tempPath;
-						for (int sX = xMin; sX < xMax; sX += 500)
-						{
-							for (int sY = yMin; sY < yMax; sY += 500)
-							{
-								final double tdx = sX - originalX;
-								final double tdy = sY - originalY;
-								tempDistance = Math.sqrt((tdx * tdx) + (tdy * tdy));
-								if (tempDistance < shortDistance)
-								{
-									tempPath = PathFinding.getInstance().findPath(curX, curY, curZ, sX, sY, originalZ, getInstanceId(), false);
-									found = (tempPath != null) && (tempPath.size() > 1);
-									if (found)
-									{
-										shortDistance = tempDistance;
-										move.geoPath = tempPath;
-										destinationX = sX;
-										destinationY = sY;
-									}
-								}
-							}
-						}
-						
-						found = (move.geoPath != null) && (move.geoPath.size() > 1);
-						if (found)
-						{
-							originalX = destinationX;
-							originalY = destinationY;
-						}
+						// A one point path is no path, so the destination check below still runs.
+						move.geoPath = null;
 					}
+					
+					final Location straightPosition = found || (passingPosition != null) || (chased == null) ? passingPosition : chased.getPassingPositionOnSight(this, false);
 					
 					if (found)
 					{
+						// A partial path ends at the closest reachable point, so aim for that point instead of the requested target.
+						final GeoLocation lastPoint = move.geoPath.get(move.geoPath.size() - 1);
+						if ((Math.abs(lastPoint.getX() - originalX) > 16) || (Math.abs(lastPoint.getY() - originalY) > 16))
+						{
+							originalX = lastPoint.getX();
+							originalY = lastPoint.getY();
+						}
+						
 						move.onGeodataPathIndex = 0; // On first segment.
 						move.geoPathGtx = gtx;
 						move.geoPathGty = gty;
@@ -4735,6 +4405,18 @@ public abstract class Creature extends WorldObject
 						x = move.geoPath.get(move.onGeodataPathIndex).getX();
 						y = move.geoPath.get(move.onGeodataPathIndex).getY();
 						z = move.geoPath.get(move.onGeodataPathIndex).getZ();
+						dx = x - curX;
+						dy = y - curY;
+						dz = z - curZ;
+						distance = verticalMovementOnly ? (dz * dz) : Math.sqrt((dx * dx) + (dy * dy));
+						sin = dy / distance;
+						cos = dx / distance;
+					}
+					else if (straightPosition != null)
+					{
+						x = straightPosition.getX();
+						y = straightPosition.getY();
+						z = straightPosition.getZ();
 						dx = x - curX;
 						dy = y - curY;
 						dz = z - curZ;
@@ -4762,10 +4444,9 @@ public abstract class Creature extends WorldObject
 				// Verify destination when using mouse movement and no path is found.
 				if (isPlayable() && !_cursorKeyMovement && (move.geoPath == null) //
 					&& !isInVehicle // Not in vehicle.
-					&& (distance < 3000) // Should be able to click far away and move.
-					&& !(((curZ - z) > 300) && (distance < 300))) // Prohibit correcting destination if character wants to fall.
+					&& !((distance < 300) && isFallDestination(curX, curY, curZ, x, y, z))) // Prohibit correcting destination if character wants to fall.
 				{
-					final Location destination = GeoEngine.getInstance().getValidLocation(curX, curY, curZ, x, y, z, getInstanceId());
+					final Location destination = GeoEngine.getInstance().getValidLocation(curX, curY, curZ, x, y, z, getInstanceWorld());
 					x = destination.getX();
 					y = destination.getY();
 					z = destination.getZ();
@@ -4785,7 +4466,7 @@ public abstract class Creature extends WorldObject
 				if (isSummon() && !pendingTargetAction)
 				{
 					// Do not break following owner.
-					if (getAI().getFollowTarget() != asPlayer())
+					if (getAI().getTarget() != asPlayer())
 					{
 						asSummon().setFollowStatus(false);
 						getAI().setIntentionIdle();
@@ -4841,8 +4522,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Move to next route point.
-	 * @return true, if successful
+	 * Updates the current movement data to the next point on the path.<br>
+	 * Checks if the creature is allowed to move and calculates the new destination.<br>
+	 * Registers the actor with the {@code MovementTaskManager} for processing.<br>
+	 * Returns {@code true} if the move was successful, otherwise returns {@code false}.
+	 * @return {@code true} if the movement was updated successfully; {@code false} otherwise.
 	 */
 	public boolean moveToNextRoutePoint()
 	{
@@ -4930,9 +4614,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Validate movement heading.
-	 * @param heading the heading
-	 * @return true, if successful
+	 * Checks if the provided {@code heading} is valid for movement.<br>
+	 * This method updates the current move data if the {@code heading} differs from the stored value.<br>
+	 * It returns {@code true} if the movement is allowed or if it is an initial value.
+	 * @param heading The new direction to validate.
+	 * @return {@code true} if the heading is valid, {@code false} otherwise.
 	 */
 	public boolean validateMovementHeading(int heading)
 	{
@@ -4953,10 +4639,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Check if this object is inside the given 2D radius around the given point.
-	 * @param loc Location of the target
-	 * @param radius the radius around the target
-	 * @return true if the Creature is inside the radius.
+	 * Checks if a location is within a specific 2D distance.<br>
+	 * This method ignores the {@code Z} coordinate during calculation.
+	 * @param loc The {@code ILocational} object containing coordinates.
+	 * @param radius The maximum distance to check against.
+	 * @return {@code true} if the location is within the radius, {@code false} otherwise.
 	 */
 	public boolean isInsideRadius2D(ILocational loc, int radius)
 	{
@@ -4964,12 +4651,13 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Check if this object is inside the given 2D radius around the given point.
-	 * @param x X position of the target
-	 * @param y Y position of the target
-	 * @param z Z position of the target
-	 * @param radius the radius around the target
-	 * @return true if the Creature is inside the radius.
+	 * Checks if a point is within a specific distance from the origin.<br>
+	 * This method uses 2D coordinates for the calculation.
+	 * @param x The x coordinate of the point.
+	 * @param y The y coordinate of the point.
+	 * @param z The z coordinate of the point.
+	 * @param radius The maximum distance to check against.
+	 * @return {@code true} if the point is inside the radius, {@code false} otherwise.
 	 */
 	public boolean isInsideRadius2D(int x, int y, int z, int radius)
 	{
@@ -4977,10 +4665,12 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Check if this object is inside the given 3D radius around the given point.
-	 * @param loc Location of the target
-	 * @param radius the radius around the target
-	 * @return true if the Creature is inside the radius.
+	 * Checks if a location is within a specific 3D distance.<br>
+	 * This method calculates the distance between two points in 3D space.<br>
+	 * It returns {@code true} if the point is inside the given radius.
+	 * @param loc The {@code ILocational} object containing the coordinates.
+	 * @param radius The maximum distance to check against.
+	 * @return {@code true} if the location is within the radius, otherwise {@code false}.
 	 */
 	public boolean isInsideRadius3D(ILocational loc, int radius)
 	{
@@ -4988,12 +4678,13 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Check if this object is inside the given 3D radius around the given point.
-	 * @param x X position of the target
-	 * @param y Y position of the target
-	 * @param z Z position of the target
-	 * @param radius the radius around the target
-	 * @return true if the Creature is inside the radius.
+	 * Checks if a point is within a specific distance from the origin.<br>
+	 * This method uses 3D coordinates to perform the calculation.
+	 * @param x The x coordinate of the point.
+	 * @param y The y coordinate of the point.
+	 * @param z The z coordinate of the point.
+	 * @param radius The maximum distance allowed.
+	 * @return {@code true} if the point is inside the radius, otherwise {@code false}.
 	 */
 	public boolean isInsideRadius3D(int x, int y, int z, int radius)
 	{
@@ -5001,9 +4692,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * <b><u>Overridden in</u>:</b>
-	 * <li>Player</li>
-	 * @return True if arrows are available.
+	 * Checks if the actor has arrows and equips them.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the action was successful.
 	 */
 	protected boolean checkAndEquipArrows()
 	{
@@ -5011,13 +4702,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Add Exp and Sp to the Creature.<br>
-	 * <br>
-	 * <b><u>Overridden in</u>:</b>
-	 * <li>Player</li>
-	 * <li>Pet</li><br>
-	 * @param addToExp
-	 * @param addToSp
+	 * This is a dummy method for adding experience and skill points.<br>
+	 * It is intended to be overridden by {@code Player} or pet classes.<br>
+	 * The method does not perform any actions in this base class.
+	 * @param addToExp The amount of experience to add.
+	 * @param addToSp The amount of skill points to add.
 	 */
 	public synchronized void addExpAndSp(double addToExp, double addToSp)
 	{
@@ -5053,57 +4742,99 @@ public abstract class Creature extends WorldObject
 	public abstract ItemTemplate getSecondaryWeaponItem();
 	
 	/**
-	 * Manage hit process (called by Hit Task).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>If the attacker/target is dead or use fake death, notify the AI with CANCEL and send a Server->Client packet ActionFailed (if attacker is a Player)</li>
-	 * <li>If attack isn't aborted, send a message system (critical hit, missed...) to attacker/target if they are Player</li>
-	 * <li>If attack isn't aborted and hit isn't missed, reduce HP of the target and calculate reflection damage to reduce HP of attacker if necessary</li>
-	 * <li>if attack isn't aborted and hit isn't missed, manage attack or cast break of the target (calculating rate, sending message...)</li>
-	 * </ul>
-	 * @param target The Creature targeted
-	 * @param damageValue Number of HP to reduce
-	 * @param crit True if hit is critical
-	 * @param miss True if hit is missed
-	 * @param shld True if shield is efficient
-	 * @param soulshot True if SoulShot are charged
-	 * @param rechargeShots True if SoulShots are re-charged
+	 * Handles the logic for when an attack hits a target but is not a dual-hit.<br>
+	 * This method processes individual hits from an {@code Attack}.<br>
+	 * It checks if targets are valid and within range before applying damage.<br>
+	 * It also handles specific logic for ranged weapons and visibility.
+	 * @param weapon The {@code Weapon} used to perform the attack.
+	 * @param attack The {@code Attack} object containing hit data.
+	 * @param hitTime The time at which the hit occurred.
+	 * @param attackTime The total time of the attack.
 	 */
-	public void onHitTimer(Creature target, int damageValue, boolean crit, boolean miss, byte shld, boolean soulshot, boolean rechargeShots)
+	public void onHitTimeNotDual(Weapon weapon, Attack attack, int hitTime, int attackTime)
 	{
-		// If the attacker/target is dead or use fake death, notify the AI with CANCEL
-		// and send a Server->Client packet ActionFailed (if attacker is a Player)
-		if ((target == null) || isAlikeDead())
+		if (isAlikeDead())
 		{
 			getAI().notifyActionCancel();
 			return;
 		}
 		
-		// Check if fake players should aggro each other.
-		if (isFakePlayer() && !FakePlayersConfig.FAKE_PLAYER_AGGRO_FPC && target.isFakePlayer())
+		for (Hit hit : attack.getHits())
 		{
-			return;
-		}
-		
-		if ((isNpc() && target.isAlikeDead()) || target.isDead() || (!isInSurroundingRegion(target) && !isDoor()))
-		{
-			// getAI().setIntentionActive();
-			// Some times attack is processed but target die before the hit
-			// So we need to recharge shot for next attack
-			if (rechargeShots)
+			final Creature target = hit.getTarget().asCreature();
+			if ((target == null) || target.isDead() || !isInSurroundingRegion(target))
 			{
-				rechargeShots(true, false);
+				continue;
 			}
 			
+			if (hit.isMiss())
+			{
+				// Notify target AI.
+				if (target.hasAI())
+				{
+					target.getAI().notifyActionEvaded(this);
+				}
+				
+				notifyAttackAvoid(target, false);
+			}
+			else
+			{
+				// Avoid arrows dealing damage when the target hides behind something.
+				if ((weapon != null) && weapon.getItemType().isRanged() && !GeoEngine.getInstance().canSeeTarget(this, target))
+				{
+					if (target.isPlayer())
+					{
+						final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_AVOIDED_S1_S_ATTACK);
+						sm.addString(getName());
+						target.sendPacket(sm);
+					}
+					
+					if (isPlayer())
+					{
+						sendPacket(SystemMessageId.YOU_HAVE_MISSED);
+					}
+					continue;
+				}
+				
+				onHitTarget(target, weapon, hit);
+			}
+		}
+		
+		CreatureAttackTaskManager.getInstance().onAttackFinish(this, attack, attackTime - hitTime);
+	}
+	
+	/**
+	 * Handles the logic for the first hit of a dual attack.<br>
+	 * It notifies the task manager and processes the primary hit result.<br>
+	 * If the target is invalid or out of range, the action is cancelled.
+	 * @param weapon The {@code Weapon} used to perform the attack.
+	 * @param attack The {@code Attack} object containing hit data.
+	 * @param hitTime The time at which the hit occurred.
+	 * @param attackTime The total duration of the attack.
+	 * @param delayForSecondAttack The delay before the second part of the dual attack.
+	 */
+	public void onFirstHitTimeForDual(Weapon weapon, Attack attack, int hitTime, int attackTime, int delayForSecondAttack)
+	{
+		if (isAlikeDead())
+		{
 			getAI().notifyActionCancel();
-			sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
-		if (miss)
+		CreatureAttackTaskManager.getInstance().onSecondHitTimeForDual(this, weapon, attack, hitTime, attackTime, delayForSecondAttack);
+		
+		// First dual attack is the first hit only.
+		final Hit hit = attack.getHits().get(0);
+		final Creature target = hit.getTarget().asCreature();
+		if ((target == null) || target.isDead() || !isInSurroundingRegion(target))
 		{
-			// Notify target AI
+			getAI().notifyActionCancel();
+			return;
+		}
+		
+		if (hit.isMiss())
+		{
+			// Notify target AI.
 			if (target.hasAI())
 			{
 				target.getAI().notifyActionEvaded(this);
@@ -5111,15 +4842,81 @@ public abstract class Creature extends WorldObject
 			
 			notifyAttackAvoid(target, false);
 		}
-		// else
-		// {
-		// If we didn't miss the hit, discharge the shoulshots, if any.
-		// setChargedShot(ShotType.SOULSHOTS, false);
-		// }
+		else
+		{
+			onHitTarget(target, weapon, hit);
+		}
+	}
+	
+	/**
+	 * Handles the logic for the second hit of a dual attack.<br>
+	 * This method processes all hits in an {@code Attack} except for the first one.<br>
+	 * It updates the target status and notifies the task manager when finished.
+	 * @param weapon The {@code Weapon} used to perform the attack.
+	 * @param attack The {@code Attack} object containing hit data.
+	 * @param hitTime1 The time of the first hit.
+	 * @param hitTime2 The time of the second hit.
+	 * @param attackTime The total time for the attack sequence.
+	 */
+	public void onSecondHitTimeForDual(Weapon weapon, Attack attack, int hitTime1, int hitTime2, int attackTime)
+	{
+		if (isAlikeDead())
+		{
+			getAI().notifyActionCancel();
+			return;
+		}
+		
+		// Second dual attack is the remaining hits (first hit not included).
+		final List<Hit> attackHits = attack.getHits();
+		for (int i = 1; i < attackHits.size(); i++)
+		{
+			final Hit hit = attackHits.get(i);
+			final Creature target = hit.getTarget().asCreature();
+			if ((target == null) || target.isDead() || !isInSurroundingRegion(target))
+			{
+				continue;
+			}
+			
+			if (hit.isMiss())
+			{
+				// Notify target AI.
+				if (target.hasAI())
+				{
+					target.getAI().notifyActionEvaded(this);
+				}
+				
+				notifyAttackAvoid(target, false);
+			}
+			else
+			{
+				onHitTarget(target, weapon, hit);
+			}
+		}
+		
+		CreatureAttackTaskManager.getInstance().onAttackFinish(this, attack, attackTime - (hitTime1 + hitTime2));
+	}
+	
+	/**
+	 * Handles the logic when a creature successfully hits a target.<br>
+	 * This method reduces the target's health and notifies relevant scripts.<br>
+	 * It also checks for triggered skills and applies weapon special effects.
+	 * @param target The {@code Creature} being attacked.
+	 * @param weapon The {@code Weapon} used to perform the attack.
+	 * @param hit The {@code Hit} object containing damage and critical status information.
+	 */
+	public void onHitTarget(Creature target, Weapon weapon, Hit hit)
+	{
+		// Check if fake players should aggro each other.
+		if (isFakePlayer() && !FakePlayersConfig.FAKE_PLAYER_AGGRO_FPC && target.isFakePlayer())
+		{
+			return;
+		}
+		
+		final boolean hitCritical = hit.isCritical();
 		
 		// Send message about damage/crit or miss
-		int damage = damageValue;
-		sendDamageMessage(target, damage, false, crit, miss);
+		int damage = hit.getDamage();
+		sendDamageMessage(target, damage, false, hitCritical, false);
 		
 		// Check Raidboss attack Creature will be petrified if attacking a raid that's more than 8 levels lower
 		if (target.isRaid() && target.giveRaidCurse() && !NpcConfig.RAID_DISABLE_CURSE && (getLevel() > (target.getLevel() + 8)))
@@ -5147,42 +4944,49 @@ public abstract class Creature extends WorldObject
 			enemy.getAI().clientStartAutoAttack();
 		}
 		
-		if (!miss && (damage > 0))
+		if (damage > 0)
 		{
-			final Weapon weapon = getActiveWeaponItem();
 			final boolean isBow = (weapon != null) && (weapon.getItemType() == WeaponType.BOW);
+			final boolean isRaid = target.isRaid();
 			int reflectedDamage = 0;
 			if (!isBow && !target.isInvul()) // Do not reflect if weapon is of type bow or target is invunlerable
 			{
 				// quick fix for no drop from raid if boss attack high-level char with damage reflection
-				if (!target.isRaid() || (asPlayer() == null) || (asPlayer().getLevel() <= (target.getLevel() + 8)))
+				if (!isRaid || (asPlayer() == null) || (asPlayer().getLevel() <= (target.getLevel() + 8)))
 				{
 					// Reduce HP of the target and calculate reflection damage to reduce HP of attacker if necessary.
-					final double reflectPercent = target.getStat().calcStat(Stat.REFLECT_DAMAGE_PERCENT, 0, null, null);
+					final double reflectPercent = target.getStat().getValue(Stat.REFLECT_DAMAGE_PERCENT, 0);
 					if (reflectPercent > 0)
 					{
 						reflectedDamage = (int) ((reflectPercent / 100.) * damage);
-						if (reflectedDamage > target.getMaxHp())
+						final int targetMaxHp = target.getMaxHp();
+						if (reflectedDamage > targetMaxHp)
 						{
-							reflectedDamage = target.getMaxHp();
+							reflectedDamage = targetMaxHp;
 						}
 					}
 				}
 			}
 			
+			// Normal hits by a cursed weapon owner, or by a Hero on the owner, take all of the target's CP.
+			if (isPlayer() && target.isPlayer() && (asPlayer().isCursedWeaponEquipped() || (asPlayer().isHero() && target.asPlayer().isCursedWeaponEquipped())))
+			{
+				target.setCurrentCp(0);
+			}
+			
 			// reduce targets HP
 			target.reduceCurrentHp(damage, this, null);
-			target.notifyDamageReceived(damage, this, null, crit, false);
+			target.notifyDamageReceived(damage, this, null, hitCritical, false);
 			if (reflectedDamage > 0)
 			{
 				reduceCurrentHp(reflectedDamage, target, true, false, null);
-				notifyDamageReceived(reflectedDamage, target, null, crit, false);
+				notifyDamageReceived(reflectedDamage, target, null, hitCritical, false);
 			}
 			
 			if (!isBow) // Do not absorb if weapon is of type bow
 			{
 				// Absorb HP from the damage inflicted.
-				double absorbPercent = _stat.calcStat(Stat.ABSORB_DAMAGE_PERCENT, 0, null, null);
+				double absorbPercent = _stat.getValue(Stat.ABSORB_DAMAGE_PERCENT, 0);
 				if (absorbPercent > 0)
 				{
 					final int maxCanAbsorb = (int) (_stat.getMaxRecoverableHp() - _status.getCurrentHp());
@@ -5199,7 +5003,7 @@ public abstract class Creature extends WorldObject
 				}
 				
 				// Absorb MP from the damage inflicted
-				absorbPercent = _stat.calcStat(Stat.ABSORB_MANA_DAMAGE_PERCENT, 0, null, null);
+				absorbPercent = _stat.getValue(Stat.ABSORB_MANA_DAMAGE_PERCENT, 0);
 				if (absorbPercent > 0)
 				{
 					final int maxCanAbsorb = (int) (_stat.getMaxRecoverableMp() - _status.getCurrentMp());
@@ -5233,7 +5037,7 @@ public abstract class Creature extends WorldObject
 			}
 			
 			// Manage attack or cast break of the target (calculating rate, sending message...)
-			if (!target.isRaid() && Formulas.calcAtkBreak(target, damage))
+			if (!isRaid && Formulas.calcAtkBreak(target, damage))
 			{
 				target.breakAttack();
 				target.breakCast();
@@ -5243,29 +5047,48 @@ public abstract class Creature extends WorldObject
 			{
 				for (OptionSkillHolder holder : _triggerSkills.values())
 				{
-					if (((!crit && (holder.getSkillType() == OptionSkillType.ATTACK)) || ((holder.getSkillType() == OptionSkillType.CRITICAL) && crit)) && (Rnd.get(100) < holder.getChance()))
+					if (((!hitCritical && (holder.getSkillType() == OptionSkillType.ATTACK)) || ((holder.getSkillType() == OptionSkillType.CRITICAL) && hitCritical)) && (Rnd.get(100) < holder.getChance()))
 					{
-						makeTriggerCast(holder.getSkill(), target);
+						SkillCaster.triggerCast(this, target, holder.getSkill(), null, false);
 					}
 				}
 			}
 			
 			// Launch weapon onCritical Special ability effect if available
-			if (crit && (weapon != null))
+			if (hitCritical && (weapon != null))
 			{
 				weapon.castOnCriticalSkill(this, target);
 			}
 		}
-		
-		// Recharge any active auto-soulshot tasks for current creature.
-		if (rechargeShots)
-		{
-			rechargeShots(true, false);
-		}
 	}
 	
 	/**
-	 * Break an attack and send Server->Client ActionFailed packet and a System Message to the Creature.
+	 * Handles logic after an {@code Attack} has finished.<br>
+	 * This method recharges auto-soulshot tasks if a hit was successful.<br>
+	 * It also notifies the AI that the character is ready for the next action.
+	 * @param attack The {@code Attack} object that just completed.
+	 */
+	public void onAttackFinish(Attack attack)
+	{
+		// Recharge any active auto-soulshot tasks for current creature after the attack has successfully hit.
+		for (Hit hit : attack.getHits())
+		{
+			if (!hit.isMiss())
+			{
+				setChargedShot(ShotType.SOULSHOTS, false);
+				rechargeShots(true, false);
+				break;
+			}
+		}
+		
+		// Notify that this character is ready to act for the next attack.
+		getAI().notifyActionReadyToAct();
+	}
+	
+	/**
+	 * Stops the current attack if the creature is already attacking.<br>
+	 * This method calls {@code abortAttack()} to cancel the action.<br>
+	 * If the actor is a player, it sends a failure system message.
 	 */
 	public void breakAttack()
 	{
@@ -5282,15 +5105,18 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Break a cast and send Server->Client ActionFailed packet and a System Message to the Creature.
+	 * Interrupts the current magic skill casting process.<br>
+	 * This method identifies if a normal type magic skill is being cast.<br>
+	 * It stops the casting and sends an interruption message to the player if applicable.
 	 */
 	public void breakCast()
 	{
-		// damage can only cancel magical & static skills
-		if (_isCastingNow && canAbortCast() && (_lastSkillCast != null) && (_lastSkillCast.isMagic() || _lastSkillCast.isStatic()))
+		// Break only one skill at a time while casting.
+		final SkillCaster skillCaster = getSkillCaster(SkillCaster::isAnyNormalType);
+		if ((skillCaster != null) && skillCaster.getSkill().isMagic())
 		{
-			// Abort the cast of the Creature and send Server->Client MagicSkillCanceld/ActionFailed packet.
-			abortCast();
+			// Abort the cast of the Creature and send Server->Client MagicSkillCanceled/ActionFailed packet.
+			skillCaster.stopCasting(true);
 			
 			if (isPlayer())
 			{
@@ -5301,10 +5127,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Reduce the arrow number of the Creature.<br>
-	 * <br>
-	 * <b><u>Overridden in</u>:</b>
-	 * <li>Player</li><br>
+	 * This method is a placeholder for reducing the arrow count.<br>
+	 * It currently performs no actions.
 	 */
 	protected void reduceArrowCount()
 	{
@@ -5312,16 +5136,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Manage Forced attack (shift + select target).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>If Creature or target is in a town area, send a system message TARGET_IN_PEACEZONE a Server->Client packet ActionFailed</li>
-	 * <li>If target is confused, send a Server->Client packet ActionFailed</li>
-	 * <li>If Creature is a Artefact, send a Server->Client packet ActionFailed</li>
-	 * <li>Send a Server->Client packet MyTargetSelected to start attack and Notify AI with ATTACK</li>
-	 * </ul>
-	 * @param player The Player to attack
+	 * Handles the logic for a forced attack action initiated by a player.<br>
+	 * This method checks if the attack is valid based on zone rules, olympiad status, and target state.<br>
+	 * If all conditions are met, it notifies the AI to begin attacking the target.
+	 * @param player The {@code Player} who is attempting to perform the forced attack.
 	 */
 	@Override
 	public void onForcedAttack(Player player)
@@ -5334,24 +5152,23 @@ public abstract class Creature extends WorldObject
 			return;
 		}
 		
-		if (player.isInOlympiadMode() && (player.getTarget() != null) && player.getTarget().isPlayable())
+		if (player.isInOlympiadMode())
 		{
-			Player target = null;
-			final WorldObject object = player.getTarget();
-			if ((object != null) && object.isPlayable())
+			final WorldObject playerTarget = player.getTarget();
+			if ((playerTarget != null) && playerTarget.isPlayable())
 			{
-				target = object.asPlayer();
-			}
-			
-			if ((target == null) || (target.isInOlympiadMode() && (!player.isOlympiadStart() || (player.getOlympiadGameId() != target.getOlympiadGameId()))))
-			{
-				// If Player is in Olympia and the match isn't already start, send a Server->Client packet ActionFailed.
-				player.sendPacket(ActionFailed.STATIC_PACKET);
-				return;
+				final Player target = playerTarget.asPlayer();
+				if (target.isInOlympiadMode() && (!player.isOlympiadStart() || (player.getOlympiadGameId() != target.getOlympiadGameId())))
+				{
+					// If Player is in Olympia and the match isn't already start, send a Server->Client packet ActionFailed.
+					player.sendPacket(ActionFailed.STATIC_PACKET);
+					return;
+				}
 			}
 		}
 		
-		if ((player.getTarget() != null) && !player.getTarget().canBeAttacked() && !player.getAccessLevel().allowPeaceAttack())
+		final WorldObject forcedAttackTarget = player.getTarget();
+		if ((forcedAttackTarget != null) && !forcedAttackTarget.canBeAttacked() && !player.getAccessLevel().allowPeaceAttack())
 		{
 			// If target is not attackable, send a Server->Client packet ActionFailed.
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -5378,29 +5195,50 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @param attacker
-	 * @return True if inside peace zone.
+	 * Checks if the attacker is currently in a peace zone.<br>
+	 * This method determines if combat should be restricted based on location.
+	 * @param attacker The {@code Player} who initiated the action.
+	 * @return {@code true} if the area is a peace zone, {@code false} otherwise.
 	 */
-	public boolean isInsidePeaceZone(Player attacker)
+	public boolean isInsidePeaceZone(WorldObject attacker)
 	{
 		return isInsidePeaceZone(attacker, this);
 	}
 	
+	/**
+	 * Checks if the {@code attacker} is allowed to attack the {@code target} within a peace zone.<br>
+	 * This method verifies that the player does not have special permissions and is currently in a restricted area.
+	 * @param attacker The {@code Player} attempting to perform an action.
+	 * @param target The {@code WorldObject} being targeted by the player.
+	 * @return {@code true} if the attack is prohibited by peace zone rules, {@code false} otherwise.
+	 */
 	public boolean isInsidePeaceZone(Player attacker, WorldObject target)
 	{
 		return (!attacker.getAccessLevel().allowPeaceAttack() && isInsidePeaceZone((WorldObject) attacker, target));
 	}
 	
+	/**
+	 * Checks if the attack is allowed based on peace zone rules.<br>
+	 * This method verifies if either the {@code attacker} or the {@code target} are in a protected area.<br>
+	 * It also considers player reputation and access levels to determine the result.
+	 * @param attacker The object initiating the attack.
+	 * @param target The object being attacked.
+	 * @return {@code true} if the action is permitted within peace zones, {@code false} otherwise.
+	 */
 	public boolean isInsidePeaceZone(WorldObject attacker, WorldObject target)
 	{
-		if ((target == null) || !((target.isPlayable() || target.isFakePlayer()) && attacker.isPlayable()))
+		final Instance instanceWorld = getInstanceWorld();
+		if ((target == null) || !((target.isPlayable() || target.isFakePlayer()) && attacker.isPlayable()) || ((instanceWorld != null) && instanceWorld.isPvP()))
 		{
 			return false;
 		}
 		
-		if (InstanceManager.getInstance().getInstance(getInstanceId()).isPvP())
+		// A cursed weapon owner and players of level 20 or lower cannot fight each other.
+		final Player attackingPlayer = attacker.asPlayer();
+		final Player attackedPlayer = target.asPlayer();
+		if ((attackingPlayer != null) && (attackedPlayer != null) && ((attackingPlayer.isCursedWeaponEquipped() && (attackedPlayer.getLevel() <= 20)) || (attackedPlayer.isCursedWeaponEquipped() && (attackingPlayer.getLevel() <= 20))))
 		{
-			return false;
+			return true;
 		}
 		
 		if (PlayerConfig.ALT_GAME_KARMA_PLAYER_CAN_BE_KILLED_IN_PEACEZONE)
@@ -5423,7 +5261,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return true if this character is inside an active grid.
+	 * Checks if the current entity is located in an active region.<br>
+	 * This method verifies that the {@code WorldRegion} is not {@code null}.<br>
+	 * It also checks if the region's active state is {@code true}.
+	 * @return {@code true} if the entity is in an active region, {@code false} otherwise.
 	 */
 	public boolean isInActiveRegion()
 	{
@@ -5432,7 +5273,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return True if the Creature has a Party in progress.
+	 * Checks if the current entity is part of a party.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the entity is in a party, otherwise {@code false}.
 	 */
 	public boolean isInParty()
 	{
@@ -5440,7 +5283,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the Party object of the Creature.
+	 * Retrieves the {@code Party} associated with this creature.<br>
+	 * This method currently returns {@code null}.
+	 * @return the {@code Party} object or {@code null} if no party exists.
 	 */
 	public Party getParty()
 	{
@@ -5448,47 +5293,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the Attack Speed of the Creature (delay (in milliseconds) before next attack).
-	 */
-	public int calculateTimeBetweenAttacks()
-	{
-		return (int) (500000 / _stat.getPAtkSpd());
-	}
-	
-	/**
-	 * @param weapon
-	 * @return the Reuse Time of Attack (used for bow delay)
-	 */
-	public int calculateReuseTime(Weapon weapon)
-	{
-		if ((weapon == null) || (weapon.getReuseDelay() == 0))
-		{
-			return 0;
-		}
-		
-		return (int) ((weapon.getReuseDelay() * 333) / _stat.getPAtkSpd());
-	}
-	
-	/**
-	 * Add a skill to the Creature _skills and its Func objects to the calculator set of the Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * All skills own by a Creature are identified in <b>_skills</b><br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Replace oldSkill by newSkill or Add the newSkill</li>
-	 * <li>If an old skill has been replaced, remove all its Func objects of Creature calculator set</li>
-	 * <li>Add Func objects of newSkill to the calculator set of the Creature</li>
-	 * </ul>
-	 * <br>
-	 * <b><u>Overridden in</u>:</b>
-	 * <ul>
-	 * <li>Player : Save update in the character_skills table of the database</li>
-	 * </ul>
-	 * @param newSkill The Skill to add to the Creature
-	 * @return The Skill replaced or null if just added a new Skill
+	 * Adds a new {@code Skill} to the creature.<br>
+	 * If a skill with the same ID already exists, it is replaced by the new one.<br>
+	 * The method handles removing old stats and applying new effects automatically.
+	 * @param newSkill The {@code Skill} object to add or replace.
+	 * @return The {@code Skill} that was replaced, or {@code null} if no skill was replaced.
 	 */
 	public Skill addSkill(Skill newSkill)
 	{
@@ -5498,38 +5307,57 @@ public abstract class Creature extends WorldObject
 			// Replace oldSkill by newSkill or Add the newSkill.
 			oldSkill = _skills.put(newSkill.getId(), newSkill);
 			
-			// If an old skill has been replaced, remove all its Func objects.
+			// If an old skill has been replaced, stop its effects.
 			if (oldSkill != null)
 			{
-				removeStatsOwner(oldSkill);
-				
 				if (oldSkill.isPassive())
 				{
 					stopSkillEffects(SkillFinishType.NORMAL, oldSkill.getId());
 				}
+				
+				getStat().recalculateStats(true);
 			}
 			
-			// Add Func objects of newSkill to the calculator set of the Creature
-			addStatFuncs(newSkill.getStatFuncs(null, this));
 			if (newSkill.isPassive())
 			{
-				newSkill.applyEffects(this, this, false, true, false, 0);
+				newSkill.applyEffects(this, this, false, true, false, 0, null);
 			}
 		}
 		
 		return oldSkill;
 	}
 	
+	/**
+	 * Removes a specific skill from the actor.<br>
+	 * This method handles the removal logic based on the provided {@code Skill} object.
+	 * @param skill The {@code Skill} object to be removed.
+	 * @param cancelEffect Set to {@code true} to stop any active effects of the skill, or {@code false} otherwise.
+	 * @return The removed {@code Skill} object, or {@code null} if the input was {@code null}.
+	 */
 	public Skill removeSkill(Skill skill, boolean cancelEffect)
 	{
 		return (skill != null) ? removeSkill(skill.getId(), cancelEffect) : null;
 	}
 	
+	/**
+	 * Removes a specific skill from the actor based on its unique identifier.<br>
+	 * This method searches for the skill matching {@code skillId}.<br>
+	 * It returns the removed {@code Skill} object.
+	 * @param skillId The unique ID of the skill to be removed.
+	 * @return The {@code Skill} object that was removed, or {@code null} if not found.
+	 */
 	public Skill removeSkill(int skillId)
 	{
 		return removeSkill(skillId, true);
 	}
 	
+	/**
+	 * Removes a specific skill from the creature.<br>
+	 * This method also handles stopping active casts and effects based on the provided flags.
+	 * @param skillId The unique identifier of the skill to remove.
+	 * @param cancelEffect If {@code true}, it will stop all active effects for this skill.
+	 * @return The {@code Skill} object that was removed, or {@code null} if no such skill existed.
+	 */
 	public Skill removeSkill(int skillId, boolean cancelEffect)
 	{
 		// Remove the skill from the Creature _skills.
@@ -5539,21 +5367,13 @@ public abstract class Creature extends WorldObject
 		if (oldSkill != null)
 		{
 			// Stop casting if this skill is used right now.
-			if ((_lastSkillCast != null) && _isCastingNow && (oldSkill.getId() == _lastSkillCast.getId()))
-			{
-				abortCast();
-			}
-			
-			if ((_lastSimultaneousSkillCast != null) && _isCastingSimultaneouslyNow && (oldSkill.getId() == _lastSimultaneousSkillCast.getId()))
-			{
-				abortCast();
-			}
+			abortCast(s -> s.getSkill().getId() == skillId);
 			
 			// Stop effects.
 			if (cancelEffect || oldSkill.isToggle() || oldSkill.isPassive())
 			{
-				removeStatsOwner(oldSkill);
 				stopSkillEffects(SkillFinishType.REMOVED, oldSkill.getId());
+				getStat().recalculateStats(true);
 			}
 		}
 		
@@ -5561,10 +5381,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * All skills own by a Creature are identified in <b>_skills</b> the Creature
-	 * @return all skills own by the Creature in a table of Skill.
+	 * Retrieves all skills associated with this entity.<br>
+	 * This method returns a collection of {@code Skill} objects.
+	 * @return A {@code Collection} containing all {@code Skill} instances.
 	 */
 	public Collection<Skill> getAllSkills()
 	{
@@ -5572,7 +5391,8 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the map containing this character skills.
+	 * Retrieves the collection of skills for this entity.
+	 * @return a {@code Map} where the key is an {@code Integer} and the value is a {@code Skill}.
 	 */
 	public Map<Integer, Skill> getSkills()
 	{
@@ -5580,9 +5400,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Return the level of a skill owned by the Creature.
-	 * @param skillId The identifier of the Skill whose level must be returned
-	 * @return The level of the Skill identified by skillId
+	 * Retrieves the level of a specific skill.<br>
+	 * This method checks if the actor knows the skill associated with {@code skillId}.<br>
+	 * If the skill is not known, it returns {@code 0}.
+	 * @param skillId The unique identifier for the skill.
+	 * @return The current level of the skill or {@code 0} if unknown.
 	 */
 	public int getSkillLevel(int skillId)
 	{
@@ -5591,8 +5413,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @param skillId The identifier of the Skill to check the knowledge
-	 * @return the skill from the known skill.
+	 * Retrieves a specific skill from the list of known skills.<br>
+	 * This method looks up the skill using the provided unique identifier.
+	 * @param skillId The unique ID of the skill to retrieve.
+	 * @return The {@code Skill} object if found, or {@code null} if it does not exist.
 	 */
 	public Skill getKnownSkill(int skillId)
 	{
@@ -5600,762 +5424,70 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Return the number of buffs affecting this Creature.
-	 * @return The number of Buffs affecting this Creature
+	 * Retrieves the total number of active buffs.<br>
+	 * This method calls {@code getBuffCount()} on the internal effect list.
+	 * @return The current count of buffs as an {@code int}.
 	 */
 	public int getBuffCount()
 	{
 		return _effectList.getBuffCount();
 	}
 	
+	/**
+	 * Retrieves the current number of dance effects active on this entity.<br>
+	 * This value is fetched from the internal {@code EffectList}.
+	 * @return The total count of dance effects as an {@code int}.
+	 */
 	public int getDanceCount()
 	{
 		return _effectList.getDanceCount();
 	}
 	
-	/**
-	 * Manage the magic skill launching task (MP, HP, Item consumation...) and display the magic skill animation on client.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Send a Server->Client packet MagicSkillLaunched (to display magic skill animation) to all Player of Creature known players</li>
-	 * <li>Consumme MP, HP and Item if necessary</li>
-	 * <li>Send a Server->Client packet StatusUpdate with MP modification to the Player</li>
-	 * <li>Launch the magic skill in order to calculate its effects</li>
-	 * <li>If the skill type is PDAM, notify the AI of the target with ATTACK</li>
-	 * <li>Notify the AI of the Creature with FINISH_CASTING</li>
-	 * </ul>
-	 * <font color=#FF0000><b><u>Caution</u>: A magic skill casting MUST BE in progress</b></font>
-	 * @param mut
-	 */
-	public void onMagicLaunchedTimer(MagicUseTask mut)
-	{
-		final Skill skill = mut.getSkill();
-		final List<WorldObject> targets = mut.getTargets();
-		if ((skill == null) || (targets == null))
-		{
-			abortCast();
-			return;
-		}
-		
-		if (targets.isEmpty())
-		{
-			switch (skill.getTargetType())
-			{
-				// only AURA-type skills can be cast without target
-				case AURA:
-				case FRONT_AURA:
-				case BEHIND_AURA:
-				case AURA_CORPSE_MOB:
-				case AURA_FRIENDLY:
-				{
-					break;
-				}
-				default:
-				{
-					abortCast();
-					return;
-				}
-			}
-		}
-		
-		// Escaping from under skill's radius and peace zone check. First version, not perfect in AoE skills.
-		int escapeRange = 0;
-		if (skill.getEffectRange() > escapeRange)
-		{
-			escapeRange = skill.getEffectRange();
-		}
-		else if ((skill.getCastRange() < 0) && (skill.getAffectRange() > 80))
-		{
-			escapeRange = skill.getAffectRange();
-		}
-		
-		if (!targets.isEmpty() && (escapeRange > 0))
-		{
-			int skipRange = 0;
-			int skipLOS = 0;
-			int skipPeaceZone = 0;
-			final List<WorldObject> targetList = new ArrayList<>();
-			for (WorldObject target : targets)
-			{
-				if (target.isCreature())
-				{
-					if (!isInsideRadius3D(target.getX(), target.getY(), target.getZ(), escapeRange + _template.getCollisionRadius()))
-					{
-						skipRange++;
-						continue;
-					}
-					
-					// Healing party members should ignore LOS.
-					if (((skill.getTargetType() != TargetType.PARTY) || !skill.hasEffectType(EffectType.HEAL)) //
-						&& (mut.getSkillTime() > 550) && !GeoEngine.getInstance().canSeeTarget(this, target))
-					{
-						skipLOS++;
-						continue;
-					}
-					
-					if (skill.hasNegativeEffect())
-					{
-						if (isPlayer())
-						{
-							if (target.asCreature().isInsidePeaceZone(asPlayer()))
-							{
-								skipPeaceZone++;
-								continue;
-							}
-						}
-						else
-						{
-							if (target.asCreature().isInsidePeaceZone(this, target))
-							{
-								skipPeaceZone++;
-								continue;
-							}
-						}
-					}
-					
-					targetList.add(target);
-				}
-			}
-			
-			if (targetList.isEmpty())
-			{
-				if (isPlayer())
-				{
-					if (skipRange > 0)
-					{
-						sendPacket(SystemMessageId.THE_DISTANCE_IS_TOO_FAR_AND_SO_THE_CASTING_HAS_BEEN_STOPPED);
-					}
-					else if (skipLOS > 0)
-					{
-						sendPacket(SystemMessageId.CANNOT_SEE_TARGET);
-					}
-					else if (skipPeaceZone > 0)
-					{
-						sendMessage("A malicious skill cannot be used in a peace zone.");
-					}
-				}
-				
-				abortCast();
-				return;
-			}
-			
-			mut.setTargets(targetList);
-		}
-		
-		// Ensure that a cast is in progress
-		// Check if player is using fake death.
-		// Static skills can be used while faking death.
-		if ((mut.isSimultaneous() && !_isCastingSimultaneouslyNow) || (!mut.isSimultaneous() && !_isCastingNow) || (isAlikeDead() && !skill.isStatic()))
-		{
-			// now cancels both, simultaneous and normal
-			getAI().notifyActionCancel();
-			return;
-		}
-		
-		mut.setPhase(2);
-		if (mut.getSkillTime() == 0)
-		{
-			onMagicHitTimer(mut);
-		}
-		else
-		{
-			_skillCast = ThreadPool.schedule(mut, 400);
-		}
-	}
-	
-	// Runs in the end of skill casting
-	public void onMagicHitTimer(MagicUseTask mut)
-	{
-		final Skill skill = mut.getSkill();
-		final List<WorldObject> targets = mut.getTargets();
-		if ((skill == null) || (targets == null))
-		{
-			abortCast();
-			return;
-		}
-		
-		try
-		{
-			// Go through targets table
-			for (WorldObject tgt : targets)
-			{
-				if (tgt.isPlayable())
-				{
-					if (isPlayer() && tgt.isSummon())
-					{
-						tgt.asSummon().updateAndBroadcastStatus(1);
-					}
-				}
-				else if (isPlayable() && tgt.isAttackable())
-				{
-					final Creature target = tgt.asCreature();
-					if (skill.getEffectPoint() > 0)
-					{
-						target.asAttackable().reduceHate(this, skill.getEffectPoint());
-					}
-					else if (skill.getEffectPoint() < 0)
-					{
-						target.asAttackable().addDamageHate(this, 0, -skill.getEffectPoint());
-					}
-				}
-			}
-			
-			rechargeShots(skill.useSoulShot(), skill.useSpiritShot());
-			
-			final StatusUpdate su = new StatusUpdate(this);
-			boolean isSendStatus = false;
-			
-			// Consume MP of the Creature and Send the Server->Client packet StatusUpdate with current HP and MP to all other Player to inform
-			final double mpConsume = _stat.getMpConsume(skill);
-			if (mpConsume > 0)
-			{
-				if (mpConsume > _status.getCurrentMp())
-				{
-					sendPacket(SystemMessageId.NOT_ENOUGH_MP);
-					abortCast();
-					return;
-				}
-				
-				_status.reduceMp(mpConsume);
-				su.addAttribute(StatusUpdate.CUR_MP, (int) _status.getCurrentMp());
-				isSendStatus = true;
-			}
-			
-			// Consume HP if necessary and Send the Server->Client packet StatusUpdate with current HP and MP to all other Player to inform
-			if (skill.getHpConsume() > 0)
-			{
-				final double consumeHp = skill.getHpConsume();
-				if (consumeHp >= _status.getCurrentHp())
-				{
-					sendPacket(SystemMessageId.NOT_ENOUGH_HP);
-					abortCast();
-					return;
-				}
-				
-				_status.reduceHp(consumeHp, this, true);
-				su.addAttribute(StatusUpdate.CUR_HP, (int) _status.getCurrentHp());
-				isSendStatus = true;
-			}
-			
-			// Send a Server->Client packet StatusUpdate with MP modification to the Player
-			if (isSendStatus)
-			{
-				sendPacket(su);
-			}
-			
-			// Consume Charges
-			if (isPlayer() && (skill.getChargeConsumeCount() > 0))
-			{
-				asPlayer().decreaseCharges(skill.getChargeConsumeCount());
-			}
-			
-			// Launch the magic skill in order to calculate its effects
-			callSkill(mut.getSkill(), mut.getTargets());
-		}
-		catch (NullPointerException e)
-		{
-			LOGGER.log(Level.WARNING, "onMagicHitTimer: ", e);
-		}
-		
-		if (mut.getSkillTime() > 0)
-		{
-			mut.setCount(mut.getCount() + 1);
-		}
-		
-		mut.setPhase(3);
-		if (mut.getSkillTime() == 0)
-		{
-			onMagicFinalizer(mut);
-		}
-		else
-		{
-			if (mut.isSimultaneous())
-			{
-				_skillCast2 = ThreadPool.schedule(mut, 0);
-			}
-			else
-			{
-				_skillCast = ThreadPool.schedule(mut, 0);
-			}
-		}
-	}
-	
-	// Runs after skillTime
-	public void onMagicFinalizer(MagicUseTask mut)
-	{
-		if (mut.isSimultaneous())
-		{
-			_skillCast2 = null;
-			setCastingSimultaneouslyNow(false);
-			return;
-		}
-		
-		// Cleanup
-		_skillCast = null;
-		_castInterruptTime = 0;
-		
-		// On each repeat recharge shots before cast.
-		if (mut.getCount() > 0)
-		{
-			rechargeShots(mut.getSkill().useSoulShot(), mut.getSkill().useSpiritShot());
-		}
-		
-		// Stop casting
-		setCastingNow(false);
-		setCastingSimultaneouslyNow(false);
-		
-		final Skill skill = mut.getSkill();
-		final WorldObject target = !mut.getTargets().isEmpty() ? mut.getTargets().get(0) : null;
-		
-		// Attack target after skill use.
-		if (skill.nextActionIsAttack() && (_target != this) && (target != null) && (_target == target) && _target.isCreature() && target.canBeAttacked() && (!isPlayer() || !asPlayer().isAutoPlaying()))
-		{
-			final Intention nextIntention = getAI().getNextIntention();
-			if (nextIntention != Intention.MOVE_TO)
-			{
-				if (isPlayer())
-				{
-					final SkillUseHolder currSkill = asPlayer().getCurrentSkill();
-					if ((currSkill == null) || !currSkill.isShiftPressed())
-					{
-						ThreadPool.schedule(() ->
-						{
-							if (!isDisabled() && !isAttackingOrCastingNow())
-							{
-								getAI().setIntentionAttack(target);
-							}
-						}, 333); // Wait for skill land animation.
-					}
-				}
-				else
-				{
-					getAI().setIntentionAttack(target);
-				}
-			}
-			else if (isPlayer()) // Player is moving.
-			{
-				ThreadPool.schedule(() -> completeMagicFinalizer(skill, target), 333); // Wait for skill land animation.
-				return;
-			}
-		}
-		
-		completeMagicFinalizer(skill, target);
-	}
-	
-	private void completeMagicFinalizer(Skill skill, WorldObject target)
-	{
-		if (skill.hasNegativeEffect() && (skill.getTargetType() != TargetType.UNLOCKABLE))
-		{
-			getAI().clientStartAutoAttack();
-		}
-		
-		// Notify the AI of the Creature with FINISH_CASTING
-		getAI().notifyActionFinishCasting();
-		
-		// Notify DP Scripts
-		notifyQuestEventSkillFinished(skill, target);
-		
-		// If character is a player, then wipe their current cast state and check if a skill is queued.
-		// If there is a queued skill, launch it and wipe the queue.
-		if (isPlayer())
-		{
-			final Player player = asPlayer();
-			final SkillUseHolder queuedSkill = player.getQueuedSkill();
-			player.setCurrentSkill(null, false, false);
-			if (queuedSkill != null)
-			{
-				player.setQueuedSkill(null, false, false);
-				
-				// DO NOT USE: Recursive call to useMagic() method.
-				// player.useMagic(queuedSkill.getSkill(), queuedSkill.isCtrlPressed(), queuedSkill.isShiftPressed());
-				ThreadPool.execute(new QueuedMagicUseTask(player, queuedSkill.getSkill(), queuedSkill.isCtrlPressed(), queuedSkill.isShiftPressed()));
-			}
-		}
-		
-		if (isChanneling())
-		{
-			getSkillChannelizer().stopChanneling();
-		}
-	}
-	
 	// Quest event ON_SPELL_FNISHED
-	protected void notifyQuestEventSkillFinished(Skill skill, WorldObject target)
-	{
-	}
-	
 	/**
-	 * Launch the magic skill and calculate its effects on each target contained in the targets table.
-	 * @param skill The Skill to use
-	 * @param targets The table of WorldObject targets
+	 * Notifies the system that a specific skill used in a quest has finished.<br>
+	 * This method handles the logic for completing a quest-related skill action.
+	 * @param skill The {@code Skill} object that was executed.
+	 * @param target The {@code WorldObject} that was targeted by the skill.
 	 */
-	public void callSkill(Skill skill, List<WorldObject> targets)
+	public void notifyQuestEventSkillFinished(Skill skill, WorldObject target)
 	{
-		try
-		{
-			// Check if the toggle skill effects are already in progress on the Creature
-			if (skill.isToggle() && isAffectedBySkill(skill.getId()))
-			{
-				return;
-			}
-			
-			if ((targets == null) || targets.isEmpty())
-			{
-				return;
-			}
-			
-			// Block RaidBoss from receiving heals/buffs from players (and their pet/summon).
-			if (GrandBossConfig.DISABLE_RAIDBOSS_HEAL_FROM_PLAYERS || GrandBossConfig.DISABLE_RAIDBOSS_BUFF_FROM_PLAYERS)
-			{
-				final Player actingPlayer = isPlayer() ? asPlayer() : (isSummon() ? asSummon().getOwner() : (isPet() ? asPet().getOwner() : null));
-				if (actingPlayer != null)
-				{
-					final boolean isHealSkill = skill.hasEffectType(EffectType.HEAL, EffectType.CPHEAL, EffectType.MANAHEAL_BY_LEVEL, EffectType.MANAHEAL_PERCENT, EffectType.REBALANCE_HP);
-					final boolean isBuffSkill = !isHealSkill && (skill.hasEffectType(EffectType.BUFF, EffectType.NOBLESSE_BLESSING, EffectType.CHARM_OF_LUCK, EffectType.RELAXING) || (skill.isContinuous() && !skill.isDebuff()));
-					final boolean blockRaidBoss = (isHealSkill && GrandBossConfig.DISABLE_RAIDBOSS_HEAL_FROM_PLAYERS) || (isBuffSkill && GrandBossConfig.DISABLE_RAIDBOSS_BUFF_FROM_PLAYERS);
-					
-					if (blockRaidBoss)
-					{
-						boolean hasRaidBossTarget = false;
-						for (WorldObject obj : targets)
-						{
-							if (obj instanceof RaidBoss)
-							{
-								hasRaidBossTarget = true;
-								break;
-							}
-						}
-						
-						if (hasRaidBossTarget)
-						{
-							// If the only target is a RaidBoss, nothing to apply.
-							if (targets.size() == 1)
-							{
-								return;
-							}
-							
-							// Do NOT reassign 'targets' (it's used later in lambdas). Filter in-place.
-							targets.removeIf(obj -> obj instanceof RaidBoss);
-							
-							if (targets.isEmpty())
-							{
-								return;
-							}
-						}
-					}
-				}
-			}
-			
-			// Initial checks
-			for (WorldObject obj : targets)
-			{
-				if ((obj == null) || !obj.isCreature())
-				{
-					continue;
-				}
-				
-				final Creature target = obj.asCreature();
-				
-				// Check raid monster attack and check buffing characters who attack raid monsters.
-				Creature targetsAttackTarget = null;
-				Creature targetsCastTarget = null;
-				if (target.hasAI())
-				{
-					targetsAttackTarget = target.getAI().getAttackTarget();
-					targetsCastTarget = target.getAI().getCastTarget();
-				}
-				
-				if (!NpcConfig.RAID_DISABLE_CURSE && ((target.isRaid() && target.giveRaidCurse() && (getLevel() > (target.getLevel() + 8))) || (!skill.hasNegativeEffect() && (targetsAttackTarget != null) && targetsAttackTarget.isRaid() && targetsAttackTarget.giveRaidCurse() && targetsAttackTarget.getAttackByList().contains(target) && (getLevel() > (targetsAttackTarget.getLevel() + 8))) || (!skill.hasNegativeEffect() && (targetsCastTarget != null) && targetsCastTarget.isRaid() && targetsCastTarget.giveRaidCurse() && targetsCastTarget.getAttackByList().contains(target) && (getLevel() > (targetsCastTarget.getLevel() + 8)))))
-				{
-					final CommonSkill curse = skill.isMagic() ? CommonSkill.RAID_CURSE : CommonSkill.RAID_CURSE2;
-					final Skill curseSkill = curse.getSkill();
-					if (curseSkill != null)
-					{
-						abortAttack();
-						abortCast();
-						getAI().setIntentionIdle();
-						curseSkill.applyEffects(target, this);
-					}
-					else
-					{
-						LOGGER.warning("Skill ID " + curse.getId() + " level " + curse.getLevel() + " is missing in DP!");
-					}
-					return;
-				}
-				
-				// Check if over-hit is possible
-				if (skill.isOverhit() && target.isAttackable())
-				{
-					target.asAttackable().overhitEnabled(true);
-				}
-				
-				// Static skills not trigger any chance skills
-				if (!skill.isStatic())
-				{
-					// Launch weapon Special ability skill effect if available
-					final Weapon activeWeapon = getActiveWeaponItem();
-					if ((activeWeapon != null) && !target.isDead())
-					{
-						activeWeapon.castOnMagicSkill(this, target, skill);
-					}
-					
-					if (!_triggerSkills.isEmpty())
-					{
-						for (OptionSkillHolder holder : _triggerSkills.values())
-						{
-							if (((skill.isMagic() && (holder.getSkillType() == OptionSkillType.MAGIC)) || (skill.isPhysical() && (holder.getSkillType() == OptionSkillType.ATTACK))) && (Rnd.get(100) < holder.getChance()))
-							{
-								makeTriggerCast(holder.getSkill(), target);
-							}
-						}
-					}
-				}
-			}
-			
-			// Launch the magic skill and calculate its effects.
-			skill.activateSkill(this, targets);
-			
-			// Flag on Raid/Champion (player or owner of summon/pet).
-			if ((skill.getEffectPoint() <= 0) && skill.hasNegativeEffect() && (PvpConfig.FLAG_PLAYER_ON_RAID_ATTACK || PvpConfig.FLAG_PLAYER_ON_CHAMPION_ATTACK))
-			{
-				final Player actingPlayer;
-				if (isPlayer())
-				{
-					actingPlayer = asPlayer();
-				}
-				else if (PvpConfig.FLAG_PLAYER_ON_SUMMON_PET_RAID_CHAMPION_ATTACK && (isSummon() || isPet()))
-				{
-					actingPlayer = isSummon() ? asSummon().getOwner() : asPet().getOwner();
-				}
-				else
-				{
-					actingPlayer = null;
-				}
-				
-				if (actingPlayer != null)
-				{
-					for (WorldObject target : targets)
-					{
-						if (target.isCreature())
-						{
-							final Creature targetCreature = target.asCreature();
-							if (((targetCreature.isRaid() && PvpConfig.FLAG_PLAYER_ON_RAID_ATTACK) || (targetCreature.isChampion() && PvpConfig.FLAG_PLAYER_ON_CHAMPION_ATTACK)))
-							{
-								actingPlayer.updatePvPStatus();
-								break;
-							}
-						}
-					}
-				}
-			}
-			
-			final Player player = asPlayer();
-			if (player != null)
-			{
-				for (WorldObject target : targets)
-				{
-					// ATTACKED and PvPStatus
-					if (target.isCreature())
-					{
-						if (skill.getEffectPoint() <= 0)
-						{
-							if ((target.isPlayable() || target.isTrap()) && skill.hasNegativeEffect())
-							{
-								// Casted on target_self but don't harm self
-								if (!target.equals(this))
-								{
-									// Combat-mode check
-									if (target.isPlayer())
-									{
-										target.asPlayer().getAI().clientStartAutoAttack();
-									}
-									else if (target.isSummon() && target.asCreature().hasAI())
-									{
-										final Player owner = target.asSummon().getOwner();
-										if (owner != null)
-										{
-											owner.getAI().clientStartAutoAttack();
-										}
-									}
-									
-									// attack of the own pet does not flag player
-									// triggering trap not flag trap owner
-									if ((player.getSummon() != target) && !isTrap() && !((skill.getEffectPoint() == 0) && (skill.getAffectRange() > 0)))
-									{
-										player.updatePvPStatus(target.asCreature());
-									}
-								}
-							}
-							else if (target.isAttackable())
-							{
-								switch (skill.getId())
-								{
-									case 51: // Lure
-									case 511: // Temptation
-									{
-										break;
-									}
-									default:
-									{
-										// add attacker into list
-										target.asCreature().addAttackerToAttackByList(this);
-									}
-								}
-							}
-							
-							// notify target AI about the attack
-							if (target.asCreature().hasAI() && skill.hasNegativeEffect() && !skill.hasEffectType(EffectType.HATE) && (skill.getAbnormalType() != AbnormalType.TURN_PASSIVE))
-							{
-								target.asCreature().getAI().notifyActionAttacked(this);
-							}
-						}
-						else
-						{
-							if (target.isPlayer())
-							{
-								// Casting non offensive skill on player with pvp flag set or with karma.
-								if (!(target.equals(this) || target.equals(player)) && ((target.asPlayer().getPvpFlag() > 0) || (target.asPlayer().getKarma() > 0)))
-								{
-									player.updatePvPStatus();
-								}
-							}
-							else if (target.isAttackable())
-							{
-								player.updatePvPStatus();
-							}
-						}
-					}
-					
-					if (target.isFakePlayer() && !FakePlayersConfig.FAKE_PLAYER_AUTO_ATTACKABLE)
-					{
-						player.updatePvPStatus();
-					}
-				}
-				
-				// Mobs in range 1000 see spell.
-				World.forEachVisibleObjectInRange(player, Npc.class, 1000, npc ->
-				{
-					if (EventDispatcher.getInstance().hasListener(EventType.ON_NPC_SKILL_SEE, npc))
-					{
-						EventDispatcher.getInstance().notifyEventAsync(new OnNpcSkillSee(npc, player, skill, targets, isSummon()), npc);
-					}
-					
-					// On Skill See logic.
-					if (npc.isAttackable())
-					{
-						final Attackable attackable = npc.asAttackable();
-						int skillEffectPoint = skill.getEffectPoint();
-						if (player.hasSummon() && (targets.size() == 1) && targets.contains(player.getSummon()))
-						{
-							skillEffectPoint = 0;
-						}
-						
-						if ((skillEffectPoint > 0) && attackable.hasAI() && (attackable.getAI().getIntention() == Intention.ATTACK))
-						{
-							final WorldObject npcTarget = attackable.getTarget();
-							for (WorldObject skillTarget : targets)
-							{
-								if ((npcTarget == skillTarget) || (npc == skillTarget))
-								{
-									final Creature originalCaster = isSummon() ? this : player;
-									attackable.addDamageHate(originalCaster, 0, (long) (((skillEffectPoint * 150) / (attackable.getLevel() + 7)) * attackable.getHateRatio(originalCaster)));
-								}
-							}
-						}
-						
-						// Players which are 9 levels above a Raid Boss and cast a skill nearby, are silenced with the Raid Curse skill.
-						// Static skills (recipe books, potions and other item skills) are not casting.
-						if (!NpcConfig.RAID_DISABLE_CURSE && !skill.isStatic() && attackable.isRaid() && attackable.giveRaidCurse() && attackable.isInCombat() && ((player.getLevel() - attackable.getLevel()) > 8))
-						{
-							player.abortAttack();
-							player.abortCast();
-							player.getAI().setIntentionIdle();
-							
-							final CommonSkill curse = skill.hasNegativeEffect() ? CommonSkill.RAID_CURSE2 : CommonSkill.RAID_CURSE;
-							curse.getSkill().applyEffects(attackable, player);
-						}
-					}
-				});
-			}
-			
-			// Notify AI
-			if (skill.hasNegativeEffect() && !skill.hasEffectType(EffectType.HATE))
-			{
-				for (WorldObject target : targets)
-				{
-					if (target.isCreature())
-					{
-						final Creature creature = target.asCreature();
-						if (creature.hasAI())
-						{
-							// Notify target AI about the attack.
-							creature.getAI().notifyActionAttacked(this);
-						}
-					}
-					
-					if (isFakePlayer()) // fake player attacks player
-					{
-						if (target.isPlayable() || target.isFakePlayer())
-						{
-							final Npc npc = asNpc();
-							if (!npc.isScriptValue(1))
-							{
-								npc.setScriptValue(1); // in combat
-								npc.broadcastInfo(); // update flag status
-								ScriptManager.getInstance().getScript("PvpFlaggingStopTask").notifyEvent("FLAG_CHECK", npc, null);
-							}
-						}
-					}
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": callSkill() failed.", e);
-		}
 	}
 	
 	/**
-	 * @return the Level Modifier ((level + 89) / 100).
+	 * Calculates the level modifier based on the current entity level.<br>
+	 * This value is derived by adding {@code 89} to the level and dividing by {@code 100.0}.
+	 * @return The calculated level modifier as a {@code double}.
 	 */
 	public double getLevelMod()
 	{
 		return ((getLevel() + 89) / 100d);
 	}
 	
-	public void setSkillCast(Future<?> newSkillCast)
-	{
-		_skillCast = newSkillCast;
-	}
-	
-	/**
-	 * Sets _isCastingNow to true and _castInterruptTime is calculated from end time (ticks)
-	 * @param newSkillCastEndTick
-	 */
-	public void forceIsCasting(int newSkillCastEndTick)
-	{
-		setCastingNow(true);
-		
-		// for interrupt -400 ms
-		_castInterruptTime = newSkillCastEndTick - 4;
-	}
-	
 	private boolean _disabledAI = false;
 	
+	/**
+	 * Updates the PvP flag for the character.<br>
+	 * This method allows changing whether a player can participate in PvP.
+	 * @param value The new value to set for the PvP status.
+	 */
 	public void updatePvPFlag(int value)
 	{
 		// Overridden in Player
 	}
 	
 	/**
-	 * @return a multiplier based on weapon random damage
+	 * Calculates a random damage multiplier based on the character's stats.<br>
+	 * It uses the {@code RANDOM_DAMAGE} value to determine the range.<br>
+	 * The result is returned as a {@code double}.
+	 * @return A random multiplier for calculating damage.
 	 */
 	public double getRandomDamageMultiplier()
 	{
 		int random;
 		if (getActiveWeaponItem() != null)
 		{
-			random = (int) _stat.calcStat(Stat.RANDOM_DAMAGE, 0);
+			random = (int) _stat.getValue(Stat.RANDOM_DAMAGE, 0);
 		}
 		else
 		{
@@ -6365,14 +5497,23 @@ public abstract class Creature extends WorldObject
 		return (1 + ((double) Rnd.get(0 - random, random) / 100));
 	}
 	
+	/**
+	 * Retrieves the timestamp when the current attack is scheduled to end.
+	 * @return The end time of the attack as a {@code long}.
+	 */
 	public long getAttackEndTime()
 	{
 		return _attackEndTime;
 	}
 	
-	public int getBowAttackEndTime()
+	/**
+	 * Retrieves the timestamp when ranged attacks are disabled.<br>
+	 * This value is used to determine if an actor can perform long-distance strikes.
+	 * @return The end time as a {@code long}.
+	 */
+	public long getRangedAttackEndTime()
 	{
-		return _disableBowAttackEndTime;
+		return _disableRangedAttackEndTime;
 	}
 	
 	/**
@@ -6381,203 +5522,463 @@ public abstract class Creature extends WorldObject
 	 */
 	public abstract int getLevel();
 	
+	/**
+	 * Calculates the final value of a specific statistic.<br>
+	 * This method uses the provided initial value and applies relevant modifiers.
+	 * @param stat The {@code Stat} type to calculate.
+	 * @param init The base value for the statistic.
+	 * @return The calculated result as a {@code double}.
+	 */
 	public double calcStat(Stat stat, double init)
 	{
-		return _stat.calcStat(stat, init, null, null);
+		return _stat.getValue(stat, init);
 	}
 	
 	// Stat - NEED TO REMOVE ONCE CREATURESTATUS IS COMPLETE
+	/**
+	 * Calculates a specific statistic value for an actor.<br>
+	 * This method takes into account the base value and various modifiers.
+	 * @param stat The type of statistic to calculate.
+	 * @param init The initial base value of the statistic.
+	 * @param target The creature being targeted by the action.
+	 * @param skill The skill being used to perform the calculation.
+	 * @return The final calculated value as a {@code double}.
+	 */
 	public double calcStat(Stat stat, double init, Creature target, Skill skill)
 	{
-		return _stat.calcStat(stat, init, target, skill);
+		return _stat.getValue(stat, init);
 	}
 	
+	/**
+	 * Retrieves the current accuracy value of the creature.<br>
+	 * This value is used to determine hit success rates in combat.
+	 * @return The accuracy as an {@code int}.
+	 */
 	public int getAccuracy()
 	{
 		return _stat.getAccuracy();
 	}
 	
+	/**
+	 * Retrieves the current attack speed multiplier.<br>
+	 * This value is used to scale the speed of attacks performed by the creature.
+	 * @return the {@code float} multiplier for attack speed.
+	 */
 	public float getAttackSpeedMultiplier()
 	{
 		return _stat.getAttackSpeedMultiplier();
 	}
 	
+	/**
+	 * Calculates the critical damage value for a specific target.<br>
+	 * This method uses the internal statistics of the creature.
+	 * @param target The {@code Creature} being attacked.
+	 * @param init The initial damage value to use as a base.
+	 * @return The calculated critical damage as a {@code double}.
+	 */
 	public double getCriticalDmg(Creature target, double init)
 	{
-		return _stat.getCriticalDmg(target, init);
+		return _stat.getCriticalDmg(init);
 	}
 	
+	/**
+	 * Calculates the critical hit value for a specific attack.<br>
+	 * This method uses the internal statistics of the creature to determine the result.
+	 * @param target The {@code Creature} being attacked.
+	 * @param skill The {@code Skill} being used for the attack.
+	 * @return The calculated critical hit value as an {@code int}.
+	 */
 	public int getCriticalHit(Creature target, Skill skill)
 	{
-		return _stat.getCriticalHit(target, skill);
+		return _stat.getCriticalHit();
 	}
 	
+	/**
+	 * Calculates the evasion rate for a specific target.<br>
+	 * This method retrieves the percentage chance to dodge an attack.
+	 * @param target The {@code Creature} being targeted by the attacker.
+	 * @return The calculated evasion rate as an {@code int}.
+	 */
 	public int getEvasionRate(Creature target)
 	{
-		return _stat.getEvasionRate(target);
+		return _stat.getEvasionRate();
 	}
 	
+	/**
+	 * Retrieves the evasion rate of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The current evasion rate as {@code int}.
+	 */
+	public int getEvasionRate()
+	{
+		return _stat.getEvasionRate();
+	}
+	
+	/**
+	 * Calculates the magical attack range for a specific skill.<br>
+	 * This method retrieves the distance value from the character's statistics.
+	 * @param skill The {@code Skill} object to check the range for.
+	 * @return The integer range of the magical attack.
+	 */
 	public int getMagicalAttackRange(Skill skill)
 	{
 		return _stat.getMagicalAttackRange(skill);
 	}
 	
+	/**
+	 * Retrieves the maximum CP value for this creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The maximum CP as an {@code int}.
+	 */
 	public int getMaxCp()
 	{
 		return _stat.getMaxCp();
 	}
 	
+	/**
+	 * Retrieves the maximum amount of CP that can be recovered.<br>
+	 * This value is fetched from the internal {@code _stat} object.
+	 * @return The maximum recoverable CP as an {@code int}.
+	 */
 	public int getMaxRecoverableCp()
 	{
 		return _stat.getMaxRecoverableCp();
 	}
 	
+	/**
+	 * Calculates the magic attack value for a specific target and skill.<br>
+	 * This method retrieves the final damage amount from the creature's statistics.
+	 * @param target The {@code Creature} being attacked.
+	 * @param skill The {@code Skill} being used to perform the attack.
+	 * @return The calculated magic attack value as a {@code double}.
+	 */
 	public double getMAtk(Creature target, Skill skill)
 	{
-		return _stat.getMAtk(target, skill);
+		return _stat.getMAtk();
 	}
 	
+	/**
+	 * Retrieves the magic attack value of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The current magic attack value as {@code double}.
+	 */
+	public double getMAtk()
+	{
+		return _stat.getMAtk();
+	}
+	
+	/**
+	 * Retrieves the magic attack speed of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The current magic attack speed as an {@code int}.
+	 */
 	public int getMAtkSpd()
 	{
 		return _stat.getMAtkSpd();
 	}
 	
+	/**
+	 * Retrieves the maximum mana points for this creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The maximum amount of mana points as an {@code int}.
+	 */
 	public int getMaxMp()
 	{
 		return _stat.getMaxMp();
 	}
 	
+	/**
+	 * Retrieves the maximum amount of MP that can be recovered.<br>
+	 * This value is fetched from the internal {@code _stat} object.
+	 * @return the maximum recoverable MP as an {@code int}.
+	 */
 	public int getMaxRecoverableMp()
 	{
 		return _stat.getMaxRecoverableMp();
 	}
 	
+	/**
+	 * Retrieves the maximum health points of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The maximum health as an {@code int}.
+	 */
 	public int getMaxHp()
 	{
 		return _stat.getMaxHp();
 	}
 	
+	/**
+	 * Calculates the maximum amount of health points that can be recovered.<br>
+	 * This value is retrieved from the internal {@code _stat} object.
+	 * @return The maximum recoverable HP as an {@code int}.
+	 */
 	public int getMaxRecoverableHp()
 	{
 		return _stat.getMaxRecoverableHp();
 	}
 	
+	/**
+	 * Calculates the critical hit chance for a specific attack.<br>
+	 * This method uses the internal statistics of the creature to determine the value.
+	 * @param target The {@code Creature} being attacked.
+	 * @param skill The {@code Skill} being used for the attack.
+	 * @return The calculated critical hit chance as an {@code int}.
+	 */
 	public int getMCriticalHit(Creature target, Skill skill)
 	{
 		return _stat.getMCriticalHit(target, skill);
 	}
 	
+	/**
+	 * Calculates the magic defense value for a specific target and skill.<br>
+	 * This method retrieves the defensive modifier from the creature's statistics.
+	 * @param target The {@code Creature} being targeted by the skill.
+	 * @param skill The {@code Skill} being used to calculate the defense.
+	 * @return The calculated magic defense value as a {@code double}.
+	 */
 	public double getMDef(Creature target, Skill skill)
 	{
 		return _stat.getMDef(target, skill);
 	}
 	
+	/**
+	 * Retrieves the skill reuse rate for a specific skill.<br>
+	 * This value is fetched from the actor's statistics.
+	 * @param skill The {@code Skill} object to check.
+	 * @return The reuse rate as a {@code double}.
+	 */
 	public double getMReuseRate(Skill skill)
 	{
 		return _stat.getMReuseRate(skill);
 	}
 	
+	/**
+	 * Calculates the physical attack power against a specific target.<br>
+	 * This value is retrieved from the internal statistics of the creature.
+	 * @param target The {@code Creature} being attacked.
+	 * @return The calculated physical attack power as a {@code double}.
+	 */
 	public double getPAtk(Creature target)
 	{
-		return _stat.getPAtk(target);
+		return _stat.getPAtk();
 	}
 	
+	/**
+	 * Retrieves the physical attack power of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The current physical attack power as {@code double}.
+	 */
+	public double getPAtk()
+	{
+		return _stat.getPAtk();
+	}
+	
+	/**
+	 * Retrieves the attack speed of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The current attack speed as a {@code double}.
+	 */
 	public double getPAtkSpd()
 	{
 		return _stat.getPAtkSpd();
 	}
 	
+	/**
+	 * Retrieves the physical defense value of a {@code Creature}.<br>
+	 * This method calculates the defense based on the specific target.
+	 * @param target The {@code Creature} being checked for defense values.
+	 * @return The calculated physical defense as a {@code double}.
+	 */
 	public double getPDef(Creature target)
 	{
 		return _stat.getPDef(target);
 	}
 	
+	/**
+	 * Retrieves the physical attack range of the creature.<br>
+	 * This value is obtained from the internal statistics.
+	 * @return The physical attack range as an {@code int}.
+	 */
 	public int getPhysicalAttackRange()
 	{
 		return _stat.getPhysicalAttackRange();
 	}
 	
+	/**
+	 * Retrieves the current movement speed multiplier.<br>
+	 * This value is used to scale the base movement speed of the actor.
+	 * @return the current movement speed multiplier as a {@code double}.
+	 */
 	public double getMovementSpeedMultiplier()
 	{
 		return _stat.getMovementSpeedMultiplier();
 	}
 	
+	/**
+	 * Retrieves the current running speed of the creature.<br>
+	 * This value is fetched from the internal {@code _stat} object.
+	 * @return The run speed as a {@code double}.
+	 */
 	public double getRunSpeed()
 	{
 		return _stat.getRunSpeed();
 	}
 	
+	/**
+	 * Retrieves the current walking speed of the creature.<br>
+	 * This value is fetched from the internal {@code _stat} object.
+	 * @return The walk speed as a {@code double}.
+	 */
 	public double getWalkSpeed()
 	{
 		return _stat.getWalkSpeed();
 	}
 	
+	/**
+	 * Retrieves the current swim and run speed of the creature.<br>
+	 * This value is fetched from the internal {@code _stat} object.
+	 * @return The speed as a {@code double}.
+	 */
 	public double getSwimRunSpeed()
 	{
 		return _stat.getSwimRunSpeed();
 	}
 	
+	/**
+	 * Retrieves the movement speed for swimming and walking.<br>
+	 * This value is fetched from the internal statistics of the actor.
+	 * @return The current swim and walk speed as a {@code double}.
+	 */
 	public double getSwimWalkSpeed()
 	{
 		return _stat.getSwimWalkSpeed();
 	}
 	
+	/**
+	 * Retrieves the current movement speed of the creature.<br>
+	 * This value is fetched from the internal {@code _stat} object.
+	 * @return The move speed as a {@code double}.
+	 */
 	public double getMoveSpeed()
 	{
 		return _stat.getMoveSpeed();
 	}
 	
+	/**
+	 * Retrieves the shield defense value of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The current shield defense as an {@code int}.
+	 */
 	public int getShldDef()
 	{
 		return _stat.getShldDef();
 	}
 	
+	/**
+	 * Retrieves the strength statistic of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The current strength value as an {@code int}.
+	 */
 	public int getSTR()
 	{
 		return _stat.getSTR();
 	}
 	
+	/**
+	 * Retrieves the current dexterity value of the creature.<br>
+	 * This method accesses the internal statistics of the entity.
+	 * @return The integer value for {@code DEX}.
+	 */
 	public int getDEX()
 	{
 		return _stat.getDEX();
 	}
 	
+	/**
+	 * Retrieves the current CON statistic of the creature.<br>
+	 * This value is fetched from the internal {@code _stat} object.
+	 * @return The integer value of the CON stat.
+	 */
 	public int getCON()
 	{
 		return _stat.getCON();
 	}
 	
+	/**
+	 * Retrieves the integer value of the character's status.<br>
+	 * This method accesses the underlying {@code _stat} object.
+	 * @return The current integer value for this status.
+	 */
 	public int getINT()
 	{
 		return _stat.getINT();
 	}
 	
+	/**
+	 * Retrieves the Wisdom value of the creature.<br>
+	 * This method returns the current {@code WIT} stat from the internal statistics.
+	 * @return The integer value of the Wisdom statistic.
+	 */
 	public int getWIT()
 	{
 		return _stat.getWIT();
 	}
 	
+	/**
+	 * Retrieves the Maximum Energy value for this creature.<br>
+	 * This method accesses the underlying {@code _stat} object to get the value.
+	 * @return The maximum energy as an {@code int}.
+	 */
 	public int getMEN()
 	{
 		return _stat.getMEN();
 	}
 	
 	// Status - NEED TO REMOVE ONCE CREATURESTATUS IS COMPLETE
+	/**
+	 * Registers a new listener for status changes.<br>
+	 * This method adds the provided {@code Creature} to the internal status update list.
+	 * @param object The {@code Creature} that will receive status updates.
+	 */
 	public void addStatusListener(Creature object)
 	{
 		_status.addStatusListener(object);
 	}
 	
+	/**
+	 * Reduces the current health points of this creature.<br>
+	 * This method handles damage calculation and application.
+	 * @param amount The amount of damage to subtract from the health.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	public void reduceCurrentHp(double amount, Creature attacker, Skill skill)
 	{
 		reduceCurrentHp(amount, attacker, true, false, skill);
 	}
 	
+	/**
+	 * Reduces the current health of a target by a Damage Over Time (DOT) amount.<br>
+	 * This method handles the specific logic for applying periodic damage from a {@code Skill}.
+	 * @param amount The amount of health to subtract.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param skill The {@code Skill} responsible for the DOT effect.
+	 */
 	public void reduceCurrentHpByDOT(double amount, Creature attacker, Skill skill)
 	{
 		reduceCurrentHp(amount, attacker, !skill.isToggle(), true, skill);
 	}
 	
+	/**
+	 * Reduces the current health points of the creature.<br>
+	 * This method handles special logic for champion monsters and visibility checks.<br>
+	 * It ensures that damage is applied correctly based on the attack type and source.
+	 * @param amount The amount of health to reduce.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param awake Whether the creature is currently awake.
+	 * @param isDOT Whether the damage is from a Damage Over Time effect.
+	 * @param skill The {@code Skill} being used to perform the attack.
+	 */
 	public void reduceCurrentHp(double amount, Creature attacker, boolean awake, boolean isDOT, Skill skill)
 	{
 		if (ChampionMonstersConfig.CHAMPION_ENABLE && isChampion() && (ChampionMonstersConfig.CHAMPION_HP != 0))
@@ -6595,83 +5996,152 @@ public abstract class Creature extends WorldObject
 		}
 	}
 	
+	/**
+	 * Reduces the current MP of the creature.<br>
+	 * This method updates the internal status by subtracting a specific value.
+	 * @param amount The amount of MP to remove.
+	 */
 	public void reduceCurrentMp(double amount)
 	{
 		_status.reduceMp(amount);
 	}
 	
+	/**
+	 * Removes a specific listener from the status update system.<br>
+	 * This prevents the provided {@code Creature} from receiving further status updates.
+	 * @param object The {@code Creature} to remove as a listener.
+	 */
 	@Override
 	public void removeStatusListener(Creature object)
 	{
 		_status.removeStatusListener(object);
 	}
 	
+	/**
+	 * Stops the regeneration of health points and mana points.<br>
+	 * This method updates the internal status to prevent recovery.
+	 */
 	protected void stopHpMpRegeneration()
 	{
 		_status.stopHpMpRegeneration();
 	}
 	
+	/**
+	 * Retrieves the current CP value of the actor.<br>
+	 * This method accesses the internal status to get the numeric value.
+	 * @return The current CP as a {@code double}.
+	 */
 	public double getCurrentCp()
 	{
 		return _status.getCurrentCp();
 	}
 	
+	/**
+	 * Calculates the current CP percentage of the creature.<br>
+	 * This value is based on the ratio between current and maximum CP.
+	 * @return The current CP as a percentage integer.
+	 */
 	public int getCurrentCpPercent()
 	{
 		return (int) ((_status.getCurrentCp() * 100) / _stat.getMaxCp());
 	}
 	
+	/**
+	 * Updates the current CP value of the actor.<br>
+	 * This method sets the new CP value in the status object.
+	 * @param newCp The new CP value to set.
+	 */
 	public void setCurrentCp(double newCp)
 	{
 		_status.setCurrentCp(newCp);
 	}
 	
+	/**
+	 * Retrieves the current health points of the creature.<br>
+	 * This value is fetched from the internal status object.
+	 * @return The current health as a {@code double}.
+	 */
 	public double getCurrentHp()
 	{
 		return _status.getCurrentHp();
 	}
 	
+	/**
+	 * Calculates the current health percentage of the creature.<br>
+	 * This value is returned as an integer between {@code 0} and {@code 100}.
+	 * @return The current health percentage.
+	 */
 	public int getCurrentHpPercent()
 	{
 		return (int) ((_status.getCurrentHp() * 100) / _stat.getMaxHp());
 	}
 	
+	/**
+	 * Updates the current health points of the actor.<br>
+	 * This method sets the {@code newHp} value into the status object.
+	 * @param newHp The new health value to set.
+	 */
 	public void setCurrentHp(double newHp)
 	{
 		_status.setCurrentHp(newHp);
 	}
 	
+	/**
+	 * Updates the current health points and mana points of the actor.<br>
+	 * This method sets both values simultaneously to the provided amounts.
+	 * @param newHp The new value for health points.
+	 * @param newMp The new value for mana points.
+	 */
 	public void setCurrentHpMp(double newHp, double newMp)
 	{
 		_status.setCurrentHpMp(newHp, newMp);
 	}
 	
+	/**
+	 * Retrieves the current Mana Points of the creature.<br>
+	 * This value is fetched from the internal status object.
+	 * @return The current amount of {@code double} mana points.
+	 */
 	public double getCurrentMp()
 	{
 		return _status.getCurrentMp();
 	}
 	
+	/**
+	 * Calculates the current Mana Points as a percentage.<br>
+	 * This value is based on the ratio of current MP to maximum MP.
+	 * @return The current MP percentage as an {@code int}.
+	 */
 	public int getCurrentMpPercent()
 	{
 		return (int) ((_status.getCurrentMp() * 100) / _stat.getMaxMp());
 	}
 	
+	/**
+	 * Updates the current mana points of the actor.<br>
+	 * This method sets the {@code newMp} value into the status object.
+	 * @param newMp The new amount of mana to set.
+	 */
 	public void setCurrentMp(double newMp)
 	{
 		_status.setCurrentMp(newMp);
 	}
 	
 	/**
-	 * Fully restores the creature's HP and MP to their maximum values.
+	 * Restores the entity to its full health and mana values.<br>
+	 * A stat recalculation that is still pending runs first, so the values come from the final maximums.
 	 */
 	public void fullRestore()
 	{
-		_status.setCurrentHp(getMaxHp());
-		_status.setCurrentMp(getMaxMp(), isPlayable());
+		// Template passives and fresh effects are pumped by a delayed task, filling before it lands would use the old maximums.
+		_stat.runPendingRecalculation();
+		_status.setCurrentHpMp(getMaxHp(), getMaxMp());
 	}
 	
 	/**
-	 * @return the max weight that the Creature can load.
+	 * Calculates the maximum weight load for a player or pet.<br>
+	 * Returns {@code 0} if the entity is not a player or a pet.
+	 * @return The calculated weight limit as an {@code int}.
 	 */
 	public int getMaxLoad()
 	{
@@ -6686,6 +6156,12 @@ public abstract class Creature extends WorldObject
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the weight penalty for the current entity.<br>
+	 * This value is only returned if the entity is a player or a pet.<br>
+	 * For all other entities, it returns {@code 0}.
+	 * @return The weight penalty value as an {@code int}.
+	 */
 	public int getBonusWeightPenalty()
 	{
 		if (isPlayer() || isPet())
@@ -6697,7 +6173,11 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return the current weight of the Creature.
+	 * Retrieves the current weight load of the entity.<br>
+	 * This method checks if the entity is a player or a pet.<br>
+	 * If it is, it returns the total weight from the {@code Inventory}.<br>
+	 * Otherwise, it returns 0.
+	 * @return The total weight as an {@code int}, or 0 if not applicable.
 	 */
 	public int getCurrentLoad()
 	{
@@ -6710,18 +6190,25 @@ public abstract class Creature extends WorldObject
 		return 0;
 	}
 	
+	/**
+	 * Checks if the current creature is a champion.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the creature is a champion, otherwise {@code false}.
+	 */
 	public boolean isChampion()
 	{
 		return false;
 	}
 	
 	/**
-	 * Send system message about damage.
-	 * @param target
-	 * @param damage
-	 * @param mcrit
-	 * @param pcrit
-	 * @param miss
+	 * Sends a damage message to the target creature.<br>
+	 * This method handles visual feedback for hits, misses, and critical strikes.<br>
+	 * It specifically sends an avoidance message if the attack misses a player.
+	 * @param target The {@code Creature} receiving the damage.
+	 * @param damage The amount of damage dealt.
+	 * @param mcrit Whether the hit was a monster critical strike.
+	 * @param pcrit Whether the hit was a player critical strike.
+	 * @param miss Whether the attack failed to land.
 	 */
 	public void sendDamageMessage(Creature target, int damage, boolean mcrit, boolean pcrit, boolean miss)
 	{
@@ -6733,33 +6220,63 @@ public abstract class Creature extends WorldObject
 		}
 	}
 	
+	/**
+	 * Retrieves the attack element of the creature.<br>
+	 * This value is obtained from the internal {@code _stat} object.
+	 * @return The attack element as a {@code byte}.
+	 */
 	public byte getAttackElement()
 	{
 		return _stat.getAttackElement();
 	}
 	
+	/**
+	 * Retrieves the attack value for a specific element.<br>
+	 * This method looks up the power of an attack based on its attribute.
+	 * @param attackAttribute The type of element to check.
+	 * @return The numerical value associated with that element.
+	 */
 	public int getAttackElementValue(byte attackAttribute)
 	{
 		return _stat.getAttackElementValue(attackAttribute);
 	}
 	
+	/**
+	 * Retrieves the defense value for a specific element.<br>
+	 * This method looks up the value based on the provided attribute.
+	 * @param defenseAttribute The type of element to check.
+	 * @return The integer defense value for that element.
+	 */
 	public int getDefenseElementValue(byte defenseAttribute)
 	{
 		return _stat.getDefenseElementValue(defenseAttribute);
 	}
 	
+	/**
+	 * Enables or disables the core AI for this entity.<br>
+	 * Setting {@code true} will turn off the AI logic.<br>
+	 * Setting {@code false} will keep the AI active.
+	 * @param value The state to set for the AI status.
+	 */
 	public void disableCoreAI(boolean value)
 	{
 		_disabledAI = value;
 	}
 	
+	/**
+	 * Checks if the core AI for this entity is currently disabled.<br>
+	 * This status determines whether the creature follows its standard behaviors.
+	 * @return {@code true} if the AI is disabled, {@code false} otherwise.
+	 */
 	public boolean isCoreAIDisabled()
 	{
 		return _disabledAI;
 	}
 	
 	/**
-	 * @return true
+	 * Checks if the raid curse can be applied to the actor.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the curse is successfully given, otherwise {@code false}.
 	 */
 	public boolean giveRaidCurse()
 	{
@@ -6767,10 +6284,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Check if target is affected with special buff
-	 * @see EffectList#isAffected(EffectFlag)
-	 * @param flag int
-	 * @return boolean
+	 * Checks if the entity is currently affected by a specific effect.<br>
+	 * This method queries the internal {@code EffectList}.
+	 * @param flag The {@code EffectFlag} to check for.
+	 * @return {@code true} if the effect is active, {@code false} otherwise.
 	 */
 	public boolean isAffected(EffectFlag flag)
 	{
@@ -6778,117 +6295,91 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Check if target is affected by AbnormalType.
-	 * @param type the AbnormalType
-	 * @return boolean true if affected
+	 * Checks if the entity is currently affected by a specific abnormal type.<br>
+	 * This method queries the internal effect list to verify the status.
+	 * @param type The {@code AbnormalType} to check for.
+	 * @return {@code true} if the entity has the specified abnormality, {@code false} otherwise.
 	 */
 	public boolean isAffectedByAbnormalType(AbnormalType type)
 	{
-		return _effectList.isAffectedByAbnormalType(type);
+		return _effectList.hasAbnormalType(type);
 	}
 	
+	/**
+	 * Retrieves the team associated with this creature.
+	 * @return the {@code Team} object.
+	 */
 	public Team getTeam()
 	{
 		return _team;
 	}
 	
+	/**
+	 * Sets the team for this creature.<br>
+	 * This method updates the internal {@code _team} field.
+	 * @param team The {@code Team} to assign.
+	 */
 	public void setTeam(Team team)
 	{
 		_team = team;
 	}
 	
+	/**
+	 * Sets whether the entity can be killed.<br>
+	 * Use {@code true} to allow the entity to die.<br>
+	 * Use {@code false} to make the entity invincible.
+	 * @param value The lethality status of the entity.
+	 */
 	public void setLethalable(boolean value)
 	{
 		_lethalable = value;
 	}
 	
+	/**
+	 * Checks if the entity can be killed.<br>
+	 * Returns {@code true} if the entity is lethalable.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating if the entity can be killed.
+	 */
 	public boolean isLethalable()
 	{
 		return _lethalable;
 	}
 	
+	/**
+	 * Retrieves the map of skills that are triggered by this entity.<br>
+	 * The keys represent the skill IDs.
+	 * @return a {@code Map<Integer, OptionSkillHolder>} containing all trigger skills.
+	 */
 	public Map<Integer, OptionSkillHolder> getTriggerSkills()
 	{
 		return _triggerSkills;
 	}
 	
+	/**
+	 * Adds a skill to the list of trigger skills.<br>
+	 * This method maps the skill ID to its corresponding {@code OptionSkillHolder}.
+	 * @param holder The {@code OptionSkillHolder} containing the skill data.
+	 */
 	public void addTriggerSkill(OptionSkillHolder holder)
 	{
 		getTriggerSkills().put(holder.getSkill().getId(), holder);
 	}
 	
+	/**
+	 * Removes a specific skill from the list of trigger skills.<br>
+	 * This method identifies the skill using its unique ID from the provided holder.
+	 * @param holder The {@code OptionSkillHolder} containing the skill to be removed.
+	 */
 	public void removeTriggerSkill(OptionSkillHolder holder)
 	{
 		getTriggerSkills().remove(holder.getSkill().getId());
 	}
 	
-	public void makeTriggerCast(Skill skill, Creature target, boolean ignoreTargetType)
-	{
-		try
-		{
-			if (skill == null)
-			{
-				return;
-			}
-			
-			if (skill.checkCondition(this, target, false))
-			{
-				if (isSkillDisabled(skill))
-				{
-					return;
-				}
-				
-				if (skill.getReuseDelay() > 0)
-				{
-					disableSkill(skill, skill.getReuseDelay());
-				}
-				
-				final List<WorldObject> targets = !ignoreTargetType ? skill.getTargetList(this, false, target) : Collections.singletonList(target);
-				if (targets.isEmpty())
-				{
-					return;
-				}
-				
-				Creature skillTarget = target;
-				for (WorldObject obj : targets)
-				{
-					if ((obj != null) && obj.isCreature())
-					{
-						skillTarget = obj.asCreature();
-						break;
-					}
-				}
-				
-				if (PlayerConfig.ALT_VALIDATE_TRIGGER_SKILLS && isPlayable() && (skillTarget != null) && skillTarget.isPlayable())
-				{
-					final Player player = asPlayer();
-					if (!player.checkPvpSkill(skillTarget, skill))
-					{
-						return;
-					}
-				}
-				
-				broadcastSkillPacket(new MagicSkillUse(this, skillTarget, skill.getDisplayId(), skill.getLevel(), 0, 0), skillTarget);
-				broadcastSkillPacket(new MagicSkillLaunched(this, skill.getDisplayId(), skill.getLevel(), targets), targets);
-				
-				// Launch the magic skill and calculate its effects.
-				skill.activateSkill(this, targets);
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, "makeTriggerCast: ", e);
-		}
-	}
-	
-	public void makeTriggerCast(Skill skill, Creature target)
-	{
-		makeTriggerCast(skill, target, false);
-	}
-	
 	/**
-	 * Dummy method overriden in {@link Player}
-	 * @return {@code true} if current player can revive and shows 'To Village' button upon death, {@code false} otherwise.
+	 * Checks if the entity is allowed to be revived.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the entity can be revived, otherwise {@code false}.
 	 */
 	public boolean canRevive()
 	{
@@ -6896,16 +6387,18 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Dummy method overriden in {@link Player}
-	 * @param value
+	 * Sets whether the entity is allowed to be revived.<br>
+	 * Use {@code true} to enable revival and {@code false} to disable it.
+	 * @param value The boolean state for revival permission.
 	 */
 	public void setCanRevive(boolean value)
 	{
 	}
 	
 	/**
-	 * Dummy method overriden in {@link Attackable}
-	 * @return {@code true} if there is a loot to sweep, {@code false} otherwise.
+	 * Checks if the sweep ability is currently active.<br>
+	 * This method always returns {@code false}.
+	 * @return {@code true} if the sweep is active, otherwise {@code false}.
 	 */
 	public boolean isSweepActive()
 	{
@@ -6913,8 +6406,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Dummy method overriden in {@link Player}
-	 * @return the clan id of current character.
+	 * Retrieves the unique identifier for the clan.<br>
+	 * This method returns a default value of {@code 0}.
+	 * @return The integer ID of the clan.
 	 */
 	public int getClanId()
 	{
@@ -6922,8 +6416,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Dummy method overriden in {@link Player}
-	 * @return the clan of current character.
+	 * Retrieves the {@code Clan} associated with this entity.<br>
+	 * This method currently returns {@code null}.
+	 * @return the {@code Clan} object or {@code null} if no clan exists.
 	 */
 	public Clan getClan()
 	{
@@ -6931,8 +6426,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Dummy method overriden in {@link Player}
-	 * @return {@code true} if player is in academy, {@code false} otherwise.
+	 * Checks if the current actor is a member of the academy.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the actor is an academy member, otherwise {@code false}.
 	 */
 	public boolean isAcademyMember()
 	{
@@ -6940,8 +6436,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Dummy method overriden in {@link Player}
-	 * @return the pledge type of current character.
+	 * Retrieves the type of pledge associated with the entity.<br>
+	 * This method currently returns a default value of {@code 0}.
+	 * @return The integer representation of the pledge type.
 	 */
 	public int getPledgeType()
 	{
@@ -6949,8 +6446,9 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Dummy method overriden in {@link Player}
-	 * @return the alliance id of current character.
+	 * Retrieves the unique identifier for the ally. <br>
+	 * This method currently returns a default value of {@code 0}.
+	 * @return The integer ID of the ally.
 	 */
 	public int getAllyId()
 	{
@@ -6958,12 +6456,13 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Notifies to listeners that current character received damage.
-	 * @param damage
-	 * @param attacker
-	 * @param skill
-	 * @param critical
-	 * @param damageOverTime
+	 * Notifies the system that this creature has received damage.<br>
+	 * It handles fake death logic and triggers relevant events.
+	 * @param damage The amount of damage dealt to the creature.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 * @param critical Whether the hit was a critical strike.
+	 * @param damageOverTime Whether the damage is applied over time.
 	 */
 	public void notifyDamageReceived(double damage, Creature attacker, Skill skill, boolean critical, boolean damageOverTime)
 	{
@@ -6973,9 +6472,10 @@ public abstract class Creature extends WorldObject
 			stopFakeDeath(true);
 		}
 		
+		// Events are built per hit: this creature can be damaged by many attackers on different threads at once, so a cached event would get its attacker swapped mid-dispatch.
 		if ((attacker != null) && EventDispatcher.getInstance().hasListener(EventType.ON_CREATURE_DAMAGE_DEALT, attacker))
 		{
-			EventDispatcher.getInstance().notifyEvent(new OnCreatureDamageDealt(attacker, this, damage, skill, critical, damageOverTime), attacker);
+			EventDispatcher.getInstance().notifyEvent(new OnCreatureDamageDealt(attacker, this, damage, skill, critical, damageOverTime, false), attacker);
 		}
 		
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_CREATURE_DAMAGE_RECEIVED, this))
@@ -6985,9 +6485,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * Notifies to listeners that current character avoid attack.
-	 * @param target
-	 * @param isDot
+	 * Notifies listeners that an attack was avoided by a specific creature.<br>
+	 * This method triggers the {@code ON_CREATURE_ATTACK_AVOID} event.
+	 * @param target The {@code Creature} that avoided the attack.
+	 * @param isDot A boolean indicating if the attack was a damage-over-time effect.
 	 */
 	public void notifyAttackAvoid(Creature target, boolean isDot)
 	{
@@ -6998,7 +6499,10 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return {@link WeaponType} of current character's weapon or basic weapon type.
+	 * Retrieves the current attack type of the actor.<br>
+	 * It checks for an active weapon first.<br>
+	 * If no weapon is held, it uses the base attack type from the template or transformation.
+	 * @return The {@code WeaponType} of the current weapon or the default base attack type.
 	 */
 	public WeaponType getAttackType()
 	{
@@ -7011,13 +6515,20 @@ public abstract class Creature extends WorldObject
 		return _template.getBaseAttackType();
 	}
 	
+	/**
+	 * Checks if this entity belongs to a specific category.<br>
+	 * This method queries the {@code CategoryData} instance.
+	 * @param type The {@code CategoryType} to check against.
+	 * @return {@code true} if the entity is in the category, {@code false} otherwise.
+	 */
 	public boolean isInCategory(CategoryType type)
 	{
 		return CategoryData.getInstance().isInCategory(type, getId());
 	}
 	
 	/**
-	 * @return the character that summoned this NPC.
+	 * Retrieves the summoner associated with this creature.
+	 * @return the {@code Creature} that summoned this entity or {@code null} if none exists.
 	 */
 	public Creature getSummoner()
 	{
@@ -7025,19 +6536,31 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @param summoner the summoner of this NPC.
+	 * Sets the {@code Creature} that is summoning this entity.<br>
+	 * This updates the internal {@code _summoner} field.
+	 * @param summoner The {@code Creature} acting as the summoner.
 	 */
 	public void setSummoner(Creature summoner)
 	{
 		_summoner = summoner;
 	}
 	
+	/**
+	 * Checks if the current entity is a creature.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the entity is a creature.
+	 */
 	@Override
 	public boolean isCreature()
 	{
 		return true;
 	}
 	
+	/**
+	 * Converts the current object into a {@code Creature}.<br>
+	 * This method returns the current instance.
+	 * @return the current {@code Creature} instance.
+	 */
 	@Override
 	public Creature asCreature()
 	{
@@ -7045,13 +6568,108 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return {@code true} if current character is casting channeling skill, {@code false} otherwise.
+	 * Retrieves all entities that can cast skills.
+	 * @return a {@code Collection} of {@code SkillCaster} objects.
+	 */
+	public Collection<SkillCaster> getSkillCasters()
+	{
+		return _skillCasters.values();
+	}
+	
+	/**
+	 * Registers a new {@code SkillCaster} with a specific casting type.<br>
+	 * This method stores the caster in the internal map.
+	 * @param castingType The category of the casting type.
+	 * @param skillCaster The {@code SkillCaster} instance to add.
+	 * @return The previous {@code SkillCaster} associated with this type, or {@code null}.
+	 */
+	public SkillCaster addSkillCaster(SkillCastingType castingType, SkillCaster skillCaster)
+	{
+		return _skillCasters.put(castingType, skillCaster);
+	}
+	
+	/**
+	 * Removes a {@code SkillCaster} from the internal collection based on its casting type.<br>
+	 * This method identifies the caster associated with the provided {@code castingType}.
+	 * @param castingType The type of skill casting to identify the caster for removal.
+	 * @return The {@code SkillCaster} that was removed, or {@code null} if no such caster existed.
+	 */
+	public SkillCaster removeSkillCaster(SkillCastingType castingType)
+	{
+		return _skillCasters.remove(castingType);
+	}
+	
+	/**
+	 * Retrieves a list of {@code SkillCaster} objects that match specific criteria.<br>
+	 * This method combines multiple filters to narrow down the results.
+	 * @param filterValue The primary {@code Predicate} used to filter the casters.
+	 * @param filters A variable number of additional {@code Predicate} objects to apply.
+	 * @return A {@code List} containing all {@code SkillCaster} objects that pass every filter.
+	 */
+	@SafeVarargs
+	public final List<SkillCaster> getSkillCasters(Predicate<SkillCaster> filterValue, Predicate<SkillCaster>... filters)
+	{
+		Predicate<SkillCaster> filter = filterValue;
+		for (Predicate<SkillCaster> additionalFilter : filters)
+		{
+			filter = filter.and(additionalFilter);
+		}
+		
+		final List<SkillCaster> result = new ArrayList<>();
+		for (SkillCaster skillCaster : _skillCasters.values())
+		{
+			if (filter.test(skillCaster))
+			{
+				result.add(skillCaster);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Finds a {@code SkillCaster} that matches all provided criteria.<br>
+	 * It combines the primary filter with any additional filters provided.<br>
+	 * The method returns the first matching result found in the collection.
+	 * @param filterValue The primary {@code Predicate} used to filter the {@code SkillCaster}.
+	 * @param filters A variable number of additional {@code Predicate} objects to apply.
+	 * @return The first {@code SkillCaster} that matches all conditions, or {@code null} if none are found.
+	 */
+	@SafeVarargs
+	public final SkillCaster getSkillCaster(Predicate<SkillCaster> filterValue, Predicate<SkillCaster>... filters)
+	{
+		Predicate<SkillCaster> filter = filterValue;
+		for (Predicate<SkillCaster> additionalFilter : filters)
+		{
+			filter = filter.and(additionalFilter);
+		}
+		
+		for (SkillCaster skillCaster : _skillCasters.values())
+		{
+			if (filter.test(skillCaster))
+			{
+				return skillCaster;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Checks if the entity is currently performing a channeling action.<br>
+	 * This method verifies if the {@code _channelizer} object exists and is active.
+	 * @return {@code true} if the entity is channeling, otherwise {@code false}.
 	 */
 	public boolean isChanneling()
 	{
 		return (_channelizer != null) && _channelizer.isChanneling();
 	}
 	
+	/**
+	 * Retrieves the {@code SkillChannelizer} for this entity.<br>
+	 * If it does not exist, a new one is created and assigned.
+	 * @return The {@code SkillChannelizer} instance.
+	 */
 	public SkillChannelizer getSkillChannelizer()
 	{
 		if (_channelizer == null)
@@ -7063,13 +6681,21 @@ public abstract class Creature extends WorldObject
 	}
 	
 	/**
-	 * @return {@code true} if current character is affected by channeling skill, {@code false} otherwise.
+	 * Checks if the current entity is not restricted to a specific channel.<br>
+	 * This method returns {@code true} if the entity can move freely between channels.<br>
+	 * It returns {@code false} if the entity is locked to a single channel.
+	 * @return {@code true} if the entity is not channelized, otherwise {@code false}.
 	 */
 	public boolean isChannelized()
 	{
 		return (_channelized != null) && !_channelized.isChannelized();
 	}
 	
+	/**
+	 * Retrieves the {@code SkillChannelized} object for this entity.<br>
+	 * This method creates a new instance if it does not already exist.
+	 * @return The current {@code SkillChannelized} object.
+	 */
 	public SkillChannelized getSkillChannelized()
 	{
 		if (_channelized == null)
@@ -7080,43 +6706,78 @@ public abstract class Creature extends WorldObject
 		return _channelized;
 	}
 	
-	public void addInvulAgainst(SkillHolder holder)
+	/**
+	 * Adds a skill to the list of ignored effects.<br>
+	 * This method tracks how many instances of a specific skill are being ignored.<br>
+	 * If the skill is already tracked, it increases the instance count.<br>
+	 * Otherwise, it creates a new entry for the skill.
+	 * @param holder The {@code SkillHolder} containing the skill to ignore.
+	 */
+	public void addIgnoreSkillEffects(SkillHolder holder)
 	{
-		final InvulSkillHolder invulHolder = getInvulAgainstSkills().get(holder.getSkillId());
-		if (invulHolder != null)
+		final Integer skillId = holder.getSkillId();
+		final Map<Integer, IgnoreSkillHolder> ignoreSkills = getIgnoreSkillEffects();
+		final IgnoreSkillHolder ignoreSkillHolder = ignoreSkills.get(skillId);
+		if (ignoreSkillHolder != null)
 		{
-			invulHolder.increaseInstances();
+			ignoreSkillHolder.increaseInstances();
 			return;
 		}
 		
-		getInvulAgainstSkills().put(holder.getSkillId(), new InvulSkillHolder(holder));
+		ignoreSkills.put(skillId, new IgnoreSkillHolder(holder));
 	}
 	
-	public void removeInvulAgainst(SkillHolder holder)
+	/**
+	 * Removes the ignore effect for a specific skill from the current holder.<br>
+	 * This happens when the instance count for that skill reaches zero.
+	 * @param holder The {@code SkillHolder} containing the skill to check.
+	 */
+	public void removeIgnoreSkillEffects(SkillHolder holder)
 	{
-		final InvulSkillHolder invulHolder = getInvulAgainstSkills().get(holder.getSkillId());
-		if ((invulHolder != null) && (invulHolder.decreaseInstances() < 1))
+		final Integer skillId = holder.getSkillId();
+		final IgnoreSkillHolder ignoreSkillHolder = getIgnoreSkillEffects().get(skillId);
+		if ((ignoreSkillHolder != null) && (ignoreSkillHolder.decreaseInstances() < 1))
 		{
-			getInvulAgainstSkills().remove(holder.getSkillId());
+			getIgnoreSkillEffects().remove(skillId);
 		}
 	}
 	
-	public boolean isInvulAgainst(int skillId, int skillLevel)
+	/**
+	 * Checks if the effects of a specific skill should be ignored.<br>
+	 * This method verifies if the {@code skillId} is present in the ignore list.<br>
+	 * It also checks if the {@code skillLevel} matches the required level for ignoring.
+	 * @param skillId The unique identifier of the skill to check.
+	 * @param skillLevel The current level of the skill being evaluated.
+	 * @return {@code true} if the skill effects are ignored, otherwise {@code false}.
+	 */
+	public boolean isIgnoringSkillEffects(int skillId, int skillLevel)
 	{
-		if (!_invulAgainst.isEmpty())
+		if (!_ignoreSkillEffects.isEmpty())
 		{
-			final SkillHolder holder = getInvulAgainstSkills().get(skillId);
+			final SkillHolder holder = getIgnoreSkillEffects().get(skillId);
 			return ((holder != null) && ((holder.getSkillLevel() < 1) || (holder.getSkillLevel() == skillLevel)));
 		}
 		
 		return false;
 	}
 	
-	private Map<Integer, InvulSkillHolder> getInvulAgainstSkills()
+	/**
+	 * Retrieves the map of skills that are currently being ignored.<br>
+	 * This map contains {@code IgnoreSkillHolder} objects for each skill ID.
+	 * @return a {@code Map} where keys are skill IDs and values are their corresponding holders.
+	 */
+	private Map<Integer, IgnoreSkillHolder> getIgnoreSkillEffects()
 	{
-		return _invulAgainst;
+		return _ignoreSkillEffects;
 	}
 	
+	/**
+	 * Retrieves the collection of listeners for a specific event type.<br>
+	 * This method combines listeners from the object, its template, and global containers.<br>
+	 * If multiple sources have listeners, they are merged into a single list.
+	 * @param type The {@code EventType} to filter listeners by.
+	 * @return A {@code Collection} of {@code AbstractEventListener} objects.
+	 */
 	@Override
 	public Collection<AbstractEventListener> getListeners(EventType type)
 	{
@@ -7125,19 +6786,22 @@ public abstract class Creature extends WorldObject
 		final Collection<AbstractEventListener> globalListeners = isMonster() ? Containers.Monsters().getListeners(type) : isNpc() ? Containers.Npcs().getListeners(type) : isPlayer() ? Containers.Players().getListeners(type) : Collections.emptyList();
 		
 		// Avoid creating a new object.
-		if (objectListeners.isEmpty() && templateListeners.isEmpty() && globalListeners.isEmpty())
+		final boolean objEmpty = objectListeners.isEmpty();
+		final boolean tplEmpty = templateListeners.isEmpty();
+		final boolean glbEmpty = globalListeners.isEmpty();
+		if (objEmpty && tplEmpty && glbEmpty)
 		{
 			return Collections.emptyList();
 		}
-		else if (!objectListeners.isEmpty() && templateListeners.isEmpty() && globalListeners.isEmpty())
+		else if (!objEmpty && tplEmpty && glbEmpty)
 		{
 			return objectListeners;
 		}
-		else if (!templateListeners.isEmpty() && objectListeners.isEmpty() && globalListeners.isEmpty())
+		else if (!tplEmpty && objEmpty && glbEmpty)
 		{
 			return templateListeners;
 		}
-		else if (!globalListeners.isEmpty() && objectListeners.isEmpty() && templateListeners.isEmpty())
+		else if (!glbEmpty && objEmpty && tplEmpty)
 		{
 			return globalListeners;
 		}
@@ -7149,11 +6813,24 @@ public abstract class Creature extends WorldObject
 		return allListeners;
 	}
 	
+	/**
+	 * Retrieves the race of this creature.<br>
+	 * This value is obtained from the underlying {@code CreatureTemplate}.
+	 * @return the {@code Race} of the creature.
+	 */
 	public Race getRace()
 	{
 		return _template.getRace();
 	}
 	
+	/**
+	 * Updates the 3D coordinates of this entity.<br>
+	 * This method validates that the new location is not {@code 0, 0}.<br>
+	 * It also ensures the new region exists and updates zone memberships.
+	 * @param newX The new X coordinate.
+	 * @param newY The new Y coordinate.
+	 * @param newZ The new Z coordinate.
+	 */
 	@Override
 	public void setXYZ(int newX, int newY, int newZ)
 	{
@@ -7163,8 +6840,8 @@ public abstract class Creature extends WorldObject
 			return;
 		}
 		
-		final ZoneRegion newZoneRegion = ZoneManager.getInstance().getRegion(newX, newY);
 		// Mobius: Prevent moving to nonexistent regions.
+		final ZoneRegion newZoneRegion = ZoneManager.getInstance().getRegion(newX, newY);
 		if (newZoneRegion == null)
 		{
 			return;
@@ -7180,31 +6857,61 @@ public abstract class Creature extends WorldObject
 		super.setXYZ(newX, newY, newZ);
 	}
 	
+	/**
+	 * Checks if the current actor is currently in a duel.<br>
+	 * This method always returns {@code false}.
+	 * @return {@code true} if the actor is in a duel, otherwise {@code false}.
+	 */
 	public boolean isInDuel()
 	{
 		return false;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the current duel.<br>
+	 * This method currently returns a default value of {@code 0}.
+	 * @return The integer ID of the duel.
+	 */
 	public int getDuelId()
 	{
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the current siege state of the actor.<br>
+	 * This method returns a default value of {@code 0}.
+	 * @return The siege state as a {@code byte}.
+	 */
 	public byte getSiegeState()
 	{
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the side of the siege for the current entity.<br>
+	 * This method currently returns a default value of {@code 0}.
+	 * @return The integer representing the siege side.
+	 */
 	public int getSiegeSide()
 	{
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the map of all known relations for this entity.<br>
+	 * The keys are unique identifiers and the values are {@code RelationCache} objects.
+	 * @return a {@code Map<Integer, RelationCache>} containing the known relations.
+	 */
 	public Map<Integer, RelationCache> getKnownRelations()
 	{
 		return _knownRelations;
 	}
 	
+	/**
+	 * Initializes the internal tracking for creatures that this entity can see.<br>
+	 * It sets the {@code _seenCreatureRange} based on the NPC template if applicable.<br>
+	 * This method also registers the entity with the {@code CreatureSeeTaskManager}.
+	 */
 	protected void initSeenCreatures()
 	{
 		if (_seenCreatures == null)
@@ -7216,9 +6923,13 @@ public abstract class Creature extends WorldObject
 					if (isNpc())
 					{
 						final NpcTemplate template = asNpc().getTemplate();
-						if ((template != null) && (template.getAggroRange() > 0))
+						if (template != null)
 						{
-							_seenCreatureRange = template.getAggroRange();
+							final int aggroRange = template.getAggroRange();
+							if (aggroRange > 0)
+							{
+								_seenCreatureRange = aggroRange;
+							}
 						}
 					}
 					
@@ -7230,6 +6941,11 @@ public abstract class Creature extends WorldObject
 		CreatureSeeTaskManager.getInstance().add(this);
 	}
 	
+	/**
+	 * Updates the list of creatures currently visible to this entity.<br>
+	 * It checks for nearby {@code Creature} objects within a specific range.<br>
+	 * If a new visible creature is found, it triggers an {@code ON_CREATURE_SEE} event.
+	 */
 	public void updateSeenCreatures()
 	{
 		if ((_seenCreatures == null) || _isDead || !isSpawned())
@@ -7239,7 +6955,7 @@ public abstract class Creature extends WorldObject
 		
 		// Check if region and its neighbors are active.
 		final WorldRegion region = getWorldRegion();
-		if ((region == null) || !region.areNeighborsActive())
+		if ((region == null) || !region.isActive())
 		{
 			return;
 		}
@@ -7253,6 +6969,11 @@ public abstract class Creature extends WorldObject
 		});
 	}
 	
+	/**
+	 * Removes a specific creature from the list of seen creatures.<br>
+	 * This method updates the internal tracking of encountered entities.
+	 * @param worldObject The {@code WorldObject} to be removed.
+	 */
 	public void removeSeenCreature(WorldObject worldObject)
 	{
 		if (_seenCreatures == null)
@@ -7263,38 +6984,63 @@ public abstract class Creature extends WorldObject
 		_seenCreatures.remove(worldObject);
 	}
 	
+	/**
+	 * Retrieves the current karma value of the actor.
+	 * @return The integer value representing the actor's karma.
+	 */
 	public int getKarma()
 	{
 		return _karma;
 	}
 	
+	/**
+	 * Updates the current karma value of the actor.<br>
+	 * This method sets the internal {@code _karma} field to a new value.
+	 * @param karma The new integer value for the actor's karma.
+	 */
 	public void setKarma(int karma)
 	{
 		_karma = karma;
 	}
 	
+	/**
+	 * Retrieves the minimum distance to a shop.<br>
+	 * This method currently returns a default value of {@code 0}.
+	 * @return The minimum distance as an {@code int}.
+	 */
 	public int getMinShopDistance()
 	{
 		return 0;
 	}
 	
+	/**
+	 * Sets whether the cursor follows movement keys.<br>
+	 * Use {@code true} to enable this behavior.<br>
+	 * Use {@code false} to disable this behavior.
+	 * @param value The boolean state for cursor key movement.
+	 */
 	public void setCursorKeyMovement(boolean value)
 	{
 		_cursorKeyMovement = value;
 	}
 	
+	/**
+	 * Checks if the current input is a cursor key movement.<br>
+	 * This helps identify when a player is moving using arrow keys.
+	 * @return {@code true} if the input is a cursor key movement, {@code false} otherwise.
+	 */
 	public boolean isCursorKeyMovement()
 	{
 		return _cursorKeyMovement;
 	}
 	
 	/**
-	 * Adopt a client-reported position while a movement is in progress.<br>
-	 * Updates both the world location AND the active MoveData's accurate-coord state, so the next MovementTaskManager tick advances from the synced position instead of snapping back to the stale internal xAccurate / yAccurate.<br>
-	 * Used by ValidatePosition for cursor-key movement where server-side moveSpeed under-runs the client and lets the server position lag behind.
-	 * @param x the new world X
-	 * @param y the new world Y
-	 * @param z the new world Z
+	 * Updates the coordinates of the entity and synchronizes them with move data.<br>
+	 * This method sets the {@code x}, {@code y}, and {@code z} values.<br>
+	 * It also updates the accurate coordinates in the {@code MoveData} object if it exists.
+	 * @param x The new X coordinate.
+	 * @param y The new Y coordinate.
+	 * @param z The new Z coordinate.
 	 */
 	public void setSyncedXYZ(int x, int y, int z)
 	{
@@ -7308,16 +7054,31 @@ public abstract class Creature extends WorldObject
 		}
 	}
 	
+	/**
+	 * Retrieves the list of items dropped by fake players.<br>
+	 * This method returns the internal collection of {@code Item} objects.
+	 * @return a {@code List} of {@code Item} objects.
+	 */
 	public List<Item> getFakePlayerDrops()
 	{
 		return _fakePlayerDrops;
 	}
 	
+	/**
+	 * Adds a new buff information object to the finish task list.<br>
+	 * This method ensures that the buff will be processed for completion.
+	 * @param info The {@code BuffInfo} object to be added.
+	 */
 	public void addBuffInfoTime(BuffInfo info)
 	{
 		_buffFinishTask.addBuffInfo(info);
 	}
 	
+	/**
+	 * Removes the specific buff information from the finish task scheduler.<br>
+	 * This method ensures that a buff no longer triggers its completion logic.
+	 * @param info The {@code BuffInfo} object to be removed.
+	 */
 	public void removeBuffInfoTime(BuffInfo info)
 	{
 		_buffFinishTask.removeBuffInfo(info);

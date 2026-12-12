@@ -32,6 +32,10 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
+/**
+ * This packet is sent to clients to notify them that a {@code Creature} has spoken.<br>
+ * It contains the message content and the specific {@code ChatType} used for the communication.
+ */
 public class CreatureSay extends ServerPacket
 {
 	private final Creature _sender;
@@ -42,6 +46,15 @@ public class CreatureSay extends ServerPacket
 	private int _messageId = -1;
 	private List<String> _parameters;
 	
+	/**
+	 * Creates a new {@code CreatureSay} packet.<br>
+	 * This packet is used to send a chat message from a creature.<br>
+	 * It stores the sender, the type of chat, and the message content.
+	 * @param sender The {@code Creature} that is sending the message.
+	 * @param chatType The {@code ChatType} of the message.
+	 * @param senderName The name to display for the sender.
+	 * @param text The actual text content of the message.
+	 */
 	public CreatureSay(Creature sender, ChatType chatType, String senderName, String text)
 	{
 		_sender = sender;
@@ -50,6 +63,14 @@ public class CreatureSay extends ServerPacket
 		_text = text;
 	}
 	
+	/**
+	 * Creates a new {@code CreatureSay} packet for an NPC.<br>
+	 * This constructor uses a specific {@code NpcStringId} to determine the message content.<br>
+	 * It automatically sets the sender name if the {@code sender} is not {@code null}.
+	 * @param sender The {@code Creature} sending the message.
+	 * @param chatType The type of chat being sent.
+	 * @param npcStringId The unique identifier for the NPC's text string.
+	 */
 	public CreatureSay(Creature sender, ChatType chatType, NpcStringId npcStringId)
 	{
 		_sender = sender;
@@ -61,6 +82,14 @@ public class CreatureSay extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a {@code CreatureSay} packet for a system message.<br>
+	 * This constructor is used when the sender is not a specific creature.<br>
+	 * It uses a character ID and a system message ID to determine the content.
+	 * @param chatType The type of chat to be displayed.
+	 * @param charId The unique identifier for the character.
+	 * @param systemMessageId The ID of the system message to send.
+	 */
 	public CreatureSay(ChatType chatType, int charId, SystemMessageId systemMessageId)
 	{
 		_sender = null;
@@ -70,8 +99,10 @@ public class CreatureSay extends ServerPacket
 	}
 	
 	/**
-	 * String parameter for argument S1,S2,.. in npcstring-e.dat
-	 * @param text
+	 * Adds a new string to the list of parameters.<br>
+	 * This method initializes the {@code _parameters} list if it is currently {@code null}.<br>
+	 * The provided {@code text} is appended to the end of the collection.
+	 * @param text The string value to add to the parameter list.
 	 */
 	public void addStringParameter(String text)
 	{

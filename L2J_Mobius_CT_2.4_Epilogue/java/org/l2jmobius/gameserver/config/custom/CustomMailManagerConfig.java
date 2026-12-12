@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom mail manager related configurations.
+ * This class handles the loading of all configuration settings for the {@code CustomMailManager}.<br>
+ * It provides access to the data required to manage custom mail behaviors.
  * @author Mobius
  */
 public class CustomMailManagerConfig
@@ -35,6 +36,11 @@ public class CustomMailManagerConfig
 	public static boolean CUSTOM_MAIL_MANAGER_ENABLED;
 	public static int CUSTOM_MAIL_MANAGER_DELAY;
 	
+	/**
+	 * Loads the configuration settings for the {@code CustomMailManager}.<br>
+	 * It reads values from the local configuration file.<br>
+	 * This method populates the static fields of this class.
+	 */
 	public static void load()
 	{
 		final ConfigReader custom = new ConfigReader(CUSTOM_MAIL_MANAGER_CONFIG_FILE);

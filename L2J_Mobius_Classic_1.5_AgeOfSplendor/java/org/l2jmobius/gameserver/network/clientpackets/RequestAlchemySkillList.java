@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.network.serverpackets.ExAlchemySkillList;
 
 /**
+ * This packet is sent by the client to request a list of available alchemy skills.<br>
+ * It allows the server to identify which skills should be displayed to the player based on their current character state.
  * @author UnAfraid
  */
 public class RequestAlchemySkillList extends ClientPacket

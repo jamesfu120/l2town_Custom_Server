@@ -31,8 +31,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
- * This class handles following admin commands: - delete = deletes target
- * @version $Revision: 1.1.2.6.2.3 $ $Date: 2005/04/11 10:05:59 $
+ * This class handles administrative commands for repairing characters.<br>
+ * It allows administrators to restore character data or perform related maintenance tasks.
  */
 public class AdminRepairChar implements IAdminCommandHandler
 {
@@ -44,6 +44,13 @@ public class AdminRepairChar implements IAdminCommandHandler
 		"admin_repair"
 	};
 	
+	/**
+	 * Processes an admin command for repairing a character.<br>
+	 * This method calls the internal repair logic.
+	 * @param command The name of the command to execute.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -51,12 +58,23 @@ public class AdminRepairChar implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all strings defined in {@code ADMIN_COMMANDS}.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Processes the command to repair a character's position and items.<br>
+	 * It updates coordinates in the database for the specified name.<br>
+	 * It also clears shortcuts and moves all items to the inventory.
+	 * @param command The full command string containing the character name.
+	 */
 	private void handleRepair(String command)
 	{
 		final String[] parts = command.split(" ");

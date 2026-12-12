@@ -152,6 +152,11 @@ public class Q10824_ConfrontingTheGreatestDanger extends Quest
 			}
 			case "34018-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -23,13 +23,13 @@ package quests.Q10384_AnAudienceWithTauti;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 import quests.Q10383_FergasonsOffer.Q10383_FergasonsOffer;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  */
 public class Q10384_AnAudienceWithTauti extends Quest
 {
@@ -61,46 +61,46 @@ public class Q10384_AnAudienceWithTauti extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
+		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
 			return getNoQuestMsg(player);
 		}
 		
-		String htmltext = getNoQuestMsg(player);
-		
 		switch (event)
 		{
-			case "maestro_ferguson_q10384_02.htm":
-			case "maestro_ferguson_q10384_03.htm":
-			case "maestro_ferguson_q10384_10.html":
-			{
-				htmltext = event;
-				break;
-			}
 			case "maestro_ferguson_q10384_04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
-				htmltext = event;
 				break;
 			}
 			case "sofa_aku_q10384_02.html":
 			{
-				qs.setCond(2, true);
-				htmltext = event;
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
+				qs.setCond(2);
 				break;
 			}
 			case "maestro_ferguson_q10384_11.html":
 			{
-				if (qs.getMemoState() < 1)
+				if (!qs.isCond(3))
 				{
-					addExpAndSp(player, 951127800, 435041400);
-					giveAdena(player, 3256740, true);
+					break;
 				}
 				
+				addExpAndSp(player, 951127800, 435041400);
+				giveAdena(player, 3256740, true);
 				giveItems(player, BOTTLE_OF_TAUTIS_SOUL, 1);
-				qs.exitQuest(QuestType.ONE_TIME, true);
-				htmltext = event;
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				break;
 			}
 		}
@@ -157,8 +157,7 @@ public class Q10384_AnAudienceWithTauti extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isCond(2))
 		{
-			qs.setCond(0);
-			qs.setCond(3, true);
+			qs.setCond(3);
 			giveItems(killer, TAUTIS_FRAGMENT, 1);
 		}
 	}

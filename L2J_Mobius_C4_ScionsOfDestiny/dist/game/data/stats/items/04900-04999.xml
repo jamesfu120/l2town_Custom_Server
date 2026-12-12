@@ -19,7 +19,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">189</stat>
-			<stat type="mAtk">145</stat>
+			<stat type="mAtk">132</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -49,7 +49,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">189</stat>
-			<stat type="mAtk">145</stat>
+			<stat type="mAtk">132</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -79,7 +79,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">189</stat>
-			<stat type="mAtk">145</stat>
+			<stat type="mAtk">132</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -231,7 +231,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="8700" />
+		<set name="price" val="8200" />
 	</item>
 	<item id="4913" type="EtcItem" name="Spellbook: Word of Fear">
 		<!-- Spellbook required for Word of Fear magic. Used by Prophets. -->

@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsSummonResult;
 
 /**
+ * This packet is sent by the client to request the summoning of a relic.<br>
+ * It identifies which specific relic the player intends to summon.
  * @author Mobius
  */
 public class RequestRelicsSummonId extends ClientPacket

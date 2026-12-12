@@ -1,582 +1,1294 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_01" minZ="-4592" maxZ="-4092">
+				<node x="152726" y="-9882" />
+				<node x="153407" y="-9168" />
+				<node x="152603" y="-8502" />
+				<node x="151515" y="-6928" />
+				<node x="149738" y="-7951" />
+				<node x="149233" y="-8745" />
+				<node x="149735" y="-9151" />
+				<node x="150560" y="-8584" />
+				<node x="150954" y="-8890" />
+				<node x="151659" y="-8735" />
+				<node x="152160" y="-8904" />
+			</territory>
+		</territories>
+		<npc id="23491" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23503" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_02" minZ="-4580" maxZ="-4080">
+				<node x="148830" y="-10835" />
+				<node x="149206" y="-11393" />
+				<node x="149553" y="-11379" />
+				<node x="149880" y="-11857" />
+				<node x="151717" y="-11855" />
+				<node x="152673" y="-11860" />
+				<node x="152786" y="-10832" />
+				<node x="151373" y="-10901" />
+				<node x="150832" y="-10529" />
+				<node x="150610" y="-9340" />
+				<node x="149772" y="-9250" />
+				<node x="149644" y="-10184" />
+			</territory>
+		</territories>
+		<npc id="23491" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23503" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_03" minZ="-4512" maxZ="-4012">
+				<node x="149571" y="-14734" />
+				<node x="150227" y="-14429" />
+				<node x="151071" y="-13785" />
+				<node x="150366" y="-13123" />
+				<node x="149109" y="-13736" />
+				<node x="148955" y="-14930" />
+				<node x="148483" y="-15487" />
+				<node x="148533" y="-16291" />
+				<node x="149452" y="-15765" />
+				<node x="149298" y="-15030" />
+			</territory>
+		</territories>
+		<npc id="23491" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23503" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_04" minZ="-4592" maxZ="-4092">
+				<node x="147997" y="-8647" />
+				<node x="149150" y="-8634" />
+				<node x="149628" y="-7773" />
+				<node x="149155" y="-7098" />
+				<node x="148954" y="-6397" />
+				<node x="148954" y="-6397" />
+				<node x="148954" y="-6397" />
+				<node x="148270" y="-6777" />
+				<node x="148158" y="-7664" />
+				<node x="147428" y="-8139" />
+			</territory>
+		</territories>
+		<npc id="23491" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23503" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_05" minZ="-4538" maxZ="-4038">
+				<node x="145821" y="-10224" />
+				<node x="147532" y="-9991" />
+				<node x="147661" y="-9290" />
+				<node x="146926" y="-8075" />
+				<node x="145885" y="-7649" />
+				<node x="145543" y="-9162" />
+			</territory>
+		</territories>
+		<npc id="23491" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_06" minZ="-4735" maxZ="-4235">
+				<node x="143478" y="-10165" />
+				<node x="144470" y="-10081" />
+				<node x="144545" y="-9383" />
+				<node x="144091" y="-9033" />
+				<node x="143738" y="-8430" />
+				<node x="143147" y="-8404" />
+				<node x="143125" y="-9475" />
+				<node x="142274" y="-9685" />
+				<node x="142279" y="-10483" />
+				<node x="142861" y="-11160" />
+			</territory>
+		</territories>
+		<npc id="23491" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23503" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_07" minZ="-4818" maxZ="-4118">
+				<node x="143101" y="-8004" />
+				<node x="143746" y="-8115" />
+				<node x="143967" y="-7390" />
+				<node x="144873" y="-7108" />
+				<node x="145792" y="-6911" />
+				<node x="145464" y="-6276" />
+				<node x="146364" y="-5759" />
+				<node x="144789" y="-4645" />
+				<node x="144250" y="-5356" />
+				<node x="143404" y="-5884" />
+				<node x="143442" y="-7019" />
+			</territory>
+		</territories>
+		<npc id="23491" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23503" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_08" minZ="-4851" maxZ="-4351">
+				<node x="141030" y="-6168" />
+				<node x="141325" y="-6221" />
+				<node x="142982" y="-5476" />
+				<node x="142450" y="-4740" />
+				<node x="141215" y="-4587" />
+				<node x="141252" y="-5134" />
+				<node x="140757" y="-6066" />
+				<node x="139685" y="-6174" />
+				<node x="139629" y="-6604" />
+				<node x="140833" y="-7570" />
+				<node x="141220" y="-7366" />
+				<node x="140645" y="-6484" />
+			</territory>
+		</territories>
+		<npc id="23491" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23503" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_09" minZ="-4739" maxZ="-4239">
+				<node x="140522" y="-10026" />
+				<node x="141436" y="-9611" />
+				<node x="140587" y="-8758" />
+				<node x="140018" y="-9051" />
+				<node x="140178" y="-9440" />
+				<node x="139853" y="-9573" />
+				<node x="139166" y="-9526" />
+				<node x="138485" y="-9411" />
+				<node x="138304" y="-10018" />
+				<node x="139607" y="-10384" />
+				<node x="139944" y="-11400" />
+				<node x="140197" y="-11221" />
+			</territory>
+		</territories>
+		<npc id="23491" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23503" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_10" minZ="-4523" maxZ="-4023">
+				<node x="141554" y="-13601" />
+				<node x="141104" y="-13663" />
+				<node x="140518" y="-13660" />
+				<node x="140179" y="-13340" />
+				<node x="140036" y="-13032" />
+				<node x="138816" y="-12613" />
+				<node x="138400" y="-13420" />
+				<node x="138960" y="-13501" />
+				<node x="139475" y="-13977" />
+				<node x="139805" y="-14572" />
+				<node x="140162" y="-14510" />
+				<node x="140323" y="-14544" />
+				<node x="140384" y="-14808" />
+				<node x="141516" y="-14890" />
+				<node x="141446" y="-14434" />
+			</territory>
+		</territories>
+		<npc id="23491" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_11" minZ="-4435" maxZ="-3935">
+				<node x="141785" y="-13347" />
+				<node x="142011" y="-13636" />
+				<node x="142464" y="-13321" />
+				<node x="142995" y="-13403" />
+				<node x="143328" y="-13545" />
+				<node x="143486" y="-12676" />
+				<node x="143093" y="-12364" />
+				<node x="142377" y="-12385" />
+				<node x="141989" y="-12611" />
+			</territory>
+		</territories>
+		<npc id="23491" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Wendigo -->
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_12" minZ="-3219" maxZ="-2719">
+				<node x="145633" y="-22026" />
+				<node x="145942" y="-21987" />
+				<node x="146226" y="-21469" />
+				<node x="145498" y="-20529" />
+				<node x="145391" y="-20991" />
+				<node x="144747" y="-21585" />
+			</territory>
+		</territories>
+		<npc id="23493" count="1" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="1" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_13" minZ="-3347" maxZ="-2647">
+				<node x="142715" y="-20554" />
+				<node x="142871" y="-21296" />
+				<node x="142466" y="-21891" />
+				<node x="142931" y="-22011" />
+				<node x="143612" y="-21164" />
+				<node x="143343" y="-20045" />
+				<node x="142639" y="-19827" />
+				<node x="142026" y="-19413" />
+				<node x="140463" y="-19895" />
+				<node x="140661" y="-21022" />
+				<node x="141315" y="-20375" />
+				<node x="142073" y="-20234" />
+			</territory>
+		</territories>
+		<npc id="23492" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23493" count="2" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="2" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="2" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_14" minZ="-3519" maxZ="-2519">
+				<node x="137867" y="-20701" />
+				<node x="139594" y="-20651" />
+				<node x="140418" y="-20004" />
+				<node x="139245" y="-18976" />
+				<node x="137538" y="-19216" />
+				<node x="136511" y="-19913" />
+				<node x="137602" y="-21123" />
+			</territory>
+		</territories>
+		<npc id="23492" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23493" count="3" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="3" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="3" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_15" minZ="-3272" maxZ="-2772">
+				<node x="137323" y="-22786" />
+				<node x="137957" y="-22984" />
+				<node x="138412" y="-22126" />
+				<node x="138245" y="-21204" />
+				<node x="137435" y="-21364" />
+				<node x="136985" y="-22003" />
+				<node x="136373" y="-22053" />
+				<node x="136756" y="-23033" />
+			</territory>
+		</territories>
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23493" count="1" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="1" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_16" minZ="-3098" maxZ="-2598">
+				<node x="150327" y="-18507" />
+				<node x="151127" y="-18359" />
+				<node x="150427" y="-16812" />
+				<node x="149613" y="-17423" />
+			</territory>
+		</territories>
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23493" count="1" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="1" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_17" minZ="-3318" maxZ="-2818">
+				<node x="148956" y="-20426" />
+				<node x="149503" y="-19944" />
+				<node x="150288" y="-19913" />
+				<node x="149921" y="-19141" />
+				<node x="149066" y="-19314" />
+				<node x="148596" y="-18847" />
+				<node x="148376" y="-19917" />
+			</territory>
+		</territories>
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23493" count="1" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="1" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_18" minZ="-3490" maxZ="-2990">
+				<node x="149860" y="-23776" />
+				<node x="149821" y="-23167" />
+				<node x="150172" y="-22667" />
+				<node x="149679" y="-22334" />
+				<node x="149589" y="-23056" />
+				<node x="148994" y="-23624" />
+				<node x="149123" y="-24207" />
+				<node x="149879" y="-24790" />
+				<node x="150231" y="-24243" />
+			</territory>
+		</territories>
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23493" count="1" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="1" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_19" minZ="-2154" maxZ="-1654">
+				<node x="142846" y="-26297" />
+				<node x="143457" y="-25867" />
+				<node x="143869" y="-24981" />
+				<node x="143436" y="-24658" />
+				<node x="143269" y="-24338" />
+				<node x="142684" y="-24645" />
+				<node x="142247" y="-25263" />
+				<node x="142177" y="-25725" />
+			</territory>
+		</territories>
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23493" count="1" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="1" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_2417_20" minZ="-2056" maxZ="-1556">
+				<node x="141339" y="-26439" />
+				<node x="142013" y="-26249" />
+				<node x="141751" y="-25914" />
+				<node x="141531" y="-25426" />
+				<node x="140966" y="-25119" />
+				<node x="140674" y="-24431" />
+				<node x="139901" y="-24541" />
+				<node x="140605" y="-25570" />
+				<node x="140888" y="-25903" />
+			</territory>
+		</territories>
+		<npc id="23492" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
+		<npc id="23493" count="1" respawnTime="20sec" /> <!-- Lava Leviah -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+		<npc id="23501" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Rael -->
+		<npc id="23502" count="1" respawnTime="20sec" chaseRange="2500" /> <!-- Flame Salamander -->
+		<npc id="23504" count="1" respawnTime="20sec" /> <!-- Flame Votis -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_01" minZ="-4526" maxZ="-4326">
+				<node x="153218" y="-7877" />
+				<node x="153736" y="-7674" />
+				<node x="153764" y="-6995" />
+				<node x="153398" y="-6562" />
+				<node x="152934" y="-6544" />
+				<node x="152611" y="-6930" />
+				<node x="152668" y="-7597" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_02" minZ="-4464" maxZ="-4264">
+				<node x="150133" y="-7073" />
+				<node x="150623" y="-6786" />
+				<node x="150657" y="-6246" />
+				<node x="150490" y="-5944" />
+				<node x="150188" y="-5812" />
+				<node x="149832" y="-5951" />
+				<node x="149527" y="-6079" />
+				<node x="149444" y="-6577" />
+				<node x="149683" y="-6960" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_03" minZ="-4598" maxZ="-4398">
+				<node x="146968" y="-5326" />
+				<node x="147493" y="-5293" />
+				<node x="147777" y="-4917" />
+				<node x="147516" y="-4758" />
+				<node x="147296" y="-4200" />
+				<node x="147116" y="-4272" />
+				<node x="146982" y="-4103" />
+				<node x="146475" y="-4334" />
+				<node x="146436" y="-4850" />
+				<node x="146666" y="-5092" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_04" minZ="-4799" maxZ="-4599">
+				<node x="143068" y="-5002" />
+				<node x="143560" y="-5082" />
+				<node x="143978" y="-4750" />
+				<node x="143997" y="-4347" />
+				<node x="143773" y="-4078" />
+				<node x="143389" y="-3957" />
+				<node x="143109" y="-4051" />
+				<node x="142940" y="-4312" />
+				<node x="142870" y="-4580" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_05" minZ="-4871" maxZ="-4671">
+				<node x="140036" y="-5627" />
+				<node x="140396" y="-5650" />
+				<node x="140666" y="-5295" />
+				<node x="140791" y="-4999" />
+				<node x="140669" y="-4664" />
+				<node x="140177" y="-4793" />
+				<node x="139857" y="-4731" />
+				<node x="139778" y="-5119" />
+				<node x="139884" y="-5375" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_06" minZ="-4582" maxZ="-4382">
+				<node x="151378" y="-10431" />
+				<node x="151944" y="-10287" />
+				<node x="151843" y="-9857" />
+				<node x="152057" y="-9442" />
+				<node x="151408" y="-9239" />
+				<node x="150986" y="-9540" />
+				<node x="150930" y="-10153" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_07" minZ="-4637" maxZ="-4437">
+				<node x="148163" y="-10055" />
+				<node x="148503" y="-10358" />
+				<node x="148868" y="-10063" />
+				<node x="149288" y="-9849" />
+				<node x="149307" y="-9478" />
+				<node x="148933" y="-9384" />
+				<node x="148498" y="-9091" />
+				<node x="148308" y="-9210" />
+				<node x="148299" y="-9587" />
+				<node x="148418" y="-9758" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_08" minZ="-4573" maxZ="-4373">
+				<node x="146854" y="-7551" />
+				<node x="147146" y="-7678" />
+				<node x="147517" y="-7580" />
+				<node x="147783" y="-7337" />
+				<node x="147823" y="-6955" />
+				<node x="147483" y="-6669" />
+				<node x="147161" y="-6637" />
+				<node x="146889" y="-6776" />
+				<node x="146728" y="-7177" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_09" minZ="-4775" maxZ="-4575">
+				<node x="144216" y="-8739" />
+				<node x="144662" y="-8893" />
+				<node x="145033" y="-8651" />
+				<node x="144768" y="-8265" />
+				<node x="144938" y="-8095" />
+				<node x="144994" y="-7833" />
+				<node x="144621" y="-7682" />
+				<node x="144219" y="-7798" />
+				<node x="143997" y="-8262" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_10" minZ="-4803" maxZ="-4603">
+				<node x="141539" y="-6857" />
+				<node x="141749" y="-7324" />
+				<node x="142397" y="-7267" />
+				<node x="142568" y="-7344" />
+				<node x="142863" y="-7233" />
+				<node x="142951" y="-6743" />
+				<node x="142668" y="-6363" />
+				<node x="142229" y="-6469" />
+				<node x="141851" y="-6409" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_11" minZ="-4804" maxZ="-4604">
+				<node x="139157" y="-8441" />
+				<node x="139661" y="-8556" />
+				<node x="139981" y="-8289" />
+				<node x="140234" y="-7929" />
+				<node x="140075" y="-7455" />
+				<node x="139659" y="-7263" />
+				<node x="139358" y="-7423" />
+				<node x="139108" y="-7556" />
+				<node x="138999" y="-7964" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_12" minZ="-4547" maxZ="-4347">
+				<node x="151163" y="-13532" />
+				<node x="151527" y="-13394" />
+				<node x="151627" y="-13025" />
+				<node x="152024" y="-13120" />
+				<node x="152236" y="-12682" />
+				<node x="151754" y="-12151" />
+				<node x="151364" y="-12128" />
+				<node x="151196" y="-12451" />
+				<node x="150872" y="-12559" />
+				<node x="150853" y="-12875" />
+				<node x="150832" y="-13161" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_13" minZ="-4437" maxZ="-4237">
+				<node x="148870" y="-12925" />
+				<node x="148806" y="-13170" />
+				<node x="148944" y="-13377" />
+				<node x="149439" y="-13376" />
+				<node x="149753" y="-12943" />
+				<node x="149669" y="-12530" />
+				<node x="149321" y="-12324" />
+				<node x="148950" y="-12316" />
+				<node x="148763" y="-12644" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_14" minZ="-4680" maxZ="-4480">
+				<node x="143670" y="-11587" />
+				<node x="144038" y="-11763" />
+				<node x="144260" y="-11522" />
+				<node x="144652" y="-11368" />
+				<node x="144708" y="-10843" />
+				<node x="144500" y="-10632" />
+				<node x="144200" y="-10507" />
+				<node x="143957" y="-10763" />
+				<node x="143668" y="-10668" />
+				<node x="143324" y="-10880" />
+				<node x="143383" y="-11327" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_16" minZ="-4685" maxZ="-4485">
+				<node x="138765" y="-11732" />
+				<node x="138938" y="-11569" />
+				<node x="139130" y="-11678" />
+				<node x="139419" y="-11333" />
+				<node x="139386" y="-10916" />
+				<node x="139029" y="-10677" />
+				<node x="138616" y="-10655" />
+				<node x="138390" y="-10981" />
+				<node x="138417" y="-11430" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_17" minZ="-4480" maxZ="-4280">
+				<node x="142486" y="-15118" />
+				<node x="143001" y="-15148" />
+				<node x="143287" y="-14842" />
+				<node x="143037" y="-14368" />
+				<node x="143200" y="-14166" />
+				<node x="142902" y="-13849" />
+				<node x="142476" y="-13792" />
+				<node x="142209" y="-14024" />
+				<node x="142056" y="-14263" />
+				<node x="142111" y="-14583" />
+				<node x="142157" y="-14842" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_18" minZ="-4414" maxZ="-4214">
+				<node x="140702" y="-13306" />
+				<node x="141021" y="-13153" />
+				<node x="141349" y="-13082" />
+				<node x="141481" y="-12730" />
+				<node x="141475" y="-12485" />
+				<node x="141267" y="-12256" />
+				<node x="141104" y="-12245" />
+				<node x="140879" y="-12470" />
+				<node x="140611" y="-12476" />
+				<node x="140312" y="-12647" />
+				<node x="140372" y="-12986" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_20" minZ="-3005" maxZ="-2805">
+				<node x="151010" y="-17440" />
+				<node x="151317" y="-17480" />
+				<node x="151503" y="-17603" />
+				<node x="151870" y="-17310" />
+				<node x="151922" y="-16967" />
+				<node x="151720" y="-16717" />
+				<node x="151360" y="-16645" />
+				<node x="151093" y="-16704" />
+				<node x="150886" y="-17028" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_21" minZ="-3131" maxZ="-2931">
+				<node x="149161" y="-18858" />
+				<node x="149631" y="-18806" />
+				<node x="149929" y="-18398" />
+				<node x="149745" y="-18168" />
+				<node x="149399" y="-18139" />
+				<node x="149395" y="-17731" />
+				<node x="148984" y="-17724" />
+				<node x="148690" y="-18072" />
+				<node x="148686" y="-18483" />
+				<node x="149008" y="-18584" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_22" minZ="-3199" maxZ="-2999">
+				<node x="149469" y="-21203" />
+				<node x="149784" y="-21148" />
+				<node x="150054" y="-21307" />
+				<node x="150348" y="-21170" />
+				<node x="150370" y="-20856" />
+				<node x="150157" y="-20593" />
+				<node x="150110" y="-20336" />
+				<node x="149911" y="-20250" />
+				<node x="149617" y="-20384" />
+				<node x="149306" y="-20576" />
+				<node x="149247" y="-20968" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_23" minZ="-3481" maxZ="-3281">
+				<node x="150092" y="-23703" />
+				<node x="150353" y="-23957" />
+				<node x="150726" y="-23956" />
+				<node x="150806" y="-23691" />
+				<node x="151070" y="-23645" />
+				<node x="151172" y="-23417" />
+				<node x="151087" y="-23173" />
+				<node x="150687" y="-23090" />
+				<node x="150433" y="-23081" />
+				<node x="150155" y="-23311" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_24" minZ="-3356" maxZ="-3156">
+				<node x="148904" y="-25503" />
+				<node x="149261" y="-25529" />
+				<node x="149534" y="-25241" />
+				<node x="149478" y="-24890" />
+				<node x="149287" y="-24656" />
+				<node x="148935" y="-24756" />
+				<node x="148671" y="-24984" />
+				<node x="148686" y="-25240" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_25" minZ="-3126" maxZ="-2926">
+				<node x="142580" y="-18938" />
+				<node x="142594" y="-19255" />
+				<node x="142927" y="-19387" />
+				<node x="143239" y="-19054" />
+				<node x="143456" y="-18849" />
+				<node x="143420" y="-18649" />
+				<node x="143053" y="-18546" />
+				<node x="142755" y="-18292" />
+				<node x="142574" y="-18486" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_26" minZ="-3246" maxZ="-3046">
+				<node x="140199" y="-19174" />
+				<node x="140546" y="-19307" />
+				<node x="141062" y="-19098" />
+				<node x="141171" y="-18542" />
+				<node x="140939" y="-18256" />
+				<node x="140686" y="-18266" />
+				<node x="140495" y="-18520" />
+				<node x="140182" y="-18396" />
+				<node x="140026" y="-18733" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_27" minZ="-3205" maxZ="-3005">
+				<node x="144380" y="-21154" />
+				<node x="144838" y="-21082" />
+				<node x="145037" y="-20663" />
+				<node x="144935" y="-20297" />
+				<node x="144563" y="-20128" />
+				<node x="144441" y="-20320" />
+				<node x="144160" y="-20285" />
+				<node x="143941" y="-20633" />
+				<node x="144126" y="-20877" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_28" minZ="-3214" maxZ="-3014">
+				<node x="141588" y="-21497" />
+				<node x="141780" y="-21409" />
+				<node x="141953" y="-21542" />
+				<node x="142267" y="-21452" />
+				<node x="142409" y="-21185" />
+				<node x="142165" y="-20721" />
+				<node x="141694" y="-20623" />
+				<node x="141431" y="-20965" />
+				<node x="141514" y="-21150" />
+				<node x="141488" y="-21317" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_29" minZ="-3144" maxZ="-2944">
+				<node x="139102" y="-22028" />
+				<node x="139413" y="-22088" />
+				<node x="139628" y="-21919" />
+				<node x="139699" y="-21633" />
+				<node x="139571" y="-21488" />
+				<node x="139324" y="-21321" />
+				<node x="139097" y="-21192" />
+				<node x="138858" y="-21472" />
+				<node x="138845" y="-21728" />
+				<node x="138899" y="-21925" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_30" minZ="-3309" maxZ="-3109">
+				<node x="136030" y="-21433" />
+				<node x="136356" y="-21438" />
+				<node x="136814" y="-21467" />
+				<node x="136924" y="-21084" />
+				<node x="136704" y="-20911" />
+				<node x="136632" y="-20647" />
+				<node x="136370" y="-20423" />
+				<node x="136041" y="-20595" />
+				<node x="136145" y="-20923" />
+				<node x="136123" y="-21133" />
+				<node x="135923" y="-21253" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_31" minZ="-3135" maxZ="-2935">
+				<node x="146453" y="-22297" />
+				<node x="146679" y="-22481" />
+				<node x="146976" y="-22534" />
+				<node x="147280" y="-22246" />
+				<node x="147243" y="-21887" />
+				<node x="147042" y="-21687" />
+				<node x="146740" y="-21687" />
+				<node x="146516" y="-21813" />
+				<node x="146405" y="-21990" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_32" minZ="-2118" maxZ="-1918">
+				<node x="143816" y="-24521" />
+				<node x="144136" y="-24756" />
+				<node x="144500" y="-24641" />
+				<node x="144651" y="-24399" />
+				<node x="144686" y="-24137" />
+				<node x="144635" y="-23947" />
+				<node x="144370" y="-23744" />
+				<node x="143938" y="-23804" />
+				<node x="143771" y="-24116" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_33" minZ="-2055" maxZ="-1855">
+				<node x="141339" y="-24851" />
+				<node x="141643" y="-24716" />
+				<node x="142005" y="-24773" />
+				<node x="142256" y="-24244" />
+				<node x="141945" y="-23920" />
+				<node x="141615" y="-24119" />
+				<node x="141388" y="-23857" />
+				<node x="141128" y="-23953" />
+				<node x="141047" y="-24509" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_34" minZ="-1959" maxZ="-1759">
+				<node x="139259" y="-26124" />
+				<node x="139632" y="-26226" />
+				<node x="139951" y="-26441" />
+				<node x="140224" y="-26111" />
+				<node x="140037" y="-25789" />
+				<node x="140026" y="-25501" />
+				<node x="139725" y="-25292" />
+				<node x="139514" y="-25591" />
+				<node x="139215" y="-25761" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2417_35" minZ="-3220" maxZ="-3020">
+				<node x="137183" y="-24125" />
+				<node x="137559" y="-24140" />
+				<node x="137840" y="-23801" />
+				<node x="137794" y="-23498" />
+				<node x="137547" y="-23261" />
+				<node x="137210" y="-23248" />
+				<node x="137108" y="-23514" />
+				<node x="137235" y="-23783" />
+				<node x="137114" y="-23944" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_hole_2517_15" minZ="-4680" maxZ="-4480">
+				<node x="140947" y="-11464" />
+				<node x="141110" y="-11403" />
+				<node x="141474" y="-11373" />
+				<node x="141939" y="-11232" />
+				<node x="142014" y="-10983" />
+				<node x="141881" y="-10716" />
+				<node x="141545" y="-10640" />
+				<node x="141318" y="-10385" />
+				<node x="141036" y="-10510" />
+				<node x="140865" y="-10722" />
+				<node x="140708" y="-11201" />
+			</territory>
+		</territories>
+		<npc id="23487" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Ailith -->
+		<npc id="23494" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Salamander -->
+		<npc id="23495" count="3" respawnTime="25sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_01" minZ="-4513" maxZ="-4213">
+				<node x="146434" y="-12479" />
+				<node x="147785" y="-12559" />
+				<node x="148530" y="-11662" />
+				<node x="147963" y="-10959" />
+				<node x="146656" y="-10886" />
+				<node x="145888" y="-11231" />
+				<node x="145873" y="-11776" />
+			</territory>
+		</territories>
+		<npc id="23489" count="2" respawnTime="20sec" /> <!-- Lava Wyrm -->
+		<npc id="23490" count="3" respawnTime="20sec" /> <!-- Lava Drake -->
+		<npc id="23499" count="3" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_02" minZ="-4545" maxZ="-4245">
+				<node x="147764" y="-13754" />
+				<node x="148343" y="-14677" />
+				<node x="148559" y="-14539" />
+				<node x="148509" y="-13811" />
+				<node x="147924" y="-12852" />
+				<node x="147773" y="-12594" />
+				<node x="146437" y="-12515" />
+				<node x="146506" y="-12890" />
+				<node x="146290" y="-13149" />
+				<node x="145906" y="-13115" />
+				<node x="145737" y="-13383" />
+				<node x="146764" y="-14012" />
+				<node x="147252" y="-13636" />
+			</territory>
+		</territories>
+		<npc id="23489" count="2" respawnTime="20sec" /> <!-- Lava Wyrm -->
+		<npc id="23490" count="3" respawnTime="20sec" /> <!-- Lava Drake -->
+		<npc id="23499" count="3" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_03" minZ="-4540" maxZ="-4240">
+				<node x="146367" y="-14306" />
+				<node x="146736" y="-14090" />
+				<node x="145767" y="-13466" />
+				<node x="145618" y="-13807" />
+				<node x="144965" y="-14085" />
+				<node x="144904" y="-14324" />
+				<node x="146041" y="-14448" />
+			</territory>
+		</territories>
+		<npc id="23489" count="1" respawnTime="20sec" /> <!-- Lava Wyrm -->
+		<npc id="23490" count="1" respawnTime="20sec" /> <!-- Lava Drake -->
+		<npc id="23499" count="1" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_04" minZ="-4468" maxZ="-3968">
+				<node x="146297" y="-15196" />
+				<node x="146117" y="-14897" />
+				<node x="146039" y="-14492" />
+				<node x="144883" y="-14392" />
+				<node x="144904" y="-14868" />
+				<node x="145082" y="-15159" />
+			</territory>
+		</territories>
+		<npc id="23489" count="1" respawnTime="20sec" /> <!-- Lava Wyrm -->
+		<npc id="23490" count="1" respawnTime="20sec" /> <!-- Lava Drake -->
+		<npc id="23499" count="1" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_05" minZ="-4339" maxZ="-3839">
+				<node x="145452" y="-15947" />
+				<node x="146109" y="-15925" />
+				<node x="146185" y="-15273" />
+				<node x="145117" y="-15192" />
+			</territory>
+		</territories>
+		<npc id="23489" count="1" respawnTime="20sec" /> <!-- Lava Wyrm -->
+		<npc id="23490" count="2" respawnTime="20sec" /> <!-- Lava Drake -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_06" minZ="-4146" maxZ="-3646">
+				<node x="145407" y="-16831" />
+				<node x="146173" y="-16748" />
+				<node x="146114" y="-15962" />
+				<node x="145467" y="-15966" />
+				<node x="145569" y="-16083" />
+				<node x="145364" y="-16248" />
+			</territory>
+		</territories>
+		<npc id="23499" count="2" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_07" minZ="-3899" maxZ="-3399">
+				<node x="145603" y="-17616" />
+				<node x="146214" y="-17406" />
+				<node x="146178" y="-16777" />
+				<node x="145424" y="-16860" />
+			</territory>
+		</territories>
+		<npc id="23489" count="1" respawnTime="20sec" /> <!-- Lava Wyrm -->
+		<npc id="23499" count="1" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_08" minZ="-3722" maxZ="-3222">
+				<node x="145919" y="-18646" />
+				<node x="146624" y="-18451" />
+				<node x="146427" y="-17939" />
+				<node x="146103" y="-17817" />
+				<node x="146138" y="-17468" />
+				<node x="145633" y="-17663" />
+			</territory>
+		</territories>
+		<npc id="23489" count="1" respawnTime="20sec" /> <!-- Lava Wyrm -->
+		<npc id="23490" count="1" respawnTime="20sec" /> <!-- Lava Drake -->
+		<npc id="23499" count="1" respawnTime="20sec" /> <!-- Flame Preta -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_09" minZ="-3507" maxZ="-3007">
+				<node x="147905" y="-21316" />
+				<node x="148292" y="-21206" />
+				<node x="147295" y="-20141" />
+				<node x="146808" y="-19947" />
+				<node x="146487" y="-20317" />
+				<node x="146590" y="-20728" />
+				<node x="147237" y="-20819" />
+			</territory>
+		</territories>
+		<npc id="23490" count="1" respawnTime="20sec" /> <!-- Lava Drake -->
+		<npc id="23499" count="1" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_10" minZ="-3480" maxZ="-2980">
+				<node x="149014" y="-22919" />
+				<node x="149176" y="-22249" />
+				<node x="148291" y="-21233" />
+				<node x="147921" y="-21360" />
+				<node x="148133" y="-22081" />
+				<node x="147917" y="-22972" />
+				<node x="148617" y="-23112" />
+			</territory>
+		</territories>
+		<npc id="23499" count="2" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_11" minZ="-3487" maxZ="-2987">
+				<node x="147530" y="-23985" />
+				<node x="147855" y="-24204" />
+				<node x="148566" y="-23117" />
+				<node x="147919" y="-22993" />
+			</territory>
+		</territories>
+		<npc id="23499" count="2" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_12" minZ="-3087" maxZ="-2587">
+				<node x="147195" y="-25794" />
+				<node x="147300" y="-25276" />
+				<node x="147038" y="-25001" />
+				<node x="146596" y="-25341" />
+				<node x="146007" y="-25947" />
+				<node x="146101" y="-26342" />
+				<node x="146769" y="-26064" />
+			</territory>
+		</territories>
+		<npc id="23499" count="2" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_magma_2417_13" minZ="-2351" maxZ="-1851">
+				<node x="143209" y="-26769" />
+				<node x="143611" y="-27160" />
+				<node x="144203" y="-27257" />
+				<node x="144957" y="-27005" />
+				<node x="145451" y="-26632" />
+				<node x="145273" y="-26136" />
+				<node x="144429" y="-26263" />
+				<node x="143735" y="-26382" />
+			</territory>
+		</territories>
+		<npc id="23499" count="2" respawnTime="20sec" /> <!-- Flame Preta -->
+		<npc id="23500" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Flame Crow -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_qm2417_01" minZ="-3895" maxZ="-3095">
+				<node x="153620" y="-14691" />
+				<node x="154450" y="-14919" />
+				<node x="154566" y="-14304" />
+				<node x="155077" y="-13531" />
+				<node x="153947" y="-13132" />
+				<node x="153647" y="-13765" />
+			</territory>
+		</territories>
+		<npc id="21110" count="2" respawnTime="10sec" /> <!-- Swamp Predator -->
+		<npc id="21111" count="2" respawnTime="10sec" /> <!-- Lava Wyrm -->
+		<npc id="21112" count="2" respawnTime="10sec" /> <!-- Hames Orc Foot Soldier -->
+		<npc id="21113" count="2" respawnTime="10sec" /> <!-- Hames Orc Sniper -->
+		<npc id="21115" count="2" respawnTime="10sec" /> <!-- Hames Orc Shaman -->
+		<npc id="21116" count="2" respawnTime="10sec" /> <!-- Hames Orc Prefect -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden03_qm2417_02" minZ="-4106" maxZ="-3306">
+				<node x="153940" y="-13083" />
+				<node x="155112" y="-13522" />
+				<node x="155729" y="-12620" />
+				<node x="155760" y="-11971" />
+				<node x="154630" y="-11572" />
+				<node x="154330" y="-12205" />
+			</territory>
+		</territories>
+		<npc id="21110" count="2" respawnTime="10sec" /> <!-- Swamp Predator -->
+		<npc id="21111" count="2" respawnTime="10sec" /> <!-- Lava Wyrm -->
+		<npc id="21112" count="2" respawnTime="10sec" /> <!-- Hames Orc Foot Soldier -->
+		<npc id="21113" count="2" respawnTime="10sec" /> <!-- Hames Orc Sniper -->
+		<npc id="21115" count="2" respawnTime="10sec" /> <!-- Hames Orc Shaman -->
+		<npc id="21116" count="2" respawnTime="10sec" /> <!-- Hames Orc Prefect -->
+	</spawn>
 	<spawn name="BlazingSwamp">
 		<group>
-			<npc id="21110" x="154781" y="-12748" z="-3896" heading="47039" respawnTime="60sec" /> <!-- Swamp Predator -->
-			<npc id="21110" x="155065" y="-12967" z="-3888" heading="25442" respawnTime="60sec" /> <!-- Swamp Predator -->
-			<npc id="21110" x="154310" y="-14027" z="-3752" heading="41853" respawnTime="60sec" /> <!-- Swamp Predator -->
-			<npc id="21110" x="153837" y="-13683" z="-3776" heading="9671" respawnTime="60sec" /> <!-- Swamp Predator -->
-			<npc id="21111" x="153955" y="-14600" z="-3672" heading="44484" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="21111" x="155335" y="-12310" z="-3928" heading="27232" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="21111" x="154858" y="-12447" z="-3928" heading="5303" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="21111" x="153891" y="-13814" z="-3760" heading="8997" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="21112" x="154491" y="-13254" z="-3848" heading="32015" respawnTime="60sec" /> <!-- Hames Orc Foot Soldier -->
-			<npc id="21112" x="153767" y="-14293" z="-3720" heading="41728" respawnTime="60sec" /> <!-- Hames Orc Foot Soldier -->
-			<npc id="21112" x="154185" y="-13957" z="-3760" heading="59807" respawnTime="60sec" /> <!-- Hames Orc Foot Soldier -->
-			<npc id="21112" x="155718" y="-11998" z="-3904" heading="8682" respawnTime="60sec" /> <!-- Hames Orc Foot Soldier -->
-			<npc id="21113" x="154306" y="-12604" z="-3880" heading="49502" respawnTime="60sec" /> <!-- Hames Orc Sniper -->
-			<npc id="21113" x="154116" y="-13378" z="-3816" heading="38565" respawnTime="60sec" /> <!-- Hames Orc Sniper -->
-			<npc id="21113" x="153839" y="-13561" z="-3784" heading="26315" respawnTime="60sec" /> <!-- Hames Orc Sniper -->
-			<npc id="21113" x="154705" y="-11886" z="-3984" heading="20139" respawnTime="60sec" /> <!-- Hames Orc Sniper -->
-			<npc id="21115" x="154317" y="-14577" z="-3648" heading="31727" respawnTime="60sec" /> <!-- Hames Orc Shaman -->
-			<npc id="21115" x="155191" y="-12422" z="-3928" heading="63066" respawnTime="60sec" /> <!-- Hames Orc Shaman -->
-			<npc id="21115" x="154256" y="-12714" z="-3872" heading="12227" respawnTime="60sec" /> <!-- Hames Orc Shaman -->
-			<npc id="21115" x="154066" y="-13722" z="-3776" heading="56079" respawnTime="60sec" /> <!-- Hames Orc Shaman -->
-			<npc id="21116" x="154046" y="-14433" z="-3704" heading="58608" respawnTime="60sec" /> <!-- Hames Orc Prefect -->
-			<npc id="21116" x="154726" y="-12552" z="-3912" heading="11433" respawnTime="60sec" /> <!-- Hames Orc Prefect -->
-			<npc id="21116" x="154365" y="-13921" z="-3760" heading="34478" respawnTime="60sec" /> <!-- Hames Orc Prefect -->
-			<npc id="21116" x="155697" y="-12118" z="-3904" heading="4930" respawnTime="60sec" /> <!-- Hames Orc Prefect -->
-			<npc id="23487" x="151418" y="-17470" z="-2960" heading="37631" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="151679" y="-12508" z="-4496" heading="8607" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="151469" y="-17249" z="-2960" heading="25732" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="150988" y="-17039" z="-2960" heading="19169" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="151296" y="-12541" z="-4496" heading="19903" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="151385" y="-12720" z="-4496" heading="31943" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="151627" y="-10192" z="-4536" heading="59722" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="151363" y="-9624" z="-4536" heading="10752" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="151882" y="-10077" z="-4496" heading="43248" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="153318" y="-6781" z="-4488" heading="39562" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="153570" y="-7250" z="-4488" heading="16222" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="153425" y="-7326" z="-4488" heading="9063" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149684" y="-6569" z="-4424" heading="62887" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149984" y="-6525" z="-4424" heading="34865" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="150347" y="-6402" z="-4408" heading="25357" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="148847" y="-9980" z="-4576" heading="31598" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149075" y="-9602" z="-4576" heading="28910" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="147508" y="-4899" z="-4552" heading="8440" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="147430" y="-7210" z="-4520" heading="13072" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="147376" y="-7522" z="-4520" heading="35187" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="147214" y="-7262" z="-4520" heading="15487" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="147106" y="-4899" z="-4552" heading="9994" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="146704" y="-4838" z="-4552" heading="38830" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="144456" y="-8233" z="-4728" heading="31994" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="144405" y="-8593" z="-4728" heading="37626" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="144558" y="-7933" z="-4728" heading="36723" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143878" y="-4522" z="-4752" heading="61030" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143598" y="-4354" z="-4752" heading="53669" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143710" y="-4410" z="-4752" heading="47798" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="142169" y="-6903" z="-4768" heading="18203" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="142729" y="-6903" z="-4768" heading="16148" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141609" y="-6854" z="-4760" heading="22015" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="140097" y="-7852" z="-4760" heading="42014" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139975" y="-7596" z="-4760" heading="17507" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="140728" y="-4915" z="-4816" heading="41243" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="140328" y="-4915" z="-4816" heading="27466" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="140528" y="-4719" z="-4816" heading="8110" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139853" y="-8236" z="-4760" heading="13162" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="138798" y="-11255" z="-4608" heading="24147" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139206" y="-10937" z="-4640" heading="58647" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141098" y="-10563" z="-4632" heading="39177" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141033" y="-10881" z="-4632" heading="16238" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139308" y="-11096" z="-4640" heading="44193" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141813" y="-10987" z="-4632" heading="25080" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143876" y="-11515" z="-4632" heading="45650" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143600" y="-10771" z="-4632" heading="10207" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143945" y="-11019" z="-4632" heading="10267" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="140950" y="-12511" z="-4368" heading="16466" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141066" y="-12299" z="-4368" heading="42011" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141356" y="-12670" z="-4368" heading="39511" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143032" y="-14143" z="-4440" heading="46840" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="148505" y="-10295" z="-4576" heading="11792" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149253" y="-12794" z="-4400" heading="15315" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149057" y="-12953" z="-4376" heading="10581" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149400" y="-12900" z="-4400" heading="13211" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149244" y="-18074" z="-3096" heading="61696" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="142483" y="-14612" z="-4440" heading="44432" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="142971" y="-14947" z="-4440" heading="44188" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="142970" y="-19063" z="-3088" heading="52214" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143146" y="-18685" z="-3088" heading="60620" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="142970" y="-19009" z="-3088" heading="36478" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="144319" y="-20338" z="-3160" heading="38338" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141911" y="-21182" z="-3176" heading="19112" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141575" y="-21362" z="-3176" heading="37776" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="142103" y="-21002" z="-3176" heading="39640" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="144589" y="-20950" z="-3168" heading="32224" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="144535" y="-21001" z="-3168" heading="22345" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="146878" y="-22366" z="-3096" heading="38096" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="146878" y="-22282" z="-3088" heading="59990" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="146706" y="-22408" z="-3080" heading="1465" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139475" y="-21912" z="-3104" heading="20346" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139559" y="-21868" z="-3104" heading="3948" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139349" y="-21868" z="-3104" heading="42956" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="140653" y="-18527" z="-3200" heading="30205" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="140881" y="-18787" z="-3200" heading="16193" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="140938" y="-18371" z="-3200" heading="1021" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="137288" y="-23480" z="-3184" heading="43099" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141167" y="-24018" z="-2016" heading="48036" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141107" y="-24557" z="-2008" heading="46714" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="141707" y="-24459" z="-2016" heading="26126" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="137180" y="-23436" z="-3184" heading="7420" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="137180" y="-23920" z="-3184" heading="41946" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="136573" y="-21155" z="-3272" heading="18437" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="136023" y="-21415" z="-3264" heading="65026" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="136223" y="-20531" z="-3264" heading="10813" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139465" y="-25985" z="-1920" heading="4121" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139815" y="-25586" z="-1920" heading="7588" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="139915" y="-26327" z="-1920" heading="16132" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143951" y="-24056" z="-2080" heading="255" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="143996" y="-23806" z="-2072" heading="1933" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="144446" y="-24106" z="-2080" heading="47021" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="148929" y="-24884" z="-3296" heading="62409" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149187" y="-25056" z="-3304" heading="634" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="148886" y="-25314" z="-3320" heading="37133" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149415" y="-20527" z="-3120" heading="20680" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="150740" y="-23656" z="-3432" heading="55373" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="150632" y="-23656" z="-3440" heading="16017" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="151010" y="-23398" z="-3440" heading="62545" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="150031" y="-21047" z="-3152" heading="5912" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149695" y="-20995" z="-3152" heading="20566" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149616" y="-18522" z="-3096" heading="44489" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23487" x="149616" y="-18690" z="-3096" heading="45107" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Ailith -->
-			<npc id="23489" x="146583" y="-13057" z="-4456" heading="11457" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23489" x="145450" y="-14105" z="-4432" heading="50704" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23489" x="147193" y="-11148" z="-4448" heading="27984" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23489" x="146797" y="-11065" z="-4448" heading="12597" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23489" x="147993" y="-14029" z="-4456" heading="36006" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23489" x="145806" y="-15577" z="-4184" heading="63068" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23489" x="145233" y="-15036" z="-4312" heading="63863" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23489" x="145541" y="-17206" z="-3720" heading="30786" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23489" x="146123" y="-18124" z="-3496" heading="58169" respawnTime="60sec" /> <!-- Lava Wyrm -->
-			<npc id="23490" x="146865" y="-13273" z="-4456" heading="16272" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="147288" y="-12841" z="-4448" heading="34769" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="145723" y="-13909" z="-4440" heading="19101" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="146533" y="-11314" z="-4448" heading="43265" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="147457" y="-11895" z="-4448" heading="43449" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="147721" y="-11065" z="-4448" heading="56630" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="148275" y="-14245" z="-4464" heading="50567" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="146124" y="-15540" z="-4184" heading="29370" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="145541" y="-15836" z="-4128" heading="60939" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="145023" y="-14796" z="-4368" heading="62285" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="146319" y="-18298" z="-3464" heading="26583" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23490" x="147477" y="-20976" z="-3432" heading="8" respawnTime="60sec" /> <!-- Lava Drake -->
-			<npc id="23491" x="151297" y="-10911" z="-4520" heading="25164" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="150548" y="-10078" z="-4520" heading="45747" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="152514" y="-9174" z="-4504" heading="37142" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="152648" y="-9282" z="-4504" heading="5699" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="150974" y="-7859" z="-4536" heading="42510" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="148528" y="-7527" z="-4416" heading="34289" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="148528" y="-6855" z="-4424" heading="50335" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="147223" y="-9072" z="-4384" heading="29672" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="146173" y="-8560" z="-4488" heading="10444" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="143517" y="-8968" z="-4640" heading="47185" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="143590" y="-6731" z="-4688" heading="42605" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="145383" y="-5693" z="-4688" heading="15397" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="144894" y="-5520" z="-4720" heading="22628" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="142301" y="-5484" z="-4784" heading="38150" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="141299" y="-5037" z="-4792" heading="20312" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="140176" y="-9288" z="-4656" heading="45740" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="140956" y="-9288" z="-4560" heading="64251" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="143178" y="-8694" z="-4632" heading="33071" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="140912" y="-13760" z="-4408" heading="53714" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="141069" y="-13986" z="-4440" heading="24367" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="142380" y="-12754" z="-4328" heading="33956" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="149027" y="-10950" z="-4504" heading="4273" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23491" x="149128" y="-15185" z="-4456" heading="25664" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Wendigo -->
-			<npc id="23492" x="149941" y="-17393" z="-3048" heading="38286" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="150550" y="-11666" z="-4384" heading="13112" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="150895" y="-8291" z="-4544" heading="25319" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="151072" y="-7661" z="-4496" heading="61693" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="148968" y="-7975" z="-4488" heading="53785" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="146383" y="-9456" z="-4416" heading="4182" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="144405" y="-6731" z="-4720" heading="17978" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="142635" y="-5484" z="-4784" heading="41212" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="140020" y="-10080" z="-4648" heading="64208" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="142839" y="-10475" z="-4584" heading="23287" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="139970" y="-14325" z="-4384" heading="13166" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="142975" y="-13006" z="-4344" heading="11544" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="149027" y="-11080" z="-4480" heading="22237" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="149386" y="-13921" z="-4392" heading="56727" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="141876" y="-19689" z="-3152" heading="4455" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="141248" y="-19818" z="-3192" heading="44989" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="137291" y="-20481" z="-3312" heading="58321" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="139241" y="-20588" z="-3184" heading="32501" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="138851" y="-20267" z="-3304" heading="17337" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="136777" y="-22487" z="-3184" heading="1907" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="140846" y="-25139" z="-2016" heading="43695" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="142765" y="-24842" z="-2016" heading="48056" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="149238" y="-24058" z="-3424" heading="43142" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23492" x="148851" y="-19412" z="-3168" heading="32863" respawnTime="60sec" chaseRange="2500" /> <!-- Lava Stone Golem -->
-			<npc id="23493" x="150588" y="-18423" z="-2984" heading="38731" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="142033" y="-19560" z="-3120" heading="57055" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="145477" y="-20990" z="-3176" heading="15248" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="141091" y="-20076" z="-3208" heading="30344" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="138292" y="-21577" z="-3136" heading="51365" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="137291" y="-19518" z="-3424" heading="14596" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="139046" y="-20267" z="-3288" heading="63228" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="139241" y="-19732" z="-3376" heading="17102" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="140426" y="-24639" z="-1952" heading="54696" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="142429" y="-25424" z="-2040" heading="16562" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="149665" y="-23936" z="-3432" heading="24090" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23493" x="149801" y="-19568" z="-3128" heading="1078" respawnTime="60sec" /> <!-- Lava Leviah -->
-			<npc id="23494" x="151435" y="-17081" z="-2960" heading="53388" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="151447" y="-12692" z="-4496" heading="40204" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="151648" y="-12683" z="-4496" heading="64793" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="151444" y="-17395" z="-2960" heading="27979" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="151243" y="-17462" z="-2952" heading="25408" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="151478" y="-12604" z="-4496" heading="30621" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="151778" y="-10157" z="-4536" heading="39001" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="151505" y="-10279" z="-4536" heading="33437" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="151609" y="-9656" z="-4528" heading="1347" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="152794" y="-7115" z="-4488" heading="7812" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="152913" y="-7223" z="-4488" heading="62818" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="153489" y="-7253" z="-4488" heading="12414" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="150114" y="-5909" z="-4424" heading="10199" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149928" y="-6417" z="-4424" heading="10338" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="150464" y="-6128" z="-4424" heading="41182" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="148334" y="-9980" z="-4576" heading="48835" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="148847" y="-9791" z="-4576" heading="59691" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="148904" y="-9602" z="-4576" heading="55110" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="147754" y="-7002" z="-4520" heading="30971" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="146782" y="-7054" z="-4520" heading="32961" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="147430" y="-7002" z="-4520" heading="38260" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="146838" y="-4777" z="-4552" heading="16823" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="147173" y="-4350" z="-4552" heading="6743" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="147374" y="-4655" z="-4552" heading="27034" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="144711" y="-8833" z="-4728" heading="31786" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="144405" y="-8233" z="-4728" heading="10171" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="144609" y="-8173" z="-4712" heading="9168" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143374" y="-4242" z="-4752" heading="4776" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141959" y="-7295" z="-4768" heading="14141" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141749" y="-6952" z="-4768" heading="21516" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="142729" y="-7001" z="-4768" heading="19781" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143262" y="-4746" z="-4752" heading="21377" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143150" y="-4746" z="-4752" heading="23562" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140036" y="-7788" z="-4760" heading="19036" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="139365" y="-7468" z="-4744" heading="18139" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="139792" y="-8108" z="-4760" heading="30391" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140678" y="-5258" z="-4760" heading="48406" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140228" y="-4817" z="-4800" heading="24281" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140078" y="-5307" z="-4816" heading="64347" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="139002" y="-11096" z="-4640" heading="20842" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="138543" y="-11043" z="-4640" heading="19084" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="139155" y="-11626" z="-4640" heading="41611" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141293" y="-10457" z="-4632" heading="60193" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141423" y="-11252" z="-4632" heading="34713" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141943" y="-11093" z="-4624" heading="37942" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="144359" y="-10957" z="-4632" heading="26541" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143462" y="-11205" z="-4632" heading="37074" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143876" y="-11453" z="-4632" heading="42241" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140834" y="-13200" z="-4368" heading="9013" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140776" y="-12564" z="-4368" heading="18977" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141414" y="-12511" z="-4368" heading="28709" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="142727" y="-14076" z="-4440" heading="40082" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149130" y="-13068" z="-4400" heading="38953" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="148910" y="-13112" z="-4400" heading="13712" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149057" y="-12794" z="-4376" heading="32099" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="148810" y="-18354" z="-3096" heading="60852" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143215" y="-14746" z="-4440" heading="30920" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="142523" y="-14661" z="-4440" heading="62433" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="142618" y="-19117" z="-3088" heading="55842" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143102" y="-19171" z="-3080" heading="23370" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143234" y="-19009" z="-3064" heading="63537" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="144211" y="-20389" z="-3168" heading="47951" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141767" y="-20957" z="-3176" heading="55216" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141863" y="-20777" z="-3176" heading="11545" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="142007" y="-21137" z="-3176" heading="42584" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143995" y="-20593" z="-3168" heading="33660" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="144643" y="-21103" z="-3160" heading="18519" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="147179" y="-22114" z="-3096" heading="9226" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="147265" y="-22156" z="-3096" heading="9364" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="146706" y="-21820" z="-3096" heading="10633" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="139559" y="-21692" z="-3104" heading="19526" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140824" y="-18631" z="-3200" heading="14251" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140653" y="-19047" z="-3200" heading="30735" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140197" y="-18527" z="-3200" heading="2725" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="139055" y="-21604" z="-3096" heading="50843" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="138887" y="-21824" z="-3104" heading="38006" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="137648" y="-24008" z="-3184" heading="61291" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="137576" y="-23920" z="-3184" heading="55070" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="137324" y="-23612" z="-3168" heading="40047" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141287" y="-24410" z="-2016" heading="42427" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141587" y="-24361" z="-2016" heading="40521" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="136273" y="-20739" z="-3272" heading="7096" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="136623" y="-20843" z="-3256" heading="49585" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="136373" y="-21103" z="-3272" heading="2123" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="139915" y="-26327" z="-1920" heading="4311" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140065" y="-26156" z="-1920" heading="62875" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="140015" y="-25700" z="-1904" heading="52117" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="141767" y="-24704" z="-2016" heading="51065" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="144626" y="-24256" z="-2080" heading="61761" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="143816" y="-24406" z="-2072" heading="48785" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="144086" y="-23856" z="-2080" heading="46525" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149359" y="-25271" z="-3320" heading="38067" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149230" y="-24712" z="-3320" heading="8412" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149015" y="-24884" z="-3296" heading="47048" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="150956" y="-23484" z="-3440" heading="59171" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="150146" y="-23527" z="-3440" heading="48883" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="150524" y="-23914" z="-3440" heading="2955" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149975" y="-21047" z="-3152" heading="29467" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149807" y="-20995" z="-3152" heading="39013" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149492" y="-18522" z="-3096" heading="52185" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="149120" y="-18466" z="-3096" heading="56512" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23494" x="150031" y="-20371" z="-3152" heading="16639" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Salamander -->
-			<npc id="23495" x="151561" y="-16869" z="-2960" heading="3603" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="151941" y="-12820" z="-4496" heading="5301" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="151345" y="-16851" z="-2960" heading="15906" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="151498" y="-17274" z="-2960" heading="56115" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149596" y="-12847" z="-4400" heading="31634" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="151185" y="-12920" z="-4496" heading="33593" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="151252" y="-12482" z="-4496" heading="21498" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="151266" y="-10313" z="-4536" heading="13858" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="151154" y="-9487" z="-4536" heading="3995" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="151712" y="-9993" z="-4520" heading="49169" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="153351" y="-7028" z="-4488" heading="52757" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="153590" y="-7085" z="-4488" heading="3397" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="153295" y="-6689" z="-4488" heading="20003" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149504" y="-6317" z="-4424" heading="55237" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149621" y="-6723" z="-4424" heading="55951" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="150104" y="-5939" z="-4424" heading="41448" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="148505" y="-9791" z="-4576" heading="24255" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="148619" y="-9791" z="-4576" heading="34142" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="148562" y="-9791" z="-4576" heading="27240" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="147700" y="-7158" z="-4520" heading="11542" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="147106" y="-6742" z="-4520" heading="10100" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="147160" y="-7002" z="-4520" heading="18818" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="147039" y="-4594" z="-4552" heading="60117" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="147106" y="-4289" z="-4552" heading="17868" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="146972" y="-4960" z="-4552" heading="35595" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144405" y="-8533" z="-4728" heading="14850" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144558" y="-8233" z="-4720" heading="10860" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144252" y="-7813" z="-4720" heading="45955" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="143430" y="-4802" z="-4752" heading="5394" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="143374" y="-4018" z="-4752" heading="25539" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="143598" y="-4074" z="-4736" heading="46318" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142799" y="-6609" z="-4768" heading="3395" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142099" y="-6805" z="-4768" heading="48453" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142099" y="-7148" z="-4768" heading="53436" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139731" y="-7916" z="-4760" heading="35498" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="140028" y="-5160" z="-4816" heading="6593" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="140428" y="-5209" z="-4816" heading="51262" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139978" y="-4817" z="-4816" heading="37132" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139060" y="-7980" z="-4760" heading="53778" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139792" y="-8364" z="-4760" heading="21936" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="138747" y="-11626" z="-4640" heading="19869" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139155" y="-11361" z="-4640" heading="51642" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="141033" y="-10669" z="-4632" heading="22661" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="141033" y="-11305" z="-4632" heading="17956" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139308" y="-11043" z="-4640" heading="23944" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="141748" y="-10828" z="-4632" heading="50355" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144221" y="-11267" z="-4632" heading="5651" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144014" y="-11081" z="-4632" heading="45853" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="143669" y="-11267" z="-4632" heading="9002" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="141182" y="-12458" z="-4368" heading="33156" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="140834" y="-13200" z="-4368" heading="27526" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="141237" y="-12683" z="-4368" heading="38127" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142666" y="-14277" z="-4440" heading="43383" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142727" y="-13942" z="-4440" heading="17655" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149086" y="-12671" z="-4400" heading="32419" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149351" y="-12900" z="-4400" heading="50295" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149368" y="-17962" z="-3096" heading="26141" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142849" y="-14746" z="-4440" heading="5453" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142882" y="-18739" z="-3088" heading="50453" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="143146" y="-19117" z="-3064" heading="39975" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="143146" y="-19063" z="-3080" heading="54158" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142007" y="-21182" z="-3176" heading="34523" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="141719" y="-21047" z="-3176" heading="55008" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="141815" y="-20867" z="-3176" heading="19378" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144805" y="-20491" z="-3168" heading="51113" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144103" y="-20491" z="-3168" heading="10774" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144913" y="-20593" z="-3168" heading="42582" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="146491" y="-22198" z="-3088" heading="63501" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="146835" y="-21904" z="-3096" heading="25410" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="146878" y="-22282" z="-3088" heading="54898" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139265" y="-21428" z="-3104" heading="21582" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="140653" y="-18943" z="-3200" heading="59427" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="140140" y="-18995" z="-3200" heading="19454" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="140938" y="-18891" z="-3200" heading="9365" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139223" y="-21868" z="-3104" heading="20412" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139181" y="-22000" z="-3104" heading="27571" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="137252" y="-23964" z="-3184" heading="8765" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="137324" y="-23304" z="-3184" heading="24599" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="137756" y="-23700" z="-3184" heading="57648" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="141527" y="-24459" z="-2016" heading="5455" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142127" y="-24361" z="-2016" heading="2747" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="136273" y="-20531" z="-3272" heading="16980" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="136773" y="-20999" z="-3272" heading="35874" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="136123" y="-21155" z="-3272" heading="15050" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="140015" y="-25985" z="-1920" heading="55307" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139565" y="-25700" z="-1920" heading="13887" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="139815" y="-25472" z="-1920" heading="46572" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="142007" y="-24606" z="-2016" heading="24362" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144491" y="-24606" z="-2080" heading="39773" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144356" y="-24606" z="-2080" heading="55114" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="144221" y="-24106" z="-2080" heading="49718" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149445" y="-25056" z="-3320" heading="49824" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149359" y="-24970" z="-3320" heading="47321" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149144" y="-24927" z="-3304" heading="65254" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="150578" y="-23871" z="-3440" heading="5111" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="150740" y="-23656" z="-3432" heading="44281" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="150686" y="-23828" z="-3440" heading="64429" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149919" y="-20787" z="-3152" heading="5579" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="150031" y="-20631" z="-3152" heading="30143" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149583" y="-20579" z="-3144" heading="46452" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149058" y="-18466" z="-3096" heading="28567" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23495" x="149244" y="-18466" z="-3096" heading="34514" respawnTime="60sec" chaseRange="1500" /> <!-- Magma Dre Vanul -->
-			<npc id="23499" x="146865" y="-13705" z="-4440" heading="33067" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="147288" y="-13489" z="-4456" heading="20033" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="145723" y="-13811" z="-4440" heading="23889" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="146929" y="-11231" z="-4448" heading="9106" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="146533" y="-11480" z="-4448" heading="62010" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="147985" y="-11646" z="-4448" heading="62035" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="148275" y="-14461" z="-4456" heading="34097" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="146143" y="-15036" z="-4312" heading="35724" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="145524" y="-16186" z="-4032" heading="32287" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="145619" y="-17206" z="-3728" heading="4243" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="145927" y="-18298" z="-3440" heading="31833" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="145564" y="-16444" z="-3960" heading="49540" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="147297" y="-20840" z="-3432" heading="49057" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="144441" y="-26473" z="-2112" heading="50908" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="145001" y="-26361" z="-2192" heading="51081" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="146391" y="-25672" z="-2928" heading="7918" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="146135" y="-26275" z="-2720" heading="29460" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="148103" y="-22740" z="-3432" heading="25792" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="147938" y="-23724" z="-3280" heading="2421" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="148295" y="-23484" z="-3352" heading="38493" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23499" x="148289" y="-21624" z="-3432" heading="30600" respawnTime="60sec" /> <!-- Flame Preta -->
-			<npc id="23500" x="150415" y="-17525" z="-3016" heading="4468" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="149417" y="-14403" z="-4408" heading="28979" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="150333" y="-10384" z="-4488" heading="36534" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="151613" y="-11749" z="-4480" heading="12358" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="150347" y="-8369" z="-4544" heading="29528" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="152666" y="-9259" z="-4504" heading="10925" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="151433" y="-7459" z="-4448" heading="5572" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="147328" y="-9840" z="-4440" heading="18612" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="146698" y="-9712" z="-4408" heading="3384" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="145709" y="-6039" z="-4600" heading="28158" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="143969" y="-9516" z="-4640" heading="24469" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="143590" y="-6039" z="-4696" heading="55265" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="145220" y="-5347" z="-4720" heading="46706" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="142301" y="-5484" z="-4784" heading="11581" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="142301" y="-5037" z="-4792" heading="62144" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="139084" y="-9684" z="-4504" heading="59210" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="140644" y="-9156" z="-4600" heading="48754" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="141226" y="-14099" z="-4464" heading="55362" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="142890" y="-13258" z="-4360" heading="449" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="145723" y="-14056" z="-4432" heading="28779" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="147721" y="-11148" z="-4448" heading="43500" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="147985" y="-11148" z="-4432" heading="53014" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="147993" y="-13813" z="-4464" heading="18219" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="148134" y="-13705" z="-4456" heading="19974" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="148870" y="-15501" z="-4456" heading="20908" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="145804" y="-16057" z="-4072" heading="4334" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="145163" y="-14916" z="-4344" heading="10262" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="145775" y="-17411" z="-3664" heading="34422" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="142975" y="-20979" z="-3184" heading="33190" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="145550" y="-21730" z="-3112" heading="36" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="146937" y="-20704" z="-3432" heading="13728" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="139826" y="-19518" z="-3248" heading="38039" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="141091" y="-19947" z="-3208" heading="18615" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="139046" y="-20374" z="-3248" heading="42481" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="137486" y="-20053" z="-3352" heading="9969" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="137787" y="-22578" z="-3168" heading="17559" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="142681" y="-25715" z="-2064" heading="43927" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="141581" y="-26139" z="-2008" heading="44861" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="144217" y="-26641" z="-2112" heading="34809" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="144777" y="-26921" z="-2128" heading="21444" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="144217" y="-26305" z="-2112" heading="16530" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="147159" y="-25136" z="-3016" heading="40654" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="146071" y="-26074" z="-2720" heading="41977" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="146967" y="-25337" z="-3016" heading="29826" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="148351" y="-22647" z="-3432" heading="64221" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="148475" y="-23019" z="-3432" heading="44347" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="147836" y="-23844" z="-3248" heading="18503" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="147632" y="-24024" z="-3192" heading="45015" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="148244" y="-23424" z="-3360" heading="12659" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="149421" y="-24424" z="-3296" heading="58543" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="148599" y="-21810" z="-3432" heading="17543" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23500" x="148471" y="-19880" z="-3240" heading="35266" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Crow -->
-			<npc id="23501" x="150063" y="-17919" z="-3048" heading="61633" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="150388" y="-13489" z="-4472" heading="3598" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="151364" y="-8738" z="-4544" heading="48473" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="149847" y="-9491" z="-4544" heading="46357" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="150012" y="-10170" z="-4504" heading="53097" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="151521" y="-7236" z="-4392" heading="46003" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="149441" y="-8853" z="-4544" heading="8328" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="148968" y="-7303" z="-4416" heading="51681" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="145963" y="-9840" z="-4424" heading="30587" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="146593" y="-9200" z="-4392" heading="60044" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="143753" y="-5866" z="-4712" heading="61814" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="140798" y="-7123" z="-4768" heading="61848" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="142613" y="-10201" z="-4576" heading="57012" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="140176" y="-10344" z="-4648" heading="11462" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="139499" y="-13534" z="-4328" heading="41018" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="143315" y="-13006" z="-4368" heading="53441" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="149128" y="-15185" z="-4456" heading="39072" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="145988" y="-21804" z="-3128" heading="65050" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="139631" y="-19732" z="-3320" heading="64679" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="140777" y="-20463" z="-3216" heading="31534" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="141091" y="-20334" z="-3192" heading="45774" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="139046" y="-20481" z="-3216" heading="17586" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="139241" y="-20481" z="-3208" heading="21729" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="136979" y="-22487" z="-3176" heading="39581" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="140951" y="-25939" z="-2008" heading="13836" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="143353" y="-25133" z="-2088" heading="30321" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="149909" y="-23936" z="-3416" heading="46230" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23501" x="148661" y="-19958" z="-3224" heading="20130" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Rael -->
-			<npc id="23502" x="150050" y="-17489" z="-3040" heading="64761" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="150388" y="-13843" z="-4464" heading="47540" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="150231" y="-14205" z="-4456" heading="36527" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="149861" y="-9718" z="-4544" heading="40771" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="150318" y="-10178" z="-4512" heading="1078" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="152797" y="-9676" z="-4496" heading="57058" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="151023" y="-7765" z="-4520" heading="9100" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="148088" y="-7863" z="-4432" heading="23329" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="148198" y="-7639" z="-4416" heading="27511" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="146068" y="-8688" z="-4488" heading="10721" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="147118" y="-8560" z="-4392" heading="24735" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="145709" y="-5693" z="-4576" heading="31051" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="143856" y="-9516" z="-4640" heading="4301" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="143916" y="-7077" z="-4704" heading="54936" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="145057" y="-5520" z="-4720" heading="10160" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="141633" y="-4739" z="-4784" heading="29962" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="140464" y="-6676" z="-4760" heading="16446" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="141299" y="-5037" z="-4792" heading="29940" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="140644" y="-9288" z="-4608" heading="54035" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="142726" y="-9653" z="-4576" heading="24377" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="139864" y="-10344" z="-4672" heading="28168" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="140020" y="-10872" z="-4680" heading="4739" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="139656" y="-14099" z="-4336" heading="40065" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="141069" y="-14099" z="-4456" heading="43092" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="142040" y="-12754" z="-4328" heading="12693" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="142465" y="-12628" z="-4328" heading="61238" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="149224" y="-11340" z="-4472" heading="33405" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="142033" y="-19689" z="-3128" heading="59832" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="145258" y="-21434" z="-3112" heading="23265" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="140777" y="-20334" z="-3232" heading="26612" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="137291" y="-20695" z="-3296" heading="17720" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="138656" y="-20053" z="-3368" heading="4699" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="138461" y="-19304" z="-3448" heading="56798" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="136474" y="-22214" z="-3192" heading="13900" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="140636" y="-25439" z="-2000" heading="6114" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="143269" y="-25715" z="-2072" heading="63982" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="149970" y="-24180" z="-3400" heading="54151" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23502" x="149801" y="-19490" z="-3120" heading="9977" respawnTime="60sec" chaseRange="2500" /> <!-- Flame Salamander -->
-			<npc id="23503" x="149965" y="-14242" z="-4432" heading="58145" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="149305" y="-13746" z="-4384" heading="31924" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="149481" y="-10983" z="-4472" heading="26634" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="149671" y="-11504" z="-4432" heading="43548" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="151460" y="-11152" z="-4512" heading="33067" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="151035" y="-8618" z="-4544" heading="56305" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="150689" y="-7530" z="-4472" heading="55097" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="148638" y="-8535" z="-4544" heading="10111" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="148748" y="-7751" z="-4448" heading="62571" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="143969" y="-9105" z="-4664" heading="45869" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="144534" y="-9379" z="-4632" heading="20379" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="143590" y="-7942" z="-4712" heading="19989" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="142468" y="-5037" z="-4784" heading="19034" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23503" x="138616" y="-9684" z="-4464" heading="18190" respawnTime="60sec" chaseRange="1500" /> <!-- Flame Drake -->
-			<npc id="23504" x="150666" y="-18071" z="-2992" heading="24839" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="142975" y="-21882" z="-3120" heading="7779" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="145258" y="-21434" z="-3112" heading="3019" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="140934" y="-20592" z="-3184" heading="30520" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="139631" y="-19518" z="-3288" heading="12883" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="138071" y="-20695" z="-3304" heading="35365" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="137585" y="-21850" z="-3208" heading="32692" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="138266" y="-19732" z="-3408" heading="31932" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="140741" y="-24939" z="-1992" heading="51337" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="143185" y="-24745" z="-2096" heading="34673" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="149299" y="-23448" z="-3424" heading="34850" respawnTime="60sec" /> <!-- Flame Votis -->
-			<npc id="23504" x="149231" y="-19724" z="-3144" heading="20441" respawnTime="60sec" /> <!-- Flame Votis -->
 			<npc id="34014" x="152712" y="-14950" z="-4400" heading="39675" respawnTime="60sec" /> <!-- Harp Zu Hestui -->
 			<npc id="31680" x="157840" y="-25264" z="-1296" heading="45000" respawnTime="60sec" /> <!-- Fleming Van Issen - Border Patrol Captain -->
 			<npc id="31682" x="157760" y="-25312" z="-1296" heading="52000" respawnTime="60sec" /> <!-- Border Outpost Guard -->

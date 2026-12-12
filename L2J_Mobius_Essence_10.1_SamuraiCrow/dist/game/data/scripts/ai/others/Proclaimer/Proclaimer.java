@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Proclaimer AI.
+ * Handles the artificial intelligence for the {@code Proclaimer} NPC.<br>
+ * This class manages its behaviors and interactions within the game world.
  * @author St3eT
  */
 public class Proclaimer extends Script
@@ -50,6 +51,10 @@ public class Proclaimer extends Script
 	// Skills
 	private static final SkillHolder XP_BUFF = new SkillHolder(19036, 1); // Blessing of Light
 	
+	/**
+	 * Private constructor for the {@code Proclaimer} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Proclaimer()
 	{
 		addStartNpc(PROCLAIMER);
@@ -57,18 +62,27 @@ public class Proclaimer extends Script
 		addTalkId(PROCLAIMER);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It sends a whisper to players who are not on the dark side.<br>
+	 * If a castle owner exists, it displays specific HTML information to the player.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		String htmltext = null;
 		if (!player.isOnDarkSide())
 		{
-			player.sendPacket(new NpcSay(npc.getObjectId(), ChatType.WHISPER, npc.getId(), NpcStringId.WHEN_THE_WORLD_PLUNGES_INTO_CHAOS_WE_WILL_NEED_YOUR_HELP_WE_HOPE_YOU_JOIN_US_WHEN_THE_TIME_COMES));
+			final int objectId = npc.getObjectId();
+			player.sendPacket(new NpcSay(objectId, ChatType.WHISPER, npc.getId(), NpcStringId.WHEN_THE_WORLD_PLUNGES_INTO_CHAOS_WE_WILL_NEED_YOUR_HELP_WE_HOPE_YOU_JOIN_US_WHEN_THE_TIME_COMES));
 			
 			final Clan ownerClan = npc.getCastle().getOwner();
 			if (ownerClan != null)
 			{
-				final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
+				final NpcHtmlMessage packet = new NpcHtmlMessage(objectId);
 				packet.setHtml(getHtm(player, "proclaimer.html"));
 				packet.replace("%leaderName%", ownerClan.getLeaderName());
 				packet.replace("%clanName%", ownerClan.getName());
@@ -84,6 +98,14 @@ public class Proclaimer extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Proclaimer}.<br>
+	 * It processes logic based on the provided {@code event} string.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -103,6 +125,11 @@ public class Proclaimer extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Proclaimer} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Proclaimer();

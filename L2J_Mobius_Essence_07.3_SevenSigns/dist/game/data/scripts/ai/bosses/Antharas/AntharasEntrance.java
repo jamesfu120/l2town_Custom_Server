@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
+ * Handles the logic for players entering the {@code Antharas} boss area.<br>
+ * This script manages the transition and initialization when a player triggers the entrance.
  * @author Mobius
  */
 public class AntharasEntrance extends Script
@@ -37,11 +39,22 @@ public class AntharasEntrance extends Script
 	// Other
 	private static final int ANTHARAS_ENTRANCE_EMITTER_ID = 23210002;
 	
+	/**
+	 * Private constructor for the {@code AntharasEntrance} class.<br>
+	 * It initializes the script by registering the zone ID.
+	 */
 	private AntharasEntrance()
 	{
 		addEnterZoneId(ANTHARAS_ENTRANCE_ZONE.getId());
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific zone.<br>
+	 * It checks if the creature is a player.<br>
+	 * If it is a player, it sends an event trigger packet for the entrance emitter.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -51,6 +64,11 @@ public class AntharasEntrance extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code AntharasEntrance} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AntharasEntrance();

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to display the Curious House HTML content.<br>
+ * This packet is used during specific quest interactions to show relevant information to the player.
  * @author Mobius
  */
 public class RequestCuriousHouseHtml extends ClientPacket

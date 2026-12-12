@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} drops an {@code Item}.<br>
+ * It holds the necessary data for handling item drop mechanics within the game engine.
  * @author UnAfraid
  */
 public class OnPlayerItemDrop implements IBaseEvent
@@ -31,6 +33,13 @@ public class OnPlayerItemDrop implements IBaseEvent
 	private final Item _item;
 	private final Location _loc;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerItemDrop} event.<br>
+	 * It stores the player, the dropped item, and the location of the drop.
+	 * @param player The {@code Player} who dropped the item.
+	 * @param item The {@code Item} that was dropped.
+	 * @param loc The {@code Location} where the item landed.
+	 */
 	public OnPlayerItemDrop(Player player, Item item, Location loc)
 	{
 		_player = player;
@@ -38,21 +47,41 @@ public class OnPlayerItemDrop implements IBaseEvent
 		_loc = loc;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who dropped an item.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was dropped by the player.
+	 * @return The {@code Item} instance.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the location where the item was dropped.<br>
+	 * This method returns the {@code Location} object stored in this event.
+	 * @return the {@code Location} of the drop
+	 */
 	public Location getLocation()
 	{
 		return _loc;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific action that triggered the event.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

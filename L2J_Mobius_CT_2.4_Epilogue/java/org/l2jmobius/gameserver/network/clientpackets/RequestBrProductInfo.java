@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrProductInfo;
 
 /**
+ * This packet is sent by the client to request information about a specific product.<br>
+ * It allows the server to respond with the relevant details for the requested item.
  * @author Mobius
  */
 public class RequestBrProductInfo extends ClientPacket

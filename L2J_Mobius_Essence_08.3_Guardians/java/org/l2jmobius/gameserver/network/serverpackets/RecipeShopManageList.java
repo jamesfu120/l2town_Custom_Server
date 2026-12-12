@@ -25,38 +25,51 @@ import java.util.Iterator;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.entity.item.recipe.ManufactureItem;
 import org.l2jmobius.gameserver.entity.item.recipe.RecipeList;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to manage the list of recipes available in a shop.<br>
+ * It synchronizes the {@code RecipeList} between the server and the client.
+ */
 public class RecipeShopManageList extends ServerPacket
 {
 	private final Player _seller;
 	private final boolean _isDwarven;
 	private Collection<RecipeList> _recipes;
 	
+	/**
+	 * Creates a new {@code RecipeShopManageList} packet.<br>
+	 * This method initializes the recipe list based on the seller's type.<br>
+	 * It filters out items that do not match the requested shop category.
+	 * @param seller The {@code Player} who owns the shop.
+	 * @param isDwarven A boolean indicating if the shop is a Dwarven shop.
+	 */
 	public RecipeShopManageList(Player seller, boolean isDwarven)
 	{
 		_seller = seller;
 		_isDwarven = isDwarven;
+		final RecipeBook recipeBook = _seller.getRecipeBook();
 		if (_isDwarven && _seller.hasDwarvenCraft())
 		{
-			_recipes = _seller.getDwarvenRecipeBook();
+			_recipes = recipeBook.getDwarven();
 		}
 		else
 		{
-			_recipes = _seller.getCommonRecipeBook();
+			_recipes = recipeBook.getCommon();
 		}
 		
-		if (_seller.hasManufactureShop())
+		if (recipeBook.hasShop())
 		{
-			final Iterator<ManufactureItem> it = _seller.getManufactureItems().values().iterator();
+			final Iterator<ManufactureItem> it = recipeBook.getShopItems().values().iterator();
 			ManufactureItem item;
 			while (it.hasNext())
 			{
 				item = it.next();
-				if ((item.isDwarven() != _isDwarven) || !seller.hasRecipeList(item.getRecipeId()))
+				if ((item.isDwarven() != _isDwarven) || !recipeBook.has(item.getRecipeId()))
 				{
 					it.remove();
 				}
@@ -86,14 +99,15 @@ public class RecipeShopManageList extends ServerPacket
 			}
 		}
 		
-		if (!_seller.hasManufactureShop())
+		final RecipeBook recipeBook = _seller.getRecipeBook();
+		if (!recipeBook.hasShop())
 		{
 			buffer.writeInt(0);
 		}
 		else
 		{
-			buffer.writeInt(_seller.getManufactureItems().size());
-			for (ManufactureItem item : _seller.getManufactureItems().values())
+			buffer.writeInt(recipeBook.getShopItems().size());
+			for (ManufactureItem item : recipeBook.getShopItems().values())
 			{
 				buffer.writeInt(item.getRecipeId());
 				buffer.writeInt(0);

@@ -117,13 +117,18 @@ public class Q00406_PathOfTheElvenKnight extends Quest
 			}
 			case "30327-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30317-02.html":
 			{
-				takeItems(player, SORIUS_LETTER, 1);
+				takeItems(player, SORIUS_LETTER, -1);
 				if (!hasQuestItems(player, KLUTO_MEMO))
 				{
 					giveItems(player, KLUTO_MEMO, 1);
@@ -269,7 +274,7 @@ public class Q00406_PathOfTheElvenKnight extends Quest
 							
 							takeItems(player, TOPAZ_PIECE, -1);
 							takeItems(player, EMERALD_PIECE, -1);
-							takeItems(player, KLUTO_MEMO, 1);
+							takeItems(player, KLUTO_MEMO, -1);
 							qs.setCond(6, true);
 							htmltext = "30317-05.html";
 						}

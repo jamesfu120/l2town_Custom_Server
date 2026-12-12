@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
- * This file contains all movies.
+ * This enumeration defines the collection of available movies.<br>
+ * It is used to identify and manage cinematic content within the game server.
  * @author St3eT
  */
 public enum Movie
@@ -60,13 +61,20 @@ public enum Movie
 	
 	private final int _clientId;
 	
+	/**
+	 * Creates a new instance of the {@code Movie} enum.<br>
+	 * This constructor assigns the unique identifier to the movie.
+	 * @param clientId The unique ID for the movie.
+	 */
 	private Movie(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
 	/**
-	 * @return the client id.
+	 * Retrieves the unique identifier for this movie.<br>
+	 * This value corresponds to the {@code clientId} assigned to the movie.
+	 * @return The integer ID of the movie.
 	 */
 	public int getClientId()
 	{

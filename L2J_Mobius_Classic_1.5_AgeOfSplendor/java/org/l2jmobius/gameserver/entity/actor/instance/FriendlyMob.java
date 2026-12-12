@@ -26,17 +26,29 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 
 /**
- * This class represents Friendly Mobs lying over the world.<br>
- * These friendly mobs should only attack players with karma > 0 and it is always aggro, since it just attacks players with karma.
+ * This class represents friendly mobs located within the game world.<br>
+ * These entities are always in an aggressive state and only attack players with a {@code karma} value greater than {@code 0}.
  */
 public class FriendlyMob extends Attackable
 {
+	/**
+	 * Creates a new {@code FriendlyMob} instance.<br>
+	 * This constructor initializes the mob using the provided template.<br>
+	 * It sets the {@code InstanceType} to {@code InstanceType.FriendlyMob}.
+	 * @param template The {@code NpcTemplate} used to define the mob's properties.
+	 */
 	public FriendlyMob(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.FriendlyMob);
 	}
 	
+	/**
+	 * Checks if this mob will automatically attack a specific creature.<br>
+	 * It determines aggression based on the attacker's reputation.
+	 * @param attacker The {@code Creature} attempting to initiate an attack.
+	 * @return {@code true} if the mob should attack, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
@@ -48,6 +60,11 @@ public class FriendlyMob extends Attackable
 		return super.isAutoAttackable(attacker);
 	}
 	
+	/**
+	 * Checks if this entity behaves aggressively.<br>
+	 * This method always returns {@code true} for friendly mobs.
+	 * @return {@code true} if the mob is aggressive.
+	 */
 	@Override
 	public boolean isAggressive()
 	{

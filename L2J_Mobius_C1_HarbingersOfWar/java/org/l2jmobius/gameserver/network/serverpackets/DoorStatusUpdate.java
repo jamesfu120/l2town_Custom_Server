@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the client on the current state of a {@code Door}.<br>
+ * It synchronizes visual changes such as whether the door is open or closed.
  * @author Mobius
  */
 public class DoorStatusUpdate extends ServerPacket
 {
 	private final Door _door;
 	
+	/**
+	 * Creates a new {@code DoorStatusUpdate} packet.<br>
+	 * This packet informs the client about changes to a specific door.
+	 * @param door The {@code Door} object that was updated.
+	 */
 	public DoorStatusUpdate(Door door)
 	{
 		_door = door;

@@ -26,6 +26,8 @@ import java.util.Map;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 
 /**
+ * This class handles the calculation of fees associated with dyeing items.<br>
+ * It determines the cost required to apply a dye based on specific item properties.
  * @author Serenitty
  */
 public class DyePotentialFee
@@ -36,6 +38,15 @@ public class DyePotentialFee
 	private final Map<Integer, Double> _enchantExp;
 	private final long _adenaFee;
 	
+	/**
+	 * Creates a new {@code DyePotentialFee} object.<br>
+	 * This constructor initializes the fee settings for dyeing items.
+	 * @param step The current progression step.
+	 * @param items A list of {@code ItemHolder} objects involved in the process.
+	 * @param adenaFee The cost in adena required for this action.
+	 * @param dailyCount The maximum number of times this can be performed per day.
+	 * @param enchantExp A map linking enchantment levels to their respective experience values.
+	 */
 	public DyePotentialFee(int step, List<ItemHolder> items, long adenaFee, int dailyCount, Map<Integer, Double> enchantExp)
 	{
 		_step = step;
@@ -45,26 +56,50 @@ public class DyePotentialFee
 		_enchantExp = enchantExp;
 	}
 	
+	/**
+	 * Retrieves the current step value.<br>
+	 * This represents a specific stage in the process.
+	 * @return the {@code int} value of the step.
+	 */
 	public int getStep()
 	{
 		return _step;
 	}
 	
+	/**
+	 * Retrieves the list of items associated with this fee.
+	 * @return a {@code List} of {@code ItemHolder} objects.
+	 */
 	public List<ItemHolder> getItems()
 	{
 		return _items;
 	}
 	
+	/**
+	 * Retrieves the cost in adena for this dye potential.<br>
+	 * This value is used to calculate the total fee required.
+	 * @return The amount of adena required as a {@code long}.
+	 */
 	public long getAdenaFee()
 	{
 		return _adenaFee;
 	}
 	
+	/**
+	 * Retrieves the maximum number of daily attempts allowed.<br>
+	 * This value is stored in the {@code _dailyCount} field.
+	 * @return The total count for the day as an {@code int}.
+	 */
 	public int getDailyCount()
 	{
 		return _dailyCount;
 	}
 	
+	/**
+	 * Retrieves the enchantment experience values.<br>
+	 * This map links an integer key to a {@code Double} value.
+	 * @return A {@code Map<Integer, Double>} containing the experience data.
+	 */
 	public Map<Integer, Double> getEnchantExp()
 	{
 		return _enchantExp;

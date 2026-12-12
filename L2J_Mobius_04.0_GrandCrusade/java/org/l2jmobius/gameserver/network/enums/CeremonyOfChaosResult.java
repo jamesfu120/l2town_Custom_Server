@@ -17,6 +17,9 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Represents the possible outcomes of a {@code CeremonyOfChaos} event.<br>
+ * This enum is used to determine which result should be processed by the server.<br>
+ * It helps manage different success and failure states for this specific activity.
  * @author Sdw
  */
 public enum CeremonyOfChaosResult

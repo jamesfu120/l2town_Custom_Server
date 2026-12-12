@@ -19,49 +19,74 @@ package handlers.skill.effects;
 import java.util.List;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.EffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.enums.DispelSlotType;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Steal Abnormal effect implementation.
+ * This class handles the logic for the {@code StealAbnormal} effect.<br>
+ * It manages how abnormal status effects are transferred between entities.
  * @author Adry_85, Zoey76
  */
 public class StealAbnormal extends AbstractEffect
 {
-	private final String _slot;
+	private final DispelSlotType _slot;
 	private final int _rate;
 	private final int _max;
 	
-	public StealAbnormal(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code StealAbnormal} effect.<br>
+	 * This constructor initializes the effect using the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public StealAbnormal(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
-		_slot = params.getString("slot", null);
+		_slot = params.getEnum("slot", DispelSlotType.class, DispelSlotType.BUFF);
 		_rate = params.getInt("rate", 0);
 		_max = params.getInt("max", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this specific effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.STEAL_ABNORMAL;
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It handles stealing abnormal effects from a target.<br>
+	 * The logic checks if the target is a player and not the caster.<br>
+	 * Stolen effects are moved to the effector with their remaining time.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected != null) && effected.isPlayer() && (effector != effected))
 		{
@@ -74,12 +99,12 @@ public class StealAbnormal extends AbstractEffect
 			for (BuffInfo infoToSteal : toSteal)
 			{
 				// Invert effected and effector.
-				final BuffInfo stolen = new BuffInfo(effected, effector, infoToSteal.getSkill());
+				final BuffInfo stolen = new BuffInfo(effected, effector, infoToSteal.getSkill(), false, null, null);
 				stolen.setAbnormalTime(infoToSteal.getTime()); // Copy the remaining time.
 				
 				// To include all the effects, it's required to go through the template rather the buff info.
 				infoToSteal.getSkill().applyEffectScope(EffectScope.GENERAL, stolen, true, true);
-				effected.getEffectList().remove(SkillFinishType.REMOVED, infoToSteal);
+				effected.getEffectList().remove(infoToSteal, SkillFinishType.REMOVED, true, true);
 				effector.getEffectList().add(stolen);
 			}
 		}

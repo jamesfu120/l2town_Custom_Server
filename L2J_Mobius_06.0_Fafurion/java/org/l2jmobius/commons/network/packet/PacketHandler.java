@@ -25,11 +25,9 @@ import org.l2jmobius.commons.network.Connection;
 import org.l2jmobius.commons.network.buffer.ReadBuffer;
 
 /**
- * Packet-identification strategy.<br>
- * <br>
- * Implementations inspect the leading opcode byte(s) of a decrypted payload buffer and return the {@link ReadablePacket} subclass that knows how to parse the remaining fields, or {@code null} when the opcode is not recognised (the caller will silently discard the data).<br>
- * <br>
- * Because exactly one method is required, this interface is marked {@link FunctionalInterface} and can be supplied as a lambda or method reference.
+ * Defines a strategy for identifying network packets based on their opcode.<br>
+ * Implementations inspect the leading bytes of a buffer to return the appropriate {@code ReadablePacket} subclass.<br>
+ * If an opcode is not recognized, the implementation should return {@code null}.
  * @param <T> the client type bound to the connection
  * @author JoeAlisson, Mobius
  */

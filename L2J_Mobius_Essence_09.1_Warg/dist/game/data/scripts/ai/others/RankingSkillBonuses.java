@@ -22,6 +22,7 @@ package ai.others;
 
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
@@ -34,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExRankingBuffZoneNpcInfo;
 
 /**
+ * This class manages special skill bonuses granted to players based on their ranking.<br>
+ * It handles the logic for applying these buffs when a {@code Player} logs into the game.
  * @author Mobius
  */
 public class RankingSkillBonuses extends Script
@@ -66,7 +69,13 @@ public class RankingSkillBonuses extends Script
 	private static final Skill ASSASSIN_LEVEL_TRANSFORM_CLASS = SkillData.getInstance().getSkill(54242, 1);
 	private static final Skill HIGH_ELF_MALE_LEVEL_TRANSFORM_CLASS = SkillData.getInstance().getSkill(54254, 1);
 	private static final Skill HIGH_ELF_FEMALE_LEVEL_TRANSFORM_CLASS = SkillData.getInstance().getSkill(54255, 1);
+	private static final Skill WARG_LEVEL_TRANSFORM_CLASS = SkillData.getInstance().getSkill(54268, 1);
 	
+	/**
+	 * Handles the application of ranking bonuses when a player logs in.<br>
+	 * This method removes old effects and applies new skills based on global and race ranks.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -78,27 +87,29 @@ public class RankingSkillBonuses extends Script
 		}
 		
 		// Remove existing effects and skills.
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, SERVER_LEVEL_RANKING_1ST_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, SERVER_LEVEL_RANKING_2ND_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, SERVER_LEVEL_RANKING_3RD_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, HUMAN_LEVEL_RANKING_1ST_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, ELF_LEVEL_RANKING_1ST_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DARK_ELF_LEVEL_RANKING_1ST_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, ORC_LEVEL_RANKING_1ST_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DWARF_LEVEL_RANKING_1ST_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, KAMAEL_LEVEL_RANKING_1ST_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, HUMAN_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, ELF_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DARK_ELF_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, ORC_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DWARF_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, KAMAEL_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DEATH_KNIGHT_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, SYLPH_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, VANGUARD_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, ASSASSIN_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, HIGH_ELF_MALE_LEVEL_TRANSFORM_CLASS);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, HIGH_ELF_FEMALE_LEVEL_TRANSFORM_CLASS);
+		final EffectList effectList = player.getEffectList();
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, SERVER_LEVEL_RANKING_1ST_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, SERVER_LEVEL_RANKING_2ND_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, SERVER_LEVEL_RANKING_3RD_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, HUMAN_LEVEL_RANKING_1ST_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, ELF_LEVEL_RANKING_1ST_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, DARK_ELF_LEVEL_RANKING_1ST_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, ORC_LEVEL_RANKING_1ST_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, DWARF_LEVEL_RANKING_1ST_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, KAMAEL_LEVEL_RANKING_1ST_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, HUMAN_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, ELF_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, DARK_ELF_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, ORC_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, DWARF_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, KAMAEL_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, DEATH_KNIGHT_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, SYLPH_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, VANGUARD_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, ASSASSIN_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, HIGH_ELF_MALE_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, HIGH_ELF_FEMALE_LEVEL_TRANSFORM_CLASS);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, WARG_LEVEL_TRANSFORM_CLASS);
 		player.removeSkill(SERVER_RANKING_BENEFIT_1);
 		player.removeSkill(SERVER_RANKING_BENEFIT_2);
 		player.removeSkill(SERVER_RANKING_BENEFIT_3);
@@ -196,6 +207,10 @@ public class RankingSkillBonuses extends Script
 					{
 						player.addSkill(ASSASSIN_LEVEL_TRANSFORM_CLASS, false);
 					}
+					else if (player.isWarg())
+					{
+						player.addSkill(WARG_LEVEL_TRANSFORM_CLASS, false);
+					}
 					else
 					{
 						player.addSkill(HUMAN_LEVEL_TRANSFORM_CLASS, false);
@@ -273,6 +288,11 @@ public class RankingSkillBonuses extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code RankingSkillBonuses} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RankingSkillBonuses();

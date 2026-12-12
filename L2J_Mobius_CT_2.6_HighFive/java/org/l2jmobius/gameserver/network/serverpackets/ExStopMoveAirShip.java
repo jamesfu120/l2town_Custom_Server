@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to stop a creature from moving an airship.<br>
+ * It handles the synchronization of movement states for aerial transport entities.
  * @author Kerberos
  */
 public class ExStopMoveAirShip extends ServerPacket
@@ -32,6 +34,12 @@ public class ExStopMoveAirShip extends ServerPacket
 	private final int _z;
 	private final int _heading;
 	
+	/**
+	 * This method creates a packet to stop an airship's movement.<br>
+	 * It captures the current position and heading of the provided {@code Creature}.<br>
+	 * The data is used to update the client-side view of the ship.
+	 * @param ship The {@code Creature} object representing the airship.
+	 */
 	public ExStopMoveAirShip(Creature ship)
 	{
 		_objectId = ship.getObjectId();

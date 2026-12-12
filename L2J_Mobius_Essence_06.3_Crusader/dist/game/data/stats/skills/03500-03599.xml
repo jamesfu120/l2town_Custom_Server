@@ -2162,6 +2162,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
+		<abnormalType>RAGE_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>379</effectPoint>
 		<hitTime>1500</hitTime>
@@ -2170,10 +2171,6 @@
 		<effects>
 			<effect name="DamageShield">
 				<amount>8</amount>
-			</effect>
-			<effect name="ReflectSkill">
-				<amount>8</amount>
-				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -2225,6 +2222,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
+		<abnormalType>RAGE_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>379</effectPoint>
 		<hitTime>1500</hitTime>
@@ -2234,13 +2232,9 @@
 			<effect name="DamageShield">
 				<amount>10</amount>
 			</effect>
-			<effect name="ReflectSkill">
-				<amount>10</amount>
-				<mode>DIFF</mode>
-			</effect>
-			<effect name="Hp">
-				<amount>460</amount>
-				<mode>DIFF</mode>
+			<effect name="HealOverTime">
+				<power>460</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
@@ -2292,6 +2286,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
+		<abnormalType>RAGE_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>379</effectPoint>
 		<hitTime>1500</hitTime>
@@ -2355,6 +2350,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
+		<abnormalType>RAGE_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>379</effectPoint>
 		<hitTime>1500</hitTime>
@@ -2490,6 +2486,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
+		<abnormalType>RAGE_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>379</effectPoint>
 		<hitTime>1500</hitTime>
@@ -2591,6 +2588,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
+		<abnormalType>RAGE_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>379</effectPoint>
 		<hitTime>1500</hitTime>
@@ -2658,6 +2656,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
+		<abnormalType>RAGE_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>379</effectPoint>
 		<hitTime>1500</hitTime>
@@ -2690,7 +2689,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicalAttackSpeed">
@@ -2718,6 +2717,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
+		<abnormalType>RAGE_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>379</effectPoint>
 		<hitTime>1500</hitTime>
@@ -2728,16 +2728,6 @@
 				<amount>-100</amount>
 				<mode>PER</mode>
 				<magicType>1</magicType>
-			</effect>
-			<effect name="MagicMpCost">
-				<amount>-100</amount>
-				<mode>PER</mode>
-				<magicType>0</magicType>
-			</effect>
-			<effect name="MagicMpCost">
-				<amount>-100</amount>
-				<mode>PER</mode>
-				<magicType>3</magicType>
 			</effect>
 		</effects>
 	</skill>

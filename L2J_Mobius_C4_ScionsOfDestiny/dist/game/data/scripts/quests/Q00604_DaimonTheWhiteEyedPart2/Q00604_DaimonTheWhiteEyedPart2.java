@@ -76,17 +76,6 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN".equals(event))
-		{
-			if (isDaimonSpawned())
-			{
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "Can light exist without darkness?"));
-				npc.deleteMe();
-			}
-			
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -98,6 +87,11 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 		{
 			case "31683-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasQuestItems(player, UNFINISHED_SUMMON_CRYSTAL))
+				{
+					break;
+				}
+				
 				takeItems(player, UNFINISHED_SUMMON_CRYSTAL, 1);
 				qs.startQuest();
 				qs.setMemoState(11);
@@ -111,7 +105,7 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 				{
 					final int reward;
 					final int random = getRandom(1000);
-					takeItems(player, ESSENCE_OF_DAIMON, 1);
+					takeItems(player, ESSENCE_OF_DAIMON, -1);
 					if (random < 167)
 					{
 						reward = DYE_I2M2_C;
@@ -153,7 +147,7 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 				{
 					if (!isDaimonSpawned())
 					{
-						takeItems(player, SUMMON_CRYSTAL, 1);
+						takeItems(player, SUMMON_CRYSTAL, -1);
 						htmltext = event;
 						addSpawn(DAIMON_THE_WHITE_EYED, DAIMON_THE_WHITE_EYED_LOC);
 						qs.setMemoState(21);
@@ -173,6 +167,19 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ("DESPAWN".equals(event))
+		{
+			if (isDaimonSpawned())
+			{
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "Can light exist without darkness?"));
+				npc.deleteMe();
+			}
+		}
 	}
 	
 	@Override
@@ -235,7 +242,7 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 					{
 						if (hasQuestItems(player, SUMMON_CRYSTAL))
 						{
-							takeItems(player, SUMMON_CRYSTAL, 1);
+							takeItems(player, SUMMON_CRYSTAL, -1);
 							addSpawn(DAIMON_THE_WHITE_EYED, DAIMON_THE_WHITE_EYED_LOC);
 							htmltext = "31541-02.html";
 						}
@@ -262,7 +269,7 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("DESPAWN", 1200000, npc, null);
+		startScriptTimer("DESPAWN", 1200000, npc);
 		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "Who is calling me?"));
 	}
 	

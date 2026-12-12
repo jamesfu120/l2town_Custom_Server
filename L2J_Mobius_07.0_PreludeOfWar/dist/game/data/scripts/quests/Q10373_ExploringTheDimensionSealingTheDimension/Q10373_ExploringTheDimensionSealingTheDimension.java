@@ -23,8 +23,8 @@ package quests.Q10373_ExploringTheDimensionSealingTheDimension;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -57,7 +57,7 @@ public class Q10373_ExploringTheDimensionSealingTheDimension extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if (event.equals("34227-04.htm"))
+		if (event.equals("34227-04.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = event;
@@ -89,7 +89,7 @@ public class Q10373_ExploringTheDimensionSealingTheDimension extends Quest
 						giveItems(player, ZODIAC_AGATHION, 1);
 						giveItems(player, RUNE_STONE, 1);
 						addExpAndSp(player, 12113489880L, 12113460);
-						qs.exitQuest(QuestType.ONE_TIME);
+						qs.exitQuest(QuestFinishType.ONE_TIME);
 						htmltext = "30756-09.html";
 					}
 					else

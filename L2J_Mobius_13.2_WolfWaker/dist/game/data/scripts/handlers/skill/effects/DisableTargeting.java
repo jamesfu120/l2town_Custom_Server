@@ -24,15 +24,31 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Targeting disable effect implementation. When affected, player will lose target and be unable to target for the duration.
+ * This class implements the targeting disable effect.<br>
+ * Affected players will lose their current target and become unable to select new targets for the duration of the effect.
  * @author Nik
  */
 public class DisableTargeting extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code DisableTargeting} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public DisableTargeting(StatSet params)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It clears the target from the {@code effected} creature.<br>
+	 * It also stops any active attacks or casts.<br>
+	 * The AI intention is set to idle.
+	 * @param effector The creature that caused the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply this effect.
+	 * @param item The item used to apply this effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -42,6 +58,11 @@ public class DisableTargeting extends AbstractEffect
 		effected.getAI().setIntentionIdle();
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * It returns the value associated with {@code EffectFlag.TARGETING_DISABLED}.
+	 * @return The {@code long} mask representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

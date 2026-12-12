@@ -1491,19 +1491,19 @@
 					<item id="1149" min="1" max="1" chance="0.322" /> <!-- Shining Circlet -->
 					<item id="1983" min="1" max="1" chance="19.9949" /> <!-- Shining Circlet Pattern -->
 				</group>
-				<group chance="15.582900047302246">
-					<item id="1871" min="1" max="1" chance="24.7706" /> <!-- Charcoal -->
-					<item id="1866" min="1" max="1" chance="16.5138" /> <!-- Suede -->
-					<item id="1877" min="1" max="1" chance="0.9908" /> <!-- Adamantite Nugget -->
-					<item id="4041" min="1" max="1" chance="0.2154" /> <!-- Mold Hardener -->
-					<item id="4040" min="1" max="1" chance="0.4954" /> <!-- Mold Lubricant -->
-					<item id="2234" min="1" max="1" chance="0.3692" /> <!-- Recipe: Divine Stockings -->
-					<item id="3012" min="1" max="1" chance="0.4621" /> <!-- Recipe: Full Plate Helmet -->
-					<item id="8725" min="1" max="1" chance="0.6881" /> <!-- Life Stone - Level 52 -->
-					<item id="8735" min="1" max="1" chance="0.172" /> <!-- Mid-Grade Life Stone - Level 52 -->
-					<item id="8745" min="1" max="1" chance="0.0172" /> <!-- High-Grade Life Stone - Level 52 -->
-					<item id="8755" min="1" max="1" chance="0.0034" /> <!-- Top-Grade Life Stone - Level 52 -->
-					<item id="1342" min="10" max="30" chance="49.5414" /> <!-- Steel Arrow -->
+				<group chance="14.685199737548828">
+					<item id="1871" min="1" max="1" chance="26.284799575805664" /> <!-- Charcoal -->
+					<item id="1866" min="1" max="1" chance="17.5231990814209" /> <!-- Suede -->
+					<item id="1877" min="1" max="1" chance="1.0513999462127686" /> <!-- Adamantite Nugget -->
+					<item id="4041" min="1" max="1" chance="0.22859999537467957" /> <!-- Mold Hardener -->
+					<item id="4040" min="1" max="1" chance="0.5256999731063843" /> <!-- Mold Lubricant -->
+					<item id="2234" min="1" max="1" chance="0.3917999863624573" /> <!-- Recipe: Divine Stockings -->
+					<item id="3012" min="1" max="1" chance="0.4902999997138977" /> <!-- Recipe: Full Plate Helmet -->
+					<item id="8725" min="1" max="1" chance="0.7301999926567078" /> <!-- Life Stone - Level 52 -->
+					<item id="8735" min="1" max="1" chance="0.18250000476837158" /> <!-- Mid-Grade Life Stone - Level 52 -->
+					<item id="8745" min="1" max="1" chance="0.018300000578165054" /> <!-- High-Grade Life Stone - Level 52 -->
+					<item id="8755" min="1" max="1" chance="0.003599999938160181" /> <!-- Top-Grade Life Stone - Level 52 -->
+					<item id="1342" min="10" max="30" chance="52.569698333740234" /> <!-- Steel Arrow -->
 				</group>
 			</drop>
 			<spoil>
@@ -2013,11 +2013,11 @@
 				<group chance="70">
 					<item id="57" min="2562" max="5209" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="31.378299713134766">
-					<item id="8725" min="1" max="1" chance="18.2948" /> <!-- Life Stone - Level 52 -->
-					<item id="8735" min="1" max="1" chance="4.5737" /> <!-- Mid-Grade Life Stone - Level 52 -->
-					<item id="8745" min="1" max="1" chance="0.4574" /> <!-- High-Grade Life Stone - Level 52 -->
-					<item id="8755" min="1" max="1" chance="0.0914" /> <!-- Top-Grade Life Stone - Level 52 -->
+				<group chance="7.3480000495910645">
+					<item id="8725" min="1" max="1" chance="78.1250991821289" /> <!-- Life Stone - Level 52 -->
+					<item id="8735" min="1" max="1" chance="19.531299591064453" /> <!-- Mid-Grade Life Stone - Level 52 -->
+					<item id="8745" min="1" max="1" chance="1.9532999992370605" /> <!-- High-Grade Life Stone - Level 52 -->
+					<item id="8755" min="1" max="1" chance="0.3903000056743622" /> <!-- Top-Grade Life Stone - Level 52 -->
 				</group>
 			</drop>
 			<spoil>
@@ -2085,11 +2085,11 @@
 				<group chance="70">
 					<item id="57" min="2892" max="5875" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="33.06639862060547">
-					<item id="8726" min="1" max="1" chance="15.8648" /> <!-- Life Stone - Level 55 -->
-					<item id="8736" min="1" max="1" chance="3.9662" /> <!-- Mid-Grade Life Stone - Level 55 -->
-					<item id="8746" min="1" max="1" chance="0.3966" /> <!-- High-Grade Life Stone - Level 55 -->
-					<item id="8756" min="1" max="1" chance="0.0794" /> <!-- Top-Grade Life Stone - Level 55 -->
+				<group chance="6.714799880981445">
+					<item id="8726" min="1" max="1" chance="78.12480163574219" /> <!-- Life Stone - Level 55 -->
+					<item id="8736" min="1" max="1" chance="19.531200408935547" /> <!-- Mid-Grade Life Stone - Level 55 -->
+					<item id="8746" min="1" max="1" chance="1.9529999494552612" /> <!-- High-Grade Life Stone - Level 55 -->
+					<item id="8756" min="1" max="1" chance="0.39100000262260437" /> <!-- Top-Grade Life Stone - Level 55 -->
 				</group>
 			</drop>
 			<spoil>
@@ -3465,16 +3465,16 @@
 					<item id="2379" min="1" max="1" chance="0.216" /> <!-- Avadon Gaiters -->
 					<item id="4065" min="1" max="1" chance="30.1442" /> <!-- Avadon Gaiters Material -->
 				</group>
-				<group chance="2.870800018310547">
-					<item id="1895" min="1" max="1" chance="52.2502" /> <!-- Metallic Fiber -->
-					<item id="4040" min="1" max="1" chance="3.6575" /> <!-- Mold Lubricant -->
-					<item id="4042" min="1" max="1" chance="3.0479" /> <!-- Enria -->
-					<item id="4043" min="1" max="1" chance="6.0959" /> <!-- Asofe -->
-					<item id="4155" min="1" max="1" chance="0.5679" /> <!-- Recipe: Blue Wolf Breastplate (100%) -->
-					<item id="8728" min="1" max="1" chance="3.0479" /> <!-- Life Stone - Level 61 -->
-					<item id="8738" min="1" max="1" chance="0.762" /> <!-- Mid-Grade Life Stone - Level 61 -->
-					<item id="8748" min="1" max="1" chance="0.0762" /> <!-- High-Grade Life Stone - Level 61 -->
-					<item id="8758" min="1" max="1" chance="0.0152" /> <!-- Top-Grade Life Stone - Level 61 -->
+				<group chance="1.9958000183105469">
+					<item id="1895" min="1" max="1" chance="75.15779876708984" /> <!-- Metallic Fiber -->
+					<item id="4040" min="1" max="1" chance="5.261000156402588" /> <!-- Mold Lubricant -->
+					<item id="4042" min="1" max="1" chance="4.384200096130371" /> <!-- Enria -->
+					<item id="4043" min="1" max="1" chance="8.768500328063965" /> <!-- Asofe -->
+					<item id="4155" min="1" max="1" chance="0.8169000148773193" /> <!-- Recipe: Blue Wolf Breastplate (100%) -->
+					<item id="8728" min="1" max="1" chance="4.384200096130371" /> <!-- Life Stone - Level 61 -->
+					<item id="8738" min="1" max="1" chance="1.0960999727249146" /> <!-- Mid-Grade Life Stone - Level 61 -->
+					<item id="8748" min="1" max="1" chance="0.1096000000834465" /> <!-- High-Grade Life Stone - Level 61 -->
+					<item id="8758" min="1" max="1" chance="0.021900000050663948" /> <!-- Top-Grade Life Stone - Level 61 -->
 				</group>
 			</drop>
 			<spoil>
@@ -3974,11 +3974,11 @@
 				<group chance="70">
 					<item id="57" min="3753" max="7629" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="29.335800170898438">
-					<item id="8728" min="1" max="1" chance="15.9236" /> <!-- Life Stone - Level 61 -->
-					<item id="8738" min="1" max="1" chance="3.9809" /> <!-- Mid-Grade Life Stone - Level 61 -->
-					<item id="8748" min="1" max="1" chance="0.3981" /> <!-- High-Grade Life Stone - Level 61 -->
-					<item id="8758" min="1" max="1" chance="0.0796" /> <!-- Top-Grade Life Stone - Level 61 -->
+				<group chance="5.979300022125244">
+					<item id="8728" min="1" max="1" chance="78.125" /> <!-- Life Stone - Level 61 -->
+					<item id="8738" min="1" max="1" chance="19.531299591064453" /> <!-- Mid-Grade Life Stone - Level 61 -->
+					<item id="8748" min="1" max="1" chance="1.9531999826431274" /> <!-- High-Grade Life Stone - Level 61 -->
+					<item id="8758" min="1" max="1" chance="0.390500009059906" /> <!-- Top-Grade Life Stone - Level 61 -->
 				</group>
 			</drop>
 			<spoil>
@@ -4046,11 +4046,11 @@
 				<group chance="70">
 					<item id="57" min="4180" max="8463" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="31.255800247192383">
-					<item id="8729" min="1" max="1" chance="13.2802" /> <!-- Life Stone - Level 64 -->
-					<item id="8739" min="1" max="1" chance="3.3201" /> <!-- Mid-Grade Life Stone - Level 64 -->
-					<item id="8749" min="1" max="1" chance="0.332" /> <!-- High-Grade Life Stone - Level 64 -->
-					<item id="8759" min="1" max="1" chance="0.0664" /> <!-- Top-Grade Life Stone - Level 64 -->
+				<group chance="5.3130998611450195">
+					<item id="8729" min="1" max="1" chance="78.12480163574219" /> <!-- Life Stone - Level 64 -->
+					<item id="8739" min="1" max="1" chance="19.5314998626709" /> <!-- Mid-Grade Life Stone - Level 64 -->
+					<item id="8749" min="1" max="1" chance="1.9530999660491943" /> <!-- High-Grade Life Stone - Level 64 -->
+					<item id="8759" min="1" max="1" chance="0.3905999958515167" /> <!-- Top-Grade Life Stone - Level 64 -->
 				</group>
 			</drop>
 			<spoil>
@@ -5408,18 +5408,18 @@
 					<item id="7899" min="1" max="1" chance="0.1045" /> <!-- Destroyer Hammer -->
 					<item id="8346" min="1" max="1" chance="24.8449" /> <!-- Hammer Piece of Destroyer -->
 				</group>
-				<group chance="27.499500274658203">
-					<item id="1867" min="1" max="1" chance="29.6631" /> <!-- Animal Skin -->
-					<item id="1872" min="1" max="1" chance="29.6631" /> <!-- Animal Bone -->
-					<item id="1882" min="1" max="1" chance="4.9439" /> <!-- Leather -->
-					<item id="1894" min="1" max="1" chance="0.7806" /> <!-- Crafted Leather -->
-					<item id="4042" min="1" max="1" chance="0.3708" /> <!-- Enria -->
-					<item id="5450" min="1" max="1" chance="0.0082" /> <!-- Recipe: Dragon Grinder(60%) -->
-					<item id="8730" min="1" max="1" chance="0.2472" /> <!-- Life Stone - Level 67 -->
-					<item id="8740" min="1" max="1" chance="0.0618" /> <!-- Mid-Grade Life Stone - Level 67 -->
-					<item id="8750" min="1" max="1" chance="0.0062" /> <!-- High-Grade Life Stone - Level 67 -->
+				<group chance="26.819700241088867">
+					<item id="1867" min="1" max="1" chance="30.414899826049805" /> <!-- Animal Skin -->
+					<item id="1872" min="1" max="1" chance="30.414899826049805" /> <!-- Animal Bone -->
+					<item id="1882" min="1" max="1" chance="5.069200038909912" /> <!-- Leather -->
+					<item id="1894" min="1" max="1" chance="0.8004000186920166" /> <!-- Crafted Leather -->
+					<item id="4042" min="1" max="1" chance="0.38019999861717224" /> <!-- Enria -->
+					<item id="5450" min="1" max="1" chance="0.00839999970048666" /> <!-- Recipe: Dragon Grinder(60%) -->
+					<item id="8730" min="1" max="1" chance="0.2535000145435333" /> <!-- Life Stone - Level 67 -->
+					<item id="8740" min="1" max="1" chance="0.06340000033378601" /> <!-- Mid-Grade Life Stone - Level 67 -->
+					<item id="8750" min="1" max="1" chance="0.006399999838322401" /> <!-- High-Grade Life Stone - Level 67 -->
 					<item id="8760" min="1" max="1" chance="0.0012" /> <!-- Top-Grade Life Stone - Level 67 -->
-					<item id="1343" min="10" max="30" chance="31.782" /> <!-- Silver Arrow -->
+					<item id="1343" min="10" max="30" chance="32.587501525878906" /> <!-- Silver Arrow -->
 				</group>
 			</drop>
 			<spoil>
@@ -5909,11 +5909,11 @@
 				<group chance="70">
 					<item id="57" min="5248" max="10676" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="49.122798919677734">
-					<item id="8730" min="1" max="1" chance="8.8652" /> <!-- Life Stone - Level 67 -->
-					<item id="8740" min="1" max="1" chance="2.2163" /> <!-- Mid-Grade Life Stone - Level 67 -->
-					<item id="8750" min="1" max="1" chance="0.2216" /> <!-- High-Grade Life Stone - Level 67 -->
-					<item id="8760" min="1" max="1" chance="0.0444" /> <!-- Top-Grade Life Stone - Level 67 -->
+				<group chance="5.57420015335083">
+					<item id="8730" min="1" max="1" chance="78.12470245361328" /> <!-- Life Stone - Level 67 -->
+					<item id="8740" min="1" max="1" chance="19.531200408935547" /> <!-- Mid-Grade Life Stone - Level 67 -->
+					<item id="8750" min="1" max="1" chance="1.9529000520706177" /> <!-- High-Grade Life Stone - Level 67 -->
+					<item id="8760" min="1" max="1" chance="0.3912999927997589" /> <!-- Top-Grade Life Stone - Level 67 -->
 				</group>
 			</drop>
 			<spoil>
@@ -5982,11 +5982,11 @@
 				<group chance="70">
 					<item id="57" min="5746" max="11699" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="28.95949935913086">
-					<item id="8731" min="1" max="1" chance="13.7363" /> <!-- Life Stone - Level 70 -->
-					<item id="8741" min="1" max="1" chance="3.4341" /> <!-- Mid-Grade Life Stone - Level 70 -->
-					<item id="8751" min="1" max="1" chance="0.3434" /> <!-- High-Grade Life Stone - Level 70 -->
-					<item id="8761" min="1" max="1" chance="0.0686" /> <!-- Top-Grade Life Stone - Level 70 -->
+				<group chance="5.091800212860107">
+					<item id="8731" min="1" max="1" chance="78.12529754638672" /> <!-- Life Stone - Level 70 -->
+					<item id="8741" min="1" max="1" chance="19.5314998626709" /> <!-- Mid-Grade Life Stone - Level 70 -->
+					<item id="8751" min="1" max="1" chance="1.9530999660491943" /> <!-- High-Grade Life Stone - Level 70 -->
+					<item id="8761" min="1" max="1" chance="0.3901999890804291" /> <!-- Top-Grade Life Stone - Level 70 -->
 				</group>
 			</drop>
 			<spoil>
@@ -7298,15 +7298,15 @@
 					<item id="6328" min="1" max="1" chance="0.2848" /> <!-- Sealed Majestic Ring -->
 					<item id="6346" min="1" max="1" chance="46.3098" /> <!-- Sealed Majestic Ring Gemstone -->
 				</group>
-				<group chance="20.67460060119629">
-					<item id="1866" min="1" max="1" chance="35.2239" /> <!-- Suede -->
-					<item id="1871" min="1" max="1" chance="52.8359" /> <!-- Charcoal -->
-					<item id="5220" min="1" max="1" chance="2.1134" /> <!-- Metal Hardener -->
-					<item id="1885" min="1" max="1" chance="4.403" /> <!-- High-Grade Suede -->
-					<item id="4041" min="1" max="1" chance="0.4594" /> <!-- Mold Hardener -->
-					<item id="8732" min="1" max="1" chance="0.4403" /> <!-- Life Stone - Level 76 -->
-					<item id="8742" min="1" max="1" chance="0.1101" /> <!-- Mid-Grade Life Stone - Level 76 -->
-					<item id="8752" min="1" max="1" chance="0.011" /> <!-- High-Grade Life Stone - Level 76 -->
+				<group chance="19.764299392700195">
+					<item id="1866" min="1" max="1" chance="36.84619903564453" /> <!-- Suede -->
+					<item id="1871" min="1" max="1" chance="55.26940155029297" /> <!-- Charcoal -->
+					<item id="5220" min="1" max="1" chance="2.210700035095215" /> <!-- Metal Hardener -->
+					<item id="1885" min="1" max="1" chance="4.605800151824951" /> <!-- High-Grade Suede -->
+					<item id="4041" min="1" max="1" chance="0.4805999994277954" /> <!-- Mold Hardener -->
+					<item id="8732" min="1" max="1" chance="0.46059998869895935" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.1151999980211258" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.011500000022351742" /> <!-- High-Grade Life Stone - Level 76 -->
 				</group>
 			</drop>
 			<spoil>
@@ -7813,10 +7813,10 @@
 				<group chance="70">
 					<item id="57" min="7008" max="14306" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="34.30720138549805">
-					<item id="8732" min="1" max="1" chance="15.9363" /> <!-- Life Stone - Level 76 -->
-					<item id="8742" min="1" max="1" chance="3.9841" /> <!-- Mid-Grade Life Stone - Level 76 -->
-					<item id="8752" min="1" max="1" chance="0.3983" /> <!-- High-Grade Life Stone - Level 76 -->
+				<group chance="6.970799922943115">
+					<item id="8732" min="1" max="1" chance="78.43170166015625" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="19.607999801635742" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="1.9602999687194824" /> <!-- High-Grade Life Stone - Level 76 -->
 				</group>
 			</drop>
 			<spoil>
@@ -7884,10 +7884,10 @@
 				<group chance="70">
 					<item id="57" min="7577" max="15464" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="37.078800201416016">
-					<item id="8732" min="1" max="1" chance="15.9363" /> <!-- Life Stone - Level 76 -->
-					<item id="8742" min="1" max="1" chance="3.9841" /> <!-- Mid-Grade Life Stone - Level 76 -->
-					<item id="8752" min="1" max="1" chance="0.3983" /> <!-- High-Grade Life Stone - Level 76 -->
+				<group chance="7.533899784088135">
+					<item id="8732" min="1" max="1" chance="78.43170166015625" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="19.607999801635742" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="1.9602999687194824" /> <!-- High-Grade Life Stone - Level 76 -->
 				</group>
 			</drop>
 			<spoil>
@@ -8280,16 +8280,16 @@
 					<item id="12228" min="1" max="1" chance="7.2233" /> <!-- Common Item - Sealed Dark Crystal Leggings -->
 					<item id="5482" min="1" max="1" chance="40.9951" /> <!-- Sealed Dark Crystal Leggings Design -->
 				</group>
-				<group chance="25.2677001953125">
-					<item id="1895" min="1" max="1" chance="16.8056" /> <!-- Metallic Fiber -->
-					<item id="4040" min="1" max="1" chance="1.1764" /> <!-- Mold Lubricant -->
-					<item id="4042" min="1" max="1" chance="0.9803" /> <!-- Enria -->
-					<item id="4043" min="1" max="1" chance="1.9606" /> <!-- Asofe -->
-					<item id="5282" min="1" max="1" chance="0.0261" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
-					<item id="8732" min="1" max="1" chance="0.4902" /> <!-- Life Stone - Level 76 -->
-					<item id="8742" min="1" max="1" chance="0.1225" /> <!-- Mid-Grade Life Stone - Level 76 -->
-					<item id="8752" min="1" max="1" chance="0.0123" /> <!-- High-Grade Life Stone - Level 76 -->
-					<item id="1344" min="10" max="30" chance="73.5244" /> <!-- Mithril Arrow -->
+				<group chance="24.029199600219727">
+					<item id="1895" min="1" max="1" chance="17.67180061340332" /> <!-- Metallic Fiber -->
+					<item id="4040" min="1" max="1" chance="1.2369999885559082" /> <!-- Mold Lubricant -->
+					<item id="4042" min="1" max="1" chance="1.0307999849319458" /> <!-- Enria -->
+					<item id="4043" min="1" max="1" chance="2.0617001056671143" /> <!-- Asofe -->
+					<item id="5282" min="1" max="1" chance="0.027400000020861626" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
+					<item id="8732" min="1" max="1" chance="0.515500009059906" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.12880000472068787" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.012900000438094139" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="10" max="30" chance="77.31400299072266" /> <!-- Mithril Arrow -->
 				</group>
 			</drop>
 			<spoil>

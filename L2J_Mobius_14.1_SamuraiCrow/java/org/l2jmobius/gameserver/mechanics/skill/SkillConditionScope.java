@@ -21,6 +21,9 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
+ * Defines the spatial scope for skill conditions.<br>
+ * It determines which entities are affected by a specific condition check.<br>
+ * This helps in filtering targets based on their proximity or relationship to the caster.
  * @author NosBit
  */
 public enum SkillConditionScope
@@ -38,16 +41,33 @@ public enum SkillConditionScope
 	
 	private final String _xmlNodeName;
 	
+	/**
+	 * Creates a new {@code SkillConditionScope} instance.<br>
+	 * This constructor maps the scope to a specific XML node name.
+	 * @param xmlNodeName The name of the XML node associated with this scope.
+	 */
 	SkillConditionScope(String xmlNodeName)
 	{
 		_xmlNodeName = xmlNodeName;
 	}
 	
+	/**
+	 * Returns the name of the XML node associated with this scope.<br>
+	 * This value is used to identify the correct configuration in the data files.
+	 * @return The {@code String} representing the XML node name.
+	 */
 	public String getXmlNodeName()
 	{
 		return _xmlNodeName;
 	}
 	
+	/**
+	 * Finds a {@code SkillConditionScope} based on its XML node name.<br>
+	 * This method looks up the provided string in the internal mapping.<br>
+	 * It returns {@code null} if no matching node name is found.
+	 * @param xmlNodeName The name of the XML node to search for.
+	 * @return The corresponding {@code SkillConditionScope} or {@code null}.
+	 */
 	public static SkillConditionScope findByXmlNodeName(String xmlNodeName)
 	{
 		return XML_NODE_NAME_TO_SKILL_CONDITION_SCOPE.get(xmlNodeName);

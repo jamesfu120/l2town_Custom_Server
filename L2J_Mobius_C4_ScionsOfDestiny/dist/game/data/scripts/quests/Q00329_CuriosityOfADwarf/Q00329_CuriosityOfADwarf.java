@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Curiosity Of A Dwarf (329)
+ */
 public class Q00329_CuriosityOfADwarf extends Quest
 {
 	// Items
@@ -51,11 +54,11 @@ public class Q00329_CuriosityOfADwarf extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30437-03.htm"))
+		if (event.equals("30437-03.htm") && st.isCreated() && (player.getLevel() >= 33))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30437-06.htm"))
+		else if (event.equals("30437-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

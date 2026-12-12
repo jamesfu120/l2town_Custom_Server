@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.MonumentOfHeroes;
 
@@ -31,8 +35,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * Monument of Heroes AI.
- * @author St3eT
+ * Handles the artificial intelligence for the {@code MonumentOfHeroes} NPC.<br>
+ * This class manages the behavior and logic associated with this specific monument script.
+ * @author St3eT, Mobius
  */
 public class MonumentOfHeroes extends Script
 {
@@ -68,6 +73,10 @@ public class MonumentOfHeroes extends Script
 		30405, // Infinity Dual Blunt Weapon (Dual Blunt Weapon)
 	};
 	
+	/**
+	 * Private constructor for the {@code MonumentOfHeroes} class.<br>
+	 * It initializes the NPC IDs if olympiads are enabled in the configuration.
+	 */
 	private MonumentOfHeroes()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -78,6 +87,14 @@ public class MonumentOfHeroes extends Script
 		}
 	}
 	
+	/**
+	 * Handles various events for the Monument of Heroes script.<br>
+	 * It processes rewards, hero lists, and item distribution based on player status.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the monument.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -188,11 +205,12 @@ public class MonumentOfHeroes extends Script
 			}
 			case "heroCertification":
 			{
-				if (Hero.getInstance().isUnclaimedHero(player.getObjectId()))
+				final int objectId = player.getObjectId();
+				if (Hero.getInstance().isUnclaimedHero(objectId))
 				{
 					htmltext = "MonumentOfHeroes-heroCertification.html";
 				}
-				else if (Hero.getInstance().isHero(player.getObjectId()))
+				else if (Hero.getInstance().isHero(objectId))
 				{
 					htmltext = "MonumentOfHeroes-heroCertificationAlready.html";
 				}
@@ -247,7 +265,10 @@ public class MonumentOfHeroes extends Script
 			case "give_30405": // Infinity Dual Blunt Weapon (Dual Blunt Weapon)
 			{
 				final int weaponId = Integer.parseInt(event.replace("give_", ""));
-				giveItems(player, weaponId, 1);
+				if (Hero.getInstance().isHero(player.getObjectId()) && !hasAtLeastOneQuestItem(player, WEAPONS))
+				{
+					giveItems(player, weaponId, 1);
+				}
 				break;
 			}
 		}
@@ -255,12 +276,26 @@ public class MonumentOfHeroes extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML page to show when a player talks to an NPC for the first time.<br>
+	 * It checks if the {@code Player} has the noble status.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string containing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return player.getNobleLevel() > 0 ? "MonumentOfHeroes-noblesse.html" : "MonumentOfHeroes-noNoblesse.html";
 	}
 	
+	/**
+	 * Retrieves the current rank of a player in their class leader board.<br>
+	 * This method checks the top 3 positions for the player's specific class.<br>
+	 * It returns -1 if the player is not ranked or if an error occurs.
+	 * @param player The {@code Player} object to check.
+	 * @return The rank as an integer from 1 to 3, or -1 if no rank is found.
+	 */
 	private int getOlympiadRank(Player player)
 	{
 		final List<String> names = Olympiad.getInstance().getClassLeaderBoard(player.getPlayerClass().getId());
@@ -282,6 +317,11 @@ public class MonumentOfHeroes extends Script
 		return -1;
 	}
 	
+	/**
+	 * This is the entry point for the {@code MonumentOfHeroes} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MonumentOfHeroes();

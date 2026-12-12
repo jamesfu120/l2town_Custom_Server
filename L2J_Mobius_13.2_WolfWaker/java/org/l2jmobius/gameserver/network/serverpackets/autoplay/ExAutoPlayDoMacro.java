@@ -26,12 +26,18 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to execute a specific macro during autoplay.<br>
+ * It handles the communication required for the {@code ExAutoPlayDoMacro} action.
  * @author Mobius
  */
 public class ExAutoPlayDoMacro extends ServerPacket
 {
 	public static final ExAutoPlayDoMacro STATIC_PACKET = new ExAutoPlayDoMacro();
 	
+	/**
+	 * Creates a new instance of the {@code ExAutoPlayDoMacro} packet.<br>
+	 * This constructor is used to initialize the packet for sending to the client.
+	 */
 	public ExAutoPlayDoMacro()
 	{
 	}

@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Doomcryer (78)
  * @author QuangNguyen
  */
 public class Q00078_SagaOfTheDoomcryer extends Quest

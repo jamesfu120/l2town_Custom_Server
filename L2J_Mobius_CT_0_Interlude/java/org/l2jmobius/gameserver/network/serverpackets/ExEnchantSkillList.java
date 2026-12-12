@@ -27,6 +27,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends a list of available enchantment skills to the client.<br>
+ * It is used to populate the user interface with valid {@code Skill} options for enchanting.
+ */
 public class ExEnchantSkillList extends ServerPacket
 {
 	private final List<Skill> _skills;
@@ -47,11 +51,23 @@ public class ExEnchantSkillList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Adds a new skill to the list.<br>
+	 * This method creates a {@code Skill} object with the provided values.
+	 * @param id The unique identifier for the skill.
+	 * @param level The current level of the skill.
+	 * @param sp The skill points required.
+	 * @param exp The experience points required.
+	 */
 	public void addSkill(int id, int level, int sp, int exp)
 	{
 		_skills.add(new Skill(id, level, sp, exp));
 	}
 	
+	/**
+	 * Initializes a new instance of the {@code ExEnchantSkillList} class.<br>
+	 * This constructor creates an empty list to store skills.
+	 */
 	public ExEnchantSkillList()
 	{
 		_skills = new ArrayList<>();

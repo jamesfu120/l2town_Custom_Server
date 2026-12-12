@@ -282,8 +282,6 @@
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
 		<affectScope>RANGE</affectScope>
-		<attributeType>DARK</attributeType>
-		<attributeValue>20</attributeValue>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>400</castRange>
 		<effectPoint>
@@ -309,13 +307,14 @@
 			<value level="6">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">72</value>
-			<value level="2">73</value>
-			<value level="3">74</value>
-			<value level="4">74</value>
-			<value level="5">75</value>
-			<value level="6">75</value>
+			<value level="1">58</value>
+			<value level="2">58</value>
+			<value level="3">59</value>
+			<value level="4">59</value>
+			<value level="5">60</value>
+			<value level="6">60</value>
 		</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>POISON</trait>
@@ -678,13 +677,14 @@
 			<value level="6">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">72</value>
-			<value level="2">73</value>
-			<value level="3">74</value>
-			<value level="4">74</value>
-			<value level="5">75</value>
-			<value level="6">75</value>
+			<value level="1">58</value>
+			<value level="2">58</value>
+			<value level="3">59</value>
+			<value level="4">59</value>
+			<value level="5">60</value>
+			<value level="6">60</value>
 		</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>POISON</trait>
@@ -900,7 +900,8 @@
 		<itemConsumeId>1461</itemConsumeId> <!-- Crystal (A-Grade) -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>145</mpConsume>
+		<mpConsume>116</mpConsume>
+		<mpInitialConsume>29</mpInitialConsume>
 		<reuseDelay>45000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -953,7 +954,7 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>66</mpConsume>
+		<mpConsume>60</mpConsume>
 		<reuseDelay>240000</reuseDelay>
 		<effects>
 			<effect name="DispelByCategory">
@@ -988,7 +989,7 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>66</mpConsume>
+		<mpConsume>60</mpConsume>
 		<reuseDelay>240000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDefence">
@@ -1079,7 +1080,7 @@
 		<hitTime>1500</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>41</mpConsume>
+		<mpConsume>37</mpConsume>
 		<reuseDelay>150000</reuseDelay>
 		<effects>
 			<effect name="PhysicalSkillPower">
@@ -1136,6 +1137,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 			<condition name="OpEnergyMax">
@@ -1421,7 +1423,12 @@
 			<value level="3">71</value>
 			<value level="4">76</value>
 		</magicLevel>
-		<mpConsume>38</mpConsume>
+		<mpConsume>
+			<value level="1">0</value>
+			<value level="2">38</value>
+			<value level="3">38</value>
+			<value level="4">38</value>
+		</mpConsume>
 		<removedOnAnyActionExceptMove>true</removedOnAnyActionExceptMove>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>180000</reuseDelay>
@@ -3646,7 +3653,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3669,7 +3677,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3692,7 +3701,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -4953,8 +4963,10 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 					<item>POLE</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -5134,7 +5146,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>248</mpConsume>
+		<mpConsume>165</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>12000</reuseDelay>
 		<trait>DERANGEMENT</trait>
@@ -5142,6 +5154,8 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>BOW</item>
+					<item>CROSSBOW</item>
+					<item>TWOHANDCROSSBOW</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -5222,6 +5236,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -5433,7 +5448,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>55</mpConsume>
+		<mpConsume>79</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<trait>DISARM</trait>
 		<conditions>

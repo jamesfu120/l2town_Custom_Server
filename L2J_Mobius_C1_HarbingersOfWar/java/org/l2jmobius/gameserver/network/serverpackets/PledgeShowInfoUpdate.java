@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the information displayed for a {@code Clan} pledge.<br>
+ * It is sent to clients to synchronize changes in the pledge's visual state.
  * @author Mobius
  */
 public class PledgeShowInfoUpdate extends ServerPacket
 {
 	private final Clan _clan;
 	
+	/**
+	 * Updates the pledge show information for a specific clan.<br>
+	 * This packet is sent to clients to refresh the displayed data.
+	 * @param clan The {@code Clan} object containing the updated information.
+	 */
 	public PledgeShowInfoUpdate(Clan clan)
 	{
 		_clan = clan;

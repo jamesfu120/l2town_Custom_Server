@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
- * Enum representing the possible results of a multi-enchant operation.
+ * This enum represents the various possible outcomes of a {@code multi-enchant} operation.<br>
+ * It is used to communicate the success or failure status back to the client.
  * @author Mobius
  */
 public enum MultiEnchantResult

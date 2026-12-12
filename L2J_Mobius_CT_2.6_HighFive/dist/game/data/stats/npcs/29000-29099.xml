@@ -4,8 +4,8 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<minions name="Privates">
-				<npc id="29003" count="6" respawnTime="10" weightPoint="1" />
-				<npc id="29005" count="8" respawnTime="360" weightPoint="1" />
+				<npc id="29003" count="3" respawnTime="10" weightPoint="1" />
+				<npc id="29005" count="4" respawnTime="360" weightPoint="1" />
 			</minions>
 		</parameters>
 		<race>BUG</race>
@@ -739,9 +739,6 @@
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="80" />
-			<minions name="Privates">
-				<npc id="29016" count="4" respawnTime="360" weightPoint="1" />
-			</minions>
 		</parameters>
 		<race>FAIRY</race>
 		<sex>FEMALE</sex>
@@ -777,7 +774,7 @@
 		</skillList>
 		<corpseTime>300</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
-		<ai type="BALANCED" aggroRange="1000" clanHelpRange="3500" isAggressive="false">
+		<ai type="BALANCED" aggroRange="1000" clanHelpRange="3500" isAggressive="true">
 			<clanList>
 				<clan>ORFEN</clan>
 			</clanList>
@@ -1232,6 +1229,12 @@
 				<group chance="100">
 					<item id="6656" min="1" max="1" chance="100" /> <!-- Earring of Antharas -->
 				</group>
+				<group chance="50">
+					<item id="13893" min="1" max="2" chance="100" /> <!-- Sealed Holy Spirit's Cloak -->
+				</group>
+				<group chance="50">
+					<item id="8620" min="10" max="30" chance="100" /> <!-- Ancient Book: Divine Inspiration (Manuscript) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1310,6 +1313,9 @@
 				</group>
 				<group chance="100">
 					<item id="6658" min="1" max="1" chance="100" /> <!-- Ring of Baium -->
+				</group>
+				<group chance="100">
+					<item id="8620" min="5" max="15" chance="100" /> <!-- Ancient Book: Divine Inspiration (Manuscript) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -1795,31 +1801,30 @@
 					<item id="15558" min="1" max="1" chance="9.09" /> <!-- Periel Sword -->
 					<item id="15559" min="1" max="1" chance="9.09" /> <!-- Skull Edge -->
 				</group>
-				<group chance="50">
-					<item id="15544" min="1" max="1" chance="9.09" /> <!-- Eternal Core Sword -->
-					<item id="15545" min="1" max="1" chance="9.09" /> <!-- Mamba Edge -->
-					<item id="15546" min="1" max="1" chance="9.09" /> <!-- Eversor Mace -->
-					<item id="15547" min="1" max="1" chance="9.09" /> <!-- Contristo Hammer -->
-					<item id="15548" min="1" max="1" chance="9.09" /> <!-- Lava Saw -->
-					<item id="15549" min="1" max="1" chance="9.09" /> <!-- Jade Claw -->
-					<item id="15550" min="1" max="1" chance="9.09" /> <!-- Demitelum -->
-					<item id="15551" min="1" max="1" chance="9.09" /> <!-- Sacredium -->
-					<item id="15552" min="1" max="1" chance="9.09" /> <!-- Cyclic Cane -->
-					<item id="15553" min="1" max="1" chance="9.09" /> <!-- Archangel Sword -->
-					<item id="15554" min="1" max="1" chance="9.09" /> <!-- Recurve Thorne Bow -->
+				<group chance="49.994998931884766">
+					<item id="15544" min="1" max="1" chance="9.090900421142578" /> <!-- Eternal Core Sword -->
+					<item id="15545" min="1" max="1" chance="9.090900421142578" /> <!-- Mamba Edge -->
+					<item id="15546" min="1" max="1" chance="9.090900421142578" /> <!-- Eversor Mace -->
+					<item id="15547" min="1" max="1" chance="9.090900421142578" /> <!-- Contristo Hammer -->
+					<item id="15548" min="1" max="1" chance="9.090900421142578" /> <!-- Lava Saw -->
+					<item id="15549" min="1" max="1" chance="9.090900421142578" /> <!-- Jade Claw -->
+					<item id="15550" min="1" max="1" chance="9.090900421142578" /> <!-- Demitelum -->
+					<item id="15551" min="1" max="1" chance="9.090900421142578" /> <!-- Sacredium -->
+					<item id="15552" min="1" max="1" chance="9.090900421142578" /> <!-- Cyclic Cane -->
+					<item id="15553" min="1" max="1" chance="9.090900421142578" /> <!-- Archangel Sword -->
+					<item id="15554" min="1" max="1" chance="9.090900421142578" /> <!-- Recurve Thorne Bow -->
 				</group>
-				<group chance="100">
-					<item id="15743" min="1" max="1" chance="9.1" /> <!-- Sealed Vorpal Helmet -->
-					<item id="15744" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Leather Helmet -->
-					<item id="15745" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Circlet -->
-					<item id="15752" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Gauntlet -->
-					<item id="15753" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Leather Gloves -->
-					<item id="15754" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Gloves -->
-					<item id="15755" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Boots -->
-					<item id="15756" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Leather Boots -->
-					<item id="15757" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Shoes -->
-					<item id="15758" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Shield -->
-					<item id="15759" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Sigil -->
+				<group chance="90.9000015258789">
+					<item id="15744" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Leather Helmet -->
+					<item id="15745" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Circlet -->
+					<item id="15752" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Gauntlet -->
+					<item id="15753" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Leather Gloves -->
+					<item id="15754" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Gloves -->
+					<item id="15755" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Boots -->
+					<item id="15756" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Leather Boots -->
+					<item id="15757" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Shoes -->
+					<item id="15758" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Shield -->
+					<item id="15759" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Sigil -->
 				</group>
 				<group chance="100">
 					<item id="15746" min="1" max="1" chance="16.66" /> <!-- Sealed Vorpal Breastplate -->
@@ -1862,6 +1867,15 @@
 					<item id="10549" min="1" max="1" chance="33" /> <!-- Forgotten Scroll - Protection of Rune -->
 					<item id="10550" min="1" max="1" chance="33" /> <!-- Forgotten Scroll - Protection of Elemental -->
 					<item id="10551" min="1" max="1" chance="34" /> <!-- Forgotten Scroll - Protection of Alignment -->
+				</group>
+				<group chance="50">
+					<item id="13893" min="1" max="2" chance="100" /> <!-- Sealed Holy Spirit's Cloak -->
+				</group>
+				<group chance="50">
+					<item id="8620" min="10" max="30" chance="100" /> <!-- Ancient Book: Divine Inspiration (Manuscript) -->
+				</group>
+				<group chance="9.100000381469727">
+					<item id="15743" min="1" max="1" chance="100" /> <!-- Sealed Vorpal Helmet -->
 				</group>
 			</drop>
 		</dropLists>
@@ -2833,7 +2847,7 @@
 				<group chance="10">
 					<item id="21893" min="1" max="1" chance="100" /> <!-- Halisha's Helmet -->
 				</group>
-				<group chance="10">
+				<group chance="2.693000078201294">
 					<item id="21715" min="1" max="1" chance="100" /> <!-- Sealed Cloak of Frintezza -->
 				</group>
 				<group chance="40">
@@ -4064,6 +4078,12 @@
 					<item id="10550" min="1" max="1" chance="33" /> <!-- Forgotten Scroll - Protection of Elemental -->
 					<item id="10551" min="1" max="1" chance="34" /> <!-- Forgotten Scroll - Protection of Alignment -->
 				</group>
+				<group chance="50">
+					<item id="13893" min="1" max="2" chance="100" /> <!-- Sealed Holy Spirit's Cloak -->
+				</group>
+				<group chance="50">
+					<item id="8620" min="10" max="30" chance="100" /> <!-- Ancient Book: Divine Inspiration (Manuscript) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4284,6 +4304,12 @@
 					<item id="10550" min="1" max="1" chance="33" /> <!-- Forgotten Scroll - Protection of Elemental -->
 					<item id="10551" min="1" max="1" chance="34" /> <!-- Forgotten Scroll - Protection of Alignment -->
 				</group>
+				<group chance="50">
+					<item id="13893" min="1" max="2" chance="100" /> <!-- Sealed Holy Spirit's Cloak -->
+				</group>
+				<group chance="50">
+					<item id="8620" min="10" max="30" chance="100" /> <!-- Ancient Book: Divine Inspiration (Manuscript) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4364,18 +4390,17 @@
 					<item id="15553" min="1" max="1" chance="9.09" /> <!-- Archangel Sword -->
 					<item id="15554" min="1" max="1" chance="9.09" /> <!-- Recurve Thorne Bow -->
 				</group>
-				<group chance="100">
-					<item id="15743" min="1" max="1" chance="9.1" /> <!-- Sealed Vorpal Helmet -->
-					<item id="15744" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Leather Helmet -->
-					<item id="15745" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Circlet -->
-					<item id="15752" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Gauntlet -->
-					<item id="15753" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Leather Gloves -->
-					<item id="15754" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Gloves -->
-					<item id="15755" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Boots -->
-					<item id="15756" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Leather Boots -->
-					<item id="15757" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Shoes -->
-					<item id="15758" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Shield -->
-					<item id="15759" min="1" max="1" chance="9.09" /> <!-- Sealed Vorpal Sigil -->
+				<group chance="90.9000015258789">
+					<item id="15744" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Leather Helmet -->
+					<item id="15745" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Circlet -->
+					<item id="15752" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Gauntlet -->
+					<item id="15753" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Leather Gloves -->
+					<item id="15754" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Gloves -->
+					<item id="15755" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Boots -->
+					<item id="15756" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Leather Boots -->
+					<item id="15757" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Shoes -->
+					<item id="15758" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Shield -->
+					<item id="15759" min="1" max="1" chance="10" /> <!-- Sealed Vorpal Sigil -->
 				</group>
 				<group chance="100">
 					<item id="15746" min="1" max="1" chance="16.7" /> <!-- Sealed Vorpal Breastplate -->
@@ -4418,6 +4443,15 @@
 					<item id="10549" min="1" max="1" chance="33" /> <!-- Forgotten Scroll - Protection of Rune -->
 					<item id="10550" min="1" max="1" chance="33" /> <!-- Forgotten Scroll - Protection of Elemental -->
 					<item id="10551" min="1" max="1" chance="34" /> <!-- Forgotten Scroll - Protection of Alignment -->
+				</group>
+				<group chance="50">
+					<item id="13893" min="1" max="2" chance="100" /> <!-- Sealed Holy Spirit's Cloak -->
+				</group>
+				<group chance="50">
+					<item id="8620" min="10" max="30" chance="100" /> <!-- Ancient Book: Divine Inspiration (Manuscript) -->
+				</group>
+				<group chance="9.100000381469727">
+					<item id="15743" min="1" max="1" chance="100" /> <!-- Sealed Vorpal Helmet -->
 				</group>
 			</drop>
 		</dropLists>

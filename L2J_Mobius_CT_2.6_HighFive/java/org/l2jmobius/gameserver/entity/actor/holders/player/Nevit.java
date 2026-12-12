@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExNevitAdventPointInfoPack
 import org.l2jmobius.gameserver.network.serverpackets.ExNevitAdventTimeChange;
 
 /**
- * Nevit's Blessing handler.
+ * This class handles the logic for {@code Nevit}'s Blessing.<br>
+ * It manages the progression and effects associated with this specific blessing type.
  * @author Janiko
  */
 public class Nevit
@@ -49,6 +50,11 @@ public class Nevit
 	private ScheduledFuture<?> _adventTask;
 	private ScheduledFuture<?> _nevitEffectTask;
 	
+	/**
+	 * Creates a new {@code Nevit} instance for a specific player.<br>
+	 * This constructor initializes the player reference and sets up login/logout listeners if enabled.
+	 * @param player The {@code Player} object associated with this blessing.
+	 */
 	public Nevit(Player player)
 	{
 		_player = player;
@@ -59,6 +65,12 @@ public class Nevit
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method resets hunting time if necessary and sends initial blessing packets.<br>
+	 * It also triggers visual effects and displays system messages based on current progress.
+	 * @param event The {@code OnPlayerLogin} event containing login data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	private void onPlayerLogin(OnPlayerLogin event)
 	{
@@ -69,7 +81,8 @@ public class Nevit
 		cal.set(Calendar.MILLISECOND, 0);
 		
 		// Reset Nevit's Blessing
-		if ((_player.getLastAccess() < (cal.getTimeInMillis() / 1000)) && (System.currentTimeMillis() > cal.getTimeInMillis()))
+		final long timeInMillis = cal.getTimeInMillis();
+		if ((_player.getLastAccess() < (timeInMillis / 1000)) && (System.currentTimeMillis() > timeInMillis))
 		{
 			_player.getVariables().set("hunting_time", 0);
 		}
@@ -95,6 +108,12 @@ public class Nevit
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player logs out.<br>
+	 * This method stops all active tasks related to Nevit's blessing.<br>
+	 * It ensures that effects and timers are properly cleaned up.
+	 * @param event The {@code OnPlayerLogout} event containing logout details.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	private void onPlayerLogout(OnPlayerLogout event)
 	{
@@ -102,6 +121,12 @@ public class Nevit
 		stopAdventTask(false);
 	}
 	
+	/**
+	 * Adds a specific amount of points to the current blessing.<br>
+	 * This method updates the total points and checks for special effects.<br>
+	 * It also sends relevant system messages based on the new point percentage.
+	 * @param value The number of points to add to the current total.
+	 */
 	public void addPoints(int value)
 	{
 		if (getEffectTime() > 0)
@@ -113,13 +138,14 @@ public class Nevit
 			setAdventPoints(getAdventPoints() + value);
 		}
 		
-		if (getAdventPoints() > PlayerConfig.NEVIT_MAX_POINTS)
+		final int currentAdventPoints = getAdventPoints();
+		if (currentAdventPoints > PlayerConfig.NEVIT_MAX_POINTS)
 		{
 			setAdventPoints(0);
 			startNevitEffect(PlayerConfig.NEVIT_BONUS_EFFECT_TIME);
 		}
 		
-		final int percent = calcPercent(getAdventPoints());
+		final int percent = calcPercent(currentAdventPoints);
 		switch (percent)
 		{
 			case 45:
@@ -139,19 +165,26 @@ public class Nevit
 			}
 		}
 		
-		_player.sendPacket(new ExNevitAdventPointInfoPacket(getAdventPoints()));
+		_player.sendPacket(new ExNevitAdventPointInfoPacket(currentAdventPoints));
 	}
 	
+	/**
+	 * Starts the periodic advent task for the player.<br>
+	 * This method checks if the {@code _adventTask} is null and if the current time is valid.<br>
+	 * It schedules a new {@code AdventTask} using the {@code ThreadPool}.<br>
+	 * It also sends an {@code ExNevitAdventTimeChange} packet to the player.
+	 */
 	public void startAdventTask()
 	{
 		if (_adventTask == null)
 		{
 			synchronized (this)
 			{
-				if ((_adventTask == null) && (getAdventTime() < PlayerConfig.NEVIT_ADVENT_TIME))
+				final int adventTime = getAdventTime();
+				if ((_adventTask == null) && (adventTime < PlayerConfig.NEVIT_ADVENT_TIME))
 				{
 					_adventTask = ThreadPool.schedule(new AdventTask(), 30000);
-					_player.sendPacket(new ExNevitAdventTimeChange(getAdventTime(), false));
+					_player.sendPacket(new ExNevitAdventTimeChange(adventTime, false));
 				}
 			}
 		}
@@ -181,6 +214,12 @@ public class Nevit
 		}
 	}
 	
+	/**
+	 * Stops the scheduled advent task for the player.<br>
+	 * Cancels the {@code _adventTask} if it is currently running.<br>
+	 * Optionally sends a packet to update the player's time.
+	 * @param sendPacket Set to {@code true} to notify the player of the change via a packet.
+	 */
 	public synchronized void stopAdventTask(boolean sendPacket)
 	{
 		if (_adventTask != null)
@@ -195,13 +234,20 @@ public class Nevit
 		}
 	}
 	
+	/**
+	 * Starts the Nevit blessing effect for the player.<br>
+	 * This method updates the remaining time and sends the necessary packets to the client.<br>
+	 * It also schedules a task to end the effect after the specified duration.
+	 * @param timeValue The amount of time in seconds to apply the effect.
+	 */
 	public synchronized void startNevitEffect(int timeValue)
 	{
 		int time = timeValue;
-		if (getEffectTime() > 0)
+		final int effectTime = getEffectTime();
+		if (effectTime > 0)
 		{
 			stopNevitEffectTask(false);
-			time += getEffectTime();
+			time += effectTime;
 		}
 		
 		if ((PlayerConfig.NEVIT_IGNORE_ADVENT_TIME || (getAdventTime() < PlayerConfig.NEVIT_ADVENT_TIME)) && (time > 0))
@@ -233,6 +279,12 @@ public class Nevit
 		}
 	}
 	
+	/**
+	 * Stops the scheduled Nevit effect task.<br>
+	 * This method cancels the active task and clears it from memory.<br>
+	 * It can optionally save the remaining time to the player's variables.
+	 * @param saveTime Set to {@code true} to persist the current effect time, or {@code false} to ignore saving.
+	 */
 	public synchronized void stopNevitEffectTask(boolean saveTime)
 	{
 		if (_nevitEffectTask != null)
@@ -255,16 +307,32 @@ public class Nevit
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this instance.
+	 * @return the current {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the associated player.<br>
+	 * This method calls {@code getObjectId()} on the internal {@code Player} object.
+	 * @return The unique ID of the player as an {@code int}.
+	 */
 	public int getObjectId()
 	{
 		return _player.getObjectId();
 	}
 	
+	/**
+	 * Retrieves the remaining time for the Nevit effect.<br>
+	 * It checks if {@code _nevitEffectTask} is active.<br>
+	 * If no task exists, it returns {@code 0}.<br>
+	 * Otherwise, it returns the delay in seconds as an {@code int}.
+	 * @return The remaining time of the Nevit effect in seconds.
+	 */
 	private int getEffectTime()
 	{
 		if (_nevitEffectTask == null)
@@ -275,31 +343,64 @@ public class Nevit
 		return (int) Math.max(0, _nevitEffectTask.getDelay(TimeUnit.SECONDS));
 	}
 	
+	/**
+	 * Checks if the Nevit's Blessing effect is currently active.<br>
+	 * It verifies that the {@code _nevitEffectTask} exists and has a remaining delay.
+	 * @return {@code true} if the blessing is active, {@code false} otherwise.
+	 */
 	public boolean isAdventBlessingActive()
 	{
 		return ((_nevitEffectTask != null) && (_nevitEffectTask.getDelay(TimeUnit.MILLISECONDS) > 0));
 	}
 	
+	/**
+	 * Calculates the percentage of current points relative to the maximum allowed.<br>
+	 * This method uses {@code PlayerConfig.NEVIT_MAX_POINTS} as the base value.
+	 * @param points The current number of points to calculate.
+	 * @return The calculated percentage as an {@code int}.
+	 */
 	public static int calcPercent(int points)
 	{
 		return (int) ((100.0D / PlayerConfig.NEVIT_MAX_POINTS) * points);
 	}
 	
+	/**
+	 * Updates the hunting points for the player.<br>
+	 * This method saves the provided value to the player's variables.
+	 * @param points The new number of hunting points to set.
+	 */
 	public void setAdventPoints(int points)
 	{
 		_player.getVariables().set("hunting_points", points);
 	}
 	
+	/**
+	 * Sets the hunting time for the player.<br>
+	 * This updates the {@code hunting_time} variable in the player's variables list.
+	 * @param time The new time value to set.
+	 */
 	public void setAdventTime(int time)
 	{
 		_player.getVariables().set("hunting_time", time);
 	}
 	
+	/**
+	 * Retrieves the current number of advent points for the player.<br>
+	 * This value is only returned if {@code PlayerConfig.NEVIT_ENABLED} is true.<br>
+	 * If the feature is disabled, it returns 0.
+	 * @return The amount of hunting points as an {@code int}.
+	 */
 	public int getAdventPoints()
 	{
 		return PlayerConfig.NEVIT_ENABLED ? _player.getVariables().getInt("hunting_points", 0) : 0;
 	}
 	
+	/**
+	 * Retrieves the current hunting time for the player.<br>
+	 * This value is only returned if {@code PlayerConfig.NEVIT_ENABLED} is true.<br>
+	 * If the feature is disabled, it returns {@code 0}.
+	 * @return The integer value of the hunting time or {@code 0}.
+	 */
 	public int getAdventTime()
 	{
 		return PlayerConfig.NEVIT_ENABLED ? _player.getVariables().getInt("hunting_time", 0) : 0;

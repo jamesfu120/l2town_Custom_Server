@@ -24,6 +24,7 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
@@ -37,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchEn
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadUserInfo;
 
 /**
+ * Manages the logic and state of an {@code OlympiadStadium} instance.<br>
+ * This class handles the initialization, progression, and completion of olympiad matches.
  * @author JIV
  */
 public class OlympiadStadium
@@ -49,6 +52,13 @@ public class OlympiadStadium
 	private final List<Spawn> _buffers;
 	private OlympiadGameTask _task = null;
 	
+	/**
+	 * Creates a new {@code OlympiadStadium} instance.<br>
+	 * This constructor initializes the zone and creates a new {@code Instance}.<br>
+	 * It also prepares the buffer spawns for the stadium.
+	 * @param olyzone The {@code OlympiadStadiumZone} used to create the stadium.
+	 * @param stadiumId The unique identifier for this specific stadium.
+	 */
 	protected OlympiadStadium(OlympiadStadiumZone olyzone, int stadiumId)
 	{
 		_zone = olyzone;
@@ -58,74 +68,137 @@ public class OlympiadStadium
 		_buffers.stream().map(Spawn::getLastSpawn).forEach(Npc::deleteMe);
 	}
 	
+	/**
+	 * Retrieves the {@code OlympiadStadiumZone} associated with this stadium.<br>
+	 * This method returns the internal zone object used for olympiad mechanics.
+	 * @return The {@code OlympiadStadiumZone} instance.
+	 */
 	public OlympiadStadiumZone getZone()
 	{
 		return _zone;
 	}
 	
+	/**
+	 * This method assigns a specific task to the stadium.<br>
+	 * It updates the internal {@code _task} field with the provided object.
+	 * @param task The {@code OlympiadGameTask} to be registered.
+	 */
 	public void registerTask(OlympiadGameTask task)
 	{
 		_task = task;
 	}
 	
+	/**
+	 * Retrieves the current game task for this stadium.<br>
+	 * This method returns the {@code OlympiadGameTask} object.<br>
+	 * It may return {@code null} if no task is currently active.
+	 * @return The current {@code OlympiadGameTask} or {@code null}.
+	 */
 	public OlympiadGameTask getTask()
 	{
 		return _task;
 	}
 	
+	/**
+	 * Retrieves the {@code Instance} associated with this stadium.<br>
+	 * This method returns the current active instance.
+	 * @return The {@code Instance} object.
+	 */
 	public Instance getInstance()
 	{
 		return _instance;
 	}
 	
+	/**
+	 * Opens all doors within the current {@code Instance}.<br>
+	 * This method iterates through every {@code Door} object.<br>
+	 * It calls the {@code openMe} method on each door.
+	 */
 	public void openDoors()
 	{
 		_instance.getDoors().forEach(Door::openMe);
 	}
 	
+	/**
+	 * Closes all doors within the current {@code Instance}.<br>
+	 * This method iterates through every {@code Door} object.<br>
+	 * It calls the {@code closeMe} method on each door.
+	 */
 	public void closeDoors()
 	{
 		_instance.getDoors().forEach(Door::closeMe);
 	}
 	
+	/**
+	 * Spawns all buffer objects in the stadium.<br>
+	 * This method iterates through the {@code _buffers} list.<br>
+	 * It calls {@code doSpawn(false)} on each {@code Spawn} object.
+	 */
 	public void spawnBuffers()
 	{
 		_buffers.forEach(spawn -> spawn.doSpawn(false));
 	}
 	
+	/**
+	 * Removes all active buffer entities from the stadium.<br>
+	 * This method iterates through the {@code _buffers} list.<br>
+	 * It calls {@code deleteMe()} on each non-null {@code Npc}.
+	 */
 	public void deleteBuffers()
 	{
 		_buffers.stream().map(Spawn::getLastSpawn).filter(Objects::nonNull).forEach(Npc::deleteMe);
 	}
 	
+	/**
+	 * Sends the current olympiad status to relevant players.<br>
+	 * This method creates an {@code ExOlympiadUserInfo} packet for the given {@code Player}.<br>
+	 * It sends this packet to all observers and players on the opposing side.
+	 * @param player The {@code Player} whose information should be broadcast.
+	 */
 	public void broadcastStatusUpdate(Player player)
 	{
 		final ExOlympiadUserInfo packet = new ExOlympiadUserInfo(player);
 		for (Player target : _instance.getPlayers())
 		{
-			if (target.inObserverMode() || (target.getOlympiadSide() != player.getOlympiadSide()))
+			if (target.getObserverMode().isActive() || (target.getOlympiadSide() != player.getOlympiadSide()))
 			{
 				target.sendPacket(packet);
 			}
 		}
 	}
 	
+	/**
+	 * Sends a network packet to all players in the current instance.<br>
+	 * This method uses the {@code Instance} object to distribute the data.
+	 * @param packet The {@code ServerPacket} to be sent to everyone.
+	 */
 	public void broadcastPacket(ServerPacket packet)
 	{
 		_instance.broadcastPacket(packet);
 	}
 	
+	/**
+	 * Sends a specific packet to all players in observer mode.<br>
+	 * This method iterates through all players in the current {@code Instance}.<br>
+	 * It checks if each player is currently viewing the event as an observer.
+	 * @param packet The {@code ServerPacket} to be sent to the observers.
+	 */
 	public void broadcastPacketToObservers(ServerPacket packet)
 	{
 		for (Player target : _instance.getPlayers())
 		{
-			if (target.inObserverMode())
+			if (target.getObserverMode().isActive())
 			{
 				target.sendPacket(packet);
 			}
 		}
 	}
 	
+	/**
+	 * Updates the zone status for all players currently inside the instance.<br>
+	 * This method checks if a battle has started via {@code OlympiadGameTask}.<br>
+	 * It sends the appropriate system message and updates the {@code ZoneId.PVP} status.
+	 */
 	public void updateZoneStatusForCharactersInside()
 	{
 		if (_task == null)
@@ -146,7 +219,7 @@ public class OlympiadStadium
 		
 		for (Player player : _instance.getPlayers())
 		{
-			if (player.inObserverMode())
+			if (player.getObserverMode().isActive())
 			{
 				return;
 			}
@@ -165,6 +238,12 @@ public class OlympiadStadium
 		}
 	}
 	
+	/**
+	 * Updates the location and information for all players in observer mode.<br>
+	 * This method checks if an {@code OlympiadGameTask} is active.<br>
+	 * It moves observers to random spectator spawns within the zone.<br>
+	 * Finally, it sends the current olympiad info to each observer.
+	 */
 	public void updateZoneInfoForObservers()
 	{
 		if (_task == null)
@@ -174,7 +253,8 @@ public class OlympiadStadium
 		
 		for (Player player : _instance.getPlayers())
 		{
-			if (!player.inObserverMode())
+			final ObserverMode observerMode = player.getObserverMode();
+			if (!observerMode.isActive())
 			{
 				return;
 			}
@@ -187,7 +267,7 @@ public class OlympiadStadium
 			}
 			
 			final Location loc = spectatorSpawns.get(Rnd.get(spectatorSpawns.size()));
-			player.enterOlympiadObserverMode(loc, _stadiumId);
+			observerMode.enterOlympiad(loc, _stadiumId);
 			
 			_task.getGame().sendOlympiadInfo(player);
 		}

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExRankingCharInfo;
 
 /**
+ * This packet is sent by the client to request information about a specific character in the ranking.<br>
+ * It allows the server to identify which character's data needs to be retrieved and returned.
  * @author JoeAlisson
  */
 public class RequestRankingCharInfo extends ClientPacket

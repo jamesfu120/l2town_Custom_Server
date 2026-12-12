@@ -28,23 +28,44 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for granting fame to a {@code Creature}.<br>
+ * It is triggered as an effect of a {@code Skill} execution.
  * @author Mobius
  */
 public class GiveFame extends AbstractEffect
 {
 	private final int _fame;
 	
+	/**
+	 * Creates a new {@code GiveFame} effect.<br>
+	 * This constructor initializes the fame value from the provided stats.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public GiveFame(StatSet params)
 	{
 		_fame = params.getInt("fame", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method checks if both creatures are players and the target is alive.<br>
+	 * It then increases the fame of the targeted player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

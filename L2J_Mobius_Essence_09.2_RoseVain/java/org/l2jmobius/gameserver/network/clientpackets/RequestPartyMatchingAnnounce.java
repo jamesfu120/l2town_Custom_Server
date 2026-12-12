@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
 import org.l2jmobius.gameserver.network.serverpackets.ExPartyRoomAnnounce;
 
 /**
+ * This packet is sent by the client to request an announcement for a party matching room.<br>
+ * It allows players to notify others about their availability or status in the matchmaking system.
  * @author Atronic
  */
 public class RequestPartyMatchingAnnounce extends ClientPacket

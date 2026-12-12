@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * A mother-trees zone Basic type zone for Hp, MP regen
+ * Represents a specific zone type associated with Mother Trees.<br>
+ * This zone provides basic {@code HP} and {@code MP} regeneration for entities within its boundaries.
  * @author durgus
  */
 public class MotherTreeZone extends ZoneType
@@ -33,11 +34,23 @@ public class MotherTreeZone extends ZoneType
 	private int _mpRegen;
 	private int _hpRegen;
 	
+	/**
+	 * Creates a new {@code MotherTreeZone} instance.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public MotherTreeZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * This method updates values like message IDs or regeneration bonuses.<br>
+	 * If the name is not recognized, it passes the value to the parent class.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value to assign to the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -63,6 +76,12 @@ public class MotherTreeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If it is a player, it updates their zone status and sends a system message.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -77,6 +96,12 @@ public class MotherTreeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the zone status for players.<br>
+	 * It sends a system message if one is configured.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -92,7 +117,9 @@ public class MotherTreeZone extends ZoneType
 	}
 	
 	/**
-	 * @return the _mpRegen
+	 * Retrieves the MP regeneration bonus for this zone.<br>
+	 * This value is used to calculate how much extra mana a creature recovers.
+	 * @return The integer value of the MP regeneration bonus.
 	 */
 	public int getMpRegenBonus()
 	{
@@ -100,7 +127,9 @@ public class MotherTreeZone extends ZoneType
 	}
 	
 	/**
-	 * @return the _hpRegen
+	 * Returns the health point regeneration bonus for this zone.<br>
+	 * This value is used to calculate how much HP a creature recovers over time.
+	 * @return The {@code int} value of the health regeneration bonus.
 	 */
 	public int getHpRegenBonus()
 	{

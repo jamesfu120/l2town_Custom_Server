@@ -88,6 +88,11 @@ public class Q11035_DeathlyMischief extends Quest
 			}
 			case "33509-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new ExTutorialShowId(17)); // Adventurers Guide
 				htmltext = event;

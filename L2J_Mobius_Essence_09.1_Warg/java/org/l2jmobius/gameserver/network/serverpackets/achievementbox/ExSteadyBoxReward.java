@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the delivery of rewards for the Steady Box achievement.<br>
+ * It informs the client about the specific items or bonuses granted to the player.
  * @author Serenitty
  */
 public class ExSteadyBoxReward extends ServerPacket
@@ -34,6 +36,13 @@ public class ExSteadyBoxReward extends ServerPacket
 	private final int _itemId;
 	private final long _itemCount;
 	
+	/**
+	 * Creates a new {@code ExSteadyBoxReward} packet.<br>
+	 * This packet defines the reward items for an achievement box.
+	 * @param slotId The unique identifier for the inventory slot.
+	 * @param itemId The unique identifier for the item to be rewarded.
+	 * @param itemCount The total quantity of the item to be given.
+	 */
 	public ExSteadyBoxReward(int slotId, int itemId, long itemCount)
 	{
 		_slotId = slotId;

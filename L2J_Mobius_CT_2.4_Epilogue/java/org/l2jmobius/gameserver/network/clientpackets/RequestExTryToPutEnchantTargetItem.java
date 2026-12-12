@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantTargetItemResult;
 
 /**
+ * Handles the client request to place an item into the enchantment target slot.<br>
+ * This packet is used during the {@code EnchantItemRequest} process to specify which {@code Item} will be enchanted.
  * @author KenM
  */
 public class RequestExTryToPutEnchantTargetItem extends ClientPacket

@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the types of percentage-based conditions used for skill mechanics.<br>
+ * This enum helps determine which attribute or value is being evaluated as a percentage.
  * @author Sdw
  */
 public enum SkillConditionPercentType

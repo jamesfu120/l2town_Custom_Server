@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00407_PathOfTheElvenScout;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path of the Elven Scout (407)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00407_PathOfTheElvenScout extends Quest
 {
@@ -90,37 +94,37 @@ public class Q00407_PathOfTheElvenScout extends Quest
 					{
 						if (hasQuestItems(player, REISAS_RECOMMENDATION))
 						{
-							htmltext = "30328-04.htm";
+							htmltext = "master_reoria_q0407_04.htm";
 						}
 						else
 						{
 							qs.startQuest();
 							qs.unset("variable");
 							giveItems(player, REISAS_LETTER, 1);
-							htmltext = "30328-05.htm";
+							htmltext = "master_reoria_q0407_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30328-03.htm";
+						htmltext = "master_reoria_q0407_03.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.ELVEN_SCOUT)
 				{
-					htmltext = "30328-02a.htm";
+					htmltext = "master_reoria_q0407_02a.htm";
 				}
 				else
 				{
-					htmltext = "30328-02.htm";
+					htmltext = "master_reoria_q0407_02.htm";
 				}
 				break;
 			}
-			case "30337-02.html":
+			case "guard_moretti_q0407_02.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30337-03.html":
+			case "guard_moretti_q0407_03.html":
 			{
 				if (hasQuestItems(player, REISAS_LETTER))
 				{
@@ -130,6 +134,137 @@ public class Q00407_PathOfTheElvenScout extends Quest
 					htmltext = event;
 				}
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated() || qs.isCompleted())
+		{
+			if (npc.getId() == MASTER_REORIA)
+			{
+				htmltext = "master_reoria_q0407_01.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case MASTER_REORIA:
+				{
+					if (hasQuestItems(player, REISAS_LETTER))
+					{
+						htmltext = "master_reoria_q0407_06.html";
+					}
+					else if ((qs.getInt("variable") == 1) && !hasAtLeastOneQuestItem(player, REISAS_LETTER, HONORARY_GUARD))
+					{
+						htmltext = "master_reoria_q0407_08.html";
+					}
+					else if (hasQuestItems(player, HONORARY_GUARD))
+					{
+						takeItems(player, HONORARY_GUARD, -1);
+						giveItems(player, REISAS_RECOMMENDATION, 1);
+						final int level = player.getLevel();
+						if (level >= 20)
+						{
+							addExpAndSp(player, 320534, 19932);
+						}
+						else if (level == 19)
+						{
+							addExpAndSp(player, 456128, 26630);
+						}
+						else
+						{
+							addExpAndSp(player, 591724, 33328);
+						}
+						
+						giveAdena(player, 163800, true);
+						qs.exitQuest(false, true);
+						player.sendPacket(new SocialAction(player.getObjectId(), 3));
+						htmltext = "master_reoria_q0407_07.html";
+					}
+					break;
+				}
+				case GUARD_BABENCO:
+				{
+					if (qs.getInt("variable") == 1)
+					{
+						htmltext = "guard_babenco_q0407_01.html";
+					}
+					break;
+				}
+				case GUARD_MORETTI:
+				{
+					final long letterCount = getQuestItemsCount(player, PRIASS_1ND_TORN_LETTER, PRIASS_2ND_TORN_LETTER, PRIASS_3ND_TORN_LETTER, PRIASS_4ND_TORN_LETTER);
+					if (hasQuestItems(player, REISAS_LETTER) && (letterCount == 0))
+					{
+						htmltext = "guard_moretti_q0407_01.html";
+					}
+					else if ((qs.getInt("variable") == 1) && !hasAtLeastOneQuestItem(player, MORETTIS_LETTER, PRIASS_LETTER, HONORARY_GUARD))
+					{
+						if (letterCount == 0)
+						{
+							htmltext = "guard_moretti_q0407_04.html";
+						}
+						else if (letterCount < 4)
+						{
+							htmltext = "guard_moretti_q0407_05.html";
+						}
+						else
+						{
+							takeItems(player, -1, PRIASS_1ND_TORN_LETTER, PRIASS_2ND_TORN_LETTER, PRIASS_3ND_TORN_LETTER, PRIASS_4ND_TORN_LETTER);
+							giveItems(player, MORETTIES_HERB, 1);
+							giveItems(player, MORETTIS_LETTER, 1);
+							qs.setCond(4, true);
+							htmltext = "guard_moretti_q0407_06.html";
+						}
+					}
+					else if (hasQuestItems(player, PRIASS_LETTER))
+					{
+						takeItems(player, PRIASS_LETTER, -1);
+						giveItems(player, HONORARY_GUARD, 1);
+						qs.setCond(8, true);
+						htmltext = "guard_moretti_q0407_07.html";
+					}
+					else if (hasQuestItems(player, MORETTIES_HERB, MORETTIS_LETTER))
+					{
+						htmltext = "guard_moretti_q0407_09.html";
+					}
+					else if (hasQuestItems(player, HONORARY_GUARD))
+					{
+						htmltext = "guard_moretti_q0407_08.html";
+					}
+					break;
+				}
+				case PRIAS:
+				{
+					if (hasQuestItems(player, MORETTIS_LETTER, MORETTIES_HERB))
+					{
+						if (!hasQuestItems(player, RUSTED_KEY))
+						{
+							qs.setCond(5, true);
+							htmltext = "prigun_q0407_01.html";
+						}
+						else
+						{
+							takeItems(player, -1, RUSTED_KEY, MORETTIES_HERB, MORETTIS_LETTER);
+							giveItems(player, PRIASS_LETTER, 1);
+							qs.setCond(7, true);
+							htmltext = "prigun_q0407_02.html";
+						}
+					}
+					else if (hasQuestItems(player, PRIASS_LETTER))
+					{
+						htmltext = "prigun_q0407_04.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -205,136 +340,5 @@ public class Q00407_PathOfTheElvenScout extends Quest
 		{
 			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated() || qs.isCompleted())
-		{
-			if (npc.getId() == MASTER_REORIA)
-			{
-				htmltext = "30328-01.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case MASTER_REORIA:
-				{
-					if (hasQuestItems(player, REISAS_LETTER))
-					{
-						htmltext = "30328-06.html";
-					}
-					else if ((qs.getInt("variable") == 1) && !hasAtLeastOneQuestItem(player, REISAS_LETTER, HONORARY_GUARD))
-					{
-						htmltext = "30328-08.html";
-					}
-					else if (hasQuestItems(player, HONORARY_GUARD))
-					{
-						takeItems(player, HONORARY_GUARD, -1);
-						giveItems(player, REISAS_RECOMMENDATION, 1);
-						final int level = player.getLevel();
-						if (level >= 20)
-						{
-							addExpAndSp(player, 320534, 19932);
-						}
-						else if (level == 19)
-						{
-							addExpAndSp(player, 456128, 26630);
-						}
-						else
-						{
-							addExpAndSp(player, 591724, 33328);
-						}
-						
-						giveAdena(player, 163800, true);
-						qs.exitQuest(false, true);
-						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30328-07.html";
-					}
-					break;
-				}
-				case GUARD_BABENCO:
-				{
-					if (qs.getInt("variable") == 1)
-					{
-						htmltext = "30334-01.html";
-					}
-					break;
-				}
-				case GUARD_MORETTI:
-				{
-					final long letterCount = getQuestItemsCount(player, PRIASS_1ND_TORN_LETTER, PRIASS_2ND_TORN_LETTER, PRIASS_3ND_TORN_LETTER, PRIASS_4ND_TORN_LETTER);
-					if (hasQuestItems(player, REISAS_LETTER) && (letterCount == 0))
-					{
-						htmltext = "30337-01.html";
-					}
-					else if ((qs.getInt("variable") == 1) && !hasAtLeastOneQuestItem(player, MORETTIS_LETTER, PRIASS_LETTER, HONORARY_GUARD))
-					{
-						if (letterCount == 0)
-						{
-							htmltext = "30337-04.html";
-						}
-						else if (letterCount < 4)
-						{
-							htmltext = "30337-05.html";
-						}
-						else
-						{
-							takeItems(player, -1, PRIASS_1ND_TORN_LETTER, PRIASS_2ND_TORN_LETTER, PRIASS_3ND_TORN_LETTER, PRIASS_4ND_TORN_LETTER);
-							giveItems(player, MORETTIES_HERB, 1);
-							giveItems(player, MORETTIS_LETTER, 1);
-							qs.setCond(4, true);
-							htmltext = "30337-06.html";
-						}
-					}
-					else if (hasQuestItems(player, PRIASS_LETTER))
-					{
-						takeItems(player, PRIASS_LETTER, -1);
-						giveItems(player, HONORARY_GUARD, 1);
-						qs.setCond(8, true);
-						htmltext = "30337-07.html";
-					}
-					else if (hasQuestItems(player, MORETTIES_HERB, MORETTIS_LETTER))
-					{
-						htmltext = "30337-09.html";
-					}
-					else if (hasQuestItems(player, HONORARY_GUARD))
-					{
-						htmltext = "30337-08.html";
-					}
-					break;
-				}
-				case PRIAS:
-				{
-					if (hasQuestItems(player, MORETTIS_LETTER, MORETTIES_HERB))
-					{
-						if (!hasQuestItems(player, RUSTED_KEY))
-						{
-							qs.setCond(5, true);
-							htmltext = "30426-01.html";
-						}
-						else
-						{
-							takeItems(player, -1, RUSTED_KEY, MORETTIES_HERB, MORETTIS_LETTER);
-							giveItems(player, PRIASS_LETTER, 1);
-							qs.setCond(7, true);
-							htmltext = "30426-02.html";
-						}
-					}
-					else if (hasQuestItems(player, PRIASS_LETTER))
-					{
-						htmltext = "30426-04.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

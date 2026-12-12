@@ -9,6 +9,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="1405" level="1" /> <!-- Divine Inspiration -->
 		</skills>
@@ -22,6 +23,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SPELLBOOK" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="1405" level="2" /> <!-- Divine Inspiration -->
 		</skills>
@@ -35,6 +37,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="1405" level="3" /> <!-- Divine Inspiration -->
 		</skills>
@@ -48,6 +51,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="1405" level="4" /> <!-- Divine Inspiration -->
 		</skills>
@@ -392,6 +396,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8691" name="Recipe: Sirra's Blade (100%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Sirra's Blade. Requires Create Item - Skill Lv. 8. The success rate is 100%. -->
@@ -406,6 +411,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8692" name="Recipe: Sword of Ipos (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Sword of Ipos. Requires Create Item - Skill Lv. 8. The success rate is 60%. -->
@@ -420,6 +426,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8693" name="Recipe: Sword of Ipos (100%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Sword of Ipos. Requires Create Item - Skill Lv. 8. The success rate is 100%. -->
@@ -434,6 +441,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8694" name="Recipe: Barakiel's Axe (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Barakiel's Axe. Requires Create Item - Skill Lv. 8. The success rate is 60%. -->
@@ -448,6 +456,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8695" name="Recipe: Barakiel's Axe (100%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Barakiel's Axe. Requires Create Item - Skill Lv. 8. The success rate is 100%. -->
@@ -462,6 +471,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8696" name="Recipe: Behemoth' Tuning Fork (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Behemoth' Tuning Fork. Requires Create Item - Skill Lv. 8. The success rate is 60%. -->
@@ -476,6 +486,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8697" name="Recipe: Behemoth' Tuning Fork (100%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Behemoth' Tuning Fork. Requires Create Item - Skill Lv. 8. The success rate is 100%. -->
@@ -490,6 +501,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8698" name="Recipe: Naga Storm (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Naga Storm. Requires Create Item - Skill Lv. 8. The success rate is 60%. -->
@@ -504,6 +516,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8699" name="Recipe: Naga Storm (100%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Naga Storm. Requires Create Item - Skill Lv. 8. The success rate is 100%. -->
@@ -518,5 +531,6 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

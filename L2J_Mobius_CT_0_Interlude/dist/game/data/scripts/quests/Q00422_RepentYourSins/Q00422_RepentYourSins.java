@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Repent Your Sins (422)
+ */
 public class Q00422_RepentYourSins extends Quest
 {
 	// NPCs
@@ -76,6 +79,18 @@ public class Q00422_RepentYourSins extends Quest
 		{
 			case "Start":
 			{
+				if (!st.isCreated())
+				{
+					break;
+				}
+				
+				// A level 80 main class cannot take the quest, a subclass can.
+				if ((player.getLevel() >= 80) && !player.isSubClassActive())
+				{
+					htmltext = "30981-21.htm";
+					break;
+				}
+				
 				st.startQuest();
 				if (player.getLevel() <= 20)
 				{
@@ -174,6 +189,11 @@ public class Q00422_RepentYourSins extends Quest
 			}
 			case "Quit":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				htmltext = "30981-20.htm";
 				takeItems(player, RATMAN_SCAVENGER_SKULL, -1);
 				takeItems(player, TUREK_WAR_HOUND_TAIL, -1);
@@ -204,7 +224,11 @@ public class Q00422_RepentYourSins extends Quest
 		{
 			case State.CREATED:
 			{
-				if (player.getPkKills() >= 1)
+				if ((player.getLevel() >= 80) && !player.isSubClassActive())
+				{
+					htmltext = "30981-21.htm";
+				}
+				else if (player.getPkKills() >= 1)
 				{
 					htmltext = (hasQuestItems(player, LEFT_PENITENT_MANACLES)) ? "30981-18.htm" : "30981-02.htm";
 				}
@@ -358,7 +382,7 @@ public class Q00422_RepentYourSins extends Quest
 					}
 					case PUSHKIN:
 					{
-						if ((cond == 14) && (getQuestItemsCount(player, MANUAL_OF_MANACLES) == 1))
+						if ((cond == 14) && (getQuestItemsCount(player, MANUAL_OF_MANACLES) >= 1))
 						{
 							if ((getQuestItemsCount(player, SILVER_NUGGET) < 10) || (getQuestItemsCount(player, STEEL) < 5) || (getQuestItemsCount(player, ADAMANTINE_NUGGET) < 2) || (getQuestItemsCount(player, COKES) < 10) || (getQuestItemsCount(player, BLACKSMITH_FRAME) < 1))
 							{
@@ -369,7 +393,7 @@ public class Q00422_RepentYourSins extends Quest
 								htmltext = "30300-01.htm";
 								st.setCond(15, true);
 								
-								takeItems(player, MANUAL_OF_MANACLES, 1);
+								takeItems(player, MANUAL_OF_MANACLES, -1);
 								takeItems(player, SILVER_NUGGET, 10);
 								takeItems(player, ADAMANTINE_NUGGET, 2);
 								takeItems(player, COKES, 10);
@@ -396,67 +420,66 @@ public class Q00422_RepentYourSins extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
-		{
-			return;
-		}
-		
+		// Quest items go to a random party member at the matching step.
 		switch (npc.getId())
 		{
 			case 20039:
 			{
-				if (st.isCond(6) && (getQuestItemsCount(player, RATMAN_SCAVENGER_SKULL) < 10))
+				final Player member = getRandomPartyMember(player, 6);
+				if ((member != null) && (getQuestItemsCount(member, RATMAN_SCAVENGER_SKULL) < 10))
 				{
-					giveItems(player, RATMAN_SCAVENGER_SKULL, 1);
-					if (getQuestItemsCount(player, RATMAN_SCAVENGER_SKULL) < 10)
+					giveItems(member, RATMAN_SCAVENGER_SKULL, 1);
+					if (getQuestItemsCount(member, RATMAN_SCAVENGER_SKULL) < 10)
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					else
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
 				}
 				break;
 			}
 			case 20494:
 			{
-				if (st.isCond(7) && (getQuestItemsCount(player, TUREK_WAR_HOUND_TAIL) < 10))
+				final Player member = getRandomPartyMember(player, 7);
+				if ((member != null) && (getQuestItemsCount(member, TUREK_WAR_HOUND_TAIL) < 10))
 				{
-					giveItems(player, TUREK_WAR_HOUND_TAIL, 1);
-					if (getQuestItemsCount(player, TUREK_WAR_HOUND_TAIL) < 10)
+					giveItems(member, TUREK_WAR_HOUND_TAIL, 1);
+					if (getQuestItemsCount(member, TUREK_WAR_HOUND_TAIL) < 10)
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					else
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
 				}
 				break;
 			}
 			case 20193:
 			{
-				if (st.isCond(8) && !hasQuestItems(player, TYRANT_KINGPIN_HEART))
+				final Player member = getRandomPartyMember(player, 8);
+				if ((member != null) && !hasQuestItems(member, TYRANT_KINGPIN_HEART))
 				{
-					giveItems(player, TYRANT_KINGPIN_HEART, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+					giveItems(member, TYRANT_KINGPIN_HEART, 1);
+					playSound(member, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				}
 				break;
 			}
 			case 20561:
 			{
-				if (st.isCond(9) && (getQuestItemsCount(player, TRISALIM_TARANTULA_VENOM_SAC) < 3))
+				final Player member = getRandomPartyMember(player, 9);
+				if ((member != null) && (getQuestItemsCount(member, TRISALIM_TARANTULA_VENOM_SAC) < 3))
 				{
-					giveItems(player, TRISALIM_TARANTULA_VENOM_SAC, 1);
-					if (getQuestItemsCount(player, TRISALIM_TARANTULA_VENOM_SAC) < 3)
+					giveItems(member, TRISALIM_TARANTULA_VENOM_SAC, 1);
+					if (getQuestItemsCount(member, TRISALIM_TARANTULA_VENOM_SAC) < 3)
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					else
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
 				}
 				break;

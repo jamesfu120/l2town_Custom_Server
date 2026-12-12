@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00037_MakeFormalWear;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Make Formal Wear (37)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00037_MakeFormalWear extends Quest
 {
@@ -69,51 +73,86 @@ public class Q00037_MakeFormalWear extends Quest
 		{
 			case "30842-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "31520-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveItems(player, SIGNET_RING, 1);
 				qs.setCond(2, true);
 				break;
 			}
 			case "31521-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, ICE_WINE, 1);
 				qs.setCond(3, true);
 				break;
 			}
 			case "31627-02.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				if (!hasQuestItems(player, ICE_WINE))
 				{
 					return getNoQuestMsg(player);
 				}
 				
-				takeItems(player, ICE_WINE, 1);
+				takeItems(player, ICE_WINE, -1);
 				qs.setCond(4, true);
 				break;
 			}
 			case "31521-05.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				giveItems(player, BOX_OF_COOKIES, 1);
 				qs.setCond(5, true);
 				break;
 			}
 			case "31520-05.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				if (!hasQuestItems(player, BOX_OF_COOKIES))
 				{
 					return getNoQuestMsg(player);
 				}
 				
-				takeItems(player, BOX_OF_COOKIES, 1);
+				takeItems(player, BOX_OF_COOKIES, -1);
 				qs.setCond(6, true);
 				break;
 			}
 			case "31520-08.html":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				if (!hasQuestItems(player, SEWING_KIT, JEWEL_BOX, MYSTERIOUS_CLOTH))
 				{
 					return "31520-09.html";
@@ -127,6 +166,11 @@ public class Q00037_MakeFormalWear extends Quest
 			}
 			case "31520-12.html":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				if (!hasQuestItems(player, DRESS_SHOES_BOX))
 				{
 					return "31520-13.html";

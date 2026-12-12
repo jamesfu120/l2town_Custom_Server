@@ -31,24 +31,47 @@ import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 
 /**
- * Class for Control Tower instance.
+ * Represents a {@code ControlTower} instance within the game world.<br>
+ * This class handles the specific logic and behavior for this type of tower entity.
+ * @author Mobius
  */
 public class ControlTower extends Tower
 {
+	private static final int LIFE_CONTROL_TOWER = 13002;
+	private static final int LIFE_CONTROL_TOWER_WRECK = 13003;
+	
 	private Set<Spawn> _guards;
 	
+	/**
+	 * Creates a new {@code ControlTower} instance.<br>
+	 * This constructor initializes the tower using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code ControlTower}.
+	 * @param template The {@code NpcTemplate} used to define the tower properties.
+	 */
 	public ControlTower(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.ControlTower);
 	}
 	
+	/**
+	 * Handles the logic when this tower is destroyed.<br>
+	 * It notifies the siege system and stops guard respawns if a siege is active.
+	 * @param killer The {@code Creature} that killed the tower.
+	 * @return {@code true} if the death was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
 		if (getCastle().getSiege().isInProgress())
 		{
 			getCastle().getSiege().killedCT(this);
+			
+			// A destroyed Life Control Tower leaves its wreck behind.
+			if (getId() == LIFE_CONTROL_TOWER)
+			{
+				getCastle().getSiege().spawnTowerWreck(this, LIFE_CONTROL_TOWER_WRECK);
+			}
 			
 			if ((_guards != null) && !_guards.isEmpty())
 			{
@@ -77,11 +100,21 @@ public class ControlTower extends Tower
 		return super.doDie(killer);
 	}
 	
+	/**
+	 * Adds a new {@code Spawn} to the list of guards.<br>
+	 * This method links a specific guard to this {@code ControlTower}.
+	 * @param guard The {@code Spawn} object to register.
+	 */
 	public void registerGuard(Spawn guard)
 	{
 		getGuards().add(guard);
 	}
 	
+	/**
+	 * Retrieves the set of guards associated with this tower.<br>
+	 * This method ensures that the {@code _guards} collection is initialized before returning it.
+	 * @return a {@code Set} of {@code Spawn} objects representing the guards.
+	 */
 	private Set<Spawn> getGuards()
 	{
 		if (_guards == null)

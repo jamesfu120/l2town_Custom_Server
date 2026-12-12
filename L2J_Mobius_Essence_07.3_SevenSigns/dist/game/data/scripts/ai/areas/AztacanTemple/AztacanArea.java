@@ -22,11 +22,9 @@ package ai.areas.AztacanTemple;
 
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.BuyListData;
 import org.l2jmobius.gameserver.data.xml.SpawnData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -43,7 +41,7 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.buylist.ProductList;
 import org.l2jmobius.gameserver.mechanics.script.Script;
-import org.l2jmobius.gameserver.mechanics.siege.TaxType;
+import org.l2jmobius.gameserver.mechanics.siege.CastleTaxType;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.BuyList;
@@ -52,6 +50,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * Manages the specific logic and behaviors for the {@code AztacanTemple} area.<br>
+ * This class handles environmental scripts, NPC spawning, and zone-specific mechanics.
  * @author Serenitty
  */
 public class AztacanArea extends Script
@@ -78,22 +78,12 @@ public class AztacanArea extends Script
 	private static final long COMBAT_DURATION = 3600000; // 1 hour
 	private static final int[][] RAID_TIMES =
 	{
-		{
-			6,
-			0
-		},
-		{
-			12,
-			00
-		},
-		{
-			18,
-			00
-		},
-		{
-			00,
-			00
-		}
+		// @formatter:off
+		{ 6, 0 },
+		{ 12, 00 },
+		{ 18, 00 },
+		{ 00, 00 }
+		// @formatter:on
 	};
 	
 	private static ArrayList<Npc> _totems = new ArrayList<>();
@@ -103,14 +93,18 @@ public class AztacanArea extends Script
 	private static long _eventStartTime = 0;
 	private static long _eventEndTime = 0;
 	
-	private static ScheduledFuture<?> _despawnTask;
-	
 	private static boolean _inProgress = false;
 	
+	/**
+	 * Initializes the {@code AztacanArea} instance.<br>
+	 * Registers all necessary zone IDs and entity interactions.<br>
+	 * Schedules the initial area preparation tasks.
+	 */
 	public AztacanArea()
 	{
-		addExitZoneId(AZTACAN_ZONE.getId());
-		addEnterZoneId(AZTACAN_ZONE.getId());
+		final int AZTACAN_ZONEId = AZTACAN_ZONE.getId();
+		addExitZoneId(AZTACAN_ZONEId);
+		addEnterZoneId(AZTACAN_ZONEId);
 		addKillId(TRAZENTA, INIS, KAZTAR, ARCHEON);
 		addKillId(AZTACAN_BOSS, DEFENSIVE_TOTEM);
 		addAttackId(AZTACAN_BOSS);
@@ -120,6 +114,14 @@ public class AztacanArea extends Script
 		schedulePreparation();
 	}
 	
+	/**
+	 * Handles specific events triggered within the area.<br>
+	 * This method processes gate teleports and shop interactions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the event.
+	 * @return The result of the superclass {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -144,21 +146,63 @@ public class AztacanArea extends Script
 			{
 				player.setInventoryBlockingStatus(true);
 				final ProductList buyList = BuyListData.getInstance().getBuyList(3441401);
-				player.sendPacket(new BuyList(buyList, player, npc.getCastleTaxRate(TaxType.BUY)));
+				player.sendPacket(new BuyList(buyList, player, npc.getCastleTaxRate(CastleTaxType.BUY)));
 				player.sendPacket(new ExBuySellList(player, false));
 				break;
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DESPAWN_BOSS":
+			{
+				despawnBoss();
+				break;
+			}
+			case "RESTORE_AREA":
+			{
+				restoreArea();
+				break;
+			}
+			case "SLOW_SHOW_UI":
+			{
+				slowShowUI();
+				break;
+			}
+			default:
+			{
+				if (event.startsWith("SPAWN_MONSTERS_"))
+				{
+					spawnMonsters();
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Initializes the monster spawning for the area.<br>
+	 * Sets the active spawn data to {@code Before_Mobs}.<br>
+	 * Triggers the {@code startBossSpawn()} method.
+	 */
 	private void spawnMonsters()
 	{
 		SPAWNED_MONSTERS.set(SpawnData.getInstance().getSpawnByName("Before_Mobs"));
 		startBossSpawn();
 	}
 	
+	/**
+	 * Initializes the boss spawning sequence for the event.<br>
+	 * Clears existing monster groups and creates the {@code AZTACAN_BOSS}.<br>
+	 * Sets initial boss states to invulnerable and immobilized.<br>
+	 * Schedules the {@code despawnBoss} task after the combat duration.
+	 */
 	private void startBossSpawn()
 	{
 		_inProgress = true;
@@ -173,9 +217,14 @@ public class AztacanArea extends Script
 		_eventStartTime = System.currentTimeMillis();
 		_eventEndTime = _eventStartTime + COMBAT_DURATION;
 		
-		_despawnTask = ThreadPool.schedule(this::despawnBoss, COMBAT_DURATION);
+		startScriptTimer("DESPAWN_BOSS", COMBAT_DURATION);
 	}
 	
+	/**
+	 * Removes the boss and related entities from the area.<br>
+	 * Resets the internal state of the event.<br>
+	 * Schedules a task to restore the area after 20000 milliseconds.
+	 */
 	private void despawnBoss()
 	{
 		_inProgress = false;
@@ -184,9 +233,14 @@ public class AztacanArea extends Script
 		deSpawnRelicGuard();
 		_eventEndTime = 0;
 		deleteBoss();
-		ThreadPool.schedule(this::restoreArea, 20000);
+		startScriptTimer("RESTORE_AREA", 20000);
 	}
 	
+	/**
+	 * Initializes the spawning of relic guards.<br>
+	 * This method retrieves the {@code boss_guardianmobs} spawn template.<br>
+	 * It spawns all NPCs in each group and disables their respawn logic.
+	 */
 	private void startSpawnRelicGuards()
 	{
 		final SpawnTemplate defensiveTotems = SpawnData.getInstance().getSpawnByName("boss_guardianmobs");
@@ -210,6 +264,11 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * Removes all active relic guard mobs from the world.<br>
+	 * This method finds the {@code boss_guardianmobs} spawn template.<br>
+	 * It then calls {@code despawnAll()} on every group within that template.
+	 */
 	private void deSpawnRelicGuard()
 	{
 		final SpawnTemplate defensiveTotems = SpawnData.getInstance().getSpawnByName("boss_guardianmobs");
@@ -222,11 +281,21 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * Resets the area to its default state.<br>
+	 * This method triggers the spawning of all monsters in {@code SPAWNED_MONSTERS}.
+	 */
 	private void restoreArea()
 	{
 		SPAWNED_MONSTERS.get().getGroups().forEach(SpawnGroup::spawnAll);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a {@code Player} and shows a UI if an event is in progress.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of the {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -236,6 +305,13 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If it is a player, it sends a UI event regarding the ritual end time.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 * @param zone The {@code ZoneType} that was just exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -246,6 +322,12 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the area.<br>
+	 * It broadcasts a ritual message to all players.<br>
+	 * It also spawns several defensive totems and schedules a UI display.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -254,13 +336,22 @@ public class AztacanArea extends Script
 		spawnAndConfigureTotem(DEFENSIVE_TOTEM, 17736, 216477, -15150, 41088, NpcStringId.INIS);
 		spawnAndConfigureTotem(DEFENSIVE_TOTEM, 17717, 214547, -15149, 23561, NpcStringId.KAZTAR);
 		spawnAndConfigureTotem(DEFENSIVE_TOTEM, 15835, 214668, -15153, 8696, NpcStringId.ARCHEON);
-		ThreadPool.schedule(this::slowShowUI, 6000);
+		startScriptTimer("SLOW_SHOW_UI", 6000);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for different types of NPCs.<br>
+	 * It updates totem states and manages boss conditions.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the NPC.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case TRAZENTA:
 			case INIS:
@@ -268,7 +359,7 @@ public class AztacanArea extends Script
 			case ARCHEON:
 			{
 				handleTotemKill(npc);
-				final NpcStringId stringId = getNpcStringIdByNpcId(npc.getId());
+				final NpcStringId stringId = getNpcStringIdByNpcId(npcId);
 				if (stringId != null)
 				{
 					updateTotemByStringId(stringId);
@@ -296,6 +387,12 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * Sends a screen message to all players currently inside the {@code AZTACAN_ZONE}.<br>
+	 * It uses the provided {@code NpcStringId} and determines behavior based on the {@code type}.
+	 * @param message The unique identifier for the text to display.
+	 * @param type The integer used to determine specific message settings.
+	 */
 	private void broadcastScreenMessageToPlayers(NpcStringId message, int type)
 	{
 		for (Player player : AZTACAN_ZONE.getPlayersInside())
@@ -311,6 +408,17 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * Spawns a totem NPC at the specified coordinates.<br>
+	 * Configures the totem to be invulnerable and non-targetable.<br>
+	 * Sets the title string and adds it to the internal list.
+	 * @param npcId The unique identifier for the NPC type.
+	 * @param x The X coordinate for spawning.
+	 * @param y The Y coordinate for spawning.
+	 * @param z The Z coordinate for spawning.
+	 * @param h The height value for spawning.
+	 * @param titleStringId The ID of the string to use as a title.
+	 */
 	private void spawnAndConfigureTotem(int npcId, int x, int y, int z, int h, NpcStringId titleStringId)
 	{
 		final Npc totem = addSpawn(npcId, x, y, z, h, false, 0, true);
@@ -325,6 +433,12 @@ public class AztacanArea extends Script
 		_totems.add(totem);
 	}
 	
+	/**
+	 * Removes all active totems from the game world.<br>
+	 * This method iterates through the {@code _totems} list.<br>
+	 * It deletes any totem that is not already dead.<br>
+	 * Finally, it clears the {@code _totems} collection.
+	 */
 	private void despawnTotems()
 	{
 		for (Npc totem : _totems)
@@ -338,6 +452,12 @@ public class AztacanArea extends Script
 		_totems.clear();
 	}
 	
+	/**
+	 * Handles the logic when a totem is destroyed.<br>
+	 * It broadcasts a specific message to all players based on the totem type.<br>
+	 * It also stops the respawn for that specific totem.
+	 * @param totem The {@code Npc} object representing the totem that was killed.
+	 */
 	private void handleTotemKill(Npc totem)
 	{
 		if (totem != null)
@@ -376,6 +496,12 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code NpcStringId} associated with a specific NPC ID.<br>
+	 * This method maps internal IDs to their corresponding network string identifiers.
+	 * @param npcId The unique identifier of the NPC to look up.
+	 * @return The matching {@code NpcStringId}, or {@code null} if no match is found.
+	 */
 	private NpcStringId getNpcStringIdByNpcId(int npcId)
 	{
 		switch (npcId)
@@ -403,6 +529,11 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * Removes the current boss instance from the game world.<br>
+	 * This method checks if {@code _bossInstance} exists and calls its delete method.<br>
+	 * It also cancels the pending {@code DESPAWN_BOSS} script timer.
+	 */
 	private void deleteBoss()
 	{
 		if (_bossInstance != null)
@@ -410,12 +541,15 @@ public class AztacanArea extends Script
 			_bossInstance.deleteMe();
 		}
 		
-		if (_despawnTask != null)
-		{
-			_despawnTask.cancel(true);
-		}
+		cancelScriptTimer("DESPAWN_BOSS");
 	}
 	
+	/**
+	 * Updates the status of a totem based on its unique string identifier.<br>
+	 * This method finds a specific totem in the list and makes it interactable.<br>
+	 * It removes invulnerability and immobilization from the matching totem.
+	 * @param stringId The {@code NpcStringId} used to identify which totem to update.
+	 */
 	private void updateTotemByStringId(NpcStringId stringId)
 	{
 		for (Npc totem : _totems)
@@ -430,6 +564,11 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * Updates the user interface for players inside the {@code AZTACAN_ZONE}.<br>
+	 * It displays the remaining time if an event is in progress.<br>
+	 * If no event is active, it shows that the ritual has ended.
+	 */
 	private void slowShowUI()
 	{
 		if (_inProgress)
@@ -458,6 +597,15 @@ public class AztacanArea extends Script
 		}
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * This method checks if the {@code npc} is the specific character {@code SIBEN}.<br>
+	 * If it matches, it returns the corresponding HTML file content.<br>
+	 * Otherwise, it returns {@code null}.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the dialogue text or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -469,6 +617,13 @@ public class AztacanArea extends Script
 		return null;
 	}
 	
+	/**
+	 * Checks if a player can teleport to a specific location based on the {@code locationId}.<br>
+	 * It verifies if the player has enough adena to pay the required fee.<br>
+	 * If successful, it teleports the player to the destination.
+	 * @param player The {@code Player} attempting to use the teleport.
+	 * @param locationId The unique identifier for the target destination.
+	 */
 	public void teleportCheck(Player player, int locationId)
 	{
 		int requiredMoney = 0;
@@ -513,6 +668,11 @@ public class AztacanArea extends Script
 		player.teleToLocation(location);
 	}
 	
+	/**
+	 * Schedules the monster spawning events based on the defined raid times.<br>
+	 * It calculates the delay until the next occurrence for each scheduled time.<br>
+	 * The {@code spawnMonsters} method is then queued to run periodically.
+	 */
 	private void schedulePreparation()
 	{
 		for (int i = 0; i < RAID_TIMES.length; i++)
@@ -532,10 +692,15 @@ public class AztacanArea extends Script
 			}
 			
 			final long timeUntilNextExecution = calendar.getTimeInMillis() - currentTimeMillis;
-			ThreadPool.scheduleAtFixedRate(this::spawnMonsters, timeUntilNextExecution, TimeUnit.DAYS.toMillis(1));
+			startScriptTimer("SPAWN_MONSTERS_" + i, timeUntilNextExecution, TimeUnit.DAYS.toMillis(1));
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code AztacanArea} class.<br>
+	 * It initializes a new instance of the area manager.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AztacanArea();

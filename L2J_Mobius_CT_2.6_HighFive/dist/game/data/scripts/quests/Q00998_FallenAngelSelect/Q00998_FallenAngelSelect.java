@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00998_FallenAngelSelect;
 
@@ -29,12 +33,12 @@ import quests.Q00143_FallenAngelRequestOfDusk.Q00143_FallenAngelRequestOfDusk;
 
 /**
  * Fallen Angel Select (998 - Custom)<br>
- * NOTE: This quest is used for start quest 142 or 143
- * @author Nono
+ * Bridges quest 141 to the dawn or dusk branch, 142 or 143.
+ * @author Mobius
  */
 public class Q00998_FallenAngelSelect extends Quest
 {
-	// NPCs
+	// NPC
 	private static final int NATOOLS = 30894;
 	
 	// Misc
@@ -51,8 +55,8 @@ public class Q00998_FallenAngelSelect extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted() || !canChoose(player))
 		{
 			return null;
 		}
@@ -67,41 +71,63 @@ public class Q00998_FallenAngelSelect extends Quest
 			}
 			case "dawn":
 			{
-				startQuest(Q00142_FallenAngelRequestOfDawn.class.getSimpleName(), player);
-				break;
+				beginBranch(qs, player, Q00142_FallenAngelRequestOfDawn.class.getSimpleName());
+				return null;
 			}
 			case "dusk":
 			{
-				startQuest(Q00143_FallenAngelRequestOfDusk.class.getSimpleName(), player);
-				break;
+				beginBranch(qs, player, Q00143_FallenAngelRequestOfDusk.class.getSimpleName());
+				return null;
 			}
 		}
 		
 		return null;
 	}
 	
-	private void startQuest(String name, Player player)
-	{
-		final Quest q = ScriptManager.getInstance().getScript(name);
-		if (q != null)
-		{
-			q.newQuestState(player);
-			q.notifyEvent("30894-01.html", null, player);
-			player.getQuestState(getName()).setState(State.COMPLETED);
-		}
-	}
-	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, true);
-		if (!st.isStarted())
+		if (!getQuestState(player, true).isStarted())
 		{
 			return getNoQuestMsg(player);
 		}
 		
-		final QuestState qs = player.getQuestState(Q00141_ShadowFoxPart3.class.getSimpleName());
+		return canChoose(player) ? "30894-01.html" : "30894-00.html";
+	}
+	
+	private void beginBranch(QuestState qs, Player player, String questName)
+	{
+		final Quest branch = ScriptManager.getInstance().getScript(questName);
+		if (branch == null)
+		{
+			return;
+		}
 		
-		return ((player.getLevel() >= MIN_LEVEL) && qs.isCompleted()) ? "30894-01.html" : "30894-00.html";
+		branch.newQuestState(player);
+		branch.notifyEvent("30894-01.html", null, player);
+		qs.setState(State.COMPLETED);
+	}
+	
+	// Natools only offers the choice to someone who finished 141 and has taken neither branch.
+	private static boolean canChoose(Player player)
+	{
+		if (player.getLevel() < MIN_LEVEL)
+		{
+			return false;
+		}
+		
+		final QuestState shadowFox = player.getQuestState(Q00141_ShadowFoxPart3.class.getSimpleName());
+		if ((shadowFox == null) || !shadowFox.isCompleted())
+		{
+			return false;
+		}
+		
+		return isUntouched(player, Q00142_FallenAngelRequestOfDawn.class.getSimpleName()) && isUntouched(player, Q00143_FallenAngelRequestOfDusk.class.getSimpleName());
+	}
+	
+	private static boolean isUntouched(Player player, String questName)
+	{
+		final QuestState qs = player.getQuestState(questName);
+		return (qs == null) || qs.isCreated();
 	}
 }

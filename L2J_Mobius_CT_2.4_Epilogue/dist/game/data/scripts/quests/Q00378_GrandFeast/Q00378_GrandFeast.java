@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00378_GrandFeast;
 
@@ -23,7 +27,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Grand Feast (378)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00378_GrandFeast extends Quest
 {
@@ -71,14 +75,14 @@ public class Q00378_GrandFeast extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30594-02.htm":
+			case "warehouse_chief_ranspo_q0378_03.htm":
 			{
 				qs.setMemoStateEx(1, 0);
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30594-05.html":
+			case "warehouse_chief_ranspo_q0378_05.html":
 			{
 				final int i0 = qs.getMemoStateEx(1);
 				if (hasQuestItems(player, OLD_WINE_15_YEAR))
@@ -90,11 +94,11 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-08.html";
+					htmltext = "warehouse_chief_ranspo_q0378_08.html";
 				}
 				break;
 			}
-			case "30594-06.html":
+			case "warehouse_chief_ranspo_q0378_06.html":
 			{
 				final int i0 = qs.getMemoStateEx(1);
 				if (hasQuestItems(player, OLD_WINE_30_YEAR))
@@ -106,11 +110,11 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-08.html";
+					htmltext = "warehouse_chief_ranspo_q0378_08.html";
 				}
 				break;
 			}
-			case "30594-07.html":
+			case "warehouse_chief_ranspo_q0378_07.html":
 			{
 				final int i0 = qs.getMemoStateEx(1);
 				if (hasQuestItems(player, OLD_WINE_60_YEAR))
@@ -122,17 +126,17 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-08.html";
+					htmltext = "warehouse_chief_ranspo_q0378_08.html";
 				}
 				break;
 			}
-			case "30594-09.html":
-			case "30594-18.html":
+			case "warehouse_chief_ranspo_q0378_09.html":
+			case "warehouse_chief_ranspo_q0378_18.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30594-12.html":
+			case "warehouse_chief_ranspo_q0378_12.html":
 			{
 				if (hasQuestItems(player, THEME_OF_THE_FEAST))
 				{
@@ -142,11 +146,11 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-08.html";
+					htmltext = "warehouse_chief_ranspo_q0378_08.html";
 				}
 				break;
 			}
-			case "30594-14.html":
+			case "warehouse_chief_ranspo_q0378_14.html":
 			{
 				final int i0 = qs.getMemoStateEx(1);
 				if (hasQuestItems(player, JONAS_SALAD_RECIPE))
@@ -158,11 +162,11 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-17.html";
+					htmltext = "warehouse_chief_ranspo_q0378_17.html";
 				}
 				break;
 			}
-			case "30594-15.html":
+			case "warehouse_chief_ranspo_q0378_15.html":
 			{
 				final int i0 = qs.getMemoStateEx(1);
 				if (hasQuestItems(player, JONAS_SAUCE_RECIPE))
@@ -174,11 +178,11 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-17.html";
+					htmltext = "warehouse_chief_ranspo_q0378_17.html";
 				}
 				break;
 			}
-			case "30594-16.html":
+			case "warehouse_chief_ranspo_q0378_16.html":
 			{
 				final int i0 = qs.getMemoStateEx(1);
 				if (hasQuestItems(player, JONAS_STEAK_RECIPE))
@@ -190,7 +194,7 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-17.html";
+					htmltext = "warehouse_chief_ranspo_q0378_17.html";
 				}
 				break;
 			}
@@ -206,7 +210,7 @@ public class Q00378_GrandFeast extends Quest
 		String htmltext = getNoQuestMsg(player);
 		if (qs.isCreated())
 		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "30594-01.htm" : "30594-03.html";
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "warehouse_chief_ranspo_q0378_02.htm" : "warehouse_chief_ranspo_q0378_01.html";
 		}
 		else if (qs.isStarted())
 		{
@@ -214,17 +218,17 @@ public class Q00378_GrandFeast extends Quest
 			{
 				case 1:
 				{
-					htmltext = "30594-04.html";
+					htmltext = "warehouse_chief_ranspo_q0378_04.html";
 					break;
 				}
 				case 2:
 				{
-					htmltext = (hasQuestItems(player, THEME_OF_THE_FEAST)) ? "30594-11.html" : "30594-10.html";
+					htmltext = (hasQuestItems(player, THEME_OF_THE_FEAST)) ? "warehouse_chief_ranspo_q0378_11.html" : "warehouse_chief_ranspo_q0378_10.html";
 					break;
 				}
 				case 3:
 				{
-					htmltext = "30594-13.html";
+					htmltext = "warehouse_chief_ranspo_q0378_13.html";
 					break;
 				}
 				case 4:
@@ -303,11 +307,11 @@ public class Q00378_GrandFeast extends Quest
 						giveItems(player, item, quantity);
 						giveAdena(player, adena, true);
 						qs.exitQuest(true, true);
-						htmltext = "30594-20.html";
+						htmltext = "warehouse_chief_ranspo_q0378_20.html";
 					}
 					else
 					{
-						htmltext = "30594-19.html";
+						htmltext = "warehouse_chief_ranspo_q0378_19.html";
 					}
 					break;
 				}

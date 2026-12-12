@@ -368,7 +368,7 @@
 			<skill name="HealMagic" id="4025" level="2" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="619.246048" hpRegen="3.5" mp="218.52" mpRegen="1.5" />
@@ -395,17 +395,17 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="14112" level="32" type="Pet" name="Kat the Cat">
+	<npc id="14112" level="27" type="Pet" name="Kat the Cat">
 		<parameters>
-			<skill name="HealMagic" id="4025" level="2" /> <!-- Master Recharge -->
+			<skill name="HealMagic" id="4025" level="4" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1069" hpRegen="7.11" mp="458" mpRegen="1.84" />
-			<attack physical="107.8" magical="81.42" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="128.35" magical="107.92" />
+			<vitals hp="824" hpRegen="5.53" mp="287" mpRegen="1.53" />
+			<attack physical="74.99" magical="51.2" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="108.29" magical="79.24" />
 			<speed>
 				<walk ground="80" />
 				<run ground="120" />
@@ -425,17 +425,77 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="14113" level="42" type="Pet" name="Kat the Cat">
+	<npc id="14113" level="32" type="Pet" name="Kat the Cat">
+		<parameters>
+			<skill name="HealMagic" id="4025" level="2" /> <!-- Master Recharge -->
+			<param name="step1_action01" value="45" />
+		</parameters>
+		<race>ANIMAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="1069" hpRegen="7.11" mp="358" mpRegen="1.84" />
+			<attack physical="106.2" magical="72.5" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="125.58" magical="91.89" />
+			<speed>
+				<walk ground="80" />
+				<run ground="120" />
+			</speed>
+			<hitTime>610</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="2" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="9" />
+			<height normal="16" />
+		</collision>
+	</npc>
+	<npc id="14114" level="37" type="Pet" name="Kat the Cat">
+		<parameters>
+			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
+			<param name="step1_action01" value="45" />
+		</parameters>
+		<race>ANIMAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="1356" hpRegen="7.11" mp="433" mpRegen="1.84" />
+			<attack physical="146.8" magical="100.26" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="144.5" magical="105.7" />
+			<speed>
+				<walk ground="80" />
+				<run ground="120" />
+			</speed>
+			<hitTime>610</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="2" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="9" />
+			<height normal="16" />
+		</collision>
+	</npc>
+	<npc id="14115" level="42" type="Pet" name="Kat the Cat">
 		<parameters>
 			<skill name="HealMagic" id="4025" level="3" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1681" hpRegen="8.69" mp="679" mpRegen="2.14" />
-			<attack physical="202.15" magical="141.36" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="167.7" magical="141.4" />
+			<vitals hp="1681" hpRegen="8.69" mp="531" mpRegen="2.14" />
+			<attack physical="198.35" magical="135.44" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="164.9" magical="120.7" />
 			<speed>
 				<walk ground="80" />
 				<run ground="120" />
@@ -455,17 +515,47 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="14114" level="50" type="Pet" name="Kat the Cat">
+	<npc id="14116" level="46" type="Pet" name="Kat the Cat">
+		<parameters>
+			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
+			<param name="step1_action01" value="45" />
+		</parameters>
+		<race>ANIMAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="1967" hpRegen="8.69" mp="638" mpRegen="2.14" />
+			<attack physical="248.05" magical="169.39" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="182.2" magical="133" />
+			<speed>
+				<walk ground="80" />
+				<run ground="120" />
+			</speed>
+			<hitTime>610</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="9" />
+			<height normal="16" />
+		</collision>
+	</npc>
+	<npc id="14117" level="50" type="Pet" name="Kat the Cat">
 		<parameters>
 			<skill name="HealMagic" id="4025" level="3" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2273" hpRegen="8.69" mp="957" mpRegen="2.14" />
-			<attack physical="305.4" magical="208.56" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="197.38" magical="169" />
+			<vitals hp="2273" hpRegen="8.69" mp="748" mpRegen="2.14" />
+			<attack physical="305.5" magical="208.65" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="200.24" magical="147" />
 			<speed>
 				<walk ground="80" />
 				<run ground="120" />
@@ -477,7 +567,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
-		<shots soul="2" spirit="1" />
+		<shots soul="3" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -485,137 +575,47 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="14115" level="58" type="Pet" name="Kat the Cat">
+	<npc id="14118" level="54" type="Pet" name="Kat the Cat">
+		<parameters>
+			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
+			<param name="step1_action01" value="45" />
+		</parameters>
+		<race>ANIMAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2594" hpRegen="10.27" mp="861" mpRegen="2.45" />
+			<attack physical="370.7" magical="253.13" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="218.9" magical="160.18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="120" />
+			</speed>
+			<hitTime>610</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="9" />
+			<height normal="16" />
+		</collision>
+	</npc>
+	<npc id="14119" level="58" type="Pet" name="Kat the Cat">
 		<parameters>
 			<skill name="HealMagic" id="4025" level="4" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2925" hpRegen="10.27" mp="1251" mpRegen="2.45" />
-			<attack physical="468.6" magical="338.12" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="247.79" magical="212.55" />
-			<speed>
-				<walk ground="80" />
-				<run ground="120" />
-			</speed>
-			<hitTime>610</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="2" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="9" />
-			<height normal="16" />
-		</collision>
-	</npc>
-	<npc id="14116" level="27" type="Pet" name="Kat the Cat">
-		<parameters>
-			<skill name="HealMagic" id="4025" level="4" /> <!-- Master Recharge -->
-			<param name="step1_action01" value="45" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="824" hpRegen="5.53" mp="367" mpRegen="1.53" />
-			<attack physical="80.08" magical="62.1" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="118.75" magical="101.79" />
-			<speed>
-				<walk ground="80" />
-				<run ground="120" />
-			</speed>
-			<hitTime>610</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="3" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="9" />
-			<height normal="16" />
-		</collision>
-	</npc>
-	<npc id="14117" level="37" type="Pet" name="Kat the Cat">
-		<parameters>
-			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
-			<param name="step1_action01" value="45" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1356" hpRegen="7.11" mp="553" mpRegen="1.84" />
-			<attack physical="155.4" magical="122.72" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="154.7" magical="129.2" />
-			<speed>
-				<walk ground="80" />
-				<run ground="120" />
-			</speed>
-			<hitTime>610</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="3" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="9" />
-			<height normal="16" />
-		</collision>
-	</npc>
-	<npc id="14118" level="46" type="Pet" name="Kat the Cat">
-		<parameters>
-			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
-			<param name="step1_action01" value="45" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1967" hpRegen="8.69" mp="816" mpRegen="2.14" />
-			<attack physical="260.65" magical="187.86" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="191.1" magical="161" />
-			<speed>
-				<walk ground="80" />
-				<run ground="120" />
-			</speed>
-			<hitTime>610</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="3" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="9" />
-			<height normal="16" />
-		</collision>
-	</npc>
-	<npc id="14119" level="54" type="Pet" name="Kat the Cat">
-		<parameters>
-			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
-			<param name="step1_action01" value="45" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2594" hpRegen="10.27" mp="1102" mpRegen="2.45" />
-			<attack physical="381.6" magical="267.81" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="222.23" magical="190.45" />
+			<vitals hp="2925" hpRegen="10.27" mp="977" mpRegen="2.45" />
+			<attack physical="442.9" magical="302.44" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="237.99" magical="174.15" />
 			<speed>
 				<walk ground="80" />
 				<run ground="120" />
@@ -640,7 +640,7 @@
 			<skill name="HealMagic" id="4025" level="6" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3093.184704" hpRegen="6.5" mp="1036.8" mpRegen="2.4" />
@@ -672,7 +672,7 @@
 			<skill name="HealMagic" id="4025" level="6" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3260.497312" hpRegen="7.5" mp="1097" mpRegen="2.7" />
@@ -704,7 +704,7 @@
 			<skill name="HealMagic" id="4025" level="6" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3426.914032" hpRegen="7.5" mp="1158" mpRegen="2.7" />
@@ -736,7 +736,7 @@
 			<skill name="HealMagic" id="4025" level="6" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3591.48344" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
@@ -768,7 +768,7 @@
 			<skill name="HealMagic" id="4025" level="6" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3753.227168" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
@@ -800,7 +800,7 @@
 			<skill name="HealMagic" id="4025" level="7" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3911.149104" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
@@ -832,7 +832,7 @@
 			<skill name="HealMagic" id="4025" level="7" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4064.245296" hpRegen="8.5" mp="1410" mpRegen="3" />
@@ -864,7 +864,7 @@
 			<skill name="HealMagic" id="4025" level="7" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4211.514176" hpRegen="8.5" mp="1475" mpRegen="3" />
@@ -896,7 +896,7 @@
 			<skill name="HealMagic" id="4025" level="7" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4351.967232" hpRegen="8.5" mp="1540.8" mpRegen="3" />
@@ -928,7 +928,7 @@
 			<skill name="HealMagic" id="4025" level="8" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -960,7 +960,7 @@
 			<skill name="HealMagic" id="4025" level="8" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -992,7 +992,7 @@
 			<skill name="HealMagic" id="4025" level="8" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1024,7 +1024,7 @@
 			<skill name="HealMagic" id="4025" level="8" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1056,7 +1056,7 @@
 			<skill name="HealMagic" id="4025" level="8" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1088,7 +1088,7 @@
 			<skill name="HealMagic" id="4025" level="8" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1120,7 +1120,7 @@
 			<skill name="HealMagic" id="4025" level="9" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1152,7 +1152,7 @@
 			<skill name="HealMagic" id="4025" level="9" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1184,7 +1184,7 @@
 			<skill name="HealMagic" id="4025" level="9" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1217,7 +1217,7 @@
 			<skill name="HealMagic" id="4025" level="9" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1250,7 +1250,7 @@
 			<skill name="HealMagic" id="4025" level="9" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1283,7 +1283,7 @@
 			<skill name="HealMagic" id="4025" level="9" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1316,7 +1316,7 @@
 			<skill name="HealMagic" id="4025" level="10" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1349,7 +1349,7 @@
 			<skill name="HealMagic" id="4025" level="10" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1382,7 +1382,7 @@
 			<skill name="HealMagic" id="4025" level="10" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1415,7 +1415,7 @@
 			<skill name="HealMagic" id="4025" level="10" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1448,7 +1448,7 @@
 			<skill name="HealMagic" id="4025" level="10" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1481,7 +1481,7 @@
 			<skill name="HealMagic" id="4025" level="10" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1514,7 +1514,7 @@
 			<skill name="HealMagic" id="4025" level="11" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1547,7 +1547,7 @@
 			<skill name="HealMagic" id="4025" level="11" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1580,7 +1580,7 @@
 			<skill name="HealMagic" id="4025" level="11" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1613,7 +1613,7 @@
 			<skill name="HealMagic" id="4025" level="11" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1646,7 +1646,7 @@
 			<skill name="HealMagic" id="4025" level="11" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1679,7 +1679,7 @@
 			<skill name="HealMagic" id="4025" level="11" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1712,7 +1712,7 @@
 			<skill name="HealMagic" id="4025" level="12" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1745,7 +1745,7 @@
 			<skill name="HealMagic" id="4025" level="12" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1778,7 +1778,7 @@
 			<skill name="HealMagic" id="4025" level="12" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1811,7 +1811,7 @@
 			<skill name="HealMagic" id="4025" level="12" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1844,7 +1844,7 @@
 			<skill name="HealMagic" id="4025" level="12" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1877,7 +1877,7 @@
 			<skill name="HealMagic" id="4025" level="12" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -1905,137 +1905,17 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="14159" level="27" type="Pet" name="Mew the Cat">
-		<parameters>
-			<skill name="DDMagic" id="4261" level="2" /> <!-- Mega Storm Strike -->
-			<param name="step1_action01" value="46" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="824" hpRegen="5.53" mp="367" mpRegen="1.53" />
-			<attack physical="80.08" magical="62.1" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="118.75" magical="101.79" />
-			<speed>
-				<walk ground="48" />
-				<run ground="140" />
-			</speed>
-			<hitTime>340</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="1" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="8" />
-			<height normal="15" />
-		</collision>
-	</npc>
-	<npc id="14160" level="37" type="Pet" name="Mew the Cat">
-		<parameters>
-			<skill name="DDMagic" id="4261" level="2" /> <!-- Mega Storm Strike -->
-			<param name="step1_action01" value="46" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1356" hpRegen="7.11" mp="553" mpRegen="1.84" />
-			<attack physical="155.4" magical="122.72" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="154.7" magical="129.2" />
-			<speed>
-				<walk ground="48" />
-				<run ground="140" />
-			</speed>
-			<hitTime>340</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="1" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="8" />
-			<height normal="15" />
-		</collision>
-	</npc>
-	<npc id="14161" level="47" type="Pet" name="Mew the Cat">
-		<parameters>
-			<skill name="DDMagic" id="4261" level="3" /> <!-- Mega Storm Strike -->
-			<param name="step1_action01" value="46" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2042" hpRegen="8.69" mp="851" mpRegen="2.14" />
-			<attack physical="277.55" magical="200.88" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="197.34" magical="165.9" />
-			<speed>
-				<walk ground="48" />
-				<run ground="140" />
-			</speed>
-			<hitTime>340</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="1" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="8" />
-			<height normal="15" />
-		</collision>
-	</npc>
-	<npc id="14162" level="54" type="Pet" name="Mew the Cat">
-		<parameters>
-			<skill name="DDMagic" id="4261" level="3" /> <!-- Mega Storm Strike -->
-			<param name="step1_action01" value="46" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2594" hpRegen="10.27" mp="1102" mpRegen="2.45" />
-			<attack physical="381.6" magical="267.81" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="222.23" magical="190.45" />
-			<speed>
-				<walk ground="48" />
-				<run ground="140" />
-			</speed>
-			<hitTime>340</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="1" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="8" />
-			<height normal="15" />
-		</collision>
-	</npc>
-	<npc id="14163" level="22" type="Pet" name="Mew the Cat">
+	<npc id="14159" level="22" type="Pet" name="Mew the Cat">
 		<parameters>
 			<skill name="DDMagic" id="4261" level="4" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="619" hpRegen="5.53" mp="279" mpRegen="1.53" />
-			<attack physical="52.36" magical="38.64" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="96.9" magical="83.52" />
+			<vitals hp="619" hpRegen="5.53" mp="219" mpRegen="1.53" />
+			<attack physical="51.75" magical="35.34" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="92.7" magical="67.8" />
 			<speed>
 				<walk ground="48" />
 				<run ground="140" />
@@ -2055,17 +1935,47 @@
 			<height normal="15" />
 		</collision>
 	</npc>
-	<npc id="14164" level="32" type="Pet" name="Mew the Cat">
+	<npc id="14160" level="27" type="Pet" name="Mew the Cat">
+		<parameters>
+			<skill name="DDMagic" id="4261" level="2" /> <!-- Mega Storm Strike -->
+			<param name="step1_action01" value="46" />
+		</parameters>
+		<race>ANIMAL</race>
+		<sex>FEMALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="824" hpRegen="5.53" mp="287" mpRegen="1.53" />
+			<attack physical="74.99" magical="51.2" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="108.29" magical="79.24" />
+			<speed>
+				<walk ground="48" />
+				<run ground="140" />
+			</speed>
+			<hitTime>340</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="1" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="8" />
+			<height normal="15" />
+		</collision>
+	</npc>
+	<npc id="14161" level="32" type="Pet" name="Mew the Cat">
 		<parameters>
 			<skill name="DDMagic" id="4261" level="4" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1069" hpRegen="7.11" mp="458" mpRegen="1.84" />
-			<attack physical="107.8" magical="81.42" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="128.35" magical="107.92" />
+			<vitals hp="1069" hpRegen="7.11" mp="358" mpRegen="1.84" />
+			<attack physical="106.2" magical="72.5" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="125.58" magical="91.89" />
 			<speed>
 				<walk ground="48" />
 				<run ground="140" />
@@ -2077,7 +1987,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
-		<shots soul="1" spirit="1" />
+		<shots soul="2" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2085,17 +1995,17 @@
 			<height normal="15" />
 		</collision>
 	</npc>
-	<npc id="14165" level="42" type="Pet" name="Mew the Cat">
+	<npc id="14162" level="37" type="Pet" name="Mew the Cat">
 		<parameters>
-			<skill name="DDMagic" id="4261" level="5" /> <!-- Mega Storm Strike -->
+			<skill name="DDMagic" id="4261" level="2" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1681" hpRegen="8.69" mp="679" mpRegen="2.14" />
-			<attack physical="202.15" magical="141.36" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="167.7" magical="141.4" />
+			<vitals hp="1356" hpRegen="7.11" mp="433" mpRegen="1.84" />
+			<attack physical="146.8" magical="100.26" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="144.5" magical="105.7" />
 			<speed>
 				<walk ground="48" />
 				<run ground="140" />
@@ -2107,7 +2017,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
-		<shots soul="1" spirit="1" />
+		<shots soul="2" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2115,17 +2025,17 @@
 			<height normal="15" />
 		</collision>
 	</npc>
-	<npc id="14166" level="50" type="Pet" name="Mew the Cat">
+	<npc id="14163" level="42" type="Pet" name="Mew the Cat">
 		<parameters>
 			<skill name="DDMagic" id="4261" level="5" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2273" hpRegen="8.69" mp="957" mpRegen="2.14" />
-			<attack physical="305.4" magical="208.56" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="197.38" magical="169" />
+			<vitals hp="1681" hpRegen="8.69" mp="531" mpRegen="2.14" />
+			<attack physical="198.35" magical="135.44" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="164.9" magical="120.7" />
 			<speed>
 				<walk ground="48" />
 				<run ground="140" />
@@ -2137,7 +2047,97 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
-		<shots soul="1" spirit="1" />
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="8" />
+			<height normal="15" />
+		</collision>
+	</npc>
+	<npc id="14164" level="47" type="Pet" name="Mew the Cat">
+		<parameters>
+			<skill name="DDMagic" id="4261" level="3" /> <!-- Mega Storm Strike -->
+			<param name="step1_action01" value="46" />
+		</parameters>
+		<race>ANIMAL</race>
+		<sex>FEMALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2042" hpRegen="8.69" mp="665" mpRegen="2.14" />
+			<attack physical="261.7" magical="178.7" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="186.64" magical="136.6" />
+			<speed>
+				<walk ground="48" />
+				<run ground="140" />
+			</speed>
+			<hitTime>340</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="8" />
+			<height normal="15" />
+		</collision>
+	</npc>
+	<npc id="14165" level="50" type="Pet" name="Mew the Cat">
+		<parameters>
+			<skill name="DDMagic" id="4261" level="5" /> <!-- Mega Storm Strike -->
+			<param name="step1_action01" value="46" />
+		</parameters>
+		<race>ANIMAL</race>
+		<sex>FEMALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2273" hpRegen="8.69" mp="748" mpRegen="2.14" />
+			<attack physical="305.5" magical="208.65" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="200.24" magical="147" />
+			<speed>
+				<walk ground="48" />
+				<run ground="140" />
+			</speed>
+			<hitTime>340</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="8" />
+			<height normal="15" />
+		</collision>
+	</npc>
+	<npc id="14166" level="54" type="Pet" name="Mew the Cat">
+		<parameters>
+			<skill name="DDMagic" id="4261" level="3" /> <!-- Mega Storm Strike -->
+			<param name="step1_action01" value="46" />
+		</parameters>
+		<race>ANIMAL</race>
+		<sex>FEMALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2594" hpRegen="10.27" mp="861" mpRegen="2.45" />
+			<attack physical="370.7" magical="253.13" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="218.9" magical="160.18" />
+			<speed>
+				<walk ground="48" />
+				<run ground="140" />
+			</speed>
+			<hitTime>340</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2150,7 +2150,7 @@
 			<skill name="DDMagic" id="4261" level="5" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2925.892256" hpRegen="6.5" mp="977.4" mpRegen="2.4" />
@@ -2169,7 +2169,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2182,7 +2182,7 @@
 			<skill name="DDMagic" id="4261" level="6" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3093.184704" hpRegen="6.5" mp="1036.8" mpRegen="2.4" />
@@ -2201,7 +2201,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2214,7 +2214,7 @@
 			<skill name="DDMagic" id="4261" level="6" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3260.497312" hpRegen="7.5" mp="1097" mpRegen="2.7" />
@@ -2233,7 +2233,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2246,7 +2246,7 @@
 			<skill name="DDMagic" id="4261" level="6" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3426.914032" hpRegen="7.5" mp="1158" mpRegen="2.7" />
@@ -2265,7 +2265,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2278,7 +2278,7 @@
 			<skill name="DDMagic" id="4261" level="6" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3591.48344" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
@@ -2297,7 +2297,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2310,7 +2310,7 @@
 			<skill name="DDMagic" id="4261" level="6" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3753.227168" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
@@ -2329,7 +2329,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2342,7 +2342,7 @@
 			<skill name="DDMagic" id="4261" level="7" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3911.149104" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
@@ -2361,7 +2361,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2374,7 +2374,7 @@
 			<skill name="DDMagic" id="4261" level="7" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4064.245296" hpRegen="8.5" mp="1410" mpRegen="3" />
@@ -2393,7 +2393,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2406,7 +2406,7 @@
 			<skill name="DDMagic" id="4261" level="7" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4211.514176" hpRegen="8.5" mp="1475" mpRegen="3" />
@@ -2425,7 +2425,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2438,7 +2438,7 @@
 			<skill name="DDMagic" id="4261" level="7" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4351.967232" hpRegen="8.5" mp="1540.8" mpRegen="3" />
@@ -2457,7 +2457,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2470,7 +2470,7 @@
 			<skill name="DDMagic" id="4261" level="8" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2489,7 +2489,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2502,7 +2502,7 @@
 			<skill name="DDMagic" id="4261" level="8" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2521,7 +2521,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2534,7 +2534,7 @@
 			<skill name="DDMagic" id="4261" level="8" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2553,7 +2553,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2566,7 +2566,7 @@
 			<skill name="DDMagic" id="4261" level="8" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2585,7 +2585,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2598,7 +2598,7 @@
 			<skill name="DDMagic" id="4261" level="8" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2617,7 +2617,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2630,7 +2630,7 @@
 			<skill name="DDMagic" id="4261" level="8" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2649,7 +2649,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2662,7 +2662,7 @@
 			<skill name="DDMagic" id="4261" level="9" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2681,7 +2681,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2694,7 +2694,7 @@
 			<skill name="DDMagic" id="4261" level="9" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2713,7 +2713,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2726,7 +2726,7 @@
 			<skill name="DDMagic" id="4261" level="9" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2745,7 +2745,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2759,7 +2759,7 @@
 			<skill name="DDMagic" id="4261" level="9" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2778,7 +2778,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2792,7 +2792,7 @@
 			<skill name="DDMagic" id="4261" level="9" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2811,7 +2811,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2825,7 +2825,7 @@
 			<skill name="DDMagic" id="4261" level="9" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2844,7 +2844,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2858,7 +2858,7 @@
 			<skill name="DDMagic" id="4261" level="10" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2877,7 +2877,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2891,7 +2891,7 @@
 			<skill name="DDMagic" id="4261" level="10" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2910,7 +2910,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2924,7 +2924,7 @@
 			<skill name="DDMagic" id="4261" level="10" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2943,7 +2943,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2957,7 +2957,7 @@
 			<skill name="DDMagic" id="4261" level="10" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -2976,7 +2976,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2990,7 +2990,7 @@
 			<skill name="DDMagic" id="4261" level="10" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3009,7 +3009,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -3023,7 +3023,7 @@
 			<skill name="DDMagic" id="4261" level="10" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3042,7 +3042,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -3056,7 +3056,7 @@
 			<skill name="DDMagic" id="4261" level="11" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3075,7 +3075,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -3089,7 +3089,7 @@
 			<skill name="DDMagic" id="4261" level="11" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3108,7 +3108,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -3122,7 +3122,7 @@
 			<skill name="DDMagic" id="4261" level="11" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3141,7 +3141,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -3155,7 +3155,7 @@
 			<skill name="DDMagic" id="4261" level="11" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3174,7 +3174,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -3188,7 +3188,7 @@
 			<skill name="DDMagic" id="4261" level="11" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="4484.64" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3207,7 +3207,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />

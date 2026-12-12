@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * This packet is sent by the client to request entry into the Aden Laboratory.<br>
+ * It handles the initial request for normal play mode within the laboratory instance.
  * @author SaltyMike
  */
 public class RequestAdenLabNormalPlay extends ClientPacket

@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the experience information for the Magic Lamp UI to the client.<br>
+ * It allows the player to view specific details regarding their progress.
  * @author L2CCCP
  */
 public class ExMagicLampExpInfoUI extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new instance of {@code ExMagicLampExpInfoUI}.<br>
+	 * This constructor initializes the UI packet for a specific player.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExMagicLampExpInfoUI(Player player)
 	{
 		_player = player;

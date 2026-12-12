@@ -47,6 +47,8 @@ import instances.DreamDungeon.GustavsManor.GustavsManor;
 import instances.DreamDungeon.VentusTemple.VentusTemple;
 
 /**
+ * This class manages the logic and behavior for the {@code CatGuildsLair} instance.<br>
+ * It handles specific events, NPC spawning, and environmental interactions within this dungeon.
  * @author Index
  */
 public class CatGuildsLair extends InstanceScript
@@ -92,6 +94,11 @@ public class CatGuildsLair extends InstanceScript
 	private static InstanceTemplate CAT_LAIR_INSTANCE;
 	private static Location START_LOCATION;
 	
+	/**
+	 * Initializes a new instance of the {@code CatGuildsLair} class.<br>
+	 * This constructor sets up the required event listeners and monster IDs.<br>
+	 * It also triggers the initial setup logic for the dungeon.
+	 */
 	public CatGuildsLair()
 	{
 		super(INSTANCE_IDs);
@@ -102,6 +109,36 @@ public class CatGuildsLair extends InstanceScript
 		init();
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method checks if the {@code event} is {@code ADDITIONAL_WAVE}.<br>
+	 * If it is, it spawns new monsters and sets random titles.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance instance = npc.getInstanceWorld();
+		if ((instance == null) || (instance.getStatus() < CREATED))
+		{
+			return;
+		}
+		
+		if (event.equalsIgnoreCase("ADDITIONAL_WAVE"))
+		{
+			spawnNpcFromGroup(instance, "CatLair_Monsters_03");
+			setRandomTitles(instance, true);
+		}
+	}
+	
+	/**
+	 * Handles logic changes when the instance status updates.<br>
+	 * This method checks the current status of the {@code Instance}.<br>
+	 * It triggers specific actions like spawning NPCs or sending messages based on the state.
+	 * @param event The {@code OnInstanceStatusChange} object containing the new status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
@@ -139,7 +176,7 @@ public class CatGuildsLair extends InstanceScript
 				spawnNpcFromGroup(instance, "CatLair_Npc_02");
 				sendScreenMessage(instance, STRING_ID_03);
 				final Npc teleporterCat = instance.getNpc(instances.DreamDungeon.CatGuildsLair.TeleporterCat.TELEPORTER_CAT_NPC_ID);
-				startQuestTimer("ADDITIONAL_WAVE", 10_000, teleporterCat, null, false);
+				startScriptTimer("ADDITIONAL_WAVE", 10_000, teleporterCat, false);
 				break;
 			}
 			case BOSS_FIGHT:
@@ -158,24 +195,12 @@ public class CatGuildsLair extends InstanceScript
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		final Instance instance = npc.getInstanceWorld();
-		if ((instance == null) || (instance.getStatus() < CREATED))
-		{
-			return null;
-		}
-		
-		if (event.equalsIgnoreCase("ADDITIONAL_WAVE"))
-		{
-			spawnNpcFromGroup(instance, "CatLair_Monsters_03");
-			setRandomTitles(instance, true);
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * Spawns a random boss for the instance.<br>
+	 * It chooses between two different bosses based on a random chance.<br>
+	 * A screen message is sent to players before the boss appears.
+	 * @param instance The {@code Instance} where the boss will be spawned.
+	 */
 	private void spawnBoss(Instance instance)
 	{
 		final boolean random = Rnd.nextBoolean();
@@ -189,6 +214,13 @@ public class CatGuildsLair extends InstanceScript
 		spawnNpcFromGroup(instance, bossTemplate);
 	}
 	
+	/**
+	 * Assigns random titles to monsters within the instance.<br>
+	 * This method selects specific NPCs based on whether an additional wave is active.<br>
+	 * It then applies the {@code DREAM_WATCHER} title to all selected monsters.
+	 * @param instance The {@code Instance} where the monsters are located.
+	 * @param isAdditionalWave A boolean flag indicating if the extra monster group should be included.
+	 */
 	private void setRandomTitles(Instance instance, boolean isAdditionalWave)
 	{
 		final List<Npc> selectedMonsters = new CopyOnWriteArrayList<>();
@@ -236,6 +268,14 @@ public class CatGuildsLair extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Filters a list of {@code Npc} objects based on a specific group name.<br>
+	 * It checks each monster against the provided {@code groupName}.<br>
+	 * Only monsters belonging to that group are added to the result.
+	 * @param npcList The source list containing all current {@code Npc} entities.
+	 * @param groupName The name of the group to filter by.
+	 * @return A new {@code List} containing only the filtered {@code Npc} objects.
+	 */
 	private List<Npc> getNpcListByGroupName(CopyOnWriteArrayList<Npc> npcList, String groupName)
 	{
 		final List<Npc> newList = new ArrayList<>();
@@ -250,11 +290,26 @@ public class CatGuildsLair extends InstanceScript
 		return newList;
 	}
 	
+	/**
+	 * Checks if a specific {@code Npc} belongs to a given spawn group.<br>
+	 * This method verifies that the {@code Npc} and its associated templates are not {@code null}.<br>
+	 * It compares the group name against the provided {@code group} string using a case-insensitive check.
+	 * @param npc The {@code Npc} entity to check.
+	 * @param group The name of the spawn group to compare against.
+	 * @return {@code true} if the {@code Npc} belongs to the specified group, otherwise {@code false}.
+	 */
 	private static boolean isMonsterIsOneOfSpawnGroup(Npc npc, String group)
 	{
 		return (npc != null) && (npc.getSpawn() != null) && (npc.getSpawn().getNpcSpawnTemplate() != null) && (npc.getSpawn().getNpcSpawnTemplate().getGroup() != null) && (npc.getSpawn().getNpcSpawnTemplate().getGroup().getName() != null) && npc.getSpawn().getNpcSpawnTemplate().getGroup().getName().equalsIgnoreCase(group);
 	}
 	
+	/**
+	 * Spawns all NPCs belonging to a specific group within an instance.<br>
+	 * It retrieves the correct {@code SpawnGroup} list using the provided name.<br>
+	 * Each group is then processed to spawn its members into the {@code Instance}.
+	 * @param instance The {@code Instance} where the NPCs will be spawned.
+	 * @param group The unique identifier for the NPC group to spawn.
+	 */
 	private void spawnNpcFromGroup(Instance instance, String group)
 	{
 		for (SpawnGroup spawnGroup : CAT_LAIR_SPAWN_GROUPS.get(group))
@@ -263,6 +318,14 @@ public class CatGuildsLair extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the instance status based on specific kill conditions.<br>
+	 * It tracks progress for special monsters and handles boss completion.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was from a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -287,7 +350,8 @@ public class CatGuildsLair extends InstanceScript
 					break;
 				}
 				
-				if ((npc.getTitleString() == null) || !npc.getTitleString().equals(DREAM_WATCHER))
+				final NpcStringId titleString = npc.getTitleString();
+				if ((titleString == null) || !titleString.equals(DREAM_WATCHER))
 				{
 					return;
 				}
@@ -320,7 +384,8 @@ public class CatGuildsLair extends InstanceScript
 			}
 			case BOSS_FIGHT:
 			{
-				if ((npc.getTemplate().getId() == FELINE_KING) || (npc.getTemplate().getId() == FELINE_QUEEN))
+				final int templateId = npc.getTemplate().getId();
+				if ((templateId == FELINE_KING) || (templateId == FELINE_QUEEN))
 				{
 					instance.setStatus(FINISH_INSTANCE);
 				}
@@ -329,6 +394,13 @@ public class CatGuildsLair extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It checks if the instance status is valid before teleporting the player.<br>
+	 * The player is moved to the starting location of the dungeon.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -343,11 +415,24 @@ public class CatGuildsLair extends InstanceScript
 		super.onInstanceEnter(player, instance);
 	}
 	
+	/**
+	 * Sends a message to the screen for all players in an instance.<br>
+	 * The message is displayed at the top center of the screen.
+	 * @param instance The {@code Instance} where the message will be shown.
+	 * @param stringId The {@code NpcStringId} representing the text to display.
+	 */
 	public static void sendScreenMessage(Instance instance, NpcStringId stringId)
 	{
 		instance.broadcastPacket(new ExShowScreenMessage(stringId, ExShowScreenMessage.TOP_CENTER, 10000, true));
 	}
 	
+	/**
+	 * Determines if the Cat Lair instance should be created based on a random chance.<br>
+	 * This method checks if a random value is less than {@code 25}.<br>
+	 * If successful, it sets the status to {@code CREATED} and spawns the teleporter group.
+	 * @param instance The {@code Instance} object to modify.
+	 * @return {@code true} if the lair was successfully created, otherwise {@code false}.
+	 */
 	public static boolean calculateChanceForCatLair(Instance instance)
 	{
 		if (Rnd.get(100) < 25)
@@ -361,6 +446,11 @@ public class CatGuildsLair extends InstanceScript
 		return false;
 	}
 	
+	/**
+	 * Starts the Cat Lair instance for a specific player.<br>
+	 * This method updates the instance status and teleports the {@code Player}.
+	 * @param player The {@code Player} who will enter the instance.
+	 */
 	public static void startCatLairInstance(Player player)
 	{
 		final Instance instance = player.getInstanceWorld();
@@ -368,6 +458,11 @@ public class CatGuildsLair extends InstanceScript
 		player.teleToLocation(START_LOCATION, false);
 	}
 	
+	/**
+	 * Initializes the instance data for {@code CatGuildsLair}.<br>
+	 * It retrieves the template from {@code InstanceManager}.<br>
+	 * It sets the starting location and populates the spawn groups.
+	 */
 	private void init()
 	{
 		CAT_LAIR_INSTANCE = InstanceManager.getInstance().getInstanceTemplate(999999);
@@ -381,6 +476,11 @@ public class CatGuildsLair extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code CatGuildsLair} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new CatGuildsLair();

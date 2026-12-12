@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Step Into the Future (6)
+ */
 public class Q00006_StepIntoTheFuture extends Quest
 {
 	// NPCs
@@ -63,11 +66,21 @@ public class Q00006_StepIntoTheFuture extends Quest
 		{
 			case "30006-03.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.HUMAN) || (player.getLevel() < 3))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30033-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, BAULRO_LETTER, 1);
 				break;
@@ -77,7 +90,7 @@ public class Q00006_StepIntoTheFuture extends Quest
 				if (hasQuestItems(player, BAULRO_LETTER))
 				{
 					st.setCond(3, true);
-					takeItems(player, BAULRO_LETTER, 1);
+					takeItems(player, BAULRO_LETTER, -1);
 				}
 				else
 				{
@@ -87,6 +100,11 @@ public class Q00006_StepIntoTheFuture extends Quest
 			}
 			case "30006-06.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				giveItems(player, MARK_TRAVELER, 1);
 				rewardItems(player, SOE_GIRAN, 1);
 				st.exitQuest(false, true);

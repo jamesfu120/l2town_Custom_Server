@@ -1,34 +1,39 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00328_SenseForBusiness;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Sense for Business (328)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00328_SenseForBusiness extends Quest
 {
@@ -39,7 +44,7 @@ public class Q00328_SenseForBusiness extends Quest
 	// @formatter:off
 	static
 	{
-		MONSTER_EYES.put(20055, new int[] { 61, 62 });
+		MONSTER_EYES.put(20055, new int[] { 59, 60 });
 		MONSTER_EYES.put(20059, new int[] { 61, 62 });
 		MONSTER_EYES.put(20067, new int[] { 72, 74 });
 		MONSTER_EYES.put(20068, new int[] { 78, 79 });
@@ -75,91 +80,86 @@ public class Q00328_SenseForBusiness extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (event)
-			{
-				case "30436-03.htm":
-				{
-					qs.startQuest();
-					htmltext = event;
-					break;
-				}
-				case "30436-06.html":
-				{
-					qs.exitQuest(true, true);
-					htmltext = event;
-					break;
-				}
-			}
+			return null;
 		}
 		
-		return htmltext;
+		if (event.equals("trader_salient_q0328_03.htm") && qs.isCreated())
+		{
+			qs.startQuest();
+			return event;
+		}
+		
+		if (event.equals("trader_salient_q0328_06.html"))
+		{
+			qs.exitQuest(true, true);
+			return event;
+		}
+		
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = player.getLevel() < MIN_LEVEL ? "30436-01.htm" : "30436-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				final long carcass = getQuestItemsCount(player, MONSTER_EYE_CARCASS);
-				final long lens = getQuestItemsCount(player, MONSTER_EYE_LENS);
-				final long gizzards = getQuestItemsCount(player, BASILISK_GIZZARD);
-				if ((carcass + lens + gizzards) > 0)
-				{
-					giveAdena(player, ((carcass * MONSTER_EYE_CARCASS_ADENA) + (lens * MONSTER_EYE_LENS_ADENA) + (gizzards * BASILISK_GIZZARD_ADENA) + ((carcass + lens + gizzards) >= BONUS_COUNT ? BONUS : 0)), true);
-					takeItems(player, -1, MONSTER_EYE_CARCASS, MONSTER_EYE_LENS, BASILISK_GIZZARD);
-					htmltext = "30436-05.html";
-				}
-				else
-				{
-					htmltext = "30436-04.html";
-				}
-				break;
-			}
+			return player.getLevel() < MIN_LEVEL ? "trader_salient_q0328_01.htm" : "trader_salient_q0328_02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final long carcass = getQuestItemsCount(player, MONSTER_EYE_CARCASS);
+		final long lens = getQuestItemsCount(player, MONSTER_EYE_LENS);
+		final long gizzards = getQuestItemsCount(player, BASILISK_GIZZARD);
+		final long total = carcass + lens + gizzards;
+		if (total == 0)
+		{
+			return "trader_salient_q0328_04.html";
+		}
+		
+		giveAdena(player, ((carcass * MONSTER_EYE_CARCASS_ADENA) + (lens * MONSTER_EYE_LENS_ADENA) + (gizzards * BASILISK_GIZZARD_ADENA) + ((total >= BONUS_COUNT) ? BONUS : 0)), true);
+		takeItems(player, -1, MONSTER_EYE_CARCASS, MONSTER_EYE_LENS, BASILISK_GIZZARD);
+		return "trader_salient_q0328_05.html";
 	}
 	
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isStarted())
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
 		{
-			final int chance = getRandom(100);
-			if (MONSTER_EYES.containsKey(npc.getId()))
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		final int chance = getRandom(100);
+		final int[] eyeChances = MONSTER_EYES.get(npcId);
+		if (eyeChances != null)
+		{
+			if (chance < eyeChances[0])
 			{
-				if (chance < MONSTER_EYES.get(npc.getId())[0])
-				{
-					giveItems(player, MONSTER_EYE_CARCASS, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-				else if (chance < MONSTER_EYES.get(npc.getId())[1])
-				{
-					giveItems(player, MONSTER_EYE_LENS, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
+				giveItems(player, MONSTER_EYE_CARCASS, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
-			else if (MONSTER_BASILISKS.containsKey(npc.getId()))
+			else if (chance < eyeChances[1])
 			{
-				if (chance < MONSTER_BASILISKS.get(npc.getId()))
-				{
-					giveItems(player, BASILISK_GIZZARD, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
+				giveItems(player, MONSTER_EYE_LENS, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
+			return;
+		}
+		
+		final Integer gizzardChance = MONSTER_BASILISKS.get(npcId);
+		if ((gizzardChance != null) && (chance < gizzardChance.intValue()))
+		{
+			giveItems(player, BASILISK_GIZZARD, 1);
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

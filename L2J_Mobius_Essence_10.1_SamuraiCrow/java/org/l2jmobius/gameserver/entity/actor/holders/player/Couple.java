@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.IdManager;
 
 /**
+ * Represents a romantic relationship between two {@code Player} entities.<br>
+ * This class manages the data and logic associated with player couples in the game.
  * @author evill33t
  */
 public class Couple
@@ -41,6 +43,12 @@ public class Couple
 	private Calendar _affiancedDate;
 	private Calendar _weddingDate;
 	
+	/**
+	 * Creates a new {@code Couple} instance using a specific ID.<br>
+	 * This constructor loads the couple data from the database.<br>
+	 * It populates fields like player IDs and marriage status.
+	 * @param coupleId The unique identifier for the couple in the database.
+	 */
 	public Couple(int coupleId)
 	{
 		_id = coupleId;
@@ -70,6 +78,13 @@ public class Couple
 		}
 	}
 	
+	/**
+	 * Creates a new {@code Couple} instance using two players.<br>
+	 * This method initializes the IDs and dates for both players.<br>
+	 * It also saves the new couple record into the database.
+	 * @param player1 The first {@code Player} in the couple.
+	 * @param player2 The second {@code Player} in the couple.
+	 */
 	public Couple(Player player1, Player player2)
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -100,6 +115,11 @@ public class Couple
 		}
 	}
 	
+	/**
+	 * Updates the marriage status of a {@code Couple}.<br>
+	 * Sets the {@code _maried} flag to {@code true}.<br>
+	 * Records the current date as the wedding date in the database.
+	 */
 	public void marry()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -118,6 +138,11 @@ public class Couple
 		}
 	}
 	
+	/**
+	 * Ends the marriage between two players.<br>
+	 * Removes the couple record from the database.<br>
+	 * Logs an error if the database operation fails.
+	 */
 	public void divorce()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -132,31 +157,59 @@ public class Couple
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code Couple}.<br>
+	 * This ID is used to distinguish between different couples in the system.
+	 * @return The unique integer ID of the couple.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the first player in the couple.<br>
+	 * This value is stored as an {@code int}.
+	 * @return The {@code int} ID of the first player.
+	 */
 	public int getPlayer1Id()
 	{
 		return _player1Id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the second player in the couple.<br>
+	 * This value is stored as an {@code int}.
+	 * @return The {@code int} ID of the second player.
+	 */
 	public int getPlayer2Id()
 	{
 		return _player2Id;
 	}
 	
+	/**
+	 * Checks if the couple is currently married.
+	 * @return {@code true} if the couple is married, {@code false} otherwise.
+	 */
 	public boolean getMaried()
 	{
 		return _maried;
 	}
 	
+	/**
+	 * Retrieves the date when the couple became engaged.
+	 * @return the {@code Calendar} object representing the engagement date.
+	 */
 	public Calendar getAffiancedDate()
 	{
 		return _affiancedDate;
 	}
 	
+	/**
+	 * Retrieves the date of the wedding.<br>
+	 * This method returns the {@code Calendar} object stored in the private field.
+	 * @return the {@code Calendar} representing the wedding date.
+	 */
 	public Calendar getWeddingDate()
 	{
 		return _weddingDate;

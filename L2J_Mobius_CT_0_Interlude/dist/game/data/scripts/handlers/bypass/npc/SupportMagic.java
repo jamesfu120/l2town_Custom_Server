@@ -27,8 +27,11 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 
 /**
+ * Handles the logic for NPCs that perform support magic actions.<br>
+ * This class manages how specific {@code Npc} entities cast skills to assist players.
  * @author Mobius
  */
 public class SupportMagic implements IBypassHandler
@@ -40,8 +43,17 @@ public class SupportMagic implements IBypassHandler
 	
 	// Levels
 	private static final int LOWEST_LEVEL = 8;
-	private static final int HIGHEST_LEVEL = 25;
+	private static final int HIGHEST_LEVEL = 24;
 	
+	/**
+	 * Handles the support magic command for players interacting with an {@code Npc}.<br>
+	 * It checks the player level and class to apply specific buffs.<br>
+	 * Returns {@code true} if the command was processed successfully.
+	 * @param command The name of the command sent by the player.
+	 * @param player The {@code Player} instance who executed the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -78,70 +90,75 @@ public class SupportMagic implements IBypassHandler
 			
 			npc.setTarget(player);
 			
-			if ((player.getLevel() >= 8) && (player.getLevel() <= 24))
+			if ((level >= 8) && (level <= (player.isInCategory(CategoryType.BEGINNER_MAGE) ? 23 : 24)))
 			{
-				npc.doCast(SkillData.getInstance().getSkill(4322, 1)); // WindWalk
+				SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4322, 1)); // WindWalk
 			}
 			
-			if ((player.getLevel() >= 11) && (player.getLevel() <= 23))
+			if ((level >= 11) && (level <= 23))
 			{
-				npc.doCast(SkillData.getInstance().getSkill(4323, 1)); // Shield
+				SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4323, 1)); // Shield
 			}
 			
 			if (player.isInCategory(CategoryType.BEGINNER_MAGE))
 			{
-				if ((player.getLevel() >= 12) && (player.getLevel() <= 22))
+				if ((level >= 12) && (level <= 22))
 				{
-					npc.doCast(SkillData.getInstance().getSkill(4328, 1)); // Bless the Soul
+					SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4328, 1)); // Bless the Soul
 				}
 				
-				if ((player.getLevel() >= 13) && (player.getLevel() <= 21))
+				if ((level >= 13) && (level <= 21))
 				{
-					npc.doCast(SkillData.getInstance().getSkill(4329, 1)); // Acumen
+					SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4329, 1)); // Acumen
 				}
 				
-				if ((player.getLevel() >= 14) && (player.getLevel() <= 20))
+				if ((level >= 14) && (level <= 20))
 				{
-					npc.doCast(SkillData.getInstance().getSkill(4330, 1)); // Concentration
+					SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4330, 1)); // Concentration
 				}
 				
-				if ((player.getLevel() >= 15) && (player.getLevel() <= 19))
+				if ((level >= 15) && (level <= 19))
 				{
-					npc.doCast(SkillData.getInstance().getSkill(4331, 1)); // Empower
+					SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4331, 1)); // Empower
 				}
 			}
 			else
 			{
-				if ((player.getLevel() >= 12) && (player.getLevel() <= 22))
+				if ((level >= 12) && (level <= 22))
 				{
-					npc.doCast(SkillData.getInstance().getSkill(4324, 1)); // Bless the Body
+					SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4324, 1)); // Bless the Body
 				}
 				
-				if ((player.getLevel() >= 13) && (player.getLevel() <= 21))
+				if ((level >= 13) && (level <= 21))
 				{
-					npc.doCast(SkillData.getInstance().getSkill(4325, 1)); // Vampiric Rage
+					SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4325, 1)); // Vampiric Rage
 				}
 				
-				if ((player.getLevel() >= 14) && (player.getLevel() <= 20))
+				if ((level >= 14) && (level <= 20))
 				{
-					npc.doCast(SkillData.getInstance().getSkill(4326, 1)); // Regeneration
+					SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4326, 1)); // Regeneration
 				}
 				
-				if ((player.getLevel() >= 15) && (player.getLevel() <= 19))
+				if ((level >= 15) && (level <= 19))
 				{
-					npc.doCast(SkillData.getInstance().getSkill(4327, 1)); // Haste
+					SkillCaster.triggerCast(npc, player, SkillData.getInstance().getSkill(4327, 1)); // Haste
 				}
 			}
 			
-			if ((player.getLevel() >= 16) && (player.getLevel() <= 19))
+			if ((level >= 16) && (level <= 19))
 			{
-				player.doSimultaneousCast(SkillData.getInstance().getSkill(4338, 1)); // Life Cubic
+				SkillCaster.triggerCast(player, player, SkillData.getInstance().getSkill(4338, 1)); // Life Cubic
 			}
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

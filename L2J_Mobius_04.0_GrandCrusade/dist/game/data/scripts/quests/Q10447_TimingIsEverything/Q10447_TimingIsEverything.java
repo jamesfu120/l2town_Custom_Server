@@ -99,6 +99,11 @@ public class Q10447_TimingIsEverything extends Quest
 			}
 			case "33840-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

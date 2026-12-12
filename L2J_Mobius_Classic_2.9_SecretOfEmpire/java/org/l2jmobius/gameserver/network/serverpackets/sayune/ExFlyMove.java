@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.enums.SayuneType;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the movement of a {@code Sayune} entity in flight.<br>
+ * It synchronizes the position and orientation data to the client.
  * @author UnAfraid
  */
 public class ExFlyMove extends ServerPacket
@@ -36,6 +38,14 @@ public class ExFlyMove extends ServerPacket
 	private final int _mapId;
 	private final List<SayuneEntry> _locations;
 	
+	/**
+	 * Creates a new {@code ExFlyMove} packet for a specific player.<br>
+	 * This packet handles movement data for the {@code Sayune} system.
+	 * @param player The {@code Player} who is performing the move.
+	 * @param type The {@code SayuneType} associated with this action.
+	 * @param mapId The unique identifier of the current map.
+	 * @param locations A list of {@code SayuneEntry} objects containing coordinates.
+	 */
 	public ExFlyMove(Player player, SayuneType type, int mapId, List<SayuneEntry> locations)
 	{
 		_objectId = player.getObjectId();

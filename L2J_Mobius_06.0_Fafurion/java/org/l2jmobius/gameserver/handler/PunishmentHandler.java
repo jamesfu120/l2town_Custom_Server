@@ -22,41 +22,75 @@ import java.util.Map;
 import org.l2jmobius.gameserver.mechanics.punishment.PunishmentType;
 
 /**
- * This class manages handlers of punishments.
+ * This class manages the various handlers for different types of punishments.<br>
+ * It maps each {@code PunishmentType} to its corresponding {@code IPunishmentHandler}.
  * @author UnAfraid
  */
 public class PunishmentHandler implements IHandler<IPunishmentHandler, PunishmentType>
 {
 	private final Map<PunishmentType, IPunishmentHandler> _handlers = new EnumMap<>(PunishmentType.class);
 	
+	/**
+	 * Creates a new instance of the {@code PunishmentHandler}.<br>
+	 * This constructor is protected to restrict direct instantiation.<br>
+	 * Use {@code getInstance} instead.
+	 */
 	protected PunishmentHandler()
 	{
 	}
 	
+	/**
+	 * Registers a new punishment handler into the system.<br>
+	 * This method maps the handler to its specific {@code PunishmentType}.
+	 * @param handler The {@code IPunishmentHandler} instance to register.
+	 */
 	@Override
 	public void registerHandler(IPunishmentHandler handler)
 	{
 		_handlers.put(handler.getType(), handler);
 	}
 	
+	/**
+	 * Removes a specific handler from the internal registry.<br>
+	 * This method ensures that the {@code IPunishmentHandler} is no longer used.<br>
+	 * It uses synchronization to ensure thread safety during removal.
+	 * @param handler The {@code IPunishmentHandler} instance to be removed.
+	 */
 	@Override
 	public synchronized void removeHandler(IPunishmentHandler handler)
 	{
 		_handlers.remove(handler.getType());
 	}
 	
+	/**
+	 * Retrieves the handler associated with a specific punishment type.<br>
+	 * This method looks up the {@code IPunishmentHandler} in the internal map.
+	 * @param val The {@code PunishmentType} to look up.
+	 * @return The corresponding {@code IPunishmentHandler} or {@code null} if no handler is registered.
+	 */
 	@Override
 	public IPunishmentHandler getHandler(PunishmentType val)
 	{
 		return _handlers.get(val);
 	}
 	
+	/**
+	 * Returns the total number of registered handlers.<br>
+	 * This count corresponds to the size of the internal {@code Map}.
+	 * @return The number of active handlers.
+	 */
 	@Override
 	public int size()
 	{
 		return _handlers.size();
 	}
 	
+	/**
+	 * Returns the single global instance of {@code PunishmentHandler}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access punishment management features throughout the server.
+	 * @return The shared {@code PunishmentHandler} instance.
+	 */
 	public static PunishmentHandler getInstance()
 	{
 		return SingletonHolder.INSTANCE;

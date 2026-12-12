@@ -511,7 +511,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">10</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -524,10 +524,10 @@
 					<value level="10">30</value>
 					<value level="11">30</value>
 					<value level="12">30</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">20</value>
@@ -540,7 +540,7 @@
 					<value level="10">30</value>
 					<value level="11">30</value>
 					<value level="12">30</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="CriticalDamage">
 				<amount>
@@ -779,7 +779,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>50</amount>
+				<amount>5</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalDamage">
@@ -1311,7 +1311,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">20</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -1325,10 +1325,10 @@
 					<value level="11">25</value>
 					<value level="12">25</value>
 					<value level="13">25</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -1342,7 +1342,7 @@
 					<value level="11">25</value>
 					<value level="12">25</value>
 					<value level="13">25</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="MagicMpCost">
 				<amount>
@@ -2867,10 +2867,10 @@
 				<chance>30</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>30</SHOCK>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>30</SHOCK>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 			<effect name="MagicMpCost">
 				<amount>-5</amount>
@@ -2894,10 +2894,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>40</HOLD>
+				<OBSTRUCTION>40</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>40</HOLD>
+				<OBSTRUCTION>40</OBSTRUCTION>
 			</effect>
 			<effect name="VampiricAttack">
 				<amount>5</amount>
@@ -2951,14 +2951,14 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>50</amount>
+				<amount>5</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>20</SLEEP>
+				<STUPOR>20</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>20</SLEEP>
+				<STUPOR>20</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -2980,10 +2980,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<BLEED>20</BLEED>
+				<INFECTION>20</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>20</BLEED>
+				<INFECTION>20</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -3438,7 +3438,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>50</amount>
+				<amount>5</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">

@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the bonus to magical skill damage during PvE raids.<br>
+ * It applies a percentage-based increase to the player's stats.
  * @author Mobius
  */
 public class PveRaidMagicalSkillDamageBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new instance of {@code PveRaidMagicalSkillDamageBonus}.<br>
+	 * This constructor initializes the effect using a specific set of statistics.<br>
+	 * It applies the bonus to the {@code Stat.PVE_RAID_MAGICAL_SKILL_DAMAGE} stat.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public PveRaidMagicalSkillDamageBonus(StatSet params)
 	{
 		super(params, Stat.PVE_RAID_MAGICAL_SKILL_DAMAGE);

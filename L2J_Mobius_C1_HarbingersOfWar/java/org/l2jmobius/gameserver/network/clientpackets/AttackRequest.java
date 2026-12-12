@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * This packet is sent by the client to initiate an attack action.<br>
+ * It contains all necessary data for the server to process a combat move from a {@code Player}.
+ */
 public class AttackRequest extends ClientPacket
 {
 	// cddddc

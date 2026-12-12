@@ -36,14 +36,28 @@ import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.handler.IActionShiftHandler;
 import org.l2jmobius.gameserver.managers.ScriptManager;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 
 import handlers.bypass.npc.NpcViewMod;
 
+/**
+ * Handles the logic for when a player shift-clicks on an {@code Npc}.<br>
+ * This class processes interactions such as opening dialogues or triggering specific scripts.<br>
+ * It ensures that the correct actions are performed based on the {@code Npc} data.
+ */
 public class NpcShiftClick implements IActionShiftHandler
 {
+	/**
+	 * Handles the shift-click action for a {@code Player} on a {@code WorldObject}.<br>
+	 * If the player is a GM, it displays detailed NPC information in an HTML window.<br>
+	 * The method populates various stats like HP, MP, and AI details into the message.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the interaction is active.
+	 * @return {@code true} if the action was successfully handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -96,10 +110,10 @@ public class NpcShiftClick implements IActionShiftHandler
 			html.replace("%collision_radius%", String.valueOf(npc.getTemplate().getFCollisionRadius()));
 			html.replace("%collision_height%", String.valueOf(npc.getTemplate().getFCollisionHeight()));
 			html.replace("%clanHall%", clanHall != null ? clanHall.getName() : "none");
-			html.replace("%mpRewardValue%", npc.getTemplate().getMpRewardValue());
-			html.replace("%mpRewardTicks%", npc.getTemplate().getMpRewardTicks());
-			html.replace("%mpRewardType%", npc.getTemplate().getMpRewardType().name());
-			html.replace("%mpRewardAffectType%", npc.getTemplate().getMpRewardAffectType().name());
+			html.replace("%manaRewardValue%", npc.getTemplate().getManaRewardValue());
+			html.replace("%manaRewardTicks%", npc.getTemplate().getManaRewardTicks());
+			html.replace("%manaRewardType%", npc.getTemplate().getManaRewardType().name());
+			html.replace("%manaRewardGroup%", npc.getTemplate().getManaRewardGroup().name());
 			html.replace("%loc2d%", String.valueOf((int) player.calculateDistance2D(npc)));
 			html.replace("%loc3d%", String.valueOf((int) player.calculateDistance3D(npc)));
 			
@@ -185,7 +199,7 @@ public class NpcShiftClick implements IActionShiftHandler
 				html.replace("%ai_enemy_clan%", "");
 			}
 			
-			final String routeName = WalkingManager.getInstance().getRouteName(npc);
+			final String routeName = WalkingTaskManager.getInstance().getRouteName(npc);
 			if (!routeName.isEmpty())
 			{
 				html.replace("%route%", "<tr><td><table width=270 border=0><tr><td width=100><font color=LEVEL>Route:</font></td><td align=right width=170>" + routeName + "</td></tr></table></td></tr>");
@@ -217,6 +231,11 @@ public class NpcShiftClick implements IActionShiftHandler
 		return true;
 	}
 	
+	/**
+	 * Returns the {@code InstanceType} for this action.<br>
+	 * This method identifies the type of instance associated with the handler.
+	 * @return the {@code InstanceType} value.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is used to display the equipment upgrade system information to the client.<br>
+ * It handles the visual representation of the upgrade interface for players.
  * @author Mobius
  */
 public class ExShowUpgradeSystem extends AbstractItemPacket
@@ -36,7 +38,7 @@ public class ExShowUpgradeSystem extends AbstractItemPacket
 		ServerPackets.EX_SHOW_UPGRADE_SYSTEM.writeId(this, buffer);
 		buffer.writeShort(1); // Flag
 		buffer.writeShort(100); // CommissionRatio
-		buffer.writeInt(0); // MaterialItemId (array)
-		buffer.writeInt(0); // MaterialRatio (array)
+		buffer.writeInt(0); // MaterialItemId (array size)
+		buffer.writeInt(0); // MaterialRatio (array size)
 	}
 }

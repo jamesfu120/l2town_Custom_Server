@@ -36,7 +36,7 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 /**
  * Revenge, One Step at a Time (10892)
  * @URL https://l2wiki.com/Revenge,_One_Step_at_a_Time
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10892_RevengeOneStepAtATime extends Quest
 {
@@ -107,12 +107,22 @@ public class Q10892_RevengeOneStepAtATime extends Quest
 			}
 			case "34425-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34425-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, ELCYUM_CRYSTAL, 3);
 				giveItems(player, RUNE_STONE, 1);
 				addExpAndSp(player, 543832495200L, 543832200);

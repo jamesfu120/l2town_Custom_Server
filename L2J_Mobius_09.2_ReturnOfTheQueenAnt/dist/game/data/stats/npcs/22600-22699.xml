@@ -1092,6 +1092,9 @@
 	</npc>
 	<npc id="22616" level="81" type="Monster" name="Seed of Pain">
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
+			<param name="Skill03_Probability" value="30" />
 			<skill name="Skill01_ID" id="5882" level="1" />
 			<skill name="Skill02_ID" id="5890" level="1" />
 			<skill name="Skill03_ID" id="5905" level="1" />
@@ -2680,6 +2683,8 @@
 	<npc id="22642" level="78" type="Monster" name="Lavastone Golem">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill02_Probablity" value="2000" />
+			<param name="Skill02_Check_Dist" value="1" />
 			<skill name="Skill01_ID" id="4591" level="9" />
 			<skill name="Skill02_ID" id="4047" level="9" />
 		</parameters>
@@ -2734,6 +2739,8 @@
 	<npc id="22643" level="78" type="Monster" name="Magma Golem">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill02_Probablity" value="2000" />
+			<param name="Skill02_Check_Dist" value="1" />
 			<skill name="Skill01_ID" id="4157" level="9" />
 			<skill name="Skill02_ID" id="4047" level="9" />
 		</parameters>
@@ -3125,6 +3132,9 @@
 			<minions name="Privates2">
 				<npc id="22684" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4254" level="9" />
 			<skill name="SelfBuff" id="6145" level="1" />
 			<skill name="SelfDeBuff1" id="5699" level="7" />
@@ -3214,6 +3224,9 @@
 			<minions name="Privates2">
 				<npc id="22686" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4254" level="9" />
 			<skill name="SelfBuff" id="6145" level="1" />
 			<skill name="SelfDeBuff1" id="5699" level="7" />
@@ -4556,6 +4569,12 @@
 	<npc id="22696" level="81" type="Monster" name="Ragna Orc Shaman" title="Spirit Infested">
 		<parameters>
 			<param name="SelfRangeHealProb" value="1000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4158" level="9" />
 			<skill name="Skill02_ID" id="4160" level="9" />
 			<skill name="SelfRangeHeal" id="4613" level="9" />
@@ -4640,6 +4659,12 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="DeBuffProb" value="2000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<minions name="Privates1">
 				<npc id="22696" count="1" respawnTime="0" weightPoint="1" />
 			</minions>

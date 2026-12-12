@@ -20,7 +20,6 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.data.xml.SkillTreeData;
@@ -46,7 +45,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowUsm;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
 /**
- * AwakeningMaster AI.
+ * This class handles the artificial intelligence for the {@code AwakeningMaster} NPC.<br>
+ * It manages interactions related to player awakening and class transitions on Talking Island.
  * @author Sdw
  */
 public class AwakeningMaster extends Script
@@ -88,6 +88,11 @@ public class AwakeningMaster extends Script
 	// private static final SkillHolder SIGEL_POWER = new SkillHolder(16396, 1);
 	// private static final SkillHolder AEORE_POWER = new SkillHolder(16397, 1);
 	
+	/**
+	 * Private constructor for the {@code AwakeningMaster} class.<br>
+	 * This constructor initializes the required NPCs and talk IDs.<br>
+	 * It registers data for all masters in the awakening system.
+	 */
 	private AwakeningMaster()
 	{
 		addStartNpc(SIGEL_MASTER, TYRR_MASTER, OTHELL_MASTER, YUL_MASTER, FEOH_MASTER, ISS_MASTER, WYNN_MASTER, AEORE_MASTER);
@@ -95,6 +100,15 @@ public class AwakeningMaster extends Script
 		addFirstTalkId(SIGEL_MASTER, TYRR_MASTER, OTHELL_MASTER, YUL_MASTER, FEOH_MASTER, ISS_MASTER, WYNN_MASTER, AEORE_MASTER);
 	}
 	
+	/**
+	 * Handles specific events triggered by players interacting with NPCs.<br>
+	 * This method checks quest requirements and player categories to determine the correct response.<br>
+	 * It can return HTML text or trigger class changes for awakened classes.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -109,9 +123,10 @@ public class AwakeningMaster extends Script
 		{
 			case "awakening":
 			{
+				final int npcId = npc.getId();
 				if (hasQuestItems(player, SCROLL_OF_AFTERLIFE) && (player.getLevel() > 84) && player.isInCategory(CategoryType.FOURTH_CLASS_GROUP))
 				{
-					switch (npc.getId())
+					switch (npcId)
 					{
 						case SIGEL_MASTER:
 						{
@@ -180,13 +195,14 @@ public class AwakeningMaster extends Script
 					}
 					
 					// Fix for Female Soulhounds
-					if (player.getPlayerClass() == PlayerClass.FEMALE_SOUL_HOUND)
+					final PlayerClass playerClass = player.getPlayerClass();
+					if (playerClass == PlayerClass.FEMALE_SOUL_HOUND)
 					{
 						player.sendPacket(new ExChangeToAwakenedClass(PlayerClass.FEOH_SOUL_HOUND.getId()));
 					}
 					else
 					{
-						for (PlayerClass newClass : player.getPlayerClass().getNextClasses())
+						for (PlayerClass newClass : playerClass.getNextClasses())
 						{
 							player.sendPacket(new ExChangeToAwakenedClass(newClass.getId()));
 						}
@@ -194,7 +210,7 @@ public class AwakeningMaster extends Script
 				}
 				else
 				{
-					return npc.getId() + "-no.htm";
+					return npcId + "-no.htm";
 				}
 				break;
 			}
@@ -204,17 +220,35 @@ public class AwakeningMaster extends Script
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "AWAKENING_END":
+			{
+				player.sendPacket(ExShowUsm.AWAKENING_END);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the dialogue logic when a player talks to an NPC for the first time.<br>
+	 * It checks if the {@code Player} is of the {@code Race}.ERTHEIA race.<br>
+	 * If so, it returns the Ertheia specific dialogue file.<br>
+	 * Otherwise, it returns the default HTML dialogue file based on the {@code Npc} ID.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
+	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		if (player.getRace() == Race.ERTHEIA)
 		{
 			// Ertheia dual class quest
 			/*
-			 * final QuestState qs = player.getQuestState(Q10472_WindsOfFateEncroachingShadows.class.getSimpleName()); if (qs != null) { if ((npc.getId() == WYNN_MASTER) && qs.isCond(8)) { return setNextErtheiaQuestState(npc, qs, WYNN_MASTER, 9, WYNN_POWER); } else if ((npc.getId() == FEOH_MASTER)
-			 * && qs.isCond(9)) { return setNextErtheiaQuestState(npc, qs, FEOH_MASTER, 10, FEOH_POWER); } else if ((npc.getId() == TYRR_MASTER) && qs.isCond(10)) { return setNextErtheiaQuestState(npc, qs, TYRR_MASTER, 11, TYRR_POWER); } else if ((npc.getId() == OTHELL_MASTER) && qs.isCond(11)) {
-			 * return setNextErtheiaQuestState(npc, qs, OTHELL_MASTER, 12, OTHELL_POWER); } else if ((npc.getId() == ISS_MASTER) && qs.isCond(12)) { return setNextErtheiaQuestState(npc, qs, ISS_MASTER, 13, ISS_POWER); } else if ((npc.getId() == YUL_MASTER) && qs.isCond(13)) { return
-			 * setNextErtheiaQuestState(npc, qs, YUL_MASTER, 14, YUL_POWER); } else if ((npc.getId() == SIGEL_MASTER) && qs.isCond(14)) { return setNextErtheiaQuestState(npc, qs, SIGEL_MASTER, 15, SIGEL_POWER); } else if ((npc.getId() == AEORE_MASTER) && qs.isCond(15)) { return
-			 * setNextErtheiaQuestState(npc, qs, AEORE_MASTER, 16, AEORE_POWER); } }
+			 * final QuestState qs = player.getQuestState(Q10472_WindsOfFateEncroachingShadows.class.getSimpleName()); if (qs != null) { if ((npc.getId() == WYNN_MASTER) && qs.isCond(8)) { return setNextErtheiaQuestState(npc, qs, WYNN_MASTER, 9, WYNN_POWER); } else if ((npc.getId() == FEOH_MASTER) && qs.isCond(9)) { return setNextErtheiaQuestState(npc, qs, FEOH_MASTER, 10, FEOH_POWER); } else if ((npc.getId() == TYRR_MASTER) && qs.isCond(10)) { return setNextErtheiaQuestState(npc, qs, TYRR_MASTER, 11, TYRR_POWER); } else if ((npc.getId() == OTHELL_MASTER) && qs.isCond(11)) { return setNextErtheiaQuestState(npc, qs, OTHELL_MASTER, 12, OTHELL_POWER); } else if ((npc.getId() == ISS_MASTER) && qs.isCond(12)) { return setNextErtheiaQuestState(npc, qs, ISS_MASTER, 13, ISS_POWER); } else if ((npc.getId() == YUL_MASTER) && qs.isCond(13)) { return setNextErtheiaQuestState(npc, qs, YUL_MASTER, 14, YUL_POWER); } else if ((npc.getId() == SIGEL_MASTER) && qs.isCond(14)) { return setNextErtheiaQuestState(npc, qs, SIGEL_MASTER, 15, SIGEL_POWER); } else if ((npc.getId() == AEORE_MASTER) && qs.isCond(15)) { return setNextErtheiaQuestState(npc, qs, AEORE_MASTER, 16, AEORE_POWER); } }
 			 */
 			return "ertheia.html";
 		}
@@ -226,6 +260,13 @@ public class AwakeningMaster extends Script
 	 * private String setNextErtheiaQuestState(Npc npc, QuestState qs, int npcId, int cond, SkillHolder skill) { npc.setTarget(qs.getPlayer()); npc.doCast(skill.getSkill()); qs.setCond(cond, true); return npcId + "-01.html"; }
 	 */
 	
+	/**
+	 * Handles the logic when a player changes to an awakened class.<br>
+	 * This method validates requirements such as level, category, and inventory weight.<br>
+	 * It consumes the required scroll and updates the player's class and skills.<br>
+	 * Finally, it rewards the player with items and broadcasts their new status.
+	 * @param event The {@code OnPlayerChangeToAwakenedClass} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_CHANGE_TO_AWAKENED_CLASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerChangeToAwakenedClass(OnPlayerChangeToAwakenedClass event)
@@ -241,7 +282,8 @@ public class AwakeningMaster extends Script
 			return;
 		}
 		
-		if (player.isHero() || Hero.getInstance().isUnclaimedHero(player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if (player.isHero() || Hero.getInstance().isUnclaimedHero(objectId))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_AWAKEN_WHEN_YOU_ARE_A_HERO_OR_ON_THE_WAIT_LIST_FOR_HERO_STATUS);
 			return;
@@ -298,7 +340,7 @@ public class AwakeningMaster extends Script
 		player.broadcastUserInfo(UserInfoType.BASIC_INFO, UserInfoType.MAX_HPCPMP);
 		player.broadcastInfo();
 		
-		player.broadcastPacket(new SocialAction(player.getObjectId(), 20));
+		player.broadcastPacket(new SocialAction(objectId, 20));
 		for (Entry<CategoryType, Integer> ent : AWAKE_POWER.entrySet())
 		{
 			if (player.isInCategory(ent.getKey()))
@@ -317,9 +359,14 @@ public class AwakeningMaster extends Script
 		
 		player.sendSkillList();
 		
-		ThreadPool.schedule(() -> player.sendPacket(ExShowUsm.AWAKENING_END), 10000);
+		startScriptTimer("AWAKENING_END", 10000, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code AwakeningMaster} class.<br>
+	 * It initializes a new instance of the {@code AwakeningMaster}.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new AwakeningMaster();

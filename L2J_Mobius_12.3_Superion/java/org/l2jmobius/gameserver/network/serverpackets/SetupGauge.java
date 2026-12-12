@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet handles the initial configuration of the gauge system for the client.<br>
+ * It ensures that the client is properly synchronized with the server's gauge settings.
+ */
 public class SetupGauge extends ServerPacket
 {
 	public static final int BLUE = 0;
@@ -35,6 +39,13 @@ public class SetupGauge extends ServerPacket
 	private final int _time2;
 	private final int _objectId;
 	
+	/**
+	 * Initializes a new {@code SetupGauge} packet.<br>
+	 * This method sets the initial values for the gauge object.
+	 * @param objectId The unique identifier of the object.
+	 * @param dat1 The color value for the gauge.
+	 * @param time The current time value for the gauge.
+	 */
 	public SetupGauge(int objectId, int dat1, int time)
 	{
 		_objectId = objectId;
@@ -43,6 +54,14 @@ public class SetupGauge extends ServerPacket
 		_time2 = time;
 	}
 	
+	/**
+	 * This constructor initializes a new {@code SetupGauge} packet.<br>
+	 * It sets the visual properties and timing for a gauge object.
+	 * @param objectId The unique identifier of the object.
+	 * @param color The color value for the gauge.
+	 * @param currentTime The current progress time.
+	 * @param maxTime The maximum duration of the gauge.
+	 */
 	public SetupGauge(int objectId, int color, int currentTime, int maxTime)
 	{
 		_objectId = objectId;

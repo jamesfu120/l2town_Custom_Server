@@ -20,7 +20,12 @@
  */
 package org.l2jmobius.gameserver.entity.item.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
+ * Defines the different categories of special items available in the game.<br>
+ * This enumeration is used to identify specific item behaviors and properties.
  * @author Nik, Mobius
  */
 public enum SpecialItemType
@@ -30,30 +35,48 @@ public enum SpecialItemType
 	FAME(-300),
 	FIELD_CYCLE_POINTS(-400),
 	RAIDBOSS_POINTS(-500),
-	HONOR_COINS(-700);
+	HONOR_COINS(-700),
+	ILLUSORY_POINTS(-1100);
 	
 	private final int _clientId;
 	
+	/**
+	 * Creates a new instance of {@code SpecialItemType}.<br>
+	 * This constructor initializes the internal client identifier.
+	 * @param clientId The unique ID associated with this item type.
+	 */
 	private SpecialItemType(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code SpecialItemType}.<br>
+	 * This ID is used to map the item type to its specific internal value.
+	 * @return The integer ID associated with this item type.
+	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
-	public static SpecialItemType getByClientId(int clientId)
+	private static final Map<Integer, SpecialItemType> BY_CLIENT_ID = new HashMap<>(values().length);
+	static
 	{
 		for (SpecialItemType type : values())
 		{
-			if (type.getClientId() == clientId)
-			{
-				return type;
-			}
+			BY_CLIENT_ID.put(type.getClientId(), type);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves a {@code SpecialItemType} based on its unique client ID.<br>
+	 * This method searches the internal mapping for the provided {@code clientId}.
+	 * @param clientId The unique identifier of the special item type.
+	 * @return The corresponding {@code SpecialItemType} or {@code null} if not found.
+	 */
+	public static SpecialItemType getByClientId(int clientId)
+	{
+		return BY_CLIENT_ID.get(clientId);
 	}
 }

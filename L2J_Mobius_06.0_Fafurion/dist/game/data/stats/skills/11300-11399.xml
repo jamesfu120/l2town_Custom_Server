@@ -471,7 +471,21 @@
 			<value level="12">107</value>
 			<value level="13">109</value>
 		</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>
+			<value level="1">105</value>
+			<value level="2">105</value>
+			<value level="3">105</value>
+			<value level="4">105</value>
+			<value level="5">105</value>
+			<value level="6">105</value>
+			<value level="7">105</value>
+			<value level="8">105</value>
+			<value level="9">105</value>
+			<value level="10">105</value>
+			<value level="11">105</value>
+			<value level="12">115</value>
+			<value level="13">126</value>
+		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
 			<condition name="OpCompanion">
@@ -1243,15 +1257,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -1285,15 +1309,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -1327,15 +1361,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -1377,15 +1421,25 @@
 		<hitTime>1490</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
 		<trait>AGGRESSION</trait>
@@ -1413,15 +1467,25 @@
 		<hitTime>1490</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
 		<trait>SHOCK</trait>
@@ -1449,15 +1513,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>1490</hitTime>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -1511,15 +1585,25 @@
 		<hitTime>100</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
@@ -1564,15 +1648,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>2200</hitTime>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -1610,15 +1704,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>2900</hitTime>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -1646,15 +1750,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -1688,15 +1802,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -1730,15 +1854,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -1780,15 +1914,25 @@
 		<hitTime>1490</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
 		<trait>AGGRESSION</trait>
@@ -1816,15 +1960,25 @@
 		<hitTime>1490</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
 		<trait>SHOCK</trait>
@@ -1852,15 +2006,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>1490</hitTime>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -1914,15 +2078,25 @@
 		<hitTime>100</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
@@ -1967,15 +2141,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>2200</hitTime>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -2013,15 +2197,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>2900</hitTime>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -2049,15 +2243,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -2091,15 +2295,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -2133,15 +2347,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">350</value>
-			<value level="2">360</value>
-			<value level="3">375</value>
-			<value level="4">390</value>
-			<value level="5">405</value>
-			<value level="6">420</value>
-			<value level="7">435</value>
-			<value level="8">455</value>
+			<value level="1">280</value>
+			<value level="2">288</value>
+			<value level="3">300</value>
+			<value level="4">312</value>
+			<value level="5">324</value>
+			<value level="6">336</value>
+			<value level="7">348</value>
+			<value level="8">364</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+			<value level="5">81</value>
+			<value level="6">84</value>
+			<value level="7">87</value>
+			<value level="8">91</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -2183,15 +2407,25 @@
 		<hitTime>1490</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
 		<trait>AGGRESSION</trait>
@@ -2219,15 +2453,25 @@
 		<hitTime>1490</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
 		<trait>SHOCK</trait>
@@ -2255,15 +2499,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>1490</hitTime>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -2317,15 +2571,25 @@
 		<hitTime>100</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
@@ -2370,15 +2634,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>2200</hitTime>
 		<mpConsume>
-			<value level="1">48</value>
-			<value level="2">50</value>
-			<value level="3">52</value>
-			<value level="4">54</value>
-			<value level="5">56</value>
-			<value level="6">58</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">43</value>
+			<value level="5">45</value>
+			<value level="6">46</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">12</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -2416,15 +2690,25 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>2900</hitTime>
 		<mpConsume>
-			<value level="1">73</value>
-			<value level="2">76</value>
-			<value level="3">79</value>
-			<value level="4">81</value>
-			<value level="5">84</value>
-			<value level="6">87</value>
-			<value level="7">90</value>
-			<value level="8">93</value>
+			<value level="1">58</value>
+			<value level="2">61</value>
+			<value level="3">63</value>
+			<value level="4">65</value>
+			<value level="5">67</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">16</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">17</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -2834,15 +3118,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">61</value>
-			<value level="2">67</value>
-			<value level="3">73</value>
-			<value level="4">79</value>
-			<value level="5">82</value>
-			<value level="6">85</value>
-			<value level="7">88</value>
-			<value level="8">91</value>
+			<value level="1">49</value>
+			<value level="2">54</value>
+			<value level="3">58</value>
+			<value level="4">63</value>
+			<value level="5">65</value>
+			<value level="6">67</value>
+			<value level="7">69</value>
+			<value level="8">71</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">13</value>
+			<value level="3">15</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">18</value>
+			<value level="7">19</value>
+			<value level="8">20</value>
+		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
@@ -3309,15 +3603,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">61</value>
-			<value level="2">67</value>
-			<value level="3">73</value>
-			<value level="4">79</value>
-			<value level="5">82</value>
-			<value level="6">85</value>
-			<value level="7">88</value>
-			<value level="8">91</value>
+			<value level="1">49</value>
+			<value level="2">54</value>
+			<value level="3">58</value>
+			<value level="4">63</value>
+			<value level="5">65</value>
+			<value level="6">67</value>
+			<value level="7">69</value>
+			<value level="8">71</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">13</value>
+			<value level="3">15</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">18</value>
+			<value level="7">19</value>
+			<value level="8">20</value>
+		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="CriticalDamage">
@@ -3784,15 +4088,25 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">61</value>
-			<value level="2">67</value>
-			<value level="3">73</value>
-			<value level="4">79</value>
-			<value level="5">82</value>
-			<value level="6">85</value>
-			<value level="7">88</value>
-			<value level="8">91</value>
+			<value level="1">49</value>
+			<value level="2">54</value>
+			<value level="3">58</value>
+			<value level="4">63</value>
+			<value level="5">65</value>
+			<value level="6">67</value>
+			<value level="7">69</value>
+			<value level="8">71</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">13</value>
+			<value level="3">15</value>
+			<value level="4">16</value>
+			<value level="5">17</value>
+			<value level="6">18</value>
+			<value level="7">19</value>
+			<value level="8">20</value>
+		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -4168,16 +4482,27 @@
 			<value fromLevel="3" toLevel="7" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
 		</magicCriticalRate>
 		<mpConsume>
-			<value level="1">53</value>
-			<value level="2">60</value>
-			<value level="3">67</value>
-			<value level="4">70</value>
-			<value level="5">73</value>
-			<value level="6">76</value>
-			<value level="7">79</value>
-			<value level="8">82</value>
-			<value level="9">85</value>
+			<value level="1">43</value>
+			<value level="2">48</value>
+			<value level="3">54</value>
+			<value level="4">56</value>
+			<value level="5">58</value>
+			<value level="6">60</value>
+			<value level="7">62</value>
+			<value level="8">64</value>
+			<value level="9">66</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">12</value>
+			<value level="3">13</value>
+			<value level="4">14</value>
+			<value level="5">15</value>
+			<value level="6">16</value>
+			<value level="7">17</value>
+			<value level="8">18</value>
+			<value level="9">19</value>
+		</mpInitialConsume>
 		<reuseDelay>2400</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -4649,14 +4974,27 @@
 			<value fromLevel="3" toLevel="7" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
 		</magicCriticalRate>
 		<mpConsume>
-			<value level="1">53</value>
-			<value level="2">60</value>
-			<value level="3">67</value>
-			<value level="4">70</value>
-			<value level="5">73</value>
-			<value level="6">76</value>
-			<value level="7">79</value>
+			<value level="1">43</value>
+			<value level="2">48</value>
+			<value level="3">54</value>
+			<value level="4">56</value>
+			<value level="5">58</value>
+			<value level="6">60</value>
+			<value level="7">62</value>
+			<value level="8">64</value>
+			<value level="9">66</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">12</value>
+			<value level="3">13</value>
+			<value level="4">14</value>
+			<value level="5">15</value>
+			<value level="6">16</value>
+			<value level="7">17</value>
+			<value level="8">18</value>
+			<value level="9">19</value>
+		</mpInitialConsume>
 		<reuseDelay>2400</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -5076,16 +5414,27 @@
 			<value fromLevel="3" toLevel="9" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
 		</magicCriticalRate>
 		<mpConsume>
-			<value level="1">53</value>
-			<value level="2">60</value>
-			<value level="3">67</value>
-			<value level="4">70</value>
-			<value level="5">73</value>
-			<value level="6">76</value>
-			<value level="7">79</value>
-			<value level="8">82</value>
-			<value level="9">85</value>
+			<value level="1">43</value>
+			<value level="2">48</value>
+			<value level="3">54</value>
+			<value level="4">56</value>
+			<value level="5">58</value>
+			<value level="6">60</value>
+			<value level="7">62</value>
+			<value level="8">64</value>
+			<value level="9">66</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">12</value>
+			<value level="3">13</value>
+			<value level="4">14</value>
+			<value level="5">15</value>
+			<value level="6">16</value>
+			<value level="7">17</value>
+			<value level="8">18</value>
+			<value level="9">19</value>
+		</mpInitialConsume>
 		<reuseDelay>2400</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -5231,13 +5580,18 @@
 		<coolTime>500</coolTime>
 		<effectRange>1100</effectRange>
 		<hitTime>1500</hitTime>
-		<itemConsumeCount>15</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">15</value>
+			<value level="2">15</value>
+			<value level="3">0</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">137</value>
-			<value level="2">132</value>
-			<value level="3">137</value>
+			<value level="1">110</value>
+			<value level="2">115</value>
+			<value level="3">110</value>
 		</mpConsume>
+		<mpInitialConsume>27</mpInitialConsume>
 		<reuseDelay>400000</reuseDelay>
 		<effects>
 			<effect name="SummonNpc">
@@ -5345,7 +5699,8 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>128</mpConsume>
+		<mpConsume>102</mpConsume>
+		<mpInitialConsume>26</mpInitialConsume>
 		<reuseDelay>50000</reuseDelay>
 		<effects>
 			<effect name="SummonNpc">
@@ -5376,13 +5731,22 @@
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
 		<hitTime>1000</hitTime>
-		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">1</value>
+			<value level="2">0</value>
+			<value level="3">0</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
-			<value level="1">108</value>
-			<value level="2">104</value>
-			<value level="3">108</value>
+			<value level="1">86</value>
+			<value level="2">83</value>
+			<value level="3">86</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">22</value>
+			<value level="2">21</value>
+			<value level="3">22</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="OpCallPc" />
@@ -5465,13 +5829,21 @@
 			<value level="6">107</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">394</value>
-			<value level="2">382</value>
-			<value level="3">394</value>
-			<value level="4">394</value>
-			<value level="5">409</value>
-			<value level="6">424</value>
+			<value level="1">315</value>
+			<value level="2">306</value>
+			<value level="3">315</value>
+			<value level="4">315</value>
+			<value level="5">330</value>
+			<value level="6">345</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">79</value>
+			<value level="2">76</value>
+			<value level="3">79</value>
+			<value level="4">79</value>
+			<value level="5">79</value>
+			<value level="6">79</value>
+		</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -5737,18 +6109,31 @@
 			<value level="11">110</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">465</value>
-			<value level="2">475</value>
-			<value level="3">485</value>
-			<value level="4">495</value>
-			<value level="5">505</value>
-			<value level="6">515</value>
-			<value level="7">525</value>
-			<value level="8">535</value>
-			<value level="9">545</value>
-			<value level="10">555</value>
-			<value level="11">565</value>
+			<value level="1">372</value>
+			<value level="2">380</value>
+			<value level="3">388</value>
+			<value level="4">396</value>
+			<value level="5">404</value>
+			<value level="6">412</value>
+			<value level="7">420</value>
+			<value level="8">428</value>
+			<value level="9">436</value>
+			<value level="10">444</value>
+			<value level="11">452</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">93</value>
+			<value level="2">95</value>
+			<value level="3">97</value>
+			<value level="4">99</value>
+			<value level="5">101</value>
+			<value level="6">103</value>
+			<value level="7">105</value>
+			<value level="8">107</value>
+			<value level="9">109</value>
+			<value level="10">111</value>
+			<value level="11">113</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -5838,18 +6223,31 @@
 			<value level="11">110</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">465</value>
-			<value level="2">475</value>
-			<value level="3">485</value>
-			<value level="4">495</value>
-			<value level="5">505</value>
-			<value level="6">515</value>
-			<value level="7">525</value>
-			<value level="8">535</value>
-			<value level="9">545</value>
-			<value level="10">555</value>
-			<value level="11">565</value>
+			<value level="1">372</value>
+			<value level="2">380</value>
+			<value level="3">388</value>
+			<value level="4">396</value>
+			<value level="5">404</value>
+			<value level="6">412</value>
+			<value level="7">420</value>
+			<value level="8">428</value>
+			<value level="9">436</value>
+			<value level="10">444</value>
+			<value level="11">452</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">93</value>
+			<value level="2">95</value>
+			<value level="3">97</value>
+			<value level="4">99</value>
+			<value level="5">101</value>
+			<value level="6">103</value>
+			<value level="7">105</value>
+			<value level="8">107</value>
+			<value level="9">109</value>
+			<value level="10">111</value>
+			<value level="11">113</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -5939,18 +6337,31 @@
 			<value level="11">110</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">465</value>
-			<value level="2">475</value>
-			<value level="3">485</value>
-			<value level="4">495</value>
-			<value level="5">505</value>
-			<value level="6">515</value>
-			<value level="7">525</value>
-			<value level="8">535</value>
-			<value level="9">545</value>
-			<value level="10">555</value>
-			<value level="11">565</value>
+			<value level="1">372</value>
+			<value level="2">380</value>
+			<value level="3">388</value>
+			<value level="4">396</value>
+			<value level="5">404</value>
+			<value level="6">412</value>
+			<value level="7">420</value>
+			<value level="8">428</value>
+			<value level="9">436</value>
+			<value level="10">444</value>
+			<value level="11">452</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">93</value>
+			<value level="2">95</value>
+			<value level="3">97</value>
+			<value level="4">99</value>
+			<value level="5">101</value>
+			<value level="6">103</value>
+			<value level="7">105</value>
+			<value level="8">107</value>
+			<value level="9">109</value>
+			<value level="10">111</value>
+			<value level="11">113</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -6040,18 +6451,31 @@
 			<value level="11">110</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">465</value>
-			<value level="2">475</value>
-			<value level="3">485</value>
-			<value level="4">495</value>
-			<value level="5">505</value>
-			<value level="6">515</value>
-			<value level="7">525</value>
-			<value level="8">535</value>
-			<value level="9">545</value>
-			<value level="10">555</value>
-			<value level="11">565</value>
+			<value level="1">372</value>
+			<value level="2">380</value>
+			<value level="3">388</value>
+			<value level="4">396</value>
+			<value level="5">404</value>
+			<value level="6">412</value>
+			<value level="7">420</value>
+			<value level="8">428</value>
+			<value level="9">436</value>
+			<value level="10">444</value>
+			<value level="11">452</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">93</value>
+			<value level="2">95</value>
+			<value level="3">97</value>
+			<value level="4">99</value>
+			<value level="5">101</value>
+			<value level="6">103</value>
+			<value level="7">105</value>
+			<value level="8">107</value>
+			<value level="9">109</value>
+			<value level="10">111</value>
+			<value level="11">113</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -6141,18 +6565,31 @@
 			<value level="11">110</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">465</value>
-			<value level="2">475</value>
-			<value level="3">485</value>
-			<value level="4">495</value>
-			<value level="5">505</value>
-			<value level="6">515</value>
-			<value level="7">525</value>
-			<value level="8">535</value>
-			<value level="9">545</value>
-			<value level="10">555</value>
-			<value level="11">565</value>
+			<value level="1">372</value>
+			<value level="2">380</value>
+			<value level="3">388</value>
+			<value level="4">396</value>
+			<value level="5">404</value>
+			<value level="6">412</value>
+			<value level="7">420</value>
+			<value level="8">428</value>
+			<value level="9">436</value>
+			<value level="10">444</value>
+			<value level="11">452</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">93</value>
+			<value level="2">95</value>
+			<value level="3">97</value>
+			<value level="4">99</value>
+			<value level="5">101</value>
+			<value level="6">103</value>
+			<value level="7">105</value>
+			<value level="8">107</value>
+			<value level="9">109</value>
+			<value level="10">111</value>
+			<value level="11">113</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -6242,18 +6679,31 @@
 			<value level="11">110</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">465</value>
-			<value level="2">475</value>
-			<value level="3">485</value>
-			<value level="4">495</value>
-			<value level="5">505</value>
-			<value level="6">515</value>
-			<value level="7">525</value>
-			<value level="8">535</value>
-			<value level="9">545</value>
-			<value level="10">555</value>
-			<value level="11">565</value>
+			<value level="1">372</value>
+			<value level="2">380</value>
+			<value level="3">388</value>
+			<value level="4">396</value>
+			<value level="5">404</value>
+			<value level="6">412</value>
+			<value level="7">420</value>
+			<value level="8">428</value>
+			<value level="9">436</value>
+			<value level="10">444</value>
+			<value level="11">452</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">93</value>
+			<value level="2">95</value>
+			<value level="3">97</value>
+			<value level="4">99</value>
+			<value level="5">101</value>
+			<value level="6">103</value>
+			<value level="7">105</value>
+			<value level="8">107</value>
+			<value level="9">109</value>
+			<value level="10">111</value>
+			<value level="11">113</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonMulti">
@@ -6762,9 +7212,9 @@
 			<value level="1">86</value>
 			<value level="2">86</value>
 			<value level="3">87</value>
-			<value level="4">87</value>
-			<value level="5">88</value>
-			<value level="6">88</value>
+			<value level="4">88</value>
+			<value level="5">89</value>
+			<value level="6">90</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
@@ -6800,9 +7250,9 @@
 			<value level="1">86</value>
 			<value level="2">86</value>
 			<value level="3">87</value>
-			<value level="4">87</value>
-			<value level="5">88</value>
-			<value level="6">88</value>
+			<value level="4">88</value>
+			<value level="5">89</value>
+			<value level="6">90</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>7000</reuseDelay>
@@ -6845,9 +7295,9 @@
 			<value level="1">86</value>
 			<value level="2">86</value>
 			<value level="3">87</value>
-			<value level="4">87</value>
-			<value level="5">88</value>
-			<value level="6">88</value>
+			<value level="4">88</value>
+			<value level="5">89</value>
+			<value level="6">90</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>7000</reuseDelay>
@@ -6890,9 +7340,9 @@
 			<value level="1">86</value>
 			<value level="2">86</value>
 			<value level="3">87</value>
-			<value level="4">87</value>
-			<value level="5">88</value>
-			<value level="6">88</value>
+			<value level="4">88</value>
+			<value level="5">89</value>
+			<value level="6">90</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>7000</reuseDelay>
@@ -6928,7 +7378,10 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>70</mpConsume>
+		<mpConsume>
+			<value level="1">70</value>
+			<value level="2">77</value>
+		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -7029,7 +7482,10 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>70</mpConsume>
+		<mpConsume>
+			<value level="1">70</value>
+			<value level="2">77</value>
+		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -7135,7 +7591,10 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>70</mpConsume>
+		<mpConsume>
+			<value level="1">70</value>
+			<value level="2">77</value>
+		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -7614,13 +8073,14 @@
 			<value level="6">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">286</value>
-			<value level="2">301</value>
-			<value level="3">316</value>
-			<value level="4">331</value>
-			<value level="5">346</value>
-			<value level="6">361</value>
+			<value level="1">285</value>
+			<value level="2">300</value>
+			<value level="3">315</value>
+			<value level="4">330</value>
+			<value level="5">345</value>
+			<value level="6">360</value>
 		</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
@@ -8052,13 +8512,14 @@
 			<value level="6">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">86</value>
-			<value level="2">88</value>
-			<value level="3">90</value>
-			<value level="4">92</value>
-			<value level="5">94</value>
-			<value level="6">96</value>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">74</value>
+			<value level="4">76</value>
+			<value level="5">78</value>
+			<value level="6">80</value>
 		</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -8508,13 +8969,14 @@
 			<value level="6">107</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">86</value>
-			<value level="2">88</value>
-			<value level="3">90</value>
-			<value level="4">92</value>
-			<value level="5">94</value>
-			<value level="6">96</value>
+			<value level="1">70</value>
+			<value level="2">72</value>
+			<value level="3">74</value>
+			<value level="4">76</value>
+			<value level="5">78</value>
+			<value level="6">80</value>
 		</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">

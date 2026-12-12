@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.events.returns.AbstractEventReturn;
 
 /**
- * Function event listener provides callback operation with return object possibility.
+ * This class provides a mechanism for handling events that require a return value.<br>
+ * It allows for callback operations where the result can be captured as an {@code AbstractEventReturn} object.
  * @author UnAfraid
  */
 public class FunctionEventListener extends AbstractEventListener
@@ -34,6 +35,15 @@ public class FunctionEventListener extends AbstractEventListener
 	private static final Logger LOGGER = Logger.getLogger(FunctionEventListener.class.getName());
 	private final Function<IBaseEvent, ? extends AbstractEventReturn> _callback;
 	
+	/**
+	 * Creates a new {@code FunctionEventListener} instance.<br>
+	 * This constructor registers the listener with a specific container and event type.<br>
+	 * It also assigns the logic to be executed when an event occurs.
+	 * @param container The {@code ListenersContainer} where this listener will be stored.
+	 * @param type The {@code EventType} that this listener should respond to.
+	 * @param callback A {@code Function} that defines the action to take and the result to return.
+	 * @param owner The object that owns this listener instance.
+	 */
 	@SuppressWarnings("unchecked")
 	public FunctionEventListener(ListenersContainer container, EventType type, Function<? extends IBaseEvent, ? extends AbstractEventReturn> callback, Object owner)
 	{
@@ -41,6 +51,14 @@ public class FunctionEventListener extends AbstractEventListener
 		_callback = (Function<IBaseEvent, ? extends AbstractEventReturn>) callback;
 	}
 	
+	/**
+	 * Executes the callback associated with a specific event.<br>
+	 * It casts the result to the requested return type.<br>
+	 * If an error occurs during execution, it logs a warning and returns {@code null}.
+	 * @param event The {@code IBaseEvent} instance to process.
+	 * @param returnBackClass The {@code Class} of the expected return type.
+	 * @return The result of the callback cast to {@code R}, or {@code null} if an error occurs.
+	 */
 	@Override
 	public <R extends AbstractEventReturn> R executeEvent(IBaseEvent event, Class<R> returnBackClass)
 	{

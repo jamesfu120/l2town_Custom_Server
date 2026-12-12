@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet provides information regarding the skill enchantment of an item.<br>
+ * It is used to synchronize the visual and functional state of enchanted skills with the client.
  * @author Serenitty
  */
 public class ExSkillEnchantInfo extends AbstractItemPacket
@@ -41,6 +43,13 @@ public class ExSkillEnchantInfo extends AbstractItemPacket
 	private final Player _player;
 	private final EnchantStarHolder _starHolder;
 	
+	/**
+	 * Creates a new {@code ExSkillEnchantInfo} packet.<br>
+	 * This constructor initializes the packet with specific skill and player data.<br>
+	 * It also automatically retrieves the correct {@code EnchantStarHolder}.
+	 * @param skill The {@code Skill} being enchanted.
+	 * @param player The {@code Player} who owns the skill.
+	 */
 	public ExSkillEnchantInfo(Skill skill, Player player)
 	{
 		_skill = skill;

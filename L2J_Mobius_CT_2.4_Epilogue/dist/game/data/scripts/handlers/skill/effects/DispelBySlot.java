@@ -23,17 +23,17 @@ import java.util.Map.Entry;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
-import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dispel By Slot effect implementation.
+ * This class handles the {@code DispelBySlot} effect.<br>
+ * It removes specific effects from a target based on their assigned slot.
  * @author Gnacik, Zoey76, Adry_85
  */
 public class DispelBySlot extends AbstractEffect
@@ -41,10 +41,14 @@ public class DispelBySlot extends AbstractEffect
 	private final String _dispel;
 	private final Map<AbnormalType, Short> _dispelAbnormals;
 	
-	public DispelBySlot(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code DispelBySlot} effect instance.<br>
+	 * This constructor initializes the conditions and statistics for the effect.<br>
+	 * It also parses the dispel configuration from the {@code params} set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public DispelBySlot(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_dispel = params.getString("dispel", null);
 		if ((_dispel != null) && !_dispel.isEmpty())
 		{
@@ -61,20 +65,39 @@ public class DispelBySlot extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Returns the type of effect associated with this instance.<br>
+	 * This method identifies the specific {@code EffectType} for the dispel logic.
+	 * @return The {@code EffectType} constant representing a slot-based dispel.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DISPEL_BY_SLOT;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when this effect starts.<br>
+	 * It removes specific skill effects from the target based on their abnormal types and levels.<br>
+	 * This method will not execute if the target is null or in a raid.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that caused this effect to be applied.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (_dispelAbnormals.isEmpty() || (effected == null) || effected.isRaid())
 		{
@@ -89,21 +112,24 @@ public class DispelBySlot extends AbstractEffect
 		for (Entry<AbnormalType, Short> entry : _dispelAbnormals.entrySet())
 		{
 			// Dispel transformations (buff and by GM).
-			if ((entry.getKey() == AbnormalType.TRANSFORM) && (effected.isTransformed() || (effected.isPlayer() || (entry.getValue() == effected.asPlayer().getTransformationId()) || (entry.getValue() < 0))))
+			final boolean isTransformed = effected.isTransformed();
+			final boolean isPlayer = effected.isPlayer();
+			if ((entry.getKey() == AbnormalType.TRANSFORM) && (isTransformed || (isPlayer || (entry.getValue() == effected.asPlayer().getTransformationId()) || (entry.getValue() < 0))))
 			{
 				effected.stopTransformation(true);
 				continue;
 			}
 			
-			final BuffInfo toDispel = effectList.getBuffInfoByAbnormalType(entry.getKey());
+			final BuffInfo toDispel = effectList.getFirstBuffInfoByAbnormalType(entry.getKey());
 			if (toDispel == null)
 			{
 				continue;
 			}
 			
-			if ((entry.getKey() == toDispel.getSkill().getAbnormalType()) && ((entry.getValue() < 0) || (entry.getValue() >= toDispel.getSkill().getAbnormalLevel())))
+			final Skill toDispelSkill = toDispel.getSkill();
+			if ((entry.getKey() == toDispelSkill.getAbnormalType()) && ((entry.getValue() < 0) || (entry.getValue() >= toDispelSkill.getAbnormalLevel())))
 			{
-				effectList.stopSkillEffects(SkillFinishType.REMOVED, entry.getKey());
+				effectList.stopEffects(entry.getKey());
 			}
 		}
 	}

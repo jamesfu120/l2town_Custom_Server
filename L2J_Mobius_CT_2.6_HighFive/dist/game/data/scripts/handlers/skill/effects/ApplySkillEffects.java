@@ -24,23 +24,29 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of various effects triggered by a {@code Skill}.<br>
+ * It processes and executes the mechanics associated with specific skill instances.<br>
+ * Use this class to manage how skills interact with {@code Creature} entities.
  * @author Mobius
  */
 public class ApplySkillEffects extends AbstractEffect
 {
 	private final List<SkillHolder> _skills = new ArrayList<>();
 	
-	public ApplySkillEffects(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new effect that applies specific skills to an entity.<br>
+	 * It parses skill data from the {@code params} set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ApplySkillEffects(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		final String skills = params.getString("skills", null);
 		if (skills != null)
 		{
@@ -51,14 +57,27 @@ public class ApplySkillEffects extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies all skills associated with this effect to the targets.
+	 * @param effector The {@code Creature} that triggers the effect.
+	 * @param effected The {@code Creature} that receives the effect.
+	 * @param skill The {@code Skill} that initiated the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		for (SkillHolder holder : _skills)
 		{

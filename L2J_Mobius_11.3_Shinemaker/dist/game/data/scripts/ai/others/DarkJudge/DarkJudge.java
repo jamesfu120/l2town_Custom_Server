@@ -22,12 +22,14 @@ package ai.others.DarkJudge;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.DeathPenalty;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Dark Judge AI.
+ * This class defines the artificial intelligence behavior for the {@code DarkJudge} NPC.<br>
+ * It handles the logic and actions performed by this specific entity within the game world.
  * @author St3eT, Mobius
  */
 public class DarkJudge extends Script
@@ -38,6 +40,10 @@ public class DarkJudge extends Script
 	// Item
 	private static final int SCROLL_SIN_EATER = 82965;
 	
+	/**
+	 * Private constructor for the {@code DarkJudge} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private DarkJudge()
 	{
 		addStartNpc(DARK_JUDGE);
@@ -45,6 +51,14 @@ public class DarkJudge extends Script
 		addFirstTalkId(DARK_JUDGE);
 	}
 	
+	/**
+	 * Handles specific events for the {@code DarkJudge} script.<br>
+	 * Processes interactions like dialogue, debuff checks, and trading.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display, or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -59,9 +73,10 @@ public class DarkJudge extends Script
 			}
 			case "weakenBreath":
 			{
-				if (player.getShilensBreathDebuffLevel() >= 3)
+				final DeathPenalty deathPenalty = player.getDeathPenalty();
+				if (deathPenalty.getLevel() >= 3)
 				{
-					player.setShilensBreathDebuffLevel(2);
+					deathPenalty.setLevel(2);
 					htmltext = "30981-01.html";
 				}
 				else
@@ -92,12 +107,20 @@ public class DarkJudge extends Script
 				}
 				
 				htmltext = "30981-03.html";
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the initial dialogue for a player meeting this NPC.<br>
+	 * It checks the {@code Player} level and reputation to choose the correct HTML file.
+	 * @param npc The {@code Npc} instance interacting with the player.
+	 * @param player The {@code Player} instance initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -109,6 +132,11 @@ public class DarkJudge extends Script
 		return "30981.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code DarkJudge} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DarkJudge();

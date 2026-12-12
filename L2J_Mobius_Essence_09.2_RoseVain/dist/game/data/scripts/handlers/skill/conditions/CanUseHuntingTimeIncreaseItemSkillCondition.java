@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is eligible to use an item that increases hunting time.<br>
+ * This condition verifies the requirements for skills associated with hunting zone extensions.
  * @author CostyKiller
  */
 public class CanUseHuntingTimeIncreaseItemSkillCondition implements ISkillCondition
@@ -38,16 +40,28 @@ public class CanUseHuntingTimeIncreaseItemSkillCondition implements ISkillCondit
 	private final int _zoneId;
 	private final long _time;
 	
+	/**
+	 * Creates a new condition to check if a hunting time increase skill is valid.<br>
+	 * It initializes the required zone ID and duration from the provided stats.
+	 * @param params The {@code StatSet} containing the {@code zoneId} and {@code time} values.
+	 */
 	public CanUseHuntingTimeIncreaseItemSkillCondition(StatSet params)
 	{
 		_zoneId = params.getInt("zoneId", 0);
 		_time = params.getLong("time", 3600000);
 	}
 	
+	/**
+	 * Checks if a player can use a skill to increase hunting zone time.<br>
+	 * It verifies the remaining time and refill limits of the current zone.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
-		
 		final Player player = caster.asPlayer();
 		if (player == null)
 		{

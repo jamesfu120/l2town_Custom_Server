@@ -33,13 +33,8 @@ import org.l2jmobius.loginserver.util.FloodProtectorListener;
 
 /**
  * Listens for incoming game server connections on the configured login port.<br>
- * Delegates each accepted connection to a dedicated handler thread and tracks active handlers.
- * <ul>
- * <li>Uses flood protection to mitigate abusive connection attempts.</li>
- * <li>Binds to host and port configured in {@link LoginConfig}.</li>
- * <li>Creates one {@link GameServerThread} per accepted socket.</li>
- * <li>Tracks active game server threads in a concurrent collection for monitoring.</li>
- * </ul>
+ * Delegates each accepted connection to a dedicated {@code GameServerThread} and tracks active handlers.<br>
+ * Uses flood protection to mitigate abusive connection attempts.
  * @author BazookaRpm
  */
 public class GameServerListener extends FloodProtectorListener
@@ -50,9 +45,10 @@ public class GameServerListener extends FloodProtectorListener
 	private static final Collection<GameServerThread> _gameServerThreads = ConcurrentHashMap.newKeySet();
 	
 	/**
-	 * Constructs a new game server listener bound to the configured host and port.<br>
-	 * Uses flood protection to limit abusive connection attempts.
-	 * @throws IOException If binding the server socket fails.
+	 * Initializes a new instance of the {@code GameServerListener}.<br>
+	 * This constructor binds to the host and port defined in {@code LoginConfig}.<br>
+	 * It sets the listener name based on the current configuration.
+	 * @throws IOException If an error occurs while binding to the network socket.
 	 */
 	public GameServerListener() throws IOException
 	{
@@ -66,9 +62,11 @@ public class GameServerListener extends FloodProtectorListener
 	}
 	
 	/**
-	 * Registers a newly accepted game server socket and starts its handler thread.<br>
-	 * Applies basic validation and error handling to avoid leaving broken connections.
-	 * @param socket The accepted game server socket.
+	 * Registers a new game server connection.<br>
+	 * This method creates a {@code GameServerThread} for the provided {@code Socket}.<br>
+	 * It adds the new thread to the active collection and logs the registration.<br>
+	 * If the socket is invalid or an error occurs, it handles the failure gracefully.
+	 * @param socket The {@code Socket} representing the new game server connection.
 	 */
 	@Override
 	public void addClient(Socket socket)
@@ -107,9 +105,10 @@ public class GameServerListener extends FloodProtectorListener
 	}
 	
 	/**
-	 * Removes a game server thread from the active collection.<br>
-	 * Intended to be called when a game server handler terminates.
-	 * @param gameServerThread The game server thread to remove.
+	 * Removes a specific game server from the active list.<br>
+	 * This method updates the internal collection of threads.<br>
+	 * It checks if the provided thread is {@code null} before attempting removal.
+	 * @param gameServerThread The {@code GameServerThread} to be removed.
 	 */
 	public void removeGameServer(GameServerThread gameServerThread)
 	{
@@ -128,8 +127,9 @@ public class GameServerListener extends FloodProtectorListener
 	}
 	
 	/**
-	 * Returns the number of active game server connections.
-	 * @return The current game server count.
+	 * Retrieves the total number of active game servers.<br>
+	 * This method counts the entries in the internal thread collection.
+	 * @return The current count of {@code GameServerThread} instances.
 	 */
 	public static int getGameServerCount()
 	{
@@ -137,9 +137,9 @@ public class GameServerListener extends FloodProtectorListener
 	}
 	
 	/**
-	 * Returns the active game server threads collection for monitoring purposes.<br>
-	 * The returned collection is concurrent and weakly consistent.
-	 * @return The active game server threads collection.
+	 * Retrieves all currently active game server threads.<br>
+	 * This method returns the collection of {@code GameServerThread} instances managed by the listener.
+	 * @return A {@code Collection} containing all active {@code GameServerThread} objects.
 	 */
 	public static Collection<GameServerThread> getGameServers()
 	{

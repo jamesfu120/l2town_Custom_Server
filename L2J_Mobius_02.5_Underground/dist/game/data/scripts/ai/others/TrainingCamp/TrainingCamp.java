@@ -43,7 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.training.ExTrainingZone_Ad
 import org.l2jmobius.gameserver.network.serverpackets.training.ExTrainingZone_Leaving;
 
 /**
- * TrainingCamp AI.
+ * Handles the artificial intelligence and logic for the {@code TrainingCamp} area.<br>
+ * This class manages player interactions and behaviors within the training zone.
  * @author Gladicek, Mobius
  */
 public class TrainingCamp extends Script
@@ -54,6 +55,11 @@ public class TrainingCamp extends Script
 	// Misc
 	private static final Location TRAINING_LOCATION = new Location(-56516, 135938, -2672);
 	
+	/**
+	 * Private constructor for the {@code TrainingCamp} class.<br>
+	 * This constructor initializes the default NPCs and dialogue IDs.<br>
+	 * It sets up the initial configuration for the training camp.
+	 */
 	private TrainingCamp()
 	{
 		addStartNpc(RECRUITER);
@@ -61,6 +67,14 @@ public class TrainingCamp extends Script
 		addTalkId(RECRUITER);
 	}
 	
+	/**
+	 * Handles various training camp events for a player interacting with an {@code Npc}.<br>
+	 * It processes logic for entering, finishing, and calculating rewards based on the provided event string.
+	 * @param event The specific action or HTML file requested by the player.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing the resulting HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -80,7 +94,8 @@ public class TrainingCamp extends Script
 			}
 			case "info":
 			{
-				if (player.hasPremiumStatus() || !TrainingCampConfig.TRAINING_CAMP_PREMIUM_ONLY)
+				final boolean hasPremiumStatus = player.hasPremiumStatus();
+				if (hasPremiumStatus || !TrainingCampConfig.TRAINING_CAMP_PREMIUM_ONLY)
 				{
 					htmltext = "4378-02.htm";
 				}
@@ -119,7 +134,7 @@ public class TrainingCamp extends Script
 						player.setTraingCampInfo(new TrainingHolder(player.getObjectId(), player.getClassIndex(), player.getLevel(), System.currentTimeMillis(), -1));
 						final long timeRemaining = TrainingCampConfig.TRAINING_CAMP_MAX_DURATION - trainingCampDuration;
 						player.sendPacket(new ExTrainingZone_Admission(player.getLevel(), 0, timeRemaining));
-						startQuestTimer("finish", TimeUnit.SECONDS.toMillis(timeRemaining), npc, player);
+						startScriptTimer("finish", TimeUnit.SECONDS.toMillis(timeRemaining), npc, player);
 					}
 					else
 					{
@@ -204,42 +219,67 @@ public class TrainingCamp extends Script
 				}
 				break;
 			}
-			case "finish":
-			{
-				final TrainingHolder holder = player.getTraingCampInfo();
-				if ((holder != null) && (holder.getObjectId() == player.getObjectId()))
-				{
-					holder.setEndTime(System.currentTimeMillis());
-					player.setTraingCampInfo(holder);
-					player.enableAllSkills();
-					player.setInvul(false);
-					player.setInvisible(false);
-					player.setImmobilized(false);
-					player.teleToLocation(player.getLastLocation());
-					player.unsetLastLocation();
-					player.sendPacket(ExTrainingZone_Leaving.STATIC_PACKET);
-				}
-				break;
-			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the timer events of the training camp.<br>
+	 * This method ends the training session when its timer runs out.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("finish"))
+		{
+			final TrainingHolder holder = player.getTraingCampInfo();
+			if ((holder != null) && (holder.getObjectId() == player.getObjectId()))
+			{
+				holder.setEndTime(System.currentTimeMillis());
+				player.setTraingCampInfo(holder);
+				player.enableAllSkills();
+				player.setInvul(false);
+				player.setInvisible(false);
+				player.setImmobilized(false);
+				player.teleToLocation(player.getLastLocation());
+				player.unsetLastLocation();
+				player.sendPacket(ExTrainingZone_Leaving.STATIC_PACKET);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display first.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "4378.htm";
 	}
 	
+	/**
+	 * Verifies if a {@code Player} meets all requirements to enter the training camp.<br>
+	 * This method checks level limits, mount status, party membership, and various game states.
+	 * @param player The {@code Player} object to validate.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	private boolean checkConditions(Player player)
 	{
-		if (player.getLevel() <= TrainingCampConfig.TRAINING_CAMP_MIN_LEVEL)
+		final int level = player.getLevel();
+		if (level <= TrainingCampConfig.TRAINING_CAMP_MIN_LEVEL)
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.LV_S1_OR_ABOVE).addInt(TrainingCampConfig.TRAINING_CAMP_MIN_LEVEL));
 			return false;
 		}
-		else if (player.getLevel() >= TrainingCampConfig.TRAINING_CAMP_MAX_LEVEL)
+		else if (level >= TrainingCampConfig.TRAINING_CAMP_MAX_LEVEL)
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.LV_S1_OR_BELOW).addInt(TrainingCampConfig.TRAINING_CAMP_MAX_LEVEL));
 			return false;
@@ -301,6 +341,13 @@ public class TrainingCamp extends Script
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method checks if the player has an active training camp session.<br>
+	 * It teleports and initializes the player if they are starting their training.<br>
+	 * If the training is finished, it sends a completion message to the player.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -326,7 +373,7 @@ public class TrainingCamp extends Script
 				player.setImmobilized(true);
 				final long remainingDuration = remainingPlayerTime - elapsedTime;
 				player.sendPacket(new ExTrainingZone_Admission(holder.getLevel(), TimeUnit.SECONDS.toMinutes(elapsedTime), remainingDuration));
-				startQuestTimer("finish", TimeUnit.SECONDS.toMillis(remainingDuration), null, player);
+				startScriptTimer("finish", TimeUnit.SECONDS.toMillis(remainingDuration), player);
 			}
 			else
 			{
@@ -337,6 +384,12 @@ public class TrainingCamp extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} logs out of the game.<br>
+	 * This method checks if the player has active training data.<br>
+	 * If they are currently training, it cancels their quest timer.
+	 * @param event The {@code OnPlayerLogout} event containing the player information.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onPlayerLogout(OnPlayerLogout event)
@@ -350,10 +403,15 @@ public class TrainingCamp extends Script
 		
 		if (holder.isValid(player) && holder.isTraining())
 		{
-			cancelQuestTimer("finish", null, player);
+			cancelScriptTimer("finish", player);
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TrainingCamp} class.<br>
+	 * It initializes a new instance of the {@code TrainingCamp} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TrainingCamp();

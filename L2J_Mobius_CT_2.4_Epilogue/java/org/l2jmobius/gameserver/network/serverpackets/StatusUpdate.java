@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to synchronize the status of world objects with the client.<br>
+ * It informs the player about changes such as animations, states, or visual updates for {@code WorldObject} instances.
+ */
 public class StatusUpdate extends ServerPacket
 {
 	public static final int LEVEL = 0x01;
@@ -78,8 +82,9 @@ public class StatusUpdate extends ServerPacket
 	}
 	
 	/**
-	 * If you have access to object itself use {@link StatusUpdate#StatusUpdate(WorldObject)}.
-	 * @param objectId
+	 * Creates a new {@code StatusUpdate} packet for a specific object.<br>
+	 * This constructor initializes the internal ID of the target entity.
+	 * @param objectId The unique identifier of the world object to update.
 	 */
 	public StatusUpdate(int objectId)
 	{
@@ -87,19 +92,32 @@ public class StatusUpdate extends ServerPacket
 	}
 	
 	/**
-	 * Create {@link StatusUpdate} packet for given {@link WorldObject}.
-	 * @param object
+	 * Creates a new {@code StatusUpdate} packet for a specific world object.<br>
+	 * This constructor initializes the packet with the object's ID and playability status.
+	 * @param object The {@code WorldObject} to be represented in this update.
 	 */
 	public StatusUpdate(WorldObject object)
 	{
 		_objectId = object.getObjectId();
 	}
 	
+	/**
+	 * Adds a new attribute to the status update.<br>
+	 * This method creates an {@code Attribute} object and stores it in the internal list.
+	 * @param id The unique identifier for the attribute.
+	 * @param level The value or level of the attribute.
+	 */
 	public void addAttribute(int id, int level)
 	{
 		_attributes.add(new Attribute(id, level));
 	}
 	
+	/**
+	 * Checks if the packet contains any attributes.<br>
+	 * Returns {@code true} if there is at least one attribute.<br>
+	 * Returns {@code false} if the attribute list is empty.
+	 * @return a boolean indicating if attributes exist.
+	 */
 	public boolean hasAttributes()
 	{
 		return !_attributes.isEmpty();
@@ -118,6 +136,12 @@ public class StatusUpdate extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Checks if the packet can be dropped by the server.<br>
+	 * This method currently always returns {@code true}.
+	 * @param client The {@code GameClient} instance to check.
+	 * @return {@code true} if the packet can be dropped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeDropped(GameClient client)
 	{

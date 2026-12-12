@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding the extraction of an {@code ElementalSpirit}.<br>
+ * It is sent to the client to update the UI or state when a spirit is processed.
  * @author JoeAlisson
  */
 public class ElementalSpiritExtractInfo extends ServerPacket
@@ -37,6 +39,12 @@ public class ElementalSpiritExtractInfo extends ServerPacket
 	private final Player _player;
 	private final byte _type;
 	
+	/**
+	 * Creates a new {@code ElementalSpiritExtractInfo} packet.<br>
+	 * This packet sends information about extracting an elemental spirit.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param type The {@code byte} representing the specific type of spirit.
+	 */
 	public ElementalSpiritExtractInfo(Player player, byte type)
 	{
 		_player = player;

@@ -330,30 +330,42 @@
 	<item id="104618" name="Agathion Bracelet Lv. 4" additionalName="Sealed" type="Armor">
 		<!-- <font color=bbaa88><Base effect></font>. Agathion slots +5. STR +1. INT +1. CON +1. MEN +1. Paralysis Resistance +5%. Shock Resistance +5%. Sleep Resistance +5%. Silence Resistance +5%. Fear Resistance +5%.. <font color=ff6666>Cannot be compounded.</font> -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50956" level="4" /> <!-- Agathion Bracelet Lv. 4 -->
+		</skills>
 	</item>
 	<item id="104619" name="Talisman Bracelet Lv. 4" additionalName="Sealed" type="Armor">
 		<!-- <font color=bbaa88><Base effect></font>. Talisman slots +5. P. Atk. +100. M. Atk. +100. <font color=ff6666>Cannot be compounded.</font> -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rbracelet" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50955" level="4" /> <!-- Talisman Bracelet Lv. 4 -->
+		</skills>
 	</item>
 	<item id="104620" name="Brooch Lv. 4" additionalName="Sealed" type="Armor">
 		<!-- <font color=bbaa88><Base effect></font>. Jewel slots +5. P. Def. +300. M. Def. +300. <font color=ff6666>Cannot be compounded.</font> -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="brooch" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50954" level="4" /> <!-- Brooch Lv. 4 -->
+		</skills>
 	</item>
 	<item id="104621" name="Brooch Lv. 1" type="Armor">
 		<!-- <font color=bbaa88><Base effect></font>. Jewel slots +4. P. Def. +20. M. Def. +20. <font color=bbaa88><Compounding></font>. Materials: Brooches and packages of the same level. In case of failure, the current level remains the same, but materials disappear. -->
@@ -409,19 +421,6 @@
 		<set name="is_freightable" val="true" />
 		<skills>
 			<skill id="50954" level="4" /> <!-- Brooch Lv. 4 -->
-		</skills></item>
-	<item id="104625" name="Brooch Lv. 5" type="Armor">
-		<!-- <font color=bbaa88><Base effect></font>. Jewel slots +6. P. Def. +500. M. Def. +500. <font color=bbaa88><Compounding></font>. Materials: Brooches and packages of the same level. In case of failure, the current level remains the same, but materials disappear. -->
-		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="brooch" />
-		<set name="immediate_effect" val="true" />
-		<set name="material" val="SILVER" />
-		<set name="weight" val="10" />
-		<set name="is_dropable" val="false" />
-		<set name="is_sellable" val="false" />
-		<set name="is_freightable" val="true" />
-		<skills>
-			<skill id="50954" level="5" /> <!-- Brooch Lv. 5 -->
 		</skills>
 	</item>
 	<item id="104626" name="Brooch Lv. 6" type="Armor">
@@ -1298,6 +1297,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40621" level="1" /> <!-- Kill Effect - White Day -->
+		</skills>
 	</item>
 	<item id="104684" name="Kill Effect - Honey Watermelon" type="EtcItem">
 		<!-- A material for changing a kill effect. -->
@@ -1308,6 +1310,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40521" level="1" /> <!-- Kill Effect - Watermelon Burst -->
+		</skills>
 	</item>
 	<item id="104685" name="Kill Effect - Shining Snowball" type="EtcItem">
 		<!-- A material for changing a kill effect. -->
@@ -1318,6 +1323,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40521" level="2" /> <!-- Kill Effect - Snow Turmoil -->
+		</skills>
 	</item>
 	<item id="104686" name="Kill Effect - Fallen Flower Petal" type="EtcItem">
 		<!-- A material for changing a kill effect. -->
@@ -1328,6 +1336,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40521" level="3" /> <!-- Kill Effect - Flying Petals -->
+		</skills>
 	</item>
 	<item id="104687" name="Kill Effect - Summer Memory" type="EtcItem">
 		<!-- A material for changing a kill effect. -->
@@ -1338,6 +1349,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40521" level="4" /> <!-- Kill Effect - Sea Flavor -->
+		</skills>
 	</item>
 	<item id="104688" name="Kill Effect - Fallen Maple Leaf" type="EtcItem">
 		<!-- A material for changing a kill effect. -->
@@ -1348,6 +1362,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40521" level="5" /> <!-- Kill Effect - Leaf Fall -->
+		</skills>
 	</item>
 	<item id="104689" name="Name Background - Flowers" type="EtcItem">
 		<!-- A material for changing a name background. -->

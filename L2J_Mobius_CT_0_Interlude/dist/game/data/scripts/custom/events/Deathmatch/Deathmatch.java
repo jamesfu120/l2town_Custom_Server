@@ -44,7 +44,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.InstanceTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.zone.ZoneForm;
@@ -61,7 +61,6 @@ import org.l2jmobius.gameserver.mechanics.events.listeners.AbstractEventListener
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
 import org.l2jmobius.gameserver.mechanics.script.Event;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
@@ -69,7 +68,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Deathmatch event.
+ * Handles the logic for a {@code Deathmatch} game event.<br>
+ * This class manages the lifecycle and rules of the combat encounter.<br>
+ * It coordinates player interactions, scoring, and victory conditions.
  * @author NasSeKa
  */
 public class Deathmatch extends Event
@@ -78,6 +79,7 @@ public class Deathmatch extends Event
 	private static final int MANAGER = 70011;
 	
 	// Skills
+	private static final SkillHolder GHOST_WALKING = new SkillHolder(100000, 1); // Custom Ghost Walking
 	private static final SkillHolder[] FIGHTER_BUFFS =
 	{
 		new SkillHolder(4322, 1), // Wind Walk
@@ -98,7 +100,7 @@ public class Deathmatch extends Event
 		new SkillHolder(4330, 1), // Concentration
 		new SkillHolder(4331, 1), // Empower
 	};
-	private static final SkillHolder GHOST_WALKING = new SkillHolder(100000, 1); // Custom Ghost Walking
+	
 	// Others
 	private static final int INSTANCE_ID = 3049;
 	private static final int BLUE_DOOR_ID = 24190002;
@@ -122,10 +124,14 @@ public class Deathmatch extends Event
 	// Misc
 	private static final Map<Player, Integer> PLAYER_SCORES = new ConcurrentHashMap<>();
 	private static final Set<Player> PLAYER_LIST = ConcurrentHashMap.newKeySet();
-	private static InstanceWorld PVP_WORLD = null;
+	private static Instance PVP_WORLD = null;
 	private static Npc MANAGER_NPC_INSTANCE = null;
 	private static boolean EVENT_ACTIVE = false;
 	
+	/**
+	 * Private constructor for the {@code Deathmatch} class.<br>
+	 * It initializes the required talk IDs and loads the configuration files.
+	 */
 	private Deathmatch()
 	{
 		addTalkId(MANAGER);
@@ -134,61 +140,15 @@ public class Deathmatch extends Event
 		loadConfig();
 	}
 	
-	private void loadConfig()
-	{
-		new IXmlReader()
-		{
-			@Override
-			public void load()
-			{
-				parseDatapackFile("data/scripts/custom/events/Deathmatch/config.xml");
-			}
-			
-			@Override
-			public void parseDocument(Document document, File file)
-			{
-				final AtomicInteger count = new AtomicInteger(0);
-				forEach(document, "event", eventNode ->
-				{
-					final StatSet att = new StatSet(parseAttributes(eventNode));
-					final String name = att.getString("name");
-					for (Node node = document.getDocumentElement().getFirstChild(); node != null; node = node.getNextSibling())
-					{
-						switch (node.getNodeName())
-						{
-							case "schedule":
-							{
-								final StatSet attributes = new StatSet(parseAttributes(node));
-								final String pattern = attributes.getString("pattern");
-								final SchedulingPattern schedulingPattern = new SchedulingPattern(pattern);
-								final StatSet params = new StatSet();
-								params.set("Name", name);
-								params.set("SchedulingPattern", pattern);
-								final long delay = schedulingPattern.getDelayToNextFromNow();
-								getTimers().addTimer("Schedule" + count.incrementAndGet(), params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
-								break;
-							}
-						}
-					}
-				});
-			}
-		}.load();
-	}
-	
-	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
-	{
-		if (event.startsWith("Schedule"))
-		{
-			eventStart(null);
-			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
-			final long delay = schedulingPattern.getDelayToNextFromNow();
-			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
-		}
-	}
-	
+	/**
+	 * Handles specific event logic for the Deathmatch system.<br>
+	 * This method processes actions like registration, teleportation, and fight management.<br>
+	 * It returns an HTML file name to be displayed to the player based on the outcome of the event.
+	 * @param event The unique identifier for the event type to execute.
+	 * @param npc The {@code Npc} entity triggering or involved in the event.
+	 * @param player The {@code Player} interacting with the event.
+	 * @return A {@code String} containing the name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -281,6 +241,39 @@ public class Deathmatch extends Event
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles specific events triggered by a timer.<br>
+	 * This method checks if the {@code event} string starts with {@code Schedule}.<br>
+	 * If it does, it initiates the event and adds it to the internal timer list.
+	 * @param event The name or type of the timer event.
+	 * @param params A {@code StatSet} containing configuration data like patterns and names.
+	 * @param npc The {@code Npc} associated with this event, if any.
+	 * @param player The {@code Player} associated with this event, if any.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("Schedule"))
+		{
+			eventStart(null);
+			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
+			final long delay = schedulingPattern.getDelayToNextFromNow();
+			startScriptTimer(event, params, delay + 5000); // Added 5 seconds to prevent overlapping.
+			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+		}
+		
+		if (!EVENT_ACTIVE)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "TeleportToArena":
 			{
 				// Remove offline players.
@@ -304,14 +297,13 @@ public class Deathmatch extends Event
 					}
 					
 					EVENT_ACTIVE = false;
-					return null;
+					return;
 				}
 				
 				// Create the instance.
-				final InstanceWorld world = new InstanceWorld();
-				world.setInstance(InstanceManager.getInstance().createDynamicInstance(INSTANCE_ID));
-				InstanceManager.getInstance().addWorld(world);
-				PVP_WORLD = world;
+				final InstanceManager manager = InstanceManager.getInstance();
+				final InstanceTemplate template = manager.getInstanceTemplate(INSTANCE_ID);
+				PVP_WORLD = manager.createInstance(template, null);
 				
 				// Make sure doors are closed.
 				PVP_WORLD.getDoors().forEach(Door::closeMe);
@@ -334,17 +326,17 @@ public class Deathmatch extends Event
 					{
 						case 1:
 						{
-							participant.teleToLocation(SPAWN_1.getRandomPoint(), PVP_WORLD.getInstanceId(), 50);
+							participant.teleToLocation(SPAWN_1.getRandomPoint(), false, PVP_WORLD);
 							break RANDOM;
 						}
 						case 2:
 						{
-							participant.teleToLocation(SPAWN_2.getRandomPoint(), PVP_WORLD.getInstanceId(), 50);
+							participant.teleToLocation(SPAWN_2.getRandomPoint(), false, PVP_WORLD);
 							break RANDOM;
 						}
 						case 3:
 						{
-							participant.teleToLocation(SPAWN_3.getRandomPoint(), PVP_WORLD.getInstanceId(), 50);
+							participant.teleToLocation(SPAWN_3.getRandomPoint(), false, PVP_WORLD);
 							break RANDOM;
 						}
 					}
@@ -352,8 +344,7 @@ public class Deathmatch extends Event
 					participant.setInvul(true);
 					participant.setImmobilized(true);
 					participant.disableAllSkills();
-					final Summon summon = participant.getSummon();
-					if (summon != null)
+					for (Summon summon : participant.getServitors().values())
 					{
 						summon.setInvul(true);
 						summon.setImmobilized(true);
@@ -373,19 +364,19 @@ public class Deathmatch extends Event
 				// Packet does not exist in Interlude.
 				// PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.INITIALIZE, Util.sortByValue(PLAYER_SCORES, true)));
 				// Schedule start.
-				startQuestTimer("5", (WAIT_TIME * 1000) - 5000, null, null);
-				startQuestTimer("4", (WAIT_TIME * 1000) - 4000, null, null);
-				startQuestTimer("3", (WAIT_TIME * 1000) - 3000, null, null);
-				startQuestTimer("2", (WAIT_TIME * 1000) - 2000, null, null);
-				startQuestTimer("1", (WAIT_TIME * 1000) - 1000, null, null);
-				startQuestTimer("StartFight", WAIT_TIME * 1000, null, null);
+				startScriptTimer("5", (WAIT_TIME * 1000) - 5000);
+				startScriptTimer("4", (WAIT_TIME * 1000) - 4000);
+				startScriptTimer("3", (WAIT_TIME * 1000) - 3000);
+				startScriptTimer("2", (WAIT_TIME * 1000) - 2000);
+				startScriptTimer("1", (WAIT_TIME * 1000) - 1000);
+				startScriptTimer("StartFight", WAIT_TIME * 1000);
 				break;
 			}
 			case "StartFight":
 			{
 				// Open doors.
-				// PVP_WORLD.openDoor(BLUE_DOOR_ID);
-				// PVP_WORLD.openDoor(RED_DOOR_ID);
+				// closeDoor(BLUE_DOOR_ID, PVP_WORLD.getId());
+				// closeDoor(RED_DOOR_ID, PVP_WORLD.getId());
 				// Send message.
 				broadcastScreenMessageWithEffect("The fight has began!", 5);
 				for (Player participant : PLAYER_LIST)
@@ -393,8 +384,7 @@ public class Deathmatch extends Event
 					participant.setInvul(false);
 					participant.setImmobilized(false);
 					participant.enableAllSkills();
-					final Summon summon = participant.getSummon();
-					if (summon != null)
+					for (Summon summon : participant.getServitors().values())
 					{
 						summon.setInvul(false);
 						summon.setImmobilized(false);
@@ -403,24 +393,24 @@ public class Deathmatch extends Event
 				}
 				
 				// Schedule finish.
-				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000, null, null);
-				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000, null, null);
-				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000, null, null);
-				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000, null, null);
-				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000, null, null);
-				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("EndFight", FIGHT_TIME * 60000, null, null);
+				startScriptTimer("10", (FIGHT_TIME * 60000) - 10000);
+				startScriptTimer("9", (FIGHT_TIME * 60000) - 9000);
+				startScriptTimer("8", (FIGHT_TIME * 60000) - 8000);
+				startScriptTimer("7", (FIGHT_TIME * 60000) - 7000);
+				startScriptTimer("6", (FIGHT_TIME * 60000) - 6000);
+				startScriptTimer("5", (FIGHT_TIME * 60000) - 5000);
+				startScriptTimer("4", (FIGHT_TIME * 60000) - 4000);
+				startScriptTimer("3", (FIGHT_TIME * 60000) - 3000);
+				startScriptTimer("2", (FIGHT_TIME * 60000) - 2000);
+				startScriptTimer("1", (FIGHT_TIME * 60000) - 1000);
+				startScriptTimer("EndFight", FIGHT_TIME * 60000);
 				break;
 			}
 			case "EndFight":
 			{
 				// Close doors.
-				PVP_WORLD.closeDoor(BLUE_DOOR_ID);
-				PVP_WORLD.closeDoor(RED_DOOR_ID);
+				closeDoor(BLUE_DOOR_ID, PVP_WORLD.getId());
+				closeDoor(RED_DOOR_ID, PVP_WORLD.getId());
 				
 				// Disable players.
 				for (Player participant : PLAYER_LIST)
@@ -428,8 +418,7 @@ public class Deathmatch extends Event
 					participant.setInvul(true);
 					participant.setImmobilized(true);
 					participant.disableAllSkills();
-					final Summon summon = participant.getSummon();
-					if (summon != null)
+					for (Summon summon : participant.getServitors().values())
 					{
 						summon.setInvul(true);
 						summon.setImmobilized(true);
@@ -449,8 +438,8 @@ public class Deathmatch extends Event
 				Player winner = Collections.max(PLAYER_SCORES.entrySet(), Map.Entry.comparingByValue()).getKey();
 				winner.addItem(ItemProcessType.REWARD, REWARD, player, true);
 				
-				startQuestTimer("ScoreBoard", 3500, null, null);
-				startQuestTimer("TeleportOut", 7000, null, null);
+				startScriptTimer("ScoreBoard", 3500);
+				startScriptTimer("TeleportOut", 7000);
 				break;
 			}
 			case "ScoreBoard":
@@ -468,19 +457,12 @@ public class Deathmatch extends Event
 					participant.setOnEvent(false);
 					participant.setOnSoloEvent(false);
 					participant.leaveParty();
-					PVP_WORLD.ejectPlayer(participant);
 				}
 				
 				// Destroy world.
 				if (PVP_WORLD != null)
 				{
-					final Instance instance = InstanceManager.getInstance().getInstance(PVP_WORLD.getInstanceId());
-					if (instance != null)
-					{
-						instance.setDuration(60000);
-						instance.setEmptyDestroyTime(0);
-					}
-					
+					PVP_WORLD.destroy();
 					PVP_WORLD = null;
 				}
 				
@@ -490,8 +472,7 @@ public class Deathmatch extends Event
 					participant.setInvul(false);
 					participant.setImmobilized(false);
 					participant.enableAllSkills();
-					final Summon summon = participant.getSummon();
-					if (summon != null)
+					for (Summon summon : participant.getServitors().values())
 					{
 						summon.setInvul(false);
 						summon.setImmobilized(false);
@@ -511,17 +492,17 @@ public class Deathmatch extends Event
 					{
 						case 1:
 						{
-							player.teleToLocation(SPAWN_1.getRandomPoint(), PVP_WORLD.getInstanceId(), 50);
+							player.teleToLocation(SPAWN_1.getRandomPoint(), false, PVP_WORLD);
 							break RANDOM;
 						}
 						case 2:
 						{
-							player.teleToLocation(SPAWN_2.getRandomPoint(), PVP_WORLD.getInstanceId(), 50);
+							player.teleToLocation(SPAWN_2.getRandomPoint(), false, PVP_WORLD);
 							break RANDOM;
 						}
 						case 3:
 						{
-							player.teleToLocation(SPAWN_3.getRandomPoint(), PVP_WORLD.getInstanceId(), 50);
+							player.teleToLocation(SPAWN_3.getRandomPoint(), false, PVP_WORLD);
 							break RANDOM;
 						}
 					}
@@ -563,7 +544,7 @@ public class Deathmatch extends Event
 		}
 		
 		// Activity timer.
-		if (event.startsWith("KickPlayer") && (player != null) && (player.getInstanceId() == PVP_WORLD.getInstanceId()))
+		if (event.startsWith("KickPlayer") && (player != null) && (player.getInstanceWorld() == PVP_WORLD))
 		{
 			if (event.contains("Warning"))
 			{
@@ -590,10 +571,63 @@ public class Deathmatch extends Event
 			final int minutesLeft = Integer.parseInt(event.split(":")[1]);
 			World.broadcastToAllOnlinePlayers("Deathmatch Event: Registration opened for " + minutesLeft + " minutes.");
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Loads the configuration for deathmatch events.<br>
+	 * This method parses the {@code config.xml} file from the datapack.<br>
+	 * It initializes event schedules and timers based on the XML data.
+	 */
+	private void loadConfig()
+	{
+		new IXmlReader()
+		{
+			@Override
+			public void load()
+			{
+				parseDatapackFile("data/scripts/custom/events/Deathmatch/config.xml");
+			}
+			
+			@Override
+			public void parseDocument(Document document, File file)
+			{
+				final AtomicInteger count = new AtomicInteger(0);
+				forEach(document, "event", eventNode ->
+				{
+					final StatSet att = new StatSet(parseAttributes(eventNode));
+					final String name = att.getString("name");
+					for (Node node = document.getDocumentElement().getFirstChild(); node != null; node = node.getNextSibling())
+					{
+						switch (node.getNodeName())
+						{
+							case "schedule":
+							{
+								final StatSet attributes = new StatSet(parseAttributes(node));
+								final String pattern = attributes.getString("pattern");
+								final SchedulingPattern schedulingPattern = new SchedulingPattern(pattern);
+								final StatSet params = new StatSet();
+								params.set("Name", name);
+								params.set("SchedulingPattern", pattern);
+								final long delay = schedulingPattern.getDelayToNextFromNow();
+								startScriptTimer("Schedule" + count.incrementAndGet(), params, delay + 5000); // Added 5 seconds to prevent overlapping.
+								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+								break;
+							}
+						}
+					}
+				});
+			}
+		}.load();
+	}
+	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which dialogue page to show based on the player's registration status.<br>
+	 * It also manages quest timers for registering or canceling participation in the event.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file to display, or {@code null} if the event is inactive.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -607,20 +641,27 @@ public class Deathmatch extends Event
 		if (PLAYER_LIST.contains(player))
 		{
 			// Npc is in instance.
-			if (npc.isInInstance())
+			if (npc.getInstanceWorld() != null)
 			{
 				return "manager-buffheal.html";
 			}
 			
-			startQuestTimer("manager-cancel", 5, npc, player);
+			startScriptTimer("manager-cancel", 5, npc, player);
 			return "manager-cancel.html";
 		}
 		
 		// Player is not registered.
-		startQuestTimer("manager-register", 5, npc, player);
+		startScriptTimer("manager-register", 5, npc, player);
 		return "manager-register.html";
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player} currently participating in an event.<br>
+	 * If so, it cancels specific quest timers and removes any active ghost walking effects.
+	 * @param creature The {@code Creature} that exited the zone.
+	 * @param zone The type of the zone being exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -629,8 +670,9 @@ public class Deathmatch extends Event
 			final Player player = creature.asPlayer();
 			if (player.isOnEvent())
 			{
-				cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-				cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
+				final int objectId = player.getObjectId();
+				cancelScriptTimer("KickPlayer" + objectId, player);
+				cancelScriptTimer("KickPlayerWarning" + objectId, player);
 				
 				// Removed invulnerability shield.
 				if (player.isAffectedBySkill(GHOST_WALKING.getSkillId()))
@@ -641,6 +683,13 @@ public class Deathmatch extends Event
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} meets all requirements to join the event.<br>
+	 * It validates level, inventory weight, and current status.<br>
+	 * It also ensures the player is not already in another activity.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player can register, otherwise {@code false}.
+	 */
 	private boolean canRegister(Player player)
 	{
 		if (PLAYER_LIST.contains(player))
@@ -649,13 +698,14 @@ public class Deathmatch extends Event
 			return false;
 		}
 		
-		if (player.getLevel() < MINIMUM_PARTICIPANT_LEVEL)
+		final int level = player.getLevel();
+		if (level < MINIMUM_PARTICIPANT_LEVEL)
 		{
 			player.sendMessage("Your level is too low to participate.");
 			return false;
 		}
 		
-		if (player.getLevel() > MAXIMUM_PARTICIPANT_LEVEL)
+		if (level > MAXIMUM_PARTICIPANT_LEVEL)
 		{
 			player.sendMessage("Your level is too high to participate.");
 			return false;
@@ -732,31 +782,66 @@ public class Deathmatch extends Event
 		return true;
 	}
 	
+	/**
+	 * Sends a temporary message to the player's screen.<br>
+	 * The message appears in the top center of the display.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param message The text content to display on the screen.
+	 * @param duration The time in seconds for which the message should remain visible.
+	 */
 	private void sendScreenMessage(Player player, String message, int duration)
 	{
 		player.sendPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, false));
 	}
 	
+	/**
+	 * Sends a message to all players in the {@code PVP_WORLD}.<br>
+	 * The message appears at the top center of the screen.
+	 * @param message The text content to display to the players.
+	 * @param duration The time in seconds that the message should remain visible.
+	 */
 	private void broadcastScreenMessage(String message, int duration)
 	{
 		PVP_WORLD.broadcastPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, false));
 	}
 	
+	/**
+	 * Sends a message to all players in the {@code PVP_WORLD}.<br>
+	 * This method includes a visual effect for the display.
+	 * @param message The text content to be displayed on the screen.
+	 * @param duration The time in milliseconds that the message should remain visible.
+	 */
 	private void broadcastScreenMessageWithEffect(String message, int duration)
 	{
 		PVP_WORLD.broadcastPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, true));
 	}
 	
+	/**
+	 * Registers a listener for the {@code ON_PLAYER_LOGOUT} event.<br>
+	 * This ensures that {@code onPlayerLogout} is called when the player leaves.
+	 * @param player The {@code Player} to attach the listener to.
+	 */
 	private void addLogoutListener(Player player)
 	{
 		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
 	}
 	
+	/**
+	 * Registers a listener for death events for a specific player.<br>
+	 * This allows the system to trigger {@code onPlayerDeath} when a creature dies.
+	 * @param player The {@code Player} instance to attach the listener to.
+	 */
 	private void addDeathListener(Player player)
 	{
 		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, (OnCreatureDeath event) -> onPlayerDeath(event), this));
 	}
 	
+	/**
+	 * Removes the event listeners associated with a specific player.<br>
+	 * This method unregisters listeners for {@code ON_PLAYER_LOGOUT} and {@code ON_CREATURE_DEATH}.<br>
+	 * It only removes listeners that belong to this instance.
+	 * @param player The {@code Player} from whom the listeners should be removed.
+	 */
 	private void removeListeners(Player player)
 	{
 		for (AbstractEventListener listener : player.getListeners(EventType.ON_PLAYER_LOGOUT))
@@ -776,14 +861,27 @@ public class Deathmatch extends Event
 		}
 	}
 	
+	/**
+	 * Resets the activity timers for a specific {@code Player}.<br>
+	 * This method cancels existing kick warnings and starts new ones.<br>
+	 * The duration depends on whether the door in {@code PVP_WORLD} is open.
+	 * @param player The {@code Player} whose timers need to be reset.
+	 */
 	private void resetActivityTimers(Player player)
 	{
-		cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-		cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
-		startQuestTimer("KickPlayer" + player.getObjectId(), PVP_WORLD.getDoor(BLUE_DOOR_ID).isOpen() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 1000), null, player);
-		startQuestTimer("KickPlayerWarning" + player.getObjectId(), PVP_WORLD.getDoor(BLUE_DOOR_ID).isOpen() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 1000), null, player);
+		final int objectId = player.getObjectId();
+		cancelScriptTimer("KickPlayer" + objectId, player);
+		cancelScriptTimer("KickPlayerWarning" + objectId, player);
+		startScriptTimer("KickPlayer" + objectId, PVP_WORLD.getDoor(BLUE_DOOR_ID).isOpen() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 1000), player);
+		startScriptTimer("KickPlayerWarning" + objectId, PVP_WORLD.getDoor(BLUE_DOOR_ID).isOpen() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 1000), player);
 	}
 	
+	/**
+	 * Handles the logic when a player logs out of the game.<br>
+	 * This method removes the {@code Player} from active tracking lists.<br>
+	 * It clears the player's data from {@code PLAYER_LIST} and {@code PLAYER_SCORES}.
+	 * @param event The {@code OnPlayerLogout} event containing the player details.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	private void onPlayerLogout(OnPlayerLogout event)
 	{
@@ -794,6 +892,13 @@ public class Deathmatch extends Event
 		PLAYER_SCORES.remove(player);
 	}
 	
+	/**
+	 * This method handles the logic when a player dies.<br>
+	 * It updates scores if the killer is also a player.<br>
+	 * It broadcasts the updated score rankings to the world.<br>
+	 * It starts a resurrection timer for the killed player.
+	 * @param event The {@code OnCreatureDeath} event containing death details.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	public void onPlayerDeath(OnCreatureDeath event)
 	{
@@ -808,10 +913,17 @@ public class Deathmatch extends Event
 			// Packet does not exist in Interlude.
 			// PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.UPDATE, Util.sortByValue(PLAYER_SCORES, true)));
 			// Auto release after 10 seconds.
-			startQuestTimer("ResurrectPlayer", 10000, null, killedPlayer);
+			startScriptTimer("ResurrectPlayer", 10000, killedPlayer);
 		}
 	}
 	
+	/**
+	 * Starts the Deathmatch event.<br>
+	 * This method initializes the event state and spawns the manager NPC.<br>
+	 * It also clears previous timers and player data.
+	 * @param eventMaker The {@code Player} who initiated the event start.
+	 * @return {@code true} if the event started successfully, or {@code false} if it is already active.
+	 */
 	@Override
 	public boolean eventStart(Player eventMaker)
 	{
@@ -823,13 +935,7 @@ public class Deathmatch extends Event
 		EVENT_ACTIVE = true;
 		
 		// Cancel timers. (In case event started immediately after another event was canceled.).
-		for (List<QuestTimer> timers : getQuestTimers().values())
-		{
-			for (QuestTimer timer : timers)
-			{
-				timer.cancel();
-			}
-		}
+		cancelAllScriptTimers();
 		
 		// Register the event at AntiFeedManager and clean it for just in case if the event is already registered.
 		if (DualboxCheckConfig.DUALBOX_CHECK_MAX_L2EVENT_PARTICIPANTS_PER_IP > 0)
@@ -846,7 +952,7 @@ public class Deathmatch extends Event
 		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000);
 		MANAGER_NPC_INSTANCE.setTitle("Deathmatch Event");
 		MANAGER_NPC_INSTANCE.broadcastStatusUpdate();
-		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000, null, null);
+		startScriptTimer("TeleportToArena", REGISTRATION_TIME * 60000);
 		
 		// Send message to players.
 		World.broadcastToAllOnlinePlayers("Deathmatch Event: Registration opened for " + REGISTRATION_TIME + " minutes.");
@@ -860,13 +966,19 @@ public class Deathmatch extends Event
 			if (REGISTRATION_TIME > warn)
 			{
 				final long delay = (REGISTRATION_TIME - warn) * 60000L;
-				startQuestTimer("RegistrationWarn:" + warn, delay, null, null);
+				startScriptTimer("RegistrationWarn:" + warn, delay);
 			}
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Stops the current deathmatch event.<br>
+	 * This method deactivates the event and cleans up all active timers and participants.<br>
+	 * It also removes special status effects from players and destroys the PVP world if it exists.
+	 * @return {@code true} if the event was successfully stopped, or {@code false} if it was not active.
+	 */
 	@Override
 	public boolean eventStop()
 	{
@@ -881,13 +993,7 @@ public class Deathmatch extends Event
 		MANAGER_NPC_INSTANCE.deleteMe();
 		
 		// Cancel timers.
-		for (List<QuestTimer> timers : getQuestTimers().values())
-		{
-			for (QuestTimer timer : timers)
-			{
-				timer.cancel();
-			}
-		}
+		cancelAllScriptTimers();
 		
 		// Remove participants.
 		for (Player participant : PLAYER_LIST)
@@ -899,8 +1005,7 @@ public class Deathmatch extends Event
 			participant.setInvul(false);
 			participant.setImmobilized(false);
 			participant.enableAllSkills();
-			final Summon summon = participant.getSummon();
-			if (summon != null)
+			for (Summon summon : participant.getServitors().values())
 			{
 				summon.setInvul(false);
 				summon.setImmobilized(false);
@@ -910,13 +1015,7 @@ public class Deathmatch extends Event
 		
 		if (PVP_WORLD != null)
 		{
-			final Instance instance = InstanceManager.getInstance().getInstance(PVP_WORLD.getInstanceId());
-			if (instance != null)
-			{
-				instance.setDuration(60000);
-				instance.setEmptyDestroyTime(0);
-			}
-			
+			PVP_WORLD.destroy();
 			PVP_WORLD = null;
 		}
 		
@@ -925,12 +1024,24 @@ public class Deathmatch extends Event
 		return true;
 	}
 	
+	/**
+	 * Checks if a {@code Player} is allowed to bypass an event.<br>
+	 * This method currently always returns {@code false}.
+	 * @param player The {@code Player} attempting the bypass.
+	 * @param bypass The unique identifier for the event being bypassed.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean eventBypass(Player player, String bypass)
 	{
 		return false;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Deathmatch} class.<br>
+	 * It initializes a new instance of the {@code Deathmatch} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Deathmatch();

@@ -21,7 +21,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -30,21 +30,37 @@ import org.l2jmobius.gameserver.network.serverpackets.ExRegenMax;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Heal Over Time effect implementation.
+ * This class handles the logic for a heal over time effect.<br>
+ * It gradually restores health to a {@code Creature} over a specified duration.
  */
 public class HealOverTime extends AbstractEffect
 {
 	private final double _power;
 	
-	public HealOverTime(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code HealOverTime} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It also extracts the power value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public HealOverTime(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * This method handles the periodic healing logic for a {@code HealOverTime} effect.<br>
+	 * It checks if the target is alive and has room to receive more health.<br>
+	 * If valid, it updates the current HP of the {@code effected} creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the healing effect.
+	 * @param skill The {@code Skill} associated with this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the skill is a toggle, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead() || effected.isDoor())
 		{
@@ -66,8 +82,17 @@ public class HealOverTime extends AbstractEffect
 		return skill.isToggle();
 	}
 	
+	/**
+	 * This method is called when the effect first begins.<br>
+	 * It sends a regeneration packet to the player if specific conditions are met.<br>
+	 * The conditions include the target being a player and the skill type being {@code HP_RECOVER}.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isPlayer() && (getTicks() > 0) && (skill.getAbnormalType() == AbnormalType.HP_RECOVER))
 		{

@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Acquire Skill List server packet implementation.
+ * This packet is sent to the client to provide a list of skills that can be acquired.<br>
+ * It contains data necessary for the client to display available skill options.
  */
 public class AcquireSkillList extends ServerPacket
 {
@@ -57,12 +58,26 @@ public class AcquireSkillList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code AcquireSkillList} packet.<br>
+	 * This constructor initializes the list of skills for a specific acquisition type.
+	 * @param type The {@code AcquireSkillType} used to categorize the skills.
+	 */
 	public AcquireSkillList(AcquireSkillType type)
 	{
 		_skillType = type;
 		_skills = new ArrayList<>();
 	}
 	
+	/**
+	 * Adds a new skill to the list of available skills.<br>
+	 * This method creates a {@code Skill} object with the provided values.
+	 * @param id The unique identifier for the skill.
+	 * @param nextLevel The level the player will reach after learning this skill.
+	 * @param maxLevel The maximum possible level for this skill.
+	 * @param spCost The amount of skill points required to learn it.
+	 * @param requirements The prerequisite value needed to unlock this skill.
+	 */
 	public void addSkill(int id, int nextLevel, int maxLevel, int spCost, int requirements)
 	{
 		_skills.add(new Skill(id, nextLevel, maxLevel, spCost, requirements));

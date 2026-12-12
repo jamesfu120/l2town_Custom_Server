@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Guard AI.
+ * Defines the artificial intelligence behavior for guards in the Ruins of Despair area.<br>
+ * This {@code Script} handles how these NPCs interact with players and navigate their environment.
  * @author St3eT
  */
 public class RoDGuard extends Script
@@ -31,29 +32,49 @@ public class RoDGuard extends Script
 	// NPCs
 	private static final int GUARD = 33432;
 	
+	/**
+	 * Private constructor for the {@code RoDGuard} class.<br>
+	 * This prevents other classes from creating new instances of this script.<br>
+	 * It initializes the spawn ID for the guard NPC.
+	 */
 	private RoDGuard()
 	{
 		addSpawnId(GUARD);
 	}
 	
+	/**
+	 * Handles specific events triggered by an {@code Npc}.<br>
+	 * This method processes logic like NPC shouts and quest timers.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_SHOUT"))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_IS_THE_RUINS_OF_AGONY_WHERE_POSLOF_IS);
-			startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is first created.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+		startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code RoDGuard} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new RoDGuard();

@@ -27,13 +27,9 @@ import java.util.List;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Announces to the login server the players currently connected on this game server.<br>
- * Supports a single player or a list of players.
- * <ul>
- * <li>Opcode: 0x02.</li>
- * <li>Payload: count (short) + N * name (String).</li>
- * <li>Depends on {@code SimpleWritablePacket.write*} methods.</li>
- * </ul>
+ * Announces the players currently connected on this game server to the login server.<br>
+ * This packet supports sending either a single player or a list of players.<br>
+ * It uses opcode {@code 0x02} and relies on {@code SimpleWritablePacket.write*} methods for its payload.
  * @author BazookaRpm
  */
 public class PlayerInGame extends SimpleWritablePacket
@@ -45,8 +41,10 @@ public class PlayerInGame extends SimpleWritablePacket
 	private final List<String> _players;
 	
 	/**
-	 * Single-player constructor.
-	 * @param player player name
+	 * Creates a new {@code PlayerInGame} packet for a single player.<br>
+	 * This constructor handles the case where only one name is provided.<br>
+	 * If the input is {@code null}, it defaults to an empty string.
+	 * @param player The name of the player to include in the packet.
 	 */
 	public PlayerInGame(String player)
 	{
@@ -54,8 +52,10 @@ public class PlayerInGame extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Multi-player constructor.
-	 * @param players list of player names
+	 * Creates a new {@code PlayerInGame} packet with a list of player names.<br>
+	 * This method handles the initialization of the {@code _players} field.<br>
+	 * If the provided list is {@code null}, it defaults to an empty list.
+	 * @param players A {@code List} of player names to include in the packet.
 	 */
 	public PlayerInGame(List<String> players)
 	{
@@ -63,7 +63,9 @@ public class PlayerInGame extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode, count and all player names.
+	 * Writes the packet data to the output stream.<br>
+	 * It includes the {@code OPCODE}, the size of the player list, and each player name.<br>
+	 * If a player name is {@code null}, it writes an empty string instead.
 	 */
 	@Override
 	public void write()

@@ -23,12 +23,8 @@ package org.l2jmobius.gameserver.network.loginserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Announces Game Server availability and classification to the Login Server using a compact attribute list.<br>
- * Binary layout: <i>[id:byte][count:int][(attrId:int, attrValue:int)*count]</i>. Protocol compatible.
- * <ul>
- * <li>Flat <b>int[]</b> storage (id/value pairs) to minimize GC and improve cache locality.</li>
- * <li>There are no changes to the logic or API compared to the legacy implementation used in the original.</li>
- * </ul>
+ * Announces game server availability and classification to the login server.<br>
+ * This class uses a compact attribute list to transmit status information efficiently. It maintains compatibility with the original protocol while optimizing memory usage.
  * @author BazookaRpm
  */
 public class ServerStatus extends SimpleWritablePacket
@@ -72,7 +68,8 @@ public class ServerStatus extends SimpleWritablePacket
 	private int _pairCount = 0;
 	
 	/**
-	 * Creates an empty status packet with preallocated capacity.
+	 * Creates a new instance of the {@code ServerStatus} packet.<br>
+	 * This constructor initializes the object with default values.
 	 */
 	public ServerStatus()
 	{
@@ -80,9 +77,11 @@ public class ServerStatus extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Adds an attribute pair to the payload, growing the internal array when needed.
-	 * @param id attribute identifier
-	 * @param value attribute value
+	 * Adds a new attribute pair to the server status packet.<br>
+	 * This method stores an {@code id} and its corresponding {@code value}.<br>
+	 * It automatically handles the resizing of the internal storage array.
+	 * @param id The unique identifier for the attribute.
+	 * @param value The integer value associated with the attribute.
 	 */
 	public void addAttribute(int id, int value)
 	{
@@ -106,6 +105,10 @@ public class ServerStatus extends SimpleWritablePacket
 		_pairCount++;
 	}
 	
+	/**
+	 * Writes the packet data to the output stream.<br>
+	 * This method serializes the {@code PACKET_ID}, the count of attributes, and all attribute pairs.
+	 */
 	@Override
 	public void write()
 	{

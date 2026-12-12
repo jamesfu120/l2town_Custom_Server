@@ -1,14 +1,276 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="19_18">
-		<npc id="20015" x="-17472" y="32449" z="-3712" heading="45301" respawnDelay="16" /> <!-- Marsh Zombie -->
-		<npc id="20015" x="-17132" y="31836" z="-3680" heading="40739" respawnDelay="16" /> <!-- Marsh Zombie -->
-		<npc id="20015" x="-16830" y="31715" z="-3672" heading="8645" respawnDelay="16" /> <!-- Marsh Zombie -->
-		<npc id="20433" x="-18183" y="32476" z="-3664" heading="65235" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-17982" y="32422" z="-3688" heading="27298" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-17201" y="32459" z="-3712" heading="22319" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-16732" y="32250" z="-3712" heading="43927" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-16244" y="31883" z="-3712" heading="50642" respawnDelay="16" /> <!-- Festering Bat -->
-		<npc id="20433" x="-14465" y="32076" z="-3448" heading="53054" respawnDelay="16" /> <!-- Festering Bat -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren_t19_18_001">
+		<territories>
+			<territory name="oren_t19_18_001" minZ="-3724" maxZ="-2774">
+				<node x="-5856" y="3352" />
+				<node x="-4536" y="4176" />
+				<node x="-7744" y="9128" />
+				<node x="-12004" y="5896" />
+				<node x="-10724" y="4548" />
+			</territory>
+		</territories>
+		<npc id="20007" count="6" respawnTime="15sec" /> <!-- Green Fungus -->
+		<npc id="20321" count="6" respawnTime="15sec" /> <!-- Goblin Thief -->
+		<npc id="20400" count="6" respawnTime="15sec" /> <!-- Blood Fungus -->
+	</spawn>
+	<spawn name="oren_t19_18_002">
+		<territories>
+			<territory name="oren_t19_18_002" minZ="-3800" maxZ="-2450">
+				<node x="-12136" y="5932" />
+				<node x="-7216" y="9852" />
+				<node x="-6716" y="12048" />
+				<node x="-8576" y="15740" />
+				<node x="-16580" y="7808" />
+				<node x="-14192" y="6300" />
+			</territory>
+		</territories>
+		<npc id="20328" count="7" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20007" count="7" respawnTime="15sec" /> <!-- Green Fungus -->
+		<npc id="20321" count="7" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t19_18_003">
+		<territories>
+			<territory name="oren_t19_18_003" minZ="-3780" maxZ="-2780">
+				<node x="-24536" y="14068" />
+				<node x="-16680" y="7836" />
+				<node x="-10312" y="14416" />
+				<node x="-17296" y="20564" />
+				<node x="-22876" y="18244" />
+			</territory>
+		</territories>
+		<npc id="20005" count="6" respawnTime="15sec" /> <!-- Imp Elder -->
+		<npc id="20328" count="8" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20007" count="10" respawnTime="15sec" /> <!-- Green Fungus -->
+		<npc id="20321" count="12" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t19_18_004">
+		<territories>
+			<territory name="oren_t19_18_004" minZ="-3804" maxZ="-2954">
+				<node x="-14052" y="19268" />
+				<node x="-10428" y="15740" />
+				<node x="-7016" y="19428" />
+				<node x="-12428" y="23844" />
+			</territory>
+		</territories>
+		<npc id="20003" count="6" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="6" respawnTime="15sec" /> <!-- Imp -->
+		<npc id="20005" count="6" respawnTime="15sec" /> <!-- Imp Elder -->
+	</spawn>
+	<spawn name="oren_t19_18_005">
+		<territories>
+			<territory name="oren_t19_18_005" minZ="-3796" maxZ="-2846">
+				<node x="-20576" y="20488" />
+				<node x="-14372" y="19536" />
+				<node x="-12896" y="24276" />
+				<node x="-16956" y="27352" />
+				<node x="-23616" y="25260" />
+				<node x="-23372" y="23080" />
+			</territory>
+		</territories>
+		<npc id="20004" count="6" respawnTime="15sec" /> <!-- Imp -->
+		<npc id="20005" count="6" respawnTime="15sec" /> <!-- Imp Elder -->
+		<npc id="20328" count="7" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20007" count="7" respawnTime="15sec" /> <!-- Green Fungus -->
+	</spawn>
+	<spawn name="oren_t19_18_006">
+		<territories>
+			<territory name="oren_t19_18_006" minZ="-3800" maxZ="-3100">
+				<node x="-27288" y="15844" />
+				<node x="-24612" y="14104" />
+				<node x="-23028" y="18316" />
+				<node x="-25428" y="26624" />
+				<node x="-29428" y="24408" />
+				<node x="-29076" y="18844" />
+			</territory>
+		</territories>
+		<npc id="20385" count="4" respawnTime="15sec" /> <!-- Balor Orc Archer -->
+		<npc id="20007" count="8" respawnTime="15sec" /> <!-- Green Fungus -->
+		<npc id="20386" count="6" respawnTime="15sec" /> <!-- Balor Orc Fighter -->
+		<npc id="20321" count="8" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t19_18_007">
+		<territories>
+			<territory name="oren_t19_18_007" minZ="-3692" maxZ="-2242">
+				<node x="-29552" y="24516" />
+				<node x="-25488" y="26760" />
+				<node x="-22292" y="31968" />
+				<node x="-31540" y="32016" />
+			</territory>
+		</territories>
+		<npc id="20385" count="3" respawnTime="15sec" /> <!-- Balor Orc Archer -->
+		<npc id="20007" count="8" respawnTime="15sec" /> <!-- Green Fungus -->
+		<npc id="20386" count="8" respawnTime="15sec" /> <!-- Balor Orc Fighter -->
+		<npc id="20321" count="9" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t19_18_008">
+		<territories>
+			<territory name="oren_t19_18_008" minZ="-3752" maxZ="-2502">
+				<node x="-8864" y="23044" />
+				<node x="-5428" y="22956" />
+				<node x="-5896" y="27684" />
+				<node x="-8744" y="29348" />
+				<node x="-10500" y="28104" />
+				<node x="-11108" y="24596" />
+			</territory>
+		</territories>
+		<npc id="20003" count="6" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="6" respawnTime="15sec" /> <!-- Imp -->
+		<npc id="20005" count="6" respawnTime="15sec" /> <!-- Imp Elder -->
+	</spawn>
+	<spawn name="oren_t19_18_009">
+		<territories>
+			<territory name="oren_t19_18_009" minZ="-3768" maxZ="-2518">
+				<node x="-16748" y="32476" />
+				<node x="-13436" y="27360" />
+				<node x="-10540" y="32448" />
+			</territory>
+		</territories>
+		<npc id="20385" count="2" respawnTime="15sec" /> <!-- Balor Orc Archer -->
+		<npc id="20007" count="5" respawnTime="15sec" /> <!-- Green Fungus -->
+		<npc id="20386" count="3" respawnTime="15sec" /> <!-- Balor Orc Fighter -->
+		<npc id="20388" count="4" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+	</spawn>
+	<spawn name="oren_t19_18_010">
+		<territories>
+			<territory name="oren_t19_18_010" minZ="-3768" maxZ="-3418">
+				<node x="-2284" y="31120" />
+				<node x="-284" y="30888" />
+				<node x="-308" y="32464" />
+				<node x="-7888" y="32484" />
+			</territory>
+		</territories>
+		<npc id="20388" count="2" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+		<npc id="20387" count="1" respawnTime="15sec" /> <!-- Balor Orc Fighter Leader -->
+		<npc id="20400" count="2" respawnTime="15sec" /> <!-- Blood Fungus -->
+		<npc id="20433" count="1" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn name="oren_t19_18_011">
+		<territories>
+			<territory name="oren_t19_18_011" minZ="-3772" maxZ="-3272">
+				<node x="-10704" y="5756" />
+				<node x="-7960" y="5508" />
+				<node x="-7096" y="6416" />
+				<node x="-9180" y="7536" />
+			</territory>
+		</territories>
+		<npc id="20400" count="3" respawnTime="15sec" /> <!-- Blood Fungus -->
+	</spawn>
+	<spawn name="oren_t19_18_012">
+		<territories>
+			<territory name="oren_t19_18_012" minZ="-3628" maxZ="-3128">
+				<node x="-15856" y="7728" />
+				<node x="-12768" y="6392" />
+				<node x="-9464" y="8576" />
+			</territory>
+		</territories>
+		<npc id="20400" count="4" respawnTime="15sec" /> <!-- Blood Fungus -->
+	</spawn>
+	<spawn name="oren_t19_18_013">
+		<territories>
+			<territory name="oren_t19_18_013" minZ="-3812" maxZ="-3312">
+				<node x="-17052" y="13320" />
+				<node x="-14092" y="11812" />
+				<node x="-11464" y="14372" />
+				<node x="-15120" y="15908" />
+			</territory>
+		</territories>
+		<npc id="20004" count="2" respawnTime="15sec" /> <!-- Imp -->
+		<npc id="20005" count="3" respawnTime="15sec" /> <!-- Imp Elder -->
+	</spawn>
+	<spawn name="oren_t19_18_014">
+		<territories>
+			<territory name="oren_t19_18_014" minZ="-3748" maxZ="-2948">
+				<node x="-22372" y="13300" />
+				<node x="-16680" y="8684" />
+				<node x="-14980" y="11444" />
+				<node x="-21500" y="15444" />
+			</territory>
+		</territories>
+		<npc id="20328" count="3" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20321" count="4" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t19_18_015">
+		<territories>
+			<territory name="oren_t19_18_015" minZ="-3788" maxZ="-3588">
+				<node x="-20756" y="15816" />
+				<node x="-16888" y="17204" />
+				<node x="-18028" y="19356" />
+				<node x="-21856" y="17808" />
+			</territory>
+		</territories>
+		<npc id="20328" count="2" respawnTime="15sec" /> <!-- Goblin Lookout -->
+		<npc id="20007" count="3" respawnTime="15sec" /> <!-- Green Fungus -->
+	</spawn>
+	<spawn name="oren_t19_18_016">
+		<territories>
+			<territory name="oren_t19_18_016" minZ="-3764" maxZ="-3414">
+				<node x="-12940" y="19832" />
+				<node x="-11120" y="17828" />
+				<node x="-9480" y="20500" />
+				<node x="-12276" y="22780" />
+			</territory>
+		</territories>
+		<npc id="20328" count="4" respawnTime="15sec" /> <!-- Goblin Lookout -->
+	</spawn>
+	<spawn name="oren_t19_18_017">
+		<territories>
+			<territory name="oren_t19_18_017" minZ="-3816" maxZ="-3466">
+				<node x="-19532" y="21816" />
+				<node x="-14892" y="20616" />
+				<node x="-13896" y="23468" />
+				<node x="-15588" y="24096" />
+			</territory>
+		</territories>
+		<npc id="20003" count="3" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="4" respawnTime="15sec" /> <!-- Imp -->
+	</spawn>
+	<spawn name="oren_t19_18_018">
+		<territories>
+			<territory name="oren_t19_18_018" minZ="-3764" maxZ="-3414">
+				<node x="-27496" y="17280" />
+				<node x="-25316" y="15488" />
+				<node x="-24300" y="18080" />
+				<node x="-25856" y="20544" />
+				<node x="-28244" y="19604" />
+			</territory>
+		</territories>
+		<npc id="20007" count="3" respawnTime="15sec" /> <!-- Green Fungus -->
+		<npc id="20321" count="3" respawnTime="15sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn name="oren_t19_18_019">
+		<territories>
+			<territory name="oren_t19_18_019" minZ="-3760" maxZ="-3310">
+				<node x="-9124" y="23820" />
+				<node x="-7084" y="23552" />
+				<node x="-6792" y="25552" />
+				<node x="-8152" y="26256" />
+				<node x="-10472" y="25008" />
+			</territory>
+		</territories>
+		<npc id="20003" count="3" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t19_18_020">
+		<territories>
+			<territory name="oren_t19_18_020" minZ="-3400" maxZ="-3000">
+				<node x="-1464" y="7480" />
+				<node x="-280" y="6584" />
+				<node x="-276" y="17704" />
+				<node x="-1656" y="10128" />
+			</territory>
+		</territories>
+		<npc id="20003" count="4" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="4" respawnTime="15sec" /> <!-- Imp -->
+	</spawn>
+	<spawn name="event_t19_18_001">
+		<npc id="20376" count="1" respawnTime="7200sec" respawnRandom="3600sec"> <!-- Varikan Brigand Leader -->
+			<locations>
+				<location x="-16418" y="10419" z="-3565" heading="0" chance="20" />
+				<location x="-12458" y="13831" z="-3727" heading="0" chance="20" />
+				<location x="-15470" y="21939" z="-3700" heading="0" chance="20" />
+				<location x="-21262" y="22773" z="-3675" heading="0" chance="20" />
+				<location x="-21534" y="15802" z="-3592" heading="0" chance="20" />
+			</locations>
+		</npc>
 	</spawn>
 </list>

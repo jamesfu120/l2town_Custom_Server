@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.mechanics.homunculus.Homunculus;
 import org.l2jmobius.gameserver.mechanics.homunculus.HomunculusTemplate;
 
 /**
+ * Manages the lifecycle and data of {@code Homunculus} entities.<br>
+ * This class handles loading {@code HomunculusTemplate} data and coordinating homunculus actions.
  * @author nexvill, Mobius
  */
 public class HomunculusManager
@@ -45,6 +47,13 @@ public class HomunculusManager
 	private static final String DELETE_QUERY = "DELETE FROM character_homunculus WHERE ownerId=? AND slot=? AND id=? AND level=? AND exp=? AND skillLevel1=? AND skillLevel2=? AND skillLevel3=? AND skillLevel4=? AND skillLevel5=? AND active=?";
 	private static final String UPDATE_QUERY = "UPDATE character_homunculus SET level=?, exp=?, skillLevel1=?, skillLevel2=?, skillLevel3=?, skillLevel4=?, skillLevel5=?, active=?, slot=? WHERE id=? AND ownerId=?";
 	
+	/**
+	 * Retrieves all active homunculi belonging to a specific player.<br>
+	 * This method fetches data from the database and creates {@code Homunculus} objects.<br>
+	 * It also removes any invalid templates found in the database.
+	 * @param owner The {@code Player} who owns the homunculi.
+	 * @return A {@code List} of {@code Homunculus} objects belonging to the player.
+	 */
 	public List<Homunculus> select(Player owner)
 	{
 		final List<Homunculus> list = new ArrayList<>();
@@ -94,6 +103,13 @@ public class HomunculusManager
 		return list;
 	}
 	
+	/**
+	 * Saves a new {@code Homunculus} to the database for a specific {@code Player}.<br>
+	 * This method handles the SQL insertion process.
+	 * @param owner The {@code Player} who owns the homunculus.
+	 * @param homunculus The {@code Homunculus} object to be saved.
+	 * @return {@code true} if the save was successful, or {@code false} if an error occurred.
+	 */
 	public boolean insert(Player owner, Homunculus homunculus)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -121,11 +137,35 @@ public class HomunculusManager
 		return true;
 	}
 	
+	/**
+	 * Removes a specific {@code Homunculus} from the database.<br>
+	 * This method checks if the {@code owner} is the correct owner of the entity.<br>
+	 * It deletes the record based on all unique attributes of the {@code homunculus}.
+	 * @param owner The {@code Player} who owns the homunculus.
+	 * @param homunculus The {@code Homunculus} object to be removed.
+	 * @return {@code true} if the deletion was successful, or {@code false} otherwise.
+	 */
 	public boolean delete(Player owner, Homunculus homunculus)
 	{
 		return delete(owner, homunculus.getSlot(), homunculus.getId(), homunculus.getLevel(), homunculus.getExp(), homunculus.getSkillLevel1(), homunculus.getSkillLevel2(), homunculus.getSkillLevel3(), homunculus.getSkillLevel4(), homunculus.getSkillLevel5(), homunculus.isActive());
 	}
 	
+	/**
+	 * Deletes a specific homunculus from the database based on its unique attributes.<br>
+	 * This method removes the record associated with the provided owner and slot information.
+	 * @param owner The {@code Player} who owns the homunculus.
+	 * @param slot The inventory slot of the homunculus.
+	 * @param id The unique identifier of the homunculus.
+	 * @param level The current level of the homunculus.
+	 * @param exp The current experience points of the homunculus.
+	 * @param skillLevel1 The first skill level of the homunculus.
+	 * @param skillLevel2 The second skill level of the homunculus.
+	 * @param skillLevel3 The third skill level of the homunculus.
+	 * @param skillLevel4 The fourth skill level of the homunculus.
+	 * @param skillLevel5 The fifth skill level of the homunculus.
+	 * @param active The active status of the homunculus.
+	 * @return {@code true} if the deletion was successful, or {@code false} if an error occurred.
+	 */
 	private boolean delete(Player owner, int slot, int id, int level, int exp, int skillLevel1, int skillLevel2, int skillLevel3, int skillLevel4, int skillLevel5, boolean active)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -153,6 +193,13 @@ public class HomunculusManager
 		return true;
 	}
 	
+	/**
+	 * Updates the database record for a specific {@code Homunculus}.<br>
+	 * This method saves the current stats and slot information of the homunculus.
+	 * @param owner The {@code Player} who owns the homunculus.
+	 * @param homunculus The {@code Homunculus} object containing the updated data.
+	 * @return {@code true} if the update was successful, or {@code false} if an error occurred.
+	 */
 	public boolean update(Player owner, Homunculus homunculus)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -185,6 +232,11 @@ public class HomunculusManager
 		protected static final HomunculusManager INSTANCE = new HomunculusManager();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code HomunculusManager}.<br>
+	 * This provides a global point of access to manage homunculus data.
+	 * @return The single active instance of {@code HomunculusManager}.
+	 */
 	public static HomunculusManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -31,14 +31,27 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.actor.status.FolkStatus;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.skill.enums.AcquireSkillType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
 import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExAcquirableSkillListByClass;
+import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a special NPC used for the skill tree system.<br>
+ * It allows players to interact with and acquire new skills based on their character's class.<br>
+ * This entity handles the logic for displaying and learning skills from {@code SkillTreeData}.
+ */
 public class Folk extends Npc
 {
+	/**
+	 * Creates a new {@code Folk} instance based on the provided template.<br>
+	 * This constructor initializes the entity with specific folk properties.
+	 * @param template The {@code NpcTemplate} used to define the initial stats and data.
+	 */
 	public Folk(NpcTemplate template)
 	{
 		super(template);
@@ -46,12 +59,21 @@ public class Folk extends Npc
 		setInvul(false);
 	}
 	
+	/**
+	 * Retrieves the current status of the {@code Folk}.<br>
+	 * This method returns the status as a {@code FolkStatus} type.
+	 * @return the current {@code FolkStatus} of this entity.
+	 */
 	@Override
 	public FolkStatus getStatus()
 	{
 		return (FolkStatus) super.getStatus();
 	}
 	
+	/**
+	 * Initializes the status of the {@code Folk} instance.<br>
+	 * This method creates and sets a new {@code FolkStatus} object for this entity.
+	 */
 	@Override
 	public void initCharStatus()
 	{
@@ -59,10 +81,12 @@ public class Folk extends Npc
 	}
 	
 	/**
-	 * Displays Skill Tree for a given player, npc and class Id.
-	 * @param player the active character.
-	 * @param npc the last folk.
-	 * @param playerClass the player's active class identifier as a {@link PlayerClass} enum value
+	 * Displays the list of available skills to a player.<br>
+	 * This method checks if the player can learn new skills based on their class and level.<br>
+	 * It sends a packet with the skill list or a system message if no skills are available.
+	 * @param player The {@code Player} who will receive the skill information.
+	 * @param npc The {@code Npc} that triggers the skill display.
+	 * @param playerClass The {@code PlayerClass} of the player to determine eligible skills.
 	 */
 	public static void showSkillList(Player player, Npc npc, PlayerClass playerClass)
 	{
@@ -118,5 +142,57 @@ public class Folk extends Npc
 		{
 			player.sendPacket(new ExAcquirableSkillListByClass(skills, AcquireSkillType.CLASS));
 		}
+	}
+	
+	/**
+	 * Displays the list of available pledge skills to a clan leader.<br>
+	 * It checks if the player is a clan leader before proceeding.<br>
+	 * If no skills are available, it sends an appropriate message or HTML based on the clan level.<br>
+	 * Otherwise, it sends the list of acquirable pledge skills to the player.
+	 * @param player The {@code Player} who will view the skill list.
+	 */
+	public static void showPledgeSkillList(Player player)
+	{
+		if (!player.isClanLeader())
+		{
+			final NpcHtmlMessage html = new NpcHtmlMessage();
+			html.setFile(player, "data/scripts/ai/others/VillageMaster/ClanMaster/NotClanLeader.htm");
+			player.sendPacket(html);
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
+		final Clan clan = player.getClan();
+		final List<SkillLearn> skills = SkillTreeData.getInstance().getAvailablePledgeSkills(clan);
+		if (skills.isEmpty())
+		{
+			final int clanLevel = clan.getLevel();
+			if (clanLevel <= 1)
+			{
+				final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_DO_NOT_HAVE_ANY_FURTHER_SKILLS_TO_LEARN_COME_BACK_WHEN_YOU_HAVE_REACHED_LEVEL_S1);
+				if (clanLevel <= 1)
+				{
+					sm.addInt(1);
+				}
+				else
+				{
+					sm.addInt(clanLevel + 1);
+				}
+				
+				player.sendPacket(sm);
+			}
+			else
+			{
+				final NpcHtmlMessage html = new NpcHtmlMessage();
+				html.setFile(player, "data/scripts/ai/others/VillageMaster/ClanMaster/NoMoreSkills.htm");
+				player.sendPacket(html);
+			}
+		}
+		else
+		{
+			player.sendPacket(new ExAcquirableSkillListByClass(skills, AcquireSkillType.PLEDGE));
+		}
+		
+		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 }

@@ -27,7 +27,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 
 /**
- * This class loads all the feature related configurations.
+ * This class is responsible for loading all feature-related configurations.<br>
+ * It provides access to settings that control various game features.
  * @author Mobius
  */
 public class FeatureConfig
@@ -140,6 +141,11 @@ public class FeatureConfig
 	public static boolean ALLOW_WYVERN_DURING_SIEGE;
 	public static boolean ALLOW_MOUNTS_DURING_SIEGE;
 	
+	/**
+	 * Loads all configuration values from the {@code FEATURE_CONFIG_FILE}.<br>
+	 * It populates various static fields such as taxes, fees, and upgrade prices.<br>
+	 * This method should be called during the server initialization process.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FEATURE_CONFIG_FILE);

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00236_SeedsOfChaos;
 
@@ -23,6 +27,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.util.LocationUtil;
@@ -31,7 +36,7 @@ import quests.Q00025_HidingBehindTheTruth.Q00025_HidingBehindTheTruth;
 
 /**
  * Seeds Of Chaos (236)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00236_SeedsOfChaos extends Quest
 {
@@ -88,79 +93,6 @@ public class Q00236_SeedsOfChaos extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("KATENAR_120".equals(event))
-		{
-			final Player c0 = npc.getVariables().getObject("player0", Player.class);
-			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
-			{
-				npc0.getVariables().set("SPAWNED", false);
-				if (c0 != null)
-				{
-					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Hmm, where did my friend go?"));
-				}
-			}
-			
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		else if ("HARKILGAMED_120".equals(event))
-		{
-			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
-			{
-				npc0.getVariables().set("SPAWNED", false);
-				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Graaah, we're being attacked!"));
-			}
-			
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		else if ("KATENAR_A_120".equals(event))
-		{
-			final Player c0 = npc.getVariables().getObject("player0", Player.class);
-			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
-			{
-				npc0.getVariables().set("SPAWNED", false);
-				if (c0 != null)
-				{
-					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Hmm, where did my friend go?"));
-				}
-			}
-			
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		else if ("KATENAR_B_120".equals(event))
-		{
-			final Player c0 = npc.getVariables().getObject("player0", Player.class);
-			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
-			{
-				npc0.getVariables().set("SPAWNED", false);
-				if (c0 != null)
-				{
-					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Hmm, where did my friend go?"));
-				}
-			}
-			
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		else if ("HARKILGAMED_A_120".equals(event))
-		{
-			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
-			{
-				npc0.getVariables().set("SPAWNED", false);
-				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Graaah, we're being attacked!"));
-			}
-			
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -170,9 +102,9 @@ public class Q00236_SeedsOfChaos extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32138-04.htm":
+			case "kekrops_q0236_04.htm":
 			{
-				if (qs.isCreated())
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (player.getRace() == Race.KAMAEL) && hasQuestItems(player, STAR_OF_DESTINY))
 				{
 					qs.setMemoState(1);
 					qs.startQuest();
@@ -180,15 +112,15 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32138-03.htm":
+			case "kekrops_q0236_03.htm":
 			{
-				if ((player.getLevel() >= MIN_LEVEL) && (player.getRace() == Race.KAMAEL) && hasQuestItems(player, STAR_OF_DESTINY))
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (player.getRace() == Race.KAMAEL) && hasQuestItems(player, STAR_OF_DESTINY))
 				{
 					htmltext = event;
 				}
 				break;
 			}
-			case "32138-12.html":
+			case "kekrops_q0236_12.html":
 			{
 				if (qs.isMemoState(30))
 				{
@@ -198,7 +130,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31387-03.html":
+			case "day_kurstin_q0236_03.html":
 			{
 				if (qs.isMemoState(11))
 				{
@@ -208,7 +140,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31387-05a.html":
+			case "day_kurstin_q0236_05a.html":
 			{
 				if (qs.isMemoState(12))
 				{
@@ -219,12 +151,12 @@ public class Q00236_SeedsOfChaos extends Quest
 					}
 					else
 					{
-						htmltext = "31387-05b.html";
+						htmltext = "day_kurstin_q0236_05b.html";
 					}
 				}
 				break;
 			}
-			case "31387-10.html":
+			case "day_kurstin_q0236_10.html":
 			{
 				if (qs.isMemoState(12))
 				{
@@ -239,7 +171,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31522-04a.html":
+			case "shadow_hardin_q0236_04a.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -247,7 +179,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31522-05a.html":
+			case "shadow_hardin_q0236_05a.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -257,7 +189,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31522-05b.html":
+			case "shadow_hardin_q0236_05b.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -268,7 +200,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31522-09a.html":
+			case "shadow_hardin_q0236_09a.html":
 			{
 				if (qs.isMemoState(2) && hasQuestItems(player, BLACK_ECHO_CRYSTAL))
 				{
@@ -279,7 +211,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31522-12a.html":
+			case "shadow_hardin_q0236_12a.html":
 			{
 				if (qs.isMemoState(6))
 				{
@@ -294,16 +226,16 @@ public class Q00236_SeedsOfChaos extends Quest
 					}
 					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
 					{
-						htmltext = "31522-13a.html";
+						htmltext = "shadow_hardin_q0236_13a.html";
 					}
 					else
 					{
-						htmltext = "31522-14a.html";
+						htmltext = "shadow_hardin_q0236_14a.html";
 					}
 				}
 				break;
 			}
-			case "31522-09b.html":
+			case "shadow_hardin_q0236_09b.html":
 			{
 				if (qs.isMemoState(3) && (qs.getMemoStateEx(1) == 2))
 				{
@@ -318,16 +250,16 @@ public class Q00236_SeedsOfChaos extends Quest
 					}
 					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
 					{
-						htmltext = "31522-10b.html";
+						htmltext = "shadow_hardin_q0236_10b.html";
 					}
 					else
 					{
-						htmltext = "31522-11b.html";
+						htmltext = "shadow_hardin_q0236_11b.html";
 					}
 				}
 				break;
 			}
-			case "31522-14b.html":
+			case "shadow_hardin_q0236_14b.html":
 			{
 				if (qs.isMemoState(7) && hasQuestItems(player, BLOOD_JEWEL))
 				{
@@ -342,16 +274,16 @@ public class Q00236_SeedsOfChaos extends Quest
 					}
 					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
 					{
-						htmltext = "31522-15b.html";
+						htmltext = "shadow_hardin_q0236_15b.html";
 					}
 					else
 					{
-						htmltext = "31522-15bz.html";
+						htmltext = "shadow_hardin_q0236_15bz.html";
 					}
 				}
 				break;
 			}
-			case "32235-09a.html":
+			case "keitnat_q0236_q0236_09a.html":
 			{
 				if (qs.isMemoState(6))
 				{
@@ -362,7 +294,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32236-07.html":
+			case "harlkil_q0236_q0236_07.html":
 			{
 				if (qs.isMemoState(20))
 				{
@@ -378,7 +310,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32237-10.html":
+			case "roden_q0236_q0236_10.html":
 			{
 				if (qs.isMemoState(40))
 				{
@@ -386,7 +318,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32237-11.html":
+			case "roden_q0236_q0236_11.html":
 			{
 				if (qs.isMemoState(40))
 				{
@@ -396,7 +328,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32237-13.html":
+			case "roden_q0236_q0236_13.html":
 			{
 				if (qs.isMemoState(43))
 				{
@@ -406,18 +338,18 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32237-17.html":
+			case "roden_q0236_q0236_17.html":
 			{
 				if (qs.isMemoState(45))
 				{
 					giveItems(player, SCROLL_ENCHANT_WEAPON_A_GRADE, 1);
-					takeItems(player, STAR_OF_DESTINY, 1);
+					takeItems(player, STAR_OF_DESTINY, -1);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
 				break;
 			}
-			case "32238-02.html":
+			case "stone_q0236_q0236_02.html":
 			{
 				if (qs.isMemoState(20))
 				{
@@ -432,16 +364,16 @@ public class Q00236_SeedsOfChaos extends Quest
 					}
 					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
 					{
-						htmltext = "32238-03.html";
+						htmltext = "stone_q0236_q0236_03.html";
 					}
 					else
 					{
-						htmltext = "32238-04z.html";
+						htmltext = "stone_q0236_q0236_04z.html";
 					}
 				}
 				break;
 			}
-			case "32238-06.html":
+			case "stone_q0236_q0236_06.html":
 			{
 				if (qs.isMemoState(22))
 				{
@@ -456,16 +388,16 @@ public class Q00236_SeedsOfChaos extends Quest
 					}
 					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
 					{
-						htmltext = "32238-07.html";
+						htmltext = "stone_q0236_q0236_07.html";
 					}
 					else
 					{
-						htmltext = "32238-08.html";
+						htmltext = "stone_q0236_q0236_08.html";
 					}
 				}
 				break;
 			}
-			case "32239-04.html":
+			case "mother_nornil_q0236_q0236_04.html":
 			{
 				if (qs.isMemoState(42))
 				{
@@ -475,7 +407,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32239-08.html":
+			case "mother_nornil_q0236_q0236_08.html":
 			{
 				if (qs.isMemoState(44))
 				{
@@ -485,7 +417,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32332-05b.html":
+			case "keitnat_q0236a_q0236_05b.html":
 			{
 				if (qs.isMemoState(3) && (qs.getMemoStateEx(1) == 2))
 				{
@@ -501,7 +433,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "32334-17.html":
+			case "harlkil_q0236a_q0236_17.html":
 			{
 				if (qs.isMemoState(22))
 				{
@@ -609,53 +541,53 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31387-02.html":
-			case "31387-04.html":
-			case "31387-06.html":
-			case "31387-07.html":
-			case "31387-08.html":
-			case "31522-02.html":
-			case "31522-03.html":
-			case "31522-04b.html":
-			case "31522-08a.html":
-			case "31522-11a.html":
-			case "32138-02.html":
-			case "32138-07.html":
-			case "32138-08.html":
-			case "32138-09.html":
-			case "32138-10.html":
-			case "32138-11.html":
-			case "32235-02a.html":
-			case "32235-03a.html":
-			case "32235-04a.html":
-			case "32235-05a.html":
-			case "32235-06a.html":
-			case "32235-08a.html":
-			case "32236-03.html":
-			case "32236-04.html":
-			case "32236-05.html":
-			case "32236-06.html":
-			case "32237-02.html":
-			case "32237-03.html":
-			case "32237-04.html":
-			case "32237-05.html":
-			case "32237-06.html":
-			case "32237-07.html":
-			case "32237-08.html":
-			case "32237-16.html":
-			case "32237-18.html":
-			case "32239-03.html":
-			case "32239-07.html":
-			case "32332-02b.html":
-			case "32332-03b.html":
-			case "32332-04b.html":
-			case "32334-10.html":
-			case "32334-11.html":
-			case "32334-12.html":
-			case "32334-13.html":
-			case "32334-14.html":
-			case "32334-15.html":
-			case "32334-16.html":
+			case "day_kurstin_q0236_02.html":
+			case "day_kurstin_q0236_04.html":
+			case "day_kurstin_q0236_06.html":
+			case "day_kurstin_q0236_07.html":
+			case "day_kurstin_q0236_08.html":
+			case "shadow_hardin_q0236_02.html":
+			case "shadow_hardin_q0236_03.html":
+			case "shadow_hardin_q0236_04b.html":
+			case "shadow_hardin_q0236_08a.html":
+			case "shadow_hardin_q0236_11a.html":
+			case "kekrops_q0236_02.html":
+			case "kekrops_q0236_07.html":
+			case "kekrops_q0236_08.html":
+			case "kekrops_q0236_09.html":
+			case "kekrops_q0236_10.html":
+			case "kekrops_q0236_11.html":
+			case "keitnat_q0236_q0236_02a.html":
+			case "keitnat_q0236_q0236_03a.html":
+			case "keitnat_q0236_q0236_04a.html":
+			case "keitnat_q0236_q0236_05a.html":
+			case "keitnat_q0236_q0236_06a.html":
+			case "keitnat_q0236_q0236_08a.html":
+			case "harlkil_q0236_q0236_03.html":
+			case "harlkil_q0236_q0236_04.html":
+			case "harlkil_q0236_q0236_05.html":
+			case "harlkil_q0236_q0236_06.html":
+			case "roden_q0236_q0236_02.html":
+			case "roden_q0236_q0236_03.html":
+			case "roden_q0236_q0236_04.html":
+			case "roden_q0236_q0236_05.html":
+			case "roden_q0236_q0236_06.html":
+			case "roden_q0236_q0236_07.html":
+			case "roden_q0236_q0236_08.html":
+			case "roden_q0236_q0236_16.html":
+			case "roden_q0236_q0236_18.html":
+			case "mother_nornil_q0236_q0236_03.html":
+			case "mother_nornil_q0236_q0236_07.html":
+			case "keitnat_q0236a_q0236_02b.html":
+			case "keitnat_q0236a_q0236_03b.html":
+			case "keitnat_q0236a_q0236_04b.html":
+			case "harlkil_q0236a_q0236_10.html":
+			case "harlkil_q0236a_q0236_11.html":
+			case "harlkil_q0236a_q0236_12.html":
+			case "harlkil_q0236a_q0236_13.html":
+			case "harlkil_q0236a_q0236_14.html":
+			case "harlkil_q0236a_q0236_15.html":
+			case "harlkil_q0236a_q0236_16.html":
 			{
 				htmltext = event;
 				break;
@@ -666,58 +598,79 @@ public class Q00236_SeedsOfChaos extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		if ("KATENAR_120".equals(event))
 		{
-			switch (npc.getId())
+			final Player c0 = npc.getVariables().getObject("player0", Player.class);
+			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
 			{
-				case NEEDLE_STAKATO_DRONE:
+				npc0.getVariables().set("SPAWNED", false);
+				if (c0 != null)
 				{
-					if (qs.isMemoState(2) && !hasQuestItems(killer, BLACK_ECHO_CRYSTAL) && (getRandom(100) < 20))
-					{
-						giveItems(killer, BLACK_ECHO_CRYSTAL, 1);
-						qs.setCond(3, true);
-					}
-					break;
-				}
-				case SHOUT_OF_SPLENDOR:
-				case ALLIANCE_OF_SPLENDOR:
-				case ALLIANCE_OF_SPLENDOR_1:
-				case SIGNET_OF_SPLENDOR:
-				case CROWN_OF_SPLENDOR:
-				case FANG_OF_SPLENDOR:
-				case FANG_OF_SPLENDOR_1:
-				case WAILINGOF_SPLENDOR:
-				case WAILINGOF_SPLENDOR_1:
-				{
-					if (qs.isMemoState(21) && (getQuestItemsCount(killer, SHINING_MEDALLION) < 62) && (getRandom(100) < 70))
-					{
-						giveItems(killer, SHINING_MEDALLION, 1);
-						if (getQuestItemsCount(killer, SHINING_MEDALLION) == 62)
-						{
-							qs.setMemoState(22);
-							qs.setCond(13, true);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case VAMPIRE_WIZARD:
-				case VAMPIRE_WIZARD_A:
-				{
-					if (qs.isMemoState(7) && !hasQuestItems(killer, BLOOD_JEWEL) && (getRandom(100) < 8))
-					{
-						giveItems(killer, BLOOD_JEWEL, 1);
-						qs.setCond(9, true);
-					}
-					break;
+					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Hmm, where did my friend go?"));
 				}
 			}
+			
+			npc.deleteMe();
+			return;
+		}
+		else if ("HARKILGAMED_120".equals(event))
+		{
+			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			{
+				npc0.getVariables().set("SPAWNED", false);
+				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Graaah, we're being attacked!"));
+			}
+			
+			npc.deleteMe();
+			return;
+		}
+		else if ("KATENAR_A_120".equals(event))
+		{
+			final Player c0 = npc.getVariables().getObject("player0", Player.class);
+			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			{
+				npc0.getVariables().set("SPAWNED", false);
+				if (c0 != null)
+				{
+					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Hmm, where did my friend go?"));
+				}
+			}
+			
+			npc.deleteMe();
+			return;
+		}
+		else if ("KATENAR_B_120".equals(event))
+		{
+			final Player c0 = npc.getVariables().getObject("player0", Player.class);
+			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			{
+				npc0.getVariables().set("SPAWNED", false);
+				if (c0 != null)
+				{
+					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Hmm, where did my friend go?"));
+				}
+			}
+			
+			npc.deleteMe();
+			return;
+		}
+		else if ("HARKILGAMED_A_120".equals(event))
+		{
+			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			{
+				npc0.getVariables().set("SPAWNED", false);
+				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Graaah, we're being attacked!"));
+			}
+			
+			npc.deleteMe();
+			return;
 		}
 	}
 	
@@ -736,21 +689,21 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						if (hasQuestItems(player, STAR_OF_DESTINY))
 						{
-							htmltext = "32138-01.htm";
+							htmltext = "kekrops_q0236_01.htm";
 						}
 						else
 						{
-							htmltext = "32138-01x.html";
+							htmltext = "kekrops_q0236_01x.html";
 						}
 					}
 					else
 					{
-						htmltext = "32138-01y.html";
+						htmltext = "kekrops_q0236_01y.html";
 					}
 				}
 				else
 				{
-					htmltext = "32138-01z.html";
+					htmltext = "kekrops_q0236_01z.html";
 				}
 			}
 		}
@@ -764,17 +717,17 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 1:
 						{
-							htmltext = "32138-05.html";
+							htmltext = "kekrops_q0236_05.html";
 							break;
 						}
 						case 30:
 						{
-							htmltext = "32138-06.html";
+							htmltext = "kekrops_q0236_06.html";
 							break;
 						}
 						case 40:
 						{
-							htmltext = "32138-13.html";
+							htmltext = "kekrops_q0236_13.html";
 							break;
 						}
 					}
@@ -786,19 +739,19 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 11:
 						{
-							htmltext = "31387-01.html";
+							htmltext = "day_kurstin_q0236_01.html";
 							break;
 						}
 						case 12:
 						{
-							htmltext = "31387-04.html";
+							htmltext = "day_kurstin_q0236_04.html";
 							break;
 						}
 						case 20:
 						{
 							if (qs.getMemoStateEx(1) == 1)
 							{
-								htmltext = "31387-11.html";
+								htmltext = "day_kurstin_q0236_11.html";
 							}
 							break;
 						}
@@ -811,31 +764,31 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 1:
 						{
-							htmltext = "31522-01.html";
+							htmltext = "shadow_hardin_q0236_01.html";
 							break;
 						}
 						case 2:
 						{
 							if (!hasQuestItems(player, BLACK_ECHO_CRYSTAL))
 							{
-								htmltext = "31522-06a.html";
+								htmltext = "shadow_hardin_q0236_06a.html";
 							}
 							else
 							{
-								htmltext = "31522-07a.html";
+								htmltext = "shadow_hardin_q0236_07a.html";
 							}
 							break;
 						}
 						case 6:
 						{
-							htmltext = "31522-10a.html";
+							htmltext = "shadow_hardin_q0236_10a.html";
 							break;
 						}
 						case 20:
 						{
 							if (qs.getMemoStateEx(1) == 0)
 							{
-								htmltext = "31522-15a.html";
+								htmltext = "shadow_hardin_q0236_15a.html";
 							}
 							break;
 						}
@@ -844,17 +797,17 @@ public class Q00236_SeedsOfChaos extends Quest
 							if (qs.getMemoStateEx(1) == 0)
 							{
 								qs.setMemoStateEx(1, 1);
-								htmltext = "31522-06b.html";
+								htmltext = "shadow_hardin_q0236_06b.html";
 							}
 							else if (qs.getMemoStateEx(1) == 1)
 							{
 								qs.setMemoStateEx(1, 2);
 								qs.setCond(7, true);
-								htmltext = "31522-07b.html";
+								htmltext = "shadow_hardin_q0236_07b.html";
 							}
 							else if (qs.getMemoStateEx(1) == 2)
 							{
-								htmltext = "31522-08b.html";
+								htmltext = "shadow_hardin_q0236_08b.html";
 							}
 							break;
 						}
@@ -862,17 +815,17 @@ public class Q00236_SeedsOfChaos extends Quest
 						{
 							if (!hasQuestItems(player, BLOOD_JEWEL))
 							{
-								htmltext = "31522-12b.html";
+								htmltext = "shadow_hardin_q0236_12b.html";
 							}
 							else
 							{
-								htmltext = "31522-13b.html";
+								htmltext = "shadow_hardin_q0236_13b.html";
 							}
 							break;
 						}
 						case 11:
 						{
-							htmltext = "31522-16b.html";
+							htmltext = "shadow_hardin_q0236_16b.html";
 							break;
 						}
 					}
@@ -882,7 +835,7 @@ public class Q00236_SeedsOfChaos extends Quest
 				{
 					if ((qs.getMemoState() >= 40) && (qs.getMemoState() <= 45))
 					{
-						htmltext = "32190-01.html";
+						htmltext = "subelder_maotric_q0236_01.html";
 					}
 					break;
 				}
@@ -892,16 +845,21 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 6:
 						{
-							final Player c0 = npc.getVariables().getObject("player0", Player.class);
-							final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-							npc0.getVariables().set("SPAWNED", false);
+							final NpcVariables vars = npc.getVariables();
+							final Player c0 = vars.getObject("player0", Player.class);
+							final Npc npc0 = vars.getObject("npc0", Npc.class);
+							if (npc0 != null)
+							{
+								npc0.getVariables().set("SPAWNED", false);
+							}
+							
 							if (player == c0)
 							{
-								htmltext = "32235-01a.html";
+								htmltext = "keitnat_q0236_q0236_01a.html";
 							}
 							else
 							{
-								htmltext = "32235-01z.html";
+								htmltext = "keitnat_q0236_q0236_01z.html";
 							}
 							break;
 						}
@@ -909,7 +867,7 @@ public class Q00236_SeedsOfChaos extends Quest
 						{
 							if (qs.getMemoStateEx(1) == 0)
 							{
-								htmltext = "32235-09z.html";
+								htmltext = "keitnat_q0236_q0236_09z.html";
 							}
 							break;
 						}
@@ -922,27 +880,32 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 20:
 						{
-							final Player c0 = npc.getVariables().getObject("player0", Player.class);
-							final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-							npc0.getVariables().set("SPAWNED", false);
+							final NpcVariables vars = npc.getVariables();
+							final Player c0 = vars.getObject("player0", Player.class);
+							final Npc npc0 = vars.getObject("npc0", Npc.class);
+							if (npc0 != null)
+							{
+								npc0.getVariables().set("SPAWNED", false);
+							}
+							
 							if (player == c0)
 							{
-								htmltext = "32236-01.html";
+								htmltext = "harlkil_q0236_q0236_01.html";
 							}
 							else
 							{
-								htmltext = "32236-02.html";
+								htmltext = "harlkil_q0236_q0236_02.html";
 							}
 							break;
 						}
 						case 21:
 						{
-							htmltext = "32236-07z.html";
+							htmltext = "harlkil_q0236_q0236_07z.html";
 							break;
 						}
 						case 22:
 						{
-							htmltext = "32236-08z.html";
+							htmltext = "harlkil_q0236_q0236_08z.html";
 							break;
 						}
 					}
@@ -954,27 +917,27 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 40:
 						{
-							htmltext = "32237-01.html";
+							htmltext = "roden_q0236_q0236_01.html";
 							break;
 						}
 						case 42:
 						{
-							htmltext = "32237-11a.html";
+							htmltext = "roden_q0236_q0236_11a.html";
 							break;
 						}
 						case 43:
 						{
-							htmltext = "32237-12.html";
+							htmltext = "roden_q0236_q0236_12.html";
 							break;
 						}
 						case 44:
 						{
-							htmltext = "32237-14.html";
+							htmltext = "roden_q0236_q0236_14.html";
 							break;
 						}
 						case 45:
 						{
-							htmltext = "32237-15.html";
+							htmltext = "roden_q0236_q0236_15.html";
 							break;
 						}
 					}
@@ -986,22 +949,22 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 20:
 						{
-							htmltext = "32238-01.html";
+							htmltext = "stone_q0236_q0236_01.html";
 							break;
 						}
 						case 21:
 						{
-							htmltext = "32238-04.html";
+							htmltext = "stone_q0236_q0236_04.html";
 							break;
 						}
 						case 22:
 						{
-							htmltext = "32238-05.html";
+							htmltext = "stone_q0236_q0236_05.html";
 							break;
 						}
 						case 30:
 						{
-							htmltext = "32238-09.html";
+							htmltext = "stone_q0236_q0236_09.html";
 							break;
 						}
 					}
@@ -1013,27 +976,27 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 40:
 						{
-							htmltext = "32239-01.html";
+							htmltext = "mother_nornil_q0236_q0236_01.html";
 							break;
 						}
 						case 42:
 						{
-							htmltext = "32239-02.html";
+							htmltext = "mother_nornil_q0236_q0236_02.html";
 							break;
 						}
 						case 43:
 						{
-							htmltext = "32239-05.html";
+							htmltext = "mother_nornil_q0236_q0236_05.html";
 							break;
 						}
 						case 44:
 						{
-							htmltext = "32239-06.html";
+							htmltext = "mother_nornil_q0236_q0236_06.html";
 							break;
 						}
 						case 45:
 						{
-							htmltext = "32239-09.html";
+							htmltext = "mother_nornil_q0236_q0236_09.html";
 							break;
 						}
 					}
@@ -1047,16 +1010,21 @@ public class Q00236_SeedsOfChaos extends Quest
 						{
 							if (qs.getMemoStateEx(1) == 2)
 							{
-								final Player c0 = npc.getVariables().getObject("player0", Player.class);
-								final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-								npc0.getVariables().set("SPAWNED", false);
+								final NpcVariables vars = npc.getVariables();
+								final Player c0 = vars.getObject("player0", Player.class);
+								final Npc npc0 = vars.getObject("npc0", Npc.class);
+								if (npc0 != null)
+								{
+									npc0.getVariables().set("SPAWNED", false);
+								}
+								
 								if (player == c0)
 								{
-									htmltext = "32332-01b.html";
+									htmltext = "keitnat_q0236a_q0236_01b.html";
 								}
 								else
 								{
-									htmltext = "32332-01z.html";
+									htmltext = "keitnat_q0236a_q0236_01z.html";
 								}
 							}
 							break;
@@ -1065,7 +1033,7 @@ public class Q00236_SeedsOfChaos extends Quest
 						{
 							if (!hasQuestItems(player, BLOOD_JEWEL))
 							{
-								htmltext = "32332-05z.html";
+								htmltext = "keitnat_q0236a_q0236_05z.html";
 							}
 							break;
 						}
@@ -1080,27 +1048,32 @@ public class Q00236_SeedsOfChaos extends Quest
 						{
 							if (hasQuestItems(player, BLOOD_JEWEL))
 							{
-								final Player c0 = npc.getVariables().getObject("player0", Player.class);
-								final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-								npc0.getVariables().set("SPAWNED", false);
+								final NpcVariables vars = npc.getVariables();
+								final Player c0 = vars.getObject("player0", Player.class);
+								final Npc npc0 = vars.getObject("npc0", Npc.class);
+								if (npc0 != null)
+								{
+									npc0.getVariables().set("SPAWNED", false);
+								}
+								
 								if (player == c0)
 								{
 									qs.setMemoState(11);
 									qs.setCond(10, true);
-									htmltext = "32333-06bz.html";
+									htmltext = "keitnat_q0236b_q0236_06bz.html";
 								}
 								else
 								{
 									qs.setMemoState(11);
 									qs.setCond(10, true);
-									htmltext = "32333-06b.html";
+									htmltext = "keitnat_q0236b_q0236_06b.html";
 								}
 							}
 							break;
 						}
 						case 11:
 						{
-							htmltext = "32333-06b.html";
+							htmltext = "keitnat_q0236b_q0236_06b.html";
 							break;
 						}
 					}
@@ -1112,22 +1085,27 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 22:
 						{
-							final Player c0 = npc.getVariables().getObject("player0", Player.class);
-							final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-							npc0.getVariables().set("SPAWNED", false);
+							final NpcVariables vars = npc.getVariables();
+							final Player c0 = vars.getObject("player0", Player.class);
+							final Npc npc0 = vars.getObject("npc0", Npc.class);
+							if (npc0 != null)
+							{
+								npc0.getVariables().set("SPAWNED", false);
+							}
+							
 							if (player == c0)
 							{
-								htmltext = "32334-08.html";
+								htmltext = "harlkil_q0236a_q0236_08.html";
 							}
 							else
 							{
-								htmltext = "32334-09.html";
+								htmltext = "harlkil_q0236a_q0236_09.html";
 							}
 							break;
 						}
 						case 30:
 						{
-							htmltext = "32334-18.html";
+							htmltext = "harlkil_q0236a_q0236_18.html";
 							break;
 						}
 					}
@@ -1147,6 +1125,31 @@ public class Q00236_SeedsOfChaos extends Quest
 	}
 	
 	@Override
+	public boolean checkPartyMember(Player member, Npc npc)
+	{
+		final QuestState qs = getQuestState(member, false);
+		if ((qs == null) || !qs.isStarted())
+		{
+			return false;
+		}
+		
+		switch (npc.getId())
+		{
+			case NEEDLE_STAKATO_DRONE:
+			{
+				return qs.isMemoState(2) && !hasQuestItems(member, BLACK_ECHO_CRYSTAL);
+			}
+			case VAMPIRE_WIZARD:
+			case VAMPIRE_WIZARD_A:
+			{
+				return qs.isMemoState(7) && !hasQuestItems(member, BLOOD_JEWEL);
+			}
+		}
+		
+		return qs.isMemoState(21) && (getQuestItemsCount(member, SHINING_MEDALLION) < 62);
+	}
+	
+	@Override
 	public void onSpawn(Npc npc)
 	{
 		switch (npc.getId())
@@ -1154,7 +1157,7 @@ public class Q00236_SeedsOfChaos extends Quest
 			case KATENAR:
 			{
 				final Player c0 = npc.getVariables().getObject("player0", Player.class);
-				startQuestTimer("KATENAR_120", 120000, npc, null);
+				startScriptTimer("KATENAR_120", 120000, npc);
 				if (c0 != null)
 				{
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, c0.getAppearance().getVisibleName() + "! Finally, we meet!"));
@@ -1163,14 +1166,14 @@ public class Q00236_SeedsOfChaos extends Quest
 			}
 			case HARKILGAMED:
 			{
-				startQuestTimer("HARKILGAMED_120", 120000, npc, null);
+				startScriptTimer("HARKILGAMED_120", 120000, npc);
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Hmm? Is someone approaching?"));
 				break;
 			}
 			case KATENAR_A:
 			{
 				final Player c0 = npc.getVariables().getObject("player0", Player.class);
-				startQuestTimer("KATENAR_A_120", 120000, npc, null);
+				startScriptTimer("KATENAR_A_120", 120000, npc);
 				if (c0 != null)
 				{
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, c0.getAppearance().getVisibleName() + "! Did you wait for long?"));
@@ -1180,7 +1183,7 @@ public class Q00236_SeedsOfChaos extends Quest
 			case KATENAR_B:
 			{
 				final Player c0 = npc.getVariables().getObject("player0", Player.class);
-				startQuestTimer("KATENAR_B_120", 120000, npc, null);
+				startScriptTimer("KATENAR_B_120", 120000, npc);
 				if (c0 != null)
 				{
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Did you bring what I asked, " + c0.getAppearance().getVisibleName() + "?"));
@@ -1190,10 +1193,61 @@ public class Q00236_SeedsOfChaos extends Quest
 			case HARKILGAMED_A:
 			{
 				final Player c0 = npc.getVariables().getObject("player0", Player.class);
-				startQuestTimer("HARKILGAMED_A_120", 120000, npc, null);
+				startScriptTimer("HARKILGAMED_A_120", 120000, npc);
 				if (c0 != null)
 				{
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, c0.getAppearance().getVisibleName() + ", has everything been found?"));
+				}
+				break;
+			}
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(killer, npc);
+		if ((member == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, member, true))
+		{
+			return;
+		}
+		
+		final QuestState qs = getQuestState(member, false);
+		switch (npc.getId())
+		{
+			case NEEDLE_STAKATO_DRONE:
+			{
+				if (getRandom(100) < 20)
+				{
+					giveItems(member, BLACK_ECHO_CRYSTAL, 1);
+					qs.setCond(3, true);
+				}
+				break;
+			}
+			case VAMPIRE_WIZARD:
+			case VAMPIRE_WIZARD_A:
+			{
+				if (getRandom(100) < 8)
+				{
+					giveItems(member, BLOOD_JEWEL, 1);
+					qs.setCond(9, true);
+				}
+				break;
+			}
+			default:
+			{
+				if (getRandom(100) < 70)
+				{
+					giveItems(member, SHINING_MEDALLION, 1);
+					if (getQuestItemsCount(member, SHINING_MEDALLION) >= 62)
+					{
+						qs.setMemoState(22);
+						qs.setCond(13, true);
+					}
+					else
+					{
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
 				}
 				break;
 			}

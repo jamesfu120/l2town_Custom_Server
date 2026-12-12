@@ -12,6 +12,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">19</stat>
 			<stat type="maxMp">42</stat>
@@ -28,6 +29,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39043" level="1" /> <!-- Side Effect -->
 			<skill id="39044" level="1" /> <!-- Holiday Hat -->
@@ -93,6 +95,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55237" level="1" /> <!-- Scroll: Vampiric Rage -->
 		</skills>
@@ -110,6 +113,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55241" level="1" /> <!-- Scroll: Mana Regeneration -->
 		</skills>
@@ -125,6 +129,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55246" level="1" /> <!-- Rune of Boost -->
 		</skills>
@@ -143,6 +148,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55242" level="1" /> <!-- Scroll: Berserker Spirit -->
 		</skills>
@@ -159,6 +165,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -178,6 +185,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -240,6 +248,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="time" val="10080" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35011" level="1" /> <!-- Refined Romantic Chapeau: Teleport -->
 			<skill id="55047" level="1" /> <!-- Romantic Chapeau - Blessed Body -->
@@ -296,6 +305,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70116" name="Mermaid's Elite Golden Fishing Rod" additionalName="1-day" type="Weapon">
 		<!-- Available for 1 day. Consumes 1 Fishing Shot. Acquired XP/ SP +50% while fishing. Activates the skill to teleport to Giran/ Gludin Harbor. Cooldown: 1 min. -->
@@ -310,6 +320,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="1440" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -331,6 +342,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -353,6 +365,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -375,6 +388,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -395,6 +409,7 @@
 		<set name="weight" val="1000" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -414,6 +429,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1986" min="11" max="11" chance="100" /> <!-- Full Plate Armor Temper -->
 			<item id="1892" min="4" max="4" chance="100" /> <!-- Blacksmith's Frame -->
@@ -433,6 +449,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2959" min="11" max="11" chance="100" /> <!-- Full Plate Helmet Design -->
 			<item id="1892" min="1" max="1" chance="100" /> <!-- Blacksmith's Frame -->
@@ -451,6 +468,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2966" min="11" max="11" chance="100" /> <!-- Full Plate Shield Fragment -->
 			<item id="1890" min="9" max="9" chance="100" /> <!-- Mithril Alloy -->
@@ -470,6 +488,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1987" min="11" max="11" chance="100" /> <!-- Drake Leather Armor Texture -->
 			<item id="1894" min="96" max="96" chance="100" /> <!-- Quality Leather -->
@@ -489,6 +508,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2960" min="11" max="11" chance="100" /> <!-- Drake Leather Boot Design -->
 			<item id="1894" min="24" max="24" chance="100" /> <!-- Quality Leather -->
@@ -507,6 +527,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1988" min="11" max="11" chance="100" /> <!-- Divine Tunic Fabric -->
 			<item id="1894" min="70" max="70" chance="100" /> <!-- Quality Leather -->
@@ -525,6 +546,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1989" min="11" max="11" chance="100" /> <!-- Divine Stocking Pattern -->
 			<item id="1894" min="42" max="42" chance="100" /> <!-- Quality Leather -->
@@ -543,6 +565,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2964" min="11" max="11" chance="100" /> <!-- Divine Glove Pattern -->
 			<item id="1894" min="24" max="24" chance="100" /> <!-- Quality Leather -->
@@ -561,6 +584,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4980" min="1" max="1" chance="100" /> <!-- Recipe: Doom Shield (60%) -->
 			<item id="4077" min="13" max="13" chance="100" /> <!-- Doom Shield Fragment -->
@@ -582,6 +606,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4983" min="1" max="1" chance="100" /> <!-- Recipe: Doom Plate Armor (60%) -->
 			<item id="4081" min="13" max="13" chance="100" /> <!-- Doom Plate Armor Temper -->
@@ -603,6 +628,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4991" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Doom Helmet (60%) -->
 			<item id="4089" min="13" max="13" chance="100" /> <!-- Sealed Doom Helmet Design -->
@@ -623,6 +649,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4993" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Doom Gloves (60%) -->
 			<item id="4091" min="13" max="13" chance="100" /> <!-- Sealed Doom Glove Fragment -->
@@ -643,6 +670,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4999" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Doom Boots (60%) -->
 			<item id="4099" min="13" max="13" chance="100" /> <!-- Sealed Doom Boot Fragment -->
@@ -663,6 +691,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4981" min="1" max="1" chance="100" /> <!-- Recipe: Blue Wolf Breastplate (60%) -->
 			<item id="4078" min="13" max="13" chance="100" /> <!-- Blue Wolf Breastplate Part -->
@@ -683,6 +712,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4982" min="1" max="1" chance="100" /> <!-- Recipe: Blue Wolf Gaiters (60%) -->
 			<item id="4080" min="13" max="13" chance="100" /> <!-- Blue Wolf Gaiter Material -->
@@ -703,6 +733,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4990" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Blue Wolf Helmet (60%) -->
 			<item id="4088" min="13" max="13" chance="100" /> <!-- Sealed Blue Wolf Helmet Design -->
@@ -723,6 +754,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4998" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Blue Wolf Gloves (60%) -->
 			<item id="4096" min="13" max="13" chance="100" /> <!-- Sealed Blue Wolf Glove Fabric -->
@@ -743,6 +775,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4992" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Blue Wolf Boots (60%) -->
 			<item id="4090" min="13" max="13" chance="100" /> <!-- Sealed Blue Wolf Boot Design -->
@@ -763,6 +796,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4985" min="1" max="1" chance="100" /> <!-- Recipe: Doom Leather Armor (60%) -->
 			<item id="4083" min="12" max="12" chance="100" /> <!-- Doom Leather Armor Design -->
@@ -784,6 +818,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4951" min="1" max="1" chance="100" /> <!-- Recipe: Avadon Robe (60%) -->
 			<item id="4071" min="12" max="12" chance="100" /> <!-- Avadon Robe Fabric -->
@@ -805,6 +840,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4952" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Avadon Circlet (60%) -->
 			<item id="4072" min="12" max="12" chance="100" /> <!-- Sealed Avadon Circlet Pattern -->
@@ -825,6 +861,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4953" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Avadon Gloves (60%) -->
 			<item id="4073" min="12" max="12" chance="100" /> <!-- Sealed Avadon Glove Fragment -->
@@ -845,6 +882,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4959" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Avadon Boots (60%) -->
 			<item id="4098" min="12" max="12" chance="100" /> <!-- Sealed Avadon Boot Design -->
@@ -865,6 +903,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4986" min="1" max="1" chance="100" /> <!-- Recipe: Blue Wolf Tunic (60%) -->
 			<item id="4084" min="13" max="13" chance="100" /> <!-- Blue Wolf Tunic Fabric -->
@@ -885,6 +924,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4988" min="1" max="1" chance="100" /> <!-- Recipe: Blue Wolf Stockings (60%) -->
 			<item id="4086" min="13" max="13" chance="100" /> <!-- Blue Wolf Stocking Pattern -->
@@ -905,6 +945,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4975" min="1" max="1" chance="100" /> <!-- Recipe: Black Ore Necklace (70%) -->
 			<item id="4054" min="13" max="13" chance="100" /> <!-- Black Ore Necklace Beads -->
@@ -926,6 +967,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4974" min="1" max="1" chance="100" /> <!-- Recipe: Black Ore Ring (70%) -->
 			<item id="4053" min="13" max="13" chance="100" /> <!-- Black Ore Ring Gemstone -->
@@ -947,6 +989,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="4973" min="1" max="1" chance="100" /> <!-- Recipe: Black Ore Earring (70%) -->
 			<item id="4052" min="13" max="13" chance="100" /> <!-- Black Ore Earring Piece -->
@@ -968,6 +1011,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1941" min="7" max="7" chance="100" /> <!-- Brigandine Temper -->
 			<item id="1883" min="3" max="3" chance="100" /> <!-- Steel Mold -->
@@ -986,6 +1030,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2919" min="7" max="7" chance="100" /> <!-- Brigandine Gaiter Material -->
 			<item id="1883" min="2" max="2" chance="100" /> <!-- Steel Mold -->
@@ -1004,6 +1049,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2922" min="7" max="7" chance="100" /> <!-- Brigandine Helmet Design -->
 			<item id="1883" min="1" max="1" chance="100" /> <!-- Steel Mold -->
@@ -1022,6 +1068,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2929" min="7" max="7" chance="100" /> <!-- Brigandine Shield Fragment -->
 			<item id="1880" min="12" max="12" chance="100" /> <!-- Steel -->
@@ -1041,6 +1088,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1942" min="7" max="7" chance="100" /> <!-- Manticore Skin Shirt Texture -->
 			<item id="1882" min="84" max="84" chance="100" /> <!-- Leather -->
@@ -1059,6 +1107,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1943" min="7" max="7" chance="100" /> <!-- Manticore Skin Gaiter Pattern -->
 			<item id="1882" min="45" max="45" chance="100" /> <!-- Leather -->
@@ -1077,6 +1126,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2923" min="7" max="7" chance="100" /> <!-- Manticore Skin Boot Lining -->
 			<item id="1882" min="24" max="24" chance="100" /> <!-- Leather -->
@@ -1095,6 +1145,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1944" min="7" max="7" chance="100" /> <!-- Mithril Tunic Fabric -->
 			<item id="1882" min="84" max="84" chance="100" /> <!-- Leather -->
@@ -1113,6 +1164,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1945" min="7" max="7" chance="100" /> <!-- Mithril Stocking Design -->
 			<item id="1882" min="45" max="45" chance="100" /> <!-- Leather -->
@@ -1131,6 +1183,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2928" min="7" max="7" chance="100" /> <!-- Elven Mithril Glove Design -->
 			<item id="1882" min="24" max="24" chance="100" /> <!-- Leather -->
@@ -1145,16 +1198,18 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="5" />
+		<set name="reuse_delay" val="500" />
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="POTION" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
 		<skills>
-			<skill id="26030" level="1" /> <!-- Mana Potion -->
+			<skill id="55142" level="1" /> <!-- MP Potion -->
 		</skills>
 	</item>
 	<item id="70160" name="1st Anniversary Coin" type="EtcItem">
@@ -1163,6 +1218,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70161" name="My Teleport Pack" type="EtcItem">
 		<!-- Double-click to obtain 1 My Teleport Book, 3 My Teleports, or 10 My Teleport Scrolls. -->
@@ -1173,6 +1229,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13015" min="1" max="1" chance="100" /> <!-- My Teleport Book -->
 			<item id="20033" min="3" max="3" chance="100" /> <!-- Unoccupied Teleport Device Flag -->
@@ -1186,6 +1243,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70163" name="Energy of Development" type="EtcItem">
 		<!-- XP/SP gain +5% for 10 minutes. -->
@@ -1197,6 +1255,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55273" level="1" /> <!-- Energy of Development -->
 		</skills>
@@ -1211,6 +1270,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55273" level="2" /> <!-- Powerful Energy of Development -->
 		</skills>
@@ -1225,6 +1285,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55273" level="3" /> <!-- Great Energy of Development -->
 		</skills>
@@ -1239,6 +1300,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55274" level="1" /> <!-- Energy of Speed -->
 		</skills>
@@ -1253,6 +1315,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55274" level="2" /> <!-- Powerful Energy of Speed -->
 		</skills>
@@ -1267,6 +1330,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55274" level="3" /> <!-- Great Energy of Speed -->
 		</skills>
@@ -1281,6 +1345,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55275" level="1" /> <!-- Energy of Accuracy -->
 		</skills>
@@ -1295,6 +1360,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55275" level="2" /> <!-- Powerful Energy of Accuracy -->
 		</skills>
@@ -1309,6 +1375,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55275" level="3" /> <!-- Great Energy of Accuracy -->
 		</skills>
@@ -1321,6 +1388,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70173" name="Decayed Coin" type="EtcItem">
 		<!-- A coin which decayed over time. You can find it in the Ruins of Agony once in a while. -->
@@ -1330,6 +1398,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70174" name="Shabby Coin" type="EtcItem">
 		<!-- A coin worn off due to frequent use. It was lying in the Abandoned Camp. -->
@@ -1339,6 +1408,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70175" name="Crude Coin" type="EtcItem">
 		<!-- This coin was hastily crafted by an amateurish Orc. You can find it in Orc Barracks once in a while/ -->
@@ -1348,6 +1418,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70176" name="Old Coin" type="EtcItem">
 		<!-- A very old coin. Someone dropped it Cruma Tower long ago. -->
@@ -1357,6 +1428,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70177" name="Box of Tears" type="EtcItem">
 		<!-- A box saturated with grief. You can find it in the Ruins of Agony once in a while. -->
@@ -1367,6 +1439,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70178" name="Decayed Box" type="EtcItem">
 		<!-- A box which decayed over time. You can find it in the Ruins of Agony once in a while. -->
@@ -1377,6 +1450,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70179" name="Shabby Box" type="EtcItem">
 		<!-- A box from the Abandoned Camp, shabby and very old. -->
@@ -1387,6 +1461,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70180" name="Crude Box" type="EtcItem">
 		<!-- This box was hastily crafted by an amateurish Orc. You can find it in Orc Barracks once in a while. -->
@@ -1397,6 +1472,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70181" name="Old Box" type="EtcItem">
 		<!-- A very old box. Someone dropped it Cruma Tower long ago. -->
@@ -1407,6 +1483,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70182" name="Devi's Ring (15-day)" type="Armor">
 		<!-- Available for 15 days. HP +20, M. Atk. +3, P. Atk. +5. The effect does not stack if two identical rings are equipped. -->
@@ -1421,6 +1498,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="useSkillDisTime" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">20</stat>
 		</stats>
@@ -1439,6 +1517,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">20</stat>
 		</stats>
@@ -1455,6 +1534,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">30</stat>
 			<stat type="maxMp">10</stat>
@@ -1471,6 +1551,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">30</stat>
 			<stat type="maxMp">10</stat>
@@ -1489,6 +1570,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="useSkillDisTime" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="maxMp">20</stat>
@@ -1508,6 +1590,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="maxMp">20</stat>
@@ -1528,6 +1611,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="is_magic_weapon" val="true" />
 		<set name="ensoulNormalSlots" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">41</stat>
 			<stat type="mAtk">43</stat>
@@ -1553,6 +1637,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="is_magic_weapon" val="true" />
 		<set name="ensoulNormalSlots" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">41</stat>
 			<stat type="mAtk">43</stat>
@@ -1579,6 +1664,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="ensoulNormalSlots" val="2" />
 		<set name="ensoulSpecialSlots" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">41</stat>
 			<stat type="mAtk">43</stat>
@@ -1604,6 +1690,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="is_magic_weapon" val="true" />
 		<set name="ensoulSpecialSlots" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">41</stat>
 			<stat type="mAtk">43</stat>
@@ -1626,6 +1713,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">2</stat>
 		</stats>
@@ -1642,6 +1730,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">4</stat>
 		</stats>
@@ -1658,6 +1747,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">6</stat>
 		</stats>
@@ -1674,6 +1764,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">8</stat>
 		</stats>
@@ -1690,6 +1781,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">10</stat>
 		</stats>
@@ -1706,6 +1798,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">12</stat>
 		</stats>
@@ -1722,6 +1815,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">14</stat>
 		</stats>
@@ -1738,6 +1832,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">16</stat>
 		</stats>

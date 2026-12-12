@@ -21,38 +21,22 @@
 package org.l2jmobius.gameserver.network.serverpackets;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
+import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClanType;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Populates the Siege Defender List in the SiegeInfo Window<br>
- * <br>
- * c = 0xcb<br>
- * d = CastleID<br>
- * d = unknown (0)<br>
- * d = unknown (1)<br>
- * d = unknown (0)<br>
- * d = Number of Defending Clans?<br>
- * d = Number of Defending Clans<br>
- * { //repeats<br>
- * d = ClanID<br>
- * S = ClanName<br>
- * S = ClanLeaderName<br>
- * d = ClanCrestID<br>
- * d = signed time (seconds)<br>
- * d = Type -> Owner = 0x01 || Waiting = 0x02 || Accepted = 0x03<br>
- * d = AllyID<br>
- * S = AllyName<br>
- * S = AllyLeaderName<br>
- * d = AllyCrestID<br>
+ * This packet populates the defender list within the {@code SiegeInfo} window.<br>
+ * It contains details about defending clans, including their names, leaders, and status.
  * @author Atronic
  */
 public class SiegeDefenderList extends ServerPacket
@@ -61,6 +45,12 @@ public class SiegeDefenderList extends ServerPacket
 	private final Clan _owner;
 	final List<Clan> _defenders = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code SiegeDefenderList} for a specific castle.<br>
+	 * This constructor populates the list of defending clans.<br>
+	 * It includes the owner and all confirmed or waiting defenders.
+	 * @param castle The {@code Castle} object used to retrieve siege data.
+	 */
 	public SiegeDefenderList(Castle castle)
 	{
 		_castle = castle;
@@ -73,7 +63,8 @@ public class SiegeDefenderList extends ServerPacket
 		}
 		
 		// List of confirmed defenders.
-		for (SiegeClan siegeClan : _castle.getSiege().getDefenderClans())
+		final Siege siege = _castle.getSiege();
+		for (SiegeClan siegeClan : siege.getDefenderClans())
 		{
 			final Clan clan = ClanTable.getInstance().getClan(siegeClan.getClanId());
 			if ((clan != null) && (clan != _owner))
@@ -83,7 +74,7 @@ public class SiegeDefenderList extends ServerPacket
 		}
 		
 		// List of not confirmed defenders.
-		for (SiegeClan siegeClan : _castle.getSiege().getDefenderWaitingClans())
+		for (SiegeClan siegeClan : siege.getDefenderWaitingClans())
 		{
 			final Clan clan = ClanTable.getInstance().getClan(siegeClan.getClanId());
 			if (clan != null)
@@ -106,9 +97,11 @@ public class SiegeDefenderList extends ServerPacket
 		final int size = _defenders.size();
 		buffer.writeInt(size);
 		buffer.writeInt(size);
+		final Collection<SiegeClan> defenderClans = _castle.getSiege().getDefenderClans();
 		for (Clan clan : _defenders)
 		{
-			buffer.writeInt(clan.getId());
+			final int clanId = clan.getId();
+			buffer.writeInt(clanId);
 			buffer.writeString(clan.getName());
 			buffer.writeString(clan.getLeaderName());
 			buffer.writeInt(clan.getCrestId());
@@ -117,7 +110,7 @@ public class SiegeDefenderList extends ServerPacket
 			{
 				buffer.writeInt(SiegeClanType.OWNER.ordinal() + 1);
 			}
-			else if (_castle.getSiege().getDefenderClans().stream().anyMatch(defender -> defender.getClanId() == clan.getId()))
+			else if (defenderClans.stream().anyMatch(defender -> defender.getClanId() == clanId))
 			{
 				buffer.writeInt(SiegeClanType.DEFENDER.ordinal() + 1);
 			}
@@ -126,10 +119,11 @@ public class SiegeDefenderList extends ServerPacket
 				buffer.writeInt(SiegeClanType.DEFENDER_PENDING.ordinal() + 1);
 			}
 			
-			buffer.writeInt(clan.getAllyId());
-			if (clan.getAllyId() != 0)
+			final int clanAllyId = clan.getAllyId();
+			buffer.writeInt(clanAllyId);
+			if (clanAllyId != 0)
 			{
-				final AllianceInfo info = new AllianceInfo(clan.getAllyId());
+				final AllianceInfo info = new AllianceInfo(clanAllyId);
 				buffer.writeString(info.getName());
 				buffer.writeString(info.getLeaderP()); // Ally leader name.
 				buffer.writeInt(clan.getAllyCrestId());

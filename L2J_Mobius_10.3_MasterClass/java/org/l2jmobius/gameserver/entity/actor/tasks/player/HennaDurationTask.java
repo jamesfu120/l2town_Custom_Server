@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.entity.actor.tasks.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Manages the duration of a {@code Henna} effect on a {@code Player}.<br>
+ * This task handles the expiration logic for the henna's active time.
  * @author Mobius
  */
 public class HennaDurationTask implements Runnable
@@ -30,6 +32,12 @@ public class HennaDurationTask implements Runnable
 	private final Player _player;
 	private final int _slot;
 	
+	/**
+	 * Creates a new task to manage the duration of a henna effect.<br>
+	 * This task tracks the specific slot used by the {@code Player}.
+	 * @param player The {@code Player} who owns the henna effect.
+	 * @param slot The inventory slot where the henna is located.
+	 */
 	public HennaDurationTask(Player player, int slot)
 	{
 		_player = player;
@@ -41,7 +49,7 @@ public class HennaDurationTask implements Runnable
 	{
 		if (_player != null)
 		{
-			_player.removeHenna(_slot);
+			_player.getHennaList().remove(_slot);
 		}
 	}
 }

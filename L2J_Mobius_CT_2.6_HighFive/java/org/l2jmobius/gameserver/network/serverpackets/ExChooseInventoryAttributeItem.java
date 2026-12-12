@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a player chooses an item from their inventory to apply an attribute.<br>
+ * It contains the necessary data for {@code ExChooseInventoryAttributeItem} to identify the selected item and its associated attributes.
  * @author Kerberos
  */
 public class ExChooseInventoryAttributeItem extends ServerPacket
@@ -31,6 +33,11 @@ public class ExChooseInventoryAttributeItem extends ServerPacket
 	private final byte _atribute;
 	private final int _level;
 	
+	/**
+	 * Creates a new {@code ExChooseInventoryAttributeItem} packet.<br>
+	 * This constructor extracts the display ID from the provided {@code Item}.
+	 * @param item The {@code Item} object used to set the internal ID.
+	 */
 	public ExChooseInventoryAttributeItem(Item item)
 	{
 		_itemId = item.getDisplayId();
@@ -49,8 +56,7 @@ public class ExChooseInventoryAttributeItem extends ServerPacket
 		ServerPackets.EX_CHOOSE_INVENTORY_ATTRIBUTE_ITEM.writeId(this, buffer);
 		buffer.writeInt(_itemId);
 		
-		// Structure for now
-		// Must be 0x01 for stone/crystal attribute type
+		// The structure must currently be 0x01 for the stone/crystal attribute type.
 		buffer.writeInt(_atribute == Elementals.FIRE); // Fire
 		buffer.writeInt(_atribute == Elementals.WATER); // Water
 		buffer.writeInt(_atribute == Elementals.WIND); // Wind

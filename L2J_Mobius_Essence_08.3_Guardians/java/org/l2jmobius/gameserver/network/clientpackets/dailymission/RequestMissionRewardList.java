@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dailymission.ExMissionLevelRewardList;
 
 /**
+ * This packet is sent by the client to request a list of rewards for daily missions.<br>
+ * It allows the server to identify which specific mission reward data needs to be returned.
  * @author Index
  */
 public class RequestMissionRewardList extends ClientPacket

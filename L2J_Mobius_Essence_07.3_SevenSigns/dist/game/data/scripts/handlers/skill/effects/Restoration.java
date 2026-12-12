@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pet.PetItemList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Restoration effect implementation.
+ * This class handles the restoration effect logic.<br>
+ * It manages how health or other resources are recovered for a {@code Creature}.
  * @author Zoey76, Mobius
  */
 public class Restoration extends AbstractEffect
@@ -41,6 +42,12 @@ public class Restoration extends AbstractEffect
 	private final long _itemCount;
 	private final int _itemEnchantmentLevel;
 	
+	/**
+	 * Creates a new {@code Restoration} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts the item ID, count, and enchantment level.
+	 * @param params The {@code StatSet} containing the required configuration data.
+	 */
 	public Restoration(StatSet params)
 	{
 		_itemId = params.getInt("itemId", 0);
@@ -48,12 +55,26 @@ public class Restoration extends AbstractEffect
 		_itemEnchantmentLevel = params.getInt("itemEnchantmentLevel", 0);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant restoration of an item to a target.<br>
+	 * This method checks if the target is playable and contains valid item data.<br>
+	 * It adds the specified {@code Item} to either a player or their pet.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the restoration.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} being processed.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -90,6 +111,11 @@ public class Restoration extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this restoration.<br>
+	 * This method returns a constant value representing item extraction.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{

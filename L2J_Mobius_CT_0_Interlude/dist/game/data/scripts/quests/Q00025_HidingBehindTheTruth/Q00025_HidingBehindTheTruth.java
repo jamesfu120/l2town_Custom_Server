@@ -30,8 +30,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import quests.Q00024_InhabitantsOfTheForestOfTheDead.Q00024_InhabitantsOfTheForestOfTheDead;
 
 /**
- * @author Mobius
- * @note Based on python script
+ * Hiding Behind the Truth (25)
+ * @author Mobius, Skache
  */
 public class Q00025_HidingBehindTheTruth extends Quest
 {
@@ -48,6 +48,10 @@ public class Q00025_HidingBehindTheTruth extends Quest
 	private static final int TRIOL = 27218;
 	
 	// Items
+	private static final int EARRING_OF_BLESSING = 874;
+	private static final int RING_OF_BLESSING = 905;
+	private static final int NECKLACE_OF_BLESSING = 936;
+	private static final int MAP_FOREST_OF_THE_DEAD = 7063;
 	private static final int CONTRACT = 7066;
 	private static final int DRESS = 7155;
 	private static final int SUSPICIOUS_TOTEM = 7156;
@@ -77,6 +81,11 @@ public class Q00025_HidingBehindTheTruth extends Quest
 		{
 			case "31349-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 66))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -94,22 +103,42 @@ public class Q00025_HidingBehindTheTruth extends Quest
 			}
 			case "31349-10.htm":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				break;
 			}
 			case "31348-02.htm":
 			{
+				if (!qs.isCond(4) || !hasQuestItems(player, SUSPICIOUS_TOTEM))
+				{
+					break;
+				}
+				
 				takeItems(player, SUSPICIOUS_TOTEM, -1);
 				break;
 			}
 			case "31348-07.htm":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				giveItems(player, GEMSTONE_KEY, 1);
 				break;
 			}
 			case "31522-04.htm":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				qs.setCond(6, true);
 				break;
 			}
@@ -133,6 +162,11 @@ public class Q00025_HidingBehindTheTruth extends Quest
 			}
 			case "31535-05.htm":
 			{
+				if (!qs.isCond(8) || !hasQuestItems(player, GEMSTONE_KEY))
+				{
+					break;
+				}
+				
 				giveItems(player, CONTRACT, 1);
 				takeItems(player, GEMSTONE_KEY, -1);
 				qs.setCond(9, true);
@@ -140,63 +174,113 @@ public class Q00025_HidingBehindTheTruth extends Quest
 			}
 			case "31532-02.htm":
 			{
+				if (!qs.isCond(10) || !hasQuestItems(player, CONTRACT))
+				{
+					break;
+				}
+				
 				takeItems(player, CONTRACT, -1);
 				break;
 			}
 			case "31532-06.htm":
 			{
+				if (!qs.isCond(10))
+				{
+					break;
+				}
+				
 				qs.setCond(11, true);
 				break;
 			}
 			case "31531-02.htm":
 			{
+				if (!qs.isCond(11))
+				{
+					break;
+				}
+				
 				qs.setCond(12, true);
 				addSpawn(COFFIN, 60104, -35820, -664, -1, false, 20000);
 				break;
 			}
 			case "31532-18.htm":
 			{
+				if (!qs.isCond(14))
+				{
+					break;
+				}
+				
 				qs.setCond(15, true);
 				break;
 			}
 			case "31522-12.htm":
 			{
+				if (!qs.isCond(15))
+				{
+					break;
+				}
+				
 				qs.setCond(16, true);
 			}
 				break;
 			case "31348-10.htm":
 			{
+				if (!qs.isCond(16) || !hasQuestItems(player, TOTEM_DOLL))
+				{
+					break;
+				}
+				
 				takeItems(player, TOTEM_DOLL, -1);
 				break;
 			}
 			case "31348-15.htm":
 			{
+				if (!qs.isCond(16))
+				{
+					break;
+				}
+				
 				qs.setCond(17, true);
 				break;
 			}
 			case "31348-16.htm":
 			{
+				if (!qs.isCond(17))
+				{
+					break;
+				}
+				
 				qs.setCond(18, true);
 				break;
 			}
 			case "31532-20.htm":
 			{
-				giveItems(player, 905, 2);
-				giveItems(player, 874, 1);
-				takeItems(player, 7063, -1);
+				if (!qs.isCond(18))
+				{
+					break;
+				}
+				
+				giveItems(player, EARRING_OF_BLESSING, 1);
+				giveItems(player, RING_OF_BLESSING, 2);
+				takeItems(player, MAP_FOREST_OF_THE_DEAD, -1);
 				addExpAndSp(player, 572277, 53750);
 				qs.unset("cond");
-				qs.exitQuest(true, true);
+				qs.exitQuest(false, true);
 				break;
 			}
 			case "31522-15.htm":
 			{
-				giveItems(player, 936, 1);
-				giveItems(player, 874, 1);
-				takeItems(player, 7063, -1);
+				if (!qs.isCond(18))
+				{
+					break;
+				}
+				
+				giveItems(player, EARRING_OF_BLESSING, 1);
+				giveItems(player, NECKLACE_OF_BLESSING, 1);
+				takeItems(player, MAP_FOREST_OF_THE_DEAD, -1);
 				addExpAndSp(player, 572277, 53750);
 				qs.unset("cond");
-				qs.exitQuest(true, true);
+				qs.exitQuest(false, true);
 				break;
 			}
 		}
@@ -222,16 +306,13 @@ public class Q00025_HidingBehindTheTruth extends Quest
 			if (npcId == BENEDICT)
 			{
 				final QuestState qs2 = player.getQuestState(Q00024_InhabitantsOfTheForestOfTheDead.class.getSimpleName());
-				if (qs2 != null)
+				if ((qs2 != null) && (qs2.getState() == State.COMPLETED) && (player.getLevel() >= 66))
 				{
-					if ((qs2.getState() == State.COMPLETED) && (player.getLevel() >= 66))
-					{
-						htmltext = "31349-01.htm";
-					}
-					else
-					{
-						htmltext = "31349-00.htm";
-					}
+					htmltext = "31349-01.htm";
+				}
+				else
+				{
+					htmltext = "31349-00.htm";
 				}
 			}
 		}

@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Baby Pets AI.
+ * This class handles the artificial intelligence for baby pets.<br>
+ * It defines behaviors and interactions for these entities within the game world.
  * @author St3eT
  */
 public class BabyPets extends Script
@@ -48,13 +49,25 @@ public class BabyPets extends Script
 	private static final int HEAL_1 = 4717; // Heal Trick
 	private static final int HEAL_2 = 4718; // Greater Heal Trick
 	
+	/**
+	 * Private constructor for the {@code BabyPets} class.<br>
+	 * This constructor initializes the script and registers the required summon IDs.
+	 */
 	private BabyPets()
 	{
 		addSummonSpawnId(BABY_PETS);
 	}
 	
+	/**
+	 * Handles specific events for the baby pets script.<br>
+	 * This method checks if a {@code HEAL} event occurs and attempts to heal the player's pet.<br>
+	 * It uses random chances to cast different healing skills on the {@code Summon}.
+	 * @param event The name of the timer being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("HEAL") && (player != null))
 		{
@@ -73,32 +86,56 @@ public class BabyPets extends Script
 			}
 			else
 			{
-				cancelQuestTimer("HEAL", null, player);
+				cancelScriptTimer("HEAL", player);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when a player logs out of the game.<br>
+	 * This method cancels any active quest timers for the logging out player.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onPlayerLogout(OnPlayerLogout event)
 	{
-		cancelQuestTimer("HEAL", null, event.getPlayer());
+		cancelScriptTimer("HEAL", event.getPlayer());
 	}
 	
+	/**
+	 * This method is called when a new {@code Summon} is spawned.<br>
+	 * It starts a quest timer for the owner of the summon.<br>
+	 * The timer is used to trigger healing logic.
+	 * @param summon The {@code Summon} entity that was just created.
+	 */
 	@Override
 	public void onSummonSpawn(Summon summon)
 	{
-		startQuestTimer("HEAL", 5000, null, summon.getOwner(), true);
+		startScriptTimer("HEAL", 5000, summon.getOwner(), true);
 	}
 	
+	/**
+	 * Calculates the healing level for a specific {@code Summon}.<br>
+	 * The level is based on the {@code summon.getLevel()} value.<br>
+	 * It ensures the result stays between {@code 1} and {@code 12}.
+	 * @param summon The {@code Summon} object to check.
+	 * @return The calculated healing level as an {@code int}.
+	 */
 	private int getHealLv(Summon summon)
 	{
 		final int summonLv = summon.getLevel();
 		return Math.clamp(summonLv < 70 ? (summonLv / 10) : (7 + ((summonLv - 70) / 5)), 1, 12);
 	}
 	
+	/**
+	 * Casts a healing skill on the owner of a {@code Summon}.<br>
+	 * This method checks if the owner's health is below a certain threshold.<br>
+	 * It also ensures the pet is not hungry and can use the skill.
+	 * @param summon The {@code Summon} entity that will cast the skill.
+	 * @param skill The {@code SkillHolder} containing the healing skill information.
+	 * @param maxHpPer The health percentage threshold required to trigger the heal.
+	 */
 	private void castHeal(Summon summon, SkillHolder skill, int maxHpPer)
 	{
 		final boolean previousFollowStatus = summon.getFollowStatus();
@@ -114,6 +151,11 @@ public class BabyPets extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code BabyPets} script.<br>
+	 * It initializes a new instance of the {@code BabyPets} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new BabyPets();

@@ -86,6 +86,11 @@ public class Q10997_LoserPriest1 extends Quest
 		{
 			case "30538-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

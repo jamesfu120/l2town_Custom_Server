@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to confirm a beauty registration reset.<br>
+ * It informs the player that their previous beauty data has been cleared.
  * @author Sdw
  */
 public class ExResponseBeautyRegistReset extends ServerPacket
@@ -35,6 +37,13 @@ public class ExResponseBeautyRegistReset extends ServerPacket
 	private final int _type;
 	private final int _result;
 	
+	/**
+	 * This method creates a new {@code ExResponseBeautyRegistReset} packet.<br>
+	 * It handles the response for resetting beauty registration.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param type The category of the beauty registration.
+	 * @param result The outcome of the operation, such as {@code ExResponseBeautyRegistReset.SUCCESS}.
+	 */
 	public ExResponseBeautyRegistReset(Player player, int type, int result)
 	{
 		_player = player;

@@ -27,9 +27,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuestLocation;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuestLocation;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestDialog;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotification;
 
@@ -76,9 +76,12 @@ public class Q20226_SnowyVolcanoMemoryShards1 extends Quest
 				final NewQuestLocation questLocation = getQuestData().getLocation();
 				if (questState == null)
 				{
-					final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
-					teleportToQuestLocation(player, location);
-					sendAcceptDialog(player);
+					if (questLocation.getStartLocationId() > 0)
+					{
+						final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
+						teleportToQuestLocation(player, location);
+						sendAcceptDialog(player);
+					}
 				}
 				else if (questState.isCond(QuestCondType.STARTED))
 				{
@@ -191,6 +194,16 @@ public class Q20226_SnowyVolcanoMemoryShards1 extends Quest
 			else if (questState.isCond(QuestCondType.DONE))
 			{
 				player.sendPacket(new ExQuestDialog(QUEST_ID, QuestDialogType.END));
+			}
+		}
+		
+		// Torian shows the quest page of Memory Shards - 2 while it is in progress, the default chat would replace it.
+		if (npc.getId() == TORIAN)
+		{
+			final QuestState nextQuestState = player.getQuestState(Q20227_SnowyVolcanoMemoryShards2.class.getSimpleName());
+			if ((nextQuestState != null) && nextQuestState.isStarted() && nextQuestState.isCond(QuestCondType.STARTED))
+			{
+				return null;
 			}
 		}
 		

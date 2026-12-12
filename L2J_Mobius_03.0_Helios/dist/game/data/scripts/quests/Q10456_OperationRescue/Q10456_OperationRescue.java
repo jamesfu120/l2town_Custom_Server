@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -90,6 +90,11 @@ public class Q10456_OperationRescue extends Quest
 			}
 			case "31590-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_HOPE_THEY_ARE_SAFE);
 				htmltext = event;
@@ -101,7 +106,7 @@ public class Q10456_OperationRescue extends Quest
 				{
 					addExpAndSp(player, 1_507_456_500, 3_617_880);
 					giveAdena(player, 659_250, false);
-					qs.exitQuest(QuestType.ONE_TIME, true);
+					qs.exitQuest(QuestFinishType.ONE_TIME, true);
 					htmltext = event;
 				}
 				else

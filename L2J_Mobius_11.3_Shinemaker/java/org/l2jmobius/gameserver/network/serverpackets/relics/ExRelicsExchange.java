@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Handles the exchange of relics between players.<br>
+ * This packet is sent to the client to notify them of a successful relic trade.
  * @author CostyKiller
  */
 public class ExRelicsExchange extends ServerPacket
@@ -43,6 +45,13 @@ public class ExRelicsExchange extends ServerPacket
 	private int _relicId;
 	private boolean _success;
 	
+	/**
+	 * Creates a new {@code ExRelicsExchange} packet.<br>
+	 * This packet handles the exchange of relics for a specific player.
+	 * @param player The {@code Player} who is performing the exchange.
+	 * @param index The position or index of the relic in the UI.
+	 * @param relicId The unique identifier of the relic to be exchanged.
+	 */
 	public ExRelicsExchange(Player player, int index, int relicId)
 	{
 		_player = player;
@@ -58,7 +67,7 @@ public class ExRelicsExchange extends ServerPacket
 		
 		int attemptsRemaining = 0;
 		int maxAttempts = 0;
-		final PlayerRelicData pendingRelic = _player.getPendingRelic(_index, _relicId);
+		final PlayerRelicData pendingRelic = _player.getRelicList().getPendingRelic(_index, _relicId);
 		if (pendingRelic != null)
 		{
 			int obtainedRelicId = 0;
@@ -87,7 +96,7 @@ public class ExRelicsExchange extends ServerPacket
 			if ((obtainedRelicId != 0) && (attemptsRemaining > 0) && (feeList != null) && !feeList.isEmpty())
 			{
 				final ItemHolder fee = feeList.get(Math.min(usedAttempts, feeList.size() - 1));
-				if (_player.replacePendingRelic(pendingRelic, obtainedRelicId, fee, usedAttempts))
+				if (_player.getRelicList().replacePendingRelic(pendingRelic, obtainedRelicId, fee, usedAttempts))
 				{
 					_relicId = obtainedRelicId;
 					attemptsRemaining--;
@@ -109,6 +118,13 @@ public class ExRelicsExchange extends ServerPacket
 		_player.sendPacket(new ExRelicsExchangeList(_player)); // Update relic exchange/confirm list.
 	}
 	
+	/**
+	 * Selects a random relic ID from a provided list.<br>
+	 * It ensures the new ID is different from the current one.
+	 * @param currentRelicId The ID of the relic currently held.
+	 * @param relicIds A {@code List} of available relic IDs to choose from.
+	 * @return A randomly selected {@code int} representing a new relic ID.
+	 */
 	private int getRandomRelicId(int currentRelicId, List<Integer> relicIds)
 	{
 		int result = currentRelicId;

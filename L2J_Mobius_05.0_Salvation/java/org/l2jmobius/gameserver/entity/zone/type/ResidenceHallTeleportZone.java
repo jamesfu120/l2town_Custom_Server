@@ -1,21 +1,26 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.zone.type;
 
+import java.util.List;
 import java.util.concurrent.ScheduledFuture;
 
 import org.l2jmobius.commons.threads.ThreadPool;
@@ -24,8 +29,9 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Teleport residence zone for clan hall sieges
- * @author BiggBoss
+ * This class defines a teleportation zone specifically for residence halls during clan hall sieges.<br>
+ * It handles the logic required to move players into the siege area.
+ * @author BiggBoss, Stayway
  */
 public class ResidenceHallTeleportZone extends ResidenceTeleportZone
 {
@@ -33,13 +39,22 @@ public class ResidenceHallTeleportZone extends ResidenceTeleportZone
 	private ScheduledFuture<?> _teleTask;
 	
 	/**
-	 * @param id
+	 * Creates a new {@code ResidenceHallTeleportZone} instance.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this teleport zone.
 	 */
 	public ResidenceHallTeleportZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * It updates the {@code _id} if the name is {@code residenceZoneId}.<br>
+	 * Otherwise, it passes the values to the parent class.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value to assign to the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -53,11 +68,21 @@ public class ResidenceHallTeleportZone extends ResidenceTeleportZone
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this residence zone.<br>
+	 * This ID is used to identify specific teleport zones in the game world.
+	 * @return The {@code int} value of the zone ID.
+	 */
 	public int getResidenceZoneId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Checks if the teleport task needs to be restarted.<br>
+	 * It verifies if {@code _teleTask} is {@code null} or finished.<br>
+	 * If needed, it schedules a new {@code TeleportTask} using {@code ThreadPool}.
+	 */
 	public synchronized void checkTeleportTask()
 	{
 		if ((_teleTask == null) || _teleTask.isDone())
@@ -71,11 +96,18 @@ public class ResidenceHallTeleportZone extends ResidenceTeleportZone
 		@Override
 		public void run()
 		{
-			final int index = getSpawns().size() > 1 ? Rnd.get(getSpawns().size()) : 0;
-			final Location loc = getSpawns().get(index);
+			final List<Location> spawns = getSpawns();
+			if (spawns.isEmpty())
+			{
+				LOGGER.warning(ResidenceHallTeleportZone.class.getSimpleName() + ": No teleport spawn configured for zone " + getId() + ".");
+				return;
+			}
+			
+			final Location loc = spawns.get(spawns.size() > 1 ? Rnd.get(spawns.size()) : 0);
 			if (loc == null)
 			{
-				throw new NullPointerException();
+				LOGGER.warning(ResidenceHallTeleportZone.class.getSimpleName() + ": Null teleport spawn configured for zone " + getId() + ".");
+				return;
 			}
 			
 			for (Player pc : getPlayersInside())

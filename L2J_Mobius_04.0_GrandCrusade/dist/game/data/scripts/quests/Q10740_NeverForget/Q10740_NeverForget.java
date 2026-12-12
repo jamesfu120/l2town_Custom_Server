@@ -86,6 +86,11 @@ public class Q10740_NeverForget extends Quest
 			}
 			case "33951-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

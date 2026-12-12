@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to a mentor to provide a list of players currently waiting for mentorship.<br>
+ * It contains the data necessary to display these pending requests in the game client.
  * @author UnAfraid
  */
 public class ListMenteeWaiting extends ServerPacket
@@ -37,12 +39,21 @@ public class ListMenteeWaiting extends ServerPacket
 	private final List<Player> _possibleCandiates = new ArrayList<>();
 	private final int _page;
 	
+	/**
+	 * Creates a packet to list players waiting for mentors.<br>
+	 * It filters players based on their level and status.<br>
+	 * The results are organized into pages for easier navigation.
+	 * @param page The page number to retrieve.
+	 * @param minLevel The minimum level required to be included.
+	 * @param maxLevel The maximum level allowed to be included.
+	 */
 	public ListMenteeWaiting(int page, int minLevel, int maxLevel)
 	{
 		_page = page;
 		for (Player player : World.getPlayers())
 		{
-			if ((player.getLevel() >= minLevel) && (player.getLevel() <= maxLevel) && !player.isMentee() && !player.isMentor() && !player.isInCategory(CategoryType.SIXTH_CLASS_GROUP))
+			final int level = player.getLevel();
+			if ((level >= minLevel) && (level <= maxLevel) && !player.isMentee() && !player.isMentor() && !player.isInCategory(CategoryType.SIXTH_CLASS_GROUP))
 			{
 				_possibleCandiates.add(player);
 			}
@@ -61,8 +72,9 @@ public class ListMenteeWaiting extends ServerPacket
 			return;
 		}
 		
-		buffer.writeInt(_possibleCandiates.size());
-		buffer.writeInt(_possibleCandiates.size() % PLAYERS_PER_PAGE);
+		final int candidatesSize = _possibleCandiates.size();
+		buffer.writeInt(candidatesSize);
+		buffer.writeInt(candidatesSize % PLAYERS_PER_PAGE);
 		for (Player player : _possibleCandiates)
 		{
 			if ((1 <= (PLAYERS_PER_PAGE * _page)) && (1 > (PLAYERS_PER_PAGE * (_page - 1))))

@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated to enable player's inventory.
+ * This task is responsible for enabling the inventory of a {@code Player}.<br>
+ * It ensures that the player can interact with their items normally.
  * @author UnAfraid
  */
 public class InventoryEnableTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * This constructor initializes a new {@code InventoryEnableTask}.<br>
+	 * It assigns the provided {@code Player} to the task.
+	 * @param player The {@code Player} instance whose inventory will be enabled.
+	 */
 	public InventoryEnableTask(Player player)
 	{
 		_player = player;

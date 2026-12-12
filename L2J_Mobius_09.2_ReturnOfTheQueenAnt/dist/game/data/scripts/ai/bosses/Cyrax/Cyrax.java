@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class defines the artificial intelligence behavior for the boss {@code Cyrax}.<br>
+ * It handles the logic for combat actions and special abilities performed by this entity.
  * @author Mobius
  */
 public class Cyrax extends Script
@@ -46,6 +48,10 @@ public class Cyrax extends Script
 	// Item
 	private static final int FONDUS_STONE = 80322;
 	
+	/**
+	 * Initializes the {@code Cyrax} script.<br>
+	 * Registers the required IDs for events and attacks.
+	 */
 	public Cyrax()
 	{
 		addKillId(CYRAX);
@@ -53,8 +59,16 @@ public class Cyrax extends Script
 		addSpellFinishedId(CYRAX);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Cyrax} script.<br>
+	 * It checks the {@code event} string to trigger internal logic.<br>
+	 * If the event is {@code MANAGE_SKILLS}, it calls the {@code manageSkills} method.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -67,10 +81,18 @@ public class Cyrax extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the AI parameters based on current health and damage.<br>
+	 * It also triggers skill management for the boss.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -101,11 +123,28 @@ public class Cyrax extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method adjusts behavior based on the {@code Creature} attacking.<br>
+	 * It uses the amount of {@code damage} dealt to recalculate values.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param npc The {@code Npc} whose AI parameters need updating.
+	 * @param damage The amount of damage dealt during the attack.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the internal AI variables for an {@code Npc}.<br>
+	 * This method recalculates aggro values based on damage and current state.<br>
+	 * It identifies which quest target to prioritize based on the lowest value.
+	 * @param attacker The {@code Creature} that initiated the action.
+	 * @param npc The {@code Npc} whose AI parameters are being updated.
+	 * @param damage The amount of damage dealt in the current interaction.
+	 * @param aggro The current base aggro value for the target.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -128,12 +167,26 @@ public class Cyrax extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} finishes.<br>
+	 * It triggers the logic to manage the next set of skills for the boss.
+	 * @param npc The {@code Npc} that finished casting the skill.
+	 * @param player The {@code Player} who was targeted or involved in the action.
+	 * @param skill The {@code Skill} that has just completed its execution.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills for an {@code Npc}.<br>
+	 * This method checks if the {@code Npc} is eligible to cast a skill.<br>
+	 * It updates quest variables based on nearby targets.<br>
+	 * Finally, it selects either {@code SURGE_WAVE} or {@code AQUA_WAVE} to cast.
+	 * @param npc The {@code Npc} instance whose skills are being managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -179,6 +232,15 @@ public class Cyrax extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method rewards the killer with items based on their party status.<br>
+	 * If the killer is in a party, the reward goes to the leader.<br>
+	 * Otherwise, the reward is given directly to the killer.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -200,6 +262,11 @@ public class Cyrax extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Cyrax} class.<br>
+	 * It initializes a new instance of the {@code Cyrax} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Cyrax();

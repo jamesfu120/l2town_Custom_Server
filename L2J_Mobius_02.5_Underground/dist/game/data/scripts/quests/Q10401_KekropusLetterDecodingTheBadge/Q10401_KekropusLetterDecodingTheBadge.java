@@ -97,7 +97,7 @@ public class Q10401_KekropusLetterDecodingTheBadge extends LetterQuest
 				if (qs.isCond(3))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAB, 5);
+					giveItems(player, EAB, 2);
 					giveStoryQuestReward(player, 30);
 					if (player.getLevel() >= MIN_LEVEL)
 					{

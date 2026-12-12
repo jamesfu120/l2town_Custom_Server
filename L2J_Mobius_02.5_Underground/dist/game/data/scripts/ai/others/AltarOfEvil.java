@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Altar of Evil AI.
+ * Handles the artificial intelligence for the {@code AltarOfEvil} entity.<br>
+ * This class defines the behaviors and logic for this specific NPC script.
  * @author St3eT
  */
 public class AltarOfEvil extends Script
@@ -37,6 +38,11 @@ public class AltarOfEvil extends Script
 	// Skill
 	private static final SkillHolder SKILL = new SkillHolder(14643, 1); // Summon
 	
+	/**
+	 * Initializes the {@code AltarOfEvil} script.<br>
+	 * This constructor registers necessary IDs for attack, hate, and spell completion.<br>
+	 * It sets up the behavior for the Dimensional Rifter NPC.
+	 */
 	public AltarOfEvil()
 	{
 		addAttackId(RIFTER);
@@ -44,6 +50,15 @@ public class AltarOfEvil extends Script
 		addSpellFinishedId(RIFTER);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} targets a {@code Player}.<br>
+	 * This method teleports the {@code Player} to the {@code mob} location.<br>
+	 * It then calls the base implementation of {@code onNpcHate}.
+	 * @param mob The {@code Attackable} entity that is initiating the hate.
+	 * @param player The {@code Player} who is being targeted.
+	 * @param isSummon A boolean indicating if the action is a summon.
+	 * @return The result of the base {@code onNpcHate} method.
+	 */
 	@Override
 	public boolean onNpcHate(Attackable mob, Player player, boolean isSummon)
 	{
@@ -51,12 +66,28 @@ public class AltarOfEvil extends Script
 		return super.onNpcHate(mob, player, isSummon);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * This method triggers a teleport for the {@code Player} who deals damage.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		teleportPlayer(npc, attacker);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes casting a skill.<br>
+	 * It checks if the casted skill matches the specific summon skill.<br>
+	 * If it matches, it shows a message to the {@code Player} and teleports them to the {@code Npc}.
+	 * @param npc The {@code Npc} that finished the spell.
+	 * @param player The {@code Player} who cast the spell.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -67,6 +98,12 @@ public class AltarOfEvil extends Script
 		}
 	}
 	
+	/**
+	 * Moves a {@code Player} to the location of an {@code Npc}.<br>
+	 * This method is used for teleportation logic.
+	 * @param npc The {@code Npc} target for the teleportation.
+	 * @param player The {@code Player} who will be moved.
+	 */
 	private void teleportPlayer(Npc npc, Player player)
 	{
 		if (npc.isScriptValue(0) && (npc.calculateDistance3D(player) > 200))
@@ -76,6 +113,11 @@ public class AltarOfEvil extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AltarOfEvil} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new AltarOfEvil();

@@ -341,6 +341,23 @@
 		<icon>BranchIcon.icon.g_bm_valakas_rune</icon>
 		<operateType>A2</operateType>
 	</skill>
+	<skill id="29737" toLevel="1" name="Illusory Equipment Points - 100">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>4</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>61375</itemConsumeId> <!-- Illusory Equipment Points - 100 -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="AddIllusoryPoints">
+				<amount>100</amount>
+			</effect>
+		</effects>
+	</skill>
 	<skill id="29747" toLevel="1" name="Game Manager's Large Firecracker">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
@@ -423,49 +440,129 @@
 		<!-- Summons Agathion Shadow. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8323</npcId> <!-- Shadow -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29752" toLevel="1" name="Summon Agathion Alpha">
 		<!-- Summons Agathion Alpha. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8324</npcId> <!-- Alpha -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29753" toLevel="1" name="Summon Agathion Zeta">
 		<!-- Summons Agathion Zeta. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8329</npcId> <!-- Zeta -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29754" toLevel="1" name="Summon Agathion Delta">
 		<!-- Summons Agathion Delta. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8327</npcId> <!-- Delta -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29755" toLevel="1" name="Summon Agathion Beta">
 		<!-- Summons Agathion Beta. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8325</npcId> <!-- Beta -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29756" toLevel="1" name="Summon Agathion Eta">
 		<!-- Summons Agathion Eta. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8330</npcId> <!-- Eta -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29757" toLevel="1" name="Summon Agathion Epsilon">
 		<!-- Summons Agathion Epsilon. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>83289</npcId> <!-- Agathion Epsilon -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29758" toLevel="1" name="Summon Agathion Gamma">
 		<!-- Summons Agathion Gamma. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>500</coolTime>
 		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="SummonAgathion">
+				<npcId>8326</npcId> <!-- Gamma -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29759" toLevel="9" name="Ruler of Darkness">
 		<!-- Level 1: Attribute Resistance, Attribute Attack and CHA are increased when the agathion grows. -->

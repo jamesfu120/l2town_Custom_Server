@@ -22,16 +22,28 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * A Peace Zone
+ * Represents a zone where hostile actions between players and other entities are restricted.<br>
+ * This {@code PeaceZone} type ensures a safe environment for non-combatant activities.
  * @author durgus
  */
 public class PeaceZone extends ZoneType
 {
+	/**
+	 * Creates a new {@code PeaceZone} instance.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public PeaceZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's zone status based on current configurations.<br>
+	 * It checks for specific siege states and store permissions.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -56,6 +68,12 @@ public class PeaceZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the peace zone.<br>
+	 * It updates the creature's status regarding specific zone flags.<br>
+	 * It checks the {@code GeneralConfig} and store permissions to set internal states.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

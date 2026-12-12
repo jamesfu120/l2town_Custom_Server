@@ -35,8 +35,8 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<SLEEP>70</SLEEP>
-				<HOLD>70</HOLD>
+				<STUPOR>70</STUPOR>
+				<OBSTRUCTION>70</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack" fromLevel="3" toLevel="4">
 				<amount>5.57</amount>
@@ -71,8 +71,8 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<SLEEP>70</SLEEP>
-				<HOLD>70</HOLD>
+				<STUPOR>70</STUPOR>
+				<OBSTRUCTION>70</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="PhysicalAttack" fromLevel="3" toLevel="4">
@@ -160,7 +160,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="PhysicalAttack" fromLevel="3" toLevel="4">
@@ -212,7 +212,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack" fromLevel="2" toLevel="4">
 				<amount>8.47</amount>
@@ -255,7 +255,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="MagicalAttack" fromLevel="2" toLevel="4">
@@ -482,7 +482,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="PhysicalAttack" fromLevel="2" toLevel="4">
@@ -534,7 +534,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<HOLD>50</HOLD>
+				<OBSTRUCTION>50</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="PhysicalAttack" fromLevel="2" toLevel="4">
@@ -586,7 +586,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="MagicalAttack" fromLevel="2" toLevel="4">
@@ -639,9 +639,9 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<SLEEP>50</SLEEP>
-				<BLEED>50</BLEED>
-				<HOLD>50</HOLD>
+				<STUPOR>50</STUPOR>
+				<INFECTION>50</INFECTION>
+				<OBSTRUCTION>50</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="PhysicalAttack" fromLevel="4" toLevel="4">
@@ -705,7 +705,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="PhysicalAttack" fromLevel="4" toLevel="4">
@@ -769,7 +769,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="4" toLevel="4">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" fromLevel="4" toLevel="4" />
 			<effect name="MagicalAttack" fromLevel="2" toLevel="4">
@@ -833,24 +833,24 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">50</value>
-				</SLEEP>
-				<BLEED>
+				</STUPOR>
+				<INFECTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">50</value>
-				</BLEED>
-				<HOLD>
+				</INFECTION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">50</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="VampiricAttack" fromLevel="4" toLevel="4">
@@ -955,12 +955,12 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">50</value>
-				</PARALYZE>
+				</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -1070,12 +1070,12 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">50</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">
@@ -1864,8 +1864,12 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="PhysicalAttackRange">
-				<amount>50</amount>
+				<amount>100</amount>
 				<mode>DIFF</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>CROSSBOW</item>
+				</weaponType>
 			</effect>
 			<effect name="PvpPhysicalAttackDamageBonus">
 				<amount>5</amount>
@@ -1955,12 +1959,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">5</value>
 					<value level="3">5</value>
 					<value level="4">5</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>
@@ -2071,12 +2075,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">5</value>
 					<value level="3">5</value>
 					<value level="4">5</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -2183,12 +2187,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">7</value>
 					<value level="3">7</value>
 					<value level="4">7</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>
@@ -2312,12 +2316,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">7</value>
 					<value level="3">7</value>
 					<value level="4">7</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -2458,12 +2462,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>
@@ -2587,12 +2591,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -2712,12 +2716,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>
@@ -2841,12 +2845,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -2966,12 +2970,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">15</value>
 					<value level="4">15</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>
@@ -3094,26 +3098,20 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">15</value>
 					<value level="4">15</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">15</value>
 					<value level="4">15</value>
-				</SHOCK>
-				<KNOCKDOWN>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">15</value>
-					<value level="4">15</value>
-				</KNOCKDOWN>
+				</CONFUSION>
 			</effect>
 			<effect name="VampiricAttack" fromLevel="3" toLevel="4">
 				<amount>2</amount>
@@ -3212,12 +3210,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">5</value>
 					<value level="3">5</value>
 					<value level="4">5</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -3343,12 +3341,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">5</value>
 					<value level="3">5</value>
 					<value level="4">5</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -3463,12 +3461,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">7</value>
 					<value level="3">7</value>
 					<value level="4">7</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -3597,12 +3595,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">7</value>
 					<value level="3">7</value>
 					<value level="4">7</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -3744,12 +3742,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -3888,18 +3886,18 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">7</value>
-				</HOLD>
-				<DERANGEMENT>
+				</OBSTRUCTION>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">20</value>
 					<value level="4">20</value>
-				</DERANGEMENT>
+				</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -4032,12 +4030,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>
@@ -4174,12 +4172,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>
@@ -4300,12 +4298,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">15</value>
 					<value level="4">15</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -4445,12 +4443,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">15</value>
 					<value level="4">15</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -4574,12 +4572,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">5</value>
 					<value level="3">5</value>
 					<value level="4">5</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -4704,12 +4702,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">5</value>
 					<value level="3">5</value>
 					<value level="4">5</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -4818,12 +4816,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">7</value>
 					<value level="3">7</value>
 					<value level="4">7</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -4952,12 +4950,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">7</value>
 					<value level="3">7</value>
 					<value level="4">7</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -5070,12 +5068,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -5204,12 +5202,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -5331,12 +5329,12 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -5456,12 +5454,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">10</value>
 					<value level="3">10</value>
 					<value level="4">10</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -5565,20 +5563,20 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">15</value>
 					<value level="4">15</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">20</value>
 					<value level="4">20</value>
-				</DERANGEMENT>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
@@ -5698,12 +5696,12 @@
 		</passiveConditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">15</value>
 					<value level="4">15</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>

@@ -241,7 +241,6 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>13</mpConsume>
 		<reuseDelay>15000</reuseDelay>
-		<trait>DISARM</trait>
 	</skill>
 	<skill id="16335" toLevel="1" name="Fear">
 		<!-- The target runs away in fear. -->
@@ -492,8 +491,8 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1200</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>24</mpConsume>
-		<mpInitialConsume>6</mpInitialConsume>
+		<mpConsume>25</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 	</skill>
 	<skill id="16357" toLevel="2" name="Dimensional Warp">
 		<!-- Increases the monster's P. Atk., M. Atk., P. Def. and M. Def. -->
@@ -653,6 +652,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>3000</reuseDelay>
+		<trait>HOLD</trait>
 	</skill>
 	<skill id="16378" toLevel="1" name="Dimensional Eruption">
 		<!-- Attacks nearby enemies with 100% of P. Atk. power and inflicts Stun for 5 sec. -->
@@ -662,6 +662,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>3000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="16379" toLevel="1" name="Dimensional Remedy">
 		<!-- Recover 40% of Max HP. -->
@@ -698,6 +699,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<reuseDelay>3000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="16384" toLevel="1" name="Dimensional Bleed">
 		<!-- Inflicts Bleed on nearby enemies. Constantly reduces HP. -->
@@ -708,6 +710,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>3000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16385" toLevel="1" name="Dimesional Devil">
 		<!-- Attacks target's nearby enemies with 300% of P. Atk. power. Damage decreases as number of enemies affected increases. -->
@@ -853,6 +856,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<reuseDelay>2000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16399" toLevel="1" name="Ferin's Cure">
 		<!-- Heals the target with 1488 power. If HP is full, CP is restored with the remaining power. -->

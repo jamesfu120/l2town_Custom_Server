@@ -1,36 +1,36 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00649_ALooterAndARailroadMan;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * A Looter And A Railroad Man (649)
- * @author netvirus
+ * @author Mobius
  */
 public class Q00649_ALooterAndARailroadMan extends Quest
 {
@@ -42,8 +42,10 @@ public class Q00649_ALooterAndARailroadMan extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 30;
+	private static final int MARK_COUNT = 200;
+	private static final int ADENA_REWARD = 21698;
 	
-	// Monsters
+	// The chance out of 1000 of the mark dropping.
 	private static final Map<Integer, Integer> MONSTERS = new HashMap<>();
 	static
 	{
@@ -75,69 +77,62 @@ public class Q00649_ALooterAndARailroadMan extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		switch (event)
+		if (event.equals("32052-03.htm"))
 		{
-			case "32052-03.htm":
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				if (qs.isCreated())
-				{
-					qs.startQuest();
-					htmltext = event;
-				}
-				break;
+				return null;
 			}
-			case "32052-06.html":
-			{
-				if (qs.isCond(2) && hasQuestItems(player, THIEF_GUILD_MARK))
-				{
-					giveAdena(player, 21698, true);
-					qs.exitQuest(true, true);
-					htmltext = event;
-				}
-			}
+			
+			qs.startQuest();
+			return event;
 		}
 		
-		return htmltext;
+		if (event.equals("32052-06.html"))
+		{
+			if (!qs.isCond(2) || (getQuestItemsCount(player, THIEF_GUILD_MARK) < MARK_COUNT))
+			{
+				return null;
+			}
+			
+			giveAdena(player, ADENA_REWARD, true);
+			qs.exitQuest(true, true);
+			return event;
+		}
+		
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "32052-01.htm" : "32052-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				htmltext = (getQuestItemsCount(player, THIEF_GUILD_MARK) == 200) ? "32052-04.html" : "32052-05.html";
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32052-01.htm" : "32052-02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		return qs.isCond(2) && (getQuestItemsCount(player, THIEF_GUILD_MARK) >= MARK_COUNT) ? "32052-04.html" : "32052-05.html";
 	}
 	
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false) && (getRandom(1000) < MONSTERS.get(npc.getId())))
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 1, npc);
+		if (qs == null)
 		{
-			giveItems(killer, THIEF_GUILD_MARK, 1);
-			if (getQuestItemsCount(killer, THIEF_GUILD_MARK) == 200)
-			{
-				qs.setCond(2, true);
-			}
-			else
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
+			return;
+		}
+		
+		// The helper plays the middle sound itself once the last mark lands.
+		if (giveItemRandomly(qs.getPlayer(), npc, THIEF_GUILD_MARK, 1, MARK_COUNT, MONSTERS.get(npc.getId()) / 1000.0, true))
+		{
+			qs.setCond(2);
 		}
 	}
 }

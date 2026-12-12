@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles a specific fix for the {@code AdenLabProgress} instance.<br>
+ * It ensures that certain client-side behaviors are corrected during network communication.
  * @author SaltyMike
  */
 public class ExAdenLabSpecialFix extends ServerPacket
@@ -34,6 +36,13 @@ public class ExAdenLabSpecialFix extends ServerPacket
 	private final int _pageIndex;
 	private final boolean _success;
 	
+	/**
+	 * This constructor initializes a new {@code ExAdenLabSpecialFix} packet.<br>
+	 * It sets the required data for the Aden Lab special fix event.
+	 * @param bossID The unique identifier for the boss.
+	 * @param slotID The index of the specific slot.
+	 * @param success A boolean indicating if the action was successful.
+	 */
 	public ExAdenLabSpecialFix(int bossID, int slotID, boolean success)
 	{
 		_bossId = bossID;

@@ -25,15 +25,15 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
  * Pitiable Melisa (835)
  * @URL https://l2wiki.com/Pitiable_Melisa
- * @author Gigi
+ * @author Gigi, Mobius
  * @date 2019-02-04 - [23:59:06]
  */
 public class Q00835_PitiableMelisa extends Quest
@@ -75,11 +75,21 @@ public class Q00835_PitiableMelisa extends Quest
 		{
 			case "NOTIFY_Q835":
 			{
+				if ((qs == null) || !qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.setCond(qs.getCond() + 1, true);
 				break;
 			}
 			case "34180-02.html":
 			{
+				if ((qs == null) || !qs.isCond(5))
+				{
+					break;
+				}
+				
 				final int chance = getRandom(100);
 				if (chance <= 10)
 				{
@@ -99,7 +109,7 @@ public class Q00835_PitiableMelisa extends Quest
 				}
 				
 				addExpAndSp(player, 6_362_541_900L, 15_270_101);
-				qs.exitQuest(QuestType.REPEATABLE, true);
+				qs.exitQuest(QuestFinishType.REPEATABLE, true);
 				htmltext = event;
 				break;
 			}

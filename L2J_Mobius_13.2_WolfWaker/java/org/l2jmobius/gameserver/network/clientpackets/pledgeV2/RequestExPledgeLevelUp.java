@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request an experience level increase for a pledge.<br>
+ * It allows players to progress their pledge status based on accumulated experience.
  * @author Mobius
  */
 public class RequestExPledgeLevelUp extends ClientPacket

@@ -26,26 +26,50 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * This class manages a collection of skills associated with an enchantment.<br>
+ * It allows the game server to group and handle specific mechanics related to enchanted items.
+ */
 public class EnchantSkillGroup
 {
 	private final int _id;
 	private final List<EnchantSkillHolder> _enchantDetails = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code EnchantSkillGroup} instance.<br>
+	 * This constructor initializes the group with a specific unique identifier.
+	 * @param id The unique identification number for this skill group.
+	 */
 	public EnchantSkillGroup(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Adds a new enchantment detail to the group.<br>
+	 * This method stores the provided {@code EnchantSkillHolder} in the internal list.
+	 * @param detail The {@code EnchantSkillHolder} object to be added.
+	 */
 	public void addEnchantDetail(EnchantSkillHolder detail)
 	{
 		_enchantDetails.add(detail);
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code EnchantSkillGroup}.<br>
+	 * This value is assigned when the group is created.
+	 * @return The {@code int} ID of the skill group.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the list of all enchantment details for this group.<br>
+	 * This method returns the internal collection of {@code EnchantSkillHolder} objects.
+	 * @return a {@code List} containing all {@code EnchantSkillHolder} details.
+	 */
 	public List<EnchantSkillHolder> getEnchantGroupDetails()
 	{
 		return _enchantDetails;

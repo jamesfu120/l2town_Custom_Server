@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.characterstyle.ExCharacterStyleRegister;
 
 /**
+ * Handles the client request to register a new character style.<br>
+ * This packet processes the registration of styles and updates the player's inventory accordingly.
  * @author Brado
  */
 public class ExRequestCharacterStyleRegister extends ClientPacket
@@ -98,7 +100,7 @@ public class ExRequestCharacterStyleRegister extends ClientPacket
 			}
 		}
 		
-		player.modifyCharacterStyle(category, _styleId, false, true);
+		player.getCharacterStyles().modify(category, _styleId, false, true);
 		player.sendPacket(ExCharacterStyleRegister.STATIC_PACKET_SUCCESS);
 	}
 }

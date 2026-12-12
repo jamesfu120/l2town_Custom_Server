@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.entity.clan.ClanMember;
 
 /**
- * Format: (ch) dSdS
+ * Handles a request from the client to reorganize members within a pledge.<br>
+ * This packet allows for updating the structure or membership of an existing {@code Clan}.
  * @author -Wooden-
  */
 public class RequestPledgeReorganizeMember extends ClientPacket
@@ -67,13 +68,14 @@ public class RequestPledgeReorganizeMember extends ClientPacket
 		}
 		
 		final ClanMember member1 = clan.getClanMember(_memberName);
-		if ((member1 == null) || (member1.getObjectId() == clan.getLeaderId()))
+		final int leaderId = clan.getLeaderId();
+		if ((member1 == null) || (member1.getObjectId() == leaderId))
 		{
 			return;
 		}
 		
 		final ClanMember member2 = clan.getClanMember(_selectedMember);
-		if ((member2 == null) || (member2.getObjectId() == clan.getLeaderId()))
+		if ((member2 == null) || (member2.getObjectId() == leaderId))
 		{
 			return;
 		}

@@ -65,7 +65,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>83</mpConsume>
 		<reuseDelay>3000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="5803" toLevel="3" name="Green Chili">
 		<icon>icon.skill0000</icon>
@@ -92,12 +92,12 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
@@ -293,8 +293,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5813" toLevel="1" name="Sand Ball">
@@ -672,7 +672,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>2000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4640</power>
@@ -705,6 +705,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 		</effects>
@@ -984,7 +985,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>6000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -1117,7 +1118,7 @@
 		</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1211,7 +1212,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1327,7 +1328,7 @@
 			<value level="2">85</value>
 		</magicLevel>
 		<mpConsume>165</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="5856" toLevel="1" name="Transformation: Clay Statue">
 		<!-- Transforms into Clay Statue. -->
@@ -1460,9 +1461,10 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="5861" toLevel="1" name="Authority of Valakas">
 		<!-- Temporarily blocks magic skills and decreases Speed. In 10 sec. Destruction of Soul is activated, inflicting major mental damage on nearby allies. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1483,9 +1485,10 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="5862" toLevel="3" name="Doom of Body">
 		<icon>icon.skill0000</icon>
@@ -1567,6 +1570,16 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<specialLevel>-1</specialLevel>
+		<effects>
+			<effect name="PhysicalDefence">
+				<amount>-30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="5865" toLevel="1" name="Valakas: Berserk">
 		<!-- Valakas is enraged, his attacks are more powerful. -->
@@ -1585,11 +1598,17 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalAttack">
-				<amount>50</amount>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>-20</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
@@ -1649,7 +1668,7 @@
 			<value level="10">85</value>
 		</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5867" toLevel="10" name="Soul Worm">
 		<!-- Level 1: The mental blow decreases your MP and MP Recovery. You are poisoned and continuously lose HP. Effect 8. Inflicted status: Infection (Bleed, Poison). -->
@@ -1709,7 +1728,7 @@
 			<value level="10">85</value>
 		</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5868" toLevel="10" name="Soul Worm">
 		<!-- Level 1: The mental blow decreases your MP and MP Recovery. You are poisoned and continuously lose HP. Effect 8. Inflicted status: Infection (Bleed, Poison). -->
@@ -1769,7 +1788,7 @@
 			<value level="10">85</value>
 		</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5869" toLevel="10" name="Soul Worm">
 		<!-- Level 1: The mental blow decreases your MP and MP Recovery. You are poisoned and continuously lose HP. Effect 8. Inflicted status: Infection (Bleed, Poison). -->
@@ -1827,7 +1846,7 @@
 			<value level="10">85</value>
 		</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5870" toLevel="10" name="Flash Worm">
 		<!-- Level 1: The physical blow decreases your Max HP and HP Recovery. You are bleeding and continuously lose HP. Effect 8. Inflicted status: Infection (Bleed, Poison). -->
@@ -1883,7 +1902,7 @@
 			<value level="10">85</value>
 		</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5871" toLevel="10" name="Flash Worm">
 		<!-- Level 1: The physical blow decreases your Max HP and HP Recovery. You are bleeding and continuously lose HP. Effect 8. Inflicted status: Infection (Bleed, Poison). -->
@@ -1942,7 +1961,7 @@
 			<value level="10">85</value>
 		</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5872" toLevel="10" name="Flash Worm">
 		<!-- Level 1: The physical blow decreases your Max HP and HP Recovery. You are bleeding and continuously lose HP. Effect 8. Inflicted status: Infection (Bleed, Poison). -->
@@ -1999,7 +2018,7 @@
 			<value level="10">85</value>
 		</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5873" toLevel="5" name="Death Worm">
 		<!-- Life force is being sapped out by the Leech of Darkness. -->
@@ -2181,7 +2200,7 @@
 		<mpConsume>165</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>145</power>
@@ -2262,7 +2281,7 @@
 			<value level="2">82</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>873</power>
@@ -2295,7 +2314,7 @@
 		<mpConsume>165</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>145</power>
@@ -2330,7 +2349,7 @@
 		<mpConsume>165</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<soulMaxConsumeCount>1</soulMaxConsumeCount>
-		<trait>DISARM</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2367,7 +2386,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>165</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2467,7 +2486,7 @@
 			<value level="2">83</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="TargetCancel">
 				<chance>80</chance>
@@ -2504,6 +2523,7 @@
 			<value level="3">73</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="5890" toLevel="3" name="Tainted Mass Shackle">
 		<!-- You can't move. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -2536,6 +2556,7 @@
 			<value level="3">83</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="5891" toLevel="1" name="Threatening Bellow">
 		<icon>icon.skill0000</icon>
@@ -2580,7 +2601,7 @@
 		</magicLevel>
 		<mpConsume>70</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Bluff">
 				<chance>80</chance>
@@ -2624,7 +2645,7 @@
 		<magicLevel>81</magicLevel>
 		<mpConsume>116</mpConsume>
 		<mpInitialConsume>29</mpInitialConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>20</amount>
@@ -2694,7 +2715,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>120</mpConsume>
 		<mpInitialConsume>30</mpInitialConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>25</amount>
@@ -2813,13 +2834,10 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>
-			<value level="1">112</value>
+			<value level="1">110</value>
 			<value level="2">120</value>
 		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">28</value>
-			<value level="2">30</value>
-		</mpInitialConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<effects>
 			<effect name="Speed">
 				<amount>-20</amount>

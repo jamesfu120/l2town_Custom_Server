@@ -25,17 +25,36 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Any friendly selected target. Works on dead targets or doors as well. Unable to force use.
+ * Handles any friendly selected target.<br>
+ * This includes dead targets and doors.<br>
+ * It cannot be used with a {@code force} action.
  * @author Nik
  */
 public class EnemyNot implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the specific {@code TargetType} for this handler.<br>
+	 * This method identifies which target category is being handled.
+	 * @return The {@code TargetType} enum value associated with this class.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.ENEMY_NOT;
 	}
 	
+	/**
+	 * Determines the valid target for a specific skill.<br>
+	 * It checks if the selected object is a creature and reachable by the user.<br>
+	 * The method validates distance, line of sight, and movement constraints.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the player.
+	 * @param skill The {@code Skill} being cast.
+	 * @param forceUse Whether to ignore certain target restrictions.
+	 * @param dontMove If {@code true}, prevents the character from moving toward the target.
+	 * @param sendMessage If {@code true}, sends a system message to the player on failure.
+	 * @return The valid {@code WorldObject} if successful, or {@code null} otherwise.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
@@ -60,7 +79,7 @@ public class EnemyNot implements ITargetTypeHandler
 		if (!target.isAutoAttackable(creature))
 		{
 			// Check for cast range if character cannot move. TODO: char will start follow until within castrange, but if his moving is blocked by geodata, this msg will be sent.
-			if (dontMove && (creature.calculateDistance2D(target) > skill.getCastRange()))
+			if (dontMove && (creature.calculateDistance2D(target) > creature.getMagicalAttackRange(skill)))
 			{
 				if (sendMessage)
 				{
@@ -70,7 +89,8 @@ public class EnemyNot implements ITargetTypeHandler
 				return null;
 			}
 			
-			if ((skill.isFlyType()) && !GeoEngine.getInstance().canMoveToTarget(creature.getX(), creature.getY(), creature.getZ(), target.getX(), target.getY(), target.getZ(), creature.getInstanceWorld()))
+			final boolean isFlyType = skill.isFlyType();
+			if ((isFlyType) && !GeoEngine.getInstance().canMoveToTarget(creature.getX(), creature.getY(), creature.getZ(), target.getX(), target.getY(), target.getZ(), creature.getInstanceWorld()))
 			{
 				if (sendMessage)
 				{
@@ -81,7 +101,7 @@ public class EnemyNot implements ITargetTypeHandler
 			}
 			
 			// Geodata check when character is within range.
-			if (!GeoEngine.getInstance().canSeeTarget(creature, target) || (skill.isFlyType() && !GeoEngine.getInstance().canMoveToTarget(creature, target)))
+			if (!GeoEngine.getInstance().canSeeTarget(creature, target) || (isFlyType && !GeoEngine.getInstance().canMoveToTarget(creature, target)))
 			{
 				if (sendMessage)
 				{

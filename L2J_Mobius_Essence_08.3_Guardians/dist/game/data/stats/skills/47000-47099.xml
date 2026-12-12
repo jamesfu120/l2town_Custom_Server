@@ -18,6 +18,13 @@
 		<fanRange>0;0;900;20</fanRange>
 		<hitTime>500</hitTime>
 		<isMagic>0</isMagic>
+		<itemConsumeCount>
+			<value fromLevel="1" toLevel="1">0</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">3</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
 		<mpConsume>500</mpConsume>
@@ -1782,6 +1789,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>40</magicLevel>
 		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
@@ -2004,6 +2012,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>40</magicLevel>
 		<trait>SUPPRESSION</trait>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
@@ -2091,7 +2100,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2222,7 +2231,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2262,7 +2275,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2302,7 +2319,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2428,7 +2449,12 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">3</value>
+			<value level="4">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2514,7 +2540,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2710,9 +2740,8 @@
 		<effectRange>1800</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>0</isMagic>
-		<itemConsumeCount>100</itemConsumeCount>
 		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
 		<mpConsume>400</mpConsume>
@@ -3375,7 +3404,10 @@
 		<effectRange>900</effectRange>
 		<hitTime>0</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -3431,6 +3463,11 @@
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic>
+		<itemConsumeCount>
+			<value level="1">2</value>
+			<value level="2">3</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>
 			<value level="1">30</value>
@@ -3878,9 +3915,9 @@
 			<effect name="PhysicalDamage" fromLevel="3" toLevel="3">
 				<power>
 					<value fromLevel="3" toLevel="3">100</value>
-					<value fromLevel="3" toLevel="3" toSubLevel="1001" fromSubLevel="1001">1000</value>
-					<value fromLevel="3" toLevel="3" toSubLevel="1001" fromSubLevel="1001">2000</value>
-					<value fromLevel="3" toLevel="3" toSubLevel="1001" fromSubLevel="1001">3000</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">1000</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">2000</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">3000</value>
 				</power>
 				<weaponType>
 					<item>PISTOLS</item>
@@ -4090,6 +4127,11 @@
 			<value level="33">78</value>
 			<value level="34">79</value>
 			<value level="35">80</value>
+			<value level="36">82</value>
+			<value level="37">84</value>
+			<value level="38">86</value>
+			<value level="39">88</value>
+			<value level="40">90</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>

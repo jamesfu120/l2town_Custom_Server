@@ -24,14 +24,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class checks if a specific condition is met for using skills related to the Wyvern.<br>
+ * It ensures that only valid actions can be performed based on the {@code OpWyvern} mechanics.
  * @author UnAfraid
  */
 public class OpWyvernSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code OpWyvernSkillCondition} instance.<br>
+	 * This constructor initializes the condition using the provided stats.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public OpWyvernSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition requires the {@code caster} to be a player.<br>
+	 * The player must also be riding a {@code MountType.WYVERN}.
+	 * @param caster The entity attempting to cast the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

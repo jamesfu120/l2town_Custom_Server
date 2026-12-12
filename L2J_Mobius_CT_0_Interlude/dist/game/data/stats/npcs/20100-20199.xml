@@ -1186,9 +1186,6 @@
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
-			<minions name="Privates">
-				<npc id="20118" count="1" max="3" respawnTime="0" />
-			</minions>
 			<skill name="DDMagic1" id="4001" level="2" /> <!-- NPC Windstrike -->
 			<skill name="DDMagic2" id="4100" level="2" /> <!-- NPC Prominence -->
 			<skill name="DeBuff" id="4104" level="2" /> <!-- Flame -->
@@ -1448,7 +1445,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="178" sp="5" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1784,7 +1781,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="4" /> <!-- rhand: Club -->
 		<acquire exp="649" sp="30" />
@@ -1901,7 +1898,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2373" sp="153" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2917,7 +2914,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<acquire exp="1265" sp="71" />
@@ -3424,7 +3421,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4032" level="2" /> <!-- NPC Strike -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="223" /> <!-- rhand: Kukuri -->
 		<acquire exp="1509" sp="81" />
@@ -3625,7 +3622,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>GIANT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="300" /> <!-- rhand: Great Axe -->
 		<acquire exp="2263" sp="153" />
@@ -3868,7 +3865,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="98" /> <!-- rhand: Halberd -->
 		<acquire exp="2057" sp="135" />
@@ -4450,7 +4447,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>GIANT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="1332" sp="76" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4490,7 +4487,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="4" /> <!-- rhand: Club -->
 		<acquire exp="1499" sp="89" />

@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * update 27.8.10
+ * Validates the location of a player while they are inside an airship.<br>
+ * This packet ensures that the {@code Player} position is consistent with the ship's boundaries.
  * @author Kerberos, JIV
  */
 public class ExValidateLocationInAirShip extends ServerPacket
@@ -33,6 +34,11 @@ public class ExValidateLocationInAirShip extends ServerPacket
 	private final int _heading;
 	private final Location _loc;
 	
+	/**
+	 * Validates the location of a {@code Player} inside an airship.<br>
+	 * This method captures the ship ID, heading, and position data.
+	 * @param player The {@code Player} object to validate.
+	 */
 	public ExValidateLocationInAirShip(Player player)
 	{
 		_player = player;

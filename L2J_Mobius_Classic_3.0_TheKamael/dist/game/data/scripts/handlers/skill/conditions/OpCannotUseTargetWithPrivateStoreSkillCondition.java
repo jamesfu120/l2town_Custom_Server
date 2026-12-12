@@ -23,14 +23,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This condition prevents a skill from being used on targets that have a private store.<br>
+ * It checks if the target {@code Creature} possesses a private store before allowing the action.
  * @author Sdw
  */
 public class OpCannotUseTargetWithPrivateStoreSkillCondition implements ISkillCondition
 {
+	/**
+	 * This constructor initializes the condition with specific statistics.<br>
+	 * It uses a {@code StatSet} to define the required parameters.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public OpCannotUseTargetWithPrivateStoreSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill} on a {@code target}.<br>
+	 * This condition prevents using skills on players who are currently in store mode.<br>
+	 * It returns {@code true} if the {@code target} is null or not a player.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the skill can be used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

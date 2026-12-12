@@ -493,7 +493,8 @@
 		<effectPoint>867</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>46</mpConsume>
+		<mpConsume>37</mpConsume>
+		<mpInitialConsume>9</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="16531" toLevel="1" name="Barton's Potential Force">
@@ -535,7 +536,8 @@
 		<effectPoint>1760</effectPoint>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>36</mpConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="16535" toLevel="1" name="Elise's Summon Tree of Life">
@@ -547,7 +549,8 @@
 		<effectPoint>1733</effectPoint>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>243</mpConsume>
+		<mpConsume>195</mpConsume>
+		<mpInitialConsume>48</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 	</skill>
 	<skill id="16536" toLevel="1" name="Hayuk's Phoenix Arrow">
@@ -579,7 +582,8 @@
 		<effectPoint>-709</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>267</mpConsume>
+		<mpConsume>214</mpConsume>
+		<mpInitialConsume>53</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 	</skill>
 	<skill id="16539" toLevel="1" name="Eliyah's Elemental Detonation">
@@ -607,7 +611,8 @@
 		<operateType>A2</operateType>
 		<effectPoint>532</effectPoint>
 		<hitTime>4000</hitTime>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 	</skill>
 	<skill id="16542" toLevel="3" name="Supply Blockade">
 		<!-- Level 1: The supplies to the 1st floor have been blocked because of Quartermaster Hummel's death, decreasing their Max HP by 15%. The effect disappears when Quartermaster Hummel respawns. -->
@@ -647,7 +652,8 @@
 		<operateType>A2</operateType>
 		<effectPoint>-687</effectPoint>
 		<isMagic>1</isMagic>
-		<mpConsume>78</mpConsume>
+		<mpConsume>70</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 	</skill>
 	<skill id="16547" toLevel="10" name="Danger Zone Attack Resistance">
 		<!-- Level 1: Slightly resistant to Danger Zone Attack. -->
@@ -885,7 +891,8 @@
 		<effectPoint>-360</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>34</mpConsume>
+		<mpConsume>27</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 	</skill>
 	<skill id="16562" toLevel="1" name="Dragonclaw Curse Fear">
 		<!-- Instills fear in the opponent(s), causing them to flee. -->
@@ -896,7 +903,8 @@
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>35</mpConsume>
+		<mpConsume>28</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 	</skill>
 	<skill id="16563" toLevel="1" name="Dragonclaw Iron Punch">
 		<!-- The opponent is attacked with formidable might. -->
@@ -929,7 +937,8 @@
 		<effectPoint>-408</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>57</mpConsume>
+		<mpConsume>45</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 	</skill>
 	<skill id="16566" toLevel="1" name="Dragonclaw Battle Heal">
 		<!-- The target's HP is recovered at a fast rate. -->
@@ -939,7 +948,8 @@
 		<effectPoint>66</effectPoint>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>25</mpConsume>
+		<mpConsume>20</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="16567" toLevel="1" name="Dragonclaw Blaze Quake">
@@ -950,7 +960,8 @@
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 	</skill>
 	<skill id="16568" toLevel="1" name="Dragonclaw Power Smash">
 		<!-- Energy is gathered to deal a mighty blow. -->
@@ -982,7 +993,8 @@
 		<effectPoint>-182</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>18</mpConsume>
+		<mpConsume>14</mpConsume>
+		<mpInitialConsume>4</mpInitialConsume>
 	</skill>
 	<skill id="16571" toLevel="1" name="Weakened Defense">
 		<!-- P. Def. is decreased -->

@@ -92,6 +92,11 @@ public class Q11007_NoiseInWoods extends Quest
 		{
 			case "30599-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

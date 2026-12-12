@@ -25,21 +25,29 @@ import org.l2jmobius.gameserver.entity.item.type.ArmorType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class is dedicated to the management of armors.
+ * This class is dedicated to the management of armors.<br>
+ * It handles all logic and properties specific to armor items in the game world.
  */
 public class Armor extends ItemTemplate
 {
 	private ArmorType _type;
 	
 	/**
-	 * Constructor for Armor.
-	 * @param set the StatSet designating the set of couples (key,value) characterizing the armor.
+	 * Creates a new {@code Armor} instance.<br>
+	 * This constructor initializes the armor with a specific set of statistics.
+	 * @param set The {@code StatSet} containing the attributes for this armor.
 	 */
 	public Armor(StatSet set)
 	{
 		super(set);
 	}
 	
+	/**
+	 * Updates the armor with a new set of statistics.<br>
+	 * This method assigns the provided {@code StatSet} to the item.<br>
+	 * It also determines the correct {@code ArmorType} based on the data.
+	 * @param set The {@code StatSet} containing the armor properties.
+	 */
 	@Override
 	public void set(StatSet set)
 	{
@@ -47,39 +55,48 @@ public class Armor extends ItemTemplate
 		_type = set.getEnum("armor_type", ArmorType.class, ArmorType.NONE);
 		
 		final BodyPart bodyPart = getBodyPart();
-		if ((bodyPart == BodyPart.ARTIFACT) || (bodyPart == BodyPart.AGATHION))
+		switch (bodyPart)
 		{
-			_type1 = ItemTemplate.TYPE1_SHIELD_ARMOR;
-			_type2 = ItemTemplate.TYPE2_ACCESSORY;
-		}
-		else if ((bodyPart == BodyPart.NECK) //
-			|| (bodyPart == BodyPart.L_EAR) //
-			|| (bodyPart == BodyPart.R_EAR) //
-			|| (bodyPart == BodyPart.LR_EAR) //
-			|| (bodyPart == BodyPart.L_FINGER) //
-			|| (bodyPart == BodyPart.R_FINGER) //
-			|| (bodyPart == BodyPart.LR_FINGER) //
-			|| (bodyPart == BodyPart.R_BRACELET) //
-			|| (bodyPart == BodyPart.L_BRACELET) //
-			|| (bodyPart == BodyPart.ARTIFACT_BOOK))
-		{
-			_type1 = ItemTemplate.TYPE1_WEAPON_RING_EARRING_NECKLACE;
-			_type2 = ItemTemplate.TYPE2_ACCESSORY;
-		}
-		else
-		{
-			if ((_type == ArmorType.NONE) && (bodyPart == BodyPart.L_HAND))
+			case ARTIFACT:
+			case AGATHION:
 			{
-				_type = ArmorType.SHIELD;
+				_type1 = ItemTemplate.TYPE1_SHIELD_ARMOR;
+				_type2 = ItemTemplate.TYPE2_ACCESSORY;
+				break;
 			}
-			
-			_type1 = ItemTemplate.TYPE1_SHIELD_ARMOR;
-			_type2 = ItemTemplate.TYPE2_SHIELD_ARMOR;
+			case NECK:
+			case L_EAR:
+			case R_EAR:
+			case LR_EAR:
+			case L_FINGER:
+			case R_FINGER:
+			case LR_FINGER:
+			case R_BRACELET:
+			case L_BRACELET:
+			case ARTIFACT_BOOK:
+			{
+				_type1 = ItemTemplate.TYPE1_WEAPON_RING_EARRING_NECKLACE;
+				_type2 = ItemTemplate.TYPE2_ACCESSORY;
+				break;
+			}
+			default:
+			{
+				if ((_type == ArmorType.NONE) && (bodyPart == BodyPart.L_HAND))
+				{
+					_type = ArmorType.SHIELD;
+				}
+				
+				_type1 = ItemTemplate.TYPE1_SHIELD_ARMOR;
+				_type2 = ItemTemplate.TYPE2_SHIELD_ARMOR;
+				break;
+			}
 		}
 	}
 	
 	/**
-	 * @return the type of the armor.
+	 * Retrieves the specific type of armor for this item.<br>
+	 * This method returns the {@code ArmorType} associated with the current instance.
+	 * @return the {@code ArmorType} of the item.
 	 */
 	@Override
 	public ArmorType getItemType()
@@ -88,7 +105,9 @@ public class Armor extends ItemTemplate
 	}
 	
 	/**
-	 * @return the ID of the item after applying the mask.
+	 * Retrieves the bitmask associated with this armor type.<br>
+	 * This value is used to identify specific categories of items.
+	 * @return the integer mask for the current {@code ArmorType}.
 	 */
 	@Override
 	public int getItemMask()
@@ -97,7 +116,9 @@ public class Armor extends ItemTemplate
 	}
 	
 	/**
-	 * @return {@code true} if the item is an armor, {@code false} otherwise
+	 * Checks if the item is an armor type.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the item is armor.
 	 */
 	@Override
 	public boolean isArmor()

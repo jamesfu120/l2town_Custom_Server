@@ -1110,6 +1110,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21858" type="EtcItem" name="Dimensional Support Pack - 90-day limited period">
 		<!-- Dimensional support pack. Gift box containing 2 high quality hunting helper exchange coupon, 3 feathers of blessing, 5 Kamaloka (Near Kamaloka, Hall of the Abyss, Labyrinth of the Abyss) entrance passes, and 3 Vitality Replenishing Beverages. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1118,6 +1119,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21859" type="EtcItem" name="Potion Support Pack - 90-day limited period">
 		<!-- Potion support pack. Gift box containing 20 highest power temporary healing potion, 50 greater healing potions, 5 fresh milks, and 5 energy of sprouts. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1126,6 +1128,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21860" type="EtcItem" name="Supplies Support Pack - 90-day limited period">
 		<!-- Supplies support pack. Gift box containing 200,000 mysterious soulshots and spirits according to grade. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1134,6 +1137,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21861" type="EtcItem" name="PC Vitality - 1 hour">
 		<!-- When used, for 1 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1143,6 +1147,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21862" type="EtcItem" name="PC Vitality Pack">
 		<!-- PC cafe energy pack. Gift box containing 3 PC cafe energies. When used, duration can receive a 1~4 hour PC Cafe Energy with a certain rate of chance. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1152,6 +1157,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21863" type="EtcItem" name="PC Blessing">
 		<!-- When used, for 20 minute(s), energy is replenished for party members, including the user, when Exp. is acquired through hunting. Re-use time is 60 minutes. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1161,6 +1167,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21864" type="EtcItem" name="PC Blessing Pack">
 		<!-- PC cafe blessing pack. Gift box containing 1 PC cafe blessing. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1170,6 +1177,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21865" type="EtcItem" name="PC Vitality - 2 hour">
 		<!-- When used, for 2 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1179,6 +1187,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21866" type="EtcItem" name="PC Vitality - 3 hour">
 		<!-- When used, for 3 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1188,6 +1197,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21867" type="EtcItem" name="PC Vitality - 4 hour">
 		<!-- When used, for 4 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1197,6 +1207,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21868" type="EtcItem" name="Joy of Halloween">
 		<!-- Gift provided for Halloween. When used, can obtain 20 Belldandy Summon Scrolls. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
@@ -1205,6 +1216,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21869" type="EtcItem" name="Hero's Gold Chest Pack">
 		<!-- Hero's Gold Chest Pack. A gift box that contains a Hero's Gold Chest. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1214,6 +1226,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21870" type="Armor" name="Agathion Seal Bracelet - Neolithica - 14-day limited period">
 		<!-- A bracelet that can summon a Neolithic Agathion. Requires room in inventory and weight limit to receive a New Year gift from a Neolithic Agathion. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
@@ -1225,6 +1238,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="time" val="20160" />
 		<skills>
 			<skill id="8314" level="1" /> <!-- Release Seal on Agathion - Neolithica -->
 			<skill id="6124" level="1" /> <!-- Agathion Cute Trick - Neolithica -->
@@ -1239,12 +1253,14 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21872" type="EtcItem" name="Fresh Herb">
 		<!-- Herb that Rudolph likes. When the seal on Rudolph is removed, Rudolph automatically eats for 10 minutes. -->
 		<set name="icon" val="icon.etc_herb_green_i00" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21873" type="EtcItem" name="Santa Claus's Treasure Box - Event">
 		<!-- Santa Claus's treasure box. When used, you can receive Santa Claus's gift. -->
@@ -1268,10 +1284,12 @@
 		<!-- You can use this item if you have gathered 30 tree branches to start a campfire. A campfire near a battlefield can help to raise HP, MP, and CP recovery rate. You can only make campfires when you are away from towns. You can only receive the recovery bonus while near the campfire. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
 		<set name="icon" val="BranchSys2.icon.g_campfire_flint" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21876" type="EtcItem" name="Pa'agrio's Christmas Package">
 		<!-- Dimensional item. Gift box containing 1 each of Pa'agrio's Warm Breeze - 4 hour pack, Nevit's Hourglass - 4 hour pack, party cake, and shiny party hat. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1281,6 +1299,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21877" type="EtcItem" name="Pa'agrio's Christmas Package - Event">
 		<!-- Dimensional item. Gift box containing 1 each of Pa'agrio's Warm Breeze - 4 hour pack, Nevit's Hourglass - 4 hour pack, party cake, and shiny party hat. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1291,6 +1310,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21878" type="EtcItem" name="Pa'agrio's Warm Breeze - 4 hour pack">
 		<!-- Dimensional item pack. Gift box containing 15 Pa'agrio's warm breezes. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1302,6 +1322,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="21880" min="15" max="15" chance="100" /> <!-- Pa'agrio's Warm Breeze - 4 hour -->
 		</capsuled_items>
@@ -1316,6 +1337,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17283" min="15" max="15" chance="100" /> <!-- Nevit's Hourglass - 4 hour -->
 		</capsuled_items>
@@ -1333,6 +1355,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1902">
 			<player levelRange="1;85" />
 		</conditions>
@@ -1367,18 +1390,21 @@
 		<set name="weight" val="10" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21883" type="EtcItem" name="(Not In Use)">
 		<!-- (Not In Use) -->
 		<set name="icon" val="icon.etc_pi_gift_box_i04" />
 		<set name="material" val="STEEL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21884" type="EtcItem" name="(Not In Use)">
 		<!-- (Not In Use) -->
 		<set name="icon" val="icon.etc_pi_gift_box_i04" />
 		<set name="material" val="STEEL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21885" type="EtcItem" name="Valentine's Day Rose Spirit Exchange Coupon Pack">
 		<!-- Dimensional item pack. Gift box containing 2 improved rose spirit exchange tickets. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1388,6 +1414,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21886" type="EtcItem" name="Valentine's Day Rose Spirit Set Pack">
 		<!-- Dimensional item. Gift box containing 1 Valentine's Day Rose Spirit Exchange Coupon and 1 Sweet Chocolate Box. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1397,6 +1424,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21887" type="EtcItem" name="Valentine's Day Rose Spirit Exchange Ticket">
 		<!-- Coupon that can be exchanged for a necklace (5 hour) that summons an Improved Rose Spirit. Can be exchanged through the Dimensional Merchant. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
@@ -1407,6 +1435,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21888" type="EtcItem" name="Sweet Chocolate Box">
 		<!-- Gift box containing 3 sweet chocolates and 50 rose essences. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
@@ -1415,6 +1444,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21889" type="EtcItem" name="Sweet Chocolate - 4 hour">
 		<!-- When used, you can feel the vitality recovery herb's effect for 4 hour(s). But there will be no effect when the "Birthday Joy" effect is applied. Re-use time is 60 minutes. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
@@ -1424,6 +1454,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21890" type="EtcItem" name="Valentine's Day Rose Spirit Exchange Coupon Pack - Event">
 		<!-- Dimensional item pack. Gift box containing 2 improved rose spirit exchange tickets. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1434,6 +1465,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21891" type="EtcItem" name="Valentine's Day Rose Spirit Set Pack - Event">
 		<!-- Dimensional item. Gift box containing 1 Valentine's Day Rose Spirit Exchange Coupon and 1 Sweet Chocolate Box. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1444,6 +1476,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21892" type="Armor" name="Pirate King Hat">
 		<!-- Pirate King Zaken's Hat. Would probably match well with Zaken's Cloak. Uses 2 hair accessory slots. -->

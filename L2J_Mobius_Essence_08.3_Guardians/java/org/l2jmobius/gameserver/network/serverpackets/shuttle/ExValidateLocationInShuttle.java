@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Validates the location of a {@code Player} inside a shuttle.<br>
+ * This packet ensures that the player's coordinates are correct and legitimate.
  * @author UnAfraid
  */
 public class ExValidateLocationInShuttle extends ServerPacket
@@ -33,6 +35,11 @@ public class ExValidateLocationInShuttle extends ServerPacket
 	private final int _heading;
 	private final Location _loc;
 	
+	/**
+	 * Validates the current location of a {@code Player} inside a shuttle.<br>
+	 * This method captures the ship ID, heading, and position for verification.
+	 * @param player The {@code Player} object to validate.
+	 */
 	public ExValidateLocationInShuttle(Player player)
 	{
 		_player = player;

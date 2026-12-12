@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an alliance creation attempt.<br>
+ * It contains information regarding whether the creation was successful or failed.
  * @author Norvox
  */
 public class ExAllianceCreateResult extends ServerPacket
 {
 	private final int _nResult;
 	
+	/**
+	 * Creates a new instance of {@code ExAllianceCreateResult}.<br>
+	 * This constructor initializes the result code for the alliance creation.
+	 * @param nResult The integer result code to be stored.
+	 */
 	public ExAllianceCreateResult(int nResult)
 	{
 		_nResult = nResult;

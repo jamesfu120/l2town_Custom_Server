@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.managers.ClanEntryManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeDraftListSearch;
 
 /**
+ * This packet is sent by the client to request a list of available pledges.<br>
+ * It allows players to search for and view pledge drafts in the game world.
  * @author Sdw
  */
 public class RequestPledgeDraftListSearch extends ClientPacket

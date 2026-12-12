@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends power information related to a {@code ClanMember} to the client.<br>
+ * It is used to update the UI with specific pledge statistics.
  * @author -Wooden-
  */
 public class PledgeReceivePowerInfo extends ServerPacket
 {
 	private final ClanMember _member;
 	
+	/**
+	 * Creates a new {@code PledgeReceivePowerInfo} packet.<br>
+	 * This constructor initializes the packet with specific clan member data.
+	 * @param member The {@code ClanMember} object to be included in the packet.
+	 */
 	public PledgeReceivePowerInfo(ClanMember member)
 	{
 		_member = member;
@@ -37,8 +44,9 @@ public class PledgeReceivePowerInfo extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_VIEW_PLEDGE_POWER.writeId(this, buffer);
-		buffer.writeInt(_member.getPowerGrade()); // power grade
+		final int powerGrade = _member.getPowerGrade();
+		buffer.writeInt(powerGrade); // power grade
 		buffer.writeString(_member.getName());
-		buffer.writeInt(_member.getClan().getRankPrivs(_member.getPowerGrade()).getMask()); // privileges
+		buffer.writeInt(_member.getClan().getRankPrivs(powerGrade).getMask()); // privileges
 	}
 }

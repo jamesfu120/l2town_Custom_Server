@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00115_TheOtherSideOfTruth.Q00115_TheOtherSideOfTruth;
 
+/**
+ * An Ice Merchant's Dream (648)
+ */
 public class Q00648_AnIceMerchantsDream extends Quest
 {
 	// NPCs
@@ -63,8 +66,7 @@ public class Q00648_AnIceMerchantsDream extends Quest
 	{
 		CHANCES.put(22080, new int[]{285000, 48000}); // Massive Maze Bandersnatch
 		CHANCES.put(22081, new int[]{443000, 0}); // Lost Watcher
-		CHANCES.put(22082, new int[]{510000, 0}); // Baby Panthera
-		CHANCES.put(22083, new int[]{510000, 0}); // Elder Lost Watcher
+		CHANCES.put(22082, new int[]{510000, 0}); // Elder Lost Watcher
 		CHANCES.put(22084, new int[]{477000, 49000}); // Panthera
 		CHANCES.put(22085, new int[]{420000, 43000}); // Lost Gargoyle
 		CHANCES.put(22086, new int[]{490000, 50000}); // Lost Gargoyle Youngling
@@ -103,11 +105,21 @@ public class Q00648_AnIceMerchantsDream extends Quest
 		{
 			case "32020-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 53))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "32020-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 53))
+				{
+					break;
+				}
+				
 				st.setState(State.STARTED);
 				st.setCond(2);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
@@ -121,7 +133,6 @@ public class Q00648_AnIceMerchantsDream extends Quest
 				{
 					if (event.startsWith("32020-17"))
 					{
-						
 						int[] reward = REWARDS.get(event.substring(8, 9));
 						if (getQuestItemsCount(player, reward[0]) >= reward[1])
 						{

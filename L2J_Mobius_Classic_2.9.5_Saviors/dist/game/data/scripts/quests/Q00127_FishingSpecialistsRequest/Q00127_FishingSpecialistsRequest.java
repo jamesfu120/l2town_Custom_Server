@@ -72,6 +72,11 @@ public class Q00127_FishingSpecialistsRequest extends Quest
 		{
 			case "30013-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, PIERRE_LETTER, 1);
 				htmltext = event;

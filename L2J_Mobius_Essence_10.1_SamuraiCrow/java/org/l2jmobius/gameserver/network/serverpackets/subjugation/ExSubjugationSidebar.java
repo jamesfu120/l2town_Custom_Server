@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the display of the extended subjugation sidebar for players.<br>
+ * It provides necessary data to update the user interface regarding subjugation status.
  * @author Berezkin Nikolay, Serenitty
  */
 public class ExSubjugationSidebar extends ServerPacket
@@ -35,6 +37,12 @@ public class ExSubjugationSidebar extends ServerPacket
 	private final Player _player;
 	private final PlayerPurgeHolder _purgeData;
 	
+	/**
+	 * Creates a new {@code ExSubjugationSidebar} packet.<br>
+	 * This constructor initializes the sidebar data for a specific player.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param purgeData The {@code PlayerPurgeHolder} containing the necessary purge information.
+	 */
 	public ExSubjugationSidebar(Player player, PlayerPurgeHolder purgeData)
 	{
 		_player = player;

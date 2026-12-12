@@ -23,7 +23,6 @@ package ai.others;
 import java.time.Duration;
 import java.util.function.Consumer;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -36,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 
 /**
+ * This class defines the AI behavior for the {@code Atingo} NPC.<br>
+ * It handles specific actions and logic triggered by script events.
  * @author Berezkin Nikolay
  */
 public class Atingo extends Script
@@ -66,6 +67,10 @@ public class Atingo extends Script
 	private static final Duration ATINGO_RESPAWN_DURATION = Duration.ofMinutes(10);
 	private static final double ATINGO_PET_SPAWN_RATE = 10;
 	
+	/**
+	 * Initializes the {@code Atingo} script.<br>
+	 * Registers the required spawn and kill IDs for this entity.
+	 */
 	public Atingo()
 	{
 		addSpawnId(ATINGO);
@@ -73,37 +78,70 @@ public class Atingo extends Script
 	}
 	
 	@Override
-	public void onSpawn(Npc npc)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		npc.addListener(new ConsumerEventListener(npc, EventType.ON_CREATURE_HP_CHANGE, (Consumer<OnCreatureHpChange>) this::onHpChange, this));
-	}
-	
-	@Override
-	protected void onLoad()
-	{
-		ThreadPool.schedule(() ->
+		if (event.equals("SPAWN_ATINGO") || event.startsWith("RESPAWN_ATINGO_"))
 		{
 			if (World.getVisibleObjects().stream().noneMatch(it -> it.getId() == ATINGO))
 			{
 				addSpawn(ATINGO, getRandomEntry(SPAWNS));
 			}
-		}, ATINGO_RESPAWN_DURATION.toMillis());
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It registers a listener to handle health change events for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		npc.addListener(new ConsumerEventListener(npc, EventType.ON_CREATURE_HP_CHANGE, (Consumer<OnCreatureHpChange>) this::onHpChange, this));
+	}
+	
+	/**
+	 * Initializes the script logic when the server starts.<br>
+	 * This method schedules a task to spawn an {@code Atingo} NPC if none are visible.<br>
+	 * It also calls the superclass {@code onLoad} method.
+	 */
+	@Override
+	protected void onLoad()
+	{
+		startScriptTimer("SPAWN_ATINGO", ATINGO_RESPAWN_DURATION.toMillis());
 		
 		super.onLoad();
 	}
 	
+	/**
+	 * This method handles changes to a creature's health.<br>
+	 * It checks if an NPC is in combat and has no assigned pet.<br>
+	 * If conditions are met, it spawns a new pet for the NPC.<br>
+	 * The spawned pet becomes invincible and receives a visual effect.
+	 * @param hpChangeEvent The event containing details about the health change.
+	 */
 	private void onHpChange(OnCreatureHpChange hpChangeEvent)
 	{
 		final Npc creature = hpChangeEvent.getCreature().asNpc();
 		if ((creature.getScriptValue() == 0) && !creature.isDead() && creature.isInCombat())
 		{
-			final Npc pet = addSpawn(getRandom(100) <= ATINGO_PET_SPAWN_RATE ? getRandomEntry(PETS) : SIN_EATER, GeoEngine.getInstance().getValidLocation(creature.getX(), creature.getY(), creature.getZ(), creature.getX() + 50, creature.getY() + 50, creature.getZ(), null));
+			final int x = creature.getX();
+			final int y = creature.getY();
+			final int z = creature.getZ();
+			final Npc pet = addSpawn(getRandom(100) <= ATINGO_PET_SPAWN_RATE ? getRandomEntry(PETS) : SIN_EATER, GeoEngine.getInstance().getValidLocation(x, y, z, x + 50, y + 50, z, null));
 			creature.setScriptValue(pet.getObjectId());
 			pet.setInvul(true);
 			pet.getEffectList().startAbnormalVisualEffect(AbnormalVisualEffect.H_ULTIMATE_DEFENCE_B_AVE);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles logic for removing invulnerability from pets and scheduling respawns.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon A boolean indicating if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -118,15 +156,14 @@ public class Atingo extends Script
 			}
 		}
 		
-		ThreadPool.schedule(() ->
-		{
-			if (World.getVisibleObjects().stream().noneMatch(it -> it.getId() == ATINGO))
-			{
-				addSpawn(ATINGO, getRandomEntry(SPAWNS));
-			}
-		}, ATINGO_RESPAWN_DURATION.toMillis());
+		startScriptTimer("RESPAWN_ATINGO_" + npc.getObjectId(), ATINGO_RESPAWN_DURATION.toMillis());
 	}
 	
+	/**
+	 * This is the entry point for the {@code Atingo} class.<br>
+	 * It initializes a new instance of {@code Atingo}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new Atingo();

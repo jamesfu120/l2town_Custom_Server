@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.util.ArrayUtil;
@@ -73,7 +73,7 @@ public class Q10529_IvoryTowersResearchFloatingSeaJournal extends Quest
 	private static final int REQUIRED_DROP_COUNT_1 = 100;
 	private static final int REQUIRED_DROP_COUNT_2 = 1;
 	private static final int KILLING_NPCSTRING_ID = NpcStringId.LV_106_IVORY_TOWER_S_RESEARCH_SEA_OF_SPORES_JOURNAL_IN_PROGRESS.getId();
-	private static final QuestType QUEST_TYPE = QuestType.ONE_TIME; // REPEATABLE, ONE_TIME, DAILY
+	private static final QuestFinishType QUEST_TYPE = QuestFinishType.ONE_TIME; // REPEATABLE, ONE_TIME, DAILY
 	private static final boolean PARTY_QUEST = false;
 	private static final int KILLING_COND_1 = 1;
 	private static final int FINISH_COND_1 = 2;

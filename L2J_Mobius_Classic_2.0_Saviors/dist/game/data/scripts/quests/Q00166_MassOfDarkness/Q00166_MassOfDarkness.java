@@ -67,7 +67,7 @@ public class Q00166_MassOfDarkness extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30130-03.htm"))
+		if ((qs != null) && event.equals("30130-03.htm") && qs.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			giveItems(player, UNDRIAS_LETTER, 1);

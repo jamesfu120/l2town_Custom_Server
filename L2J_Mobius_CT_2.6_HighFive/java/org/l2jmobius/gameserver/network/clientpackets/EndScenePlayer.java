@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.MovieHolder;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
+ * Handles the packet received when a player finishes watching a scene.<br>
+ * It updates the {@code MovieHolder} to reflect that the cinematic has ended.
  * @author JIV
  */
 public class EndScenePlayer extends ClientPacket

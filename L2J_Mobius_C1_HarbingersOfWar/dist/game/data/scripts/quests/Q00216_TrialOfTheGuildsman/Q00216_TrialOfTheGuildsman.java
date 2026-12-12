@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Trial Of The Guildsman (216)
+ */
 public class Q00216_TrialOfTheGuildsman extends Quest
 {
 	// NPCs
@@ -81,7 +84,6 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_GUILDSMAN = 3119;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00216_TrialOfTheGuildsman()
 	{
@@ -106,18 +108,17 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 		{
 			case "30103-06.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 35))
+				{
+					break;
+				}
+				
 				if (getQuestItemsCount(player, 57) >= 2000)
 				{
 					st.startQuest();
 					takeItems(player, 57, 2000);
 					giveItems(player, VALKON_RECOMMENDATION, 1);
 					
-					if (!player.getVariables().getBoolean("secondClassChange35", false))
-					{
-						htmltext = "30103-06d.htm";
-						giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_35.get(player.getPlayerClass().getId()));
-						player.getVariables().set("secondClassChange35", true);
-					}
 				}
 				else
 				{
@@ -128,6 +129,11 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 			case "30103-06c.htm":
 			case "30103-07c.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				if (st.getCond() < 3)
 				{
 					st.setCond(3, true);
@@ -137,33 +143,53 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 			case "30103-09a.htm":
 			case "30103-09b.htm":
 			{
-				takeItems(player, ALTRAN_INSTRUCTIONS, 1);
+				if (!st.isCond(6) || (getQuestItemsCount(player, JOURNEYMAN_RING) < 7) || !hasQuestItems(player, ALTRAN_INSTRUCTIONS))
+				{
+					break;
+				}
+				
+				takeItems(player, ALTRAN_INSTRUCTIONS, -1);
 				takeItems(player, JOURNEYMAN_RING, -1);
 				giveItems(player, MARK_OF_GUILDSMAN, 1);
-				addExpAndSp(player, 80993, 12250);
+				addExpAndSp(player, 32000, 3900);
 				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 				st.exitQuest(false, true);
 				break;
 			}
 			case "30210-04.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, ALTRAN_RECOMMENDATION_1))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, ALTRAN_RECOMMENDATION_1, 1);
+				takeItems(player, ALTRAN_RECOMMENDATION_1, -1);
 				giveItems(player, NORMAN_INSTRUCTIONS, 1);
 				giveItems(player, NORMAN_RECEIPT, 1);
 				break;
 			}
 			case "30210-10.htm":
 			{
+				if (!st.isCond(5) || hasQuestItems(player, NORMAN_LIST))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, NORMAN_LIST, 1);
 				break;
 			}
 			case "30283-03.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, MANDRAGORA_BERRY, VALKON_RECOMMENDATION))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, MANDRAGORA_BERRY, 1);
-				takeItems(player, VALKON_RECOMMENDATION, 1);
+				takeItems(player, MANDRAGORA_BERRY, -1);
+				takeItems(player, VALKON_RECOMMENDATION, -1);
 				giveItems(player, ALTRAN_INSTRUCTIONS, 1);
 				giveItems(player, ALTRAN_RECOMMENDATION_1, 1);
 				giveItems(player, ALTRAN_RECOMMENDATION_2, 1);
@@ -172,8 +198,13 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 			}
 			case "30298-04.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, ALTRAN_RECOMMENDATION_2))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, ALTRAN_RECOMMENDATION_2, 1);
+				takeItems(player, ALTRAN_RECOMMENDATION_2, -1);
 				giveItems(player, PINTER_INSTRUCTIONS, 1);
 				
 				// Artisan receives a recipe to craft Amber Beads, while spoiler case is handled in onKill section.
@@ -186,8 +217,13 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 			}
 			case "30688-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, NORMAN_RECEIPT))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, NORMAN_RECEIPT, 1);
+				takeItems(player, NORMAN_RECEIPT, -1);
 				giveItems(player, DUNING_INSTRUCTIONS, 1);
 				break;
 			}
@@ -241,7 +277,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 						}
 						else if (cond == 6)
 						{
-							htmltext = (getQuestItemsCount(player, JOURNEYMAN_RING) == 7) ? "30103-09.htm" : "30103-08.htm";
+							htmltext = (getQuestItemsCount(player, JOURNEYMAN_RING) >= 7) ? "30103-09.htm" : "30103-08.htm";
 						}
 						break;
 					}
@@ -281,7 +317,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 							{
 								htmltext = "30210-06.htm";
 							}
-							else if (getQuestItemsCount(player, DUNING_KEY) == 30)
+							else if (getQuestItemsCount(player, DUNING_KEY) >= 30)
 							{
 								htmltext = "30210-07.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
@@ -289,18 +325,18 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 							}
 							else if (hasQuestItems(player, NORMAN_LIST))
 							{
-								if ((getQuestItemsCount(player, GRAY_BONE_POWDER) == 70) && (getQuestItemsCount(player, GRANITE_WHETSTONE) == 70) && (getQuestItemsCount(player, RED_PIGMENT) == 70) && (getQuestItemsCount(player, BRAIDED_YARN) == 70))
+								if ((getQuestItemsCount(player, GRAY_BONE_POWDER) >= 70) && (getQuestItemsCount(player, GRANITE_WHETSTONE) >= 70) && (getQuestItemsCount(player, RED_PIGMENT) >= 70) && (getQuestItemsCount(player, BRAIDED_YARN) >= 70))
 								{
 									htmltext = "30210-12.htm";
-									takeItems(player, NORMAN_INSTRUCTIONS, 1);
-									takeItems(player, NORMAN_LIST, 1);
+									takeItems(player, NORMAN_INSTRUCTIONS, -1);
+									takeItems(player, NORMAN_LIST, -1);
 									takeItems(player, BRAIDED_YARN, -1);
 									takeItems(player, GRANITE_WHETSTONE, -1);
 									takeItems(player, GRAY_BONE_POWDER, -1);
 									takeItems(player, RED_PIGMENT, -1);
 									giveItems(player, JOURNEYMAN_GEM, 7);
 									
-									if (getQuestItemsCount(player, JOURNEYMAN_DECO_BEADS) == 7)
+									if (getQuestItemsCount(player, JOURNEYMAN_DECO_BEADS) >= 7)
 									{
 										st.setCond(6, true);
 									}
@@ -335,7 +371,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 								{
 									htmltext = "30688-04.htm";
 									playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-									takeItems(player, DUNING_INSTRUCTIONS, 1);
+									takeItems(player, DUNING_INSTRUCTIONS, -1);
 								}
 							}
 							else
@@ -363,10 +399,10 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 								{
 									htmltext = "30298-07.htm";
 									takeItems(player, AMBER_BEAD, -1);
-									takeItems(player, PINTER_INSTRUCTIONS, 1);
+									takeItems(player, PINTER_INSTRUCTIONS, -1);
 									giveItems(player, JOURNEYMAN_DECO_BEADS, 7);
 									
-									if (getQuestItemsCount(player, JOURNEYMAN_GEM) == 7)
+									if (getQuestItemsCount(player, JOURNEYMAN_GEM) >= 7)
 									{
 										st.setCond(6, true);
 									}

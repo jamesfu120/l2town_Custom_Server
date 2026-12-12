@@ -61,6 +61,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
+import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.Armor;
 import org.l2jmobius.gameserver.entity.item.EtcItem;
@@ -79,6 +80,7 @@ import org.l2jmobius.gameserver.entity.item.holders.DropProtection;
 import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
 import org.l2jmobius.gameserver.entity.item.type.ItemType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.IdManager;
@@ -93,9 +95,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerIt
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerItemPickup;
 import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemBypassEvent;
 import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemTalk;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.mechanics.options.EnchantOptions;
 import org.l2jmobius.gameserver.mechanics.options.Options;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillConditionScope;
@@ -114,8 +116,8 @@ import org.l2jmobius.gameserver.taskmanagers.ItemManaTaskManager;
 import org.l2jmobius.gameserver.util.GMAudit;
 
 /**
- * This class manages items.
- * @version $Revision: 1.4.2.1.2.11 $ $Date: 2005/03/31 16:07:50 $
+ * This class represents an individual instance of an item within the game world.<br>
+ * It manages all properties, behaviors, and state changes for items held by players or dropped on the ground.
  */
 public class Item extends WorldObject
 {
@@ -157,7 +159,7 @@ public class Item extends WorldObject
 	private boolean _wear;
 	
 	/** Augmented Item */
-	private VariationInstance _augmentation = null;
+	private AugmentationInstance _augmentation = null;
 	
 	/** Shadow item */
 	private int _mana = -1;
@@ -199,9 +201,11 @@ public class Item extends WorldObject
 	private final EnsoulOption[] _ensoulSpecialOptions = new EnsoulOption[1];
 	
 	/**
-	 * Constructor of the Item from the objectId and the itemId.
-	 * @param objectId : int designating the ID of the object in the world
-	 * @param itemId : int designating the ID of the item
+	 * Creates a new {@code Item} instance using specific IDs.<br>
+	 * This constructor initializes the item properties from the template data.<br>
+	 * It validates that the provided {@code itemId} is valid.
+	 * @param objectId The unique identifier for the object in the world.
+	 * @param itemId The unique identifier for the item type.
 	 */
 	public Item(int objectId, int itemId)
 	{
@@ -220,15 +224,18 @@ public class Item extends WorldObject
 		_type2 = 0;
 		_dropTime = 0;
 		_mana = _itemTemplate.getDuration();
-		_time = _itemTemplate.getTime() == -1 ? -1 : System.currentTimeMillis() + (_itemTemplate.getTime() * 60 * 1000);
+		final long time = _itemTemplate.getTime();
+		_time = time == -1 ? -1 : System.currentTimeMillis() + (time * 60 * 1000);
 		scheduleLifeTimeTask();
 		scheduleVisualLifeTime();
 	}
 	
 	/**
-	 * Constructor of the Item from the objetId and the description of the item given by the Item.
-	 * @param objectId : int designating the ID of the object in the world
-	 * @param itemTemplate : Item containing informations of the item
+	 * Creates a new instance of an {@code Item}.<br>
+	 * This constructor initializes the item using a specific template.<br>
+	 * It sets the name, location, and lifetime based on the provided data.
+	 * @param objectId The unique identifier for this specific object.
+	 * @param itemTemplate The {@code ItemTemplate} containing the base properties of the item.
 	 */
 	public Item(int objectId, ItemTemplate itemTemplate)
 	{
@@ -244,14 +251,18 @@ public class Item extends WorldObject
 		super.setName(_itemTemplate.getName());
 		_loc = ItemLocation.VOID;
 		_mana = _itemTemplate.getDuration();
-		_time = _itemTemplate.getTime() == -1 ? -1 : System.currentTimeMillis() + (_itemTemplate.getTime() * 60 * 1000);
+		final long time = _itemTemplate.getTime();
+		_time = time == -1 ? -1 : System.currentTimeMillis() + (time * 60 * 1000);
 		scheduleLifeTimeTask();
 		scheduleVisualLifeTime();
 	}
 	
 	/**
-	 * @param rs
-	 * @throws SQLException
+	 * Creates a new {@code Item} instance from a database result set.<br>
+	 * This constructor populates all fields including count, owner ID, and location data.<br>
+	 * It also initializes life time tasks and restores attributes if the item is equipable.
+	 * @param rs The {@code ResultSet} containing the item data.
+	 * @throws SQLException If a database access error occurs.
 	 */
 	public Item(ResultSet rs) throws SQLException
 	{
@@ -279,9 +290,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Constructor overload.<br>
-	 * Sets the next free object ID in the ID factory.
-	 * @param itemId the item template ID
+	 * Creates a new {@code Item} instance using the next available unique ID.<br>
+	 * This constructor automatically generates an {@code objectId}.
+	 * @param itemId The unique identifier for the item type.
 	 */
 	public Item(int itemId)
 	{
@@ -289,16 +300,11 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Remove a Item from the world and send server->client GetItem packets.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <li>Send a Server->Client Packet GetItem to player that pick up and its _knowPlayers member</li>
-	 * <li>Remove the WorldObject from the world</li><br>
-	 * <font color=#FF0000><b><u>Caution</u>: This method DOESN'T REMOVE the object from _allObjects of World </b></font><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b><br>
-	 * <li>Do Pickup Item : Player and Pet</li><br>
-	 * @param creature Character that pick up the item
+	 * Allows a {@code Creature} to pick up this item.<br>
+	 * This method handles the removal of the item from the world.<br>
+	 * It also clears any active multisell states for players.<br>
+	 * Finally, it notifies relevant scripts and systems.
+	 * @param creature The {@code Creature} picking up the item.
 	 */
 	public void pickupMe(Creature creature)
 	{
@@ -336,18 +342,24 @@ public class Item extends WorldObject
 		setWorldRegion(null);
 		
 		// Notify to scripts
-		if (creature.isPlayer() && EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_PICKUP, getTemplate()))
+		final ItemTemplate template = getTemplate();
+		if (creature.isPlayer())
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemPickup(creature.asPlayer(), this), getTemplate());
+			final Player player = creature.asPlayer();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_PICKUP, template))
+			{
+				EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemPickup(player, this), template);
+			}
 		}
 	}
 	
 	/**
-	 * Sets the ownerID of the item
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param ownerId : int designating the ID of the owner
-	 * @param creator : Player Player requesting the item creation
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
+	 * Sets the owner identifier for this item.<br>
+	 * This method also handles logging and GM audit actions based on the configuration.
+	 * @param process The type of process being performed.
+	 * @param ownerId The new unique identifier for the owner.
+	 * @param creator The player who initiated the action.
+	 * @param reference An object or string used as a reference for logging purposes.
 	 */
 	public void setOwnerId(ItemProcessType process, int ownerId, Player creator, Object reference)
 	{
@@ -355,13 +367,14 @@ public class Item extends WorldObject
 		
 		if ((GeneralConfig.LOG_ITEMS && ((!GeneralConfig.LOG_ITEMS_SMALL_LOG) && (!GeneralConfig.LOG_ITEMS_IDS_ONLY))) || (GeneralConfig.LOG_ITEMS_SMALL_LOG && (_itemTemplate.isEquipable() || (_itemTemplate.getId() == ADENA_ID))) || (GeneralConfig.LOG_ITEMS_IDS_ONLY && GeneralConfig.LOG_ITEMS_IDS_LIST.contains(_itemTemplate.getId())))
 		{
+			final String itemTemplateName = _itemTemplate.getName();
 			if (_enchantLevel > 0)
 			{
-				LOG_ITEMS.info(StringUtil.concat("SETOWNER:", String.valueOf(process), ", item ", String.valueOf(getObjectId()), ":+", String.valueOf(_enchantLevel), " ", _itemTemplate.getName(), "(", String.valueOf(_count), "), ", String.valueOf(creator), ", ", String.valueOf(reference)));
+				LOG_ITEMS.info(StringUtil.concat("SETOWNER:", String.valueOf(process), ", item ", String.valueOf(getObjectId()), ":+", String.valueOf(_enchantLevel), " ", itemTemplateName, "(", String.valueOf(_count), "), ", String.valueOf(creator), ", ", String.valueOf(reference)));
 			}
 			else
 			{
-				LOG_ITEMS.info(StringUtil.concat("SETOWNER:", String.valueOf(process), ", item ", String.valueOf(getObjectId()), ":", _itemTemplate.getName(), "(", String.valueOf(_count), "), ", String.valueOf(creator), ", ", String.valueOf(reference)));
+				LOG_ITEMS.info(StringUtil.concat("SETOWNER:", String.valueOf(process), ", item ", String.valueOf(getObjectId()), ":", itemTemplateName, "(", String.valueOf(_count), "), ", String.valueOf(creator), ", ", String.valueOf(reference)));
 			}
 		}
 		
@@ -371,20 +384,24 @@ public class Item extends WorldObject
 			String referenceName = "no-reference";
 			if (reference instanceof WorldObject)
 			{
-				referenceName = ((WorldObject) reference).getName() != null ? ((WorldObject) reference).getName() : "no-name";
+				final WorldObject worldObj = (WorldObject) reference;
+				referenceName = (worldObj.getName() != null ? worldObj.getName() : "no-name");
 			}
 			else if (reference instanceof String)
 			{
 				referenceName = (String) reference;
 			}
 			
-			GMAudit.logAction(creator.toString(), StringUtil.concat(String.valueOf(process), "(id: ", String.valueOf(_itemId), " name: ", getName(), ")"), targetName, StringUtil.concat("Object referencing this action is: ", referenceName));
+			final String name = getName();
+			GMAudit.logAction(creator.toString(), StringUtil.concat(String.valueOf(process), "(id: ", String.valueOf(_itemId), " name: ", name, ")"), targetName, StringUtil.concat("Object referencing this action is: ", referenceName));
 		}
 	}
 	
 	/**
-	 * Sets the ownerID of the item
-	 * @param ownerId : int designating the ID of the owner
+	 * Sets the unique identifier for the current owner of this item.<br>
+	 * This method updates the {@code _ownerId} and handles skill transfers.<br>
+	 * It clears skills from the previous owner and assigns them to the new one.
+	 * @param ownerId The new unique identifier for the item owner.
 	 */
 	public void setOwnerId(int ownerId)
 	{
@@ -406,8 +423,8 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns the ownerID of the item
-	 * @return int : ownerID of the item
+	 * Retrieves the unique identifier of the owner for this item.
+	 * @return The {@code int} value representing the owner ID.
 	 */
 	public int getOwnerId()
 	{
@@ -415,8 +432,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Sets the location of the item
-	 * @param loc : ItemLocation (enumeration)
+	 * Updates the location of this item.<br>
+	 * This method sets the {@code ItemLocation} for the current instance.
+	 * @param loc The new {@code ItemLocation} to assign.
 	 */
 	public void setItemLocation(ItemLocation loc)
 	{
@@ -424,9 +442,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Sets the location of the item
-	 * @param loc : ItemLocation (enumeration)
-	 * @param locData : int designating the slot where the item is stored or the village for freights
+	 * Updates the location of this item.<br>
+	 * This method sets both the {@code ItemLocation} and the associated {@code locData}.
+	 * @param loc The new {@code ItemLocation} for the item.
+	 * @param locData The data value associated with the new location.
 	 */
 	public void setItemLocation(ItemLocation loc, int locData)
 	{
@@ -434,11 +453,12 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Sets the location of the item.<br>
-	 * <u><i>Remark :</i></u> If loc and loc_data different from database, say datas not up-to-date
-	 * @param loc : ItemLocation (enumeration)
-	 * @param locData : int designating the slot where the item is stored or the village for freights
-	 * @param checkSkills : boolean used to remove or give skills to owner.
+	 * Updates the current location and data for this item.<br>
+	 * This method handles moving the item between different containers or slots.<br>
+	 * If {@code checkSkills} is {@code true}, it manages the transfer of skills between owners.
+	 * @param loc The new {@code ItemLocation} to assign to the item.
+	 * @param locData The data associated with the new location slot.
+	 * @param checkSkills Whether to perform skill transfers during the move.
 	 */
 	public void setItemLocation(ItemLocation loc, int locData, boolean checkSkills)
 	{
@@ -465,14 +485,20 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Retrieves the current location of this item.
+	 * @return the {@code ItemLocation} of the item.
+	 */
 	public ItemLocation getItemLocation()
 	{
 		return _loc;
 	}
 	
 	/**
-	 * Sets the quantity of the item.
-	 * @param count the new count to set
+	 * Updates the quantity of this item.<br>
+	 * If the provided {@code count} is less than {@code -1}, it defaults to {@code 0}.<br>
+	 * This method resets the {@code _storedInDb} flag to {@code false}.
+	 * @param count The new amount for the item.
 	 */
 	public void setCount(long count)
 	{
@@ -486,7 +512,8 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return Returns the count.
+	 * Retrieves the current quantity of this item.
+	 * @return The number of items in the stack as a {@code long}.
 	 */
 	public long getCount()
 	{
@@ -494,12 +521,13 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Sets the quantity of the item.<br>
-	 * <u><i>Remark :</i></u> If loc and loc_data different from database, say datas not up-to-date
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int
-	 * @param creator : Player Player requesting the item creation
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
+	 * Updates the current count of this item.<br>
+	 * This method handles overflow limits and ensures the count does not drop below {@code 0}.<br>
+	 * It also logs the change if specific configuration settings are enabled.
+	 * @param process The type of process that triggered the change.
+	 * @param count The amount to add or subtract from the current count.
+	 * @param creator The player who performed the action.
+	 * @param reference An object providing additional context for the transaction.
 	 */
 	public void changeCount(ItemProcessType process, long count, Player creator, Object reference)
 	{
@@ -530,13 +558,14 @@ public class Item extends WorldObject
 		{
 			if ((GeneralConfig.LOG_ITEMS && ((!GeneralConfig.LOG_ITEMS_SMALL_LOG) && (!GeneralConfig.LOG_ITEMS_IDS_ONLY))) || (GeneralConfig.LOG_ITEMS_SMALL_LOG && (_itemTemplate.isEquipable() || (_itemTemplate.getId() == ADENA_ID))) || (GeneralConfig.LOG_ITEMS_IDS_ONLY && GeneralConfig.LOG_ITEMS_IDS_LIST.contains(_itemTemplate.getId())))
 			{
+				final String itemTemplateName = _itemTemplate.getName();
 				if (_enchantLevel > 0)
 				{
-					LOG_ITEMS.info(StringUtil.concat("CHANGE:", String.valueOf(process), ", item ", String.valueOf(getObjectId()), ":+", String.valueOf(_enchantLevel), " ", _itemTemplate.getName(), "(", String.valueOf(_count), "), PrevCount(", String.valueOf(old), "), ", String.valueOf(creator), ", ", String.valueOf(reference)));
+					LOG_ITEMS.info(StringUtil.concat("CHANGE:", String.valueOf(process), ", item ", String.valueOf(getObjectId()), ":+", String.valueOf(_enchantLevel), " ", itemTemplateName, "(", String.valueOf(_count), "), PrevCount(", String.valueOf(old), "), ", String.valueOf(creator), ", ", String.valueOf(reference)));
 				}
 				else
 				{
-					LOG_ITEMS.info(StringUtil.concat("CHANGE:", String.valueOf(process), ", item ", String.valueOf(getObjectId()), ":", _itemTemplate.getName(), "(", String.valueOf(_count), "), PrevCount(", String.valueOf(old), "), ", String.valueOf(creator), ", ", String.valueOf(reference)));
+					LOG_ITEMS.info(StringUtil.concat("CHANGE:", String.valueOf(process), ", item ", String.valueOf(getObjectId()), ":", itemTemplateName, "(", String.valueOf(_count), "), PrevCount(", String.valueOf(old), "), ", String.valueOf(creator), ", ", String.valueOf(reference)));
 				}
 			}
 			
@@ -553,14 +582,17 @@ public class Item extends WorldObject
 					referenceName = (String) reference;
 				}
 				
-				GMAudit.logAction(creator.toString(), StringUtil.concat(String.valueOf(process), "(id: ", String.valueOf(_itemId), " objId: ", String.valueOf(getObjectId()), " name: ", getName(), " count: ", String.valueOf(count), ")"), targetName, StringUtil.concat("Object referencing this action is: ", referenceName));
+				final String name = getName();
+				GMAudit.logAction(creator.toString(), StringUtil.concat(String.valueOf(process), "(id: ", String.valueOf(_itemId), " objId: ", String.valueOf(getObjectId()), " name: ", name, " count: ", String.valueOf(count), ")"), targetName, StringUtil.concat("Object referencing this action is: ", referenceName));
 			}
 		}
 	}
 	
 	/**
-	 * Return true if item can be enchanted
-	 * @return boolean
+	 * Checks if the item can be enchanted.<br>
+	 * This depends on the item template and its current location.<br>
+	 * The item must be in an {@code Inventory} or {@code Paperdoll} to return {@code true}.
+	 * @return {@code true} if the item is enchantable, {@code false} otherwise.
 	 */
 	public boolean isEnchantable()
 	{
@@ -573,8 +605,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns if item is equipable
-	 * @return boolean
+	 * Checks if the item can be equipped by a character.<br>
+	 * This method returns {@code true} if the item is linked to a specific body part.<br>
+	 * It returns {@code false} if the item has no associated body part.
+	 * @return {@code true} if the item is equipable, otherwise {@code false}.
 	 */
 	public boolean isEquipable()
 	{
@@ -582,8 +616,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns if item is equipped
-	 * @return boolean
+	 * Checks if the item is currently equipped by a character.<br>
+	 * It returns {@code true} if the location is either {@code PAPERDOLL} or {@code PET_EQUIP}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the item is equipped, {@code false} otherwise.
 	 */
 	public boolean isEquipped()
 	{
@@ -591,8 +627,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns the slot where the item is stored
-	 * @return int
+	 * Retrieves the specific slot data for this item's location.<br>
+	 * This value is used to identify where an item is placed within a container.
+	 * @return The integer value of the location slot.
 	 */
 	public int getLocationSlot()
 	{
@@ -600,46 +637,79 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns the characteristics of the item.
-	 * @return ItemTemplate
+	 * Retrieves the base template for this item.<br>
+	 * This provides access to the static data of the {@code ItemTemplate}.
+	 * @return the {@code ItemTemplate} associated with this instance.
 	 */
 	public ItemTemplate getTemplate()
 	{
 		return _itemTemplate;
 	}
 	
+	/**
+	 * Retrieves the first custom type value for this item.<br>
+	 * This value is used to categorize items with unique properties.
+	 * @return The integer value of {@code customType1}.
+	 */
 	public int getCustomType1()
 	{
 		return _type1;
 	}
 	
+	/**
+	 * Retrieves the second custom type value for this item.<br>
+	 * This value is used to store additional metadata not covered by standard fields.
+	 * @return The integer value of {@code _type2}.
+	 */
 	public int getCustomType2()
 	{
 		return _type2;
 	}
 	
+	/**
+	 * Updates the first custom type value for this item.<br>
+	 * This method sets the {@code _type1} field to a new integer value.
+	 * @param newtype The new value to assign to the first custom type.
+	 */
 	public void setCustomType1(int newtype)
 	{
 		_type1 = newtype;
 	}
 	
+	/**
+	 * Updates the custom type 2 value for this item.<br>
+	 * This method sets the internal {@code _type2} field to a new integer value.
+	 * @param newtype The new value to assign to custom type 2.
+	 */
 	public void setCustomType2(int newtype)
 	{
 		_type2 = newtype;
 	}
 	
+	/**
+	 * Sets the drop time for this item.<br>
+	 * This value determines when the item will be dropped.
+	 * @param time The new drop time to set.
+	 */
 	public void setDropTime(long time)
 	{
 		_dropTime = time;
 	}
 	
+	/**
+	 * Retrieves the time when this item was dropped.<br>
+	 * This value is returned as a {@code long}.
+	 * @return The drop time of the item.
+	 */
 	public long getDropTime()
 	{
 		return _dropTime;
 	}
 	
 	/**
-	 * @return the type of item.
+	 * Retrieves the type of the item.<br>
+	 * This value is obtained from the associated {@code ItemTemplate}.
+	 * @return the {@code ItemType} of this item.
 	 */
 	public ItemType getItemType()
 	{
@@ -647,8 +717,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Gets the item ID.
-	 * @return the item ID
+	 * Retrieves the unique identifier for this item.<br>
+	 * This value corresponds to the {@code itemId} defined in the data files.
+	 * @return The {@code int} ID of the item.
 	 */
 	@Override
 	public int getId()
@@ -657,7 +728,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the display Id of the item.
+	 * Retrieves the display ID of the item template.<br>
+	 * This value is used to identify how the item appears in the game UI.
+	 * @return the {@code int} display ID from the {@code ItemTemplate}.
 	 */
 	public int getDisplayId()
 	{
@@ -665,7 +738,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return {@code true} if item is an EtcItem, {@code false} otherwise.
+	 * Checks if the item belongs to the {@code EtcItem} category.<br>
+	 * This method verifies the type of the underlying {@code ItemTemplate}.
+	 * @return {@code true} if the item is an {@code EtcItem}, otherwise {@code false}.
 	 */
 	public boolean isEtcItem()
 	{
@@ -673,7 +748,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return {@code true} if item is a Weapon/Shield, {@code false} otherwise.
+	 * Checks if the item is a weapon.<br>
+	 * This method returns {@code true} if the template is an instance of {@code Weapon}.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if this item is a weapon, {@code false} otherwise.
 	 */
 	public boolean isWeapon()
 	{
@@ -681,7 +759,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return {@code true} if item is an Armor, {@code false} otherwise.
+	 * Checks if the item is an armor type.<br>
+	 * This method verifies if the {@code ItemTemplate} belongs to the {@code Armor} class.
+	 * @return {@code true} if the item is armor, {@code false} otherwise.
 	 */
 	public boolean isArmor()
 	{
@@ -689,7 +769,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the characteristics of the EtcItem, {@code false} otherwise.
+	 * Retrieves the {@code EtcItem} data from the item template.<br>
+	 * This method checks if the current template is an instance of {@code EtcItem}.<br>
+	 * It returns {@code null} if the template does not match this type.
+	 * @return the {@code EtcItem} object or {@code null} if it does not exist.
 	 */
 	public EtcItem getEtcItem()
 	{
@@ -702,7 +785,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the characteristics of the Weapon.
+	 * Retrieves the {@code Weapon} data from the item template.<br>
+	 * This method checks if the current template is an instance of {@code Weapon}.<br>
+	 * It returns {@code null} if the item is not a weapon.
+	 * @return the {@code Weapon} object or {@code null} if it does not exist.
 	 */
 	public Weapon getWeaponItem()
 	{
@@ -715,7 +801,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the characteristics of the Armor.
+	 * Retrieves the {@code Armor} template from this item.<br>
+	 * This method checks if the underlying template is an instance of {@code Armor}.<br>
+	 * It returns {@code null} if the item is not armor.
+	 * @return the {@code Armor} template, or {@code null} if it does not exist.
 	 */
 	public Armor getArmorItem()
 	{
@@ -728,7 +817,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the quantity of crystals for crystallization.
+	 * Retrieves the number of crystals required for an enchantment.<br>
+	 * This value is determined by the current {@code _enchantLevel}.
+	 * @return The total crystal count as an {@code int}.
 	 */
 	public int getCrystalCount()
 	{
@@ -736,7 +827,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the reference price of the item.
+	 * Retrieves the base reference price for this item.<br>
+	 * This value is obtained from the associated {@code ItemTemplate}.
+	 * @return The reference price as a {@code long}.
 	 */
 	public long getReferencePrice()
 	{
@@ -744,7 +837,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the name of the item.
+	 * Retrieves the display name of the item.<br>
+	 * This value is fetched from the associated {@code ItemTemplate}.
+	 * @return The name of the item as a {@code String}.
 	 */
 	public String getItemName()
 	{
@@ -752,7 +847,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the reuse delay of this item.
+	 * Retrieves the reuse delay for this item.<br>
+	 * This value is fetched from the associated {@code ItemTemplate}.
+	 * @return The reuse delay as an {@code int}.
 	 */
 	public int getReuseDelay()
 	{
@@ -760,7 +857,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the shared reuse item group.
+	 * Retrieves the shared reuse group for this item.<br>
+	 * This value is obtained from the underlying {@code ItemTemplate}.
+	 * @return the shared reuse group as an {@code int}.
 	 */
 	public int getSharedReuseGroup()
 	{
@@ -768,7 +867,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the last change of the item
+	 * Retrieves the timestamp of the last modification.<br>
+	 * This value is used to track when the item was last updated.
+	 * @return The integer representing the last change time.
 	 */
 	public int getLastChange()
 	{
@@ -776,8 +877,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Sets the last change of the item
-	 * @param lastChange : int
+	 * Updates the timestamp of the last change for this item.<br>
+	 * This value is used to track when the item was last modified.
+	 * @param lastChange The new timestamp value to set.
 	 */
 	public void setLastChange(int lastChange)
 	{
@@ -785,8 +887,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns if item is stackable
-	 * @return boolean
+	 * Checks if this item can be stacked with other items.<br>
+	 * This value is retrieved from the {@code ItemTemplate}.
+	 * @return {@code true} if the item is stackable, {@code false} otherwise.
 	 */
 	public boolean isStackable()
 	{
@@ -794,8 +897,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns if item is dropable
-	 * @return boolean
+	 * Checks if the item can be dropped by a player.<br>
+	 * This method validates several conditions including template settings and transmog status.<br>
+	 * It also considers augmentation rules and visual ID requirements.
+	 * @return {@code true} if the item is dropable, {@code false} otherwise.
 	 */
 	public boolean isDropable()
 	{
@@ -818,8 +923,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns if item is destroyable
-	 * @return boolean
+	 * Checks if the item can be destroyed.<br>
+	 * This method verifies the template properties and augmentation status.
+	 * @return {@code true} if the item is destroyable, {@code false} otherwise.
 	 */
 	public boolean isDestroyable()
 	{
@@ -837,8 +943,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns if item is tradeable
-	 * @return boolean
+	 * Checks if the item can be traded by a player.<br>
+	 * This method verifies the template settings and specific item properties.<br>
+	 * It considers transmog status and augmentation rules.
+	 * @return {@code true} if the item is tradeable, {@code false} otherwise.
 	 */
 	public boolean isTradeable()
 	{
@@ -861,8 +969,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns if item is sellable
-	 * @return boolean
+	 * Checks if the item can be sold to a vendor.<br>
+	 * This method verifies the template settings and specific item properties.<br>
+	 * It considers transmog status and augmentation rules.
+	 * @return {@code true} if the item is sellable, {@code false} otherwise.
 	 */
 	public boolean isSellable()
 	{
@@ -885,12 +995,21 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @param isPrivateWareHouse
-	 * @return if item can be deposited in warehouse or freight
+	 * Checks if the item can be deposited into a warehouse.<br>
+	 * It verifies the item template properties and current equipment status.<br>
+	 * It also checks tradeability based on whether it is a shadow item.
+	 * @param isPrivateWareHouse The status of the private warehouse.
+	 * @return {@code true} if the item can be deposited, {@code false} otherwise.
 	 */
 	public boolean isDepositable(boolean isPrivateWareHouse)
 	{
-		if (!_itemTemplate.isDepositable() || isEquipped())
+		if (isEquipped())
+		{
+			return false;
+		}
+		
+		// Non-tradeable items follow the retail item data, unless the config lets every one of them into the private warehouse.
+		if (!_itemTemplate.isDepositable() && (GeneralConfig.RETAIL_NON_TRADEABLE_WAREHOUSE || isTradeable() || !isPrivateWareHouse))
 		{
 			return false;
 		}
@@ -903,50 +1022,85 @@ public class Item extends WorldObject
 		return true;
 	}
 	
+	/**
+	 * Checks if the item is a potion.<br>
+	 * This method returns {@code true} if the item template is defined as a potion.
+	 * @return {@code true} if it is a potion, {@code false} otherwise.
+	 */
 	public boolean isPotion()
 	{
 		return _itemTemplate.isPotion();
 	}
 	
+	/**
+	 * Checks if the item is an elixir.<br>
+	 * This method returns {@code true} if the template defines it as an elixir.
+	 * @return {@code true} if the item is an elixir, {@code false} otherwise.
+	 */
 	public boolean isElixir()
 	{
 		return _itemTemplate.isElixir();
 	}
 	
+	/**
+	 * Checks if the item is a scroll.<br>
+	 * This method returns {@code true} if the template defines it as a scroll.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if the item is a scroll, {@code false} otherwise.
+	 */
 	public boolean isScroll()
 	{
 		return _itemTemplate.isScroll();
 	}
 	
+	/**
+	 * Checks if the item is classified as a hero item.<br>
+	 * This method retrieves the status from the {@code ItemTemplate}.
+	 * @return {@code true} if it is a hero item, {@code false} otherwise.
+	 */
 	public boolean isHeroItem()
 	{
 		return _itemTemplate.isHeroItem();
 	}
 	
+	/**
+	 * Checks if the item is considered a common item.<br>
+	 * This method returns the value from the underlying {@code ItemTemplate}.
+	 * @return {@code true} if the item is common, {@code false} otherwise.
+	 */
 	public boolean isCommonItem()
 	{
 		return _itemTemplate.isCommon();
 	}
 	
 	/**
-	 * Returns whether this item is pvp or not
-	 * @return boolean
+	 * Checks if the item is allowed to be used in PvP.<br>
+	 * This method returns the value from the {@code ItemTemplate}.
+	 * @return {@code true} if it is a PvP item, {@code false} otherwise.
 	 */
 	public boolean isPvp()
 	{
 		return _itemTemplate.isPvpItem();
 	}
 	
+	/**
+	 * Checks if the item is restricted for use in Olympiad.<br>
+	 * This method returns {@code true} if the item cannot be used in an Olympiad.
+	 * @return {@code true} if the item is restricted, {@code false} otherwise.
+	 */
 	public boolean isOlyRestrictedItem()
 	{
 		return _itemTemplate.isOlyRestrictedItem();
 	}
 	
 	/**
-	 * @param player
-	 * @param allowAdena
-	 * @param allowNonTradeable
-	 * @return if item is available for manipulation
+	 * Checks if the item can be used or interacted with by a specific player.<br>
+	 * This method validates various conditions such as equipment status, quest restrictions,<br>
+	 * and current actions like casting skills.
+	 * @param player The {@code Player} attempting to use the item.
+	 * @param allowAdena Whether to permit interactions with {@code ADENA_ID}.
+	 * @param allowNonTradeable Whether to permit interactions with non-tradeable items.
+	 * @return {@code true} if the item is available for use; {@code false} otherwise.
 	 */
 	public boolean isAvailable(Player player, boolean allowAdena, boolean allowNonTradeable)
 	{
@@ -962,8 +1116,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns the level of enchantment of the item
-	 * @return int
+	 * Retrieves the current enchantment level of this item.<br>
+	 * This value represents how many times the item has been enchanted.
+	 * @return The current enchantment level as an {@code int}.
 	 */
 	public int getEnchantLevel()
 	{
@@ -971,7 +1126,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return {@code true} if item is enchanted, {@code false} otherwise
+	 * Checks if the item has an active enchantment.<br>
+	 * It returns {@code true} if the enchantment level is greater than {@code 0}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if enchanted, {@code false} otherwise.
 	 */
 	public boolean isEnchanted()
 	{
@@ -979,7 +1137,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @param level the enchant value to set
+	 * Sets the enchantment level for this item.<br>
+	 * This method updates the internal level and recalculates stats.<br>
+	 * It also clears any cached armor set data if a player is holding it.
+	 * @param level The new enchantment level to apply.
 	 */
 	public void setEnchantLevel(int level)
 	{
@@ -1057,8 +1218,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns whether this item is augmented or not
-	 * @return true if augmented
+	 * Checks if the item has an augmentation.<br>
+	 * Returns {@code true} if the internal augmentation field is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if augmented, {@code false} otherwise.
 	 */
 	public boolean isAugmented()
 	{
@@ -1066,21 +1229,23 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns the augmentation object for this item
-	 * @return augmentation
+	 * Retrieves the current augmentation of this item.
+	 * @return the {@code AugmentationInstance} associated with this item.
 	 */
-	public VariationInstance getAugmentation()
+	public AugmentationInstance getAugmentation()
 	{
 		return _augmentation;
 	}
 	
 	/**
-	 * Sets a new augmentation
-	 * @param augmentation
-	 * @param updateDatabase
-	 * @return return true if successfully
+	 * Sets the augmentation for this item.<br>
+	 * This method fails if an augmentation is already assigned.<br>
+	 * It optionally updates the database and notifies relevant scripts.
+	 * @param augmentation The {@code AugmentationInstance} to apply to the item.
+	 * @param updateDatabase Set to {@code true} to persist changes to the database.
+	 * @return {@code true} if the augmentation was successfully set, or {@code false} otherwise.
 	 */
-	public boolean setAugmentation(VariationInstance augmentation, boolean updateDatabase)
+	public boolean setAugmentation(AugmentationInstance augmentation, boolean updateDatabase)
 	{
 		// No previous augmentation allowed.
 		if (_augmentation != null)
@@ -1096,16 +1261,19 @@ public class Item extends WorldObject
 		}
 		
 		// Notify to scripts.
-		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_AUGMENT, getTemplate()))
+		final ItemTemplate template = getTemplate();
+		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_AUGMENT, template))
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerAugment(asPlayer(), this, augmentation, true), getTemplate());
+			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerAugment(asPlayer(), this, augmentation, true), template);
 		}
 		
 		return true;
 	}
 	
 	/**
-	 * Remove the augmentation
+	 * Removes the augmentation from this item.<br>
+	 * This method clears the {@code _augmentation} field and deletes the entry from the database.<br>
+	 * It also notifies any active listeners about the removal.
 	 */
 	public void removeAugmentation()
 	{
@@ -1115,11 +1283,11 @@ public class Item extends WorldObject
 		}
 		
 		// Copy augmentation before removing it.
-		final VariationInstance augment = _augmentation;
+		final AugmentationInstance augment = _augmentation;
 		_augmentation = null;
 		
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("DELETE FROM item_variations WHERE itemId = ?"))
+			PreparedStatement ps = con.prepareStatement("DELETE FROM item_augmentations WHERE itemId = ?"))
 		{
 			ps.setInt(1, getObjectId());
 			ps.executeUpdate();
@@ -1130,19 +1298,26 @@ public class Item extends WorldObject
 		}
 		
 		// Notify to scripts.
-		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_AUGMENT, getTemplate()))
+		final ItemTemplate template = getTemplate();
+		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_AUGMENT, template))
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerAugment(asPlayer(), this, augment, false), getTemplate());
+			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerAugment(asPlayer(), this, augment, false), template);
 		}
 	}
 	
+	/**
+	 * This method restores the item's unique attributes from the database.<br>
+	 * It loads augmentation data such as mineral IDs and options.<br>
+	 * It also retrieves and applies elemental attributes to the instance.
+	 */
 	public void restoreAttributes()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps1 = con.prepareStatement("SELECT mineralId,option1,option2 FROM item_variations WHERE itemId=?");
+			PreparedStatement ps1 = con.prepareStatement("SELECT mineralId,option1,option2 FROM item_augmentations WHERE itemId=?");
 			PreparedStatement ps2 = con.prepareStatement("SELECT elemType,elemValue FROM item_elementals WHERE itemId=?"))
 		{
-			ps1.setInt(1, getObjectId());
+			final int objectId = getObjectId();
+			ps1.setInt(1, objectId);
 			try (ResultSet rs = ps1.executeQuery())
 			{
 				if (rs.next())
@@ -1152,12 +1327,12 @@ public class Item extends WorldObject
 					final int option2 = rs.getInt("option2");
 					if ((option1 != -1) && (option2 != -1))
 					{
-						_augmentation = new VariationInstance(mineralId, option1, option2);
+						_augmentation = new AugmentationInstance(mineralId, option1, option2);
 					}
 				}
 			}
 			
-			ps2.setInt(1, getObjectId());
+			ps2.setInt(1, objectId);
 			try (ResultSet rs = ps2.executeQuery())
 			{
 				while (rs.next())
@@ -1177,6 +1352,11 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Updates the item options using a database connection.<br>
+	 * This method refreshes the attributes of the current {@code Item}.<br>
+	 * It handles any necessary data synchronization with the database.
+	 */
 	public void updateItemOptions()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -1189,9 +1369,15 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Updates the item augmentations in the database.<br>
+	 * This method saves the current augmentation data to the {@code item_augmentations} table.<br>
+	 * It uses a {@code REPLACE INTO} statement to ensure the record is updated or inserted.
+	 * @param con The active {@code Connection} used to execute the SQL query.
+	 */
 	private void updateItemOptions(Connection con)
 	{
-		try (PreparedStatement ps = con.prepareStatement("REPLACE INTO item_variations VALUES(?,?,?,?)"))
+		try (PreparedStatement ps = con.prepareStatement("REPLACE INTO item_augmentations VALUES(?,?,?,?)"))
 		{
 			ps.setInt(1, getObjectId());
 			ps.setInt(2, _augmentation != null ? _augmentation.getMineralId() : 0);
@@ -1205,6 +1391,10 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Updates the elemental properties of the item.<br>
+	 * This method synchronizes data with the database.
+	 */
 	public void updateItemElementals()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -1217,6 +1407,12 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Updates the elemental attributes of an item in the database.<br>
+	 * This method removes existing entries and inserts new ones based on current values.<br>
+	 * It handles {@code SQLException} by logging a severe error message.
+	 * @param con The {@code Connection} object used to execute SQL queries.
+	 */
 	private void updateItemElements(Connection con)
 	{
 		try (PreparedStatement ps = con.prepareStatement("DELETE FROM item_elementals WHERE itemId = ?"))
@@ -1251,30 +1447,55 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Retrieves the collection of attributes for this item.<br>
+	 * Returns {@code null} if no attributes exist.
+	 * @return a {@code Collection} of {@code AttributeHolder} objects or {@code null}.
+	 */
 	public Collection<AttributeHolder> getAttributes()
 	{
 		return _elementals != null ? _elementals.values() : null;
 	}
 	
+	/**
+	 * Checks if the item has any elemental attributes.<br>
+	 * Returns {@code true} if the attribute list is not empty.<br>
+	 * Returns {@code false} otherwise.
+	 * @return {@code true} if attributes exist, {@code false} otherwise.
+	 */
 	public boolean hasAttributes()
 	{
 		return (_elementals != null) && !_elementals.isEmpty();
 	}
 	
+	/**
+	 * Retrieves a specific elemental attribute from the item.<br>
+	 * This method returns {@code null} if no attributes are present.
+	 * @param type The {@code AttributeType} to look up.
+	 * @return The corresponding {@code AttributeHolder} or {@code null}.
+	 */
 	public AttributeHolder getAttribute(AttributeType type)
 	{
 		return _elementals != null ? _elementals.get(type) : null;
 	}
 	
+	/**
+	 * Retrieves the primary attack attribute for a weapon.<br>
+	 * This method checks if the item is a weapon and returns its first available attribute.<br>
+	 * If no attributes are found, it may return an elemental attribute.<br>
+	 * Returns {@code null} if the item is not a weapon or has no attributes.
+	 * @return The first {@code AttributeHolder} associated with the weapon, or {@code null}.
+	 */
 	public AttributeHolder getAttackAttribute()
 	{
 		if (isWeapon())
 		{
-			if (_itemTemplate.getAttributes() != null)
+			final Collection<AttributeHolder> templateAttributes = _itemTemplate.getAttributes();
+			if (templateAttributes != null)
 			{
-				if (!_itemTemplate.getAttributes().isEmpty())
+				if (!templateAttributes.isEmpty())
 				{
-					return _itemTemplate.getAttributes().iterator().next();
+					return templateAttributes.iterator().next();
 				}
 			}
 			else if ((_elementals != null) && !_elementals.isEmpty())
@@ -1286,18 +1507,36 @@ public class Item extends WorldObject
 		return null;
 	}
 	
+	/**
+	 * Retrieves the type of attack attribute for this item.<br>
+	 * It returns {@code AttributeType.NONE} if no attribute is found.
+	 * @return The {@code AttributeType} associated with the item's attack attribute.
+	 */
 	public AttributeType getAttackAttributeType()
 	{
 		final AttributeHolder holder = getAttackAttribute();
 		return holder != null ? holder.getType() : AttributeType.NONE;
 	}
 	
+	/**
+	 * Retrieves the current attack attribute power of this item.<br>
+	 * It returns the value from the {@code AttributeHolder}.<br>
+	 * If no attribute exists, it returns {@code 0}.
+	 * @return The integer value of the attack attribute power.
+	 */
 	public int getAttackAttributePower()
 	{
 		final AttributeHolder holder = getAttackAttribute();
 		return holder != null ? holder.getValue() : 0;
 	}
 	
+	/**
+	 * Retrieves the defense value for a specific attribute type.<br>
+	 * This method checks if the item is armor before looking up the value.<br>
+	 * It returns {@code 0} if no valid attribute is found.
+	 * @param element The {@code AttributeType} to check for.
+	 * @return The integer value of the defense attribute.
+	 */
 	public int getDefenceAttribute(AttributeType element)
 	{
 		if (isArmor())
@@ -1323,6 +1562,12 @@ public class Item extends WorldObject
 		return 0;
 	}
 	
+	/**
+	 * Updates the internal collection of attributes.<br>
+	 * This method adds a new {@code AttributeHolder} if it does not exist.<br>
+	 * If an attribute of the same type already exists, its value is updated.
+	 * @param holder The {@code AttributeHolder} to be processed.
+	 */
 	private synchronized void applyAttribute(AttributeHolder holder)
 	{
 		if (_elementals == null)
@@ -1332,22 +1577,25 @@ public class Item extends WorldObject
 		}
 		else
 		{
-			final AttributeHolder attribute = getAttribute(holder.getType());
+			final AttributeType type = holder.getType();
+			final AttributeHolder attribute = getAttribute(type);
 			if (attribute != null)
 			{
 				attribute.setValue(holder.getValue());
 			}
 			else
 			{
-				_elementals.put(holder.getType(), holder);
+				_elementals.put(type, holder);
 			}
 		}
 	}
 	
 	/**
-	 * Add elemental attribute to item and save to db
-	 * @param holder
-	 * @param updateDatabase
+	 * Updates the attributes for a specific {@code AttributeHolder}.<br>
+	 * This method applies changes to the holder immediately.<br>
+	 * If {@code updateDatabase} is {@code true}, it also refreshes the item elementals.
+	 * @param holder The {@code AttributeHolder} to modify.
+	 * @param updateDatabase Set to {@code true} to persist changes to the database.
 	 */
 	public void setAttribute(AttributeHolder holder, boolean updateDatabase)
 	{
@@ -1359,8 +1607,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Remove elemental from item
-	 * @param type byte element to remove
+	 * Removes a specific elemental attribute from the item.<br>
+	 * This method updates both the internal memory and the database.<br>
+	 * If the attribute does not exist, the method returns immediately.
+	 * @param type The {@code AttributeType} to be removed.
 	 */
 	public void clearAttribute(AttributeType type)
 	{
@@ -1387,6 +1637,11 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Removes all elemental attributes from the item.<br>
+	 * This method clears the internal list of elementals.<br>
+	 * It also deletes all associated records from the database.
+	 */
 	public void clearAllAttributes()
 	{
 		if (_elementals == null)
@@ -1412,8 +1667,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns true if this item is a shadow item Shadow items have a limited life-time
-	 * @return
+	 * Checks if the item is currently considered a shadow item.<br>
+	 * This method returns {@code true} if the mana value is zero or greater.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if the item is a shadow item, {@code false} otherwise.
 	 */
 	public boolean isShadowItem()
 	{
@@ -1421,8 +1678,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns the remaining mana of this shadow item
-	 * @return lifeTime
+	 * Retrieves the current mana value of the item.<br>
+	 * This method returns the amount stored in the {@code _mana} field.
+	 * @return The current mana as an {@code int}.
 	 */
 	public int getMana()
 	{
@@ -1430,8 +1688,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Decreases the mana of this shadow item, sends a inventory update schedules a new consumption task if non is running optionally one could force a new task
-	 * @param resetConsumingMana if true forces a new consumption task if item is equipped
+	 * Reduces the mana of the entity.<br>
+	 * This method handles the deduction logic for mana usage.
+	 * @param resetConsumingMana Determines if the consuming mana should be reset to {@code true} or {@code false}.
 	 */
 	public void decreaseMana(boolean resetConsumingMana)
 	{
@@ -1439,9 +1698,11 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Decreases the mana of this shadow item, sends a inventory update schedules a new consumption task if non is running optionally one could force a new task
-	 * @param resetConsumingMana if forces a new consumption task if item is equipped
-	 * @param count how much mana decrease
+	 * Reduces the mana of a shadow item by a specific amount.<br>
+	 * This method handles item destruction if mana reaches {@code 0}.<br>
+	 * It also sends system messages to the player regarding remaining mana.
+	 * @param resetConsumingMana Set to {@code true} to stop the automatic mana consumption task.
+	 * @param count The amount of mana to subtract from the item.
 	 */
 	public void decreaseMana(boolean resetConsumingMana, int count)
 	{
@@ -1508,10 +1769,11 @@ public class Item extends WorldObject
 			player.sendPacket(sm);
 			
 			// Unequip.
+			final PlayerInventory playerInventory = player.getInventory();
 			if (isEquipped())
 			{
 				final InventoryUpdate iu = new InventoryUpdate();
-				for (Item item : player.getInventory().unEquipItemInSlotAndRecord(getLocationSlot()))
+				for (Item item : playerInventory.unEquipItemInSlotAndRecord(getLocationSlot()))
 				{
 					iu.addModifiedItem(item);
 				}
@@ -1523,7 +1785,7 @@ public class Item extends WorldObject
 			if (_loc != ItemLocation.WAREHOUSE)
 			{
 				// Destroy.
-				player.getInventory().destroyItem(ItemProcessType.DESTROY, this, player, null);
+				playerInventory.destroyItem(ItemProcessType.DESTROY, this, player, null);
 				
 				// Send update.
 				final InventoryUpdate iu = new InventoryUpdate();
@@ -1555,6 +1817,11 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Schedules a task to consume mana for this item.<br>
+	 * This method checks if the consumption process is already active.<br>
+	 * If not, it sets the status and adds the item to the {@code ItemManaTaskManager}.
+	 */
 	public void scheduleConsumeManaTask()
 	{
 		if (_consumingMana)
@@ -1567,8 +1834,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns false cause item can't be attacked
-	 * @return boolean false
+	 * Checks if the item can be attacked by a specific creature.<br>
+	 * This method currently always returns {@code false}.
+	 * @param attacker The {@code Creature} attempting to attack the item.
+	 * @return {@code false} regardless of the input.
 	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
@@ -1577,7 +1846,8 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Updates the database.
+	 * Updates the current item information in the database.<br>
+	 * This method saves the state of the {@code Item} instance to the persistent storage.
 	 */
 	public void updateDatabase()
 	{
@@ -1585,8 +1855,10 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Updates the database.
-	 * @param force if the update should necessarily be done.
+	 * Updates the current item data in the database.<br>
+	 * This method handles inserting, updating, or removing records based on the item state.<br>
+	 * It respects the {@code GeneralConfig.LAZY_ITEMS_UPDATE} setting unless forced.
+	 * @param force If {@code true}, the update will occur regardless of lazy loading settings.
 	 */
 	public void updateDatabase(boolean force)
 	{
@@ -1622,21 +1894,13 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Init a dropped Item and add it in the world as a visible object.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <li>Set the x,y,z position of the Item dropped and update its _worldregion</li>
-	 * <li>Add the Item dropped to _visibleObjects of its WorldRegion</li>
-	 * <li>Add the Item dropped in the world as a <b>visible</b> object</li><br>
-	 * <font color=#FF0000><b><u>Caution</u>: This method DOESN'T ADD the object to _allObjects of World </b></font><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b><br>
-	 * <li>Drop item</li>
-	 * <li>Call Pet</li>
-	 * @param dropper
-	 * @param locX
-	 * @param locY
-	 * @param locZ
+	 * Drops the item into the world at a specific location.<br>
+	 * This method handles position validation and updates the visible object list.<br>
+	 * It also manages ownership and triggers relevant events if dropped by a player.
+	 * @param dropper The {@code Creature} that drops the item, or {@code null} for a global drop.
+	 * @param locX The target X coordinate.
+	 * @param locY The target Y coordinate.
+	 * @param locZ The target Z coordinate.
 	 */
 	public void dropMe(Creature dropper, int locX, int locY, int locZ)
 	{
@@ -1681,15 +1945,18 @@ public class Item extends WorldObject
 			_owner = null;
 			
 			// Notify to scripts
-			if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_DROP, getTemplate()))
+			final ItemTemplate template = getTemplate();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_DROP, template))
 			{
-				EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemDrop(dropper.asPlayer(), this, new Location(x, y, z)), getTemplate());
+				EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemDrop(dropper.asPlayer(), this, new Location(x, y, z)), template);
 			}
 		}
 	}
 	
 	/**
-	 * Update the database with values of the item
+	 * Updates the current item data in the database.<br>
+	 * This method saves properties like owner ID, count, and location.<br>
+	 * It also updates augmentation and elemental data if they exist.
 	 */
 	private void updateInDb()
 	{
@@ -1734,11 +2001,14 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Insert the item in database
+	 * Saves the current item data to the database.<br>
+	 * This method checks if the item is already stored or currently worn before inserting.<br>
+	 * It updates related options and elements if they exist.
 	 */
 	private void insertIntoDb()
 	{
-		if (_existsInDb || (getObjectId() == 0) || _wear)
+		final int objectId = getObjectId();
+		if (_existsInDb || (objectId == 0) || _wear)
 		{
 			return;
 		}
@@ -1752,7 +2022,7 @@ public class Item extends WorldObject
 			ps.setString(4, _loc.name());
 			ps.setInt(5, _locData);
 			ps.setInt(6, _enchantLevel);
-			ps.setInt(7, getObjectId());
+			ps.setInt(7, objectId);
 			ps.setInt(8, _type1);
 			ps.setInt(9, _type2);
 			ps.setInt(10, _mana);
@@ -1781,7 +2051,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Delete item from database
+	 * Removes the item data from the database.<br>
+	 * This method deletes records from multiple tables associated with this object.<br>
+	 * It only executes if the item exists in the database and is not currently worn.
 	 */
 	private void removeFromDb()
 	{
@@ -1792,33 +2064,34 @@ public class Item extends WorldObject
 		
 		try (Connection con = DatabaseFactory.getConnection())
 		{
+			final int objectId = getObjectId();
 			try (PreparedStatement ps = con.prepareStatement("DELETE FROM items WHERE object_id = ?"))
 			{
-				ps.setInt(1, getObjectId());
+				ps.setInt(1, objectId);
 				ps.executeUpdate();
 			}
 			
-			try (PreparedStatement ps = con.prepareStatement("DELETE FROM item_variations WHERE itemId = ?"))
+			try (PreparedStatement ps = con.prepareStatement("DELETE FROM item_augmentations WHERE itemId = ?"))
 			{
-				ps.setInt(1, getObjectId());
+				ps.setInt(1, objectId);
 				ps.executeUpdate();
 			}
 			
 			try (PreparedStatement ps = con.prepareStatement("DELETE FROM item_elementals WHERE itemId = ?"))
 			{
-				ps.setInt(1, getObjectId());
+				ps.setInt(1, objectId);
 				ps.executeUpdate();
 			}
 			
 			try (PreparedStatement ps = con.prepareStatement("DELETE FROM item_special_abilities WHERE objectId = ?"))
 			{
-				ps.setInt(1, getObjectId());
+				ps.setInt(1, objectId);
 				ps.executeUpdate();
 			}
 			
 			try (PreparedStatement ps = con.prepareStatement("DELETE FROM item_variables WHERE id = ?"))
 			{
-				ps.setInt(1, getObjectId());
+				ps.setInt(1, objectId);
 				ps.executeUpdate();
 			}
 		}
@@ -1833,6 +2106,10 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Cancels the active loot schedule for this item.<br>
+	 * This method sets the {@code _itemLootShedule} to {@code null}.
+	 */
 	public void resetOwnerTimer()
 	{
 		if (_itemLootShedule != null)
@@ -1842,26 +2119,53 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Sets the scheduled task for item looting.<br>
+	 * This method assigns a {@code ScheduledFuture<?>} to the internal schedule variable.
+	 * @param sf The {@code ScheduledFuture<?>} representing the loot schedule.
+	 */
 	public void setItemLootShedule(ScheduledFuture<?> sf)
 	{
 		_itemLootShedule = sf;
 	}
 	
+	/**
+	 * Retrieves the scheduled task for item looting.<br>
+	 * This returns a {@code ScheduledFuture} object representing the loot process.
+	 * @return The {@code ScheduledFuture} for the item loot schedule.
+	 */
 	public ScheduledFuture<?> getItemLootShedule()
 	{
 		return _itemLootShedule;
 	}
 	
+	/**
+	 * Sets whether the item is protected.<br>
+	 * Use {@code true} to protect the item from being moved or modified.<br>
+	 * Use {@code false} to allow normal interactions.
+	 * @param isProtected The protection status of the item.
+	 */
 	public void setProtected(boolean isProtected)
 	{
 		_protected = isProtected;
 	}
 	
+	/**
+	 * Checks if the item is currently protected.<br>
+	 * This status determines if the item can be moved or interacted with by others.
+	 * @return {@code true} if the item is protected, {@code false} otherwise.
+	 */
 	public boolean isProtected()
 	{
 		return _protected;
 	}
 	
+	/**
+	 * Checks if the item can be used or interacted with based on specific conditions.<br>
+	 * It verifies requirements like player status and template constraints.<br>
+	 * Items in pet locations are always considered available.
+	 * @return {@code true} if the item meets all requirements, {@code false} otherwise.
+	 */
 	public boolean isAvailable()
 	{
 		if (!_itemTemplate.isConditionAttached())
@@ -1894,26 +2198,50 @@ public class Item extends WorldObject
 		return true;
 	}
 	
+	/**
+	 * Updates the internal state for decreasing the item count.<br>
+	 * This method sets the {@code _decrease} flag based on the provided value.
+	 * @param decrease The boolean value to set for the decrease operation.
+	 */
 	public void setCountDecrease(boolean decrease)
 	{
 		_decrease = decrease;
 	}
 	
+	/**
+	 * Checks if the item count is currently decreasing.
+	 * @return {@code true} if the count is decreasing, {@code false} otherwise.
+	 */
 	public boolean getCountDecrease()
 	{
 		return _decrease;
 	}
 	
+	/**
+	 * Sets the initial count for this item.<br>
+	 * This value is used during the initialization process.
+	 * @param initCount The number of items to set as the initial count.
+	 */
 	public void setInitCount(int initCount)
 	{
 		_initCount = initCount;
 	}
 	
+	/**
+	 * Retrieves the initial count of this item.<br>
+	 * This value represents the quantity at the time of initialization.
+	 * @return the initial count as a {@code long}.
+	 */
 	public long getInitCount()
 	{
 		return _initCount;
 	}
 	
+	/**
+	 * Resets the item count to its initial value.<br>
+	 * This method is only called if the {@code _decrease} flag is true.<br>
+	 * It uses the stored {@code _initCount} value.
+	 */
 	public void restoreInitCount()
 	{
 		if (_decrease)
@@ -1922,25 +2250,41 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Checks if the item has a time limit.<br>
+	 * Returns {@code true} if the time value is greater than {@code 0}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the item is time limited, {@code false} otherwise.
+	 */
 	public boolean isTimeLimitedItem()
 	{
 		return _time > 0;
 	}
 	
 	/**
-	 * Returns (current system time + time) of this time limited item
-	 * @return Time
+	 * Retrieves the current time of the item.
+	 * @return the current time as a {@code long} value.
 	 */
 	public long getTime()
 	{
 		return _time;
 	}
 	
+	/**
+	 * Calculates the time remaining for this item.<br>
+	 * It subtracts the current system time from the expiration timestamp.
+	 * @return The remaining time in milliseconds as a {@code long}.
+	 */
 	public long getRemainingTime()
 	{
 		return _time - System.currentTimeMillis();
 	}
 	
+	/**
+	 * Handles the expiration of an item.<br>
+	 * This method removes the item from the player's inventory or warehouse.<br>
+	 * It also sends a notification to the player that the item has expired.
+	 */
 	public void endOfLife()
 	{
 		final Player player = asPlayer();
@@ -1949,10 +2293,11 @@ public class Item extends WorldObject
 			return;
 		}
 		
+		final PlayerInventory playerInventory = player.getInventory();
 		if (isEquipped())
 		{
 			final InventoryUpdate iu = new InventoryUpdate();
-			for (Item item : player.getInventory().unEquipItemInSlotAndRecord(getLocationSlot()))
+			for (Item item : playerInventory.unEquipItemInSlotAndRecord(getLocationSlot()))
 			{
 				iu.addModifiedItem(item);
 			}
@@ -1963,7 +2308,7 @@ public class Item extends WorldObject
 		if (_loc != ItemLocation.WAREHOUSE)
 		{
 			// Destroy.
-			player.getInventory().destroyItem(ItemProcessType.DESTROY, this, player, null);
+			playerInventory.destroyItem(ItemProcessType.DESTROY, this, player, null);
 			
 			// Send update.
 			final InventoryUpdate iu = new InventoryUpdate();
@@ -1981,6 +2326,12 @@ public class Item extends WorldObject
 		// World.removeObject(this);
 	}
 	
+	/**
+	 * Schedules the expiration task for this item.<br>
+	 * This method checks if the item has a limited lifetime.<br>
+	 * If the time has expired, it calls {@code endOfLife()}.<br>
+	 * Otherwise, it adds the item to the {@code ItemLifeTimeTaskManager} for tracking.
+	 */
 	public void scheduleLifeTimeTask()
 	{
 		if (!isTimeLimitedItem())
@@ -1998,11 +2349,22 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Sets the unique identifier for the dropper object.<br>
+	 * This value is used to link the item to a specific dropper entity.
+	 * @param id The {@code int} ID of the dropper object.
+	 */
 	public void setDropperObjectId(int id)
 	{
 		_dropperObjectId = id;
 	}
 	
+	/**
+	 * Sends the necessary network packet to a {@code Player}.<br>
+	 * This method determines whether to send a {@code DropItem} or {@code SpawnItem} packet.<br>
+	 * The choice depends on whether the item was dropped by another object.
+	 * @param player The {@code Player} who will receive the information.
+	 */
 	@Override
 	public void sendInfo(Player player)
 	{
@@ -2016,21 +2378,39 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Retrieves the current drop protection status.<br>
+	 * This value determines if the item can be dropped by the owner.
+	 * @return the {@code DropProtection} status of this item.
+	 */
 	public DropProtection getDropProtection()
 	{
 		return _dropProtection;
 	}
 	
+	/**
+	 * Checks if the item has been published.
+	 * @return {@code true} if the item is published, {@code false} otherwise.
+	 */
 	public boolean isPublished()
 	{
 		return _published;
 	}
 	
+	/**
+	 * Updates the publication status of this item.<br>
+	 * Sets the {@code _published} flag to {@code true}.
+	 */
 	public void publish()
 	{
 		_published = true;
 	}
 	
+	/**
+	 * Removes the item from the world if dropped items are set to save in the configuration.<br>
+	 * This method then calls the parent {@code decayMe()} logic.
+	 * @return {@code true} if the item was successfully decayed, and {@code false} otherwise.
+	 */
 	@Override
 	public boolean decayMe()
 	{
@@ -2042,11 +2422,22 @@ public class Item extends WorldObject
 		return super.decayMe();
 	}
 	
+	/**
+	 * Checks if the item is designated as a quest item.<br>
+	 * This method retrieves the status from the {@code ItemTemplate}.
+	 * @return {@code true} if it is a quest item, {@code false} otherwise.
+	 */
 	public boolean isQuestItem()
 	{
 		return _itemTemplate.isQuestItem();
 	}
 	
+	/**
+	 * Checks if the item can be affected by elements.<br>
+	 * This check only applies if the item is in an {@code Inventory} or on a {@code Paperdoll}.<br>
+	 * It returns the value from the associated {@code ItemTemplate}.
+	 * @return {@code true} if the item is elementable and in a valid location, {@code false} otherwise.
+	 */
 	public boolean isElementable()
 	{
 		if ((_loc == ItemLocation.INVENTORY) || (_loc == ItemLocation.PAPERDOLL))
@@ -2057,16 +2448,32 @@ public class Item extends WorldObject
 		return false;
 	}
 	
+	/**
+	 * Checks if the item can be transported as freight.<br>
+	 * This method returns the value from the associated {@code ItemTemplate}.
+	 * @return {@code true} if the item is freightable, {@code false} otherwise.
+	 */
 	public boolean isFreightable()
 	{
 		return _itemTemplate.isFreightable();
 	}
 	
+	/**
+	 * Retrieves the skill cooldown time for this item.<br>
+	 * This value is fetched from the {@code ItemTemplate}.
+	 * @return The cooldown time as an {@code int}.
+	 */
 	public int useSkillDisTime()
 	{
 		return _itemTemplate.useSkillDisTime();
 	}
 	
+	/**
+	 * Retrieves the enchantment level of this item.<br>
+	 * This method checks if the owner is in Olympiad mode.<br>
+	 * If so, it caps the level based on {@code OlympiadConfig} limits.
+	 * @return The effective enchantment level as an {@code int}.
+	 */
 	public int getOlyEnchantLevel()
 	{
 		final Player player = asPlayer();
@@ -2098,11 +2505,24 @@ public class Item extends WorldObject
 		return enchant;
 	}
 	
+	/**
+	 * Checks if the item provides passive skills.<br>
+	 * This is true only for enchantment attribute runes located in an inventory.<br>
+	 * The item must have a valid owner and contain normal skills.
+	 * @return {@code true} if the item has passive skills, {@code false} otherwise.
+	 */
 	public boolean hasPassiveSkills()
 	{
-		return (_itemTemplate.getItemType() == EtcItemType.ENCHT_ATTR_RUNE) && (_loc == ItemLocation.INVENTORY) && (_ownerId > 0) && (_itemTemplate.getSkills(ItemSkillType.NORMAL) != null);
+		final ItemType itemType = _itemTemplate.getItemType();
+		return ((itemType == EtcItemType.ENCHT_ATTR_RUNE) || (itemType == EtcItemType.ENCHT_ATTRT_RUNE_SELECT)) && (_loc == ItemLocation.INVENTORY) && (_ownerId > 0) && (_itemTemplate.getSkills(ItemSkillType.NORMAL) != null);
 	}
 	
+	/**
+	 * Applies skills from this item to the owner.<br>
+	 * This method checks if the item is equipped or has passive skills.<br>
+	 * It then adds normal and enchantment passive skills to the {@code Player}.<br>
+	 * If a skill already exists, it updates the level if necessary.
+	 */
 	public void giveSkillsToOwner()
 	{
 		if (!isEquipped() && !hasPassiveSkills())
@@ -2121,9 +2541,10 @@ public class Item extends WorldObject
 			final Skill skill = holder.getSkill();
 			if (skill.isPassive())
 			{
-				if (player.isAffectedBySkill(skill.getId()))
+				final int skillId = skill.getId();
+				if (player.isAffectedBySkill(skillId))
 				{
-					final int oldSkillLevel = player.getSkillLevel(skill.getId());
+					final int oldSkillLevel = player.getSkillLevel(skillId);
 					if (oldSkillLevel < skill.getLevel())
 					{
 						player.removeSkill(skill, false); // Make sure previous skill effects exit properly.
@@ -2148,6 +2569,12 @@ public class Item extends WorldObject
 		});
 	}
 	
+	/**
+	 * Removes skills from the owner of this item.<br>
+	 * This method checks for passive skills provided by the item template.<br>
+	 * It removes skills if they no longer meet the required conditions or levels.<br>
+	 * Finally, it refreshes the inventory skills for the player.
+	 */
 	public void removeSkillsFromOwner()
 	{
 		if (!hasPassiveSkills())
@@ -2179,12 +2606,22 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Checks if the current object is an item.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the object is an item.
+	 */
 	@Override
 	public boolean isItem()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who owns this item.<br>
+	 * If the owner is not currently loaded, it attempts to fetch them using the {@code _ownerId}.
+	 * @return the {@code Player} object owning the item, or {@code null} if no owner exists.
+	 */
 	@Override
 	public Player asPlayer()
 	{
@@ -2196,14 +2633,22 @@ public class Item extends WorldObject
 		return _owner;
 	}
 	
+	/**
+	 * Retrieves the reuse delay for this item.<br>
+	 * This value is fetched from the associated {@code ItemTemplate}.
+	 * @return the reuse delay as an {@code int}.
+	 */
 	public int getEquipReuseDelay()
 	{
 		return _itemTemplate.getEquipReuseDelay();
 	}
 	
 	/**
-	 * @param player
-	 * @param command
+	 * Handles feedback when a player interacts with an item via a bypass command.<br>
+	 * This method parses the {@code command} to identify specific scripts or events.<br>
+	 * It triggers the appropriate event based on whether an event name is provided.
+	 * @param player The {@code Player} who triggered the interaction.
+	 * @param command The raw command string starting with "Script".
 	 */
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -2222,20 +2667,27 @@ public class Item extends WorldObject
 		
 		if (event != null)
 		{
-			if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_BYPASS_EVENT, getTemplate()))
+			final ItemTemplate template = getTemplate();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_BYPASS_EVENT, template))
 			{
-				EventDispatcher.getInstance().notifyEventAsync(new OnItemBypassEvent(this, player, event), getTemplate());
+				EventDispatcher.getInstance().notifyEventAsync(new OnItemBypassEvent(this, player, event), template);
 			}
 		}
-		else if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_TALK, getTemplate()))
+		else
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnItemTalk(this, player), getTemplate());
+			final ItemTemplate template = getTemplate();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_TALK, template))
+			{
+				EventDispatcher.getInstance().notifyEventAsync(new OnItemTalk(this, player), template);
+			}
 		}
 	}
 	
 	/**
-	 * Returns enchant effect object for this item
-	 * @return enchanteffect
+	 * Retrieves the enchantment options for this item.<br>
+	 * It returns specific options if they are defined in the data.<br>
+	 * If no specific options exist, it returns the default values.
+	 * @return an {@code int[]} array containing the enchantment options.
 	 */
 	public int[] getEnchantOptions()
 	{
@@ -2248,6 +2700,11 @@ public class Item extends WorldObject
 		return DEFAULT_ENCHANT_OPTIONS;
 	}
 	
+	/**
+	 * Retrieves the list of special abilities for this item.<br>
+	 * It filters out any {@code null} entries from the internal collection.
+	 * @return A {@code Collection} of {@code EnsoulOption} objects.
+	 */
 	public Collection<EnsoulOption> getSpecialAbilities()
 	{
 		final List<EnsoulOption> result = new ArrayList<>();
@@ -2262,11 +2719,21 @@ public class Item extends WorldObject
 		return result;
 	}
 	
+	/**
+	 * Retrieves a specific special ability based on its position in the list.
+	 * @param index The position of the ability to retrieve.
+	 * @return The {@code EnsoulOption} at the specified index.
+	 */
 	public EnsoulOption getSpecialAbility(int index)
 	{
 		return _ensoulOptions[index];
 	}
 	
+	/**
+	 * Retrieves the list of special abilities from an ensoulment.<br>
+	 * This method filters out any {@code null} values from the internal collection.
+	 * @return A {@code Collection} of {@code EnsoulOption} objects.
+	 */
 	public Collection<EnsoulOption> getAdditionalSpecialAbilities()
 	{
 		final List<EnsoulOption> result = new ArrayList<>();
@@ -2281,11 +2748,26 @@ public class Item extends WorldObject
 		return result;
 	}
 	
+	/**
+	 * Retrieves a specific special ability from the ensoul options list.
+	 * @param index The position of the option in the internal list.
+	 * @return The {@code EnsoulOption} at the specified index.
+	 */
 	public EnsoulOption getAdditionalSpecialAbility(int index)
 	{
 		return _ensoulSpecialOptions[index];
 	}
 	
+	/**
+	 * Adds a special ability to the item at a specific position.<br>
+	 * This method handles both regular and special types of abilities.<br>
+	 * It replaces any existing option at the chosen position.<br>
+	 * If {@code updateInDB} is {@code true}, it saves the changes to the database.
+	 * @param option The {@code EnsoulOption} to add to the item.
+	 * @param position The index of the slot where the ability should be placed.
+	 * @param type The category of the ability, where {@code 1} is regular and {@code 2} is special.
+	 * @param updateInDB Whether to persist the changes in the database immediately.
+	 */
 	public void addSpecialAbility(EnsoulOption option, int position, int type, boolean updateInDB)
 	{
 		if ((type == 1) && ((position < 0) || (position > 1))) // two first slots
@@ -2331,6 +2813,13 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Removes a special ability from the item based on its position and type.<br>
+	 * This method handles different logic depending on whether the {@code type} is 1 or 2.<br>
+	 * It also manages internal array cleanup for ensoul options.
+	 * @param position The index of the option to remove.
+	 * @param type The category of the special ability.
+	 */
 	public void removeSpecialAbility(int position, int type)
 	{
 		if (type == 1)
@@ -2365,6 +2854,11 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Removes all special abilities from the item.<br>
+	 * This method iterates through both standard and special ensoul options.<br>
+	 * It calls {@code clearSpecialAbility} for each option found.
+	 */
 	public void clearSpecialAbilities()
 	{
 		for (EnsoulOption ensoulOption : _ensoulOptions)
@@ -2378,6 +2872,11 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Checks if the item is currently equipped.<br>
+	 * Iterates through all {@code EnsoulOption} and {@code EnsoulSpecialOption} objects.<br>
+	 * Executes the {@code applySpecialAbility} method for each option found.
+	 */
 	public void applySpecialAbilities()
 	{
 		if (!isEquipped())
@@ -2396,6 +2895,12 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Removes a specific special ability from the item database.<br>
+	 * This method also removes the associated skill from the player if one exists.<br>
+	 * It handles potential errors by logging a warning message.
+	 * @param option The {@code EnsoulOption} containing the ability to remove.
+	 */
 	private void removeSpecialAbility(EnsoulOption option)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -2422,6 +2927,12 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Applies a special ability to the player based on the provided option.<br>
+	 * This method checks if the {@code EnsoulOption} contains a skill.<br>
+	 * If it does, it adds that skill to the player if they do not already have the correct level.
+	 * @param option The {@code EnsoulOption} containing the ability data.
+	 */
 	private void applySpecialAbility(EnsoulOption option)
 	{
 		if (option == null)
@@ -2440,6 +2951,12 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Removes a special ability from the player associated with this item.<br>
+	 * This method checks if the {@code EnsoulOption} contains a skill.<br>
+	 * If a skill exists, it is removed from the player's skill list.
+	 * @param option The {@code EnsoulOption} containing the skill to be cleared.
+	 */
 	private void clearSpecialAbility(EnsoulOption option)
 	{
 		if (option == null)
@@ -2458,6 +2975,11 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * This method loads special abilities from the database.<br>
+	 * It retrieves data based on the current {@code objectId}.<br>
+	 * Each valid option is added to the item using {@code addSpecialAbility}.
+	 */
 	private void restoreSpecialAbilities()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -2485,6 +3007,10 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Updates the special abilities of this item in the database.<br>
+	 * This method handles the persistence of unique item traits.
+	 */
 	public void updateSpecialAbilities()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -2497,11 +3023,18 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Updates the special abilities for this item in the database.<br>
+	 * It inserts or updates both regular and special ensoul options.<br>
+	 * The method handles {@code SQLException} by logging a warning.
+	 * @param con The {@code Connection} object used to execute the SQL query.
+	 */
 	private void updateSpecialAbilities(Connection con)
 	{
 		try (PreparedStatement ps = con.prepareStatement("INSERT INTO item_special_abilities (`objectId`, `type`, `optionId`, `position`) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE type = ?, optionId = ?, position = ?"))
 		{
-			ps.setInt(1, getObjectId());
+			final int objectId = getObjectId();
+			ps.setInt(1, objectId);
 			for (int i = 0; i < _ensoulOptions.length; i++)
 			{
 				if (_ensoulOptions[i] == null)
@@ -2510,11 +3043,12 @@ public class Item extends WorldObject
 				}
 				
 				ps.setInt(2, 1); // regular options
-				ps.setInt(3, _ensoulOptions[i].getId());
+				final int optionId = _ensoulOptions[i].getId();
+				ps.setInt(3, optionId);
 				ps.setInt(4, i);
 				
 				ps.setInt(5, 1); // regular options
-				ps.setInt(6, _ensoulOptions[i].getId());
+				ps.setInt(6, optionId);
 				ps.setInt(7, i);
 				ps.execute();
 			}
@@ -2527,11 +3061,12 @@ public class Item extends WorldObject
 				}
 				
 				ps.setInt(2, 2); // special options
-				ps.setInt(3, _ensoulSpecialOptions[i].getId());
+				final int optionId = _ensoulSpecialOptions[i].getId();
+				ps.setInt(3, optionId);
 				ps.setInt(4, i);
 				
 				ps.setInt(5, 2); // special options
-				ps.setInt(6, _ensoulSpecialOptions[i].getId());
+				ps.setInt(6, optionId);
 				ps.setInt(7, i);
 				ps.execute();
 			}
@@ -2543,7 +3078,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Clears all the enchant bonuses if item is enchanted and containing bonuses for enchant value.
+	 * Removes all enchantment options from the item.<br>
+	 * If the owner is not a {@code Player}, it clears the internal list immediately.<br>
+	 * Otherwise, it removes each option from the player before clearing the list.
 	 */
 	public void clearEnchantStats()
 	{
@@ -2563,7 +3100,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Clears and applies all the enchant bonuses if item is enchanted and containing bonuses for enchant value.
+	 * Applies the enchantment statistics of this item to the owner.<br>
+	 * This method checks if the item is equipped and has valid enchant options.<br>
+	 * It iterates through all active enchant IDs and applies their effects to the {@code Player}.
 	 */
 	public void applyEnchantStats()
 	{
@@ -2588,23 +3127,44 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Sets the heading value for this item.<br>
+	 * This updates the internal {@code heading} property.
+	 * @param heading The new heading value to assign.
+	 */
 	@Override
 	public void setHeading(int heading)
 	{
 	}
 	
+	/**
+	 * Stops all active tasks associated with this item.<br>
+	 * This method removes the item from {@code ItemLifeTimeTaskManager}.<br>
+	 * It also removes the item from {@code ItemAppearanceTaskManager}.
+	 */
 	public void stopAllTasks()
 	{
 		ItemLifeTimeTaskManager.getInstance().remove(this);
 		ItemAppearanceTaskManager.getInstance().remove(this);
 	}
 	
+	/**
+	 * Retrieves the variables associated with this item.<br>
+	 * If no variables exist, a new {@code ItemVariables} object is created and added.
+	 * @return the {@code ItemVariables} instance for this item.
+	 */
 	public ItemVariables getVariables()
 	{
 		final ItemVariables vars = getScript(ItemVariables.class);
 		return vars != null ? vars : addScript(new ItemVariables(getObjectId()));
 	}
 	
+	/**
+	 * Retrieves the unique visual identifier for this item.<br>
+	 * This method checks if the item has a specific appearance based on player race.<br>
+	 * It returns 0 if the visual requirements are not met.
+	 * @return The visual ID of the item as an {@code int}.
+	 */
 	public int getVisualId()
 	{
 		final int visualId = getVariables().getInt(ItemVariables.VISUAL_ID, 0);
@@ -2619,12 +3179,13 @@ public class Item extends WorldObject
 					final Player player = asPlayer();
 					if (player != null)
 					{
-						if (!stone.getRaces().isEmpty() && !stone.getRaces().contains(player.getRace()))
+						final Race playerRace = player.getRace();
+						if (!stone.getRaces().isEmpty() && !stone.getRaces().contains(playerRace))
 						{
 							return 0;
 						}
 						
-						if (!stone.getRacesNot().isEmpty() && stone.getRacesNot().contains(player.getRace()))
+						if (!stone.getRacesNot().isEmpty() && stone.getRacesNot().contains(playerRace))
 						{
 							return 0;
 						}
@@ -2636,6 +3197,11 @@ public class Item extends WorldObject
 		return visualId;
 	}
 	
+	/**
+	 * Sets the unique visual identifier for this item.<br>
+	 * If {@code 0} is provided, it removes any active visual lifetime tasks.
+	 * @param visualId The new visual ID to assign.
+	 */
 	public void setVisualId(int visualId)
 	{
 		getVariables().set(ItemVariables.VISUAL_ID, visualId);
@@ -2648,25 +3214,43 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the visual appearance stone.<br>
+	 * This value is stored in the item variables.<br>
+	 * It returns {@code 0} if no specific ID is set.
+	 * @return The integer ID of the appearance stone.
+	 */
 	public int getAppearanceStoneId()
 	{
 		return getVariables().getInt(ItemVariables.VISUAL_APPEARANCE_STONE_ID, 0);
 	}
 	
+	/**
+	 * Retrieves the remaining visual lifetime of the item.<br>
+	 * This value is used to determine how long a visual effect or appearance lasts.
+	 * @return The visual lifetime as a {@code long}.
+	 */
 	public long getVisualLifeTime()
 	{
 		return getVariables().getLong(ItemVariables.VISUAL_APPEARANCE_LIFE_TIME, 0);
 	}
 	
+	/**
+	 * Schedules the visual lifetime for this item.<br>
+	 * This method removes the item from the current task manager.<br>
+	 * It checks if the remaining visual life is greater than {@code 0}.<br>
+	 * If time remains, it adds the item back to the task manager with its end time.<br>
+	 * Otherwise, it triggers the {@code onVisualLifeTimeEnd} event.
+	 */
 	public void scheduleVisualLifeTime()
 	{
 		ItemAppearanceTaskManager.getInstance().remove(this);
-		if (getVisualLifeTime() > 0)
+		final long visualLifeTime = getVisualLifeTime();
+		if (visualLifeTime > 0)
 		{
-			final long endTime = getVisualLifeTime();
-			if ((endTime - System.currentTimeMillis()) > 0)
+			if ((visualLifeTime - System.currentTimeMillis()) > 0)
 			{
-				ItemAppearanceTaskManager.getInstance().add(this, endTime);
+				ItemAppearanceTaskManager.getInstance().add(this, visualLifeTime);
 			}
 			else
 			{
@@ -2675,6 +3259,11 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Handles the logic when a visual effect's lifetime expires.<br>
+	 * It removes temporary visual variables and saves the item state.<br>
+	 * If the owner is a {@code Player}, it updates their appearance and sends a notification.
+	 */
 	public void onVisualLifeTimeEnd()
 	{
 		removeVisualSetSkills();
@@ -2704,6 +3293,12 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Removes visual set skills from the player if an armor set is incomplete.<br>
+	 * This method checks if the equipped item belongs to a fixed appearance stone.<br>
+	 * It verifies if the current number of pieces meets the minimum requirement.<br>
+	 * If the requirement is not met, it removes the associated skills from the {@code Player}.
+	 */
 	public void removeVisualSetSkills()
 	{
 		if (!isEquipped())
@@ -2746,6 +3341,12 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Applies visual set skills to the player.<br>
+	 * This method checks if the equipped item belongs to a valid armor set.<br>
+	 * It grants skills to the player if they meet the required piece count and level requirements.<br>
+	 * Active skills are updated with appropriate reuse delays and timestamps.
+	 */
 	public void applyVisualSetSkills()
 	{
 		if (!isEquipped())
@@ -2799,7 +3400,8 @@ public class Item extends WorldObject
 									// Active, non offensive, skills start with reuse on equip.
 									if (!skill.hasNegativeEffect() && !skill.isTransformation() && (PlayerConfig.ARMOR_SET_EQUIP_ACTIVE_SKILL_REUSE > 0) && player.hasEnteredWorld())
 									{
-										player.addTimeStamp(skill, skill.getReuseDelay() > 0 ? skill.getReuseDelay() : PlayerConfig.ARMOR_SET_EQUIP_ACTIVE_SKILL_REUSE);
+										final int reuseDelay = skill.getReuseDelay();
+										player.addTimeStamp(skill, reuseDelay > 0 ? reuseDelay : PlayerConfig.ARMOR_SET_EQUIP_ACTIVE_SKILL_REUSE);
 									}
 									
 									updateTimeStamp = true;
@@ -2822,6 +3424,13 @@ public class Item extends WorldObject
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for a transmog item.<br>
+	 * This method checks if transmogs are enabled in {@code TransmogConfig}.<br>
+	 * If disabled, it returns {@code 0}.<br>
+	 * Otherwise, it returns the value stored under {@code ItemVariables.TRANSMOG_ID}.
+	 * @return The transmog ID as an {@code int}.
+	 */
 	public int getTransmogId()
 	{
 		if (!TransmogConfig.ENABLE_TRANSMOG)
@@ -2832,12 +3441,22 @@ public class Item extends WorldObject
 		return getVariables().getInt(ItemVariables.TRANSMOG_ID, 0);
 	}
 	
+	/**
+	 * Sets the unique identifier for a transmog effect.<br>
+	 * This method updates the {@code TRANSMOG_ID} variable and saves it to the database.
+	 * @param transmogId The new ID to assign to this item.
+	 */
 	public void setTransmogId(int transmogId)
 	{
-		getVariables().set(ItemVariables.TRANSMOG_ID, transmogId);
-		getVariables().storeMe();
+		final ItemVariables variables = getVariables();
+		variables.set(ItemVariables.TRANSMOG_ID, transmogId);
+		variables.storeMe();
 	}
 	
+	/**
+	 * Removes the transmog identifier from this item.<br>
+	 * This method updates the internal variables and saves the changes to the database.
+	 */
 	public void removeTransmog()
 	{
 		getVariables().remove(ItemVariables.TRANSMOG_ID);
@@ -2845,8 +3464,9 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * Returns the item in String format
-	 * @return String
+	 * Returns a string representation of the item.<br>
+	 * This includes the template name and the unique object ID.
+	 * @return A string containing the item details.
 	 */
 	@Override
 	public String toString()

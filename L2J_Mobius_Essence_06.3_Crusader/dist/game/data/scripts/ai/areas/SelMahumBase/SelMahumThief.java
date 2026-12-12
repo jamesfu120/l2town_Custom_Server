@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Defines the AI behavior for the thief NPC in the SelMahumBase area.<br>
+ * This {@code Script} handles specific actions and logic for this entity type.
  * @author petryxa
  */
 public class SelMahumThief extends Script
@@ -47,11 +49,23 @@ public class SelMahumThief extends Script
 	// Misc
 	private static final long DESPAWN_TIME = 5 * 60 * 1000; // 5 min
 	
+	/**
+	 * Private constructor for the {@code SelMahumThief} class.<br>
+	 * This constructor initializes the script by registering monster IDs.<br>
+	 * It ensures that the {@code MONSTERS} set is correctly loaded.
+	 */
 	private SelMahumThief()
 	{
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning a new thief based on a random chance.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -62,6 +76,11 @@ public class SelMahumThief extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SelMahumThief} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SelMahumThief();

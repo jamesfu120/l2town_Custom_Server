@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.dye.DyeEffectAcquireHiddenSkill;
 
 /**
+ * Handles the client request to acquire a hidden skill through a dye effect.<br>
+ * This packet processes the logic for granting specific skills based on item interactions.
  * @author CostyKiller, Mobius
  */
 public class RequestDyeEffectAcquireHiddenSkill extends ClientPacket

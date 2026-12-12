@@ -35,7 +35,6 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.entity.Location;
-import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.enums.ClanHallGrade;
@@ -50,6 +49,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents a clan-owned residence and headquarters in the game world.
  * @author St3eT
  */
 public class ClanHall extends AbstractResidence
@@ -77,6 +77,10 @@ public class ClanHall extends AbstractResidence
 	private static final String LOAD_CLANHALL = "SELECT * FROM clanhall WHERE id=?";
 	private static final String UPDATE_CLANHALL = "UPDATE clanhall SET ownerId=?,paidUntil=? WHERE id=?";
 	
+	/**
+	 * Creates a clan hall from the given configuration, loading data and initializing its zone and functions.
+	 * @param params The {@code StatSet} with the hall configuration.
+	 */
 	public ClanHall(StatSet params)
 	{
 		super(params.getInt("id"));
@@ -117,6 +121,9 @@ public class ClanHall extends AbstractResidence
 		initFunctions();
 	}
 	
+	/**
+	 * Loads owner and payment data from the database, creating a record if none exists.
+	 */
 	@Override
 	protected void load()
 	{
@@ -124,7 +131,8 @@ public class ClanHall extends AbstractResidence
 			PreparedStatement loadStatement = con.prepareStatement(LOAD_CLANHALL);
 			PreparedStatement insertStatement = con.prepareStatement(INSERT_CLANHALL))
 		{
-			loadStatement.setInt(1, getResidenceId());
+			final int residenceId = getResidenceId();
+			loadStatement.setInt(1, residenceId);
 			
 			try (ResultSet rset = loadStatement.executeQuery())
 			{
@@ -135,12 +143,12 @@ public class ClanHall extends AbstractResidence
 				}
 				else
 				{
-					insertStatement.setInt(1, getResidenceId());
+					insertStatement.setInt(1, residenceId);
 					insertStatement.setInt(2, 0); // New clanhall should not have owner.
 					insertStatement.setInt(3, 0); // New clanhall should not have paid until.
 					if (insertStatement.execute())
 					{
-						LOGGER.info("Clan Hall " + getName() + " (" + getResidenceId() + ") was sucessfully created.");
+						LOGGER.info("Clan Hall " + getName() + " (" + residenceId + ") was sucessfully created.");
 					}
 				}
 			}
@@ -151,6 +159,9 @@ public class ClanHall extends AbstractResidence
 		}
 	}
 	
+	/**
+	 * Persists the owner id and payment expiration to the database.
+	 */
 	public void updateDB()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -167,6 +178,9 @@ public class ClanHall extends AbstractResidence
 		}
 	}
 	
+	/**
+	 * Locates and assigns the {@code ClanHallZone} matching this residence id.
+	 */
 	@Override
 	protected void initResidenceZone()
 	{
@@ -180,6 +194,10 @@ public class ClanHall extends AbstractResidence
 		}
 	}
 	
+	/**
+	 * Retrieves the number of days past the payment deadline.
+	 * @return The days overdue, or {@code 0} if not expired.
+	 */
 	public int getCostFailDay()
 	{
 		final Duration failDay = Duration.between(Instant.ofEpochMilli(_paidUntil), Instant.now());
@@ -187,7 +205,7 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Teleport all non-owner players from {@link ClanHallZone} to {@link ClanHall#getBanishLocation()}.
+	 * Banishes all non-owner players from the residence zone.
 	 */
 	public void banishOthers()
 	{
@@ -195,8 +213,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Open or close all {@link Door} related to this {@link ClanHall}.
-	 * @param open {@code true} means open door, {@code false} means close door
+	 * Opens or closes every door in the clan hall.
+	 * @param open {@code true} to open the doors, {@code false} to close them.
 	 */
 	public void openCloseDoors(boolean open)
 	{
@@ -204,8 +222,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Gets all {@link Door} related to this {@link ClanHall}.
-	 * @return all {@link Door} related to this {@link ClanHall}
+	 * Retrieves the doors of this clan hall.
+	 * @return A {@code Set} of {@code Door} objects.
 	 */
 	public Set<Door> getDoors()
 	{
@@ -213,8 +231,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Gets all {@link Npc} related to this {@link ClanHall}.
-	 * @return all {@link Npc} related to this {@link ClanHall}
+	 * Retrieves the NPC ids associated with this clan hall.
+	 * @return A {@code Set} of NPC ids.
 	 */
 	public Set<Integer> getNpcs()
 	{
@@ -222,8 +240,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Gets the {@link ClanHallType} of this {@link ClanHall}.
-	 * @return {@link ClanHallType} of this {@link ClanHall} in {@link ClanHallGrade} enum.
+	 * Retrieves the type of this clan hall.
+	 * @return The {@code ClanHallType}.
 	 */
 	public ClanHallType getType()
 	{
@@ -231,8 +249,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Gets the {@link Clan} which own this {@link ClanHall}.
-	 * @return {@link Clan} which own this {@link ClanHall}
+	 * Retrieves the clan that owns this hall.
+	 * @return The owning {@code Clan}, or {@code null} if none.
 	 */
 	public Clan getOwner()
 	{
@@ -240,8 +258,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Gets the {@link Clan} ID which own this {@link ClanHall}.
-	 * @return the {@link Clan} ID which own this {@link ClanHall}
+	 * Retrieves the id of the owning clan.
+	 * @return The owner id, or {@code 0} if none.
 	 */
 	@Override
 	public int getOwnerId()
@@ -251,8 +269,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Set the owner of clan hall
-	 * @param clanId the Id of the clan
+	 * Sets the owner by resolving the clan with the given id.
+	 * @param clanId The id of the clan to set as owner.
 	 */
 	public void setOwner(int clanId)
 	{
@@ -260,8 +278,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Set the clan as owner of clan hall
-	 * @param clan the Clan object
+	 * Assigns or clears the owner, scheduling payment checks when set or resetting hall state when cleared.
+	 * @param clan The {@code Clan} to set as owner, or {@code null} to clear it.
 	 */
 	public void setOwner(Clan clan)
 	{
@@ -301,8 +319,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Gets the due date of clan hall payment
-	 * @return the due date of clan hall payment
+	 * Retrieves the timestamp when the current lease payment expires.
+	 * @return The expiration timestamp.
 	 */
 	public long getPaidUntil()
 	{
@@ -310,8 +328,8 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Set the due date of clan hall payment
-	 * @param paidUntil the due date of clan hall payment
+	 * Sets the payment expiration timestamp.
+	 * @param paidUntil The expiration timestamp.
 	 */
 	public void setPaidUntil(long paidUntil)
 	{
@@ -319,29 +337,46 @@ public class ClanHall extends AbstractResidence
 	}
 	
 	/**
-	 * Gets the next date of clan hall payment
-	 * @return the next date of clan hall payment
+	 * Retrieves the timestamp when the next payment is due.
+	 * @return The next payment time in milliseconds, or {@code 0} if none scheduled.
 	 */
 	public long getNextPayment()
 	{
 		return (_checkPaymentTask != null) ? System.currentTimeMillis() + _checkPaymentTask.getDelay(TimeUnit.MILLISECONDS) : 0;
 	}
 	
+	/**
+	 * Retrieves the owner location.
+	 * @return The owner {@code Location}.
+	 */
 	public Location getOwnerLocation()
 	{
 		return _ownerLocation;
 	}
 	
+	/**
+	 * Retrieves the location where banished players are sent.
+	 * @return The banishment {@code Location}.
+	 */
 	public Location getBanishLocation()
 	{
 		return _banishLocation;
 	}
 	
+	/**
+	 * Retrieves all teleports of this clan hall.
+	 * @return A {@code Set} of {@code ClanHallTeleportHolder} objects.
+	 */
 	public Set<ClanHallTeleportHolder> getTeleportList()
 	{
 		return _teleports;
 	}
 	
+	/**
+	 * Retrieves the teleports available at or below the given function level.
+	 * @param functionLevel The required function level.
+	 * @return A {@code List} of matching {@code ClanHallTeleportHolder} objects.
+	 */
 	public List<ClanHallTeleportHolder> getTeleportList(int functionLevel)
 	{
 		final List<ClanHallTeleportHolder> result = new ArrayList<>();
@@ -356,16 +391,28 @@ public class ClanHall extends AbstractResidence
 		return result;
 	}
 	
+	/**
+	 * Retrieves the minimum bid required for this residence.
+	 * @return The minimum bid.
+	 */
 	public int getMinBid()
 	{
 		return _minBid;
 	}
 	
+	/**
+	 * Retrieves the lease amount for this clan hall.
+	 * @return The lease value.
+	 */
 	public int getLease()
 	{
 		return _lease;
 	}
 	
+	/**
+	 * Retrieves the deposit amount for this clan hall.
+	 * @return The deposit value.
+	 */
 	public int getDeposit()
 	{
 		return _deposit;
@@ -404,6 +451,10 @@ public class ClanHall extends AbstractResidence
 		}
 	}
 	
+	/**
+	 * Returns the class name, residence name and id.
+	 * @return A string describing this clan hall.
+	 */
 	@Override
 	public String toString()
 	{

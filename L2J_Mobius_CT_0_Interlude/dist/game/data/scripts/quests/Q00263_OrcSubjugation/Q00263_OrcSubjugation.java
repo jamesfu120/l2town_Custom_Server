@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Orc Subjugation (263)
+ */
 public class Q00263_OrcSubjugation extends Quest
 {
 	// Items
@@ -54,11 +57,11 @@ public class Q00263_OrcSubjugation extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30346-03.htm"))
+		if (event.equals("30346-03.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 8))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30346-06.htm"))
+		else if (event.equals("30346-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

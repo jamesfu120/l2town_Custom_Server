@@ -24,9 +24,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
@@ -88,6 +88,11 @@ public class Q10416_InSearchOfTheEyeOfArgos extends Quest
 			}
 			case "33851-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -100,7 +105,7 @@ public class Q10416_InSearchOfTheEyeOfArgos extends Quest
 					{
 						addExpAndSp(player, 178732196, 261);
 						giveStoryQuestReward(npc, player);
-						qs.exitQuest(QuestType.ONE_TIME, true);
+						qs.exitQuest(QuestFinishType.ONE_TIME, true);
 						htmltext = event;
 					}
 					else

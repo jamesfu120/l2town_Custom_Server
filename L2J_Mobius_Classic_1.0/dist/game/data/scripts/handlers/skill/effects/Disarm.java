@@ -31,29 +31,57 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Disarm effect implementation.
+ * This class handles the {@code Disarm} effect logic.<br>
+ * It manages the removal of weapons or shields from a target's inventory.
  * @author nBd
  */
 public class Disarm extends AbstractEffect
 {
 	private static final Map<Integer, Integer> _disarmedPlayers = new ConcurrentHashMap<>();
 	
+	/**
+	 * Creates a new instance of the {@code Disarm} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public Disarm(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * This method returns {@code true} only if the target is a {@code Player}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the target is a player, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return effected.isPlayer();
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the value associated with {@code EffectFlag.DISARMED}.
+	 * @return The bitmask representing the disarm effect flag.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.DISARMED.getMask();
 	}
 	
+	/**
+	 * This method handles the logic when a disarm effect begins.<br>
+	 * It removes the weapon from the right hand of the target player.<br>
+	 * The removed item is then tracked in the internal map.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The item involved in the interaction.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -80,6 +108,14 @@ public class Disarm extends AbstractEffect
 		_disarmedPlayers.put(player.getObjectId(), itemToDisarm.getObjectId());
 	}
 	
+	/**
+	 * Handles the logic when a {@code Disarm} effect ends.<br>
+	 * This method restores the item to the player's equipment.<br>
+	 * It updates the inventory and sends a packet to the client.
+	 * @param effector The creature that applied the effect.
+	 * @param effected The creature that was affected by the effect.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

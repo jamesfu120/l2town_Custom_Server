@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding a player's contribution to their pledge.<br>
+ * It is used to synchronize the current contribution status between the server and the client.
  * @author Mobius
  */
 public class ExPledgeContributionInfo extends ServerPacket
@@ -52,6 +54,13 @@ public class ExPledgeContributionInfo extends ServerPacket
 		10600
 	};
 	
+	/**
+	 * Creates a new {@code ExPledgeContributionInfo} packet for a specific player.<br>
+	 * This constructor initializes the data needed to send contribution information.<br>
+	 * It retrieves the previous claims from the {@code PlayerVariables}.
+	 * @param player The {@code Player} who is receiving the packet.
+	 * @param cycle A boolean flag indicating if the current cycle is active.
+	 */
 	public ExPledgeContributionInfo(Player player, boolean cycle)
 	{
 		_player = player;

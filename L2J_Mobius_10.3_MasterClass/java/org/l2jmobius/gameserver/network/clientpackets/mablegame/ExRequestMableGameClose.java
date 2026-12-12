@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.data.xml.MableGameData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
+/**
+ * Handles the request from a client to close the {@code MableGame} instance.<br>
+ * This packet is used to terminate the game session and return the player to the normal state.
+ */
 public class ExRequestMableGameClose extends ClientPacket
 {
 	@Override

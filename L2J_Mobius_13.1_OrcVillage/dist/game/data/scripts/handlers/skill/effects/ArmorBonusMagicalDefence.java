@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a magical defense bonus to an actor's armor.<br>
+ * This effect modifies the {@code Stat} associated with magical protection.
  * @author Norvox
  */
 public class ArmorBonusMagicalDefence extends AbstractStatEffect
@@ -39,6 +41,12 @@ public class ArmorBonusMagicalDefence extends AbstractStatEffect
 	private final List<Integer> _paperdollSlots = new ArrayList<>();
 	private final ArmorMagicalDefenceType _defenceType;
 	
+	/**
+	 * Creates a new instance of {@code ArmorBonusMagicalDefence}.<br>
+	 * This constructor initializes the effect based on specific equipment slots.<br>
+	 * It determines which inventory slots and defense types to apply.
+	 * @param params The {@code StatSet} containing configuration data like the slot name.
+	 */
 	public ArmorBonusMagicalDefence(StatSet params)
 	{
 		super(params, Stat.ARMOR_BONUS_MAGICAL_DEFENCE);
@@ -94,12 +102,27 @@ public class ArmorBonusMagicalDefence extends AbstractStatEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * This method verifies if the {@code effected} creature is a {@code Player}.<br>
+	 * It also checks if the player has any equipment equipped.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to apply the effect.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canPump(Creature effector, Creature effected, Skill skill)
 	{
 		return effected.isPlayer() && (getEquippedCount(effected.asPlayer()) > 0);
 	}
 	
+	/**
+	 * Applies the magical defense bonus to a target creature.<br>
+	 * This method updates the stats based on the equipped items of the player.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
@@ -107,6 +130,12 @@ public class ArmorBonusMagicalDefence extends AbstractStatEffect
 		effected.getStat().mergeAdd(_addStat, _amount * getEquippedCount(effected.asPlayer()));
 	}
 	
+	/**
+	 * Calculates how many items are currently equipped in specific slots.<br>
+	 * It checks the {@code Player} inventory for non-null items.
+	 * @param player The {@code Player} whose inventory will be checked.
+	 * @return The total number of occupied paperdoll slots.
+	 */
 	private int getEquippedCount(Player player)
 	{
 		int count = 0;

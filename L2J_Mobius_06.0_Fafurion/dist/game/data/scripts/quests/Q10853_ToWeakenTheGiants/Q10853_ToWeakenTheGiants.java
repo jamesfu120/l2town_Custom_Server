@@ -86,6 +86,11 @@ public final class Q10853_ToWeakenTheGiants extends Quest
 			}
 			case "giantchaser_officer_q10853_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

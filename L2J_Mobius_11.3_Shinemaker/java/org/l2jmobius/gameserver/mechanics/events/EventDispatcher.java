@@ -30,19 +30,24 @@ import org.l2jmobius.gameserver.mechanics.events.listeners.AbstractEventListener
 import org.l2jmobius.gameserver.mechanics.events.returns.AbstractEventReturn;
 
 /**
+ * Dispatches game events to the registered listeners of one or more containers.
  * @author UnAfraid, Mobius
  */
 public class EventDispatcher
 {
 	private static final Logger LOGGER = Logger.getLogger(EventDispatcher.class.getName());
 	
+	/**
+	 * Creates the {@code EventDispatcher} singleton.
+	 */
 	protected EventDispatcher()
 	{
 	}
 	
 	/**
-	 * @param type EventType
-	 * @return {@code true} if global containers have a listener of the given type.
+	 * Checks whether any listener is registered globally for the event type.
+	 * @param type The {@code EventType} to check.
+	 * @return {@code true} if a listener exists, {@code false} otherwise.
 	 */
 	public boolean hasListener(EventType type)
 	{
@@ -50,9 +55,10 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param type EventType
-	 * @param container ListenersContainer
-	 * @return {@code true} if container has a listener of the given type.
+	 * Checks whether a listener for the event type exists globally or in the container.
+	 * @param type The {@code EventType} to check.
+	 * @param container The {@code ListenersContainer} to search.
+	 * @return {@code true} if a listener exists, {@code false} otherwise.
 	 */
 	public boolean hasListener(EventType type, ListenersContainer container)
 	{
@@ -60,9 +66,10 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param type EventType
-	 * @param containers ListenersContainer...
-	 * @return {@code true} if containers have a listener of the given type.
+	 * Checks whether a listener for the event type exists globally or in any container.
+	 * @param type The {@code EventType} to check.
+	 * @param containers The {@code ListenersContainer} objects to search.
+	 * @return {@code true} if a listener exists, {@code false} otherwise.
 	 */
 	public boolean hasListener(EventType type, ListenersContainer... containers)
 	{
@@ -83,9 +90,10 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param <T>
-	 * @param event
-	 * @return
+	 * Notifies all global listeners of the event and returns the result.
+	 * @param <T> The {@code AbstractEventReturn} subtype returned.
+	 * @param event The event to process.
+	 * @return The notification result as a {@code T}.
 	 */
 	public <T extends AbstractEventReturn> T notifyEvent(IBaseEvent event)
 	{
@@ -93,10 +101,11 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param <T>
-	 * @param event
-	 * @param callbackClass
-	 * @return
+	 * Notifies all global listeners and casts the result to the callback type.
+	 * @param <T> The {@code AbstractEventReturn} subtype returned.
+	 * @param event The event to process.
+	 * @param callbackClass The expected return type.
+	 * @return The result as a {@code T}.
 	 */
 	public <T extends AbstractEventReturn> T notifyEvent(IBaseEvent event, Class<T> callbackClass)
 	{
@@ -104,10 +113,11 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param <T>
-	 * @param event
-	 * @param container
-	 * @return
+	 * Notifies all listeners in the container and returns the result.
+	 * @param <T> The {@code AbstractEventReturn} subtype returned.
+	 * @param event The event to process.
+	 * @param container The {@code ListenersContainer} holding the listeners.
+	 * @return The result as a {@code T}.
 	 */
 	public <T extends AbstractEventReturn> T notifyEvent(IBaseEvent event, ListenersContainer container)
 	{
@@ -115,11 +125,12 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param <T>
-	 * @param event
-	 * @param container
-	 * @param callbackClass
-	 * @return
+	 * Notifies container then global listeners, returning the result or {@code null} on error.
+	 * @param <T> The {@code AbstractEventReturn} subtype returned.
+	 * @param event The event to process.
+	 * @param container The {@code ListenersContainer} holding the listeners.
+	 * @param callbackClass The expected return type.
+	 * @return The result, or {@code null} if an error occurs.
 	 */
 	public <T extends AbstractEventReturn> T notifyEvent(IBaseEvent event, ListenersContainer container, Class<T> callbackClass)
 	{
@@ -136,9 +147,10 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * Executing current listener notification asynchronously
-	 * @param event
-	 * @param container
+	 * Asynchronously notifies all listeners in the container.
+	 * @param event The event to process.
+	 * @param container The {@code ListenersContainer} to notify.
+	 * @throws NullPointerException If {@code event} is {@code null}.
 	 */
 	public void notifyEventAsync(IBaseEvent event, ListenersContainer container)
 	{
@@ -151,9 +163,10 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * Executing current listener notification asynchronously
-	 * @param event
-	 * @param containers
+	 * Asynchronously notifies all listeners in the containers.
+	 * @param event The event to process.
+	 * @param containers The {@code ListenersContainer} objects to notify.
+	 * @throws NullPointerException If {@code event} is {@code null}.
 	 */
 	public void notifyEventAsync(IBaseEvent event, ListenersContainer... containers)
 	{
@@ -166,11 +179,13 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param <T>
-	 * @param event
-	 * @param container
-	 * @param callbackClass
-	 * @return
+	 * Notifies container then global listeners, returning the result or {@code null} on error.
+	 * @param <T> The {@code AbstractEventReturn} subtype returned.
+	 * @param event The event to process.
+	 * @param container The {@code ListenersContainer} to notify.
+	 * @param callbackClass The expected return type.
+	 * @return The result, or {@code null}.
+	 * @throws NullPointerException If {@code event} is {@code null}.
 	 */
 	private <T extends AbstractEventReturn> T notifyEventToSingleContainer(IBaseEvent event, ListenersContainer container, Class<T> callbackClass)
 	{
@@ -205,11 +220,13 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param <T>
-	 * @param event
-	 * @param containers
-	 * @param callbackClass
-	 * @return
+	 * Notifies the containers then global listeners, returning the result or {@code null} on error.
+	 * @param <T> The {@code AbstractEventReturn} subtype returned.
+	 * @param event The event to process.
+	 * @param containers The {@code ListenersContainer} array to notify.
+	 * @param callbackClass The expected return type.
+	 * @return The result, or {@code null}.
+	 * @throws NullPointerException If {@code event} is {@code null}.
 	 */
 	private <T extends AbstractEventReturn> T notifyEventToMultipleContainers(IBaseEvent event, ListenersContainer[] containers, Class<T> callbackClass)
 	{
@@ -250,11 +267,13 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param <T>
-	 * @param event
-	 * @param container
-	 * @param callbackClass
-	 * @return {@link AbstractEventReturn} object that may keep data from the first listener, or last that breaks notification.
+	 * Notifies container then global listeners, continuing only while not aborted.
+	 * @param <T> The {@code AbstractEventReturn} subtype returned.
+	 * @param event The event to process.
+	 * @param container The {@code ListenersContainer} to check first.
+	 * @param callbackClass The expected return type.
+	 * @return The result as a {@code T}.
+	 * @throws NullPointerException If {@code event} is {@code null}.
 	 */
 	private <T extends AbstractEventReturn> T notifyEventImpl(IBaseEvent event, ListenersContainer container, Class<T> callbackClass)
 	{
@@ -280,12 +299,13 @@ public class EventDispatcher
 	}
 	
 	/**
-	 * @param <T>
-	 * @param listeners
-	 * @param event
-	 * @param returnBackClass
-	 * @param callbackValue
-	 * @return
+	 * Notifies a collection of listeners, handling return overrides and abort signals while isolating per-listener exceptions.
+	 * @param <T> The {@code AbstractEventReturn} subtype returned.
+	 * @param listeners The {@code AbstractEventListener} objects to notify.
+	 * @param event The event being processed.
+	 * @param returnBackClass The {@code Class} used to cast the result.
+	 * @param callbackValue The initial return value.
+	 * @return The final result as a {@code T}.
 	 */
 	private <T extends AbstractEventReturn> T notifyToListeners(Collection<AbstractEventListener> listeners, IBaseEvent event, Class<T> returnBackClass, T callbackValue)
 	{
@@ -318,6 +338,10 @@ public class EventDispatcher
 		return callback;
 	}
 	
+	/**
+	 * Retrieves the singleton {@code EventDispatcher} instance.
+	 * @return The single {@code EventDispatcher} instance.
+	 */
 	public static EventDispatcher getInstance()
 	{
 		return SingletonHolder.INSTANCE;

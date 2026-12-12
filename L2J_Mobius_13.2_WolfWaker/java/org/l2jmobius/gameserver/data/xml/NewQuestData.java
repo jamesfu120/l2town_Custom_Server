@@ -29,13 +29,16 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the parsing of quest data from XML files.<br>
+ * It maps raw XML elements into {@code NewQuest} objects for use in the game server.
  * @author Magik
  */
 public class NewQuestData implements IXmlReader
@@ -44,11 +47,20 @@ public class NewQuestData implements IXmlReader
 	
 	private final Map<Integer, NewQuest> _newQuestData = new LinkedHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code NewQuestData} class.<br>
+	 * This constructor calls the {@code load()} method to populate quest data.
+	 */
 	protected NewQuestData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the new quest data from the XML file.<br>
+	 * This method clears existing data before parsing the file.<br>
+	 * It logs the total number of quests loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -57,6 +69,13 @@ public class NewQuestData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _newQuestData.size() + " new quest data.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate quest data.<br>
+	 * This method reads locations, conditions, rewards, and goals from the XML file.<br>
+	 * The parsed information is stored in the internal quest map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the loaded data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -79,12 +98,12 @@ public class NewQuestData implements IXmlReader
 			// Parse rewards.
 			forEach(questNode, "rewards", rewardsNode ->
 			{
-				
 				final List<ItemHolder> rewardItems = new ArrayList<>();
 				forEach(rewardsNode, "items", itemsNode -> forEach(itemsNode, "item", itemNode ->
 				{
-					final int itemId = parseInteger(itemNode.getAttributes(), "id");
-					final int itemCount = parseInteger(itemNode.getAttributes(), "count");
+					final NamedNodeMap itemAttrs = itemNode.getAttributes();
+					final int itemId = parseInteger(itemAttrs, "id");
+					final int itemCount = parseInteger(itemAttrs, "count");
 					final ItemHolder rewardItem = new ItemHolder(itemId, itemCount);
 					rewardItems.add(rewardItem);
 				}));
@@ -105,9 +124,11 @@ public class NewQuestData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a quest by its unique ID.
-	 * @param id the unique identifier of the quest.
-	 * @return the {@code NewQuest} instance corresponding to the specified ID, or {@code null} if no quest is found.
+	 * Retrieves a specific quest based on its unique identifier.<br>
+	 * This method searches the internal data map for the provided {@code id}.<br>
+	 * It returns {@code null} if no quest is found with that ID.
+	 * @param id The unique identification number of the quest to find.
+	 * @return The corresponding {@code NewQuest} object, or {@code null} if not found.
 	 */
 	public NewQuest getQuestById(int id)
 	{
@@ -115,14 +136,20 @@ public class NewQuestData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a collection of all available quests.
-	 * @return a {@code Collection} containing all {@code NewQuest} instances stored in the system.
+	 * Retrieves all loaded quest data.<br>
+	 * This method returns a collection of {@code NewQuest} objects.
+	 * @return A {@code Collection} containing all {@code NewQuest} entries.
 	 */
 	public Collection<NewQuest> getQuests()
 	{
 		return _newQuestData.values();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code NewQuestData}.<br>
+	 * This method provides a global access point to the quest data.
+	 * @return The single instance of {@code NewQuestData}.
+	 */
 	public static NewQuestData getInstance()
 	{
 		return NewQuestData.SingletonHolder.INSTANCE;

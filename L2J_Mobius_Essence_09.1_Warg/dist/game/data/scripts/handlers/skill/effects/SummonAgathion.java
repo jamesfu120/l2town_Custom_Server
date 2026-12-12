@@ -28,13 +28,20 @@ import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoCubic;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Agathion effect implementation.
+ * Handles the logic for the {@code SummonAgathion} skill effect.<br>
+ * This class manages the spawning and behavior of the Agathion entity.
  * @author Zoey76
  */
 public class SummonAgathion extends AbstractEffect
 {
 	private final int _npcId;
 	
+	/**
+	 * Creates a new instance of the {@code SummonAgathion} effect.<br>
+	 * This constructor initializes the required NPC data from the provided stats.<br>
+	 * It throws an exception if the {@code params} object is empty.
+	 * @param params The {@code StatSet} containing the necessary parameters like {@code npcId}.
+	 */
 	public SummonAgathion(StatSet params)
 	{
 		if (params.isEmpty())
@@ -45,12 +52,26 @@ public class SummonAgathion extends AbstractEffect
 		_npcId = params.getInt("npcId", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for summoning an Agathion.<br>
+	 * This method updates the player's Agathion ID and sends the necessary network packets.<br>
+	 * It also triggers the {@code ON_PLAYER_SUMMON_AGATHION} event if a listener exists.
+	 * @param effector The creature who performed the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -189,6 +189,8 @@
 			<param name="Skill02_Dist_Max" value="200" />
 			<param name="Skill03_Target" value="4" />
 			<param name="Skill03_Type" value="3" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5316" level="5" /> <!-- NPC(party) -Magic Single Long Range DD - Water -->
 			<skill name="Skill02_ID" id="5318" level="5" /> <!-- NPC(party) -Magic Range Close Range DD - Water -->
 			<skill name="Skill03_ID" id="4065" level="11" /> <!-- NPC Heal -->
@@ -275,6 +277,10 @@
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="600" />
 			<param name="Skill04_Target" value="3" />
+			<param name="Skill01_Probablity" value="500" />
+			<param name="Skill02_Probablity" value="500" />
+			<param name="Skill03_Probablity" value="300" />
+			<param name="Skill04_Probablity" value="50" />
 			<skill name="Skill01_ID" id="5501" level="1" /> <!-- Stuns -->
 			<skill name="Skill02_ID" id="5500" level="1" /> <!-- Black Dragon Claw -->
 			<skill name="Skill03_ID" id="5502" level="1" /> <!-- Stuns -->
@@ -347,7 +353,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1421.00103" hpRegen="5.5" mp="747.8" mpRegen="2.1" />
-			<attack physical="305.54906" magical="208.6504" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="305.54906" magical="208.6504" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="200.23844" magical="146.5258" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -613,6 +619,12 @@
 			<param name="Skill03_Dist_Max" value="250" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill03_Probablity" value="10000" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5505" level="1" /> <!-- Fire Blossom -->
 			<skill name="Skill02_ID" id="5509" level="1" /> <!-- Fire Power -->
 			<skill name="Skill03_ID" id="5513" level="1" /> <!-- Fire Taint -->
@@ -711,6 +723,12 @@
 			<param name="Skill03_Dist_Max" value="250" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill03_Probablity" value="10000" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5506" level="1" /> <!-- Water Blossom -->
 			<skill name="Skill02_ID" id="5510" level="1" /> <!-- Water Power -->
 			<skill name="Skill03_ID" id="5514" level="1" /> <!-- Water Taint -->
@@ -812,6 +830,12 @@
 			<param name="Skill03_Dist_Max" value="250" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill03_Probablity" value="10000" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5507" level="1" /> <!-- Wind Blossom -->
 			<skill name="Skill02_ID" id="5511" level="1" /> <!-- Wind Power -->
 			<skill name="Skill03_ID" id="5515" level="1" /> <!-- Wind Taint -->
@@ -904,6 +928,12 @@
 			<param name="Skill03_Dist_Max" value="250" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="3" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill03_Probablity" value="10000" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5508" level="1" /> <!-- Earth Blossom -->
 			<skill name="Skill02_ID" id="5512" level="1" /> <!-- Earth Power -->
 			<skill name="Skill03_ID" id="5516" level="1" /> <!-- Earth Taint -->
@@ -1032,7 +1062,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4234.06312688557" hpRegen="8.5" mp="1846.8" mpRegen="3" />
-			<attack physical="1209.73000893721" magical="840.581560388208" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1209.73000893721" magical="840.581560388208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="368.135300350877" magical="269.385436491228" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1072,7 +1102,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4234.06312688557" hpRegen="8.5" mp="1846.8" mpRegen="3" />
-			<attack physical="1209.73000893721" magical="840.581560388208" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1209.73000893721" magical="840.581560388208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="368.135300350877" magical="269.385436491228" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1212,7 +1242,7 @@
 		<acquire exp="814824" sp="99743.1814315877" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="109735.575864469" hpRegen="52.8166369725043" mp="720.0" mpRegen="2.1" />
-			<attack physical="897.1817451697" magical="612.658813166547" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="897.1817451697" magical="612.658813166547" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="586.98906" magical="286.36" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1260,7 +1290,7 @@
 		<acquire exp="939496" sp="133510.802646198" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="154029.954705898" hpRegen="70.1991595616828" mp="1007.0" mpRegen="2.4" />
-			<attack physical="1574.55774540111" magical="1075.21882532739" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1574.55774540111" magical="1075.21882532739" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="728.44779" magical="355.36" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1405,7 +1435,7 @@
 		<acquire exp="1365139" sp="197070.587010498" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="214389.061423525" hpRegen="90.4177394244705" mp="1708.8" mpRegen="3" />
-			<attack physical="3111.31464337673" magical="2124.62457584495" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3111.31464337673" magical="2124.62457584495" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1036.83381" magical="505.8" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="100" />
@@ -1477,7 +1507,7 @@
 		<acquire exp="3539612" sp="991696.285747042" raidPoints="930" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="309907.557189244" hpRegen="33.2475941841315" mp="1674.8" mpRegen="3" />
-			<attack physical="594.243196720861" magical="115.335636902663" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="594.243196720861" magical="115.335636902663" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="921.7125" magical="449.64" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="150" />
@@ -1542,7 +1572,7 @@
 		<acquire exp="3658389" sp="1026321.52173685" raidPoints="938" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="319298.066079636" hpRegen="34.2550295355049" mp="1777.4" mpRegen="3" />
-			<attack physical="623.117691655907" magical="125.474229315868" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="623.117691655907" magical="125.474229315868" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="972.386110863905" magical="474.365822485207" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="150" />
@@ -1626,7 +1656,7 @@
 		<acquire exp="3745533" sp="1082906.79446444" raidPoints="971" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="325715.957207836" hpRegen="34.9435556291686" mp="1846.8" mpRegen="3" />
-			<attack physical="643.033547458868" magical="132.116420113434" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="643.033547458868" magical="132.116420113434" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1005.7282140355" magical="490.630579881657" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="150" />
@@ -1691,7 +1721,7 @@
 		<acquire exp="3745533" sp="1082906.79446444" raidPoints="971" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="325715.957207836" hpRegen="34.9435556291686" mp="1846.8" mpRegen="3" />
-			<attack physical="643.033547458868" magical="132.116420113434" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="643.033547458868" magical="132.116420113434" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1005.7282140355" magical="490.630579881657" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="100" />
@@ -1743,7 +1773,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="57629.963204769" hpRegen="7.78867305673077" mp="1507.8" mpRegen="3" />
-			<attack physical="428.978770045773" magical="102.534465428612" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="428.978770045773" magical="102.534465428612" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="430.9824105" magical="420.498" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="130" />
@@ -1792,7 +1822,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="58591.5471939677" hpRegen="7.90115198640846" mp="1540.8" mpRegen="3" />
-			<attack physical="439.902770141518" magical="105.292634546515" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="439.902770141518" magical="105.292634546515" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="437.1091425" magical="426.474" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="130" />
@@ -1840,7 +1870,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="60370.9750823595" hpRegen="8.11364167672888" mp="1607.4" mpRegen="3" />
-			<attack physical="459.199396852777" magical="111.023360116077" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="459.199396852777" magical="111.023360116077" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="449.1458235" magical="438.228" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -1889,7 +1919,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="59504.1556435027" hpRegen="8.00935879323858" mp="1574.0" mpRegen="3" />
-			<attack physical="449.963472088467" magical="108.971985914937" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="449.963472088467" magical="108.971985914937" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="443.1654855" magical="432.378" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -1937,7 +1967,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="59504.1556435027" hpRegen="8.00935879323858" mp="1574.0" mpRegen="3" />
-			<attack physical="449.963472088467" magical="108.971985914937" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="449.963472088467" magical="108.971985914937" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="443.1654855" magical="432.378" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="100" />
@@ -1986,7 +2016,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="60370.9750823595" hpRegen="8.11364167672888" mp="1607.4" mpRegen="3" />
-			<attack physical="459.199396852777" magical="111.023360116077" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="459.199396852777" magical="111.023360116077" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="449.1458235" magical="438.228" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="100" />
@@ -2037,7 +2067,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="58591.5471939677" hpRegen="7.90115198640846" mp="1540.8" mpRegen="3" />
-			<attack physical="439.902770141518" magical="105.292634546515" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="439.902770141518" magical="105.292634546515" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="437.1091425" magical="426.474" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="130" />
@@ -2091,7 +2121,7 @@
 		<acquire exp="3004657" sp="406482.586994397" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="436294.588865472" hpRegen="186.30557254141" mp="1812.0" mpRegen="3" />
-			<attack physical="1816.9154129765" magical="1073.23050730418" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1816.9154129765" magical="1073.23050730418" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1092.54760217647" magical="532.982470588235" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -2170,7 +2200,7 @@
 		<acquire exp="3004657" sp="406482.586994397" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="436294.588865472" hpRegen="186.30557254141" mp="1812.0" mpRegen="3" />
-			<attack physical="1816.9154129765" magical="1073.23050730418" random="30" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
+			<attack physical="1816.9154129765" magical="1073.23050730418" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
 			<defence physical="1092.54760217647" magical="532.982470588235" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="130" />
@@ -2249,7 +2279,7 @@
 		<acquire exp="3100451" sp="410691.765514266" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="130" />
@@ -2331,7 +2361,7 @@
 		<acquire exp="3100451" sp="410691.765514266" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -2403,7 +2433,7 @@
 		<acquire exp="3100451" sp="410691.765514266" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="130" />
@@ -2480,7 +2510,7 @@
 		<acquire exp="3100451" sp="410691.765514266" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -2554,7 +2584,7 @@
 		<acquire exp="3100451" sp="410691.765514266" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="130" />
@@ -2704,7 +2734,7 @@
 		<acquire exp="3100451" sp="410691.765514266" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -2775,7 +2805,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -2845,7 +2875,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -2931,7 +2961,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -3001,7 +3031,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="130" />
@@ -3153,7 +3183,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -3225,7 +3255,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -3301,7 +3331,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="130" />
@@ -3377,7 +3407,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="130" />
@@ -3453,7 +3483,7 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1845.69199234965" magical="1103.56024381395" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1110.90240635294" magical="541.938352941177" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="130" />
@@ -3543,7 +3573,7 @@
 			<attack physical="1732.89961795948" magical="984.65035778871" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="1036.83381" magical="505.8" evasion="-18" />
 			<attribute>
-				<attack type="HOLY" value="130" />
+				<attack type="DARK" value="150" />
 				<defence fire="150" water="150" wind="150" earth="150" holy="180" dark="120" default="150" />
 			</attribute>
 			<speed>
@@ -3617,10 +3647,10 @@
 		<acquire exp="2911026" sp="402310.378317964" raidPoints="349.3" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="431974.840460863" hpRegen="184.460962912287" mp="1777.4" mpRegen="3" />
-			<attack physical="1767.73090028046" magical="1023.84622869335" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1767.73090028046" magical="1023.84622869335" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1061.58432" magical="517.88" evasion="-18" />
 			<attribute>
-				<attack type="HOLY" value="150" />
+				<attack type="DARK" value="150" />
 				<defence fire="170" water="170" wind="170" earth="170" holy="200" dark="120" default="150" />
 			</attribute>
 			<speed>
@@ -3701,10 +3731,10 @@
 		<acquire exp="3100451" sp="410691.765514266" raidPoints="361.2" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="440657.534754126" hpRegen="188.168628266824" mp="1846.8" mpRegen="3" />
-			<attack physical="1803.2622913761" magical="1053.40504182267" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1803.2622913761" magical="1053.40504182267" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1085.36442" magical="529.48" evasion="-18" />
 			<attribute>
-				<attack type="HOLY" value="200" />
+				<attack type="DARK" value="150" />
 				<defence fire="180" water="180" wind="180" earth="180" holy="230" dark="140" default="170" />
 			</attribute>
 			<speed>
@@ -3774,9 +3804,9 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8710.724385" hpRegen="115.221222" mp="1641.0" mpRegen="3" />
 			<attack physical="4918.273235" magical="3539.30916" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="1348.28" magical="493.3" />
+			<defence physical="1348.28" magical="493.3" evasion="-18" />
 			<attribute>
-				<attack type="HOLY" value="120" />
+				<attack type="FIRE" value="150" />
 				<defence fire="100" water="100" wind="100" earth="100" holy="160" dark="80" default="95" />
 			</attribute>
 			<speed>
@@ -3827,9 +3857,9 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8760.506415" hpRegen="114.51642376" mp="1708.8" mpRegen="3" />
 			<attack physical="5132.039926" magical="3693.196354" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1382.44" magical="505.8" />
+			<defence physical="1382.44" magical="505.8" evasion="-18" />
 			<attribute>
-				<attack type="HOLY" value="130" />
+				<attack type="FIRE" value="150" />
 				<defence fire="150" water="150" wind="150" earth="150" holy="180" dark="120" default="150" />
 			</attribute>
 			<speed>
@@ -3877,10 +3907,10 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8789.78771" hpRegen="113.56314868" mp="1777.4" mpRegen="3" />
-			<attack physical="5437.186036" magical="3988.349521" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="1415.44" magical="517.88" />
+			<attack physical="5437.186036" magical="3988.349521" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="1415.44" magical="517.88" evasion="-18" />
 			<attribute>
-				<attack type="HOLY" value="150" />
+				<attack type="FIRE" value="150" />
 				<defence fire="170" water="170" wind="170" earth="170" holy="200" dark="120" default="150" />
 			</attribute>
 			<speed>
@@ -4015,7 +4045,7 @@
 		<acquire exp="2706502" sp="353878.341138528" raidPoints="287" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="419270.52430393" hpRegen="179.035993279912" mp="1674.8" mpRegen="3" />
-			<attack physical="1715.74219599948" magical="974.826217605108" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1715.74219599948" magical="974.826217605108" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<attribute>
 				<attack type="HOLY" value="130" />
@@ -4094,7 +4124,7 @@
 		<acquire exp="2853103" sp="373311.198313718" raidPoints="303.8" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="431974.840460863" hpRegen="184.460962912287" mp="1777.4" mpRegen="3" />
-			<attack physical="1767.73090028046" magical="1023.84622869335" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1767.73090028046" magical="1023.84622869335" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1061.58432" magical="517.88" evasion="-18" />
 			<attribute>
 				<attack type="HOLY" value="150" />
@@ -4175,7 +4205,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8551.933905" hpRegen="115.87986324" mp="1507.8" mpRegen="3" />
 			<attack physical="4397.836272" magical="3117.769177" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="1277" magical="467.22" />
+			<defence physical="1277" magical="467.22" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4226,7 +4256,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8678.43869" hpRegen="115.48155276" mp="1607.4" mpRegen="3" />
 			<attack physical="4791.0733" magical="3435.684243" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1330.8" magical="486.92" />
+			<defence physical="1330.8" magical="486.92" evasion="-18" />
 			<attribute>
 				<attack type="HOLY" value="100" />
 				<defence fire="90" water="90" wind="90" earth="90" holy="150" dark="60" default="85" />
@@ -4276,8 +4306,8 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8760.506415" hpRegen="114.51642376" mp="1708.8" mpRegen="3" />
-			<attack physical="5132.039926" magical="3693.196354" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="1382.44" magical="505.8" />
+			<attack physical="5132.039926" magical="3693.196354" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="1382.44" magical="505.8" evasion="-18" />
 			<attribute>
 				<attack type="HOLY" value="130" />
 				<defence fire="150" water="150" wind="150" earth="150" holy="180" dark="120" default="150" />
@@ -4478,6 +4508,8 @@
 	</npc>
 	<npc id="25667" level="82" type="RaidBoss" name="Cannibalistic Stakato Chief" title="Shadow of Violence">
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" /> <!-- NPC(party) - Physical Single Close Range Attack - Earth -->
 			<skill name="Skill02_ID" id="5352" level="1" /> <!-- NPC(party) - Physical Range Close Range Attack - Earth -->
 			<skill name="summon_display_skill" id="4161" level="1" /> <!-- Summon PC -->
@@ -4539,6 +4571,8 @@
 	</npc>
 	<npc id="25668" level="82" type="RaidBoss" name="Cannibalistic Stakato Chief" title="Shadow of Violence">
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" /> <!-- NPC(party) - Physical Single Close Range Attack - Earth -->
 			<skill name="Skill02_ID" id="5352" level="1" /> <!-- NPC(party) - Physical Range Close Range Attack - Earth -->
 			<skill name="summon_display_skill" id="4161" level="1" /> <!-- Summon PC -->
@@ -4600,6 +4634,8 @@
 	</npc>
 	<npc id="25669" level="82" type="RaidBoss" name="Cannibalistic Stakato Chief" title="Shadow of Violence">
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" /> <!-- NPC(party) - Physical Single Close Range Attack - Earth -->
 			<skill name="Skill02_ID" id="5352" level="1" /> <!-- NPC(party) - Physical Range Close Range Attack - Earth -->
 			<skill name="summon_display_skill" id="4161" level="1" /> <!-- Summon PC -->
@@ -4661,6 +4697,8 @@
 	</npc>
 	<npc id="25670" level="82" type="RaidBoss" name="Cannibalistic Stakato Chief" title="Shadow of Violence">
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" /> <!-- NPC(party) - Physical Single Close Range Attack - Earth -->
 			<skill name="Skill02_ID" id="5352" level="1" /> <!-- NPC(party) - Physical Range Close Range Attack - Earth -->
 			<skill name="summon_display_skill" id="4161" level="1" /> <!-- Summon PC -->
@@ -4980,7 +5018,7 @@
 			<skill id="5464" level="1" /> <!-- Wind Attacks -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="false" />
+		<ai type="ARCHER" aggroRange="300" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />

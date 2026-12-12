@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.managers.PremiumManager;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the admin command for managing player premium status.<br>
+ * This class allows administrators to grant or remove premium privileges from a {@code Player}. It interacts with the {@code PremiumManager} and updates the user's status accordingly.
  * @author Mobius
  */
 public class AdminPremium implements IAdminCommandHandler
@@ -49,6 +51,14 @@ public class AdminPremium implements IAdminCommandHandler
 		"admin_premium_remove"
 	};
 	
+	/**
+	 * Processes administrative commands related to premium status.<br>
+	 * This method handles adding, removing, and viewing premium information for accounts.<br>
+	 * It sends the appropriate HTML menu or feedback to the player.
+	 * @param command The string input received from the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -118,6 +128,14 @@ public class AdminPremium implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Grants premium status to a specific account.<br>
+	 * This method updates the expiration time based on the provided months.<br>
+	 * It also sends a confirmation message to the {@code admin}.
+	 * @param admin The {@code Player} who is executing the command.
+	 * @param months The number of months to add to the premium status.
+	 * @param accountName The name of the account receiving the premium.
+	 */
 	private void addPremiumStatus(Player admin, int months, String accountName)
 	{
 		if (!PremiumSystemConfig.PREMIUM_SYSTEM_ENABLED)
@@ -132,6 +150,13 @@ public class AdminPremium implements IAdminCommandHandler
 		admin.sendMessage(entityType + accountName + " will now have premium status until " + PREMIUM_FORMAT.format(Instant.ofEpochMilli(PremiumManager.getInstance().getPremiumExpiration(accountName)).atZone(ZoneId.systemDefault())) + ".");
 	}
 	
+	/**
+	 * Displays the premium status of a specific account to an administrator.<br>
+	 * It checks if the premium system is enabled before sending the message.<br>
+	 * The output shows the expiration date or states that no premium exists.
+	 * @param admin The {@code Player} who is executing the command.
+	 * @param accountName The name of the account to check.
+	 */
 	private void viewPremiumInfo(Player admin, String accountName)
 	{
 		if (!PremiumSystemConfig.PREMIUM_SYSTEM_ENABLED)
@@ -151,6 +176,13 @@ public class AdminPremium implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Removes the premium status from a specific account.<br>
+	 * This method checks if the premium system is enabled before proceeding.<br>
+	 * It notifies the {@code admin} of the result via a chat message.
+	 * @param admin The {@code Player} who is executing the command.
+	 * @param accountName The name of the account to remove premium from.
+	 */
 	private void removePremium(Player admin, String accountName)
 	{
 		if (!PremiumSystemConfig.PREMIUM_SYSTEM_ENABLED)
@@ -171,6 +203,11 @@ public class AdminPremium implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available administrative premium commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

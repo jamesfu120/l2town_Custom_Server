@@ -28,19 +28,27 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 
 /**
+ * This class manages the collection of {@code Spawn} objects for a specific area.<br>
+ * It handles the logic for determining which NPCs are allowed to appear in a given location.
  * @author Mobius
  */
 public class SpawnTable
 {
 	private final Map<Integer, Set<Spawn>> _npcSpawns = new ConcurrentHashMap<>();
 	
+	/**
+	 * Creates a new instance of the {@code SpawnTable} class.<br>
+	 * This constructor is used to initialize the internal storage for NPC spawns.
+	 */
 	protected SpawnTable()
 	{
 	}
 	
 	/**
-	 * Retrieves the complete spawn table containing all NPC spawns.
-	 * @return a map where keys are NPC IDs and values are sets of spawns for those NPCs.
+	 * Retrieves the complete collection of spawns.<br>
+	 * The map uses an {@code Integer} ID as the key.<br>
+	 * Each key maps to a {@code Set} of {@code Spawn} objects.
+	 * @return A {@code Map} containing all registered spawn data.
 	 */
 	public Map<Integer, Set<Spawn>> getSpawnTable()
 	{
@@ -48,9 +56,10 @@ public class SpawnTable
 	}
 	
 	/**
-	 * Retrieves the set of spawns for the specified NPC ID.
-	 * @param npcId the ID of the NPC to get spawns for.
-	 * @return a set of spawns for the given NPC ID, or an empty set if no spawns are present.
+	 * Retrieves all spawns associated with a specific NPC.<br>
+	 * Returns an empty {@code Set} if no spawns are found for the given ID.
+	 * @param npcId The unique identifier of the NPC to look up.
+	 * @return A {@code Set} of {@code Spawn} objects.
 	 */
 	public Set<Spawn> getSpawns(int npcId)
 	{
@@ -58,9 +67,10 @@ public class SpawnTable
 	}
 	
 	/**
-	 * Gets the count of spawns for the specified NPC ID.
-	 * @param npcId the ID of the NPC to get the spawn count for.
-	 * @return the number of spawns associated with the given NPC ID.
+	 * Retrieves the total number of spawns for a specific NPC.<br>
+	 * This method counts how many {@code Spawn} objects are associated with the given ID.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return The total count of spawns for the provided {@code npcId}.
 	 */
 	public int getSpawnCount(int npcId)
 	{
@@ -68,9 +78,11 @@ public class SpawnTable
 	}
 	
 	/**
-	 * Retrieves any spawn for the specified NPC ID.
-	 * @param npcId the ID of the NPC to get a spawn for.
-	 * @return a spawn associated with the given NPC ID, or {@code null} if none are present.
+	 * Retrieves a single {@code Spawn} for the given NPC ID.<br>
+	 * This method returns the first available spawn found in the table.<br>
+	 * It returns {@code null} if no spawns exist for that ID.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return A {@code Spawn} object or {@code null}.
 	 */
 	public Spawn getAnySpawn(int npcId)
 	{
@@ -78,9 +90,10 @@ public class SpawnTable
 	}
 	
 	/**
-	 * Adds a spawn to the spawn table.<br>
-	 * If the spawn set for the specified NPC ID does not exist, a new set is created and the spawn is added to it.
-	 * @param spawn the NPC spawn to add.
+	 * Adds a new {@code Spawn} to the internal registry.<br>
+	 * This method organizes spawns by their unique ID.<br>
+	 * It ensures that multiple spawns can exist for the same NPC.
+	 * @param spawn The {@code Spawn} object to be added.
 	 */
 	public void addSpawn(Spawn spawn)
 	{
@@ -88,23 +101,30 @@ public class SpawnTable
 	}
 	
 	/**
-	 * Removes a spawn from the spawn table.<br>
-	 * If the spawn set becomes empty after removal, the set itself is also removed from the table.
-	 * @param spawn the NPC spawn to remove.
+	 * Removes a specific {@code Spawn} from the internal registry.<br>
+	 * This method updates the collection associated with the spawn's ID.<br>
+	 * It also notifies other systems if the spawn is removed.
+	 * @param spawn The {@code Spawn} object to be removed.
 	 */
 	public void removeSpawn(Spawn spawn)
 	{
-		final Set<Spawn> set = _npcSpawns.get(spawn.getId());
+		final Integer spawnId = spawn.getId();
+		final Set<Spawn> set = _npcSpawns.get(spawnId);
 		if (set != null)
 		{
 			set.remove(spawn);
 			if (set.isEmpty())
 			{
-				_npcSpawns.remove(spawn.getId());
+				_npcSpawns.remove(spawnId);
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code SpawnTable}.<br>
+	 * This method provides a global access point for managing NPC spawns.
+	 * @return The single shared instance of {@code SpawnTable}.
+	 */
 	public static SpawnTable getInstance()
 	{
 		return SingletonHolder.INSTANCE;

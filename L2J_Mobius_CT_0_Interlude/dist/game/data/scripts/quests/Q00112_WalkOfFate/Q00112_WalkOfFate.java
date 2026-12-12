@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Walk of Fate (112)
+ */
 public class Q00112_WalkOfFate extends Quest
 {
 	// NPCs
@@ -52,12 +55,17 @@ public class Q00112_WalkOfFate extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30572-02.htm"))
+		if (event.equals("30572-02.htm") && st.isCreated() && (player.getLevel() >= 20))
 		{
 			st.startQuest();
 		}
 		else if (event.equals("32017-02.htm"))
 		{
+			if (!st.isCond(1))
+			{
+				return htmltext;
+			}
+			
 			giveItems(player, ENCHANT_D, 1);
 			giveAdena(player, 4665, true);
 			st.exitQuest(false, true);

@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionTargetUsesWeaponKind.
+ * Checks if the target of a condition is currently using a specific kind of weapon.<br>
+ * This {@code Condition} evaluates whether the target's equipped weapon matches the required type.
  * @author mkizub
  */
 public class ConditionTargetUsesWeaponKind extends Condition
@@ -30,14 +31,25 @@ public class ConditionTargetUsesWeaponKind extends Condition
 	private final int _weaponMask;
 	
 	/**
-	 * Instantiates a new condition target uses weapon kind.
-	 * @param weaponMask the weapon mask
+	 * Creates a new condition that checks for specific weapon types.<br>
+	 * It uses a bitmask to determine which weapons are allowed.
+	 * @param weaponMask the integer mask representing allowed weapon kinds
 	 */
 	public ConditionTargetUsesWeaponKind(int weaponMask)
 	{
 		_weaponMask = weaponMask;
 	}
 	
+	/**
+	 * Checks if the target is using a specific type of weapon.<br>
+	 * This method verifies the active weapon of the {@code effected} creature.<br>
+	 * It compares the weapon's mask against the internal {@code _weaponMask}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being targeted by the action.
+	 * @param skill The skill being executed.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if the target's weapon matches the required mask, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

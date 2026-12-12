@@ -245,7 +245,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>38</mpConsume>
+		<mpConsume>13</mpConsume>
 		<reuseDelay>15000</reuseDelay>
 		<trait>DISARM</trait>
 		<conditions>
@@ -510,7 +510,8 @@
 		<effectRange>1000</effectRange>
 		<hitTime>1200</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>30</mpConsume>
+		<mpConsume>25</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<nextAction>CAST</nextAction>
 		<effects>
 			<effect name="MagicalDamage">
@@ -800,7 +801,9 @@
 		<icon>icon.skill10015</icon>
 		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
-		<activateRate>80</activateRate>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>STUN</abnormalType>
 		<affectRange>900</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
@@ -821,6 +824,7 @@
 				<speed>600</speed>
 				<delay>600</delay>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 	</skill>
 	<skill id="16388" toLevel="1" name="Kain's Wrath">

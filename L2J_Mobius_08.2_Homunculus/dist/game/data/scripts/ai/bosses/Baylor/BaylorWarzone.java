@@ -41,7 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Baylor Warzone instance zone.
+ * This class manages the logic for the {@code Baylor} warzone instance zone.<br>
+ * It handles the specific behaviors and scripts required for this encounter.
  * @author St3eT, CostyKiller
  */
 public class BaylorWarzone extends InstanceScript
@@ -68,6 +69,11 @@ public class BaylorWarzone extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 166;
 	
+	/**
+	 * Initializes the {@code BaylorWarzone} instance script.<br>
+	 * This constructor sets up required NPCs and event listeners.<br>
+	 * It registers the entrance portal and various spawn IDs.
+	 */
 	public BaylorWarzone()
 	{
 		super(TEMPLATE_ID);
@@ -79,6 +85,15 @@ public class BaylorWarzone extends InstanceScript
 		addKillId(BAYLOR);
 	}
 	
+	/**
+	 * Handles specific events triggered within the Baylor Warzone instance.<br>
+	 * This method checks for requirements when a player attempts to enter the instance.<br>
+	 * It validates party leadership, proximity, and cooldown timers.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} result or {@code null} if the action is blocked.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -133,12 +148,29 @@ public class BaylorWarzone extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles specific events triggered by the instance timer.<br>
+	 * It manages camera movements, sound effects, and NPC behaviors based on the event name.<br>
+	 * This method is responsible for sequencing the cinematic scenes of the Baylor Warzone.
+	 * @param event The unique identifier for the timer event to execute.
+	 * @param params The parameters of the timer event.
+	 * @param npc The {@code Npc} entity that triggers or is affected by the event.
+	 * @param player The {@code Player} involved in the current instance interaction.
+	 */
 	@Override
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
+		if (event.equals("BATTLE_PORT"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			instance.getPlayers().forEach(p -> p.teleToLocation(BATTLE_PORT));
+			instance.getDoors().forEach(Door::closeMe);
+			return;
+		}
+		
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
@@ -148,72 +180,92 @@ public class BaylorWarzone extends InstanceScript
 				{
 					specialCamera(world, npc, 2300, 0, 90, 2000, 3000, 2500, 0, 180, 1, 0, 1);
 					playSound(world, "BS06_A");
-					getTimers().addTimer("START_SCENE_02", 2000, npc, null);
+					startScriptTimer("START_SCENE_02", 2000, npc);
 					break;
 				}
 				case "START_SCENE_02":
 				{
 					specialCamera(world, npc, 10, 180, 0, 17000, 3000, 30000, 0, 20, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_03", 17000, npc, null);
+					startScriptTimer("START_SCENE_03", 17000, npc);
 					break;
 				}
 				case "START_SCENE_03":
 				{
 					specialCamera(world, npc, 15, 15, 0, 6000, 3000, 9000, 0, 10, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_04", 6000, npc, null);
+					startScriptTimer("START_SCENE_04", 6000, npc);
 					break;
 				}
 				case "START_SCENE_04":
 				{
 					specialCamera(world, npc, 5, 200, 0, 6000, 3000, 9000, 0, 10, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_05", 6000, npc, null);
+					startScriptTimer("START_SCENE_05", 6000, npc);
 					break;
 				}
 				case "START_SCENE_05":
 				{
 					specialCamera(world, npc, 5, 70, 0, 4000, 3000, 9000, 0, 10, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_06", 4000, npc, null);
+					startScriptTimer("START_SCENE_06", 4000, npc);
 					break;
 				}
 				case "START_SCENE_06":
 				{
 					specialCamera(world, npc, 200, 60, 0, 1000, 3000, 4000, 0, 6, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_07", 1000, npc, null);
+					startScriptTimer("START_SCENE_07", 1000, npc);
 					break;
 				}
 				case "START_SCENE_07":
 				{
 					specialCamera(world, npc, 500, 260, 0, 8000, 3000, 9000, 0, 10, 1, 0, 0);
-					getTimers().addTimer("SPAWN_GUARD_1", 100, e -> world.spawnGroup("PRISON_GUARD_GROUP_1"));
-					getTimers().addTimer("SPAWN_GUARD_2", 2100, e -> world.spawnGroup("PRISON_GUARD_GROUP_2"));
-					getTimers().addTimer("SPAWN_GUARD_3", 4100, e -> world.spawnGroup("PRISON_GUARD_GROUP_3"));
-					getTimers().addTimer("SPAWN_GUARD_4", 6100, e -> world.spawnGroup("PRISON_GUARD_GROUP_4"));
-					getTimers().addTimer("START_SCENE_08", 8000, npc, null);
+					startScriptTimer("SPAWN_GUARD_1", 100, npc);
+					startScriptTimer("SPAWN_GUARD_2", 2100, npc);
+					startScriptTimer("SPAWN_GUARD_3", 4100, npc);
+					startScriptTimer("SPAWN_GUARD_4", 6100, npc);
+					startScriptTimer("START_SCENE_08", 8000, npc);
+					break;
+				}
+				case "SPAWN_GUARD_1":
+				{
+					world.spawnGroup("PRISON_GUARD_GROUP_1");
+					break;
+				}
+				case "SPAWN_GUARD_2":
+				{
+					world.spawnGroup("PRISON_GUARD_GROUP_2");
+					break;
+				}
+				case "SPAWN_GUARD_3":
+				{
+					world.spawnGroup("PRISON_GUARD_GROUP_3");
+					break;
+				}
+				case "SPAWN_GUARD_4":
+				{
+					world.spawnGroup("PRISON_GUARD_GROUP_4");
 					break;
 				}
 				case "START_SCENE_08":
 				{
 					specialCamera(world, npc, 850, 260, 70, 2000, 3000, 5000, 0, 0, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_09", 2000, npc, null);
+					startScriptTimer("START_SCENE_09", 2000, npc);
 					break;
 				}
 				case "START_SCENE_09":
 				{
 					specialCamera(world, npc, 0, 260, 70, 1800, 3000, 2000, 0, 0, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_10", 1800, npc, null);
-					getTimers().addTimer("START_SCENE_12", 1000, npc, null);
+					startScriptTimer("START_SCENE_10", 1800, npc);
+					startScriptTimer("START_SCENE_12", 1000, npc);
 					break;
 				}
 				case "START_SCENE_10":
 				{
 					specialCamera(world, npc, 200, 20, 0, 100, 3000, 5000, 160, 15, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_11", 2000, npc, null);
+					startScriptTimer("START_SCENE_11", 2000, npc);
 					break;
 				}
 				case "START_SCENE_11":
 				{
 					specialCamera(world, npc, 100, 20, 0, 4000, 3000, 7000, 160, 10, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_14", 6500, npc, null);
+					startScriptTimer("START_SCENE_14", 6500, npc);
 					break;
 				}
 				case "START_SCENE_12":
@@ -229,14 +281,14 @@ public class BaylorWarzone extends InstanceScript
 						count++;
 					}
 					
-					getTimers().addTimer("START_SCENE_13", 300, npc, null);
+					startScriptTimer("START_SCENE_13", 300, npc);
 					break;
 				}
 				case "START_SCENE_13":
 				{
 					world.getAliveNpcs(BAYLOR).forEach(baylor ->
 					{
-						getTimers().addTimer("BAYLOR_SOCIAL_SKILL", (baylor.getVariables().getInt("is_after_you") == 0 ? 14 : 16) * 1000, baylor, null);
+						startScriptTimer("BAYLOR_SOCIAL_SKILL", (baylor.getVariables().getInt("is_after_you") == 0 ? 14 : 16) * 1000, baylor);
 						broadcastSocialAction(baylor, 1);
 					});
 					break;
@@ -246,7 +298,7 @@ public class BaylorWarzone extends InstanceScript
 					world.getAliveNpcs(INVISIBLE_NPC_3).forEach(invisNpc ->
 					{
 						specialCamera(world, invisNpc, 45, 237, 0, 0, 3000, 5000, 0, 27, 1, 0, 1);
-						getTimers().addTimer("START_SCENE_15", 1500, invisNpc, null);
+						startScriptTimer("START_SCENE_15", 1500, invisNpc);
 					});
 					
 					world.getAliveNpcs(PRISON_GUARD).forEach(guard ->
@@ -258,19 +310,19 @@ public class BaylorWarzone extends InstanceScript
 						}
 						else if (random >= 40)
 						{
-							getTimers().addTimer("SOCIAL_ACTION", 250, e -> broadcastSocialAction(guard, 2));
+							startScriptTimer("SOCIAL_ACTION", 250, guard);
 						}
 						else if (random >= 60)
 						{
-							getTimers().addTimer("SOCIAL_ACTION", 500, e -> broadcastSocialAction(guard, 2));
+							startScriptTimer("SOCIAL_ACTION", 500, guard);
 						}
 						else if (random >= 80)
 						{
-							getTimers().addTimer("SOCIAL_ACTION", 700, e -> broadcastSocialAction(guard, 2));
+							startScriptTimer("SOCIAL_ACTION", 700, guard);
 						}
 						else
 						{
-							getTimers().addTimer("SOCIAL_ACTION", 800, e -> broadcastSocialAction(guard, 2));
+							startScriptTimer("SOCIAL_ACTION", 800, guard);
 						}
 					});
 					break;
@@ -280,28 +332,38 @@ public class BaylorWarzone extends InstanceScript
 					world.getAliveNpcs(INVISIBLE_NPC_3).forEach(invisNpc ->
 					{
 						specialCamera(world, invisNpc, 500, 212, 0, 1500, 3000, 3000, 357, 15, 1, 0, 1);
-						getTimers().addTimer("START_SCENE_16", 1500, invisNpc, null);
+						startScriptTimer("START_SCENE_16", 1500, invisNpc);
 					});
 					
-					getTimers().addTimer("NPC_DESPAWN", 3000, e -> npc.deleteMe());
+					startScriptTimer("NPC_DESPAWN", 3000, npc);
+					break;
+				}
+				case "SOCIAL_ACTION":
+				{
+					broadcastSocialAction(npc, 2);
+					break;
+				}
+				case "NPC_DESPAWN":
+				{
+					npc.deleteMe();
 					break;
 				}
 				case "START_SCENE_16":
 				{
 					specialCamera(world, npc, 500, 212, 0, 1000, 3000, 3000, 357, 40, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_17", 1000, npc, null);
+					startScriptTimer("START_SCENE_17", 1000, npc);
 					break;
 				}
 				case "START_SCENE_17":
 				{
 					specialCamera(world, npc, 900, 212, 0, 1000, 3000, 3000, 357, 10, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_18", 2000, npc, null);
+					startScriptTimer("START_SCENE_18", 2000, npc);
 					break;
 				}
 				case "START_SCENE_18":
 				{
 					specialCamera(world, npc, 500, 212, 0, 3000, 3000, 15000, 357, 20, 1, 0, 0);
-					getTimers().addTimer("START_SCENE_19", 7000, npc, null);
+					startScriptTimer("START_SCENE_19", 7000, npc);
 					break;
 				}
 				case "START_SCENE_19":
@@ -313,7 +375,7 @@ public class BaylorWarzone extends InstanceScript
 				{
 					npc.doCast(BAYLOR_SOCIAL_SKILL.getSkill());
 					npc.disableCoreAI(false);
-					world.getAliveNpcs(INVISIBLE_NPC_1).forEach(invisNpc -> getTimers().addTimer("INVIS_NPC_SOCIAL_SKILL", 1300, invisNpc, null));
+					world.getAliveNpcs(INVISIBLE_NPC_1).forEach(invisNpc -> startScriptTimer("INVIS_NPC_SOCIAL_SKILL", 1300, invisNpc));
 					break;
 				}
 				case "INVIS_NPC_SOCIAL_SKILL":
@@ -325,6 +387,14 @@ public class BaylorWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a spell finishes.<br>
+	 * It checks if the current world is an instance.<br>
+	 * If it is, it deletes specific NPCs and the current NPC.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who cast the spell.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -337,18 +407,29 @@ public class BaylorWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the timers for the Baylor Warzone zone.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation of the instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
 		instance.getParameters().set("INITIAL_PARTY_MEMBERS", player.getParty() != null ? player.getParty().getMemberCount() : 1);
 		instance.getParameters().set("ONE_BAYLOR_KILLED", false);
-		getTimers().addTimer("BATTLE_PORT", 3000, e ->
-		{
-			instance.getPlayers().forEach(p -> p.teleToLocation(BATTLE_PORT));
-			instance.getDoors().forEach(Door::closeMe);
-		});
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		startScriptTimer("BATTLE_PORT", params, 3000, null, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles rewards and instance completion logic based on the kill.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -379,6 +460,13 @@ public class BaylorWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a {@code Player} and triggers a scene.<br>
+	 * The script value of the {@code Npc} is updated to prevent repeated triggers.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -386,14 +474,16 @@ public class BaylorWarzone extends InstanceScript
 		if (isInInstance(world) && creature.isPlayer() && npc.isScriptValue(0))
 		{
 			npc.setScriptValue(1);
-			getTimers().addTimer("START_SCENE_01", 5000, npc, null);
+			startScriptTimer("START_SCENE_01", 5000, npc);
 		}
 	}
 	
 	/**
-	 * Broadcasts SocialAction packet to self and known players.
-	 * @param creature
-	 * @param actionId
+	 * Sends a social action packet to all visible players.<br>
+	 * This method identifies the {@code creature} and its specific {@code actionId}.<br>
+	 * It iterates through all nearby {@code Player} objects to deliver the packet.
+	 * @param creature The entity performing the action.
+	 * @param actionId The unique identifier for the social action.
 	 */
 	private void broadcastSocialAction(Creature creature, int actionId)
 	{
@@ -401,6 +491,11 @@ public class BaylorWarzone extends InstanceScript
 		World.forEachVisibleObject(creature, Player.class, player -> player.sendPacket(action));
 	}
 	
+	/**
+	 * This is the entry point for the {@code BaylorWarzone} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new BaylorWarzone();

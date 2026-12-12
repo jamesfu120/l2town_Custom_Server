@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.ConnectionState;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
- * Request Save Key Mapping client packet.
+ * This packet is sent by the client to request that the server save the current key mapping.<br>
+ * It allows the player's custom key bindings to be persisted in their configuration.
  * @author Mobius
  */
 public class RequestSaveKeyMapping extends ClientPacket

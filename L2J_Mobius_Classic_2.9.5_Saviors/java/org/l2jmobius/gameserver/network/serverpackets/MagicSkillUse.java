@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * MagicSkillUse server packet implementation.
+ * This class handles the {@code MagicSkillUse} server packet.<br>
+ * It processes requests from clients to execute magic skills in the game world.
  * @author Mobius
  */
 public class MagicSkillUse extends ServerPacket
@@ -45,6 +46,19 @@ public class MagicSkillUse extends ServerPacket
 	private final WorldObject _target;
 	private final Location _groundLocation;
 	
+	/**
+	 * Creates a new {@code MagicSkillUse} packet.<br>
+	 * This constructor initializes all necessary data for a magic skill execution.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill being used.
+	 * @param hitTime The time required for the skill to hit.
+	 * @param reuseDelay The delay before the skill can be reused.
+	 * @param reuseGroup The group identifier for skill reuse logic.
+	 * @param actionId The specific action ID associated with the skill.
+	 * @param castingType The {@code SkillCastingType} used to determine the client bar.
+	 */
 	public MagicSkillUse(Creature creature, WorldObject target, int skillId, int skillLevel, int hitTime, int reuseDelay, int reuseGroup, int actionId, SkillCastingType castingType)
 	{
 		_creature = creature;
@@ -59,11 +73,31 @@ public class MagicSkillUse extends ServerPacket
 		_groundLocation = creature.isPlayer() ? creature.asPlayer().getCurrentSkillWorldPosition() : null;
 	}
 	
+	/**
+	 * Creates a new {@code MagicSkillUse} packet for a specific creature and target.<br>
+	 * This constructor uses default values for the action ID and casting type.
+	 * @param creature The {@code Creature} who is performing the skill.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill being used.
+	 * @param hitTime The time required for the skill to hit.
+	 * @param reuseDelay The delay before the skill can be reused.
+	 */
 	public MagicSkillUse(Creature creature, WorldObject target, int skillId, int skillLevel, int hitTime, int reuseDelay)
 	{
 		this(creature, target, skillId, skillLevel, hitTime, reuseDelay, -1, -1, SkillCastingType.NORMAL);
 	}
 	
+	/**
+	 * Creates a {@code MagicSkillUse} packet for a creature using a specific skill.<br>
+	 * This constructor sets the target to the same as the {@code creature}.<br>
+	 * It uses default values for action ID and casting type.
+	 * @param creature The {@code Creature} performing the skill.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill being used.
+	 * @param hitTime The time in milliseconds until the skill hits.
+	 * @param reuseDelay The cooldown delay for the skill.
+	 */
 	public MagicSkillUse(Creature creature, int skillId, int skillLevel, int hitTime, int reuseDelay)
 	{
 		this(creature, creature, skillId, skillLevel, hitTime, reuseDelay, -1, -1, SkillCastingType.NORMAL);

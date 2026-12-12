@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * This class defines the AI behavior for the {@code Leona} NPC.<br>
+ * It handles specific script logic and interactions within the Atelia Refinery area.
  * @author Liamxroy
  */
 public class Leona extends Script
@@ -45,12 +47,25 @@ public class Leona extends Script
 	private static final Location ENTER_LOC = new Location(-245778, 181088, 2860);
 	private static final Location REFINERY = new Location(-59328, 52624, -8608);
 	
+	/**
+	 * Initializes the {@code Leona} script.<br>
+	 * Registers the required talk IDs for the NPC.
+	 */
 	public Leona()
 	{
 		addFirstTalkId(LEONA);
 		addTalkId(LEONA);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Leona} NPC.<br>
+	 * This method processes teleport requests and checks party requirements.<br>
+	 * It manages transitions to different locations based on game status.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML message to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -88,7 +103,8 @@ public class Leona extends Script
 				}
 				
 				final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
-				if ((members.size() < GrandBossConfig.ETINA_MIN_PLAYERS) || (members.size() > GrandBossConfig.ETINA_MAX_PLAYERS))
+				final int memberSize = members.size();
+				if ((memberSize < GrandBossConfig.ETINA_MIN_PLAYERS) || (memberSize > GrandBossConfig.ETINA_MAX_PLAYERS))
 				{
 					final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 					packet.setHtml(getHtm(player, "34426-4.html"));
@@ -125,9 +141,18 @@ public class Leona extends Script
 			player.teleToLocation(REFINERY, true);
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method determines the correct HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the player has completed the {@code Q10890_SaviorsPathHallOfEtina} quest.<br>
+	 * If the quest is finished, it returns a specific completion message.<br>
+	 * Otherwise, it returns the default dialogue text.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -147,6 +172,11 @@ public class Leona extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Leona} script.<br>
+	 * It initializes a new instance of the {@code Leona} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Leona();

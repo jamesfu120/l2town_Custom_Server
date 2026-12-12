@@ -101,6 +101,11 @@ public class Q10988_Conspiracy extends Quest
 		{
 			case "30560-01.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

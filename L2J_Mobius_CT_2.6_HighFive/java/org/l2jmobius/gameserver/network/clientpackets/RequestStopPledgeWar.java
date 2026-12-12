@@ -29,6 +29,11 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
+/**
+ * Handles the client request to stop a pledge war.<br>
+ * This packet is processed by the server to terminate active combat between clans.<br>
+ * It ensures that all relevant entities are notified of the war's conclusion.
+ */
 public class RequestStopPledgeWar extends ClientPacket
 {
 	private String _pledgeName;
@@ -62,7 +67,8 @@ public class RequestStopPledgeWar extends ClientPacket
 			return;
 		}
 		
-		if (!playerClan.isAtWarWith(clan.getId()))
+		final int clanId = clan.getId();
+		if (!playerClan.isAtWarWith(clanId))
 		{
 			player.sendMessage("You aren't at war with this clan.");
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -109,7 +115,7 @@ public class RequestStopPledgeWar extends ClientPacket
 			}
 		}
 		
-		ClanTable.getInstance().deleteClanWars(playerClan.getId(), clan.getId());
+		ClanTable.getInstance().deleteClanWars(playerClan.getId(), clanId);
 		for (Player member : playerClan.getOnlineMembers(0))
 		{
 			member.broadcastUserInfo();

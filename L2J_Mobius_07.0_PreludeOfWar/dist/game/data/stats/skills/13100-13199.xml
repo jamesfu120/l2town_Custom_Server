@@ -187,7 +187,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
@@ -242,7 +242,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 		</effects>
@@ -271,7 +271,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>15</KNOCKBACK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -283,7 +283,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>15</KNOCKDOWN>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -295,7 +295,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -319,7 +319,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DEPORT>15</DEPORT>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -331,7 +331,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<CHANGEBODY>15</CHANGEBODY>
+				<STUPOR>15</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -459,7 +459,8 @@
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>35</mpConsume>
+		<mpConsume>28</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<conditions>

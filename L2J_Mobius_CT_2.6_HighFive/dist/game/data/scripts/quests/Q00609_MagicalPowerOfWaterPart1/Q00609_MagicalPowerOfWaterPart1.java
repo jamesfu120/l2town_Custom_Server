@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00609_MagicalPowerOfWaterPart1;
 
@@ -20,7 +24,6 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -28,7 +31,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * Magical Power of Water - Part 1 (609)
- * @author Joxit
+ * @author Mobius
  */
 public class Q00609_MagicalPowerOfWaterPart1 extends Quest
 {
@@ -107,6 +110,11 @@ public class Q00609_MagicalPowerOfWaterPart1 extends Quest
 		{
 			case "31371-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasAtLeastOneQuestItem(player, KETRA_MARKS))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -134,29 +142,22 @@ public class Q00609_MagicalPowerOfWaterPart1 extends Quest
 				}
 				break;
 			}
-			case "eye_despawn":
-			{
-				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.UDAN_HAS_ALREADY_SEEN_YOUR_FACE));
-				npc.deleteMe();
-				break;
-			}
 		}
 		
 		return htmltext;
 	}
 	
 	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(attacker, false);
-		if ((qs != null) && qs.isCond(2) && !qs.isSet("spawned"))
+		switch (event)
 		{
-			qs.set("spawned", "1");
-			npc.setTarget(attacker);
-			npc.doCast(GOW.getSkill());
-			final Npc eye = addSpawn(UDANS_EYE, npc);
-			eye.broadcastPacket(new NpcSay(eye, ChatType.NPC_GENERAL, NpcStringId.YOU_CAN_T_AVOID_THE_EYES_OF_UDAN));
-			startQuestTimer("eye_despawn", 10000, eye, attacker);
+			case "eye_despawn":
+			{
+				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.UDAN_HAS_ALREADY_SEEN_YOUR_FACE));
+				npc.deleteMe();
+				break;
+			}
 		}
 	}
 	
@@ -169,21 +170,20 @@ public class Q00609_MagicalPowerOfWaterPart1 extends Quest
 		{
 			case WAHKAN:
 			{
-				switch (qs.getState())
+				if (qs.isCreated())
 				{
-					case State.CREATED:
+					if (player.getLevel() < MIN_LEVEL)
 					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? (hasAtLeastOneQuestItem(player, KETRA_MARKS)) ? "31371-01.htm" : "31371-00a.html" : "31371-00b.html";
-						break;
+						htmltext = "31371-00b.html";
 					}
-					case State.STARTED:
+					else
 					{
-						if (qs.isCond(1))
-						{
-							htmltext = "31371-03.html";
-						}
-						break;
+						htmltext = hasAtLeastOneQuestItem(player, KETRA_MARKS) ? "31371-01.htm" : "31371-00a.html";
 					}
+				}
+				else if (qs.isCond(1))
+				{
+					htmltext = "31371-03.html";
 				}
 				break;
 			}
@@ -237,5 +237,23 @@ public class Q00609_MagicalPowerOfWaterPart1 extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(attacker, false);
+		if ((qs == null) || !qs.isCond(2) || qs.isSet("spawned"))
+		{
+			return;
+		}
+		
+		qs.set("spawned", "1");
+		npc.setTarget(attacker);
+		npc.doCast(GOW.getSkill());
+		
+		final Npc eye = addSpawn(UDANS_EYE, npc);
+		eye.broadcastPacket(new NpcSay(eye, ChatType.NPC_GENERAL, NpcStringId.YOU_CAN_T_AVOID_THE_EYES_OF_UDAN));
+		startScriptTimer("eye_despawn", 10000, eye, attacker);
 	}
 }

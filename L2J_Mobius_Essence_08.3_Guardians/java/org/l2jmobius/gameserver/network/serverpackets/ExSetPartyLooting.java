@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to update the loot distribution settings for a party.<br>
+ * It informs the client about changes made to {@code PartyDistributionType}.
  * @author JIV
  */
 public class ExSetPartyLooting extends ServerPacket
@@ -29,6 +31,12 @@ public class ExSetPartyLooting extends ServerPacket
 	private final int _result;
 	private final PartyDistributionType _partyDistributionType;
 	
+	/**
+	 * Creates a new {@code ExSetPartyLooting} packet.<br>
+	 * This packet handles the results of setting party looting rules.
+	 * @param result The integer result code of the operation.
+	 * @param partyDistributionType The type of distribution used for loot.
+	 */
 	public ExSetPartyLooting(int result, PartyDistributionType partyDistributionType)
 	{
 		_result = result;

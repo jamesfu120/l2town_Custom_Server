@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * The Hidden Veins (293)
+ */
 public class Q00293_TheHiddenVeins extends Quest
 {
 	// NPCs
@@ -72,11 +75,21 @@ public class Q00293_TheHiddenVeins extends Quest
 		{
 			case "30535-03.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.DWARF) || (player.getLevel() < 6))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30535-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

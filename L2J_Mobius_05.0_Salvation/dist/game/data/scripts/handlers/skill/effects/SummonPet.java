@@ -18,9 +18,9 @@ package handlers.skill.effects;
 
 import java.util.logging.Level;
 
-import org.l2jmobius.gameserver.data.holders.PetData;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
 import org.l2jmobius.gameserver.data.xml.NpcData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
@@ -35,27 +35,52 @@ import org.l2jmobius.gameserver.network.serverpackets.PetItemList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Pet effect implementation.
+ * Handles the logic for the {@code SummonPet} skill effect.<br>
+ * This class manages the creation and spawning of a pet entity based on provided data.<br>
+ * It ensures the correct {@code Pet} instance is initialized and linked to the player.
  * @author UnAfraid
  */
 public class SummonPet extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code SummonPet} effect.<br>
+	 * This constructor initializes the effect using provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public SummonPet(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for summoning a pet.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON_PET;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of summoning a pet.<br>
+	 * This method validates requirements and spawns the pet for the player.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} used as a collar to summon the pet.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -86,7 +111,7 @@ public class SummonPet extends AbstractEffect
 			return;
 		}
 		
-		final PetData petData = PetDataTable.getInstance().getPetDataByItemId(collar.getId());
+		final PetDataHolder petData = PetData.getInstance().getPetDataHolderByItemId(collar.getId());
 		if ((petData == null) || (petData.getNpcId() == -1))
 		{
 			return;

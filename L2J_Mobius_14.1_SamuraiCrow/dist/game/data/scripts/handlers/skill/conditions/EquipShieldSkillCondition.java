@@ -25,14 +25,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the character is currently equipped with a shield.<br>
+ * This condition ensures that a {@code Skill} can only be used when a valid shield is active.
  * @author UnAfraid
  */
 public class EquipShieldSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code EquipShieldSkillCondition} instance.<br>
+	 * This constructor initializes the condition using the provided stats.
+	 * @param params The {@code StatSet} containing the required statistics.
+	 */
 	public EquipShieldSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is currently holding a valid shield.<br>
+	 * This method verifies that the secondary weapon item exists and is of type {@code SHIELD}.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if a shield is equipped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

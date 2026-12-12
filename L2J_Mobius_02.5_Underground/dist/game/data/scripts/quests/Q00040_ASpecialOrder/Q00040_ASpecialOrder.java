@@ -70,6 +70,11 @@ public class Q00040_ASpecialOrder extends Quest
 			}
 			case "30081-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

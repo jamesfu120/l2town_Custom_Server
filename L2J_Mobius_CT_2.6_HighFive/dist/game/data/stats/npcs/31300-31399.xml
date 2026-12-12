@@ -589,7 +589,7 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
-	<npc id="31314" level="70" type="VillageMasterDwarf" name="Donal" title="Warehouse Chief">
+	<npc id="31314" level="70" type="Folk" name="Donal" title="Warehouse Chief">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -711,7 +711,7 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="31317" level="70" type="VillageMasterDwarf" name="Lombert" title="Head Blacksmith">
+	<npc id="31317" level="70" type="Folk" name="Lombert" title="Head Blacksmith">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -873,7 +873,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="31321" level="70" type="VillageMasterFighter" name="Siegmund" title="Grand Master">
+	<npc id="31321" level="70" type="Folk" name="Siegmund" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -997,7 +997,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="31324" level="70" type="VillageMasterDElf" name="Andromeda" title="Grand Master">
+	<npc id="31324" level="70" type="Folk" name="Andromeda" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1080,7 +1080,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="31326" level="70" type="VillageMasterOrc" name="Lambac" title="High Prefect">
+	<npc id="31326" level="70" type="Folk" name="Lambac" title="High Prefect">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1162,7 +1162,7 @@
 			<height normal="28.5" />
 		</collision>
 	</npc>
-	<npc id="31328" level="70" type="VillageMasterPriest" name="Innocentin" title="High Priest">
+	<npc id="31328" level="70" type="Folk" name="Innocentin" title="High Priest">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1288,7 +1288,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="31331" level="70" type="VillageMasterMystic" name="Valdis" title="Grand Magister">
+	<npc id="31331" level="70" type="Folk" name="Valdis" title="Grand Magister">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1409,7 +1409,7 @@
 			<height normal="21.2" />
 		</collision>
 	</npc>
-	<npc id="31334" level="70" type="VillageMasterDElf" name="Tifaren" title="Grand Magister">
+	<npc id="31334" level="70" type="Folk" name="Tifaren" title="Grand Magister">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1493,7 +1493,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="31336" level="70" type="VillageMasterOrc" name="Rahorakti" title="Grand Seer">
+	<npc id="31336" level="70" type="Folk" name="Rahorakti" title="Grand Seer">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />

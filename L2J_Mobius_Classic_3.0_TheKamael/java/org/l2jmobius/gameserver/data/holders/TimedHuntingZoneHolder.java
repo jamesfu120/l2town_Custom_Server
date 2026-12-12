@@ -23,6 +23,7 @@ package org.l2jmobius.gameserver.data.holders;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
+ * Holds the configuration and timing data for a timed hunting zone.
  * @author Mobius
  */
 public class TimedHuntingZoneHolder
@@ -46,6 +47,27 @@ public class TimedHuntingZoneHolder
 	private final Location _enterLocation;
 	private final Location _exitLocation;
 	
+	/**
+	 * Creates a {@code TimedHuntingZoneHolder} from the given configuration.
+	 * @param id The zone id.
+	 * @param name The zone name.
+	 * @param initialTime The base time duration.
+	 * @param maximumAddedTime The maximum extra time.
+	 * @param resetDelay The reset delay.
+	 * @param entryItemId The entry item id.
+	 * @param entryFee The entry fee.
+	 * @param minLevel The minimum level.
+	 * @param maxLevel The maximum level.
+	 * @param remainRefillTime The remaining refill time.
+	 * @param refillTimeMax The maximum refill time.
+	 * @param pvpZone {@code true} if PvP is allowed.
+	 * @param noPvpZone {@code true} if PvP is forbidden.
+	 * @param instanceId The instance id.
+	 * @param soloInstance {@code true} if a solo instance.
+	 * @param weekly {@code true} if a weekly zone.
+	 * @param enterLocation The entry {@code Location}.
+	 * @param exitLocation The exit {@code Location}.
+	 */
 	public TimedHuntingZoneHolder(int id, String name, int initialTime, int maximumAddedTime, int resetDelay, int entryItemId, int entryFee, int minLevel, int maxLevel, int remainRefillTime, int refillTimeMax, boolean pvpZone, boolean noPvpZone, int instanceId, boolean soloInstance, boolean weekly, Location enterLocation, Location exitLocation)
 	{
 		_id = id;
@@ -68,91 +90,163 @@ public class TimedHuntingZoneHolder
 		_exitLocation = exitLocation;
 	}
 	
+	/**
+	 * Retrieves the zone id.
+	 * @return The zone id as an {@code int}.
+	 */
 	public int getZoneId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the zone name.
+	 * @return The zone name as a {@code String}.
+	 */
 	public String getZoneName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the base time duration.
+	 * @return The initial time as an {@code int}.
+	 */
 	public int getInitialTime()
 	{
 		return _initialTime;
 	}
 	
+	/**
+	 * Retrieves the maximum added time.
+	 * @return The maximum added time as an {@code int}.
+	 */
 	public int getMaximumAddedTime()
 	{
 		return _maximumAddedTime;
 	}
 	
+	/**
+	 * Retrieves the reset delay.
+	 * @return The reset delay as an {@code int}.
+	 */
 	public int getResetDelay()
 	{
 		return _resetDelay;
 	}
 	
+	/**
+	 * Retrieves the entry item id.
+	 * @return The entry item id as an {@code int}.
+	 */
 	public int getEntryItemId()
 	{
 		return _entryItemId;
 	}
 	
+	/**
+	 * Retrieves the entry fee.
+	 * @return The entry fee as an {@code int}.
+	 */
 	public int getEntryFee()
 	{
 		return _entryFee;
 	}
 	
+	/**
+	 * Retrieves the minimum level.
+	 * @return The minimum level as an {@code int}.
+	 */
 	public int getMinLevel()
 	{
 		return _minLevel;
 	}
 	
+	/**
+	 * Retrieves the maximum level.
+	 * @return The maximum level as an {@code int}.
+	 */
 	public int getMaxLevel()
 	{
 		return _maxLevel;
 	}
 	
+	/**
+	 * Retrieves the remaining refill time.
+	 * @return The remaining refill time as an {@code int}.
+	 */
 	public int getRemainRefillTime()
 	{
 		return _remainRefillTime;
 	}
 	
+	/**
+	 * Retrieves the maximum refill time.
+	 * @return The maximum refill time as an {@code int}.
+	 */
 	public int getRefillTimeMax()
 	{
 		return _refillTimeMax;
 	}
 	
+	/**
+	 * Indicates whether PvP is allowed.
+	 * @return {@code true} if a PvP zone, {@code false} otherwise.
+	 */
 	public boolean isPvpZone()
 	{
 		return _pvpZone;
 	}
 	
+	/**
+	 * Indicates whether PvP is forbidden.
+	 * @return {@code true} if a no-PvP zone, {@code false} otherwise.
+	 */
 	public boolean isNoPvpZone()
 	{
 		return _noPvpZone;
 	}
 	
+	/**
+	 * Retrieves the instance id.
+	 * @return The instance id as an {@code int}.
+	 */
 	public int getInstanceId()
 	{
 		return _instanceId;
 	}
 	
+	/**
+	 * Indicates whether this is a solo instance.
+	 * @return {@code true} if a solo instance, {@code false} otherwise.
+	 */
 	public boolean isSoloInstance()
 	{
 		return _soloInstance;
 	}
 	
+	/**
+	 * Indicates whether this is a weekly zone.
+	 * @return {@code true} if weekly, {@code false} otherwise.
+	 */
 	public boolean isWeekly()
 	{
 		return _weekly;
 	}
 	
+	/**
+	 * Retrieves the entry location.
+	 * @return The entry {@code Location}.
+	 */
 	public Location getEnterLocation()
 	{
 		return _enterLocation;
 	}
 	
+	/**
+	 * Retrieves the exit location.
+	 * @return The exit {@code Location}.
+	 */
 	public Location getExitLocation()
 	{
 		return _exitLocation;

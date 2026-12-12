@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to confirm the purchase of an item from a pledge.<br>
+ * It handles the visual and data updates required when a player buys a specific pledge item.
  * @author Mobius
  */
 public class ExPledgeItemBuy extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * This constructor initializes a new {@code ExPledgeItemBuy} packet.<br>
+	 * It sets the internal result value based on the provided input.
+	 * @param result The integer result to be sent to the client.
+	 */
 	public ExPledgeItemBuy(int result)
 	{
 		_result = result;

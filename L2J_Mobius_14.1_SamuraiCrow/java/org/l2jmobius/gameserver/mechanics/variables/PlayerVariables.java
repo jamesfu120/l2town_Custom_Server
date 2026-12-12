@@ -35,6 +35,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 
 /**
+ * This class manages persistent variables associated with a specific player.<br>
+ * It handles the loading and saving of custom data to the database.
  * @author UnAfraid, Mobius
  */
 public class PlayerVariables extends AbstractVariables
@@ -151,6 +153,7 @@ public class PlayerVariables extends AbstractVariables
 	public static final String PVP_STREAK = "PVP_STREAK";
 	public static final String ILLUSORY_POINTS_ACQUIRED = "ILLUSORY_POINTS_ACQUIRED";
 	public static final String ILLUSORY_POINTS_USED = "ILLUSORY_POINTS_USED";
+	public static final String ILLUSORY_SLOTS = "ILLUSORY_SLOTS";
 	public static final String ILLUSORY_POINTS_BONUS = "ILLUSORY_POINTS_BONUS";
 	public static final String CROSS_EVENT_DAILY_RESET_COUNT = "CROSS_EVENT_DAILY_RESET_COUNT";
 	public static final String CROSS_EVENT_CELLS = "CROSS_EVENT_CELLS";
@@ -164,12 +167,23 @@ public class PlayerVariables extends AbstractVariables
 	private final AtomicBoolean _scheduledSave = new AtomicBoolean(false);
 	private final int _objectId;
 	
+	/**
+	 * Creates a new instance of {@code PlayerVariables}.<br>
+	 * This constructor initializes the internal ID and loads data from the database.
+	 * @param objectId The unique identifier for the player character.
+	 */
 	public PlayerVariables(int objectId)
 	{
 		_objectId = objectId;
 		restoreMe();
 	}
 	
+	/**
+	 * This method restores the variables for a player from the database.<br>
+	 * It clears any current change tracking before loading the data.<br>
+	 * The process uses {@code SELECT_QUERY} to fetch all values.
+	 * @return {@code true} if the restoration was successful, or {@code false} if an error occurred.
+	 */
 	public boolean restoreMe()
 	{
 		clearChangeTracking();
@@ -200,6 +214,12 @@ public class PlayerVariables extends AbstractVariables
 		return true;
 	}
 	
+	/**
+	 * Saves the current variable data to the database.<br>
+	 * This method checks if any changes have occurred before saving.<br>
+	 * It schedules an asynchronous save or performs a synchronous save depending on the configuration.
+	 * @return {@code true} if the save was successfully scheduled or performed, and {@code false} otherwise.
+	 */
 	public boolean storeMe()
 	{
 		// No changes, nothing to store.
@@ -243,8 +263,9 @@ public class PlayerVariables extends AbstractVariables
 	}
 	
 	/**
-	 * Force an immediate save of the variables.
-	 * @return true if successful, false otherwise.
+	 * Saves the current variables to the database immediately.<br>
+	 * This method checks if any changes have been made before saving.
+	 * @return {@code true} if the save was successful, {@code false} otherwise.
 	 */
 	public boolean saveNow()
 	{
@@ -265,8 +286,10 @@ public class PlayerVariables extends AbstractVariables
 	}
 	
 	/**
-	 * Synchronous implementation of variable saving with optimized database operations.
-	 * @return true if successful, false otherwise.
+	 * Saves the player variables to the database immediately.<br>
+	 * This method performs a synchronous update of all added, modified, and deleted variables.<br>
+	 * It clears the change tracking once the operation completes successfully.
+	 * @return {@code true} if the save was successful, or {@code false} if an error occurred.
 	 */
 	private boolean saveNowSync()
 	{
@@ -338,6 +361,11 @@ public class PlayerVariables extends AbstractVariables
 		}
 	}
 	
+	/**
+	 * Deletes all variables associated with this object from the database.<br>
+	 * Clears the internal variable set and change tracking.
+	 * @return {@code true} if the deletion was successful, or {@code false} if an error occurred.
+	 */
 	public boolean deleteMe()
 	{
 		_saveLock.lock();

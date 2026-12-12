@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.serverpackets.Ex2ndPasswordCheck;
 
 /**
- * Format: (ch)
+ * This packet is sent by the client to request a secondary password check.<br>
+ * It handles the verification process for accounts with an extra security layer.
  * @author mrTJO
  */
 public class RequestEx2ndPasswordCheck extends ClientPacket

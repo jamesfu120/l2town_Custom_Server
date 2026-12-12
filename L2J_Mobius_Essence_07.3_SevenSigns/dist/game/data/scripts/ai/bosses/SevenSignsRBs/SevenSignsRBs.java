@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 
 /**
+ * This class handles the AI logic for the Seven Signs Raid Bosses.<br>
+ * It manages boss behaviors and interactions within their specific zones.
  * @author RobikBobik
  * @NOTE: Retail like work
  */
@@ -72,6 +74,10 @@ public class SevenSignsRBs extends Script
 		new Location(146558, 26935, -2206),
 	};
 	
+	/**
+	 * Initializes the {@code SevenSignsRBs} script.<br>
+	 * This constructor registers all necessary NPCs and IDs for the raid bosses.
+	 */
 	public SevenSignsRBs()
 	{
 		addStartNpc(ANAKIM_GATEKEEPER_SPIRIT, LILITH_GATEKEEPER_SPIRIT);
@@ -80,6 +86,14 @@ public class SevenSignsRBs extends Script
 		addAttackId(ANAKIM, LILITH);
 	}
 	
+	/**
+	 * Handles various script events for the Seven Signs Raid Bosses.<br>
+	 * It manages teleportation, zone restrictions, and boss invulnerability states.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -205,14 +219,15 @@ public class SevenSignsRBs extends Script
 			}
 			case "TELEPORT_OUT":
 			{
-				if (ANAKIM_ZONE.isInsideZone(player.getLocation()))
+				final Location playerLoc = player.getLocation();
+				if (ANAKIM_ZONE.isInsideZone(playerLoc))
 				{
 					final Location destination = getRandomEntry(TELEPORT_TO_DARK_ELVEN);
 					player.teleToLocation(destination.getX() + getRandom(100), destination.getY() + getRandom(100), destination.getZ());
 					break;
 				}
 				
-				if (LILITH_ZONE.isInsideZone(player.getLocation()))
+				if (LILITH_ZONE.isInsideZone(playerLoc))
 				{
 					final Location destination = getRandomEntry(TELEPORT_TO_ADEN);
 					player.teleToLocation(destination.getX() + getRandom(100), destination.getY() + getRandom(100), destination.getZ());
@@ -220,6 +235,22 @@ public class SevenSignsRBs extends Script
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timed invulnerability of the Anakim and Lilith raid bosses after one of them dies.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "ANAKIM_DEATH_CAST_LILITH_INVUL":
 			{
 				if (DatabaseSpawnManager.getInstance().getStatus(LILITH) == RaidBossStatus.ALIVE)
@@ -227,7 +258,7 @@ public class SevenSignsRBs extends Script
 					Npc LILITH_NPC = DatabaseSpawnManager.getInstance().getNpcs().get(LILITH);
 					LILITH_NPC.setInvul(true);
 					LILITH_NPC.getEffectList().startAbnormalVisualEffect(AbnormalVisualEffect.INVINCIBILITY);
-					startQuestTimer("LILITH_INVUL_END", 300000, null, player);
+					startScriptTimer("LILITH_INVUL_END", 300000, player);
 				}
 				
 				break;
@@ -239,7 +270,7 @@ public class SevenSignsRBs extends Script
 					Npc ANAKIM_NPC = DatabaseSpawnManager.getInstance().getNpcs().get(ANAKIM);
 					ANAKIM_NPC.setInvul(true);
 					ANAKIM_NPC.getEffectList().startAbnormalVisualEffect(AbnormalVisualEffect.INVINCIBILITY);
-					startQuestTimer("ANAKIM_INVUL_END", 300000, null, player);
+					startScriptTimer("ANAKIM_INVUL_END", 300000, player);
 				}
 				break;
 			}
@@ -258,10 +289,16 @@ public class SevenSignsRBs extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the logic that occurs when an {@code Npc} is killed.<br>
+	 * This method triggers specific events based on which boss was defeated.<br>
+	 * It manages quest timers and spawns new entities depending on the NPC ID.
+	 * @param npc The {@code Npc} instance that was just killed.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -269,19 +306,24 @@ public class SevenSignsRBs extends Script
 		{
 			case ANAKIM:
 			{
-				startQuestTimer("ANAKIM_DEATH_CAST_LILITH_INVUL", 1000, null, null);
+				startScriptTimer("ANAKIM_DEATH_CAST_LILITH_INVUL", 1000);
 				addSpawn(GATEKEEPER_SPIRIT_OUT_TELEPORT, -6664, 18501, -5495, 0, false, 600000, false, npc.getInstanceId());
 				break;
 			}
 			case LILITH:
 			{
-				startQuestTimer("LILITH_DEATH_CAST_ANAKIM_INVUL", 1000, null, null);
+				startScriptTimer("LILITH_DEATH_CAST_ANAKIM_INVUL", 1000);
 				addSpawn(GATEKEEPER_SPIRIT_OUT_TELEPORT, 185062, -9612, -5493, 0, false, 600000, false, npc.getInstanceId());
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SevenSignsRBs} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SevenSignsRBs();

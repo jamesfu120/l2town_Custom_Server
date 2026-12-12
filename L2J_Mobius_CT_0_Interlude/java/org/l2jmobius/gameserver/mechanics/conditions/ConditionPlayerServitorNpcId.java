@@ -28,15 +28,18 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerServitorNpcId.
+ * Checks if a player's servitor matches a specific {@code ItemTemplate} ID.<br>
+ * This condition is used to verify the identity of a summoned creature.
  */
 public class ConditionPlayerServitorNpcId extends Condition
 {
 	private final List<Integer> _npcIds;
 	
 	/**
-	 * Instantiates a new condition player servitor npc id.
-	 * @param npcIds the npc ids
+	 * Creates a new instance of {@code ConditionPlayerServitorNpcId}.<br>
+	 * This condition checks for specific NPC IDs associated with a player's servitor.<br>
+	 * If the provided list contains only the value {@code 0}, the internal list is set to {@code null}.
+	 * @param npcIds The list of NPC IDs to check.
 	 */
 	public ConditionPlayerServitorNpcId(List<Integer> npcIds)
 	{
@@ -50,6 +53,16 @@ public class ConditionPlayerServitorNpcId extends Condition
 		}
 	}
 	
+	/**
+	 * Checks if the {@code effector} has a specific servitor NPC ID.<br>
+	 * This method verifies that the {@code effector} is a {@code Player} with an active summon.<br>
+	 * It returns {@code true} if any of the player's servitors match the IDs in this condition.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if a matching servitor is found, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

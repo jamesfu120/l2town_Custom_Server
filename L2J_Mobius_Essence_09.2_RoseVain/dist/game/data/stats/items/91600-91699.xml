@@ -39,6 +39,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91603" min="1" max="1" chance="100" /> <!-- Doll of Border - Frintezza - 30-day -->
 		</capsuled_items>
@@ -98,17 +99,22 @@
 		<skills>
 			<skill id="51329" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Virgo (Fire Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54004" level="1" /> <!-- Agathion Virgo -->
-			<skill id="54004" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Virgo -->
-			<skill id="54004" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Virgo -->
-			<skill id="54004" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Virgo -->
-			<skill id="54004" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Virgo -->
-			<skill id="54004" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Virgo -->
-			<skill id="54004" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Virgo -->
-			<skill id="54004" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Virgo -->
-			<skill id="54004" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Virgo -->
-			<skill id="54004" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Virgo -->
-			<skill id="54004" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Virgo -->
+			<skill id="54004" level="12" /> <!-- High-grade Agathion Virgo -->
+			<skill id="54004" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Virgo -->
+			<skill id="54004" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Virgo -->
+			<skill id="54004" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Virgo -->
+			<skill id="54004" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Virgo -->
+			<skill id="54004" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Virgo -->
+			<skill id="54004" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Virgo -->
+			<skill id="54004" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Virgo -->
+			<skill id="54004" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Virgo -->
+			<skill id="54004" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Virgo -->
+			<skill id="54004" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Virgo -->
+			<skill id="51346" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Fire Dragon's Power: Virgo -->
+			<skill id="51346" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Fire Dragon's Power: Virgo -->
+			<skill id="51346" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Fire Dragon's Power: Virgo -->
+			<skill id="51346" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Power: Virgo -->
+			<skill id="51346" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Power: Virgo -->
 		</skills>
 	</item>
 	<item id="91607" name="High-grade Agathion Capricorn (Fire Dragon)" type="Armor">
@@ -125,17 +131,22 @@
 		<skills>
 			<skill id="51333" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Capricorn (Fire Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54006" level="1" /> <!-- Agathion Capricorn -->
-			<skill id="54006" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Capricorn -->
-			<skill id="54006" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Capricorn -->
-			<skill id="54006" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Capricorn -->
-			<skill id="54006" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Capricorn -->
-			<skill id="54006" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Capricorn -->
-			<skill id="54006" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Capricorn -->
-			<skill id="54006" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Capricorn -->
-			<skill id="54006" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Capricorn -->
-			<skill id="54006" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Capricorn -->
-			<skill id="54006" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Capricorn -->
+			<skill id="54006" level="12" /> <!-- High-grade Agathion Capricorn -->
+			<skill id="54006" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Capricorn -->
+			<skill id="54006" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Capricorn -->
+			<skill id="54006" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Capricorn -->
+			<skill id="54006" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Capricorn -->
+			<skill id="54006" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Capricorn -->
+			<skill id="54006" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Capricorn -->
+			<skill id="54006" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Capricorn -->
+			<skill id="54006" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Capricorn -->
+			<skill id="54006" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Capricorn -->
+			<skill id="54006" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Capricorn -->
+			<skill id="51347" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Fire Dragon's Power: Capricorn -->
+			<skill id="51347" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Fire Dragon's Power: Capricorn -->
+			<skill id="51347" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Fire Dragon's Power: Capricorn -->
+			<skill id="51347" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Power: Capricorn -->
+			<skill id="51347" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Power: Capricorn -->
 		</skills>
 	</item>
 	<item id="91608" name="High-grade Agathion Libra (Fire Dragon)" type="Armor">
@@ -152,17 +163,22 @@
 		<skills>
 			<skill id="51335" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Libra (Fire Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54007" level="1" /> <!-- Agathion Libra -->
-			<skill id="54007" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Libra -->
-			<skill id="54007" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Libra -->
-			<skill id="54007" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Libra -->
-			<skill id="54007" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Libra -->
-			<skill id="54007" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Libra -->
-			<skill id="54007" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Libra -->
-			<skill id="54007" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Libra -->
-			<skill id="54007" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Libra -->
-			<skill id="54007" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Libra -->
-			<skill id="54007" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Libra -->
+			<skill id="54007" level="12" /> <!-- High-grade Agathion Libra -->
+			<skill id="54007" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Libra -->
+			<skill id="54007" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Libra -->
+			<skill id="54007" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Libra -->
+			<skill id="54007" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Libra -->
+			<skill id="54007" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Libra -->
+			<skill id="54007" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Libra -->
+			<skill id="54007" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Libra -->
+			<skill id="54007" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Libra -->
+			<skill id="54007" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Libra -->
+			<skill id="54007" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Libra -->
+			<skill id="51348" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Fire Dragon's Power: Libra -->
+			<skill id="51348" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Fire Dragon's Power: Libra -->
+			<skill id="51348" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Fire Dragon's Power: Libra -->
+			<skill id="51348" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Power: Libra -->
+			<skill id="51348" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Power: Libra -->
 		</skills>
 	</item>
 	<item id="91609" name="High-grade Agathion Taurus (Fire Dragon)" type="Armor">
@@ -179,17 +195,22 @@
 		<skills>
 			<skill id="51321" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Taurus (Fire Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54000" level="1" /> <!-- Agathion Taurus -->
-			<skill id="54000" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Taurus -->
-			<skill id="54000" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Taurus -->
-			<skill id="54000" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Taurus -->
-			<skill id="54000" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Taurus -->
-			<skill id="54000" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Taurus -->
-			<skill id="54000" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Taurus -->
-			<skill id="54000" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Taurus -->
-			<skill id="54000" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Taurus -->
-			<skill id="54000" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Taurus -->
-			<skill id="54000" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Taurus -->
+			<skill id="54000" level="12" /> <!-- High-grade Agathion Taurus -->
+			<skill id="54000" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Taurus -->
+			<skill id="54000" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Taurus -->
+			<skill id="54000" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Taurus -->
+			<skill id="54000" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Taurus -->
+			<skill id="54000" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Taurus -->
+			<skill id="54000" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Taurus -->
+			<skill id="54000" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Taurus -->
+			<skill id="54000" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Taurus -->
+			<skill id="54000" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Taurus -->
+			<skill id="54000" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Taurus -->
+			<skill id="51349" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Fire Dragon's Power: Taurus -->
+			<skill id="51349" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Fire Dragon's Power: Taurus -->
+			<skill id="51349" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Fire Dragon's Power: Taurus -->
+			<skill id="51349" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Power: Taurus -->
+			<skill id="51349" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Power: Taurus -->
 		</skills>
 	</item>
 	<item id="91610" name="High-grade Agathion Leo (Fire Dragon)" type="Armor">
@@ -206,17 +227,22 @@
 		<skills>
 			<skill id="51323" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Leo (Fire Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54001" level="1" /> <!-- Agathion Leo -->
-			<skill id="54001" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Leo -->
-			<skill id="54001" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Leo -->
-			<skill id="54001" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Leo -->
-			<skill id="54001" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Leo -->
-			<skill id="54001" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Leo -->
-			<skill id="54001" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Leo -->
-			<skill id="54001" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Leo -->
-			<skill id="54001" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Leo -->
-			<skill id="54001" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Leo -->
-			<skill id="54001" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Leo -->
+			<skill id="54001" level="12" /> <!-- High-grade Agathion Leo -->
+			<skill id="54001" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Leo -->
+			<skill id="54001" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Leo -->
+			<skill id="54001" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Leo -->
+			<skill id="54001" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Leo -->
+			<skill id="54001" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Leo -->
+			<skill id="54001" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Leo -->
+			<skill id="54001" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Leo -->
+			<skill id="54001" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Leo -->
+			<skill id="54001" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Leo -->
+			<skill id="54001" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Leo -->
+			<skill id="51350" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Fire Dragon's Power: Leo -->
+			<skill id="51350" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Fire Dragon's Power: Leo -->
+			<skill id="51350" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Fire Dragon's Power: Leo -->
+			<skill id="51350" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Power: Leo -->
+			<skill id="51350" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Power: Leo -->
 		</skills>
 	</item>
 	<item id="91611" name="High-grade Agathion Scorpio (Fire Dragon)" type="Armor">
@@ -233,17 +259,22 @@
 		<skills>
 			<skill id="51325" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Scorpio (Fire Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54002" level="1" /> <!-- Agathion Scorpio -->
-			<skill id="54002" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Scorpio -->
-			<skill id="54002" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Scorpio -->
-			<skill id="54002" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Scorpio -->
-			<skill id="54002" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Scorpio -->
-			<skill id="54002" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Scorpio -->
-			<skill id="54002" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Scorpio -->
-			<skill id="54002" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Scorpio -->
-			<skill id="54002" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Scorpio -->
-			<skill id="54002" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Scorpio -->
-			<skill id="54002" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Scorpio -->
+			<skill id="54002" level="12" /> <!-- High-grade Agathion Scorpio -->
+			<skill id="54002" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Scorpio -->
+			<skill id="54002" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Scorpio -->
+			<skill id="54002" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Scorpio -->
+			<skill id="54002" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Scorpio -->
+			<skill id="54002" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Scorpio -->
+			<skill id="54002" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Scorpio -->
+			<skill id="54002" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Scorpio -->
+			<skill id="54002" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Scorpio -->
+			<skill id="54002" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Scorpio -->
+			<skill id="54002" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Scorpio -->
+			<skill id="51351" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Fire Dragon's Power: Scorpio -->
+			<skill id="51351" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Fire Dragon's Power: Scorpio -->
+			<skill id="51351" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Fire Dragon's Power: Scorpio -->
+			<skill id="51351" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Power: Scorpio -->
+			<skill id="51351" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Power: Scorpio -->
 		</skills>
 	</item>
 	<item id="91612" name="High-grade Agathion Aquarius (Fire Dragon)" type="Armor">
@@ -260,17 +291,22 @@
 		<skills>
 			<skill id="51331" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Aquarius (Fire Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54005" level="1" /> <!-- Agathion Aquarius -->
-			<skill id="54005" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Aquarius -->
-			<skill id="54005" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Aquarius -->
-			<skill id="54005" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Aquarius -->
-			<skill id="54005" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Aquarius -->
-			<skill id="54005" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Aquarius -->
-			<skill id="54005" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Aquarius -->
-			<skill id="54005" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Aquarius -->
-			<skill id="54005" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Aquarius -->
-			<skill id="54005" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Aquarius -->
-			<skill id="54005" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Aquarius -->
+			<skill id="54005" level="12" /> <!-- High-grade Agathion Aquarius -->
+			<skill id="54005" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Aquarius -->
+			<skill id="54005" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Aquarius -->
+			<skill id="54005" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Aquarius -->
+			<skill id="54005" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Aquarius -->
+			<skill id="54005" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Aquarius -->
+			<skill id="54005" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Aquarius -->
+			<skill id="54005" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Aquarius -->
+			<skill id="54005" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Aquarius -->
+			<skill id="54005" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Aquarius -->
+			<skill id="54005" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Aquarius -->
+			<skill id="51352" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Fire Dragon's Power: Aquarius -->
+			<skill id="51352" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Fire Dragon's Power: Aquarius -->
+			<skill id="51352" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Fire Dragon's Power: Aquarius -->
+			<skill id="51352" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Power: Aquarius -->
+			<skill id="51352" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Power: Aquarius -->
 		</skills>
 	</item>
 	<item id="91613" name="High-grade Agathion Sagittarius (Fire Dragon)" type="Armor">
@@ -287,17 +323,22 @@
 		<skills>
 			<skill id="51327" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Sagittarius (Fire Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54003" level="1" /> <!-- Agathion Sagittarius -->
-			<skill id="54003" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Sagittarius -->
-			<skill id="54003" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Sagittarius -->
-			<skill id="54003" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Sagittarius -->
-			<skill id="54003" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Sagittarius -->
-			<skill id="54003" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Sagittarius -->
-			<skill id="54003" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Sagittarius -->
-			<skill id="54003" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Sagittarius -->
-			<skill id="54003" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Sagittarius -->
-			<skill id="54003" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Sagittarius -->
-			<skill id="54003" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Sagittarius -->
+			<skill id="54003" level="12" /> <!-- High-grade Agathion Sagittarius -->
+			<skill id="54003" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Sagittarius -->
+			<skill id="51353" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Fire Dragon's Power: Sagittarius -->
+			<skill id="51353" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Fire Dragon's Power: Sagittarius -->
+			<skill id="51353" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Fire Dragon's Power: Sagittarius -->
+			<skill id="51353" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Power: Sagittarius -->
+			<skill id="51353" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Power: Sagittarius -->
 		</skills>
 	</item>
 	<item id="91614" name="High-grade Agathion Virgo (Earth Dragon)" type="Armor">
@@ -314,17 +355,22 @@
 		<skills>
 			<skill id="51330" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Virgo (Earth Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54004" level="1" /> <!-- Agathion Virgo -->
-			<skill id="54004" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Virgo -->
-			<skill id="54004" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Virgo -->
-			<skill id="54004" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Virgo -->
-			<skill id="54004" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Virgo -->
-			<skill id="54004" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Virgo -->
-			<skill id="54004" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Virgo -->
-			<skill id="54004" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Virgo -->
-			<skill id="54004" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Virgo -->
-			<skill id="54004" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Virgo -->
-			<skill id="54004" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Virgo -->
+			<skill id="54004" level="12" /> <!-- High-grade Agathion Virgo -->
+			<skill id="54004" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Virgo -->
+			<skill id="54004" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Virgo -->
+			<skill id="54004" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Virgo -->
+			<skill id="54004" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Virgo -->
+			<skill id="54004" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Virgo -->
+			<skill id="54004" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Virgo -->
+			<skill id="54004" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Virgo -->
+			<skill id="54004" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Virgo -->
+			<skill id="54004" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Virgo -->
+			<skill id="54004" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Virgo -->
+			<skill id="51354" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Earth Dragon's Power: Virgo -->
+			<skill id="51354" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Earth Dragon's Power: Virgo -->
+			<skill id="51354" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Earth Dragon's Power: Virgo -->
+			<skill id="51354" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Power: Virgo -->
+			<skill id="51354" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Power: Virgo -->
 		</skills>
 	</item>
 	<item id="91615" name="High-grade Agathion Capricorn (Earth Dragon)" type="Armor">
@@ -341,17 +387,22 @@
 		<skills>
 			<skill id="51334" level="1" type="ON_EQUIP" /> <!-- Summon Earth Dragon's Agathion Capricorn -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54006" level="1" /> <!-- Agathion Capricorn -->
-			<skill id="54006" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Capricorn -->
-			<skill id="54006" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Capricorn -->
-			<skill id="54006" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Capricorn -->
-			<skill id="54006" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Capricorn -->
-			<skill id="54006" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Capricorn -->
-			<skill id="54006" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Capricorn -->
-			<skill id="54006" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Capricorn -->
-			<skill id="54006" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Capricorn -->
-			<skill id="54006" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Capricorn -->
-			<skill id="54006" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Capricorn -->
+			<skill id="54006" level="12" /> <!-- High-grade Agathion Capricorn -->
+			<skill id="54006" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Capricorn -->
+			<skill id="54006" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Capricorn -->
+			<skill id="54006" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Capricorn -->
+			<skill id="54006" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Capricorn -->
+			<skill id="54006" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Capricorn -->
+			<skill id="54006" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Capricorn -->
+			<skill id="54006" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Capricorn -->
+			<skill id="54006" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Capricorn -->
+			<skill id="54006" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Capricorn -->
+			<skill id="54006" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Capricorn -->
+			<skill id="51355" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Earth Dragon's Power: Capricorn -->
+			<skill id="51355" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Earth Dragon's Power: Capricorn -->
+			<skill id="51355" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Earth Dragon's Power: Capricorn -->
+			<skill id="51355" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Power: Capricorn -->
+			<skill id="51355" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Power: Capricorn -->
 		</skills>
 	</item>
 	<item id="91616" name="High-grade Agathion Libra (Earth Dragon)" type="Armor">
@@ -368,17 +419,22 @@
 		<skills>
 			<skill id="51336" level="1" type="ON_EQUIP" /> <!-- Summon Earth Dragon's Agathion Libra -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54007" level="1" /> <!-- Agathion Libra -->
-			<skill id="54007" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Libra -->
-			<skill id="54007" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Libra -->
-			<skill id="54007" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Libra -->
-			<skill id="54007" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Libra -->
-			<skill id="54007" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Libra -->
-			<skill id="54007" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Libra -->
-			<skill id="54007" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Libra -->
-			<skill id="54007" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Libra -->
-			<skill id="54007" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Libra -->
-			<skill id="54007" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Libra -->
+			<skill id="54007" level="12" /> <!-- High-grade Agathion Libra -->
+			<skill id="54007" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Libra -->
+			<skill id="54007" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Libra -->
+			<skill id="54007" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Libra -->
+			<skill id="54007" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Libra -->
+			<skill id="54007" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Libra -->
+			<skill id="54007" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Libra -->
+			<skill id="54007" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Libra -->
+			<skill id="54007" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Libra -->
+			<skill id="54007" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Libra -->
+			<skill id="54007" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Libra -->
+			<skill id="51356" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Earth Dragon's Power: Libra -->
+			<skill id="51356" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Earth Dragon's Power: Libra -->
+			<skill id="51356" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Earth Dragon's Power: Libra -->
+			<skill id="51356" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Power: Libra -->
+			<skill id="51356" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Power: Libra -->
 		</skills>
 	</item>
 	<item id="91617" name="High-grade Agathion Taurus (Earth Dragon)" type="Armor">
@@ -395,17 +451,22 @@
 		<skills>
 			<skill id="51322" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Taurus (Earth Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54000" level="1" /> <!-- Agathion Taurus -->
-			<skill id="54000" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Taurus -->
-			<skill id="54000" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Taurus -->
-			<skill id="54000" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Taurus -->
-			<skill id="54000" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Taurus -->
-			<skill id="54000" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Taurus -->
-			<skill id="54000" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Taurus -->
-			<skill id="54000" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Taurus -->
-			<skill id="54000" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Taurus -->
-			<skill id="54000" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Taurus -->
-			<skill id="54000" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Taurus -->
+			<skill id="54000" level="12" /> <!-- High-grade Agathion Taurus -->
+			<skill id="54000" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Taurus -->
+			<skill id="54000" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Taurus -->
+			<skill id="54000" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Taurus -->
+			<skill id="54000" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Taurus -->
+			<skill id="54000" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Taurus -->
+			<skill id="54000" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Taurus -->
+			<skill id="54000" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Taurus -->
+			<skill id="54000" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Taurus -->
+			<skill id="54000" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Taurus -->
+			<skill id="54000" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Taurus -->
+			<skill id="51357" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Earth Dragon's Power: Taurus -->
+			<skill id="51357" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Earth Dragon's Power: Taurus -->
+			<skill id="51357" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Earth Dragon's Power: Taurus -->
+			<skill id="51357" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Power: Taurus -->
+			<skill id="51357" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Power: Taurus -->
 		</skills>
 	</item>
 	<item id="91618" name="High-grade Agathion Leo (Earth Dragon)" type="Armor">
@@ -422,17 +483,22 @@
 		<skills>
 			<skill id="51324" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Leo (Earth Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54001" level="1" /> <!-- Agathion Leo -->
-			<skill id="54001" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Leo -->
-			<skill id="54001" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Leo -->
-			<skill id="54001" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Leo -->
-			<skill id="54001" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Leo -->
-			<skill id="54001" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Leo -->
-			<skill id="54001" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Leo -->
-			<skill id="54001" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Leo -->
-			<skill id="54001" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Leo -->
-			<skill id="54001" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Leo -->
-			<skill id="54001" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Leo -->
+			<skill id="54001" level="12" /> <!-- High-grade Agathion Leo -->
+			<skill id="54001" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Leo -->
+			<skill id="54001" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Leo -->
+			<skill id="54001" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Leo -->
+			<skill id="54001" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Leo -->
+			<skill id="54001" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Leo -->
+			<skill id="54001" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Leo -->
+			<skill id="54001" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Leo -->
+			<skill id="54001" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Leo -->
+			<skill id="54001" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Leo -->
+			<skill id="54001" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Leo -->
+			<skill id="51358" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Earth Dragon's Power: Leo -->
+			<skill id="51358" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Earth Dragon's Power: Leo -->
+			<skill id="51358" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Earth Dragon's Power: Leo -->
+			<skill id="51358" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Power: Leo -->
+			<skill id="51358" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Power: Leo -->
 		</skills>
 	</item>
 	<item id="91619" name="High-grade Agathion Scorpio (Earth Dragon)" type="Armor">
@@ -449,17 +515,22 @@
 		<skills>
 			<skill id="51326" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Scorpio (Earth Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54002" level="1" /> <!-- Agathion Scorpio -->
-			<skill id="54002" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Scorpio -->
-			<skill id="54002" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Scorpio -->
-			<skill id="54002" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Scorpio -->
-			<skill id="54002" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Scorpio -->
-			<skill id="54002" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Scorpio -->
-			<skill id="54002" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Scorpio -->
-			<skill id="54002" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Scorpio -->
-			<skill id="54002" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Scorpio -->
-			<skill id="54002" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Scorpio -->
-			<skill id="54002" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Scorpio -->
+			<skill id="54002" level="12" /> <!-- High-grade Agathion Scorpio -->
+			<skill id="54002" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Scorpio -->
+			<skill id="54002" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Scorpio -->
+			<skill id="54002" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Scorpio -->
+			<skill id="54002" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Scorpio -->
+			<skill id="54002" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Scorpio -->
+			<skill id="54002" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Scorpio -->
+			<skill id="54002" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Scorpio -->
+			<skill id="54002" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Scorpio -->
+			<skill id="54002" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Scorpio -->
+			<skill id="54002" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Scorpio -->
+			<skill id="51359" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Earth Dragon's Power: Scorpio -->
+			<skill id="51359" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Earth Dragon's Power: Scorpio -->
+			<skill id="51359" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Earth Dragon's Power: Scorpio -->
+			<skill id="51359" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Power: Scorpio -->
+			<skill id="51359" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Power: Scorpio -->
 		</skills>
 	</item>
 	<item id="91620" name="High-grade Agathion Aquarius (Earth Dragon)" type="Armor">
@@ -476,17 +547,22 @@
 		<skills>
 			<skill id="51332" level="1" type="ON_EQUIP" /> <!-- Summon Earth Dragon's Agathion Aquarius -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54005" level="1" /> <!-- Agathion Aquarius -->
-			<skill id="54005" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Aquarius -->
-			<skill id="54005" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Aquarius -->
-			<skill id="54005" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Aquarius -->
-			<skill id="54005" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Aquarius -->
-			<skill id="54005" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Aquarius -->
-			<skill id="54005" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Aquarius -->
-			<skill id="54005" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Aquarius -->
-			<skill id="54005" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Aquarius -->
-			<skill id="54005" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Aquarius -->
-			<skill id="54005" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Aquarius -->
+			<skill id="54005" level="12" /> <!-- High-grade Agathion Aquarius -->
+			<skill id="54005" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Aquarius -->
+			<skill id="54005" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Aquarius -->
+			<skill id="54005" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Aquarius -->
+			<skill id="54005" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Aquarius -->
+			<skill id="54005" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Aquarius -->
+			<skill id="54005" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Aquarius -->
+			<skill id="54005" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Aquarius -->
+			<skill id="54005" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Aquarius -->
+			<skill id="54005" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Aquarius -->
+			<skill id="54005" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Aquarius -->
+			<skill id="51360" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Earth Dragon's Power: Aquarius -->
+			<skill id="51360" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Earth Dragon's Power: Aquarius -->
+			<skill id="51360" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Earth Dragon's Power: Aquarius -->
+			<skill id="51360" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Power: Aquarius -->
+			<skill id="51360" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Power: Aquarius -->
 		</skills>
 	</item>
 	<item id="91621" name="High-grade Agathion Sagittarius (Earth Dragon)" type="Armor">
@@ -503,17 +579,22 @@
 		<skills>
 			<skill id="51328" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Sagittarius (Earth Dragon) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54003" level="1" /> <!-- Agathion Sagittarius -->
-			<skill id="54003" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Sagittarius -->
-			<skill id="54003" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Sagittarius -->
-			<skill id="54003" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Sagittarius -->
-			<skill id="54003" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Sagittarius -->
-			<skill id="54003" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Sagittarius -->
-			<skill id="54003" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Sagittarius -->
-			<skill id="54003" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Sagittarius -->
-			<skill id="54003" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Sagittarius -->
-			<skill id="54003" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Sagittarius -->
-			<skill id="54003" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Sagittarius -->
+			<skill id="54003" level="12" /> <!-- High-grade Agathion Sagittarius -->
+			<skill id="54003" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Sagittarius -->
+			<skill id="54003" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Sagittarius -->
+			<skill id="51361" level="1" type="ON_ENCHANT" type_value="6" /> <!-- Earth Dragon's Power: Sagittarius -->
+			<skill id="51361" level="2" type="ON_ENCHANT" type_value="7" /> <!-- Earth Dragon's Power: Sagittarius -->
+			<skill id="51361" level="3" type="ON_ENCHANT" type_value="8" /> <!-- Earth Dragon's Power: Sagittarius -->
+			<skill id="51361" level="4" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Power: Sagittarius -->
+			<skill id="51361" level="5" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Power: Sagittarius -->
 		</skills>
 	</item>
 	<item id="91622" name="High-grade Agathion Gemini" type="Armor">
@@ -530,17 +611,17 @@
 		<skills>
 			<skill id="51337" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Gemini (High Quality) -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="54008" level="1" /> <!-- Agathion Gemini -->
-			<skill id="54008" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Gemini -->
-			<skill id="54008" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Gemini -->
-			<skill id="54008" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Gemini -->
-			<skill id="54008" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Gemini -->
-			<skill id="54008" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Gemini -->
-			<skill id="54008" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Agathion Gemini -->
-			<skill id="54008" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Agathion Gemini -->
-			<skill id="54008" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Agathion Gemini -->
-			<skill id="54008" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Agathion Gemini -->
-			<skill id="54008" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Agathion Gemini -->
+			<skill id="54008" level="12" /> <!-- High-grade Agathion Gemini -->
+			<skill id="54008" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 High-grade Agathion Gemini -->
+			<skill id="54008" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 High-grade Agathion Gemini -->
+			<skill id="54008" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 High-grade Agathion Gemini -->
+			<skill id="54008" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 High-grade Agathion Gemini -->
+			<skill id="54008" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 High-grade Agathion Gemini -->
+			<skill id="54008" level="18" type="ON_ENCHANT" type_value="6" /> <!-- +6 High-grade Agathion Gemini -->
+			<skill id="54008" level="19" type="ON_ENCHANT" type_value="7" /> <!-- +7 High-grade Agathion Gemini -->
+			<skill id="54008" level="20" type="ON_ENCHANT" type_value="8" /> <!-- +8 High-grade Agathion Gemini -->
+			<skill id="54008" level="21" type="ON_ENCHANT" type_value="9" /> <!-- +9 High-grade Agathion Gemini -->
+			<skill id="54008" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 High-grade Agathion Gemini -->
 		</skills>
 	</item>
 	<item id="91623" name="Stable Scroll: Enchant High-grade Agathion" type="EtcItem">
@@ -566,6 +647,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51339" level="1" /> <!-- Agathion Gift Box -->
 		</skills>
@@ -581,6 +663,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6364" min="1" max="1" chance="7.692307" /> <!-- Forgotten Weapon - One-handed Sword -->
 			<item id="6365" min="1" max="1" chance="7.692307" /> <!-- Forgotten Weapon - One-handed Blunt Weapon -->
@@ -608,6 +691,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6674" min="1" max="1" chance="5.882353" /> <!-- Sealed Imperial Crusader Breastplate -->
 			<item id="6675" min="1" max="1" chance="5.882353" /> <!-- Sealed Imperial Crusader Gaiters -->
@@ -637,6 +721,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51342" level="1" /> <!-- +10 A-grade Armor Pack -->
 		</skills>
@@ -652,6 +737,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2415" min="1" max="1" minEnchant="10" maxEnchant="10" chance="2.941176" /> <!-- Sealed Avadon Circlet -->
 			<item id="2464" min="1" max="1" minEnchant="10" maxEnchant="10" chance="2.941176" /> <!-- Sealed Avadon Gloves -->
@@ -700,6 +786,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6323" min="1" max="1" minEnchant="10" maxEnchant="10" chance="16.66667" /> <!-- Sealed Phoenix Necklace -->
 			<item id="6324" min="1" max="1" minEnchant="10" maxEnchant="10" chance="16.66667" /> <!-- Sealed Phoenix Earring -->
@@ -720,6 +807,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="918" min="1" max="1" minEnchant="10" maxEnchant="10" chance="16.66667" /> <!-- Adamantite Necklace -->
 			<item id="856" min="1" max="1" minEnchant="10" maxEnchant="10" chance="16.66667" /> <!-- Adamantite Earring -->
@@ -736,6 +824,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91632" name="Fire Dragon's Soulstone" type="EtcItem">
 		<!-- Required for upgrading Zodiac Agathion with the dragon's power and for changing the dragon's element. Can be obtained from Pona in Giran. -->
@@ -744,6 +833,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91633" name="Earth Dragon's Soulstone" type="EtcItem">
 		<!-- Required for upgrading Zodiac Agathion with the dragon's power and for changing the dragon's element. Can be obtained from Pona in Giran. -->
@@ -752,6 +842,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91634" name="Agathion's Soulstone" type="EtcItem">
 		<!-- Required for upgrading Agathion Gemini to High-grade Agathion. Take it to Pona in Giran. -->
@@ -760,6 +851,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91635" name="Master Fisherman's Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -769,6 +861,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51363" level="1" /> <!-- Master Fisherman's Treasure Chest -->
 		</skills>
@@ -778,6 +871,7 @@
 		<set name="icon" val="icon.etc_old_key_i02" />
 		<set name="material" val="STEEL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91637" name="Anniversary Talisman" additionalName="Sealed" type="Armor">
 		<!-- Acquired XP/ SP while hunting +15%. Enables the transformation skill. -->
@@ -815,6 +909,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49591" min="1" max="1" chance="100" /> <!-- Queen Ant's Ring Lv. 3 - 30-day -->
 			<item id="49592" min="1" max="1" chance="100" /> <!-- Orfen's Earring Lv. 3 - 30-day -->
@@ -825,7 +920,7 @@
 		<!-- Refined Gold Romantic Chapeau. <Active skills>. 1. Refined Gold Romantic Chapeau's Teleport: Teleports to the nearest town. Cooldown: 20 min. 2. Mysterious Aura: Makes your head bigger for 10 min. Cooldown: 20 min. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.bm_romantic_chaperon_gold" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="is_tradable" val="false" />
@@ -866,6 +961,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51378" level="1" /> <!-- Anniversary Gift Box -->
 		</skills>
@@ -881,6 +977,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51379" level="1" /> <!-- Chronicle Pack -->
 		</skills>
@@ -897,6 +994,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46254" min="1" max="1" chance="100" /> <!-- Dandy's Home Run Ball - Sealed -->
 			<item id="91643" min="1" max="1" chance="100" /> <!-- CHRONICLE PACK - Sealed -->
@@ -1043,6 +1141,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91653" name="Tarantula's Venom Sac" type="EtcItem">
 		<!-- A venom sac from a Tarantula. -->
@@ -1054,6 +1153,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91654" name="Adventurer's Mark Lv. 1" additionalName="Sealed" type="EtcItem">
 		<!-- A reward for completing the Adventurer's Journey mission. <Effect>. HP Recovery +5%. MP Recovery +10%. Double-click to see the list of hunting zones by level. Note!. Effects of several identical marks in the inventory do not stack, the higher-level mark takes precedence. <font color=ff6666>Adventurer's Mark gives no effect upon collection completion.</font> -->
@@ -1146,6 +1246,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51388" level="1" /> <!-- Chicken Box -->
 		</skills>
@@ -1158,6 +1259,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91660" name="Shining Scroll of Mood Melody (1-hour)" type="EtcItem">
 		<!-- For 1 h., activates the following buffs: Might, Shield, Haste, Empower, Acumen, Wind Walk, Vampiric Rage, Berserker Spirit, Focus, Death Whisper, Guidance, Clarity, Wild Magic, Concentration. The effect remains after death. Note!. 1. Cannot be used along with Scroll of Mood Melody. 2. The effect is renewed upon re-use. <font color=eeaa22>Can be exchanged for Aden Coins through the Game Assistant.</font> -->
@@ -1341,6 +1443,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51403" level="1" /> <!-- Fortune Pack: Adena -->
 		</skills>
@@ -1546,6 +1649,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51404" level="1" /> <!-- Reinforced Spear's Power -->
 		</skills>
@@ -1558,6 +1662,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51405" level="1" /> <!-- Reinforced Falchion's Power I -->
 			<skill id="51406" level="1" /> <!-- Reinforced Falchion's Power II -->
@@ -1571,6 +1676,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51407" level="1" /> <!-- Reinforced Iron Hammer's Power -->
 		</skills>
@@ -1583,6 +1689,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51408" level="1" /> <!-- Reinforced Voodoo Doll's Power -->
 		</skills>
@@ -1595,6 +1702,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51409" level="1" /> <!-- Reinforced Flanged Mace's Power -->
 		</skills>
@@ -1607,6 +1715,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51410" level="1" /> <!-- Reinforced Sword Breaker's Power -->
 		</skills>
@@ -1619,6 +1728,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51411" level="1" /> <!-- Reinforced Viper Fang's Power -->
 		</skills>
@@ -1631,6 +1741,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51412" level="1" /> <!-- Reinforced Compound Bow's Power -->
 		</skills>
@@ -1646,6 +1757,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51413" level="1" /> <!-- Blessed Scroll of Escape - Event -->
 		</skills>
@@ -1740,6 +1852,7 @@
 		<set name="price" val="1000000" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91696" name="Growth Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1750,6 +1863,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51417" level="1" /> <!-- Growth Treasure Chest -->
 		</skills>
@@ -1764,6 +1878,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="135" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Samurai Long Sword -->
 		</capsuled_items>
@@ -1778,6 +1893,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="206" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Demon's Staff -->
 		</capsuled_items>
@@ -1792,6 +1908,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="202" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Mace of Underworld -->
 		</capsuled_items>

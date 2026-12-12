@@ -11,6 +11,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2801" name="Torn Map Piece" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A piece of the map that belonged to the former guard Solt. Collect 4 of these. -->
@@ -23,6 +24,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2802" name="Torn Map Piece" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A piece of the map that belonged to the former guard Makel. Collect 4 of these. -->
@@ -35,6 +37,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2803" name="Solt's Map" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A map with the name of the former guard Solt written on it. -->
@@ -47,6 +50,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2804" name="Makel's Map" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A map with the name of the former guard Makel written on it. -->
@@ -59,6 +63,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2805" name="Combined Map" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Use the map (Alt+M) to find where the lord's gold is hidden. -->
@@ -71,6 +76,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2806" name="Rusted Key" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A rusty key discovered while digging under the tree indicated on the map. -->
@@ -83,6 +89,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2807" name="Gold Bar" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A gold bar engraved with Duke Ashton's seal. Take it to Captain Alex. -->
@@ -95,6 +102,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2808" name="Alex's Recommendation" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A recommendation written by Captain Alex. Take it to Master Luther of the Warrior Guild in Hunters' Village. -->
@@ -107,6 +115,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2809" name="Mark of Searcher" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The mark given to those who have passed the Test of the Searcher. Required for changing class. -->
@@ -119,6 +128,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2810" name="Report of Perrin" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Take it to Perrin in Gludin Harbor. -->
@@ -131,6 +141,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2811" name="Kristina's Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A letter given by Saint Kristina. Take it to Master Sorius of the Warrior Guild in Gludio. -->
@@ -143,6 +154,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2812" name="Picture of Windy" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A picture of Windy. Take it to Windy. -->
@@ -155,6 +167,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2813" name="Golden Statue" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The reward given by the head of the orphanage. Is it really useful...? -->
@@ -167,6 +180,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2814" name="Windy's Pebbles" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Pebbles that Windy has picked up in the Wasteland. Take it to Gupu, the head of the orphanage near Gludio. -->
@@ -179,6 +193,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2815" name="Order of Sorius" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Take it to Daurin who can be found to the west of the Orc Barracks. -->
@@ -191,6 +206,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2816" name="1st Secret Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A document of Leto Lizardmen from the Plains of the Lizardmen. Collect all of the letters and take them to Saint Kristina. -->
@@ -203,6 +219,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2817" name="2nd Secret Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A document of Leto Lizardmen from the Plains of the Lizardmen. Collect all of the letters and take them to Saint Kristina. -->
@@ -215,6 +232,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2818" name="3rd Secret Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A document of Leto Lizardmen from the Plains of the Lizardmen. Collect all of the letters and take them to Saint Kristina. -->
@@ -227,6 +245,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2819" name="4th Secret Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A document of Leto Lizardmen from the Plains of the Lizardmen. Collect all of the letters and take them to Saint Kristina. -->
@@ -239,6 +258,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2820" name="Mark of Healer" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The mark given to those who have passed the Test of the Healer. Required for changing your class. -->
@@ -251,6 +271,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2821" name="Mark of Reformer" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The mark given to those who have passed the Trial of the Reformer. Required for changing your class. -->
@@ -263,6 +284,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2822" name="Book of Reform" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A book received from Priestess Pupina. Go to the Execution Grounds and slay the undead there with the power of light. -->
@@ -275,6 +297,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2823" name="Letter of Introduction" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A letter from Priestess Pupina. Take it to Prophet Sla in the Wasteland. -->
@@ -287,6 +310,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2824" name="Sla's Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A letter written by Sla. Take it to Katari who is near the waterfalls in the Neutral Zone. -->
@@ -299,6 +323,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2825" name="Sla's Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A letter sent by Sla to her disciples. Go to the Orc Village, Dwarven Village, and Talking Island in this order. -->
@@ -311,6 +336,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2826" name="Ol Mahum's Money" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Ol Mahum money given as a reward. For what...? Nobody knows. -->
@@ -323,6 +349,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2827" name="Katari's Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Katari's reply letter. Collect 3 reply letters from Sla's disciples and take them to Prophet Sla in the Plains of Dion. -->
@@ -335,6 +362,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2828" name="Nyakuri's Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Nyakuri's letter to Sla. Collect 3 letters from Sla's disciples and take them to Prophetess Sla in the Plains of Dion. -->
@@ -347,6 +375,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2829" name="Undead List" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Kill Skeleton Shooter, Skeleton Ranger, Skeleton Sniper, Skeleton Convict and Silent Horror in the Elven Ruins and collect their Bone Fragments. -->
@@ -359,6 +388,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2830" name="Ramus' Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Ramus' reply letter. Collect 3 reply letters from Sla's disciples and take them to Sla. -->
@@ -371,6 +401,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2831" name="Ripped Diary" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A ripped diary containing the final words of a young woman unfairly killed during the witch hunts of Duke Byron Ashton. Collect 7 of these. -->
@@ -383,6 +414,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2832" name="Huge Nail" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A large nail embedded in Alraune's skull. Take it to Priestess Pupina in Giran. -->
@@ -395,6 +427,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2833" name="Letter of Betrayer" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A letter obtained from Ol Mahum Betrayer. Take it to Katari in the swamp area of the Dark Forest. -->
@@ -407,6 +440,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2834" name="Silent Horror's Bone Fragment" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Silent Horror's bone fragment. Take it, along with the rest of the undead bones, to Ramus who can be found in the southern part of Talking Island's Elven Ruins. -->
@@ -419,6 +453,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2835" name="Skeleton Lord's Bone Fragment" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A Skeleton Ranger's bone fragment. Take it, along with the rest of the undead bones, to Ramus who can be found in the southern part of Talking Island's Elven Ruins. -->
@@ -431,6 +466,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2836" name="Skeleton Marksman's Bone Fragment" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Skeleton Marksman's bone fragment. Take it, along with the rest of the undead bones, to Ramus who can be found in the southern part of Talking Island's Elven Ruins. -->
@@ -443,6 +479,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2837" name="Skeleton Convict's Bone Fragment" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Skeleton Convict's bone fragment. Take it, along with the rest of the undead bones, to Ramus who can be found in the southern part of Talking Island's Elven Ruins. -->
@@ -455,6 +492,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2838" name="Skeleton Archer's Bone Fragment" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A Skeleton Archer's bone fragment. Take it, along with the rest of the undead bones, to Ramus who can be found in the southern part of Talking Island's Elven Ruins. -->
@@ -467,6 +505,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2839" name="Bone Fragment" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A skeleton's bone fragment. Take it, along with the rest of the undead bones, to Ramus. -->
@@ -479,6 +518,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2840" name="Mark of Magus" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The mark given to those who have passed the Trial of the Magus. Required for changing your class. -->
@@ -491,6 +531,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2841" name="Rukal's Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A letter sent by Bard Rukal to Parina in the Temple of Einhasad in Dion. -->
@@ -503,6 +544,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2842" name="Parina's Letter" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A letter sent by Parina to Elder Casian. Apparently it is about the singing flower. -->
@@ -515,6 +557,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2843" name="Lilac Charm" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A protection charm created by Elder Casian. Take it and seek out three types of singing flowers. -->
@@ -527,6 +570,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2844" name="Golden Seed" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A seed of a singing flower, which absorbs blood in order to bloom. Collect 3 of these and take them to Bard Rukal in the Temple of Einhasad in Dion. -->
@@ -539,6 +583,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2845" name="Golden Seed" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A seed of a singing flower, which absorbs blood in order to bloom. Collect 3 of these and take them to Bard Rukal in the Temple of Einhasad in Dion. -->
@@ -551,6 +596,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2846" name="Golden Seed" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A seed of a singing flower, which absorbs blood in order to bloom. Collect 3 of these and take them to Bard Rukal in the Temple of Einhasad in Dion. -->
@@ -563,6 +609,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2847" name="Score of Elements" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A music score sheet given by Bard Rukal in the Temple of Einhasad in Dion. Take it and find all Elemental tones. -->
@@ -575,6 +622,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2848" name="Dazzling Drop" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A dazzling tear-shaped jewel. Collect 20 of these and take them to Water Undine in the outskirts of Fellmere Lake. -->
@@ -587,6 +635,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2849" name="Flame Crystal" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A crystal obtained from Ghost Fire. Collect 5 of these and take them to Salamander of the Flames who can be found in the southern part of the Ruins of Despair. -->
@@ -599,6 +648,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2850" name="Harpy's Feather" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A feather of a slain Harpy. Collect 20 of these and take them to Wind Sylph who can be found at the Wasteland's southern exit. -->
@@ -611,6 +661,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2851" name="Wyrm's Wingbone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A Wyrm's wingbone obtained in the Gorgon Flower Garden. Collect 10 of these and take them to Wind Sylph who can be found at the northern exit from the Wasteland. -->
@@ -623,6 +674,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2852" name="Windsus Mane" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Mane of a slain Windsus. Collect 10 of these and take them to Wind Sylph who can be found at the northern exit from the Wasteland. -->
@@ -635,6 +687,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2853" name="Reinforced Monster Eye Shell" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Skin of a slain Reinforced Monster Eye. Collect 10 of these and take them to Earth Snake who can be found in the outskirts of the Ruins of Agony. -->
@@ -647,6 +700,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2854" name="Reinforced Stone Golem Powder" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Stone powder obtained after slaying a Reinforced Stone Golem. Collect 10 of these and take them to Earth Snake who can be found in the outskirts of the Ruins of Agony. -->
@@ -659,6 +713,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2855" name="Golem Shard" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A fragment of a destroyed Reinforced Steel Golem. Collect 10 of these and take them to Earth Snake who can be found in the outskirts of the Ruins of Agony. -->
@@ -671,6 +726,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2856" name="Tone of Water" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. One of the notes that comprise the beautiful melody of the four elements. Take it to Bard Rukal in the Temple of Einhasad in Dion. -->
@@ -683,6 +739,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2857" name="Tone of Fire" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. One of the notes that comprise the beautiful melody of the four elements. Take it to Bard Rukal in the Temple of Einhasad in Dion. -->
@@ -695,6 +752,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2858" name="Tone of Wind" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. One of the notes that comprise the beautiful melody of the four elements. Take it to Bard Rukal in the Temple of Einhasad in Dion. -->
@@ -707,6 +765,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2859" name="Tone of Earth" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. One of the notes that comprise the beautiful melody of the four elements. Take it to Bard Rukal in the Temple of Einhasad in Dion. -->
@@ -719,6 +778,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2860" name="Salamander Charm" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A charm given by Salamander of the Flames. It promises to give Tone of Fire in return for 5 Flame Crystals after you kill Ghost Fire in the Ivory Tower Crater. -->
@@ -731,6 +791,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2861" name="Sylph Charm" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A charm given by Wind Sylph. It promises to give the Tone of Wind if you slay Harpies and Wyrms in the Gorgon Flower Garden and collect 20 Harpy's Feathers and 10 Wyrm's Wingbones, as well as 10 Windsus Manes in the Death Pass. -->
@@ -743,6 +804,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2862" name="Undine Charm" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A charm given by Water Undine. It promises to give the Tone of Water in return for 20 Dazzling Drops that can be obtained from slaying Toad Lord and Stakato Drone in Cruma Marshlands. -->
@@ -755,6 +817,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2863" name="Snake Amulet" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A charm given by Earth Snake. It promises to give the Tone of Earth in return for the materials collected by slaying Reinforced Stone Golems, Reinforced Steel Golems and Reinforced Monster Eyes in the Ivory Tower Crater. -->
@@ -767,6 +830,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2864" name="Recommendation of Balanki" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A recommendation given by Balanki. Collect three recommendations and take them to Lockirin in the Hall of Elders of the Dwarven Village. -->
@@ -779,6 +843,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2865" name="Recommendation of Filaur" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A recommendation given by Filaur. Collect three recommendations and take them to Lockirin in the Hall of Elders of the Dwarven Village. -->
@@ -791,6 +856,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2866" name="Recommendation of Arin" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A recommendation given by Arin. Collect three recommendations and take them to Lockirin in the Hall of Elders of the Dwarven Village. -->
@@ -803,6 +869,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2867" name="Mark of Maestro" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The mark given to those who have passed the Trial of the Maestro. Required for changing your class. -->
@@ -815,6 +882,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2868" name="Letter of Soldier Detachment" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A letter from Chief Croto who promises to send soldiers. Take it to Lockirin in the Hall of Elders of the Dwarven Village. -->
@@ -827,6 +895,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2869" name="Portrait of Kamuru" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A portrait of Kamuru. Go to the Cave of Trials on the Immortal Plateau to seek him out. -->
@@ -839,6 +908,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2870" name="Kamuru's Necklace" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A necklace worn by Kamuru. Take it to Chief Croto in the Dwarven Village. -->
@@ -851,6 +921,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2871" name="Picture of Teleport Device" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A picture of a teleport device. Recover the device from Master Toma. -->
@@ -863,6 +934,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2872" name="Teleport Device" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A teleport device given by Master Toma. Take it to Arin in the Hall of Elders of the Dwarven Village. -->
@@ -876,6 +948,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2873" name="Architecture of Cruma" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A simple explanation of Cruma Tower's architecture. Take it to Researcher Lorain who can be found at the entrance to Cruma Tower. -->
@@ -888,6 +961,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2874" name="Report of Cruma" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A report recording the results of the Cruma Tower research. Take it to Filaur in the Hall of Elders of the Dwarven Village. -->
@@ -900,6 +974,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2875" name="Antidote Ingredients List" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 Weird Wasp Needles, 10 Marsh Spider's Webs and 10 Leech Blood Vials and take them to Researcher Lorain at Cruma Tower. -->
@@ -912,6 +987,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2876" name="Weird Wasp Needle" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 of these and take them, along with everything else, to Researcher Lorain who can be found in the outskirts of Cruma Tower. -->
@@ -924,6 +1000,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2877" name="Marsh Spider's Web" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 of these and take them, along with everything else, to Researcher Lorain who can be found in the outskirts of Cruma Tower. -->
@@ -936,6 +1013,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2878" name="Leech Blood Vial" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 of these and take them, along with everything else, to Researcher Lorain who can be found in the outskirts of Cruma Tower. -->
@@ -948,6 +1026,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2879" name="Mark of War Spirit" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The mark given to those who have passed the Test of the War Spirit. Required for changing your class. -->
@@ -960,6 +1039,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2880" name="Vendetta Totem" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The totem granted to Orcs who are ready to punish traitors of their people. Carry it with you while killing Tamlin Orcs. -->
@@ -972,6 +1052,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2881" name="Tamlin Orc Head" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The head of a slain Tamlin Orc. Collect 13 or more of these and take them to Priest Somak. -->
@@ -984,6 +1065,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2882" name="Warcryer Totem" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The totem used during the Test of the War Spirit. Take it to the Ancestor Martankus in the Cave of Trials. -->
@@ -996,6 +1078,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2883" name="Orim's Contract" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. 'I will give you Braki's Remains in exchange for 10 Porta's Eyes, 10 Excuro's Scales and 10 Mordeo's Talons.' -->
@@ -1008,6 +1091,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2884" name="Porta's Eye" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A jewel pried from a Porta's eye. Collect 10 of these and take them to Shadow Orim in the Death Pass. -->
@@ -1020,6 +1104,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2885" name="Excuro's Scale" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Excuro's scale. Collect 10 of these and take them to Shadow Orim in the Death Pass. -->
@@ -1032,6 +1117,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2886" name="Mordeo's Talon" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Mordeo's talon. Collect 10 of these and take them to Shadow Orim in the Death Pass. -->
@@ -1044,6 +1130,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2887" name="Braki's Remains" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The remains of Braki, an ancient Orc hero. Take it, along with the remains of three other heroes, to Priest Somak in Dion. -->
@@ -1056,6 +1143,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2888" name="Pekiron's Totem" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A guardian totem received from Priest Pekiron. Take it and kill Leto Lizardman Shamans and Chiefs on the Plains of the Lizardmen to recover Tonar's remains. -->
@@ -1068,6 +1156,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2889" name="Tonar's Skull" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The skull of Tonar, an ancient Orc hero. Take it, along with other remains, to Priest Pekiron in Dion. -->
@@ -1080,6 +1169,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2890" name="Tonar's Rib Bone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A rib bone of Tonar, an ancient Orc hero. Take it, along with other remains, to Priest Pekiron in Dion. -->
@@ -1092,6 +1182,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2891" name="Tonar's Spine" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The spine of Tonar, an ancient Orc hero. Take it, along with other remains, to Priest Pekiron in Dion. -->
@@ -1104,6 +1195,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2892" name="Tonar's Arm Bone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. An arm bone of Tonar, an ancient Orc hero. Take it, along with other remains, to Priest Pekiron in Oren. -->
@@ -1116,6 +1208,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2893" name="Tonar's Thigh Bone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A thigh bone of Tonar, an ancient Orc hero. Take it, along with other remains, to Priest Pekiron in Oren. -->
@@ -1128,6 +1221,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2894" name="Tonar's Remains" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The remains of Tonar, an ancient Orc hero. Take it, along with the remains of three other heroes, to Priest Somak in Dion. -->
@@ -1140,6 +1234,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2895" name="Manakia's Totem" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The totem received from Priest Manakia. Take it with you when going hunting Medusas and Gorgon Queen Stheno to recover Hermodt's remains. -->
@@ -1152,6 +1247,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2896" name="Hermodt's Skull" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The skull of Hermodt, an ancient Orc hero. Take it, along with other remains, to Priest Manakia in the Orc Guild of Giran. -->
@@ -1164,6 +1260,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2897" name="Hermodt's Rib Bone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A rib bone of Hermodt, an ancient Orc hero. Take it, along with other remains, to Priest Manakia in the Orc Guild of Giran. -->
@@ -1176,6 +1273,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2898" name="Hermodt's Spine" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The spine of Hermodt, an ancient Orc hero. Take it, along with other remains, to Priest Manakia in the Orc Guild of Giran. -->
@@ -1188,6 +1286,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2899" name="Hermodt's Arm Bone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. An arm bone of Hermodt, an ancient Orc hero. Take it, along with other remains, to Priest Manakia in the Orc Guild of Giran. -->
@@ -1200,5 +1299,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

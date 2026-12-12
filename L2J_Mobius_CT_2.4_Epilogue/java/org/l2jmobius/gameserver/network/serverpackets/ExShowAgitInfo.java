@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send information about a Clan Hall's Agit to the client.<br>
+ * It allows the game client to display specific details regarding the hall's status.
  * @author KenM
  */
 public class ExShowAgitInfo extends ServerPacket
@@ -39,8 +41,9 @@ public class ExShowAgitInfo extends ServerPacket
 		for (AuctionableHall ch : clannhalls.values())
 		{
 			buffer.writeInt(ch.getId());
-			buffer.writeString(ch.getOwnerId() <= 0 ? "" : ClanTable.getInstance().getClan(ch.getOwnerId()).getName()); // owner clan name
-			buffer.writeString(ch.getOwnerId() <= 0 ? "" : ClanTable.getInstance().getClan(ch.getOwnerId()).getLeaderName()); // leader name
+			final int ownerId = ch.getOwnerId();
+			buffer.writeString(ownerId <= 0 ? "" : ClanTable.getInstance().getClan(ownerId).getName()); // owner clan name
+			buffer.writeString(ownerId <= 0 ? "" : ClanTable.getInstance().getClan(ownerId).getLeaderName()); // leader name
 			buffer.writeInt(ch.getGrade() < 1); // 0 - auction 1 - war clanhall 2 - ETC (rainbow spring clanhall)
 		}
 	}

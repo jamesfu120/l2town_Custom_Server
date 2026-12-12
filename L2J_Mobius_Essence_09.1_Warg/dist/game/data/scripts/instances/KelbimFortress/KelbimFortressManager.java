@@ -23,9 +23,7 @@ package instances.KelbimFortress;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.SchedulingPattern;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -35,8 +33,11 @@ import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceStatusChange;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and lifecycle for the {@code KelbimFortress} instance.<br>
+ * This class handles specific script events and behaviors unique to this fortress.
  * @author Index
  */
 public class KelbimFortressManager extends InstanceScript
@@ -66,6 +67,11 @@ public class KelbimFortressManager extends InstanceScript
 	private static final String TASK_SPAWN_ELITE = "SPAWN_ELITE";
 	private static final String TASK_SPAWN_KELBIM = "SPAWN_KELBIM";
 	
+	/**
+	 * Initializes a new instance of the {@code KelbimFortressManager}.<br>
+	 * This constructor registers the required event handlers for the fortress.<br>
+	 * It sets up the IDs for instance creation and entry events.
+	 */
 	public KelbimFortressManager()
 	{
 		super(INSTANCE_TEMPLATE_ID);
@@ -74,6 +80,33 @@ public class KelbimFortressManager extends InstanceScript
 		setInstanceStatusChangeId(this::onInstanceStatusChange, INSTANCE_TEMPLATE_ID);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		final Instance world = params.getObject("world", Instance.class);
+		if (event.startsWith(TASK_SPAWN_KELBIM + "_"))
+		{
+			changeStatusOfInstance(world, KELBIM_FIRST);
+		}
+		else if (event.startsWith(TASK_SPAWN_ELITE + "_"))
+		{
+			actionForEliteMonsters(world, true);
+		}
+		else if (event.startsWith(TASK_END_ZONE + "_"))
+		{
+			changeStatusOfInstance(world, CLOSED);
+		}
+		else if (event.startsWith(TASK_START_ZONE + "_"))
+		{
+			changeStatusOfInstance(world, NORMAL);
+		}
+	}
+	
+	/**
+	 * Initializes the instance when the server starts.<br>
+	 * It retrieves the template for {@code INSTANCE_TEMPLATE_ID}.<br>
+	 * If found, it creates a new {@code Instance} and registers it with {@code InstanceManager}.
+	 */
 	@Override
 	protected void onLoad()
 	{
@@ -88,6 +121,13 @@ public class KelbimFortressManager extends InstanceScript
 		InstanceManager.getInstance().register(kelbimInstance);
 	}
 	
+	/**
+	 * This method is called when a new {@code Instance} is created.<br>
+	 * It checks if the instance is available for entry and sets its status accordingly.<br>
+	 * It also closes specific doors within the instance.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation of this instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -111,6 +151,12 @@ public class KelbimFortressManager extends InstanceScript
 		closeDoor(18190012, instanceId);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It handles the initial logic for entering the specific fortress.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} that was entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -123,6 +169,13 @@ public class KelbimFortressManager extends InstanceScript
 		super.onInstanceEnter(player, instance);
 	}
 	
+	/**
+	 * Handles the spawning logic for elite monsters within an instance.<br>
+	 * It updates the {@code VARIABLE_ELITE_MONSTER_SPAWNED} parameter based on the {@code spawn} flag.<br>
+	 * This method manages the switching between standard and elite monster groups.
+	 * @param instance The {@code Instance} where the action occurs.
+	 * @param spawn A boolean indicating whether to trigger the elite monster spawn logic.
+	 */
 	private void actionForEliteMonsters(Instance instance, boolean spawn)
 	{
 		if ((instance == null) || !isAvailableToEnter(null))
@@ -148,6 +201,12 @@ public class KelbimFortressManager extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic changes when the instance status is updated.<br>
+	 * This method updates doors, NPCs, and tasks based on the new {@code Instance} status.<br>
+	 * It manages transitions between states like {@code NORMAL}, {@code CLOSED}, and boss phases.
+	 * @param event The {@code OnInstanceStatusChange} event containing the updated world information.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance world = event.getWorld();
@@ -166,8 +225,9 @@ public class KelbimFortressManager extends InstanceScript
 					return;
 				}
 				
-				openDoor(18190002, world.getId());
-				openDoor(18190004, world.getId());
+				final int worldId = world.getId();
+				openDoor(18190002, worldId);
+				openDoor(18190004, worldId);
 				spawnNpcGroup(world, "PortSpot_01", false, false);
 				spawnNpcGroup(world, "PortSpot_02", false, false);
 				spawnNpcGroup(world, "2_Floor", false, false);
@@ -182,7 +242,7 @@ public class KelbimFortressManager extends InstanceScript
 				}
 				else
 				{
-					createTask(world, TASK_SPAWN_KELBIM, ThreadPool.schedule(() -> changeStatusOfInstance(world, KELBIM_FIRST), PATTERN_SPAWN_KELBIM_BOSS.nextFromNow()));
+					createTask(world, TASK_SPAWN_KELBIM, PATTERN_SPAWN_KELBIM_BOSS.nextFromNow());
 				}
 				
 				if ((dayOfWeek == Calendar.FRIDAY) && (currentHour >= 18))
@@ -191,10 +251,10 @@ public class KelbimFortressManager extends InstanceScript
 				}
 				else
 				{
-					createTask(world, TASK_SPAWN_ELITE, ThreadPool.schedule(() -> actionForEliteMonsters(world, true), PATTERN_SPAWN_ELITE_MONSTER.nextFromNow()));
+					createTask(world, TASK_SPAWN_ELITE, PATTERN_SPAWN_ELITE_MONSTER.nextFromNow());
 				}
 				
-				createTask(world, TASK_END_ZONE, ThreadPool.schedule(() -> changeStatusOfInstance(world, CLOSED), PATTERN_END_OF_ZONE.nextFromNow()));
+				createTask(world, TASK_END_ZONE, PATTERN_END_OF_ZONE.nextFromNow());
 				break;
 			}
 			case CLOSED:
@@ -221,34 +281,43 @@ public class KelbimFortressManager extends InstanceScript
 				world.getParameters().remove(KelbimFortressManager.VARIABLE_KELBIM_GUARD_STATUS);
 				
 				// DO NOT STOP TASK_END_ZONE BECAUSE IT WILL BREAK THIS RUNNING.
-				stopTask(world, TASK_END_ZONE, true, false);
-				stopTask(world, TASK_KELBIM_CHECK_STATUS, true, true);
-				stopTask(world, TASK_SPAWN_ELITE, true, true);
-				createTask(world, TASK_START_ZONE, ThreadPool.schedule(() -> changeStatusOfInstance(world, NORMAL), PATTERN_START_OF_ZONE.nextFromNow()));
+				stopTask(world, TASK_END_ZONE);
+				stopTask(world, TASK_KELBIM_CHECK_STATUS);
+				stopTask(world, TASK_SPAWN_ELITE);
+				createTask(world, TASK_START_ZONE, PATTERN_START_OF_ZONE.nextFromNow());
 				break;
 			}
 			case KELBIM_FIRST:
 			case KELBIM_SECOND:
 			{
-				stopTask(world, TASK_KELBIM_CHECK_STATUS, true, true);
-				openDoor(18190002, world.getId());
-				openDoor(18190004, world.getId());
+				stopTask(world, TASK_KELBIM_CHECK_STATUS);
+				final int worldId = world.getId();
+				openDoor(18190002, worldId);
+				openDoor(18190004, worldId);
 				break;
 			}
 			case KELBIM_DEAD:
 			{
-				stopTask(world, TASK_KELBIM_CHECK_STATUS, true, true);
-				closeDoor(18190002, world.getId());
-				closeDoor(18190004, world.getId());
-				closeDoor(18190006, world.getId());
-				closeDoor(18190008, world.getId());
-				closeDoor(18190010, world.getId());
-				closeDoor(18190012, world.getId());
+				stopTask(world, TASK_KELBIM_CHECK_STATUS);
+				final int worldId = world.getId();
+				closeDoor(18190002, worldId);
+				closeDoor(18190004, worldId);
+				closeDoor(18190006, worldId);
+				closeDoor(18190008, worldId);
+				closeDoor(18190010, worldId);
+				closeDoor(18190012, worldId);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Updates the current status of a specific instance.<br>
+	 * This method sets the {@code INSTANCE_STATUS} parameter and triggers an event.<br>
+	 * It returns early if the provided world is {@code null} or already has the target status.
+	 * @param world The {@code Instance} object to modify.
+	 * @param status The new integer status value to apply.
+	 */
 	private void changeStatusOfInstance(Instance world, int status)
 	{
 		if (world == null)
@@ -265,34 +334,46 @@ public class KelbimFortressManager extends InstanceScript
 		onInstanceStatusChange(new OnInstanceStatusChange(world, status));
 	}
 	
-	private void createTask(Instance world, String name, ScheduledFuture<?> task)
+	/**
+	 * Registers a scheduled task for a specific instance.<br>
+	 * It stops any existing task with the same name before starting the new one.
+	 * @param world The {@code Instance} where the task will be registered.
+	 * @param name The unique identifier for the task.
+	 * @param delay The delay in milliseconds before the task runs.
+	 */
+	private void createTask(Instance world, String name, long delay)
 	{
-		if ((world == null) || (name == null) || (task == null))
+		if ((world == null) || (name == null))
 		{
 			return;
 		}
 		
-		stopTask(world, name, true, false);
-		world.getParameters().set(name, task);
+		stopTask(world, name);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer(name + "_" + world.getId(), params, delay, null, world.getFirstPlayer());
 	}
 	
-	private void stopTask(Instance world, String name, boolean removeFromParams, boolean stopIfRunning)
+	/**
+	 * Stops a scheduled task associated with an instance.<br>
+	 * This method cancels every script timer of the task in the instance.
+	 * @param world The {@code Instance} where the task is located.
+	 * @param name The unique name of the task to stop.
+	 */
+	private void stopTask(Instance world, String name)
 	{
-		if (world.getParameters().contains(name))
-		{
-			final ScheduledFuture<?> scheduledFuture = world.getParameters().getObject(name, ScheduledFuture.class, null);
-			if (scheduledFuture != null)
-			{
-				scheduledFuture.cancel(stopIfRunning);
-			}
-			
-			if (removeFromParams)
-			{
-				world.getParameters().remove(name);
-			}
-		}
+		cancelScriptTimers(name + "_" + world.getId());
 	}
 	
+	/**
+	 * Spawns a group of {@code Npc} entities into the specified world.<br>
+	 * This method handles logic for checking existing NPCs and managing respawn states.
+	 * @param world The {@code Instance} where the NPCs will be spawned.
+	 * @param groupSpawnName The unique name identifying the NPC group to spawn.
+	 * @param canDuplicate Determines if new NPCs should be created even if some already exist.
+	 * @param stopRespawn If {@code true}, it disables respawning for all newly spawned NPCs.
+	 * @return A {@code List} of the spawned {@code Npc} objects.
+	 */
 	public static List<Npc> spawnNpcsGroup(Instance world, String groupSpawnName, boolean canDuplicate, boolean stopRespawn)
 	{
 		if ((world == null) || (groupSpawnName == null))
@@ -344,12 +425,29 @@ public class KelbimFortressManager extends InstanceScript
 		return spawnedNpcs;
 	}
 	
+	/**
+	 * Spawns a group of NPCs into the specified world.<br>
+	 * This method handles the spawning logic based on a group name.<br>
+	 * It returns the first NPC from the spawned group or {@code null}.
+	 * @param world The {@code Instance} where the NPCs will be spawned.
+	 * @param groupSpawnName The unique name of the spawn group to trigger.
+	 * @param canDuplicate Determines if the group can be duplicated.
+	 * @param stopRespawn Determines if respawning should be disabled for this group.
+	 * @return The first {@code Npc} from the spawned group, or {@code null} if none were created.
+	 */
 	public static Npc spawnNpcGroup(Instance world, String groupSpawnName, boolean canDuplicate, boolean stopRespawn)
 	{
 		final List<Npc> npcs = spawnNpcsGroup(world, groupSpawnName, canDuplicate, stopRespawn);
 		return npcs.isEmpty() ? null : npcs.get(0);
 	}
 	
+	/**
+	 * Removes a specific group of NPCs from the world.<br>
+	 * This method calls {@code Instance#despawnGroup}.<br>
+	 * It returns immediately if either parameter is {@code null}.
+	 * @param world The {@code Instance} where the NPCs are located.
+	 * @param groupSpawnName The unique name of the NPC group to remove.
+	 */
 	public static void deSpawnNpcGroup(Instance world, String groupSpawnName)
 	{
 		if ((world == null) || (groupSpawnName == null))
@@ -360,11 +458,22 @@ public class KelbimFortressManager extends InstanceScript
 		world.despawnGroup(groupSpawnName);
 	}
 	
+	/**
+	 * Checks if a {@code Player} is allowed to enter the instance.<br>
+	 * This method currently returns {@code true} for all players.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player can enter, {@code false} otherwise.
+	 */
 	public static boolean isAvailableToEnter(Player player)
 	{
 		return true; // TimedHuntingZoneData.getInstance().canEnter(TIME_HUNTING_ZONE_ID, player, true);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code KelbimFortressManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KelbimFortressManager();

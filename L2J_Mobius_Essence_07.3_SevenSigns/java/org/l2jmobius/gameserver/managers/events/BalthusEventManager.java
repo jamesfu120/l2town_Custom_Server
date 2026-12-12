@@ -60,6 +60,8 @@ import org.l2jmobius.gameserver.network.serverpackets.balthusevent.ExBalthusEven
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and lifecycle of Balthus events within the game world.<br>
+ * This class handles event scheduling, rewards, and player notifications.
  * @author Index
  */
 public class BalthusEventManager
@@ -89,10 +91,19 @@ public class BalthusEventManager
 	private Date _eventStartDate;
 	private Date _eventEndDate;
 	
+	/**
+	 * Constructs a new instance of the {@code BalthusEventManager}.<br>
+	 * This initializes the manager to handle specific game events.
+	 */
 	public BalthusEventManager()
 	{
 	}
 	
+	/**
+	 * Initializes the event manager and sets up the initial state.<br>
+	 * It calculates the starting delay based on the current time.<br>
+	 * This method also schedules the winner selection task using {@code ThreadPool}.
+	 */
 	public void init()
 	{
 		final Date currentDate = new Date();
@@ -138,6 +149,12 @@ public class BalthusEventManager
 		_isRunning = true;
 	}
 	
+	/**
+	 * Initializes the event configuration using the provided {@code StatSet}.<br>
+	 * This method sets internal variables like reward counts and announcement settings.<br>
+	 * It also parses mail subjects and content for different languages.
+	 * @param params The {@code StatSet} containing all configuration values.
+	 */
 	public void initParameters(StatSet params)
 	{
 		_participationRewardOnRedeem = params.getBoolean("give_coin_only_if_redeem", true);
@@ -186,32 +203,68 @@ public class BalthusEventManager
 		_mail = mailContent;
 	}
 	
+	/**
+	 * Sets the start and end dates for the event.<br>
+	 * This method defines the time window during which the event is active.
+	 * @param startDate The date when the event begins.
+	 * @param endDate The date when the event ends.
+	 */
 	public void setEventPeriod(Date startDate, Date endDate)
 	{
 		_eventStartDate = startDate;
 		_eventEndDate = endDate;
 	}
 	
+	/**
+	 * Retrieves the start date of the event.
+	 * @return the {@code Date} when the event begins.
+	 */
 	public Date getEventStartDate()
 	{
 		return _eventStartDate;
 	}
 	
+	/**
+	 * Retrieves the end date of the current event.
+	 * @return the {@code Date} representing when the event finishes.
+	 */
 	public Date getEventEndDate()
 	{
 		return _eventEndDate;
 	}
 	
+	/**
+	 * Checks if the current event period is valid.<br>
+	 * It verifies that both start and end dates are not {@code null}.<br>
+	 * It also ensures the start date occurs before the end date.
+	 * @return {@code true} if the period is valid, {@code false} otherwise.
+	 */
 	private boolean isValidPeriod()
 	{
 		return (_eventStartDate != null) && (_eventEndDate != null) && _eventStartDate.before(_eventEndDate);
 	}
 	
+	/**
+	 * Adds a new reward to a specific time period.<br>
+	 * This method registers an item with its associated drop properties.
+	 * @param period The {@code Entry<Integer, Integer>} representing the time range for this reward.
+	 * @param itemId The unique identifier of the item to be rewarded.
+	 * @param itemCount The quantity of the item to give.
+	 * @param chanceToObtain The probability of obtaining the item as a double.
+	 * @param enchantLevel The enchantment level for the reward.
+	 * @param chanceToNextGame The probability of moving to the next game phase.
+	 * @param redeemInAnyCase Whether the reward is granted regardless of specific conditions.
+	 */
 	public void addRewards(Entry<Integer, Integer> period, int itemId, long itemCount, double chanceToObtain, int enchantLevel, double chanceToNextGame, boolean redeemInAnyCase)
 	{
 		_rewards.computeIfAbsent(period, _ -> new ArrayList<>()).add(new BalthusItemHolder(itemId, itemCount, chanceToObtain, enchantLevel, chanceToNextGame, redeemInAnyCase));
 	}
 	
+	/**
+	 * Initializes the rolling schedule based on a provided duration.<br>
+	 * This method calculates the time for each roll and updates the current roll index.
+	 * @param millis The total time in milliseconds to distribute across rolls.
+	 */
 	private void initRollTime(long millis)
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -227,6 +280,12 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Initializes the next reward roll for the event.<br>
+	 * Checks if the current period is valid before proceeding.<br>
+	 * Resets the roll counter and schedules the next reward distribution.<br>
+	 * Sends a notification packet to all online players.
+	 */
 	private void initNextRoll()
 	{
 		if (!isValidPeriod())
@@ -256,7 +315,7 @@ public class BalthusEventManager
 		
 		for (Player player : World.getPlayers())
 		{
-			if ((player != null) && !player.isInOfflineMode())
+			if ((player != null) && !player.getOfflineMode().isEnabled())
 			{
 				if (player.getClient() == null)
 				{
@@ -268,6 +327,11 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Processes the distribution of rewards for an event.<br>
+	 * Checks if the reward conditions are met before selecting winners.<br>
+	 * Updates the internal roll progress and schedules the next roll.
+	 */
 	private void redeemReward()
 	{
 		if (!_isRunning)
@@ -276,9 +340,10 @@ public class BalthusEventManager
 			return;
 		}
 		
+		final String className = getClass().getSimpleName();
 		if (_rewardItem == null)
 		{
-			LOGGER.warning(getClass().getSimpleName() + ": No reward, careful!");
+			LOGGER.warning(className + ": No reward, careful!");
 		}
 		
 		if (!_rewardItem.isRedeemInAnyCase() || (_currentRoll.get() < _maxRollPerHour))
@@ -296,13 +361,14 @@ public class BalthusEventManager
 		{
 			for (Player winner : winners)
 			{
-				LOGGER.warning(getClass().getSimpleName() + ": " + winner + " win " + itemToWinner + " in hour " + Calendar.getInstance().get(11));
+				LOGGER.warning(className + ": " + winner + " win " + itemToWinner + " in hour " + Calendar.getInstance().get(11));
 			}
 		}
 		
-		if ((winners != null) || (_currentRoll.get() >= _maxRollPerHour))
+		final int currentRollValue = _currentRoll.get();
+		if ((winners != null) || (currentRollValue >= _maxRollPerHour))
 		{
-			_currProgress = _currentRoll.get();
+			_currProgress = currentRollValue;
 			_isRunning = false;
 			_currentRoll.set(_maxRollPerHour + 1);
 			sendParticipatorsCoin(winners, itemToWinner);
@@ -316,6 +382,12 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Selects a random set of winners from the list of participants.<br>
+	 * It checks if players meet the minimum level and are currently online.<br>
+	 * The number of winners is determined by a random value within a specific range.
+	 * @return A {@code Set} of {@code Player} objects who won, or {@code null} if no winners were selected.
+	 */
 	private Set<Player> selectWinnerFromParticipators()
 	{
 		final int winnersCount = Math.min(Rnd.get(_winnerCount.getKey(), _winnerCount.getValue()), _players.size());
@@ -335,7 +407,7 @@ public class BalthusEventManager
 				break;
 			}
 			
-			if ((participator == null) || participator.isInOfflineMode())
+			if ((participator == null) || participator.getOfflineMode().isEnabled())
 			{
 				continue;
 			}
@@ -356,6 +428,13 @@ public class BalthusEventManager
 		return winners;
 	}
 	
+	/**
+	 * Sends rewards and announcements to players based on the event results.<br>
+	 * This method handles both winner notifications and participation coins.<br>
+	 * It iterates through all online players to distribute packets and update variables.
+	 * @param winners The set of {@code Player} objects who won the prize.
+	 * @param itemToWinner The {@code Item} object that was awarded to the winners.
+	 */
 	private void sendParticipatorsCoin(Set<Player> winners, Item itemToWinner)
 	{
 		final Set<ServerPacket> packetsForSend = new HashSet<>();
@@ -392,7 +471,7 @@ public class BalthusEventManager
 		{
 			for (Player player : World.getPlayers())
 			{
-				if ((player != null) && !player.isInOfflineMode())
+				if ((player != null) && !player.getOfflineMode().isEnabled())
 				{
 					if (player.getClient() == null)
 					{
@@ -411,8 +490,9 @@ public class BalthusEventManager
 					
 					if (_players.contains(player) && ((winners == null) || !winners.contains(player) || _participationRewardToWinner))
 					{
-						player.getVariables().increaseLong(PlayerVariables.BALTHUS_REWARD, 0L, _consolation.getCount());
-						player.sendPacket(new SystemMessage(SystemMessageId.YOU_OBTAINED_S1_SIBI_S_COINS).addInt((int) _consolation.getCount()));
+						final long consolationCount = _consolation.getCount();
+						player.getVariables().increaseLong(PlayerVariables.BALTHUS_REWARD, 0L, consolationCount);
+						player.sendPacket(new SystemMessage(SystemMessageId.YOU_OBTAINED_S1_SIBI_S_COINS).addInt((int) consolationCount));
 					}
 					
 					player.sendPacket(new ExBalthusEvent(player));
@@ -421,6 +501,13 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Sends a reward mail to all players in the winners set.<br>
+	 * The method creates a news informer mail with an attached item.<br>
+	 * It handles language localization for the mail content.
+	 * @param winners A {@code Set} of {@code Player} objects who won the reward.
+	 * @return The last {@code Item} added to the mail attachments, or {@code null}.
+	 */
 	private Item sendMessageToWinner(Set<Player> winners)
 	{
 		Item returnItem = null;
@@ -443,6 +530,12 @@ public class BalthusEventManager
 		return returnItem;
 	}
 	
+	/**
+	 * Determines the reward for the current hour.<br>
+	 * This method checks the current time against the configured periods.<br>
+	 * It uses {@code Rnd} to select a reward based on defined chances.<br>
+	 * The result is stored in the {@code _rewardItem} field.
+	 */
 	public void rollNextReward()
 	{
 		final int hour = Calendar.getInstance().get(11);
@@ -477,6 +570,13 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Calculates the scheduled times for multiple reward rolls.<br>
+	 * It generates a sequence of timestamps based on the {@code requestedTime}.<br>
+	 * The intervals are randomized between 1 and 60 minutes depending on the max rolls per hour.
+	 * @param requestedTime The starting time in milliseconds for the first roll.
+	 * @return An array of long values representing the calculated timestamps for each roll.
+	 */
 	private long[] calculateTimeForRolls(long requestedTime)
 	{
 		final long[] rollTime = new long[_maxRollPerHour + 2];
@@ -490,53 +590,100 @@ public class BalthusEventManager
 		return rollTime;
 	}
 	
+	/**
+	 * Adds a {@code Player} to the internal list of participants.<br>
+	 * Sends an {@code ExBalthusEvent} packet to the player.
+	 * @param player The {@code Player} to be added.
+	 */
 	public void addPlayerToList(Player player)
 	{
 		_players.add(player);
 		player.sendPacket(new ExBalthusEvent(player));
 	}
 	
+	/**
+	 * Removes a {@code Player} from the internal list of participants.<br>
+	 * Sends an {@code ExBalthusEvent} packet to the player after removal.
+	 * @param player The {@code Player} object to be removed.
+	 */
 	public void removePlayerFromList(Player player)
 	{
 		_players.remove(player);
 		player.sendPacket(new ExBalthusEvent(player));
 	}
 	
+	/**
+	 * Retrieves the minimum level required to participate in this event.
+	 * @return The {@code int} value representing the minimum level.
+	 */
 	public int getMinimumLevel()
 	{
 		return _minimumLevel;
 	}
 	
+	/**
+	 * Retrieves the consolation item for the event.
+	 * @return the {@code ItemHolder} representing the consolation prize.
+	 */
 	public ItemHolder getConsolation()
 	{
 		return _consolation;
 	}
 	
+	/**
+	 * Retrieves the item provided for the daily supply.
+	 * @return the {@code ItemHolder} representing the daily supply item.
+	 */
 	public ItemHolder getDailySupplyItem()
 	{
 		return _dailySupplyItem;
 	}
 	
+	/**
+	 * Retrieves the item associated with the daily supply fee.<br>
+	 * This method returns the {@code ItemHolder} for the specific reward.
+	 * @return the {@code ItemHolder} for the daily supply fee item.
+	 */
 	public ItemHolder getDailySupplyFeeItem()
 	{
 		return _dailySupplyFeeItem;
 	}
 	
+	/**
+	 * Retrieves the current reward item for the event.<br>
+	 * This method returns the {@code ItemHolder} associated with the active reward.
+	 * @return the current {@code ItemHolder} object.
+	 */
 	public ItemHolder getCurrRewardItem()
 	{
 		return _rewardItem;
 	}
 	
+	/**
+	 * Retrieves the current progress of the event.<br>
+	 * This value represents how far the event has advanced.
+	 * @return The current progress as an {@code int}.
+	 */
 	public int getCurrentProgress()
 	{
 		return (_currProgress == -1) ? _currentRoll.get() : _currProgress;
 	}
 	
+	/**
+	 * Checks if a specific player is currently participating in the event.<br>
+	 * It verifies that the {@code Player} is in the participant list and meets the minimum level requirement.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is a participant, {@code false} otherwise.
+	 */
 	public boolean isPlayerParticipant(Player player)
 	{
 		return _players.contains(player) && (player.getLevel() > _minimumLevel);
 	}
 	
+	/**
+	 * Checks if the event is currently active.
+	 * @return {@code true} if the event is running, {@code false} otherwise.
+	 */
 	public boolean isRunning()
 	{
 		return _isRunning;
@@ -565,6 +712,11 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code BalthusEventManager}.<br>
+	 * Use this method to access the global manager for balthus events.
+	 * @return The active {@code BalthusEventManager} instance.
+	 */
 	public static BalthusEventManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

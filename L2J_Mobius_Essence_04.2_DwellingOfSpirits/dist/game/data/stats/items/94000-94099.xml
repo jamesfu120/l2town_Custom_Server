@@ -345,6 +345,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94025" name="Piglet-Bank Lv.3" type="EtcItem">
 		<!-- A special money-box that looks like a piglet. Double-click to obtain various items, including Talisman of Speed, Charging Stone of Random Craft -1 charge, Cloth Piece. -->
@@ -356,6 +357,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94026" name="Emerald Weapon: One-handed Sword" type="Weapon">
 		<set name="icon" val="BranchSys3.Icon.g_beam_sword" />
@@ -664,6 +666,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94044" name="Appearance Stone: Dark Assassin Suit" type="EtcItem">
 		<!-- Changes the appearance of the entire armor to that of Dark Assassin Suit. Used with upper or full-body armor. Modified armor can be restored to its original appearance with Restoration Stone. -->
@@ -675,6 +678,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94045" name="Worthy Death Knight's Cloak - new" additionalName="Not available" type="Armor">
 		<set name="icon" val="icon.bm_2018_sayha_cloak_back_i01" />
@@ -699,6 +703,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40164" level="1" /> <!-- Spellbook: Ability of Glory -->
 		</skills>
@@ -715,6 +720,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40164" level="1" /> <!-- Spellbook: Ability of Glory -->
 		</skills>
@@ -730,6 +736,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94051" min="1" max="1" chance="100" /> <!-- +16 Weapon Craft Coupon - Event -->
 			<item id="94052" min="200" max="200" chance="100" /> <!-- Anniversary Coin - Event -->
@@ -743,6 +750,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94052" name="Anniversary Coin" additionalName="Event" type="EtcItem">
 		<!-- A coin commemorating Lineage II Anniversary. -->
@@ -752,6 +760,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94053" name="+16 Weapon Craft Coupon Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +16 Weapon Craft Coupon and Master's Pack. -->
@@ -764,6 +773,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94051" min="1" max="1" chance="100" /> <!-- +16 Weapon Craft Coupon - Event -->
 			<item id="94054" min="1" max="1" chance="100" /> <!-- Master's Pack - Event -->
@@ -782,6 +792,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91767" min="1" max="1" chance="9.1" /> <!-- Enchant Kit: Talisman of Aden -->
 			<item id="91864" min="1" max="1" chance="9.09" /> <!-- Dragon Belt Pack -->
@@ -806,6 +817,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94056" name="+16 Weapon Pack - Art of Battle Axe" type="EtcItem">
 		<!-- Double-click to obtain +16 Art of Battle Axe. -->
@@ -817,6 +829,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94057" name="+16 Weapon Pack - Kaim Vanul's Bones" type="EtcItem">
 		<!-- Double-click to obtain +16 Kaim Vanul's Bones. -->
@@ -828,6 +841,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94058" name="+16 Weapon Pack - Bow of Peril" type="EtcItem">
 		<!-- Double-click to obtain +16 Bow of Peril. -->
@@ -839,6 +853,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94059" name="+16 Weapon Pack - Wizard's Tear" type="EtcItem">
 		<!-- Double-click to obtain +16 Wizard's Tear. -->
@@ -850,6 +865,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94060" name="+16 Weapon Pack - Demon's Dagger" type="EtcItem">
 		<!-- Double-click to obtain +16 Demon's Dagger. -->
@@ -861,6 +877,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94061" name="+16 Weapon Pack - Samurai Long Sword*Samurai Long Sword" type="EtcItem">
 		<!-- Double-click to obtain +16 Samurai Long Sword*Samurai Long Sword. -->
@@ -872,6 +889,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94062" name="+16 Weapon Pack - Bellion Cestus" type="EtcItem">
 		<!-- Double-click to obtain +16 Bellion Cestus. -->
@@ -883,6 +901,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94063" name="+16 Weapon Pack - Lance" type="EtcItem">
 		<!-- Double-click to obtain +16 Lance. -->
@@ -894,6 +913,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94064" name="+16 Weapon Pack - Colichemarde" type="EtcItem">
 		<!-- Double-click to obtain +16 Colichemarde. -->
@@ -905,6 +925,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94065" name="+16 Weapon Pack - Damascus Sword" type="EtcItem">
 		<!-- Double-click to obtain +16 Damascus Sword. -->
@@ -916,6 +937,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94066" name="+16 Weapon Pack - Star Buster" type="EtcItem">
 		<!-- Double-click to obtain +16 Star Buster. -->
@@ -927,6 +949,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94067" name="+16 Weapon Pack - Staff of Evil Spirits" type="EtcItem">
 		<!-- Double-click to obtain +16 Staff of Evil Spirits. -->
@@ -938,6 +961,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94068" name="+16 Weapon Pack - Guardian's Sword" type="EtcItem">
 		<!-- Double-click to obtain +16 Guardian's Sword. -->
@@ -949,6 +973,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94069" name="+16 Weapon Pack - Saber Tooth" type="EtcItem">
 		<!-- Double-click to obtain +16 Saber Tooth. -->
@@ -960,6 +985,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94070" name="+16 Weapon Pack - Yaksa Mace" type="EtcItem">
 		<!-- Double-click to obtain +16 Yaksa Mace. -->
@@ -971,6 +997,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94071" name="+16 Weapon Pack - Eminence Bow" type="EtcItem">
 		<!-- Double-click to obtain +16 Eminence Bow. -->
@@ -982,6 +1009,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94072" name="+16 Weapon Pack - Ecliptic Sword" type="EtcItem">
 		<!-- Double-click to obtain +16 Ecliptic Sword. -->
@@ -993,6 +1021,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94073" name="+16 Weapon Pack - Crystal Dagger" type="EtcItem">
 		<!-- Double-click to obtain +16 Crystal Dagger. -->
@@ -1004,6 +1033,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94074" name="+16 Weapon Pack - Katana*Katana" type="EtcItem">
 		<!-- Double-click to obtain +16 Katana*Katana. -->
@@ -1015,6 +1045,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94075" name="+16 Weapon Pack - Great Pata" type="EtcItem">
 		<!-- Double-click to obtain +16 Great Pata. -->
@@ -1026,6 +1057,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94076" name="+16 Weapon Pack - Orcish Poleaxe" type="EtcItem">
 		<!-- Double-click to obtain +16 Orcish Poleaxe. -->
@@ -1037,6 +1069,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94077" name="+16 Weapon Pack - Admiral's Estoc" type="EtcItem">
 		<!-- Double-click to obtain +16 Admiral's Estoc. -->
@@ -1048,6 +1081,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94078" name="+16 Weapon Pack - Ecliptic Axe" type="EtcItem">
 		<!-- Double-click to obtain +16 Ecliptic Axe. -->
@@ -1059,6 +1093,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94079" name="+16 Weapon Pack - Samurai Long Sword" type="EtcItem">
 		<!-- Double-click to obtain +16 Samurai Long Sword. -->
@@ -1070,6 +1105,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94080" name="+16 Weapon Pack - Dwarven Hammer" type="EtcItem">
 		<!-- Double-click to obtain +16 Dwarven Hammer. -->
@@ -1081,6 +1117,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94081" name="+16 Weapon Pack - Demon's Staff" type="EtcItem">
 		<!-- Double-click to obtain Demon's Staff enchanted to +16. -->
@@ -1092,6 +1129,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94082" name="+16 Weapon Pack - Berserker Blade" type="EtcItem">
 		<!-- Double-click to obtain +16 Berserker Blade. -->
@@ -1103,6 +1141,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94083" name="Helmet of Mana" type="Armor">
 		<!-- <Properties>. STR +1. INT +1. Overweight limit +1500. M. Def. +10. HP Recovery Rate +8%. MP Recovery Rate +8%. P. Atk. +6%. M. Atk. +8% -->
@@ -1231,6 +1270,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94083" min="1" max="1" chance="100" /> <!-- Helmet of Mana -->
 		</capsuled_items>
@@ -1246,6 +1286,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94084" min="1" max="1" chance="100" /> <!-- Helmet of Mana - Sealed -->
 		</capsuled_items>
@@ -1261,6 +1302,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94085" min="1" max="1" chance="100" /> <!-- Boots of Evasion -->
 		</capsuled_items>
@@ -1276,6 +1318,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94086" min="1" max="1" chance="100" /> <!-- Boots of Evasion - Sealed -->
 		</capsuled_items>
@@ -1291,6 +1334,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93073" min="1" max="1" chance="100" /> <!-- Sayha's Storm Lv. 3 (Event) -->
 			<item id="93848" min="1" max="1" chance="100" /> <!-- Sayha's Cookie - Event -->
@@ -1310,6 +1354,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90907" min="10" max="10" chance="30" /> <!-- Soulshot Ticket -->
 			<item id="91780" min="5" max="5" chance="25" /> <!-- Battle Scroll -->
@@ -1349,6 +1394,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94094" name="+7 Talisman of Authority Pack" type="EtcItem">
 		<!-- Double-click to obtain specified items. -->
@@ -1361,6 +1407,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91061" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Talisman of Authority -->
 		</capsuled_items>
@@ -1375,6 +1422,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92007" min="1" max="1" chance="100" /> <!-- Inventory Expansion Ticket Lv. 4 -->
 			<item id="92008" min="1" max="1" chance="100" /> <!-- Inventory Expansion Ticket Lv. 5 -->
@@ -1386,6 +1434,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94097" name="Sealed Wolf Necklace" type="EtcItem">
 		<!-- Double-click to obtain specified items. -->

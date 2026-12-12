@@ -86,6 +86,11 @@ public class Q00780_UtilizeTheDarknessSeedOfInfinity extends Quest
 			}
 			case "officer_tepios_q0780_04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -184,7 +189,7 @@ public class Q00780_UtilizeTheDarknessSeedOfInfinity extends Quest
 					qs.setCond(2, true);
 				}
 				
-				if ((getQuestItemsCount(killer, MARRED_SOUL_CRYSTAL) == MAX_COUNT) && qs.isCond(2))
+				if ((getQuestItemsCount(killer, MARRED_SOUL_CRYSTAL) >= MAX_COUNT) && qs.isCond(2))
 				{
 					qs.setCond(3, true);
 				}

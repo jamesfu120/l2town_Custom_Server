@@ -30,7 +30,7 @@ import quests.Q00137_TempleChampionPart1.Q00137_TempleChampionPart1;
 
 /**
  * Temple Champion - 2 (138)
- * @author nonom
+ * @author nonom, Mobius
  */
 public class Q00138_TempleChampionPart2 extends Quest
 {
@@ -71,91 +71,117 @@ public class Q00138_TempleChampionPart2 extends Quest
 			return getNoQuestMsg(player);
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
+			case "30118-02.html":
+			case "30118-03.html":
+			case "30118-04.html":
+			case "30118-05.html":
+			case "30666-04.html":
+			case "30666-05.html":
+			case "30666-06.html":
+			case "30666-07.html":
+			{
+				htmltext = event;
+				break;
+			}
 			case "30070-02.htm":
 			{
-				qs.startQuest();
-				giveItems(player, TEMPLE_MANIFESTO, 1);
+				final QuestState qst = player.getQuestState(Q00137_TempleChampionPart1.class.getSimpleName());
+				if (qs.isCreated() && (player.getLevel() >= 36) && (qst != null) && qst.isCompleted())
+				{
+					qs.startQuest();
+					giveItems(player, TEMPLE_MANIFESTO, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30070-05.html":
 			{
-				giveAdena(player, 84593, true);
-				if (player.getLevel() < 42)
+				if (qs.isCond(7))
 				{
-					addExpAndSp(player, 187062, 11307);
+					giveAdena(player, 84593, true);
+					if (player.getLevel() < 42)
+					{
+						addExpAndSp(player, 187062, 11307);
+					}
+					
+					qs.exitQuest(false, true);
+					htmltext = event;
 				}
-				
-				qs.exitQuest(false, true);
 				break;
 			}
 			case "30070-03.html":
 			{
-				qs.setCond(2, true);
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30118-06.html":
 			{
-				qs.setCond(3, true);
+				if (qs.isCond(2))
+				{
+					qs.setCond(3, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30118-09.html":
 			{
-				qs.setCond(6, true);
-				giveItems(player, PUPINAS_RECOMMENDATION, 1);
+				if (qs.isCond(5))
+				{
+					qs.setCond(6, true);
+					giveItems(player, PUPINAS_RECOMMENDATION, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30474-02.html":
 			{
-				qs.setCond(4, true);
+				if (qs.isCond(3))
+				{
+					qs.setCond(4, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30666-02.html":
 			{
-				if (hasQuestItems(player, PUPINAS_RECOMMENDATION))
+				if (qs.isCond(6) && hasQuestItems(player, PUPINAS_RECOMMENDATION))
 				{
 					qs.set("talk", "1");
 					takeItems(player, PUPINAS_RECOMMENDATION, -1);
+					htmltext = event;
 				}
 				break;
 			}
 			case "30666-03.html":
 			{
-				if (hasQuestItems(player, TEMPLE_MANIFESTO))
+				if (qs.isCond(6) && (qs.getInt("talk") == 1) && hasQuestItems(player, TEMPLE_MANIFESTO))
 				{
 					qs.set("talk", "2");
 					takeItems(player, TEMPLE_MANIFESTO, -1);
+					htmltext = event;
 				}
 				break;
 			}
 			case "30666-08.html":
 			{
-				qs.setCond(7, true);
-				qs.unset("talk");
+				if (qs.isCond(6) && (qs.getInt("talk") == 2))
+				{
+					qs.setCond(7, true);
+					qs.unset("talk");
+					htmltext = event;
+				}
 				break;
 			}
 		}
 		
-		return event;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isStarted() && qs.isCond(4) && (getQuestItemsCount(player, RELICS_OF_THE_DARK_ELF_TRAINEE) < 10))
-		{
-			giveItems(player, RELICS_OF_THE_DARK_ELF_TRAINEE, 1);
-			if (getQuestItemsCount(player, RELICS_OF_THE_DARK_ELF_TRAINEE) >= 10)
-			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-			}
-			else
-			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
+		return htmltext;
 	}
 	
 	@Override
@@ -303,5 +329,23 @@ public class Q00138_TempleChampionPart2 extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs != null) && qs.isStarted() && qs.isCond(4) && (getQuestItemsCount(player, RELICS_OF_THE_DARK_ELF_TRAINEE) < 10))
+		{
+			giveItems(player, RELICS_OF_THE_DARK_ELF_TRAINEE, 1);
+			if (getQuestItemsCount(player, RELICS_OF_THE_DARK_ELF_TRAINEE) >= 10)
+			{
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			}
+			else
+			{
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
+		}
 	}
 }

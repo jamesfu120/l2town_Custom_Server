@@ -30,17 +30,30 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the client on the current positions of all members within a {@code Party}.<br>
+ * It is used to synchronize movement data for party members in real-time.
  * @author Mobius
  */
 public class PartyMemberPosition extends ServerPacket
 {
 	private final Set<Player> _players = new HashSet<>();
 	
+	/**
+	 * Creates a new {@code PartyMemberPosition} packet.<br>
+	 * This constructor initializes the packet using the provided {@code Party} object.<br>
+	 * It calls the {@code reuse} method to set up the internal data.
+	 * @param party The {@code Party} containing the member locations.
+	 */
 	public PartyMemberPosition(Party party)
 	{
 		reuse(party);
 	}
 	
+	/**
+	 * Updates the internal location map for a {@code Party}.<br>
+	 * This method clears existing data and populates it with current member positions.
+	 * @param party The {@code Party} object to refresh.
+	 */
 	public void reuse(Party party)
 	{
 		_players.clear();

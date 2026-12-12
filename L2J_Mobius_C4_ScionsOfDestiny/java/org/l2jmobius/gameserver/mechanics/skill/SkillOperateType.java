@@ -17,19 +17,9 @@
 package org.l2jmobius.gameserver.mechanics.skill;
 
 /**
- * This enum class holds the skill operative types:
- * <ul>
- * <li>A1</li>
- * <li>A2</li>
- * <li>A3</li>
- * <li>A4</li>
- * <li>CA1</li>
- * <li>CA5</li>
- * <li>DA1</li>
- * <li>DA2</li>
- * <li>P</li>
- * <li>T</li>
- * </ul>
+ * This enum defines the different types of skill operations available in the game.<br>
+ * It categorizes skills into specific identifiers such as {@code A1}, {@code CA1}, and {@code P}.<br>
+ * Use this class to distinguish between various skill execution modes.
  * @author Zoey76
  */
 public enum SkillOperateType
@@ -45,19 +35,34 @@ public enum SkillOperateType
 	A2,
 	
 	/**
-	 * Active Skill with "Instant effect + Continuous effect"
+	 * Active Skill with "Instant effect for target + Continuous effect + Continuous effect for self"
 	 */
 	A3,
 	
 	/**
-	 * Active Skill with "Instant effect + ?" used for special event herb (itemId 20903, skillId 22158).
+	 * Active Skill with "Instant effect + ?" used for special event herb.
 	 */
 	A4,
+	
+	/**
+	 * Aura Active Skill
+	 */
+	A5,
+	
+	/**
+	 * Synergy Active Skill
+	 */
+	A6,
 	
 	/**
 	 * Continuous Active Skill with "instant effect" (instant effect casted by ticks).
 	 */
 	CA1,
+	
+	/**
+	 * ?
+	 */
+	CA2,
 	
 	/**
 	 * Continuous Active Skill with "continuous effect" (continuous effect casted by ticks).
@@ -75,6 +80,21 @@ public enum SkillOperateType
 	DA2,
 	
 	/**
+	 * Directional Active Skill with Blink effect
+	 */
+	DA3,
+	
+	/**
+	 * Directional Active Skill with "Left Continuous effect".
+	 */
+	DA4,
+	
+	/**
+	 * Directional Active Skill with "Right Continuous effect".
+	 */
+	DA5,
+	
+	/**
 	 * Passive Skill.
 	 */
 	P,
@@ -82,11 +102,23 @@ public enum SkillOperateType
 	/**
 	 * Toggle Skill.
 	 */
-	T;
+	T,
 	
 	/**
-	 * Verifies if the operative type correspond to an active skill.
-	 * @return {@code true} if the operative skill type is active, {@code false} otherwise
+	 * Toggle Skill with Group.
+	 */
+	TG,
+	
+	/**
+	 * Aura Skill.
+	 */
+	AU;
+	
+	/**
+	 * Checks if the current skill type is an active skill.<br>
+	 * This method returns {@code true} for various active types like A1, A2, or DA1.<br>
+	 * It returns {@code false} for passive, toggle, or aura skills.
+	 * @return {@code true} if the skill is active, {@code false} otherwise
 	 */
 	public boolean isActive()
 	{
@@ -96,10 +128,14 @@ public enum SkillOperateType
 			case A2:
 			case A3:
 			case A4:
+			case A5:
+			case A6:
 			case CA1:
 			case CA5:
 			case DA1:
 			case DA2:
+			case DA4:
+			case DA5:
 			{
 				return true;
 			}
@@ -111,16 +147,22 @@ public enum SkillOperateType
 	}
 	
 	/**
-	 * Verifies if the operative type correspond to a continuous skill.
-	 * @return {@code true} if the operative skill type is continuous, {@code false} otherwise
+	 * Checks if the skill type has a continuous effect.<br>
+	 * This method returns {@code true} for types that apply effects over time.
+	 * @return {@code true} if the skill is continuous, {@code false} otherwise.
 	 */
 	public boolean isContinuous()
 	{
 		switch (this)
 		{
 			case A2:
+			case A3:
 			case A4:
+			case A5:
+			case A6:
 			case DA2:
+			case DA4:
+			case DA5:
 			{
 				return true;
 			}
@@ -132,42 +174,114 @@ public enum SkillOperateType
 	}
 	
 	/**
-	 * Verifies if the operative type correspond to a continuous skill.
-	 * @return {@code true} if the operative skill type is continuous, {@code false} otherwise
+	 * Checks if the skill type has a continuous effect on itself.<br>
+	 * This specifically identifies the {@code A3} operative type.
+	 * @return {@code true} if the skill is self-continuous, {@code false} otherwise
 	 */
 	public boolean isSelfContinuous()
 	{
-		return this == A3;
+		return (this == A3);
 	}
 	
 	/**
-	 * Verifies if the operative type correspond to a passive skill.
-	 * @return {@code true} if the operative skill type is passive, {@code false} otherwise
+	 * Checks if the skill type is a passive skill.<br>
+	 * Returns {@code true} if the type is {@code P}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if this is a passive skill, {@code false} otherwise
 	 */
 	public boolean isPassive()
 	{
-		return this == P;
+		return (this == P);
 	}
 	
 	/**
-	 * Verifies if the operative type correspond to a toggle skill.
-	 * @return {@code true} if the operative skill type is toggle, {@code false} otherwise
+	 * Checks if the skill type is a toggle-based operative type.<br>
+	 * This includes types like {@code T}, {@code TG}, and {@code AU}.
+	 * @return {@code true} if it is a toggle type, {@code false} otherwise
 	 */
 	public boolean isToggle()
 	{
-		return this == T;
+		return (this == T) || (this == TG) || (this == AU);
 	}
 	
 	/**
-	 * Verifies if the operative type correspond to a channeling skill.
-	 * @return {@code true} if the operative skill type is channeling, {@code false} otherwise
+	 * Checks if the skill type is an aura.<br>
+	 * This returns {@code true} for types {@code A5}, {@code A6}, or {@code AU}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the skill is an aura, {@code false} otherwise.
+	 */
+	public boolean isAura()
+	{
+		return (this == A5) || (this == A6) || (this == AU);
+	}
+	
+	/**
+	 * Checks if the skill type should hide its messages.<br>
+	 * This is used to determine if certain actions are not broadcasted to other players.
+	 * @return {@code true} if messages are hidden, {@code false} otherwise
+	 */
+	public boolean isHidingMessages()
+	{
+		return (this == P) || (this == A5) || (this == A6) || (this == TG);
+	}
+	
+	/**
+	 * Checks if the skill type should be hidden from public broadcasts.<br>
+	 * This is used for skills that do not need to be announced to other players.
+	 * @return {@code true} if the skill is not broadcastable, {@code false} otherwise
+	 */
+	public boolean isNotBroadcastable()
+	{
+		return (this == AU) || (this == A5) || (this == A6) || (this == TG) || (this == T);
+	}
+	
+	/**
+	 * Checks if the skill type is a channeling skill.<br>
+	 * This returns {@code true} for types like {@code CA1}, {@code CA2}, and {@code CA5}.
+	 * @return {@code true} if it is a channeling skill, {@code false} otherwise.
 	 */
 	public boolean isChanneling()
 	{
 		switch (this)
 		{
 			case CA1:
+			case CA2:
 			case CA5:
+			{
+				return true;
+			}
+			default:
+			{
+				return false;
+			}
+		}
+	}
+	
+	/**
+	 * Checks if the skill operative type is a synergy skill.<br>
+	 * This method returns {@code true} only for the {@code A6} type.
+	 * @return {@code true} if the skill is a synergy type, {@code false} otherwise
+	 */
+	public boolean isSynergy()
+	{
+		return (this == A6);
+	}
+	
+	/**
+	 * Checks if the skill is a directional type.<br>
+	 * This method returns {@code true} for all types from {@code DA1} to {@code DA5}.<br>
+	 * It returns {@code false} for all other types.
+	 * @return {@code true} if the skill is a directional type, {@code false} otherwise
+	 */
+	public boolean isFlyType()
+	{
+		switch (this)
+		{
+			case DA1:
+			case DA2:
+			case DA3:
+			case DA4:
+			case DA5:
 			{
 				return true;
 			}

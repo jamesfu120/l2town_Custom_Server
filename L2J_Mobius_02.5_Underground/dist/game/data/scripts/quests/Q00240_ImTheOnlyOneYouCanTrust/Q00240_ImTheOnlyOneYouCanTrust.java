@@ -75,7 +75,7 @@ public class Q00240_ImTheOnlyOneYouCanTrust extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if (event.equalsIgnoreCase("32640-3.htm"))
+		if (event.equalsIgnoreCase("32640-3.htm") && qs.isCreated() && (player.getLevel() >= 81))
 		{
 			qs.startQuest();
 		}

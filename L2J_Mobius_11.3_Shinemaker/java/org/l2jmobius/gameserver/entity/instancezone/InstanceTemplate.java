@@ -50,7 +50,8 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Template holder for instances.
+ * This class serves as a template holder for instance zones.<br>
+ * It stores the configuration and static data required to initialize an instance.
  * @author malyelfik
  */
 public class InstanceTemplate extends ListenersContainer
@@ -91,7 +92,9 @@ public class InstanceTemplate extends ListenersContainer
 	private int _groupMask = GroupType.NONE.getMask();
 	
 	/**
-	 * @param set
+	 * Creates a new {@code InstanceTemplate} using the provided data.<br>
+	 * This constructor initializes the template ID, name, and maximum world count.
+	 * @param set The {@code StatSet} containing the configuration values.
 	 */
 	public InstanceTemplate(StatSet set)
 	{
@@ -105,8 +108,9 @@ public class InstanceTemplate extends ListenersContainer
 	// -------------------------------------------------------------
 	
 	/**
-	 * Set name of instance world.
-	 * @param name instance name
+	 * Sets the display name for this instance.<br>
+	 * The name is only updated if it is not {@code null} or empty.
+	 * @param name The new name to assign to the instance.
 	 */
 	public void setName(String name)
 	{
@@ -117,8 +121,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set instance world duration.
-	 * @param duration time in minutes
+	 * Sets the total duration for this instance.<br>
+	 * The value must be greater than {@code 0}.<br>
+	 * If a non-positive value is provided, the duration remains unchanged.
+	 * @param duration The time in seconds to set for the instance.
 	 */
 	public void setDuration(int duration)
 	{
@@ -129,8 +135,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set time after empty instance will be destroyed.
-	 * @param emptyDestroyTime time in minutes
+	 * Sets the time until an empty instance is destroyed.<br>
+	 * The input value is converted from minutes to milliseconds.<br>
+	 * If the provided value is less than {@code 0}, no change occurs.
+	 * @param emptyDestroyTime The duration in minutes before an empty instance is removed.
 	 */
 	public void setEmptyDestroyTime(long emptyDestroyTime)
 	{
@@ -141,9 +149,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set time after death player will be ejected from instance world.<br>
-	 * Default: {@link GeneralConfig#EJECT_DEAD_PLAYER_TIME}
-	 * @param ejectTime time in minutes
+	 * Sets the time limit for players to remain in the instance.<br>
+	 * This value is only updated if {@code ejectTime} is greater than or equal to {@code 0}.
+	 * @param ejectTime The duration in seconds before players are ejected.
 	 */
 	public void setEjectTime(int ejectTime)
 	{
@@ -154,8 +162,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Allow summoning players (that are out of instance) to instance world by players inside.
-	 * @param value {@code true} means summon is allowed, {@code false} means summon is prohibited
+	 * Sets whether players are allowed to summon others into this instance.<br>
+	 * This updates the {@code _allowPlayerSummon} field.
+	 * @param value The boolean value to set for summoning permission.
 	 */
 	public void allowPlayerSummon(boolean value)
 	{
@@ -163,8 +172,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set instance as PvP world.
-	 * @param value {@code true} world is PvP zone, {@code false} world use classic zones
+	 * Sets whether Player vs Player combat is enabled in this instance.<br>
+	 * Use {@code true} to allow players to attack each other.<br>
+	 * Use {@code false} to disable player combat.
+	 * @param value The boolean state of PvP status.
 	 */
 	public void setPvP(boolean value)
 	{
@@ -172,8 +183,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set parameters shared between instances with same template id.
-	 * @param set map containing parameters
+	 * Updates the instance parameters using a provided map.<br>
+	 * This method initializes the {@code _parameters} field with the values from the input map.<br>
+	 * If the map is empty, no changes are made.
+	 * @param set A {@code Map<String, Object>} containing the parameter keys and values.
 	 */
 	public void setParameters(Map<String, Object> set)
 	{
@@ -184,9 +197,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Add door into instance world.
-	 * @param templateId template id of door
-	 * @param template door template
+	 * Adds a door to the instance configuration.<br>
+	 * This method maps a {@code DoorTemplate} to a specific {@code templateId}.
+	 * @param templateId The unique identifier for the door.
+	 * @param template The {@code DoorTemplate} object to be added.
 	 */
 	public void addDoor(int templateId, DoorTemplate template)
 	{
@@ -194,9 +208,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Add new group of NPC spawns into instance world.<br>
-	 * Group with name "general" will be spawned on instance world create.
-	 * @param spawns list of NPC spawn data
+	 * Adds a list of spawn templates to the instance.<br>
+	 * This method updates the internal collection of spawns for this {@code InstanceTemplate}.
+	 * @param spawns The list of {@code SpawnTemplate} objects to add.
 	 */
 	public void addSpawns(List<SpawnTemplate> spawns)
 	{
@@ -204,9 +218,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set enter locations for instance world.
-	 * @param type type of teleport ({@link InstanceTeleportType#FIXED} or {@link InstanceTeleportType#RANDOM} are supported)
-	 * @param locations list of locations used for determining final enter location
+	 * Sets the teleportation data for entering an instance.<br>
+	 * This defines where players are sent when they enter the zone.
+	 * @param type The {@code InstanceTeleportType} used to determine how the teleport occurs.
+	 * @param locations A {@code List} of {@code Location} objects representing possible entry points.
 	 */
 	public void setEnterLocation(InstanceTeleportType type, List<Location> locations)
 	{
@@ -215,9 +230,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set exit locations for instance world.
-	 * @param type type of teleport (see {@link InstanceTeleportType} for all possible types)
-	 * @param locations list of locations used for determining final exit location
+	 * Sets the teleportation details for leaving an instance.<br>
+	 * This defines where players are sent when they exit.
+	 * @param type The {@code InstanceTeleportType} used to determine the exit behavior.
+	 * @param locations A {@code List} of {@code Location} objects representing possible exit points.
 	 */
 	public void setExitLocation(InstanceTeleportType type, List<Location> locations)
 	{
@@ -226,10 +242,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set re-enter data for instance world.<br>
-	 * This method also enable re-enter condition for instance world.
-	 * @param type reenter type means when reenter restriction should be applied (see {@link InstanceReenterType} for more info)
-	 * @param holder data which are used to calculate reenter time
+	 * Sets the re-entry data for this instance.<br>
+	 * This method defines how players can re-enter the zone based on specific types and time holders.
+	 * @param type The {@code InstanceReenterType} to be applied.
+	 * @param holder A {@code List} of {@code InstanceReenterTimeHolder} objects containing timing data.
 	 */
 	public void setReenterData(InstanceReenterType type, List<InstanceReenterTimeHolder> holder)
 	{
@@ -238,10 +254,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Set remove buff list for instance world.<br>
-	 * These data are used to restrict player buffs when he enters into instance.
-	 * @param type type of list like blacklist, whitelist, ... (see {@link InstanceRemoveBuffType} for more info)
-	 * @param exceptionList
+	 * Configures which buffs should be removed when entering an instance.<br>
+	 * This method sets the buff removal type and a list of exceptions.
+	 * @param type The {@code InstanceRemoveBuffType} to apply.
+	 * @param exceptionList A {@code List} of IDs that should not be removed.
 	 */
 	public void setRemoveBuff(InstanceRemoveBuffType type, List<Integer> exceptionList)
 	{
@@ -250,9 +266,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Register conditions to instance world.<br>
-	 * This method also set new enter group mask according to given conditions.
-	 * @param conditions list of conditions
+	 * Sets the entry conditions for this instance.<br>
+	 * This method updates the internal condition list and recalculates the allowed group masks.<br>
+	 * It determines if players can enter alone, in a party, or via command channels based on the provided {@code Condition} objects.
+	 * @param conditions The list of {@code Condition} objects to apply to this instance.
 	 */
 	public void setConditions(List<Condition> conditions)
 	{
@@ -309,19 +326,28 @@ public class InstanceTemplate extends ListenersContainer
 	// -------------------------------------------------------------
 	// Getters
 	// -------------------------------------------------------------
+	/**
+	 * Retrieves the unique identifier for this instance template.
+	 * @return The {@code int} ID of the template.
+	 */
 	public int getId()
 	{
 		return _templateId;
 	}
 	
+	/**
+	 * Retrieves the name of the instance.
+	 * @return The {@code String} name of this instance.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
 	/**
-	 * Get all enter locations defined in XML template.
-	 * @return list of enter locations
+	 * Retrieves the list of entry points for this instance.<br>
+	 * Each {@code Location} in the list represents a valid spot where players can enter.
+	 * @return A {@code List} of {@code Location} objects.
 	 */
 	public List<Location> getEnterLocations()
 	{
@@ -329,8 +355,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get enter location to instance world.
-	 * @return enter location if instance has any, otherwise {@code null}
+	 * Retrieves the entry location for this instance.<br>
+	 * The result depends on whether the entrance type is {@code FIXED} or {@code RANDOM}.
+	 * @return the {@code Location} where players will appear.
 	 */
 	public Location getEnterLocation()
 	{
@@ -353,8 +380,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get type of exit location.
-	 * @return exit location type (see {@link InstanceTeleportType} for possible values)
+	 * Retrieves the teleport type used when exiting this instance.<br>
+	 * This value determines how players are moved when they leave the zone.
+	 * @return the {@code InstanceTeleportType} for the exit location.
 	 */
 	public InstanceTeleportType getExitLocationType()
 	{
@@ -362,9 +390,11 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get exit location from instance world.
-	 * @param player player who wants to leave instance
-	 * @return exit location if instance has any, otherwise {@code null}
+	 * Determines the exit {@code Location} for a given {@code Player}.<br>
+	 * The result depends on the configured {@code _exitLocationType}.<br>
+	 * It can return a random, fixed, or origin location.
+	 * @param player The {@code Player} who is exiting the instance.
+	 * @return The calculated {@code Location} for the exit.
 	 */
 	public Location getExitLocation(Player player)
 	{
@@ -414,8 +444,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get time after empty instance is destroyed.
-	 * @return time in milliseconds
+	 * Retrieves the time until an empty instance is destroyed.<br>
+	 * This value is returned as a {@code long}.
+	 * @return The destruction time for an empty instance.
 	 */
 	public long getEmptyDestroyTime()
 	{
@@ -423,8 +454,8 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get instance duration time.
-	 * @return time in minutes
+	 * Retrieves the total duration of the instance.
+	 * @return The duration value as an {@code int}.
 	 */
 	public int getDuration()
 	{
@@ -432,8 +463,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get time after dead player is ejected from instance world.
-	 * @return time in minutes
+	 * Retrieves the time limit for players to remain in the instance.<br>
+	 * This value is used to determine when a player should be removed.
+	 * @return the {@code ejectTime} as an {@code int}.
 	 */
 	public int getEjectTime()
 	{
@@ -441,8 +473,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Check if summoning player into instance is allowed.
-	 * @return {@code true} if summon is allowed, otherwise {@code false}
+	 * Checks if players are allowed to be summoned into this instance.<br>
+	 * This value is determined by the {@code allowPlayerSummon} setting.
+	 * @return {@code true} if summoning is enabled, {@code false} otherwise.
 	 */
 	public boolean isPlayerSummonAllowed()
 	{
@@ -450,8 +483,8 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Check if instance is PvP zone.
-	 * @return {@code true} if instance is PvP, otherwise {@code false}
+	 * Checks if Player vs Player (PvP) is enabled in this instance.
+	 * @return {@code true} if PvP is allowed, {@code false} otherwise.
 	 */
 	public boolean isPvP()
 	{
@@ -459,8 +492,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get doors data for instance world.
-	 * @return map in form <i>doorId, door template</i>
+	 * Retrieves all doors associated with this instance.<br>
+	 * The map uses the door ID as the key.
+	 * @return A {@code Map} containing the door IDs and their corresponding {@code DoorTemplate} objects.
 	 */
 	public Map<Integer, DoorTemplate> getDoors()
 	{
@@ -468,7 +502,8 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return list of all spawn templates
+	 * Retrieves the list of spawn templates for this instance.
+	 * @return a {@code List} containing all {@code SpawnTemplate} objects.
 	 */
 	public List<SpawnTemplate> getSpawns()
 	{
@@ -476,8 +511,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get count of instance worlds which can run concurrently with same template ID.
-	 * @return count of worlds
+	 * Retrieves the maximum number of worlds allowed.<br>
+	 * This value is used to limit world creation.
+	 * @return the maximum world count as an {@code int}.
 	 */
 	public int getMaxWorlds()
 	{
@@ -485,8 +521,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get instance template parameters.
-	 * @return parameters of template
+	 * Retrieves the configuration parameters for this instance.<br>
+	 * These values are stored in a {@code Map}.
+	 * @return the {@code StatSet} containing all instance parameters.
 	 */
 	public StatSet getParameters()
 	{
@@ -494,8 +531,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Check if buffs are removed upon instance enter.
-	 * @return {@code true} if any buffs should be removed, otherwise {@code false}
+	 * Checks if the buff removal feature is currently enabled.<br>
+	 * It returns {@code true} if the type is not set to {@code NONE}.
+	 * @return {@code true} if buffs are removed, {@code false} otherwise.
 	 */
 	public boolean isRemoveBuffEnabled()
 	{
@@ -503,8 +541,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Remove buffs from player according to remove buff data
-	 * @param player player which loose buffs
+	 * Removes specific buffs from a {@code Player} and their associated entities.<br>
+	 * This method affects the player, their servitors, and their pet if one exists.<br>
+	 * It checks the configured {@code InstanceRemoveBuffType} to determine which effects to stop.
+	 * @param player The {@code Player} whose buffs will be removed.
 	 */
 	public void removePlayerBuff(Player player)
 	{
@@ -536,9 +576,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Check if given buff {@code skill} should be removed.
-	 * @param skill buff which should be removed
-	 * @return {@code true} if buff will be removed, otherwise {@code false}
+	 * Checks if a specific skill is an exception for buff removal.<br>
+	 * It evaluates the {@code _removeBuffExceptions} list based on the current {@code _removeBuffType}.
+	 * @param skill The {@code Skill} object to check.
+	 * @return {@code true} if the skill should be excluded from the removal logic, {@code false} otherwise.
 	 */
 	private boolean hasRemoveBuffException(Skill skill)
 	{
@@ -547,8 +588,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get type of re-enter data.
-	 * @return type of re-enter (see {@link InstanceReenterType} for possible values)
+	 * Retrieves the reenter type for this instance.<br>
+	 * This value determines how players can rejoin the instance.
+	 * @return the {@code InstanceReenterType} of this instance.
 	 */
 	public InstanceReenterType getReenterType()
 	{
@@ -556,8 +598,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Calculate re-enter time for instance world.
-	 * @return re-enter time in milliseconds
+	 * Calculates the next available time a player can re-enter this instance.<br>
+	 * It checks all {@code InstanceReenterTimeHolder} objects in the data list.<br>
+	 * The method returns the earliest valid timestamp found.
+	 * @return The next allowed re-entry time in milliseconds, or -1 if no data is available.
 	 */
 	public long calculateReenterTime()
 	{
@@ -576,7 +620,8 @@ public class InstanceTemplate extends ListenersContainer
 			calendar.set(Calendar.SECOND, 0);
 			
 			// If calendar time is lower than current, add one more day.
-			if (calendar.getTimeInMillis() <= System.currentTimeMillis())
+			final long currentTime = System.currentTimeMillis();
+			if (calendar.getTimeInMillis() <= currentTime)
 			{
 				calendar.add(Calendar.DAY_OF_MONTH, 1);
 			}
@@ -593,15 +638,16 @@ public class InstanceTemplate extends ListenersContainer
 				
 				// Set exact day. If modified date is before current, add one more week.
 				calendar.set(Calendar.DAY_OF_WEEK, day);
-				if (calendar.getTimeInMillis() <= System.currentTimeMillis())
+				if (calendar.getTimeInMillis() <= currentTime)
 				{
 					calendar.add(Calendar.WEEK_OF_MONTH, 1);
 				}
 			}
 			
-			if ((time == -1) || (calendar.getTimeInMillis() < time))
+			final long calendarTime = calendar.getTimeInMillis();
+			if ((time == -1) || (calendarTime < time))
 			{
-				time = calendar.getTimeInMillis();
+				time = calendarTime;
 			}
 		}
 		
@@ -609,9 +655,10 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Check if enter group mask contains given group type {@code type}.
-	 * @param type type of group
-	 * @return {@code true} if mask contains given group, otherwise {@code false}
+	 * Checks if the current group mask includes a specific group type.<br>
+	 * It compares the bitmask of the provided {@code GroupType} against the internal mask.
+	 * @param type The {@code GroupType} to check.
+	 * @return {@code true} if all bits for the given type are set, otherwise {@code false}.
 	 */
 	private boolean groupMaskContains(GroupType type)
 	{
@@ -620,9 +667,12 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get enter group which can enter into instance world based on player's group.
-	 * @param player player who wants to enter
-	 * @return group type which can enter if any can enter, otherwise {@code null}
+	 * Determines the appropriate {@code GroupType} for a player to enter an instance.<br>
+	 * It checks if the player's group matches the allowed mask.<br>
+	 * If no direct match is found, it tries to find the nearest compatible group type.<br>
+	 * Returns {@code null} if the player does not meet any entry requirements.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return The determined {@code GroupType} or {@code null} if entry is denied.
 	 */
 	private GroupType getEnterGroupType(Player player)
 	{
@@ -667,9 +717,11 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Get player's group based on result of {@link InstanceTemplate#getEnterGroupType(Player)}.
-	 * @param player player who wants to enter into instance
-	 * @return list of players (first player in list is player who make enter request)
+	 * Retrieves the list of players allowed to enter an instance.<br>
+	 * This method identifies the correct group based on the player's requirements.<br>
+	 * It includes the requesting {@code Player} and all other members of their party or command channel.
+	 * @param player The {@code Player} requesting to enter the instance.
+	 * @return A {@code List} of {@code Player} objects that can enter, or {@code null} if no group type is found.
 	 */
 	public List<Player> getEnterGroup(Player player)
 	{
@@ -710,11 +762,14 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Validate instance conditions for given group.
-	 * @param group group of players which want to enter instance world
-	 * @param npc instance of NPC used to enter to instance
-	 * @param htmlCallback callback function used to display fail HTML when condition validate failed
-	 * @return {@code true} when all condition are met, otherwise {@code false}
+	 * Checks if all instance conditions are met.<br>
+	 * It iterates through every {@code Condition} in the template.<br>
+	 * If any condition fails, it returns {@code false}.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param group The list of {@code Player} objects to check.
+	 * @param npc The {@code Npc} triggering the validation.
+	 * @param htmlCallback A {@code BiConsumer} used to send HTML messages to players.
+	 * @return {@code true} if all conditions pass, otherwise {@code false}.
 	 */
 	public boolean validateConditions(List<Player> group, Npc npc, BiConsumer<Player, String> htmlCallback)
 	{
@@ -730,8 +785,9 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Apply condition effects for each player from enter group.
-	 * @param group players from enter group
+	 * Applies all active conditions to a specific group of players.<br>
+	 * This method iterates through the internal condition list and triggers their effects.
+	 * @param group The {@code List} of {@code Player} objects to receive the effects.
 	 */
 	public void applyConditionEffects(List<Player> group)
 	{
@@ -739,24 +795,27 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the exp rate of the instance
-	 **/
+	 * Retrieves the experience rate for this instance.
+	 * @return The current {@code float} value of the experience rate.
+	 */
 	public float getExpRate()
 	{
 		return _expRate;
 	}
 	
 	/**
-	 * Sets the exp rate of the instance
-	 * @param expRate
-	 **/
+	 * Sets the experience rate for this instance.<br>
+	 * This value determines how much experience players receive.
+	 * @param expRate The new experience rate to apply.
+	 */
 	public void setExpRate(float expRate)
 	{
 		_expRate = expRate;
 	}
 	
 	/**
-	 * @return the sp rate of the instance
+	 * Retrieves the spawn rate for this instance.
+	 * @return The current {@code float} value of the spawn rate.
 	 */
 	public float getSPRate()
 	{
@@ -764,16 +823,19 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Sets the sp rate of the instance
-	 * @param spRate
-	 **/
+	 * Sets the spawn rate for this instance.<br>
+	 * This value determines how frequently entities appear.
+	 * @param spRate The new spawn rate to apply.
+	 */
 	public void setSPRate(float spRate)
 	{
 		_spRate = spRate;
 	}
 	
 	/**
-	 * @return the party exp rate of the instance
+	 * Retrieves the experience rate for parties.<br>
+	 * This value is used to calculate how much experience players receive when grouped.
+	 * @return The party experience rate as a {@code float}.
 	 */
 	public float getExpPartyRate()
 	{
@@ -781,16 +843,19 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Sets the party exp rate of the instance
-	 * @param expRate
-	 **/
+	 * Sets the experience rate for parties within this instance.<br>
+	 * This value determines how much extra experience party members receive.
+	 * @param expRate The new experience rate to apply.
+	 */
 	public void setExpPartyRate(float expRate)
 	{
 		_expPartyRate = expRate;
 	}
 	
 	/**
-	 * @return the party sp rate of the instance
+	 * Retrieves the party rate for this instance.<br>
+	 * This value determines the multiplier applied to group actions.
+	 * @return The current {@code float} party rate.
 	 */
 	public float getSPPartyRate()
 	{
@@ -798,23 +863,30 @@ public class InstanceTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Sets the party sp rate of the instance
-	 * @param spRate
-	 **/
+	 * Sets the special party rate for this instance.<br>
+	 * This value determines the multiplier applied to party rewards.
+	 * @param spRate The new {@code float} value for the party rate.
+	 */
 	public void setSPPartyRate(float spRate)
 	{
 		_spPartyRate = spRate;
 	}
 	
 	/**
-	 * Get count of created instance worlds.
-	 * @return count of created instances
+	 * Retrieves the number of worlds where this instance exists.<br>
+	 * It uses the unique ID of the current {@code InstanceTemplate}.
+	 * @return The total count of worlds for this instance.
 	 */
 	public long getWorldCount()
 	{
 		return InstanceManager.getInstance().getWorldCount(getId());
 	}
 	
+	/**
+	 * Returns a string representation of the instance template.<br>
+	 * This includes the {@code _templateId} and the {@code _name}.
+	 * @return A formatted string containing the ID and Name.
+	 */
 	@Override
 	public String toString()
 	{

@@ -26,12 +26,15 @@ import java.util.Map;
 import org.l2jmobius.gameserver.data.enums.CharacterStyleCategoryType;
 import org.l2jmobius.gameserver.data.xml.CharacterStylesData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CharacterStyles;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.characterstyle.ExCharacterStyleList;
 
 /**
+ * This packet is sent by the client to request a list of available character styles.<br>
+ * It allows the game client to retrieve style data for display in the user interface.
  * @author Brado
  */
 public class ExRequestCharacterStyleList extends ClientPacket
@@ -53,14 +56,15 @@ public class ExRequestCharacterStyleList extends ClientPacket
 		for (CharacterStyleCategoryType type : CharacterStyleCategoryType.values())
 		{
 			final Map<Integer, Integer> activeMap = new HashMap<>();
+			final CharacterStyles characterStyles = player.getCharacterStyles();
 			if (type == CharacterStyleCategoryType.APPEARANCE_WEAPON)
 			{
-				activeMap.put(0, player.getActiveCharacterStyleId(type, 0));
-				activeMap.put(1, player.getActiveCharacterStyleId(type, 1));
+				activeMap.put(0, characterStyles.getActiveId(type, 0));
+				activeMap.put(1, characterStyles.getActiveId(type, 1));
 			}
 			else
 			{
-				activeMap.put(0, player.getActiveCharacterStyleId(type));
+				activeMap.put(0, characterStyles.getActiveId(type));
 			}
 			
 			final ItemHolder swapCosts = CharacterStylesData.getInstance().getSwapCostItemByCategory(type);

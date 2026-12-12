@@ -20,12 +20,14 @@
 		<set name="icon" val="icon.energy_condenser_fragment_pvp" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37802" name="Dark Armor Enhancement Stone Fragment" type="EtcItem">
 		<!-- Bring 10 fragments to the Blacksmith of Mammon to obtain a Dark Armor Enhancement Stone. -->
 		<set name="icon" val="icon.energy_condenser_fragment_pve" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37803" name="Master Yogi's Special Scroll: Enchant Weapon" type="EtcItem">
 		<!-- Special weapon enchant scroll containing Master Yogi's power, only usable on Master Yogi's Staff. The item and the enchant value remain intact when enchanting fails. Cannot be used on a Staff enchanted to +15 or higher. Lucky Enchant Stones cannot be used with this item. -->
@@ -261,6 +263,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37822" name="Scroll of Escape - Hellbound" type="EtcItem">
 		<!-- Scroll that teleports you to Hellbound. -->
@@ -269,6 +272,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37823" name="Leona's Gift" type="EtcItem">
 		<!-- Leona Blackbird's present that is given to the heroes who help in defeating the evil on Hellbound. Must be under level 99 to use. -->
@@ -279,6 +283,12 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<skills>
+			<skill id="17262" level="1" /> <!-- Leona's Gift -->
+		</skills>
 	</item>
 	<item id="37824" name="Hair Accessory Appearance Stone Coupon" additionalName="15-day" type="EtcItem">
 		<!-- Item that can be exchanged for a special appearance hair accessory appearance stone (15-day limited). The exchange can be done through the Adventurers' Guide. -->
@@ -289,6 +299,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37825" name="Hair Accessory Appearance Stone Coupon" additionalName="30-day" type="EtcItem">
 		<!-- Item that can be exchanged for a special appearance hair accessory appearance stone (30-day limited). The exchange can be done through the Adventurers' Guide. -->
@@ -299,6 +310,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37826" name="NC Dinos Hat Appearance Stone" additionalName="15-day" type="EtcItem">
 		<!-- Item that changes the appearance of a hair accessory to that of an NC Dinos Hat (15-day limited). Works for item with the same number of slots. You need an appearance item, which remains intact after its appearance is extracted. An appearance-modified item has no change in abilities. Double-click to use. Note!. When changed to the appearance of a female-only hair accessory, it cannot be equipped by a male character. -->
@@ -311,6 +323,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37827" name="NC Dinos Hat Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of an NC Dinos Hat (30-day). Works for item with the same number of slots. You need an appearance item, which remains intact after its appearance is extracted. An appearance-modified item has no change in abilities. Double-click to use. Note!. When changed to the appearance of a female-only hair accessory, it cannot be equipped by a male character. -->
@@ -323,6 +336,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37828" name="Vigilante Hat Appearance Stone" additionalName="15-day" type="EtcItem">
 		<!-- Item that changes the appearance of a hair accessory to that of a Vigilante Hat (15-day limited). Works for item with the same number of slots. You need an appearance item, which remains intact after its appearance is extracted. An appearance-modified item has no change in abilities. Double-click to use. Note!. When changed to the appearance of a female-only hair accessory, it cannot be equipped by a male character. -->
@@ -335,6 +349,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37829" name="Vigilante Hat Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Item that changes the appearance of a hair accessory to that of a Vigilante Hat (30-day limited). Works for item with the same number of slots. You need an appearance item, which remains intact after its appearance is extracted. An appearance-modified item has no change in abilities. Double-click to use. Note!. When changed to the appearance of a female-only hair accessory, it cannot be equipped by a male character. -->
@@ -347,6 +362,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37830" name="Valentine Appearance Stone Coupon: Weapon" additionalName="15-day" type="EtcItem">
 		<!-- Item that can be exchanged for a special appearance weapon appearance stone (15-day limited). The exchange can be done through the Adventurers' Guide. -->
@@ -357,6 +373,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37831" name="Valentine Appearance Stone Coupon: Weapon" additionalName="30-day" type="EtcItem">
 		<!-- Item that can be exchanged for a special weapon appearance stone (30-day). The exchange can be done through the Adventurers' Guide. -->
@@ -371,6 +388,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37832" name="Valentine Appearance Stone: Dagger" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a dagger to that of a Valentine's Day weapon.15-day. -->
@@ -383,6 +401,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37833" name="Valentine Appearance Stone: One-handed Sword" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed sword to that of a Valentine weapon. Limited time item (15-day). -->
@@ -395,6 +414,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37834" name="Valentine Appearance Stone: Two-handed Sword" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a two-handed sword to that of a Valentine weapon. Limited time item (15-day). -->
@@ -407,6 +427,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37835" name="Valentine Appearance Stone: One-handed Blunt Weapon" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed blunt to that of a Valentine's Day weapon.15-day. -->
@@ -419,6 +440,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37836" name="Valentine Appearance Stone: Fist Weapon" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a fist weapon to that of a Valentine's Day weapon.15-day. -->
@@ -431,6 +453,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37837" name="Valentine Appearance Stone: Spear" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a spear to that of a Valentine's Day weapon.15-day. -->
@@ -443,6 +466,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37838" name="Valentine Appearance Stone: Bow" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a bow to that of a Valentine's Day weapon.15-day. -->
@@ -455,6 +479,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37839" name="Valentine Appearance Stone: Crossbow" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a crossbow to that of a Valentine's Day weapon.15-day. -->
@@ -467,6 +492,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37840" name="Valentine Appearance Stone: Magic Sword" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a magic sword to that of a Valentine weapon. Limited time item (15-day). -->
@@ -479,6 +505,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37841" name="Valentine Appearance Stone: One-handed Staff" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed staff to that of a Valentine weapon. Limited time item (15-day). -->
@@ -491,6 +518,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37842" name="Valentine Appearance Stone: Two-handed Staff" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a two-handed staff to that of a Valentine weapon. Limited time item (15-day). -->
@@ -503,6 +531,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37843" name="Valentine Appearance Stone: Dual Sword" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a dual sword to that of a Valentine weapon. Limited time item (15-day). -->
@@ -515,6 +544,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37844" name="Valentine Appearance Stone: Dual Dagger" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a dagger dual sword to that of a Valentine weapon. Limited time item (15-day). -->
@@ -527,6 +557,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37845" name="Valentine Appearance Stone: Dual Blunt Weapon" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a dual blunt to that of a Valentine's Day weapon.15-day. -->
@@ -539,6 +570,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37846" name="Valentine Appearance Stone: Shield" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a shield to that of a Valentine's Day shield.15-day. -->
@@ -551,6 +583,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37847" name="Valentine Appearance Stone: Sigil" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a sigil to that of a Valentine's Day sigil.15-day. -->
@@ -563,6 +596,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37848" name="Valentine Appearance Stone: Dagger" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a dagger to that of a Valentine's Day weapon.30-day. -->
@@ -575,6 +609,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37849" name="Valentine Appearance Stone: One-handed Sword" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed sword to that of a Valentine weapon for 30 days. -->
@@ -587,6 +622,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37850" name="Valentine Appearance Stone: Two-handed Sword" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a two-handed sword to that of a Valentine weapon. Limited time item (30-day). -->
@@ -599,6 +635,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37851" name="Valentine Appearance Stone: One-handed Blunt Weapon" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed blunt to that of a Valentine's Day weapon.30-day. -->
@@ -611,6 +648,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37852" name="Valentine Appearance Stone: Fist Weapon" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a fist weapon to that of a Valentine's Day weapon.30-day. -->
@@ -623,6 +661,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37853" name="Valentine Appearance Stone: Spear" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a spear to that of a Valentine's Day weapon.30-day. -->
@@ -635,6 +674,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37854" name="Valentine Appearance Stone: Bow" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a bow to that of a Valentine's Day weapon.30-day. -->
@@ -647,6 +687,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37855" name="Valentine Appearance Stone: Crossbow" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a crossbow to that of a Valentine's Day weapon 30-day. -->
@@ -659,6 +700,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37856" name="Valentine Appearance Stone: Magic Sword" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a magic sword to that of a Valentine weapon. Limited time item (30-day). -->
@@ -671,6 +713,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37857" name="Valentine Appearance Stone: One-handed Staff" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed staff to that of a Valentine weapon. Limited time item (30-day). -->
@@ -683,6 +726,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37858" name="Valentine Appearance Stone: Two-handed Staff" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a two-handed staff to that of a Valentine weapon. Limited time item (30-day). -->
@@ -695,6 +739,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37859" name="Valentine Appearance Stone: Dual Sword" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a dual sword to that of a Valentine weapon. Limited time item (30-day). -->
@@ -707,6 +752,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37860" name="Valentine Appearance Stone: Dual Dagger" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a dagger dual sword to that of a Valentine weapon. Limited time item (30-day). -->
@@ -719,6 +765,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37861" name="Valentine Appearance Stone: Dual Blunt Weapon" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a dual blunt to that of a Valentine's Day weapon. 30-day. -->
@@ -731,6 +778,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37862" name="Valentine Appearance Stone: Shield" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a shield to that of a Valentine's Day shield. 30-day. -->
@@ -743,6 +791,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37863" name="Valentine Appearance Stone: Sigil" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a sigil to that of a Valentine's Day sigil. 30-day. -->
@@ -755,6 +804,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37864" name="Hero's SP Scroll (Novice)" type="EtcItem">
 		<!-- Double-click to obtain 1,000,000 SP. -->
@@ -765,6 +815,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37865" name="Hero's SP Scroll (Experienced)" type="EtcItem">
 		<!-- Double-click to obtain 5,000,000 SP. -->
@@ -775,6 +826,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37866" name="Hero's SP Scroll (Expert)" type="EtcItem">
 		<!-- Double-click to obtain 10,000,000 SP. -->
@@ -785,6 +837,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37867" name="Valiant Scroll" type="EtcItem">
 		<!-- For 30 min., P. Atk. +10%, M. Atk. by 21%, P. Def. by 15%, M. Def. by 15%, Max HP, MP, and CP by 15%. Does not disappear upon death. Cannot be used in the Olympiad or the Ceremony of Chaos. -->
@@ -1234,6 +1287,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37883" name="Valiant Chest" type="EtcItem">
 		<!-- Treasure box containing hero's present. Double-click to acquire various appearance changing stones and SP scrolls. -->
@@ -1242,6 +1296,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37884" name="Hero's Badge" type="EtcItem">
 		<!-- Hero's episode event item. After the event ends, characters will receive a reward according to the acquired quantity on the live server. -->
@@ -1251,6 +1306,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37885" name="Hero's Energy" type="EtcItem">
 		<!-- Hero's episode event item. After the event ends, characters will be allowed to exchange them for XP scrolls and SP runes through the Adventurers' Guide on the live server. -->
@@ -1260,6 +1316,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37886" name="Hero's XP Scroll" type="EtcItem">
 		<!-- Scroll the replenishes 100,000,000 XP. Can only be used by characters above level 85. When used by characters below level 98, the XP is only replenished by 30%. Cannot be used by chaotic characters. Cannot be used in the Olympiad. -->
@@ -1272,6 +1329,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37887" name="Hero's SP Rune" additionalName="1-day" type="EtcItem">
 		<!-- When held in the inventory, it increases SP acquired through hunting by 10%. 1-day item. Cannot be used in the Olympiad. -->
@@ -1300,6 +1358,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16174" level="1" /> <!-- Herb of Growth -->
 		</skills>
@@ -1313,6 +1372,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16175" level="1" /> <!-- Major Herb of Growth -->
 		</skills>
@@ -1326,6 +1386,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16176" level="1" /> <!-- Superior Herb of Growth -->
 		</skills>
@@ -1339,6 +1400,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37893" name="Bloodied Demonic Tome" type="EtcItem">
 		<!-- Ancient book of the demon stained with the blood of the caravan. The ancient book managing caravan Budenka is collecting it in the Refugee Village. -->
@@ -1350,6 +1412,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37894" name="Healing Potion Improved Warrior's Recovery Potion" type="EtcItem">
 		<!-- When used, recovers 5000 HP and the remaining power is recovered as CP. But, there is no duration. -->
@@ -1377,6 +1440,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTRT_RUNE_SELECT" />
 		<set name="time" val="10080" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37896" name="SP Rune (Mid-grade)" additionalName="7-day" type="EtcItem">
 		<!-- When held in the inventory, it increases SP acquired through hunting by 20%. 7-day. -->
@@ -1388,6 +1452,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTRT_RUNE_SELECT" />
 		<set name="time" val="10080" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37897" name="SP Rune (High-grade)" additionalName="7-day" type="EtcItem">
 		<!-- When held in the inventory, it increases SP acquired through hunting by 30%. 7-day. -->

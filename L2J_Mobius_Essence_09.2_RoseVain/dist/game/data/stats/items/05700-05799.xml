@@ -101,6 +101,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="price" val="500" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5708" name="Lord's Certificate of Approval" type="EtcItem">
 		<!-- When one possesses this item, although one does not belong to a castle owning clan, one can join the Lords of Dawn. -->
@@ -109,6 +110,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5710" name="Zubei's Gauntlets (Heavy)" type="Armor">
 		<set name="icon" val="icon.armor_t64_g_i00" />
@@ -953,7 +955,7 @@
 			<skill id="50265" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Physical) -->
 			<skill id="50265" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Physical) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -985,7 +987,7 @@
 			<skill id="50265" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Physical) -->
 			<skill id="50265" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Physical) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1017,7 +1019,7 @@
 			<skill id="50266" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Magic) -->
 			<skill id="50266" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Magic) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1049,7 +1051,7 @@
 			<skill id="50265" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Physical) -->
 			<skill id="50265" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Physical) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1081,7 +1083,7 @@
 			<skill id="50266" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Magic) -->
 			<skill id="50266" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Magic) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1113,7 +1115,7 @@
 			<skill id="50266" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Magic) -->
 			<skill id="50266" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Magic) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1145,7 +1147,7 @@
 			<skill id="50265" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Physical) -->
 			<skill id="50265" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Physical) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1177,7 +1179,7 @@
 			<skill id="50265" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Physical) -->
 			<skill id="50265" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Physical) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1209,7 +1211,7 @@
 			<skill id="50266" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Magic) -->
 			<skill id="50266" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Magic) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1241,7 +1243,7 @@
 			<skill id="50265" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Physical) -->
 			<skill id="50265" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Physical) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1273,7 +1275,7 @@
 			<skill id="50265" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Physical) -->
 			<skill id="50265" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Physical) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>
@@ -1305,7 +1307,7 @@
 			<skill id="50266" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Boots (Magic) -->
 			<skill id="50266" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Boots (Magic) -->
 			<skill id="83223" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Boots -->
-			<skill id="83203" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Boots - 6 Item Effect -->
+			<skill id="83191" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Gloves - 6 Item Effect -->
 			<skill id="83204" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Boots - 7 Item Effect -->
 			<skill id="83205" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Boots - 8 Item Effect -->
 		</skills>

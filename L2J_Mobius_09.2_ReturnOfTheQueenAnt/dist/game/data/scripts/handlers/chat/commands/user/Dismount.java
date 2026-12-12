@@ -20,7 +20,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 
 /**
- * Dismount user command.
+ * Handles the {@code dismount} chat command for players.<br>
+ * This allows a player to get off their current mount.<br>
+ * It checks if the user is currently mounted before executing the action.
  * @author Micht
  */
 public class Dismount implements IUserCommandHandler
@@ -30,6 +32,14 @@ public class Dismount implements IUserCommandHandler
 		62
 	};
 	
+	/**
+	 * Handles the execution of a specific user command.<br>
+	 * This method checks the {@code id} and performs actions on the {@code Player}.<br>
+	 * It handles dismounting or stopping rented pets based on the player's state.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public synchronized boolean onCommand(int id, Player player)
 	{
@@ -50,6 +60,11 @@ public class Dismount implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing the valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

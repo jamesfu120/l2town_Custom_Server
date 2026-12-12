@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.costume.ExCostumeLock;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles a request from the client to lock or unlock a costume.<br>
+ * This packet processes the user's intent to toggle the {@code CostumeLock} status.
  * @author JoeAlisson
  */
 public class ExRequestCostumeLock extends ClientPacket

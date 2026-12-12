@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the different types of souls used within the skill mechanics.<br>
+ * This enumeration is used to categorize soul properties for various game effects.
  * @author Mobius
  */
 public enum SoulType

@@ -75,6 +75,11 @@ public class Q10445_AnImpendingThreat extends Quest
 			}
 			case "31340-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, LETTER, 1);
 				htmltext = event;
@@ -85,7 +90,7 @@ public class Q10445_AnImpendingThreat extends Quest
 				if (qs.isCond(1))
 				{
 					qs.setCond(2);
-					takeItems(player, LETTER, 1);
+					takeItems(player, LETTER, -1);
 					giveItems(player, BADGE, 1);
 					htmltext = event;
 				}

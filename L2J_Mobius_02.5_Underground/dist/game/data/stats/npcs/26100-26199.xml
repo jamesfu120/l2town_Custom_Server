@@ -8,11 +8,11 @@
 				<walk ground="20" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.368807127" magical="8305.0410766139" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.368807127" magical="8305.0410766139" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3680.1242236025" magical="2133.4167247834" />
 			<attribute>
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
-				<attack type="WATER" value="430" />
+				<attack type="WATER" value="300" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -36,11 +36,11 @@
 				<walk ground="30" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.557386874" magical="8304.9267439379" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.557386874" magical="8304.9267439379" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="3680.1242236025" magical="2133.4167247834" />
 			<attribute>
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
-				<attack type="WATER" value="430" />
+				<attack type="WATER" value="300" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -72,11 +72,11 @@
 				<walk ground="60" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.2311229217" magical="6067.91848418731" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.2311229217" magical="6067.91848418731" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3680.31914893617" magical="2133.50479307926" />
 			<attribute>
-				<attack type="FIRE" value="430" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="450" />
+				<defence fire="550" water="500" wind="550" earth="550" holy="550" dark="550" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -187,11 +187,11 @@
 				<walk ground="100" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.368807127" magical="8305.0410766139" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.368807127" magical="8305.0410766139" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3680.1242236025" magical="2133.4167247834" />
 			<attribute>
 				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
-				<attack type="FIRE" value="430" />
+				<attack type="FIRE" value="300" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -216,11 +216,11 @@
 				<walk ground="92" />
 				<run ground="200" />
 			</speed>
-			<attack physical="47220.557386874" magical="8304.9267439379" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.557386874" magical="8304.9267439379" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="3680.1242236025" magical="2133.4167247834" />
 			<attribute>
 				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
-				<attack type="FIRE" value="430" />
+				<attack type="FIRE" value="300" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -247,11 +247,11 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
-				<attack type="WATER" value="430" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="350" />
+				<defence fire="350" water="400" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -325,11 +325,11 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
-				<attack type="WATER" value="430" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="350" />
+				<defence fire="350" water="400" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -363,6 +363,7 @@
 	<npc id="26107" level="98" type="RaidBoss" name="Veridan" title="Wise">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<acquire exp="239026788" sp="56213" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="10.5" mp="22800.1998001998" mpRegen="3.6" />
@@ -370,11 +371,11 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
-				<attack type="WATER" value="430" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="350" />
+				<defence fire="350" water="400" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -457,6 +458,7 @@
 	<npc id="26108" level="98" type="RaidBoss" name="Veridan" title="Armed">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<acquire exp="239026788" sp="56213" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="10.5" mp="22800.1998001998" mpRegen="3.6" />
@@ -464,11 +466,11 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.60823134085" />
 			<attribute>
-				<attack type="WATER" value="430" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="350" />
+				<defence fire="350" water="400" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -534,6 +536,7 @@
 	<npc id="26109" level="98" type="RaidBoss" name="Veridan" title="Wealthy">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<acquire exp="239026788" sp="56213" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="10.5" mp="22800.1998001998" mpRegen="3.6" />
@@ -541,11 +544,11 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.60823134085" />
 			<attribute>
-				<attack type="WATER" value="430" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="350" />
+				<defence fire="350" water="400" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -579,6 +582,7 @@
 	<npc id="26110" level="98" type="RaidBoss" name="Veridan" title="Wise">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<acquire exp="239026788" sp="56213" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="10.5" mp="22800.1998001998" mpRegen="3.6" />
@@ -586,11 +590,11 @@
 				<walk ground="56" />
 				<run ground="180" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.60823134085" />
 			<attribute>
-				<attack type="WATER" value="430" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="350" />
+				<defence fire="350" water="400" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -680,11 +684,11 @@
 				<walk ground="26" />
 				<run ground="270" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4329.41176470588" magical="1810.09411420944" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4329.41176470588" magical="1810.09411420944" evasion="-18" />
 			<attribute>
-				<attack type="FIRE" value="430" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="350" />
+				<defence fire="400" water="350" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -971,11 +975,11 @@
 				<walk ground="26" />
 				<run ground="270" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4329.41176470588" magical="1810.09411420944" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4329.41176470588" magical="1810.09411420944" evasion="-18" />
 			<attribute>
-				<attack type="FIRE" value="430" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="350" />
+				<defence fire="400" water="350" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -1262,11 +1266,11 @@
 				<walk ground="26" />
 				<run ground="270" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4329.41176470588" magical="1810.09411420944" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4329.41176470588" magical="1810.09411420944" evasion="-18" />
 			<attribute>
-				<attack type="FIRE" value="430" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="350" />
+				<defence fire="400" water="350" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -1553,11 +1557,11 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
-				<attack type="DARK" value="430" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="350" />
+				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -1655,11 +1659,11 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
-				<attack type="DARK" value="430" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="350" />
+				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -1723,11 +1727,11 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.4410204808" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<attack physical="45027.4410204808" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
-				<attack type="DARK" value="430" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="350" />
+				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -1841,10 +1845,10 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.6100736137" magical="6633.91546902241" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.6100736137" magical="6633.91546902241" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.50226787385" />
 			<attribute>
-				<attack type="DARK" value="430" />
+				<attack type="DARK" value="300" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 		</stats>
@@ -1956,10 +1960,10 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.6100736137" magical="6633.91546902241" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.6100736137" magical="6633.91546902241" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.50226787385" />
 			<attribute>
-				<attack type="DARK" value="430" />
+				<attack type="DARK" value="300" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 		</stats>
@@ -2241,10 +2245,10 @@
 				<walk ground="45" />
 				<run ground="225" />
 			</speed>
-			<attack physical="45027.6100736137" magical="6633.91546902241" critical="4" attackSpeed="253" range="40" />
+			<attack physical="45027.6100736137" magical="6633.91546902241" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3608.02139037433" magical="2081.50226787385" />
 			<attribute>
-				<attack type="DARK" value="430" />
+				<attack type="DARK" value="300" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 		</stats>
@@ -2525,7 +2529,7 @@
 				<walk ground="60" />
 				<run ground="270" />
 			</speed>
-			<attack physical="47220.5573868744" magical="6936.97244026951" critical="4" attackSpeed="253" range="40" />
+			<attack physical="47220.5573868744" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="3680.31914893617" magical="2133.62825644267" />
 		</stats>
 		<collision>
@@ -2640,7 +2644,7 @@
 			<defence physical="70078.7564766839" magical="40627.5072078181" />
 			<attribute>
 				<attack type="DARK" value="450" />
-				<defence fire="450" water="450" wind="450" earth="450" holy="400" dark="450" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2657,7 +2661,7 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="16517" level="1" /> <!-- Kelbim -->
 		</skillList>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai clanHelpRange="300" aggroRange="300">
 			<clanList>
 				<clan>KELBIM</clan>
 			</clanList>
@@ -2764,7 +2768,7 @@
 			<attack physical="1258939.84029621" magical="406002.900894355" critical="4" attackSpeed="253" range="40" />
 			<defence physical="42047.1502590674" magical="24376.6138271858" />
 			<attribute>
-				<defence fire="450" water="450" wind="450" earth="450" holy="450" dark="450" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2786,8 +2790,8 @@
 			<attack physical="1888409.23701789" magical="532717.958725865" critical="4" attackSpeed="253" range="40" />
 			<defence physical="42047.3323063997" magical="24376.4008012713" />
 			<attribute>
-				<attack type="DARK" value="450" />
-				<defence fire="450" water="450" wind="450" earth="450" holy="400" dark="450" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -2804,7 +2808,7 @@
 			<skill id="23696" level="1" /> <!-- Stun Crash -->
 			<skill id="23697" level="1" /> <!-- Chain Snake -->
 		</skillList>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai clanHelpRange="300" aggroRange="300">
 			<clanList>
 				<clan>KELBIM</clan>
 			</clanList>
@@ -2821,8 +2825,8 @@
 			<attack physical="1888409.23701789" magical="532717.958725865" critical="4" attackSpeed="253" range="40" />
 			<defence physical="42047.1502590674" magical="24376.4677517453" />
 			<attribute>
-				<attack type="DARK" value="450" />
-				<defence fire="450" water="450" wind="450" earth="450" holy="400" dark="450" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -2839,7 +2843,7 @@
 			<skill id="23696" level="1" /> <!-- Stun Crash -->
 			<skill id="23697" level="1" /> <!-- Chain Snake -->
 		</skillList>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai clanHelpRange="300" aggroRange="300">
 			<clanList>
 				<clan>KELBIM</clan>
 			</clanList>
@@ -2857,8 +2861,8 @@
 			<attack physical="1888409.30584174" magical="532717.962116305" critical="4" attackSpeed="253" range="40" />
 			<defence physical="42047.1502590674" magical="24376.4008012713" />
 			<attribute>
-				<attack type="DARK" value="450" />
-				<defence fire="450" water="450" wind="450" earth="450" holy="400" dark="450" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2891,7 +2895,7 @@
 			<defence physical="37521.875" magical="21752.9565456546" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2920,8 +2924,8 @@
 			<attack physical="1123445.60785767" magical="534041.301870353" critical="4" attackSpeed="253" range="40" />
 			<defence physical="18760.9375" magical="10876.6501650165" />
 			<attribute>
-				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<attack type="FIRE" value="400" />
+				<defence fire="500" water="450" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="1" />
@@ -2959,8 +2963,8 @@
 			<attack physical="297711.153397051" magical="39780.0559330247" critical="4" attackSpeed="253" range="40" />
 			<defence physical="4972.1052631579" magical="2882.38077711762" />
 			<attribute>
-				<attack type="WIND" value="350" />
-				<defence fire="350" water="350" wind="350" earth="300" holy="350" dark="350" />
+				<attack type="WIND" value="450" />
+				<defence fire="550" water="550" wind="550" earth="500" holy="550" dark="550" />
 			</attribute>
 		</stats>
 		<skillList>
@@ -3095,7 +3099,7 @@
 			<vitals hp="512263.005780347" hpRegen="11.5" mp="25074.5874587459" mpRegen="3.9" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -3144,8 +3148,8 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="571227.635447291" hpRegen="11.5" mp="50148.3516483517" mpRegen="3.9" />
 			<attribute>
-				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<attack type="DARK" value="450" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3183,7 +3187,7 @@
 			<defence physical="14016.0621761658" magical="8125.55320327341" />
 			<attribute>
 				<attack type="DARK" value="450" />
-				<defence fire="450" water="450" wind="450" earth="450" holy="400" dark="450" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 		</stats>
 		<skillList>

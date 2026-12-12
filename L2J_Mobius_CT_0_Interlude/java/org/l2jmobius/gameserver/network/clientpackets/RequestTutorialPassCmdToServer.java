@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerBypass;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
+/**
+ * Handles the client request to bypass the tutorial sequence.<br>
+ * This packet is sent when a player chooses to skip the initial game instructions.
+ */
 public class RequestTutorialPassCmdToServer extends ClientPacket
 {
 	private String _bypass = null;

@@ -405,6 +405,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="938" name="Deck" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. -->
@@ -414,6 +415,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="939" name="Gara's Quest Item #11" type="EtcItem">
 		<set name="icon" val="icon.item_normal52" />
@@ -425,6 +427,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="940" name="Gara's Quest Item #12" type="EtcItem">
 		<set name="icon" val="icon.item_normal52" />
@@ -436,6 +439,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="941" name="Gara's Mark of Bravery" type="EtcItem">
 		<set name="icon" val="icon.item_normal52" />
@@ -447,6 +451,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="942" name="Gara's Mark of Justice" type="EtcItem">
 		<set name="icon" val="icon.item_normal52" />
@@ -458,6 +463,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="943" name="Gara's Mark of Despair" type="EtcItem">
 		<set name="icon" val="icon.item_normal52" />
@@ -469,6 +475,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="944" name="Death Knight's Skull" type="EtcItem">
 		<set name="icon" val="icon.armor_head15" />
@@ -480,6 +487,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="945" name="Skeleton Buckler" type="Armor">
 		<!-- Small wooden shield that perpetrators of mages use. -->
@@ -661,6 +669,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="964" name="Alberius' Letter" type="EtcItem">
 		<!-- Letter from Alberius. Take this to Master Cobendell. -->
@@ -673,6 +682,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="965" name="Evergreen Amulet" type="EtcItem">
 		<!-- Necklace set with a green Elemental stone. You must possess this to slay the dryad and obtain the dryad's tears. -->
@@ -685,6 +695,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="966" name="Dryad's Tears" type="EtcItem">
 		<!-- Jewel that contains the essence of a dryad's soul. Gather 10 of these and take them to Master Cobendell. -->
@@ -697,6 +708,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="967" name="Cobendell's Medicine" type="EtcItem">
 		<!-- Cobendell's medicine -->
@@ -709,6 +721,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="968" name="Karrod's Letter" type="EtcItem">
 		<!-- Letter written by Blacksmith Karrod. Take this to the Abyssal Celebrant Cecktinon in the Shillien Temple. -->
@@ -721,6 +734,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="969" name="Cecktinon's First Voucher" type="EtcItem">
 		<!-- Introduction letter from the Abyssal Celebrant Cecktinon. Take this and seek Magister Harne in the village. -->
@@ -733,6 +747,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="970" name="Cecktinon's First Voucher" type="EtcItem">
 		<!-- Introduction letter from the Abyssal Celebrant Cecktinon. Go to the School of Dark Arts, hunt skeletons, and gather 10 bone fragments. -->
@@ -745,6 +760,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="971" name="Soul Catcher" type="EtcItem">
 		<!-- Item used during the exorcism ritual to call upon a spirit of the dead. Take this to the Abyssal Celebrant Cecktinon. -->
@@ -757,6 +773,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="972" name="Preserving Oil" type="EtcItem">
 		<!-- Oil that prevents the rotting of corpses. Take this and go hunt zombies in the Marshlands. -->
@@ -769,6 +786,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="973" name="Zombie Head" type="EtcItem">
 		<!-- The head of tree Elf zombies that have been cut after they are defeated. Take this to the abyssal celebrant Cecktinon. -->
@@ -781,6 +799,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="974" name="Steelbender Head" type="EtcItem">
 		<!-- Please, I beg of you! Don't take me to that nasty-tempered blacksmith! -->
@@ -793,6 +812,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="975" name="Blood Saber" type="Weapon">
 		<!-- An Oriharukon sword crafted in the Abella style of the east. -->
@@ -829,6 +849,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="977" name="1st Badge of Sentinel" type="EtcItem">
 		<!-- A badge that certifies that its bearer is an Elven Sentinel. Destroy Bhato Bloodspear and report to Sentinel Kendell. -->
@@ -841,6 +862,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="978" name="Skullcrusher Amulet" type="EtcItem">
 		<!-- The amulet that represents the Skullcrusher Orc tribe. Take this to Sentinel Kendell. -->
@@ -853,6 +875,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="979" name="Bloodspear Amulet" type="EtcItem">
 		<!-- The amulet that represents the Bloodspear Orc tribe. Take this to Sentinel Kendell. -->
@@ -865,6 +888,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="981" name="Red Sunset Sword" type="Weapon">
 		<!-- Sword used by warriors belonging to the Red Sunset clan. -->
@@ -901,6 +925,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="983" name="Kendell's Letter" type="EtcItem">
 		<!-- Kendell's letter -->
@@ -913,6 +938,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="984" name="1st Onyx Talisman" type="EtcItem">
 		<!-- A necklace crafted of onyx. Take it to Abyssal Celebrant Kartia. -->
@@ -925,6 +951,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="985" name="1st Onyx Talisman" type="EtcItem">
 		<!-- A necklace crafted of onyx. Recover the scrolls from the Tumran Orcs and bring them to Abyssal Celebrant Kartia. -->
@@ -937,6 +964,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="986" name="Ancient Scroll" type="EtcItem">
 		<!-- An ancient scroll called the Kaysha's Revelations. Take it along with Clay Tablet to Abyssal Celebrant Kartia. -->
@@ -949,6 +977,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="987" name="Ancient Clay Tablet" type="EtcItem">
 		<!-- An ancient clay tablet engraved with text. Take it along with Ancient Scroll to Abyssal Celebrant Kartia. -->
@@ -961,6 +990,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="988" name="Kartia's Translation" type="EtcItem">
 		<!-- Kartia's translation of Kaysha's Revelations. Take it to Great Hierarch Thifiell. -->
@@ -973,6 +1003,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="989" name="Eldritch Dagger" type="Weapon">
 		<!-- Steel dagger engraved with the runes of Shillien and Gran Kain. -->

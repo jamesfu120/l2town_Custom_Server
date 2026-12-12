@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.logging.Level;
 
 import org.l2jmobius.gameserver.config.FeatureConfig;
+import org.l2jmobius.gameserver.data.xml.SkillTreeData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.FestivalGuide;
@@ -35,11 +36,16 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
 import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSignsFestival;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Handles the bypass logic for festival-related NPC interactions.<br>
+ * This class manages specific actions and messages triggered by {@code FestivalGuide} NPCs during events.
+ */
 public class Festival implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -48,6 +54,14 @@ public class Festival implements IBypassHandler
 		"festivaldesc"
 	};
 	
+	/**
+	 * Processes commands sent to a {@code FestivalGuide} NPC.<br>
+	 * Validates the command and performs actions like registration or score updates.
+	 * @param command The raw command string sent by the player.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was handled successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -110,11 +124,21 @@ public class Festival implements IBypassHandler
 						return true;
 					}
 					
-					// Check if all the party members are in the required level range.
-					if (party.getLevel() > SevenSignsFestival.getMaxLevelForFestival(npc.getFestivalType()))
+					// Every party member has to belong to the cabal of this Oracle and fit the grade, de-leveled characters are caught by their class skills.
+					final int maxLevel = SevenSignsFestival.getMaxLevelForFestival(npc.getFestivalType());
+					for (Player member : party.getMembers())
 					{
-						npc.showChatWindow(player, 2, "d", false);
-						return true;
+						if (SevenSigns.getInstance().getPlayerCabal(member.getObjectId()) != npc.getFestivalOracle())
+						{
+							player.sendMessage(member.getName() + " does not belong to the cabal of this Oracle.");
+							return true;
+						}
+						
+						if ((member.getLevel() > maxLevel) || (getMaxClassSkillMagicLevel(member) > maxLevel))
+						{
+							npc.showChatWindow(player, 2, "d", false);
+							return true;
+						}
 					}
 					
 					// Check to see if the player has already signed up
@@ -363,6 +387,32 @@ public class Festival implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Finds the highest magic level among the class skills of a player.<br>
+	 * Item skills are ignored, a value above the player level shows a de-leveled character.
+	 * @param player The {@code Player} to inspect.
+	 * @return The highest magic level of the class skills, or {@code 0} if there are none.
+	 */
+	private int getMaxClassSkillMagicLevel(Player player)
+	{
+		int maxMagicLevel = 0;
+		for (Skill skill : player.getAllSkills())
+		{
+			if ((skill.getMagicLevel() > maxMagicLevel) && (SkillTreeData.getInstance().getClassSkill(skill.getId(), skill.getLevel(), player.getPlayerClass()) != null))
+			{
+				maxMagicLevel = skill.getMagicLevel();
+			}
+		}
+		
+		return maxMagicLevel;
+	}
+	
+	/**
+	 * Converts a millisecond timestamp into a formatted date string.<br>
+	 * This method parses the input and returns a string in {@code YYYY/MM/DD} format.
+	 * @param milliFromEpoch The timestamp in milliseconds as a {@code String}.
+	 * @return A formatted date string.
+	 */
 	private String calculateDate(String milliFromEpoch)
 	{
 		final long numMillis = Long.parseLong(milliFromEpoch);
@@ -371,6 +421,11 @@ public class Festival implements IBypassHandler
 		return calCalc.get(Calendar.YEAR) + "/" + calCalc.get(Calendar.MONTH) + "/" + calCalc.get(Calendar.DAY_OF_MONTH);
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * These commands are used to trigger festival-related actions.
+	 * @return an array of {@code String} containing all available commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

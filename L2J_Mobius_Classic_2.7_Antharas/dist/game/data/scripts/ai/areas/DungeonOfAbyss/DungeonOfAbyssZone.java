@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Defines the specific logic and behavior for the {@code DungeonOfAbyss} zone.<br>
+ * This class handles area-specific scripts and environmental rules for this dungeon.
  * @author Mobius
  */
 public class DungeonOfAbyssZone extends Script
@@ -50,13 +52,24 @@ public class DungeonOfAbyssZone extends Script
 	private static final Location EXIT_LOCATION_3 = new Location(-109554, -180408, -6753); // Move to Iris
 	private static final Location EXIT_LOCATION_4 = new Location(-109595, -177560, -6753); // Move to Rosammy
 	
+	/**
+	 * Initializes the {@code DungeonOfAbyssZone} script.<br>
+	 * Registers all relevant zone IDs to the enter zone system.
+	 */
 	private DungeonOfAbyssZone()
 	{
 		addEnterZoneId(ABYSS_WEST_ZONE_1.getId(), ABYSS_WEST_ZONE_2.getId(), ABYSS_EAST_ZONE_3.getId(), ABYSS_EAST_ZONE_4.getId(), ABYSS_WEST_ZONE_BOSS_1.getId(), ABYSS_WEST_ZONE_BOSS_2.getId(), ABYSS_EAST_ZONE_BOSS_3.getId(), ABYSS_EAST_ZONE_BOSS_4.getId());
 	}
 	
+	/**
+	 * Handles specific events triggered within the dungeon zones.<br>
+	 * This method checks for exit events and teleports players to the correct locations.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.startsWith("EXIT_PLAYER") && (player != null))
 		{
@@ -93,28 +106,40 @@ public class DungeonOfAbyssZone extends Script
 				player.teleToLocation(EXIT_LOCATION_4);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player}.<br>
+	 * It cancels existing quest timers and starts a new timer based on the zone name.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isPlayer())
 		{
 			final Player player = creature.asPlayer();
-			cancelQuestTimer("EXIT_PLAYER" + ABYSS_WEST_ZONE_1.getName() + player.getObjectId(), null, player);
-			cancelQuestTimer("EXIT_PLAYER" + ABYSS_WEST_ZONE_2.getName() + player.getObjectId(), null, player);
-			cancelQuestTimer("EXIT_PLAYER" + ABYSS_EAST_ZONE_3.getName() + player.getObjectId(), null, player);
-			cancelQuestTimer("EXIT_PLAYER" + ABYSS_EAST_ZONE_4.getName() + player.getObjectId(), null, player);
-			cancelQuestTimer("EXIT_PLAYER" + ABYSS_WEST_ZONE_BOSS_1.getName() + player.getObjectId(), null, player);
-			cancelQuestTimer("EXIT_PLAYER" + ABYSS_WEST_ZONE_BOSS_2.getName() + player.getObjectId(), null, player);
-			cancelQuestTimer("EXIT_PLAYER" + ABYSS_EAST_ZONE_BOSS_3.getName() + player.getObjectId(), null, player);
-			cancelQuestTimer("EXIT_PLAYER" + ABYSS_EAST_ZONE_BOSS_4.getName() + player.getObjectId(), null, player);
-			startQuestTimer("EXIT_PLAYER" + zone.getName() + player.getObjectId(), zone.getName().contains("boss") ? EXIT_TIME_BOSS_ROOM : EXIT_TIME, null, player);
+			final int objectId = player.getObjectId();
+			cancelScriptTimer("EXIT_PLAYER" + ABYSS_WEST_ZONE_1.getName() + objectId, player);
+			cancelScriptTimer("EXIT_PLAYER" + ABYSS_WEST_ZONE_2.getName() + objectId, player);
+			cancelScriptTimer("EXIT_PLAYER" + ABYSS_EAST_ZONE_3.getName() + objectId, player);
+			cancelScriptTimer("EXIT_PLAYER" + ABYSS_EAST_ZONE_4.getName() + objectId, player);
+			cancelScriptTimer("EXIT_PLAYER" + ABYSS_WEST_ZONE_BOSS_1.getName() + objectId, player);
+			cancelScriptTimer("EXIT_PLAYER" + ABYSS_WEST_ZONE_BOSS_2.getName() + objectId, player);
+			cancelScriptTimer("EXIT_PLAYER" + ABYSS_EAST_ZONE_BOSS_3.getName() + objectId, player);
+			cancelScriptTimer("EXIT_PLAYER" + ABYSS_EAST_ZONE_BOSS_4.getName() + objectId, player);
+			final String zoneName = zone.getName();
+			startScriptTimer("EXIT_PLAYER" + zoneName + objectId, zoneName.contains("boss") ? EXIT_TIME_BOSS_ROOM : EXIT_TIME, player);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code DungeonOfAbyssZone} class.<br>
+	 * It initializes a new instance of the zone script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DungeonOfAbyssZone();

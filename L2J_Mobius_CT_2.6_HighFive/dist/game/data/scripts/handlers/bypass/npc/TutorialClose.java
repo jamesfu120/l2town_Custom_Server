@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.TutorialCloseHtml;
 
 /**
+ * Handles the bypass action for closing a tutorial window.<br>
+ * It processes requests to close specific HTML content and sends the {@code TutorialCloseHtml} packet.
  * @author UnAfraid
  */
 public class TutorialClose implements IBypassHandler
@@ -31,6 +33,15 @@ public class TutorialClose implements IBypassHandler
 		"tutorial_close",
 	};
 	
+	/**
+	 * This method handles the execution of a specific command.<br>
+	 * It closes the tutorial HTML for the player.<br>
+	 * It returns {@code false} to indicate the command was handled.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} that was targeted by the command.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -38,6 +49,11 @@ public class TutorialClose implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of commands for this handler.<br>
+	 * This method returns all valid command strings.
+	 * @return a {@code String[]} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

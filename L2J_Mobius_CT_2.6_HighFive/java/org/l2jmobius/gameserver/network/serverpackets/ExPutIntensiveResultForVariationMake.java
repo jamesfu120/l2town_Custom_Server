@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet handles the result of an intensive variation make operation.<br>
+ * It informs the client about the outcome of a specific crafting or transformation process.
+ */
 public class ExPutIntensiveResultForVariationMake extends ServerPacket
 {
 	private final int _refinerItemObjId;
@@ -32,6 +36,14 @@ public class ExPutIntensiveResultForVariationMake extends ServerPacket
 	private final int _gemstoneCount;
 	private final int _unk2;
 	
+	/**
+	 * This constructor creates a new {@code ExPutIntensiveResultForVariationMake} packet.<br>
+	 * It initializes the result data for an intensive variation craft.
+	 * @param refinerItemObjId The unique ID of the item being refined.
+	 * @param lifeStoneId The unique ID of the life stone used.
+	 * @param gemstoneItemId The unique ID of the gemstone used.
+	 * @param gemstoneCount The number of gemstones consumed.
+	 */
 	public ExPutIntensiveResultForVariationMake(int refinerItemObjId, int lifeStoneId, int gemstoneItemId, int gemstoneCount)
 	{
 		_refinerItemObjId = refinerItemObjId;

@@ -21,23 +21,21 @@
 package org.l2jmobius.gameserver.config;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.logging.Logger;
 
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the relic system related configurations.
+ * This class loads all configuration settings related to the relic system.<br>
+ * It provides access to data used by {@code RelicSystem} components.
  * @author Mobius
  */
 public class RelicSystemConfig
 {
-	private static final Logger LOGGER = Logger.getLogger(RelicSystemConfig.class.getName());
-	
 	// File
 	private static final String RELIC_SYSTEM_CONFIG_FILE = "./config/RelicSystem.ini";
 	
@@ -121,6 +119,11 @@ public class RelicSystemConfig
 	public static Set<Integer> B_GRADE_RELIC_TICKETS = new HashSet<>();
 	public static Set<Integer> A_GRADE_RELIC_TICKETS = new HashSet<>();
 	
+	/**
+	 * Loads the relic system configurations from the configuration file.<br>
+	 * This method populates all static variables with values defined in {@code RELIC_SYSTEM_CONFIG_FILE}.<br>
+	 * It also parses item holders and clears existing lists before adding new data.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(RELIC_SYSTEM_CONFIG_FILE);
@@ -149,11 +152,11 @@ public class RelicSystemConfig
 		RELIC_ENHANCEMENT_CHANCE_2_INGREDIENTS = config.getInt("RelicEnhancementChance2Ingredients", 35);
 		RELIC_ENHANCEMENT_CHANCE_3_INGREDIENTS = config.getInt("RelicEnhancementChance3Ingredients", 60);
 		RELIC_ENHANCEMENT_CHANCE_4_INGREDIENTS = config.getInt("RelicEnhancementChance4Ingredients", 100);
-		RELIC_ENHANCEMENT_FEE_NO_GRADE = parseItemsList(config.getString("RelicEnhancementFeeNoGrade", "57,100000"));
-		RELIC_ENHANCEMENT_FEE_D_GRADE = parseItemsList(config.getString("RelicEnhancementFeeDGrade", "57,1000000"));
-		RELIC_ENHANCEMENT_FEE_C_GRADE = parseItemsList(config.getString("RelicEnhancementFeeCGrade", "57,30000000"));
-		RELIC_ENHANCEMENT_FEE_B_GRADE = parseItemsList(config.getString("RelicEnhancementFeeBGrade", "57,300000000"));
-		RELIC_ENHANCEMENT_FEE_A_GRADE = parseItemsList(config.getString("RelicEnhancementFeeAGrade", "57,1000000000"));
+		RELIC_ENHANCEMENT_FEE_NO_GRADE = ItemHolderParser.parseItemHolders(config, "RelicEnhancementFeeNoGrade", "57,100000");
+		RELIC_ENHANCEMENT_FEE_D_GRADE = ItemHolderParser.parseItemHolders(config, "RelicEnhancementFeeDGrade", "57,1000000");
+		RELIC_ENHANCEMENT_FEE_C_GRADE = ItemHolderParser.parseItemHolders(config, "RelicEnhancementFeeCGrade", "57,30000000");
+		RELIC_ENHANCEMENT_FEE_B_GRADE = ItemHolderParser.parseItemHolders(config, "RelicEnhancementFeeBGrade", "57,300000000");
+		RELIC_ENHANCEMENT_FEE_A_GRADE = ItemHolderParser.parseItemHolders(config, "RelicEnhancementFeeAGrade", "57,1000000000");
 		RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_NO_GRADE = config.getInt("RelicCompoundNoGradeIngredientsChanceNoGrade", 55);
 		RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_D_GRADE = config.getInt("RelicCompoundNoGradeIngredientsChanceDGrade", 42);
 		RELIC_COMPOUND_NO_GRADE_INGREDIENTS_CHANCE_SHINING_D_GRADE = config.getInt("RelicCompoundNoGradeIngredientsChanceShiningDGrade", 3);
@@ -169,18 +172,18 @@ public class RelicSystemConfig
 		RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_SHINING_B_GRADE = config.getInt("RelicCompoundBGradeIngredientsChanceShiningBGrade", 30);
 		RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_A_GRADE = config.getInt("RelicCompoundBGradeIngredientsChanceAGrade", 11);
 		RELIC_COMPOUND_B_GRADE_INGREDIENTS_CHANCE_SHINING_A_GRADE = config.getInt("RelicCompoundBGradeIngredientsChanceShiningAGrade", 3);
-		RELIC_COMPOUND_FEE_NO_GRADE = parseItemsList(config.getString("RelicCompoundFeeNoGrade", "57,30000"));
-		RELIC_COMPOUND_FEE_D_GRADE = parseItemsList(config.getString("RelicCompoundFeeDGrade", "57,300000"));
-		RELIC_COMPOUND_FEE_C_GRADE = parseItemsList(config.getString("RelicCompoundFeeCGrade", "57,1000000"));
-		RELIC_COMPOUND_FEE_B_GRADE = parseItemsList(config.getString("RelicCompoundFeeBGrade", "57,100000000"));
-		RELIC_COMPOUND_FAILURE_ITEM_C_GRADE = parseItemsList(config.getString("RelicCompoundFailureItemCGrade", "83011,1"));
-		RELIC_COMPOUND_FAILURE_ITEM_B_GRADE = parseItemsList(config.getString("RelicCompoundFailureItemBGrade", "83012,1"));
+		RELIC_COMPOUND_FEE_NO_GRADE = ItemHolderParser.parseItemHolders(config, "RelicCompoundFeeNoGrade", "57,30000");
+		RELIC_COMPOUND_FEE_D_GRADE = ItemHolderParser.parseItemHolders(config, "RelicCompoundFeeDGrade", "57,300000");
+		RELIC_COMPOUND_FEE_C_GRADE = ItemHolderParser.parseItemHolders(config, "RelicCompoundFeeCGrade", "57,1000000");
+		RELIC_COMPOUND_FEE_B_GRADE = ItemHolderParser.parseItemHolders(config, "RelicCompoundFeeBGrade", "57,100000000");
+		RELIC_COMPOUND_FAILURE_ITEM_C_GRADE = ItemHolderParser.parseItemHolders(config, "RelicCompoundFailureItemCGrade", "83011,1");
+		RELIC_COMPOUND_FAILURE_ITEM_B_GRADE = ItemHolderParser.parseItemHolders(config, "RelicCompoundFailureItemBGrade", "83012,1");
 		RELIC_UNCONFIRMED_LIST_LIMIT = config.getInt("RelicUnconfirmedListLimit", 100);
 		RELIC_UNCONFIRMED_TIME_LIMIT = config.getInt("RelicUnconfirmedTimeLimit", 7);
 		RELIC_REPLACE_ATTEMPTS_B_GRADE = config.getInt("RelicReplaceAttemptsBGrade", 5);
 		RELIC_REPLACE_ATTEMPTS_A_GRADE = config.getInt("RelicReplaceAttemptsAGrade", 5);
-		RELIC_REPLACE_ATTEMPTS_FEES_B_GRADE = parseItemsList(config.getString("RelicReplaceAttemptsFeesBGrade", "48472,3000;48472,15000;48472,27000;48472,39000;48472,51000"));
-		RELIC_REPLACE_ATTEMPTS_FEES_A_GRADE = parseItemsList(config.getString("RelicReplaceAttemptsFeesAGrade", "48472,30000;48472,150000;48472,270000;48472,390000;48472,510000"));
+		RELIC_REPLACE_ATTEMPTS_FEES_B_GRADE = ItemHolderParser.parseItemHolders(config, "RelicReplaceAttemptsFeesBGrade", "48472,3000;48472,15000;48472,27000;48472,39000;48472,51000");
+		RELIC_REPLACE_ATTEMPTS_FEES_A_GRADE = ItemHolderParser.parseItemHolders(config, "RelicReplaceAttemptsFeesAGrade", "48472,30000;48472,150000;48472,270000;48472,390000;48472,510000");
 		RELIC_REPLACE_ATTEMPTS_CHANCE_COMMON_B_GRADE = config.getInt("RelicReplaceAttemptsChanceCommonBGrade", 60);
 		RELIC_REPLACE_ATTEMPTS_CHANCE_SHINING_B_GRADE = config.getInt("RelicReplaceAttemptsChanceShiningBGrade", 40);
 		RELIC_REPLACE_ATTEMPTS_CHANCE_COMMON_A_GRADE = config.getInt("RelicReplaceAttemptsChanceCommonAGrade", 10);
@@ -346,66 +349,5 @@ public class RelicSystemConfig
 				A_GRADE_RELIC_TICKETS.add(Integer.parseInt(s.trim()));
 			}
 		}
-	}
-	
-	/**
-	 * Parse a config value from its string representation to a two-dimensional int array.<br>
-	 * The format of the value to be parsed should be as follows: "item1Id,item1Amount;item2Id,item2Amount;...itemNId,itemNAmount".
-	 * @param line the value of the parameter to parse
-	 * @return the parsed list or {@code null} if nothing was parsed
-	 */
-	private static List<ItemHolder> parseItemsList(String line)
-	{
-		if (line.isEmpty())
-		{
-			return Collections.emptyList();
-		}
-		
-		final String[] propertySplit = line.split(";");
-		if (line.equalsIgnoreCase("none") || (propertySplit.length == 0))
-		{
-			return Collections.emptyList();
-		}
-		
-		String[] valueSplit;
-		final List<ItemHolder> result = new ArrayList<>(propertySplit.length);
-		for (String value : propertySplit)
-		{
-			valueSplit = value.split(",");
-			if (valueSplit.length != 2)
-			{
-				LOGGER.warning("parseItemsList[RelicSystemConfig.load()]: invalid entry -> " + valueSplit[0] + ", should be itemId,itemNumber. Skipping to the next entry in the list.");
-				continue;
-			}
-			
-			int itemId = -1;
-			try
-			{
-				itemId = Integer.parseInt(valueSplit[0]);
-			}
-			catch (NumberFormatException e)
-			{
-				LOGGER.warning("parseItemsList[RelicSystemConfig.load()]: invalid itemId -> " + valueSplit[0] + ", value must be an integer. Skipping to the next entry in the list.");
-				continue;
-			}
-			
-			int count = -1;
-			try
-			{
-				count = Integer.parseInt(valueSplit[1]);
-			}
-			catch (NumberFormatException e)
-			{
-				LOGGER.warning("parseItemsList[RelicSystemConfig.load()]: invalid item number -> " + valueSplit[1] + ", value must be an integer. Skipping to the next entry in the list.");
-				continue;
-			}
-			
-			if ((itemId > 0) && (count > 0))
-			{
-				result.add(new ItemHolder(itemId, count));
-			}
-		}
-		
-		return result;
 	}
 }

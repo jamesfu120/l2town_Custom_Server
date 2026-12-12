@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a weight penalty to a character.<br>
+ * This effect modifies the {@code Stat} values associated with carrying capacity.<br>
+ * It is used by various skills to restrict movement or inventory limits.
  * @author Sdw
  */
 public class WeightPenalty extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code WeightPenalty} effect.<br>
+	 * This constructor initializes the penalty using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public WeightPenalty(StatSet params)
 	{
 		super(params, Stat.WEIGHT_PENALTY);

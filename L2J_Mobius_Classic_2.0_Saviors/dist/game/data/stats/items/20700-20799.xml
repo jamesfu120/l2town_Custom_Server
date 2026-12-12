@@ -9,6 +9,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="20792" name="Flavorful Cheese Hat" type="Armor">
 		<!-- A hat shaped like a mouth-watering piece of cheese. On closer examination, you can see an orange mouse on top of it. -->

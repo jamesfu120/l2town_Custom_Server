@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Fury Kiku AI
+ * This class defines the artificial intelligence behavior for the {@code FuryKiku} NPC.<br>
+ * It handles the specific actions and logic for this entity within the Garden of Spirits area.
  * @author Gigi
  * @date 2018-07-23 - [15:47:15]
  */
@@ -41,14 +42,26 @@ public class FuryKiku extends Script
 		23553, // Fury Sylph Barrena (night)
 	};
 	
+	/**
+	 * Initializes the {@code FuryKiku} script.<br>
+	 * This constructor registers the required monster IDs.<br>
+	 * It sets up the spawn and kill logic for this entity.
+	 */
 	public FuryKiku()
 	{
 		addKillId(MONSTERS);
 		addSpawnId(FURYKIKU);
 	}
 	
+	/**
+	 * Handles specific events for the {@code FuryKiku} script.<br>
+	 * It manages spawning logic and aggression behavior based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -78,25 +91,41 @@ public class FuryKiku extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles logic triggered by the death of a monster.<br>
+	 * There is a chance to start a quest timer for the killer.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the {@code Npc} was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		if (getRandom(10) < 5)
 		{
-			startQuestTimer("SPAWN", 2000, npc, killer);
+			startScriptTimer("SPAWN", 2000, npc, killer);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It initializes the quest timer for the entity.
+	 * @param npc The {@code Npc} instance that was just created.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("ATTACK", 1000, npc, null);
+		startScriptTimer("ATTACK", 1000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code FuryKiku} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FuryKiku();

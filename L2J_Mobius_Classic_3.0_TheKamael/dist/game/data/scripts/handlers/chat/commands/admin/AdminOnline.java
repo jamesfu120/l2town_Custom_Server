@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles the admin command to list all currently online players.<br>
+ * It retrieves a list of {@code Player} objects from the {@code World}.<br>
+ * The results are formatted and sent back to the administrator.
  * @author Mobius
  */
 public class AdminOnline implements IAdminCommandHandler
@@ -39,6 +42,14 @@ public class AdminOnline implements IAdminCommandHandler
 		"admin_online"
 	};
 	
+	/**
+	 * Processes the admin command to display a report of all online players.<br>
+	 * It calculates statistics like unique IPs and combat status.<br>
+	 * The results are sent as system messages to the {@code activeChar}.
+	 * @param command The name of the command being executed.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -62,7 +73,7 @@ public class AdminOnline implements IAdminCommandHandler
 				
 				total++;
 				
-				if (player.isInOfflineMode())
+				if (player.getOfflineMode().isEnabled())
 				{
 					offline++;
 				}
@@ -106,6 +117,11 @@ public class AdminOnline implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -657,7 +657,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="443265" hpRegen="12.8" mp="2943" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3905" />
+			<defence physical="6109" magical="3905" evasion="28" />
 			<speed>
 				<walk ground="80" />
 				<run ground="120" />
@@ -692,10 +692,14 @@
 			<drop>
 				<group chance="0.17">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="4150" max="9680" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.035">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="4.0217">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -719,7 +723,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="443265" hpRegen="12.8" mp="2943" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3905" />
+			<defence physical="6109" magical="3905" evasion="28" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -754,10 +758,14 @@
 			<drop>
 				<group chance="0.17">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="4150" max="9680" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.035">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="4.0217">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -781,7 +789,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2012329" hpRegen="12.8" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="120" />
@@ -822,7 +830,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2012329" hpRegen="12.8" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="43" />
 				<run ground="120" />
@@ -936,6 +944,8 @@
 				</group>
 				<group chance="0.035">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="12.4733">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -959,7 +969,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2012329" hpRegen="12.8" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="48" />
 				<run ground="120" />
@@ -1073,6 +1083,8 @@
 				</group>
 				<group chance="0.035">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="12.4733">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -1095,7 +1107,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1525780" hpRegen="12.8" mp="2943" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3905" />
+			<defence physical="6109" magical="3905" evasion="28" />
 			<speed>
 				<walk ground="42" />
 				<run ground="150" />
@@ -1136,10 +1148,14 @@
 			<drop>
 				<group chance="0.17">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="4150" max="9680" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.035">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="4.0217">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -1166,7 +1182,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="224300" hpRegen="11.4" mp="2623" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3810" />
+			<defence physical="5554" magical="3810" evasion="28" />
 			<speed>
 				<walk ground="140" />
 				<run ground="174" />
@@ -1202,10 +1218,14 @@
 			<drop>
 				<group chance="0.05">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1650" max="3854" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.05">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.5996">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -1232,7 +1252,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="224300" hpRegen="11.4" mp="2623" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3810" />
+			<defence physical="5554" magical="3810" evasion="28" />
 			<speed>
 				<walk ground="23" />
 				<run ground="23" />
@@ -1268,10 +1288,14 @@
 			<drop>
 				<group chance="0.05">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1650" max="3854" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.05">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.5996">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -1300,7 +1324,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="224300" hpRegen="11.4" mp="2623" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="7183" magical="3292" />
+			<defence physical="7183" magical="3292" evasion="28" />
 			<speed>
 				<walk ground="90" />
 				<run ground="174" />
@@ -1337,10 +1361,14 @@
 			<drop>
 				<group chance="0.05">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1650" max="3854" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.05">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.5996">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -1367,7 +1395,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="224300" hpRegen="11.4" mp="2623" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3787" />
+			<defence physical="5554" magical="3787" evasion="28" />
 			<speed>
 				<walk ground="100" />
 				<run ground="100" />
@@ -1408,10 +1436,14 @@
 			<drop>
 				<group chance="0.05">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1650" max="3854" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.05">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.5996">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -1438,7 +1470,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="224300" hpRegen="11.4" mp="2623" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3787" />
+			<defence physical="5554" magical="3787" evasion="28" />
 			<speed>
 				<walk ground="20" />
 				<run ground="20" />
@@ -1479,10 +1511,14 @@
 			<drop>
 				<group chance="0.05">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1650" max="3854" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.05">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.5996">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -1505,7 +1541,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="801070" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3787" />
+			<defence physical="5554" magical="3787" evasion="28" />
 			<speed>
 				<walk ground="27" />
 				<run ground="140" />
@@ -1546,10 +1582,14 @@
 			<drop>
 				<group chance="0.05">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2862" max="6685" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.05">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.7752">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -1572,7 +1612,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="10414" magical="949" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1632,7 +1672,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="10414" magical="949" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1692,7 +1732,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="10414" magical="949" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1752,7 +1792,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="10414" magical="949" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="150" />
@@ -1812,7 +1852,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="10414" magical="949" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1872,7 +1912,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="10414" magical="949" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="150" />
@@ -1932,7 +1972,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="24" />
 				<run ground="150" />
@@ -2001,7 +2041,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="150" />
@@ -2070,7 +2110,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="33" />
 				<run ground="150" />
@@ -2139,7 +2179,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="33" />
 				<run ground="150" />
@@ -2208,7 +2248,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="54" />
 				<run ground="150" />
@@ -2277,7 +2317,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.4" mp="2781" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3703" />
+			<defence physical="5554" magical="3703" evasion="28" />
 			<speed>
 				<walk ground="105" />
 				<run ground="250" />
@@ -2350,7 +2390,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="373087" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3940" />
+			<defence physical="6109" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="150" />
@@ -2386,10 +2426,14 @@
 			<drop>
 				<group chance="0.14">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="3275" max="7634" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="3.17">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -2412,7 +2456,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="373087" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3940" />
+			<defence physical="6109" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -2447,10 +2491,14 @@
 			<drop>
 				<group chance="0.14">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="3275" max="7634" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="3.17">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -2474,7 +2522,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="373087" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3940" />
+			<defence physical="6109" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2509,10 +2557,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1637" max="3817" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.585">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -2539,7 +2591,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="373087" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="54674" magical="9966" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="6726" magical="3940" />
+			<defence physical="6726" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="120" />
@@ -2575,10 +2627,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1637" max="3817" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.585">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -2609,7 +2665,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="373087" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3940" />
+			<defence physical="6109" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="58" />
 				<run ground="150" />
@@ -2650,10 +2706,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1637" max="3817" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.585">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -2686,7 +2746,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="373087" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="7543" magical="3505" />
+			<defence physical="7543" magical="3505" evasion="28" />
 			<speed>
 				<walk ground="90" />
 				<run ground="150" />
@@ -2723,10 +2783,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1637" max="3817" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.585">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -2757,7 +2821,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1308115" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3940" />
+			<defence physical="6109" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="58" />
 				<run ground="150" />
@@ -2799,10 +2863,14 @@
 			<drop>
 				<group chance="0.14">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="3876" max="9035" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="3.7518">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -3235,7 +3303,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="12.4" mp="2702" mpRegen="30" />
 			<attack physical="130177" magical="11866" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="4970" />
+			<defence physical="5554" magical="4970" evasion="28" />
 			<speed>
 				<walk ground="80" />
 				<run ground="150" />
@@ -3270,10 +3338,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1179" max="2748" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.1415">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -3304,7 +3376,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="12.4" mp="2702" mpRegen="30" />
 			<attack physical="130177" magical="11866" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="4970" />
+			<defence physical="5554" magical="4970" evasion="28" />
 			<speed>
 				<walk ground="28" />
 				<run ground="150" />
@@ -3340,10 +3412,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1179" max="2748" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.1415">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -3375,7 +3451,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="12.4" mp="2702" mpRegen="30" />
 			<attack physical="130177" magical="11866" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="6198" magical="4970" />
+			<defence physical="6198" magical="4970" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="150" />
@@ -3411,10 +3487,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1179" max="2748" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.1415">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -3445,7 +3525,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="12.4" mp="2702" mpRegen="30" />
 			<attack physical="130177" magical="11866" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="4970" />
+			<defence physical="5554" magical="4970" evasion="28" />
 			<speed>
 				<walk ground="35" />
 				<run ground="150" />
@@ -3481,10 +3561,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1179" max="2748" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.1415">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -3515,7 +3599,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="12.4" mp="2702" mpRegen="30" />
 			<attack physical="130177" magical="11866" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="7047" magical="4970" />
+			<defence physical="7047" magical="4970" evasion="28" />
 			<speed>
 				<walk ground="30" />
 				<run ground="150" />
@@ -3551,10 +3635,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1179" max="2748" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.1415">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -3581,7 +3669,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="12.4" mp="2702" mpRegen="30" />
 			<attack physical="130177" magical="11866" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="4970" />
+			<defence physical="5554" magical="4970" evasion="28" />
 			<speed>
 				<walk ground="80" />
 				<run ground="150" />
@@ -3621,10 +3709,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="1179" max="2748" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="1.1415">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -3652,7 +3744,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.6" mp="2781" mpRegen="30" />
 			<attack physical="54674" magical="9966" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="6726" magical="3940" />
+			<defence physical="6726" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="150" />
@@ -3708,7 +3800,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.6" mp="2781" mpRegen="30" />
 			<attack physical="54674" magical="9966" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="6726" magical="3940" />
+			<defence physical="6726" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="30" />
 				<run ground="150" />
@@ -3764,7 +3856,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.6" mp="2781" mpRegen="30" />
 			<attack physical="54674" magical="9966" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="6726" magical="3940" />
+			<defence physical="6726" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="31" />
 				<run ground="150" />
@@ -3820,7 +3912,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.6" mp="2781" mpRegen="30" />
 			<attack physical="54674" magical="9966" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="6726" magical="3940" />
+			<defence physical="6726" magical="3940" evasion="28" />
 			<speed>
 				<walk ground="30" />
 				<run ground="150" />
@@ -3876,7 +3968,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.6" mp="2781" mpRegen="30" />
 			<attack physical="54674" magical="9966" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="6726" magical="2955" />
+			<defence physical="6726" magical="2955" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="150" />
@@ -3932,7 +4024,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314020" hpRegen="12.6" mp="2781" mpRegen="30" />
 			<attack physical="54674" magical="9966" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="6726" magical="2955" />
+			<defence physical="6726" magical="2955" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="150" />
@@ -3992,7 +4084,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1097508" hpRegen="13" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="55" />
 				<run ground="55" />
@@ -4005,7 +4097,7 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="600" isAggressive="false" />
+		<ai type="FIGHTER" aggroRange="450" isAggressive="false" />
 		<collision>
 			<radius normal="35" />
 			<height normal="80" />
@@ -4028,10 +4120,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2876" max="6717" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.7872">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4063,7 +4159,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1097508" hpRegen="13" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="25" />
 				<run ground="170" />
@@ -4076,7 +4172,7 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" aggroRange="600" isAggressive="true" />
+		<ai type="MAGE" aggroRange="450" isAggressive="true" />
 		<collision>
 			<radius normal="35" />
 			<height normal="35" />
@@ -4100,10 +4196,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2876" max="6717" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.7872">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4136,7 +4236,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1097508" hpRegen="13" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="140" />
@@ -4149,7 +4249,7 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<ai type="ARCHER" aggroRange="600" isAggressive="true" />
+		<ai type="ARCHER" aggroRange="450" isAggressive="true" />
 		<collision>
 			<radius normal="16.5" />
 			<height normal="42" />
@@ -4173,10 +4273,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2876" max="6717" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.7872">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4209,7 +4313,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1097508" hpRegen="13" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="80" />
 				<run ground="120" />
@@ -4222,7 +4326,7 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<ai type="BALANCED" aggroRange="600" isAggressive="false" />
+		<ai type="BALANCED" aggroRange="450" isAggressive="false" />
 		<collision>
 			<radius normal="16.5" />
 			<height normal="44.25" />
@@ -4246,10 +4350,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2876" max="6717" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.7872">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4282,7 +4390,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1097508" hpRegen="13" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="155" />
@@ -4295,7 +4403,7 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<ai type="BALANCED" aggroRange="600" isAggressive="false" />
+		<ai type="BALANCED" aggroRange="450" isAggressive="false" />
 		<collision>
 			<radius normal="15" />
 			<height normal="43.5" />
@@ -4319,10 +4427,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2876" max="6717" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.7872">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4350,7 +4462,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1779665" hpRegen="13" mp="3024" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3871" />
+			<defence physical="6109" magical="3871" evasion="28" />
 			<speed>
 				<walk ground="100" />
 				<run ground="170" />
@@ -4386,10 +4498,14 @@
 			<drop>
 				<group chance="0.17">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="4979" max="11628" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.035">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="4.8251">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4418,7 +4534,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="697486" hpRegen="12.8" mp="3107" mpRegen="30" />
 			<attack physical="1230165" magical="112118" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="502160" magical="247796" />
+			<defence physical="502160" magical="247796" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -4430,7 +4546,7 @@
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<ai aggroRange="300" clanHelpRange="800" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="800" isAggressive="false">
 			<clanList>
 				<clan>XEL_PRIVATE</clan>
 			</clanList>
@@ -4459,10 +4575,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2339" max="5457" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.267">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4492,7 +4612,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="697486" hpRegen="12.8" mp="3107" mpRegen="30" />
 			<attack physical="1230165" magical="112118" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="502160" magical="247796" />
+			<defence physical="502160" magical="247796" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4504,7 +4624,7 @@
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<ai aggroRange="300" clanHelpRange="400" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="400" isAggressive="false">
 			<clanList>
 				<clan>XEL_PRIVATE</clan>
 			</clanList>
@@ -4532,10 +4652,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2339" max="5457" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.267">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4566,7 +4690,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="697486" hpRegen="12.8" mp="3107" mpRegen="30" />
 			<attack physical="1230165" magical="112118" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="502160" magical="247796" />
+			<defence physical="502160" magical="247796" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4578,7 +4702,7 @@
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>XEL_PRIVATE</clan>
 			</clanList>
@@ -4651,7 +4775,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1525780" hpRegen="12.8" mp="2943" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3905" />
+			<defence physical="6109" magical="3905" evasion="28" />
 			<speed>
 				<walk ground="49" />
 				<run ground="150" />
@@ -4714,7 +4838,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="874926" hpRegen="12.8" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="53" />
 				<run ground="140" />
@@ -4727,7 +4851,7 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<ai type="BALANCED" isAggressive="false" />
+		<ai aggroRange="450" type="BALANCED" isAggressive="false" />
 		<collision>
 			<radius normal="20" />
 			<height normal="40" />
@@ -4751,10 +4875,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2555" max="5960" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.4762">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4782,7 +4910,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="874926" hpRegen="12.8" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="600" distance="10" width="0" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="120" />
@@ -4823,10 +4951,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2555" max="5960" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.4762">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4854,7 +4986,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="874926" hpRegen="12.8" mp="3190" mpRegen="30" />
 			<attack physical="1599215" magical="145753" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="753240" magical="364523" />
+			<defence physical="753240" magical="364523" evasion="28" />
 			<speed>
 				<walk ground="43" />
 				<run ground="120" />
@@ -4895,10 +5027,14 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81343" min="1" max="1" chance="100" /> <!-- Aden's Shining Treasure Chest - Lv. 1 -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2555" max="5960" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="2.4762">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->
@@ -4925,7 +5061,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1525780" hpRegen="12.8" mp="2943" mpRegen="30" />
 			<attack physical="109348" magical="9966" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6109" magical="3905" />
+			<defence physical="6109" magical="3905" evasion="28" />
 			<speed>
 				<walk ground="90" />
 				<run ground="150" />
@@ -4961,10 +5097,14 @@
 			<drop>
 				<group chance="0.17">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="3741" max="8727" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.035">
 					<item id="81836" min="1" max="1" chance="100" /> <!-- Orb of Bloody Soul -->
+				</group>
+				<group chance="3.6254">
 					<item id="81216" min="1" max="1" chance="17.253" /> <!-- Black Mithril -->
 					<item id="81217" min="1" max="1" chance="27.582" /> <!-- Oriharukon Ore -->
 					<item id="81218" min="1" max="1" chance="27.582" /> <!-- Dragon Scale -->

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00364_JovialAccordion;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Jovial Accordion (364)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00364_JovialAccordion extends Quest
 {
@@ -73,11 +77,11 @@ public class Q00364_JovialAccordion extends Quest
 				{
 					qs.startQuest();
 					qs.setMemoState(1);
-					htmltext = "30959-02.htm";
+					htmltext = "barbado_q0364_02.htm";
 				}
 				else
 				{
-					htmltext = "30959-03.htm";
+					htmltext = "barbado_q0364_03.htm";
 				}
 				break;
 			}
@@ -88,18 +92,18 @@ public class Q00364_JovialAccordion extends Quest
 					if (getRandomBoolean())
 					{
 						giveItems(player, STOLEN_BLACK_BEER, 1);
-						htmltext = "30960-02.html";
+						htmltext = "beer_chest_q0364_02.html";
 					}
 					else
 					{
-						htmltext = "30960-03.html";
+						htmltext = "beer_chest_q0364_04.html";
 					}
 					
 					takeItems(player, BEER_CHEST_KEY, -1);
 				}
 				else
 				{
-					htmltext = "30960-04.html";
+					htmltext = "beer_chest_q0364_03.html";
 				}
 				break;
 			}
@@ -110,22 +114,22 @@ public class Q00364_JovialAccordion extends Quest
 					if (getRandomBoolean())
 					{
 						giveItems(player, STOLEN_EVENT_CLOTHES, 1);
-						htmltext = "30961-02.html";
+						htmltext = "cloth_chest_q0364_02.html";
 					}
 					else
 					{
-						htmltext = "30961-03.html";
+						htmltext = "cloth_chest_q0364_04.html";
 					}
 					
 					takeItems(player, CLOTHES_CHEST_KEY, -1);
 				}
 				else
 				{
-					htmltext = "30961-04.html";
+					htmltext = "cloth_chest_q0364_03.html";
 				}
 				break;
 			}
-			case "30957-02.html":
+			case "swan_q0364_02.html":
 			{
 				giveItems(player, CLOTHES_CHEST_KEY, 1);
 				giveItems(player, BEER_CHEST_KEY, 1);
@@ -150,7 +154,7 @@ public class Q00364_JovialAccordion extends Quest
 			{
 				if (npc.getId() == BARBADO)
 				{
-					htmltext = "30959-01.htm";
+					htmltext = "barbado_q0364_01.htm";
 				}
 				break;
 			}
@@ -167,14 +171,14 @@ public class Q00364_JovialAccordion extends Quest
 							case 3:
 							case 4:
 							{
-								htmltext = "30959-04.html";
+								htmltext = "barbado_q0364_04.html";
 								break;
 							}
 							case 5:
 							{
 								rewardItems(player, THEME_OF_THE_FEAST, 1);
 								qs.exitQuest(true, true);
-								htmltext = "30959-05.html";
+								htmltext = "barbado_q0364_05.html";
 								break;
 							}
 						}
@@ -182,12 +186,12 @@ public class Q00364_JovialAccordion extends Quest
 					}
 					case BEER_CHEST:
 					{
-						htmltext = "30960-01.html";
+						htmltext = "beer_chest_q0364_01.html";
 						break;
 					}
 					case CLOTH_CHEST:
 					{
-						htmltext = "30961-01.html";
+						htmltext = "cloth_chest_q0364_01.html";
 						break;
 					}
 					case SABRIN:
@@ -195,7 +199,7 @@ public class Q00364_JovialAccordion extends Quest
 						if (hasQuestItems(player, STOLEN_BLACK_BEER))
 						{
 							takeItems(player, STOLEN_BLACK_BEER, -1);
-							htmltext = "30060-01.html";
+							htmltext = "sabrin_q0364_01.html";
 							if (qs.isMemoState(2))
 							{
 								qs.setMemoState(3);
@@ -207,7 +211,7 @@ public class Q00364_JovialAccordion extends Quest
 						}
 						else
 						{
-							htmltext = "30060-02.html";
+							htmltext = "sabrin_q0364_02.html";
 						}
 						break;
 					}
@@ -216,7 +220,7 @@ public class Q00364_JovialAccordion extends Quest
 						if (hasQuestItems(player, STOLEN_EVENT_CLOTHES))
 						{
 							takeItems(player, STOLEN_EVENT_CLOTHES, -1);
-							htmltext = "30075-01.html";
+							htmltext = "xaber_q0364_01.html";
 							if (qs.isMemoState(2))
 							{
 								qs.setMemoState(3);
@@ -228,7 +232,7 @@ public class Q00364_JovialAccordion extends Quest
 						}
 						else
 						{
-							htmltext = "30075-02.html";
+							htmltext = "xaber_q0364_02.html";
 						}
 						break;
 					}
@@ -238,7 +242,7 @@ public class Q00364_JovialAccordion extends Quest
 						{
 							case 1:
 							{
-								htmltext = "30957-01.html";
+								htmltext = "swan_q0364_01.html";
 								break;
 							}
 							case 2:
@@ -246,7 +250,7 @@ public class Q00364_JovialAccordion extends Quest
 							{
 								if (hasAtLeastOneQuestItem(player, BEER_CHEST_KEY, CLOTHES_CHEST_KEY, STOLEN_BLACK_BEER, STOLEN_EVENT_CLOTHES))
 								{
-									htmltext = "30957-03.html";
+									htmltext = "swan_q0364_03.html";
 								}
 								else if (!hasQuestItems(player, BEER_CHEST_KEY, CLOTHES_CHEST_KEY, STOLEN_BLACK_BEER, STOLEN_EVENT_CLOTHES))
 								{
@@ -254,13 +258,13 @@ public class Q00364_JovialAccordion extends Quest
 									{
 										playSound(player, QuestSound.ITEMSOUND_QUEST_GIVEUP);
 										qs.exitQuest(true, true);
-										htmltext = "30957-06.html";
+										htmltext = "swan_q0364_06.html";
 									}
 									else
 									{
 										qs.setMemoState(5);
 										qs.setCond(3, true);
-										htmltext = "30957-04.html";
+										htmltext = "swan_q0364_05.html";
 									}
 								}
 								break;
@@ -272,13 +276,13 @@ public class Q00364_JovialAccordion extends Quest
 									qs.setMemoState(5);
 									qs.setCond(3, true);
 									giveAdena(player, 100, true);
-									htmltext = "30957-05.html";
+									htmltext = "swan_q0364_04.html";
 								}
 								break;
 							}
 							case 5:
 							{
-								htmltext = "30957-07.html";
+								htmltext = "swan_q0364_07.html";
 								break;
 							}
 						}

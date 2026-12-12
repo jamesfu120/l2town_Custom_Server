@@ -185,6 +185,11 @@ public class Q10905_HuntingTime extends Quest
 		{
 			case "34599-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if ((player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();

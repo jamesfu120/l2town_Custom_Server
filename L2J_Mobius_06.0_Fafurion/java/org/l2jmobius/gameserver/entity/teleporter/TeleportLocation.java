@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents a specific destination point for teleportation.<br>
+ * This class extends {@code Location} to provide data for teleporters in the game world.
  * @author UnAfraid
  */
 public class TeleportLocation extends Location
@@ -38,6 +40,13 @@ public class TeleportLocation extends Location
 	private final long _feeCount;
 	private final List<Integer> _castleId;
 	
+	/**
+	 * Creates a new {@code TeleportLocation} instance.<br>
+	 * This constructor initializes the location using data from a {@code StatSet}.<br>
+	 * It sets properties like name, quest zone, and fees based on the provided set.
+	 * @param id The unique identifier for this teleport location.
+	 * @param set The {@code StatSet} containing all configuration data.
+	 */
 	public TeleportLocation(int id, StatSet set)
 	{
 		super(set);
@@ -67,36 +76,71 @@ public class TeleportLocation extends Location
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code TeleportLocation}.<br>
+	 * This ID is used to distinguish between different teleport points.
+	 * @return The unique integer ID of the teleport location.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the display name of the teleport location.<br>
+	 * This value is used to identify the destination in the game UI.
+	 * @return The {@code String} name of the location.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the NPC string.<br>
+	 * This ID is used to identify specific text or data associated with the NPC.
+	 * @return the {@code NpcStringId} of this teleport location.
+	 */
 	public NpcStringId getNpcStringId()
 	{
 		return _npcStringId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the quest zone.<br>
+	 * This value is used to determine if a location belongs to a specific quest area.
+	 * @return The {@code int} ID of the quest zone.
+	 */
 	public int getQuestZoneId()
 	{
 		return _questZoneId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the teleport fee.<br>
+	 * This value is used to determine which item or currency is required.
+	 * @return The {@code int} ID of the fee.
+	 */
 	public int getFeeId()
 	{
 		return _feeId;
 	}
 	
+	/**
+	 * Retrieves the total number of fees required for this teleport.<br>
+	 * This value is stored as a {@code long}.
+	 * @return The count of fees.
+	 */
 	public long getFeeCount()
 	{
 		return _feeCount;
 	}
 	
+	/**
+	 * Retrieves the list of castle identifiers associated with this location.<br>
+	 * This method returns a {@code List<Integer>} containing all relevant IDs.
+	 * @return A {@code List<Integer>} of castle IDs.
+	 */
 	public List<Integer> getCastleId()
 	{
 		return _castleId;

@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles requests from the client to retrieve historical party matching data.<br>
+ * It allows players to view previous matchmaking results stored in the {@code PartyMatchingHistoryTable}.
  * @author Atronic
  */
 public class ExRequestPartyMatchingHistory extends ServerPacket
 {
 	private final Collection<MatchingRoomHistory> _history;
 	
+	/**
+	 * Constructs a new {@code ExRequestPartyMatchingHistory} object.<br>
+	 * This constructor initializes the history collection from the database table.<br>
+	 * It retrieves all available matching room records for the client.
+	 */
 	public ExRequestPartyMatchingHistory()
 	{
 		_history = PartyMatchingHistoryTable.getInstance().getHistory();

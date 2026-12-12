@@ -155,7 +155,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 					if (hasQuestItems(talker, KAROYDS_LETTER))
 					{
 						qs.setCond(2, true);
-						takeItems(talker, KAROYDS_LETTER, 1);
+						takeItems(talker, KAROYDS_LETTER, -1);
 						giveItems(talker, CECKTINONS_VOUCHER1, 1);
 						htmltext = "30132-01.html";
 					}
@@ -166,7 +166,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 					else if (hasQuestItems(talker, SOUL_CATCHER))
 					{
 						qs.setCond(6, true);
-						takeItems(talker, SOUL_CATCHER, 1);
+						takeItems(talker, SOUL_CATCHER, -1);
 						giveItems(talker, PRESERVE_OIL, 1);
 						htmltext = "30132-03.html";
 					}
@@ -177,7 +177,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 					else if (hasQuestItems(talker, ZOMBIE_HEAD))
 					{
 						qs.setCond(8, true);
-						takeItems(talker, ZOMBIE_HEAD, 1);
+						takeItems(talker, ZOMBIE_HEAD, -1);
 						giveItems(talker, STEELBENDERS_HEAD, 1);
 						htmltext = "30132-05.html";
 					}
@@ -195,7 +195,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 					if (hasQuestItems(talker, CECKTINONS_VOUCHER1))
 					{
 						qs.setCond(3, true);
-						takeItems(talker, CECKTINONS_VOUCHER1, 1);
+						takeItems(talker, CECKTINONS_VOUCHER1, -1);
 						giveItems(talker, CECKTINONS_VOUCHER2, 1);
 						htmltext = "30144-01.html";
 					}
@@ -204,7 +204,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 						if (getQuestItemsCount(talker, BONE_FRAGMENT) >= 10)
 						{
 							qs.setCond(5, true);
-							takeItems(talker, CECKTINONS_VOUCHER2, 1);
+							takeItems(talker, CECKTINONS_VOUCHER2, -1);
 							takeItems(talker, BONE_FRAGMENT, 10);
 							giveItems(talker, SOUL_CATCHER, 1);
 							htmltext = "30144-03.html";

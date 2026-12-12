@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display information about crops.<br>
+ * It provides details regarding {@code Seed} data and crop status.
  * @author l3x
  */
 public class ExShowCropInfo extends ServerPacket
@@ -34,6 +36,13 @@ public class ExShowCropInfo extends ServerPacket
 	private final int _manorId;
 	private final boolean _hideButtons;
 	
+	/**
+	 * Creates a new {@code ExShowCropInfo} packet to display crop information.<br>
+	 * This constructor initializes the data based on the provided manor and period settings.
+	 * @param manorId The unique identifier for the manor.
+	 * @param nextPeriod Set to {@code true} to fetch data for the upcoming period.
+	 * @param hideButtons Set to {@code true} if the UI buttons should be hidden.
+	 */
 	public ExShowCropInfo(int manorId, boolean nextPeriod, boolean hideButtons)
 	{
 		_manorId = manorId;

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ShortcutInit;
 
 /**
+ * This packet is sent to the client to display the result of a single enchantment request.<br>
+ * It provides the necessary data for {@code ExRequestViewEnchant} to update the user interface.
  * @author Mobius
  */
 public class ExRequestViewEnchantResult extends ClientPacket

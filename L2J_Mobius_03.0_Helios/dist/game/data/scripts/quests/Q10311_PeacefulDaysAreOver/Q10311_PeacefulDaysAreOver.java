@@ -30,7 +30,7 @@ import quests.Q10312_AbandonedGodsCreature.Q10312_AbandonedGodsCreature;
 /**
  * Peaceful Days are Over (10311)
  * @URL https://l2wiki.com/Peaceful_Days_are_Over
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10311_PeacefulDaysAreOver extends Quest
 {
@@ -73,12 +73,22 @@ public class Q10311_PeacefulDaysAreOver extends Quest
 			}
 			case "33032-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "32893-05.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveAdena(player, 489220, false);
 				addExpAndSp(player, 7168395, 1720);
 				qs.exitQuest(false, true);

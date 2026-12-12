@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to request a homunculus evolution.<br>
+ * It handles the communication required for evolving a pet into its next form.
  * @author Atronic
  */
 public class ExRequestHomunculusEvolve extends ServerPacket
 {
 	private final boolean _success;
 	
+	/**
+	 * This method creates a new {@code ExRequestHomunculusEvolve} packet.<br>
+	 * It sets the evolution status based on the provided boolean value.
+	 * @param success The result of the homunculus evolution attempt.
+	 */
 	public ExRequestHomunculusEvolve(boolean success)
 	{
 		_success = success;

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantSupportItemResult;
 
 /**
+ * Handles the client request to attempt placing an {@code EnchantSupportItem} into a slot.<br>
+ * This packet is used by the client to interact with enchantment support systems.
  * @author KenM
  */
 public class RequestExTryToPutEnchantSupportItem extends ClientPacket

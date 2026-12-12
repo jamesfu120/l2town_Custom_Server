@@ -24,7 +24,9 @@ import org.l2jmobius.gameserver.managers.CursedWeaponsManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExCursedWeaponList;
 
 /**
- * Format: (ch)
+ * This packet is sent by the client to request a list of cursed weapons.<br>
+ * It allows the server to identify which items should be displayed as cursed.<br>
+ * The response is typically handled via {@code ExCursedWeaponList}.
  * @author -Wooden-
  */
 public class RequestCursedWeaponList extends ClientPacket

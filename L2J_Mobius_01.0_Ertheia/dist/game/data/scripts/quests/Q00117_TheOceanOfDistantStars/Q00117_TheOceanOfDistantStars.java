@@ -1,24 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00117_TheOceanOfDistantStars;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * The Ocean of Distant Stars (117)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00117_TheOceanOfDistantStars extends Quest
 {
@@ -76,15 +81,25 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32053-02.htm":
+			case "railman_abu_q0117_0104.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.setMemoState(1);
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "32053-06.html":
+			case "railman_abu_q0117_0401.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(3))
 				{
 					qs.setMemoState(4);
@@ -93,8 +108,13 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				}
 				break;
 			}
-			case "32053-09.html":
+			case "railman_abu_q0117_0601.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(5) && hasQuestItems(player, ENGRAVED_HAMMER))
 				{
 					qs.setMemoState(6);
@@ -103,7 +123,7 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				}
 				break;
 			}
-			case "32054-02.html":
+			case "ghost_of_railroadman_q0117_1001.html":
 			{
 				if (qs.isMemoState(9))
 				{
@@ -111,19 +131,24 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				}
 				break;
 			}
-			case "32054-03.html":
+			case "ghost_of_railroadman_q0117_1002.html":
 			{
 				if (qs.isMemoState(9))
 				{
 					giveAdena(player, 17647, true);
-					addExpAndSp(player, 107387, 7369);
+					addExpAndSp(player, 107387, 25);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
 				break;
 			}
-			case "32055-02.html":
+			case "ghost_of_railroadman2_q0117_0201.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(1))
 				{
 					qs.setMemoState(2);
@@ -132,8 +157,13 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				}
 				break;
 			}
-			case "32055-05.html":
+			case "ghost_of_railroadman2_q0117_0901.html":
 			{
+				if (!qs.isCond(9) || !hasQuestItems(player, ENGRAVED_HAMMER))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(8))
 				{
 					if (hasQuestItems(player, ENGRAVED_HAMMER))
@@ -145,13 +175,18 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 					}
 					else
 					{
-						htmltext = "32055-06.html";
+						htmltext = "ghost_of_railroadman2_q0117_0902.html";
 					}
 				}
 				break;
 			}
-			case "32076-02.html":
+			case "q_box_of_railroad_q0117_0501.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(4))
 				{
 					qs.setMemoState(5);
@@ -161,8 +196,13 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				}
 				break;
 			}
-			case "32052-02.html":
+			case "railman_obi_q0117_0301.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(2))
 				{
 					qs.setMemoState(3);
@@ -171,8 +211,13 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				}
 				break;
 			}
-			case "32052-05.html":
+			case "railman_obi_q0117_0701.html":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(6))
 				{
 					qs.setMemoState(7);
@@ -181,8 +226,13 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				}
 				break;
 			}
-			case "32052-07.html":
+			case "railman_obi_q0117_0801.html":
 			{
+				if (!qs.isCond(8) || !hasQuestItems(player, BOOK_OF_GREY_STAR))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(7) && hasQuestItems(player, BOOK_OF_GREY_STAR))
 				{
 					qs.setMemoState(8);
@@ -195,21 +245,6 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, 7, 3, npc);
-		if ((qs == null) || !LocationUtil.checkIfInRange(1500, npc, killer, true))
-		{
-			return;
-		}
-		
-		if (giveItemRandomly(killer, npc, BOOK_OF_GREY_STAR, 1, 1, MONSTER_DROP_CHANCES.get(npc.getId()), true))
-		{
-			qs.setCond(8);
-		}
 	}
 	
 	@Override
@@ -226,7 +261,7 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 		}
 		else if (qs.isCreated())
 		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "32053-01.htm" : "32053-03.htm";
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "railman_abu_q0117_0101.htm" : "railman_abu_q0117_0103.htm";
 		}
 		else if (qs.isStarted())
 		{
@@ -238,30 +273,30 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 					{
 						case 1:
 						{
-							htmltext = "32053-04.html";
+							htmltext = "railman_abu_q0117_0105.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "32053-05.html";
+							htmltext = "railman_abu_q0117_0301.html";
 							break;
 						}
 						case 4:
 						{
-							htmltext = "32053-07.html";
+							htmltext = "railman_abu_q0117_0403.html";
 							break;
 						}
 						case 5:
 						{
 							if (hasQuestItems(player, ENGRAVED_HAMMER))
 							{
-								htmltext = "32053-08.html";
+								htmltext = "railman_abu_q0117_0501.html";
 							}
 							break;
 						}
 						case 6:
 						{
-							htmltext = "32053-10.html";
+							htmltext = "railman_abu_q0117_0603.html";
 							break;
 						}
 					}
@@ -271,7 +306,7 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				{
 					if (qs.isMemoState(9))
 					{
-						htmltext = "32054-01.html";
+						htmltext = "ghost_of_railroadman_q0117_0901.html";
 					}
 					break;
 				}
@@ -281,22 +316,22 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 					{
 						case 1:
 						{
-							htmltext = "32055-01.html";
+							htmltext = "ghost_of_railroadman2_q0117_0101.html";
 							break;
 						}
 						case 2:
 						{
-							htmltext = "32055-03.html";
+							htmltext = "ghost_of_railroadman2_q0117_0203.html";
 							break;
 						}
 						case 8:
 						{
-							htmltext = "32055-04.html";
+							htmltext = "ghost_of_railroadman2_q0117_0801.html";
 							break;
 						}
 						case 9:
 						{
-							htmltext = "32055-07.html";
+							htmltext = "ghost_of_railroadman2_q0117_0903.html";
 							break;
 						}
 					}
@@ -306,11 +341,11 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 				{
 					if (qs.isMemoState(4))
 					{
-						htmltext = "32076-01.html";
+						htmltext = "q_box_of_railroad_q0117_0401.html";
 					}
 					else if (qs.isMemoState(5))
 					{
-						htmltext = "32076-03.html";
+						htmltext = "q_box_of_railroad_q0117_0503.html";
 					}
 					break;
 				}
@@ -320,27 +355,27 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 					{
 						case 2:
 						{
-							htmltext = "32052-01.html";
+							htmltext = "railman_obi_q0117_0201.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "32052-03.html";
+							htmltext = "railman_obi_q0117_0303.html";
 							break;
 						}
 						case 6:
 						{
-							htmltext = "32052-04.html";
+							htmltext = "railman_obi_q0117_0601.html";
 							break;
 						}
 						case 7:
 						{
-							htmltext = hasQuestItems(player, BOOK_OF_GREY_STAR) ? "32052-06.html" : "32052-08.html";
+							htmltext = hasQuestItems(player, BOOK_OF_GREY_STAR) ? "railman_obi_q0117_0704.html" : "railman_obi_q0117_0705.html";
 							break;
 						}
 						case 8:
 						{
-							htmltext = "32052-09.html";
+							htmltext = "railman_obi_q0117_0803.html";
 							break;
 						}
 					}
@@ -350,5 +385,20 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(killer, 7, 3, npc);
+		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		if (giveItemRandomly(killer, npc, BOOK_OF_GREY_STAR, 1, 1, MONSTER_DROP_CHANCES.get(npc.getId()), true))
+		{
+			qs.setCond(8);
+		}
 	}
 }

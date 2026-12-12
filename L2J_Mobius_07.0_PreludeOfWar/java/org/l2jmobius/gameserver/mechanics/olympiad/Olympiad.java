@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
@@ -49,7 +53,10 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author godson
+ * Manages the core logic and lifecycle of the Olympiad system.<br>
+ * This class handles event registration, competition rules, and player participation.<br>
+ * It coordinates interactions between players, categories, and rewards.
+ * @author godson, Mobius
  */
 public class Olympiad extends ListenersContainer
 {
@@ -65,7 +72,7 @@ public class Olympiad extends ListenersContainer
 	private static final String OLYMPIAD_LOAD_NOBLES = "SELECT olympiad_nobles.charId, olympiad_nobles.class_id, characters.char_name, olympiad_nobles.olympiad_points, olympiad_nobles.competitions_done, olympiad_nobles.competitions_won, olympiad_nobles.competitions_lost, olympiad_nobles.competitions_drawn, olympiad_nobles.competitions_done_week FROM olympiad_nobles, characters WHERE characters.charId = olympiad_nobles.charId";
 	private static final String OLYMPIAD_SAVE_NOBLES = "INSERT INTO olympiad_nobles (`charId`,`class_id`,`olympiad_points`,`competitions_done`,`competitions_won`,`competitions_lost`,`competitions_drawn`, `competitions_done_week`) VALUES (?,?,?,?,?,?,?,?)";
 	private static final String OLYMPIAD_UPDATE_NOBLES = "UPDATE olympiad_nobles SET olympiad_points = ?, competitions_done = ?, competitions_won = ?, competitions_lost = ?, competitions_drawn = ?, competitions_done_week = ? WHERE charId = ?";
-	private static final String OLYMPIAD_GET_HEROS = "SELECT olympiad_nobles.charId, characters.char_name FROM olympiad_nobles, characters WHERE characters.charId = olympiad_nobles.charId AND olympiad_nobles.class_id = ? AND olympiad_nobles.competitions_done >= " + OlympiadConfig.OLYMPIAD_MIN_MATCHES + " AND olympiad_nobles.competitions_won > 0 ORDER BY olympiad_nobles.olympiad_points DESC, olympiad_nobles.competitions_done DESC, olympiad_nobles.competitions_won DESC";
+	private static final String OLYMPIAD_GET_HEROS = "SELECT olympiad_nobles.charId, characters.char_name FROM olympiad_nobles, characters WHERE characters.charId = olympiad_nobles.charId AND olympiad_nobles.class_id = ? AND olympiad_nobles.competitions_done >= " + OlympiadConfig.OLYMPIAD_MIN_MATCHES + " AND olympiad_nobles.competitions_won > 0 ORDER BY olympiad_nobles.olympiad_points DESC, olympiad_nobles.competitions_won DESC, (olympiad_nobles.competitions_won / olympiad_nobles.competitions_done) DESC";
 	private static final String OLYMPIAD_GET_LEGEND = "SELECT olympiad_nobles.charId FROM olympiad_nobles WHERE olympiad_nobles.competitions_done >=" + OlympiadConfig.OLYMPIAD_MIN_MATCHES + " ORDER BY olympiad_nobles.olympiad_points DESC";
 	private static final String GET_ALL_CLASSIFIED_NOBLESS = "SELECT charId from olympiad_nobles_eom WHERE competitions_done >= " + OlympiadConfig.OLYMPIAD_MIN_MATCHES + " ORDER BY olympiad_points DESC, competitions_done DESC, competitions_won DESC";
 	private static final String GET_EACH_CLASS_LEADER = "SELECT characters.char_name from olympiad_nobles_eom, characters WHERE characters.charId = olympiad_nobles_eom.charId AND olympiad_nobles_eom.class_id = ? AND olympiad_nobles_eom.competitions_done >= " + OlympiadConfig.OLYMPIAD_MIN_MATCHES + " ORDER BY olympiad_nobles_eom.olympiad_points DESC, olympiad_nobles_eom.competitions_done DESC, olympiad_nobles_eom.competitions_won DESC LIMIT 10";
@@ -125,6 +132,12 @@ public class Olympiad extends ListenersContainer
 	protected ScheduledFuture<?> _gameManager = null;
 	protected ScheduledFuture<?> _gameAnnouncer = null;
 	
+	/**
+	 * Initializes the {@code Olympiad} system.<br>
+	 * This constructor checks if olympiads are enabled in the configuration.<br>
+	 * If enabled, it loads data and registers necessary event listeners.<br>
+	 * It also triggers the initial setup if no period is currently active.
+	 */
 	protected Olympiad()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -143,6 +156,12 @@ public class Olympiad extends ListenersContainer
 		}
 	}
 	
+	/**
+	 * Loads the olympiad data from the database.<br>
+	 * This method initializes the current cycle, period, and end times.<br>
+	 * It also populates the noble statistics into the {@code NOBLES} map.<br>
+	 * Finally, it logs the remaining time until the next event.
+	 */
 	private void load()
 	{
 		NOBLES.clear();
@@ -286,11 +305,23 @@ public class Olympiad extends ListenersContainer
 		LOGGER.info("Olympiad System: Loaded " + NOBLES.size() + " Nobles");
 	}
 	
+	/**
+	 * Retrieves the current rank of a player in the Olympiad.<br>
+	 * It looks up the rank using the unique object ID of the {@code Player}.<br>
+	 * If the player does not have a rank, it returns 0.
+	 * @param player The {@code Player} whose rank is being requested.
+	 * @return The integer rank of the player or 0 if no rank exists.
+	 */
 	public int getOlympiadRank(Player player)
 	{
 		return NOBLES_RANK.getOrDefault(player.getObjectId(), 0);
 	}
 	
+	/**
+	 * Loads the ranking data for nobles from the database.<br>
+	 * This method populates the {@code NOBLES_RANK} map based on character positions.<br>
+	 * It also updates and stores unclaimed olympiad points for all active nobles.
+	 */
 	public void loadNoblesRank()
 	{
 		NOBLES_RANK.clear();
@@ -310,10 +341,11 @@ public class Olympiad extends ListenersContainer
 			LOGGER.log(Level.WARNING, "Olympiad System: Error loading noblesse data from database for Ranking: ", e);
 		}
 		
-		int rank1 = (int) Math.round(tmpPlace.size() * 0.01);
-		int rank2 = (int) Math.round(tmpPlace.size() * 0.10);
-		int rank3 = (int) Math.round(tmpPlace.size() * 0.25);
-		int rank4 = (int) Math.round(tmpPlace.size() * 0.50);
+		final int tmpPlaceSize = tmpPlace.size();
+		int rank1 = (int) Math.round(tmpPlaceSize * 0.01);
+		int rank2 = (int) Math.round(tmpPlaceSize * 0.10);
+		int rank3 = (int) Math.round(tmpPlaceSize * 0.25);
+		int rank4 = (int) Math.round(tmpPlaceSize * 0.50);
 		if (rank1 == 0)
 		{
 			rank1 = 1;
@@ -324,72 +356,84 @@ public class Olympiad extends ListenersContainer
 		
 		for (Entry<Integer, Integer> chr : tmpPlace.entrySet())
 		{
+			final Integer key = chr.getKey();
 			if (chr.getValue() <= rank1)
 			{
-				NOBLES_RANK.put(chr.getKey(), 1);
+				NOBLES_RANK.put(key, 1);
 			}
-			else if (tmpPlace.get(chr.getKey()) <= rank2)
+			else if (tmpPlace.get(key) <= rank2)
 			{
-				NOBLES_RANK.put(chr.getKey(), 2);
+				NOBLES_RANK.put(key, 2);
 			}
-			else if (tmpPlace.get(chr.getKey()) <= rank3)
+			else if (tmpPlace.get(key) <= rank3)
 			{
-				NOBLES_RANK.put(chr.getKey(), 3);
+				NOBLES_RANK.put(key, 3);
 			}
-			else if (tmpPlace.get(chr.getKey()) <= rank4)
+			else if (tmpPlace.get(key) <= rank4)
 			{
-				NOBLES_RANK.put(chr.getKey(), 4);
+				NOBLES_RANK.put(key, 4);
 			}
 			else
 			{
-				NOBLES_RANK.put(chr.getKey(), 5);
+				NOBLES_RANK.put(key, 5);
 			}
 		}
 		
 		// Store remaining hero reward points to player variables.
+		final Map<Integer, Integer> absent = new HashMap<>();
 		for (int noblesId : NOBLES.keySet())
 		{
 			final int points = getOlympiadTradePoint(noblesId);
-			if (points > 0)
+			if (points <= 0)
 			{
-				final Player player = World.getPlayer(noblesId);
-				if (player != null)
-				{
-					player.getVariables().set(UNCLAIMED_OLYMPIAD_POINTS_VAR, points);
-				}
-				else
-				{
-					// Remove previous record.
-					try (Connection con = DatabaseFactory.getConnection();
-						PreparedStatement statement = con.prepareStatement(REMOVE_UNCLAIMED_POINTS))
-					{
-						statement.setInt(1, noblesId);
-						statement.setString(2, UNCLAIMED_OLYMPIAD_POINTS_VAR);
-						statement.execute();
-					}
-					catch (SQLException e)
-					{
-						LOGGER.warning("Olympiad System: Couldn't remove unclaimed olympiad points from DB!");
-					}
-					
-					// Add new value.
-					try (Connection con = DatabaseFactory.getConnection();
-						PreparedStatement statement = con.prepareStatement(INSERT_UNCLAIMED_POINTS))
-					{
-						statement.setInt(1, noblesId);
-						statement.setString(2, UNCLAIMED_OLYMPIAD_POINTS_VAR);
-						statement.setString(3, String.valueOf(points));
-						statement.execute();
-					}
-					catch (SQLException e)
-					{
-						LOGGER.warning("Olympiad System: Couldn't store unclaimed olympiad points to DB!");
-					}
-				}
+				continue;
 			}
+			
+			final Player player = World.getPlayer(noblesId);
+			if (player == null)
+			{
+				absent.put(Integer.valueOf(noblesId), Integer.valueOf(points));
+				continue;
+			}
+			
+			player.getVariables().set(UNCLAIMED_OLYMPIAD_POINTS_VAR, points);
+		}
+		
+		if (absent.isEmpty())
+		{
+			return;
+		}
+		
+		// One connection carries every noble who is away, where each of them used to take two of its own.
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement remove = con.prepareStatement(REMOVE_UNCLAIMED_POINTS);
+			PreparedStatement insert = con.prepareStatement(INSERT_UNCLAIMED_POINTS))
+		{
+			for (Entry<Integer, Integer> entry : absent.entrySet())
+			{
+				// The previous record goes before the new value takes its place.
+				remove.setInt(1, entry.getKey().intValue());
+				remove.setString(2, UNCLAIMED_OLYMPIAD_POINTS_VAR);
+				remove.execute();
+				
+				insert.setInt(1, entry.getKey().intValue());
+				insert.setString(2, UNCLAIMED_OLYMPIAD_POINTS_VAR);
+				insert.setString(3, String.valueOf(entry.getValue()));
+				insert.execute();
+			}
+		}
+		catch (SQLException e)
+		{
+			LOGGER.warning("Olympiad System: Couldn't store unclaimed olympiad points to DB!");
 		}
 	}
 	
+	/**
+	 * Initializes the competition period settings.<br>
+	 * This method calculates the start and end times for the olympiad.<br>
+	 * It schedules the {@code OlympiadEndTask} if it is not already running.<br>
+	 * It also updates the current competition status.
+	 */
 	protected void init()
 	{
 		if (_period == 1)
@@ -491,16 +535,33 @@ public class Olympiad extends ListenersContainer
 		}
 	}
 	
+	/**
+	 * Retrieves the total number of nobles currently registered.<br>
+	 * This method returns the size of the {@code NOBLES} map.
+	 * @return The current count of nobles as an {@code int}.
+	 */
 	protected static int getNobleCount()
 	{
 		return NOBLES.size();
 	}
 	
+	/**
+	 * Retrieves the {@code StatSet} for a specific noble player.<br>
+	 * This method looks up the stats using the provided {@code playerId}.<br>
+	 * It returns {@code null} if no data exists for that ID.
+	 * @param playerId The unique identifier of the player to look up.
+	 * @return The {@code StatSet} associated with the player, or {@code null}.
+	 */
 	public static StatSet getNobleStats(int playerId)
 	{
 		return NOBLES.get(playerId);
 	}
 	
+	/**
+	 * Removes the noble status and statistics for a specific player.<br>
+	 * This method clears the data from both memory and the database.
+	 * @param playerId The unique identifier of the player to remove.
+	 */
 	public static void removeNobleStats(int playerId)
 	{
 		NOBLES.remove(playerId);
@@ -521,6 +582,12 @@ public class Olympiad extends ListenersContainer
 		}
 	}
 	
+	/**
+	 * Updates the competition status and schedules related tasks.<br>
+	 * This method calculates the time until the next competition starts.<br>
+	 * It schedules the start of the Olympiad games and their corresponding end events.<br>
+	 * It also handles broadcasting system messages to all online players.
+	 */
 	private void updateCompStatus()
 	{
 		// _compStarted = false;
@@ -554,7 +621,7 @@ public class Olympiad extends ListenersContainer
 				_gameAnnouncer = ThreadPool.scheduleAtFixedRate(new OlympiadAnnouncer(), 30000, 500);
 			}
 			
-			final long regEnd = getMillisToCompEnd() - 600000;
+			final long regEnd = getMillisToCompEnd() - 1200000;
 			if (regEnd > 0)
 			{
 				ThreadPool.schedule(() -> World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.THE_OLYMPIAD_REGISTRATION_PERIOD_HAS_ENDED)), regEnd);
@@ -603,6 +670,11 @@ public class Olympiad extends ListenersContainer
 		}, getMillisToCompBegin());
 	}
 	
+	/**
+	 * Calculates the remaining time until the olympiad ends.<br>
+	 * This method returns the difference between the end timestamp and the current system time.
+	 * @return The number of milliseconds left before the olympiad finishes.
+	 */
 	public long getMillisToOlympiadEnd()
 	{
 		// if (_olympiadEnd > System.currentTimeMillis())
@@ -610,6 +682,11 @@ public class Olympiad extends ListenersContainer
 		// return 10;
 	}
 	
+	/**
+	 * Manually triggers the selection of heroes.<br>
+	 * This method cancels any existing scheduled end tasks.<br>
+	 * It then schedules a new {@code OlympiadEndTask} to run immediately.
+	 */
 	public void manualSelectHeroes()
 	{
 		if (_scheduledOlympiadEnd != null)
@@ -620,6 +697,12 @@ public class Olympiad extends ListenersContainer
 		_scheduledOlympiadEnd = ThreadPool.schedule(new OlympiadEndTask(), 0);
 	}
 	
+	/**
+	 * Calculates the remaining time until the validation period ends.<br>
+	 * Returns the difference in milliseconds between the current time and {@code _validationEnd}.<br>
+	 * If the validation period has already passed, it returns a default value of {@code 10}.
+	 * @return The number of milliseconds remaining until validation ends.
+	 */
 	protected long getMillisToValidationEnd()
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -631,11 +714,23 @@ public class Olympiad extends ListenersContainer
 		return 10;
 	}
 	
+	/**
+	 * Checks if the current Olympiad period is active.<br>
+	 * Returns {@code true} if the period is not {@code 0}.<br>
+	 * Returns {@code false} if no period is currently active.
+	 * @return {@code true} if the Olympiad has ended or is active, {@code false} otherwise.
+	 */
 	public boolean isOlympiadEnd()
 	{
 		return _period != 0;
 	}
 	
+	/**
+	 * Updates the end time for the current Olympiad cycle.<br>
+	 * It broadcasts a system message to all online players.<br>
+	 * The method calculates the new end time based on {@code OlympiadConfig} settings.<br>
+	 * It also schedules the next weekly change.
+	 */
 	protected void setNewOlympiadEnd()
 	{
 		final SystemMessage sm = new SystemMessage(SystemMessageId.ROUND_S1_OF_THE_OLYMPIAD_GAMES_HAS_STARTED);
@@ -649,6 +744,7 @@ public class Olympiad extends ListenersContainer
 		currentTime.set(Calendar.SECOND, 0);
 		
 		final Calendar nextChange = Calendar.getInstance();
+		final long nextChangeTimeInMillis = nextChange.getTimeInMillis();
 		
 		switch (OlympiadConfig.OLYMPIAD_PERIOD)
 		{
@@ -659,11 +755,11 @@ public class Olympiad extends ListenersContainer
 				
 				if (OlympiadConfig.OLYMPIAD_PERIOD_MULTIPLIER >= 14)
 				{
-					_nextWeeklyChange = nextChange.getTimeInMillis() + WEEKLY_PERIOD;
+					_nextWeeklyChange = nextChangeTimeInMillis + WEEKLY_PERIOD;
 				}
 				else if (OlympiadConfig.OLYMPIAD_PERIOD_MULTIPLIER >= 7)
 				{
-					_nextWeeklyChange = nextChange.getTimeInMillis() + (WEEKLY_PERIOD / 2);
+					_nextWeeklyChange = nextChangeTimeInMillis + (WEEKLY_PERIOD / 2);
 				}
 				else
 				{
@@ -678,11 +774,11 @@ public class Olympiad extends ListenersContainer
 				
 				if (OlympiadConfig.OLYMPIAD_PERIOD_MULTIPLIER > 1)
 				{
-					_nextWeeklyChange = nextChange.getTimeInMillis() + WEEKLY_PERIOD;
+					_nextWeeklyChange = nextChangeTimeInMillis + WEEKLY_PERIOD;
 				}
 				else
 				{
-					_nextWeeklyChange = nextChange.getTimeInMillis() + (WEEKLY_PERIOD / 2);
+					_nextWeeklyChange = nextChangeTimeInMillis + (WEEKLY_PERIOD / 2);
 				}
 				break;
 			}
@@ -691,7 +787,7 @@ public class Olympiad extends ListenersContainer
 				currentTime.add(Calendar.MONTH, OlympiadConfig.OLYMPIAD_PERIOD_MULTIPLIER);
 				currentTime.add(Calendar.DAY_OF_MONTH, -1); // last day is for validation
 				
-				_nextWeeklyChange = nextChange.getTimeInMillis() + WEEKLY_PERIOD;
+				_nextWeeklyChange = nextChangeTimeInMillis + WEEKLY_PERIOD;
 				break;
 			}
 		}
@@ -701,11 +797,22 @@ public class Olympiad extends ListenersContainer
 		scheduleWeeklyChange();
 	}
 	
+	/**
+	 * Checks if the current time falls within the competition period.
+	 * @return {@code true} if the server is currently in a competition period, {@code false} otherwise.
+	 */
 	public boolean inCompPeriod()
 	{
 		return _inCompPeriod;
 	}
 	
+	/**
+	 * Calculates the remaining time until the competition begins.<br>
+	 * Returns a fixed value of {@code 10} if the competition is currently active.<br>
+	 * If the competition has not started, it returns the difference between the start time and current time.<br>
+	 * Otherwise, it triggers a reset of the competition start time.
+	 * @return The number of milliseconds remaining until the competition starts.
+	 */
 	private long getMillisToCompBegin()
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -714,14 +821,21 @@ public class Olympiad extends ListenersContainer
 			return 10;
 		}
 		
-		if (_compStart.getTimeInMillis() > currentTime)
+		final long compStartTime = _compStart.getTimeInMillis();
+		if (compStartTime > currentTime)
 		{
-			return _compStart.getTimeInMillis() - currentTime;
+			return compStartTime - currentTime;
 		}
 		
 		return setNewCompBegin();
 	}
 	
+	/**
+	 * Calculates and sets the start time for the next competition period.<br>
+	 * This method updates the internal schedule based on configuration settings.<br>
+	 * It handles custom day logic and calculates the remaining milliseconds until the start.
+	 * @return The number of milliseconds remaining until the next competition begins.
+	 */
 	private long setNewCompBegin()
 	{
 		_compStart = Calendar.getInstance();
@@ -775,13 +889,19 @@ public class Olympiad extends ListenersContainer
 		}
 		
 		_compStart.add(Calendar.HOUR_OF_DAY, 24);
-		_compEnd = _compStart.getTimeInMillis() + COMP_PERIOD;
+		final long timeInMillis = _compStart.getTimeInMillis();
+		_compEnd = timeInMillis + COMP_PERIOD;
 		
 		LOGGER.info("Olympiad System: New Schedule @ " + _compStart.getTime());
 		
-		return _compStart.getTimeInMillis() - System.currentTimeMillis();
+		return timeInMillis - System.currentTimeMillis();
 	}
 	
+	/**
+	 * Calculates the remaining time until the competition ends.<br>
+	 * This value is returned in milliseconds.
+	 * @return The number of milliseconds left before the competition finishes.
+	 */
 	protected long getMillisToCompEnd()
 	{
 		// if (_compEnd > System.currentTimeMillis())
@@ -789,6 +909,12 @@ public class Olympiad extends ListenersContainer
 		// return 10;
 	}
 	
+	/**
+	 * Calculates the remaining time until the next weekly change.<br>
+	 * It returns the difference in milliseconds between the current time and the scheduled change.<br>
+	 * If the change has already occurred, it returns a default value of {@code 10}.
+	 * @return The number of milliseconds remaining until the next weekly change.
+	 */
 	public long getMillisToWeekChange()
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -800,6 +926,11 @@ public class Olympiad extends ListenersContainer
 		return 10;
 	}
 	
+	/**
+	 * Schedules a recurring task to handle weekly updates.<br>
+	 * This method uses {@code ThreadPool} to run every {@code WEEKLY_PERIOD}.<br>
+	 * It calls {@code addWeeklyPoints()} and {@code resetWeeklyMatches()}.
+	 */
 	private void scheduleWeeklyChange()
 	{
 		_scheduledWeeklyTask = ThreadPool.scheduleAtFixedRate(() ->
@@ -813,6 +944,12 @@ public class Olympiad extends ListenersContainer
 		}, getMillisToWeekChange(), WEEKLY_PERIOD);
 	}
 	
+	/**
+	 * This method updates the points for all nobles.<br>
+	 * It checks if the current {@code _period} is greater than {@code 1}.<br>
+	 * Each noble receives a fixed amount of {@code WEEKLY_POINTS}.<br>
+	 * The total points are clamped based on completed competitions and configuration limits.
+	 */
 	protected void addWeeklyPoints()
 	{
 		if (_period == 1)
@@ -827,7 +964,9 @@ public class Olympiad extends ListenersContainer
 	}
 	
 	/**
-	 * Resets number of matches, classed matches, non classed matches, team matches done by noble characters in the week.
+	 * Resets the weekly competition statistics for all nobles.<br>
+	 * This method clears values like {@code COMP_DONE_WEEK} and related stats.<br>
+	 * It only executes if the current period is not equal to 1.
 	 */
 	protected void resetWeeklyMatches()
 	{
@@ -842,23 +981,40 @@ public class Olympiad extends ListenersContainer
 		}
 	}
 	
+	/**
+	 * Retrieves the current olympiad cycle.
+	 * @return The current cycle as an {@code int}.
+	 */
 	public int getCurrentCycle()
 	{
 		return _currentCycle;
 	}
 	
+	/**
+	 * Retrieves the current olympiad period.
+	 * @return The current period as an {@code int}.
+	 */
 	public int getPeriod()
 	{
 		return _period;
 	}
 	
+	/**
+	 * Checks if the specified player is currently inside an olympiad stadium.<br>
+	 * This method queries the {@code ZoneManager} to verify the player's location.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the player is in a stadium, {@code false} otherwise.
+	 */
 	public boolean playerInStadia(Player player)
 	{
 		return ZoneManager.getInstance().getOlympiadStadium(player) != null;
 	}
 	
 	/**
-	 * Save noblesse data to database
+	 * Saves the current noble statistics to the database.<br>
+	 * This method iterates through all entries in the {@code NOBLES} map.<br>
+	 * It determines whether to insert or update records based on the {@code to_save} flag.<br>
+	 * Errors during database operations are logged as severe errors.
 	 */
 	protected synchronized void saveNobleData()
 	{
@@ -930,7 +1086,9 @@ public class Olympiad extends ListenersContainer
 	}
 	
 	/**
-	 * Save olympiad.properties file with current olympiad status and update noblesse table in database
+	 * Saves the current state of the Olympiad system to the database.<br>
+	 * This method calls {@code saveNobleData()} before persisting cycle and period information.<br>
+	 * It handles potential {@code SQLException} by logging a severe error message.
 	 */
 	public void saveOlympiadStatus()
 	{
@@ -975,6 +1133,11 @@ public class Olympiad extends ListenersContainer
 		// @formatter:on
 	}
 	
+	/**
+	 * Updates the monthly noble data in the database.<br>
+	 * This method executes the SQL queries defined by {@code OLYMPIAD_MONTH_CLEAR} and {@code OLYMPIAD_MONTH_CREATE}.<br>
+	 * It handles any {@code SQLException} by logging a severe error message.
+	 */
 	protected void updateMonthlyData()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -990,6 +1153,12 @@ public class Olympiad extends ListenersContainer
 		}
 	}
 	
+	/**
+	 * Retrieves and prepares a list of heroes for the olympiad.<br>
+	 * This method only executes if the current period is {@code 1}.<br>
+	 * It fetches hero data from the database based on predefined IDs.
+	 * @return A {@code List} of {@code StatSet} objects containing hero information.
+	 */
 	protected List<StatSet> sortHerosToBe()
 	{
 		if (_period != 1)
@@ -1071,6 +1240,13 @@ public class Olympiad extends ListenersContainer
 		return heroesToBe;
 	}
 	
+	/**
+	 * Retrieves a list of character names for the class leaderboard.<br>
+	 * This method fetches winners based on the current configuration settings.<br>
+	 * It handles specific logic for different player classes.
+	 * @param classId The unique identifier for the player class.
+	 * @return A {@code List} of strings containing the names of the leaders.
+	 */
 	public List<String> getClassLeaderBoard(int classId)
 	{
 		final List<String> names = new ArrayList<>();
@@ -1092,9 +1268,19 @@ public class Olympiad extends ListenersContainer
 			LOGGER.warning("Olympiad System: Couldn't load olympiad leaders from DB!");
 		}
 		
+		// The top ten are picked by points but listed by name, so the ranking order stays hidden.
+		names.sort(String.CASE_INSENSITIVE_ORDER);
 		return names;
 	}
 	
+	/**
+	 * Calculates the total trade points for a specific noble.<br>
+	 * It checks if the current period is active and if the object exists in the rank map.<br>
+	 * The method adds bonuses based on hero status, rank position, and competition results.<br>
+	 * It resets the noble's point value to 0 after calculation.
+	 * @param objectId The unique identifier of the noble.
+	 * @return The total calculated trade points as an {@code int}.
+	 */
 	private int getOlympiadTradePoint(int objectId)
 	{
 		if ((_period != 1) || NOBLES_RANK.isEmpty())
@@ -1154,9 +1340,16 @@ public class Olympiad extends ListenersContainer
 		return points;
 	}
 	
+	/**
+	 * Retrieves the current noble points for a specific player.<br>
+	 * If the player does not have any stats recorded, new stats are initialized with default values.
+	 * @param player The {@code Player} object to check.
+	 * @return The number of points held by the player.
+	 */
 	public int getNoblePoints(Player player)
 	{
-		if (!NOBLES.containsKey(player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if (!NOBLES.containsKey(objectId))
 		{
 			final StatSet statDat = new StatSet();
 			statDat.set(CLASS_ID, player.getBaseClass());
@@ -1168,12 +1361,19 @@ public class Olympiad extends ListenersContainer
 			statDat.set(COMP_DRAWN, 0);
 			statDat.set(COMP_DONE_WEEK, 0);
 			statDat.set("to_save", true);
-			addNobleStats(player.getObjectId(), statDat);
+			addNobleStats(objectId, statDat);
 		}
 		
-		return NOBLES.get(player.getObjectId()).getInt(POINTS);
+		return NOBLES.get(objectId).getInt(POINTS);
 	}
 	
+	/**
+	 * Retrieves the last recorded Olympiad points for a specific character.<br>
+	 * This method queries the database using the provided {@code objId}.<br>
+	 * It returns 0 if no record is found or an error occurs.
+	 * @param objId The unique identifier of the character.
+	 * @return The number of points earned in the last Olympiad.
+	 */
 	public int getLastNobleOlympiadPoints(int objId)
 	{
 		int result = 0;
@@ -1197,6 +1397,14 @@ public class Olympiad extends ListenersContainer
 		return result;
 	}
 	
+	/**
+	 * Retrieves the completion status of a competition for a specific object.<br>
+	 * It checks if the object exists in the {@code NOBLES} map.<br>
+	 * If it does not exist, it returns {@code 0}.<br>
+	 * Otherwise, it returns the value associated with the {@code COMP_DONE} stat.
+	 * @param objId The unique identifier of the object to check.
+	 * @return The competition completion status as an {@code int}.
+	 */
 	public int getCompetitionDone(int objId)
 	{
 		if ((NOBLES == null) || !NOBLES.containsKey(objId))
@@ -1207,6 +1415,13 @@ public class Olympiad extends ListenersContainer
 		return NOBLES.get(objId).getInt(COMP_DONE);
 	}
 	
+	/**
+	 * Retrieves the number of competitions won by a specific noble.<br>
+	 * It checks if the noble exists in the {@code NOBLES} map.<br>
+	 * If the noble is not found, it returns {@code 0}.
+	 * @param objId The unique identifier of the noble.
+	 * @return The total count of competitions won by the noble.
+	 */
 	public int getCompetitionWon(int objId)
 	{
 		if ((NOBLES == null) || !NOBLES.containsKey(objId))
@@ -1217,6 +1432,14 @@ public class Olympiad extends ListenersContainer
 		return NOBLES.get(objId).getInt(COMP_WON);
 	}
 	
+	/**
+	 * Retrieves the number of lost competitions for a specific noble.<br>
+	 * It checks if the noble exists in the {@code NOBLES} map.<br>
+	 * If the noble is not found, it returns {@code 0}.<br>
+	 * Otherwise, it returns the value associated with {@code COMP_LOST}.
+	 * @param objId The unique identifier of the noble.
+	 * @return The total count of lost competitions.
+	 */
 	public int getCompetitionLost(int objId)
 	{
 		if ((NOBLES == null) || !NOBLES.containsKey(objId))
@@ -1228,9 +1451,10 @@ public class Olympiad extends ListenersContainer
 	}
 	
 	/**
-	 * Gets how many matches a noble character did in the week
-	 * @param objId id of a noble character
-	 * @return number of weekly competitions done
+	 * Retrieves the number of completed competition weeks for a specific noble.<br>
+	 * Returns {@code 0} if the object ID is not found in the records.
+	 * @param objId The unique identifier of the noble.
+	 * @return The count of completed competition weeks.
 	 */
 	public int getCompetitionDoneWeek(int objId)
 	{
@@ -1243,15 +1467,22 @@ public class Olympiad extends ListenersContainer
 	}
 	
 	/**
-	 * Number of remaining matches a noble character can join in the week
-	 * @param objId id of a noble character
-	 * @return difference between maximum allowed weekly matches and currently done weekly matches.
+	 * Calculates the number of matches remaining for a specific object.<br>
+	 * It subtracts the completed matches from the maximum allowed weekly limit.<br>
+	 * The result will never be less than {@code 0}.
+	 * @param objId The unique identifier of the object.
+	 * @return The count of remaining weekly matches.
 	 */
 	public int getRemainingWeeklyMatches(int objId)
 	{
 		return Math.max(OlympiadConfig.OLYMPIAD_MAX_WEEKLY_MATCHES - getCompetitionDoneWeek(objId), 0);
 	}
 	
+	/**
+	 * Removes all noble data from the database.<br>
+	 * Clears the {@code NOBLES} map in memory.<br>
+	 * Logs a warning if a {@code SQLException} occurs during deletion.
+	 */
 	protected void deleteNobles()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1268,15 +1499,23 @@ public class Olympiad extends ListenersContainer
 	}
 	
 	/**
-	 * @param charId the noble object Id.
-	 * @param data the stats set data to add.
-	 * @return the old stats set if the noble is already present, null otherwise.
+	 * Adds a new set of noble statistics to the internal map.<br>
+	 * This method associates the provided {@code StatSet} with a specific character ID.<br>
+	 * If the {@code charId} already exists, it will be updated with the new data.
+	 * @param charId The unique identifier for the character.
+	 * @param data The {@code StatSet} containing the noble statistics to store.
+	 * @return The previous {@code StatSet} associated with the {@code charId}, or {@code null} if there was no previous mapping.
 	 */
 	public static StatSet addNobleStats(int charId, StatSet data)
 	{
 		return NOBLES.put(charId, data);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code Olympiad} class.<br>
+	 * This method provides a global access point to the olympiad manager.
+	 * @return The active {@code Olympiad} instance.
+	 */
 	public static Olympiad getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -47,7 +47,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchList;
 
 /**
- * Olympiad Manager AI.
+ * Manages the artificial intelligence for Olympiad-related events.<br>
+ * This class handles specific logic and behaviors for {@code Olympiad} competitions.
  * @author St3eT
  */
 public class OlyManager extends Script implements IBypassHandler
@@ -77,6 +78,11 @@ public class OlyManager extends Script implements IBypassHandler
 		"arenachange"
 	};
 	
+	/**
+	 * Private constructor for the {@code OlyManager} class.<br>
+	 * This constructor initializes the manager if olympiads are enabled.<br>
+	 * It registers the necessary NPCs and bypass handlers.
+	 */
 	private OlyManager()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -88,6 +94,15 @@ public class OlyManager extends Script implements IBypassHandler
 		}
 	}
 	
+	/**
+	 * Handles various events for the Olympiad Manager script.<br>
+	 * It processes requests like registration, point calculation, and rank display.<br>
+	 * The method returns HTML text to be displayed to the player based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the manager.
+	 * @return A {@code String} containing the HTML response.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -120,12 +135,12 @@ public class OlyManager extends Script implements IBypassHandler
 				{
 					switch (LocalDate.now().get(WeekFields.of(DayOfWeek.MONDAY, 7).weekOfMonth()))
 					{
-						case 1: // First week is class and non-class battles
+						case 1: // First week is class and non-class battles.
 						{
 							htmltext = getHtm(player, "OlyManager-joinMatchClass.html");
 							break;
 						}
-						default: // Rest is only 1v1 non-class matches
+						default: // Rest is only 1v1 non-class matches.
 						{
 							htmltext = getHtm(player, "OlyManager-joinMatch.html");
 							break;
@@ -161,7 +176,7 @@ public class OlyManager extends Script implements IBypassHandler
 				{
 					OlympiadManager.getInstance().registerNoble(player, CompetitionType.NON_CLASSED);
 				}
-				else if (LocalDate.now().get(WeekFields.of(DayOfWeek.MONDAY, 7).weekOfMonth()) == 1) // Only first week is class match possible
+				else if (LocalDate.now().get(WeekFields.of(DayOfWeek.MONDAY, 7).weekOfMonth()) == 1) // Only first week is class match possible.
 				{
 					OlympiadManager.getInstance().registerNoble(player, CompetitionType.CLASSED);
 				}
@@ -204,23 +219,30 @@ public class OlyManager extends Script implements IBypassHandler
 			case "showEquipmentReward":
 			{
 				int multisellId = -1;
-				if (player.getPlayerClass() == PlayerClass.SAYHA_SEER)
+				final PlayerClass playerClass = player.getPlayerClass();
+				switch (playerClass)
 				{
-					multisellId = 926;
-				}
-				else if (player.getPlayerClass() == PlayerClass.EVISCERATOR)
-				{
-					multisellId = 925;
-				}
-				else
-				{
-					for (Entry<CategoryType, Integer> entry : EQUIPMENT_MULTISELL.entrySet())
+					case PlayerClass.SAYHA_SEER:
 					{
-						if (player.isInCategory(entry.getKey()))
+						multisellId = 926;
+						break;
+					}
+					case PlayerClass.EVISCERATOR:
+					{
+						multisellId = 925;
+						break;
+					}
+					default:
+					{
+						for (Entry<CategoryType, Integer> entry : EQUIPMENT_MULTISELL.entrySet())
 						{
-							multisellId = entry.getValue().intValue();
-							break;
+							if (player.isInCategory(entry.getKey()))
+							{
+								multisellId = entry.getValue().intValue();
+								break;
+							}
 						}
+						break;
 					}
 				}
 				
@@ -230,42 +252,42 @@ public class OlyManager extends Script implements IBypassHandler
 				}
 				break;
 			}
-			case "rank_148": // Sigel Phoenix Knight
-			case "rank_149": // Sigel Hell Knight
-			case "rank_150": // Sigel Eva's Templar
-			case "rank_151": // Sigel Shillien Templar
-			case "rank_152": // Tyrr Duelist
-			case "rank_153": // Tyrr Dreadnought
-			case "rank_154": // Tyrr Titan
-			case "rank_155": // Tyrr Grand Khavatari
-			case "rank_156": // Tyrr Maestro
-			case "rank_157": // Tyrr Doombringer
-			case "rank_158": // Othell Adventurer
-			case "rank_159": // Othell Wind Rider
-			case "rank_160": // Othell Ghost Hunter
-			case "rank_161": // Othell Fortune Seeker
-			case "rank_162": // Yul Sagittarius
-			case "rank_163": // Yul Moonlight Sentinel
-			case "rank_164": // Yul Ghost Sentinel
-			case "rank_165": // Yul Trickster
-			case "rank_166": // Feoh Archmage
-			case "rank_167": // Feoh Soultaker
-			case "rank_168": // Feoh Mystic Muse
-			case "rank_169": // Feoh Storm Screamer
-			case "rank_170": // Feoh Soul Hound
-			case "rank_171": // Iss Hierophant
-			case "rank_172": // Iss Sword Muse
-			case "rank_173": // Iss Spectral Dancer
-			case "rank_174": // Iss Dominator
-			case "rank_175": // Iss Doomcryer
-			case "rank_176": // Wynn Arcana Lord
-			case "rank_177": // Wynn Elemental Master
-			case "rank_178": // Wynn Spectral Master
-			case "rank_179": // Aeore Cardinal
-			case "rank_180": // Aeore Eva's Saint
-			case "rank_181": // Aeore Shillien Saint
-			case "rank_188": // Eviscerator
-			case "rank_189": // Sayha's Seer
+			case "rank_148": // Sigel Phoenix Knight.
+			case "rank_149": // Sigel Hell Knight.
+			case "rank_150": // Sigel Eva's Templar.
+			case "rank_151": // Sigel Shillien Templar.
+			case "rank_152": // Tyrr Duelist.
+			case "rank_153": // Tyrr Dreadnought.
+			case "rank_154": // Tyrr Titan.
+			case "rank_155": // Tyrr Grand Khavatari.
+			case "rank_156": // Tyrr Maestro.
+			case "rank_157": // Tyrr Doombringer.
+			case "rank_158": // Othell Adventurer.
+			case "rank_159": // Othell Wind Rider.
+			case "rank_160": // Othell Ghost Hunter.
+			case "rank_161": // Othell Fortune Seeker.
+			case "rank_162": // Yul Sagittarius.
+			case "rank_163": // Yul Moonlight Sentinel.
+			case "rank_164": // Yul Ghost Sentinel.
+			case "rank_165": // Yul Trickster.
+			case "rank_166": // Feoh Archmage.
+			case "rank_167": // Feoh Soultaker.
+			case "rank_168": // Feoh Mystic Muse.
+			case "rank_169": // Feoh Storm Screamer.
+			case "rank_170": // Feoh Soul Hound.
+			case "rank_171": // Iss Hierophant.
+			case "rank_172": // Iss Sword Muse.
+			case "rank_173": // Iss Spectral Dancer.
+			case "rank_174": // Iss Dominator.
+			case "rank_175": // Iss Doomcryer.
+			case "rank_176": // Wynn Arcana Lord.
+			case "rank_177": // Wynn Elemental Master.
+			case "rank_178": // Wynn Spectral Master.
+			case "rank_179": // Aeore Cardinal.
+			case "rank_180": // Aeore Eva's Saint.
+			case "rank_181": // Aeore Shillien Saint.
+			case "rank_188": // Eviscerator.
+			case "rank_189": // Sayha's Seer.
 			{
 				final int classId = Integer.parseInt(event.replace("rank_", ""));
 				final List<String> names = Olympiad.getInstance().getClassLeaderBoard(classId);
@@ -294,6 +316,13 @@ public class OlyManager extends Script implements IBypassHandler
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Player} is noble and whether they have a cursed weapon equipped.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -310,6 +339,15 @@ public class OlyManager extends Script implements IBypassHandler
 		return htmltext;
 	}
 	
+	/**
+	 * Handles bypass commands for the Olympiad manager.<br>
+	 * This method processes requests to list matches or enter observer mode.<br>
+	 * It validates player proximity and registration status before executing actions.
+	 * @param command The raw command string sent by the player.
+	 * @param player The {@code Player} instance sending the command.
+	 * @param bypassOrigin The {@code Creature} that triggered the bypass.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature bypassOrigin)
 	{
@@ -359,7 +397,7 @@ public class OlyManager extends Script implements IBypassHandler
 					}
 					
 					final Location loc = spectatorSpawns.get(getRandom(spectatorSpawns.size()));
-					player.enterOlympiadObserverMode(loc, arenaId);
+					player.getObserverMode().enterOlympiad(loc, arenaId);
 				}
 			}
 			
@@ -373,12 +411,22 @@ public class OlyManager extends Script implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid bypasses for this manager.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return BYPASSES;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code OlyManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new OlyManager();

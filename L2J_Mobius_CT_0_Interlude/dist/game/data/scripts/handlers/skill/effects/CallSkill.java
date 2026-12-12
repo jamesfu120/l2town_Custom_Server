@@ -17,35 +17,55 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Call Skill effect implementation.
+ * This class handles the logic for the {@code CallSkill} effect.<br>
+ * It manages how the skill behaves when triggered in the game world.
  * @author NosBit
  */
 public class CallSkill extends AbstractEffect
 {
 	private final SkillHolder _skill;
 	
-	public CallSkill(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code CallSkill} effect.<br>
+	 * This constructor initializes the skill with specific conditions and statistics.<br>
+	 * It also sets up the internal {@code SkillHolder} using parameters from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public CallSkill(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_skill = new SkillHolder(params.getInt("skillId"), params.getInt("skillLevel", 1));
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It triggers a new skill cast from the {@code effector} onto the {@code effected} target.<br>
+	 * It includes a check to prevent infinite loops by comparing IDs and levels.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the action.
+	 * @param skill The skill being processed.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		// Prevent infinite loop.
 		if ((skill != null) && (skill.getId() == _skill.getSkillId()) && (skill.getLevel() == _skill.getSkillLevel()))
@@ -53,6 +73,6 @@ public class CallSkill extends AbstractEffect
 			return;
 		}
 		
-		effector.makeTriggerCast(_skill.getSkill(), effected, true);
+		SkillCaster.triggerCast(effector, effected, _skill.getSkill());
 	}
 }

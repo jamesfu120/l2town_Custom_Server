@@ -24,17 +24,37 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
- * Something like target self, but party. Used in aura skills.
+ * This class handles skill targets for the entire party.<br>
+ * It functions similarly to a self-target but applies effects to all members of the {@code Party}.<br>
+ * It is primarily used for aura-type skills.
  * @author Nik
  */
 public class MyParty implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.MY_PARTY} value.
+	 * @return The {@code TargetType} enum value for this handler.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.MY_PARTY;
 	}
 	
+	/**
+	 * Determines the valid {@code WorldObject} for a skill based on party membership.<br>
+	 * It checks if the {@code selectedTarget} belongs to the same party as the {@code creature}.<br>
+	 * If they are in the same party, it returns the {@code selectedTarget}.<br>
+	 * Otherwise, it defaults to returning the {@code creature}.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to force the use of the skill.
+	 * @param dontMove Whether to prevent the creature from moving.
+	 * @param sendMessage Whether to send a message to the player.
+	 * @return The validated {@code WorldObject} target.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

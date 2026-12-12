@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
+ * This interface defines the logic for handling {@code AffectObject} mechanics.<br>
+ * It allows the server to process effects applied to specific targets or objects.
  * @author Nik
  */
 public interface IAffectObjectHandler

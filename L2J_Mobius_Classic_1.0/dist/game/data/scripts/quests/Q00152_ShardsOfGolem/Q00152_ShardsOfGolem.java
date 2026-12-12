@@ -66,6 +66,11 @@ public class Q00152_ShardsOfGolem extends Quest
 			{
 				case "30035-03.htm":
 				{
+					if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					giveItems(player, HARRYS_1ST_RECIEPT, 1);
 					htmltext = event;

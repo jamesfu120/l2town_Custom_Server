@@ -18,7 +18,7 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
@@ -26,28 +26,48 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Focus Souls effect implementation.
+ * This class handles the logic for the {@code FocusSouls} skill effect.<br>
+ * It manages how the effect interacts with entities and modifies game stats.
  * @author nBd, Adry_85
  */
 public class FocusSouls extends AbstractEffect
 {
 	private final int _charge;
 	
-	public FocusSouls(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code FocusSouls} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stats.<br>
+	 * It also extracts the charge value from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public FocusSouls(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_charge = params.getInt("charge", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the target is a living {@code Player}.<br>
+	 * If valid, it increases the player's souls based on the charge amount.<br>
+	 * It ensures the soul count does not exceed the maximum limit.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effected.isPlayer() || effected.isAlikeDead())
 		{
@@ -55,13 +75,14 @@ public class FocusSouls extends AbstractEffect
 		}
 		
 		final Player target = effected.asPlayer();
-		final int maxSouls = (int) target.calcStat(Stat.MAX_SOULS, 0, null, null);
+		final int maxSouls = (int) target.getStat().getValue(Stat.MAX_SOULS, 0);
 		if (maxSouls > 0)
 		{
 			final int amount = _charge;
-			if ((target.getChargedSouls() < maxSouls))
+			final int chargedSouls = target.getChargedSouls();
+			if ((chargedSouls < maxSouls))
 			{
-				final int count = ((target.getChargedSouls() + amount) <= maxSouls) ? amount : (maxSouls - target.getChargedSouls());
+				final int count = ((chargedSouls + amount) <= maxSouls) ? amount : (maxSouls - chargedSouls);
 				target.increaseSouls(count);
 			}
 			else

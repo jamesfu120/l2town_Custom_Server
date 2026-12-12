@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.mechanics.siege;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * Fort Siege Spawn.
+ * Represents a specific location for spawning entities during a fort siege.<br>
+ * This class extends {@code Location} to provide specialized data for siege mechanics.
  * @author xban1x
  */
 public class FortSpawnHolder extends Location
@@ -28,6 +29,17 @@ public class FortSpawnHolder extends Location
 	private final int _fortId;
 	private final int _id;
 	
+	/**
+	 * Creates a new {@code FortSpawnHolder} instance.<br>
+	 * This constructor initializes the spawn location and its associated IDs.
+	 * @param fortId The unique identifier for the fort.
+	 * @param x The X coordinate of the spawn point.
+	 * @param y The Y coordinate of the spawn point.
+	 * @param z The Z coordinate of the spawn point.
+	 * @param heading The rotation angle of the spawn point.
+	 * @param npcId The ID of the NPC to be spawned.
+	 * @param id The unique identifier for this specific spawn holder.
+	 */
 	public FortSpawnHolder(int fortId, int x, int y, int z, int heading, int npcId, int id)
 	{
 		super(x, y, z, heading);
@@ -36,20 +48,31 @@ public class FortSpawnHolder extends Location
 		_id = id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the fort.<br>
+	 * This value is used to identify which specific fort this spawn belongs to.
+	 * @return The {@code int} ID of the fort.
+	 */
 	public int getFortId()
 	{
 		return _fortId;
 	}
 	
 	/**
-	 * Gets the NPC ID.
-	 * @return the NPC ID
+	 * Retrieves the unique identifier for the NPC.<br>
+	 * This value is used to identify which NPC spawns at this location.
+	 * @return The {@code int} ID of the NPC.
 	 */
 	public int getId()
 	{
 		return _npcId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this message.<br>
+	 * This value is used to identify specific messages within the system.
+	 * @return The {@code int} ID of the message.
+	 */
 	public int getMessageId()
 	{
 		return _id;

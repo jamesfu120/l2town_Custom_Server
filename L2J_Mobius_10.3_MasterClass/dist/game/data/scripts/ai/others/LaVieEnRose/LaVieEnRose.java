@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExResponseResetList;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowBeautyMenu;
 
 /**
- * La Vie En Rose AI.
+ * This class handles the artificial intelligence for the {@code LaVieEnRose} script.<br>
+ * It manages NPC behaviors and interactions related to this specific game mechanic.
  * @author Sdw
  */
 public class LaVieEnRose extends Script
@@ -39,6 +40,10 @@ public class LaVieEnRose extends Script
 	private static final int LA_VIE_EN_ROSE = 33825;
 	private static final int BEAUTY_SHOP_HELPER = 33854;
 	
+	/**
+	 * Private constructor for the {@code LaVieEnRose} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private LaVieEnRose()
 	{
 		addStartNpc(LA_VIE_EN_ROSE);
@@ -47,6 +52,14 @@ public class LaVieEnRose extends Script
 		addSpawnId(BEAUTY_SHOP_HELPER);
 	}
 	
+	/**
+	 * Handles specific events for the La Vie En Rose script.<br>
+	 * It processes interactions like beauty changes and appearance restoration.<br>
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -94,23 +107,6 @@ public class LaVieEnRose extends Script
 				}
 				break;
 			}
-			case "SPAM_TEXT":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_BEAUTY_SHOP_IS_OPEN_COME_ON_IN);
-				startQuestTimer("SPAM_TEXT2", 2500, npc, null);
-				break;
-			}
-			case "SPAM_TEXT2":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_CAN_LOOK_GOOD_TOO_BUDDY_COME_ON_COME_ON);
-				startQuestTimer("SPAM_TEXT3", 2500, npc, null);
-				break;
-			}
-			case "SPAM_TEXT3":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.EVERYONE_COME_ON_LET_S_GO_GANGNAM_STYLE);
-				break;
-			}
 			case "cancel":
 			default:
 			{
@@ -121,6 +117,44 @@ public class LaVieEnRose extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the timer events for the La Vie En Rose script.<br>
+	 * It manages NPC dialogue sequences and spam messages.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "SPAM_TEXT":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_BEAUTY_SHOP_IS_OPEN_COME_ON_IN);
+				startScriptTimer("SPAM_TEXT2", 2500, npc);
+				break;
+			}
+			case "SPAM_TEXT2":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_CAN_LOOK_GOOD_TOO_BUDDY_COME_ON_COME_ON);
+				startScriptTimer("SPAM_TEXT3", 2500, npc);
+				break;
+			}
+			case "SPAM_TEXT3":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.EVERYONE_COME_ON_LET_S_GO_GANGNAM_STYLE);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Checks if a {@code Player} is allowed to access the beauty shop.<br>
+	 * It verifies that the player is not in olympiad mode or registered for an event.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player can use the shop, otherwise {@code false}.
+	 */
 	private boolean canUseBeautyShop(Player player)
 	{
 		if (player.isInOlympiadMode() || OlympiadManager.getInstance().isRegistered(player))
@@ -146,18 +180,35 @@ public class LaVieEnRose extends Script
 		return true;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("SPAM_TEXT", (5 * 60 * 1000), npc, null, true);
+		startScriptTimer("SPAM_TEXT", (5 * 60 * 1000), npc, true);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code LaVieEnRose} application.<br>
+	 * It initializes a new instance of the {@code LaVieEnRose} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new LaVieEnRose();

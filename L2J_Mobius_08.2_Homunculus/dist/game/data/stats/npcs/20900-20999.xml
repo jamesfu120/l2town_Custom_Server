@@ -115,7 +115,7 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.5</sNpcPropHpRate>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai type="ARCHER" clanHelpRange="300" aggroRange="450">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -1338,7 +1338,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192256" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="34" />
 				<run ground="174" />
@@ -1436,7 +1436,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192256" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="34" />
 				<run ground="174" />
@@ -1539,7 +1539,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192256" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="34" />
 				<run ground="174" />
@@ -1638,7 +1638,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192256" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="174" />
@@ -1743,7 +1743,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="961280" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="27" />
 				<run ground="174" />
@@ -1843,7 +1843,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192256" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="7113" magical="3254" />
+			<defence physical="7113" magical="3254" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1942,7 +1942,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192256" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="7113" magical="3254" />
+			<defence physical="7113" magical="3254" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />

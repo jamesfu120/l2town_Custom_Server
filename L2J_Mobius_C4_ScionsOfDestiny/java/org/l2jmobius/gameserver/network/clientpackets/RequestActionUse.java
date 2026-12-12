@@ -25,9 +25,10 @@ import org.l2jmobius.gameserver.ai.Action;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.ai.NextAction;
 import org.l2jmobius.gameserver.ai.SummonAI;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.PetSkillData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
+import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
@@ -37,7 +38,9 @@ import org.l2jmobius.gameserver.entity.actor.instance.BabyPet;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.actor.instance.SiegeFlag;
 import org.l2jmobius.gameserver.entity.actor.instance.StaticObject;
-import org.l2jmobius.gameserver.mechanics.effects.EffectType;
+import org.l2jmobius.gameserver.managers.CastleManager;
+import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
+import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -49,7 +52,8 @@ import org.l2jmobius.gameserver.network.serverpackets.RecipeShopManageList;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
 /**
- * @version $Revision: 1.11.2.7.2.9 $ $Date: 2005/04/06 16:13:48 $
+ * This class handles the {@code RequestActionUse} packet sent by the client.<br>
+ * It processes requests for using various in-game actions such as items or skills. The packet is used to trigger interactions between the player and the game world.
  */
 public class RequestActionUse extends ClientPacket
 {
@@ -139,9 +143,9 @@ public class RequestActionUse extends ClientPacket
 			}
 			case 16: // Attack (Pets)
 			{
-				if (validateSummon(player, summon, true) && summon.canAttack(_ctrlPressed))
+				if (validateSummon(player, summon, true) && summon.canAttack(player.getTarget(), _ctrlPressed))
 				{
-					summon.doSummonAttack(target);
+					summon.doAttack(target);
 				}
 				break;
 			}
@@ -207,9 +211,9 @@ public class RequestActionUse extends ClientPacket
 			}
 			case 22: // Attack (Servitors)
 			{
-				if (validateSummon(player, summon, false) && summon.canAttack(_ctrlPressed))
+				if (validateSummon(player, summon, false) && summon.canAttack(player.getTarget(), _ctrlPressed))
 				{
-					summon.doSummonAttack(target);
+					summon.doAttack(target);
 				}
 				break;
 			}
@@ -226,9 +230,12 @@ public class RequestActionUse extends ClientPacket
 				player.tryOpenPrivateBuyStore();
 				break;
 			}
-			case 32: // Wild Hog Cannon - Wild Cannon
+			case 32: // Wild Hog Cannon - Mode Change
 			{
-				useSkill(player, "DDMagic", false);
+				if (validateSummon(player, summon, false) && summon.isServitor())
+				{
+					summon.asServitor().switchSiegeMode();
+				}
 				break;
 			}
 			case 36: // Soulless - Toxic Smoke
@@ -387,9 +394,13 @@ public class RequestActionUse extends ClientPacket
 			}
 			case 1000: // Siege Golem - Siege Hammer
 			{
-				if ((target != null) && target.isDoor())
+				if ((target != null) && (target.isDoor() || (target instanceof SiegeFlag)))
 				{
 					useSkill(player, 4079, false);
+				}
+				else
+				{
+					player.sendPacket(SystemMessageId.TARGET_IS_INCORRECT);
 				}
 				break;
 			}
@@ -601,10 +612,13 @@ public class RequestActionUse extends ClientPacket
 	}
 	
 	/**
-	 * Use the sit action.
-	 * @param player the player trying to sit
-	 * @param target the target to sit, throne, bench or chair
-	 * @return {@code true} if the player can sit, {@code false} otherwise
+	 * Checks if a {@code Player} can perform the sit action on a {@code WorldObject}.<br>
+	 * This method toggles the sitting state of the player.<br>
+	 * It prevents sitting if the player is currently mounted.<br>
+	 * It also handles clearing fake death effects during this transition.
+	 * @param player The {@code Player} attempting to sit or stand up.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @return {@code true} if the action was successful, {@code false} otherwise.
 	 */
 	protected boolean useSit(Player player, WorldObject target)
 	{
@@ -613,18 +627,20 @@ public class RequestActionUse extends ClientPacket
 			return false;
 		}
 		
-		if (!player.isSitting() && (target instanceof StaticObject) && (((StaticObject) target).getType() == 1) && player.isInsideRadius2D(target, StaticObject.INTERACTION_DISTANCE))
+		if (!player.isSitting() && (target instanceof StaticObject) && (((StaticObject) target).getType() == 1) && player.isInsideRadius2D(target, StaticObject.INTERACTION_DISTANCE) && isOwnThrone(player, target) && !isThroneTaken(target))
 		{
-			final ChairSit cs = new ChairSit(player, target.getId());
+			final int throneId = target.getId();
+			final ChairSit cs = new ChairSit(player, throneId);
 			player.sendPacket(cs);
 			player.sitDown();
+			player.setThroneId(throneId);
 			player.broadcastPacket(cs);
 			return true;
 		}
 		
 		if (player.isFakeDeath())
 		{
-			player.stopEffects(EffectType.FAKE_DEATH);
+			player.stopEffects(EffectFlag.FAKE_DEATH);
 		}
 		else if (player.isSitting())
 		{
@@ -639,12 +655,44 @@ public class RequestActionUse extends ClientPacket
 	}
 	
 	/**
-	 * Cast a skill for active summon.<br>
-	 * Target is specified as a parameter but can be overwrited or ignored depending on skill type.
-	 * @param player the Player
-	 * @param skillId the skill Id to be casted by the summon
-	 * @param target the target to cast the skill on, overwritten or ignored depending on skill type
-	 * @param pet if {@code true} it'll validate a pet, if {@code false} it will validate a servitor
+	 * Checks whether the throne stands in a castle owned by the clan of the player.
+	 * @param player The {@code Player} trying to sit on the throne.
+	 * @param throne The throne static object.
+	 * @return {@code true} if the clan of the player owns the castle of the throne.
+	 */
+	private static boolean isOwnThrone(Player player, WorldObject throne)
+	{
+		final Castle castle = CastleManager.getInstance().getCastle(throne);
+		return (castle != null) && (player.getClanId() > 0) && (castle.getOwnerId() == player.getClanId());
+	}
+	
+	/**
+	 * Checks whether a seated player already holds the throne; a later sitter then sits down beside it.
+	 * @param throne The throne static object.
+	 * @return {@code true} if a seated player holds the throne.
+	 */
+	private static boolean isThroneTaken(WorldObject throne)
+	{
+		final int throneId = throne.getId();
+		for (Player sitter : World.getVisibleObjectsInRange(throne, Player.class, StaticObject.INTERACTION_DISTANCE))
+		{
+			if (sitter.isSitting() && (sitter.getThroneId() == throneId))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Executes a specific skill for a player's summon.<br>
+	 * This method validates the summon and checks if it can use the requested skill.<br>
+	 * It then applies the skill to the target object or switches the stance mode.
+	 * @param player The {@code Player} who owns the summon.
+	 * @param skillId The unique identifier for the skill to be used.
+	 * @param target The {@code WorldObject} that will receive the skill effect.
+	 * @param pet A boolean indicating if the summon is a pet.
 	 */
 	private void useSkill(Player player, int skillId, WorldObject target, boolean pet)
 	{
@@ -654,15 +702,17 @@ public class RequestActionUse extends ClientPacket
 			return;
 		}
 		
-		if (!canControl(player, summon))
+		// Switch Stance stays usable, otherwise the pet can never switch back.
+		if ((skillId != SWITCH_STANCE_ID) && (summon instanceof BabyPet) && !((BabyPet) summon).isInSupportMode())
 		{
+			player.sendMessage("A pet on auxiliary mode cannot use skills.");
 			return;
 		}
 		
 		int level = 0;
 		if (summon.isPet())
 		{
-			level = PetDataTable.getInstance().getPetData(summon.getId()).getAvailableLevel(skillId, summon.getLevel());
+			level = PetData.getInstance().getPetData(summon.getId()).getAvailableLevel(skillId, summon.getLevel());
 		}
 		else
 		{
@@ -672,7 +722,7 @@ public class RequestActionUse extends ClientPacket
 		if (level > 0)
 		{
 			summon.setTarget(target);
-			summon.useMagic(SkillData.getInstance().getSkill(skillId, level), _ctrlPressed, _shiftPressed);
+			summon.useMagic(SkillData.getInstance().getSkill(skillId, level), null, _ctrlPressed, _shiftPressed);
 		}
 		
 		if (skillId == SWITCH_STANCE_ID)
@@ -681,22 +731,20 @@ public class RequestActionUse extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Executes a specific skill for a player's summon.<br>
+	 * This method validates the summon and checks if it is allowed to use skills.<br>
+	 * It then applies the skill from the provided name to the target object.
+	 * @param player The {@code Player} who owns the summon.
+	 * @param skillName The name of the skill to be used.
+	 * @param target The {@code WorldObject} that will receive the skill effect.
+	 * @param pet A boolean indicating if the action is performed by a pet.
+	 */
 	private void useSkill(Player player, String skillName, WorldObject target, boolean pet)
 	{
 		final Summon summon = player.getSummon();
 		if (!validateSummon(player, summon, pet))
 		{
-			return;
-		}
-		
-		if (!canControl(player, summon))
-		{
-			return;
-		}
-		
-		if ((summon instanceof BabyPet) && !((BabyPet) summon).isInSupportMode())
-		{
-			player.sendMessage("A pet on auxiliary mode cannot use skills.");
 			return;
 		}
 		
@@ -709,8 +757,15 @@ public class RequestActionUse extends ClientPacket
 		final Skill skill = skillHolder.getSkill();
 		if (skill != null)
 		{
+			// Switch Stance stays usable, otherwise the pet can never switch back.
+			if ((skill.getId() != SWITCH_STANCE_ID) && (summon instanceof BabyPet) && !((BabyPet) summon).isInSupportMode())
+			{
+				player.sendMessage("A pet on auxiliary mode cannot use skills.");
+				return;
+			}
+			
 			summon.setTarget(target);
-			summon.useMagic(skill, _ctrlPressed, _shiftPressed);
+			summon.useMagic(skill, null, _ctrlPressed, _shiftPressed);
 			if (skill.getId() == SWITCH_STANCE_ID)
 			{
 				summon.switchMode();
@@ -718,29 +773,13 @@ public class RequestActionUse extends ClientPacket
 		}
 	}
 	
-	private boolean canControl(Player player, Summon summon)
-	{
-		if ((summon instanceof BabyPet) && !((BabyPet) summon).isInSupportMode())
-		{
-			player.sendMessage("A pet on auxiliary mode cannot use skills.");
-			return false;
-		}
-		
-		if (summon.isPet() && ((summon.getLevel() - player.getLevel()) > 20))
-		{
-			player.sendMessage("Your pet is too high level to control.");
-			return false;
-		}
-		
-		return true;
-	}
-	
 	/**
-	 * Cast a skill for active summon.<br>
-	 * Target is retrieved from owner's target, then validated by overloaded method useSkill(int, Creature).
-	 * @param player the Player
-	 * @param skillId the skill Id to use
-	 * @param pet if {@code true} it'll validate a pet, if {@code false} it will validate a servitor
+	 * Executes a specific skill for the given {@code Player}.<br>
+	 * This method handles the logic of triggering a skill by its ID.<br>
+	 * It determines if the skill is cast by the player or their pet.
+	 * @param player The {@code Player} who is casting the skill.
+	 * @param skillId The unique identifier for the skill to be used.
+	 * @param pet A boolean indicating if the skill should be cast by a pet.
 	 */
 	private void useSkill(Player player, int skillId, boolean pet)
 	{
@@ -748,11 +787,12 @@ public class RequestActionUse extends ClientPacket
 	}
 	
 	/**
-	 * Cast a skill for active summon.<br>
-	 * Target is retrieved from owner's target, then validated by overloaded method useSkill(int, Creature).
-	 * @param player the Player
-	 * @param skillName the skill name to use
-	 * @param pet if {@code true} it'll validate a pet, if {@code false} it will validate a servitor
+	 * Executes a specific skill for a {@code Player}.<br>
+	 * This method handles the logic of using a skill by its name.<br>
+	 * It determines if the action is performed by a pet based on the provided boolean.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param skillName The unique name of the skill to be used.
+	 * @param pet A boolean indicating if the skill should be cast by a pet.
 	 */
 	private void useSkill(Player player, String skillName, boolean pet)
 	{
@@ -760,11 +800,13 @@ public class RequestActionUse extends ClientPacket
 	}
 	
 	/**
-	 * Validates the given summon and sends a system message to the master.
-	 * @param player the game client
-	 * @param summon the summon to validate
-	 * @param checkPet if {@code true} it'll validate a pet, if {@code false} it will validate a servitor
-	 * @return {@code true} if the summon is not null and whether is a pet or a servitor depending on {@code checkPet} value, {@code false} otherwise
+	 * Validates if the player can control a specific summon.<br>
+	 * Checks if the summon is a valid pet or servitor based on the provided flag.<br>
+	 * Verifies that the summon is not uncontrollable or betrayed.
+	 * @param player The {@code Player} attempting to use the summon.
+	 * @param summon The {@code Summon} entity being validated.
+	 * @param checkPet A boolean indicating whether to validate a pet instead of a servitor.
+	 * @return {@code true} if the summon is valid and controllable, {@code false} otherwise.
 	 */
 	private boolean validateSummon(Player player, Summon summon, boolean checkPet)
 	{
@@ -798,9 +840,11 @@ public class RequestActionUse extends ClientPacket
 	}
 	
 	/**
-	 * Try to broadcast SocialAction
-	 * @param player the Player
-	 * @param id the social action Id to broadcast
+	 * Attempts to broadcast a social action for a specific player.<br>
+	 * This method checks if the {@code Player} is allowed to perform social actions.<br>
+	 * If successful, it sends a {@code SocialAction} packet with the provided {@code id}.
+	 * @param player The {@code Player} who will initiate the action.
+	 * @param id The unique identifier for the social action.
 	 */
 	private void tryBroadcastSocial(Player player, int id)
 	{

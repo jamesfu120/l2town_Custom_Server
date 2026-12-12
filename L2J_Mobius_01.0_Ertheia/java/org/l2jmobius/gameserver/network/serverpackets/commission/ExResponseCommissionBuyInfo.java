@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet sends information about a commission item purchase to the client.<br>
+ * It is used to update the UI with details regarding the purchased {@code CommissionItem}.
  * @author NosBit
  */
 public class ExResponseCommissionBuyInfo extends AbstractItemPacket
@@ -31,6 +33,11 @@ public class ExResponseCommissionBuyInfo extends AbstractItemPacket
 	
 	private final CommissionItem _commissionItem;
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionBuyInfo} packet.<br>
+	 * This constructor initializes the packet with specific commission item data.
+	 * @param commissionItem The {@code CommissionItem} to be included in the response.
+	 */
 	public ExResponseCommissionBuyInfo(CommissionItem commissionItem)
 	{
 		_commissionItem = commissionItem;

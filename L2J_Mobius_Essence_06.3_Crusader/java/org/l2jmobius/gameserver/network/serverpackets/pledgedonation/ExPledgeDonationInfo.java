@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding pledged donations to the client.<br>
+ * It is used to synchronize donation data between the server and the player.
  * @author Berezkin Nikolay
  */
 public class ExPledgeDonationInfo extends ServerPacket
@@ -33,6 +35,12 @@ public class ExPledgeDonationInfo extends ServerPacket
 	private final int _curPoints;
 	private final boolean _accepted;
 	
+	/**
+	 * Creates a new {@code ExPledgeDonationInfo} object.<br>
+	 * This constructor initializes the donation points and acceptance status.
+	 * @param curPoints The current number of points available.
+	 * @param accepted Whether the pledge has been accepted.
+	 */
 	public ExPledgeDonationInfo(int curPoints, boolean accepted)
 	{
 		_curPoints = curPoints;

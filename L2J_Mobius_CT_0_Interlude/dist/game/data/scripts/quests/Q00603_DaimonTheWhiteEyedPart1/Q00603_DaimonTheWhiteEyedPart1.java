@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Daimon the White-Eyed - Part 1 (603)
+ */
 public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 {
 	// NPCs
@@ -82,6 +85,11 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 		{
 			case "31683-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 73))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -115,30 +123,55 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 			}
 			case "31548-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, BROKEN_CRYSTAL, 1);
 				break;
 			}
 			case "31549-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				giveItems(player, BROKEN_CRYSTAL, 1);
 				break;
 			}
 			case "31550-02.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				giveItems(player, BROKEN_CRYSTAL, 1);
 				break;
 			}
 			case "31551-02.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				giveItems(player, BROKEN_CRYSTAL, 1);
 				break;
 			}
 			case "31552-02.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				giveItems(player, BROKEN_CRYSTAL, 1);
 				break;

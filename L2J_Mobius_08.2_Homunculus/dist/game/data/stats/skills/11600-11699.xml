@@ -288,22 +288,22 @@
 			<value level="2">222</value>
 			<value level="3">245</value>
 			<value level="4">266</value>
-			<value level="5">286</value>
-			<value level="6">307</value>
-			<value level="7">328</value>
-			<value level="8">349</value>
-			<value level="9">370</value>
+			<value level="5">287</value>
+			<value level="6">308</value>
+			<value level="7">329</value>
+			<value level="8">350</value>
+			<value level="9">371</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">50</value>
 			<value level="2">56</value>
 			<value level="3">61</value>
 			<value level="4">66</value>
-			<value level="5">72</value>
-			<value level="6">77</value>
-			<value level="7">82</value>
-			<value level="8">87</value>
-			<value level="9">92</value>
+			<value level="5">71</value>
+			<value level="6">76</value>
+			<value level="7">81</value>
+			<value level="8">86</value>
+			<value level="9">91</value>
 		</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
@@ -396,12 +396,23 @@
 			<value level="2">222</value>
 			<value level="3">245</value>
 			<value level="4">266</value>
-			<value level="5">286</value>
-			<value level="6">308</value>
+			<value level="5">287</value>
+			<value level="6">309</value>
 			<value level="7">330</value>
 			<value level="8">351</value>
-			<value level="9">373</value>
+			<value level="9">372</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">50</value>
+			<value level="2">56</value>
+			<value level="3">61</value>
+			<value level="4">66</value>
+			<value level="5">71</value>
+			<value level="6">76</value>
+			<value level="7">82</value>
+			<value level="8">88</value>
+			<value level="9">94</value>
+		</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<conditions>
 			<condition name="OpTargetPc" />
@@ -486,6 +497,8 @@
 		<effectPoint>566</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>83</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
@@ -596,6 +609,8 @@
 		<effectPoint>566</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>83</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
@@ -1137,16 +1152,16 @@
 		<hitTime>3000</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<mpConsume>
-			<value level="1">255</value>
+			<value level="1">256</value>
 			<value level="2">342</value>
 			<value level="3">427</value>
-			<value level="4">512</value>
+			<value level="4">513</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">64</value>
+			<value level="1">63</value>
 			<value level="2">85</value>
 			<value level="3">107</value>
-			<value level="4">128</value>
+			<value level="4">127</value>
 		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
@@ -1228,16 +1243,16 @@
 		<hitTime>3000</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<mpConsume>
-			<value level="1">255</value>
+			<value level="1">256</value>
 			<value level="2">342</value>
 			<value level="3">427</value>
-			<value level="4">512</value>
+			<value level="4">513</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">64</value>
+			<value level="1">63</value>
 			<value level="2">85</value>
 			<value level="3">107</value>
-			<value level="4">128</value>
+			<value level="4">127</value>
 		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>

@@ -17,32 +17,51 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.CastleManager;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Take Castle effect implementation.
+ * This class handles the logic for the {@code TakeCastle} skill effect.<br>
+ * It manages the transition of castle ownership between different sides.
  * @author Adry_85
  */
 public class TakeCastle extends AbstractEffect
 {
-	public TakeCastle(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code TakeCastle} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public TakeCastle(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the {@code effector} is a player.<br>
+	 * If it is, it engraves the castle for the player's clan onto the {@code effected} creature.
+	 * @param effector The creature that triggers the effect.
+	 * @param effected The creature that receives the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effector.isPlayer())
 		{

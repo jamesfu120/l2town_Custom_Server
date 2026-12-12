@@ -18,32 +18,28 @@ package org.l2jmobius.loginserver.network.gameserverpackets.receive;
 
 import java.util.logging.Logger;
 
+import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
+import org.l2jmobius.loginserver.GameServerThread;
 import org.l2jmobius.loginserver.data.GameServerTable;
-import org.l2jmobius.loginserver.network.AbstractGameServerPacket;
+import org.l2jmobius.loginserver.data.GameServerTable.GameServerInfo;
 
 /**
+ * Handles the reception of server status information from the game server.<br>
+ * This packet allows the login server to update its internal state regarding active servers.
  * @author -Wooden-
  */
-public class ServerStatus extends AbstractGameServerPacket
+public class ServerStatus extends SimpleReadablePacket
 {
 	protected static final Logger LOGGER = Logger.getLogger(ServerStatus.class.getName());
 	
-	public static final String[] STATUS_STRING =
-	{
-		"Auto",
-		"Good",
-		"Normal",
-		"Full",
-		"Down",
-		"Gm Only"
-	};
-	
+	// Server list ids.
 	public static final int SERVER_LIST_STATUS = 0x01;
 	public static final int SERVER_LIST_CLOCK = 0x02;
 	public static final int SERVER_LIST_SQUARE_BRACKET = 0x03;
 	public static final int MAX_PLAYERS = 0x04;
 	public static final int TEST_SERVER = 0x05;
 	
+	// Server status.
 	public static final int STATUS_AUTO = 0x00;
 	public static final int STATUS_GOOD = 0x01;
 	public static final int STATUS_NORMAL = 0x02;
@@ -54,61 +50,53 @@ public class ServerStatus extends AbstractGameServerPacket
 	public static final int ON = 0x01;
 	public static final int OFF = 0x00;
 	
-	public ServerStatus(byte[] decrypt, int serverId)
+	/**
+	 * Initializes a new {@code ServerStatus} packet.<br>
+	 * This constructor reads the server information from the provided data.<br>
+	 * It updates the registered game server details based on the received values.
+	 * @param decrypt The decrypted byte array containing the packet data.
+	 * @param server The {@code GameServerThread} instance associated with this status update.
+	 */
+	public ServerStatus(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);
-		final int size = readInt();
-		for (int i = 0; i < size; i++)
+		readByte(); // Packet id, it is already processed.
+		
+		final GameServerInfo gsi = GameServerTable.getInstance().getRegisteredGameServerById(server.getServerId());
+		if (gsi != null)
 		{
-			final int type = readInt();
-			final int value = readInt();
-			switch (type)
+			final int size = readInt();
+			for (int i = 0; i < size; i++)
 			{
-				case SERVER_LIST_STATUS:
+				final int type = readInt();
+				final int value = readInt();
+				switch (type)
 				{
-					GameServerTable.getInstance().setStatus(value, serverId);
-					break;
-				}
-				case SERVER_LIST_CLOCK:
-				{
-					if (value == ON)
+					case SERVER_LIST_STATUS:
 					{
-						GameServerTable.getInstance().setClock(true, serverId);
+						gsi.setStatus(value);
+						break;
 					}
-					else
+					case SERVER_LIST_SQUARE_BRACKET:
 					{
-						GameServerTable.getInstance().setClock(false, serverId);
+						gsi.setShowingBrackets(value == ON);
+						break;
 					}
-					break;
-				}
-				case SERVER_LIST_SQUARE_BRACKET:
-				{
-					if (value == ON)
+					case MAX_PLAYERS:
 					{
-						GameServerTable.getInstance().setBracket(true, serverId);
+						gsi.setMaxPlayers(value);
+						break;
 					}
-					else
+					case SERVER_LIST_CLOCK:
 					{
-						GameServerTable.getInstance().setBracket(false, serverId);
+						gsi.setShowingClock(value == ON);
+						break;
 					}
-					break;
-				}
-				case TEST_SERVER:
-				{
-					if (value == ON)
+					case TEST_SERVER:
 					{
-						GameServerTable.getInstance().setTestServer(true, serverId);
+						gsi.setTestServer(value == ON);
+						break;
 					}
-					else
-					{
-						GameServerTable.getInstance().setTestServer(false, serverId);
-					}
-					break;
-				}
-				case MAX_PLAYERS:
-				{
-					GameServerTable.getInstance().setMaxPlayers(value, serverId);
-					break;
 				}
 			}
 		}

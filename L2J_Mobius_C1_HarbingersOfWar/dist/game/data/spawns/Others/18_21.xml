@@ -1,333 +1,767 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="gludio_t18_21_001">
+		<territories>
+			<territory name="gludio_t18_21_001" minZ="-3765" maxZ="-3365">
+				<node x="-65310" y="98528" />
+				<node x="-61074" y="98496" />
+				<node x="-61382" y="100880" />
+				<node x="-62778" y="104812" />
+				<node x="-65354" y="104564" />
+			</territory>
+		</territories>
+		<npc id="20335" count="6" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20358" count="7" respawnTime="35sec" /> <!-- Ratman Hunter -->
+		<npc id="20043" count="7" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t18_21_002">
+		<territories>
+			<territory name="gludio_t18_21_002" minZ="-3750" maxZ="-3350">
+				<node x="-65340" y="104635" />
+				<node x="-62832" y="104947" />
+				<node x="-62560" y="109443" />
+				<node x="-63004" y="110907" />
+				<node x="-65368" y="112083" />
+			</territory>
+		</territories>
+		<npc id="20335" count="7" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20358" count="7" respawnTime="35sec" /> <!-- Ratman Hunter -->
+		<npc id="20043" count="6" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t18_21_003">
+		<territories>
+			<territory name="gludio_t18_21_003" minZ="-3850" maxZ="-3450">
+				<node x="-60532" y="98374" />
+				<node x="-55376" y="98378" />
+				<node x="-55312" y="100334" />
+				<node x="-58108" y="103974" />
+				<node x="-60192" y="101778" />
+				<node x="-60680" y="100486" />
+			</territory>
+		</territories>
+		<npc id="20335" count="6" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20358" count="7" respawnTime="35sec" /> <!-- Ratman Hunter -->
+		<npc id="20043" count="6" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t18_21_004">
+		<territories>
+			<territory name="gludio_t18_21_004" minZ="-3864" maxZ="-2664">
+				<node x="-55202" y="98458" />
+				<node x="-40094" y="98470" />
+				<node x="-42494" y="102338" />
+				<node x="-49326" y="102278" />
+				<node x="-55118" y="100322" />
+			</territory>
+		</territories>
+		<npc id="20335" count="10" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20358" count="10" respawnTime="35sec" /> <!-- Ratman Hunter -->
+		<npc id="20043" count="9" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t18_21_005">
+		<territories>
+			<territory name="gludio_t18_21_005" minZ="-3822" maxZ="-2422">
+				<node x="-39979" y="98551" />
+				<node x="-33139" y="98535" />
+				<node x="-33139" y="101515" />
+				<node x="-37835" y="103371" />
+				<node x="-41579" y="101131" />
+			</territory>
+		</territories>
+		<npc id="20335" count="8" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20358" count="8" respawnTime="35sec" /> <!-- Ratman Hunter -->
+		<npc id="20043" count="8" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t18_21_006">
+		<territories>
+			<territory name="gludio_t18_21_006" minZ="-3834" maxZ="-3634">
+				<node x="-61017" y="101512" />
+				<node x="-57337" y="106396" />
+				<node x="-62029" y="108992" />
+				<node x="-62421" y="105676" />
+			</territory>
+		</territories>
+		<npc id="20335" count="8" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20038" count="8" respawnTime="35sec" /> <!-- Poison Spider -->
+		<npc id="20358" count="8" respawnTime="35sec" /> <!-- Ratman Hunter -->
+	</spawn>
+	<spawn name="gludio_t18_21_007">
+		<territories>
+			<territory name="gludio_t18_21_007" minZ="-3813" maxZ="-2813">
+				<node x="-61760" y="109896" />
+				<node x="-58228" y="107760" />
+				<node x="-55004" y="110200" />
+				<node x="-60000" y="114592" />
+				<node x="-63332" y="112100" />
+			</territory>
+		</territories>
+		<npc id="20510" count="6" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="6" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="6" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="6" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_21_010">
+		<territories>
+			<territory name="gludio_t18_21_010" minZ="-3599" maxZ="-2949">
+				<node x="-61553" y="116833" />
+				<node x="-59493" y="115257" />
+				<node x="-57529" y="117149" />
+				<node x="-59009" y="118809" />
+			</territory>
+		</territories>
+		<npc id="20510" count="2" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="2" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="2" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_21_011">
+		<territories>
+			<territory name="gludio_t18_21_011" minZ="-3641" maxZ="-3241">
+				<node x="-65446" y="116638" />
+				<node x="-61938" y="116358" />
+				<node x="-62338" y="116986" />
+				<node x="-65446" y="118362" />
+			</territory>
+		</territories>
+		<npc id="20510" count="1" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="1" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="1" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="1" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_21_012">
+		<territories>
+			<territory name="gludio_t18_21_012" minZ="-3433" maxZ="-2983">
+				<node x="-63328" y="121544" />
+				<node x="-60516" y="120780" />
+				<node x="-58456" y="120844" />
+				<node x="-58388" y="122628" />
+				<node x="-62180" y="122504" />
+			</territory>
+		</territories>
+		<npc id="20510" count="1" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="1" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="1" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="1" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_21_013">
+		<territories>
+			<territory name="gludio_t18_21_013" minZ="-3229" maxZ="-2779">
+				<node x="-57380" y="117222" />
+				<node x="-55760" y="117130" />
+				<node x="-54656" y="119086" />
+				<node x="-56836" y="121630" />
+				<node x="-58940" y="118922" />
+			</territory>
+		</territories>
+		<npc id="20510" count="2" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="2" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="2" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_21_017">
+		<territories>
+			<territory name="gludio_t18_21_017" minZ="-3440" maxZ="-2590">
+				<node x="-49352" y="121149" />
+				<node x="-44584" y="120277" />
+				<node x="-42856" y="122285" />
+				<node x="-46096" y="124853" />
+				<node x="-49416" y="123025" />
+			</territory>
+		</territories>
+		<npc id="20510" count="4" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="5" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="3" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="5" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_21_018">
+		<territories>
+			<territory name="gludio_t18_21_018" minZ="-3116" maxZ="-2466">
+				<node x="-49407" y="123074" />
+				<node x="-45923" y="124854" />
+				<node x="-46463" y="127422" />
+				<node x="-47679" y="128442" />
+				<node x="-50787" y="129006" />
+				<node x="-52563" y="124850" />
+			</territory>
+		</territories>
+		<npc id="20510" count="6" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="6" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="6" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="5" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t18_21_019">
+		<territories>
+			<territory name="gludio_t18_21_019" minZ="-3094" maxZ="-2244">
+				<node x="-49759" y="129441" />
+				<node x="-46759" y="129297" />
+				<node x="-46811" y="130813" />
+				<node x="-51107" y="130697" />
+			</territory>
+		</territories>
+		<npc id="20021" count="1" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="1" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="1" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20028" count="1" respawnTime="35sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn name="gludio_t18_21_020">
+		<territories>
+			<territory name="gludio_t18_21_020" minZ="-2957" maxZ="-2557">
+				<node x="-44999" y="128436" />
+				<node x="-43383" y="128264" />
+				<node x="-41759" y="130116" />
+				<node x="-41759" y="130864" />
+				<node x="-45555" y="130876" />
+			</territory>
+		</territories>
+		<npc id="20021" count="2" respawnTime="35sec" /> <!-- Red Bear -->
+		<npc id="20510" count="1" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="2" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20028" count="1" respawnTime="35sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn name="gludio_t18_21_035">
+		<territories>
+			<territory name="gludio_t18_21_035" minZ="-3713" maxZ="-3463">
+				<node x="-64326" y="98780" />
+				<node x="-61762" y="98732" />
+				<node x="-62530" y="100412" />
+				<node x="-63678" y="99732" />
+			</territory>
+		</territories>
+		<npc id="20335" count="2" respawnTime="35sec" /> <!-- Grizzly Bear -->
+	</spawn>
+	<spawn name="gludio_t18_21_036">
+		<territories>
+			<territory name="gludio_t18_21_036" minZ="-3776" maxZ="-3576">
+				<node x="-59243" y="99528" />
+				<node x="-57071" y="99316" />
+				<node x="-56779" y="100724" />
+				<node x="-58615" y="101756" />
+			</territory>
+		</territories>
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn name="gludio_t18_21_037">
+		<territories>
+			<territory name="gludio_t18_21_037" minZ="-3775" maxZ="-3075">
+				<node x="-51228" y="99721" />
+				<node x="-49300" y="98573" />
+				<node x="-47636" y="99653" />
+				<node x="-48468" y="101797" />
+				<node x="-50768" y="101513" />
+			</territory>
+		</territories>
+		<npc id="20360" count="3" respawnTime="35sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn name="gludio_t18_21_038">
+		<territories>
+			<territory name="gludio_t18_21_038" minZ="-3711" maxZ="-3111">
+				<node x="-43057" y="99167" />
+				<node x="-41621" y="98755" />
+				<node x="-40697" y="99515" />
+				<node x="-40845" y="100651" />
+				<node x="-42565" y="101379" />
+			</territory>
+		</territories>
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn name="gludio_t18_21_039">
+		<territories>
+			<territory name="gludio_t18_21_039" minZ="-3717" maxZ="-3317">
+				<node x="-65111" y="106473" />
+				<node x="-63835" y="106313" />
+				<node x="-63519" y="109049" />
+				<node x="-65047" y="110025" />
+			</territory>
+		</territories>
+		<npc id="20335" count="2" respawnTime="35sec" /> <!-- Grizzly Bear -->
+	</spawn>
+	<spawn name="gludio_t18_21_040">
+		<territories>
+			<territory name="gludio_t18_21_040" minZ="-3638" maxZ="-2838">
+				<node x="-62164" y="111243" />
+				<node x="-59672" y="110043" />
+				<node x="-58572" y="112459" />
+				<node x="-60888" y="113275" />
+			</territory>
+		</territories>
+		<npc id="20510" count="2" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn name="gludio_t18_21_041">
+		<territories>
+			<territory name="gludio_t18_21_041" minZ="-3155" maxZ="-2855">
+				<node x="-58109" y="118941" />
+				<node x="-56145" y="117973" />
+				<node x="-55489" y="119165" />
+				<node x="-56873" y="120249" />
+			</territory>
+		</territories>
+		<npc id="20510" count="2" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn name="gludio_t18_21_042">
+		<territories>
+			<territory name="gludio_t18_21_042" minZ="-3057" maxZ="-2657">
+				<node x="-48558" y="122390" />
+				<node x="-45926" y="121658" />
+				<node x="-45226" y="123390" />
+				<node x="-47010" y="123522" />
+			</territory>
+		</territories>
+		<npc id="20510" count="2" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20360" count="1" respawnTime="35sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn name="gludio_t18_21_043">
+		<territories>
+			<territory name="gludio_t18_21_043" minZ="-3090" maxZ="-2640">
+				<node x="-50519" y="124657" />
+				<node x="-47543" y="125129" />
+				<node x="-48727" y="128141" />
+				<node x="-50711" y="127585" />
+			</territory>
+		</territories>
+		<npc id="20510" count="2" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn name="gludio_t18_21_008">
+		<territories>
+			<territory name="gludio_t18_21_008" minZ="-3417" maxZ="-2917">
+				<node x="-57283" y="112225" />
+				<node x="-55635" y="110741" />
+				<node x="-52851" y="113465" />
+				<node x="-52983" y="115717" />
+				<node x="-55067" y="117009" />
+			</territory>
+		</territories>
+		<npc id="20026" count="6" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="6" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="7" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="7" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+	</spawn>
+	<spawn name="gludio_t18_21_009">
+		<territories>
+			<territory name="gludio_t18_21_009" minZ="-3256" maxZ="-2806">
+				<node x="-59991" y="114586" />
+				<node x="-57327" y="112298" />
+				<node x="-55167" y="116978" />
+				<node x="-57511" y="117094" />
+			</territory>
+		</territories>
+		<npc id="20026" count="5" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="5" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="5" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20045" count="5" respawnTime="55sec" /> <!-- Skeleton Scout -->
+	</spawn>
+	<spawn name="gludio_t18_21_014">
+		<territories>
+			<territory name="gludio_t18_21_014" minZ="-3445" maxZ="-2795">
+				<node x="-54613" y="117755" />
+				<node x="-51161" y="114991" />
+				<node x="-49445" y="116119" />
+				<node x="-49149" y="120343" />
+				<node x="-52913" y="119599" />
+			</territory>
+		</territories>
+		<npc id="20026" count="7" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="7" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="9" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20045" count="9" respawnTime="55sec" /> <!-- Skeleton Scout -->
+	</spawn>
+	<spawn name="gludio_t18_21_015">
+		<territories>
+			<territory name="gludio_t18_21_015" minZ="-3381" maxZ="-2981">
+				<node x="-49374" y="117483" />
+				<node x="-47874" y="117607" />
+				<node x="-46586" y="119123" />
+				<node x="-47790" y="120303" />
+				<node x="-49138" y="120359" />
+			</territory>
+		</territories>
+		<npc id="20026" count="2" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="2" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="2" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="2" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+	</spawn>
+	<spawn name="gludio_t18_21_016">
+		<territories>
+			<territory name="gludio_t18_21_016" minZ="-3060" maxZ="-2660">
+				<node x="-54440" y="119323" />
+				<node x="-49364" y="121059" />
+				<node x="-49448" y="123035" />
+				<node x="-52644" y="124855" />
+				<node x="-55260" y="123047" />
+			</territory>
+		</territories>
+		<npc id="20026" count="7" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="7" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="10" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="10" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+	</spawn>
+	<spawn name="gludio_t18_21_021">
+		<territories>
+			<territory name="gludio_t18_21_021" minZ="-3823" maxZ="-3623">
+				<node x="-55077" y="106468" />
+				<node x="-53169" y="106712" />
+				<node x="-53117" y="107768" />
+				<node x="-53373" y="108652" />
+				<node x="-54681" y="109440" />
+				<node x="-56057" y="107828" />
+			</territory>
+		</territories>
+		<npc id="20035" x="-54808" y="107080" z="-3724" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" x="-54755" y="107777" z="-3748" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20051" x="-55230" y="108608" z="-3724" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-54591" y="108377" z="-3726" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20035" x="-53854" y="107571" z="-3724" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" x="-53767" y="108257" z="-3730" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20051" x="-54084" y="109032" z="-3728" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-53886" y="106769" z="-3724" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20035" x="-53348" y="107103" z="-3724" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20035" count="1" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="1" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20051" count="1" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+	</spawn>
+	<spawn name="gludio_t18_21_022">
+		<territories>
+			<territory name="gludio_t18_21_022" minZ="-3780" maxZ="-3580">
+				<node x="-53042" y="108137" />
+				<node x="-49866" y="108081" />
+				<node x="-49846" y="108877" />
+				<node x="-50894" y="110353" />
+				<node x="-51610" y="110009" />
+				<node x="-53162" y="108541" />
+			</territory>
+		</territories>
+		<npc id="20042" x="-52484" y="108571" z="-3724" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" x="-50507" y="108850" z="-3724" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-50028" y="108207" z="-3724" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-51373" y="108288" z="-3724" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20042" x="-50722" y="109764" z="-3720" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" x="-51820" y="109534" z="-3725" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20042" count="2" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" count="2" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="2" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" count="2" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="gludio_t18_21_023">
+		<territories>
+			<territory name="gludio_t18_21_023" minZ="-3686" maxZ="-3286">
+				<node x="-54509" y="109768" />
+				<node x="-53373" y="109044" />
+				<node x="-50961" y="110984" />
+				<node x="-52317" y="112896" />
+				<node x="-54197" y="111360" />
+			</territory>
+		</territories>
+		<npc id="20051" x="-53405" y="109275" z="-3575" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-54145" y="110175" z="-3575" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-53159" y="110096" z="-3578" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-52250" y="110087" z="-3575" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20051" x="-54005" y="110968" z="-3540" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-52804" y="111136" z="-3577" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-51698" y="111263" z="-3595" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-52303" y="112624" z="-3581" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20051" count="2" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="2" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="2" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" count="2" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="gludio_t18_21_024">
+		<territories>
+			<territory name="gludio_t18_21_024" minZ="-3816" maxZ="-3616">
+				<node x="-49849" y="107815" />
+				<node x="-48521" y="107867" />
+				<node x="-46989" y="108703" />
+				<node x="-47325" y="109099" />
+				<node x="-49845" y="108723" />
+			</territory>
+		</territories>
+		<npc id="20051" x="-49038" y="108731" z="-3724" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-49092" y="108108" z="-3724" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-48121" y="108368" z="-3724" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-47435" y="108749" z="-3724" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20051" count="2" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="2" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" count="1" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="gludio_t18_21_025">
+		<territories>
+			<territory name="gludio_t18_21_025" minZ="-3675" maxZ="-3375">
+				<node x="-49665" y="109286" />
+				<node x="-47737" y="109450" />
+				<node x="-47517" y="111838" />
+				<node x="-49937" y="114822" />
+				<node x="-52321" y="112978" />
+			</territory>
+		</territories>
+		<npc id="20042" x="-47935" y="109546" z="-3575" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20060" x="-47732" y="110520" z="-3578" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-49510" y="109693" z="-3570" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20064" x="-49841" y="110487" z="-3578" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear Warrior -->
+		<npc id="20042" x="-50512" y="110685" z="-3576" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20060" x="-48580" y="110966" z="-3582" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-48815" y="112030" z="-3575" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20064" x="-47800" y="111987" z="-3599" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear Warrior -->
+		<npc id="20042" x="-50625" y="112070" z="-3593" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20060" x="-51557" y="112944" z="-3567" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-50068" y="113175" z="-3587" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20064" x="-50580" y="113756" z="-3575" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear Warrior -->
+		<npc id="20060" x="-49551" y="113743" z="-3590" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-50821" y="112668" z="-3576" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20042" count="4" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20060" count="4" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" count="4" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20064" count="4" respawnTime="55sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_21_026">
+		<territories>
+			<territory name="gludio_t18_21_026" minZ="-3888" maxZ="-3588">
+				<node x="-45855" y="109195" />
+				<node x="-43575" y="110875" />
+				<node x="-43443" y="111607" />
+				<node x="-44947" y="114135" />
+				<node x="-47275" y="112035" />
+				<node x="-47303" y="109119" />
+			</territory>
+		</territories>
+		<npc id="20051" x="-44735" y="113287" z="-3810" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-46136" y="112742" z="-3810" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-46876" y="111834" z="-3810" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-43844" y="112011" z="-3810" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20051" x="-44737" y="112394" z="-3810" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-44610" y="111512" z="-3810" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-45289" y="111391" z="-3804" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-45333" y="110840" z="-3809" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20051" x="-46336" y="111122" z="-3810" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-45952" y="110633" z="-3810" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-46843" y="109745" z="-3810" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-45453" y="109801" z="-3810" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20051" x="-44018" y="111013" z="-3810" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20051" count="3" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="3" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="3" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" count="3" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="gludio_t18_21_027">
+		<territories>
+			<territory name="gludio_t18_21_027" minZ="-3807" maxZ="-3407">
+				<node x="-47829" y="112293" />
+				<node x="-44973" y="114165" />
+				<node x="-43977" y="115301" />
+				<node x="-46593" y="117241" />
+				<node x="-48481" y="117013" />
+				<node x="-49873" y="114797" />
+			</territory>
+		</territories>
+		<npc id="20042" x="-47904" y="113150" z="-3611" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" x="-48196" y="113871" z="-3656" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-46806" y="113859" z="-3577" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-49168" y="114234" z="-3650" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20042" x="-48498" y="114549" z="-3673" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" x="-48362" y="115227" z="-3673" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-49440" y="115117" z="-3647" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-48653" y="115869" z="-3642" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20042" x="-48100" y="116258" z="-3556" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" x="-47714" y="115687" z="-3622" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-47098" y="115226" z="-3649" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-47418" y="116514" z="-3556" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20042" x="-46446" y="116545" z="-3559" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" x="-46721" y="115934" z="-3554" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-46412" y="115372" z="-3572" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-45732" y="114797" z="-3675" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20042" x="-45578" y="115309" z="-3629" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" x="-45920" y="115957" z="-3554" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" x="-45014" y="115966" z="-3587" heading="0" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" x="-44371" y="115199" z="-3654" heading="0" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+		<npc id="20042" x="-44760" y="114463" z="-3710" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" x="-46035" y="113749" z="-3597" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20042" count="4" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20054" count="4" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="4" respawnTime="55sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" count="4" respawnTime="55sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="t18_21_028">
+		<territories>
+			<territory name="t18_21_028" minZ="-3643" maxZ="-3243">
+				<node x="-47155" y="117726" />
+				<node x="-45571" y="116514" />
+				<node x="-44855" y="118546" />
+				<node x="-45131" y="120190" />
+			</territory>
+		</territories>
+		<npc id="20026" x="-46503" y="117421" z="-3557" heading="0" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" x="-45737" y="117090" z="-3554" heading="0" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" x="-46186" y="117970" z="-3523" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" x="-45323" y="117578" z="-3537" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20026" x="-45340" y="119493" z="-3482" heading="0" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" x="-45451" y="118169" z="-3512" heading="0" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" x="-45995" y="118505" z="-3510" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" x="-45243" y="118843" z="-3493" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20026" count="1" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="1" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="1" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="1" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+	</spawn>
+	<spawn name="gludio_t18_21_029">
+		<territories>
+			<territory name="gludio_t18_21_029" minZ="-3643" maxZ="-3343">
+				<node x="-43325" y="112328" />
+				<node x="-42481" y="112916" />
+				<node x="-42161" y="114824" />
+				<node x="-42941" y="115632" />
+				<node x="-43769" y="114840" />
+			</territory>
+		</territories>
+		<npc id="20035" x="-43136" y="112708" z="-3525" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" x="-42709" y="113211" z="-3523" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20051" x="-42826" y="114353" z="-3523" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-42869" y="115303" z="-3526" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20035" count="2" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="2" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20051" count="1" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+	</spawn>
+	<spawn name="gludio_t18_21_030">
+		<territories>
+			<territory name="gludio_t18_21_030" minZ="-3688" maxZ="-3488">
+				<node x="-44233" y="115748" />
+				<node x="-43621" y="115684" />
+				<node x="-43105" y="116096" />
+				<node x="-42421" y="116824" />
+				<node x="-41933" y="118060" />
+				<node x="-41981" y="118828" />
+				<node x="-42217" y="119508" />
+				<node x="-43213" y="119712" />
+				<node x="-43901" y="119328" />
+				<node x="-44589" y="118604" />
+				<node x="-44937" y="117636" />
+				<node x="-44857" y="116620" />
+			</territory>
+		</territories>
+		<npc id="20035" x="-44278" y="116361" z="-3585" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" x="-43436" y="116393" z="-3555" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20051" x="-44112" y="117087" z="-3564" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-43350" y="116923" z="-3555" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20035" x="-44085" y="117879" z="-3555" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" x="-43067" y="117567" z="-3556" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20051" x="-43724" y="118241" z="-3555" heading="0" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" x="-42953" y="118117" z="-3556" heading="0" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+		<npc id="20035" x="-42815" y="118920" z="-3557" heading="0" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20035" count="3" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="4" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+		<npc id="20051" count="4" respawnTime="55sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="3" respawnTime="55sec" /> <!-- Ruin Spartoi -->
+	</spawn>
+	<spawn name="gludio_t18_21_031">
+		<territories>
+			<territory name="gludio_t18_21_031" minZ="-3273" maxZ="-2873">
+				<node x="-41381" y="111807" />
+				<node x="-39461" y="112563" />
+				<node x="-39997" y="116619" />
+				<node x="-41321" y="116623" />
+				<node x="-41941" y="115991" />
+			</territory>
+		</territories>
+		<npc id="20026" count="4" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="4" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="4" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="4" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+	</spawn>
+	<spawn name="gludio_t18_21_032">
+		<territories>
+			<territory name="gludio_t18_21_032" minZ="-3579" maxZ="-3179">
+				<node x="-43377" y="105977" />
+				<node x="-41641" y="107537" />
+				<node x="-41529" y="110325" />
+				<node x="-43349" y="110029" />
+				<node x="-45489" y="108765" />
+				<node x="-45481" y="107457" />
+			</territory>
+		</territories>
+		<npc id="20026" count="5" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="5" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="5" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20042" count="5" respawnTime="55sec" /> <!-- Tracker Skeleton Leader -->
+	</spawn>
+	<spawn name="gludio_t18_21_033">
+		<territories>
+			<territory name="gludio_t18_21_033" minZ="-3622" maxZ="-3172">
+				<node x="-50461" y="105870" />
+				<node x="-47161" y="105746" />
+				<node x="-45621" y="107046" />
+				<node x="-47137" y="107882" />
+				<node x="-50389" y="106402" />
+			</territory>
+		</territories>
+		<npc id="20026" count="3" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="3" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="3" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20045" count="3" respawnTime="55sec" /> <!-- Skeleton Scout -->
+	</spawn>
+	<spawn name="gludio_t18_21_034">
+		<territories>
+			<territory name="gludio_t18_21_034" minZ="-3478" maxZ="-3078">
+				<node x="-41490" y="109783" />
+				<node x="-38994" y="110123" />
+				<node x="-38466" y="110611" />
+				<node x="-38602" y="111239" />
+				<node x="-39570" y="111691" />
+				<node x="-41442" y="111291" />
+			</territory>
+		</territories>
+		<npc id="20026" count="2" respawnTime="55sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="2" respawnTime="55sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="3" respawnTime="55sec" /> <!-- Tracker Skeleton -->
+		<npc id="20045" count="2" respawnTime="55sec" /> <!-- Skeleton Scout -->
+	</spawn>
+	<spawn name="quest_18_21_001">
+		<territories>
+			<territory name="quest_18_21_001" minZ="-3136" maxZ="-2636">
+				<node x="-59344" y="122568" />
+				<node x="-58200" y="122172" />
+				<node x="-57508" y="123008" />
+				<node x="-58640" y="123392" />
+			</territory>
+		</territories>
+		<npc id="27030" count="3" respawnTime="300sec" /> <!-- Water Seer -->
+	</spawn>
+	<spawn name="quest_18_21_002">
+		<territories>
+			<territory name="quest_18_21_002" minZ="-3120" maxZ="-2620">
+				<node x="-55876" y="123656" />
+				<node x="-55360" y="123364" />
+				<node x="-54196" y="124816" />
+				<node x="-54920" y="124880" />
+			</territory>
+		</territories>
+		<npc id="27030" count="3" respawnTime="300sec" /> <!-- Water Seer -->
+	</spawn>
+	<spawn name="quest_t18_21_001">
+		<territories>
+			<territory name="quest_t18_21_001" minZ="-3016" maxZ="-2716">
+				<node x="-43324" y="129736" />
+				<node x="-41820" y="129660" />
+				<node x="-42256" y="130468" />
+				<node x="-43684" y="130424" />
+			</territory>
+		</territories>
+		<npc id="27048" count="1" respawnTime="600sec" /> <!-- Chewba -->
+	</spawn>
+	<spawn name="quest_030919_18_21_001">
+		<territories>
+			<territory name="quest_030919_18_21_001" minZ="-3156" maxZ="-2956">
+				<node x="-57976" y="126924" />
+				<node x="-57184" y="126960" />
+				<node x="-57768" y="128052" />
+				<node x="-58180" y="128240" />
+				<node x="-58492" y="127792" />
+			</territory>
+		</territories>
+		<npc id="27095" count="3" respawnTime="180sec" /> <!-- Singing Flower Phantasm -->
+	</spawn>
 	<spawn name="18_21">
-		<npc id="20008" x="-64503" y="108374" z="-3592" heading="24424" respawnDelay="25" /> <!-- Felim Lizardman -->
-		<npc id="20008" x="-64494" y="105826" z="-3530" heading="0" respawnDelay="25" /> <!-- Felim Lizardman -->
-		<npc id="20008" x="-63890" y="105826" z="-3532" heading="0" respawnDelay="25" /> <!-- Felim Lizardman -->
-		<npc id="20008" x="-63526" y="103765" z="-3515" heading="41676" respawnDelay="25" /> <!-- Felim Lizardman -->
-		<npc id="20010" x="-64897" y="105826" z="-3564" heading="0" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20010" x="-64886" y="102715" z="-3563" heading="54315" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20012" x="-65535" y="98327" z="-3704" heading="25579" respawnDelay="25" /> <!-- Gora Werewolf -->
-		<npc id="20012" x="-64446" y="98532" z="-3656" heading="0" respawnDelay="25" /> <!-- Gora Werewolf -->
-		<npc id="20014" x="-64997" y="106360" z="-3584" heading="0" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-64673" y="103731" z="-3516" heading="35009" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-64199" y="107138" z="-3589" heading="14992" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-64052" y="104928" z="-3500" heading="7777" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-63486" y="106182" z="-3544" heading="0" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-61598" y="105360" z="-3554" heading="36384" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20021" x="-65370" y="101193" z="-3648" heading="32224" respawnDelay="25" /> <!-- Red Bear -->
-		<npc id="20021" x="-65048" y="99244" z="-3656" heading="0" respawnDelay="25" /> <!-- Red Bear -->
-		<npc id="20021" x="-64602" y="100018" z="-3616" heading="19359" respawnDelay="25" /> <!-- Red Bear -->
-		<npc id="20021" x="-63893" y="98503" z="-3621" heading="59754" respawnDelay="25" /> <!-- Red Bear -->
-		<npc id="20021" x="-62589" y="99688" z="-3533" heading="59234" respawnDelay="25" /> <!-- Red Bear -->
-		<npc id="20026" x="-59113" y="104131" z="-3735" heading="48237" respawnDelay="30" /> <!-- Ruin Zombie -->
-		<npc id="20026" x="-58830" y="109295" z="-3548" heading="47501" respawnDelay="30" /> <!-- Ruin Zombie -->
-		<npc id="20026" x="-57330" y="109304" z="-3624" heading="0" respawnDelay="30" /> <!-- Ruin Zombie -->
-		<npc id="20026" x="-50244" y="105636" z="-3552" heading="0" respawnDelay="30" /> <!-- Ruin Zombie -->
-		<npc id="20026" x="-49439" y="105280" z="-3552" heading="0" respawnDelay="30" /> <!-- Ruin Zombie -->
-		<npc id="20026" x="-48345" y="109735" z="-3571" heading="31358" respawnDelay="30" /> <!-- Ruin Zombie -->
-		<npc id="20026" x="-46175" y="112674" z="-3807" heading="3917" respawnDelay="30" /> <!-- Ruin Zombie -->
-		<npc id="20026" x="-43271" y="106861" z="-3275" heading="9602" respawnDelay="30" /> <!-- Ruin Zombie -->
-		<npc id="20029" x="-60424" y="107193" z="-3642" heading="25631" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-60113" y="117445" z="-3302" heading="3993" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-59483" y="107209" z="-3674" heading="20459" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-59189" y="121770" z="-3097" heading="22472" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-59083" y="105645" z="-3727" heading="14773" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-58691" y="116069" z="-3091" heading="65242" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-58549" y="123052" z="-3008" heading="43206" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-58448" y="117937" z="-3128" heading="31701" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-58364" y="106052" z="-3745" heading="58031" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-58236" y="110550" z="-3624" heading="0" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-57859" y="112469" z="-3014" heading="55793" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-57654" y="120538" z="-3103" heading="53836" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-57561" y="116486" z="-2977" heading="57300" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-57507" y="113205" z="-2952" heading="45992" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-53698" y="118081" z="-3011" heading="59830" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-50581" y="121873" z="-2831" heading="17913" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-50043" y="105992" z="-3552" heading="0" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-49575" y="123213" z="-2843" heading="18882" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-49339" y="105458" z="-3552" heading="0" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-48725" y="121904" z="-2899" heading="4715" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-48145" y="106713" z="-3335" heading="36293" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-47330" y="121950" z="-3002" heading="33882" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-46613" y="120660" z="-3320" heading="21534" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-46161" y="107939" z="-3615" heading="8220" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-44759" y="110233" z="-3807" heading="18973" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-43572" y="111126" z="-3800" heading="34403" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20029" x="-42153" y="112010" z="-3264" heading="0" respawnDelay="30" /> <!-- Ruin Zombie Leader -->
-		<npc id="20035" x="-61232" y="117186" z="-3371" heading="34055" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-60079" y="111188" z="-3458" heading="10807" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-60059" y="110320" z="-3550" heading="42968" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-59335" y="116066" z="-3153" heading="8056" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-58639" y="110194" z="-3624" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-58251" y="113182" z="-3240" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-57974" y="114509" z="-2958" heading="10765" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-57632" y="110194" z="-3624" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-57409" y="111004" z="-3334" heading="23529" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-57229" y="109838" z="-3624" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-57027" y="109838" z="-3624" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-57009" y="118233" z="-3039" heading="60737" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-56864" y="111003" z="-3274" heading="46330" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-56814" y="119938" z="-3003" heading="32397" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-56573" y="108819" z="-3291" heading="39488" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-56493" y="119183" z="-3005" heading="14662" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-56374" y="111552" z="-3168" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-56286" y="119787" z="-2996" heading="16480" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-56074" y="109746" z="-3211" heading="48208" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-54806" y="120062" z="-3116" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-54450" y="116169" z="-3169" heading="11949" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-53564" y="120427" z="-2890" heading="10543" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-51871" y="115010" z="-3588" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-50737" y="118563" z="-2948" heading="22284" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-49941" y="118709" z="-3014" heading="45445" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-49702" y="121490" z="-3508" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-49622" y="117407" z="-3250" heading="4527" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-48694" y="120066" z="-3508" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-48302" y="118773" z="-3133" heading="48643" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-47972" y="117861" z="-3264" heading="6854" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20035" x="-47309" y="119580" z="-3190" heading="56332" respawnDelay="30" /> <!-- Tracker Skeleton -->
-		<npc id="20042" x="-58851" y="117350" z="-3352" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-58690" y="116608" z="-3098" heading="16418" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-58268" y="119659" z="-3144" heading="8004" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-58086" y="115061" z="-2968" heading="19710" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-57914" y="118688" z="-3077" heading="47880" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-57495" y="110673" z="-3366" heading="59567" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-57244" y="115590" z="-2976" heading="9297" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-56172" y="110840" z="-3460" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-56167" y="117960" z="-3013" heading="19287" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-55895" y="113049" z="-3140" heading="40071" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-55726" y="112267" z="-3165" heading="41113" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-55473" y="113815" z="-3161" heading="43924" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-55063" y="111730" z="-3460" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-54856" y="116967" z="-3124" heading="51193" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-54705" y="120952" z="-3116" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-54513" y="107444" z="-3720" heading="19269" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-53598" y="118994" z="-3116" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-52888" y="115143" z="-3310" heading="33419" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-52711" y="107830" z="-3724" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-52408" y="108642" z="-3722" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-52036" y="112870" z="-3575" heading="12898" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-51868" y="117255" z="-2997" heading="64787" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-51564" y="108796" z="-3720" heading="30156" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-51175" y="117863" z="-2988" heading="6696" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-51153" y="113702" z="-3572" heading="10663" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-51146" y="120328" z="-2934" heading="36292" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-49841" y="105280" z="-3552" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-49700" y="109466" z="-3569" heading="51384" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-49621" y="120566" z="-3008" heading="33653" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-49560" y="108195" z="-3785" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-49238" y="105280" z="-3552" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-48597" y="120641" z="-3129" heading="31187" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-48502" y="110705" z="-3572" heading="21976" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-47382" y="111853" z="-3630" heading="1458" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-47339" y="118574" z="-3156" heading="29201" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-47277" y="122641" z="-2924" heading="1823" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-46288" y="122196" z="-2942" heading="5969" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-45302" y="117936" z="-3558" heading="49715" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-43972" y="108503" z="-3351" heading="24817" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-43820" y="117596" z="-3558" heading="33708" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-43412" y="107346" z="-3588" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-43402" y="117090" z="-3557" heading="29107" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-42643" y="112948" z="-3688" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-42317" y="109382" z="-3336" heading="17275" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-42248" y="107213" z="-3252" heading="48133" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-42156" y="108152" z="-3243" heading="45139" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-41850" y="112188" z="-3264" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-41348" y="112010" z="-3264" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-41182" y="111123" z="-3399" heading="62841" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-41100" y="109074" z="-3484" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-40737" y="110060" z="-3298" heading="35131" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-40407" y="114100" z="-3360" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-40093" y="109074" z="-3484" heading="0" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20042" x="-38560" y="112840" z="-3031" heading="57876" respawnDelay="30" /> <!-- Tracker Skeleton Leader -->
-		<npc id="20045" x="-59858" y="118062" z="-3352" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-59843" y="121388" z="-3132" heading="33120" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-59732" y="115614" z="-3205" heading="48786" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-59684" y="108967" z="-3647" heading="47168" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-59606" y="116855" z="-3240" heading="58379" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-57765" y="119852" z="-3092" heading="59263" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-57446" y="113894" z="-3240" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-57090" y="116321" z="-2977" heading="25923" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-56805" y="115229" z="-3008" heading="1598" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-56696" y="121471" z="-3024" heading="23125" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-56524" y="122179" z="-2987" heading="28966" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-56380" y="116407" z="-3014" heading="11371" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-56072" y="111374" z="-3149" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-54889" y="112994" z="-3220" heading="44058" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-54863" y="111018" z="-3460" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-54760" y="112264" z="-3460" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-54640" y="108399" z="-3722" heading="28683" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-54504" y="119528" z="-3116" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-54349" y="108443" z="-3725" heading="9500" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-53913" y="107808" z="-3723" heading="8298" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-53706" y="113071" z="-3314" heading="46144" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-53525" y="113833" z="-3290" heading="52986" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-51871" y="115366" z="-3588" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-51772" y="116256" z="-3588" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-50720" y="117039" z="-3148" heading="61366" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-50563" y="115900" z="-3588" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-49198" y="120956" z="-3508" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-48073" y="120915" z="-3130" heading="27102" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-47360" y="120516" z="-3259" heading="34409" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-47265" y="109501" z="-3785" heading="42878" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-46347" y="112226" z="-3807" heading="62309" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-46184" y="119888" z="-3403" heading="21209" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-46149" y="118056" z="-3524" heading="58082" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-45672" y="116179" z="-3551" heading="26614" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-45503" y="111118" z="-3795" heading="5759" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-45063" y="118837" z="-3481" heading="12409" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-44403" y="112344" z="-3807" heading="44850" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-43901" y="116860" z="-3570" heading="37112" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-42305" y="108767" z="-3219" heading="41035" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-40899" y="109074" z="-3484" heading="0" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-40882" y="110681" z="-3345" heading="60102" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-40429" y="115566" z="-3144" heading="14038" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-39811" y="110330" z="-3321" heading="36614" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-39542" y="116768" z="-3244" heading="3564" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20045" x="-38930" y="111090" z="-3328" heading="54494" respawnDelay="30" /> <!-- Skeleton Scout -->
-		<npc id="20050" x="-54408" y="127488" z="-3192" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-54408" y="128200" z="-3192" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-54006" y="127488" z="-3192" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-51775" y="123883" z="-2975" heading="20981" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-51433" y="122478" z="-2830" heading="52177" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-50958" y="126652" z="-3051" heading="46819" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-50507" y="124296" z="-3104" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-49304" y="124364" z="-2930" heading="23187" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-49146" y="129959" z="-2560" heading="34758" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-48050" y="130222" z="-2387" heading="14543" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-47311" y="124911" z="-2877" heading="62758" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-45577" y="128975" z="-2844" heading="28057" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-45009" y="125846" z="-2875" heading="48511" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-44113" y="129564" z="-2826" heading="20486" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-41806" y="130995" z="-2885" heading="58068" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20051" x="-57953" y="121473" z="-3102" heading="21221" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-57338" y="111945" z="-3092" heading="21875" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-56528" y="109866" z="-3208" heading="50249" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-55980" y="120296" z="-2978" heading="20033" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-55971" y="111908" z="-3460" heading="0" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-55561" y="114744" z="-3136" heading="24742" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-55467" y="110662" z="-3460" heading="0" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-54604" y="120774" z="-3116" heading="0" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-51468" y="115010" z="-3588" heading="0" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-51066" y="115366" z="-3588" heading="0" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-50161" y="115544" z="-3588" heading="0" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20051" x="-49499" y="116495" z="-3321" heading="53415" respawnDelay="30" /> <!-- Skeleton Bowman -->
-		<npc id="20054" x="-59658" y="110868" z="-3478" heading="46651" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-59230" y="111151" z="-3378" heading="50124" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-59221" y="114490" z="-3092" heading="36393" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-58352" y="114072" z="-3240" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-58169" y="112033" z="-3087" heading="25717" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-55769" y="111196" z="-3460" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-55120" y="107052" z="-3720" heading="27972" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-54967" y="108015" z="-3731" heading="19808" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-54693" y="114431" z="-3222" heading="36607" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-53994" y="110215" z="-3578" heading="26002" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-53804" y="114908" z="-3238" heading="35571" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-53552" y="116598" z="-3169" heading="12877" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-53451" y="108552" z="-3728" heading="37008" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-52610" y="107652" z="-3724" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-52091" y="109146" z="-3718" heading="41064" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-51860" y="111150" z="-3585" heading="17614" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-51057" y="112756" z="-3572" heading="9097" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-50664" y="115722" z="-3588" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-50462" y="115010" z="-3588" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-50008" y="108045" z="-3720" heading="61492" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-49640" y="105280" z="-3552" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-49440" y="105636" z="-3552" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-49364" y="112180" z="-3571" heading="24295" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-49193" y="110501" z="-3637" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-49118" y="118319" z="-3143" heading="25486" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-49085" y="108222" z="-3720" heading="54457" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-49012" y="109317" z="-3571" heading="33859" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-48465" y="113164" z="-3577" heading="52179" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-48437" y="114287" z="-3649" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-47132" y="114013" z="-3670" heading="4529" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-46544" y="116229" z="-3551" heading="35471" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-46543" y="111584" z="-3857" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-46071" y="107458" z="-3553" heading="34734" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-45672" y="117134" z="-3554" heading="7771" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-45319" y="107687" z="-3496" heading="9520" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-44102" y="106900" z="-3278" heading="37687" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-43498" y="118299" z="-3554" heading="8682" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-42938" y="118889" z="-3559" heading="36362" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-42179" y="111051" z="-3558" heading="54963" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-41664" y="110447" z="-3339" heading="47890" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-41649" y="112188" z="-3264" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-41194" y="116113" z="-3157" heading="26108" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20054" x="-41011" y="114456" z="-3360" heading="0" respawnDelay="30" /> <!-- Ruin Spartoi -->
-		<npc id="20059" x="-54548" y="130736" z="-3012" heading="65337" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-52557" y="130749" z="-3060" heading="30948" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-50650" y="130323" z="-3002" heading="37738" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20060" x="-55192" y="107539" z="-3740" heading="29786" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-54631" y="107273" z="-3720" heading="58780" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-52812" y="108720" z="-3724" heading="0" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-52784" y="112340" z="-3574" heading="53988" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-52265" y="111908" z="-3622" heading="0" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-52006" y="108008" z="-3724" heading="0" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-51131" y="110047" z="-3674" heading="6285" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-50621" y="110376" z="-3592" heading="45868" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-49862" y="108373" z="-3785" heading="0" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-49698" y="111225" z="-3572" heading="14717" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-49588" y="113849" z="-3600" heading="40675" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-49554" y="114801" z="-3638" heading="21135" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-49394" y="110501" z="-3637" heading="0" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-49293" y="110679" z="-3637" heading="0" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-47814" y="113694" z="-3670" heading="39655" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-47303" y="112893" z="-3572" heading="56065" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-46476" y="110339" z="-3807" heading="55564" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-45451" y="109688" z="-3807" heading="64619" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-44038" y="115979" z="-3623" heading="41570" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-43313" y="119048" z="-3551" heading="50785" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-42778" y="118637" z="-3552" heading="12675" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-42698" y="112143" z="-3218" heading="61530" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20060" x="-41998" y="111169" z="-3535" heading="56664" respawnDelay="30" /> <!-- Raging Spartoi -->
-		<npc id="20062" x="-55355" y="108487" z="-3720" heading="33568" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-53226" y="110386" z="-3574" heading="20895" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-52812" y="108364" z="-3724" heading="0" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-52499" y="109135" z="-3728" heading="5711" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-50157" y="113470" z="-3580" heading="22059" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-49459" y="108373" z="-3785" heading="0" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-49058" y="111332" z="-3571" heading="31506" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-48416" y="114641" z="-3672" heading="0" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-47634" y="112088" z="-3606" heading="4903" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-47538" y="115383" z="-3647" heading="38720" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-46148" y="108675" z="-3761" heading="50612" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20062" x="-45708" y="112999" z="-3807" heading="8672" respawnDelay="24" /> <!-- Tumran Bugbear -->
-		<npc id="20064" x="-53818" y="108329" z="-3732" heading="38719" respawnDelay="30" /> <!-- Tumran Bugbear Warrior -->
-		<npc id="20064" x="-51806" y="113835" z="-3555" heading="12213" respawnDelay="30" /> <!-- Tumran Bugbear Warrior -->
-		<npc id="20064" x="-50966" y="108514" z="-3720" heading="61899" respawnDelay="30" /> <!-- Tumran Bugbear Warrior -->
-		<npc id="20064" x="-50958" y="112129" z="-3590" heading="7678" respawnDelay="30" /> <!-- Tumran Bugbear Warrior -->
-		<npc id="20064" x="-48667" y="109930" z="-3562" heading="46737" respawnDelay="30" /> <!-- Tumran Bugbear Warrior -->
-		<npc id="20064" x="-48295" y="108309" z="-3720" heading="37572" respawnDelay="30" /> <!-- Tumran Bugbear Warrior -->
-		<npc id="20064" x="-44756" y="113781" z="-3805" heading="8414" respawnDelay="30" /> <!-- Tumran Bugbear Warrior -->
-		<npc id="20358" x="-65441" y="107975" z="-3699" heading="3843" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20359" x="-55012" y="127844" z="-3192" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-54509" y="127666" z="-3192" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-54106" y="128022" z="-3192" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-53427" y="128994" z="-3073" heading="57260" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-51889" y="125954" z="-3236" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-50926" y="125315" z="-3007" heading="42656" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-50406" y="127457" z="-2993" heading="10528" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-49716" y="128867" z="-3156" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-49531" y="125430" z="-2963" heading="5021" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-49314" y="129223" z="-3156" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-48112" y="123165" z="-2843" heading="54184" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-47999" y="128412" z="-2544" heading="62926" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-43741" y="127604" z="-2976" heading="0" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-43223" y="128901" z="-2838" heading="3682" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20359" x="-41229" y="128177" z="-2882" heading="65446" respawnDelay="20" /> <!-- Ratman Warrior -->
-		<npc id="20548" x="-52926" y="129218" z="-3062" heading="46168" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20548" x="-51980" y="129940" z="-3036" heading="6379" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="27030" x="-58947" y="122706" z="-3136" heading="0" respawnDelay="300" /> <!-- Water Seer -->
-		<npc id="27030" x="-58644" y="122172" z="-3136" heading="0" respawnDelay="300" /> <!-- Water Seer -->
-		<npc id="27030" x="-58543" y="122350" z="-3136" heading="0" respawnDelay="300" /> <!-- Water Seer -->
-		<npc id="27030" x="-54853" y="123542" z="-3120" heading="0" respawnDelay="300" /> <!-- Water Seer -->
-		<npc id="27030" x="-53881" y="122037" z="-2875" heading="22533" respawnDelay="300" /> <!-- Water Seer -->
-		<npc id="27030" x="-52291" y="122745" z="-2886" heading="15149" respawnDelay="300" /> <!-- Water Seer -->
-		<npc id="27095" x="-57972" y="126924" z="-2944" heading="0" respawnDelay="180" /> <!-- Singing Flower Phantasm -->
-		<npc id="27095" x="-57871" y="127458" z="-2944" heading="0" respawnDelay="180" /> <!-- Singing Flower Phantasm -->
-		<npc id="27095" x="-57670" y="127102" z="-2944" heading="0" respawnDelay="180" /> <!-- Singing Flower Phantasm -->
-		<npc id="30409" x="-53760" y="110720" z="-3610" heading="0" respawnDelay="60" /> <!-- Earth Snake -->
-		<npc id="30413" x="-60672" y="126592" z="-2957" heading="0" respawnDelay="60" /> <!-- Water Undine -->
+		<npc id="30409" x="-53760" y="110720" z="-3610" heading="0" respawnTime="60sec" /> <!-- Earth Snake -->
+		<npc id="30413" x="-60672" y="126592" z="-2957" heading="0" respawnTime="60sec" /> <!-- Water Undine -->
 	</spawn>
 </list>

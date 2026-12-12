@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Covert Business (294)
+ */
 public class Q00294_CovertBusiness extends Quest
 {
 	// Item
@@ -55,7 +58,7 @@ public class Q00294_CovertBusiness extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30534-03.htm"))
+		if (event.equals("30534-03.htm") && st.isCreated() && (player.getRace() == Race.DWARF) && (player.getLevel() >= 10))
 		{
 			st.startQuest();
 		}

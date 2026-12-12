@@ -34,13 +34,14 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.LineBorder;
 
-import org.l2jmobius.commons.config.InterfaceConfig;
 import org.l2jmobius.gameserver.GameServer;
 import org.l2jmobius.gameserver.config.ServerConfig;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.util.Locator;
 
 /**
+ * This class provides a graphical user interface for monitoring and managing the game server's system status.<br>
+ * It displays real-time information such as server performance, player counts, and other vital statistics.
  * @author Mobius
  */
 public class SystemPanel extends JPanel
@@ -49,13 +50,14 @@ public class SystemPanel extends JPanel
 	
 	protected static final long START_TIME = System.currentTimeMillis();
 	
+	/**
+	 * Initializes a new {@code SystemPanel} instance.<br>
+	 * This constructor sets up the UI components for displaying server statistics.<br>
+	 * It configures labels for protocol, connection counts, and elapsed time.<br>
+	 * It also starts background timers to update these values automatically.
+	 */
 	public SystemPanel()
 	{
-		if (!InterfaceConfig.DARK_THEME)
-		{
-			setBackground(Color.WHITE);
-		}
-		
 		setBounds(500, 20, 284, 140);
 		setBorder(new LineBorder(new Color(0, 0, 0), 1, false));
 		setOpaque(true);
@@ -151,6 +153,12 @@ public class SystemPanel extends JPanel
 		}, 1000, 1000);
 	}
 	
+	/**
+	 * Converts a duration in milliseconds into a human-readable string.<br>
+	 * The result shows days, hours, minutes, and seconds.
+	 * @param millis The total time in {@code long} milliseconds.
+	 * @return A formatted string representing the breakdown of the time.
+	 */
 	static String getDurationBreakdown(long millis)
 	{
 		long remaining = millis;

@@ -1,23 +1,28 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.handler;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
@@ -27,8 +32,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
- * Community Board handler.
- * @author Zoey76
+ * This class handles the logic for the community board system.<br>
+ * It processes interactions and messages related to public boards in the game world.
+ * @author Zoey76, Mobius
  */
 public class CommunityBoardHandler implements IHandler<IParseBoardHandler, String>
 {
@@ -38,11 +44,22 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 	/** The bypasses used by the players. */
 	private final Map<Integer, String> _bypasses = new ConcurrentHashMap<>();
 	
+	/**
+	 * This is a protected constructor for the {@code CommunityBoardHandler} class.<br>
+	 * It prevents other classes from creating new instances of this handler.<br>
+	 * Use the {@code getInstance()} method to access the singleton instance.
+	 */
 	protected CommunityBoardHandler()
 	{
 		// Prevent external initialization.
 	}
 	
+	/**
+	 * Registers a new command handler to the community board.<br>
+	 * This method adds all commands from the {@code IParseBoardHandler} to the internal map.<br>
+	 * The commands are stored using their lowercase versions as keys.
+	 * @param handler The {@code IParseBoardHandler} instance to register.
+	 */
 	@Override
 	public void registerHandler(IParseBoardHandler handler)
 	{
@@ -52,6 +69,12 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 		}
 	}
 	
+	/**
+	 * Removes a registered handler from the system.<br>
+	 * This method deletes all commands associated with the provided {@code IParseBoardHandler}.<br>
+	 * The operation is thread-safe because it is synchronized.
+	 * @param handler The {@code IParseBoardHandler} to be removed.
+	 */
 	@Override
 	public synchronized void removeHandler(IParseBoardHandler handler)
 	{
@@ -61,23 +84,38 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 		}
 	}
 	
+	/**
+	 * Retrieves the appropriate handler for a given command.<br>
+	 * It searches through all registered {@code IParseBoardHandler} instances.<br>
+	 * The search is case-insensitive and checks if the input starts with any known command.
+	 * @param cmd The command string to look up.
+	 * @return The matching {@code IParseBoardHandler} or {@code null} if no match is found.
+	 */
 	@Override
 	public IParseBoardHandler getHandler(String cmd)
 	{
-		for (IParseBoardHandler cb : _datatable.values())
+		// The longest matching command wins, so _bbstopics is not taken by _bbstop.
+		final String command = cmd.toLowerCase();
+		IParseBoardHandler handler = null;
+		int length = 0;
+		for (Entry<String, IParseBoardHandler> entry : _datatable.entrySet())
 		{
-			for (String command : cb.getCommandList())
+			final String key = entry.getKey();
+			if ((key.length() > length) && command.startsWith(key))
 			{
-				if (cmd.toLowerCase().startsWith(command.toLowerCase()))
-				{
-					return cb;
-				}
+				handler = entry.getValue();
+				length = key.length();
 			}
 		}
 		
-		return null;
+		return handler;
 	}
 	
+	/**
+	 * Returns the total number of registered handlers.<br>
+	 * This count corresponds to the size of the internal {@code _datatable}.
+	 * @return The number of registered {@code IParseBoardHandler} instances.
+	 */
 	@Override
 	public int size()
 	{
@@ -85,9 +123,11 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 	}
 	
 	/**
-	 * Verifies if the string is a registered community board command.
-	 * @param cmd the command to verify
-	 * @return {@code true} if the command has been registered, {@code false} otherwise
+	 * Checks if a given string is a valid community board command.<br>
+	 * It returns {@code true} if the command exists in the registered handlers.<br>
+	 * It returns {@code false} if the command is not recognized.
+	 * @param cmd The command string to check.
+	 * @return {@code true} if it is a valid command, otherwise {@code false}.
 	 */
 	public boolean isCommunityBoardCommand(String cmd)
 	{
@@ -95,9 +135,11 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 	}
 	
 	/**
-	 * Parses a community board command.
-	 * @param command the command
-	 * @param player the player
+	 * Processes a community board command sent by a {@code Player}.<br>
+	 * This method checks if the server is online and finds the correct handler.<br>
+	 * If no handler exists for the {@code command}, it logs a warning.
+	 * @param command The string input received from the player.
+	 * @param player The {@code Player} object who sent the command.
 	 */
 	public void handleParseCommand(String command, Player player)
 	{
@@ -123,14 +165,16 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 	}
 	
 	/**
-	 * Writes a command into the client.
-	 * @param player the player
-	 * @param url the command URL
-	 * @param arg1 the first argument
-	 * @param arg2 the second argument
-	 * @param arg3 the third argument
-	 * @param arg4 the fourth argument
-	 * @param arg5 the fifth argument
+	 * Processes a command to write content to the community board.<br>
+	 * This method identifies the correct handler based on the provided {@code url}.<br>
+	 * It then executes the writing logic using the supplied arguments.
+	 * @param player The {@code Player} who is sending the command.
+	 * @param url The identifier used to determine which board action to perform.
+	 * @param arg1 The first argument for the write command.
+	 * @param arg2 The second argument for the write command.
+	 * @param arg3 The third argument for the write command.
+	 * @param arg4 The fourth argument for the write command.
+	 * @param arg5 The fifth argument for the write command.
 	 */
 	public void handleWriteCommand(Player player, String url, String arg1, String arg2, String arg3, String arg4, String arg5)
 	{
@@ -150,12 +194,12 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 		{
 			case "Topic":
 			{
-				cmd = "_bbstop";
+				cmd = "_bbstopics";
 				break;
 			}
 			case "Post":
 			{
-				cmd = "_bbspos"; // TODO: Implement.
+				cmd = "_bbsposts";
 				break;
 			}
 			case "Region":
@@ -207,10 +251,12 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 	}
 	
 	/**
-	 * Sets the last bypass used by the player.
-	 * @param player the player
-	 * @param title the title
-	 * @param bypass the bypass
+	 * Adds a new bypass for a specific player.<br>
+	 * This method stores the combined {@code title} and {@code bypass} strings.<br>
+	 * It uses the unique object ID of the {@code Player} as the key.
+	 * @param player The {@code Player} who will receive the bypass.
+	 * @param title The title associated with the bypass.
+	 * @param bypass The specific bypass string to be applied.
 	 */
 	public void addBypass(Player player, String title, String bypass)
 	{
@@ -218,9 +264,10 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 	}
 	
 	/**
-	 * Removes the last bypass used by the player.
-	 * @param player the player
-	 * @return the last bypass used
+	 * Removes a bypass associated with a specific {@code Player}.<br>
+	 * This method deletes the entry from the internal bypass map.
+	 * @param player The {@code Player} whose bypass should be removed.
+	 * @return The {@code String} value of the removed bypass, or {@code null} if none existed.
 	 */
 	public String removeBypass(Player player)
 	{
@@ -228,16 +275,23 @@ public class CommunityBoardHandler implements IHandler<IParseBoardHandler, Strin
 	}
 	
 	/**
-	 * Separates and send an HTML into multiple packets, to display into the community board.<br>
-	 * The limit is 16383 characters.
-	 * @param html the HTML to send
-	 * @param player the player
+	 * This method processes an HTML string for a specific player.<br>
+	 * It separates the content and sends it to the {@code Player}.<br>
+	 * The message is sent using the {@code HtmlUtil} utility class.
+	 * @param html The HTML content to be processed and sent.
+	 * @param player The {@code Player} who will receive the message.
 	 */
 	public static void separateAndSend(String html, Player player)
 	{
 		HtmlUtil.sendCBHtml(player, html);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code CommunityBoardHandler}.<br>
+	 * This method provides a global access point to the handler.<br>
+	 * Use this instead of creating a new object.
+	 * @return The single instance of {@code CommunityBoardHandler}.
+	 */
 	public static CommunityBoardHandler getInstance()
 	{
 		return SingletonHolder.INSTANCE;

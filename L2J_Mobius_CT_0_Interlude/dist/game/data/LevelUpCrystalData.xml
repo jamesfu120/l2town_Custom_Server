@@ -384,7 +384,7 @@
 			<detail chance="10" absorbType="PARTY_ONE_RANDOM" levelList="12" />
 		</item>
 		<item npcId="29065"> <!-- Sailren -->
-			<detail chance="10" absorbType="PARTY_ONE_RANDOM" levelList="10, 11" />
+			<detail chance="10" absorbType="LAST_HIT" levelList="10, 11" />
 		</item>
 		<item npcId="25283"> <!-- Lilith -->
 			<detail chance="100" absorbType="FULL_PARTY" levelList="10, 11" />
@@ -396,13 +396,13 @@
 			<detail chance="10" absorbType="FULL_PARTY" levelList="12" />
 		</item>
 		<item npcId="22215"> <!-- Tyrannosaurus -->
-			<detail chance="10" absorbType="PARTY_ONE_RANDOM" levelList="10, 11" />
+			<detail chance="10" absorbType="LAST_HIT" levelList="10, 11" />
 		</item>
 		<item npcId="22216"> <!-- Tyrannosaurus -->
-			<detail chance="10" absorbType="PARTY_ONE_RANDOM" levelList="10, 11" />
+			<detail chance="10" absorbType="LAST_HIT" levelList="10, 11" />
 		</item>
 		<item npcId="22217"> <!-- Tyrannosaurus -->
-			<detail chance="10" absorbType="PARTY_ONE_RANDOM" levelList="10, 11" />
+			<detail chance="10" absorbType="LAST_HIT" levelList="10, 11" />
 		</item>
 		<item npcId="29047"> <!-- Scarlet van Halisha -->
 			<detail chance="100" absorbType="FULL_PARTY" levelList="12" />

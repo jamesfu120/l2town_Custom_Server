@@ -3,17 +3,15 @@
 	<npc id="27500" level="80" type="Monster" name="Ketra's Commander Tayr" title="Quest Monster">
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="80" /> <!-- Tallum Blade -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3290.17341040462" hpRegen="8.5" mp="1674.58745874587" mpRegen="3" />
 			<speed>
 				<walk ground="27" />
 				<run ground="128" />
 			</speed>
-			<attack physical="970.69492633158" magical="566.041531386912" critical="4" attackSpeed="253" range="40" />
+			<attack physical="970.69492633158" magical="566.041531386912" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="341.420118343195" magical="249.965824984865" />
-			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
-			</attribute>
 		</stats>
 		<status attackable="false" />
 		<skillList>
@@ -33,11 +31,8 @@
 				<walk ground="26" />
 				<run ground="128" />
 			</speed>
-			<attack physical="970.69492633158" magical="566.041531386912" critical="4" attackSpeed="253" range="40" />
+			<attack physical="970.69492633158" magical="566.041531386912" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="341.420118343195" magical="249.965824984865" />
-			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
-			</attribute>
 		</stats>
 		<status attackable="false" />
 		<skillList>
@@ -51,17 +46,15 @@
 	<npc id="27502" level="80" type="Monster" name="Varka's Commander Mos" title="Quest Monster">
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="2500" /> <!-- Dark Legion's Edge -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3290.17341040462" hpRegen="8.5" mp="1674.58745874587" mpRegen="3" />
 			<speed>
 				<walk ground="25" />
 				<run ground="128" />
 			</speed>
-			<attack physical="970.69492633158" magical="566.041531386912" critical="4" attackSpeed="253" range="40" />
+			<attack physical="970.69492633158" magical="566.041531386912" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="341.420118343195" magical="249.965824984865" />
-			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
-			</attribute>
 		</stats>
 		<status attackable="false" />
 		<skillList>
@@ -75,17 +68,15 @@
 	<npc id="27503" level="80" type="Monster" name="Varka's Chief Horus" title="Quest Monster">
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="2500" /> <!-- Dark Legion's Edge -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3290.17341040462" hpRegen="8.5" mp="1674.58745874587" mpRegen="3" />
 			<speed>
 				<walk ground="25" />
 				<run ground="128" />
 			</speed>
-			<attack physical="970.69492633158" magical="566.041531386912" critical="4" attackSpeed="253" range="40" />
+			<attack physical="970.69492633158" magical="566.041531386912" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="341.420118343195" magical="249.965824984865" />
-			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
-			</attribute>
 		</stats>
 		<status attackable="false" />
 		<skillList>
@@ -105,10 +96,10 @@
 				<walk ground="80" />
 				<run ground="128" />
 			</speed>
-			<attack physical="481.589643832618" magical="288.274713271616" critical="4" attackSpeed="253" range="40" />
+			<attack physical="481.589643832618" magical="288.274713271616" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="247.651006711409" magical="181.628901145148" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -123,7 +114,7 @@
 	<npc id="27505" level="84" type="Monster" name="Awakening Meccadan" title="Quest Monster">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27506" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="27506" count="3" respawnTime="360" weightPoint="1" /> <!-- Meccadan's Minion -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>
@@ -134,10 +125,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="1144.92859193494" magical="664.352564771105" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1144.92859193494" magical="664.352564771105" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="358.381502890173" magical="262.118697418875" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -158,10 +149,10 @@
 				<walk ground="18" />
 				<run ground="128" />
 			</speed>
-			<attack physical="1144.92859193494" magical="664.352564771105" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1144.92859193494" magical="664.352564771105" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="358.381502890173" magical="262.118697418875" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -182,10 +173,10 @@
 				<walk ground="60" />
 				<run ground="128" />
 			</speed>
-			<attack physical="17349.3367821712" magical="17852.6906583895" critical="4" attackSpeed="253" range="40" />
+			<attack physical="17349.3367821712" magical="17852.6906583895" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="936.702127659575" magical="621.445123235728" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -196,11 +187,6 @@
 			<radius normal="20" />
 			<height normal="34" />
 		</collision>
-		<dropLists>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="27508" level="65" type="Monster" name="Swamp of Screams Scout" title="Embryo">
 		<race>HUMANOID</race>
@@ -211,10 +197,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="582.923377586091" magical="346.554242720054" critical="4" attackSpeed="253" range="40" />
+			<attack physical="582.923377586091" magical="346.554242720054" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="272.077922077922" magical="199.305644850199" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -235,10 +221,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="582.923377586091" magical="346.554242720054" critical="4" attackSpeed="253" range="40" />
+			<attack physical="582.923377586091" magical="346.554242720054" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="272.077922077922" magical="199.305644850199" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -259,10 +245,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="689.073201206577" magical="406.992513700146" critical="4" attackSpeed="253" range="40" />
+			<attack physical="689.073201206577" magical="406.992513700146" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="296.22641509434" magical="216.700915374556" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" randomWalk="false" />
@@ -283,10 +269,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="824.85342678078" magical="483.260774426053" critical="4" attackSpeed="253" range="40" />
+			<attack physical="824.85342678078" magical="483.260774426053" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="324.242424242424" magical="237.223722372237" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -307,10 +293,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="824.85342678078" magical="483.260774426053" critical="4" attackSpeed="253" range="40" />
+			<attack physical="824.85342678078" magical="483.260774426053" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="324.242424242424" magical="237.223722372237" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -331,10 +317,10 @@
 				<walk ground="50" />
 				<run ground="128" />
 			</speed>
-			<attack physical="890.879471597946" magical="520.595639803445" critical="4" attackSpeed="253" range="40" />
+			<attack physical="890.879471597946" magical="520.595639803445" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="332.934131736527" magical="243.473449141321" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -355,10 +341,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="824.85342678078" magical="483.260774426053" critical="4" attackSpeed="253" range="40" />
+			<attack physical="824.85342678078" magical="483.260774426053" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="324.242424242424" magical="237.223722372237" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -379,10 +365,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="824.85342678078" magical="483.260774426053" critical="4" attackSpeed="253" range="40" />
+			<attack physical="824.85342678078" magical="483.260774426053" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="324.242424242424" magical="237.223722372237" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -403,10 +389,10 @@
 				<walk ground="50" />
 				<run ground="128" />
 			</speed>
-			<attack physical="890.879471597946" magical="520.595639803445" critical="4" attackSpeed="253" range="40" />
+			<attack physical="890.879471597946" magical="520.595639803445" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="332.934131736527" magical="243.473449141321" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -427,10 +413,10 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="582.923377586091" magical="346.554242720054" critical="4" attackSpeed="253" range="40" />
+			<attack physical="582.923377586091" magical="346.554242720054" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="272.077922077922" magical="199.305644850199" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -451,7 +437,7 @@
 				<walk ground="70" />
 				<run ground="128" />
 			</speed>
-			<attack physical="305.755395683453" magical="203.073733813267" critical="4" attackSpeed="253" range="40" />
+			<attack physical="305.755395683453" magical="203.073733813267" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="200.719424460432" magical="147.035656146616" />
 		</stats>
 		<status attackable="false" />
@@ -472,7 +458,7 @@
 				<walk ground="60" />
 				<run ground="128" />
 			</speed>
-			<attack physical="406.32183908046" magical="267.355541221739" critical="4" attackSpeed="253" range="40" />
+			<attack physical="406.32183908046" magical="267.355541221739" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="228.965517241379" magical="167.239980982745" />
 		</stats>
 		<status attackable="false" />
@@ -483,11 +469,6 @@
 			<radius normal="37" />
 			<height normal="64" />
 		</collision>
-		<dropLists>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="27520" level="60" type="Monster" name="Cursed Giant Akum" title="Quest Monster">
 		<race>GIANT</race>
@@ -498,7 +479,7 @@
 				<walk ground="80" />
 				<run ground="128" />
 			</speed>
-			<attack physical="481.543624161074" magical="315.348233981419" critical="4" attackSpeed="253" range="40" />
+			<attack physical="481.543624161074" magical="315.348233981419" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="247.651006711409" magical="181.257042081027" />
 		</stats>
 		<status attackable="false" />
@@ -519,7 +500,7 @@
 				<walk ground="40" />
 				<run ground="128" />
 			</speed>
-			<attack physical="562.091503267974" magical="365.800561056902" critical="4" attackSpeed="253" range="40" />
+			<attack physical="562.091503267974" magical="365.800561056902" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="267.320261437908" magical="195.60135489719" />
 		</stats>
 		<status attackable="false" />
@@ -540,18 +521,13 @@
 				<walk ground="12" />
 				<run ground="128" />
 			</speed>
-			<attack physical="81.1965811965812" magical="56.3727171146142" critical="4" attackSpeed="253" range="40" />
+			<attack physical="81.1965811965812" magical="56.3727171146142" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="111.965811965812" magical="81.7961888521499" />
 		</stats>
 		<status attackable="false" />
 		<skillList>
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
-		<dropLists>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="90" />
@@ -566,7 +542,7 @@
 				<walk ground="55" />
 				<run ground="128" />
 			</speed>
-			<attack physical="388.310185185185" magical="256.388987910322" critical="4" attackSpeed="253" range="40" />
+			<attack physical="388.310185185185" magical="256.388987910322" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="224.305555555556" magical="163.89564747229" />
 		</stats>
 		<status attackable="false" />
@@ -587,7 +563,7 @@
 				<walk ground="80" />
 				<run ground="128" />
 			</speed>
-			<attack physical="481.543624161074" magical="315.348233981419" critical="4" attackSpeed="253" range="40" />
+			<attack physical="481.543624161074" magical="315.348233981419" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="247.651006711409" magical="181.257042081027" />
 		</stats>
 		<status attackable="false" />
@@ -608,7 +584,7 @@
 				<walk ground="29.8" />
 				<run ground="128" />
 			</speed>
-			<attack physical="481.543624161074" magical="315.348233981419" critical="4" attackSpeed="253" range="40" />
+			<attack physical="481.543624161074" magical="315.348233981419" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="247.651006711409" magical="181.257042081027" />
 		</stats>
 		<status attackable="false" />
@@ -625,7 +601,7 @@
 		<sex>FEMALE</sex>
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="80.1261829652997" hpRegen="2" mp="69.7485806974858" mpRegen="0.9" />
-			<attack physical="12.4113475177305" magical="10.5445708750751" random="20" critical="4" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="12.4113475177305" magical="10.5445708750751" random="10" critical="4" accuracy="5" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="52.1276595744681" magical="37.9631067626098" />
 			<speed>
 				<walk ground="39" />
@@ -641,20 +617,13 @@
 		<exCrtEffect>false</exCrtEffect>
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="10" />
@@ -666,7 +635,7 @@
 		<sex>FEMALE</sex>
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="160.252365930599" hpRegen="2" mp="69.7485806974858" mpRegen="0.9" />
-			<attack physical="12.4113475177305" magical="10.5445708750751" random="20" critical="4" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="12.4113475177305" magical="10.5445708750751" random="10" critical="4" accuracy="5" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="52.1276595744681" magical="37.9631067626098" />
 			<speed>
 				<walk ground="39" />
@@ -681,20 +650,13 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="10" />
@@ -710,7 +672,7 @@
 				<walk ground="50" />
 				<run ground="170" />
 			</speed>
-			<attack physical="177.002583979328" magical="119.727087227037" critical="4" attackSpeed="253" range="40" />
+			<attack physical="177.002583979328" magical="119.727087227037" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="156.589147286822" magical="115.053094173787" />
 		</stats>
 		<status attackable="false" />
@@ -721,11 +683,6 @@
 			<radius normal="15" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="27529" level="40" type="Monster" name="Skeleton Archer" title="Quest Monster">
 		<race>UNDEAD</race>
@@ -736,7 +693,7 @@
 				<walk ground="50" />
 				<run ground="170" />
 			</speed>
-			<attack physical="177.002583979328" magical="119.727087227037" critical="4" attackSpeed="253" range="1100" />
+			<attack physical="177.002583979328" magical="119.727087227037" random="5" critical="8" accuracy="0" attackSpeed="253" range="1100" />
 			<defence physical="156.589147286822" magical="115.053094173787" />
 		</stats>
 		<status attackable="false" />
@@ -757,7 +714,7 @@
 				<walk ground="60" />
 				<run ground="128" />
 			</speed>
-			<attack physical="970.907297830375" magical="619.177109595989" critical="4" attackSpeed="253" range="40" />
+			<attack physical="970.907297830375" magical="619.177109595989" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="341.420118343195" magical="250.027594216252" />
 		</stats>
 		<status attackable="false" />
@@ -782,7 +739,7 @@
 				<walk ground="39" />
 				<run ground="170" />
 			</speed>
-			<attack physical="12.4113475177305" magical="10.5445708750751" critical="4" attackSpeed="253" range="40" />
+			<attack physical="12.4113475177305" magical="10.5445708750751" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="52.1276595744681" magical="37.9631067626098" />
 		</stats>
 		<status attackable="false" />
@@ -791,20 +748,13 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="10" />
@@ -845,7 +795,7 @@
 				<walk ground="45" />
 				<run ground="170" />
 			</speed>
-			<attack physical="235.074626865672" magical="157.498281240115" critical="4" attackSpeed="253" range="40" />
+			<attack physical="235.074626865672" magical="157.498281240115" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="178.358208955224" magical="130.127949062474" />
 		</stats>
 		<status attackable="false" />
@@ -860,7 +810,7 @@
 	<npc id="27534" level="50" type="Monster" name="Enraged Giant Narsides" title="Quest Monster">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27535" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="27535" count="2" respawnTime="360" weightPoint="1" /> <!-- Giant's Minion -->
 			</minions>
 		</parameters>
 		<race>GIANT</race>
@@ -871,7 +821,7 @@
 				<walk ground="80" />
 				<run ground="170" />
 			</speed>
-			<attack physical="305.755395683453" magical="203.073733813267" critical="4" attackSpeed="253" range="40" />
+			<attack physical="305.755395683453" magical="203.073733813267" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="200.719424460432" magical="147.035656146616" />
 		</stats>
 		<status attackable="false" />
@@ -892,7 +842,7 @@
 				<walk ground="22" />
 				<run ground="170" />
 			</speed>
-			<attack physical="305.842282695583" magical="203.420652755952" critical="4" attackSpeed="253" range="40" />
+			<attack physical="305.842282695583" magical="203.420652755952" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="200.719424460432" magical="147.035656146616" />
 		</stats>
 		<status attackable="false" />
@@ -915,7 +865,7 @@
 				<walk ground="1" />
 				<run ground="170" />
 			</speed>
-			<attack physical="583.333333333333" magical="378.90274609333" critical="4" attackSpeed="253" range="40" />
+			<attack physical="583.333333333333" magical="378.90274609333" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="272.077922077922" magical="199.07100199071" />
 		</stats>
 		<status attackable="false" randomWalk="false" />
@@ -936,7 +886,7 @@
 				<walk ground="1" />
 				<run ground="170" />
 			</speed>
-			<attack physical="583.333333333333" magical="378.90274609333" critical="4" attackSpeed="253" range="40" />
+			<attack physical="583.333333333333" magical="378.90274609333" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="272.077922077922" magical="199.07100199071" />
 		</stats>
 		<status attackable="false" />
@@ -957,7 +907,7 @@
 				<walk ground="1" />
 				<run ground="170" />
 			</speed>
-			<attack physical="583.333333333333" magical="378.90274609333" critical="4" attackSpeed="253" range="40" />
+			<attack physical="583.333333333333" magical="378.90274609333" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="272.077922077922" magical="199.07100199071" />
 		</stats>
 		<status attackable="false" />
@@ -978,7 +928,7 @@
 				<walk ground="40" />
 				<run ground="170" />
 			</speed>
-			<attack physical="443.310657596372" magical="290.834288475725" critical="4" attackSpeed="253" range="40" />
+			<attack physical="443.310657596372" magical="290.834288475725" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="238.095238095238" magical="174.343865689017" />
 		</stats>
 		<status attackable="false" />
@@ -999,7 +949,7 @@
 				<walk ground="40" />
 				<run ground="170" />
 			</speed>
-			<attack physical="481.543624161074" magical="315.348233981419" critical="4" attackSpeed="253" range="40" />
+			<attack physical="481.543624161074" magical="315.348233981419" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="247.651006711409" magical="181.257042081027" />
 		</stats>
 		<status attackable="false" randomWalk="false" />
@@ -1020,7 +970,7 @@
 				<walk ground="40" />
 				<run ground="170" />
 			</speed>
-			<attack physical="481.543624161074" magical="315.348233981419" critical="4" attackSpeed="253" range="40" />
+			<attack physical="481.543624161074" magical="315.348233981419" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="247.651006711409" magical="181.257042081027" />
 		</stats>
 		<status attackable="false" />
@@ -1035,7 +985,7 @@
 	<npc id="27542" level="68" type="Monster" name="Needle Stakato Captain" title="Quest Monster">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27543" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="27543" count="3" respawnTime="360" weightPoint="1" /> <!-- Needle Stakato -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>
@@ -1046,7 +996,7 @@
 				<walk ground="40" />
 				<run ground="170" />
 			</speed>
-			<attack physical="646.496815286624" magical="418.620202976462" critical="4" attackSpeed="253" range="40" />
+			<attack physical="646.496815286624" magical="418.620202976462" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="286.426395537445" magical="209.840418287034" />
 		</stats>
 		<status attackable="false" />
@@ -1069,7 +1019,7 @@
 				<walk ground="25" />
 				<run ground="170" />
 			</speed>
-			<attack physical="604.301075268817" magical="392.175445316677" critical="4" attackSpeed="253" range="40" />
+			<attack physical="604.301075268817" magical="392.175445316677" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="276.774193548387" magical="203.019124610836" />
 		</stats>
 		<status attackable="false" />
@@ -1080,11 +1030,6 @@
 			<radius normal="15" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="27544" level="85" type="Monster" name="Nebulite Eye" title="Quest Monster">
 		<race>CONSTRUCT</race>
@@ -1095,7 +1040,7 @@
 				<walk ground="90" />
 				<run ground="170" />
 			</speed>
-			<attack physical="1189.17624521073" magical="753.496942178936" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1189.17624521073" magical="753.496942178936" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="362.068965517241" magical="264.750025636006" />
 		</stats>
 		<status attackable="false" />
@@ -1117,7 +1062,7 @@
 				<walk ground="100" />
 				<run ground="170" />
 			</speed>
-			<attack physical="1189.17624521073" magical="753.496942178936" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1189.17624521073" magical="753.496942178936" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="362.068965517241" magical="264.750025636006" />
 		</stats>
 		<status attackable="false" />
@@ -1139,7 +1084,7 @@
 				<walk ground="23" />
 				<run ground="170" />
 			</speed>
-			<attack physical="1189.17624521073" magical="753.496942178936" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1189.17624521073" magical="753.496942178936" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="362.068965517241" magical="264.750025636006" />
 		</stats>
 		<status attackable="false" />

@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.managers.ClanEntryManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeRecruitApplyInfo;
 
 /**
+ * This packet is sent by the client to request information about a pledge recruitment application.<br>
+ * It allows the server to process and validate the details provided for joining a {@code Clan}.
  * @author Sdw
  */
 public class RequestPledgeRecruitApplyInfo extends ClientPacket

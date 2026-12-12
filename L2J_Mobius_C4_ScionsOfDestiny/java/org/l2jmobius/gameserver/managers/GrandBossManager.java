@@ -43,7 +43,8 @@ import org.l2jmobius.gameserver.entity.zone.type.BossZone;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Grand Boss manager.
+ * Manages the lifecycle and state of {@code GrandBoss} entities.<br>
+ * This class handles the spawning, tracking, and data management for all grand bosses in the game world.
  * @author DaRkRaGe, Emperorc
  */
 public class GrandBossManager
@@ -64,11 +65,21 @@ public class GrandBossManager
 	
 	private final Map<Integer, BossZone> _zones = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code GrandBossManager}.<br>
+	 * This constructor calls the internal {@code init()} method.<br>
+	 * It prepares the manager for use by loading necessary data.
+	 */
 	protected GrandBossManager()
 	{
 		init();
 	}
 	
+	/**
+	 * Initializes the manager by loading data from the database.<br>
+	 * It populates the internal maps with boss information for faster access.<br>
+	 * This method also schedules a periodic task to save data every 5 minutes.
+	 */
 	private void init()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -91,10 +102,11 @@ public class GrandBossManager
 				final int status = rs.getInt("status");
 				_bossStatus.put(bossId, status);
 				_storedInfo.put(bossId, info);
-				LOGGER.info(getClass().getSimpleName() + ": " + NpcData.getInstance().getTemplate(bossId).getName() + "(" + bossId + ") status is " + status + ".");
+				final String templateName = NpcData.getInstance().getTemplate(bossId).getName();
+				LOGGER.info(getClass().getSimpleName() + ": " + templateName + "(" + bossId + ") status is " + status + ".");
 				if (status > 0)
 				{
-					LOGGER.info(getClass().getSimpleName() + ": Next spawn date of " + NpcData.getInstance().getTemplate(bossId).getName() + " is " + new Date(info.getLong("respawn_time")) + ".");
+					LOGGER.info(getClass().getSimpleName() + ": Next spawn date of " + templateName + " is " + new Date(info.getLong("respawn_time")) + ".");
 				}
 			}
 			
@@ -113,7 +125,9 @@ public class GrandBossManager
 	}
 	
 	/**
-	 * Zone Functions
+	 * Initializes the grand boss zones from the database.<br>
+	 * This method loads player IDs into their respective {@code BossZone} objects.<br>
+	 * It populates the allowed players list for each zone based on the {@code grandboss_list} table.
 	 */
 	public void initZones()
 	{
@@ -151,16 +165,33 @@ public class GrandBossManager
 		zones.clear();
 	}
 	
+	/**
+	 * Adds a new {@code BossZone} to the internal list of zones.<br>
+	 * This method registers the zone using its unique ID.
+	 * @param zone The {@code BossZone} object to be added.
+	 */
 	public void addZone(BossZone zone)
 	{
 		_zones.put(zone.getId(), zone);
 	}
 	
+	/**
+	 * Retrieves a {@code BossZone} based on the provided ID.<br>
+	 * This method looks up the zone in the internal map.
+	 * @param zoneId The unique identifier for the zone.
+	 * @return The {@code BossZone} associated with the ID, or {@code null} if not found.
+	 */
 	public BossZone getZone(int zoneId)
 	{
 		return _zones.get(zoneId);
 	}
 	
+	/**
+	 * Finds the {@code BossZone} that contains a specific creature.<br>
+	 * It checks all registered zones to see if the {@code creature} is inside.
+	 * @param creature The {@code Creature} to check for zone membership.
+	 * @return The matching {@code BossZone}, or {@code null} if no zone is found.
+	 */
 	public BossZone getZone(Creature creature)
 	{
 		for (BossZone zone : _zones.values())
@@ -174,11 +205,25 @@ public class GrandBossManager
 		return null;
 	}
 	
+	/**
+	 * Retrieves the {@code BossZone} at a specific location.<br>
+	 * This method uses the coordinates from the provided {@code Location}.
+	 * @param loc The {@code Location} to check for a zone.
+	 * @return The {@code BossZone} found at that location, or {@code null} if none exists.
+	 */
 	public BossZone getZone(Location loc)
 	{
 		return getZone(loc.getX(), loc.getY(), loc.getZ());
 	}
 	
+	/**
+	 * Finds the {@code BossZone} at a specific set of coordinates.<br>
+	 * It checks all registered zones to see if they contain the given position.
+	 * @param x The X coordinate.
+	 * @param y The Y coordinate.
+	 * @param z The Z coordinate.
+	 * @return The {@code BossZone} containing the coordinates, or {@code null} if none is found.
+	 */
 	public BossZone getZone(int x, int y, int z)
 	{
 		for (BossZone zone : _zones.values())
@@ -192,22 +237,48 @@ public class GrandBossManager
 		return null;
 	}
 	
+	/**
+	 * Checks if a specific object is located within a zone of a certain type.<br>
+	 * It retrieves the zone at the object's coordinates and compares its name.
+	 * @param zoneType The name of the zone type to check for.
+	 * @param obj The {@code WorldObject} to verify the location of.
+	 * @return {@code true} if the object is in a matching zone, otherwise {@code false}.
+	 */
 	public boolean checkIfInZone(String zoneType, WorldObject obj)
 	{
 		final BossZone temp = getZone(obj.getX(), obj.getY(), obj.getZ());
 		return (temp != null) && temp.getName().equalsIgnoreCase(zoneType);
 	}
 	
+	/**
+	 * Checks if a {@code Player} is currently inside a valid zone.<br>
+	 * It verifies that the {@code Player} object is not {@code null}.<br>
+	 * It also checks if the coordinates of the {@code Player} belong to any zone.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the {@code Player} is in a zone, otherwise {@code false}.
+	 */
 	public boolean checkIfInZone(Player player)
 	{
 		return (player != null) && (getZone(player.getX(), player.getY(), player.getZ()) != null);
 	}
 	
+	/**
+	 * Retrieves the current status of a specific boss.<br>
+	 * This method looks up the value in the internal status map.
+	 * @param bossId The unique identifier for the boss.
+	 * @return The integer status associated with the given {@code bossId}.
+	 */
 	public int getStatus(int bossId)
 	{
 		return _bossStatus.get(bossId);
 	}
 	
+	/**
+	 * Updates the current status of a specific grand boss.<br>
+	 * This method saves the new value to the internal map and the database.
+	 * @param bossId The unique identifier for the boss.
+	 * @param status The new status value to assign.
+	 */
 	public void setStatus(int bossId, int status)
 	{
 		_bossStatus.put(bossId, status);
@@ -216,8 +287,10 @@ public class GrandBossManager
 	}
 	
 	/**
-	 * Adds a GrandBoss to the list of bosses.
-	 * @param boss
+	 * Adds a new {@code GrandBoss} to the manager.<br>
+	 * This method updates the internal map of active bosses.<br>
+	 * It checks if the provided {@code boss} is not {@code null}.
+	 * @param boss The {@code GrandBoss} instance to add.
 	 */
 	public void addBoss(GrandBoss boss)
 	{
@@ -227,22 +300,50 @@ public class GrandBossManager
 		}
 	}
 	
+	/**
+	 * Retrieves a {@code GrandBoss} object based on its unique ID.<br>
+	 * This method looks up the boss in the internal manager map.<br>
+	 * It returns {@code null} if no boss is found for the given ID.
+	 * @param bossId The unique identifier of the boss to retrieve.
+	 * @return The {@code GrandBoss} instance, or {@code null} if not found.
+	 */
 	public GrandBoss getBoss(int bossId)
 	{
 		return BOSSES.get(bossId);
 	}
 	
+	/**
+	 * Retrieves the {@code StatSet} for a specific boss.<br>
+	 * This method looks up the data using the provided {@code bossId}.<br>
+	 * It returns {@code null} if no stats are found.
+	 * @param bossId The unique identifier of the boss.
+	 * @return The {@code StatSet} associated with the boss, or {@code null}.
+	 */
 	public StatSet getStatSet(int bossId)
 	{
 		return _storedInfo.get(bossId);
 	}
 	
+	/**
+	 * Updates the statistics for a specific boss.<br>
+	 * This method saves the {@code StatSet} data to the internal map.<br>
+	 * It also triggers a database update for the provided {@code bossId}.
+	 * @param bossId The unique identifier of the boss.
+	 * @param info The new {@code StatSet} information to apply.
+	 */
 	public void setStatSet(int bossId, StatSet info)
 	{
 		_storedInfo.put(bossId, info);
 		updateDb(bossId, false);
 	}
 	
+	/**
+	 * Saves the current state of all grand bosses to the database.<br>
+	 * This method iterates through {@code _storedInfo} and updates their coordinates, health, and status.<br>
+	 * It returns {@code true} if the operation succeeds.<br>
+	 * It returns {@code false} if a {@code SQLException} occurs during the process.
+	 * @return {@code true} if the data was saved successfully; {@code false} otherwise.
+	 */
 	public boolean storeMe()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -320,6 +421,12 @@ public class GrandBossManager
 		return true;
 	}
 	
+	/**
+	 * Updates the boss information in the database.<br>
+	 * It saves coordinates and stats unless only the status is requested.
+	 * @param bossId The unique identifier of the boss to update.
+	 * @param statusOnly If {@code true}, only the status field will be updated.
+	 */
 	private void updateDb(int bossId, boolean statusOnly)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -367,7 +474,9 @@ public class GrandBossManager
 	}
 	
 	/**
-	 * Saves all Grand Boss info and then clears all info from memory, including all schedules.
+	 * Performs a cleanup of the manager's internal data.<br>
+	 * This method calls {@code storeMe()} to save current progress.<br>
+	 * It then clears all entries from the {@code BOSSES}, {@code _storedInfo}, {@code _bossStatus}, and {@code _zones} maps.
 	 */
 	public void cleanUp()
 	{
@@ -379,14 +488,19 @@ public class GrandBossManager
 		_zones.clear();
 	}
 	
+	/**
+	 * Retrieves all registered boss zones.
+	 * @return A {@code Map} where the key is the zone ID and the value is a {@code BossZone}.
+	 */
 	public Map<Integer, BossZone> getZones()
 	{
 		return _zones;
 	}
 	
 	/**
-	 * Gets the single instance of {@code GrandBossManager}.
-	 * @return single instance of {@code GrandBossManager}
+	 * Retrieves the singleton instance of the {@code GrandBossManager}.<br>
+	 * Use this method to access the global manager for all grand boss logic.
+	 * @return The active {@code GrandBossManager} instance.
 	 */
 	public static GrandBossManager getInstance()
 	{

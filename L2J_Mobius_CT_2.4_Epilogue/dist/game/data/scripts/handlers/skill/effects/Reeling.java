@@ -22,7 +22,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.fishing.Fishing;
@@ -34,17 +33,22 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Reeling effect implementation.
+ * This class handles the {@code Reeling} effect for fishing mechanics.<br>
+ * It manages how a creature interacts with a {@code FishingRod} during the reeling process.
  * @author UnAfraid
  */
 public class Reeling extends AbstractEffect
 {
 	private final double _power;
 	
-	public Reeling(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Reeling} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It also extracts the required power value from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Reeling(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		if (params.getString("power", null) == null)
 		{
 			throw new IllegalArgumentException(getClass().getSimpleName() + ": effect without power!");
@@ -53,20 +57,39 @@ public class Reeling extends AbstractEffect
 		_power = params.getDouble("power");
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the category of this effect.<br>
+	 * This method returns the {@code EffectType} associated with reeling.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.FISHING;
 	}
 	
+	/**
+	 * Handles the logic when a reeling effect begins.<br>
+	 * This method validates if the {@code effector} is fishing and calculates damage based on rod stats.<br>
+	 * It also applies penalties if the player's skill level is too low.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effector.isPlayer())
 		{
@@ -99,7 +122,7 @@ public class Reeling extends AbstractEffect
 		
 		final FishingRod fishingRod = FishingRodsData.getInstance().getFishingRod(weaponItem.getId());
 		final double gradeBonus = fishingRod.getFishingRodLevel() * 0.1; // TODO: Check this formula (is guessed)
-		int dmg = (int) ((fishingRod.getFishingRodDamage() + player.calcStat(Stat.FISHING_EXPERTISE, 1, null, null) + _power) * gradeBonus * ss);
+		int dmg = (int) ((fishingRod.getFishingRodDamage() + player.getStat().getValue(Stat.FISHING_EXPERTISE, 1) + _power) * gradeBonus * ss);
 		
 		// Penalty 5% less damage dealt
 		if (player.getSkillLevel(1315) < (skill.getLevel() - 2)) // 1315 - Fish Expertise

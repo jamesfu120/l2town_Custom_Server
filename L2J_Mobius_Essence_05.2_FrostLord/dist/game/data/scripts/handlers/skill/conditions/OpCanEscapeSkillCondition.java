@@ -23,14 +23,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a {@code Creature} is capable of escaping from the current skill effect.<br>
+ * This condition evaluates whether the target can move away or break free from a specific state.
  * @author UnAfraid
  */
 public class OpCanEscapeSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code OpCanEscapeSkillCondition}.<br>
+	 * This constructor initializes the condition using provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpCanEscapeSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This method returns {@code false} if the {@code caster} is currently in an inescapable state.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the {@code caster} can use the skill, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

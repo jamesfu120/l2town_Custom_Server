@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets.relics;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request closing the relics user interface.<br>
+ * It informs the server that the player wants to exit the current relic menu.
  * @author CostyKiller
  */
 public class RequestRelicsCloseUI extends ClientPacket

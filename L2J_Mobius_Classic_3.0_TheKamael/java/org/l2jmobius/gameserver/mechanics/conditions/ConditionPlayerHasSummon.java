@@ -22,17 +22,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if a {@code Player} currently has an active summon.<br>
+ * This condition is used to verify the presence of summoned entities.
  * @author Sdw
  */
 public class ConditionPlayerHasSummon extends Condition
 {
 	private final boolean _hasSummon;
 	
+	/**
+	 * Creates a new condition to check if a player has an active summon.<br>
+	 * This constructor sets the required state for the {@code ConditionPlayerHasSummon} object.
+	 * @param hasSummon The boolean value representing whether the player must have a summon.
+	 */
 	public ConditionPlayerHasSummon(boolean hasSummon)
 	{
 		_hasSummon = hasSummon;
 	}
 	
+	/**
+	 * Checks if the {@code effector} has a summon based on the current state.<br>
+	 * This method verifies if the {@code Player} status matches the required condition.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if the summon status matches, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

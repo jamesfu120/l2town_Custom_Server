@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the synchronization of Homunculus HP during PvP combat.<br>
+ * It informs the client about changes to a homunculus's health status.
  * @author Mobius
  */
 public class ExHomunculusHPSPVP extends ServerPacket
@@ -35,6 +37,11 @@ public class ExHomunculusHPSPVP extends ServerPacket
 	private final long _sp;
 	private final int _vp;
 	
+	/**
+	 * Creates a new {@code ExHomunculusHPSPVP} packet for a specific player.<br>
+	 * This method captures the current HP, SP, and Vitality Points of the player.
+	 * @param player The {@code Player} object used to retrieve status values.
+	 */
 	public ExHomunculusHPSPVP(Player player)
 	{
 		_hp = (int) player.getCurrentHp();

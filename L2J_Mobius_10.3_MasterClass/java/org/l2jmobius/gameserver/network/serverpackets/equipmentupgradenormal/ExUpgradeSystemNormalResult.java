@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet carries the result of a normal equipment upgrade attempt.<br>
+ * It informs the client whether the upgrade was successful or failed.
  * @author Index
  */
 public class ExUpgradeSystemNormalResult extends AbstractItemPacket
@@ -42,6 +44,15 @@ public class ExUpgradeSystemNormalResult extends AbstractItemPacket
 	private final List<UniqueItemEnchantHolder> _resultItems;
 	private final List<UniqueItemEnchantHolder> _bonusItems;
 	
+	/**
+	 * Constructs a new {@code ExUpgradeSystemNormalResult} packet.<br>
+	 * This packet contains the outcome of an equipment upgrade attempt.
+	 * @param result The numerical result code of the operation.
+	 * @param upgradeId The unique identifier for the upgrade performed.
+	 * @param success A boolean indicating if the upgrade was successful.
+	 * @param resultItems A list of {@code UniqueItemEnchantHolder} objects received as a result.
+	 * @param bonusItems A list of {@code UniqueItemEnchantHolder} objects received as bonuses.
+	 */
 	public ExUpgradeSystemNormalResult(int result, int upgradeId, boolean success, List<UniqueItemEnchantHolder> resultItems, List<UniqueItemEnchantHolder> bonusItems)
 	{
 		_result = result;

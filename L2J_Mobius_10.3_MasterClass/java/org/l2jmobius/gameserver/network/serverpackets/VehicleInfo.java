@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a packet sent to the client containing information about a vehicle.<br>
+ * It provides details regarding {@code Boat} entities in the game world.
  * @author Maktakien
  */
 public class VehicleInfo extends ServerPacket
@@ -32,6 +34,11 @@ public class VehicleInfo extends ServerPacket
 	private final int _z;
 	private final int _heading;
 	
+	/**
+	 * Creates a new {@code VehicleInfo} object from a {@code Boat}.<br>
+	 * This constructor copies the position and orientation data.
+	 * @param boat The {@code Boat} instance to extract information from.
+	 */
 	public VehicleInfo(Boat boat)
 	{
 		_objId = boat.getObjectId();

@@ -8,8 +8,8 @@
 			<attack physical="283321.38673753" magical="145629.72566948" critical="4" attackSpeed="253" range="40" />
 			<defence physical="14719.6808510638" magical="12800.4973749655" />
 			<attribute>
-				<attack type="DARK" value="450" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="350" />
+				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
 			</attribute>
 			<speed>
 				<walk ground="63" />

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client about an cross-server event.<br>
+ * It is used by {@code CrossEventManager} to synchronize event data with players.
  * @author Smoto
  */
 public class ExCrossEventNoti extends ServerPacket
@@ -35,10 +37,15 @@ public class ExCrossEventNoti extends ServerPacket
 	private final int _coupons;
 	private final int _advancedRewards;
 	
+	/**
+	 * Creates a notification packet for cross-event rewards.<br>
+	 * This constructor calculates the number of coupons and advanced rewards based on the {@code Player}.
+	 * @param player The {@code Player} whose inventory and reward counts will be checked.
+	 */
 	public ExCrossEventNoti(Player player)
 	{
 		_coupons = (int) player.getInventory().getItemByItemId(CrossEventManager.getInstance().getTicketId()).getCount();
-		_advancedRewards = player.getCrossRewardsCount();
+		_advancedRewards = player.getCrossEventProgress().getAdvancedRewardCount();
 	}
 	
 	@Override

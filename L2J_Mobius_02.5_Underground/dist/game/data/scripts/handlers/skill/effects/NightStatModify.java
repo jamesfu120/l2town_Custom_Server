@@ -40,6 +40,9 @@ import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the modification of character stats during nighttime.<br>
+ * This effect listens for day and night changes to apply specific {@code Stat} modifiers.<br>
+ * It ensures that stat bonuses are correctly toggled based on the current world time.
  * @author Mobius
  */
 public class NightStatModify extends AbstractEffect
@@ -53,6 +56,12 @@ public class NightStatModify extends AbstractEffect
 	private final Double _amount;
 	protected final StatModifierType _mode;
 	
+	/**
+	 * Initializes a new {@code NightStatModify} effect.<br>
+	 * This constructor extracts the required statistics from the provided parameters.<br>
+	 * It also sets up the global day-night change listener if it is the first time this class is loaded.
+	 * @param params The {@code StatSet} containing the configuration for the effect.
+	 */
 	public NightStatModify(StatSet params)
 	{
 		_stat = params.getEnum("stat", Stat.class);
@@ -70,18 +79,40 @@ public class NightStatModify extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It adds the {@code effected} creature to a tracking set.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply this effect.
+	 * @param item The item used to trigger the skill, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		NIGHT_STAT_CHARACTERS.add(effected);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the {@code effected} creature from the tracking set.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		NIGHT_STAT_CHARACTERS.remove(effected);
 	}
 	
+	/**
+	 * Updates the stats of a creature during nighttime.<br>
+	 * This method checks if it is currently night before applying changes.<br>
+	 * It modifies the {@code _stat} based on whether the mode is additive or multiplicative.
+	 * @param effected The {@code Creature} receiving the stat modification.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
@@ -107,6 +138,12 @@ public class NightStatModify extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the logic when the game time changes between day and night.<br>
+	 * This method updates stats for specific characters and sends system messages.<br>
+	 * It checks if a creature knows the {@code SHADOW_SENSE} skill to trigger notifications.
+	 * @param event The {@code OnDayNightChange} event containing the new time state.
+	 */
 	public void onDayNightChange(OnDayNightChange event)
 	{
 		// System message for Shadow Sense.

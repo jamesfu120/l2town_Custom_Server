@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.teleports.ExTeleportFavoritesList;
 
 /**
+ * Handles the client request to toggle the visibility of the teleport favorites UI.<br>
+ * This packet is sent when a player interacts with the favorite teleports interface.
  * @author Mobius
  */
 public class ExRequestTeleportFavoritesUIToggle extends ClientPacket

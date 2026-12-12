@@ -501,7 +501,7 @@
 	<npc id="27021" level="22" type="Monster" name="Kirunak" title="Quest Monster">
 		<parameters>
 			<minions name="Privates">
-				<npc id="20492" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="20492" count="3" respawnTime="360" weightPoint="1" /> <!-- Kirunak's Escort -->
 			</minions>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -875,7 +875,7 @@
 			<param name="MoveAroundSocial1" value="75" />
 			<param name="MoveAroundSocial2" value="75" />
 			<minions name="Privates">
-				<npc id="27037" count="4" respawnTime="240" weightPoint="1" />
+				<npc id="27037" count="4" respawnTime="240" weightPoint="1" /> <!-- Calpico's Pawn -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>
@@ -980,20 +980,6 @@
 			<radius normal="13.5" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27041" level="12" type="Monster" name="Varangka's Messenger" title="Quest Monster">
 		<parameters>
@@ -1001,7 +987,7 @@
 			<param name="MoveAroundSocial1" value="75" />
 			<param name="MoveAroundSocial2" value="75" />
 			<minions name="Privates">
-				<npc id="27042" count="5" respawnTime="180" weightPoint="1" />
+				<npc id="27042" count="5" respawnTime="180" weightPoint="1" /> <!-- Orc Escort -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>
@@ -1786,7 +1772,7 @@
 			<param name="MoveAroundSocial1" value="75" />
 			<param name="MoveAroundSocial2" value="75" />
 			<minions name="Privates">
-				<npc id="27063" count="2" respawnTime="200" weightPoint="1" />
+				<npc id="27063" count="2" respawnTime="200" weightPoint="1" /> <!-- Tanukia's Warhound -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>
@@ -1905,7 +1891,7 @@
 			<param name="MoveAroundSocial1" value="104" />
 			<param name="MoveAroundSocial2" value="104" />
 			<minions name="Privates">
-				<npc id="27066" count="2" respawnTime="200" weightPoint="1" />
+				<npc id="27066" count="2" respawnTime="200" weightPoint="1" /> <!-- Roko's Warhound -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>
@@ -2024,7 +2010,7 @@
 			<param name="MoveAroundSocial1" value="104" />
 			<param name="MoveAroundSocial2" value="104" />
 			<minions name="Privates">
-				<npc id="27069" count="2" respawnTime="200" weightPoint="1" />
+				<npc id="27069" count="2" respawnTime="200" weightPoint="1" /> <!-- Murtika's Warhound -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>
@@ -2591,7 +2577,7 @@
 			<param name="MoveAroundSocial1" value="40" />
 			<param name="MoveAroundSocial2" value="65" />
 			<minions name="Privates">
-				<npc id="20253" count="4" respawnTime="60" weightPoint="1" />
+				<npc id="20253" count="4" respawnTime="60" weightPoint="1" /> <!-- Delu Lizardman Warrior -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>

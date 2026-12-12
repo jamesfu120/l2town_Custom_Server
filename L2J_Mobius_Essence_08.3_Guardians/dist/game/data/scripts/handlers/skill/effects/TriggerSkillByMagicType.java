@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger skill by isMagic type.
+ * This class handles the logic to trigger a skill based on its magic type.<br>
+ * It allows for specific skill execution when certain magic criteria are met.
  * @author Zealar
  */
 public class TriggerSkillByMagicType extends AbstractEffect
@@ -53,6 +54,12 @@ public class TriggerSkillByMagicType extends AbstractEffect
 	private final boolean _allowBadSkills;
 	private final boolean _allowGoodSkills;
 	
+	/**
+	 * Initializes a new effect that triggers a skill based on magic types.<br>
+	 * This constructor reads all necessary configuration from the provided {@code StatSet}.<br>
+	 * It sets up parameters like chance, skill IDs, and target types.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public TriggerSkillByMagicType(StatSet params)
 	{
 		_magicTypes = params.getIntArray("magicTypes", ";");
@@ -65,6 +72,15 @@ public class TriggerSkillByMagicType extends AbstractEffect
 		_allowGoodSkills = params.getBoolean("allowGoodSkills", true);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It registers a listener to detect when the target finishes casting a skill.<br>
+	 * The logic only proceeds if all required conditions like chance and magic types are met.
+	 * @param effector The creature that triggers the effect.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill being used by the target.
+	 * @param item The item involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -76,12 +92,27 @@ public class TriggerSkillByMagicType extends AbstractEffect
 		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_FINISH_CAST, (OnCreatureSkillFinishCast event) -> onSkillUseEvent(event), this));
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the skill finish cast listener from the {@code effected} creature.<br>
+	 * This ensures that the listener owned by this effect is cleaned up properly.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature that was affected by the effect.
+	 * @param skill The skill associated with the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_SKILL_FINISH_CAST, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * Handles the logic for triggering a skill after another skill finishes casting.<br>
+	 * It checks if the casted skill matches the required magic types and chance.<br>
+	 * The method determines the target and calculates the appropriate skill level to trigger.<br>
+	 * Finally, it triggers the new skill on the valid target.
+	 * @param event The {@code OnCreatureSkillFinishCast} event containing the caster, target, and original skill.
+	 */
 	private void onSkillUseEvent(OnCreatureSkillFinishCast event)
 	{
 		WorldObject target = event.getTarget();
@@ -106,12 +137,13 @@ public class TriggerSkillByMagicType extends AbstractEffect
 			return;
 		}
 		
-		if (!_allowBadSkills && (event.getSkill().hasNegativeEffect()))
+		final boolean hasNegativeEffect = eventSkill.hasNegativeEffect();
+		if (!_allowBadSkills && hasNegativeEffect)
 		{
 			return;
 		}
 		
-		if (!_allowGoodSkills && (!event.getSkill().hasNegativeEffect()))
+		if (!_allowGoodSkills && !hasNegativeEffect)
 		{
 			return;
 		}

@@ -31,7 +31,7 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 /**
  * Bloody Battle - Seizing Supplies (10844)
  * @URL https://l2wiki.com/Bloody_Battle_-_Seizing_Supplies
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10844_BloodyBattleSeizingSupplies extends Quest
 {
@@ -82,12 +82,22 @@ public class Q10844_BloodyBattleSeizingSupplies extends Quest
 			}
 			case "34057-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34063-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;

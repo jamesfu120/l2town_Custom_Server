@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00319_ScentOfDeath;
 
@@ -23,12 +27,11 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Scent of Death (319)
- * @author Zoey76
+ * @author Zoey76, Mobius
  */
 public class Q00319_ScentOfDeath extends Quest
 {
@@ -66,18 +69,35 @@ public class Q00319_ScentOfDeath extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		if (player.getLevel() >= MIN_LEVEL)
+		if (!event.equals("mina_q0319_04.htm") || !qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 		{
-			switch (event)
-			{
-				case "30138-04.htm":
-				{
-					qs.startQuest();
-					htmltext = event;
-					break;
-				}
-			}
+			return null;
+		}
+		
+		qs.startQuest();
+		return event;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = player.getLevel() >= MIN_LEVEL ? "mina_q0319_03.htm" : "mina_q0319_02.htm";
+		}
+		else if (qs.isCond(1))
+		{
+			htmltext = "mina_q0319_05.html";
+		}
+		else if (qs.isCond(2))
+		{
+			giveAdena(player, 3350, false);
+			giveItems(player, LESSER_HEALING_POTION);
+			takeItems(player, ZOMBIES_SKIN, -1);
+			qs.exitQuest(true, true);
+			htmltext = "mina_q0319_06.html";
 		}
 		
 		return htmltext;
@@ -87,55 +107,19 @@ public class Q00319_ScentOfDeath extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false) && (getQuestItemsCount(killer, ZOMBIES_SKIN) < REQUIRED_ITEM_COUNT) && (getRandom(10) > MIN_CHANCE))
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false) || (getQuestItemsCount(killer, ZOMBIES_SKIN) >= REQUIRED_ITEM_COUNT) || (getRandom(10) <= MIN_CHANCE))
 		{
-			giveItems(killer, ZOMBIES_SKIN, 1);
-			if (getQuestItemsCount(killer, ZOMBIES_SKIN) < REQUIRED_ITEM_COUNT)
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-			else
-			{
-				qs.setCond(2, true);
-			}
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = player.getLevel() >= MIN_LEVEL ? "30138-03.htm" : "30138-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "30138-05.html";
-						break;
-					}
-					case 2:
-					{
-						giveAdena(player, 3350, false);
-						giveItems(player, LESSER_HEALING_POTION);
-						takeItems(player, ZOMBIES_SKIN, -1);
-						qs.exitQuest(true, true);
-						htmltext = "30138-06.html";
-						break;
-					}
-				}
-				break;
-			}
+			return;
 		}
 		
-		return htmltext;
+		giveItems(killer, ZOMBIES_SKIN, 1);
+		if (getQuestItemsCount(killer, ZOMBIES_SKIN) < REQUIRED_ITEM_COUNT)
+		{
+			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+		else
+		{
+			qs.setCond(2, true);
+		}
 	}
 }

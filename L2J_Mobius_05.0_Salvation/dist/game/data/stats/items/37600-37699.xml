@@ -53,6 +53,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37556" min="1" max="1" chance="100" /> <!-- Promise Cube - 100-day -->
 		</capsuled_items>
@@ -70,6 +71,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37608" min="1" max="1" chance="10" /> <!-- Hair Accessory Pack - Western Winds -->
 			<item id="37609" min="1" max="1" chance="5" /> <!-- Pendant Pack - Western Winds -->
@@ -90,6 +92,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34631" min="1" max="1" chance="8.33" /> <!-- Eyepatch -->
 			<item id="34630" min="1" max="1" chance="8.33" /> <!-- Outlaw's Eyepatch -->
@@ -117,6 +120,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35903" min="1" max="1" chance="7.14" /> <!-- CON Pendant -->
 			<item id="35904" min="1" max="1" chance="7.14" /> <!-- MEN Pendant -->
@@ -146,6 +150,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="19448" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
 			<item id="6578" min="1" max="1" chance="12" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
@@ -169,6 +174,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="9555" min="1" max="1" chance="6" /> <!-- Wind Crystal -->
 			<item id="9553" min="1" max="1" chance="6" /> <!-- Water Crystal -->
@@ -196,6 +202,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36557" min="1" max="1" chance="13" /> <!-- Accessory Gem -->
 			<item id="36558" min="1" max="1" chance="7" /> <!-- Accessory Gem (Mid-grade) -->
@@ -225,6 +232,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37623" min="1" max="1" chance="4.05" /> <!-- Soul Bottle Pack - Western Winds -->
 			<item id="37619" min="1" max="1" chance="6" /> <!-- PK Pack - Western Winds -->
@@ -251,6 +259,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="33861" min="1" max="1" chance="20" /> <!-- Lucky Enchant Stone: Armor (R-grade) - Event -->
 			<item id="33860" min="1" max="1" chance="46" /> <!-- Lucky Enchant Stone: Armor (S-grade) - Event -->
@@ -270,6 +279,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36390" min="1" max="1" chance="20" /> <!-- Giant's Scroll: Enchant Armor (S-grade) -->
 			<item id="36386" min="1" max="1" chance="46" /> <!-- Giant's Scroll: Enchant Weapon (R-grade) -->
@@ -289,6 +299,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="19448" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
 			<item id="6578" min="1" max="1" chance="24" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
@@ -308,6 +319,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="19444" min="1" max="1" chance="50" /> <!-- Unbind Scroll (R-grade) -->
 			<item id="19445" min="1" max="1" chance="30" /> <!-- Unbind Scroll (R95-grade) -->
@@ -326,6 +338,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="9555" min="1" max="1" chance="10.6" /> <!-- Wind Crystal -->
 			<item id="9553" min="1" max="1" chance="10.6" /> <!-- Water Crystal -->
@@ -359,6 +372,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35753" min="1" max="1" chance="15" /> <!-- Scroll: PK (High-grade) -->
 			<item id="35754" min="1" max="1" chance="10" /> <!-- Scroll: PK (Top-grade) -->
@@ -378,6 +392,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35756" min="1" max="1" chance="15" /> <!-- Scroll: Reputation (High-grade) -->
 			<item id="35757" min="1" max="1" chance="10" /> <!-- Scroll: Reputation (Top-grade) -->
@@ -397,6 +412,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34616" min="3000" max="3000" chance="50" /> <!-- Mysterious Blessed Spiritshot (R-grade) - Event -->
 			<item id="34609" min="10000" max="10000" chance="50" /> <!-- Mysterious Soulshot (R-grade) - Event -->
@@ -414,6 +430,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36184" min="1" max="1" chance="85" /> <!-- Kaliel's Energy - Annihilation -->
 			<item id="36185" min="1" max="1" chance="10" /> <!-- Kaliel's Energy - Hellfire -->
@@ -432,6 +449,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="19465" min="1" max="1" chance="50" /> <!-- Bottle of Antharas' Soul -->
 			<item id="19466" min="1" max="1" chance="50" /> <!-- Bottle of Valakas' Soul -->
@@ -449,6 +467,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="18571" min="1" max="1" chance="54" /> <!-- Top-grade Life Stone (R95-grade) -->
 			<item id="18576" min="1" max="1" chance="34" /> <!-- Top-grade Life Stone (R99-grade) -->
@@ -830,6 +849,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">805</stat>
 			<stat type="mAtk">696</stat>
@@ -920,6 +940,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="time" val="10080" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1007</stat>
 			<stat type="mAtk">521</stat>
@@ -1618,6 +1639,7 @@
 		<set name="commissionItemType" val="POTION" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17153" level="1" /> <!-- Heavenly Recovery Potion -->
 		</skills>
@@ -1632,6 +1654,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37673" name="Mysterious Friend Summon Bracelet Pack (30-day)" type="EtcItem">
 		<!-- Double click to obtain 1 Mysterious Friend Summon Bracelet (30-day). -->
@@ -1659,6 +1682,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17164" level="1" /> <!-- Demonic Sword Zariche Appearance Stone -->
 		</skills>
@@ -1674,6 +1698,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17165" level="1" /> <!-- Blood Sword Akamanah Appearance Stone -->
 		</skills>
@@ -1686,6 +1711,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37677" name="GM's Buff Scroll" additionalName="P. Def." type="EtcItem">
 		<!-- When used, can receive the effects of 4 types of level 4 melodies, including Guardian's Harmony, and 3 types of sonatas, for 60 minutes. Cannot be used in the Olympiad or Ceremony of Chaos. Cooldown is 2 minutes. -->
@@ -1698,6 +1724,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37678" name="GM's Buff Scroll" additionalName="P. Atk." type="EtcItem">
 		<!-- When used, can receive the effects of 4 types of level 4 melodies, including Berserker's Harmony, and 3 types of sonatas, for 60 minutes. Cannot be used in the Olympiad or Ceremony of Chaos. Cooldown is 2 minutes. -->
@@ -1710,6 +1737,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37679" name="GM's Buff Scroll" additionalName="M. Atk." type="EtcItem">
 		<!-- When used, can receive the effects of 4 types of level 4 melodies, including Magician's Harmony, and 3 types of sonatas, for 60 minutes. Cannot be used in the Olympiad or Ceremony of Chaos. Cooldown is 2 minutes. -->
@@ -1722,6 +1750,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37680" name="Transformation Scroll: Makeshift Bat" type="EtcItem">
 		<!-- Can change into the appearance of a Makeshift Bat for 30 minutes. Please note that a Makeshift Bat is extremely cute. -->
@@ -1732,6 +1761,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37681" name="Theamo's Talisman" additionalName="Not in Use" type="Armor">
 		<!-- Test Item -->
@@ -1742,6 +1772,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="GOLD" />
 		<set name="bodypart" val="underwear" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37682" name="Theamo's Rune" additionalName="Not in Use" type="EtcItem">
 		<!-- Test Item -->
@@ -1751,6 +1782,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37683" name="Demonic Sword Zariche" additionalName="Appearance Modification" type="Weapon">
 		<!-- Demonic Sword Zariche skin. -->
@@ -1766,6 +1798,7 @@
 		<set name="spiritshots" val="3" />
 		<set name="weight" val="10" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">10</stat>
 			<stat type="mAtk">10</stat>
@@ -1789,6 +1822,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">10</stat>
 			<stat type="mAtk">10</stat>
@@ -1807,6 +1841,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37686" name="Transformation Scroll: Angry Tow" type="EtcItem">
 		<!-- Can change into the appearance of a Angry Tow for 30 minutes. Please note that a Tow is extremely cute. -->
@@ -1817,6 +1852,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37687" name="Transformation Scroll: Sleepy Tow" type="EtcItem">
 		<!-- Can change into the appearance of a Sleepy Tow for 30 minutes. Please note that a Tow is extremely cute. -->
@@ -1827,6 +1863,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37688" name="Valentine Dagger" type="Weapon">
 		<!-- Modifies the appearance of a weapon. -->
@@ -1841,6 +1878,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">685</stat>
 			<stat type="mAtk">414</stat>
@@ -1864,6 +1902,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">752</stat>
 			<stat type="mAtk">414</stat>
@@ -1886,6 +1925,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">916</stat>
 			<stat type="mAtk">414</stat>
@@ -1908,6 +1948,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">752</stat>
 			<stat type="mAtk">414</stat>
@@ -1931,6 +1972,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">916</stat>
 			<stat type="mAtk">414</stat>
@@ -1955,6 +1997,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="BRONZE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">752</stat>
 			<stat type="mAtk">414</stat>
@@ -1981,6 +2024,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1481</stat>
 			<stat type="mAtk">414</stat>
@@ -2004,6 +2048,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1333</stat>
 			<stat type="mAtk">414</stat>
@@ -2028,6 +2073,7 @@
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">602</stat>
 			<stat type="mAtk">486</stat>
@@ -2051,6 +2097,7 @@
 		<set name="weight" val="500" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">602</stat>
 			<stat type="mAtk">486</stat>
@@ -2075,6 +2122,7 @@
 		<set name="weight" val="500" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">733</stat>
 			<stat type="mAtk">535</stat>
@@ -2098,6 +2146,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">916</stat>
 			<stat type="mAtk">414</stat>

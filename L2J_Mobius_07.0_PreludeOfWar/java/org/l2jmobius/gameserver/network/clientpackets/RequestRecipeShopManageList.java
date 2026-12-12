@@ -22,12 +22,17 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopManageList;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
+/**
+ * This packet is sent by the client to request a list of managed recipe shops.<br>
+ * It allows the player to view and manage their specific shop listings.
+ */
 public class RequestRecipeShopManageList extends ClientPacket
 {
 	@Override
@@ -44,7 +49,8 @@ public class RequestRecipeShopManageList extends ClientPacket
 			return;
 		}
 		
-		if (player.getCommonRecipeBook().isEmpty() && player.getDwarvenRecipeBook().isEmpty())
+		final RecipeBook recipeBook = player.getRecipeBook();
+		if (recipeBook.getCommon().isEmpty() && recipeBook.getDwarven().isEmpty())
 		{
 			player.sendPacket(SystemMessageId.NO_RECIPES_HAVE_BEEN_REGISTERED);
 			return;

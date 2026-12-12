@@ -40,7 +40,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.clientpackets.AbstractRefinePacket;
 
 /**
- * Loads augmentation bonuses and skills.
+ * This class is responsible for loading augmentation bonuses and skills from the game data.<br>
+ * It handles the initialization of {@code Augmentation} mechanics and associated options.
  * @author durgus, Gigiikun
  */
 public class AugmentationData
@@ -68,6 +69,11 @@ public class AugmentationData
 	
 	private final Map<Integer, SkillHolder> _allSkills = new HashMap<>();
 	
+	/**
+	 * Initializes the internal data structures for augmentation skills.<br>
+	 * This constructor prepares lists for different skill colors and calls {@code load()}.<br>
+	 * It also logs the loaded data if retail-like augmentations are disabled.
+	 */
 	protected AugmentationData()
 	{
 		for (int i = 0; i < 10; i++)
@@ -191,10 +197,14 @@ public class AugmentationData
 		}
 	}
 	
+	/**
+	 * Loads augmentation data from XML files into memory.<br>
+	 * It parses either the skill map or retail chances based on {@code PlayerConfig}.<br>
+	 * This method populates internal lists and maps used for generating augmentations.
+	 */
 	private void load()
 	{
-		// Load the skillmap
-		// Note: the skillmap data is only used when generating new augmentations the client expects a different id in order to display the skill in the items description...
+		// Load the skillmap, noting that its data is only used for generating new augmentations while the client expects a different ID to display the skill in the item description.
 		if (!PlayerConfig.RETAIL_LIKE_AUGMENTATION)
 		{
 			try
@@ -377,13 +387,15 @@ public class AugmentationData
 	}
 	
 	/**
-	 * Generate a new random augmentation
-	 * @param level
-	 * @param lifeStoneGrade
-	 * @param bodyPart
-	 * @param lifeStoneId
-	 * @param item
-	 * @return
+	 * Generates a random {@code Augmentation} based on the provided item and life stone details.<br>
+	 * This method handles both retail-like logic and standard augmentation rules.<br>
+	 * It determines stats, skills, and colors based on the grade and level of the life stone.
+	 * @param level The level of the life stone used to determine skill levels.
+	 * @param lifeStoneGrade The quality grade of the life stone.
+	 * @param bodyPart The specific body part associated with the item.
+	 * @param lifeStoneId The unique identifier for the life stone.
+	 * @param item The {@code Item} instance being augmented.
+	 * @return A new {@code Augmentation} object containing the generated results.
 	 */
 	public Augmentation generateRandomAugmentation(int level, int lifeStoneGrade, BodyPart bodyPart, int lifeStoneId, Item item)
 	{
@@ -657,8 +669,7 @@ public class AugmentationData
 		}
 		
 		// Second: decide which grade the augmentation result is going to have:
-		// 0:yellow, 1:blue, 2:purple, 3:red
-		// The chances used here are most likely custom,
+		// The colors are yellow, blue, purple, and red, and the chances used here are most likely custom.
 		// what's known is: you can't have yellow with skill(or baseStatModifier)
 		// noGrade stone can not have glow, mid only with skill, high has a chance(custom), top allways glow
 		int resultColor = Rnd.get(0, 100);
@@ -696,39 +707,32 @@ public class AugmentationData
 			{
 				case 1: // blue skill
 				{
-					stat34 = _blueSkills.get(lifeStoneLevel).get(Rnd.get(0, _blueSkills.get(lifeStoneLevel).size() - 1));
+					final List<Integer> blueSkills = _blueSkills.get(lifeStoneLevel);
+					stat34 = blueSkills.get(Rnd.get(0, blueSkills.size() - 1));
 					break;
 				}
 				case 2: // purple skill
 				{
-					stat34 = _purpleSkills.get(lifeStoneLevel).get(Rnd.get(0, _purpleSkills.get(lifeStoneLevel).size() - 1));
+					final List<Integer> purpleSkills = _purpleSkills.get(lifeStoneLevel);
+					stat34 = purpleSkills.get(Rnd.get(0, purpleSkills.size() - 1));
 					break;
 				}
 				case 3: // red skill
 				{
-					stat34 = _redSkills.get(lifeStoneLevel).get(Rnd.get(0, _redSkills.get(lifeStoneLevel).size() - 1));
+					final List<Integer> redSkills = _redSkills.get(lifeStoneLevel);
+					stat34 = redSkills.get(Rnd.get(0, redSkills.size() - 1));
 					break;
 				}
 			}
 		}
 		
 		// Third: Calculate the subblock offset for the chosen color,
-		// and the level of the lifeStone
-		// from large number of retail augmentations:
-		// no skill part
-		// Id for stat12:
-		// A:1-910 B:911-1820 C:1821-2730 D:2731-3640 E:3641-4550 F:4551-5460 G:5461-6370 H:6371-7280
-		// Id for stat34(this defines the color):
+		// The level of the LifeStone is determined by a large number of retail augmentations.
+		// There is no skill part ID for stat12.
+		// The IDs for stat34 are defined by these ranges: A:1-910, B:911-1820, C:1821-2730, D:2731-3640, E:3641-4550, F:4551-5460, G:5461-6370, and H:6371-7280.
 		// I:7281-8190(yellow) K:8191-9100(blue) L:10921-11830(yellow) M:11831-12740(blue)
-		// you can combine I-K with A-D and L-M with E-H
-		// using C-D or G-H Id you will get a glow effect
-		// there seems no correlation in which grade use which Id except for the glowing restriction
-		// skill part
-		// Id for stat12:
-		// same for no skill part
-		// A same as E, B same as F, C same as G, D same as H
-		// A - no glow, no grade LS
-		// B - weak glow, mid grade LS?
+		// You can combine I-K with A-D and L-M with E-H using C-D or G-H IDs to get a glow effect, as there seems to be no correlation between which grade uses which ID except for the glowing restriction skill part ID for stat12.
+		// For the no-skill parts, A is the same as E, B is the same as F, C is the same as G, and D is the same as H; specifically, A has no glow and no grade LS, while B has a weak glow and mid-grade LS.
 		// C - glow, high grade LS?
 		// D - strong glow, top grade LS?
 		
@@ -765,6 +769,12 @@ public class AugmentationData
 		return new Augmentation(((stat34 << 16) + stat12));
 	}
 	
+	/**
+	 * Provides the global instance of {@code AugmentationData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access augmentation data throughout the server.
+	 * @return The single instance of {@code AugmentationData}.
+	 */
 	public static AugmentationData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -21,19 +21,31 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Gordon AI
+ * This class defines the artificial intelligence behavior for the {@code Gordon} NPC.<br>
+ * It handles the specific logic and actions performed by this entity within the game world.
  * @author TOFIZ, malyelfik
  */
 public class Gordon extends Script
 {
 	private static final int GORDON = 29095;
 	
+	/**
+	 * Private constructor for the {@code Gordon} class.<br>
+	 * This constructor initializes the required spawn and creature see IDs.
+	 */
 	private Gordon()
 	{
 		addSpawnId(GORDON);
 		addCreatureSeeId(GORDON);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the {@code Creature} is a player with a cursed weapon.<br>
+	 * If both conditions are met, it increases the {@code Npc} desire to attack that player.
+	 * @param npc The {@code Npc} entity that performs the action.
+	 * @param creature The {@code Creature} entity that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -43,12 +55,22 @@ public class Gordon extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It prevents the NPC from returning to its spawn point.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.asAttackable().setCanReturnToSpawnPoint(false);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Gordon} class.<br>
+	 * It initializes a new instance of the {@code Gordon} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Gordon();

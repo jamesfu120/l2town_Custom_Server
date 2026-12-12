@@ -25,19 +25,30 @@ import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.Henna;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends the {@code Henna} information to the client.<br>
+ * It provides details about the current henna applied to a {@code Player}.
+ */
 public class HennaInfo extends ServerPacket
 {
 	private final Player _player;
 	private final List<Henna> _hennas = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code HennaInfo} packet for a specific player.<br>
+	 * This constructor collects all active {@code Henna} items from the player.<br>
+	 * It ignores the first henna slot and checks slots 1 through 3.
+	 * @param player The {@code Player} object to retrieve henna data from.
+	 */
 	public HennaInfo(Player player)
 	{
 		_player = player;
-		for (Henna henna : _player.getHennaList())
+		for (Henna henna : _player.getHennaList().getAll())
 		{
 			if (henna != null)
 			{
@@ -50,13 +61,14 @@ public class HennaInfo extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.HENNA_INFO.writeId(this, buffer);
-		buffer.writeByte(_player.getHennaStatINT()); // equip INT
-		buffer.writeByte(_player.getHennaStatSTR()); // equip STR
-		buffer.writeByte(_player.getHennaStatCON()); // equip CON
-		buffer.writeByte(_player.getHennaStatMEN()); // equip MEN
-		buffer.writeByte(_player.getHennaStatDEX()); // equip DEX
-		buffer.writeByte(_player.getHennaStatWIT()); // equip WIT
-		buffer.writeInt(3); // Slots
+		final HennaList hennas = _player.getHennaList();
+		buffer.writeByte(hennas.getStatINT()); // equip INT
+		buffer.writeByte(hennas.getStatSTR()); // equip STR
+		buffer.writeByte(hennas.getStatCON()); // equip CON
+		buffer.writeByte(hennas.getStatMEN()); // equip MEN
+		buffer.writeByte(hennas.getStatDEX()); // equip DEX
+		buffer.writeByte(hennas.getStatWIT()); // equip WIT
+		buffer.writeInt(hennas.getMaxSlots()); // Slots
 		buffer.writeInt(_hennas.size()); // Size
 		for (Henna henna : _hennas)
 		{

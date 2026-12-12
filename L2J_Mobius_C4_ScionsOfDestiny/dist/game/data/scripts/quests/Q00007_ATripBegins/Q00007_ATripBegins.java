@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * A Trip Begins (7)
+ */
 public class Q00007_ATripBegins extends Quest
 {
 	// NPCs
@@ -63,23 +66,43 @@ public class Q00007_ATripBegins extends Quest
 		{
 			case "30146-03.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.ELF) || (player.getLevel() < 3))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30148-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, ARIEL_RECO, 1);
 				break;
 			}
 			case "30154-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, ARIEL_RECO))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, ARIEL_RECO, 1);
+				takeItems(player, ARIEL_RECO, -1);
 				break;
 			}
 			case "30146-06.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				giveItems(player, MARK_TRAVELER, 1);
 				rewardItems(player, SOE_GIRAN, 1);
 				st.exitQuest(false, true);

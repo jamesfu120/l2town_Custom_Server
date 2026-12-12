@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for feeding a {@code Pet} or {@code MountType}.<br>
+ * This effect manages the consumption of an {@code Item} to restore resources.<br>
+ * It ensures that only valid entities can be fed by checking if the target is not {@code null}.
  * @author Sdw
  */
 public class Feed extends AbstractEffect
@@ -36,6 +39,11 @@ public class Feed extends AbstractEffect
 	private final int _ride;
 	private final int _wyvern;
 	
+	/**
+	 * Creates a new {@code Feed} effect using the provided statistics.<br>
+	 * This constructor initializes the values for normal, ride, and wyvern types.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Feed(StatSet params)
 	{
 		_normal = params.getInt("normal", 0);
@@ -43,12 +51,25 @@ public class Feed extends AbstractEffect
 		_wyvern = params.getInt("wyvern", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of a skill to a target creature.<br>
+	 * This method updates the feed level for pets or mounts based on the skill used.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used to trigger the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

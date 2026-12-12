@@ -29,31 +29,59 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Skill Turning effect implementation.
+ * This class handles the logic for the skill turning effect.<br>
+ * It manages how characters are affected when they are turned by a skill.
  */
 public class SkillTurning extends AbstractEffect
 {
 	private final int _chance;
 	private final boolean _staticChance;
 	
+	/**
+	 * Creates a new {@code SkillTurning} effect.<br>
+	 * This constructor initializes the chance and static properties from the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values for this effect.
+	 */
 	public SkillTurning(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
 		_staticChance = params.getBoolean("staticChance", false);
 	}
 	
+	/**
+	 * Determines if the skill effect succeeds based on a probability check.<br>
+	 * It uses either a static chance or a dynamic calculation depending on the configuration.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being executed.
+	 * @return {@code true} if the success check passes, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return _staticChance ? Formulas.calcProbability(_chance, effector, effected, skill) : (Rnd.get(100) < _chance);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill.<br>
+	 * This method interrupts the target's current casting.<br>
+	 * It prevents self-targeting and raid targets from being affected.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

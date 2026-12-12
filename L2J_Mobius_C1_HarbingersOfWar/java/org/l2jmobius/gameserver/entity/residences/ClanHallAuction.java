@@ -44,7 +44,12 @@ import org.l2jmobius.gameserver.entity.itemcontainer.ItemContainer;
 import org.l2jmobius.gameserver.managers.ClanHallAuctionManager;
 import org.l2jmobius.gameserver.managers.IdManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Manages the auction system specifically for items within a {@code Clan} hall.<br>
+ * This class handles listing, viewing, and purchasing items from the residence auction house.
+ */
 public class ClanHallAuction
 {
 	protected static final Logger LOGGER = Logger.getLogger(ClanHallAuction.class.getName());
@@ -63,6 +68,7 @@ public class ClanHallAuction
 	private String _sellerName = "";
 	private int _currentBid = 0;
 	private int _startingBid = 0;
+	private String _description = "";
 	
 	private final Map<Integer, Bidder> _bidders = new ConcurrentHashMap<>();
 	
@@ -136,8 +142,9 @@ public class ClanHallAuction
 	}
 	
 	/**
-	 * Constructor
-	 * @param auctionId
+	 * Creates a new {@code ClanHallAuction} instance using a specific ID.<br>
+	 * This constructor loads the auction data and starts its automated tasks.
+	 * @param auctionId The unique identifier for the auction.
 	 */
 	public ClanHallAuction(int auctionId)
 	{
@@ -146,10 +153,20 @@ public class ClanHallAuction
 		startAutoTask();
 	}
 	
-	public ClanHallAuction(int itemId, Clan clan, long delay, int bid, String name)
+	/**
+	 * Creates a new auction for an item in the Clan Hall.<br>
+	 * This constructor initializes the auction details including the seller and timing.
+	 * @param itemId The unique identifier of the item being auctioned.
+	 * @param clan The {@code Clan} that is hosting the auction.
+	 * @param delay The amount of time in milliseconds until the auction ends.
+	 * @param bid The starting price for the auction.
+	 * @param name The display name of the item.
+	 * @param description The short description written by the seller.
+	 */
+	public ClanHallAuction(int itemId, Clan clan, long delay, int bid, String name, String description)
 	{
 		_id = itemId;
-		_endDate = System.currentTimeMillis() + delay;
+		_endDate = (((System.currentTimeMillis() + delay) / 3600000) + 1) * 3600000; // Ends on the next full hour.
 		_itemId = itemId;
 		_itemName = name;
 		_itemType = "ClanHall";
@@ -157,9 +174,14 @@ public class ClanHallAuction
 		_sellerName = clan.getLeaderName();
 		_sellerClanName = clan.getName();
 		_startingBid = bid;
+		_description = description.length() > 255 ? description.substring(0, 255) : description;
 	}
 	
-	/** Load auctions */
+	/**
+	 * Loads the auction data from the database.<br>
+	 * This method retrieves all fields for a specific {@code _id}.<br>
+	 * It also calls {@code loadBid()} to populate bidding information.
+	 */
 	private void load()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -180,6 +202,7 @@ public class ClanHallAuction
 					_sellerClanName = rs.getString("sellerClanName");
 					_sellerName = rs.getString("sellerName");
 					_startingBid = rs.getInt("startingBid");
+					_description = rs.getString("description");
 				}
 			}
 			
@@ -191,7 +214,11 @@ public class ClanHallAuction
 		}
 	}
 	
-	/** Load bidders **/
+	/**
+	 * Loads the highest bid and all bidder information from the database.<br>
+	 * It populates the {@code _highestBidderId}, {@code _highestBidderName}, and {@code _highestBidderMaxBid} fields.<br>
+	 * All bidders for this auction are also stored in the internal map.
+	 */
 	private void loadBid()
 	{
 		_highestBidderId = 0;
@@ -199,7 +226,7 @@ public class ClanHallAuction
 		_highestBidderMaxBid = 0;
 		
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("SELECT bidderId, bidderName, maxBid, clan_name, time_bid FROM auction_bid WHERE auctionId = ? ORDER BY maxBid DESC"))
+			PreparedStatement ps = con.prepareStatement("SELECT bidderId, bidderName, maxBid, clan_name, time_bid FROM auction_bid WHERE auctionId = ? ORDER BY maxBid DESC, time_bid ASC"))
 		{
 			ps.setInt(1, _id);
 			try (ResultSet rs = ps.executeQuery())
@@ -223,7 +250,12 @@ public class ClanHallAuction
 		}
 	}
 	
-	/** Task Manage */
+	/**
+	 * Schedules a background task to end the auction automatically.<br>
+	 * It calculates the time remaining until the {@code _endDate}.<br>
+	 * If the auction has already expired, it resets the date and schedules it for 7 days later.<br>
+	 * The task is executed using the {@code ThreadPool} class.
+	 */
 	private void startAutoTask()
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -241,12 +273,22 @@ public class ClanHallAuction
 		ThreadPool.schedule(new AutoEndTask(), taskDelay);
 	}
 	
+	/**
+	 * Converts an {@code AuctionItemType} enum value into its corresponding display name.<br>
+	 * This method retrieves the string representation from a predefined array based on the enum's position.
+	 * @param value The {@code AuctionItemType} to convert.
+	 * @return The string name of the item type.
+	 */
 	public static String getItemTypeName(AuctionItemType value)
 	{
 		return ItemTypeName[value.ordinal()];
 	}
 	
-	/** Save Auction Data End */
+	/**
+	 * Updates the auction end date in the database.<br>
+	 * This method uses the {@code _endDate} and {@code _id} fields to modify the record.<br>
+	 * It logs an error if the database operation fails.
+	 */
 	private void saveAuctionDate()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -263,31 +305,37 @@ public class ClanHallAuction
 	}
 	
 	/**
-	 * Set a bid
-	 * @param bidder
-	 * @param bid
+	 * Updates the current bid for an auction.<br>
+	 * This method checks if the {@code bid} is valid and higher than the current maximum.<br>
+	 * It also verifies if the {@code Player} has enough adena to complete the transaction.
+	 * @param bidder The {@code Player} who is placing the new bid.
+	 * @param bid The amount of adena offered for the auction item.
 	 */
 	public synchronized void setBid(Player bidder, int bid)
 	{
-		final int requiredAdena = _highestBidderName.equals(bidder.getClan().getLeaderName()) ? bid - _highestBidderMaxBid : bid;
-		if ((((_highestBidderId > 0) && (bid > _highestBidderMaxBid)) || ((_highestBidderId == 0) && (bid >= _startingBid))) && takeItem(bidder, requiredAdena))
+		// A rebid only pays the raise over the clan's own previous bid.
+		final Bidder previousBid = _bidders.get(bidder.getClanId());
+		final int requiredAdena = previousBid == null ? bid : bid - previousBid.getBid();
+		if ((bid >= _startingBid) && ((previousBid == null) || (bid > previousBid.getBid())) && takeItem(bidder, requiredAdena))
 		{
 			updateInDB(bidder, bid);
 			bidder.getClan().setAuctionBiddedAt(_id, true);
 			return;
 		}
 		
-		if ((bid < _startingBid) || (bid <= _highestBidderMaxBid))
+		if ((bid < _startingBid) || ((previousBid != null) && (bid <= previousBid.getBid())))
 		{
 			bidder.sendPacket(SystemMessageId.YOUR_BID_PRICE_MUST_BE_HIGHER_THAN_THE_MINIMUM_PRICE_THAT_CAN_BE_BID);
 		}
 	}
 	
 	/**
-	 * Returns the item to the clan warehouse.
-	 * @param clanName the clan name
-	 * @param quantity the Adena value
-	 * @param penalty if {@code true} fees are applied
+	 * Returns the auction item to a specific clan warehouse.<br>
+	 * The method handles tax deductions if a penalty is applied.<br>
+	 * It ensures the final amount does not exceed the maximum adena limit.
+	 * @param clanName The name of the clan receiving the items.
+	 * @param quantity The amount of adena to return.
+	 * @param penalty If {@code true}, a 10% tax fee is deducted from the quantity.
 	 */
 	private void returnItem(String clanName, int quantity, boolean penalty)
 	{
@@ -318,10 +366,11 @@ public class ClanHallAuction
 	}
 	
 	/**
-	 * Take Item in WHC
-	 * @param bidder
-	 * @param quantity
-	 * @return
+	 * Checks if a {@code Player} has enough adena to complete a purchase.<br>
+	 * If successful, it removes the required amount from the clan warehouse.
+	 * @param bidder The {@code Player} attempting to take the item.
+	 * @param quantity The amount of adena to be deducted.
+	 * @return {@code true} if the transaction succeeded, or {@code false} otherwise.
 	 */
 	private boolean takeItem(Player bidder, int quantity)
 	{
@@ -336,24 +385,27 @@ public class ClanHallAuction
 	}
 	
 	/**
-	 * Update auction in DB
-	 * @param bidder
-	 * @param bid
+	 * Updates the auction bid information in the database.<br>
+	 * This method saves the new bid for a {@code Player}.<br>
+	 * It handles both updating existing bids and inserting new ones.
+	 * @param bidder The {@code Player} who is placing the bid.
+	 * @param bid The amount of the new bid.
 	 */
 	private void updateInDB(Player bidder, int bid)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
 		{
-			if (_bidders.get(bidder.getClanId()) != null)
+			final int clanId = bidder.getClanId();
+			if (_bidders.get(clanId) != null)
 			{
 				try (PreparedStatement ps = con.prepareStatement("UPDATE auction_bid SET bidderId=?, bidderName=?, maxBid=?, time_bid=? WHERE auctionId=? AND bidderId=?"))
 				{
-					ps.setInt(1, bidder.getClanId());
+					ps.setInt(1, clanId);
 					ps.setString(2, bidder.getClan().getLeaderName());
 					ps.setInt(3, bid);
 					ps.setLong(4, System.currentTimeMillis());
 					ps.setInt(5, _id);
-					ps.setInt(6, bidder.getClanId());
+					ps.setInt(6, clanId);
 					ps.execute();
 				}
 			}
@@ -363,32 +415,33 @@ public class ClanHallAuction
 				{
 					ps.setInt(1, IdManager.getInstance().getNextId());
 					ps.setInt(2, _id);
-					ps.setInt(3, bidder.getClanId());
+					ps.setInt(3, clanId);
 					ps.setString(4, bidder.getName());
 					ps.setInt(5, bid);
 					ps.setString(6, bidder.getClan().getName());
 					ps.setLong(7, System.currentTimeMillis());
 					ps.execute();
 				}
-				
-				if (World.getPlayer(_highestBidderName) != null)
-				{
-					World.getPlayer(_highestBidderName).sendMessage("You have been out bidded");
-				}
 			}
 			
 			final long currentTime = System.currentTimeMillis();
-			_highestBidderId = bidder.getClanId();
-			_highestBidderMaxBid = bid;
-			_highestBidderName = bidder.getClan().getLeaderName();
-			if (_bidders.get(_highestBidderId) == null)
+			final Bidder currentBidder = _bidders.get(clanId);
+			if (currentBidder == null)
 			{
-				_bidders.put(_highestBidderId, new Bidder(_highestBidderName, bidder.getClan().getName(), bid, currentTime));
+				_bidders.put(clanId, new Bidder(bidder.getClan().getLeaderName(), bidder.getClan().getName(), bid, currentTime));
 			}
 			else
 			{
-				_bidders.get(_highestBidderId).setBid(bid);
-				_bidders.get(_highestBidderId).setTimeBid(currentTime);
+				currentBidder.setBid(bid);
+				currentBidder.setTimeBid(currentTime);
+			}
+			
+			// Bids are hidden, only a higher bid takes the lead so equal bids stay with the earliest.
+			if (bid > _highestBidderMaxBid)
+			{
+				_highestBidderId = clanId;
+				_highestBidderMaxBid = bid;
+				_highestBidderName = bidder.getClan().getLeaderName();
 			}
 			
 			bidder.sendMessage("You have bid in a clan hall auction.");
@@ -399,7 +452,12 @@ public class ClanHallAuction
 		}
 	}
 	
-	/** Remove bids */
+	/**
+	 * Removes all bids associated with this auction from the database.<br>
+	 * Returns items to bidders if they no longer have a valid hideout.<br>
+	 * Sends a success message to players who won the auction.<br>
+	 * Clears the internal list of bidders.
+	 */
 	private void removeBids()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -415,22 +473,27 @@ public class ClanHallAuction
 		
 		for (Bidder b : _bidders.values())
 		{
-			if (ClanTable.getInstance().getClanByName(b.getClanName()).getHideoutId() == 0)
+			final String clanName = b.getClanName();
+			if (ClanTable.getInstance().getClanByName(clanName).getHideoutId() == 0)
 			{
-				returnItem(b.getClanName(), b.getBid(), true); // 10 % tax
+				returnItem(clanName, b.getBid(), true); // 10 % tax
 			}
 			else if (World.getPlayer(b.getName()) != null)
 			{
 				World.getPlayer(b.getName()).sendMessage("Congratulation you have won ClanHall!");
 			}
 			
-			ClanTable.getInstance().getClanByName(b.getClanName()).setAuctionBiddedAt(0, true);
+			ClanTable.getInstance().getClanByName(clanName).setAuctionBiddedAt(0, true);
 		}
 		
 		_bidders.clear();
 	}
 	
-	/** Remove auctions */
+	/**
+	 * Removes this auction from the active manager.<br>
+	 * Deletes the auction record from the database using the {@code _itemId}.<br>
+	 * Logs an error if the database operation fails.
+	 */
 	public void deleteAuctionFromDB()
 	{
 		ClanHallAuctionManager.getInstance().getAuctions().remove(this);
@@ -446,7 +509,11 @@ public class ClanHallAuction
 		}
 	}
 	
-	/** End of auction */
+	/**
+	 * Finalizes the auction process for a specific item.<br>
+	 * Checks if any bids were placed and handles the distribution of items or currency.<br>
+	 * Updates the database and sets the new owner of the hall if successful.
+	 */
 	public void endAuction()
 	{
 		if (ClanHallTable.getInstance().loaded())
@@ -459,11 +526,8 @@ public class ClanHallAuction
 			
 			if ((_highestBidderId == 0) && (_sellerId > 0))
 			{
-				/**
-				 * If seller haven't sell ClanHall, auction removed, THIS MUST BE CONFIRMED
-				 */
-				final int aucId = ClanHallAuctionManager.getInstance().getAuctionIndex(_id);
-				ClanHallAuctionManager.getInstance().getAuctions().remove(aucId);
+				// Unsold: the hall stays with the seller, the deposit is not refunded.
+				deleteAuctionFromDB();
 				return;
 			}
 			
@@ -479,6 +543,12 @@ public class ClanHallAuction
 			clan.setAuctionBiddedAt(0, true);
 			removeBids();
 			ClanHallTable.getInstance().setOwner(_itemId, clan);
+			
+			// The winner is told and the previous residents leave the hall.
+			final SystemMessage sm = new SystemMessage(SystemMessageId.THE_CLAN_HALL_WHICH_WAS_PUT_UP_FOR_AUCTION_HAS_BEEN_AWARDED_TO_S1_CLAN);
+			sm.addString(clan.getName());
+			clan.broadcastToOnlineMembers(sm);
+			ClanHallTable.getInstance().getAuctionableHallById(_itemId).banishForeigners();
 		}
 		else
 		{
@@ -488,8 +558,11 @@ public class ClanHallAuction
 	}
 	
 	/**
-	 * Cancel bid
-	 * @param bidder
+	 * Removes a specific bid from the auction.<br>
+	 * This method deletes the record from the database for the given bidder.<br>
+	 * It also returns any items associated with that bid to the player.<br>
+	 * Finally, it refreshes the current highest bid data.
+	 * @param bidder The unique identifier of the player who placed the bid.
 	 */
 	public synchronized void cancelBid(int bidder)
 	{
@@ -505,25 +578,48 @@ public class ClanHallAuction
 			LOGGER.log(Level.SEVERE, "Exception: Auction.cancelBid(String bidder): " + e.getMessage(), e);
 		}
 		
-		returnItem(_bidders.get(bidder).getClanName(), _bidders.get(bidder).getBid(), true);
-		ClanTable.getInstance().getClanByName(_bidders.get(bidder).getClanName()).setAuctionBiddedAt(0, true);
+		final String clanName = _bidders.get(bidder).getClanName();
+		returnItem(clanName, _bidders.get(bidder).getBid(), true);
+		ClanTable.getInstance().getClanByName(clanName).setAuctionBiddedAt(0, true);
 		_bidders.clear();
 		loadBid();
 	}
 	
-	/** Cancel auction */
+	/**
+	 * Cancels the current auction.<br>
+	 * This method removes the auction from the database.<br>
+	 * It also clears all existing bids associated with this auction.
+	 */
 	public void cancelAuction()
 	{
 		deleteAuctionFromDB();
 		removeBids();
 	}
 	
-	/** Confirm an auction */
-	public void confirmAuction()
+	/**
+	 * Finalizes the auction process.<br>
+	 * Adds this auction to the {@code ClanHallAuctionManager} instance.<br>
+	 * Saves all current auction details into the database.
+	 * @param seller The {@code Player} confirming the sale, whose clan pays the hall lease.
+	 * @return {@code true} if the auction was registered, {@code false} otherwise.
+	 */
+	public boolean confirmAuction(Player seller)
 	{
+		// A second confirm must not register the same auction twice.
+		if (ClanHallAuctionManager.getInstance().getAuctions().contains(this))
+		{
+			return false;
+		}
+		
+		// The seller clan pays the lease of the hall it puts up for sale, endAuction gives it back.
+		if (!takeItem(seller, ClanHallTable.getInstance().getAuctionableHallById(_itemId).getLease()))
+		{
+			return false;
+		}
+		
 		ClanHallAuctionManager.getInstance().getAuctions().add(this);
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("INSERT INTO auction (id, sellerId, sellerName, sellerClanName, itemType, itemId, itemObjectId, itemName, itemQuantity, startingBid, currentBid, endDate) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"))
+			PreparedStatement ps = con.prepareStatement("INSERT INTO auction (id, sellerId, sellerName, sellerClanName, itemType, itemId, itemObjectId, itemName, itemQuantity, startingBid, currentBid, endDate, description) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)"))
 		{
 			ps.setInt(1, _id);
 			ps.setInt(2, _sellerId);
@@ -537,6 +633,7 @@ public class ClanHallAuction
 			ps.setInt(10, _startingBid);
 			ps.setInt(11, _currentBid);
 			ps.setLong(12, _endDate);
+			ps.setString(13, _description);
 			ps.execute();
 			ps.close();
 		}
@@ -544,87 +641,164 @@ public class ClanHallAuction
 		{
 			LOGGER.log(Level.SEVERE, "Exception: Auction.load(): " + e.getMessage(), e);
 		}
+		
+		return true;
 	}
 	
 	/**
-	 * Get var auction
-	 * @return
+	 * Retrieves the unique identifier for this auction.
+	 * @return the {@code int} id of the auction.
 	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the current highest bid for this auction.<br>
+	 * This value represents the amount of {@code adena} currently offered.
+	 * @return The current bid amount as a {@code long}.
+	 */
 	public long getCurrentBid()
 	{
 		return _currentBid;
 	}
 	
+	/**
+	 * Retrieves the end time of the auction.<br>
+	 * The value is returned as a {@code long}.
+	 * @return The timestamp when the auction ends.
+	 */
 	public long getEndDate()
 	{
 		return _endDate;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the player who placed the highest bid.
+	 * @return The {@code int} ID of the highest bidder.
+	 */
 	public int getHighestBidderId()
 	{
 		return _highestBidderId;
 	}
 	
+	/**
+	 * Retrieves the name of the player who placed the highest bid.<br>
+	 * This value is stored in the {@code _highestBidderName} field.
+	 * @return The name of the highest bidder as a {@code String}.
+	 */
 	public String getHighestBidderName()
 	{
 		return _highestBidderName;
 	}
 	
+	/**
+	 * Retrieves the maximum bid amount from the highest bidder.<br>
+	 * This value represents the current winning price for the auction.
+	 * @return The maximum bid as a {@code long}.
+	 */
 	public long getHighestBidderMaxBid()
 	{
 		return _highestBidderMaxBid;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the item being auctioned.
+	 * @return the {@code int} ID of the auction item.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the description shown for this auction.
+	 * @return the seller description, or the clan hall description when the seller wrote none
+	 */
+	public String getDescription()
+	{
+		return _description.isEmpty() ? ClanHallTable.getInstance().getAuctionableHallById(_itemId).getDesc() : _description;
+	}
+	
+	/**
+	 * Retrieves the name of the item being auctioned.
+	 * @return The {@code String} name of the item.
+	 */
 	public String getItemName()
 	{
 		return _itemName;
 	}
 	
+	/**
+	 * Retrieves the unique object ID of the item being auctioned.<br>
+	 * This is different from the base item ID.
+	 * @return The {@code int} value representing the unique object ID.
+	 */
 	public int getItemObjectId()
 	{
 		return _itemObjectId;
 	}
 	
+	/**
+	 * Retrieves the total quantity of the item being auctioned.<br>
+	 * This value represents how many units are available in this specific auction.
+	 * @return The number of items associated with this auction as a {@code long}.
+	 */
 	public long getItemQuantity()
 	{
 		return _itemQuantity;
 	}
 	
+	/**
+	 * Retrieves the type of the item being auctioned.
+	 * @return The {@code String} representation of the item type.
+	 */
 	public String getItemType()
 	{
 		return _itemType;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the seller.
+	 * @return The {@code int} ID of the seller.
+	 */
 	public int getSellerId()
 	{
 		return _sellerId;
 	}
 	
+	/**
+	 * Retrieves the name of the seller for this auction.
+	 * @return The {@code String} name of the seller.
+	 */
 	public String getSellerName()
 	{
 		return _sellerName;
 	}
 	
+	/**
+	 * Retrieves the name of the clan that is selling the item.
+	 * @return The name of the seller clan as a {@code String}.
+	 */
 	public String getSellerClanName()
 	{
 		return _sellerClanName;
 	}
 	
+	/**
+	 * Retrieves the initial bid amount for this auction.
+	 * @return The starting bid as a {@code long}.
+	 */
 	public long getStartingBid()
 	{
 		return _startingBid;
 	}
 	
+	/**
+	 * Retrieves all current bidders for this auction.
+	 * @return A {@code Map} where the key is the bidder ID and the value is the {@code Bidder} object.
+	 */
 	public Map<Integer, Bidder> getBidders()
 	{
 		return _bidders;

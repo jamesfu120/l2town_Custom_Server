@@ -2173,6 +2173,8 @@
 		<effectPoint>0</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>0</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>100</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
@@ -2377,7 +2379,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicLevel>85</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>50</distance>
@@ -2723,6 +2725,10 @@
 			<value level="2">H_ASN_EROSION1B_AVE</value>
 		</abnormalVisualEffect>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">60</value>
+			<value level="2">76</value>
+		</magicLevel>
 		<conditions>
 			<condition name="TargetNotAffectedBySkill">
 				<skillId>87372</skillId> <!-- Erosion Curse Lv. 2 -->
@@ -2847,6 +2853,10 @@
 		</abnormalVisualEffect>
 		<isDebuff>true</isDebuff>
 		<isMagic>0</isMagic>
+		<magicLevel>
+			<value level="1">60</value>
+			<value level="2">76</value>
+		</magicLevel>
 		<conditions>
 			<condition name="TargetNotAffectedBySkill">
 				<skillId>87375</skillId> <!-- Murder Attempt Curse Lv. 2 -->
@@ -2994,6 +3004,7 @@
 		<abnormalVisualEffect>H_ASN_AS_MODE_SCREEN</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="Accuracy">
 				<amount>-35</amount>
@@ -3057,6 +3068,7 @@
 		<castRange>-1</castRange>
 		<effectPoint>-400</effectPoint>
 		<isDebuff>true</isDebuff>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>-10</amount>

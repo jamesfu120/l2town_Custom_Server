@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Desperate Fight With The Dragons (669)
  * @URL https://l2wiki.com/Intense_Fight_against_Dragon
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00669_DesperateFightWithTheDragons extends Quest
 {
@@ -47,13 +47,6 @@ public class Q00669_DesperateFightWithTheDragons extends Quest
 		29317, // Lindvior 104
 		29068, // Antharas 118
 		29028, // Valakas 118
-		29361, // Fafurion Stage 1 118
-		29362, // Fafurion Stage 2 118
-		29363, // Fafurion Stage 3 118
-		29364, // Fafurion Stage 4 118
-		29365, // Fafurion Stage 5 118
-		29366, // Fafurion Stage 6 118
-		29367, // Fafurion Stage 7 118
 	};
 	
 	// Misc
@@ -92,6 +85,11 @@ public class Q00669_DesperateFightWithTheDragons extends Quest
 			case "30703-04.htm":
 			case "34267-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -99,8 +97,13 @@ public class Q00669_DesperateFightWithTheDragons extends Quest
 			case "30703-07.html":
 			case "34267-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addFactionPoints(player, Faction.HUNTERS_GUILD, 200);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -154,7 +157,7 @@ public class Q00669_DesperateFightWithTheDragons extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 					break;
 				}
 				

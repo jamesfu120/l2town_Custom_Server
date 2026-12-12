@@ -10,8 +10,8 @@
 				<walk ground="30" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -29,8 +29,8 @@
 				<walk ground="30" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -48,8 +48,8 @@
 				<walk ground="30" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -67,8 +67,8 @@
 				<walk ground="30" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -82,14 +82,37 @@
 		<acquire exp="2941100928" sp="2636064" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="7161240.455145" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="37163" max="86683" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6043">
+					<item id="35351" min="1" max="1" chance="97.0874" /> <!-- Eternal Stocking Ingredient -->
+					<item id="17443" min="1" max="1" chance="2.9126" /> <!-- Eternal Stockings - Robe -->
+				</group>
+				<group chance="0.2497">
+					<item id="36564" min="1" max="1" chance="90.9056" /> <!-- Greater Synthetic Cokes -->
+					<item id="36565" min="1" max="1" chance="5.1788" /> <!-- Exquisite Synthetic Cokes -->
+					<item id="35475" min="1" max="1" chance="3.9156" /> <!-- Recipe:  Eternal Stockings (60%) -->
+				</group>
+				<group chance="0.0231">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="1.8094" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.1031" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="51" />
 			<height normal="36.1" />
@@ -108,23 +131,6 @@
 			<skill id="4276" level="3" /> <!-- Bow/ Crossbow Vulnerability -->
 			<skill id="32677" level="1" /> <!-- Servitor Attack Weakness -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17443" min="1" max="1" chance="0.03" /> <!-- Eternal Stockings - Robe -->
-				<item id="57" min="46454" max="108354" chance="70" /> <!-- Adena -->
-				<item id="35351" min="1" max="1" chance="0.75" /> <!-- Eternal Stocking Ingredient -->
-				<item id="36564" min="1" max="1" chance="0.3" /> <!-- Greater Synthetic Cokes -->
-				<item id="35475" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Stockings (60%) -->
-				<item id="36565" min="1" max="1" chance="0.03" /> <!-- Exquisite Synthetic Cokes -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="2.272" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="36550" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.92" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24305" level="109" type="Monster" name="Groz Krotania">
 		<race>BEAST</race>
@@ -132,14 +138,37 @@
 		<acquire exp="3307195160" sp="2970250" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="7712104.32903" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="69212" magical="60406" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6625" magical="3848" />
+			<attack physical="69212" magical="60406" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6625" magical="3848" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="37895" max="88423" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3852">
+					<item id="35350" min="1" max="1" chance="97.0874" /> <!-- Eternal Tunic Ingredient -->
+					<item id="17442" min="1" max="1" chance="2.9126" /> <!-- Eternal Tunic - Robe -->
+				</group>
+				<group chance="0.251">
+					<item id="36564" min="1" max="1" chance="92.2603" /> <!-- Greater Synthetic Cokes -->
+					<item id="36565" min="1" max="1" chance="5.256" /> <!-- Exquisite Synthetic Cokes -->
+					<item id="35474" min="1" max="1" chance="2.4837" /> <!-- Recipe:  Eternal Tunic (60%) -->
+				</group>
+				<group chance="0.0232">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="1.8455" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.1051" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="51" />
 			<height normal="36.1" />
@@ -158,23 +187,6 @@
 			<skill id="4276" level="3" /> <!-- Bow/ Crossbow Vulnerability -->
 			<skill id="32677" level="1" /> <!-- Servitor Attack Weakness -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17442" min="1" max="1" chance="0.03" /> <!-- Eternal Tunic - Robe -->
-				<item id="57" min="47369" max="110528" chance="70" /> <!-- Adena -->
-				<item id="35350" min="1" max="1" chance="0.3" /> <!-- Eternal Tunic Ingredient -->
-				<item id="36564" min="1" max="1" chance="0.3" /> <!-- Greater Synthetic Cokes -->
-				<item id="36565" min="1" max="1" chance="0.03" /> <!-- Exquisite Synthetic Cokes -->
-				<item id="35474" min="1" max="1" chance="0.0075" /> <!-- Recipe: Eternal Tunic (60%) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="2.325" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="36550" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.91" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24306" level="109" type="Monster" name="Groz Krophy">
 		<race>BEAST</race>
@@ -182,14 +194,37 @@
 		<acquire exp="3307195160" sp="2970250" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="7712104.32903" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="69212" magical="60406" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6625" magical="3848" />
+			<attack physical="69212" magical="60406" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6625" magical="3848" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="37895" max="88423" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6124">
+					<item id="35334" min="1" max="1" chance="99.4036" /> <!-- Helios Shooter Fragment -->
+					<item id="17423" min="1" max="1" chance="0.5964" /> <!-- Helios Shooter -->
+				</group>
+				<group chance="0.2549">
+					<item id="36564" min="1" max="1" chance="90.844" /> <!-- Greater Synthetic Cokes -->
+					<item id="36565" min="1" max="1" chance="5.1753" /> <!-- Exquisite Synthetic Cokes -->
+					<item id="35458" min="1" max="1" chance="3.9807" /> <!-- Recipe:  Helios Shooter (60%) -->
+				</group>
+				<group chance="0.0233">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="1.8455" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.1051" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="54" />
 			<height normal="84.75" />
@@ -208,23 +243,6 @@
 			<skill id="4276" level="3" /> <!-- Bow/ Crossbow Vulnerability -->
 			<skill id="32677" level="1" /> <!-- Servitor Attack Weakness -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17423" min="1" max="1" chance="0.003" /> <!-- Helios Shooter -->
-				<item id="57" min="47369" max="110528" chance="70" /> <!-- Adena -->
-				<item id="35334" min="1" max="1" chance="0.75" /> <!-- Helios Shooter Fragment -->
-				<item id="36564" min="1" max="1" chance="0.3" /> <!-- Greater Synthetic Cokes -->
-				<item id="35458" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Shooter (60%) -->
-				<item id="36565" min="1" max="1" chance="0.03" /> <!-- Exquisite Synthetic Cokes -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="2.335" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="36550" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.22" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24307" level="110" type="Monster" name="Groz Krotany">
 		<race>BEAST</race>
@@ -232,14 +250,39 @@
 		<acquire exp="3680457000" sp="3303300" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8262970.09566" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="72569" magical="64011" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6981" magical="4055" />
+			<attack physical="72569" magical="64011" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6981" magical="4055" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="38628" max="90253" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6247">
+					<item id="35332" min="1" max="1" chance="99.4036" /> <!-- Helios Stormer Fragment -->
+					<item id="17421" min="1" max="1" chance="0.5964" /> <!-- Helios Stormer -->
+				</group>
+				<group chance="0.2621">
+					<item id="36564" min="1" max="1" chance="67.5806" /> <!-- Greater Synthetic Cokes -->
+					<item id="36565" min="1" max="1" chance="3.85" /> <!-- Exquisite Synthetic Cokes -->
+					<item id="19448" min="1" max="1" chance="25.6082" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="35456" min="1" max="1" chance="2.9612" /> <!-- Recipe:  Helios Stormer (60%) -->
+				</group>
+				<group chance="0.0234">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="1.2551" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.0715" /> <!-- Weapon Fragment (Top-grade) -->
+				<item id="45932" min="1" max="1" chance="0.8743" /> <!-- Top-grade Spirit Stone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="87" />
 			<height normal="80.25" />
@@ -258,25 +301,6 @@
 			<skill id="4276" level="3" /> <!-- Bow/ Crossbow Vulnerability -->
 			<skill id="32677" level="1" /> <!-- Servitor Attack Weakness -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17421" min="1" max="1" chance="0.003" /> <!-- Helios Stormer -->
-				<item id="57" min="48285" max="112817" chance="70" /> <!-- Adena -->
-				<item id="35332" min="1" max="1" chance="0.75" /> <!-- Helios Stormer Fragment -->
-				<item id="36564" min="1" max="1" chance="0.3" /> <!-- Greater Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36565" min="1" max="1" chance="0.03" /> <!-- Exquisite Synthetic Cokes -->
-				<item id="35456" min="1" max="1" chance="0.0075" /> <!-- Recipe: Helios Stormer (60%) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="1.532" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="45932" min="1" max="1" chance="1.031" /> <!-- Top-grade Spirit Stone -->
-				<item id="36550" min="1" max="1" chance="0.075" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="46.34" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24308" level="110" type="Monster" name="Water Drake" title="Fafurion's Henchman">
 		<parameters>
@@ -288,14 +312,39 @@
 		<acquire exp="3680457000" sp="3303300" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8262970.09566" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="72569" magical="64011" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6981" magical="4055" />
+			<attack physical="72569" magical="64011" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6981" magical="4055" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="38628" max="90253" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6247">
+					<item id="35333" min="1" max="1" chance="99.4036" /> <!-- Helios Thrower Fragment -->
+					<item id="17422" min="1" max="1" chance="0.5964" /> <!-- Helios Thrower -->
+				</group>
+				<group chance="0.2621">
+					<item id="36564" min="1" max="1" chance="67.5806" /> <!-- Greater Synthetic Cokes -->
+					<item id="36565" min="1" max="1" chance="3.85" /> <!-- Exquisite Synthetic Cokes -->
+					<item id="19448" min="1" max="1" chance="25.6082" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="35457" min="1" max="1" chance="2.9612" /> <!-- Recipe:  Helios Thrower (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="1.2551" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.0715" /> <!-- Weapon Fragment (Top-grade) -->
+				<item id="45932" min="1" max="1" chance="0.8743" /> <!-- Top-grade Spirit Stone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="55" />
 			<height normal="80.5" />
@@ -310,25 +359,6 @@
 			<skill id="4276" level="3" /> <!-- Bow/ Crossbow Vulnerability -->
 			<skill id="32677" level="1" /> <!-- Servitor Attack Weakness -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17422" min="1" max="1" chance="0.003" /> <!-- Helios Thrower -->
-				<item id="57" min="48285" max="112817" chance="70" /> <!-- Adena -->
-				<item id="35333" min="1" max="1" chance="0.75" /> <!-- Helios Thrower Fragment -->
-				<item id="36564" min="1" max="1" chance="0.3" /> <!-- Greater Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36565" min="1" max="1" chance="0.03" /> <!-- Exquisite Synthetic Cokes -->
-				<item id="35457" min="1" max="1" chance="0.0075" /> <!-- Recipe: Helios Thrower (60%) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="1.528" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="45932" min="1" max="1" chance="1.059" /> <!-- Top-grade Spirit Stone -->
-				<item id="36550" min="1" max="1" chance="0.075" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="46.18" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24309" level="107" type="Monster" name="Krophy">
 		<parameters>
@@ -340,19 +370,41 @@
 		<acquire exp="222117927" sp="199899" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314766.01716" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="62498" magical="53196" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5913" magical="3434" />
+			<attack physical="62498" magical="53196" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5913" magical="3434" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>FOS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5684" max="13269" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1826">
+					<item id="35327" min="1" max="1" chance="100" /> <!-- Helios Shaper Fragment -->
+				</group>
+				<group chance="0.9829">
+					<item id="36519" min="1" max="1" chance="94.4636" /> <!-- Quality Leather -->
+					<item id="36520" min="1" max="1" chance="5.3816" /> <!-- Exquisite Leather -->
+					<item id="35451" min="1" max="1" chance="0.1548" /> <!-- Recipe:  Helios Shaper (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36554" min="1" max="1" chance="0.2442" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36555" min="1" max="1" chance="0.0139" /> <!-- Armor Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="28.8" />
 			<height normal="43.8" />
@@ -362,22 +414,6 @@
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="5684" max="13269" chance="70" /> <!-- Adena -->
-				<item id="36519" min="1" max="1" chance="0.75" /> <!-- Quality Leather -->
-				<item id="35327" min="1" max="1" chance="0.3" /> <!-- Helios Shaper Fragment -->
-				<item id="36520" min="1" max="1" chance="0.075" /> <!-- Exquisite Leather -->
-				<item id="35451" min="1" max="1" chance="0.003" /> <!-- Recipe: Helios Shaper (60%) -->
-			</drop>
-			<spoil>
-				<item id="36554" min="1" max="1" chance="0.3" /> <!-- Armor Fragment (High-grade) -->
-				<item id="36555" min="1" max="1" chance="0.03" /> <!-- Armor Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.62" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24310" level="107" type="Monster" name="Krotany">
 		<race>BEAST</race>
@@ -385,19 +421,42 @@
 		<acquire exp="222117927" sp="199899" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="314766.01716" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="62498" magical="53196" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5913" magical="3434" />
+			<attack physical="62498" magical="53196" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5913" magical="3434" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>FOS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5684" max="13269" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0578">
+					<item id="35339" min="1" max="1" chance="97.0874" /> <!-- Eternal Breastplate Ingredient -->
+					<item id="17431" min="1" max="1" chance="2.9126" /> <!-- Eternal Breastplate - Heavy Armor -->
+				</group>
+				<group chance="0.2463">
+					<item id="36539" min="1" max="1" chance="94.251" /> <!-- Quality Leather Braid -->
+					<item id="36540" min="1" max="1" chance="5.3694" /> <!-- Exquisite Leather Braid -->
+					<item id="35463" min="1" max="1" chance="0.3796" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36554" min="1" max="1" chance="0.2442" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36555" min="1" max="1" chance="0.0139" /> <!-- Armor Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="46.4" />
 			<height normal="41.4" />
@@ -406,23 +465,6 @@
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17431" min="1" max="1" chance="0.003" /> <!-- Eternal Breastplate - Heavy Armor -->
-				<item id="57" min="5684" max="13269" chance="70" /> <!-- Adena -->
-				<item id="36539" min="1" max="1" chance="0.3" /> <!-- Quality Leather Braid -->
-				<item id="35339" min="1" max="1" chance="0.075" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="36540" min="1" max="1" chance="0.03" /> <!-- Exquisite Leather Braid -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="36554" min="1" max="1" chance="0.3" /> <!-- Armor Fragment (High-grade) -->
-				<item id="36555" min="1" max="1" chance="0.03" /> <!-- Armor Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.74" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24311" level="106" type="Monster" name="Kropiora">
 		<parameters>
@@ -434,19 +476,42 @@
 		<acquire exp="192829535" sp="173483" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="288535.726035" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="59141" magical="49591" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5557" magical="3227" />
+			<attack physical="59141" magical="49591" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5557" magical="3227" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>FOS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5570" max="13011" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2266">
+					<item id="35341" min="1" max="1" chance="97.0874" /> <!-- Eternal Gauntlet Ingredient -->
+					<item id="17433" min="1" max="1" chance="2.9126" /> <!-- Eternal Gauntlets - Heavy Armor -->
+				</group>
+				<group chance="0.966">
+					<item id="36519" min="1" max="1" chance="94.251" /> <!-- Quality Leather -->
+					<item id="36520" min="1" max="1" chance="5.3694" /> <!-- Exquisite Leather -->
+					<item id="35465" min="1" max="1" chance="0.3796" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36554" min="1" max="1" chance="0.2395" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36555" min="1" max="1" chance="0.0136" /> <!-- Armor Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="20" />
@@ -456,23 +521,6 @@
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17433" min="1" max="1" chance="0.0075" /> <!-- Eternal Gauntlets - Heavy Armor -->
-				<item id="57" min="5570" max="13011" chance="70" /> <!-- Adena -->
-				<item id="36519" min="1" max="1" chance="0.75" /> <!-- Quality Leather -->
-				<item id="35341" min="1" max="1" chance="0.3" /> <!-- Eternal Gauntlet Ingredient -->
-				<item id="36520" min="1" max="1" chance="0.075" /> <!-- Exquisite Leather -->
-				<item id="35465" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Gauntlets (60%) -->
-			</drop>
-			<spoil>
-				<item id="36554" min="1" max="1" chance="0.3" /> <!-- Armor Fragment (High-grade) -->
-				<item id="36555" min="1" max="1" chance="0.03" /> <!-- Armor Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="46.84" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24312" level="106" type="Monster" name="Krotania">
 		<race>BEAST</race>
@@ -480,19 +528,42 @@
 		<acquire exp="192829535" sp="173483" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="288535.726035" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="59141" magical="49591" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5557" magical="3227" />
+			<attack physical="59141" magical="49591" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5557" magical="3227" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>FOS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5570" max="13011" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2266">
+					<item id="35343" min="1" max="1" chance="97.0874" /> <!-- Eternal Shield Ingredient -->
+					<item id="17435" min="1" max="1" chance="2.9126" /> <!-- Eternal Shield - Heavy Armor -->
+				</group>
+				<group chance="0.2442">
+					<item id="36539" min="1" max="1" chance="93.1899" /> <!-- Quality Leather Braid -->
+					<item id="36540" min="1" max="1" chance="5.309" /> <!-- Exquisite Leather Braid -->
+					<item id="35467" min="1" max="1" chance="1.5011" /> <!-- Recipe: Eternal Shield (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36554" min="1" max="1" chance="0.2395" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36555" min="1" max="1" chance="0.0136" /> <!-- Armor Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="20" />
@@ -501,23 +572,6 @@
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17435" min="1" max="1" chance="0.0075" /> <!-- Eternal Shield - Heavy Armor -->
-				<item id="57" min="5570" max="13011" chance="70" /> <!-- Adena -->
-				<item id="35343" min="1" max="1" chance="0.3" /> <!-- Eternal Shield Ingredient -->
-				<item id="36539" min="1" max="1" chance="0.3" /> <!-- Quality Leather Braid -->
-				<item id="36540" min="1" max="1" chance="0.03" /> <!-- Exquisite Leather Braid -->
-				<item id="35467" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Shield (60%) -->
-			</drop>
-			<spoil>
-				<item id="36554" min="1" max="1" chance="0.3" /> <!-- Armor Fragment (High-grade) -->
-				<item id="36555" min="1" max="1" chance="0.03" /> <!-- Armor Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="46.91" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24313" level="109" type="Monster" name="Spiz Krophy">
 		<race>BEAST</race>
@@ -525,19 +579,41 @@
 		<acquire exp="283699270" sp="255322" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="367227.230325" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="69212" magical="60406" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6625" magical="3848" />
+			<attack physical="69212" magical="60406" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6625" magical="3848" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>FOS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5913" max="13797" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.19">
+					<item id="35328" min="1" max="1" chance="100" /> <!-- Helios Cutter Fragment -->
+				</group>
+				<group chance="0.393">
+					<item id="36524" min="1" max="1" chance="94.229" /> <!-- Orichalcum -->
+					<item id="36525" min="1" max="1" chance="5.3682" /> <!-- Durandil -->
+					<item id="35452" min="1" max="1" chance="0.4028" /> <!-- Recipe:  Helios Cutter (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="0.288" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.0164" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="28.8" />
 			<height normal="43.8" />
@@ -546,22 +622,6 @@
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="5913" max="13797" chance="70" /> <!-- Adena -->
-				<item id="35328" min="1" max="1" chance="0.3" /> <!-- Helios Cutter Fragment -->
-				<item id="36524" min="1" max="1" chance="0.3" /> <!-- Orichalcum -->
-				<item id="36525" min="1" max="1" chance="0.03" /> <!-- Durandil -->
-				<item id="35452" min="1" max="1" chance="0.003" /> <!-- Recipe: Helios Cutter (60%) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="36550" min="1" max="1" chance="0.03" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="48.15" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24314" level="109" type="Monster" name="Spiz Krotany">
 		<race>BEAST</race>
@@ -569,19 +629,42 @@
 		<acquire exp="283699270" sp="255322" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="367227.230325" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="69212" magical="60406" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6625" magical="3848" />
+			<attack physical="69212" magical="60406" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6625" magical="3848" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>FOS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5913" max="13797" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0962">
+					<item id="35340" min="1" max="1" chance="97.0874" /> <!-- Eternal Gaiter Ingredient -->
+					<item id="17432" min="1" max="1" chance="2.9126" /> <!-- Eternal Gaiters - Heavy Armor -->
+				</group>
+				<group chance="0.1836">
+					<item id="36544" min="1" max="1" chance="93.8083" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="5.3442" /> <!-- Durandil Wire -->
+					<item id="35464" min="1" max="1" chance="0.8475" /> <!-- Recipe:  Eternal Gaiters (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="0.288" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.0164" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="46.4" />
 			<height normal="41.4" />
@@ -590,23 +673,6 @@
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17432" min="1" max="1" chance="0.003" /> <!-- Eternal Gaiters - Heavy Armor -->
-				<item id="57" min="5913" max="13797" chance="70" /> <!-- Adena -->
-				<item id="36544" min="1" max="1" chance="0.3" /> <!-- Orichalcum Wire -->
-				<item id="35340" min="1" max="1" chance="0.075" /> <!-- Eternal Gaiter Ingredient -->
-				<item id="36545" min="1" max="1" chance="0.0075" /> <!-- Durandil Wire -->
-				<item id="35464" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Gaiters (60%) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="36550" min="1" max="1" chance="0.03" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.04" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24315" level="108" type="Monster" name="Spiz Kropiora">
 		<race>BEAST</race>
@@ -614,19 +680,42 @@
 		<acquire exp="252403361" sp="227098" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="340997.570115" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>FOS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5799" max="13526" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1572">
+					<item id="35338" min="1" max="1" chance="97.0874" /> <!-- Eternal Helmet Ingredient -->
+					<item id="17430" min="1" max="1" chance="2.9126" /> <!-- Eternal Helmet - Heavy Armor -->
+				</group>
+				<group chance="0.3863">
+					<item id="36524" min="1" max="1" chance="93.9873" /> <!-- Orichalcum -->
+					<item id="36525" min="1" max="1" chance="5.3544" /> <!-- Durandil -->
+					<item id="35462" min="1" max="1" chance="0.6583" /> <!-- Recipe:  Eternal Helmet (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="0.2823" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.0161" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="20" />
@@ -635,23 +724,6 @@
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17430" min="1" max="1" chance="0.003" /> <!-- Eternal Helmet - Heavy Armor -->
-				<item id="57" min="5799" max="13526" chance="70" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.3" /> <!-- Eternal Helmet Ingredient -->
-				<item id="36524" min="1" max="1" chance="0.3" /> <!-- Orichalcum -->
-				<item id="36525" min="1" max="1" chance="0.03" /> <!-- Durandil -->
-				<item id="35462" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="36550" min="1" max="1" chance="0.03" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.91" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24316" level="108" type="Monster" name="Spiz Krotania">
 		<race>BEAST</race>
@@ -659,19 +731,42 @@
 		<acquire exp="252403361" sp="227098" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="340997.570115" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>FOS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5799" max="13526" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2357">
+					<item id="35342" min="1" max="1" chance="97.0874" /> <!-- Eternal Boot Ingredient -->
+					<item id="17434" min="1" max="1" chance="2.9126" /> <!-- Eternal Boots - Heavy Armor -->
+				</group>
+				<group chance="0.1823">
+					<item id="36544" min="1" max="1" chance="92.6307" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="5.2771" /> <!-- Durandil Wire -->
+					<item id="35466" min="1" max="1" chance="2.0922" /> <!-- Recipe:  Eternal Boots (60%) -->
+				</group>
+				<group chance="0.0235">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36549" min="1" max="1" chance="0.2823" /> <!-- Weapon Fragment (High-grade) -->
+				<item id="36550" min="1" max="1" chance="0.0161" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="20" />
@@ -680,23 +775,6 @@
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17434" min="1" max="1" chance="0.0075" /> <!-- Eternal Boots - Heavy Armor -->
-				<item id="57" min="5799" max="13526" chance="70" /> <!-- Adena -->
-				<item id="35342" min="1" max="1" chance="0.3" /> <!-- Eternal Boot Ingredient -->
-				<item id="36544" min="1" max="1" chance="0.3" /> <!-- Orichalcum Wire -->
-				<item id="36545" min="1" max="1" chance="0.0075" /> <!-- Durandil Wire -->
-				<item id="35466" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Boots (60%) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (High-grade) -->
-				<item id="36550" min="1" max="1" chance="0.03" /> <!-- Weapon Fragment (Top-grade) -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.20" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24317" level="115" type="Monster" name="Temple Guard Captain">
 		<race>DRAGON</race>
@@ -704,19 +782,37 @@
 		<acquire exp="7534890850" sp="54606960" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="11956767.95688" hpRegen="9.5" mp="36834.809" mpRegen="3.3" />
-			<attack physical="89354" magical="82036" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8761" magical="5090" />
+			<attack physical="89354" magical="82036" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8761" magical="5090" evasion="28" />
 			<speed>
 				<walk ground="70" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="39621" max="92708" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3124">
+					<item id="36555" min="1" max="1" chance="38.9199" /> <!-- Armor Fragment (Top-grade) -->
+					<item id="36550" min="1" max="1" chance="44.1092" /> <!-- Weapon Fragment (Top-grade) -->
+					<item id="80250" min="1" max="1" chance="16.9709" /> <!-- Recipe: Krishna Shaper (60%) -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2352" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="59" />
@@ -728,20 +824,6 @@
 			<skill id="4435" level="5" /> <!-- Greater Resist Stun -->
 			<skill id="16177" level="6" /> <!-- Knock Down Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="54921" max="128184" chance="70" /> <!-- Adena -->
-				<item id="36550" min="1" max="1" chance="0.25" /> <!-- Weapon Fragment (Top-grade) -->
-				<item id="36555" min="1" max="1" chance="0.25" /> <!-- Armor Fragment (Top-grade) -->
-				<item id="80251" min="1" max="1" chance="0.03" /> <!-- Recipe: Krishna Dicing Death (60%) -->
-			</drop>
-			<spoil>
-				<item id="36565" min="1" max="1" chance="0.3" /> <!-- Exquisite Synthetic Cokes -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="45" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24318" level="120" type="Monster" name="Temple Guard Captain">
 		<race>DRAGON</race>
@@ -749,19 +831,37 @@
 		<acquire exp="4633012800" sp="4161600" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="792809.681745" hpRegen="9.5" mp="3958.491" mpRegen="3.3" />
-			<attack physical="106139" magical="100061" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="10541" magical="6125" />
+			<attack physical="106139" magical="100061" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="10541" magical="6125" evasion="28" />
 			<speed>
 				<walk ground="70" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="39621" max="92708" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3124">
+					<item id="36555" min="1" max="1" chance="38.9199" /> <!-- Armor Fragment (Top-grade) -->
+					<item id="36550" min="1" max="1" chance="44.1092" /> <!-- Weapon Fragment (Top-grade) -->
+					<item id="80251" min="1" max="1" chance="16.9709" /> <!-- Recipe: Krishna Cutter (60%) -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2352" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="59" />
@@ -770,16 +870,6 @@
 			<skill id="4416" level="10" /> <!-- Dragons -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="38632" max="90393" chance="70" /> <!-- Adena -->
-				<item id="36540" min="1" max="1" chance="0.75" /> <!-- Exquisite Leather Braid -->
-				<item id="80251" min="1" max="1" chance="0.075" /> <!-- Recipe: Krishna Cutter (60%) -->
-			</drop>
-			<spoil>
-				<item id="36564" min="1" max="1" chance="2.744" /> <!-- Greater Synthetic Cokes -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24319" level="113" type="Monster" name="Elite Guardian Warrior">
 		<race>DRAGON</race>
@@ -787,15 +877,15 @@
 		<acquire exp="4294636077" sp="3856238" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="7230096.6255" hpRegen="9.5" mp="35881.884" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="75" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
@@ -813,20 +903,6 @@
 			<skill id="4440" level="5" /> <!-- Greater Paralysis Resistance -->
 			<skill id="16177" level="10" /> <!-- Knock Down Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="35184" max="82095" chance="70" /> <!-- Adena -->
-				<item id="36550" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (Top-grade) -->
-				<item id="36555" min="1" max="1" chance="0.3" /> <!-- Armor Fragment (Top-grade) -->
-				<item id="80250" min="1" max="1" chance="0.03" /> <!-- Recipe: Krishna Shaper (60%) -->
-			</drop>
-			<spoil>
-				<item id="36565" min="1" max="1" chance="0.3" /> <!-- Exquisite Synthetic Cokes -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="46.19" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24320" level="113" type="Monster" name="Elite Guardian Archer">
 		<race>DRAGON</race>
@@ -835,8 +911,8 @@
 		<acquire exp="4294636077" sp="3856238" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="7230096.6255" hpRegen="9.5" mp="35881.884" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" reuseDelay="1500" type="BOW" range="600" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="600" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="75" />
 				<run ground="180" />
@@ -861,20 +937,6 @@
 			<skill id="4440" level="5" /> <!-- Greater Paralysis Resistance -->
 			<skill id="16177" level="10" /> <!-- Knock Down Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="35184" max="82095" chance="70" /> <!-- Adena -->
-				<item id="36550" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (Top-grade) -->
-				<item id="36555" min="1" max="1" chance="0.3" /> <!-- Armor Fragment (Top-grade) -->
-				<item id="80251" min="1" max="1" chance="0.03" /> <!-- Recipe: Krishna Dicing Death (60%) -->
-			</drop>
-			<spoil>
-				<item id="36565" min="1" max="1" chance="0.3" /> <!-- Exquisite Synthetic Cokes -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.73" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24321" level="119" type="Monster" name="Temple Patrol Guard">
 		<race>DRAGON</race>
@@ -882,19 +944,39 @@
 		<acquire exp="4493214495" sp="4035885" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="734083.48263" hpRegen="9.5" mp="3907.398" mpRegen="3.3" />
-			<attack physical="102782" magical="96456" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="10185" magical="5918" />
+			<attack physical="102782" magical="96456" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="10185" magical="5918" evasion="28" />
 			<speed>
 				<walk ground="65" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="38916" max="91016" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.25">
+					<item id="80278" min="1" max="1" chance="100" /> <!-- Krishna Shaper Fragment -->
+				</group>
+				<group chance="1.8416">
+					<item id="36544" min="1" max="1" chance="92.3077" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="7.6923" /> <!-- Durandil Wire -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2311" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17.5" />
 			<height normal="42.5" />
@@ -903,16 +985,6 @@
 			<skill id="4416" level="10" /> <!-- Dragons -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="37944" max="88743" chance="70" /> <!-- Adena -->
-				<item id="36530" min="1" max="1" chance="1.735" /> <!-- Exquisite Fiber -->
-				<item id="80278" min="1" max="1" chance="1.246" /> <!-- Krishna Shaper Fragment -->
-			</drop>
-			<spoil>
-				<item id="36519" min="1" max="1" chance="73.51" /> <!-- Quality Leather -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24322" level="119" type="Monster" name="Temple Knight Recruit">
 		<race>DRAGON</race>
@@ -920,19 +992,39 @@
 		<acquire exp="4493214495" sp="4035885" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="734083.48263" hpRegen="9.5" mp="3907.398" mpRegen="3.3" />
-			<attack physical="102782" magical="96456" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="10185" magical="5918" />
+			<attack physical="102782" magical="96456" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="10185" magical="5918" evasion="28" />
 			<speed>
 				<walk ground="65" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="38916" max="91016" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.25">
+					<item id="80279" min="1" max="1" chance="100" /> <!-- Krishna Cutter Fragment -->
+				</group>
+				<group chance="1.8416">
+					<item id="36544" min="1" max="1" chance="92.3077" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="7.6923" /> <!-- Durandil Wire -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2311" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17.5" />
 			<height normal="42.5" />
@@ -941,16 +1033,6 @@
 			<skill id="4416" level="10" /> <!-- Dragons -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="37944" max="88743" chance="70" /> <!-- Adena -->
-				<item id="80279" min="1" max="1" chance="1.273" /> <!-- Krishna Cutter Fragment -->
-				<item id="36535" min="1" max="1" chance="0.75" /> <!-- Quality Braid -->
-			</drop>
-			<spoil>
-				<item id="36539" min="1" max="1" chance="18.25" /> <!-- Quality Leather Braid -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24323" level="120" type="Monster" name="Temple Guard">
 		<race>DRAGON</race>
@@ -958,19 +1040,40 @@
 		<acquire exp="4633012800" sp="4161600" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="792809.681745" hpRegen="9.5" mp="3958.491" mpRegen="3.3" />
-			<attack physical="106139" magical="100061" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="10541" magical="6125" />
+			<attack physical="106139" magical="100061" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="10541" magical="6125" evasion="28" />
 			<speed>
 				<walk ground="65" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="39621" max="92708" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2509">
+					<item id="80297" min="1" max="1" chance="100" /> <!-- Leviathan Leather Leggings Material -->
+				</group>
+				<group chance="1.2604">
+					<item id="36544" min="1" max="1" chance="91.5442" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="7.6287" /> <!-- Durandil Wire -->
+					<item id="80269" min="1" max="1" chance="0.8271" /> <!-- Recipe:  Leviathan Leather Largo (60%) -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2352" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17.5" />
 			<height normal="42.5" />
@@ -979,17 +1082,6 @@
 			<skill id="4416" level="10" /> <!-- Dragons -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="38632" max="90393" chance="70" /> <!-- Adena -->
-				<item id="80297" min="1" max="1" chance="1.152" /> <!-- Leviathan Leather Leggings Material -->
-				<item id="36525" min="1" max="1" chance="0.3" /> <!-- Durandil -->
-				<item id="80269" min="1" max="1" chance="0.03" /> <!-- Recipe: Leviathan Leather Leggings (60%) -->
-			</drop>
-			<spoil>
-				<item id="36529" min="1" max="1" chance="78.79" /> <!-- Quality Fiber -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24324" level="120" type="Monster" name="Temple Guardian Warrior">
 		<race>DRAGON</race>
@@ -997,19 +1089,40 @@
 		<acquire exp="4633012800" sp="4161600" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="792809.681745" hpRegen="9.5" mp="3958.491" mpRegen="3.3" />
-			<attack physical="106139" magical="100061" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="10541" magical="6125" />
+			<attack physical="106139" magical="100061" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="10541" magical="6125" evasion="28" />
 			<speed>
 				<walk ground="65" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="39621" max="92708" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.1273">
+					<item id="80298" min="1" max="1" chance="100" /> <!-- Leviathan Leather Glove Material -->
+				</group>
+				<group chance="1.276">
+					<item id="36544" min="1" max="1" chance="90.4224" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="7.5352" /> <!-- Durandil Wire -->
+					<item id="80270" min="1" max="1" chance="2.0424" /> <!-- Recipe:  Leviathan Leather Gloves (60%) -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2352" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17.5" />
 			<height normal="42.5" />
@@ -1018,17 +1131,6 @@
 			<skill id="4416" level="10" /> <!-- Dragons -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="38632" max="90393" chance="70" /> <!-- Adena -->
-				<item id="80298" min="1" max="1" chance="3.072" /> <!-- Leviathan Leather Glove Material -->
-				<item id="36545" min="1" max="1" chance="0.3" /> <!-- Durandil Wire -->
-				<item id="80270" min="1" max="1" chance="0.03" /> <!-- Recipe: Leviathan Leather Gloves (60%) -->
-			</drop>
-			<spoil>
-				<item id="36534" min="1" max="1" chance="24.15" /> <!-- Durable Braid -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24325" level="120" type="Monster" name="Temple Wizard">
 		<parameters>
@@ -1040,19 +1142,40 @@
 		<acquire exp="4633012800" sp="4161600" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="792809.681745" hpRegen="9.5" mp="3958.491" mpRegen="3.3" />
-			<attack physical="106139" magical="100061" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="10541" magical="6125" />
+			<attack physical="106139" magical="100061" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="10541" magical="6125" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="MAGE" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="39621" max="92708" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.0849">
+					<item id="80295" min="1" max="1" chance="100" /> <!-- Leviathan Leather Helmet Material -->
+				</group>
+				<group chance="7.0281">
+					<item id="36519" min="1" max="1" chance="92.0795" /> <!-- Quality Leather -->
+					<item id="36520" min="1" max="1" chance="7.6733" /> <!-- Exquisite Leather -->
+					<item id="80267" min="1" max="1" chance="0.2472" /> <!-- Recipe:  Leviathan Leather Helmet (60%) -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2352" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14.45" />
 			<height normal="36.95" />
@@ -1062,17 +1185,6 @@
 			<skill id="4416" level="10" /> <!-- Dragons -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="38632" max="90393" chance="70" /> <!-- Adena -->
-				<item id="80295" min="1" max="1" chance="1.985" /> <!-- Leviathan Leather Helmet Material -->
-				<item id="36550" min="1" max="1" chance="0.03" /> <!-- Weapon Fragment (Top-grade) -->
-				<item id="80267" min="1" max="1" chance="0.03" /> <!-- Recipe: Leviathan Leather Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="36524" min="1" max="1" chance="28.55" /> <!-- Orichalcum -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24326" level="120" type="Monster" name="Temple Guardian Wizard">
 		<parameters>
@@ -1084,19 +1196,40 @@
 		<acquire exp="4633012800" sp="4161600" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="792809.681745" hpRegen="9.5" mp="3958.491" mpRegen="3.3" />
-			<attack physical="106139" magical="100061" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="10541" magical="6125" />
+			<attack physical="106139" magical="100061" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="10541" magical="6125" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="MAGE" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="MAGE" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="39621" max="92708" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.7818">
+					<item id="80296" min="1" max="1" chance="100" /> <!-- Leviathan Leather Armor Material -->
+				</group>
+				<group chance="1.7592">
+					<item id="36539" min="1" max="1" chance="91.9658" /> <!-- Quality Leather Braid -->
+					<item id="36540" min="1" max="1" chance="7.6638" /> <!-- Exquisite Leather Braid -->
+					<item id="80268" min="1" max="1" chance="0.3704" /> <!-- Recipe:  Leviathan Leather Armor (60%) -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2352" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14.45" />
 			<height normal="36.95" />
@@ -1106,17 +1239,6 @@
 			<skill id="4416" level="10" /> <!-- Dragons -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="38632" max="90393" chance="70" /> <!-- Adena -->
-				<item id="80296" min="1" max="1" chance="0.75" /> <!-- Leviathan Leather Armor Material -->
-				<item id="36555" min="1" max="1" chance="0.03" /> <!-- Armor Fragment (Top-grade) -->
-				<item id="80268" min="1" max="1" chance="0.0075" /> <!-- Recipe: Leviathan Leather Armor (60%) -->
-			</drop>
-			<spoil>
-				<item id="36544" min="1" max="1" chance="13.23" /> <!-- Orichalcum Wire -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24327" level="112" type="Monster" name="Temple Priest">
 		<parameters>
@@ -1128,15 +1250,15 @@
 		<acquire exp="2739597056" sp="2458624" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3442903.785915" hpRegen="9.5" mp="35405.827" mpRegen="3.3" />
-			<attack physical="79283" magical="71221" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="7693" magical="4469" />
+			<attack physical="79283" magical="71221" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="7693" magical="4469" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="HEALER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="HEALER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
@@ -1153,21 +1275,6 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="16177" level="6" /> <!-- Knock Down Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="34540" max="80522" chance="70" /> <!-- Adena -->
-				<item id="36519" min="1" max="1" chance="5.642" /> <!-- Quality Leather -->
-				<item id="36520" min="1" max="1" chance="0.3" /> <!-- Exquisite Leather -->
-				<item id="80298" min="1" max="1" chance="0.075" /> <!-- Leviathan Leather Glove Material -->
-				<item id="80270" min="1" max="1" chance="0.003" /> <!-- Recipe: Leviathan Leather Gloves (60%) -->
-			</drop>
-			<spoil>
-				<item id="36565" min="1" max="1" chance="0.3" /> <!-- Exquisite Synthetic Cokes -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="46.22" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24328" level="114" type="Monster" name="Temple Guardian Priest">
 		<race>DRAGON</race>
@@ -1175,15 +1282,15 @@
 		<acquire exp="3434335956" sp="3080052" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3795799.782015" hpRegen="9.5" mp="36358.752" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="HEALER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="HEALER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
@@ -1199,21 +1306,6 @@
 			<skill id="4435" level="5" /> <!-- High Stun Attack Resistance -->
 			<skill id="16177" level="6" /> <!-- Knock Down Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="35899" max="83740" chance="70" /> <!-- Adena -->
-				<item id="36539" min="1" max="1" chance="1.481" /> <!-- Quality Leather Braid -->
-				<item id="36540" min="1" max="1" chance="0.3" /> <!-- Exquisite Leather Braid -->
-				<item id="80297" min="1" max="1" chance="0.075" /> <!-- Leviathan Leather Leggings Material -->
-				<item id="80269" min="1" max="1" chance="0.003" /> <!-- Recipe: Leviathan Leather Leggings (60%) -->
-			</drop>
-			<spoil>
-				<item id="36565" min="1" max="1" chance="0.3" /> <!-- Exquisite Synthetic Cokes -->
-			</spoil>
-			<lucky>
-				<item id="48979" min="1" max="3" chance="47.11" /> <!-- Damaged Spellbook -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="24329" level="119" type="Monster" name="Starving Water Dragon">
 		<parameters>
@@ -1225,19 +1317,39 @@
 		<acquire exp="4493214495" sp="4035885" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="734083.48263" hpRegen="9.5" mp="3907.398" mpRegen="3.3" />
-			<attack physical="102782" magical="96456" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="10185" magical="5918" />
+			<attack physical="102782" magical="96456" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="10185" magical="5918" evasion="28" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="400" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>TOF</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="38916" max="91016" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.0717">
+					<item id="80299" min="1" max="1" chance="100" /> <!-- Leviathan Leather Boots Material -->
+				</group>
+				<group chance="0.0742">
+					<item id="36555" min="1" max="1" chance="48.2728" /> <!-- Armor Fragment (Top-grade) -->
+					<item id="80271" min="1" max="1" chance="51.7272" /> <!-- Recipe:  Leviathan Leather Boots (60%) -->
+				</group>
+				<group chance="0.0168">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.2311" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="25" />
@@ -1247,17 +1359,6 @@
 			<skill id="4416" level="10" /> <!-- Dragons -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="37944" max="88743" chance="70" /> <!-- Adena -->
-				<item id="80299" min="1" max="1" chance="3.0115" /> <!-- Leviathan Leather Boots Material -->
-				<item id="36565" min="1" max="1" chance="0.03" /> <!-- Exquisite Synthetic Cokes -->
-				<item id="80271" min="1" max="1" chance="0.03" /> <!-- Recipe: Leviathan Leather Boots (60%) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="3.678" /> <!-- Weapon Fragment (High-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24330" level="85" type="Folk" name="Ice Knight">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -1269,7 +1370,7 @@
 				<walk ground="20" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="1" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1288,7 +1389,7 @@
 				<walk ground="40" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="1" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1307,7 +1408,7 @@
 				<walk ground="30" />
 				<run ground="80" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="1" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1326,7 +1427,7 @@
 				<walk ground="54" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1342,14 +1443,36 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="53" />
 				<run ground="140" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2578" max="6006" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0416">
+					<item id="35334" min="1" max="1" chance="99.4036" /> <!-- Helios Shooter Fragment -->
+					<item id="17423" min="1" max="1" chance="0.5964" /> <!-- Helios Shooter -->
+				</group>
+				<group chance="0.4407">
+					<item id="36519" min="1" max="1" chance="95.4396" /> <!-- Quality Leather -->
+					<item id="36554" min="1" max="1" chance="4.3042" /> <!-- Armor Fragment (High-grade) -->
+					<item id="35468" min="1" max="1" chance="0.2562" /> <!-- Recipe:  Eternal Leather Helmet (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.1835" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="35" />
@@ -1358,11 +1481,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24335" level="103" type="Monster" name="Tanta Lizardman Warrior">
 		<race>HUMANOID</race>
@@ -1371,14 +1489,36 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="53" />
 				<run ground="140" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2578" max="6006" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1047">
+					<item id="35347" min="1" max="1" chance="97.0874" /> <!-- Eternal Leather Glove Ingredient -->
+					<item id="17439" min="1" max="1" chance="2.9126" /> <!-- Eternal Leather Gloves - Light Armor -->
+				</group>
+				<group chance="0.5264">
+					<item id="36539" min="1" max="1" chance="19.9739" /> <!-- Quality Leather Braid -->
+					<item id="36519" min="1" max="1" chance="79.8952" /> <!-- Quality Leather -->
+					<item id="35457" min="1" max="1" chance="0.1309" /> <!-- Recipe:  Helios Thrower (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.1835" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40" />
@@ -1387,11 +1527,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24336" level="103" type="Monster" name="Tanta Lizardman Soldier">
 		<race>HUMANOID</race>
@@ -1399,14 +1534,36 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="53" />
 				<run ground="140" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2628" max="6127" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0712">
+					<item id="35344" min="1" max="1" chance="97.0874" /> <!-- Eternal Leather Helmet Ingredient -->
+					<item id="17436" min="1" max="1" chance="2.9126" /> <!-- Eternal Leather Helmet - Light Armor -->
+				</group>
+				<group chance="0.0547">
+					<item id="36520" min="1" max="1" chance="98.0714" /> <!-- Exquisite Leather -->
+					<item id="35458" min="1" max="1" chance="1.9286" /> <!-- Recipe:  Helios Shooter (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0936" /> <!-- Greater Synthetic Cokes -->
+				<item id="36554" min="1" max="1" chance="0.1128" /> <!-- Armor Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40.25" />
@@ -1415,11 +1572,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24337" level="103" type="Monster" name="Tanta Lizardman Berserker">
 		<race>HUMANOID</race>
@@ -1427,14 +1579,36 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="53" />
 				<run ground="140" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2628" max="6127" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0427">
+					<item id="35346" min="1" max="1" chance="97.0874" /> <!-- Eternal Leather Legging Ingredient -->
+					<item id="17438" min="1" max="1" chance="2.9126" /> <!-- Eternal Leather Leggings - Light Armor -->
+				</group>
+				<group chance="0.016">
+					<item id="36540" min="1" max="1" chance="83.8012" /> <!-- Exquisite Leather Braid -->
+					<item id="35471" min="1" max="1" chance="16.1988" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0936" /> <!-- Greater Synthetic Cokes -->
+				<item id="36554" min="1" max="1" chance="0.1128" /> <!-- Armor Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="37.5" />
@@ -1443,27 +1617,43 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24338" level="103" type="Monster" name="Tanta Lizardman Archer">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="15302" />
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="120" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2578" max="6006" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0416">
+					<item id="35333" min="1" max="1" chance="99.4036" /> <!-- Helios Thrower Fragment -->
+					<item id="17422" min="1" max="1" chance="0.5964" /> <!-- Helios Thrower -->
+				</group>
+				<group chance="0.4412">
+					<item id="36519" min="1" max="1" chance="95.3175" /> <!-- Quality Leather -->
+					<item id="36554" min="1" max="1" chance="4.2986" /> <!-- Armor Fragment (High-grade) -->
+					<item id="35472" min="1" max="1" chance="0.3839" /> <!-- Recipe:  Eternal Leather Boots (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.1835" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40.25" />
@@ -1472,11 +1662,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24339" level="103" type="Monster" name="Tanta Lizardman Wizard">
 		<race>HUMANOID</race>
@@ -1485,14 +1670,36 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="43" />
 				<run ground="120" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2578" max="6006" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0827">
+					<item id="35334" min="1" max="1" chance="50" /> <!-- Helios Shooter Fragment -->
+					<item id="35333" min="1" max="1" chance="50" /> <!-- Helios Thrower Fragment -->
+				</group>
+				<group chance="0.5261">
+					<item id="36539" min="1" max="1" chance="19.984" /> <!-- Quality Leather Braid -->
+					<item id="36519" min="1" max="1" chance="79.9356" /> <!-- Quality Leather -->
+					<item id="35469" min="1" max="1" chance="0.0804" /> <!-- Recipe:  Eternal Leather Armor (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.1835" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="35" />
@@ -1501,11 +1708,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24340" level="103" type="Monster" name="Tanta Lizardman Summoner">
 		<race>HUMANOID</race>
@@ -1513,14 +1715,36 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="43" />
 				<run ground="120" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2628" max="6127" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1068">
+					<item id="17440" min="1" max="1" chance="2.9126" /> <!-- Eternal Leather Boots - Light Armor -->
+					<item id="35348" min="1" max="1" chance="97.0874" /> <!-- Eternal Leather Boot Ingredient -->
+				</group>
+				<group chance="0.0547">
+					<item id="36520" min="1" max="1" chance="98.1036" /> <!-- Exquisite Leather -->
+					<item id="35470" min="1" max="1" chance="1.8964" /> <!-- Recipe:  Eternal Leather Leggings (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0936" /> <!-- Greater Synthetic Cokes -->
+				<item id="36554" min="1" max="1" chance="0.1128" /> <!-- Armor Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="44" />
@@ -1529,11 +1753,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24341" level="103" type="Monster" name="Tanta Lizardman Guard" title="Ugoros' Escort">
 		<race>HUMANOID</race>
@@ -1542,14 +1761,36 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="53" />
 				<run ground="140" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2578" max="6006" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0262">
+					<item id="35345" min="1" max="1" chance="97.0874" /> <!-- Eternal Leather Armor Ingredient -->
+					<item id="17437" min="1" max="1" chance="2.9126" /> <!-- Eternal Leather Armor - Light Armor -->
+				</group>
+				<group chance="0.5274">
+					<item id="36539" min="1" max="1" chance="19.9358" /> <!-- Quality Leather Braid -->
+					<item id="36519" min="1" max="1" chance="79.743" /> <!-- Quality Leather -->
+					<item id="35471" min="1" max="1" chance="0.3212" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.1835" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="35" />
@@ -1558,11 +1799,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24342" level="104" type="Monster" name="Priest Ugoros" title="Tanta Lizardmen">
 		<parameters>
@@ -1570,7 +1806,7 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="80" />
 			<minions name="Privates">
-				<npc id="24341" count="5" respawnTime="0" weightPoint="1" />
+				<npc id="24341" count="5" respawnTime="0" weightPoint="1" /> <!-- Tanta Lizardman Guard -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -1584,8 +1820,8 @@
 		<acquire exp="10172398068" sp="9155033" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1665362.603085" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="90" />
 				<run ground="150" />
@@ -1601,11 +1837,6 @@
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 			<skill id="32675" level="1" /> <!-- Status Effect Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24343" level="103" type="Monster" name="Sel Mahum Drill Sergeant">
 		<race>HUMANOID</race>
@@ -1613,8 +1844,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1628,15 +1859,30 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0138">
+					<item id="35341" min="1" max="1" chance="100" /> <!-- Eternal Gauntlet Ingredient -->
+				</group>
+				<group chance="0.0015">
+					<item id="36525" min="1" max="1" chance="88.8048" /> <!-- Durandil -->
+					<item id="35465" min="1" max="1" chance="11.1952" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0125" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="27" />
 			<height normal="31.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24344" level="103" type="Monster" name="Sel Mahum Training Officer">
 		<race>HUMANOID</race>
@@ -1644,8 +1890,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1659,15 +1905,33 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>3</sNpcPropHpRate>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0019">
+					<item id="35332" min="1" max="1" chance="98.8142" /> <!-- Helios Stormer Fragment -->
+					<item id="17418" min="1" max="1" chance="0.5929" /> <!-- Helios Slasher -->
+					<item id="17421" min="1" max="1" chance="0.5929" /> <!-- Helios Stormer -->
+				</group>
+				<group chance="0.0007">
+					<item id="36545" min="1" max="1" chance="90.0663" /> <!-- Durandil Wire -->
+					<item id="35456" min="1" max="1" chance="9.9337" /> <!-- Recipe:  Helios Stormer (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0062" /> <!-- Greater Synthetic Cokes -->
+				<item id="36549" min="1" max="1" chance="0.0085" /> <!-- Weapon Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="33.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24345" level="103" type="Monster" name="Sel Mahum Drill Sergeant">
 		<race>HUMANOID</race>
@@ -1675,8 +1939,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1689,15 +1953,30 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0138">
+					<item id="35342" min="1" max="1" chance="100" /> <!-- Eternal Boot Ingredient -->
+				</group>
+				<group chance="0.0015">
+					<item id="36525" min="1" max="1" chance="88.8048" /> <!-- Durandil -->
+					<item id="35466" min="1" max="1" chance="11.1952" /> <!-- Recipe:  Eternal Boots (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0125" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="37" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24346" level="103" type="Monster" name="Sel Mahum Drill Sergeant">
 		<race>HUMANOID</race>
@@ -1705,8 +1984,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="5" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1719,15 +1998,30 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0092">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.0015">
+					<item id="36525" min="1" max="1" chance="92.2472" /> <!-- Durandil -->
+					<item id="35462" min="1" max="1" chance="7.7528" /> <!-- Recipe:  Eternal Helmet (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0125" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="27" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24347" level="103" type="Monster" name="Sel Mahum Warrior">
 		<race>HUMANOID</race>
@@ -1735,8 +2029,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1749,15 +2043,33 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0028">
+					<item id="35340" min="1" max="1" chance="97.0874" /> <!-- Eternal Gaiter Ingredient -->
+					<item id="17432" min="1" max="1" chance="2.9126" /> <!-- Eternal Gaiters - Heavy Armor -->
+				</group>
+				<group chance="0.0119">
+					<item id="36524" min="1" max="1" chance="91.951" /> <!-- Orichalcum -->
+					<item id="36525" min="1" max="1" chance="7.6626" /> <!-- Durandil -->
+					<item id="35464" min="1" max="1" chance="0.3864" /> <!-- Recipe:  Eternal Gaiters (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0062" /> <!-- Greater Synthetic Cokes -->
+				<item id="36549" min="1" max="1" chance="0.0085" /> <!-- Weapon Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="37" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24348" level="103" type="Monster" name="Sel Mahum Recruit">
 		<race>HUMANOID</race>
@@ -1765,8 +2077,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1779,15 +2091,27 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="143" max="334" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0761">
+					<item id="36524" min="1" max="1" chance="88.2353" /> <!-- Orichalcum -->
+					<item id="36549" min="1" max="1" chance="11.7647" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0102" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="27" />
 			<height normal="31.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24349" level="103" type="Monster" name="Sel Mahum Soldier">
 		<race>HUMANOID</race>
@@ -1795,8 +2119,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1809,15 +2133,31 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0138">
+					<item id="35341" min="1" max="1" chance="100" /> <!-- Eternal Gauntlet Ingredient -->
+				</group>
+				<group chance="0.0078">
+					<item id="36544" min="1" max="1" chance="97.7912" /> <!-- Orichalcum Wire -->
+					<item id="35465" min="1" max="1" chance="2.2088" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0062" /> <!-- Greater Synthetic Cokes -->
+				<item id="36549" min="1" max="1" chance="0.0085" /> <!-- Weapon Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="33.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24350" level="103" type="Monster" name="Sel Mahum Recruit">
 		<race>HUMANOID</race>
@@ -1825,8 +2165,8 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1839,15 +2179,27 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="143" max="334" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0761">
+					<item id="36524" min="1" max="1" chance="88.2353" /> <!-- Orichalcum -->
+					<item id="36549" min="1" max="1" chance="11.7647" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0102" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="37" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24351" level="103" type="Monster" name="Sel Mahum Soldier">
 		<race>HUMANOID</race>
@@ -1855,8 +2207,8 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1869,15 +2221,31 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0138">
+					<item id="35342" min="1" max="1" chance="100" /> <!-- Eternal Boot Ingredient -->
+				</group>
+				<group chance="0.0078">
+					<item id="36544" min="1" max="1" chance="97.7912" /> <!-- Orichalcum Wire -->
+					<item id="35466" min="1" max="1" chance="2.2088" /> <!-- Recipe:  Eternal Boots (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0062" /> <!-- Greater Synthetic Cokes -->
+				<item id="36549" min="1" max="1" chance="0.0085" /> <!-- Weapon Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="37" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24352" level="103" type="Monster" name="Sel Mahum Recruit">
 		<race>HUMANOID</race>
@@ -1885,8 +2253,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="5" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1899,15 +2267,27 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="143" max="334" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0761">
+					<item id="36524" min="1" max="1" chance="88.2353" /> <!-- Orichalcum -->
+					<item id="36549" min="1" max="1" chance="11.7647" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0102" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="27" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24353" level="103" type="Monster" name="Sel Mahum Soldier">
 		<race>HUMANOID</race>
@@ -1915,8 +2295,8 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="5" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -1929,15 +2309,31 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0092">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.0077">
+					<item id="36544" min="1" max="1" chance="99.5503" /> <!-- Orichalcum Wire -->
+					<item id="17430" min="1" max="1" chance="0.4497" /> <!-- Eternal Helmet - Heavy Armor -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0062" /> <!-- Greater Synthetic Cokes -->
+				<item id="36549" min="1" max="1" chance="0.0085" /> <!-- Weapon Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="27" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24354" level="103" type="Monster" name="Sel Mahum Squad Leader">
 		<race>HUMANOID</race>
@@ -1945,8 +2341,8 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1959,15 +2355,32 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.003">
+					<item id="35329" min="1" max="1" chance="93.1339" /> <!-- Helios Slasher Fragment -->
+					<item id="17434" min="1" max="1" chance="6.8661" /> <!-- Eternal Boots - Heavy Armor -->
+				</group>
+				<group chance="0.0056">
+					<item id="36544" min="1" max="1" chance="91.5311" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="7.6276" /> <!-- Durandil Wire -->
+					<item id="35453" min="1" max="1" chance="0.8413" /> <!-- Recipe:  Helios Slasher (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0125" /> <!-- Greater Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="37" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24355" level="103" type="Monster" name="Sel Mahum Squad Leader">
 		<race>HUMANOID</race>
@@ -1975,8 +2388,8 @@
 		<acquire exp="1408114244" sp="1267196" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="308400.715725" hpRegen="9.5" mp="3600.84" mpRegen="3.3" />
-			<attack physical="82640" magical="74826" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8049" magical="4676" />
+			<attack physical="82640" magical="74826" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8049" magical="4676" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1989,15 +2402,33 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0029">
+					<item id="35332" min="1" max="1" chance="98.1903" /> <!-- Helios Stormer Fragment -->
+					<item id="17431" min="1" max="1" chance="1.8097" /> <!-- Eternal Breastplate - Heavy Armor -->
+				</group>
+				<group chance="0.0056">
+					<item id="36544" min="1" max="1" chance="91.5311" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="7.6276" /> <!-- Durandil Wire -->
+					<item id="35456" min="1" max="1" chance="0.8413" /> <!-- Recipe:  Helios Stormer (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0062" /> <!-- Greater Synthetic Cokes -->
+				<item id="36549" min="1" max="1" chance="0.0085" /> <!-- Weapon Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="37" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4007" max="9350" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24356" level="103" type="Monster" name="Sel Mahum Squad Leader">
 		<race>HUMANOID</race>
@@ -2005,8 +2436,8 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="333072.6468" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="5" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2019,15 +2450,33 @@
 			<skill id="5462" level="1" /> <!-- Fire Attack -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.003">
+					<item id="35329" min="1" max="1" chance="93.1339" /> <!-- Helios Slasher Fragment -->
+					<item id="17433" min="1" max="1" chance="6.8661" /> <!-- Eternal Gauntlets - Heavy Armor -->
+				</group>
+				<group chance="0.0056">
+					<item id="36544" min="1" max="1" chance="91.829" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="7.6524" /> <!-- Durandil Wire -->
+					<item id="35463" min="1" max="1" chance="0.5186" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0062" /> <!-- Greater Synthetic Cokes -->
+				<item id="36549" min="1" max="1" chance="0.0085" /> <!-- Weapon Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="27" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24357" level="104" type="Monster" name="Keltron" title="Sel Mahum Chief">
 		<parameters>
@@ -2035,7 +2484,7 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="80" />
 			<minions name="Privates">
-				<npc id="24358" count="6" respawnTime="0" weightPoint="1" />
+				<npc id="24358" count="6" respawnTime="0" weightPoint="1" /> <!-- Keltron's Guard -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -2049,8 +2498,8 @@
 		<acquire exp="10172398068" sp="9155033" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1665362.603085" hpRegen="9.5" mp="3651.933" mpRegen="3.3" />
-			<attack physical="85997" magical="78431" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8405" magical="4883" />
+			<attack physical="85997" magical="78431" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8405" magical="4883" evasion="28" />
 			<speed>
 				<walk ground="49" />
 				<run ground="150" />
@@ -2068,11 +2517,6 @@
 			<radius normal="43.5" />
 			<height normal="51.75" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4150" max="9680" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24358" level="103" type="Monster" name="Keltron's Guard" title="Keltron's Minion">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -2084,10 +2528,24 @@
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="88" max="204" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0445">
+					<item id="36524" min="1" max="1" chance="92.3077" /> <!-- Orichalcum -->
+					<item id="36525" min="1" max="1" chance="7.6923" /> <!-- Durandil -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="37" />
@@ -2103,8 +2561,8 @@
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="20" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2122,8 +2580,8 @@
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="20" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2141,8 +2599,8 @@
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="20" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2160,8 +2618,8 @@
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="20" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2179,8 +2637,8 @@
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="20" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2198,8 +2656,8 @@
 				<walk ground="39" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="20" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2217,10 +2675,33 @@
 				<walk ground="40" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="175" max="408" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0019">
+					<item id="35339" min="1" max="1" chance="92.5926" /> <!-- Eternal Breastplate Ingredient -->
+					<item id="17430" min="1" max="1" chance="7.4074" /> <!-- Eternal Helmet - Heavy Armor -->
+				</group>
+				<group chance="0.0056">
+					<item id="36544" min="1" max="1" chance="91.829" /> <!-- Orichalcum Wire -->
+					<item id="36545" min="1" max="1" chance="7.6524" /> <!-- Durandil Wire -->
+					<item id="35463" min="1" max="1" chance="0.5186" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36564" min="1" max="1" chance="0.0062" /> <!-- Greater Synthetic Cokes -->
+				<item id="36549" min="1" max="1" chance="0.0085" /> <!-- Weapon Fragment (High-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="35" />
 			<height normal="32.5" />
@@ -2491,14 +2972,36 @@
 		<acquire exp="1138774785" sp="1024800" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192357.781605" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="62498" magical="53196" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5913" magical="3434" />
+			<attack physical="62498" magical="53196" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5913" magical="3434" evasion="28" />
 			<speed>
 				<walk ground="18" />
 				<run ground="174" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3701" max="8640" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1948">
+					<item id="35344" min="1" max="1" chance="100" /> <!-- Eternal Leather Helmet Ingredient -->
+				</group>
+				<group chance="0.0646">
+					<item id="36520" min="1" max="1" chance="77.9899" /> <!-- Exquisite Leather -->
+					<item id="36540" min="1" max="1" chance="19.4975" /> <!-- Exquisite Leather Braid -->
+					<item id="35468" min="1" max="1" chance="2.5126" /> <!-- Recipe:  Eternal Leather Helmet (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.011" /> <!-- Exquisite Synthetic Cokes -->
+				<item id="36550" min="1" max="1" chance="0.015" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="19.8" />
 			<height normal="32.2" />
@@ -2508,19 +3011,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="3701" max="8640" chance="70" /> <!-- Adena -->
-				<item id="35344" min="1" max="1" chance="0.3" /> <!-- Eternal Leather Helmet Ingredient -->
-				<item id="36520" min="1" max="1" chance="0.075" /> <!-- Exquisite Leather -->
-				<item id="36540" min="1" max="1" chance="0.03" /> <!-- Exquisite Leather Braid -->
-				<item id="35468" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Leather Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="36550" min="1" max="1" chance="0.03" /> <!-- Weapon Fragment (Top-grade) -->
-				<item id="36565" min="1" max="1" chance="0.03" /> <!-- Exquisite Synthetic Cokes -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24373" level="107" type="Monster" name="Dailaon Lad">
 		<parameters>
@@ -2533,8 +3023,8 @@
 		<acquire exp="1161546846" sp="1045294" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192357.781605" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="62498" magical="53196" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" reuseDelay="1500" type="BOW" range="600" distance="80" width="120" />
-			<defence physical="5913" magical="3434" />
+			<attack physical="62498" magical="53196" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="600" distance="80" width="120" />
+			<defence physical="5913" magical="3434" evasion="28" />
 			<speed>
 				<walk ground="18" />
 				<run ground="174" />
@@ -2542,6 +3032,27 @@
 			<hitTime>800</hitTime>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3701" max="8640" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2922">
+					<item id="35347" min="1" max="1" chance="100" /> <!-- Eternal Leather Glove Ingredient -->
+				</group>
+				<group chance="0.0744">
+					<item id="36530" min="1" max="1" chance="74.1581" /> <!-- Exquisite Fiber -->
+					<item id="36535" min="1" max="1" chance="22.5698" /> <!-- Quality Braid -->
+					<item id="35471" min="1" max="1" chance="3.2721" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.022" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="22" />
 			<height normal="31.1" />
@@ -2551,25 +3062,16 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="3134" max="7315" chance="70" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.3" /> <!-- Eternal Helmet Ingredient -->
-				<item id="36544" min="1" max="1" chance="0.3" /> <!-- Orichalcum Wire -->
-			</drop>
-			<spoil>
-				<item id="36564" min="1" max="1" chance="0.3" /> <!-- Greater Synthetic Cokes -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24374" level="108" type="Monster" name="Crokian Lad Warrior" title="Watcher of Alligator Island">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
+		<equipment rhand="5128" /> <!-- Crokian Blade -->
 		<acquire exp="1176396048" sp="1058742" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="209844.221745" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="18" />
 				<run ground="174" />
@@ -2596,14 +3098,35 @@
 		<acquire exp="1138774785" sp="1024800" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192357.781605" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="62498" magical="53196" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5913" magical="3434" />
+			<attack physical="62498" magical="53196" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5913" magical="3434" evasion="28" />
 			<speed>
 				<walk ground="15" />
 				<run ground="174" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3701" max="8640" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1169">
+					<item id="35346" min="1" max="1" chance="100" /> <!-- Eternal Leather Legging Ingredient -->
+				</group>
+				<group chance="0.064">
+					<item id="36520" min="1" max="1" chance="78.7817" /> <!-- Exquisite Leather -->
+					<item id="36540" min="1" max="1" chance="19.6955" /> <!-- Exquisite Leather Braid -->
+					<item id="35470" min="1" max="1" chance="1.5228" /> <!-- Recipe:  Eternal Leather Leggings (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.022" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17.6" />
 			<height normal="34.4" />
@@ -2613,18 +3136,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="3701" max="8640" chance="70" /> <!-- Adena -->
-				<item id="35346" min="1" max="1" chance="0.3" /> <!-- Eternal Leather Legging Ingredient -->
-				<item id="36520" min="1" max="1" chance="0.075" /> <!-- Exquisite Leather -->
-				<item id="36540" min="1" max="1" chance="0.03" /> <!-- Exquisite Leather Braid -->
-				<item id="35470" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Leather Leggings (60%) -->
-			</drop>
-			<spoil>
-				<item id="36565" min="1" max="1" chance="0.03" /> <!-- Exquisite Synthetic Cokes -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24376" level="107" type="Monster" name="Nos Lad">
 		<parameters>
@@ -2637,14 +3148,36 @@
 		<acquire exp="1161546846" sp="1045294" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192357.781605" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="62498" magical="53196" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5913" magical="3434" />
+			<attack physical="62498" magical="53196" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5913" magical="3434" evasion="28" />
 			<speed>
 				<walk ground="18" />
 				<run ground="174" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3701" max="8640" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.073">
+					<item id="35345" min="1" max="1" chance="100" /> <!-- Eternal Leather Armor Ingredient -->
+				</group>
+				<group chance="0.0726">
+					<item id="36530" min="1" max="1" chance="76.0238" /> <!-- Exquisite Fiber -->
+					<item id="36535" min="1" max="1" chance="23.1376" /> <!-- Quality Braid -->
+					<item id="35469" min="1" max="1" chance="0.8386" /> <!-- Recipe:  Eternal Leather Armor (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.011" /> <!-- Exquisite Synthetic Cokes -->
+				<item id="36550" min="1" max="1" chance="0.015" /> <!-- Weapon Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="22.1" />
 			<height normal="35.25" />
@@ -2654,16 +3187,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="3134" max="7315" chance="70" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.075" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="36549" min="1" max="1" chance="0.075" /> <!-- Weapon Fragment (High-grade) -->
-			</drop>
-			<spoil>
-				<item id="36549" min="1" max="1" chance="0.3" /> <!-- Weapon Fragment (High-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24377" level="108" type="Monster" name="Swamp Tribe" title="Lord of Alligator Island">
 		<parameters>
@@ -2676,14 +3199,21 @@
 		<acquire exp="8399456352" sp="7559439" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1049220.47781" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="15" />
 				<run ground="174" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="80763" min="1" max="1" chance="100" /> <!-- Elite Monster Reward Box -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="32" />
 			<height normal="65" />
@@ -2694,12 +3224,7 @@
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 			<skill id="32675" level="1" /> <!-- Status Effect Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="80763" min="1" max="1" chance="100" /> <!-- Elite Monster Reward Box -->
-			</drop>
-		</dropLists>
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="450" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ALLIGATOR</clan>
 			</clanList>
@@ -2716,14 +3241,37 @@
 		<acquire exp="1199922336" sp="1079854" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="209844.221745" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="18" />
 				<run ground="174" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3857" max="8996" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1534">
+					<item id="35348" min="1" max="1" chance="99.2556" /> <!-- Eternal Leather Boot Ingredient -->
+					<item id="17437" min="1" max="1" chance="0.7444" /> <!-- Eternal Leather Armor - Light Armor -->
+				</group>
+				<group chance="0.0682">
+					<item id="36520" min="1" max="1" chance="77.0222" /> <!-- Exquisite Leather -->
+					<item id="36540" min="1" max="1" chance="19.2556" /> <!-- Exquisite Leather Braid -->
+					<item id="35471" min="1" max="1" chance="3.7222" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.0115" /> <!-- Exquisite Synthetic Cokes -->
+				<item id="36555" min="1" max="1" chance="0.0138" /> <!-- Armor Fragment (Top-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="19.8" />
 			<height normal="32.2" />
@@ -2733,18 +3281,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="17430" min="1" max="1" chance="0.0075" /> <!-- Eternal Helmet -->
-				<item id="57" min="3296" max="7687" chance="70" /> <!-- Adena -->
-				<item id="36554" min="1" max="1" chance="0.03" /> <!-- Armor Fragment (High-grade) -->
-				<item id="35462" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="36554" min="1" max="1" chance="0.3" /> <!-- Armor Fragment (High-grade) -->
-			</spoil>
-		</dropLists>
-		<ai type="FIGHTER" aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai type="FIGHTER" aggroRange="450" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ALLIGATOR</clan>
 			</clanList>
@@ -2761,8 +3298,8 @@
 		<acquire exp="1199922336" sp="1079854" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="209844.221745" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" reuseDelay="1500" type="BOW" range="600" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="600" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="18" />
 				<run ground="174" />
@@ -2770,6 +3307,28 @@
 			<hitTime>800</hitTime>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3857" max="8996" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1061">
+					<item id="35344" min="1" max="1" chance="95.6938" /> <!-- Eternal Leather Helmet Ingredient -->
+					<item id="17440" min="1" max="1" chance="4.3062" /> <!-- Eternal Leather Boots - Light Armor -->
+				</group>
+				<group chance="0.0682">
+					<item id="36520" min="1" max="1" chance="77.0222" /> <!-- Exquisite Leather -->
+					<item id="36540" min="1" max="1" chance="19.2556" /> <!-- Exquisite Leather Braid -->
+					<item id="35472" min="1" max="1" chance="3.7222" /> <!-- Recipe:  Eternal Leather Boots (60%) -->
+				</group>
+				<group chance="0.02592">
+					<item id="48065" min="1" max="1" chance="100" /> <!-- Zodiac Cube Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.0229" /> <!-- Exquisite Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="22" />
 			<height normal="31.1" />
@@ -2779,17 +3338,6 @@
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 			<skill id="5463" level="1" /> <!-- Water Attack -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="3296" max="7687" chance="70" /> <!-- Adena -->
-				<item id="35328" min="1" max="1" chance="0.3" /> <!-- Helios Cutter Fragment -->
-				<item id="36559" min="1" max="1" chance="0.3" /> <!-- Accessory Gem (High-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="36559" min="1" max="1" chance="0.75" /> <!-- Accessory Gem (High-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="24380" level="1" type="Monster" name="Nasty Eye">
 		<race>ETC</race>
@@ -2797,7 +3345,7 @@
 		<acquire exp="1" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="107.886465" hpRegen="2" mp="85.155" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="44.44444" magical="32.52252" />
 			<speed>
 				<walk ground="90" />
@@ -2805,6 +3353,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="43" />
@@ -2812,11 +3367,6 @@
 		<skillList>
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="1" max="1" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24381" level="1" type="Monster" name="Nasty Buggle">
 		<race>FAIRY</race>
@@ -2824,7 +3374,7 @@
 		<acquire exp="1" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="107.886465" hpRegen="2" mp="85.155" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="44.44444" magical="32.52252" />
 			<speed>
 				<walk ground="60" />
@@ -2832,6 +3382,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="30" />
@@ -2839,11 +3396,6 @@
 		<skillList>
 			<skill id="4416" level="13" /> <!-- Fairies -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="1" max="1" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24382" level="10" type="Monster" name="Nasty Zombie">
 		<race>UNDEAD</race>
@@ -2851,7 +3403,7 @@
 		<acquire exp="20" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="230.283975" hpRegen="2" mp="141.114" mpRegen="0.9" />
-			<attack physical="19.33758" magical="13.20506" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="19.33758" magical="13.20506" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="61.82527" magical="45.24105" />
 			<speed>
 				<walk ground="15" />
@@ -2859,6 +3411,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2" max="5" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="27.5" />
@@ -2866,11 +3425,6 @@
 		<skillList>
 			<skill id="4416" level="1" /> <!-- Undead -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="2" max="5" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24383" level="10" type="Monster" name="Nasty Zombie Lord">
 		<race>UNDEAD</race>
@@ -2878,7 +3432,7 @@
 		<acquire exp="20" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="230.283975" hpRegen="2" mp="141.114" mpRegen="0.9" />
-			<attack physical="19.33758" magical="13.20506" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="19.33758" magical="13.20506" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="61.82527" magical="45.24105" />
 			<speed>
 				<walk ground="15" />
@@ -2886,6 +3440,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2" max="5" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="21" />
@@ -2893,11 +3454,6 @@
 		<skillList>
 			<skill id="4416" level="1" /> <!-- Undead -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="2" max="5" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24384" level="20" type="Monster" name="Carcass Bat">
 		<race>ANIMAL</race>
@@ -2905,7 +3461,7 @@
 		<acquire exp="46" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="341.95593" hpRegen="2.5" mp="193.829" mpRegen="1.2" />
-			<attack physical="44.32863" magical="30.2707" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="44.32863" magical="30.2707" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="86.87049" magical="63.56806" />
 			<speed>
 				<walk ground="60" />
@@ -2913,6 +3469,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6" max="13" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="33.5" />
@@ -2920,19 +3483,15 @@
 		<skillList>
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="6" max="13" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24385" level="20" type="Monster" name="Vampire">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
+		<equipment rhand="946" /> <!-- Skeleton Dagger -->
 		<acquire exp="46" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="341.95593" hpRegen="2.5" mp="193.829" mpRegen="1.2" />
-			<attack physical="44.32863" magical="30.2707" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="44.32863" magical="30.2707" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="86.87049" magical="63.56806" />
 			<speed>
 				<walk ground="64" />
@@ -2940,6 +3499,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6" max="13" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="6" />
 			<height normal="21.5" />
@@ -2947,11 +3513,6 @@
 		<skillList>
 			<skill id="4416" level="9" /> <!-- Demons -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="6" max="13" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24386" level="27" type="Monster" name="Skeleton Scout">
 		<race>UNDEAD</race>
@@ -2959,7 +3520,7 @@
 		<acquire exp="82" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="514.82664" hpRegen="3.5" mp="288.716" mpRegen="1.5" />
-			<attack physical="74.99121" magical="51.20928" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="74.99121" magical="51.20928" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="108.28767" magical="79.24022" />
 			<speed>
 				<walk ground="50" />
@@ -2967,6 +3528,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="8" max="18" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="22" />
@@ -2974,19 +3542,15 @@
 		<skillList>
 			<skill id="4416" level="1" /> <!-- Undead -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="8" max="18" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24387" level="27" type="Monster" name="Skeleton Archer">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
+		<equipment rhand="14" /> <!-- Bow -->
 		<acquire exp="82" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="514.82664" hpRegen="3.5" mp="288.716" mpRegen="1.5" />
-			<attack physical="74.99121" magical="51.20928" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" reuseDelay="1500" type="BOW" range="600" distance="80" width="120" />
+			<attack physical="74.99121" magical="51.20928" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="600" distance="80" width="120" />
 			<defence physical="108.28767" magical="79.24022" />
 			<speed>
 				<walk ground="40" />
@@ -2994,6 +3558,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="8" max="18" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -3001,19 +3572,15 @@
 		<skillList>
 			<skill id="4416" level="1" /> <!-- Undead -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="8" max="18" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24388" level="27" type="Monster" name="Skeleton Warrior">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
+		<equipment rhand="86" /> <!-- Tomahawk -->
 		<acquire exp="82" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="514.82664" hpRegen="3.5" mp="288.716" mpRegen="1.5" />
-			<attack physical="74.99121" magical="51.20928" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="74.99121" magical="51.20928" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="108.28767" magical="79.24022" />
 			<speed>
 				<walk ground="60" />
@@ -3021,6 +3588,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="8" max="18" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="25" />
@@ -3028,19 +3602,15 @@
 		<skillList>
 			<skill id="4416" level="1" /> <!-- Undead -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="8" max="18" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24389" level="33" type="Monster" name="Spartoi Soldier">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
+		<equipment rhand="73" /> <!-- Shamshir -->
 		<acquire exp="232" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="736.277805" hpRegen="4.5" mp="390.902" mpRegen="1.8" />
-			<attack physical="113.49065" magical="77.49941" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="113.49065" magical="77.49941" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="129.23095" magical="94.5656" />
 			<speed>
 				<walk ground="60" />
@@ -3048,6 +3618,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="13" max="30" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -3055,19 +3632,15 @@
 		<skillList>
 			<skill id="4416" level="1" /> <!-- Undead -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="13" max="30" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24390" level="33" type="Monster" name="Raging Spartoi">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
+		<equipment rhand="946" lhand="945" /> <!-- Skeleton Dagger / Skeleton Buckler -->
 		<acquire exp="232" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="736.277805" hpRegen="4.5" mp="390.902" mpRegen="1.8" />
-			<attack physical="113.49065" magical="77.49941" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="113.49065" magical="77.49941" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="129.23095" magical="94.5656" />
 			<speed>
 				<walk ground="60" />
@@ -3075,6 +3648,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="13" max="30" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -3082,11 +3662,6 @@
 		<skillList>
 			<skill id="4416" level="1" /> <!-- Undead -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="13" max="30" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24391" level="40" type="Monster" name="Sobbing Windra">
 		<parameters>
@@ -3098,7 +3673,7 @@
 		<acquire exp="712" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="965.930865" hpRegen="4.5" mp="482.545" mpRegen="1.8" />
-			<attack physical="176.36077" magical="120.43155" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="156.55035" magical="114.55675" />
 			<speed>
 				<walk ground="60" />
@@ -3106,19 +3681,21 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="30" max="71" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="35" />
 		</collision>
 		<skillList>
-			<skill id="1178" level="8" />
+			<skill id="1178" level="8" /> <!-- Twister -->
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="30" max="71" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24392" level="40" type="Monster" name="Whispering Windra">
 		<parameters>
@@ -3130,7 +3707,7 @@
 		<acquire exp="712" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="965.930865" hpRegen="4.5" mp="482.545" mpRegen="1.8" />
-			<attack physical="176.36077" magical="120.43155" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="156.55035" magical="114.55675" />
 			<speed>
 				<walk ground="60" />
@@ -3138,19 +3715,21 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="30" max="71" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="35" />
 		</collision>
 		<skillList>
-			<skill id="1178" level="8" />
+			<skill id="1178" level="8" /> <!-- Twister -->
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="30" max="71" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24393" level="40" type="Monster" name="Giggling Windra">
 		<parameters>
@@ -3162,7 +3741,7 @@
 		<acquire exp="712" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="965.930865" hpRegen="4.5" mp="482.545" mpRegen="1.8" />
-			<attack physical="176.36077" magical="120.43155" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="156.55035" magical="114.55675" />
 			<speed>
 				<walk ground="60" />
@@ -3170,19 +3749,21 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="30" max="71" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="35" />
 		</collision>
 		<skillList>
-			<skill id="1178" level="8" />
+			<skill id="1178" level="8" /> <!-- Twister -->
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="30" max="71" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24394" level="47" type="Monster" name="Fear Ratel">
 		<race>ANIMAL</race>
@@ -3190,7 +3771,7 @@
 		<acquire exp="1366" sp="2" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1420.82058" hpRegen="5.5" mp="754.23" mpRegen="2.1" />
-			<attack physical="261.69549" magical="178.7041" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="261.69549" magical="178.7041" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="186.63569" magical="136.5719" />
 			<speed>
 				<walk ground="39" />
@@ -3198,6 +3779,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="17" max="40" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="15" />
@@ -3205,11 +3793,6 @@
 		<skillList>
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="17" max="40" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24395" level="47" type="Monster" name="Fear Ratel Robust">
 		<race>ANIMAL</race>
@@ -3217,7 +3800,7 @@
 		<acquire exp="1366" sp="2" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1420.82058" hpRegen="5.5" mp="754.23" mpRegen="2.1" />
-			<attack physical="261.69549" magical="178.7041" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="261.69549" magical="178.7041" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="186.63569" magical="136.5719" />
 			<speed>
 				<walk ground="39" />
@@ -3225,6 +3808,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="17" max="40" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="15" />
@@ -3232,11 +3822,6 @@
 		<skillList>
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="17" max="40" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24396" level="54" type="Monster" name="Fear Growler">
 		<race>ELEMENTAL</race>
@@ -3244,7 +3829,7 @@
 		<acquire exp="3412" sp="4" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1776.025725" hpRegen="6.5" mp="957.791" mpRegen="2.4" />
-			<attack physical="370.68904" magical="253.13256" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="370.68904" magical="253.13256" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="218.89589" magical="160.17851" />
 			<speed>
 				<walk ground="39" />
@@ -3252,6 +3837,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="34" max="79" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="6" />
 			<height normal="17" />
@@ -3259,11 +3851,6 @@
 		<skillList>
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="34" max="79" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24397" level="54" type="Monster" name="Fear Growler Evolved">
 		<race>ELEMENTAL</race>
@@ -3271,7 +3858,7 @@
 		<acquire exp="3412" sp="4" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1776.025725" hpRegen="6.5" mp="957.791" mpRegen="2.4" />
-			<attack physical="370.68904" magical="253.13256" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="370.68904" magical="253.13256" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="218.89589" magical="160.17851" />
 			<speed>
 				<walk ground="39" />
@@ -3279,6 +3866,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="34" max="79" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="27" />
@@ -3286,11 +3880,6 @@
 		<skillList>
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="34" max="79" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24398" level="54" type="Monster" name="Fear Growler Robust">
 		<race>ELEMENTAL</race>
@@ -3298,7 +3887,7 @@
 		<acquire exp="3412" sp="4" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1776.025725" hpRegen="6.5" mp="957.791" mpRegen="2.4" />
-			<attack physical="370.68904" magical="253.13256" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="370.68904" magical="253.13256" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="218.89589" magical="160.17851" />
 			<speed>
 				<walk ground="39" />
@@ -3306,6 +3895,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="34" max="79" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="6" />
 			<height normal="17" />
@@ -3313,11 +3909,6 @@
 		<skillList>
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="34" max="79" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="24399" level="61" type="Monster" name="Fussy Leaf">
 		<race>FAIRY</race>
@@ -3325,7 +3916,7 @@
 		<acquire exp="8149" sp="8" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2088.959565" hpRegen="7.5" mp="1137.833" mpRegen="2.7" />
-			<attack physical="501.08068" magical="342.17315" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="501.08068" magical="342.17315" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="252.49346" magical="184.76376" />
 			<speed>
 				<walk ground="45" />
@@ -3333,6 +3924,13 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="44" max="102" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="20" />
@@ -3340,10 +3938,5 @@
 		<skillList>
 			<skill id="4416" level="13" /> <!-- Fairies -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="57" min="44" max="102" chance="70" /> <!-- Adena -->
-			</drop>
-		</dropLists>
 	</npc>
 </list>

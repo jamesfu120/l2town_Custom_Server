@@ -176,6 +176,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Bloody Swampland and the Altar of Evil. The request can be accepted by characters between Lv. 85-93. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -187,6 +188,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Gludio Territory. The request can be accepted by characters between Lv. 85-93. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -198,6 +200,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Turek Orc Campsite. The request can be accepted by characters between Lv. 87-97. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -209,6 +212,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Elven Forest and the Shadow of the Mother Tree. The request can be accepted by characters between Lv. 88-98. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -220,6 +224,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Fairy Settlement. The request can be accepted by characters between Lv. 88-98. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -231,6 +236,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Garden of Beasts. The request can be accepted by characters between Lv. 89-99. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -242,6 +248,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Gorgon Flower Garden and the Breka's Stronghold. The request can be accepted by characters between Lv. 92-102. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -253,6 +260,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Bloody Swampland. The request can be accepted by characters between Lv. 92-102. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -264,6 +272,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Field of Silence and the Field of Whispers. The request can be accepted by characters between Lv. 92-102. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -275,6 +284,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Immortal Plateau. The request can be accepted by characters between Lv. 93-103. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -286,6 +296,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Isle of Souls. The request can be accepted by characters between Lv. 93-103. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -297,6 +308,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Seal of Shilen and the Cemetery. The request can be accepted by characters between Lv. 93-103. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -308,6 +320,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Valley of Saints. The request can be accepted by characters between Lv. 93-103. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -319,6 +332,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the southern region of Isle of Prayer. The request can be accepted by characters between Lv. 96-106. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -330,6 +344,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the northern region of Isle of Prayer. The request can be accepted by characters between Lv. 96-106. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -341,6 +356,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Garden of Spirits. The request can be accepted by characters between Lv. 98-108. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
@@ -352,6 +368,7 @@
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Atelia Fortress. The request can be accepted by characters between Lv. 98-108. Double-click to receive the request -->
 		<set name="icon" val="icon.hunter_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />

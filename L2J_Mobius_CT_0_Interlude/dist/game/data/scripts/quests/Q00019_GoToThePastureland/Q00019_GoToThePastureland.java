@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Go to the Pastureland (19)
+ */
 public class Q00019_GoToThePastureland extends Quest
 {
 	// NPCs
@@ -53,17 +56,17 @@ public class Q00019_GoToThePastureland extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31302-01.htm"))
+		if (event.equals("31302-01.htm") && st.isCreated() && (player.getLevel() >= 63))
 		{
 			st.startQuest();
 			giveItems(player, YOUNG_WILD_BEAST_MEAT, 1);
 		}
-		else if (event.equals("019_finish"))
+		else if (event.equals("019_finish") && st.isStarted())
 		{
 			if (hasQuestItems(player, YOUNG_WILD_BEAST_MEAT))
 			{
 				htmltext = "31537-01.htm";
-				takeItems(player, YOUNG_WILD_BEAST_MEAT, 1);
+				takeItems(player, YOUNG_WILD_BEAST_MEAT, -1);
 				giveAdena(player, 30000, true);
 				st.exitQuest(false, true);
 			}

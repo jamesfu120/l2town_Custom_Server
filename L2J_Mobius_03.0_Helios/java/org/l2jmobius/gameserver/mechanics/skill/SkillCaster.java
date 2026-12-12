@@ -23,14 +23,17 @@ package org.l2jmobius.gameserver.mechanics.skill;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ScheduledFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
+import org.l2jmobius.gameserver.ai.CreatureAI;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.config.NpcConfig;
@@ -46,11 +49,13 @@ import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.instance.SiegeFlag;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
+import org.l2jmobius.gameserver.entity.item.enums.ShotType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemSkillHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.ActionType;
@@ -83,14 +88,20 @@ import org.l2jmobius.gameserver.network.serverpackets.MoveToPawn;
 import org.l2jmobius.gameserver.network.serverpackets.SetupGauge;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Handles the execution and lifecycle of skill casting for entities.<br>
+ * This class manages the timing, logic, and progression of skills from initiation to completion.<br>
+ * It ensures that skill mechanics are processed correctly within the game world.
  * @author Nik, Mobius
  */
 public class SkillCaster implements Runnable
 {
 	private static final Logger LOGGER = Logger.getLogger(SkillCaster.class.getName());
+	
+	private static final Set<AbnormalType> DISABLE_TYPES = EnumSet.of(AbnormalType.SLEEP, AbnormalType.ROOT_PHYSICALLY, AbnormalType.ROOT_MAGICALLY, AbnormalType.PARALYZE);
 	
 	private final Creature _caster;
 	private final WorldObject _target;
@@ -105,6 +116,19 @@ public class SkillCaster implements Runnable
 	private ScheduledFuture<?> _task;
 	private int _phase;
 	
+	/**
+	 * Initializes a new instance of the {@code SkillCaster} class.<br>
+	 * This constructor sets up all necessary data for executing a skill.<br>
+	 * It also calculates the required timing based on the provided parameters.
+	 * @param caster The {@code Creature} performing the action.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @param skill The {@code Skill} to be cast.
+	 * @param item The {@code Item} used for the skill, if any.
+	 * @param castingType The {@code SkillCastingType} of the action.
+	 * @param ctrlPressed Indicates if the {@code true} value for the control key is active.
+	 * @param shiftPressed Indicates if the {@code true} value for the shift key is active.
+	 * @param castTime The time in milliseconds required to complete the cast.
+	 */
 	private SkillCaster(Creature caster, WorldObject target, Skill skill, Item item, SkillCastingType castingType, boolean ctrlPressed, boolean shiftPressed, int castTime)
 	{
 		Objects.requireNonNull(caster);
@@ -122,15 +146,17 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * Checks if the caster can cast the specified skill on the given target with the selected parameters.
-	 * @param caster the creature trying to cast
-	 * @param target the selected target for cast
-	 * @param skill the skill being cast
-	 * @param item the reference item which requests the skill cast
-	 * @param castingType the type of casting
-	 * @param ctrlPressed force casting
-	 * @param shiftPressed do not move while casting
-	 * @return {@code SkillCaster} object containing casting data if casting has started or {@code null} if casting was not started.
+	 * Initiates the casting process for a specific skill.<br>
+	 * This method checks if the caster is allowed to use the skill based on game rules.<br>
+	 * It returns a {@code SkillCaster} object to manage the casting lifecycle.
+	 * @param caster The {@code Creature} performing the action.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param item The {@code Item} used for the skill, if any.
+	 * @param castingType The {@code SkillCastingType} of the action.
+	 * @param ctrlPressed Whether the {@code Ctrl} key is held down.
+	 * @param shiftPressed Whether the {@code Shift} key is held down.
+	 * @return A new {@code SkillCaster} instance or {@code null} if casting is blocked.
 	 */
 	public static SkillCaster castSkill(Creature caster, WorldObject target, Skill skill, Item item, SkillCastingType castingType, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -148,16 +174,18 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * Checks if the caster can cast the specified skill on the given target with the selected parameters.
-	 * @param caster the creature trying to cast
-	 * @param worldObject the selected target for cast
-	 * @param skill the skill being cast
-	 * @param item the reference item which requests the skill cast
-	 * @param castingType the type of casting
-	 * @param ctrlPressed force casting
-	 * @param shiftPressed do not move while casting
-	 * @param castTime custom cast time in milliseconds or -1 for default.
-	 * @return {@code SkillCaster} object containing casting data if casting has started or {@code null} if casting was not started.
+	 * Initiates the casting process for a specific skill.<br>
+	 * This method validates all requirements such as range and target conditions.<br>
+	 * If successful, it returns a {@code SkillCaster} object to manage the execution.
+	 * @param caster The {@code Creature} performing the action.
+	 * @param worldObject The {@code WorldObject} being targeted or interacted with.
+	 * @param skill The {@code Skill} to be cast.
+	 * @param item The {@code Item} used for the skill, if any.
+	 * @param castingType The {@code SkillCastingType} of the action.
+	 * @param ctrlPressed Whether the {@code true} value for the control key is active.
+	 * @param shiftPressed Whether the {@code true} value for the shift key is active.
+	 * @param castTime The time in milliseconds required to complete the cast.
+	 * @return A new {@code SkillCaster} instance or {@code null} if conditions are not met.
 	 */
 	public static SkillCaster castSkill(Creature caster, WorldObject worldObject, Skill skill, Item item, SkillCastingType castingType, boolean ctrlPressed, boolean shiftPressed, int castTime)
 	{
@@ -185,7 +213,15 @@ public class SkillCaster implements Runnable
 			return null;
 		}
 		
-		if ((skill.getCastRange() > 0) && !LocationUtil.checkIfInRange(skill.getCastRange(), caster, target, false))
+		// Siege headquarters cannot be healed or buffed.
+		if ((target instanceof SiegeFlag) && (skill.getEffectPoint() > 0))
+		{
+			caster.sendPacket(SystemMessageId.INVALID_TARGET);
+			return null;
+		}
+		
+		final int castRange = skill.getCastRange();
+		if ((castRange > 0) && !LocationUtil.checkIfInRange(castRange, caster, target, false))
 		{
 			return null;
 		}
@@ -244,6 +280,13 @@ public class SkillCaster implements Runnable
 		}
 	}
 	
+	/**
+	 * Initiates the casting process for a skill.<br>
+	 * Validates requirements such as mana, fame, and clan reputation.<br>
+	 * Handles resource consumption and updates the caster state.<br>
+	 * Sends necessary packets to notify clients of the start of the action.
+	 * @return {@code true} if the casting started successfully, {@code false} otherwise.
+	 */
 	public boolean startCasting()
 	{
 		final Creature caster = _caster;
@@ -388,16 +431,17 @@ public class SkillCaster implements Runnable
 			// Consume fame points.
 			if (_skill.getFamePointConsume() > 0)
 			{
-				if (player.getFame() < _skill.getFamePointConsume())
+				final int famePointConsume = _skill.getFamePointConsume();
+				if (player.getFame() < famePointConsume)
 				{
 					player.sendPacket(SystemMessageId.YOU_DON_T_HAVE_ENOUGH_FAME_TO_DO_THAT);
 					return false;
 				}
 				
-				player.setFame(player.getFame() - _skill.getFamePointConsume());
+				player.setFame(player.getFame() - famePointConsume);
 				
 				final SystemMessage msg = new SystemMessage(SystemMessageId.S1_FAME_HAS_BEEN_CONSUMED);
-				msg.addInt(_skill.getFamePointConsume());
+				msg.addInt(famePointConsume);
 				player.sendPacket(msg);
 			}
 			
@@ -405,16 +449,17 @@ public class SkillCaster implements Runnable
 			if (_skill.getClanRepConsume() > 0)
 			{
 				final Clan clan = player.getClan();
-				if ((clan == null) || (clan.getReputationScore() < _skill.getClanRepConsume()))
+				final int clanRepConsume = _skill.getClanRepConsume();
+				if ((clan == null) || (clan.getReputationScore() < clanRepConsume))
 				{
 					player.sendPacket(SystemMessageId.THE_CLAN_REPUTATION_IS_TOO_LOW);
 					return false;
 				}
 				
-				clan.takeReputationScore(_skill.getClanRepConsume());
+				clan.takeReputationScore(clanRepConsume);
 				
 				final SystemMessage msg = new SystemMessage(SystemMessageId.S1_CLAN_REPUTATION_HAS_BEEN_CONSUMED);
-				msg.addInt(_skill.getClanRepConsume());
+				msg.addInt(clanRepConsume);
 				player.sendPacket(msg);
 			}
 		}
@@ -434,6 +479,13 @@ public class SkillCaster implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Executes the launch phase of a skill.<br>
+	 * This method validates the distance between the caster and target.<br>
+	 * It identifies all affected targets and handles flying types.<br>
+	 * Finally, it broadcasts the skill animation to other players.
+	 * @return {@code true} if the skill was launched successfully, or {@code false} otherwise.
+	 */
 	public boolean launchSkill()
 	{
 		final Creature caster = _caster;
@@ -444,7 +496,8 @@ public class SkillCaster implements Runnable
 			return false;
 		}
 		
-		if ((_skill.getEffectRange() > 0) && !LocationUtil.checkIfInRange(_skill.getEffectRange(), caster, target, true))
+		final int effectRange = _skill.getEffectRange();
+		if ((effectRange > 0) && !LocationUtil.checkIfInRange(effectRange, caster, target, true))
 		{
 			if (caster.isPlayer())
 			{
@@ -472,6 +525,13 @@ public class SkillCaster implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Completes the skill casting process and applies its effects.<br>
+	 * This method checks for required resources like MP, HP, souls, or charges.<br>
+	 * It consumes these resources and notifies listeners of the finished cast.<br>
+	 * Finally, it triggers the skill logic and updates the caster's state.
+	 * @return {@code true} if the skill was successfully completed; {@code false} otherwise.
+	 */
 	public boolean finishSkill()
 	{
 		final Creature caster = _caster;
@@ -493,28 +553,30 @@ public class SkillCaster implements Runnable
 		final double mpConsume = _skill.getMpConsume() > 0 ? caster.getStat().getMpConsume(_skill) : 0;
 		if (mpConsume > 0)
 		{
-			if (mpConsume > caster.getCurrentMp())
+			final double currentMp = caster.getCurrentMp();
+			if (mpConsume > currentMp)
 			{
 				caster.sendPacket(SystemMessageId.NOT_ENOUGH_MP);
 				return false;
 			}
 			
 			caster.getStatus().reduceMp(mpConsume);
-			su.addUpdate(StatusUpdateType.CUR_MP, (int) caster.getCurrentMp());
+			su.addUpdate(StatusUpdateType.CUR_MP, (int) currentMp);
 		}
 		
 		// Consume the required HP or stop casting if not enough.
 		final double consumeHp = _skill.getHpConsume();
 		if (consumeHp > 0)
 		{
-			if (consumeHp >= caster.getCurrentHp())
+			final double currentHp = caster.getCurrentHp();
+			if (consumeHp >= currentHp)
 			{
 				caster.sendPacket(SystemMessageId.NOT_ENOUGH_HP);
 				return false;
 			}
 			
 			caster.getStatus().reduceHp(consumeHp, caster, true);
-			su.addUpdate(StatusUpdateType.CUR_HP, (int) caster.getCurrentHp());
+			su.addUpdate(StatusUpdateType.CUR_HP, (int) currentHp);
 		}
 		
 		// Send HP/MP consumption packet if any attribute is set.
@@ -526,20 +588,23 @@ public class SkillCaster implements Runnable
 		if (caster.isPlayer())
 		{
 			// Consume Souls if necessary.
-			if ((_skill.getMaxSoulConsumeCount() > 0) && !caster.asPlayer().decreaseSouls(_skill.getMaxSoulConsumeCount()))
+			final int maxSoulConsumeCount = _skill.getMaxSoulConsumeCount();
+			if ((maxSoulConsumeCount > 0) && !caster.asPlayer().decreaseSouls(maxSoulConsumeCount))
 			{
 				return false;
 			}
 			
 			// Consume charges if necessary.
-			if ((_skill.getChargeConsumeCount() > 0) && !caster.asPlayer().decreaseCharges(_skill.getChargeConsumeCount()))
+			final int chargeConsumeCount = _skill.getChargeConsumeCount();
+			if ((chargeConsumeCount > 0) && !caster.asPlayer().decreaseCharges(chargeConsumeCount))
 			{
 				return false;
 			}
 		}
 		
 		// Consume skill reduced item on success.
-		if ((_item != null) && (_item.getTemplate().getDefaultAction() == ActionType.SKILL_REDUCE_ON_SKILL_SUCCESS) && (_skill.getItemConsumeId() > 0) && (_skill.getItemConsumeCount() > 0) && !caster.destroyItem(ItemProcessType.NONE, _item.getObjectId(), _skill.getItemConsumeCount(), target, true))
+		final int itemConsumeCount = _skill.getItemConsumeCount();
+		if ((_item != null) && (_item.getTemplate().getDefaultAction() == ActionType.SKILL_REDUCE_ON_SKILL_SUCCESS) && (_skill.getItemConsumeId() > 0) && (itemConsumeCount > 0) && !caster.destroyItem(ItemProcessType.NONE, _item.getObjectId(), itemConsumeCount, target, true))
 		{
 			return false;
 		}
@@ -563,7 +628,8 @@ public class SkillCaster implements Runnable
 		callSkill(caster, target, _targets, _skill, _item);
 		
 		// Start attack stance.
-		if (!_skill.isWithoutAction() && _skill.hasNegativeEffect() && (_skill.getTargetType() != TargetType.DOOR_TREASURE))
+		final boolean isWithoutAction = _skill.isWithoutAction();
+		if (!isWithoutAction && _skill.hasNegativeEffect() && (_skill.getTargetType() != TargetType.DOOR_TREASURE))
 		{
 			caster.getAI().clientStartAutoAttack();
 		}
@@ -577,6 +643,16 @@ public class SkillCaster implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Executes the logic for a specific skill.<br>
+	 * This method handles effect calculations, target filtering, and PvP status updates.<br>
+	 * It also manages special interactions like raid boss protections and trigger skills.
+	 * @param caster The creature performing the skill.
+	 * @param target The primary object targeted by the skill.
+	 * @param targets A collection of additional objects affected by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used to cast the skill.
+	 */
 	public static void callSkill(Creature caster, WorldObject target, Collection<WorldObject> targets, Skill skill, Item item)
 	{
 		// Launch the magic skill in order to calculate its effects.
@@ -596,6 +672,10 @@ public class SkillCaster implements Runnable
 			
 			if ((targets == null) || targets.isEmpty())
 			{
+				if (skill.hasEffects(EffectScope.SELF))
+				{
+					skill.activateSkill(caster, item, Collections.emptyList());
+				}
 				return;
 			}
 			
@@ -668,6 +748,24 @@ public class SkillCaster implements Runnable
 				}
 			}
 			
+			// A sleep, hold or paralysis cannot land again on a flagged player already under it, such a cast does not flag the caster.
+			List<WorldObject> alreadyDisabled = null;
+			if (DISABLE_TYPES.contains(skill.getAbnormalType()))
+			{
+				for (WorldObject obj : skillTargets)
+				{
+					if (obj.isPlayer() && (obj.asPlayer().getPvpFlag() > 0) && obj.asPlayer().getEffectList().hasAbnormalType(skill.getAbnormalType()))
+					{
+						if (alreadyDisabled == null)
+						{
+							alreadyDisabled = new ArrayList<>();
+						}
+						
+						alreadyDisabled.add(obj);
+					}
+				}
+			}
+			
 			// Launch the magic skill and calculate its effects.
 			skill.activateSkill(caster, item, skillTargets);
 			
@@ -720,7 +818,10 @@ public class SkillCaster implements Runnable
 						if (obj.isPlayable())
 						{
 							// Update pvpflag.
-							player.updatePvPStatus(obj.asCreature());
+							if ((alreadyDisabled == null) || !alreadyDisabled.contains(obj))
+							{
+								player.updatePvPStatus(obj.asCreature());
+							}
 							
 							if (obj.isSummon())
 							{
@@ -751,7 +852,7 @@ public class SkillCaster implements Runnable
 					{
 						// Supporting monsters or players results in pvpflag.
 						if (((skill.getEffectPoint() > 0) && obj.isMonster()) //
-							|| (obj.isPlayable() && ((obj.asPlayer().getPvpFlag() > 0) //
+							|| (obj.isPlayable() && (((obj.asPlayer().getPvpFlag() > 0) && !(PvpConfig.SUPPORT_FLAGGED_ALLY_NO_FLAG && ((player.isInParty() && player.getParty().containsPlayer(obj.asPlayer())) || ((player.getClanId() > 0) && (player.getClanId() == obj.asPlayer().getClanId())) || player.isInSiege()))) //
 								|| (obj.asCreature().getReputation() < 0) //
 							)))
 						{
@@ -821,8 +922,11 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * Stops this casting and cleans all cast parameters.
-	 * @param aborted if {@code true}, server will send packets to the player, notifying him that the skill has been aborted.
+	 * Stops the current skill casting process.<br>
+	 * This method cancels any active tasks and removes the casting state from the caster.<br>
+	 * If {@code aborted} is {@code true}, it broadcasts a cancellation packet to the client.<br>
+	 * It also handles subsequent actions like launching queued skills or initiating attacks.
+	 * @param aborted Determines whether the cast was interrupted or completed successfully.
 	 */
 	public void stopCasting(boolean aborted)
 	{
@@ -872,34 +976,50 @@ public class SkillCaster implements Runnable
 		}
 		
 		// Attack target after skill use.
-		if ((_skill.getNextAction() != NextActionType.NONE) && (caster.getAI().getNextIntention() == null))
+		final CreatureAI casterAI = caster.getAI();
+		final NextActionType nextAction = _skill.getNextAction();
+		if ((nextAction != NextActionType.NONE) && (casterAI.getNextIntention() == null))
 		{
-			if ((_skill.getNextAction() == NextActionType.ATTACK) && (target != null) && (target != caster) && target.isAutoAttackable(caster) && !_shiftPressed)
+			if ((nextAction == NextActionType.ATTACK) && (target != null) && (target != caster) && target.isAutoAttackable(caster) && !_shiftPressed)
 			{
 				if (!caster.isPlayer() || !caster.asPlayer().isAutoPlaying())
 				{
-					caster.getAI().setIntentionAttack(target);
+					casterAI.setIntentionAttack(target);
 				}
 				else // Auto play handles the attacking.
 				{
-					caster.getAI().notifyActionFinishCasting();
+					casterAI.notifyActionFinishCasting();
 				}
 			}
-			else if ((_skill.getNextAction() == NextActionType.CAST) && (target != null) && (target != caster) && target.isAutoAttackable(caster))
+			else if ((nextAction == NextActionType.CAST) && (target != null) && (target != caster) && target.isAutoAttackable(caster))
 			{
-				caster.getAI().setIntentionCast(_skill, target, _item, false, false);
+				casterAI.setIntentionCast(_skill, target, _item, false, false);
 			}
 			else
 			{
-				caster.getAI().notifyActionFinishCasting();
+				casterAI.notifyActionFinishCasting();
 			}
 		}
 		else
 		{
-			caster.getAI().notifyActionFinishCasting();
+			casterAI.notifyActionFinishCasting();
+		}
+		
+		// The rotation continues only once the next action above is settled, so it never races the caster AI.
+		if (caster.isPlayer())
+		{
+			AutoUseTaskManager.getInstance().onAutoSkillCastFinished(caster.asPlayer(), aborted);
 		}
 	}
 	
+	/**
+	 * Calculates the timing values for a skill cast.<br>
+	 * This method determines the hit time, cancel time, and cooldown based on creature stats.<br>
+	 * It handles different logic for channeling skills versus standard skills.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param castTime The base cast time of the skill.
+	 */
 	private void calcSkillTiming(Creature creature, Skill skill, int castTime)
 	{
 		final double timeFactor = Formulas.calcSkillTimeFactor(creature, skill);
@@ -926,11 +1046,28 @@ public class SkillCaster implements Runnable
 		_coolTime = (int) (skill.getCoolTime() / timeFactor); // cooltimeMillis / timeFactor
 	}
 	
+	/**
+	 * Starts the casting process for a specific {@code Skill}.<br>
+	 * This method initiates the skill execution from one {@code Creature} to another.
+	 * @param creature The {@code Creature} who is performing the action.
+	 * @param target The {@code Creature} who is receiving the action.
+	 * @param skill The {@code Skill} being cast.
+	 */
 	public static void triggerCast(Creature creature, Creature target, Skill skill)
 	{
 		triggerCast(creature, target, skill, null, true);
 	}
 	
+	/**
+	 * Triggers a cast action for a specific creature.<br>
+	 * This method adds the casting information to either the {@code target} or the {@code creature}.<br>
+	 * It checks if the {@code target} is {@code null} to decide which entity receives the trigger.
+	 * @param creature The creature performing the cast action.
+	 * @param target The object being targeted by the skill.
+	 * @param skill The {@code Skill} being used for the cast.
+	 * @param item The {@code Item} associated with the skill.
+	 * @param ignoreTargetType A boolean flag indicating whether to ignore the target type.
+	 */
 	public static void triggerCast(Creature creature, WorldObject target, Skill skill, Item item, boolean ignoreTargetType)
 	{
 		if (creature == null)
@@ -949,8 +1086,10 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * CAUTION! Do not use this method to trigger cast skills!
-	 * @param info the TriggerCastInfo
+	 * Triggers the execution of a skill based on the provided information.<br>
+	 * This method validates conditions and handles target selection before activating the skill.<br>
+	 * It also manages reuse delays, broadcasts packets, and notifies event listeners.
+	 * @param info The {@code TriggerCastInfo} object containing all necessary data for the cast.
 	 */
 	public static void triggerCast(TriggerCastInfo info)
 	{
@@ -974,9 +1113,10 @@ public class SkillCaster implements Runnable
 					return;
 				}
 				
-				if (skill.getReuseDelay() > 0)
+				final int reuseDelay = skill.getReuseDelay();
+				if (reuseDelay > 0)
 				{
-					creature.disableSkill(skill, skill.getReuseDelay());
+					creature.disableSkill(skill, reuseDelay);
 				}
 				
 				WorldObject currentTarget = target;
@@ -999,8 +1139,26 @@ public class SkillCaster implements Runnable
 				final List<WorldObject> targets = skill.getTargetsAffected(creature, currentTarget);
 				if (!skill.isNotBroadcastable() && !creature.isChanneling())
 				{
-					creature.broadcastSkillPacket(new MagicSkillUse(creature, currentTarget, skill.getDisplayId(), skill.getLevel(), 0, 0), targets);
+					if ((targets.size() > 1) && skill.hasNegativeEffect())
+					{
+						// The client draws an instant skill's hit only on the MagicSkillUse target and ignores the MagicSkillLaunched list, so a hostile area trigger needs one packet per affected target.
+						for (WorldObject affected : targets)
+						{
+							creature.broadcastSkillPacket(new MagicSkillUse(creature, affected, skill.getDisplayId(), skill.getLevel(), 0, 0), targets);
+						}
+					}
+					else
+					{
+						creature.broadcastSkillPacket(new MagicSkillUse(creature, currentTarget, skill.getDisplayId(), skill.getLevel(), 0, 0), targets);
+					}
 				}
+				
+				// Triggered casts keep the caster's shots charged.
+				// Otherwise only the first trigger gets the shot bonus and the next real cast starts without a shot.
+				final boolean blessedSpiritshot = creature.isChargedShot(ShotType.BLESSED_SPIRITSHOTS);
+				final boolean spiritshot = creature.isChargedShot(ShotType.SPIRITSHOTS);
+				final boolean blessedSoulshot = creature.isChargedShot(ShotType.BLESSED_SOULSHOTS);
+				final boolean soulshot = creature.isChargedShot(ShotType.SOULSHOTS);
 				
 				// Launch the magic skill and calculate its effects.
 				skill.activateSkill(creature, item, targets);
@@ -1017,6 +1175,26 @@ public class SkillCaster implements Runnable
 							player.updatePvPStatus(obj.asCreature());
 						}
 					}
+				}
+				
+				if (blessedSpiritshot)
+				{
+					creature.chargeShot(ShotType.BLESSED_SPIRITSHOTS);
+				}
+				
+				if (spiritshot)
+				{
+					creature.chargeShot(ShotType.SPIRITSHOTS);
+				}
+				
+				if (blessedSoulshot)
+				{
+					creature.chargeShot(ShotType.BLESSED_SOULSHOTS);
+				}
+				
+				if (soulshot)
+				{
+					creature.chargeShot(ShotType.SOULSHOTS);
 				}
 				
 				// Notify skill is casted.
@@ -1042,7 +1220,8 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * @return the skill that is casting.
+	 * Retrieves the {@code Skill} associated with this caster.
+	 * @return the current {@code Skill} object.
 	 */
 	public Skill getSkill()
 	{
@@ -1050,7 +1229,8 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * @return the creature casting the skill.
+	 * Retrieves the {@code Creature} that is currently casting the skill.
+	 * @return the {@code Creature} performing the cast
 	 */
 	public Creature getCaster()
 	{
@@ -1058,7 +1238,8 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * @return the target this skill is being cast on.
+	 * Retrieves the current target of the skill.
+	 * @return the {@code WorldObject} being targeted by this skill.
 	 */
 	public WorldObject getTarget()
 	{
@@ -1066,7 +1247,8 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * @return the item that has been used in this casting.
+	 * Retrieves the {@code Item} associated with this skill cast.
+	 * @return the {@code Item} object.
 	 */
 	public Item getItem()
 	{
@@ -1074,7 +1256,9 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * @return {@code true} if casting can be aborted through regular means such as cast break while being attacked or while cancelling target, {@code false} otherwise.
+	 * Checks if the current skill casting can be cancelled.<br>
+	 * If a target has already been assigned, the skill is considered launched and cannot be aborted.
+	 * @return {@code true} if the cast can still be aborted, {@code false} otherwise.
 	 */
 	public boolean canAbortCast()
 	{
@@ -1082,28 +1266,47 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * @return the type of this caster, which also defines the casting display bar on the player.
+	 * Retrieves the current casting type of the skill.
+	 * @return the {@code SkillCastingType} associated with this cast.
 	 */
 	public SkillCastingType getCastingType()
 	{
 		return _castingType;
 	}
 	
+	/**
+	 * Checks if the current casting type is normal.
+	 * @return {@code true} if the type is {@code SkillCastingType.NORMAL}, otherwise {@code false}.
+	 */
 	public boolean isNormalFirstType()
 	{
 		return _castingType == SkillCastingType.NORMAL;
 	}
 	
+	/**
+	 * Checks if the current casting type is set to {@code NORMAL_SECOND}.
+	 * @return {@code true} if the type matches, otherwise {@code false}.
+	 */
 	public boolean isNormalSecondType()
 	{
 		return _castingType == SkillCastingType.NORMAL_SECOND;
 	}
 	
+	/**
+	 * Checks if the current casting type is a normal variation.<br>
+	 * This returns {@code true} for both {@code NORMAL} and {@code NORMAL_SECOND} types.
+	 * @return {@code true} if the skill is cast normally, {@code false} otherwise.
+	 */
 	public boolean isAnyNormalType()
 	{
 		return (_castingType == SkillCastingType.NORMAL) || (_castingType == SkillCastingType.NORMAL_SECOND);
 	}
 	
+	/**
+	 * Returns a string representation of the {@code SkillCaster} object.<br>
+	 * This includes details about the caster, skill, target, and casting type.
+	 * @return A string containing the object's data.
+	 */
 	@Override
 	public String toString()
 	{
@@ -1111,10 +1314,11 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * Checks general conditions for casting a skill through the regular casting type.
-	 * @param caster the caster checked if can cast the given skill.
-	 * @param skill the skill to be check if it can be casted by the given caster or not.
-	 * @return {@code true} if the caster can proceed with casting the given skill, {@code false} otherwise.
+	 * Checks if the {@code caster} meets all requirements to use a specific {@code skill}.<br>
+	 * This method validates conditions like cooldowns and other restrictions.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being checked for usage.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	public static boolean checkUseConditions(Creature caster, Skill skill)
 	{
@@ -1122,11 +1326,13 @@ public class SkillCaster implements Runnable
 	}
 	
 	/**
-	 * Checks general conditions for casting a skill.
-	 * @param caster the caster checked if can cast the given skill.
-	 * @param skill the skill to be check if it can be casted by the given caster or not.
-	 * @param castingType used to check if caster is currently casting this type of cast.
-	 * @return {@code true} if the caster can proceed with casting the given skill, {@code false} otherwise.
+	 * Validates if a {@code Creature} can use a specific {@code Skill}.<br>
+	 * This method checks various requirements including MP, HP, and item consumption.<br>
+	 * It also verifies status effects like mutes, weapon restrictions, and zone limitations.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being attempted.
+	 * @param castingType The {@code SkillCastingType} of the action.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
 	 */
 	public static boolean checkUseConditions(Creature caster, Skill skill, SkillCastingType castingType)
 	{
@@ -1227,17 +1433,19 @@ public class SkillCaster implements Runnable
 		}
 		
 		// Check if a spell consumes an item.
-		if ((skill.getItemConsumeId() > 0) && (skill.getItemConsumeCount() > 0) && (caster.getInventory() != null))
+		final int itemConsumeId = skill.getItemConsumeId();
+		final int itemConsumeCount = skill.getItemConsumeCount();
+		if ((itemConsumeId > 0) && (itemConsumeCount > 0) && (caster.getInventory() != null))
 		{
 			// Get the Item consumed by the spell.
-			final Item requiredItem = caster.getInventory().getItemByItemId(skill.getItemConsumeId());
-			if ((requiredItem == null) || (requiredItem.getCount() < skill.getItemConsumeCount()))
+			final Item requiredItem = caster.getInventory().getItemByItemId(itemConsumeId);
+			if ((requiredItem == null) || (requiredItem.getCount() < itemConsumeCount))
 			{
 				if (skill.hasEffectType(EffectType.SUMMON))
 				{
 					final SystemMessage sm = new SystemMessage(SystemMessageId.SUMMONING_A_SERVITOR_COSTS_S2_S1);
-					sm.addItemName(skill.getItemConsumeId());
-					sm.addInt(skill.getItemConsumeCount());
+					sm.addItemName(itemConsumeId);
+					sm.addInt(itemConsumeCount);
 					caster.sendPacket(sm);
 				}
 				else
@@ -1252,7 +1460,7 @@ public class SkillCaster implements Runnable
 		if (caster.isPlayer())
 		{
 			final Player player = caster.asPlayer();
-			if (player.inObserverMode())
+			if (player.getObserverMode().isActive())
 			{
 				return false;
 			}
@@ -1328,6 +1536,13 @@ public class SkillCaster implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Handles the movement logic for skills that cause a creature to fly or teleport.<br>
+	 * It calculates the destination coordinates based on specific skill types like DA1 through DA5.<br>
+	 * The method updates the {@code Creature} position and broadcasts the flight packet to clients.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param target The {@code WorldObject} that serves as the reference for the movement calculation.
+	 */
 	private void handleSkillFly(Creature creature, WorldObject target)
 	{
 		int x = 0;
@@ -1402,7 +1617,6 @@ public class SkillCaster implements Runnable
 		}
 		
 		final Location destination = creature.isFlying() ? new Location(x, y, z) : GeoEngine.getInstance().getValidLocation(creature.getX(), creature.getY(), creature.getZ(), x, y, z, creature.getInstanceWorld());
-		
 		creature.getAI().setIntentionIdle();
 		creature.broadcastPacket(new FlyToLocation(creature, destination, flyType, 0, 0, 333));
 		creature.setXYZ(destination);

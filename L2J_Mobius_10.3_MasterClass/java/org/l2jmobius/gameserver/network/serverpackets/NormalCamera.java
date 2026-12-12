@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to synchronize the camera view for a client.<br>
+ * It ensures that the player's perspective is updated correctly on the server side.
+ */
 public class NormalCamera extends ServerPacket
 {
 	public static final NormalCamera STATIC_PACKET = new NormalCamera();
 	
+	/**
+	 * Private constructor for the {@code NormalCamera} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code NormalCamera.STATIC_PACKET} to access the shared instance.
+	 */
 	private NormalCamera()
 	{
 	}

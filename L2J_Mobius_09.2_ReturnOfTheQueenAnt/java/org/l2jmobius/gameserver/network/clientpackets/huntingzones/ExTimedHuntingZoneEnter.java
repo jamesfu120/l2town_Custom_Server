@@ -28,13 +28,15 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.ScriptManager;
-import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZoneEnter;
 
 /**
+ * Handles the client-side packet for entering a timed hunting zone.<br>
+ * This packet is sent to the player when they successfully enter a {@code TimedHuntingZone}.<br>
+ * It ensures the client UI and state are updated correctly upon entry.
  * @author Mobius
  */
 public class ExTimedHuntingZoneEnter extends ClientPacket
@@ -87,12 +89,6 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 			return;
 		}
 		
-		if (player.isInOlympiadMode() || OlympiadManager.getInstance().isRegistered(player))
-		{
-			player.sendPacket(SystemMessageId.CANNOT_USE_TIME_LIMITED_HUNTING_ZONES_WHILE_WAITING_FOR_THE_OLYMPIAD);
-			return;
-		}
-		
 		if (player.isRegisteredOnEvent() || (player.getBlockCheckerArena() > -1))
 		{
 			player.sendMessage("Cannot use time-limited hunting zones while registered on an event.");
@@ -117,7 +113,8 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 			return;
 		}
 		
-		if ((player.getLevel() < holder.getMinLevel()) || (player.getLevel() > holder.getMaxLevel()))
+		final int playerLevel = player.getLevel();
+		if ((playerLevel < holder.getMinLevel()) || (playerLevel > holder.getMaxLevel()))
 		{
 			player.sendMessage("Your level does not correspond the zone equivalent.");
 			return;
@@ -141,11 +138,13 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 		
 		if (endTime > currentTime)
 		{
-			if (holder.getEntryItemId() == Inventory.ADENA_ID)
+			final int entryItemId = holder.getEntryItemId();
+			if (entryItemId == Inventory.ADENA_ID)
 			{
-				if (player.getAdena() >= holder.getEntryFee())
+				final int entryFee = holder.getEntryFee();
+				if (player.getAdena() >= entryFee)
 				{
-					player.reduceAdena(ItemProcessType.FEE, holder.getEntryFee(), player, true);
+					player.reduceAdena(ItemProcessType.FEE, entryFee, player, true);
 				}
 				else
 				{
@@ -153,7 +152,7 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 					return;
 				}
 			}
-			else if (!player.destroyItemByItemId(ItemProcessType.FEE, holder.getEntryItemId(), holder.getEntryFee(), player, true))
+			else if (!player.destroyItemByItemId(ItemProcessType.FEE, entryItemId, holder.getEntryFee(), player, true))
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_REQUIRED_ITEMS);
 				return;

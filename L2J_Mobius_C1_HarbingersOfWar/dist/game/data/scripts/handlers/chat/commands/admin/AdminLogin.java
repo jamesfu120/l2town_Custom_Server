@@ -32,8 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
- * This class handles the admin commands that acts on the login
- * @version $Revision: 1.2.2.1.2.4 $ $Date: 2007/07/31 10:05:56 $
+ * This class handles admin commands that act on the login server.<br>
+ * It allows administrators to manage and interact with login-related processes.
  */
 public class AdminLogin implements IAdminCommandHandler
 {
@@ -45,6 +45,13 @@ public class AdminLogin implements IAdminCommandHandler
 		"admin_server_login"
 	};
 	
+	/**
+	 * Processes admin commands for the login server.<br>
+	 * Executes actions like changing player limits or server types.
+	 * @param command The command string to be executed.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -92,7 +99,10 @@ public class AdminLogin implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param activeChar
+	 * Displays the main login page to a specific player.<br>
+	 * This method sends an {@code NpcHtmlMessage} containing server information.<br>
+	 * It replaces several placeholders with data from {@code LoginServerThread} and {@code ServerConfig}.
+	 * @param activeChar The {@code Player} who will receive the login page.
 	 */
 	private void showMainPage(Player activeChar)
 	{
@@ -106,6 +116,13 @@ public class AdminLogin implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Converts a server type bitmask into a human-readable string.<br>
+	 * It identifies all active labels based on the provided integer.<br>
+	 * Multiple types are joined with a plus sign.
+	 * @param serverType The bitmask representing the server's properties.
+	 * @return A concatenated string of all applicable server type names.
+	 */
 	private String getServerTypeName(int serverType)
 	{
 		String nameType = "";
@@ -163,18 +180,33 @@ public class AdminLogin implements IAdminCommandHandler
 		return nameType;
 	}
 	
+	/**
+	 * This method enables access for all players to the server.<br>
+	 * It sets the {@code ServerStatus} to {@code STATUS_AUTO}.<br>
+	 * It also sets {@code GeneralConfig.SERVER_GMONLY} to {@code false}.
+	 */
 	private void allowToAll()
 	{
 		LoginServerThread.getInstance().setServerStatus(ServerStatus.STATUS_AUTO);
 		GeneralConfig.SERVER_GMONLY = false;
 	}
 	
+	/**
+	 * Sets the server status to {@code STATUS_GM_ONLY}.<br>
+	 * Updates the {@code GeneralConfig.SERVER_GMONLY} value to {@code true}.<br>
+	 * This restricts access to game masters only.
+	 */
 	private void gmOnly()
 	{
 		LoginServerThread.getInstance().setServerStatus(ServerStatus.STATUS_GM_ONLY);
 		GeneralConfig.SERVER_GMONLY = true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

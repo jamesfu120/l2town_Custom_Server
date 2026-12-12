@@ -95,6 +95,11 @@ public class Q10707_FlamesOfSorrow extends Quest
 			}
 			case "33863-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

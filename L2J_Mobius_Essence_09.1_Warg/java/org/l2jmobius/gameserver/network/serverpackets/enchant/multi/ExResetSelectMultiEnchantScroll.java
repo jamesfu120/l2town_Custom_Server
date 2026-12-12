@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player selects an {@code ExResetSelectMultiEnchantScroll}.<br>
+ * It handles the visual and logical response for multi-enchant scroll interactions.
  * @author Index
  */
 public class ExResetSelectMultiEnchantScroll extends ServerPacket
@@ -36,6 +38,13 @@ public class ExResetSelectMultiEnchantScroll extends ServerPacket
 	private final int _scrollObjectId;
 	private final int _resultType;
 	
+	/**
+	 * Sends a packet to reset the multi-enchant scroll selection.<br>
+	 * This is used when a player chooses a specific outcome for an enchantment.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param scrollObjectId The unique identifier of the {@code scrollObjectId}.
+	 * @param resultType The type of the resulting enchantment.
+	 */
 	public ExResetSelectMultiEnchantScroll(Player player, int scrollObjectId, int resultType)
 	{
 		_player = player;

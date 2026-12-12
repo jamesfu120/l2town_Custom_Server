@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to unlock a boss in the Aden Lab.<br>
+ * It handles the visual and functional transition for the {@code ExAdenLabBossUnlock} event.
  * @author SaltyMike
  */
 public class ExAdenLabBossUnlock extends ServerPacket
@@ -33,6 +35,12 @@ public class ExAdenLabBossUnlock extends ServerPacket
 	private final int _bossId;
 	private final boolean _success;
 	
+	/**
+	 * This packet informs the client about a boss unlock attempt.<br>
+	 * It sends the specific ID of the boss and whether the action was successful.
+	 * @param bossId The unique identifier for the boss.
+	 * @param success The result of the unlock attempt, either {@code true} or {@code false}.
+	 */
 	public ExAdenLabBossUnlock(int bossId, boolean success)
 	{
 		_bossId = bossId;

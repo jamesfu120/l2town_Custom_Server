@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.data.holders.PetExtractionHolder;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 
 /**
+ * This class handles the parsing of pet extraction data from XML files.<br>
+ * It maps configuration values to {@code PetExtractionHolder} objects for use in the game server.
  * @author Geremy
  */
 public class PetExtractData implements IXmlReader
@@ -43,11 +45,20 @@ public class PetExtractData implements IXmlReader
 	// <Pet_Id, <Pet_Level, Cost>>
 	private final Map<Integer, Map<Integer, PetExtractionHolder>> _extractionData = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code PetExtractData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected PetExtractData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the pet extraction data from the configuration file.<br>
+	 * This method clears existing data before parsing the XML file.<br>
+	 * It logs a message confirming how many entries were loaded.
+	 */
 	@Override
 	public void load()
 	{
@@ -56,6 +67,13 @@ public class PetExtractData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _extractionData.size() + " pet extraction data.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate extraction data.<br>
+	 * This method reads XML nodes and stores them in a map.<br>
+	 * It identifies pet IDs, levels, and associated costs.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -90,6 +108,13 @@ public class PetExtractData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the extraction data for a specific pet.<br>
+	 * This method looks up the cost based on the provided ID and level.
+	 * @param petId The unique identifier of the pet.
+	 * @param petLevel The current level of the pet.
+	 * @return The {@code PetExtractionHolder} for the pet, or {@code null} if not found.
+	 */
 	public PetExtractionHolder getExtraction(int petId, int petLevel)
 	{
 		final Map<Integer, PetExtractionHolder> map = _extractionData.get(petId);
@@ -102,6 +127,12 @@ public class PetExtractData implements IXmlReader
 		return map.get(petLevel);
 	}
 	
+	/**
+	 * Provides the global instance of {@code PetExtractData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access shared pet extraction data throughout the application.
+	 * @return The single instance of {@code PetExtractData}.
+	 */
 	public static PetExtractData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

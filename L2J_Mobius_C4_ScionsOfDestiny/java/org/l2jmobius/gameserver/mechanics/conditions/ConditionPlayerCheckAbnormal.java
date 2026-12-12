@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Condition implementation to verify player's abnormal type and level.
+ * This condition verifies the {@code AbnormalType} and level of a player.<br>
+ * It is used to check if a creature meets specific abnormal status requirements.
  * @author Zoey76
  */
 public class ConditionPlayerCheckAbnormal extends Condition
@@ -32,8 +33,10 @@ public class ConditionPlayerCheckAbnormal extends Condition
 	private final int _level;
 	
 	/**
-	 * Instantiates a new condition player check abnormal.
-	 * @param type the abnormal type
+	 * Creates a new condition to check for an abnormal status.<br>
+	 * This constructor sets the required {@code AbnormalType}.<br>
+	 * The level is initialized to {@code -1} by default.
+	 * @param type the specific {@code AbnormalType} to check for
 	 */
 	public ConditionPlayerCheckAbnormal(AbnormalType type)
 	{
@@ -42,9 +45,10 @@ public class ConditionPlayerCheckAbnormal extends Condition
 	}
 	
 	/**
-	 * Instantiates a new condition player check abnormal.
-	 * @param type the abnormal type
-	 * @param level the abnormal level
+	 * Creates a new condition to check for specific abnormal types.<br>
+	 * This method sets the required {@code AbnormalType} and its minimum {@code level}.
+	 * @param type The {@code AbnormalType} to verify.
+	 * @param level The minimum {@code level} required for the abnormal effect.
 	 */
 	public ConditionPlayerCheckAbnormal(AbnormalType type, int level)
 	{
@@ -52,10 +56,19 @@ public class ConditionPlayerCheckAbnormal extends Condition
 		_level = level;
 	}
 	
+	/**
+	 * Checks if the {@code effector} has a specific abnormal type.<br>
+	 * It also verifies if the level of that effect meets the required minimum.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
-		final BuffInfo info = effector.getEffectList().getBuffInfoByAbnormalType(_type);
+		final BuffInfo info = effector.getEffectList().getFirstBuffInfoByAbnormalType(_type);
 		return (info != null) && ((_level == -1) || (_level >= info.getSkill().getAbnormalLevel()));
 	}
 }

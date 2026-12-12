@@ -69,6 +69,11 @@ public class Q10416_InSearchOfTheEyeOfArgos extends Quest
 			}
 			case "33851-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

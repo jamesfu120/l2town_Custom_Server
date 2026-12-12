@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Possessor Of A PreciousSoul part 3 (246)
+ */
 public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 {
 	// NPCs
@@ -77,13 +80,13 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 		}
 		
 		// Caradine
-		if (event.equalsIgnoreCase("31740-04.htm"))
+		if (event.equalsIgnoreCase("31740-04.htm") && st.isCreated() && player.isSubClassActive() && (player.getLevel() >= 65) && hasQuestItems(player, CARADINE_LETTER_2))
 		{
 			st.startQuest();
 			takeItems(player, CARADINE_LETTER_2, 1);
 		}
 		// Ossian
-		else if (event.equalsIgnoreCase("31741-02.htm"))
+		else if (event.equalsIgnoreCase("31741-02.htm") && st.isCond(1))
 		{
 			st.setCond(2);
 		}
@@ -105,7 +108,7 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 			if (hasQuestItems(player, RAIN_SONG))
 			{
 				st.setCond(6);
-				takeItems(player, RAIN_SONG, 1);
+				takeItems(player, RAIN_SONG, -1);
 				giveItems(player, RELIC_BOX, 1);
 			}
 			else
@@ -118,7 +121,7 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 		{
 			if (hasQuestItems(player, RELIC_BOX))
 			{
-				takeItems(player, RELIC_BOX, 1);
+				takeItems(player, RELIC_BOX, -1);
 				giveItems(player, CARADINE_LETTER_3, 1);
 				addExpAndSp(player, 719843, 0);
 				st.exitQuest(false);

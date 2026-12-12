@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide a list of products available in the {@code PrimeShop}.<br>
+ * It contains information about various {@code PrimeShopItem} objects grouped by their respective categories.
  * @author UnAfraid
  */
 public class ExBRProductList extends ServerPacket
@@ -36,6 +38,13 @@ public class ExBRProductList extends ServerPacket
 	private final int _type;
 	private final Collection<PrimeShopGroup> _primeList;
 	
+	/**
+	 * Creates a new {@code ExBRProductList} packet.<br>
+	 * This packet sends a list of shop products to a specific player.
+	 * @param player The {@code Player} who will receive the packet.
+	 * @param type The category or identifier for the product list.
+	 * @param items A {@code Collection} of {@code PrimeShopGroup} objects to include in the list.
+	 */
 	public ExBRProductList(Player player, int type, Collection<PrimeShopGroup> items)
 	{
 		_player = player;
@@ -68,16 +77,18 @@ public class ExBRProductList extends ServerPacket
 			buffer.writeByte(brItem.getStopMinute());
 			
 			// Daily account limit.
-			if ((brItem.getAccountDailyLimit() > 0) && (_player.getAccountVariables().getInt(AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + brItem.getBrId(), 0) >= brItem.getAccountDailyLimit()))
+			final int dailyLimit = brItem.getAccountDailyLimit();
+			if ((dailyLimit > 0) && (_player.getAccountVariables().getInt(AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + brItem.getBrId(), 0) >= dailyLimit))
 			{
-				buffer.writeInt(brItem.getAccountDailyLimit());
-				buffer.writeInt(brItem.getAccountDailyLimit());
+				buffer.writeInt(dailyLimit);
+				buffer.writeInt(dailyLimit);
 			}
 			// General account limit.
 			else if ((brItem.getAccountBuyLimit() > 0) && (_player.getAccountVariables().getInt(AccountVariables.PRIME_SHOP_PRODUCT_COUNT + brItem.getBrId(), 0) >= brItem.getAccountBuyLimit()))
 			{
-				buffer.writeInt(brItem.getAccountBuyLimit());
-				buffer.writeInt(brItem.getAccountBuyLimit());
+				final int buyLimit = brItem.getAccountBuyLimit();
+				buffer.writeInt(buyLimit);
+				buffer.writeInt(buyLimit);
 			}
 			else
 			{
@@ -92,10 +103,10 @@ public class ExBRProductList extends ServerPacket
 			buffer.writeInt(brItem.getMaxBirthday());
 			
 			// Daily account limit.
-			if (brItem.getAccountDailyLimit() > 0)
+			if (dailyLimit > 0)
 			{
 				buffer.writeInt(1); // Days
-				buffer.writeInt(brItem.getAccountDailyLimit()); // Amount
+				buffer.writeInt(dailyLimit); // Amount
 			}
 			// General account limit.
 			else if (brItem.getAccountBuyLimit() > 0)

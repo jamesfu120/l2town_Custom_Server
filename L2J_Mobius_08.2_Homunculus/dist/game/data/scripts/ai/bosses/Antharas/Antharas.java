@@ -46,7 +46,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SpecialCamera;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
- * Antharas
+ * This class manages the AI behavior for the boss {@code Antharas}.<br>
+ * It handles state transitions, cinematic sequences, and minion management.<br>
+ * The script also controls advanced skill rotations and scripted movement phases.
  * @author Sero
  */
 public class Antharas extends InstanceScript
@@ -102,6 +104,10 @@ public class Antharas extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 304;
 	
+	/**
+	 * Initializes a new instance of the {@code Antharas} class.<br>
+	 * This constructor sets up the required IDs for talk, spawn, and combat events.
+	 */
 	public Antharas()
 	{
 		super(TEMPLATE_ID);
@@ -113,8 +119,16 @@ public class Antharas extends InstanceScript
 		addKillId(ANTHARAS);
 	}
 	
+	/**
+	 * Handles various game events for the Antharas boss encounter.<br>
+	 * This method processes logic such as entering/exiting the nest, camera sequences, and combat mechanics.<br>
+	 * It manages player teleportation, quest timers, and NPC behaviors based on the provided event type.
+	 * @param event The name of the timer to be processed.
+	 * @param npc The {@code Npc} instance associated with the boss or encounter.
+	 * @param player The {@code Player} who triggered the timer.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -123,7 +137,7 @@ public class Antharas extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Npc antharas = addSpawn(ANTHARAS, 185708, 114298, -8221, 0, false, 0, false, world.getId());
@@ -131,7 +145,7 @@ public class Antharas extends InstanceScript
 				antharas.setRandomWalking(false);
 				antharas.teleToLocation(181323, 114850, -7623, 32542);
 				broadcastPacket(world, new PlaySound("BS02_A"));
-				startQuestTimer("CAMERA_1", 23, antharas, null, false);
+				startScriptTimer("CAMERA_1", 23, antharas, false);
 				broadcastPacket(world, new NpcInfo(antharas));
 				world.setParameter("antharas", antharas);
 				break;
@@ -141,12 +155,12 @@ public class Antharas extends InstanceScript
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Npc antharas = world.getParameters().getObject("antharas", Npc.class);
 				broadcastPacket(world, new SpecialCamera(antharas, 700, 13, -19, 0, 10000, 20000, 0, 0, 0, 0, 0));
-				startQuestTimer("CAMERA_2", 3000, npc, null, false);
+				startScriptTimer("CAMERA_2", 3000, npc, false);
 				break;
 			}
 			case "CAMERA_2":
@@ -154,12 +168,12 @@ public class Antharas extends InstanceScript
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Npc antharas = world.getParameters().getObject("antharas", Npc.class);
 				broadcastPacket(world, new SpecialCamera(antharas, 700, 13, 0, 6000, 10000, 20000, 0, 0, 0, 0, 0));
-				startQuestTimer("CAMERA_3", 10000, npc, null, false);
+				startScriptTimer("CAMERA_3", 10000, npc, false);
 				break;
 			}
 			case "CAMERA_3":
@@ -167,14 +181,14 @@ public class Antharas extends InstanceScript
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Npc antharas = world.getParameters().getObject("antharas", Npc.class);
 				broadcastPacket(world, new SpecialCamera(antharas, 3700, 0, -3, 0, 10000, 10000, 0, 0, 0, 0, 0));
 				broadcastPacket(world, new SocialAction(antharas.getObjectId(), 1));
-				startQuestTimer("CAMERA_4", 200, npc, null, false);
-				startQuestTimer("SOCIAL", 5200, npc, null, false);
+				startScriptTimer("CAMERA_4", 200, npc, false);
+				startScriptTimer("SOCIAL", 5200, npc, false);
 				break;
 			}
 			case "CAMERA_4":
@@ -182,12 +196,12 @@ public class Antharas extends InstanceScript
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Npc antharas = world.getParameters().getObject("antharas", Npc.class);
 				broadcastPacket(world, new SpecialCamera(antharas, 1100, 0, -3, 22000, 10000, 30000, 0, 0, 0, 0, 0));
-				startQuestTimer("CAMERA_5", 10800, npc, null, false);
+				startScriptTimer("CAMERA_5", 10800, npc, false);
 				break;
 			}
 			case "CAMERA_5":
@@ -195,12 +209,12 @@ public class Antharas extends InstanceScript
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Npc antharas = world.getParameters().getObject("antharas", Npc.class);
 				broadcastPacket(world, new SpecialCamera(antharas, 1100, 0, -3, 300, 10000, 7000, 0, 0, 0, 0, 0));
-				startQuestTimer("START_MOVE", 1900, npc, null, false);
+				startScriptTimer("START_MOVE", 1900, npc, false);
 				break;
 			}
 			case "SOCIAL":
@@ -208,7 +222,7 @@ public class Antharas extends InstanceScript
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Npc antharas = world.getParameters().getObject("antharas", Npc.class);
@@ -220,7 +234,7 @@ public class Antharas extends InstanceScript
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Npc antharas = world.getParameters().getObject("antharas", Npc.class);
@@ -233,7 +247,7 @@ public class Antharas extends InstanceScript
 				});
 				
 				antharas.getAI().setIntentionMoveTo(new Location(179011, 114871, -7704));
-				startQuestTimer("CHECK_ATTACK", 60000, antharas, null, false);
+				startScriptTimer("CHECK_ATTACK", 60000, antharas, false);
 				break;
 			}
 			case "SET_REGEN":
@@ -266,7 +280,7 @@ public class Antharas extends InstanceScript
 						npc.getAI().setIntentionCast(ANTH_REGEN_1.getSkill(), npc);
 					}
 					
-					startQuestTimer("SET_REGEN", 60000, npc, player, false);
+					startScriptTimer("SET_REGEN", 60000, npc, player, false);
 				}
 				break;
 			}
@@ -293,7 +307,7 @@ public class Antharas extends InstanceScript
 					}
 					
 					manageSkills(npc);
-					startQuestTimer("CHECK_ATTACK", 60000, npc, null, false);
+					startScriptTimer("CHECK_ATTACK", 60000, npc, false);
 				}
 				break;
 			}
@@ -308,8 +322,8 @@ public class Antharas extends InstanceScript
 						npc.getInstanceWorld().getParameters().set("sandStorm", 1);
 						npc.disableCoreAI(true);
 						npc.getAI().setIntentionMoveTo(new Location(177648, 114816, -7735));
-						startQuestTimer("TID_FEAR_MOVE_TIMEOVER", 2000, npc, null);
-						startQuestTimer("TID_FEAR_COOLTIME", 300000, npc, null);
+						startScriptTimer("TID_FEAR_MOVE_TIMEOVER", 2000, npc);
+						startScriptTimer("TID_FEAR_COOLTIME", 300000, npc);
 					}
 				}
 				break;
@@ -336,12 +350,12 @@ public class Antharas extends InstanceScript
 					{
 						npc.getInstanceWorld().getParameters().set("moveChance", moveChance + 1);
 						npc.getAI().setIntentionMoveTo(new Location(177648, 114816, -7735));
-						startQuestTimer("TID_FEAR_MOVE_TIMEOVER", 5000, npc, null);
+						startScriptTimer("TID_FEAR_MOVE_TIMEOVER", 5000, npc);
 					}
 					else
 					{
 						npc.teleToLocation(177648, 114816, -7735, npc.getHeading());
-						startQuestTimer("TID_FEAR_MOVE_TIMEOVER", 1000, npc, null);
+						startScriptTimer("TID_FEAR_MOVE_TIMEOVER", 1000, npc);
 					}
 				}
 				break;
@@ -352,10 +366,16 @@ public class Antharas extends InstanceScript
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when a player enters the aggro range of an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is a specific bomber type.<br>
+	 * If it matches, the {@code Npc} casts a dispel skill and dies immediately.
+	 * @param npc The {@code Npc} that entered aggro range.
+	 * @param player The {@code Player} who triggered the aggro.
+	 * @param isSummon Indicates if the action was performed by a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -363,6 +383,16 @@ public class Antharas extends InstanceScript
 		npc.doDie(player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on health and checks for specific conditions.<br>
+	 * It also handles special interactions for different NPC types like bombers.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of {@code int} damage dealt.
+	 * @param isSummon Whether the attacker is a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -404,6 +434,14 @@ public class Antharas extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method checks if the target is the boss and finishes the instance.<br>
+	 * It also handles special effects like camera movements and sounds.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the action was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -418,6 +456,11 @@ public class Antharas extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes its movement.<br>
+	 * It triggers the boss to cast a specific skill and then die.
+	 * @param npc The {@code Npc} instance that finished moving.
+	 */
 	@Override
 	public void onMoveFinished(Npc npc)
 	{
@@ -425,6 +468,13 @@ public class Antharas extends InstanceScript
 		npc.doDie(null);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the boss behavior if the NPC matches the main boss ID.<br>
+	 * It disables returning to spawn points and random walking for the boss.<br>
+	 * It also manages the quest timers for regeneration.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -432,22 +482,37 @@ public class Antharas extends InstanceScript
 		{
 			npc.asAttackable().setCanReturnToSpawnPoint(false);
 			npc.setRandomWalking(false);
-			cancelQuestTimer("SET_REGEN", npc, null);
-			startQuestTimer("SET_REGEN", 60000, npc, null);
+			startScriptTimer("SET_REGEN", 60000, npc);
 		}
 	}
 	
+	/**
+	 * Handles logic that occurs after a spell is completed.<br>
+	 * This method checks if the finished skill was a fear effect.<br>
+	 * It starts specific quest timers based on the skill used.
+	 * @param npc The {@code Npc} that cast the skill.
+	 * @param player The {@code Player} who was targeted by the skill.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		if ((skill.getId() == ANTH_FEAR.getSkillId()) || (skill.getId() == ANTH_FEAR_SHORT.getSkillId()))
+		final int skillId = skill.getId();
+		if ((skillId == ANTH_FEAR.getSkillId()) || (skillId == ANTH_FEAR_SHORT.getSkillId()))
 		{
-			startQuestTimer("TID_USED_FEAR", 7000, npc, null);
+			startScriptTimer("TID_USED_FEAR", 7000, npc);
 		}
 		
-		startQuestTimer("MANAGE_SKILL", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILL", 1000, npc);
 	}
 	
+	/**
+	 * Updates the hate levels for the primary, secondary, and tertiary attackers.<br>
+	 * This method determines which player should be targeted based on the damage dealt.<br>
+	 * It assigns a new hate value if the current damage exceeds the existing threshold.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt by the attack.
+	 */
 	private void refreshAiParams(Player attacker, int damage)
 	{
 		final Instance world = attacker.getInstanceWorld();
@@ -505,6 +570,13 @@ public class Antharas extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * It checks if the NPC is a guide to start the instance or teleports the player out.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code null} value after processing the logic.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -515,7 +587,7 @@ public class Antharas extends InstanceScript
 			if ((world != null) && world.isStatus(0))
 			{
 				world.setStatus(1);
-				startQuestTimer("SPAWN_ANTHARAS", GrandBossConfig.ANTHARAS_WAIT_TIME * 60000, null, player);
+				startScriptTimer("SPAWN_ANTHARAS", GrandBossConfig.ANTHARAS_WAIT_TIME * 60000, player);
 			}
 		}
 		else // Teleport Cube
@@ -530,6 +602,12 @@ public class Antharas extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Sends a specific packet to all online players in an instance.<br>
+	 * It iterates through the {@code Instance} and checks if each {@code Player} is active.
+	 * @param world The {@code Instance} where the packet will be sent.
+	 * @param packet The {@code ServerPacket} to distribute to the players.
+	 */
 	private void broadcastPacket(Instance world, ServerPacket packet)
 	{
 		for (Player player : world.getPlayers())
@@ -541,6 +619,12 @@ public class Antharas extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles the logic for selecting and casting skills based on the NPC's health and target threat.<br>
+	 * It identifies the most threatening attacker and chooses a skill from various options depending on current conditions.<br>
+	 * The method updates the AI intention or adds a cast desire for the chosen {@code Skill}.
+	 * @param npc The {@code Npc} instance whose skills are being managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow() || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -632,7 +716,8 @@ public class Antharas extends InstanceScript
 			final double directionC2 = npc.calculateDirectionTo(c2);
 			SkillHolder skillToCast = null;
 			boolean castOnTarget = false;
-			if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
+			final int maxHp = npc.getMaxHp();
+			if (npc.getCurrentHp() < (maxHp * 0.25))
 			{
 				if (getRandom(100) < 30)
 				{
@@ -677,7 +762,7 @@ public class Antharas extends InstanceScript
 					skillToCast = ANTH_NORM_ATTACK;
 				}
 			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
+			else if (npc.getCurrentHp() < (maxHp * 0.5))
 			{
 				if ((getRandom(100) < 80) && (((distanceC2 < 1423) && (directionC2 < 188) && (directionC2 > 172)) || ((distanceC2 < 802) && (directionC2 < 194) && (directionC2 > 166))))
 				{
@@ -717,7 +802,7 @@ public class Antharas extends InstanceScript
 					skillToCast = ANTH_NORM_ATTACK;
 				}
 			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
+			else if (npc.getCurrentHp() < (maxHp * 0.75))
 			{
 				if ((getRandom(100) < 80) && (((distanceC2 < 1423) && (directionC2 < 188) && (directionC2 > 172)) || ((distanceC2 < 802) && (directionC2 < 194) && (directionC2 > 166))))
 				{
@@ -797,6 +882,11 @@ public class Antharas extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Antharas} class.<br>
+	 * It initializes a new instance of the boss entity.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Antharas();

@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.actor.enums.creature;
 
+/**
+ * Defines the possible actions a trap can perform when triggered.<br>
+ * This enum is used by {@code Creature} objects to determine their behavior upon interaction.
+ */
 public enum TrapAction
 {
 	TRAP_TRIGGERED,

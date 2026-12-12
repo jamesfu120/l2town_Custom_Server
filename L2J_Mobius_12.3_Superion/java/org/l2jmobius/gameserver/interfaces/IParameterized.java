@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.interfaces;
 
 /**
+ * This interface defines a generic structure for objects that hold a specific parameter.<br>
+ * It allows different components to handle data of type {@code T} consistently.
  * @author UnAfraid
  * @param <T>
  */

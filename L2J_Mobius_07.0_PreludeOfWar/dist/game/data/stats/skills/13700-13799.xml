@@ -687,19 +687,18 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AirBind" />
 			<effect name="BlockActions" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<DERANGEMENT>100</DERANGEMENT>
-				<SHOCK>100</SHOCK>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SLEEP>100</SLEEP>
-				<AIRBIND>100</AIRBIND>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -777,7 +776,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -856,11 +855,11 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -937,7 +936,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>250</distance>
@@ -945,12 +944,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>100</AIRBIND>
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<HOLD>100</HOLD>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions" />
 		</effects>
@@ -1028,11 +1024,11 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="DefenceTrait">
-				<PARALYZE>100</PARALYZE>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1109,7 +1105,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 		</effects>
@@ -1187,13 +1183,13 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1349,7 +1345,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -1381,7 +1377,7 @@
 			<value level="4">60</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="DeleteHate" />
 			<effect name="TargetCancel">
@@ -1460,19 +1456,18 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AirBind" />
 			<effect name="BlockActions" />
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
-				<CHANGEBODY>100</CHANGEBODY>
-				<AIRBIND>100</AIRBIND>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<DERANGEMENT>100</DERANGEMENT>
-				<KNOCKBACK>100</KNOCKBACK>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1546,7 +1541,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -1622,7 +1617,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 		</effects>
@@ -1697,11 +1692,11 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1851,7 +1846,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -1928,11 +1923,11 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2006,7 +2001,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>250</distance>
@@ -2014,12 +2009,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>100</AIRBIND>
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<HOLD>100</HOLD>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions" />
 		</effects>
@@ -2108,13 +2100,13 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>100</PARALYZE>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2141,7 +2133,7 @@
 			<value level="4">60</value>
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="DeleteHate" />
 			<effect name="TargetCancel">
@@ -2188,19 +2180,33 @@
 			<value level="12">99</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">60</value>
-			<value level="2">60</value>
-			<value level="3">60</value>
-			<value level="4">80</value>
-			<value level="5">80</value>
-			<value level="6">80</value>
-			<value level="7">80</value>
-			<value level="8">80</value>
-			<value level="9">80</value>
-			<value level="10">80</value>
-			<value level="11">80</value>
-			<value level="12">80</value>
+			<value level="1">48</value>
+			<value level="2">48</value>
+			<value level="3">48</value>
+			<value level="4">64</value>
+			<value level="5">64</value>
+			<value level="6">64</value>
+			<value level="7">64</value>
+			<value level="8">64</value>
+			<value level="9">64</value>
+			<value level="10">64</value>
+			<value level="11">64</value>
+			<value level="12">64</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">12</value>
+			<value level="3">12</value>
+			<value level="4">16</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+			<value level="10">16</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -2257,19 +2263,33 @@
 			<value level="12">99</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">60</value>
-			<value level="2">60</value>
-			<value level="3">60</value>
-			<value level="4">80</value>
-			<value level="5">80</value>
-			<value level="6">80</value>
-			<value level="7">80</value>
-			<value level="8">80</value>
-			<value level="9">80</value>
-			<value level="10">80</value>
-			<value level="11">80</value>
-			<value level="12">80</value>
+			<value level="1">48</value>
+			<value level="2">48</value>
+			<value level="3">48</value>
+			<value level="4">64</value>
+			<value level="5">64</value>
+			<value level="6">64</value>
+			<value level="7">64</value>
+			<value level="8">64</value>
+			<value level="9">64</value>
+			<value level="10">64</value>
+			<value level="11">64</value>
+			<value level="12">64</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">12</value>
+			<value level="3">12</value>
+			<value level="4">16</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+			<value level="10">16</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -2331,19 +2351,33 @@
 			<value level="12">99</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">60</value>
-			<value level="2">60</value>
-			<value level="3">60</value>
-			<value level="4">80</value>
-			<value level="5">80</value>
-			<value level="6">80</value>
-			<value level="7">80</value>
-			<value level="8">80</value>
-			<value level="9">80</value>
-			<value level="10">80</value>
-			<value level="11">80</value>
-			<value level="12">80</value>
+			<value level="1">48</value>
+			<value level="2">48</value>
+			<value level="3">48</value>
+			<value level="4">64</value>
+			<value level="5">64</value>
+			<value level="6">64</value>
+			<value level="7">64</value>
+			<value level="8">64</value>
+			<value level="9">64</value>
+			<value level="10">64</value>
+			<value level="11">64</value>
+			<value level="12">64</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">12</value>
+			<value level="3">12</value>
+			<value level="4">16</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+			<value level="10">16</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -2404,19 +2438,33 @@
 			<value level="12">99</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">60</value>
-			<value level="2">60</value>
-			<value level="3">60</value>
-			<value level="4">80</value>
-			<value level="5">80</value>
-			<value level="6">80</value>
-			<value level="7">80</value>
-			<value level="8">80</value>
-			<value level="9">80</value>
-			<value level="10">80</value>
-			<value level="11">80</value>
-			<value level="12">80</value>
+			<value level="1">48</value>
+			<value level="2">48</value>
+			<value level="3">48</value>
+			<value level="4">64</value>
+			<value level="5">64</value>
+			<value level="6">64</value>
+			<value level="7">64</value>
+			<value level="8">64</value>
+			<value level="9">64</value>
+			<value level="10">64</value>
+			<value level="11">64</value>
+			<value level="12">64</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">12</value>
+			<value level="3">12</value>
+			<value level="4">16</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+			<value level="10">16</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -2473,19 +2521,33 @@
 			<value level="12">99</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">60</value>
-			<value level="2">60</value>
-			<value level="3">60</value>
-			<value level="4">80</value>
-			<value level="5">80</value>
-			<value level="6">80</value>
-			<value level="7">80</value>
-			<value level="8">80</value>
-			<value level="9">80</value>
-			<value level="10">80</value>
-			<value level="11">80</value>
-			<value level="12">80</value>
+			<value level="1">48</value>
+			<value level="2">48</value>
+			<value level="3">48</value>
+			<value level="4">64</value>
+			<value level="5">64</value>
+			<value level="6">64</value>
+			<value level="7">64</value>
+			<value level="8">64</value>
+			<value level="9">64</value>
+			<value level="10">64</value>
+			<value level="11">64</value>
+			<value level="12">64</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">12</value>
+			<value level="3">12</value>
+			<value level="4">16</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+			<value level="10">16</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -3364,22 +3426,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<AIRBIND>
+				<CONFUSION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</AIRBIND>
-				<TURN_STONE>
+				</CONFUSION>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3402,14 +3464,14 @@
 					<value level="5">6</value>
 					<value level="6">7</value>
 				</PULL>
-				<TURN_STONE>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3424,30 +3486,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>
+				<CONFUSION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</KNOCKBACK>
-				<KNOCKDOWN>
+				</CONFUSION>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</KNOCKDOWN>
-				<TURN_STONE>
-					<value level="1">3</value>
-					<value level="2">4</value>
-					<value level="3">5</value>
-					<value level="4">6</value>
-					<value level="5">6</value>
-					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3462,22 +3516,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>
+				<INFECTION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</POISON>
-				<TURN_STONE>
+				</INFECTION>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3674,22 +3728,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>
+				<CONFUSION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</PARALYZE>
-				<TURN_STONE>
+				</CONFUSION>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3801,7 +3855,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<TURN_STONE>
+				<PETRIFICATION>
 					<value level="1">1</value>
 					<value level="2">2</value>
 					<value level="3">1</value>
@@ -3814,7 +3868,7 @@
 					<value level="10">2</value>
 					<value level="11">3</value>
 					<value level="12">5</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3857,7 +3911,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<TURN_STONE>
+				<PETRIFICATION>
 					<value level="1">1</value>
 					<value level="2">2</value>
 					<value level="3">3</value>
@@ -3892,7 +3946,7 @@
 					<value level="32">12</value>
 					<value level="33">15</value>
 					<value level="34">30</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3907,22 +3961,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</SHOCK>
-				<TURN_STONE>
+				</CONFUSION>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3937,22 +3991,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</SLEEP>
-				<TURN_STONE>
+				</STUPOR>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3967,22 +4021,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>
+				<CONFUSION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</DERANGEMENT>
-				<TURN_STONE>
+				</CONFUSION>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -3997,22 +4051,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>
+				<INFECTION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</BLEED>
-				<TURN_STONE>
+				</INFECTION>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -4027,22 +4081,22 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</HOLD>
-				<TURN_STONE>
+				</OBSTRUCTION>
+				<PETRIFICATION>
 					<value level="1">3</value>
 					<value level="2">4</value>
 					<value level="3">5</value>
 					<value level="4">6</value>
 					<value level="5">6</value>
 					<value level="6">7</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>

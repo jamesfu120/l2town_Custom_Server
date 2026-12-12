@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.PackageSendableList;
 
 /**
+ * This class handles a client request to send a list of items.<br>
+ * It allows the server to process and respond to requests involving {@code PackageSendableList} data.
  * @author Mobius
  */
 public class RequestPackageSendableItemList extends ClientPacket

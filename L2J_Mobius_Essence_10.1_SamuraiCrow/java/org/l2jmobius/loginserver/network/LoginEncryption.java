@@ -26,9 +26,9 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.commons.util.Rnd;
 
 /**
- * Blowfish cipher used by the login protocol.<br>
- * Uses a 16-byte static key for initial handshake, then switches to session-specific key.<br>
- * Handles XOR headers for static phase and checksums for session phase.
+ * This class handles the Blowfish cipher encryption used by the login protocol.<br>
+ * It manages a 16-byte static key for the initial handshake and switches to a session-specific key thereafter.<br>
+ * The class also processes XOR headers during the static phase and checksums during the session phase.
  * @author BazookaRpm, Mobius
  */
 public class LoginEncryption
@@ -70,8 +70,10 @@ public class LoginEncryption
 	private boolean _usingStaticKey = true;
 	
 	/**
-	 * Sets the session-specific Blowfish key used after the static phase.
-	 * @param key the negotiated session Blowfish key
+	 * Sets the session-specific encryption key.<br>
+	 * This method initializes a new {@code NewCrypt} instance using the provided bytes.<br>
+	 * It is used after the client key has been successfully negotiated.
+	 * @param key The byte array containing the new encryption key.
 	 */
 	public void setKey(byte[] key)
 	{
@@ -79,11 +81,13 @@ public class LoginEncryption
 	}
 	
 	/**
-	 * Decrypts in place using session key and verifies checksum.
-	 * @param data the backing buffer
-	 * @param offset the start offset of the packet
-	 * @param size the packet size in bytes
-	 * @return {@code true} if the checksum is valid, {@code false} otherwise
+	 * Decrypts a specific portion of the {@code ReadBuffer}.<br>
+	 * It verifies the checksum after decryption.<br>
+	 * If the data is valid, it updates the buffer with decrypted bytes.
+	 * @param data The {@code ReadBuffer} containing the encrypted information.
+	 * @param offset The starting position in the buffer to begin decryption.
+	 * @param size The number of bytes to process.
+	 * @return {@code true} if the checksum is valid, {@code false} otherwise.
 	 */
 	public boolean decrypt(ReadBuffer data, int offset, int size)
 	{
@@ -111,9 +115,10 @@ public class LoginEncryption
 	}
 	
 	/**
-	 * Computes the encrypted packet size for a given plaintext payload size, based on the current protocol phase (static vs. session key).
-	 * @param dataSize the plaintext payload size
-	 * @return the encrypted packet size including headers, padding and checksum/XOR data
+	 * Calculates the total size of the data after encryption.<br>
+	 * This includes the header, padding for block alignment, and the checksum.
+	 * @param dataSize The original size of the raw data.
+	 * @return The final size of the encrypted byte array.
 	 */
 	private int encryptedSize(int dataSize)
 	{
@@ -129,12 +134,13 @@ public class LoginEncryption
 	}
 	
 	/**
-	 * Encrypts in place using static or session key.<br>
-	 * First call uses static key with XOR pass.
-	 * @param data the backing buffer
-	 * @param offset the start offset of the plaintext payload
-	 * @param size the plaintext payload size
-	 * @return {@code true} once encryption is completed
+	 * Encrypts the data provided in the {@code WriteBuffer}.<br>
+	 * This method handles both static and session-based encryption.<br>
+	 * It updates the buffer with the encrypted result.
+	 * @param data The {@code WriteBuffer} containing the raw data to encrypt.
+	 * @param offset The starting position of the data in the buffer.
+	 * @param size The number of bytes to encrypt.
+	 * @return Always returns {@code true} after successful encryption.
 	 */
 	public boolean encrypt(WriteBuffer data, int offset, int size)
 	{

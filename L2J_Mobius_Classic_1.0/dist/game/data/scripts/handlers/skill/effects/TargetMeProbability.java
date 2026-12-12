@@ -24,30 +24,59 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Target Me Probability effect implementation.
+ * This class handles the logic for the "Target Me" probability effect.<br>
+ * It determines how likely an entity is to be targeted by others based on specific mechanics.
  * @author Adry_85
  */
 public class TargetMeProbability extends AbstractEffect
 {
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code TargetMeProbability} effect.<br>
+	 * This constructor initializes the chance value from the provided stats.<br>
+	 * It defaults to {@code 100} if no chance is specified.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public TargetMeProbability(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect successfully triggers based on a probability.<br>
+	 * It uses the {@code _chance} value to calculate the result.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect succeeds, otherwise {@code false}.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the instant execution of the effect.<br>
+	 * It sets the target of the {@code effected} creature to the {@code effector}.<br>
+	 * This only happens if the {@code effected} creature is playable and not already targeting the {@code effector}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

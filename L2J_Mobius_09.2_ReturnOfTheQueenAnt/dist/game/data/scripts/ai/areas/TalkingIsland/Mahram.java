@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Mahram AI.
+ * Defines the artificial intelligence behavior for the {@code Mahram} NPC.<br>
+ * This class handles the specific logic and interactions for this character on Talking Island.
  * @author St3eT
  */
 public class Mahram extends Script
@@ -31,28 +32,48 @@ public class Mahram extends Script
 	// NPCs
 	private static final int MAHRAM = 33271;
 	
+	/**
+	 * Private constructor for the {@code Mahram} class.<br>
+	 * This constructor registers the spawn ID for the NPC.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Mahram()
 	{
 		addSpawnId(MAHRAM);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Mahram} script.<br>
+	 * It checks for a {@code SPAM_TEXT} event to trigger an NPC broadcast.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAM_TEXT") && (npc != null))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ALCHEMY_IS_A_SCIENCE_AND_AN_ART, 1000);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is first created.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("SPAM_TEXT", 10000, npc, null, true);
+		startScriptTimer("SPAM_TEXT", 10000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Mahram} class.<br>
+	 * It initializes a new instance of the {@code Mahram} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Mahram();

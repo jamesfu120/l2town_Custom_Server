@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00160_NerupasRequest;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Nerupa's Request (160)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00160_NerupasRequest extends Quest
 {
@@ -59,7 +63,7 @@ public class Q00160_NerupasRequest extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30370-04.htm"))
+		if ((qs != null) && event.equals("nerupa_q0311_04.htm"))
 		{
 			qs.startQuest();
 			if (!hasQuestItems(player, SILVERY_SPIDERSILK))
@@ -87,20 +91,22 @@ public class Q00160_NerupasRequest extends Quest
 			}
 			case State.CREATED:
 			{
-				if (npc.getId() == NERUPA)
+				if (npc.getId() != NERUPA)
 				{
-					if (player.getRace() != Race.ELF)
-					{
-						htmltext = "30370-01.htm";
-					}
-					else if (player.getLevel() < MIN_LEVEL)
-					{
-						htmltext = "30370-02.htm";
-					}
-					else
-					{
-						htmltext = "30370-03.htm";
-					}
+					break;
+				}
+				
+				if (player.getRace() != Race.ELF)
+				{
+					htmltext = "nerupa_q0311_00.htm";
+				}
+				else if (player.getLevel() < MIN_LEVEL)
+				{
+					htmltext = "nerupa_q0311_02.htm";
+				}
+				else
+				{
+					htmltext = "nerupa_q0311_03.htm";
 				}
 				break;
 			}
@@ -112,14 +118,14 @@ public class Q00160_NerupasRequest extends Quest
 					{
 						if (hasAtLeastOneQuestItem(player, SILVERY_SPIDERSILK, UNOS_RECEIPT, CELS_TICKET))
 						{
-							htmltext = "30370-05.html";
+							htmltext = "nerupa_q0311_05.html";
 						}
 						else if (hasQuestItems(player, NIGHTSHADE_LEAF))
 						{
 							giveItems(player, LESSER_HEALING_POTION, 5);
 							addExpAndSp(player, 1000, 0);
 							qs.exitQuest(false, true);
-							htmltext = "30370-06.html";
+							htmltext = "nerupa_q0311_06.html";
 						}
 						break;
 					}
@@ -134,15 +140,15 @@ public class Q00160_NerupasRequest extends Quest
 							}
 							
 							qs.setCond(2, true);
-							htmltext = "30147-01.html";
+							htmltext = "uno_q0311_01.html";
 						}
 						else if (hasQuestItems(player, UNOS_RECEIPT))
 						{
-							htmltext = "30147-02.html";
+							htmltext = "uno_q0311_02.html";
 						}
 						else if (hasQuestItems(player, NIGHTSHADE_LEAF))
 						{
-							htmltext = "30147-03.html";
+							htmltext = "uno_q0311_03.html";
 						}
 						break;
 					}
@@ -157,15 +163,15 @@ public class Q00160_NerupasRequest extends Quest
 							}
 							
 							qs.setCond(3, true);
-							htmltext = "30149-01.html";
+							htmltext = "cel_q0311_01.html";
 						}
 						else if (hasQuestItems(player, CELS_TICKET))
 						{
-							htmltext = "30149-02.html";
+							htmltext = "cel_q0311_02.html";
 						}
 						else if (hasQuestItems(player, NIGHTSHADE_LEAF))
 						{
-							htmltext = "30149-03.html";
+							htmltext = "cel_q0311_03.html";
 						}
 						break;
 					}
@@ -180,11 +186,11 @@ public class Q00160_NerupasRequest extends Quest
 							}
 							
 							qs.setCond(4, true);
-							htmltext = "30152-01.html";
+							htmltext = "jud_q0311_01.html";
 						}
 						else if (hasQuestItems(player, NIGHTSHADE_LEAF))
 						{
-							htmltext = "30152-02.html";
+							htmltext = "jud_q0311_02.html";
 						}
 						break;
 					}

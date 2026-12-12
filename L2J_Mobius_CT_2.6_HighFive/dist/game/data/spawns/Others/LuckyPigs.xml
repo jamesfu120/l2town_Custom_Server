@@ -1,0 +1,4681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<!-- Lucky Pig (jackpot) makers: one spawn per retail maker with its territories, its RandRate and its pigs. -->
+	<spawn name="jackpot_bug_52_2319_001m1" spawnByDefault="false">
+		<territories>
+			<territory name="jackpot_bug_52_2319_01" minZ="-4624" maxZ="-4424">
+				<node x="106844" y="37864" />
+				<node x="107436" y="37756" />
+				<node x="108140" y="38532" />
+				<node x="108264" y="39116" />
+				<node x="107696" y="39204" />
+				<node x="106696" y="38280" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_02" minZ="-4688" maxZ="-4438">
+				<node x="109340" y="38528" />
+				<node x="110416" y="39320" />
+				<node x="110372" y="39560" />
+				<node x="109448" y="39768" />
+				<node x="108824" y="39096" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_03" minZ="-4688" maxZ="-4488">
+				<node x="109240" y="40968" />
+				<node x="110128" y="40976" />
+				<node x="110240" y="41932" />
+				<node x="109704" y="42400" />
+				<node x="109148" y="42484" />
+				<node x="109076" y="41252" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_04" minZ="-4680" maxZ="-4430">
+				<node x="106724" y="41112" />
+				<node x="108004" y="41396" />
+				<node x="107892" y="41824" />
+				<node x="106832" y="41940" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_05" minZ="-4672" maxZ="-4422">
+				<node x="102868" y="42180" />
+				<node x="105500" y="40368" />
+				<node x="106664" y="41172" />
+				<node x="106556" y="42384" />
+				<node x="104992" y="43620" />
+				<node x="104012" y="43836" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_06" minZ="-4636" maxZ="-4436">
+				<node x="103244" y="44320" />
+				<node x="103876" y="44276" />
+				<node x="104008" y="46332" />
+				<node x="103468" y="46268" />
+				<node x="102864" y="45656" />
+				<node x="102828" y="44892" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_07" minZ="-4644" maxZ="-4444">
+				<node x="105012" y="47188" />
+				<node x="105268" y="46984" />
+				<node x="105756" y="47204" />
+				<node x="106456" y="47912" />
+				<node x="106452" y="48464" />
+				<node x="106104" y="48896" />
+				<node x="105128" y="48172" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_08" minZ="-4556" maxZ="-4356">
+				<node x="105128" y="49680" />
+				<node x="105608" y="49312" />
+				<node x="106432" y="50348" />
+				<node x="106108" y="51488" />
+				<node x="105160" y="50960" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_09" minZ="-4696" maxZ="-4496">
+				<node x="104880" y="52124" />
+				<node x="105948" y="52004" />
+				<node x="106232" y="53356" />
+				<node x="105404" y="54656" />
+				<node x="103940" y="54644" />
+				<node x="104024" y="53648" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_10" minZ="-4688" maxZ="-4488">
+				<node x="106264" y="53452" />
+				<node x="107204" y="54376" />
+				<node x="107192" y="55684" />
+				<node x="106804" y="55992" />
+				<node x="105488" y="54680" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_11" minZ="-4624" maxZ="-4124">
+				<node x="102752" y="57424" />
+				<node x="103940" y="57520" />
+				<node x="107208" y="60816" />
+				<node x="107372" y="61732" />
+				<node x="105112" y="61532" />
+				<node x="102904" y="58852" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_12" minZ="-4628" maxZ="-4428">
+				<node x="109464" y="60440" />
+				<node x="110688" y="60440" />
+				<node x="111852" y="61204" />
+				<node x="108472" y="61168" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_13" minZ="-4656" maxZ="-4196">
+				<node x="112824" y="62460" />
+				<node x="117268" y="61748" />
+				<node x="116568" y="62892" />
+				<node x="115272" y="63376" />
+				<node x="113304" y="63312" />
+				<node x="112492" y="62808" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_14" minZ="-4628" maxZ="-4428">
+				<node x="106012" y="56144" />
+				<node x="106476" y="56204" />
+				<node x="107940" y="58292" />
+				<node x="106844" y="58012" />
+				<node x="105976" y="57144" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_15" minZ="-4616" maxZ="-4116">
+				<node x="109992" y="57248" />
+				<node x="112444" y="57388" />
+				<node x="112156" y="58296" />
+				<node x="108864" y="58292" />
+				<node x="109032" y="57696" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_16" minZ="-4620" maxZ="-4420">
+				<node x="113160" y="56676" />
+				<node x="114324" y="56732" />
+				<node x="113944" y="58040" />
+				<node x="112340" y="58064" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_17" minZ="-4804" maxZ="-4504">
+				<node x="108876" y="52376" />
+				<node x="109880" y="52232" />
+				<node x="109632" y="53852" />
+				<node x="108052" y="53740" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_18" minZ="-4612" maxZ="-4312">
+				<node x="114652" y="53880" />
+				<node x="115732" y="53756" />
+				<node x="114768" y="55004" />
+				<node x="114232" y="55016" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_19" minZ="-4696" maxZ="-4296">
+				<node x="114824" y="51168" />
+				<node x="116784" y="50448" />
+				<node x="116168" y="51956" />
+				<node x="115580" y="51952" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_20" minZ="-4648" maxZ="-4148">
+				<node x="119776" y="48240" />
+				<node x="121748" y="48968" />
+				<node x="121576" y="49528" />
+				<node x="118744" y="48688" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_21" minZ="-4692" maxZ="-4242">
+				<node x="123096" y="47668" />
+				<node x="123984" y="47692" />
+				<node x="124124" y="48356" />
+				<node x="122300" y="49648" />
+				<node x="121664" y="49512" />
+				<node x="121728" y="49128" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_22" minZ="-4720" maxZ="-4520">
+				<node x="125616" y="47700" />
+				<node x="126404" y="47576" />
+				<node x="126940" y="48132" />
+				<node x="126456" y="48756" />
+				<node x="125940" y="48788" />
+				<node x="125440" y="48284" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_23" minZ="-4692" maxZ="-4492">
+				<node x="126976" y="50508" />
+				<node x="127564" y="50196" />
+				<node x="128480" y="51396" />
+				<node x="128304" y="52492" />
+				<node x="127560" y="53056" />
+				<node x="126768" y="51276" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_24" minZ="-4700" maxZ="-4500">
+				<node x="124068" y="51552" />
+				<node x="126692" y="51316" />
+				<node x="127568" y="53240" />
+				<node x="126660" y="54016" />
+				<node x="125312" y="53928" />
+				<node x="124440" y="52956" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_25" minZ="-4696" maxZ="-4496">
+				<node x="119504" y="52572" />
+				<node x="120152" y="52216" />
+				<node x="121696" y="53816" />
+				<node x="120300" y="53740" />
+				<node x="119560" y="53208" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_26" minZ="-4704" maxZ="-4504">
+				<node x="117300" y="54968" />
+				<node x="118036" y="54688" />
+				<node x="118576" y="54996" />
+				<node x="118124" y="55900" />
+				<node x="117412" y="55528" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_27" minZ="-4620" maxZ="-4420">
+				<node x="117856" y="58232" />
+				<node x="118444" y="58268" />
+				<node x="118488" y="60040" />
+				<node x="117792" y="60148" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_28" minZ="-4656" maxZ="-4456">
+				<node x="120064" y="54944" />
+				<node x="121296" y="55108" />
+				<node x="122236" y="55924" />
+				<node x="122128" y="56144" />
+				<node x="120928" y="56188" />
+				<node x="119888" y="55220" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_29" minZ="-4624" maxZ="-4274">
+				<node x="123040" y="58176" />
+				<node x="124464" y="59356" />
+				<node x="124016" y="59500" />
+				<node x="123224" y="59172" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_30" minZ="-4704" maxZ="-4404">
+				<node x="126560" y="43268" />
+				<node x="126960" y="43424" />
+				<node x="126564" y="45160" />
+				<node x="125840" y="44932" />
+				<node x="125784" y="44020" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_31" minZ="-4680" maxZ="-4280">
+				<node x="122676" y="38892" />
+				<node x="124816" y="38192" />
+				<node x="125768" y="38272" />
+				<node x="126696" y="39668" />
+				<node x="127036" y="41936" />
+				<node x="123500" y="41640" />
+				<node x="122512" y="40444" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_32" minZ="-4644" maxZ="-4294">
+				<node x="123892" y="41724" />
+				<node x="124936" y="41816" />
+				<node x="123904" y="42852" />
+				<node x="123088" y="42992" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_33" minZ="-4624" maxZ="-4424">
+				<node x="120580" y="42336" />
+				<node x="121368" y="42100" />
+				<node x="123264" y="43856" />
+				<node x="122120" y="44044" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_34" minZ="-4636" maxZ="-4436">
+				<node x="119380" y="40632" />
+				<node x="120696" y="40408" />
+				<node x="121216" y="40896" />
+				<node x="121304" y="41588" />
+				<node x="119244" y="41236" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_35" minZ="-4604" maxZ="-4404">
+				<node x="117332" y="40032" />
+				<node x="118236" y="39944" />
+				<node x="119288" y="40600" />
+				<node x="117036" y="41296" />
+				<node x="116840" y="40552" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_36" minZ="-4668" maxZ="-4468">
+				<node x="120048" y="37408" />
+				<node x="121216" y="37360" />
+				<node x="122520" y="38808" />
+				<node x="121528" y="39184" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_37" minZ="-4612" maxZ="-4412">
+				<node x="115720" y="37568" />
+				<node x="117344" y="36192" />
+				<node x="117628" y="36916" />
+				<node x="116656" y="37984" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_38" minZ="-4660" maxZ="-4360">
+				<node x="114148" y="39944" />
+				<node x="115660" y="39940" />
+				<node x="115036" y="41044" />
+				<node x="113632" y="41104" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_39" minZ="-4716" maxZ="-4416">
+				<node x="110960" y="41836" />
+				<node x="112448" y="40828" />
+				<node x="113656" y="40952" />
+				<node x="112416" y="41960" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_40" minZ="-4012" maxZ="-3212">
+				<node x="106072" y="39332" />
+				<node x="108612" y="39480" />
+				<node x="109232" y="40168" />
+				<node x="108604" y="40864" />
+				<node x="106740" y="40564" />
+				<node x="105804" y="39680" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_41" minZ="-3876" maxZ="-3276">
+				<node x="109848" y="38212" />
+				<node x="113164" y="35616" />
+				<node x="114432" y="37616" />
+				<node x="114384" y="39200" />
+				<node x="113080" y="40248" />
+				<node x="112132" y="40240" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_42" minZ="-3860" maxZ="-3410">
+				<node x="110516" y="39924" />
+				<node x="111012" y="39304" />
+				<node x="112224" y="40348" />
+				<node x="111536" y="40840" />
+				<node x="110660" y="40860" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_43" minZ="-3808" maxZ="-3358">
+				<node x="113280" y="35764" />
+				<node x="116844" y="35688" />
+				<node x="115460" y="37176" />
+				<node x="114420" y="37584" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_44" minZ="-3820" maxZ="-3520">
+				<node x="118428" y="35980" />
+				<node x="121284" y="36580" />
+				<node x="119788" y="36820" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_45" minZ="-3848" maxZ="-3548">
+				<node x="121448" y="36852" />
+				<node x="123172" y="36932" />
+				<node x="124724" y="37680" />
+				<node x="122744" y="38184" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_46" minZ="-3888" maxZ="-3438">
+				<node x="104780" y="44372" />
+				<node x="107296" y="42500" />
+				<node x="110100" y="43844" />
+				<node x="110732" y="44760" />
+				<node x="109064" y="47240" />
+				<node x="106332" y="46892" />
+				<node x="104692" y="45800" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_48" minZ="-4264" maxZ="-3464">
+				<node x="111636" y="43004" />
+				<node x="113596" y="41528" />
+				<node x="115016" y="41472" />
+				<node x="115104" y="41724" />
+				<node x="113728" y="43628" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_49" minZ="-4024" maxZ="-3424">
+				<node x="118216" y="37356" />
+				<node x="120648" y="38884" />
+				<node x="121160" y="40108" />
+				<node x="116460" y="38808" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_50" minZ="-4132" maxZ="-3732">
+				<node x="121872" y="42036" />
+				<node x="121496" y="40072" />
+				<node x="122932" y="41604" />
+				<node x="122516" y="42552" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_51" minZ="-4352" maxZ="-3352">
+				<node x="117148" y="43828" />
+				<node x="118580" y="42368" />
+				<node x="119720" y="42000" />
+				<node x="121304" y="44064" />
+				<node x="120060" y="45592" />
+				<node x="117212" y="44704" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_52" minZ="-3792" maxZ="-3192">
+				<node x="115588" y="45116" />
+				<node x="116936" y="44280" />
+				<node x="120044" y="45696" />
+				<node x="117872" y="48224" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_53" minZ="-4184" maxZ="-3384">
+				<node x="120984" y="44512" />
+				<node x="123132" y="44608" />
+				<node x="121548" y="46120" />
+				<node x="120080" y="45764" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_54" minZ="-3948" maxZ="-3348">
+				<node x="121744" y="45972" />
+				<node x="124404" y="43500" />
+				<node x="125660" y="45408" />
+				<node x="125296" y="47056" />
+				<node x="122340" y="47352" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_55" minZ="-3992" maxZ="-3592">
+				<node x="119660" y="47028" />
+				<node x="121548" y="47544" />
+				<node x="121912" y="48420" />
+				<node x="119116" y="47556" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_56" minZ="-3996" maxZ="-3396">
+				<node x="102232" y="46368" />
+				<node x="104196" y="47016" />
+				<node x="104756" y="48868" />
+				<node x="104492" y="51344" />
+				<node x="103620" y="52580" />
+				<node x="102064" y="47212" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_57" minZ="-3828" maxZ="-3428">
+				<node x="104172" y="55760" />
+				<node x="105284" y="55764" />
+				<node x="106196" y="58884" />
+				<node x="103788" y="56628" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_58" minZ="-3820" maxZ="-3220">
+				<node x="106368" y="58684" />
+				<node x="110424" y="58916" />
+				<node x="111072" y="59756" />
+				<node x="107720" y="60120" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_59" minZ="-4008" maxZ="-3408">
+				<node x="107800" y="54052" />
+				<node x="109548" y="54380" />
+				<node x="109740" y="56692" />
+				<node x="108240" y="57196" />
+				<node x="107656" y="56688" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_60" minZ="-3784" maxZ="-3384">
+				<node x="110316" y="53048" />
+				<node x="112716" y="52956" />
+				<node x="113624" y="54012" />
+				<node x="113276" y="55800" />
+				<node x="111552" y="56388" />
+				<node x="109792" y="55956" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_62" minZ="-3936" maxZ="-3536">
+				<node x="112460" y="58752" />
+				<node x="114468" y="58568" />
+				<node x="114968" y="60504" />
+				<node x="113224" y="60524" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_63" minZ="-3796" maxZ="-3396">
+				<node x="115456" y="54924" />
+				<node x="116784" y="54828" />
+				<node x="117264" y="58388" />
+				<node x="115600" y="60160" />
+				<node x="114560" y="58584" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_64" minZ="-3980" maxZ="-3380">
+				<node x="120032" y="49520" />
+				<node x="121516" y="50504" />
+				<node x="121996" y="51764" />
+				<node x="121284" y="52504" />
+				<node x="118688" y="50268" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_65" minZ="-3816" maxZ="-3416">
+				<node x="121768" y="50504" />
+				<node x="124964" y="48536" />
+				<node x="126224" y="50556" />
+				<node x="124480" y="50736" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_66" minZ="-3900" maxZ="-3500">
+				<node x="118940" y="52720" />
+				<node x="119872" y="54328" />
+				<node x="118620" y="54388" />
+				<node x="118508" y="52856" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_67" minZ="-3940" maxZ="-3340">
+				<node x="121512" y="54900" />
+				<node x="123228" y="53224" />
+				<node x="124412" y="54396" />
+				<node x="123712" y="56056" />
+			</territory>
+			<territory name="jackpot_bug_52_2319_68" minZ="-3812" maxZ="-3012">
+				<node x="124380" y="54688" />
+				<node x="126412" y="54760" />
+				<node x="125656" y="57292" />
+				<node x="124016" y="57432" />
+				<node x="123756" y="56056" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="21" />
+		</parameters>
+		<npc id="18664" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="innadril16_2422_jackpot001m1" spawnByDefault="false">
+		<territories>
+			<territory name="innadril16_2422_jackpot001" minZ="-2959" maxZ="-2659">
+				<node x="140852" y="155795" />
+				<node x="141387" y="155587" />
+				<node x="140886" y="160108" />
+				<node x="140226" y="160291" />
+				<node x="140104" y="157914" />
+			</territory>
+			<territory name="innadril16_2422_jackpot002" minZ="-2966" maxZ="-2466">
+				<node x="140674" y="160176" />
+				<node x="143050" y="163488" />
+				<node x="140490" y="163659" />
+				<node x="139921" y="160556" />
+			</territory>
+			<territory name="innadril16_2422_jackpot003" minZ="-2939" maxZ="-2539">
+				<node x="137658" y="163669" />
+				<node x="139957" y="160843" />
+				<node x="140466" y="163641" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="42" />
+		</parameters>
+		<npc id="18665" count="3" respawnTime="360sec" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="innadril16_2423_jackpot001m1" spawnByDefault="false">
+		<territories>
+			<territory name="innadril16_2423_jackpot001" minZ="-3864" maxZ="-2260">
+				<node x="140343" y="163874" />
+				<node x="140020" y="167337" />
+				<node x="136539" y="167213" />
+				<node x="136788" y="163898" />
+			</territory>
+			<territory name="innadril16_2423_jackpot002" minZ="-3864" maxZ="-2260">
+				<node x="142716" y="163878" />
+				<node x="144146" y="167289" />
+				<node x="140049" y="167349" />
+				<node x="140356" y="163866" />
+			</territory>
+			<territory name="innadril16_2423_jackpot003" minZ="-3864" maxZ="-2260">
+				<node x="146511" y="163878" />
+				<node x="147473" y="165437" />
+				<node x="144169" y="167263" />
+				<node x="142746" y="163904" />
+			</territory>
+			<territory name="innadril16_2423_jackpot004" minZ="-3864" maxZ="-2260">
+				<node x="149224" y="166571" />
+				<node x="148457" y="167657" />
+				<node x="147713" y="165750" />
+				<node x="146534" y="163882" />
+				<node x="148169" y="163899" />
+				<node x="150496" y="166137" />
+			</territory>
+			<territory name="innadril16_2423_jackpot005" minZ="-3864" maxZ="-2260">
+				<node x="155244" y="168872" />
+				<node x="155084" y="169620" />
+				<node x="149666" y="166438" />
+				<node x="150800" y="166045" />
+			</territory>
+			<territory name="innadril16_2423_jackpot006" minZ="-3864" maxZ="-2260">
+				<node x="157865" y="169463" />
+				<node x="158126" y="171974" />
+				<node x="154922" y="170628" />
+				<node x="155345" y="168624" />
+			</territory>
+			<territory name="innadril16_2423_jackpot007" minZ="-3864" maxZ="-2260">
+				<node x="159439" y="177285" />
+				<node x="157149" y="176386" />
+				<node x="155851" y="175521" />
+				<node x="156096" y="174508" />
+				<node x="158565" y="173636" />
+				<node x="158022" y="170701" />
+				<node x="161389" y="173523" />
+				<node x="160095" y="175568" />
+				<node x="160573" y="177427" />
+				<node x="160206" y="178740" />
+			</territory>
+			<territory name="innadril16_2423_jackpot008" minZ="-3864" maxZ="-2260">
+				<node x="153850" y="176744" />
+				<node x="157327" y="178898" />
+				<node x="159548" y="177553" />
+				<node x="160228" y="178850" />
+				<node x="158661" y="180088" />
+				<node x="153706" y="178951" />
+				<node x="153360" y="177385" />
+			</territory>
+			<territory name="innadril16_2423_jackpot009" minZ="-3864" maxZ="-2260">
+				<node x="143485" y="167330" />
+				<node x="146219" y="168987" />
+				<node x="143666" y="169498" />
+				<node x="141182" y="167374" />
+			</territory>
+			<territory name="innadril16_2423_jackpot010" minZ="-3864" maxZ="-2260">
+				<node x="139089" y="167348" />
+				<node x="138902" y="173814" />
+				<node x="138423" y="173733" />
+				<node x="136824" y="168413" />
+			</territory>
+			<territory name="innadril16_2423_jackpot011" minZ="-3864" maxZ="-2260">
+				<node x="144302" y="171238" />
+				<node x="143678" y="171621" />
+				<node x="139087" y="169114" />
+				<node x="139108" y="168376" />
+				<node x="142956" y="169828" />
+			</territory>
+			<territory name="innadril16_2423_jackpot012" minZ="-3864" maxZ="-2260">
+				<node x="142154" y="171785" />
+				<node x="141726" y="172792" />
+				<node x="138989" y="172219" />
+				<node x="139064" y="170113" />
+			</territory>
+			<territory name="innadril16_2423_jackpot013" minZ="-3864" maxZ="-2260">
+				<node x="139340" y="173997" />
+				<node x="139078" y="175752" />
+				<node x="133491" y="173941" />
+				<node x="133618" y="172853" />
+			</territory>
+			<territory name="innadril16_2423_jackpot014" minZ="-3864" maxZ="-2260">
+				<node x="145042" y="174121" />
+				<node x="144900" y="174696" />
+				<node x="140868" y="175278" />
+				<node x="139794" y="174567" />
+				<node x="141509" y="174268" />
+				<node x="143999" y="173896" />
+			</territory>
+			<territory name="innadril16_2423_jackpot015" minZ="-3864" maxZ="-2260">
+				<node x="144562" y="177792" />
+				<node x="143950" y="178800" />
+				<node x="139139" y="175799" />
+				<node x="139324" y="174275" />
+			</territory>
+			<territory name="innadril16_2423_jackpot016" minZ="-3864" maxZ="-2260">
+				<node x="138806" y="178876" />
+				<node x="137080" y="178935" />
+				<node x="135735" y="177268" />
+				<node x="136589" y="176180" />
+				<node x="137445" y="176438" />
+				<node x="139170" y="176187" />
+				<node x="139250" y="176752" />
+			</territory>
+			<territory name="innadril16_2423_jackpot017" minZ="-3864" maxZ="-2260">
+				<node x="141343" y="178225" />
+				<node x="141974" y="180264" />
+				<node x="140760" y="180264" />
+				<node x="139455" y="177800" />
+				<node x="139142" y="175836" />
+				<node x="140132" y="176461" />
+			</territory>
+			<territory name="innadril16_2423_jackpot018" minZ="-3864" maxZ="-2260">
+				<node x="134171" y="178967" />
+				<node x="140708" y="180371" />
+				<node x="142335" y="186406" />
+				<node x="136329" y="186742" />
+			</territory>
+			<territory name="innadril16_2423_jackpot019" minZ="-3864" maxZ="-2260">
+				<node x="140924" y="181429" />
+				<node x="141402" y="183076" />
+				<node x="136081" y="182974" />
+				<node x="135715" y="181484" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="42" />
+		</parameters>
+		<npc id="18665" count="19" respawnTime="360sec" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="innadril16_2423_jackpot020m1" spawnByDefault="false">
+		<territories>
+			<territory name="innadril16_2423_jackpot020" minZ="-4015" maxZ="-3215">
+				<node x="141438" y="183167" />
+				<node x="142016" y="185394" />
+				<node x="138935" y="185134" />
+				<node x="136369" y="186712" />
+				<node x="135844" y="184870" />
+			</territory>
+			<territory name="innadril16_2423_jackpot021" minZ="-4015" maxZ="-3215">
+				<node x="141250" y="181328" />
+				<node x="148933" y="180268" />
+				<node x="148274" y="186726" />
+				<node x="142402" y="186505" />
+			</territory>
+			<territory name="innadril16_2423_jackpot022" minZ="-4015" maxZ="-3215">
+				<node x="144914" y="180909" />
+				<node x="145245" y="186574" />
+				<node x="142499" y="186450" />
+				<node x="141297" y="181390" />
+			</territory>
+			<territory name="innadril16_2423_jackpot023" minZ="-4015" maxZ="-3215">
+				<node x="148798" y="181187" />
+				<node x="148234" y="186661" />
+				<node x="145343" y="186548" />
+				<node x="145093" y="181332" />
+			</territory>
+			<territory name="innadril16_2423_jackpot024" minZ="-4015" maxZ="-3215">
+				<node x="153173" y="180305" />
+				<node x="151985" y="187202" />
+				<node x="148379" y="186045" />
+				<node x="148999" y="180298" />
+			</territory>
+			<territory name="innadril16_2423_jackpot025" minZ="-4015" maxZ="-3215">
+				<node x="152305" y="184927" />
+				<node x="151927" y="187129" />
+				<node x="150531" y="186690" />
+				<node x="148539" y="185155" />
+				<node x="148666" y="183727" />
+				<node x="150263" y="183458" />
+			</territory>
+			<territory name="innadril16_2423_jackpot026" minZ="-4015" maxZ="-3215">
+				<node x="158949" y="183951" />
+				<node x="157599" y="188646" />
+				<node x="152032" y="187180" />
+				<node x="153344" y="178916" />
+				<node x="159381" y="180288" />
+			</territory>
+			<territory name="innadril16_2423_jackpot027" minZ="-4015" maxZ="-3215">
+				<node x="152779" y="182787" />
+				<node x="154855" y="180603" />
+				<node x="157301" y="180719" />
+				<node x="158865" y="181447" />
+				<node x="156204" y="183127" />
+				<node x="152807" y="183563" />
+			</territory>
+			<territory name="innadril16_2423_jackpot028" minZ="-4015" maxZ="-3215">
+				<node x="155966" y="186073" />
+				<node x="154886" y="186994" />
+				<node x="152159" y="186465" />
+				<node x="152421" y="184937" />
+				<node x="154842" y="183826" />
+			</territory>
+			<territory name="innadril16_2423_jackpot029" minZ="-4015" maxZ="-3215">
+				<node x="158345" y="184830" />
+				<node x="156123" y="186313" />
+				<node x="154957" y="183944" />
+				<node x="156822" y="183963" />
+				<node x="158283" y="181908" />
+				<node x="158908" y="183509" />
+			</territory>
+			<territory name="innadril16_2423_jackpot030" minZ="-4015" maxZ="-3215">
+				<node x="157572" y="188601" />
+				<node x="156389" y="188291" />
+				<node x="156171" y="186372" />
+				<node x="156577" y="186052" />
+				<node x="157893" y="187493" />
+			</territory>
+			<territory name="innadril16_2423_jackpot031" minZ="-4015" maxZ="-3215">
+				<node x="137046" y="186748" />
+				<node x="142340" y="186422" />
+				<node x="142932" y="190250" />
+				<node x="139459" y="190308" />
+			</territory>
+			<territory name="innadril16_2423_jackpot032" minZ="-4015" maxZ="-3215">
+				<node x="142796" y="189593" />
+				<node x="140389" y="188139" />
+				<node x="138474" y="188779" />
+				<node x="137203" y="186803" />
+				<node x="142294" y="186467" />
+			</territory>
+			<territory name="innadril16_2423_jackpot033" minZ="-4015" maxZ="-3215">
+				<node x="142380" y="186524" />
+				<node x="148239" y="186756" />
+				<node x="145795" y="191512" />
+				<node x="142961" y="190218" />
+			</territory>
+			<territory name="innadril16_2423_jackpot034" minZ="-4015" maxZ="-3215">
+				<node x="148591" y="186131" />
+				<node x="151695" y="187190" />
+				<node x="148991" y="193393" />
+				<node x="145864" y="191481" />
+			</territory>
+			<territory name="innadril16_2423_jackpot035" minZ="-4015" maxZ="-3215">
+				<node x="147670" y="188025" />
+				<node x="149800" y="191252" />
+				<node x="148918" y="193221" />
+				<node x="146356" y="190607" />
+			</territory>
+			<territory name="innadril16_2423_jackpot036" minZ="-4015" maxZ="-3215">
+				<node x="148610" y="186216" />
+				<node x="151639" y="187203" />
+				<node x="150194" y="190459" />
+				<node x="148548" y="189326" />
+				<node x="147727" y="187992" />
+			</territory>
+			<territory name="innadril16_2423_jackpot037" minZ="-4015" maxZ="-3215">
+				<node x="156012" y="188259" />
+				<node x="156553" y="192427" />
+				<node x="151296" y="194570" />
+				<node x="149016" y="193424" />
+				<node x="151718" y="187182" />
+			</territory>
+			<territory name="innadril16_2423_jackpot038" minZ="-4015" maxZ="-3215">
+				<node x="152271" y="187608" />
+				<node x="155860" y="188844" />
+				<node x="156028" y="191775" />
+				<node x="151056" y="188937" />
+			</territory>
+			<territory name="innadril16_2423_jackpot039" minZ="-4015" maxZ="-3215">
+				<node x="156054" y="191853" />
+				<node x="156487" y="192409" />
+				<node x="152784" y="193915" />
+				<node x="151080" y="192774" />
+				<node x="150235" y="190680" />
+				<node x="150952" y="189053" />
+				<node x="153750" y="191170" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="42" />
+		</parameters>
+		<npc id="18665" count="20" respawnTime="360sec" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="rune09_2116_jackpot001m1" spawnByDefault="false">
+		<territories>
+			<territory name="rune09_2116_jackpot001" minZ="-2885" maxZ="-2335">
+				<node x="51088" y="-61979" />
+				<node x="51906" y="-61281" />
+				<node x="51096" y="-60374" />
+				<node x="49342" y="-60066" />
+				<node x="48950" y="-60699" />
+				<node x="49872" y="-61921" />
+			</territory>
+			<territory name="rune09_2116_jackpot002" minZ="-3394" maxZ="-2694">
+				<node x="53066" y="-60914" />
+				<node x="54969" y="-60537" />
+				<node x="53552" y="-58689" />
+				<node x="51986" y="-59406" />
+				<node x="51599" y="-60439" />
+			</territory>
+			<territory name="rune09_2116_jackpot003" minZ="-3734" maxZ="-2834">
+				<node x="55947" y="-59306" />
+				<node x="55857" y="-57736" />
+				<node x="55422" y="-57554" />
+				<node x="53718" y="-58754" />
+				<node x="55017" y="-60462" />
+			</territory>
+			<territory name="rune09_2116_jackpot004" minZ="-3364" maxZ="-2364">
+				<node x="50875" y="-59952" />
+				<node x="53186" y="-58121" />
+				<node x="52429" y="-57584" />
+				<node x="49356" y="-58742" />
+				<node x="49343" y="-59399" />
+			</territory>
+			<territory name="rune09_2116_jackpot005" minZ="-2822" maxZ="-2022">
+				<node x="47991" y="-58773" />
+				<node x="49889" y="-57367" />
+				<node x="48562" y="-55344" />
+				<node x="47061" y="-56908" />
+				<node x="46714" y="-58004" />
+			</territory>
+			<territory name="rune09_2116_jackpot006" minZ="-3099" maxZ="-2299">
+				<node x="49958" y="-57323" />
+				<node x="51530" y="-57076" />
+				<node x="51827" y="-55793" />
+				<node x="49874" y="-54770" />
+				<node x="48623" y="-55290" />
+			</territory>
+			<territory name="rune09_2116_jackpot007" minZ="-3622" maxZ="-2522">
+				<node x="55839" y="-56824" />
+				<node x="56094" y="-54794" />
+				<node x="55017" y="-53294" />
+				<node x="53072" y="-54320" />
+				<node x="53029" y="-56382" />
+				<node x="54195" y="-57695" />
+			</territory>
+			<territory name="rune09_2116_jackpot008" minZ="-3578" maxZ="-2778">
+				<node x="58000" y="-53340" />
+				<node x="58352" y="-51238" />
+				<node x="57194" y="-50956" />
+				<node x="55910" y="-51563" />
+				<node x="55215" y="-53245" />
+				<node x="56372" y="-54735" />
+			</territory>
+			<territory name="rune09_2116_jackpot009" minZ="-3607" maxZ="-2807">
+				<node x="59147" y="-57639" />
+				<node x="59410" y="-54956" />
+				<node x="58373" y="-54061" />
+				<node x="56759" y="-55546" />
+				<node x="56378" y="-57632" />
+				<node x="57310" y="-58768" />
+			</territory>
+			<territory name="rune09_2116_jackpot010" minZ="-3515" maxZ="-2715">
+				<node x="59981" y="-54556" />
+				<node x="60939" y="-53182" />
+				<node x="60726" y="-52341" />
+				<node x="59098" y="-52110" />
+				<node x="58513" y="-53596" />
+			</territory>
+			<territory name="rune09_2116_jackpot011" minZ="-3295" maxZ="-2595">
+				<node x="60753" y="-52237" />
+				<node x="61459" y="-51067" />
+				<node x="60988" y="-49341" />
+				<node x="59148" y="-50895" />
+				<node x="59142" y="-52067" />
+			</territory>
+			<territory name="rune09_2116_jackpot012" minZ="-3195" maxZ="-2495">
+				<node x="51547" y="-54171" />
+				<node x="52883" y="-52822" />
+				<node x="50208" y="-51055" />
+				<node x="50231" y="-53713" />
+			</territory>
+			<territory name="rune09_2116_jackpot013" minZ="-3582" maxZ="-2482">
+				<node x="52993" y="-52764" />
+				<node x="54593" y="-51652" />
+				<node x="52548" y="-49621" />
+				<node x="50566" y="-49198" />
+				<node x="50248" y="-50992" />
+			</territory>
+			<territory name="rune09_2116_jackpot014" minZ="-3762" maxZ="-2562">
+				<node x="58979" y="-50028" />
+				<node x="58254" y="-47746" />
+				<node x="55197" y="-46308" />
+				<node x="53374" y="-47521" />
+				<node x="53261" y="-49355" />
+				<node x="55040" y="-50952" />
+			</territory>
+			<territory name="rune09_2116_jackpot015" minZ="-3247" maxZ="-2347">
+				<node x="61271" y="-48011" />
+				<node x="62135" y="-44855" />
+				<node x="61207" y="-44065" />
+				<node x="58383" y="-47642" />
+				<node x="59055" y="-49908" />
+			</territory>
+			<territory name="rune09_2116_jackpot016" minZ="-3465" maxZ="-2165">
+				<node x="58049" y="-47430" />
+				<node x="59409" y="-45332" />
+				<node x="55094" y="-42164" />
+				<node x="54333" y="-44387" />
+				<node x="55252" y="-46179" />
+			</territory>
+			<territory name="rune09_2116_jackpot017" minZ="-3785" maxZ="-2485">
+				<node x="52416" y="-49303" />
+				<node x="52699" y="-45840" />
+				<node x="48978" y="-45027" />
+				<node x="48979" y="-47767" />
+				<node x="50416" y="-48949" />
+			</territory>
+			<territory name="rune09_2116_jackpot018" minZ="-3454" maxZ="-2054">
+				<node x="53057" y="-45111" />
+				<node x="53121" y="-42263" />
+				<node x="50824" y="-41678" />
+				<node x="50259" y="-44275" />
+				<node x="51907" y="-45600" />
+			</territory>
+			<territory name="rune09_2116_jackpot019" minZ="-2919" maxZ="-1519">
+				<node x="52766" y="-41986" />
+				<node x="51862" y="-38059" />
+				<node x="50873" y="-37668" />
+				<node x="48991" y="-38876" />
+				<node x="50845" y="-41514" />
+			</territory>
+			<territory name="rune09_2116_jackpot020" minZ="-3365" maxZ="-1965">
+				<node x="50050" y="-44770" />
+				<node x="50552" y="-42189" />
+				<node x="48201" y="-42970" />
+				<node x="47781" y="-44506" />
+				<node x="48779" y="-45614" />
+			</territory>
+			<territory name="rune09_2116_jackpot021" minZ="-2506" maxZ="-1506">
+				<node x="50214" y="-42130" />
+				<node x="48835" y="-39806" />
+				<node x="46697" y="-41050" />
+				<node x="46876" y="-42018" />
+				<node x="48051" y="-42834" />
+			</territory>
+			<territory name="rune09_2116_jackpot022" minZ="-2272" maxZ="-1372">
+				<node x="48841" y="-39600" />
+				<node x="47859" y="-38225" />
+				<node x="46734" y="-38134" />
+				<node x="45561" y="-39907" />
+				<node x="46630" y="-40855" />
+			</territory>
+			<territory name="rune09_2116_jackpot023" minZ="-2019" maxZ="-1219">
+				<node x="48083" y="-38016" />
+				<node x="47510" y="-35628" />
+				<node x="45908" y="-35733" />
+				<node x="45339" y="-36807" />
+				<node x="46689" y="-38068" />
+			</territory>
+			<territory name="rune09_2116_jackpot024" minZ="-2047" maxZ="-1047">
+				<node x="51808" y="-37216" />
+				<node x="51166" y="-35851" />
+				<node x="49675" y="-35182" />
+				<node x="47845" y="-35731" />
+				<node x="48247" y="-37978" />
+			</territory>
+			<territory name="rune09_2116_jackpot025" minZ="-3105" maxZ="-1905">
+				<node x="55328" y="-41060" />
+				<node x="54890" y="-39477" />
+				<node x="53638" y="-38835" />
+				<node x="52743" y="-39441" />
+				<node x="53558" y="-41751" />
+			</territory>
+			<territory name="rune09_2116_jackpot026" minZ="-3216" maxZ="-2616">
+				<node x="61742" y="-43011" />
+				<node x="61991" y="-41266" />
+				<node x="58288" y="-40739" />
+				<node x="55959" y="-41439" />
+				<node x="58733" y="-43587" />
+				<node x="60332" y="-43914" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="42" />
+		</parameters>
+		<npc id="18665" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="rune08_2215_jackpot001m1" spawnByDefault="false">
+		<territories>
+			<territory name="rune08_2215_jackpot001" minZ="-3844" maxZ="-3444">
+				<node x="65960" y="-72856" />
+				<node x="66924" y="-73488" />
+				<node x="67800" y="-73276" />
+				<node x="67940" y="-71072" />
+				<node x="65968" y="-70900" />
+			</territory>
+			<territory name="rune08_2215_jackpot002" minZ="-3852" maxZ="-3452">
+				<node x="68056" y="-73088" />
+				<node x="69044" y="-73008" />
+				<node x="69396" y="-71928" />
+				<node x="68812" y="-71364" />
+				<node x="68188" y="-72024" />
+			</territory>
+			<territory name="rune08_2215_jackpot003" minZ="-3836" maxZ="-3436">
+				<node x="69044" y="-73060" />
+				<node x="69940" y="-73552" />
+				<node x="71156" y="-73540" />
+				<node x="71216" y="-73204" />
+				<node x="69764" y="-71536" />
+				<node x="69412" y="-71892" />
+			</territory>
+			<territory name="rune08_2215_jackpot004" minZ="-3852" maxZ="-3452">
+				<node x="69260" y="-70704" />
+				<node x="70828" y="-70972" />
+				<node x="71980" y="-70864" />
+				<node x="70888" y="-69632" />
+				<node x="70056" y="-69804" />
+			</territory>
+			<territory name="rune08_2215_jackpot005" minZ="-3780" maxZ="-3380">
+				<node x="71760" y="-70592" />
+				<node x="74320" y="-71604" />
+				<node x="74780" y="-71432" />
+				<node x="75028" y="-70612" />
+				<node x="74212" y="-69976" />
+				<node x="73176" y="-69936" />
+			</territory>
+			<territory name="rune08_2215_jackpot006" minZ="-3944" maxZ="-3344">
+				<node x="71536" y="-76196" />
+				<node x="72268" y="-76628" />
+				<node x="73664" y="-75512" />
+				<node x="74284" y="-74416" />
+				<node x="73492" y="-74080" />
+				<node x="73124" y="-72896" />
+				<node x="71448" y="-73288" />
+				<node x="71316" y="-74956" />
+			</territory>
+			<territory name="rune08_2215_jackpot007" minZ="-3684" maxZ="-3284">
+				<node x="75084" y="-77432" />
+				<node x="76324" y="-76924" />
+				<node x="76508" y="-76224" />
+				<node x="75888" y="-75000" />
+				<node x="75388" y="-75408" />
+				<node x="75060" y="-74988" />
+				<node x="74756" y="-74956" />
+				<node x="74160" y="-75548" />
+				<node x="74296" y="-76800" />
+			</territory>
+			<territory name="rune08_2215_jackpot008" minZ="-3748" maxZ="-3348">
+				<node x="72616" y="-76388" />
+				<node x="74284" y="-76760" />
+				<node x="74176" y="-76036" />
+				<node x="73608" y="-75588" />
+			</territory>
+			<territory name="rune08_2215_jackpot009" minZ="-4128" maxZ="-3528">
+				<node x="70980" y="-77564" />
+				<node x="71940" y="-77340" />
+				<node x="72180" y="-76556" />
+				<node x="71524" y="-76196" />
+				<node x="70248" y="-77604" />
+				<node x="69532" y="-77344" />
+				<node x="69044" y="-77372" />
+				<node x="69192" y="-78008" />
+				<node x="69516" y="-78728" />
+				<node x="70108" y="-78600" />
+			</territory>
+			<territory name="rune08_2215_jackpot010" minZ="-3936" maxZ="-3536">
+				<node x="68176" y="-76156" />
+				<node x="68008" y="-76700" />
+				<node x="69084" y="-77212" />
+				<node x="69652" y="-77212" />
+				<node x="69496" y="-75156" />
+				<node x="68900" y="-74404" />
+				<node x="67768" y="-73332" />
+				<node x="67024" y="-73488" />
+				<node x="67100" y="-74412" />
+				<node x="67660" y="-75016" />
+				<node x="67644" y="-75804" />
+			</territory>
+			<territory name="rune08_2215_jackpot011" minZ="-4012" maxZ="-3412">
+				<node x="68300" y="-80764" />
+				<node x="69216" y="-80284" />
+				<node x="69480" y="-78732" />
+				<node x="69188" y="-78048" />
+				<node x="68196" y="-78320" />
+			</territory>
+			<territory name="rune08_2215_jackpot012" minZ="-3736" maxZ="-3136">
+				<node x="68104" y="-82572" />
+				<node x="68940" y="-82740" />
+				<node x="69052" y="-81668" />
+				<node x="68644" y="-81444" />
+				<node x="68664" y="-80560" />
+				<node x="68000" y="-81092" />
+				<node x="68004" y="-81712" />
+				<node x="68360" y="-81872" />
+			</territory>
+			<territory name="rune08_2215_jackpot013" minZ="-3596" maxZ="-3196">
+				<node x="69012" y="-83916" />
+				<node x="69628" y="-83472" />
+				<node x="70200" y="-84024" />
+				<node x="70676" y="-83480" />
+				<node x="70036" y="-82328" />
+				<node x="69056" y="-82332" />
+				<node x="68760" y="-83520" />
+			</territory>
+			<territory name="rune08_2215_jackpot014" minZ="-3406" maxZ="-2756">
+				<node x="69848" y="-85905" />
+				<node x="70465" y="-87023" />
+				<node x="71397" y="-86739" />
+				<node x="71088" y="-83960" />
+				<node x="70700" y="-83540" />
+				<node x="70369" y="-83937" />
+				<node x="70390" y="-85340" />
+			</territory>
+			<territory name="rune08_2215_jackpot019" minZ="-3670" maxZ="-2870">
+				<node x="73629" y="-85153" />
+				<node x="74553" y="-87344" />
+				<node x="76408" y="-87386" />
+				<node x="77500" y="-83431" />
+				<node x="74312" y="-81318" />
+			</territory>
+			<territory name="rune08_2215_jackpot020" minZ="-3668" maxZ="-3268">
+				<node x="77679" y="-83202" />
+				<node x="76434" y="-87439" />
+				<node x="77159" y="-88063" />
+				<node x="79596" y="-85651" />
+				<node x="80243" y="-85219" />
+				<node x="79319" y="-84012" />
+				<node x="79084" y="-84012" />
+				<node x="78960" y="-83810" />
+			</territory>
+			<territory name="rune08_2215_jackpot021" minZ="-3650" maxZ="-3150">
+				<node x="77360" y="-87914" />
+				<node x="80279" y="-89446" />
+				<node x="80726" y="-88495" />
+				<node x="81148" y="-86752" />
+				<node x="80152" y="-86311" />
+				<node x="79687" y="-85643" />
+			</territory>
+			<territory name="rune08_2215_jackpot022" minZ="-3633" maxZ="-3133">
+				<node x="80742" y="-88492" />
+				<node x="82294" y="-88648" />
+				<node x="82637" y="-87229" />
+				<node x="81186" y="-86736" />
+			</territory>
+			<territory name="rune08_2215_jackpot023" minZ="-3671" maxZ="-2671">
+				<node x="85662" y="-86733" />
+				<node x="84952" y="-85876" />
+				<node x="84284" y="-86185" />
+				<node x="83532" y="-85416" />
+				<node x="82104" y="-85480" />
+				<node x="81437" y="-86791" />
+				<node x="82803" y="-87248" />
+			</territory>
+			<territory name="rune08_2215_jackpot024" minZ="-3649" maxZ="-3149">
+				<node x="81770" y="-85463" />
+				<node x="83480" y="-85347" />
+				<node x="84239" y="-83592" />
+				<node x="84121" y="-81535" />
+				<node x="83828" y="-81212" />
+				<node x="83245" y="-81670" />
+				<node x="81870" y="-83824" />
+			</territory>
+			<territory name="rune08_2215_jackpot025" minZ="-3677" maxZ="-3177">
+				<node x="83785" y="-85311" />
+				<node x="84294" y="-85506" />
+				<node x="85524" y="-85232" />
+				<node x="85589" y="-82899" />
+				<node x="84289" y="-83589" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="42" />
+		</parameters>
+		<npc id="18665" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="rune08_2215_jackpot002m1" spawnByDefault="false">
+		<territories>
+			<territory name="rune08_2215_jackpot026" minZ="-3741" maxZ="-3241">
+				<node x="86957" y="-85894" />
+				<node x="87782" y="-85715" />
+				<node x="88577" y="-85084" />
+				<node x="88513" y="-84165" />
+				<node x="88777" y="-83258" />
+				<node x="88762" y="-82791" />
+				<node x="88358" y="-82471" />
+				<node x="85617" y="-82893" />
+				<node x="85529" y="-85318" />
+			</territory>
+			<territory name="rune08_2215_jackpot027" minZ="-3759" maxZ="-3259">
+				<node x="84238" y="-83461" />
+				<node x="87650" y="-82592" />
+				<node x="88285" y="-80006" />
+				<node x="87074" y="-78370" />
+				<node x="85599" y="-77853" />
+				<node x="85212" y="-78161" />
+				<node x="85284" y="-80287" />
+				<node x="84434" y="-80282" />
+			</territory>
+			<territory name="rune08_2215_jackpot028" minZ="-4090" maxZ="-3590">
+				<node x="77628" y="-80209" />
+				<node x="78645" y="-81181" />
+				<node x="79104" y="-81226" />
+				<node x="79951" y="-81882" />
+				<node x="81179" y="-81833" />
+				<node x="81841" y="-80844" />
+				<node x="78806" y="-78814" />
+				<node x="77702" y="-79763" />
+			</territory>
+			<territory name="rune08_2215_jackpot029" minZ="-4100" maxZ="-3600">
+				<node x="80168" y="-79730" />
+				<node x="81895" y="-80861" />
+				<node x="82942" y="-80175" />
+				<node x="83261" y="-79227" />
+				<node x="83242" y="-78208" />
+				<node x="82609" y="-77601" />
+			</territory>
+			<territory name="rune08_2215_jackpot030" minZ="-4099" maxZ="-3599">
+				<node x="78729" y="-78762" />
+				<node x="80148" y="-79736" />
+				<node x="81366" y="-78671" />
+				<node x="79432" y="-77448" />
+				<node x="78626" y="-78197" />
+			</territory>
+			<territory name="rune08_2215_jackpot031" minZ="-4088" maxZ="-3588">
+				<node x="79355" y="-77342" />
+				<node x="80193" y="-78027" />
+				<node x="81671" y="-76234" />
+				<node x="79435" y="-75319" />
+			</territory>
+			<territory name="rune08_2215_jackpot032" minZ="-3687" maxZ="-2687">
+				<node x="78044" y="-74440" />
+				<node x="79325" y="-75461" />
+				<node x="79577" y="-74900" />
+				<node x="77962" y="-73814" />
+			</territory>
+			<territory name="rune08_2215_jackpot033" minZ="-3232" maxZ="-2732">
+				<node x="77164" y="-74619" />
+				<node x="78010" y="-74443" />
+				<node x="77906" y="-73827" />
+				<node x="76829" y="-73812" />
+				<node x="75997" y="-74384" />
+			</territory>
+			<territory name="rune08_2215_jackpot034" minZ="-3643" maxZ="-3143">
+				<node x="79147" y="-71653" />
+				<node x="81537" y="-71580" />
+				<node x="81503" y="-70892" />
+				<node x="80348" y="-70935" />
+				<node x="78975" y="-71184" />
+			</territory>
+			<territory name="rune08_2215_jackpot035" minZ="-3599" maxZ="-3099">
+				<node x="81275" y="-71963" />
+				<node x="83200" y="-72338" />
+				<node x="83501" y="-71889" />
+				<node x="83166" y="-71059" />
+				<node x="82353" y="-70915" />
+				<node x="81784" y="-71240" />
+			</territory>
+			<territory name="rune08_2215_jackpot036" minZ="-3649" maxZ="-3149">
+				<node x="83244" y="-72376" />
+				<node x="84611" y="-73518" />
+				<node x="85195" y="-73362" />
+				<node x="84243" y="-72047" />
+				<node x="83520" y="-71953" />
+			</territory>
+			<territory name="rune08_2215_jackpot037" minZ="-3641" maxZ="-3141">
+				<node x="84752" y="-75144" />
+				<node x="85179" y="-75461" />
+				<node x="87043" y="-74297" />
+				<node x="85213" y="-73389" />
+				<node x="84662" y="-73572" />
+			</territory>
+			<territory name="rune08_2215_jackpot038" minZ="-3643" maxZ="-3143">
+				<node x="83685" y="-76524" />
+				<node x="84586" y="-76172" />
+				<node x="85082" y="-75558" />
+				<node x="84693" y="-75286" />
+				<node x="84116" y="-75328" />
+				<node x="83818" y="-75707" />
+			</territory>
+			<territory name="rune08_2215_jackpot039" minZ="-3731" maxZ="-3231">
+				<node x="85356" y="-73519" />
+				<node x="87083" y="-74368" />
+				<node x="88146" y="-73582" />
+				<node x="88647" y="-72382" />
+				<node x="86223" y="-72659" />
+			</territory>
+			<territory name="rune08_2215_jackpot040" minZ="-3758" maxZ="-3258">
+				<node x="87937" y="-74679" />
+				<node x="89056" y="-75558" />
+				<node x="90188" y="-75175" />
+				<node x="91667" y="-74427" />
+				<node x="91095" y="-73649" />
+				<node x="89208" y="-72414" />
+				<node x="88638" y="-72456" />
+				<node x="87769" y="-74174" />
+			</territory>
+			<territory name="rune08_2215_jackpot041" minZ="-3860" maxZ="-3360">
+				<node x="89249" y="-79593" />
+				<node x="91365" y="-79682" />
+				<node x="91747" y="-78362" />
+				<node x="90662" y="-76007" />
+				<node x="89176" y="-75890" />
+				<node x="88257" y="-76405" />
+				<node x="87688" y="-77637" />
+				<node x="88103" y="-78865" />
+			</territory>
+			<territory name="rune08_2215_jackpot042" minZ="-2956" maxZ="-2456">
+				<node x="91287" y="-83853" />
+				<node x="92362" y="-84272" />
+				<node x="93800" y="-83294" />
+				<node x="94358" y="-82637" />
+				<node x="94100" y="-81251" />
+				<node x="93036" y="-80661" />
+				<node x="90644" y="-82302" />
+			</territory>
+			<territory name="rune08_2215_jackpot045" minZ="-3463" maxZ="-2963">
+				<node x="78478" y="-93416" />
+				<node x="79908" y="-93203" />
+				<node x="79997" y="-91104" />
+				<node x="79092" y="-91179" />
+				<node x="78424" y="-90743" />
+				<node x="77935" y="-90796" />
+				<node x="77869" y="-92546" />
+			</territory>
+			<territory name="rune08_2215_jackpot046" minZ="-3189" maxZ="-2689">
+				<node x="80778" y="-93742" />
+				<node x="81364" y="-93315" />
+				<node x="81817" y="-91958" />
+				<node x="80773" y="-90327" />
+				<node x="79896" y="-90977" />
+				<node x="79966" y="-93160" />
+				<node x="80306" y="-93719" />
+			</territory>
+			<territory name="rune08_2215_jackpot047" minZ="-3185" maxZ="-2685">
+				<node x="82217" y="-92707" />
+				<node x="83333" y="-92232" />
+				<node x="83325" y="-91686" />
+				<node x="82636" y="-91737" />
+				<node x="81697" y="-92468" />
+			</territory>
+			<territory name="rune08_2215_jackpot048" minZ="-3181" maxZ="-2681">
+				<node x="82424" y="-91122" />
+				<node x="83760" y="-91018" />
+				<node x="83489" y="-90641" />
+				<node x="81631" y="-90743" />
+				<node x="81170" y="-90952" />
+				<node x="81813" y="-91913" />
+			</territory>
+			<territory name="rune08_2215_jackpot049" minZ="-2870" maxZ="-2370">
+				<node x="83787" y="-91036" />
+				<node x="85232" y="-91288" />
+				<node x="85078" y="-89241" />
+				<node x="83631" y="-88964" />
+				<node x="83003" y="-88911" />
+				<node x="82871" y="-89394" />
+			</territory>
+			<territory name="rune08_2215_jackpot050" minZ="-2804" maxZ="-2304">
+				<node x="84119" y="-91820" />
+				<node x="84595" y="-92080" />
+				<node x="84987" y="-91676" />
+				<node x="85019" y="-91199" />
+				<node x="84492" y="-91113" />
+			</territory>
+			<territory name="rune08_2215_jackpot051" minZ="-2897" maxZ="-2397">
+				<node x="85307" y="-91286" />
+				<node x="86811" y="-91035" />
+				<node x="87167" y="-88717" />
+				<node x="86028" y="-88533" />
+				<node x="85500" y="-88622" />
+				<node x="85092" y="-89252" />
+			</territory>
+			<territory name="rune08_2215_jackpot052" minZ="-2930" maxZ="-2430">
+				<node x="88072" y="-89474" />
+				<node x="89186" y="-89082" />
+				<node x="88713" y="-88571" />
+				<node x="87853" y="-89143" />
+				<node x="87043" y="-88933" />
+				<node x="86961" y="-89503" />
+			</territory>
+			<territory name="rune08_2215_jackpot053" minZ="-2843" maxZ="-2343">
+				<node x="90927" y="-92587" />
+				<node x="91863" y="-92196" />
+				<node x="91678" y="-90887" />
+				<node x="90901" y="-90191" />
+				<node x="89568" y="-90506" />
+				<node x="88921" y="-91349" />
+				<node x="88727" y="-92265" />
+				<node x="89317" y="-92516" />
+				<node x="89587" y="-91824" />
+				<node x="90018" y="-92451" />
+				<node x="90581" y="-92031" />
+			</territory>
+			<territory name="rune08_2215_jackpot054" minZ="-2842" maxZ="-2342">
+				<node x="91878" y="-92188" />
+				<node x="92490" y="-92413" />
+				<node x="92813" y="-91529" />
+				<node x="92642" y="-90081" />
+				<node x="92261" y="-89891" />
+				<node x="91907" y="-90339" />
+				<node x="91689" y="-90899" />
+			</territory>
+			<territory name="rune08_2215_jackpot055" minZ="-2846" maxZ="-2346">
+				<node x="93591" y="-91352" />
+				<node x="94203" y="-91378" />
+				<node x="94473" y="-90789" />
+				<node x="94463" y="-90306" />
+				<node x="92655" y="-90158" />
+				<node x="92835" y="-91514" />
+				<node x="93598" y="-91935" />
+			</territory>
+			<territory name="rune08_2215_jackpot056" minZ="-2846" maxZ="-2346">
+				<node x="97069" y="-91116" />
+				<node x="97413" y="-90680" />
+				<node x="97340" y="-89962" />
+				<node x="97685" y="-89667" />
+				<node x="97125" y="-88990" />
+				<node x="95886" y="-88976" />
+				<node x="94521" y="-90316" />
+				<node x="94505" y="-90812" />
+				<node x="95439" y="-91419" />
+				<node x="96024" y="-91524" />
+			</territory>
+			<territory name="rune08_2215_jackpot057" minZ="-2834" maxZ="-2334">
+				<node x="95893" y="-88948" />
+				<node x="97117" y="-88969" />
+				<node x="97360" y="-88687" />
+				<node x="95887" y="-86653" />
+				<node x="95411" y="-87058" />
+			</territory>
+			<territory name="rune08_2215_jackpot058" minZ="-2894" maxZ="-2394">
+				<node x="95339" y="-87076" />
+				<node x="95800" y="-86680" />
+				<node x="95849" y="-85825" />
+				<node x="95570" y="-85670" />
+				<node x="95138" y="-85662" />
+				<node x="94783" y="-86082" />
+				<node x="95061" y="-87010" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="42" />
+		</parameters>
+		<npc id="18665" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_80_2115_jackpot001m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_luckpy_80_2115_01" minZ="-2990" maxZ="-2590">
+				<node x="50766" y="-83820" />
+				<node x="51710" y="-83144" />
+				<node x="51630" y="-82540" />
+				<node x="50474" y="-82724" />
+				<node x="50414" y="-83348" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_02" minZ="-2967" maxZ="-2567">
+				<node x="50662" y="-82655" />
+				<node x="51634" y="-82511" />
+				<node x="51846" y="-82231" />
+				<node x="50766" y="-82315" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_03" minZ="-2964" maxZ="-2664">
+				<node x="50493" y="-82166" />
+				<node x="51673" y="-82210" />
+				<node x="52133" y="-81826" />
+				<node x="51869" y="-80954" />
+				<node x="50865" y="-81498" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_04" minZ="-2870" maxZ="-2670">
+				<node x="53506" y="-82043" />
+				<node x="54002" y="-81563" />
+				<node x="52982" y="-80955" />
+				<node x="51878" y="-80911" />
+				<node x="52202" y="-82011" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_05" minZ="-2830" maxZ="-2530">
+				<node x="54118" y="-83977" />
+				<node x="54402" y="-83229" />
+				<node x="54290" y="-82013" />
+				<node x="53386" y="-82593" />
+				<node x="53118" y="-83213" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_06" minZ="-2805" maxZ="-2605">
+				<node x="52847" y="-83508" />
+				<node x="53451" y="-84224" />
+				<node x="53875" y="-83844" />
+				<node x="53111" y="-83244" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_07" minZ="-2773" maxZ="-2573">
+				<node x="52827" y="-84671" />
+				<node x="53423" y="-84235" />
+				<node x="52827" y="-83487" />
+				<node x="52375" y="-83607" />
+				<node x="52139" y="-84719" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_08" minZ="-2815" maxZ="-2615">
+				<node x="51292" y="-84509" />
+				<node x="52124" y="-84741" />
+				<node x="52340" y="-83613" />
+				<node x="51956" y="-83425" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_09" minZ="-2863" maxZ="-2663">
+				<node x="50753" y="-83825" />
+				<node x="51289" y="-84497" />
+				<node x="51833" y="-83605" />
+				<node x="51529" y="-83281" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_10" minZ="-3488" maxZ="-3188">
+				<node x="46054" y="-82814" />
+				<node x="47738" y="-82694" />
+				<node x="47742" y="-81018" />
+				<node x="46178" y="-81002" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_11" minZ="-3368" maxZ="-2868">
+				<node x="48382" y="-83582" />
+				<node x="50158" y="-83434" />
+				<node x="50466" y="-81354" />
+				<node x="49406" y="-80342" />
+				<node x="48494" y="-81530" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_12" minZ="-3261" maxZ="-2861">
+				<node x="50970" y="-81273" />
+				<node x="51866" y="-80729" />
+				<node x="51478" y="-79149" />
+				<node x="50702" y="-79389" />
+				<node x="49774" y="-80053" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_13" minZ="-3513" maxZ="-2713">
+				<node x="52066" y="-80740" />
+				<node x="52914" y="-80724" />
+				<node x="53678" y="-78236" />
+				<node x="51534" y="-78384" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_14" minZ="-3451" maxZ="-2751">
+				<node x="53341" y="-80791" />
+				<node x="54465" y="-81651" />
+				<node x="56257" y="-80019" />
+				<node x="54249" y="-78367" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_15" minZ="-3045" maxZ="-2645">
+				<node x="56294" y="-82914" />
+				<node x="56714" y="-82334" />
+				<node x="55686" y="-80966" />
+				<node x="54502" y="-81878" />
+				<node x="54674" y="-83242" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_16" minZ="-2826" maxZ="-2426">
+				<node x="55045" y="-85522" />
+				<node x="57409" y="-85298" />
+				<node x="57013" y="-83306" />
+				<node x="54809" y="-83822" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_17" minZ="-2775" maxZ="-2475">
+				<node x="52423" y="-87065" />
+				<node x="54595" y="-85769" />
+				<node x="53495" y="-84653" />
+				<node x="52415" y="-84941" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_18" minZ="-2515" maxZ="-2315">
+				<node x="52251" y="-88676" />
+				<node x="54215" y="-88756" />
+				<node x="54479" y="-87720" />
+				<node x="54067" y="-87204" />
+				<node x="52299" y="-87376" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_19" minZ="-2575" maxZ="-2375">
+				<node x="50099" y="-88455" />
+				<node x="51723" y="-88691" />
+				<node x="51811" y="-87395" />
+				<node x="50451" y="-87167" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_20" minZ="-2894" maxZ="-2494">
+				<node x="49920" y="-86767" />
+				<node x="51848" y="-86551" />
+				<node x="51996" y="-84951" />
+				<node x="51116" y="-84583" />
+				<node x="49584" y="-86387" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_21" minZ="-2802" maxZ="-2502">
+				<node x="48739" y="-87172" />
+				<node x="49831" y="-88004" />
+				<node x="50027" y="-87188" />
+				<node x="49247" y="-86636" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_22" minZ="-3110" maxZ="-2910">
+				<node x="48679" y="-86006" />
+				<node x="49567" y="-84798" />
+				<node x="49803" y="-83994" />
+				<node x="47447" y="-84426" />
+				<node x="47567" y="-84898" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_23" minZ="-2213" maxZ="-2013">
+				<node x="52302" y="-90953" />
+				<node x="52918" y="-90945" />
+				<node x="53998" y="-89541" />
+				<node x="52274" y="-89413" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_24" minZ="-2223" maxZ="-2023">
+				<node x="51169" y="-93088" />
+				<node x="52241" y="-93656" />
+				<node x="53409" y="-91964" />
+				<node x="51297" y="-92504" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_25" minZ="-2525" maxZ="-2125">
+				<node x="48689" y="-91413" />
+				<node x="51285" y="-91445" />
+				<node x="51317" y="-88757" />
+				<node x="48549" y="-88849" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_26" minZ="-2728" maxZ="-2528">
+				<node x="45432" y="-90970" />
+				<node x="46608" y="-92050" />
+				<node x="47548" y="-91674" />
+				<node x="47072" y="-90342" />
+				<node x="45796" y="-90230" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_27" minZ="-2429" maxZ="-2229">
+				<node x="44087" y="-93439" />
+				<node x="45539" y="-94279" />
+				<node x="45999" y="-93423" />
+				<node x="45927" y="-92951" />
+				<node x="44415" y="-91911" />
+				<node x="43839" y="-91943" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_28" minZ="-2681" maxZ="-2481">
+				<node x="47011" y="-88806" />
+				<node x="47779" y="-87318" />
+				<node x="47563" y="-86754" />
+				<node x="46619" y="-85946" />
+				<node x="45131" y="-86946" />
+				<node x="45439" y="-88234" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_29" minZ="-3548" maxZ="-3248">
+				<node x="52862" y="-76747" />
+				<node x="54218" y="-76727" />
+				<node x="54894" y="-75195" />
+				<node x="54522" y="-74767" />
+				<node x="52726" y="-74807" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_30" minZ="-3505" maxZ="-3205">
+				<node x="50483" y="-77693" />
+				<node x="51779" y="-77393" />
+				<node x="51559" y="-75785" />
+				<node x="49995" y="-76245" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_31" minZ="-3441" maxZ="-3241">
+				<node x="50723" y="-76012" />
+				<node x="51551" y="-75760" />
+				<node x="51431" y="-75228" />
+				<node x="50595" y="-75376" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_32" minZ="-3567" maxZ="-3367">
+				<node x="48825" y="-76661" />
+				<node x="49353" y="-76429" />
+				<node x="49165" y="-75973" />
+				<node x="48701" y="-76121" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_33" minZ="-3564" maxZ="-3364">
+				<node x="48762" y="-78785" />
+				<node x="49866" y="-77889" />
+				<node x="49474" y="-76897" />
+				<node x="48982" y="-77029" />
+				<node x="48254" y="-78109" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_34" minZ="-3622" maxZ="-3272">
+				<node x="54324" y="-78291" />
+				<node x="55036" y="-78799" />
+				<node x="57280" y="-75647" />
+				<node x="56452" y="-75163" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_35" minZ="-3637" maxZ="-3437">
+				<node x="56315" y="-77041" />
+				<node x="56511" y="-77213" />
+				<node x="57043" y="-76417" />
+				<node x="56835" y="-76261" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_36" minZ="-3574" maxZ="-3174">
+				<node x="58468" y="-78063" />
+				<node x="59168" y="-77559" />
+				<node x="58436" y="-76487" />
+				<node x="57556" y="-75923" />
+				<node x="57144" y="-76467" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_37" minZ="-3412" maxZ="-3012">
+				<node x="57434" y="-81220" />
+				<node x="58462" y="-80008" />
+				<node x="57390" y="-78580" />
+				<node x="56174" y="-79840" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_38" minZ="-3236" maxZ="-3036">
+				<node x="56864" y="-81598" />
+				<node x="57392" y="-81214" />
+				<node x="56448" y="-80170" />
+				<node x="56024" y="-80582" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_39" minZ="-2781" maxZ="-2581">
+				<node x="58021" y="-84387" />
+				<node x="59765" y="-84307" />
+				<node x="59621" y="-82547" />
+				<node x="57645" y="-83183" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_40" minZ="-2345" maxZ="-2145">
+				<node x="56430" y="-87707" />
+				<node x="58482" y="-87727" />
+				<node x="59786" y="-86343" />
+				<node x="57766" y="-86295" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2115_41" minZ="-3591" maxZ="-3391">
+				<node x="45090" y="-79702" />
+				<node x="45562" y="-80298" />
+				<node x="47342" y="-80270" />
+				<node x="48186" y="-79274" />
+				<node x="47122" y="-78094" />
+				<node x="45898" y="-77878" />
+				<node x="45090" y="-78454" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_80_2220_jackpot001m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_luckpy_80_2220_doma01" minZ="-3512" maxZ="-3112">
+				<node x="85439" y="95696" />
+				<node x="84086" y="95526" />
+				<node x="83051" y="95004" />
+				<node x="83248" y="92984" />
+				<node x="85144" y="92799" />
+				<node x="89859" y="93553" />
+				<node x="86919" y="95409" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma02" minZ="-3380" maxZ="-3080">
+				<node x="87160" y="89628" />
+				<node x="90161" y="89872" />
+				<node x="90176" y="93580" />
+				<node x="85156" y="92788" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma03" minZ="-3548" maxZ="-3148">
+				<node x="90194" y="90193" />
+				<node x="94901" y="90359" />
+				<node x="94883" y="91074" />
+				<node x="95510" y="91111" />
+				<node x="94697" y="92266" />
+				<node x="92940" y="93410" />
+				<node x="90191" y="93580" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma04" minZ="-3680" maxZ="-3180">
+				<node x="89982" y="86149" />
+				<node x="94225" y="86887" />
+				<node x="96014" y="88663" />
+				<node x="95948" y="89758" />
+				<node x="95591" y="90355" />
+				<node x="90307" y="90177" />
+				<node x="90295" y="87920" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma05" minZ="-3788" maxZ="-3288">
+				<node x="89934" y="82096" />
+				<node x="94266" y="82945" />
+				<node x="94058" y="84326" />
+				<node x="93810" y="86699" />
+				<node x="90142" y="86074" />
+				<node x="89755" y="83657" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma06" minZ="-3644" maxZ="-3044">
+				<node x="94708" y="78626" />
+				<node x="94588" y="80744" />
+				<node x="94050" y="81312" />
+				<node x="94190" y="82850" />
+				<node x="89935" y="81964" />
+				<node x="90070" y="80363" />
+				<node x="90082" y="78122" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma07" minZ="-3640" maxZ="-3040">
+				<node x="90067" y="74941" />
+				<node x="92412" y="73948" />
+				<node x="94417" y="75628" />
+				<node x="94604" y="78552" />
+				<node x="90078" y="78075" />
+				<node x="90098" y="76282" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma08" minZ="-3780" maxZ="-3180">
+				<node x="83278" y="81946" />
+				<node x="84183" y="78534" />
+				<node x="90000" y="80347" />
+				<node x="89686" y="83454" />
+				<node x="87995" y="82844" />
+				<node x="87447" y="82420" />
+				<node x="86586" y="82269" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma09" minZ="-3752" maxZ="-3252">
+				<node x="84713" y="76214" />
+				<node x="90051" y="76279" />
+				<node x="90023" y="80279" />
+				<node x="84214" y="78459" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma10" minZ="-3716" maxZ="-3116">
+				<node x="89999" y="73969" />
+				<node x="90071" y="76239" />
+				<node x="84745" y="76174" />
+				<node x="85418" y="73245" />
+				<node x="86572" y="72032" />
+				<node x="87844" y="71986" />
+				<node x="88920" y="73066" />
+				<node x="88848" y="74410" />
+				<node x="88848" y="74410" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma11" minZ="-3780" maxZ="-3080">
+				<node x="79693" y="78474" />
+				<node x="84126" y="78442" />
+				<node x="83204" y="82112" />
+				<node x="83012" y="83447" />
+				<node x="80916" y="83668" />
+				<node x="79400" y="80996" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_doma12" minZ="-3780" maxZ="-3180">
+				<node x="84052" y="74360" />
+				<node x="85353" y="73299" />
+				<node x="84220" y="78339" />
+				<node x="79100" y="78407" />
+				<node x="79933" y="76452" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_80_2220_jackpot002m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_luckpy_80_2219_a01" minZ="-3586" maxZ="-3086">
+				<node x="88022" y="55406" />
+				<node x="88651" y="55406" />
+				<node x="88651" y="56613" />
+				<node x="88022" y="56613" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_a02" minZ="-3614" maxZ="-3114">
+				<node x="89120" y="55411" />
+				<node x="89765" y="55416" />
+				<node x="89739" y="56646" />
+				<node x="89099" y="56663" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_a03" minZ="-3572" maxZ="-3272">
+				<node x="90113" y="55733" />
+				<node x="90752" y="55738" />
+				<node x="90761" y="56632" />
+				<node x="90106" y="56639" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_a04" minZ="-3734" maxZ="-3434">
+				<node x="86976" y="56865" />
+				<node x="87583" y="56846" />
+				<node x="87611" y="58057" />
+				<node x="86979" y="58066" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_a05" minZ="-3724" maxZ="-3424">
+				<node x="88008" y="56919" />
+				<node x="88700" y="56914" />
+				<node x="88729" y="58043" />
+				<node x="88012" y="58054" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_a06" minZ="-3686" maxZ="-3386">
+				<node x="89073" y="57000" />
+				<node x="89744" y="56992" />
+				<node x="89740" y="58051" />
+				<node x="89059" y="58048" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_b01" minZ="-3487" maxZ="-3187">
+				<node x="84520" y="58310" />
+				<node x="85619" y="58279" />
+				<node x="85652" y="59012" />
+				<node x="84481" y="59021" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_b02" minZ="-3475" maxZ="-3175">
+				<node x="84670" y="59354" />
+				<node x="85670" y="59385" />
+				<node x="85662" y="60057" />
+				<node x="84657" y="60081" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_b03" minZ="-3490" maxZ="-3190">
+				<node x="84630" y="60435" />
+				<node x="85693" y="60429" />
+				<node x="85707" y="61084" />
+				<node x="84630" y="61118" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_b04" minZ="-3537" maxZ="-3237">
+				<node x="83247" y="58911" />
+				<node x="84251" y="58916" />
+				<node x="84255" y="59570" />
+				<node x="83243" y="59574" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_b05" minZ="-3552" maxZ="-3252">
+				<node x="83127" y="59888" />
+				<node x="84258" y="59879" />
+				<node x="84277" y="60579" />
+				<node x="83529" y="60573" />
+				<node x="83355" y="60323" />
+				<node x="83140" y="60315" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_c01" minZ="-3731" maxZ="-3431">
+				<node x="79316" y="62263" />
+				<node x="79989" y="62251" />
+				<node x="79999" y="63295" />
+				<node x="79324" y="63302" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_c02" minZ="-3740" maxZ="-3440">
+				<node x="80403" y="62290" />
+				<node x="81009" y="62287" />
+				<node x="81046" y="63307" />
+				<node x="80415" y="63311" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_c03" minZ="-3647" maxZ="-3347">
+				<node x="81479" y="62292" />
+				<node x="82108" y="62288" />
+				<node x="82126" y="63435" />
+				<node x="81476" y="63440" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_c04" minZ="-3591" maxZ="-3291">
+				<node x="82518" y="62280" />
+				<node x="83143" y="62262" />
+				<node x="83123" y="63345" />
+				<node x="82537" y="63352" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_d01" minZ="-3380" maxZ="-3080">
+				<node x="91519" y="61149" />
+				<node x="92680" y="61123" />
+				<node x="92688" y="61906" />
+				<node x="91513" y="61926" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_d02" minZ="-3340" maxZ="-3040">
+				<node x="91519" y="62271" />
+				<node x="92564" y="62260" />
+				<node x="92575" y="62935" />
+				<node x="91512" y="62922" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_d03" minZ="-3395" maxZ="-3095">
+				<node x="91521" y="63323" />
+				<node x="92531" y="63318" />
+				<node x="92535" y="63924" />
+				<node x="91522" y="63917" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_d04" minZ="-3473" maxZ="-3173">
+				<node x="90004" y="61655" />
+				<node x="91003" y="61657" />
+				<node x="91010" y="62342" />
+				<node x="90009" y="62354" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_d05" minZ="-3416" maxZ="-3116">
+				<node x="90075" y="62718" />
+				<node x="91039" y="62801" />
+				<node x="91057" y="63433" />
+				<node x="90073" y="63385" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2219_d06" minZ="-3577" maxZ="-3277">
+				<node x="90099" y="63741" />
+				<node x="91206" y="63790" />
+				<node x="91691" y="64442" />
+				<node x="90100" y="64455" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_e01" minZ="-3247" maxZ="-3047">
+				<node x="77262" y="65822" />
+				<node x="77904" y="65820" />
+				<node x="77908" y="66849" />
+				<node x="77265" y="66858" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_e02" minZ="-3256" maxZ="-3056">
+				<node x="78308" y="65814" />
+				<node x="78917" y="65808" />
+				<node x="78930" y="66837" />
+				<node x="78305" y="66842" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_e03" minZ="-3291" maxZ="-3091">
+				<node x="79333" y="65807" />
+				<node x="80008" y="65790" />
+				<node x="80042" y="66836" />
+				<node x="79338" y="66853" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_e04" minZ="-3252" maxZ="-3052">
+				<node x="77707" y="67120" />
+				<node x="78482" y="67114" />
+				<node x="78494" y="68117" />
+				<node x="77676" y="68113" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_e05" minZ="-3262" maxZ="-3062">
+				<node x="78806" y="67150" />
+				<node x="79410" y="67139" />
+				<node x="79379" y="67970" />
+				<node x="78833" y="67972" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_f01" minZ="-3047" maxZ="-2847">
+				<node x="83367" y="66627" />
+				<node x="84259" y="66613" />
+				<node x="84259" y="67298" />
+				<node x="83375" y="67303" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_f02" minZ="-3048" maxZ="-2848">
+				<node x="83356" y="67691" />
+				<node x="84188" y="67691" />
+				<node x="84189" y="68266" />
+				<node x="83347" y="68276" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_f03" minZ="-3059" maxZ="-2859">
+				<node x="82019" y="66128" />
+				<node x="82919" y="66120" />
+				<node x="82937" y="66726" />
+				<node x="82013" y="66735" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_f04" minZ="-3070" maxZ="-2870">
+				<node x="82034" y="67204" />
+				<node x="82957" y="67191" />
+				<node x="82976" y="67768" />
+				<node x="82025" y="67786" />
+			</territory>
+			<territory name="luckpy_luckpy_80_2220_f05" minZ="-3089" maxZ="-2789">
+				<node x="82020" y="68243" />
+				<node x="83010" y="68231" />
+				<node x="83023" y="68791" />
+				<node x="82029" y="68824" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_80_2223_jackpot001m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_80_2223_01" minZ="-3826" maxZ="-3426">
+				<node x="86180" y="173791" />
+				<node x="88480" y="174476" />
+				<node x="87699" y="177128" />
+				<node x="84267" y="175153" />
+			</territory>
+			<territory name="luckpy_80_2223_02" minZ="-3852" maxZ="-3352">
+				<node x="87008" y="171570" />
+				<node x="89212" y="173244" />
+				<node x="88506" y="174416" />
+				<node x="86215" y="173747" />
+			</territory>
+			<territory name="luckpy_80_2223_03" minZ="-3832" maxZ="-3232">
+				<node x="89117" y="169838" />
+				<node x="90325" y="170779" />
+				<node x="89247" y="173213" />
+				<node x="87034" y="171532" />
+			</territory>
+			<territory name="luckpy_80_2223_04" minZ="-3858" maxZ="-3358">
+				<node x="90427" y="170739" />
+				<node x="93181" y="170063" />
+				<node x="93832" y="172414" />
+				<node x="91757" y="173561" />
+				<node x="89664" y="172479" />
+			</territory>
+			<territory name="luckpy_80_2223_05" minZ="-3858" maxZ="-3058">
+				<node x="89678" y="172591" />
+				<node x="91883" y="173685" />
+				<node x="91663" y="175809" />
+				<node x="88604" y="174429" />
+			</territory>
+			<territory name="luckpy_80_2223_06" minZ="-3858" maxZ="-3058">
+				<node x="88559" y="174510" />
+				<node x="91656" y="175880" />
+				<node x="91366" y="178955" />
+				<node x="87930" y="176732" />
+			</territory>
+			<territory name="luckpy_80_2223_07" minZ="-3851" maxZ="-3251">
+				<node x="83979" y="175112" />
+				<node x="87985" y="177447" />
+				<node x="85979" y="179398" />
+				<node x="83946" y="177584" />
+			</territory>
+			<territory name="luckpy_80_2223_08" minZ="-3858" maxZ="-3058">
+				<node x="88106" y="177491" />
+				<node x="91621" y="179679" />
+				<node x="89686" y="181072" />
+				<node x="86057" y="179457" />
+			</territory>
+			<territory name="luckpy_80_2223_09" minZ="-3851" maxZ="-3151">
+				<node x="84135" y="177885" />
+				<node x="85931" y="179509" />
+				<node x="83245" y="182584" />
+				<node x="81678" y="180675" />
+			</territory>
+			<territory name="luckpy_80_2223_10" minZ="-3858" maxZ="-3258">
+				<node x="86043" y="179582" />
+				<node x="88295" y="180662" />
+				<node x="85429" y="184440" />
+				<node x="83421" y="182615" />
+			</territory>
+			<territory name="luckpy_80_2223_11" minZ="-3858" maxZ="-3258">
+				<node x="88431" y="180662" />
+				<node x="89608" y="181147" />
+				<node x="90685" y="183645" />
+				<node x="88409" y="184694" />
+				<node x="85977" y="183927" />
+			</territory>
+			<territory name="luckpy_80_2223_12" minZ="-3832" maxZ="-2632">
+				<node x="78188" y="187653" />
+				<node x="79462" y="189380" />
+				<node x="78748" y="191326" />
+				<node x="76783" y="191234" />
+				<node x="74909" y="189386" />
+			</territory>
+			<territory name="luckpy_80_2223_13" minZ="-3851" maxZ="-3151">
+				<node x="78496" y="180900" />
+				<node x="81584" y="180740" />
+				<node x="83087" y="182623" />
+				<node x="79505" y="185210" />
+				<node x="78766" y="183107" />
+			</territory>
+			<territory name="luckpy_80_2223_14" minZ="-3858" maxZ="-3458">
+				<node x="83179" y="182702" />
+				<node x="85369" y="184509" />
+				<node x="83234" y="186671" />
+				<node x="79975" y="185092" />
+			</territory>
+			<territory name="luckpy_80_2223_15" minZ="-3858" maxZ="-3358">
+				<node x="79864" y="185269" />
+				<node x="83082" y="186808" />
+				<node x="80212" y="189665" />
+				<node x="79034" y="188388" />
+			</territory>
+			<territory name="luckpy_80_2223_16" minZ="-3858" maxZ="-3358">
+				<node x="83320" y="186841" />
+				<node x="86405" y="189543" />
+				<node x="83352" y="191165" />
+				<node x="80195" y="189874" />
+			</territory>
+			<territory name="luckpy_80_2223_17" minZ="-3858" maxZ="-3358">
+				<node x="85891" y="184137" />
+				<node x="88441" y="184879" />
+				<node x="87932" y="186897" />
+				<node x="85153" y="188156" />
+				<node x="83328" y="186734" />
+			</territory>
+			<territory name="luckpy_80_2223_18" minZ="-3858" maxZ="-3358">
+				<node x="79410" y="189736" />
+				<node x="83273" y="191230" />
+				<node x="79896" y="192547" />
+				<node x="78844" y="191557" />
+			</territory>
+			<territory name="luckpy_80_2223_19" minZ="-3898" maxZ="-3098">
+				<node x="79185" y="192228" />
+				<node x="79254" y="193415" />
+				<node x="77706" y="194657" />
+				<node x="75302" y="193829" />
+				<node x="76190" y="192082" />
+				<node x="78017" y="191578" />
+			</territory>
+			<territory name="luckpy_80_2223_20" minZ="-3858" maxZ="-3058">
+				<node x="83357" y="191275" />
+				<node x="85100" y="195187" />
+				<node x="83460" y="196021" />
+				<node x="78753" y="194659" />
+				<node x="79911" y="192605" />
+			</territory>
+			<territory name="luckpy_80_2223_21" minZ="-3858" maxZ="-3358">
+				<node x="90722" y="183773" />
+				<node x="92325" y="184682" />
+				<node x="91069" y="187133" />
+				<node x="88043" y="186859" />
+				<node x="88519" y="184810" />
+			</territory>
+			<territory name="luckpy_80_2223_22" minZ="-3858" maxZ="-3358">
+				<node x="93292" y="185483" />
+				<node x="94560" y="186128" />
+				<node x="94490" y="188277" />
+				<node x="91174" y="187181" />
+				<node x="91970" y="185653" />
+			</territory>
+			<territory name="luckpy_80_2223_23" minZ="-3858" maxZ="-3358">
+				<node x="91193" y="187342" />
+				<node x="94522" y="188419" />
+				<node x="94464" y="190632" />
+				<node x="93405" y="192561" />
+				<node x="91117" y="191873" />
+			</territory>
+			<territory name="luckpy_80_2223_24" minZ="-3858" maxZ="-3358">
+				<node x="88017" y="186993" />
+				<node x="91086" y="187313" />
+				<node x="91039" y="191856" />
+				<node x="88135" y="190988" />
+				<node x="85222" y="188211" />
+			</territory>
+			<territory name="luckpy_80_2223_25" minZ="-3858" maxZ="-3058">
+				<node x="86516" y="189603" />
+				<node x="88115" y="191061" />
+				<node x="85176" y="195138" />
+				<node x="83443" y="191255" />
+			</territory>
+			<territory name="luckpy_80_2223_26" minZ="-3858" maxZ="-3058">
+				<node x="88240" y="191095" />
+				<node x="93284" y="192658" />
+				<node x="90524" y="195551" />
+				<node x="88321" y="195800" />
+				<node x="85234" y="195181" />
+			</territory>
+			<territory name="luckpy_80_2223_27" minZ="-3849" maxZ="-3449">
+				<node x="79724" y="182019" />
+				<node x="81085" y="183916" />
+				<node x="79828" y="184674" />
+				<node x="78964" y="183076" />
+			</territory>
+			<territory name="luckpy_80_2223_28" minZ="-3851" maxZ="-3351">
+				<node x="86835" y="180812" />
+				<node x="86718" y="182234" />
+				<node x="85721" y="183385" />
+				<node x="84626" y="182273" />
+			</territory>
+			<territory name="luckpy_80_2223_29" minZ="-3847" maxZ="-3447">
+				<node x="83594" y="188192" />
+				<node x="84629" y="189154" />
+				<node x="82909" y="190467" />
+				<node x="81769" y="188999" />
+			</territory>
+			<territory name="luckpy_80_2223_30" minZ="-3829" maxZ="-3329">
+				<node x="83625" y="192278" />
+				<node x="84329" y="193950" />
+				<node x="80951" y="193237" />
+				<node x="82187" y="191905" />
+			</territory>
+			<territory name="luckpy_80_2223_31" minZ="-3872" maxZ="-3372">
+				<node x="87399" y="188378" />
+				<node x="89637" y="189298" />
+				<node x="89531" y="190375" />
+				<node x="86971" y="189137" />
+			</territory>
+			<territory name="luckpy_80_2223_32" minZ="-3872" maxZ="-3372">
+				<node x="89417" y="191734" />
+				<node x="91211" y="192898" />
+				<node x="88962" y="194381" />
+				<node x="87566" y="192495" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_80_2224_jackpot001m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_80_2224_01" minZ="-3871" maxZ="-2971">
+				<node x="77195" y="210468" />
+				<node x="79246" y="211114" />
+				<node x="78503" y="214105" />
+				<node x="73622" y="214673" />
+			</territory>
+			<territory name="luckpy_80_2224_02" minZ="-3871" maxZ="-2971">
+				<node x="73718" y="214780" />
+				<node x="78504" y="214277" />
+				<node x="77180" y="220090" />
+				<node x="71282" y="219802" />
+			</territory>
+			<territory name="luckpy_80_2224_03" minZ="-3902" maxZ="-2902">
+				<node x="78658" y="214339" />
+				<node x="81581" y="219068" />
+				<node x="78414" y="220778" />
+				<node x="77401" y="220133" />
+			</territory>
+			<territory name="luckpy_80_2224_04" minZ="-3902" maxZ="-2902">
+				<node x="79477" y="223645" />
+				<node x="83308" y="227867" />
+				<node x="79579" y="228027" />
+				<node x="77606" y="225613" />
+			</territory>
+			<territory name="luckpy_80_2224_05" minZ="-3902" maxZ="-2902">
+				<node x="83895" y="222043" />
+				<node x="86245" y="227883" />
+				<node x="83558" y="227947" />
+				<node x="79734" y="223654" />
+			</territory>
+			<territory name="luckpy_80_2224_06" minZ="-3902" maxZ="-2902">
+				<node x="81664" y="219168" />
+				<node x="83874" y="221923" />
+				<node x="79541" y="223537" />
+				<node x="78720" y="220808" />
+			</territory>
+			<territory name="luckpy_80_2224_07" minZ="-3902" maxZ="-2902">
+				<node x="87203" y="218754" />
+				<node x="89429" y="222235" />
+				<node x="84973" y="223986" />
+				<node x="83219" y="220845" />
+			</territory>
+			<territory name="luckpy_80_2224_08" minZ="-3902" maxZ="-2902">
+				<node x="83694" y="216703" />
+				<node x="81292" y="218330" />
+				<node x="78752" y="214176" />
+				<node x="84009" y="213170" />
+			</territory>
+			<territory name="luckpy_80_2224_09" minZ="-3902" maxZ="-2902">
+				<node x="89495" y="222377" />
+				<node x="90803" y="225927" />
+				<node x="86388" y="227773" />
+				<node x="84908" y="224180" />
+			</territory>
+			<territory name="luckpy_80_2224_10" minZ="-3902" maxZ="-2902">
+				<node x="95134" y="221529" />
+				<node x="93589" y="224873" />
+				<node x="90998" y="225869" />
+				<node x="89683" y="222400" />
+			</territory>
+			<territory name="luckpy_80_2224_11" minZ="-3902" maxZ="-2902">
+				<node x="95829" y="211238" />
+				<node x="94956" y="215597" />
+				<node x="92612" y="217430" />
+				<node x="91940" y="213294" />
+			</territory>
+			<territory name="luckpy_80_2224_12" minZ="-3902" maxZ="-2902">
+				<node x="91808" y="213249" />
+				<node x="92473" y="217370" />
+				<node x="87780" y="215422" />
+				<node x="87890" y="213662" />
+			</territory>
+			<territory name="luckpy_80_2224_13" minZ="-3902" maxZ="-2902">
+				<node x="95142" y="211257" />
+				<node x="91933" y="213117" />
+				<node x="90917" y="209860" />
+				<node x="92982" y="206899" />
+			</territory>
+			<territory name="luckpy_80_2224_14" minZ="-3902" maxZ="-2902">
+				<node x="91822" y="213066" />
+				<node x="87842" y="213510" />
+				<node x="87202" y="210593" />
+				<node x="90774" y="209910" />
+			</territory>
+			<territory name="luckpy_80_2224_15" minZ="-3902" maxZ="-2902">
+				<node x="87462" y="215557" />
+				<node x="83894" y="216647" />
+				<node x="84152" y="213156" />
+				<node x="87705" y="213567" />
+			</territory>
+			<territory name="luckpy_80_2224_16" minZ="-3902" maxZ="-2902">
+				<node x="84075" y="212923" />
+				<node x="78768" y="214048" />
+				<node x="79420" y="211113" />
+				<node x="82613" y="209638" />
+			</territory>
+			<territory name="luckpy_80_2224_17" minZ="-3902" maxZ="-2902">
+				<node x="87713" y="213458" />
+				<node x="84137" y="213001" />
+				<node x="82724" y="209572" />
+				<node x="87066" y="210606" />
+			</territory>
+			<territory name="luckpy_80_2224_18" minZ="-3902" maxZ="-2902">
+				<node x="92558" y="217636" />
+				<node x="95114" y="221296" />
+				<node x="89615" y="222224" />
+				<node x="88712" y="220838" />
+			</territory>
+			<territory name="luckpy_80_2224_19" minZ="-3902" maxZ="-2902">
+				<node x="87623" y="215567" />
+				<node x="92496" y="217499" />
+				<node x="88630" y="220608" />
+				<node x="87329" y="218646" />
+			</territory>
+			<territory name="luckpy_80_2224_20" minZ="-3902" maxZ="-2902">
+				<node x="95004" y="215748" />
+				<node x="97984" y="215677" />
+				<node x="95298" y="221296" />
+				<node x="92666" y="217524" />
+			</territory>
+			<territory name="luckpy_80_2224_21" minZ="-3902" maxZ="-2902">
+				<node x="87123" y="210532" />
+				<node x="82583" y="209457" />
+				<node x="80873" y="206671" />
+				<node x="83671" y="204960" />
+			</territory>
+			<territory name="luckpy_80_2224_22" minZ="-3902" maxZ="-2902">
+				<node x="90810" y="209769" />
+				<node x="87209" y="210462" />
+				<node x="83757" y="204993" />
+				<node x="89014" y="207238" />
+			</territory>
+			<territory name="luckpy_80_2224_23" minZ="-3902" maxZ="-2902">
+				<node x="92915" y="206769" />
+				<node x="90897" y="209724" />
+				<node x="89051" y="207185" />
+				<node x="93085" y="203781" />
+			</territory>
+			<territory name="luckpy_80_2224_24" minZ="-3902" maxZ="-2902">
+				<node x="97406" y="206525" />
+				<node x="94917" y="210308" />
+				<node x="93072" y="206805" />
+				<node x="96191" y="203476" />
+			</territory>
+			<territory name="luckpy_80_2224_25" minZ="-3902" maxZ="-2902">
+				<node x="92929" y="203615" />
+				<node x="89047" y="207157" />
+				<node x="83862" y="204893" />
+				<node x="87566" y="202510" />
+			</territory>
+			<territory name="luckpy_80_2224_26" minZ="-3871" maxZ="-2971">
+				<node x="85910" y="197679" />
+				<node x="88096" y="201882" />
+				<node x="83248" y="205126" />
+				<node x="77709" y="202082" />
+			</territory>
+			<territory name="luckpy_80_2224_27" minZ="-3871" maxZ="-2871">
+				<node x="77718" y="202262" />
+				<node x="83119" y="205189" />
+				<node x="77833" y="208302" />
+				<node x="75144" y="204526" />
+			</territory>
+			<territory name="luckpy_80_2224_28" minZ="-3902" maxZ="-2902">
+				<node x="87170" y="201544" />
+				<node x="84105" y="204210" />
+				<node x="82299" y="203307" />
+				<node x="84100" y="200486" />
+			</territory>
+			<territory name="luckpy_80_2224_29" minZ="-3902" maxZ="-2902">
+				<node x="82293" y="205603" />
+				<node x="79771" y="206977" />
+				<node x="77964" y="206074" />
+				<node x="79304" y="204014" />
+			</territory>
+			<territory name="luckpy_80_2224_30" minZ="-3912" maxZ="-3412">
+				<node x="87961" y="204253" />
+				<node x="91796" y="205521" />
+				<node x="89749" y="209250" />
+				<node x="85988" y="207348" />
+			</territory>
+			<territory name="luckpy_80_2224_31" minZ="-3988" maxZ="-3488">
+				<node x="93844" y="206591" />
+				<node x="95469" y="207125" />
+				<node x="94244" y="210108" />
+				<node x="92575" y="209596" />
+			</territory>
+			<territory name="luckpy_80_2224_32" minZ="-3792" maxZ="-3292">
+				<node x="82991" y="208212" />
+				<node x="86648" y="210043" />
+				<node x="83383" y="213402" />
+				<node x="80237" y="210563" />
+			</territory>
+			<territory name="luckpy_80_2224_33" minZ="-3920" maxZ="-3420">
+				<node x="90550" y="211179" />
+				<node x="94113" y="211587" />
+				<node x="93230" y="216611" />
+				<node x="88783" y="215150" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_luckpy_80_2114_001m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_80_2114_01" minZ="-1880" maxZ="-1080">
+				<node x="39743" y="-112275" />
+				<node x="41414" y="-111194" />
+				<node x="40000" y="-109863" />
+				<node x="38965" y="-110737" />
+			</territory>
+			<territory name="luckpy_80_2114_02" minZ="-2437" maxZ="-1637">
+				<node x="40708" y="-113549" />
+				<node x="42498" y="-113318" />
+				<node x="41247" y="-111415" />
+				<node x="40157" y="-112144" />
+			</territory>
+			<territory name="luckpy_80_2114_03" minZ="-2469" maxZ="-1469">
+				<node x="48804" y="-110882" />
+				<node x="49059" y="-109698" />
+				<node x="48187" y="-109196" />
+				<node x="46636" y="-111339" />
+				<node x="47284" y="-111801" />
+			</territory>
+			<territory name="luckpy_80_2114_04" minZ="-2203" maxZ="-1203">
+				<node x="48535" y="-109183" />
+				<node x="48967" y="-108284" />
+				<node x="46776" y="-107002" />
+				<node x="46198" y="-108720" />
+				<node x="46840" y="-110063" />
+			</territory>
+			<territory name="luckpy_80_2114_05" minZ="-3321" maxZ="-2421">
+				<node x="56406" y="-113244" />
+				<node x="56421" y="-111531" />
+				<node x="55147" y="-110680" />
+				<node x="54736" y="-112137" />
+				<node x="55135" y="-113527" />
+			</territory>
+			<territory name="luckpy_80_2114_06" minZ="-3915" maxZ="-3215">
+				<node x="47026" y="-116310" />
+				<node x="46766" y="-115287" />
+				<node x="45643" y="-115490" />
+				<node x="46015" y="-116147" />
+			</territory>
+			<territory name="luckpy_80_2114_07" minZ="-3915" maxZ="-3215">
+				<node x="51177" y="-114850" />
+				<node x="50217" y="-114678" />
+				<node x="48892" y="-115296" />
+				<node x="49450" y="-116206" />
+				<node x="51519" y="-115389" />
+			</territory>
+			<territory name="luckpy_80_2114_08" minZ="-4029" maxZ="-3229">
+				<node x="46834" y="-119758" />
+				<node x="46445" y="-118930" />
+				<node x="44925" y="-119926" />
+				<node x="44510" y="-120874" />
+				<node x="45425" y="-122120" />
+			</territory>
+			<territory name="luckpy_80_2114_09" minZ="-3570" maxZ="-2970">
+				<node x="44994" y="-119750" />
+				<node x="43872" y="-119050" />
+				<node x="42713" y="-119534" />
+				<node x="42934" y="-121196" />
+				<node x="43956" y="-121581" />
+			</territory>
+			<territory name="luckpy_80_2114_10" minZ="-4447" maxZ="-3047">
+				<node x="55595" y="-125163" />
+				<node x="53837" y="-121438" />
+				<node x="50129" y="-117214" />
+				<node x="46637" y="-121233" />
+				<node x="45611" y="-124214" />
+				<node x="46068" y="-125648" />
+				<node x="47012" y="-126059" />
+				<node x="50404" y="-126823" />
+				<node x="54418" y="-126412" />
+			</territory>
+			<territory name="luckpy_80_2114_11" minZ="-4253" maxZ="-3553">
+				<node x="51326" y="-119150" />
+				<node x="50984" y="-118300" />
+				<node x="50158" y="-117953" />
+				<node x="49317" y="-118297" />
+				<node x="48976" y="-119131" />
+				<node x="49337" y="-119954" />
+				<node x="50178" y="-120314" />
+				<node x="51017" y="-119972" />
+			</territory>
+			<territory name="luckpy_80_2114_12" minZ="-4030" maxZ="-3330">
+				<node x="49293" y="-122053" />
+				<node x="48950" y="-121202" />
+				<node x="48124" y="-120856" />
+				<node x="47284" y="-121199" />
+				<node x="46943" y="-122034" />
+				<node x="47303" y="-122856" />
+				<node x="48144" y="-123216" />
+				<node x="48983" y="-122875" />
+			</territory>
+			<territory name="luckpy_80_2114_13" minZ="-4030" maxZ="-3330">
+				<node x="53378" y="-122038" />
+				<node x="53035" y="-121188" />
+				<node x="52209" y="-120841" />
+				<node x="51369" y="-121185" />
+				<node x="51027" y="-122019" />
+				<node x="51388" y="-122842" />
+				<node x="52229" y="-123202" />
+				<node x="53068" y="-122860" />
+			</territory>
+			<territory name="luckpy_80_2114_14" minZ="-3825" maxZ="-3125">
+				<node x="55046" y="-124946" />
+				<node x="54704" y="-124096" />
+				<node x="53878" y="-123749" />
+				<node x="53037" y="-124093" />
+				<node x="52696" y="-124927" />
+				<node x="53057" y="-125749" />
+				<node x="53898" y="-126110" />
+				<node x="54737" y="-125768" />
+			</territory>
+			<territory name="luckpy_80_2114_15" minZ="-3835" maxZ="-3135">
+				<node x="51316" y="-124939" />
+				<node x="50973" y="-124088" />
+				<node x="50147" y="-123742" />
+				<node x="49307" y="-124085" />
+				<node x="48966" y="-124920" />
+				<node x="49326" y="-125742" />
+				<node x="50167" y="-126102" />
+				<node x="51006" y="-125761" />
+			</territory>
+			<territory name="luckpy_80_2114_16" minZ="-3732" maxZ="-3032">
+				<node x="47612" y="-124917" />
+				<node x="47300" y="-124152" />
+				<node x="46523" y="-123820" />
+				<node x="45759" y="-124156" />
+				<node x="45617" y="-124699" />
+				<node x="45940" y="-125618" />
+				<node x="46577" y="-126012" />
+				<node x="47305" y="-125678" />
+			</territory>
+			<territory name="luckpy_80_2114_17" minZ="-3620" maxZ="-3120">
+				<node x="52807" y="-114853" />
+				<node x="51630" y="-114708" />
+				<node x="51271" y="-115328" />
+				<node x="51466" y="-115652" />
+				<node x="53288" y="-115503" />
+			</territory>
+			<territory name="luckpy_80_2114_18" minZ="-3604" maxZ="-3004">
+				<node x="55808" y="-115700" />
+				<node x="54394" y="-114852" />
+				<node x="53076" y="-115267" />
+				<node x="53991" y="-117035" />
+				<node x="55359" y="-116863" />
+			</territory>
+			<territory name="luckpy_80_2114_19" minZ="-4419" maxZ="-3019">
+				<node x="55578" y="-118909" />
+				<node x="53186" y="-118692" />
+				<node x="52286" y="-119278" />
+				<node x="52797" y="-119796" />
+				<node x="55755" y="-119266" />
+			</territory>
+			<territory name="luckpy_80_2114_20" minZ="-4108" maxZ="-3208">
+				<node x="55112" y="-120232" />
+				<node x="54414" y="-119968" />
+				<node x="53767" y="-120651" />
+				<node x="54238" y="-121144" />
+				<node x="55417" y="-120617" />
+			</territory>
+			<territory name="luckpy_80_2114_21" minZ="-4305" maxZ="-3405">
+				<node x="55338" y="-121526" />
+				<node x="54151" y="-121600" />
+				<node x="55799" y="-125025" />
+				<node x="56765" y="-124281" />
+				<node x="56575" y="-123049" />
+			</territory>
+			<territory name="luckpy_80_2114_22" minZ="-4253" maxZ="-3553">
+				<node x="51326" y="-119150" />
+				<node x="50984" y="-118300" />
+				<node x="50158" y="-117953" />
+				<node x="49317" y="-118297" />
+				<node x="48976" y="-119131" />
+				<node x="49337" y="-119954" />
+				<node x="50178" y="-120314" />
+				<node x="51017" y="-119972" />
+			</territory>
+			<territory name="luckpy_80_2114_23" minZ="-4253" maxZ="-3553">
+				<node x="51326" y="-119150" />
+				<node x="50984" y="-118300" />
+				<node x="50158" y="-117953" />
+				<node x="49317" y="-118297" />
+				<node x="48976" y="-119131" />
+				<node x="49337" y="-119954" />
+				<node x="50178" y="-120314" />
+				<node x="51017" y="-119972" />
+			</territory>
+			<territory name="luckpy_80_2114_24" minZ="-4253" maxZ="-3553">
+				<node x="51326" y="-119150" />
+				<node x="50984" y="-118300" />
+				<node x="50158" y="-117953" />
+				<node x="49317" y="-118297" />
+				<node x="48976" y="-119131" />
+				<node x="49337" y="-119954" />
+				<node x="50178" y="-120314" />
+				<node x="51017" y="-119972" />
+			</territory>
+			<territory name="luckpy_80_2114_25" minZ="-4030" maxZ="-3330">
+				<node x="49293" y="-122053" />
+				<node x="48950" y="-121202" />
+				<node x="48124" y="-120856" />
+				<node x="47284" y="-121199" />
+				<node x="46943" y="-122034" />
+				<node x="47303" y="-122856" />
+				<node x="48144" y="-123216" />
+				<node x="48983" y="-122875" />
+			</territory>
+			<territory name="luckpy_80_2114_26" minZ="-4030" maxZ="-3330">
+				<node x="49293" y="-122053" />
+				<node x="48950" y="-121202" />
+				<node x="48124" y="-120856" />
+				<node x="47284" y="-121199" />
+				<node x="46943" y="-122034" />
+				<node x="47303" y="-122856" />
+				<node x="48144" y="-123216" />
+				<node x="48983" y="-122875" />
+			</territory>
+			<territory name="luckpy_80_2114_27" minZ="-4030" maxZ="-3330">
+				<node x="49293" y="-122053" />
+				<node x="48950" y="-121202" />
+				<node x="48124" y="-120856" />
+				<node x="47284" y="-121199" />
+				<node x="46943" y="-122034" />
+				<node x="47303" y="-122856" />
+				<node x="48144" y="-123216" />
+				<node x="48983" y="-122875" />
+			</territory>
+			<territory name="luckpy_80_2114_28" minZ="-4030" maxZ="-3330">
+				<node x="53378" y="-122038" />
+				<node x="53035" y="-121188" />
+				<node x="52209" y="-120841" />
+				<node x="51369" y="-121185" />
+				<node x="51027" y="-122019" />
+				<node x="51388" y="-122842" />
+				<node x="52229" y="-123202" />
+				<node x="53068" y="-122860" />
+			</territory>
+			<territory name="luckpy_80_2114_29" minZ="-4030" maxZ="-3330">
+				<node x="53378" y="-122038" />
+				<node x="53035" y="-121188" />
+				<node x="52209" y="-120841" />
+				<node x="51369" y="-121185" />
+				<node x="51027" y="-122019" />
+				<node x="51388" y="-122842" />
+				<node x="52229" y="-123202" />
+				<node x="53068" y="-122860" />
+			</territory>
+			<territory name="luckpy_80_2114_30" minZ="-4030" maxZ="-3330">
+				<node x="53378" y="-122038" />
+				<node x="53035" y="-121188" />
+				<node x="52209" y="-120841" />
+				<node x="51369" y="-121185" />
+				<node x="51027" y="-122019" />
+				<node x="51388" y="-122842" />
+				<node x="52229" y="-123202" />
+				<node x="53068" y="-122860" />
+			</territory>
+			<territory name="luckpy_80_2114_31" minZ="-3825" maxZ="-3125">
+				<node x="55046" y="-124946" />
+				<node x="54704" y="-124096" />
+				<node x="53878" y="-123749" />
+				<node x="53037" y="-124093" />
+				<node x="52696" y="-124927" />
+				<node x="53057" y="-125749" />
+				<node x="53898" y="-126110" />
+				<node x="54737" y="-125768" />
+			</territory>
+			<territory name="luckpy_80_2114_32" minZ="-3825" maxZ="-3125">
+				<node x="55046" y="-124946" />
+				<node x="54704" y="-124096" />
+				<node x="53878" y="-123749" />
+				<node x="53037" y="-124093" />
+				<node x="52696" y="-124927" />
+				<node x="53057" y="-125749" />
+				<node x="53898" y="-126110" />
+				<node x="54737" y="-125768" />
+			</territory>
+			<territory name="luckpy_80_2114_33" minZ="-3825" maxZ="-3125">
+				<node x="55046" y="-124946" />
+				<node x="54704" y="-124096" />
+				<node x="53878" y="-123749" />
+				<node x="53037" y="-124093" />
+				<node x="52696" y="-124927" />
+				<node x="53057" y="-125749" />
+				<node x="53898" y="-126110" />
+				<node x="54737" y="-125768" />
+			</territory>
+			<territory name="luckpy_80_2114_34" minZ="-3835" maxZ="-3135">
+				<node x="51316" y="-124939" />
+				<node x="50973" y="-124088" />
+				<node x="50147" y="-123742" />
+				<node x="49307" y="-124085" />
+				<node x="48966" y="-124920" />
+				<node x="49326" y="-125742" />
+				<node x="50167" y="-126102" />
+				<node x="51006" y="-125761" />
+			</territory>
+			<territory name="luckpy_80_2114_35" minZ="-3835" maxZ="-3135">
+				<node x="51316" y="-124939" />
+				<node x="50973" y="-124088" />
+				<node x="50147" y="-123742" />
+				<node x="49307" y="-124085" />
+				<node x="48966" y="-124920" />
+				<node x="49326" y="-125742" />
+				<node x="50167" y="-126102" />
+				<node x="51006" y="-125761" />
+			</territory>
+			<territory name="luckpy_80_2114_36" minZ="-3835" maxZ="-3135">
+				<node x="51316" y="-124939" />
+				<node x="50973" y="-124088" />
+				<node x="50147" y="-123742" />
+				<node x="49307" y="-124085" />
+				<node x="48966" y="-124920" />
+				<node x="49326" y="-125742" />
+				<node x="50167" y="-126102" />
+				<node x="51006" y="-125761" />
+			</territory>
+			<territory name="luckpy_80_2114_37" minZ="-3732" maxZ="-3032">
+				<node x="47612" y="-124917" />
+				<node x="47300" y="-124152" />
+				<node x="46523" y="-123820" />
+				<node x="45759" y="-124156" />
+				<node x="45617" y="-124699" />
+				<node x="45940" y="-125618" />
+				<node x="46577" y="-126012" />
+				<node x="47305" y="-125678" />
+			</territory>
+			<territory name="luckpy_80_2114_38" minZ="-3732" maxZ="-3032">
+				<node x="47612" y="-124917" />
+				<node x="47300" y="-124152" />
+				<node x="46523" y="-123820" />
+				<node x="45759" y="-124156" />
+				<node x="45617" y="-124699" />
+				<node x="45940" y="-125618" />
+				<node x="46577" y="-126012" />
+				<node x="47305" y="-125678" />
+			</territory>
+			<territory name="luckpy_80_2114_39" minZ="-3732" maxZ="-3032">
+				<node x="47612" y="-124917" />
+				<node x="47300" y="-124152" />
+				<node x="46523" y="-123820" />
+				<node x="45759" y="-124156" />
+				<node x="45617" y="-124699" />
+				<node x="45940" y="-125618" />
+				<node x="46577" y="-126012" />
+				<node x="47305" y="-125678" />
+			</territory>
+			<territory name="luckpy_80_2114_40" minZ="-4432" maxZ="-3732">
+				<node x="51986" y="-119089" />
+				<node x="51501" y="-118083" />
+				<node x="50265" y="-117274" />
+				<node x="48711" y="-118001" />
+				<node x="48312" y="-119249" />
+				<node x="48834" y="-120317" />
+				<node x="50218" y="-120932" />
+				<node x="51636" y="-120169" />
+			</territory>
+			<territory name="luckpy_80_2114_41" minZ="-3858" maxZ="-3558">
+				<node x="49868" y="-119412" />
+				<node x="50456" y="-119426" />
+				<node x="50456" y="-118819" />
+				<node x="49860" y="-118820" />
+			</territory>
+			<territory name="luckpy_80_2114_42" minZ="-4312" maxZ="-3612">
+				<node x="50014" y="-121953" />
+				<node x="49236" y="-120715" />
+				<node x="47742" y="-120344" />
+				<node x="46868" y="-121143" />
+				<node x="46513" y="-122472" />
+				<node x="47257" y="-123456" />
+				<node x="48409" y="-123686" />
+				<node x="49530" y="-123043" />
+			</territory>
+			<territory name="luckpy_80_2114_43" minZ="-3568" maxZ="-3268">
+				<node x="47850" y="-122314" />
+				<node x="48439" y="-122329" />
+				<node x="48438" y="-121721" />
+				<node x="47843" y="-121722" />
+			</territory>
+			<territory name="luckpy_80_2114_44" minZ="-4317" maxZ="-3617">
+				<node x="53902" y="-122006" />
+				<node x="53498" y="-120991" />
+				<node x="52169" y="-120345" />
+				<node x="50964" y="-120893" />
+				<node x="50424" y="-122116" />
+				<node x="51211" y="-123470" />
+				<node x="52407" y="-123656" />
+				<node x="53495" y="-123089" />
+			</territory>
+			<territory name="luckpy_80_2114_45" minZ="-3582" maxZ="-3282">
+				<node x="51918" y="-122314" />
+				<node x="52507" y="-122329" />
+				<node x="52506" y="-121721" />
+				<node x="51911" y="-121722" />
+			</territory>
+			<territory name="luckpy_80_2114_46" minZ="-4141" maxZ="-3441">
+				<node x="55604" y="-124959" />
+				<node x="55064" y="-123802" />
+				<node x="53768" y="-123249" />
+				<node x="52456" y="-123886" />
+				<node x="52023" y="-125116" />
+				<node x="52586" y="-126124" />
+				<node x="53735" y="-126674" />
+				<node x="55037" y="-126125" />
+			</territory>
+			<territory name="luckpy_80_2114_47" minZ="-3333" maxZ="-3033">
+				<node x="53598" y="-125216" />
+				<node x="54187" y="-125231" />
+				<node x="54186" y="-124623" />
+				<node x="53590" y="-124624" />
+			</territory>
+			<territory name="luckpy_80_2114_48" minZ="-4158" maxZ="-3458">
+				<node x="51878" y="-124938" />
+				<node x="51339" y="-123780" />
+				<node x="50042" y="-123227" />
+				<node x="48730" y="-123864" />
+				<node x="48297" y="-125095" />
+				<node x="48860" y="-126103" />
+				<node x="50010" y="-126652" />
+				<node x="51311" y="-126103" />
+			</territory>
+			<territory name="luckpy_80_2114_49" minZ="-3382" maxZ="-3082">
+				<node x="49862" y="-125212" />
+				<node x="50451" y="-125226" />
+				<node x="50450" y="-124618" />
+				<node x="49854" y="-124619" />
+			</territory>
+			<territory name="luckpy_80_2114_50" minZ="-3971" maxZ="-3271">
+				<node x="48076" y="-125172" />
+				<node x="47885" y="-124099" />
+				<node x="46767" y="-123336" />
+				<node x="45984" y="-123595" />
+				<node x="45502" y="-124218" />
+				<node x="46470" y="-126007" />
+				<node x="47551" y="-126057" />
+			</territory>
+			<territory name="luckpy_80_2114_51" minZ="-3373" maxZ="-3073">
+				<node x="46233" y="-125206" />
+				<node x="46821" y="-125220" />
+				<node x="46820" y="-124613" />
+				<node x="46225" y="-124613" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_luckpy_80_2214_001m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_80_2214_01" minZ="-3519" maxZ="-2919">
+				<node x="72168" y="-129117" />
+				<node x="72204" y="-128685" />
+				<node x="71840" y="-128240" />
+				<node x="71324" y="-128244" />
+				<node x="70896" y="-128712" />
+				<node x="70944" y="-129100" />
+				<node x="71348" y="-129452" />
+				<node x="71900" y="-129400" />
+			</territory>
+			<territory name="luckpy_80_2214_02" minZ="-3342" maxZ="-2742">
+				<node x="77184" y="-127180" />
+				<node x="76764" y="-126524" />
+				<node x="75916" y="-126308" />
+				<node x="75176" y="-126700" />
+				<node x="75072" y="-127552" />
+				<node x="75484" y="-128376" />
+				<node x="76492" y="-128520" />
+				<node x="77052" y="-128036" />
+			</territory>
+			<territory name="luckpy_80_2214_03" minZ="-3242" maxZ="-2642">
+				<node x="71464" y="-126372" />
+				<node x="71788" y="-125476" />
+				<node x="71416" y="-124724" />
+				<node x="70552" y="-124492" />
+				<node x="69876" y="-125136" />
+				<node x="69776" y="-125980" />
+				<node x="70556" y="-126688" />
+			</territory>
+			<territory name="luckpy_80_2214_04" minZ="-3102" maxZ="-2502">
+				<node x="68524" y="-122780" />
+				<node x="68444" y="-121724" />
+				<node x="67708" y="-121192" />
+				<node x="66844" y="-121364" />
+				<node x="66404" y="-122176" />
+				<node x="66568" y="-122952" />
+				<node x="67232" y="-123400" />
+				<node x="68012" y="-123296" />
+			</territory>
+			<territory name="luckpy_80_2214_05" minZ="-3202" maxZ="-2602">
+				<node x="75916" y="-121416" />
+				<node x="75136" y="-120628" />
+				<node x="74040" y="-120200" />
+				<node x="72960" y="-121040" />
+				<node x="72864" y="-122056" />
+				<node x="74087" y="-122960" />
+				<node x="75231" y="-122500" />
+			</territory>
+			<territory name="luckpy_80_2214_06" minZ="-2758" maxZ="-2158">
+				<node x="69187" y="-119774" />
+				<node x="70093" y="-120120" />
+				<node x="71017" y="-119331" />
+				<node x="71171" y="-118853" />
+				<node x="70857" y="-117824" />
+				<node x="69432" y="-117941" />
+				<node x="68884" y="-118969" />
+			</territory>
+			<territory name="luckpy_80_2214_07" minZ="-2466" maxZ="-1866">
+				<node x="75116" y="-117044" />
+				<node x="74824" y="-116300" />
+				<node x="74292" y="-116200" />
+				<node x="73732" y="-116476" />
+				<node x="73736" y="-117096" />
+				<node x="73952" y="-117580" />
+				<node x="74524" y="-117616" />
+			</territory>
+			<territory name="luckpy_80_2214_08" minZ="-2298" maxZ="-1698">
+				<node x="69332" y="-116324" />
+				<node x="68952" y="-115328" />
+				<node x="68240" y="-114852" />
+				<node x="67500" y="-114968" />
+				<node x="66908" y="-115888" />
+				<node x="67004" y="-116766" />
+				<node x="67740" y="-117315" />
+				<node x="68774" y="-117127" />
+			</territory>
+			<territory name="luckpy_80_2214_09" minZ="-1302" maxZ="-702">
+				<node x="68656" y="-108107" />
+				<node x="69063" y="-107170" />
+				<node x="68628" y="-106337" />
+				<node x="67744" y="-106032" />
+				<node x="67090" y="-106616" />
+				<node x="66910" y="-107145" />
+				<node x="67038" y="-107810" />
+				<node x="67700" y="-108282" />
+			</territory>
+			<territory name="luckpy_80_2214_01_n" minZ="-3509" maxZ="-2909">
+				<node x="72163" y="-129099" />
+				<node x="72200" y="-128690" />
+				<node x="71550" y="-128840" />
+				<node x="70954" y="-129129" />
+				<node x="71326" y="-129461" />
+				<node x="71909" y="-129402" />
+			</territory>
+			<territory name="luckpy_80_2214_01_s" minZ="-3486" maxZ="-2886">
+				<node x="70897" y="-128711" />
+				<node x="70943" y="-129119" />
+				<node x="71526" y="-128784" />
+				<node x="72202" y="-128683" />
+				<node x="71839" y="-128254" />
+				<node x="71328" y="-128257" />
+			</territory>
+			<territory name="luckpy_80_2214_02_n" minZ="-3354" maxZ="-2754">
+				<node x="76496" y="-128540" />
+				<node x="77056" y="-128044" />
+				<node x="77180" y="-127184" />
+				<node x="76792" y="-126540" />
+				<node x="75512" y="-128380" />
+			</territory>
+			<territory name="luckpy_80_2214_02_s" minZ="-3274" maxZ="-2674">
+				<node x="75056" y="-127536" />
+				<node x="75492" y="-128372" />
+				<node x="76768" y="-126528" />
+				<node x="75916" y="-126304" />
+				<node x="75164" y="-126692" />
+			</territory>
+			<territory name="luckpy_80_2214_03_n" minZ="-3242" maxZ="-2642">
+				<node x="70550" y="-126682" />
+				<node x="71467" y="-126371" />
+				<node x="71799" y="-125481" />
+				<node x="69797" y="-125977" />
+			</territory>
+			<territory name="luckpy_80_2214_03_s" minZ="-3242" maxZ="-2642">
+				<node x="69781" y="-125974" />
+				<node x="71808" y="-125461" />
+				<node x="71436" y="-124709" />
+				<node x="70572" y="-124477" />
+				<node x="69896" y="-125121" />
+			</territory>
+			<territory name="luckpy_80_2214_04_n" minZ="-3102" maxZ="-2502">
+				<node x="67237" y="-123405" />
+				<node x="68005" y="-123297" />
+				<node x="68520" y="-122769" />
+				<node x="68443" y="-121718" />
+				<node x="66568" y="-122945" />
+			</territory>
+			<territory name="luckpy_80_2214_04_s" minZ="-3102" maxZ="-2502">
+				<node x="66555" y="-122928" />
+				<node x="68435" y="-121713" />
+				<node x="67705" y="-121202" />
+				<node x="66854" y="-121362" />
+				<node x="66414" y="-122160" />
+			</territory>
+			<territory name="luckpy_80_2214_05_n" minZ="-3182" maxZ="-2582">
+				<node x="74350" y="-121545" />
+				<node x="72888" y="-122054" />
+				<node x="74092" y="-122942" />
+				<node x="75235" y="-122483" />
+				<node x="75900" y="-121410" />
+			</territory>
+			<territory name="luckpy_80_2214_05_s" minZ="-3182" maxZ="-2582">
+				<node x="72986" y="-121007" />
+				<node x="72868" y="-122042" />
+				<node x="74281" y="-121534" />
+				<node x="75911" y="-121398" />
+				<node x="75145" y="-120613" />
+				<node x="74048" y="-120182" />
+			</territory>
+			<territory name="luckpy_80_2214_06_n" minZ="-2758" maxZ="-2158">
+				<node x="69206" y="-119762" />
+				<node x="70093" y="-120105" />
+				<node x="71008" y="-119318" />
+				<node x="71154" y="-118851" />
+				<node x="70863" y="-117843" />
+			</territory>
+			<territory name="luckpy_80_2214_06_s" minZ="-2758" maxZ="-2158">
+				<node x="69197" y="-119756" />
+				<node x="70851" y="-117835" />
+				<node x="69438" y="-117958" />
+				<node x="68901" y="-118972" />
+			</territory>
+			<territory name="luckpy_80_2214_07_n" minZ="-2430" maxZ="-1830">
+				<node x="74535" y="-117611" />
+				<node x="75105" y="-117044" />
+				<node x="74823" y="-116307" />
+				<node x="74332" y="-116902" />
+				<node x="73950" y="-117572" />
+			</territory>
+			<territory name="luckpy_80_2214_07_s" minZ="-2430" maxZ="-1830">
+				<node x="74347" y="-116858" />
+				<node x="74819" y="-116304" />
+				<node x="74296" y="-116209" />
+				<node x="73741" y="-116477" />
+				<node x="73742" y="-117094" />
+				<node x="73945" y="-117559" />
+			</territory>
+			<territory name="luckpy_80_2214_08_n" minZ="-2298" maxZ="-1698">
+				<node x="67749" y="-117307" />
+				<node x="68779" y="-117115" />
+				<node x="69321" y="-116311" />
+				<node x="68943" y="-115338" />
+				<node x="67023" y="-116766" />
+			</territory>
+			<territory name="luckpy_80_2214_08_s" minZ="-2298" maxZ="-1698">
+				<node x="67009" y="-116748" />
+				<node x="68941" y="-115328" />
+				<node x="68243" y="-114868" />
+				<node x="67503" y="-114976" />
+				<node x="66927" y="-115897" />
+			</territory>
+			<territory name="luckpy_80_2214_09_n" minZ="-1326" maxZ="-726">
+				<node x="69061" y="-107164" />
+				<node x="68839" y="-106768" />
+				<node x="67974" y="-107271" />
+				<node x="67063" y="-107817" />
+				<node x="67702" y="-108273" />
+				<node x="68665" y="-108073" />
+			</territory>
+			<territory name="luckpy_80_2214_09_s" minZ="-1326" maxZ="-726">
+				<node x="68634" y="-106361" />
+				<node x="67754" y="-106040" />
+				<node x="67104" y="-106621" />
+				<node x="66922" y="-107145" />
+				<node x="67051" y="-107803" />
+				<node x="68832" y="-106753" />
+			</territory>
+			<territory name="luckpy_80_2214_21" minZ="-3686" maxZ="-3086">
+				<node x="72392" y="-130748" />
+				<node x="74528" y="-130836" />
+				<node x="73812" y="-128676" />
+				<node x="71166" y="-129881" />
+			</territory>
+			<territory name="luckpy_80_2214_22" minZ="-3664" maxZ="-3064">
+				<node x="71075" y="-129853" />
+				<node x="73795" y="-128646" />
+				<node x="73389" y="-127626" />
+				<node x="70089" y="-128476" />
+				<node x="70412" y="-129242" />
+			</territory>
+			<territory name="luckpy_80_2214_23" minZ="-3612" maxZ="-3012">
+				<node x="70059" y="-128459" />
+				<node x="73381" y="-127607" />
+				<node x="73273" y="-126518" />
+				<node x="69730" y="-127185" />
+			</territory>
+			<territory name="luckpy_80_2214_24" minZ="-3534" maxZ="-2934">
+				<node x="69688" y="-127172" />
+				<node x="73312" y="-126428" />
+				<node x="71320" y="-123764" />
+				<node x="68800" y="-125760" />
+			</territory>
+			<territory name="luckpy_80_2214_25" minZ="-3478" maxZ="-2878">
+				<node x="68748" y="-125792" />
+				<node x="71300" y="-123760" />
+				<node x="71092" y="-121800" />
+				<node x="66688" y="-124148" />
+			</territory>
+			<territory name="luckpy_80_2214_26" minZ="-3494" maxZ="-2894">
+				<node x="66644" y="-124140" />
+				<node x="71116" y="-121742" />
+				<node x="71235" y="-120431" />
+				<node x="65691" y="-120474" />
+				<node x="65690" y="-123190" />
+			</territory>
+			<territory name="luckpy_80_2214_27" minZ="-3154" maxZ="-2554">
+				<node x="65732" y="-120336" />
+				<node x="71252" y="-120364" />
+				<node x="71356" y="-118612" />
+				<node x="70584" y="-116812" />
+				<node x="65869" y="-118536" />
+			</territory>
+			<territory name="luckpy_80_2214_28" minZ="-2582" maxZ="-1982">
+				<node x="68316" y="-117616" />
+				<node x="70500" y="-116728" />
+				<node x="68260" y="-114188" />
+				<node x="67104" y="-114472" />
+				<node x="66692" y="-117104" />
+			</territory>
+			<territory name="luckpy_80_2214_29" minZ="-2622" maxZ="-2022">
+				<node x="65596" y="-114984" />
+				<node x="68252" y="-114208" />
+				<node x="67480" y="-112500" />
+				<node x="67952" y="-110900" />
+				<node x="65600" y="-111780" />
+			</territory>
+			<territory name="luckpy_80_2214_30" minZ="-3606" maxZ="-3006">
+				<node x="74992" y="-130844" />
+				<node x="76136" y="-130872" />
+				<node x="76152" y="-129764" />
+				<node x="75004" y="-129180" />
+			</territory>
+			<territory name="luckpy_80_2214_31" minZ="-3574" maxZ="-2974">
+				<node x="75036" y="-129200" />
+				<node x="75900" y="-129616" />
+				<node x="76448" y="-128860" />
+				<node x="74412" y="-127932" />
+			</territory>
+			<territory name="luckpy_80_2214_32" minZ="-3470" maxZ="-2870">
+				<node x="76432" y="-128816" />
+				<node x="77260" y="-128596" />
+				<node x="77580" y="-127136" />
+				<node x="77084" y="-126096" />
+				<node x="74471" y="-126444" />
+				<node x="74419" y="-127926" />
+				<node x="74419" y="-127926" />
+			</territory>
+			<territory name="luckpy_80_2214_33" minZ="-3474" maxZ="-2874">
+				<node x="75012" y="-124796" />
+				<node x="76504" y="-124756" />
+				<node x="77256" y="-122572" />
+				<node x="72088" y="-122396" />
+			</territory>
+			<territory name="luckpy_80_2214_34" minZ="-3374" maxZ="-2774">
+				<node x="72196" y="-122328" />
+				<node x="77108" y="-122464" />
+				<node x="76580" y="-120584" />
+				<node x="72690" y="-119928" />
+			</territory>
+			<territory name="luckpy_80_2214_35" minZ="-3070" maxZ="-2470">
+				<node x="73658" y="-119430" />
+				<node x="76513" y="-119830" />
+				<node x="76335" y="-118498" />
+				<node x="75987" y="-117743" />
+				<node x="72854" y="-117829" />
+			</territory>
+			<territory name="luckpy_80_2214_36" minZ="-2626" maxZ="-2026">
+				<node x="72558" y="-116865" />
+				<node x="73096" y="-117765" />
+				<node x="76016" y="-117706" />
+				<node x="75336" y="-116408" />
+				<node x="73933" y="-115824" />
+				<node x="73933" y="-115824" />
+				<node x="71514" y="-116057" />
+			</territory>
+			<territory name="luckpy_80_2214_37" minZ="-2394" maxZ="-1794">
+				<node x="71484" y="-116029" />
+				<node x="73928" y="-115744" />
+				<node x="72912" y="-114000" />
+				<node x="70212" y="-114856" />
+			</territory>
+			<territory name="luckpy_80_2214_38" minZ="-1918" maxZ="-1318">
+				<node x="66080" y="-109772" />
+				<node x="68164" y="-109308" />
+				<node x="69412" y="-107596" />
+				<node x="66200" y="-108120" />
+			</territory>
+			<territory name="luckpy_80_2214_39" minZ="-1262" maxZ="-662">
+				<node x="66328" y="-108032" />
+				<node x="69388" y="-107596" />
+				<node x="70108" y="-105900" />
+				<node x="66484" y="-105788" />
+			</territory>
+			<territory name="luckpy_80_2214_40" minZ="-1222" maxZ="-622">
+				<node x="66616" y="-105804" />
+				<node x="70088" y="-105912" />
+				<node x="70660" y="-105216" />
+				<node x="67932" y="-104412" />
+			</territory>
+			<territory name="luckpy_80_2214_41" minZ="-1426" maxZ="-826">
+				<node x="70176" y="-107716" />
+				<node x="71544" y="-107424" />
+				<node x="71868" y="-105552" />
+				<node x="70636" y="-105172" />
+			</territory>
+			<territory name="luckpy_80_2214_42" minZ="-1122" maxZ="-522">
+				<node x="69552" y="-104920" />
+				<node x="71856" y="-105580" />
+				<node x="72316" y="-104112" />
+				<node x="71112" y="-103256" />
+			</territory>
+			<territory name="luckpy_80_2114_21" minZ="-4305" maxZ="-3405">
+				<node x="55338" y="-121526" />
+				<node x="54151" y="-121600" />
+				<node x="55799" y="-125025" />
+				<node x="56765" y="-124281" />
+				<node x="56575" y="-123049" />
+			</territory>
+			<territory name="luckpy_80_2214_61" minZ="-3519" maxZ="-2919">
+				<node x="72168" y="-129117" />
+				<node x="72204" y="-128685" />
+				<node x="71840" y="-128240" />
+				<node x="71324" y="-128244" />
+				<node x="70896" y="-128712" />
+				<node x="70944" y="-129100" />
+				<node x="71348" y="-129452" />
+				<node x="71900" y="-129400" />
+			</territory>
+			<territory name="luckpy_80_2214_62" minZ="-3342" maxZ="-2742">
+				<node x="77184" y="-127180" />
+				<node x="76764" y="-126524" />
+				<node x="75916" y="-126308" />
+				<node x="75176" y="-126700" />
+				<node x="75072" y="-127552" />
+				<node x="75484" y="-128376" />
+				<node x="76492" y="-128520" />
+				<node x="77052" y="-128036" />
+			</territory>
+			<territory name="luckpy_80_2214_63" minZ="-3242" maxZ="-2642">
+				<node x="71464" y="-126372" />
+				<node x="71788" y="-125476" />
+				<node x="71416" y="-124724" />
+				<node x="70552" y="-124492" />
+				<node x="69876" y="-125136" />
+				<node x="69776" y="-125980" />
+				<node x="70556" y="-126688" />
+			</territory>
+			<territory name="luckpy_80_2214_64" minZ="-3102" maxZ="-2502">
+				<node x="68524" y="-122780" />
+				<node x="68444" y="-121724" />
+				<node x="67708" y="-121192" />
+				<node x="66844" y="-121364" />
+				<node x="66404" y="-122176" />
+				<node x="66568" y="-122952" />
+				<node x="67232" y="-123400" />
+				<node x="68012" y="-123296" />
+			</territory>
+			<territory name="luckpy_80_2214_65" minZ="-3202" maxZ="-2602">
+				<node x="75916" y="-121416" />
+				<node x="75136" y="-120628" />
+				<node x="74040" y="-120200" />
+				<node x="72960" y="-121040" />
+				<node x="72864" y="-122056" />
+				<node x="74087" y="-122960" />
+				<node x="75231" y="-122500" />
+			</territory>
+			<territory name="luckpy_80_2214_66" minZ="-2758" maxZ="-2158">
+				<node x="69187" y="-119774" />
+				<node x="70093" y="-120120" />
+				<node x="71017" y="-119331" />
+				<node x="71171" y="-118853" />
+				<node x="70857" y="-117824" />
+				<node x="69432" y="-117941" />
+				<node x="68884" y="-118969" />
+			</territory>
+			<territory name="luckpy_80_2214_67" minZ="-2466" maxZ="-1866">
+				<node x="75116" y="-117044" />
+				<node x="74824" y="-116300" />
+				<node x="74292" y="-116200" />
+				<node x="73732" y="-116476" />
+				<node x="73736" y="-117096" />
+				<node x="73952" y="-117580" />
+				<node x="74524" y="-117616" />
+			</territory>
+			<territory name="luckpy_80_2214_68" minZ="-2298" maxZ="-1698">
+				<node x="69332" y="-116324" />
+				<node x="68952" y="-115328" />
+				<node x="68240" y="-114852" />
+				<node x="67500" y="-114968" />
+				<node x="66908" y="-115888" />
+				<node x="67004" y="-116766" />
+				<node x="67740" y="-117315" />
+				<node x="68774" y="-117127" />
+			</territory>
+			<territory name="luckpy_80_2214_69" minZ="-1302" maxZ="-702">
+				<node x="68656" y="-108107" />
+				<node x="69063" y="-107170" />
+				<node x="68628" y="-106337" />
+				<node x="67744" y="-106032" />
+				<node x="67090" y="-106616" />
+				<node x="66910" y="-107145" />
+				<node x="67038" y="-107810" />
+				<node x="67700" y="-108282" />
+			</territory>
+			<territory name="luckpy_80_2214_51" minZ="-2200" maxZ="-1600">
+				<node x="71504" y="-114580" />
+				<node x="71930" y="-111903" />
+				<node x="69676" y="-111665" />
+				<node x="69365" y="-114237" />
+			</territory>
+			<territory name="luckpy_80_2214_71" minZ="-1082" maxZ="-382">
+				<node x="72373" y="-102673" />
+				<node x="75334" y="-102778" />
+				<node x="75764" y="-100853" />
+				<node x="72165" y="-101278" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_luckpy_80_2017_001m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_80_2017_01" minZ="-3668" maxZ="-3468">
+				<node x="5664" y="-19891" />
+				<node x="5734" y="-19651" />
+				<node x="5637" y="-19502" />
+				<node x="5391" y="-19491" />
+				<node x="5291" y="-19691" />
+				<node x="5445" y="-19885" />
+			</territory>
+			<territory name="luckpy_80_2017_02" minZ="-3772" maxZ="-3572">
+				<node x="6099" y="-17686" />
+				<node x="6281" y="-17502" />
+				<node x="6241" y="-17201" />
+				<node x="6030" y="-17141" />
+				<node x="5793" y="-17345" />
+				<node x="5899" y="-17574" />
+			</territory>
+			<territory name="luckpy_80_2017_03" minZ="-3684" maxZ="-3484">
+				<node x="3752" y="-18000" />
+				<node x="3932" y="-17897" />
+				<node x="3925" y="-17654" />
+				<node x="3692" y="-17492" />
+				<node x="3515" y="-17704" />
+				<node x="3554" y="-17964" />
+			</territory>
+			<territory name="luckpy_80_2017_04" minZ="-3608" maxZ="-3408">
+				<node x="3252" y="-15653" />
+				<node x="3488" y="-15739" />
+				<node x="3724" y="-15652" />
+				<node x="3651" y="-15357" />
+				<node x="3440" y="-15260" />
+				<node x="3284" y="-15408" />
+			</territory>
+			<territory name="luckpy_80_2017_05" minZ="-3756" maxZ="-3556">
+				<node x="5604" y="-14535" />
+				<node x="5774" y="-14480" />
+				<node x="5794" y="-14255" />
+				<node x="5648" y="-14112" />
+				<node x="5444" y="-14212" />
+				<node x="5400" y="-14428" />
+			</territory>
+			<territory name="luckpy_80_2017_06" minZ="-3788" maxZ="-3588">
+				<node x="7421" y="-14911" />
+				<node x="7634" y="-14793" />
+				<node x="7604" y="-14428" />
+				<node x="7361" y="-14359" />
+				<node x="7139" y="-14524" />
+				<node x="7198" y="-14804" />
+			</territory>
+			<territory name="luckpy_80_2017_11" minZ="-3672" maxZ="-3172">
+				<node x="7940" y="-21460" />
+				<node x="8028" y="-19916" />
+				<node x="5348" y="-20072" />
+				<node x="4220" y="-21260" />
+				<node x="5080" y="-22068" />
+			</territory>
+			<territory name="luckpy_80_2017_13" minZ="-3812" maxZ="-3312">
+				<node x="6624" y="-18961" />
+				<node x="6009" y="-19935" />
+				<node x="7846" y="-19951" />
+				<node x="8300" y="-17744" />
+				<node x="5939" y="-17894" />
+				<node x="6516" y="-18469" />
+				<node x="6516" y="-18469" />
+			</territory>
+			<territory name="luckpy_80_2017_15" minZ="-3852" maxZ="-3152">
+				<node x="3813" y="-20843" />
+				<node x="4941" y="-20106" />
+				<node x="5062" y="-19256" />
+				<node x="5944" y="-19364" />
+				<node x="5733" y="-18043" />
+				<node x="2777" y="-19011" />
+			</territory>
+			<territory name="luckpy_80_2017_17" minZ="-3836" maxZ="-3136">
+				<node x="6644" y="-17804" />
+				<node x="8020" y="-17724" />
+				<node x="7788" y="-16774" />
+				<node x="8281" y="-16702" />
+				<node x="8269" y="-15214" />
+				<node x="5476" y="-14676" />
+			</territory>
+			<territory name="luckpy_80_2017_19" minZ="-3812" maxZ="-3412">
+				<node x="5549" y="-16169" />
+				<node x="6300" y="-16940" />
+				<node x="5384" y="-14676" />
+				<node x="3558" y="-15920" />
+				<node x="4327" y="-18395" />
+				<node x="5599" y="-17990" />
+				<node x="5224" y="-16663" />
+			</territory>
+			<territory name="luckpy_80_2017_21" minZ="-3812" maxZ="-2912">
+				<node x="3260" y="-17464" />
+				<node x="3952" y="-17348" />
+				<node x="3500" y="-15960" />
+				<node x="2026" y="-15971" />
+				<node x="2941" y="-18880" />
+				<node x="3515" y="-18676" />
+			</territory>
+			<territory name="luckpy_80_2017_23" minZ="-3736" maxZ="-2836">
+				<node x="3265" y="-14749" />
+				<node x="3353" y="-13533" />
+				<node x="2305" y="-13554" />
+				<node x="2061" y="-13223" />
+				<node x="2057" y="-15403" />
+			</territory>
+			<territory name="luckpy_80_2017_25" minZ="-3804" maxZ="-3404">
+				<node x="3923" y="-15596" />
+				<node x="5048" y="-14872" />
+				<node x="5984" y="-12656" />
+				<node x="3307" y="-12872" />
+				<node x="3180" y="-15080" />
+				<node x="3807" y="-15184" />
+			</territory>
+			<territory name="luckpy_80_2017_27" minZ="-3876" maxZ="-3676">
+				<node x="6326" y="-14790" />
+				<node x="6933" y="-12900" />
+				<node x="5960" y="-12632" />
+				<node x="5400" y="-13884" />
+				<node x="6016" y="-14032" />
+				<node x="5956" y="-14788" />
+			</territory>
+			<territory name="luckpy_80_2017_29" minZ="-3812" maxZ="-3612">
+				<node x="7732" y="-15128" />
+				<node x="8820" y="-15200" />
+				<node x="8828" y="-14628" />
+				<node x="8428" y="-13792" />
+				<node x="7584" y="-13464" />
+				<node x="7216" y="-14228" />
+				<node x="7832" y="-14436" />
+			</territory>
+			<territory name="luckpy_80_2017_31" minZ="-3844" maxZ="-3344">
+				<node x="2686" y="-12874" />
+				<node x="6305" y="-12607" />
+				<node x="6411" y="-10835" />
+				<node x="5249" y="-11808" />
+				<node x="4370" y="-11509" />
+				<node x="4795" y="-10714" />
+				<node x="4795" y="-10714" />
+				<node x="2052" y="-10532" />
+				<node x="1854" y="-11253" />
+			</territory>
+			<territory name="luckpy_80_2017_33" minZ="-3836" maxZ="-3336">
+				<node x="3577" y="-10243" />
+				<node x="7100" y="-10972" />
+				<node x="7615" y="-10466" />
+				<node x="5220" y="-8872" />
+				<node x="1922" y="-8728" />
+				<node x="2020" y="-9914" />
+				<node x="2496" y="-10028" />
+				<node x="2641" y="-9539" />
+				<node x="3422" y="-9633" />
+			</territory>
+			<territory name="luckpy_80_2017_35" minZ="-3796" maxZ="-2996">
+				<node x="3864" y="-5622" />
+				<node x="5685" y="-6168" />
+				<node x="5697" y="-8004" />
+				<node x="4598" y="-7476" />
+				<node x="4234" y="-7811" />
+				<node x="4823" y="-8521" />
+				<node x="4708" y="-8817" />
+				<node x="2463" y="-8722" />
+				<node x="2895" y="-6870" />
+			</territory>
+			<territory name="luckpy_80_2017_37" minZ="-3832" maxZ="-3132">
+				<node x="5818" y="-8997" />
+				<node x="7574" y="-9669" />
+				<node x="8090" y="-8040" />
+				<node x="7628" y="-5737" />
+				<node x="6718" y="-6257" />
+				<node x="5734" y="-6227" />
+				<node x="5773" y="-6912" />
+				<node x="6930" y="-6465" />
+				<node x="7191" y="-7248" />
+				<node x="5755" y="-7864" />
+			</territory>
+			<territory name="luckpy_80_2017_sp01" minZ="-3672" maxZ="-3072">
+				<node x="4608" y="-22016" />
+				<node x="7912" y="-21752" />
+				<node x="7880" y="-20320" />
+				<node x="4336" y="-20636" />
+			</territory>
+			<territory name="luckpy_80_2017_sp17" minZ="-3852" maxZ="-3352">
+				<node x="5584" y="-21796" />
+				<node x="8020" y="-20412" />
+				<node x="7184" y="-18028" />
+				<node x="3652" y="-18608" />
+			</territory>
+			<territory name="luckpy_80_2017_sp02" minZ="-3764" maxZ="-3364">
+				<node x="6220" y="-19928" />
+				<node x="8136" y="-19944" />
+				<node x="8248" y="-18020" />
+				<node x="6196" y="-18284" />
+			</territory>
+			<territory name="luckpy_80_2017_sp18" minZ="-3788" maxZ="-3388">
+				<node x="6876" y="-19520" />
+				<node x="8368" y="-19204" />
+				<node x="7684" y="-15480" />
+				<node x="6392" y="-15764" />
+			</territory>
+			<territory name="luckpy_80_2017_sp03" minZ="-3792" maxZ="-3192">
+				<node x="2972" y="-18908" />
+				<node x="4316" y="-21180" />
+				<node x="5152" y="-19480" />
+				<node x="5672" y="-19132" />
+				<node x="5284" y="-18060" />
+			</territory>
+			<territory name="luckpy_80_2017_sp19" minZ="-3744" maxZ="-3244">
+				<node x="3188" y="-19636" />
+				<node x="4156" y="-19320" />
+				<node x="4632" y="-18208" />
+				<node x="2804" y="-18236" />
+			</territory>
+			<territory name="luckpy_80_2017_sp04" minZ="-3828" maxZ="-3528">
+				<node x="6604" y="-17744" />
+				<node x="8344" y="-16932" />
+				<node x="8064" y="-15128" />
+				<node x="6484" y="-15304" />
+			</territory>
+			<territory name="luckpy_80_2017_sp06" minZ="-3904" maxZ="-2904">
+				<node x="2752" y="-18380" />
+				<node x="3664" y="-16576" />
+				<node x="3112" y="-15848" />
+				<node x="1520" y="-16052" />
+			</territory>
+			<territory name="luckpy_80_2017_sp22" minZ="-3804" maxZ="-3104">
+				<node x="2056" y="-15208" />
+				<node x="3564" y="-14232" />
+				<node x="3448" y="-12060" />
+				<node x="2144" y="-12592" />
+			</territory>
+			<territory name="luckpy_80_2017_sp21" minZ="-3844" maxZ="-3244">
+				<node x="3948" y="-15392" />
+				<node x="5068" y="-17096" />
+				<node x="5076" y="-14244" />
+				<node x="1996" y="-14116" />
+			</territory>
+			<territory name="luckpy_80_2017_sp09" minZ="-3912" maxZ="-3612">
+				<node x="6000" y="-14460" />
+				<node x="8120" y="-13500" />
+				<node x="7204" y="-12860" />
+				<node x="6628" y="-12768" />
+			</territory>
+			<territory name="luckpy_80_2017_sp24" minZ="-3856" maxZ="-3556">
+				<node x="4868" y="-12696" />
+				<node x="7012" y="-13168" />
+				<node x="6764" y="-11756" />
+				<node x="5732" y="-11524" />
+			</territory>
+			<territory name="luckpy_80_2017_sp10" minZ="-3824" maxZ="-3324">
+				<node x="6600" y="-13220" />
+				<node x="6104" y="-11004" />
+				<node x="5232" y="-11976" />
+				<node x="4376" y="-11588" />
+				<node x="2184" y="-11576" />
+				<node x="2816" y="-12716" />
+			</territory>
+			<territory name="luckpy_80_2017_sp23" minZ="-3892" maxZ="-3492">
+				<node x="4640" y="-13480" />
+				<node x="7004" y="-12808" />
+				<node x="6528" y="-11688" />
+				<node x="3928" y="-11908" />
+			</territory>
+			<territory name="luckpy_80_2017_sp25" minZ="-3816" maxZ="-3316">
+				<node x="2028" y="-10772" />
+				<node x="3924" y="-10444" />
+				<node x="3972" y="-9176" />
+				<node x="1712" y="-9096" />
+			</territory>
+			<territory name="luckpy_80_2017_sp13" minZ="-3852" maxZ="-3452">
+				<node x="5676" y="-11152" />
+				<node x="7544" y="-10148" />
+				<node x="7676" y="-9040" />
+				<node x="5808" y="-8764" />
+				<node x="4008" y="-9048" />
+			</territory>
+			<territory name="luckpy_80_2017_sp14" minZ="-3596" maxZ="-2896">
+				<node x="2500" y="-8940" />
+				<node x="5252" y="-7596" />
+				<node x="5768" y="-6444" />
+				<node x="4028" y="-5836" />
+				<node x="2740" y="-6840" />
+			</territory>
+			<territory name="luckpy_80_2017_sp16" minZ="-3816" maxZ="-3416">
+				<node x="5748" y="-8460" />
+				<node x="7756" y="-9608" />
+				<node x="7868" y="-6200" />
+				<node x="5732" y="-6468" />
+			</territory>
+			<territory name="luckpy_80_2017_sp29" minZ="-3848" maxZ="-3448">
+				<node x="5416" y="-10508" />
+				<node x="7492" y="-10528" />
+				<node x="7592" y="-7704" />
+				<node x="5392" y="-8728" />
+			</territory>
+			<territory name="luckpy_80_01_2017_01" minZ="-3232" maxZ="-2832">
+				<node x="13284" y="-18080" />
+				<node x="14372" y="-19508" />
+				<node x="16240" y="-19740" />
+				<node x="13860" y="-16920" />
+			</territory>
+			<territory name="luckpy_80_01_2017_02" minZ="-3232" maxZ="-2832">
+				<node x="13284" y="-18080" />
+				<node x="14372" y="-19508" />
+				<node x="16240" y="-19740" />
+				<node x="13860" y="-16920" />
+			</territory>
+			<territory name="luckpy_80_01_2017_03" minZ="-3320" maxZ="-2620">
+				<node x="16232" y="-19716" />
+				<node x="17696" y="-16160" />
+				<node x="15180" y="-16024" />
+				<node x="13856" y="-16916" />
+			</territory>
+			<territory name="luckpy_80_01_2017_04" minZ="-3320" maxZ="-2620">
+				<node x="16232" y="-19716" />
+				<node x="17696" y="-16160" />
+				<node x="15180" y="-16024" />
+				<node x="13856" y="-16916" />
+			</territory>
+			<territory name="luckpy_80_01_2017_05" minZ="-3448" maxZ="-3048">
+				<node x="16768" y="-18244" />
+				<node x="20232" y="-19244" />
+				<node x="20532" y="-17568" />
+				<node x="17684" y="-16072" />
+			</territory>
+			<territory name="luckpy_80_01_2017_06" minZ="-3448" maxZ="-3048">
+				<node x="16768" y="-18244" />
+				<node x="20232" y="-19244" />
+				<node x="20532" y="-17568" />
+				<node x="17684" y="-16072" />
+			</territory>
+			<territory name="luckpy_80_01_2017_07" minZ="-3504" maxZ="-3004">
+				<node x="17516" y="-20328" />
+				<node x="20072" y="-20632" />
+				<node x="20248" y="-19296" />
+				<node x="18252" y="-18680" />
+			</territory>
+			<territory name="luckpy_80_01_2017_08" minZ="-3504" maxZ="-3004">
+				<node x="17516" y="-20328" />
+				<node x="20072" y="-20632" />
+				<node x="20248" y="-19296" />
+				<node x="18252" y="-18680" />
+			</territory>
+			<territory name="luckpy_80_01_2017_09" minZ="-3476" maxZ="-2676">
+				<node x="19916" y="-21344" />
+				<node x="20416" y="-22004" />
+				<node x="21700" y="-21088" />
+				<node x="22424" y="-18308" />
+				<node x="20544" y="-17612" />
+			</territory>
+			<territory name="luckpy_80_01_2017_10" minZ="-3476" maxZ="-2676">
+				<node x="19916" y="-21344" />
+				<node x="20416" y="-22004" />
+				<node x="21700" y="-21088" />
+				<node x="22424" y="-18308" />
+				<node x="20544" y="-17612" />
+			</territory>
+			<territory name="luckpy_80_01_2017_11" minZ="-2900" maxZ="-2200">
+				<node x="22324" y="-21104" />
+				<node x="22900" y="-22240" />
+				<node x="23676" y="-22336" />
+				<node x="24888" y="-20916" />
+				<node x="22584" y="-18716" />
+			</territory>
+			<territory name="luckpy_80_01_2017_12" minZ="-2900" maxZ="-2200">
+				<node x="22324" y="-21104" />
+				<node x="22900" y="-22240" />
+				<node x="23676" y="-22336" />
+				<node x="24888" y="-20916" />
+				<node x="22584" y="-18716" />
+			</territory>
+			<territory name="luckpy_80_01_2017_13" minZ="-2884" maxZ="-1984">
+				<node x="22564" y="-18736" />
+				<node x="24900" y="-20908" />
+				<node x="26396" y="-19476" />
+				<node x="26384" y="-18168" />
+				<node x="23344" y="-18032" />
+			</territory>
+			<territory name="luckpy_80_01_2017_14" minZ="-2884" maxZ="-1984">
+				<node x="22564" y="-18736" />
+				<node x="24900" y="-20908" />
+				<node x="26396" y="-19476" />
+				<node x="26384" y="-18168" />
+				<node x="23344" y="-18032" />
+			</territory>
+			<territory name="luckpy_80_01_2017_15" minZ="-2764" maxZ="-1864">
+				<node x="26412" y="-19452" />
+				<node x="26740" y="-20540" />
+				<node x="27844" y="-19888" />
+				<node x="28136" y="-18308" />
+				<node x="26428" y="-18208" />
+			</territory>
+			<territory name="luckpy_80_01_2017_16" minZ="-2764" maxZ="-1864">
+				<node x="26412" y="-19452" />
+				<node x="26740" y="-20540" />
+				<node x="27844" y="-19888" />
+				<node x="28136" y="-18308" />
+				<node x="26428" y="-18208" />
+			</territory>
+			<territory name="luckpy_80_01_2017_17" minZ="-2864" maxZ="-2164">
+				<node x="23496" y="-18000" />
+				<node x="28168" y="-18304" />
+				<node x="29400" y="-17708" />
+				<node x="29064" y="-16220" />
+				<node x="24208" y="-16120" />
+			</territory>
+			<territory name="luckpy_80_01_2017_18" minZ="-2864" maxZ="-2164">
+				<node x="23496" y="-18000" />
+				<node x="28168" y="-18304" />
+				<node x="29400" y="-17708" />
+				<node x="29064" y="-16220" />
+				<node x="24208" y="-16120" />
+			</territory>
+			<territory name="luckpy_80_01_2017_19" minZ="-2864" maxZ="-2164">
+				<node x="23496" y="-18000" />
+				<node x="28168" y="-18304" />
+				<node x="29400" y="-17708" />
+				<node x="29064" y="-16220" />
+				<node x="24208" y="-16120" />
+			</territory>
+			<territory name="luckpy_80_01_2017_20" minZ="-2908" maxZ="-2308">
+				<node x="24312" y="-16116" />
+				<node x="28500" y="-16192" />
+				<node x="29176" y="-15312" />
+				<node x="28732" y="-14804" />
+				<node x="26696" y="-14192" />
+				<node x="24900" y="-14928" />
+			</territory>
+			<territory name="luckpy_80_01_2017_21" minZ="-2908" maxZ="-2308">
+				<node x="24312" y="-16116" />
+				<node x="28500" y="-16192" />
+				<node x="29176" y="-15312" />
+				<node x="28732" y="-14804" />
+				<node x="26696" y="-14192" />
+				<node x="24900" y="-14928" />
+			</territory>
+			<territory name="luckpy_80_01_2017_22" minZ="-3176" maxZ="-2376">
+				<node x="22236" y="-17340" />
+				<node x="22816" y="-17636" />
+				<node x="24416" y="-14696" />
+				<node x="21440" y="-14732" />
+			</territory>
+			<territory name="luckpy_80_01_2017_23" minZ="-3176" maxZ="-2376">
+				<node x="22236" y="-17340" />
+				<node x="22816" y="-17636" />
+				<node x="24416" y="-14696" />
+				<node x="21440" y="-14732" />
+			</territory>
+			<territory name="luckpy_80_01_2017_24" minZ="-3272" maxZ="-2572">
+				<node x="23024" y="-17792" />
+				<node x="22292" y="-17424" />
+				<node x="21488" y="-14736" />
+				<node x="18116" y="-14668" />
+				<node x="17616" y="-16116" />
+				<node x="22424" y="-18320" />
+			</territory>
+			<territory name="luckpy_80_01_2017_25" minZ="-3272" maxZ="-2572">
+				<node x="23024" y="-17792" />
+				<node x="22292" y="-17424" />
+				<node x="21488" y="-14736" />
+				<node x="18116" y="-14668" />
+				<node x="17616" y="-16116" />
+				<node x="22424" y="-18320" />
+			</territory>
+			<territory name="luckpy_80_01_2017_26" minZ="-3272" maxZ="-2572">
+				<node x="23024" y="-17792" />
+				<node x="22292" y="-17424" />
+				<node x="21488" y="-14736" />
+				<node x="18116" y="-14668" />
+				<node x="17616" y="-16116" />
+				<node x="22424" y="-18320" />
+			</territory>
+			<territory name="luckpy_80_01_2017_27" minZ="-3308" maxZ="-3008">
+				<node x="15468" y="-16084" />
+				<node x="17652" y="-16164" />
+				<node x="18132" y="-14564" />
+				<node x="13120" y="-13196" />
+				<node x="13376" y="-15056" />
+				<node x="14592" y="-15128" />
+			</territory>
+			<territory name="luckpy_80_01_2017_28" minZ="-3308" maxZ="-3008">
+				<node x="15468" y="-16084" />
+				<node x="17652" y="-16164" />
+				<node x="18132" y="-14564" />
+				<node x="13120" y="-13196" />
+				<node x="13376" y="-15056" />
+				<node x="14592" y="-15128" />
+			</territory>
+			<territory name="luckpy_80_01_2017_29" minZ="-3260" maxZ="-2860">
+				<node x="13108" y="-13196" />
+				<node x="18140" y="-14552" />
+				<node x="18176" y="-11868" />
+				<node x="13820" y="-11564" />
+			</territory>
+			<territory name="luckpy_80_01_2017_30" minZ="-3260" maxZ="-2860">
+				<node x="13108" y="-13196" />
+				<node x="18140" y="-14552" />
+				<node x="18176" y="-11868" />
+				<node x="13820" y="-11564" />
+			</territory>
+			<territory name="luckpy_80_01_2017_31" minZ="-3204" maxZ="-2504">
+				<node x="18184" y="-14680" />
+				<node x="24696" y="-14716" />
+				<node x="21936" y="-12652" />
+				<node x="19624" y="-14064" />
+				<node x="18176" y="-12736" />
+			</territory>
+			<territory name="luckpy_80_01_2017_32" minZ="-3204" maxZ="-2504">
+				<node x="18184" y="-14680" />
+				<node x="24696" y="-14716" />
+				<node x="21936" y="-12652" />
+				<node x="19624" y="-14064" />
+				<node x="18176" y="-12736" />
+			</territory>
+			<territory name="luckpy_80_01_2017_33" minZ="-2764" maxZ="-2364">
+				<node x="22296" y="-12636" />
+				<node x="24340" y="-13844" />
+				<node x="26820" y="-10300" />
+				<node x="24264" y="-9768" />
+			</territory>
+			<territory name="luckpy_80_01_2017_34" minZ="-2764" maxZ="-2364">
+				<node x="22296" y="-12636" />
+				<node x="24340" y="-13844" />
+				<node x="26820" y="-10300" />
+				<node x="24264" y="-9768" />
+			</territory>
+			<territory name="luckpy_80_01_2017_35" minZ="-2764" maxZ="-2364">
+				<node x="22296" y="-12636" />
+				<node x="24340" y="-13844" />
+				<node x="26820" y="-10300" />
+				<node x="24264" y="-9768" />
+			</territory>
+			<territory name="luckpy_80_01_2017_36" minZ="-2912" maxZ="-2112">
+				<node x="27936" y="-13856" />
+				<node x="28408" y="-12504" />
+				<node x="26812" y="-10320" />
+				<node x="24304" y="-13916" />
+				<node x="25460" y="-14156" />
+			</territory>
+			<territory name="luckpy_80_01_2017_37" minZ="-2912" maxZ="-2112">
+				<node x="27936" y="-13856" />
+				<node x="28408" y="-12504" />
+				<node x="26812" y="-10320" />
+				<node x="24304" y="-13916" />
+				<node x="25460" y="-14156" />
+			</territory>
+			<territory name="luckpy_80_01_2017_38" minZ="-2912" maxZ="-2112">
+				<node x="27936" y="-13856" />
+				<node x="28408" y="-12504" />
+				<node x="26812" y="-10320" />
+				<node x="24304" y="-13916" />
+				<node x="25460" y="-14156" />
+			</territory>
+			<territory name="luckpy_80_01_2017_39" minZ="-2992" maxZ="-2492">
+				<node x="21672" y="-12080" />
+				<node x="22120" y="-12872" />
+				<node x="24224" y="-9800" />
+				<node x="21728" y="-8952" />
+				<node x="19944" y="-13376" />
+			</territory>
+			<territory name="luckpy_80_01_2017_40" minZ="-2992" maxZ="-2492">
+				<node x="21672" y="-12080" />
+				<node x="22120" y="-12872" />
+				<node x="24224" y="-9800" />
+				<node x="21728" y="-8952" />
+				<node x="19944" y="-13376" />
+			</territory>
+			<territory name="luckpy_80_01_2017_41" minZ="-3184" maxZ="-2484">
+				<node x="19916" y="-13384" />
+				<node x="21764" y="-8828" />
+				<node x="21092" y="-7432" />
+				<node x="18260" y="-8964" />
+				<node x="19072" y="-9872" />
+				<node x="18856" y="-10476" />
+				<node x="18128" y="-10608" />
+				<node x="18208" y="-11896" />
+			</territory>
+			<territory name="luckpy_80_01_2017_42" minZ="-3184" maxZ="-2484">
+				<node x="19916" y="-13384" />
+				<node x="21764" y="-8828" />
+				<node x="21092" y="-7432" />
+				<node x="18260" y="-8964" />
+				<node x="19072" y="-9872" />
+				<node x="18856" y="-10476" />
+				<node x="18128" y="-10608" />
+				<node x="18208" y="-11896" />
+			</territory>
+			<territory name="luckpy_80_01_2017_43" minZ="-3184" maxZ="-2484">
+				<node x="19916" y="-13384" />
+				<node x="21764" y="-8828" />
+				<node x="21092" y="-7432" />
+				<node x="18260" y="-8964" />
+				<node x="19072" y="-9872" />
+				<node x="18856" y="-10476" />
+				<node x="18128" y="-10608" />
+				<node x="18208" y="-11896" />
+			</territory>
+			<territory name="luckpy_80_01_2017_44" minZ="-3376" maxZ="-2476">
+				<node x="17840" y="-11764" />
+				<node x="17096" y="-10404" />
+				<node x="17512" y="-7396" />
+				<node x="15464" y="-6264" />
+				<node x="13496" y="-11484" />
+			</territory>
+			<territory name="luckpy_80_01_2017_45" minZ="-3376" maxZ="-2476">
+				<node x="17840" y="-11764" />
+				<node x="17096" y="-10404" />
+				<node x="17512" y="-7396" />
+				<node x="15464" y="-6264" />
+				<node x="13496" y="-11484" />
+			</territory>
+			<territory name="luckpy_80_01_2017_46" minZ="-3376" maxZ="-2476">
+				<node x="17840" y="-11764" />
+				<node x="17096" y="-10404" />
+				<node x="17512" y="-7396" />
+				<node x="15464" y="-6264" />
+				<node x="13496" y="-11484" />
+			</territory>
+			<territory name="luckpy_80_01_2017_47" minZ="-3232" maxZ="-2832">
+				<node x="13284" y="-18080" />
+				<node x="14372" y="-19508" />
+				<node x="16240" y="-19740" />
+				<node x="13860" y="-16920" />
+			</territory>
+			<territory name="luckpy_80_01_2017_48" minZ="-3364" maxZ="-2664">
+				<node x="16232" y="-19716" />
+				<node x="17696" y="-16160" />
+				<node x="13700" y="-15912" />
+				<node x="13856" y="-16916" />
+			</territory>
+			<territory name="luckpy_80_01_2017_49" minZ="-3448" maxZ="-3048">
+				<node x="16768" y="-18244" />
+				<node x="20232" y="-19244" />
+				<node x="20532" y="-17568" />
+				<node x="17684" y="-16072" />
+			</territory>
+			<territory name="luckpy_80_01_2017_50" minZ="-3424" maxZ="-2924">
+				<node x="17516" y="-20328" />
+				<node x="20072" y="-20632" />
+				<node x="20248" y="-19296" />
+				<node x="16768" y="-18272" />
+			</territory>
+			<territory name="luckpy_80_01_2017_51" minZ="-3376" maxZ="-2576">
+				<node x="20044" y="-20668" />
+				<node x="20868" y="-21120" />
+				<node x="21700" y="-21088" />
+				<node x="22424" y="-18308" />
+				<node x="20544" y="-17612" />
+			</territory>
+			<territory name="luckpy_80_01_2017_52" minZ="-2900" maxZ="-2200">
+				<node x="22324" y="-21104" />
+				<node x="22900" y="-22240" />
+				<node x="23676" y="-22336" />
+				<node x="24888" y="-20916" />
+				<node x="22584" y="-18716" />
+			</territory>
+			<territory name="luckpy_80_01_2017_53" minZ="-3136" maxZ="-2236">
+				<node x="22564" y="-18736" />
+				<node x="24900" y="-20908" />
+				<node x="26396" y="-19476" />
+				<node x="22236" y="-17368" />
+			</territory>
+			<territory name="luckpy_80_01_2017_54" minZ="-2684" maxZ="-1884">
+				<node x="26412" y="-19452" />
+				<node x="26740" y="-20540" />
+				<node x="27844" y="-19888" />
+				<node x="28136" y="-18308" />
+				<node x="26440" y="-18372" />
+			</territory>
+			<territory name="luckpy_80_01_2017_55" minZ="-2788" maxZ="-2188">
+				<node x="26356" y="-18372" />
+				<node x="28168" y="-18304" />
+				<node x="29400" y="-17708" />
+				<node x="29064" y="-16220" />
+				<node x="26380" y="-16044" />
+			</territory>
+			<territory name="luckpy_80_01_2017_56" minZ="-2756" maxZ="-2256">
+				<node x="26364" y="-16068" />
+				<node x="28500" y="-16192" />
+				<node x="29176" y="-15312" />
+				<node x="28732" y="-14804" />
+				<node x="26448" y="-14684" />
+			</territory>
+			<territory name="luckpy_80_01_2017_58" minZ="-3256" maxZ="-2856">
+				<node x="17668" y="-16120" />
+				<node x="22424" y="-18280" />
+				<node x="21488" y="-14736" />
+				<node x="18116" y="-14668" />
+			</territory>
+			<territory name="luckpy_80_01_2017_59" minZ="-3272" maxZ="-2972">
+				<node x="13588" y="-15900" />
+				<node x="17652" y="-16164" />
+				<node x="18132" y="-14564" />
+				<node x="13120" y="-13196" />
+			</territory>
+			<territory name="luckpy_80_01_2017_60" minZ="-3260" maxZ="-2860">
+				<node x="13108" y="-13196" />
+				<node x="18140" y="-14552" />
+				<node x="18176" y="-11868" />
+				<node x="13820" y="-11564" />
+			</territory>
+			<territory name="luckpy_80_01_2017_61" minZ="-3220" maxZ="-2620">
+				<node x="18184" y="-14680" />
+				<node x="24696" y="-14716" />
+				<node x="20476" y="-11808" />
+				<node x="18208" y="-11920" />
+			</territory>
+			<territory name="luckpy_80_01_2017_62" minZ="-2764" maxZ="-2364">
+				<node x="22296" y="-12636" />
+				<node x="24340" y="-13844" />
+				<node x="26820" y="-10300" />
+				<node x="24264" y="-9768" />
+			</territory>
+			<territory name="luckpy_80_01_2017_63" minZ="-2916" maxZ="-2116">
+				<node x="27160" y="-14596" />
+				<node x="28408" y="-12504" />
+				<node x="26812" y="-10320" />
+				<node x="24384" y="-13828" />
+				<node x="25492" y="-14604" />
+			</territory>
+			<territory name="luckpy_80_01_2017_64" minZ="-2916" maxZ="-2416">
+				<node x="20588" y="-11836" />
+				<node x="22120" y="-12872" />
+				<node x="24224" y="-9800" />
+				<node x="21728" y="-8952" />
+			</territory>
+			<territory name="luckpy_80_01_2017_65" minZ="-3152" maxZ="-2452">
+				<node x="20580" y="-11796" />
+				<node x="21616" y="-9456" />
+				<node x="21092" y="-7432" />
+				<node x="18792" y="-8556" />
+				<node x="18208" y="-11888" />
+			</territory>
+			<territory name="luckpy_80_01_2017_66" minZ="-3384" maxZ="-2484">
+				<node x="13988" y="-11568" />
+				<node x="18200" y="-11864" />
+				<node x="18836" y="-8496" />
+				<node x="15464" y="-6264" />
+			</territory>
+			<territory name="luckpy_80_01_2017_67" minZ="-3425" maxZ="-1925">
+				<node x="16862" y="-19056" />
+				<node x="21499" y="-20491" />
+				<node x="24334" y="-17423" />
+				<node x="16768" y="-12263" />
+				<node x="13141" y="-14197" />
+			</territory>
+			<territory name="luckpy_80_01_2017_68" minZ="-3425" maxZ="-1925">
+				<node x="24653" y="-17890" />
+				<node x="27849" y="-15991" />
+				<node x="26403" y="-10636" />
+				<node x="16653" y="-7748" />
+				<node x="15530" y="-11459" />
+			</territory>
+			<territory name="luckpy_80_01_2017_69" minZ="-3121" maxZ="-2521">
+				<node x="20543" y="-14995" />
+				<node x="21196" y="-15036" />
+				<node x="21242" y="-14188" />
+				<node x="20541" y="-14208" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp01" minZ="-3284" maxZ="-2884">
+				<node x="14612" y="-18908" />
+				<node x="14936" y="-18204" />
+				<node x="14244" y="-17412" />
+				<node x="13532" y="-17440" />
+				<node x="13556" y="-18216" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp03" minZ="-3308" maxZ="-3008">
+				<node x="14224" y="-17008" />
+				<node x="16180" y="-18604" />
+				<node x="16552" y="-17504" />
+				<node x="15404" y="-16644" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp05" minZ="-3248" maxZ="-3048">
+				<node x="16992" y="-17204" />
+				<node x="18000" y="-18656" />
+				<node x="19200" y="-16968" />
+				<node x="18232" y="-16156" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp07" minZ="-3364" maxZ="-3064">
+				<node x="19064" y="-18792" />
+				<node x="20440" y="-18716" />
+				<node x="20144" y="-17308" />
+				<node x="18884" y="-17684" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp09" minZ="-3392" maxZ="-3192">
+				<node x="18376" y="-19916" />
+				<node x="19224" y="-20132" />
+				<node x="19376" y="-19076" />
+				<node x="18472" y="-18904" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp12" minZ="-3316" maxZ="-3116">
+				<node x="20884" y="-19328" />
+				<node x="21512" y="-19192" />
+				<node x="20872" y="-18152" />
+				<node x="20256" y="-18356" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp15" minZ="-2836" maxZ="-2536">
+				<node x="22728" y="-20996" />
+				<node x="23824" y="-20688" />
+				<node x="23600" y="-19468" />
+				<node x="22592" y="-19492" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp17" minZ="-2848" maxZ="-2648">
+				<node x="23068" y="-18884" />
+				<node x="23720" y="-19676" />
+				<node x="25028" y="-18376" />
+				<node x="23488" y="-17924" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp19" minZ="-2892" maxZ="-2692">
+				<node x="23508" y="-17896" />
+				<node x="24332" y="-18772" />
+				<node x="25652" y="-17480" />
+				<node x="24660" y="-16876" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp21" minZ="-2820" maxZ="-2620">
+				<node x="25956" y="-17400" />
+				<node x="27436" y="-17192" />
+				<node x="27536" y="-16416" />
+				<node x="26176" y="-16160" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp23" minZ="-2904" maxZ="-2604">
+				<node x="23972" y="-17228" />
+				<node x="27684" y="-17456" />
+				<node x="27684" y="-16436" />
+				<node x="24284" y="-16212" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp25" minZ="-2856" maxZ="-2656">
+				<node x="24512" y="-15704" />
+				<node x="25552" y="-15748" />
+				<node x="26000" y="-14940" />
+				<node x="25248" y="-14404" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp27" minZ="-2768" maxZ="-2568">
+				<node x="26308" y="-16224" />
+				<node x="27216" y="-16600" />
+				<node x="27876" y="-15384" />
+				<node x="26680" y="-15236" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp29" minZ="-3120" maxZ="-2920">
+				<node x="22028" y="-16632" />
+				<node x="22800" y="-16492" />
+				<node x="23040" y="-15016" />
+				<node x="21636" y="-15096" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp31" minZ="-3192" maxZ="-2992">
+				<node x="18672" y="-16224" />
+				<node x="20040" y="-16940" />
+				<node x="21308" y="-15168" />
+				<node x="19564" y="-14176" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp33" minZ="-3216" maxZ="-3016">
+				<node x="18676" y="-16868" />
+				<node x="20184" y="-17376" />
+				<node x="20164" y="-16008" />
+				<node x="19160" y="-16048" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp35" minZ="-3324" maxZ="-3024">
+				<node x="19756" y="-18524" />
+				<node x="20952" y="-18488" />
+				<node x="20572" y="-16792" />
+				<node x="19680" y="-16888" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp37" minZ="-3268" maxZ="-3068">
+				<node x="15660" y="-16228" />
+				<node x="16684" y="-16812" />
+				<node x="16924" y="-15576" />
+				<node x="15764" y="-15328" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp39" minZ="-3244" maxZ="-3044">
+				<node x="15752" y="-15184" />
+				<node x="16916" y="-15540" />
+				<node x="17224" y="-14520" />
+				<node x="15776" y="-14488" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp41" minZ="-3264" maxZ="-3064">
+				<node x="14428" y="-15168" />
+				<node x="15480" y="-14304" />
+				<node x="14880" y="-13504" />
+				<node x="13832" y="-14512" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp43" minZ="-3292" maxZ="-3092">
+				<node x="14496" y="-14268" />
+				<node x="15088" y="-13716" />
+				<node x="14784" y="-13088" />
+				<node x="14048" y="-13516" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp45" minZ="-3164" maxZ="-2764">
+				<node x="12920" y="-12952" />
+				<node x="13528" y="-13216" />
+				<node x="14360" y="-11660" />
+				<node x="13856" y="-11264" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp47" minZ="-3212" maxZ="-3012">
+				<node x="14392" y="-12412" />
+				<node x="15296" y="-12628" />
+				<node x="15156" y="-11636" />
+				<node x="14252" y="-11880" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp48" minZ="-3284" maxZ="-3084">
+				<node x="14660" y="-13696" />
+				<node x="15620" y="-13672" />
+				<node x="15364" y="-12632" />
+				<node x="14532" y="-12860" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp51" minZ="-3240" maxZ="-3040">
+				<node x="15576" y="-14804" />
+				<node x="17088" y="-14612" />
+				<node x="17184" y="-13528" />
+				<node x="15648" y="-13252" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp53" minZ="-3268" maxZ="-3068">
+				<node x="16772" y="-13432" />
+				<node x="17756" y="-12888" />
+				<node x="17608" y="-11820" />
+				<node x="16736" y="-11872" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp55" minZ="-3108" maxZ="-2908">
+				<node x="18160" y="-14780" />
+				<node x="19124" y="-15072" />
+				<node x="19560" y="-14220" />
+				<node x="18884" y="-13840" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp57" minZ="-3160" maxZ="-2960">
+				<node x="20360" y="-15100" />
+				<node x="21176" y="-14800" />
+				<node x="21256" y="-13780" />
+				<node x="20460" y="-13612" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp59" minZ="-3228" maxZ="-3028">
+				<node x="21160" y="-14968" />
+				<node x="22052" y="-14856" />
+				<node x="21960" y="-13460" />
+				<node x="21112" y="-14172" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp61" minZ="-2612" maxZ="-2312">
+				<node x="25748" y="-12588" />
+				<node x="27252" y="-12540" />
+				<node x="26908" y="-11160" />
+				<node x="25988" y="-11588" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp63" minZ="-2596" maxZ="-2196">
+				<node x="26480" y="-12572" />
+				<node x="27600" y="-12996" />
+				<node x="28232" y="-12220" />
+				<node x="27084" y="-11416" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp65" minZ="-2656" maxZ="-2256">
+				<node x="26412" y="-13528" />
+				<node x="27564" y="-13252" />
+				<node x="26928" y="-12376" />
+				<node x="26132" y="-12804" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp67" minZ="-2600" maxZ="-2400">
+				<node x="25056" y="-11540" />
+				<node x="25876" y="-11556" />
+				<node x="26068" y="-10220" />
+				<node x="24936" y="-10072" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp69" minZ="-2616" maxZ="-2416">
+				<node x="24084" y="-12288" />
+				<node x="25236" y="-12308" />
+				<node x="25504" y="-11356" />
+				<node x="24084" y="-11124" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp71" minZ="-2648" maxZ="-2448">
+				<node x="23328" y="-12152" />
+				<node x="24492" y="-12064" />
+				<node x="24508" y="-11660" />
+				<node x="23400" y="-11292" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp73" minZ="-2832" maxZ="-2532">
+				<node x="22644" y="-11412" />
+				<node x="24080" y="-11076" />
+				<node x="24128" y="-10348" />
+				<node x="22408" y="-10028" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp75" minZ="-2828" maxZ="-2628">
+				<node x="21300" y="-12320" />
+				<node x="22824" y="-11728" />
+				<node x="22728" y="-10732" />
+				<node x="21364" y="-11276" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp77" minZ="-2880" maxZ="-2680">
+				<node x="19704" y="-11948" />
+				<node x="20912" y="-12580" />
+				<node x="21576" y="-10952" />
+				<node x="20456" y="-10628" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp79" minZ="-2904" maxZ="-2704">
+				<node x="18964" y="-9588" />
+				<node x="20156" y="-10652" />
+				<node x="20800" y="-9532" />
+				<node x="19744" y="-8668" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp81" minZ="-2952" maxZ="-2752">
+				<node x="19184" y="-10960" />
+				<node x="20164" y="-11256" />
+				<node x="20524" y="-10212" />
+				<node x="19304" y="-10056" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp83" minZ="-3408" maxZ="-3208">
+				<node x="15252" y="-11560" />
+				<node x="16816" y="-11548" />
+				<node x="16060" y="-9568" />
+				<node x="15020" y="-10288" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp85" minZ="-3356" maxZ="-3156">
+				<node x="15684" y="-10832" />
+				<node x="17180" y="-10468" />
+				<node x="16584" y="-8772" />
+				<node x="15080" y="-9060" />
+			</territory>
+			<territory name="luckpy_80_01_2017_sp87" minZ="-3300" maxZ="-3100">
+				<node x="14724" y="-8916" />
+				<node x="16168" y="-8792" />
+				<node x="16544" y="-7964" />
+				<node x="15140" y="-7572" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="240min" respawnRandom="220min" /> <!-- Lucky Pig -->
+	</spawn>
+	<spawn name="luckpy_luckpy_80_2221_001m1" spawnByDefault="false">
+		<territories>
+			<territory name="luckpy_80_2221_02" minZ="-3880" maxZ="-3480">
+				<node x="76948" y="116416" />
+				<node x="77352" y="116580" />
+				<node x="77032" y="117608" />
+				<node x="76296" y="118196" />
+				<node x="75488" y="117260" />
+				<node x="76500" y="116596" />
+			</territory>
+			<territory name="luckpy_80_2221_03" minZ="-3872" maxZ="-3272">
+				<node x="77464" y="116616" />
+				<node x="79124" y="115396" />
+				<node x="80000" y="116880" />
+				<node x="78908" y="117384" />
+				<node x="77152" y="117520" />
+			</territory>
+			<territory name="luckpy_80_2221_04" minZ="-3792" maxZ="-3192">
+				<node x="79128" y="115328" />
+				<node x="80616" y="115132" />
+				<node x="81652" y="116420" />
+				<node x="81324" y="116744" />
+				<node x="80052" y="116876" />
+			</territory>
+			<territory name="luckpy_80_2221_05" minZ="-3112" maxZ="-2712">
+				<node x="82736" y="117036" />
+				<node x="84836" y="116980" />
+				<node x="86648" y="119832" />
+				<node x="85036" y="121536" />
+				<node x="83824" y="121388" />
+				<node x="82692" y="120152" />
+			</territory>
+			<territory name="luckpy_80_2221_06" minZ="-3336" maxZ="-2936">
+				<node x="81664" y="116360" />
+				<node x="82692" y="116992" />
+				<node x="82616" y="118068" />
+				<node x="81244" y="116900" />
+			</territory>
+			<territory name="luckpy_80_2221_07" minZ="-3180" maxZ="-2780">
+				<node x="82992" y="116984" />
+				<node x="86424" y="114588" />
+				<node x="86528" y="115248" />
+				<node x="84820" y="116944" />
+			</territory>
+			<territory name="luckpy_80_2221_08" minZ="-3108" maxZ="-2908">
+				<node x="85480" y="121108" />
+				<node x="88060" y="118624" />
+				<node x="88876" y="118896" />
+				<node x="89600" y="120520" />
+				<node x="88112" y="121556" />
+				<node x="86556" y="121452" />
+			</territory>
+			<territory name="luckpy_80_2221_09" minZ="-3184" maxZ="-2784">
+				<node x="88908" y="118876" />
+				<node x="91680" y="117772" />
+				<node x="92420" y="117964" />
+				<node x="92604" y="119884" />
+				<node x="91676" y="120892" />
+				<node x="90476" y="120840" />
+				<node x="89628" y="120516" />
+			</territory>
+			<territory name="luckpy_80_2221_15" minZ="-3092" maxZ="-2692">
+				<node x="92500" y="117964" />
+				<node x="93840" y="117732" />
+				<node x="94516" y="117852" />
+				<node x="94588" y="118436" />
+				<node x="94068" y="118956" />
+				<node x="92656" y="119808" />
+			</territory>
+			<territory name="luckpy_80_2221_19" minZ="-3312" maxZ="-2912">
+				<node x="93184" y="111356" />
+				<node x="93972" y="112088" />
+				<node x="94280" y="114260" />
+				<node x="93760" y="115116" />
+				<node x="92648" y="115860" />
+				<node x="91240" y="114948" />
+				<node x="90548" y="113812" />
+				<node x="90752" y="112068" />
+				<node x="91848" y="111112" />
+			</territory>
+			<territory name="luckpy_80_2221_20" minZ="-3288" maxZ="-2888">
+				<node x="89944" y="111952" />
+				<node x="90692" y="112044" />
+				<node x="90480" y="113772" />
+				<node x="89496" y="113408" />
+				<node x="88868" y="112656" />
+				<node x="88952" y="112228" />
+			</territory>
+			<territory name="luckpy_80_2221_21" minZ="-3408" maxZ="-3208">
+				<node x="88368" y="111832" />
+				<node x="88884" y="112236" />
+				<node x="88788" y="112724" />
+				<node x="86820" y="112368" />
+				<node x="87068" y="111828" />
+			</territory>
+			<territory name="luckpy_80_2221_22" minZ="-3432" maxZ="-3032">
+				<node x="86128" y="111472" />
+				<node x="87024" y="111800" />
+				<node x="86740" y="112376" />
+				<node x="85116" y="112384" />
+				<node x="84444" y="111776" />
+			</territory>
+			<territory name="luckpy_80_2221_23" minZ="-3168" maxZ="-2768">
+				<node x="82500" y="112732" />
+				<node x="84224" y="111716" />
+				<node x="84984" y="112408" />
+				<node x="83100" y="113536" />
+			</territory>
+			<territory name="luckpy_80_2221_25" minZ="-3652" maxZ="-3052">
+				<node x="81228" y="114188" />
+				<node x="82056" y="113852" />
+				<node x="82440" y="114096" />
+				<node x="81884" y="114620" />
+				<node x="81076" y="114556" />
+			</territory>
+			<territory name="luckpy_80_2221_26" minZ="-3792" maxZ="-3392">
+				<node x="79196" y="114028" />
+				<node x="80412" y="113144" />
+				<node x="81052" y="114336" />
+				<node x="80536" y="115132" />
+				<node x="79160" y="115280" />
+			</territory>
+			<territory name="luckpy_80_2221_27" minZ="-3760" maxZ="-3460">
+				<node x="80788" y="112160" />
+				<node x="81388" y="111524" />
+				<node x="81636" y="112152" />
+				<node x="80680" y="113420" />
+				<node x="80448" y="113236" />
+			</territory>
+			<territory name="luckpy_80_2221_28" minZ="-3848" maxZ="-3448">
+				<node x="83044" y="109872" />
+				<node x="84540" y="110064" />
+				<node x="83900" y="111280" />
+				<node x="83084" y="112092" />
+				<node x="82356" y="112228" />
+				<node x="81616" y="112100" />
+				<node x="81432" y="111480" />
+				<node x="81572" y="110688" />
+			</territory>
+			<territory name="luckpy_80_2221_29" minZ="-3852" maxZ="-3452">
+				<node x="84588" y="110088" />
+				<node x="86032" y="109736" />
+				<node x="88312" y="110092" />
+				<node x="88320" y="111316" />
+				<node x="84064" y="111148" />
+			</territory>
+			<territory name="luckpy_80_2221_30" minZ="-3824" maxZ="-3424">
+				<node x="88336" y="110824" />
+				<node x="89912" y="110784" />
+				<node x="90828" y="111044" />
+				<node x="90328" y="111612" />
+				<node x="88508" y="111624" />
+			</territory>
+			<territory name="luckpy_80_2221_31" minZ="-3880" maxZ="-3480">
+				<node x="91712" y="109064" />
+				<node x="92516" y="109144" />
+				<node x="92544" y="110032" />
+				<node x="90908" y="110996" />
+			</territory>
+			<territory name="luckpy_80_2221_32" minZ="-3832" maxZ="-3532">
+				<node x="92464" y="109300" />
+				<node x="94044" y="109100" />
+				<node x="94120" y="110052" />
+				<node x="92476" y="110056" />
+			</territory>
+			<territory name="luckpy_80_2221_33" minZ="-3756" maxZ="-3356">
+				<node x="94100" y="109176" />
+				<node x="95696" y="109288" />
+				<node x="95856" y="110252" />
+				<node x="95484" y="110636" />
+				<node x="94316" y="110636" />
+			</territory>
+			<territory name="luckpy_80_2221_34" minZ="-3820" maxZ="-3220">
+				<node x="95764" y="109684" />
+				<node x="97044" y="109216" />
+				<node x="98024" y="109296" />
+				<node x="97996" y="109652" />
+				<node x="96292" y="110400" />
+				<node x="95848" y="110220" />
+			</territory>
+			<territory name="luckpy_80_2221_37" minZ="-3140" maxZ="-2740">
+				<node x="94668" y="112056" />
+				<node x="95508" y="112076" />
+				<node x="95704" y="112612" />
+				<node x="95316" y="113020" />
+				<node x="95116" y="112996" />
+			</territory>
+			<territory name="luckpy_80_2221_38" minZ="-3172" maxZ="-2772">
+				<node x="93984" y="112092" />
+				<node x="94648" y="112056" />
+				<node x="95088" y="113008" />
+				<node x="94220" y="113840" />
+			</territory>
+			<territory name="luckpy_80_2221_44" minZ="-3264" maxZ="-2864">
+				<node x="80300" y="109580" />
+				<node x="80884" y="109108" />
+				<node x="82516" y="108676" />
+				<node x="82416" y="109584" />
+				<node x="81156" y="110376" />
+				<node x="80704" y="110340" />
+			</territory>
+			<territory name="luckpy_80_2221_45" minZ="-3284" maxZ="-2884">
+				<node x="82580" y="109476" />
+				<node x="82808" y="108372" />
+				<node x="83460" y="108396" />
+				<node x="84344" y="109660" />
+			</territory>
+			<territory name="luckpy_80_2221_46" minZ="-3272" maxZ="-2872">
+				<node x="83572" y="108336" />
+				<node x="84840" y="107312" />
+				<node x="87048" y="106568" />
+				<node x="87364" y="109264" />
+				<node x="84372" y="109652" />
+			</territory>
+			<territory name="luckpy_80_2221_47" minZ="-3328" maxZ="-2828">
+				<node x="87184" y="106572" />
+				<node x="89336" y="104996" />
+				<node x="90788" y="105668" />
+				<node x="90868" y="108320" />
+				<node x="90328" y="109048" />
+				<node x="87384" y="108876" />
+			</territory>
+			<territory name="luckpy_80_2221_48" minZ="-3152" maxZ="-2752">
+				<node x="90872" y="106408" />
+				<node x="91996" y="107432" />
+				<node x="92148" y="108612" />
+				<node x="91348" y="108560" />
+				<node x="90892" y="108372" />
+			</territory>
+			<territory name="luckpy_80_2221_49" minZ="-3140" maxZ="-2840">
+				<node x="92004" y="107476" />
+				<node x="92824" y="107416" />
+				<node x="93540" y="107484" />
+				<node x="93568" y="107732" />
+				<node x="92052" y="107912" />
+			</territory>
+			<territory name="luckpy_80_2221_50" minZ="-3096" maxZ="-2896">
+				<node x="93540" y="107484" />
+				<node x="94460" y="107372" />
+				<node x="94868" y="107908" />
+				<node x="93860" y="107844" />
+				<node x="93568" y="107744" />
+			</territory>
+			<territory name="luckpy_80_2221_51" minZ="-3236" maxZ="-2836">
+				<node x="94552" y="107508" />
+				<node x="96172" y="107624" />
+				<node x="96176" y="107888" />
+				<node x="95916" y="108172" />
+				<node x="94916" y="107920" />
+			</territory>
+			<territory name="luckpy_80_2221_p05" minZ="-3112" maxZ="-2712">
+				<node x="82736" y="117036" />
+				<node x="84836" y="116980" />
+				<node x="86648" y="119832" />
+				<node x="85036" y="121536" />
+				<node x="83824" y="121388" />
+				<node x="82692" y="120152" />
+			</territory>
+			<territory name="luckpy_80_2221_p08" minZ="-3108" maxZ="-2908">
+				<node x="85480" y="121108" />
+				<node x="88060" y="118624" />
+				<node x="88876" y="118896" />
+				<node x="89600" y="120520" />
+				<node x="88112" y="121556" />
+				<node x="86556" y="121452" />
+			</territory>
+			<territory name="luckpy_80_2221_p09" minZ="-3184" maxZ="-2784">
+				<node x="88908" y="118876" />
+				<node x="91680" y="117772" />
+				<node x="92420" y="117964" />
+				<node x="92604" y="119884" />
+				<node x="91676" y="120892" />
+				<node x="90476" y="120840" />
+				<node x="89628" y="120516" />
+			</territory>
+			<territory name="luckpy_80_2221_p19" minZ="-3312" maxZ="-2912">
+				<node x="93184" y="111356" />
+				<node x="93972" y="112088" />
+				<node x="94280" y="114260" />
+				<node x="93760" y="115116" />
+				<node x="92648" y="115860" />
+				<node x="91240" y="114948" />
+				<node x="90548" y="113812" />
+				<node x="90752" y="112068" />
+				<node x="91848" y="111112" />
+			</territory>
+			<territory name="luckpy_80_2221_p46" minZ="-3272" maxZ="-2872">
+				<node x="83572" y="108336" />
+				<node x="84840" y="107312" />
+				<node x="87048" y="106568" />
+				<node x="87364" y="109264" />
+				<node x="84372" y="109652" />
+			</territory>
+			<territory name="luckpy_80_2221_p47" minZ="-3328" maxZ="-2828">
+				<node x="87184" y="106572" />
+				<node x="89336" y="104996" />
+				<node x="90788" y="105668" />
+				<node x="90868" y="108320" />
+				<node x="90328" y="109048" />
+				<node x="87384" y="108876" />
+			</territory>
+		</territories>
+		<parameters>
+			<param name="RandRate" value="51" />
+		</parameters>
+		<npc id="2501" count="6" respawnTime="340min" respawnRandom="300min" /> <!-- Lucky Pig -->
+	</spawn>
+</list>

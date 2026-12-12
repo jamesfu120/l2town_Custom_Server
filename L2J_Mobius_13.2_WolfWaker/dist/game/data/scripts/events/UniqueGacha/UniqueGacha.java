@@ -35,8 +35,17 @@ import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Handles the logic for the {@code UniqueGacha} event.<br>
+ * This class manages gacha mechanics and rewards based on XML configurations.<br>
+ * It extends {@code LongTimeEvent} to manage its lifecycle within the game world.
+ */
 public class UniqueGacha extends LongTimeEvent implements IXmlReader
 {
+	/**
+	 * Initializes a new instance of the {@code UniqueGacha} class.<br>
+	 * This constructor prepares the event for loading and execution.
+	 */
 	public UniqueGacha()
 	{
 		if (isEventPeriod())
@@ -45,12 +54,26 @@ public class UniqueGacha extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the configuration data for this event.<br>
+	 * It reads the rewards from the specified XML file.<br>
+	 * This method initializes the necessary settings for {@code UniqueGacha}.
+	 */
 	@Override
 	public void load()
 	{
 		parseDatapackFile("data/scripts/events/UniqueGacha/rewards.xml");
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code UniqueGacha} system.<br>
+	 * This method checks if the {@code event} string matches a known command.<br>
+	 * It performs actions based on the provided {@code npc} and {@code player}.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity involved in the event.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -62,6 +85,12 @@ public class UniqueGacha extends LongTimeEvent implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Parses the XML configuration from a file to initialize event data.<br>
+	 * This method reads rewards, rolls, and parameters into the {@code UniqueGachaManager}.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source of the configuration data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -121,11 +150,28 @@ public class UniqueGacha extends LongTimeEvent implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Converts a string representation of a decimal number into an integer.<br>
+	 * This method removes the decimal point by scaling the value.<br>
+	 * It uses a default value if the input is invalid.
+	 * @param value The string containing the decimal number to parse.
+	 * @param defaultValue The string used as a fallback if parsing fails.
+	 * @param scaleTo The power of ten to multiply the value by before converting to an integer.
+	 * @return The resulting integer value after scaling and conversion.
+	 */
 	public static int parseDoubleWithoutPoint(String value, String defaultValue, int scaleTo)
 	{
 		return parseValue(value, new BigDecimal(defaultValue)).scaleByPowerOfTen(scaleTo).intValue();
 	}
 	
+	/**
+	 * Converts a string into a {@code BigDecimal}.<br>
+	 * It returns the default value if the input is invalid or null.<br>
+	 * Errors during parsing are logged as warnings.
+	 * @param val The string value to convert.
+	 * @param def The default {@code BigDecimal} to return if conversion fails.
+	 * @return The parsed {@code BigDecimal} or the default value.
+	 */
 	public static BigDecimal parseValue(String val, BigDecimal def)
 	{
 		try
@@ -140,6 +186,11 @@ public class UniqueGacha extends LongTimeEvent implements IXmlReader
 		return def;
 	}
 	
+	/**
+	 * This is the entry point for the {@code UniqueGacha} application.<br>
+	 * It initializes a new instance of the {@code UniqueGacha} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new UniqueGacha();

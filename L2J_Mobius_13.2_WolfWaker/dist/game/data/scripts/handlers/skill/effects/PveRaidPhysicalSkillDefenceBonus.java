@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the physical skill defense bonus for PvE raids.<br>
+ * It applies a percentage-based increase to the {@code Stat.PHYSICAL_SKILL_DEFENCE} stat.
  * @author Sdw
  */
 public class PveRaidPhysicalSkillDefenceBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new instance of {@code PveRaidPhysicalSkillDefenceBonus}.<br>
+	 * This constructor initializes the effect using a provided set of statistics.
+	 * @param params The {@code StatSet} containing the values for this bonus.
+	 */
 	public PveRaidPhysicalSkillDefenceBonus(StatSet params)
 	{
 		super(params, Stat.PVE_RAID_PHYSICAL_SKILL_DEFENCE);

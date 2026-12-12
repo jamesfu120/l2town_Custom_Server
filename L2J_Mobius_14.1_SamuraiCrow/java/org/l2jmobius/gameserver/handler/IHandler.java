@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.handler;
 
 /**
+ * This interface defines a generic handler for processing specific types of data.<br>
+ * It serves as a base contract for various game logic components that manage {@code K} and return {@code V}.
  * @author UnAfraid
  * @param <K>
  * @param <V>

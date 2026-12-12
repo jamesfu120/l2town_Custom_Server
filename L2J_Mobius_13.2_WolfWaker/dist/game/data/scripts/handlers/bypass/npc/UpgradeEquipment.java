@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.network.serverpackets.equipmentupgrade.ExShowUpg
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Handles the bypass logic for the equipment upgrade system.<br>
+ * This class manages interactions when a player triggers an upgrade-related NPC action.<br>
+ * It ensures that the correct {@code ExShowUpgradeSystem} packets are sent to the client.
  * @author Mobius
  */
 public class UpgradeEquipment implements IBypassHandler
@@ -50,6 +53,15 @@ public class UpgradeEquipment implements IBypassHandler
 		"UpgradeEquipment"
 	};
 	
+	/**
+	 * Handles the command to show the equipment upgrade system.<br>
+	 * This method checks if the {@code target} is the correct NPC.<br>
+	 * If valid, it sends a packet to the {@code player}.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -62,6 +74,11 @@ public class UpgradeEquipment implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

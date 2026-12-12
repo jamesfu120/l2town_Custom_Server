@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about the current pledge missions to the client.<br>
+ * It contains data regarding daily mission progress and requirements for {@code Player} entities.
  * @author Mobius
  */
 public class ExPledgeMissionInfo extends ServerPacket
@@ -41,12 +43,23 @@ public class ExPledgeMissionInfo extends ServerPacket
 	private final Player _player;
 	private final Collection<DailyMissionDataHolder> _rewards;
 	
+	/**
+	 * Creates a new {@code ExPledgeMissionInfo} packet for a specific player.<br>
+	 * This constructor initializes the rewards based on the player's daily mission data.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExPledgeMissionInfo(Player player)
 	{
 		_player = player;
 		_rewards = DailyMissionData.getInstance().getDailyMissionData(player);
 	}
 	
+	/**
+	 * Creates a new {@code ExPledgeMissionInfo} packet for a specific player.<br>
+	 * This constructor sets the reward to a single {@code DailyMissionDataHolder}.
+	 * @param player The {@code Player} who will receive this information.
+	 * @param holder The {@code DailyMissionDataHolder} containing the mission data.
+	 */
 	public ExPledgeMissionInfo(Player player, DailyMissionDataHolder holder)
 	{
 		_player = player;
@@ -76,7 +89,8 @@ public class ExPledgeMissionInfo extends ServerPacket
 			// 3 - Completed.
 			
 			// One time missions that are completed should not be displayed.
-			if (missions.contains(reward.getId()))
+			final int rewardId = reward.getId();
+			if (missions.contains(rewardId))
 			{
 				status = 0;
 			}
@@ -91,7 +105,8 @@ public class ExPledgeMissionInfo extends ServerPacket
 				progress = 1;
 				
 				// Dualclass and Mainclass missions should not be displayed while you are on the other class.
-				if ((_player.isDualClassActive() && reward.isMainClassOnly()) || (!_player.isDualClassActive() && reward.isDualClassOnly()))
+				final boolean isDualClassActive = _player.isDualClassActive();
+				if ((isDualClassActive && reward.isMainClassOnly()) || (!isDualClassActive && reward.isDualClassOnly()))
 				{
 					status = 0;
 				}
@@ -103,7 +118,8 @@ public class ExPledgeMissionInfo extends ServerPacket
 			// Other daily missions.
 			else if (!reward.isLevelUpMission())
 			{
-				if ((reward.getRequiredCompletions() == progress) && (_player.getLevel() >= reward.getParams().getInt("minLevel", 0)))
+				final int minLevel = reward.getParams().getInt("minLevel", 0);
+				if ((reward.getRequiredCompletions() == progress) && (_player.getLevel() >= minLevel))
 				{
 					status = 3; // Completed.
 				}
@@ -113,7 +129,7 @@ public class ExPledgeMissionInfo extends ServerPacket
 				}
 			}
 			
-			buffer.writeInt(reward.getId());
+			buffer.writeInt(rewardId);
 			buffer.writeInt(progress);
 			buffer.writeByte(status);
 		}

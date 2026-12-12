@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dailymission.ExOneDayReceiveRewardList;
 
 /**
+ * Handles the client request to claim rewards for completed one-day missions.<br>
+ * This packet triggers the server to process and distribute the appropriate rewards to the {@code Player}.
  * @author Sdw
  */
 public class RequestOneDayRewardReceive extends ClientPacket

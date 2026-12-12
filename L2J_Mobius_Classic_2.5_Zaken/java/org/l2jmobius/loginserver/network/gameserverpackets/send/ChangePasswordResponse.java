@@ -19,10 +19,18 @@ package org.l2jmobius.loginserver.network.gameserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
+ * This packet is sent to the client to confirm the result of a password change request.<br>
+ * It informs the user whether their new password was successfully updated or if an error occurred.
  * @author Nik
  */
 public class ChangePasswordResponse extends SimpleWritablePacket
 {
+	/**
+	 * Creates a new {@code ChangePasswordResponse} packet.<br>
+	 * This packet is sent to the client after a password change attempt.
+	 * @param characterName The name of the character who changed their password.
+	 * @param msgToSend The message to display to the user.
+	 */
 	public ChangePasswordResponse(String characterName, String msgToSend)
 	{
 		writeByte(0x06);

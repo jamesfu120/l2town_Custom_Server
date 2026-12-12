@@ -27,10 +27,10 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Tersi's Herald AI.
+ * This class defines the artificial intelligence behavior for the {@code TersisHerald} NPC.<br>
+ * It handles the logic and actions performed by this specific entity in the game world.
  * @author St3eT
  */
 public class TersisHerald extends Script
@@ -68,6 +68,10 @@ public class TersisHerald extends Script
 	};
 	private static final List<Npc> SPAWNED_NPCS = new ArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code TersisHerald} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private TersisHerald()
 	{
 		addStartNpc(HERALD);
@@ -76,6 +80,14 @@ public class TersisHerald extends Script
 		addKillId(ANTHARAS, VALAKAS, LINDVIOR);
 	}
 	
+	/**
+	 * Handles specific events for the {@code TersisHerald} script.<br>
+	 * This method processes logic such as giving buffs to players.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return A string representing the HTML file to display or the result of the super method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -90,15 +102,22 @@ public class TersisHerald extends Script
 			npc.doCast(DRAGON_BUFF.getSkill());
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles specific events triggered by the internal timer.<br>
+	 * This method manages NPC despawning and periodic text broadcasts.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance associated with the timer.
+	 * @param player The {@code Player} instance associated with the timer.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("DESPAWN_NPCS"))
 		{
-			cancelQuestTimer("TEXT_SPAM", null, null);
+			cancelScriptTimer("TEXT_SPAM");
 			SPAWNED_NPCS.forEach(Npc::deleteMe);
 			SPAWNED_NPCS.clear();
 		}
@@ -108,6 +127,14 @@ public class TersisHerald extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for defeating major bosses like Antharas or Valakas.<br>
+	 * It also manages the spawning of new heralds and sets up relevant timers.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -138,8 +165,8 @@ public class TersisHerald extends Script
 		World.getPlayers().forEach(p -> showOnScreenMsg(p, npcStringId, 2, 10000, true));
 		if (!SPAWNED_NPCS.isEmpty())
 		{
-			getTimers().cancelTimers("DESPAWN_NPCS");
-			getTimers().addTimer("DESPAWN_NPCS", DESPAWN_TIME, null, null);
+			cancelScriptTimers("DESPAWN_NPCS");
+			startScriptTimer("DESPAWN_NPCS", DESPAWN_TIME);
 		}
 		else
 		{
@@ -148,17 +175,29 @@ public class TersisHerald extends Script
 				SPAWNED_NPCS.add(addSpawn(HERALD, loc));
 			}
 			
-			getTimers().addTimer("DESPAWN_NPCS", DESPAWN_TIME, null, null);
-			getTimers().addTimer("TEXT_SPAM", 300000, null, null);
+			startScriptTimer("DESPAWN_NPCS", DESPAWN_TIME);
+			startScriptTimer("TEXT_SPAM", 300000);
 		}
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TersisHerald} class.<br>
+	 * It initializes a new instance of the script to start the AI logic.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new TersisHerald();

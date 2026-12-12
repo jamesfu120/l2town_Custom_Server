@@ -28,27 +28,50 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.BalthusKnightManager;
 
 /**
+ * Defines the specific properties and behaviors for the {@code BalthusKnight} zone.<br>
+ * This class handles unique logic associated with this area within the game world.
  * @author Kazumi
  */
 public class BalthusKnightZone extends ZoneType
 {
+	/**
+	 * Creates a new instance of {@code BalthusKnightZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public BalthusKnightZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's status to indicate it is inside the {@code ZoneId.BALTHUS_KNIGHT} zone.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
 		creature.setInsideZone(ZoneId.BALTHUS_KNIGHT, true);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the character's status to indicate they are no longer inside the zone.
+	 * @param character The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature character)
 	{
 		character.setInsideZone(ZoneId.BALTHUS_KNIGHT, false);
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} logs into this zone.<br>
+	 * It checks if the player belongs to allowed classes.<br>
+	 * If they do, it triggers a spawn location check via {@code BalthusKnightManager}.
+	 * @param player The {@code Player} who just logged in.
+	 */
 	@Override
 	public void onPlayerLoginInside(Player player)
 	{

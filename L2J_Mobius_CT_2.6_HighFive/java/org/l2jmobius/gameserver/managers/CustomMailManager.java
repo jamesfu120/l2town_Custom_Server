@@ -44,6 +44,8 @@ import org.l2jmobius.gameserver.network.enums.MessageSenderType;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 
 /**
+ * Manages the distribution and handling of custom mail messages within the game.<br>
+ * This class handles sending, receiving, and processing {@code Mail} objects for players.
  * @author Mobius
  */
 public class CustomMailManager
@@ -54,6 +56,11 @@ public class CustomMailManager
 	private static final String READ_SQL = "SELECT * FROM custom_mail";
 	private static final String DELETE_SQL = "DELETE FROM custom_mail WHERE date=? AND receiver=?";
 	
+	/**
+	 * Initializes the {@code CustomMailManager}.<br>
+	 * This constructor starts a scheduled task to process custom mails.<br>
+	 * It reads pending messages from the database and sends them to online players.
+	 */
 	protected CustomMailManager()
 	{
 		ThreadPool.scheduleAtFixedRate(() ->
@@ -97,9 +104,10 @@ public class CustomMailManager
 							for (ItemEnchantHolder itemHolder : itemHolders)
 							{
 								final Item item = attachments.addItem(ItemProcessType.TRANSFER, itemHolder.getId(), itemHolder.getCount(), null, null);
-								if (itemHolder.getEnchantLevel() > 0)
+								final int enchantLevel = itemHolder.getEnchantLevel();
+								if (enchantLevel > 0)
 								{
-									item.setEnchantLevel(itemHolder.getEnchantLevel());
+									item.setEnchantLevel(enchantLevel);
 								}
 							}
 						}
@@ -131,6 +139,11 @@ public class CustomMailManager
 		LOGGER.info(getClass().getSimpleName() + ": Enabled.");
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code CustomMailManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code CustomMailManager} instance.
+	 */
 	public static CustomMailManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

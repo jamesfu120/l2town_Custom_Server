@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38601" name="Steel Armor Pack" type="EtcItem">
 		<!-- Double-click to obtain either Immortal, Twilight, or Seraph armor. -->
@@ -19,6 +20,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38602" name="Steel Full Plate Helmet" type="Armor">
 		<!-- Steel Full Plate Helmet. -->

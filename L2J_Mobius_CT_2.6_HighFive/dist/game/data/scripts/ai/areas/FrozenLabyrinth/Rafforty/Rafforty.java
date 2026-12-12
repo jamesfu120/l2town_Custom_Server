@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Rafforty AI.
+ * This class defines the artificial intelligence behavior for the {@code Rafforty} NPC.<br>
+ * It handles the logic for how this entity interacts with players and other entities within its area.
  * @author malyelfik, Gladicek
  */
 public class Rafforty extends Script
@@ -34,6 +35,14 @@ public class Rafforty extends Script
 	private static final int BLESSED_NECKLACE = 16026;
 	private static final int BOTTLE = 16027;
 	
+	/**
+	 * Handles specific events for the {@code Rafforty} NPC.<br>
+	 * It checks player inventory and updates the displayed HTML text.
+	 * @param event The name of the current HTML file being requested.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to be displayed to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -73,6 +82,10 @@ public class Rafforty extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Private constructor for the {@code Rafforty} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Rafforty()
 	{
 		addStartNpc(RAFFORTY);
@@ -80,12 +93,24 @@ public class Rafforty extends Script
 		addTalkId(RAFFORTY);
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Rafforty} class.<br>
+	 * It initializes a new instance of the {@code Rafforty} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Rafforty();

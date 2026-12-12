@@ -26,8 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Custom script to remove custom key drop from NPC XMLs.<br>
- * Used to access more conveniently Pagan Temple.
+ * This class is a custom {@code Script} used to remove specific key drops from NPC XML files.<br>
+ * It allows for more convenient access to the Pagan Temple area.
  * @author Mobius
  */
 public class PaganKeys extends Script
@@ -47,11 +47,23 @@ public class PaganKeys extends Script
 	private static final int CHAPEL_KEY_CHANCE = 10;
 	private static final int KEY_OF_DARKNESS_CHANCE = 10;
 	
+	/**
+	 * Private constructor for the {@code PaganKeys} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private PaganKeys()
 	{
 		addKillId(ZOMBIE_WORKER, TRIOLS_LAYPERSON, TRIOLS_PRIEST);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * This method determines if a special key should be dropped based on the NPC type.<br>
+	 * It checks for specific drop chances and handles item distribution to the {@code Player}.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -105,6 +117,11 @@ public class PaganKeys extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code PaganKeys} class.<br>
+	 * It initializes a new instance of the script to run in the game.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PaganKeys();

@@ -20,7 +20,8 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated for looking for fishes.
+ * This task handles the logic for a player searching for fish.<br>
+ * It manages the progression of the fishing activity for the {@code Player}.
  * @author UnAfraid
  */
 public class LookingForFishTask implements Runnable
@@ -32,6 +33,16 @@ public class LookingForFishTask implements Runnable
 	private final double _fishGutsCheck;
 	private final long _endTaskTime;
 	
+	/**
+	 * Initializes a new task for a player looking for fish.<br>
+	 * Sets up the required parameters for the fishing process.
+	 * @param player The {@code Player} who will perform the action.
+	 * @param startCombatTime The time in milliseconds to wait before starting.
+	 * @param fishGutsCheck The probability value used for checking fish guts.
+	 * @param fishGroup The group identifier for the fish being sought.
+	 * @param isNoob A boolean flag indicating if the player is a beginner.
+	 * @param isUpperGrade A boolean flag indicating if the fish are of upper grade.
+	 */
 	public LookingForFishTask(Player player, int startCombatTime, double fishGutsCheck, int fishGroup, boolean isNoob, boolean isUpperGrade)
 	{
 		_player = player;

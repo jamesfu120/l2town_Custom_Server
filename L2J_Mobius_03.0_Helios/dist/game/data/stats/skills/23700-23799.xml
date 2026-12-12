@@ -7,7 +7,8 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>20</mpConsume>
+		<mpConsume>16</mpConsume>
+		<mpInitialConsume>4</mpInitialConsume>
 	</skill>
 	<skill id="23701" toLevel="1" name="Contaminated Atelia Gas">
 		<!-- Contaminated gas spread throughout Atelia Fortress. Inflicts continuous damage and decreases Speed and Atk. Spd. -->
@@ -688,13 +689,34 @@
 		<!-- Cancels target of frontal enemies. Eliminates their aggression and prevent them from targeting anything for 3 seconds. -->
 		<icon>icon.skill10527</icon>
 		<operateType>A2</operateType>
+		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>CONFUSION</abnormalType>
+		<activateRate>90</activateRate>
+		<affectLimit>5-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectScope>FAN</affectScope>
+		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>400</castRange>
 		<coolTime>300</coolTime>
 		<effectPoint>-709</effectPoint>
+		<effectRange>900</effectRange>
+		<fanRange>0;0;80;150</fanRange>
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>102</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>DERANGEMENT</trait>
+		<effects>
+			<effect name="DeleteHate">
+				<chance>80</chance>
+			</effect>
+			<effect name="TargetCancel" />
+			<effect name="DisableTargeting" />
+		</effects>
 	</skill>
 	<skill id="23743" toLevel="1" name="Mass Bullseye">
 		<!-- Decreases target's and nearby enemies' Bow/Crossbow Resistance by 60% and M. Def. by 25%. -->
@@ -771,7 +793,8 @@
 		<effectPoint>-709</effectPoint>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>6700</reuseDelay>
 	</skill>
 	<skill id="23749" toLevel="1" name="Elemental Storm">
@@ -783,7 +806,8 @@
 		<effectPoint>-712</effectPoint>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>6700</reuseDelay>
 	</skill>
 	<skill id="23750" toLevel="1" name="Mass Hell Binding">
@@ -794,7 +818,8 @@
 		<effectPoint>-707</effectPoint>
 		<hitTime>7000</hitTime>
 		<isDebuff>true</isDebuff>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="23751" toLevel="1" name="Mass Death Fear">
@@ -807,7 +832,8 @@
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 	</skill>
 	<skill id="23752" toLevel="1" name="Magical Charge">
@@ -819,7 +845,8 @@
 		<hitTime>800</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 	</skill>
 	<skill id="23753" toLevel="1" name="Battle Rhapsody">
@@ -829,7 +856,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>3000</hitTime>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="23754" toLevel="1" name="Mass Crippling Attack">
@@ -852,7 +880,8 @@
 		<effectPoint>-687</effectPoint>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="23756" toLevel="1" name="Assault Rush">
@@ -876,7 +905,8 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
 	<skill id="23758" toLevel="1" name="Summon Demonic Crucifix">
@@ -889,7 +919,8 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 	</skill>
 	<skill id="23759" toLevel="1" name="Mass Exile">
@@ -902,7 +933,8 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<trait>DEPORT</trait>
 	</skill>
@@ -915,7 +947,8 @@
 		<effectPoint>-700</effectPoint>
 		<hitTime>2780</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2400</reuseDelay>
 	</skill>
 	<skill id="23761" toLevel="1" name="Invoke">
@@ -927,7 +960,8 @@
 		<effectPoint>-700</effectPoint>
 		<hitTime>2560</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 	</skill>
 	<skill id="23762" toLevel="1" name="Mark of Weakness">
@@ -940,7 +974,8 @@
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="23763" toLevel="1" name="Mark of Lumi">
@@ -953,7 +988,8 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="23764" toLevel="1" name="Brilliant Heal">
@@ -964,7 +1000,8 @@
 		<effectPoint>1734</effectPoint>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="23765" toLevel="1" name="Celestial Party Protection">
@@ -974,7 +1011,8 @@
 		<effectPoint>1760</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 	</skill>
 	<skill id="23766" toLevel="1" name="Mass Dark Veil">
@@ -986,7 +1024,8 @@
 		<effectPoint>-1835</effectPoint>
 		<hitTime>3780</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>6700</reuseDelay>
 	</skill>
 	<skill id="23767" toLevel="1" name="Dark Force">
@@ -999,7 +1038,8 @@
 		<hitTime>2780</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
 	<skill id="23768" toLevel="1" name="Disparition">
@@ -1044,7 +1084,8 @@
 		<operateType>A2</operateType>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>77</mpConsume>
+		<mpConsume>70</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 	</skill>
 	<skill id="23774" toLevel="1" name="Clan Teamwork - Stage 1">

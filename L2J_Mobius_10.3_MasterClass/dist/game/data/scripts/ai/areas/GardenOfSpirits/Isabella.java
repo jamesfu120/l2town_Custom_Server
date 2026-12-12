@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Isabella Raid Boss AI
+ * This class defines the artificial intelligence behavior for the {@code Isabella} raid boss.<br>
+ * It handles the specific combat logic and movements for this entity within the Garden of Spirits area.
  * @URL https://www.youtube.com/watch?v=3M73b6Kre6Y
  * @author Gigi, Mobius
  */
@@ -47,6 +48,10 @@ public class Isabella extends Script
 	// Location
 	private static final Location CROAMIS_SPAWN_LOCATION = new Location(-51033, 82405, -4882, 44107);
 	
+	/**
+	 * Initializes the {@code Isabella} script.<br>
+	 * Registers the required attack, spawn, and kill IDs for the boss.
+	 */
 	public Isabella()
 	{
 		addAttackId(ISABELLA);
@@ -54,8 +59,15 @@ public class Isabella extends Script
 		addKillId(ISABELLA, CROAMIS);
 	}
 	
+	/**
+	 * Handles specific events for the Isabella boss.<br>
+	 * This method triggers minion spawns when a {@code SPAWN} event occurs.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAWN"))
 		{
@@ -72,33 +84,48 @@ public class Isabella extends Script
 			final Npc minion6 = addSpawn(AMIS, -51157, 83298, -5112, 64987, true, 300000, false);
 			addAttackPlayerDesire(minion6, player);
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the health of the {@code Npc} to trigger specific quest events.<br>
+	 * It updates internal script values based on damage thresholds.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Whether the attack was performed by a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		if (!npc.isDead())
 		{
-			if ((npc.getCurrentHpPercent() <= 80) && npc.isScriptValue(0))
+			final int currentHpPercent = npc.getCurrentHpPercent();
+			if ((currentHpPercent <= 80) && npc.isScriptValue(0))
 			{
-				startQuestTimer("SPAWN", 500, npc, attacker);
+				startScriptTimer("SPAWN", 500, npc, attacker);
 				npc.setScriptValue(1);
 			}
-			else if ((npc.getCurrentHpPercent() <= 50) && npc.isScriptValue(1))
+			else if ((currentHpPercent <= 50) && npc.isScriptValue(1))
 			{
-				startQuestTimer("SPAWN", 500, npc, attacker);
+				startScriptTimer("SPAWN", 500, npc, attacker);
 				npc.setScriptValue(2);
 			}
-			else if ((npc.getCurrentHpPercent() <= 10) && npc.isScriptValue(2))
+			else if ((currentHpPercent <= 10) && npc.isScriptValue(2))
 			{
-				startQuestTimer("SPAWN", 500, npc, attacker);
+				startScriptTimer("SPAWN", 500, npc, attacker);
 				npc.setScriptValue(3);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles the initial setup for specific NPCs.<br>
+	 * If the NPC is Isabella, it triggers a spawn event.<br>
+	 * Otherwise, it moves the NPC to a fixed location and closes doors.
+	 * @param npc The {@code Npc} instance that just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -115,6 +142,15 @@ public class Isabella extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for the boss and its minions.<br>
+	 * If the boss dies, it removes nearby minions from the world.<br>
+	 * If a different NPC dies, it opens specific doors.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -135,6 +171,11 @@ public class Isabella extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Isabella} class.<br>
+	 * It initializes a new instance of the {@code Isabella} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Isabella();

@@ -670,6 +670,13 @@
 		<effectPoint>-655</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<itemConsumeCount>2</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+		<magicLevel>
+			<value level="1">101</value>
+			<value level="2">103</value>
+			<value level="3">105</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">77</value>
 			<value level="2">79</value>
@@ -765,7 +772,16 @@
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
-		<mpConsume>155</mpConsume>
+		<magicLevel>
+			<value level="1">101</value>
+			<value level="2">103</value>
+			<value level="3">105</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">145</value>
+			<value level="2">150</value>
+			<value level="3">155</value>
+		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 		<conditions>

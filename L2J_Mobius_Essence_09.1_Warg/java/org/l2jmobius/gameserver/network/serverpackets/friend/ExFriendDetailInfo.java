@@ -23,8 +23,8 @@ package org.l2jmobius.gameserver.network.serverpackets.friend;
 import java.util.Calendar;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends detailed information about a specific friend to the client.<br>
+ * It contains data such as the player's status and clan details.
  * @author Sdw, Atronic
  */
 public class ExFriendDetailInfo extends ServerPacket
@@ -53,13 +55,19 @@ public class ExFriendDetailInfo extends ServerPacket
 	private final Calendar _createDate;
 	private final String _friendMemo;
 	
+	/**
+	 * Creates a new {@code ExFriendDetailInfo} packet for a specific friend.<br>
+	 * This constructor fetches the friend's data from either the world or the database.
+	 * @param player The {@code Player} object of the user requesting the information.
+	 * @param name The name of the friend to retrieve details for.
+	 */
 	public ExFriendDetailInfo(Player player, String name)
 	{
 		_objectId = player.getObjectId();
 		_name = name;
 		_friend = World.getPlayer(_name);
 		
-		final CharInfoTable charInfoTable = CharInfoTable.getInstance();
+		final PlayerInfoTable charInfoTable = PlayerInfoTable.getInstance();
 		if (_friend == null)
 		{
 			final int charId = charInfoTable.getIdByName(_name);
@@ -94,7 +102,8 @@ public class ExFriendDetailInfo extends ServerPacket
 		else
 		{
 			_isOnline = _friend.isOnlineInt() == 1;
-			_friendObjectId = _friend.getObjectId();
+			final int objectId = _friend.getObjectId();
+			_friendObjectId = objectId;
 			_level = _friend.getLevel();
 			_classId = _friend.getPlayerClass().getId();
 			
@@ -108,7 +117,7 @@ public class ExFriendDetailInfo extends ServerPacket
 			_allyName = clan != null ? clan.getAllyName() : "";
 			
 			_createDate = _friend.getCreateDate();
-			_friendMemo = charInfoTable.getFriendMemo(_objectId, _friend.getObjectId());
+			_friendMemo = charInfoTable.getFriendMemo(_objectId, objectId);
 		}
 	}
 	

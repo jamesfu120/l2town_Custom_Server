@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.entity.zone.type.BannedSpawnTerritory;
 import org.l2jmobius.gameserver.entity.zone.type.SpawnTerritory;
 
 /**
+ * Defines the behavior for entities that are associated with a specific territory.<br>
+ * This interface allows the game server to identify and manage objects within {@code SpawnTerritory} or {@code BannedSpawnTerritory} zones.
  * @author UnAfraid
  */
 public interface ITerritorized

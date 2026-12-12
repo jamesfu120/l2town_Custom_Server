@@ -23,7 +23,7 @@ package handlers.chat.commands.voiced;
 import java.util.StringTokenizer;
 
 import org.l2jmobius.commons.util.StringUtil;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -34,6 +34,10 @@ import org.l2jmobius.gameserver.mechanics.punishment.PunishmentTask;
 import org.l2jmobius.gameserver.mechanics.punishment.PunishmentType;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 
+/**
+ * Handles administrative commands for the voiced chat system.<br>
+ * This class allows authorized users to manage players and perform moderation actions via voice commands.
+ */
 public class ChatAdmin implements IVoicedCommandHandler
 {
 	private static final String[] VOICED_COMMANDS =
@@ -44,6 +48,15 @@ public class ChatAdmin implements IVoicedCommandHandler
 		"chatunban"
 	};
 	
+	/**
+	 * Processes administrative chat commands for banning and unbanning players.<br>
+	 * This method checks permissions before executing the requested action.<br>
+	 * It handles both temporary and permanent chat bans based on provided parameters.
+	 * @param command The name of the command to execute.
+	 * @param activeChar The {@code Player} who is sending the command.
+	 * @param params The arguments for the command, such as player name and duration.
+	 * @return {@code true} if the command was processed successfully or had a syntax error, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String params)
 	{
@@ -77,7 +90,7 @@ public class ChatAdmin implements IVoicedCommandHandler
 						}
 					}
 					
-					final int objId = CharInfoTable.getInstance().getIdByName(name);
+					final int objId = PlayerInfoTable.getInstance().getIdByName(name);
 					if (objId > 0)
 					{
 						final Player player = World.getPlayer(objId);
@@ -145,7 +158,7 @@ public class ChatAdmin implements IVoicedCommandHandler
 				if (st.hasMoreTokens())
 				{
 					final String name = st.nextToken();
-					final int objId = CharInfoTable.getInstance().getIdByName(name);
+					final int objId = PlayerInfoTable.getInstance().getIdByName(name);
 					if (objId > 0)
 					{
 						final Player player = World.getPlayer(objId);
@@ -179,6 +192,11 @@ public class ChatAdmin implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available voiced chat commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

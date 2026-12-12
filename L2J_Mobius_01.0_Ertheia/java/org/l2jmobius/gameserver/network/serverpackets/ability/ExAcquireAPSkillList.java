@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the list of available Active Power skills to the client.<br>
+ * It is used to populate the skill selection interface for the player.
  * @author Sdw
  */
 public class ExAcquireAPSkillList extends ServerPacket
@@ -40,6 +42,12 @@ public class ExAcquireAPSkillList extends ServerPacket
 	private final boolean _enable;
 	private final List<Skill> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new packet containing the list of skills acquired using ability points.<br>
+	 * This method calculates the current costs and checks if the player meets the requirements to enable them.<br>
+	 * It populates the internal skill list based on the {@code Player} data.
+	 * @param player The {@code Player} object used to retrieve skill information and status.
+	 */
 	public ExAcquireAPSkillList(Player player)
 	{
 		_abilityPoints = player.getAbilityPoints();

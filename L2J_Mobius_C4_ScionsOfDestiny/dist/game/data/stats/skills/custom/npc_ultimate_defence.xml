@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/skills.xsd">
+	<skill id="5044" toLevel="2" name="NPC Ultimate Defense">
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+		</abnormalLevel>
+		<abnormalTime>30</abnormalTime>
+		<abnormalType>PD_UP_SPECIAL</abnormalType>
+		<abnormalVisualEffect>ULTIMATE_DEFENCE</abnormalVisualEffect>
+		<displayId>110</displayId>
+		<effectPoint>100</effectPoint>
+		<hitTime>100</hitTime>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">46</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">10</value>
+			<value level="2">21</value>
+		</mpConsume>
+		<reuseDelay>1800000</reuseDelay>
+		<effects>
+			<effect name="ImmobileBuff">
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">1800</value>
+					<value level="2">3600</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>mDef</stat>
+				<amount>
+					<value level="1">1350</value>
+					<value level="2">2700</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancelVuln</stat>
+				<amount>-80</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+</list>

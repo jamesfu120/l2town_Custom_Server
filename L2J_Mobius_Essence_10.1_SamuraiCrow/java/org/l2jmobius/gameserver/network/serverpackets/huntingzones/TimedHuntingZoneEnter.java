@@ -27,17 +27,39 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player enters a timed hunting zone.<br>
+ * It informs the client about the specific duration and rules of the zone.
  * @author Mobius, Index, NasSeKa, Serenitty
  */
 public class TimedHuntingZoneEnter extends ServerPacket
 {
 	private final Player _player;
 	private final int _zoneId;
+	private final int _enterTimeStamp;
 	
+	/**
+	 * Creates a packet to notify a player about entering a timed hunting zone.<br>
+	 * This packet contains the specific ID of the zone entered.
+	 * @param player The {@code Player} who is entering the zone.
+	 * @param zoneId The unique identifier for the hunting zone.
+	 */
 	public TimedHuntingZoneEnter(Player player, int zoneId)
+	{
+		this(player, zoneId, (int) (System.currentTimeMillis() / 1000));
+	}
+	
+	/**
+	 * Creates a packet to notify a player about entering a timed hunting zone.<br>
+	 * This constructor includes the specific timestamp of entry.
+	 * @param player The {@code Player} who entered the zone.
+	 * @param zoneId The unique identifier for the hunting zone.
+	 * @param enterTimeStamp The time at which the player entered the zone.
+	 */
+	public TimedHuntingZoneEnter(Player player, int zoneId, int enterTimeStamp)
 	{
 		_player = player;
 		_zoneId = zoneId;
+		_enterTimeStamp = enterTimeStamp;
 	}
 	
 	@Override
@@ -46,7 +68,7 @@ public class TimedHuntingZoneEnter extends ServerPacket
 		ServerPackets.EX_TIME_RESTRICT_FIELD_USER_ENTER.writeId(this, buffer);
 		buffer.writeByte(1); // bEnterSuccess
 		buffer.writeInt(_zoneId);
-		buffer.writeInt((int) (System.currentTimeMillis() / 1000)); // nEnterTimeStamp
+		buffer.writeInt(_enterTimeStamp); // nEnterTimeStamp
 		buffer.writeInt((_player.getTimedHuntingZoneRemainingTime(_zoneId) / 1000) + 59); // nRemainTime (zone left time)
 	}
 }

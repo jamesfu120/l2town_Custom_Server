@@ -78,6 +78,11 @@ public class Q00614_SlayTheEnemyCommanderVarka extends Quest
 		{
 			case "31377-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

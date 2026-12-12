@@ -21,17 +21,34 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class checks if a target is affected by a critical hit effect.<br>
+ * It evaluates whether the {@code Creature} meets specific criteria for critical hits.
  * @author Sdw
  */
 public class ConditionTargetCheckCrtEffect extends Condition
 {
 	private final boolean _isCrtEffect;
 	
+	/**
+	 * Creates a new instance of {@code ConditionTargetCheckCrtEffect}.<br>
+	 * This constructor sets whether the condition applies to a critical effect.
+	 * @param isCrtEffect The boolean value indicating if this is a critical effect.
+	 */
 	public ConditionTargetCheckCrtEffect(boolean isCrtEffect)
 	{
 		_isCrtEffect = isCrtEffect;
 	}
 	
+	/**
+	 * Checks if the target can be affected by a critical hit.<br>
+	 * This logic applies specifically to {@code Creature} objects that are NPCs.<br>
+	 * It compares the NPC's template properties against the internal state of this condition.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

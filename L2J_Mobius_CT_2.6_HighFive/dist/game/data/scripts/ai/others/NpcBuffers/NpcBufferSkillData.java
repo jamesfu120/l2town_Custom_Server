@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class stores data related to skills used by NPCs for buffering purposes.<br>
+ * It provides the necessary information for {@code SkillHolder} objects associated with NPCs.
  * @author UnAfraid
  */
 public class NpcBufferSkillData
@@ -33,6 +35,11 @@ public class NpcBufferSkillData
 	private final AffectScope _affectScope;
 	private final AffectObject _affectObject;
 	
+	/**
+	 * Creates a new {@code NpcBufferSkillData} instance from a {@code StatSet}.<br>
+	 * This constructor initializes the skill, delays, and affect properties.
+	 * @param set The {@code StatSet} containing all required configuration values.
+	 */
 	public NpcBufferSkillData(StatSet set)
 	{
 		_skill = new SkillHolder(set.getInt("id"), set.getInt("level"));
@@ -42,26 +49,51 @@ public class NpcBufferSkillData
 		_affectObject = set.getEnum("affectObject", AffectObject.class);
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} associated with this data.<br>
+	 * This method fetches the skill from the internal {@code SkillHolder}.
+	 * @return The {@code Skill} object.
+	 */
 	public Skill getSkill()
 	{
 		return _skill.getSkill();
 	}
 	
+	/**
+	 * Retrieves the initial delay for the skill.<br>
+	 * This value determines how long to wait before the first activation.
+	 * @return The {@code int} value of the initial delay.
+	 */
 	public int getInitialDelay()
 	{
 		return _initialDelay;
 	}
 	
+	/**
+	 * Retrieves the current delay value for this skill.<br>
+	 * This value is used to determine the timing of the buffer effect.
+	 * @return The current delay as an {@code int}.
+	 */
 	public int getDelay()
 	{
 		return _delay;
 	}
 	
+	/**
+	 * Retrieves the {@code AffectScope} for this skill data.<br>
+	 * This defines the range or area of effect for the buffer.
+	 * @return the {@code AffectScope} object.
+	 */
 	public AffectScope getAffectScope()
 	{
 		return _affectScope;
 	}
 	
+	/**
+	 * Retrieves the {@code AffectObject} associated with this skill data.<br>
+	 * This object contains information about how the skill affects its target.
+	 * @return The {@code AffectObject} instance.
+	 */
 	public AffectObject getAffectObject()
 	{
 		return _affectObject;

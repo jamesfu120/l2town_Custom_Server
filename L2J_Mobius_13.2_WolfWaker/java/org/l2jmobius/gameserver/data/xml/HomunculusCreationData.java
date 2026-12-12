@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.mechanics.homunculus.HomunculusCreationTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the parsing of XML data for homunculus creation templates.<br>
+ * It maps configuration values to {@code HomunculusCreationTemplate} objects.
  * @author Index
  */
 public class HomunculusCreationData implements IXmlReader
@@ -44,11 +46,20 @@ public class HomunculusCreationData implements IXmlReader
 	
 	private HomunculusCreationTemplate _defaultTemplate;
 	
+	/**
+	 * Initializes the {@code HomunculusCreationData} object.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected HomunculusCreationData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the homunculus creation data from the XML file.<br>
+	 * This method clears existing templates and initializes the default template.<br>
+	 * It reads the configuration from {@code data/HomunculusCreationData.xml}.
+	 */
 	@Override
 	public void load()
 	{
@@ -58,6 +69,12 @@ public class HomunculusCreationData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + TEMPLATES.size() + " templates.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the creation templates.<br>
+	 * This method reads data from the XML file and stores it in the internal list.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -92,30 +109,34 @@ public class HomunculusCreationData implements IXmlReader
 						List<Double[]> chances = Collections.emptyList();
 						for (Node b = d.getFirstChild(); b != null; b = b.getNextSibling())
 						{
-							if ("itemFees".equalsIgnoreCase(b.getNodeName()))
+							final String bName = b.getNodeName();
+							if ("itemFees".equalsIgnoreCase(bName))
 							{
 								itemFees = getItemList(b);
 							}
-							else if ("hpFee".equalsIgnoreCase(b.getNodeName()))
+							else if ("hpFee".equalsIgnoreCase(bName))
 							{
-								hpFee[0] = Integer.parseInt(b.getAttributes().getNamedItem("count").getNodeValue());
-								hpFee[1] = Integer.parseInt(b.getAttributes().getNamedItem("byUse").getNodeValue());
+								final NamedNodeMap hpAttrs = b.getAttributes();
+								hpFee[0] = Integer.parseInt(hpAttrs.getNamedItem("count").getNodeValue());
+								hpFee[1] = Integer.parseInt(hpAttrs.getNamedItem("byUse").getNodeValue());
 							}
-							else if ("spFee".equalsIgnoreCase(b.getNodeName()))
+							else if ("spFee".equalsIgnoreCase(bName))
 							{
-								spFee[0] = Long.parseLong(b.getAttributes().getNamedItem("count").getNodeValue());
-								spFee[1] = Long.parseLong(b.getAttributes().getNamedItem("byUse").getNodeValue());
+								final NamedNodeMap spAttrs = b.getAttributes();
+								spFee[0] = Long.parseLong(spAttrs.getNamedItem("count").getNodeValue());
+								spFee[1] = Long.parseLong(spAttrs.getNamedItem("byUse").getNodeValue());
 							}
-							else if ("vpFee".equalsIgnoreCase(b.getNodeName()))
+							else if ("vpFee".equalsIgnoreCase(bName))
 							{
-								vpFee[0] = Integer.parseInt(b.getAttributes().getNamedItem("count").getNodeValue());
-								vpFee[1] = Integer.parseInt(b.getAttributes().getNamedItem("byUse").getNodeValue());
+								final NamedNodeMap vpAttrs = b.getAttributes();
+								vpFee[0] = Integer.parseInt(vpAttrs.getNamedItem("count").getNodeValue());
+								vpFee[1] = Integer.parseInt(vpAttrs.getNamedItem("byUse").getNodeValue());
 							}
-							else if ("time".equalsIgnoreCase(b.getNodeName()))
+							else if ("time".equalsIgnoreCase(bName))
 							{
 								time = Long.parseLong(b.getAttributes().getNamedItem("count").getNodeValue());
 							}
-							else if ("chance".equalsIgnoreCase(b.getNodeName()))
+							else if ("chance".equalsIgnoreCase(bName))
 							{
 								chances = getChanceList(b);
 							}
@@ -133,6 +154,13 @@ public class HomunculusCreationData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method parses a {@code Node} to find all item entries.<br>
+	 * It extracts the ID and count for each item found in the XML structure.<br>
+	 * The results are stored as a list of {@code ItemHolder} objects.
+	 * @param c The {@code Node} containing the item data.
+	 * @return A {@code List} of {@code ItemHolder} objects.
+	 */
 	private List<ItemHolder> getItemList(Node c)
 	{
 		final List<ItemHolder> items = new ArrayList<>();
@@ -140,8 +168,9 @@ public class HomunculusCreationData implements IXmlReader
 		{
 			if ("item".equalsIgnoreCase(b.getNodeName()))
 			{
-				final int itemId = Integer.parseInt(b.getAttributes().getNamedItem("id").getNodeValue());
-				final long itemCount = Long.parseLong(b.getAttributes().getNamedItem("count").getNodeValue());
+				final NamedNodeMap bAttrs = b.getAttributes();
+				final int itemId = Integer.parseInt(bAttrs.getNamedItem("id").getNodeValue());
+				final long itemCount = Long.parseLong(bAttrs.getNamedItem("count").getNodeValue());
 				items.add(new ItemHolder(itemId, itemCount));
 			}
 		}
@@ -149,6 +178,12 @@ public class HomunculusCreationData implements IXmlReader
 		return items;
 	}
 	
+	/**
+	 * Retrieves a list of creation chances from the XML node.<br>
+	 * It parses the {@code id} and {@code creationChance} attributes for each child node.
+	 * @param c The {@code Node} containing the homunculus data.
+	 * @return A {@code List} of {@code Double[]} arrays containing the ID and chance values.
+	 */
 	private List<Double[]> getChanceList(Node c)
 	{
 		final List<Double[]> chanceList = new ArrayList<>();
@@ -156,9 +191,10 @@ public class HomunculusCreationData implements IXmlReader
 		{
 			if ("homunculus".equalsIgnoreCase(b.getNodeName()))
 			{
+				final NamedNodeMap bAttrs = b.getAttributes();
 				final Double[] feeArray = new Double[2];
-				feeArray[0] = Double.parseDouble(b.getAttributes().getNamedItem("id").getNodeValue());
-				feeArray[1] = Double.parseDouble(b.getAttributes().getNamedItem("creationChance").getNodeValue());
+				feeArray[0] = Double.parseDouble(bAttrs.getNamedItem("id").getNodeValue());
+				feeArray[1] = Double.parseDouble(bAttrs.getNamedItem("creationChance").getNodeValue());
 				chanceList.add(feeArray);
 			}
 		}
@@ -167,8 +203,9 @@ public class HomunculusCreationData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the default {@link HomunculusCreationTemplate}.
-	 * @return the default {@link HomunculusCreationTemplate}, or {@code null} if no default template is set
+	 * Retrieves the default template for homunculus creation.<br>
+	 * This is used when no specific item ID is provided.
+	 * @return the {@code HomunculusCreationTemplate} used as the default.
 	 */
 	public HomunculusCreationTemplate getDefaultTemplate()
 	{
@@ -176,9 +213,11 @@ public class HomunculusCreationData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the {@link HomunculusCreationTemplate} that matches the specified item ID.
-	 * @param itemId the ID of the item used to find the associated template
-	 * @return the {@link HomunculusCreationTemplate} that includes the specified item ID, or {@code null} if no matching template is found
+	 * Retrieves a {@code HomunculusCreationTemplate} based on a specific item ID.<br>
+	 * This method searches through all loaded templates to find a match.<br>
+	 * It returns the first template that contains the given coupon.
+	 * @param itemId The unique identifier of the item to search for.
+	 * @return The matching {@code HomunculusCreationTemplate} or {@code null} if no match is found.
 	 */
 	public HomunculusCreationTemplate getTemplateByItemId(int itemId)
 	{
@@ -194,14 +233,20 @@ public class HomunculusCreationData implements IXmlReader
 	}
 	
 	/**
-	 * Returns a collection of all available {@link HomunculusCreationTemplate} instances.
-	 * @return a {@link Collection} containing all homunculus creation templates
+	 * Retrieves all loaded homunculus creation templates.<br>
+	 * This method returns the internal list of {@code HomunculusCreationTemplate} objects.
+	 * @return A {@code Collection} containing all available {@code HomunculusCreationTemplate} instances.
 	 */
 	public Collection<HomunculusCreationTemplate> getTemplates()
 	{
 		return TEMPLATES;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code HomunculusCreationData}.<br>
+	 * Use this method to retrieve the global data container for homunculus creation.
+	 * @return The single instance of {@code HomunculusCreationData}.
+	 */
 	public static HomunculusCreationData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

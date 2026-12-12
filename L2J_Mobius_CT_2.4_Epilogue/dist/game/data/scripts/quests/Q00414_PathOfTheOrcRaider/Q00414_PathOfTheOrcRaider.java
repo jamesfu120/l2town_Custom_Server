@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00414_PathOfTheOrcRaider;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Orc Raider (414)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00414_PathOfTheOrcRaider extends Quest
 {
@@ -66,6 +70,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 		addStartNpc(PREFECT_KARUKIA);
 		addTalkId(PREFECT_KARUKIA, PREFRCT_KASMAN, PREFRCT_TAZEER);
 		addKillId(KURUKA_RATMAN_LEADER, UMBAR_ORC, TIMORA_ORC, GOBLIN_TOMB_RAIDER_LEADER);
+		addAttackId(KURUKA_RATMAN_LEADER, UMBAR_ORC, GOBLIN_TOMB_RAIDER_LEADER);
 		registerQuestItems(GREEN_BLOOD, GOBLIN_DWELLING_MAP, KURUKA_RATMAN_TOOTH, BETRAYER_UMBAR_REPORT, BETRAYER_ZAKAN_REPORT, HEAD_OF_BETRAYER, TIMORA_ORC_HEAD);
 	}
 	
@@ -89,7 +94,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 					{
 						if (hasQuestItems(player, MARK_OF_RAIDER))
 						{
-							htmltext = "30570-04.htm";
+							htmltext = "prefect_karukia_q0414_04.htm";
 						}
 						else
 						{
@@ -99,29 +104,29 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 							}
 							
 							qs.startQuest();
-							htmltext = "30570-05.htm";
+							htmltext = "prefect_karukia_q0414_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30570-02.htm";
+						htmltext = "prefect_karukia_q0414_02.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.ORC_RAIDER)
 				{
-					htmltext = "30570-02a.htm";
+					htmltext = "prefect_karukia_q0414_02a.htm";
 				}
 				else
 				{
-					htmltext = "30570-03.htm";
+					htmltext = "prefect_karukia_q0414_03.htm";
 				}
 				break;
 			}
-			case "30570-07a.html":
+			case "prefect_karukia_q0414_07a.html":
 			{
 				if (hasQuestItems(player, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(player, KURUKA_RATMAN_TOOTH) >= 10))
 				{
-					takeItems(player, GOBLIN_DWELLING_MAP, 1);
+					takeItems(player, GOBLIN_DWELLING_MAP, -1);
 					takeItems(player, KURUKA_RATMAN_TOOTH, -1);
 					giveItems(player, BETRAYER_UMBAR_REPORT, 1);
 					giveItems(player, BETRAYER_ZAKAN_REPORT, 1);
@@ -130,11 +135,11 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 				}
 				break;
 			}
-			case "30570-07b.html":
+			case "prefect_karukia_q0414_07b.html":
 			{
 				if (hasQuestItems(player, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(player, KURUKA_RATMAN_TOOTH) >= 10))
 				{
-					takeItems(player, GOBLIN_DWELLING_MAP, 1);
+					takeItems(player, GOBLIN_DWELLING_MAP, -1);
 					takeItems(player, KURUKA_RATMAN_TOOTH, -1);
 					qs.setCond(5, true);
 					qs.setMemoState(2);
@@ -142,7 +147,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 				}
 				break;
 			}
-			case "31978-04.html":
+			case "prefect_tazar_q0414_01b.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -150,7 +155,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 				}
 				break;
 			}
-			case "31978-02.html":
+			case "prefect_tazar_q0414_02.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -166,87 +171,6 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			switch (npc.getId())
-			{
-				case GOBLIN_TOMB_RAIDER_LEADER:
-				{
-					if (hasQuestItems(killer, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(killer, KURUKA_RATMAN_TOOTH) < 10) && (getQuestItemsCount(killer, GREEN_BLOOD) <= 20))
-					{
-						if (getRandom(100) < (getQuestItemsCount(killer, GREEN_BLOOD) * 5))
-						{
-							takeItems(killer, GREEN_BLOOD, -1);
-							addAttackDesire(addSpawn(KURUKA_RATMAN_LEADER, npc, true, 0, true), killer);
-						}
-						else
-						{
-							giveItems(killer, GREEN_BLOOD, 1);
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case KURUKA_RATMAN_LEADER:
-				{
-					if (hasQuestItems(killer, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(killer, KURUKA_RATMAN_TOOTH) < 10))
-					{
-						takeItems(killer, GREEN_BLOOD, -1);
-						if (getQuestItemsCount(killer, KURUKA_RATMAN_TOOTH) >= 9)
-						{
-							giveItems(killer, KURUKA_RATMAN_TOOTH, 1);
-							qs.setCond(2, true);
-						}
-						else
-						{
-							giveItems(killer, KURUKA_RATMAN_TOOTH, 1);
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case UMBAR_ORC:
-				{
-					if (hasAtLeastOneQuestItem(killer, BETRAYER_UMBAR_REPORT, BETRAYER_ZAKAN_REPORT) && (getQuestItemsCount(killer, HEAD_OF_BETRAYER) < 2) && (getRandom(10) < 2))
-					{
-						giveItems(killer, HEAD_OF_BETRAYER, 1);
-						if (hasQuestItems(killer, BETRAYER_ZAKAN_REPORT))
-						{
-							takeItems(killer, BETRAYER_ZAKAN_REPORT, 1);
-						}
-						else if (hasQuestItems(killer, BETRAYER_UMBAR_REPORT))
-						{
-							takeItems(killer, BETRAYER_UMBAR_REPORT, 1);
-						}
-						
-						if (getQuestItemsCount(killer, HEAD_OF_BETRAYER) == 2)
-						{
-							qs.setCond(4, true);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case TIMORA_ORC:
-				{
-					if (qs.isMemoState(3) && !hasQuestItems(killer, TIMORA_ORC_HEAD) && (getRandom(100) < 60))
-					{
-						giveItems(killer, TIMORA_ORC_HEAD, 1);
-						qs.setCond(7, true);
-					}
-					break;
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -255,7 +179,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 		{
 			if (npc.getId() == PREFECT_KARUKIA)
 			{
-				htmltext = "30570-01.htm";
+				htmltext = "prefect_karukia_q0414_01.htm";
 			}
 		}
 		else if (qs.isStarted())
@@ -266,22 +190,22 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 				{
 					if (hasQuestItems(player, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(player, KURUKA_RATMAN_TOOTH) < 10))
 					{
-						htmltext = "30570-06.html";
+						htmltext = "prefect_karukia_q0414_06.html";
 					}
 					else if (hasQuestItems(player, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(player, KURUKA_RATMAN_TOOTH) >= 10))
 					{
 						if (!hasAtLeastOneQuestItem(player, BETRAYER_UMBAR_REPORT, BETRAYER_ZAKAN_REPORT))
 						{
-							htmltext = "30570-07.html";
+							htmltext = "prefect_karukia_q0414_07.html";
 						}
 					}
 					else if (hasQuestItems(player, HEAD_OF_BETRAYER) || hasAtLeastOneQuestItem(player, BETRAYER_UMBAR_REPORT, BETRAYER_ZAKAN_REPORT))
 					{
-						htmltext = "30570-08.html";
+						htmltext = "prefect_karukia_q0414_08.html";
 					}
 					else if (qs.isMemoState(2))
 					{
-						htmltext = "30570-07b.html";
+						htmltext = "prefect_karukia_q0414_07b.html";
 					}
 					break;
 				}
@@ -289,13 +213,13 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 				{
 					if (!hasQuestItems(player, HEAD_OF_BETRAYER) && (getQuestItemsCount(player, BETRAYER_UMBAR_REPORT, BETRAYER_ZAKAN_REPORT) >= 2))
 					{
-						htmltext = "30501-01.html";
+						htmltext = "prefect_kasman_q0414_01.html";
 					}
-					else if (getQuestItemsCount(player, HEAD_OF_BETRAYER) == 1)
+					else if (getQuestItemsCount(player, HEAD_OF_BETRAYER) >= 1)
 					{
-						htmltext = "30501-02.html";
+						htmltext = "prefect_kasman_q0414_02.html";
 					}
-					else if (getQuestItemsCount(player, HEAD_OF_BETRAYER) == 2)
+					else if (getQuestItemsCount(player, HEAD_OF_BETRAYER) >= 2)
 					{
 						giveAdena(player, 163800, true);
 						giveItems(player, MARK_OF_RAIDER, 1);
@@ -315,7 +239,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 						
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30501-03.html";
+						htmltext = "prefect_kasman_q0414_03.html";
 					}
 					break;
 				}
@@ -323,13 +247,13 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 				{
 					if (qs.isMemoState(2))
 					{
-						htmltext = "31978-01.html";
+						htmltext = "prefect_tazar_q0414_01.html";
 					}
 					else if (qs.isMemoState(3))
 					{
 						if (!hasQuestItems(player, TIMORA_ORC_HEAD))
 						{
-							htmltext = "31978-03.html";
+							htmltext = "prefect_tazar_q0414_03.html";
 						}
 						else
 						{
@@ -351,7 +275,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 							
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
-							htmltext = "31978-05.html";
+							htmltext = "prefect_tazar_q0414_05.html";
 						}
 					}
 					break;
@@ -360,5 +284,114 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		// Retail marks the first attacker and voids the drop once anyone else joins in.
+		if (getQuestState(attacker, false) == null)
+		{
+			return;
+		}
+		
+		switch (npc.getScriptValue())
+		{
+			case 0:
+			{
+				npc.setScriptValue(1);
+				npc.getVariables().set("firstAttacker", attacker.getObjectId());
+				break;
+			}
+			case 1:
+			{
+				if (npc.getVariables().getInt("firstAttacker") != attacker.getObjectId())
+				{
+					npc.setScriptValue(2);
+				}
+				break;
+			}
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			switch (npc.getId())
+			{
+				case GOBLIN_TOMB_RAIDER_LEADER:
+				{
+					if (npc.isScriptValue(1) && hasQuestItems(killer, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(killer, KURUKA_RATMAN_TOOTH) < 10) && (getQuestItemsCount(killer, GREEN_BLOOD) <= 20))
+					{
+						if (getRandom(100) < (getQuestItemsCount(killer, GREEN_BLOOD) * 5))
+						{
+							takeItems(killer, GREEN_BLOOD, -1);
+							addAttackDesire(addSpawn(KURUKA_RATMAN_LEADER, npc, true, 0, true), killer);
+						}
+						else
+						{
+							giveItems(killer, GREEN_BLOOD, 1);
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case KURUKA_RATMAN_LEADER:
+				{
+					if (npc.isScriptValue(1) && hasQuestItems(killer, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(killer, KURUKA_RATMAN_TOOTH) < 10))
+					{
+						takeItems(killer, GREEN_BLOOD, -1);
+						if (getQuestItemsCount(killer, KURUKA_RATMAN_TOOTH) >= 9)
+						{
+							giveItems(killer, KURUKA_RATMAN_TOOTH, 1);
+							qs.setCond(2, true);
+						}
+						else
+						{
+							giveItems(killer, KURUKA_RATMAN_TOOTH, 1);
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case UMBAR_ORC:
+				{
+					if (npc.isScriptValue(1) && hasAtLeastOneQuestItem(killer, BETRAYER_UMBAR_REPORT, BETRAYER_ZAKAN_REPORT) && (getQuestItemsCount(killer, HEAD_OF_BETRAYER) < 2) && (getRandom(10) < 2))
+					{
+						giveItems(killer, HEAD_OF_BETRAYER, 1);
+						if (hasQuestItems(killer, BETRAYER_ZAKAN_REPORT))
+						{
+							takeItems(killer, BETRAYER_ZAKAN_REPORT, -1);
+						}
+						else if (hasQuestItems(killer, BETRAYER_UMBAR_REPORT))
+						{
+							takeItems(killer, BETRAYER_UMBAR_REPORT, -1);
+						}
+						
+						if (getQuestItemsCount(killer, HEAD_OF_BETRAYER) >= 2)
+						{
+							qs.setCond(4, true);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case TIMORA_ORC:
+				{
+					if (qs.isMemoState(3) && !hasQuestItems(killer, TIMORA_ORC_HEAD) && (getRandom(100) < 60))
+					{
+						giveItems(killer, TIMORA_ORC_HEAD, 1);
+						qs.setCond(7, true);
+					}
+					break;
+				}
+			}
+		}
 	}
 }

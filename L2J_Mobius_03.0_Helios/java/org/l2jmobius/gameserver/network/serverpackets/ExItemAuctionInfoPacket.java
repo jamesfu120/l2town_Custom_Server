@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about an {@code ItemAuction} to the client.<br>
+ * It provides details such as the current bid and auction state.
  * @author Forsaiken
  */
 public class ExItemAuctionInfoPacket extends AbstractItemPacket
@@ -33,6 +35,13 @@ public class ExItemAuctionInfoPacket extends AbstractItemPacket
 	private final ItemAuction _currentAuction;
 	private final ItemAuction _nextAuction;
 	
+	/**
+	 * Creates a new packet to update the client about an item auction.<br>
+	 * It handles both the active and upcoming auctions.
+	 * @param refresh A {@code boolean} indicating if this is a periodic update.
+	 * @param currentAuction The {@code ItemAuction} currently being displayed.
+	 * @param nextAuction The {@code ItemAuction} that will follow the current one.
+	 */
 	public ExItemAuctionInfoPacket(boolean refresh, ItemAuction currentAuction, ItemAuction nextAuction)
 	{
 		if (currentAuction == null)

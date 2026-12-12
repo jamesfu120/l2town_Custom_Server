@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10271_TheEnvelopingDarkness;
 
@@ -20,20 +24,23 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-
-import quests.Q10269_ToTheSeedOfDestruction.Q10269_ToTheSeedOfDestruction;
 
 /**
  * The Enveloping Darkness (10271)
- * @author Gladicek
+ * @author Mobius
  */
 public class Q10271_TheEnvelopingDarkness extends Quest
 {
+	// NPCs
 	private static final int ORBYU = 32560;
 	private static final int EL = 32556;
 	private static final int MEDIBAL_CORPSE = 32528;
+	
+	// Item
 	private static final int MEDIBAL_DOCUMENT = 13852;
+	
+	// Misc
+	private static final int MIN_LEVEL = 75;
 	
 	public Q10271_TheEnvelopingDarkness()
 	{
@@ -49,158 +56,142 @@ public class Q10271_TheEnvelopingDarkness extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
 		switch (event)
 		{
+			case "32560-04.htm":
+			{
+				return qs.isCreated() && (player.getLevel() >= MIN_LEVEL) ? event : null;
+			}
 			case "32560-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
-				break;
+				return event;
+			}
+			case "32556-03.html":
+			case "32556-04.html":
+			case "32556-05.html":
+			{
+				return qs.isCond(1) ? event : null;
 			}
 			case "32556-06.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.setCond(2, true);
-				break;
+				return event;
 			}
 			case "32556-09.html":
 			{
-				if (hasQuestItems(player, MEDIBAL_DOCUMENT))
+				// El reads the document and hands it straight back, Orbyu wants to see it too.
+				if (!qs.isCond(3) || !hasQuestItems(player, MEDIBAL_DOCUMENT))
 				{
-					takeItems(player, MEDIBAL_DOCUMENT, -1);
-					qs.setCond(4, true);
+					return null;
 				}
-				break;
-			}
-			default:
-			{
-				break;
+				
+				qs.setCond(4, true);
+				return event;
 			}
 		}
 		
-		return event;
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
-		QuestState qs = getQuestState(player, true);
-		
+		final QuestState qs = getQuestState(player, true);
 		switch (npc.getId())
 		{
 			case ORBYU:
 			{
-				switch (qs.getState())
+				if (qs.isCompleted())
 				{
-					case State.CREATED:
-					{
-						qs = player.getQuestState(Q10269_ToTheSeedOfDestruction.class.getSimpleName());
-						htmltext = ((player.getLevel() >= 75) && (qs != null) && qs.isCompleted()) ? "32560-01.htm" : "32560-02.html";
-						break;
-					}
-					case State.STARTED:
-					{
-						switch (qs.getCond())
-						{
-							case 1:
-							{
-								htmltext = "32560-05.html"; // TODO this html should most probably be different
-								break;
-							}
-							case 2:
-							{
-								htmltext = "32560-06.html";
-								break;
-							}
-							case 3:
-							{
-								htmltext = "32560-07.html";
-								break;
-							}
-							case 4:
-							{
-								htmltext = "32560-08.html";
-								giveAdena(player, 62516, true);
-								addExpAndSp(player, 377403, 37867);
-								qs.exitQuest(false, true);
-								break;
-							}
-						}
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = "32560-03.html";
-						break;
-					}
+					return "32560-03.html";
 				}
-				break;
+				
+				if (qs.isCreated())
+				{
+					return player.getLevel() >= MIN_LEVEL ? "32560-01.htm" : "32560-02.html";
+				}
+				
+				if (qs.isCond(1))
+				{
+					return "32560-06.html";
+				}
+				
+				if (qs.isCond(2) || qs.isCond(3))
+				{
+					return "32560-07.html";
+				}
+				
+				if (!qs.isCond(4) || !hasQuestItems(player, MEDIBAL_DOCUMENT))
+				{
+					return getNoQuestMsg(player);
+				}
+				
+				giveAdena(player, 62516, true);
+				addExpAndSp(player, 377403, 37867);
+				qs.exitQuest(false, true);
+				return "32560-08.html";
 			}
 			case EL:
 			{
 				if (qs.isCompleted())
 				{
-					htmltext = "32556-02.html";
+					return "32556-02.html";
 				}
-				else if (qs.isStarted())
+				
+				if (qs.isCond(1))
 				{
-					switch (qs.getCond())
-					{
-						case 1:
-						{
-							htmltext = "32556-01.html";
-							break;
-						}
-						case 2:
-						{
-							htmltext = "32556-07.html";
-							break;
-						}
-						case 3:
-						{
-							htmltext = "32556-08.html";
-							break;
-						}
-						case 4:
-						{
-							htmltext = "32556-09.html";
-							break;
-						}
-					}
+					return "32556-01.html";
 				}
-				break;
+				
+				if (qs.isCond(2))
+				{
+					return "32556-07.html";
+				}
+				
+				if (qs.isCond(3))
+				{
+					return hasQuestItems(player, MEDIBAL_DOCUMENT) ? "32556-08.html" : getNoQuestMsg(player);
+				}
+				
+				return qs.isCond(4) ? "32556-09.html" : getNoQuestMsg(player);
 			}
 			case MEDIBAL_CORPSE:
 			{
 				if (qs.isCompleted())
 				{
-					htmltext = "32528-02.html";
+					return "32528-02.html";
 				}
-				else if (qs.isStarted())
+				
+				if (qs.isCond(3) || qs.isCond(4))
 				{
-					switch (qs.getCond())
-					{
-						case 2:
-						{
-							htmltext = "32528-01.html";
-							qs.setCond(3, true);
-							giveItems(player, MEDIBAL_DOCUMENT, 1);
-							break;
-						}
-						case 3:
-						case 4:
-						{
-							htmltext = "32528-03.html";
-							break;
-						}
-					}
+					return "32528-03.html";
 				}
-				break;
+				
+				if (!qs.isCond(2))
+				{
+					return getNoQuestMsg(player);
+				}
+				
+				qs.setCond(3, true);
+				giveItems(player, MEDIBAL_DOCUMENT, 1);
+				return "32528-01.html";
 			}
 		}
 		
-		return htmltext;
+		return getNoQuestMsg(player);
 	}
 }

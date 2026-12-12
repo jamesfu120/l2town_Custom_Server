@@ -21,963 +21,524 @@
 package org.l2jmobius.gameserver.managers;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
+import java.util.HashMap;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
+import java.util.Map;
+import java.util.StringTokenizer;
+import java.util.logging.Logger;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
 import org.l2jmobius.gameserver.data.holders.VirtualItemHolder;
-import org.l2jmobius.gameserver.data.xml.ItemData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.data.xml.VirtualItemData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.item.ItemTemplate;
-import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
-import org.l2jmobius.gameserver.mechanics.skill.SkillConditionScope;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
-import org.l2jmobius.gameserver.mechanics.variables.AccountVariables;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
-import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoEquipSlot;
-import org.l2jmobius.gameserver.network.serverpackets.virtualItem.ExVirtualItemSystem;
+import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.virtualItem.ExVirtualItemSystemBaseInfo;
-import org.l2jmobius.gameserver.network.serverpackets.virtualItem.ExVirtualItemSystemPointInfo;
+import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Manages server-authoritative Illusory Equipment (Virtual Item System) state, persistence, and inventory hooks.
- * @author Notorion
+ * Keeps track of the illusory equipment a player carries.<br>
+ * Equipped items are stored by the inventory itself, while the skills are buffs that do not survive a<br>
+ * relog on their own, so the chosen skill entries are written to a player variable and applied at login.
+ * @author CostyKiller
  */
 public class IllusoryEquipmentManager
 {
-	private static final String VAR_EQUIPPED = "ILLUSORY_EQUIPPED_ITEMS";
-	private static final String VAR_EVENT_START = "VIRTUAL_ITEM_EVENT_START";
-	private static final String VAR_PLAYER_SEASON = "ILLUSORY_SEASON_STAMP";
-	private static final long MONTH_MILLIS = 2592000000L;
-	private static final int[] SEASON_ITEM_IDS = { 60786, 60787, 60788, 60789, 60790, 60791, 60792, 60793, 60893, 60894, 60907, 60909 };
-	private static final int[] SEASON_BUFF_IDS = { 29646, 29647, 29648, 29649, 29650, 29651 };
-	private ScheduledFuture<?> _seasonEndTask;
-	private static final ThreadLocal<Boolean> INTERNAL_OP = ThreadLocal.withInitial(() -> Boolean.FALSE);
+	private static final Logger LOGGER = Logger.getLogger(IllusoryEquipmentManager.class.getName());
 	
-	public static final class Entry
+	/** Items of the system, deleted along with the season the way their own description warns. */
+	private static final int[] SEASON_ITEMS =
 	{
-		public int main;
-		public int sub;
-		public int slot;
-		public int cost;
-		public int itemId;
-		public int enchant;
-		public boolean skill;
-	}
+		60793, // Illusory Equipment Points
+		60893, // Illusory Equipment Points - 10
+		60894, // Illusory Equipment Points Coupon
+		60907, // Kit: Illusory Equipment Assist
+		60909, // Illusory Equipment Points - 30
+		61375, // Illusory Equipment Points - 100
+	};
 	
+	/**
+	 * Arms the sweep that clears everyone still online when the season runs out.<br>
+	 * A player who is away at that moment is cleared by {@link #restore(Player)} at the next login instead.
+	 */
 	protected IllusoryEquipmentManager()
 	{
-	}
-	
-	public static boolean isInternalOperation()
-	{
-		return INTERNAL_OP.get();
-	}
-	
-	public synchronized void initEventLifecycle()
-	{
-		if (_seasonEndTask != null)
-		{
-			_seasonEndTask.cancel(false);
-			_seasonEndTask = null;
-		}
-		
-		if (!IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
-		{
-			GlobalVariablesManager.getInstance().remove(VAR_EVENT_START);
-			return;
-		}
-		
-		long start = GlobalVariablesManager.getInstance().getLong(VAR_EVENT_START, 0);
-		if (start <= 0)
-		{
-			start = System.currentTimeMillis();
-			GlobalVariablesManager.getInstance().set(VAR_EVENT_START, start);
-		}
-		
-		final long end = start + (MONTH_MILLIS * IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DURATION);
-		final long remaining = end - System.currentTimeMillis();
+		final int remaining = VirtualItemData.getInstance().getEventRemainingTime();
 		if (remaining > 0)
 		{
-			_seasonEndTask = ThreadPool.schedule(this::expireOnlinePlayers, remaining);
+			ThreadPool.schedule(this::endSeason, remaining * 1000L);
+			LOGGER.info("IllusoryEquipment: The season ends in " + (remaining / 86400) + " days.");
 		}
 	}
 	
-	public boolean isEventActive()
+	/**
+	 * Collects the virtual items a player currently carries.<br>
+	 * Every applied entry is remembered in a player variable, the equipped items only carry the gear itself.
+	 * @param player The {@code Player} to read.
+	 * @param slotIndexes Filled with the window slot of every collected virtual item, mapped by category.
+	 * @return A {@code List} with the virtual items the player currently carries.
+	 */
+	public List<VirtualItemHolder> getSelection(Player player, Map<Integer, Integer> slotIndexes)
 	{
-		if (!IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
+		final List<VirtualItemHolder> selection = new ArrayList<>();
+		final VirtualItemData virtualItemData = VirtualItemData.getInstance();
+		final StringTokenizer tokenizer = new StringTokenizer(player.getVariables().getString(PlayerVariables.ILLUSORY_SLOTS, ""), ";");
+		while (tokenizer.hasMoreTokens())
 		{
-			return false;
-		}
-		final long start = GlobalVariablesManager.getInstance().getLong(VAR_EVENT_START, 0);
-		if (start <= 0)
-		{
-			return true;
-		}
-		return System.currentTimeMillis() < (start + (MONTH_MILLIS * IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DURATION));
-	}
-	
-	public void onPlayerEnter(Player player)
-	{
-		if (player == null)
-		{
-			return;
-		}
-		if (!IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
-		{
-			return;
-		}
-		
-		if (!isEventActive())
-		{
-			cleanupSeasonData(player);
-			return;
-		}
-		final long eventStart = GlobalVariablesManager.getInstance().getLong(VAR_EVENT_START, 0);
-		if ((eventStart > 0) && (player.getVariables().getLong(VAR_PLAYER_SEASON, 0) != eventStart))
-		{
-			cleanupSeasonData(player);
-			player.getVariables().set(VAR_PLAYER_SEASON, eventStart);
-			return;
-		}
-		validateSession(player);
-	}
-	
-	private void expireOnlinePlayers()
-	{
-		for (Player player : World.getPlayers())
-		{
-			if ((player != null) && player.isOnline())
-			{
-				cleanupSeasonData(player);
-			}
-		}
-	}
-	
-	private void cleanupSeasonData(Player player)
-	{
-		synchronized (player)
-		{
-			INTERNAL_OP.set(Boolean.TRUE);
-			try
-			{
-				final List<Entry> list = loadSaved(player);
-				boolean changed = !list.isEmpty();
-				for (Item item : new ArrayList<>(player.getInventory().getItems()))
-				{
-					if (item.isVirtual())
-					{
-						changed = true;
-						break;
-					}
-				}
-				if (changed)
-				{
-					removeAllVirtual(player, list);
-				}
-				for (int itemId : SEASON_ITEM_IDS)
-				{
-					for (Item seasonItem : player.getInventory().getAllItemsByItemId(itemId))
-					{
-						player.destroyItem(ItemProcessType.DESTROY, seasonItem, seasonItem.getCount(), player, false);
-						changed = true;
-					}
-				}
-				for (int buffId : SEASON_BUFF_IDS)
-				{
-					player.stopSkillEffects(SkillFinishType.REMOVED, buffId);
-				}
-				if (player.getAccountVariables().hasVariable(AccountVariables.LCOIN_SHOP_PRODUCT_COUNT + 60907))
-				{
-					player.getAccountVariables().remove(AccountVariables.LCOIN_SHOP_PRODUCT_COUNT + 60907);
-					changed = true;
-				}
-				if (player.getVariables().hasVariable(VAR_EQUIPPED) || player.getVariables().hasVariable(PlayerVariables.ILLUSORY_POINTS_BONUS) || player.getVariables().hasVariable(VAR_PLAYER_SEASON) || player.getVariables().hasVariable(PlayerVariables.ILLUSORY_POINTS_ACQUIRED) || player.getVariables().hasVariable(PlayerVariables.ILLUSORY_POINTS_USED))
-				{
-					player.getVariables().remove(VAR_EQUIPPED);
-					player.getVariables().remove(PlayerVariables.ILLUSORY_POINTS_BONUS);
-					player.getVariables().remove(VAR_PLAYER_SEASON);
-					player.getVariables().remove(PlayerVariables.ILLUSORY_POINTS_ACQUIRED);
-					player.getVariables().remove(PlayerVariables.ILLUSORY_POINTS_USED);
-					changed = true;
-				}
-				if (changed)
-				{
-					player.flushInventoryUpdate();
-					player.sendSkillList();
-					player.sendItemList();
-					player.broadcastUserInfo();
-					player.sendPacket(new ExUserInfoEquipSlot(player));
-				}
-			}
-			finally
-			{
-				INTERNAL_OP.set(Boolean.FALSE);
-			}
-		}
-	}
-	
-	public void validateSession(Player player)
-	{
-		if ((player == null) || !isEventActive())
-		{
-			return;
-		}
-		
-		synchronized (player)
-		{
-			INTERNAL_OP.set(Boolean.TRUE);
-			try
-			{
-				final List<Entry> list = loadSaved(player);
-				int used = 0;
-				for (Entry e : list)
-				{
-					used += e.cost;
-				}
-				
-				final int cap = getPointCap(player);
-				boolean hasVirtualInventory = false;
-				for (Item item : player.getInventory().getItems())
-				{
-					if (item.isVirtual())
-					{
-						hasVirtualInventory = true;
-						break;
-					}
-				}
-				
-				if ((cap <= 0) || (used > cap))
-				{
-					if (!list.isEmpty() || hasVirtualInventory || (player.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_USED, 0) > 0))
-					{
-						removeAllVirtual(player, list);
-						saveList(player, Collections.emptyList());
-						player.getVariables().set(PlayerVariables.ILLUSORY_POINTS_USED, 0);
-						player.flushInventoryUpdate();
-						player.sendSkillList();
-						player.sendItemList();
-						player.broadcastUserInfo();
-						player.sendPacket(new ExUserInfoEquipSlot(player));
-					}
-				}
-			}
-			finally
-			{
-				INTERNAL_OP.set(Boolean.FALSE);
-			}
-		}
-	}
-	
-	public int getPointCap(Player player)
-	{
-		if ((player == null) || !isEventActive())
-		{
-			return 0;
-		}
-		return IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_POINTS_LIMIT + player.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_BONUS, 0);
-	}
-	
-	public List<Entry> getActiveEntries(Player player)
-	{
-		if (player == null)
-		{
-			return Collections.emptyList();
-		}
-		return loadSaved(player);
-	}
-	
-	public int getUsedPoints(Player player)
-	{
-		if (player == null)
-		{
-			return 0;
-		}
-		return player.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_USED, 0);
-	}
-	
-	public void handleRequest(Player player, int type, int selectIndexMain, int selectIndexSub, long selectSlot, List<VirtualItemHolder> updateVisItemInfo)
-	{
-		if (player == null)
-		{
-			return;
-		}
-		
-		if (!IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
-		{
-			return;
-		}
-		
-		if (!isEventActive())
-		{
-			cleanupSeasonData(player);
-			return;
-		}
-		final long eventStart = GlobalVariablesManager.getInstance().getLong(VAR_EVENT_START, 0);
-		if ((eventStart > 0) && (player.getVariables().getLong(VAR_PLAYER_SEASON, 0) != eventStart))
-		{
-			cleanupSeasonData(player);
-			player.getVariables().set(VAR_PLAYER_SEASON, eventStart);
-			return;
-		}
-		validateSession(player);
-		
-		final List<VirtualItemHolder> items = updateVisItemInfo == null ? Collections.emptyList() : updateVisItemInfo;
-		synchronized (player)
-		{
-			INTERNAL_OP.set(Boolean.TRUE);
-			try
-			{
-				apply(player, type, selectIndexMain, selectIndexSub, selectSlot, items);
-			}
-			finally
-			{
-				INTERNAL_OP.set(Boolean.FALSE);
-			}
-		}
-		
-		player.sendPacket(new ExVirtualItemSystem(player, type, selectIndexMain, selectIndexSub, selectSlot));
-	}
-	
-	private static List<Entry> loadSaved(Player player)
-	{
-		final List<Entry> list = new ArrayList<>();
-		final String raw = player.getVariables().getString(VAR_EQUIPPED, "");
-		if (raw.isEmpty())
-		{
-			return list;
-		}
-		
-		for (String part : raw.split(";"))
-		{
-			final String[] seg = part.split(",");
-			if (seg.length < 7)
+			final int[] entry = parseEntry(tokenizer.nextToken());
+			if (entry == null)
 			{
 				continue;
 			}
 			
-			try
+			final VirtualItemHolder holder = virtualItemData.getVirtualItem(entry[0], entry[1]);
+			if (holder == null)
 			{
-				final Entry e = new Entry();
-				e.main = Integer.parseInt(seg[0]);
-				e.sub = Integer.parseInt(seg[1]);
-				e.slot = Integer.parseInt(seg[2]);
-				e.cost = Integer.parseInt(seg[3]);
-				e.itemId = Integer.parseInt(seg[4]);
-				e.enchant = Integer.parseInt(seg[5]);
-				e.skill = Integer.parseInt(seg[6]) == 1;
-				if ((e.main > 0) && (e.itemId > 0))
-				{
-					list.add(e);
-				}
+				continue;
 			}
-			catch (NumberFormatException ignored)
-			{
-			}
+			
+			selection.add(holder);
+			slotIndexes.put(Integer.valueOf(entry[0]), Integer.valueOf(entry[2]));
 		}
 		
-		return list;
+		return selection;
 	}
 	
-	private static void saveList(Player player, List<Entry> list)
+	/**
+	 * Sums up the points a selection costs.
+	 * @param selection The virtual items to add up.
+	 * @return The amount of points the given selection costs.
+	 */
+	public int getUsedPoints(List<VirtualItemHolder> selection)
 	{
-		if (list.isEmpty())
+		final VirtualItemData virtualItemData = VirtualItemData.getInstance();
+		int usedPoints = 0;
+		for (VirtualItemHolder holder : selection)
 		{
-			player.getVariables().remove(VAR_EQUIPPED);
+			usedPoints += virtualItemData.getTotalCost(holder);
+		}
+		
+		return usedPoints;
+	}
+	
+	/**
+	 * Remembers an equipped virtual item, so the window knows which slot holds which entry.
+	 * @param player The {@code Player} wearing the item.
+	 * @param holder The virtual item that was equipped.
+	 * @param paperdollSlot The paperdoll slot the item landed in.
+	 */
+	public void rememberItem(Player player, VirtualItemHolder holder, int paperdollSlot)
+	{
+		writeEntry(player, holder.getIndexMain(), holder.getIndexSub(), getWindowSlot(paperdollSlot));
+	}
+	
+	/**
+	 * Retrieves the points a player has left to spend, in the window or in the store of the system.
+	 * @param player The {@code Player} to read.
+	 * @return The amount of points the player may still spend.
+	 */
+	public int getSpendablePoints(Player player)
+	{
+		final PlayerVariables variables = player.getVariables();
+		return variables.getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0) - variables.getInt(PlayerVariables.ILLUSORY_POINTS_USED, 0);
+	}
+	
+	/**
+	 * Takes points away from a player for good, the way the store of the system charges them.
+	 * @param player The {@code Player} paying.
+	 * @param amount The amount of points to take.
+	 */
+	public void takePoints(Player player, int amount)
+	{
+		final PlayerVariables variables = player.getVariables();
+		variables.set(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, Math.max(0, variables.getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0) - amount));
+		player.sendPacket(new ExVirtualItemSystemBaseInfo(player));
+	}
+	
+	/**
+	 * Forgets a single category of a player.
+	 * @param player The {@code Player} to write.
+	 * @param indexMain The category to forget.
+	 */
+	public void forget(Player player, int indexMain)
+	{
+		writeEntry(player, indexMain, 0, 0);
+	}
+	
+	/**
+	 * Destroys a virtual item that left the paperdoll and forgets the entry it belonged to.<br>
+	 * A virtual item never belongs in the inventory, so unequipping it takes it away for good.
+	 * @param player The {@code Player} that wore the item.
+	 * @param item The virtual {@code Item} that was unequipped.
+	 */
+	public void onUnequipped(Player player, Item item)
+	{
+		if (VirtualItemData.getInstance().getEventRemainingTime() == 0)
+		{
+			// The season sweep takes the item away itself, this would only chase an item that is already gone.
 			return;
 		}
 		
-		final StringBuilder sb = new StringBuilder();
-		for (Entry e : list)
+		final int itemId = item.getId();
+		final int enchant = item.getEnchantLevel();
+		for (VirtualItemHolder holder : getSelection(player, new HashMap<>()))
 		{
-			if (sb.length() > 0)
+			if ((holder.getItemId() == itemId) && (holder.getEnchant() == enchant) && (holder.getSlot() != 0))
 			{
-				sb.append(';');
-			}
-			sb.append(e.main).append(',').append(e.sub).append(',').append(e.slot).append(',').append(e.cost).append(',').append(e.itemId).append(',').append(e.enchant).append(',').append(e.skill ? 1 : 0);
-		}
-		player.getVariables().set(VAR_EQUIPPED, sb.toString());
-	}
-	
-	public void onManualUnequip(Player player, Item item)
-	{
-		if ((player == null) || (item == null) || !item.isVirtual())
-		{
-			return;
-		}
-		
-		synchronized (player)
-		{
-			INTERNAL_OP.set(Boolean.TRUE);
-			try
-			{
-				final int pdollSlot = item.getLocationSlot();
-				if (item.isEquipped())
-				{
-					player.getInventory().unEquipItemInSlotAndRecord(pdollSlot);
-				}
-				player.destroyItem(ItemProcessType.DESTROY, item, player, false);
-				syncRemovedVirtualEntry(player, item, pdollSlot);
-				
-				player.flushInventoryUpdate();
-				player.sendItemList();
-				player.broadcastUserInfo();
-				player.sendPacket(new ExUserInfoEquipSlot(player));
-			}
-			finally
-			{
-				INTERNAL_OP.set(Boolean.FALSE);
-			}
-		}
-	}
-	
-	public void onVirtualReplaced(Player player, Item item, int pdollSlot)
-	{
-		if ((player == null) || (item == null) || !item.isVirtual() || isInternalOperation())
-		{
-			return;
-		}
-		
-		synchronized (player)
-		{
-			syncRemovedVirtualEntry(player, item, pdollSlot);
-			player.flushInventoryUpdate();
-			player.sendItemList();
-		}
-	}
-	
-	private void syncRemovedVirtualEntry(Player player, Item item, int pdollSlot)
-	{
-		final List<Entry> list = loadSaved(player);
-		final int slotIdx = paperdollToVirtualSlot(item.getTemplate().getBodyPart(), pdollSlot);
-		boolean removed = false;
-		final Iterator<Entry> it = list.iterator();
-		while (it.hasNext())
-		{
-			final Entry e = it.next();
-			if (!e.skill && (e.itemId == item.getId()) && ((slotIdx <= 0) || (e.slot == slotIdx)))
-			{
-				it.remove();
-				removed = true;
+				forget(player, holder.getIndexMain());
 				break;
 			}
 		}
-		if (!removed)
-		{
-			final Iterator<Entry> it2 = list.iterator();
-			while (it2.hasNext())
-			{
-				final Entry e = it2.next();
-				if (!e.skill && (e.itemId == item.getId()))
-				{
-					it2.remove();
-					removed = true;
-					break;
-				}
-			}
-		}
 		
-		if (removed)
+		// Whoever took the item off still has to answer the client, so the item goes the ordinary way once that is done.
+		ThreadPool.schedule(() ->
 		{
-			saveList(player, list);
-			int used = 0;
-			for (Entry e : list)
-			{
-				used += e.cost;
-			}
-			player.getVariables().set(PlayerVariables.ILLUSORY_POINTS_USED, used);
-			player.sendPacket(new ExVirtualItemSystemBaseInfo(player));
-			player.sendPacket(new ExVirtualItemSystemPointInfo(player, getPointCap(player) - used));
+			player.getInventory().destroyItem(ItemProcessType.DESTROY, item, item.getCount(), player, null);
+			
+			final InventoryUpdate iu = new InventoryUpdate();
+			iu.addRemovedItem(item);
+			player.sendInventoryUpdate(iu);
+			player.sendPacket(new ExUserInfoEquipSlot(player));
+			player.broadcastUserInfo();
+		}, 100);
+		player.getVariables().set(PlayerVariables.ILLUSORY_POINTS_USED, getUsedPoints(getSelection(player, new HashMap<>())));
+		player.sendPacket(new ExVirtualItemSystemBaseInfo(player));
+		if (IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DEBUG_ENABLED)
+		{
+			LOGGER.info("IllusoryEquipment: Destroyed the unequipped virtual item " + itemId + " +" + enchant + " of " + player.getName() + ".");
 		}
 	}
 	
-	private static int paperdollToVirtualSlot(BodyPart bp, int pdollSlot)
+	/**
+	 * Grants a skill of the system as a buff and remembers it, replacing the one held by its category.
+	 * @param player The {@code Player} receiving the buff.
+	 * @param holder The virtual item granting the skill.
+	 * @param slot The buff slot the window picked.
+	 */
+	public void applySkill(Player player, VirtualItemHolder holder, int slot)
 	{
-		switch (bp)
+		final int skillId = holder.getItemId();
+		final int skillLevel = holder.getEnchant();
+		final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
+		if (skill == null)
 		{
-			case LR_EAR:
-			case R_EAR:
-			case L_EAR:
-				return pdollSlot == Inventory.PAPERDOLL_LEAR ? 2 : (pdollSlot == Inventory.PAPERDOLL_REAR ? 1 : 0);
-			case LR_FINGER:
-			case R_FINGER:
-			case L_FINGER:
-				return pdollSlot == Inventory.PAPERDOLL_LFINGER ? 2 : (pdollSlot == Inventory.PAPERDOLL_RFINGER ? 1 : 0);
-			case BROOCH_JEWEL:
-				return ((pdollSlot >= Inventory.PAPERDOLL_BROOCH_JEWEL1) && (pdollSlot <= Inventory.PAPERDOLL_BROOCH_JEWEL6)) ? (pdollSlot - Inventory.PAPERDOLL_BROOCH_JEWEL1 + 1) : 0;
-			case AGATHION:
-				return ((pdollSlot >= Inventory.PAPERDOLL_AGATHION1) && (pdollSlot <= Inventory.PAPERDOLL_AGATHION5)) ? (pdollSlot - Inventory.PAPERDOLL_AGATHION1 + 1) : 0;
-			case DECO:
-				return ((pdollSlot >= Inventory.PAPERDOLL_DECO1) && (pdollSlot <= Inventory.PAPERDOLL_DECO6)) ? (pdollSlot - Inventory.PAPERDOLL_DECO1 + 1) : 0;
-			default:
-				return 0;
+			LOGGER.warning("IllusoryEquipment: The skill " + skillId + " level " + skillLevel + " does not exist.");
+			return;
+		}
+		
+		skill.applyEffects(player, player);
+		writeEntry(player, holder.getIndexMain(), holder.getIndexSub(), slot);
+	}
+	
+	/**
+	 * Takes a skill of the system back from a player and forgets it.
+	 * @param player The {@code Player} losing the buff.
+	 * @param holder The virtual item granting the skill.
+	 */
+	public void removeSkill(Player player, VirtualItemHolder holder)
+	{
+		final Skill skill = SkillData.getInstance().getSkill(holder.getItemId(), holder.getEnchant());
+		if (skill != null)
+		{
+			player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, skill);
+		}
+		
+		writeEntry(player, holder.getIndexMain(), 0, 0);
+	}
+	
+	/**
+	 * Forgets every skill of the system a player picked, without touching the buffs themselves.
+	 * @param player The {@code Player} to clear.
+	 */
+	public void clearSkills(Player player)
+	{
+		player.getVariables().remove(PlayerVariables.ILLUSORY_SLOTS);
+	}
+	
+	/**
+	 * Clears the illusory equipment of every player online, called once the season runs out.
+	 */
+	public void endSeason()
+	{
+		int cleared = 0;
+		for (Player player : World.getPlayers())
+		{
+			if (endSeason(player))
+			{
+				cleared++;
+			}
+		}
+		
+		LOGGER.info("IllusoryEquipment: The season is over, " + cleared + " players online were cleared.");
+	}
+	
+	/**
+	 * Wipes everything of the system off a single player, the way the season end deletes it for good.<br>
+	 * The worn items, the loose ones, the point items and every point collected or spent all go.
+	 * @param player The {@code Player} to clear.
+	 * @return {@code true} when the player had anything to clear, {@code false} otherwise.
+	 */
+	public boolean endSeason(Player player)
+	{
+		final PlayerVariables variables = player.getVariables();
+		final List<VirtualItemHolder> selection = getSelection(player, new HashMap<>());
+		for (VirtualItemHolder holder : selection)
+		{
+			if (holder.getSlot() == 0)
+			{
+				removeSkill(player, holder);
+			}
+		}
+		
+		final PlayerInventory inventory = player.getInventory();
+		final InventoryUpdate iu = new InventoryUpdate();
+		for (Item item : new ArrayList<>(inventory.getItems()))
+		{
+			if (!item.isVirtual() && !ArrayUtil.contains(SEASON_ITEMS, item.getId()))
+			{
+				continue;
+			}
+			
+			inventory.destroyItem(ItemProcessType.DESTROY, item, item.getCount(), player, null);
+			iu.addRemovedItem(item);
+		}
+		
+		// The limit the coupons bought may be left standing, so a player keeps the higher cap into the next season.
+		final boolean keepBonus = IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_KEEP_BONUS_POINTS;
+		final boolean hadPoints = (variables.getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0) > 0) || (variables.getInt(PlayerVariables.ILLUSORY_POINTS_USED, 0) > 0) || (!keepBonus && (variables.getInt(PlayerVariables.ILLUSORY_POINTS_BONUS, 0) > 0));
+		variables.remove(PlayerVariables.ILLUSORY_SLOTS);
+		variables.remove(PlayerVariables.ILLUSORY_POINTS_ACQUIRED);
+		variables.remove(PlayerVariables.ILLUSORY_POINTS_USED);
+		if (!keepBonus)
+		{
+			variables.remove(PlayerVariables.ILLUSORY_POINTS_BONUS);
+		}
+		if (!hadPoints && selection.isEmpty() && iu.getItems().isEmpty())
+		{
+			return false;
+		}
+		
+		if (!iu.getItems().isEmpty())
+		{
+			player.sendInventoryUpdate(iu);
+			player.sendPacket(new ExUserInfoEquipSlot(player));
+			player.broadcastUserInfo();
+		}
+		
+		player.sendMessage("Your illusory equipment points are reset. Spend these anew in the Illusory Equipment menu.");
+		player.sendPacket(new ExVirtualItemSystemBaseInfo(player));
+		return true;
+	}
+	
+	/**
+	 * Puts the illusory equipment of a player back in place, called once the player enters the world.<br>
+	 * The skills are buffs that no relog survives, while a worn item that missed its last save comes back loose in the inventory.
+	 * @param player The {@code Player} to restore.
+	 */
+	public void restore(Player player)
+	{
+		if (VirtualItemData.getInstance().getEventRemainingTime() == 0)
+		{
+			endSeason(player);
+			return;
+		}
+		
+		final List<VirtualItemHolder> selection = getSelection(player, new HashMap<>());
+		final SkillData skillData = SkillData.getInstance();
+		final String playerName = player.getName();
+		for (VirtualItemHolder holder : selection)
+		{
+			if (holder.getSlot() != 0)
+			{
+				// Entries with a body part are worn items, the sweep below takes care of those.
+				continue;
+			}
+			
+			final int skillId = holder.getItemId();
+			final int skillLevel = holder.getEnchant();
+			final Skill skill = skillData.getSkill(skillId, skillLevel);
+			if (skill == null)
+			{
+				continue;
+			}
+			
+			skill.applyEffects(player, player);
+			if (IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DEBUG_ENABLED)
+			{
+				LOGGER.info("IllusoryEquipment: Restored skill " + skillId + " level " + skillLevel + " of " + playerName + ".");
+			}
+		}
+		
+		// A virtual item is only ever worn, one resting in the inventory would be drawn by the window in place of the worn one.
+		final PlayerInventory inventory = player.getInventory();
+		final InventoryUpdate iu = new InventoryUpdate();
+		for (Item item : new ArrayList<>(inventory.getItems()))
+		{
+			if (!item.isVirtual() || item.isEquipped())
+			{
+				continue;
+			}
+			
+			final boolean remembered = isRemembered(selection, item);
+			if (remembered)
+			{
+				inventory.equipItem(item);
+				iu.addModifiedItem(item);
+			}
+			else
+			{
+				inventory.destroyItem(ItemProcessType.NONE, item, item.getCount(), player, null);
+				iu.addRemovedItem(item);
+			}
+			
+			if (IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DEBUG_ENABLED)
+			{
+				LOGGER.info("IllusoryEquipment: The loose virtual item " + item.getId() + " +" + item.getEnchantLevel() + " of " + playerName + " was " + (remembered ? "put back on." : "dropped."));
+			}
+		}
+		
+		if (!iu.getItems().isEmpty())
+		{
+			player.sendInventoryUpdate(iu);
+			player.sendPacket(new ExUserInfoEquipSlot(player));
+			player.broadcastUserInfo();
 		}
 	}
 	
-	private static int resolveTargetPaperdollSlot(Player player, Entry e)
+	/**
+	 * Tells whether a virtual item is one the player picked and paid for.
+	 * @param selection The virtual items the player currently carries.
+	 * @param item The virtual {@code Item} to look up.
+	 * @return {@code true} when the selection holds the given item, {@code false} otherwise.
+	 */
+	private boolean isRemembered(List<VirtualItemHolder> selection, Item item)
 	{
-		final ItemTemplate template = ItemData.getInstance().getTemplate(e.itemId);
-		if (template == null)
+		final int itemId = item.getId();
+		final int enchant = item.getEnchantLevel();
+		for (VirtualItemHolder holder : selection)
 		{
-			return -1;
-		}
-		
-		switch (template.getBodyPart())
-		{
-			case LR_EAR:
-			case R_EAR:
-			case L_EAR:
-			{
-				if (e.slot == 1)
-				{
-					return Inventory.PAPERDOLL_REAR;
-				}
-				if (e.slot == 2)
-				{
-					return Inventory.PAPERDOLL_LEAR;
-				}
-				return -1;
-			}
-			case LR_FINGER:
-			case R_FINGER:
-			case L_FINGER:
-			{
-				if (e.slot == 1)
-				{
-					return Inventory.PAPERDOLL_RFINGER;
-				}
-				if (e.slot == 2)
-				{
-					return Inventory.PAPERDOLL_LFINGER;
-				}
-				return -1;
-			}
-			case BROOCH_JEWEL:
-			{
-				if (player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_BROOCH) == null)
-				{
-					return -2;
-				}
-				if ((e.slot >= 1) && (e.slot <= 6))
-				{
-					return e.slot <= player.getInventory().getBroochJewelSlots() ? (Inventory.PAPERDOLL_BROOCH_JEWEL1 + (e.slot - 1)) : -2;
-				}
-				return -1;
-			}
-			case AGATHION:
-			{
-				if (player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_LBRACELET) == null)
-				{
-					return -2;
-				}
-				if ((e.slot >= 1) && (e.slot <= 5))
-				{
-					return e.slot <= player.getInventory().getAgathionSlots() ? (Inventory.PAPERDOLL_AGATHION1 + (e.slot - 1)) : -2;
-				}
-				return -1;
-			}
-			case DECO:
-			{
-				if (player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_RBRACELET) == null)
-				{
-					return -2;
-				}
-				if ((e.slot >= 1) && (e.slot <= 6))
-				{
-					return e.slot <= player.getInventory().getTalismanSlots() ? (Inventory.PAPERDOLL_DECO1 + (e.slot - 1)) : -2;
-				}
-				return -1;
-			}
-			default:
-			{
-				return -1;
-			}
-		}
-	}
-	
-	private static Entry buildEntry(int main, int sub, int slot)
-	{
-		if (main <= 0)
-		{
-			return null;
-		}
-		
-		final VirtualItemHolder xml = VirtualItemData.getInstance().getVirtualItem(main, sub);
-		if (xml == null)
-		{
-			return null;
-		}
-		
-		final Entry e = new Entry();
-		e.main = main;
-		e.sub = sub;
-		e.slot = slot;
-		e.itemId = xml.getItemId();
-		e.enchant = xml.getEnchant();
-		if (e.itemId <= 0)
-		{
-			return null;
-		}
-		
-		e.skill = xml.getSlot() == 0;
-		if (e.skill && (SkillData.getInstance().getMaxLevel(e.itemId) <= 0))
-		{
-			return null;
-		}
-		
-		if (!e.skill && (ItemData.getInstance().getTemplate(e.itemId) == null))
-		{
-			return null;
-		}
-		
-		int cost = xml.getCostVISPoint();
-		if (sub > 0)
-		{
-			int sum = 0;
-			for (int i = 1; i <= sub; i++)
-			{
-				final VirtualItemHolder h = VirtualItemData.getInstance().getVirtualItem(main, i);
-				if (h == null)
-				{
-					return null;
-				}
-				sum += h.getCostVISPoint();
-			}
-			cost = sum;
-		}
-		
-		e.cost = Math.max(0, cost);
-		return e;
-	}
-	
-	private static boolean hasSkillInList(List<Entry> list, int skillId)
-	{
-		for (Entry e : list)
-		{
-			if (e.skill && (e.itemId == skillId))
+			if ((holder.getSlot() != 0) && (holder.getItemId() == itemId) && (holder.getEnchant() == enchant))
 			{
 				return true;
 			}
 		}
+		
 		return false;
 	}
 	
-	private static void removeEntry(Player player, Entry e)
+	/**
+	 * Converts a paperdoll slot into the slot number the window uses.<br>
+	 * Body parts a character wears only once are slot 0, the repeated ones count from one.
+	 * @param paperdollSlot The paperdoll slot the item sits in.
+	 * @return The window slot of the given paperdoll slot.
+	 */
+	public int getWindowSlot(int paperdollSlot)
 	{
-		if (e.skill)
+		if ((paperdollSlot == Inventory.PAPERDOLL_REAR) || (paperdollSlot == Inventory.PAPERDOLL_RFINGER))
 		{
-			player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, e.itemId);
-			final Skill known = player.getKnownSkill(e.itemId);
-			if (known != null)
-			{
-				player.removeSkill(known, true);
-			}
-			return;
+			return 1;
 		}
 		
-		final int targetSlot = resolveTargetPaperdollSlot(player, e);
-		Item found = null;
-		if (targetSlot >= 0)
+		if ((paperdollSlot == Inventory.PAPERDOLL_LEAR) || (paperdollSlot == Inventory.PAPERDOLL_LFINGER))
 		{
-			final Item inSlot = player.getInventory().getPaperdollItem(targetSlot);
-			if ((inSlot != null) && inSlot.isVirtual() && (inSlot.getId() == e.itemId))
-			{
-				found = inSlot;
-			}
+			return 2;
 		}
 		
-		if (found == null)
+		if ((paperdollSlot >= Inventory.PAPERDOLL_AGATHION1) && (paperdollSlot <= Inventory.PAPERDOLL_AGATHION5))
 		{
-			for (Item item : new ArrayList<>(player.getInventory().getItems()))
-			{
-				if (item.isVirtual() && (item.getId() == e.itemId))
-				{
-					if (item.isEquipped())
-					{
-						found = item;
-						break;
-					}
-					if (found == null)
-					{
-						found = item;
-					}
-				}
-			}
+			return (paperdollSlot - Inventory.PAPERDOLL_AGATHION1) + 1;
 		}
 		
-		if (found != null)
+		if ((paperdollSlot >= Inventory.PAPERDOLL_DECO1) && (paperdollSlot <= Inventory.PAPERDOLL_DECO6))
 		{
-			if (found.isEquipped())
+			return (paperdollSlot - Inventory.PAPERDOLL_DECO1) + 1;
+		}
+		
+		if ((paperdollSlot >= Inventory.PAPERDOLL_BROOCH_JEWEL1) && (paperdollSlot <= Inventory.PAPERDOLL_BROOCH_JEWEL6))
+		{
+			return (paperdollSlot - Inventory.PAPERDOLL_BROOCH_JEWEL1) + 1;
+		}
+		
+		return 0;
+	}
+	
+	/**
+	 * Reads one stored skill entry.
+	 * @param entry The stored text, category, sub index and window slot separated by commas.
+	 * @return The three numbers of the entry, or {@code null} when the text is unreadable.
+	 */
+	private int[] parseEntry(String entry)
+	{
+		final StringTokenizer numbers = new StringTokenizer(entry, ",");
+		if (numbers.countTokens() != 3)
+		{
+			return null;
+		}
+		
+		try
+		{
+			final int indexMain = Integer.parseInt(numbers.nextToken().trim());
+			final int indexSub = Integer.parseInt(numbers.nextToken().trim());
+			final int slot = Integer.parseInt(numbers.nextToken().trim());
+			return new int[]
 			{
-				player.getInventory().unEquipItemInSlotAndRecord(found.getLocationSlot());
-			}
-			player.destroyItem(ItemProcessType.DESTROY, found, player, false);
+				indexMain,
+				indexSub,
+				slot
+			};
+		}
+		catch (NumberFormatException e)
+		{
+			LOGGER.warning("IllusoryEquipment: Could not read the stored skill entry \"" + entry + "\".");
+			return null;
 		}
 	}
 	
-	private static void removeAllVirtual(Player player, List<Entry> list)
+	/**
+	 * Writes one skill entry into the player variable, replacing whatever its category held.<br>
+	 * A sub index of zero drops the category instead.
+	 * @param player The {@code Player} to write.
+	 * @param indexMain The category of the virtual item.
+	 * @param indexSub The index of the virtual item inside its category.
+	 * @param slot The buff slot the window picked.
+	 */
+	private void writeEntry(Player player, int indexMain, int indexSub, int slot)
 	{
-		for (Entry e : list)
+		final PlayerVariables variables = player.getVariables();
+		final StringTokenizer tokenizer = new StringTokenizer(variables.getString(PlayerVariables.ILLUSORY_SLOTS, ""), ";");
+		final StringBuilder sb = new StringBuilder();
+		while (tokenizer.hasMoreTokens())
 		{
-			if (e.skill)
+			final String token = tokenizer.nextToken();
+			final int[] entry = parseEntry(token);
+			if ((entry != null) && (entry[0] != indexMain))
 			{
-				removeEntry(player, e);
+				sb.append(token).append(";");
 			}
 		}
 		
-		for (Item item : new ArrayList<>(player.getInventory().getItems()))
+		if (indexSub > 0)
 		{
-			if (item.isVirtual())
-			{
-				if (item.isEquipped())
-				{
-					player.getInventory().unEquipItemInSlotAndRecord(item.getLocationSlot());
-				}
-				player.destroyItem(ItemProcessType.DESTROY, item, player, false);
-			}
+			sb.append(indexMain).append(",").append(indexSub).append(",").append(slot).append(";");
 		}
+		
+		variables.set(PlayerVariables.ILLUSORY_SLOTS, sb.toString());
 	}
 	
-	private static boolean applyEntry(Player player, Entry e)
-	{
-		if (e.skill)
-		{
-			final Skill skill = SkillData.getInstance().getSkill(e.itemId, Math.max(1, e.enchant));
-			if ((skill == null) || (player.isDualClassActive() && (player.getLevel() >= 115)) || !skill.checkConditions(SkillConditionScope.GENERAL, player, player))
-			{
-				return false;
-			}
-			player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, e.itemId);
-			if (skill.isPassive())
-			{
-				player.addSkill(skill, true);
-			}
-			else
-			{
-				skill.applyEffects(player, player);
-			}
-			return true;
-		}
-		
-		final int targetSlot = resolveTargetPaperdollSlot(player, e);
-		if (targetSlot == -2)
-		{
-			return false;
-		}
-		
-		final Item item = player.getInventory().addItem(ItemProcessType.REWARD, e.itemId, 1, player, null, false);
-		if (item == null)
-		{
-			return false;
-		}
-		
-		item.setVirtual(true);
-		if (e.enchant > 0)
-		{
-			item.setEnchantLevel(e.enchant);
-		}
-		
-		if (targetSlot >= 0)
-		{
-			final Item existing = player.getInventory().getPaperdollItem(targetSlot);
-			if ((existing != null) && existing.isVirtual())
-			{
-				player.getInventory().unEquipItemInSlotAndRecord(targetSlot);
-				player.destroyItem(ItemProcessType.DESTROY, existing, player, false);
-			}
-			player.getInventory().setPaperdollItem(targetSlot, item);
-		}
-		else
-		{
-			player.getInventory().equipItemAndRecord(item);
-		}
-		
-		if (!item.isEquipped())
-		{
-			player.destroyItem(ItemProcessType.DESTROY, item, player, false);
-			return false;
-		}
-		
-		return true;
-	}
-	
-	private void apply(Player player, int type, int selectIndexMain, int selectIndexSub, long selectSlot, List<VirtualItemHolder> updateVisItemInfo)
-	{
-		List<Entry> list = loadSaved(player);
-		final int acquired = player.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0);
-		boolean changed = false;
-		
-		if (type == 3)
-		{
-			if (selectIndexMain <= 0)
-			{
-				removeAllVirtual(player, list);
-				list = new ArrayList<>();
-				changed = true;
-			}
-			else
-			{
-				final List<Entry> toRemove = new ArrayList<>();
-				final Iterator<Entry> it = list.iterator();
-				while (it.hasNext())
-				{
-					final Entry e = it.next();
-					if ((e.main == selectIndexMain) && ((e.slot == (int) selectSlot) || (selectSlot == 0)))
-					{
-						toRemove.add(e);
-						it.remove();
-						changed = true;
-					}
-				}
-				for (Entry e : toRemove)
-				{
-					if (!e.skill || !hasSkillInList(list, e.itemId))
-					{
-						removeEntry(player, e);
-					}
-				}
-			}
-		}
-		else if (type == 2)
-		{
-			final List<Entry> requests = new ArrayList<>();
-			if (!updateVisItemInfo.isEmpty())
-			{
-				for (VirtualItemHolder h : updateVisItemInfo)
-				{
-					final Entry e = buildEntry(h.getIndexMain(), h.getIndexSub(), (int) h.getSlot());
-					if (e != null)
-					{
-						requests.add(e);
-					}
-				}
-			}
-			else if (selectIndexMain > 0)
-			{
-				final Entry e = buildEntry(selectIndexMain, selectIndexSub, (int) selectSlot);
-				if (e != null)
-				{
-					requests.add(e);
-				}
-			}
-			
-			if (!requests.isEmpty())
-			{
-				final List<Entry> next = new ArrayList<>(list);
-				final List<Entry> replaced = new ArrayList<>();
-				boolean hasDuplicateEffect = false;
-				for (Entry r : requests)
-				{
-					if (r.skill && hasSkillInList(next, r.itemId))
-					{
-						boolean replacingSameSlot = false;
-						for (Entry ex : next)
-						{
-							if ((ex.main == r.main) && (ex.slot == r.slot))
-							{
-								replacingSameSlot = true;
-								break;
-							}
-						}
-						if (!replacingSameSlot)
-						{
-							hasDuplicateEffect = true;
-						}
-					}
-					
-					final Iterator<Entry> it = next.iterator();
-					while (it.hasNext())
-					{
-						final Entry ex = it.next();
-						if ((ex.main == r.main) && (ex.slot == r.slot))
-						{
-							replaced.add(ex);
-							it.remove();
-						}
-					}
-					next.add(r);
-				}
-				
-				int totalCost = 0;
-				for (Entry e : next)
-				{
-					totalCost += e.cost;
-				}
-				
-				final int usable = Math.min(acquired, getPointCap(player));
-				if (totalCost <= usable)
-				{
-					for (Entry old : replaced)
-					{
-						removeEntry(player, old);
-					}
-					boolean appliedAny = false;
-					for (Entry r : requests)
-					{
-						if (!applyEntry(player, r))
-						{
-							next.remove(r);
-						}
-						else
-						{
-							appliedAny = true;
-						}
-					}
-					
-					if (appliedAny && !hasDuplicateEffect)
-					{
-						player.sendPacket(SystemMessageId.THE_SELECTED_ILLUSORY_EFFECT_IS_APPLIED);
-					}
-					
-					list = next;
-					changed = true;
-				}
-			}
-		}
-		
-		int used = 0;
-		for (Entry e : list)
-		{
-			used += e.cost;
-		}
-		
-		if (changed)
-		{
-			saveList(player, list);
-			player.getVariables().set(PlayerVariables.ILLUSORY_POINTS_USED, used);
-			refreshPlayer(player);
-		}
-	}
-	
-	private static void refreshPlayer(Player player)
-	{
-		player.flushInventoryUpdate();
-		player.sendSkillList();
-		player.sendItemList();
-		player.broadcastUserInfo();
-		player.broadcastInfo();
-		
-		ThreadPool.schedule(() ->
-		{
-			if (player.isOnline())
-			{
-				player.sendPacket(new ExUserInfoEquipSlot(player));
-				player.sendPacket(new ExVirtualItemSystem(player, 1, 0, 0, 0));
-			}
-		}, 600);
-	}
-	
+	/**
+	 * Retrieves the single instance of {@code IllusoryEquipmentManager}.
+	 * @return The active instance of {@code IllusoryEquipmentManager}.
+	 */
 	public static IllusoryEquipmentManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

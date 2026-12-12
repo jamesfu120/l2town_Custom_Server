@@ -20,35 +20,27 @@
  */
 package quests.Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal;
 
-import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.network.enums.Movie;
 
 import quests.Q10295_SevenSignsSolinasTomb.Q10295_SevenSignsSolinasTomb;
 
 /**
  * Seven Signs, One Who Seeks the Power of the Seal (10296)
- * @URL https://l2wiki.com/Seven_Signs,_One_Who_Seeks_the_Power_of_the_Seal
  * @author Mobius
  */
 public class Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal extends Quest
 {
 	// NPCs
-	private static final int ERIS_EVIL_THOUGHTS = 32792;
-	private static final int ELCADIA_INSTANCE = 32787;
-	private static final int ETIS_VAN_ETINA = 18949;
-	private static final int ELCADIA = 32784;
 	private static final int HARDIN = 30832;
 	private static final int WOOD = 32593;
 	private static final int FRANZ = 32597;
-	
-	// Location
-	private static final Location UNKNOWN_LOC = new Location(76707, -241022, -10832);
+	private static final int ELCADIA = 32784;
+	private static final int ELCADIA_2 = 32787;
+	private static final int ERISS_EVIL_THOUGHTS = 32792;
+	private static final int ODD_GLOBE = 32815;
 	
 	// Reward
 	private static final int CERTIFICATE_OF_DAWN = 17265;
@@ -59,11 +51,8 @@ public class Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal extends Quest
 	public Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal()
 	{
 		super(10296);
-		addStartNpc(ERIS_EVIL_THOUGHTS);
-		addTalkId(ERIS_EVIL_THOUGHTS, ELCADIA_INSTANCE, ELCADIA, HARDIN, WOOD, FRANZ);
-		addKillId(ETIS_VAN_ETINA);
-		addCondMinLevel(MIN_LEVEL, "");
-		addCondCompletedQuest(Q10295_SevenSignsSolinasTomb.class.getSimpleName(), "");
+		addStartNpc(ERISS_EVIL_THOUGHTS, ODD_GLOBE);
+		addTalkId(ERISS_EVIL_THOUGHTS, ODD_GLOBE, HARDIN, WOOD, FRANZ, ELCADIA, ELCADIA_2);
 	}
 	
 	@Override
@@ -79,93 +68,89 @@ public class Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal extends Quest
 		switch (event)
 		{
 			case "32792-02.htm":
-			case "32784-02.html":
-			case "30832-02.html":
-			case "32597-02.html":
 			{
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "32792-03.htm":
 			{
-				qs.startQuest();
-				htmltext = event;
-				break;
-			}
-			case "start_video_1":
-			{
-				playMovie(player, Movie.SSQ2_BOSS_OPENING);
-				startQuestTimer("teleport_to_unknown", 60000, null, player);
-				return null;
-			}
-			case "teleport_to_unknown":
-			{
-				final Npc etis = player.getInstanceWorld().getNpc(ETIS_VAN_ETINA);
-				if (etis != null)
+				if (qs.isCreated() && canStart(player))
 				{
-					etis.deleteMe();
-				}
-				
-				player.teleToLocation(UNKNOWN_LOC);
-				final Npc elcadia = player.getInstanceWorld().getNpc(ELCADIA_INSTANCE);
-				elcadia.teleToLocation(player, true);
-				qs.setCond(2, true);
-				startQuestTimer("spawn_etis", 10000, null, player);
-				return null;
-			}
-			case "spawn_etis":
-			{
-				final Npc etis = player.getInstanceWorld().getNpc(ETIS_VAN_ETINA);
-				if (etis == null)
-				{
-					addSpawn(ETIS_VAN_ETINA, UNKNOWN_LOC, false, 0, false, player.getInstanceId());
-				}
-				
-				return null;
-			}
-			case "respawn_elcadia":
-			{
-				addSpawn(ELCADIA_INSTANCE, UNKNOWN_LOC, false, 0, false, player.getInstanceId());
-				return null;
-			}
-			case "exit_instance":
-			{
-				if (qs.isCond(2))
-				{
-					qs.setCond(3, true);
-				}
-				
-				final Instance world = player.getInstanceWorld();
-				world.ejectPlayer(player);
-				world.destroy();
-				return null;
-			}
-			case "32784-03.html":
-			{
-				if (qs.isCond(3))
-				{
-					qs.setCond(4, true);
+					qs.startQuest();
+					qs.setMemoState(1);
 					htmltext = event;
 				}
 				break;
 			}
 			case "30832-03.html":
 			{
-				if (qs.isCond(4))
+				if (qs.isMemoState(4))
 				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "30832-04.html":
+			{
+				if (qs.isMemoState(4))
+				{
+					qs.setMemoState(5);
 					qs.setCond(5, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "32593-03.html":
+			{
+				if (qs.isMemoState(5))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "32597-02.html":
+			{
+				if (qs.isMemoState(5))
+				{
 					htmltext = event;
 				}
 				break;
 			}
 			case "32597-03.html":
 			{
-				if (qs.isCond(5))
+				if (qs.isMemoState(5))
 				{
-					qs.unset("erisKilled");
-					rewardItems(player, CERTIFICATE_OF_DAWN, 1);
-					addExpAndSp(player, 70000000, 16800);
-					qs.exitQuest(false, true);
+					if (player.isSubClassActive())
+					{
+						htmltext = event;
+					}
+					else
+					{
+						addExpAndSp(player, 70000000, 16800);
+						giveItems(player, CERTIFICATE_OF_DAWN, 1);
+						qs.exitQuest(false, true);
+						htmltext = "32597-04.html";
+					}
+				}
+				break;
+			}
+			case "32784-02.html":
+			{
+				if (qs.isMemoState(3))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "32784-03.html":
+			{
+				if (qs.isMemoState(3))
+				{
+					qs.setMemoState(4);
+					qs.setCond(4, true);
 					htmltext = event;
 				}
 				break;
@@ -179,99 +164,139 @@ public class Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal extends Quest
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
+		final int npcId = npc.getId();
 		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCompleted())
 		{
-			case State.CREATED:
+			if (npcId == ERISS_EVIL_THOUGHTS)
 			{
-				if (npc.getId() == ERIS_EVIL_THOUGHTS)
-				{
-					htmltext = "32792-01.htm";
-				}
-				break;
+				htmltext = "32792-04.html";
 			}
-			case State.STARTED:
+		}
+		else if (qs.isCreated())
+		{
+			if (canStart(player))
 			{
-				switch (npc.getId())
-				{
-					case ERIS_EVIL_THOUGHTS:
-					{
-						if (qs.isCond(1) || qs.isCond(2))
-						{
-							htmltext = "32792-04.html";
-						}
-						break;
-					}
-					case ELCADIA_INSTANCE:
-					{
-						if (qs.getInt("erisKilled") == 1)
-						{
-							htmltext = "32787-01.html";
-						}
-						break;
-					}
-					case ELCADIA:
-					{
-						if (qs.isCond(3))
-						{
-							htmltext = "32784-01.html";
-						}
-						else if (qs.isCond(4))
-						{
-							htmltext = "32784-04.html";
-						}
-						break;
-					}
-					case HARDIN:
-					{
-						if (qs.isCond(4))
-						{
-							htmltext = "30832-01.html";
-						}
-						else if (qs.isCond(5))
-						{
-							htmltext = "30832-04.html";
-						}
-						break;
-					}
-					case WOOD:
-					{
-						if (qs.isCond(5))
-						{
-							htmltext = "32593-01.html";
-						}
-						break;
-					}
-					case FRANZ:
-					{
-						if (qs.isCond(5))
-						{
-							htmltext = "32597-01.html";
-						}
-						break;
-					}
-				}
-				break;
+				htmltext = (npcId == ERISS_EVIL_THOUGHTS) ? "32792-01.htm" : "32815-01.html";
 			}
-			case State.COMPLETED:
+		}
+		else if (qs.isStarted())
+		{
+			switch (npcId)
 			{
-				htmltext = getAlreadyCompletedMsg(player);
-				break;
+				case ERISS_EVIL_THOUGHTS:
+				{
+					if (qs.isMemoState(1))
+					{
+						qs.setMemoState(2);
+						qs.setCond(2, true);
+						htmltext = "32792-05.html";
+					}
+					else if (qs.isMemoState(2))
+					{
+						htmltext = "32792-06.html";
+					}
+					break;
+				}
+				case ODD_GLOBE:
+				{
+					final int memoState = qs.getMemoState();
+					if ((memoState > 0) && (memoState <= 2))
+					{
+						htmltext = "32815-01.html";
+					}
+					else if (memoState > 2)
+					{
+						htmltext = "32815-02.html";
+					}
+					break;
+				}
+				case HARDIN:
+				{
+					final int memoState = qs.getMemoState();
+					if (memoState < 4)
+					{
+						htmltext = "30832-01.html";
+					}
+					else if (memoState == 4)
+					{
+						htmltext = "30832-02.html";
+					}
+					else if (memoState > 4)
+					{
+						htmltext = "30832-04.html";
+					}
+					break;
+				}
+				case WOOD:
+				{
+					final int memoState = qs.getMemoState();
+					if (memoState < 5)
+					{
+						htmltext = "32593-01.html";
+					}
+					else if (memoState == 5)
+					{
+						htmltext = "32593-02.html";
+					}
+					else if (memoState > 5)
+					{
+						htmltext = "32593-04.html";
+					}
+					break;
+				}
+				case FRANZ:
+				{
+					if (qs.isMemoState(5))
+					{
+						htmltext = "32597-01.html";
+					}
+					break;
+				}
+				case ELCADIA:
+				{
+					final int memoState = qs.getMemoState();
+					if (memoState == 3)
+					{
+						htmltext = "32784-01.html";
+					}
+					else if (memoState > 3)
+					{
+						htmltext = "32784-04.html";
+					}
+					break;
+				}
+				case ELCADIA_2:
+				{
+					final int memoState = qs.getMemoState();
+					if (memoState < 1)
+					{
+						htmltext = "32787-01.html";
+					}
+					else if (memoState < 2)
+					{
+						htmltext = "32787-02.html";
+					}
+					else if (memoState == 2)
+					{
+						htmltext = "32787-03.html";
+					}
+					else
+					{
+						qs.setCond(3, true);
+						htmltext = "32787-04.html";
+					}
+					break;
+				}
 			}
 		}
 		
 		return htmltext;
 	}
 	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
+	private static boolean canStart(Player player)
 	{
-		final QuestState qs = getQuestState(player, false);
-		qs.set("erisKilled", 1);
-		npc.deleteMe();
-		final Npc elcadia = player.getInstanceWorld().getNpc(ELCADIA_INSTANCE);
-		elcadia.deleteMe();
-		startQuestTimer("respawn_elcadia", 60000, null, player);
-		playMovie(player, Movie.SSQ2_BOSS_CLOSING);
+		final QuestState previous = player.getQuestState(Q10295_SevenSignsSolinasTomb.class.getSimpleName());
+		return (player.getLevel() >= MIN_LEVEL) && (previous != null) && previous.isCompleted();
 	}
 }

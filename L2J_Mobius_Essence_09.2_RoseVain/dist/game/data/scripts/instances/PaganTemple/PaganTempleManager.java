@@ -23,9 +23,7 @@ package instances.PaganTemple;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.SchedulingPattern;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -35,8 +33,11 @@ import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceStatusChange;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and lifecycle of the {@code PaganTemple} instance.<br>
+ * This class handles specific script events and behaviors for this location.
  * @author Index
  */
 public class PaganTempleManager extends InstanceScript
@@ -69,6 +70,11 @@ public class PaganTempleManager extends InstanceScript
 	private static final String TASK_START_ZONE = "ACTIVE_ZONE";
 	private static final String TASK_END_ZONE = "DE_ACTIVE_ZONE";
 	
+	/**
+	 * Initializes a new instance of the {@code PaganTempleManager}.<br>
+	 * This constructor registers the required event handlers for the temple.<br>
+	 * It sets up the logic for instance creation and entry.
+	 */
 	public PaganTempleManager()
 	{
 		super(INSTANCE_TEMPLATE_ID);
@@ -77,6 +83,36 @@ public class PaganTempleManager extends InstanceScript
 		setInstanceStatusChangeId(this::onInstanceStatusChange, INSTANCE_TEMPLATE_ID);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith(TASK_SPAWN_ANDREAS + "_"))
+		{
+			changeStatusOfInstance(params.getObject("world", Instance.class), ANDREAS_BOSS);
+		}
+		else if (event.startsWith(TASK_SPAWN_ELITE_01 + "_"))
+		{
+			actionForEliteMonsters(params.getObject("world", Instance.class), true, true);
+		}
+		else if (event.startsWith(TASK_SPAWN_ELITE_02 + "_"))
+		{
+			actionForEliteMonsters(params.getObject("world", Instance.class), false, true);
+		}
+		else if (event.startsWith(TASK_END_ZONE + "_"))
+		{
+			changeStatusOfInstance(params.getObject("world", Instance.class), CLOSED);
+		}
+		else if (event.startsWith(TASK_START_ZONE + "_"))
+		{
+			changeStatusOfInstance(params.getObject("world", Instance.class), NORMAL);
+		}
+	}
+	
+	/**
+	 * Initializes the Pagan Temple instance data.<br>
+	 * This method retrieves the {@code InstanceTemplate} using {@code INSTANCE_TEMPLATE_ID}.<br>
+	 * It creates a new {@code Instance} and triggers the {@code onInstanceCreated} logic.
+	 */
 	@Override
 	protected void onLoad()
 	{
@@ -91,6 +127,13 @@ public class PaganTempleManager extends InstanceScript
 		onInstanceCreated(paganInstance, null);
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It checks if the instance is available for entry.<br>
+	 * The status of the {@code Instance} is updated to either {@code CLOSED} or {@code NORMAL}.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -106,6 +149,13 @@ public class PaganTempleManager extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} enters an {@code Instance}.<br>
+	 * It checks if the instance is open and if the player is allowed to enter.<br>
+	 * If requirements are not met, the player is ejected from the instance.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @param instance The {@code Instance} being entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -118,6 +168,13 @@ public class PaganTempleManager extends InstanceScript
 		super.onInstanceEnter(player, instance);
 	}
 	
+	/**
+	 * Handles the spawning and despawning of elite monsters within an instance.<br>
+	 * It updates instance parameters based on whether the first or second set of monsters is active.
+	 * @param instance The {@code Instance} where the action occurs.
+	 * @param isFirst Determines if the logic applies to the first group of monsters.
+	 * @param spawn If {@code true}, it spawns elite monsters; otherwise, it despawns them.
+	 */
 	private void actionForEliteMonsters(Instance instance, boolean isFirst, boolean spawn)
 	{
 		if ((instance == null) || !isAvailableToEnter(null))
@@ -181,6 +238,12 @@ public class PaganTempleManager extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic changes when the instance status is updated.<br>
+	 * This method manages NPC spawning, door states, and tasks based on the current world status.<br>
+	 * It reacts to transitions between {@code NORMAL}, {@code CLOSED}, {@code ANDREAS_BOSS}, and {@code ANDREAS_DEAD} states.
+	 * @param event The {@code OnInstanceStatusChange} event containing the updated instance information.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance world = event.getWorld();
@@ -199,8 +262,9 @@ public class PaganTempleManager extends InstanceScript
 					return;
 				}
 				
-				openDoor(19160010, world.getId());
-				openDoor(19160011, world.getId());
+				final int worldId = world.getId();
+				openDoor(19160010, worldId);
+				openDoor(19160011, worldId);
 				spawnNpcsGroup(world, "hall_no_prime_01", false, false);
 				spawnNpcsGroup(world, "Left_second_rooms_in_the_first_hall", false, false);
 				spawnNpcsGroup(world, "Right_second_rooms_in_the_first_hall", false, false);
@@ -216,7 +280,7 @@ public class PaganTempleManager extends InstanceScript
 				}
 				else
 				{
-					createTask(world, TASK_SPAWN_ANDREAS, ThreadPool.schedule(() -> changeStatusOfInstance(world, ANDREAS_BOSS), PATTERN_SPAWN_ANDREAS.nextFromNow()));
+					createTask(world, TASK_SPAWN_ANDREAS, PATTERN_SPAWN_ANDREAS.nextFromNow());
 				}
 				
 				if ((dayOfWeek == Calendar.FRIDAY) && (currentHour >= 18))
@@ -226,7 +290,7 @@ public class PaganTempleManager extends InstanceScript
 				else
 				{
 					actionForEliteMonsters(world, true, false);
-					createTask(world, TASK_SPAWN_ELITE_01, ThreadPool.schedule(() -> actionForEliteMonsters(world, true, true), PATTERN_ELITE_MONSTER_01.nextFromNow()));
+					createTask(world, TASK_SPAWN_ELITE_01, PATTERN_ELITE_MONSTER_01.nextFromNow());
 				}
 				
 				if ((dayOfWeek == Calendar.FRIDAY) && (currentHour >= 22))
@@ -236,10 +300,10 @@ public class PaganTempleManager extends InstanceScript
 				else
 				{
 					actionForEliteMonsters(world, false, false);
-					createTask(world, TASK_SPAWN_ELITE_02, ThreadPool.schedule(() -> actionForEliteMonsters(world, false, true), PATTERN_ELITE_MONSTER_02.nextFromNow()));
+					createTask(world, TASK_SPAWN_ELITE_02, PATTERN_ELITE_MONSTER_02.nextFromNow());
 				}
 				
-				createTask(world, TASK_END_ZONE, ThreadPool.schedule(() -> changeStatusOfInstance(world, CLOSED), PATTERN_END_OF_ZONE.nextFromNow()));
+				createTask(world, TASK_END_ZONE, PATTERN_END_OF_ZONE.nextFromNow());
 				break;
 			}
 			case CLOSED:
@@ -249,8 +313,9 @@ public class PaganTempleManager extends InstanceScript
 					world.ejectPlayer(player);
 				}
 				
-				closeDoor(19160010, world.getId());
-				closeDoor(19160011, world.getId());
+				final int worldId = world.getId();
+				closeDoor(19160010, worldId);
+				closeDoor(19160011, worldId);
 				deSpawnNpcGroup(world, "ESCORT");
 				deSpawnNpcGroup(world, "BLOODY_ADREAS");
 				deSpawnNpcGroup(world, "NORMAL_ADREAS");
@@ -283,11 +348,11 @@ public class PaganTempleManager extends InstanceScript
 				world.getParameters().remove(VARIABLE_PLAYERS_FIGHT_LIST);
 				
 				// DO NOT STOP TASK_END_ZONE BECAUSE IT WILL BREAK THIS RUNNING.
-				stopTask(world, TASK_END_ZONE, true, false);
-				stopTask(world, VARIABLE_ANDREAS_BOSS_THINK_TASK, true, true);
-				stopTask(world, TASK_SPAWN_ELITE_01, true, true);
-				stopTask(world, TASK_SPAWN_ELITE_02, true, true);
-				createTask(world, TASK_START_ZONE, ThreadPool.schedule(() -> changeStatusOfInstance(world, NORMAL), PATTERN_START_OF_ZONE.nextFromNow()));
+				stopTask(world, TASK_END_ZONE);
+				stopTask(world, VARIABLE_ANDREAS_BOSS_THINK_TASK);
+				stopTask(world, TASK_SPAWN_ELITE_01);
+				stopTask(world, TASK_SPAWN_ELITE_02);
+				createTask(world, TASK_START_ZONE, PATTERN_START_OF_ZONE.nextFromNow());
 				break;
 			}
 			case ANDREAS_BOSS:
@@ -303,6 +368,13 @@ public class PaganTempleManager extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Updates the current status of a specific instance.<br>
+	 * This method checks if the {@code world} is valid and different from the target {@code status}.<br>
+	 * It then updates the {@code INSTANCE_STATUS} parameter and triggers an {@code OnInstanceStatusChange} event.
+	 * @param world The {@code Instance} object to modify.
+	 * @param status The new integer status value to apply.
+	 */
 	private void changeStatusOfInstance(Instance world, int status)
 	{
 		if (world == null)
@@ -319,34 +391,46 @@ public class PaganTempleManager extends InstanceScript
 		onInstanceStatusChange(new OnInstanceStatusChange(world, status));
 	}
 	
-	private void createTask(Instance world, String name, ScheduledFuture<?> task)
+	/**
+	 * Registers a scheduled task for a specific instance.<br>
+	 * This method stops any existing task with the same name before starting the new one.<br>
+	 * The task runs as a script timer named after the task and the instance.
+	 * @param world The {@code Instance} where the task will be registered.
+	 * @param name The unique identifier for the task.
+	 * @param delay The delay in milliseconds before the task runs.
+	 */
+	private void createTask(Instance world, String name, long delay)
 	{
-		if ((world == null) || (name == null) || (task == null))
+		if ((world == null) || (name == null))
 		{
 			return;
 		}
 		
-		stopTask(world, name, true, false);
-		world.getParameters().set(name, task);
+		stopTask(world, name);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer(name + "_" + world.getId(), params, delay, null, world.getFirstPlayer());
 	}
 	
-	private void stopTask(Instance world, String name, boolean removeFromParams, boolean stopIfRunning)
+	/**
+	 * Stops a scheduled task associated with an instance.
+	 * @param world The {@code Instance} where the task is located.
+	 * @param name The unique name of the task.
+	 */
+	private void stopTask(Instance world, String name)
 	{
-		if (world.getParameters().contains(name))
-		{
-			final ScheduledFuture<?> scheduledFuture = world.getParameters().getObject(name, ScheduledFuture.class, null);
-			if (scheduledFuture != null)
-			{
-				scheduledFuture.cancel(stopIfRunning);
-			}
-			
-			if (removeFromParams)
-			{
-				world.getParameters().remove(name);
-			}
-		}
+		cancelScriptTimers(name + "_" + world.getId());
 	}
 	
+	/**
+	 * Spawns a group of {@code Npc} entities into the specified world.<br>
+	 * This method handles logic for checking existing NPCs and managing respawn states.
+	 * @param world The {@code Instance} where the NPCs will be spawned.
+	 * @param groupSpawnName The unique name identifying the NPC group to spawn.
+	 * @param canDuplicate Determines if new NPCs should be created even if others are alive.
+	 * @param stopRespawn If {@code true}, it disables respawning for all newly spawned NPCs.
+	 * @return A {@code List} of the spawned {@code Npc} objects.
+	 */
 	public static List<Npc> spawnNpcsGroup(Instance world, String groupSpawnName, boolean canDuplicate, boolean stopRespawn)
 	{
 		if ((world == null) || (groupSpawnName == null))
@@ -398,12 +482,28 @@ public class PaganTempleManager extends InstanceScript
 		return spawnedNpcs;
 	}
 	
+	/**
+	 * Spawns a group of {@code Npc} entities into the specified world.<br>
+	 * This method handles the creation logic based on the provided spawn name and rules.
+	 * @param world The {@code Instance} where the NPCs will be spawned.
+	 * @param groupSpawnName The unique identifier for the NPC group to spawn.
+	 * @param canDuplicate Determines if the group can be duplicated during spawning.
+	 * @param stopRespawn Sets whether to disable respawning for this group.
+	 * @return The first {@code Npc} from the spawned group, or {@code null} if no NPCs were created.
+	 */
 	public static Npc spawnNpcGroup(Instance world, String groupSpawnName, boolean canDuplicate, boolean stopRespawn)
 	{
 		final List<Npc> npcs = spawnNpcsGroup(world, groupSpawnName, canDuplicate, stopRespawn);
 		return npcs.isEmpty() ? null : npcs.get(0);
 	}
 	
+	/**
+	 * Removes a specific group of NPCs from the world.<br>
+	 * This method calls {@code despawnGroup} on the provided {@code Instance}.<br>
+	 * It returns immediately if either parameter is {@code null}.
+	 * @param world The {@code Instance} where the NPCs are located.
+	 * @param groupSpawnName The unique name of the NPC group to remove.
+	 */
 	public static void deSpawnNpcGroup(Instance world, String groupSpawnName)
 	{
 		if ((world == null) || (groupSpawnName == null))
@@ -414,11 +514,22 @@ public class PaganTempleManager extends InstanceScript
 		world.despawnGroup(groupSpawnName);
 	}
 	
+	/**
+	 * Checks if a {@code Player} is allowed to enter the instance.<br>
+	 * This method currently returns {@code true} for all players.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player can enter, {@code false} otherwise.
+	 */
 	public static boolean isAvailableToEnter(Player player)
 	{
 		return true; // TimedHuntingZoneData.getInstance().canEnter(TIME_HUNTING_ZONE_ID, player, true);
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code PaganTempleManager} class.<br>
+	 * It initializes a new instance of the manager to start the script logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PaganTempleManager();

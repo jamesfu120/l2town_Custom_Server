@@ -8,7 +8,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="67763.5072724467" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="383.095476" magical="280.332636" />
+			<defence physical="383.095476" magical="280.332636" evasion="14" />
 			<speed>
 				<walk ground="64" />
 				<run ground="180" />
@@ -42,7 +42,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="67763.5072724467" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="383.095476" magical="280.332636" />
+			<defence physical="383.095476" magical="280.332636" evasion="14" />
 			<speed>
 				<walk ground="64" />
 				<run ground="180" />
@@ -74,7 +74,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="151492.530239079" hpRegen="8.5" mp="1540.8" mpRegen="3" />
 			<attack physical="824.422073095" magical="562.9734023" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="388.54146" magical="284.317788" />
+			<defence physical="388.54146" magical="284.317788" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="180" />
@@ -106,7 +106,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="55088.1928142104" hpRegen="8.5" mp="1540.8" mpRegen="3" />
 			<attack physical="824.422073095" magical="562.9734023" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="388.54146" magical="284.317788" />
+			<defence physical="388.54146" magical="284.317788" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
@@ -138,7 +138,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="55088.1928142104" hpRegen="8.5" mp="1540.8" mpRegen="3" />
 			<attack physical="824.422073095" magical="562.9734023" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="388.54146" magical="284.317788" />
+			<defence physical="388.54146" magical="284.317788" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
@@ -170,7 +170,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="167822.853650722" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.924876" magical="288.257124" />
+			<defence physical="393.924876" magical="288.257124" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -202,7 +202,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="62933.5701190206" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.924876" magical="288.257124" />
+			<defence physical="393.924876" magical="288.257124" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -234,7 +234,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="62933.5701190206" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.924876" magical="288.257124" />
+			<defence physical="393.924876" magical="288.257124" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -266,7 +266,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="188800.710357062" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.924876" magical="288.257124" />
+			<defence physical="393.924876" magical="288.257124" evasion="14" />
 			<speed>
 				<walk ground="42" />
 				<run ground="180" />
@@ -298,7 +298,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="188800.710357062" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.924876" magical="288.257124" />
+			<defence physical="393.924876" magical="288.257124" evasion="14" />
 			<speed>
 				<walk ground="42" />
 				<run ground="180" />
@@ -330,7 +330,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="69926.189021134" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.924876" magical="288.257124" />
+			<defence physical="393.924876" magical="288.257124" evasion="14" />
 			<speed>
 				<walk ground="14" />
 				<run ground="180" />
@@ -362,7 +362,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="69926.189021134" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.924876" magical="288.257124" />
+			<defence physical="393.924876" magical="288.257124" evasion="14" />
 			<speed>
 				<walk ground="11" />
 				<run ground="180" />
@@ -394,7 +394,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="212878.472657513" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.240732" magical="292.147044" />
+			<defence physical="399.240732" magical="292.147044" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="180" />
@@ -427,7 +427,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="70959.4908858375" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.240732" magical="292.147044" />
+			<defence physical="399.240732" magical="292.147044" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -460,7 +460,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2367.80290477825" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
 			<attack physical="603.79903" magical="412.31647" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="276.72752" magical="202.49719" />
+			<defence physical="276.72752" magical="202.49719" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="174" />
@@ -483,6 +483,41 @@
 			<skill id="4085" level="1" /> <!-- Critical Damage -->
 			<skill id="4086" level="1" /> <!-- Critical Chance -->
 		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="459" max="1071" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.9285">
+					<item id="2415" min="1" max="1" chance="0.1546" /> <!-- Sealed Avadon Circlet -->
+					<item id="4072" min="1" max="1" chance="27.0144" /> <!-- Sealed Avadon Circlet Pattern -->
+					<item id="503" min="1" max="1" chance="0.1546" /> <!-- Sealed Zubei's Helmet -->
+					<item id="4102" min="1" max="1" chance="27.0144" /> <!-- Sealed Zubei's Helmet Design -->
+					<item id="2417" min="1" max="1" chance="0.0994" /> <!-- Sealed Doom Helmet -->
+					<item id="4089" min="1" max="1" chance="22.7315" /> <!-- Sealed Doom Helmet Design -->
+					<item id="2416" min="1" max="1" chance="0.0994" /> <!-- Sealed Blue Wolf Helmet -->
+					<item id="4088" min="1" max="1" chance="22.7317" /> <!-- Sealed Blue Wolf Helmet Design -->
+				</group>
+				<group chance="6.7688">
+					<item id="1875" min="1" max="1" chance="2.6665" /> <!-- Stone of Purity -->
+					<item id="1874" min="1" max="1" chance="2.6665" /> <!-- Oriharukon Ore -->
+					<item id="1870" min="1" max="1" chance="39.9968" /> <!-- Coal -->
+					<item id="92908" min="1" max="1" chance="39.9968" /> <!-- Crafting Herb: Crumbled Wooden Piece -->
+					<item id="92909" min="1" max="1" chance="7.9994" /> <!-- Crafting Herb: Miscellaneous Pouch -->
+					<item id="92910" min="1" max="1" chance="3.9997" /> <!-- Crafting Herb: Old Fabric Piece -->
+					<item id="92911" min="1" max="1" chance="1.3332" /> <!-- Crafting Herb: Leather Piece -->
+					<item id="92912" min="1" max="1" chance="0.7999" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="0.4" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="0.1333" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92918" min="1" max="1" chance="0.0079" /> <!-- Crafting Herb: Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1875" min="1" max="1" chance="1.8828" /> <!-- Stone of Purity -->
+				<item id="1874" min="1" max="1" chance="1.8828" /> <!-- Oriharukon Ore -->
+				<item id="1870" min="1" max="1" chance="28.2421" /> <!-- Coal -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15.6" />
 			<height normal="37.8" />
@@ -495,7 +530,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5738.36" hpRegen="17" mp="2311.2" mpRegen="6" />
 			<attack physical="13190.75" magical="6755.68" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="932.499504" magical="511.7720184" />
+			<defence physical="932.499504" magical="511.7720184" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -518,10 +553,6 @@
 			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="11" />
-			<height normal="32" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -554,6 +585,10 @@
 				<item id="1865" min="1" max="3" chance="56.1985" /> <!-- Varnish -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="32" />
+		</collision>
 	</npc>
 	<npc id="24016" level="78" type="Monster" name="Lesser Giant Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -563,7 +598,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5913.3" hpRegen="17" mp="2411.1" mpRegen="6" />
 			<attack physical="14248.01" magical="7297.16" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="958.1777568" magical="525.8646792" />
+			<defence physical="958.1777568" magical="525.8646792" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="220" />
@@ -588,10 +623,6 @@
 			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="25" />
-			<height normal="44" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -624,6 +655,10 @@
 				<item id="5424" min="1" max="1" chance="0.4003" /> <!-- Recipe: Sealed Dark Crystal Gaiters (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="25" />
+			<height normal="44" />
+		</collision>
 	</npc>
 	<npc id="24017" level="77" type="Monster" name="Destroyer" title="Converted Giant">
 		<race>CONSTRUCT</race>
@@ -632,7 +667,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3496.312" hpRegen="10.2" mp="2361" mpRegen="3.6" />
 			<attack physical="1370.304" magical="701.808" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="393.92" magical="216.192" />
+			<defence physical="393.92" magical="216.192" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="150" />
@@ -641,24 +676,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="24" />
-			<height normal="42.6" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="2" /> <!-- Magic Creatures -->
-			<skill id="4408" level="10" /> <!-- HP Increase (2x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
-			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-			<skill id="4389" level="3" /> <!-- Mental Attack Resistance -->
-			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
-			<skill id="4287" level="5" /> <!-- Hold Resistance -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -683,6 +700,24 @@
 				<item id="730" min="1" max="1" chance="0.1518" /> <!-- Scroll: Enchant Armor (A-grade) - Exchangeable -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="42.6" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="4408" level="10" /> <!-- HP Increase (2x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+			<skill id="4389" level="3" /> <!-- Mental Attack Resistance -->
+			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
+			<skill id="4287" level="5" /> <!-- Hold Resistance -->
+		</skillList>
 	</npc>
 	<npc id="24018" level="78" type="Monster" name="Hekaton Prime" title="Giants' Cave Master">
 		<race>CONSTRUCT</race>
@@ -690,7 +725,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5913.3" hpRegen="17" mp="2411.1" mpRegen="6" />
 			<attack physical="14248.01" magical="7297.16" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="958.1777568" magical="525.8646792" />
+			<defence physical="958.1777568" magical="525.8646792" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="140" />
@@ -714,10 +749,6 @@
 			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="32" />
-			<height normal="57.8" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -743,6 +774,10 @@
 				<item id="5428" min="1" max="1" chance="3.5984" /> <!-- Recipe: Sealed Tallum Helmet (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="32" />
+			<height normal="57.8" />
+		</collision>
 	</npc>
 	<npc id="24019" level="77" type="Monster" name="Hekaton Chires">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -752,7 +787,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5827.18" hpRegen="17" mp="2361" mpRegen="6" />
 			<attack physical="13703.05" magical="7018.05" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="945.4197024" magical="518.8628232" />
+			<defence physical="945.4197024" magical="518.8628232" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="140" />
@@ -775,10 +810,6 @@
 			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="27.5" />
-			<height normal="48.7" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -813,6 +844,10 @@
 				<item id="5446" min="1" max="1" chance="0.0624" /> <!-- Recipe: Bloody Orchid (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="27.5" />
+			<height normal="48.7" />
+		</collision>
 	</npc>
 	<npc id="24020" level="77" type="Monster" name="Batur" title="Lesser Giant Soldier">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -821,7 +856,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5827.18" hpRegen="17" mp="2361" mpRegen="6" />
 			<attack physical="13703.05" magical="7018.05" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="945.4197024" magical="518.8628232" />
+			<defence physical="945.4197024" magical="518.8628232" evasion="14" />
 			<speed>
 				<walk ground="55" />
 				<run ground="140" />
@@ -844,10 +879,6 @@
 			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="24" />
-			<height normal="46" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -868,6 +899,10 @@
 				<item id="729" min="1" max="1" chance="0.0494" /> <!-- Scroll: Enchant Weapon (A-grade) - Exchangeable -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="46" />
+		</collision>
 	</npc>
 	<npc id="24021" level="77" type="Monster" name="Lesser Giant Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -877,7 +912,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5827.18" hpRegen="17" mp="2361" mpRegen="6" />
 			<attack physical="13703.05" magical="7018.05" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="945.4197024" magical="518.8628232" />
+			<defence physical="945.4197024" magical="518.8628232" evasion="14" />
 			<speed>
 				<walk ground="15" />
 				<run ground="180" />
@@ -900,10 +935,6 @@
 			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="25" />
-			<height normal="44" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -936,6 +967,10 @@
 				<item id="1865" min="1" max="3" chance="89.3932" /> <!-- Varnish -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="25" />
+			<height normal="44" />
+		</collision>
 	</npc>
 	<npc id="24022" level="77" type="Monster" name="Lesser Giant Wizard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -945,7 +980,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5827.18" hpRegen="17" mp="2361" mpRegen="6" />
 			<attack physical="13703.05" magical="7018.05" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="945.4197024" magical="518.8628232" />
+			<defence physical="945.4197024" magical="518.8628232" evasion="14" />
 			<speed>
 				<walk ground="15" />
 				<run ground="180" />
@@ -969,10 +1004,6 @@
 			<skill id="4225" level="5" /> <!-- Stun Attack Resistance -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="50" />
-			<height normal="44" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1004,6 +1035,10 @@
 				<item id="1865" min="1" max="3" chance="72.3181" /> <!-- Varnish -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="50" />
+			<height normal="44" />
+		</collision>
 	</npc>
 	<npc id="24023" level="77" type="Monster" name="Hunter Destroyer" title="Lesser Giant Marauder">
 		<race>CONSTRUCT</race>
@@ -1012,7 +1047,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3496.312" hpRegen="10.2" mp="2361" mpRegen="3.6" />
 			<attack physical="1370.304" magical="701.808" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="393.92" magical="216.192" />
+			<defence physical="393.92" magical="216.192" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="150" />
@@ -1047,7 +1082,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3388.176" hpRegen="10.2" mp="2261.7" mpRegen="3.6" />
 			<attack physical="1271.536" magical="651.216" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="383.1" magical="210.252" />
+			<defence physical="383.1" magical="210.252" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="150" />
@@ -1094,7 +1129,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5157.1" hpRegen="15" mp="2018.7" mpRegen="5.4" />
 			<attack physical="11021.82" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="710.198328" magical="389.769246" />
+			<defence physical="710.198328" magical="389.769246" evasion="14" />
 			<speed>
 				<walk ground="10" />
 				<run ground="180" />
@@ -1121,15 +1156,11 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="450" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>UNDEAD</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="15.6" />
-			<height normal="28.2" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1159,6 +1190,10 @@
 				<item id="5000" min="1" max="1" chance="0.0601" /> <!-- Recipe: Damascus Sword (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15.6" />
+			<height normal="28.2" />
+		</collision>
 	</npc>
 	<npc id="24026" level="71" type="Monster" name="Clipher" element="FIRE">
 		<parameters>
@@ -1171,7 +1206,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5258.92" hpRegen="17" mp="2066.7" mpRegen="6" />
 			<attack physical="11363.5" magical="5819.85" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="721.568616" magical="396.00945" />
+			<defence physical="721.568616" magical="396.00945" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1196,10 +1231,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="17" />
-			<height normal="26.8" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1229,6 +1260,10 @@
 				<item id="1870" min="1" max="3" chance="61.6125" /> <!-- Coal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="26.8" />
+		</collision>
 	</npc>
 	<npc id="24027" level="72" type="Monster" name="Sairon" element="FIRE">
 		<parameters>
@@ -1241,7 +1276,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5358.98" hpRegen="17" mp="2115" mpRegen="6" />
 			<attack physical="11704.4" magical="5994.44" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="732.862728" magical="402.207858" />
+			<defence physical="732.862728" magical="402.207858" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -1266,10 +1301,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="10.4" />
-			<height normal="23.4" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1301,6 +1332,10 @@
 				<item id="1870" min="1" max="3" chance="68.0233" /> <!-- Coal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="10.4" />
+			<height normal="23.4" />
+		</collision>
 	</npc>
 	<npc id="24028" level="73" type="Monster" name="Demon Warrior" element="FIRE">
 		<parameters>
@@ -1314,7 +1349,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5457.1" hpRegen="17" mp="2163.6" mpRegen="6" />
 			<attack physical="12043.83" magical="6168.28" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="744.071016" magical="408.35916" />
+			<defence physical="744.071016" magical="408.35916" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
@@ -1339,10 +1374,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="13" />
-			<height normal="33.4" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1372,6 +1403,10 @@
 				<item id="1870" min="1" max="3" chance="69.0461" /> <!-- Coal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="33.4" />
+		</collision>
 	</npc>
 	<npc id="24029" level="74" type="Monster" name="Veil Master" element="FIRE">
 		<parameters>
@@ -1385,7 +1420,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5553.16" hpRegen="17" mp="2212.5" mpRegen="6" />
 			<attack physical="12381.06" magical="6340.99" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="755.183688" magical="414.457992" />
+			<defence physical="755.183688" magical="414.457992" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1410,10 +1445,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="12" />
-			<height normal="33.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1444,6 +1475,10 @@
 				<item id="948" min="1" max="1" chance="0.5128" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="33.5" />
+		</collision>
 	</npc>
 	<npc id="24030" level="74" type="Monster" name="Stone Vanul" element="FIRE">
 		<parameters>
@@ -1456,7 +1491,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5553.16" hpRegen="17" mp="2212.5" mpRegen="6" />
 			<attack physical="12381.06" magical="6340.99" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="755.183688" magical="414.457992" />
+			<defence physical="755.183688" magical="414.457992" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="180" />
@@ -1481,10 +1516,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="16.5" />
-			<height normal="29.45" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1515,6 +1546,10 @@
 				<item id="948" min="1" max="1" chance="0.7145" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="16.5" />
+			<height normal="29.45" />
+		</collision>
 	</npc>
 	<npc id="24031" level="75" type="Monster" name="Death Flyer" element="FIRE">
 		<parameters>
@@ -1527,7 +1562,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5646.96" hpRegen="17" mp="2261.7" mpRegen="6" />
 			<attack physical="12715.34" magical="6512.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="919.4291424" magical="504.5987448" />
+			<defence physical="919.4291424" magical="504.5987448" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="180" />
@@ -1552,10 +1587,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="13.2" />
-			<height normal="44.3" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1587,6 +1618,10 @@
 				<item id="4186" min="1" max="1" chance="0.1602" /> <!-- Recipe: Sword of Valhalla -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13.2" />
+			<height normal="44.3" />
+		</collision>
 	</npc>
 	<npc id="24032" level="70" type="Monster" name="Seer" element="FIRE">
 		<parameters>
@@ -1599,7 +1634,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5157.1" hpRegen="15" mp="2018.7" mpRegen="5.4" />
 			<attack physical="11021.82" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="710.198328" magical="389.769246" />
+			<defence physical="710.198328" magical="389.769246" evasion="14" />
 			<speed>
 				<walk ground="68" />
 				<run ground="180" />
@@ -1624,11 +1659,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="24" />
-			<height normal="43.8" />
-		</collision>
-		
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1660,6 +1690,11 @@
 				<item id="5000" min="1" max="1" chance="0.0601" /> <!-- Recipe: Damascus Sword (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="43.8" />
+		</collision>
+		
 	</npc>
 	<npc id="24033" level="71" type="Monster" name="Guardian Spirit" element="FIRE">
 		<parameters>
@@ -1672,7 +1707,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5258.92" hpRegen="17" mp="2066.7" mpRegen="6" />
 			<attack physical="11363.5" magical="5819.85" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="721.568616" magical="396.00945" />
+			<defence physical="721.568616" magical="396.00945" evasion="14" />
 			<speed>
 				<walk ground="37" />
 				<run ground="180" />
@@ -1697,10 +1732,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="19.2" />
-			<height normal="31.4" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1728,6 +1759,10 @@
 				<item id="1870" min="1" max="3" chance="61.6125" /> <!-- Coal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="19.2" />
+			<height normal="31.4" />
+		</collision>
 	</npc>
 	<npc id="24034" level="72" type="Monster" name="Midnight Sairon" element="FIRE">
 		<parameters>
@@ -1741,7 +1776,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5358.98" hpRegen="17" mp="2115" mpRegen="6" />
 			<attack physical="11704.4" magical="5994.44" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="732.862728" magical="402.207858" />
+			<defence physical="732.862728" magical="402.207858" evasion="14" />
 			<speed>
 				<walk ground="22" />
 				<run ground="180" />
@@ -1766,10 +1801,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="8.4" />
-			<height normal="18" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1799,6 +1830,10 @@
 				<item id="1870" min="1" max="3" chance="68.0233" /> <!-- Coal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="8.4" />
+			<height normal="18" />
+		</collision>
 	</npc>
 	<npc id="24035" level="73" type="Monster" name="Daymen" element="FIRE">
 		<parameters>
@@ -1812,7 +1847,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5457.1" hpRegen="17" mp="2163.6" mpRegen="6" />
 			<attack physical="12043.83" magical="6168.28" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="744.071016" magical="408.35916" />
+			<defence physical="744.071016" magical="408.35916" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
@@ -1837,10 +1872,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="11" />
-			<height normal="27.8" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1868,6 +1899,10 @@
 				<item id="1870" min="1" max="3" chance="69.0461" /> <!-- Coal -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="27.8" />
+		</collision>
 	</npc>
 	<npc id="24036" level="74" type="Monster" name="Dolores" element="FIRE">
 		<parameters>
@@ -1880,7 +1915,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5553.16" hpRegen="17" mp="2212.5" mpRegen="6" />
 			<attack physical="12381.06" magical="6340.99" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="755.183688" magical="414.457992" />
+			<defence physical="755.183688" magical="414.457992" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="180" />
@@ -1905,10 +1940,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="13.2" />
-			<height normal="44.3" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -1934,6 +1965,10 @@
 				<item id="948" min="1" max="1" chance="0.5128" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13.2" />
+			<height normal="44.3" />
+		</collision>
 	</npc>
 	<npc id="24037" level="74" type="Monster" name="Maiden Doll" element="FIRE">
 		<parameters>
@@ -1946,7 +1981,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5553.16" hpRegen="17" mp="2212.5" mpRegen="6" />
 			<attack physical="12381.06" magical="6340.99" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="755.183688" magical="414.457992" />
+			<defence physical="755.183688" magical="414.457992" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="180" />
@@ -1971,10 +2006,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="17" />
-			<height normal="55" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2000,6 +2031,10 @@
 				<item id="948" min="1" max="1" chance="0.7145" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="55" />
+		</collision>
 	</npc>
 	<npc id="24038" level="75" type="Monster" name="Tor Scorpion" element="FIRE">
 		<parameters>
@@ -2012,7 +2047,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5646.96" hpRegen="17" mp="2261.7" mpRegen="6" />
 			<attack physical="12715.34" magical="6512.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="919.4291424" magical="504.5987448" />
+			<defence physical="919.4291424" magical="504.5987448" evasion="14" />
 			<speed>
 				<walk ground="37" />
 				<run ground="180" />
@@ -2037,10 +2072,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="22.4" />
-			<height normal="52.2" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2067,6 +2098,10 @@
 				<item id="4186" min="1" max="1" chance="0.1602" /> <!-- Recipe: Sword of Valhalla -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="22.4" />
+			<height normal="52.2" />
+		</collision>
 	</npc>
 	<npc id="24039" level="75" type="Monster" name="Pearl Horror" title="Cursed Soul" element="FIRE">
 		<parameters>
@@ -2079,7 +2114,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5646.96" hpRegen="17" mp="2261.7" mpRegen="6" />
 			<attack physical="12715.34" magical="6512.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="919.4291424" magical="504.5987448" />
+			<defence physical="919.4291424" magical="504.5987448" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="180" />
@@ -2104,10 +2139,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="20" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2127,6 +2158,10 @@
 				<item id="948" min="1" max="1" chance="1.9181" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="24040" level="75" type="Monster" name="Midnight Nightmare" title="Zaken's Minion" element="FIRE">
 		<parameters>
@@ -2139,7 +2174,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5646.96" hpRegen="17" mp="2261.7" mpRegen="6" />
 			<attack physical="12715.34" magical="6512.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="919.4291424" magical="504.5987448" />
+			<defence physical="919.4291424" magical="504.5987448" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -2165,10 +2200,6 @@
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 			<skill id="4085" level="1" /> <!-- Critical Damage -->
 		</skillList>
-		<collision>
-			<radius normal="23" />
-			<height normal="40" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2192,6 +2223,10 @@
 				<item id="729" min="1" max="1" chance="0.1211" /> <!-- Scroll: Enchant Weapon (A-grade) - Exchangeable -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="23" />
+			<height normal="40" />
+		</collision>
 	</npc>
 	<npc id="24041" level="71" type="Monster" name="Bloody Mourner">
 		<parameters>
@@ -2203,7 +2238,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3155.352" hpRegen="10.2" mp="2066.7" mpRegen="3.6" />
 			<attack physical="1136.352" magical="581.984" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="360.78" magical="198.006" />
+			<defence physical="360.78" magical="198.006" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="180" />
@@ -2243,7 +2278,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3155.352" hpRegen="10.2" mp="2066.7" mpRegen="3.6" />
 			<attack physical="1136.352" magical="581.984" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="360.78" magical="198.006" />
+			<defence physical="360.78" magical="198.006" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2279,7 +2314,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3155.352" hpRegen="10.2" mp="2066.7" mpRegen="3.6" />
 			<attack physical="1136.352" magical="581.984" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="360.78" magical="198.006" />
+			<defence physical="360.78" magical="198.006" evasion="14" />
 			<speed>
 				<walk ground="25.5" />
 				<run ground="180" />
@@ -2319,7 +2354,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3331.896" hpRegen="10.2" mp="2212.5" mpRegen="3.6" />
 			<attack physical="1238.104" magical="634.096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="377.59" magical="207.228" />
+			<defence physical="377.59" magical="207.228" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -2355,7 +2390,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3331.896" hpRegen="10.2" mp="2212.5" mpRegen="3.6" />
 			<attack physical="1238.104" magical="634.096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="377.59" magical="207.228" />
+			<defence physical="377.59" magical="207.228" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -2392,7 +2427,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="90" />
 				<run ground="180" />
@@ -2417,10 +2452,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="11" />
-			<height normal="20" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2449,6 +2480,10 @@
 				<item id="4974" min="1" max="1" chance="0.9451" /> <!-- Recipe: Black Ore Ring (70%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="20" />
+		</collision>
 	</npc>
 	<npc id="24047" level="71" type="Monster" name="Floating Eye Seer" title="Shadow Curse" element="FIRE">
 		<!-- Source: www.l2wiki.com -->
@@ -2457,7 +2492,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3155.352" hpRegen="10.2" mp="2066.7" mpRegen="3.6" />
 			<attack physical="1136.352" magical="581.984" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="360.78" magical="198.006" />
+			<defence physical="360.78" magical="198.006" evasion="14" />
 			<speed>
 				<walk ground="90" />
 				<run ground="180" />
@@ -2482,10 +2517,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="11" />
-			<height normal="20" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2515,6 +2546,10 @@
 				<item id="4971" min="1" max="1" chance="0.208" /> <!-- Recipe: Dark Elven Longbow (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="20" />
+		</collision>
 	</npc>
 	<npc id="24048" level="71" type="Monster" name="Immortal Spirit" element="FIRE">
 		<parameters>
@@ -2527,7 +2562,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3155.352" hpRegen="10.2" mp="2066.7" mpRegen="3.6" />
 			<attack physical="1136.352" magical="581.984" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="360.78" magical="198.006" />
+			<defence physical="360.78" magical="198.006" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
@@ -2552,10 +2587,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="7" />
-			<height normal="22" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2581,6 +2612,10 @@
 				<item id="4975" min="1" max="1" chance="1.4675" /> <!-- Recipe: Black Ore Necklace (70%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="7" />
+			<height normal="22" />
+		</collision>
 	</npc>
 	<npc id="24049" level="72" type="Monster" name="Immortal Spirit" title="Shadow Curse" element="FIRE">
 		<!-- Source: www.l2wiki.com -->
@@ -2589,7 +2624,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3215.384" hpRegen="10.2" mp="2115" mpRegen="3.6" />
 			<attack physical="1170.44" magical="599.448" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="366.43" magical="201.102" />
+			<defence physical="366.43" magical="201.102" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
@@ -2614,10 +2649,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="7" />
-			<height normal="22" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2641,6 +2672,10 @@
 				<item id="4984" min="1" max="1" chance="0.5265" /> <!-- Recipe: Blue Wolf Leather Armor (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="7" />
+			<height normal="22" />
+		</collision>
 	</npc>
 	<npc id="24050" level="71" type="Monster" name="Starving Spirit" element="FIRE">
 		<parameters>
@@ -2653,7 +2688,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3155.352" hpRegen="10.2" mp="2066.7" mpRegen="3.6" />
 			<attack physical="1136.352" magical="581.984" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="360.78" magical="198.006" />
+			<defence physical="360.78" magical="198.006" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="180" />
@@ -2678,10 +2713,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="11" />
-			<height normal="25.4" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2718,6 +2749,10 @@
 				<item id="4953" min="1" max="1" chance="0.8695" /> <!-- Recipe: Sealed Avadon Gloves (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="25.4" />
+		</collision>
 	</npc>
 	<npc id="24051" level="72" type="Monster" name="Starving Spirit" title="Shadow Curse" element="FIRE">
 		<race>UNDEAD</race>
@@ -2725,7 +2760,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3215.384" hpRegen="10.2" mp="2115" mpRegen="3.6" />
 			<attack physical="1170.44" magical="599.448" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="366.43" magical="201.102" />
+			<defence physical="366.43" magical="201.102" evasion="14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
@@ -2750,10 +2785,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="12" />
-			<height normal="26" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2780,6 +2811,10 @@
 				<item id="4982" min="1" max="1" chance="0.4623" /> <!-- Recipe: Blue Wolf Gaiters (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="26" />
+		</collision>
 	</npc>
 	<npc id="24052" level="72" type="Monster" name="Starving Soldier" element="FIRE">
 		<parameters>
@@ -2792,7 +2827,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3215.384" hpRegen="10.2" mp="2115" mpRegen="3.6" />
 			<attack physical="1170.44" magical="599.448" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="366.43" magical="201.102" />
+			<defence physical="366.43" magical="201.102" evasion="14" />
 			<speed>
 				<walk ground="61" />
 				<run ground="180" />
@@ -2817,10 +2852,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="9" />
-			<height normal="23.4" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2853,6 +2884,10 @@
 				<item id="4989" min="1" max="1" chance="0.6154" /> <!-- Recipe: Stockings of Doom (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9" />
+			<height normal="23.4" />
+		</collision>
 	</npc>
 	<npc id="24053" level="73" type="Monster" name="Starving Soldier" title="Shadow Curse" element="FIRE">
 		<race>UNDEAD</race>
@@ -2861,7 +2896,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3274.264" hpRegen="10.2" mp="2163.6" mpRegen="3.6" />
 			<attack physical="1204.384" magical="616.832" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="372.04" magical="204.18" />
+			<defence physical="372.04" magical="204.18" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
@@ -2886,10 +2921,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="16" />
-			<height normal="28.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2916,6 +2947,10 @@
 				<item id="4988" min="1" max="1" chance="0.6163" /> <!-- Recipe: Blue Wolf Stockings (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="16" />
+			<height normal="28.5" />
+		</collision>
 	</npc>
 	<npc id="24054" level="73" type="Monster" name="Starving Warrior" element="FIRE">
 		<parameters>
@@ -2928,7 +2963,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3274.264" hpRegen="10.2" mp="2163.6" mpRegen="3.6" />
 			<attack physical="1204.384" magical="616.832" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="372.04" magical="204.18" />
+			<defence physical="372.04" magical="204.18" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
@@ -2953,10 +2988,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="15" />
-			<height normal="30" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -2987,6 +3018,10 @@
 				<item id="4966" min="1" max="1" chance="0.0536" /> <!-- Recipe: Keshanberk (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="30" />
+		</collision>
 	</npc>
 	<npc id="24055" level="74" type="Monster" name="Starving Warrior" title="Shadow Curse" element="FIRE">
 		<!-- Source: www.l2wiki.com -->
@@ -2995,7 +3030,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3331.896" hpRegen="10.2" mp="2212.5" mpRegen="3.6" />
 			<attack physical="1238.104" magical="634.096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="377.59" magical="207.228" />
+			<defence physical="377.59" magical="207.228" evasion="14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
@@ -3020,10 +3055,6 @@
 			<skill id="50010" level="2" /> <!-- Greater Hold Resistance -->
 			<skill id="50011" level="2" /> <!-- Greater Paralysis Resistance -->
 		</skillList>
-		<collision>
-			<radius normal="12" />
-			<height normal="28.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3050,6 +3081,10 @@
 				<item id="4962" min="1" max="1" chance="0.8004" /> <!-- Recipe: Sealed Zubei's Helmet (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="28.5" />
+		</collision>
 	</npc>
 	<npc id="24056" level="70" type="Monster" name="Luxurious Small Jar">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -3058,7 +3093,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3095,7 +3130,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -3132,7 +3167,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3169,7 +3204,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3206,7 +3241,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3243,7 +3278,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -3280,7 +3315,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="180" />
@@ -3317,7 +3352,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="180" />
@@ -3354,7 +3389,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3391,7 +3426,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="1" />
 				<run ground="180" />
@@ -3428,7 +3463,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="180" />
@@ -3465,7 +3500,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="180" />
@@ -3502,7 +3537,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3539,7 +3574,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="1" />
 				<run ground="180" />
@@ -3576,7 +3611,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3613,7 +3648,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3650,7 +3685,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3687,7 +3722,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3724,7 +3759,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -3761,7 +3796,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="1" />
 				<run ground="180" />
@@ -3798,7 +3833,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="1" />
 				<run ground="180" />
@@ -3835,7 +3870,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="1" />
 				<run ground="180" />
@@ -3872,7 +3907,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -3909,7 +3944,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -3946,7 +3981,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -3983,7 +4018,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -4020,7 +4055,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -4057,7 +4092,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -4094,7 +4129,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3094.264" hpRegen="9" mp="2018.7" mpRegen="3.24" />
 			<attack physical="1102.184" magical="564.488" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.1" magical="194.886" />
+			<defence physical="355.1" magical="194.886" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4131,7 +4166,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5358.98" hpRegen="17" mp="2115" mpRegen="6" />
 			<attack physical="11704.4" magical="5994.44" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="732.862728" magical="402.207858" />
+			<defence physical="732.862728" magical="402.207858" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="180" />
@@ -4169,7 +4204,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5358.98" hpRegen="17" mp="2115" mpRegen="6" />
 			<attack physical="11704.4" magical="5994.44" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="732.862728" magical="402.207858" />
+			<defence physical="732.862728" magical="402.207858" evasion="14" />
 			<speed>
 				<walk ground="22" />
 				<run ground="180" />

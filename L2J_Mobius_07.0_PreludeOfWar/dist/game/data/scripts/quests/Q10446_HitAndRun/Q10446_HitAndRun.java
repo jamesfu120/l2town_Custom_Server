@@ -47,8 +47,8 @@ public class Q10446_HitAndRun extends Quest
 	private static final int NARVA_ORC_PREFECT = 23322;
 	
 	// Item
-	private static final int SUPERIOR_GIANTS_CODEX = 30297;
-	private static final int ELMORE_RARE_BOX = 48940;
+	private static final int ETERNAL_ENHANCEMENT_STONE = 35569;
+	private static final int ELMORE_SUPPORT_BOX = 37020;
 	
 	// Misc
 	private static final int MIN_LEVEL = 99;
@@ -84,6 +84,11 @@ public class Q10446_HitAndRun extends Quest
 			}
 			case "33840-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -91,8 +96,8 @@ public class Q10446_HitAndRun extends Quest
 			{
 				if (qs.isCond(2))
 				{
-					giveItems(player, SUPERIOR_GIANTS_CODEX, 1);
-					giveItems(player, ELMORE_RARE_BOX, 1);
+					giveItems(player, ETERNAL_ENHANCEMENT_STONE, 1);
+					giveItems(player, ELMORE_SUPPORT_BOX, 1);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}

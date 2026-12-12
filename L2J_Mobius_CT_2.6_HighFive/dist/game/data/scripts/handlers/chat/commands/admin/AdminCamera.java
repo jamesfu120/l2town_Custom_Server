@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Camera commands.
+ * Handles administrative commands related to the game camera.<br>
+ * This class allows admins to manipulate camera perspectives and positions.
  * @author Zoey76
  */
 public class AdminCamera implements IAdminCommandHandler
@@ -35,6 +36,13 @@ public class AdminCamera implements IAdminCommandHandler
 		"admin_cam3"
 	};
 	
+	/**
+	 * Processes admin camera commands for a specific player.<br>
+	 * This method validates the target and executes the corresponding camera effect.
+	 * @param command The full command string entered by the user.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was executed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -86,6 +94,11 @@ public class AdminCamera implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin camera commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet confirms the result of a VIP attendance check.<br>
+ * It is sent to the client to notify them whether they have successfully met the requirements.
  * @author Mobius
  */
 public class ExConfirmVipAttendanceCheck extends ServerPacket
@@ -33,6 +35,13 @@ public class ExConfirmVipAttendanceCheck extends ServerPacket
 	boolean _available;
 	int _index;
 	
+	/**
+	 * This constructor initializes the {@code ExConfirmVipAttendanceCheck} packet.<br>
+	 * It sets whether a VIP attendance reward is available.<br>
+	 * It also sets the specific index of the reward.
+	 * @param rewardAvailable The boolean value indicating if the reward can be claimed.
+	 * @param rewardIndex The integer index identifying the specific reward.
+	 */
 	public ExConfirmVipAttendanceCheck(boolean rewardAvailable, int rewardIndex)
 	{
 		_available = rewardAvailable;

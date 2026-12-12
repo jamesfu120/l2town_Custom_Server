@@ -710,7 +710,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>50</amount>
+				<amount>5</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalDamage">
@@ -1241,7 +1241,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">20</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -1254,10 +1254,10 @@
 					<value level="10">25</value>
 					<value level="11">25</value>
 					<value level="12">25</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">20</value>
 					<value level="3">20</value>
@@ -1270,7 +1270,7 @@
 					<value level="10">25</value>
 					<value level="11">25</value>
 					<value level="12">25</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="MagicMpCost">
 				<amount>
@@ -2943,7 +2943,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>50</amount>
+				<amount>5</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">

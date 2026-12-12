@@ -42,11 +42,21 @@
 		<!-- Recovers HP by 2%. -->
 		<icon>icon.skill1401</icon>
 		<operateType>A1</operateType>
+		<targetType>TARGET</targetType>
+		<affectObject>FRIEND</affectObject>
+		<affectScope>SINGLE</affectScope>
 		<castRange>400</castRange>
 		<effectPoint>403</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic>
+		<magicLevel>99</magicLevel>
 		<reuseDelay>2000</reuseDelay>
+		<effects>
+			<effect name="HealPercent">
+				<power>2</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="23605" toLevel="1" name="Katura's Blood Seal">
 		<!-- Engages the target in 1:1 combat. Ignores all standard attacks, skills, and debuffs, except those of the opponent. -->
@@ -133,7 +143,8 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>48</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 	</skill>
 	<skill id="23614" toLevel="1" name="Timber Burst">
 		<!-- Lights the target and nearby enemies on fire for continuous HP damage for 10sec. -->
@@ -162,7 +173,8 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>9</mpConsume>
+		<mpConsume>7</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 	</skill>
 	<skill id="23617" toLevel="1" name="Frost Burst">
 		<!-- Frozen solid for 7sec., rendering all action impossible. -->
@@ -187,7 +199,8 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 	</skill>
 	<skill id="23620" toLevel="1" name="Soul Burn">
 		<!-- An explosion inflicts Mana Burn on multiple targets. -->
@@ -195,7 +208,8 @@
 		<operateType>A1</operateType>
 		<effectPoint>100</effectPoint>
 		<isMagic>1</isMagic>
-		<mpConsume>77</mpConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 	</skill>
 	<skill id="23621" toLevel="1" name="Ready Burst">
 		<icon>icon.skill1401</icon>
@@ -494,7 +508,8 @@
 		<hitTime>2500</hitTime>
 		<isMagic>1</isMagic>
 		<magicLevel>1</magicLevel>
-		<mpConsume>22</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
@@ -594,7 +609,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>11</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
@@ -621,7 +637,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>18</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>250000</reuseDelay>
 		<effects>
@@ -1632,7 +1649,8 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>6000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>39</mpConsume>
+		<mpConsume>31</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
 	<skill id="23693" toLevel="1" name="Meteor Crash">

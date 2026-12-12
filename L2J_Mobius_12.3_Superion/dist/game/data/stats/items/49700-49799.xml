@@ -11,6 +11,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_questitem" val="false" />
 		<set name="is_depositable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49798" name="Cheer Pompoms" additionalName="Event" type="Weapon">
 		<!-- A fan's memento. Can be used for cheering for your favorite athletes. Enables the Inspiring Crackers skills. -->

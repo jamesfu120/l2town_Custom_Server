@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the calculation for a weapon's magical attack multiplier.<br>
+ * It applies a percentage-based bonus to the {@code Stat} of magical attack.<br>
+ * It extends {@code AbstractStatPercentEffect} to manage these modifications.
  * @author Mobius
  */
 public class WeaponBonusMagicalAttackMultiplier extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new instance of {@code WeaponBonusMagicalAttackMultiplier}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public WeaponBonusMagicalAttackMultiplier(StatSet params)
 	{
 		super(params, Stat.WEAPON_BONUS_MAGIC_ATTACK_MULTIPIER);

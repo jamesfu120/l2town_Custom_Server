@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Defines the AI behavior and logic for the {@code AteliaRefinery} area.<br>
+ * This class handles specific script interactions within this location.
  * @author NviX
  */
 public class AteliaRefinery extends Script
@@ -71,6 +73,11 @@ public class AteliaRefinery extends Script
 		24160 // Atelia Popobena
 	};
 	
+	/**
+	 * Private constructor for the {@code AteliaRefinery} class.<br>
+	 * This constructor initializes the script by registering required IDs.<br>
+	 * It sets up talk and kill events for specific NPCs and mobs.
+	 */
 	private AteliaRefinery()
 	{
 		addTalkId(ATELIA_REFINERY_TELEPORT_DEVICE);
@@ -78,6 +85,14 @@ public class AteliaRefinery extends Script
 		addKillId(MOBS);
 	}
 	
+	/**
+	 * Handles specific events for the refinery area.<br>
+	 * It teleports the {@code Player} to different locations based on the provided event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code null} value as no HTML text is returned.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -125,6 +140,13 @@ public class AteliaRefinery extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for rewards or spawns based on the kill event.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -143,6 +165,13 @@ public class AteliaRefinery extends Script
 		}
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It returns the filename of the specific NPC's dialogue script.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -170,6 +199,11 @@ public class AteliaRefinery extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code AteliaRefinery} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AteliaRefinery();

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeSkillInfo;
 
 /**
+ * This packet is sent by the client to activate a specific pledge skill.<br>
+ * It allows the player to trigger an {@code ExPledgeSkillInfo} action.
  * @author Mobius
  */
 public class RequestExPledgeSkillActivate extends ClientPacket

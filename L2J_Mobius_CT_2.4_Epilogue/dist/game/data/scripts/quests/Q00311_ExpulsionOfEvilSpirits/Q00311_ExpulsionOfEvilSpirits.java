@@ -1,25 +1,28 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00311_ExpulsionOfEvilSpirits;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
@@ -39,7 +42,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Expulsion of Evil Spirits (311)
- * @author Zoey76
+ * @author Zoey76, Mobius
  */
 public class Q00311_ExpulsionOfEvilSpirits extends Quest
 {
@@ -77,7 +80,7 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 	private static final int MIN_LEVEL = 80;
 	private static final int SOUL_CORE_COUNT = 10;
 	private static final int RAGNA_ORCS_KILLS_COUNT = 100;
-	private static final int RAGNA_ORCS_AMULET_COUNT = 10;
+	private static final int DEBUFF_SKILL_ID = 6148;
 	protected static final ZoneType ALTARZONE = ZoneManager.getInstance().getZoneById(20201);
 	protected static Npc _altar;
 	private static Npc _varangka;
@@ -95,28 +98,98 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 		addEnterZoneId(ALTARZONE.getId());
 		addAttackId(ALTAR);
 		
-		try
-		{
-			respawnTime = GlobalVariablesManager.getInstance().getLong("VarangkaRespawn", 0);
-		}
-		catch (Exception e)
-		{
-			
-		}
-		
+		respawnTime = GlobalVariablesManager.getInstance().getLong("VarangkaRespawn", 0);
 		GlobalVariablesManager.getInstance().set("VarangkaRespawn", respawnTime);
 		if ((respawnTime == 0) || ((respawnTime - System.currentTimeMillis()) < 0))
 		{
-			startQuestTimer("altarSpawn", 5000, null, null);
+			startScriptTimer("altarSpawn", 5000);
 		}
 		else
 		{
-			startQuestTimer("altarSpawn", respawnTime - System.currentTimeMillis(), null, null);
+			startScriptTimer("altarSpawn", respawnTime - System.currentTimeMillis());
 		}
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "cheiren_q0311_03.htm":
+			case "cheiren_q0311_04.htm":
+			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				if (event.equals("cheiren_q0311_04.htm"))
+				{
+					qs.startQuest();
+				}
+				
+				htmltext = event;
+				break;
+			}
+			case "cheiren_q0311_15.html":
+			{
+				if (qs.isCond(1))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "cheiren_q0311_11.html":
+			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
+				if (getQuestItemsCount(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT) >= SOUL_CORE_COUNT)
+				{
+					takeItems(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT, SOUL_CORE_COUNT);
+					giveItems(player, PROTECTION_SOULS_PENDANT, 1);
+					htmltext = event;
+				}
+				else
+				{
+					htmltext = "cheiren_q0311_12.html";
+				}
+				break;
+			}
+			case "cheiren_q0311_13.html":
+			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
+				// Retail only lets the mission go once nothing is left to trade in.
+				if (hasAtLeastOneQuestItem(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT, RAGNA_ORCS_AMULET))
+				{
+					htmltext = "cheiren_q0311_14.html";
+					break;
+				}
+				
+				qs.exitQuest(true, true);
+				htmltext = event;
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("altarSpawn"))
 		{
@@ -127,11 +200,9 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 				GlobalVariablesManager.getInstance().set("VarangkaRespawn", 0);
 				if (LocationUtil.checkIfInRange(1200, npc, player, true))
 				{
-					ThreadPool.schedule(new zoneCheck(player), 1000);
+					startScriptTimer("ZONE_CHECK", 1000, player);
 				}
 			}
-			
-			return null;
 		}
 		else if (event.equalsIgnoreCase("minion1") && checkIfSpawned(VARANGKA))
 		{
@@ -144,8 +215,6 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 				_varangkaMinion1.asAttackable().addDamageHate(targetPlayer, 1, 99999);
 				_varangkaMinion1.getAI().setIntentionAttack(targetPlayer);
 			}
-			
-			return null;
 		}
 		else if (event.equalsIgnoreCase("minion2"))
 		{
@@ -158,134 +227,22 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 				_varangkaMinion2.asAttackable().addDamageHate(targetPlayer, 1, 99999);
 				_varangkaMinion2.getAI().setIntentionAttack(targetPlayer);
 			}
-			
-			return null;
 		}
-		
-		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
+		else if (event.equalsIgnoreCase("ZONE_CHECK"))
 		{
-			return null;
-		}
-		
-		String htmltext = null;
-		if (player.getLevel() < MIN_LEVEL)
-		{
-			return null;
-		}
-		
-		switch (event)
-		{
-			case "32655-03.htm":
-			case "32655-15.html":
+			if ((_altar == null) || !ALTARZONE.isCharacterInZone(player))
 			{
-				htmltext = event;
-				break;
-			}
-			case "32655-04.htm":
-			{
-				qs.startQuest();
-				htmltext = event;
-				break;
-			}
-			case "32655-11.html":
-			{
-				if (getQuestItemsCount(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT) >= SOUL_CORE_COUNT)
-				{
-					takeItems(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT, SOUL_CORE_COUNT);
-					giveItems(player, PROTECTION_SOULS_PENDANT, 1);
-					htmltext = event;
-				}
-				else
-				{
-					htmltext = "32655-12.html";
-				}
-				break;
-			}
-			case "32655-13.html":
-			{
-				if (!hasQuestItems(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT) && (getQuestItemsCount(player, RAGNA_ORCS_AMULET) >= RAGNA_ORCS_AMULET_COUNT))
-				{
-					qs.exitQuest(true, true);
-					htmltext = event;
-				}
-				else
-				{
-					htmltext = "32655-14.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 2, npc);
-		if (qs != null)
-		{
-			final Player member = qs.getPlayer();
-			if (npc.getId() == VARANGKA)
-			{
-				if (!qs.isCond(1))
-				{
-					return;
-				}
-				
-				_altar.doDie(killer);
-				_altar = null;
-				_varangka = null;
-				if (checkIfSpawned(VARANGKA + 1))
-				{
-					_varangkaMinion1.doDie(killer);
-				}
-				
-				if (checkIfSpawned(VARANGKA + 2))
-				{
-					_varangkaMinion2.doDie(killer);
-				}
-				
-				cancelQuestTimers("minion1");
-				cancelQuestTimers("minion2");
-				_varangkaMinion1 = null;
-				_varangkaMinion2 = null;
-				final long respawn = Rnd.get(14400000, 28800000);
-				GlobalVariablesManager.getInstance().set("VarangkaRespawn", System.currentTimeMillis() + respawn);
-				startQuestTimer("altarSpawn", respawn, null, null);
-				takeItems(member, PROTECTION_SOULS_PENDANT, 1);
-				return;
-			}
-			else if (npc.getId() == (VARANGKA + 1))
-			{
-				_varangkaMinion1 = null;
-				startQuestTimer("minion1", Rnd.get(60000, 120000), npc, killer);
-				return;
-			}
-			else if (npc.getId() == (VARANGKA + 2))
-			{
-				_varangkaMinion2 = null;
-				startQuestTimer("minion2", Rnd.get(60000, 120000), npc, killer);
 				return;
 			}
 			
-			final int count = qs.getMemoStateEx(1) + 1;
-			if ((count >= RAGNA_ORCS_KILLS_COUNT) && (getRandom(20) < ((count % 100) + 1)))
+			final QuestState qs = player.getQuestState(Q00311_ExpulsionOfEvilSpirits.class.getSimpleName());
+			if ((qs != null) && hasQuestItems(player, PROTECTION_SOULS_PENDANT))
 			{
-				qs.setMemoStateEx(1, 0);
-				giveItems(member, SOUL_CORE_CONTAINING_EVIL_SPIRIT, 1);
-				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-			else
-			{
-				qs.setMemoStateEx(1, count);
+				return;
 			}
 			
-			if (MONSTERS.get(npc.getId()) < Rnd.get(1d))
-			{
-				giveItems(member, RAGNA_ORCS_AMULET, 1);
-			}
+			castDebuff(player);
+			startScriptTimer("ZONE_CHECK", 3000, player);
 		}
 	}
 	
@@ -296,21 +253,30 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 		String htmltext = getNoQuestMsg(player);
 		if (qs.isCreated())
 		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "32655-01.htm" : "32655-02.htm";
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "cheiren_q0311_01.htm" : "cheiren_q0311_02.htm";
 		}
 		else if (qs.isStarted())
 		{
-			htmltext = hasAtLeastOneQuestItem(player, RAGNA_ORCS_AMULET, SOUL_CORE_CONTAINING_EVIL_SPIRIT) ? "32655-06.html" : "32655-05.html";
+			htmltext = hasAtLeastOneQuestItem(player, RAGNA_ORCS_AMULET, SOUL_CORE_CONTAINING_EVIL_SPIRIT) ? "cheiren_q0311_06.html" : "cheiren_q0311_05.html";
 		}
 		
 		return htmltext;
 	}
 	
 	@Override
+	public void onEnterZone(Creature creature, ZoneType zone)
+	{
+		if (creature.isPlayer())
+		{
+			final Player player = creature.asPlayer();
+			startScriptTimer("ZONE_CHECK", 1000, player);
+		}
+	}
+	
+	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isPet)
 	{
-		QuestState qs = player.getQuestState(Q00311_ExpulsionOfEvilSpirits.class.getSimpleName());
-		if (qs == null)
+		if (player.getQuestState(Q00311_ExpulsionOfEvilSpirits.class.getSimpleName()) == null)
 		{
 			return;
 		}
@@ -332,7 +298,8 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 				
 				for (Creature creature : ALTARZONE.getCharactersInside())
 				{
-					if ((creature instanceof Attackable) && (creature.getId() >= VARANGKA) && (creature.getId() <= (VARANGKA + 2)))
+					final int creatureId = creature.getId();
+					if ((creature instanceof Attackable) && (creatureId >= VARANGKA) && (creatureId <= (VARANGKA + 2)))
 					{
 						creature.setRunning();
 						creature.asAttackable().addDamageHate(player, 1, 99999);
@@ -343,62 +310,82 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 		}
 		else if (!hasQuestItems(player, PROTECTION_SOULS_PENDANT))
 		{
-			ThreadPool.schedule(new zoneCheck(player), 1000);
+			startScriptTimer("ZONE_CHECK", 1000, player);
 		}
 	}
 	
 	@Override
-	public void onEnterZone(Creature creature, ZoneType zone)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (creature.isPlayer())
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
+		if (qs == null)
 		{
-			ThreadPool.schedule(new zoneCheck(creature.asPlayer()), 1000);
-		}
-	}
-	
-	private class zoneCheck implements Runnable
-	{
-		private static final int DEBUFF_SKILL_ID = 6148;
-		private static final int DEBUFF_SKILL_LEVEL = 1;
-		
-		private final Player _player;
-		
-		protected zoneCheck(Player player)
-		{
-			_player = player;
+			return;
 		}
 		
-		@Override
-		public void run()
+		final int npcId = npc.getId();
+		if (npcId == (VARANGKA + 1))
 		{
-			if ((_altar != null) && ALTARZONE.isCharacterInZone(_player))
+			_varangkaMinion1 = null;
+			startScriptTimer("minion1", Rnd.get(60000, 120000), npc, killer);
+			return;
+		}
+		
+		if (npcId == (VARANGKA + 2))
+		{
+			_varangkaMinion2 = null;
+			startScriptTimer("minion2", Rnd.get(60000, 120000), npc, killer);
+			return;
+		}
+		
+		if (npcId == VARANGKA)
+		{
+			if (!qs.isCond(1))
 			{
-				final QuestState qs = _player.getQuestState(Q00311_ExpulsionOfEvilSpirits.class.getSimpleName());
-				if (qs == null)
-				{
-					castDebuff(_player);
-					ThreadPool.schedule(new zoneCheck(_player), 3000);
-				}
-				else if (!hasQuestItems(_player, PROTECTION_SOULS_PENDANT))
-				{
-					castDebuff(_player);
-					ThreadPool.schedule(new zoneCheck(_player), 3000);
-				}
-			}
-		}
-		
-		private void castDebuff(Player player)
-		{
-			for (BuffInfo info : player.getEffectList().getDebuffs())
-			{
-				if (info.getSkill().getId() == DEBUFF_SKILL_ID)
-				{
-					info.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DEBUFF_SKILL_ID);
-				}
+				return;
 			}
 			
-			_altar.broadcastPacket(new MagicSkillUse(_altar, player, DEBUFF_SKILL_ID, DEBUFF_SKILL_LEVEL, 1000, 0));
-			SkillData.getInstance().getSkill(DEBUFF_SKILL_ID, 1).applyEffects(_altar, player);
+			_altar.doDie(killer);
+			_altar = null;
+			_varangka = null;
+			if (checkIfSpawned(VARANGKA + 1))
+			{
+				_varangkaMinion1.doDie(killer);
+			}
+			
+			if (checkIfSpawned(VARANGKA + 2))
+			{
+				_varangkaMinion2.doDie(killer);
+			}
+			
+			cancelScriptTimers("minion1");
+			cancelScriptTimers("minion2");
+			_varangkaMinion1 = null;
+			_varangkaMinion2 = null;
+			final long respawn = Rnd.get(14400000, 28800000);
+			GlobalVariablesManager.getInstance().set("VarangkaRespawn", System.currentTimeMillis() + respawn);
+			startScriptTimer("altarSpawn", respawn);
+			takeItems(qs.getPlayer(), PROTECTION_SOULS_PENDANT, 1);
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		final int count = qs.getMemoStateEx(1) + 1;
+		if ((count >= RAGNA_ORCS_KILLS_COUNT) && (getRandom(20) < ((count % 100) + 1)))
+		{
+			qs.setMemoStateEx(1, 0);
+			giveItems(member, SOUL_CORE_CONTAINING_EVIL_SPIRIT, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+		else
+		{
+			qs.setMemoStateEx(1, count);
+		}
+		
+		if (Rnd.get(1d) < MONSTERS.get(npcId))
+		{
+			giveItems(member, RAGNA_ORCS_AMULET, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 	
@@ -413,5 +400,19 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 		}
 		
 		return false;
+	}
+	
+	private void castDebuff(Player player)
+	{
+		for (BuffInfo info : player.getEffectList().getDebuffs())
+		{
+			if (info.getSkill().getId() == DEBUFF_SKILL_ID)
+			{
+				info.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DEBUFF_SKILL_ID);
+			}
+		}
+		
+		_altar.broadcastPacket(new MagicSkillUse(_altar, player, DEBUFF_SKILL_ID, 1, 1000, 0));
+		SkillData.getInstance().getSkill(DEBUFF_SKILL_ID, 1).applyEffects(_altar, player);
 	}
 }

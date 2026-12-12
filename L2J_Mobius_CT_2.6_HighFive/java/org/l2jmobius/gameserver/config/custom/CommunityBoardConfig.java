@@ -21,15 +21,14 @@
 package org.l2jmobius.gameserver.config.custom;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * This class loads all the custom community board related configurations.
+ * This class loads all the custom community board related configurations.<br>
+ * It provides access to settings defined in the configuration files for community boards.
  * @author Mobius
  */
 public class CommunityBoardConfig
@@ -45,6 +44,8 @@ public class CommunityBoardConfig
 	public static boolean COMMUNITYBOARD_ENABLE_BUFFS;
 	public static boolean COMMUNITYBOARD_ENABLE_HEAL;
 	public static boolean COMMUNITYBOARD_ENABLE_DELEVEL;
+	public static boolean COMMUNITYBOARD_ENABLE_AUCTION;
+	public static double COMMUNITYBOARD_AUCTION_HOUSE_SALE_FEE;
 	public static int COMMUNITYBOARD_TELEPORT_PRICE;
 	public static int COMMUNITYBOARD_BUFF_PRICE;
 	public static int COMMUNITYBOARD_HEAL_PRICE;
@@ -56,9 +57,14 @@ public class CommunityBoardConfig
 	public static boolean COMMUNITY_PREMIUM_SYSTEM_ENABLED;
 	public static int COMMUNITY_PREMIUM_COIN_ID;
 	public static int COMMUNITY_PREMIUM_PRICE_PER_DAY;
-	public static Set<Integer> COMMUNITY_AVAILABLE_BUFFS;
+	public static Map<Integer, Integer> COMMUNITY_AVAILABLE_BUFFS;
 	public static Map<String, Location> COMMUNITY_AVAILABLE_TELEPORTS;
 	
+	/**
+	 * Loads the community board configuration from the settings file.<br>
+	 * This method populates all static fields in {@code CommunityBoardConfig}.<br>
+	 * It reads values for prices, enabled features, and available buffs.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(COMMUNITY_BOARD_CONFIG_FILE);
@@ -69,6 +75,8 @@ public class CommunityBoardConfig
 		COMMUNITYBOARD_ENABLE_BUFFS = config.getBoolean("CommunityEnableBuffs", true);
 		COMMUNITYBOARD_ENABLE_HEAL = config.getBoolean("CommunityEnableHeal", true);
 		COMMUNITYBOARD_ENABLE_DELEVEL = config.getBoolean("CommunityEnableDelevel", false);
+		COMMUNITYBOARD_ENABLE_AUCTION = config.getBoolean("CommunityEnableAuction", false);
+		COMMUNITYBOARD_AUCTION_HOUSE_SALE_FEE = config.getDouble("CommunityAuctionHouseSaleFee", 0.5) / 100;
 		COMMUNITYBOARD_TELEPORT_PRICE = config.getInt("CommunityTeleportPrice", 0);
 		COMMUNITYBOARD_BUFF_PRICE = config.getInt("CommunityBuffPrice", 0);
 		COMMUNITYBOARD_HEAL_PRICE = config.getInt("CommunityHealPrice", 0);
@@ -81,10 +89,17 @@ public class CommunityBoardConfig
 		COMMUNITY_PREMIUM_COIN_ID = config.getInt("CommunityPremiumBuyCoinId", 57);
 		COMMUNITY_PREMIUM_PRICE_PER_DAY = config.getInt("CommunityPremiumPricePerDay", 1000000);
 		final String[] allowedBuffs = config.getString("CommunityAvailableBuffs", "").split(",");
-		COMMUNITY_AVAILABLE_BUFFS = new HashSet<>(allowedBuffs.length);
+		COMMUNITY_AVAILABLE_BUFFS = new HashMap<>(allowedBuffs.length);
 		for (String s : allowedBuffs)
 		{
-			COMMUNITY_AVAILABLE_BUFFS.add(Integer.parseInt(s));
+			if (s.isEmpty())
+			{
+				continue;
+			}
+			
+			// Each entry is a skill id, optionally "id-level" to restrict to a specific level. Level -1 means any level is allowed.
+			final String[] skillSplit = s.split("-");
+			COMMUNITY_AVAILABLE_BUFFS.put(Integer.parseInt(skillSplit[0]), skillSplit.length > 1 ? Integer.parseInt(skillSplit[1]) : -1);
 		}
 		final String[] availableTeleports = config.getString("CommunityTeleportList", "").split(";");
 		COMMUNITY_AVAILABLE_TELEPORTS = new HashMap<>(availableTeleports.length);

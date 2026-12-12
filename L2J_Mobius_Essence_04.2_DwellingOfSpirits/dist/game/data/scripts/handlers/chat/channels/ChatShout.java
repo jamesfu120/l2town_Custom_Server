@@ -33,7 +33,9 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Shout chat handler.
+ * Handles the logic for shout chat messages.<br>
+ * This class processes broadcast messages sent by players to all other users.<br>
+ * It ensures that {@code ChatShout} messages are distributed correctly across the game world.
  * @author durgus
  */
 public class ChatShout implements IChatHandler
@@ -43,6 +45,16 @@ public class ChatShout implements IChatHandler
 		ChatType.SHOUT,
 	};
 	
+	/**
+	 * Processes a chat message sent by a player.<br>
+	 * This method checks for permissions, level requirements, and costs before broadcasting the text.<br>
+	 * It handles different broadcast types based on server configuration.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The destination for the chat message.
+	 * @param text The content of the message to be displayed.
+	 * @param shareLocation Whether the player wants to share their location, which may cost {@code L2Coins}.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
@@ -72,7 +84,7 @@ public class ChatShout implements IChatHandler
 				return;
 			}
 			
-			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.inObserverMode() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
+			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.getObserverMode().isActive() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
 			{
 				activeChar.sendPacket(SystemMessageId.LOCATION_CANNOT_BE_SHARED_SINCE_THE_CONDITIONS_ARE_NOT_MET);
 				return;
@@ -145,6 +157,11 @@ public class ChatShout implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of chat types handled by this class.<br>
+	 * This method returns all valid {@code ChatType} values for shout messages.
+	 * @return An array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

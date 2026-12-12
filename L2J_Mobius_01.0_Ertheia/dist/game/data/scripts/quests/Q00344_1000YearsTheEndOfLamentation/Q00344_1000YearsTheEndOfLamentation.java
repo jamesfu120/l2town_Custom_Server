@@ -23,11 +23,13 @@ package quests.Q00344_1000YearsTheEndOfLamentation;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * 1000 years, the End of Lamentation (344)
@@ -78,10 +80,12 @@ public class Q00344_1000YearsTheEndOfLamentation extends Quest
 	private static final ItemHolder STONE_OF_PURITY = new ItemHolder(1875, 19);
 	private static final ItemHolder SCROLL_EAC = new ItemHolder(952, 5);
 	private static final ItemHolder DRAKE_LEATHER_BOOTS = new ItemHolder(2437, 1);
+	private static final ItemHolder ENRIA = new ItemHolder(4042, 1);
+	private static final ItemHolder ASOFE = new ItemHolder(4043, 1);
+	private static final ItemHolder THONS = new ItemHolder(4044, 1);
 	
 	// Misc
 	private static final int MIN_LEVEL = 48;
-	private static final int MAX_LEVEL = 55;
 	
 	public Q00344_1000YearsTheEndOfLamentation()
 	{
@@ -139,6 +143,9 @@ public class Q00344_1000YearsTheEndOfLamentation extends Quest
 						else
 						{
 							qs.setCond(2, true);
+							
+							// The relics handed in for this errand set the adena Gilmore pays on the delivery.
+							qs.setMemoStateEx(1, (int) count);
 							switch (getRandom(4))
 							{
 								case 0:
@@ -225,7 +232,7 @@ public class Q00344_1000YearsTheEndOfLamentation extends Quest
 			{
 				if (qs.isCreated())
 				{
-					htmltext = ((talker.getLevel() >= MIN_LEVEL) && (talker.getLevel() <= MAX_LEVEL)) ? "30754-02.htm" : "30754-01.htm";
+					htmltext = (talker.getLevel() >= MIN_LEVEL) ? "30754-02.htm" : "30754-01.htm";
 				}
 				else if (qs.isStarted())
 				{
@@ -239,6 +246,37 @@ public class Q00344_1000YearsTheEndOfLamentation extends Quest
 					}
 					else
 					{
+						// Gilmore pays for the delivery on the return talk, scaled by the relics that bought the errand.
+						final int articles = qs.getMemoStateEx(1);
+						switch (qs.getMemoState())
+						{
+							case 5:
+							{
+								giveAdena(talker, (articles * 50) + 1500, true);
+								break;
+							}
+							case 6:
+							{
+								giveAdena(talker, articles * 50, true);
+								rewardItems(talker, THONS);
+								break;
+							}
+							case 7:
+							{
+								giveAdena(talker, articles * 50, true);
+								rewardItems(talker, ASOFE);
+								break;
+							}
+							case 8:
+							{
+								giveAdena(talker, articles * 50, true);
+								rewardItems(talker, ENRIA);
+								break;
+							}
+						}
+						
+						qs.setMemoStateEx(1, 0);
+						qs.setMemoState(0);
 						qs.setCond(1);
 						htmltext = "30754-15.html";
 					}
@@ -251,129 +289,125 @@ public class Q00344_1000YearsTheEndOfLamentation extends Quest
 			}
 			case KAIEN:
 			{
-				if (qs.getMemoState() == 1)
+				final int memoState = qs.getMemoState();
+				
+				if ((memoState == 1) && hasItem(talker, OLD_HILT))
 				{
-					if (hasItem(talker, OLD_HILT))
+					takeItems(talker, OLD_HILT.getId(), -1);
+					final int rand = getRandom(100);
+					if (rand <= 52)
 					{
-						takeItems(talker, OLD_HILT.getId(), -1);
-						final int rand = getRandom(100);
-						if (rand <= 52)
-						{
-							rewardItems(talker, ORIHARUKON_ORE);
-						}
-						else if (rand <= 76)
-						{
-							rewardItems(talker, VARNISH_OF_PURITY);
-						}
-						else if (rand <= 98)
-						{
-							rewardItems(talker, SCROLL_EWC);
-						}
-						else
-						{
-							rewardItems(talker, RAID_SWORD);
-						}
-						
-						qs.setCond(1);
-						htmltext = "30623-01.html";
+						rewardItems(talker, ORIHARUKON_ORE);
+					}
+					else if (rand <= 76)
+					{
+						rewardItems(talker, VARNISH_OF_PURITY);
+					}
+					else if (rand <= 98)
+					{
+						rewardItems(talker, SCROLL_EWC);
 					}
 					else
 					{
-						htmltext = "30623-02.html";
+						rewardItems(talker, RAID_SWORD);
 					}
+					
+					qs.setMemoState(6);
+					htmltext = "30623-01.html";
+				}
+				else if (memoState == 6)
+				{
+					htmltext = "30623-02.html";
 				}
 				break;
 			}
 			case RODEMAI:
 			{
-				if (qs.getMemoState() == 2)
+				final int memoState = qs.getMemoState();
+				
+				if ((memoState == 2) && hasItem(talker, OLD_KEY))
 				{
-					if (hasItem(talker, OLD_KEY))
+					takeItems(talker, OLD_KEY.getId(), -1);
+					final int rand = getRandom(100);
+					if (rand <= 39)
 					{
-						takeItems(talker, OLD_KEY.getId(), -1);
-						final int rand = getRandom(100);
-						if (rand <= 39)
-						{
-							rewardItems(talker, COKES);
-						}
-						else if (rand <= 89)
-						{
-							rewardItems(talker, SCROLL_EWC);
-						}
-						else
-						{
-							rewardItems(talker, RING_OF_AGES);
-						}
-						
-						qs.setCond(1);
-						htmltext = "30756-01.html";
+						rewardItems(talker, COKES);
+					}
+					else if (rand <= 89)
+					{
+						rewardItems(talker, SCROLL_EWC);
 					}
 					else
 					{
-						htmltext = "30756-02.html";
+						rewardItems(talker, RING_OF_AGES);
 					}
+					
+					qs.setMemoState(5);
+					htmltext = "30756-01.html";
+				}
+				else if (memoState == 5)
+				{
+					htmltext = "30756-02.html";
 				}
 				break;
 			}
 			case GARVARENTZ:
 			{
-				if (qs.getMemoState() == 3)
+				final int memoState = qs.getMemoState();
+				
+				if ((memoState == 3) && hasItem(talker, TOTEM_NECKLACE))
 				{
-					if (hasItem(talker, TOTEM_NECKLACE))
+					takeItems(talker, TOTEM_NECKLACE.getId(), -1);
+					final int rand = getRandom(100);
+					if (rand <= 47)
 					{
-						takeItems(talker, TOTEM_NECKLACE.getId(), -1);
-						final int rand = getRandom(100);
-						if (rand <= 47)
-						{
-							rewardItems(talker, LEATHER);
-						}
-						else if (rand <= 97)
-						{
-							rewardItems(talker, COARSE_BONE_POWDER);
-						}
-						else
-						{
-							rewardItems(talker, HEAVY_DOOM_HAMMER);
-						}
-						
-						qs.setCond(1);
-						htmltext = "30704-01.html";
+						rewardItems(talker, LEATHER);
+					}
+					else if (rand <= 97)
+					{
+						rewardItems(talker, COARSE_BONE_POWDER);
 					}
 					else
 					{
-						htmltext = "30704-02.html";
+						rewardItems(talker, HEAVY_DOOM_HAMMER);
 					}
+					
+					qs.setMemoState(7);
+					htmltext = "30704-01.html";
+				}
+				else if (memoState == 7)
+				{
+					htmltext = "30704-02.html";
 				}
 				break;
 			}
 			case ORVEN:
 			{
-				if (qs.getMemoState() == 4)
+				final int memoState = qs.getMemoState();
+				
+				if ((memoState == 4) && hasItem(talker, CRUCIFIX))
 				{
-					if (hasItem(talker, CRUCIFIX))
+					takeItems(talker, CRUCIFIX.getId(), -1);
+					final int rand = getRandom(100);
+					if (rand <= 49)
 					{
-						takeItems(talker, CRUCIFIX.getId(), -1);
-						final int rand = getRandom(100);
-						if (rand <= 49)
-						{
-							rewardItems(talker, STONE_OF_PURITY);
-						}
-						else if (rand <= 69)
-						{
-							rewardItems(talker, SCROLL_EAC);
-						}
-						else
-						{
-							rewardItems(talker, DRAKE_LEATHER_BOOTS);
-						}
-						
-						qs.setCond(1);
-						htmltext = "30857-01.html";
+						rewardItems(talker, STONE_OF_PURITY);
+					}
+					else if (rand <= 69)
+					{
+						rewardItems(talker, SCROLL_EAC);
 					}
 					else
 					{
-						htmltext = "30857-02.html";
+						rewardItems(talker, DRAKE_LEATHER_BOOTS);
 					}
+					
+					qs.setMemoState(8);
+					htmltext = "30857-01.html";
+				}
+				else if (memoState == 8)
+				{
+					htmltext = "30857-02.html";
 				}
 				break;
 			}
@@ -385,10 +419,11 @@ public class Q00344_1000YearsTheEndOfLamentation extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
-		if (qs != null)
+		// Retail hands the relic to the killer alone, there is no party candidate list on these mobs.
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false))
 		{
-			giveItemRandomly(qs.getPlayer(), npc, ARTICLES, 1, 0, MONSTER_CHANCES.get(npc.getId()), true);
+			giveItemRandomly(killer, npc, ARTICLES, 1, 0, MONSTER_CHANCES.get(npc.getId()), true);
 		}
 	}
 }

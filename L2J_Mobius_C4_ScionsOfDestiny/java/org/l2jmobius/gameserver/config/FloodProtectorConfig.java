@@ -24,7 +24,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.util.FloodProtectorSettings;
 
 /**
- * This class loads all the flood protector related configurations.
+ * This class loads all configuration settings for the flood protection system.<br>
+ * It provides the necessary data to initialize {@code FloodProtectorSettings}.
  * @author Mobius
  */
 public class FloodProtectorConfig
@@ -50,6 +51,10 @@ public class FloodProtectorConfig
 	public static FloodProtectorSettings FLOOD_PROTECTOR_ITEM_AUCTION;
 	public static FloodProtectorSettings FLOOD_PROTECTOR_PLAYER_ACTION;
 	
+	/**
+	 * Loads all flood protector configurations from the configuration file.<br>
+	 * This method initializes the {@code FloodProtectorSettings} for various game actions.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FLOOD_PROTECTOR_CONFIG_FILE);
@@ -73,8 +78,9 @@ public class FloodProtectorConfig
 	}
 	
 	/**
-	 * Loads flood protector configurations.
-	 * @param configs the ConfigReader parser containing the actual values of the flood protector
+	 * Loads all flood protector settings from the configuration file.<br>
+	 * This method populates various {@code FloodProtectorSettings} constants.
+	 * @param configs The {@code ConfigReader} used to read the data.
 	 */
 	private static void loadFloodProtectorConfigs(ConfigReader configs)
 	{
@@ -96,11 +102,13 @@ public class FloodProtectorConfig
 	}
 	
 	/**
-	 * Loads single flood protector configuration.
-	 * @param configReader the ConfigReader parser
-	 * @param floodConfig flood protector configuration instance
-	 * @param configString flood protector configuration string that determines for which flood protector configuration should be read
-	 * @param defaultInterval default flood protector interval
+	 * Loads specific flood protector settings from a configuration file.<br>
+	 * This method updates the {@code FloodProtectorSettings} object with values found in the config string.<br>
+	 * It uses the provided {@code ConfigReader} to fetch data or fall back to defaults.
+	 * @param configReader The reader used to access the configuration file.
+	 * @param floodConfig The settings object to be updated.
+	 * @param configString The specific category name to load from the config.
+	 * @param defaultInterval The fallback value if no interval is found in the config.
 	 */
 	private static void loadFloodProtectorConfig(ConfigReader configReader, FloodProtectorSettings floodConfig, String configString, int defaultInterval)
 	{

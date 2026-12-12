@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.data.holders.RelicCouponHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and storage of relic coupon data from XML files.<br>
+ * It provides the necessary information for creating {@code RelicCouponHolder} objects.
  * @author Liamxroy
  */
 public class RelicCouponData implements IXmlReader
@@ -40,11 +42,20 @@ public class RelicCouponData implements IXmlReader
 	
 	private static final Map<Integer, RelicCouponHolder> RELIC_COUPONS = new HashMap<>();
 	
+	/**
+	 * This is the default constructor for {@code RelicCouponData}.<br>
+	 * It initializes the data by calling the {@code load()} method.
+	 */
 	protected RelicCouponData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the relic coupon data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs a message if any coupons are successfully loaded.
+	 */
 	@Override
 	public void load()
 	{
@@ -57,6 +68,13 @@ public class RelicCouponData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses a {@code Document} to load relic coupon data.<br>
+	 * This method reads the XML structure and populates the internal map.<br>
+	 * It validates that each item ID exists in the system.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -82,15 +100,21 @@ public class RelicCouponData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the relic coupon information associated with a specified coupon item ID.
-	 * @param itemId the ID of the coupon item to look up
-	 * @return the {@code RelicCouponHolder} containing relic information for the given coupon item ID, or {@code null} if no relic coupon is associated with this item ID
+	 * Retrieves a {@code RelicCouponHolder} based on a specific coupon ID.<br>
+	 * This method looks up the data in the internal map.
+	 * @param itemId The unique identifier for the coupon.
+	 * @return The corresponding {@code RelicCouponHolder} or {@code null} if not found.
 	 */
 	public RelicCouponHolder getRelicIdFromCouponId(int itemId)
 	{
 		return RELIC_COUPONS.get(itemId);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code RelicCouponData}.<br>
+	 * Use this method to retrieve the global data holder.
+	 * @return The single instance of {@code RelicCouponData}.
+	 */
 	public static RelicCouponData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

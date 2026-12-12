@@ -38,17 +38,20 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.npc.AISkillScope;
 import org.l2jmobius.gameserver.entity.actor.enums.npc.AIType;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.AggroInfo;
 import org.l2jmobius.gameserver.entity.actor.instance.GrandBoss;
 import org.l2jmobius.gameserver.entity.actor.instance.Guard;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.actor.instance.RaidBoss;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.interfaces.ILocational;
+import org.l2jmobius.gameserver.interfaces.IPositionable;
 import org.l2jmobius.gameserver.managers.ItemsOnGroundManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
@@ -65,7 +68,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class manages AI of Attackable.
+ * Manages the AI of {@code Attackable} entities, handling target selection, aggro, movement and combat.
  */
 public class AttackableAI extends CreatureAI
 {
@@ -73,6 +76,10 @@ public class AttackableAI extends CreatureAI
 	private static final int MAX_ATTACK_TIMEOUT = 1200; // int ticks, i.e. 2min
 	private static final int WANDER_ATTEMPTS = 3;
 	private static final int SKILL_PROBABILITY_SCALE = 10000;
+	private static final int PERCENT_SCALE = 100; // The combat monster classes roll their "Probability" spelling on this scale.
+	private static final int DEFAULT_SKILL_PROBABILITY = 3333; // The warrior classes roll one in three when the template says nothing.
+	private static final int DEFAULT_SKILL_HIGH_HP = 100;
+	private static final int DEFAULT_SKILL_DIST_MAX = 2000;
 	private static final int MAX_PARAMETERIZED_SKILL_SLOTS = 6;
 	
 	/** The delay after which the attacked is stopped. */
@@ -83,7 +90,12 @@ public class AttackableAI extends CreatureAI
 	private boolean _thinking;
 	
 	private int _chaosTime = 0;
+	private long _nextChaosTime = 0;
 	
+	/**
+	 * Creates an AI for the given {@code Attackable}, setting the attack timeout and a post-spawn aggro delay.
+	 * @param attackable The {@code Attackable} this AI controls.
+	 */
 	public AttackableAI(Attackable attackable)
 	{
 		super(attackable);
@@ -92,8 +104,9 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * @param target The targeted WorldObject
-	 * @return {@code true} if target can be auto attacked due aggression.
+	 * Checks whether this NPC is aggressive toward the target, considering invulnerability, peace zones, fake-death, auto-attackability and line of sight.
+	 * @param target The {@code Creature} to evaluate.
+	 * @return {@code true} if aggressive toward the target, {@code false} otherwise.
 	 */
 	private boolean isAggressiveTowards(Creature target)
 	{
@@ -125,6 +138,16 @@ public class AttackableAI extends CreatureAI
 		if (target.isPlayable() && !(me.isRaid()) && !(me.canSeeThroughSilentMove()) && target.asPlayable().isSilentMovingAffected())
 		{
 			return false;
+		}
+		
+		// Retail gates acquisition on where the monster stands, so one dragged away from its territory stops picking up new targets.
+		if (NpcConfig.AGGRO_TERRITORY_CHECK && me.isMonster() && !me.isRaid() && !me.isWalker() && (me.getInstanceId() == 0))
+		{
+			final Spawn spawn = me.getSpawn();
+			if ((spawn != null) && spawn.hasSpawnTerritory() && !spawn.isInsideSpawnTerritory(me.getX(), me.getY()))
+			{
+				return false;
+			}
 		}
 		
 		// Gets the player if there is any.
@@ -180,11 +203,17 @@ public class AttackableAI extends CreatureAI
 		return target.isAutoAttackable(me) && GeoEngine.getInstance().canSeeTarget(me, target);
 	}
 	
+	/**
+	 * Registers this character with the {@code AttackableThinkTaskManager} to begin AI processing.
+	 */
 	public void startAITask()
 	{
 		AttackableThinkTaskManager.getInstance().add(getActiveChar());
 	}
 	
+	/**
+	 * Removes this character from the {@code AttackableThinkTaskManager} and delegates to the superclass.
+	 */
 	@Override
 	public void stopAITask()
 	{
@@ -193,9 +222,7 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * Manage the Idle Intention : If the mob is not dead and either has a visible Player or drifted too far from its spawn, redirect to ACTIVE.<br>
-	 * Otherwise, perform the default IDLE behavior, cancel the AI think task and detach the AI.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: If actor _knowPlayer isn't EMPTY, IDLE will be change in ACTIVE</b></font>
+	 * Sets the intention to idle, reverting to active when players are nearby or the NPC drifted from spawn, otherwise stopping the AI task.
 	 */
 	@Override
 	public synchronized void setIntentionIdle()
@@ -209,7 +236,9 @@ public class AttackableAI extends CreatureAI
 				setIntentionActive();
 				return;
 			}
-			else if ((npc.getSpawn() != null) && (npc.getSpawn().hasSpawnTerritory() ? !npc.getSpawn().isInsideSpawnTerritory(npc.getX(), npc.getY()) : !npc.isInsideRadius3D(npc.getSpawn(), NpcConfig.MAX_DRIFT_RANGE + NpcConfig.MAX_DRIFT_RANGE)))
+			
+			final Spawn npcSpawn = npc.getSpawn();
+			if ((npcSpawn != null) && (npcSpawn.hasSpawnTerritory() ? !npcSpawn.isInsideSpawnTerritory(npc.getX(), npc.getY()) : !npc.isInsideRadius3D(npcSpawn, NpcConfig.MAX_DRIFT_RANGE + NpcConfig.MAX_DRIFT_RANGE)))
 			{
 				setIntentionActive();
 				return;
@@ -226,8 +255,8 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * Manage the Attack Intention : Stop current Attack (if necessary), Calculate attack timeout, Start a new Attack and Launch Think Action.
-	 * @param target The Creature to attack
+	 * Sets the intention to attack, refreshing the attack timeout and starting the AI task.
+	 * @param target The {@code WorldObject} to attack.
 	 */
 	@Override
 	public synchronized void setIntentionAttack(WorldObject target)
@@ -266,6 +295,14 @@ public class AttackableAI extends CreatureAI
 		super.notifyActionFinishCasting();
 	}
 	
+	/**
+	 * Sets the intention to cast a skill and starts the AI task.
+	 * @param skill The {@code Skill} to cast.
+	 * @param target The {@code WorldObject} targeted.
+	 * @param item The {@code Item} required, if any.
+	 * @param forceUse {@code true} to force skill use.
+	 * @param dontMove {@code true} to prevent movement during the cast.
+	 */
 	@Override
 	public synchronized void setIntentionCast(Skill skill, WorldObject target, Item item, boolean forceUse, boolean dontMove)
 	{
@@ -278,6 +315,10 @@ public class AttackableAI extends CreatureAI
 		startAITask();
 	}
 	
+	/**
+	 * Sets the intention to move to the given location and starts the AI task.
+	 * @param destination The {@code ILocational} movement target.
+	 */
 	@Override
 	public synchronized void setIntentionMoveTo(ILocational destination)
 	{
@@ -287,6 +328,10 @@ public class AttackableAI extends CreatureAI
 		startAITask();
 	}
 	
+	/**
+	 * Sets the intention to follow the given target and starts the AI task.
+	 * @param target The {@code WorldObject} to follow.
+	 */
 	@Override
 	public synchronized void setIntentionFollow(WorldObject target)
 	{
@@ -296,6 +341,10 @@ public class AttackableAI extends CreatureAI
 		startAITask();
 	}
 	
+	/**
+	 * Sets the intention to pick up the given object and starts the AI task.
+	 * @param item The {@code WorldObject} to pick up.
+	 */
 	@Override
 	public synchronized void setIntentionPickUp(WorldObject item)
 	{
@@ -305,6 +354,10 @@ public class AttackableAI extends CreatureAI
 		startAITask();
 	}
 	
+	/**
+	 * Sets the intention to interact with the given object and starts the AI task.
+	 * @param object The {@code WorldObject} to interact with.
+	 */
 	@Override
 	public synchronized void setIntentionInteract(WorldObject object)
 	{
@@ -314,6 +367,9 @@ public class AttackableAI extends CreatureAI
 		startAITask();
 	}
 	
+	/**
+	 * Resolves the skill target, moves into range if needed, then sets active and casts the skill.
+	 */
 	protected void thinkCast()
 	{
 		final WorldObject target = _skill.getTarget(_actor, getTarget(), _forceUse, _dontMove, false);
@@ -333,19 +389,13 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * Manage AI standard thinks of a Attackable (called by notifyActionThink). <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Update every 1s the _globalAggro counter to come close to 0</li>
-	 * <li>If the actor is Aggressive and can attack, add all autoAttackable Creature in its Aggro Range to its _aggroList, chose a target and order to attack it</li>
-	 * <li>If the actor is a GuardInstance that can't attack, order to it to return to its home location</li>
-	 * <li>If the actor is a Monster that can't attack, order to it to random walk (1/100)</li>
-	 * </ul>
+	 * Runs active-state logic: updates aggro, scans for targets, attacks the most hated, returns home, follows a leader or random walks.
 	 */
 	protected void thinkActive()
 	{
 		// Check if region and its neighbors are active.
 		final WorldRegion region = _actor.getWorldRegion();
-		if ((region == null) || !region.areNeighborsActive())
+		if ((region == null) || !region.isActive())
 		{
 			return;
 		}
@@ -383,8 +433,8 @@ public class AttackableAI extends CreatureAI
 				}
 				else if (!npc.isInCombat()) // Must pickup items.
 				{
-					final int itemIndex = npc.getFakePlayerDrops().size() - 1; // Last item dropped - can also use 0 for first item dropped.
-					final Item droppedItem = npc.getFakePlayerDrops().get(itemIndex);
+					final int itemIndex = droppedItems.size() - 1; // Last item dropped - can also use 0 for first item dropped.
+					final Item droppedItem = droppedItems.get(itemIndex);
 					if ((droppedItem != null) && droppedItem.isSpawned())
 					{
 						if (npc.calculateDistance2D(droppedItem) > 50)
@@ -393,16 +443,17 @@ public class AttackableAI extends CreatureAI
 						}
 						else
 						{
-							npc.getFakePlayerDrops().remove(itemIndex);
+							droppedItems.remove(itemIndex);
 							droppedItem.pickupMe(npc);
 							if (GeneralConfig.SAVE_DROPPED_ITEM)
 							{
 								ItemsOnGroundManager.getInstance().removeObject(droppedItem);
 							}
 							
-							if (droppedItem.getTemplate().hasExImmediateEffect())
+							final ItemTemplate droppedItemTemplate = droppedItem.getTemplate();
+							if (droppedItemTemplate.hasExImmediateEffect())
 							{
-								for (SkillHolder skillHolder : droppedItem.getTemplate().getAllSkills())
+								for (SkillHolder skillHolder : droppedItemTemplate.getAllSkills())
 								{
 									SkillCaster.triggerCast(npc, null, skillHolder.getSkill(), null, false);
 								}
@@ -421,7 +472,9 @@ public class AttackableAI extends CreatureAI
 			}
 			else if (npc.isAggressive() || (npc instanceof Guard))
 			{
-				final int range = npc instanceof Guard ? 500 : npc.getAggroRange(); // TODO Make sure how guards behave towards players.
+				// Guards without a template aggro range keep the legacy default.
+				final int aggroRange = npc.getAggroRange();
+				final int range = (aggroRange <= 0) && (npc instanceof Guard) ? 500 : aggroRange;
 				World.forEachVisibleObjectInRange(npc, Creature.class, range, t ->
 				{
 					// For each Creature check if the target is autoattackable.
@@ -440,9 +493,10 @@ public class AttackableAI extends CreatureAI
 						}
 						else if (t.isPlayable() || (t.isMonster() && NpcConfig.GUARD_ATTACK_AGGRO_MOB && t.isAutoAttackable(npc)))
 						{
-							if (EventDispatcher.getInstance().hasListener(EventType.ON_NPC_HATE, getActiveChar()))
+							final EventDispatcher eventDispatcher = EventDispatcher.getInstance();
+							if (eventDispatcher.hasListener(EventType.ON_NPC_HATE, getActiveChar()))
 							{
-								final TerminateReturn term = EventDispatcher.getInstance().notifyEvent(new OnAttackableHate(getActiveChar(), t.asPlayer(), t.isSummon()), getActiveChar(), TerminateReturn.class);
+								final TerminateReturn term = eventDispatcher.notifyEvent(new OnAttackableHate(getActiveChar(), t.asPlayer(), t.isSummon()), getActiveChar(), TerminateReturn.class);
 								if ((term != null) && term.terminate())
 								{
 									return;
@@ -500,10 +554,14 @@ public class AttackableAI extends CreatureAI
 		}
 		
 		// Chance to forget attackers after some time.
-		if ((npc.getCurrentHp() == npc.getMaxHp()) && (npc.getCurrentMp() == npc.getMaxMp()) && !npc.getAttackByList().isEmpty() && (Rnd.get(500) == 0))
+		if ((npc.getCurrentHp() == npc.getMaxHp()) && (npc.getCurrentMp() == npc.getMaxMp()))
 		{
-			npc.clearAggroList();
-			npc.getAttackByList().clear();
+			final Set<Creature> attackByList = npc.getAttackByList();
+			if (!attackByList.isEmpty() && (Rnd.get(500) == 0))
+			{
+				npc.clearAggroList();
+				attackByList.clear();
+			}
 		}
 		
 		// Check if the mob should not return to spawn point.
@@ -514,7 +572,8 @@ public class AttackableAI extends CreatureAI
 		}
 		
 		// Order this attackable to return to its spawn because there's no target to attack.
-		if (!npc.isWalker() && (npc.getSpawn() != null) && (npc.getSpawn().hasSpawnTerritory() ? !npc.getSpawn().isInsideSpawnTerritory(npc.getX(), npc.getY()) : (npc.calculateDistance2D(npc.getSpawn()) > NpcConfig.MAX_DRIFT_RANGE)) && ((getTarget() == null) || getTarget().isInvisible() || (getTarget().isPlayer() && !NpcConfig.ATTACKABLES_CAMP_PLAYER_CORPSES && getTarget().asPlayer().isAlikeDead())))
+		final Spawn npcSpawn = npc.getSpawn();
+		if (!npc.isWalker() && (npcSpawn != null) && (npcSpawn.hasSpawnTerritory() ? !npcSpawn.isInsideSpawnTerritory(npc.getX(), npc.getY()) : (npc.calculateDistance2D(npcSpawn) > NpcConfig.MAX_DRIFT_RANGE)) && ((target == null) || target.isInvisible() || (target.isPlayer() && !NpcConfig.ATTACKABLES_CAMP_PLAYER_CORPSES && target.asPlayer().isAlikeDead())))
 		{
 			npc.setWalking();
 			npc.returnHome();
@@ -522,7 +581,7 @@ public class AttackableAI extends CreatureAI
 		}
 		
 		// Do not leave dead player.
-		if ((getTarget() != null) && getTarget().isPlayer() && getTarget().asPlayer().isAlikeDead())
+		if ((target != null) && target.isPlayer() && target.asPlayer().isAlikeDead())
 		{
 			return;
 		}
@@ -556,22 +615,24 @@ public class AttackableAI extends CreatureAI
 				int x1 = Rnd.get(minRadius * 2, offset * 2); // x
 				int y1 = Rnd.get(x1, offset * 2); // distance
 				y1 = (int) Math.sqrt((y1 * y1) - (x1 * x1)); // y
+				final int leaderX = leader.getX();
+				final int leaderY = leader.getY();
 				if (x1 > (offset + minRadius))
 				{
-					x1 = (leader.getX() + x1) - offset;
+					x1 = (leaderX + x1) - offset;
 				}
 				else
 				{
-					x1 = (leader.getX() - x1) + minRadius;
+					x1 = (leaderX - x1) + minRadius;
 				}
 				
 				if (y1 > (offset + minRadius))
 				{
-					y1 = (leader.getY() + y1) - offset;
+					y1 = (leaderY + y1) - offset;
 				}
 				else
 				{
-					y1 = (leader.getY() - y1) + minRadius;
+					y1 = (leaderY - y1) + minRadius;
 				}
 				
 				// Move the actor to Location (x,y,z) server side AND client side by sending Server->Client packet MoveToLocation (broadcast).
@@ -591,7 +652,7 @@ public class AttackableAI extends CreatureAI
 			}
 		}
 		// Order to the Monster to random walk (1/100).
-		else if ((npc.getSpawn() != null) && (Rnd.get(RANDOM_WALK_RATE) == 0) && npc.isRandomWalkingEnabled())
+		else if ((npcSpawn != null) && (Rnd.get(RANDOM_WALK_RATE) == 0) && npc.isRandomWalkingEnabled())
 		{
 			for (Skill sk : npc.getTemplate().getAISkills(AISkillScope.BUFF))
 			{
@@ -605,7 +666,7 @@ public class AttackableAI extends CreatureAI
 			}
 			
 			// A territory spawn has no fixed home, the Spawn location holds the point rolled for the last NPC of the group.
-			if (npc.getSpawn().hasSpawnTerritory())
+			if (npcSpawn.hasSpawnTerritory())
 			{
 				// Near a territory border most offsets fall outside, so give the roll a few attempts before giving up.
 				for (int i = 0; i < WANDER_ATTEMPTS; i++)
@@ -615,14 +676,14 @@ public class AttackableAI extends CreatureAI
 					deltaY = (int) Math.sqrt((deltaY * deltaY) - (deltaX * deltaX)); // y
 					final int x2 = (deltaX + npc.getX()) - NpcConfig.MAX_DRIFT_RANGE;
 					final int y2 = (deltaY + npc.getY()) - NpcConfig.MAX_DRIFT_RANGE;
-					if (!npc.getSpawn().isInsideSpawnTerritory(x2, y2))
+					if (!npcSpawn.isInsideSpawnTerritory(x2, y2))
 					{
 						continue;
 					}
 					
 					// Move the actor to Location (x,y,z) server side AND client side by sending Server->Client packet MoveToLocation (broadcast).
 					final Location moveLoc = _actor.isFlying() ? new Location(x2, y2, npc.getZ()) : GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npc.getZ(), x2, y2, npc.getZ(), npc.getInstanceWorld());
-					if (npc.getSpawn().isInsideSpawnTerritory(moveLoc.getX(), moveLoc.getY()))
+					if (npcSpawn.isInsideSpawnTerritory(moveLoc.getX(), moveLoc.getY()))
 					{
 						moveTo(moveLoc.getX(), moveLoc.getY(), moveLoc.getZ());
 						break;
@@ -632,9 +693,9 @@ public class AttackableAI extends CreatureAI
 				return;
 			}
 			
-			int x1 = npc.getSpawn().getX();
-			int y1 = npc.getSpawn().getY();
-			int z1 = npc.getSpawn().getZ();
+			int x1 = npcSpawn.getX();
+			int y1 = npcSpawn.getY();
+			int z1 = npcSpawn.getZ();
 			if (npc.isInsideRadius2D(x1, y1, 0, NpcConfig.MAX_DRIFT_RANGE))
 			{
 				final int deltaX = Rnd.get(NpcConfig.MAX_DRIFT_RANGE * 2); // x
@@ -647,7 +708,7 @@ public class AttackableAI extends CreatureAI
 			
 			// Move the actor to Location (x,y,z) server side AND client side by sending Server->Client packet MoveToLocation (broadcast).
 			final Location moveLoc = _actor.isFlying() ? new Location(x1, y1, z1) : GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npc.getZ(), x1, y1, z1, npc.getInstanceWorld());
-			if (LocationUtil.calculateDistance(npc.getSpawn(), moveLoc, false, false) <= NpcConfig.MAX_DRIFT_RANGE)
+			if (LocationUtil.calculateDistance(npcSpawn, moveLoc, false, false) <= NpcConfig.MAX_DRIFT_RANGE)
 			{
 				moveTo(moveLoc.getX(), moveLoc.getY(), moveLoc.getZ());
 			}
@@ -655,14 +716,7 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * Manage AI attack thinks of a Attackable (called by notifyActionThink). <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Update the attack timeout if actor is running</li>
-	 * <li>If target is dead or timeout is expired, stop this attack and set the Intention to ACTIVE</li>
-	 * <li>Call all WorldObject of its Faction inside the Faction Range</li>
-	 * <li>Chose a target and order to attack it with magic skill or physical attack</li>
-	 * </ul>
-	 * TODO: Manage casting rules to healer mobs (like Ant Nurses)
+	 * Runs attack-state logic: enforces return-to-spawn, selects the most hated target, casts AI skills and performs the auto attack.
 	 */
 	protected void thinkAttack()
 	{
@@ -672,56 +726,61 @@ public class AttackableAI extends CreatureAI
 			return;
 		}
 		
-		if ((npc.isMonster() && !npc.isWalker() && !(npc instanceof GrandBoss)) && (npc.isRaid() ? NpcConfig.AGGRO_DISTANCE_CHECK_RAIDS : NpcConfig.AGGRO_DISTANCE_CHECK_ENABLED))
+		final boolean isRaid = npc.isRaid();
+		if ((npc.isMonster() && !npc.isWalker() && !(npc instanceof GrandBoss)) && (isRaid ? NpcConfig.AGGRO_DISTANCE_CHECK_RAIDS : NpcConfig.AGGRO_DISTANCE_CHECK_ENABLED))
 		{
 			final Spawn spawn = npc.getSpawn();
-			if ((spawn != null) && (npc.calculateDistance2D(spawn.getLocation()) > (spawn.getChaseRange() > 0 ? Math.max(NpcConfig.MAX_DRIFT_RANGE, spawn.getChaseRange()) : npc.isRaid() ? NpcConfig.AGGRO_DISTANCE_CHECK_RAID_RANGE : NpcConfig.AGGRO_DISTANCE_CHECK_RANGE)))
+			if (spawn != null)
 			{
-				if (NpcConfig.AGGRO_DISTANCE_CHECK_INSTANCES || !npc.isInInstance())
+				final IPositionable spawnLocation = spawn.getLocation();
+				if (npc.calculateDistance2D(spawnLocation) > (spawn.getChaseRange() > 0 ? Math.max(NpcConfig.MAX_DRIFT_RANGE, spawn.getChaseRange()) : isRaid ? NpcConfig.AGGRO_DISTANCE_CHECK_RAID_RANGE : NpcConfig.AGGRO_DISTANCE_CHECK_RANGE))
 				{
-					if (NpcConfig.AGGRO_DISTANCE_CHECK_RESTORE_LIFE)
+					if (NpcConfig.AGGRO_DISTANCE_CHECK_INSTANCES || !npc.isInInstance())
 					{
-						npc.setCurrentHp(npc.getMaxHp());
-						npc.setCurrentMp(npc.getMaxMp());
-					}
-					
-					npc.abortAttack();
-					npc.clearAggroList();
-					npc.getAttackByList().clear();
-					if (npc.hasAI())
-					{
-						npc.getAI().setIntentionMoveTo(spawn.getLocation());
-					}
-					else
-					{
-						npc.teleToLocation(spawn.getLocation(), true);
-					}
-					
-					// Minions should return as well.
-					if (_actor.asMonster().hasMinions())
-					{
-						for (Monster minion : _actor.asMonster().getMinionList().getSpawnedMinions())
+						if (NpcConfig.AGGRO_DISTANCE_CHECK_RESTORE_LIFE)
 						{
-							if (NpcConfig.AGGRO_DISTANCE_CHECK_RESTORE_LIFE)
+							npc.setCurrentHp(npc.getMaxHp());
+							npc.setCurrentMp(npc.getMaxMp());
+						}
+						
+						npc.abortAttack();
+						npc.clearAggroList();
+						npc.getAttackByList().clear();
+						if (npc.hasAI())
+						{
+							npc.getAI().setIntentionMoveTo(spawnLocation);
+						}
+						else
+						{
+							npc.teleToLocation(spawnLocation, true);
+						}
+						
+						// Minions should return as well.
+						if (_actor.asMonster().hasMinions())
+						{
+							for (Monster minion : _actor.asMonster().getMinionList().getSpawnedMinions())
 							{
-								minion.setCurrentHp(minion.getMaxHp());
-								minion.setCurrentMp(minion.getMaxMp());
-							}
-							
-							minion.abortAttack();
-							minion.clearAggroList();
-							minion.getAttackByList().clear();
-							if (minion.hasAI())
-							{
-								minion.getAI().setIntentionMoveTo(spawn.getLocation());
-							}
-							else
-							{
-								minion.teleToLocation(spawn.getLocation(), true);
+								if (NpcConfig.AGGRO_DISTANCE_CHECK_RESTORE_LIFE)
+								{
+									minion.setCurrentHp(minion.getMaxHp());
+									minion.setCurrentMp(minion.getMaxMp());
+								}
+								
+								minion.abortAttack();
+								minion.clearAggroList();
+								minion.getAttackByList().clear();
+								if (minion.hasAI())
+								{
+									minion.getAI().setIntentionMoveTo(spawnLocation);
+								}
+								else
+								{
+									minion.teleToLocation(spawnLocation, true);
+								}
 							}
 						}
+						return;
 					}
-					return;
 				}
 			}
 		}
@@ -744,7 +803,7 @@ public class AttackableAI extends CreatureAI
 		}
 		
 		// Check if target is dead or if timeout is expired to stop this attack.
-		if (target.isAlikeDead())
+		if (target.isAlikeDead() && !(target.isPlayer() && target.asPlayer().isFakeDeathSeenBy(npc)))
 		{
 			// Stop hating this target after the attack timeout or if target is dead.
 			npc.stopHating(target);
@@ -767,11 +826,16 @@ public class AttackableAI extends CreatureAI
 			{
 				npc.setWalking();
 			}
+			else
+			{
+				npc.remount(); // Get back on the mount after combat.
+			}
 			
 			// Monster teleport to spawn.
-			if (npc.isMonster() && (npc.getSpawn() != null) && !npc.isInInstance() && (wasInCombat || (World.getFirstVisibleObject(npc, Player.class) == null)))
+			final Spawn npcSpawn = npc.getSpawn();
+			if (npc.isMonster() && (npcSpawn != null) && !npc.isInInstance() && (wasInCombat || (World.getFirstVisibleObject(npc, Player.class) == null)))
 			{
-				npc.teleToLocation(npc.getSpawn(), false);
+				npc.teleToLocation(npcSpawn, false);
 			}
 			return;
 		}
@@ -832,10 +896,11 @@ public class AttackableAI extends CreatureAI
 				
 				if (!npc.isInsideRadius2D(newX, newY, 0, collision))
 				{
-					final int newZ = npc.getZ() + 30;
+					final int npcZ = npc.getZ();
+					final int newZ = npcZ + 30;
 					
 					// Mobius: Verify destination. Prevents wall collision issues and fixes monsters not avoiding obstacles.
-					moveTo(GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npc.getZ(), newX, newY, newZ, npc.getInstanceWorld()));
+					moveTo(GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npcZ, newX, newY, newZ, npc.getInstanceWorld()));
 				}
 				return;
 			}
@@ -878,23 +943,25 @@ public class AttackableAI extends CreatureAI
 		
 		// ------------------------------------------------------------------------------
 		// BOSS/Raid Minion Target Reconsider.
+		// Retail raid bosses pick a random target once in five checks, raid minions once in three.
 		if (npc.isRaid() || npc.isRaidMinion())
 		{
 			_chaosTime++;
 			boolean changeTarget = false;
-			if ((npc instanceof RaidBoss) && (_chaosTime > NpcConfig.RAID_CHAOS_TIME))
-			{
-				final double multiplier = npc.asMonster().hasMinions() ? 200 : 100;
-				changeTarget = Rnd.get(100) <= (100 - ((npc.getCurrentHp() * multiplier) / npc.getMaxHp()));
-			}
-			else if ((npc instanceof GrandBoss) && (_chaosTime > NpcConfig.GRAND_CHAOS_TIME))
+			if ((npc instanceof GrandBoss) && (_chaosTime > NpcConfig.GRAND_CHAOS_TIME))
 			{
 				final double chaosRate = 100 - ((npc.getCurrentHp() * 300) / npc.getMaxHp());
 				changeTarget = ((chaosRate <= 10) && (Rnd.get(100) <= 10)) || ((chaosRate > 10) && (Rnd.get(100) <= chaosRate));
 			}
-			else if (_chaosTime > NpcConfig.MINION_CHAOS_TIME)
+			else if ((npc instanceof RaidBoss) || npc.isRaidMinion())
 			{
-				changeTarget = Rnd.get(100) <= (100 - ((npc.getCurrentHp() * 200) / npc.getMaxHp()));
+				final long currentTime = System.currentTimeMillis();
+				if (currentTime >= _nextChaosTime)
+				{
+					final boolean isMinion = npc.isRaidMinion();
+					changeTarget = (_nextChaosTime > 0) && (Rnd.get(isMinion ? 3 : 5) == 0);
+					_nextChaosTime = currentTime + ((isMinion ? NpcConfig.MINION_CHAOS_TIME : NpcConfig.RAID_CHAOS_TIME) * 1000L);
+				}
 			}
 			
 			if (changeTarget)
@@ -1002,9 +1069,10 @@ public class AttackableAI extends CreatureAI
 			}
 			
 			// Try cast short range skill.
-			if (!npc.getShortRangeSkills().isEmpty() && (npc.calculateDistance2D(target) <= 150))
+			final List<Skill> shortRangeSkills = npc.getShortRangeSkills();
+			if (!shortRangeSkills.isEmpty() && (npc.calculateDistance2D(target) <= 150))
 			{
-				final Skill shortRangeSkill = npc.getShortRangeSkills().get(Rnd.get(npc.getShortRangeSkills().size()));
+				final Skill shortRangeSkill = shortRangeSkills.get(Rnd.get(shortRangeSkills.size()));
 				if (SkillCaster.checkUseConditions(npc, shortRangeSkill) && checkSkillTarget(shortRangeSkill, target) && allowsParameterizedCast(npc, shortRangeSkill, target))
 				{
 					if (npc.isMoving())
@@ -1018,9 +1086,10 @@ public class AttackableAI extends CreatureAI
 			}
 			
 			// Try cast long range skill.
-			if (!npc.getLongRangeSkills().isEmpty())
+			final List<Skill> longRangeSkills = npc.getLongRangeSkills();
+			if (!longRangeSkills.isEmpty())
 			{
-				final Skill longRangeSkill = npc.getLongRangeSkills().get(Rnd.get(npc.getLongRangeSkills().size()));
+				final Skill longRangeSkill = longRangeSkills.get(Rnd.get(longRangeSkills.size()));
 				if (SkillCaster.checkUseConditions(npc, longRangeSkill) && checkSkillTarget(longRangeSkill, target) && allowsParameterizedCast(npc, longRangeSkill, target))
 				{
 					if (npc.isMoving())
@@ -1083,6 +1152,12 @@ public class AttackableAI extends CreatureAI
 		_actor.doAutoAttack(target);
 	}
 	
+	/**
+	 * Checks whether the target is valid for the skill, considering cast range, effect reapplication, dispel and heal applicability.
+	 * @param skill The {@code Skill} being evaluated.
+	 * @param target The intended {@code WorldObject} target.
+	 * @return {@code true} if the target is valid, {@code false} otherwise.
+	 */
 	private boolean checkSkillTarget(Skill skill, WorldObject target)
 	{
 		if (target == null)
@@ -1104,10 +1179,12 @@ public class AttackableAI extends CreatureAI
 		
 		if (target.isCreature())
 		{
+			final Creature creature = target.asCreature();
+			
 			// Skip if target is already affected by such skill.
 			if (skill.isContinuous())
 			{
-				if (target.asCreature().getEffectList().hasAbnormalType(skill.getAbnormalType(), i -> (i.getSkill().getAbnormalLevel() >= skill.getAbnormalLevel())))
+				if (creature.getEffectList().hasAbnormalType(skill.getAbnormalType(), i -> (i.getSkill().getAbnormalLevel() >= skill.getAbnormalLevel())))
 				{
 					return false;
 				}
@@ -1122,21 +1199,28 @@ public class AttackableAI extends CreatureAI
 			// Check if target had buffs if skill is bad cancel, or debuffs if skill is good cancel.
 			if (skill.hasEffectType(EffectType.DISPEL, EffectType.DISPEL_BY_SLOT))
 			{
+				final EffectList effectList = creature.getEffectList();
 				if (skill.hasNegativeEffect())
 				{
-					if (target.asCreature().getEffectList().getBuffCount() == 0)
+					if (effectList.getBuffCount() == 0)
 					{
 						return false;
 					}
 				}
-				else if (target.asCreature().getEffectList().getDebuffCount() == 0)
+				else if (effectList.getDebuffCount() == 0)
 				{
 					return false;
 				}
 			}
 			
 			// Check for damaged targets if using healing skill.
-			if ((target.asCreature().getCurrentHp() == target.asCreature().getMaxHp()) && skill.hasEffectType(EffectType.HEAL))
+			if ((creature.getCurrentHp() == creature.getMaxHp()) && skill.hasEffectType(EffectType.HEAL))
+			{
+				return false;
+			}
+			
+			// Monsters only heal themselves and the monsters of their clan.
+			if (attackable.isMonster() && skill.hasEffectType(EffectType.HEAL) && (creature != attackable) && (!creature.isNpc() || !attackable.isInMyClan(creature.asNpc())))
 			{
 				return false;
 			}
@@ -1145,6 +1229,11 @@ public class AttackableAI extends CreatureAI
 		return true;
 	}
 	
+	/**
+	 * Checks whether the target is a valid attack target, considering death, range, visibility and auto-attackability.
+	 * @param target The {@code WorldObject} to check.
+	 * @return {@code true} if the target is valid, {@code false} otherwise.
+	 */
 	private boolean checkTarget(WorldObject target)
 	{
 		if (target == null)
@@ -1183,6 +1272,12 @@ public class AttackableAI extends CreatureAI
 		return true; // GeoEngine.getInstance().canMoveToTarget(npc.getX(), npc.getY(), npc.getZ(), target.getX(), target.getY(), target.getZ(), npc.getInstanceWorld());
 	}
 	
+	/**
+	 * Selects a valid target for the skill, preferring the lowest-HP creature for heals.
+	 * @param skill The {@code Skill} to evaluate.
+	 * @param insideCastRange {@code true} to restrict the search to cast range.
+	 * @return The chosen {@code Creature}, or {@code null} if none.
+	 */
 	private Creature skillTargetReconsider(Skill skill, boolean insideCastRange)
 	{
 		// Check if skill can be casted.
@@ -1203,9 +1298,10 @@ public class AttackableAI extends CreatureAI
 		{
 			for (AggroInfo aggro : npc.getAggroList().values())
 			{
-				if (checkSkillTarget(skill, aggro.getAttacker()))
+				final Creature attacker = aggro.getAttacker();
+				if (checkSkillTarget(skill, attacker))
 				{
-					result.add(aggro.getAttacker());
+					result.add(attacker);
 				}
 			}
 		}
@@ -1257,6 +1353,11 @@ public class AttackableAI extends CreatureAI
 		return null;
 	}
 	
+	/**
+	 * Selects a new target from the aggro list and range, randomly or by highest hate.
+	 * @param randomTarget {@code true} to pick a random target, {@code false} for highest hate.
+	 * @return The chosen {@code Creature}, or {@code null} if none.
+	 */
 	private Creature targetReconsider(boolean randomTarget)
 	{
 		final Attackable npc = getActiveChar();
@@ -1265,9 +1366,10 @@ public class AttackableAI extends CreatureAI
 			final List<Creature> result = new ArrayList<>();
 			for (AggroInfo aggro : npc.getAggroList().values())
 			{
-				if (checkTarget(aggro.getAttacker()))
+				final Creature attacker = aggro.getAttacker();
+				if (checkTarget(attacker))
 				{
-					result.add(aggro.getAttacker());
+					result.add(attacker);
 				}
 			}
 			
@@ -1293,10 +1395,12 @@ public class AttackableAI extends CreatureAI
 		Creature creature = null;
 		for (AggroInfo aggro : npc.getAggroList().values())
 		{
-			if (checkTarget(aggro.getAttacker()) && (aggro.getHate() > searchValue))
+			final Creature attacker = aggro.getAttacker();
+			final long hate = aggro.getHate();
+			if (checkTarget(attacker) && (hate > searchValue))
 			{
-				searchValue = aggro.getHate();
-				creature = aggro.getAttacker();
+				searchValue = hate;
+				creature = attacker;
 			}
 		}
 		
@@ -1313,7 +1417,7 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * Manage AI thinking actions of a Attackable.
+	 * Dispatches to the think method for the current intention, guarding against recursion, inactive regions and disabled skills.
 	 */
 	@Override
 	public void notifyActionThink()
@@ -1326,13 +1430,14 @@ public class AttackableAI extends CreatureAI
 		
 		// Check if region and its neighbors are active.
 		final WorldRegion region = _actor.getWorldRegion();
-		if ((region == null) || !region.areNeighborsActive())
+		if ((region == null) || !region.isActive())
 		{
 			return;
 		}
 		
 		// Check if the actor is all skills disabled.
-		if (getActiveChar().isAllSkillsDisabled())
+		final Attackable activeChar = getActiveChar();
+		if (activeChar.isAllSkillsDisabled())
 		{
 			return;
 		}
@@ -1355,6 +1460,15 @@ public class AttackableAI extends CreatureAI
 					thinkAttack();
 					break;
 				}
+				case MOVE_TO:
+				{
+					// A walker keeps scanning for aggro while it moves along its route.
+					if (activeChar.isWalker())
+					{
+						thinkActive();
+					}
+					break;
+				}
 				case CAST:
 				{
 					thinkCast();
@@ -1374,18 +1488,21 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Attacked.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Init the attack : Calculate the attack timeout, Set the _globalAggro to 0, Add the attacker to the actor _aggroList</li>
-	 * <li>Set the Creature movement type to run and send Server->Client packet ChangeMoveType to all others Player</li>
-	 * <li>Set the Intention to ATTACK</li>
-	 * </ul>
-	 * @param attackerObj The Creature that attacks the actor
+	 * Handles being attacked by a source that carries no damage, such as a debuff.
+	 * @param attackerObj The {@code WorldObject} that attacked.
 	 */
 	@Override
 	public void notifyActionAttacked(WorldObject attackerObj)
+	{
+		notifyActionAttacked(attackerObj, 0);
+	}
+	
+	/**
+	 * Handles being attacked: refreshes aggro, switches to attack, alerts minions and calls faction members, then delegates to the superclass.
+	 * @param attackerObj The {@code WorldObject} that attacked.
+	 * @param damage The damage of the hit, shared with the faction members that answer the call.
+	 */
+	public void notifyActionAttacked(WorldObject attackerObj, int damage)
 	{
 		if (attackerObj == null)
 		{
@@ -1399,6 +1516,13 @@ public class AttackableAI extends CreatureAI
 		}
 		
 		final Attackable me = getActiveChar();
+		
+		// Fake players dismount when attacked, then fight back.
+		if (me.isFakePlayer())
+		{
+			me.dismount();
+		}
+		
 		final WorldObject target = getTarget();
 		
 		// Calculate the attack timeout.
@@ -1429,9 +1553,14 @@ public class AttackableAI extends CreatureAI
 			{
 				setIntentionAttack(attacker);
 			}
-			else if (me.getMostHated() != target)
+			else
 			{
-				setIntentionAttack(attacker);
+				// The hate list already moved on, so follow it instead of turning on whoever just hit.
+				final Creature mostHated = me.getMostHated();
+				if ((mostHated != null) && (mostHated != target))
+				{
+					setIntentionAttack(mostHated);
+				}
 			}
 		}
 		
@@ -1479,8 +1608,10 @@ public class AttackableAI extends CreatureAI
 							return;
 						}
 						
+						final CreatureAI nearbyAI = nearby.getAI();
+						
 						// Don't call npcs who are already doing some action (e.g. attacking, casting).
-						if ((nearby.getAI()._intention != Intention.IDLE) && (nearby.getAI()._intention != Intention.ACTIVE))
+						if ((nearbyAI._intention != Intention.IDLE) && (nearbyAI._intention != Intention.ACTIVE))
 						{
 							return;
 						}
@@ -1494,10 +1625,11 @@ public class AttackableAI extends CreatureAI
 						
 						if (finalTarget.isPlayable())
 						{
-							// By default, when a faction member calls for help, attack the caller's attacker.
+							// The helper takes the hate of the hit that called it, on its own level and ratio, at thirty percent of the weight the victim gets.
 							if (GeoEngine.getInstance().canSeeTarget(nearby, finalTarget))
 							{
-								nearby.getAI().notifyActionAggression(finalTarget, 1);
+								final long hateValue = (long) ((((long) damage * 30) / (nearby.getLevel() + 7)) * nearby.getHateRatio(finalTarget));
+								nearbyAI.notifyActionAggression(finalTarget, (int) Math.max(1, hateValue));
 							}
 							
 							if (EventDispatcher.getInstance().hasListener(EventType.ON_ATTACKABLE_FACTION_CALL, nearby))
@@ -1505,12 +1637,12 @@ public class AttackableAI extends CreatureAI
 								EventDispatcher.getInstance().notifyEventAsync(new OnAttackableFactionCall(nearby, me, finalTarget.asPlayer(), finalTarget.isSummon()), nearby);
 							}
 						}
-						else if (nearby.getAI()._intention != Intention.ATTACK)
+						else if (nearbyAI._intention != Intention.ATTACK)
 						{
 							if (GeoEngine.getInstance().canSeeTarget(nearby, finalTarget))
 							{
 								nearby.addDamageHate(finalTarget, 0, me.getHating(finalTarget));
-								nearby.getAI().setIntentionAttack(finalTarget);
+								nearbyAI.setIntentionAttack(finalTarget);
 							}
 						}
 					});
@@ -1526,15 +1658,9 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Aggression.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Add the target to the actor _aggroList or update hate if already present</li>
-	 * <li>Set the actor Intention to ATTACK (if actor is GuardInstance check if it isn't too far from its home location)</li>
-	 * </ul>
-	 * @param targetObj the Creature that attacks
-	 * @param aggro The value of hate to add to the actor against the target
+	 * Adds hate for the target, sets the attack intention if not already attacking, and alerts minions.
+	 * @param targetObj The {@code WorldObject} to target.
+	 * @param aggro The amount of hate to add.
 	 */
 	@Override
 	public void notifyActionAggression(WorldObject targetObj, int aggro)
@@ -1587,6 +1713,9 @@ public class AttackableAI extends CreatureAI
 		}
 	}
 	
+	/**
+	 * Sets the intention to active, clearing the attack timeout and starting the AI task.
+	 */
 	@Override
 	public synchronized void setIntentionActive()
 	{
@@ -1599,7 +1728,11 @@ public class AttackableAI extends CreatureAI
 	}
 	
 	/**
-	 * Rolls the timeout of ATTACK that follows a spawn, three to seven seconds by default.
+	 * Sets the global aggro counter.
+	 * @param value The new global aggro value.
+	 */
+	/**
+	 * Rolls the timeout of ATTACK that follows a spawn, three to seven seconds by default.<br>
 	 * SetAggressiveTime overrides it per npc: zero acquires on sight, a positive value gates for that many seconds.
 	 */
 	public void rollGlobalAggro()
@@ -1625,6 +1758,10 @@ public class AttackableAI extends CreatureAI
 		_globalAggro = value;
 	}
 	
+	/**
+	 * Sets the actor target, shared with the AI target.
+	 * @param target The {@code WorldObject} to target.
+	 */
 	@Override
 	public void setTarget(WorldObject target)
 	{
@@ -1632,6 +1769,10 @@ public class AttackableAI extends CreatureAI
 		_actor.setTarget(target);
 	}
 	
+	/**
+	 * Retrieves the actor target, shared with the AI target.
+	 * @return The current {@code WorldObject} target, or {@code null} if none.
+	 */
 	@Override
 	public WorldObject getTarget()
 	{
@@ -1639,11 +1780,22 @@ public class AttackableAI extends CreatureAI
 		return _actor.getTarget();
 	}
 	
+	/**
+	 * Retrieves the actor as an {@code Attackable}.
+	 * @return The {@code Attackable} controlled by this AI.
+	 */
 	public Attackable getActiveChar()
 	{
 		return _actor.asAttackable();
 	}
 	
+	/**
+	 * Checks whether a template-parameterized skill may be cast, deferring to its configured gates.
+	 * @param caster The {@code Attackable} casting.
+	 * @param skill The {@code Skill} attempted.
+	 * @param target The {@code Creature} targeted.
+	 * @return {@code true} if the cast is permitted, {@code false} otherwise.
+	 */
 	private boolean allowsParameterizedCast(Attackable caster, Skill skill, Creature target)
 	{
 		if ((caster == null) || (skill == null))
@@ -1657,45 +1809,55 @@ public class AttackableAI extends CreatureAI
 			return true;
 		}
 		
-		final int slot = findParameterizedSkillSlot(params, skill.getId());
-		if (slot == 0)
-		{
-			return true;
-		}
-		
-		return passesParameterizedGates(slot, params, caster, target);
-	}
-	
-	private int findParameterizedSkillSlot(StatSet params, int skillId)
-	{
+		// The retail classes roll every slot that declares the skill, the wizard ones keep the same skill in two slots split by distance.
+		boolean declared = false;
 		for (int slot = 1; slot <= MAX_PARAMETERIZED_SKILL_SLOTS; slot++)
 		{
-			final SkillHolder declared = params.getObject("Skill0" + slot + "_ID", SkillHolder.class);
-			if ((declared != null) && (declared.getSkillId() == skillId))
+			final SkillHolder holder = params.getObject("Skill0" + slot + "_ID", SkillHolder.class);
+			if ((holder == null) || (holder.getSkillId() != skill.getId()))
 			{
-				return slot;
+				continue;
+			}
+			
+			declared = true;
+			if (passesParameterizedGates(slot, params, caster, target))
+			{
+				return true;
 			}
 		}
-		return 0;
+		
+		return !declared;
 	}
 	
+	/**
+	 * Checks whether the parameterized skill slot passes its probability, HP window and distance gates.
+	 * @param slot The skill slot to check.
+	 * @param params The {@code StatSet} of skill parameters.
+	 * @param caster The {@code Attackable} casting.
+	 * @param target The {@code Creature} targeted.
+	 * @return {@code true} if all gates pass, {@code false} otherwise.
+	 */
 	private boolean passesParameterizedGates(int slot, StatSet params, Attackable caster, Creature target)
 	{
 		final String prefix = "Skill0" + slot + "_";
-		// Retail AI classes spell this parameter three different ways, all present in npcdata.
-		final int probability = params.getInt(prefix + "Probablity", params.getInt(prefix + "Probability", params.getInt(prefix + "Prob", 0)));
-		final boolean checksDistance = params.getInt(prefix + "Check_Dist", 0) == 1;
-		final int highHp = params.getInt(prefix + "HighHP", 0);
 		
-		if (probability == 0)
+		// Retail AI classes spell this parameter three different ways, all present in npcdata, and roll the "Probability" one on a 100 scale. An explicit 0 never casts.
+		final int probability = params.contains(prefix + "Probability") ? (params.getInt(prefix + "Probability") * (SKILL_PROBABILITY_SCALE / PERCENT_SCALE)) : params.getInt(prefix + "Probablity", params.getInt(prefix + "Prob", DEFAULT_SKILL_PROBABILITY));
+		final boolean checksDistance = params.getInt(prefix + "Check_Dist", 0) == 1;
+		if (Rnd.get(SKILL_PROBABILITY_SCALE) >= probability)
 		{
-			final boolean hasAttackHint = (params.getInt(prefix + "AttackSplash", 0) == 1) || (params.getInt(prefix + "MainAttack", 0) == 1) || (params.getInt(prefix + "Target", 0) > 0);
-			if (!checksDistance && (highHp == 0) && !hasAttackHint)
-			{
-				return false;
-			}
+			return false;
 		}
-		else if (Rnd.get(SKILL_PROBABILITY_SCALE) >= probability)
+		
+		// The skill fires only while the HP of its subject, the caster or the target when HPTarget is 1, stays between LowHP and HighHP.
+		final Creature hpSource = (params.getInt(prefix + "HPTarget", 0) == 1) ? target : caster;
+		if (hpSource == null)
+		{
+			return false;
+		}
+		
+		final double hpPercent = (hpSource.getCurrentHp() * 100.0) / hpSource.getMaxHp();
+		if ((hpPercent > params.getInt(prefix + "HighHP", DEFAULT_SKILL_HIGH_HP)) || (hpPercent < params.getInt(prefix + "LowHP", 0)))
 		{
 			return false;
 		}
@@ -1703,24 +1865,9 @@ public class AttackableAI extends CreatureAI
 		if (checksDistance && (target != null))
 		{
 			final int distMin = params.getInt(prefix + "Dist_Min", 0);
-			final int distMax = params.getInt(prefix + "Dist_Max", Integer.MAX_VALUE);
+			final int distMax = params.getInt(prefix + "Dist_Max", DEFAULT_SKILL_DIST_MAX);
 			final int distance = (int) caster.calculateDistance2D(target);
-			if ((distance < distMin) || (distance > distMax))
-			{
-				return false;
-			}
-		}
-		
-		if (highHp > 0)
-		{
-			final int hpTarget = params.getInt(prefix + "HPTarget", 0);
-			final Creature hpSource = (hpTarget == 1) ? caster : target;
-			if (hpSource == null)
-			{
-				return false;
-			}
-			final double hpPercent = (hpSource.getCurrentHp() * 100.0) / hpSource.getMaxHp();
-			if (hpPercent <= highHp)
+			if ((distance < distMin) || (distance >= distMax))
 			{
 				return false;
 			}

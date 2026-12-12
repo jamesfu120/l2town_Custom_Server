@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Note: <b>There is known issue with this packet, it cannot be removed unless game client is restarted!</b>
+ * This packet handles the display of territory information to the client.<br>
+ * Note: There is a known issue where this packet cannot be removed unless the game client is restarted.
  * @author UnAfraid
  */
 public class ExShowTerritory extends ServerPacket
@@ -34,12 +35,23 @@ public class ExShowTerritory extends ServerPacket
 	private final int _maxZ;
 	private final List<ILocational> _vertices = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExShowTerritory} instance.<br>
+	 * This constructor sets the vertical boundaries for the territory.
+	 * @param minZ The minimum Z coordinate.
+	 * @param maxZ The maximum Z coordinate.
+	 */
 	public ExShowTerritory(int minZ, int maxZ)
 	{
 		_minZ = minZ;
 		_maxZ = maxZ;
 	}
 	
+	/**
+	 * Adds a new vertex to the territory.<br>
+	 * This method stores the provided {@code ILocational} object in the internal list.
+	 * @param loc The location to be added as a vertex.
+	 */
 	public void addVertice(ILocational loc)
 	{
 		_vertices.add(loc);

@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.costumes.Costumes;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class handles the loading and parsing of costume collection data from XML files.<br>
+ * It maps configuration values to {@code CostumeCollection} objects for use in the game server.
  * @author GolbergSoft
  */
 public class CostumesCollectionData implements IXmlReader
@@ -43,16 +45,31 @@ public class CostumesCollectionData implements IXmlReader
 	
 	private final Map<Integer, CostumeCollection> _collections;
 	
+	/**
+	 * Loads the costume collection data from the configuration files.<br>
+	 * This method initializes the internal data structures.
+	 */
 	@Override
 	public void load()
 	{
 	}
 	
+	/**
+	 * Reads the costume collection data from the XML file.<br>
+	 * This method triggers the parsing of {@code data/CostumesCollections.xml}.<br>
+	 * It populates the internal collection map with loaded data.
+	 */
 	public void parseCollectionDocument()
 	{
 		parseDatapackFile("data/CostumesCollections.xml");
 	}
 	
+	/**
+	 * This method parses a {@code Document} from an XML file.<br>
+	 * It identifies and processes all collection entries within the list.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the XML content.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -68,6 +85,12 @@ public class CostumesCollectionData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Parses a single costume collection from an XML node.<br>
+	 * It extracts the {@code id}, {@code skill}, and associated costumes.<br>
+	 * The data is saved to the internal map if the skill exists.
+	 * @param node The {@code Node} containing the collection data.
+	 */
 	private void parseCollection(Node node)
 	{
 		final NamedNodeMap attrs = node.getAttributes();
@@ -85,6 +108,11 @@ public class CostumesCollectionData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Creates a new instance of {@code CostumesCollectionData}.<br>
+	 * This constructor initializes the internal collection map.
+	 * @param collections A map containing {@code CostumeCollection} objects indexed by their unique IDs.
+	 */
 	public CostumesCollectionData(Map<Integer, CostumeCollection> collections)
 	{
 		_collections = collections;

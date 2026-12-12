@@ -425,11 +425,13 @@
 		<!-- Scroll for enchanting Event weapon Blue Mackerel: Dual Sword, than can be obtained through the Fishermen's Guild. -->
 		<set name="icon" val="icon.etc_pvppoint_scroll1" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_WP" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="71329" name="Pumpkin Seed" type="EtcItem">
 		<!-- L2 Halloween Honey Pumpkin Event. Double-click to get a little pumpkin. -->
@@ -575,7 +577,7 @@
 		<!-- Summon the cute Antharas Agathion. -->
 		<set name="icon" val="icon.agathion_base" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />

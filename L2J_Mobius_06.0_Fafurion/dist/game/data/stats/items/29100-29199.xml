@@ -966,10 +966,12 @@
 		<!-- Enchant Scroll exclusively for Mermaid Agathion. The scroll increases M. Def. and adds a Special Ability from +4. It can enhance Agathion safely to +3 and enhance up to +10. Unique Abilities level up gradually from +1. -->
 		<set name="icon" val="icon.star_scrl_of_ench_ag" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29184" name="Mermaid's Trace" type="EtcItem">
 		<!-- Mermaid's Trace. Collect 20 and bring them to Dimensional Merchant to exchange for Mermaid Agathion Charm. -->

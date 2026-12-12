@@ -22,7 +22,9 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerHasFort.
+ * Checks if a player belongs to a clan that owns a fort.<br>
+ * This condition is used to verify ownership of specific territory.<br>
+ * It returns {@code true} if the requirements are met.
  * @author MrPoke
  */
 public class ConditionPlayerHasFort extends Condition
@@ -30,8 +32,9 @@ public class ConditionPlayerHasFort extends Condition
 	private final int _fort;
 	
 	/**
-	 * Instantiates a new condition player has fort.
-	 * @param fort the fort
+	 * Creates a new {@code ConditionPlayerHasFort} instance.<br>
+	 * This condition checks if a player possesses a specific fort.
+	 * @param fort The unique identifier for the fort.
 	 */
 	public ConditionPlayerHasFort(int fort)
 	{
@@ -39,8 +42,15 @@ public class ConditionPlayerHasFort extends Condition
 	}
 	
 	/**
-	 * Test impl.
-	 * @return true, if successful
+	 * Checks if the {@code effector} meets the fortress requirements.<br>
+	 * The {@code effector} must be a player to pass this check.<br>
+	 * If the player has no clan, it checks against the required fort ID.<br>
+	 * It returns {@code true} if the player belongs to the correct fortress.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
 	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)

@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritSetTalent;
 
 /**
+ * Handles the initialization of talents for an {@code ElementalSpirit}.<br>
+ * This packet is sent to the client to synchronize talent data.<br>
+ * It processes the initial setup required for the spirit's unique abilities.
  * @author JoeAlisson
  */
 public class ExElementalInitTalent extends ClientPacket

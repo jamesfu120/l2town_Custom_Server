@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
@@ -37,8 +41,10 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger Skill By Skill effect implementation.
- * @author Zealar
+ * This class handles the {@code TriggerSkillBySkill} effect.<br>
+ * It allows a skill to trigger another specific skill upon completion.<br>
+ * It manages the logic for executing these chained skills between entities.
+ * @author Zealar, fruit
  */
 public class TriggerSkillBySkill extends AbstractEffect
 {
@@ -50,17 +56,32 @@ public class TriggerSkillBySkill extends AbstractEffect
 	private final TargetType _targetType;
 	private final boolean _replace;
 	
+	/**
+	 * Creates a new instance of {@code TriggerSkillBySkill}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets up properties like skill IDs, chances, and target types.
+	 * @param params The {@code StatSet} containing all configuration data for this effect.
+	 */
 	public TriggerSkillBySkill(StatSet params)
 	{
 		_castSkillId = params.getInt("castSkillId");
 		_castSkillLevel = params.getInt("castSkillLevel", 0);
 		_chance = params.getInt("chance", 100);
-		_skill = new SkillHolder(params.getInt("skillId", 0), params.getInt("skillLevel", 0));
+		_skill = new SkillHolder(params.getInt("skillId", 0), params.getInt("skillLevel", 1), params.getInt("skillSubLevel", 0));
 		_skillLevelScaleTo = params.getInt("skillLevelScaleTo", 0);
 		_targetType = params.getEnum("targetType", TargetType.class, TargetType.TARGET);
 		_replace = params.getBoolean("replace", true);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It registers a listener to detect when the target finishes casting a skill.<br>
+	 * The logic only proceeds if all required skill IDs and chances are valid.
+	 * @param effector The creature that applies the effect.
+	 * @param effected The creature that receives the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -72,12 +93,26 @@ public class TriggerSkillBySkill extends AbstractEffect
 		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_FINISH_CAST, (OnCreatureSkillFinishCast event) -> onSkillUseEvent(event), this));
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the skill finish cast listener from the {@code effected} creature.<br>
+	 * This ensures that the listener owned by this effect is cleaned up properly.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature that was affected by the effect.
+	 * @param skill The skill associated with the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_SKILL_FINISH_CAST, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * Handles the logic for triggering a skill when another skill finishes casting.<br>
+	 * This method validates the cast skill, chance, and target before triggering the new effect.<br>
+	 * It also handles level scaling and replaces existing effects if configured.
+	 * @param event The {@code OnCreatureSkillFinishCast} event containing the caster and target details.
+	 */
 	private void onSkillUseEvent(OnCreatureSkillFinishCast event)
 	{
 		if (_castSkillId != event.getSkill().getId())
@@ -131,7 +166,7 @@ public class TriggerSkillBySkill extends AbstractEffect
 			final BuffInfo buffInfo = target.asCreature().getEffectList().getBuffInfoBySkillId(_skill.getSkillId());
 			if (buffInfo != null)
 			{
-				triggerSkill = SkillData.getInstance().getSkill(_skill.getSkillId(), Math.min(_skillLevelScaleTo, buffInfo.getSkill().getLevel() + 1));
+				triggerSkill = SkillData.getInstance().getSkill(_skill.getSkillId(), Math.min(_skillLevelScaleTo, buffInfo.getSkill().getLevel() + 1), _skill.getSkillSubLevel());
 				
 				if (event.getCaster().isSkillDisabled(buffInfo.getSkill()))
 				{

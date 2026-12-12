@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * In Search of Fragments of Dimension (634)
+ */
 public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 {
 	// Items
@@ -60,11 +63,11 @@ public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("02.htm"))
+		if (event.equals("02.htm") && st.isCreated())
 		{
 			st.startQuest();
 		}
-		else if (event.equals("05.htm"))
+		else if (event.equals("05.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -104,10 +107,10 @@ public class Q00634_InSearchOfFragmentsOfDimension extends Quest
 			return;
 		}
 		
-		if (getRandom(100) < 8)
+		if (getRandom(100) < 10)
 		{
 			final Player partyMember = st.getPlayer();
-			giveItems(partyMember, DIMENSION_FRAGMENT, (int) ((npc.getLevel() * 0.15) + 2.6));
+			giveItems(partyMember, DIMENSION_FRAGMENT, (int) ((npc.getLevel() * 0.15) + 1.6));
 			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}

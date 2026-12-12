@@ -5,6 +5,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -77,6 +78,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -149,6 +151,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -223,6 +226,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -785,6 +789,8 @@
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="5313" level="9" /> <!-- NPC(party) -Magic Range Long Range DD - Fire -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -1511,7 +1517,7 @@
 				<defence fire="150" water="40" wind="90" earth="90" holy="90" dark="90" default="85" />
 			</attribute>
 			<speed>
-				<walk ground="50" />
+				<walk ground="35" />
 				<run ground="100" />
 			</speed>
 		</stats>
@@ -1551,7 +1557,7 @@
 				<defence fire="150" water="40" wind="90" earth="90" holy="90" dark="90" default="85" />
 			</attribute>
 			<speed>
-				<walk ground="50" />
+				<walk ground="35" />
 				<run ground="100" />
 			</speed>
 		</stats>
@@ -1977,7 +1983,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18846" level="85" type="QuestGuard" name="Kegor">
+	<npc id="18846" level="85" type="FriendlyNpc" name="Kegor">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<skill name="Buff" id="6286" level="1" /> <!-- Bless of Sword -->
@@ -2056,7 +2062,7 @@
 			<height normal="98.5" />
 		</collision>
 	</npc>
-	<npc id="18848" level="85" type="QuestGuard" name="Battalion Leader" title="Jinia Guild">
+	<npc id="18848" level="85" type="FriendlyNpc" name="Battalion Leader" title="Jinia Guild">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<skill name="Skill01_ID" id="4032" level="10" /> <!-- NPC Strike -->
@@ -2097,7 +2103,7 @@
 			<height normal="23.75" />
 		</collision>
 	</npc>
-	<npc id="18849" level="85" type="QuestGuard" name="Legionnaire" title="Jinia Guild">
+	<npc id="18849" level="85" type="FriendlyNpc" name="Legionnaire" title="Jinia Guild">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<skill name="Skill01_ID" id="4032" level="10" /> <!-- NPC Strike -->
@@ -2138,7 +2144,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="18850" level="85" type="QuestGuard" name="Jinia">
+	<npc id="18850" level="85" type="FriendlyNpc" name="Jinia">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<skill name="Skill01_ID" id="6641" level="1" /> <!-- Holy Ball -->
@@ -2179,7 +2185,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="18851" level="85" type="QuestGuard" name="Kegor">
+	<npc id="18851" level="85" type="FriendlyNpc" name="Kegor">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<skill name="Skill01_ID" id="6643" level="1" /> <!-- Holy Strike -->
@@ -2681,6 +2687,7 @@
 	<npc id="18863" level="84" type="Monster" name="Seer Ugoros" title="Tanta Lizardmen">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6426" level="1" /> <!-- Priest's Ire -->
 		</parameters>
 		<race>HUMANOID</race>

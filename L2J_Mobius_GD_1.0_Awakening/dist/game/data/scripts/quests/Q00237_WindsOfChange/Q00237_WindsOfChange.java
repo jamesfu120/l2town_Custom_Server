@@ -1,0 +1,352 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package quests.Q00237_WindsOfChange;
+
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.script.State;
+
+/**
+ * Winds of Change (237)
+ * @author Joxit, Trevor The Third, Mobius
+ */
+public class Q00237_WindsOfChange extends Quest
+{
+	// NPCs
+	private static final int FLAUEN = 30899;
+	private static final int IASON = 30969;
+	private static final int ROMAN = 30897;
+	private static final int MORELYN = 30925;
+	private static final int HELVETICA = 32641;
+	private static final int ATHENIA = 32643;
+	
+	// Items
+	private static final int FLAUENS_LETTER = 14862;
+	private static final int LETTER_TO_HELVETICA = 14863;
+	private static final int LETTER_TO_ATHENIA = 14864;
+	private static final int SUPPORT_CERTIFICATE_HELVETICA = 14865;
+	private static final int SUPPORT_CERTIFICATE_ATHENIA = 14866;
+	
+	// Misc
+	private static final int MIN_LEVEL = 82;
+	
+	// Rewards
+	private static final int EXP_REWARD = 2427030;
+	private static final int SP_REWARD = 278668;
+	private static final int ADENA_REWARD = 499880;
+	private static final int CERTIFICATE_REWARD = 1;
+	
+	public Q00237_WindsOfChange()
+	{
+		super(237);
+		addStartNpc(FLAUEN);
+		addTalkId(FLAUEN, IASON, ROMAN, MORELYN, HELVETICA, ATHENIA);
+		addCondMinLevel(MIN_LEVEL, "30899-00.html");
+		registerQuestItems(FLAUENS_LETTER, LETTER_TO_HELVETICA, LETTER_TO_ATHENIA);
+	}
+	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "30899-02.htm":// FLAUEN
+			case "30899-03.htm":
+			case "30899-04.htm":
+			case "30899-05.htm":
+			case "30969-03.html":// IASON
+			case "30969-03a.html":
+			case "30969-03b.html":
+			case "30969-04.html":
+			case "30969-08.html":
+			case "30969-08a.html":
+			case "30969-08b.html":
+			case "30969-08c.html":
+			case "30897-02.html":// ROMAN
+			case "30925-02.html":// MORELYN
+			{
+				htmltext = event;
+				break;
+			}
+			case "30899-06.html":
+			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
+				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
+				giveItems(player, FLAUENS_LETTER, 1);
+				htmltext = event;
+				break;
+			}
+			case "30969-02.html":
+			{
+				if (!qs.isCond(1) || !hasQuestItems(player, FLAUENS_LETTER))
+				{
+					break;
+				}
+				
+				takeItems(player, FLAUENS_LETTER, -1);
+				htmltext = event;
+				break;
+			}
+			case "30969-05.html":
+			{
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "30897-03.html":
+			{
+				if (qs.isCond(2))
+				{
+					qs.setCond(3, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "30925-03.html":
+			{
+				if (qs.isCond(3))
+				{
+					qs.setCond(4, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "30969-09.html":
+			{
+				if (qs.isCond(4))
+				{
+					giveItems(player, LETTER_TO_HELVETICA, 1);
+					qs.setCond(5, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "30969-10.html":
+			{
+				if (qs.isCond(4))
+				{
+					giveItems(player, LETTER_TO_ATHENIA, 1);
+					qs.setCond(6, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "32641-02.html":
+			{
+				if (!qs.isCond(5) && !qs.isCond(6))
+				{
+					break;
+				}
+				
+				giveAdena(player, ADENA_REWARD, true);
+				giveItems(player, SUPPORT_CERTIFICATE_HELVETICA, CERTIFICATE_REWARD);
+				addExpAndSp(player, EXP_REWARD, SP_REWARD);
+				qs.exitQuest(false, true);
+				htmltext = event;
+				break;
+			}
+			case "32643-02.html":
+			{
+				if (!qs.isCond(5) && !qs.isCond(6))
+				{
+					break;
+				}
+				
+				giveAdena(player, ADENA_REWARD, true);
+				giveItems(player, SUPPORT_CERTIFICATE_ATHENIA, CERTIFICATE_REWARD);
+				addExpAndSp(player, EXP_REWARD, SP_REWARD);
+				qs.exitQuest(false, true);
+				htmltext = event;
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player talker)
+	{
+		String htmltext = getNoQuestMsg(talker);
+		final QuestState qs = getQuestState(talker, true);
+		
+		switch (qs.getState())
+		{
+			case State.CREATED:
+			{
+				if (npc.getId() == FLAUEN)
+				{
+					htmltext = "30899-01.htm";
+					break;
+				}
+				break;
+			}
+			case State.STARTED:
+			{
+				switch (npc.getId())
+				{
+					case FLAUEN:
+					{
+						switch (qs.getCond())
+						{
+							case 1:
+							case 4:
+							{
+								htmltext = "30899-07.html";
+								break;
+							}
+							case 2:
+							{
+								htmltext = "30899-10.html";
+								break;
+							}
+							case 3:
+							{
+								htmltext = "30899-11.html";
+								break;
+							}
+							case 5:
+							case 6:
+							{
+								htmltext = "30899-08.html";
+								break;
+							}
+						}
+						break;
+					}
+					case IASON:
+					{
+						switch (qs.getCond())
+						{
+							case 1:
+							{
+								htmltext = "30969-01.html";
+								break;
+							}
+							case 2:
+							{
+								htmltext = "30969-06.html";
+								break;
+							}
+							case 4:
+							{
+								htmltext = "30969-07.html";
+								break;
+							}
+							case 5:
+							case 6:
+							{
+								htmltext = "30969-11.html";
+								break;
+							}
+						}
+						break;
+					}
+					case ROMAN:
+					{
+						switch (qs.getCond())
+						{
+							case 2:
+							{
+								htmltext = "30897-01.html";
+								break;
+							}
+							case 3:
+							case 4:
+							{
+								htmltext = "30897-04.html";
+								break;
+							}
+						}
+						break;
+					}
+					case MORELYN:
+					{
+						switch (qs.getCond())
+						{
+							case 3:
+							{
+								htmltext = "30925-01.html";
+								break;
+							}
+							case 4:
+							{
+								htmltext = "30925-04.html";
+								break;
+							}
+						}
+						break;
+					}
+					case HELVETICA:
+					{
+						if (qs.isCond(5))
+						{
+							htmltext = "32641-01.html";
+						}
+						else if (qs.isCond(6))
+						{
+							htmltext = "32641-04.html";
+						}
+						break;
+					}
+					case ATHENIA:
+					{
+						if (qs.isCond(5))
+						{
+							htmltext = "32643-04.html";
+						}
+						else if (qs.isCond(6))
+						{
+							htmltext = "32643-01.html";
+						}
+						break;
+					}
+				}
+				break;
+			}
+			case State.COMPLETED:
+			{
+				htmltext = npc.getId() == FLAUEN ? "30899-09.htm" : getAlreadyCompletedMsg(talker);
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+}

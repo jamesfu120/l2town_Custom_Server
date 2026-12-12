@@ -56,6 +56,7 @@ public class Q10358_DividedSakumPoslof extends Quest
 	// Rewards
 	private static final int EXP_REWARD = 750000;
 	private static final int SP_REWARD = 180;
+	private static final int ADENA_REWARD = 105000;
 	
 	public Q10358_DividedSakumPoslof()
 	{
@@ -88,7 +89,14 @@ public class Q10358_DividedSakumPoslof extends Quest
 			}
 			case "33510-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setMemoStateEx(ZOMBIE_WARRIOR, 0);
+				qs.setMemoStateEx(VEELAN_BUGBEAR_WARRIOR, 0);
 				htmltext = event;
 				break;
 			}
@@ -96,6 +104,7 @@ public class Q10358_DividedSakumPoslof extends Quest
 			{
 				if (qs.isCond(4))
 				{
+					giveAdena(player, ADENA_REWARD, true);
 					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
@@ -134,6 +143,7 @@ public class Q10358_DividedSakumPoslof extends Quest
 						if (npc.getId() == LEF)
 						{
 							qs.setCond(3);
+							qs.setMemoStateEx(POSLOF, 0);
 							giveItems(player, SAKUM_SKETCH, 1);
 							htmltext = "33510-05.html";
 						}
@@ -172,35 +182,53 @@ public class Q10358_DividedSakumPoslof extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted())
 		{
-			if (qs.isCond(1))
+			switch (qs.getCond())
 			{
-				int killedZombies = qs.getInt("killed_" + ZOMBIE_WARRIOR);
-				int killedVeelans = qs.getInt("killed_" + VEELAN_BUGBEAR_WARRIOR);
-				if (npc.getId() == ZOMBIE_WARRIOR)
+				case 1:
 				{
-					if (killedZombies < 20)
+					switch (npc.getId())
 					{
-						killedZombies++;
-						qs.set("killed_" + ZOMBIE_WARRIOR, killedZombies);
-						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						case ZOMBIE_WARRIOR:
+						{
+							final int killedZombieWarrior = qs.getMemoStateEx(ZOMBIE_WARRIOR);
+							if (killedZombieWarrior < 20)
+							{
+								qs.setMemoStateEx(ZOMBIE_WARRIOR, killedZombieWarrior + 1);
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							}
+							break;
+						}
+						case VEELAN_BUGBEAR_WARRIOR:
+						{
+							final int killedVeelanBagbearWarrior = qs.getMemoStateEx(VEELAN_BUGBEAR_WARRIOR);
+							if (killedVeelanBagbearWarrior < 23)
+							{
+								qs.setMemoStateEx(VEELAN_BUGBEAR_WARRIOR, killedVeelanBagbearWarrior + 1);
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+							}
+							break;
+						}
 					}
+					
+					final int killedZombieWarriors = qs.getMemoStateEx(ZOMBIE_WARRIOR);
+					final int killedVeelanBagbearWarriors = qs.getMemoStateEx(VEELAN_BUGBEAR_WARRIOR);
+					
+					if ((killedZombieWarriors == 20) && (killedVeelanBagbearWarriors == 23))
+					{
+						qs.setCond(2, true);
+					}
+					break;
 				}
-				else if (killedVeelans < 23)
+				case 3:
 				{
-					killedVeelans++;
-					qs.set("killed_" + VEELAN_BUGBEAR_WARRIOR, killedVeelans);
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					if (npc.getId() == POSLOF)
+					{
+						qs.setMemoStateEx(POSLOF, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						qs.setCond(4);
+					}
+					break;
 				}
-				
-				if ((killedZombies == 20) && (killedVeelans == 23))
-				{
-					qs.setCond(2, true);
-				}
-			}
-			else if (qs.isCond(3) && (npc.getId() == POSLOF))
-			{
-				qs.set("killed_" + POSLOF, 1);
-				qs.setCond(4);
 			}
 		}
 	}
@@ -214,14 +242,14 @@ public class Q10358_DividedSakumPoslof extends Quest
 			if (qs.isCond(1))
 			{
 				final Set<NpcLogListHolder> npcLogList = new HashSet<>(2);
-				npcLogList.add(new NpcLogListHolder(ZOMBIE_WARRIOR, false, qs.getInt("killed_" + ZOMBIE_WARRIOR)));
-				npcLogList.add(new NpcLogListHolder(VEELAN_BUGBEAR_WARRIOR, false, qs.getInt("killed_" + VEELAN_BUGBEAR_WARRIOR)));
+				npcLogList.add(new NpcLogListHolder(ZOMBIE_WARRIOR, false, qs.getMemoStateEx(ZOMBIE_WARRIOR)));
+				npcLogList.add(new NpcLogListHolder(VEELAN_BUGBEAR_WARRIOR, false, qs.getMemoStateEx(VEELAN_BUGBEAR_WARRIOR)));
 				return npcLogList;
 			}
 			else if (qs.isCond(3))
 			{
 				final Set<NpcLogListHolder> npcLogList = new HashSet<>(1);
-				npcLogList.add(new NpcLogListHolder(POSLOF, false, qs.getInt("killed_" + POSLOF)));
+				npcLogList.add(new NpcLogListHolder(POSLOF, false, qs.getMemoStateEx(POSLOF)));
 				return npcLogList;
 			}
 		}

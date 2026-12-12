@@ -1,37 +1,149 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="25_20">
-		<npc id="20640" x="164298" y="68344" z="-3255" heading="51389" respawnDelay="23" /> <!-- Harit Lizardman -->
-		<npc id="20640" x="164467" y="66487" z="-3723" heading="2737" respawnDelay="23" /> <!-- Harit Lizardman -->
-		<npc id="20640" x="165474" y="72040" z="-3146" heading="12919" respawnDelay="23" /> <!-- Harit Lizardman -->
-		<npc id="20640" x="166008" y="65819" z="-3723" heading="770" respawnDelay="23" /> <!-- Harit Lizardman -->
-		<npc id="20641" x="164952" y="71974" z="-3176" heading="45630" respawnDelay="23" /> <!-- Harit Lizardman Grunt -->
-		<npc id="20641" x="165573" y="66445" z="-3722" heading="32349" respawnDelay="23" /> <!-- Harit Lizardman Grunt -->
-		<npc id="20641" x="167600" y="66829" z="-3723" heading="5162" respawnDelay="23" /> <!-- Harit Lizardman Grunt -->
-		<npc id="20642" x="164101" y="67418" z="-3456" heading="0" respawnDelay="23" /> <!-- Harit Lizardman Archer -->
-		<npc id="20642" x="164644" y="65659" z="-3671" heading="459" respawnDelay="23" /> <!-- Harit Lizardman Archer -->
-		<npc id="20642" x="165009" y="70853" z="-3142" heading="50466" respawnDelay="23" /> <!-- Harit Lizardman Archer -->
-		<npc id="20643" x="163879" y="84827" z="-2370" heading="14028" respawnDelay="23" /> <!-- Harit Lizardman Warrior -->
-		<npc id="20643" x="164158" y="86826" z="-2800" heading="0" respawnDelay="23" /> <!-- Harit Lizardman Warrior -->
-		<npc id="20643" x="164290" y="79580" z="-2370" heading="50632" respawnDelay="23" /> <!-- Harit Lizardman Warrior -->
-		<npc id="20643" x="164350" y="80632" z="-2370" heading="41790" respawnDelay="23" /> <!-- Harit Lizardman Warrior -->
-		<npc id="20643" x="164984" y="73806" z="-3088" heading="11287" respawnDelay="23" /> <!-- Harit Lizardman Warrior -->
-		<npc id="20643" x="165850" y="74798" z="-3164" heading="0" respawnDelay="23" /> <!-- Harit Lizardman Warrior -->
-		<npc id="20643" x="166551" y="84996" z="-2088" heading="19354" respawnDelay="23" /> <!-- Harit Lizardman Warrior -->
-		<npc id="20644" x="164460" y="87004" z="-2800" heading="0" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20644" x="165027" y="75640" z="-2799" heading="16864" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20644" x="165029" y="74953" z="-2872" heading="46128" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20644" x="165185" y="80125" z="-2315" heading="5080" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20644" x="165213" y="87702" z="-2472" heading="0" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20644" x="165671" y="72947" z="-3072" heading="32976" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20644" x="165713" y="82231" z="-2017" heading="2707" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20644" x="166031" y="86913" z="-2255" heading="49253" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20644" x="166096" y="83463" z="-2024" heading="44723" respawnDelay="23" /> <!-- Harit Lizardman Shaman -->
-		<npc id="20645" x="164615" y="73136" z="-3108" heading="31985" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
-		<npc id="20645" x="165342" y="74219" z="-3016" heading="0" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
-		<npc id="20645" x="165376" y="87033" z="-2370" heading="7788" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
-		<npc id="20645" x="165796" y="81166" z="-2046" heading="10525" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
-		<npc id="20645" x="165993" y="88314" z="-2370" heading="12693" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
-		<npc id="20645" x="167421" y="86382" z="-2004" heading="56452" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="aden_t25_20_001">
+		<territories>
+			<territory name="aden_t25_20_001" minZ="-3784" maxZ="-3584">
+				<node x="163964" y="65628" />
+				<node x="166260" y="65636" />
+				<node x="167916" y="66900" />
+				<node x="163984" y="66868" />
+			</territory>
+		</territories>
+		<npc id="20630" count="1" respawnTime="95sec" /> <!-- Taik Orc -->
+		<npc id="20632" count="2" respawnTime="95sec" /> <!-- Taik Orc Warrior -->
+		<npc id="20633" count="2" respawnTime="95sec" /> <!-- Taik Orc Shaman -->
+	</spawn>
+	<spawn name="aden_t25_20_002">
+		<territories>
+			<territory name="aden_t25_20_002" minZ="-3456" maxZ="-3006">
+				<node x="163944" y="67316" />
+				<node x="166248" y="67240" />
+				<node x="167016" y="68020" />
+				<node x="166108" y="69692" />
+				<node x="163920" y="69628" />
+			</territory>
+		</territories>
+		<npc id="20632" count="2" respawnTime="95sec" /> <!-- Taik Orc Warrior -->
+		<npc id="20633" count="2" respawnTime="95sec" /> <!-- Taik Orc Shaman -->
+		<npc id="20635" count="2" respawnTime="95sec" /> <!-- Carinkain -->
+	</spawn>
+	<spawn name="aden_t25_20_003">
+		<territories>
+			<territory name="aden_t25_20_003" minZ="-3172" maxZ="-2822">
+				<node x="164036" y="69844" />
+				<node x="166152" y="70024" />
+				<node x="166604" y="72564" />
+				<node x="165796" y="73504" />
+				<node x="164032" y="73700" />
+			</territory>
+		</territories>
+		<npc id="20636" count="2" respawnTime="95sec" /> <!-- Forrest of Mirrors Ghost -->
+		<npc id="20637" count="1" respawnTime="95sec" /> <!-- Forrest of Mirrors Ghost -->
+		<npc id="20638" count="1" respawnTime="95sec" /> <!-- Forrest of Mirrors Ghost -->
+		<npc id="20639" count="2" respawnTime="95sec" /> <!-- Mirror -->
+	</spawn>
+	<spawn name="aden_t25_20_004">
+		<territories>
+			<territory name="aden_t25_20_004" minZ="-3164" maxZ="-2064">
+				<node x="164120" y="74116" />
+				<node x="165344" y="73908" />
+				<node x="166740" y="76632" />
+				<node x="166404" y="80164" />
+				<node x="163956" y="80052" />
+			</territory>
+		</territories>
+		<npc id="20640" count="5" respawnTime="95sec" /> <!-- Harit Lizardman -->
+		<npc id="20641" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Grunt -->
+		<npc id="20642" count="4" respawnTime="95sec" /> <!-- Harit Lizardman Archer -->
+	</spawn>
+	<spawn name="aden_t25_20_005">
+		<territories>
+			<territory name="aden_t25_20_005" minZ="-2464" maxZ="-1864">
+				<node x="164120" y="80292" />
+				<node x="165872" y="80404" />
+				<node x="167452" y="84012" />
+				<node x="165600" y="85244" />
+				<node x="164092" y="83200" />
+			</territory>
+		</territories>
+		<npc id="20643" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Warrior -->
+		<npc id="20644" count="6" respawnTime="95sec" /> <!-- Harit Lizardman Shaman -->
+		<npc id="20645" count="4" respawnTime="95sec" /> <!-- Harit Lizardman Matriarch -->
+	</spawn>
+	<spawn name="aden_t25_20_006">
+		<territories>
+			<territory name="aden_t25_20_006" minZ="-2456" maxZ="-1456">
+				<node x="165740" y="85248" />
+				<node x="167440" y="84144" />
+				<node x="168116" y="85428" />
+				<node x="168104" y="86360" />
+				<node x="167248" y="87112" />
+				<node x="165180" y="87152" />
+			</territory>
+		</territories>
+		<npc id="20643" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Warrior -->
+		<npc id="20645" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Matriarch -->
+	</spawn>
+	<spawn name="aden_t25_20_007">
+		<territories>
+			<territory name="aden_t25_20_007" minZ="-2472" maxZ="-2072">
+				<node x="165084" y="87168" />
+				<node x="166520" y="87708" />
+				<node x="166500" y="88852" />
+				<node x="166092" y="89056" />
+				<node x="164792" y="88724" />
+			</territory>
+		</territories>
+		<npc id="20644" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Shaman -->
+		<npc id="20645" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Matriarch -->
+	</spawn>
+	<spawn name="aden_t25_20_008">
+		<territories>
+			<territory name="aden_t25_20_008" minZ="-2472" maxZ="-2072">
+				<node x="164016" y="84076" />
+				<node x="165680" y="85860" />
+				<node x="165200" y="87056" />
+				<node x="163992" y="85836" />
+			</territory>
+		</territories>
+		<npc id="20644" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Shaman -->
+		<npc id="20645" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Matriarch -->
+	</spawn>
+	<spawn name="aden_t25_20_009">
+		<territories>
+			<territory name="aden_t25_20_009" minZ="-2800" maxZ="-2350">
+				<node x="163968" y="86276" />
+				<node x="164848" y="87272" />
+				<node x="164444" y="88740" />
+				<node x="163980" y="88340" />
+			</territory>
+		</territories>
+		<npc id="20644" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Shaman -->
+		<npc id="20645" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Matriarch -->
+	</spawn>
+	<spawn name="aden_t25_20_010">
+		<territories>
+			<territory name="aden_t25_20_010" minZ="-3596" maxZ="-2996">
+				<node x="164084" y="91016" />
+				<node x="166556" y="90968" />
+				<node x="166836" y="93348" />
+				<node x="164048" y="92112" />
+			</territory>
+		</territories>
+		<npc id="20644" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Shaman -->
+		<npc id="20645" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Matriarch -->
+	</spawn>
+	<spawn name="aden_t25_20_011">
+		<territories>
+			<territory name="aden_t25_20_011" minZ="-3408" maxZ="-2158">
+				<node x="164120" y="92292" />
+				<node x="165380" y="92848" />
+				<node x="166864" y="94368" />
+				<node x="164956" y="94848" />
+				<node x="164040" y="94000" />
+			</territory>
+		</territories>
+		<npc id="20644" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Shaman -->
+		<npc id="20645" count="5" respawnTime="95sec" /> <!-- Harit Lizardman Matriarch -->
 	</spawn>
 </list>

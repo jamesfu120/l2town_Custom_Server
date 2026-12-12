@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.appearance.ExShapeShiftingResult;
 
 /**
+ * Handles the client request to cancel a shape-shifting item transformation.<br>
+ * This packet is sent when a player chooses to stop an active shape-shift effect.
  * @author UnAfraid
  */
 public class RequestExCancelShape_Shifting_Item extends ClientPacket

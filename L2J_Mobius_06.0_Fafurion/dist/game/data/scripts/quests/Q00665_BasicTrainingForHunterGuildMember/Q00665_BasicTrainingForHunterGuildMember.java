@@ -28,16 +28,16 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Basic Training for Hunter Guild Member (665)
  * @URL https://l2wiki.com/Basic_Training_for_Hunter_Guild_Member
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00665_BasicTrainingForHunterGuildMember extends Quest
 {
@@ -93,6 +93,11 @@ public class Q00665_BasicTrainingForHunterGuildMember extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if (player.getFactionLevel(Faction.HUNTERS_GUILD) < 4)
 				{
@@ -116,12 +121,22 @@ public class Q00665_BasicTrainingForHunterGuildMember extends Quest
 			}
 			case "34267-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34267-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
@@ -135,7 +150,7 @@ public class Q00665_BasicTrainingForHunterGuildMember extends Quest
 						if (player.getLevel() >= MIN_LEVEL)
 						{
 							addFactionPoints(player, Faction.HUNTERS_GUILD, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -149,7 +164,7 @@ public class Q00665_BasicTrainingForHunterGuildMember extends Quest
 						if (player.getLevel() >= MIN_LEVEL)
 						{
 							addFactionPoints(player, Faction.HUNTERS_GUILD, 150);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -216,7 +231,7 @@ public class Q00665_BasicTrainingForHunterGuildMember extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

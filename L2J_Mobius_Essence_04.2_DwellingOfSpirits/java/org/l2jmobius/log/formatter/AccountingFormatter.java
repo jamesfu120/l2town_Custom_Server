@@ -30,10 +30,18 @@ import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 
+/**
+ * Formats log records for accounting output.
+ */
 public class AccountingFormatter extends Formatter
 {
 	private static final DateTimeFormatter _dateFormat = DateTimeFormatter.ofPattern("dd MMM H:mm:ss");
 	
+	/**
+	 * Formats a log record for accounting output, prefixing a timestamp and rendering player or client parameters specially.
+	 * @param record the log record to format
+	 * @return the formatted log entry
+	 */
 	@Override
 	public String format(LogRecord record)
 	{
@@ -75,7 +83,8 @@ public class AccountingFormatter extends Formatter
 						{
 							if (client.getPlayer() != null)
 							{
-								StringUtil.append(output, client.getPlayer().getName(), "(", String.valueOf(client.getPlayer().getObjectId()), ") ");
+								final Player clientPlayer = client.getPlayer();
+								StringUtil.append(output, clientPlayer.getName(), "(", String.valueOf(clientPlayer.getObjectId()), ") ");
 							}
 							break;
 						}

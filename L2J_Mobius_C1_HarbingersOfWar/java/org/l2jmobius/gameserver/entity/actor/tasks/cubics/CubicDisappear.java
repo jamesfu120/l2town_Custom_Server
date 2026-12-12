@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.cubics;
 import org.l2jmobius.gameserver.entity.actor.instance.Cubic;
 
 /**
- * Cubic disappear task.
+ * Handles the logic for making a {@code Cubic} entity disappear.<br>
+ * This task is executed to remove the object from the game world.
  * @author Zoey76
  */
 public class CubicDisappear implements Runnable
 {
 	private final Cubic _cubic;
 	
+	/**
+	 * Creates a new {@code CubicDisappear} task.<br>
+	 * This constructor initializes the task with a specific {@code Cubic} object.
+	 * @param cubic The {@code Cubic} instance to be processed by this task.
+	 */
 	public CubicDisappear(Cubic cubic)
 	{
 		_cubic = cubic;
@@ -36,7 +42,7 @@ public class CubicDisappear implements Runnable
 	{
 		if (_cubic != null)
 		{
-			_cubic.getOwner().removeCubic(_cubic.getId());
+			_cubic.getOwner().getCubicList().remove(_cubic.getId());
 			_cubic.getOwner().broadcastUserInfo();
 		}
 	}

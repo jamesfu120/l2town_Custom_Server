@@ -38,8 +38,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Venom AI on Rune Castle.
- * @author nonom, MELERIX
+ * This class defines the artificial intelligence behavior for {@code Venom} NPCs located in Rune Castle.<br>
+ * It handles the specific logic and actions these entities perform within their designated area.
+ * @author nonom, MELERIX, Mobius
  */
 public class Venom extends Script
 {
@@ -86,7 +87,6 @@ public class Venom extends Script
 	private Location _loc;
 	
 	private boolean _aggroMode = false;
-	private boolean _prisonIsOpen = false;
 	
 	// @formatter:off
 	private static final int[] TARGET_TELEPORTS_OFFSET =
@@ -97,6 +97,11 @@ public class Venom extends Script
 	
 	private static List<Player> _targets = new ArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code Venom} class.<br>
+	 * This constructor initializes all necessary NPC IDs and event listeners.<br>
+	 * It also checks if the prison is open based on the current siege date.
+	 */
 	private Venom()
 	{
 		addStartNpc(DUNGEON_KEEPER, TELEPORT_CUBE);
@@ -109,50 +114,17 @@ public class Venom extends Script
 		addAggroRangeEnterId(VENOM);
 		setCastleSiegeStartId(this::onSiegeStart, CASTLE);
 		setCastleSiegeFinishId(this::onSiegeFinish, CASTLE);
-		
-		final long currentTime = System.currentTimeMillis();
-		final long startSiegeDate = CastleManager.getInstance().getCastleById(CASTLE).getSiegeDate().getTimeInMillis();
-		if ((currentTime > (startSiegeDate - (HOURS_BEFORE * 360000))) && (currentTime < startSiegeDate))
-		{
-			_prisonIsOpen = true;
-		}
 	}
 	
+	/**
+	 * Handles specific script events for the Venom NPC.<br>
+	 * This method processes logic for tower checks, raid status, and cube despawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onFirstTalk(Npc npc, Player player)
-	{
-		return npc.getId() + ".html";
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player talker)
-	{
-		switch (npc.getId())
-		{
-			case TELEPORT_CUBE:
-			{
-				talker.teleToLocation(TeleportWhereType.TOWN);
-				break;
-			}
-			case DUNGEON_KEEPER:
-			{
-				if (_prisonIsOpen)
-				{
-					talker.teleToLocation(TELEPORT);
-				}
-				else
-				{
-					return "35506-02.html";
-				}
-				break;
-			}
-		}
-		
-		return super.onTalk(npc, talker);
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -162,8 +134,8 @@ public class Venom extends Script
 				{
 					changeLocation(MoveTo.THRONE);
 					_massymore.broadcastSay(ChatType.NPC_SHOUT, "Oh no! The defenses have failed. It is too dangerous to remain inside the castle. Flee! Every man for himself!");
-					cancelQuestTimer("tower_check", npc, null);
-					startQuestTimer("raid_check", 10000, npc, null, true);
+					cancelScriptTimer("tower_check", npc);
+					startScriptTimer("raid_check", 10000, npc, true);
 				}
 				break;
 			}
@@ -184,10 +156,66 @@ public class Venom extends Script
 				break;
 			}
 		}
-		
-		return event;
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and an {@code Npc}.<br>
+	 * It returns the path to the dialogue file based on the {@code Npc} ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML file path for the dialogue.
+	 */
+	@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		return npc.getId() + ".html";
+	}
+	
+	/**
+	 * Handles the interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks the {@code Npc} ID to perform specific actions like teleporting.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A string representing the dialogue or action result.
+	 */
+	@Override
+	public String onTalk(Npc npc, Player talker)
+	{
+		switch (npc.getId())
+		{
+			case TELEPORT_CUBE:
+			{
+				talker.teleToLocation(TeleportWhereType.TOWN);
+				break;
+			}
+			case DUNGEON_KEEPER:
+			{
+				// The prison opens 24 hours before the siege starts.
+				final long siegeDate = CastleManager.getInstance().getCastleById(CASTLE).getSiegeDate().getTimeInMillis();
+				final long currentTime = System.currentTimeMillis();
+				if ((currentTime > (siegeDate - (HOURS_BEFORE * 3600000L))) && (currentTime < siegeDate))
+				{
+					talker.teleToLocation(TELEPORT);
+				}
+				else
+				{
+					return "35506-02.html";
+				}
+				break;
+			}
+		}
+		
+		return super.onTalk(npc, talker);
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} enters the aggro range of a {@code Player}.<br>
+	 * This method determines if the {@code Player} should be added to the target list.<br>
+	 * It ignores actions if {@code isSummon} is {@code true}.
+	 * @param npc The {@code Npc} entity that entered the aggro range.
+	 * @param player The {@code Player} who triggered the aggro.
+	 * @param isSummon A boolean indicating if the action was triggered by a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -202,20 +230,32 @@ public class Venom extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a castle siege begins.<br>
+	 * It resets the AI state and prepares the {@code _venom} entity.<br>
+	 * The {@code _venom} entity is healed and its skills are enabled.
+	 * @param event The {@code OnCastleSiegeStart} event data.
+	 */
 	public void onSiegeStart(OnCastleSiegeStart event)
 	{
 		_aggroMode = true;
-		_prisonIsOpen = false;
 		if ((_venom != null) && !_venom.isDead())
 		{
 			_venom.setCurrentHp(_venom.getMaxHp());
 			_venom.setCurrentMp(_venom.getMaxMp());
 			_venom.enableSkill(VENOM_TELEPORT.getSkill());
 			_venom.enableSkill(RANGE_TELEPORT.getSkill());
-			startQuestTimer("tower_check", 30000, _venom, null, true);
+			startScriptTimer("tower_check", 30000, _venom, true);
 		}
 	}
 	
+	/**
+	 * This method is called when a castle siege ends.<br>
+	 * It resets the {@code _aggroMode} to {@code false}.<br>
+	 * If the {@code _venom} entity is alive, it moves to the prison and disables specific skills.<br>
+	 * It also updates the status to {@code ALIVE} and cancels active quest timers.
+	 * @param event The {@code OnCastleSiegeFinish} event data.
+	 */
 	public void onSiegeFinish(OnCastleSiegeFinish event)
 	{
 		_aggroMode = false;
@@ -227,10 +267,17 @@ public class Venom extends Script
 		}
 		
 		updateStatus(ALIVE);
-		cancelQuestTimer("tower_check", _venom, null);
-		cancelQuestTimer("raid_check", _venom, null);
+		cancelScriptTimer("tower_check", _venom);
+		cancelScriptTimer("raid_check", _venom);
 	}
 	
+	/**
+	 * Handles logic after a specific skill is cast by an {@code Npc}.<br>
+	 * This method checks the {@code Skill} ID to trigger teleports or stop aggression.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted or involved in the skill.
+	 * @param skill The {@code Skill} object used for the calculation.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -273,6 +320,12 @@ public class Venom extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors for the {@code DUNGEON_KEEPER} and {@code VENOM} NPCs.<br>
+	 * It also handles reviving the NPC or deleting it if its status is {@code DEAD}.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -310,6 +363,14 @@ public class Venom extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method determines which skill the {@code Npc} should cast based on health and distance.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -336,6 +397,15 @@ public class Venom extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * Updates the status to {@code DEAD}.<br>
+	 * Broadcasts a specific message to all players.<br>
+	 * Spawns a teleport cube if the siege is not active.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -344,15 +414,17 @@ public class Venom extends Script
 		if (!CastleManager.getInstance().getCastleById(CASTLE).getSiege().isInProgress())
 		{
 			final Npc cube = addSpawn(TELEPORT_CUBE, CUBE, false, 0);
-			startQuestTimer("cube_despawn", 120000, cube, null);
+			startScriptTimer("cube_despawn", 120000, cube);
 		}
 		
-		cancelQuestTimer("raid_check", npc, null);
+		cancelScriptTimer("raid_check", npc);
 	}
 	
 	/**
-	 * Alters the Venom location
-	 * @param loc enum
+	 * Updates the current location of the venom entity.<br>
+	 * This method handles moving the venom to specific areas like the throne or prison.<br>
+	 * It also manages spawning a new venom if the current one is dead or missing.
+	 * @param loc The {@code MoveTo} destination type to determine the target area.
 	 */
 	private void changeLocation(MoveTo loc)
 	{
@@ -374,8 +446,8 @@ public class Venom extends Script
 					_venom.teleToLocation(DUNGEON, false);
 				}
 				
-				cancelQuestTimer("raid_check", _venom, null);
-				cancelQuestTimer("tower_check", _venom, null);
+				cancelScriptTimer("raid_check", _venom);
+				cancelScriptTimer("tower_check", _venom);
 				break;
 			}
 		}
@@ -383,6 +455,12 @@ public class Venom extends Script
 		_loc.setLocation(_venom.getLocation());
 	}
 	
+	/**
+	 * Moves a target player to a random location.<br>
+	 * This method checks if the {@code Player} is alive before teleporting.<br>
+	 * It also resets the player's AI intention to idle.
+	 * @param player The {@code Player} object to be teleported.
+	 */
 	private void teleportTarget(Player player)
 	{
 		if ((player != null) && !player.isDead())
@@ -394,8 +472,10 @@ public class Venom extends Script
 	}
 	
 	/**
-	 * Checks if Venom is Alive or Dead
-	 * @return status
+	 * Checks the current status of the Venom.<br>
+	 * It retrieves the value from {@code GlobalVariablesManager}.<br>
+	 * If no variable exists, it initializes it to {@code 0}.
+	 * @return The current status as an {@code int}.
 	 */
 	private int checkStatus()
 	{
@@ -413,8 +493,9 @@ public class Venom extends Script
 	}
 	
 	/**
-	 * Update the Venom status
-	 * @param status the new status. 0 = ALIVE, 1 = DEAD.
+	 * Updates the global status of the Venom.<br>
+	 * This method saves the new value to the {@code GlobalVariablesManager}.
+	 * @param status The new status value to be stored as a string.
 	 */
 	private void updateStatus(int status)
 	{
@@ -427,6 +508,11 @@ public class Venom extends Script
 		PRISON
 	}
 	
+	/**
+	 * This is the entry point for the {@code Venom} script.<br>
+	 * It initializes a new instance of the {@code Venom} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Venom();

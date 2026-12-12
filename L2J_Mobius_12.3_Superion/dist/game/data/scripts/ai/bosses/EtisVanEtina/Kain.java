@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class defines the artificial intelligence behavior for the boss {@code Kain}.<br>
+ * It handles the logic for combat actions and skill usage during encounters.
  * @author NviX
  */
 public class Kain extends Script
@@ -44,14 +46,26 @@ public class Kain extends Script
 	private static final SkillHolder BANE_BLADE = new SkillHolder(32010, 1);
 	private static final SkillHolder SPINNING_SHADOW = new SkillHolder(32011, 1);
 	
+	/**
+	 * Initializes the {@code Kain} script.<br>
+	 * Registers the required attack and spell IDs for the NPC.
+	 */
 	private Kain()
 	{
 		addAttackId(KAIN_VAN_HALTER);
 		addSpellFinishedId(KAIN_VAN_HALTER);
 	}
 	
+	/**
+	 * This method handles specific events for the {@code Kain} script.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"}.<br>
+	 * If so, it calls {@code manageSkills(npc)} when the {@code npc} is not {@code null}.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -64,10 +78,18 @@ public class Kain extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on current health and damage.<br>
+	 * It also triggers skill management for specific NPCs.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -98,11 +120,26 @@ public class Kain extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method recalculates behavior based on the last attack.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt in the last hit.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat data.<br>
+	 * This method recalculates aggro values and tracks the primary target.
+	 * @param attacker The {@code Creature} that dealt damage.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt by the attacker.
+	 * @param aggro The current aggro value of the target.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -125,12 +162,26 @@ public class Kain extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} finishes.<br>
+	 * It handles the logic that occurs immediately after the skill ends.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted or involved.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills.<br>
+	 * This method checks if the {@code Npc} is eligible to use a skill.<br>
+	 * It updates quest variables based on nearby targets.<br>
+	 * It selects a random skill from the available set to cast at a target.
+	 * @param npc The {@code Npc} instance that will perform the actions.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -185,6 +236,11 @@ public class Kain extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Kain} class.<br>
+	 * It initializes a new instance of the {@code Kain} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Kain();

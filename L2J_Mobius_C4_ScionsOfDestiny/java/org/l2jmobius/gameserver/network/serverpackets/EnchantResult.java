@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to communicate the outcome of an enchantment attempt.<br>
+ * It contains information regarding whether the process succeeded or failed.
+ */
 public class EnchantResult extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * Creates a new {@code EnchantResult} object.<br>
+	 * This constructor sets the final result value for the enchantment process.
+	 * @param result The integer value representing the outcome of the enchantment.
+	 */
 	public EnchantResult(int result)
 	{
 		_result = result;

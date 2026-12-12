@@ -29,6 +29,10 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.communitybbs.TopicConstructorType;
 import org.l2jmobius.gameserver.communitybbs.Manager.TopicBBSManager;
 
+/**
+ * Represents a single discussion topic within the community bulletin board.<br>
+ * This class handles the data and logic for individual forum threads.
+ */
 public class Topic
 {
 	private static final Logger LOGGER = Logger.getLogger(Topic.class.getName());
@@ -46,15 +50,17 @@ public class Topic
 	private final int _cReply;
 	
 	/**
-	 * @param ct
-	 * @param id
-	 * @param fid
-	 * @param name
-	 * @param date
-	 * @param oname
-	 * @param oid
-	 * @param type
-	 * @param cReply
+	 * Creates a new {@code Topic} instance and registers it with the manager.<br>
+	 * If the constructor type is set to {@code CREATE}, the topic is saved to the database.
+	 * @param ct The {@code TopicConstructorType} used to determine if the topic should be saved.
+	 * @param id The unique identifier for the topic.
+	 * @param fid The identifier of the forum where this topic belongs.
+	 * @param name The display name of the topic.
+	 * @param date The timestamp of when the topic was created.
+	 * @param oname The name of the user who owns the topic.
+	 * @param oid The unique identifier of the owner.
+	 * @param type The category or classification type of the topic.
+	 * @param cReply The current count of replies for this topic.
 	 */
 	public Topic(TopicConstructorType ct, int id, int fid, String name, long date, String oname, int oid, int type, int cReply)
 	{
@@ -74,6 +80,11 @@ public class Topic
 		}
 	}
 	
+	/**
+	 * Saves the current {@code Topic} data into the database.<br>
+	 * This method uses a {@code PreparedStatement} to execute an {@code INSERT} query.<br>
+	 * It logs a warning if any error occurs during the database operation.
+	 */
 	private void insertindb()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -96,33 +107,57 @@ public class Topic
 	}
 	
 	/**
-	 * @return the topic Id
+	 * Retrieves the unique identifier of this {@code Topic}.
+	 * @return The {@code int} value of the ID.
 	 */
 	public int getID()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the forum. <br>
+	 * This value links the {@code Topic} to its parent forum.
+	 * @return The integer ID of the forum.
+	 */
 	public int getForumID()
 	{
 		return _forumId;
 	}
 	
 	/**
-	 * @return the topic name
+	 * Retrieves the name of the topic.<br>
+	 * This method returns the {@code _topicName} field.
+	 * @return The name of the topic as a {@code String}.
 	 */
 	public String getName()
 	{
 		return _topicName;
 	}
 	
+	/**
+	 * Retrieves the name of the owner for this {@code Topic}.
+	 * @return The name of the owner as a {@code String}.
+	 */
 	public String getOwnerName()
 	{
 		return _ownerName;
 	}
 	
 	/**
-	 * @param f
+	 * Retrieves the object id of the owner for this {@code Topic}.
+	 * @return The object id of the owner as an {@code int}.
+	 */
+	public int getOwnerId()
+	{
+		return _ownerId;
+	}
+	
+	/**
+	 * Deletes the current {@code Topic} from the database.<br>
+	 * This method removes the topic from the manager and the associated forum.<br>
+	 * It also executes a SQL query to delete the record from the table.
+	 * @param f The {@code Forum} object where the topic is located.
 	 */
 	public void deleteme(Forum f)
 	{
@@ -142,7 +177,9 @@ public class Topic
 	}
 	
 	/**
-	 * @return the topic date
+	 * Retrieves the date associated with this {@code Topic}.<br>
+	 * The value is returned as a {@code long}.
+	 * @return The date of the topic.
 	 */
 	public long getDate()
 	{

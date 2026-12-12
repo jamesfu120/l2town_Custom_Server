@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Aden Faction Npc AI
+ * This class defines the artificial intelligence behavior for NPCs in the {@code Herphah} area.<br>
+ * It handles specific actions and logic for entities belonging to the Aden faction.
  * @author NightBR
  * @date 2019-03-27
  */
@@ -43,6 +44,10 @@ public class Herphah extends Script
 		"Npcdialog1.herphah_ep50_greeting_3"
 	};
 	
+	/**
+	 * Private constructor for the {@code Herphah} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Herphah()
 	{
 		addStartNpc(HERPHAH);
@@ -50,6 +55,15 @@ public class Herphah extends Script
 		addFirstTalkId(HERPHAH);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Herphah} NPC.<br>
+	 * It checks if the provided {@code event} matches a known HTML file.<br>
+	 * If it matches, the method returns that event string.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The matching event string or {@code null} if no match is found.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -75,6 +89,13 @@ public class Herphah extends Script
 		}
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the dialogue file to be displayed.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} containing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -83,6 +104,11 @@ public class Herphah extends Script
 		return "34362.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Herphah} class.<br>
+	 * It initializes a new instance of the {@code Herphah} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Herphah();

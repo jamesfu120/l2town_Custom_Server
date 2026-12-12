@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the AI behavior for monsters within the {@code UndergroundLabyrinth} area.<br>
+ * It extends {@code Script} to define specific actions and logic for these entities.
  * @author Mobius
  * @URL https://l2central.info/essence/articles/1440.html?lang=en
  */
@@ -42,17 +44,33 @@ public class UndergroundLabyrinthMonsters extends Script
 	// Item
 	private static final int MARK_OF_REPENTANCE = 97783;
 	
+	/**
+	 * Initializes the monster IDs for this script.<br>
+	 * It registers the specific {@code MONSTERS} array to the system.
+	 */
 	private UndergroundLabyrinthMonsters()
 	{
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * This method handles the logic triggered when an {@code Npc} is killed.<br>
+	 * It rewards the {@code Player} who dealt the killing blow.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the kill was from a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		giveItems(killer.asPlayer(), MARK_OF_REPENTANCE, 1);
 	}
 	
+	/**
+	 * This is the entry point for the {@code UndergroundLabyrinthMonsters} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new UndergroundLabyrinthMonsters();

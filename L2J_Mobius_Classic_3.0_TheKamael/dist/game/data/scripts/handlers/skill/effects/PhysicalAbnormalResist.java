@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of physical abnormal resistance effects.<br>
+ * This class modifies the {@code Stat} values related to physical abnormality protection.
  * @author Sdw
  */
 public class PhysicalAbnormalResist extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code PhysicalAbnormalResist} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies changes to the {@code Stat.ABNORMAL_RESIST_PHYSICAL} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public PhysicalAbnormalResist(StatSet params)
 	{
 		super(params, Stat.ABNORMAL_RESIST_PHYSICAL);

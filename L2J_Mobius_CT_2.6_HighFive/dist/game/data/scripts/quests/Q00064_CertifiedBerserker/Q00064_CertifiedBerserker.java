@@ -156,7 +156,7 @@ public class Q00064_CertifiedBerserker extends Quest
 			{
 				if (qs.isMemoState(5))
 				{
-					takeItems(player, MESSAGE_PLATE, 1);
+					takeItems(player, MESSAGE_PLATE, -1);
 					qs.setMemoState(6);
 					qs.setCond(8, true);
 					htmltext = event;
@@ -167,7 +167,7 @@ public class Q00064_CertifiedBerserker extends Quest
 			{
 				if (qs.isMemoState(10))
 				{
-					takeItems(player, HARKILGAMEDS_LETTER, 1);
+					takeItems(player, HARKILGAMEDS_LETTER, -1);
 					giveItems(player, TENAINS_RECOMMENDATION, 1);
 					qs.setMemoState(11);
 					qs.setCond(14, true);
@@ -357,8 +357,8 @@ public class Q00064_CertifiedBerserker extends Quest
 						}
 						else
 						{
-							takeItems(player, REPORT_EAST, 1);
-							takeItems(player, REPORT_NORTH, 1);
+							takeItems(player, REPORT_EAST, -1);
+							takeItems(player, REPORT_NORTH, -1);
 							qs.setMemoState(8);
 							qs.setCond(11, true);
 							htmltext = "32200-03.html";

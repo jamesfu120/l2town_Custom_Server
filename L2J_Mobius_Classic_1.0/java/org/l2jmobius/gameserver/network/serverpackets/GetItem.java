@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to provide information about a specific {@code Item}.<br>
+ * It allows the game client to retrieve and display item details from the server.
+ */
 public class GetItem extends ServerPacket
 {
 	private final Item _item;
 	private final int _playerId;
 	
+	/**
+	 * Creates a new {@code GetItem} packet.<br>
+	 * This packet sends an {@code Item} to a specific player.
+	 * @param item The {@code Item} object to be sent.
+	 * @param playerId The unique ID of the player receiving the item.
+	 */
 	public GetItem(Item item, int playerId)
 	{
 		_item = item;

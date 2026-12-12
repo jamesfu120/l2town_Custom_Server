@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.MercTicketManager;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles a request from the client to retrieve an item from a {@code Pet}.<br>
+ * This packet is used to process interactions where a player attempts to access a pet's inventory.
+ */
 public class RequestPetGetItem extends ClientPacket
 {
 	private int _objectId;

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00356_DigUpTheSeaOfSpores;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Dig Up the Sea of Spores! (356)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00356_DigUpTheSeaOfSpores extends Quest
 {
@@ -73,22 +77,22 @@ public class Q00356_DigUpTheSeaOfSpores extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30717-02.htm":
-			case "30717-03.htm":
-			case "30717-04.htm":
-			case "30717-10.html":
-			case "30717-18.html":
+			case "magister_gauen_q0356_03.htm":
+			case "magister_gauen_q0356_04.htm":
+			case "magister_gauen_q0356_05.htm":
+			case "magister_gauen_q0356_11.html":
+			case "magister_gauen_q0356_15.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30717-05.htm":
+			case "magister_gauen_q0356_06.htm":
 			{
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30717-09.html":
+			case "magister_gauen_q0356_12.html":
 			{
 				addExpAndSp(player, 31850, 0);
 				takeItems(player, CARNIVORE_SPORE, -1);
@@ -96,13 +100,13 @@ public class Q00356_DigUpTheSeaOfSpores extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30717-11.html":
+			case "magister_gauen_q0356_19.html":
 			{
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
 			}
-			case "30717-14.html":
+			case "magister_gauen_q0356_14.html":
 			{
 				addExpAndSp(player, 45500, 2600);
 				qs.exitQuest(true, true);
@@ -116,22 +120,56 @@ public class Q00356_DigUpTheSeaOfSpores extends Quest
 				if (value < 20)
 				{
 					adena = 44000;
-					htmltext = "30717-15.html";
+					htmltext = "magister_gauen_q0356_16.html";
 				}
 				else if (value < 70)
 				{
 					adena = 20950;
-					htmltext = "30717-16.html";
+					htmltext = "magister_gauen_q0356_17.html";
 				}
 				else
 				{
 					adena = 10400;
-					htmltext = "30717-17.html";
+					htmltext = "magister_gauen_q0356_18.html";
 				}
 				
 				giveAdena(player, adena, true);
 				qs.exitQuest(true, true);
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "magister_gauen_q0356_02.htm" : "magister_gauen_q0356_01.htm";
+		}
+		else if (qs.isStarted())
+		{
+			final boolean hasAllHerbSpores = (getQuestItemsCount(player, HERBIVOROUS_SPORE) >= 50);
+			final boolean hasAllCarnSpores = (getQuestItemsCount(player, CARNIVORE_SPORE) >= 50);
+			if (hasAllHerbSpores && hasAllCarnSpores)
+			{
+				htmltext = "magister_gauen_q0356_10.html";
+			}
+			else if (hasAllCarnSpores)
+			{
+				htmltext = "magister_gauen_q0356_09.html";
+			}
+			else if (hasAllHerbSpores)
+			{
+				htmltext = "magister_gauen_q0356_08.html";
+			}
+			else
+			{
+				htmltext = "magister_gauen_q0356_07.html";
 			}
 		}
 		
@@ -149,50 +187,17 @@ public class Q00356_DigUpTheSeaOfSpores extends Quest
 		
 		final int dropItem = ((npc.getId() == ROTTING_TREE) ? HERBIVOROUS_SPORE : CARNIVORE_SPORE);
 		final int otherItem = ((dropItem == HERBIVOROUS_SPORE) ? CARNIVORE_SPORE : HERBIVOROUS_SPORE);
-		if (giveItemRandomly(qs.getPlayer(), npc, dropItem, 1, 50, MONSTER_DROP_CHANCES.get(npc.getId()), true))
+		if (!giveItemRandomly(killer, npc, dropItem, 1, 50, MONSTER_DROP_CHANCES.get(npc.getId()), true))
 		{
-			if (getQuestItemsCount(killer, otherItem) >= 50)
-			{
-				qs.setCond(3);
-			}
-			else
-			{
-				qs.setCond(2);
-			}
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "30717-01.htm" : "30717-06.htm";
-		}
-		else if (qs.isStarted())
-		{
-			final boolean hasAllHerbSpores = (getQuestItemsCount(player, HERBIVOROUS_SPORE) >= 50);
-			final boolean hasAllCarnSpores = (getQuestItemsCount(player, CARNIVORE_SPORE) >= 50);
-			if (hasAllHerbSpores && hasAllCarnSpores)
-			{
-				htmltext = "30717-13.html";
-			}
-			else if (hasAllCarnSpores)
-			{
-				htmltext = "30717-12.html";
-			}
-			else if (hasAllHerbSpores)
-			{
-				htmltext = "30717-08.html";
-			}
-			else
-			{
-				htmltext = "30717-07.html";
-			}
+			return;
 		}
 		
-		return htmltext;
+		// Retail moves the journal on only once the sac being filled is full.
+		if (getQuestItemsCount(killer, dropItem) < 50)
+		{
+			return;
+		}
+		
+		qs.setCond((getQuestItemsCount(killer, otherItem) >= 50) ? 3 : 2, true);
 	}
 }

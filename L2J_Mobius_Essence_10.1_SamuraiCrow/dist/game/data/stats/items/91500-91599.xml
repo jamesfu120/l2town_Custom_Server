@@ -11,6 +11,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6883" min="1" max="1" chance="100" /> <!-- Recipe: Basalt Battlehammer (30%) -->
 			<item id="92864" min="25" max="25" chance="100" /> <!-- Basalt Battlehammer Head -->
@@ -27,6 +28,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6885" min="1" max="1" chance="100" /> <!-- Recipe: Imperial Staff (30%) -->
 			<item id="92865" min="25" max="25" chance="100" /> <!-- Imperial Staff Head -->
@@ -43,6 +45,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6887" min="1" max="1" chance="100" /> <!-- Recipe: Angel Slayer (30%) -->
 			<item id="92866" min="25" max="25" chance="100" /> <!-- Angel Slayer Blade -->
@@ -59,6 +62,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6891" min="1" max="1" chance="100" /> <!-- Recipe: Dragon Hunter Axe (30%) -->
 			<item id="92867" min="25" max="25" chance="100" /> <!-- Dragon Hunter Axe Blade -->
@@ -75,6 +79,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6893" min="1" max="1" chance="100" /> <!-- Recipe: Saint Spear (30%) -->
 			<item id="92868" min="25" max="25" chance="100" /> <!-- Saint Spear Blade -->
@@ -91,6 +96,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6895" min="1" max="1" chance="100" /> <!-- Recipe: Demon Splinter (30%) -->
 			<item id="92869" min="25" max="25" chance="100" /> <!-- Demon Splinter Blade -->
@@ -107,6 +113,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6897" min="1" max="1" chance="100" /> <!-- Recipe: Heaven's Divider (30%) -->
 			<item id="92870" min="25" max="25" chance="100" /> <!-- Heaven's Divider Edge -->
@@ -123,6 +130,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6899" min="1" max="1" chance="100" /> <!-- Recipe: Arcana Mace (30%) -->
 			<item id="92871" min="25" max="25" chance="100" /> <!-- Arcana Mace Head -->
@@ -139,6 +147,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="7580" min="1" max="1" chance="100" /> <!-- Recipe: Draconic Bow (30%) -->
 			<item id="92889" min="25" max="25" chance="100" /> <!-- Draconic Bow Shaft -->
@@ -155,6 +164,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6853" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Imperial Crusader Breastplate (30%) -->
 			<item id="92875" min="35" max="35" chance="100" /> <!-- Sealed Imperial Crusader Breastplate Part -->
@@ -171,6 +181,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6855" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Imperial Crusader Gaiters (30%) -->
 			<item id="92876" min="35" max="35" chance="100" /> <!-- Sealed Imperial Crusader Gaiters Pattern -->
@@ -187,6 +198,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6857" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Imperial Crusader Gauntlets (30%) -->
 			<item id="92877" min="35" max="35" chance="100" /> <!-- Sealed Imperial Crusader Gauntlet Design -->
@@ -203,6 +215,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6859" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Imperial Crusader Boots (30%) -->
 			<item id="92878" min="35" max="35" chance="100" /> <!-- Sealed Imperial Crusader Boot Design -->
@@ -219,6 +232,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6861" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Imperial Crusader Shield (30%) -->
 			<item id="92879" min="35" max="35" chance="100" /> <!-- Sealed Imperial Crusader Shield Fragment -->
@@ -235,6 +249,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6863" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Imperial Crusader Helmet (30%) -->
 			<item id="92880" min="35" max="35" chance="100" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
@@ -251,6 +266,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6865" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Draconic Leather Armor (30%) -->
 			<item id="92881" min="35" max="35" chance="100" /> <!-- Sealed Draconic Leather Armor Part -->
@@ -267,6 +283,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6867" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Draconic Leather Gloves (30%) -->
 			<item id="92882" min="35" max="35" chance="100" /> <!-- Sealed Draconic Leather Glove Fabric -->
@@ -283,6 +300,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6869" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Draconic Leather Boots (30%) -->
 			<item id="92883" min="35" max="35" chance="100" /> <!-- Sealed Draconic Leather Boots Design -->
@@ -299,6 +317,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6871" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Draconic Leather Helmet (30%) -->
 			<item id="92884" min="35" max="35" chance="100" /> <!-- Sealed Draconic Leather Helmet Pattern -->
@@ -315,6 +334,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6873" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Major Arcana Robe (30%) -->
 			<item id="92885" min="35" max="35" chance="100" /> <!-- Sealed Major Arcana Robe Part -->
@@ -331,6 +351,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6875" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Major Arcana Gloves (30%) -->
 			<item id="92886" min="35" max="35" chance="100" /> <!-- Sealed Major Arcana Gloves Fabric -->
@@ -347,6 +368,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6877" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Major Arcana Boots (30%) -->
 			<item id="92887" min="35" max="35" chance="100" /> <!-- Sealed Major Arcana Boots Design -->
@@ -363,6 +385,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6879" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Major Arcana Circlet (30%) -->
 			<item id="92888" min="35" max="35" chance="100" /> <!-- Sealed Major Arcana Circlet Pattern -->
@@ -379,6 +402,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6847" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Tateossian Earring (30%) -->
 			<item id="92872" min="35" max="35" chance="100" /> <!-- Sealed Tateossian Earring Part -->
@@ -395,6 +419,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6847" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Tateossian Earring (30%) -->
 			<item id="92873" min="35" max="35" chance="100" /> <!-- Sealed Tateossian Ring Gem -->
@@ -411,6 +436,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6847" min="1" max="1" chance="100" /> <!-- Recipe: Sealed Tateossian Earring (30%) -->
 			<item id="92874" min="35" max="35" chance="100" /> <!-- Sealed Tateossian Necklace Chain -->
@@ -423,6 +449,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91527" name="Elite D-grade Weapon Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -431,6 +458,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91528" name="C-grade Weapon Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -439,6 +467,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91529" name="Elite C-grade Weapon Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -447,6 +476,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91530" name="B-grade Weapon Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -455,6 +485,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91531" name="Elite B-grade Weapon Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -462,6 +493,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91532" name="A-grade Weapon Varnish" type="EtcItem">
 		<!-- Low-quality varnish for A-grade weapons. Take it to Head Blacksmith Ferris in Aden to increase your weapon's parameters. -->
@@ -470,6 +502,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91533" name="D-grade Armor Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -478,6 +511,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91534" name="Elite D-grade Armor Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -486,6 +520,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91535" name="C-grade Armor Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -494,6 +529,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91536" name="Elite C-grade Armor Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -502,6 +538,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91537" name="B-grade Armor Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -510,6 +547,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91538" name="Elite B-grade Armor Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -517,6 +555,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91539" name="A-grade Armor Varnish" type="EtcItem">
 		<!-- Low-quality varnish for A-grade armor. Take it to Head Blacksmith Ferris in Aden to increase your armor's parameters. -->
@@ -525,6 +564,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91540" name="D-grade Accessory Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -533,6 +573,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91541" name="Elite D-grade Accessory Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -541,6 +582,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91542" name="C-grade Accessory Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -549,6 +591,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91543" name="Elite C-grade Accessory Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -557,6 +600,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91544" name="B-grade Accessory Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -565,6 +609,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91545" name="Elite B-grade Accessory Varnish" type="EtcItem">
 		<!-- No longer used. Can be sold at any store or used to fill the scale of craft points. -->
@@ -572,6 +617,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91546" name="A-grade Accessory Varnish" type="EtcItem">
 		<!-- Low-quality varnish for A-grade accessories. Take it to Head Blacksmith Ferris in Aden to increase your accessory's parameters. -->
@@ -580,6 +626,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91547" name="Special A-grade Weapon Varnish" type="EtcItem">
 		<!-- High-quality varnish for A-grade weapons. Take it to Head Blacksmith Ferris in Aden to upgrade your weapon to grade S. -->
@@ -588,6 +635,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91548" name="Special A-grade Armor Varnish" type="EtcItem">
 		<!-- High-quality varnish for A-grade armor. Take it to Head Blacksmith Ferris in Aden to upgrade your armor to grade S. -->
@@ -596,6 +644,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91549" name="Special A-grade Accessory Varnish" type="EtcItem">
 		<!-- High-quality varnish for A-grade accessories. Take it to Head Blacksmith Ferris in Aden to upgrade your accessory to grade S. -->
@@ -604,6 +653,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91550" name="Frintezza's Necklace" type="Armor">
 		<!-- A necklace imbued with Frintezza's power. Can be enchanted with Scroll: Enchant Rare Accessories. Max enchant value: +6 -->
@@ -618,13 +668,13 @@
 			<stat type="mDef">107</stat>
 		</stats>
 		<skills>
-			<skill id="50450" level="1" /> <!-- Frintezza's Necklace -->
 			<skill id="50450" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Frintezza's Necklace -->
 			<skill id="50450" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Frintezza's Necklace -->
 			<skill id="50450" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Frintezza's Necklace -->
 			<skill id="50450" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Frintezza's Necklace -->
 			<skill id="50450" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Frintezza's Necklace -->
 			<skill id="50450" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Frintezza's Necklace -->
+			<skill id="50427" level="1" /> <!-- Frintezza's Necklace -->
 		</skills>
 	</item>
 	<item id="91551" name="Frintezza's Necklace Lv. 2" type="Armor">
@@ -681,6 +731,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91555" name="Special Summer Box" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -691,6 +742,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51305" level="1" /> <!-- Special Summer Box -->
 		</skills>
@@ -1117,6 +1169,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2130" min="20" max="20" chance="20" /> <!-- D-grade Gemstone -->
 			<item id="2131" min="10" max="10" chance="20" /> <!-- C-grade Gemstone -->
@@ -1135,6 +1188,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90012" min="1" max="1" chance="20" /> <!-- Low-grade Life Stone - Weapon -->
 			<item id="90013" min="1" max="1" chance="20" /> <!-- Mid-grade Life Stone - Weapon -->
@@ -1151,6 +1205,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51308" level="1" /> <!-- Stable Scroll: Enchant Box -->
 		</skills>
@@ -1163,6 +1218,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51309" level="1" /> <!-- Greater Enchant Scroll Pack -->
 		</skills>
@@ -1175,6 +1231,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51310" level="1" /> <!-- Armor Varnish Box -->
 		</skills>
@@ -1187,6 +1244,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51311" level="1" /> <!-- Weapon Varnish Pack -->
 		</skills>
@@ -1199,6 +1257,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51312" level="1" /> <!-- Elite Armor/ Accessory Varnish Pack -->
 		</skills>
@@ -1211,6 +1270,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51313" level="1" /> <!-- Elite Weapon Varnish Pack -->
 		</skills>
@@ -1223,6 +1283,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51314" level="1" /> <!-- Special Varnish Box -->
 		</skills>
@@ -1239,6 +1300,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -1259,6 +1321,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90143" min="1" max="1" chance="50" /> <!-- Einhasad's Protection -->
 			<item id="91027" min="1" max="1" chance="50" /> <!-- Dragon's Potion -->
@@ -1275,6 +1338,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90015" min="1" max="1" chance="3.225806" /> <!-- Top-grade Life Stone - Weapon -->
 			<item id="90014" min="1" max="1" chance="3.225806" /> <!-- High-grade Life Stone - Weapon -->
@@ -1320,6 +1384,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90358" min="10" max="10" chance="2.941176" /> <!-- Shining Ore -->
 			<item id="91356" min="3" max="3" chance="2.941176" /> <!-- Jewel Energy -->
@@ -1368,6 +1433,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90143" min="5" max="5" chance="4.166667" /> <!-- Einhasad's Protection -->
 			<item id="91027" min="5" max="5" chance="4.166667" /> <!-- Dragon's Potion -->
@@ -1405,6 +1471,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91393" min="1" max="1" chance="100" /> <!-- Forgotten Manuscript - Page 1 -->
 			<item id="91394" min="1" max="1" chance="100" /> <!-- Forgotten Manuscript - Page 2 -->
@@ -1420,6 +1487,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91592" name="Dimensional Talisman Lv. 1" type="Armor">
 		<!-- When equipped, P./ M. Def. +25, P./ M. Evasion. +1, Max HP/ MP/ CP +150, Speed +5, Atk. Spd./ Casting Spd. +10, acquired XP/ SP +3%. Enables Dimensional Border Power Lv. 1 (increases attack power with a certain chance). Can be upgraded by Alchemist Veruti in Giran. The effect does not stack with Talisman of Border, the Dimensional Talisman effect takes precedence. -->

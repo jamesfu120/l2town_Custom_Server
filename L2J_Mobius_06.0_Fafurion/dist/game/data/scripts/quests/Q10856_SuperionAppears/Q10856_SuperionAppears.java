@@ -29,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * Superion Appears (10856)
  * @URL https://l2wiki.com/Superion_Appears
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10856_SuperionAppears extends Quest
 {
@@ -71,12 +71,22 @@ public class Q10856_SuperionAppears extends Quest
 			}
 			case "34222-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34214-03.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
@@ -95,6 +105,11 @@ public class Q10856_SuperionAppears extends Quest
 			}
 			case "finish":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				htmltext = "34243-02.htm";
 				giveAdena(player, 164122, true);
 				addExpAndSp(player, 592571412, 1422162);

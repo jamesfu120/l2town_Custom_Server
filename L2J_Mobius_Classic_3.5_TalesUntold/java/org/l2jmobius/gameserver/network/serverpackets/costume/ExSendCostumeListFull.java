@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Sends the complete list of available costumes to the client.<br>
+ * This packet is used to populate the costume selection interface for the player.
  * @author JoeAlisson
  */
 public class ExSendCostumeListFull extends ServerPacket
@@ -61,6 +63,13 @@ public class ExSendCostumeListFull extends ServerPacket
 		buffer.writeInt(0); // Shortcut disabled.
 	}
 	
+	/**
+	 * Fetches all costumes owned by a specific player from the database.<br>
+	 * It populates a list of {@code CostumeTable} objects.<br>
+	 * If an error occurs, it logs a warning to the {@code PacketLogger}.
+	 * @param playerId The unique identifier of the player.
+	 * @return A {@code List} containing all {@code CostumeTable} records for the player.
+	 */
 	private List<CostumeTable> loadCostumes(int playerId)
 	{
 		final List<CostumeTable> costumeList = new ArrayList<>();

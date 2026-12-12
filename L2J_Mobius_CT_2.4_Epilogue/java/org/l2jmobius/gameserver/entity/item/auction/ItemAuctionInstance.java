@@ -47,7 +47,7 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.config.GeneralConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
@@ -58,6 +58,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Manages the schedule and lifecycle of the auctions for a single item-auction instance.
+ */
 public class ItemAuctionInstance
 {
 	protected static final Logger LOGGER = Logger.getLogger(ItemAuctionInstance.class.getName());
@@ -83,6 +86,13 @@ public class ItemAuctionInstance
 	private ItemAuction _nextAuction;
 	private ScheduledFuture<?> _stateTask;
 	
+	/**
+	 * Creates an auction instance, loading items and dates from the node and restoring auctions from the database.
+	 * @param instanceId The auction instance id.
+	 * @param auctionIds The {@code AtomicInteger} generating auction ids.
+	 * @param node The configuration {@code Node}.
+	 * @throws Exception If initialization or database loading fails.
+	 */
 	public ItemAuctionInstance(int instanceId, AtomicInteger auctionIds, Node node) throws Exception
 	{
 		_instanceId = instanceId;
@@ -204,16 +214,27 @@ public class ItemAuctionInstance
 		checkAndSetCurrentAndNextAuction();
 	}
 	
+	/**
+	 * Retrieves the currently active auction.
+	 * @return The current {@code ItemAuction}.
+	 */
 	public ItemAuction getCurrentAuction()
 	{
 		return _currentAuction;
 	}
 	
+	/**
+	 * Retrieves the next scheduled auction.
+	 * @return The next {@code ItemAuction}.
+	 */
 	public ItemAuction getNextAuction()
 	{
 		return _nextAuction;
 	}
 	
+	/**
+	 * Cancels the scheduled state task for this auction instance, if any.
+	 */
 	public void shutdown()
 	{
 		if (_stateTask != null)
@@ -222,6 +243,11 @@ public class ItemAuctionInstance
 		}
 	}
 	
+	/**
+	 * Retrieves the auction item with the given id.
+	 * @param auctionItemId The auction item id.
+	 * @return The matching {@code AuctionItem}, or {@code null} if none.
+	 */
 	private AuctionItem getAuctionItem(int auctionItemId)
 	{
 		for (int i = _items.size(); i-- > 0;)
@@ -236,6 +262,9 @@ public class ItemAuctionInstance
 		return null;
 	}
 	
+	/**
+	 * Determines the current and next auctions and schedules the state-update task.
+	 */
 	protected void checkAndSetCurrentAndNextAuction()
 	{
 		final ItemAuction[] auctions = _auctions.values().toArray(new ItemAuction[0]);
@@ -252,30 +281,31 @@ public class ItemAuctionInstance
 			}
 			case 1:
 			{
-				switch (auctions[0].getAuctionState())
+				final ItemAuction auction0 = auctions[0];
+				switch (auction0.getAuctionState())
 				{
 					case CREATED:
 					{
-						if (auctions[0].getStartingTime() < (System.currentTimeMillis() + START_TIME_SPACE))
+						if (auction0.getStartingTime() < (System.currentTimeMillis() + START_TIME_SPACE))
 						{
-							currentAuction = auctions[0];
+							currentAuction = auction0;
 							nextAuction = createAuction(System.currentTimeMillis() + START_TIME_SPACE);
 						}
 						else
 						{
-							nextAuction = auctions[0];
+							nextAuction = auction0;
 						}
 						break;
 					}
 					case STARTED:
 					{
-						currentAuction = auctions[0];
+						currentAuction = auction0;
 						nextAuction = createAuction(Math.max(currentAuction.getEndingTime() + FINISH_TIME_SPACE, System.currentTimeMillis() + START_TIME_SPACE));
 						break;
 					}
 					case FINISHED:
 					{
-						currentAuction = auctions[0];
+						currentAuction = auction0;
 						nextAuction = createAuction(System.currentTimeMillis() + START_TIME_SPACE);
 						break;
 					}
@@ -324,9 +354,10 @@ public class ItemAuctionInstance
 		_currentAuction = currentAuction;
 		_nextAuction = nextAuction;
 		
-		if ((currentAuction != null) && (currentAuction.getAuctionState() != ItemAuctionState.FINISHED))
+		final ItemAuctionState currentAuctionState = (currentAuction != null) ? currentAuction.getAuctionState() : null;
+		if ((currentAuction != null) && (currentAuctionState != ItemAuctionState.FINISHED))
 		{
-			if (currentAuction.getAuctionState() == ItemAuctionState.STARTED)
+			if (currentAuctionState == ItemAuctionState.STARTED)
 			{
 				setStateTask(ThreadPool.schedule(new ScheduleAuctionTask(currentAuction), Math.max(currentAuction.getEndingTime() - System.currentTimeMillis(), 0)));
 			}
@@ -339,16 +370,27 @@ public class ItemAuctionInstance
 		}
 		else
 		{
-			setStateTask(ThreadPool.schedule(new ScheduleAuctionTask(nextAuction), Math.max(nextAuction.getStartingTime() - System.currentTimeMillis(), 0)));
-			LOGGER.info(getClass().getSimpleName() + ": Schedule next auction " + nextAuction.getAuctionId() + " on " + DATE_FORMAT.format(Instant.ofEpochMilli(nextAuction.getStartingTime()).atZone(ZoneId.systemDefault())) + " for instance " + _instanceId);
+			final long startingTime = nextAuction.getStartingTime();
+			setStateTask(ThreadPool.schedule(new ScheduleAuctionTask(nextAuction), Math.max(startingTime - System.currentTimeMillis(), 0)));
+			LOGGER.info(getClass().getSimpleName() + ": Schedule next auction " + nextAuction.getAuctionId() + " on " + DATE_FORMAT.format(Instant.ofEpochMilli(startingTime).atZone(ZoneId.systemDefault())) + " for instance " + _instanceId);
 		}
 	}
 	
+	/**
+	 * Retrieves the auction with the given id.
+	 * @param auctionId The auction id.
+	 * @return The matching {@code ItemAuction}, or {@code null} if none.
+	 */
 	public ItemAuction getAuction(int auctionId)
 	{
 		return _auctions.get(auctionId);
 	}
 	
+	/**
+	 * Retrieves all non-created auctions the given bidder has bid on.
+	 * @param bidderObjId The bidder object id.
+	 * @return An {@code ArrayList} of matching {@code ItemAuction}.
+	 */
 	public List<ItemAuction> getAuctionsByBidder(int bidderObjId)
 	{
 		final Collection<ItemAuction> auctions = getAuctions();
@@ -364,6 +406,10 @@ public class ItemAuctionInstance
 		return stack;
 	}
 	
+	/**
+	 * Retrieves all auctions held by this instance.
+	 * @return A {@code Collection} of {@code ItemAuction}.
+	 */
 	public Collection<ItemAuction> getAuctions()
 	{
 		final Collection<ItemAuction> auctions;
@@ -476,9 +522,14 @@ public class ItemAuctionInstance
 		}
 	}
 	
+	/**
+	 * Handles auction completion by notifying bidders, awarding the item to the highest bidder and clearing canceled bids.
+	 * @param auction The finished {@code ItemAuction}.
+	 */
 	protected void onAuctionFinished(ItemAuction auction)
 	{
-		auction.broadcastToAllBiddersInternal(new SystemMessage(SystemMessageId.S1_S_AUCTION_HAS_ENDED).addInt(auction.getAuctionId()));
+		final int auctionId = auction.getAuctionId();
+		auction.broadcastToAllBiddersInternal(new SystemMessage(SystemMessageId.S1_S_AUCTION_HAS_ENDED).addInt(auctionId));
 		
 		final ItemAuctionBid bid = auction.getHighestBid();
 		if (bid != null)
@@ -490,7 +541,7 @@ public class ItemAuctionInstance
 				player.getWarehouse().addItem(ItemProcessType.BUY, item, null, null);
 				player.sendPacket(SystemMessageId.YOU_HAVE_BID_THE_HIGHEST_PRICE_AND_HAVE_WON_THE_ITEM_THE_ITEM_CAN_BE_FOUND_IN_YOUR_PERSONAL_WAREHOUSE);
 				
-				LOGGER.log(Level.INFO, getClass().getSimpleName() + ": Auction " + auction.getAuctionId() + " has finished. Highest bid by " + player.getName() + " for instance " + _instanceId);
+				LOGGER.log(Level.INFO, getClass().getSimpleName() + ": Auction " + auctionId + " has finished. Highest bid by " + player.getName() + " for instance " + _instanceId);
 			}
 			else
 			{
@@ -499,7 +550,7 @@ public class ItemAuctionInstance
 				item.updateDatabase();
 				World.removeObject(item);
 				
-				LOGGER.log(Level.INFO, getClass().getSimpleName() + ": Auction " + auction.getAuctionId() + " has finished. Highest bid by " + CharInfoTable.getInstance().getNameById(bid.getPlayerObjId()) + " for instance " + _instanceId);
+				LOGGER.log(Level.INFO, getClass().getSimpleName() + ": Auction " + auctionId + " has finished. Highest bid by " + PlayerInfoTable.getInstance().getNameById(bid.getPlayerObjId()) + " for instance " + _instanceId);
 			}
 			
 			// Clean all canceled bids.
@@ -507,10 +558,14 @@ public class ItemAuctionInstance
 		}
 		else
 		{
-			LOGGER.log(Level.INFO, getClass().getSimpleName() + ": Auction " + auction.getAuctionId() + " has finished. There have not been any bid for instance " + _instanceId);
+			LOGGER.log(Level.INFO, getClass().getSimpleName() + ": Auction " + auctionId + " has finished. There have not been any bid for instance " + _instanceId);
 		}
 	}
 	
+	/**
+	 * Cancels any existing state task and assigns the given future as the new one.
+	 * @param future The new state-task {@code ScheduledFuture}.
+	 */
 	protected void setStateTask(ScheduledFuture<?> future)
 	{
 		final ScheduledFuture<?> stateTask = _stateTask;
@@ -522,6 +577,11 @@ public class ItemAuctionInstance
 		_stateTask = future;
 	}
 	
+	/**
+	 * Creates a new auction with a random item and generated times, then persists it.
+	 * @param after The timestamp used to generate the start time.
+	 * @return The new {@code ItemAuction}.
+	 */
 	private ItemAuction createAuction(long after)
 	{
 		final AuctionItem auctionItem = _items.get(Rnd.get(_items.size()));
@@ -532,6 +592,12 @@ public class ItemAuctionInstance
 		return auction;
 	}
 	
+	/**
+	 * Loads an auction from the database, validating its data and purging it if expired.
+	 * @param auctionId The auction id.
+	 * @return The loaded {@code ItemAuction}, or {@code null} if missing or invalid.
+	 * @throws SQLException If a database access error occurs.
+	 */
 	private ItemAuction loadAuction(int auctionId) throws SQLException
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -540,6 +606,7 @@ public class ItemAuctionInstance
 			long startingTime = 0;
 			long endingTime = 0;
 			byte auctionStateId = 0;
+			final String simpleName = getClass().getSimpleName();
 			try (PreparedStatement ps = con.prepareStatement(SELECT_AUCTION_INFO))
 			{
 				ps.setInt(1, auctionId);
@@ -547,7 +614,7 @@ public class ItemAuctionInstance
 				{
 					if (!rset.next())
 					{
-						LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Auction data not found for auction: " + auctionId);
+						LOGGER.log(Level.WARNING, simpleName + ": Auction data not found for auction: " + auctionId);
 						return null;
 					}
 					
@@ -560,27 +627,27 @@ public class ItemAuctionInstance
 			
 			if (startingTime >= endingTime)
 			{
-				LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Invalid starting/ending paramaters for auction: " + auctionId);
+				LOGGER.log(Level.WARNING, simpleName + ": Invalid starting/ending paramaters for auction: " + auctionId);
 				return null;
 			}
 			
 			final AuctionItem auctionItem = getAuctionItem(auctionItemId);
 			if (auctionItem == null)
 			{
-				LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": AuctionItem: " + auctionItemId + ", not found for auction: " + auctionId);
+				LOGGER.log(Level.WARNING, simpleName + ": AuctionItem: " + auctionItemId + ", not found for auction: " + auctionId);
 				return null;
 			}
 			
 			final ItemAuctionState auctionState = ItemAuctionState.stateForStateId(auctionStateId);
 			if (auctionState == null)
 			{
-				LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Invalid auctionStateId: " + auctionStateId + ", for auction: " + auctionId);
+				LOGGER.log(Level.WARNING, simpleName + ": Invalid auctionStateId: " + auctionStateId + ", for auction: " + auctionId);
 				return null;
 			}
 			
 			if ((auctionState == ItemAuctionState.FINISHED) && (startingTime < (System.currentTimeMillis() - TimeUnit.MILLISECONDS.convert(GeneralConfig.ALT_ITEM_AUCTION_EXPIRED_AFTER, TimeUnit.DAYS))))
 			{
-				LOGGER.log(Level.INFO, getClass().getSimpleName() + ": Clearing expired auction: " + auctionId);
+				LOGGER.log(Level.INFO, simpleName + ": Clearing expired auction: " + auctionId);
 				try (PreparedStatement ps = con.prepareStatement(DELETE_AUCTION_INFO_BY_AUCTION_ID))
 				{
 					ps.setInt(1, auctionId);

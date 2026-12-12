@@ -86,6 +86,11 @@ public class Q10452_IsItEdible extends Quest
 			}
 			case "32743-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Conquest of Alligator Island (354)
+ */
 public class Q00354_ConquestOfAlligatorIsland extends Quest
 {
 	// Items
@@ -74,6 +77,11 @@ public class Q00354_ConquestOfAlligatorIsland extends Quest
 		{
 			case "30895-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 38))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -119,6 +127,11 @@ public class Q00354_ConquestOfAlligatorIsland extends Quest
 			}
 			case "30895-09.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

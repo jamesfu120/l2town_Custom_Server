@@ -31,24 +31,44 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerAu
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to auction house activities.<br>
+ * It tracks player progress when they win items in an auction.<br>
+ * This class ensures that {@code DailyMissionDataHolder} is updated correctly based on auction events.
  * @author CostyKiller
  */
 public class AuctionDailyMissionHandler extends AbstractDailyMissionHandler
 {
 	private final int _amount;
 	
+	/**
+	 * Initializes the handler for auction-related daily missions.<br>
+	 * This constructor sets up the required completion amount from the data holder.
+	 * @param holder The {@code DailyMissionDataHolder} containing mission requirements.
+	 */
 	public AuctionDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
 		_amount = holder.getRequiredCompletions();
 	}
 	
+	/**
+	 * Initializes the handler for auction daily missions.<br>
+	 * This method registers a listener for the {@code ON_PLAYER_AUCTION_WIN} event.<br>
+	 * It ensures that progress is tracked when a player wins an auction.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Players().addListener(new ConsumerEventListener(this, EventType.ON_PLAYER_AUCTION_WIN, (OnPlayerAuctionWin event) -> onPlayerAuctionWin(event), this));
 	}
 	
+	/**
+	 * Checks if the auction daily mission is ready for the player.<br>
+	 * It verifies if the player has met the required progress amount.<br>
+	 * The method returns {@code true} if the status is {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if available, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -76,6 +96,12 @@ public class AuctionDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a player wins an auction.<br>
+	 * This method identifies the winning {@code Player}.<br>
+	 * It then updates their daily mission progress.
+	 * @param event The {@code OnPlayerAuctionWin} event containing the winner details.
+	 */
 	private void onPlayerAuctionWin(OnPlayerAuctionWin event)
 	{
 		final Player player = event.getPlayer();
@@ -84,6 +110,13 @@ public class AuctionDailyMissionHandler extends AbstractDailyMissionHandler
 		processPlayerProgress(player);
 	}
 	
+	/**
+	 * Updates the progress for a player's daily mission.<br>
+	 * It checks if the player has met the required {@code _amount}.<br>
+	 * If the goal is reached, it changes the status to {@code DailyMissionStatus.AVAILABLE}.<br>
+	 * The updated entry is saved to the database.
+	 * @param player The {@code Player} whose progress needs to be processed.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);

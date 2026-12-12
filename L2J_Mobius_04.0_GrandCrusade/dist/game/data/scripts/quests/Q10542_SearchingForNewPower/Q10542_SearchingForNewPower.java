@@ -88,6 +88,11 @@ public class Q10542_SearchingForNewPower extends Quest
 			}
 			case "check":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if (player.isInCategory(CategoryType.MAGE_GROUP))
 				{
@@ -213,10 +218,6 @@ public class Q10542_SearchingForNewPower extends Quest
 							case FEMALE_SOLDIER:
 							{
 								npcStringId = NpcStringId.PREPARE_TO_USE_THE_SKILL_FALLEN_ATTACK_OR_FALLEN_ARROW;
-								break;
-							}
-							default:
-							{
 								break;
 							}
 						}

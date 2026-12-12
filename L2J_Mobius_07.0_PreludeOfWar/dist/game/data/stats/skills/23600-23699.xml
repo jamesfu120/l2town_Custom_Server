@@ -42,11 +42,21 @@
 		<!-- Recovers HP by 2%. -->
 		<icon>icon.skill1401</icon>
 		<operateType>A1</operateType>
+		<targetType>TARGET</targetType>
+		<affectObject>FRIEND</affectObject>
+		<affectScope>SINGLE</affectScope>
 		<castRange>400</castRange>
 		<effectPoint>403</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic>
+		<magicLevel>99</magicLevel>
 		<reuseDelay>2000</reuseDelay>
+		<effects>
+			<effect name="HealPercent">
+				<power>2</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="23605" toLevel="1" name="Katura's Blood Seal">
 		<!-- Engages the target in 1:1 combat. Ignores all standard attacks, skills, and debuffs, except those of the opponent. -->
@@ -133,7 +143,8 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>48</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 	</skill>
 	<skill id="23614" toLevel="1" name="Timber Burst">
 		<!-- Lights the target and nearby enemies on fire for continuous HP damage for 10sec. -->
@@ -162,7 +173,8 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>9</mpConsume>
+		<mpConsume>7</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 	</skill>
 	<skill id="23617" toLevel="1" name="Frost Burst">
 		<!-- Frozen solid for 7sec., rendering all action impossible. -->
@@ -187,7 +199,8 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 	</skill>
 	<skill id="23620" toLevel="1" name="Soul Burn">
 		<!-- An explosion inflicts Mana Burn on multiple targets. -->
@@ -195,7 +208,8 @@
 		<operateType>A1</operateType>
 		<effectPoint>100</effectPoint>
 		<isMagic>1</isMagic>
-		<mpConsume>77</mpConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 	</skill>
 	<skill id="23621" toLevel="1" name="Ready Burst">
 		<icon>icon.skill1401</icon>
@@ -350,7 +364,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>38940</power> <!-- Fix: Retail Missed -->
@@ -386,6 +400,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="GetAgro" />
 			<effect name="AddHate">
@@ -429,7 +444,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>38940</power> <!-- Fix: Retail Missed -->
@@ -466,7 +481,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckCastRange">
 				<distance>200</distance>
@@ -495,7 +510,8 @@
 		<hitTime>2500</hitTime>
 		<isMagic>1</isMagic>
 		<magicLevel>1</magicLevel>
-		<mpConsume>22</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
@@ -560,7 +576,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
 				<amount>-50</amount>
@@ -595,9 +611,11 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>11</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>60000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="HpDrain">
 				<power>553</power> <!-- Fix: Retail Missed -->
@@ -622,7 +640,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>18</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>250000</reuseDelay>
 		<effects>
@@ -658,7 +677,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>550</power>
@@ -714,7 +733,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="TargetCancel">
 				<chance>60</chance>
@@ -859,7 +878,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="TargetCancel">
 				<chance>60</chance>
@@ -907,7 +926,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>200</speed>
@@ -944,7 +963,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>38940</power> <!-- Fix: Retail Missed -->
@@ -1287,19 +1306,18 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AirBind" />
 			<effect name="BlockActions" />
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
-				<CHANGEBODY>100</CHANGEBODY>
-				<AIRBIND>100</AIRBIND>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<DERANGEMENT>100</DERANGEMENT>
-				<KNOCKBACK>100</KNOCKBACK>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1314,6 +1332,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23669" toLevel="1" name="Wind Defense Down">
 		<!-- Decreases Wind Resistance. -->
@@ -1362,6 +1381,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23674" toLevel="1" name="Isabella Bleeding Range">
 		<!-- You've got into the area of Isabella Bleeding Range and receive bleeding damage. Inflicted status: Infection (Bleed, Poison). -->
@@ -1374,6 +1394,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23675" toLevel="1" name="Isabella Mass Fear">
 		<!-- The target is feared and flees. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
@@ -1383,6 +1404,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23676" toLevel="1" name="Isabella Bleeding Range">
 		<!-- You've got into the area of Isabella Bleeding Range and receive bleeding damage. Inflicted status: Infection (Bleed, Poison). -->
@@ -1392,6 +1414,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23677" toLevel="1" name="Spirit's Evil Thoughts">
 		<!-- Key for Spirits' Evil Thoughts. -->
@@ -1499,6 +1522,7 @@
 		<mpConsume>1</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>157</power>
@@ -1528,6 +1552,7 @@
 		<mpConsume>1</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>38940</power> <!-- Fix: Retail Missed -->
@@ -1550,6 +1575,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23686" toLevel="1" name="Seismic Wave">
 		<!-- Knocks Down enemies within range for 10 sec. -->
@@ -1632,7 +1658,8 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>6000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>39</mpConsume>
+		<mpConsume>31</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
 	<skill id="23693" toLevel="1" name="Meteor Crash">
@@ -1656,6 +1683,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23695" toLevel="1" name="Tornado Shackle">
 		<!-- Deals great damage to the target stunning it for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
@@ -1668,6 +1696,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23696" toLevel="1" name="Stun Crash">
 		<!-- Pulls enemies in the selected area and stuns them for 10 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
@@ -1679,6 +1708,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23697" toLevel="1" name="Chain Snake">
 		<!-- Deals great damage to the target inflicting Silence for 5 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1692,6 +1722,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="23698" toLevel="1" name="Curse of Silence">
 		<!-- Deals great AoE damage to enemies knocking them back. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
@@ -1716,7 +1747,7 @@
 		<mpConsume>10</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Mute" />
 			<effect name="PhysicalDamage">

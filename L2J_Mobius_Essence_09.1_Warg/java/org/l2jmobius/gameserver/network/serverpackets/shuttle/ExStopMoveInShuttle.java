@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to stop a player's movement inside a shuttle.<br>
+ * It ensures that the {@code Player} character ceases moving when they exit or are removed from a shuttle.
  * @author UnAfraid
  */
 public class ExStopMoveInShuttle extends ServerPacket
@@ -33,6 +35,12 @@ public class ExStopMoveInShuttle extends ServerPacket
 	private final Location _pos;
 	private final int _heading;
 	
+	/**
+	 * Creates a packet to stop a player's movement inside a shuttle.<br>
+	 * It captures the current position and heading of the {@code Player}.
+	 * @param player The {@code Player} who is currently in the shuttle.
+	 * @param boatId The unique identifier for the shuttle boat.
+	 */
 	public ExStopMoveInShuttle(Player player, int boatId)
 	{
 		_objectId = player.getObjectId();

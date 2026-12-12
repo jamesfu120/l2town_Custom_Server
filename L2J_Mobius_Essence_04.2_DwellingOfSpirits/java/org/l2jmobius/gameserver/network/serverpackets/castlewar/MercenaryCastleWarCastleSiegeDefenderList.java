@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of defending clans to mercenary players during a castle siege.<br>
+ * It allows mercenaries to see which groups are currently defending the fortress.
  * @author Mobius
  */
 public class MercenaryCastleWarCastleSiegeDefenderList extends ServerPacket
@@ -45,6 +47,12 @@ public class MercenaryCastleWarCastleSiegeDefenderList extends ServerPacket
 	private final List<Clan> _defenders = new ArrayList<>();
 	private final List<Clan> _defendersWaiting = new ArrayList<>();
 	
+	/**
+	 * Creates a new list of defenders for a specific castle.<br>
+	 * This constructor retrieves the castle and identifies all defending clans.<br>
+	 * It also populates the list of clans currently waiting to defend.
+	 * @param castleId The unique identifier of the castle.
+	 */
 	public MercenaryCastleWarCastleSiegeDefenderList(int castleId)
 	{
 		_castleId = castleId;

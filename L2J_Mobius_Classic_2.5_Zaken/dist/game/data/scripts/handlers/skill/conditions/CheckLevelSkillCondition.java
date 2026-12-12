@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillConditionAffectType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a {@code Player} meets the minimum level requirement to use a specific skill.<br>
+ * This condition validates the character's current level against the required value defined in the {@code Skill} data.
  * @author UnAfraid
  */
 public class CheckLevelSkillCondition implements ISkillCondition
@@ -33,6 +35,12 @@ public class CheckLevelSkillCondition implements ISkillCondition
 	private final int _maxLevel;
 	private final SkillConditionAffectType _affectType;
 	
+	/**
+	 * Creates a new skill condition based on level requirements.<br>
+	 * This constructor extracts values from the provided {@code StatSet}.<br>
+	 * It sets the minimum and maximum levels for the skill check.
+	 * @param params The {@code StatSet} containing configuration data.
+	 */
 	public CheckLevelSkillCondition(StatSet params)
 	{
 		_minLevel = params.getInt("minLevel", 1);
@@ -40,6 +48,15 @@ public class CheckLevelSkillCondition implements ISkillCondition
 		_affectType = params.getEnum("affectType", SkillConditionAffectType.class, SkillConditionAffectType.CASTER);
 	}
 	
+	/**
+	 * Checks if the level requirements for a skill are met.<br>
+	 * It validates the level of either the {@code caster} or the {@code target}.<br>
+	 * The check depends on the defined {@code SkillConditionAffectType}.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the level requirements are satisfied, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

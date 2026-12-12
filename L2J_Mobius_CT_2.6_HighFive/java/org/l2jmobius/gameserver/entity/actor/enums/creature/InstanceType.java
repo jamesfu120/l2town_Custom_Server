@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.actor.enums.creature;
 
+/**
+ * Defines the different types of instances for creatures.<br>
+ * This enum is used to categorize how a creature behaves within its specific instance environment.
+ */
 public enum InstanceType
 {
 	WorldObject(null),
@@ -47,7 +51,6 @@ public enum InstanceType
 	// Attackable
 	Attackable(Npc),
 	Guard(Attackable),
-	QuestGuard(Guard),
 	Monster(Attackable),
 	Chest(Monster),
 	FeedableBeast(Monster),
@@ -56,6 +59,7 @@ public enum InstanceType
 	RiftInvader(Monster),
 	RaidBoss(Monster),
 	GrandBoss(RaidBoss),
+	FriendlyNpc(Attackable),
 	
 	// FlyMobs
 	FlyNpc(Folk),
@@ -104,7 +108,6 @@ public enum InstanceType
 	RaceManager(Npc),
 	Teleporter(Npc),
 	Trainer(Folk),
-	VillageMaster(Folk),
 	
 	// Doormen
 	Doorman(Folk),
@@ -124,6 +127,12 @@ public enum InstanceType
 	private final long _maskL;
 	private final long _maskH;
 	
+	/**
+	 * Initializes a new {@code InstanceType} with its parent type.<br>
+	 * This constructor calculates the bitmasks for the type hierarchy.<br>
+	 * It ensures that the type is correctly mapped to its parent's mask if one exists.
+	 * @param parent The parent {@code InstanceType} in the hierarchy.
+	 */
 	private InstanceType(InstanceType parent)
 	{
 		_parent = parent;
@@ -157,16 +166,33 @@ public enum InstanceType
 		}
 	}
 	
+	/**
+	 * Retrieves the parent type of this {@code InstanceType}.<br>
+	 * This helps identify the base category in the hierarchy.
+	 * @return the {@code InstanceType} that acts as the parent.
+	 */
 	public InstanceType getParent()
 	{
 		return _parent;
 	}
 	
+	/**
+	 * Checks if the current instance belongs to a specific type.<br>
+	 * This method verifies if the provided {@code InstanceType} is part of the hierarchy.
+	 * @param it The {@code InstanceType} to check against.
+	 * @return {@code true} if the type matches, {@code false} otherwise.
+	 */
 	public boolean isType(InstanceType it)
 	{
 		return ((_maskL & it._typeL) > 0) || ((_maskH & it._typeH) > 0);
 	}
 	
+	/**
+	 * Checks if the current instance matches any of the provided types.<br>
+	 * It returns {@code true} if at least one match is found.
+	 * @param it The array of {@code InstanceType} to check against.
+	 * @return {@code true} if a match exists, otherwise {@code false}.
+	 */
 	public boolean isTypes(InstanceType... it)
 	{
 		for (InstanceType i : it)

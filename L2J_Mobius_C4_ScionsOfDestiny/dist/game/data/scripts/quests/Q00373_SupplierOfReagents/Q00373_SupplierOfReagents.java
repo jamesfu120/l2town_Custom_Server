@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Supplier of Reagents (373)
+ */
 public class Q00373_SupplierOfReagents extends Quest
 {
 	// NPCs
@@ -93,13 +96,13 @@ public class Q00373_SupplierOfReagents extends Quest
 	private static final String CATALYST = "catalyst";
 	
 	/**
-	 * This droplist defines the npcId, the item dropped and the luck.
+	 * This droplist defines the npcId, the items dropped, the luck and the dropped counts.
 	 * <ul>
 	 * <li>HAMES_ORC_SHAMAN : 47% chance to drop - reagent pouch (47%)</li>
 	 * <li>HALLATES_MAID : 84,4% chance to drop - reageant pouch (66,4%) and volcanic ash (18%)</li>
-	 * <li>HALLATES_GUARDIAN : 83,3% chance to drop - demon's blood (72,9%) and moonstone shard (10,4%)</li>
+	 * <li>HALLATES_GUARDIAN : 83,3% chance to drop - 3 demon's blood (72,9%) and moonstone shard (10,4%)</li>
 	 * <li>PLATINUM_GUARDIAN_SHAMAN : 44,2% chance to drop - reagent box (44,2%)</li>
-	 * <li>PLATINUM_TRIBE_SHAMAN : 100% chance to drop - reagent pouch (68%) and quichsilver (32%)</li>
+	 * <li>PLATINUM_TRIBE_SHAMAN : 90% chance to drop - reagent pouch (68%) and 2 quicksilver (22%)</li>
 	 * <li>CRENDION : 100% chance to drop - rotten bone piece (61,8%) and quicksilver (38,2%)</li>
 	 * <li>LAVA_WYRM : 75% chance to drop - wyrm's blood (50,5%) and lava stone (24,5%)</li>
 	 * </ul>
@@ -110,12 +113,12 @@ public class Q00373_SupplierOfReagents extends Quest
 		// @formatter:off
 		DROPLIST.put(PLATINUM_GUARDIAN_SHAMAN, new int[]{REAGENT_BOX, 442000, 0});
 		DROPLIST.put(HAMES_ORC_SHAMAN, new int[]{REAGENT_POUCH_3, 470000, 0});
-		DROPLIST.put(PLATINUM_TRIBE_SHAMAN, new int[]{REAGENT_POUCH_2, QUICKSILVER, 680, 1000});
-		DROPLIST.put(HALLATE_MAID, new int[]{REAGENT_POUCH_1, VOLCANIC_ASH, 664, 844});
-		DROPLIST.put(HALLATE_GUARDIAN, new int[]{DEMONS_BLOOD, MOONSTONE_SHARD, 729, 833});
-		DROPLIST.put(CRENDION, new int[]{ROTTEN_BONE, QUICKSILVER, 618, 1000});
-		DROPLIST.put(LAVA_WYRM, new int[]{WYRMS_BLOOD, LAVA_STONE, 505, 750});
-		// @formatter:n
+		DROPLIST.put(PLATINUM_TRIBE_SHAMAN, new int[]{REAGENT_POUCH_2, QUICKSILVER, 680, 900, 1, 2});
+		DROPLIST.put(HALLATE_MAID, new int[]{REAGENT_POUCH_1, VOLCANIC_ASH, 664, 844, 1, 1});
+		DROPLIST.put(HALLATE_GUARDIAN, new int[]{DEMONS_BLOOD, MOONSTONE_SHARD, 729, 833, 3, 1});
+		DROPLIST.put(CRENDION, new int[]{ROTTEN_BONE, QUICKSILVER, 618, 1000, 1, 1});
+		DROPLIST.put(LAVA_WYRM, new int[]{WYRMS_BLOOD, LAVA_STONE, 505, 750, 1, 1});
+		// @formatter:on
 	}
 	private static final int[][] FORMULAS =
 	{
@@ -166,13 +169,13 @@ public class Q00373_SupplierOfReagents extends Quest
 		}
 		
 		// Wesley
-		if (event.equals("30166-04.htm"))
+		if (event.equals("30166-04.htm") && st.isCreated() && (player.getLevel() >= 57))
 		{
 			st.startQuest();
 			giveItems(player, MIXING_STONE, 1);
 			giveItems(player, MIXING_MANUAL, 1);
 		}
-		else if (event.equals("30166-09.htm"))
+		else if (event.equals("30166-09.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -322,7 +325,8 @@ public class Q00373_SupplierOfReagents extends Quest
 			final int random = getRandom(1000);
 			if (random < drop[3])
 			{
-				giveItems(partyMember, random < drop[2] ? drop[0] : drop[1], 1);
+				final boolean first = random < drop[2];
+				giveItems(partyMember, first ? drop[0] : drop[1], first ? drop[4] : drop[5]);
 				playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 		}

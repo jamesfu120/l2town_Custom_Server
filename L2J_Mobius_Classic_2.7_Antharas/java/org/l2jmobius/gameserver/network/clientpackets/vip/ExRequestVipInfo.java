@@ -23,6 +23,10 @@ package org.l2jmobius.gameserver.network.clientpackets.vip;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.vip.ReceiveVipInfo;
 
+/**
+ * This packet is sent by the client to request VIP information from the server.<br>
+ * It triggers the server to send a {@code ReceiveVipInfo} response containing the relevant data.
+ */
 public class ExRequestVipInfo extends ClientPacket
 {
 	@Override

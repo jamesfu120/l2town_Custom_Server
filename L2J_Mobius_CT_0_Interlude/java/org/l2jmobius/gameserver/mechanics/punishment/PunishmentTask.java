@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.handler.PunishmentHandler;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 
 /**
+ * This class handles the execution of specific punishment actions for players.<br>
+ * It implements {@code Runnable} to be processed by a background thread pool.<br>
+ * It interacts with {@link org.l2jmobius.gameserver.managers.PunishmentManager} to apply penalties.
  * @author UnAfraid
  */
 public class PunishmentTask implements Runnable
@@ -51,11 +54,33 @@ public class PunishmentTask implements Runnable
 	private boolean _isStored;
 	private ScheduledFuture<?> _task = null;
 	
+	/**
+	 * Creates a new {@code PunishmentTask} instance.<br>
+	 * This constructor initializes a task that has not been stored in the database yet.
+	 * @param key The unique identifier for the punishment.
+	 * @param affect The type of effect applied by the punishment.
+	 * @param type The category of the punishment.
+	 * @param expirationTime The timestamp when the punishment expires.
+	 * @param reason The description of why the punishment was issued.
+	 * @param punishedBy The name or ID of the entity who issued the punishment.
+	 */
 	public PunishmentTask(Object key, PunishmentAffect affect, PunishmentType type, long expirationTime, String reason, String punishedBy)
 	{
 		this(0, key, affect, type, expirationTime, reason, punishedBy, false);
 	}
 	
+	/**
+	 * Creates a new {@code PunishmentTask} with the specified details.<br>
+	 * This constructor initializes all fields and starts the punishment immediately.
+	 * @param id The unique identifier for this task.
+	 * @param key The object used as the primary key for identifying the target.
+	 * @param affect The type of effect applied by the punishment.
+	 * @param type The category of the punishment.
+	 * @param expirationTime The timestamp when the punishment should end.
+	 * @param reason A description of why the punishment was issued.
+	 * @param punishedBy The name or ID of the entity that issued the punishment.
+	 * @param isStored Whether this task should be saved to the database.
+	 */
 	public PunishmentTask(int id, Object key, PunishmentAffect affect, PunishmentType type, long expirationTime, String reason, String punishedBy, boolean isStored)
 	{
 		_id = id;
@@ -70,7 +95,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * @return affection value charId, account, ip, etc..
+	 * Retrieves the unique identifier for this punishment task.<br>
+	 * This value was provided during the construction of the {@code PunishmentTask}.
+	 * @return The {@code Object} key associated with this task.
 	 */
 	public Object getKey()
 	{
@@ -78,7 +105,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * @return {@link PunishmentAffect} affection type, account, character, ip, etc..
+	 * Retrieves the {@code PunishmentAffect} associated with this task.<br>
+	 * This represents the specific effect of the punishment.
+	 * @return The {@code PunishmentAffect} object.
 	 */
 	public PunishmentAffect getAffect()
 	{
@@ -86,7 +115,8 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * @return {@link PunishmentType} type of current punishment.
+	 * Retrieves the type of punishment associated with this task.
+	 * @return the {@code PunishmentType} of the punishment.
 	 */
 	public PunishmentType getType()
 	{
@@ -94,7 +124,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * @return milliseconds to the end of the current punishment, -1 for infinity.
+	 * Retrieves the expiration time of the punishment.<br>
+	 * This value represents when the punishment will end.
+	 * @return The expiration time as a {@code long}.
 	 */
 	public long getExpirationTime()
 	{
@@ -102,7 +134,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * @return the reason for this punishment.
+	 * Retrieves the reason for the punishment.<br>
+	 * This value is stored as a {@code String}.
+	 * @return The reason string.
 	 */
 	public String getReason()
 	{
@@ -110,7 +144,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * @return name of the punishment issuer.
+	 * Retrieves the name of the entity that issued the punishment.<br>
+	 * This value is stored as a {@code String}.
+	 * @return The name of the punisher.
 	 */
 	public String getPunishedBy()
 	{
@@ -118,7 +154,8 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * @return {@code true} if current punishment task is stored in database, {@code false} otherwise.
+	 * Checks if the punishment has been saved to the database.
+	 * @return {@code true} if the task is stored, {@code false} otherwise.
 	 */
 	public boolean isStored()
 	{
@@ -126,7 +163,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * @return {@code true} if current punishment task has expired, {@code false} otherwise.
+	 * Checks if the punishment has expired.<br>
+	 * It compares the current system time against the expiration time.
+	 * @return {@code true} if the current time is greater than the expiration time and that time is positive, otherwise {@code false}.
 	 */
 	public boolean isExpired()
 	{
@@ -134,7 +173,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * Activates the punishment task.
+	 * Initializes the punishment process.<br>
+	 * It checks if the punishment has expired before starting.<br>
+	 * If it is still active, it calls {@code onStart()} and schedules the task.
 	 */
 	private void startPunishment()
 	{
@@ -151,7 +192,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * Stops the punishment task.
+	 * Stops the current punishment task.<br>
+	 * This method cancels any active scheduled tasks.<br>
+	 * It also triggers the {@code onEnd()} logic.
 	 */
 	public void stopPunishment()
 	{
@@ -160,7 +203,9 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * Aborts the scheduled task.
+	 * Cancels the scheduled punishment task if it is currently running.<br>
+	 * This method sets the {@code _task} reference to {@code null}.<br>
+	 * It checks if the task is not already cancelled or finished before calling {@code cancel(false)}.
 	 */
 	private void abortTask()
 	{
@@ -178,7 +223,8 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * Store and activate punishment upon start.
+	 * Initializes the punishment task by saving it to the database if necessary.<br>
+	 * It then triggers the start logic for the specific punishment handler.
 	 */
 	private void onStart()
 	{
@@ -218,7 +264,10 @@ public class PunishmentTask implements Runnable
 	}
 	
 	/**
-	 * Remove and deactivate punishment when it ends.
+	 * Handles the logic for when a punishment task finishes.<br>
+	 * Updates the database if the task was stored.<br>
+	 * Removes specific visual effects for chat bans.<br>
+	 * Notifies the appropriate {@code IPunishmentHandler}.
 	 */
 	private void onEnd()
 	{
@@ -244,9 +293,6 @@ public class PunishmentTask implements Runnable
 		}
 	}
 	
-	/**
-	 * Runs when punishment task ends in order to stop and remove it.
-	 */
 	@Override
 	public void run()
 	{

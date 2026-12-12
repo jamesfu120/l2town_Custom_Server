@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerHasClanHall.
+ * Checks if a player belongs to a clan that owns a clan hall.<br>
+ * This condition is used to verify the existence of a specific clan property.
  * @author MrPoke
  */
 public class ConditionPlayerHasClanHall extends Condition
@@ -32,8 +33,9 @@ public class ConditionPlayerHasClanHall extends Condition
 	private final List<Integer> _clanHall;
 	
 	/**
-	 * Instantiates a new condition player has clan hall.
-	 * @param clanHall the clan hall
+	 * Creates a new instance of {@code ConditionPlayerHasClanHall}.<br>
+	 * This condition checks if a player owns specific clan halls.
+	 * @param clanHall A {@code List} of integers representing the required clan hall IDs.
 	 */
 	public ConditionPlayerHasClanHall(List<Integer> clanHall)
 	{
@@ -41,8 +43,14 @@ public class ConditionPlayerHasClanHall extends Condition
 	}
 	
 	/**
-	 * Test impl.
-	 * @return true, if successful
+	 * Checks if the {@code effector} meets the requirements for a clan hall.<br>
+	 * This method verifies if the player belongs to a valid hideout.<br>
+	 * It returns {@code true} if the condition is met and {@code false} otherwise.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the player has a valid clan hall; {@code false} otherwise.
 	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)

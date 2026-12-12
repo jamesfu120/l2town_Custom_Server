@@ -120,7 +120,7 @@ public class Q00411_PathOfTheAssassin extends Quest
 			{
 				if (hasQuestItems(player, ARKENIAS_LETTER))
 				{
-					takeItems(player, ARKENIAS_LETTER, 1);
+					takeItems(player, ARKENIAS_LETTER, -1);
 					giveItems(player, LEIKANS_NOTE, 1);
 					qs.setCond(3, true);
 					htmltext = event;
@@ -139,7 +139,7 @@ public class Q00411_PathOfTheAssassin extends Quest
 			{
 				if (hasQuestItems(player, SHILENS_CALL))
 				{
-					takeItems(player, SHILENS_CALL, 1);
+					takeItems(player, SHILENS_CALL, -1);
 					giveItems(player, ARKENIAS_LETTER, 1);
 					qs.setCond(2, true);
 					htmltext = event;
@@ -164,7 +164,7 @@ public class Q00411_PathOfTheAssassin extends Quest
 					if (hasQuestItems(killer, LEIKANS_NOTE) && (getQuestItemsCount(killer, MOONSTONE_BEASTS_MOLAR) < 10))
 					{
 						giveItems(killer, MOONSTONE_BEASTS_MOLAR, 1);
-						if (getQuestItemsCount(killer, MOONSTONE_BEASTS_MOLAR) == 10)
+						if (getQuestItemsCount(killer, MOONSTONE_BEASTS_MOLAR) >= 10)
 						{
 							qs.setCond(4, true);
 						}
@@ -281,7 +281,7 @@ public class Q00411_PathOfTheAssassin extends Quest
 						}
 						else
 						{
-							takeItems(player, LEIKANS_NOTE, 1);
+							takeItems(player, LEIKANS_NOTE, -1);
 							takeItems(player, MOONSTONE_BEASTS_MOLAR, -1);
 							qs.setCond(5, true);
 							htmltext = "30382-07.html";
@@ -309,7 +309,7 @@ public class Q00411_PathOfTheAssassin extends Quest
 					}
 					else if (!hasAtLeastOneQuestItem(player, ARKENIAS_LETTER, LEIKANS_NOTE, ARKENIAS_RECOMMENDATION, IRON_HEART, SHILENS_CALL) && hasQuestItems(player, SHILENS_TEARS))
 					{
-						takeItems(player, SHILENS_TEARS, 1);
+						takeItems(player, SHILENS_TEARS, -1);
 						giveItems(player, ARKENIAS_RECOMMENDATION, 1);
 						qs.setCond(7, true);
 						htmltext = "30419-08.html";

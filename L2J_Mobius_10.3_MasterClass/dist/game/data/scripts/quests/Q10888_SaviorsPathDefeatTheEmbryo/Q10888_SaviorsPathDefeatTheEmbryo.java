@@ -104,6 +104,11 @@ public class Q10888_SaviorsPathDefeatTheEmbryo extends Quest
 			}
 			case "34427-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if ((player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();

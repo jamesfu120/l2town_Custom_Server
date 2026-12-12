@@ -1,0 +1,1298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
+	<skill id="7000" toLevel="1" name="NPC Default">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7001" toLevel="1" name="Dispel Buff">
+		<operateType>A1</operateType>
+		<targetType>TARGET</targetType>
+		<castRange>400</castRange>
+		<effectPoint>100</effectPoint>
+		<effectRange>900</effectRange>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DispelByCategory">
+				<slot>BUFF</slot>
+				<rate>100</rate>
+				<max>20</max>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7002" toLevel="1" name="Dispel Debuff">
+		<operateType>A1</operateType>
+		<targetType>TARGET</targetType>
+		<castRange>400</castRange>
+		<effectPoint>100</effectPoint>
+		<effectRange>900</effectRange>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DispelByCategory">
+				<slot>DEBUFF</slot>
+				<rate>100</rate>
+				<max>20</max>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7003" toLevel="1" name="Dispel All">
+		<operateType>A1</operateType>
+		<targetType>TARGET</targetType>
+		<castRange>400</castRange>
+		<effectPoint>100</effectPoint>
+		<effectRange>900</effectRange>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DispelByCategory">
+				<slot>BUFF</slot>
+				<rate>100</rate>
+				<max>20</max>
+			</effect>
+			<effect name="DispelByCategory">
+				<slot>DEBUFF</slot>
+				<rate>100</rate>
+				<max>20</max>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7004" toLevel="2" name="Dispel Petrification">
+		<!-- Cures petrification with the effect of 2 or less. -->
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<effectPoint>566</effectPoint>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>60</magicLevel>
+		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>TURN_STONE,2</dispel>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7005" toLevel="4" name="Greater Chant of Vampire">
+		<!-- Temporarily allows party members to partially restore HP using damage inflicted upon the enemy. Excludes damage from skill or range attack. Effect 4. -->
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<affectObject>CLAN</affectObject>
+		<abnormalLevel>4</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>VAMPIRIC_ATTACK</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>655</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>2500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>74</magicLevel>
+		<mpConsume>217</mpConsume>
+		<mpInitialConsume>55</mpInitialConsume>
+		<reuseDelay>20000</reuseDelay>
+		<effects>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount> <!-- absorb 9% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7006" toLevel="13" name="The Love of Pa'agrio">
+		<!-- Greatly enhances alliance members' HP restoration. Effect 6. -->
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>6</abnormalLevel>
+		<abnormalTime>15</abnormalTime>
+		<abnormalType>LIFE_FORCE_OTHERS</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>655</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>2500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<mpConsume>265</mpConsume>
+		<reuseDelay>20000</reuseDelay>
+	</skill>
+	<skill id="7007" toLevel="4" name="Greater Seal of Flame">
+		<!-- A protective ring of fire that continuously reduces HP of surrounding enemies and their alliance members. Effect 8. -->
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>8</abnormalLevel>
+		<abnormalTime>15</abnormalTime>
+		<abnormalType>DOT_ATTR</abnormalType>
+		<activateRate>35</activateRate>
+		<basicProperty>WIT</basicProperty>
+		<castRange>400</castRange>
+		<effectPoint>-409</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>4000</hitTime>
+		<isDebuff>true</isDebuff>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<lvlBonusRate>1</lvlBonusRate>
+		<mpConsume>153</mpConsume>
+		<reuseDelay>20000</reuseDelay>
+	</skill>
+	<skill id="7008" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7009" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7010" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7011" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7012" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7013" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7014" toLevel="1" name="Test - Critical Damage Up">
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<abnormalVisualEffect>NONE</abnormalVisualEffect>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7015" toLevel="1" name="Test - Critical Damage Down">
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<abnormalVisualEffect>NONE</abnormalVisualEffect>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7016" toLevel="1" name="Test - Critical Damage Up">
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<abnormalVisualEffect>NONE</abnormalVisualEffect>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7017" toLevel="1" name="Test - Critical Damage Down">
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<abnormalVisualEffect>NONE</abnormalVisualEffect>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7018" toLevel="1" name="Test - Critical Rate Up">
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<abnormalVisualEffect>NONE</abnormalVisualEffect>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7019" toLevel="1" name="Test - Critical Rate Down">
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<abnormalVisualEffect>NONE</abnormalVisualEffect>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7020" toLevel="1" name="Test - Critical Rate Up">
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<abnormalVisualEffect>NONE</abnormalVisualEffect>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7021" toLevel="1" name="Test - Critical Rate Down">
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<abnormalVisualEffect>NONE</abnormalVisualEffect>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7022" toLevel="1" name="Test - Find Hidden Door">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectLimit>6-12</affectLimit>
+		<hitTime>1000</hitTime>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="7023" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7024" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7025" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7026" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7027" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7028" toLevel="1" name="not_used">
+		<operateType>P</operateType>
+		<targetType>SELF</targetType>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DefenceTrait">
+				<DERANGEMENT>100</DERANGEMENT>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7029" toLevel="4" name="Super Haste">
+		<!-- Level 1: Speed is increased. -->
+		<!-- Level 2: speed is increased significantly. -->
+		<!-- Level 3: Speed is increased dramatically. -->
+		<!-- Level 4: Grants the combined power of two warriors. -->
+		<icon>icon.skill7029</icon>
+		<operateType>T</operateType>
+		<targetType>SELF</targetType>
+		<effectPoint>1</effectPoint>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Buff">
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">100</value>
+					<value level="2">200</value>
+					<value level="3">300</value>
+					<value level="4">400</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>runSpd</stat>
+				<amount>
+					<value level="1">100</value>
+					<value level="2">200</value>
+					<value level="3">300</value>
+					<value level="4">400</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>mAtkSpd</stat>
+				<amount>
+					<value level="1">100</value>
+					<value level="2">200</value>
+					<value level="3">300</value>
+					<value level="4">400</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">24900</value>
+					<value level="2">49900</value>
+					<value level="3">74900</value>
+					<value level="4">149900</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>mAtk</stat>
+				<amount>
+					<value level="1">24900</value>
+					<value level="2">49900</value>
+					<value level="3">74900</value>
+					<value level="4">149900</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pReuse</stat>
+				<amount>-99</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mReuse</stat>
+				<amount>-99</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>0</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>0</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightLimit</stat>
+				<amount>0</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7030" toLevel="1" name="Summon King Bugbear">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<hitTime>4000</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<itemConsumeCount>8</itemConsumeCount>
+		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D-Grade -->
+		<magicLevel>1</magicLevel>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
+		<reuseDelay>4000</reuseDelay>
+		<conditions>
+			<condition name="CanSummon" />
+		</conditions>
+		<effects>
+			<effect name="Summon">
+				<npcId>20150</npcId> <!-- King Bugbear -->
+				<lifeTime>1200</lifeTime>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7031" toLevel="1" name="Summon Skeleton Royal Guard">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<hitTime>4000</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<itemConsumeCount>8</itemConsumeCount>
+		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D-Grade -->
+		<magicLevel>1</magicLevel>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
+		<reuseDelay>4000</reuseDelay>
+		<conditions>
+			<condition name="CanSummon" />
+		</conditions>
+		<effects>
+			<effect name="Summon">
+				<npcId>20169</npcId> <!-- Skeleton Royal Guard -->
+				<lifeTime>1200</lifeTime>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7032" toLevel="1" name="Summon Hunter Gargoyle">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<hitTime>4000</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<itemConsumeCount>8</itemConsumeCount>
+		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D-Grade -->
+		<magicLevel>1</magicLevel>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
+		<reuseDelay>4000</reuseDelay>
+		<conditions>
+			<condition name="CanSummon" />
+		</conditions>
+		<effects>
+			<effect name="Summon">
+				<npcId>20241</npcId> <!-- Hunter Gargoyle -->
+				<lifeTime>1200</lifeTime>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7033" toLevel="1" name="Test Flame Strike">
+		<castRange>500</castRange>
+		<hitTime>4000</hitTime>
+		<mpConsume>109</mpConsume>
+		<operateType>P</operateType>
+		<targetType>NONE</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7034" toLevel="1" name="Test Aqua Splash">
+		<castRange>500</castRange>
+		<hitTime>4000</hitTime>
+		<mpConsume>109</mpConsume>
+		<operateType>P</operateType>
+		<targetType>NONE</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7035" toLevel="1" name="Display - Swoop Cannon">
+		<!-- This aerial attack inflicts damage on a target inside the Outer Castle. -->
+		<castRange>2000</castRange>
+		<hitTime>10000</hitTime>
+		<operateType>P</operateType>
+		<targetType>NONE</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7036" toLevel="1" name="Display - Valakas">
+		<!-- Valakas Use Skill -->
+		<hitTime>25000</hitTime>
+		<operateType>P</operateType>
+		<targetType>NONE</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7037" toLevel="1" name="Display - Tyrannosaurus Capture">
+		<!-- Tyrannosaurus Use Skill -->
+		<hitTime>2500</hitTime>
+		<operateType>P</operateType>
+		<targetType>NONE</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7038" toLevel="1" name="Channeling DD Test: Short">
+		<castRange>500</castRange>
+		<hitTime>15000</hitTime>
+		<mpConsume>10</mpConsume>
+		<operateType>P</operateType>
+		<targetType>NONE</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7039" toLevel="1" name="Channeling DD Test: Middle">
+		<castRange>500</castRange>
+		<hitTime>30000</hitTime>
+		<mpConsume>10</mpConsume>
+		<operateType>P</operateType>
+		<targetType>NONE</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7040" toLevel="1" name="Channeling DD Test: Long">
+		<castRange>500</castRange>
+		<hitTime>60000</hitTime>
+		<mpConsume>10</mpConsume>
+		<operateType>P</operateType>
+		<targetType>NONE</targetType>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="7041" toLevel="1" name="Master's Blessing - Focus">
+		<!-- Increases critical attack rate temporarily. Effect 3. -->
+		<icon>icon.skill1077</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>CRITICAL_PROB_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>52</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7042" toLevel="1" name="Master's Blessing - Death Whisper">
+		<!-- Increases critical attack rate temporarily. Effect 3. -->
+		<icon>icon.skill1242</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>CRITICAL_DMG_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>56</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7043" toLevel="1" name="Master's Blessing - Haste">
+		<!-- A GM is always by your side. Increases Atk. Spd. temporarily. Effect 2. -->
+		<icon>icon.skill1086</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>2</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>ATTACK_TIME_DOWN</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>52</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7044" toLevel="1" name="Master's Blessing - Guidance">
+		<!-- Increases Accuracy temporarily. Effect 3. -->
+		<icon>icon.skill1240</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>HIT_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>56</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7045" toLevel="1" name="Master's Blessing - Blessed Body">
+		<!-- Increases maximum HP temporarily. Effect 6. -->
+		<icon>icon.skill1045</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>6</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MAX_HP_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>72</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7046" toLevel="1" name="Master's Blessing - Blessed Soul">
+		<!-- Increases maximum MP temporarily. Effect 6. -->
+		<icon>icon.skill1048</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>6</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MAX_MP_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>70</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7047" toLevel="1" name="Master's Blessing - Agility">
+		<!-- Increases Evasion temporarily. Effect 3. -->
+		<icon>icon.skill1087</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>AVOID_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>52</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7048" toLevel="1" name="Master's Blessing - Acumen">
+		<!-- A GM is always by your side. Increases Casting Spd. temporarily. Effect 3. -->
+		<icon>icon.skill1085</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>CASTING_TIME_DOWN</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>48</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7049" toLevel="1" name="Master's Blessing - Decrease Weight">
+		<!-- A GM is always by your side. Reduces current weight. Effect 3. -->
+		<icon>icon.skill1257</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>DECREASE_WEIGHT_PENALTY</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>52</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>9000</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7050" toLevel="1" name="Master's Blessing - Might">
+		<!-- Increases P. Atk. temporarily. Effect 3. -->
+		<icon>icon.skill1068</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>PA_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>40</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7051" toLevel="1" name="Master's Blessing - Shield">
+		<!-- Increases P. Def. temporarily. Effect 3. -->
+		<icon>icon.skill1040</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>PD_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>44</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7052" toLevel="1" name="Master's Blessing - Magic Barrier">
+		<!-- Increases M. Def. temporarily. Effect 3. -->
+		<icon>icon.skill1036</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MD_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>52</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7053" toLevel="1" name="Master's Blessing - Vampiric Rage">
+		<!-- A GM is always by your side. Temporarily increases the amount of HP absorbed from damage done to a target. Excludes damage from skills or ranged attacks. Effect 4. -->
+		<icon>icon.skill1268</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>4</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>VAMPIRIC_ATTACK</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>72</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount> <!-- absorb 9% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7054" toLevel="1" name="Master's Blessing - Empower">
+		<!-- Increases M. Atk. temporarily. Effect 3. -->
+		<icon>icon.skill1059</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MA_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>52</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7055" toLevel="1" name="Master's Blessing - Wind Walk">
+		<!-- A GM is always by your side. Increases Speed temporarily. Effect 2. -->
+		<icon>icon.skill1204</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>2</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>SPEED_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>30</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7056" toLevel="1" name="Master's Blessing - Berserker Spirit">
+		<!-- A GM is always by your side. Temporarily reduces P. Def., M. Def. and Evasion, and increases P. Atk., M. Atk., Atk. Spd., Casting Spd. and Speed. Effect 2. -->
+		<icon>icon.skill1062</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>2</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BERSERKER</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>52</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>-16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>-8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>8</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>-4</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7057" toLevel="1" name="Master's Blessing - Greater Might">
+		<!-- A GM is always by your side. Temporarily increases the target's P. Atk. Effect 3. -->
+		<icon>icon.skill1388</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>PA_PD_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>74</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7058" toLevel="1" name="Master's Blessing - Greater Shield">
+		<!-- A GM is always by your side. Temporarily increases the target's P. Def. Effect 3. -->
+		<icon>icon.skill1389</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>PA_PD_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>74</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7059" toLevel="1" name="Master's Blessing - Wild Magic">
+		<!-- Temporarily increases the critical attack rate for magic attacks. Effect 2. -->
+		<icon>icon.skill1303</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>2</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MAGIC_CRITICAL_UP</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>70</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7060" toLevel="1" name="Master's Blessing - Clarity">
+		<!-- A GM is always by your side. Temporarily decreases the target's MP consumption for skills. Effect 3. -->
+		<icon>icon.skill1397</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>3</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>CHEAP_MAGIC</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>74</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7061" toLevel="1" name="Master's Blessing - Prophecy of Water">
+		<!-- A GM is always by your side. The spirit of an ancient wizard temporarily possesses the target. -->
+		<icon>icon.skill1355</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MULTI_BUFF</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>600</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>78</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7062" toLevel="1" name="Master's Blessing - Prophecy of Fire">
+		<!-- A GM is always by your side. The spirit of an ancient warrior temporarily possesses the target. -->
+		<icon>icon.skill1356</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MULTI_BUFF</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>78</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7063" toLevel="1" name="Master's Blessing - Prophecy of Wind">
+		<!-- A GM is always by your side. The spirit of an ancient assassin temporarily possesses the target. -->
+		<icon>icon.skill1357</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MULTI_BUFF</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>78</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritPower</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount> <!-- absorb 5% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="7064" toLevel="1" name="Master's Blessing - Chant of Victory">
+		<!-- A GM is always by your side. The spirit of an ancient hero temporarily possesses the target. -->
+		<icon>icon.skill1363</icon>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>2</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>MULTI_BUFF</abnormalType>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>900</effectRange>
+		<hitTime>2500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>78</magicLevel>
+		<mpConsume>2</mpConsume>
+		<effects>
+			<effect name="MaxHp">
+				<amount>20</amount>
+				<mode>PER</mode>
+				<heal>true</heal>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+</list>

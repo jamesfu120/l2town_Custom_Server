@@ -19,7 +19,6 @@ package org.l2jmobius.gameserver.mechanics.conditions;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
-import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.managers.SiegeManager;
 import org.l2jmobius.gameserver.mechanics.siege.Siege;
@@ -28,18 +27,34 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Player Can Resurrect condition implementation.
+ * This class checks if a player is eligible to be resurrected.<br>
+ * It validates the current state of the {@code Player} and surrounding mechanics.
  * @author UnAfraid
  */
 public class ConditionPlayerCanResurrect extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new condition to check if a player can be resurrected.<br>
+	 * This constructor sets the allowed state for resurrection.
+	 * @param value The boolean value determining if resurrection is permitted.
+	 */
 	public ConditionPlayerCanResurrect(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the resurrection condition is met for a specific action.<br>
+	 * This method validates whether the {@code effected} creature can be resurrected based on its state and current game rules.<br>
+	 * It handles checks for player status, summon ownership, and siege restrictions.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} being targeted by the action.
+	 * @param skill The {@code Skill} being used to perform the resurrection.
+	 * @param item The {@code ItemTemplate} associated with the action.
+	 * @return {@code true} if the resurrection is allowed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
@@ -87,40 +102,13 @@ public class ConditionPlayerCanResurrect extends Condition
 			else if (skill.getId() != 2393) // Blessed Scroll of Battlefield Resurrection
 			{
 				final Siege siege = SiegeManager.getInstance().getSiege(player);
-				if ((siege != null) && siege.isInProgress())
+				final SystemMessageId refusal = (siege != null) && siege.isInProgress() ? siege.getResurrectionRefusal(player) : null;
+				if (refusal != null)
 				{
-					final Clan clan = player.getClan();
-					if (clan == null)
+					canResurrect = false;
+					if (effector.isPlayer())
 					{
-						canResurrect = false;
-						if (effector.isPlayer())
-						{
-							effector.sendPacket(SystemMessageId.IT_IS_NOT_POSSIBLE_TO_RESURRECT_IN_BATTLEFIELDS_WHERE_A_SIEGE_WAR_IS_TAKING_PLACE);
-						}
-					}
-					else if (siege.checkIsDefender(clan) && (siege.getControlTowerCount() == 0))
-					{
-						canResurrect = false;
-						if (effector.isPlayer())
-						{
-							effector.sendPacket(SystemMessageId.THE_GUARDIAN_TOWER_HAS_BEEN_DESTROYED_AND_RESURRECTION_IS_NOT_POSSIBLE);
-						}
-					}
-					else if (siege.checkIsAttacker(clan) && (siege.getAttackerClan(clan).getNumFlags() == 0))
-					{
-						canResurrect = false;
-						if (effector.isPlayer())
-						{
-							effector.sendPacket(SystemMessageId.IF_A_BASE_CAMP_DOES_NOT_EXIST_RESURRECTION_IS_NOT_POSSIBLE);
-						}
-					}
-					else
-					{
-						canResurrect = false;
-						if (effector.isPlayer())
-						{
-							effector.sendPacket(SystemMessageId.IT_IS_NOT_POSSIBLE_TO_RESURRECT_IN_BATTLEFIELDS_WHERE_A_SIEGE_WAR_IS_TAKING_PLACE);
-						}
+						effector.sendPacket(refusal);
 					}
 				}
 			}

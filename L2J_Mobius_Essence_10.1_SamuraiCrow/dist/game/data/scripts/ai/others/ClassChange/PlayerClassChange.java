@@ -34,7 +34,6 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
 import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
@@ -54,12 +53,19 @@ import org.l2jmobius.gameserver.network.serverpackets.RestartResponse;
 import org.l2jmobius.gameserver.network.serverpackets.classchange.ExClassChangeFail;
 
 /**
+ * Handles the logic for players changing their character classes.<br>
+ * This script manages requirements and execution for {@code OnPlayerClassChangeRequest} events.
  * @author Galagard, JankisLT
  */
 public class PlayerClassChange extends Script
 {
-	private static final int EXTRACTION_FEE_ITEM_ID = 103060; // Aden's Blessing.
-	
+	/**
+	 * Handles the logic for a player requesting to change their class.<br>
+	 * This method validates requirements like active coupons and zone location.<br>
+	 * It manages skill extraction and history saving based on the request type.<br>
+	 * Finally, it applies the new class and restarts the client if successful.
+	 * @param event The {@code OnPlayerClassChangeRequest} containing all necessary change details.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_CLASS_CHANGE_REQUEST)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onClassChangeRequest(OnPlayerClassChangeRequest event)
@@ -70,15 +76,15 @@ public class PlayerClassChange extends Script
 			return;
 		}
 		
-		if (!player.getVariables().getBoolean(PlayerVariables.CLASS_CHANGE_COUPON_ACTIVE, false) || !player.isInsideZone(ZoneId.PEACE))
+		final ClassChangeManager manager = ClassChangeManager.getInstance();
+		if (!player.getVariables().getBoolean(PlayerVariables.CLASS_CHANGE_COUPON_ACTIVE, false) || !manager.canCheckAction(player))
 		{
 			player.sendPacket(ExClassChangeFail.STATIC_PACKET);
 			return;
 		}
 		
 		final PlayerClass newClass = PlayerClass.getPlayerClass(event.getClassId());
-		// Another class of the same tier, with a sex that class allows; the state checks of the coupon use are repeated here.
-		if ((newClass == null) || (newClass == player.getPlayerClass()) || (newClass.level() != player.getPlayerClass().level()) || !isSexAllowed(newClass, event.getSex()) || !ClassChangeManager.getInstance().canCheckAction(player))
+		if ((newClass == null) || !manager.canChangeTo(player, event.getClassId()) || !isSexAllowed(newClass, event.getSex()))
 		{
 			player.sendPacket(ExClassChangeFail.STATIC_PACKET);
 			return;
@@ -92,18 +98,16 @@ public class PlayerClassChange extends Script
 			return;
 		}
 		
-		final boolean originHasSkills = !ClassChangeManager.getInstance().getCurrentHighGradeSkills(player).isEmpty();
-		final boolean destHasHistory = hasHistoryForClass(player, event.getClassId());
-		
-		// An extraction that cannot be paid must fail before the wipe, or the source skills are lost with no history entry.
-		if (event.isExtractSkill() && (originHasSkills || destHasHistory))
+		// The client names the item it wants to pay the extraction with, but the fee is a server side setting.
+		final int commissionId = event.getCommissionId();
+		final int feeId = manager.getCouponId("extractionFee");
+		if (event.isExtractSkill() && (commissionId > 0) && (commissionId != feeId))
 		{
-			if ((event.getCommissionId() != EXTRACTION_FEE_ITEM_ID) || (player.getInventory().getItemByItemId(EXTRACTION_FEE_ITEM_ID) == null))
-			{
-				player.sendPacket(ExClassChangeFail.STATIC_PACKET);
-				return;
-			}
+			LOGGER.warning(getClass().getSimpleName() + ": " + player + " requested a skill extraction paid with item " + commissionId + " while the configured fee is " + feeId + ".");
 		}
+		
+		final boolean originHasSkills = !manager.getCurrentHighGradeSkills(player).isEmpty();
+		final boolean destHasHistory = hasHistoryForClass(player, event.getClassId());
 		
 		// Case 1: origin has skills, destination has NO history.
 		// extract = extracts from the source, endpoint
@@ -112,7 +116,11 @@ public class PlayerClassChange extends Script
 		{
 			if (event.isExtractSkill())
 			{
-				handleExtractionFromPlayer(player, event.getCommissionId(), coupon);
+				if (!extractFromPlayer(player))
+				{
+					player.sendPacket(ExClassChangeFail.STATIC_PACKET);
+					return;
+				}
 			}
 			else
 			{
@@ -124,22 +132,26 @@ public class PlayerClassChange extends Script
 		// no extract = keeps destination history intact
 		else if (!originHasSkills && destHasHistory)
 		{
-			if (event.isExtractSkill())
+			if (event.isExtractSkill() && !extractFromHistory(player, event.getClassId()))
 			{
-				handleExtractionFromHistory(player, event.getCommissionId(), event.getClassId(), coupon);
+				player.sendPacket(ExClassChangeFail.STATIC_PACKET);
+				return;
 			}
 		}
 		// Case 3: Origin has skills AND destination has history.
-		// extract = saves source + extracts from destination history (required by the changelog)
+		// extract = extracts from destination history + saves source (required by the changelog)
 		// no extract = saves source in history
 		else if (originHasSkills && destHasHistory)
 		{
-			saveClassHistory(player);
-			if (event.isExtractSkill())
+			if (event.isExtractSkill() && !extractFromHistory(player, event.getClassId()))
 			{
-				handleExtractionFromHistory(player, event.getCommissionId(), event.getClassId(), coupon);
+				player.sendPacket(ExClassChangeFail.STATIC_PACKET);
+				return;
 			}
+			
+			saveClassHistory(player);
 		}
+		
 		// Case 4: nobody has the skill - just a class change.
 		// Every class left is a previous class for the client list; an existing entry keeps its saved skills.
 		final String sourceKey = PlayerVariables.CLASS_CHANGE_HISTORY + player.getActiveClass();
@@ -148,9 +160,16 @@ public class PlayerClassChange extends Script
 			player.getVariables().set(sourceKey, "");
 		}
 		
+		// Skills granted by spell books are wiped along with the rest, so they are handed back sealed.
+		final List<Integer> bookRefunds = manager.getSkillBookRefunds(player);
 		wipePlayer(player);
 		applyClass(player, event.getClassId(), event.getSex());
 		learnSkills(player, newClass);
+		for (int refundId : bookRefunds)
+		{
+			player.addItem(ItemProcessType.REWARD, refundId, 1, player, true);
+		}
+		
 		finalizeChange(player, coupon);
 		clientRestart(player);
 	}
@@ -189,34 +208,44 @@ public class PlayerClassChange extends Script
 		return true;
 	}
 	
+	/**
+	 * Checks if the {@code Player} has a recorded history for a specific {@code classId}.<br>
+	 * It retrieves the data from the player's variables.<br>
+	 * Returns {@code true} if the history string is not {@code null} and not empty.
+	 * @param player The {@code Player} to check.
+	 * @param classId The unique identifier for the class.
+	 * @return {@code true} if history exists, otherwise {@code false}.
+	 */
 	private boolean hasHistoryForClass(Player player, int classId)
 	{
 		final String data = player.getVariables().getString(PlayerVariables.CLASS_CHANGE_HISTORY + classId, null);
 		return (data != null) && !data.isEmpty();
 	}
 	
-	private void handleExtractionFromPlayer(Player player, int commissionId, Item coupon)
+	/**
+	 * Extracts the high grade skills the {@code Player} owns right now.<br>
+	 * The extraction fee is consumed first, so the skills are only removed once they are paid for.
+	 * @param player The {@code Player} performing the extraction.
+	 * @return {@code true} when the extraction was paid for and applied, otherwise {@code false}.
+	 */
+	private boolean extractFromPlayer(Player player)
 	{
-		if (commissionId <= 0)
-		{
-			return;
-		}
-		
-		final List<Skill> toExtract = ClassChangeManager.getInstance().getCurrentHighGradeSkills(player);
+		final ClassChangeManager manager = ClassChangeManager.getInstance();
+		final List<Skill> toExtract = manager.getCurrentHighGradeSkills(player);
 		if (toExtract.isEmpty())
 		{
-			return;
+			return false;
 		}
 		
-		if (!player.destroyItemByItemId(ItemProcessType.FEE, commissionId, 1, player, true))
+		if (!takeExtractionFee(player))
 		{
-			return;
+			return false;
 		}
 		
 		final int currentClassId = player.getActiveClass();
 		for (Skill skill : toExtract)
 		{
-			final int rewardId = ClassChangeManager.getInstance().getExtractionRewardId(currentClassId, skill);
+			final int rewardId = manager.getExtractionRewardId(currentClassId, skill);
 			if (rewardId > 0)
 			{
 				player.addItem(ItemProcessType.REWARD, rewardId, 1, player, true);
@@ -225,20 +254,23 @@ public class PlayerClassChange extends Script
 		}
 		
 		player.getInventory().updateDatabase();
+		return true;
 	}
 	
-	private void handleExtractionFromHistory(Player player, int commissionId, int destClassId, Item coupon)
+	/**
+	 * Extracts the high grade skills stored in the history of the destination class.<br>
+	 * The extraction fee is consumed first and the history entry is cleared once the rewards are granted.
+	 * @param player The {@code Player} performing the extraction.
+	 * @param destClassId The identifier of the destination class.
+	 * @return {@code true} when the extraction was paid for and applied, otherwise {@code false}.
+	 */
+	private boolean extractFromHistory(Player player, int destClassId)
 	{
-		if (commissionId <= 0)
-		{
-			return;
-		}
-		
 		final String historyKey = PlayerVariables.CLASS_CHANGE_HISTORY + destClassId;
 		final String data = player.getVariables().getString(historyKey, null);
 		if ((data == null) || data.isEmpty())
 		{
-			return;
+			return false;
 		}
 		
 		final List<Skill> toExtract = new ArrayList<>();
@@ -257,22 +289,22 @@ public class PlayerClassChange extends Script
 		
 		if (toExtract.isEmpty())
 		{
-			return;
+			return false;
 		}
 		
-		if (!player.destroyItemByItemId(ItemProcessType.FEE, commissionId, 1, player, true))
+		if (!takeExtractionFee(player))
 		{
-			return;
+			return false;
 		}
 		
-		final boolean isCardinal = PlayerClass.getPlayerClass(destClassId) == PlayerClass.CARDINAL;
-		if (isCardinal)
+		final ClassChangeManager manager = ClassChangeManager.getInstance();
+		if (PlayerClass.getPlayerClass(destClassId) == PlayerClass.CARDINAL)
 		{
 			// Cardinal: each skill has its own reward.
 			// Tranquility (base or Master) = heroic, Eventide = legendary
 			for (Skill skill : toExtract)
 			{
-				final int rewardId = ClassChangeManager.getInstance().getExtractionRewardId(destClassId, skill);
+				final int rewardId = manager.getExtractionRewardId(destClassId, skill);
 				if (rewardId > 0)
 				{
 					player.addItem(ItemProcessType.REWARD, rewardId, 1, player, true);
@@ -292,7 +324,7 @@ public class PlayerClassChange extends Script
 				}
 			}
 			
-			final int rewardId = ClassChangeManager.getInstance().getExtractionRewardId(destClassId, best);
+			final int rewardId = manager.getExtractionRewardId(destClassId, best);
 			if (rewardId > 0)
 			{
 				player.addItem(ItemProcessType.REWARD, rewardId, 1, player, true);
@@ -303,8 +335,32 @@ public class PlayerClassChange extends Script
 		player.getVariables().remove(historyKey);
 		player.getVariables().storeMe();
 		player.getInventory().updateDatabase();
+		return true;
 	}
 	
+	/**
+	 * Consumes the item required to extract a heroic or legendary skill.<br>
+	 * The item is the one configured as {@code extractionFee}, never the one the client asked for.
+	 * @param player The {@code Player} paying the fee.
+	 * @return {@code true} when the fee was consumed, otherwise {@code false}.
+	 */
+	private boolean takeExtractionFee(Player player)
+	{
+		final int feeId = ClassChangeManager.getInstance().getCouponId("extractionFee");
+		if (feeId <= 0)
+		{
+			return false;
+		}
+		
+		return player.destroyItemByItemId(ItemProcessType.FEE, feeId, 1, player, true);
+	}
+	
+	/**
+	 * Saves the high-grade skill history for the player's current class.<br>
+	 * This method updates the {@code PlayerVariables} based on the player's skills.<br>
+	 * It handles different logic depending on whether the player is a {@code CARDINAL}.
+	 * @param player The {@code Player} whose history needs to be saved.
+	 */
 	private void saveClassHistory(Player player)
 	{
 		final int currentClassId = player.getActiveClass();
@@ -332,7 +388,8 @@ public class PlayerClassChange extends Script
 		else
 		{
 			final Skill best = highGradeSkills.get(0);
-			final Skill lv1 = SkillData.getInstance().getSkill(best.getId(), 1, 0);
+			final int bestId = best.getId();
+			final Skill lv1 = SkillData.getInstance().getSkill(bestId, 1, 0);
 			if (lv1 != null)
 			{
 				sb.append(lv1.getId()).append(',').append(lv1.getLevel()).append(',').append(lv1.getSubLevel());
@@ -340,7 +397,7 @@ public class PlayerClassChange extends Script
 			
 			if (best.getLevel() >= 2)
 			{
-				final Skill lv2 = SkillData.getInstance().getSkill(best.getId(), 2, 0);
+				final Skill lv2 = SkillData.getInstance().getSkill(bestId, 2, 0);
 				if (lv2 != null)
 				{
 					if (sb.length() > 0)
@@ -356,6 +413,12 @@ public class PlayerClassChange extends Script
 		player.getVariables().storeMe();
 	}
 	
+	/**
+	 * Removes all equipment and skills from the specified {@code Player}.<br>
+	 * This method clears weapons, shields, unusable gear, and skill shortcuts.<br>
+	 * It is used to reset a player's state during class changes.
+	 * @param player The {@code Player} object to be wiped.
+	 */
 	private void wipePlayer(Player player)
 	{
 		player.disarmWeapons();
@@ -365,6 +428,14 @@ public class PlayerClassChange extends Script
 		player.getAllShortcuts().stream().filter(sc -> sc.getType() == ShortcutType.SKILL).forEach(sc -> player.deleteShortcut(sc.getSlot(), sc.getPage()));
 	}
 	
+	/**
+	 * Updates the character class and appearance for a specific player.<br>
+	 * This method sets the new class ID and adjusts the gender based on the provided value.<br>
+	 * It also triggers a data save for the {@code Player}.
+	 * @param player The {@code Player} object to modify.
+	 * @param id The new class identifier to apply.
+	 * @param sex The gender value where {@code 1} represents female and other values represent male.
+	 */
 	private void applyClass(Player player, int id, int sex)
 	{
 		player.setPlayerClass(id);
@@ -380,6 +451,13 @@ public class PlayerClassChange extends Script
 		player.store(false);
 	}
 	
+	/**
+	 * Grants the player skills based on their new class.<br>
+	 * This method also removes specific skills that are no longer applicable.<br>
+	 * It handles special logic for the {@code PlayerClass.CARDINAL} type.
+	 * @param player The {@code Player} receiving the new skills.
+	 * @param newClass The {@code PlayerClass} the player is changing into.
+	 */
 	private void learnSkills(Player player, PlayerClass newClass)
 	{
 		player.giveAvailableSkills(false, true, true);
@@ -421,6 +499,14 @@ public class PlayerClassChange extends Script
 		}
 	}
 	
+	/**
+	 * Completes the class change process for a player.<br>
+	 * This method removes the {@code coupon} item from the inventory.<br>
+	 * It clears relevant variables and updates the player's stats.<br>
+	 * Finally, it broadcasts the updated information to all clients.
+	 * @param player The {@code Player} undergoing the class change.
+	 * @param coupon The {@code Item} used as a coupon for the change.
+	 */
 	private void finalizeChange(Player player, Item coupon)
 	{
 		player.destroyItem(ItemProcessType.FEE, coupon, 1, player, true);
@@ -433,6 +519,12 @@ public class PlayerClassChange extends Script
 		player.sendPacket(new ExAcquireSkillResult(0, 0, true, SystemMessageId.CONGRATULATIONS_YOU_VE_COMPLETED_THE_CLASS_CHANGE));
 	}
 	
+	/**
+	 * Restarts the game client for a specific player.<br>
+	 * This method disconnects and reconnects the {@code GameClient}.<br>
+	 * It sends a restart response and updates the character selection info.
+	 * @param player The {@code Player} object to restart.
+	 */
 	private void clientRestart(Player player)
 	{
 		final GameClient client = player.getClient();
@@ -447,6 +539,11 @@ public class PlayerClassChange extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ClassChange} application.<br>
+	 * It initializes a new instance of {@code PlayerClassChange}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new PlayerClassChange();

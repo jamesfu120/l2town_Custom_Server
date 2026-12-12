@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of teleportation actions available to a player.<br>
+ * This enum is used to categorize how a character moves between locations.
  * @author UnAfraid
  */
 public enum TeleportType

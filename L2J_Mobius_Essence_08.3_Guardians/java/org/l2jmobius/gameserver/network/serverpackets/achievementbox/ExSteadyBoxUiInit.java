@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet initializes the user interface for the Steady Box.<br>
+ * It sends the necessary data to the client to display the achievement box UI.
  * @author Serenitty
  */
 public class ExSteadyBoxUiInit extends ServerPacket
@@ -58,6 +60,11 @@ public class ExSteadyBoxUiInit extends ServerPacket
 	
 	private final Player _player;
 	
+	/**
+	 * Initializes the UI for the Steady Box.<br>
+	 * This method sets up the necessary data for a {@code Player}.
+	 * @param player The {@code Player} instance to initialize.
+	 */
 	public ExSteadyBoxUiInit(Player player)
 	{
 		_player = player;
@@ -82,16 +89,18 @@ public class ExSteadyBoxUiInit extends ServerPacket
 		buffer.writeInt(0); // nEventStartTime time for limitkill
 		buffer.writeInt(_player.getAchievementBox().pvpEndDate());
 		
-		buffer.writeInt(OPEN_PRICE.length);
-		for (int i = 0; i < OPEN_PRICE.length; i++)
+		final int openPriceLength = OPEN_PRICE.length;
+		buffer.writeInt(openPriceLength);
+		for (int i = 0; i < openPriceLength; i++)
 		{
 			buffer.writeInt(i + 1);
 			buffer.writeInt(Inventory.LCOIN_ID);
 			buffer.writeLong(OPEN_PRICE[i]);
 		}
 		
-		buffer.writeInt(TIME_PRICE.length);
-		for (int i = 0; i < TIME_PRICE.length; i++)
+		final int timePriceLength = TIME_PRICE.length;
+		buffer.writeInt(timePriceLength);
+		for (int i = 0; i < timePriceLength; i++)
 		{
 			buffer.writeInt(WAIT_TIME[i]);
 			buffer.writeInt(Inventory.LCOIN_ID);

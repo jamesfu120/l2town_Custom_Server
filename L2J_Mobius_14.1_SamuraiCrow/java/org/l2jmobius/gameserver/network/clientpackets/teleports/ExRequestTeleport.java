@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExTeleportUI;
 
 /**
+ * Handles a request from the client to perform a teleport.<br>
+ * This packet is used to initiate movement between different locations or zones.
  * @author NviX, Mobius
  */
 public class ExRequestTeleport extends ClientPacket
@@ -72,7 +74,7 @@ public class ExRequestTeleport extends ClientPacket
 		}
 		
 		// Players should not be able to teleport if in a special location.
-		if ((player.getMovieHolder() != null) || player.isFishing() || player.isInInstance() || player.isOnEvent() || player.isInOlympiadMode() || player.inObserverMode() || player.isInTraingCamp() || player.isInTimedHuntingZone() || player.isInStoreMode() || player.hasRequest(SayuneRequest.class))
+		if ((player.getMovieHolder() != null) || player.isFishing() || player.isInInstance() || player.isOnEvent() || player.isInOlympiadMode() || player.getObserverMode().isActive() || player.isInTraingCamp() || player.isInTimedHuntingZone() || player.isInStoreMode() || player.hasRequest(SayuneRequest.class))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_TELEPORT_RIGHT_NOW);
 			return;

@@ -29,7 +29,6 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
-import java.awt.Toolkit;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -65,8 +64,12 @@ import javax.swing.text.Highlighter;
 
 import org.l2jmobius.commons.config.InterfaceConfig;
 import org.l2jmobius.commons.ui.DarkTheme;
+import org.l2jmobius.commons.ui.LightTheme;
+import org.l2jmobius.commons.ui.WindowSize;
 
 /**
+ * This class provides a graphical user interface for viewing server logs.<br>
+ * It allows administrators to monitor real-time events and filter log entries.
  * @author Skache
  */
 public class LogPanel extends JFrame
@@ -87,11 +90,20 @@ public class LogPanel extends JFrame
 	private List<Integer> _searchIndexes = new ArrayList<>();
 	private int _currentSearchIndex = -1;
 	
+	/**
+	 * Initializes the {@code LogPanel} with a specific operation mode.<br>
+	 * This constructor sets up the UI layout and dimensions based on whether the user is viewing or deleting logs.
+	 * @param deleteMode Set to {@code true} for deletion mode, otherwise {@code false} for viewer mode.
+	 */
 	protected LogPanel(boolean deleteMode)
 	{
 		if (InterfaceConfig.DARK_THEME)
 		{
 			DarkTheme.activate();
+		}
+		else
+		{
+			LightTheme.activate();
 		}
 		
 		setTitle(deleteMode ? "Mobius - Delete Log File" : "Mobius - Log Viewer");
@@ -118,11 +130,23 @@ public class LogPanel extends JFrame
 			add(scrollPane, BorderLayout.CENTER);
 		}
 		
+		if (!deleteMode)
+		{
+			WindowSize.applyDefault(this);
+		}
+		
 		setLocationRelativeTo(null);
 		setIconImages(icons);
 		setVisible(true);
 	}
 	
+	/**
+	 * Creates and configures the top panel for the log viewer.<br>
+	 * The layout changes based on whether {@code deleteMode} is active.<br>
+	 * It initializes components like the file dropdown and progress bar.
+	 * @param deleteMode A boolean indicating if the UI should show deletion options.
+	 * @return A configured {@code JPanel} containing the top UI elements.
+	 */
 	private JPanel createTopPanel(boolean deleteMode)
 	{
 		final JPanel topPanel = new JPanel();
@@ -287,7 +311,6 @@ public class LogPanel extends JFrame
 			topPanel.add(middlePanel);
 			middlePanel.add(deleteButton);
 			floatingPanel.add(_fileLabel);
-			
 		}
 		else
 		{
@@ -338,13 +361,19 @@ public class LogPanel extends JFrame
 		return topPanel;
 	}
 	
+	/**
+	 * Loads the log files from the current directory into the UI.<br>
+	 * It checks if the directory exists before populating the {@code _fileComboBox}.<br>
+	 * If the directory is missing, it shows an error message to the user.
+	 */
 	private void loadLogFiles()
 	{
 		final File logDirectory = new File(_currentLogPath);
 		if (!logDirectory.exists())
 		{
-			JOptionPane.showMessageDialog(this, "Log directory not found: " + logDirectory.getAbsolutePath(), "Error", JOptionPane.ERROR_MESSAGE);
-			LOGGER.warning(getClass().getName() + ": Log directory not found: " + logDirectory.getAbsolutePath());
+			final String absPath = logDirectory.getAbsolutePath();
+			JOptionPane.showMessageDialog(this, "Log directory not found: " + absPath, "Error", JOptionPane.ERROR_MESSAGE);
+			LOGGER.warning(getClass().getName() + ": Log directory not found: " + absPath);
 			return;
 		}
 		
@@ -352,6 +381,12 @@ public class LogPanel extends JFrame
 		listLogFiles(logDirectory);
 	}
 	
+	/**
+	 * Deletes the currently selected log file from the storage directory.<br>
+	 * This method uses a {@code SwingWorker} to perform the deletion on a background thread.<br>
+	 * It updates the provided progress bar to show the status of the operation.
+	 * @param progressBar The {@code JProgressBar} used to display the deletion progress.
+	 */
 	private void deleteLogFiles(JProgressBar progressBar)
 	{
 		String selectedFile = (String) _fileComboBox.getSelectedItem();
@@ -402,7 +437,6 @@ public class LogPanel extends JFrame
 						try
 						{
 							get();
-							Toolkit.getDefaultToolkit().beep();
 							JOptionPane.showMessageDialog(null, "Log file deleted successfully.");
 							_fileComboBox.removeItem(selectedFile);
 							_progressBar.setValue(100);
@@ -433,6 +467,12 @@ public class LogPanel extends JFrame
 		}
 	}
 	
+	/**
+	 * Populates the file selection dropdown with contents from a specific folder.<br>
+	 * It sorts files and directories alphabetically.<br>
+	 * Only {@code .log} and {@code .txt} files are added to the list.
+	 * @param directory The {@code File} object representing the folder to scan.
+	 */
 	private void listLogFiles(File directory)
 	{
 		_fileComboBox.removeAllItems();
@@ -446,12 +486,14 @@ public class LogPanel extends JFrame
 		{
 			Arrays.sort(files, (f1, f2) ->
 			{
-				if (f1.isDirectory() && !f2.isDirectory())
+				final boolean f1Dir = f1.isDirectory();
+				final boolean f2Dir = f2.isDirectory();
+				if (f1Dir && !f2Dir)
 				{
 					return -1;
 				}
 				
-				if (!f1.isDirectory() && f2.isDirectory())
+				if (!f1Dir && f2Dir)
 				{
 					return 1;
 				}
@@ -461,13 +503,14 @@ public class LogPanel extends JFrame
 			
 			for (File file : files)
 			{
+				final String fileName = file.getName();
 				if (file.isDirectory())
 				{
-					_fileComboBox.addItem(file.getName() + "/");
+					_fileComboBox.addItem(fileName + "/");
 				}
-				else if (file.isFile() && (file.getName().endsWith(".log") || file.getName().endsWith(".txt")))
+				else if (file.isFile() && (fileName.endsWith(".log") || fileName.endsWith(".txt")))
 				{
-					_fileComboBox.addItem(file.getName());
+					_fileComboBox.addItem(fileName);
 				}
 			}
 		}
@@ -475,6 +518,12 @@ public class LogPanel extends JFrame
 		_fileComboBox.setRenderer(new FileComboBoxRenderer());
 	}
 	
+	/**
+	 * Loads the content of the selected log file into the text area.<br>
+	 * This method handles navigation, folder selection, and file validation.<br>
+	 * It uses a {@code SwingWorker} to read the file in the background to keep the UI responsive.<br>
+	 * The progress is updated on the {@code JProgressBar} during the loading process.
+	 */
 	private void loadLogs()
 	{
 		final String selectedItem = (String) _fileComboBox.getSelectedItem();
@@ -566,7 +615,6 @@ public class LogPanel extends JFrame
 					_logTextArea.setCaretPosition(0);
 					if (content.isEmpty())
 					{
-						Toolkit.getDefaultToolkit().beep();
 						JOptionPane.showMessageDialog(null, "The selected log file is empty.", "Empty Log", JOptionPane.INFORMATION_MESSAGE);
 					}
 				}
@@ -589,6 +637,11 @@ public class LogPanel extends JFrame
 		worker.execute(); // Start the background task.
 	}
 	
+	/**
+	 * Searches for a specific term within the log content.<br>
+	 * This method uses a {@code SwingWorker} to perform the search in the background.<br>
+	 * It updates the progress bar and highlights the results automatically.
+	 */
 	private void searchLogs()
 	{
 		final String searchTerm = _searchField.getText().trim();
@@ -662,7 +715,6 @@ public class LogPanel extends JFrame
 					_searchIndexes = get();
 					if (_searchIndexes.isEmpty())
 					{
-						Toolkit.getDefaultToolkit().beep();
 						JOptionPane.showMessageDialog(_searchButton.getParent(), "No matches found for: " + searchTerm, "Search Results", JOptionPane.INFORMATION_MESSAGE);
 						_currentSearchIndex = -1;
 					}
@@ -674,8 +726,9 @@ public class LogPanel extends JFrame
 				}
 				catch (Exception e)
 				{
-					JOptionPane.showMessageDialog(_searchButton.getParent(), "Error during search: " + e.getMessage(), "Search Error", JOptionPane.ERROR_MESSAGE);
-					LOGGER.warning(getClass().getName() + ": Error during search: " + e.getMessage());
+					final String msg = e.getMessage();
+					JOptionPane.showMessageDialog(_searchButton.getParent(), "Error during search: " + msg, "Search Error", JOptionPane.ERROR_MESSAGE);
+					LOGGER.warning(getClass().getName() + ": Error during search: " + msg);
 				}
 				finally
 				{
@@ -690,6 +743,12 @@ public class LogPanel extends JFrame
 		worker.execute(); // Run the search in the background.
 	}
 	
+	/**
+	 * Highlights a specific search result in the log text area.<br>
+	 * It applies a magenta color to the matching text range.<br>
+	 * The caret position is also moved to the start of the selection.
+	 * @param index The position of the search result in the {@code _searchIndexes} list.
+	 */
 	private void highlightSearchResult(int index)
 	{
 		if (_searchIndexes.isEmpty())
@@ -714,12 +773,21 @@ public class LogPanel extends JFrame
 		_logTextArea.select(start, end);
 	}
 	
+	/**
+	 * Removes all existing highlights from the log text area.<br>
+	 * This method clears any previous search results or markings.
+	 */
 	private void clearHighlights()
 	{
 		final Highlighter highlighter = _logTextArea.getHighlighter();
 		highlighter.removeAllHighlights();
 	}
 	
+	/**
+	 * Updates the {@code _fileComboBox} with the current directory contents.<br>
+	 * It clears existing items and populates the list with files and folders.<br>
+	 * The list is sorted so that directories appear before files.
+	 */
 	private void refreshComboBox()
 	{
 		_fileComboBox.removeAllItems();
@@ -735,12 +803,14 @@ public class LogPanel extends JFrame
 		{
 			Arrays.sort(files, (f1, f2) ->
 			{
-				if (f1.isDirectory() && !f2.isDirectory())
+				final boolean f1Dir = f1.isDirectory();
+				final boolean f2Dir = f2.isDirectory();
+				if (f1Dir && !f2Dir)
 				{
 					return -1;
 				}
 				
-				if (!f1.isDirectory() && f2.isDirectory())
+				if (!f1Dir && f2Dir)
 				{
 					return 1;
 				}
@@ -750,13 +820,14 @@ public class LogPanel extends JFrame
 			
 			for (File file : files)
 			{
+				final String fileName = file.getName();
 				if (file.isDirectory())
 				{
-					_fileComboBox.addItem(file.getName() + "/");
+					_fileComboBox.addItem(fileName + "/");
 				}
-				else if (file.isFile() && (file.getName().endsWith(".log") || file.getName().endsWith(".txt")))
+				else if (file.isFile() && (fileName.endsWith(".log") || fileName.endsWith(".txt")))
 				{
-					_fileComboBox.addItem(file.getName());
+					_fileComboBox.addItem(fileName);
 				}
 			}
 		}
@@ -764,6 +835,11 @@ public class LogPanel extends JFrame
 		_fileComboBox.setRenderer(new FileComboBoxRenderer());
 	}
 	
+	/**
+	 * Moves the navigation view to the previous directory.<br>
+	 * This method updates {@code _currentLogPath} and refreshes the UI.<br>
+	 * It prevents navigating above the root folder.
+	 */
 	private void navigateBack()
 	{
 		final File currentDir = new File(_currentLogPath);
@@ -780,6 +856,12 @@ public class LogPanel extends JFrame
 		}
 	}
 	
+	/**
+	 * Converts a file size into a human-readable string.<br>
+	 * It automatically chooses between MB, KB, or Bytes based on the value.
+	 * @param size The size of the file in bytes.
+	 * @return A formatted string representing the file size.
+	 */
 	private String formatFileSize(long size)
 	{
 		if (size >= (1024 * 1024))
@@ -823,6 +905,12 @@ public class LogPanel extends JFrame
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code LogPanel}.<br>
+	 * This method ensures only one instance exists.
+	 * @param deleteMode A boolean indicating if the panel is in {@code deleteMode}.
+	 * @return The active {@code LogPanel} instance.
+	 */
 	public static LogPanel getInstance(boolean deleteMode)
 	{
 		return SingletonHolder.getInstance(deleteMode);

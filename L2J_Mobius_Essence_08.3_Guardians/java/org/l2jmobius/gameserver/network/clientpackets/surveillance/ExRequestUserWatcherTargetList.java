@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.surveillance.ExUserWatcherTargetList;
 
 /**
+ * This packet is sent by the client to request a list of targets for a user watcher.<br>
+ * It allows the client to synchronize the specific entities being monitored by a surveillance system.
  * @author MacuK
  */
 public class ExRequestUserWatcherTargetList extends ClientPacket

@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Trial Of The Pilgrim (215)
+ */
 public class Q00215_TrialOfThePilgrim extends Quest
 {
 	// NPCs
@@ -90,25 +93,34 @@ public class Q00215_TrialOfThePilgrim extends Quest
 		{
 			case "30648-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 35))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, VOUCHER_OF_TRIAL, 1);
-				if (!player.getVariables().getBoolean("secondClassChange35", false))
-				{
-					htmltext = "30648-04a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_35.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange35", true);
-				}
 				break;
 			}
 			case "30649-04.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, ESSENCE_OF_FLAME))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, ESSENCE_OF_FLAME, 1);
+				takeItems(player, ESSENCE_OF_FLAME, -1);
 				giveItems(player, SPIRIT_OF_FLAME, 1);
 				break;
 			}
 			case "30650-02.htm":
 			{
+				if (!st.isCond(7) || hasQuestItems(player, BOOK_OF_GERALD))
+				{
+					break;
+				}
+				
 				if (getQuestItemsCount(player, 57) >= 100000)
 				{
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
@@ -123,20 +135,35 @@ public class Q00215_TrialOfThePilgrim extends Quest
 			}
 			case "30652-02.htm":
 			{
+				if (!st.isCond(14) || !hasQuestItems(player, DEBRIS_OF_WILLOW))
+				{
+					break;
+				}
+				
 				st.setCond(15, true);
-				takeItems(player, DEBRIS_OF_WILLOW, 1);
+				takeItems(player, DEBRIS_OF_WILLOW, -1);
 				giveItems(player, BOOK_OF_DARKNESS, 1);
 				break;
 			}
 			case "30362-04.htm":
 			{
+				if (!st.isCond(15))
+				{
+					break;
+				}
+				
 				st.setCond(16, true);
 				break;
 			}
 			case "30362-05.htm":
 			{
+				if (!st.isCond(15) || !hasQuestItems(player, BOOK_OF_DARKNESS))
+				{
+					break;
+				}
+				
 				st.setCond(16, true);
-				takeItems(player, BOOK_OF_DARKNESS, 1);
+				takeItems(player, BOOK_OF_DARKNESS, -1);
 				break;
 			}
 		}
@@ -182,9 +209,10 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						else if (cond == 17)
 						{
 							htmltext = "30648-10.htm";
-							takeItems(player, BOOK_OF_SAGE, 1);
+							takeItems(player, BOOK_OF_SAGE, -1);
 							giveItems(player, MARK_OF_PILGRIM, 1);
 							addExpAndSp(player, 77382, 16000);
+							giveItems(player, DIMENSIONAL_DIAMOND, 8);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}
@@ -196,7 +224,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						{
 							htmltext = "30571-01.htm";
 							st.setCond(2, true);
-							takeItems(player, VOUCHER_OF_TRIAL, 1);
+							takeItems(player, VOUCHER_OF_TRIAL, -1);
 						}
 						else if (cond < 5)
 						{
@@ -250,7 +278,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						{
 							htmltext = (!hasQuestItems(player, BOOK_OF_GERALD)) ? "30651-01.htm" : "30651-02.htm";
 							st.setCond(8, true);
-							takeItems(player, TAG_OF_RUMOR, 1);
+							takeItems(player, TAG_OF_RUMOR, -1);
 							giveItems(player, GRAY_BADGE, 1);
 						}
 						else if (cond > 7)
@@ -269,7 +297,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						{
 							htmltext = "30650-04.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							takeItems(player, BOOK_OF_GERALD, 1);
+							takeItems(player, BOOK_OF_GERALD, -1);
 							giveAdena(player, 100000, true);
 						}
 						break;
@@ -303,8 +331,8 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						{
 							htmltext = "30036-03.htm";
 							st.setCond(12, true);
-							takeItems(player, HAIR_OF_NAHIR, 1);
-							takeItems(player, PICTURE_OF_NAHIR, 1);
+							takeItems(player, HAIR_OF_NAHIR, -1);
+							takeItems(player, PICTURE_OF_NAHIR, -1);
 							giveItems(player, STATUE_OF_EINHASAD, 1);
 						}
 						else if (cond > 11)
@@ -363,10 +391,10 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						{
 							htmltext = "30612-01.htm";
 							st.setCond(17, true);
-							takeItems(player, BOOK_OF_DARKNESS, 1);
-							takeItems(player, GRAY_BADGE, 1);
-							takeItems(player, SPIRIT_OF_FLAME, 1);
-							takeItems(player, STATUE_OF_EINHASAD, 1);
+							takeItems(player, BOOK_OF_DARKNESS, -1);
+							takeItems(player, GRAY_BADGE, -1);
+							takeItems(player, SPIRIT_OF_FLAME, -1);
+							takeItems(player, STATUE_OF_EINHASAD, -1);
 							giveItems(player, BOOK_OF_SAGE, 1);
 						}
 						else if (cond == 17)

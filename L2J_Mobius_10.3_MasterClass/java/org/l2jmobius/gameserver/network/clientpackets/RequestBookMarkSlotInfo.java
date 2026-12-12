@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExGetBookMarkInfoPacket;
 
 /**
+ * This packet is sent by the client to request information about a specific bookmark slot.<br>
+ * It allows the server to identify which {@code Player} is requesting data for a given index.
  * @author ShanSoft
  */
 public class RequestBookMarkSlotInfo extends ClientPacket

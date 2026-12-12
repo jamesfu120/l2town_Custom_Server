@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.herobook.HeroBookManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to enchant a hero book.<br>
+ * This packet informs the server that a player wants to initiate the enchantment process.
  * @author Index
  */
 public class RequestHeroBookEnchant extends ClientPacket

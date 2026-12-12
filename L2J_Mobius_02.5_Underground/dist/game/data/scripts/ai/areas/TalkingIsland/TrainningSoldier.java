@@ -24,10 +24,10 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trainning Soldier AI.
+ * This class defines the artificial intelligence behavior for a training soldier.<br>
+ * It handles how these NPCs interact with players within the Talking Island area.
  * @author Mobius
  */
 public class TrainningSoldier extends Script
@@ -36,13 +36,26 @@ public class TrainningSoldier extends Script
 	private static final int SOLDIER = 33201; // Trainning Soldier
 	private static final int DUMMY = 33023; // Trainning Dummy
 	
+	/**
+	 * Private constructor for the {@code TrainningSoldier} class.<br>
+	 * It initializes the script by registering the required spawn ID.
+	 */
 	private TrainningSoldier()
 	{
 		addSpawnId(SOLDIER);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method checks if the {@code Npc} is alive and not in combat.<br>
+	 * It searches for nearby dummies to initiate an attack.<br>
+	 * It also schedules a new attack timer for the {@code Npc}.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance that owns the timer.
+	 * @param player The {@code Player} associated with this script action.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc != null) && !npc.isDead() && npc.isSpawned())
 		{
@@ -54,17 +67,28 @@ public class TrainningSoldier extends Script
 				});
 			}
 			
-			getTimers().addTimer("START_ATTACK_" + npc.getObjectId(), null, 10000, npc, null);
+			startScriptTimer("START_ATTACK_" + npc.getObjectId(), 10000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables random animations for the entity.<br>
+	 * It also starts a timer to trigger an attack.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRandomAnimation(false);
-		getTimers().addTimer("START_ATTACK_" + npc.getObjectId(), null, 5000, npc, null);
+		startScriptTimer("START_ATTACK_" + npc.getObjectId(), 5000, npc);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TrainningSoldier} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TrainningSoldier();

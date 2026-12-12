@@ -21,19 +21,31 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionTargetNone.
+ * This condition checks if the target of a mechanic is {@code null}.<br>
+ * It ensures that no specific entity or object is targeted for the action.
  * @author mkizub
  */
 public class ConditionTargetNone extends Condition
 {
 	/**
-	 * Instantiates a new condition target none.
+	 * Creates a new instance of {@code ConditionTargetNone}.<br>
+	 * This condition is used when no specific target is required.
 	 */
 	public ConditionTargetNone()
 	{
 		//
 	}
 	
+	/**
+	 * Checks if the target of an action is missing.<br>
+	 * This method returns {@code true} if the {@code effected} creature is {@code null}.<br>
+	 * It is used to validate conditions where no target should be present.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the target is null, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information about a pledge recruitment status.<br>
+ * It is sent to the client to update the UI regarding {@code SubPledge} details.
  * @author Sdw
  */
 public class ExPledgeRecruitInfo extends ServerPacket
 {
 	private final Clan _clan;
 	
+	/**
+	 * Creates a new {@code ExPledgeRecruitInfo} object.<br>
+	 * This constructor fetches the clan data using the provided ID.
+	 * @param clanId The unique identifier of the clan to retrieve.
+	 */
 	public ExPledgeRecruitInfo(int clanId)
 	{
 		_clan = ClanTable.getInstance().getClan(clanId);

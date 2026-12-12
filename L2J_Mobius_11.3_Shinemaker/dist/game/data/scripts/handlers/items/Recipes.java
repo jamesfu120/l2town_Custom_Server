@@ -21,6 +21,7 @@ import org.l2jmobius.gameserver.data.holders.RecipeHolder;
 import org.l2jmobius.gameserver.data.xml.RecipeData;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.IItemHandler;
@@ -28,10 +29,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This class handles the logic for crafting items using recipes.<br>
+ * It manages how {@code Item} objects are processed based on defined {@code RecipeData}.<br>
+ * It ensures that players can correctly combine materials to create new items.
  * @author Zoey76
  */
 public class Recipes implements IItemHandler
 {
+	/**
+	 * Handles the logic for using an item to register a new recipe.<br>
+	 * Checks if the player meets all requirements such as crafting level and limits.<br>
+	 * Destroys the item upon successful registration.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} being used for registration.
+	 * @param forceUse A boolean indicating if the action should be forced.
+	 * @return {@code true} if the recipe was successfully registered, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -61,7 +74,8 @@ public class Recipes implements IItemHandler
 			return false;
 		}
 		
-		if (player.hasRecipeList(rp.getId()))
+		final RecipeBook recipeBook = player.getRecipeBook();
+		if (recipeBook.has(rp.getId()))
 		{
 			player.sendPacket(SystemMessageId.THAT_RECIPE_IS_ALREADY_REGISTERED);
 			return false;
@@ -72,15 +86,17 @@ public class Recipes implements IItemHandler
 		boolean recipeLimit = false;
 		if (rp.isDwarvenRecipe())
 		{
-			canCraft = player.getCreateItemLevel() > 0;
-			recipeLevel = (rp.getLevel() > player.getCreateItemLevel());
-			recipeLimit = (player.getDwarvenRecipeBook().size() >= player.getDwarfRecipeLimit());
+			final int createItemLevel = player.getCreateItemLevel();
+			canCraft = createItemLevel > 0;
+			recipeLevel = (rp.getLevel() > createItemLevel);
+			recipeLimit = (recipeBook.getDwarven().size() >= recipeBook.getDwarfLimit());
 		}
 		else
 		{
-			canCraft = player.getCreateCommonItemLevel() > 0;
-			recipeLevel = (rp.getLevel() > player.getCreateCommonItemLevel());
-			recipeLimit = (player.getCommonRecipeBook().size() >= player.getCommonRecipeLimit());
+			final int createCommonItemLevel = player.getCreateCommonItemLevel();
+			canCraft = createCommonItemLevel > 0;
+			recipeLevel = (rp.getLevel() > createCommonItemLevel);
+			recipeLimit = (recipeBook.getCommon().size() >= recipeBook.getCommonLimit());
 		}
 		
 		if (!canCraft)
@@ -98,18 +114,18 @@ public class Recipes implements IItemHandler
 		if (recipeLimit)
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.UP_TO_S1_RECIPES_CAN_BE_REGISTERED);
-			sm.addInt(rp.isDwarvenRecipe() ? player.getDwarfRecipeLimit() : player.getCommonRecipeLimit());
+			sm.addInt(rp.isDwarvenRecipe() ? recipeBook.getDwarfLimit() : recipeBook.getCommonLimit());
 			player.sendPacket(sm);
 			return false;
 		}
 		
 		if (rp.isDwarvenRecipe())
 		{
-			player.registerDwarvenRecipeList(rp, true);
+			recipeBook.registerDwarven(rp, true);
 		}
 		else
 		{
-			player.registerCommonRecipeList(rp, true);
+			recipeBook.registerCommon(rp, true);
 		}
 		
 		player.destroyItem(ItemProcessType.NONE, item.getObjectId(), 1, null, false);

@@ -1072,6 +1072,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_freightable" val="true" />
 		<set name="reuse_delay" val="540000" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MinimumVitalityPoints="35000" />
 		</conditions>
@@ -1192,6 +1193,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Musician's Melody - Emperor's Special Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1209,6 +1211,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Musician's Melody - Emperor's Special Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1226,6 +1229,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Musician's Melody - Emperor's Special Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1304,6 +1308,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39492" level="1" /> <!-- PA Angler's Blessing (1-hour) -->
 		</skills>
@@ -1320,6 +1325,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39493" level="1" /> <!-- PA Blue Potion - Fishing XP Bonus -->
 		</skills>
@@ -1334,6 +1340,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80762" name="Dye Powder" type="EtcItem">
 		<!-- Powder for replenishing the Dye Engraving scale. Restores 25% of the full scale. -->
@@ -1701,6 +1708,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80785" name="Red Libra Request - Sel Mahum Training Grounds" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters in the Sel Mahum Training Grounds. Double-click to accept. Can only be used once a day. -->
@@ -1712,6 +1720,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80786" name="Red Libra Request - Alligator Island" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters on Alligator Island. Double-click to accept. Can only be used once a day. -->
@@ -1723,6 +1732,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80787" name="Red Libra Request - Tanor Canyon" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters in Tanor Canyon. Double-click to accept. Can only be used once a day. -->
@@ -1734,6 +1744,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80788" name="Red Libra Request - Plains of the Lizardmen" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters in the Plains of the Lizardmen. -->
@@ -1744,6 +1755,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80789" name="Red Libra Request - Sel Mahum Training Grounds" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters in the Sel Mahum Training Grounds. -->
@@ -1754,6 +1766,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80790" name="Red Libra Request - Alligator Island" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters on Alligator Island. -->
@@ -1764,6 +1777,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80791" name="Red Libra Request - Tanor Canyon" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters in Tanor Canyon. -->
@@ -1774,6 +1788,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80792" name="Rok's Earnest Love Letter" type="EtcItem">
 		<!-- A love letter filled with Rok's earnest love toward Lucy. Use it 10 times at Lucy might get you the Fondest Heart. -->
@@ -1786,6 +1801,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39499" level="1" /> <!-- Rok's Earnest Love Letter -->
 		</skills>

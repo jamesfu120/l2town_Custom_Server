@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * Pailaka - Injured Dragon (144)
  * @author Sdw
  */
 public class Q00144_PailakaInjuredDragon extends Quest
@@ -137,6 +138,11 @@ public class Q00144_PailakaInjuredDragon extends Quest
 			}
 			case "32499-08.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

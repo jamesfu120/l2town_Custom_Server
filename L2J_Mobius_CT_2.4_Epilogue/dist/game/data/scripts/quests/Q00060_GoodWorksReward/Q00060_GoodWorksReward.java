@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00060_GoodWorksReward;
 
@@ -25,6 +29,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.util.LocationUtil;
@@ -55,7 +60,7 @@ import quests.Q00233_TestOfTheWarSpirit.Q00233_TestOfTheWarSpirit;
 
 /**
  * Good Work's Reward (60)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00060_GoodWorksReward extends Quest
 {
@@ -116,19 +121,6 @@ public class Q00060_GoodWorksReward extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN".equals(event))
-		{
-			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "You have good luck. I shall return."));
-			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if (npc0 != null)
-			{
-				npc0.getVariables().set("SPAWNED", false);
-			}
-			
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -140,7 +132,7 @@ public class Q00060_GoodWorksReward extends Quest
 		{
 			case "31435-07.htm":
 			{
-				if (qs.isCreated())
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (player.getRace() != Race.KAMAEL) && player.isInCategory(CategoryType.SECOND_CLASS_GROUP))
 				{
 					qs.startQuest();
 					qs.setMemoState(1);
@@ -340,77 +332,99 @@ public class Q00060_GoodWorksReward extends Quest
 			{
 				if (qs.isMemoState(10))
 				{
-					if ((player.getPlayerClass() == PlayerClass.WARRIOR))
+					final PlayerClass playerClass = player.getPlayerClass();
+					switch (playerClass)
 					{
-						htmltext = "31092-05.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.KNIGHT))
-					{
-						htmltext = "31092-06.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ROGUE))
-					{
-						htmltext = "31092-07.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.WIZARD))
-					{
-						htmltext = "31092-08.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.CLERIC))
-					{
-						htmltext = "31092-09.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ELVEN_KNIGHT))
-					{
-						htmltext = "31092-10.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ELVEN_SCOUT))
-					{
-						htmltext = "31092-11.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ELVEN_WIZARD))
-					{
-						htmltext = "31092-12.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ORACLE))
-					{
-						htmltext = "31092-13.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.PALUS_KNIGHT))
-					{
-						htmltext = "31092-14.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ASSASSIN))
-					{
-						htmltext = "31092-15.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.DARK_WIZARD))
-					{
-						htmltext = "31092-16.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.SHILLIEN_ORACLE))
-					{
-						htmltext = "31092-17.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ORC_RAIDER))
-					{
-						htmltext = "31092-18.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ORC_MONK))
-					{
-						htmltext = "31092-19.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ORC_SHAMAN))
-					{
-						htmltext = "31092-20.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.SCAVENGER))
-					{
-						htmltext = "31092-21.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ARTISAN))
-					{
-						htmltext = "31092-22.html";
+						case WARRIOR:
+						{
+							htmltext = "31092-05.html";
+							break;
+						}
+						case KNIGHT:
+						{
+							htmltext = "31092-06.html";
+							break;
+						}
+						case ROGUE:
+						{
+							htmltext = "31092-07.html";
+							break;
+						}
+						case WIZARD:
+						{
+							htmltext = "31092-08.html";
+							break;
+						}
+						case CLERIC:
+						{
+							htmltext = "31092-09.html";
+							break;
+						}
+						case ELVEN_KNIGHT:
+						{
+							htmltext = "31092-10.html";
+							break;
+						}
+						case ELVEN_SCOUT:
+						{
+							htmltext = "31092-11.html";
+							break;
+						}
+						case ELVEN_WIZARD:
+						{
+							htmltext = "31092-12.html";
+							break;
+						}
+						case ORACLE:
+						{
+							htmltext = "31092-13.html";
+							break;
+						}
+						case PALUS_KNIGHT:
+						{
+							htmltext = "31092-14.html";
+							break;
+						}
+						case ASSASSIN:
+						{
+							htmltext = "31092-15.html";
+							break;
+						}
+						case DARK_WIZARD:
+						{
+							htmltext = "31092-16.html";
+							break;
+						}
+						case SHILLIEN_ORACLE:
+						{
+							htmltext = "31092-17.html";
+							break;
+						}
+						case ORC_RAIDER:
+						{
+							htmltext = "31092-18.html";
+							break;
+						}
+						case ORC_MONK:
+						{
+							htmltext = "31092-19.html";
+							break;
+						}
+						case ORC_SHAMAN:
+						{
+							htmltext = "31092-20.html";
+							break;
+						}
+						case SCAVENGER:
+						{
+							htmltext = "31092-21.html";
+							break;
+						}
+						case ARTISAN:
+						{
+							htmltext = "31092-22.html";
+							break;
+						}
 					}
 					
 					qs.exitQuest(false, true);
@@ -419,79 +433,101 @@ public class Q00060_GoodWorksReward extends Quest
 			}
 			case "REPLY_5":
 			{
-				if (player.isInCategory(CategoryType.SECOND_CLASS_GROUP))
+				if (qs.isCompleted() && player.isInCategory(CategoryType.SECOND_CLASS_GROUP))
 				{
-					if ((player.getPlayerClass() == PlayerClass.WARRIOR))
+					final PlayerClass playerClass = player.getPlayerClass();
+					switch (playerClass)
 					{
-						htmltext = "31092-05a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.KNIGHT))
-					{
-						htmltext = "31092-06a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ROGUE))
-					{
-						htmltext = "31092-07a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.WIZARD))
-					{
-						htmltext = "31092-08a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.CLERIC))
-					{
-						htmltext = "31092-09a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ELVEN_KNIGHT))
-					{
-						htmltext = "31092-10a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ELVEN_SCOUT))
-					{
-						htmltext = "31092-11a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ELVEN_WIZARD))
-					{
-						htmltext = "31092-12a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ORACLE))
-					{
-						htmltext = "31092-13a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.PALUS_KNIGHT))
-					{
-						htmltext = "31092-14a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ASSASSIN))
-					{
-						htmltext = "31092-15a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.DARK_WIZARD))
-					{
-						htmltext = "31092-16a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.SHILLIEN_ORACLE))
-					{
-						htmltext = "31092-17a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ORC_RAIDER))
-					{
-						htmltext = "31092-18a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ORC_MONK))
-					{
-						htmltext = "31092-19a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ORC_SHAMAN))
-					{
-						htmltext = "31092-20a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.SCAVENGER))
-					{
-						htmltext = "31092-21a.html";
-					}
-					else if ((player.getPlayerClass() == PlayerClass.ARTISAN))
-					{
-						htmltext = "31092-22a.html";
+						case WARRIOR:
+						{
+							htmltext = "31092-05a.html";
+							break;
+						}
+						case KNIGHT:
+						{
+							htmltext = "31092-06a.html";
+							break;
+						}
+						case ROGUE:
+						{
+							htmltext = "31092-07a.html";
+							break;
+						}
+						case WIZARD:
+						{
+							htmltext = "31092-08a.html";
+							break;
+						}
+						case CLERIC:
+						{
+							htmltext = "31092-09a.html";
+							break;
+						}
+						case ELVEN_KNIGHT:
+						{
+							htmltext = "31092-10a.html";
+							break;
+						}
+						case ELVEN_SCOUT:
+						{
+							htmltext = "31092-11a.html";
+							break;
+						}
+						case ELVEN_WIZARD:
+						{
+							htmltext = "31092-12a.html";
+							break;
+						}
+						case ORACLE:
+						{
+							htmltext = "31092-13a.html";
+							break;
+						}
+						case PALUS_KNIGHT:
+						{
+							htmltext = "31092-14a.html";
+							break;
+						}
+						case ASSASSIN:
+						{
+							htmltext = "31092-15a.html";
+							break;
+						}
+						case DARK_WIZARD:
+						{
+							htmltext = "31092-16a.html";
+							break;
+						}
+						case SHILLIEN_ORACLE:
+						{
+							htmltext = "31092-17a.html";
+							break;
+						}
+						case ORC_RAIDER:
+						{
+							htmltext = "31092-18a.html";
+							break;
+						}
+						case ORC_MONK:
+						{
+							htmltext = "31092-19a.html";
+							break;
+						}
+						case ORC_SHAMAN:
+						{
+							htmltext = "31092-20a.html";
+							break;
+						}
+						case SCAVENGER:
+						{
+							htmltext = "31092-21a.html";
+							break;
+						}
+						case ARTISAN:
+						{
+							htmltext = "31092-22a.html";
+							break;
+						}
 					}
 				}
 				break; // Original script did not have this brake.
@@ -1213,20 +1249,22 @@ public class Q00060_GoodWorksReward extends Quest
 			{
 				if (qs.isMemoState(1))
 				{
-					if (!npc.getVariables().getBoolean("SPAWNED", false))
+					final NpcVariables variables = npc.getVariables();
+					if (variables.getBoolean("SPAWNED", false))
 					{
-						npc.getVariables().set("SPAWNED", true);
-						npc.getVariables().set("PLAYER_ID", player.getObjectId());
-						final Npc pursuer = addSpawn(PURSUER, player.getX() + 50, player.getY() + 50, player.getZ(), 0, false, 0);
-						pursuer.getVariables().set("PLAYER_ID", player.getObjectId());
-						pursuer.getVariables().set("npc0", npc);
-						pursuer.getVariables().set("player0", player);
-						addAttackDesire(pursuer, player);
-						htmltext = event;
+						htmltext = "32487-05.html";
 					}
 					else
 					{
-						htmltext = "32487-05.html";
+						variables.set("SPAWNED", true);
+						variables.set("PLAYER_ID", player.getObjectId());
+						final Npc pursuer = addSpawn(PURSUER, player.getX() + 50, player.getY() + 50, player.getZ(), 0, false, 0);
+						final NpcVariables pursuerVariables = pursuer.getVariables();
+						pursuerVariables.set("PLAYER_ID", player.getObjectId());
+						pursuerVariables.set("npc0", npc);
+						pursuerVariables.set("player0", player);
+						addAttackDesire(pursuer, player);
+						htmltext = event;
 					}
 				}
 				break;
@@ -1235,12 +1273,13 @@ public class Q00060_GoodWorksReward extends Quest
 			{
 				if (qs.isMemoState(7))
 				{
-					takeItems(player, HELVETIAS_ANTIDOTE, 1);
+					takeItems(player, HELVETIAS_ANTIDOTE, -1);
 					qs.setMemoState(8);
 					qs.setCond(8, true);
-					if (npc.getVariables().getBoolean("SPAWNED", true))
+					final NpcVariables variables = npc.getVariables();
+					if (variables.getBoolean("SPAWNED", true))
 					{
-						npc.getVariables().set("SPAWNED", false);
+						variables.set("SPAWNED", false);
 					}
 					
 					htmltext = event;
@@ -1253,31 +1292,18 @@ public class Q00060_GoodWorksReward extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		if ("DESPAWN".equals(event))
 		{
-			if (qs.isMemoState(1) && killer.isPlayer())
+			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "You have good luck. I shall return."));
+			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+			if (npc0 != null)
 			{
-				if (killer.getObjectId() == npc.getVariables().getInt("PLAYER_ID", 0))
-				{
-					qs.setMemoState(2);
-					qs.setCond(2, true);
-					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "You are strong. This was a mistake."));
-				}
-				else
-				{
-					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Who are you to join in the battle? How upsetting."));
-				}
+				npc0.getVariables().set("SPAWNED", false);
 			}
-		}
-		
-		// Always release Mark's lock when the pursuer dies, even if killed by someone without the quest.
-		final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-		if (npc0 != null)
-		{
-			npc0.getVariables().set("SPAWNED", false);
+			
+			npc.deleteMe();
 		}
 	}
 	
@@ -1348,28 +1374,35 @@ public class Q00060_GoodWorksReward extends Quest
 				}
 				case GROCER_HELVERIA:
 				{
-					if (memoState == 4)
+					switch (memoState)
 					{
-						htmltext = "30081-01.html";
-					}
-					else if (memoState == 5)
-					{
-						htmltext = "30081-04.html";
-					}
-					else if (memoState == 6)
-					{
-						htmltext = "30081-08.html";
-					}
-					else if (memoState == 7)
-					{
-						if (!hasQuestItems(player, HELVETIAS_ANTIDOTE))
+						case 4:
 						{
-							giveItems(player, HELVETIAS_ANTIDOTE, 1);
-							htmltext = "30081-09.html";
+							htmltext = "30081-01.html";
+							break;
 						}
-						else
+						case 5:
 						{
-							htmltext = "30081-10.html";
+							htmltext = "30081-04.html";
+							break;
+						}
+						case 6:
+						{
+							htmltext = "30081-08.html";
+							break;
+						}
+						case 7:
+						{
+							if (hasQuestItems(player, HELVETIAS_ANTIDOTE))
+							{
+								htmltext = "30081-10.html";
+							}
+							else
+							{
+								giveItems(player, HELVETIAS_ANTIDOTE, 1);
+								htmltext = "30081-09.html";
+							}
+							break;
 						}
 					}
 					break;
@@ -1396,15 +1429,16 @@ public class Q00060_GoodWorksReward extends Quest
 				{
 					if (memoState == 1)
 					{
-						if (!npc.getVariables().getBoolean("SPAWNED", false))
+						final NpcVariables variables = npc.getVariables();
+						if (!variables.getBoolean("SPAWNED", false))
 						{
 							htmltext = "32487-01.html";
 						}
-						else if (npc.getVariables().getBoolean("SPAWNED", true) && (npc.getVariables().getInt("PLAYER_ID", 0) == player.getObjectId()))
+						else if (variables.getInt("PLAYER_ID", 0) == player.getObjectId())
 						{
 							htmltext = "32487-03.html";
 						}
-						else if (npc.getVariables().getBoolean("SPAWNED", true))
+						else
 						{
 							htmltext = "32487-02.html";
 						}
@@ -1453,11 +1487,40 @@ public class Q00060_GoodWorksReward extends Quest
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("DESPAWN", 60000, npc, null);
+		startScriptTimer("DESPAWN", 60000, npc);
 		final Player player = npc.getVariables().getObject("player0", Player.class);
 		if ((player != null) && player.isPlayer())
 		{
 			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, player.getAppearance().getVisibleName() + "! I must kill you. Blame your own curiosity."));
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			if (qs.isMemoState(1) && killer.isPlayer())
+			{
+				if (killer.getObjectId() == npc.getVariables().getInt("PLAYER_ID", 0))
+				{
+					qs.setMemoState(2);
+					qs.setCond(2, true);
+					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "You are strong. This was a mistake."));
+				}
+				else
+				{
+					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Who are you to join in the battle? How upsetting."));
+				}
+			}
+		}
+		
+		// Always release Mark's lock when the pursuer dies, even if killed by someone without the quest.
+		final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+		if (npc0 != null)
+		{
+			npc0.getVariables().set("SPAWNED", false);
 		}
 	}
 }

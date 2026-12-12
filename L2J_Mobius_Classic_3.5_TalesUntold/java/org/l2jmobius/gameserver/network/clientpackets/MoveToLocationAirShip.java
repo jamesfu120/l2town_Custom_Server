@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.entity.actor.instance.AirShip;
 import org.l2jmobius.gameserver.managers.AirShipManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles the client packet for moving an {@code AirShip} to a specific location.<br>
+ * This packet updates the ship's position and pathing data on the client side.
+ */
 public class MoveToLocationAirShip extends ClientPacket
 {
 	public static final int MIN_Z = -895;
@@ -131,23 +135,25 @@ public class MoveToLocationAirShip extends ClientPacket
 					return;
 				}
 				
-				final VehiclePathPoint[] dst = AirShipManager.getInstance().getTeleportDestination(ship.getDockId(), _param1);
+				final int dockId = ship.getDockId();
+				final VehiclePathPoint[] dst = AirShipManager.getInstance().getTeleportDestination(dockId, _param1);
 				if (dst == null)
 				{
 					return;
 				}
 				
 				// Consume fuel, if needed.
-				final int fuelConsumption = AirShipManager.getInstance().getFuelConsumption(ship.getDockId(), _param1);
+				final int fuelConsumption = AirShipManager.getInstance().getFuelConsumption(dockId, _param1);
 				if (fuelConsumption > 0)
 				{
-					if (fuelConsumption > ship.getFuel())
+					final int shipFuel = ship.getFuel();
+					if (fuelConsumption > shipFuel)
 					{
 						player.sendPacket(SystemMessageId.YOUR_AIRSHIP_CANNOT_TELEPORT_BECAUSE_DUE_TO_LOW_FUEL);
 						return;
 					}
 					
-					ship.setFuel(ship.getFuel() - fuelConsumption);
+					ship.setFuel(shipFuel - fuelConsumption);
 				}
 				
 				ship.executePath(dst);

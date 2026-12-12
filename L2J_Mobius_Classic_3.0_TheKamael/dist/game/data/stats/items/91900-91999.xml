@@ -151,6 +151,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91907" name="+10 High Quality Agathion Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain a random +10 High Quality Agathion. -->
@@ -161,6 +162,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91908" name="+12 Weapon Pack (S-grade)" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain a +12 S-grade weapon. -->
@@ -171,6 +173,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91909" name="Wind Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain a +16 Weapon Pack (B-grade), a Spirit Evolution Stone, a Weapon/ Armor Pack (B/ C-grade), Dragon Scroll or another rare item. -->
@@ -182,6 +185,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91910" name="Sayha's Blessing" additionalName="Event" type="EtcItem">
 		<!-- Sayha's Grace points +35,000. Reqiured level: 1-75. -->
@@ -193,6 +197,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91911" name="Sayha's Effect Scroll" additionalName="Event" type="EtcItem">
 		<!-- For 20 min., grants the following effects: Sayha's Shield, Sayha's Magic Barrier, Sayha's Decrease Weight, Sayha's Clarity, Sayha's Berserker Spirit, Sayha's Wind Walk, Sayha's Might, Sayha's Focus, Sayha's Haste, Sayha's Death Whisper, Sayha's Empower, Sayha's Wild Magic, Sayha's Acumen, Sayha's Concentration, Sayha's Victory, Sayha's Recover HP, Sayha's Recover MP. Cooldown: 1 min. Can't be used when the Sayha's Recover MP effect is active. Note: The Sayha's Victory effect does not stack if the identical effect is active. -->
@@ -204,6 +209,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="50150" level="1" /> <!-- Sayha's Effect Scroll (Event) -->
+		</skills>
 	</item>
 	<item id="91912" name="HP Potion" type="EtcItem">
 		<!-- Restores 50 HP. The remaining points are used to restore CP. -->
@@ -236,6 +246,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1391" min="1" max="1" chance="12.5" /> <!-- Spellbook: Empower -->
 			<item id="1398" min="1" max="1" chance="12.5" /> <!-- Spellbook: Focus -->
@@ -260,6 +271,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1519" min="1" max="1" chance="12.5" /> <!-- Amulet: Pa'agrio's Gift -->
 			<item id="1523" min="1" max="1" chance="12.5" /> <!-- Amulet: Chant of Shielding -->
@@ -379,6 +391,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91921" name="Scroll: Disarm" type="EtcItem">
 		<!-- Scroll needed to learn Disarm. -->
@@ -387,6 +400,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91922" name="Scroll: Lightning Barrier" type="EtcItem">
 		<!-- Scroll needed to learn Lightning Barrier. -->
@@ -395,6 +409,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91923" name="Scroll: Lightning" type="EtcItem">
 		<!-- Scroll needed to learn Lightning. -->
@@ -403,6 +418,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91924" name="Scroll: Mental Panic" type="EtcItem">
 		<!-- Scroll needed to learn Mental Panic. -->
@@ -411,6 +427,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91925" name="Scroll: Soul Stigma" type="EtcItem">
 		<!-- Scroll needed to learn Soul Stigma. -->
@@ -419,6 +436,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91926" name="+3 Dragon Belt Chest" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain Dragon Belt +3. -->
@@ -431,6 +449,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91927" name="Soulshot" type="EtcItem">
 		<!-- Increases weapon's physical power. -->
@@ -663,6 +682,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91942" name="Crystal of Light" type="EtcItem">
 		<!-- Mysterious crystal that contains the light energy. Needed to learn Collect Light Souls Lv. 2. -->
@@ -671,6 +691,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91943" name="Crystal of Shadows" type="EtcItem">
 		<!-- Mysterious crystal that contains the shadow energy. Needed to learn Collect Shadow Souls Lv. 2. -->
@@ -679,6 +700,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91944" name="Book of Light" type="EtcItem">
 		<!-- Mysterious book that contains the light energy. Needed to learn Light Master Lv. 2. -->
@@ -687,6 +709,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91945" name="Book of Darkness" type="EtcItem">
 		<!-- Mysterious book that contains the shadow energy. Needed to learn Shadow Master Lv. 2. -->
@@ -695,6 +718,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91946" name="Spellbook: Mount Griffin" type="EtcItem">
 		<!-- Spellbook needed to learn Mount Griffin. Required level: 76 (after the 3rd class change). -->
@@ -703,6 +727,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91947" name="Admiral's Estoc +7" type="EtcItem">
 		<!-- Double-click to obtain Admiral's Estoc enchanted to +7. -->
@@ -713,6 +738,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91948" name="Saber Tooth +7" type="EtcItem">
 		<!-- Double-click to obtain Saber Tooth +7. -->
@@ -723,6 +749,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91949" name="Novice Warrior's Rapier" type="Weapon">
 		<set name="icon" val="icon.weapon_sealed_rapier_i00" />
@@ -776,6 +803,9 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="91952" name="Ring of Insolence" type="Armor">
 		<!-- Increases Sleep Resistance. The effect doesn't stack if two identical items are equipped. -->
@@ -1050,6 +1080,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="91967" name="Scroll: Enchant Dragon Valley's Earring" type="EtcItem">
 		<!-- Required to enchant Dragon Valley's Earring. The maximum enchant level is +10. -->
@@ -1058,6 +1092,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="91968" name="Enhanced Warrior's Rapier Chest" type="EtcItem">
 		<!-- Double-click to obtain Warrior's Rapier +16. -->
@@ -1069,6 +1107,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91969" name="Enhanced Ancient Warrior's Sword Chest" type="EtcItem">
 		<!-- Double-click to obtain Ancient Warrior's Sword +16. -->
@@ -1080,6 +1119,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91970" name="Ecliptic Axe +7" type="EtcItem">
 		<!-- Double-click to obtain Ecliptic Axe +7. -->
@@ -1090,6 +1130,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91971" name="Star Candy" additionalName="Event" type="EtcItem">
 		<!-- Sayha's Grace points +10,000. -->
@@ -1109,6 +1150,7 @@
 		<set name="weight" val="5" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91973" name="Special Dragon's Miracle Potion" additionalName="Event" type="EtcItem">
 		<!-- For 20 min., Acquired XP/ SP +50%, P. Atk. +250, M. Atk. +380, P. Def. +320, M. Def. +450, P./ M. Critical Rate +30, P./ M. Critical Damage +10%, Atk. Spd./ Casting Spd. +50, Max HP/ CP +2500, Max MP +1500, HP/ MP Recovery Bonus +10, Sayha's Grace Consumption -20%. Has a certain chance to absorb 5% of the inflicted damage as HP. <Note> If used when the Dragon's Miracle Potion effect is active, the buff will be replaced. -->
@@ -1131,6 +1173,10 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="50171" level="1" /> <!-- HP Potion -->
+		</skills>
 	</item>
 	<item id="91975" name="Sayha's Victory" additionalName="Event" type="EtcItem">
 		<!-- For 20 min., Max HP/ MP/ CP +300, P./ M. Atk. +200, Atk. Spd./ Casting Spd. +60, P./ M. Critical Rate +20, P./ M. Critical Damage +10%. -->
@@ -1151,6 +1197,7 @@
 		<set name="price" val="10000" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91977" name="Tower of Insolence Scroll: Paralysis Resistance" type="EtcItem">
 		<!-- Increases Paralysis Resistance for 20 min. -->
@@ -1160,6 +1207,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91978" name="Dragon Valley Scroll: Mental Resistance" type="EtcItem">
 		<!-- Increases Mental Resistance for 20 min. -->
@@ -1169,6 +1217,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91979" name="Giants' Sign Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Giants' Coin Pouch, a rare accessory Lv. 3, Venir's Talisman Lv. 24, Special Sayha's Cloak +10, Scroll: Dragon Berserker, Feather of Blessing, or other rare items. -->
@@ -1179,6 +1228,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91980" name="Giants' Coin Pouch" type="EtcItem">
 		<!-- Double-click to obtain random amount of adena. -->
@@ -1189,6 +1239,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91981" name="Giants' Coin" type="EtcItem">
 		<!-- Coin used by ancient Giants. Can be exchanged for various items by the Dimensional Merchant. -->
@@ -1197,6 +1248,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91982" name="+10 Special White Sayha's Cloak Chest" type="EtcItem">
 		<!-- Double-click to obtain Special White Sayha's Cloak +10. -->
@@ -1207,6 +1259,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91983" name="Primeval Isle's Prolongating Stone" additionalName="Event" type="EtcItem">
 		<!-- Prolongs your Primeval Isle's raid for 60 min. -->

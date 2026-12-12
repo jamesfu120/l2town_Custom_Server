@@ -27,14 +27,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a creature possesses the {@code Recall} skill.<br>
+ * This condition is used to validate requirements for specific skills.
  * @author Liamxroy
  */
 public class OpHasRecallCreatureSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if a creature has the recall skill.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required data.
+	 */
 	public OpHasRecallCreatureSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific skill.<br>
+	 * This condition verifies that the {@code caster} is a player and has a recall creature assigned.
+	 * @param caster The entity attempting to cast the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

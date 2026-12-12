@@ -22,6 +22,9 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a player joins a {@code Clan}.<br>
+ * It holds the necessary data for handling clan membership changes.<br>
+ * Use this event to execute logic related to new member arrivals.
  * @author UnAfraid
  */
 public class OnPlayerClanJoin implements IBaseEvent
@@ -29,22 +32,43 @@ public class OnPlayerClanJoin implements IBaseEvent
 	private final ClanMember _clanMember;
 	private final Clan _clan;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerClanJoin} event.<br>
+	 * It stores the member who joined and the clan they entered.
+	 * @param clanMember The {@code ClanMember} who is joining the clan.
+	 * @param clan The {@code Clan} that the player is joining.
+	 */
 	public OnPlayerClanJoin(ClanMember clanMember, Clan clan)
 	{
 		_clanMember = clanMember;
 		_clan = clan;
 	}
 	
+	/**
+	 * Retrieves the {@code ClanMember} associated with this event.<br>
+	 * This method returns the member who joined the clan.
+	 * @return the {@code ClanMember} object.
+	 */
 	public ClanMember getClanMember()
 	{
 		return _clanMember;
 	}
 	
+	/**
+	 * Retrieves the {@code Clan} associated with this event.<br>
+	 * This method returns the clan that the player joined.
+	 * @return the {@code Clan} object.
+	 */
 	public Clan getClan()
 	{
 		return _clan;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with a player joining a clan.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

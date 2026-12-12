@@ -23,12 +23,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify them that a new mentor has been added.<br>
+ * It handles the synchronization of mentoring status between the server and the player.
  * @author Gnacik, UnAfraid
  */
 public class ExMentorAdd extends ServerPacket
 {
 	final Player _mentor;
 	
+	/**
+	 * This packet is used to add a new mentor.<br>
+	 * It stores the {@code Player} object of the mentor.
+	 * @param mentor The {@code Player} who will be assigned as the mentor.
+	 */
 	public ExMentorAdd(Player mentor)
 	{
 		_mentor = mentor;

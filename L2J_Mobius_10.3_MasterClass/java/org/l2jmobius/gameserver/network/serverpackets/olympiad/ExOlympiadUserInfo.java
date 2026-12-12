@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a specific participant in an Olympiad event to the client.<br>
+ * It contains details such as the player's name, level, and current status during the competition.
  * @author godson
  */
 public class ExOlympiadUserInfo extends ServerPacket
@@ -35,6 +37,12 @@ public class ExOlympiadUserInfo extends ServerPacket
 	private final int _curCp;
 	private final int _maxCp;
 	
+	/**
+	 * Creates a new {@code ExOlympiadUserInfo} packet for a specific player.<br>
+	 * This constructor initializes the health and mana values from the {@code Player} object.<br>
+	 * If the provided {@code Player} is {@code null}, it sets default values.
+	 * @param player The {@code Player} whose information will be included in the packet.
+	 */
 	public ExOlympiadUserInfo(Player player)
 	{
 		_player = player;
@@ -54,6 +62,12 @@ public class ExOlympiadUserInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code ExOlympiadUserInfo} packet using a {@code Participant}.<br>
+	 * This constructor initializes the health and mana values from the player.<br>
+	 * It sets default values if the player is {@code null}.
+	 * @param par The {@code Participant} object to extract data from.
+	 */
 	public ExOlympiadUserInfo(Participant par)
 	{
 		_par = par;

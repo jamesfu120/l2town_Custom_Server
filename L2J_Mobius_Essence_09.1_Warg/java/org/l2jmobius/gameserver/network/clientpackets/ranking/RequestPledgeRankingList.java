@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExPledgeRankingList;
 
 /**
+ * This packet is sent by the client to request a list of pledge rankings.<br>
+ * It allows the server to retrieve and return the current ranking data for pledges.
  * @author Berezkin Nikolay
  */
 public class RequestPledgeRankingList extends ClientPacket

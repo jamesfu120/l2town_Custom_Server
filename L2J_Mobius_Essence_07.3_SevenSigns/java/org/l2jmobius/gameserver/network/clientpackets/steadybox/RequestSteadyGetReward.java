@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request a reward from a steady box.<br>
+ * It allows the player to claim items associated with the specific box interaction.
  * @author Serenitty
  */
 public class RequestSteadyGetReward extends ClientPacket

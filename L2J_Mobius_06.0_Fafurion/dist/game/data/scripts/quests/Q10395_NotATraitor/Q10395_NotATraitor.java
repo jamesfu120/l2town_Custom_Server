@@ -86,6 +86,11 @@ public class Q10395_NotATraitor extends Quest
 			}
 			case "33863-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				htmltext = event;
 				break;

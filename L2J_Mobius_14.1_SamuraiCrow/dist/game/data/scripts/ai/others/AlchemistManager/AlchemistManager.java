@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAcquirableSkillListByCla
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 
 /**
- * Alchemist Manager AI.
+ * Manages the artificial intelligence behavior for {@code Alchemist} NPCs.<br>
+ * This class handles specific logic and interactions related to alchemists within the game world.
  * @author Sdw
  */
 public class AlchemistManager extends Script
@@ -42,6 +43,11 @@ public class AlchemistManager extends Script
 		33977, // Veruti
 	};
 	
+	/**
+	 * Private constructor for the {@code AlchemistManager} class.<br>
+	 * This constructor initializes the NPC data and talk IDs.<br>
+	 * It prevents other classes from creating new instances of this manager.
+	 */
 	private AlchemistManager()
 	{
 		addStartNpc(ALCHEMISTS);
@@ -49,6 +55,14 @@ public class AlchemistManager extends Script
 		addFirstTalkId(ALCHEMISTS);
 	}
 	
+	/**
+	 * Handles specific events for the Alchemist NPC.<br>
+	 * Processes requests like opening tutorials or learning skills.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The path to the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -92,12 +106,24 @@ public class AlchemistManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML file to be shown.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code AlchemistManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new AlchemistManager();

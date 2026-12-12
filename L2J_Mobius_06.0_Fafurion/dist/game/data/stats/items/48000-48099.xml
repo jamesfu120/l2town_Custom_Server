@@ -7,6 +7,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48001" name="Fish Cream Stew - DEX" additionalName="Event" type="EtcItem">
 		<!-- When used, DEX +3 and CHA +1 for 30 min. The effects do not stack when several different types of fish stew are used. Cooldown of 5 min. -->
@@ -15,6 +16,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48002" name="Fish Cream Stew - STR" additionalName="Event" type="EtcItem">
 		<!-- When used, STR +3 and CHA +1 for 30 min. The effects do not stack when several different types of fish stew are used. Cooldown of 5 min. -->
@@ -23,6 +25,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48003" name="Fish Cream Stew - CON" additionalName="Event" type="EtcItem">
 		<!-- When used, CON +3 and CHA +1 for 30 min. The effects do not stack when several different types of fish stew are used. Cooldown of 5 min. -->
@@ -31,6 +34,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48004" name="Scroll: Energy of Harmony" type="EtcItem">
 		<!-- A scroll that contains harmony between races. For 30 min., Acquired XP/ SP +50%. Cannot be used with Fall of the Dragon/ XP Buff 50%/ Dandy's Home Run Ball. -->
@@ -51,6 +55,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48006" name="Essence of Evil Thoughts" type="EtcItem">
 		<!-- Item obtained after defeating Harpe who appeared at the Altar of Oblivion. According to Ferin, it contains information on how the Altar of Oblivion affects other matters in the Material Realm. Take them to Ferin. -->
@@ -64,6 +69,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48007" name="Bracelet of Challenger" type="Armor">
 		<!-- A Bracelet of Challenger. When equipped, it increases basic stats by 1 and activates 5 talisman slots. -->
@@ -140,6 +146,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48015" min="1" max="1" chance="100" /> <!-- Freya's Dark Rune - 2-hour -->
 		</capsuled_items>
@@ -317,6 +324,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48030" name="Faction Amity Token" type="EtcItem">
 		<!-- Token that strengthens the amity with a faction. Use it at the completion of a faction quest to gain extra quest XP and Faction Points. However, no further rewards will be gained if the quest rewards do not include XP or Faction Points. -->
@@ -334,6 +342,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="86400000" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48032" name="Sayha Talisman Stage 8 Treasure Chest" type="EtcItem">
 		<!-- Use to obtain a Sayha Talisman Stage 8. The Sayha Talisman Stage 8 obtained can only be shared within the account through a Dimensional Merchant, and cannot be exchanged. -->
@@ -401,12 +410,14 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48040" name="Blessed Agathion Enchant Scroll" type="EtcItem">
 		<set name="icon" val="icon.blessed_scroll_of_enchant_armor_i06" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48041" name="Agathion Enchant Scroll of the Giants" type="EtcItem">
 		<set name="icon" val="icon.giant_scrl_of_ench_am_r" />
@@ -416,6 +427,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48042" name="Agathion Enchant Scroll of Destruction" type="EtcItem">
 		<set name="icon" val="icon.scroll_of_enchant_armor_i06" />
@@ -435,11 +447,13 @@
 		<set name="icon" val="icon.bless_ench_amr_stone_i05" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48045" name="Agathion Enchant Stone of the Giants" type="EtcItem">
 		<set name="icon" val="icon.giant_ench_armor_stone_r_i01" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48046" name="Book of Growth: Zodiac Agathion" type="EtcItem">
 		<!-- Zodiac Agathion growth book. Increases M. Def. when the Agathion grows, adding a special ability from +4. Ensures safe enchantment up to +3 and enables the Agathion to be enchanted up to +10. Increases the Agathion's unique ability gradually from +1. -->
@@ -450,6 +464,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="28065" level="1" /> <!-- Zodiac Agathion Charm Book of Growth -->
 		</skills>
@@ -463,6 +478,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="28066" level="1" /> <!-- Ancient Zodiac Agathion Charm Book of Growth -->
 		</skills>
@@ -744,6 +760,7 @@
 		<set name="weight" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48066" name="Zodiac Agathion Cube" type="EtcItem">
 		<!-- Cube containing a Zodiac Agathion Charm. Use to obtain one Zodiac Agathion A charm that activates the power of the Zodiac. -->
@@ -758,6 +775,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48048" min="1" max="1" chance="8.3" /> <!-- Virgo Agathion Charm -->
 			<item id="48049" min="1" max="1" chance="8.3" /> <!-- Capricorn Agathion Charm -->
@@ -783,6 +801,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48060" min="1" max="1" chance="100" /> <!-- Elementary Seed Bracelet -->
 		</capsuled_items>
@@ -797,6 +816,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48061" min="1" max="1" chance="100" /> <!-- Intermediate Seed Bracelet -->
 		</capsuled_items>
@@ -811,6 +831,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48062" min="1" max="1" chance="100" /> <!-- High-grade Seed Bracelet -->
 		</capsuled_items>
@@ -825,6 +846,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48063" min="1" max="1" chance="100" /> <!-- Top-grade Seed Bracelet -->
 		</capsuled_items>
@@ -839,6 +861,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48064" min="1" max="1" chance="100" /> <!-- Super Advanced Seed Bracelet - Stage 1 -->
 		</capsuled_items>
@@ -953,6 +976,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48072" min="1" max="1" chance="100" /> <!-- Elementary Seed Bracelet - 15-day -->
 		</capsuled_items>
@@ -967,6 +991,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48073" min="1" max="1" chance="100" /> <!-- Intermediate Seed Bracelet - 15-day -->
 		</capsuled_items>
@@ -981,6 +1006,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48074" min="1" max="1" chance="100" /> <!-- High-grade Seed Bracelet - 30-day -->
 		</capsuled_items>
@@ -995,6 +1021,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48075" min="1" max="1" chance="100" /> <!-- Top-grade Seed Bracelet - 30-day -->
 		</capsuled_items>
@@ -1009,6 +1036,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48076" min="1" max="1" chance="100" /> <!-- Super Advanced Seed Bracelet - 30-day -->
 		</capsuled_items>

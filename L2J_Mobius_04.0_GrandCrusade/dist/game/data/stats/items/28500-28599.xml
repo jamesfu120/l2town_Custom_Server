@@ -843,9 +843,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -882,9 +879,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -921,9 +915,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -960,9 +951,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -998,9 +986,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="20" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1045,9 +1030,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="20" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1092,9 +1074,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="20" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1139,9 +1118,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="20" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>

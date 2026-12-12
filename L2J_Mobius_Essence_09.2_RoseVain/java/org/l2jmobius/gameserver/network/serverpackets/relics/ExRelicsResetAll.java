@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify it that all relics have been reset.<br>
+ * It handles the synchronization of relic data after a global reset action.
  * @author CostyKiller
  */
 public class ExRelicsResetAll extends ServerPacket
 {
 	private final int _relicId;
 	
+	/**
+	 * This method creates a new {@code ExRelicsResetAll} packet.<br>
+	 * It sets the specific ID for the relic being reset.
+	 * @param relicId The unique identifier of the relic to reset.
+	 */
 	public ExRelicsResetAll(int relicId)
 	{
 		_relicId = relicId;

@@ -42,7 +42,8 @@ import org.l2jmobius.gameserver.util.StatSet;
 import quests.Q10555_ChargeAtAntharas.Q10555_ChargeAtAntharas;
 
 /**
- * Balthus Antharas AI
+ * This class defines the artificial intelligence behavior for the {@code BalthusAntharas} monster.<br>
+ * It handles the specific actions and logic required for this entity within the game world.
  * @author Kazumi
  */
 public final class BalthusAntharas extends Script
@@ -83,12 +84,26 @@ public final class BalthusAntharas extends Script
 	// private static final SkillHolder CurseOfAntharasSkill = new SkillHolder(32163, 1);
 	// private static final SkillHolder AntharasStunSkill = new SkillHolder(32164, 1);
 	
+	/**
+	 * Initializes the {@code BalthusAntharas} script.<br>
+	 * Registers the spawn IDs and skill see IDs for the boss.
+	 */
 	public BalthusAntharas()
 	{
 		addSpawnId(ANTHARAS, ANTHARAS_TRANSFORM);
 		addSkillSeeId(ANTHARAS_TRANSFORM);
 	}
 	
+	/**
+	 * Handles the logic when an NPC sees a specific skill being used.<br>
+	 * This method checks if the skill is {@code AntharasBreathSkill}.<br>
+	 * It reduces the NPC's health and triggers specific events based on its remaining HP.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A collection of {@code WorldObject} targets hit by the skill.
+	 * @param isSummon A boolean indicating if the skill is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -99,42 +114,58 @@ public final class BalthusAntharas extends Script
 			if (npc.getCurrentHpPercent() <= 50)
 			{
 				final Instance instance = npc.getInstanceWorld();
-				showOnScreenMsg(instance.getFirstPlayer(), NpcStringId.ANTHARAS_HAS_SUFFERED_CRITICAL_INJURIES, ExShowScreenMessage.TOP_CENTER, 5000);
-				getTimers().cancelTimer("p_Wave3Task4", null, instance.getFirstPlayer());
-				getTimers().cancelTimer("p_Wave3Task5", null, instance.getFirstPlayer());
-				getTimers().cancelTimer("p_Wave3Task6", null, instance.getFirstPlayer());
-				getTimers().addTimer("p_EndTask", 5000L, null, instance.getFirstPlayer());
+				final Player firstPlayer = instance.getFirstPlayer();
+				showOnScreenMsg(firstPlayer, NpcStringId.ANTHARAS_HAS_SUFFERED_CRITICAL_INJURIES, ExShowScreenMessage.TOP_CENTER, 5000);
+				cancelScriptTimer("p_Wave3Task4", firstPlayer);
+				cancelScriptTimer("p_Wave3Task5", firstPlayer);
+				cancelScriptTimer("p_Wave3Task6", firstPlayer);
+				startScriptTimer("p_EndTask", 5000L, firstPlayer);
 			}
 			else
 			{
 				final Instance instance = npc.getInstanceWorld();
 				showOnScreenMsg(instance.getFirstPlayer(), NpcStringId.ANTHARAS_HP_HAS_DECREASED, ExShowScreenMessage.TOP_CENTER, 5000);
-				getTimers().addTimer("p_BomberTask1", 5000L, null, null);
+				startScriptTimer("p_BomberTask1", 5000L, instance.getFirstPlayer());
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific timers and variables based on the NPC ID.<br>
+	 * The logic only executes if the NPC is inside a specific instance.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if ((instance != null) && (instance.getTemplateId() == 271))
 		{
-			if (npc.getId() == ANTHARAS)
+			final int npcId = npc.getId();
+			if (npcId == ANTHARAS)
 			{
 				final StatSet npcVars = npc.getVariables();
 				npcVars.set("i_ai0", 0);
-				getTimers().addTimer("p_Wave1Task1", 60000L, null, instance.getFirstPlayer());
+				startScriptTimer("p_Wave1Task1", 60000L, instance.getFirstPlayer());
 			}
-			else if (npc.getId() == ANTHARAS_TRANSFORM)
+			else if (npcId == ANTHARAS_TRANSFORM)
 			{
-				getTimers().addTimer("p_Wave3Task1", 2000L, null, instance.getFirstPlayer());
+				startScriptTimer("p_Wave3Task1", 2000L, instance.getFirstPlayer());
 			}
 		}
 	}
 	
+	/**
+	 * Handles specific timed events for the Balthus Antharas boss fight.<br>
+	 * This method executes different actions based on the provided {@code event} string.<br>
+	 * It manages wave progression, NPC spawning, and cinematic triggers.
+	 * @param event The unique identifier for the timer task to execute.
+	 * @param npc The {@code Npc} entity that triggered the timer.
+	 * @param player The {@code Player} associated with the current instance.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (player == null)
 		{
@@ -159,13 +190,13 @@ public final class BalthusAntharas extends Script
 					addSpawn(CYCLONE, 172544, 190569, -11532, 11272, false, 0, false, instance.getId());
 					addSpawn(CYCLONE, 172602, 190208, -11532, 0, false, 0, false, instance.getId());
 					addSpawn(CYCLONE, 172660, 189542, -11532, -10056, false, 0, false, instance.getId());
-					getTimers().addTimer("p_Wave1Task2", 4000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave1Task2", 4000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave1Task2":
 				{
 					instance.getAliveNpcs(CYCLONE).forEach(cyclone -> addSpawn(HATCHLING, cyclone.getX(), cyclone.getY(), cyclone.getZ(), 0, false, 0, false, instance.getId()));
-					getTimers().addTimer("p_Wave1Task3", 4000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave1Task3", 4000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave1Task3":
@@ -173,14 +204,14 @@ public final class BalthusAntharas extends Script
 					instance.getAliveNpcs(HATCHLING).forEach(hatchling -> addSpawn(BALTHUS_KNIGHT, (hatchling.getX() + 20), (hatchling.getY() + 20), hatchling.getZ(), 0, false, 0, false, instance.getId()));
 					instance.getAliveNpcs(CYCLONE).forEach(cyclone -> cyclone.decayMe());
 					showOnScreenMsg(instance.getFirstPlayer(), NpcStringId.NEW_REINFORCEMENTS_HAVE_ARRIVED, ExShowScreenMessage.TOP_CENTER, 5000);
-					getTimers().addTimer("p_Wave1Task4", 30000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave1Task4", 30000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave1Task4":
 				{
 					instance.getAliveNpcs(HATCHLING).forEach(hatchling -> addSpawn(HATCHLING_BOMBER, hatchling.getX(), hatchling.getY(), hatchling.getZ(), 0, false, 0, false, instance.getId()));
 					instance.getAliveNpcs(HATCHLING).forEach(hatchling -> hatchling.decayMe());
-					getTimers().addTimer("p_Wave1Task5", 2000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave1Task5", 2000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave1Task5":
@@ -188,7 +219,7 @@ public final class BalthusAntharas extends Script
 					instance.getAliveNpcs(HATCHLING_BOMBER).forEach(bomber -> bomber.doCast(PowerBomberSkill.getSkill()));
 					instance.getAliveNpcs(HATCHLING_BOMBER).forEach(bomber -> bomber.decayMe());
 					instance.getAliveNpcs(BALTHUS_KNIGHT).forEach(knight -> knight.decayMe());
-					getTimers().addTimer("p_Wave2Task1", 10000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave2Task1", 10000L, instance.getFirstPlayer());
 					break;
 				}
 				// Wave 2
@@ -204,13 +235,13 @@ public final class BalthusAntharas extends Script
 					addSpawn(CYCLONE, 172544, 190569, -11532, 11272, false, 0, false, instance.getId());
 					addSpawn(CYCLONE, 172602, 190208, -11532, 0, false, 0, false, instance.getId());
 					addSpawn(CYCLONE, 172660, 189542, -11532, -10056, false, 0, false, instance.getId());
-					getTimers().addTimer("p_Wave2Task2", 4000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave2Task2", 4000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave2Task2":
 				{
 					instance.getAliveNpcs(CYCLONE).forEach(cyclone -> addSpawn(GEM_DRAGON_ANTHARAS, cyclone.getX(), cyclone.getY(), cyclone.getZ(), 0, false, 0, false, instance.getId()));
-					getTimers().addTimer("p_Wave2Task3", 4000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave2Task3", 4000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave2Task3":
@@ -218,14 +249,14 @@ public final class BalthusAntharas extends Script
 					instance.getAliveNpcs(GEM_DRAGON_ANTHARAS).forEach(gem_dragon -> addSpawn(BALTHUS_KNIGHT, (gem_dragon.getX() + 35), (gem_dragon.getY() + 35), gem_dragon.getZ(), 0, false, 0, false, instance.getId()));
 					instance.getAliveNpcs(CYCLONE).forEach(cyclone -> cyclone.decayMe());
 					showOnScreenMsg(instance.getFirstPlayer(), NpcStringId.NEW_REINFORCEMENTS_HAVE_ARRIVED, ExShowScreenMessage.TOP_CENTER, 5000);
-					getTimers().addTimer("p_Wave2Task4", 30000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave2Task4", 30000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave2Task4":
 				{
 					instance.getAliveNpcs(GEM_DRAGON_ANTHARAS).forEach(gem_dragon -> addSpawn(HATCHLING_BOMBER, gem_dragon.getX(), gem_dragon.getY(), gem_dragon.getZ(), 0, false, 0, false, instance.getId()));
 					instance.getAliveNpcs(GEM_DRAGON_ANTHARAS).forEach(gem_dragon -> gem_dragon.decayMe());
-					getTimers().addTimer("p_Wave2Task5", 2000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave2Task5", 2000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave2Task5":
@@ -233,7 +264,7 @@ public final class BalthusAntharas extends Script
 					instance.getAliveNpcs(HATCHLING_BOMBER).forEach(bomber -> bomber.doCast(PowerBomberSkill.getSkill()));
 					instance.getAliveNpcs(HATCHLING_BOMBER).forEach(bomber -> bomber.decayMe());
 					instance.getAliveNpcs(BALTHUS_KNIGHT).forEach(knight -> knight.decayMe());
-					getTimers().addTimer("p_TransTask1", 2000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_TransTask1", 2000L, instance.getFirstPlayer());
 					break;
 				}
 				// Transform Part
@@ -242,7 +273,7 @@ public final class BalthusAntharas extends Script
 					instance.getFirstPlayer().abortCast();
 					instance.getFirstPlayer().setTarget(null);
 					final Npc antharas = instance.getNpc(ANTHARAS);
-					getTimers().cancelTimersOf(antharas);
+					cancelScriptTimersOf(antharas);
 					if (antharas != null)
 					{
 						antharas.deleteMe();
@@ -250,27 +281,27 @@ public final class BalthusAntharas extends Script
 					
 					addSpawn(INVISIBLE_NPC, 173773, 190240, -11501, 32480, false, 0, false, instance.getId());
 					playMovie(instance, Movie.SC_ANTARAS_TRANS);
-					getTimers().addTimer("p_TransTask2", 8000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_TransTask2", 8000L, instance.getFirstPlayer());
 					instance.setStatus(4);
 					break;
 				}
 				case "p_TransTask2":
 				{
 					showOnScreenMsg(instance.getFirstPlayer(), NpcStringId.ANTHARAS_HAS_POLYMORPHED, ExShowScreenMessage.TOP_CENTER, 5000);
-					getTimers().addTimer("p_TransTask3", 5000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_TransTask3", 5000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_TransTask3":
 				{
 					addSpawn(ANTHARAS_TRANSFORM, 172504, 190240, -11536, 32480, false, 0, false, instance.getId());
-					getTimers().addTimer("p_TransTask4", 1000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_TransTask4", 1000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_TransTask4":
 				{
 					showOnScreenMsg(instance.getFirstPlayer(), NpcStringId.INJURED_COMRADES_HAVE_RETREATED_NAND_HERPHAH_HAS_ARRIVED_WITH_NEW_REINFORCEMENTS, ExShowScreenMessage.TOP_CENTER, 5000);
 					instance.spawnGroup("balthus_anta_2523_02m4");
-					getTimers().addTimer("p_DragonWeaponNoteTask1", 2000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_DragonWeaponNoteTask1", 2000L, instance.getFirstPlayer());
 					break;
 				}
 				// Dragon Weapon Speak task
@@ -350,7 +381,7 @@ public final class BalthusAntharas extends Script
 					final Npc stig = instance.getNpc(STIG_MACH_FRIEND);
 					stig.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HERPHAH_I_DIDN_T_KNOW_YOU_D_COME);
 					instance.broadcastPacket(new PlaySound(3, "Npcdialog1.stig_ep50_battle_3", 0, 0, 0, 0, 0));
-					getTimers().addTimer("p_Wave3Task2", 5000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave3Task2", 5000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave3Task2":
@@ -358,7 +389,7 @@ public final class BalthusAntharas extends Script
 					final Npc herphah = instance.getNpc(HERPHAH);
 					herphah.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.SAY_THANKS_WHEN_YOU_FEEL_GRATEFUL);
 					instance.broadcastPacket(new PlaySound(3, "Npcdialog1.herphah_ep50_battle_6", 0, 0, 0, 0, 0));
-					getTimers().addTimer("p_Wave3Task3", 12000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave3Task3", 12000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave3Task3":
@@ -366,7 +397,7 @@ public final class BalthusAntharas extends Script
 					final Npc herphah = instance.getNpc(HERPHAH);
 					herphah.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HOW_COME_WE_DIDN_T_KNOW_THAT_ANTHARAS_HAD_THESE_ABILITIES_UNTIL_NOW);
 					instance.broadcastPacket(new PlaySound(3, "Npcdialog1.herphah_ep50_battle_4", 0, 0, 0, 0, 0));
-					getTimers().addTimer("p_Wave3Task4", 12000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave3Task4", 12000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave3Task4":
@@ -374,7 +405,7 @@ public final class BalthusAntharas extends Script
 					final Npc herphah = instance.getNpc(HERPHAH);
 					herphah.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WON_T_LET_YOU_TAKE_MORE_LIVES_OF_MY_COMRADES);
 					instance.broadcastPacket(new PlaySound(3, "Npcdialog1.herphah_ep50_battle_5", 0, 0, 0, 0, 0));
-					getTimers().addTimer("p_Wave3Task5", 15000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave3Task5", 15000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave3Task5":
@@ -382,7 +413,7 @@ public final class BalthusAntharas extends Script
 					final Npc herphah = instance.getNpc(HERPHAH);
 					herphah.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TRUST_THE_WEAPON_IN_YOUR_HAND);
 					instance.broadcastPacket(new PlaySound(3, "Npcdialog1.herphah_ep50_battle_2", 0, 0, 0, 0, 0));
-					getTimers().addTimer("p_Wave3Task6", 15000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave3Task6", 15000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_Wave3Task6":
@@ -392,7 +423,7 @@ public final class BalthusAntharas extends Script
 					instance.broadcastPacket(new PlaySound(3, "Npcdialog1.herphah_ep50_battle_3", 0, 0, 0, 0, 0));
 					
 					// Repeat to Task 4
-					getTimers().addTimer("p_Wave3Task4", 15000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_Wave3Task4", 15000L, instance.getFirstPlayer());
 					break;
 				}
 				// Hatchling Bomber
@@ -412,7 +443,7 @@ public final class BalthusAntharas extends Script
 					addSpawn(HATCHLING_BOMBER, 172602, 190208, -11532, 0, false, 0, false, instance.getId());
 					addSpawn(HATCHLING_BOMBER, 172640, 190889, -11532, -9664, false, 0, false, instance.getId());
 					addSpawn(HATCHLING_BOMBER, 172660, 189542, -11532, -10056, false, 0, false, instance.getId());
-					getTimers().addTimer("p_BomberTask2", 1000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_BomberTask2", 1000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_BomberTask2":
@@ -426,7 +457,7 @@ public final class BalthusAntharas extends Script
 							bomber.getAI().setIntentionAttack(character);
 						}
 					}));
-					getTimers().addTimer("p_BomberTask3", 14000L, null, null);
+					startScriptTimer("p_BomberTask3", 14000L, instance.getFirstPlayer());
 					break;
 				}
 				case "p_BomberTask3":
@@ -441,17 +472,17 @@ public final class BalthusAntharas extends Script
 					final Npc antharas_trans = instance.getNpc(ANTHARAS_TRANSFORM);
 					if (antharas_trans != null)
 					{
-						getTimers().cancelTimersOf(antharas_trans);
+						cancelScriptTimersOf(antharas_trans);
 						antharas_trans.deleteMe();
 					}
 					
-					getTimers().addTimer("p_CallHerphahTask", 1000L, null, instance.getFirstPlayer());
-					getTimers().addTimer("p_CallTartiTask", 1000L, null, instance.getFirstPlayer());
-					getTimers().addTimer("p_CallStigTask", 1000L, null, instance.getFirstPlayer());
-					getTimers().addTimer("p_CallFellowTask", 1000L, null, instance.getFirstPlayer());
-					getTimers().addTimer("p_CallAteldTask", 1000L, null, instance.getFirstPlayer());
-					getTimers().addTimer("p_CallPauliaTask", 1000L, null, instance.getFirstPlayer());
-					getTimers().addTimer("p_CallRaskTask", 1000L, null, instance.getFirstPlayer());
+					startScriptTimer("p_CallHerphahTask", 1000L, instance.getFirstPlayer());
+					startScriptTimer("p_CallTartiTask", 1000L, instance.getFirstPlayer());
+					startScriptTimer("p_CallStigTask", 1000L, instance.getFirstPlayer());
+					startScriptTimer("p_CallFellowTask", 1000L, instance.getFirstPlayer());
+					startScriptTimer("p_CallAteldTask", 1000L, instance.getFirstPlayer());
+					startScriptTimer("p_CallPauliaTask", 1000L, instance.getFirstPlayer());
+					startScriptTimer("p_CallRaskTask", 1000L, instance.getFirstPlayer());
 					showOnScreenMsg(instance.getFirstPlayer(), NpcStringId.ANTHARAS_HAS_DISAPPEARED_INSIDE_HIS_NEST_FOR_RECOVERY, ExShowScreenMessage.TOP_CENTER, 5000, instance.getFirstPlayer().getName());
 					break;
 				}
@@ -460,7 +491,7 @@ public final class BalthusAntharas extends Script
 					final Npc herphah = instance.getNpc(HERPHAH);
 					if (herphah != null)
 					{
-						getTimers().cancelTimersOf(herphah);
+						cancelScriptTimersOf(herphah);
 						herphah.abortCast();
 						herphah.setTarget(null);
 						herphah.getAI().setIntentionIdle();
@@ -532,6 +563,11 @@ public final class BalthusAntharas extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code BalthusAntharas} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BalthusAntharas();

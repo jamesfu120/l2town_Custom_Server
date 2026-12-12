@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class defines the AI behavior for the {@code LilithEliteShaman} boss.<br>
+ * It handles the specific combat logic and skill usage for this elite shaman entity.
  * @author NviX
  */
 public class LilithEliteShaman extends Script
@@ -45,14 +47,26 @@ public class LilithEliteShaman extends Script
 	private static final SkillHolder TERA_FEAR = new SkillHolder(32545, 1);
 	private static final SkillHolder MAGIC_HOLD = new SkillHolder(32548, 1);
 	
+	/**
+	 * Initializes the {@code LilithEliteShaman} script.<br>
+	 * Registers the required attack and spell finished IDs.
+	 */
 	private LilithEliteShaman()
 	{
 		addAttackId(LILITH_ELITE_SHAMAN);
 		addSpellFinishedId(LILITH_ELITE_SHAMAN);
 	}
 	
+	/**
+	 * Handles specific events for the {@code LilithEliteShaman} script.<br>
+	 * It checks the {@code event} string to trigger internal logic.<br>
+	 * If the event is {@code MANAGE_SKILLS}, it calls the {@code manageSkills} method.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -65,10 +79,18 @@ public class LilithEliteShaman extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on the current health of the NPC.<br>
+	 * It also triggers skill management for the specific boss.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the NPC.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -99,11 +121,27 @@ public class LilithEliteShaman extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method adjusts behavior based on the current attacker and damage.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt in the last hit.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the internal AI variables for the {@code Npc}.<br>
+	 * This method calculates new aggro values based on damage.<br>
+	 * It identifies which quest target should be prioritized.
+	 * @param attacker The {@code Creature} that dealt the damage.
+	 * @param npc The {@code Npc} whose AI parameters are being updated.
+	 * @param damage The amount of damage dealt by the attacker.
+	 * @param aggro The current base aggro value for the target.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -126,12 +164,26 @@ public class LilithEliteShaman extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} on a {@code Player} has finished.<br>
+	 * It starts a timer to manage the skills of the {@code Npc}.
+	 * @param npc The {@code Npc} that cast the skill.
+	 * @param player The {@code Player} who was targeted by the skill.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for selecting and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is eligible to cast a skill.<br>
+	 * The method updates quest variables based on nearby targets.<br>
+	 * It selects a random skill from a predefined list to use against players.
+	 * @param npc The {@code Npc} instance that will perform the actions.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -191,6 +243,11 @@ public class LilithEliteShaman extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code LilithEliteShaman} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new LilithEliteShaman();

@@ -22,6 +22,7 @@ package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.WarehouseItem;
 import org.l2jmobius.gameserver.entity.item.holders.ItemInfo;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -32,55 +33,94 @@ import org.l2jmobius.gameserver.network.enums.ItemListType;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
 /**
+ * This class serves as a base for all network packets related to items.<br>
+ * It provides common functionality for handling {@code ItemListType} data.<br>
+ * Subclasses should extend this to implement specific item-related communications.
  * @author Mobius
  */
-public abstract class AbstractItemPacket extends AbstractMaskPacket<ItemListType>
+public abstract class AbstractItemPacket extends AbstractComponentPacket<ItemListType>
 {
 	private static final byte[] MASKS =
 	{
 		0x00
 	};
 	
+	/**
+	 * Retrieves the bitmask array for this packet type.<br>
+	 * This method is used to determine which fields are present in the data.
+	 * @return a {@code byte[]} containing the masks.
+	 */
 	@Override
 	protected byte[] getMasks()
 	{
 		return MASKS;
 	}
 	
+	/**
+	 * Writes the data of a {@code TradeItem} into the provided {@code WriteBuffer}.<br>
+	 * This method converts the item to an {@code ItemInfo} object before writing.
+	 * @param item The {@code TradeItem} to be written.
+	 * @param buffer The {@code WriteBuffer} where the data will be stored.
+	 */
 	protected void writeItem(TradeItem item, WriteBuffer buffer)
 	{
 		writeItem(new ItemInfo(item), buffer);
 	}
 	
+	/**
+	 * Writes the data of a {@code WarehouseItem} into the provided {@code WriteBuffer}.<br>
+	 * This method converts the item to an {@code ItemInfo} object before writing.
+	 * @param item The {@code WarehouseItem} to be written.
+	 * @param buffer The {@code WriteBuffer} where the data will be stored.
+	 */
 	protected void writeItem(WarehouseItem item, WriteBuffer buffer)
 	{
 		writeItem(new ItemInfo(item), buffer);
 	}
 	
+	/**
+	 * Writes the data of an {@code Item} into the provided {@code WriteBuffer}.<br>
+	 * This method converts the {@code Item} into an {@code ItemInfo} object before writing.
+	 * @param item The {@code Item} instance to be written.
+	 * @param buffer The {@code WriteBuffer} where the data will be stored.
+	 */
 	protected void writeItem(Item item, WriteBuffer buffer)
 	{
 		writeItem(new ItemInfo(item), buffer);
 	}
 	
+	/**
+	 * Writes the details of a {@code Product} into the provided {@code WriteBuffer}.<br>
+	 * This method converts the {@code Product} into an {@code ItemInfo} object before writing.
+	 * @param item The {@code Product} object to be written.
+	 * @param buffer The {@code WriteBuffer} used to store the data.
+	 */
 	protected void writeItem(Product item, WriteBuffer buffer)
 	{
 		writeItem(new ItemInfo(item), buffer);
 	}
 	
+	/**
+	 * Writes the data of an {@code ItemInfo} object into a {@code WriteBuffer}.<br>
+	 * This method handles basic item properties and conditional attributes.
+	 * @param item The {@code ItemInfo} object containing the item data to write.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
 	protected void writeItem(ItemInfo item, WriteBuffer buffer)
 	{
 		final int mask = calculateMask(item);
+		final ItemTemplate template = item.getItem();
 		
 		// cddcQcchQccddc
 		buffer.writeByte(mask);
 		buffer.writeInt(item.getObjectId()); // ObjectId
-		buffer.writeInt(item.getItem().getDisplayId()); // ItemId
-		buffer.writeByte(item.getItem().isQuestItem() || (item.getEquipped() == 1) ? 0xFF : item.getLocation()); // T1
+		buffer.writeInt(template.getDisplayId()); // ItemId
+		buffer.writeByte(template.isQuestItem() || (item.getEquipped() == 1) ? 0xFF : item.getLocation()); // T1
 		buffer.writeLong(item.getCount()); // Quantity
-		buffer.writeByte(item.getItem().getType2()); // Item Type 2 : 00-weapon, 01-shield/armor, 02-ring/earring/necklace, 03-questitem, 04-adena, 05-item
+		buffer.writeByte(template.getType2()); // Item Type 2 : 00-weapon, 01-shield/armor, 02-ring/earring/necklace, 03-questitem, 04-adena, 05-item
 		buffer.writeByte(item.getCustomType1()); // Filler (always 0)
 		buffer.writeShort(item.getEquipped()); // Equipped : 00-No, 01-yes
-		buffer.writeLong(item.getItem().getBodyPart().getMask()); // Slot : 0006-lr.ear, 0008-neck, 0030-lr.finger, 0040-head, 0100-l.hand, 0200-gloves, 0400-chest, 0800-pants, 1000-feet, 4000-r.hand, 8000-r.hand
+		buffer.writeLong(template.getBodyPart().getMask()); // Slot : 0006-lr.ear, 0008-neck, 0030-lr.finger, 0040-head, 0100-l.hand, 0200-gloves, 0400-chest, 0800-pants, 1000-feet, 4000-r.hand, 8000-r.hand
 		buffer.writeByte(item.getEnchantLevel()); // Enchant level (pet level shown in control item).
 		buffer.writeByte(item.getCustomType2()); // Pet name exists or not shown in control item.
 		buffer.writeInt(item.getMana());
@@ -112,6 +152,13 @@ public abstract class AbstractItemPacket extends AbstractMaskPacket<ItemListType
 		}
 	}
 	
+	/**
+	 * Calculates the bitmask for an {@code ItemInfo} object.<br>
+	 * This method determines which item properties need to be sent based on the item's attributes.<br>
+	 * It checks for augmentations, elemental types, enchantments, and visual IDs.
+	 * @param item The {@code ItemInfo} object to evaluate.
+	 * @return The calculated integer mask representing the active properties of the item.
+	 */
 	protected static int calculateMask(ItemInfo item)
 	{
 		int mask = 0;
@@ -150,6 +197,14 @@ public abstract class AbstractItemPacket extends AbstractMaskPacket<ItemListType
 		return mask;
 	}
 	
+	/**
+	 * Writes the augmentation data for a specific item to the buffer.<br>
+	 * It checks if the {@code ItemInfo} contains an augmentation.<br>
+	 * If it does, it writes two short IDs to the {@code WriteBuffer}.<br>
+	 * Otherwise, it writes two zeros as integers.
+	 * @param item The {@code ItemInfo} object containing the item data.
+	 * @param buffer The {@code WriteBuffer} used to store the outgoing packet data.
+	 */
 	protected void writeItemAugment(ItemInfo item, WriteBuffer buffer)
 	{
 		if ((item != null) && (item.getAugmentation() != null))
@@ -164,12 +219,25 @@ public abstract class AbstractItemPacket extends AbstractMaskPacket<ItemListType
 		}
 	}
 	
+	/**
+	 * Writes the elemental and enchantment data for an item to the buffer.<br>
+	 * This method calls {@code writeItemElemental} and {@code writeItemEnchantEffect}.
+	 * @param item The {@code ItemInfo} object containing the item details.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
 	protected void writeItemElementalAndEnchant(ItemInfo item, WriteBuffer buffer)
 	{
 		writeItemElemental(item, buffer);
 		writeItemEnchantEffect(item, buffer);
 	}
 	
+	/**
+	 * Writes the elemental properties of an item to the buffer.<br>
+	 * This includes attack element type, power, and various defense attributes.<br>
+	 * If the provided {@code ItemInfo} is {@code null}, it writes default values.
+	 * @param item The {@code ItemInfo} object containing the item data.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
 	protected void writeItemElemental(ItemInfo item, WriteBuffer buffer)
 	{
 		if (item != null)
@@ -196,6 +264,13 @@ public abstract class AbstractItemPacket extends AbstractMaskPacket<ItemListType
 		}
 	}
 	
+	/**
+	 * Writes the enchantment effects of an item to the buffer.<br>
+	 * This method iterates through all available enchant options for the given {@code ItemInfo}.<br>
+	 * Each option is written as a {@code short} value into the {@code WriteBuffer}.
+	 * @param item The {@code ItemInfo} object containing the enchantment data.
+	 * @param buffer The {@code WriteBuffer} used to store the outgoing packet data.
+	 */
 	protected void writeItemEnchantEffect(ItemInfo item, WriteBuffer buffer)
 	{
 		// Enchant Effects
@@ -205,6 +280,13 @@ public abstract class AbstractItemPacket extends AbstractMaskPacket<ItemListType
 		}
 	}
 	
+	/**
+	 * Writes the soul crystal options for a specific item into the buffer.<br>
+	 * This method handles both regular and special soul crystal options.<br>
+	 * If the provided {@code ItemInfo} is {@code null}, it writes zero sizes for both types.
+	 * @param item The {@code ItemInfo} object containing the item data to write.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
 	protected void writeItemEnsoulOptions(ItemInfo item, WriteBuffer buffer)
 	{
 		if (item != null)
@@ -228,6 +310,13 @@ public abstract class AbstractItemPacket extends AbstractMaskPacket<ItemListType
 		}
 	}
 	
+	/**
+	 * Writes the inventory block data to the provided buffer.<br>
+	 * This method checks if the {@code PlayerInventory} contains any blocked items.<br>
+	 * It writes the count, client ID, and item IDs into the {@code WriteBuffer}.
+	 * @param inventory The {@code PlayerInventory} containing the items to write.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
 	protected void writeInventoryBlock(PlayerInventory inventory, WriteBuffer buffer)
 	{
 		if (inventory.hasInventoryBlock())

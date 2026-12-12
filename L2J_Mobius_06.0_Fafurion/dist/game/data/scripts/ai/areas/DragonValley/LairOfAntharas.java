@@ -22,10 +22,10 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Lair of Antharas AI.
+ * Handles the artificial intelligence for the {@code LairOfAntharas} area.<br>
+ * This class manages specific behaviors and logic for NPCs within this zone.
  * @author St3eT, UnAfraid
  */
 public class LairOfAntharas extends Script
@@ -44,6 +44,11 @@ public class LairOfAntharas extends Script
 	private static final int KNORIKS_CHANCE = 60;
 	private static final int KNORIKS_CHANCE2 = 50;
 	
+	/**
+	 * Private constructor for the {@code LairOfAntharas} class.<br>
+	 * This constructor initializes the script by registering various NPC IDs.<br>
+	 * It sets up spawn, kill, and movement behaviors for specific mobs.
+	 */
 	private LairOfAntharas()
 	{
 		addKillId(DRAGON_KNIGHT, DRAGON_KNIGHT2, DRAGON_GUARD, DRAGON_MAGE);
@@ -52,8 +57,17 @@ public class LairOfAntharas extends Script
 		addAggroRangeEnterId(KNORIKS);
 	}
 	
+	/**
+	 * Handles periodic timer events for NPCs.<br>
+	 * This method checks if an {@code Npc} is alive and not in combat.<br>
+	 * It ensures the NPC returns to its spawn point or faces the correct direction.<br>
+	 * It also manages the recurring {@code CHECK_HOME} timer.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance currently processing the timer.
+	 * @param player The {@code Player} associated with this action, if any.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc != null) && !npc.isDead() && npc.isSpawned())
 		{
@@ -70,10 +84,17 @@ public class LairOfAntharas extends Script
 				}
 			}
 			
-			getTimers().addTimer("CHECK_HOME_" + npc.getObjectId(), null, 10000, npc, null);
+			startScriptTimer("CHECK_HOME_" + npc.getObjectId(), 10000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when a player enters the aggro range of an {@code Npc}.<br>
+	 * It handles specific dialogue and script logic for certain mobs.
+	 * @param npc The {@code Npc} that has been entered by the player.
+	 * @param player The {@code Player} who triggered the aggro.
+	 * @param isSummon A boolean indicating if the action was a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -88,6 +109,13 @@ public class LairOfAntharas extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic that occurs when an {@code Npc} is killed.<br>
+	 * This method triggers specific spawns or quest updates based on the NPC type.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -118,22 +146,34 @@ public class LairOfAntharas extends Script
 			case DRAGON_GUARD:
 			case DRAGON_MAGE:
 			{
-				cancelQuestTimer("CHECK_HOME", npc, null);
+				cancelScriptTimer("CHECK_HOME_" + npc.getObjectId(), npc);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures specific behaviors for dragon guards and mages.<br>
+	 * These NPCs will start random walking and have a home check timer added.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if ((npc.getId() == DRAGON_GUARD) || (npc.getId() == DRAGON_MAGE))
+		final int npcId = npc.getId();
+		if ((npcId == DRAGON_GUARD) || (npcId == DRAGON_MAGE))
 		{
 			npc.setRandomWalking(true);
-			getTimers().addTimer("CHECK_HOME_" + npc.getObjectId(), null, 10000, npc, null);
+			startScriptTimer("CHECK_HOME_" + npc.getObjectId(), 10000, npc);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code LairOfAntharas} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new LairOfAntharas();

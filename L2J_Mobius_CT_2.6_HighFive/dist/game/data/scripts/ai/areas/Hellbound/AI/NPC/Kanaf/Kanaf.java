@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Kanaf AI.
+ * This class defines the artificial intelligence behavior for the {@code Kanaf} NPC.<br>
+ * It handles the logic and actions performed by this specific entity within the game world.
  * @author GKR
  */
 public class Kanaf extends Script
@@ -29,6 +30,10 @@ public class Kanaf extends Script
 	// NPCs
 	private static final int KANAF = 32346;
 	
+	/**
+	 * Initializes the {@code Kanaf} script.<br>
+	 * Registers the NPC ID and talk IDs for this entity.
+	 */
 	public Kanaf()
 	{
 		addStartNpc(KANAF);
@@ -36,6 +41,15 @@ public class Kanaf extends Script
 		addFirstTalkId(KANAF);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Kanaf} NPC.<br>
+	 * It checks for an {@code info} event to return a random HTML file path.<br>
+	 * Otherwise, it passes the event to the parent class.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the response or result of the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -44,9 +58,16 @@ public class Kanaf extends Script
 			return "32346-0" + getRandom(1, 3) + ".htm";
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

@@ -133,6 +133,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47406" name="Scroll of Experience - Lv. 2 (Main Class)" type="EtcItem">
 		<!-- Use to gain 230 billion EXP and 550 million SP. Can be used by main class of Lv. 85 or above. -->
@@ -143,6 +144,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47407" name="Scroll of Experience (Dual Class)" type="EtcItem">
 		<!-- Use to gain 380 billion EXP and 910 million SP. Can be used by dual class Lv. 85 or above. -->
@@ -153,6 +155,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47408" name="+6 Helios Weapon Capsule Coupon" additionalName="30-day" type="EtcItem">
 		<!-- Can be exchanged for a Helios Weapon (30-day) through the Dimensional Merchant. -->
@@ -162,6 +165,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47409" name="+6 Eternal Armor Set Coupon" additionalName="30-day" type="EtcItem">
 		<!-- Can be exchanged for an Eternal Armor Set (30-day) through the Dimensional Merchant. -->
@@ -171,6 +175,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47410" name="Duo Growth Rune 30% - 30 days" type="EtcItem">
 		<!-- Increases XP and SP gained through hunting by 30% while having it in your inventory. -->
@@ -204,6 +209,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47413" name="PA Points Coupon (200 points)" type="EtcItem">
 		<!-- Double-click to obtain 200 PA Points. -->
@@ -239,6 +245,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="1800000" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MinimumVitalityPoints="35000" />
 		</conditions>
@@ -258,6 +265,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35567" min="1" max="1" chance="5.5" /> <!-- Dark Armor Enhancement Stone -->
 			<item id="27598" min="1" max="1" chance="2.5" /> <!-- Scroll of Blessing: Weapon (R99-grade) -->
@@ -354,6 +362,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47421" name="Freya's Ice Crystal" type="EtcItem">
 		<!-- Take to the Freya NPC at Town of Schuttgart to exchange for special items. -->
@@ -361,6 +370,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47422" name="Freya's Luxury Shopping Bag" type="EtcItem">
 		<!-- Double-click the luxury shopping bag to obtain Freya's Wind Scroll x1, Freya's Art of Seduction x1, Freya's Recovery Potion x1. In addition, there is the chance that you will obtain 1x Freya/ Sirra/ Snowman Gift Box. -->
@@ -419,6 +429,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18126" level="2" /> <!-- Freya's Gust Scroll -->
 		</skills>
@@ -434,6 +445,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47430" min="1" max="1" chance="100" /> <!-- Freya's Bloody Rune - 2-hour -->
 		</capsuled_items>
@@ -465,6 +477,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47432" min="1" max="1" chance="100" /> <!-- Freya's Rune - 30 days -->
 		</capsuled_items>
@@ -496,6 +509,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47434" min="1" max="1" chance="100" /> <!-- Freya's Vital Rune - 30-min -->
 		</capsuled_items>
@@ -922,6 +936,7 @@
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37494" min="1" max="1" chance="100" /> <!-- Chaos Essence (Dual Class) -->
 		</capsuled_items>
@@ -1481,6 +1496,7 @@
 		<set name="price" val="5000000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47494" name="Silenite" type="EtcItem">
 		<!-- A precious ore in which the strong power of monsters is condensed. Denign needs this material to make rare accessories. -->
@@ -1488,5 +1504,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

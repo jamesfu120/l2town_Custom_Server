@@ -21,13 +21,14 @@ import java.util.Calendar;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.VipSystemConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.PrimeShopData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.request.PrimeShopRequest;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.itemcontainer.Mail;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.mechanics.primeshop.PrimeShopGroup;
@@ -40,6 +41,9 @@ import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRBuyProduct;
 import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRGamePoint;
 
 /**
+ * Handles the client request to purchase a product from the Prime Shop.<br>
+ * It validates the player's currency and processes the item delivery or mail delivery.<br>
+ * This packet triggers the logic for {@code ExBRBuyProduct} responses.
  * @author Gnacik, UnAfraid
  */
 public class RequestBRPresentBuyProduct extends ClientPacket
@@ -71,7 +75,7 @@ public class RequestBRPresentBuyProduct extends ClientPacket
 			return;
 		}
 		
-		final int receiverId = CharInfoTable.getInstance().getIdByName(_charName);
+		final int receiverId = PlayerInfoTable.getInstance().getIdByName(_charName);
 		if (receiverId <= 0)
 		{
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER));
@@ -96,7 +100,7 @@ public class RequestBRPresentBuyProduct extends ClientPacket
 		
 		if (validatePlayer(item, _count, player))
 		{
-			final int price = item.getPrice() * _count;
+			final long price = (long) item.getPrice() * _count;
 			if (price < 1)
 			{
 				player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.LACK_OF_POINT));
@@ -122,14 +126,15 @@ public class RequestBRPresentBuyProduct extends ClientPacket
 			}
 			else if (paymentId == 0)
 			{
-				if (player.getPrimePoints() < price)
+				final int primePoints = player.getPrimePoints();
+				if (primePoints < price)
 				{
 					player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.LACK_OF_POINT));
 					player.removeRequest(PrimeShopRequest.class);
 					return;
 				}
 				
-				player.setPrimePoints(player.getPrimePoints() - price);
+				player.setPrimePoints((int) (primePoints - price));
 				if (VipSystemConfig.VIP_SYSTEM_PRIME_AFFECT)
 				{
 					player.updateVipPoints(price);
@@ -153,10 +158,13 @@ public class RequestBRPresentBuyProduct extends ClientPacket
 	}
 	
 	/**
-	 * @param item
-	 * @param count
-	 * @param player
-	 * @return
+	 * Checks if a {@code Player} is allowed to purchase a specific item group.<br>
+	 * This method verifies the player level, birthday, sale dates, and inventory capacity.<br>
+	 * It also checks if the requested count is within the valid range of 1 to 99.
+	 * @param item The {@code PrimeShopGroup} being purchased.
+	 * @param count The quantity of items requested.
+	 * @param player The {@code Player} attempting the purchase.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
 	 */
 	private static boolean validatePlayer(PrimeShopGroup item, int count, Player player)
 	{
@@ -173,22 +181,24 @@ public class RequestBRPresentBuyProduct extends ClientPacket
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER_STATE));
 			return false;
 		}
-		else if ((item.getMinLevel() > 0) && (item.getMinLevel() > player.getLevel()))
+		final int playerLevel = player.getLevel();
+		final int playerBirthdays = player.getBirthdays();
+		if ((item.getMinLevel() > 0) && (item.getMinLevel() > playerLevel))
 		{
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER));
 			return false;
 		}
-		else if ((item.getMaxLevel() > 0) && (item.getMaxLevel() < player.getLevel()))
+		else if ((item.getMaxLevel() > 0) && (item.getMaxLevel() < playerLevel))
 		{
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER));
 			return false;
 		}
-		else if ((item.getMinBirthday() > 0) && (item.getMinBirthday() > player.getBirthdays()))
+		else if ((item.getMinBirthday() > 0) && (item.getMinBirthday() > playerBirthdays))
 		{
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER_STATE));
 			return false;
 		}
-		else if ((item.getMaxBirthday() > 0) && (item.getMaxBirthday() < player.getBirthdays()))
+		else if ((item.getMaxBirthday() > 0) && (item.getMaxBirthday() < playerBirthdays))
 		{
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER_STATE));
 			return false;
@@ -211,9 +221,10 @@ public class RequestBRPresentBuyProduct extends ClientPacket
 		
 		final int weight = item.getWeight() * count;
 		final long slots = item.getCount() * count;
-		if (player.getInventory().validateWeight(weight))
+		final PlayerInventory playerInventory = player.getInventory();
+		if (playerInventory.validateWeight(weight))
 		{
-			if (!player.getInventory().validateCapacity(slots))
+			if (!playerInventory.validateCapacity(slots))
 			{
 				player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVENTORY_OVERFLOW));
 				return false;
@@ -228,6 +239,14 @@ public class RequestBRPresentBuyProduct extends ClientPacket
 		return true;
 	}
 	
+	/**
+	 * Determines the correct payment identifier for a specific item.<br>
+	 * It checks the payment type of the {@code PrimeShopGroup}.<br>
+	 * Returns the ID corresponding to the currency used.
+	 * @param item The group containing the shop item information.
+	 * @param amount The total cost of the purchase.
+	 * @return The integer ID of the currency, or -1 if the type is unknown.
+	 */
 	private static int validatePaymentId(PrimeShopGroup item, long amount)
 	{
 		switch (item.getPaymentType())
@@ -244,8 +263,10 @@ public class RequestBRPresentBuyProduct extends ClientPacket
 			{
 				return HERO_COINS;
 			}
+			default:
+			{
+				return -1;
+			}
 		}
-		
-		return -1;
 	}
 }

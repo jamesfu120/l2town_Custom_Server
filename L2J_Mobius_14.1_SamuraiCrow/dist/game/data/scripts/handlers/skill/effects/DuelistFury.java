@@ -27,20 +27,40 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the effects associated with the {@code DuelistFury} skill.<br>
+ * This class manages how the skill impacts creatures and their statistics.
  * @author kiwimen
  */
 public class DuelistFury extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of {@code DuelistFury}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public DuelistFury(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the value associated with {@code EffectFlag.DUELIST_FURY}.
+	 * @return The long value representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.DUELIST_FURY.getMask();
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * This method verifies if the {@code effected} creature is a player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the target is a player, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{

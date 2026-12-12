@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the AI behavior for the {@code RamdalGroup} boss encounter.<br>
+ * This class manages the group's actions and logic within the Tower of Insolence.
  * @author gugaf
  */
 public class RamdalGroup extends Script
@@ -65,6 +67,12 @@ public class RamdalGroup extends Script
 	private static final String RAMDAL_RESPAWN_PATTERN = "30 16 * * * | 30 21 * * *";
 	private SchedulingPattern _respawnPattern = null;
 	
+	/**
+	 * Initializes the {@code RamdalGroup} script.<br>
+	 * Registers all required NPC IDs for killing.<br>
+	 * Sets up the respawn patterns and timers.<br>
+	 * Determines whether to start a quest timer or spawn an initial NPC.
+	 */
 	public RamdalGroup()
 	{
 		addKillId(RAMDAL, HALLATE, KIEGE, MARDIL, RANKU, KORIM, QUEENDARKNESS, KERNON, RAFAEL, GOLKONDA, MALISHA, SHURIEL, GALAXIA);
@@ -74,7 +82,7 @@ public class RamdalGroup extends Script
 		final long nextRespawnTime = getNextRespawnTime();
 		if (nextRespawnTime > 0)
 		{
-			startQuestTimer("respawn_randal", nextRespawnTime, null, null);
+			startScriptTimer("respawn_randal", nextRespawnTime);
 		}
 		else
 		{
@@ -82,17 +90,31 @@ public class RamdalGroup extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events for the {@code RamdalGroup} script.<br>
+	 * It checks if the {@code event} matches a spawn request.<br>
+	 * If matched, it adds a new NPC to the world.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("respawn_randal"))
 		{
 			addSpawn(RAMDAL, RAMDAL_LOC, false, getDespawnTime());
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the spawning of the next boss in the sequence.<br>
+	 * The logic checks the ID of the dead {@code Npc} to determine what to spawn next.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -100,15 +122,16 @@ public class RamdalGroup extends Script
 		{
 			case RAMDAL:
 			{
-				addSpawn(HALLATE, HALLATE_LOC, false, getDespawnTime());
+				final long despawnTime = getDespawnTime();
+				addSpawn(HALLATE, HALLATE_LOC, false, despawnTime);
 				final long nextRespawnTime = getNextRespawnTime();
 				if (nextRespawnTime > 0)
 				{
-					startQuestTimer("respawn_randal", nextRespawnTime, null, null);
+					startScriptTimer("respawn_randal", nextRespawnTime);
 				}
 				else
 				{
-					addSpawn(RAMDAL, RAMDAL_LOC, false, getDespawnTime());
+					addSpawn(RAMDAL, RAMDAL_LOC, false, despawnTime);
 				}
 				break;
 			}
@@ -175,18 +198,33 @@ public class RamdalGroup extends Script
 		}
 	}
 	
+	/**
+	 * Calculates the time remaining until the group despawns.<br>
+	 * This value is based on the next respawn time minus one minute.
+	 * @return The number of milliseconds until the despawn occurs.
+	 */
 	private long getDespawnTime()
 	{
 		final long currentTime = System.currentTimeMillis();
 		return _respawnPattern.next(currentTime) - currentTime - 60000 /* 1 minute less */;
 	}
 	
+	/**
+	 * Calculates the time remaining until the next respawn event.<br>
+	 * It uses the {@code _respawnPattern} to determine the delay.
+	 * @return The number of milliseconds until the next respawn.
+	 */
 	private long getNextRespawnTime()
 	{
 		final long currentTime = System.currentTimeMillis();
 		return _respawnPattern.next(currentTime) - currentTime;
 	}
 	
+	/**
+	 * This is the entry point for the {@code RamdalGroup} class.<br>
+	 * It initializes a new instance of {@code RamdalGroup}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new RamdalGroup();

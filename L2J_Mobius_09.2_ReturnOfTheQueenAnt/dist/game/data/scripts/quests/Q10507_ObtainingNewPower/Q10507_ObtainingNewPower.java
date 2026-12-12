@@ -286,6 +286,11 @@ public class Q10507_ObtainingNewPower extends Quest
 		{
 			case "33907-02.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				
@@ -320,7 +325,6 @@ public class Q10507_ObtainingNewPower extends Quest
 			}
 			case State.STARTED:
 			{
-				
 				if (qs.isCond(2) && (player.getLevel() >= MIN_COMPLETE_LEVEL))
 				{
 					htmltext = "33907-03.htm";

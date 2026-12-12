@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeDefenderList;
 
 /**
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request a list of defenders for a specific siege.<br>
+ * It allows the client to retrieve information about which players are currently defending a {@code Castle}.
  */
 public class RequestSiegeDefenderList extends ClientPacket
 {

@@ -22,12 +22,19 @@ import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
 import org.l2jmobius.loginserver.controller.LoginController;
 
 /**
+ * Handles the reception of a tracert request from a client.<br>
+ * This packet allows the server to diagnose network latency and routing issues for a specific player.
  * @author mrTJO
  */
 public class PlayerTracert extends SimpleReadablePacket
 {
 	protected static final Logger LOGGER = Logger.getLogger(PlayerTracert.class.getName());
 	
+	/**
+	 * Creates a new {@code PlayerTracert} packet from decrypted data.<br>
+	 * This method extracts network trace information and updates the {@code LoginController}.
+	 * @param decrypt The raw byte array containing the decrypted packet data.
+	 */
 	public PlayerTracert(byte[] decrypt)
 	{
 		super(decrypt);

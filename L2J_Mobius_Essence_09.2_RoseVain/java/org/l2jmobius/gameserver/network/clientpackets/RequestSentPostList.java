@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowSentPostList;
 
 /**
+ * This packet is sent by the client to request a list of posts that have been sent.<br>
+ * It allows the server to identify which data needs to be returned to the player.
  * @author Migi, DS
  */
 public class RequestSentPostList extends ClientPacket

@@ -59,7 +59,7 @@ public class Q00153_DeliverGoods extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && (npc.getId() == ARNOLD_ID) && event.equalsIgnoreCase("30041-02.html"))
+		if ((qs != null) && (npc.getId() == ARNOLD_ID) && event.equalsIgnoreCase("30041-02.html") && qs.isCreated() && (player.getLevel() >= 2))
 		{
 			qs.startQuest();
 			giveItems(player, DELIVERY_LIST_ID, 1);

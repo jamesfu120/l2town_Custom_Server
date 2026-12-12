@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide a list of favorite items in an {@code ExCollection}.<br>
+ * It allows the game client to display the user's saved favorites for specific collection types.
  * @author Berezkin Nikolay
  */
 public class ExCollectionFavoriteList extends ServerPacket

@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.DuelManager;
 
 /**
- * Format:(ch) just a trigger
+ * This packet is sent by the client to request a surrender in an ongoing duel.<br>
+ * It acts as a trigger for the {@code DuelManager} to handle the surrender logic.
  * @author -Wooden-
  */
 public class RequestDuelSurrender extends ClientPacket

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneDisconn
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneServerInfo;
 
 /**
+ * Handles a request from the client to disconnect from a castle during an ex-dethrone event.<br>
+ * This packet informs the server that the player wishes to leave the current instance.
  * @author CostyKiller
  */
 public class RequestExDethroneDisconnectCastle extends ClientPacket

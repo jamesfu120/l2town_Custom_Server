@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Gatekeeper's Offering (277)
+ */
 public class Q00277_GatekeepersOffering extends Quest
 {
 	// Item
@@ -53,7 +56,7 @@ public class Q00277_GatekeepersOffering extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30576-03.htm"))
+		if (event.equals("30576-03.htm") && st.isCreated() && (player.getLevel() >= 15))
 		{
 			st.startQuest();
 		}

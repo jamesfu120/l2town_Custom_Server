@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * This packet is sent by the client to initiate an attack action.<br>
+ * It contains all necessary data for the server to process a combat move from a {@code Player}.
+ */
 public class AttackRequest extends ClientPacket
 {
 	// cddddc
@@ -74,7 +78,7 @@ public class AttackRequest extends ClientPacket
 			return;
 		}
 		
-		final BuffInfo info = player.getEffectList().getBuffInfoByAbnormalType(AbnormalType.BOT_PENALTY);
+		final BuffInfo info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.BOT_PENALTY);
 		if (info != null)
 		{
 			for (AbstractEffect effect : info.getEffects())

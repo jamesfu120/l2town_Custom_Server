@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom find PVP related configurations.
+ * This class loads all the custom find PVP related configurations.<br>
+ * It provides access to settings used for managing player-versus-player search functionality.
  * @author Mobius
  */
 public class FindPvpConfig
@@ -34,6 +35,11 @@ public class FindPvpConfig
 	// Constants
 	public static boolean ENABLE_FIND_PVP;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * It updates the {@code ENABLE_FIND_PVP} variable.<br>
+	 * The default value is set to {@code false}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FIND_PVP_CONFIG_FILE);

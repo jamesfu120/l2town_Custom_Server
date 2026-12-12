@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Manages the loot distribution logic for boss entities.<br>
+ * This class handles how items are selected and awarded to players after a boss is defeated.
  * @author Tanatos
  */
 public class DropSystem extends Script
@@ -49,8 +51,7 @@ public class DropSystem extends Script
 	private static final int GOLEM_17 = 29431;
 	private static final int GOLEM_18 = 29432;
 	
-	// Items
-	// Contributor rewards
+	// Items contributor rewards.
 	private static final ItemHolder STAKATO_CROG_CONTRIBUTOR = new ItemHolder(83175, 1);
 	private static final ItemHolder DEMONIC_VENOM_CONTRIBUTOR = new ItemHolder(83195, 1);
 	private static final ItemHolder AVENGER_GRAFF_CONTRIBUTOR = new ItemHolder(83201, 1);
@@ -137,6 +138,10 @@ public class DropSystem extends Script
 	private static final Set<Integer> GOLEM_RAID = Set.of(GOLEM_17, GOLEM_18);
 	private final Map<Integer, DamageInfo> raidBossDamageMap = new HashMap<>();
 	
+	/**
+	 * Initializes the {@code DropSystem} script.<br>
+	 * Registers specific attack and kill IDs for raid mechanics.
+	 */
 	public DropSystem()
 	{
 		addAttackId(NON_GOLEM_RAID);
@@ -145,6 +150,15 @@ public class DropSystem extends Script
 		addKillId(GOLEM_RAID);
 	}
 	
+	/**
+	 * Updates the damage statistics for a specific {@code Npc}.<br>
+	 * This method tracks total damage dealt by each {@code Player}.<br>
+	 * It maintains a leaderboard of top contributors based on their damage.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who dealt the damage.
+	 * @param damage The amount of damage dealt in this attack.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -160,9 +174,10 @@ public class DropSystem extends Script
 		
 		if (NON_GOLEM_RAID.contains(npcId))
 		{
-			if (damageInfo.totalDamage.get(attacker) > 100000)
+			final long totalAttackerDamage = damageInfo.totalDamage.get(attacker);
+			if (totalAttackerDamage > 100000)
 			{
-				damageInfo.top200.put(attacker, damageInfo.totalDamage.get(attacker));
+				damageInfo.top200.put(attacker, totalAttackerDamage);
 				if (damageInfo.top200.size() > 200)
 				{
 					final Player minPlayer = Collections.min(damageInfo.top200.entrySet(), Comparator.comparingLong(Map.Entry::getValue)).getKey();
@@ -183,6 +198,14 @@ public class DropSystem extends Script
 		damageInfo.updateTop3(attacker, damageInfo.totalDamage.get(attacker));
 	}
 	
+	/**
+	 * Handles the reward distribution when an {@code Npc} is killed.<br>
+	 * This method identifies winners based on damage contribution and last hit.<br>
+	 * It removes the NPC from the active raid boss tracking map.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the final blow.
+	 * @param isPet Whether the killing blow was dealt by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -277,6 +300,11 @@ public class DropSystem extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code DropSystem} class.<br>
+	 * It initializes a new instance of the {@code DropSystem}.
+	 * @param args A list of command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new DropSystem();

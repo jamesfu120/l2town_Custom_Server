@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the visual effect for a normal skill when applied to a dyed item.<br>
+ * It informs the client to play the specific enchantment animation associated with the dye.
  * @author CostyKiller, Mobius
  */
 public class DyeEffectEnchantNormalSkill extends ServerPacket
@@ -38,6 +40,17 @@ public class DyeEffectEnchantNormalSkill extends ServerPacket
 	private final int _skillLevel;
 	private final int _challengeCount;
 	
+	/**
+	 * Creates a new {@code DyeEffectEnchantNormalSkill} packet.<br>
+	 * This packet handles the results of a normal skill enchantment.
+	 * @param category The category of the item or effect.
+	 * @param slotId The unique identifier for the item slot.
+	 * @param success Whether the enchantment process was successful.
+	 * @param slotLevel The level of the item slot.
+	 * @param skillId The unique identifier for the skill used.
+	 * @param skillLevel The level of the skill used.
+	 * @param challengeCount The number of challenges completed.
+	 */
 	public DyeEffectEnchantNormalSkill(int category, int slotId, boolean success, int slotLevel, int skillId, int skillLevel, int challengeCount)
 	{
 		_category = category;

@@ -20,11 +20,9 @@
  */
 package ai.areas.Gracia.vehicles;
 
-import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -32,6 +30,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.creature.VehiclePathPoint;
 import org.l2jmobius.gameserver.entity.actor.instance.AirShip;
 import org.l2jmobius.gameserver.entity.actor.instance.ControllableAirShip;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
@@ -45,39 +44,12 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Manages the behavior and logic for airship entities within the game world.<br>
+ * This class provides a base implementation for controlling movement, interactions, and scripts for {@code AirShip} instances.
+ */
 public abstract class AirShipController extends Script
 {
-	protected class DecayTask implements Runnable
-	{
-		@Override
-		public void run()
-		{
-			if (_dockedShip != null)
-			{
-				_dockedShip.deleteMe();
-			}
-		}
-	}
-	
-	protected class DepartTask implements Runnable
-	{
-		@Override
-		public void run()
-		{
-			if ((_dockedShip != null) && _dockedShip.isInDock() && !_dockedShip.isMoving())
-			{
-				if (_departPath != null)
-				{
-					_dockedShip.executePath(_departPath);
-				}
-				else
-				{
-					_dockedShip.deleteMe();
-				}
-			}
-		}
-	}
-	
 	public static final Logger LOGGER = Logger.getLogger(AirShipController.class.getName());
 	protected int _dockZone = 0;
 	protected int _shipSpawnX = 0;
@@ -100,12 +72,6 @@ public abstract class AirShipController extends Script
 	
 	protected boolean _isBusy = false;
 	protected ControllableAirShip _dockedShip = null;
-	private final Runnable _decayTask = new DecayTask();
-	
-	private final Runnable _departTask = new DepartTask();
-	
-	private Future<?> _departSchedule = null;
-	
 	private NpcSay _arrivalMessage = null;
 	private static final int DEPART_INTERVAL = 300000; // 5 min
 	private static final int LICENSE = 13559;
@@ -115,10 +81,22 @@ public abstract class AirShipController extends Script
 	
 	private static final SystemMessage SM_NEED_MORE = new SystemMessage(SystemMessageId.THE_AIRSHIP_CANNOT_BE_SUMMONED_BECAUSE_YOU_DON_T_HAVE_ENOUGH_S1).addItemName(STARSTONE);
 	
+	/**
+	 * Initializes a new instance of the {@code AirShipController}.<br>
+	 * This constructor sets up the basic state for airship logic.
+	 */
 	public AirShipController()
 	{
 	}
 	
+	/**
+	 * Handles specific events for airship interactions.<br>
+	 * Processes logic for summoning, boarding, and registering licenses.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} interacting with the airship system.
+	 * @return The original event string if no specific logic is applied, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -260,7 +238,8 @@ public abstract class AirShipController extends Script
 		}
 		else if ("register".equalsIgnoreCase(event))
 		{
-			if ((player.getClan() == null) || (player.getClan().getLevel() < 5))
+			final Clan clan = player.getClan();
+			if ((clan == null) || (clan.getLevel() < 5))
 			{
 				player.sendPacket(SystemMessageId.IN_ORDER_TO_ACQUIRE_AN_AIRSHIP_THE_CLAN_S_LEVEL_MUST_BE_LEVEL_5_OR_HIGHER);
 				return null;
@@ -296,6 +275,45 @@ public abstract class AirShipController extends Script
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DECAY":
+			{
+				if (_dockedShip != null)
+				{
+					_dockedShip.deleteMe();
+				}
+				break;
+			}
+			case "DEPART":
+			{
+				if ((_dockedShip != null) && _dockedShip.isInDock() && !_dockedShip.isMoving())
+				{
+					if (_departPath != null)
+					{
+						_dockedShip.executePath(_departPath);
+					}
+					else
+					{
+						_dockedShip.deleteMe();
+					}
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It handles the docking logic for controllable airships.<br>
+	 * If the ship is not empty, it plays a movie and schedules a decay task.<br>
+	 * If the ship is empty, it schedules a departure task.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
+	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if ((creature instanceof ControllableAirShip) && (_dockedShip == null))
@@ -312,38 +330,52 @@ public abstract class AirShipController extends Script
 					playMovie(_dockedShip.getPassengers(), _movie);
 				}
 				
-				ThreadPool.schedule(_decayTask, 1000);
+				startScriptTimer("DECAY", 1000);
 			}
 			else
 			{
-				_departSchedule = ThreadPool.schedule(_departTask, DEPART_INTERVAL);
+				startScriptTimer("DEPART", DEPART_INTERVAL);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * It handles logic for clearing the docked ship state and canceling schedules.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 * @param zone The {@code ZoneType} that the creature is leaving.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
 		if ((creature instanceof ControllableAirShip) && creature.equals(_dockedShip))
 		{
-			if (_departSchedule != null)
-			{
-				_departSchedule.cancel(false);
-				_departSchedule = null;
-			}
-			
+			cancelScriptTimer("DEPART");
 			_dockedShip.setInDock(0);
 			_dockedShip = null;
 			_isBusy = false;
 		}
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML file to display for the conversation.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Validates the configuration of the airship controller.<br>
+	 * Checks if the dock zone and paths are correctly defined.<br>
+	 * Disables the controller if critical data is missing or invalid.<br>
+	 * Registers teleport lists if they are properly configured.
+	 */
 	protected void validityCheck()
 	{
 		final ScriptZone zone = ZoneManager.getInstance().getZoneById(_dockZone, ScriptZone.class);
@@ -357,14 +389,15 @@ public abstract class AirShipController extends Script
 		VehiclePathPoint p;
 		if (_arrivalPath != null)
 		{
-			if (_arrivalPath.length == 0)
+			final int arrivalLength = _arrivalPath.length;
+			if (arrivalLength == 0)
 			{
 				LOGGER.log(Level.WARNING, getName() + ": Zero arrival path length.");
 				_arrivalPath = null;
 			}
 			else
 			{
-				p = _arrivalPath[_arrivalPath.length - 1];
+				p = _arrivalPath[arrivalLength - 1];
 				if (!zone.isInsideZone(p.getLocation()))
 				{
 					LOGGER.log(Level.WARNING, getName() + ": Arrival path finish point (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") not in zone " + _dockZone);
@@ -373,7 +406,7 @@ public abstract class AirShipController extends Script
 			}
 		}
 		
-		if ((_arrivalPath == null) && !ZoneManager.getInstance().getZoneById(_dockZone, ScriptZone.class).isInsideZone(_shipSpawnX, _shipSpawnY, _shipSpawnZ))
+		if ((_arrivalPath == null) && !zone.isInsideZone(_shipSpawnX, _shipSpawnY, _shipSpawnZ))
 		{
 			LOGGER.log(Level.WARNING, getName() + ": Arrival path is null and spawn point not in zone " + _dockZone + ", controller disabled");
 			_isBusy = true;
@@ -382,14 +415,15 @@ public abstract class AirShipController extends Script
 		
 		if (_departPath != null)
 		{
-			if (_departPath.length == 0)
+			final int departLength = _departPath.length;
+			if (departLength == 0)
 			{
 				LOGGER.log(Level.WARNING, getName() + ": Zero depart path length.");
 				_departPath = null;
 			}
 			else
 			{
-				p = _departPath[_departPath.length - 1];
+				p = _departPath[departLength - 1];
 				if (zone.isInsideZone(p.getLocation()))
 				{
 					LOGGER.log(Level.WARNING, getName() + ": Departure path finish point (" + p.getX() + "," + p.getY() + "," + p.getZ() + ") in zone " + _dockZone);

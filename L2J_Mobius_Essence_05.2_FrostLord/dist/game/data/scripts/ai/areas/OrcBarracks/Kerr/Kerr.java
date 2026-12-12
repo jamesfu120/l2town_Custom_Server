@@ -23,13 +23,15 @@ package ai.areas.OrcBarracks.Kerr;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Defines the AI behavior and logic for the {@code Kerr} NPC.<br>
+ * This script handles specific actions within the Orc Barracks area.
  * @author Mobius
  */
 public class Kerr extends Script
@@ -61,6 +63,11 @@ public class Kerr extends Script
 	private static final int RESPAWN_DELAY = 60000; // 1 minute.
 	private static final Map<Npc, Location> KERR_SPAWN_LOCATIONS = new ConcurrentHashMap<>(SPAWN_COUNT);
 	
+	/**
+	 * Private constructor for the {@code Kerr} class.<br>
+	 * This constructor initializes the NPC script by registering the kill ID.<br>
+	 * It also triggers the initial spawning of the NPCs.
+	 */
 	private Kerr()
 	{
 		addKillId(KERR);
@@ -71,15 +78,36 @@ public class Kerr extends Script
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
-		ThreadPool.schedule(() ->
+		if (event.startsWith("KERR_RESPAWN_"))
 		{
-			KERR_SPAWN_LOCATIONS.remove(npc);
+			KERR_SPAWN_LOCATIONS.remove(params.getObject("npc", Npc.class));
 			spawnKerr();
-		}, RESPAWN_DELAY);
+		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It schedules a new spawn after a delay.<br>
+	 * The removed {@code Npc} is taken from the spawn locations map.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon A boolean indicating if the kill was a summon.
+	 */
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final StatSet params = new StatSet();
+		params.set("npc", npc);
+		startScriptTimer("KERR_RESPAWN_" + npc.getObjectId(), params, RESPAWN_DELAY);
+	}
+	
+	/**
+	 * Handles the logic for spawning a new {@code Kerr} entity.<br>
+	 * It selects a random location from the predefined list.<br>
+	 * The method ensures that no two entities spawn at the same location.
+	 */
 	private void spawnKerr()
 	{
 		while (true)
@@ -95,6 +123,11 @@ public class Kerr extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Kerr} script.<br>
+	 * It initializes a new instance of the {@code Kerr} class.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Kerr();

@@ -19,8 +19,8 @@ package quests.Q00474_WaitingForTheSummer;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -80,6 +80,11 @@ public class Q00474_WaitingForTheSummer extends Quest
 			}
 			case "32327-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -131,7 +136,7 @@ public class Q00474_WaitingForTheSummer extends Quest
 				addExpAndSp(player, 1879400, 451);
 			}
 			
-			qs.exitQuest(QuestType.DAILY, true);
+			qs.exitQuest(QuestFinishType.DAILY, true);
 			htmltext = "31981-01.html";
 		}
 		else if (qs.isCompleted() && !qs.isNowAvailable())

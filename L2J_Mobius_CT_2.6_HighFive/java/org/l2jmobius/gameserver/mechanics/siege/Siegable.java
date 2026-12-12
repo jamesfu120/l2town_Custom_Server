@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 
 /**
+ * Defines the capabilities for entities that can be captured or besieged during siege warfare.<br>
+ * This interface is used by {@code Npc}, {@code Player}, and {@code Clan} objects to identify them as valid targets for siege mechanics.
  * @author JIV
  */
 public interface Siegable

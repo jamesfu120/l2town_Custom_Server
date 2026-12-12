@@ -25,12 +25,15 @@ import java.util.List;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AutoPlaySettingsHolder;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.autoplay.ExAutoPlaySettingSend;
 import org.l2jmobius.gameserver.taskmanagers.AutoPlayTaskManager;
 
 /**
+ * This class handles the client packet for updating {@code ExAutoPlaySetting} configurations.<br>
+ * It allows the client to synchronize specific autoplay settings with the server.
  * @author Mobius
  */
 public class ExAutoPlaySetting extends ClientPacket
@@ -78,7 +81,9 @@ public class ExAutoPlaySetting extends ClientPacket
 		
 		// Echo active only when auto play can run, else the client shows it on while nothing plays.
 		player.sendPacket(new ExAutoPlaySettingSend(_options, _active && GeneralConfig.ENABLE_AUTO_PLAY, _pickUp, _nextTargetMode, _shortRange, _potionPercent, _respectfulHunting, _macroIndex));
-		player.getAutoPlaySettings().setAutoPotionPercent(_potionPercent);
+		
+		final AutoPlaySettingsHolder autoPlaySettings = player.getAutoPlaySettings();
+		autoPlaySettings.setAutoPotionPercent(_potionPercent);
 		
 		if (!GeneralConfig.ENABLE_AUTO_PLAY)
 		{
@@ -97,12 +102,12 @@ public class ExAutoPlaySetting extends ClientPacket
 		settings.add(8, _macroIndex);
 		player.getVariables().setIntegerList(PlayerVariables.AUTO_USE_SETTINGS, settings);
 		
-		player.getAutoPlaySettings().setOptions(_options);
-		player.getAutoPlaySettings().setPickup(_pickUp);
-		player.getAutoPlaySettings().setNextTargetMode(_nextTargetMode);
-		player.getAutoPlaySettings().setShortRange(_shortRange);
-		player.getAutoPlaySettings().setRespectfulHunting(_respectfulHunting);
-		player.getAutoPlaySettings().setMacroIndex(_macroIndex);
+		autoPlaySettings.setOptions(_options);
+		autoPlaySettings.setPickup(_pickUp);
+		autoPlaySettings.setNextTargetMode(_nextTargetMode);
+		autoPlaySettings.setShortRange(_shortRange);
+		autoPlaySettings.setRespectfulHunting(_respectfulHunting);
+		autoPlaySettings.setMacroIndex(_macroIndex);
 		
 		if (_active)
 		{

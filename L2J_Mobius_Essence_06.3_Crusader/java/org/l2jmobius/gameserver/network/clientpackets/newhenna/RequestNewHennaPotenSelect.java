@@ -22,12 +22,15 @@ package org.l2jmobius.gameserver.network.clientpackets.newhenna;
 
 import org.l2jmobius.gameserver.data.xml.HennaPatternPotentialData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.henna.DyePotential;
 import org.l2jmobius.gameserver.entity.item.henna.HennaPoten;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaPotenSelect;
 
 /**
+ * This packet is sent by the client to request a selection of new henna potentials.<br>
+ * It allows the player to choose from available {@code HennaPoten} options.
  * @author Index, Serenitty
  */
 public class RequestNewHennaPotenSelect extends ClientPacket
@@ -51,13 +54,14 @@ public class RequestNewHennaPotenSelect extends ClientPacket
 			return;
 		}
 		
-		if ((_slotId < 1) || (_slotId > player.getHennaPotenList().length))
+		final HennaList hennas = player.getHennaList();
+		if ((_slotId < 1) || (_slotId > hennas.getPotenList().length))
 		{
 			return;
 		}
 		
 		final DyePotential potential = HennaPatternPotentialData.getInstance().getPotential(_potenId);
-		final HennaPoten hennaPoten = player.getHennaPoten(_slotId);
+		final HennaPoten hennaPoten = hennas.getPoten(_slotId);
 		if ((potential == null) || (potential.getSlotId() != _slotId))
 		{
 			player.sendPacket(new NewHennaPotenSelect(_slotId, _potenId, hennaPoten.getActiveStep(), false));
@@ -66,6 +70,6 @@ public class RequestNewHennaPotenSelect extends ClientPacket
 		
 		hennaPoten.setPotenId(_potenId);
 		player.sendPacket(new NewHennaPotenSelect(_slotId, _potenId, hennaPoten.getActiveStep(), true));
-		player.applyDyePotenSkills();
+		hennas.applyDyePotenSkills();
 	}
 }

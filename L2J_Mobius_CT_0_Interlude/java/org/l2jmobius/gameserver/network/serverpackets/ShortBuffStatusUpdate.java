@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet updates the client on the current status of a {@code ShortBuff}.<br>
+ * It is used to synchronize buff information between the server and the player.
+ */
 public class ShortBuffStatusUpdate extends ServerPacket
 {
 	public static final ShortBuffStatusUpdate RESET_SHORT_BUFF = new ShortBuffStatusUpdate(0, 0, 0);
@@ -32,6 +36,13 @@ public class ShortBuffStatusUpdate extends ServerPacket
 	private final int _skillLevel;
 	private final int _duration;
 	
+	/**
+	 * Updates the status of a short buff for the client.<br>
+	 * This constructor initializes the buff data.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @param duration The remaining time for the buff effect.
+	 */
 	public ShortBuffStatusUpdate(int skillId, int skillLevel, int duration)
 	{
 		_skillId = skillId;

@@ -21,6 +21,9 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information regarding the player's points in the PC Cafe.<br>
+ * It is sent from the server to the client to update the UI or status.<br>
+ * {@code ExPCCafePointInfo} handles the data structure for these specific cafe points.
  * @author KenM
  */
 public class ExPCCafePointInfo extends ServerPacket
@@ -32,6 +35,10 @@ public class ExPCCafePointInfo extends ServerPacket
 	private final int _pointType;
 	private final int _time;
 	
+	/**
+	 * Creates a new instance of {@code ExPCCafePointInfo}.<br>
+	 * All fields are initialized to default values.
+	 */
 	public ExPCCafePointInfo()
 	{
 		_points = 0;
@@ -42,6 +49,14 @@ public class ExPCCafePointInfo extends ServerPacket
 		_time = 0;
 	}
 	
+	/**
+	 * Creates a new {@code ExPCCafePointInfo} object.<br>
+	 * This constructor initializes the point values and time data.<br>
+	 * It automatically sets internal types based on the provided points.
+	 * @param points The current amount of points.
+	 * @param pointsToAdd The number of points to be added or removed.
+	 * @param time The associated time value for this update.
+	 */
 	public ExPCCafePointInfo(int points, int pointsToAdd, int time)
 	{
 		_points = points;

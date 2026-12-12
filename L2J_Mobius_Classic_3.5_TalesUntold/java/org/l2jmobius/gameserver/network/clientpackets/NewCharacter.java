@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.network.serverpackets.NewCharacterSuccess;
 
 /**
+ * This packet is sent by the client to request the creation of a new character.<br>
+ * It contains the necessary data to initialize a {@code PlayerClass} and other character attributes.
  * @author Mobius
  */
 public class NewCharacter extends ClientPacket

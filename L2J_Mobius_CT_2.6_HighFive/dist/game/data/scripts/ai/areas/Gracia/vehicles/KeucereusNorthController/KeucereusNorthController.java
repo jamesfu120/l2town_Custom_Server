@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 
 import ai.areas.Gracia.vehicles.AirShipController;
 
+/**
+ * Manages the behavior and movement of the Keucereus North vehicle.<br>
+ * This class extends {@code AirShipController} to handle specific logic for this entity.
+ */
 public class KeucereusNorthController extends AirShipController
 {
 	private static final int DOCK_ZONE = 50602;
@@ -70,6 +74,11 @@ public class KeucereusNorthController extends AirShipController
 		100
 	};
 	
+	/**
+	 * Initializes the {@code KeucereusNorthController} with default settings.<br>
+	 * This constructor sets up the NPC IDs, zone boundaries, and path points.<br>
+	 * It also configures the spawn location and teleport tables for the vehicle.
+	 */
 	public KeucereusNorthController()
 	{
 		addStartNpc(CONTROLLER_ID);

@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
+/**
+ * Handles the client request to acknowledge a {@code MableGame} popup.<br>
+ * This packet confirms that the user has interacted with the game's popup interface.
+ */
 public class ExRequestMableGamePopupOk extends ClientPacket
 {
 	@Override

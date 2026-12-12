@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill;
 
 /**
- * Abnormal Visual Effect enumerated.
+ * This enum defines the various types of abnormal visual effects.<br>
+ * It is used to identify specific visual states for skills and mechanics.
  * @author DrHouse, Zoey76
  */
 public enum AbnormalVisualEffect
@@ -41,7 +42,7 @@ public enum AbnormalVisualEffect
 	CHANGE_TEXTURE(0x00008000, 0),
 	BIG_BODY(0x00010000, 0),
 	FLOATING_ROOT(0x00020000, 0),
-	DANCE_ROOT(0x00040000, 0),
+	DANCE_STUN(0x00040000, 0),
 	GHOST_STUN(0x00080000, 0),
 	STEALTH(0x00100000, 0),
 	SEIZURE1(0x00200000, 0),
@@ -74,8 +75,7 @@ public enum AbnormalVisualEffect
 	MP_SHIELD(0x008000, 1), // High Five
 	NAVIT_ADVENT(0x080000, 1), // High Five
 	
-	// Event
-	// TODO: Fix, currently not working.
+	// TODO: Fix the event as it is currently not working.
 	BR_NONE(0x000000, 2),
 	BR_AFRO_NORMAL(0x000001, 2),
 	BR_AFRO_PINK(0x000002, 2),
@@ -92,6 +92,12 @@ public enum AbnormalVisualEffect
 	/** Type: 0 Normal, 1 Special, 2 Event. */
 	private final int _type;
 	
+	/**
+	 * Constructs a new {@code AbnormalVisualEffect} instance.<br>
+	 * This constructor initializes the internal mask and type values.
+	 * @param mask The bitmask value associated with the effect.
+	 * @param type The category or type identifier for the effect.
+	 */
 	private AbnormalVisualEffect(int mask, int type)
 	{
 		_mask = mask;
@@ -99,8 +105,9 @@ public enum AbnormalVisualEffect
 	}
 	
 	/**
-	 * Gets the int bitmask for the abnormal visual effect.
-	 * @return the int bitmask
+	 * Retrieves the bitmask associated with this effect.<br>
+	 * This value is used to identify specific visual states.
+	 * @return the integer mask of the effect.
 	 */
 	public int getMask()
 	{
@@ -108,8 +115,9 @@ public enum AbnormalVisualEffect
 	}
 	
 	/**
-	 * Verify if it's a special abnormal visual effect.
-	 * @return {@code true} it's a special abnormal visual effect, {@code false} otherwise
+	 * Checks if the effect belongs to the special category.<br>
+	 * This returns {@code true} if the internal type is equal to {@code 1}.
+	 * @return {@code true} if it is a special effect, otherwise {@code false}.
 	 */
 	public boolean isSpecial()
 	{
@@ -117,8 +125,9 @@ public enum AbnormalVisualEffect
 	}
 	
 	/**
-	 * Verify if it's an event abnormal visual effect.
-	 * @return {@code true} it's an event abnormal visual effect, {@code false} otherwise
+	 * Checks if the effect belongs to an event.<br>
+	 * This returns {@code true} if the internal type is equal to {@code 2}.
+	 * @return {@code true} if it is an event, {@code false} otherwise.
 	 */
 	public boolean isEvent()
 	{

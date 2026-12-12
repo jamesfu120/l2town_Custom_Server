@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00510_AClansPrestige;
 
@@ -23,14 +27,13 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
  * A Clan's Prestige (510)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00510_AClansPrestige extends Quest
 {
@@ -40,19 +43,15 @@ public class Q00510_AClansPrestige extends Quest
 	// Quest Item
 	private static final int TYRANNOSAURUS_CLAW = 8767;
 	
-	private static final int[] MOBS =
-	{
-		22215,
-		22216,
-		22217
-	};
+	// Misc
+	private static final int CLAN_MIN_LEVEL = 5;
 	
 	public Q00510_AClansPrestige()
 	{
 		super(510, "A Clan's Reputation");
 		addStartNpc(VALDIS);
 		addTalkId(VALDIS);
-		addKillId(MOBS);
+		addKillId(22215, 22216, 22217); // Tyrannosaurus
 	}
 	
 	@Override
@@ -64,97 +63,93 @@ public class Q00510_AClansPrestige extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		switch (event)
+		if (event.equals("31331-3.html"))
 		{
-			case "31331-3.html":
+			if (!qs.isCreated() || !player.isClanLeader() || (player.getClan().getLevel() < CLAN_MIN_LEVEL))
 			{
-				qs.startQuest();
-				break;
+				return null;
 			}
-			case "31331-6.html":
-			{
-				qs.exitQuest(true, true);
-				break;
-			}
+			
+			qs.startQuest();
+		}
+		else if (event.equals("31331-6.html"))
+		{
+			takeItems(player, TYRANNOSAURUS_CLAW, -1);
+			qs.exitQuest(true, true);
+		}
+		else
+		{
+			return null;
 		}
 		
 		return event;
 	}
 	
 	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			if (!player.isClanLeader())
+			{
+				return "31331-0.htm";
+			}
+			
+			return (player.getClan().getLevel() < CLAN_MIN_LEVEL) ? "31331-0a.htm" : "31331-1.htm";
+		}
+		
+		if (qs.isStarted())
+		{
+			if (!player.isClanLeader())
+			{
+				qs.exitQuest(true);
+				return "31331-8.html";
+			}
+			
+			if (!hasQuestItems(player, TYRANNOSAURUS_CLAW))
+			{
+				return "31331-4.html";
+			}
+			
+			final int count = (int) getQuestItemsCount(player, TYRANNOSAURUS_CLAW);
+			final int reward = (count < 10) ? (15 * count) : (59 + (15 * count));
+			playSound(player, QuestSound.ITEMSOUND_QUEST_FANFARE_1);
+			takeItems(player, TYRANNOSAURUS_CLAW, -1);
+			
+			final Clan clan = player.getClan();
+			clan.addReputationScore(reward);
+			player.sendPacket(new SystemMessage(SystemMessageId.YOU_HAVE_SUCCESSFULLY_COMPLETED_A_CLAN_QUEST_S1_POINTS_HAVE_BEEN_ADDED_TO_YOUR_CLAN_S_REPUTATION_SCORE).addInt(reward));
+			clan.broadcastToOnlineMembers(new PledgeShowInfoUpdate(clan));
+			htmltext = "31331-7.html";
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final Clan clan = player.getClan();
-		if (clan == null)
+		if ((clan == null) || (clan.getLevel() < CLAN_MIN_LEVEL))
 		{
 			return;
 		}
 		
-		QuestState qs = null;
-		if (player.isClanLeader())
+		final Player leader = clan.getLeader().getPlayer();
+		if ((leader == null) || !leader.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
 		{
-			qs = getQuestState(player, false);
-		}
-		else
-		{
-			final Player pleader = clan.getLeader().getPlayer();
-			if ((pleader != null) && player.isInsideRadius3D(pleader, PlayerConfig.ALT_PARTY_RANGE))
-			{
-				qs = getQuestState(pleader, false);
-			}
+			return;
 		}
 		
-		if ((qs != null) && qs.isStarted())
+		final QuestState qs = getQuestState(leader, false);
+		if ((qs == null) || !qs.isStarted())
 		{
-			rewardItems(player, TYRANNOSAURUS_CLAW, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		final Clan clan = player.getClan();
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = ((clan == null) || !player.isClanLeader() || (clan.getLevel() < 5)) ? "31331-0.htm" : "31331-1.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if ((clan == null) || !player.isClanLeader())
-				{
-					qs.exitQuest(true);
-					return "31331-8.html";
-				}
-				
-				if (!hasQuestItems(player, TYRANNOSAURUS_CLAW))
-				{
-					htmltext = "31331-4.html";
-				}
-				else
-				{
-					final int count = (int) getQuestItemsCount(player, TYRANNOSAURUS_CLAW);
-					final int reward = (count < 10) ? (30 * count) : (59 + (30 * count));
-					playSound(player, QuestSound.ITEMSOUND_QUEST_FANFARE_1);
-					takeItems(player, TYRANNOSAURUS_CLAW, -1);
-					clan.addReputationScore(reward);
-					player.sendPacket(new SystemMessage(SystemMessageId.YOU_HAVE_SUCCESSFULLY_COMPLETED_A_CLAN_QUEST_S1_POINTS_HAVE_BEEN_ADDED_TO_YOUR_CLAN_S_REPUTATION_SCORE).addInt(reward));
-					clan.broadcastToOnlineMembers(new PledgeShowInfoUpdate(clan));
-					htmltext = "31331-7.html";
-				}
-				break;
-			}
-			default:
-			{
-				break;
-			}
+			return;
 		}
 		
-		return htmltext;
+		rewardItems(leader, TYRANNOSAURUS_CLAW, 1);
+		playSound(leader, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

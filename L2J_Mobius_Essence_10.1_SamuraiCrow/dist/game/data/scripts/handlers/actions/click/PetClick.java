@@ -30,8 +30,20 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerSu
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.pet.PetStatusShow;
 
+/**
+ * Handles the interaction when a player clicks on a pet.<br>
+ * This class manages the logic for displaying pet status and other related actions.
+ */
 public class PetClick implements IActionClickHandler
 {
+	/**
+	 * Handles the logic when a {@code Player} interacts with a pet object.<br>
+	 * This method manages targeting, ownership updates, and interaction states.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the player is interacting with the target.
+	 * @return {@code true} if the action was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -86,6 +98,11 @@ public class PetClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance associated with this action.<br>
+	 * This method identifies the specific category for the click handler.
+	 * @return the {@code InstanceType} value returned by this method.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

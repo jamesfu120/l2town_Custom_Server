@@ -51,14 +51,9 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Valakas grand boss AI handler.<br>
- * Controls Fire Dragon spawn, lair access, cinematics and combat AI.
- * <ul>
- * <li>Restores persisted Valakas state and schedules respawn.</li>
- * <li>Manages lair zone, entry window, inactivity reset and player ejection.</li>
- * <li>Implements HP-based regeneration, Lava Skin and skill rotation logic.</li>
- * </ul>
- * @author BazookaRpm
+ * This class serves as the AI handler for the {@code Valakas} grand boss.<br>
+ * It manages lair access, cinematics, and complex combat mechanics like skill rotation and HP-based regeneration. The class also handles state persistence, Fire Dragon spawning, and zone management logic.
+ * @author BazookaRpm, Mobius
  */
 public class Valakas extends Script
 {
@@ -73,6 +68,9 @@ public class Valakas extends Script
 	private static final int SKILL_REGEN_ID = 4691;
 	private static final SkillHolder SKILL_LAVA_SKIN = new SkillHolder(4680, 1);
 	private static final SkillHolder SKILL_ANTI_STRIDER = new SkillHolder(4258, 1);
+	private static final SkillHolder SKILL_DEFENCE_DOWN = new SkillHolder(5864, 1);
+	private static final SkillHolder SKILL_BERSERK = new SkillHolder(5865, 1);
+	private static final int SELF_BUFF_CHANCE_ONE_IN = 5;
 	
 	private static final SkillHolder[] SKILL_TABLE_REGULAR =
 	{
@@ -196,6 +194,11 @@ public class Valakas extends Script
 	private Playable _currentTarget;
 	private long _lastAttackTime;
 	
+	/**
+	 * Private constructor for the {@code Valakas} class.<br>
+	 * This method initializes the boss by registering necessary IDs.<br>
+	 * It also handles spawning logic based on the current boss status.
+	 */
 	private Valakas()
 	{
 		addAttackId(VALAKAS);
@@ -213,7 +216,7 @@ public class Valakas extends Script
 			final long remaining = respawnTime - System.currentTimeMillis();
 			if (remaining > 0)
 			{
-				startQuestTimer(EVT_UNLOCK, remaining, null, null);
+				startScriptTimer(EVT_UNLOCK, remaining);
 			}
 			else
 			{
@@ -237,8 +240,8 @@ public class Valakas extends Script
 			if (status == STATUS_FIGHTING)
 			{
 				_lastAttackTime = System.currentTimeMillis();
-				startQuestTimer(EVT_REGEN_TICK, REGEN_TICK_DELAY, _valakas, null, true);
-				startQuestTimer(EVT_SKILL_TICK, SKILL_TICK_DELAY, _valakas, null, true);
+				startScriptTimer(EVT_REGEN_TICK, REGEN_TICK_DELAY, _valakas, true);
+				startScriptTimer(EVT_SKILL_TICK, SKILL_TICK_DELAY, _valakas, true);
 			}
 			else
 			{
@@ -249,18 +252,26 @@ public class Valakas extends Script
 				if (status == STATUS_WAITING)
 				{
 					final long waitMillis = GrandBossConfig.VALAKAS_WAIT_TIME * 60000L;
-					startQuestTimer(EVT_START, waitMillis, _valakas, null);
+					startScriptTimer(EVT_START, waitMillis, _valakas);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Processes specific game events for the boss.<br>
+	 * This method handles logic for spawning steps, combat ticks, and death sequences.<br>
+	 * It routes different event types to their corresponding handler methods.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event == null)
 		{
-			return super.onEvent(null, npc, player);
+			return;
 		}
 		
 		if (npc != null)
@@ -403,10 +414,15 @@ public class Valakas extends Script
 				}
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the initial behavior of the spawned entity.<br>
+	 * The NPC is prevented from returning to its spawn point.<br>
+	 * Random walking is disabled for this NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -419,6 +435,15 @@ public class Valakas extends Script
 		npc.setRandomWalking(false);
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for zone requirements and boss status before processing the attack.<br>
+	 * It also handles specific mechanics like anti-strider skills.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -453,6 +478,14 @@ public class Valakas extends Script
 		_lastAttackTime = System.currentTimeMillis();
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It cancels active timers and triggers the death sequence for the boss.<br>
+	 * It also calculates and schedules the next respawn time for the boss.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -461,8 +494,8 @@ public class Valakas extends Script
 			return;
 		}
 		
-		cancelQuestTimer(EVT_REGEN_TICK, npc, null);
-		cancelQuestTimer(EVT_SKILL_TICK, npc, null);
+		cancelScriptTimer(EVT_REGEN_TICK, npc);
+		cancelScriptTimer(EVT_SKILL_TICK, npc);
 		
 		if (ZONE_LAIR != null)
 		{
@@ -470,14 +503,14 @@ public class Valakas extends Script
 			ZONE_LAIR.broadcastPacket(new SpecialCamera(npc, 1200, 20, -10, 0, 10000, 13000, 0, 0, 0, 0, 0));
 		}
 		
-		startQuestTimer(EVT_DIE_STEP_1, DIE_STEP_1_DELAY, npc, null);
-		startQuestTimer(EVT_DIE_STEP_2, DIE_STEP_2_DELAY, npc, null);
-		startQuestTimer(EVT_DIE_STEP_3, DIE_STEP_3_DELAY, npc, null);
-		startQuestTimer(EVT_DIE_STEP_4, DIE_STEP_4_DELAY, npc, null);
-		startQuestTimer(EVT_DIE_STEP_5, DIE_STEP_5_DELAY, npc, null);
-		startQuestTimer(EVT_DIE_STEP_6, DIE_STEP_6_DELAY, npc, null);
-		startQuestTimer(EVT_DIE_STEP_7, DIE_STEP_7_DELAY, npc, null);
-		startQuestTimer(EVT_DIE_STEP_8, DIE_STEP_8_DELAY, npc, null);
+		startScriptTimer(EVT_DIE_STEP_1, DIE_STEP_1_DELAY, npc);
+		startScriptTimer(EVT_DIE_STEP_2, DIE_STEP_2_DELAY, npc);
+		startScriptTimer(EVT_DIE_STEP_3, DIE_STEP_3_DELAY, npc);
+		startScriptTimer(EVT_DIE_STEP_4, DIE_STEP_4_DELAY, npc);
+		startScriptTimer(EVT_DIE_STEP_5, DIE_STEP_5_DELAY, npc);
+		startScriptTimer(EVT_DIE_STEP_6, DIE_STEP_6_DELAY, npc);
+		startScriptTimer(EVT_DIE_STEP_7, DIE_STEP_7_DELAY, npc);
+		startScriptTimer(EVT_DIE_STEP_8, DIE_STEP_8_DELAY, npc);
 		
 		GrandBossManager.getInstance().setStatus(VALAKAS, STATUS_DEAD);
 		
@@ -488,13 +521,20 @@ public class Valakas extends Script
 		
 		LOGGER.info("Valakas will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
 		
-		startQuestTimer(EVT_UNLOCK, respawnDelay, null, null);
+		startScriptTimer(EVT_UNLOCK, respawnDelay);
 		
 		final StatSet info = GrandBossManager.getInstance().getStatSet(VALAKAS);
 		info.set("respawn_time", nextRespawnTime);
 		GrandBossManager.getInstance().setStatSet(VALAKAS, info);
 	}
 	
+	/**
+	 * Handles the logic executed after a spell is completed.<br>
+	 * This method starts a quest timer and checks for specific zone requirements.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was targeted or involved.
+	 * @param skill The {@code Skill} object representing the finished ability.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -503,7 +543,7 @@ public class Valakas extends Script
 			return;
 		}
 		
-		startQuestTimer(EVT_SKILL_TICK, 1000L, npc, null);
+		startScriptTimer(EVT_SKILL_TICK, 1000L, npc);
 		
 		if ((ZONE_GROUND != null) && !ZONE_GROUND.isCharacterInZone(npc) && (_valakas != null))
 		{
@@ -512,7 +552,10 @@ public class Valakas extends Script
 	}
 	
 	/**
-	 * Spawns dormant Valakas and initializes boss status to DORMANT.
+	 * Initializes the dormant state of the Valakas boss.<br>
+	 * This method creates the {@code GrandBoss} instance and moves it to a hidden location.<br>
+	 * It sets the boss to an invulnerable state and registers it with the {@code GrandBossManager}.<br>
+	 * The status is updated to {@code STATUS_DORMANT}.
 	 */
 	private void spawnDormantValakas()
 	{
@@ -528,30 +571,34 @@ public class Valakas extends Script
 	}
 	
 	/**
-	 * Starts encounter: moves Valakas into lair, runs intro cinematic and schedules AI tasks.
-	 * @param npc Valakas instance.
+	 * Initializes the start of a new encounter for the boss.<br>
+	 * It teleports the {@code Npc} to its lair and sets the initial attack time.<br>
+	 * This method also schedules all required spawn sequence timers.
+	 * @param npc The {@code Npc} instance representing the boss.
 	 */
 	private void handleEncounterStart(Npc npc)
 	{
 		_lastAttackTime = System.currentTimeMillis();
 		npc.teleToLocation(LOC_VALAKAS_LAIR);
 		
-		startQuestTimer(EVT_BROADCAST_SPAWN, BROADCAST_SPAWN_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_1, SPAWN_STEP_1_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_2, SPAWN_STEP_2_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_3, SPAWN_STEP_3_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_4, SPAWN_STEP_4_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_5, SPAWN_STEP_5_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_6, SPAWN_STEP_6_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_7, SPAWN_STEP_7_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_8, SPAWN_STEP_8_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_9, SPAWN_STEP_9_DELAY, npc, null);
-		startQuestTimer(EVT_SPAWN_STEP_10, SPAWN_STEP_10_DELAY, npc, null);
+		startScriptTimer(EVT_BROADCAST_SPAWN, BROADCAST_SPAWN_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_1, SPAWN_STEP_1_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_2, SPAWN_STEP_2_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_3, SPAWN_STEP_3_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_4, SPAWN_STEP_4_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_5, SPAWN_STEP_5_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_6, SPAWN_STEP_6_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_7, SPAWN_STEP_7_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_8, SPAWN_STEP_8_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_9, SPAWN_STEP_9_DELAY, npc);
+		startScriptTimer(EVT_SPAWN_STEP_10, SPAWN_STEP_10_DELAY, npc);
 	}
 	
 	/**
-	 * Regeneration task and inactivity handling.
-	 * @param npc Valakas instance.
+	 * Handles the regeneration logic for the boss.<br>
+	 * Checks if the boss should enter a dormant state based on inactivity.<br>
+	 * Casts the appropriate regeneration skill based on current health levels.
+	 * @param npc The {@code Npc} instance to process.
 	 */
 	private void handleRegenTick(Npc npc)
 	{
@@ -568,8 +615,8 @@ public class Valakas extends Script
 				ZONE_LAIR.oustAllPlayers();
 			}
 			
-			cancelQuestTimer(EVT_REGEN_TICK, npc, null);
-			cancelQuestTimer(EVT_SKILL_TICK, npc, null);
+			cancelScriptTimer(EVT_REGEN_TICK, npc);
+			cancelScriptTimer(EVT_SKILL_TICK, npc);
 			return;
 		}
 		
@@ -602,8 +649,9 @@ public class Valakas extends Script
 	}
 	
 	/**
-	 * Schedules skill AI evaluation.
-	 * @param npc Valakas instance.
+	 * Processes the periodic skill logic for a specific NPC.<br>
+	 * This method triggers the AI to decide which skills to use.
+	 * @param npc The {@code Npc} instance that will perform the actions.
 	 */
 	private void handleSkillTick(Npc npc)
 	{
@@ -611,8 +659,9 @@ public class Valakas extends Script
 	}
 	
 	/**
-	 * Plays spawn sound and social action for all players inside the lair.
-	 * @param npc Valakas instance.
+	 * Sends a sound effect and a social action to all players in the lair.<br>
+	 * This method is used to announce the start of the boss encounter.
+	 * @param npc The {@code Npc} instance that triggered the broadcast.
 	 */
 	private void broadcastSpawnIntro(Npc npc)
 	{
@@ -628,58 +677,111 @@ public class Valakas extends Script
 		}
 	}
 	
+	/**
+	 * Executes the first step of the spawn sequence for an {@code Npc}.<br>
+	 * This method broadcasts a camera movement to all nearby players.
+	 * @param npc The {@code Npc} instance currently spawning.
+	 */
 	private void handleSpawnStep1(Npc npc)
 	{
 		broadcastCamera(npc, 1800, 180, -1, 1500, 15000, 10000, 0, 0, 1, 0, 0);
 	}
 	
+	/**
+	 * Executes the second step of the spawn sequence.<br>
+	 * This method broadcasts a camera movement for the {@code Npc}.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private void handleSpawnStep2(Npc npc)
 	{
 		broadcastCamera(npc, 1300, 180, -5, 3000, 15000, 10000, 0, -5, 1, 0, 0);
 	}
 	
+	/**
+	 * Executes the third step of the spawn sequence.<br>
+	 * This method triggers a camera broadcast for the {@code Npc}.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private void handleSpawnStep3(Npc npc)
 	{
 		broadcastCamera(npc, 500, 180, -8, 600, 15000, 10000, 0, 60, 1, 0, 0);
 	}
 	
+	/**
+	 * Executes the fourth step of the spawn sequence.<br>
+	 * This method broadcasts a specific camera movement for the {@code Npc}.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private void handleSpawnStep4(Npc npc)
 	{
 		broadcastCamera(npc, 800, 180, -8, 2700, 15000, 10000, 0, 30, 1, 0, 0);
 	}
 	
+	/**
+	 * Executes the fifth step of the spawn sequence.<br>
+	 * This method broadcasts a camera movement for the {@code Npc}.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private void handleSpawnStep5(Npc npc)
 	{
 		broadcastCamera(npc, 200, 250, 70, 0, 15000, 10000, 30, 80, 1, 0, 0);
 	}
 	
+	/**
+	 * Executes the sixth step of the spawn sequence.<br>
+	 * This method broadcasts a camera movement for the {@code Npc}.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private void handleSpawnStep6(Npc npc)
 	{
 		broadcastCamera(npc, 1100, 250, 70, 2500, 15000, 10000, 30, 80, 1, 0, 0);
 	}
 	
+	/**
+	 * Executes the seventh step of the spawn sequence.<br>
+	 * This method broadcasts a specific camera movement for the {@code Npc}.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private void handleSpawnStep7(Npc npc)
 	{
 		broadcastCamera(npc, 700, 150, 30, 0, 15000, 10000, -10, 60, 1, 0, 0);
 	}
 	
+	/**
+	 * Executes the eighth step of the spawn sequence.<br>
+	 * This method broadcasts a specific camera movement for the {@code Npc}.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private void handleSpawnStep8(Npc npc)
 	{
 		broadcastCamera(npc, 1200, 150, 20, 2900, 15000, 10000, -10, 30, 1, 0, 0);
 	}
 	
+	/**
+	 * Executes the ninth step of the spawn sequence.<br>
+	 * This method broadcasts a specific camera movement for the {@code Npc}.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private void handleSpawnStep9(Npc npc)
 	{
 		broadcastCamera(npc, 750, 170, -10, 3400, 15000, 4000, 10, -15, 1, 0, 0);
 	}
 	
+	/**
+	 * Finalizes the boss spawn sequence.<br>
+	 * Sets the status to {@code STATUS_FIGHTING}.<br>
+	 * Removes invulnerability from the {@code Npc}.<br>
+	 * Starts the regeneration and skill timers.<br>
+	 * Sends a special message to heroes if they are in the lair.
+	 * @param npc The {@code Npc} instance being processed.
+	 */
 	private void handleSpawnStep10(Npc npc)
 	{
 		GrandBossManager.getInstance().setStatus(VALAKAS, STATUS_FIGHTING);
 		npc.setInvul(false);
 		
-		startQuestTimer(EVT_REGEN_TICK, REGEN_TICK_DELAY, npc, null, true);
-		startQuestTimer(EVT_SKILL_TICK, SKILL_TICK_DELAY, npc, null, true);
+		startScriptTimer(EVT_REGEN_TICK, REGEN_TICK_DELAY, npc, true);
+		startScriptTimer(EVT_SKILL_TICK, SKILL_TICK_DELAY, npc, true);
 		
 		if ((ZONE_LAIR != null) && GrandBossConfig.VALAKAS_RECOGNIZE_HERO)
 		{
@@ -694,41 +796,83 @@ public class Valakas extends Script
 		}
 	}
 	
+	/**
+	 * Executes the first step of the death sequence for an {@code Npc}.<br>
+	 * This method broadcasts a camera effect to all nearby players.
+	 * @param npc The {@code Npc} instance undergoing the death sequence.
+	 */
 	private void handleDieStep1(Npc npc)
 	{
 		broadcastCamera(npc, 2000, 130, -1, 0, 15000, 10000, 0, 0, 1, 1, 0);
 	}
 	
+	/**
+	 * Executes the second step of the death sequence for an {@code Npc}.<br>
+	 * This method broadcasts a specific camera movement to all players.
+	 * @param npc The {@code Npc} instance undergoing the death sequence.
+	 */
 	private void handleDieStep2(Npc npc)
 	{
 		broadcastCamera(npc, 1100, 210, -5, 3000, 15000, 10000, -13, 0, 1, 1, 0);
 	}
 	
+	/**
+	 * Executes the third step of the death sequence for an {@code Npc}.<br>
+	 * This method broadcasts a specific camera effect to all nearby players.
+	 * @param npc The {@code Npc} instance undergoing the death sequence.
+	 */
 	private void handleDieStep3(Npc npc)
 	{
 		broadcastCamera(npc, 1300, 200, -8, 3000, 15000, 10000, 0, 15, 1, 1, 0);
 	}
 	
+	/**
+	 * Executes the fourth step of the death sequence for an {@code Npc}.<br>
+	 * This method broadcasts a camera movement to all nearby players.
+	 * @param npc The {@code Npc} instance undergoing the death sequence.
+	 */
 	private void handleDieStep4(Npc npc)
 	{
 		broadcastCamera(npc, 1000, 190, 0, 500, 15000, 10000, 0, 10, 1, 1, 0);
 	}
 	
+	/**
+	 * Executes the fifth step of the death sequence for an {@code Npc}.<br>
+	 * This method broadcasts a specific camera effect to all players.
+	 * @param npc The {@code Npc} instance undergoing the death sequence.
+	 */
 	private void handleDieStep5(Npc npc)
 	{
 		broadcastCamera(npc, 1700, 120, 0, 2500, 15000, 10000, 12, 40, 1, 1, 0);
 	}
 	
+	/**
+	 * Executes the sixth step of the death sequence for an {@code Npc}.<br>
+	 * This method broadcasts a specific camera effect to all players.
+	 * @param npc The {@code Npc} instance undergoing the death sequence.
+	 */
 	private void handleDieStep6(Npc npc)
 	{
 		broadcastCamera(npc, 1700, 20, 0, 700, 15000, 10000, 10, 10, 1, 1, 0);
 	}
 	
+	/**
+	 * Executes the seventh step of the death sequence for an {@code Npc}.<br>
+	 * This method broadcasts a specific camera effect to all players.
+	 * @param npc The {@code Npc} instance undergoing the death sequence.
+	 */
 	private void handleDieStep7(Npc npc)
 	{
 		broadcastCamera(npc, 1700, 10, 0, 1000, 15000, 10000, 20, 70, 1, 1, 0);
 	}
 	
+	/**
+	 * Executes the eighth step of the death sequence for the boss.<br>
+	 * This method broadcasts a camera effect to all players.<br>
+	 * It also spawns {@code TELEPORT_CUBE} objects at specific locations.<br>
+	 * Finally, it starts a timer to remove players after a set duration.
+	 * @param npc The {@code Npc} instance undergoing the death sequence.
+	 */
 	private void handleDieStep8(Npc npc)
 	{
 		broadcastCamera(npc, 1700, 10, 0, 300, 15000, 250, 20, -20, 1, 1, 0);
@@ -738,9 +882,25 @@ public class Valakas extends Script
 			addSpawn(TELEPORT_CUBE, location, false, TELEPORT_CUBE_LIFETIME);
 		}
 		
-		startQuestTimer(EVT_REMOVE_PLAYERS, TELEPORT_CUBE_LIFETIME, null, null);
+		startScriptTimer(EVT_REMOVE_PLAYERS, TELEPORT_CUBE_LIFETIME);
 	}
 	
+	/**
+	 * Sends a special camera effect packet to all players in the lair zone.<br>
+	 * This method triggers a cinematic camera movement based on the provided coordinates and settings.
+	 * @param npc The {@code Npc} entity associated with the camera effect.
+	 * @param distance The distance for the camera effect.
+	 * @param yaw The horizontal rotation angle.
+	 * @param pitch The vertical rotation angle.
+	 * @param time The starting time of the animation.
+	 * @param duration The total length of the animation.
+	 * @param unk An unknown parameter used by the packet.
+	 * @param relYaw The relative horizontal rotation.
+	 * @param relPitch The relative vertical rotation.
+	 * @param isWide A boolean indicating if the camera view is wide.
+	 * @param unk2 A second unknown parameter.
+	 * @param unk3 A third unknown parameter.
+	 */
 	private void broadcastCamera(Npc npc, int distance, int yaw, int pitch, int time, int duration, int unk, int relYaw, int relPitch, int isWide, int unk2, int unk3)
 	{
 		if (ZONE_LAIR == null)
@@ -752,7 +912,9 @@ public class Valakas extends Script
 	}
 	
 	/**
-	 * Ejects all players from lair and returns them to town.
+	 * Removes all players from the lair zone.<br>
+	 * This method checks if {@code ZONE_LAIR} is not {@code null}.<br>
+	 * If it exists, it calls {@code oustAllPlayers()} on that zone.
 	 */
 	private void oustPlayersFromLair()
 	{
@@ -763,8 +925,9 @@ public class Valakas extends Script
 	}
 	
 	/**
-	 * Core AI: selects targets, chooses skill and handles movement / casting decisions.
-	 * @param npc Valakas instance.
+	 * Determines and executes the next action for the NPC based on its AI logic.<br>
+	 * This method selects a target, chooses a skill, and decides whether to cast or move.
+	 * @param npc The {@code Npc} instance performing the actions.
 	 */
 	private void callSkillAI(Npc npc)
 	{
@@ -788,7 +951,7 @@ public class Valakas extends Script
 				final int nextX = currentX + getRandom(-1400, 1400);
 				final int nextY = currentY + getRandom(-1400, 1400);
 				
-				if (GeoEngine.getInstance().canMoveToTarget(currentX, currentY, currentZ, nextX, nextY, currentZ, npc.getInstanceId()))
+				if (GeoEngine.getInstance().canMoveToTarget(currentX, currentY, currentZ, nextX, nextY, currentZ, npc.getInstanceWorld()))
 				{
 					npc.getAI().setIntentionMoveTo(new Location(nextX, nextY, currentZ));
 				}
@@ -808,21 +971,20 @@ public class Valakas extends Script
 		if (LocationUtil.checkIfInRange(effectiveRange, npc, _currentTarget, true))
 		{
 			npc.getAI().setIntentionIdle();
-			npc.setCastingNow(true);
 			npc.setTarget(_currentTarget);
 			npc.doCast(chosenSkill);
 		}
 		else
 		{
 			npc.getAI().setIntentionFollow(_currentTarget);
-			npc.setCastingNow(false);
 		}
 	}
 	
 	/**
-	 * Selects a random skill based on HP and nearby players.
-	 * @param npc Valakas instance.
-	 * @return skill holder or {@code null}.
+	 * Selects a random skill for the NPC based on its current health and surroundings.<br>
+	 * It checks if the NPC is low on health or surrounded by many players to choose the appropriate move.
+	 * @param npc The {@code Npc} instance to check for skills.
+	 * @return The selected {@code SkillHolder} or {@code null} if the NPC is {@code null}.
 	 */
 	private SkillHolder getRandomSkill(Npc npc)
 	{
@@ -837,6 +999,20 @@ public class Valakas extends Script
 		if ((hpPercent < 75) && (getRandom(150) == 0) && !npc.isAffectedBySkill(SKILL_LAVA_SKIN.getSkillId()))
 		{
 			return SKILL_LAVA_SKIN;
+		}
+		
+		// Armour breaking and berserk, one decision in five, never stacked on themselves.
+		if (getRandom(SELF_BUFF_CHANCE_ONE_IN) == 0)
+		{
+			if (!npc.isAffectedBySkill(SKILL_DEFENCE_DOWN.getSkillId()))
+			{
+				return SKILL_DEFENCE_DOWN;
+			}
+			
+			if (!npc.isAffectedBySkill(SKILL_BERSERK.getSkillId()))
+			{
+				return SKILL_BERSERK;
+			}
 		}
 		
 		final int nearbyPlayers = World.getVisibleObjectsInRange(npc, Player.class, 1200).size();
@@ -854,9 +1030,10 @@ public class Valakas extends Script
 	}
 	
 	/**
-	 * Selects a random valid playable target in Valakas surroundings.
-	 * @param npc Valakas instance.
-	 * @return target or {@code null}.
+	 * Selects a random valid target for the NPC.<br>
+	 * It filters out dead, invisible, or pet entities.
+	 * @param npc The {@code Npc} used to determine visibility and range.
+	 * @return A random {@code Playable} object or {@code null} if no targets are found.
 	 */
 	private Playable getRandomTarget(Npc npc)
 	{
@@ -877,6 +1054,12 @@ public class Valakas extends Script
 		return getRandomEntry(candidates);
 	}
 	
+	/**
+	 * Removes the {@code Valakas} instance from the game world.<br>
+	 * This method deletes the entity and sets its reference to {@code null}.<br>
+	 * It also calls the superclass unload logic.
+	 * @param removeFromList Determines if the object should be removed from the internal list.
+	 */
 	@Override
 	public void unload(boolean removeFromList)
 	{
@@ -889,6 +1072,11 @@ public class Valakas extends Script
 		super.unload(removeFromList);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Valakas} class.<br>
+	 * It initializes a new instance of the {@code Valakas} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Valakas();

@@ -45,6 +45,11 @@ import org.l2jmobius.gameserver.mechanics.multisell.PreparedListContainer;
 import org.l2jmobius.gameserver.network.serverpackets.MultiSellList;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * This class handles the loading and parsing of multisell data from XML files.<br>
+ * It provides the configuration for items that can be sold in bulk by NPCs.<br>
+ * The parsed data is used to populate {@code MultisellListHolder} objects.
+ */
 public class MultisellData implements IXmlReader
 {
 	private static final Pattern XML_FILE_PATTERN = Pattern.compile("\\d+\\.xml");
@@ -56,11 +61,20 @@ public class MultisellData implements IXmlReader
 	public static final int CLAN_REPUTATION = -200;
 	public static final int FAME = -300;
 	
+	/**
+	 * Initializes a new instance of {@code MultisellData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected MultisellData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all multisell data from the configuration files.<br>
+	 * This method clears existing data and parses the default directory.<br>
+	 * It also loads custom data if {@code GeneralConfig.CUSTOM_MULTISELL_LOAD} is true.
+	 */
 	@Override
 	public void load()
 	{
@@ -75,6 +89,13 @@ public class MultisellData implements IXmlReader
 		LOGGER.log(Level.INFO, getClass().getSimpleName() + ": Loaded " + _entries.size() + " multisell lists.");
 	}
 	
+	/**
+	 * Parses a {@code Document} from an XML file to populate multisell data.<br>
+	 * It extracts items, ingredients, and production chances for each list.<br>
+	 * The method also handles NPC restrictions and price validation.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} object representing the source of the data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -150,12 +171,27 @@ public class MultisellData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if the provided {@code File} is a valid XML file.<br>
+	 * It verifies that the file exists and matches the required naming pattern.
+	 * @param file The {@code File} object to validate.
+	 * @return {@code true} if the file is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isValidXmlFile(File file)
 	{
 		return (file != null) && file.isFile() && XML_FILE_PATTERN.matcher(file.getName().toLowerCase()).matches();
 	}
 	
+	/**
+	 * Parses an XML node into a new {@code Entry} object.<br>
+	 * It extracts ingredients and products from the provided {@code Node}.<br>
+	 * This method also validates prices if specific configuration rules are met.
+	 * @param node The {@code Node} containing the entry data.
+	 * @param entryId The unique identifier for the entry.
+	 * @param list The {@code ListContainer} associated with this entry.
+	 * @return A new {@code Entry} object populated with data from the XML.
+	 */
 	private Entry parseEntry(Node node, int entryId, ListContainer list)
 	{
 		Node n = node;
@@ -166,7 +202,8 @@ public class MultisellData implements IXmlReader
 		StatSet set;
 		for (n = first; n != null; n = n.getNextSibling())
 		{
-			if ("ingredient".equalsIgnoreCase(n.getNodeName()))
+			final String nodeName = n.getNodeName();
+			if ("ingredient".equalsIgnoreCase(nodeName))
 			{
 				attrs = n.getAttributes();
 				set = new StatSet();
@@ -178,7 +215,7 @@ public class MultisellData implements IXmlReader
 				
 				entry.addIngredient(new Ingredient(set));
 			}
-			else if ("production".equalsIgnoreCase(n.getNodeName()))
+			else if ("production".equalsIgnoreCase(nodeName))
 			{
 				attrs = n.getAttributes();
 				set = new StatSet();
@@ -224,33 +261,16 @@ public class MultisellData implements IXmlReader
 	}
 	
 	/**
-	 * This will generate the multisell list for the items.<br>
-	 * There exist various parameters in multisells that affect the way they will appear:
-	 * <ol>
-	 * <li>Inventory only:
-	 * <ul>
-	 * <li>If true, only show items of the multisell for which the "primary" ingredients are already in the player's inventory. By "primary" ingredients we mean weapon and armor.</li>
-	 * <li>If false, show the entire list.</li>
-	 * </ul>
-	 * </li>
-	 * <li>Maintain enchantment: presumably, only lists with "inventory only" set to true should sometimes have this as true. This makes no sense otherwise...
-	 * <ul>
-	 * <li>If true, then the product will match the enchantment level of the ingredient.<br>
-	 * If the player has multiple items that match the ingredient list but the enchantment levels differ, then the entries need to be duplicated to show the products and ingredients for each enchantment level.<br>
-	 * For example: If the player has a crystal staff +1 and a crystal staff +3 and goes to exchange it at the mammon, the list should have all exchange possibilities for the +1 staff, followed by all possibilities for the +3 staff.</li>
-	 * <li>If false, then any level ingredient will be considered equal and product will always be at +0</li>
-	 * </ul>
-	 * </li>
-	 * <li>Apply taxes: Uses the "taxIngredient" entry in order to add a certain amount of adena to the ingredients.
-	 * <li>
-	 * <li>Additional product and ingredient multipliers.</li>
-	 * </ol>
-	 * @param listId
-	 * @param player
-	 * @param npc
-	 * @param inventoryOnly
-	 * @param productMultiplier
-	 * @param ingredientMultiplier
+	 * Processes and sends a multisell list to a {@code Player}.<br>
+	 * It validates the {@code listId} and checks if the {@code Npc} is allowed to provide it.<br>
+	 * The method applies optional multipliers to product and ingredient counts.<br>
+	 * Finally, it sends the prepared list packet to the player.
+	 * @param listId The unique identifier for the multisell list.
+	 * @param player The {@code Player} receiving the multisell list.
+	 * @param npc The {@code Npc} associated with this transaction.
+	 * @param inventoryOnly If {@code true}, only items in the player's inventory are considered.
+	 * @param productMultiplier The multiplier to apply to the quantity of products.
+	 * @param ingredientMultiplier The multiplier to apply to the quantity of ingredients.
 	 */
 	public void separateAndSend(int listId, Player player, Npc npc, boolean inventoryOnly, double productMultiplier, double ingredientMultiplier)
 	{
@@ -296,11 +316,27 @@ public class MultisellData implements IXmlReader
 		player.setMultiSell(list);
 	}
 	
+	/**
+	 * This method separates and sends a multisell list to a specific {@code Player}.<br>
+	 * It uses the default multiplier values for the operation.
+	 * @param listId The unique identifier of the multisell list.
+	 * @param player The {@code Player} receiving the data.
+	 * @param npc The {@code Npc} associated with the multisell list.
+	 * @param inventoryOnly If {@code true}, only items in the inventory are considered.
+	 */
 	public void separateAndSend(int listId, Player player, Npc npc, boolean inventoryOnly)
 	{
 		separateAndSend(listId, player, npc, inventoryOnly, 1, 1);
 	}
 	
+	/**
+	 * Checks if a {@code Player} has enough of a special ingredient.<br>
+	 * This method validates specific requirements like fame or other unique values.
+	 * @param id The unique identifier for the special ingredient.
+	 * @param amount The required quantity of the ingredient.
+	 * @param player The {@code Player} whose stats are being checked.
+	 * @return {@code true} if the player meets the requirement, {@code false} otherwise.
+	 */
 	public static boolean hasSpecialIngredient(int id, long amount, Player player)
 	{
 		switch (id)
@@ -350,6 +386,14 @@ public class MultisellData implements IXmlReader
 		return false;
 	}
 	
+	/**
+	 * Deducts a specific amount of a special ingredient from the {@code Player}.<br>
+	 * This method handles special types like fame.
+	 * @param id The unique identifier for the special ingredient.
+	 * @param amount The quantity to subtract from the player.
+	 * @param player The {@code Player} instance to modify.
+	 * @return {@code true} if the deduction was successful, otherwise {@code false}.
+	 */
 	public static boolean takeSpecialIngredient(int id, int amount, Player player)
 	{
 		switch (id)
@@ -377,6 +421,13 @@ public class MultisellData implements IXmlReader
 		return false;
 	}
 	
+	/**
+	 * Grants a special product to the specified {@code Player}.<br>
+	 * This method updates values like fame based on the provided {@code id}.
+	 * @param id The unique identifier of the special product.
+	 * @param amount The quantity to add to the player.
+	 * @param player The {@code Player} receiving the product.
+	 */
 	public static void giveSpecialProduct(int id, long amount, Player player)
 	{
 		switch (id)
@@ -401,6 +452,11 @@ public class MultisellData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Validates all ingredients and products within the loaded data.<br>
+	 * It checks every entry in each {@code ListContainer}.<br>
+	 * If an item is missing, it logs a warning message.
+	 */
 	private void verify()
 	{
 		ListContainer list;
@@ -429,6 +485,13 @@ public class MultisellData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if the provided {@code Ingredient} is valid.<br>
+	 * It returns {@code true} for special types like points or reputation.<br>
+	 * For all other items, it checks if a template exists.
+	 * @param ing The {@code Ingredient} to verify.
+	 * @return {@code true} if the ingredient is valid, otherwise {@code false}.
+	 */
 	private boolean verifyIngredient(Ingredient ing)
 	{
 		switch (ing.getItemId())
@@ -446,6 +509,11 @@ public class MultisellData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code MultisellData}.<br>
+	 * This method provides global access to the loaded multisell data.
+	 * @return The single instance of {@code MultisellData}.
+	 */
 	public static MultisellData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

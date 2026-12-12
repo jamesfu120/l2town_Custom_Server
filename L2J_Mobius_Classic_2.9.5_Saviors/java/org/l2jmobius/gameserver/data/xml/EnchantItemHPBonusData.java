@@ -1,23 +1,28 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -27,12 +32,15 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 
 /**
- * @author MrPoke, Zoey76
+ * This class handles the loading and parsing of HP bonus data for enchanted items from XML files.<br>
+ * It maps specific {@code CrystalType} effects to their corresponding health point increases.
+ * @author BazookaRpm
  */
 public class EnchantItemHPBonusData implements IXmlReader
 {
@@ -40,64 +48,136 @@ public class EnchantItemHPBonusData implements IXmlReader
 	
 	private static final float FULL_ARMOR_MODIFIER = 1.5f;
 	
-	private final Map<CrystalType, List<Integer>> _armorHPBonuses = new EnumMap<>(CrystalType.class);
+	private volatile Map<CrystalType, List<Integer>> _armorHPBonuses = Collections.emptyMap();
 	
+	/**
+	 * This is the default constructor for {@code EnchantItemHPBonusData}.<br>
+	 * It initializes the data by calling the {@code load()} method.
+	 */
 	protected EnchantItemHPBonusData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the enchantment HP bonus data from the XML file.<br>
+	 * The active table is replaced only when the file parses successfully, so a failed reload keeps the bonuses the max HP calculation is already using.
+	 */
 	@Override
 	public void load()
 	{
-		_armorHPBonuses.clear();
+		final Map<CrystalType, List<Integer>> previous = _armorHPBonuses;
 		parseDatapackFile("data/stats/enchantHPBonus.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _armorHPBonuses.size() + " enchant HP bonuses.");
-	}
-	
-	@Override
-	public void parseDocument(Document document, File file)
-	{
-		for (Node n = document.getFirstChild(); n != null; n = n.getNextSibling())
+		if (_armorHPBonuses == previous)
 		{
-			if ("list".equalsIgnoreCase(n.getNodeName()))
-			{
-				for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
-				{
-					if ("enchantHP".equalsIgnoreCase(d.getNodeName()))
-					{
-						final List<Integer> bonuses = new ArrayList<>(12);
-						for (Node e = d.getFirstChild(); e != null; e = e.getNextSibling())
-						{
-							if ("bonus".equalsIgnoreCase(e.getNodeName()))
-							{
-								bonuses.add(Integer.parseInt(e.getTextContent()));
-							}
-						}
-						
-						_armorHPBonuses.put(parseEnum(d.getAttributes(), CrystalType.class, "grade"), bonuses);
-					}
-				}
-			}
+			LOGGER.warning("EnchantItemHPBonusData: Could not load enchant HP bonuses. Keeping the active table.");
+			return;
 		}
+		
+		LOGGER.info("EnchantItemHPBonusData: Loaded " + _armorHPBonuses.size() + " enchant HP bonuses.");
 	}
 	
 	/**
-	 * Calculates the HP bonus for a given item based on its crystal type, enchantment level and whether it is a full armor piece.<br>
-	 * The HP bonus is derived from a predefined list of bonuses for each crystal type and is adjusted for full armor pieces by applying a modifier.
-	 * @param item the {@link Item} for which the HP bonus is calculated.
-	 * @return the HP bonus value; returns 0 if the item has no applicable bonuses or if it is not enchanted.
+	 * This method reads data from an XML file.<br>
+	 * It populates the internal bonus maps using the provided {@code Document}.<br>
+	 * The process identifies specific enchant nodes and their associated values.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source used for identifying the data context.
+	 */
+	@Override
+	public void parseDocument(Document document, File file)
+	{
+		if (document == null)
+		{
+			LOGGER.warning("EnchantItemHPBonusData: Cannot parse a null XML document.");
+			return;
+		}
+		
+		final Node rootNode = document.getDocumentElement();
+		if ((rootNode == null) || !"list".equalsIgnoreCase(rootNode.getNodeName()))
+		{
+			throw new IllegalArgumentException("EnchantItemHPBonusData: Invalid root node in " + getFilePath(file) + ". Expected list.");
+		}
+		
+		final Map<CrystalType, List<Integer>> armorHPBonuses = new EnumMap<>(CrystalType.class);
+		for (Node gradeNode = rootNode.getFirstChild(); gradeNode != null; gradeNode = gradeNode.getNextSibling())
+		{
+			if (!"enchantHP".equalsIgnoreCase(gradeNode.getNodeName()))
+			{
+				continue;
+			}
+			
+			final CrystalType grade = parseEnum(gradeNode.getAttributes(), CrystalType.class, "grade");
+			if (grade == null)
+			{
+				throw new IllegalArgumentException("EnchantItemHPBonusData: Missing or unknown grade in " + getFilePath(file) + ".");
+			}
+			
+			final List<Integer> bonuses = new ArrayList<>(12);
+			for (Node bonusNode = gradeNode.getFirstChild(); bonusNode != null; bonusNode = bonusNode.getNextSibling())
+			{
+				if ("bonus".equalsIgnoreCase(bonusNode.getNodeName()))
+				{
+					bonuses.add(Integer.valueOf(bonusNode.getTextContent()));
+				}
+			}
+			
+			if (bonuses.isEmpty())
+			{
+				throw new IllegalArgumentException("EnchantItemHPBonusData: Grade " + grade + " has no bonus values in " + getFilePath(file) + ".");
+			}
+			
+			// The datapack ships S80 twice with identical values, so only a conflicting repeat is worth reporting.
+			final List<Integer> replaced = armorHPBonuses.put(grade, Collections.unmodifiableList(bonuses));
+			if ((replaced != null) && !replaced.equals(bonuses))
+			{
+				LOGGER.warning("EnchantItemHPBonusData: Conflicting duplicate grade " + grade + " in " + getFilePath(file) + ". The last definition is used.");
+			}
+		}
+		
+		if (armorHPBonuses.isEmpty())
+		{
+			throw new IllegalArgumentException("EnchantItemHPBonusData: No enchant HP bonuses were found in " + getFilePath(file) + ".");
+		}
+		
+		_armorHPBonuses = armorHPBonuses;
+	}
+	
+	/**
+	 * Converts a {@code File} object into its absolute path string.<br>
+	 * Returns the string {@code <unknown>} if the input is {@code null}.
+	 * @param file The {@code File} to describe.
+	 * @return The absolute path, or {@code <unknown>} when the file is not available.
+	 */
+	private String getFilePath(File file)
+	{
+		return file != null ? file.getAbsolutePath() : "<unknown>";
+	}
+	
+	/**
+	 * Calculates the HP bonus provided by an enchanted item.<br>
+	 * This method checks the crystal type and enchantment level of the {@code Item}.<br>
+	 * It returns a value based on the defined bonuses for that specific item type.
+	 * @param item The {@code Item} to check for bonuses.
+	 * @return The total HP bonus as an {@code int}.
 	 */
 	public int getHPBonus(Item item)
 	{
-		final List<Integer> values = _armorHPBonuses.get(item.getTemplate().getCrystalTypePlus());
-		if ((values == null) || values.isEmpty() || (item.getOlyEnchantLevel() <= 0))
+		final ItemTemplate template = item.getTemplate();
+		final List<Integer> values = _armorHPBonuses.get(template.getCrystalTypePlus());
+		if ((values == null) || values.isEmpty())
 		{
 			return 0;
 		}
 		
-		final int bonus = values.get(Math.min(item.getOlyEnchantLevel(), values.size()) - 1);
-		if (item.getTemplate().getBodyPart() == BodyPart.FULL_ARMOR)
+		final int olyEnchantLevel = item.getOlyEnchantLevel();
+		if (olyEnchantLevel <= 0)
+		{
+			return 0;
+		}
+		
+		final int bonus = values.get(Math.min(olyEnchantLevel, values.size()) - 1);
+		if (template.getBodyPart() == BodyPart.FULL_ARMOR)
 		{
 			return (int) (bonus * FULL_ARMOR_MODIFIER);
 		}
@@ -105,6 +185,11 @@ public class EnchantItemHPBonusData implements IXmlReader
 		return bonus;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of this class.<br>
+	 * Use this method to get the shared data for enchant item HP bonuses.
+	 * @return The single {@code EnchantItemHPBonusData} instance.
+	 */
 	public static EnchantItemHPBonusData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

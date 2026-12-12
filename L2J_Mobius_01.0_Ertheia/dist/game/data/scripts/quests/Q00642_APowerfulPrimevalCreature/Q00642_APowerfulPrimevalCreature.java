@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00642_APowerfulPrimevalCreature;
 
@@ -23,11 +27,10 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 /**
  * A Powerful Primeval Creature (642)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00642_APowerfulPrimevalCreature extends Quest
 {
@@ -40,6 +43,7 @@ public class Q00642_APowerfulPrimevalCreature extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 75;
+	private static final int ADENA_PER_TISSUE = 5000;
 	
 	// Mobs
 	private static final int ANCIENT_EGG = 18344;
@@ -77,87 +81,106 @@ public class Q00642_APowerfulPrimevalCreature extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
 		switch (event)
 		{
+			case "32105-03.htm":
+			case "32105-04.htm":
+			{
+				return qs.isCreated() && (player.getLevel() >= MIN_LEVEL) ? event : null;
+			}
 			case "32105-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
-				break;
+				return event;
 			}
 			case "32105-06.htm":
 			{
-				qs.exitQuest(QuestType.REPEATABLE);
-				break;
+				return qs.isCreated() ? event : null;
 			}
 			case "32105-09.html":
 			{
-				if (hasQuestItems(player, DINOSAUR_TISSUE))
+				if (!qs.isStarted())
 				{
-					giveAdena(player, 5000 * getQuestItemsCount(player, DINOSAUR_TISSUE), true);
-					takeItems(player, DINOSAUR_TISSUE, -1);
+					return null;
 				}
-				else
+				
+				final long tissue = getQuestItemsCount(player, DINOSAUR_TISSUE);
+				if (tissue == 0)
 				{
-					htmltext = "32105-14.html";
+					return "32105-14.html";
 				}
-				break;
+				
+				giveAdena(player, ADENA_PER_TISSUE * tissue, true);
+				takeItems(player, DINOSAUR_TISSUE, -1);
+				return event;
+			}
+			case "32105-10.html":
+			case "32105-11.html":
+			{
+				return qs.isStarted() ? event : null;
 			}
 			case "exit":
 			{
-				if (hasQuestItems(player, DINOSAUR_TISSUE))
+				if (!qs.isStarted())
 				{
-					giveAdena(player, 5000 * getQuestItemsCount(player, DINOSAUR_TISSUE), true);
-					qs.exitQuest(true, true);
-					htmltext = "32105-12.html";
+					return null;
 				}
-				else
+				
+				// An egg on its own still counts as coming back with something, but only tissue pays.
+				final String htmltext = hasAtLeastOneQuestItem(player, DINOSAUR_TISSUE, DINOSAUR_EGG) ? "32105-12.html" : "32105-13.html";
+				final long tissue = getQuestItemsCount(player, DINOSAUR_TISSUE);
+				if (tissue > 0)
 				{
-					qs.exitQuest(true, true);
-					htmltext = "32105-13.html";
+					giveAdena(player, ADENA_PER_TISSUE * tissue, true);
 				}
-				break;
+				
+				qs.exitQuest(true, true);
+				return htmltext;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs == null)
-		{
-			return;
-		}
-		
-		final int npcId = npc.getId();
-		final Double tissueChance = MOBS_TISSUE.get(npcId);
-		if (tissueChance != null)
-		{
-			giveItemRandomly(qs.getPlayer(), npc, DINOSAUR_TISSUE, 1, 0, tissueChance, true);
-		}
-		else
-		{
-			giveItemRandomly(qs.getPlayer(), npc, DINOSAUR_EGG, 1, 0, 1, true);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
 		if (qs.isCreated())
 		{
-			htmltext = player.getLevel() < MIN_LEVEL ? "32105-01.htm" : "32105-02.htm";
-		}
-		else if (qs.isStarted())
-		{
-			htmltext = hasAtLeastOneQuestItem(player, DINOSAUR_TISSUE, DINOSAUR_EGG) ? "32105-08.html" : "32105-07.html";
+			return player.getLevel() < MIN_LEVEL ? "32105-01.htm" : "32105-02.htm";
 		}
 		
-		return htmltext;
+		if (qs.isStarted())
+		{
+			return hasAtLeastOneQuestItem(player, DINOSAUR_TISSUE, DINOSAUR_EGG) ? "32105-08.html" : "32105-07.html";
+		}
+		
+		return getNoQuestMsg(player);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Double chance = MOBS_TISSUE.get(npc.getId());
+		if (chance == null)
+		{
+			giveItemRandomly(qs.getPlayer(), npc, DINOSAUR_EGG, 1, 0, 1, true);
+			return;
+		}
+		
+		giveItemRandomly(qs.getPlayer(), npc, DINOSAUR_TISSUE, 1, 0, chance, true);
 	}
 }

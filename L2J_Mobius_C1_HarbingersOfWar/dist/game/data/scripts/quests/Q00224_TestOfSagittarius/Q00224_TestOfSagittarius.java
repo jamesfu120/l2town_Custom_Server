@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of Sagittarius (224)
+ */
 public class Q00224_TestOfSagittarius extends Quest
 {
 	// NPCs
@@ -83,7 +86,6 @@ public class Q00224_TestOfSagittarius extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_SAGITTARIUS = 3293;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00224_TestOfSagittarius()
 	{
@@ -108,25 +110,34 @@ public class Q00224_TestOfSagittarius extends Quest
 		{
 			case "30702-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, BERNARD_INTRODUCTION, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30702-04a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30626-03.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, BERNARD_INTRODUCTION))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, BERNARD_INTRODUCTION, 1);
+				takeItems(player, BERNARD_INTRODUCTION, -1);
 				giveItems(player, HAMIL_LETTER_1, 1);
 				break;
 			}
 			case "30626-07.htm":
 			{
+				if (!st.isCond(4) || (getQuestItemsCount(player, HUNTER_RUNE_1) < 10))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				takeItems(player, HUNTER_RUNE_1, 10);
 				giveItems(player, HAMIL_LETTER_2, 1);
@@ -134,14 +145,24 @@ public class Q00224_TestOfSagittarius extends Quest
 			}
 			case "30653-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, HAMIL_LETTER_1))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, HAMIL_LETTER_1, 1);
+				takeItems(player, HAMIL_LETTER_1, -1);
 				break;
 			}
 			case "30514-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, HAMIL_LETTER_2))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, HAMIL_LETTER_2, 1);
+				takeItems(player, HAMIL_LETTER_2, -1);
 				break;
 			}
 		}
@@ -226,9 +247,9 @@ public class Q00224_TestOfSagittarius extends Quest
 							htmltext = "30626-13.htm";
 							takeItems(player, BLOOD_OF_LIZARDMAN, -1);
 							takeItems(player, CRESCENT_MOON_BOW, 1);
-							takeItems(player, TALISMAN_OF_KADESH, 1);
+							takeItems(player, TALISMAN_OF_KADESH, -1);
 							giveItems(player, MARK_OF_SAGITTARIUS, 1);
-							addExpAndSp(player, 54726, 20250);
+							addExpAndSp(player, 28000, 3600);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}
@@ -260,7 +281,7 @@ public class Q00224_TestOfSagittarius extends Quest
 						{
 							htmltext = "30514-04.htm";
 							st.setCond(8, true);
-							takeItems(player, TALISMAN_OF_SNAKE, 1);
+							takeItems(player, TALISMAN_OF_SNAKE, -1);
 						}
 						else if (cond > 7)
 						{
@@ -274,7 +295,7 @@ public class Q00224_TestOfSagittarius extends Quest
 						{
 							htmltext = "30717-01.htm";
 							st.setCond(10, true);
-							takeItems(player, HAMIL_LETTER_3, 1);
+							takeItems(player, HAMIL_LETTER_3, -1);
 						}
 						else if (cond == 10)
 						{
@@ -284,10 +305,10 @@ public class Q00224_TestOfSagittarius extends Quest
 						{
 							htmltext = "30717-02.htm";
 							st.setCond(12, true);
-							takeItems(player, MANASHEN_HORN, 1);
-							takeItems(player, MITHRIL_CLIP, 1);
-							takeItems(player, REINFORCED_BOWSTRING, 1);
-							takeItems(player, STAKATO_CHITIN, 1);
+							takeItems(player, MANASHEN_HORN, -1);
+							takeItems(player, MITHRIL_CLIP, -1);
+							takeItems(player, REINFORCED_BOWSTRING, -1);
+							takeItems(player, STAKATO_CHITIN, -1);
 							giveItems(player, CRESCENT_MOON_BOW, 1);
 							giveItems(player, WOODEN_ARROW, 10);
 						}

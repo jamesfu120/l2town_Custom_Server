@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.multi.ExResetSelectMultiEnchantScroll;
 
 /**
+ * This packet is sent by the client to initiate a multi-enchant scroll process.<br>
+ * It signals the server to begin processing the enchantment for multiple items simultaneously.
  * @author Index
  */
 public class ExRequestStartMultiEnchantScroll extends ClientPacket

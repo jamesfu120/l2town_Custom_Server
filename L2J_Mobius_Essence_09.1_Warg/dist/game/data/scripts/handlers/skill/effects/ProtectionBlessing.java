@@ -23,21 +23,41 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Protection Blessing effect implementation.
+ * This class handles the {@code ProtectionBlessing} skill effect.<br>
+ * It manages the mechanics applied to a creature when this blessing is active.
  * @author Kerberos
  */
 public class ProtectionBlessing extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code ProtectionBlessing} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this blessing.
+	 */
 	public ProtectionBlessing(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * It verifies that both creatures are not {@code null}.<br>
+	 * The target must be a player character.
+	 * @param effector The creature casting the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return (effector != null) && (effected != null) && effected.isPlayer();
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * This value identifies the specific {@code EffectFlag} associated with this class.
+	 * @return The {@code long} mask representing the protection blessing flag.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

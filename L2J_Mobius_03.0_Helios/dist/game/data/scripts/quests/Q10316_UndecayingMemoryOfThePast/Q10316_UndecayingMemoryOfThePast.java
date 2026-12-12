@@ -32,7 +32,7 @@ import quests.Q10315_ToThePrisonOfDarkness.Q10315_ToThePrisonOfDarkness;
 /**
  * Undecaying Memory of the Past (10316)
  * @URL https://l2wiki.com/Undecaying_Memory_of_the_Past
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10316_UndecayingMemoryOfThePast extends Quest
 {
@@ -83,12 +83,22 @@ public class Q10316_UndecayingMemoryOfThePast extends Quest
 			}
 			case "32946-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "material":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, CORRODED_GIANTS_WARSMITH_HOLDER, 1);
 				giveItems(player, CORRODED_GIANTS_REORINS_MOLD, 1);
 				giveItems(player, CORRODED_GIANTS_ARCSMITH_ANVIL, 1);
@@ -100,6 +110,11 @@ public class Q10316_UndecayingMemoryOfThePast extends Quest
 			}
 			case "enchant":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, EAR, 2);
 				addExpAndSp(player, 54093924, 12982);
 				qs.exitQuest(false, true);
@@ -108,6 +123,11 @@ public class Q10316_UndecayingMemoryOfThePast extends Quest
 			}
 			case "pouch":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, HARDENER_POUCHES, 2);
 				addExpAndSp(player, 54093924, 12982);
 				qs.exitQuest(false, true);

@@ -281,6 +281,11 @@ public class Q00605_AllianceWithKetraOrcs extends Quest
 			}
 			case "31371-26.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, -1, KETRA_MARKS);
 				takeItems(player, -1, VALOR_TOTEM, WISDOM_TOTEM);
 				qs.exitQuest(true, true);

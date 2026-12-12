@@ -2092,7 +2092,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<mpConsume>121</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>2748</power>
@@ -2117,7 +2117,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 	</skill>
 	<skill id="6624" toLevel="1" name="Shock">
 		<!-- Stuns the target for 9 sec. Received Critical Damage Rate +50%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -2136,7 +2137,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<mpConsume>121</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="6625" toLevel="1" name="Energy of Life">
 		<icon>icon.skill0000</icon>
@@ -2650,7 +2651,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 	</skill>
 	<skill id="6649" toLevel="1" name="Transform Treykan">
 		<!-- Transforms you into a fearsome Treykan. -->
@@ -3222,7 +3224,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="6678" toLevel="1" name="Cancel Hold">
 		<icon>icon.skill0000</icon>
@@ -3513,7 +3515,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="6691" toLevel="1" name="Dual Sword Deadly Move">
 		<icon>icon.skill0000</icon>
@@ -3674,7 +3676,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="6697" toLevel="2" name="Eternal Blizzard">
 		<icon>icon.skill6274</icon>

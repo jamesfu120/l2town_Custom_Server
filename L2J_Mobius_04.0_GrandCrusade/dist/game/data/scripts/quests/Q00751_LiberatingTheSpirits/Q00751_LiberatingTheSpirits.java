@@ -23,8 +23,8 @@ package quests.Q00751_LiberatingTheSpirits;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
@@ -33,7 +33,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 /**
  * Liberating the Spirits (00751)
  * @URL https://l2wiki.com/Liberating_the_Spirits
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00751_LiberatingTheSpirits extends Quest
 {
@@ -98,15 +98,25 @@ public class Q00751_LiberatingTheSpirits extends Quest
 			}
 			case "30631-3.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30631-5.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				takeItems(player, DEADMANS_FLESH, -1);
 				addExpAndSp(player, 600000000, 144000);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}

@@ -455,6 +455,7 @@
 		<!-- P./ M. Def. +25, P./ M. Evasion. +1, Max HP/ MP/ CP +150, Speed +5, Atk. Spd./ Casting Spd. +10, Acquired XP/ SP +5%. Activates Dimensional Border Power Lv. 1 (increases attack power with a certain chance). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -464,6 +465,7 @@
 		<!-- P./ M. Def. +30, P./ M. Evasion. +2, Max HP/ MP/ CP +200, Speed +7, Atk. Spd./ Casting Spd. +15, Acquired XP/ SP +7%. Activates Dimensional Border Power Lv. 1 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 2 (temporarily increases Vital Point Attack Resistance). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -473,6 +475,7 @@
 		<!-- P./ M. Def. +35, P./ M. Evasion. +2, Max HP/ MP/ CP +250, Speed +7, Atk. Spd./ Casting Spd. +15, Acquired XP/ SP +10%. Activates Dimensional Border Power Lv. 2 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 3 (temporarily increases Vital Point Attack Resistance). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -482,6 +485,7 @@
 		<!-- P./ M. Def. +40, P./ M. Evasion. +2, Max HP/ MP/ CP +300, Speed +7, Atk. Spd./ Casting Spd. +15, Acquired XP/ SP +12%. Activates Dimensional Border Power Lv. 3 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 4 (temporarily increases Vital Point Attack Resistance). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -491,6 +495,7 @@
 		<!-- P./ M. Def. +45, P./ M. Evasion. +3, Max HP/ MP/ CP +400, Speed +8, Atk. Spd./ Casting Spd. +20, Acquired XP/ SP +15%. Activates Dimensional Border Power Lv. 4 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 5 (temporarily increases Vital Point Attack Resistance and decreases Received P./ M. Critical Damage). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -500,6 +505,7 @@
 		<!-- P./ M. Def. +50, P./ M. Evasion. +3, Max HP/ MP/ CP +500, Speed +8, Atk. Spd./ Casting Spd. +30, Acquired XP/ SP +17%. Activates Dimensional Border Power Lv. 5 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 6 (temporarily increases Vital Point Attack Resistance and decreases Received P./ M. Critical Damage). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -509,6 +515,7 @@
 		<!-- P./ M. Def. +70, P./ M. Evasion. +4, Max HP/ MP/ CP +1000, Speed +9, Atk. Spd. +40, Casting Spd. +50, Acquired XP/ SP +20%. Activates Dimensional Border Power Lv. 6 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 7 (temporarily increases Vital Point Attack Resistance and decreases Received P./ M. Critical Damage). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -518,6 +525,7 @@
 		<!-- P./ M. Def. +80, P./ M. Evasion. +4, Max HP/ MP/ CP +1300, Speed +9, Atk. Spd. +40, Casting Spd. +65, Acquired XP/ SP +25%. Activates Dimensional Border Power Lv. 7 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 8 (temporarily increases Vital Point Attack Resistance and M. Damage Resistance, decreases Received P./ M. Critical Damage). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -527,6 +535,7 @@
 		<!-- P./ M. Def. +90, P./ M. Evasion. +4, Max HP/ MP/ CP +1600, Speed +9, Atk. Spd. +50, Casting Spd. +80, Acquired XP/ SP +30%. Activates Dimensional Border Power Lv. 8 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 9 (temporarily increases Vital Point Attack Resistance and M. Damage Resistance, decreases Received P./ M. Critical Damage). Can be upgraded by Alchemist Veruti in Giran. The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -536,6 +545,7 @@
 		<!-- P./ M. Def. +100, P./ M. Evasion. +5, Max HP/ MP/ CP +2000, Speed +10, Atk. Spd. +50, Casting Spd. +100, Acquired XP/ SP +40%. Activates Dimensional Border Power Lv. 9 (increases attack power with a certain chance). Allows use of Dimensional Guard Lv. 10 (temporarily increases Vital Point Attack Resistance and M. Damage Resistance, decreases Received P./ M. Critical Damage). Allows use of Dimensional Barrier (for 15 sec. defends from 10 attacks). The effect doesn't stack with that of Talisman of Border, the Dimensional Talisman effect takes precedence. -->
 		<set name="icon" val="icon.bm_dimension_tallisman" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />

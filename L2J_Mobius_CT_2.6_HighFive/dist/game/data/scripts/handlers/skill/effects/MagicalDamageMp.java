@@ -18,7 +18,7 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -28,16 +28,30 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Magical damage MP effect.
+ * Handles the application of magical damage based on the target's {@code mp} stat.<br>
+ * This effect is used to calculate and apply damage for specific skills.
  * @author Adry_85
  */
 public class MagicalDamageMp extends AbstractEffect
 {
-	public MagicalDamageMp(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code MagicalDamageMp} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public MagicalDamageMp(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Determines if the magical damage effect can be successfully applied.<br>
+	 * It checks for MP blocks and specific duelist fury conditions.<br>
+	 * It also validates if the magic hit is successful based on formulas.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @return {@code true} if the effect succeeds, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
@@ -67,20 +81,39 @@ public class MagicalDamageMp extends AbstractEffect
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MAGICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if this effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic when the effect starts.<br>
+	 * It calculates and applies mana damage to the target.<br>
+	 * It also sends messages to players if they are involved.
+	 * @param effector The creature who uses the skill.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill being used.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector.isAlikeDead())
 		{
@@ -95,7 +128,7 @@ public class MagicalDamageMp extends AbstractEffect
 		final double mp = (damage > effected.getCurrentMp() ? effected.getCurrentMp() : damage);
 		if (damage > 0)
 		{
-			effected.stopEffectsOnDamage(true);
+			effected.stopEffectsOnDamage();
 			effected.setCurrentMp(effected.getCurrentMp() - mp);
 		}
 		

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
@@ -50,7 +54,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SkillCoolTime;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @author godson, GodKratos, Pere, DS
+ * Provides a base framework for managing olympiad game logic.<br>
+ * This {@code AbstractOlympiadGame} class handles core mechanics shared by different types of olympiads.
+ * @author godson, GodKratos, Pere, DS, Mobius
  */
 public abstract class AbstractOlympiadGame
 {
@@ -71,27 +77,53 @@ public abstract class AbstractOlympiadGame
 	protected boolean _aborted = false;
 	protected final int _stadiumId;
 	
+	/**
+	 * Initializes a new instance of an olympiad game.<br>
+	 * Sets the unique stadium identifier for this game.
+	 * @param id The unique identification number for the stadium.
+	 */
 	protected AbstractOlympiadGame(int id)
 	{
 		_stadiumId = id;
 	}
 	
+	/**
+	 * Checks if the olympiad game has been cancelled.
+	 * @return {@code true} if the game was aborted, {@code false} otherwise.
+	 */
 	public boolean isAborted()
 	{
 		return _aborted;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the stadium.<br>
+	 * This ID identifies which specific arena is being used.
+	 * @return The {@code int} value of the stadium ID.
+	 */
 	public int getStadiumId()
 	{
 		return _stadiumId;
 	}
 	
+	/**
+	 * Initializes the start time of the competition.<br>
+	 * Checks if the competition has been aborted.
+	 * @return {@code true} if the competition is not aborted, {@code false} otherwise.
+	 */
 	protected boolean makeCompetitionStart()
 	{
 		_startTime = System.currentTimeMillis();
 		return !_aborted;
 	}
 	
+	/**
+	 * Adds a specific amount of points to a {@code Participant}.<br>
+	 * This method updates the participant's statistics.<br>
+	 * It also broadcasts a system message to all players.
+	 * @param par The {@code Participant} receiving the points.
+	 * @param points The number of points to add.
+	 */
 	protected void addPointsToParticipant(Participant par, int points)
 	{
 		par.updateStat(POINTS, points);
@@ -101,6 +133,12 @@ public abstract class AbstractOlympiadGame
 		broadcastPacket(sm);
 	}
 	
+	/**
+	 * Subtracts a specific amount of points from a participant.<br>
+	 * This method updates the {@code Participant} statistics and broadcasts a system message to all players.
+	 * @param par The {@code Participant} whose points will be reduced.
+	 * @param points The number of points to remove from the participant.
+	 */
 	protected void removePointsFromParticipant(Participant par, int points)
 	{
 		par.updateStat(POINTS, -points);
@@ -111,9 +149,11 @@ public abstract class AbstractOlympiadGame
 	}
 	
 	/**
-	 * Function return null if player passed all checks or SystemMessage with reason for broadcast to opponent(s).
-	 * @param player
-	 * @return
+	 * Checks if a {@code Player} meets the requirements to participate in an olympiad.<br>
+	 * It validates the player status, class type, equipment, and inventory weight.<br>
+	 * If any requirement is failed, it sends a notification to the player and returns a cancellation message.
+	 * @param player The {@code Player} to check.
+	 * @return A {@code SystemMessage} if requirements are not met, or {@code null} if they are satisfied.
 	 */
 	protected static SystemMessage checkDefaulted(Player player)
 	{
@@ -128,7 +168,7 @@ public abstract class AbstractOlympiadGame
 		}
 		
 		// safety precautions
-		if (player.inObserverMode())
+		if (player.getObserverMode().isActive())
 		{
 			return new SystemMessage(SystemMessageId.YOUR_OPPONENT_DOES_NOT_MEET_THE_REQUIREMENTS_TO_DO_BATTLE_THE_MATCH_HAS_BEEN_CANCELLED);
 		}
@@ -137,6 +177,14 @@ public abstract class AbstractOlympiadGame
 		if (player.isDead())
 		{
 			sm = new SystemMessage(SystemMessageId.C1_IS_CURRENTLY_DEAD_AND_CANNOT_PARTICIPATE_IN_THE_OLYMPIAD);
+			sm.addPcName(player);
+			player.sendPacket(sm);
+			return new SystemMessage(SystemMessageId.YOUR_OPPONENT_DOES_NOT_MEET_THE_REQUIREMENTS_TO_DO_BATTLE_THE_MATCH_HAS_BEEN_CANCELLED);
+		}
+		
+		if (player.isTeleporting())
+		{
+			sm = new SystemMessage(SystemMessageId.C1_IS_CURRENTLY_TELEPORTING_AND_CANNOT_PARTICIPATE_IN_THE_OLYMPIAD);
 			sm.addPcName(player);
 			player.sendPacket(sm);
 			return new SystemMessage(SystemMessageId.YOUR_OPPONENT_DOES_NOT_MEET_THE_REQUIREMENTS_TO_DO_BATTLE_THE_MATCH_HAS_BEEN_CANCELLED);
@@ -159,7 +207,7 @@ public abstract class AbstractOlympiadGame
 			return new SystemMessage(SystemMessageId.YOUR_OPPONENT_DOES_NOT_MEET_THE_REQUIREMENTS_TO_DO_BATTLE_THE_MATCH_HAS_BEEN_CANCELLED);
 		}
 		
-		if (!player.isInventoryUnder90(true))
+		if (!player.isInventoryUnder90(true) || (player.getWeightPenalty() >= 3))
 		{
 			sm = new SystemMessage(SystemMessageId.C1_DOES_NOT_MEET_THE_PARTICIPATION_REQUIREMENTS_AS_THE_INVENTORY_WEIGHT_SLOT_IS_FILLED_BEYOND_80);
 			sm.addPcName(player);
@@ -170,6 +218,15 @@ public abstract class AbstractOlympiadGame
 		return null;
 	}
 	
+	/**
+	 * Moves a participant to a specific arena location.<br>
+	 * This method updates the player status and teleports them to the target instance.
+	 * @param par The {@code Participant} being moved.
+	 * @param loc The destination {@code Location}.
+	 * @param id The unique identifier for the olympiad game.
+	 * @param instance The {@code Instance} where the player will be teleported.
+	 * @return {@code true} if the teleport was successful, {@code false} otherwise.
+	 */
 	protected static boolean portPlayerToArena(Participant par, Location loc, int id, Instance instance)
 	{
 		final Player player = par.getPlayer();
@@ -193,7 +250,7 @@ public abstract class AbstractOlympiadGame
 			player.setOlympiadStart(false);
 			player.setOlympiadSide(par.getSide());
 			player.teleToLocation(loc, instance);
-			player.sendPacket(new ExOlympiadMode(2));
+			player.sendPacket(new ExOlympiadMode(OlympiadMode.RED));
 		}
 		catch (Exception e)
 		{
@@ -204,6 +261,13 @@ public abstract class AbstractOlympiadGame
 		return true;
 	}
 	
+	/**
+	 * Cleans up the player's status and effects after an olympiad.<br>
+	 * This method removes buffs, clan skills, and active casts.<br>
+	 * It also restores the player's health and mana resources.
+	 * @param player The {@code Player} to be cleaned.
+	 * @param removeParty Whether to remove the player from their current {@code Party}.
+	 */
 	protected void removals(Player player, boolean removeParty)
 	{
 		try
@@ -272,7 +336,7 @@ public abstract class AbstractOlympiadGame
 			}
 			
 			// stop any cubic that has been given by other player.
-			player.stopCubicsByOthers();
+			player.getCubicList().stopByOthers();
 			
 			// Remove player from his party.
 			if (removeParty)
@@ -299,6 +363,7 @@ public abstract class AbstractOlympiadGame
 				if (skill.getReuseDelay() <= 900000)
 				{
 					player.enableSkill(skill);
+					player.removeTimeStamp(skill);
 				}
 			}
 			
@@ -311,6 +376,12 @@ public abstract class AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Resets the status and effects of a {@code Player}.<br>
+	 * This method stops active attacks, casts, and special effects.<br>
+	 * It also restores health, mana, and CP values for the player and their summons.
+	 * @param player The {@code Player} instance to be cleaned.
+	 */
 	protected void cleanEffects(Player player)
 	{
 		try
@@ -371,6 +442,12 @@ public abstract class AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Resets the status of a {@code Player} after an olympiad event.<br>
+	 * This method removes olympiad modes and restores clan skills.<br>
+	 * It also heals the player to their maximum values.
+	 * @param player The {@code Player} whose status needs to be reset.
+	 */
 	protected void playerStatusBack(Player player)
 	{
 		try
@@ -384,7 +461,7 @@ public abstract class AbstractOlympiadGame
 			player.setOlympiadStart(false);
 			player.setOlympiadSide(-1);
 			player.setOlympiadGameId(-1);
-			player.sendPacket(new ExOlympiadMode(0));
+			player.sendPacket(new ExOlympiadMode(OlympiadMode.NONE));
 			
 			// Add Clan Skills
 			final Clan clan = player.getClan();
@@ -429,6 +506,12 @@ public abstract class AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Teleports a player back to their last known location.<br>
+	 * This method checks if the {@code Player} is not {@code null}.<br>
+	 * It also verifies that the {@code Location} data exists before moving them.
+	 * @param player The {@code Player} object to teleport back.
+	 */
 	protected void portPlayerBack(Player player)
 	{
 		if (player == null)
@@ -446,6 +529,13 @@ public abstract class AbstractOlympiadGame
 	}
 	
 	// XXX: ML2 Rewards ForGlory, ForHonor and ForVictory quests
+	/**
+	 * This method rewards the {@code Player} with items for specific quests.<br>
+	 * It checks the progress of quest {@code Q10813_ForGlory} and {@code Q10819_ForHonor}.<br>
+	 * Items are granted if the player meets the required conditions.<br>
+	 * The quest state is updated once the maximum item count is reached.
+	 * @param player The {@code Player} who will receive the rewards.
+	 */
 	public static void rewardQuests(Player player)
 	{
 		final QuestState qs = player.getQuestState("Q10813_ForGlory");
@@ -470,6 +560,13 @@ public abstract class AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Gives a list of items to a specific player as a reward.<br>
+	 * This method updates the player inventory and sends a notification message.<br>
+	 * It handles errors internally by logging warnings.
+	 * @param player The {@code Player} who will receive the rewards.
+	 * @param list The {@code List} of {@code ItemHolder} objects to be given.
+	 */
 	public static void rewardParticipant(Player player, List<ItemHolder> list)
 	{
 		if ((player == null) || !player.isOnline() || list.isEmpty())

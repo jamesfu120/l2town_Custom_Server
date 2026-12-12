@@ -26,21 +26,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerPkCount.
+ * Checks if a player has killed a specific number of other players.<br>
+ * This condition is used to verify the kill count of a {@code Player} entity.
  */
 public class ConditionPlayerPkCount extends Condition
 {
 	public int _pk;
 	
 	/**
-	 * Instantiates a new condition player pk count.
-	 * @param pk the pk
+	 * Creates a new instance of {@code ConditionPlayerPkCount}.<br>
+	 * This constructor sets the required player kill count.
+	 * @param pk The number of kills required to satisfy the condition.
 	 */
 	public ConditionPlayerPkCount(int pk)
 	{
 		_pk = pk;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the required PK kill count.<br>
+	 * This method verifies that the {@code Player} has killed a number of targets less than or equal to {@code _pk}.<br>
+	 * It returns {@code false} if the {@code effector} is not a {@code Player}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

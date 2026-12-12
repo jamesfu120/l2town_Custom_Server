@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a percentage-based resistance to real damage.<br>
+ * This effect modifies the {@code Stat} values associated with real damage reduction.
  * @author Mobius
  */
 public class RealDamageResist extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code RealDamageResist} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public RealDamageResist(StatSet params)
 	{
 		super(params, Stat.REAL_DAMAGE_RESIST);

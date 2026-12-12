@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.data.xml.EnchantChallengePointData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This class manages the challenge points associated with a {@code Player}.<br>
+ * It handles the persistence and retrieval of these points from the database.<br>
+ * Use this class to track progress for specific game mechanics like enchanting.
  * @author Serenitty
  */
 public class ChallengePoint
@@ -56,6 +59,11 @@ public class ChallengePoint
 		-1,
 	};
 	
+	/**
+	 * Creates a new {@code ChallengePoint} instance for a specific player.<br>
+	 * This constructor initializes the owner and sets default values for points.
+	 * @param owner The {@code Player} who owns these challenge points.
+	 */
 	public ChallengePoint(Player owner)
 	{
 		_owner = owner;
@@ -63,6 +71,11 @@ public class ChallengePoint
 		_nowPoint = 0;
 	}
 	
+	/**
+	 * Saves the current challenge points to the database.<br>
+	 * This method updates both standard points and recharge values for the {@code Player}.<br>
+	 * It uses batch processing to improve performance during the save operation.
+	 */
 	public void storeChallengePoints()
 	{
 		// LOGGER.info("Storing Challenge Points for " + _owner);
@@ -110,14 +123,20 @@ public class ChallengePoint
 		}
 	}
 	
+	/**
+	 * Loads the challenge points and recharge data from the database.<br>
+	 * This method clears existing local maps and populates them with values<br>
+	 * associated with the {@code Player} owner.
+	 */
 	public void restoreChallengePoints()
 	{
 		_challengePoints.clear();
 		try (Connection con = DatabaseFactory.getConnection())
 		{
+			final int objectId = _owner.getObjectId();
 			try (PreparedStatement ps = con.prepareStatement(RESTORE_CHALLENGE_POINTS))
 			{
-				ps.setInt(1, _owner.getObjectId());
+				ps.setInt(1, objectId);
 				try (ResultSet rs = ps.executeQuery())
 				{
 					while (rs.next())
@@ -132,7 +151,7 @@ public class ChallengePoint
 			_challengePointsRecharges.clear();
 			try (PreparedStatement ps = con.prepareStatement(RESTORE_CHALLENGE_POINTS_RECHARGES))
 			{
-				ps.setInt(1, _owner.getObjectId());
+				ps.setInt(1, objectId);
 				try (ResultSet rs = ps.executeQuery())
 				{
 					while (rs.next())
@@ -161,6 +180,11 @@ public class ChallengePoint
 		// LOGGER.info("Restored Challenge Points for " + _owner);
 	}
 	
+	/**
+	 * Retrieves the current number of challenge points.<br>
+	 * This method resets the internal {@code _nowPoint} value to {@code 0} after retrieval.
+	 * @return The number of points retrieved before resetting.
+	 */
 	public int getNowPoint()
 	{
 		final int nowPoint = _nowPoint;
@@ -168,6 +192,11 @@ public class ChallengePoint
 		return nowPoint;
 	}
 	
+	/**
+	 * Retrieves the current group value.<br>
+	 * This method resets {@code _nowGroup} to {@code 0} after retrieval.
+	 * @return The previous value of {@code _nowGroup}.
+	 */
 	public int getNowGroup()
 	{
 		final int nowGroup = _nowGroup;
@@ -175,21 +204,43 @@ public class ChallengePoint
 		return nowGroup;
 	}
 	
+	/**
+	 * Updates the current group identifier.<br>
+	 * This method sets the value of {@code _nowGroup}.
+	 * @param val The new group value to assign.
+	 */
 	public void setNowGroup(int val)
 	{
 		_nowGroup = val;
 	}
 	
+	/**
+	 * Updates the current number of challenge points.<br>
+	 * This method sets the {@code _nowPoint} field to a new value.
+	 * @param val The new point value to set.
+	 */
 	public void setNowPoint(int val)
 	{
 		_nowPoint = val;
 	}
 	
+	/**
+	 * Retrieves the map of all challenge points.<br>
+	 * The keys represent group IDs and the values represent point amounts.
+	 * @return a {@code Map<Integer, Integer>} containing the challenge points.
+	 */
 	public Map<Integer, Integer> getChallengePoints()
 	{
 		return _challengePoints;
 	}
 	
+	/**
+	 * Retrieves the number of recharge points for a specific group and option.<br>
+	 * It returns {@code 0} if no recharges are found or the group does not exist.
+	 * @param groupId The unique identifier for the challenge point group.
+	 * @param optionIndex The index of the specific recharge option.
+	 * @return The total count of available recharge points.
+	 */
 	public int getChallengePointsRecharges(int groupId, int optionIndex)
 	{
 		final Map<Integer, Integer> options = _challengePointsRecharges.get(groupId);
@@ -201,6 +252,14 @@ public class ChallengePoint
 		return 0;
 	}
 	
+	/**
+	 * Adds a specific amount of recharge points to a group and option.<br>
+	 * This method updates the internal map for the given {@code groupId}.<br>
+	 * If the {@code optionIndex} does not exist, it is created with the provided {@code amount}.
+	 * @param groupId The unique identifier for the challenge point group.
+	 * @param optionIndex The specific index of the recharge option.
+	 * @param amount The number of points to add to the current total.
+	 */
 	public void addChallengePointsRecharge(int groupId, int optionIndex, int amount)
 	{
 		Map<Integer, Integer> options = _challengePointsRecharges.get(groupId);
@@ -213,17 +272,34 @@ public class ChallengePoint
 		options.compute(optionIndex, (_, v) -> v == null ? amount : v + amount);
 	}
 	
+	/**
+	 * Updates the pending recharge data for a specific group and option.<br>
+	 * This method stores the provided values into the internal pending recharge array.
+	 * @param groupId The unique identifier for the challenge point group.
+	 * @param optionIndex The index of the specific option to be recharged.
+	 */
 	public void setChallengePointsPendingRecharge(int groupId, int optionIndex)
 	{
 		_challengePointsPendingRecharge[0] = groupId;
 		_challengePointsPendingRecharge[1] = optionIndex;
 	}
 	
+	/**
+	 * Retrieves the list of pending challenge point recharges.<br>
+	 * This method returns an array containing the data for all pending recharges.
+	 * @return an {@code int[]} array representing the pending recharge values.
+	 */
 	public int[] getChallengePointsPendingRecharge()
 	{
 		return _challengePointsPendingRecharge;
 	}
 	
+	/**
+	 * This method prepares the challenge point data for a player.<br>
+	 * It creates an array of {@code ChallengePointInfoHolder} objects based on the current points.<br>
+	 * Each object contains the group ID and recharge counts for different options.
+	 * @return An array of {@code ChallengePointInfoHolder} containing all initialized challenge point information.
+	 */
 	public ChallengePointInfoHolder[] initializeChallengePoints()
 	{
 		final Map<Integer, Integer> challengePoints = getChallengePoints();
@@ -245,6 +321,13 @@ public class ChallengePoint
 		return info;
 	}
 	
+	/**
+	 * Checks if adding a specific amount of points is allowed.<br>
+	 * This method verifies that the new total does not exceed the maximum limit.
+	 * @param categoryId The unique identifier for the point category.
+	 * @param points The number of points to be added.
+	 * @return {@code true} if the addition is valid, {@code false} otherwise.
+	 */
 	public boolean canAddPoints(int categoryId, int points)
 	{
 		final int totalPoints = _challengePoints.getOrDefault(categoryId, 0) + points;

@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of increasing a character's maximum magic critical rate.<br>
+ * It modifies the {@code Stat} value associated with magic critical limits.
  * @author fruit
  */
 public class AddMaxMagicCriticalRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code AddMaxMagicCriticalRate}.<br>
+	 * This effect adds to the maximum magic critical rate.<br>
+	 * It uses the provided statistics from the {@code StatSet}.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public AddMaxMagicCriticalRate(StatSet params)
 	{
 		super(params, Stat.ADD_MAX_MAGIC_CRITICAL_RATE);

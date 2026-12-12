@@ -1,5 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="dion01_qm2223_01" minZ="-3560" maxZ="-3160">
+				<node x="67572" y="166920" />
+				<node x="69300" y="165652" />
+				<node x="70464" y="168184" />
+				<node x="67880" y="169416" />
+			</territory>
+		</territories>
+		<npc id="20781" count="1" respawnTime="3min" /> <!-- Delu Lizardman Shaman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran01_qm2223_01" minZ="-3684" maxZ="-3284">
+				<node x="75020" y="165688" />
+				<node x="75892" y="165920" />
+				<node x="75932" y="166212" />
+				<node x="74872" y="166096" />
+			</territory>
+		</territories>
+		<npc id="27097" count="2" respawnTime="3min" /> <!-- Singing Flower of Darkness - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_21_026" minZ="-3880" maxZ="-2430">
+				<node x="85341" y="129445" />
+				<node x="97953" y="128097" />
+				<node x="97721" y="130709" />
+				<node x="86209" y="130777" />
+			</territory>
+		</territories>
+		<npc id="20267" count="3" respawnTime="60sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="3" respawnTime="60sec" /> <!-- Breka Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_21_027" minZ="-2916" maxZ="-2316">
+				<node x="76101" y="121849" />
+				<node x="78345" y="122737" />
+				<node x="79049" y="125485" />
+				<node x="75905" y="125625" />
+				<node x="75181" y="123885" />
+			</territory>
+		</territories>
+		<npc id="20269" count="2" respawnTime="60sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="2" respawnTime="60sec" /> <!-- Breka Orc Prefect -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_21_028" minZ="-2403" maxZ="-2003">
+				<node x="77932" y="120264" />
+				<node x="80104" y="119800" />
+				<node x="80792" y="122540" />
+				<node x="79252" y="122776" />
+				<node x="77168" y="121180" />
+			</territory>
+		</territories>
+		<npc id="20269" count="2" respawnTime="60sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="2" respawnTime="60sec" /> <!-- Breka Orc Prefect -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_21_029" minZ="-2356" maxZ="-1956">
+				<node x="79164" y="122916" />
+				<node x="80864" y="122668" />
+				<node x="83788" y="123808" />
+				<node x="81900" y="125160" />
+				<node x="80088" y="124628" />
+			</territory>
+		</territories>
+		<npc id="20269" count="2" respawnTime="60sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="1" respawnTime="60sec" /> <!-- Breka Orc Prefect -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_21_030" minZ="-2885" maxZ="-2485">
+				<node x="79654" y="125828" />
+				<node x="82674" y="126260" />
+				<node x="81958" y="127020" />
+				<node x="80530" y="127132" />
+			</territory>
+		</territories>
+		<npc id="20270" count="1" respawnTime="60sec" /> <!-- Breka Orc Prefect -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_21_031" minZ="-2730" maxZ="-2330">
+				<node x="83873" y="124875" />
+				<node x="85917" y="125487" />
+				<node x="85373" y="126891" />
+				<node x="82661" y="126067" />
+			</territory>
+		</territories>
+		<npc id="20269" count="1" respawnTime="60sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="1" respawnTime="60sec" /> <!-- Breka Orc Prefect -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_21_035" minZ="-2770" maxZ="-2270">
+				<node x="93950" y="122833" />
+				<node x="94570" y="123417" />
+				<node x="94466" y="125521" />
+				<node x="93170" y="126373" />
+				<node x="91574" y="125445" />
+				<node x="91058" y="124177" />
+				<node x="92742" y="122761" />
+			</territory>
+		</territories>
+		<npc id="20271" count="4" respawnTime="60sec" /> <!-- Breka Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_22_003" minZ="-3785" maxZ="-3185">
+				<node x="87482" y="131194" />
+				<node x="96118" y="131206" />
+				<node x="93554" y="133302" />
+				<node x="88718" y="133330" />
+			</territory>
+		</territories>
+		<npc id="20267" count="2" respawnTime="60sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="2" respawnTime="60sec" /> <!-- Breka Orc Archer -->
+	</spawn>
 	<spawn name="GiranMonsterSpawns">
 		<group>
 			<npc id="20832" x="40355" y="196013" z="-4696" heading="0" respawnTime="55sec" /> <!-- Zaken's Pikeman -->
@@ -16,24 +138,13 @@
 			<npc id="21607" x="40632" y="195532" z="-4660" heading="50306" respawnTime="180sec" /> <!-- Nephilim Cardinal -->
 			<npc id="20271" x="78520" y="120088" z="-2320" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
 			<npc id="20271" x="78823" y="120978" z="-2320" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
-			<npc id="20269" x="78923" y="120444" z="-2320" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
-			<npc id="20269" x="78520" y="120444" z="-2320" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
-			<npc id="20270" x="78722" y="120800" z="-2320" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
-			<npc id="20270" x="78318" y="120444" z="-2320" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
 			<npc id="20271" x="80312" y="122260" z="-2380" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
 			<npc id="20271" x="81117" y="121904" z="-2380" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
 			<npc id="20271" x="80514" y="122616" z="-2380" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
-			<npc id="20269" x="80816" y="122794" z="-2380" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
-			<npc id="20269" x="80716" y="122972" z="-2380" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
 			<npc id="20270" x="80915" y="122260" z="-2380" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
-			<npc id="20270" x="80413" y="122794" z="-2380" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
 			<npc id="20270" x="80312" y="122616" z="-2380" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
 			<npc id="20271" x="76690" y="122704" z="-2828" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
 			<npc id="20271" x="77495" y="123060" z="-2828" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
-			<npc id="20269" x="77193" y="122526" z="-2828" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
-			<npc id="20269" x="76992" y="122526" z="-2828" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
-			<npc id="20270" x="77193" y="122882" z="-2828" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
-			<npc id="20270" x="77194" y="123238" z="-2828" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
 			<npc id="20267" x="77968" y="126918" z="-3764" heading="0" respawnTime="33sec" /> <!-- Breka Orc -->
 			<npc id="20267" x="78638" y="127137" z="-3457" heading="49341" respawnTime="33sec" /> <!-- Breka Orc -->
 			<npc id="20267" x="78090" y="128285" z="-3457" heading="33473" respawnTime="33sec" /> <!-- Breka Orc -->
@@ -43,11 +154,8 @@
 			<npc id="20268" x="80866" y="128505" z="-3457" heading="6044" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20271" x="80352" y="125924" z="-2884" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
 			<npc id="20269" x="80956" y="125568" z="-2884" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
-			<npc id="20270" x="80453" y="126102" z="-2884" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
 			<npc id="20271" x="85392" y="125442" z="-2728" heading="0" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
 			<npc id="20269" x="85896" y="125976" z="-2728" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
-			<npc id="20269" x="85291" y="125620" z="-2728" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
-			<npc id="20270" x="85695" y="125976" z="-2728" heading="0" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
 			<npc id="20267" x="83421" y="129722" z="-3553" heading="9857" respawnTime="33sec" /> <!-- Breka Orc -->
 			<npc id="20267" x="82778" y="128776" z="-3457" heading="57913" respawnTime="33sec" /> <!-- Breka Orc -->
 			<npc id="20267" x="82117" y="129250" z="-3536" heading="54503" respawnTime="33sec" /> <!-- Breka Orc -->
@@ -57,22 +165,12 @@
 			<npc id="20267" x="87897" y="128738" z="-3640" heading="60422" respawnTime="33sec" /> <!-- Breka Orc -->
 			<npc id="20267" x="83157" y="126986" z="-2893" heading="40762" respawnTime="33sec" /> <!-- Breka Orc -->
 			<npc id="20267" x="85533" y="129110" z="-3788" heading="0" respawnTime="33sec" /> <!-- Breka Orc -->
-			<npc id="20267" x="85881" y="129517" z="-3516" heading="60789" respawnTime="33sec" /> <!-- Breka Orc -->
 			<npc id="20268" x="84998" y="127661" z="-3013" heading="40265" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20268" x="86480" y="128285" z="-3020" heading="64467" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20268" x="84210" y="127542" z="-3020" heading="40960" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20268" x="87068" y="128102" z="-3044" heading="63192" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20267" x="92469" y="128540" z="-3680" heading="0" respawnTime="33sec" /> <!-- Breka Orc -->
-			<npc id="20267" x="91613" y="130336" z="-3628" heading="22190" respawnTime="33sec" /> <!-- Breka Orc -->
-			<npc id="20267" x="89873" y="129977" z="-3667" heading="30392" respawnTime="33sec" /> <!-- Breka Orc -->
 			<npc id="20267" x="93010" y="128103" z="-3561" heading="34826" respawnTime="33sec" /> <!-- Breka Orc -->
-			<npc id="20268" x="92781" y="129718" z="-3628" heading="7819" respawnTime="33sec" /> <!-- Breka Orc Archer -->
-			<npc id="20268" x="90698" y="129265" z="-3628" heading="41238" respawnTime="33sec" /> <!-- Breka Orc Archer -->
-			<npc id="20268" x="91794" y="128953" z="-3628" heading="58995" respawnTime="33sec" /> <!-- Breka Orc Archer -->
-			<npc id="20271" x="92475" y="123188" z="-2450" heading="56649" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
-			<npc id="20271" x="93793" y="125018" z="-2450" heading="7736" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
-			<npc id="20271" x="93058" y="123939" z="-2450" heading="25588" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
-			<npc id="20271" x="94101" y="123588" z="-2450" heading="49934" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
 			<npc id="20269" x="92795" y="123398" z="-2780" heading="0" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
 			<npc id="20269" x="91750" y="124001" z="-2450" heading="25886" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
 			<npc id="20269" x="92073" y="124243" z="-2450" heading="32768" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
@@ -92,16 +190,9 @@
 			<npc id="20268" x="77280" y="131469" z="-3678" heading="57298" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20269" x="89259" y="131453" z="-3669" heading="27207" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
 			<npc id="20270" x="89021" y="132824" z="-3627" heading="10161" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
-			<npc id="20267" x="91355" y="131730" z="-3700" heading="0" respawnTime="33sec" /> <!-- Breka Orc -->
-			<npc id="20267" x="93664" y="131388" z="-3594" heading="53557" respawnTime="33sec" /> <!-- Breka Orc -->
-			<npc id="20268" x="92343" y="133190" z="-3651" heading="13318" respawnTime="33sec" /> <!-- Breka Orc Archer -->
-			<npc id="20268" x="92103" y="131999" z="-3649" heading="41413" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20781" x="68742" y="165652" z="-3560" heading="0" respawnTime="30sec" /> <!-- Delu Lizardman Shaman -->
-			<npc id="20781" x="68943" y="166008" z="-3560" heading="0" respawnTime="30sec" /> <!-- Delu Lizardman Shaman -->
 			<npc id="20781" x="68440" y="165830" z="-3560" heading="0" respawnTime="30sec" /> <!-- Delu Lizardman Shaman -->
 			<npc id="27097" x="75152" y="165688" z="-3684" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Darkness - Quest Monster -->
-			<npc id="27097" x="75655" y="165866" z="-3684" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Darkness - Quest Monster -->
-			<npc id="27097" x="75555" y="166044" z="-3684" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Darkness - Quest Monster -->
 		</group>
 	</spawn>
 </list>

@@ -854,6 +854,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27754" name="Vintage Casket" additionalName="Dungeon" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Seven Signs' Energy, Bottle of Orfen's Soul/ Queen Ant's Soul/ Baium's Soul/ Antharas' Soul/ Valakas' Soul, Freya's Stone: Enchant R-grade Armor/ Weapon, Windy Stone: Enchant R-grade Armor/ Weapon, Package: Lesser Giant's Stone: Enchant R-grade Armor/ Weapon, Package: Blessed Stone: Enchant R-grade Armor/ Weapon, Blessed High-grade Stone: Enchant R-grade Armor/ Weapon, Blessed Scroll: Enchant R-grade Armor/ Weapon, Giant's Scroll: Enchant R-grade Weapon/ Armor, Package: Blessed Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Package: Scroll: Enchant R-grade Weapon, Package: Scroll: Enchant R-grade Armor (3 pcs.), Wondrous Casket, Destruction Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -862,6 +863,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27755" name="Shabby Casket" additionalName="Dungeon" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Life Stone: Giant's Power, Package: +7 Elemental Shirt, Package: Seed Talisman Upgrade, Immortal Scroll/ Chapter 1, Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100% (30-day), Package: Talisman of Annihilation Crafting, Package: Pa'agrio's Warm Breeze (1-hour), Vintage/ Wondrous Casket, Ghost Potion, Queen Ant/ Antharas/ Valakas/ Frintezza's Soul Fragment (10 pcs.), Package: Feather of Blessing (3 pcs.), Emperor's Growth Scroll (2 pcs.), Elcyum Powder (5 pcs.), R-grade Gemstone (5 pcs.). -->
@@ -870,6 +872,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27756" name="Package: +7 Shiny Elemental Shirt" type="EtcItem">
 		<!-- Double-click to get a +7 enchanted Shiny Elemental Shirt. The shirt acquired after opening the box cannot be dropped or exchanged. -->
@@ -878,6 +881,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27757" name="Package: +7 Physical Reflect Shirt" type="EtcItem">
 		<!-- Double-click to obtain +7 Physical Reflect Shirt. The shirt cannot be dropped or exchanged. -->
@@ -886,6 +890,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27758" name="Package: +7 Magical Reflect Shirt" type="EtcItem">
 		<!-- Double-click to obtain +7 Magical Reflect Shirt. The shirt cannot be dropped or exchanged. -->
@@ -894,6 +899,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27759" name="Package: +7 Pa'agrio's Shirt" type="EtcItem">
 		<!-- Double-click to get a +7 enchanted Pa'agrio's Shirt. The shirt acquired after opening the box cannot be dropped or exchanged. -->
@@ -902,6 +908,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27760" name="Package: +7 Sayha's Shirt" type="EtcItem">
 		<!-- Double-click to get a +7 enchanted Sayha's Shirt. The shirt acquired after opening the box cannot be dropped or exchanged. -->
@@ -910,6 +917,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27761" name="Package: +7 Eva's Shirt" type="EtcItem">
 		<!-- Double-click to get a +7 enchanted Eva's Shirt. The shirt acquired after opening the box cannot be dropped or exchanged. -->
@@ -918,6 +926,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27762" name="Package: +7 Maphr's Shirt" type="EtcItem">
 		<!-- Double-click to get a +7 enchanted Maphr's Shirt. The shirt acquired after opening the box cannot be dropped or exchanged. -->
@@ -926,6 +935,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27763" name="Shadai's Shiny Jewelry Box" type="EtcItem">
 		<!-- Double-click to get one of the following: La Vie En Rose's Vital Stone Chest, Garnet Chest, Tanzanite Chest, Cat's Eye Chest. -->

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to access a pledge recruitment board.<br>
+ * This packet allows players to view information regarding pledges and their requirements.
  * @author Sdw
  */
 public class RequestPledgeRecruitBoardAccess extends ClientPacket

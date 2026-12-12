@@ -54,6 +54,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="19" max="43" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -135,6 +137,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="20" max="48" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -212,6 +216,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="22" max="52" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -288,6 +294,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="25" max="58" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -364,6 +372,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="28" max="65" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -440,6 +450,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="31" max="73" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -516,6 +528,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="35" max="81" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -593,6 +607,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="38" max="89" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -774,7 +790,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="11.4" mp="2702" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="34" />
 				<run ground="174" />
@@ -810,6 +826,8 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2062" max="4811" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
@@ -841,7 +859,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="11.4" mp="2702" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="34" />
 				<run ground="174" />
@@ -882,6 +900,8 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2062" max="4811" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
@@ -913,7 +933,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="11.4" mp="2702" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="34" />
 				<run ground="174" />
@@ -954,6 +974,8 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2062" max="4811" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
@@ -981,7 +1003,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="11.4" mp="2702" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="174" />
@@ -1017,6 +1039,8 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2062" max="4811" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
@@ -1055,7 +1079,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="961280" hpRegen="11.4" mp="25848" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5554" magical="3728" />
+			<defence physical="5554" magical="3728" evasion="28" />
 			<speed>
 				<walk ground="27" />
 				<run ground="174" />
@@ -1092,6 +1116,8 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="3070" max="7160" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
@@ -1124,7 +1150,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="11.4" mp="2702" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="7113" magical="3254" />
+			<defence physical="7113" magical="3254" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1160,6 +1186,8 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2062" max="4811" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
@@ -1192,7 +1220,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="269158" hpRegen="11.4" mp="2702" mpRegen="30" />
 			<attack physical="104141" magical="9492" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="7113" magical="3254" />
+			<defence physical="7113" magical="3254" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1229,6 +1257,8 @@
 			<drop>
 				<group chance="0.11">
 					<item id="81342" min="1" max="1" chance="100" /> <!-- Aden's Treasure Chest -->
+				</group>
+				<group chance="70">
 					<item id="57" min="2062" max="4811" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.015">
@@ -1931,6 +1961,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="60" max="140" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -2005,6 +2037,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="55" max="129" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->

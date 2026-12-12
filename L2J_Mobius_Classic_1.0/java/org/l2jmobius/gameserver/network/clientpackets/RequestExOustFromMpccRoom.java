@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoom;
 import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoomType;
 
 /**
+ * Handles a request from the client to be removed from an MPCC matching room.<br>
+ * This packet is used when a player needs to leave or be kicked from a specific {@code MatchingRoom}.
  * @author jeremy
  */
 public class RequestExOustFromMpccRoom extends ClientPacket

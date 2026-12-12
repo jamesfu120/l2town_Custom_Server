@@ -276,6 +276,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="15519" toLevel="1" name="Summon Undead">
 		<!-- Summons real body. (Presentation) -->
@@ -344,7 +345,7 @@
 		<mpConsume>10</mpConsume>
 		<reuseDelay>4000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>-8000</power>
@@ -488,6 +489,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDefence">
 				<amount>-30</amount>
@@ -528,13 +530,13 @@
 		<mpInitialConsume>3</mpInitialConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>8000</reuseDelay>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -563,7 +565,7 @@
 			<value level="2">84</value>
 			<value level="3">85</value>
 		</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 		</effects>
@@ -589,6 +591,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15534" toLevel="1" name="Mutilate Body">
 		<!-- Cuts enemy for powerful damage. -->
@@ -746,6 +749,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15544" toLevel="2" name="Rush Attack">
 		<!-- Powerful rush attack on enemy. -->
@@ -915,6 +919,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>5000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -953,6 +958,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>7000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15560" toLevel="1" name="Hurricane Attack">
 		<!-- Swings a sword to Knock Back target and nearby enemies and inflict Bleed. Inflicted status: Debilitation. -->
@@ -965,6 +971,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="15561" toLevel="1" name="Connected Drain">
 		<!-- Inflicts Bleed and decreases HP for 5 sec. Inflicted status: Infection (Bleed, Poison). -->
@@ -977,6 +984,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15562" toLevel="1" name="Lethal Edge">
 		<!-- Instantly kills a party member. -->
@@ -1048,7 +1056,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="15567" toLevel="1" name="Aerial Yoke">
 		<!-- Aerial Yoke. -->
@@ -1102,6 +1110,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="15570" toLevel="1" name="Master Siege Shield">
 		<!-- Reflects 50% of received damage for 30 sec. -->
@@ -1185,7 +1194,7 @@
 		<mpConsume>100</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
-		<trait>KNOCKBACK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1438,7 +1447,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -1527,6 +1536,7 @@
 		<effectPoint>-574</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15596" toLevel="1" name="Presentation - Lindvior's Takeoff">
 		<!-- Lindvior takes off. -->

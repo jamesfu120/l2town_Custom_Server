@@ -41,7 +41,6 @@ import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.GrandBossManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -50,7 +49,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Anakim AI
+ * This class handles the artificial intelligence for the {@code Anakim} boss.<br>
+ * It manages combat behaviors and special mechanics for this specific entity.
  * @author LasTravel
  * @URL http://boards.lineage2.com/showpost.php?p=3386784&postcount=6<br>
  * @video http://www.youtube.com/watch?v=LecymFTJQzQ
@@ -336,6 +336,11 @@ public class Anakim extends Script
 	private static long _lastAction;
 	private static Npc _anakimBoss;
 	
+	/**
+	 * Initializes the {@code Anakim} boss entity.<br>
+	 * Registers all necessary event IDs and NPC interactions.<br>
+	 * Checks the current status of the boss to handle respawning logic.
+	 */
 	public Anakim()
 	{
 		addTalkId(ENTER_CUBIC, EXIST_CUBIC, ANAKIM_CUBIC);
@@ -354,7 +359,7 @@ public class Anakim extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("unlock_anakim", time, null, null);
+				startScriptTimer("unlock_anakim", time);
 			}
 			else
 			{
@@ -367,44 +372,20 @@ public class Anakim extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific game events for the Anakim boss.<br>
+	 * This method processes logic such as managing spawns and clearing timers.<br>
+	 * It also handles teleporting players based on the provided event string.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 * @return The result of the superclass {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
-			case "unlock_anakim":
-			{
-				GrandBossManager.getInstance().setStatus(ANAKIM, ALIVE);
-				break;
-			}
-			case "check_activity_task":
-			{
-				if ((_lastAction + 900000) < System.currentTimeMillis())
-				{
-					GrandBossManager.getInstance().setStatus(ANAKIM, ALIVE);
-					for (Creature creature : BOSS_ZONE.getCharactersInside())
-					{
-						if (creature != null)
-						{
-							if (creature.isNpc())
-							{
-								creature.deleteMe();
-							}
-							else if (creature.isPlayer())
-							{
-								creature.teleToLocation(MapRegionData.getInstance().getTeleToLocation(creature, TeleportWhereType.TOWN));
-							}
-						}
-					}
-					
-					startQuestTimer("end_anakim", 2000, null, null);
-				}
-				else
-				{
-					startQuestTimer("check_activity_task", 60000, null, null);
-				}
-				break;
-			}
 			case "spawn_remant":
 			{
 				Npc randomSpawn = null;
@@ -433,16 +414,62 @@ public class Anakim extends Script
 			}
 			case "cancel_timers":
 			{
-				final QuestTimer activityTimer = getQuestTimer("check_activity_task", null, null);
-				if (activityTimer != null)
-				{
-					activityTimer.cancel();
-				}
+				cancelScriptTimer("check_activity_task");
 				
-				final QuestTimer forceEnd = getQuestTimer("end_anakim", null, null);
-				if (forceEnd != null)
+				cancelScriptTimer("end_anakim");
+				break;
+			}
+			case "exist":
+			{
+				player.teleToLocation(TeleportWhereType.TOWN);
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Anakim boss.
+	 * @param event The name of the timer event to be processed.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "unlock_anakim":
+			{
+				GrandBossManager.getInstance().setStatus(ANAKIM, ALIVE);
+				break;
+			}
+			case "check_activity_task":
+			{
+				if ((_lastAction + 900000) < System.currentTimeMillis())
 				{
-					forceEnd.cancel();
+					GrandBossManager.getInstance().setStatus(ANAKIM, ALIVE);
+					for (Creature creature : BOSS_ZONE.getCharactersInside())
+					{
+						if (creature != null)
+						{
+							if (creature.isNpc())
+							{
+								creature.deleteMe();
+							}
+							else if (creature.isPlayer())
+							{
+								creature.teleToLocation(MapRegionData.getInstance().getTeleToLocation(creature, TeleportWhereType.TOWN));
+							}
+						}
+					}
+					
+					startScriptTimer("end_anakim", 2000);
+				}
+				else
+				{
+					startScriptTimer("check_activity_task", 60000);
 				}
 				break;
 			}
@@ -481,23 +508,25 @@ public class Anakim extends Script
 				}
 				break;
 			}
-			case "exist":
-			{
-				player.teleToLocation(TeleportWhereType.TOWN);
-				break;
-			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method checks for party requirements and level constraints before teleporting players.<br>
+	 * It also manages the spawning of the boss based on current game status.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML message or a custom response, or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		if ((npc.getId() == ENTER_CUBIC) || (npc.getId() == ANAKIM_CUBIC))
+		final int npcId = npc.getId();
+		if ((npcId == ENTER_CUBIC) || (npcId == ANAKIM_CUBIC))
 		{
 			final int _anakimStatus = GrandBossManager.getInstance().getStatus(ANAKIM);
-			if ((npc.getId() == ENTER_CUBIC) && (_anakimStatus > ALIVE))
+			if ((npcId == ENTER_CUBIC) && (_anakimStatus > ALIVE))
 			{
 				return "31101-01.html";
 			}
@@ -521,7 +550,8 @@ public class Anakim extends Script
 			
 			final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
 			
-			if ((members.size() < GrandBossConfig.ANAKIM_MIN_PLAYERS) || (members.size() > GrandBossConfig.ANAKIM_MAX_PLAYERS))
+			final int memberSize = members.size();
+			if ((memberSize < GrandBossConfig.ANAKIM_MIN_PLAYERS) || (memberSize > GrandBossConfig.ANAKIM_MAX_PLAYERS))
 			{
 				final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 				packet.setHtml(getHtm(player, "31101-02.html"));
@@ -545,17 +575,17 @@ public class Anakim extends Script
 			
 			for (Player member : members)
 			{
-				if (member.isInsideRadius3D(npc, 1000) && (npc.getId() == ENTER_CUBIC))
+				if (member.isInsideRadius3D(npc, 1000) && (npcId == ENTER_CUBIC))
 				{
 					member.teleToLocation(ENTER_LOC, true);
 				}
-				else if (member.isInsideRadius3D(npc, 1000) && (npc.getId() == ANAKIM_CUBIC))
+				else if (member.isInsideRadius3D(npc, 1000) && (npcId == ANAKIM_CUBIC))
 				{
 					member.teleToLocation(ENTER_ANAKIM_LOC, true);
 				}
 			}
 			
-			if ((_anakimStatus == ALIVE) && (npc.getId() == ENTER_CUBIC))
+			if ((_anakimStatus == ALIVE) && (npcId == ENTER_CUBIC))
 			{
 				GrandBossManager.getInstance().setStatus(ANAKIM, WAITING);
 				_spawns.clear();
@@ -567,16 +597,16 @@ public class Anakim extends Script
 				_remnants.clear();
 				notifyEvent("spawn_remant", null, null);
 				_lastAction = System.currentTimeMillis();
-				startQuestTimer("check_activity_task", 60000, null, null, true);
+				startScriptTimer("check_activity_task", 60000, true);
 			}
-			else if ((_anakimStatus == WAITING) && (npc.getId() == ANAKIM_CUBIC))
+			else if ((_anakimStatus == WAITING) && (npcId == ANAKIM_CUBIC))
 			{
 				GrandBossManager.getInstance().setStatus(ANAKIM, FIGHTING);
 				
 				// Spawn the rb
 				_anakimBoss = addSpawn(ANAKIM, 185080, -12613, -5499, 16550, false, 0);
 				GrandBossManager.getInstance().addBoss((GrandBoss) _anakimBoss);
-				startQuestTimer("end_anakim", 60 * 60000, null, null); // 1h
+				startScriptTimer("end_anakim", 60 * 60000); // 1h
 				if (!_remnants.isEmpty())
 				{
 					return "You must kill all minions before you can engage in a fight with Anakim.";
@@ -587,12 +617,27 @@ public class Anakim extends Script
 		return super.onTalk(npc, player);
 	}
 	
+	/**
+	 * Determines the HTML message to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the ID of the {@code Npc} followed by the .html extension.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for out-of-zone attacks and handles specific boss behaviors.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -621,10 +666,19 @@ public class Anakim extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for resetting boss states and spawning new entities.<br>
+	 * It updates timers and manages specific quest progression based on the kill.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the killing blow was dealt by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
-		if (npc.getId() == ANAKIM)
+		final int npcId = npc.getId();
+		if (npcId == ANAKIM)
 		{
 			notifyEvent("cancel_timers", null, null);
 			addSpawn(EXIST_CUBIC, 185082, -12606, -5499, 6133, false, 900000); // 15min
@@ -635,10 +689,10 @@ public class Anakim extends Script
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(ANAKIM, info);
 			
-			startQuestTimer("unlock_anakim", respawnTime, null, null);
-			startQuestTimer("end_anakim", 900000, null, null);
+			startScriptTimer("unlock_anakim", respawnTime);
+			startScriptTimer("end_anakim", 900000);
 		}
-		else if (npc.getId() == REMNANT)
+		else if (npcId == REMNANT)
 		{
 			_remnants.remove(npc);
 			if (_remnants.isEmpty())
@@ -648,6 +702,14 @@ public class Anakim extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic that occurs after a spell is completed.<br>
+	 * This method checks if specific conditions are met to trigger events.<br>
+	 * For example, it can notify the system when a remnant teleport skill finishes.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was targeted or involved.
+	 * @param skill The {@code Skill} that has just finished executing.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -657,6 +719,16 @@ public class Anakim extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a skill being cast.<br>
+	 * This method checks if specific minions should target the {@code caster}.<br>
+	 * It updates the {@code Npc} aggression and intention based on the skill type.
+	 * @param npc The {@code Npc} entity performing the action.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object being used.
+	 * @param targets A collection of {@code WorldObject} entities targeted by the skill.
+	 * @param isPet Whether the skill was cast by a pet.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isPet)
 	{
@@ -669,11 +741,28 @@ public class Anakim extends Script
 		}
 	}
 	
+	/**
+	 * Calculates the time required for the boss to respawn.<br>
+	 * It uses a specific schedule based on days and hours.
+	 * @return The total respawn time in seconds as an {@code int}.
+	 */
 	private int getRespawnTime()
 	{
 		return (int) calcReuseFromDays(0, 21, Calendar.TUESDAY, 0, 16, Calendar.SATURDAY);
 	}
 	
+	/**
+	 * Calculates the remaining time until a specific reuse event.<br>
+	 * It compares two different time points and returns the difference in milliseconds.<br>
+	 * The method ensures that if a date has already passed this week, it moves to the next week.
+	 * @param day1Minute The minute for the first time point.
+	 * @param day1Hour The hour for the first time point.
+	 * @param day1Day The day of the week for the first time point.
+	 * @param day2Minute The minute for the second time point.
+	 * @param day2Hour The hour for the second time point.
+	 * @param day2Day The day of the week for the second time point.
+	 * @return The number of milliseconds remaining until the earliest valid time point.
+	 */
 	private long calcReuseFromDays(int day1Minute, int day1Hour, int day1Day, int day2Minute, int day2Hour, int day2Day)
 	{
 		final Calendar now = Calendar.getInstance();
@@ -706,6 +795,11 @@ public class Anakim extends Script
 		return reenter.getTimeInMillis() - System.currentTimeMillis();
 	}
 	
+	/**
+	 * This is the entry point for the {@code Anakim} class.<br>
+	 * It initializes a new instance of the {@code Anakim} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Anakim();

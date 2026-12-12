@@ -1612,6 +1612,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4157" level="4" /> <!-- NPC Blaze - Magic -->
 			<skill name="Skill02_ID" id="4160" level="4" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="Skill03_ID" id="4076" level="3" /> <!-- Decrease Speed -->
@@ -2010,6 +2016,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4155" level="4" /> <!-- NPC Twister - Magic -->
 			<skill name="Skill02_ID" id="4160" level="4" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="Skill03_ID" id="4098" level="4" /> <!-- Silence -->

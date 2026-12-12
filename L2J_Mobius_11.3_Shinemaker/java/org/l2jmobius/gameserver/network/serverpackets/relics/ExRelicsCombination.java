@@ -30,6 +30,7 @@ import org.l2jmobius.gameserver.config.RelicSystemConfig;
 import org.l2jmobius.gameserver.data.xml.RelicData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.mechanics.variables.AccountVariables;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -38,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the results of combining relics.<br>
+ * It informs the client about the outcome of a relic combination attempt.
  * @author CostyKiller
  */
 public class ExRelicsCombination extends ServerPacket
@@ -46,6 +49,13 @@ public class ExRelicsCombination extends ServerPacket
 	private final int _relicsUsedGrade;
 	private final int _relicsUsedCount;
 	
+	/**
+	 * Creates a new {@code ExRelicsCombination} packet.<br>
+	 * This packet is used to notify the client about a relic combination result.
+	 * @param player The {@code Player} who performed the action.
+	 * @param relicsUsedGrade The grade of the relics that were used in the process.
+	 * @param relicsUsedCount The total number of relics consumed during the combination.
+	 */
 	public ExRelicsCombination(Player player, int relicsUsedGrade, int relicsUsedCount)
 	{
 		_player = player;
@@ -230,7 +240,8 @@ public class ExRelicsCombination extends ServerPacket
 			}
 			
 			// Add to DB Table the obtained relics.
-			final Collection<PlayerRelicData> storedRelics = _player.getRelics();
+			final RelicList relicList = _player.getRelicList();
+			final Collection<PlayerRelicData> storedRelics = relicList.getRelics();
 			
 			// Check if the relic with the same ID exists.
 			PlayerRelicData existingRelic = null;
@@ -254,7 +265,7 @@ public class ExRelicsCombination extends ServerPacket
 				{
 					// Check indexes of relics with same id to avoid duplicate 300+ index.
 					final List<Integer> unconfirmedRelics = new ArrayList<>();
-					final Collection<PlayerRelicData> storedRelics2 = _player.getRelics();
+					final Collection<PlayerRelicData> storedRelics2 = relicList.getRelics();
 					for (PlayerRelicData relic2 : storedRelics2)
 					{
 						if ((relic2.getRelicIndex() >= 300) && (relic2.getRelicId() == existingRelic.getRelicId())) // Unconfirmed relics are set on summon to index 300.
@@ -269,7 +280,7 @@ public class ExRelicsCombination extends ServerPacket
 					}
 					
 					newRelic.setRelicCount(1);
-					newRelic.setRelicIndex(_player.getNextPendingRelicIndex(newRelic.getRelicId()));
+					newRelic.setRelicIndex(relicList.getNextPendingRelicIndex(newRelic.getRelicId()));
 					newRelic.setRelicSummonTime(System.currentTimeMillis());
 					storedRelics.add(newRelic);
 					_player.sendPacket(new ExRelicsExchangeList(_player)); // Update relic exchange/confirm list.
@@ -290,7 +301,7 @@ public class ExRelicsCombination extends ServerPacket
 					
 					if (existingRelic.getRelicIndex() == 0)
 					{
-						if (!_player.isRelicRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
+						if (!relicList.isRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
 						{
 							// Auto-Add to relic collections on summon.
 							_player.sendPacket(new ExRelicsCollectionUpdate(_player, existingRelic.getRelicId(), existingRelic.getRelicLevel())); // Update collection list.
@@ -325,7 +336,7 @@ public class ExRelicsCombination extends ServerPacket
 					_player.sendPacket(new ExRelicsUpdateList(1, newRelic.getRelicId(), 0, 0)); // Update confirmed relic list with new relic.
 					if (newRelic.getRelicIndex() == 0)
 					{
-						if (!_player.isRelicRegistered(newRelic.getRelicId(), newRelic.getRelicLevel()))
+						if (!relicList.isRegistered(newRelic.getRelicId(), newRelic.getRelicLevel()))
 						{
 							// Auto-Add to relic collections on summon.
 							_player.sendPacket(new ExRelicsCollectionUpdate(_player, newRelic.getRelicId(), newRelic.getRelicLevel())); // Update collection list.

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusIni
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusPointInfo;
 
 /**
+ * This packet is sent by the client to request the initialization of an Ex Homunculus point.<br>
+ * It allows a {@code Player} to set up a specific location for their homunculus.
  * @author Mobius
  */
 public class RequestExHomunculusInitPoint extends ClientPacket
@@ -54,8 +56,9 @@ public class RequestExHomunculusInitPoint extends ClientPacket
 		
 		if (_type == 0)
 		{
-			final int usedResetKills = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_RESET_KILLS, 0);
-			final int usedKillConvert = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_KILL_CONVERT, 0);
+			final PlayerVariables vars = player.getVariables();
+			final int usedResetKills = vars.getInt(PlayerVariables.HOMUNCULUS_USED_RESET_KILLS, 0);
+			final int usedKillConvert = vars.getInt(PlayerVariables.HOMUNCULUS_USED_KILL_CONVERT, 0);
 			final Item fish = player.getInventory().getItemByItemId(POWERFUL_FISH);
 			if (((fish == null) || (fish.getCount() < FISH_COUNT)) || ((usedResetKills <= 3) && (usedKillConvert == 0)))
 			{
@@ -63,17 +66,24 @@ public class RequestExHomunculusInitPoint extends ClientPacket
 			}
 			else if ((usedResetKills <= 3) && (usedKillConvert == 5))
 			{
-				player.destroyItemByItemId(ItemProcessType.FEE, POWERFUL_FISH, FISH_COUNT, player, true);
-				player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_KILL_CONVERT, 0);
-				player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_RESET_KILLS, usedResetKills + 1);
-				player.sendPacket(new ExHomunculusInitPointResult(true, _type));
-				player.sendPacket(new ExHomunculusPointInfo(player));
+				if (player.destroyItemByItemId(ItemProcessType.FEE, POWERFUL_FISH, FISH_COUNT, player, true))
+				{
+					vars.set(PlayerVariables.HOMUNCULUS_USED_KILL_CONVERT, 0);
+					vars.set(PlayerVariables.HOMUNCULUS_USED_RESET_KILLS, usedResetKills + 1);
+					player.sendPacket(new ExHomunculusInitPointResult(true, _type));
+					player.sendPacket(new ExHomunculusPointInfo(player));
+				}
+				else
+				{
+					player.sendPacket(new ExHomunculusInitPointResult(false, _type));
+				}
 			}
 		}
 		else
 		{
-			final int usedResetVp = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_RESET_VP, 0);
-			final int usedVpConvert = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_VP_CONVERT, 0);
+			final PlayerVariables vars = player.getVariables();
+			final int usedResetVp = vars.getInt(PlayerVariables.HOMUNCULUS_USED_RESET_VP, 0);
+			final int usedVpConvert = vars.getInt(PlayerVariables.HOMUNCULUS_USED_VP_CONVERT, 0);
 			final Item fish = player.getInventory().getItemByItemId(POWERFUL_FISH);
 			if (((fish == null) || (fish.getCount() < FISH_COUNT)) || ((usedResetVp <= 3) && (usedVpConvert == 0)))
 			{
@@ -81,11 +91,17 @@ public class RequestExHomunculusInitPoint extends ClientPacket
 			}
 			else if ((usedResetVp <= 3) && (usedVpConvert == 5))
 			{
-				player.destroyItemByItemId(ItemProcessType.FEE, POWERFUL_FISH, FISH_COUNT, player, true);
-				player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_VP_CONVERT, 0);
-				player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_RESET_VP, usedResetVp + 1);
-				player.sendPacket(new ExHomunculusInitPointResult(true, _type));
-				player.sendPacket(new ExHomunculusPointInfo(player));
+				if (player.destroyItemByItemId(ItemProcessType.FEE, POWERFUL_FISH, FISH_COUNT, player, true))
+				{
+					vars.set(PlayerVariables.HOMUNCULUS_USED_VP_CONVERT, 0);
+					vars.set(PlayerVariables.HOMUNCULUS_USED_RESET_VP, usedResetVp + 1);
+					player.sendPacket(new ExHomunculusInitPointResult(true, _type));
+					player.sendPacket(new ExHomunculusPointInfo(player));
+				}
+				else
+				{
+					player.sendPacket(new ExHomunculusInitPointResult(false, _type));
+				}
 			}
 		}
 	}

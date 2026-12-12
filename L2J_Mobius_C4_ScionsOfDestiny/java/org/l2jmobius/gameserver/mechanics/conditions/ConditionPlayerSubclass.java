@@ -26,21 +26,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerSubclass.
+ * This class checks if a {@code Player} belongs to a specific subclass.<br>
+ * It is used as a condition for various game mechanics and skills.
  */
 public class ConditionPlayerSubclass extends Condition
 {
 	private final boolean _value;
 	
 	/**
-	 * Instantiates a new condition player subclass.
-	 * @param value the value
+	 * Creates a new instance of {@code ConditionPlayerSubclass}.<br>
+	 * This constructor sets the internal state based on the provided boolean.
+	 * @param value The boolean value to assign to this condition.
 	 */
 	public ConditionPlayerSubclass(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the subclass condition.<br>
+	 * This method verifies if the active subclass status matches the required value.<br>
+	 * It returns {@code true} if the player is not found or the condition is met.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is satisfied, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

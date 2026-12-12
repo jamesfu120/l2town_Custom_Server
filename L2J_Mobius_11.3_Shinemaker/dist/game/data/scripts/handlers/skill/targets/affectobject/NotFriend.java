@@ -27,15 +27,20 @@ import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
- * Not Friend affect object implementation. Based on Gracia Final retail tests.<br>
- * Such are considered flagged/karma players (except party/clan/ally). Doesn't matter if in command channel.<br>
- * In arena such are considered clan/ally/command channel (except party).<br>
- * In peace zone such are considered monsters.<br>
- * Monsters consider such all players, npcs (Citizens, Guild Masters, Merchants, Guards, etc. except monsters). Doesn't matter if in peace zone or arena.
+ * This class handles the {@code NotFriend} affect object logic based on Gracia Final retail behavior.<br>
+ * It determines target hostility by checking player status, zone types, and faction relationships.
  * @author Nik
  */
 public class NotFriend implements IAffectObjectHandler
 {
+	/**
+	 * Determines if the {@code target} is considered a non-friend of the {@code creature}.<br>
+	 * This method checks various conditions like party status, clan relations, and zone types.<br>
+	 * It returns {@code true} if the target should be treated as an enemy.
+	 * @param creature The entity performing the action.
+	 * @param target The entity being targeted by the action.
+	 * @return {@code true} if the target is a non-friend, {@code false} otherwise.
+	 */
 	@Override
 	public boolean checkAffectedObject(Creature creature, Creature target)
 	{
@@ -95,7 +100,7 @@ public class NotFriend implements IAffectObjectHandler
 			}
 			
 			// Olympiad observer.
-			if (targetPlayer.inObserverMode())
+			if (targetPlayer.getObserverMode().isActive())
 			{
 				return false;
 			}
@@ -143,7 +148,8 @@ public class NotFriend implements IAffectObjectHandler
 			}
 			
 			// Alliance.
-			if ((player.getAllyId() != 0) && (player.getAllyId() == targetPlayer.getAllyId()))
+			final int playerAllyId = player.getAllyId();
+			if ((playerAllyId != 0) && (playerAllyId == targetPlayer.getAllyId()))
 			{
 				return false;
 			}
@@ -171,6 +177,11 @@ public class NotFriend implements IAffectObjectHandler
 		return target.isAutoAttackable(creature);
 	}
 	
+	/**
+	 * Retrieves the specific type of affect object associated with this handler.<br>
+	 * This method identifies the category used for target filtering.
+	 * @return The {@code AffectObject} enum value representing the not friend type.
+	 */
 	@Override
 	public Enum<AffectObject> getAffectObjectType()
 	{

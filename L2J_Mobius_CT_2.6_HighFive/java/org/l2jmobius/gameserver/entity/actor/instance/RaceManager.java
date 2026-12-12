@@ -39,6 +39,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Manages the logic and state for the Race game activity.<br>
+ * This {@code Npc} handles player interactions, scoring, and progression during a race event.
+ */
 public class RaceManager extends Npc
 {
 	protected static final int[] TICKET_PRICES =
@@ -53,11 +57,22 @@ public class RaceManager extends Npc
 		100000
 	};
 	
+	/**
+	 * Creates a new instance of {@code RaceManager}.<br>
+	 * This constructor initializes the manager using the provided template.
+	 * @param template The {@code NpcTemplate} used to create this NPC.
+	 */
 	public RaceManager(NpcTemplate template)
 	{
 		super(template);
 	}
 	
+	/**
+	 * Handles bypass commands for the monster race NPC.<br>
+	 * Processes actions like buying tickets, showing odds, and viewing ticket history.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command to execute.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -301,8 +316,18 @@ public class RaceManager extends Npc
 			html.replace("%raceId%", raceId);
 			html.replace("%lane%", lane);
 			html.replace("%bet%", bet);
-			html.replace("%firstLane%", info.getFirst() + 1);
-			html.replace("%odd%", (lane == (info.getFirst() + 1)) ? String.format(Locale.ENGLISH, "%.2f", info.getOddRate()) : "0.01");
+			if (info.getOddRate() < 0)
+			{
+				// Void race, the ticket is refunded in full.
+				html.replace("%firstLane%", "-");
+				html.replace("%odd%", "1.00");
+			}
+			else
+			{
+				html.replace("%firstLane%", info.getFirst() + 1);
+				html.replace("%odd%", (lane == (info.getFirst() + 1)) ? String.format(Locale.ENGLISH, "%.2f", info.getOddRate()) : "0.01");
+			}
+			
 			html.replace("%objectId%", getObjectId());
 			html.replace("%ticketObjectId%", val);
 			player.sendPacket(html);
@@ -341,7 +366,15 @@ public class RaceManager extends Npc
 			{
 				final int lane = ticket.getCustomType1();
 				final int bet = ticket.getCustomType2() * 100;
-				player.addAdena(ItemProcessType.REWARD, (int) (bet * ((lane == (info.getFirst() + 1)) ? info.getOddRate() : 0.01)), this, true);
+				if (info.getOddRate() < 0)
+				{
+					// Void race, the ticket is refunded in full.
+					player.addAdena(ItemProcessType.REWARD, bet, this, true);
+				}
+				else
+				{
+					player.addAdena(ItemProcessType.REWARD, (int) (bet * ((lane == (info.getFirst() + 1)) ? info.getOddRate() : 0.01)), this, true);
+				}
 			}
 			
 			super.onBypassFeedback(player, "Chat 0");
@@ -363,6 +396,13 @@ public class RaceManager extends Npc
 			for (int i = history.size() - 1; i >= Math.max(0, history.size() - 7); i--)
 			{
 				final HistoryInfo info = history.get(i);
+				if (info.getOddRate() < 0)
+				{
+					// Void race.
+					StringUtil.append(sb, "<tr><td><font color=\"LEVEL\">", String.valueOf(info.getRaceId()), "</font> th</td><td>-</td><td>-</td><td align=right><font color=00ffff>Refund</font></td></tr>");
+					continue;
+				}
+				
 				StringUtil.append(sb, "<tr><td><font color=\"LEVEL\">", String.valueOf(info.getRaceId()), "</font> th</td><td><font color=\"LEVEL\">", String.valueOf(info.getFirst() + 1), "</font> Lane </td><td><font color=\"LEVEL\">", String.valueOf(info.getSecond() + 1), "</font> Lane</td><td align=right><font color=00ffff>", String.format(Locale.ENGLISH, "%.2f", info.getOddRate()), "</font> Times</td></tr>");
 			}
 			

@@ -259,7 +259,7 @@
 		<acquire exp="24306" sp="2763" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="8612.3322261" hpRegen="25.755" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="50" critical="1" accuracy="10" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="206.231917983858" evasion="1" />
 			<speed>
 				<walk ground="48" />
@@ -614,7 +614,7 @@
 		<acquire exp="24306" sp="2763" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="8527.06161" hpRegen="25.5" mp="1641" mpRegen="3" />
-			<attack physical="875.49759" magical="609.868172336" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="875.49759" magical="609.868172336" random="50" critical="1" accuracy="10" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="337.07008" magical="204.1900178058" evasion="1" />
 			<speed>
 				<walk ground="48" />
@@ -682,7 +682,7 @@
 			<param name="SayType" value="0" />
 			<skill name="PhysicalSpecial" id="4382" level="1" /> <!-- Curse of Lake Ghost -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="421" sp="14" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -833,7 +833,7 @@
 			<param name="SayType" value="3" />
 			<skill name="PhysicalSpecial" id="4382" level="4" /> <!-- Curse of Lake Ghost -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="131" /> <!-- rhand: Spirit Sword -->
 		<acquire exp="2755" sp="178" />
@@ -1027,7 +1027,7 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="18326" level="80" type="Monster" name="Caught Gigantic Eye">
+	<npc id="18326" level="78" type="Monster" name="Caught Gigantic Eye">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -1040,7 +1040,7 @@
 		<acquire exp="10478" sp="1237" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2880.37628" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="894.75854" magical="635.688655236" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="894.75854" magical="635.688655236" random="50" critical="1" accuracy="11" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="290.16875" magical="206.797845445097" evasion="12" />
 			<speed>
 				<walk ground="30" />
@@ -1083,7 +1083,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>CONSTRUCT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1828.68266" hpRegen="6.5" mp="977.4" mpRegen="2.4" />
@@ -1134,7 +1134,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="100000" hpRegen="8.8" mp="1846.8" mpRegen="3.1" />
-			<attack physical="1034.34087" magical="760.9193205984" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1034.34087" magical="760.9193205984" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="378.92625" magical="277.281785" evasion="7" />
 			<speed>
 				<walk ground="50" />
@@ -1631,7 +1631,7 @@
 			<height normal="25" grown="31" />
 		</collision>
 	</npc>
-	<npc id="18340" level="80" type="Monster" name="Hall Keeper Suicidal Soldier">
+	<npc id="18340" level="83" type="Monster" name="Hall Keeper Suicidal Soldier">
 		<parameters>
 			<skill name="SelfRangeDDMagic" id="5042" level="9" /> <!-- NPC Dispel Bomb -->
 		</parameters>
@@ -1746,7 +1746,7 @@
 			<height normal="15" />
 		</collision>
 	</npc>
-	<npc id="18343" level="80" type="Monster" name="Gatekeeper Zombie">
+	<npc id="18343" level="78" type="Monster" name="Gatekeeper Zombie">
 		<parameters>
 			<param name="pass1" value="8064" /> <!-- Visitor's Mark -->
 			<param name="pass2" value="8065" /> <!-- Faded Visitor's Mark -->
@@ -1758,7 +1758,7 @@
 		<equipment rhand="8217" /> <!-- rhand: Monster Only (Zombie Gateguard Spear) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2985.1835" hpRegen="8.65" mp="1777.4" mpRegen="3.05" />
-			<attack physical="1025.486" magical="742.0569674364" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1025.486" magical="742.0569674364" random="50" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="373.32382" magical="273.1822" evasion="5" />
 			<speed>
 				<walk ground="33" />
@@ -1787,7 +1787,7 @@
 			<height normal="30.5" />
 		</collision>
 	</npc>
-	<npc id="18344" level="80" type="Monster" name="Ancient Egg">
+	<npc id="18344" level="78" type="Monster" name="Ancient Egg">
 		<parameters>
 			<param name="BroadCastRange" value="300" />
 			<param name="ProbBroadCast" value="80" />
@@ -1795,11 +1795,11 @@
 				<npc id="22197" count="3" respawnTime="0" weightPoint="1" />
 			</minions>
 		</parameters>
-		<race>ETC</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="10" hpRegen="8.5" mp="1881.8" mpRegen="3" />
-			<attack physical="998.77667" magical="709.589203596" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="998.77667" magical="709.589203596" random="50" critical="1" accuracy="11" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="365.6202" magical="267.545" evasion="2" />
 			<speed>
 				<walk ground="50" />
@@ -1819,18 +1819,18 @@
 			<height normal="11.5" />
 		</collision>
 	</npc>
-	<npc id="18345" level="80" type="Monster" name="Sprigant">
+	<npc id="18345" level="78" type="Monster" name="Sprigant">
 		<parameters>
 			<param name="DeBuff_interval" value="15" />
 			<param name="ProbSelfRangeDeBuff1" value="100" />
 			<param name="Social1" value="1" />
 			<param name="Social1_Frame" value="2" />
 		</parameters>
-		<race>PLANT</race>
+		<race>ETC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="60" />
@@ -1853,18 +1853,18 @@
 			<height normal="67" />
 		</collision>
 	</npc>
-	<npc id="18346" level="80" type="Monster" name="Sprigant">
+	<npc id="18346" level="78" type="Monster" name="Sprigant">
 		<parameters>
 			<param name="DeBuff_interval" value="15" />
 			<param name="ProbSelfRangeDeBuff1" value="100" />
 			<param name="Social1" value="1" />
 			<param name="Social1_Frame" value="2" />
 		</parameters>
-		<race>PLANT</race>
+		<race>ETC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="60" />

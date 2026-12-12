@@ -27,21 +27,41 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Consume Body effect implementation.
+ * This class handles the logic for the {@code ConsumeBody} skill effect.<br>
+ * It manages how a creature interacts with and consumes bodies in the game world.
  * @author Mobius
  */
 public class ConsumeBody extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code ConsumeBody} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public ConsumeBody(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill.<br>
+	 * This method checks if the target is eligible for body consumption.<br>
+	 * It ends the decay task if the target is an {@code NPC}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the interaction.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

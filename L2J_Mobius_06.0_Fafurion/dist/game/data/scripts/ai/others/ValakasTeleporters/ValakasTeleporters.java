@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import ai.bosses.Valakas.Valakas;
 
 /**
- * Valakas Teleporters AI.
+ * Handles the teleportation logic for Grand Bosses.<br>
+ * This class implements the original Python script provided by Emperorc.
  * @author Notorion
  */
 public class ValakasTeleporters extends Script
@@ -78,12 +79,26 @@ public class ValakasTeleporters extends Script
 	// Lock for synchronization
 	private static final Object ENTRY_LOCK = new Object();
 	
+	/**
+	 * Initializes the {@code ValakasTeleporters} script.<br>
+	 * Registers all required NPCs for teleportation events.<br>
+	 * Sets up the talk IDs for these specific NPCs.
+	 */
 	private ValakasTeleporters()
 	{
 		addStartNpc(KLEIN, HEART_OF_VOLCANO, TELEPORT_CUBIC);
 		addTalkId(KLEIN, HEART_OF_VOLCANO, TELEPORT_CUBIC, GATEKEEPER_1, GATEKEEPER_2, GATEKEEPER_3);
 	}
 	
+	/**
+	 * Handles specific events for the Valakas teleporter script.<br>
+	 * It checks if a {@code Player} has the required items to proceed.<br>
+	 * If requirements are met, it teleports the player and updates their quest state.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} involved in the interaction.
+	 * @return A string containing the HTML text to display or an empty string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -104,6 +119,13 @@ public class ValakasTeleporters extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method manages teleportation, door opening, and dialogue based on the NPC ID.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} containing the HTML text to display or an empty string.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -153,10 +175,12 @@ public class ValakasTeleporters extends Script
 	}
 	
 	/**
-	 * Strict entry logic for Valakas Lair. Only the first Command Channel that clicks can enter (if status == DORMANT).
-	 * @param npc the NPC the player is talking to.
-	 * @param player the player attempting to enter (Command Channel Leader).
-	 * @return the name of the HTML file to be displayed or null if the teleport occurs.
+	 * Checks if the player can enter the Valakas lair.<br>
+	 * It validates the boss status and command channel requirements.<br>
+	 * If successful, it teleports all valid members to the lair location.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} attempting to enter.
+	 * @return A string representing the HTML message or {@code null} if entry is successful.
 	 */
 	private String tryEnterLair(Npc npc, Player player)
 	{
@@ -214,13 +238,14 @@ public class ValakasTeleporters extends Script
 				validMembers.add(member);
 			}
 			
-			if (validMembers.size() < MIN_CC_MEMBERS)
+			final int validMemberSize = validMembers.size();
+			if (validMemberSize < MIN_CC_MEMBERS)
 			{
 				player.sendMessage("Command Channel needs at least " + MIN_CC_MEMBERS + " members.");
 				return "31385-04.htm";
 			}
 			
-			if (validMembers.size() > MAX_CC_MEMBERS)
+			if (validMemberSize > MAX_CC_MEMBERS)
 			{
 				player.sendMessage("The maximum number of players exceeded the limit (" + MAX_CC_MEMBERS + ").");
 				return "31385-04.htm";
@@ -233,7 +258,7 @@ public class ValakasTeleporters extends Script
 			{
 				final GrandBoss valakas = GrandBossManager.getInstance().getBoss(VALAKAS_ID);
 				final long waitTimeMillis = VALAKAS_WAIT_TIME_MINUTES * 60000L;
-				valakasAi.startQuestTimer("beginning", waitTimeMillis, valakas, null);
+				valakasAi.startScriptTimer("beginning", waitTimeMillis, valakas);
 			}
 			
 			for (Player member : validMembers)
@@ -245,6 +270,11 @@ public class ValakasTeleporters extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ValakasTeleporters} class.<br>
+	 * It initializes a new instance of the script to start the teleportation logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ValakasTeleporters();

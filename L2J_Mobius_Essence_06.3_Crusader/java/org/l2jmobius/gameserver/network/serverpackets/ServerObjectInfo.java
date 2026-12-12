@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a packet sent to the client containing information about an object in the game world.<br>
+ * It provides details such as the {@code Creature} or {@code Npc} instance and its current state.
  * @author devScarlet, mrTJO
  */
 public class ServerObjectInfo extends ServerPacket
@@ -38,6 +40,13 @@ public class ServerObjectInfo extends ServerPacket
 	private final double _collisionRadius;
 	private final String _name;
 	
+	/**
+	 * Creates a new {@code ServerObjectInfo} packet for a specific NPC.<br>
+	 * This constructor initializes the packet with data from an {@code Npc}.<br>
+	 * It determines if the NPC is attackable based on the provided {@code Creature}.
+	 * @param activeChar The {@code Npc} whose information will be sent to the client.
+	 * @param actor The {@code Creature} used to check for attackability.
+	 */
 	public ServerObjectInfo(Npc activeChar, Creature actor)
 	{
 		_activeChar = activeChar;

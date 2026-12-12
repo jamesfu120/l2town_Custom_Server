@@ -205,7 +205,7 @@ public class Q00066_CertifiedArbalester extends Quest
 			{
 				if (qs.isMemoState(5))
 				{
-					takeItems(player, ENMITY_CRYSTAL_CORE, 1);
+					takeItems(player, ENMITY_CRYSTAL_CORE, -1);
 					qs.setMemoState(6);
 					htmltext = event;
 				}
@@ -320,7 +320,7 @@ public class Q00066_CertifiedArbalester extends Quest
 			{
 				if (qs.isMemoState(10))
 				{
-					takeItems(player, ENCODED_PAGE_ON_THE_ANCIENT_RACE, 1);
+					takeItems(player, ENCODED_PAGE_ON_THE_ANCIENT_RACE, -1);
 					giveItems(player, KAMAEL_INQUISITOR_TRAINEE_MARK, 1);
 					qs.setMemoState(11);
 					qs.setCond(10, true);

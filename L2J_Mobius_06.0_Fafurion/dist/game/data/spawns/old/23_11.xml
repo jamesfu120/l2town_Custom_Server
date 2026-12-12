@@ -1,134 +1,288 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_01" minZ="-3792" maxZ="-2992">
+				<node x="115656" y="-199648" />
+				<node x="116700" y="-200500" />
+				<node x="118992" y="-200572" />
+				<node x="119620" y="-199872" />
+				<node x="119120" y="-198364" />
+				<node x="115324" y="-198416" />
+			</territory>
+		</territories>
+		<npc id="20307" count="2" respawnTime="20sec" /> <!-- Garum Werewolf -->
+		<npc id="20322" count="3" respawnTime="20sec" /> <!-- Goblin Brigand -->
+		<npc id="20447" count="2" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_02" minZ="-3708" maxZ="-3008">
+				<node x="115700" y="-198396" />
+				<node x="119204" y="-198332" />
+				<node x="119372" y="-196852" />
+				<node x="115556" y="-196800" />
+			</territory>
+		</territories>
+		<npc id="20307" count="3" respawnTime="20sec" /> <!-- Garum Werewolf -->
+		<npc id="20322" count="2" respawnTime="20sec" /> <!-- Goblin Brigand -->
+		<npc id="20447" count="3" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_03" minZ="-3776" maxZ="-3376">
+				<node x="120964" y="-200180" />
+				<node x="122544" y="-199856" />
+				<node x="123820" y="-198848" />
+				<node x="123908" y="-197996" />
+				<node x="123224" y="-196812" />
+				<node x="120376" y="-196832" />
+				<node x="119736" y="-197784" />
+				<node x="120096" y="-199880" />
+			</territory>
+		</territories>
+		<npc id="20307" count="3" respawnTime="20sec" /> <!-- Garum Werewolf -->
+		<npc id="20322" count="3" respawnTime="20sec" /> <!-- Goblin Brigand -->
+		<npc id="20447" count="3" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_04" minZ="-3752" maxZ="-3352">
+				<node x="119468" y="-200908" />
+				<node x="120636" y="-201548" />
+				<node x="120916" y="-200196" />
+				<node x="120172" y="-199956" />
+			</territory>
+		</territories>
+		<npc id="20307" count="2" respawnTime="20sec" /> <!-- Garum Werewolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_05" minZ="-3776" maxZ="-3176">
+				<node x="119780" y="-203268" />
+				<node x="120960" y="-202700" />
+				<node x="120852" y="-201696" />
+				<node x="119376" y="-200892" />
+				<node x="118420" y="-202120" />
+			</territory>
+		</territories>
+		<npc id="20307" count="3" respawnTime="20sec" /> <!-- Garum Werewolf -->
+		<npc id="20322" count="2" respawnTime="20sec" /> <!-- Goblin Brigand -->
+		<npc id="20447" count="2" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_06" minZ="-3840" maxZ="-3540">
+				<node x="117172" y="-201928" />
+				<node x="118444" y="-202000" />
+				<node x="119316" y="-200932" />
+				<node x="117100" y="-201108" />
+			</territory>
+		</territories>
+		<npc id="20307" count="2" respawnTime="20sec" /> <!-- Garum Werewolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_07" minZ="-3792" maxZ="-3492">
+				<node x="119064" y="-206596" />
+				<node x="120784" y="-206056" />
+				<node x="117960" y="-203528" />
+				<node x="117096" y="-203336" />
+				<node x="117280" y="-204820" />
+			</territory>
+		</territories>
+		<npc id="20153" count="2" respawnTime="20sec" /> <!-- Magical Weaver -->
+		<npc id="20324" count="3" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20480" count="2" respawnTime="20sec" /> <!-- Blade Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_08" minZ="-3784" maxZ="-3484">
+				<node x="119980" y="-210396" />
+				<node x="121056" y="-209920" />
+				<node x="120752" y="-206264" />
+				<node x="119412" y="-206756" />
+			</territory>
+		</territories>
+		<npc id="20153" count="2" respawnTime="20sec" /> <!-- Magical Weaver -->
+		<npc id="20324" count="1" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_09" minZ="-3788" maxZ="-3538">
+				<node x="121568" y="-211880" />
+				<node x="123220" y="-212536" />
+				<node x="123960" y="-212236" />
+				<node x="124196" y="-211920" />
+				<node x="121012" y="-210040" />
+				<node x="119908" y="-210456" />
+			</territory>
+		</territories>
+		<npc id="20153" count="3" respawnTime="20sec" /> <!-- Magical Weaver -->
+		<npc id="20324" count="3" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20480" count="2" respawnTime="20sec" /> <!-- Blade Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_10" minZ="-3804" maxZ="-3404">
+				<node x="116232" y="-209660" />
+				<node x="118052" y="-209796" />
+				<node x="118520" y="-208676" />
+				<node x="118400" y="-206920" />
+				<node x="116724" y="-205496" />
+				<node x="115712" y="-205840" />
+			</territory>
+		</territories>
+		<npc id="20153" count="3" respawnTime="20sec" /> <!-- Magical Weaver -->
+		<npc id="20324" count="2" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20480" count="2" respawnTime="20sec" /> <!-- Blade Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_11" minZ="-3608" maxZ="-3008">
+				<node x="116928" y="-212620" />
+				<node x="120460" y="-212244" />
+				<node x="118396" y="-210224" />
+				<node x="115584" y="-209756" />
+				<node x="115564" y="-211424" />
+			</territory>
+		</territories>
+		<npc id="20153" count="3" respawnTime="20sec" /> <!-- Magical Weaver -->
+		<npc id="20324" count="3" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20480" count="2" respawnTime="20sec" /> <!-- Blade Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_12" minZ="-3788" maxZ="-3188">
+				<node x="116584" y="-217008" />
+				<node x="120192" y="-217740" />
+				<node x="121436" y="-215180" />
+				<node x="119976" y="-212576" />
+				<node x="116920" y="-213480" />
+			</territory>
+		</territories>
+		<npc id="20153" count="4" respawnTime="20sec" /> <!-- Magical Weaver -->
+		<npc id="20324" count="3" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20480" count="3" respawnTime="20sec" /> <!-- Blade Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_13" minZ="-3788" maxZ="-3388">
+				<node x="121268" y="-214576" />
+				<node x="122952" y="-214580" />
+				<node x="123216" y="-213084" />
+				<node x="120776" y="-212292" />
+				<node x="120196" y="-212852" />
+			</territory>
+		</territories>
+		<npc id="20153" count="1" respawnTime="20sec" /> <!-- Magical Weaver -->
+		<npc id="20324" count="2" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_14" minZ="-3784" maxZ="-3384">
+				<node x="123884" y="-216020" />
+				<node x="126328" y="-216140" />
+				<node x="126844" y="-214844" />
+				<node x="126380" y="-213884" />
+				<node x="124056" y="-212712" />
+				<node x="123332" y="-213036" />
+				<node x="122960" y="-215244" />
+			</territory>
+		</territories>
+		<npc id="20153" count="3" respawnTime="20sec" /> <!-- Magical Weaver -->
+		<npc id="20324" count="3" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20480" count="2" respawnTime="20sec" /> <!-- Blade Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_15" minZ="-3808" maxZ="-2808">
+				<node x="123484" y="-208632" />
+				<node x="125984" y="-210224" />
+				<node x="127916" y="-209260" />
+				<node x="129044" y="-206980" />
+				<node x="128756" y="-204184" />
+				<node x="126228" y="-203480" />
+				<node x="123676" y="-206980" />
+			</territory>
+		</territories>
+		<npc id="20370" count="4" respawnTime="20sec" /> <!-- Barbed Bat -->
+		<npc id="20510" count="4" respawnTime="20sec" /> <!-- Puma -->
+		<npc id="20528" count="4" respawnTime="20sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_16" minZ="-3752" maxZ="-3352">
+				<node x="125012" y="-201904" />
+				<node x="127460" y="-203176" />
+				<node x="128956" y="-202672" />
+				<node x="129532" y="-201404" />
+				<node x="129168" y="-200504" />
+				<node x="126440" y="-199616" />
+				<node x="124764" y="-199364" />
+				<node x="124180" y="-200764" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="20sec" /> <!-- Barbed Bat -->
+		<npc id="20510" count="3" respawnTime="20sec" /> <!-- Puma -->
+		<npc id="20528" count="3" respawnTime="20sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_17" minZ="-3772" maxZ="-2972">
+				<node x="129148" y="-206880" />
+				<node x="130780" y="-206992" />
+				<node x="130788" y="-202644" />
+				<node x="128960" y="-203816" />
+			</territory>
+		</territories>
+		<npc id="20370" count="1" respawnTime="20sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="2" respawnTime="20sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_18" minZ="-3716" maxZ="-3266">
+				<node x="127908" y="-198784" />
+				<node x="130840" y="-199616" />
+				<node x="130836" y="-196868" />
+				<node x="127176" y="-196864" />
+			</territory>
+		</territories>
+		<npc id="20323" count="2" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20521" count="2" respawnTime="20sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="3" respawnTime="20sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_19" minZ="-3692" maxZ="-3392">
+				<node x="129872" y="-210576" />
+				<node x="130804" y="-210292" />
+				<node x="130832" y="-208076" />
+				<node x="129800" y="-208252" />
+				<node x="129164" y="-209692" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="20sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2311_20" minZ="-3688" maxZ="-3288">
+				<node x="127480" y="-212408" />
+				<node x="128440" y="-212440" />
+				<node x="129272" y="-211820" />
+				<node x="129800" y="-210628" />
+				<node x="129120" y="-209840" />
+				<node x="126796" y="-211288" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="20sec" /> <!-- Goblin Lord -->
+	</spawn>
 	<spawn name="23_11">
 		<group>
 			<npc id="31035" x="120306" y="-200841" z="-3600" heading="34988" respawnTime="60sec" /> <!-- Defender -->
 			<npc id="31035" x="118325" y="-206758" z="-3632" heading="13897" respawnTime="60sec" /> <!-- Defender -->
 			<npc id="31035" x="119843" y="-217462" z="-3504" respawnTime="60sec" /> <!-- Defender -->
 			<npc id="31035" x="129301" y="-201623" z="-3600" heading="64918" respawnTime="60sec" /> <!-- Defender -->
-			<npc id="20153" x="119881" y="-205574" z="-3712" heading="39470" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="118810" y="-205106" z="-3713" heading="39766" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="117214" y="-207478" z="-3713" heading="50247" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="116428" y="-208623" z="-3632" heading="18815" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="120276" y="-208205" z="-3728" heading="27413" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="116812" y="-209419" z="-3664" heading="50631" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="118472" y="-210636" z="-3488" heading="52106" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="117201" y="-210551" z="-3505" heading="28423" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="117705" y="-211099" z="-3505" heading="63250" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="120336" y="-210493" z="-3713" heading="23205" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="120455" y="-210166" z="-3713" heading="62793" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="122499" y="-211726" z="-3696" heading="25692" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="122266" y="-211000" z="-3681" heading="7333" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="119863" y="-213595" z="-3696" heading="26968" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="118212" y="-213538" z="-3568" heading="5208" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="120168" y="-214876" z="-3713" heading="38659" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="117492" y="-216364" z="-3696" heading="35350" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="121568" y="-214410" z="-3552" heading="5759" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="123534" y="-215188" z="-3489" heading="58354" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="125208" y="-215682" z="-3472" heading="19219" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20153" x="125144" y="-213497" z="-3472" heading="19961" respawnTime="20sec" /> <!-- Magical Weaver -->
-			<npc id="20307" x="116292" y="-197573" z="-3520" heading="6919" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="115960" y="-198174" z="-3504" heading="4623" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="117517" y="-199237" z="-3632" heading="61850" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="118718" y="-198800" z="-3601" heading="50296" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="116846" y="-197838" z="-3632" heading="64711" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="117905" y="-201425" z="-3617" heading="36650" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="117151" y="-201529" z="-3728" heading="45477" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="119804" y="-203122" z="-3344" heading="39851" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="119788" y="-201362" z="-3536" heading="26947" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="119919" y="-201071" z="-3584" heading="32594" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="120336" y="-200691" z="-3616" heading="18674" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="120428" y="-201686" z="-3504" heading="42308" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="122778" y="-199132" z="-3697" heading="45677" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="122069" y="-198005" z="-3680" heading="12708" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20307" x="120260" y="-197730" z="-3568" heading="29351" respawnTime="20sec" /> <!-- Garum Werewolf -->
-			<npc id="20322" x="115985" y="-197530" z="-3456" heading="16028" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="116711" y="-199766" z="-3585" heading="21747" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="117648" y="-199596" z="-3600" heading="27059" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="117135" y="-197510" z="-3680" heading="13027" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="118772" y="-200345" z="-3632" heading="25028" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="119793" y="-203077" z="-3360" heading="58443" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="119465" y="-201235" z="-3552" heading="38935" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="122799" y="-198642" z="-3696" heading="60902" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="120353" y="-198392" z="-3568" heading="4835" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20322" x="120466" y="-198719" z="-3584" heading="2163" respawnTime="20sec" /> <!-- Goblin Brigand -->
-			<npc id="20323" x="127359" y="-197013" z="-3376" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
-			<npc id="20323" x="130470" y="-197287" z="-3648" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
-			<npc id="20324" x="117937" y="-204812" z="-3713" heading="12634" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="119174" y="-205006" z="-3712" heading="6014" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="119276" y="-205035" z="-3712" heading="55567" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="117106" y="-207314" z="-3713" heading="16462" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="117800" y="-207369" z="-3728" heading="42747" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="116529" y="-210285" z="-3505" heading="39695" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="120778" y="-210838" z="-3713" heading="21563" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="120321" y="-210164" z="-3713" heading="40513" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="121780" y="-210916" z="-3728" heading="13871" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="116522" y="-212100" z="-3520" heading="12877" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="119165" y="-211740" z="-3505" heading="51329" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="120729" y="-212556" z="-3488" heading="32136" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="121213" y="-211087" z="-3713" heading="34193" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="120807" y="-213820" z="-3616" heading="29897" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="117794" y="-215418" z="-3713" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="118331" y="-217198" z="-3520" heading="35267" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="117156" y="-215634" z="-3728" heading="60701" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="124650" y="-215115" z="-3489" heading="56123" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="123432" y="-214714" z="-3520" heading="7019" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20324" x="125482" y="-215969" z="-3441" respawnTime="20sec" /> <!-- Goblin Brigand Lieutenant -->
-			<npc id="20370" x="124427" y="-200355" z="-3600" heading="40961" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20370" x="127459" y="-201669" z="-3713" heading="39576" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20370" x="125035" y="-205727" z="-3024" heading="62156" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20370" x="126388" y="-207758" z="-3440" heading="11017" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20370" x="127288" y="-206752" z="-3584" heading="37636" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20370" x="127899" y="-207609" z="-3536" heading="45343" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20370" x="130748" y="-206750" z="-3648" heading="23965" respawnTime="20sec" /> <!-- Barbed Bat -->
-			<npc id="20447" x="115749" y="-197605" z="-3376" heading="3019" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="115944" y="-198109" z="-3504" heading="14557" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="118356" y="-199512" z="-3585" heading="22633" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="118414" y="-199252" z="-3616" heading="37731" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="117860" y="-197421" z="-3632" heading="53181" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="119874" y="-202776" z="-3392" heading="4595" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="120464" y="-202190" z="-3456" heading="30722" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="120903" y="-197888" z="-3520" heading="41410" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="122979" y="-199026" z="-3712" heading="25319" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20447" x="123757" y="-198008" z="-3665" heading="37837" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
-			<npc id="20480" x="116661" y="-205604" z="-3712" heading="4233" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="115972" y="-206872" z="-3616" heading="49710" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="118025" y="-205170" z="-3712" heading="56613" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="118888" y="-206051" z="-3728" heading="53515" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="121263" y="-211064" z="-3713" heading="48729" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="116863" y="-211551" z="-3505" heading="46272" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="118652" y="-211998" z="-3520" heading="40486" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="120764" y="-210902" z="-3713" heading="33400" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="117024" y="-215539" z="-3713" heading="52132" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="120013" y="-217423" z="-3504" heading="59945" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="120862" y="-215136" z="-3632" heading="42082" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="125731" y="-215885" z="-3441" heading="60069" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20480" x="126236" y="-215247" z="-3392" heading="16589" respawnTime="20sec" /> <!-- Blade Bat -->
-			<npc id="20510" x="126138" y="-201761" z="-3616" heading="5401" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20510" x="128380" y="-201990" z="-3728" heading="12181" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20510" x="128837" y="-202433" z="-3616" heading="5473" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20510" x="126607" y="-205393" z="-3296" heading="45497" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20510" x="125460" y="-206413" z="-3120" heading="15229" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20510" x="127461" y="-206218" z="-3584" heading="32451" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20510" x="127992" y="-208589" z="-3488" heading="38739" respawnTime="20sec" /> <!-- Puma -->
-			<npc id="20521" x="128064" y="-198152" z="-3424" heading="43305" respawnTime="20sec" /> <!-- Whinstone Golem -->
-			<npc id="20521" x="130104" y="-197835" z="-3649" respawnTime="20sec" /> <!-- Whinstone Golem -->
-			<npc id="20526" x="127981" y="-197578" z="-3440" heading="63150" respawnTime="20sec" /> <!-- Obsidian Golem -->
-			<npc id="20526" x="127542" y="-196876" z="-3392" respawnTime="20sec" /> <!-- Obsidian Golem -->
-			<npc id="20526" x="130653" y="-197972" z="-3632" respawnTime="20sec" /> <!-- Obsidian Golem -->
-			<npc id="20528" x="128296" y="-212180" z="-3488" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="127879" y="-211645" z="-3376" heading="31821" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="128442" y="-200572" z="-3713" heading="29710" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="125549" y="-200480" z="-3664" heading="59767" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="125200" y="-200434" z="-3616" heading="13885" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="124915" y="-205942" z="-3024" heading="20513" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="125851" y="-206433" z="-3168" heading="29671" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="125922" y="-207112" z="-3264" heading="39033" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="124369" y="-208337" z="-2944" heading="27931" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="129898" y="-210235" z="-3473" heading="11351" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="130344" y="-208792" z="-3584" heading="41414" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="129250" y="-206061" z="-3696" heading="38243" respawnTime="20sec" /> <!-- Goblin Lord -->
-			<npc id="20528" x="129044" y="-205029" z="-3632" heading="15086" respawnTime="20sec" /> <!-- Goblin Lord -->
 		</group>
 	</spawn>
 </list>

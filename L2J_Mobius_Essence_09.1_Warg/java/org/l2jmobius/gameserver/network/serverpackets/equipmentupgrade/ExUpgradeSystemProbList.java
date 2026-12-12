@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class represents a packet containing a list of probabilities for the equipment upgrade system.<br>
+ * It is used to synchronize upgrade success rates between the server and the client.
  * @author Mobius
  */
 public class ExUpgradeSystemProbList extends ServerPacket
@@ -35,6 +37,15 @@ public class ExUpgradeSystemProbList extends ServerPacket
 	private final double _chance;
 	private final double _bonusChance;
 	
+	/**
+	 * Creates a new {@code ExUpgradeSystemProbList} packet.<br>
+	 * This constructor initializes the upgrade type and ID.<br>
+	 * It also sets the base chance and the bonus chance values.
+	 * @param type The category or type of the upgrade.
+	 * @param upgradeId The unique identifier for the specific upgrade.
+	 * @param chance The base probability for the upgrade success.
+	 * @param bonusChance The additional probability added to the base chance.
+	 */
 	public ExUpgradeSystemProbList(int type, int upgradeId, double chance, double bonusChance)
 	{
 		_type = type;
@@ -49,7 +60,7 @@ public class ExUpgradeSystemProbList extends ServerPacket
 		ServerPackets.EX_UPGRADE_SYSTEM_PROB_LIST.writeId(this, buffer);
 		buffer.writeInt(_type);
 		buffer.writeInt(_upgradeId);
-		buffer.writeInt((int) (_chance * 10000));
-		buffer.writeInt((int) (_bonusChance * 10000));
+		buffer.writeInt((int) _chance);
+		buffer.writeInt((int) _bonusChance);
 	}
 }

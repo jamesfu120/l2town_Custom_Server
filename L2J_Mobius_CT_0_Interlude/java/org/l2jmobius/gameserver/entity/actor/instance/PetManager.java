@@ -27,16 +27,18 @@ import java.util.logging.Level;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GeneralConfig;
-import org.l2jmobius.gameserver.data.holders.PetData;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
 import org.l2jmobius.gameserver.data.xml.NpcData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
+import org.l2jmobius.gameserver.entity.actor.stat.PetStat;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
@@ -46,11 +48,16 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Manages the lifecycle and interactions of pets within a player instance.<br>
+ * This class handles pet spawning, data persistence, and general pet behavior logic.
+ */
 public class PetManager extends Merchant
 {
 	/**
-	 * Creates a pet manager.
-	 * @param template the pet manager NPC template.
+	 * Creates a new {@code PetManager} instance using the provided template.<br>
+	 * This constructor initializes the manager with a specific {@code InstanceType}.
+	 * @param template The {@code NpcTemplate} used to define the manager's properties.
 	 */
 	public PetManager(NpcTemplate template)
 	{
@@ -58,6 +65,13 @@ public class PetManager extends Merchant
 		setInstanceType(InstanceType.PetManager);
 	}
 	
+	/**
+	 * Retrieves the file path for a specific pet manager HTML template.<br>
+	 * The path is constructed based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate the HTML file.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
 	{
@@ -74,17 +88,35 @@ public class PetManager extends Merchant
 		return "data/html/petmanager/" + pom + ".htm";
 	}
 	
+	/**
+	 * Displays the pet manager interface to a specific player.<br>
+	 * This method determines the correct HTML file based on the NPC ID and summon status.<br>
+	 * It sends the formatted packet to the {@code Player}.
+	 * @param player The {@code Player} who will view the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
+		final int objectId = getObjectId();
 		String filename = "data/html/petmanager/" + getId() + ".htm";
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		html.replace("%npcname%", getName());
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Evolves the current pet of a {@code Player} into a new form.<br>
+	 * This method checks if the player has a valid pet and meets the required level.<br>
+	 * It replaces the old pet with a new one while preserving its name and experience.
+	 * @param player The {@code Player} who owns the pet.
+	 * @param npc The {@code Npc} performing the evolution.
+	 * @param itemIdtake The item ID of the current pet.
+	 * @param itemIdgive The item ID of the new evolved pet.
+	 * @param petminLevel The minimum level required to perform the evolution.
+	 * @return {@code true} if the evolution was successful, {@code false} otherwise.
+	 */
 	public static boolean doEvolve(Player player, Npc npc, int itemIdtake, int itemIdgive, int petminLevel)
 	{
 		if ((itemIdtake == 0) || (itemIdgive == 0) || (petminLevel == 0))
@@ -105,19 +137,20 @@ public class PetManager extends Merchant
 		}
 		
 		Item item = null;
-		final PetData oldData = PetDataTable.getInstance().getPetDataByItemId(itemIdtake);
+		final PetDataHolder oldData = PetData.getInstance().getPetDataHolderByItemId(itemIdtake);
 		if (oldData == null)
 		{
 			return false;
 		}
 		
 		final int oldnpcID = oldData.getNpcId();
-		if ((currentPet.getStat().getLevel() < petminLevel) || (currentPet.getId() != oldnpcID))
+		final PetStat currentPetStat = currentPet.getStat();
+		if ((currentPetStat.getLevel() < petminLevel) || (currentPet.getId() != oldnpcID))
 		{
 			return false;
 		}
 		
-		final PetData petData = PetDataTable.getInstance().getPetDataByItemId(itemIdgive);
+		final PetDataHolder petData = PetData.getInstance().getPetDataHolderByItemId(itemIdgive);
 		if (petData == null)
 		{
 			return false;
@@ -129,7 +162,7 @@ public class PetManager extends Merchant
 			return false;
 		}
 		
-		long petexp = currentPet.getStat().getExp();
+		long petexp = currentPetStat.getExp();
 		final String oldname = currentPet.getName();
 		final int oldX = currentPet.getX();
 		final int oldY = currentPet.getY();
@@ -149,13 +182,14 @@ public class PetManager extends Merchant
 		}
 		
 		// Fix for non-linear baby pet exp.
-		final long _minimumexp = petSummon.getStat().getExpForLevel(petminLevel);
+		final PetStat petSummonStat = petSummon.getStat();
+		final long _minimumexp = petSummonStat.getExpForLevel(petminLevel);
 		if (petexp < _minimumexp)
 		{
 			petexp = _minimumexp;
 		}
 		
-		petSummon.getStat().addExp(petexp);
+		petSummonStat.addExp(petexp);
 		petSummon.setCurrentHp(petSummon.getMaxHp());
 		petSummon.setCurrentMp(petSummon.getMaxMp());
 		petSummon.setCurrentFed(petSummon.getMaxFed());
@@ -187,10 +221,28 @@ public class PetManager extends Merchant
 		return true;
 	}
 	
+	/**
+	 * Restores a pet by replacing an old item with a new one.<br>
+	 * This method removes the old pet from the database and inventory.<br>
+	 * It then spawns a new pet with experience based on the old level.
+	 * @param player The {@code Player} who owns the pet.
+	 * @param npc The {@code Npc} performing the restoration.
+	 * @param itemIdtake The item ID of the pet to be removed.
+	 * @param itemIdgive The item ID of the new pet to be given.
+	 * @param petminLevel The minimum level used to calculate experience.
+	 * @return {@code true} if the restoration was successful, {@code false} otherwise.
+	 */
 	public static boolean doRestore(Player player, Npc npc, int itemIdtake, int itemIdgive, int petminLevel)
 	{
 		if ((itemIdtake == 0) || (itemIdgive == 0) || (petminLevel == 0))
 		{
+			return false;
+		}
+		
+		// A dead pet cannot be unsummoned, restoring it would leave its corpse with the pet items.
+		if (player.hasPet() && player.getSummon().isAlikeDead())
+		{
+			PunishmentManager.handleIllegalPlayerAction(player, player + " tried to use death pet exploit!", GeneralConfig.DEFAULT_PUNISH);
 			return false;
 		}
 		
@@ -200,13 +252,13 @@ public class PetManager extends Merchant
 			return false;
 		}
 		
-		final PetData oldData = PetDataTable.getInstance().getPetDataByItemId(itemIdtake);
+		final PetDataHolder oldData = PetData.getInstance().getPetDataHolderByItemId(itemIdtake);
 		if (oldData == null)
 		{
 			return false;
 		}
 		
-		final PetData petData = PetDataTable.getInstance().getPetDataByItemId(itemIdgive);
+		final PetDataHolder petData = PetData.getInstance().getPetDataHolderByItemId(itemIdgive);
 		if (petData == null)
 		{
 			return false;
@@ -222,13 +274,14 @@ public class PetManager extends Merchant
 		final NpcTemplate npcTemplate = NpcData.getInstance().getTemplate(npcId);
 		
 		// Deleting old pet item.
-		final Item removedItem = player.getInventory().destroyItem(ItemProcessType.RESTORE, item, player, npc);
+		final PlayerInventory playerInventory = player.getInventory();
+		final Item removedItem = playerInventory.destroyItem(ItemProcessType.RESTORE, item, player, npc);
 		final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_DISAPPEARED);
 		sm.addItemName(removedItem);
 		player.sendPacket(sm);
 		
 		// Give new pet item.
-		final Item addedItem = player.getInventory().addItem(ItemProcessType.RESTORE, itemIdgive, 1, player, npc);
+		final Item addedItem = playerInventory.addItem(ItemProcessType.RESTORE, itemIdgive, 1, player, npc);
 		
 		// Summoning new pet
 		final Pet petSummon = Pet.spawnPet(npcTemplate, player, addedItem);
@@ -237,8 +290,9 @@ public class PetManager extends Merchant
 			return false;
 		}
 		
-		final long _maxexp = petSummon.getStat().getExpForLevel(oldpetlvl);
-		petSummon.getStat().addExp(_maxexp);
+		final PetStat petSummonStat = petSummon.getStat();
+		final long _maxexp = petSummonStat.getExpForLevel(oldpetlvl);
+		petSummonStat.addExp(_maxexp);
 		petSummon.setCurrentHp(petSummon.getMaxHp());
 		petSummon.setCurrentMp(petSummon.getMaxMp());
 		petSummon.setCurrentFed(petSummon.getMaxFed());

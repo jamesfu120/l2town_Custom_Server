@@ -21,6 +21,7 @@ import java.util.logging.Level;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
 import org.l2jmobius.gameserver.entity.actor.instance.OlympiadManager;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
@@ -30,6 +31,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadMatchList;
 
 /**
+ * Handles the bypass for observing an {@code Olympiad} match.<br>
+ * It allows players to view active matches through specific NPC interactions.
  * @author DS
  */
 public class OlympiadObservation implements IBypassHandler
@@ -40,6 +43,14 @@ public class OlympiadObservation implements IBypassHandler
 		"arenachange"
 	};
 	
+	/**
+	 * Processes commands sent by a {@code Player} to an NPC.<br>
+	 * This method handles viewing match lists and entering observer modes.
+	 * @param command The string command sent by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -63,7 +74,8 @@ public class OlympiadObservation implements IBypassHandler
 					return false;
 				}
 				
-				if (!player.inObserverMode() && !player.isInsideRadius2D(olymanager, 300))
+				final ObserverMode observerMode = player.getObserverMode();
+				if (!observerMode.isActive() && !player.isInsideRadius2D(olymanager, 300))
 				{
 					return false;
 				}
@@ -91,7 +103,7 @@ public class OlympiadObservation implements IBypassHandler
 				if (nextArena != null)
 				{
 					final int instanceId = OlympiadGameManager.getInstance().getOlympiadTask(arenaId).getZone().getInstanceId();
-					player.enterOlympiadObserverMode(nextArena.getZone().getSpectatorSpawns().get(0), arenaId, instanceId);
+					observerMode.enterOlympiad(nextArena.getZone().getSpectatorSpawns().get(0), arenaId, instanceId);
 				}
 			}
 			
@@ -105,6 +117,11 @@ public class OlympiadObservation implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return a {@code String[]} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -465,7 +465,7 @@
 	</npc>
 	<npc id="112" level="55" type="Folk" name="Friendly Sno" title="Beginner Supporter">
 		<!-- Confirmed CT2.5 -->
-		<race>CONSTRUCT</race>
+		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1673.05473" hpRegen="6.5" mp="889.8" mpRegen="2.4" />
@@ -679,7 +679,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="20000000" hpRegen="8.5" mp="40" mpRegen="3" />
-			<attack physical="8.47458" magical="5.78704" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="50" critical="1" accuracy="18" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="40" magical="30" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -786,11 +786,11 @@
 	</npc>
 	<npc id="121" level="70" type="Folk" name="Lucky Lamp">
 		<!-- Confirmed CT2.5 -->
-		<race>ELEMENTAL</race>
+		<race>ETC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
-			<attack physical="688.86373" magical="470.40463" random="50" critical="4" accuracy="18" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -940,15 +940,15 @@
 	</npc>
 	<npc id="125" level="80" type="Folk" name="Halloween Event Manager">
 		<!-- Confirmed CT2.5 -->
-		<race>ETC</race>
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="490" sp="10" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2880.37628" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="894.75854" magical="611.00409" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="894.75854" magical="611.00409" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -984,7 +984,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1673.05473" hpRegen="8.5" mp="889.8" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="60000" magical="200000" />
 			<attribute>
 				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
@@ -1015,11 +1015,11 @@
 	</npc>
 	<npc id="127" level="80" type="Folk" name="Kotatz">
 		<!-- Confirmed CT2.5 -->
-		<race>CONSTRUCT</race>
+		<race>ETC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2444.46819" mp="1345.8" mpRegen="2.7" />
-			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1089,7 +1089,7 @@
 	</npc>
 	<npc id="129" level="70" type="Folk" name="White-Bearded Santa" title="Merry Christmas~">
 		<!-- Confirmed CT2.5 -->
-		<race>ETC</race>
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<acquire exp="490" sp="10" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1127,12 +1127,12 @@
 	</npc>
 	<npc id="130" level="80" type="Folk">
 		<!-- Confirmed CT2.5 -->
-		<race>DWARF</race>
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="490" sp="10" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2880.37628" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="894.75854" magical="611.00409" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="894.75854" magical="611.00409" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
@@ -1200,7 +1200,7 @@
 	</npc>
 	<npc id="132" level="80" type="Folk" name="Trejuo" title="Blessed Child">
 		<!-- Confirmed CT2.5 -->
-		<race>CONSTRUCT</race>
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2880.37628" hpRegen="8.5" mp="1674.8" mpRegen="3" />
@@ -1303,10 +1303,11 @@
 	</npc>
 	<npc id="135" level="80" type="Folk" name="Dragon Master Karin">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2880.37628" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="894.75854" magical="611.00409" attackSpeed="253" range="40" />
+			<attack physical="894.75854" magical="611.00409" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1323,10 +1324,11 @@
 	</npc>
 	<npc id="136" level="80" type="Folk" name="Shiny Platform">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2880.37628" mp="1674.8" />
-			<attack physical="894.75854" magical="611.00409" attackSpeed="253" range="40" />
+			<attack physical="894.75854" magical="611.00409" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1364,10 +1366,11 @@
 	</npc>
 	<npc id="138" level="80" type="Folk" name="Jetbike">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2880.37628" mp="1674.8" />
-			<attack physical="894.75854" magical="611.00409" attackSpeed="253" range="40" />
+			<attack physical="894.75854" magical="611.00409" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1406,10 +1409,11 @@
 	</npc>
 	<npc id="140" level="55" type="Folk" name="Block Checker Blue">
 		<!-- TODO: Must be confirmed -->
+		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1673.05473" mp="889.8" />
-			<attack physical="388.11142" magical="265.02979" attackSpeed="253" range="40" />
+			<attack physical="388.11142" magical="265.02979" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="223.6362" magical="163.64727" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1475,10 +1479,11 @@
 	</npc>
 	<npc id="143" level="85" type="Folk" name="Totem of Body">
 		<!-- TODO: Must be confirmed -->
+		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444" mp="1345.8" />
-			<attack physical="688.86373" magical="470.40463" attackSpeed="253" range="40" />
+			<attack physical="688.86373" magical="470.40463" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1496,10 +1501,11 @@
 	</npc>
 	<npc id="144" level="85" type="Folk" name="Totem of Spirit">
 		<!-- TODO: Must be confirmed -->
+		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444" mp="1345.8" />
-			<attack physical="688.86373" magical="470.40463" attackSpeed="253" range="40" />
+			<attack physical="688.86373" magical="470.40463" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1517,10 +1523,11 @@
 	</npc>
 	<npc id="145" level="85" type="Folk" name="Totem of Bravery">
 		<!-- TODO: Must be confirmed -->
+		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444" mp="1345.8" />
-			<attack physical="688.86373" magical="470.40463" attackSpeed="253" range="40" />
+			<attack physical="688.86373" magical="470.40463" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1538,10 +1545,11 @@
 	</npc>
 	<npc id="146" level="85" type="Folk" name="Totem of Fortitude">
 		<!-- TODO: Must be confirmed -->
+		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444" mp="1345.8" />
-			<attack physical="688.86373" magical="470.40463" attackSpeed="253" range="40" />
+			<attack physical="688.86373" magical="470.40463" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1786,17 +1794,18 @@
 	</npc>
 	<npc id="157" level="85" type="Monster" name="Large Raging Bunny">
 		<!-- TODO: Must be confirmed -->
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7563.29113924051" mp="1846.8" />
-			<attack physical="1188.87259499001" magical="5.78704" attackSpeed="253" range="40" />
+			<attack physical="1188.87259499001" magical="5.78704" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="60000" magical="200000" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="120" />
 			</speed>
 		</stats>
 		<skillList>
@@ -1810,10 +1819,11 @@
 	</npc>
 	<npc id="158" level="55" type="Folk" name="Wood Horse">
 		<!-- TODO: Must be confirmed -->
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1673.05473" mp="889.8" />
-			<attack physical="8.47458" magical="5.78704" attackSpeed="253" range="40" />
+			<attack physical="8.47458" magical="5.78704" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="60000" magical="200000" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />

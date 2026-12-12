@@ -23,12 +23,15 @@ package org.l2jmobius.gameserver.network.serverpackets.crossevent;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.CrossEventHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CrossEventProgress;
 import org.l2jmobius.gameserver.managers.events.CrossEventManager;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class represents a server packet containing information about an active cross event.<br>
+ * It is used to synchronize the state of the {@code CrossEventHolder} with the client.
  * @author Smoto
  */
 public class ExCrossEventInfo extends ServerPacket
@@ -40,11 +43,18 @@ public class ExCrossEventInfo extends ServerPacket
 	private final int _advancedRewards;
 	private final int _resetCount;
 	
+	/**
+	 * Creates a new {@code ExCrossEventInfo} packet for a specific player.<br>
+	 * This constructor initializes the event data from the {@code Player} object.<br>
+	 * It also fetches current event statistics from the {@code CrossEventManager}.
+	 * @param player The {@code Player} instance to retrieve event information for.
+	 */
 	public ExCrossEventInfo(Player player)
 	{
 		_player = player;
-		_advancedRewards = player.getCrossRewardsCount();
-		_resetCount = player.getPlayerResetCount();
+		final CrossEventProgress crossEventProgress = player.getCrossEventProgress();
+		_advancedRewards = crossEventProgress.getAdvancedRewardCount();
+		_resetCount = crossEventProgress.getResetCount();
 		
 		final CrossEventManager manager = CrossEventManager.getInstance();
 		_availableCoupons = manager.getGameTickets(player);
@@ -72,9 +82,15 @@ public class ExCrossEventInfo extends ServerPacket
 		buffer.writeLong(_endTime); // Remaining time.
 	}
 	
+	/**
+	 * Checks if a specific cell exists for the player.<br>
+	 * It iterates through all available cells to find a match.
+	 * @param cellNumber The unique identifier of the cell to check.
+	 * @return {@code true} if the cell is found, otherwise {@code false}.
+	 */
 	private boolean checkCell(int cellNumber)
 	{
-		for (CrossEventHolder cells : _player.getCrossEventCells())
+		for (CrossEventHolder cells : _player.getCrossEventProgress().getCells())
 		{
 			if (cells.cellId() == cellNumber)
 			{

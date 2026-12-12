@@ -29,6 +29,7 @@ import org.l2jmobius.gameserver.config.ServerConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Team;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
 import org.l2jmobius.gameserver.entity.actor.instance.Decoy;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
@@ -37,12 +38,14 @@ import org.l2jmobius.gameserver.interfaces.ILocational;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.CursedWeaponsManager;
 import org.l2jmobius.gameserver.managers.RankManager;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet contains detailed information about an extended character.<br>
+ * It is used to synchronize comprehensive entity data with the client.
  * @author Lonely, Mobius
  */
 public class ExCharInfo extends ServerPacket
@@ -114,6 +117,13 @@ public class ExCharInfo extends ServerPacket
 	private final String _name;
 	private final String _title;
 	
+	/**
+	 * Creates a new {@code ExCharInfo} packet for a specific player.<br>
+	 * This constructor initializes all necessary character data such as position, appearance, and stats.<br>
+	 * It handles special logic for invisible players when the GM view flag is enabled.
+	 * @param player The {@code Player} object to extract information from.
+	 * @param gmSeeInvis A boolean indicating if Game Masters should see invisible players.
+	 */
 	public ExCharInfo(Player player, boolean gmSeeInvis)
 	{
 		_player = player;
@@ -152,7 +162,7 @@ public class ExCharInfo extends ServerPacket
 		_baitLocation = player.getFishing().getBaitLocation();
 		
 		_name = _appearance.getVisibleName();
-		_title = gmSeeInvis ? "Invisible" : _appearance.getVisibleTitle();
+		_title = gmSeeInvis ? "Invisible" : player.isCursedWeaponEquipped() ? "" : _appearance.getVisibleTitle();
 		
 		_team = (GeneralConfig.BLUE_TEAM_ABNORMAL_EFFECT != null) && (GeneralConfig.RED_TEAM_ABNORMAL_EFFECT != null) ? player.getTeam() : Team.NONE;
 		_abnormalVisualEffects = player.getEffectList().getCurrentAbnormalVisualEffects();
@@ -178,6 +188,12 @@ public class ExCharInfo extends ServerPacket
 		_rank = player.isCursedWeaponEquipped() ? 0 : (RankManager.getInstance().getPlayerGlobalRank(player) == 1 ? 1 : RankManager.getInstance().getPlayerRaceRank(player) == 1 ? 2 : RankManager.getInstance().getPlayerClassRank(player) == 1 ? 4 : 0);
 	}
 	
+	/**
+	 * Creates a new {@code ExCharInfo} packet for a {@code Decoy}.<br>
+	 * This constructor initializes the packet with data from the provided {@code Decoy} object.
+	 * @param decoy The {@code Decoy} entity to extract information from.
+	 * @param gmSeeInvis Whether game masters should be able to see invisible entities.
+	 */
 	public ExCharInfo(Decoy decoy, boolean gmSeeInvis)
 	{
 		this(decoy.asPlayer(), gmSeeInvis);
@@ -194,8 +210,9 @@ public class ExCharInfo extends ServerPacket
 	{
 		ServerPackets.EX_CHAR_INFO.writeId(this, buffer);
 		
-		// CachedParameters block size. ((8 * 2) + (73 * 4) + (23 * 1) + (4 * 4) + ((_title.length() * 2) + 2) + (_player.getCubics().size() * 2) + ((_abnormalVisualEffects.size() + _additionalAbnormalVisualEffects.size()) * 2))
-		buffer.writeShort(349 + (_title.length() * 2) + (_player.getCubics().size() * 2) + ((_abnormalVisualEffects.size() + _additionalAbnormalVisualEffects.size()) * 2));
+		// CachedParameters block size. ((8 * 2) + (73 * 4) + (23 * 1) + (4 * 4) + ((_title.length() * 2) + 2) + (_player.getCubicList().size() * 2) + ((_abnormalVisualEffects.size() + _additionalAbnormalVisualEffects.size()) * 2))
+		final CubicList cubicList = _player.getCubicList();
+		buffer.writeShort(349 + (_title.length() * 2) + (cubicList.size() * 2) + ((_abnormalVisualEffects.size() + _additionalAbnormalVisualEffects.size()) * 2));
 		
 		// CachedParameters block data.
 		buffer.writeInt(_objId);
@@ -214,11 +231,11 @@ public class ExCharInfo extends ServerPacket
 		buffer.writeShort(26); // (8 * 3) + 2
 		for (int slot : PAPERDOLL_VARIATION_SLOTS)
 		{
-			final VariationInstance variation = _inventory.getPaperdollAugmentation(slot);
-			if (variation != null)
+			final AugmentationInstance augmentation = _inventory.getPaperdollAugmentation(slot);
+			if (augmentation != null)
 			{
-				buffer.writeInt(variation.getOption1Id());
-				buffer.writeInt(variation.getOption2Id());
+				buffer.writeInt(augmentation.getOption1Id());
+				buffer.writeInt(augmentation.getOption2Id());
 			}
 			else
 			{
@@ -258,7 +275,7 @@ public class ExCharInfo extends ServerPacket
 		
 		if (_player.isCursedWeaponEquipped())
 		{
-			buffer.writeString(""); // Title
+			buffer.writeSizedString(_title);
 			buffer.writeInt(0); // VisibleClanId
 			buffer.writeInt(0); // VisibleClanCrestId
 			buffer.writeInt(0); // VisibleAllyId
@@ -279,12 +296,12 @@ public class ExCharInfo extends ServerPacket
 		buffer.writeByte(_player.isMounted() ? 0 : _player.getMountType().ordinal());
 		buffer.writeByte(_player.getPrivateStoreType().getId());
 		
-		buffer.writeInt(_player.getCubics().size());
-		_player.getCubics().keySet().forEach(buffer::writeShort);
+		buffer.writeInt(cubicList.size());
+		cubicList.getCubics().keySet().forEach(buffer::writeShort);
 		
 		buffer.writeByte(_player.isInMatchingRoom());
 		buffer.writeByte(_player.isInsideZone(ZoneId.WATER) ? 1 : _player.isFlyingMounted() ? 2 : 0);
-		buffer.writeShort(_player.getRecomHave());
+		buffer.writeShort(_player.getRecommendations().getHave());
 		buffer.writeInt(_player.getMountNpcId() == 0 ? 0 : _player.getMountNpcId() + 1000000);
 		buffer.writeInt(_player.getPlayerClass().getId());
 		buffer.writeInt(0); // nFootEffect
@@ -359,7 +376,7 @@ public class ExCharInfo extends ServerPacket
 		buffer.writeByte(_player.isTrueHero() ? 100 : 0);
 		buffer.writeByte(_player.isHairAccessoryEnabled());
 		buffer.writeByte(_player.getAbilityPointsUsed());
-		buffer.writeInt(0); // nCursedWeaponClassId
+		buffer.writeInt(_player.getCursedWeaponEquippedId()); // nCursedWeaponClassId
 		buffer.writeInt(_afkAnimation);
 		buffer.writeInt(_rank);
 		buffer.writeShort(0); // _player.getFame()

@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom PVP announce related configurations.
+ * This class loads all the custom PVP announce related configurations.<br>
+ * It manages settings for broadcasting PvP-related events to players.
  * @author Mobius
  */
 public class PvpAnnounceConfig
@@ -37,6 +38,10 @@ public class PvpAnnounceConfig
 	public static String ANNOUNCE_PK_MSG;
 	public static String ANNOUNCE_PVP_MSG;
 	
+	/**
+	 * Loads the custom PVP announce settings from the configuration file.<br>
+	 * This method populates the static fields of {@code PvpAnnounceConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PVP_ANNOUNCE_CONFIG_FILE);

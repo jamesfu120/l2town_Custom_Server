@@ -31,9 +31,11 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.ChatBroadcastType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.IllegalActionPunishmentType;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the general related configurations.
+ * This class loads all general configuration settings for the game server.<br>
+ * It provides a centralized way to access global parameters used throughout the application.
  * @author Mobius
  */
 public class GeneralConfig
@@ -74,6 +76,7 @@ public class GeneralConfig
 	public static boolean SKILL_CHECK_REMOVE;
 	public static boolean SKILL_CHECK_GM;
 	public static boolean ALLOW_DISCARDITEM;
+	public static boolean ALLOW_DESTROY_QUEST_ITEM;
 	public static int AUTODESTROY_ITEM_AFTER;
 	public static int HERB_AUTO_DESTROY_TIME;
 	public static Set<Integer> LIST_PROTECTED_ITEMS;
@@ -98,9 +101,6 @@ public class GeneralConfig
 	public static int MAX_NPC_ANIMATION;
 	public static int MIN_MONSTER_ANIMATION;
 	public static int MAX_MONSTER_ANIMATION;
-	public static boolean GRIDS_ALWAYS_ON;
-	public static int GRID_NEIGHBOR_TURNON_TIME;
-	public static int GRID_NEIGHBOR_TURNOFF_TIME;
 	public static boolean CORRECT_PRICES;
 	public static long MULTISELL_AMOUNT_LIMIT;
 	public static boolean ENABLE_FALLING_DAMAGE;
@@ -110,12 +110,14 @@ public class GeneralConfig
 	public static boolean ENABLE_WORLD_CHAT;
 	public static int MINIMUM_CHAT_LEVEL;
 	public static boolean ALLOW_WAREHOUSE;
+	public static boolean RETAIL_NON_TRADEABLE_WAREHOUSE;
 	public static boolean ALLOW_REFUND;
 	public static boolean ALLOW_MAIL;
 	public static boolean ALLOW_ATTACHMENTS;
 	public static boolean ALLOW_WEAR;
 	public static int WEAR_DELAY;
 	public static int WEAR_PRICE;
+	public static boolean ALLOW_EQUIPMENT_BREAK;
 	public static int STORE_REVIEW_LIMIT;
 	public static int STORE_REVIEW_CACHE_TIME;
 	public static int INSTANCE_FINISH_TIME;
@@ -125,8 +127,6 @@ public class GeneralConfig
 	public static boolean ALLOW_WATER;
 	public static boolean ALLOW_FISHING;
 	public static boolean ALLOW_MANOR;
-	public static boolean ALLOW_BOAT;
-	public static int BOAT_BROADCAST_RADIUS;
 	public static boolean ALLOW_CURSED_WEAPONS;
 	public static boolean ALLOW_PARTY_IN_SAME_EVENT;
 	public static boolean SERVER_NEWS;
@@ -135,6 +135,7 @@ public class GeneralConfig
 	public static boolean USE_SAY_FILTER;
 	public static String CHAT_FILTER_CHARS;
 	public static Set<ChatType> BAN_CHAT_CHANNELS;
+	public static int BOAT_BROADCAST_RADIUS;
 	public static int WORLD_CHAT_MIN_LEVEL;
 	public static int WORLD_CHAT_POINTS_PER_DAY;
 	public static Duration WORLD_CHAT_INTERVAL;
@@ -180,6 +181,11 @@ public class GeneralConfig
 	public static AbnormalVisualEffect BLUE_TEAM_ABNORMAL_EFFECT;
 	public static AbnormalVisualEffect RED_TEAM_ABNORMAL_EFFECT;
 	
+	/**
+	 * Loads all configuration settings from the general configuration file.<br>
+	 * This method populates static variables with values defined in {@code General.ini}.<br>
+	 * It handles parsing for various types including integers, booleans, and durations.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(GENERAL_CONFIG_FILE);
@@ -205,12 +211,7 @@ public class GeneralConfig
 		LOG_ITEMS = config.getBoolean("LogItems", false);
 		LOG_ITEMS_SMALL_LOG = config.getBoolean("LogItemsSmallLog", false);
 		LOG_ITEMS_IDS_ONLY = config.getBoolean("LogItemsIdsOnly", false);
-		final String[] splitItemIds = config.getString("LogItemsIdsList", "0").split(",");
-		LOG_ITEMS_IDS_LIST = new HashSet<>(splitItemIds.length);
-		for (String id : splitItemIds)
-		{
-			LOG_ITEMS_IDS_LIST.add(Integer.parseInt(id));
-		}
+		LOG_ITEMS_IDS_LIST = ItemHolderParser.parseItemIds(config, "LogItemsIdsList", "0");
 		LOG_ITEM_ENCHANTS = config.getBoolean("LogItemEnchants", false);
 		LOG_SKILL_ENCHANTS = config.getBoolean("LogSkillEnchants", false);
 		GMAUDIT = config.getBoolean("GMAudit", false);
@@ -218,14 +219,10 @@ public class GeneralConfig
 		SKILL_CHECK_REMOVE = config.getBoolean("SkillCheckRemove", false);
 		SKILL_CHECK_GM = config.getBoolean("SkillCheckGM", true);
 		ALLOW_DISCARDITEM = config.getBoolean("AllowDiscardItem", true);
+		ALLOW_DESTROY_QUEST_ITEM = config.getBoolean("AllowDestroyQuestItem", false);
 		AUTODESTROY_ITEM_AFTER = config.getInt("AutoDestroyDroppedItemAfter", 600);
 		HERB_AUTO_DESTROY_TIME = config.getInt("AutoDestroyHerbTime", 60) * 1000;
-		final String[] split = config.getString("ListOfProtectedItems", "0").split(",");
-		LIST_PROTECTED_ITEMS = new HashSet<>(split.length);
-		for (String id : split)
-		{
-			LIST_PROTECTED_ITEMS.add(Integer.parseInt(id));
-		}
+		LIST_PROTECTED_ITEMS = ItemHolderParser.parseItemIds(config, "ListOfProtectedItems", "0");
 		CHAR_DATA_STORE_INTERVAL = config.getInt("CharacterDataStoreInterval", 15) * 60 * 1000;
 		CLAN_VARIABLES_STORE_INTERVAL = config.getInt("ClanVariablesStoreInterval", 15) * 60 * 1000;
 		LAZY_ITEMS_UPDATE = config.getBoolean("LazyItemsUpdate", false);
@@ -247,9 +244,6 @@ public class GeneralConfig
 		MAX_NPC_ANIMATION = config.getInt("MaxNpcAnimation", 60);
 		MIN_MONSTER_ANIMATION = config.getInt("MinMonsterAnimation", 5);
 		MAX_MONSTER_ANIMATION = config.getInt("MaxMonsterAnimation", 60);
-		GRIDS_ALWAYS_ON = config.getBoolean("GridsAlwaysOn", false);
-		GRID_NEIGHBOR_TURNON_TIME = config.getInt("GridNeighborTurnOnTime", 1);
-		GRID_NEIGHBOR_TURNOFF_TIME = config.getInt("GridNeighborTurnOffTime", 90);
 		CORRECT_PRICES = config.getBoolean("CorrectPrices", true);
 		MULTISELL_AMOUNT_LIMIT = config.getLong("MultisellAmountLimit", 10000);
 		ENABLE_FALLING_DAMAGE = config.getBoolean("EnableFallingDamage", true);
@@ -259,12 +253,14 @@ public class GeneralConfig
 		ENABLE_WORLD_CHAT = config.getBoolean("WorldChatEnabled", true);
 		MINIMUM_CHAT_LEVEL = config.getInt("MinimumChatLevel", 20);
 		ALLOW_WAREHOUSE = config.getBoolean("AllowWarehouse", true);
+		RETAIL_NON_TRADEABLE_WAREHOUSE = config.getBoolean("RetailNonTradeableWarehouse", true);
 		ALLOW_REFUND = config.getBoolean("AllowRefund", true);
 		ALLOW_MAIL = config.getBoolean("AllowMail", true);
 		ALLOW_ATTACHMENTS = config.getBoolean("AllowAttachments", true);
 		ALLOW_WEAR = config.getBoolean("AllowWear", true);
 		WEAR_DELAY = config.getInt("WearDelay", 5);
 		WEAR_PRICE = config.getInt("WearPrice", 10);
+		ALLOW_EQUIPMENT_BREAK = config.getBoolean("AllowEquipmentBreak", false);
 		STORE_REVIEW_LIMIT = config.getInt("PrivateStoreReviewLimit", 30);
 		STORE_REVIEW_CACHE_TIME = config.getInt("PrivateStoreReviewCacheTime", 5000);
 		INSTANCE_FINISH_TIME = config.getInt("DefaultFinishTime", 5);
@@ -274,8 +270,6 @@ public class GeneralConfig
 		ALLOW_WATER = config.getBoolean("AllowWater", true);
 		ALLOW_FISHING = config.getBoolean("AllowFishing", true);
 		ALLOW_MANOR = config.getBoolean("AllowManor", true);
-		ALLOW_BOAT = config.getBoolean("AllowBoat", true);
-		BOAT_BROADCAST_RADIUS = config.getInt("BoatBroadcastRadius", 20000);
 		ALLOW_CURSED_WEAPONS = config.getBoolean("AllowCursedWeapons", true);
 		ALLOW_PARTY_IN_SAME_EVENT = config.getBoolean("AllowPartyInSameEvent", true);
 		SERVER_NEWS = config.getBoolean("ShowServerNews", false);
@@ -283,6 +277,7 @@ public class GeneralConfig
 		BBS_DEFAULT = config.getString("BBSDefault", "_bbshome");
 		USE_SAY_FILTER = config.getBoolean("UseChatFilter", false);
 		CHAT_FILTER_CHARS = config.getString("ChatFilterChars", "^_^");
+		
 		final String[] propertySplit4 = config.getString("BanChatChannels", "GENERAL;SHOUT;WORLD;TRADE;HERO_VOICE").trim().split(";");
 		BAN_CHAT_CHANNELS = new HashSet<>();
 		try
@@ -296,6 +291,8 @@ public class GeneralConfig
 		{
 			LOGGER.log(Level.WARNING, "There was an error while parsing ban chat channels: ", nfe);
 		}
+		
+		BOAT_BROADCAST_RADIUS = config.getInt("BoatBroadcastRadius", 20000);
 		WORLD_CHAT_MIN_LEVEL = config.getInt("WorldChatMinLevel", 95);
 		WORLD_CHAT_POINTS_PER_DAY = config.getInt("WorldChatPointsPerDay", 10);
 		WORLD_CHAT_INTERVAL = config.getDuration("WorldChatInterval", "20secs");
@@ -350,14 +347,7 @@ public class GeneralConfig
 		RESUME_AUTO_PLAY = config.getBoolean("ResumeAutoPlay", false);
 		ENABLE_AUTO_ASSIST = config.getBoolean("AssistLeader", false);
 		IGNORED_AUTO_PICK_ITEMS.clear();
-		final String ignoredAutoPickItems = config.getString("IgnoredAutoPickItems", "").trim();
-		if (!ignoredAutoPickItems.isEmpty())
-		{
-			for (String itemIdString : ignoredAutoPickItems.split(","))
-			{
-				IGNORED_AUTO_PICK_ITEMS.add(Integer.parseInt(itemIdString.trim()));
-			}
-		}
+		IGNORED_AUTO_PICK_ITEMS.addAll(ItemHolderParser.parseItemIds(config, "IgnoredAutoPickItems", ""));
 		BLUE_TEAM_ABNORMAL_EFFECT = null;
 		final String blueTeamAve = config.getString("BlueTeamAbnormalEffect", "").trim();
 		if (!blueTeamAve.isEmpty())

@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import org.l2jmobius.commons.threads.ThreadPool;
+import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.gameserver.ai.Action;
 import org.l2jmobius.gameserver.ai.CreatureAI;
 import org.l2jmobius.gameserver.ai.Intention;
@@ -58,6 +59,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ExUseSharedGroupItem;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the packet sent by a client to use an item.<br>
+ * This class processes the logic for interacting with items, such as consuming them or triggering specific actions.<br>
+ * It validates the request and executes the corresponding server-side effects.
+ */
 public class UseItem extends ClientPacket
 {
 	private int _objectId;
@@ -283,6 +289,13 @@ public class UseItem extends ClientPacket
 						player.sendPacket(sm);
 						return;
 					}
+					
+					// Fix for not beeing able to equip same artifact.
+					if (!item.isEquipped() && player.getInventory().isItemEquipped(item.getId()))
+					{
+						// player.sendPacket(SystemMessageId.YOU_ARE_ALREADY_EQUIPPING_THE_SAME_ARTIFACT);
+						return;
+					}
 					break;
 				}
 			}
@@ -340,30 +353,51 @@ public class UseItem extends ClientPacket
 					PacketLogger.warning("Unmanaged Item handler: " + etcItem.getHandlerName() + " for Item Id: " + _itemId + "!");
 				}
 			}
-			else if (handler.onItemUse(player, item, _ctrlPressed))
+			else
 			{
-				// Item reuse time should be added if the item is successfully used.
-				// Skill reuse delay is added by SkillCaster when the cast actually starts.
-				if (reuseDelay > 0)
+				// Serialize on the item so two concurrent uses cannot both pass the reuse check and trigger the effect twice.
+				synchronized (item)
 				{
-					player.addTimeStampItem(item, reuseDelay);
-					sendSharedGroupUpdate(player, sharedReuseGroup, reuseDelay, reuseDelay);
-				}
-				
-				// Notify events.
-				if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_USE, item.getTemplate()))
-				{
-					EventDispatcher.getInstance().notifyEventAsync(new OnItemUse(player, item), item.getTemplate());
+					if ((reuseDelay > 0) && (player.getItemRemainingReuseTime(item.getObjectId()) > 0))
+					{
+						return;
+					}
+					
+					if (handler.onItemUse(player, item, _ctrlPressed))
+					{
+						// Item reuse time should be added if the item is successfully used.
+						// Skill reuse delay is added by SkillCaster when the cast actually starts.
+						if (reuseDelay > 0)
+						{
+							player.addTimeStampItem(item, reuseDelay);
+							sendSharedGroupUpdate(player, sharedReuseGroup, reuseDelay, reuseDelay);
+						}
+						
+						// Notify events.
+						final ItemTemplate itemTemplate = item.getTemplate();
+						if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_USE, itemTemplate))
+						{
+							EventDispatcher.getInstance().notifyEventAsync(new OnItemUse(player, item), itemTemplate);
+						}
+					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Sends a system message to the player regarding the remaining reuse time.<br>
+	 * The message includes the item name and the formatted time in hours, minutes, or seconds.
+	 * @param player The {@code Player} who will receive the notification.
+	 * @param item The {@code Item} whose reuse time is being checked.
+	 * @param remainingTime The amount of time left in milliseconds.
+	 */
 	private void reuseData(Player player, Item item, long remainingTime)
 	{
-		final int hours = (int) (remainingTime / 3600000);
-		final int minutes = (int) (remainingTime % 3600000) / 60000;
-		final int seconds = (int) ((remainingTime / 1000) % 60);
+		final long roundedTime = TimeUtil.roundUpToSecond(remainingTime);
+		final int hours = (int) (roundedTime / 3600000);
+		final int minutes = (int) (roundedTime % 3600000) / 60000;
+		final int seconds = (int) ((roundedTime / 1000) % 60);
 		final SystemMessage sm;
 		if (hours > 0)
 		{
@@ -388,6 +422,14 @@ public class UseItem extends ClientPacket
 		player.sendPacket(sm);
 	}
 	
+	/**
+	 * Sends a shared group update packet to the specified {@code Player}.<br>
+	 * This method is only called if the {@code group} value is greater than {@code 0}.
+	 * @param player The {@code Player} receiving the packet.
+	 * @param group The identifier for the shared group.
+	 * @param remaining The amount of time remaining.
+	 * @param reuse The number of times the item can be reused.
+	 */
 	private void sendSharedGroupUpdate(Player player, int group, long remaining, int reuse)
 	{
 		if (group > 0)

@@ -49,21 +49,27 @@ import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 
 import org.l2jmobius.commons.config.InterfaceConfig;
 import org.l2jmobius.commons.ui.DarkTheme;
+import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.LineLimitListener;
 import org.l2jmobius.commons.ui.SplashScreen;
+import org.l2jmobius.commons.ui.WindowSize;
 import org.l2jmobius.loginserver.LoginServer;
 import org.l2jmobius.loginserver.controller.LoginController;
 import org.l2jmobius.loginserver.data.GameServerTable;
-import org.l2jmobius.loginserver.data.GameServerTable.GameServer;
+import org.l2jmobius.loginserver.data.GameServerTable.GameServerInfo;
 import org.l2jmobius.loginserver.network.gameserverpackets.receive.ServerStatus;
 
 /**
+ * This class manages the graphical user interface for the login server.<br>
+ * It handles the creation and display of windows, menus, and interactive components using {@code Swing}.<br>
+ * It serves as the primary entry point for the client-side visual experience.
  * @author Mobius
  */
 public class Gui
@@ -80,10 +86,17 @@ public class Gui
 	};
 	
 	private final JTextArea _txtrConsole;
+	private final StringBuilder _pendingConsole = new StringBuilder();
 	private final JCheckBoxMenuItem _chckbxmntmEnabled;
 	private JCheckBoxMenuItem _chckbxmntmDisabled;
 	private JCheckBoxMenuItem _chckbxmntmGmOnly;
 	
+	/**
+	 * Initializes the graphical user interface for the login server.<br>
+	 * This constructor sets up the console text area and menu bar.<br>
+	 * It also configures system properties and handles window listeners.<br>
+	 * Finally, it redirects system streams and displays a splash screen.
+	 */
 	public Gui()
 	{
 		// Disable hardware acceleration.
@@ -94,6 +107,10 @@ public class Gui
 		if (InterfaceConfig.DARK_THEME)
 		{
 			DarkTheme.activate();
+		}
+		else
+		{
+			LightTheme.activate();
 		}
 		
 		// Initialize console.
@@ -162,9 +179,8 @@ public class Gui
 			_chckbxmntmEnabled.setSelected(true);
 			_chckbxmntmDisabled.setSelected(false);
 			_chckbxmntmGmOnly.setSelected(false);
-			
-			// LoginServer.getInstance().setStatus(ServerStatus.STATUS_NORMAL);
-			for (GameServer gsi : GameServerTable.getInstance().getGameServerList())
+			LoginServer.getInstance().setStatus(ServerStatus.STATUS_NORMAL);
+			for (GameServerInfo gsi : GameServerTable.getInstance().getRegisteredGameServers().values())
 			{
 				gsi.setStatus(ServerStatus.STATUS_NORMAL);
 			}
@@ -181,9 +197,8 @@ public class Gui
 			_chckbxmntmEnabled.setSelected(false);
 			_chckbxmntmDisabled.setSelected(true);
 			_chckbxmntmGmOnly.setSelected(false);
-			
-			// LoginServer.getInstance().setStatus(ServerStatus.STATUS_DOWN);
-			for (GameServer gsi : GameServerTable.getInstance().getGameServerList())
+			LoginServer.getInstance().setStatus(ServerStatus.STATUS_DOWN);
+			for (GameServerInfo gsi : GameServerTable.getInstance().getRegisteredGameServers().values())
 			{
 				gsi.setStatus(ServerStatus.STATUS_DOWN);
 			}
@@ -199,9 +214,8 @@ public class Gui
 			_chckbxmntmEnabled.setSelected(false);
 			_chckbxmntmDisabled.setSelected(false);
 			_chckbxmntmGmOnly.setSelected(true);
-			
-			// LoginServer.getInstance().setStatus(ServerStatus.STATUS_GM_ONLY);
-			for (GameServer gsi : GameServerTable.getInstance().getGameServerList())
+			LoginServer.getInstance().setStatus(ServerStatus.STATUS_GM_ONLY);
+			for (GameServerInfo gsi : GameServerTable.getInstance().getRegisteredGameServers().values())
 			{
 				gsi.setStatus(ServerStatus.STATUS_GM_ONLY);
 			}
@@ -273,8 +287,10 @@ public class Gui
 		frame.setJMenuBar(menuBar);
 		frame.setIconImages(icons);
 		frame.add(scrollPanel, BorderLayout.CENTER);
-		frame.getContentPane().setPreferredSize(new Dimension(InterfaceConfig.DARK_THEME ? 815 : 800, 550));
+		// The scroll bar sits beside the 800 wide panel, and both themes size it the same.
+		frame.getContentPane().setPreferredSize(new Dimension(800 + UIManager.getInt("ScrollBar.width"), 550));
 		frame.pack();
+		WindowSize.applyDefault(frame);
 		frame.setLocationRelativeTo(null);
 		
 		// Redirect output to text area.
@@ -285,8 +301,9 @@ public class Gui
 	}
 	
 	/**
-	 * Adds right-click copy functionality to the console text area.<br>
-	 * Shows a popup menu with "Copy selection" or "Copy all messages" depending on whether text is selected.
+	 * Creates and attaches a right-click context menu to the console text area.<br>
+	 * This menu allows users to copy selected or all messages to the system clipboard.<br>
+	 * It automatically updates the menu item text based on the content length.
 	 */
 	private void addRightClickCopyMenu()
 	{
@@ -343,8 +360,11 @@ public class Gui
 	}
 	
 	/**
-	 * Updates the copy menu item text based on whether text is selected.
-	 * @param copyItem the menu item to update
+	 * Updates the text of a {@code JMenuItem} based on the console selection.<br>
+	 * It checks if any text is currently selected in the console area.<br>
+	 * If text is selected, it sets the label to "Copy selection".<br>
+	 * Otherwise, it sets the label to "Copy all messages".
+	 * @param copyItem The {@code JMenuItem} to be updated.
 	 */
 	private void updateCopyMenuItemText(JMenuItem copyItem)
 	{
@@ -360,20 +380,47 @@ public class Gui
 	}
 	
 	/**
-	 * Set where the text is redirected. In this case, txtrConsole.
-	 * @param text the String text
+	 * Updates the console text area with new content.<br>
+	 * This method appends the provided {@code String} to the log.<br>
+	 * It ensures the UI updates on the correct thread.<br>
+	 * The scroll position is moved to the end of the text.
+	 * @param text The text to append to the console area.
 	 */
 	void updateTextArea(String text)
 	{
+		// Startup prints faster than the event queue drains, so text waits in a buffer and one event flushes all of it.
+		// One event per print buries the queue behind thousands of them, and everything else on it waits that long too.
+		final boolean pending;
+		synchronized (_pendingConsole)
+		{
+			pending = _pendingConsole.length() > 0;
+			_pendingConsole.append(text);
+		}
+		
+		if (pending)
+		{
+			return;
+		}
+		
 		SwingUtilities.invokeLater(() ->
 		{
-			_txtrConsole.append(text);
-			_txtrConsole.setCaretPosition(_txtrConsole.getText().length());
+			final String buffered;
+			synchronized (_pendingConsole)
+			{
+				buffered = _pendingConsole.toString();
+				_pendingConsole.setLength(0);
+			}
+			
+			_txtrConsole.append(buffered);
+			// Asking the document for its length avoids copying the whole console on every print.
+			_txtrConsole.setCaretPosition(_txtrConsole.getDocument().getLength());
 		});
 	}
 	
 	/**
-	 * Method that manages the redirect.
+	 * Redirects the standard output and error streams to the UI.<br>
+	 * This ensures that console messages appear in the {@code JTextArea}.<br>
+	 * It uses {@code System.setOut} and {@code System.setErr} to route data.
 	 */
 	private void redirectSystemStreams()
 	{

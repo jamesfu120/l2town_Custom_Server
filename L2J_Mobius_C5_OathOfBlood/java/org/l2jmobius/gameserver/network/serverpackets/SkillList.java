@@ -1,0 +1,88 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package org.l2jmobius.gameserver.network.serverpackets;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.network.GameClient;
+import org.l2jmobius.gameserver.network.ServerPackets;
+
+/**
+ * This packet sends a list of available skills to the client.<br>
+ * It is used to populate the skill window or other UI elements that display skills.
+ */
+public class SkillList extends ServerPacket
+{
+	private final List<Skill> _skills = new ArrayList<>();
+	
+	/**
+	 * Creates a new instance of the {@code SkillList} class.<br>
+	 * This constructor initializes an empty list of skills.
+	 */
+	public SkillList()
+	{
+	}
+	
+	/**
+	 * Adds a new skill to the {@code _skills} list.<br>
+	 * This method creates a new {@code Skill} object with the provided values.
+	 * @param id The unique identifier for the skill.
+	 * @param level The current level of the skill.
+	 * @param passive Whether the skill is a passive ability.
+	 * @param disabled Whether the skill is currently disabled.
+	 */
+	public void addSkill(int id, int level, boolean passive, boolean disabled)
+	{
+		_skills.add(new Skill(id, level, passive, disabled));
+	}
+	
+	@Override
+	public void writeImpl(GameClient client, WriteBuffer buffer)
+	{
+		ServerPackets.SKILL_LIST.writeId(this, buffer);
+		buffer.writeInt(_skills.size());
+		for (Skill temp : _skills)
+		{
+			buffer.writeInt(temp.passive);
+			buffer.writeInt(temp.level);
+			buffer.writeInt(temp.id);
+			buffer.writeByte(temp.disabled);
+		}
+	}
+	
+	private static class Skill
+	{
+		public int id;
+		public int level;
+		public boolean passive;
+		public boolean disabled;
+		
+		Skill(int pId, int pLevel, boolean pPassive, boolean pDisabled)
+		{
+			id = pId;
+			level = pLevel;
+			passive = pPassive;
+			disabled = pDisabled;
+		}
+	}
+}

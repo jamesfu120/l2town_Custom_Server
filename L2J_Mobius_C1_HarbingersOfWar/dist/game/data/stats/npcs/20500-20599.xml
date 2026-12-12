@@ -84,7 +84,7 @@
 			<attack physical="86" magical="59" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="126" magical="84" />
 			<speed>
-				<walk ground="45" />
+				<walk ground="80" />
 				<run ground="120" />
 			</speed>
 			<hitTime>260</hitTime>
@@ -904,10 +904,10 @@
 		<acquire exp="382" sp="15" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="214.615778" hpRegen="2.5" mp="132.64" mpRegen="1.2" />
-			<attack physical="55" magical="17" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="55" magical="17" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="75" magical="50" />
 			<speed>
-				<walk ground="40" />
+				<walk ground="92" />
 				<run ground="140" />
 			</speed>
 			<hitTime>800</hitTime>
@@ -963,7 +963,7 @@
 			<attack physical="82" magical="51" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="108" magical="79" />
 			<speed>
-				<walk ground="50" />
+				<walk ground="71" />
 				<run ground="155" />
 			</speed>
 			<hitTime>210</hitTime>
@@ -1976,10 +1976,10 @@
 		<acquire exp="560" sp="25" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="321.639539" hpRegen="2.5" mp="183.28" mpRegen="1.2" />
-			<attack physical="100" magical="27" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="100" magical="27" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="84" magical="61" />
 			<speed>
-				<walk ground="40" />
+				<walk ground="92" />
 				<run ground="140" />
 			</speed>
 			<hitTime>800</hitTime>
@@ -2177,7 +2177,7 @@
 			<attack physical="121" magical="82" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="146" magical="97" />
 			<speed>
-				<walk ground="45" />
+				<walk ground="80" />
 				<run ground="120" />
 			</speed>
 			<hitTime>260</hitTime>
@@ -2433,8 +2433,8 @@
 			<attack physical="142" magical="94" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="145" magical="102" />
 			<speed>
-				<walk ground="35" />
-				<run ground="174" />
+				<walk ground="60" />
+				<run ground="143" />
 			</speed>
 			<hitTime>390</hitTime>
 		</stats>
@@ -2504,7 +2504,7 @@
 			<defence physical="149" magical="105" />
 			<speed>
 				<walk ground="80" />
-				<run ground="174" />
+				<run ground="120" />
 			</speed>
 			<hitTime>610</hitTime>
 		</stats>
@@ -2566,7 +2566,7 @@
 			<defence physical="153" magical="108" />
 			<speed>
 				<walk ground="10" />
-				<run ground="174" />
+				<run ground="140" />
 			</speed>
 			<hitTime>540</hitTime>
 		</stats>
@@ -2623,7 +2623,7 @@
 			<defence physical="157" magical="111" />
 			<speed>
 				<walk ground="35" />
-				<run ground="174" />
+				<run ground="120" />
 			</speed>
 			<hitTime>540</hitTime>
 		</stats>
@@ -2684,7 +2684,7 @@
 			<defence physical="161" magical="114" />
 			<speed>
 				<walk ground="45" />
-				<run ground="174" />
+				<run ground="100" />
 			</speed>
 			<hitTime>460</hitTime>
 		</stats>
@@ -2748,7 +2748,7 @@
 			<defence physical="161" magical="114" />
 			<speed>
 				<walk ground="70" />
-				<run ground="174" />
+				<run ground="110" />
 			</speed>
 			<hitTime>410</hitTime>
 		</stats>
@@ -2817,7 +2817,7 @@
 			<defence physical="160" magical="117" />
 			<speed>
 				<walk ground="90" />
-				<run ground="174" />
+				<run ground="90" />
 			</speed>
 			<hitTime>300</hitTime>
 		</stats>
@@ -2880,7 +2880,7 @@
 			<defence physical="181" magical="120" />
 			<speed>
 				<walk ground="70" />
-				<run ground="174" />
+				<run ground="70" />
 			</speed>
 			<hitTime>190</hitTime>
 		</stats>
@@ -2935,7 +2935,7 @@
 			<defence physical="186" magical="123" />
 			<speed>
 				<walk ground="55" />
-				<run ground="174" />
+				<run ground="55" />
 			</speed>
 			<hitTime>480</hitTime>
 		</stats>
@@ -3056,7 +3056,7 @@
 			<defence physical="177" magical="130" />
 			<speed>
 				<walk ground="72" />
-				<run ground="174" />
+				<run ground="130" />
 			</speed>
 			<hitTime>260</hitTime>
 		</stats>
@@ -3116,8 +3116,8 @@
 			<attack physical="248" magical="169" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="200" magical="133" />
 			<speed>
-				<walk ground="60" />
-				<run ground="174" />
+				<walk ground="120" />
+				<run ground="190" />
 			</speed>
 			<hitTime>650</hitTime>
 		</stats>
@@ -3250,7 +3250,7 @@
 			<defence physical="156" magical="114" />
 			<speed>
 				<walk ground="140" />
-				<run ground="174" />
+				<run ground="140" />
 			</speed>
 			<hitTime>370</hitTime>
 		</stats>
@@ -3328,7 +3328,7 @@
 			<defence physical="160" magical="117" />
 			<speed>
 				<walk ground="90" />
-				<run ground="174" />
+				<run ground="190" />
 			</speed>
 			<hitTime>300</hitTime>
 		</stats>
@@ -3518,7 +3518,7 @@
 			<defence physical="173" magical="126" />
 			<speed>
 				<walk ground="140" />
-				<run ground="174" />
+				<run ground="140" />
 			</speed>
 			<hitTime>370</hitTime>
 		</stats>
@@ -3579,7 +3579,7 @@
 			<defence physical="183" magical="130" />
 			<speed>
 				<walk ground="55" />
-				<run ground="174" />
+				<run ground="110" />
 			</speed>
 			<hitTime>610</hitTime>
 		</stats>
@@ -3653,7 +3653,7 @@
 			<defence physical="188" magical="133" />
 			<speed>
 				<walk ground="55" />
-				<run ground="174" />
+				<run ground="110" />
 			</speed>
 			<hitTime>610</hitTime>
 		</stats>
@@ -3721,7 +3721,7 @@
 			<defence physical="192" magical="136" />
 			<speed>
 				<walk ground="55" />
-				<run ground="174" />
+				<run ground="130" />
 			</speed>
 			<hitTime>280</hitTime>
 		</stats>
@@ -3784,7 +3784,7 @@
 			<defence physical="197" magical="139" />
 			<speed>
 				<walk ground="55" />
-				<run ground="174" />
+				<run ground="130" />
 			</speed>
 			<hitTime>280</hitTime>
 		</stats>
@@ -3855,7 +3855,7 @@
 			<defence physical="195" magical="143" />
 			<speed>
 				<walk ground="55" />
-				<run ground="174" />
+				<run ground="130" />
 			</speed>
 			<hitTime>280</hitTime>
 		</stats>
@@ -3916,8 +3916,8 @@
 			<attack physical="305" magical="208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="220" magical="146" />
 			<speed>
-				<walk ground="35" />
-				<run ground="100" />
+				<walk ground="60" />
+				<run ground="143" />
 			</speed>
 			<hitTime>390</hitTime>
 		</stats>
@@ -3974,8 +3974,8 @@
 			<attack physical="353" magical="219" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="204" magical="149" />
 			<speed>
-				<walk ground="35" />
-				<run ground="100" />
+				<walk ground="60" />
+				<run ground="143" />
 			</speed>
 			<hitTime>390</hitTime>
 		</stats>
@@ -4172,7 +4172,7 @@
 			<defence physical="141" magical="100" />
 			<speed>
 				<walk ground="37" />
-				<run ground="174" />
+				<run ground="140" />
 			</speed>
 			<hitTime>280</hitTime>
 		</stats>
@@ -4227,11 +4227,11 @@
 		<acquire exp="1555" sp="94" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="809.526387" hpRegen="4.5" mp="417.6" mpRegen="1.8" />
-			<attack physical="306" magical="94" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="306" magical="94" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="154" magical="102" />
 			<speed>
 				<walk ground="37" />
-				<run ground="174" />
+				<run ground="150" />
 			</speed>
 			<hitTime>930</hitTime>
 		</stats>
@@ -4293,7 +4293,7 @@
 			<defence physical="149" magical="105" />
 			<speed>
 				<walk ground="37" />
-				<run ground="174" />
+				<run ground="140" />
 			</speed>
 			<hitTime>280</hitTime>
 		</stats>
@@ -4368,7 +4368,7 @@
 			<defence physical="148" magical="108" />
 			<speed>
 				<walk ground="40" />
-				<run ground="174" />
+				<run ground="140" />
 			</speed>
 			<hitTime>560</hitTime>
 		</stats>
@@ -4433,8 +4433,8 @@
 			<attack physical="182" magical="113" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="152" magical="111" />
 			<speed>
-				<walk ground="43" />
-				<run ground="174" />
+				<walk ground="37" />
+				<run ground="130" />
 			</speed>
 			<hitTime>630</hitTime>
 		</stats>
@@ -4497,7 +4497,7 @@
 			<defence physical="172" magical="114" />
 			<speed>
 				<walk ground="53" />
-				<run ground="174" />
+				<run ground="140" />
 			</speed>
 			<hitTime>460</hitTime>
 		</stats>
@@ -4563,7 +4563,7 @@
 			<defence physical="156" magical="114" />
 			<speed>
 				<walk ground="80" />
-				<run ground="174" />
+				<run ground="130" />
 			</speed>
 			<hitTime>460</hitTime>
 		</stats>
@@ -4617,11 +4617,11 @@
 		<acquire exp="2404" sp="157" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1008.237807" hpRegen="5.5" mp="504.8" mpRegen="2.1" />
-			<attack physical="415" magical="127" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="415" magical="127" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="176" magical="117" />
 			<speed>
-				<walk ground="45" />
-				<run ground="174" />
+				<walk ground="80" />
+				<run ground="130" />
 			</speed>
 			<hitTime>960</hitTime>
 		</stats>
@@ -4684,7 +4684,7 @@
 			<defence physical="170" magical="120" />
 			<speed>
 				<walk ground="80" />
-				<run ground="174" />
+				<run ground="190" />
 			</speed>
 			<hitTime>460</hitTime>
 		</stats>
@@ -4754,7 +4754,7 @@
 			<defence physical="174" magical="123" />
 			<speed>
 				<walk ground="80" />
-				<run ground="174" />
+				<run ground="120" />
 			</speed>
 			<hitTime>300</hitTime>
 		</stats>
@@ -4818,8 +4818,8 @@
 			<attack physical="244" magical="151" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="173" magical="126" />
 			<speed>
-				<walk ground="50" />
-				<run ground="174" />
+				<walk ground="80" />
+				<run ground="120" />
 			</speed>
 			<hitTime>300</hitTime>
 		</stats>
@@ -4897,7 +4897,7 @@
 			<defence physical="177" magical="130" />
 			<speed>
 				<walk ground="80" />
-				<run ground="174" />
+				<run ground="140" />
 			</speed>
 			<hitTime>280</hitTime>
 		</stats>
@@ -4962,7 +4962,7 @@
 			<defence physical="195" magical="130" />
 			<speed>
 				<walk ground="60" />
-				<run ground="174" />
+				<run ground="170" />
 			</speed>
 			<hitTime>560</hitTime>
 		</stats>
@@ -5027,7 +5027,7 @@
 			<defence physical="200" magical="133" />
 			<speed>
 				<walk ground="60" />
-				<run ground="174" />
+				<run ground="170" />
 			</speed>
 			<hitTime>350</hitTime>
 		</stats>
@@ -5152,8 +5152,8 @@
 			<attack physical="275" magical="188" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="210" magical="139" />
 			<speed>
-				<walk ground="45" />
-				<run ground="174" />
+				<walk ground="50" />
+				<run ground="110" />
 			</speed>
 			<hitTime>580</hitTime>
 		</stats>
@@ -5216,7 +5216,7 @@
 			<defence physical="215" magical="143" />
 			<speed>
 				<walk ground="46" />
-				<run ground="174" />
+				<run ground="150" />
 			</speed>
 			<hitTime>740</hitTime>
 		</stats>
@@ -5284,7 +5284,7 @@
 			<defence physical="220" magical="146" />
 			<speed>
 				<walk ground="80" />
-				<run ground="174" />
+				<run ground="120" />
 			</speed>
 			<hitTime>130</hitTime>
 		</stats>
@@ -5347,7 +5347,7 @@
 			<defence physical="204" magical="149" />
 			<speed>
 				<walk ground="60" />
-				<run ground="174" />
+				<run ground="170" />
 			</speed>
 			<hitTime>560</hitTime>
 		</stats>
@@ -5412,7 +5412,7 @@
 			<defence physical="209" magical="153" />
 			<speed>
 				<walk ground="60" />
-				<run ground="174" />
+				<run ground="170" />
 			</speed>
 			<hitTime>350</hitTime>
 		</stats>
@@ -5551,8 +5551,8 @@
 			<attack physical="407" magical="253" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="218" magical="160" />
 			<speed>
-				<walk ground="45" />
-				<run ground="174" />
+				<walk ground="50" />
+				<run ground="110" />
 			</speed>
 			<hitTime>580</hitTime>
 		</stats>
@@ -5614,7 +5614,7 @@
 			<defence physical="223" magical="163" />
 			<speed>
 				<walk ground="46" />
-				<run ground="174" />
+				<run ground="150" />
 			</speed>
 			<hitTime>740</hitTime>
 		</stats>

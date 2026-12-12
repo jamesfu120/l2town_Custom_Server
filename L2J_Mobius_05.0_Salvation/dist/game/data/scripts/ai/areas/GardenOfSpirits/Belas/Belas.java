@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Teleporter Belas AI
+ * This class handles the artificial intelligence for the Belas teleporter.<br>
+ * It defines the behavior of the {@code Belas} NPC within the Garden of Spirits area.
  * @author Gigi
  */
 public class Belas extends Script
@@ -42,12 +43,25 @@ public class Belas extends Script
 	private static final int MARK_OF_TRUST_MID_GRADE = 45843;
 	private static final int MARK_OF_TRUST_HIGH_GRADE = 45848;
 	
+	/**
+	 * Private constructor for the {@code Belas} class.<br>
+	 * This constructor initializes the required talk IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Belas()
 	{
 		addFirstTalkId(BELAS);
 		addTalkId(BELAS);
 	}
 	
+	/**
+	 * Handles specific events for the Belas NPC.<br>
+	 * It manages teleportation logic and dialogue responses based on player items.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -86,12 +100,24 @@ public class Belas extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34056.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Belas} class.<br>
+	 * It initializes a new instance of the {@code Belas} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Belas();

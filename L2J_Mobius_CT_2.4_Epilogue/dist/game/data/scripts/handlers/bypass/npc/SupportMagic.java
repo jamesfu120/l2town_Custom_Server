@@ -24,9 +24,15 @@ import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
+/**
+ * Handles the logic for NPCs that perform support magic actions.<br>
+ * This class manages how specific {@code Npc} entities cast skills to assist players.
+ */
 public class SupportMagic implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -79,6 +85,15 @@ public class SupportMagic implements IBypassHandler
 	private static final int CUBIC_HIGHEST = 34;
 	private static final int HASTE_LEVEL_2 = 40;
 	
+	/**
+	 * Handles the support magic command for players interacting with an {@code Npc}.<br>
+	 * It checks the player level and class to apply specific buffs.<br>
+	 * Returns {@code true} if the command was processed successfully.
+	 * @param command The name of the command sent by the player.
+	 * @param player The {@code Player} instance who executed the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -99,6 +114,14 @@ public class SupportMagic implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Applies support magic buffs to a {@code Player} or their summon.<br>
+	 * This method checks level requirements and class types before casting skills.<br>
+	 * It determines whether to apply fighter, mage, or summon-specific buffs.
+	 * @param player The {@code Player} receiving the buffs.
+	 * @param npc The {@code Npc} performing the magic actions.
+	 * @param isSummon A boolean indicating if the target is a summon.
+	 */
 	private void makeSupportMagic(Player player, Npc npc, boolean isSummon)
 	{
 		if (isSummon && !player.hasServitor())
@@ -126,19 +149,20 @@ public class SupportMagic implements IBypassHandler
 		
 		if (isSummon)
 		{
-			npc.setTarget(player.getSummon());
+			final Summon summon = player.getSummon();
+			npc.setTarget(summon);
 			for (SkillHolder skill : SUMMON_BUFFS)
 			{
-				npc.doCast(skill.getSkill());
+				SkillCaster.triggerCast(npc, summon, skill.getSkill());
 			}
 			
 			if (level >= HASTE_LEVEL_2)
 			{
-				npc.doCast(HASTE_2.getSkill());
+				SkillCaster.triggerCast(npc, summon, HASTE_2.getSkill());
 			}
 			else
 			{
-				npc.doCast(HASTE_1.getSkill());
+				SkillCaster.triggerCast(npc, summon, HASTE_1.getSkill());
 			}
 		}
 		else
@@ -148,33 +172,38 @@ public class SupportMagic implements IBypassHandler
 			{
 				for (SkillHolder skill : MAGE_BUFFS)
 				{
-					npc.doCast(skill.getSkill());
+					SkillCaster.triggerCast(npc, player, skill.getSkill());
 				}
 			}
 			else
 			{
 				for (SkillHolder skill : FIGHTER_BUFFS)
 				{
-					npc.doCast(skill.getSkill());
+					SkillCaster.triggerCast(npc, player, skill.getSkill());
 				}
 				
 				if (level >= HASTE_LEVEL_2)
 				{
-					npc.doCast(HASTE_2.getSkill());
+					SkillCaster.triggerCast(npc, player, HASTE_2.getSkill());
 				}
 				else
 				{
-					npc.doCast(HASTE_1.getSkill());
+					SkillCaster.triggerCast(npc, player, HASTE_1.getSkill());
 				}
 			}
 			
 			if ((level >= CUBIC_LOWEST) && (level <= CUBIC_HIGHEST))
 			{
-				player.doSimultaneousCast(CUBIC.getSkill());
+				SkillCaster.triggerCast(player, player, CUBIC.getSkill());
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the list of supported commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

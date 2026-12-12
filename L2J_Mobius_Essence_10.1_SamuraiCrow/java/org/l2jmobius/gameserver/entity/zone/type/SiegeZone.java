@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.entity.zone.type;
 
 import org.l2jmobius.gameserver.config.FeatureConfig;
+import org.l2jmobius.gameserver.config.PvpConfig;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -30,6 +31,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.zone.AbstractZoneSettings;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
@@ -46,13 +48,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * A siege zone
+ * Represents a specific type of zone designated for siege warfare.<br>
+ * This class handles the unique mechanics and rules associated with {@code Siegable} structures.
  * @author durgus, Skache
  */
 public class SiegeZone extends ZoneType
 {
 	private static final int DISMOUNT_DELAY = 5;
 	
+	/**
+	 * Creates a new {@code SiegeZone} instance using the provided unique identifier.<br>
+	 * This constructor initializes the zone and loads its associated settings.<br>
+	 * If no settings are found for the zone name, it creates a new {@code Settings} object.
+	 * @param id The unique identification number for this siege zone.
+	 */
 	public SiegeZone(int id)
 	{
 		super(id);
@@ -114,12 +123,24 @@ public class SiegeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Retrieves the configuration settings for this zone.<br>
+	 * This method returns a {@code Settings} object containing specific rules and properties.
+	 * @return The {@code Settings} instance associated with this zone.
+	 */
 	@Override
 	public Settings getSettings()
 	{
 		return (Settings) super.getSettings();
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * This method handles special logic for {@code castleId} and {@code fortId}.<br>
+	 * It updates the siegeable ID in the zone settings.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value associated with the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -147,6 +168,13 @@ public class SiegeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's zone status and handles siege-specific logic.<br>
+	 * If the entity is a {@code Player}, it manages fame tasks and mount restrictions.<br>
+	 * The method also sends a notification packet to the player upon entry.
+	 * @param creature The {@code Creature} that has entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -165,12 +193,14 @@ public class SiegeZone extends ZoneType
 		}
 		
 		final Player player = creature.asPlayer();
-		if (player.isRegisteredOnThisSiegeField(getSettings().getSiegeableId()))
+		final int siegeableId = getSettings().getSiegeableId();
+		if (player.isRegisteredOnThisSiegeField(siegeableId))
 		{
 			player.setInSiege(true); // in siege
-			if (getSettings().getSiege().giveFame() && (getSettings().getSiege().getFameFrequency() > 0))
+			final Siegable siege = getSettings().getSiege();
+			if (siege.giveFame() && (siege.getFameFrequency() > 0))
 			{
-				player.startFameTask(getSettings().getSiege().getFameFrequency() * 1000, getSettings().getSiege().getFameAmount());
+				player.startFameTask(siege.getFameFrequency() * 1000, siege.getFameAmount());
 			}
 		}
 		
@@ -188,7 +218,7 @@ public class SiegeZone extends ZoneType
 		}
 		
 		// Check if wyvern riding is disallowed during siege and player is currently mounted on a wyvern.
-		final Castle castle = CastleManager.getInstance().getCastleById(getSettings().getSiegeableId());
+		final Castle castle = CastleManager.getInstance().getCastleById(siegeableId);
 		final boolean isCastleLord = (castle != null) && player.isClanLeader() && (player.getClanId() == castle.getOwnerId());
 		if (player.getMountType() == MountType.WYVERN)
 		{
@@ -222,6 +252,12 @@ public class SiegeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves the zone.<br>
+	 * Updates zone flags and combat statuses for players.<br>
+	 * Cleans up siege-related effects and items if applicable.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -237,9 +273,10 @@ public class SiegeZone extends ZoneType
 				player.exitedNoLanding();
 			}
 			
-			// Set pvp flag.
+			// Characters leaving the battle zone change to attacker status.
 			if (player.getPvpFlag() == 0)
 			{
+				player.setPvpFlagLasts(System.currentTimeMillis() + PvpConfig.PVP_NORMAL_TIME);
 				player.startPvPFlag();
 			}
 		}
@@ -253,7 +290,13 @@ public class SiegeZone extends ZoneType
 		player.stopFameTask();
 		player.setInSiege(false);
 		
-		if (!(getSettings().getSiege() instanceof FortSiege) || (player.getInventory().getItemByItemId(9819) == null))
+		if (!(getSettings().getSiege() instanceof FortSiege))
+		{
+			return;
+		}
+		
+		final Item item = player.getInventory().getItemByItemId(9819);
+		if (item == null)
 		{
 			return;
 		}
@@ -266,9 +309,9 @@ public class SiegeZone extends ZoneType
 		}
 		else
 		{
-			final BodyPart bodyPart = BodyPart.fromItem(player.getInventory().getItemByItemId(9819));
+			final BodyPart bodyPart = BodyPart.fromItem(item);
 			player.getInventory().unEquipItemInBodySlot(bodyPart);
-			player.destroyItem(ItemProcessType.DESTROY, player.getInventory().getItemByItemId(9819), null, true);
+			player.destroyItem(ItemProcessType.DESTROY, item, null, true);
 		}
 		
 		if (player.hasServitors())
@@ -291,6 +334,12 @@ public class SiegeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} dies inside the zone.<br>
+	 * This method applies specific debuffs to players registered on the current siege field.<br>
+	 * It checks if the siege is active before applying any effects.
+	 * @param creature The {@code Creature} that died inside the zone.
+	 */
 	@Override
 	public void onDieInside(Creature creature)
 	{
@@ -314,6 +363,12 @@ public class SiegeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} logs out from this zone.<br>
+	 * It checks if the player belongs to the correct clan for the siegeable area.<br>
+	 * If the player is not part of the allowed clan, they are teleported to a town.
+	 * @param player The {@code Player} who is logging out.
+	 */
 	@Override
 	public void onPlayerLogoutInside(Player player)
 	{
@@ -323,6 +378,11 @@ public class SiegeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Updates the status of all characters currently inside this zone.<br>
+	 * If active siege is enabled, it triggers the {@code onEnter} method for each creature.<br>
+	 * Otherwise, it removes various zone flags and sends a notification to players.
+	 */
 	public void updateZoneStatusForCharactersInside()
 	{
 		if (getSettings().isActiveSiege())
@@ -364,8 +424,9 @@ public class SiegeZone extends ZoneType
 	}
 	
 	/**
-	 * Sends a message to all players in this zone
-	 * @param message
+	 * Sends a text message to all players currently inside this zone.<br>
+	 * The method iterates through the list of players and calls {@code sendMessage}.
+	 * @param message The text content to be sent to each player.
 	 */
 	public void announceToPlayers(String message)
 	{
@@ -378,29 +439,50 @@ public class SiegeZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the siege object.<br>
+	 * This value is fetched from the zone settings.
+	 * @return the {@code int} ID of the siegeable object.
+	 */
 	public int getSiegeObjectId()
 	{
 		return getSettings().getSiegeableId();
 	}
 	
+	/**
+	 * Checks if the siege zone is currently active.<br>
+	 * This method retrieves the status from the {@code AbstractZoneSettings}.
+	 * @return {@code true} if the siege is active, {@code false} otherwise.
+	 */
 	public boolean isActive()
 	{
 		return getSettings().isActiveSiege();
 	}
 	
+	/**
+	 * Sets whether the siege zone is currently active.<br>
+	 * This updates the status in the {@code AbstractZoneSettings}.
+	 * @param value The new active state to set. Use {@code true} to enable or {@code false} to disable.
+	 */
 	public void setActive(boolean value)
 	{
 		getSettings().setActiveSiege(value);
 	}
 	
+	/**
+	 * Sets the {@code Siegable} instance for this zone.<br>
+	 * This updates the siege object associated with the zone settings.
+	 * @param siege The {@code Siegable} object to assign to the zone.
+	 */
 	public void setSiegeInstance(Siegable siege)
 	{
 		getSettings().setSiege(siege);
 	}
 	
 	/**
-	 * Removes all foreigners from the zone
-	 * @param owningClanId
+	 * Removes all players from the zone who do not belong to the specified clan.<br>
+	 * Players who are not part of the {@code owningClanId} will be teleported to a town.
+	 * @param owningClanId The ID of the clan allowed to remain in the zone.
 	 */
 	public void banishForeigners(int owningClanId)
 	{

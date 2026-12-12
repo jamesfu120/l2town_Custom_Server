@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00120_PavelsLastResearch;
 
@@ -31,7 +35,7 @@ import quests.Q00114_ResurrectionOfAnOldManager.Q00114_ResurrectionOfAnOldManage
 
 /**
  * Pavel's Last Research (120)
- * @author jurchiks
+ * @author jurchiks, Mobius
  */
 public class Q00120_PavelsLastResearch extends Quest
 {
@@ -74,7 +78,7 @@ public class Q00120_PavelsLastResearch extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return super.onEvent(event, npc, player);
+			return null;
 		}
 		
 		String html = null;
@@ -85,6 +89,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32046-05.html":
 			case "32046-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 70))
+				{
+					break;
+				}
+				
 				if (qs.isCreated())
 				{
 					html = event;
@@ -110,6 +119,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32046-10.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(1))
 				{
 					html = event;
@@ -128,6 +142,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32046-14.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(3))
 				{
 					html = event;
@@ -153,6 +172,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32046-23.html":
 			case "32046-24.html":
 			{
+				if (!qs.isCond(9))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(7))
 				{
 					html = event;
@@ -173,6 +197,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32046-27.html":
 			case "32046-28.html":
 			{
+				if (!qs.isCond(12))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(8))
 				{
 					html = event;
@@ -205,6 +234,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32046-39.html":
 			case "32046-40.html":
 			{
+				if (!qs.isCond(19))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(19))
 				{
 					html = event;
@@ -223,6 +257,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32046-44.html":
 			{
+				if (!qs.isCond(22))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(22))
 				{
 					giveItems(player, HEART_OF_ATLANTA, 1);
@@ -237,6 +276,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32047-04.html":
 			case "32047-05.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(2))
 				{
 					html = event;
@@ -255,6 +299,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32047-09.html":
 			{
+				if (!qs.isCond(6) || !hasQuestItems(player, FLOWER_OF_PAVEL))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(4) && hasQuestItems(player, FLOWER_OF_PAVEL))
 				{
 					html = event;
@@ -275,6 +324,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32047-13.html":
 			case "32047-14.html":
 			{
+				if (!qs.isCond(8))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(6))
 				{
 					html = event;
@@ -293,6 +347,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32047-18.html":
 			{
+				if (!qs.isCond(13))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(12))
 				{
 					html = event;
@@ -314,6 +373,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32047-25.html":
 			case "32047-26.html":
 			{
+				if (!qs.isCond(23) || !hasQuestItems(player, HEART_OF_ATLANTA))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(23) && hasQuestItems(player, HEART_OF_ATLANTA))
 				{
 					html = event;
@@ -334,6 +398,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32047-28.html":
 			case "32047-29.html":
 			{
+				if (!qs.isCond(24))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(24))
 				{
 					html = event;
@@ -371,6 +440,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32041-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(2))
 				{
 					html = event;
@@ -389,6 +463,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32041-05.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(2) && qs.isMemoStateEx(0, 0))
 				{
 					qs.setMemoStateEx(0, 2);
@@ -402,6 +481,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32041-11.html":
 			case "32041-12.html":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(5))
 				{
 					html = event;
@@ -420,6 +504,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32041-16.html":
 			{
+				if (!qs.isCond(15))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(14) && hasQuestItems(player, LOCKUP_RESEARCH_REPORT))
 				{
 					html = event;
@@ -464,6 +553,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32041-23.html":
 			{
+				if (!qs.isCond(16) || !hasQuestItems(player, KEY_OF_ENIGMA))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(15) && hasQuestItems(player, RESEARCH_REPORT, KEY_OF_ENIGMA))
 				{
 					takeItems(player, KEY_OF_ENIGMA, -1);
@@ -488,6 +582,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32041-32.html":
 			case "32041-33.html":
 			{
+				if (!qs.isCond(25) || !hasQuestItems(player, WENDYS_NECKLACE))
+				{
+					break;
+				}
+				
 				if (qs.isMemoState(26) && hasQuestItems(player, WENDYS_NECKLACE))
 				{
 					html = event;
@@ -500,8 +599,8 @@ public class Q00120_PavelsLastResearch extends Quest
 				{
 					takeItems(player, WENDYS_NECKLACE, -1);
 					rewardItems(player, SEALED_PHOENIX_EARRING, 1);
-					giveAdena(player, 783720, true);
-					addExpAndSp(player, 3447315, 272615);
+					giveAdena(player, 1030825, true);
+					addExpAndSp(player, 4898650, 1175);
 					qs.exitQuest(false, true);
 					html = event;
 				}
@@ -1027,13 +1126,14 @@ public class Q00120_PavelsLastResearch extends Quest
 			{
 				if (qs.isMemoState(21))
 				{
-					if ((qs.getMemoStateEx(0) / 100) == 1)
+					final int memoStateEx = qs.getMemoStateEx(0);
+					if ((memoStateEx / 100) == 1)
 					{
 						html = "32044-13.html";
 					}
 					else
 					{
-						qs.setMemoStateEx(0, ((qs.getMemoStateEx(0) / 10) * 10) + 1);
+						qs.setMemoStateEx(0, ((memoStateEx / 10) * 10) + 1);
 						html = "32044-12.html";
 					}
 				}
@@ -1049,10 +1149,14 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32044-16.html":
 			{
-				if (qs.isMemoState(21) && ((qs.getMemoStateEx(0) / 100) != 1))
+				if (qs.isMemoState(21))
 				{
-					qs.setMemoStateEx(0, (qs.getMemoStateEx(0) % 100) + 100);
-					html = event;
+					final int memoStateEx = qs.getMemoStateEx(0);
+					if ((memoStateEx / 100) != 1)
+					{
+						qs.setMemoStateEx(0, (memoStateEx % 100) + 100);
+						html = event;
+					}
 				}
 				break;
 			}
@@ -1108,18 +1212,6 @@ public class Q00120_PavelsLastResearch extends Quest
 		}
 		
 		return html;
-	}
-	
-	@Override
-	public void onSkillSee(Npc npc, Player player, Skill skill, Collection<WorldObject> targets, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isStarted())
-		{
-			final Skill npcDefault = NPC_DEFAULT.getSkill();
-			castSkill(npc, player, npcDefault);
-			castSkill(npc, player, npcDefault);
-		}
 	}
 	
 	@Override
@@ -1473,6 +1565,20 @@ public class Q00120_PavelsLastResearch extends Quest
 		}
 		
 		return html;
+	}
+	
+	@Override
+	public void onSkillSee(Npc npc, Player player, Skill skill, Collection<WorldObject> targets, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted())
+		{
+			return;
+		}
+		
+		final Skill npcDefault = NPC_DEFAULT.getSkill();
+		castSkill(npc, player, npcDefault);
+		castSkill(npc, player, npcDefault);
 	}
 	
 	private static boolean checkQ114(Player player)

@@ -25,6 +25,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleWarCastleSiegeDefenderList;
 
 /**
+ * This packet handles the transmission of the defender list for a mercenary castle siege.<br>
+ * It allows the client to receive information about which players are currently defending the siege.<br>
+ * It serves as an extension of {@code MercenaryCastleWarCastleSiegeDefenderList}.
  * @author Mobius
  */
 public class ExMercenaryCastleWarCastleSiegeDefenderList extends ClientPacket

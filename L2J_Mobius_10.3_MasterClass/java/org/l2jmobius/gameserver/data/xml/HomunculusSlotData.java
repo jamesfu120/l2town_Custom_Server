@@ -37,17 +37,29 @@ import org.l2jmobius.gameserver.mechanics.homunculus.HomunculusSlotTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of homunculus slot data from XML files.<br>
+ * It maps configuration values to {@code HomunculusSlotTemplate} objects for use in the game server.
  * @author Index
  */
 public class HomunculusSlotData implements IXmlReader
 {
 	private static final Map<Integer, HomunculusSlotTemplate> TEMPLATES = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code HomunculusSlotData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the data for use by loading templates from the configuration files.
+	 */
 	protected HomunculusSlotData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the homunculus slot data from the XML file.<br>
+	 * This method clears existing templates and parses the default datapack.<br>
+	 * It logs the total number of loaded templates to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -56,6 +68,13 @@ public class HomunculusSlotData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + TEMPLATES.size() + " templates.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the template map.<br>
+	 * This method reads data from an XML file structure.<br>
+	 * It identifies homunculus slots and their associated fees.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -96,6 +115,13 @@ public class HomunculusSlotData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses a list of items from an XML node.<br>
+	 * It looks for children with the name "item".<br>
+	 * Each item is converted into an {@code ItemHolder}.
+	 * @param c The {@code Node} containing the item data.
+	 * @return A {@code List} of {@code ItemHolder} objects found in the node.
+	 */
 	private List<ItemHolder> getItemList(Node c)
 	{
 		final List<ItemHolder> items = new ArrayList<>();
@@ -103,8 +129,9 @@ public class HomunculusSlotData implements IXmlReader
 		{
 			if ("item".equalsIgnoreCase(b.getNodeName()))
 			{
-				final int itemId = Integer.parseInt(b.getAttributes().getNamedItem("id").getNodeValue());
-				final long itemCount = Long.parseLong(b.getAttributes().getNamedItem("count").getNodeValue());
+				final NamedNodeMap bAttrs = b.getAttributes();
+				final int itemId = Integer.parseInt(bAttrs.getNamedItem("id").getNodeValue());
+				final long itemCount = Long.parseLong(bAttrs.getNamedItem("count").getNodeValue());
 				items.add(new ItemHolder(itemId, itemCount));
 			}
 		}
@@ -113,15 +140,21 @@ public class HomunculusSlotData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the {@link HomunculusSlotTemplate} associated with the specified slot ID.
-	 * @param id the unique identifier of the homunculus slot template
-	 * @return the {@link HomunculusSlotTemplate} corresponding to the given ID, or {@code null} if no template with the specified ID exists
+	 * Retrieves a specific homunculus slot template from the loaded data.<br>
+	 * This method looks up the template using its unique identifier.
+	 * @param id The unique integer ID of the template to retrieve.
+	 * @return The {@code HomunculusSlotTemplate} associated with the given {@code id}, or {@code null} if not found.
 	 */
 	public HomunculusSlotTemplate getTemplate(int id)
 	{
 		return TEMPLATES.get(id);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code HomunculusSlotData}.<br>
+	 * Use this method to retrieve the global data manager.
+	 * @return The single instance of {@code HomunculusSlotData}.
+	 */
 	public static HomunculusSlotData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

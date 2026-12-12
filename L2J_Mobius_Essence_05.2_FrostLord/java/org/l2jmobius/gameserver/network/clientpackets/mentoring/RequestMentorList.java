@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.mentoring.ExMentorList;
 
 /**
+ * This packet is sent by the client to request a list of available mentors.<br>
+ * It allows the player to see which characters are currently eligible for mentoring.
  * @author UnAfraid
  */
 public class RequestMentorList extends ClientPacket

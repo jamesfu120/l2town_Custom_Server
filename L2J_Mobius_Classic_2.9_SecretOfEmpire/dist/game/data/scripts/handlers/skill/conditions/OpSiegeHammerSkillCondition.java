@@ -28,14 +28,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class defines the specific conditions required to use the Siege Hammer skill.<br>
+ * It ensures that the {@code Skill} can only be executed when certain game requirements are met.
  * @author Mobius
  */
 public class OpSiegeHammerSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code OpSiegeHammerSkillCondition}.<br>
+	 * This constructor initializes the condition using specific statistics.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public OpSiegeHammerSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition verifies if the user is currently inside a siege zone.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the caster is in a siege zone, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

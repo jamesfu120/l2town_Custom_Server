@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about spells cast during an Olympiad event to the client.<br>
+ * It contains a list of {@code BuffInfo} objects associated with the specific event.
  * @author godson
  */
 public class ExOlympiadSpelledInfo extends ServerPacket
@@ -33,11 +35,21 @@ public class ExOlympiadSpelledInfo extends ServerPacket
 	private final int _playerId;
 	private final List<BuffInfo> _effects = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExOlympiadSpelledInfo} object for a specific player.<br>
+	 * This constructor initializes the internal ID using the provided {@code Player}.
+	 * @param player The {@code Player} instance used to set the ID.
+	 */
 	public ExOlympiadSpelledInfo(Player player)
 	{
 		_playerId = player.getObjectId();
 	}
 	
+	/**
+	 * Adds a new buff effect to the list of effects.<br>
+	 * This method updates the internal {@code _effects} collection.
+	 * @param info The {@code BuffInfo} object to be added.
+	 */
 	public void addSkill(BuffInfo info)
 	{
 		if ((info != null) && info.isInUse())

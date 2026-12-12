@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPartyRoomMember;
 import org.l2jmobius.gameserver.network.serverpackets.PartyMatchDetail;
 
 /**
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request a withdrawal from a {@code Party}.<br>
+ * It handles the logic for players attempting to leave or interact with party-based mechanics.
  */
 public class RequestWithDrawalParty extends ClientPacket
 {

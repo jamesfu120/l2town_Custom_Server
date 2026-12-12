@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Soul Summon Stone AI.
+ * This class handles the artificial intelligence for the Soul Summon Stone.<br>
+ * It defines the behaviors and logic specific to the {@code BlackbirdCampsite} area.
  * @author NviX
  */
 public class BlackbirdCampsite extends Script
@@ -45,6 +46,11 @@ public class BlackbirdCampsite extends Script
 	// Misc
 	private Npc BOSS;
 	
+	/**
+	 * Private constructor for the {@code BlackbirdCampsite} class.<br>
+	 * This constructor initializes the required NPC IDs and script events.<br>
+	 * It sets up starting NPCs and talk triggers for the area.
+	 */
 	private BlackbirdCampsite()
 	{
 		addStartNpc(SOUL_SUMMON_STONE, VALLERIA);
@@ -53,6 +59,14 @@ public class BlackbirdCampsite extends Script
 		addKillId(SUMMONED_HARPAS, SUMMONED_GARP, SUMMONED_MORICKS);
 	}
 	
+	/**
+	 * Handles specific events for the script.<br>
+	 * This method processes logic such as boss spawning and item consumption.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity interacting with the script.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -69,19 +83,21 @@ public class BlackbirdCampsite extends Script
 				{
 					takeItems(player, SOUL_QUARTZ, 1);
 					int i = getRandom(100);
+					final int playerX = player.getX();
+					final int playerY = player.getY();
 					if (i < 40)
 					{
-						BOSS = addSpawn(SUMMONED_HARPAS, player.getX() + getRandom(-300, 300), player.getY() + getRandom(-300, 300), player.getZ() + 10, getRandom(64000), false, 0, true);
+						BOSS = addSpawn(SUMMONED_HARPAS, playerX + getRandom(-300, 300), playerY + getRandom(-300, 300), player.getZ() + 10, getRandom(64000), false, 0, true);
 						return "34434-1.html";
 					}
 					else if (i < 80)
 					{
-						BOSS = addSpawn(SUMMONED_GARP, player.getX() + getRandom(-300, 300), player.getY() + getRandom(-300, 300), player.getZ() + 10, getRandom(64000), false, 0, true);
+						BOSS = addSpawn(SUMMONED_GARP, playerX + getRandom(-300, 300), playerY + getRandom(-300, 300), player.getZ() + 10, getRandom(64000), false, 0, true);
 						return "34434-2.html";
 					}
 					else
 					{
-						BOSS = addSpawn(SUMMONED_MORICKS, player.getX() + getRandom(-300, 300), player.getY() + getRandom(-300, 300), player.getZ() + 10, getRandom(64000), false, 0, true);
+						BOSS = addSpawn(SUMMONED_MORICKS, playerX + getRandom(-300, 300), playerY + getRandom(-300, 300), player.getZ() + 10, getRandom(64000), false, 0, true);
 						return "34434-3.html";
 					}
 				}
@@ -90,9 +106,16 @@ public class BlackbirdCampsite extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the initial dialogue when a player talks to an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the NPC ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -104,6 +127,11 @@ public class BlackbirdCampsite extends Script
 		return "34434.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code BlackbirdCampsite} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BlackbirdCampsite();

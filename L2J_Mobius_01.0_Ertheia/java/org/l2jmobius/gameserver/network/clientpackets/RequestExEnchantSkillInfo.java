@@ -24,10 +24,10 @@ import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfo;
-import org.l2jmobius.gameserver.util.SkillEnchantConverter;
 
 /**
- * Format (ch) dd c: (id) 0xD0 h: (subid) 0x06 d: skill id d: skill level
+ * This packet is sent by the client to request information about extra enchantment skills.<br>
+ * It allows the server to identify which {@code Skill} data should be displayed based on specific categories.
  * @author -Wooden-
  */
 public class RequestExEnchantSkillInfo extends ClientPacket
@@ -61,7 +61,7 @@ public class RequestExEnchantSkillInfo extends ClientPacket
 		else
 		{
 			skillLevel = player.getKnownSkill(_skillId).getLevel();
-			skillSubLevel = SkillEnchantConverter.levelToSubLevel(_skillLevel);
+			skillSubLevel = skillLevel;
 		}
 		
 		if ((_skillId <= 0) || (skillLevel <= 0) || (skillSubLevel < 0))

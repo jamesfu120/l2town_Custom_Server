@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about a specific pledge skill to the client.<br>
+ * It is used to synchronize skill data within the {@code pledgeV2} system.
  * @author Mobius
  */
 public class ExPledgeSkillInfo extends ServerPacket
@@ -35,6 +37,14 @@ public class ExPledgeSkillInfo extends ServerPacket
 	private final int _timeLeft;
 	private final int _availability;
 	
+	/**
+	 * Creates a new {@code ExPledgeSkillInfo} object.<br>
+	 * This constructor initializes the skill data for a pledge.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @param timeLeft The remaining time for the skill effect.
+	 * @param availability The availability status of the skill.
+	 */
 	public ExPledgeSkillInfo(int skillId, int skillLevel, int timeLeft, int availability)
 	{
 		_skillId = skillId;

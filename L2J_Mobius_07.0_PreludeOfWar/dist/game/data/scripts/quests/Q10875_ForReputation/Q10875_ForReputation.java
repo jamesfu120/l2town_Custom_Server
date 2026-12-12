@@ -32,7 +32,7 @@ import quests.Q10873_ExaltedReachingAnotherLevel.Q10873_ExaltedReachingAnotherLe
  * For Reputation (10875)
  * @URL https://l2wiki.com/For_Reputation
  * @VIDEO https://www.youtube.com/watch?v=7i-M4U4qxaA
- * @author CostyKiller
+ * @author CostyKiller, Mobius
  */
 public class Q10875_ForReputation extends Quest
 {
@@ -80,12 +80,22 @@ public class Q10875_ForReputation extends Quest
 			}
 			case "34237-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34237-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2);
 				htmltext = event;
 				break;

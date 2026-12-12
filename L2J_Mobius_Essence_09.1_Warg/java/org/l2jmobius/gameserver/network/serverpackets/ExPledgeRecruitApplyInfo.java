@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information regarding a pledge recruitment application.<br>
+ * It is sent to the client to update the status of an application for joining a pledge.
  * @author Sdw
  */
 public class ExPledgeRecruitApplyInfo extends ServerPacket
 {
 	private final ClanEntryStatus _status;
 	
+	/**
+	 * Creates a new {@code ExPledgeRecruitApplyInfo} object.<br>
+	 * This constructor sets the recruitment status for an expansion pledge.
+	 * @param status The {@code ClanEntryStatus} to assign to this packet.
+	 */
 	public ExPledgeRecruitApplyInfo(ClanEntryStatus status)
 	{
 		_status = status;

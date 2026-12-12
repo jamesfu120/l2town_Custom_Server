@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.raidbossinfo.ExRaidBossSpawnInfo;
 
 /**
+ * This packet is sent by the client to request information about raid boss spawns.<br>
+ * It allows the server to provide data regarding active or upcoming {@code GrandBoss} instances.
  * @author Mobius
  */
 public class RequestRaidBossSpawnInfo extends ClientPacket

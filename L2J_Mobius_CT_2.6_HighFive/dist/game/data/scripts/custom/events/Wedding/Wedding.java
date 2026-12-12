@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Wedding AI.
+ * Handles the artificial intelligence for wedding events.<br>
+ * This class manages the behavior and logic of NPCs during a wedding ceremony.
  * @author Zoey76
  */
 public class Wedding extends Script
@@ -42,6 +43,11 @@ public class Wedding extends Script
 	// Item
 	private static final int FORMAL_WEAR = 6408;
 	
+	/**
+	 * Initializes the {@code Wedding} script.<br>
+	 * Registers the required NPC IDs for interaction.<br>
+	 * Sets up the starting NPC for the wedding event.
+	 */
 	public Wedding()
 	{
 		addFirstTalkId(MANAGER_ID);
@@ -49,6 +55,15 @@ public class Wedding extends Script
 		addStartNpc(MANAGER_ID);
 	}
 	
+	/**
+	 * Handles the logic for wedding events between two players.<br>
+	 * It checks requirements like formal wear and adena balance.<br>
+	 * This method processes requests to ask, accept, or decline a marriage.
+	 * @param event The type of wedding action being performed.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} initiating the action.
+	 * @return A {@code String} containing the HTML message to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -172,6 +187,14 @@ public class Wedding extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It retrieves the starting dialogue from a template.<br>
+	 * The method replaces the price placeholder with the value from {@code WeddingConfig}.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A formatted HTML string containing the starting dialogue and wedding price.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -179,6 +202,16 @@ public class Wedding extends Script
 		return htmltext.replace("%fee%", String.valueOf(WeddingConfig.WEDDING_PRICE));
 	}
 	
+	/**
+	 * Sends an HTML message to a specific {@code Player}.<br>
+	 * This method loads a file and applies regex replacements if provided.<br>
+	 * It then sends the final result as an {@code NpcHtmlMessage} packet.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param fileName The name of the HTML file to load.
+	 * @param regex The regular expression pattern to search for.
+	 * @param replacement The string to replace the matched pattern with.
+	 * @return The final processed HTML string.
+	 */
 	private String sendHtml(Player player, String fileName, String regex, String replacement)
 	{
 		String html = getHtm(player, fileName);
@@ -191,6 +224,13 @@ public class Wedding extends Script
 		return html;
 	}
 	
+	/**
+	 * Checks if a {@code Player} is wearing the required formal attire.<br>
+	 * This method verifies the chest armor of the player.<br>
+	 * It returns {@code false} if the item is missing or incorrect when enabled in config.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player meets the requirements, {@code false} otherwise.
+	 */
 	private static boolean isWearingFormalWear(Player player)
 	{
 		if (WeddingConfig.WEDDING_FORMALWEAR)
@@ -202,6 +242,11 @@ public class Wedding extends Script
 		return true;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Wedding} class.<br>
+	 * It initializes a new instance of the {@code Wedding} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Wedding();

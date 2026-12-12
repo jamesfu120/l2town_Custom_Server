@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
@@ -27,7 +31,9 @@ import org.l2jmobius.gameserver.network.serverpackets.PartyMatchDetail;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @author Gnacik
+ * This packet is sent by the client to request specific details about a party match.<br>
+ * It allows the server to provide information regarding a {@code MatchingRoom}.
+ * @author Gnacik, Mobius
  */
 public class RequestPartyMatchDetail extends ClientPacket
 {
@@ -44,8 +50,7 @@ public class RequestPartyMatchDetail extends ClientPacket
 	{
 		_roomid = readInt();
 		
-		// If player click on Room all unk are 0
-		// If player click AutoJoin values are -1 1 1
+		// If the player clicks on Room, all unknowns are 0; if they click AutoJoin, the values are -1, 1, and 1.
 		_unk1 = readInt();
 		_unk2 = readInt();
 		_unk3 = readInt();
@@ -60,13 +65,20 @@ public class RequestPartyMatchDetail extends ClientPacket
 			return;
 		}
 		
+		// A cursed weapon owner cannot use party matching.
+		if (player.isCursedWeaponEquipped())
+		{
+			return;
+		}
+		
 		final PartyMatchRoom room = PartyMatchRoomList.getInstance().getRoom(_roomid);
 		if (room == null)
 		{
 			return;
 		}
 		
-		if ((player.getLevel() >= room.getMinLevel()) && (player.getLevel() <= room.getMaxLevel()))
+		final int playerLevel = player.getLevel();
+		if ((playerLevel >= room.getMinLevel()) && (playerLevel <= room.getMaxLevel()))
 		{
 			// Remove from waiting list
 			PartyMatchWaitingList.getInstance().removePlayer(player);

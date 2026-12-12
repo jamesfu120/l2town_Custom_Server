@@ -66,7 +66,7 @@
 			<value level="4">-100</value>
 		</effectPoint>
 		<hitTime>2000</hitTime>
-		<mpConsume>50</mpConsume>
+		<mpConsume>1</mpConsume>
 	</skill>
 	<skill id="16206" toLevel="4" name="Holy Spike">
 		<icon>icon.skill0000</icon>
@@ -96,7 +96,7 @@
 		</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>50</mpConsume>
+		<mpConsume>1</mpConsume>
 	</skill>
 	<skill id="16208" toLevel="4" name="Fire Spike">
 		<icon>icon.skill0000</icon>
@@ -180,7 +180,7 @@
 		</effectPoint>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>50</mpConsume>
+		<mpConsume>1</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="16214" toLevel="4" name="Fire Buster">
@@ -289,6 +289,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="16224" toLevel="4" name="Mass Poison">
 		<!-- Instantly decreases HP. -->
@@ -302,6 +303,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>POISON</trait>
 	</skill>
 	<skill id="16225" toLevel="4" name="Mass Bleed">
 		<!-- Causes target to bleed severely, momentarily reducing HP. -->
@@ -314,6 +316,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>BLEED</trait>
 	</skill>
 	<skill id="16226" toLevel="1" name="Battle Recovery">
 		<icon>icon.skill0000</icon>
@@ -346,6 +349,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="16229" toLevel="4" name="Mass Hold">
 		<!-- Casts hold on a target and nearby enemies for 10 sec. -->
@@ -360,6 +364,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>HOLD</trait>
 	</skill>
 	<skill id="16230" toLevel="4" name="Sleeping Cloud">
 		<!-- Casts sleep on target and nearby enemies for 10 sec. -->
@@ -374,6 +379,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>SLEEP</trait>
 	</skill>
 	<skill id="16231" toLevel="4" name="Mass Aerial Yoke">
 		<!-- Throws nearby enemies into the air and binds them for 10 sec. -->
@@ -388,6 +394,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>AIRBIND</trait>
 	</skill>
 	<skill id="16233" toLevel="4" name="Mass Fear">
 		<!-- Enemy is afflicted with Fear and moving against own will. -->
@@ -401,6 +408,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="16236" toLevel="1" name="Raid Boss (Lv. 88)">
 		<!-- Laum the monster is an Enhanced Mahum created from a common Mahum creature. Disciple Lavidos has kidnapped the creature and infused it with the power of darkness, resulting in a bigger and stronger Mahum type. Now Laum is on an indiscriminate killing rampage in Gludio to activate the magic circle made of monsters. -->

@@ -23,15 +23,15 @@ package quests.Q00928_100DaySubjugationOperation;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * 100-day Subjugation Operation (928)
  * @URL https://l2wiki.com/100-day_Subjugation_Operation
  * @VIDEO https://www.youtube.com/watch?v=83Z85GRNpzA
- * @author Gigi
+ * @author Gigi, Mobius
  * @date 2017-12-05 - [11:45:30]
  */
 public class Q00928_100DaySubjugationOperation extends Quest
@@ -91,12 +91,22 @@ public class Q00928_100DaySubjugationOperation extends Quest
 			}
 			case "34265-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34265-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= MIN_LEVEL)
 				{
 					if (getQuestItemsCount(player, DIMENSIONAL_TRACES) < 99)
@@ -104,7 +114,7 @@ public class Q00928_100DaySubjugationOperation extends Quest
 						giveItems(player, DIMENSIONAL_TRACES, 1);
 						giveItems(player, LIAS_SUPPLY_ITEMS, 1);
 						addExpAndSp(player, 11_028_245_723L, 26_467_790);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						htmltext = event;
 						break;
 					}
@@ -112,7 +122,7 @@ public class Q00928_100DaySubjugationOperation extends Quest
 					addExpAndSp(player, 11_028_245_723L, 26_467_790);
 					giveItems(player, DIMENSIONAL_TRACES, 1);
 					giveItems(player, LIAS_SUPPLY_ITEMS, 1);
-					qs.exitQuest(QuestType.ONE_TIME, true);
+					qs.exitQuest(QuestFinishType.ONE_TIME, true);
 					htmltext = event;
 				}
 				else

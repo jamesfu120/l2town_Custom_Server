@@ -6,7 +6,7 @@
 		Only DefenceTrait effects remain here, since traits are not part of the simple Stat add/mul model.
 		The visible passive icon for any equipped set is the canonical retail skill 3006 (Equip Set Items) in skills/03000-03099.xml.
 	-->
-	<skill id="3502" levels="1" name="Mithril Heavy Armor Set">
+	<skill id="3502" toLevel="1" name="Mithril Heavy Armor Set">
 		<!-- Increases resistance to poison attack. -->
 		<icon>icon.skill0231</icon>
 		<operateType>P</operateType>
@@ -19,7 +19,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3509" levels="1" name="Chain Mail Set">
+	<skill id="3509" toLevel="1" name="Chain Mail Set">
 		<!-- Increases resistance to dagger attack. -->
 		<icon>icon.skill0231</icon>
 		<operateType>P</operateType>
@@ -33,7 +33,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3527" levels="1" name="Doom Light Armor Set">
+	<skill id="3527" toLevel="1" name="Doom Light Armor Set">
 		<!-- Increases resistance to poison attack. -->
 		<icon>icon.skill0233</icon>
 		<operateType>P</operateType>

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Represents a specialized merchant NPC used for logistics within a fortress.<br>
+ * This class handles specific trading logic and interactions for fort-related items.
  * @author Vice
  */
 public class FortLogistics extends Merchant
@@ -57,16 +59,30 @@ public class FortLogistics extends Merchant
 		36363
 	};
 	
+	/**
+	 * Creates a new instance of {@code FortLogistics}.<br>
+	 * This constructor initializes the object using the provided template.<br>
+	 * It also sets the specific instance type to {@code InstanceType.FortLogistics}.
+	 * @param template The {@code NpcTemplate} used to create this NPC.
+	 */
 	public FortLogistics(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.FortLogistics);
 	}
 	
+	/**
+	 * Handles bypass commands for the Fort Logistics NPC.<br>
+	 * Processes specific requests like rewards, blood oath counts, and supply levels.<br>
+	 * Sends the appropriate HTML message to the {@code Player} based on their permissions.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command received from the client.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
-		if (player.getLastFolkNPC().getObjectId() != getObjectId())
+		final int objectId = getObjectId();
+		if (player.getLastFolkNPC().getObjectId() != objectId)
 		{
 			return;
 		}
@@ -75,7 +91,7 @@ public class FortLogistics extends Merchant
 		final String actualCommand = st.nextToken(); // Get actual command
 		final Clan clan = player.getClan();
 		final boolean isMyLord = player.isClanLeader() && (clan.getFortId() == (getFort() != null ? getFort().getResidenceId() : -1));
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		if (actualCommand.equalsIgnoreCase("rewards"))
 		{
 			if (isMyLord)
@@ -88,7 +104,7 @@ public class FortLogistics extends Merchant
 				html.setFile(player, "data/html/fortress/logistics-noprivs.htm");
 			}
 			
-			html.replace("%objectId%", String.valueOf(getObjectId()));
+			html.replace("%objectId%", String.valueOf(objectId));
 			player.sendPacket(html);
 		}
 		else if (actualCommand.equalsIgnoreCase("blood"))
@@ -112,7 +128,7 @@ public class FortLogistics extends Merchant
 				html.setFile(player, "data/html/fortress/logistics-noprivs.htm");
 			}
 			
-			html.replace("%objectId%", String.valueOf(getObjectId()));
+			html.replace("%objectId%", String.valueOf(objectId));
 			player.sendPacket(html);
 		}
 		else if (actualCommand.equalsIgnoreCase("supplylvl"))
@@ -134,7 +150,7 @@ public class FortLogistics extends Merchant
 				html.setFile(player, "data/html/fortress/logistics-1.htm"); // TODO: Missing HTML?
 			}
 			
-			html.replace("%objectId%", String.valueOf(getObjectId()));
+			html.replace("%objectId%", String.valueOf(objectId));
 			player.sendPacket(html);
 		}
 		else if (actualCommand.equalsIgnoreCase("supply"))
@@ -173,7 +189,7 @@ public class FortLogistics extends Merchant
 				html.setFile(player, "data/html/fortress/logistics-noprivs.htm");
 			}
 			
-			html.replace("%objectId%", String.valueOf(getObjectId()));
+			html.replace("%objectId%", String.valueOf(objectId));
 			player.sendPacket(html);
 		}
 		else
@@ -182,12 +198,24 @@ public class FortLogistics extends Merchant
 		}
 	}
 	
+	/**
+	 * Opens the chat window for a specific player.<br>
+	 * This method displays the default message window to the user.
+	 * @param player The {@code Player} who will see the window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
 		showMessageWindow(player, 0);
 	}
 	
+	/**
+	 * Displays a specific HTML message window to the player.<br>
+	 * This method sends an {@code ActionFailed} packet before showing the content.<br>
+	 * It selects the correct file path based on the provided {@code value}.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param value The identifier used to determine which HTML file to display.
+	 */
 	private void showMessageWindow(Player player, int value)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -202,9 +230,10 @@ public class FortLogistics extends Merchant
 			filename = "data/html/fortress/logistics-" + value + ".htm";
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		html.replace("%npcId%", String.valueOf(getId()));
 		if (getFort().getOwnerClan() != null)
 		{
@@ -218,6 +247,14 @@ public class FortLogistics extends Merchant
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Retrieves the file path for a specific HTML template.<br>
+	 * This is used to display information related to fortress logistics.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value The numeric value used to determine the specific HTML page.
+	 * @param player The {@code Player} object requesting the path.
+	 * @return A {@code String} containing the full file path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value, Player player)
 	{
@@ -234,6 +271,11 @@ public class FortLogistics extends Merchant
 		return "data/html/fortress/" + pom + ".htm";
 	}
 	
+	/**
+	 * Checks if this entity uses a random animation.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the entity has a random animation, otherwise {@code false}.
+	 */
 	@Override
 	public boolean hasRandomAnimation()
 	{

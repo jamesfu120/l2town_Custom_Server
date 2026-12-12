@@ -37,7 +37,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.PvpConfig;
 import org.l2jmobius.gameserver.config.custom.AutoPlayConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.holders.AccessLevel;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -64,6 +65,7 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.serverpackets.DeleteObject;
 import org.l2jmobius.gameserver.network.serverpackets.ExSubjobInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoInvenWeight;
 import org.l2jmobius.gameserver.network.serverpackets.GMViewItemList;
@@ -73,7 +75,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowDeleteAll;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * EditChar admin command implementation.
+ * Handles the {@code EditChar} administrator command.<br>
+ * This class allows administrators to modify character attributes and data in real-time.
  */
 public class AdminEditChar implements IAdminCommandHandler
 {
@@ -122,6 +125,13 @@ public class AdminEditChar implements IAdminCommandHandler
 		"admin_unsetparam"
 	};
 	
+	/**
+	 * Processes administrative commands sent by a {@code Player}.<br>
+	 * It handles various actions like viewing character info, listing players, and modifying stats.
+	 * @param command The raw string input from the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was successfully handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -336,7 +346,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				if ((target != null) && target.isPlayer())
 				{
 					final Player player = target.asPlayer();
-					player.setRecomHave(recVal);
+					player.getRecommendations().setHave(recVal);
 					player.broadcastUserInfo();
 					player.sendMessage("A GM changed your Recommend points to " + recVal);
 					activeChar.sendMessage(player.getName() + "'s Recommend changed to " + recVal);
@@ -432,6 +442,7 @@ public class AdminEditChar implements IAdminCommandHandler
 					player.sendPacket(new ExSubjobInfo(player, SubclassInfoType.CLASS_CHANGED));
 					player.sendPacket(new ExUserInfoInvenWeight(player));
 					player.sendMessage("A GM changed your class to " + newclass + ".");
+					broadcastAppearanceChange(player);
 					activeChar.sendMessage(player.getName() + " is a " + newclass + ".");
 				}
 				else
@@ -489,14 +500,14 @@ public class AdminEditChar implements IAdminCommandHandler
 					return false;
 				}
 				
-				if (CharInfoTable.getInstance().doesCharNameExist(val))
+				if (PlayerInfoTable.getInstance().doesCharNameExist(val))
 				{
 					activeChar.sendSysMessage("Warning, player " + val + " already exists");
 					return false;
 				}
 				
 				player.setName(val);
-				CharInfoTable.getInstance().addName(player);
+				PlayerInfoTable.getInstance().addName(player);
 				player.storeMe();
 				
 				activeChar.sendSysMessage("Changed name to " + val);
@@ -556,6 +567,7 @@ public class AdminEditChar implements IAdminCommandHandler
 			
 			player.sendMessage("Your gender has been changed by a GM");
 			player.broadcastUserInfo();
+			broadcastAppearanceChange(player);
 		}
 		else if (command.startsWith("admin_setcolor"))
 		{
@@ -1082,12 +1094,44 @@ public class AdminEditChar implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns a static array of command strings.
+	 * @return an array of {@code String} containing all admin commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Rebuilds a player on every nearby client.<br>
+	 * The client reads appearance values such as race, sex and model only when it creates an object, so the object has to be removed and sent again for those changes to become visible.<br>
+	 * This does not affect the character or its object identifier in any way, it only makes the surrounding clients draw it again.
+	 * @param player The {@code Player} to draw again on the surrounding clients.
+	 */
+	private static void broadcastAppearanceChange(Player player)
+	{
+		World.forEachVisibleObject(player, Player.class, nearby ->
+		{
+			if (!player.isVisibleFor(nearby))
+			{
+				return;
+			}
+			
+			nearby.sendPacket(new DeleteObject(player));
+			nearby.sendInfo(player);
+		});
+	}
+	
+	/**
+	 * Displays a paginated list of all online characters to the administrator.<br>
+	 * The list is sorted by player uptime.<br>
+	 * It sends an {@code NpcHtmlMessage} containing the character data to the active player.
+	 * @param activeChar The {@code Player} who will receive the HTML message.
+	 * @param page The specific page number to display in the results.
+	 */
 	private void listCharacters(Player activeChar, int page)
 	{
 		final List<Player> players = new ArrayList<>(World.getPlayers());
@@ -1099,7 +1143,8 @@ public class AdminEditChar implements IAdminCommandHandler
 		final PageResult result = PageBuilder.newBuilder(players, 20, "bypass -h admin_show_characters").currentPage(page).pageHandler(NextPrevPageHandler.INSTANCE).formatter(BypassParserFormatter.INSTANCE).style(ButtonsStyle.INSTANCE).bodyHandler((pages, player, sb) ->
 		{
 			sb.append("<tr>");
-			sb.append("<td width=80><a action=\"bypass -h admin_character_info " + player.getName() + "\">" + ((player.isInOfflineMode() ? ("<font color=\"808080\">" + player.getName() + "</font>") : player.getName()) + "</a></td>"));
+			final String name = player.getName();
+			sb.append("<td width=80><a action=\"bypass -h admin_character_info " + name + "\">" + ((player.getOfflineMode().isEnabled() ? ("<font color=\"808080\">" + name + "</font>") : name) + "</a></td>"));
 			sb.append("<td width=110>" + ClassListData.getInstance().getClass(player.getPlayerClass()).getClassName() + "</td><td width=40>" + player.getLevel() + "</td>");
 			sb.append("</tr>");
 		}).build();
@@ -1117,6 +1162,13 @@ public class AdminEditChar implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Displays detailed information about a specific player.<br>
+	 * It identifies the target player from the provided argument or the current target.<br>
+	 * Then it calls {@code gatherCharacterInfo} to display the data in an HTML format.
+	 * @param activeChar The player who is executing the command.
+	 * @param targetPlayer The player whose information should be displayed.
+	 */
 	private void showCharacterInfo(Player activeChar, Player targetPlayer)
 	{
 		Player player = targetPlayer;
@@ -1141,10 +1193,12 @@ public class AdminEditChar implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Retrieve and replace player's info in filename htm file, sends it to activeChar as NpcHtmlMessage.
-	 * @param activeChar
-	 * @param player
-	 * @param filename
+	 * This method collects data for a specific character to display in an admin HTML message.<br>
+	 * It retrieves stats like level, experience, and coordinates from the target player.<br>
+	 * The gathered information is then formatted into an {@code NpcHtmlMessage} and sent to the active character.
+	 * @param activeChar The player who will receive the information packet.
+	 * @param player The target player whose data is being collected.
+	 * @param filename The name of the HTML file located in the admin folder.
 	 */
 	private void gatherCharacterInfo(Player activeChar, Player player, String filename)
 	{
@@ -1174,12 +1228,14 @@ public class AdminEditChar implements IAdminCommandHandler
 		adminReply.setFile(activeChar, "data/html/admin/" + filename);
 		adminReply.replace("%name%", player.getName());
 		adminReply.replace("%level%", String.valueOf(player.getLevel()));
-		adminReply.replace("%clan%", String.valueOf(player.getClan() != null ? "<a action=\"bypass -h admin_clan_info " + player.getObjectId() + "\">" + player.getClan().getName() + "</a>" : null));
+		final Clan clan = player.getClan();
+		adminReply.replace("%clan%", String.valueOf(clan != null ? "<a action=\"bypass -h admin_clan_info " + player.getObjectId() + "\">" + clan.getName() + "</a>" : null));
 		adminReply.replace("%xp%", String.valueOf(player.getExp()));
 		adminReply.replace("%sp%", String.valueOf(player.getSp()));
 		adminReply.replace("%class%", ClassListData.getInstance().getClass(player.getPlayerClass()).getClassName());
-		adminReply.replace("%ordinal%", String.valueOf(player.getPlayerClass().getId()));
-		adminReply.replace("%classid%", String.valueOf(player.getPlayerClass()));
+		final PlayerClass playerClass = player.getPlayerClass();
+		adminReply.replace("%ordinal%", String.valueOf(playerClass.getId()));
+		adminReply.replace("%classid%", String.valueOf(playerClass));
 		adminReply.replace("%baseclass%", ClassListData.getInstance().getClass(player.getBaseClass()).getClassName());
 		adminReply.replace("%x%", String.valueOf(player.getX()));
 		adminReply.replace("%y%", String.valueOf(player.getY()));
@@ -1195,9 +1251,11 @@ public class AdminEditChar implements IAdminCommandHandler
 		adminReply.replace("%maxcp%", String.valueOf(player.getMaxCp()));
 		adminReply.replace("%pvpkills%", String.valueOf(player.getPvpKills()));
 		adminReply.replace("%pkkills%", String.valueOf(player.getPkKills()));
-		adminReply.replace("%currentload%", String.valueOf(player.getCurrentLoad()));
-		adminReply.replace("%maxload%", String.valueOf(player.getMaxLoad()));
-		adminReply.replace("%percent%", String.format("%.2f", (((float) player.getCurrentLoad() / player.getMaxLoad()) * 100)));
+		final int currentLoad = player.getCurrentLoad();
+		final int maxLoad = player.getMaxLoad();
+		adminReply.replace("%currentload%", String.valueOf(currentLoad));
+		adminReply.replace("%maxload%", String.valueOf(maxLoad));
+		adminReply.replace("%percent%", String.format("%.2f", (((float) currentLoad / maxLoad) * 100)));
 		adminReply.replace("%patk%", String.valueOf(player.getPAtk()));
 		adminReply.replace("%matk%", String.valueOf(player.getMAtk()));
 		adminReply.replace("%pdef%", String.valueOf(player.getPDef()));
@@ -1211,18 +1269,48 @@ public class AdminEditChar implements IAdminCommandHandler
 		adminReply.replace("%hpregen%", String.valueOf(stat.getHpRegen()));
 		adminReply.replace("%mpregen%", String.valueOf(stat.getMpRegen()));
 		adminReply.replace("%cpregen%", String.valueOf(stat.getCpRegen()));
-		adminReply.replace("%access%", player.getAccessLevel().getLevel() + " (" + player.getAccessLevel().getName() + ")");
+		final AccessLevel access = player.getAccessLevel();
+		adminReply.replace("%access%", access.getLevel() + " (" + access.getName() + ")");
 		adminReply.replace("%account%", player.getAccountName());
 		adminReply.replace("%ip%", ip);
-		adminReply.replace("%protocol%", String.valueOf(player.getClient() != null ? player.getClient().getProtocolVersion() : "NULL"));
-		adminReply.replace("%hwid%", (player.getClient() != null) && (player.getClient().getHardwareInfo() != null) ? player.getClient().getHardwareInfo().getMacAddress() : "Unknown");
+		if (client != null)
+		{
+			adminReply.replace("%protocol%", String.valueOf(client.getProtocolVersion()));
+		}
+		else
+		{
+			adminReply.replace("%protocol%", String.valueOf("NULL"));
+		}
+		if ((client != null) && (client.getHardwareInfo() != null))
+		{
+			adminReply.replace("%hwid%", client.getHardwareInfo().getMacAddress());
+		}
+		else
+		{
+			adminReply.replace("%hwid%", "Unknown");
+		}
 		adminReply.replace("%ai%", player.getAI().getIntention().name());
 		adminReply.replace("%autoplay%", AutoPlayConfig.ENABLE_AUTO_PLAY ? "<br1>AutoPlay: " + (player.isAutoPlaying() ? "Enabled" : "Disabled") : "");
-		adminReply.replace("%inst%", player.isInInstance() ? " " + player.getInstanceWorld().getName() + "</td><td><button value=\"Go\" action=\"bypass -h admin_instanceteleport " + player.getInstanceId() + "\"width=60 height=20 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">" : "NONE");
+		if (player.isInInstance())
+		{
+			adminReply.replace("%inst%", " " + player.getInstanceWorld().getName() + "</td><td><button value=\"Go\" action=\"bypass -h admin_instanceteleport " + player.getInstanceId() + "\"width=60 height=20 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
+		}
+		else
+		{
+			adminReply.replace("%inst%", "NONE");
+		}
 		adminReply.replace("%noblesse%", player.isNoble() ? "Yes" : "No");
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Updates the reputation of a target player.<br>
+	 * This method checks if the target is a {@code Player}.<br>
+	 * It caps the value at {@code PvpConfig.MAX_REPUTATION}.<br>
+	 * Sends a confirmation message to both players.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param value The new reputation value to set.
+	 */
 	private void setTargetReputation(Player activeChar, int value)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -1250,6 +1338,13 @@ public class AdminEditChar implements IAdminCommandHandler
 		activeChar.sendSysMessage("Successfully Changed karma for " + player.getName() + " from (" + oldReputation + ") to (" + newReputation + ").");
 	}
 	
+	/**
+	 * This method allows an administrator to edit a specific character.<br>
+	 * It identifies the target by name or by the current selection.<br>
+	 * If a valid {@code Player} is found, it opens the editing interface.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param targetName The name of the character to edit, or {@code null} to use the current target.
+	 */
 	private void editCharacter(Player activeChar, String targetName)
 	{
 		WorldObject target = null;
@@ -1270,8 +1365,11 @@ public class AdminEditChar implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param activeChar
-	 * @param characterToFind
+	 * Searches for players whose names contain the specified string.<br>
+	 * The results are sorted by uptime and displayed in an HTML table.<br>
+	 * A maximum of 20 results will be shown to the admin.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param characterToFind The string used to filter player names.
 	 */
 	private void findCharacter(Player activeChar, String characterToFind)
 	{
@@ -1333,8 +1431,11 @@ public class AdminEditChar implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param activeChar
-	 * @param ipAdress
+	 * Searches for characters currently online based on a specific IP address.<br>
+	 * It displays the character name, class, and level in an HTML message.<br>
+	 * If no results are found or many are found, it provides a status summary.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param ipAdress The IPv4 address to search for or the literal value "disconnected".
 	 */
 	private void findCharactersPerIp(Player activeChar, String ipAdress)
 	{
@@ -1432,8 +1533,10 @@ public class AdminEditChar implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param activeChar
-	 * @param characterName
+	 * Retrieves all characters associated with a specific account.<br>
+	 * It sends an HTML message to the {@code activeChar} showing the list of names.
+	 * @param activeChar The player who is executing the command.
+	 * @param characterName The name of the character used to identify the account.
 	 */
 	private void findCharactersPerAccount(Player activeChar, String characterName)
 	{
@@ -1456,8 +1559,11 @@ public class AdminEditChar implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param activeChar
-	 * @param multibox
+	 * Identifies players sharing the same IP address.<br>
+	 * It detects accounts exceeding the specified {@code multibox} limit.<br>
+	 * The results are sent to the {@code activeChar} as an HTML message.
+	 * @param activeChar The player who executes the command.
+	 * @param multibox The threshold for identifying multiple accounts from one IP.
 	 */
 	private void findDualbox(Player activeChar, int multibox)
 	{
@@ -1514,6 +1620,13 @@ public class AdminEditChar implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Identifies players sharing the same IP and trace information.<br>
+	 * This method checks for accounts exceeding the {@code multibox} limit.<br>
+	 * It sends a strict report to the {@code activeChar}.
+	 * @param activeChar The player who executes the command.
+	 * @param multibox The maximum number of allowed connections per IP.
+	 */
 	private void findDualboxStrict(Player activeChar, int multibox)
 	{
 		final Map<IpPack, List<Player>> ipMap = new HashMap<>();
@@ -1649,6 +1762,13 @@ public class AdminEditChar implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Collects detailed information about a {@code Summon} entity.<br>
+	 * This method prepares an HTML message containing stats like level, HP, and owner details.<br>
+	 * It then sends the completed message to the {@code activeChar}.
+	 * @param target The {@code Summon} object to retrieve data from.
+	 * @param activeChar The {@code Player} who will receive the information.
+	 */
 	private void gatherSummonInfo(Summon target, Player activeChar)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
@@ -1689,6 +1809,13 @@ public class AdminEditChar implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Collects and displays party information for a specific player.<br>
+	 * It builds an HTML message containing the loot distribution, leader status, and member list.<br>
+	 * The final result is sent to the active character.
+	 * @param target The {@code Player} whose party information will be gathered.
+	 * @param activeChar The {@code Player} who will receive the information packet.
+	 */
 	private void gatherPartyInfo(Player target, Player activeChar)
 	{
 		boolean color = true;
@@ -1698,7 +1825,8 @@ public class AdminEditChar implements IAdminCommandHandler
 		
 		final PartyDistributionType distributionType = target.getParty().getDistributionType();
 		String lootInfo = "<tr><td><table width=290 border=0 cellpadding=0 bgcolor=000000>" + "<tr><td align=center><font color=\"LEVEL\">Loot:</font> " + (distributionType != null ? distributionType.name().replace('_', ' ') : "Unknown") + "</td></tr></table></td></tr>";
-		String recallButton = "<button value=\"Recall Party\" action=\"bypass -h admin_recall_party_menu " + target.getName() + "\" width=\"80\" height=\"27\" back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">";
+		final String targetName = target.getName();
+		String recallButton = "<button value=\"Recall Party\" action=\"bypass -h admin_recall_party_menu " + targetName + "\" width=\"80\" height=\"27\" back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">";
 		
 		// Header.
 		text.append("<tr><td><table width=290 border=0 cellpadding=2 bgcolor=333333>");
@@ -1731,7 +1859,8 @@ public class AdminEditChar implements IAdminCommandHandler
 			}
 			
 			// Name and class.
-			text.append("<td width=110><a action=\"bypass -h admin_character_info ").append(member.getName()).append("\">").append(member.getName()).append("</a></td>");
+			final String name = member.getName();
+			text.append("<td width=110><a action=\"bypass -h admin_character_info ").append(name).append("\">").append(name).append("</a></td>");
 			
 			text.append("<td width=110 align=center>").append(ClassListData.getInstance().getClass(member.getPlayerClass()).getClassName()).append("</td>");
 			text.append("</tr></table></td></tr>");
@@ -1740,7 +1869,7 @@ public class AdminEditChar implements IAdminCommandHandler
 		}
 		
 		html.replace("%party_loot%", lootInfo);
-		html.replace("%player%", target.getName());
+		html.replace("%player%", targetName);
 		html.replace("%party%", text.toString());
 		html.replace("%recall_party%", recallButton);
 		

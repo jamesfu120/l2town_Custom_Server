@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.RankManager;
 
 /**
+ * This class manages the historical data for player rankings.<br>
+ * It handles retrieving and storing past ranking information from the database.<br>
+ * Use this class to track how a {@code Player} moves through the ranks over time.
  * @author Serenitty
  */
 public class RankingHistory
@@ -46,11 +49,21 @@ public class RankingHistory
 	private final Collection<RankingHistoryDataHolder> _data = new ArrayList<>();
 	private long _nextUpdate = 0;
 	
+	/**
+	 * Creates a new {@code RankingHistory} instance for a specific player.<br>
+	 * This object tracks the ranking data associated with the provided {@code Player}.
+	 * @param player The {@code Player} whose history is being initialized.
+	 */
 	public RankingHistory(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Saves the current ranking and experience of the {@code Player} to the database.<br>
+	 * This method updates the record for today or inserts a new one.<br>
+	 * It also removes history records older than {@code NUM_HISTORY_DAYS}.
+	 */
 	public void store()
 	{
 		final int ranking = RankManager.getInstance().getPlayerGlobalRank(_player);
@@ -62,7 +75,8 @@ public class RankingHistory
 			PreparedStatement statement = con.prepareStatement("INSERT INTO character_ranking_history (charId, day, ranking, exp) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE ranking = ?, exp = ?");
 			PreparedStatement deleteSt = con.prepareStatement("DELETE FROM character_ranking_history WHERE charId = ? AND day < ?"))
 		{
-			statement.setInt(1, _player.getObjectId());
+			final int objectId = _player.getObjectId();
+			statement.setInt(1, objectId);
 			statement.setInt(2, today);
 			statement.setInt(3, ranking);
 			statement.setLong(4, exp);
@@ -71,7 +85,7 @@ public class RankingHistory
 			statement.execute();
 			
 			// Delete old records
-			deleteSt.setInt(1, _player.getObjectId());
+			deleteSt.setInt(1, objectId);
 			deleteSt.setInt(2, oldestDay);
 			deleteSt.execute();
 		}
@@ -81,6 +95,12 @@ public class RankingHistory
 		}
 	}
 	
+	/**
+	 * Retrieves the ranking history for the player.<br>
+	 * This method refreshes the internal cache if the update interval has passed.<br>
+	 * It fetches data from the database and returns a collection of results.
+	 * @return A {@code Collection} of {@code RankingHistoryDataHolder} objects.
+	 */
 	public Collection<RankingHistoryDataHolder> getData()
 	{
 		final long currentTime = System.currentTimeMillis();

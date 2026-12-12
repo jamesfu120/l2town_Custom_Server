@@ -3095,7 +3095,8 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2499" toLevel="1" name="Full Bottle of Souls">
+	<skill id="2499" toLevel="2" name="Full Bottle of Souls">
+		<!-- Level 2 is custom: retail has no skill for Full Bottle of Souls - 10 Souls (10412). -->
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -3106,7 +3107,10 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="FocusSouls">
-				<charge>5</charge>
+				<charge>
+					<value level="1">5</value>
+					<value level="2">10</value>
+				</charge>
 			</effect>
 		</effects>
 	</skill>

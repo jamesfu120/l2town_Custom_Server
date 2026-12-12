@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
@@ -20,20 +24,23 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Friends;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Support for "Chat with Friends" dialog. <br />
- * This packet is sent only at login.
- * @author mrTJO, UnAfraid
+ * Supports the "Chat with Friends" dialog functionality.<br>
+ * This {@code FriendListExtended} packet is sent only during the login process.
+ * @author mrTJO, UnAfraid, Mobius
  */
 public class FriendListExtended extends ServerPacket
 {
@@ -57,45 +64,53 @@ public class FriendListExtended extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code FriendListExtended} packet for a specific player.<br>
+	 * This constructor populates the friend list with names, online status, classes, and levels.<br>
+	 * It retrieves data from both the active world and the database.
+	 * @param player The {@code Player} object used to fetch the friend list.
+	 */
 	public FriendListExtended(Player player)
 	{
-		_info = new ArrayList<>(player.getFriendList().size());
-		for (int objId : player.getFriendList())
+		final Friends friends = player.getFriends();
+		_info = new ArrayList<>(friends.getIds().size());
+		final Set<Integer> absent = new HashSet<>();
+		for (int objId : friends.getIds())
 		{
-			final String name = CharInfoTable.getInstance().getNameById(objId);
-			final Player player1 = World.getPlayer(objId);
-			boolean online = false;
-			int classid = 0;
-			int level = 0;
-			if (player1 == null)
+			final Player friend = World.getPlayer(objId);
+			if (friend == null)
 			{
-				try (Connection con = DatabaseFactory.getConnection();
-					PreparedStatement statement = con.prepareStatement("SELECT char_name, online, classid, level FROM characters WHERE charId = ?"))
-				{
-					statement.setInt(1, objId);
-					try (ResultSet rset = statement.executeQuery())
-					{
-						if (rset.next())
-						{
-							_info.add(new FriendInfo(objId, rset.getString(1), rset.getInt(2) == 1, rset.getInt(3), rset.getInt(4)));
-						}
-					}
-				}
-				catch (Exception e)
-				{
-					// Who cares?
-				}
+				absent.add(Integer.valueOf(objId));
 				continue;
 			}
 			
-			if (player1.isOnline())
+			_info.add(new FriendInfo(objId, PlayerInfoTable.getInstance().getNameById(objId), friend.isOnline(), friend.getPlayerClass().getId(), friend.getLevel()));
+		}
+		
+		if (absent.isEmpty())
+		{
+			return;
+		}
+		
+		// One connection carries every friend who is not in the world, where each of them used to take one of its own.
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement statement = con.prepareStatement("SELECT char_name, online, classid, level FROM characters WHERE charId = ?"))
+		{
+			for (int objId : absent)
 			{
-				online = true;
+				statement.setInt(1, objId);
+				try (ResultSet rset = statement.executeQuery())
+				{
+					if (rset.next())
+					{
+						_info.add(new FriendInfo(objId, rset.getString(1), rset.getInt(2) == 1, rset.getInt(3), rset.getInt(4)));
+					}
+				}
 			}
-			
-			classid = player1.getPlayerClass().getId();
-			level = player1.getLevel();
-			_info.add(new FriendInfo(objId, name, online, classid, level));
+		}
+		catch (Exception e)
+		{
+			// Who cares?
 		}
 	}
 	

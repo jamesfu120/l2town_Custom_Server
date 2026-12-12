@@ -19,7 +19,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">135</stat>
-			<stat type="mAtk">111</stat>
+			<stat type="mAtk">101</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -100,7 +100,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">141</stat>
-			<stat type="mAtk">114</stat>
+			<stat type="mAtk">104</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -127,7 +127,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">152</stat>
-			<stat type="mAtk">122</stat>
+			<stat type="mAtk">111</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -154,7 +154,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">152</stat>
-			<stat type="mAtk">122</stat>
+			<stat type="mAtk">111</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -181,7 +181,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">152</stat>
-			<stat type="mAtk">122</stat>
+			<stat type="mAtk">111</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -286,7 +286,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">189</stat>
-			<stat type="mAtk">145</stat>
+			<stat type="mAtk">132</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -339,7 +339,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">207</stat>
-			<stat type="mAtk">157</stat>
+			<stat type="mAtk">143</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -366,7 +366,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">226</stat>
-			<stat type="mAtk">167</stat>
+			<stat type="mAtk">152</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1231,7 +1231,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
-		<set name="price" val="240" />
+		<set name="price" val="22" />
 		<stats>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
@@ -1247,7 +1247,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
-		<set name="price" val="18" />
+		<set name="price" val="33" />
 		<stats>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>

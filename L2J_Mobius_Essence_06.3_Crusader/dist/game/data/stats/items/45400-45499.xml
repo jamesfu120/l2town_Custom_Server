@@ -6,6 +6,7 @@
 		<set name="material" val="FISH" />
 		<set name="price" val="3000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45481" name="Fresh Blue Mackerel" type="EtcItem">
 		<!-- Can be exchanged for various items through the Fishing Guildsmen. -->
@@ -13,6 +14,7 @@
 		<set name="material" val="FISH" />
 		<set name="price" val="50000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45488" name="Golden Treasure Chest" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -22,6 +24,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51009" level="1" /> <!-- Golden Treasure Chest -->
 		</skills>
@@ -59,6 +62,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45492" min="1" max="1" chance="100" /> <!-- Fishing Rod - 1-day -->
 		</capsuled_items>
@@ -74,5 +78,6 @@
 		<set name="price" val="7" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

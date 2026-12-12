@@ -24,12 +24,26 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to communicate the result of a private store purchase.<br>
+ * It informs the player whether their attempt to buy an item from a {@code ExPrivateStore} was successful.
+ */
 public class ExPrivateStoreBuyingResult extends ServerPacket
 {
+	/** The client reads the seller name into a buffer of this many characters. */
+	private static final int NAME_FIELD_LENGTH = 24;
+	
 	private final int _objectId;
 	private final long _count;
 	private final String _seller;
 	
+	/**
+	 * This constructor creates a new {@code ExPrivateStoreBuyingResult} packet.<br>
+	 * It stores the details of a private store purchase.
+	 * @param objectId The unique identifier for the item.
+	 * @param count The number of items purchased.
+	 * @param seller The name of the player who owns the store.
+	 */
 	public ExPrivateStoreBuyingResult(int objectId, long count, String seller)
 	{
 		_objectId = objectId;
@@ -43,6 +57,6 @@ public class ExPrivateStoreBuyingResult extends ServerPacket
 		ServerPackets.EX_PRIVATE_STORE_BUYING_RESULT.writeId(this, buffer);
 		buffer.writeInt(_objectId);
 		buffer.writeLong(_count);
-		buffer.writeString(_seller);
+		writeFixedString(_seller, NAME_FIELD_LENGTH, buffer);
 	}
 }

@@ -26,14 +26,31 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is currently in a transformed state.<br>
+ * This condition ensures that the skill can only be executed when the {@code Player} is not transformed.<br>
+ * It returns {@code true} if the player is in their original form.
  * @author Sdw
  */
 public class CanUntransformSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code CanUntransformSkillCondition} instance.<br>
+	 * It uses the provided {@code StatSet} to define the requirements.
+	 * @param params The set of statistics used for this condition.
+	 */
 	public CanUntransformSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * It verifies that the player is alive and not restricted by certain conditions.<br>
+	 * The method also checks for altitude restrictions when flying.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} that is the target of the skill.
+	 * @return {@code true} if the skill can be used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

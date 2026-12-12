@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Petition chat handler.
+ * This class handles messages sent within the petition chat channel.<br>
+ * It manages how players interact and communicate in this specific context.
  * @author durgus
  */
 public class ChatPetition implements IChatHandler
@@ -35,6 +36,16 @@ public class ChatPetition implements IChatHandler
 		ChatType.PETITION_GM,
 	};
 	
+	/**
+	 * Handles chat messages sent within a petition.<br>
+	 * It checks if the {@code activeChar} is allowed to speak.<br>
+	 * It validates if the player is currently in a consultation.<br>
+	 * Finally, it broadcasts the message via {@code PetitionManager}.
+	 * @param type The category of the chat message.
+	 * @param activeChar The {@code Player} who sent the message.
+	 * @param target The recipient of the message.
+	 * @param text The content of the message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -59,6 +70,11 @@ public class ChatPetition implements IChatHandler
 		PetitionManager.getInstance().sendActivePetitionMessage(activeChar, text);
 	}
 	
+	/**
+	 * Retrieves the list of supported chat types.<br>
+	 * This method returns all {@code ChatType} values associated with this handler.
+	 * @return An array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

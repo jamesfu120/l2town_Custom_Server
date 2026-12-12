@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet is sent to the client to provide information about rewards for dethroning a ruler.<br>
+ * It contains the data necessary for the client to display the loot or rewards obtained from the action.
  * @author CostyKiller, Mobius
  */
 public class ExDethroneGetReward extends ServerPacket
@@ -44,6 +46,12 @@ public class ExDethroneGetReward extends ServerPacket
 	private final boolean _rewarded;
 	private final Map<Integer, StatSet> _previousConquestPlayerList;
 	
+	/**
+	 * Sends a reward packet to the player after a dethrone event.<br>
+	 * It determines if rewards should be granted based on the provided boolean.
+	 * @param player The {@code Player} who will receive the packet.
+	 * @param rewarded A {@code boolean} indicating whether the player is eligible for rewards.
+	 */
 	public ExDethroneGetReward(Player player, boolean rewarded)
 	{
 		_rewarded = rewarded;

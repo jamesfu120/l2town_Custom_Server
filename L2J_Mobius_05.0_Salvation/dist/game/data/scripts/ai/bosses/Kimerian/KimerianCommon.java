@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kimerian Common instance zone.
+ * This class handles the common logic for the {@code Kimerian} instance zone.<br>
+ * It manages shared behaviors and scripts used across different boss encounters.
  * @author St3eT, Gladicek
  */
 public class KimerianCommon extends InstanceScript
@@ -71,6 +72,11 @@ public class KimerianCommon extends InstanceScript
 	};
 	private static final int TEMPLATE_ID = 161;
 	
+	/**
+	 * Initializes the {@code KimerianCommon} instance script.<br>
+	 * This constructor sets up the starting NPCs and their associated interactions.<br>
+	 * It also registers spawn locations and combat behaviors for various creatures.
+	 */
 	public KimerianCommon()
 	{
 		super(TEMPLATE_ID);
@@ -84,6 +90,14 @@ public class KimerianCommon extends InstanceScript
 		setCreatureKillId(this::onCreatureKill, FAIRY_REBEL, NEOMI_KASHERON);
 	}
 	
+	/**
+	 * Handles specific timed events for NPCs within the instance.<br>
+	 * This method manages helper behavior and invulnerability states.
+	 * @param event The name of the timer event to process.
+	 * @param params The parameters of the timer.
+	 * @param npc The {@code Npc} entity that triggered the timer.
+	 * @param player The {@code Player} associated with the instance or action.
+	 */
 	@Override
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
@@ -122,7 +136,7 @@ public class KimerianCommon extends InstanceScript
 					}
 					else
 					{
-						getTimers().cancelTimersOf(npc);
+						cancelScriptTimersOf(npc);
 					}
 					break;
 				}
@@ -138,10 +152,65 @@ public class KimerianCommon extends InstanceScript
 					}
 					break;
 				}
+				case "KIMERIAN_INVUL_START":
+				{
+					addSkillCastDesire(npc, npc, INVUL_SKILL, 23);
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.FOOLISH_INSIGNIFICANT_CREATURES_HOW_DARE_YOU_CHALLENGE_ME);
+					break;
+				}
+				case "KIMERIAN_VISIBLE":
+				{
+					npc.setInvisible(false);
+					break;
+				}
+				case "KIMERIAN_CHAT_1":
+				{
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WILL_COME_BACK_ALIVE_WITH_ROTTING_AURA);
+					break;
+				}
+				case "KIMERIAN_RUN":
+				{
+					npc.setRunning();
+					addMoveToDesire(npc, params.getObject("loc", Location.class), 23);
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HA_HA_HA_HA);
+					break;
+				}
+				case "KIMERIAN_SPAWN_DEFKA":
+				{
+					npc.deleteMe();
+					final Npc killed = params.getObject("npc", Npc.class);
+					final Npc noeti = addSpawn(NOETI_KASHERON_LEAVE, killed.getX(), killed.getY(), killed.getZ(), 0, false, 0, false, instance.getId());
+					startScriptTimer("NOETI_SAY2", 3000, noeti);
+					break;
+				}
+				case "NOETI_SAY2":
+				{
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.UNFORTUNATELY_THEY_RAN_AWAY);
+					break;
+				}
+				case "KIMERIAN_HOLLOW_SAY_2":
+				{
+					npc.broadcastSay(ChatType.NPC_GENERAL, params.getObject("message", NpcStringId.class));
+					break;
+				}
+				case "KIMERIAN_HOLLOW_DELETE":
+				{
+					npc.deleteMe();
+					break;
+				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles specific events for the Kimerian instance.<br>
+	 * This method processes actions like giving flutes or entering the instance.<br>
+	 * It returns HTML text if a dialogue is triggered.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} triggering the event.
+	 * @param player The {@code Player} involved in the interaction.
+	 * @return The HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -157,25 +226,29 @@ public class KimerianCommon extends InstanceScript
 					{
 						if (hasQuestItems(player, FLUTE))
 						{
+							final int playerX = player.getX();
+							final int playerY = player.getY();
+							final int playerZ = player.getZ();
+							final int instanceId = instance.getId();
 							if (player.isInCategory(CategoryType.SIXTH_EOLH_GROUP))
 							{
-								addSpawn(FAIRY_REBEL, player.getX() + 60, player.getY(), player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX() - 60, player.getY(), player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX(), player.getY() + 60, player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX(), player.getY() - 60, player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX() + 120, player.getY(), player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX() - 120, player.getY(), player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX(), player.getY() + 120, player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX(), player.getY() - 120, player.getZ(), 0, false, 0, false, instance.getId());
+								addSpawn(FAIRY_REBEL, playerX + 60, playerY, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX - 60, playerY, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX, playerY + 60, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX, playerY - 60, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX + 120, playerY, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX - 120, playerY, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX, playerY + 120, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX, playerY - 120, playerZ, 0, false, 0, false, instanceId);
 								takeItems(player, FLUTE, 1);
 								npc.getVariables().set("CAN_SPAWN_SUPPORT", false);
 							}
 							else
 							{
-								addSpawn(FAIRY_REBEL, player.getX() + 60, player.getY(), player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX() - 60, player.getY(), player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX(), player.getY() + 60, player.getZ(), 0, false, 0, false, instance.getId());
-								addSpawn(FAIRY_REBEL, player.getX(), player.getY() - 60, player.getZ(), 0, false, 0, false, instance.getId());
+								addSpawn(FAIRY_REBEL, playerX + 60, playerY, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX - 60, playerY, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX, playerY + 60, playerZ, 0, false, 0, false, instanceId);
+								addSpawn(FAIRY_REBEL, playerX, playerY - 60, playerZ, 0, false, 0, false, instanceId);
 								takeItems(player, FLUTE, 1);
 								npc.getVariables().set("CAN_SPAWN_SUPPORT", false);
 							}
@@ -209,6 +282,15 @@ public class KimerianCommon extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * This method checks if specific conditions are met to trigger special boss behaviors.<br>
+	 * It can modify the NPC state and spawn additional entities.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param player The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Whether the attack was performed by a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
@@ -218,7 +300,7 @@ public class KimerianCommon extends InstanceScript
 			npc.getVariables().set("CAN_ACTIVATE_INVUL", false);
 			npc.setTargetable(false);
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.PHANTOM_IMAGE);
-			getTimers().addRepeatingTimer("KIMERIAN_INVUL_END", 60000, npc, player);
+			startScriptTimer("KIMERIAN_INVUL_END", 60000, npc, player, true);
 			
 			for (int i = 0; i < 5; i++)
 			{
@@ -231,14 +313,18 @@ public class KimerianCommon extends InstanceScript
 			npc.breakCast();
 			npc.asAttackable().clearAggroList();
 			
-			getTimers().addTimer("KIMERIAN_INVUL_START", 6000, n ->
-			{
-				addSkillCastDesire(npc, npc, INVUL_SKILL, 23);
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.FOOLISH_INSIGNIFICANT_CREATURES_HOW_DARE_YOU_CHALLENGE_ME);
-			});
+			startScriptTimer("KIMERIAN_INVUL_START", 6000, npc);
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates instance parameters and triggers specific events based on the NPC ID.<br>
+	 * It manages special behaviors for {@code KIMERIAN_GHOST} and {@code KIMERIAN} entities.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the killing action was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -262,39 +348,44 @@ public class KimerianCommon extends InstanceScript
 				{
 					instance.finishInstance(5);
 					final Npc kimerian = addSpawn(KIMERIAN_DEAD, npc.getX(), npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
-					final Location loc = LocationUtil.getRandomLocation(kimerian, 500, 500);
 					kimerian.setInvisible(true);
 					playSound(killer, "RM01_S");
-					getTimers().addTimer("KIMERIAN_VISIBLE", 4000, t -> kimerian.setInvisible(false));
-					getTimers().addTimer("KIMERIAN_CHAT_1", 5000, t -> kimerian.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WILL_COME_BACK_ALIVE_WITH_ROTTING_AURA));
-					getTimers().addTimer("KIMERIAN_RUN", 6000, t ->
-					{
-						kimerian.setRunning();
-						addMoveToDesire(kimerian, loc, 23);
-						kimerian.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HA_HA_HA_HA);
-					});
-					getTimers().addTimer("KIMERIAN_SPAWN_DEFKA", 7000, t ->
-					{
-						kimerian.deleteMe();
-						final Npc noeti = addSpawn(NOETI_KASHERON_LEAVE, npc.getX(), npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
-						getTimers().addTimer("NOETI_SAY2", 3000, n -> noeti.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.UNFORTUNATELY_THEY_RAN_AWAY));
-					});
+					startScriptTimer("KIMERIAN_VISIBLE", 4000, kimerian);
+					startScriptTimer("KIMERIAN_CHAT_1", 5000, kimerian);
+					final StatSet runParams = new StatSet();
+					runParams.set("loc", LocationUtil.getRandomLocation(kimerian, 500, 500));
+					startScriptTimer("KIMERIAN_RUN", runParams, 6000, kimerian);
+					final StatSet spawnParams = new StatSet();
+					spawnParams.set("npc", npc);
+					startScriptTimer("KIMERIAN_SPAWN_DEFKA", spawnParams, 7000, kimerian);
 					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a creature dies.<br>
+	 * This method checks if the death occurs within an instance zone.<br>
+	 * If it is in an instance, all timers for that {@code Npc} are cancelled.
+	 * @param event The {@code OnCreatureDeath} event containing the target creature.
+	 */
 	public void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
 		{
-			getTimers().cancelTimersOf(npc);
+			cancelScriptTimersOf(npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is inside a valid instance zone.<br>
+	 * Specific NPCs are set to a running state upon spawning.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -313,6 +404,13 @@ public class KimerianCommon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the dialogue for an {@code Npc} when a {@code Player} talks to it for the first time.<br>
+	 * This method checks specific NPC IDs to provide rewards or return HTML text.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -340,6 +438,13 @@ public class KimerianCommon extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} detects a {@code Creature}.<br>
+	 * This method triggers specific behaviors based on the {@code Npc} ID.<br>
+	 * It can spawn entities or start combat sequences depending on instance conditions.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -356,7 +461,7 @@ public class KimerianCommon extends InstanceScript
 					if (creature.isPlayer() && (npcVars.getObject("PC_INSTANCE", Player.class) == null))
 					{
 						npcVars.set("PC_INSTANCE", creature.asPlayer());
-						getTimers().addRepeatingTimer("HELPER_TIME_ACTION", 2000, npc, null);
+						startScriptTimer("HELPER_TIME_ACTION", 2000, npc, true);
 					}
 					break;
 				}
@@ -378,25 +483,37 @@ public class KimerianCommon extends InstanceScript
 								case 1:
 								{
 									spawnHollow(npc, creature.asPlayer(), false);
-									addSpawn(FAIRY_WARRIOR, npc.getX() + 80, npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
-									addSpawn(FAIRY_WARRIOR, npc.getX(), npc.getY() + 80, npc.getZ(), 0, false, 0, false, instance.getId());
-									addSpawn(SATYR_WITCH, npc.getX() + 50, npc.getY() + 50, npc.getZ(), 0, false, 0, false, instance.getId());
+									final int npcX = npc.getX();
+									final int npcY = npc.getY();
+									final int npcZ = npc.getZ();
+									final int instanceId = instance.getId();
+									addSpawn(FAIRY_WARRIOR, npcX + 80, npcY, npcZ, 0, false, 0, false, instanceId);
+									addSpawn(FAIRY_WARRIOR, npcX, npcY + 80, npcZ, 0, false, 0, false, instanceId);
+									addSpawn(SATYR_WITCH, npcX + 50, npcY + 50, npcZ, 0, false, 0, false, instanceId);
 									break;
 								}
 								case 2:
 								{
 									spawnHollow(npc, creature.asPlayer(), false);
-									addSpawn(SATYR_WITCH, npc.getX() + 80, npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
-									addSpawn(SATYR_WITCH, npc.getX(), npc.getY() + 80, npc.getZ(), 0, false, 0, false, instance.getId());
-									addSpawn(FAIRY_ROGUE, npc.getX() + 50, npc.getY() + 50, npc.getZ(), 0, false, 0, false, instance.getId());
+									final int npcX = npc.getX();
+									final int npcY = npc.getY();
+									final int npcZ = npc.getZ();
+									final int instanceId = instance.getId();
+									addSpawn(SATYR_WITCH, npcX + 80, npcY, npcZ, 0, false, 0, false, instanceId);
+									addSpawn(SATYR_WITCH, npcX, npcY + 80, npcZ, 0, false, 0, false, instanceId);
+									addSpawn(FAIRY_ROGUE, npcX + 50, npcY + 50, npcZ, 0, false, 0, false, instanceId);
 									break;
 								}
 								case 3:
 								{
 									spawnHollow(npc, creature.asPlayer(), false);
-									addSpawn(FAIRY_WARRIOR, npc.getX() + 80, npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
-									addSpawn(SATYR_WITCH, npc.getX(), npc.getY() + 80, npc.getZ(), 0, false, 0, false, instance.getId());
-									addSpawn(FAIRY_ROGUE, npc.getX() + 50, npc.getY() + 50, npc.getZ(), 0, false, 0, false, instance.getId());
+									final int npcX = npc.getX();
+									final int npcY = npc.getY();
+									final int npcZ = npc.getZ();
+									final int instanceId = instance.getId();
+									addSpawn(FAIRY_WARRIOR, npcX + 80, npcY, npcZ, 0, false, 0, false, instanceId);
+									addSpawn(SATYR_WITCH, npcX, npcY + 80, npcZ, 0, false, 0, false, instanceId);
+									addSpawn(FAIRY_ROGUE, npcX + 50, npcY + 50, npcZ, 0, false, 0, false, instanceId);
 									break;
 								}
 							}
@@ -418,6 +535,13 @@ public class KimerianCommon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Spawns a specific Hollow NPC based on the provided boolean flag.<br>
+	 * This method handles spawning logic, dialogue, and timers for the Kimerian instance.
+	 * @param npc The source {@code Npc} used to determine spawn coordinates.
+	 * @param player The {@code Player} used to calculate the heading of the new spawn.
+	 * @param isHollow A boolean that determines which type of Hollow NPC to spawn.
+	 */
 	private void spawnHollow(Npc npc, Player player, boolean isHollow)
 	{
 		final Instance instance = npc.getInstanceWorld();
@@ -429,23 +553,31 @@ public class KimerianCommon extends InstanceScript
 				final Npc kimerian = addSpawn(KIMERIAN_HOLLOW, npc.getX(), npc.getY(), npc.getZ(), LocationUtil.calculateHeadingFrom(npc, player), false, 0, false, instance.getId());
 				kimerian.setTargetable(false);
 				kimerian.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HOW_RIDICULOUS_YOU_THINK_YOU_CAN_FIND_ME);
-				getTimers().addTimer("KIMERIAN_HOLLOW_SAY_2", 3000, n -> kimerian.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THEN_TRY_HA_HA_HA));
-				getTimers().addTimer("KIMERIAN_HOLLOW_DELETE", 6000, n -> kimerian.deleteMe());
-				
+				final StatSet params = new StatSet();
+				params.set("message", NpcStringId.THEN_TRY_HA_HA_HA);
+				startScriptTimer("KIMERIAN_HOLLOW_SAY_2", params, 3000, kimerian);
+				startScriptTimer("KIMERIAN_HOLLOW_DELETE", 6000, kimerian);
 			}
 			else
 			{
 				final Npc kimerian = addSpawn(KIMERIAN_HOLLOW_2, npc.getX(), npc.getY(), npc.getZ(), LocationUtil.calculateHeadingFrom(npc, player), false, 0, false, instance.getId());
 				kimerian.setTargetable(false);
 				kimerian.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_RE_STILL_TRYING);
-				getTimers().addTimer("KIMERIAN_HOLLOW_SAY_2", 3000, n -> kimerian.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HA_HA_HA_HA));
-				getTimers().addTimer("KIMERIAN_HOLLOW_DELETE", 6000, n -> kimerian.deleteMe());
+				final StatSet params = new StatSet();
+				params.set("message", NpcStringId.HA_HA_HA_HA);
+				startScriptTimer("KIMERIAN_HOLLOW_SAY_2", params, 3000, kimerian);
+				startScriptTimer("KIMERIAN_HOLLOW_DELETE", 6000, kimerian);
 			}
 			
 			npc.setScriptValue(1);
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code KimerianCommon} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KimerianCommon();

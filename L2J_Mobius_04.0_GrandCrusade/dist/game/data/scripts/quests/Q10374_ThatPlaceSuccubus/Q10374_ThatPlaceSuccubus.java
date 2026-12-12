@@ -20,24 +20,25 @@
  */
 package quests.Q10374_ThatPlaceSuccubus;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.l2jmobius.gameserver.data.enums.CategoryType;
-import org.l2jmobius.gameserver.data.xml.CategoryData;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * That Place Succubus (10374)
  * @URL https://l2wiki.com/That_Place_Succubus
- * @author Gigi
+ * @author Gigi, Trevor The Third, Mobius
  */
 public class Q10374_ThatPlaceSuccubus extends Quest
 {
@@ -45,23 +46,19 @@ public class Q10374_ThatPlaceSuccubus extends Quest
 	private static final int ANDREI = 31292;
 	private static final int AGNES = 31588;
 	private static final int ZENYA = 32140;
-	
-	// Items
-	private static final ItemHolder ADENA = new ItemHolder(57, 500560);
-	
-	// Reward
-	private static final int EXP_REWARD = 23747100;
-	private static final int SP_REWARD = 5699;
-	
-	// Misc
-	private static final int MIN_LEVEL = 80;
-	
-	// Monsters
 	private static final int PHANTOM_SOLIDER = 23186;
 	private static final int PHANTOM_WARRIOR = 23187;
 	private static final int PHANTOM_ARCHER = 23188;
 	private static final int PHANTOM_SHAMAN = 23189;
 	private static final int PHANTOM_MARTYR = 23190;
+	
+	// Misc
+	private static final int MIN_LEVEL = 80;
+	
+	// Rewards
+	private static final int EXP_REWARD = 23747100;
+	private static final int SP_REWARD = 5699;
+	private static final int ADENA_REWARD = 500560;
 	
 	public Q10374_ThatPlaceSuccubus()
 	{
@@ -69,7 +66,8 @@ public class Q10374_ThatPlaceSuccubus extends Quest
 		addStartNpc(ANDREI);
 		addTalkId(ANDREI, AGNES, ZENYA);
 		addKillId(PHANTOM_SOLIDER, PHANTOM_WARRIOR, PHANTOM_ARCHER, PHANTOM_SHAMAN, PHANTOM_MARTYR);
-		addCondMinLevel(MIN_LEVEL, "noLevel.html");
+		addCondMinLevel(MIN_LEVEL, "conditions.htm");
+		addCondInCategory(CategoryType.FOURTH_CLASS_GROUP, "conditions.htm");
 	}
 	
 	@Override
@@ -93,20 +91,41 @@ public class Q10374_ThatPlaceSuccubus extends Quest
 			}
 			case "31292-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				break;
 			}
 			case "31588-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "32140-02.html":
 			{
-				qs.setCond(0);
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
+				qs.setMemoStateEx(PHANTOM_SOLIDER, 0);
+				qs.setMemoStateEx(PHANTOM_WARRIOR, 0);
+				qs.setMemoStateEx(PHANTOM_ARCHER, 0);
+				qs.setMemoStateEx(PHANTOM_SHAMAN, 0);
+				qs.setMemoStateEx(PHANTOM_MARTYR, 0);
 				htmltext = event;
 				break;
 			}
@@ -118,11 +137,6 @@ public class Q10374_ThatPlaceSuccubus extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		if ((npc.getId() == ZENYA) && !CategoryData.getInstance().isInCategory(CategoryType.FOURTH_CLASS_GROUP, player.getPlayerClass().getId()))
-		{
-			return "noClass.html";
-		}
-		
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		
@@ -179,7 +193,7 @@ public class Q10374_ThatPlaceSuccubus extends Quest
 						}
 						else if (qs.isCond(4))
 						{
-							giveItems(player, ADENA);
+							giveAdena(player, ADENA_REWARD, true);
 							addExpAndSp(player, EXP_REWARD, SP_REWARD);
 							npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THANK_YOU_WITH_YOUR_HELP_WE_WERE_ABLE_TO_SURVIVE_A_GREAT_CRISIS));
 							qs.exitQuest(false, true);
@@ -203,80 +217,91 @@ public class Q10374_ThatPlaceSuccubus extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, 3, 3, npc);
-		if (qs != null)
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isCond(3))
 		{
 			switch (npc.getId())
 			{
 				case PHANTOM_SOLIDER:
 				{
-					int kills = qs.getInt(Integer.toString(PHANTOM_SOLIDER));
-					if (kills < 15)
+					final int killedPhantomSoldier = qs.getMemoStateEx(PHANTOM_SOLIDER);
+					if (killedPhantomSoldier < 15)
 					{
-						kills++;
-						qs.set(Integer.toString(PHANTOM_SOLIDER), kills);
+						qs.setMemoStateEx(PHANTOM_SOLIDER, killedPhantomSoldier + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case PHANTOM_WARRIOR:
 				{
-					int kills = qs.getInt(Integer.toString(PHANTOM_WARRIOR));
-					if (kills < 10)
+					final int killedPhantomWarrior = qs.getMemoStateEx(PHANTOM_WARRIOR);
+					if (killedPhantomWarrior < 10)
 					{
-						kills++;
-						qs.set(Integer.toString(PHANTOM_WARRIOR), kills);
+						qs.setMemoStateEx(PHANTOM_WARRIOR, killedPhantomWarrior + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case PHANTOM_ARCHER:
 				{
-					int kills = qs.getInt(Integer.toString(PHANTOM_ARCHER));
-					if (kills < 5)
+					final int killedPhantomArcher = qs.getMemoStateEx(PHANTOM_ARCHER);
+					if (killedPhantomArcher < 5)
 					{
-						kills++;
-						qs.set(Integer.toString(PHANTOM_ARCHER), kills);
+						qs.setMemoStateEx(PHANTOM_ARCHER, killedPhantomArcher + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case PHANTOM_SHAMAN:
 				{
-					int kills = qs.getInt(Integer.toString(PHANTOM_SHAMAN));
-					if (kills < 5)
+					final int killedPhantomShaman = qs.getMemoStateEx(PHANTOM_SHAMAN);
+					if (killedPhantomShaman < 5)
 					{
-						kills++;
-						qs.set(Integer.toString(PHANTOM_SHAMAN), kills);
+						qs.setMemoStateEx(PHANTOM_SHAMAN, killedPhantomShaman + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case PHANTOM_MARTYR:
 				{
-					int kills = qs.getInt(Integer.toString(PHANTOM_MARTYR));
-					if (kills < 5)
+					final int killedPhantomMartyr = qs.getMemoStateEx(PHANTOM_MARTYR);
+					if (killedPhantomMartyr < 5)
 					{
-						kills++;
-						qs.set(Integer.toString(PHANTOM_MARTYR), kills);
+						qs.setMemoStateEx(PHANTOM_MARTYR, killedPhantomMartyr + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 			}
 			
-			final ExQuestNpcLogList log = new ExQuestNpcLogList(getId());
-			log.addNpc(PHANTOM_SOLIDER, qs.getInt(Integer.toString(PHANTOM_SOLIDER)));
-			log.addNpc(PHANTOM_WARRIOR, qs.getInt(Integer.toString(PHANTOM_WARRIOR)));
-			log.addNpc(PHANTOM_ARCHER, qs.getInt(Integer.toString(PHANTOM_ARCHER)));
-			log.addNpc(PHANTOM_SHAMAN, qs.getInt(Integer.toString(PHANTOM_SHAMAN)));
-			log.addNpc(PHANTOM_MARTYR, qs.getInt(Integer.toString(PHANTOM_MARTYR)));
-			qs.getPlayer().sendPacket(log);
+			final int killedPhantomSoldiers = qs.getMemoStateEx(PHANTOM_SOLIDER);
+			final int killedPhantomWarriors = qs.getMemoStateEx(PHANTOM_WARRIOR);
+			final int killedPhantomArchers = qs.getMemoStateEx(PHANTOM_ARCHER);
+			final int killedPhantomShamans = qs.getMemoStateEx(PHANTOM_SHAMAN);
+			final int killedPhantomMartyrs = qs.getMemoStateEx(PHANTOM_MARTYR);
 			
-			if ((qs.getInt(Integer.toString(PHANTOM_SOLIDER)) >= 15) && (qs.getInt(Integer.toString(PHANTOM_WARRIOR)) >= 10) && (qs.getInt(Integer.toString(PHANTOM_ARCHER)) >= 5) && (qs.getInt(Integer.toString(PHANTOM_SHAMAN)) >= 5) && (qs.getInt(Integer.toString(PHANTOM_MARTYR)) >= 5))
+			if ((killedPhantomSoldiers == 15) && (killedPhantomWarriors == 10) && (killedPhantomArchers == 5) && (killedPhantomShamans == 5) && (killedPhantomMartyrs == 5))
 			{
 				qs.setCond(4, true);
 			}
 		}
+	}
+	
+	@Override
+	public Set<NpcLogListHolder> getNpcLogList(Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs != null) && qs.isCond(3))
+		{
+			final Set<NpcLogListHolder> npcLogList = new HashSet<>(5);
+			npcLogList.add(new NpcLogListHolder(PHANTOM_SOLIDER, false, qs.getMemoStateEx(PHANTOM_SOLIDER)));
+			npcLogList.add(new NpcLogListHolder(PHANTOM_WARRIOR, false, qs.getMemoStateEx(PHANTOM_WARRIOR)));
+			npcLogList.add(new NpcLogListHolder(PHANTOM_ARCHER, false, qs.getMemoStateEx(PHANTOM_ARCHER)));
+			npcLogList.add(new NpcLogListHolder(PHANTOM_SHAMAN, false, qs.getMemoStateEx(PHANTOM_SHAMAN)));
+			npcLogList.add(new NpcLogListHolder(PHANTOM_MARTYR, false, qs.getMemoStateEx(PHANTOM_MARTYR)));
+			return npcLogList;
+		}
+		
+		return super.getNpcLogList(player);
 	}
 }

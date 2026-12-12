@@ -24,10 +24,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -39,13 +37,13 @@ import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.NpcConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.RatesConfig;
-import org.l2jmobius.gameserver.data.holders.PetData;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
+import org.l2jmobius.gameserver.data.holders.PetEffect;
 import org.l2jmobius.gameserver.data.holders.PetLevelData;
-import org.l2jmobius.gameserver.data.sql.CharSummonTable;
-import org.l2jmobius.gameserver.data.sql.SummonEffectTable;
-import org.l2jmobius.gameserver.data.sql.SummonEffectTable.SummonEffect;
+import org.l2jmobius.gameserver.data.sql.PetEffectTable;
+import org.l2jmobius.gameserver.data.sql.SummonInfoTable;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -85,6 +83,10 @@ import org.l2jmobius.gameserver.network.serverpackets.StopMove;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.taskmanagers.DecayTaskManager;
 
+/**
+ * Represents a pet entity that follows and assists its owner.<br>
+ * This class handles the specific behaviors, stats, and inventory management for pets in the game world.
+ */
 public class Pet extends Summon
 {
 	protected static final Logger LOGGER_PET = Logger.getLogger(Pet.class.getName());
@@ -93,39 +95,56 @@ public class Pet extends Summon
 	private static final String RESTORE_SKILL_SAVE = "SELECT petObjItemId,skill_id,skill_level,skill_sub_level,remaining_time,buff_index FROM character_pet_skills_save WHERE petObjItemId=? ORDER BY buff_index ASC";
 	private static final String DELETE_SKILL_SAVE = "DELETE FROM character_pet_skills_save WHERE petObjItemId=?";
 	
+	private static final int SIN_EATER_ID = 12564;
+	
 	int _curFed;
 	final PetInventory _inventory;
 	private final int _controlObjectId;
 	private boolean _respawned;
 	private final boolean _mountable;
 	private Future<?> _feedTask;
-	private PetData _data;
+	private PetDataHolder _data;
 	private PetLevelData _leveldata;
 	
 	/** The Experience before the last Death Penalty */
 	private long _expBeforeDeath = 0;
 	private int _curWeightPenalty = 0;
 	
+	/**
+	 * Retrieves the level data for this pet.<br>
+	 * It fetches the data from {@code PetData} if it is not already loaded.
+	 * @return the {@code PetLevelData} associated with the current pet level.
+	 */
 	public PetLevelData getPetLevelData()
 	{
 		if (_leveldata == null)
 		{
-			_leveldata = PetDataTable.getInstance().getPetLevelData(getTemplate().getId(), getStat().getLevel());
+			_leveldata = PetData.getInstance().getPetLevelData(getTemplate().getId(), getStat().getLevel());
 		}
 		
 		return _leveldata;
 	}
 	
-	public PetData getPetData()
+	/**
+	 * Retrieves the data holder for this pet.<br>
+	 * It fetches the data from {@code PetData} if it is not already loaded.
+	 * @return the {@code PetDataHolder} associated with this pet.
+	 */
+	public PetDataHolder getPetData()
 	{
 		if (_data == null)
 		{
-			_data = PetDataTable.getInstance().getPetData(getTemplate().getId());
+			_data = PetData.getInstance().getPetData(getTemplate().getId());
 		}
 		
 		return _data;
 	}
 	
+	/**
+	 * Updates the level data for this pet.<br>
+	 * This method sets the internal {@code _leveldata} field to the provided value.
+	 * @param value The new {@code PetLevelData} to assign to the pet.
+	 */
 	public void setPetData(PetLevelData value)
 	{
 		_leveldata = value;
@@ -240,15 +259,31 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Creates and spawns a new {@code Pet} instance for a specific player.<br>
+	 * This method removes any existing pet from the owner before spawning the new one.<br>
+	 * It handles level synchronization based on the provided {@code NpcTemplate}.
+	 * @param template The {@code NpcTemplate} defining the pet's properties.
+	 * @param owner The {@code Player} who will own the spawned pet.
+	 * @param control The {@code Item} used to trigger the summoning process.
+	 * @return The newly created {@code Pet} instance, or {@code null} if spawning failed.
+	 */
 	public static synchronized Pet spawnPet(NpcTemplate template, Player owner, Item control)
 	{
-		final Pet existingPet = World.getPet(owner.getObjectId());
+		final int objectId = owner.getObjectId();
+		final Pet existingPet = World.getPet(objectId);
 		if (existingPet != null) // Owner has a pet listed in world.
 		{
+			// A dead pet cannot be unsummoned, a second pet would restore the same pet items.
+			if (existingPet.isDead())
+			{
+				return null;
+			}
+			
 			existingPet.unSummon(owner);
 		}
 		
-		final PetData data = PetDataTable.getInstance().getPetData(template.getId());
+		final PetDataHolder data = PetData.getInstance().getPetData(template.getId());
 		final Pet pet = restore(control, template, owner);
 		
 		// Add the pet instance to world.
@@ -262,29 +297,31 @@ public class Pet extends Summon
 				pet.getStat().setExp(pet.getStat().getExpForLevel(availableLevel));
 			}
 			
-			World.addPet(owner.getObjectId(), pet);
+			World.addPet(objectId, pet);
 		}
 		
 		return pet;
 	}
 	
 	/**
-	 * Constructor for new pet
-	 * @param template
-	 * @param owner
-	 * @param control
+	 * Creates a new {@code Pet} instance using the provided template and owner.<br>
+	 * This constructor automatically determines the pet level based on the template ID.
+	 * @param template The {@code NpcTemplate} used to define the pet's properties.
+	 * @param owner The {@code Player} who owns this pet.
+	 * @param control The {@code Item} used to control the pet.
 	 */
 	public Pet(NpcTemplate template, Player owner, Item control)
 	{
-		this(template, owner, control, template.getDisplayId() == 12564 ? owner.getLevel() : template.getLevel());
+		this(template, owner, control, template.getDisplayId() == SIN_EATER_ID ? owner.getLevel() : template.getLevel());
 	}
 	
 	/**
-	 * Constructor for restored pet
-	 * @param template
-	 * @param owner
-	 * @param control
-	 * @param level
+	 * Creates a new {@code Pet} instance with specific attributes.<br>
+	 * This constructor initializes the pet's stats, inventory, and mountability.
+	 * @param template The {@code NpcTemplate} used to define the pet type.
+	 * @param owner The {@code Player} who owns this pet.
+	 * @param control The {@code Item} used to control the pet.
+	 * @param level The initial level of the pet.
 	 */
 	public Pet(NpcTemplate template, Player owner, Item control, int level)
 	{
@@ -292,55 +329,93 @@ public class Pet extends Summon
 		setInstanceType(InstanceType.Pet);
 		
 		_controlObjectId = control.getObjectId();
-		getStat().setLevel(Math.max(level, PetDataTable.getInstance().getPetMinLevel(template.getId())));
+		getStat().setLevel(Math.max(level, PetData.getInstance().getPetMinLevel(template.getId())));
 		_inventory = new PetInventory(this);
 		_inventory.restore();
 		
 		final int npcId = template.getId();
-		_mountable = PetDataTable.isMountable(npcId);
+		_mountable = PetData.isMountable(npcId);
 		getPetData();
 		getPetLevelData();
 	}
 	
+	/**
+	 * Retrieves the current statistics for this pet.<br>
+	 * This method calls the parent class to get the {@code PetStat} object.
+	 * @return the {@code PetStat} of the pet.
+	 */
 	@Override
 	public PetStat getStat()
 	{
 		return (PetStat) super.getStat();
 	}
 	
+	/**
+	 * Initializes the statistics for this pet.<br>
+	 * This method creates a new {@code PetStat} object and assigns it to the current instance.
+	 */
 	@Override
 	public void initCharStat()
 	{
 		setStat(new PetStat(this));
 	}
 	
+	/**
+	 * Checks if the pet has been respawned.
+	 * @return {@code true} if the pet is currently in a respawned state, {@code false} otherwise.
+	 */
 	public boolean isRespawned()
 	{
 		return _respawned;
 	}
 	
+	/**
+	 * Retrieves the type of the summon.<br>
+	 * This method returns a constant value representing the summon category.
+	 * @return The integer value for the summon type.
+	 */
 	@Override
 	public int getSummonType()
 	{
 		return 2;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the control object.<br>
+	 * This ID is used to identify the item or entity controlling this pet.
+	 * @return The {@code int} value of the control object ID.
+	 */
 	@Override
 	public int getControlObjectId()
 	{
 		return _controlObjectId;
 	}
 	
+	/**
+	 * Retrieves the item used to control this pet.<br>
+	 * It looks up the item in the owner's inventory using the internal object ID.
+	 * @return the {@code Item} associated with the control action or {@code null}.
+	 */
 	public Item getControlItem()
 	{
 		return getOwner().getInventory().getItemByObjectId(_controlObjectId);
 	}
 	
+	/**
+	 * Retrieves the current fed amount.
+	 * @return The current fed value as an {@code int}.
+	 */
 	public int getCurrentFed()
 	{
 		return _curFed;
 	}
 	
+	/**
+	 * Updates the current fed value for this pet.<br>
+	 * This method checks if the new value is within the allowed maximum.<br>
+	 * It also sends a packet to update the state if the value changes from zero.
+	 * @param num The new fed value to set.
+	 */
 	public void setCurrentFed(int num)
 	{
 		if (num <= 0)
@@ -356,7 +431,10 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Returns the pet's currently equipped weapon instance (if any).
+	 * Retrieves the weapon currently equipped in the right hand.<br>
+	 * It searches the {@code PetInventory} for an item located at {@code ItemLocation.PET_EQUIP}.<br>
+	 * The item must have a body part of {@code BodyPart.R_HAND} or {@code BodyPart.LR_HAND}.
+	 * @return the {@code Item} instance if found, or {@code null} otherwise.
 	 */
 	@Override
 	public Item getActiveWeaponInstance()
@@ -365,9 +443,13 @@ public class Pet extends Summon
 		{
 			for (Item item : _inventory.getItems())
 			{
-				if ((item.getItemLocation() == ItemLocation.PET_EQUIP) && ((item.getTemplate().getBodyPart() == BodyPart.R_HAND) || (item.getTemplate().getBodyPart() == BodyPart.LR_HAND)))
+				if (item.getItemLocation() == ItemLocation.PET_EQUIP)
 				{
-					return item;
+					final BodyPart bodyPart = item.getTemplate().getBodyPart();
+					if ((bodyPart == BodyPart.R_HAND) || (bodyPart == BodyPart.LR_HAND))
+					{
+						return item;
+					}
 				}
 			}
 		}
@@ -376,7 +458,9 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Returns the pet's currently equipped weapon (if any).
+	 * Retrieves the template of the currently active weapon.<br>
+	 * This method returns {@code null} if no weapon is equipped.
+	 * @return the {@code Weapon} template of the active weapon or {@code null}.
 	 */
 	@Override
 	public Weapon getActiveWeaponItem()
@@ -390,6 +474,11 @@ public class Pet extends Summon
 		return (Weapon) weapon.getTemplate();
 	}
 	
+	/**
+	 * Retrieves the secondary weapon instance for this entity.<br>
+	 * This method currently returns {@code null}.
+	 * @return the {@code Item} representing the secondary weapon, or {@code null}.
+	 */
 	@Override
 	public Item getSecondaryWeaponInstance()
 	{
@@ -397,6 +486,11 @@ public class Pet extends Summon
 		return null;
 	}
 	
+	/**
+	 * Retrieves the secondary weapon item for the entity.<br>
+	 * This method currently returns {@code null}.
+	 * @return the {@code Weapon} object representing the secondary weapon.
+	 */
 	@Override
 	public Weapon getSecondaryWeaponItem()
 	{
@@ -404,6 +498,10 @@ public class Pet extends Summon
 		return null;
 	}
 	
+	/**
+	 * Retrieves the inventory associated with this pet.
+	 * @return the {@code PetInventory} object.
+	 */
 	@Override
 	public PetInventory getInventory()
 	{
@@ -411,13 +509,14 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Destroys item from inventory and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param objectId : int Item Instance identifier of the item to be destroyed
-	 * @param count : int Quantity of items to be destroyed
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successfull
+	 * Removes a specific quantity of an item from the pet inventory.<br>
+	 * This method handles the destruction logic and sends updates to the client if requested.
+	 * @param process The type of item process being performed.
+	 * @param objectId The unique identifier of the item instance.
+	 * @param count The amount of items to remove.
+	 * @param reference The {@code WorldObject} associated with this action.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return {@code true} if the item was successfully destroyed, {@code false} otherwise.
 	 */
 	@Override
 	public boolean destroyItem(ItemProcessType process, int objectId, long count, WorldObject reference, boolean sendMessage)
@@ -459,13 +558,14 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Destroy item from inventory by using its <b>itemId</b> and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item identifier of the item to be destroyed
-	 * @param count : int Quantity of items to be destroyed
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successfull
+	 * Removes a specific quantity of an item from the inventory based on its unique ID.<br>
+	 * This method handles both the removal logic and sending necessary update packets to the client.
+	 * @param process The type of process used for destroying the item.
+	 * @param itemId The unique identifier of the item to be removed.
+	 * @param count The amount of the item to remove.
+	 * @param reference The {@code WorldObject} associated with this action.
+	 * @param sendMessage Whether to send a confirmation or error message to the player.
+	 * @return {@code true} if the item was successfully removed, {@code false} otherwise.
 	 */
 	@Override
 	public boolean destroyItemByItemId(ItemProcessType process, int itemId, long count, WorldObject reference, boolean sendMessage)
@@ -506,6 +606,12 @@ public class Pet extends Summon
 		return true;
 	}
 	
+	/**
+	 * Attempts to pick up a {@code WorldObject} from the ground.<br>
+	 * This method validates if the object is an item and checks for various restrictions like cursed status or inventory capacity.<br>
+	 * If successful, the item is added to the pet's inventory or distributed to the party.
+	 * @param object The {@code WorldObject} that the pet will attempt to pick up.
+	 */
 	@Override
 	public void doPickupItem(WorldObject object)
 	{
@@ -525,16 +631,17 @@ public class Pet extends Summon
 		}
 		
 		final Item target = (Item) object;
+		final int targetId = target.getId();
 		
 		// Cursed weapons
-		if (CursedWeaponsManager.getInstance().isCursed(target.getId()))
+		if (CursedWeaponsManager.getInstance().isCursed(targetId))
 		{
 			final SystemMessage smsg = new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_PICK_UP_S1);
-			smsg.addItemName(target.getId());
+			smsg.addItemName(targetId);
 			sendPacket(smsg);
 			return;
 		}
-		else if (FortSiegeManager.getInstance().isCombat(target.getId()))
+		else if (FortSiegeManager.getInstance().isCombat(targetId))
 		{
 			return;
 		}
@@ -567,9 +674,11 @@ public class Pet extends Summon
 				return;
 			}
 			
-			if ((target.getOwnerId() != 0) && (target.getOwnerId() != getOwner().getObjectId()) && !getOwner().isInLooterParty(target.getOwnerId()))
+			final int ownerId = target.getOwnerId();
+			final int objectId = getOwner().getObjectId();
+			if ((ownerId != 0) && (ownerId != objectId) && !getOwner().isInLooterParty(ownerId))
 			{
-				if (target.getId() == Inventory.ADENA_ID)
+				if (targetId == Inventory.ADENA_ID)
 				{
 					smsg = new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_PICK_UP_S1_ADENA);
 					smsg.addLong(target.getCount());
@@ -591,7 +700,7 @@ public class Pet extends Summon
 				return;
 			}
 			
-			if ((target.getItemLootShedule() != null) && ((target.getOwnerId() == getOwner().getObjectId()) || getOwner().isInLooterParty(target.getOwnerId())))
+			if ((target.getItemLootShedule() != null) && ((ownerId == objectId) || getOwner().isInLooterParty(ownerId)))
 			{
 				target.resetOwnerTimer();
 			}
@@ -611,7 +720,7 @@ public class Pet extends Summon
 			final IItemHandler handler = ItemHandler.getInstance().getHandler(target.getEtcItem());
 			if (handler == null)
 			{
-				LOGGER.warning("No item handler registered for item ID: " + target.getId() + ".");
+				LOGGER.warning("No item handler registered for item ID: " + targetId + ".");
 			}
 			else
 			{
@@ -623,7 +732,7 @@ public class Pet extends Summon
 		}
 		else
 		{
-			if (target.getId() == Inventory.ADENA_ID)
+			if (targetId == Inventory.ADENA_ID)
 			{
 				smsg = new SystemMessage(SystemMessageId.YOUR_PET_HAS_PICKED_UP_S1_ADENA);
 				smsg.addLong(target.getCount());
@@ -660,6 +769,9 @@ public class Pet extends Summon
 				final Item item = _inventory.addItem(ItemProcessType.PICKUP, target, getOwner(), this);
 				if (item != null)
 				{
+					// Picked up items are stored at once, so the pet keeps them through a server crash.
+					item.updateDatabase(true);
+					
 					getOwner().sendPacket(new PetItemList(getInventory().getItems()));
 				}
 			}
@@ -673,15 +785,31 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Removes this pet from the game world and database.<br>
+	 * Transfers all items to the owner before deletion.<br>
+	 * Cleans up associated effects and summon information.
+	 * @param owner The {@code Player} who owns this pet.
+	 */
 	@Override
 	public void deleteMe(Player owner)
 	{
 		_inventory.transferItemsToOwner();
 		super.deleteMe(owner);
 		destroyControlItem(owner, false); // this should also delete the pet from the db
-		CharSummonTable.getInstance().getPets().remove(getOwner().getObjectId());
+		SummonInfoTable.getInstance().getPets().remove(getOwner().getObjectId());
+		
+		// Release the per-pet effect cache so it does not accumulate forever after pet removal.
+		PetEffectTable.getInstance().removePetEffects(_controlObjectId);
 	}
 	
+	/**
+	 * Handles the logic for when this pet dies.<br>
+	 * It applies death penalties and notifies the owner.<br>
+	 * The body is added to the decay task manager.
+	 * @param killer The {@code Creature} that killed this pet.
+	 * @return {@code true} if the death was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -704,6 +832,13 @@ public class Pet extends Summon
 		return true;
 	}
 	
+	/**
+	 * Revives the pet and restores its active status.<br>
+	 * This method removes the reviving state from the owner.<br>
+	 * It cancels any decay tasks and starts the feeding process.<br>
+	 * If the pet is not hungry, it sets the pet to a running state.<br>
+	 * Finally, it activates the AI intentions.
+	 */
 	@Override
 	public void doRevive()
 	{
@@ -722,6 +857,11 @@ public class Pet extends Summon
 		getAI().setIntentionActive();
 	}
 	
+	/**
+	 * Restores the pet and its lost experience.<br>
+	 * The amount of experience restored depends on the {@code revivePower}.
+	 * @param revivePower The power value used to calculate the restoration amount.
+	 */
 	@Override
 	public void doRevive(double revivePower)
 	{
@@ -732,14 +872,15 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Transfers item to another inventory
-	 * @param process ItemProcessType identifier of process triggering this action
-	 * @param objectId Item Identifier of the item to be transfered
-	 * @param count Quantity of items to be transfered
-	 * @param target
-	 * @param actor the player requesting the item transfer
-	 * @param reference Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Transfers an item from the current inventory to a target inventory.<br>
+	 * This method handles the logic for moving items and sends necessary update packets.
+	 * @param process The type of item process being performed.
+	 * @param objectId The unique identifier of the item to move.
+	 * @param count The amount of the item to transfer.
+	 * @param target The inventory where the item will be moved to.
+	 * @param actor The player performing the action.
+	 * @param reference The world object associated with this action.
+	 * @return The resulting {@code Item} after the transfer, or {@code null} if the transfer failed.
 	 */
 	public Item transferItem(ItemProcessType process, int objectId, long count, Inventory target, Player actor, WorldObject reference)
 	{
@@ -776,9 +917,11 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Remove the Pet from DB and its associated item from the player inventory
-	 * @param owner The owner from whose inventory we should delete the item
-	 * @param evolve
+	 * Removes the pet from the world and deletes its control item.<br>
+	 * This method handles inventory updates based on whether the pet is evolving.<br>
+	 * It also removes the pet record from the database.
+	 * @param owner The {@code Player} who owns the pet.
+	 * @param evolve A boolean indicating if the pet is currently evolving.
 	 */
 	public void destroyControlItem(Player owner, boolean evolve)
 	{
@@ -835,6 +978,11 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Removes all items from the pet inventory.<br>
+	 * Each item is dropped at the current location of the pet.<br>
+	 * Any errors during the dropping process are logged as warnings.
+	 */
 	public void dropAllItems()
 	{
 		try
@@ -850,6 +998,13 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Drops a specific item from the inventory.<br>
+	 * The item is placed on the ground at the current location.<br>
+	 * If {@code protect} is {@code true}, it applies drop protection to the owner.
+	 * @param item The {@code Item} object to be dropped.
+	 * @param protect Whether to apply drop protection to the owner.
+	 */
 	public void dropItemHere(Item item, boolean protect)
 	{
 		final Item dropit = _inventory.dropItem(ItemProcessType.DROP, item.getObjectId(), item.getCount(), getOwner(), this);
@@ -865,13 +1020,19 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Drops an item at the current location.<br>
+	 * This method handles the placement of a {@code Item} in the world.
+	 * @param dropit The {@code Item} to be dropped.
+	 */
 	public void dropItemHere(Item dropit)
 	{
 		dropItemHere(dropit, false);
 	}
 	
 	/**
-	 * @return Returns the mount able.
+	 * Checks if this entity can be mounted by a player.
+	 * @return {@code true} if the entity is mountable, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isMountable()
@@ -879,6 +1040,15 @@ public class Pet extends Summon
 		return _mountable;
 	}
 	
+	/**
+	 * Restores a {@code Pet} instance from the database using its unique identifier.<br>
+	 * If no data exists, it creates a new pet based on the provided template.<br>
+	 * It handles loading stats like experience, health, and current feeding status.
+	 * @param control The {@code Item} used to identify the specific pet in the database.
+	 * @param template The {@code NpcTemplate} defining the base pet type.
+	 * @param owner The {@code Player} who owns this pet.
+	 * @return The restored {@code Pet} object, or a new one if no data was found.
+	 */
 	private static Pet restore(Item control, NpcTemplate template, Player owner)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -898,7 +1068,7 @@ public class Pet extends Summon
 				pet.setName(rset.getString("name"));
 				
 				long exp = rset.getLong("exp");
-				final PetLevelData info = PetDataTable.getInstance().getPetLevelData(pet.getId(), pet.getLevel());
+				final PetLevelData info = PetData.getInstance().getPetLevelData(pet.getId(), pet.getLevel());
 				
 				// DS: update experience based by level.
 				// Avoiding pet delevels due to exp per level values changed.
@@ -932,29 +1102,47 @@ public class Pet extends Summon
 		return null;
 	}
 	
+	/**
+	 * Sets whether the summon should be restored.<br>
+	 * This updates the {@code _restoreSummon} field.
+	 * @param value The boolean value to set for restoration.
+	 */
 	@Override
 	public void setRestoreSummon(boolean value)
 	{
 		_restoreSummon = value;
 	}
 	
+	/**
+	 * Stops the active effects of a specific skill for this pet.<br>
+	 * This method removes the effect from the {@code PetEffectTable}.
+	 * @param type The category of the skill finish type.
+	 * @param skillId The unique identifier of the skill to stop.
+	 */
 	@Override
 	public void stopSkillEffects(SkillFinishType type, int skillId)
 	{
 		super.stopSkillEffects(type, skillId);
-		final Collection<SummonEffect> effects = SummonEffectTable.getInstance().getPetEffects().get(getControlObjectId());
-		if ((effects != null) && !effects.isEmpty())
+		final Collection<PetEffect> effects = PetEffectTable.getInstance().getPetEffectsFor(_controlObjectId);
+		if ((effects == null) || effects.isEmpty())
 		{
-			for (SummonEffect effect : effects)
+			return;
+		}
+		
+		for (PetEffect effect : effects)
+		{
+			if (effect.getSkill().getId() == skillId)
 			{
-				if (effect.getSkill().getId() == skillId)
-				{
-					SummonEffectTable.getInstance().getPetEffects().get(getControlObjectId()).remove(effect);
-				}
+				effects.remove(effect);
 			}
 		}
 	}
 	
+	/**
+	 * Saves the current pet data to the database.<br>
+	 * This method handles both new pet creation and updates for existing pets.<br>
+	 * It also synchronizes the enchantment level of the control item with the pet level.
+	 */
 	@Override
 	public void storeMe()
 	{
@@ -979,17 +1167,22 @@ public class Pet extends Summon
 			req = "UPDATE pets SET name=?,level=?,curHp=?,curMp=?,exp=?,sp=?,fed=?,ownerId=?,restore=? WHERE item_obj_id = ?";
 		}
 		
+		final int level = getStat().getLevel();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement(req))
 		{
-			statement.setString(1, getName());
-			statement.setInt(2, getStat().getLevel());
+			final String name = getName();
+			final long exp = getStat().getExp();
+			final long sp = getStat().getSp();
+			statement.setString(1, name);
+			statement.setInt(2, level);
 			statement.setDouble(3, getStatus().getCurrentHp());
 			statement.setDouble(4, getStatus().getCurrentMp());
-			statement.setLong(5, getStat().getExp());
-			statement.setLong(6, getStat().getSp());
+			statement.setLong(5, exp);
+			statement.setLong(6, sp);
 			statement.setInt(7, _curFed);
-			statement.setInt(8, getOwner().getObjectId());
+			final int objectId = getOwner().getObjectId();
+			statement.setInt(8, objectId);
 			statement.setString(9, String.valueOf(_restoreSummon)); // True restores pet on login.
 			statement.setInt(10, _controlObjectId);
 			statement.executeUpdate();
@@ -997,11 +1190,11 @@ public class Pet extends Summon
 			_respawned = true;
 			if (_restoreSummon)
 			{
-				CharSummonTable.getInstance().getPets().put(getOwner().getObjectId(), getControlObjectId());
+				SummonInfoTable.getInstance().getPets().put(objectId, getControlObjectId());
 			}
 			else
 			{
-				CharSummonTable.getInstance().getPets().remove(getOwner().getObjectId());
+				SummonInfoTable.getInstance().getPets().remove(objectId);
 			}
 		}
 		catch (Exception e)
@@ -1010,13 +1203,19 @@ public class Pet extends Summon
 		}
 		
 		final Item itemInst = getControlItem();
-		if ((itemInst != null) && (itemInst.getEnchantLevel() != getStat().getLevel()))
+		if ((itemInst != null) && (itemInst.getEnchantLevel() != level))
 		{
-			itemInst.setEnchantLevel(getStat().getLevel());
+			itemInst.setEnchantLevel(level);
 			itemInst.updateDatabase();
 		}
 	}
 	
+	/**
+	 * Saves the current effects of a summon to the database.<br>
+	 * This method clears existing records before adding new ones to prevent duplicates.<br>
+	 * It filters out skills based on specific configuration rules and types.
+	 * @param storeEffects Determines whether the effect data should be saved to the database.
+	 */
 	@Override
 	public void storeEffect(boolean storeEffects)
 	{
@@ -1025,8 +1224,10 @@ public class Pet extends Summon
 			return;
 		}
 		
-		// Clear list for overwrite.
-		SummonEffectTable.getInstance().getPetEffects().getOrDefault(getControlObjectId(), Collections.emptyList()).clear();
+		final PetEffectTable petEffectTable = PetEffectTable.getInstance();
+		
+		// Clear cached effect list so the upcoming inserts do not duplicate state from a prior save.
+		petEffectTable.clearPetEffects(_controlObjectId);
 		
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps1 = con.prepareStatement(DELETE_SKILL_SAVE);
@@ -1085,11 +1286,12 @@ public class Pet extends Summon
 					ps2.setInt(2, skill.getId());
 					ps2.setInt(3, skill.getLevel());
 					ps2.setInt(4, skill.getSubLevel());
-					ps2.setInt(5, info.getTime());
+					final int infoTime = info.getTime();
+					ps2.setInt(5, infoTime);
 					ps2.setInt(6, ++buffIndex);
 					ps2.addBatch();
 					
-					SummonEffectTable.getInstance().getPetEffects().computeIfAbsent(getControlObjectId(), _ -> ConcurrentHashMap.newKeySet()).add(new SummonEffect(skill, info.getTime()));
+					petEffectTable.addPetEffect(_controlObjectId, new PetEffect(skill, infoTime));
 				}
 				
 				ps2.executeBatch();
@@ -1101,21 +1303,29 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Restores active effects for the pet from the database.<br>
+	 * This method checks if any saved skills exist for the {@code _controlObjectId}.<br>
+	 * It then applies these effects to the current instance.
+	 */
 	@Override
 	public void restoreEffects()
 	{
+		final PetEffectTable petEffectTable = PetEffectTable.getInstance();
+		
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps1 = con.prepareStatement(RESTORE_SKILL_SAVE);
 			PreparedStatement ps2 = con.prepareStatement(DELETE_SKILL_SAVE))
 		{
-			if (!SummonEffectTable.getInstance().getPetEffects().containsKey(getControlObjectId()))
+			// Only hit the database when the cache has nothing for this pet.
+			if (!petEffectTable.hasPetEffects(_controlObjectId))
 			{
 				ps1.setInt(1, _controlObjectId);
 				try (ResultSet rset = ps1.executeQuery())
 				{
 					while (rset.next())
 					{
-						final Skill skill = SkillData.getInstance().getSkill(rset.getInt("skill_id"), rset.getInt("skill_level"));
+						final Skill skill = SkillData.getInstance().getSkill(rset.getInt("skill_id"), rset.getInt("skill_level"), rset.getInt("skill_sub_level"));
 						if (skill == null)
 						{
 							continue;
@@ -1123,8 +1333,8 @@ public class Pet extends Summon
 						
 						if (skill.hasEffects(EffectScope.GENERAL))
 						{
-							final int effectCurTime = rset.getInt("remaining_time");
-							SummonEffectTable.getInstance().getPetEffects().computeIfAbsent(getControlObjectId(), _ -> ConcurrentHashMap.newKeySet()).add(new SummonEffect(skill, effectCurTime));
+							final int effectCurrentTime = rset.getInt("remaining_time");
+							petEffectTable.addPetEffect(_controlObjectId, new PetEffect(skill, effectCurrentTime));
 						}
 					}
 				}
@@ -1139,19 +1349,25 @@ public class Pet extends Summon
 		}
 		finally
 		{
-			if (SummonEffectTable.getInstance().getPetEffects().get(getControlObjectId()) != null)
+			final Collection<PetEffect> effects = petEffectTable.getPetEffectsFor(_controlObjectId);
+			if (effects != null)
 			{
-				for (SummonEffect se : SummonEffectTable.getInstance().getPetEffects().get(getControlObjectId()))
+				for (PetEffect se : effects)
 				{
 					if (se != null)
 					{
-						se.getSkill().applyEffects(this, this, false, se.getEffectCurTime());
+						se.getSkill().applyEffects(this, this, false, se.getEffectCurrentTime());
 					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Stops the active feeding task for this pet.<br>
+	 * This method cancels the {@code _feedTask} if it is currently running.<br>
+	 * It sets the {@code _feedTask} reference to {@code null}.
+	 */
 	public synchronized void stopFeed()
 	{
 		if (_feedTask != null)
@@ -1161,6 +1377,11 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Starts the periodic feeding task for the pet.<br>
+	 * This method stops any existing feed task before starting a new one.<br>
+	 * It only schedules the task if the pet is alive and belongs to its owner.
+	 */
 	public synchronized void startFeed()
 	{
 		// Stop feeding task if it is active.
@@ -1171,12 +1392,21 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Removes the summon from the game world.<br>
+	 * This method stops all active effects and cleans up resources.<br>
+	 * It also removes the pet from the owner's list if it is still alive.
+	 * @param owner The {@code Player} who owns this summon.
+	 */
 	@Override
 	public synchronized void unSummon(Player owner)
 	{
 		stopFeed();
 		stopHpMpRegeneration();
 		super.unSummon(owner);
+		
+		// Pet effects were just persisted to the database by storeEffect during super.unSummon, so the in-memory cache can be released.
+		PetEffectTable.getInstance().removePetEffects(_controlObjectId);
 		
 		if (!isDead())
 		{
@@ -1190,8 +1420,10 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Restore the specified % of experience this Pet has lost.
-	 * @param restorePercent
+	 * Restores a portion of the experience lost upon death.<br>
+	 * This method calculates the difference between current and previous experience.<br>
+	 * It then adds a percentage of that difference back to the pet's stats.
+	 * @param restorePercent The percentage of lost experience to recover.
 	 */
 	public void restoreExp(double restorePercent)
 	{
@@ -1203,12 +1435,16 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Calculates and applies an experience penalty to the pet upon death.<br>
+	 * The amount lost depends on the current level of the pet.<br>
+	 * It updates the internal {@code _expBeforeDeath} value before modifying the stats.
+	 */
 	private void deathPenalty()
 	{
-		// TODO: Need Correct Penalty
-		
 		final int level = getStat().getLevel();
-		final double percentLost = (-0.07 * level) + 6.5;
+		// Pets lose 70% less experience than the base penalty.
+		final double percentLost = ((-0.07 * level) + 6.5) * 0.3;
 		
 		// Calculate the Experience loss.
 		final long lostExp = Math.round(((getStat().getExpForLevel(level + 1) - getStat().getExpForLevel(level)) * percentLost) / 100);
@@ -1220,10 +1456,16 @@ public class Pet extends Summon
 		getStat().addExp(-lostExp);
 	}
 	
+	/**
+	 * Adds experience and skill points to the pet.<br>
+	 * This method applies specific rates based on the pet type.
+	 * @param addToExp The amount of experience to add.
+	 * @param addToSp The amount of skill points to add.
+	 */
 	@Override
 	public synchronized void addExpAndSp(double addToExp, double addToSp)
 	{
-		if (getId() == 12564) // TODO: Remove this stupid hardcode.
+		if (getId() == SIN_EATER_ID)
 		{
 			getStat().addExpAndSp(addToExp * RatesConfig.SINEATER_XP_RATE);
 		}
@@ -1233,57 +1475,105 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Retrieves the experience required to reach the current level.<br>
+	 * This method checks if the pet has reached the maximum level defined in {@code ExperienceData}.<br>
+	 * If the max level is reached, it returns 0.<br>
+	 * Otherwise, it fetches the value from the pet's stats.
+	 * @return The experience required for the current level as a {@code long}.
+	 */
 	@Override
 	public long getExpForThisLevel()
 	{
-		if (getLevel() >= ExperienceData.getInstance().getMaxPetLevel())
+		final int level = getLevel();
+		if (level >= ExperienceData.getInstance().getMaxPetLevel())
 		{
 			return 0;
 		}
 		
-		return getStat().getExpForLevel(getLevel());
+		return getStat().getExpForLevel(level);
 	}
 	
+	/**
+	 * Calculates the experience required to reach the next level.<br>
+	 * It checks if the pet is already at the maximum possible level.<br>
+	 * If it is not at max level, it retrieves the value from {@code PetStat}.
+	 * @return The amount of experience needed for the next level or 0 if at max level.
+	 */
 	@Override
 	public long getExpForNextLevel()
 	{
-		if (getLevel() >= (ExperienceData.getInstance().getMaxPetLevel() - 1))
+		final int level = getLevel();
+		if (level >= (ExperienceData.getInstance().getMaxPetLevel() - 1))
 		{
 			return 0;
 		}
 		
-		return getStat().getExpForLevel(getLevel() + 1);
+		return getStat().getExpForLevel(level + 1);
 	}
 	
+	/**
+	 * Retrieves the current level of the pet.<br>
+	 * This method fetches the level from the {@code PetStat} object.
+	 * @return The current level as an {@code int}.
+	 */
 	@Override
 	public int getLevel()
 	{
 		return getStat().getLevel();
 	}
 	
+	/**
+	 * Retrieves the maximum amount of feed that can be given.<br>
+	 * This value is obtained from the {@code PetStat} object.
+	 * @return The maximum feed count as an {@code int}.
+	 */
 	public int getMaxFed()
 	{
 		return getStat().getMaxFeed();
 	}
 	
+	/**
+	 * Retrieves the critical hit value for this pet.<br>
+	 * This method fetches the data from the current {@code PetStat}.
+	 * @return The integer value of the critical hit.
+	 */
 	@Override
 	public int getCriticalHit()
 	{
 		return getStat().getCriticalHit();
 	}
 	
+	/**
+	 * Retrieves the Magic Attack value of the pet.<br>
+	 * This method fetches the value from the current {@code PetStat}.
+	 * @return The magic attack value as an {@code int}.
+	 */
 	@Override
 	public int getMAtk()
 	{
 		return getStat().getMAtk();
 	}
 	
+	/**
+	 * Retrieves the Magic Defense value of this pet.<br>
+	 * This value is obtained from the {@code PetStat} object.
+	 * @return The magic defense value as an {@code int}.
+	 */
 	@Override
 	public int getMDef()
 	{
 		return getStat().getMDef();
 	}
 	
+	/**
+	 * Retrieves the current skill level for a specific skill.<br>
+	 * This method checks if the skill is known by the pet first.<br>
+	 * If the skill is unknown, it returns {@code 0}.<br>
+	 * Otherwise, it calculates the level based on the pet's overall level.
+	 * @param skillId The unique identifier of the skill to check.
+	 * @return The calculated skill level as an {@code int}.
+	 */
 	@Override
 	public int getSkillLevel(int skillId)
 	{
@@ -1296,6 +1586,12 @@ public class Pet extends Summon
 		return level > 70 ? 7 + ((level - 70) / 5) : level / 10;
 	}
 	
+	/**
+	 * Updates the owner of the current pet.<br>
+	 * This method changes the owner to the provided {@code Player}.<br>
+	 * It also updates the pet's registration in the {@code World}.
+	 * @param owner The new {@code Player} who will own this pet.
+	 */
 	public void updateRefOwner(Player owner)
 	{
 		final int oldOwnerId = getOwner().getObjectId();
@@ -1304,11 +1600,22 @@ public class Pet extends Summon
 		World.addPet(oldOwnerId, this);
 	}
 	
+	/**
+	 * Retrieves the maximum inventory size for a pet.<br>
+	 * This value is pulled from the {@code NpcConfig}.
+	 * @return the maximum number of items a pet can carry.
+	 */
 	public int getInventoryLimit()
 	{
 		return NpcConfig.INVENTORY_MAXIMUM_PET;
 	}
 	
+	/**
+	 * Updates the overloaded status and weight penalties of the pet.<br>
+	 * This method checks the current load against the maximum capacity.<br>
+	 * It applies specific skills based on the percentage of weight exceeded.<br>
+	 * The calculation is skipped if the owner has diet mode enabled.
+	 */
 	public void refreshOverloaded()
 	{
 		if ((getInventory() == null) || (getOwner() == null))
@@ -1319,7 +1626,7 @@ public class Pet extends Summon
 		final int maxLoad = getMaxLoad();
 		if (maxLoad > 0)
 		{
-			final long weightproc = (((getCurrentLoad() - getBonusWeightPenalty()) * 1000) / maxLoad);
+			final long weightproc = (((getCurrentLoad() - getBonusWeightPenalty()) * 1000L) / maxLoad);
 			int newWeightPenalty;
 			if ((weightproc < 500) || getOwner().getDietMode())
 			{
@@ -1359,6 +1666,11 @@ public class Pet extends Summon
 		}
 	}
 	
+	/**
+	 * Updates the current status and sends a notification to all nearby players.<br>
+	 * This method also refreshes overloaded data if the inventory and owner are valid.
+	 * @param value The new status value to apply.
+	 */
 	@Override
 	public void updateAndBroadcastStatus(int value)
 	{
@@ -1370,6 +1682,11 @@ public class Pet extends Summon
 		super.updateAndBroadcastStatus(value);
 	}
 	
+	/**
+	 * Checks if the pet is currently hungry.<br>
+	 * This method compares the current fed amount against the maximum feed limit.
+	 * @return {@code true} if the pet needs food, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isHungry()
 	{
@@ -1377,15 +1694,20 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Verifies if a pet can be controlled by it's owner.<br>
-	 * Starving pets cannot be controlled.
-	 * @return {@code true} if the per cannot be controlled
+	 * Checks if the pet is currently uncontrollable.<br>
+	 * This occurs when the current fed value is less than or equal to {@code 0}.
+	 * @return {@code true} if the pet cannot be controlled, {@code false} otherwise.
 	 */
 	public boolean isUncontrollable()
 	{
 		return _curFed <= 0;
 	}
 	
+	/**
+	 * Retrieves the ID of the item held in the right hand.<br>
+	 * Returns {@code 0} if no item is equipped.
+	 * @return The unique identifier of the weapon or {@code 0}.
+	 */
 	@Override
 	public int getWeapon()
 	{
@@ -1398,6 +1720,11 @@ public class Pet extends Summon
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the ID of the item equipped in the chest slot.<br>
+	 * Returns {@code 0} if no item is equipped.
+	 * @return The unique identifier of the chest item or {@code 0}.
+	 */
 	@Override
 	public int getArmor()
 	{
@@ -1410,6 +1737,11 @@ public class Pet extends Summon
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the ID of the item equipped in the neck slot.<br>
+	 * Returns {@code 0} if no item is found in that slot.
+	 * @return The unique identifier of the neck item or {@code 0}.
+	 */
 	public int getJewel()
 	{
 		final Item weapon = _inventory.getPaperdollItem(Inventory.PAPERDOLL_NECK);
@@ -1421,18 +1753,33 @@ public class Pet extends Summon
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the number of soul shots per hit for this pet.<br>
+	 * This value is fetched from the {@code PetLevelData}.
+	 * @return The amount of soul shots per hit as a {@code short}.
+	 */
 	@Override
 	public short getSoulShotsPerHit()
 	{
 		return getPetLevelData().getPetSoulShot();
 	}
 	
+	/**
+	 * Retrieves the number of spirit shots per hit for this pet.<br>
+	 * This value is fetched from the {@code PetLevelData}.
+	 * @return The amount of spirit shots per hit as a {@code short}.
+	 */
 	@Override
 	public short getSpiritShotsPerHit()
 	{
 		return getPetLevelData().getPetSpiritShot();
 	}
 	
+	/**
+	 * Sets the name of the pet.<br>
+	 * This method also updates the custom type of the control item if it exists.
+	 * @param name The new name to assign to the pet.
+	 */
 	@Override
 	public void setName(String name)
 	{
@@ -1457,41 +1804,78 @@ public class Pet extends Summon
 		super.setName(name);
 	}
 	
+	/**
+	 * Checks if a specific item can be used as food.<br>
+	 * This method verifies if the {@code itemId} exists in the allowed food list.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the item is valid food, {@code false} otherwise.
+	 */
 	public boolean canEatFoodId(int itemId)
 	{
 		return _data.getFood().contains(itemId);
 	}
 	
+	/**
+	 * Checks if the current entity is a pet.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the entity is a pet.
+	 */
 	@Override
 	public boolean isPet()
 	{
 		return true;
 	}
 	
+	/**
+	 * Converts the current object into a {@code Pet} instance.<br>
+	 * This method returns the current instance as a {@code Pet}.
+	 * @return the current instance cast to {@code Pet}
+	 */
 	@Override
 	public Pet asPet()
 	{
 		return this;
 	}
 	
+	/**
+	 * Retrieves the current running speed of the pet.<br>
+	 * This value is adjusted based on whether the pet is currently uncontrollable.
+	 * @return The calculated run speed as a {@code double}.
+	 */
 	@Override
 	public double getRunSpeed()
 	{
 		return super.getRunSpeed() * (isUncontrollable() ? 0.5d : 1.0d);
 	}
 	
+	/**
+	 * Returns the current walking speed of the pet.<br>
+	 * The speed is reduced by {@code 0.5} if the pet is uncontrollable.
+	 * @return the calculated walk speed as a {@code double}.
+	 */
 	@Override
 	public double getWalkSpeed()
 	{
 		return super.getWalkSpeed() * (isUncontrollable() ? 0.5d : 1.0d);
 	}
 	
+	/**
+	 * Gets the current movement speed multiplier for this entity.<br>
+	 * This value is adjusted based on whether the pet is currently uncontrollable.
+	 * @return The final movement speed multiplier as a {@code double}.
+	 */
 	@Override
 	public double getMovementSpeedMultiplier()
 	{
 		return super.getMovementSpeedMultiplier() * (isUncontrollable() ? 0.5d : 1.0d);
 	}
 	
+	/**
+	 * Retrieves the current movement speed of the pet.<br>
+	 * This value depends on whether the pet is running or walking.<br>
+	 * It also accounts for different speeds when in water zones.
+	 * @return The current movement speed as a {@code double}.
+	 */
 	@Override
 	public double getMoveSpeed()
 	{

@@ -23,8 +23,8 @@ package quests.Q00747_DefendingTheForsakenPlains;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -97,6 +97,11 @@ public final class Q00747_DefendingTheForsakenPlains extends Quest
 			}
 			case "petterzan_q0747_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -114,7 +119,7 @@ public final class Q00747_DefendingTheForsakenPlains extends Quest
 				{
 					if (player.getLevel() >= MIN_LEVEL)
 					{
-						qs.exitQuest(QuestType.REPEATABLE, true);
+						qs.exitQuest(QuestFinishType.REPEATABLE, true);
 						addExpAndSp(player, 37709985, 4701);
 						giveItems(player, PAULINAS_EQUIPMENT_SET_A, 1);
 						htmltext = event;

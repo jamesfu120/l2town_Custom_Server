@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.EnchantSkillLearn;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends information about the enchantment skills to the client.<br>
+ * It is used to synchronize the available skill data for the {@code ExEnchant} system.
+ */
 public class ExEnchantSkillInfo extends ServerPacket
 {
 	private final List<Integer> _routes = new ArrayList<>(); // skill levels for each route
@@ -37,6 +41,12 @@ public class ExEnchantSkillInfo extends ServerPacket
 	private final int _level;
 	private boolean _maxEnchanted = false;
 	
+	/**
+	 * Creates a new {@code ExEnchantSkillInfo} object for a specific skill.<br>
+	 * This constructor initializes the enchantment data and calculates available routes.
+	 * @param id The unique identifier of the skill.
+	 * @param level The current enchantment level of the skill.
+	 */
 	public ExEnchantSkillInfo(int id, int level)
 	{
 		_id = id;
@@ -68,8 +78,7 @@ public class ExEnchantSkillInfo extends ServerPacket
 						continue;
 					}
 					
-					// add other levels of all routes - same level as enchanted
-					// level
+					// Add other route levels at the same level as the enchanted level.
 					_routes.add((route * 100) + skillLevel);
 				}
 			}

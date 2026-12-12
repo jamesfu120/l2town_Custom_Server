@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to display information about a Seed map.<br>
+ * It provides details regarding the specific Seed of Destruction or Infinity currently active.
+ */
 public class ExShowSeedMapInfo extends ServerPacket
 {
 	public static final ExShowSeedMapInfo STATIC_PACKET = new ExShowSeedMapInfo();
 	
+	/**
+	 * Private constructor for the {@code ExShowSeedMapInfo} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExShowSeedMapInfo.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExShowSeedMapInfo()
 	{
 	}

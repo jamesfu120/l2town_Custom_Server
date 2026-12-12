@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.olympiad.OnOlympiadMatc
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to {@code Olympiad} events.<br>
+ * It listens for match results and updates the player's mission progress accordingly.
  * @author UnAfraid
  */
 public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
@@ -34,6 +36,11 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _amount;
 	private final boolean _winOnly;
 	
+	/**
+	 * Initializes a new instance of the {@code OlympiadDailyMissionHandler}.<br>
+	 * It sets up the required completion amount and win conditions from the provided data.
+	 * @param holder The {@code DailyMissionDataHolder} containing the mission configuration.
+	 */
 	public OlympiadDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -41,12 +48,23 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 		_winOnly = holder.getParams().getBoolean("winOnly", false);
 	}
 	
+	/**
+	 * Initializes the handler for olympiad daily missions.<br>
+	 * This method registers the necessary event listeners to track match results.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(this, EventType.ON_OLYMPIAD_MATCH_RESULT, (OnOlympiadMatchResult event) -> onOlympiadMatchResult(event), this));
 	}
 	
+	/**
+	 * Checks if the Olympiad daily mission is ready for the player.<br>
+	 * It verifies if the required progress has been met.<br>
+	 * The method returns {@code true} if the mission status is {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if available, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -74,6 +92,12 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic for updating daily missions after an Olympiad match.<br>
+	 * It checks if players have met the required progress to complete their goals.<br>
+	 * This method updates both winners and losers depending on the mission configuration.
+	 * @param event The {@code OnOlympiadMatchResult} containing the match outcome.
+	 */
 	private void onOlympiadMatchResult(OnOlympiadMatchResult event)
 	{
 		if (event.getWinner() != null)

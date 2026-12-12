@@ -21,9 +21,9 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
@@ -140,6 +140,11 @@ public class Q00762_AnOminousRequest extends Quest
 			}
 			case "31522-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -159,7 +164,7 @@ public class Q00762_AnOminousRequest extends Quest
 							}
 							
 							giveItems(player, STEEL_DOOR_BOX, data[3]);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 							break;
 						}
@@ -193,7 +198,7 @@ public class Q00762_AnOminousRequest extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

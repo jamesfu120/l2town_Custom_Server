@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a shared group item is used.<br>
+ * It handles the synchronization of shared items between players in a group.
  * @author KenM
  */
 public class ExUseSharedGroupItem extends ServerPacket
@@ -30,6 +32,15 @@ public class ExUseSharedGroupItem extends ServerPacket
 	private final int _remainingTime;
 	private final int _totalTime;
 	
+	/**
+	 * Creates a new {@code ExUseSharedGroupItem} packet.<br>
+	 * This packet is used to notify the client about shared group item usage.<br>
+	 * It converts time values from milliseconds to seconds.
+	 * @param itemId The unique identifier for the item.
+	 * @param grpId The unique identifier for the group.
+	 * @param remainingTime The amount of time left in milliseconds.
+	 * @param totalTime The total duration of the effect in milliseconds.
+	 */
 	public ExUseSharedGroupItem(int itemId, int grpId, long remainingTime, int totalTime)
 	{
 		_itemId = itemId;

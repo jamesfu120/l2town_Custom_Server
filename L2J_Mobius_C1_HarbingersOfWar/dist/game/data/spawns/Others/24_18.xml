@@ -1,6 +1,402 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="aden_t24_18_01">
+		<territories>
+			<territory name="aden_t24_18_01" minZ="-3908" maxZ="-2508">
+				<node x="136908" y="27616" />
+				<node x="138068" y="28120" />
+				<node x="138696" y="32384" />
+				<node x="131220" y="32608" />
+				<node x="131252" y="27904" />
+			</territory>
+		</territories>
+		<npc id="20681" count="8" respawnTime="95sec" /> <!-- Vanor Silenos -->
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_02">
+		<territories>
+			<territory name="aden_t24_18_02" minZ="-4016" maxZ="-3116">
+				<node x="133924" y="28980" />
+				<node x="136576" y="28828" />
+				<node x="136784" y="30988" />
+				<node x="134024" y="31036" />
+			</territory>
+		</territories>
+		<npc id="20681" count="4" respawnTime="95sec" /> <!-- Vanor Silenos -->
+	</spawn>
+	<spawn name="aden_t24_18_03">
+		<territories>
+			<territory name="aden_t24_18_03" minZ="-3952" maxZ="-3052">
+				<node x="135772" y="21856" />
+				<node x="136932" y="23020" />
+				<node x="137172" y="27520" />
+				<node x="131160" y="27756" />
+				<node x="131184" y="23548" />
+			</territory>
+		</territories>
+		<npc id="20681" count="8" respawnTime="95sec" /> <!-- Vanor Silenos -->
+		<npc id="20682" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_04">
+		<territories>
+			<territory name="aden_t24_18_04" minZ="-3912" maxZ="-3412">
+				<node x="133196" y="24524" />
+				<node x="135364" y="23960" />
+				<node x="135652" y="25908" />
+				<node x="133224" y="26124" />
+			</territory>
+		</territories>
+		<npc id="20681" count="4" respawnTime="95sec" /> <!-- Vanor Silenos -->
+	</spawn>
+	<spawn name="aden_t24_18_05">
+		<territories>
+			<territory name="aden_t24_18_05" minZ="-3672" maxZ="-2872">
+				<node x="131120" y="21672" />
+				<node x="132176" y="21248" />
+				<node x="132796" y="22744" />
+				<node x="131168" y="23340" />
+			</territory>
+		</territories>
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_06">
+		<territories>
+			<territory name="aden_t24_18_06" minZ="-3484" maxZ="-2684">
+				<node x="132396" y="21480" />
+				<node x="134564" y="20968" />
+				<node x="133616" y="22160" />
+				<node x="132684" y="22196" />
+			</territory>
+		</territories>
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_07">
+		<territories>
+			<territory name="aden_t24_18_07" minZ="-3648" maxZ="-2948">
+				<node x="134628" y="20920" />
+				<node x="135964" y="20608" />
+				<node x="135680" y="21668" />
+				<node x="133992" y="22300" />
+			</territory>
+		</territories>
+		<npc id="20682" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_08">
+		<territories>
+			<territory name="aden_t24_18_08" minZ="-3552" maxZ="-2952">
+				<node x="135444" y="17064" />
+				<node x="136188" y="17168" />
+				<node x="136836" y="17680" />
+				<node x="136656" y="18672" />
+				<node x="135288" y="19092" />
+			</territory>
+		</territories>
+		<npc id="20682" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_09">
+		<territories>
+			<territory name="aden_t24_18_09" minZ="-3780" maxZ="-3280">
+				<node x="137508" y="19068" />
+				<node x="137828" y="20844" />
+				<node x="137272" y="23120" />
+				<node x="135796" y="21660" />
+				<node x="136268" y="19640" />
+			</territory>
+		</territories>
+		<npc id="20682" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_10">
+		<territories>
+			<territory name="aden_t24_18_10" minZ="-3984" maxZ="-3284">
+				<node x="132440" y="14288" />
+				<node x="133248" y="14120" />
+				<node x="132896" y="15620" />
+				<node x="132124" y="15556" />
+			</territory>
+		</territories>
+		<npc id="20682" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_11">
+		<territories>
+			<territory name="aden_t24_18_11" minZ="-3888" maxZ="-3088">
+				<node x="131992" y="13548" />
+				<node x="132340" y="14288" />
+				<node x="132036" y="15592" />
+				<node x="131160" y="16180" />
+				<node x="131100" y="13324" />
+			</territory>
+		</territories>
+		<npc id="20682" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_12">
+		<territories>
+			<territory name="aden_t24_18_12" minZ="-4080" maxZ="-3580">
+				<node x="140920" y="14592" />
+				<node x="141156" y="15468" />
+				<node x="139240" y="18348" />
+				<node x="137684" y="16524" />
+				<node x="139644" y="13272" />
+			</territory>
+		</territories>
+		<npc id="20681" count="3" respawnTime="95sec" /> <!-- Vanor Silenos -->
+		<npc id="20682" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_13">
+		<territories>
+			<territory name="aden_t24_18_13" minZ="-4308" maxZ="-3608">
+				<node x="138464" y="11608" />
+				<node x="139476" y="13220" />
+				<node x="137556" y="16456" />
+				<node x="135884" y="15568" />
+				<node x="135064" y="13552" />
+			</territory>
+		</territories>
+		<npc id="20681" count="3" respawnTime="95sec" /> <!-- Vanor Silenos -->
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_14">
+		<territories>
+			<territory name="aden_t24_18_14" minZ="-4360" maxZ="-3860">
+				<node x="134936" y="9972" />
+				<node x="138040" y="9348" />
+				<node x="138464" y="11540" />
+				<node x="135132" y="13372" />
+				<node x="133828" y="11956" />
+			</territory>
+		</territories>
+		<npc id="20681" count="3" respawnTime="95sec" /> <!-- Vanor Silenos -->
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_15">
+		<territories>
+			<territory name="aden_t24_18_15" minZ="-4516" maxZ="-3816">
+				<node x="133928" y="5656" />
+				<node x="134768" y="9912" />
+				<node x="133576" y="11908" />
+				<node x="131160" y="12168" />
+				<node x="131404" y="5400" />
+			</territory>
+		</territories>
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_16">
+		<territories>
+			<territory name="aden_t24_18_16" minZ="-4524" maxZ="-4024">
+				<node x="135656" y="4876" />
+				<node x="137856" y="7320" />
+				<node x="138044" y="9212" />
+				<node x="134916" y="9824" />
+				<node x="134208" y="5740" />
+			</territory>
+		</territories>
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_17">
+		<territories>
+			<territory name="aden_t24_18_17" minZ="-4592" maxZ="-3892">
+				<node x="135820" y="4824" />
+				<node x="135892" y="448" />
+				<node x="137676" y="436" />
+				<node x="137940" y="7148" />
+			</territory>
+		</territories>
+		<npc id="20685" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+	</spawn>
+	<spawn name="aden_t24_18_18">
+		<territories>
+			<territory name="aden_t24_18_18" minZ="-4248" maxZ="-3048">
+				<node x="134116" y="168" />
+				<node x="135740" y="84" />
+				<node x="135468" y="3944" />
+				<node x="134092" y="4788" />
+				<node x="131464" y="4500" />
+				<node x="131208" y="3532" />
+			</territory>
+		</territories>
+		<npc id="20685" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+	</spawn>
+	<spawn name="aden_t24_18_19">
+		<territories>
+			<territory name="aden_t24_18_19" minZ="-4588" maxZ="-4088">
+				<node x="137752" y="172" />
+				<node x="142252" y="104" />
+				<node x="140824" y="2504" />
+				<node x="137824" y="2532" />
+			</territory>
+		</territories>
+		<npc id="20685" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+	</spawn>
+	<spawn name="aden_t24_18_20">
+		<territories>
+			<territory name="aden_t24_18_20" minZ="-4612" maxZ="-4112">
+				<node x="139104" y="2600" />
+				<node x="140812" y="2588" />
+				<node x="141244" y="5276" />
+				<node x="140484" y="7160" />
+				<node x="138224" y="7368" />
+				<node x="138156" y="3932" />
+			</territory>
+		</territories>
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_21">
+		<territories>
+			<territory name="aden_t24_18_21" minZ="-4372" maxZ="-3872">
+				<node x="138256" y="7520" />
+				<node x="140356" y="7356" />
+				<node x="141776" y="9932" />
+				<node x="141268" y="11520" />
+				<node x="138492" y="10640" />
+			</territory>
+		</territories>
+		<npc id="20684" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20682" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_22">
+		<territories>
+			<territory name="aden_t24_18_22" minZ="-4344" maxZ="-3844">
+				<node x="138716" y="10928" />
+				<node x="141244" y="11752" />
+				<node x="141668" y="14348" />
+				<node x="140316" y="13712" />
+			</territory>
+		</territories>
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_23">
+		<territories>
+			<territory name="aden_t24_18_23" minZ="-4476" maxZ="-3976">
+				<node x="156316" y="8180" />
+				<node x="156176" y="10580" />
+				<node x="154988" y="12952" />
+				<node x="153320" y="14360" />
+				<node x="154144" y="8352" />
+			</territory>
+		</territories>
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20683" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+	</spawn>
+	<spawn name="aden_t24_18_24">
+		<territories>
+			<territory name="aden_t24_18_24" minZ="-4536" maxZ="-4036">
+				<node x="154512" y="3196" />
+				<node x="156308" y="2920" />
+				<node x="156252" y="7996" />
+				<node x="154212" y="8120" />
+				<node x="153516" y="5596" />
+			</territory>
+		</territories>
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20683" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+	</spawn>
+	<spawn name="aden_t24_18_25">
+		<territories>
+			<territory name="aden_t24_18_25" minZ="-4564" maxZ="-3864">
+				<node x="152964" y="112" />
+				<node x="159208" y="232" />
+				<node x="159420" y="1480" />
+				<node x="157064" y="2772" />
+				<node x="154328" y="3036" />
+				<node x="152952" y="1344" />
+			</territory>
+		</territories>
+		<npc id="20686" count="2" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+		<npc id="20685" count="6" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+	</spawn>
+	<spawn name="aden_t24_18_26">
+		<territories>
+			<territory name="aden_t24_18_26" minZ="-4552" maxZ="-3652">
+				<node x="159496" y="1708" />
+				<node x="161908" y="2992" />
+				<node x="159824" y="7528" />
+				<node x="156904" y="10240" />
+				<node x="157084" y="2904" />
+			</territory>
+		</territories>
+		<npc id="20685" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20683" count="6" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+	</spawn>
+	<spawn name="aden_t24_18_27">
+		<territories>
+			<territory name="aden_t24_18_27" minZ="-4108" maxZ="-3308">
+				<node x="162136" y="3092" />
+				<node x="163528" y="2648" />
+				<node x="163608" y="10872" />
+				<node x="160132" y="7628" />
+			</territory>
+		</territories>
+		<npc id="20686" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+		<npc id="20685" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+	</spawn>
+	<spawn name="aden_t24_18_28">
+		<territories>
+			<territory name="aden_t24_18_28" minZ="-4224" maxZ="-3524">
+				<node x="163568" y="11060" />
+				<node x="163436" y="15732" />
+				<node x="156572" y="15596" />
+				<node x="155440" y="13104" />
+				<node x="156932" y="10344" />
+				<node x="160140" y="7800" />
+			</territory>
+		</territories>
+		<npc id="20684" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20683" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+		<npc id="20682" count="9" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_29">
+		<territories>
+			<territory name="aden_t24_18_29" minZ="-4008" maxZ="-3308">
+				<node x="159196" y="15876" />
+				<node x="163552" y="16012" />
+				<node x="163524" y="19328" />
+				<node x="159992" y="19712" />
+			</territory>
+		</territories>
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_30">
+		<territories>
+			<territory name="aden_t24_18_30" minZ="-3908" maxZ="-3308">
+				<node x="160700" y="20728" />
+				<node x="163404" y="20808" />
+				<node x="163520" y="27128" />
+				<node x="160880" y="24536" />
+			</territory>
+		</territories>
+		<npc id="20681" count="4" respawnTime="95sec" /> <!-- Vanor Silenos -->
+		<npc id="20682" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_31">
+		<territories>
+			<territory name="aden_t24_18_31" minZ="-3828" maxZ="-3028">
+				<node x="160100" y="25348" />
+				<node x="162920" y="28552" />
+				<node x="161656" y="32528" />
+				<node x="158840" y="32524" />
+				<node x="157644" y="25968" />
+			</territory>
+		</territories>
+		<npc id="20681" count="8" respawnTime="95sec" /> <!-- Vanor Silenos -->
+		<npc id="20682" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
+	<spawn name="aden_t24_18_32">
+		<territories>
+			<territory name="aden_t24_18_32" minZ="-3720" maxZ="-2720">
+				<node x="155732" y="25144" />
+				<node x="157592" y="25928" />
+				<node x="158632" y="32540" />
+				<node x="154236" y="32500" />
+				<node x="154116" y="26952" />
+			</territory>
+		</territories>
+		<npc id="20681" count="8" respawnTime="95sec" /> <!-- Vanor Silenos -->
+		<npc id="20682" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+	</spawn>
 	<spawn name="24_18">
-		<npc id="30766" x="160611" y="21236" z="-3714" heading="32768" respawnDelay="60" /> <!-- Cleo -->
+		<npc id="30766" x="160611" y="21236" z="-3714" heading="32768" respawnTime="60sec" /> <!-- Cleo -->
 	</spawn>
 </list>

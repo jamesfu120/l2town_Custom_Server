@@ -22,6 +22,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.events.returns.AbstractEventReturn;
 
 /**
+ * Serves as the base class for all event listeners in the mechanics system.<br>
+ * It provides a foundation for handling different {@code EventType} occurrences.<br>
+ * Subclasses should implement specific logic to respond to game events.
  * @author UnAfraid
  */
 public abstract class AbstractEventListener implements Comparable<AbstractEventListener>
@@ -31,6 +34,13 @@ public abstract class AbstractEventListener implements Comparable<AbstractEventL
 	private final EventType _type;
 	private final Object _owner;
 	
+	/**
+	 * Creates a new instance of an event listener.<br>
+	 * This constructor initializes the required fields for the listener.
+	 * @param container The {@code ListenersContainer} where this listener will be stored.
+	 * @param type The {@code EventType} that this listener handles.
+	 * @param owner The {@code Object} that owns this specific listener.
+	 */
 	public AbstractEventListener(ListenersContainer container, EventType type, Object owner)
 	{
 		_container = container;
@@ -39,7 +49,9 @@ public abstract class AbstractEventListener implements Comparable<AbstractEventL
 	}
 	
 	/**
-	 * @return the container on which this listener is being registered (Used to unregister when unloading scripts)
+	 * Retrieves the container associated with this listener.<br>
+	 * This is used to manage the collection of event listeners.
+	 * @return the {@code ListenersContainer} instance.
 	 */
 	public ListenersContainer getContainer()
 	{
@@ -47,7 +59,9 @@ public abstract class AbstractEventListener implements Comparable<AbstractEventL
 	}
 	
 	/**
-	 * @return the type of event which listener is listening for.
+	 * Retrieves the type of event this listener handles.<br>
+	 * This is used to determine which events should trigger this listener.
+	 * @return the {@code EventType} associated with this listener.
 	 */
 	public EventType getType()
 	{
@@ -55,7 +69,9 @@ public abstract class AbstractEventListener implements Comparable<AbstractEventL
 	}
 	
 	/**
-	 * @return the owner of the listener, the object that registered this listener.
+	 * Retrieves the object that owns this listener.<br>
+	 * This is useful for identifying which entity or system registered the event.
+	 * @return The {@code Object} owner of this listener.
 	 */
 	public Object getOwner()
 	{
@@ -63,7 +79,9 @@ public abstract class AbstractEventListener implements Comparable<AbstractEventL
 	}
 	
 	/**
-	 * @return priority of execution (Higher the sooner)
+	 * Retrieves the current priority of this listener.<br>
+	 * Higher values indicate a higher execution order.
+	 * @return The integer value representing the priority.
 	 */
 	public int getPriority()
 	{
@@ -71,8 +89,9 @@ public abstract class AbstractEventListener implements Comparable<AbstractEventL
 	}
 	
 	/**
-	 * Sets priority of execution.
-	 * @param priority
+	 * Sets the execution order for this listener.<br>
+	 * A higher {@code priority} value means it runs earlier.
+	 * @param priority The new priority level to assign.
 	 */
 	public void setPriority(int priority)
 	{
@@ -89,13 +108,21 @@ public abstract class AbstractEventListener implements Comparable<AbstractEventL
 	public abstract <R extends AbstractEventReturn> R executeEvent(IBaseEvent event, Class<R> returnBackClass);
 	
 	/**
-	 * Unregisters detaches and unregisters current listener.
+	 * Removes this listener from the {@code ListenersContainer}.<br>
+	 * This method stops the current instance from receiving any more events.
 	 */
 	public void unregisterMe()
 	{
 		_container.removeListener(this);
 	}
 	
+	/**
+	 * Compares this listener to another {@code AbstractEventListener}.<br>
+	 * This method uses the priority value of the listeners.<br>
+	 * A higher priority results in a lower comparison value.
+	 * @param o The other {@code AbstractEventListener} to compare against.
+	 * @return The integer result of the comparison between priorities.
+	 */
 	@Override
 	public int compareTo(AbstractEventListener o)
 	{

@@ -166,7 +166,10 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="ItemSkillsTemplate" />
+		<skills>
+			<skill id="2499" level="2" /> <!-- Full Bottle of Souls -->
+		</skills>
 	</item>
 	<item id="10413" name="Dynastic Essence II" type="EtcItem">
 		<!-- No longer used. Can be sold in any store. -->

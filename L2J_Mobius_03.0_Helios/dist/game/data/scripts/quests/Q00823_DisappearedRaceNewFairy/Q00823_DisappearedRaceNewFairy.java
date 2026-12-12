@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Disappeared Race, New Fairy (823)
  * @URL https://l2wiki.com/Disappeared_Race,_New_Fairy
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00823_DisappearedRaceNewFairy extends Quest
 {
@@ -98,6 +98,11 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.MOTHER_TREE_GUARDIANS) >= 1) && (player.getFactionLevel(Faction.MOTHER_TREE_GUARDIANS) < 2))
 				{
@@ -131,18 +136,33 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 			}
 			case "30747-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "30747-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "30747-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -154,7 +174,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 				{
 					case 5:
 					{
-						if ((getQuestItemsCount(player, NYMPH_STAMEN) == 200) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, NYMPH_STAMEN) >= 200) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -171,7 +191,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 							
 							addExpAndSp(player, 5_536_944_000L, 13_288_590);
 							addFactionPoints(player, Faction.MOTHER_TREE_GUARDIANS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -182,7 +202,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 					}
 					case 6:
 					{
-						if ((getQuestItemsCount(player, NYMPH_STAMEN) == 400) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, NYMPH_STAMEN) >= 400) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -199,7 +219,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 							
 							addExpAndSp(player, 11_073_888_000L, 26_577_180);
 							addFactionPoints(player, Faction.MOTHER_TREE_GUARDIANS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -210,7 +230,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 					}
 					case 7:
 					{
-						if ((getQuestItemsCount(player, NYMPH_STAMEN) == 600) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, NYMPH_STAMEN) >= 600) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -227,7 +247,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 							
 							addExpAndSp(player, 16_610_832_000L, 39_865_770);
 							addFactionPoints(player, Faction.MOTHER_TREE_GUARDIANS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -305,7 +325,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

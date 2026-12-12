@@ -37,6 +37,8 @@ import quests.Q11026_PathOfDestinyConviction.Q11026_PathOfDestinyConviction;
 import quests.Q11027_PathOfDestinyOvercome.Q11027_PathOfDestinyOvercome;
 
 /**
+ * Handles the logic for the {@code TeleportCube} item.<br>
+ * This class manages teleportation mechanics and quest requirements when a player uses the cube.
  * @author NasSeKa, Horus
  */
 public class TeleportCube implements IItemHandler
@@ -74,6 +76,16 @@ public class TeleportCube implements IItemHandler
 	private static final Location QS5_TELEPORT3 = new Location(146524, 26722, -2208);
 	private static final Location QS6_TELEPORT1 = new Location(111257, 221071, -3550);
 	
+	/**
+	 * Handles the logic for using a teleport cube item.<br>
+	 * It checks the player's quest progress to determine the correct destination.<br>
+	 * If the requirements are met, it teleports the player and returns {@code true}.<br>
+	 * Returns {@code false} if the player is not valid or no quest condition matches.
+	 * @param playable The entity using the item.
+	 * @param item The item being used.
+	 * @param forceUse Whether to force the use of the item.
+	 * @return {@code true} if the teleport was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

@@ -730,6 +730,7 @@
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18098" level="1" /> <!-- SP Scroll: 1 -->
 		</skills>
@@ -745,6 +746,7 @@
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18099" level="1" /> <!-- SP Scroll: 1 -->
 		</skills>
@@ -760,6 +762,7 @@
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18100" level="1" /> <!-- SP Scroll: 10 -->
 		</skills>
@@ -775,6 +778,7 @@
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18101" level="1" /> <!-- SP Scroll: 100 -->
 		</skills>
@@ -790,6 +794,7 @@
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18102" level="1" /> <!-- SP Scroll: 1000 -->
 		</skills>
@@ -905,6 +910,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40060" name="Dark Fragment" type="EtcItem">
 		<!-- An ingredient for making a jewel of the Wind Spirit Realm. Take them all to the Blacksmith of Mammon. -->
@@ -917,6 +923,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40061" name="Apprentice's Staff" type="Weapon">
 		<set name="icon" val="icon.weapon_willow_staff_i00" />

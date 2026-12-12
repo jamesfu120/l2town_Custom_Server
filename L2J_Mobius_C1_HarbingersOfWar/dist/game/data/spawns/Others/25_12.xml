@@ -1,0 +1,889 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="t25_12_001">
+		<territories>
+			<territory name="t25_12_001" minZ="-3580" maxZ="-2580">
+				<node x="163992" y="-195952" />
+				<node x="164592" y="-195812" />
+				<node x="165952" y="-193880" />
+				<node x="163920" y="-193236" />
+			</territory>
+		</territories>
+		<npc id="20323" count="1" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20153" count="1" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_12_002">
+		<territories>
+			<territory name="t25_12_002" minZ="-2748" maxZ="-1648">
+				<node x="163980" y="-190748" />
+				<node x="164568" y="-189928" />
+				<node x="165260" y="-187196" />
+				<node x="165316" y="-186044" />
+				<node x="163956" y="-185988" />
+			</territory>
+		</territories>
+		<npc id="20323" count="1" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20153" count="1" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_12_003">
+		<territories>
+			<territory name="t25_12_003" minZ="-1868" maxZ="-518">
+				<node x="164000" y="-185892" />
+				<node x="165248" y="-185912" />
+				<node x="166040" y="-184884" />
+				<node x="165636" y="-183068" />
+				<node x="163900" y="-183296" />
+			</territory>
+		</territories>
+		<npc id="20153" count="2" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_004">
+		<territories>
+			<territory name="t25_12_004" minZ="-828" maxZ="622">
+				<node x="163956" y="-183192" />
+				<node x="165576" y="-183008" />
+				<node x="165912" y="-181752" />
+				<node x="165460" y="-181220" />
+				<node x="163872" y="-181600" />
+			</territory>
+		</territories>
+		<npc id="20153" count="2" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_005">
+		<territories>
+			<territory name="t25_12_005" minZ="2012" maxZ="2812">
+				<node x="163884" y="-175908" />
+				<node x="164960" y="-176072" />
+				<node x="165320" y="-174500" />
+				<node x="164660" y="-174040" />
+				<node x="163912" y="-174024" />
+			</territory>
+		</territories>
+		<npc id="20153" count="1" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_007">
+		<territories>
+			<territory name="t25_12_007" minZ="-272" maxZ="728">
+				<node x="165620" y="-180716" />
+				<node x="166572" y="-180116" />
+				<node x="166772" y="-179308" />
+				<node x="166188" y="-178064" />
+				<node x="165132" y="-180296" />
+			</territory>
+		</territories>
+		<npc id="20153" count="1" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_008">
+		<territories>
+			<territory name="t25_12_008" minZ="-2168" maxZ="-568">
+				<node x="166468" y="-184880" />
+				<node x="167532" y="-185096" />
+				<node x="167260" y="-182336" />
+				<node x="166172" y="-182116" />
+				<node x="166044" y="-182984" />
+			</territory>
+		</territories>
+		<npc id="20153" count="1" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_009">
+		<territories>
+			<territory name="t25_12_009" minZ="-3136" maxZ="-2536">
+				<node x="167568" y="-190360" />
+				<node x="168108" y="-190040" />
+				<node x="168140" y="-187828" />
+				<node x="166576" y="-188132" />
+			</territory>
+		</territories>
+		<npc id="20153" count="1" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_010">
+		<territories>
+			<territory name="t25_12_010" minZ="-3620" maxZ="-3020">
+				<node x="166932" y="-194436" />
+				<node x="167348" y="-194704" />
+				<node x="168228" y="-193948" />
+				<node x="168584" y="-193404" />
+				<node x="168496" y="-193008" />
+				<node x="167680" y="-192056" />
+			</territory>
+		</territories>
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_011">
+		<territories>
+			<territory name="t25_12_011" minZ="-3692" maxZ="-3292">
+				<node x="165804" y="-196544" />
+				<node x="166632" y="-196536" />
+				<node x="166692" y="-195588" />
+				<node x="166360" y="-195312" />
+				<node x="165768" y="-196136" />
+			</territory>
+		</territories>
+		<npc id="20370" count="1" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_012">
+		<territories>
+			<territory name="t25_12_012" minZ="-3348" maxZ="-2448">
+				<node x="168860" y="-193076" />
+				<node x="169792" y="-192172" />
+				<node x="169384" y="-190728" />
+				<node x="168584" y="-190116" />
+				<node x="168128" y="-190408" />
+				<node x="168056" y="-191980" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_12_013">
+		<territories>
+			<territory name="t25_12_013" minZ="-3568" maxZ="-2568">
+				<node x="168504" y="-194408" />
+				<node x="171164" y="-194816" />
+				<node x="170408" y="-192364" />
+				<node x="169772" y="-192160" />
+				<node x="168876" y="-192976" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_014">
+		<territories>
+			<territory name="t25_12_014" minZ="-3664" maxZ="-3064">
+				<node x="167084" y="-196516" />
+				<node x="171820" y="-196532" />
+				<node x="171524" y="-195100" />
+				<node x="171036" y="-194788" />
+				<node x="168444" y="-194336" />
+				<node x="167044" y="-195944" />
+			</territory>
+		</territories>
+		<npc id="20370" count="3" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_015">
+		<territories>
+			<territory name="t25_12_015" minZ="-3708" maxZ="-3308">
+				<node x="167892" y="-196352" />
+				<node x="169852" y="-196372" />
+				<node x="169188" y="-194980" />
+				<node x="167880" y="-195460" />
+			</territory>
+		</territories>
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_016">
+		<territories>
+			<territory name="t25_12_016" minZ="-3664" maxZ="-3264">
+				<node x="171932" y="-196500" />
+				<node x="175624" y="-196528" />
+				<node x="174724" y="-195472" />
+				<node x="171600" y="-195012" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="1" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_017">
+		<territories>
+			<territory name="t25_12_017" minZ="-3604" maxZ="-3204">
+				<node x="172288" y="-194996" />
+				<node x="174740" y="-195384" />
+				<node x="175164" y="-194812" />
+				<node x="175128" y="-193952" />
+				<node x="173128" y="-192828" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_018">
+		<territories>
+			<territory name="t25_12_018" minZ="-3380" maxZ="-2180">
+				<node x="173292" y="-192692" />
+				<node x="175140" y="-193796" />
+				<node x="176652" y="-192232" />
+				<node x="175856" y="-190740" />
+				<node x="173708" y="-189720" />
+				<node x="173144" y="-190744" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="1" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_019">
+		<territories>
+			<territory name="t25_12_019" minZ="-2428" maxZ="-1428">
+				<node x="172748" y="-189324" />
+				<node x="173228" y="-190628" />
+				<node x="173824" y="-189624" />
+				<node x="173788" y="-189052" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_12_020">
+		<territories>
+			<territory name="t25_12_020" minZ="-1664" maxZ="536">
+				<node x="172724" y="-188100" />
+				<node x="174056" y="-188604" />
+				<node x="174016" y="-185776" />
+				<node x="172856" y="-185828" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_021">
+		<territories>
+			<territory name="t25_12_021" minZ="-2608" maxZ="-1608">
+				<node x="173972" y="-189816" />
+				<node x="175804" y="-190716" />
+				<node x="176468" y="-188704" />
+				<node x="174584" y="-188664" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_022">
+		<territories>
+			<territory name="t25_12_022" minZ="-2004" maxZ="-1354">
+				<node x="174632" y="-188644" />
+				<node x="176428" y="-188696" />
+				<node x="176456" y="-187752" />
+				<node x="174708" y="-187424" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="1" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_023">
+		<territories>
+			<territory name="t25_12_023" minZ="-1600" maxZ="-750">
+				<node x="174572" y="-187316" />
+				<node x="176520" y="-187664" />
+				<node x="176984" y="-186756" />
+				<node x="176056" y="-185944" />
+				<node x="174744" y="-185824" />
+				<node x="174440" y="-186280" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_024">
+		<territories>
+			<territory name="t25_12_024" minZ="-804" maxZ="-4">
+				<node x="175292" y="-185508" />
+				<node x="176624" y="-185612" />
+				<node x="176804" y="-185076" />
+				<node x="175472" y="-184252" />
+			</territory>
+		</territories>
+		<npc id="20528" count="1" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="1" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_025">
+		<territories>
+			<territory name="t25_12_025" minZ="-124" maxZ="276">
+				<node x="175500" y="-184196" />
+				<node x="176812" y="-184984" />
+				<node x="177584" y="-183984" />
+				<node x="175940" y="-182872" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_026">
+		<territories>
+			<territory name="t25_12_026" minZ="-1548" maxZ="-748">
+				<node x="177128" y="-188832" />
+				<node x="177752" y="-188888" />
+				<node x="178080" y="-187472" />
+				<node x="177380" y="-187124" />
+				<node x="176832" y="-188104" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_12_027">
+		<territories>
+			<territory name="t25_12_027" minZ="-2396" maxZ="-1596">
+				<node x="176604" y="-191324" />
+				<node x="177076" y="-191072" />
+				<node x="176996" y="-189992" />
+				<node x="176580" y="-189648" />
+				<node x="176208" y="-190536" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_12_028">
+		<territories>
+			<territory name="t25_12_028" minZ="-3292" maxZ="-2892">
+				<node x="175632" y="-196148" />
+				<node x="176520" y="-196048" />
+				<node x="175900" y="-195004" />
+				<node x="175168" y="-195360" />
+			</territory>
+		</territories>
+		<npc id="20528" count="2" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_12_029">
+		<territories>
+			<territory name="t25_12_029" minZ="-2248" maxZ="-1048">
+				<node x="178352" y="-192412" />
+				<node x="179376" y="-191500" />
+				<node x="179324" y="-190276" />
+				<node x="177548" y="-190588" />
+			</territory>
+		</territories>
+		<npc id="20370" count="2" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_12_030">
+		<territories>
+			<territory name="t25_12_030" minZ="-2668" maxZ="-1468">
+				<node x="184716" y="-196436" />
+				<node x="186992" y="-196532" />
+				<node x="187548" y="-193424" />
+				<node x="184648" y="-193092" />
+				<node x="184264" y="-195320" />
+			</territory>
+		</territories>
+		<npc id="20502" count="2" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="2" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="3" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_12_031">
+		<territories>
+			<territory name="t25_12_031" minZ="-2612" maxZ="-2012">
+				<node x="185472" y="-196268" />
+				<node x="186652" y="-196288" />
+				<node x="186484" y="-195304" />
+				<node x="185292" y="-195492" />
+			</territory>
+		</territories>
+		<npc id="20526" count="2" respawnTime="15sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn name="t25_12_032">
+		<territories>
+			<territory name="t25_12_032" minZ="-2228" maxZ="-1628">
+				<node x="184944" y="-194348" />
+				<node x="186604" y="-194648" />
+				<node x="186840" y="-193900" />
+				<node x="185756" y="-193356" />
+			</territory>
+		</territories>
+		<npc id="20526" count="2" respawnTime="15sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn name="t25_12_033">
+		<territories>
+			<territory name="t25_12_033" minZ="-1372" maxZ="278">
+				<node x="187220" y="-192212" />
+				<node x="187852" y="-193204" />
+				<node x="188712" y="-191788" />
+				<node x="188884" y="-190316" />
+				<node x="188376" y="-190272" />
+			</territory>
+		</territories>
+		<npc id="20502" count="1" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="2" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="1" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_12_034">
+		<territories>
+			<territory name="t25_12_034" minZ="-1784" maxZ="-584">
+				<node x="184860" y="-192612" />
+				<node x="186700" y="-192744" />
+				<node x="185848" y="-188304" />
+				<node x="184704" y="-189296" />
+			</territory>
+		</territories>
+		<npc id="20502" count="3" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="2" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="3" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_12_035">
+		<territories>
+			<territory name="t25_12_035" minZ="-1272" maxZ="-472">
+				<node x="186340" y="-190564" />
+				<node x="187048" y="-191052" />
+				<node x="187252" y="-189256" />
+				<node x="186568" y="-189212" />
+			</territory>
+		</territories>
+		<npc id="20502" count="1" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="1" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="1" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_12_036">
+		<territories>
+			<territory name="t25_12_036" minZ="-964" maxZ="236">
+				<node x="184720" y="-189116" />
+				<node x="185836" y="-188344" />
+				<node x="186020" y="-185820" />
+				<node x="185032" y="-185868" />
+			</territory>
+		</territories>
+		<npc id="20403" count="2" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="2" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_12_dg_001">
+		<npc id="20331" x="176830" y="-173486" z="3175" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="177360" y="-173536" z="3175" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="176887" y="-172924" z="3175" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="177305" y="-172815" z="3175" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="177053" y="-172459" z="3175" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="176584" y="-172506" z="3175" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="176507" y="-173222" z="3175" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+	</spawn>
+	<spawn name="t25_12_dg_002">
+		<npc id="20331" x="173434" y="-177038" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="173744" y="-176586" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="174031" y="-176088" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="174094" y="-175578" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="174250" y="-176998" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="174560" y="-176547" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="174847" y="-176048" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="173089" y="-176500" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="173399" y="-176048" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="173498" y="-175597" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="174866" y="-176912" z="2320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+	</spawn>
+	<spawn name="t25_12_dg_003">
+		<npc id="20346" x="175484" y="-175936" z="2873" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="175752" y="-176202" z="2873" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20346" x="175431" y="-176432" z="2873" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="175703" y="-176617" z="2873" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+	</spawn>
+	<spawn name="t15_12_dg_004">
+		<npc id="20346" x="177468" y="-179981" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="177923" y="-180119" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20346" x="178125" y="-179686" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="177692" y="-179517" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20346" x="177587" y="-179052" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="178020" y="-178981" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+	</spawn>
+	<spawn name="t25_12_dg_005">
+		<npc id="20346" x="175810" y="-179821" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20425" x="176385" y="-179958" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="176872" y="-179921" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20425" x="176133" y="-179389" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="176762" y="-179515" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20425" x="176986" y="-179192" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="176531" y="-178892" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20425" x="175868" y="-178952" z="2016" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+	</spawn>
+	<spawn name="t25_12_dg_006">
+		<npc id="20423" x="178021" y="-174385" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20425" x="177416" y="-174266" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="176895" y="-174424" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20425" x="177078" y="-174937" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="177763" y="-174940" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20425" x="177974" y="-175490" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="177386" y="-175679" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20425" x="176808" y="-175560" z="1344" heading="-320" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="177811" y="-176201" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20425" x="177604" y="-176715" z="1344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+	</spawn>
+	<spawn name="t25_12_dg_007">
+		<npc id="20423" x="174495" y="-179206" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20346" x="174536" y="-179749" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20425" x="174477" y="-178665" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="174985" y="-179216" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20346" x="175027" y="-179759" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20425" x="175408" y="-179191" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="175424" y="-179751" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20346" x="174959" y="-178674" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20425" x="175424" y="-178667" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="173917" y="-179182" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20346" x="173959" y="-179725" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20425" x="173899" y="-178640" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="173450" y="-179166" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20346" x="173492" y="-179709" z="1040" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+	</spawn>
+	<spawn name="t25_12_dg_008">
+		<npc id="20449" x="174651" y="-175836" z="736" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20425" x="174764" y="-176268" z="736" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20449" x="174123" y="-175819" z="736" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20425" x="174311" y="-176199" z="736" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20449" x="173931" y="-176437" z="736" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20425" x="173781" y="-176170" z="736" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+	</spawn>
+	<spawn name="t25_12_dg_009">
+		<npc id="20423" x="177328" y="-176400" z="432" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20425" x="176879" y="-176318" z="432" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20449" x="176764" y="-175980" z="432" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20423" x="177163" y="-176019" z="432" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20425" x="177484" y="-175888" z="432" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20449" x="176965" y="-175703" z="432" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+	</spawn>
+	<spawn name="t25_12_dg_010">
+		<npc id="20449" x="177168" y="-180096" z="128" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20346" x="177417" y="-179812" z="128" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20449" x="177365" y="-179449" z="128" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20346" x="176959" y="-179382" z="128" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20449" x="177021" y="-179793" z="128" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20346" x="176610" y="-179845" z="128" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20449" x="176621" y="-179413" z="128" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+	</spawn>
+	<spawn name="t25_12_dg_011">
+		<npc id="20541" x="173184" y="-182352" z="-1897" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20389" x="173072" y="-182000" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20435" x="173536" y="-182064" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20541" x="173744" y="-182368" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20389" x="173600" y="-181488" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20435" x="173792" y="-181760" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+	</spawn>
+	<spawn name="t25_12_dg_013">
+		<npc id="20435" x="176656" y="-185232" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20435" x="176656" y="-184896" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20435" x="176336" y="-185344" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20435" x="176304" y="-185072" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20435" x="176176" y="-184864" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20435" x="176064" y="-185216" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20435" x="175968" y="-185008" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+	</spawn>
+	<spawn name="t25_12_dg_014">
+		<npc id="20483" x="179056" y="-182416" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="178486" y="-182419" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20449" x="177887" y="-182443" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20483" x="178694" y="-182856" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="178125" y="-182860" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20449" x="177526" y="-182883" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20483" x="177738" y="-183296" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="179034" y="-183300" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20449" x="178435" y="-183324" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20483" x="177407" y="-183747" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="178703" y="-183751" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20449" x="178104" y="-183774" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20483" x="178292" y="-184131" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="177693" y="-184155" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+	</spawn>
+	<spawn name="t25_12_dg_015">
+		<npc id="20483" x="178401" y="-180208" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="178060" y="-179875" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20483" x="178060" y="-180431" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="178255" y="-180752" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20483" x="177755" y="-180766" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+	</spawn>
+	<spawn name="t25_12_dg_016">
+		<npc id="20435" x="182000" y="-175520" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20483" x="182002" y="-175013" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20511" x="181993" y="-174432" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20435" x="181599" y="-175871" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20483" x="181601" y="-175365" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20511" x="181593" y="-174783" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20435" x="181599" y="-174212" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20483" x="181111" y="-175884" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20511" x="181103" y="-175293" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20435" x="181109" y="-174721" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20483" x="181089" y="-174186" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20511" x="180577" y="-175553" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20435" x="180579" y="-175047" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20483" x="180571" y="-174466" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20511" x="180156" y="-175230" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20435" x="180159" y="-174723" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+	</spawn>
+	<spawn name="t25_12_dg_017">
+		<npc id="20422" x="184746" y="-172801" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="185119" y="-172785" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="185204" y="-172461" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="184714" y="-172535" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="184730" y="-172519" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+	</spawn>
+	<spawn name="t25_12_dg_019">
+		<npc id="20390" x="186960" y="-175616" z="-3696" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20390" x="186949" y="-175259" z="-3712" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20390" x="186948" y="-174967" z="-3760" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20390" x="186982" y="-174575" z="-3787" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20390" x="186966" y="-174157" z="-3820" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+	</spawn>
+	<spawn name="t25_12_dg_020">
+		<npc id="20541" x="186272" y="-175328" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20541" x="186592" y="-175360" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20541" x="186496" y="-174976" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20541" x="186480" y="-174672" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20541" x="186288" y="-174880" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+	</spawn>
+	<spawn name="t25_12_dg_021">
+		<npc id="20541" x="187408" y="-175488" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20541" x="187648" y="-175280" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20541" x="187424" y="-174912" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20541" x="187680" y="-174784" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20541" x="187456" y="-174544" z="-3882" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+	</spawn>
+	<spawn name="t25_12_dg_024">
+		<npc id="20422" x="187472" y="-176464" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="187904" y="-176288" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="187712" y="-176096" z="-3568" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="188048" y="-175952" z="-3584" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="187984" y="-175760" z="-3605" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="188176" y="-175520" z="-3626" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+	</spawn>
+	<spawn name="t25_12_dg_025">
+		<npc id="20422" x="186304" y="-176448" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="185888" y="-176176" z="-3573" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="186216" y="-176032" z="-3577" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="185808" y="-175920" z="-3578" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20422" x="185952" y="-175712" z="-3592" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+	</spawn>
+	<spawn name="t25_12_dg_026">
+		<npc id="20424" x="185030" y="-179625" z="-3664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="184331" y="-179417" z="-3600" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20422" x="185679" y="-179203" z="-3664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20424" x="184979" y="-178994" z="-3600" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="187185" y="-179390" z="-3664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20422" x="186485" y="-179182" z="-3600" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+		<npc id="20424" x="186117" y="-179708" z="-3600" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="185033" y="-178443" z="-3600" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20422" x="187037" y="-180143" z="-3600" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Warlord -->
+	</spawn>
+	<spawn name="t25_12_dg_027">
+		<npc id="20511" x="184794" y="-181942" z="-3770" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20390" x="184875" y="-181449" z="-3770" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20511" x="184196" y="-181650" z="-3770" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20390" x="184695" y="-180955" z="-3770" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20511" x="184017" y="-180918" z="-3770" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20390" x="184234" y="-180375" z="-3770" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20511" x="184901" y="-180381" z="-3770" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+	</spawn>
+	<spawn name="t25_12_dg_028">
+		<npc id="20424" x="185602" y="-183067" z="-3280" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="186528" y="-183326" z="-3264" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20390" x="187363" y="-182364" z="-3215" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20424" x="186686" y="-181835" z="-3338" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="185849" y="-181699" z="-3286" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20390" x="187369" y="-183571" z="-3264" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20424" x="186032" y="-182544" z="-3271" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="187024" y="-182831" z="-3271" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20390" x="187163" y="-181409" z="-3368" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman Leader -->
+		<npc id="20424" x="186501" y="-181122" z="-3368" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="185908" y="-180857" z="-3368" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+	</spawn>
+	<spawn name="t25_12_dg_029">
+		<npc id="20338" x="186230" y="-186837" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20424" x="186743" y="-186302" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="185969" y="-186015" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20338" x="186504" y="-185321" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20424" x="185571" y="-185328" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="187304" y="-185222" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20338" x="185310" y="-184754" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20424" x="186161" y="-184670" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="187058" y="-184722" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20338" x="187616" y="-184300" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20424" x="186684" y="-184013" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20511" x="185909" y="-183997" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Pitchstone Golem -->
+		<npc id="20338" x="185248" y="-183529" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20424" x="184857" y="-183965" z="-3320" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+	</spawn>
+	<spawn name="t25_12_dg_030">
+		<npc id="20420" x="182489" y="-184973" z="-3497" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20420" x="182786" y="-184774" z="-3456" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20420" x="183152" y="-184605" z="-3416" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20420" x="183468" y="-184413" z="-3360" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20420" x="183847" y="-184188" z="-3344" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+	</spawn>
+	<spawn name="t25_12_dg_031">
+		<npc id="20338" x="180464" y="-184576" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20420" x="180999" y="-184447" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20424" x="181670" y="-184340" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20338" x="181754" y="-184844" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20420" x="181182" y="-184918" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20424" x="180634" y="-185015" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20338" x="180469" y="-185541" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20420" x="181117" y="-185547" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20424" x="181698" y="-185486" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Lord -->
+		<npc id="20338" x="181443" y="-186035" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Nightmare Weaver -->
+		<npc id="20420" x="180827" y="-185974" z="-3520" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+	</spawn>
+	<spawn name="t25_12_dg_032">
+		<npc id="20421" x="178222" y="-185071" z="-3550" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20421" x="178584" y="-185100" z="-3550" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20421" x="178994" y="-185090" z="-3550" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20421" x="179450" y="-185142" z="-3550" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+	</spawn>
+	<spawn name="t25_12_dg_033">
+		<npc id="20420" x="175200" y="-184864" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="175008" y="-185216" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="175619" y="-185109" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="175589" y="-185519" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="175397" y="-185871" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="176008" y="-185765" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="175916" y="-184197" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="175724" y="-184549" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="176147" y="-184443" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="176597" y="-184673" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="176473" y="-185105" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="176893" y="-184999" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="177104" y="-184190" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="177076" y="-184542" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="176578" y="-184124" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="176562" y="-185528" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="176370" y="-185880" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="176982" y="-185773" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="177209" y="-185446" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="177462" y="-184995" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="176710" y="-186250" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="175731" y="-186171" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="176095" y="-186566" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="176186" y="-186208" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Tilfo -->
+		<npc id="20420" x="176000" y="-184832" z="-3728" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Succubus Turen -->
+		<npc id="20421" x="176312" y="-185472" z="-3712" heading="0" respawnTime="60sec" /> <!-- Akaste Succubus Tilfo -->
+	</spawn>
+	<spawn name="t25_12_dg_034">
+		<npc id="20331" x="179008" y="-180567" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="179546" y="-180501" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="179397" y="-180078" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="179948" y="-180049" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="178853" y="-179975" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="179205" y="-179573" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="179780" y="-179508" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="179438" y="-179042" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="179988" y="-179014" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="178894" y="-178939" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+		<npc id="20330" x="179159" y="-178537" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="179734" y="-178472" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20331" x="179489" y="-178132" z="240" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Monster Eye Tracker -->
+	</spawn>
+	<spawn name="t25_12_dg_035">
+		<npc id="20346" x="181360" y="-174608" z="304" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20346" x="181278" y="-174285" z="304" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20346" x="180931" y="-174575" z="304" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20346" x="180641" y="-174364" z="304" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+	</spawn>
+	<spawn name="t25_12_dg_036">
+		<npc id="20425" x="179936" y="-172496" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="180537" y="-172493" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20423" x="181264" y="-172491" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20435" x="179366" y="-173023" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20425" x="179968" y="-173021" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="180695" y="-173019" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20423" x="179340" y="-173621" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20435" x="179942" y="-173619" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20425" x="180669" y="-173617" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="181324" y="-173031" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20423" x="181298" y="-173628" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20435" x="181828" y="-172890" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20425" x="181802" y="-173487" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="179488" y="-174059" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20423" x="180034" y="-174252" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20435" x="179450" y="-174501" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+	</spawn>
+	<spawn name="t25_12_dg_037">
+		<npc id="20346" x="175712" y="-173184" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="174762" y="-173447" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="174720" y="-173935" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="175507" y="-173755" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="175295" y="-174154" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="176240" y="-173168" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="176080" y="-173440" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20541" x="176000" y="-173792" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20425" x="176304" y="-174016" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="176720" y="-173280" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="176576" y="-173472" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="176560" y="-173728" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20346" x="175896" y="-174212" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Darkstone Golem -->
+		<npc id="20330" x="175103" y="-173687" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="175274" y="-173363" z="-246" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+	</spawn>
+	<spawn name="t25_12_dg_038">
+		<npc id="20330" x="175376" y="-177968" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="175662" y="-177829" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="175639" y="-177482" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20330" x="175727" y="-178287" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="176033" y="-177978" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="176128" y="-177536" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20330" x="176239" y="-178467" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="176421" y="-178028" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="176728" y="-177718" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20330" x="176933" y="-178207" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="177282" y="-178063" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="177588" y="-177754" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20330" x="177794" y="-178243" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+		<npc id="20425" x="176739" y="-178637" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Soldier -->
+		<npc id="20423" x="177316" y="-178523" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Akaste Bone Archer -->
+		<npc id="20330" x="176086" y="-178842" z="-528" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mineshaft Bat -->
+	</spawn>
+	<spawn name="t25_12_dg_039">
+		<npc id="20449" x="182624" y="-178384" z="-780" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20435" x="182208" y="-178548" z="-780" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20449" x="182737" y="-177936" z="-780" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20435" x="182363" y="-178185" z="-780" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20449" x="182087" y="-177988" z="-780" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+	</spawn>
+	<spawn name="t25_12_dg_040">
+		<npc id="20449" x="183456" y="-182000" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20389" x="183958" y="-181997" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20541" x="184322" y="-181731" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20449" x="183949" y="-181437" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20389" x="183631" y="-181045" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20541" x="183383" y="-181502" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20449" x="182940" y="-181903" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20389" x="182399" y="-181860" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20541" x="182777" y="-181510" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Ore Bat -->
+		<npc id="20449" x="183002" y="-180993" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Will-O-Wisp -->
+		<npc id="20389" x="182364" y="-181325" z="-1664" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+	</spawn>
+	<spawn name="t25_12_dg_041">
+		<npc id="20483" x="179680" y="-184320" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="180196" y="-184665" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20483" x="180755" y="-184385" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="180186" y="-184132" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20483" x="179730" y="-183755" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="180524" y="-183781" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20483" x="181097" y="-183612" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="180125" y="-183304" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20483" x="180781" y="-183232" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="179865" y="-182813" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20483" x="179937" y="-182268" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20389" x="180565" y="-182377" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Boogle Ratman -->
+		<npc id="20483" x="180825" y="-182799" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+	</spawn>
+	<spawn name="t25_12_dg_042">
+		<npc id="20483" x="178754" y="-180751" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20435" x="179270" y="-180930" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20483" x="179731" y="-180747" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20435" x="179288" y="-180537" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20483" x="178818" y="-180382" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20435" x="179877" y="-180352" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+		<npc id="20483" x="179128" y="-180099" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Corpse Candle -->
+		<npc id="20435" x="179740" y="-180016" z="-1904" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Opal Beast -->
+	</spawn>
+	<spawn name="quest_030919_25_12">
+		<territories>
+			<territory name="quest_030919_25_12" minZ="-3752" maxZ="-3452">
+				<node x="176532" y="-185904" />
+				<node x="177204" y="-185692" />
+				<node x="177216" y="-184776" />
+				<node x="176528" y="-184756" />
+			</territory>
+		</territories>
+		<npc id="27114" count="1" respawnTime="180sec" /> <!-- Succubus Queen -->
+	</spawn>
+</list>

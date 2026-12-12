@@ -34,8 +34,21 @@ import org.l2jmobius.gameserver.network.serverpackets.Dice;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Handles the logic for rolling dice when a player uses a specific item.<br>
+ * It calculates random results and sends the corresponding {@code Dice} packet to the client.
+ */
 public class RollingDice implements IItemHandler
 {
+	/**
+	 * Handles the logic for when a {@code Playable} entity uses an {@code Item}.<br>
+	 * This method checks if the user is a player and not in an olympiad.<br>
+	 * It then rolls the dice and broadcasts the result to nearby players.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the action was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -66,10 +79,12 @@ public class RollingDice implements IItemHandler
 		final double course = Math.toRadians(180);
 		final int x1 = (int) (Math.cos(Math.PI + radian + course) * 40);
 		final int y1 = (int) (Math.sin(Math.PI + radian + course) * 40);
-		final int x = player.getX() + x1;
-		final int y = player.getY() + y1;
-		final int z = player.getZ();
-		final Location destination = GeoEngine.getInstance().getValidLocation(player.getX(), player.getY(), player.getZ(), x, y, z, player.getInstanceWorld());
+		final int px = player.getX();
+		final int py = player.getY();
+		final int pz = player.getZ();
+		final int x = px + x1;
+		final int y = py + y1;
+		final Location destination = GeoEngine.getInstance().getValidLocation(px, py, pz, x, y, pz, player.getInstanceWorld());
 		World.broadcastToSelfAndVisiblePlayers(player, new Dice(player.getObjectId(), itemId, number, destination.getX(), destination.getY(), destination.getZ()));
 		
 		final SystemMessage sm = new SystemMessage(SystemMessageId.C1_HAS_ROLLED_A_S2);
@@ -89,6 +104,13 @@ public class RollingDice implements IItemHandler
 		return true;
 	}
 	
+	/**
+	 * Rolls a random die for the specified {@code Player}.<br>
+	 * Checks if the player is allowed to roll based on flood protection.<br>
+	 * Returns a value between {@code 1} and {@code 6}.
+	 * @param player The {@code Player} who is rolling the dice.
+	 * @return The result of the die roll, or {@code 0} if the action is blocked.
+	 */
 	private int rollDice(Player player)
 	{
 		// Check if the dice is ready.

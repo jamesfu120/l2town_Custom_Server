@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillList;
 
 /**
+ * This packet is sent by the client to request a change in an ability point.<br>
+ * It allows the server to process updates to the player's active abilities.
  * @author UnAfraid
  */
 public class RequestChangeAbilityPoint extends ClientPacket
@@ -56,7 +58,8 @@ public class RequestChangeAbilityPoint extends ClientPacket
 			return;
 		}
 		
-		if (player.getAbilityPoints() >= PlayerConfig.ABILITY_MAX_POINTS)
+		final int abilityPoints = player.getAbilityPoints();
+		if (abilityPoints >= PlayerConfig.ABILITY_MAX_POINTS)
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_ACQUIRE_ANY_MORE_ABILITY_POINTS);
 			return;
@@ -74,7 +77,7 @@ public class RequestChangeAbilityPoint extends ClientPacket
 			return;
 		}
 		
-		final long spRequired = AbilityPointsData.getInstance().getPrice(player.getAbilityPoints());
+		final long spRequired = AbilityPointsData.getInstance().getPrice(abilityPoints);
 		if (spRequired > player.getSp())
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_NEED_S1_SP_TO_CONVERT_TO1_ABILITY_POINT);
@@ -85,7 +88,7 @@ public class RequestChangeAbilityPoint extends ClientPacket
 		
 		if (player.getStat().removeSp(spRequired))
 		{
-			player.setAbilityPoints(player.getAbilityPoints() + 1);
+			player.setAbilityPoints(abilityPoints + 1);
 			final UserInfo info = new UserInfo(player, false);
 			info.addComponentType(UserInfoType.SLOTS, UserInfoType.CURRENT_HPMPCP_EXP_SP);
 			player.sendPacket(info);

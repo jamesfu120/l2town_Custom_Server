@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Hungry Horse
+ * Handles the logic for the {@code HungryHorse} event.<br>
+ * This class manages the behavior and mechanics of the horse during the event period.
  * @URL http://www.lineage2.com/en/news/events/hungry-horse-event-09192017.php
  * @author Mobius
  */
@@ -43,17 +44,17 @@ public class HungryHorse extends LongTimeEvent
 	// Skills
 	private static final SkillHolder[] GROUP_BUFFS =
 	{
-		new SkillHolder(15642, 1), // Horn Melody
-		new SkillHolder(15643, 1), // Drum Melody
-		new SkillHolder(15644, 1), // Pipe Organ Melody
-		new SkillHolder(15645, 1), // Guitar Melody
-		new SkillHolder(15651, 1), // Prevailing Sonata
-		new SkillHolder(15652, 1), // Daring Sonata
-		new SkillHolder(15653, 1), // Refreshing Sonata
+		new SkillHolder(34243, 1), // Musician's Melody - Adventurer
+		new SkillHolder(34254, 1), // Sonata Performance - Adventurer
 	};
 	private static final SkillHolder FANTASIA = new SkillHolder(32840, 1); // Fantasia Harmony - Adventurer
 	private static final SkillHolder XP_BUFF = new SkillHolder(19036, 1); // Blessing of Light
 	
+	/**
+	 * Private constructor for the {@code HungryHorse} class.<br>
+	 * This constructor initializes the event by registering the required NPC IDs.<br>
+	 * It sets up the starting NPC and the necessary talk IDs.
+	 */
 	private HungryHorse()
 	{
 		addStartNpc(GALUP);
@@ -61,6 +62,14 @@ public class HungryHorse extends LongTimeEvent
 		addTalkId(GALUP);
 	}
 	
+	/**
+	 * Handles the logic for specific event interactions.<br>
+	 * It processes rewards and skills based on the provided {@code event} type.
+	 * @param event The identifier for the current interaction.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -177,12 +186,24 @@ public class HungryHorse extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic for when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display based on the NPC ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-01.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code HungryHorse} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HungryHorse();

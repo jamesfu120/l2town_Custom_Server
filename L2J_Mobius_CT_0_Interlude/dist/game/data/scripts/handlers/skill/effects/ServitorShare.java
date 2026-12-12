@@ -26,7 +26,7 @@ import java.util.Map;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -35,41 +35,63 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Servitor Share effect implementation.<br>
- * Synchronizing effects on player and servitor if one of them gets removed for some reason the same will happen to another. Partner's effect exit is executed in own thread, since there is no more queue to schedule the effects,<br>
- * partner's effect is called while this effect is still exiting issuing an exit call for the effect, causing a stack over flow.
+ * This class handles the {@code ServitorShare} skill effect.<br>
+ * It manages how stats are shared between entities when this effect is active.
  * @author UnAfraid, Zoey76
  */
 public class ServitorShare extends AbstractEffect
 {
 	private final Map<Stat, Double> _stats = new HashMap<>(9);
 	
-	public ServitorShare(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code ServitorShare} effect.<br>
+	 * This constructor initializes the shared stats between entities.<br>
+	 * It copies values from the provided {@code params} into an internal map.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ServitorShare(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		for (String key : params.getSet().keySet())
 		{
 			_stats.put(Stat.valueOfXml(key), params.getDouble(key, 1.));
 		}
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * This value identifies the specific behavior of the {@code ServitorShare} effect.
+	 * @return The integer mask corresponding to {@code EffectFlag.SERVITOR_SHARE}.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.SERVITOR_SHARE.getMask();
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value representing a buff.
+	 * @return the {@code EffectType} of this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.BUFF;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It assigns the shared stats to the {@code Player}.<br>
+	 * If a {@code Summon} exists, it updates its info and starts regeneration.
+	 * @param effector The creature that casts the skill.
+	 * @param effected The creature that receives the effect.
+	 * @param skill The skill being used.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		super.onStart(effector, effected, skill);
+		super.onStart(effector, effected, skill, item);
 		
 		final Player player = effected.asPlayer();
 		player.setServitorShare(_stats);
@@ -82,6 +104,15 @@ public class ServitorShare extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect expires.<br>
+	 * It updates the stats of the affected creature and its servitors.<br>
+	 * If the target is a summon, it recalculates its own stats.<br>
+	 * If the target is a player, it also refreshes all their servitors.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -91,14 +122,16 @@ public class ServitorShare extends AbstractEffect
 		final Summon summon = player.getSummon();
 		if (summon != null)
 		{
-			if (summon.getCurrentHp() > summon.getMaxHp())
+			final int maxHp = summon.getMaxHp();
+			if (summon.getCurrentHp() > maxHp)
 			{
-				summon.setCurrentHp(summon.getMaxHp());
+				summon.setCurrentHp(maxHp);
 			}
 			
-			if (summon.getCurrentMp() > summon.getMaxMp())
+			final int maxMp = summon.getMaxMp();
+			if (summon.getCurrentMp() > maxMp)
 			{
-				summon.setCurrentMp(summon.getMaxMp());
+				summon.setCurrentMp(maxMp);
 			}
 			
 			summon.broadcastInfo();

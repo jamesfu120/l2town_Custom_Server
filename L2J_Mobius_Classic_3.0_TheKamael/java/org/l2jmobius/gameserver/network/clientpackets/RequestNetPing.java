@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NetPing;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
+ * This packet is sent by the client to request a network ping from the server.<br>
+ * It allows the client to measure the current latency between the player and the game server.
  * @author Mobius
  */
 public class RequestNetPing extends ClientPacket

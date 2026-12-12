@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.appearance;
 
 /**
+ * Defines the types of magic effects associated with item appearances.<br>
+ * This enum is used to categorize visual magical properties for various items.
  * @author UnAfraid
  */
 public enum AppearanceMagicType

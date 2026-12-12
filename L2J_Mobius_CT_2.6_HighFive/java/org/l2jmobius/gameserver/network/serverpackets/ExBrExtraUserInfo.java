@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the transmission of extra user information to the client.<br>
+ * It is used by {@code ExBrExtraUserInfo} to synchronize specific player data.
  * @author Kerberos
  */
 public class ExBrExtraUserInfo extends ServerPacket
@@ -33,6 +35,11 @@ public class ExBrExtraUserInfo extends ServerPacket
 	/** Lecture mark. */
 	private final int _lectureMark;
 	
+	/**
+	 * Creates a new {@code ExBrExtraUserInfo} packet for a specific player.<br>
+	 * This constructor initializes the object ID and visual effect data from the {@code Player}.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public ExBrExtraUserInfo(Player player)
 	{
 		_objectId = player.getObjectId();

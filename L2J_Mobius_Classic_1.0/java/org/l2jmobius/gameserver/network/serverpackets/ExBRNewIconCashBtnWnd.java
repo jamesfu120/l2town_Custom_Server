@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the display of the new icon cash button window.<br>
+ * It is sent to the client to update the user interface with specific cash-related icons.
  * @author marciox25
  */
 public class ExBRNewIconCashBtnWnd extends ServerPacket
 {
 	private final short _active;
 	
+	/**
+	 * Creates a new instance of {@code ExBRNewIconCashBtnWnd}.<br>
+	 * This constructor initializes the window with an activity status.
+	 * @param active The status indicating if the button is currently active.
+	 */
 	public ExBRNewIconCashBtnWnd(short active)
 	{
 		_active = active;

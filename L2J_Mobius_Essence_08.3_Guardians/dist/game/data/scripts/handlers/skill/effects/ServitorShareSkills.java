@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pet.ExPetSkillList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for skills shared between a player and their servitors.<br>
+ * This class ensures that specific skill effects are correctly applied to {@code Summon} entities.
  * @author Geremy
  */
 public class ServitorShareSkills extends AbstractEffect
@@ -55,10 +57,24 @@ public class ServitorShareSkills extends AbstractEffect
 		50450
 	};
 	
+	/**
+	 * Creates a new instance of the {@code ServitorShareSkills} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the necessary parameters for this effect.
+	 */
 	public ServitorShareSkills(StatSet params)
 	{
 	}
 	
+	/**
+	 * Handles the logic when a skill effect starts.<br>
+	 * This method checks if the target is a player with active servitors.<br>
+	 * It applies specific passive skills from the player to their summons.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being executed.
+	 * @param item The item used for the skill, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -97,6 +113,14 @@ public class ServitorShareSkills extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the logic when a skill effect ends.<br>
+	 * This method removes specific passive skills from a player's servitors.<br>
+	 * It checks if the {@code effected} creature is a {@code Player} with active servitors.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill being executed.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

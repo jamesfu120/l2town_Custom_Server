@@ -34,10 +34,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * This class handles the logic for crafting items using recipes.<br>
+ * It manages how {@code Item} objects are processed based on defined {@code RecipeData}.<br>
+ * It ensures that players can correctly combine materials to create new items.
  * @author Mobius
  */
 public class Recipes implements IItemHandler
 {
+	/**
+	 * Handles the logic for using an item to register a new recipe.<br>
+	 * Checks if the player meets all requirements such as crafting level and limits.<br>
+	 * Destroys the item upon successful registration.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} being used for registration.
+	 * @param forceUse A boolean indicating if the action should be forced.
+	 * @return {@code true} if the recipe was successfully registered, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

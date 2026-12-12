@@ -151,8 +151,7 @@
 		<castRange>100</castRange>
 		<coolTime>500</coolTime>
 		<hitTime>60000</hitTime>
-		<mpConsume>8</mpConsume>
-		<mpInitialConsume>2</mpInitialConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="18515" toLevel="3" name="Decrease P. Def.">
@@ -199,8 +198,7 @@
 		<castRange>100</castRange>
 		<coolTime>500</coolTime>
 		<hitTime>60000</hitTime>
-		<mpConsume>8</mpConsume>
-		<mpInitialConsume>2</mpInitialConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="18517" toLevel="1" name="Top-grade Love Potion - Party">
@@ -1086,7 +1084,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttackRange">

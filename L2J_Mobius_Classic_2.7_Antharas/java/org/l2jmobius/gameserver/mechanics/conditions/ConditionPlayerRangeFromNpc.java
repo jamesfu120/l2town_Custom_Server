@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Exist NPC condition.
+ * Checks if a player is within a specific distance from an {@code Npc}.<br>
+ * This condition is used to validate spatial proximity between a player and an NPC.
  * @author UnAfraid
  */
 public class ConditionPlayerRangeFromNpc extends Condition
@@ -37,6 +38,13 @@ public class ConditionPlayerRangeFromNpc extends Condition
 	/** Expected value. */
 	private final boolean _value;
 	
+	/**
+	 * Creates a condition to check the distance between a player and specific NPCs.<br>
+	 * It verifies if the player is within or outside a defined range.
+	 * @param npcIds The set of {@code Integer} IDs for the target NPCs.
+	 * @param radius The distance value to use for the check.
+	 * @param value The expected result, such as {@code true} for inside or {@code false} for outside.
+	 */
 	public ConditionPlayerRangeFromNpc(Set<Integer> npcIds, int radius, boolean value)
 	{
 		_npcIds = npcIds;
@@ -44,6 +52,16 @@ public class ConditionPlayerRangeFromNpc extends Condition
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the required NPC condition is met.<br>
+	 * This method verifies if an {@code Npc} exists within a specific range of the {@code effector}.<br>
+	 * It compares the result against the expected {@code _value}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition matches the expected value, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

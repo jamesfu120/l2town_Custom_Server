@@ -24,11 +24,21 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify it that a pet has been deleted.<br>
+ * It handles the removal of pet entities from the game world.
+ */
 public class PetDelete extends ServerPacket
 {
 	private final int _petType;
 	private final int _petObjId;
 	
+	/**
+	 * This packet is used to remove a pet from the game world.<br>
+	 * It identifies which pet type and specific object ID should be deleted.
+	 * @param petType The {@code int} value representing the summon type of the pet.
+	 * @param petObjId The {@code int} value representing the unique object ID of the pet.
+	 */
 	public PetDelete(int petType, int petObjId)
 	{
 		_petType = petType; // Summon Type

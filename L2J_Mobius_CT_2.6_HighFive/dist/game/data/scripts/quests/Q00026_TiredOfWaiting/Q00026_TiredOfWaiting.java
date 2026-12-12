@@ -1,23 +1,24 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00026_TiredOfWaiting;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -26,7 +27,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Tired Of Waiting (26)
- * @author corbin12
+ * @author corbin12, Mobius
  */
 public class Q00026_TiredOfWaiting extends Quest
 {
@@ -36,13 +37,11 @@ public class Q00026_TiredOfWaiting extends Quest
 	
 	// Items
 	private static final int DELIVERY_BOX = 17281;
-	private static final Map<String, Integer> REWARDS = new HashMap<>();
-	static
-	{
-		REWARDS.put("31045-10.html", 17248); // Large Dragon Bone
-		REWARDS.put("31045-11.html", 17266); // Will of Antharas
-		REWARDS.put("31045-12.html", 17267); // Sealed Blood Crystal
-	}
+	
+	// Rewards
+	private static final int LARGE_DRAGON_BONE = 17248;
+	private static final int WILL_OF_ANTHARAS = 17266;
+	private static final int SEALED_BLOOD_CRYSTAL = 17267;
 	
 	public Q00026_TiredOfWaiting()
 	{
@@ -99,12 +98,30 @@ public class Q00026_TiredOfWaiting extends Quest
 				break;
 			}
 			case "31045-10.html":
+			{
+				if (qs.isStarted())
+				{
+					giveItems(player, LARGE_DRAGON_BONE, 1);
+					qs.exitQuest(false, true);
+					htmltext = event;
+				}
+				break;
+			}
 			case "31045-11.html":
+			{
+				if (qs.isStarted())
+				{
+					giveItems(player, WILL_OF_ANTHARAS, 1);
+					qs.exitQuest(false, true);
+					htmltext = event;
+				}
+				break;
+			}
 			case "31045-12.html":
 			{
 				if (qs.isStarted())
 				{
-					giveItems(player, REWARDS.get(event), 1);
+					giveItems(player, SEALED_BLOOD_CRYSTAL, 1);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -120,31 +137,28 @@ public class Q00026_TiredOfWaiting extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		
+		final int npcId = npc.getId();
+		if (npcId == ISAEL_SILVERSHADOW)
 		{
-			case ISAEL_SILVERSHADOW:
+			if (qs.isCreated())
 			{
-				if (qs.isCreated())
-				{
-					htmltext = (player.getLevel() >= 80) ? "30655-01.htm" : "30655-00.html";
-				}
-				else if (qs.isStarted())
-				{
-					htmltext = "30655-07.html";
-				}
-				else
-				{
-					htmltext = "30655-08.html";
-				}
-				break;
+				htmltext = (player.getLevel() >= 80) ? "30655-01.htm" : "30655-00.html";
 			}
-			case KITZKA:
+			else if (qs.isStarted())
 			{
-				if (qs.isStarted())
-				{
-					htmltext = hasQuestItems(player, DELIVERY_BOX) ? "31045-01.html" : "31045-09.html";
-				}
-				break;
+				htmltext = "30655-07.html";
+			}
+			else
+			{
+				htmltext = "30655-08.html";
+			}
+		}
+		else if (npcId == KITZKA)
+		{
+			if (qs.isStarted())
+			{
+				htmltext = hasQuestItems(player, DELIVERY_BOX) ? "31045-01.html" : "31045-09.html";
 			}
 		}
 		

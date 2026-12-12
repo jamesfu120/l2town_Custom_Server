@@ -24,12 +24,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of available pledges for searching.<br>
+ * It contains information regarding {@code PledgeWaitingInfo} objects.
  * @author Sdw
  */
 public class ExPledgeDraftListSearch extends ServerPacket
 {
 	final List<PledgeWaitingInfo> _pledgeRecruitList;
 	
+	/**
+	 * Creates a new {@code ExPledgeDraftListSearch} packet.<br>
+	 * This constructor initializes the list of recruitment information.
+	 * @param pledgeRecruitList The list of {@code PledgeWaitingInfo} objects to include in the search.
+	 */
 	public ExPledgeDraftListSearch(List<PledgeWaitingInfo> pledgeRecruitList)
 	{
 		_pledgeRecruitList = pledgeRecruitList;

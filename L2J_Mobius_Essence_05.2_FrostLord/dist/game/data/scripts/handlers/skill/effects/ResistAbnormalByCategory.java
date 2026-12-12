@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for granting resistance against abnormal status effects based on a specific category.<br>
+ * It allows characters to mitigate or ignore certain types of debuffs defined by the game's mechanics.
  * @author Sdw
  */
 public class ResistAbnormalByCategory extends AbstractEffect
@@ -31,12 +33,25 @@ public class ResistAbnormalByCategory extends AbstractEffect
 	private final DispelSlotType _slot;
 	private final double _amount;
 	
+	/**
+	 * Creates a new {@code ResistAbnormalByCategory} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the resistance amount and the specific dispel slot type.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public ResistAbnormalByCategory(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 		_slot = params.getEnum("slot", DispelSlotType.class, DispelSlotType.DEBUFF);
 	}
 	
+	/**
+	 * Applies the effect to a specific creature.<br>
+	 * This method updates the stats of the {@code effected} target based on the provided {@code skill}.<br>
+	 * It calculates the new stat value using the internal amount and applies it to the correct slot.
+	 * @param effected The {@code Creature} that will receive the effect.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

@@ -33,14 +33,29 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is eligible to use a skill related to fort mechanics.<br>
+ * This condition verifies the requirements for interacting with {@code Fort} objects.
  * @author Serenitty
  */
 public class CanTakeFortSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if a player can use a fort-related skill.<br>
+	 * This constructor initializes the requirements using the provided {@code StatSet}.
+	 * @param params The set of statistics used to validate the skill requirement.
+	 */
 	public CanTakeFortSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates player status, siege requirements, and target IDs.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

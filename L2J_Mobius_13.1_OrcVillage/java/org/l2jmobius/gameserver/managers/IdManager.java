@@ -29,7 +29,9 @@ import org.l2jmobius.gameserver.config.IdManagerConfig;
 import org.l2jmobius.gameserver.util.PrimeCapacityAllocator;
 
 /**
- * Manages unique IDs for objects.
+ * This class manages the generation and assignment of unique identifiers for game objects.<br>
+ * It ensures that every object in the server receives a distinct {@code long} ID.<br>
+ * Use this manager to coordinate ID allocation across different systems.
  * @author Mobius
  */
 public class IdManager
@@ -43,6 +45,11 @@ public class IdManager
 	private int _nextFreeId;
 	private final Lock _lock = new ReentrantLock();
 	
+	/**
+	 * Initializes the {@code IdManager} instance.<br>
+	 * This constructor cleans up database records and prepares the internal ID pool.<br>
+	 * It populates the initial set of free IDs based on existing data.
+	 */
 	public IdManager()
 	{
 		// Cleanup database.
@@ -81,8 +88,9 @@ public class IdManager
 	}
 	
 	/**
-	 * Increases the capacity of the BitSet to accommodate more IDs, based on the current utilization and threshold.<br>
-	 * Uses the next prime number for optimal BitSet size, up to the maximum allowed ID range.
+	 * Increases the internal storage size of the {@code _freeIds} bit set.<br>
+	 * This happens when the current capacity is too small for the required IDs.<br>
+	 * It ensures the new size does not exceed {@code TOTAL_ID_COUNT}.
 	 */
 	private void increaseBitSetCapacity()
 	{
@@ -100,10 +108,10 @@ public class IdManager
 	}
 	
 	/**
-	 * Allocates and returns the next available unique ID.<br>
-	 * If the BitSet reaches the defined utilization threshold, it is resized to maintain available capacity.
-	 * @return the next unique ID
-	 * @throws NullPointerException if there are no valid IDs remaining in the configured range
+	 * Retrieves the next available unique identifier for an object.<br>
+	 * This method handles internal capacity checks and bitset updates.<br>
+	 * It ensures that every requested ID is unique within the system.
+	 * @return The next available {@code int} ID.
 	 */
 	public int getNextId()
 	{
@@ -152,8 +160,10 @@ public class IdManager
 	}
 	
 	/**
-	 * Releases a previously allocated ID, making it available for future allocations.
-	 * @param objectId the ID to release
+	 * Releases a specific ID back into the pool of available IDs.<br>
+	 * This method marks the {@code objectId} as free for future use.<br>
+	 * It checks if the provided ID is within the valid range defined in {@code IdManagerConfig}.
+	 * @param objectId The unique identifier to be released.
 	 */
 	public void releaseId(int objectId)
 	{
@@ -177,8 +187,10 @@ public class IdManager
 	}
 	
 	/**
-	 * Retrieves the current count of available IDs within the range.
-	 * @return the number of available IDs
+	 * Returns the total number of IDs currently available for use.<br>
+	 * This method retrieves the count from the internal {@code _freeIdCount} variable.<br>
+	 * It uses a lock to ensure thread safety during access.
+	 * @return The number of free IDs available in the system.
 	 */
 	public int getAvailableIdCount()
 	{
@@ -193,6 +205,11 @@ public class IdManager
 		}
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code IdManager}.<br>
+	 * Use this method to get the global manager for unique IDs.
+	 * @return The singleton instance of {@code IdManager}.
+	 */
 	public static IdManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

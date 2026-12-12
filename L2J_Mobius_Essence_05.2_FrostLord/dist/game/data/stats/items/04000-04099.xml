@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4001" name="Mercenary Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Oren/Bow/Stationary. -->
@@ -21,6 +22,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4002" name="Mercenary Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Oren/Cleric/Stationary. -->
@@ -32,6 +34,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4003" name="Mercenary Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Oren/Wizard/Stationary. -->
@@ -43,6 +46,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4004" name="Mercenary Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Oren/Sword/Mobile. -->
@@ -54,6 +58,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4005" name="Mercenary Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Oren/Spear/Mobile. -->
@@ -65,6 +70,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4006" name="Mercenary Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Oren/Bow/Mobile. -->
@@ -76,6 +82,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4007" name="Mercenary Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Oren/Cleric/Mobile. -->
@@ -87,6 +94,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4008" name="Mercenary Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Oren/Wizard/Mobile. -->
@@ -98,6 +106,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4009" name="Mercenary Posting Ticket (Teleporter1)" type="EtcItem">
 		<!-- Placed in Oren, at the Teleporter or inside the castle, this ticket allows teleportation to the inner castle or the guardian's location. -->
@@ -109,6 +118,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4010" name="Mercenary Posting Ticket (Teleporter2)" type="EtcItem">
 		<!-- Placed in Oren, at the Teleporter or inside the castle, this ticket allows teleportation to the outer castle or the guardian's location. -->
@@ -120,6 +130,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4011" name="Mercenary Posting Ticket (Teleporter3)" type="EtcItem">
 		<!-- Placed in Oren, at the Teleporter or inside the castle, this ticket allows teleportation to the inner or outer castle. -->
@@ -131,6 +142,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4012" name="Mercenary Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Aden/Sword/Stationary. -->
@@ -142,6 +154,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4013" name="Mercenary Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Aden/Spear/Stationary. -->
@@ -153,6 +166,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4014" name="Mercenary Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Aden/Bow/Stationary. -->
@@ -164,6 +178,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4015" name="Mercenary Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Aden/Cleric/Stationary. -->
@@ -175,6 +190,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4016" name="Mercenary Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Aden/Wizard/Stationary. -->
@@ -186,6 +202,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4017" name="Mercenary Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Aden/Sword/Mobile. -->
@@ -197,6 +214,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4018" name="Mercenary Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Aden/Spear/Mobile. -->
@@ -208,6 +226,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4019" name="Mercenary Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Aden/Bow/Mobile. -->
@@ -219,6 +238,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4020" name="Mercenary Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Aden/Cleric/Mobile. -->
@@ -230,6 +250,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4021" name="Mercenary Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Aden/Wizard/Mobile. -->
@@ -241,6 +262,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4022" name="Mercenary Posting Ticket (Teleporter1)" type="EtcItem">
 		<!-- Placed in Aden, at the Teleporter or inside the castle, this ticket allows teleportation to the East or West Gate of the inner castle, the halls or the guardian's location. -->
@@ -252,6 +274,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4023" name="Mercenary Posting Ticket (Teleporter2)" type="EtcItem">
 		<!-- Placed in Aden, at the Teleporter or inside the castle, this ticket allows teleportation to the outer castle, the East Gate of the inner castle, the halls or the guardian's location. -->
@@ -263,6 +286,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4024" name="Mercenary Posting Ticket (Teleporter3)" type="EtcItem">
 		<!-- Placed in Aden, at the Teleporter or inside the castle, this ticket allows teleportation to the outer castle, the West Gate of the inner castle, the halls or the guardian's location. -->
@@ -274,6 +298,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4025" name="Mercenary Posting Ticket (Teleporter4)" type="EtcItem">
 		<!-- Placed in Aden, at the Teleporter or inside the castle, this ticket allows teleportation to the outer castle, the East or West Gate of the inner castle, or the guardian's location. -->
@@ -285,6 +310,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4026" name="Mercenary Posting Ticket (Teleporter5)" type="EtcItem">
 		<!-- Placed in Aden, at the Teleporter or inside the castle, this ticket allows teleportation to the outer castle, the East or West Gate of the inner castle, or the halls. -->
@@ -296,6 +322,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4027" name="Bouquet" type="Weapon">
 		<set name="icon" val="icon.etc_plan_i00" />
@@ -353,6 +380,7 @@
 		<set name="price" val="1" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4030" name="Orange Paper" type="EtcItem">
 		<set name="icon" val="icon.etc_paper_red_i00" />
@@ -361,6 +389,7 @@
 		<set name="price" val="1" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4031" name="Yellow Paper" type="EtcItem">
 		<set name="icon" val="icon.etc_paper_red_i00" />
@@ -369,6 +398,7 @@
 		<set name="price" val="1" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4032" name="Green Paper" type="EtcItem">
 		<set name="icon" val="icon.etc_paper_red_i00" />
@@ -377,6 +407,7 @@
 		<set name="price" val="1" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4033" name="Blue Paper" type="EtcItem">
 		<set name="icon" val="icon.etc_paper_red_i00" />
@@ -385,6 +416,7 @@
 		<set name="price" val="1" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4034" name="Purple Paper" type="EtcItem">
 		<set name="icon" val="icon.etc_paper_red_i00" />
@@ -393,6 +425,7 @@
 		<set name="price" val="1" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4035" name="White Paper" type="EtcItem">
 		<set name="icon" val="icon.etc_paper_red_i00" />
@@ -401,6 +434,7 @@
 		<set name="price" val="1" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4036" name="Black Paper" type="EtcItem">
 		<set name="icon" val="icon.etc_paper_red_i00" />
@@ -409,6 +443,7 @@
 		<set name="price" val="1" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4037" name="Lucky Coin" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.etc_coins_gold_i00" />
@@ -419,6 +454,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4039" name="Mold Glue" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -430,6 +466,7 @@
 		<set name="price" val="6000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4040" name="Mold Lubricant" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -441,6 +478,7 @@
 		<set name="price" val="10000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4041" name="Mold Hardener" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -452,6 +490,7 @@
 		<set name="price" val="23000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4042" name="Enria" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -463,6 +502,7 @@
 		<set name="price" val="12000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4043" name="Asofe" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -474,6 +514,7 @@
 		<set name="price" val="6000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4044" name="Thons" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -485,6 +526,7 @@
 		<set name="price" val="6000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4045" name="Maestro Holder" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -496,6 +538,7 @@
 		<set name="price" val="411000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4046" name="Maestro Anvil Lock" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -507,6 +550,7 @@
 		<set name="price" val="90400" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4047" name="Craftsman Mold" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -518,6 +562,7 @@
 		<set name="price" val="710000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4048" name="Maestro Mold" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -529,6 +574,7 @@
 		<set name="price" val="154000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4049" name="Adamantite Earring Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Adamantite Earring. No longer used. -->
@@ -540,6 +586,7 @@
 		<set name="price" val="3813" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4050" name="Adamantite Ring Wire" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Adamantite Ring. No longer used. -->
@@ -551,6 +598,7 @@
 		<set name="price" val="3228" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4051" name="Adamantite Necklace Chain" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Adamantite Necklace. No longer used. -->
@@ -562,6 +610,7 @@
 		<set name="price" val="5157" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4052" name="Black Ore Earring Piece" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Black Ore Earring. No longer used. -->
@@ -573,6 +622,7 @@
 		<set name="price" val="5649" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4053" name="Black Ore Ring Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Black Ore Ring. No longer used. -->
@@ -584,6 +634,7 @@
 		<set name="price" val="4666" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4054" name="Black Ore Necklace Beads" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Black Ore Necklace. No longer used. -->
@@ -595,6 +646,7 @@
 		<set name="price" val="10154" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4055" name="Compound Shield Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Compound Shield. No longer used. -->
@@ -606,6 +658,7 @@
 		<set name="price" val="3120" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4056" name="Zubei's Breastplate Part" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Zubei's Breastplate. No longer used. -->
@@ -617,6 +670,7 @@
 		<set name="price" val="11050" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4057" name="Zubei's Gaiters Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Zubei's Gaiters. No longer used. -->
@@ -628,6 +682,7 @@
 		<set name="price" val="7150" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4058" name="Implosion Boot Fragment" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Implosion Boots. Can be sold in the private store. -->
@@ -639,6 +694,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4059" name="Boots of Silence Fabric" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Boots of Silence. Can be sold in the private store. -->
@@ -650,6 +706,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4060" name="Guardian's Boot Fabric" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Guardian's Boots. Can be sold in the private store. -->
@@ -661,6 +718,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4061" name="Paradia Boot Pattern" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Paradia Boots. Can be sold in the private store. -->
@@ -672,6 +730,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4062" name="Elemental Boot Lining" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Elemental Boots. Can be sold in the private store. -->
@@ -683,6 +742,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4063" name="Boots of Grace Lining" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Boots of Grace. Can be sold in the private store. -->
@@ -694,6 +754,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4064" name="Avadon Breastplate Part" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Avadon Breastplate. No longer used. -->
@@ -705,6 +766,7 @@
 		<set name="price" val="11050" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4065" name="Avadon Gaiters Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Avadon Gaiters. No longer used. -->
@@ -716,6 +778,7 @@
 		<set name="price" val="7150" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4066" name="Zubei's Leather Shirt Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Zubei's Leather Shirt. No longer used. -->
@@ -727,6 +790,7 @@
 		<set name="price" val="8483" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4067" name="Zubei's Leather Gaiters Texture" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Zubei's Leather Gaiters. No longer used. -->
@@ -738,6 +802,7 @@
 		<set name="price" val="5587" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4068" name="Avadon Leather Armor Lining" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Avadon Leather Armor. No longer used. -->
@@ -749,6 +814,7 @@
 		<set name="price" val="11042" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4069" name="Zubei's Tunic Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Zubei's Tunic. No longer used. -->
@@ -760,6 +826,7 @@
 		<set name="price" val="8483" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4070" name="Zubei's Stockings Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Zubei's Stockings. No longer used. -->
@@ -771,6 +838,7 @@
 		<set name="price" val="5587" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4071" name="Avadon Robe Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Avadon Robe. No longer used. -->
@@ -782,6 +850,7 @@
 		<set name="price" val="11042" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4072" name="Sealed Avadon Circlet Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Avadon Circlet. No longer used. -->
@@ -793,6 +862,7 @@
 		<set name="price" val="4453" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4073" name="Sealed Avadon Glove Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Avadon Gloves. No longer used. -->
@@ -804,6 +874,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4074" name="Chain Gloves of Silence Design" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Chain Gloves of Silence. Can be sold in the private store. -->
@@ -815,6 +886,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4075" name="Guardian's Glove Design" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Guardian's Gloves. Can be sold in the private store. -->
@@ -826,6 +898,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4076" name="Gloves of Blessing Pattern" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Gloves of Blessing. Can be sold in the private store. -->
@@ -837,6 +910,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4077" name="Doom Shield Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Doom Shield. No longer used. -->
@@ -848,6 +922,7 @@
 		<set name="price" val="4446" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4078" name="Blue Wolf Breastplate Part" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Blue Wolf Breastplate. No longer used. -->
@@ -859,6 +934,7 @@
 		<set name="price" val="13692" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4079" name="Boots of Blessing Design" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Boots of Blessing. Can be sold in the private store. -->
@@ -870,6 +946,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4080" name="Blue Wolf Gaiter Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Blue Wolf Gaiters. No longer used. -->
@@ -881,6 +958,7 @@
 		<set name="price" val="9723" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4081" name="Doom Plate Armor Temper" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Doom Plate Armor. No longer used. -->
@@ -892,6 +970,7 @@
 		<set name="price" val="20292" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4082" name="Blue Wolf Leather Armor Texture" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Blue Wolf Leather Armor. No longer used. -->
@@ -903,6 +982,7 @@
 		<set name="price" val="17700" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4083" name="Doom Leather Armor Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Doom Leather Armor. No longer used. -->
@@ -914,6 +994,7 @@
 		<set name="price" val="17700" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4084" name="Blue Wolf Tunic Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Blue Wolf Tunic. No longer used. -->
@@ -925,6 +1006,7 @@
 		<set name="price" val="11508" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4085" name="Doom Tunic Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Doom Tunic. No longer used. -->
@@ -936,6 +1018,7 @@
 		<set name="price" val="11508" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4086" name="Blue Wolf Stocking Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Blue Wolf Stockings. No longer used. -->
@@ -947,6 +1030,7 @@
 		<set name="price" val="8523" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4087" name="Doom Stockings Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Doom Stockings. No longer used. -->
@@ -958,6 +1042,7 @@
 		<set name="price" val="8523" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4088" name="Sealed Blue Wolf Helmet Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Blue Wolf Helmet. No longer used. -->
@@ -969,6 +1054,7 @@
 		<set name="price" val="5292" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4089" name="Sealed Doom Helmet Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Doom Helmet. No longer used. -->
@@ -980,6 +1066,7 @@
 		<set name="price" val="5292" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4090" name="Sealed Blue Wolf Boot Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Blue Wolf Boots. No longer used. -->
@@ -991,6 +1078,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4091" name="Sealed Doom Glove Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Doom Gloves. No longer used. -->
@@ -1002,6 +1090,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4092" name="Elemental Glove Lining" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Elemental Gloves. Can be sold in the private store. -->
@@ -1013,6 +1102,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4093" name="Gloves of Grace Lining" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Gloves of Grace. Can be sold in the private store. -->
@@ -1024,6 +1114,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4094" name="Implosion Gauntlet Fabric" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Implosion Gauntlets. Can be sold in the private store. -->
@@ -1035,6 +1126,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4095" name="Paradia Glove Pattern" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Paradia Gloves. Can be sold in the private store. -->
@@ -1046,6 +1138,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4096" name="Sealed Blue Wolf Glove Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Blue Wolf Gloves. No longer used. -->
@@ -1057,6 +1150,7 @@
 		<set name="price" val="4455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4097" name="Sealed Zubei's Boot Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Zubei's Boots. No longer used. -->
@@ -1068,6 +1162,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4098" name="Sealed Avadon Boots Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Avadon Boots. No longer used. -->
@@ -1079,6 +1174,7 @@
 		<set name="price" val="3843" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4099" name="Sealed Doom Boot Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sealed Doom Boots. No longer used. -->
@@ -1090,5 +1186,6 @@
 		<set name="price" val="4455" />
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

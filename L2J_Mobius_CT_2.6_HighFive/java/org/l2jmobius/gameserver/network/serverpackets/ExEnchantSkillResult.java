@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide the result of an extra enchantment skill.<br>
+ * It contains information regarding whether the enchantment was successful or failed.
  * @author JIV
  */
 public class ExEnchantSkillResult extends ServerPacket
@@ -28,6 +30,12 @@ public class ExEnchantSkillResult extends ServerPacket
 	private static final ExEnchantSkillResult STATIC_PACKET_TRUE = new ExEnchantSkillResult(true);
 	private static final ExEnchantSkillResult STATIC_PACKET_FALSE = new ExEnchantSkillResult(false);
 	
+	/**
+	 * Converts a {@code boolean} value into an {@code ExEnchantSkillResult} packet.<br>
+	 * This method returns the appropriate static instance based on the input.
+	 * @param result The success or failure status of the enchantment.
+	 * @return An {@code ExEnchantSkillResult} object corresponding to the provided boolean.
+	 */
 	public static ExEnchantSkillResult valueOf(boolean result)
 	{
 		return result ? STATIC_PACKET_TRUE : STATIC_PACKET_FALSE;
@@ -35,6 +43,11 @@ public class ExEnchantSkillResult extends ServerPacket
 	
 	private final boolean _enchanted;
 	
+	/**
+	 * Creates a new {@code ExEnchantSkillResult} packet.<br>
+	 * This constructor sets the success status of an enchantment.
+	 * @param enchanted The result of the enchantment attempt. Use {@code true} for success and {@code false} for failure.
+	 */
 	public ExEnchantSkillResult(boolean enchanted)
 	{
 		_enchanted = enchanted;

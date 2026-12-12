@@ -18,23 +18,28 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.instance.Trap;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trap Detect effect implementation.
+ * This class handles the logic for the {@code TrapDetect} skill effect.<br>
+ * It allows players to identify hidden traps in the game world.
  * @author UnAfraid
  */
 public class TrapDetect extends AbstractEffect
 {
 	private final int _power;
 	
-	public TrapDetect(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code TrapDetect} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It requires the {@code params} set to contain a {@code power} value.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public TrapDetect(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		if (params.isEmpty())
 		{
 			throw new IllegalArgumentException(getClass().getSimpleName() + ": effect without power!");
@@ -43,14 +48,28 @@ public class TrapDetect extends AbstractEffect
 		_power = params.getInt("power");
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the {@code effected} creature is a trap.<br>
+	 * If the trap level is low enough, it marks the trap as detected by the {@code effector}.
+	 * @param effector The creature that triggered or owns the effect.
+	 * @param effected The creature being affected by the effect.
+	 * @param skill The skill that caused this effect to trigger.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effected.isTrap() || effected.isAlikeDead())
 		{

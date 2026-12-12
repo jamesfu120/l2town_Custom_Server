@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.balok.BalrogWarShowUI;
 
 /**
+ * Handles the client-side packet for displaying the Balrog War user interface.<br>
+ * This class processes requests to show the {@code BalrogWarShowUI} to the player.
  * @author Serenitty
  */
 public class ExBalrogWarShowUI extends ClientPacket

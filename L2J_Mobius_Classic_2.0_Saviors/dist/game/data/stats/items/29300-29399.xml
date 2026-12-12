@@ -14,6 +14,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">90</stat>
 			<stat type="mAtk">79</stat>
@@ -38,6 +39,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">96</stat>
 			<stat type="mAtk">47</stat>
@@ -62,6 +64,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">24</stat>
 			<stat type="mAtk">17</stat>
@@ -89,6 +92,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">31</stat>
 			<stat type="mAtk">21</stat>
@@ -116,6 +120,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">79</stat>
 			<stat type="mAtk">47</stat>
@@ -143,6 +148,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">40</stat>
 			<stat type="mAtk">26</stat>
@@ -170,6 +176,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">51</stat>
 			<stat type="mAtk">32</stat>
@@ -197,6 +204,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">64</stat>
 			<stat type="mAtk">39</stat>
@@ -224,6 +232,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">79</stat>
 			<stat type="mAtk">47</stat>
@@ -251,6 +260,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">51</stat>
 			<stat type="mAtk">32</stat>
@@ -278,6 +288,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">64</stat>
 			<stat type="mAtk">39</stat>
@@ -305,6 +316,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">92</stat>
 			<stat type="mAtk">54</stat>
@@ -333,6 +345,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">16</stat>
 			<stat type="mAtk">6</stat>
@@ -358,6 +371,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">23</stat>
 			<stat type="mAtk">9</stat>
@@ -383,6 +397,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">34</stat>
 			<stat type="mAtk">12</stat>
@@ -408,6 +423,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">49</stat>
 			<stat type="mAtk">17</stat>
@@ -433,6 +449,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">64</stat>
 			<stat type="mAtk">21</stat>
@@ -458,6 +475,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">82</stat>
 			<stat type="mAtk">26</stat>
@@ -483,6 +501,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">114</stat>
 			<stat type="mAtk">35</stat>
@@ -508,6 +527,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">105</stat>
 			<stat type="mAtk">32</stat>
@@ -533,6 +553,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">105</stat>
 			<stat type="mAtk">32</stat>
@@ -558,6 +579,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">132</stat>
 			<stat type="mAtk">39</stat>
@@ -583,6 +605,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">179</stat>
 			<stat type="mAtk">51</stat>
@@ -608,6 +631,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">191</stat>
 			<stat type="mAtk">54</stat>
@@ -632,6 +656,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">10</stat>
 			<stat type="mAtk">6</stat>
@@ -656,6 +681,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">13</stat>
 			<stat type="mAtk">9</stat>
@@ -680,6 +706,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">21</stat>
 			<stat type="mAtk">12</stat>
@@ -704,6 +731,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">29</stat>
 			<stat type="mAtk">17</stat>
@@ -728,6 +756,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">38</stat>
 			<stat type="mAtk">21</stat>
@@ -752,6 +781,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">16</stat>
 			<stat type="mAtk">10</stat>
@@ -776,6 +806,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">49</stat>
 			<stat type="mAtk">26</stat>
@@ -800,6 +831,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">62</stat>
 			<stat type="mAtk">32</stat>
@@ -824,6 +856,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">78</stat>
 			<stat type="mAtk">39</stat>
@@ -848,6 +881,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">96</stat>
 			<stat type="mAtk">47</stat>
@@ -872,6 +906,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">112</stat>
 			<stat type="mAtk">54</stat>
@@ -894,6 +929,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">68</stat>
 		</stats>
@@ -910,6 +946,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">62</stat>
 		</stats>
@@ -926,6 +963,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">43</stat>
 		</stats>
@@ -942,6 +980,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">39</stat>
 		</stats>
@@ -958,6 +997,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">95</stat>
 		</stats>
@@ -974,6 +1014,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">95</stat>
 		</stats>
@@ -990,6 +1031,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">97</stat>
 		</stats>
@@ -1006,6 +1048,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">103</stat>
 		</stats>
@@ -1022,6 +1065,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">111</stat>
 		</stats>
@@ -1038,6 +1082,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">95</stat>
 		</stats>
@@ -1054,6 +1099,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">87</stat>
 		</stats>
@@ -1070,6 +1116,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">77</stat>
 		</stats>
@@ -1086,6 +1133,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">70</stat>
 		</stats>
@@ -1102,6 +1150,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">64</stat>
 		</stats>
@@ -1118,6 +1167,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">64</stat>
 		</stats>
@@ -1134,6 +1184,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">61</stat>
 		</stats>
@@ -1150,6 +1201,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">61</stat>
 		</stats>
@@ -1166,6 +1218,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">61</stat>
 		</stats>
@@ -1182,6 +1235,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">48</stat>
 		</stats>
@@ -1198,6 +1252,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">54</stat>
 		</stats>
@@ -1214,6 +1269,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">53</stat>
 		</stats>
@@ -1230,6 +1286,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">50</stat>
 		</stats>
@@ -1246,6 +1303,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">50</stat>
 		</stats>
@@ -1262,6 +1320,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">47</stat>
 		</stats>
@@ -1278,6 +1337,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">43</stat>
 		</stats>
@@ -1294,6 +1354,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">36</stat>
 		</stats>
@@ -1310,6 +1371,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">33</stat>
 		</stats>
@@ -1326,6 +1388,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">32</stat>
 		</stats>
@@ -1342,6 +1405,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">32</stat>
 		</stats>
@@ -1358,6 +1422,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">29</stat>
 		</stats>
@@ -1374,6 +1439,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">22</stat>
 		</stats>
@@ -1390,6 +1456,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">27</stat>
 		</stats>
@@ -1406,6 +1473,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">29</stat>
 		</stats>
@@ -1422,6 +1490,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">58</stat>
 		</stats>
@@ -1438,6 +1507,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">65</stat>
 		</stats>
@@ -1454,6 +1524,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">73</stat>
 		</stats>
@@ -1470,6 +1541,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">73</stat>
 		</stats>
@@ -1486,6 +1558,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">77</stat>
 		</stats>
@@ -1502,6 +1575,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">36</stat>
 		</stats>
@@ -1518,6 +1592,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">41</stat>
 		</stats>
@@ -1534,6 +1609,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">46</stat>
 		</stats>
@@ -1550,6 +1626,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">46</stat>
 		</stats>
@@ -1566,6 +1643,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">48</stat>
 		</stats>
@@ -1583,6 +1661,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">136</stat>
 		</stats>
@@ -1599,6 +1678,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">30</stat>
 			<stat type="maxMp">67</stat>
@@ -1617,6 +1697,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">34</stat>
 			<stat type="maxMp">86</stat>
@@ -1634,6 +1715,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">25</stat>
 			<stat type="maxMp">52</stat>
@@ -1652,6 +1734,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">21</stat>
 			<stat type="maxMp">38</stat>
@@ -1669,6 +1752,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">18</stat>
 			<stat type="maxMp">24</stat>
@@ -1686,6 +1770,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">21</stat>
 			<stat type="maxMp">38</stat>
@@ -1704,6 +1789,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">13</stat>
 			<stat type="maxMp">23</stat>
@@ -1722,6 +1808,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">19</stat>
 			<stat type="maxMp">42</stat>
@@ -1740,6 +1827,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">21</stat>
 			<stat type="maxMp">54</stat>
@@ -1757,6 +1845,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">11</stat>
 			<stat type="maxMp">15</stat>
@@ -1774,6 +1863,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">13</stat>
 			<stat type="maxMp">23</stat>
@@ -1791,6 +1881,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">16</stat>
 			<stat type="maxMp">33</stat>
@@ -1808,6 +1899,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">54</stat>
 			<stat type="maxMp">169</stat>
@@ -1825,6 +1917,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">39</stat>
 			<stat type="maxMp">106</stat>
@@ -1842,6 +1935,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">43</stat>
 			<stat type="maxMp">126</stat>
@@ -1859,6 +1953,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">43</stat>
 			<stat type="maxMp">126</stat>
@@ -1876,6 +1971,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">43</stat>
 			<stat type="maxMp">126</stat>
@@ -1893,6 +1989,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">49</stat>
 			<stat type="maxMp">147</stat>
@@ -1910,6 +2007,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">52</stat>
 			<stat type="maxMp">169</stat>
@@ -1927,6 +2025,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">34</stat>
 			<stat type="maxMp">105</stat>
@@ -1944,6 +2043,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">24</stat>
 			<stat type="maxMp">66</stat>

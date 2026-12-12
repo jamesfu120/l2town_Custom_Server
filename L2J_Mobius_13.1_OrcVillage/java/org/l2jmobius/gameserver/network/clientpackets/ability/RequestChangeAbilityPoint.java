@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets.ability;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request a change in an ability point.<br>
+ * It allows the server to process updates to the player's active abilities.
  * @author Mobius
  */
 public class RequestChangeAbilityPoint extends ClientPacket

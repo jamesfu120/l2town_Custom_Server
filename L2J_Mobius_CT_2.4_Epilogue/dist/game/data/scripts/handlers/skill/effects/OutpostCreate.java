@@ -21,33 +21,50 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.SiegeFlag;
 import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.TerritoryWarManager;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Outpost Create effect implementation.
+ * Handles the logic for creating an outpost.<br>
+ * This class manages the specific effects triggered when a player successfully creates an outpost.
  * @author UnAfraid
  */
 public class OutpostCreate extends AbstractEffect
 {
 	private static final int HQ_NPC_ID = 36590;
 	
-	public OutpostCreate(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public OutpostCreate(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the {@code effector} is a clan leader.<br>
+	 * If a territory war is active, it spawns a new siege flag for the player's clan.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		final Player player = effector.asPlayer();
 		if (!player.isClanLeader())

@@ -37,6 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code RestoreSymbolSeal} effect.<br>
+ * This class manages how the seal is restored when triggered by a skill.<br>
+ * It ensures that the correct status and properties are applied to the target.
  * @author NviX
  */
 public class RestoreSymbolSeal extends AbstractEffect
@@ -44,24 +47,49 @@ public class RestoreSymbolSeal extends AbstractEffect
 	private final int _amount;
 	private final StatModifierType _mode;
 	
+	/**
+	 * Creates a new {@code RestoreSymbolSeal} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the amount and the modification mode for the seal.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public RestoreSymbolSeal(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 		_mode = params.getEnum("mode", StatModifierType.class, StatModifierType.PER);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this specific effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.RESTORE_SYMBOL_SEAL;
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of a skill to a target creature.<br>
+	 * This method updates the symbol seal points for the player and refreshes their skills.<br>
+	 * It also handles inventory updates if specific items are affected.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

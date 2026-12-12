@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet contains information regarding a {@code Clan} pledge.<br>
+ * It is sent to the client to synchronize pledge data.
  * @author Mobius
  */
 public class PledgeInfo extends ServerPacket
 {
 	private final Clan _clan;
 	
+	/**
+	 * Creates a new {@code PledgeInfo} packet.<br>
+	 * This constructor initializes the packet with specific clan data.
+	 * @param clan The {@code Clan} object to be included in this packet.
+	 */
 	public PledgeInfo(Clan clan)
 	{
 		_clan = clan;

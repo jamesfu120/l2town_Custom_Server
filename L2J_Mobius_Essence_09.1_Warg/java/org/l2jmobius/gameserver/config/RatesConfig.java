@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.npc.DropType;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.DropHolder;
 
 /**
- * This class loads all the rates related configurations.
+ * This class loads all the rate-related configurations for the game server.<br>
+ * It provides a centralized way to access various multipliers and drop rates.
  * @author Mobius
  */
 public class RatesConfig
@@ -64,8 +65,8 @@ public class RatesConfig
 	public static float RATE_QUEST_REWARD_RECIPE;
 	public static float RATE_QUEST_REWARD_MATERIAL;
 	public static float RATE_RAIDBOSS_POINTS;
-	public static float RATE_VITALITY_EXP_MULTIPLIER;
-	public static float RATE_LIMITED_SAYHA_GRACE_EXP_MULTIPLIER;
+	public static int SAYHA_GRACE_EXP;
+	public static int LIMITED_SAYHA_GRACE_EXP;
 	public static int VITALITY_MAX_ITEMS_ALLOWED;
 	public static float RATE_VITALITY_LOST;
 	public static float RATE_VITALITY_GAIN;
@@ -111,6 +112,11 @@ public class RatesConfig
 	public static int LCOIN_MIN_QUANTITY;
 	public static int LCOIN_MAX_QUANTITY;
 	
+	/**
+	 * Loads all game rates from the configuration file.<br>
+	 * This method populates static variables with values from {@code Rates.ini}.<br>
+	 * It handles default values and specific logic for instance and karma rates.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(RATES_CONFIG_FILE);
@@ -151,8 +157,8 @@ public class RatesConfig
 		RATE_QUEST_REWARD_RECIPE = config.getFloat("RateQuestRewardRecipe", 1);
 		RATE_QUEST_REWARD_MATERIAL = config.getFloat("RateQuestRewardMaterial", 1);
 		RATE_RAIDBOSS_POINTS = config.getFloat("RateRaidbossPointsReward", 1);
-		RATE_VITALITY_EXP_MULTIPLIER = config.getFloat("RateVitalityExpMultiplier", 2);
-		RATE_LIMITED_SAYHA_GRACE_EXP_MULTIPLIER = config.getFloat("RateLimitedSayhaGraceExpMultiplier", 2);
+		SAYHA_GRACE_EXP = config.getInt("SayhaGraceExp", 300);
+		LIMITED_SAYHA_GRACE_EXP = config.getInt("LimitedSayhaGraceExp", 200);
 		VITALITY_MAX_ITEMS_ALLOWED = config.getInt("VitalityMaxItemsAllowed", 999);
 		if (VITALITY_MAX_ITEMS_ALLOWED == 0)
 		{

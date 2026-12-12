@@ -7,6 +7,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="weight" val="30" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39601" name="Soul Bottle" type="EtcItem">
 		<set name="icon" val="icon.etc_crystal_ball_silver_i00" />
@@ -15,6 +16,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="weight" val="30" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39602" name="Dimensional Antharas Shaper" type="Weapon">
 		<!-- Top-grade Dragon Weapon. <Passive Skill>. PvP Damage +30%, HP/ MP +100%, CP +200%, Atk. Spd. +1500, P. Critical Rate +500, Damage against dragons +300%. <Active Skill>. 1. Protection: For 2 min., Speed +100, invincible to debuffs. Consumes 1 unit of Dragon Blood. Cooldown is 10 min. 2. Antharas' Breath: Decreases nearby enemies' Atk./ Casting Spd. and Speed by 90% and slowly paralyzes them for 10 sec. Consumes 1 unit of Dragon Blood. Cooldown is 5 min. 3. Antharas' Tail Blow: Destroys nearby enemies' CP. Cooldown is 5 min. Cannot be used in the Olympiad or Ceremony of Chaos. Cannot be modified, crystallized, enchanted, or assigned an attribute. -->
@@ -31,6 +33,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2523</stat>
 			<stat type="mAtk">1257</stat>
@@ -62,6 +65,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -92,6 +96,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;10;0" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5678</stat>
 			<stat type="mAtk">1257</stat>
@@ -124,6 +129,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2307</stat>
 			<stat type="mAtk">1676</stat>
@@ -154,6 +160,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -184,6 +191,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;66;120" />
 		<set name="material" val="BRONZE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -216,6 +224,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -247,6 +256,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -278,6 +288,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -309,6 +320,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -340,6 +352,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2523</stat>
 			<stat type="mAtk">1257</stat>
@@ -372,6 +385,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -403,6 +417,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -434,6 +449,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;10;0" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5678</stat>
 			<stat type="mAtk">1257</stat>
@@ -467,6 +483,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2307</stat>
 			<stat type="mAtk">1676</stat>
@@ -499,6 +516,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2307</stat>
 			<stat type="mAtk">1676</stat>
@@ -532,6 +550,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2809</stat>
 			<stat type="mAtk">1843</stat>
@@ -565,6 +584,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2523</stat>
 			<stat type="mAtk">1257</stat>
@@ -597,6 +617,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;10;0" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5678</stat>
 			<stat type="mAtk">1257</stat>
@@ -629,6 +650,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -661,6 +683,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2307</stat>
 			<stat type="mAtk">1676</stat>
@@ -692,6 +715,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -723,6 +747,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5113</stat>
 			<stat type="mAtk">1257</stat>
@@ -755,6 +780,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -782,6 +808,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1902">
 			<player levelRange="1;84" />
 		</conditions>
@@ -800,6 +827,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1902">
 			<player levelRange="1;84" />
 		</conditions>
@@ -818,6 +846,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1902">
 			<player levelRange="1;84" />
 		</conditions>
@@ -837,6 +866,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1902">
 			<player levelRange="85;107" />
 		</conditions>
@@ -854,6 +884,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1902">
 			<player levelRange="85;107" />
 		</conditions>
@@ -1376,6 +1407,7 @@
 		<set name="weight" val="10" />
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hair2" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39685" name="Red Horns" additionalName="CHA (Event)" type="Armor">
 		<!-- CHA +3 when equipped. -->
@@ -1385,6 +1417,7 @@
 		<set name="weight" val="10" />
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hair2" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39686" name="9th Anniversary Rocket Gun Hat: Chain Fireworks" additionalName="LUC" type="Armor">
 		<!-- LUC +3 when equipped. -->
@@ -1394,6 +1427,7 @@
 		<set name="weight" val="10" />
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hairall" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39687" name="9th Anniversary Rocket Gun Hat: Chain Fireworks" additionalName="CHA" type="Armor">
 		<!-- CHA +3 when equipped. -->
@@ -1403,6 +1437,7 @@
 		<set name="weight" val="10" />
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hairall" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39688" name="Lady's Hairpin" additionalName="LUC" type="Armor">
 		<!-- LUC +3 when equipped. -->

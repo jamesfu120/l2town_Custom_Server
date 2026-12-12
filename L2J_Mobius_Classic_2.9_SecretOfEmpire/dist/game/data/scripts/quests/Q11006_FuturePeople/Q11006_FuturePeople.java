@@ -33,7 +33,7 @@ import quests.Q11005_PerfectLeatherArmor3.Q11005_PerfectLeatherArmor3;
 
 /**
  * Future People (11016)
- * @author Stayway
+ * @author Stayway, Mobius
  */
 public class Q11006_FuturePeople extends Quest
 {
@@ -89,6 +89,11 @@ public class Q11006_FuturePeople extends Quest
 			}
 			case "a_warrior.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2, true);
 				htmltext = event;
@@ -96,6 +101,11 @@ public class Q11006_FuturePeople extends Quest
 			}
 			case "a_knight.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(3, true);
 				htmltext = event;
@@ -103,6 +113,11 @@ public class Q11006_FuturePeople extends Quest
 			}
 			case "a_rogue.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(4, true);
 				htmltext = event;
@@ -110,6 +125,11 @@ public class Q11006_FuturePeople extends Quest
 			}
 			case "a_wizard.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(5, true);
 				htmltext = event;
@@ -117,6 +137,11 @@ public class Q11006_FuturePeople extends Quest
 			}
 			case "a_cleric.html": // Custom html
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(5, true);
 				htmltext = event;

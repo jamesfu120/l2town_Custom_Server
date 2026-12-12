@@ -29,12 +29,23 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to notify it of a successful equipment upgrade.<br>
+ * It contains the updated information for the {@code Item} after the upgrade process.
+ */
 public class ExUpgradeSystemNormalResult extends ServerPacket
 {
 	private final boolean _success;
 	private final EquipmentUpgradeHolder _upgrade;
 	private final Map<Integer, Item> _items;
 	
+	/**
+	 * Creates a new result packet for the equipment upgrade system.<br>
+	 * This constructor initializes the upgrade details, success status, and item map.
+	 * @param upgrade The {@code EquipmentUpgradeHolder} containing the upgrade data.
+	 * @param success A {@code boolean} indicating if the upgrade was successful.
+	 * @param items A {@code Map} of integers to {@code Item} objects representing the result items.
+	 */
 	public ExUpgradeSystemNormalResult(EquipmentUpgradeHolder upgrade, boolean success, Map<Integer, Item> items)
 	{
 		_upgrade = upgrade;

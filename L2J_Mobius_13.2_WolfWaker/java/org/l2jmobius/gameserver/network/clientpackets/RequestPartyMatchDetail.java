@@ -23,22 +23,24 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoom;
 import org.l2jmobius.gameserver.managers.MatchingRoomManager;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * This packet is sent by the client to request specific details about a party match.<br>
+ * It allows the server to provide information regarding a {@code MatchingRoom}.
  * @author Mobius
  */
 public class RequestPartyMatchDetail extends ClientPacket
 {
 	private int _roomId;
 	private int _location;
-	private int _level;
 	
 	@Override
 	protected void readImpl()
 	{
 		_roomId = readInt();
 		_location = readInt();
-		_level = readInt();
+		readInt(); // The level filter combo index, not a character level, so the player's own level is used below.
 	}
 	
 	@Override
@@ -50,15 +52,25 @@ public class RequestPartyMatchDetail extends ClientPacket
 			return;
 		}
 		
+		// A cursed weapon owner cannot use party matching.
+		if (player.isCursedWeaponEquipped())
+		{
+			return;
+		}
+		
 		if (player.isInMatchingRoom())
 		{
 			return;
 		}
 		
-		final MatchingRoom room = _roomId > 0 ? MatchingRoomManager.getInstance().getPartyMathchingRoom(_roomId) : MatchingRoomManager.getInstance().getPartyMathchingRoom(_location, _level);
+		final MatchingRoom room = _roomId > 0 ? MatchingRoomManager.getInstance().getPartyMathchingRoom(_roomId) : MatchingRoomManager.getInstance().getPartyMathchingRoom(_location, player.getLevel());
 		if (room != null)
 		{
 			room.addMember(player);
+		}
+		else
+		{
+			player.sendPacket(SystemMessageId.THE_PARTY_ROOM_IS_NOT_FOUND);
 		}
 	}
 }

@@ -22,26 +22,34 @@ package ai.areas.Hellbound;
 
 import java.util.Calendar;
 
-import org.l2jmobius.commons.threads.ThreadPool;
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Manages the teleportation zones specifically for the {@code IvoryTower} area.<br>
+ * This class handles the logic for moving players between designated points within this zone.
  * @author Mobius
  */
 public class IvoryTowerTeleportZones extends Script
 {
 	private static final int HOURS_24 = 86400000;
 	
-	private static final String[] ZONE_NAMES =
+	private static final ZoneType[] ZONES =
 	{
-		"hellbound_tp_1",
-		"hellbound_tp_2",
-		"hellbound_tp_3",
-		"hellbound_tp_4"
+		ZoneManager.getInstance().getZoneByName("hellbound_tp_1"),
+		ZoneManager.getInstance().getZoneByName("hellbound_tp_2"),
+		ZoneManager.getInstance().getZoneByName("hellbound_tp_3"),
+		ZoneManager.getInstance().getZoneByName("hellbound_tp_4")
 	};
 	
+	/**
+	 * Initializes the teleport zones for the Ivory Tower.<br>
+	 * This constructor sets up a recurring task to check the time and day.<br>
+	 * It ensures that specific zones are enabled only on Saturdays between 10:00 and 22:00.
+	 */
 	private IvoryTowerTeleportZones()
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -65,9 +73,34 @@ public class IvoryTowerTeleportZones extends Script
 		}
 		
 		// Schedule task to check if it is Saturday.
-		ThreadPool.scheduleAtFixedRate(this::checkCondition, calendar.getTimeInMillis() - System.currentTimeMillis(), HOURS_24 * 7); // Check every week.
+		// Check every seven days.
+		startScriptTimer("CHECK_CONDITION", calendar.getTimeInMillis() - System.currentTimeMillis(), HOURS_24 * 7);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CHECK_CONDITION":
+			{
+				checkCondition();
+				break;
+			}
+			case "DISABLE_ZONES":
+			{
+				disableZones();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Checks if the current time is within the allowed window.<br>
+	 * This method verifies if today is {@code Saturday}.<br>
+	 * It also checks if the hour is between {@code 10} and {@code 22}.<br>
+	 * If both conditions are met, it calls {@code enableZones} and {@code closeZones}.
+	 */
 	private void checkCondition()
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -78,6 +111,11 @@ public class IvoryTowerTeleportZones extends Script
 		}
 	}
 	
+	/**
+	 * Schedules the closure of specific zones.<br>
+	 * This method sets a timer to call {@code disableZones}.<br>
+	 * The task is scheduled for 22:00:00 based on the current system time.
+	 */
 	private void closeZones()
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -86,14 +124,17 @@ public class IvoryTowerTeleportZones extends Script
 		calendar.set(Calendar.MINUTE, 0);
 		calendar.set(Calendar.SECOND, 0);
 		calendar.set(Calendar.MILLISECOND, 0);
-		ThreadPool.schedule(this::disableZones, calendar.getTimeInMillis() - System.currentTimeMillis());
+		startScriptTimer("DISABLE_ZONES", calendar.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Activates the teleport zones defined in {@code ZONES}.<br>
+	 * It iterates through each name and sets its state to {@code true} via {@code ZoneManager}.
+	 */
 	private void enableZones()
 	{
-		for (String name : ZONE_NAMES)
+		for (ZoneType zone : ZONES)
 		{
-			final ZoneType zone = ZoneManager.getInstance().getZoneByName(name);
 			if (zone != null)
 			{
 				zone.setEnabled(true);
@@ -101,11 +142,15 @@ public class IvoryTowerTeleportZones extends Script
 		}
 	}
 	
+	/**
+	 * Disables all teleport zones defined in the {@code ZONES} array.<br>
+	 * It iterates through each name and sets its {@code ZoneType} status to {@code false}.<br>
+	 * This method ensures that specific areas are no longer active.
+	 */
 	private void disableZones()
 	{
-		for (String name : ZONE_NAMES)
+		for (ZoneType zone : ZONES)
 		{
-			final ZoneType zone = ZoneManager.getInstance().getZoneByName(name);
 			if (zone != null)
 			{
 				zone.setEnabled(false);
@@ -113,6 +158,11 @@ public class IvoryTowerTeleportZones extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code IvoryTowerTeleportZones} class.<br>
+	 * It initializes a new instance of the script to start the zone logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new IvoryTowerTeleportZones();

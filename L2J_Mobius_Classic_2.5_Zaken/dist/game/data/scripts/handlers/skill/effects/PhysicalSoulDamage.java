@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
@@ -31,9 +35,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Physical soul damage effect implementation.<br>
- * <b>Note</b>: Initial formula taken from PhysicalDamage.
- * @author Adry_85, Nik
+ * This class handles the application of physical soul damage to a target.<br>
+ * It uses an initial formula derived from {@code PhysicalDamage}.
+ * @author Adry_85, Nik, CostyKiller
  */
 public class PhysicalSoulDamage extends AbstractEffect
 {
@@ -42,6 +46,12 @@ public class PhysicalSoulDamage extends AbstractEffect
 	private final boolean _ignoreShieldDefence;
 	private final boolean _overHit;
 	
+	/**
+	 * Creates a new instance of {@code PhysicalSoulDamage}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts power, critical chance, and other boolean flags.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public PhysicalSoulDamage(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -55,24 +65,51 @@ public class PhysicalSoulDamage extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * This method checks if the {@code effector} fails to evade the attack from the {@code skill}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant physical soul damage effect.<br>
+	 * This method calculates and applies damage based on the effector's stats and souls consumed.<br>
+	 * It also handles special mechanics like fake death, overhit, and shield defense.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -140,28 +177,28 @@ public class PhysicalSoulDamage extends AbstractEffect
 			final double randomMod = effector.getRandomDamageMultiplier();
 			
 			// Skill specific mods.
-			final double weaponMod = effector.getAttackType().isRanged() ? 70 : 77;
+			final boolean isRanged = effector.getAttackType().isRanged();
+			final double weaponMod = isRanged ? 70 : 77;
 			final double power = _power + effector.getStat().getValue(Stat.SKILL_POWER_ADD, 0);
-			final double rangedBonus = effector.getAttackType().isRanged() ? attack + power : 0;
+			final double rangedBonus = isRanged ? attack + power : 0;
 			final double critMod = critical ? Formulas.calcCritDamage(effector, effected, skill) : 1;
 			double ssmod = 1;
 			if (skill.useSoulShot())
 			{
 				if (effector.isChargedShot(ShotType.SOULSHOTS))
 				{
-					ssmod = Math.max(1, 2 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100)); // 2.04 for dual weapon?
+					ssmod = Math.max(1, 2 * effector.getStat().getValue(Stat.SHOTS_BONUS)); // 2.04 for dual weapon?
 				}
 				else if (effector.isChargedShot(ShotType.BLESSED_SOULSHOTS))
 				{
-					ssmod = Math.max(1, 4 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100));
+					ssmod = Math.max(1, 4 * effector.getStat().getValue(Stat.SHOTS_BONUS));
 				}
 			}
 			
 			final double soulsMod = 1 + (souls * 0.048); // Souls Formula (each soul increase +4.8%)
 			
-			// ...................____________Melee Damage_____________......................................___________________Ranged Damage____________________
-			// ATTACK CALCULATION 77 * ((pAtk * lvlMod) + power) / pdef            RANGED ATTACK CALCULATION 70 * ((pAtk * lvlMod) + power + patk + power) / pdef
-			// ```````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^``````````````````````````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+			// Melee damage is calculated as 77 * ((pAtk * lvlMod) + power) / pdef, while ranged attack damage is calculated as 70 * ((pAtk * lvlMod) + power + patk + power) / pdef.
+			// `^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^``^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 			final double baseMod = (weaponMod * ((attack * effector.getLevelMod()) + power + rangedBonus)) / defence;
 			damage = baseMod * soulsMod * ssmod * critMod * weaponTraitMod * generalTraitMod * weaknessMod * attributeMod * pvpPveMod * randomMod;
 			damage *= effector.getStat().getValue(Stat.PHYSICAL_SKILL_POWER, 1);

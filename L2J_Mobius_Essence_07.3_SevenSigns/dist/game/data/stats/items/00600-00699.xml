@@ -406,6 +406,7 @@
 		<set name="weight" val="100" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="price" val="1000" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="687" name="Darin's Letter" type="EtcItem">
 		<!-- The love letter that Darin has written to Roxxy. Darin has asked you to deliver this letter to Gatekeeper Roxxy. -->
@@ -417,6 +418,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="688" name="Roxxy's Kerchief" type="EtcItem">
 		<!-- Roxxy's handkerchief, a reply to Darin's letter. Take it to Darin. -->
@@ -428,6 +430,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="689" name="Poetry Book" type="EtcItem">
 		<!-- Poetry book treasured by Arujien. The book contains poems that he Has written. Take this to Greenis. -->
@@ -439,6 +442,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="690" name="Lyrics Book" type="EtcItem">
 		<!-- The lyrics book of Herbiel. -->
@@ -450,6 +454,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="691" name="Romance Novel" type="EtcItem">
 		<!-- Romance novel -->
@@ -461,6 +466,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="692" name="Arujien's Letter" type="EtcItem">
 		<!-- Arujien's letter. -->
@@ -472,6 +478,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="693" name="Greenis' Letter" type="EtcItem">
 		<!-- Greenis' letter, in which she refuses Arujien's love. Take it to Arujien. -->
@@ -483,6 +490,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="694" name="Ingredient List" type="EtcItem">
 		<!-- List of ingredients: 3 omen Onyx Beast Bloods, 2 Mana Seeker husks, 2 Gargoyle horns -->
@@ -494,6 +502,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="695" name="Onyx Beast's Blood" type="EtcItem">
 		<!-- The blood of an Onyx Beast. -->
@@ -506,6 +515,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="696" name="Mana Seeker's Husk" type="EtcItem">
 		<!-- A husk of a Mana Seeker. -->
@@ -518,6 +528,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="697" name="Gargoyle's Horn" type="EtcItem">
 		<!-- A horn of a Gargoyle. -->
@@ -530,6 +541,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="698" name="Gilbert's List" type="EtcItem">
 		<!-- A list of monsters to eliminate: Orcs, Hobgoblins, Walking Fungi. -->
@@ -541,6 +553,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="699" name="Orc's Nose" type="EtcItem">
 		<!-- An Orc's nose. -->
@@ -553,5 +566,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

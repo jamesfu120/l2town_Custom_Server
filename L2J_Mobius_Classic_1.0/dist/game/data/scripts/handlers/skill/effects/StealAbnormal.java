@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Steal Abnormal effect implementation.
+ * This class handles the logic for the {@code StealAbnormal} effect.<br>
+ * It manages how abnormal status effects are transferred between entities.
  * @author Adry_85, Zoey76
  */
 public class StealAbnormal extends AbstractEffect
@@ -40,6 +41,12 @@ public class StealAbnormal extends AbstractEffect
 	private final int _rate;
 	private final int _max;
 	
+	/**
+	 * Creates a new {@code StealAbnormal} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the dispel slot, rate, and maximum limits.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public StealAbnormal(StatSet params)
 	{
 		_slot = params.getEnum("slot", DispelSlotType.class, DispelSlotType.BUFF);
@@ -47,18 +54,37 @@ public class StealAbnormal extends AbstractEffect
 		_max = params.getInt("max", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this specific effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.STEAL_ABNORMAL;
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of stealing abnormal status from a target.<br>
+	 * This method transfers specific buffs from the {@code effected} creature to the {@code effector}.<br>
+	 * It only applies if the {@code effected} creature is a player and different from the {@code effector}.
+	 * @param effector The creature that performs the action.
+	 * @param effected The creature from whom the effect is stolen.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

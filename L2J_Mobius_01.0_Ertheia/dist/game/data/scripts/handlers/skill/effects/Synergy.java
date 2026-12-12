@@ -26,6 +26,7 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
@@ -37,7 +38,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Synergy effect implementation.
+ * This class handles the logic for the {@code Synergy} skill effect.<br>
+ * It manages how specific skills interact to produce combined benefits or behaviors.
  */
 public class Synergy extends AbstractEffect
 {
@@ -47,6 +49,12 @@ public class Synergy extends AbstractEffect
 	private final int _skillLevelScaleTo;
 	private final int _minSlot;
 	
+	/**
+	 * Creates a new instance of the {@code Synergy} effect.<br>
+	 * This constructor initializes all required fields from the provided data set.<br>
+	 * It parses slot requirements and sets the scaling values for the synergy logic.
+	 * @param params The {@code StatSet} containing configuration values for this effect.
+	 */
 	public Synergy(StatSet params)
 	{
 		final String requiredSlots = params.getString("requiredSlots", null);
@@ -83,6 +91,16 @@ public class Synergy extends AbstractEffect
 		setTicks(params.getInt("ticks"));
 	}
 	
+	/**
+	 * Checks if the synergy effect should be applied during an action.<br>
+	 * It verifies if the {@code effector} meets the required abnormal types.<br>
+	 * It also checks if the optional abnormal type count meets the minimum threshold.
+	 * @param effector The creature casting or triggering the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being executed.
+	 * @param item The item associated with the action.
+	 * @return {@code true} if the skill is a toggle, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -117,10 +135,11 @@ public class Synergy extends AbstractEffect
 				final WorldObject target = partyBuffSkill.getTarget(effector, effected, false, false, false);
 				if ((target != null) && target.isCreature())
 				{
-					final BuffInfo abnormalBuffInfo = effector.getEffectList().getFirstBuffInfoByAbnormalType(partyBuffSkill.getAbnormalType());
+					final EffectList effectList = effector.getEffectList();
+					final BuffInfo abnormalBuffInfo = effectList.getFirstBuffInfoByAbnormalType(partyBuffSkill.getAbnormalType());
 					if ((abnormalBuffInfo != null) && (abnormalBuffInfo.getSkill().getAbnormalLevel() != (abnormalCount - 1)))
 					{
-						effector.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, _partyBuffSkillId);
+						effectList.stopSkillEffects(SkillFinishType.REMOVED, _partyBuffSkillId);
 					}
 					else
 					{

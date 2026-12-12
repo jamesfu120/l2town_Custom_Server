@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles a request from the client to surrender an ongoing pledge war.<br>
+ * This packet triggers the logic to end the current {@code ClanWar} and notify all involved participants.
  * @author Mobius
  */
 public class RequestSurrenderPledgeWar extends ClientPacket

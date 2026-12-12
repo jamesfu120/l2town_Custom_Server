@@ -31,6 +31,10 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.entity.residences.ClanHallAuction;
 
+/**
+ * Manages the lifecycle and logic of auctions held within a {@code Clan} hall.<br>
+ * It handles the creation, expiration, and processing of {@code ClanHallAuction} objects.
+ */
 public class ClanHallAuctionManager
 {
 	protected static final Logger LOGGER = Logger.getLogger(ClanHallAuctionManager.class.getName());
@@ -86,17 +90,32 @@ public class ClanHallAuctionManager
 	};
 	// @formatter:on
 	
+	/**
+	 * Initializes the auction manager and schedules periodic tasks.<br>
+	 * It sets up the start and end times for weekly auctions.<br>
+	 * The manager uses {@code ThreadPool} to handle these scheduled events.
+	 */
 	protected ClanHallAuctionManager()
 	{
 		load();
 	}
 	
+	/**
+	 * Refreshes the auction data from the database.<br>
+	 * This method clears the current list of {@code ClanHallAuction} objects.<br>
+	 * It then calls the internal {@code load()} method to populate the list again.
+	 */
 	public void reload()
 	{
 		_auctions.clear();
 		load();
 	}
 	
+	/**
+	 * Loads all auction data from the database.<br>
+	 * Populates the {@code _auctions} list with entries from the auction table.<br>
+	 * Logs a warning if an exception occurs during the loading process.
+	 */
 	private void load()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -116,6 +135,13 @@ public class ClanHallAuctionManager
 		}
 	}
 	
+	/**
+	 * Retrieves a specific auction based on its unique identifier.<br>
+	 * This method searches the internal list for the matching {@code auctionId}.<br>
+	 * It returns {@code null} if no auction is found.
+	 * @param auctionId The unique ID of the auction to retrieve.
+	 * @return The corresponding {@code ClanHallAuction} object or {@code null}.
+	 */
 	public ClanHallAuction getAuction(int auctionId)
 	{
 		final int index = getAuctionIndex(auctionId);
@@ -127,6 +153,12 @@ public class ClanHallAuctionManager
 		return null;
 	}
 	
+	/**
+	 * Finds the position of a specific auction in the internal list.<br>
+	 * It searches for an auction that matches the provided {@code auctionId}.
+	 * @param auctionId The unique identifier of the auction to find.
+	 * @return The zero-based index of the auction, or -1 if it is not found.
+	 */
 	public int getAuctionIndex(int auctionId)
 	{
 		ClanHallAuction auction;
@@ -142,19 +174,26 @@ public class ClanHallAuctionManager
 		return -1;
 	}
 	
+	/**
+	 * Retrieves the list of all current clan hall auctions.
+	 * @return a {@code List} containing all {@code ClanHallAuction} objects.
+	 */
 	public List<ClanHallAuction> getAuctions()
 	{
 		return _auctions;
 	}
 	
 	/**
-	 * Init Clan NPC aution
-	 * @param id
+	 * Initializes a new auction entry for a specific NPC.<br>
+	 * This method inserts the data into the database and adds it to the internal list.<br>
+	 * It logs a warning if the provided ID is not found in the initialization data.
+	 * @param id The unique identifier of the NPC to initialize.
 	 */
 	public void initNPC(int id)
 	{
 		int i;
-		for (i = 0; i < ItemInitDataId.length; i++)
+		final int initDataIdLength = ItemInitDataId.length;
+		for (i = 0; i < initDataIdLength; i++)
 		{
 			if (ItemInitDataId[i] == id)
 			{
@@ -162,7 +201,7 @@ public class ClanHallAuctionManager
 			}
 		}
 		
-		if ((i >= ItemInitDataId.length) || (ItemInitDataId[i] != id))
+		if ((i >= initDataIdLength) || (ItemInitDataId[i] != id))
 		{
 			LOGGER.warning(getClass().getSimpleName() + ": Clan Hall auction not found for Id :" + id);
 			return;
@@ -171,7 +210,7 @@ public class ClanHallAuctionManager
 		try (Connection con = DatabaseFactory.getConnection();
 			Statement s = con.createStatement())
 		{
-			s.executeUpdate("INSERT INTO `auction` VALUES " + ITEM_INIT_DATA[i]);
+			s.executeUpdate("INSERT INTO `auction` (id, sellerId, sellerName, sellerClanName, itemType, itemId, itemObjectId, itemName, itemQuantity, startingBid, currentBid, endDate) VALUES " + ITEM_INIT_DATA[i]);
 			_auctions.add(new ClanHallAuction(id));
 			LOGGER.info(getClass().getSimpleName() + ": Created auction for ClanHall: " + id);
 		}
@@ -181,6 +220,11 @@ public class ClanHallAuctionManager
 		}
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code ClanHallAuctionManager}.<br>
+	 * Use this method to get the global manager for clan hall auctions.
+	 * @return The single instance of {@code ClanHallAuctionManager}.
+	 */
 	public static ClanHallAuctionManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

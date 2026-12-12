@@ -37,6 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the logic for the Grace NPC in Giran.<br>
+ * This script manages interactions and dialogue sequences for this specific area.<br>
+ * It allows players to interact with the {@code Npc} to receive information or items.
  * @author Index
  */
 public class Grace extends Script
@@ -54,6 +57,10 @@ public class Grace extends Script
 	private static final int BUFF_CHANCE = 30;
 	private static Npc _graceNpc;
 	
+	/**
+	 * Initializes the {@code Grace} script.<br>
+	 * Registers the NPC and talk IDs for this script.
+	 */
 	private Grace()
 	{
 		addStartNpc(GRACE);
@@ -61,6 +68,15 @@ public class Grace extends Script
 		addTalkId(GRACE);
 	}
 	
+	/**
+	 * Handles specific events triggered by the script.<br>
+	 * This method checks for the {@code GRACE_BLESSING} event and sends a confirmation dialog to the player.<br>
+	 * It also manages the reference to the active {@code Npc}.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the script.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -82,6 +98,13 @@ public class Grace extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method sends the first HTML message to the player.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -90,6 +113,12 @@ public class Grace extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when a player answers a dialogue from this NPC.<br>
+	 * It checks if the player accepted the luck buff offer and pays the required cost.<br>
+	 * If all conditions are met, it triggers the corresponding skill on the player.
+	 * @param event The {@code OnPlayerDlgAnswer} event containing the player's response.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_DLG_ANSWER)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerDlgAnswer(OnPlayerDlgAnswer event)
@@ -132,6 +161,11 @@ public class Grace extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Grace} class.<br>
+	 * It initializes a new instance of the {@code Grace} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Grace();

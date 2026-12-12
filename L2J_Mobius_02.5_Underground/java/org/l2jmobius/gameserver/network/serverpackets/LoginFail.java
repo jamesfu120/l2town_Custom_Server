@@ -24,9 +24,13 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a login attempt fails.<br>
+ * It informs the user that they cannot enter the game due to invalid credentials or other errors.
+ * @author Mobius
+ */
 public class LoginFail extends ServerPacket
 {
-	// TODO: Enum
 	public static final int NO_TEXT = 0;
 	public static final int SYSTEM_ERROR_LOGIN_LATER = 1;
 	public static final int PASSWORD_DOES_NOT_MATCH_THIS_ACCOUNT = 2;
@@ -42,7 +46,9 @@ public class LoginFail extends ServerPacket
 	private final int _reason;
 	
 	/**
-	 * @param reason
+	 * Creates a new {@code LoginFail} packet.<br>
+	 * This packet informs the client that login was unsuccessful.
+	 * @param reason The specific error code for the failed login.
 	 */
 	public LoginFail(int reason)
 	{

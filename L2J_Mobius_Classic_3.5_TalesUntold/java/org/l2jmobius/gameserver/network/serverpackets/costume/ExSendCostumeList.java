@@ -30,17 +30,29 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Sends a list of available costumes to the client.<br>
+ * This packet is used to synchronize costume data with the user interface.
  * @author JoeAlisson
  */
 public class ExSendCostumeList extends ServerPacket
 {
 	private final Collection<CostumeTable> _costumes;
 	
+	/**
+	 * Creates a new {@code ExSendCostumeList} packet for a single costume.<br>
+	 * This constructor wraps the provided {@code CostumeTable} into a set.
+	 * @param playerCostume The {@code CostumeTable} to be included in the packet.
+	 */
 	public ExSendCostumeList(CostumeTable playerCostume)
 	{
 		_costumes = Set.of(playerCostume);
 	}
 	
+	/**
+	 * Creates a new {@code ExSendCostumeList} packet.<br>
+	 * This constructor initializes the list of costumes to be sent.
+	 * @param costumes A {@code Set} of {@code CostumeTable} objects to include in the packet.
+	 */
 	public ExSendCostumeList(Set<CostumeTable> costumes)
 	{
 		_costumes = costumes;

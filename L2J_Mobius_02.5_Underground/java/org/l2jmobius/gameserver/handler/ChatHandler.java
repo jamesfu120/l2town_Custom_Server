@@ -22,7 +22,8 @@ import java.util.Map;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * This class handles all chat handlers
+ * This class manages the processing of various chat messages within the game.<br>
+ * It acts as a central handler for different {@code ChatType} actions.
  * @author durgus
  */
 public class ChatHandler implements IHandler<IChatHandler, ChatType>
@@ -30,15 +31,18 @@ public class ChatHandler implements IHandler<IChatHandler, ChatType>
 	private final Map<ChatType, IChatHandler> _datatable = new EnumMap<>(ChatType.class);
 	
 	/**
-	 * Singleton constructor
+	 * Private constructor for the {@code ChatHandler} singleton.<br>
+	 * This prevents other classes from creating new instances of this class.
 	 */
 	protected ChatHandler()
 	{
 	}
 	
 	/**
-	 * Register a new chat handler
-	 * @param handler
+	 * Registers a new chat handler into the system.<br>
+	 * This method maps each {@code ChatType} to the provided {@code IChatHandler}.<br>
+	 * It ensures that all supported types for the handler are correctly stored.
+	 * @param handler The {@code IChatHandler} instance to register.
 	 */
 	@Override
 	public void registerHandler(IChatHandler handler)
@@ -49,6 +53,12 @@ public class ChatHandler implements IHandler<IChatHandler, ChatType>
 		}
 	}
 	
+	/**
+	 * Removes a specific {@code IChatHandler} from the internal registry.<br>
+	 * This method clears all {@code ChatType} entries associated with the provided handler.<br>
+	 * It ensures thread safety by using the {@code synchronized} keyword.
+	 * @param handler The {@code IChatHandler} instance to be removed.
+	 */
 	@Override
 	public synchronized void removeHandler(IChatHandler handler)
 	{
@@ -59,9 +69,10 @@ public class ChatHandler implements IHandler<IChatHandler, ChatType>
 	}
 	
 	/**
-	 * Get the chat handler for the given chat type
-	 * @param chatType
-	 * @return
+	 * Retrieves the specific handler for a given chat type.<br>
+	 * This method looks up the handler in the internal data table.
+	 * @param chatType The {@code ChatType} to look up.
+	 * @return The corresponding {@code IChatHandler} or {@code null} if not found.
 	 */
 	@Override
 	public IChatHandler getHandler(ChatType chatType)
@@ -70,8 +81,9 @@ public class ChatHandler implements IHandler<IChatHandler, ChatType>
 	}
 	
 	/**
-	 * Returns the size
-	 * @return
+	 * Returns the total number of registered handlers.<br>
+	 * This count includes all entries in the internal {@code Map}.
+	 * @return The number of active handlers.
 	 */
 	@Override
 	public int size()
@@ -79,6 +91,12 @@ public class ChatHandler implements IHandler<IChatHandler, ChatType>
 		return _datatable.size();
 	}
 	
+	/**
+	 * Provides the global instance of the {@code ChatHandler}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the chat handling system from anywhere in the code.
+	 * @return The single instance of {@code ChatHandler}.
+	 */
 	public static ChatHandler getInstance()
 	{
 		return SingletonHolder.INSTANCE;

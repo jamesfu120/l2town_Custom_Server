@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the different types of storage used for skill-related data.<br>
+ * This enumeration helps identify where specific skill information is persisted or cached.
  * @author Sdw
  */
 public enum StorageType

@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.siege;
 
 /**
+ * Defines the different types of guards available during siege mechanics.<br>
+ * This enum is used to categorize and identify specific guard behaviors or roles.
  * @author St3eT
  */
 public enum SiegeGuardType

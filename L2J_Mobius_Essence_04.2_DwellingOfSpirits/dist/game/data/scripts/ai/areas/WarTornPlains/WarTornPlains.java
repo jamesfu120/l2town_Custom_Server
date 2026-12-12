@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Cave Maiden, Keeper AI.
+ * Defines the AI behavior for the Cave Maiden and Keeper NPCs.<br>
+ * This script manages their actions within the {@code WarTornPlains} area.
  * @author proGenitor
  */
 public class WarTornPlains extends Script
@@ -43,11 +44,24 @@ public class WarTornPlains extends Script
 	// Guard
 	private static final int FIERCE_GUARD = 22103;
 	
+	/**
+	 * Private constructor for the {@code WarTornPlains} class.<br>
+	 * This constructor initializes the script and registers specific monster IDs.<br>
+	 * It ensures that the required NPCs are correctly handled by the system.
+	 */
 	private WarTornPlains()
 	{
 		addKillId(GRAVEYARD_WANDERER, ARCHER_OF_GREED, HATAR_RATMAN_THIEF, HATAR_RATMAN_BOSS, HATAR_HANISHEE, DEPRIVE, TAIK_ORC_SUPPLY);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for spawning new entities.<br>
+	 * The action occurs based on a random chance.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -60,6 +74,11 @@ public class WarTornPlains extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code WarTornPlains} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new WarTornPlains();

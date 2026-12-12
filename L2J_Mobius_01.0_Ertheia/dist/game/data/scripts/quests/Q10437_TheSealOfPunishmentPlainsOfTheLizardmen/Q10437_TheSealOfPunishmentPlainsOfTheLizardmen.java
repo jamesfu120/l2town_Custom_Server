@@ -88,6 +88,11 @@ public class Q10437_TheSealOfPunishmentPlainsOfTheLizardmen extends Quest
 			}
 			case "32742-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

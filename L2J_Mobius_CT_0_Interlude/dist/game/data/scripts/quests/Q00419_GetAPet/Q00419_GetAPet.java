@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Get A Pet (419)
+ * @author Skache
+ */
 public class Q00419_GetAPet extends Quest
 {
 	// NPCs
@@ -55,25 +59,38 @@ public class Q00419_GetAPet extends Quest
 	// Reward
 	private static final int WOLF_COLLAR = 2375;
 	
-	// Droplist
+	// Misc
+	private static final int MIN_LEVEL = 15;
+	private static final int REQUIRED_PROOFS = 50;
+	private static final int DROP_CHANCE_MAX = 1000000;
+	private static final String QUIZ_QUESTIONS = "20 21 22 23 24 25 26 27 28 29 30 31 32 33";
+	private static final int QUIZ_ANSWERS = 10;
+	
+	// Animal Lovers Association members, stored as flags of the progress variable.
+	private static final int MET_BELLA = 1;
+	private static final int MET_METTY = 2;
+	private static final int MET_ELLIE = 4;
+	private static final int MET_ALL_MEMBERS = MET_BELLA | MET_METTY | MET_ELLIE;
+	
+	// Droplist, mapped as npc id to proof, required list and chance.
 	private static final Map<Integer, int[]> DROPLIST = new HashMap<>();
 	static
 	{
 		// @formatter:off
-		DROPLIST.put(20103, new int[]{BLOODY_FANG, 600000});
-		DROPLIST.put(20106, new int[]{BLOODY_FANG, 750000});
-		DROPLIST.put(20108, new int[]{BLOODY_FANG, 1000000});
-		DROPLIST.put(20460, new int[]{BLOODY_CLAW, 600000});
-		DROPLIST.put(20308, new int[]{BLOODY_CLAW, 750000});
-		DROPLIST.put(20466, new int[]{BLOODY_CLAW, 1000000});
-		DROPLIST.put(20025, new int[]{BLOODY_NAIL, 600000});
-		DROPLIST.put(20105, new int[]{BLOODY_NAIL, 750000});
-		DROPLIST.put(20034, new int[]{BLOODY_NAIL, 1000000});
-		DROPLIST.put(20474, new int[]{BLOODY_KASHA_FANG, 600000});
-		DROPLIST.put(20476, new int[]{BLOODY_KASHA_FANG, 750000});
-		DROPLIST.put(20478, new int[]{BLOODY_KASHA_FANG, 1000000});
-		DROPLIST.put(20403, new int[]{BLOODY_TARANTULA_NAIL, 750000});
-		DROPLIST.put(20508, new int[]{BLOODY_TARANTULA_NAIL, 1000000});
+		DROPLIST.put(20103, new int[]{BLOODY_FANG, ANIMAL_SLAYER_LIST_1, 600000});
+		DROPLIST.put(20106, new int[]{BLOODY_FANG, ANIMAL_SLAYER_LIST_1, 750000});
+		DROPLIST.put(20108, new int[]{BLOODY_FANG, ANIMAL_SLAYER_LIST_1, 1000000});
+		DROPLIST.put(20460, new int[]{BLOODY_CLAW, ANIMAL_SLAYER_LIST_2, 600000});
+		DROPLIST.put(20308, new int[]{BLOODY_CLAW, ANIMAL_SLAYER_LIST_2, 750000});
+		DROPLIST.put(20466, new int[]{BLOODY_CLAW, ANIMAL_SLAYER_LIST_2, 1000000});
+		DROPLIST.put(20025, new int[]{BLOODY_NAIL, ANIMAL_SLAYER_LIST_3, 600000});
+		DROPLIST.put(20105, new int[]{BLOODY_NAIL, ANIMAL_SLAYER_LIST_3, 750000});
+		DROPLIST.put(20034, new int[]{BLOODY_NAIL, ANIMAL_SLAYER_LIST_3, 1000000});
+		DROPLIST.put(20474, new int[]{BLOODY_KASHA_FANG, ANIMAL_SLAYER_LIST_4, 600000});
+		DROPLIST.put(20476, new int[]{BLOODY_KASHA_FANG, ANIMAL_SLAYER_LIST_4, 750000});
+		DROPLIST.put(20478, new int[]{BLOODY_KASHA_FANG, ANIMAL_SLAYER_LIST_4, 1000000});
+		DROPLIST.put(20403, new int[]{BLOODY_TARANTULA_NAIL, ANIMAL_SLAYER_LIST_5, 750000});
+		DROPLIST.put(20508, new int[]{BLOODY_TARANTULA_NAIL, ANIMAL_SLAYER_LIST_5, 1000000});
 		// @formatter:on
 	}
 	
@@ -100,20 +117,67 @@ public class Q00419_GetAPet extends Quest
 		{
 			case "task":
 			{
-				final int race = player.getRace().ordinal();
-				htmltext = "30731-0" + (race + 4) + ".htm";
+				if (!st.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				final int slayerList;
+				switch (player.getRace())
+				{
+					case HUMAN:
+					{
+						htmltext = "30731-04.htm";
+						slayerList = ANIMAL_SLAYER_LIST_1;
+						break;
+					}
+					case ELF:
+					{
+						htmltext = "30731-05.htm";
+						slayerList = ANIMAL_SLAYER_LIST_2;
+						break;
+					}
+					case DARK_ELF:
+					{
+						htmltext = "30731-06.htm";
+						slayerList = ANIMAL_SLAYER_LIST_3;
+						break;
+					}
+					case ORC:
+					{
+						htmltext = "30731-07.htm";
+						slayerList = ANIMAL_SLAYER_LIST_4;
+						break;
+					}
+					case DWARF:
+					{
+						htmltext = "30731-08.htm";
+						slayerList = ANIMAL_SLAYER_LIST_5;
+						break;
+					}
+					default:
+					{
+						return null;
+					}
+				}
+				
 				st.startQuest();
-				giveItems(player, ANIMAL_SLAYER_LIST_1 + race, 1);
+				giveItems(player, slayerList, 1);
 				break;
 			}
 			case "30731-12.htm":
 			{
+				if (!st.isStarted())
+				{
+					return null;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				takeItems(player, ANIMAL_SLAYER_LIST_1, 1);
-				takeItems(player, ANIMAL_SLAYER_LIST_2, 1);
-				takeItems(player, ANIMAL_SLAYER_LIST_3, 1);
-				takeItems(player, ANIMAL_SLAYER_LIST_4, 1);
-				takeItems(player, ANIMAL_SLAYER_LIST_5, 1);
+				takeItems(player, ANIMAL_SLAYER_LIST_1, -1);
+				takeItems(player, ANIMAL_SLAYER_LIST_2, -1);
+				takeItems(player, ANIMAL_SLAYER_LIST_3, -1);
+				takeItems(player, ANIMAL_SLAYER_LIST_4, -1);
+				takeItems(player, ANIMAL_SLAYER_LIST_5, -1);
 				takeItems(player, BLOODY_FANG, -1);
 				takeItems(player, BLOODY_CLAW, -1);
 				takeItems(player, BLOODY_NAIL, -1);
@@ -122,48 +186,38 @@ public class Q00419_GetAPet extends Quest
 				giveItems(player, ANIMAL_LOVER_LIST, 1);
 				break;
 			}
-			case "30256-03.htm":
-			{
-				st.set("progress", String.valueOf(st.getInt("progress") | 1));
-				if (st.getInt("progress") == 7)
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				}
-				break;
-			}
-			case "30072-02.htm":
-			{
-				st.set("progress", String.valueOf(st.getInt("progress") | 2));
-				if (st.getInt("progress") == 7)
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				}
-				break;
-			}
-			case "30091-02.htm":
-			{
-				st.set("progress", String.valueOf(st.getInt("progress") | 4));
-				if (st.getInt("progress") == 7)
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				}
-				break;
-			}
 			case "test":
 			{
-				st.set("answers", "0");
-				st.set("quiz", "20 21 22 23 24 25 26 27 28 29 30 31 32 33");
-				return checkQuestions(st);
-			}
-			case "wrong":
-			{
-				st.set("wrong", String.valueOf(st.getInt("wrong") + 1));
+				if (st.getInt("progress") != MET_ALL_MEMBERS)
+				{
+					return null;
+				}
+				
+				st.unset("correct");
+				st.set("quiz", QUIZ_QUESTIONS);
 				return checkQuestions(st);
 			}
 			case "right":
 			{
-				st.set("correct", String.valueOf(st.getInt("correct") + 1));
+				if (st.get("quiz") == null)
+				{
+					return null;
+				}
+				
+				st.set("correct", st.getInt("correct") + 1);
 				return checkQuestions(st);
+			}
+			case "wrong":
+			{
+				if (st.get("quiz") == null)
+				{
+					return null;
+				}
+				
+				st.unset("progress");
+				st.unset("quiz");
+				st.unset("correct");
+				return "30731-14.htm";
 			}
 		}
 		
@@ -180,7 +234,12 @@ public class Q00419_GetAPet extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getLevel() < 15) ? "30731-01.htm" : "30731-02.htm";
+				if (npc.getId() != MARTIN)
+				{
+					break;
+				}
+				
+				htmltext = (player.getLevel() < MIN_LEVEL) ? "30731-01.htm" : "30731-02.htm";
 				break;
 			}
 			case State.STARTED:
@@ -196,7 +255,7 @@ public class Q00419_GetAPet extends Quest
 							{
 								htmltext = "30731-09.htm";
 							}
-							else if (proofs < 50)
+							else if (proofs < REQUIRED_PROOFS)
 							{
 								htmltext = "30731-10.htm";
 							}
@@ -205,7 +264,7 @@ public class Q00419_GetAPet extends Quest
 								htmltext = "30731-11.htm";
 							}
 						}
-						else if (st.getInt("progress") == 7)
+						else if (st.getInt("progress") == MET_ALL_MEMBERS)
 						{
 							htmltext = "30731-13.htm";
 						}
@@ -217,17 +276,29 @@ public class Q00419_GetAPet extends Quest
 					}
 					case BELLA:
 					{
-						htmltext = "30256-01.htm";
+						if (hasQuestItems(player, ANIMAL_LOVER_LIST))
+						{
+							meetMember(st, MET_BELLA);
+							htmltext = "30256-01.htm";
+						}
 						break;
 					}
 					case METTY:
 					{
-						htmltext = "30072-01.htm";
+						if (hasQuestItems(player, ANIMAL_LOVER_LIST))
+						{
+							meetMember(st, MET_METTY);
+							htmltext = "30072-01.htm";
+						}
 						break;
 					}
 					case ELLIE:
 					{
-						htmltext = "30091-01.htm";
+						if (hasQuestItems(player, ANIMAL_LOVER_LIST))
+						{
+							meetMember(st, MET_ELLIE);
+							htmltext = "30091-01.htm";
+						}
 						break;
 					}
 				}
@@ -248,32 +319,58 @@ public class Q00419_GetAPet extends Quest
 		}
 		
 		final int[] drop = DROPLIST.get(npc.getId());
-		if (hasQuestItems(player, drop[0] - 5))
+		final int proof = drop[0];
+		if (!hasQuestItems(player, drop[1]) || (getQuestItemsCount(player, proof) >= REQUIRED_PROOFS) || (getRandom(DROP_CHANCE_MAX) >= drop[2]))
 		{
-			if (getQuestItemsCount(player, drop[0]) < 50)
-			{
-				giveItems(player, drop[0], 1);
-				if (getQuestItemsCount(player, drop[0]) < 50)
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-				else
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				}
-			}
+			return;
+		}
+		
+		giveItems(player, proof, 1);
+		if (getQuestItemsCount(player, proof) < REQUIRED_PROOFS)
+		{
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+		else
+		{
+			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 		}
 	}
 	
+	/**
+	 * Flags an Animal Lovers Association member as met, playing the middle quest sound once all of them are.
+	 * @param st the quest state of the talking player
+	 * @param member the member flag to store
+	 */
+	private static void meetMember(QuestState st, int member)
+	{
+		final int progress = st.getInt("progress");
+		final int updated = progress | member;
+		if (updated == progress)
+		{
+			return;
+		}
+		
+		st.set("progress", updated);
+		if (updated == MET_ALL_MEMBERS)
+		{
+			playSound(st.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+		}
+	}
+	
+	/**
+	 * Serves the next examination question, or hands out the reward once enough of them are answered correctly.
+	 * @param st the quest state of the examined player
+	 * @return the question page, or the completion page
+	 */
 	private static String checkQuestions(QuestState st)
 	{
-		final int answers = st.getInt("correct") + (st.getInt("wrong"));
-		if (answers < 10)
+		final int correct = st.getInt("correct");
+		if (correct < QUIZ_ANSWERS)
 		{
 			final String[] questions = st.get("quiz").split(" ");
-			final int index = getRandom(questions.length - 1);
+			final int index = getRandom(questions.length);
 			final String question = questions[index];
-			if (questions.length > (10 - answers))
+			if (questions.length > (QUIZ_ANSWERS - correct))
 			{
 				questions[index] = questions[questions.length - 1];
 				st.set("quiz", String.join(" ", Arrays.copyOf(questions, questions.length - 1)));
@@ -282,18 +379,9 @@ public class Q00419_GetAPet extends Quest
 			return "30731-" + question + ".htm";
 		}
 		
-		if (st.getInt("wrong") > 0)
-		{
-			st.unset("progress");
-			st.unset("answers");
-			st.unset("quiz");
-			st.unset("wrong");
-			st.unset("correct");
-			return "30731-14.htm";
-		}
-		
-		takeItems(st.getPlayer(), ANIMAL_LOVER_LIST, 1);
-		giveItems(st.getPlayer(), WOLF_COLLAR, 1);
+		final Player player = st.getPlayer();
+		takeItems(player, ANIMAL_LOVER_LIST, -1);
+		giveItems(player, WOLF_COLLAR, 1);
 		st.exitQuest(true, true);
 		
 		return "30731-15.htm";

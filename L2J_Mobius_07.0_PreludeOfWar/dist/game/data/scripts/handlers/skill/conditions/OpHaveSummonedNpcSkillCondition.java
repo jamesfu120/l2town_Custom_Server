@@ -28,17 +28,32 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player has currently summoned an {@code Npc}.<br>
+ * This condition is used to verify active summons before executing a skill.
  * @author UnAfraid, Mobius
  */
 public class OpHaveSummonedNpcSkillCondition implements ISkillCondition
 {
 	private final int _npcId;
 	
+	/**
+	 * Creates a new condition to check if an NPC has been summoned.<br>
+	 * This constructor extracts the required ID from the provided parameters.
+	 * @param params The {@code StatSet} containing the {@code npcId}.
+	 */
 	public OpHaveSummonedNpcSkillCondition(StatSet params)
 	{
 		_npcId = params.getInt("npcId");
 	}
 	
+	/**
+	 * Checks if the caster has a specific summoned {@code Npc}.<br>
+	 * This method verifies if any of the caster's active summons match the required ID.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if a matching summoned {@code Npc} exists, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

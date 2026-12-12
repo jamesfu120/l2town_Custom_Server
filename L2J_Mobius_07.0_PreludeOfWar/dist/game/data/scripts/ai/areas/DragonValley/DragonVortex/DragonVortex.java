@@ -1,28 +1,34 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.areas.DragonValley.DragonVortex;
 
+import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Dragon Vortex AI.
- * @author Adry_85
+ * This class handles the artificial intelligence for the {@code DragonVortex} area.<br>
+ * It defines the behaviors and logic for NPCs within this specific zone.
+ * @author Adry_85, Mobius
  */
 public class DragonVortex extends Script
 {
@@ -45,8 +51,20 @@ public class DragonVortex extends Script
 	private static final int LARGE_DRAGON_BONE = 17248;
 	
 	// Misc
-	private static final int DESPAWN_DELAY = 1800000; // 30min
+	// Every vortex sends its raid to one fixed spot.
+	private static final Location[] RAID_SPOTS =
+	{
+		new Location(84126, 119909, -2944),
+		new Location(91770, 113917, -3072),
+		new Location(104432, 122144, -3772),
+		new Location(121848, 115584, -3640)
+	};
 	
+	/**
+	 * Private constructor for the {@code DragonVortex} class.<br>
+	 * This constructor initializes the script with required NPC IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private DragonVortex()
 	{
 		addStartNpc(VORTEX);
@@ -54,6 +72,14 @@ public class DragonVortex extends Script
 		addTalkId(VORTEX);
 	}
 	
+	/**
+	 * Handles specific events for the Dragon Vortex script.<br>
+	 * It manages item checks and spawns raids based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display or the result of the super method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -100,23 +126,59 @@ public class DragonVortex extends Script
 				raid = RAIDS[0]; // Emerald Horn
 			}
 			
-			addSpawn(raid, npc.getX() + getRandom(-500, 500), npc.getY() + getRandom(-500, 500), npc.getZ() + 20, 0, false, DESPAWN_DELAY, true);
-			startQuestTimer("RESET", 60000, npc, null);
+			Location raidSpot = RAID_SPOTS[0];
+			double closestDistance = npc.calculateDistance3D(raidSpot);
+			for (Location spot : RAID_SPOTS)
+			{
+				final double distance = npc.calculateDistance3D(spot);
+				if (distance < closestDistance)
+				{
+					closestDistance = distance;
+					raidSpot = spot;
+				}
+			}
+			
+			addSpawn(raid, raidSpot, false, 0, true);
+			startScriptTimer("RESET", 60000, npc);
 		}
-		else if ("RESET".equals(event))
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Dragon Vortex script.<br>
+	 * It resets the vortex once the raid cooldown has passed.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ("RESET".equals(event))
 		{
 			npc.setScriptValue(0);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code DragonVortex} script.<br>
+	 * It initializes a new instance of the {@code DragonVortex} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DragonVortex();

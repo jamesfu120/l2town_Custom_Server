@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00140_ShadowFoxPart2;
 
@@ -30,7 +34,7 @@ import quests.Q00139_ShadowFoxPart1.Q00139_ShadowFoxPart1;
 
 /**
  * Shadow Fox - 2 (140)
- * @author Nono
+ * @author Nonom, Mobius
  */
 public class Q00140_ShadowFoxPart2 extends Quest
 {
@@ -78,7 +82,7 @@ public class Q00140_ShadowFoxPart2 extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
+		String htmltext = null;
 		switch (event)
 		{
 			case "30895-05.html":
@@ -89,85 +93,92 @@ public class Q00140_ShadowFoxPart2 extends Quest
 			case "30912-08.html":
 			case "30895-10.html":
 			{
+				htmltext = event;
 				break;
 			}
 			case "30895-03.htm":
 			{
-				qs.startQuest();
+				final QuestState qst = player.getQuestState(Q00139_ShadowFoxPart1.class.getSimpleName());
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (qst != null) && qst.isCompleted())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "30895-07.html":
 			{
-				qs.setCond(2, true);
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30912-06.html":
 			{
-				qs.set("talk", "1");
+				if (qs.isCond(2))
+				{
+					qs.set("talk", "1");
+					htmltext = event;
+				}
 				break;
 			}
 			case "30912-09.html":
 			{
-				qs.unset("talk");
-				qs.setCond(3, true);
+				if (qs.isCond(2))
+				{
+					qs.unset("talk");
+					qs.setCond(3, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30912-14.html":
 			{
-				if (getRandom(10) < CHANCE)
+				if (qs.isCond(3) && (getQuestItemsCount(player, DARK_CRYSTAL) >= CRYSTAL_COUNT))
 				{
-					if (getQuestItemsCount(player, DARK_OXYDE) < OXYDE_COUNT)
+					if (getRandom(10) <= CHANCE)
 					{
-						giveItems(player, DARK_OXYDE, 1);
-						takeItems(player, DARK_CRYSTAL, 5);
-						return "30912-12.html";
+						if (getQuestItemsCount(player, DARK_OXYDE) < OXYDE_COUNT)
+						{
+							giveItems(player, DARK_OXYDE, 1);
+							takeItems(player, DARK_CRYSTAL, 5);
+							htmltext = "30912-12.html";
+							break;
+						}
+						
+						giveItems(player, CRYPTOGRAM_OF_THE_GODDESS_SWORD, 1);
+						takeItems(player, DARK_CRYSTAL, -1);
+						takeItems(player, DARK_OXYDE, -1);
+						qs.setCond(4, true);
+						htmltext = "30912-13.html";
+						break;
 					}
 					
-					giveItems(player, CRYPTOGRAM_OF_THE_GODDESS_SWORD, 1);
-					takeItems(player, DARK_CRYSTAL, -1);
-					takeItems(player, DARK_OXYDE, -1);
-					qs.setCond(4, true);
-					return "30912-13.html";
+					takeItems(player, DARK_CRYSTAL, 5);
+					htmltext = event;
 				}
-				
-				takeItems(player, DARK_CRYSTAL, 5);
 				break;
 			}
 			case "30895-11.html":
 			{
-				giveAdena(player, 18775, true);
-				if (player.getLevel() <= MAX_REWARD_LEVEL)
+				if (qs.isCond(4) && qs.isSet("talk"))
 				{
-					addExpAndSp(player, 30000, 2000);
+					giveAdena(player, 18775, true);
+					if (player.getLevel() <= MAX_REWARD_LEVEL)
+					{
+						addExpAndSp(player, 30000, 2000);
+					}
+					
+					qs.exitQuest(false, true);
+					htmltext = event;
 				}
-				
-				qs.exitQuest(false, true);
-				break;
-			}
-			default:
-			{
-				htmltext = null;
 				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player member = getRandomPartyMember(player, 3);
-		if (member == null)
-		{
-			return;
-		}
-		
-		if (getRandom(100) < MOBS.get(npc.getId()))
-		{
-			giveItems(member, DARK_CRYSTAL, 1);
-			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
 	}
 	
 	@Override
@@ -260,5 +271,21 @@ public class Q00140_ShadowFoxPart2 extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(player, 3);
+		if (member == null)
+		{
+			return;
+		}
+		
+		if (getRandom(100) < MOBS.get(npc.getId()))
+		{
+			giveItems(member, DARK_CRYSTAL, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when an attempt to remove an enchantment fails.<br>
+ * It informs the player that the {@code ExEnchantOne} action was unsuccessful.
  * @author UnAfraid
  */
 public class ExEnchantOneRemoveFail extends ServerPacket
 {
 	public static final ExEnchantOneRemoveFail STATIC_PACKET = new ExEnchantOneRemoveFail();
 	
+	/**
+	 * Private constructor for the {@code ExEnchantOneRemoveFail} packet.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExEnchantOneRemoveFail.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExEnchantOneRemoveFail()
 	{
 	}

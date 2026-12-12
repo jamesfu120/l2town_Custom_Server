@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 /**
- * Format: (c) dddd d: dx d: dy d: dz d: AirShip id ??
+ * Handles the request to retrieve information about an entity's position on an {@code AirShip}.<br>
+ * It processes coordinates and the specific {@code AirShip} identifier provided by the client.
  * @author -Wooden-
  */
 public class ExGetOnAirShip extends ClientPacket

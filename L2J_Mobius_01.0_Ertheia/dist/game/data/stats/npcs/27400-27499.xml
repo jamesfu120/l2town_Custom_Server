@@ -1579,21 +1579,17 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
@@ -1640,21 +1636,17 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<ai type="ARCHER" clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
@@ -1702,21 +1694,17 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
@@ -1763,21 +1751,17 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="65" grown="48" />
 			<height normal="79" grown="93" />
@@ -1823,21 +1807,17 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="16" grown="18" />
 			<height normal="42.5" grown="46" />
@@ -1884,21 +1864,17 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="19" grown="14" />
 			<height normal="43" grown="50" />
@@ -1945,21 +1921,17 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="21" />
 			<height normal="69" grown="76" />
@@ -2011,6 +1983,16 @@
 			<skill id="14449" level="1" /> <!-- Dedicated Blow -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="50" />
 			<height normal="60.5" />
@@ -2383,21 +2365,17 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="100">
+					<item id="8602" min="1" max="1" chance="100" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8605" min="1" max="1" chance="100" /> <!-- Superior Herb of Mana -->
+				</group>
 			</drop>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="18" grown="12" />
 			<height normal="35" grown="42" />
@@ -2661,20 +2639,6 @@
 			<radius normal="65" grown="48" />
 			<height normal="79" grown="93" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27463" level="85" type="Monster" name="Krakia Bathus" title="Tyrr Warrior">
 		<parameters>
@@ -2720,20 +2684,6 @@
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27464" level="85" type="Monster" name="Bamonti" title="Othell Rogue">
 		<parameters>
@@ -2778,20 +2728,6 @@
 			<radius normal="19" grown="14" />
 			<height normal="43" grown="50" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27465" level="85" type="Monster" name="Krakia Carcass" title="Yul Archer">
 		<parameters>
@@ -2838,20 +2774,6 @@
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27466" level="85" type="Monster" name="Weiss Khan" title="Feoh Wizard">
 		<parameters>
@@ -2898,20 +2820,6 @@
 			<radius normal="16" grown="18" />
 			<height normal="42.5" grown="46" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27467" level="85" type="Monster" name="Seknus" title="Iss Enchanter">
 		<parameters>
@@ -2958,20 +2866,6 @@
 			<radius normal="21" />
 			<height normal="69" grown="76" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27468" level="85" type="Monster" name="Krakia Lotus" title="Wynn Summoner">
 		<parameters>
@@ -3018,20 +2912,6 @@
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27469" level="85" type="Monster" name="Weiss Ele" title="Aeore Healer">
 		<parameters>
@@ -3076,8 +2956,8 @@
 	<npc id="27470" level="70" type="Monster" name="Shilen's Messenger Cabrio" title="Quest Monster">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27471" count="2" respawnTime="120" weightPoint="1" />
-				<npc id="27472" count="2" respawnTime="120" weightPoint="1" />
+				<npc id="27471" count="2" respawnTime="120" weightPoint="1" /> <!-- Cabrio Captor -->
+				<npc id="27472" count="2" respawnTime="120" weightPoint="1" /> <!-- Cabrio Blader -->
 			</minions>
 			<param name="Party_Type" value="2" />
 			<param name="MoveArounding" value="0" />
@@ -3186,8 +3066,8 @@
 	<npc id="27473" level="75" type="Monster" name="Kernon" title="Quest Monster">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27474" count="2" respawnTime="120" weightPoint="1" />
-				<npc id="27475" count="2" respawnTime="120" weightPoint="1" />
+				<npc id="27474" count="2" respawnTime="120" weightPoint="1" /> <!-- Taliadon -->
+				<npc id="27475" count="2" respawnTime="120" weightPoint="1" /> <!-- Vemsk -->
 			</minions>
 			<param name="Party_Type" value="2" />
 			<param name="MoveArounding" value="0" />
@@ -3332,8 +3212,8 @@
 	<npc id="27477" level="73" type="Monster" name="Death Lord Hallate" title="Quest Monster">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27478" count="3" respawnTime="120" weightPoint="1" />
-				<npc id="27479" count="1" respawnTime="120" weightPoint="1" />
+				<npc id="27478" count="3" respawnTime="120" weightPoint="1" /> <!-- Death Mage Krician -->
+				<npc id="27479" count="1" respawnTime="120" weightPoint="1" /> <!-- Death Fighter Harik -->
 			</minions>
 			<param name="Party_Type" value="2" />
 			<param name="MoveArounding" value="0" />
@@ -3476,6 +3356,20 @@
 				<clan>VI_NIGHTMARE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="33">
+					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="38" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="7" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="10">
+					<item id="8603" min="1" max="1" chance="40" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="52" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="8" /> <!-- Superior Herb of Mana -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="6" />
 			<height normal="12" />
@@ -3956,10 +3850,10 @@
 				<walk ground="58" />
 				<run ground="128" />
 			</speed>
-			<attack physical="1055.57939821137" magical="613.860332624368" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1055.57939821137" magical="613.860332624368" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="350.292397660819" magical="256.306332387625" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -3980,10 +3874,10 @@
 				<walk ground="49" />
 				<run ground="128" />
 			</speed>
-			<attack physical="1055.57939821137" magical="613.860332624368" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1055.57939821137" magical="613.860332624368" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="350.292397660819" magical="256.306332387625" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 		</stats>
 		<status attackable="false" />
@@ -4004,11 +3898,8 @@
 				<walk ground="30" />
 				<run ground="128" />
 			</speed>
-			<attack physical="795.078558643259" magical="466.342430408657" critical="4" attackSpeed="253" range="40" />
+			<attack physical="795.078558643259" magical="466.342430408657" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="319.512195121951" magical="233.840457216453" />
-			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
-			</attribute>
 		</stats>
 		<status attackable="false" randomWalk="false" />
 		<skillList>

@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a percentage bonus to auto-attack damage.<br>
+ * It modifies the {@code Stat} values based on the effect's defined parameters.
  * @author NasSeKa
  */
 public class AutoAttackDamageBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code AutoAttackDamageBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public AutoAttackDamageBonus(StatSet params)
 	{
 		super(params, Stat.AUTO_ATTACK_DAMAGE_BONUS);

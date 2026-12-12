@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00053_LinnaeusSpecialBait.Q00053_LinnaeusSpecialBait;
 
+/**
+ * Chest Caught With A Bait Of Fire (30)
+ */
 public class Q00030_ChestCaughtWithABaitOfFire extends Quest
 {
 	// NPCs
@@ -61,11 +64,21 @@ public class Q00030_ChestCaughtWithABaitOfFire extends Quest
 		{
 			case "31577-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31577-07.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, RED_TREASURE_BOX))
 				{
 					st.setCond(2);
@@ -80,10 +93,15 @@ public class Q00030_ChestCaughtWithABaitOfFire extends Quest
 			}
 			case "30629-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, MUSICAL_SCORE))
 				{
 					htmltext = "30629-02.htm";
-					takeItems(player, MUSICAL_SCORE, 1);
+					takeItems(player, MUSICAL_SCORE, -1);
 					giveItems(player, NECKLACE_OF_PROTECTION, 1);
 					st.exitQuest(false, true);
 				}

@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.CreateSlotProbList;
 
 /**
+ * This packet is sent by the client to request a list of slot probabilities.<br>
+ * It allows the server to provide data regarding specific slot chances.
  * @author Mobius
  */
 public class RequestCreateSlotProbList extends ClientPacket

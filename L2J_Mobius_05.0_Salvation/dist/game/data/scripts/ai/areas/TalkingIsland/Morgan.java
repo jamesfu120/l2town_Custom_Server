@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Morgan AI.
+ * Defines the artificial intelligence behavior for the {@code Morgan} NPC.<br>
+ * This class handles the logic and interactions for this specific character on Talking Island.
  * @author St3eT
  */
 public class Morgan extends Script
@@ -34,13 +35,24 @@ public class Morgan extends Script
 	// NPC
 	private static final int MORGAN = 33121;
 	
+	/**
+	 * Private constructor for the {@code Morgan} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Morgan()
 	{
 		addSpawnId(MORGAN);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Morgan} script.<br>
+	 * It processes movement and shouting logic for the NPC.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_MOVE"))
 		{
@@ -50,7 +62,7 @@ public class Morgan extends Script
 				addMoveToDesire(npc, GeoEngine.getInstance().getValidLocation(npc.getLocation().getX(), npc.getLocation().getY(), npc.getLocation().getZ(), randomLoc.getX(), randomLoc.getY(), randomLoc.getZ(), npc.getInstanceWorld()), 23);
 			}
 			
-			startQuestTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc);
 		}
 		else if (event.equals("NPC_SHOUT"))
 		{
@@ -64,19 +76,28 @@ public class Morgan extends Script
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.BELOW_LEVEL_75_BE_SURE_TO_RECEIVE_NEWBIE_BUFFS);
 			}
 			
-			startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is first created.<br>
+	 * It initializes the quest timers for the NPC.<br>
+	 * The timers trigger specific events like moving or shouting.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc, null);
-		startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+		startScriptTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc);
+		startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Morgan} class.<br>
+	 * It initializes a new instance of the {@code Morgan} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Morgan();

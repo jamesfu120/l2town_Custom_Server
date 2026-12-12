@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.instancezone;
 
 /**
+ * Defines the types of buffs that can be removed when entering or interacting with an {@code InstanceZone}.<br>
+ * This enum helps determine which effects should be stripped from an entity based on specific zone rules.
  * @author St3eT
  */
 public enum InstanceRemoveBuffType

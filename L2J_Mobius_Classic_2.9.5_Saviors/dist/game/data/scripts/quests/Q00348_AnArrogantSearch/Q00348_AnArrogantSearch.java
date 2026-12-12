@@ -28,6 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.RadarControl;
 
 /**
+ * An Arrogant Search (348)
  * @author SanyaDC
  */
 public class Q00348_AnArrogantSearch extends Quest
@@ -86,6 +87,11 @@ public class Q00348_AnArrogantSearch extends Quest
 			}
 			case "30864-03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= 60)
 				{
 					qs.startQuest();

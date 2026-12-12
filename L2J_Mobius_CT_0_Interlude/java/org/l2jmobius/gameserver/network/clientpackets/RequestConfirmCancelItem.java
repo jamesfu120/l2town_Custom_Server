@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutItemResultForVariationCancel;
 
 /**
- * Format(ch) d
+ * This packet is sent by the client to confirm the cancellation of an item.<br>
+ * It handles the request to stop a specific action involving an {@code Item}.
  * @author -Wooden-, JankisLT
  */
 public class RequestConfirmCancelItem extends ClientPacket
@@ -80,11 +81,12 @@ public class RequestConfirmCancelItem extends ClientPacket
 		{
 			case C:
 			{
-				if (item.getCrystalCount() < 1720)
+				final int crystalCount = item.getCrystalCount();
+				if (crystalCount < 1720)
 				{
 					price = 95000;
 				}
-				else if (item.getCrystalCount() < 2452)
+				else if (crystalCount < 2452)
 				{
 					price = 150000;
 				}
@@ -108,11 +110,12 @@ public class RequestConfirmCancelItem extends ClientPacket
 			}
 			case A:
 			{
-				if (item.getCrystalCount() < 2160)
+				final int crystalCount = item.getCrystalCount();
+				if (crystalCount < 2160)
 				{
 					price = 330000;
 				}
-				else if (item.getCrystalCount() < 2824)
+				else if (crystalCount < 2824)
 				{
 					price = 390000;
 				}

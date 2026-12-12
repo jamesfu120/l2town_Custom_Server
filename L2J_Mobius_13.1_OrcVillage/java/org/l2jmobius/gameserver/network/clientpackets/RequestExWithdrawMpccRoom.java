@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoom;
 import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoomType;
 
 /**
+ * Handles the client request to withdraw from a {@code MatchingRoom}.<br>
+ * This packet is used when a player wants to leave an active matching session.
  * @author Sdw
  */
 public class RequestExWithdrawMpccRoom extends ClientPacket

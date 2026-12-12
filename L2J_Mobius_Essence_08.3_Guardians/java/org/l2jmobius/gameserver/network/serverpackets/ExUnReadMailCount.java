@@ -23,12 +23,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client of the number of unread mail messages.<br>
+ * It is used to update the mail notification count in the user interface.
  * @author Sdw
  */
 public class ExUnReadMailCount extends ServerPacket
 {
 	private final int _mailUnreadCount;
 	
+	/**
+	 * This packet sends the number of unread mails to a player.<br>
+	 * It retrieves the count from the {@code MailManager}.
+	 * @param player The {@code Player} who will receive the mail count.
+	 */
 	public ExUnReadMailCount(Player player)
 	{
 		_mailUnreadCount = (int) MailManager.getInstance().getUnreadCount(player);

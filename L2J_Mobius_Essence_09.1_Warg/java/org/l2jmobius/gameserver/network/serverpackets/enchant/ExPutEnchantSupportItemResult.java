@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client of the result when a support item is placed for enchanting.<br>
+ * It handles the feedback sent back to the player after an {@code ExPutEnchantSupportItem} request.
  * @author nBd
  */
 public class ExPutEnchantSupportItemResult extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * Creates a new instance of {@code ExPutEnchantSupportItemResult}.<br>
+	 * This constructor sets the final result value.
+	 * @param result The integer result to be sent to the client.
+	 */
 	public ExPutEnchantSupportItemResult(int result)
 	{
 		_result = result;

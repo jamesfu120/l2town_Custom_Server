@@ -16,25 +16,26 @@
  */
 package org.l2jmobius.loginserver.network.gameserverpackets.send;
 
+import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 import org.l2jmobius.loginserver.LoginServer;
-import org.l2jmobius.loginserver.network.AbstractServerPacket;
 
 /**
+ * This packet is sent to the client to initialize the {@code LoginServer} connection.<br>
+ * It provides necessary configuration data for the client to start communication.
  * @author -Wooden-
  */
-public class InitLS extends AbstractServerPacket
+public class InitLS extends SimpleWritablePacket
 {
+	/**
+	 * Initializes the login server packet with a public key.<br>
+	 * This method sets the protocol revision and writes the key data.
+	 * @param publickey The {@code byte[]} containing the public key.
+	 */
 	public InitLS(byte[] publickey)
 	{
 		writeByte(0x00);
 		writeInt(LoginServer.PROTOCOL_REV);
 		writeInt(publickey.length);
 		writeBytes(publickey);
-	}
-	
-	@Override
-	public byte[] getContent()
-	{
-		return getBytes();
 	}
 }

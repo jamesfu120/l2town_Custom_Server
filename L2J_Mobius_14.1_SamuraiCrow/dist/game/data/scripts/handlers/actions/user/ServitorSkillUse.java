@@ -27,11 +27,21 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Summon skill use player action handler.
+ * Handles the logic for a player using a skill on their servitor.<br>
+ * This class processes the interaction between a {@code Player} and a {@code Summon}.
  * @author Nik
  */
 public class ServitorSkillUse implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for a player using a skill with their servitor.<br>
+	 * It checks if the player has an active and obedient servitor.<br>
+	 * If valid, it commands all servitors to use the specified skill on the current target.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param data The {@code ActionDataHolder} containing the skill option ID.
+	 * @param ctrlPressed A boolean indicating if the {@code Ctrl} key is held down.
+	 * @param shiftPressed A boolean indicating if the {@code Shift} key is held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -63,6 +73,11 @@ public class ServitorSkillUse implements IActionUserHandler
 		});
 	}
 	
+	/**
+	 * Checks if the current action is related to a pet.<br>
+	 * This method returns {@code true} for this specific handler.
+	 * @return {@code true} if the action involves a pet, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isPetAction()
 	{

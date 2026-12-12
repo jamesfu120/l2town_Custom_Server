@@ -23,13 +23,15 @@ package org.l2jmobius.gameserver.network.serverpackets.attendance;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.xml.AttendanceRewardData;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceInfoHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceProgress;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of items to the client for an {@code ExVipAttendance} reward.<br>
+ * It is used to inform the player about the specific rewards they can receive.
  * @author Mobius
  */
 public class ExVipAttendanceItemList extends ServerPacket
@@ -37,9 +39,14 @@ public class ExVipAttendanceItemList extends ServerPacket
 	boolean _available;
 	int _index;
 	
+	/**
+	 * Creates a new {@code ExVipAttendanceItemList} for a specific player.<br>
+	 * This constructor initializes the reward availability and index from the player's data.
+	 * @param player The {@code Player} object used to retrieve attendance information.
+	 */
 	public ExVipAttendanceItemList(Player player)
 	{
-		final AttendanceInfoHolder attendanceInfo = player.getAttendanceInfo();
+		final AttendanceProgress attendanceInfo = player.getAttendance().getProgress();
 		_available = attendanceInfo.isRewardAvailable();
 		_index = attendanceInfo.getRewardIndex();
 	}

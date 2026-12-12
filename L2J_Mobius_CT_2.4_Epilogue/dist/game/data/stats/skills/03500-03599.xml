@@ -1,31 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="3500" levels="1" name="Wooden Set">
+	<skill id="3500" toLevel="1" name="Wooden Set">
 		<!-- Increases P. Def. and Max HP. -->
 		<icon>icon.armor_t06_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.022</mul> <!-- P. Def. +2.2% -->
-				<add stat="maxHp">41</add> <!-- HP +41 -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>2.2</amount> <!-- P. Def. +2.2% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>41</amount> <!-- HP +41 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3501" levels="1" name="Devotion Set">
+	<skill id="3501" toLevel="1" name="Devotion Set">
 		<!-- Increases Casting Spd. -->
 		<icon>icon.armor_t55_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3502" levels="1" name="Mithril Heavy Armor Set">
+	<skill id="3502" toLevel="1" name="Mithril Heavy Armor Set">
 		<!-- Increases resistance to poison attack. -->
 		<icon>icon.armor_t19_u_i00</icon>
 		<operateType>P</operateType>
@@ -37,81 +45,101 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3503" levels="1" name="Reinforced Leather Set">
+	<skill id="3503" toLevel="1" name="Reinforced Leather Set">
 		<!-- Increases Maximum MP. -->
 		<icon>icon.armor_t13_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxMp">80</add> <!-- MP +80 -->
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>80</amount> <!-- MP +80 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3504" levels="1" name="Knowledge Set">
+	<skill id="3504" toLevel="1" name="Knowledge Set">
 		<!-- Decreases MP recovery bonus and increases M. Atk. -->
 		<icon>icon.armor_t41_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.1025</mul> <!-- M. Atk. +10.25% -->
-				<mul stat="regMp">0.95</mul> <!-- MP Regeneration -5% -->
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>10.25</amount> <!-- M. Atk. +10.25% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>-5</amount> <!-- MP Regeneration -5% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3505" levels="1" name="Manticore Set">
+	<skill id="3505" toLevel="1" name="Manticore Set">
 		<!-- Increases Maximum MP. -->
 		<icon>icon.armor_t42_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxMp">91.81</add> <!-- MP +91.81 -->
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>91.81</amount> <!-- MP +91.81 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3506" levels="1" name="Brigandine Set">
+	<skill id="3506" toLevel="1" name="Brigandine Set">
 		<!-- Increases P. Def. and Max HP. -->
 		<icon>icon.armor_t43_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.05</mul> <!-- P. Def. +5% -->
-				<add stat="maxHp">153</add> <!-- HP +153 -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5</amount> <!-- P. Def. +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>153</amount> <!-- HP +153 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3507" levels="1" name="Mithril Set">
+	<skill id="3507" toLevel="1" name="Mithril Set">
 		<!-- Increases Speed. INT-1, WIT+1 -->
 		<icon>icon.armor_t51_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">7</add> <!-- Speed +7 -->
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Speed +7 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3508" levels="1" name="Mithril Light Armor Set">
+	<skill id="3508" toLevel="1" name="Mithril Light Armor Set">
 		<!-- Increases Evasion. -->
 		<icon>icon.armor_t47_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add> <!-- Evasion +4 -->
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount> <!-- Evasion +4 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3509" levels="1" name="Chain Mail Set">
+	<skill id="3509" toLevel="1" name="Chain Mail Set">
 		<!-- Increases resistance to Dagger attacks. -->
 		<icon>icon.armor_t48_u_i00</icon>
 		<operateType>P</operateType>
@@ -124,283 +152,385 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3510" levels="1" name="Karmian Set">
+	<skill id="3510" toLevel="1" name="Karmian Set">
 		<!-- Increases P. Def. and Casting Spd. -->
 		<icon>icon.armor_t53_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.0526</mul> <!-- P. Def. +5.26% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.26</amount> <!-- P. Def. +5.26% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3511" levels="1" name="Plated Leather Set">
+	<skill id="3511" toLevel="1" name="Plated Leather Set">
 		<!-- STR+4, CON-1 -->
 		<icon>icon.armor_t47_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="3512" levels="1" name="Composite Heavy Armor Set">
+	<skill id="3512" toLevel="1" name="Composite Heavy Armor Set">
 		<!-- Increases your weight capacity. -->
 		<icon>icon.armor_t61_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="weightPenalty">5795</add> <!-- Point at which a weight penalty is applied +5795 -->
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5795</amount> <!-- Point at which a weight penalty is applied +5795 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3513" levels="1" name="Demon's Set">
+	<skill id="3513" toLevel="1" name="Demon's Set">
 		<!-- Reduces Max. HP. INT+4, WIT-1 -->
 		<icon>icon.armor_t54_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<sub stat="maxHp">269.65</sub> <!-- HP -269.65 -->
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>-269.65</amount> <!-- HP -269.65 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3514" levels="1" name="Theca Leather Light Armor Set">
+	<skill id="3514" toLevel="1" name="Theca Leather Light Armor Set">
 		<!-- Increases P. Def. -->
 		<icon>icon.armor_t63_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.0526</mul> <!-- P. Def. +5.26% -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.26</amount> <!-- P. Def. +5.26% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3515" levels="1" name="Drake Leather Set">
+	<skill id="3515" toLevel="1" name="Drake Leather Set">
 		<!-- Increases M. Def. -->
 		<icon>icon.armor_t21_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mDef">1.0526</mul> <!-- M. Def. +5.26% -->
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>5.26</amount> <!-- M. Def. +5.26% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3516" levels="1" name="Full Plate Set">
+	<skill id="3516" toLevel="1" name="Full Plate Set">
 		<!-- Increases Max. HP. -->
 		<icon>icon.armor_t62_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxHp">269.65</add> <!-- HP +269.65 -->
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>269.65</amount> <!-- HP +269.65 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3517" levels="1" name="Divine Set">
+	<skill id="3517" toLevel="1" name="Divine Set">
 		<!-- Increases P. Def. and Max MP. INT-1, WIT+1 -->
 		<icon>icon.armor_t57_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.0526</mul> <!-- P. Def. +5.26% -->
-				<add stat="maxMp">170.62</add> <!-- MP +170.62 -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.26</amount> <!-- P. Def. +5.26% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>170.62</amount> <!-- MP +170.62 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3518" levels="1" name="Zubei's Heavy Armor Set">
+	<skill id="3518" toLevel="1" name="Zubei's Heavy Armor Set">
 		<!-- Increases P. Def. and Max HP. -->
 		<icon>icon.armor_t64_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.0526</mul> <!-- P. Def. +5.246 -->
-				<add stat="maxHp">294.49</add> <!-- HP +294.49 -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.26</amount> <!-- P. Def. +5.246 -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>294.49</amount> <!-- HP +294.49 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3519" levels="1" name="Avadon Breastplate Heavy Armor Set">
+	<skill id="3519" toLevel="1" name="Avadon Breastplate Heavy Armor Set">
 		<!-- Increases Max. HP. -->
 		<icon>icon.armor_t66_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxHp">294.49</add> <!-- HP +294.49 -->
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>294.49</amount> <!-- HP +294.49 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3520" levels="1" name="Zubei's Leather Shirt Light Armor Set">
+	<skill id="3520" toLevel="1" name="Zubei's Leather Shirt Light Armor Set">
 		<!-- Increases Evasion. -->
 		<icon>icon.armor_t65_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add> <!-- Evasion +4 -->
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount> <!-- Evasion +4 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3521" levels="1" name="Avadon Light Armor Set">
+	<skill id="3521" toLevel="1" name="Avadon Light Armor Set">
 		<!-- Increases M. Def. and maximum weight limit. -->
 		<icon>icon.armor_t67_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mDef">1.0525</mul> <!-- M. Def. +5.25% -->
-				<add stat="weightPenalty">5795</add> <!-- Point at which a weight penalty is applied +5795 -->
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>5.25</amount> <!-- M. Def. +5.25% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5795</amount> <!-- Point at which a weight penalty is applied +5795 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3522" levels="1" name="Tunic of Zubei Robe Set">
+	<skill id="3522" toLevel="1" name="Tunic of Zubei Robe Set">
 		<!-- Decreases MP recovery bonus and increases M. Atk. -->
 		<icon>icon.armor_t56_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.1025</mul> <!-- M. Atk. +10.25% -->
-				<mul stat="regMp">0.95</mul> <!-- MP Regeneration -5% -->
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>10.25</amount> <!-- M. Atk. +10.25% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>-5</amount> <!-- MP Regeneration -5% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3523" levels="1" name="Avadon Robe Set">
+	<skill id="3523" toLevel="1" name="Avadon Robe Set">
 		<!-- Increases P. Def. and Casting Spd. -->
 		<icon>icon.armor_t59_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.0526</mul> <!-- P. Def. +5.26% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.26</amount> <!-- P. Def. +5.26% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3524" levels="1" name="Blue Wolf Heavy Armor Set">
+	<skill id="3524" toLevel="1" name="Blue Wolf Heavy Armor Set">
 		<!-- Increases moving speed and HP recovery bonus. STR+3, CON-1, DEX-2 -->
 		<icon>icon.armor_t68_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">7</add> <!-- Speed +7 -->
-				<mul stat="regHp">1.0526</mul> <!-- HP Regeneration +5.26% -->
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Speed +7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>5.26</amount> <!-- HP Regeneration +5.26% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3525" levels="1" name="Doom Heavy Armor Set">
+	<skill id="3525" toLevel="1" name="Doom Heavy Armor Set">
 		<!-- Increases Max HP and lung capacity. STR-3, CON+3 -->
 		<icon>icon.armor_t71_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxHp">320</add> <!-- HP +320 -->
-				<add stat="breath">200</add> <!-- Breath Gauge increased +200 -->
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>320</amount> <!-- HP +320 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>breath</stat>
+				<amount>200</amount> <!-- Breath Gauge increased +200 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3526" levels="1" name="Blue Wolf Light Armor Set">
+	<skill id="3526" toLevel="1" name="Blue Wolf Light Armor Set">
 		<!-- Increases P. Def. and Casting Spd. INT-2, MEN+3, WIT-1 -->
 		<icon>icon.armor_t69_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.0526</mul> <!-- P. Def. +5.26% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.26</amount> <!-- P. Def. +5.26% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3527" levels="1" name="Doom Light Armor Set">
+	<skill id="3527" toLevel="1" name="Doom Light Armor Set">
 		<!-- Increases resistance to poison attacks and increases lung capacity, P. Atk., and MP recovery bonus. STR-1, CON-2, DEX+3 -->
 		<icon>icon.armor_t72_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="breath">200</add> <!-- Breath Gauge increased +200 -->
-				<mul stat="pAtk">1.027</mul> <!-- P. Atk. +2.7% -->
-				<mul stat="regMp">1.025</mul> <!-- MP Regeneration +2.5% -->
+			<effect name="StatModify">
+				<stat>breath</stat>
+				<amount>200</amount> <!-- Breath Gauge increased +200 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>2.7</amount> <!-- P. Atk. +2.7% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>2.5</amount> <!-- MP Regeneration +2.5% -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<POISON>20</POISON>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3528" levels="1" name="Blue Wolf Robe Set">
+	<skill id="3528" toLevel="1" name="Blue Wolf Robe Set">
 		<!-- Increases Max MP and MP recovery bonus. INT-2, MEN-1, WIT+3 -->
 		<icon>icon.armor_t70_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxMp">206</add> <!-- MP +206 -->
-				<mul stat="regMp">1.0524</mul> <!-- MP Regeneration +5.24% -->
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>206</amount> <!-- MP +206 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5.26</amount> <!-- MP Regeneration +5.26% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3529" levels="1" name="Doom Robe Set">
+	<skill id="3529" toLevel="1" name="Doom Robe Set">
 		<!-- Increases Moving Speed, Lung Capacity, and MP recovery bonus. INT+2, MEN+1, WIT-3 -->
 		<icon>icon.armor_t73_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">7</add> <!-- Speed + 7 -->
-				<add stat="breath">200</add> <!-- Breath Gauge increased +200 -->
-				<mul stat="regMp">1.0526</mul> <!-- MP Regeneration +5.26% -->
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Speed + 7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>breath</stat>
+				<amount>200</amount> <!-- Breath Gauge increased +200 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5.26</amount> <!-- MP Regeneration +5.26% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3530" levels="1" name="Dark Crystal Breastplate Heavy Armor Set">
+	<skill id="3530" toLevel="1" name="Dark Crystal Breastplate Heavy Armor Set">
 		<!-- Increases resistance to paralysis attacks and improves effectiveness of HP recovery magic. STR-2, CON+2 -->
 		<icon>icon.armor_t74_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="healEffect">1.04</mul> <!-- Heal +4% -->
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>4</amount> <!-- Heal +4% -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<PARALYZE>50</PARALYZE>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3531" levels="1" name="Tallum Heavy Armor Set">
+	<skill id="3531" toLevel="1" name="Tallum Heavy Armor Set">
 		<!-- Increases resistance to poison/bleeding attacks. Atk. Spd. and maximum weight limit are also increased. STR+2, CON-2 -->
 		<icon>icon.armor_t77_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.08</mul> <!-- Atk. Spd. +8% -->
-				<add stat="weightPenalty">5759</add> <!-- Point at which a weight penalty is applied +5759 -->
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>8</amount> <!-- Atk. Spd. +8% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5759</amount> <!-- Point at which a weight penalty is applied +5759 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<POISON>80</POISON>
@@ -408,32 +538,44 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3532" levels="1" name="Dark Crystal Light Armor Set">
+	<skill id="3532" toLevel="1" name="Dark Crystal Light Armor Set">
 		<!-- Increases resistance to paralysis attacks. Atk. Spd. and P. Atk. are also increased. STR+1, CON-1 -->
 		<icon>icon.armor_t75_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.04</mul> <!-- Atk. Spd. +4% -->
-				<mul stat="pAtk">1.04</mul> <!-- P. Atk. +4% -->
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>4</amount> <!-- Atk. Spd. +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4</amount> <!-- P. Atk. +4% -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<PARALYZE>50</PARALYZE>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3533" levels="1" name="Tallum Light Armor Set">
+	<skill id="3533" toLevel="1" name="Tallum Light Armor Set">
 		<!-- Increases resistance to poison/bleeding attacks. MP recovery rate and Max MP are also increased. MEN+2, WIT-2 -->
 		<icon>icon.armor_t78_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regMp">1.08</mul> <!-- MP Regeneration +8% -->
-				<add stat="maxMp">222</add> <!-- MP +222 -->
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>8</amount> <!-- MP Regeneration +8% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>222</amount> <!-- MP +222 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<POISON>80</POISON>
@@ -441,16 +583,22 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3534" levels="1" name="Tallum Robe Set">
+	<skill id="3534" toLevel="1" name="Tallum Robe Set">
 		<!-- Increases resistance to poison/bleeding attacks. Casting Spd. and M. Def. are also increased. INT-2, WIT+2 -->
 		<icon>icon.armor_t79_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<mul stat="mDef">1.08</mul> <!-- M. Def. +8% -->
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>8</amount> <!-- M. Def. +8% -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<POISON>80</POISON>
@@ -458,33 +606,49 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3535" levels="1" name="Dark Crystal Robe Set">
+	<skill id="3535" toLevel="1" name="Dark Crystal Robe Set">
 		<!-- Decreases magic cancel rate and increases resistance to paralysis attacks. P. Def., Casting Spd. and Speed are also increased. WIT+2, MEN-2 -->
 		<icon>icon.armor_t76_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.08</mul> <!-- P. Def. +8% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="runSpd">7</add> <!-- Speed +7 -->
-				<sub stat="cancel">50</sub> <!-- Small decrease in chance of spell interruption -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>8</amount> <!-- P. Def. +8% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Speed +7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-50</amount> <!-- Small decrease in chance of spell interruption -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<PARALYZE>50</PARALYZE>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3536" levels="1" name="Nightmare Heavy Armor Set">
+	<skill id="3536" toLevel="1" name="Nightmare Heavy Armor Set">
 		<!-- Increases P. Atk. and resistance to Sleep/Hold attack.. CON+2, DEX-2 -->
 		<icon>icon.armor_t80_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.04</mul> <!-- P. Atk. +4% -->
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4</amount> <!-- P. Atk. +4% -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SLEEP>70</SLEEP>
@@ -492,32 +656,44 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3537" levels="1" name="Majestic Heavy Armor Set">
+	<skill id="3537" toLevel="1" name="Majestic Heavy Armor Set">
 		<!-- Increases resistance to shock attacks. P. Atk. and Accuracy are also increased. STR+2. CON-2 -->
 		<icon>icon.armor_t83_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.04</mul> <!-- P. Atk. +4% -->
-				<add stat="accCombat">3.1</add> <!-- Accuracy +3.1 -->
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4</amount> <!-- P. Atk. +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>3.1</amount> <!-- Accuracy +3.1 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3538" levels="1" name="Nightmarish Leather Light Armor Set">
+	<skill id="3538" toLevel="1" name="Nightmarish Leather Light Armor Set">
 		<!-- Increases resistance to Sleep/Hold attack and M. Def. Restores HP by using part of the damage inflicted upon the enemy, excluding damage caused by skill or remote attack. DEX+1, CON-1 -->
 		<icon>icon.armor_t81_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mDef">1.04</mul> <!-- M. Def. +4% -->
-				<add stat="absorbDam">3</add> <!-- Restores 3% of melee damage inflicted on the enemy to oneself -->
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>4</amount> <!-- M. Def. +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>3</amount> <!-- Restores 3% of melee damage inflicted on the enemy to oneself -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SLEEP>70</SLEEP>
@@ -525,36 +701,55 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3539" levels="1" name="Majestic Light Armor Set">
+	<skill id="3539" toLevel="1" name="Majestic Light Armor Set">
 		<!-- Increases resistance to shock attacks. P. Atk., MaxMP and maximum weight limit are also increased. DEX+1, CON-1 -->
 		<icon>icon.armor_t84_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">
-					<value>1.08</value> <!-- Archery P. Atk. +8% -->
-					<using kind="BOW,CROSSBOW" />
-				</mul>
-				<add stat="maxMp">240</add> <!-- MP +240 -->
-				<add stat="weightPenalty">5759</add> <!-- Point at which a weight penalty is applied +5759 -->
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">8</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>CROSSBOW</item>
+				</weaponType>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>240</amount> <!-- MP +240 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5759</amount> <!-- Point at which a weight penalty is applied +5759 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3540" levels="1" name="Nightmare Robe Set">
+	<skill id="3540" toLevel="1" name="Nightmare Robe Set">
 		<!-- Increases MP regeneration, M. Atk. and resistance to sleep/hold attacks. INT+2, WIT-2 -->
 		<icon>icon.armor_t82_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regMp">1.04</mul> <!-- MP Regeneration +4% -->
-				<mul stat="mAtk">1.08</mul> <!-- M. Atk. +8% -->
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>4</amount> <!-- MP Regeneration +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8</amount> <!-- M. Atk. +8% -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SLEEP>70</SLEEP>
@@ -562,176 +757,260 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3541" levels="1" name="Majestic Robe Set">
+	<skill id="3541" toLevel="1" name="Majestic Robe Set">
 		<!-- Increases resistance to shock attacks and increases Max MP, Casting Spd., and MP recovery bonus. MEN+1, INT-1 -->
 		<icon>icon.armor_t85_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxMp">240</add> <!-- MP +240 -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<mul stat="regMp">1.08</mul> <!-- MP Regeneration +8% -->
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>240</amount> <!-- MP +240 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>8</amount> <!-- MP Regeneration +8% -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3542" levels="6" name="Special Ability: Critical Damage">
+	<skill id="3542" toLevel="6" name="Special Ability: Critical Damage">
 		<!-- Inflicts additional damage during critical attacks. -->
-		<table name="#cAtkAdd">203.97 226.51 248.71 269.91 289.4 306.42</table>
-		<table name="#magicLevel">46 49 52 55 58 61</table>
 		<icon>icon.skill0193</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">46</value>
+			<value level="2">49</value>
+			<value level="3">52</value>
+			<value level="4">55</value>
+			<value level="5">58</value>
+			<value level="6">61</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critDmgAdd">#cAtkAdd</add>
+			<effect name="StatModify" fromLevel="1" toLevel="6">
+				<stat>critDmgAdd</stat>
+				<amount>
+					<value level="1">203.97</value>
+					<value level="2">226.51</value>
+					<value level="3">248.71</value>
+					<value level="4">269.91</value>
+					<value level="5">289.4</value>
+					<value level="6">306.42</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3543" levels="1" name="Equipped with Shield">
+	<skill id="3543" toLevel="1" name="Equipped with Shield">
 		<!-- Increases Max. HP. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxHp">126.13</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>126.13</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3544" levels="1" name="Equipped with Shield">
+	<skill id="3544" toLevel="1" name="Equipped with Shield">
 		<!-- Increases Max. HP. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxHp">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3545" levels="1" name="Equipped with Shield">
+	<skill id="3545" toLevel="1" name="Equipped with Shield">
 		<!-- Increases Max. HP. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxHp">198.21</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>198.21</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3546" levels="1" name="Equipped with Shield">
+	<skill id="3546" toLevel="1" name="Equipped with Shield">
 		<!-- Increases M. Def. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mDef">1.0526</mul>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>5.26</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3547" levels="1" name="Equipped with Shield">
+	<skill id="3547" toLevel="1" name="Equipped with Shield">
 		<!-- Increases shield defense rate. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.0526</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>5.26</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3548" levels="1" name="Equipped with Shield">
+	<skill id="3548" toLevel="1" name="Equipped with Shield">
 		<!-- Increases shield defense rate. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.24</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>24</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3549" levels="1" name="Equipped with Shield">
+	<skill id="3549" toLevel="1" name="Equipped with Shield">
 		<!-- Increases shield defense rate. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.24</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>24</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3550" levels="1" name="Equipped with Shield">
+	<skill id="3550" toLevel="1" name="Equipped with Shield">
 		<!-- Increases shield defense rate. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.18</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>18</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3551" levels="1" name="Equipped with Shield">
+	<skill id="3551" toLevel="1" name="Equipped with Shield">
 		<!-- Returns damage inflicted by enemy back upon him. Not applied to damage inflicted by a skill or remote attack. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="reflectDam">5</add>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3552" levels="4" name="Special Ability: PvP Damage">
+	<skill id="3552" toLevel="4" name="Special Ability: PvP Damage">
 		<!-- Level 1: Increases damage inflicted during PvP. -->
 		<!-- Level 2: Unleashes an attack that strikes multiple opponents, and inflicts additional damage during PvP. -->
 		<!-- Level 3: Increases damage inflicted during PvP. -->
 		<!-- Level 4: Can attack multiple enemies. Increases damage inflicted during PvP. -->
-		<table name="#atkCountMax">0 4 0 4</table>
-		<table name="#bonus">1.05 1.05 1.1 1.1</table>
-		<table name="#magicLevel">64 64 72 72</table>
 		<icon>icon.skill0297</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">64</value>
+			<value level="2">64</value>
+			<value level="3">72</value>
+			<value level="4">72</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="atkCountMax">#atkCountMax</add>
-				<mul stat="pvpPhysDmg">#bonus</mul>
-				<mul stat="pvpPhysSkillsDmg">#bonus</mul>
-				<mul stat="pvpMagicalDmg">#bonus</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>atkCountMax</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">4</value>
+					<value level="3">0</value>
+					<value level="4">4</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysDmg</stat>
+				<amount>
+					<value level="1">5</value>
+					<value level="2">5</value>
+					<value level="3">10</value>
+					<value level="4">10</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>
+					<value level="1">5</value>
+					<value level="2">5</value>
+					<value level="3">10</value>
+					<value level="4">10</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpMagicalDmg</stat>
+				<amount>
+					<value level="1">5</value>
+					<value level="2">5</value>
+					<value level="3">10</value>
+					<value level="4">10</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3553" levels="1" name="Imperial Crusader Heavy Armor Set">
+	<skill id="3553" toLevel="1" name="Imperial Crusader Heavy Armor Set">
 		<!-- Increases Max HP, P. Def and resistance to sleep/hold attacks. STR+2, DEX-2 -->
 		<icon>icon.armor_t88_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.08</mul> <!-- P Def. +8% -->
-				<add stat="maxHp">445</add> <!-- Maximum HP +445 -->
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>8</amount> <!-- P Def. +8% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>445</amount> <!-- Maximum HP +445 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SLEEP>70</SLEEP>
@@ -739,7 +1018,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3554" levels="1" name="Equipped with Shield">
+	<skill id="3554" toLevel="1" name="Equipped with Shield">
 		<!-- Additional resistance to Poison/Bleed. -->
 		<icon>icon.skill0091</icon>
 		<operateType>P</operateType>
@@ -752,55 +1031,113 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3555" levels="1" name="Draconic Light Armor Set">
+	<skill id="3555" toLevel="1" name="Draconic Light Armor Set">
 		<!-- Increases Max MP, Atk. Spd, P. Atk, and maximum weight limit. DEX+1, STR+1, CON-2 -->
 		<icon>icon.armor_t89_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.04</mul> <!-- Attack Speed +4% -->
-				<mul stat="pAtk">1.04</mul> <!-- P. Atk +4% -->
-				<add stat="maxMp">289</add> <!-- Maximum MP +289 -->
-				<add stat="weightPenalty">5759</add> <!-- Point at which a weight penalty is applied +5759 -->
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>4</amount> <!-- Attack Speed +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4</amount> <!-- P. Atk +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>289</amount> <!-- Maximum MP +289 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5759</amount> <!-- Point at which a weight penalty is applied +5759 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3556" levels="1" name="Major Arcana Robe Set">
+	<skill id="3556" toLevel="1" name="Major Arcana Robe Set">
 		<!-- Decreases chance of magic casting being canceled. Increases resistance to shock attacks, M. Atk., Speed and maximum weight limit. WIT+1, INT+1, MEN-2 -->
 		<icon>icon.armor_t90_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.17</mul> <!-- M. Atk +17% -->
-				<add stat="runSpd">7</add> <!-- Movement Speed +7 -->
-				<sub stat="cancel">50</sub> <!-- Casting Cancel Probability -50% -->
-				<add stat="weightPenalty">5759</add> <!-- Point at which a weight penalty is applied +5759 -->
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>17</amount> <!-- M. Atk +17% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Movement Speed +7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-50</amount> <!-- Casting Cancel Probability -50% -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5759</amount> <!-- Point at which a weight penalty is applied +5759 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3557" levels="1" name="Necklace of Valakas">
+	<skill id="3557" toLevel="1" name="Necklace of Valakas">
 		<!-- Increases resistance to fire attacks, resistance to sleep attack, sleep attack bonus, MaxHP/ P. Atk./ M. Atk. and damage magic critical attack rate. Decreases skill re-use time. Redirects some of the physical damage received back upon the enemy. Does not include damage from skill or ranged attacks. -->
 		<icon>icon.accessory_necklace_of_valakas_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">15</add>
-				<add stat="maxHp">445</add>
-				<mul stat="pAtk">1.04</mul>
-				<mul stat="mAtk">1.08</mul>
-				<add stat="mCritRate">2</add>
-				<mul stat="pReuse">0.9</mul>
-				<mul stat="mReuse">0.9</mul>
-				<add stat="reflectDam">5</add>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>445</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pReuse</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mReuse</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
 				<SLEEP>40</SLEEP>
@@ -810,19 +1147,37 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3558" levels="1" name="Earring of Antharas">
+	<skill id="3558" toLevel="1" name="Earring of Antharas">
 		<!-- Increases resistance to earth attacks and bleed/shock/mental attacks, and improves the effectiveness of HP recovery magic. Decreases skill MP consumption and restores HP by using some of the damage inflicted upon the enemy. Does not include damage from skill or ranged attacks. -->
 		<icon>icon.accessory_earring_of_antaras_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">15</add>
-				<mul stat="healEffect">1.1</mul>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
-				<mul stat="physicalMpConsumeRate">0.95</mul>
-				<add stat="absorbDam">4</add> <!-- absorb 4% HP from damage inflicted on enemies -->
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>4</amount> <!-- absorb 4% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
 				<BLEED>40</BLEED>
@@ -836,43 +1191,72 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3559" levels="2" name="Earring of Zaken">
+	<skill id="3559" toLevel="2" name="Earring of Zaken">
 		<!-- Bleed/shock/mental attacks, and improves the effectiveness of HP recovery magic and restores HP by using some of the damage inflicted upon the enemy. Does not include damage from skill or ranged attacks. -->
-		<table name="#darkRes">0 15</table>
-		<table name="#healEffect">1.1 1.15</table>
-		<table name="#magicLevel">75 80</table>
-		<table name="#traits">20 30</table>
 		<icon>icon.accessory_earring_of_zaken_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">80</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="healEffect">#healEffect</mul>
-				<add stat="absorbDam">4</add>
-				<add stat="darkRes">#darkRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>healEffect</stat>
+				<amount>
+					<value level="1">10</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>darkRes</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
 				<BLEED>30</BLEED>
-				<SHOCK>#traits</SHOCK>
-				<DERANGEMENT>#traits</DERANGEMENT>
+				<SHOCK>
+					<value level="1">20</value>
+					<value level="2">30</value>
+				</SHOCK>
+				<DERANGEMENT>
+					<value level="1">20</value>
+					<value level="2">30</value>
+				</DERANGEMENT>
 			</effect>
 			<effect name="DefenceTrait">
 				<BLEED>30</BLEED>
-				<SHOCK>#traits</SHOCK>
-				<DERANGEMENT>#traits</DERANGEMENT>
+				<SHOCK>
+					<value level="1">20</value>
+					<value level="2">30</value>
+				</SHOCK>
+				<DERANGEMENT>
+					<value level="1">20</value>
+					<value level="2">30</value>
+				</DERANGEMENT>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3560" levels="1" name="Earring of Orfen">
+	<skill id="3560" toLevel="1" name="Earring of Orfen">
 		<!-- Increases healing from heal spells, resistance to Bleed attacks, and gives a Bleed attack bonus. -->
 		<icon>icon.accessory_earring_of_orfen_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="healEffect">1.06</mul>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>6</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
 				<BLEED>20</BLEED>
@@ -882,18 +1266,32 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3561" levels="1" name="Ring of Baium">
+	<skill id="3561" toLevel="1" name="Ring of Baium">
 		<!-- Increases resistance to poison/hold attacks, gives a poison/hold attack bonus, and increases critical attack damage. Also increases Accuracy, Atk. Spd. and Casting Spd. -->
 		<icon>icon.accessory_ring_of_baium_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">2</add>
-				<mul stat="critDmg">1.15</mul>
-				<mul stat="pAtkSpd">1.04</mul>
-				<mul stat="mAtkSpd">1.04</mul>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>4</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
 				<POISON>40</POISON>
@@ -905,16 +1303,22 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3562" levels="1" name="Ring of Ant Queen">
+	<skill id="3562" toLevel="1" name="Ring of Ant Queen">
 		<!-- Increases resistance to poison/hold attacks, gives a poison/hold attack bonus, and increases critical attack damage. Also increases Accuracy, and Attack power of critical attack. -->
 		<icon>icon.accessory_ring_of_queen_ant_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">2</add>
-				<mul stat="critDmg">1.15</mul>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
 				<POISON>30</POISON>
@@ -926,15 +1330,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3563" levels="1" name="Ring of Core">
+	<skill id="3563" toLevel="1" name="Ring of Core">
 		<!-- Increases Accuracy, resistance to Poison attacks, and gives a Poison attack bonus. -->
 		<icon>icon.accessory_ring_of_core_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">1</add>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
 				<POISON>20</POISON>
@@ -944,261 +1350,501 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3564" levels="3" name="Special Ability: Haste">
+	<skill id="3564" toLevel="3" name="Special Ability: Haste">
 		<!-- Level 1: Increases Atk.Speed and enhances damage to target during PvP. -->
 		<!-- Level 2: Increases ATK Spd. Increases damage inflicted during PvP. -->
 		<!-- Level 3: Increases Atk. Spd. and damage inflicted during PvP. -->
-		<table name="#magicLevel">75 80 84</table>
-		<table name="#pAtkSpd">1.07 1.1 1.11</table>
 		<icon>icon.skill1086</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">80</value>
+			<value level="3">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">#pAtkSpd</mul>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">7</value>
+					<value level="2">10</value>
+					<value level="3">11</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3565" levels="3" name="Special Ability: Focus">
+	<skill id="3565" toLevel="3" name="Special Ability: Focus">
 		<!-- Level 1: Increases critical attack success rate and damage inflicted during PvP. -->
 		<!-- Level 2: Increases critical attack success rate. Increases damage inflicted during PvP. -->
 		<!-- Level 3: Increases critical attack rate and damage inflicted during PvP. -->
-		<table name="#magicLevel">75 80 84</table>
-		<table name="#critRate">80.6 107 96</table>
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">80</value>
+			<value level="3">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critRate">#critRate</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">80.6</value>
+					<value level="2">107</value>
+					<value level="3">96</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3566" levels="3" name="Special Ability: Focus">
+	<skill id="3566" toLevel="3" name="Special Ability: Focus">
 		<!-- Level 1: Increases critical attack success rate and damage inflicted during PvP. -->
 		<!-- Level 2: Increases critical attack success rate. Increases damage inflicted during PvP. -->
 		<!-- Level 3: Increases critical attack rate and damage inflicted during PvP. -->
-		<table name="#magicLevel">75 80 84</table>
-		<table name="#critRate">84.3 111.5 100.1</table>
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">80</value>
+			<value level="3">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critRate">#critRate</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">84.3</value>
+					<value level="2">111.5</value>
+					<value level="3">100.1</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3567" levels="3" name="Special Ability: Focus">
+	<skill id="3567" toLevel="3" name="Special Ability: Focus">
 		<!-- Level 1: Increases critical attack success rate and damage inflicted during PvP. -->
 		<!-- Level 2: Increases critical attack success rate. Increases damage inflicted during PvP. -->
 		<!-- Level 3: Increases critical attack rate and damage inflicted during PvP. -->
-		<table name="#magicLevel">75 80 84</table>
-		<table name="#critRate">88.1 116 104.1</table>
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">80</value>
+			<value level="3">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critRate">#critRate</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">88.1</value>
+					<value level="2">116</value>
+					<value level="3">104.1</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3568" levels="2" name="Special Ability: HP Drain">
+	<skill id="3568" toLevel="2" name="Special Ability: HP Drain">
 		<!-- Level 1: Partially restores HP using damage inflicted upon the enemy. Excludes damage from skill or range attack. Enhances damage to target during PvP. -->
 		<!-- Level 2: A portion of the damage inflicted on an enemy is used to restore one's own HP. Excludes damage caused by skills and long-range attacks. Increases damage inflicted during PvP. -->
-		<table name="#absorbDam">3 4</table>
-		<table name="#magicLevel">75 84</table>
 		<icon>icon.skill1268</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="absorbDam">#absorbDam</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>absorbDam</stat>
+				<amount>
+					<value level="1">3</value>
+					<value level="2">4</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3569" levels="4" name="Special Ability: HP Regeneration">
+	<skill id="3569" toLevel="4" name="Special Ability: HP Regeneration">
 		<!-- Increases HP recovery bonus. Increases damage inflicted during PvP. -->
-		<table name="#magicLevel">75 84 84 84</table>
-		<table name="#regHp">2.04 4.92 5.15 5.18</table>
 		<icon>icon.skill1044</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">84</value>
+			<value level="3">84</value>
+			<value level="4">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="regHp">#regHp</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>regHp</stat>
+				<amount>
+					<value level="1">2.04</value>
+					<value level="2">4.92</value>
+					<value level="3">5.15</value>
+					<value level="4">5.18</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3570" levels="1" name="Special Ability: Robust Health">
+	<skill id="3570" toLevel="1" name="Special Ability: Robust Health">
 		<!-- Increases Max HP, Max MP, Max CP and enhances damage to target during PvP. -->
 		<icon>icon.skill1311</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.15</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="maxCp">1.3</mul>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3571" levels="2" name="Special Ability: Crt. Stun">
+	<skill id="3571" toLevel="2" name="Special Ability: Crt. Stun">
 		<!-- Level 1: Temporarily stuns and paralyzes target. -->
 		<!-- Level 2: Temporarily renders an enemy unable to move or act. -->
-		<table name="#activateRates">27 43</table>
-		<table name="#magicLevel">75 84</table>
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
 		<abnormalVisualEffect>STUN</abnormalVisualEffect>
-		<activateRate>#activateRates</activateRate>
+		<activateRate>
+			<value level="1">27</value>
+			<value level="2">43</value>
+		</activateRate>
 		<basicProperty>CON</basicProperty>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">84</value>
+		</magicLevel>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="Stun" />
 		</effects>
 	</skill>
-	<skill id="3572" levels="4" name="Special Ability: Crt. Damage">
+	<skill id="3572" toLevel="4" name="Special Ability: Crt. Damage">
 		<!-- Level 1: Increases critical attack success rate and damage inflicted during PvP. -->
 		<!-- Level 2: Increases the power of critical attacks and damage inflicted during PvP. -->
-		<table name="#cAtkAdd">265 906 999 1059</table>
-		<table name="#magicLevel">75 84 85 86</table>
 		<icon>icon.skill0193</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">84</value>
+			<value level="3">85</value>
+			<value level="4">86</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critDmgAdd">#cAtkAdd</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>critDmgAdd</stat>
+				<amount>
+					<value level="1">265</value>
+					<value level="2">906</value>
+					<value level="3">999</value>
+					<value level="4">1059</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3573" levels="3" name="Special Ability: Guidance">
+	<skill id="3573" toLevel="3" name="Special Ability: Guidance">
 		<!-- Level 1: Increases Accuracy and enhances damage to target during PvP. -->
 		<!-- Level 2: Increases Accuracy. Increases damage inflicted during PvP. -->
 		<!-- Level 3: Increases accuracy and damage inflicted during PvP. -->
-		<table name="#accCombat">5.27 5.32 7.5</table>
-		<table name="#magicLevel">75 80 84</table>
 		<icon>icon.skill1240</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">80</value>
+			<value level="3">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">#accCombat</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>accCombat</stat>
+				<amount>
+					<value level="1">5.27</value>
+					<value level="2">5.32</value>
+					<value level="3">7.5</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3574" levels="3" name="Special Ability: Crt. Slow">
+	<skill id="3574" toLevel="3" name="Special Ability: Crt. Slow">
 		<!-- Level 1: Temporarily decreases Speed. Effect 3. -->
 		<!-- Level 2: Temporarily decreases movement speed. Effect 3. -->
 		<!-- Level 3: Temporarily decreases movement speed. Effect 3. -->
-		<table name="#activateRates">16 24 33</table>
-		<table name="#magicLevel">75 84 84</table>
 		<icon>icon.skill1160</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
-		<activateRate>#activateRates</activateRate>
+		<activateRate>
+			<value level="1">16</value>
+			<value level="2">24</value>
+			<value level="3">33</value>
+		</activateRate>
 		<basicProperty>MEN</basicProperty>
 		<castRange>1000</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1500</effectRange>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">84</value>
+			<value level="3">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="runSpd">0.7</mul>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3575" levels="4" name="Special Ability: Empower">
+	<skill id="3575" toLevel="4" name="Special Ability: Empower">
 		<!-- Level 1: Increases M. Atk. Enhances damage to target during PvP. -->
 		<!-- Level 2: Increases M. Atk. and damage inflicted during PvP. -->
-		<table name="#magicLevel">75 84 85 86</table>
-		<table name="#mAtk">60.09 151.09 166.54 176.53</table>
 		<icon>icon.skill1059</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">84</value>
+			<value level="3">85</value>
+			<value level="4">86</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="mAtk">#mAtk</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>mAtk</stat>
+				<amount>
+					<value level="1">60.09</value>
+					<value level="2">151.09</value>
+					<value level="3">166.54</value>
+					<value level="4">176.53</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3576" levels="4" name="Special Ability: MP Regeneration">
+	<skill id="3576" toLevel="4" name="Special Ability: MP Regeneration">
 		<!-- Increases MP recovery bonus. Increases damage inflicted during PvP. -->
-		<table name="#magicLevel">75 84 85 86</table>
-		<table name="#regMp">0.54 1.95 2.04 2.05</table>
 		<icon>icon.skill1047</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">84</value>
+			<value level="3">85</value>
+			<value level="4">86</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="regMp">#regMp</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">0.54</value>
+					<value level="2">1.95</value>
+					<value level="3">2.04</value>
+					<value level="4">2.05</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3577" levels="2" name="Special Ability: Magic Hold">
+	<skill id="3577" toLevel="2" name="Special Ability: Magic Hold">
 		<!-- Level 1: Magically immobilizes target. -->
 		<!-- Level 2: Temporarily immobilizes an enemy. -->
 		<icon>icon.skill1201</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>ROOT_MAGICALLY</abnormalType>
@@ -1211,36 +1857,69 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>84</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">84</value>
+		</magicLevel>
 		<trait>HOLD</trait>
 		<effects>
 			<effect name="Root" />
 		</effects>
 	</skill>
-	<skill id="3578" levels="1" name="Special Ability: Infinity Blade">
+	<skill id="3578" toLevel="1" name="Special Ability: Infinity Blade">
 		<!-- Decreases enemy's P. Def. during critical attacks. Also increases Max HP, Max MP, Max CP, shield defense capability and damage inflicted during PvP. Reflects some of the damage received back to the enemy (does not include damage from skill or range attacks). -->
 		<icon>icon.weapon_the_sword_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.25</mul>
-				<mul stat="maxMp">1.3</mul>
-				<mul stat="maxCp">1.5</mul>
-				<mul stat="sDef">1.33</mul>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<add stat="reflectDam">9</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>sDef</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>9</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3579" levels="1" name="Decrease P. Def.">
+	<skill id="3579" toLevel="1" name="Decrease P. Def.">
 		<!-- Temporarily decreases P. Def. Effect 3 -->
 		<icon>icon.skill0122</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>PD_DOWN</abnormalType>
@@ -1250,33 +1929,65 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pDef">0.77</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>-23</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3580" levels="1" name="Special Ability: Infinity Axe">
+	<skill id="3580" toLevel="1" name="Special Ability: Infinity Axe">
 		<!-- Dazzles the enemy to distraction during a critical attack. Also increases Max HP, Max MP, Max CP, shield defense capability and damage inflicted during PvP. Reflects some of the damage received back to the enemy (does not include damage from skill or range attacks). -->
 		<icon>icon.weapon_the_axe_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.25</mul>
-				<mul stat="maxMp">1.3</mul>
-				<mul stat="maxCp">1.5</mul>
-				<mul stat="rShld">1.39</mul>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<add stat="reflectDam">9</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>39</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>9</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3581" levels="1" name="Discord">
+	<skill id="3581" toLevel="1" name="Discord">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<!-- FIXME: this should be "Distrust" effect -->
@@ -1285,50 +1996,114 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3582" levels="1" name="Special Ability: Infinity Cleaver">
+	<skill id="3582" toLevel="1" name="Special Ability: Infinity Cleaver">
 		<!-- Increases critical attack success rate/power, Max HP, Max CP and damage inflicted during PvP. Inflicts extra damage on critical attack. Reflects debuff attack back on enemy. -->
 		<icon>icon.weapon_the_two_handed_sword_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critDmgAdd">504</add>
-				<mul stat="maxHp">1.25</mul>
-				<mul stat="maxCp">1.5</mul>
-				<add stat="critRate">78.7</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<add stat="reflectSkillPhysic">10</add>
-				<add stat="reflectSkillMagic">10</add>
+			<effect name="StatModify">
+				<stat>critDmgAdd</stat>
+				<amount>504</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>78.7</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillPhysic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillMagic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3583" levels="1" name="Special Ability: Infinity Crusher">
+	<skill id="3583" toLevel="1" name="Special Ability: Infinity Crusher">
 		<!-- Throws enemy into a state of shock during a critical attack. Increases Max HP, Max CP, Atk. Spd. and damage inflicted during PvP. Reflects debuff attack back on enemy. -->
 		<icon>icon.weapon_the_hammer_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.25</mul>
-				<mul stat="maxCp">1.5</mul>
-				<mul stat="pAtkSpd">1.07</mul>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<add stat="reflectSkillPhysic">10</add>
-				<add stat="reflectSkillMagic">10</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>7</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillPhysic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillMagic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3584" levels="1" name="Shock">
+	<skill id="3584" toLevel="1" name="Shock">
 		<!-- Instantly throws enemy into a state of shock, immobilizing them. -->
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -1344,31 +2119,65 @@
 			<effect name="Stun" />
 		</effects>
 	</skill>
-	<skill id="3585" levels="1" name="Infinity Wing">
+	<skill id="3585" toLevel="1" name="Infinity Wing">
 		<!-- Blocks enemy's ability to use physical skills during a critical attack. Increases Max HP, Max MP, Max CP, critical attack rate and damage inflicted during PvP. Reflects debuff attack back on enemy. -->
 		<icon>icon.weapon_the_dualsword_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.25</mul>
-				<mul stat="maxMp">1.3</mul>
-				<mul stat="maxCp">1.5</mul>
-				<add stat="critRate">78.7</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<add stat="reflectSkillPhysic">10</add>
-				<add stat="reflectSkillMagic">10</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>78.7</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillPhysic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillMagic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3586" levels="1" name="Physical Skill Restraint">
+	<skill id="3586" toLevel="1" name="Physical Skill Restraint">
 		<!-- Temporarily blocks opponent's ability to use physical skills. -->
 		<icon>icon.skill1064</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>SILENCE_PHYSICAL</abnormalType>
@@ -1384,31 +2193,65 @@
 			<effect name="PhysicalMute" />
 		</effects>
 	</skill>
-	<skill id="3587" levels="1" name="Special Ability: Infinity Fang">
+	<skill id="3587" toLevel="1" name="Special Ability: Infinity Fang">
 		<!-- Throws the enemy into a state of shock during a critical attack. Increases Max HP, Max MP, Max CP, Evasion and damage inflicted during PvP. Reflects debuff attack back on enemy. -->
 		<icon>icon.weapon_the_fist_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.25</mul>
-				<mul stat="maxMp">1.3</mul>
-				<mul stat="maxCp">1.5</mul>
-				<add stat="rEvas">3.15</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<add stat="reflectSkillPhysic">10</add>
-				<add stat="reflectSkillMagic">10</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>3.15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillPhysic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillMagic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3588" levels="1" name="Shock">
+	<skill id="3588" toLevel="1" name="Shock">
 		<!-- Instantly throws enemy into a state of shock, immobilizing them. -->
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -1424,34 +2267,64 @@
 			<effect name="Stun" />
 		</effects>
 	</skill>
-	<skill id="3589" levels="1" name="Special Ability: Infinity Stinger">
+	<skill id="3589" toLevel="1" name="Special Ability: Infinity Stinger">
 		<!-- Blocks enemy's ability to use magic skills during a critical attack. Increases Max MP, Max CP, Atk. Spd., MP regeneration rate, critical attack rate when attacking the enemy from behind, and damage inflicted during PvP. Restores HP by using some of the damage inflicted upon the enemy (does not include damage from skill or range attacks). -->
 		<icon>icon.weapon_the_dagger_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.3</mul>
-				<mul stat="maxCp">1.5</mul>
-				<mul stat="pAtkSpd">1.03</mul>
-				<add stat="regMp">0.51</add>
-				<mul stat="critRatePos">
-					<value>1.22</value>
-					<player behind="true" />
-				</mul>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<add stat="absorbDam">2</add>
+			<effect name="CriticalRatePositionBonus" fromLevel="1" toLevel="1">
+				<amount>22</amount>
+				<position>BACK</position>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.51</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3590" levels="1" name="Silence">
+	<skill id="3590" toLevel="1" name="Silence">
 		<!-- Temporarily blocks the use of magic skills. -->
 		<icon>icon.skill1064</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>SILENCE</abnormalType>
@@ -1467,60 +2340,116 @@
 			<effect name="Mute" />
 		</effects>
 	</skill>
-	<skill id="3591" levels="1" name="Special Ability: Infinity Spear">
+	<skill id="3591" toLevel="1" name="Special Ability: Infinity Spear">
 		<!-- During a critical attack, this ability removes one or more of the enemy's buffs. It increases the character's Maximum HP, Maximum CP, Atk. Spd., and Accuracy, and gives a bonus to damage inflicted on an enemy during PvP. It reflects debuffs targeted upon the character back upon the enemy. It enables the character to attack multiple enemies. -->
 		<icon>icon.weapon_the_pole_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.25</mul>
-				<mul stat="maxCp">1.5</mul>
-				<mul stat="pAtkSpd">1.07</mul>
-				<add stat="accCombat">4.89</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<add stat="reflectSkillPhysic">10</add>
-				<add stat="reflectSkillMagic">10</add>
-				<add stat="atkCountMax">4</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>7</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4.89</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillPhysic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillMagic</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>atkCountMax</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3592" levels="1" name="Dispell">
+	<skill id="3592" toLevel="1" name="Dispell">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DispelByCategory">
-				<slot>buff</slot>
+				<slot>BUFF</slot>
 				<rate>10</rate>
 				<max>5</max>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3593" levels="1" name="Special Ability: Infinity Bow">
+	<skill id="3593" toLevel="1" name="Special Ability: Infinity Bow">
 		<!-- Decreases enemy's Speed during a critical attack. Increases Max MP, Max CP and damage inflicted during PvP. The skill re-use time is shortened, and MP consumption is reduced. -->
 		<icon>icon.weapon_the_bow_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.3</mul>
-				<mul stat="maxCp">1.5</mul>
-				<mul stat="pvpPhysDmg">1.07</mul>
-				<mul stat="pvpMagicalDmg">1.07</mul>
-				<mul stat="pvpPhysSkillsDmg">1.07</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>7</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>7</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>7</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3594" levels="1" name="Slow">
+	<skill id="3594" toLevel="1" name="Slow">
 		<!-- Temporarily reduces target's Speed. Effect 3. -->
 		<icon>icon.skill1160</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
@@ -1531,90 +2460,144 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="runSpd">0.7</mul>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3595" levels="1" name="Special Ability: Infinity Scepter">
+	<skill id="3595" toLevel="1" name="Special Ability: Infinity Scepter">
 		<!-- When using good magic, regenerates HP by 100%. Also increases Max HP, Max CP, M. Atk., damage magic critical attack rate and damage inflicted during PvP. When casting magic, reduces MP consumption and cancel rate. -->
 		<icon>icon.weapon_the_staff_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.3</mul>
-				<mul stat="maxCp">1.5</mul>
-				<add stat="mAtk">29.67</add>
-				<add stat="mCritRate">1</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="magicalMpConsumeRate">0.96</mul>
-				<sub stat="cancel">106</sub>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>29.67</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-106</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3596" levels="1" name="Full Recover">
+	<skill id="3596" toLevel="1" name="Full Recover">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<effectPoint>100</effectPoint>
 		<magicLevel>80</magicLevel>
-		<conditions msgId="113" addName="1">
-			<not>
-				<target npcType="Attackable" />
-			</not>
-		</conditions>
 		<effects>
 			<effect name="HealPercent">
 				<power>100</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3597" levels="1" name="Special Ability: Infinity Rod">
+	<skill id="3597" toLevel="1" name="Special Ability: Infinity Rod">
 		<!-- When good magic is cast upon a target, increases Max MP, Max CP, Casting Spd, and MP regeneration rate. During PvP the regeneration of HP is increased to 100% and enhances damage to target. -->
 		<icon>icon.weapon_the_mace_of_hero_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.3</mul>
-				<mul stat="maxCp">1.5</mul>
-				<mul stat="mAtkSpd">1.15</mul>
-				<add stat="regMp">0.51</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.51</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3598" levels="1" name="Full Recover">
+	<skill id="3598" toLevel="1" name="Full Recover">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<effectPoint>100</effectPoint>
 		<magicLevel>80</magicLevel>
-		<conditions>
-			<not>
-				<target npcType="Attackable" />
-			</not>
-		</conditions>
 		<effects>
 			<effect name="HealPercent">
 				<power>100</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="3599" levels="1" name="Polearm Multi-attack">
+	<skill id="3599" toLevel="1" name="Polearm Multi-attack">
 		<!-- Enables the character to attack multiple opponents. -->
 		<icon>icon.skill0216</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="atkCountMax">4</add>
+			<effect name="StatModify">
+				<stat>atkCountMax</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

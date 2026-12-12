@@ -43,6 +43,7 @@ import javax.tools.ToolProvider;
 import org.l2jmobius.gameserver.scripting.annotations.Disabled;
 
 /**
+ * Executes game-server scripts by compiling and running script source files.
  * @author HorridoJoho, Mobius
  */
 public class ScriptExecutor
@@ -55,12 +56,22 @@ public class ScriptExecutor
 	
 	private static Path _currentExecutingScript;
 	
+	/**
+	 * Creates a {@code ScriptExecutor} and configures the default compiler options for source paths and debugging information.
+	 */
 	public ScriptExecutor()
 	{
 		addOptionIfNotNull(OPTIONS, "data/scripts", "-sourcepath");
 		addOptionIfNotNull(OPTIONS, "source,lines,vars", "-g:");
 	}
 	
+	/**
+	 * Adds a compiler option to a {@code List} when the supplied value is not {@code null}, formatting by colon-suffixed prefix.
+	 * @param list target {@code List} to receive the option
+	 * @param nullChecked value checked for {@code null} and appended
+	 * @param before prefix placed before the value
+	 * @return {@code true} if the option was added, {@code false} if the value was {@code null}
+	 */
 	private boolean addOptionIfNotNull(List<String> list, String nullChecked, String before)
 	{
 		if (nullChecked == null)
@@ -81,6 +92,12 @@ public class ScriptExecutor
 		return true;
 	}
 	
+	/**
+	 * Compiles and executes the scripts at the given paths, returning the failures encountered.
+	 * @param sourcePaths {@code Path} objects to compile and execute
+	 * @return a {@code Map} of script {@code Path} to the {@code Throwable} thrown during execution
+	 * @throws Exception if compilation fails or file management errors occur
+	 */
 	public Map<Path, Throwable> executeScripts(Iterable<Path> sourcePaths) throws Exception
 	{
 		final DiagnosticCollector<JavaFileObject> fileManagerDiagnostics = new DiagnosticCollector<>();
@@ -155,6 +172,12 @@ public class ScriptExecutor
 		}
 	}
 	
+	/**
+	 * Writes the file-management and compilation diagnostics to the given output.
+	 * @param out {@code PrintWriter} receiving the log messages
+	 * @param fileManagerDiagnostics collector of file-management diagnostics
+	 * @param compilationDiagnostics collector of compilation diagnostics
+	 */
 	private void logDiagnostics(PrintWriter out, DiagnosticCollector<JavaFileObject> fileManagerDiagnostics, DiagnosticCollector<JavaFileObject> compilationDiagnostics)
 	{
 		out.println();
@@ -176,6 +199,11 @@ public class ScriptExecutor
 		}
 	}
 	
+	/**
+	 * Writes a single {@code Diagnostic} with its source name, line, column, code and message to the given output.
+	 * @param out {@code PrintWriter} receiving the log entry
+	 * @param diagnostic {@code Diagnostic} to write
+	 */
 	private void logDiagnostic(PrintWriter out, Diagnostic<? extends JavaFileObject> diagnostic)
 	{
 		String sourceName = (diagnostic.getSource() != null) ? diagnostic.getSource().getName() : "Unknown Source";
@@ -184,6 +212,12 @@ public class ScriptExecutor
 		out.println("\t\tmessage: " + diagnostic.getMessage(null));
 	}
 	
+	/**
+	 * Invokes the static {@code main(String[])} of the given class unless it is annotated {@code Disabled}.
+	 * @param javaClass {@code Class} whose main method is invoked
+	 * @param compiledSourcePath {@code Path} passed as the sole argument to main
+	 * @throws Exception if reflection or the invoked method fails
+	 */
 	private void executeMainMethod(Class<?> javaClass, Path compiledSourcePath) throws Exception
 	{
 		if (javaClass.isAnnotationPresent(Disabled.class))
@@ -204,6 +238,12 @@ public class ScriptExecutor
 		}
 	}
 	
+	/**
+	 * Compiles and executes a single script, returning the first failure or {@code null} on success.
+	 * @param sourcePath {@code Path} of the script to execute
+	 * @return an {@code Entry} of the failed {@code Path} and its {@code Throwable}, or {@code null} if successful
+	 * @throws Exception if compilation fails or file management errors occur
+	 */
 	public Entry<Path, Throwable> executeScript(Path sourcePath) throws Exception
 	{
 		final Map<Path, Throwable> executionFailures = executeScripts(Arrays.asList(sourcePath));
@@ -215,6 +255,10 @@ public class ScriptExecutor
 		return null;
 	}
 	
+	/**
+	 * Returns the {@code Path} of the script currently executing.
+	 * @return the current script {@code Path}, or {@code null} if none is running
+	 */
 	public Path getCurrentExecutingScript()
 	{
 		return _currentExecutingScript;

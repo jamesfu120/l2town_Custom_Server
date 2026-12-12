@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * A Game of Cards (662)
+ */
 public class Q00662_AGameOfCards extends Quest
 {
 	// NPC
@@ -74,46 +77,27 @@ public class Q00662_AGameOfCards extends Quest
 	private static final Map<Integer, Integer> CHANCES = new HashMap<>();
 	static
 	{
-		CHANCES.put(18001, 232000); // Blood Queen
-		CHANCES.put(20672, 357000); // Trives
-		CHANCES.put(20673, 373000); // Falibati
-		CHANCES.put(20674, 583000); // Doom Knight
-		CHANCES.put(20677, 435000); // Tulben
-		CHANCES.put(20955, 358000); // Ghostly Warrior
-		CHANCES.put(20958, 283000); // Death Agent
-		CHANCES.put(20959, 455000); // Dark Guard
-		CHANCES.put(20961, 365000); // Bloody Knight
-		CHANCES.put(20962, 348000); // Bloody Priest
-		CHANCES.put(20965, 457000); // Chimera Piece
-		CHANCES.put(20966, 493000); // Changed Creation
-		CHANCES.put(20968, 418000); // Nonexistant Man
+		CHANCES.put(18001, 500000); // Blood Queen
+		CHANCES.put(20672, 350000); // Trives
+		CHANCES.put(20673, 350000); // Falibati
+		CHANCES.put(20677, 350000); // Tulben
+		CHANCES.put(20965, 350000); // Chimera Piece
+		CHANCES.put(20966, 350000); // Changed Creation
+		CHANCES.put(20968, 350000); // Nonexistant Man
 		CHANCES.put(20972, 350000); // Shaman of Ancient Times
-		CHANCES.put(20973, 453000); // Forgotten Ancient People
-		CHANCES.put(21002, 315000); // Doom Scout
-		CHANCES.put(21004, 320000); // Dismal Pole
-		CHANCES.put(21006, 335000); // Doom Servant
-		CHANCES.put(21008, 462000); // Doom Archer
-		CHANCES.put(21010, 397000); // Doom Warrior
-		CHANCES.put(21109, 507000); // Hames Orc Scout
-		CHANCES.put(21112, 552000); // Hames Orc Footman
-		CHANCES.put(21114, 587000); // Cursed Guardian
-		CHANCES.put(21116, 812000); // Hames Orc Overlord
-		CHANCES.put(21278, 483000); // Antelope
-		CHANCES.put(21279, 483000); // Antelope
-		CHANCES.put(21280, 483000); // Antelope
-		CHANCES.put(21281, 483000); // Antelope
-		CHANCES.put(21286, 515000); // Buffalo
-		CHANCES.put(21287, 515000); // Buffalo
-		CHANCES.put(21288, 515000); // Buffalo
-		CHANCES.put(21289, 515000); // Buffalo
-		CHANCES.put(21508, 493000); // Splinter Stakato
-		CHANCES.put(21510, 527000); // Splinter Stakato Soldier
-		CHANCES.put(21513, 562000); // Needle Stakato
-		CHANCES.put(21515, 598000); // Needle Stakato Soldier
-		CHANCES.put(21520, 458000); // Eye of Splendor
-		CHANCES.put(21526, 552000); // Wisdom of Splendor
-		CHANCES.put(21530, 488000); // Victory of Splendor
-		CHANCES.put(21535, 573000); // Signet of Splendor
+		CHANCES.put(20973, 350000); // Forgotten Ancient People
+		CHANCES.put(21004, 350000); // Dismal Pole
+		CHANCES.put(21109, 350000); // Hames Orc Scout
+		CHANCES.put(21112, 350000); // Hames Orc Footman
+		CHANCES.put(21114, 350000); // Cursed Guardian
+		CHANCES.put(21116, 350000); // Hames Orc Overlord
+		CHANCES.put(21286, 350000); // Buffalo
+		CHANCES.put(21508, 350000); // Splinter Stakato
+		CHANCES.put(21513, 350000); // Needle Stakato
+		CHANCES.put(21515, 350000); // Needle Stakato Soldier
+		CHANCES.put(21520, 350000); // Eye of Splendor
+		CHANCES.put(21530, 350000); // Victory of Splendor
+		CHANCES.put(21535, 350000); // Signet of Splendor
 	}
 	
 	public Q00662_AGameOfCards()
@@ -139,6 +123,11 @@ public class Q00662_AGameOfCards extends Quest
 		{
 			case "30845-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 61))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("state", "0");
 				st.set("stateEx", "0");
@@ -156,6 +145,11 @@ public class Q00662_AGameOfCards extends Quest
 			}
 			case "30845-07.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and management of {@code Agathion} data from XML files.<br>
+ * It provides configuration details for various {@code Agathion} skills and their associated properties.
  * @author Mobius
  */
 public class AgathionData implements IXmlReader
@@ -43,11 +45,20 @@ public class AgathionData implements IXmlReader
 	
 	private static final Map<Integer, AgathionSkillHolder> AGATHION_SKILLS = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code AgathionData} class.<br>
+	 * This constructor automatically triggers the {@code load()} method to populate data.
+	 */
 	protected AgathionData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the agathion data from the XML file.<br>
+	 * This method clears existing skills and parses the default datapack.<br>
+	 * It logs the total number of loaded items to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -56,6 +67,13 @@ public class AgathionData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + AGATHION_SKILLS.size() + " agathion data.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load agathion data.<br>
+	 * This method reads skills and attributes from the XML file.<br>
+	 * It populates the internal skill map for all valid agathions.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -134,11 +152,22 @@ public class AgathionData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves the skill holder for a specific agathion.<br>
+	 * This method looks up the data using the provided ID.
+	 * @param agathionId The unique identifier of the agathion.
+	 * @return The {@code AgathionSkillHolder} associated with the ID, or {@code null} if not found.
+	 */
 	public AgathionSkillHolder getSkills(int agathionId)
 	{
 		return AGATHION_SKILLS.get(agathionId);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code AgathionData}.<br>
+	 * This method provides a global access point to the data.
+	 * @return The single instance of {@code AgathionData}.
+	 */
 	public static AgathionData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

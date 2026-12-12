@@ -24,15 +24,15 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Elven Botany (10851)
  * @URL https://l2wiki.com/Elven_Botany
- * @author Gigi
+ * @author Gigi, Mobius
  * @date 2019-06-11 - [21:21:45]
  */
 public class Q10851_ElvenBotany extends Quest
@@ -84,12 +84,22 @@ public class Q10851_ElvenBotany extends Quest
 			}
 			case "guardian_follower_q10851_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "guardian_leader_q10851_02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
@@ -100,7 +110,7 @@ public class Q10851_ElvenBotany extends Quest
 				{
 					giveItems(player, BASIC_SUPPLY_BOX, 1);
 					addExpAndSp(player, 44_442_855_900L, 44_442_720);
-					qs.exitQuest(QuestType.ONE_TIME, true);
+					qs.exitQuest(QuestFinishType.ONE_TIME, true);
 					htmltext = event;
 				}
 				else

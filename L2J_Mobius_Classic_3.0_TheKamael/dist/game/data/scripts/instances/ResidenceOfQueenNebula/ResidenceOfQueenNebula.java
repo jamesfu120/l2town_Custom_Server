@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the script logic for the {@code ResidenceOfQueenNebula} instance.<br>
+ * It manages the progression and events occurring within this specific dungeon area.
  * @author RobikBobik
  * @NOTE: Retail like working
  * @TODO: Rewrite code to modern style.
@@ -56,6 +58,11 @@ public class ResidenceOfQueenNebula extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 196;
 	
+	/**
+	 * Initializes the {@code ResidenceOfQueenNebula} instance script.<br>
+	 * This constructor sets up the required NPCs and spawn rules.<br>
+	 * It registers the starting NPC and defines kill conditions.
+	 */
 	public ResidenceOfQueenNebula()
 	{
 		super(TEMPLATE_ID);
@@ -66,16 +73,37 @@ public class ResidenceOfQueenNebula extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles specific events within the instance script.<br>
+	 * It enters the player into the instance.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
+		if ("ENTER".equals(event))
+		{
+			enterInstance(player, npc, TEMPLATE_ID);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific timer events within the instance script.<br>
+	 * It manages NPC actions, player effects, and quest timers based on the timer type.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
 		switch (event)
 		{
-			case "ENTER":
-			{
-				enterInstance(player, npc, TEMPLATE_ID);
-				break;
-			}
 			case "SPAWN_WATER_SLIME":
 			{
 				final Instance world = npc.getInstanceWorld();
@@ -84,7 +112,7 @@ public class ResidenceOfQueenNebula extends InstanceScript
 					final Player plr = world.getPlayers().stream().findAny().orElse(null);
 					if (plr != null)
 					{
-						startQuestTimer("CAST_AQUA_RAGE", 60000 + getRandom(-15000, 15000), npc, plr);
+						startScriptTimer("CAST_AQUA_RAGE", 60000 + getRandom(-15000, 15000), npc, plr);
 					}
 					
 					if (npc.getId() == NEBULA)
@@ -93,7 +121,7 @@ public class ResidenceOfQueenNebula extends InstanceScript
 						for (int i = 0; i < getRandom(4, 6); i++)
 						{
 							addSpawn(npc, WATER_SLIME, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, -1, true, npc.getInstanceId());
-							startQuestTimer("SPAWN_WATER_SLIME", 300000, npc, null);
+							startScriptTimer("SPAWN_WATER_SLIME", 300000, npc);
 						}
 					}
 				}
@@ -105,7 +133,7 @@ public class ResidenceOfQueenNebula extends InstanceScript
 				{
 					player.getEffectList().startAbnormalVisualEffect(AbnormalVisualEffect.FROZEN_PILLAR);
 					player.setImmobilized(true);
-					startQuestTimer("PLAYER_UNPARA", 5000, npc, player);
+					startScriptTimer("PLAYER_UNPARA", 5000, npc, player);
 				}
 				break;
 			}
@@ -118,63 +146,85 @@ public class ResidenceOfQueenNebula extends InstanceScript
 			}
 			case "CAST_AQUA_RAGE":
 			{
-				startQuestTimer("CAST_AQUA_RAGE", 5000, npc, player);
+				startScriptTimer("CAST_AQUA_RAGE", 5000, npc, player);
 				if ((player.isInsideRadius3D(npc, 1000)))
 				{
-					if (player.getAffectedSkillLevel(AQUA_RAGE) == 1)
+					final int affectedSkillLevel = player.getAffectedSkillLevel(AQUA_RAGE);
+					switch (affectedSkillLevel)
 					{
-						if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_2.getSkill()))
+						case 1:
 						{
-							npc.doCast(AQUA_RAGE_2.getSkill());
+							if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_2.getSkill()))
+							{
+								npc.doCast(AQUA_RAGE_2.getSkill());
+							}
+							break;
 						}
-					}
-					else if (player.getAffectedSkillLevel(AQUA_RAGE) == 2)
-					{
-						if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_3.getSkill()))
+						case 2:
 						{
-							npc.doCast(AQUA_RAGE_3.getSkill());
+							if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_3.getSkill()))
+							{
+								npc.doCast(AQUA_RAGE_3.getSkill());
+							}
+							break;
 						}
-					}
-					else if (player.getAffectedSkillLevel(AQUA_RAGE) == 3)
-					{
-						if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_4.getSkill()))
+						case 3:
 						{
-							npc.doCast(AQUA_RAGE_4.getSkill());
+							if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_4.getSkill()))
+							{
+								npc.doCast(AQUA_RAGE_4.getSkill());
+							}
+							break;
 						}
-					}
-					else if (player.getAffectedSkillLevel(AQUA_RAGE) == 4)
-					{
-						if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_5.getSkill()))
+						case 4:
 						{
-							npc.doCast(AQUA_RAGE_5.getSkill());
-							startQuestTimer("PLAYER_PARA", 100, npc, player);
+							if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_5.getSkill()))
+							{
+								npc.doCast(AQUA_RAGE_5.getSkill());
+								startScriptTimer("PLAYER_PARA", 100, npc, player);
+							}
+							break;
 						}
-					}
-					else if (player.getAffectedSkillLevel(AQUA_RAGE) == 5)
-					{
-						npc.abortCast();
-					}
-					else
-					{
-						if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_1.getSkill()))
+						case 5:
 						{
-							npc.doCast(AQUA_RAGE_1.getSkill());
+							npc.abortCast();
+							break;
+						}
+						default:
+						{
+							if (SkillCaster.checkUseConditions(npc, AQUA_RAGE_1.getSkill()))
+							{
+								npc.doCast(AQUA_RAGE_1.getSkill());
+							}
+							break;
 						}
 					}
 				}
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It starts a quest timer for the specific NPC.<br>
+	 * The timer duration is set to 300000 milliseconds.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("SPAWN_WATER_SLIME", 300000, npc, null);
+		startScriptTimer("SPAWN_WATER_SLIME", 300000, npc);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages quest timers and special effects based on the NPC type.<br>
+	 * It also handles specific skill behavior for water slimes.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -182,8 +232,8 @@ public class ResidenceOfQueenNebula extends InstanceScript
 		{
 			case NEBULA:
 			{
-				cancelQuestTimer("CAST_AQUA_RAGE", npc, player);
-				cancelQuestTimer("SPAWN_WATER_SLIME", npc, player);
+				cancelScriptTimer("CAST_AQUA_RAGE", npc, player);
+				cancelScriptTimer("SPAWN_WATER_SLIME", npc, player);
 				final Instance world = npc.getInstanceWorld();
 				if (world != null)
 				{
@@ -193,38 +243,45 @@ public class ResidenceOfQueenNebula extends InstanceScript
 			}
 			case WATER_SLIME:
 			{
-				if (player.getAffectedSkillLevel(AQUA_RAGE) == 1)
+				switch (player.getAffectedSkillLevel(AQUA_RAGE))
 				{
-					if (getRandom(100) < 50)
+					case 1:
 					{
-						player.stopSkillEffects(AQUA_RAGE_1.getSkill());
+						if (getRandom(100) < 50)
+						{
+							player.stopSkillEffects(AQUA_RAGE_1.getSkill());
+						}
+						break;
 					}
-				}
-				else if (player.getAffectedSkillLevel(AQUA_RAGE) == 2)
-				{
-					if (getRandom(100) < 50)
+					case 2:
 					{
-						player.stopSkillEffects(AQUA_RAGE_2.getSkill());
-						final Skill skill = SkillData.getInstance().getSkill(AQUA_RAGE, 1);
-						skill.applyEffects(player, player);
+						if (getRandom(100) < 50)
+						{
+							player.stopSkillEffects(AQUA_RAGE_2.getSkill());
+							final Skill skill = SkillData.getInstance().getSkill(AQUA_RAGE, 1);
+							skill.applyEffects(player, player);
+						}
+						break;
 					}
-				}
-				else if (player.getAffectedSkillLevel(AQUA_RAGE) == 3)
-				{
-					if (getRandom(100) < 50)
+					case 3:
 					{
-						player.stopSkillEffects(AQUA_RAGE_3.getSkill());
-						final Skill skill = SkillData.getInstance().getSkill(AQUA_RAGE, 2);
-						skill.applyEffects(player, player);
+						if (getRandom(100) < 50)
+						{
+							player.stopSkillEffects(AQUA_RAGE_3.getSkill());
+							final Skill skill = SkillData.getInstance().getSkill(AQUA_RAGE, 2);
+							skill.applyEffects(player, player);
+						}
+						break;
 					}
-				}
-				else if (player.getAffectedSkillLevel(AQUA_RAGE) == 4)
-				{
-					if (getRandom(100) < 50)
+					case 4:
 					{
-						player.stopSkillEffects(AQUA_RAGE_4.getSkill());
-						final Skill skill = SkillData.getInstance().getSkill(AQUA_RAGE, 3);
-						skill.applyEffects(player, player);
+						if (getRandom(100) < 50)
+						{
+							player.stopSkillEffects(AQUA_RAGE_4.getSkill());
+							final Skill skill = SkillData.getInstance().getSkill(AQUA_RAGE, 3);
+							skill.applyEffects(player, player);
+						}
+						break;
 					}
 				}
 				break;
@@ -232,6 +289,11 @@ public class ResidenceOfQueenNebula extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ResidenceOfQueenNebula} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new ResidenceOfQueenNebula();

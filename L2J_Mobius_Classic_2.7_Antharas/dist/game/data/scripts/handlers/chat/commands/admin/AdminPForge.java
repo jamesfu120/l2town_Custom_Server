@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.AdminForgePacket;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles commands for GM to forge packets
+ * This class handles administrative commands that allow Game Masters to forge and send custom packets.<br>
+ * It provides functionality for debugging and testing network communication within the game.
  * @author Maktakien, HorridoJoho
  */
 public class AdminPForge implements IAdminCommandHandler
@@ -43,6 +44,12 @@ public class AdminPForge implements IAdminCommandHandler
 		"admin_forge_send"
 	};
 	
+	/**
+	 * Extracts operation codes from a {@code StringTokenizer}.<br>
+	 * It stops processing if it encounters a semicolon.
+	 * @param st The {@code StringTokenizer} containing the input tokens.
+	 * @return An array of strings representing the extracted opCodes, or {@code null} if none were found.
+	 */
 	private String[] getOpCodes(StringTokenizer st)
 	{
 		Collection<String> opCodes = null;
@@ -70,6 +77,13 @@ public class AdminPForge implements IAdminCommandHandler
 		return opCodes.toArray(new String[0]);
 	}
 	
+	/**
+	 * Checks if the provided array of op codes is valid.<br>
+	 * It ensures the {@code String[]} is not {@code null} and has between 1 and 3 elements.<br>
+	 * Each code must be a non-negative number within specific size limits based on its position.
+	 * @param opCodes The array of op codes to validate.
+	 * @return {@code true} if the op codes are valid, otherwise {@code false}.
+	 */
 	private boolean validateOpCodes(String[] opCodes)
 	{
 		if ((opCodes == null) || (opCodes.length == 0) || (opCodes.length > 3))
@@ -112,6 +126,13 @@ public class AdminPForge implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Checks if the provided format string contains only valid characters.<br>
+	 * It verifies that each character matches a supported data type.<br>
+	 * Returns {@code false} if an invalid character is detected.
+	 * @param format The format string to validate.
+	 * @return {@code true} if the format is valid, otherwise {@code false}.
+	 */
 	private boolean validateFormat(String format)
 	{
 		for (int chIdx = 0; chIdx < format.length(); ++chIdx)
@@ -123,43 +144,43 @@ public class AdminPForge implements IAdminCommandHandler
 				case 'x':
 				case 'X':
 				{
-					// array
+					// Array.
 					break;
 				}
 				case 'c':
 				case 'C':
 				{
-					// byte
+					// Byte.
 					break;
 				}
 				case 'h':
 				case 'H':
 				{
-					// word
+					// Word.
 					break;
 				}
 				case 'd':
 				case 'D':
 				{
-					// dword
+					// Dword.
 					break;
 				}
 				case 'q':
 				case 'Q':
 				{
-					// qword
+					// Qword.
 					break;
 				}
 				case 'f':
 				case 'F':
 				{
-					// double
+					// Double.
 					break;
 				}
 				case 's':
 				case 'S':
 				{
-					// string
+					// String.
 					break;
 				}
 				default:
@@ -172,6 +193,12 @@ public class AdminPForge implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Checks if the provided method name is valid.<br>
+	 * It verifies if the input matches specific allowed codes.
+	 * @param method The method string to check.
+	 * @return {@code true} if the method is valid, otherwise {@code false}.
+	 */
 	private boolean validateMethod(String method)
 	{
 		switch (method)
@@ -187,12 +214,27 @@ public class AdminPForge implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Displays the correct usage instructions for the forge values command.<br>
+	 * It sends a system message to the player.<br>
+	 * It then redirects the player back to the main page.
+	 * @param activeChar The {@code Player} who executed the command.
+	 */
 	private void showValuesUsage(Player activeChar)
 	{
 		activeChar.sendSysMessage("Usage: //forge_values opcode1[ opcode2[ opcode3]] ;[ format]");
 		showMainPage(activeChar);
 	}
 	
+	/**
+	 * Displays the usage instructions for the forge send command.<br>
+	 * It checks if {@code opCodes} is {@code null}.<br>
+	 * If it is null, it shows the main page to the player.<br>
+	 * Otherwise, it displays the values page.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @param opCodes An array of strings representing the operation codes.
+	 * @param format A string defining the message format.
+	 */
 	private void showSendUsage(Player activeChar, String[] opCodes, String format)
 	{
 		activeChar.sendSysMessage("Usage: //forge_send sc|sb|cs opcode1[;opcode2[;opcode3]][ format value1 ... valueN] ");
@@ -206,11 +248,24 @@ public class AdminPForge implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Displays the main page for the admin forge tool.<br>
+	 * This method sends the {@code pforge/main.htm} file to the player.
+	 * @param activeChar The {@code Player} who is currently using the command.
+	 */
 	private void showMainPage(Player activeChar)
 	{
 		AdminHtml.showAdminHtml(activeChar, "pforge/main.htm");
 	}
 	
+	/**
+	 * Displays the packet forging values page to a player.<br>
+	 * This method generates an HTML message based on provided opcodes and format.<br>
+	 * It replaces placeholders in the template with specific bypass strings and editor elements.
+	 * @param activeChar The {@code Player} who will receive the HTML message.
+	 * @param opCodes An array of {@code String} values used to determine the bypass structure.
+	 * @param format A {@code String} representing the formatting pattern for the packet.
+	 */
 	private void showValuesPage(Player activeChar, String[] opCodes, String format)
 	{
 		String sendBypass = null;
@@ -267,6 +322,14 @@ public class AdminPForge implements IAdminCommandHandler
 		activeChar.sendPacket(new NpcHtmlMessage(0, 1, valuesHtml));
 	}
 	
+	/**
+	 * Processes admin commands for forging and sending custom packets.<br>
+	 * It handles the {@code admin_forge}, {@code admin_forge_values}, and {@code admin_forge_send} commands.<br>
+	 * The method validates inputs and sends the resulting packets to the player or broadcasts them.
+	 * @param command The raw string input from the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -610,53 +673,80 @@ public class AdminPForge implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Writes a value to the buffer based on a specific type code.<br>
+	 * It parses the provided string and puts it into the {@code ByteBuffer}.
+	 * @param b The character representing the data type.
+	 * @param string The string representation of the value to write.
+	 * @param buf The buffer where the data will be stored.
+	 * @return {@code true} if the write was successful, otherwise {@code false}.
+	 */
 	private boolean write(byte b, String string, ByteBuffer buf)
 	{
-		if ((b == 'C') || (b == 'c'))
+		switch (b)
 		{
-			buf.put(Byte.decode(string));
-			return true;
-		}
-		else if ((b == 'D') || (b == 'd'))
-		{
-			buf.putInt(Integer.decode(string));
-			return true;
-		}
-		else if ((b == 'H') || (b == 'h'))
-		{
-			buf.putShort(Short.decode(string));
-			return true;
-		}
-		else if ((b == 'F') || (b == 'f'))
-		{
-			buf.putDouble(Double.parseDouble(string));
-			return true;
-		}
-		else if ((b == 'S') || (b == 's'))
-		{
-			final int len = string.length();
-			for (int i = 0; i < len; i++)
+			case 'C':
+			case 'c':
 			{
-				buf.putChar(string.charAt(i));
+				buf.put(Byte.decode(string));
+				return true;
 			}
-			
-			buf.putChar('\000');
-			return true;
+			case 'D':
+			case 'd':
+			{
+				buf.putInt(Integer.decode(string));
+				return true;
+			}
+			case 'H':
+			case 'h':
+			{
+				buf.putShort(Short.decode(string));
+				return true;
+			}
+			case 'F':
+			case 'f':
+			{
+				buf.putDouble(Double.parseDouble(string));
+				return true;
+			}
+			case 'S':
+			case 's':
+			{
+				final int len = string.length();
+				for (int i = 0; i < len; i++)
+				{
+					buf.putChar(string.charAt(i));
+				}
+				
+				buf.putChar('\000');
+				return true;
+			}
+			case 'B':
+			case 'b':
+			case 'X':
+			case 'x':
+			{
+				buf.put(new BigInteger(string).toByteArray());
+				return true;
+			}
+			case 'Q':
+			case 'q':
+			{
+				buf.putLong(Long.decode(string));
+				return true;
+			}
+			default:
+			{
+				return false;
+			}
 		}
-		else if ((b == 'B') || (b == 'b') || (b == 'X') || (b == 'x'))
-		{
-			buf.put(new BigInteger(string).toByteArray());
-			return true;
-		}
-		else if ((b == 'Q') || (b == 'q'))
-		{
-			buf.putLong(Long.decode(string));
-			return true;
-		}
-		
-		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available admin forge commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

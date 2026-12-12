@@ -13,6 +13,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92265" min="1" max="1" chance="16.6" /> <!-- Tallum Leather Armor -->
 			<item id="92265" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Leather Armor -->
@@ -35,6 +36,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92266" min="1" max="1" chance="16.6" /> <!-- Leather Armor of Nightmare -->
 			<item id="92266" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Leather Armor of Nightmare -->
@@ -57,6 +59,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92267" min="1" max="1" chance="16.6" /> <!-- Majestic Leather Armor -->
 			<item id="92267" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Leather Armor -->
@@ -79,6 +82,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92268" min="1" max="1" chance="16.6" /> <!-- Tallum Tunic -->
 			<item id="92268" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Tunic -->
@@ -101,6 +105,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92269" min="1" max="1" chance="16.6" /> <!-- Tallum Stockings -->
 			<item id="92269" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Stockings -->
@@ -123,6 +128,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92270" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Robe -->
 			<item id="92270" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Robe -->
@@ -145,6 +151,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92271" min="1" max="1" chance="16.6" /> <!-- Robe of Nightmare -->
 			<item id="92271" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Robe of Nightmare -->
@@ -167,6 +174,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92272" min="1" max="1" chance="16.6" /> <!-- Majestic Robe -->
 			<item id="92272" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Robe -->
@@ -189,6 +197,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92273" min="1" max="1" chance="16.6" /> <!-- Helm of Nightmare -->
 			<item id="92273" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Helm of Nightmare -->
@@ -211,6 +220,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92274" min="1" max="1" chance="16.6" /> <!-- Majestic Circlet -->
 			<item id="92274" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Circlet -->
@@ -233,6 +243,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92275" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Gloves -->
 			<item id="92275" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Gloves -->
@@ -255,6 +266,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92276" min="1" max="1" chance="16.6" /> <!-- Shield of Nightmares -->
 			<item id="92276" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Shield of Nightmares -->
@@ -277,6 +289,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92277" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Gloves - Heavy Armor -->
 			<item id="92277" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Gloves - Heavy Armor -->
@@ -299,6 +312,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92278" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Gloves - Light Armor -->
 			<item id="92278" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Gloves - Light Armor -->
@@ -321,6 +335,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92279" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Gloves - Robe -->
 			<item id="92279" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Gloves - Robe -->
@@ -343,6 +358,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92280" min="1" max="1" chance="16.6" /> <!-- Tallum Gloves - Heavy Armor -->
 			<item id="92280" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Gloves - Heavy Armor -->
@@ -365,6 +381,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92281" min="1" max="1" chance="16.6" /> <!-- Tallum Gloves - Light Armor -->
 			<item id="92281" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Gloves - Light Armor -->
@@ -387,6 +404,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92282" min="1" max="1" chance="16.6" /> <!-- Tallum Gloves - Robe -->
 			<item id="92282" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Gloves - Robe -->
@@ -409,6 +427,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92283" min="1" max="1" chance="16.6" /> <!-- Gauntlets of Nightmare - Heavy Armor -->
 			<item id="92283" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Gauntlets of Nightmare - Heavy Armor -->
@@ -431,6 +450,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92284" min="1" max="1" chance="16.6" /> <!-- Gauntlets of Nightmare - Light Armor -->
 			<item id="92284" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Gauntlets of Nightmare - Light Armor -->
@@ -453,6 +473,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92285" min="1" max="1" chance="16.6" /> <!-- Gauntlets of Nightmare - Robe -->
 			<item id="92285" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Gauntlets of Nightmare - Robe -->
@@ -475,6 +496,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92286" min="1" max="1" chance="16.6" /> <!-- Majestic Gauntlets - Heavy Armor -->
 			<item id="92286" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Gauntlets - Heavy Armor -->
@@ -497,6 +519,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92287" min="1" max="1" chance="16.6" /> <!-- Majestic Gauntlets - Light Armor -->
 			<item id="92287" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Gauntlets - Light Armor -->
@@ -519,6 +542,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92288" min="1" max="1" chance="16.6" /> <!-- Majestic Gauntlets - Robe -->
 			<item id="92288" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Gauntlets - Robe -->
@@ -541,6 +565,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92289" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Boots - Heavy Armor -->
 			<item id="92289" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Boots - Heavy Armor -->
@@ -563,6 +588,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92290" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Boots - Light Armor -->
 			<item id="92290" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Boots - Light Armor -->
@@ -585,6 +611,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92291" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Boots - Robe -->
 			<item id="92291" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Boots - Robe -->
@@ -607,6 +634,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92292" min="1" max="1" chance="16.6" /> <!-- Tallum Boots - Heavy Armor -->
 			<item id="92292" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Boots - Heavy Armor -->
@@ -629,6 +657,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92293" min="1" max="1" chance="16.6" /> <!-- Tallum Boots - Light Armor -->
 			<item id="92293" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Boots - Light Armor -->
@@ -651,6 +680,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92294" min="1" max="1" chance="16.6" /> <!-- Tallum Boots - Robe -->
 			<item id="92294" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Boots - Robe -->
@@ -673,6 +703,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92295" min="1" max="1" chance="16.6" /> <!-- Boots of Nightmare - Heavy Armor -->
 			<item id="92295" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Boots of Nightmare - Heavy Armor -->
@@ -695,6 +726,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92296" min="1" max="1" chance="16.6" /> <!-- Boots of Nightmare - Light Armor -->
 			<item id="92296" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Boots of Nightmare - Light Armor -->
@@ -717,6 +749,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92297" min="1" max="1" chance="16.6" /> <!-- Boots of Nightmare - Robe -->
 			<item id="92297" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Boots of Nightmare - Robe -->
@@ -739,6 +772,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92298" min="1" max="1" chance="16.6" /> <!-- Majestic Boots - Heavy Armor -->
 			<item id="92298" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Boots - Heavy Armor -->
@@ -761,6 +795,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92299" min="1" max="1" chance="16.6" /> <!-- Majestic Boots - Light Armor -->
 			<item id="92299" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Boots - Light Armor -->
@@ -783,6 +818,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92300" min="1" max="1" chance="16.6" /> <!-- Majestic Boots - Robe -->
 			<item id="92300" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Boots - Robe -->
@@ -805,6 +841,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92301" min="1" max="1" chance="16.6" /> <!-- Tallum Helmet - Heavy Armor -->
 			<item id="92301" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Helmet - Heavy Armor -->
@@ -827,6 +864,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92302" min="1" max="1" chance="16.6" /> <!-- Tallum Helmet - Light Armor -->
 			<item id="92302" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Helmet - Light Armor -->
@@ -849,6 +887,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92303" min="1" max="1" chance="16.6" /> <!-- Tallum Helmet - Robe -->
 			<item id="92303" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Helmet - Robe -->
@@ -871,6 +910,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92304" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Helmet - Heavy Armor -->
 			<item id="92304" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Helmet - Heavy Armor -->
@@ -893,6 +933,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92305" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Helmet - Light Armor -->
 			<item id="92305" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Helmet - Light Armor -->
@@ -915,6 +956,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92306" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Helmet - Robe -->
 			<item id="92306" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Helmet - Robe -->
@@ -937,6 +979,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92307" min="1" max="1" chance="16.6" /> <!-- Helm of Nightmare - Heavy Armor -->
 			<item id="92307" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Helm of Nightmare - Heavy Armor -->
@@ -959,6 +1002,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92308" min="1" max="1" chance="16.6" /> <!-- Helm of Nightmare - Light Armor -->
 			<item id="92308" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Helm of Nightmare - Light Armor -->
@@ -981,6 +1025,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92309" min="1" max="1" chance="16.6" /> <!-- Helm of Nightmare - Robe -->
 			<item id="92309" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Helm of Nightmare - Robe -->
@@ -1003,6 +1048,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92310" min="1" max="1" chance="16.6" /> <!-- Majestic Circlet - Heavy Armor -->
 			<item id="92310" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Circlet - Heavy Armor -->
@@ -1025,6 +1071,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92311" min="1" max="1" chance="16.6" /> <!-- Majestic Circlet - Light Armor -->
 			<item id="92311" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Circlet - Light Armor -->
@@ -1047,6 +1094,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92312" min="1" max="1" chance="16.6" /> <!-- Majestic Circlet - Robe -->
 			<item id="92312" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Circlet - Robe -->
@@ -1069,6 +1117,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90455" min="1" max="1" minEnchant="6" maxEnchant="6" chance="25" /> <!-- Avadon Circlet - Heavy -->
 			<item id="90456" min="1" max="1" minEnchant="6" maxEnchant="6" chance="25" /> <!-- Avadon Circlet - Light -->
@@ -1097,6 +1146,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="357" min="1" max="1" minEnchant="6" maxEnchant="6" chance="14.2" /> <!-- Zubei's Breastplate -->
 			<item id="358" min="1" max="1" minEnchant="6" maxEnchant="6" chance="14.2" /> <!-- Blue Wolf Breastplate -->
@@ -1120,6 +1170,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2379" min="1" max="1" minEnchant="6" maxEnchant="6" chance="14.2" /> <!-- Avadon Gaiters -->
 			<item id="2380" min="1" max="1" minEnchant="6" maxEnchant="6" chance="14.2" /> <!-- Blue Wolf Gaiters -->
@@ -1143,6 +1194,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2381" min="1" max="1" minEnchant="6" maxEnchant="6" chance="20" /> <!-- Doom Plate Armor -->
 			<item id="2390" min="1" max="1" minEnchant="6" maxEnchant="6" chance="20" /> <!-- Avadon Leather Armor -->
@@ -1164,6 +1216,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93422" min="1" max="1" minEnchant="7" maxEnchant="7" chance="3.7" /> <!-- Damascus Sword - Imprint -->
 			<item id="93423" min="1" max="1" minEnchant="7" maxEnchant="7" chance="3.7" /> <!-- Lance - Imprint -->
@@ -1208,6 +1261,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="4" maxEnchant="4" chance="33.3" /> <!-- Aden Talisman -->
 			<item id="92018" min="1" max="1" minEnchant="4" maxEnchant="4" chance="33.3" /> <!-- Eva's Talisman -->
@@ -1227,6 +1281,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" chance="25" /> <!-- Queen Ant's Ring Lv. 1 -->
 			<item id="6661" min="1" max="1" chance="25" /> <!-- Orfen's Earring Lv. 1 -->
@@ -1317,6 +1372,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92176" min="1" max="1" chance="12.5" /> <!-- Amber Lv. 1 Jewelry Box -->
 			<item id="92186" min="1" max="1" chance="12.5" /> <!-- Opal Lv. 1 Jewelry Box -->
@@ -1335,6 +1391,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93261" name="+8 Agathion Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -1348,6 +1405,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93128" min="1" max="1" minEnchant="8" maxEnchant="8" chance="20" /> <!-- Ignis Agathion -->
 			<item id="93129" min="1" max="1" minEnchant="8" maxEnchant="8" chance="20" /> <!-- Nebula Agathion -->
@@ -1369,6 +1427,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92404" min="1" max="1" minEnchant="5" maxEnchant="5" chance="20" /> <!-- Zaken's Blood Sword -->
 			<item id="92405" min="1" max="1" minEnchant="5" maxEnchant="5" chance="20" /> <!-- Core's Plasma Bow -->
@@ -1418,6 +1477,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="5" max="5" chance="100" /> <!-- Enhanced Sayha's Blessing -->
 		</capsuled_items>
@@ -1441,6 +1501,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93128" min="1" max="1" chance="20" /> <!-- Ignis Agathion -->
 			<item id="93129" min="1" max="1" chance="20" /> <!-- Nebula Agathion -->
@@ -1462,6 +1523,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92997" min="1" max="1" chance="11.117" /> <!-- Unknown Material -->
 			<item id="91763" min="1" max="1" chance="11.11" /> <!-- PC Point Recharge Coin -->
@@ -1487,6 +1549,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="1000" max="1000" chance="100" /> <!-- L2 Coin -->
 		</capsuled_items>
@@ -1578,6 +1641,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="8618" min="1" max="1" chance="25" /> <!-- Buff Slot Expansion Ticket Lv. 1 -->
 			<item id="8619" min="1" max="1" chance="25" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -1598,6 +1662,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" chance="33.33333" /> <!-- Queen Ant's Ring Lv. 1 -->
 			<item id="6661" min="1" max="1" chance="33.33333" /> <!-- Orfen's Earring Lv. 1 -->
@@ -1632,6 +1697,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93047" min="1" max="1" chance="12.5" /> <!-- Samurai Long Sword - Imprint -->
 			<item id="93047" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Samurai Long Sword - Imprint -->
@@ -1656,6 +1722,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93049" min="1" max="1" chance="12.5" /> <!-- Ecliptic Axe - Imprint -->
 			<item id="93049" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Ecliptic Axe - Imprint -->
@@ -1680,6 +1747,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93051" min="1" max="1" chance="12.5" /> <!-- Eminence Bow - Imprint -->
 			<item id="93051" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Eminence Bow - Imprint -->
@@ -1704,6 +1772,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93053" min="1" max="1" chance="12.5" /> <!-- Katana*Katana - Imprint -->
 			<item id="93053" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Katana*Katana - Imprint -->
@@ -1728,6 +1797,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93055" min="1" max="1" chance="12.5" /> <!-- Berserker Blade - Imprint -->
 			<item id="93055" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Berserker Blade - Imprint -->
@@ -1752,6 +1822,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93057" min="1" max="1" chance="12.5" /> <!-- Admiral's Estoc - Imprint -->
 			<item id="93057" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Admiral's Estoc - Imprint -->
@@ -1776,6 +1847,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93048" min="1" max="1" chance="12.5" /> <!-- Demon's Staff - Imprint -->
 			<item id="93048" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Demon's Staff - Imprint -->
@@ -1800,6 +1872,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93050" min="1" max="1" chance="12.5" /> <!-- Crystal Dagger - Imprint -->
 			<item id="93050" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Crystal Dagger - Imprint -->
@@ -1824,6 +1897,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93052" min="1" max="1" chance="12.5" /> <!-- Orcish Poleaxe - Imprint -->
 			<item id="93052" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Orcish Poleaxe - Imprint -->
@@ -1848,6 +1922,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93054" min="1" max="1" chance="12.5" /> <!-- Yaksa Mace - Imprint -->
 			<item id="93054" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Yaksa Mace - Imprint -->
@@ -1872,6 +1947,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93056" min="1" max="1" chance="12.5" /> <!-- Great Pata - Imprint -->
 			<item id="93056" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Great Pata - Imprint -->
@@ -1896,6 +1972,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93058" min="1" max="1" chance="12.5" /> <!-- Saber Tooth - Imprint -->
 			<item id="93058" min="1" max="1" minEnchant="1" maxEnchant="1" chance="12.5" /> <!-- Saber Tooth - Imprint -->
@@ -1920,6 +1997,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92404" min="1" max="1" minEnchant="5" maxEnchant="5" chance="20" /> <!-- Zaken's Blood Sword -->
 			<item id="92405" min="1" max="1" minEnchant="5" maxEnchant="5" chance="20" /> <!-- Core's Plasma Bow -->
@@ -1939,6 +2017,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="6" maxEnchant="6" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -1954,6 +2033,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="6" maxEnchant="6" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1971,6 +2051,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93287" min="1" max="1" chance="7.692307" /> <!-- +5 Boss Weapon Pack - Event -->
 			<item id="92448" min="1" max="1" chance="7.692307" /> <!-- +6 Aden Talisman Box -->

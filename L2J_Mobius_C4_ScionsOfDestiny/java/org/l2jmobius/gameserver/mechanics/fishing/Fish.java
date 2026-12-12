@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.mechanics.fishing;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Class for the Fish object.
+ * Represents a {@code Fish} object within the fishing mechanics.<br>
+ * This class stores the data and properties associated with a caught fish.
  * @author nonom
  */
 public class Fish implements Cloneable
@@ -46,6 +47,11 @@ public class Fish implements Cloneable
 	private final double _cheatingProb;
 	private final int _fishGrade;
 	
+	/**
+	 * Creates a new {@code Fish} instance using the provided statistics.<br>
+	 * This constructor initializes all fish properties from a {@code StatSet}.
+	 * @param set The {@code StatSet} containing the data for the fish.
+	 */
 	public Fish(StatSet set)
 	{
 		_fishId = set.getInt("fishId");
@@ -67,6 +73,11 @@ public class Fish implements Cloneable
 		_fishGrade = getGradeId(set.getString("fishGrade"));
 	}
 	
+	/**
+	 * Creates a new copy of the current {@code Fish} object.<br>
+	 * This method performs a shallow copy of all fields.
+	 * @return A new {@code Fish} instance or {@code null} if cloning fails.
+	 */
 	@Override
 	public Fish clone()
 	{
@@ -81,7 +92,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Id.
+	 * Retrieves the unique identifier for this fish.<br>
+	 * This value is used to identify the specific type of fish.
+	 * @return The {@code int} ID of the fish.
 	 */
 	public int getFishId()
 	{
@@ -89,7 +102,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Item Id.
+	 * Retrieves the unique item identifier for this fish.<br>
+	 * This value is used to identify the specific item in the game database.
+	 * @return The {@code int} ID of the item.
 	 */
 	public int getItemId()
 	{
@@ -97,7 +112,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Item name Id.
+	 * Retrieves the display name of the fish.<br>
+	 * This method returns the {@code String} value stored in the internal item name field.
+	 * @return The name of the fish as a {@code String}.
 	 */
 	public String getItemName()
 	{
@@ -105,7 +122,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Group.
+	 * Retrieves the group identifier for this fish.<br>
+	 * This value is used to categorize different types of fish.
+	 * @return the {@code int} value representing the fish group.
 	 */
 	public int getFishGroup()
 	{
@@ -113,7 +132,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Level.
+	 * Retrieves the level of the fish.<br>
+	 * This value represents the specific level assigned to the {@code Fish}.
+	 * @return The current level of the fish as an {@code int}.
 	 */
 	public int getFishLevel()
 	{
@@ -121,7 +142,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Bite Rate.
+	 * Retrieves the bite rate for this fish.<br>
+	 * This value determines how often a fish will bite the hook.
+	 * @return The {@code double} value representing the bite rate.
 	 */
 	public double getFishBiteRate()
 	{
@@ -129,7 +152,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Guts.
+	 * Retrieves the guts value of the fish.<br>
+	 * This value is used to determine the success of a guts check.
+	 * @return the {@code double} value representing the fish guts.
 	 */
 	public double getFishGuts()
 	{
@@ -137,7 +162,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Hp.
+	 * Retrieves the current health points of the fish.<br>
+	 * This value represents how much damage the fish can take.
+	 * @return The current {@code int} health points of the fish.
 	 */
 	public int getFishHp()
 	{
@@ -145,7 +172,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Max length.
+	 * Retrieves the maximum length of the fish.<br>
+	 * This value represents the upper limit for a fish's size.
+	 * @return the maximum length as an {@code int}.
 	 */
 	public int getFishMaxLength()
 	{
@@ -153,7 +182,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Length rate.
+	 * Retrieves the length rate for the fish.<br>
+	 * This value determines how long the fish grows relative to its maximum size.
+	 * @return The current {@code double} value of the fish length rate.
 	 */
 	public double getFishLengthRate()
 	{
@@ -161,7 +192,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Hp regen.
+	 * Retrieves the health regeneration rate of the fish.<br>
+	 * This value determines how quickly the fish recovers health.
+	 * @return The {@code double} value representing the health regeneration rate.
 	 */
 	public double getHpRegen()
 	{
@@ -169,7 +202,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish start Combat time.
+	 * Retrieves the time when the combat with the fish begins.<br>
+	 * This value is used to calculate the timing of fishing mechanics.
+	 * @return the start combat time as an {@code int}.
 	 */
 	public int getStartCombatTime()
 	{
@@ -177,7 +212,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Combat duration.
+	 * Retrieves the total duration of the combat.<br>
+	 * This value represents how long the fight with the fish lasts.
+	 * @return the length of the combat as an {@code int}.
 	 */
 	public int getCombatDuration()
 	{
@@ -185,7 +222,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Guts check time.
+	 * Retrieves the time duration for a guts check.<br>
+	 * This value is used during fishing mechanics.
+	 * @return the {@code int} value of the guts check time.
 	 */
 	public int getGutsCheckTime()
 	{
@@ -193,7 +232,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Guts Check probability.
+	 * Retrieves the probability of a guts check occurring.<br>
+	 * This value is used to determine if a player must pass a test to catch the fish.
+	 * @return The {@code double} probability value for the guts check.
 	 */
 	public double getGutsCheckProbability()
 	{
@@ -201,7 +242,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Cheating prob.
+	 * Retrieves the probability of cheating for this fish.<br>
+	 * This value is stored as a {@code double}.
+	 * @return The cheating probability.
 	 */
 	public double getCheatingProb()
 	{
@@ -209,7 +252,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @return the fish Grade.
+	 * Retrieves the grade of the fish.<br>
+	 * This value represents the rarity or quality level.
+	 * @return The {@code int} value representing the fish grade.
 	 */
 	public int getFishGrade()
 	{
@@ -217,7 +262,9 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @param fg the fish Group.
+	 * Sets the group identifier for this {@code Fish}.<br>
+	 * This value determines which category the fish belongs to.
+	 * @param fg The new group ID to assign.
 	 */
 	public void setFishGroup(int fg)
 	{
@@ -225,8 +272,10 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @param name the Group Name.
-	 * @return the fish Group Id.
+	 * Retrieves the group identifier based on a specific name.<br>
+	 * This method maps string keys to their corresponding integer IDs.
+	 * @param name The name used to identify the fish group.
+	 * @return The integer ID of the group, or 0 if no match is found.
 	 */
 	private int getGroupId(String name)
 	{
@@ -281,8 +330,11 @@ public class Fish implements Cloneable
 	}
 	
 	/**
-	 * @param name the Grade Name.
-	 * @return the fish Grade Id.
+	 * Retrieves the grade identifier based on a specific name.<br>
+	 * This method maps string keys to their corresponding integer IDs.<br>
+	 * It defaults to {@code 1} if the name is not recognized.
+	 * @param name The name of the fish grade to look up.
+	 * @return The integer ID associated with the provided name.
 	 */
 	private int getGradeId(String name)
 	{

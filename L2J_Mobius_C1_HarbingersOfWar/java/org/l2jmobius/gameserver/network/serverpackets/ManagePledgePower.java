@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * Handles the synchronization of pledge power data between the server and the client.<br>
+ * This packet updates the client on changes to a {@code Clan}'s power levels.
+ */
 public class ManagePledgePower extends ServerPacket
 {
 	private final int _privs;
 	
+	/**
+	 * This constructor initializes a new {@code ManagePledgePower} packet.<br>
+	 * It sets the privilege level for the pledge power.
+	 * @param privs The integer value representing the privileges.
+	 */
 	public ManagePledgePower(int privs)
 	{
 		_privs = privs;

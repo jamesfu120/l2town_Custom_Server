@@ -133,7 +133,12 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<skills>
+			<skill id="27444" level="1" /> <!-- Scroll: Summon Pomona -->
+		</skills>
 	</item>
 	<item id="26510" name="Attendance Vitality Tonic" additionalName="Event" type="EtcItem">
 		<!-- Attendance Vitality Tonic. 1 out of 4 bars on the vitality gauge are replenished. Cooldown 60 min. Cannot be used in the Olympiad. -->

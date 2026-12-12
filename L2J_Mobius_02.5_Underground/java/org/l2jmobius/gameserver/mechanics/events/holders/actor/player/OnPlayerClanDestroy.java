@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a player's clan is destroyed.<br>
+ * It holds the necessary data for handling logic related to this specific occurrence.
  * @author UnAfraid
  */
 public class OnPlayerClanDestroy implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerClanDestroy implements IBaseEvent
 	private final ClanMember _clanMember;
 	private final Clan _clan;
 	
-	public OnPlayerClanDestroy(ClanMember clamMember, Clan clan)
+	/**
+	 * This constructor initializes a new {@code OnPlayerClanDestroy} event.<br>
+	 * It stores the specific member and the clan that was destroyed.
+	 * @param clanMember The {@code ClanMember} who triggered the destruction.
+	 * @param clan The {@code Clan} object that is being destroyed.
+	 */
+	public OnPlayerClanDestroy(ClanMember clanMember, Clan clan)
 	{
-		_clanMember = clamMember;
+		_clanMember = clanMember;
 		_clan = clan;
 	}
 	
+	/**
+	 * Retrieves the {@code ClanMember} associated with this event.<br>
+	 * This method returns the member who was affected by the clan destruction.
+	 * @return the {@code ClanMember} object.
+	 */
 	public ClanMember getClanMember()
 	{
 		return _clanMember;
 	}
 	
+	/**
+	 * Retrieves the {@code Clan} associated with this event.<br>
+	 * This method returns the clan that was destroyed.
+	 * @return the {@code Clan} object.
+	 */
 	public Clan getClan()
 	{
 		return _clan;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the destruction of a player's clan.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

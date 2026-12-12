@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 
 /**
- * Hellbound Spawns parser.
+ * This class parses the spawn data for the {@code Hellbound} area.<br>
+ * It reads XML configuration files to populate the game's spawn tables.
  * @author Zoey76
  */
 public class HellboundSpawns implements IXmlReader
@@ -40,11 +41,20 @@ public class HellboundSpawns implements IXmlReader
 	private final List<Spawn> _spawns = new ArrayList<>();
 	private final Map<Spawn, int[]> _spawnLevels = new HashMap<>();
 	
+	/**
+	 * Creates a new instance of the {@code HellboundSpawns} class.<br>
+	 * This constructor automatically calls the {@code load()} method to initialize data.
+	 */
 	public HellboundSpawns()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the spawn data from the XML file.<br>
+	 * This method clears existing data before parsing.<br>
+	 * It logs the total number of loaded spawns to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -54,6 +64,13 @@ public class HellboundSpawns implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _spawns.size() + " Hellbound spawns.");
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document} to populate spawn data.<br>
+	 * This method iterates through all nodes in the provided file.<br>
+	 * It identifies list elements and processes each child node as a spawn.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed content.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -70,8 +87,10 @@ public class HellboundSpawns implements IXmlReader
 	}
 	
 	/**
-	 * Parses the spawn.
-	 * @param npc the NPC to parse
+	 * Parses an individual NPC node from the XML document.<br>
+	 * It extracts location, respawn data, and level requirements.<br>
+	 * The resulting {@code Spawn} object is added to the global table.
+	 * @param npc The {@code Node} representing the NPC entry in the XML.
 	 */
 	private void parseSpawn(Node npc)
 	{
@@ -149,8 +168,9 @@ public class HellboundSpawns implements IXmlReader
 	}
 	
 	/**
-	 * Gets all Hellbound spawns.
-	 * @return the list of Hellbound spawns.
+	 * Retrieves the list of all loaded spawns.<br>
+	 * This method returns the internal collection of {@code Spawn} objects.
+	 * @return a {@code List} containing all {@code Spawn} instances.
 	 */
 	public List<Spawn> getSpawns()
 	{
@@ -158,9 +178,11 @@ public class HellboundSpawns implements IXmlReader
 	}
 	
 	/**
-	 * Gets the spawn minimum level.
-	 * @param spawn the NPC Spawn
-	 * @return the spawn minimum level
+	 * Retrieves the minimum level required for a specific spawn.<br>
+	 * It returns the value from the internal map if it exists.<br>
+	 * If no level is defined, it defaults to {@code 1}.
+	 * @param spawn The {@code Spawn} object to check.
+	 * @return The minimum level as an {@code int}.
 	 */
 	public int getSpawnMinLevel(Spawn spawn)
 	{
@@ -168,15 +190,22 @@ public class HellboundSpawns implements IXmlReader
 	}
 	
 	/**
-	 * Gets the spawn maximum level.
-	 * @param spawn the NPC Spawn
-	 * @return the spawn maximum level
+	 * Retrieves the maximum level for a specific {@code Spawn}.<br>
+	 * It returns the value from the internal map if it exists.<br>
+	 * If no level is defined, it defaults to {@code 1}.
+	 * @param spawn The {@code Spawn} object to check.
+	 * @return The maximum level as an {@code int}.
 	 */
 	public int getSpawnMaxLevel(Spawn spawn)
 	{
 		return _spawnLevels.containsKey(spawn) ? _spawnLevels.get(spawn)[1] : 1;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code HellboundSpawns}.<br>
+	 * This ensures only one instance is used throughout the application.
+	 * @return The global instance of {@code HellboundSpawns}.
+	 */
 	public static HellboundSpawns getInstance()
 	{
 		return SingletonHolder.INSTANCE;

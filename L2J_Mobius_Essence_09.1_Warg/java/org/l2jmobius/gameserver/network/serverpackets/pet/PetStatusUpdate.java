@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
- * @version $Revision: 1.5.2.3.2.5 $ $Date: 2005/03/29 23:15:10 $
+ * This packet updates the client on the current status of a {@code Pet}.<br>
+ * It synchronizes visual or state changes for pets and servitors in the game world.
  */
 public class PetStatusUpdate extends ServerPacket
 {
@@ -37,6 +38,12 @@ public class PetStatusUpdate extends ServerPacket
 	private int _maxFed;
 	private int _curFed;
 	
+	/**
+	 * Creates a new {@code PetStatusUpdate} packet for a specific summon.<br>
+	 * This constructor initializes the fed status based on whether the summon is a {@code Pet} or a {@code Servitor}.<br>
+	 * It retrieves current and maximum values from the summon entity.
+	 * @param summon The {@code Summon} object to update.
+	 */
 	public PetStatusUpdate(Summon summon)
 	{
 		_summon = summon;

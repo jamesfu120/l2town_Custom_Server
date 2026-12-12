@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Nerupa's Request (160)
+ */
 public class Q00160_NerupasRequest extends Quest
 {
 	// NPCs
@@ -62,7 +65,7 @@ public class Q00160_NerupasRequest extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30370-04.htm"))
+		if (event.equals("30370-04.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 3))
 		{
 			st.startQuest();
 			giveItems(player, SILVERY_SPIDERSILK, 1);
@@ -109,7 +112,7 @@ public class Q00160_NerupasRequest extends Quest
 						else if (cond == 4)
 						{
 							htmltext = "30370-06.htm";
-							takeItems(player, NIGHTSHADE_LEAF, 1);
+							takeItems(player, NIGHTSHADE_LEAF, -1);
 							rewardItems(player, LESSER_HEALING_POTION, 5);
 							addExpAndSp(player, 1000, 0);
 							st.exitQuest(false, true);
@@ -122,7 +125,7 @@ public class Q00160_NerupasRequest extends Quest
 						{
 							htmltext = "30147-01.htm";
 							st.setCond(2, true);
-							takeItems(player, SILVERY_SPIDERSILK, 1);
+							takeItems(player, SILVERY_SPIDERSILK, -1);
 							giveItems(player, UNOREN_RECEIPT, 1);
 						}
 						else if (cond == 2)
@@ -141,7 +144,7 @@ public class Q00160_NerupasRequest extends Quest
 						{
 							htmltext = "30149-01.htm";
 							st.setCond(3, true);
-							takeItems(player, UNOREN_RECEIPT, 1);
+							takeItems(player, UNOREN_RECEIPT, -1);
 							giveItems(player, CREAMEES_TICKET, 1);
 						}
 						else if (cond == 3)
@@ -160,7 +163,7 @@ public class Q00160_NerupasRequest extends Quest
 						{
 							htmltext = "30152-01.htm";
 							st.setCond(4, true);
-							takeItems(player, CREAMEES_TICKET, 1);
+							takeItems(player, CREAMEES_TICKET, -1);
 							giveItems(player, NIGHTSHADE_LEAF, 1);
 						}
 						else if (cond == 4)

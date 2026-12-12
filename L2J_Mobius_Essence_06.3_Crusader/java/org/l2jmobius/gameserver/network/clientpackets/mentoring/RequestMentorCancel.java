@@ -17,7 +17,7 @@
 package org.l2jmobius.gameserver.network.clientpackets.mentoring;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Mentee;
 import org.l2jmobius.gameserver.managers.MentorManager;
@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the request from a player to cancel their current mentoring status.<br>
+ * This packet notifies the server to remove the {@code Mentee} relationship.<br>
+ * It triggers the necessary cleanup and events for both the mentor and the mentee.
  * @author UnAfraid
  */
 public class RequestMentorCancel extends ClientPacket
@@ -53,24 +56,25 @@ public class RequestMentorCancel extends ClientPacket
 		}
 		
 		final Player player = getPlayer();
-		final int objectId = CharInfoTable.getInstance().getIdByName(_name);
+		final int objectId = PlayerInfoTable.getInstance().getIdByName(_name);
 		if (player != null)
 		{
 			if (player.isMentor())
 			{
-				final Mentee mentee = MentorManager.getInstance().getMentee(player.getObjectId(), objectId);
+				final int playerObjectId = player.getObjectId();
+				final Mentee mentee = MentorManager.getInstance().getMentee(playerObjectId, objectId);
 				if (mentee != null)
 				{
 					MentorManager.getInstance().cancelAllMentoringBuffs(mentee.getPlayer());
 					
-					if (MentorManager.getInstance().isAllMenteesOffline(player.getObjectId(), mentee.getObjectId()))
+					if (MentorManager.getInstance().isAllMenteesOffline(playerObjectId, mentee.getObjectId()))
 					{
 						MentorManager.getInstance().cancelAllMentoringBuffs(player);
 					}
 					
 					player.sendPacket(new SystemMessage(SystemMessageId.S1_S_MENTORING_CONTRACT_IS_CANCELLED_THE_MENTOR_CANNOT_BOND_WITH_ANOTHER_MENTEE_FOR_2_DAYS).addString(_name));
-					MentorManager.getInstance().setPenalty(player.getObjectId(), PlayerConfig.MENTOR_PENALTY_FOR_MENTEE_LEAVE);
-					MentorManager.getInstance().deleteMentor(player.getObjectId(), mentee.getObjectId());
+					MentorManager.getInstance().setPenalty(playerObjectId, PlayerConfig.MENTOR_PENALTY_FOR_MENTEE_LEAVE);
+					MentorManager.getInstance().deleteMentor(playerObjectId, mentee.getObjectId());
 					
 					// Notify to scripts
 					if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_MENTEE_REMOVE, player))
@@ -81,18 +85,19 @@ public class RequestMentorCancel extends ClientPacket
 			}
 			else if (player.isMentee())
 			{
-				final Mentee mentor = MentorManager.getInstance().getMentor(player.getObjectId());
+				final int playerObjectId = player.getObjectId();
+				final Mentee mentor = MentorManager.getInstance().getMentor(playerObjectId);
 				if ((mentor != null) && (mentor.getObjectId() == objectId))
 				{
 					MentorManager.getInstance().cancelAllMentoringBuffs(player);
 					
-					if (MentorManager.getInstance().isAllMenteesOffline(mentor.getObjectId(), player.getObjectId()))
+					if (MentorManager.getInstance().isAllMenteesOffline(mentor.getObjectId(), playerObjectId))
 					{
 						MentorManager.getInstance().cancelAllMentoringBuffs(mentor.getPlayer());
 					}
 					
 					MentorManager.getInstance().setPenalty(mentor.getObjectId(), PlayerConfig.MENTOR_PENALTY_FOR_MENTEE_LEAVE);
-					MentorManager.getInstance().deleteMentor(mentor.getObjectId(), player.getObjectId());
+					MentorManager.getInstance().deleteMentor(mentor.getObjectId(), playerObjectId);
 					
 					// Notify to scripts
 					if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_MENTEE_LEFT, player))

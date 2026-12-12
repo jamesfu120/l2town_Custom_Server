@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class holds the event data for when a {@code Player} changes their PK status.<br>
+ * It is used to notify systems that a player's PvP status has been updated.
  * @author UnAfraid
  */
 public class OnPlayerPKChanged implements IBaseEvent
@@ -29,6 +31,13 @@ public class OnPlayerPKChanged implements IBaseEvent
 	private final int _oldPoints;
 	private final int _newPoints;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerPKChanged} event.<br>
+	 * It stores the player who changed and their previous and current PK points.
+	 * @param player The {@code Player} object that experienced the change.
+	 * @param oldPoints The number of PK points before the change.
+	 * @param newPoints The number of PK points after the change.
+	 */
 	public OnPlayerPKChanged(Player player, int oldPoints, int newPoints)
 	{
 		_player = player;
@@ -36,21 +45,40 @@ public class OnPlayerPKChanged implements IBaseEvent
 		_newPoints = newPoints;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the previous point value.<br>
+	 * This value is used before the change occurred.
+	 * @return The old points as an {@code int}.
+	 */
 	public int getOldPoints()
 	{
 		return _oldPoints;
 	}
 	
+	/**
+	 * Retrieves the new points value.<br>
+	 * This value is assigned when a player's PK status changes.
+	 * @return The current number of new points as an {@code int}.
+	 */
 	public int getNewPoints()
 	{
 		return _newPoints;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

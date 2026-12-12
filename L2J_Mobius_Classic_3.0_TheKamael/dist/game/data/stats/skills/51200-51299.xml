@@ -511,7 +511,8 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<trait>DISARM</trait>
 		<effects>
@@ -558,7 +559,8 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="Disarmor">
@@ -604,7 +606,8 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="SkillTurningOverTime">
@@ -1207,7 +1210,7 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
-		<mpConsume>200</mpConsume>
+		<mpInitialConsume>200</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="51299" toLevel="10" name="Dimensional Guard">
@@ -1226,7 +1229,7 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
-		<mpConsume>100</mpConsume>
+		<mpInitialConsume>100</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 	</skill>
 </list>

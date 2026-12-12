@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles a request from the client to open the ExP Cafe window without an NPC.<br>
+ * This packet allows players to access specific cafe features directly.
  * @author Mobius
  */
 public class ExPCCafeRequestOpenWindowWithoutNPC extends ClientPacket

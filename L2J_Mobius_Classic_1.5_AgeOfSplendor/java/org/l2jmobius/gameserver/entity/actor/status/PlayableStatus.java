@@ -22,13 +22,27 @@ package org.l2jmobius.gameserver.entity.actor.status;
 
 import org.l2jmobius.gameserver.entity.actor.Playable;
 
+/**
+ * Represents the status of a {@code Playable} entity within the game world.<br>
+ * This class handles specific behaviors and properties unique to playable characters.
+ */
 public class PlayableStatus extends CreatureStatus
 {
+	/**
+	 * Creates a new {@code PlayableStatus} instance.<br>
+	 * This constructor initializes the status for a specific character.
+	 * @param activeChar The {@code Playable} character associated with this status.
+	 */
 	public PlayableStatus(Playable activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the current {@code Playable} entity associated with this status.<br>
+	 * This method converts the internal actor to a {@code Playable} type.
+	 * @return The active {@code Playable} character.
+	 */
 	@Override
 	public Playable getActiveChar()
 	{

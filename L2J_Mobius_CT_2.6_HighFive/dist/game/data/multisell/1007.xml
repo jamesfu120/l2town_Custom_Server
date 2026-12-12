@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list applyTaxes="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
+<list noAugmented="true" applyTaxes="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
 	<npcs>
 		<npc>30846</npc> <!-- Wilbert -->
 		<npc>31271</npc> <!-- Hilda -->
@@ -14,7 +14,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Shamshir*Caliburs -->
 		<production count="1" id="2576" />
 	</item>
@@ -26,7 +26,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Shamshir*Sword of Nightmare -->
 		<production count="1" id="2579" />
 	</item>
@@ -38,7 +38,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Shamshir*Tsurugi -->
 		<production count="1" id="2580" />
 	</item>
@@ -50,7 +50,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Katana*Caliburs -->
 		<production count="1" id="2585" />
 	</item>
@@ -62,7 +62,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Katana*Sword of Nightmare -->
 		<production count="1" id="2588" />
 	</item>
@@ -74,7 +74,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Katana*Tsurugi -->
 		<production count="1" id="2589" />
 	</item>
@@ -86,7 +86,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Spirit Sword*Caliburs -->
 		<production count="1" id="2593" />
 	</item>
@@ -98,7 +98,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Spirit Sword*Sword of Nightmare -->
 		<production count="1" id="2596" />
 	</item>
@@ -110,7 +110,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Spirit Sword*Tsurugi -->
 		<production count="1" id="2597" />
 	</item>
@@ -122,7 +122,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Raid Sword*Caliburs -->
 		<production count="1" id="2600" />
 	</item>
@@ -134,7 +134,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Raid Sword*Sword of Nightmare -->
 		<production count="1" id="2603" />
 	</item>
@@ -146,7 +146,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="318" id="1875" />
 		<!-- Adena -->
-		<ingredient count="953100" id="57" />
+		<ingredient count="953100" id="57" isTaxIngredient="true" />
 		<!-- Raid Sword*Tsurugi -->
 		<production count="1" id="2604" />
 	</item>
@@ -158,7 +158,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="41" id="1875" />
 		<!-- Adena -->
-		<ingredient count="121500" id="57" />
+		<ingredient count="121500" id="57" isTaxIngredient="true" />
 		<!-- Caliburs*Caliburs -->
 		<production count="1" id="2606" />
 	</item>
@@ -170,7 +170,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="41" id="1875" />
 		<!-- Adena -->
-		<ingredient count="121500" id="57" />
+		<ingredient count="121500" id="57" isTaxIngredient="true" />
 		<!-- Caliburs*Sword of Nightmare -->
 		<production count="1" id="2609" />
 	</item>
@@ -182,7 +182,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="41" id="1875" />
 		<!-- Adena -->
-		<ingredient count="121500" id="57" />
+		<ingredient count="121500" id="57" isTaxIngredient="true" />
 		<!-- Caliburs*Tsurugi -->
 		<production count="1" id="2610" />
 	</item>
@@ -194,7 +194,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="41" id="1875" />
 		<!-- Adena -->
-		<ingredient count="121500" id="57" />
+		<ingredient count="121500" id="57" isTaxIngredient="true" />
 		<!-- Sword of Nightmare*Sword of Nightmare -->
 		<production count="1" id="2621" />
 	</item>
@@ -206,7 +206,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="41" id="1875" />
 		<!-- Adena -->
-		<ingredient count="121500" id="57" />
+		<ingredient count="121500" id="57" isTaxIngredient="true" />
 		<!-- Sword of Nightmare*Tsurugi -->
 		<production count="1" id="2622" />
 	</item>
@@ -218,7 +218,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="41" id="1875" />
 		<!-- Adena -->
-		<ingredient count="121500" id="57" />
+		<ingredient count="121500" id="57" isTaxIngredient="true" />
 		<!-- Tsurugi*Tsurugi -->
 		<production count="1" id="2624" />
 	</item>
@@ -230,7 +230,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="263" id="1875" />
 		<!-- Adena -->
-		<ingredient count="788400" id="57" />
+		<ingredient count="788400" id="57" isTaxIngredient="true" />
 		<!-- Shamshir*Samurai Long Sword -->
 		<production count="1" id="2581" />
 	</item>
@@ -242,7 +242,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="263" id="1875" />
 		<!-- Adena -->
-		<ingredient count="788400" id="57" />
+		<ingredient count="788400" id="57" isTaxIngredient="true" />
 		<!-- Katana*Samurai Long Sword -->
 		<production count="1" id="2590" />
 	</item>
@@ -254,7 +254,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="263" id="1875" />
 		<!-- Adena -->
-		<ingredient count="788400" id="57" />
+		<ingredient count="788400" id="57" isTaxIngredient="true" />
 		<!-- Spirit Sword*Samurai Long Sword -->
 		<production count="1" id="2598" />
 	</item>
@@ -266,7 +266,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="263" id="1875" />
 		<!-- Adena -->
-		<ingredient count="788400" id="57" />
+		<ingredient count="788400" id="57" isTaxIngredient="true" />
 		<!-- Raid Sword*Samurai Long Sword -->
 		<production count="1" id="2605" />
 	</item>
@@ -278,7 +278,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="441" id="1875" />
 		<!-- Adena -->
-		<ingredient count="1323000" id="57" />
+		<ingredient count="1323000" id="57" isTaxIngredient="true" />
 		<!-- Caliburs*Samurai Long Sword -->
 		<production count="1" id="2611" />
 	</item>
@@ -290,7 +290,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="441" id="1875" />
 		<!-- Adena -->
-		<ingredient count="1323000" id="57" />
+		<ingredient count="1323000" id="57" isTaxIngredient="true" />
 		<!-- Sword of Nightmare*Samurai Long Sword -->
 		<production count="1" id="2623" />
 	</item>
@@ -302,7 +302,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="441" id="1875" />
 		<!-- Adena -->
-		<ingredient count="1323000" id="57" />
+		<ingredient count="1323000" id="57" isTaxIngredient="true" />
 		<!-- Tsurugi*Samurai Long Sword -->
 		<production count="1" id="2625" />
 	</item>
@@ -314,7 +314,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="450" id="1875" />
 		<!-- Adena -->
-		<ingredient count="1350000" id="57" />
+		<ingredient count="1350000" id="57" isTaxIngredient="true" />
 		<!-- Samurai Long Sword*Samurai Long Sword -->
 		<production count="1" id="2626" />
 	</item>
@@ -326,7 +326,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Shamshir*Caliburs -->
 		<production count="1" id="11878" />
 	</item>
@@ -338,7 +338,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Shamshir*Sword of Nightmare -->
 		<production count="1" id="11876" />
 	</item>
@@ -350,7 +350,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Shamshir*Tsurugi -->
 		<production count="1" id="11877" />
 	</item>
@@ -362,7 +362,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Katana*Caliburs -->
 		<production count="1" id="11888" />
 	</item>
@@ -374,7 +374,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Katana*Sword of Nightmare -->
 		<production count="1" id="11886" />
 	</item>
@@ -386,7 +386,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Katana*Tsurugi -->
 		<production count="1" id="11887" />
 	</item>
@@ -398,7 +398,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Spirit Sword*Caliburs -->
 		<production count="1" id="11883" />
 	</item>
@@ -410,7 +410,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Spirit Sword*Sword of Nightmare -->
 		<production count="1" id="11881" />
 	</item>
@@ -422,7 +422,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Spirit Sword*Tsurugi -->
 		<production count="1" id="11882" />
 	</item>
@@ -434,7 +434,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Raid Sword*Caliburs -->
 		<production count="1" id="11873" />
 	</item>
@@ -446,7 +446,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Raid Sword*Sword of Nightmare -->
 		<production count="1" id="11871" />
 	</item>
@@ -458,7 +458,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="35" id="1875" />
 		<!-- Adena -->
-		<ingredient count="105900" id="57" />
+		<ingredient count="105900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Raid Sword*Tsurugi -->
 		<production count="1" id="11872" />
 	</item>
@@ -470,7 +470,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="5" id="1875" />
 		<!-- Adena -->
-		<ingredient count="13500" id="57" />
+		<ingredient count="13500" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Caliburs*Caliburs -->
 		<production count="1" id="11914" />
 	</item>
@@ -482,7 +482,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="5" id="1875" />
 		<!-- Adena -->
-		<ingredient count="13500" id="57" />
+		<ingredient count="13500" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Caliburs*Sword of Nightmare -->
 		<production count="1" id="11912" />
 	</item>
@@ -494,7 +494,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="5" id="1875" />
 		<!-- Adena -->
-		<ingredient count="13500" id="57" />
+		<ingredient count="13500" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Caliburs*Tsurugi -->
 		<production count="1" id="11913" />
 	</item>
@@ -506,7 +506,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="5" id="1875" />
 		<!-- Adena -->
-		<ingredient count="13500" id="57" />
+		<ingredient count="13500" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Nightmare*Sword of Nightmare -->
 		<production count="1" id="11905" />
 	</item>
@@ -518,7 +518,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="5" id="1875" />
 		<!-- Adena -->
-		<ingredient count="13500" id="57" />
+		<ingredient count="13500" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Nightmare*Tsurugi -->
 		<production count="1" id="11906" />
 	</item>
@@ -530,7 +530,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="5" id="1875" />
 		<!-- Adena -->
-		<ingredient count="13500" id="57" />
+		<ingredient count="13500" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Tsurugi*Tsurugi -->
 		<production count="1" id="11909" />
 	</item>
@@ -542,7 +542,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="29" id="1875" />
 		<!-- Adena -->
-		<ingredient count="87600" id="57" />
+		<ingredient count="87600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Shamshir*Samurai Long Sword -->
 		<production count="1" id="11921" />
 	</item>
@@ -554,7 +554,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="29" id="1875" />
 		<!-- Adena -->
-		<ingredient count="87600" id="57" />
+		<ingredient count="87600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Katana*Samurai Long Sword -->
 		<production count="1" id="11923" />
 	</item>
@@ -566,7 +566,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="29" id="1875" />
 		<!-- Adena -->
-		<ingredient count="87600" id="57" />
+		<ingredient count="87600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Spirit Sword*Samurai Long Sword -->
 		<production count="1" id="11922" />
 	</item>
@@ -578,7 +578,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="29" id="1875" />
 		<!-- Adena -->
-		<ingredient count="87600" id="57" />
+		<ingredient count="87600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Raid Sword*Samurai Long Sword -->
 		<production count="1" id="11920" />
 	</item>
@@ -590,7 +590,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="49" id="1875" />
 		<!-- Adena -->
-		<ingredient count="147000" id="57" />
+		<ingredient count="147000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Caliburs*Samurai Long Sword -->
 		<production count="1" id="11928" />
 	</item>
@@ -602,7 +602,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="49" id="1875" />
 		<!-- Adena -->
-		<ingredient count="147000" id="57" />
+		<ingredient count="147000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Nightmare*Samurai Long Sword -->
 		<production count="1" id="11926" />
 	</item>
@@ -614,7 +614,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="49" id="1875" />
 		<!-- Adena -->
-		<ingredient count="147000" id="57" />
+		<ingredient count="147000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Tsurugi*Samurai Long Sword -->
 		<production count="1" id="11927" />
 	</item>
@@ -626,7 +626,7 @@
 		<!-- Stone of Purity -->
 		<ingredient count="50" id="1875" />
 		<!-- Adena -->
-		<ingredient count="150000" id="57" />
+		<ingredient count="150000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Samurai Long Sword*Samurai Long Sword -->
 		<production count="1" id="11937" />
 	</item>

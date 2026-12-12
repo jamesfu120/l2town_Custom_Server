@@ -81,6 +81,11 @@ public class Q00618_IntoTheFlame extends Quest
 		{
 			case "31540-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -110,7 +115,7 @@ public class Q00618_IntoTheFlame extends Quest
 			}
 			case "31271-05.html":
 			{
-				if ((getQuestItemsCount(player, VACUALITE_ORE) == REQUIRED_COUNT) && qs.isCond(3))
+				if ((getQuestItemsCount(player, VACUALITE_ORE) >= REQUIRED_COUNT) && qs.isCond(3))
 				{
 					takeItems(player, VACUALITE_ORE, -1);
 					giveItems(player, VACUALITE, 1);

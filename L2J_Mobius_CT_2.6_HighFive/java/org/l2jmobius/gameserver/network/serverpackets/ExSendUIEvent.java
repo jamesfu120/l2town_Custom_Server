@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to send UI events from the server to the client.<br>
+ * It allows the game server to trigger specific interface actions or updates for a {@code Player}.
+ */
 public class ExSendUIEvent extends ServerPacket
 {
 	private final int _objectId;
@@ -40,12 +44,14 @@ public class ExSendUIEvent extends ServerPacket
 	private List<String> _params = null;
 	
 	/**
-	 * @param player
-	 * @param hide
-	 * @param countUp
-	 * @param startTime
-	 * @param endTime
-	 * @param text
+	 * Creates a new UI event for a specific player.<br>
+	 * This constructor handles the conversion of time values into minutes and seconds.
+	 * @param player The {@code Player} who will receive the event.
+	 * @param hide Set to {@code true} if the UI should be hidden.
+	 * @param countUp Set to {@code true} if the timer counts upwards.
+	 * @param startTime The starting time in seconds.
+	 * @param endTime The ending time in seconds.
+	 * @param text The display text for the UI event.
 	 */
 	public ExSendUIEvent(Player player, boolean hide, boolean countUp, int startTime, int endTime, String text)
 	{
@@ -53,13 +59,15 @@ public class ExSendUIEvent extends ServerPacket
 	}
 	
 	/**
-	 * @param player
-	 * @param hide
-	 * @param countUp
-	 * @param startTime
-	 * @param endTime
-	 * @param npcString
-	 * @param params
+	 * Creates a new UI event packet for a specific player.<br>
+	 * This constructor handles the conversion of time values into minutes and seconds.
+	 * @param player The {@code Player} who will receive the packet.
+	 * @param hide Whether to hide the UI element when it is sent.
+	 * @param countUp Whether the timer should count upwards.
+	 * @param startTime The total start time in seconds.
+	 * @param endTime The total end time in seconds.
+	 * @param npcString The {@code NpcStringId} associated with the event.
+	 * @param params Additional string parameters for the UI event.
 	 */
 	public ExSendUIEvent(Player player, boolean hide, boolean countUp, int startTime, int endTime, NpcStringId npcString, String... params)
 	{
@@ -67,13 +75,15 @@ public class ExSendUIEvent extends ServerPacket
 	}
 	
 	/**
-	 * @param player
-	 * @param hide
-	 * @param countUp
-	 * @param startTime
-	 * @param endTime
-	 * @param npcstringId
-	 * @param params
+	 * Creates a new {@code ExSendUIEvent} for a specific player.<br>
+	 * This event handles UI updates with optional parameters.
+	 * @param player The {@code Player} receiving the event.
+	 * @param hide Whether to hide the UI element.
+	 * @param countUp Whether to enable counting up.
+	 * @param startTime The start time for the event.
+	 * @param endTime The end time for the event.
+	 * @param npcstringId The unique identifier for the NPC string.
+	 * @param params A variable number of strings used as additional parameters.
 	 */
 	public ExSendUIEvent(Player player, boolean hide, boolean countUp, int startTime, int endTime, int npcstringId, String... params)
 	{

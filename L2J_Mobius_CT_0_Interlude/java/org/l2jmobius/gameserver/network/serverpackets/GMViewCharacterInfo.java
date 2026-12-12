@@ -23,10 +23,15 @@ package org.l2jmobius.gameserver.network.serverpackets;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to Game Masters to display detailed information about a character.<br>
+ * It contains data such as attributes, appearance, and experience for the target {@code Player}.
+ */
 public class GMViewCharacterInfo extends ServerPacket
 {
 	private final Player _player;
@@ -38,6 +43,12 @@ public class GMViewCharacterInfo extends ServerPacket
 	private final int _flyWalkSpd;
 	private final double _moveMultiplier;
 	
+	/**
+	 * Creates a new {@code GMViewCharacterInfo} packet for a specific player.<br>
+	 * This constructor calculates the movement speeds based on the player's current stats.<br>
+	 * It adjusts the values using the player's movement speed multiplier.
+	 * @param player The {@code Player} object used to gather character data.
+	 */
 	public GMViewCharacterInfo(Player player)
 	{
 		_player = player;
@@ -46,8 +57,9 @@ public class GMViewCharacterInfo extends ServerPacket
 		_walkSpd = (int) Math.round(player.getWalkSpeed() / _moveMultiplier);
 		_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / _moveMultiplier);
 		_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = player.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = player.isFlying() ? _walkSpd : 0;
+		final boolean isFlying = player.isFlying();
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 	}
 	
 	@Override
@@ -189,8 +201,9 @@ public class GMViewCharacterInfo extends ServerPacket
 		buffer.writeByte(_player.hasDwarvenCraft());
 		buffer.writeInt(_player.getPkKills());
 		buffer.writeInt(_player.getPvpKills());
-		buffer.writeShort(_player.getRecomLeft());
-		buffer.writeShort(_player.getRecomHave()); // Blue value for name (0 = white, 255 = pure blue)
+		final Recommendations recommendations = _player.getRecommendations();
+		buffer.writeShort(recommendations.getLeft());
+		buffer.writeShort(recommendations.getHave()); // Blue value for name (0 = white, 255 = pure blue)
 		buffer.writeInt(_player.getPlayerClass().getId());
 		buffer.writeInt(0); // special effects? circles around player...
 		buffer.writeInt(_player.getMaxCp());

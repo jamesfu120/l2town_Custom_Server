@@ -1233,7 +1233,6 @@
 			<stat type="accCombat">8</stat>
 		</stats>
 		<skills>
-			<skill id="50558" level="1" /> <!-- Beleth's Soul Eater -->
 			<skill id="50558" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Beleth's Soul Eater -->
 			<skill id="50558" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Beleth's Soul Eater -->
 			<skill id="50558" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Beleth's Soul Eater -->
@@ -1244,13 +1243,14 @@
 			<skill id="50558" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Beleth's Soul Eater -->
 			<skill id="50558" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Beleth's Soul Eater -->
 			<skill id="50558" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Beleth's Soul Eater -->
-			<skill id="50400" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50399" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
 			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
 			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
 			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
 			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
 			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
+			<skill id="50523" level="1" /> <!-- Beleth's Soul Eater -->
 		</skills>
 	</item>
 	<item id="96269" name="Beleth's Soul Eater" additionalName="Sealed" type="Weapon">
@@ -1285,7 +1285,6 @@
 			<stat type="accCombat">8</stat>
 		</stats>
 		<skills>
-			<skill id="50558" level="1" /> <!-- Beleth's Soul Eater -->
 			<skill id="50558" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Beleth's Soul Eater -->
 			<skill id="50558" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Beleth's Soul Eater -->
 			<skill id="50558" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Beleth's Soul Eater -->
@@ -1296,13 +1295,14 @@
 			<skill id="50558" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Beleth's Soul Eater -->
 			<skill id="50558" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Beleth's Soul Eater -->
 			<skill id="50558" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Beleth's Soul Eater -->
-			<skill id="50400" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50399" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
 			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
 			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
 			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
 			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
 			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
+			<skill id="50523" level="1" /> <!-- Beleth's Soul Eater -->
 		</skills>
 	</item>
 	<item id="96270" name="Dragon Slayer Outfit - Not Available" type="Armor">

@@ -27,9 +27,11 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
-import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Sea of Spores Fever (102)
+ * @author Mobius
+ */
 public class Q00102_SeaOfSporesFever extends Quest
 {
 	// NPCs
@@ -39,6 +41,10 @@ public class Q00102_SeaOfSporesFever extends Quest
 	private static final int VELTRESS = 30219;
 	private static final int RAYEN = 30221;
 	private static final int GARTRANDELL = 30285;
+	
+	// Monsters
+	private static final int DRYAD = 20013;
+	private static final int DRYAD_ELDER = 20019;
 	
 	// Items
 	private static final int ALBERIUS_LETTER = 964;
@@ -52,20 +58,12 @@ public class Q00102_SeaOfSporesFever extends Quest
 	private static final int COBENDELL_MEDICINE_5 = 1134;
 	
 	// Rewards
-	private static final int SPIRITSHOT_NO_GRADE = 2509;
-	private static final int SOULSHOT_NO_GRADE = 1835;
 	private static final int SWORD_OF_SENTINEL = 743;
 	private static final int STAFF_OF_SENTINEL = 744;
-	private static final int LESSER_HEALING_POT = 1060;
-	private static final int ECHO_BATTLE = 4412;
-	private static final int ECHO_LOVE = 4413;
-	private static final int ECHO_SOLITUDE = 4414;
-	private static final int ECHO_FEAST = 4415;
-	private static final int ECHO_CELEBRATION = 4416;
 	
-	// Newbie Rewards
-	// private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
-	// private static final int SOULSHOT_FOR_BEGINNERS = 5789;
+	// Misc
+	private static final int MIN_LEVEL = 12;
+	private static final int TEARS_COUNT = 10;
 	
 	public Q00102_SeaOfSporesFever()
 	{
@@ -73,35 +71,35 @@ public class Q00102_SeaOfSporesFever extends Quest
 		registerQuestItems(ALBERIUS_LETTER, EVERGREEN_AMULET, DRYAD_TEARS, COBENDELL_MEDICINE_1, COBENDELL_MEDICINE_2, COBENDELL_MEDICINE_3, COBENDELL_MEDICINE_4, COBENDELL_MEDICINE_5, ALBERIUS_LIST);
 		addStartNpc(ALBERIUS);
 		addTalkId(ALBERIUS, COBENDELL, BERROS, RAYEN, GARTRANDELL, VELTRESS);
-		addKillId(20013, 20019);
+		addKillId(DRYAD, DRYAD_ELDER);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !event.equals("30284-02.htm"))
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("30284-02.htm"))
+		if (!qs.isCreated() || (player.getRace() != Race.ELF) || (player.getLevel() < MIN_LEVEL))
 		{
-			st.startQuest();
-			giveItems(player, ALBERIUS_LETTER, 1);
+			return null;
 		}
 		
-		return htmltext;
+		qs.startQuest();
+		giveItems(player, ALBERIUS_LETTER, 1);
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		String htmltext = getNoQuestMsg(player);
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.CREATED:
 			{
@@ -109,7 +107,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 				{
 					htmltext = "30284-00.htm";
 				}
-				else if (player.getLevel() < 12)
+				else if (player.getLevel() < MIN_LEVEL)
 				{
 					htmltext = "30284-08.htm";
 				}
@@ -121,149 +119,153 @@ public class Q00102_SeaOfSporesFever extends Quest
 			}
 			case State.STARTED:
 			{
-				final int cond = st.getCond();
+				final int cond = qs.getCond();
 				switch (npc.getId())
 				{
 					case ALBERIUS:
 					{
-						if (cond == 1)
+						switch (cond)
 						{
-							htmltext = "30284-03.htm";
-						}
-						else if ((cond == 2) || (cond == 3))
-						{
-							htmltext = "30284-09.htm";
-						}
-						else if (cond == 4)
-						{
-							htmltext = "30284-04.htm";
-							st.setCond(5, true);
-							st.set("medicines", "4");
-							takeItems(player, COBENDELL_MEDICINE_1, 1);
-							giveItems(player, ALBERIUS_LIST, 1);
-						}
-						else if (cond == 5)
-						{
-							htmltext = "30284-05.htm";
-						}
-						else if (cond == 6)
-						{
-							htmltext = "30284-06.htm";
-							takeItems(player, ALBERIUS_LIST, 1);
-							
-							if (player.isMageClass())
+							case 1:
 							{
-								giveItems(player, STAFF_OF_SENTINEL, 1);
-								rewardItems(player, SPIRITSHOT_NO_GRADE, 500);
+								htmltext = "30284-03.htm";
+								break;
 							}
-							else
+							case 2:
+							case 3:
 							{
-								giveItems(player, SWORD_OF_SENTINEL, 1);
-								rewardItems(player, SOULSHOT_NO_GRADE, 1000);
+								htmltext = "30284-09.htm";
+								break;
 							}
-							
-							// Give newbie reward if player is eligible
-							if (player.isNewbie())
+							case 4:
 							{
-								int newPlayerRewardsReceived = player.getVariables().getInt(PlayerVariables.NEWBIE_SHOTS_RECEIVED, 0);
-								if (newPlayerRewardsReceived < 2)
+								if (!hasQuestItems(player, COBENDELL_MEDICINE_1))
 								{
-									st.showQuestionMark(26);
-									if (player.isMageClass())
-									{
-										st.playTutorialVoice("tutorial_voice_027");
-										// giveItems(player, SPIRITSHOT_FOR_BEGINNERS, 3000);
-										player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-									}
-									else
-									{
-										st.playTutorialVoice("tutorial_voice_026");
-										// giveItems(player, SOULSHOT_FOR_BEGINNERS, 7000);
-										player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-									}
+									break;
 								}
+								
+								htmltext = "30284-04.htm";
+								qs.setCond(5, true);
+								takeItems(player, COBENDELL_MEDICINE_1, -1);
+								giveItems(player, ALBERIUS_LIST, 1);
+								break;
 							}
-							
-							giveItems(player, LESSER_HEALING_POT, 100);
-							giveItems(player, ECHO_BATTLE, 10);
-							giveItems(player, ECHO_LOVE, 10);
-							giveItems(player, ECHO_SOLITUDE, 10);
-							giveItems(player, ECHO_FEAST, 10);
-							giveItems(player, ECHO_CELEBRATION, 10);
-							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
-							st.exitQuest(false, true);
+							case 5:
+							{
+								htmltext = "30284-05.htm";
+								break;
+							}
+							case 6:
+							{
+								if (!hasQuestItems(player, ALBERIUS_LIST))
+								{
+									break;
+								}
+								
+								htmltext = "30284-06.htm";
+								takeItems(player, ALBERIUS_LIST, -1);
+								giveItems(player, player.isMageClass() ? STAFF_OF_SENTINEL : SWORD_OF_SENTINEL, 1);
+								qs.exitQuest(false, true);
+								break;
+							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case COBENDELL:
 					{
-						if (cond == 1)
+						switch (cond)
 						{
-							htmltext = "30156-03.htm";
-							st.setCond(2, true);
-							takeItems(player, ALBERIUS_LETTER, 1);
-							giveItems(player, EVERGREEN_AMULET, 1);
-						}
-						else if (cond == 2)
-						{
-							htmltext = "30156-04.htm";
-						}
-						else if (cond == 5)
-						{
-							htmltext = "30156-07.htm";
-						}
-						else if (cond == 3)
-						{
-							htmltext = "30156-05.htm";
-							st.setCond(4, true);
-							takeItems(player, DRYAD_TEARS, -1);
-							takeItems(player, EVERGREEN_AMULET, 1);
-							giveItems(player, COBENDELL_MEDICINE_1, 1);
-							giveItems(player, COBENDELL_MEDICINE_2, 1);
-							giveItems(player, COBENDELL_MEDICINE_3, 1);
-							giveItems(player, COBENDELL_MEDICINE_4, 1);
-							giveItems(player, COBENDELL_MEDICINE_5, 1);
-						}
-						else if (cond == 4)
-						{
-							htmltext = "30156-06.htm";
+							case 1:
+							{
+								if (!hasQuestItems(player, ALBERIUS_LETTER))
+								{
+									break;
+								}
+								
+								htmltext = "30156-03.htm";
+								qs.setCond(2, true);
+								takeItems(player, ALBERIUS_LETTER, -1);
+								giveItems(player, EVERGREEN_AMULET, 1);
+								break;
+							}
+							case 2:
+							{
+								htmltext = "30156-04.htm";
+								break;
+							}
+							case 3:
+							{
+								if (getQuestItemsCount(player, DRYAD_TEARS) < TEARS_COUNT)
+								{
+									break;
+								}
+								
+								htmltext = "30156-05.htm";
+								qs.setCond(4, true);
+								takeItems(player, DRYAD_TEARS, -1);
+								takeItems(player, EVERGREEN_AMULET, -1);
+								giveItems(player, COBENDELL_MEDICINE_1, 1);
+								giveItems(player, COBENDELL_MEDICINE_2, 1);
+								giveItems(player, COBENDELL_MEDICINE_3, 1);
+								giveItems(player, COBENDELL_MEDICINE_4, 1);
+								giveItems(player, COBENDELL_MEDICINE_5, 1);
+								break;
+							}
+							case 4:
+							{
+								htmltext = "30156-06.htm";
+								break;
+							}
+							case 5:
+							{
+								htmltext = "30156-07.htm";
+								break;
+							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case BERROS:
 					{
-						if (cond == 5)
+						if ((cond == 5) && deliverMedicine(qs, player, COBENDELL_MEDICINE_2))
 						{
 							htmltext = "30217-01.htm";
-							checkItem(st, COBENDELL_MEDICINE_2);
 						}
 						break;
 					}
 					case VELTRESS:
 					{
-						if (cond == 5)
+						if ((cond == 5) && deliverMedicine(qs, player, COBENDELL_MEDICINE_3))
 						{
 							htmltext = "30219-01.htm";
-							checkItem(st, COBENDELL_MEDICINE_3);
 						}
 						break;
 					}
 					case RAYEN:
 					{
-						if (cond == 5)
+						if ((cond == 5) && deliverMedicine(qs, player, COBENDELL_MEDICINE_4))
 						{
 							htmltext = "30221-01.htm";
-							checkItem(st, COBENDELL_MEDICINE_4);
 						}
 						break;
 					}
 					case GARTRANDELL:
 					{
-						if (cond == 5)
+						if ((cond == 5) && deliverMedicine(qs, player, COBENDELL_MEDICINE_5))
 						{
 							htmltext = "30285-01.htm";
-							checkItem(st, COBENDELL_MEDICINE_5);
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -283,35 +285,42 @@ public class Q00102_SeaOfSporesFever extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(2) && (getRandom(10) < 3))
+		if ((qs == null) || !qs.isCond(2) || (getRandom(10) >= 3))
 		{
-			giveItems(killer, DRYAD_TEARS, 1);
-			if (getQuestItemsCount(killer, DRYAD_TEARS) < 10)
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-			else
-			{
-				qs.setCond(3, true);
-			}
+			return;
+		}
+		
+		giveItems(killer, DRYAD_TEARS, 1);
+		if (getQuestItemsCount(killer, DRYAD_TEARS) < TEARS_COUNT)
+		{
+			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+		else
+		{
+			qs.setCond(3, true);
 		}
 	}
 	
-	private void checkItem(QuestState st, int itemId)
+	/**
+	 * Hands one medicine over to a sentinel and moves the quest on once the list is empty.
+	 * @param qs the quest state of the delivering player
+	 * @param player the delivering player
+	 * @param itemId the medicine this sentinel is waiting for
+	 * @return true when the medicine was delivered, false when the player does not carry it
+	 */
+	private boolean deliverMedicine(QuestState qs, Player player, int itemId)
 	{
-		if (hasQuestItems(st.getPlayer(), itemId))
+		if (!hasQuestItems(player, itemId) || !hasQuestItems(player, ALBERIUS_LIST))
 		{
-			takeItems(st.getPlayer(), itemId, 1);
-			
-			final int medicinesLeft = st.getInt("medicines") - 1;
-			if (medicinesLeft == 0)
-			{
-				st.setCond(6, true);
-			}
-			else
-			{
-				st.set("medicines", String.valueOf(medicinesLeft));
-			}
+			return false;
 		}
+		
+		takeItems(player, itemId, 1);
+		if (!hasAtLeastOneQuestItem(player, COBENDELL_MEDICINE_2, COBENDELL_MEDICINE_3, COBENDELL_MEDICINE_4, COBENDELL_MEDICINE_5))
+		{
+			qs.setCond(6, true);
+		}
+		
+		return true;
 	}
 }

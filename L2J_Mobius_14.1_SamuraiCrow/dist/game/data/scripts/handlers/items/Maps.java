@@ -27,10 +27,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ShowMiniMap;
 
 /**
- * This class provides handling for items that should display a map when double clicked.
+ * This class handles items that trigger a map display.<br>
+ * It processes the logic when a player double-clicks a specific item to show a map.
  */
 public class Maps implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * It checks if the user is a player before showing a map.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use action is forced.
+	 * @return {@code true} if the action was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

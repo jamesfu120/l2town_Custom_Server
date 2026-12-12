@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.network.enums.RevengeType;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends new revenge information to the client.<br>
+ * It is specifically used for the {@code ExPvpBookShare} system.<br>
+ * The {@code ExPvpBookShareRevengeNewRevengeInfo} class handles the data synchronization of updated revenge records.
  * @author Mobius
  */
 public class ExPvpBookShareRevengeNewRevengeInfo extends ServerPacket
@@ -35,6 +38,13 @@ public class ExPvpBookShareRevengeNewRevengeInfo extends ServerPacket
 	private final String _killerName;
 	private final RevengeType _type;
 	
+	/**
+	 * Creates a new revenge information packet.<br>
+	 * This packet is used to share revenge details between players.
+	 * @param victimName The name of the player who was attacked.
+	 * @param killerName The name of the player who performed the attack.
+	 * @param type The {@code RevengeType} of the revenge action.
+	 */
 	public ExPvpBookShareRevengeNewRevengeInfo(String victimName, String killerName, RevengeType type)
 	{
 		_victimName = victimName;

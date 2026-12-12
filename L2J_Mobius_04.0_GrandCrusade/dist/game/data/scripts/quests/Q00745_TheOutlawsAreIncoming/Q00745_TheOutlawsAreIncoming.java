@@ -41,9 +41,9 @@ public class Q00745_TheOutlawsAreIncoming extends Quest
 	private static final int FLUTTER = 30677;
 	private static final int KELIOS = 33862;
 	private static final int MOUEN = 30196;
-	// @formatter:off
 	private static final int[][] MONSTER_LIST =
 	{
+		// @formatter:off
 		// npcId, drop
 		{20241, GARGOYLE_FRAGMENT}, // Hunter Gargoyle
 		// {20286, GARGOYLE_FRAGMENT}, // Hunter Gargoyle
@@ -54,8 +54,8 @@ public class Q00745_TheOutlawsAreIncoming extends Quest
 		{21262, MAHUM_ID_TAG}, // Ol Mahum Transcender
 		{21263, MAHUM_ID_TAG}, // Ol Mahum Transcender
 		{21264, MAHUM_ID_TAG}, // Ol Mahum Transcender
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	// Misc
 	private static final int MIN_LEVEL = 46;
@@ -101,6 +101,11 @@ public class Q00745_TheOutlawsAreIncoming extends Quest
 			}
 			case "head_blacksmith_flutter_q0745_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}

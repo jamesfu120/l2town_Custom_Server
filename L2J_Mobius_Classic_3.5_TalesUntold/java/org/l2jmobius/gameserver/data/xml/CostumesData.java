@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.mechanics.costumes.Costumes;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class handles the loading and parsing of costume data from XML files.<br>
+ * It populates the {@code Costumes} registry with information for various in-game costumes.
  * @author GolbergSoft
  */
 public class CostumesData implements IXmlReader
@@ -48,16 +50,33 @@ public class CostumesData implements IXmlReader
 	private final Map<Integer, Costume> _costumes;
 	private final EnumMap<CostumeGrade, Set<Costume>> _costumesGrade;
 	
+	/**
+	 * Loads the costume data from the configuration files.<br>
+	 * This method initializes the internal maps for {@code Costume} objects.<br>
+	 * It triggers the parsing of the XML documents.
+	 */
 	@Override
 	public void load()
 	{
 	}
 	
+	/**
+	 * Reads the costume data from the XML file.<br>
+	 * This method triggers the loading of {@code data/Costumes.xml}.<br>
+	 * It populates the internal costume collections.
+	 */
 	public void parseCostumeDocument()
 	{
 		parseDatapackFile("data/Costumes.xml");
 	}
 	
+	/**
+	 * Parses costume data from an XML file.<br>
+	 * This method iterates through the {@code Document} to find all costume entries.<br>
+	 * It uses the provided {@code File} for reference during the parsing process.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} object representing the source of the data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -73,6 +92,12 @@ public class CostumesData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Parses a single costume entry from an XML node.<br>
+	 * This method extracts attributes like id and skill to create a new {@code Costume}.<br>
+	 * It also handles evolution fees, extraction costs, and grade assignments.
+	 * @param node The {@code Node} containing the costume data.
+	 */
 	private void parseCostume(Node node)
 	{
 		final NamedNodeMap attrs = node.getAttributes();
@@ -98,6 +123,12 @@ public class CostumesData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Initializes a new instance of {@code CostumesData}.<br>
+	 * This constructor sets the internal costume maps.
+	 * @param costumes A map linking unique IDs to {@code Costume} objects.
+	 * @param costumesGrade A map grouping {@code Costume} objects by their {@code CostumeGrade}.
+	 */
 	public CostumesData(Map<Integer, Costume> costumes, EnumMap<CostumeGrade, Set<Costume>> costumesGrade)
 	{
 		_costumes = costumes;

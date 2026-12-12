@@ -20,12 +20,8 @@
  */
 package quests.Q00046_OnceMoreInTheArmsOfTheMotherTree;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -34,7 +30,7 @@ import quests.Q00007_ATripBegins.Q00007_ATripBegins;
 
 /**
  * Once More In The Arms Of The Mother Tree (46)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 {
@@ -59,21 +55,11 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 	// Reward
 	private static final int SCROLL_OF_ESCAPE_ELVEN_VILLAGE = 7555;
 	
-	// Get condition for each npc
-	private static Map<Integer, ItemHolder> NPC_ITEMS = new HashMap<>();
-	static
-	{
-		NPC_ITEMS.put(GENTLER, new ItemHolder(1, GALLADUCCIS_ORDER_1));
-		NPC_ITEMS.put(SANDRA, new ItemHolder(3, GALLADUCCIS_ORDER_2));
-		NPC_ITEMS.put(DUSTIN, new ItemHolder(5, GALLADUCCIS_ORDER_3));
-	}
-	
 	public Q00046_OnceMoreInTheArmsOfTheMotherTree()
 	{
 		super(46);
 		addStartNpc(GALLADUCCI);
-		addTalkId(GALLADUCCI);
-		addTalkId(NPC_ITEMS.keySet());
+		addTalkId(GALLADUCCI, GENTLER, SANDRA, DUSTIN);
 		registerQuestItems(GALLADUCCIS_ORDER_1, GALLADUCCIS_ORDER_2, GALLADUCCIS_ORDER_3, PURIFIED_MAGIC_NECKLACE, GEMSTONE_POWDER, MAGIC_SWORD_HILT);
 	}
 	
@@ -103,7 +89,7 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 			{
 				if (qs.isCond(1) && hasQuestItems(player, GALLADUCCIS_ORDER_1))
 				{
-					takeItems(player, GALLADUCCIS_ORDER_1, 1);
+					takeItems(player, GALLADUCCIS_ORDER_1, -1);
 					giveItems(player, MAGIC_SWORD_HILT, 1);
 					qs.setCond(2, true);
 					htmltext = event;
@@ -118,7 +104,7 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 			{
 				if (qs.isCond(2) && hasQuestItems(player, MAGIC_SWORD_HILT))
 				{
-					takeItems(player, MAGIC_SWORD_HILT, 1);
+					takeItems(player, MAGIC_SWORD_HILT, -1);
 					giveItems(player, GALLADUCCIS_ORDER_2, 1);
 					qs.setCond(3, true);
 					htmltext = event;
@@ -133,7 +119,7 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 			{
 				if (qs.isCond(3) && hasQuestItems(player, GALLADUCCIS_ORDER_2))
 				{
-					takeItems(player, GALLADUCCIS_ORDER_2, 1);
+					takeItems(player, GALLADUCCIS_ORDER_2, -1);
 					giveItems(player, GEMSTONE_POWDER, 1);
 					qs.setCond(4, true);
 					htmltext = event;
@@ -148,7 +134,7 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 			{
 				if (qs.isCond(4) && hasQuestItems(player, GEMSTONE_POWDER))
 				{
-					takeItems(player, GEMSTONE_POWDER, 1);
+					takeItems(player, GEMSTONE_POWDER, -1);
 					giveItems(player, GALLADUCCIS_ORDER_3, 1);
 					qs.setCond(5, true);
 					htmltext = event;
@@ -163,7 +149,7 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 			{
 				if (qs.isCond(5) && hasQuestItems(player, GALLADUCCIS_ORDER_3))
 				{
-					takeItems(player, GALLADUCCIS_ORDER_3, 1);
+					takeItems(player, GALLADUCCIS_ORDER_3, -1);
 					giveItems(player, PURIFIED_MAGIC_NECKLACE, 1);
 					qs.setCond(6, true);
 					htmltext = event;
@@ -210,19 +196,11 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 						if (talker.getLevel() < MIN_LEVEL)
 						{
 							htmltext = "30097-03.html";
+							break;
 						}
-						else
-						{
-							qs = talker.getQuestState(Q00007_ATripBegins.class.getSimpleName());
-							if ((qs != null) && qs.isCompleted() && hasQuestItems(talker, MARK_OF_TRAVELER))
-							{
-								htmltext = "30097-01.htm";
-							}
-							else
-							{
-								htmltext = "30097-02.html";
-							}
-						}
+						
+						qs = talker.getQuestState(Q00007_ATripBegins.class.getSimpleName());
+						htmltext = ((qs != null) && qs.isCompleted() && hasQuestItems(talker, MARK_OF_TRAVELER)) ? "30097-01.htm" : "30097-02.html";
 						break;
 					}
 					case State.STARTED:
@@ -280,25 +258,53 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 				break;
 			}
 			case GENTLER:
+			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
+				if (qs.isCond(1) && hasQuestItems(talker, GALLADUCCIS_ORDER_1))
+				{
+					htmltext = "30094-01.html";
+				}
+				else if (qs.isCond(2))
+				{
+					htmltext = "30094-04.html";
+				}
+				break;
+			}
 			case SANDRA:
+			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
+				if (qs.isCond(3) && hasQuestItems(talker, GALLADUCCIS_ORDER_2))
+				{
+					htmltext = "30090-01.html";
+				}
+				else if (qs.isCond(4))
+				{
+					htmltext = "30090-04.html";
+				}
+				break;
+			}
 			case DUSTIN:
 			{
-				if (qs.isStarted())
+				if (!qs.isStarted())
 				{
-					final ItemHolder i = NPC_ITEMS.get(npc.getId());
-					final int cond = i.getId();
-					if (qs.isCond(cond))
-					{
-						final int itemId = (int) i.getCount();
-						if (hasQuestItems(talker, itemId))
-						{
-							htmltext = npc.getId() + "-01.html";
-						}
-					}
-					else if (qs.isCond(cond + 1))
-					{
-						htmltext = npc.getId() + "-04.html";
-					}
+					break;
+				}
+				
+				if (qs.isCond(5) && hasQuestItems(talker, GALLADUCCIS_ORDER_3))
+				{
+					htmltext = "30116-01.html";
+				}
+				else if (qs.isCond(6))
+				{
+					htmltext = "30116-04.html";
 				}
 				break;
 			}

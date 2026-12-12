@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="40100" toLevel="1" name="Purple Lantern - 2nd Place">
+	<skill id="40100" toLevel="2" name="Purple Lantern - 2nd Place">
 		<icon>icon.etc_holy_grail_i01</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -8,18 +8,27 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>91669</itemConsumeId> <!-- Blue Lantern -->
+		<itemConsumeId>
+			<value level="1">91669</value>
+			<value level="2">97416</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>500</reuseDelay>
 		<effects>
 			<effect name="GiveExpAndSp">
-				<xp>30000000</xp>
-				<sp>810000</sp>
+				<xp>
+					<value level="1">30000000</value>
+					<value level="2">30000000</value>
+				</xp>
+				<sp>
+					<value level="1">810000</value>
+					<value level="2">810000</value>
+				</sp>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="40101" toLevel="1" name="Blue Lantern - 3rd Place">
+	<skill id="40101" toLevel="2" name="Blue Lantern - 3rd Place">
 		<icon>icon.etc_holy_grail_i02</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -27,18 +36,27 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>91670</itemConsumeId> <!-- Blue Lantern -->
+		<itemConsumeId>
+			<value level="1">91670</value>
+			<value level="2">97417</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>500</reuseDelay>
 		<effects>
 			<effect name="GiveExpAndSp">
-				<xp>10000000</xp>
-				<sp>270000</sp>
+				<xp>
+					<value level="1">10000000</value>
+					<value level="2">10000000</value>
+				</xp>
+				<sp>
+					<value level="1">270000</value>
+					<value level="2">270000</value>
+				</sp>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="40102" toLevel="1" name="Green Lantern - 4th Place">
+	<skill id="40102" toLevel="2" name="Green Lantern - 4th Place">
 		<icon>icon.etc_holy_grail_i03</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -46,14 +64,23 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>91671</itemConsumeId> <!-- Blue Lantern -->
+		<itemConsumeId>
+			<value level="1">91671</value>
+			<value level="2">97418</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>500</reuseDelay>
 		<effects>
 			<effect name="GiveExpAndSp">
-				<xp>5000000</xp>
-				<sp>135000</sp>
+				<xp>
+					<value level="1">5000000</value>
+					<value level="2">5000000</value>
+				</xp>
+				<sp>
+					<value level="1">135000</value>
+					<value level="2">135000</value>
+				</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -123,7 +150,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>30</amount>
+				<amount>3</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
@@ -653,7 +680,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">

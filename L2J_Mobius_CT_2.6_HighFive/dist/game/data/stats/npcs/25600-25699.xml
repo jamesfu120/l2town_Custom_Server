@@ -176,10 +176,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Target" value="4" />
 			<param name="Skill03_Type" value="3" />
 			<skill name="Skill01_ID" id="5316" level="5" /> <!-- NPC(party) -Magic Single Long Range DD - Water -->
@@ -257,12 +259,16 @@
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Max" value="50" />
+			<param name="Skill01_Probablity" value="500" />
 			<param name="Skill02_AttackSplash" value="1" />
+			<param name="Skill02_Probablity" value="500" />
 			<param name="Skill03_Target" value="3" />
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="600" />
+			<param name="Skill03_Probablity" value="300" />
 			<param name="Skill04_Target" value="3" />
+			<param name="Skill04_Probablity" value="50" />
 			<skill name="Skill01_ID" id="5501" level="1" /> <!-- Stuns -->
 			<skill name="Skill02_ID" id="5500" level="1" /> <!-- Black Dragon Claw -->
 			<skill name="Skill03_ID" id="5502" level="1" /> <!-- Stuns -->
@@ -594,16 +600,22 @@
 			<param name="IsHealer" value="2" />
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="800" />
+			<param name="Skill02_Probablity" value="5000" />
 			<param name="Skill03_Target" value="3" />
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="250" />
+			<param name="Skill03_Probablity" value="10000" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="0" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5505" level="1" /> <!-- Fire Blossom -->
 			<skill name="Skill02_ID" id="5509" level="1" /> <!-- Fire Power -->
 			<skill name="Skill03_ID" id="5513" level="1" /> <!-- Fire Taint -->
@@ -687,16 +699,22 @@
 			<param name="IsHealer" value="2" />
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="800" />
+			<param name="Skill02_Probablity" value="5000" />
 			<param name="Skill03_Target" value="3" />
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="250" />
+			<param name="Skill03_Probablity" value="10000" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="1" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5506" level="1" /> <!-- Water Blossom -->
 			<skill name="Skill02_ID" id="5510" level="1" /> <!-- Water Power -->
 			<skill name="Skill03_ID" id="5514" level="1" /> <!-- Water Taint -->
@@ -783,16 +801,22 @@
 			<param name="IsHealer" value="2" />
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="800" />
+			<param name="Skill02_Probablity" value="5000" />
 			<param name="Skill03_Target" value="3" />
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="250" />
+			<param name="Skill03_Probablity" value="10000" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="2" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5507" level="1" /> <!-- Wind Blossom -->
 			<skill name="Skill02_ID" id="5511" level="1" /> <!-- Wind Power -->
 			<skill name="Skill03_ID" id="5515" level="1" /> <!-- Wind Taint -->
@@ -872,16 +896,22 @@
 			<param name="IsHealer" value="2" />
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="800" />
+			<param name="Skill02_Probablity" value="5000" />
 			<param name="Skill03_Target" value="3" />
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="250" />
+			<param name="Skill03_Probablity" value="10000" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="3" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5508" level="1" /> <!-- Earth Blossom -->
 			<skill name="Skill02_ID" id="5512" level="1" /> <!-- Earth Power -->
 			<skill name="Skill03_ID" id="5516" level="1" /> <!-- Earth Taint -->
@@ -4297,6 +4327,8 @@
 	<npc id="25667" level="82" type="RaidBoss" name="Cannibalistic Stakato Chief" title="Shadow of Violence">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" /> <!-- NPC(party) - Physical Single Close Range Attack - Earth -->
 			<skill name="Skill02_ID" id="5352" level="1" /> <!-- NPC(party) - Physical Range Close Range Attack - Earth -->
 			<skill name="summon_display_skill" id="4161" level="1" /> <!-- Summon PC -->
@@ -4359,6 +4391,8 @@
 	<npc id="25668" level="82" type="RaidBoss" name="Cannibalistic Stakato Chief" title="Shadow of Violence">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" /> <!-- NPC(party) - Physical Single Close Range Attack - Earth -->
 			<skill name="Skill02_ID" id="5352" level="1" /> <!-- NPC(party) - Physical Range Close Range Attack - Earth -->
 			<skill name="summon_display_skill" id="4161" level="1" /> <!-- Summon PC -->
@@ -4421,6 +4455,8 @@
 	<npc id="25669" level="82" type="RaidBoss" name="Cannibalistic Stakato Chief" title="Shadow of Violence">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" /> <!-- NPC(party) - Physical Single Close Range Attack - Earth -->
 			<skill name="Skill02_ID" id="5352" level="1" /> <!-- NPC(party) - Physical Range Close Range Attack - Earth -->
 			<skill name="summon_display_skill" id="4161" level="1" /> <!-- Summon PC -->
@@ -4483,6 +4519,8 @@
 	<npc id="25670" level="82" type="RaidBoss" name="Cannibalistic Stakato Chief" title="Shadow of Violence">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" /> <!-- NPC(party) - Physical Single Close Range Attack - Earth -->
 			<skill name="Skill02_ID" id="5352" level="1" /> <!-- NPC(party) - Physical Range Close Range Attack - Earth -->
 			<skill name="summon_display_skill" id="4161" level="1" /> <!-- Summon PC -->
@@ -4795,7 +4833,7 @@
 			<skill id="5464" level="1" /> <!-- Wind Attacks -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="false" />
+		<ai type="ARCHER" aggroRange="300" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />
@@ -6027,6 +6065,8 @@
 	<npc id="25696" level="85" type="RaidBoss" name="Taklacan" title="Bistakon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="20" />
 			<skill name="Skill01_ID" id="6379" level="1" /> <!-- Blood Spurt -->
 			<skill name="Skill02_ID" id="6378" level="1" /> <!-- Earth Shift -->
 			<skill name="SpecialSkill01_ID" id="6380" level="1" /> <!-- Bistakon Roar -->
@@ -6150,6 +6190,8 @@
 	<npc id="25698" level="85" type="RaidBoss" name="Dopagen" title="Kokracon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="15" />
+			<param name="Skill02_Probability" value="20" />
 			<skill name="Skill01_ID" id="6390" level="1" /> <!-- Cokrakon Sonic Explosion -->
 			<skill name="Skill02_ID" id="6391" level="1" /> <!-- Cokrakon Sonic Slash -->
 			<skill name="SpecialSkill01_ID" id="6392" level="1" /> <!-- Cokrakon Sonic Shot -->

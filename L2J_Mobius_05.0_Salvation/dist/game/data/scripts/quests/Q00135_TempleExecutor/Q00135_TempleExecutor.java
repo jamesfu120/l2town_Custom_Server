@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00135_TempleExecutor;
 
@@ -27,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Temple Executor (135)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00135_TempleExecutor extends Quest
 {
@@ -60,7 +64,6 @@ public class Q00135_TempleExecutor extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 35;
 	private static final int ITEM_COUNT = 10;
-	private static final int MAX_REWARD_LEVEL = 41;
 	
 	public Q00135_TempleExecutor()
 	{
@@ -80,7 +83,7 @@ public class Q00135_TempleExecutor extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
+		String htmltext = null;
 		switch (event)
 		{
 			case "30291-02a.html":
@@ -91,39 +94,47 @@ public class Q00135_TempleExecutor extends Quest
 			case "30068-09.html":
 			case "30068-10.html":
 			{
+				htmltext = event;
 				break;
 			}
 			case "30068-03.htm":
 			{
-				qs.startQuest();
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "30068-04.html":
 			{
-				qs.setCond(2, true);
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30291-07.html":
 			{
-				qs.unset("talk");
-				qs.setCond(3, true);
+				if (qs.isCond(2))
+				{
+					qs.unset("talk");
+					qs.setCond(3, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30068-11.html":
 			{
-				giveItems(player, BADGE_TEMPLE_EXECUTOR, 1);
-				giveAdena(player, 16924, true);
-				if (player.getLevel() < MAX_REWARD_LEVEL)
+				if (qs.isCond(5))
 				{
-					addExpAndSp(player, 30000, 2000);
+					giveItems(player, BADGE_TEMPLE_EXECUTOR, 1);
+					giveAdena(player, 16924, true);
+					
+					qs.exitQuest(false, true);
+					htmltext = event;
 				}
-				
-				qs.exitQuest(false, true);
-				break;
-			}
-			default:
-			{
-				htmltext = null;
 				break;
 			}
 		}
@@ -132,43 +143,10 @@ public class Q00135_TempleExecutor extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player member = getRandomPartyMember(player, 3);
-		if (member == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(member, false);
-		if (getRandom(1000) < MOBS.get(npc.getId()))
-		{
-			if (getQuestItemsCount(player, STOLEN_CARGO) < ITEM_COUNT)
-			{
-				giveItems(player, STOLEN_CARGO, 1);
-			}
-			else if (getQuestItemsCount(player, HATE_CRYSTAL) < ITEM_COUNT)
-			{
-				giveItems(player, HATE_CRYSTAL, 1);
-			}
-			else
-			{
-				giveItems(player, OLD_TREASURE_MAP, 1);
-			}
-			
-			if ((getQuestItemsCount(player, STOLEN_CARGO) >= ITEM_COUNT) && (getQuestItemsCount(player, HATE_CRYSTAL) >= ITEM_COUNT) && (getQuestItemsCount(player, OLD_TREASURE_MAP) >= ITEM_COUNT))
-			{
-				qs.setCond(4, true);
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
 		final QuestState qs = getQuestState(player, true);
-		
+		String htmltext = getNoQuestMsg(player);
 		switch (npc.getId())
 		{
 			case SHEGFIELD:
@@ -385,5 +363,36 @@ public class Q00135_TempleExecutor extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(player, 3);
+		if (member == null)
+		{
+			return;
+		}
+		
+		if (getRandom(1000) < MOBS.get(npc.getId()))
+		{
+			if (getQuestItemsCount(player, STOLEN_CARGO) < ITEM_COUNT)
+			{
+				giveItems(player, STOLEN_CARGO, 1);
+			}
+			else if (getQuestItemsCount(player, HATE_CRYSTAL) < ITEM_COUNT)
+			{
+				giveItems(player, HATE_CRYSTAL, 1);
+			}
+			else
+			{
+				giveItems(player, OLD_TREASURE_MAP, 1);
+			}
+			
+			if ((getQuestItemsCount(player, STOLEN_CARGO) >= ITEM_COUNT) && (getQuestItemsCount(player, HATE_CRYSTAL) >= ITEM_COUNT) && (getQuestItemsCount(player, OLD_TREASURE_MAP) >= ITEM_COUNT))
+			{
+				getQuestState(member, false).setCond(4, true);
+			}
+		}
 	}
 }

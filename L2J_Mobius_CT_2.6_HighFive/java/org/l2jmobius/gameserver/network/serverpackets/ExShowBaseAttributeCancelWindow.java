@@ -28,10 +28,20 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to close the base attribute display window for a player.<br>
+ * It informs the client to hide the UI associated with viewing character attributes.
+ */
 public class ExShowBaseAttributeCancelWindow extends ServerPacket
 {
 	private final Collection<Item> _items;
 	
+	/**
+	 * Creates a new window to cancel base attributes.<br>
+	 * This method scans the {@code Player} inventory for items with attributes.<br>
+	 * It adds all found items to the internal list.
+	 * @param player The {@code Player} whose inventory will be scanned.
+	 */
 	public ExShowBaseAttributeCancelWindow(Player player)
 	{
 		_items = player.getInventory().getElementItems();

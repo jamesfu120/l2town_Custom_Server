@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends extended vital information to the client.<br>
+ * It provides additional details regarding a player's status or attributes.
  * @author Mode
  */
 public class ExVitalExInfo extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExVitalExInfo} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExVitalExInfo(Player player)
 	{
 		_player = player;

@@ -34,13 +34,21 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Heal effect implementation.
+ * This class handles the logic for a healing effect.<br>
+ * It applies health restoration to a {@code Creature} when triggered by a skill.<br>
+ * It serves as an implementation of {@code AbstractEffect}.
  * @author UnAfraid
  */
 public class Heal extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code Heal} effect.<br>
+	 * This constructor initializes the healing power from the provided parameters.<br>
+	 * It ensures that the {@code power} value is used instead of an {@code amount} key.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public Heal(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -51,18 +59,37 @@ public class Heal extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this heal effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.HEAL;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the healing effect instantly to a target.<br>
+	 * This method calculates the heal amount based on stats, items, and skills.<br>
+	 * It handles special cases like spiritshots, critical heals, and overheal prevention.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the healing effect.
+	 * @param skill The {@code Skill} being used to trigger the heal.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -81,8 +108,7 @@ public class Heal extends AbstractEffect
 		{
 			amount += effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0);
 			
-			// Classic Potion Mastery
-			// TODO: Create an effect if more mastery skills are added.
+			// Create an effect if more mastery skills are added to Classic Potion Mastery.
 			amount *= 1 + (effected.getAffectedSkillLevel(CommonSkill.POTION_MASTERY.getId()) / 100);
 		}
 		
@@ -104,8 +130,7 @@ public class Heal extends AbstractEffect
 		}
 		else
 		{
-			// no static bonus
-			// grade dynamic bonus
+			// No static bonus or dynamic bonus.
 			final Item weaponInst = effector.getActiveWeaponInstance();
 			if (weaponInst != null)
 			{
@@ -128,10 +153,12 @@ public class Heal extends AbstractEffect
 			{
 				amount *= 3;
 				effector.sendPacket(SystemMessageId.M_CRITICAL);
-				effector.sendPacket(new ExMagicAttackInfo(effector.getObjectId(), effected.getObjectId(), ExMagicAttackInfo.CRITICAL_HEAL));
+				final int objectId = effector.getObjectId();
+				final int effectedObjectId = effected.getObjectId();
+				effector.sendPacket(new ExMagicAttackInfo(objectId, effectedObjectId, ExMagicAttackInfo.CRITICAL_HEAL));
 				if (effected.isPlayer() && (effected != effector))
 				{
-					effected.sendPacket(new ExMagicAttackInfo(effector.getObjectId(), effected.getObjectId(), ExMagicAttackInfo.CRITICAL_HEAL));
+					effected.sendPacket(new ExMagicAttackInfo(objectId, effectedObjectId, ExMagicAttackInfo.CRITICAL_HEAL));
 				}
 			}
 		}

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.managers;
 
@@ -35,11 +39,10 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
 /**
- * This class is similar to the SiegeGuardManager, except it handles the loading of the mercenary tickets that are dropped on castle floors by the castle lords.<br>
- * These tickets (a.k.a. badges) need to be read after each server reboot except when the server crashed in the middle of an ongoing siege.<br>
- * In addition, this class keeps track of the added tickets, in order to properly limit the number of mercenaries in each castle and the number of mercenaries from each mercenary type.<br>
- * Finally, we provide auxiliary functions to identify the castle in which each item (and its corresponding NPC) belong to, in order to help avoid mixing them up.
- * @author yellowperil, Fulminus
+ * This class manages the loading and tracking of mercenary tickets dropped by castle lords.<br>
+ * It ensures that the number of mercenaries per castle and type remains within defined limits.<br>
+ * It also provides utility functions to correctly associate items and NPCs with their respective castles.
+ * @author yellowperil, Fulminus, Mobius
  */
 public class MercTicketManager
 {
@@ -47,35 +50,33 @@ public class MercTicketManager
 	
 	private static final Collection<Item> DROPPED_TICKETS = ConcurrentHashMap.newKeySet();
 	
-	// TODO: move all these values into siege.properties
-	// max tickets per merc type = 10 + (castleid * 2)?
-	// max ticker per castle = 40 + (castleid * 20)?
+	// Retail limits per mercenary type, from castledata residence_guard_mapping.
 	// @formatter:off
 	private static final int[] MAX_MERC_PER_TYPE =
 	{
-		10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, // Gludio
-		15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, // Dion
-		10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, // Giran
-		10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, // Oren
-		20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, // Aden
-		20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, // Innadril
-		20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, // Goddard
-		20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, // Rune
-		20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20 // Schuttgart
+		5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 5, 2, 10, 2, 2, 5, 2, 10, 2, 2, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 1, 1, // Gludio
+		5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 5, 2, 10, 2, 2, 5, 2, 10, 2, 2, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 1, 1, // Dion
+		5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 5, 2, 10, 2, 2, 5, 2, 10, 2, 2, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 1, 1, // Giran
+		5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 5, 2, 10, 2, 2, 5, 2, 10, 2, 2, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 1, 1, // Oren
+		10, 6, 20, 4, 4, 10, 6, 20, 4, 4, 10, 4, 20, 4, 4, 10, 4, 20, 4, 4, 4, 4, 10, 2, 2, 4, 4, 10, 2, 2, 4, 4, 10, 2, 2, 4, 4, 10, 2, 2, 10, 6, 20, 4, 4, 10, 6, 20, 4, 4, 2, 2, // Aden
+		5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 5, 2, 10, 2, 2, 5, 2, 10, 2, 2, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 1, 1, // Innadril
+		5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 5, 2, 10, 2, 2, 5, 2, 10, 2, 2, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 1, 1, // Goddard
+		10, 6, 20, 4, 4, 10, 6, 20, 4, 4, 10, 4, 20, 4, 4, 10, 4, 20, 4, 4, 4, 4, 10, 2, 2, 4, 4, 10, 2, 2, 4, 4, 10, 2, 2, 4, 4, 10, 2, 2, 10, 6, 20, 4, 4, 10, 6, 20, 4, 4, 2, 2, // Rune
+		5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 5, 2, 10, 2, 2, 5, 2, 10, 2, 2, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 2, 2, 5, 1, 1, 5, 3, 10, 2, 2, 5, 3, 10, 2, 2, 1, 1, // Schuttgart
 	};
 	
-	// TODO: not retail like: clan level 5 - 30 ticks max, level 7+ - 50 max
+	// Castle limit is the sum of its mercenary type limits.
 	protected static final int[] MERCS_MAX_PER_CASTLE =
 	{
-		100, // Gludio
-		150, // Dion
-		200, // Giran
-		300, // Oren
-		400, // Aden
-		400, // Innadril
-		400, // Goddard
-		400, // Rune
-		400 // Schuttgart
+		176, // Gludio
+		176, // Dion
+		176, // Giran
+		176, // Oren
+		352, // Aden
+		176, // Innadril
+		176, // Goddard
+		352, // Rune
+		176 // Schuttgart
 	};
 	
 	private static final int[] ITEM_IDS =
@@ -107,12 +108,23 @@ public class MercTicketManager
 	
 	private static final int GUARDIAN_TYPES_COUNT = 52;
 	
+	/**
+	 * Initializes a new instance of the {@code MercTicketManager}.<br>
+	 * This constructor triggers the initial loading of mercenary tickets.
+	 */
 	protected MercTicketManager()
 	{
 		load();
 	}
 	
 	// returns the castleId for the passed ticket item id
+	/**
+	 * Retrieves the castle ID associated with a specific item.<br>
+	 * This method checks if the {@code itemId} belongs to any of the known guardian types.<br>
+	 * It returns the corresponding castle number or -1 if no match is found.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return The castle ID as an {@code int}, or -1 if the item is not associated with a castle.
+	 */
 	public int getTicketCastleId(int itemId)
 	{
 		for (int i = 0; i < 9; i++) // CastleID`s from 1 to 9 minus;
@@ -135,6 +147,10 @@ public class MercTicketManager
 		return -1;
 	}
 	
+	/**
+	 * Clears the current list of dropped tickets.<br>
+	 * Calls the {@code load()} method to refresh the data from the database.
+	 */
 	public void reload()
 	{
 		DROPPED_TICKETS.clear();
@@ -142,7 +158,10 @@ public class MercTicketManager
 	}
 	
 	/**
-	 * Load merc tickets into the world.
+	 * Loads mercenary tickets from the database into the game world.<br>
+	 * This method queries {@code castle_siege_guards} for hired guards.<br>
+	 * It creates new {@code Item} objects for each valid ticket found.<br>
+	 * The items are added to the {@code DROPPED_TICKETS} collection.
 	 */
 	private void load()
 	{
@@ -157,10 +176,8 @@ public class MercTicketManager
 			int z;
 			final int[] mercPlaced = new int[20];
 			
-			// start index to begin the search for the itemId corresponding to this NPC
-			// this will help with:
-			// a) skip unnecessary iterations in the search loop
-			// b) avoid finding the wrong itemId whenever tickets of different spawn the same npc!
+			// Start index to begin searching for the itemId corresponding to this NPC to improve performance.
+			// Skip unnecessary iterations in the search loop to avoid finding the wrong itemId when tickets of different types spawn the same NPC.
 			int startindex = 0;
 			
 			while (rs.next())
@@ -172,13 +189,14 @@ public class MercTicketManager
 				final Castle castle = CastleManager.getInstance().getCastle(x, y, z);
 				if (castle != null)
 				{
-					if (mercPlaced[castle.getResidenceId() - 1] >= MERCS_MAX_PER_CASTLE[castle.getResidenceId() - 1])
+					final int residenceId = castle.getResidenceId();
+					if (mercPlaced[residenceId - 1] >= MERCS_MAX_PER_CASTLE[residenceId - 1])
 					{
 						continue;
 					}
 					
-					startindex = GUARDIAN_TYPES_COUNT * (castle.getResidenceId() - 1);
-					mercPlaced[castle.getResidenceId() - 1] += 1;
+					startindex = GUARDIAN_TYPES_COUNT * (residenceId - 1);
+					mercPlaced[residenceId - 1] += 1;
 				}
 				
 				// Find the FIRST ticket itemId with spawns the saved NPC in the saved location.
@@ -216,9 +234,10 @@ public class MercTicketManager
 	}
 	
 	/**
-	 * Checks if the passed item has reached the limit of number of dropped tickets that this SPECIFIC item may have in its castle
-	 * @param itemId
-	 * @return
+	 * Checks if the maximum number of mercenaries for a specific type has been reached.<br>
+	 * It compares the current count of dropped tickets against the defined limit.
+	 * @param itemId The unique identifier of the item type to check.
+	 * @return {@code true} if the limit is reached or exceeded, otherwise {@code false}.
 	 */
 	public boolean isAtTypeLimit(int itemId)
 	{
@@ -252,9 +271,12 @@ public class MercTicketManager
 	}
 	
 	/**
-	 * Checks if the passed item belongs to a castle which has reached its limit of number of dropped tickets.
-	 * @param itemId
-	 * @return
+	 * Checks if the maximum number of mercenaries for a specific castle has been reached.<br>
+	 * It identifies the castle associated with the given {@code itemId}.<br>
+	 * If the current count of tickets in that castle meets or exceeds the limit, it returns {@code true}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the castle limit is reached, {@code false} otherwise.
 	 */
 	public boolean isAtCasleLimit(int itemId)
 	{
@@ -282,11 +304,26 @@ public class MercTicketManager
 		return count >= limit;
 	}
 	
+	/**
+	 * Retrieves the maximum number of mercenaries allowed for a specific castle.<br>
+	 * This value is used to enforce limits on how many tickets can be active in one area.
+	 * @param castleId The unique identifier of the castle.
+	 * @return The maximum count of mercenaries permitted for the given {@code castleId}.
+	 */
 	public int getMaxAllowedMerc(int castleId)
 	{
 		return MERCS_MAX_PER_CASTLE[castleId - 1];
 	}
 	
+	/**
+	 * Checks if a new ticket is placed too close to an existing one.<br>
+	 * It calculates the distance between the given coordinates and all dropped tickets.<br>
+	 * Returns {@code true} if any ticket is within a range of 25 units.
+	 * @param x The x coordinate of the position.
+	 * @param y The y coordinate of the position.
+	 * @param z The z coordinate of the position.
+	 * @return {@code true} if the location is too close to another ticket, otherwise {@code false}.
+	 */
 	public boolean isTooCloseToAnotherTicket(int x, int y, int z)
 	{
 		for (Item item : DROPPED_TICKETS)
@@ -304,11 +341,12 @@ public class MercTicketManager
 	}
 	
 	/**
-	 * addTicket actions 1) find the npc that needs to be saved in the mercenary spawns, given this item 2) Use the passed character's location info to add the spawn 3) create a copy of the item to drop in the world returns the id of the mercenary npc that was added to the spawn returns -1 if this
-	 * fails.
-	 * @param itemId
-	 * @param player
-	 * @return
+	 * Adds a mercenary ticket to the world and spawns a corresponding mercenary.<br>
+	 * This method checks if the {@code Player} is in a valid castle before proceeding.<br>
+	 * It creates a new {@code Item} and adds it to the {@code DROPPED_TICKETS} collection.
+	 * @param itemId The unique identifier of the ticket item used.
+	 * @param player The {@code Player} who is using the ticket.
+	 * @return The {@code NPC_IDS} of the spawned mercenary, or -1 if the operation failed.
 	 */
 	public int addTicket(int itemId, Player player)
 	{
@@ -348,6 +386,16 @@ public class MercTicketManager
 		return -1;
 	}
 	
+	/**
+	 * Creates a new mercenary NPC in the game world.<br>
+	 * This method initializes the {@code Defender} with full health and mana.<br>
+	 * It places the NPC at the specified coordinates and handles optional despawning.
+	 * @param npcId The unique identifier for the NPC template.
+	 * @param x The X coordinate for spawning.
+	 * @param y The Y coordinate for spawning.
+	 * @param z The Z coordinate for spawning.
+	 * @param despawnDelay The time in milliseconds before the NPC disappears if greater than {@code 0}.
+	 */
 	private void spawnMercenary(int npcId, int x, int y, int z, int despawnDelay)
 	{
 		final NpcTemplate template = NpcData.getInstance().getTemplate(npcId);
@@ -357,7 +405,7 @@ public class MercTicketManager
 		}
 		
 		final Defender npc = new Defender(template);
-		npc.setCurrentHpMp(npc.getMaxHp(), npc.getMaxMp());
+		npc.fullRestore();
 		npc.setDecayed(false);
 		npc.spawnMe(x, y, z + 20);
 		if (despawnDelay > 0)
@@ -367,8 +415,10 @@ public class MercTicketManager
 	}
 	
 	/**
-	 * Delete all tickets from a castle; remove the items from the world and remove references to them from this class
-	 * @param castleId
+	 * Removes all mercenary tickets associated with a specific castle.<br>
+	 * This method iterates through {@code DROPPED_TICKETS} and removes items matching the provided ID.<br>
+	 * It also triggers the decay process for each removed item.
+	 * @param castleId The unique identifier of the castle to clear.
 	 */
 	public void deleteTickets(int castleId)
 	{
@@ -384,8 +434,10 @@ public class MercTicketManager
 	}
 	
 	/**
-	 * remove a single ticket and its associated spawn from the world (used when the castle lord picks up a ticket, for example)
-	 * @param item
+	 * Removes a specific ticket from the tracked collection.<br>
+	 * This method also removes the associated mercenary from the world if it exists.<br>
+	 * It identifies the correct castle and NPC based on the {@code Item} properties.
+	 * @param item The {@code Item} to be removed from the manager.
 	 */
 	public void removeTicket(Item item)
 	{
@@ -412,19 +464,30 @@ public class MercTicketManager
 		DROPPED_TICKETS.remove(item);
 	}
 	
+	/**
+	 * Retrieves the list of unique item identifiers for mercenary tickets.<br>
+	 * This method returns a constant array of {@code int} values.
+	 * @return an array containing all valid ticket {@code itemId}s.
+	 */
 	public int[] getItemIds()
 	{
 		return ITEM_IDS;
 	}
 	
+	/**
+	 * Retrieves all the mercenary tickets currently dropped on the ground.<br>
+	 * This method returns a {@code Collection} of {@code Item} objects.
+	 * @return A collection containing all active dropped tickets.
+	 */
 	public Collection<Item> getDroppedTickets()
 	{
 		return DROPPED_TICKETS;
 	}
 	
 	/**
-	 * Gets the single instance of {@code MercTicketManager}.
-	 * @return single instance of {@code MercTicketManager}
+	 * Provides the global instance of the {@code MercTicketManager}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The single instance of {@code MercTicketManager}.
 	 */
 	public static MercTicketManager getInstance()
 	{

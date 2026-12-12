@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code Vulcan} boss.<br>
+ * It handles the logic for skills, movements, and interactions during combat.
  * @author Tanatos
  */
 public class Vulcan extends Script
@@ -83,6 +85,11 @@ public class Vulcan extends Script
 	private static boolean _firstSoul = false;
 	private static boolean _secondSoul = false;
 	
+	/**
+	 * Private constructor for the {@code Vulcan} class.<br>
+	 * This constructor initializes the required spawn and attack IDs.<br>
+	 * It ensures that the script is correctly registered in the game engine.
+	 */
 	private Vulcan()
 	{
 		addSpawnId(VULCAN_SOULS);
@@ -90,40 +97,59 @@ public class Vulcan extends Script
 		addKillId(VULCAN, ENRAGED_VULCAN);
 	}
 	
+	/**
+	 * Handles specific script events for the Vulcan boss.<br>
+	 * This method manages the spawning of souls based on the event type.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance where the event occurs.
+	 * @param player The {@code Player} involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (npc == null)
 		{
-			return null;
+			return;
 		}
 		
 		switch (event)
 		{
 			case "summonFirstSoul":
 			{
-				addSpawn(npc.getId() == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npc.getX() + 275, npc.getY() + 225, npc.getZ() + 10, 0, false, 10000, false, 0);
-				addSpawn(npc.getId() == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npc.getX() + 275, npc.getY() - 225, npc.getZ() + 10, 0, false, 10000, false, 0);
-				addSpawn(npc.getId() == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npc.getX() - 275, npc.getY() + 225, npc.getZ() + 10, 0, false, 10000, false, 0);
-				addSpawn(npc.getId() == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npc.getX() - 275, npc.getY() - 225, npc.getZ() + 10, 0, false, 10000, false, 0);
-				addSpawn(npc.getId() == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npc.getX(), npc.getY() + 275, npc.getZ() + 10, 0, false, 10000, false, 0);
-				addSpawn(npc.getId() == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npc.getX(), npc.getY() - 275, npc.getZ() + 10, 0, false, 10000, false, 0);
-				startQuestTimer("summonFirstSoul", 9000, npc, null);
+				final int npcId = npc.getId();
+				final int npcX = npc.getX();
+				final int npcY = npc.getY();
+				final int npcZ = npc.getZ();
+				addSpawn(npcId == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npcX + 275, npcY + 225, npcZ + 10, 0, false, 10000, false, 0);
+				addSpawn(npcId == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npcX + 275, npcY - 225, npcZ + 10, 0, false, 10000, false, 0);
+				addSpawn(npcId == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npcX - 275, npcY + 225, npcZ + 10, 0, false, 10000, false, 0);
+				addSpawn(npcId == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npcX - 275, npcY - 225, npcZ + 10, 0, false, 10000, false, 0);
+				addSpawn(npcId == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npcX, npcY + 275, npcZ + 10, 0, false, 10000, false, 0);
+				addSpawn(npcId == VULCAN ? SOUL_1 : ENRAGED_SOUL_1, npcX, npcY - 275, npcZ + 10, 0, false, 10000, false, 0);
+				startScriptTimer("summonFirstSoul", 9000, npc);
 				break;
 			}
 			case "summonSecondSoul":
 			{
-				addSpawn(npc.getId() == VULCAN ? SOUL_2 : ENRAGED_SOUL_2, npc.getX() + 225, npc.getY() - 275, npc.getZ() + 10, 0, false, 10000, false, 0);
-				addSpawn(npc.getId() == VULCAN ? SOUL_2 : ENRAGED_SOUL_2, npc.getX() - 225, npc.getY() - 275, npc.getZ() + 10, 0, false, 10000, false, 0);
-				addSpawn(npc.getId() == VULCAN ? SOUL_2 : ENRAGED_SOUL_2, npc.getX(), npc.getY() + 225, npc.getZ() + 10, 0, false, 10000, false, 0);
-				startQuestTimer("summonSecondSoul", 15000, npc, null);
+				final int npcId = npc.getId();
+				final int npcX = npc.getX();
+				final int npcY = npc.getY();
+				final int npcZ = npc.getZ();
+				addSpawn(npcId == VULCAN ? SOUL_2 : ENRAGED_SOUL_2, npcX + 225, npcY - 275, npcZ + 10, 0, false, 10000, false, 0);
+				addSpawn(npcId == VULCAN ? SOUL_2 : ENRAGED_SOUL_2, npcX - 225, npcY - 275, npcZ + 10, 0, false, 10000, false, 0);
+				addSpawn(npcId == VULCAN ? SOUL_2 : ENRAGED_SOUL_2, npcX, npcY + 225, npcZ + 10, 0, false, 10000, false, 0);
+				startScriptTimer("summonSecondSoul", 15000, npc);
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles the initial skill casting and logic for specific soul types.<br>
+	 * The behavior depends on the unique ID of the spawned {@code Npc}.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -138,29 +164,37 @@ public class Vulcan extends Script
 				{
 					if (p.isInsideRadius2D(npc.getX(), npc.getY(), 0, 300))
 					{
-						if (p.getAffectedSkillLevel(SOUL_SURVEIL_5.getSkillId()) == 5)
+						switch (p.getAffectedSkillLevel(SOUL_SURVEIL_5.getSkillId()))
 						{
-							return;
-						}
-						else if (p.getAffectedSkillLevel(SOUL_SURVEIL_4.getSkillId()) == 4)
-						{
-							SOUL_SURVEIL_5.getSkill().applyEffects(p, p);
-						}
-						else if (p.getAffectedSkillLevel(SOUL_SURVEIL_3.getSkillId()) == 3)
-						{
-							SOUL_SURVEIL_4.getSkill().applyEffects(p, p);
-						}
-						else if (p.getAffectedSkillLevel(SOUL_SURVEIL_2.getSkillId()) == 2)
-						{
-							SOUL_SURVEIL_3.getSkill().applyEffects(p, p);
-						}
-						else if (p.getAffectedSkillLevel(SOUL_SURVEIL_1.getSkillId()) == 1)
-						{
-							SOUL_SURVEIL_2.getSkill().applyEffects(p, p);
-						}
-						else
-						{
-							SOUL_SURVEIL_1.getSkill().applyEffects(p, p);
+							case 5:
+							{
+								return;
+							}
+							case 4:
+							{
+								SOUL_SURVEIL_5.getSkill().applyEffects(p, p);
+								break;
+							}
+							case 3:
+							{
+								SOUL_SURVEIL_4.getSkill().applyEffects(p, p);
+								break;
+							}
+							case 2:
+							{
+								SOUL_SURVEIL_3.getSkill().applyEffects(p, p);
+								break;
+							}
+							case 1:
+							{
+								SOUL_SURVEIL_2.getSkill().applyEffects(p, p);
+								break;
+							}
+							default:
+							{
+								SOUL_SURVEIL_1.getSkill().applyEffects(p, p);
+								break;
+							}
 						}
 					}
 				}
@@ -181,6 +215,15 @@ public class Vulcan extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} attacks a {@code Player}.<br>
+	 * This method manages soul summoning timers and random skill execution.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param attacker The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt by the attack.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -188,12 +231,12 @@ public class Vulcan extends Script
 		if (!_firstSoul)
 		{
 			_firstSoul = true;
-			startQuestTimer("summonFirstSoul", 1000, npc, null);
+			startScriptTimer("summonFirstSoul", 1000, npc);
 		}
 		else if (!_secondSoul && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
 		{
 			_secondSoul = true;
-			startQuestTimer("summonSecondSoul", 1000, npc, null);
+			startScriptTimer("summonSecondSoul", 1000, npc);
 		}
 		
 		if (getRandom(100) < 10)
@@ -209,22 +252,29 @@ public class Vulcan extends Script
 		}
 		else if (getRandom(100) < 60)
 		{
-			if (SkillCaster.checkUseConditions(npc, VULCAN_RANGE.getSkill()))
+			final Skill vulcanRangeSkill = VULCAN_RANGE.getSkill();
+			if (SkillCaster.checkUseConditions(npc, vulcanRangeSkill))
 			{
 				npc.setTarget(mostHated);
-				npc.doCast(VULCAN_RANGE.getSkill());
+				npc.doCast(vulcanRangeSkill);
 			}
 		}
 		else
 		{
-			if (SkillCaster.checkUseConditions(npc, VULCAN_FIRE.getSkill()))
+			final Skill vulcanFireSkill = VULCAN_FIRE.getSkill();
+			if (SkillCaster.checkUseConditions(npc, vulcanFireSkill))
 			{
 				npc.setTarget(mostHated);
-				npc.doCast(VULCAN_FIRE.getSkill());
+				npc.doCast(vulcanFireSkill);
 			}
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Vulcan} class.<br>
+	 * It initializes a new instance of the {@code Vulcan} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Vulcan();

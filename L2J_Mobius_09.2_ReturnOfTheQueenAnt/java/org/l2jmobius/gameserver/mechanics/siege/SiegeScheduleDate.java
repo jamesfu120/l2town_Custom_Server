@@ -21,6 +21,8 @@ import java.util.Calendar;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents a specific date and time for a siege event.<br>
+ * This class is used to manage the scheduling of siege mechanics within the game world.
  * @author UnAfraid
  */
 public class SiegeScheduleDate
@@ -30,6 +32,11 @@ public class SiegeScheduleDate
 	private final int _maxConcurrent;
 	private final boolean _siegeEnabled;
 	
+	/**
+	 * Creates a new {@code SiegeScheduleDate} instance using values from a {@code StatSet}.<br>
+	 * It initializes the schedule with default values if specific keys are missing.
+	 * @param set The {@code StatSet} containing the configuration data.
+	 */
 	public SiegeScheduleDate(StatSet set)
 	{
 		_day = set.getInt("day", Calendar.SUNDAY);
@@ -38,21 +45,42 @@ public class SiegeScheduleDate
 		_siegeEnabled = set.getBoolean("siegeEnabled", false);
 	}
 	
+	/**
+	 * Retrieves the day of the month for this schedule.<br>
+	 * This value is stored in the {@code _day} field.
+	 * @return The day as an {@code int}.
+	 */
 	public int getDay()
 	{
 		return _day;
 	}
 	
+	/**
+	 * Retrieves the hour for this siege schedule.<br>
+	 * The value is stored as an {@code int}.
+	 * @return The current hour of the siege.
+	 */
 	public int getHour()
 	{
 		return _hour;
 	}
 	
+	/**
+	 * Retrieves the maximum number of concurrent players allowed.<br>
+	 * This value is used to limit participation in a siege event.
+	 * @return The maximum number of concurrent participants as an {@code int}.
+	 */
 	public int getMaxConcurrent()
 	{
 		return _maxConcurrent;
 	}
 	
+	/**
+	 * Checks if the siege is currently enabled.<br>
+	 * Returns {@code true} if it is active.<br>
+	 * Returns {@code false} if it is disabled.
+	 * @return The status of the siege enablement.
+	 */
 	public boolean siegeEnabled()
 	{
 		return _siegeEnabled;

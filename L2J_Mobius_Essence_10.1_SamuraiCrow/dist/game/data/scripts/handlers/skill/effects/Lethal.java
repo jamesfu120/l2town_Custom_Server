@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Lethal effect implementation.
+ * This class handles the {@code Lethal} effect implementation.<br>
+ * It defines how lethal mechanics are applied to entities within the game.
  * @author Adry_85
  */
 public class Lethal extends AbstractEffect
@@ -38,28 +39,53 @@ public class Lethal extends AbstractEffect
 	private final double _fullLethal;
 	private final double _halfLethal;
 	
+	/**
+	 * Creates a new {@code Lethal} effect instance.<br>
+	 * This constructor initializes the lethal values from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Lethal(StatSet params)
 	{
 		_fullLethal = params.getDouble("fullLethal", 0);
 		_halfLethal = params.getDouble("halfLethal", 0);
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this lethal effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.LETHAL_ATTACK;
 	}
 	
+	/**
+	 * Applies a lethal strike effect to a target.<br>
+	 * This method checks for various conditions such as level requirements and resistances.<br>
+	 * It determines if the target receives a full kill or a half-kill based on calculated chances.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		if (effector.isPlayer() && !effector.getAccessLevel().canGiveDamage())
+		final boolean isEffectorPlayer = effector.isPlayer();
+		if (isEffectorPlayer && !effector.getAccessLevel().canGiveDamage())
 		{
 			return;
 		}
@@ -74,7 +100,8 @@ public class Lethal extends AbstractEffect
 			return;
 		}
 		
-		if (effector.isPlayer() && effected.isPlayer() && effected.isAffected(EffectFlag.DUELIST_FURY) && !effector.isAffected(EffectFlag.DUELIST_FURY))
+		final boolean isEffectedPlayer = effected.isPlayer();
+		if (isEffectorPlayer && isEffectedPlayer && effected.isAffected(EffectFlag.DUELIST_FURY) && !effector.isAffected(EffectFlag.DUELIST_FURY))
 		{
 			return;
 		}
@@ -96,7 +123,7 @@ public class Lethal extends AbstractEffect
 		else if (Rnd.get(100) < (_fullLethal * chanceMultiplier))
 		{
 			// for Players CP and HP is set to 1.
-			if (effected.isPlayer())
+			if (isEffectedPlayer)
 			{
 				effected.setCurrentCp(1);
 				effected.setCurrentHp(1);
@@ -114,7 +141,7 @@ public class Lethal extends AbstractEffect
 		else if (Rnd.get(100) < (_halfLethal * chanceMultiplier))
 		{
 			// for Players CP is set to 1.
-			if (effected.isPlayer())
+			if (isEffectedPlayer)
 			{
 				effected.setCurrentCp(1);
 				effected.sendPacket(SystemMessageId.HALF_KILL);

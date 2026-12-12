@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Elven Wizard (408)
+ */
 public class Q00408_PathOfTheElvenWizard extends Quest
 {
 	// NPCs
@@ -136,15 +139,25 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 			}
 			case "30157-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, ROSELLA_LETTER))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				takeItems(player, ROSELLA_LETTER, 1);
+				takeItems(player, ROSELLA_LETTER, -1);
 				giveItems(player, CHARM_OF_GRAIN, 1);
 				break;
 			}
 			case "30371-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, APPETIZING_APPLE))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				takeItems(player, APPETIZING_APPLE, 1);
+				takeItems(player, APPETIZING_APPLE, -1);
 				giveItems(player, SAP_OF_THE_MOTHER_TREE, 1);
 				break;
 			}
@@ -175,10 +188,10 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						if (hasQuestItems(player, MAGICAL_POWERS_RUBY, NOBILITY_AMETHYST, PURE_AQUAMARINE))
 						{
 							htmltext = "30414-24.htm";
-							takeItems(player, FERTILITY_PERIDOT, 1);
-							takeItems(player, MAGICAL_POWERS_RUBY, 1);
-							takeItems(player, NOBILITY_AMETHYST, 1);
-							takeItems(player, PURE_AQUAMARINE, 1);
+							takeItems(player, FERTILITY_PERIDOT, -1);
+							takeItems(player, MAGICAL_POWERS_RUBY, -1);
+							takeItems(player, NOBILITY_AMETHYST, -1);
+							takeItems(player, PURE_AQUAMARINE, -1);
 							giveItems(player, ETERNITY_DIAMOND, 1);
 							addExpAndSp(player, 3200, 1890);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -190,7 +203,7 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						}
 						else if (hasQuestItems(player, CHARM_OF_GRAIN))
 						{
-							if (getQuestItemsCount(player, RED_DOWN) == 5)
+							if (getQuestItemsCount(player, RED_DOWN) >= 5)
 							{
 								htmltext = "30414-25.htm";
 							}
@@ -205,7 +218,7 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						}
 						else if (hasQuestItems(player, SAP_OF_THE_MOTHER_TREE))
 						{
-							if (getQuestItemsCount(player, GOLD_LEAVES) == 5)
+							if (getQuestItemsCount(player, GOLD_LEAVES) >= 5)
 							{
 								htmltext = "30414-26.htm";
 							}
@@ -220,7 +233,7 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						}
 						else if (hasQuestItems(player, LUCKY_POTPOURRI))
 						{
-							if (getQuestItemsCount(player, AMETHYST) == 2)
+							if (getQuestItemsCount(player, AMETHYST) >= 2)
 							{
 								htmltext = "30414-27.htm";
 							}
@@ -241,11 +254,11 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						{
 							htmltext = "30157-01.htm";
 						}
-						else if (getQuestItemsCount(player, RED_DOWN) == 5)
+						else if (getQuestItemsCount(player, RED_DOWN) >= 5)
 						{
 							htmltext = "30157-04.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							takeItems(player, CHARM_OF_GRAIN, 1);
+							takeItems(player, CHARM_OF_GRAIN, -1);
 							takeItems(player, RED_DOWN, -1);
 							giveItems(player, MAGICAL_POWERS_RUBY, 1);
 						}
@@ -261,12 +274,12 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						{
 							htmltext = "30371-01.htm";
 						}
-						else if (getQuestItemsCount(player, GOLD_LEAVES) == 5)
+						else if (getQuestItemsCount(player, GOLD_LEAVES) >= 5)
 						{
 							htmltext = "30371-04.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							takeItems(player, GOLD_LEAVES, -1);
-							takeItems(player, SAP_OF_THE_MOTHER_TREE, 1);
+							takeItems(player, SAP_OF_THE_MOTHER_TREE, -1);
 							giveItems(player, PURE_AQUAMARINE, 1);
 						}
 						else if (hasQuestItems(player, SAP_OF_THE_MOTHER_TREE))
@@ -281,15 +294,15 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						{
 							htmltext = "30423-01.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							takeItems(player, IMMORTAL_LOVE, 1);
+							takeItems(player, IMMORTAL_LOVE, -1);
 							giveItems(player, LUCKY_POTPOURRI, 1);
 						}
-						else if (getQuestItemsCount(player, AMETHYST) == 2)
+						else if (getQuestItemsCount(player, AMETHYST) >= 2)
 						{
 							htmltext = "30423-03.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							takeItems(player, AMETHYST, -1);
-							takeItems(player, LUCKY_POTPOURRI, 1);
+							takeItems(player, LUCKY_POTPOURRI, -1);
 							giveItems(player, NOBILITY_AMETHYST, 1);
 						}
 						else if (hasQuestItems(player, LUCKY_POTPOURRI))

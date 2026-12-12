@@ -26,6 +26,7 @@ import org.l2jmobius.gameserver.data.xml.MapRegionData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.residences.ClanHall;
 import org.l2jmobius.gameserver.managers.CHSiegeManager;
@@ -39,7 +40,8 @@ import org.l2jmobius.gameserver.mechanics.siege.clanhalls.SiegableHall;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
- * @version $Revision: 1.7.2.3.2.6 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to restart a specific point.<br>
+ * This packet is used to trigger the reset of game mechanics or locations.
  */
 public class RequestRestartPoint extends ClientPacket
 {
@@ -109,10 +111,11 @@ public class RequestRestartPoint extends ClientPacket
 		if ((castle != null) && castle.getSiege().isInProgress() && (player.getClan() != null) && castle.getSiege().checkIsAttacker(player.getClan()))
 		{
 			// Schedule respawn delay for attacker.
-			ThreadPool.schedule(new DeathTask(player), castle.getSiege().getAttackerRespawnDelay());
-			if (castle.getSiege().getAttackerRespawnDelay() > 0)
+			final int attackerRespawnDelay = castle.getSiege().getAttackerRespawnDelay();
+			ThreadPool.schedule(new DeathTask(player), attackerRespawnDelay);
+			if (attackerRespawnDelay > 0)
 			{
-				player.sendMessage("You will be re-spawned in " + (castle.getSiege().getAttackerRespawnDelay() / 1000) + " seconds");
+				player.sendMessage("You will be re-spawned in " + (attackerRespawnDelay / 1000) + " seconds");
 			}
 			return;
 		}
@@ -120,6 +123,13 @@ public class RequestRestartPoint extends ClientPacket
 		portPlayer(player);
 	}
 	
+	/**
+	 * Handles the teleportation logic for a {@code Player} based on the requested point type.<br>
+	 * It checks various conditions such as clan ownership and siege status to determine the destination.<br>
+	 * The method also handles special cases like jail, castle, fortress, and festival resurrection.<br>
+	 * If a valid location is found, it teleports the player and sets their revive status.
+	 * @param player The {@code Player} object to be teleported.
+	 */
 	protected void portPlayer(Player player)
 	{
 		Location loc = null;
@@ -134,23 +144,25 @@ public class RequestRestartPoint extends ClientPacket
 		}
 		else if (player.isFestivalParticipant())
 		{
-			_requestedPointType = 5;
+			_requestedPointType = 4;
 		}
 		
 		switch (_requestedPointType)
 		{
 			case 1: // to clanhall
 			{
-				if ((player.getClan() == null) || (player.getClan().getHideoutId() == 0))
+				final Clan clan = player.getClan();
+				if ((clan == null) || (clan.getHideoutId() == 0))
 				{
 					PacketLogger.warning("Player [" + player.getName() + "] called RestartPointPacket - To Clanhall and he doesn't have Clanhall!");
 					return;
 				}
 				
 				loc = MapRegionData.getInstance().getTeleToLocation(player, TeleportWhereType.CLANHALL);
-				if ((ClanHallTable.getInstance().getClanHallByOwner(player.getClan()) != null) && (ClanHallTable.getInstance().getClanHallByOwner(player.getClan()).getFunction(ClanHall.FUNC_RESTORE_EXP) != null))
+				final ClanHall clanHall = ClanHallTable.getInstance().getAbstractHallByOwner(clan);
+				if ((clanHall != null) && (clanHall.getFunction(ClanHall.FUNC_RESTORE_EXP) != null))
 				{
-					player.restoreExp(ClanHallTable.getInstance().getClanHallByOwner(player.getClan()).getFunction(ClanHall.FUNC_RESTORE_EXP).getLevel());
+					player.restoreExp(clanHall.getFunction(ClanHall.FUNC_RESTORE_EXP).getLevel());
 				}
 				break;
 			}
@@ -160,11 +172,12 @@ public class RequestRestartPoint extends ClientPacket
 				if ((castle != null) && castle.getSiege().isInProgress())
 				{
 					// Siege in progress
-					if (castle.getSiege().checkIsDefender(player.getClan()))
+					final Clan clan = player.getClan();
+					if (castle.getSiege().checkIsDefender(clan))
 					{
 						loc = MapRegionData.getInstance().getTeleToLocation(player, TeleportWhereType.CASTLE);
 					}
-					else if (castle.getSiege().checkIsAttacker(player.getClan()))
+					else if (castle.getSiege().checkIsAttacker(clan))
 					{
 						loc = MapRegionData.getInstance().getTeleToLocation(player, TeleportWhereType.TOWN);
 					}
@@ -176,7 +189,8 @@ public class RequestRestartPoint extends ClientPacket
 				}
 				else
 				{
-					if ((player.getClan() == null) || (player.getClan().getCastleId() == 0))
+					final Clan clan = player.getClan();
+					if ((clan == null) || (clan.getCastleId() == 0))
 					{
 						return;
 					}
@@ -184,9 +198,11 @@ public class RequestRestartPoint extends ClientPacket
 					loc = MapRegionData.getInstance().getTeleToLocation(player, TeleportWhereType.CASTLE);
 				}
 				
-				if ((CastleManager.getInstance().getCastleByOwner(player.getClan()) != null) && (CastleManager.getInstance().getCastleByOwner(player.getClan()).getFunction(Castle.FUNC_RESTORE_EXP) != null))
+				final Clan clan = player.getClan();
+				final Castle castleByOwner = CastleManager.getInstance().getCastleByOwner(clan);
+				if ((castleByOwner != null) && (castleByOwner.getFunction(Castle.FUNC_RESTORE_EXP) != null))
 				{
-					player.restoreExp(CastleManager.getInstance().getCastleByOwner(player.getClan()).getFunction(Castle.FUNC_RESTORE_EXP).getLvl());
+					player.restoreExp(castleByOwner.getFunction(Castle.FUNC_RESTORE_EXP).getLvl());
 				}
 				break;
 			}
@@ -267,7 +283,7 @@ public class RequestRestartPoint extends ClientPacket
 		// Teleport and revive
 		if (loc != null)
 		{
-			player.setInstanceId(instanceId);
+			player.setInstanceById(instanceId);
 			player.setIn7sDungeon(false);
 			player.setIsPendingRevive(true);
 			player.teleToLocation(loc, true);

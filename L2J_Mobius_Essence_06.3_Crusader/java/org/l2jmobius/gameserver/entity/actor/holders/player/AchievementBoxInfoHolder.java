@@ -24,6 +24,9 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.AchievementBoxStateTyp
 import org.l2jmobius.gameserver.entity.actor.enums.player.AchievementBoxType;
 
 /**
+ * This class holds the data related to a player's achievement box.<br>
+ * It stores information such as the {@code AchievementBoxType} and its current state.<br>
+ * Use this holder to manage achievement progress for individual players.
  * @author Serenitty
  */
 public class AchievementBoxInfoHolder
@@ -32,6 +35,13 @@ public class AchievementBoxInfoHolder
 	private AchievementBoxStateType _boxState;
 	private AchievementBoxType _boxType;
 	
+	/**
+	 * Creates a new {@code AchievementBoxInfoHolder} instance.<br>
+	 * This constructor initializes the box data using provided integer IDs.
+	 * @param slotId The unique identifier for the inventory slot.
+	 * @param boxState The integer index of the {@code AchievementBoxStateType}.
+	 * @param boxType The integer index of the {@code AchievementBoxType}.
+	 */
 	public AchievementBoxInfoHolder(int slotId, int boxState, int boxType)
 	{
 		_slotId = slotId;
@@ -39,26 +49,51 @@ public class AchievementBoxInfoHolder
 		_boxType = AchievementBoxType.values()[boxType];
 	}
 	
+	/**
+	 * Updates the current state of the achievement box.<br>
+	 * This method sets the {@code _boxState} field to a new value.
+	 * @param value The new {@code AchievementBoxStateType} to assign.
+	 */
 	public void setState(AchievementBoxStateType value)
 	{
 		_boxState = value;
 	}
 	
+	/**
+	 * Retrieves the current state of the achievement box.<br>
+	 * This method returns the {@code AchievementBoxStateType} associated with this holder.
+	 * @return The current {@code AchievementBoxStateType}.
+	 */
 	public AchievementBoxStateType getState()
 	{
 		return _boxState;
 	}
 	
+	/**
+	 * Retrieves the type of the achievement box.<br>
+	 * This method returns the {@code AchievementBoxType} associated with this holder.
+	 * @return the current {@code AchievementBoxType}
+	 */
 	public AchievementBoxType getType()
 	{
 		return _boxType;
 	}
 	
+	/**
+	 * Sets the type of the achievement box.<br>
+	 * This updates the {@code _boxType} field with a new value.
+	 * @param value The new {@code AchievementBoxType} to assign.
+	 */
 	public void setType(AchievementBoxType value)
 	{
 		_boxType = value;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the achievement box slot.<br>
+	 * This ID determines where the box is located in the player's inventory.
+	 * @return The {@code int} value of the slot ID.
+	 */
 	public int getSlotId()
 	{
 		return _slotId;

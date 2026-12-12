@@ -95,6 +95,7 @@
 			<value level="2">65</value>
 		</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="16107" toLevel="3" name="Fatal Blow">
 		<!-- Powerful blow on a vital spot. Critical. -->
@@ -138,7 +139,7 @@
 			<value level="6">1</value>
 			<value level="7">0</value>
 		</isMagic>
-		<mpConsume>72</mpConsume>
+		<mpConsume>79</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="16109" toLevel="1" name="Heavy Armor Rise">
@@ -341,20 +342,21 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">86</value>
-			<value level="2">98</value>
-			<value level="3">110</value>
-			<value level="4">123</value>
-			<value level="5">128</value>
+			<value level="1">95</value>
+			<value level="2">99</value>
+			<value level="3">111</value>
+			<value level="4">124</value>
+			<value level="5">129</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">21</value>
+			<value level="1">12</value>
 			<value level="2">24</value>
 			<value level="3">28</value>
 			<value level="4">31</value>
 			<value level="5">32</value>
 		</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>SLEEP</trait>
 	</skill>
 	<skill id="16122" toLevel="1" name="Flare Breath">
 		<!-- Powerful flame attack, draining HP for 5 sec. -->
@@ -434,8 +436,8 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>65</mpConsume>
-		<mpInitialConsume>16</mpInitialConsume>
+		<mpConsume>80</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="16129" toLevel="5" name="Desert Thirst">
@@ -648,23 +650,14 @@
 			<value level="7">1200</value>
 		</hitTime>
 		<mpConsume>
-			<value level="1">69</value>
-			<value level="2">70</value>
-			<value level="3">70</value>
-			<value level="4">71</value>
-			<value level="5">72</value>
-			<value level="6">73</value>
-			<value level="7">74</value>
+			<value level="1">86</value>
+			<value level="2">87</value>
+			<value level="3">88</value>
+			<value level="4">89</value>
+			<value level="5">90</value>
+			<value level="6">91</value>
+			<value level="7">92</value>
 		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">17</value>
-			<value level="2">17</value>
-			<value level="3">18</value>
-			<value level="4">18</value>
-			<value level="5">18</value>
-			<value level="6">18</value>
-			<value level="7">18</value>
-		</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="16148" toLevel="5" name="Fear">
@@ -695,18 +688,18 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<mpConsume>
-			<value level="1">65</value>
-			<value level="2">67</value>
-			<value level="3">70</value>
-			<value level="4">72</value>
-			<value level="5">75</value>
+			<value level="1">64</value>
+			<value level="2">66</value>
+			<value level="3">68</value>
+			<value level="4">70</value>
+			<value level="5">72</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">16</value>
-			<value level="2">17</value>
-			<value level="3">17</value>
-			<value level="4">18</value>
-			<value level="5">19</value>
+			<value level="1">17</value>
+			<value level="2">18</value>
+			<value level="3">19</value>
+			<value level="4">20</value>
+			<value level="5">22</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>FEAR</trait>
@@ -756,18 +749,18 @@
 			<value level="6">61</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">64</value>
-			<value level="2">70</value>
-			<value level="3">80</value>
-			<value level="4">86</value>
-			<value level="5">96</value>
+			<value level="1">60</value>
+			<value level="2">66</value>
+			<value level="3">75</value>
+			<value level="4">81</value>
+			<value level="5">90</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">16</value>
-			<value level="2">18</value>
-			<value level="3">20</value>
-			<value level="4">22</value>
-			<value level="5">24</value>
+			<value level="1">20</value>
+			<value level="2">22</value>
+			<value level="3">25</value>
+			<value level="4">27</value>
+			<value level="5">30</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
@@ -831,22 +824,22 @@
 		<hitTime>1200</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">24</value>
-			<value level="2">29</value>
-			<value level="3">34</value>
-			<value level="4">38</value>
-			<value level="5">43</value>
-			<value level="6">43</value>
-			<value level="7">48</value>
+			<value level="1">4</value>
+			<value level="2">5</value>
+			<value level="3">6</value>
+			<value level="4">6</value>
+			<value level="5">7</value>
+			<value level="6">7</value>
+			<value level="7">8</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">6</value>
-			<value level="2">7</value>
-			<value level="3">8</value>
-			<value level="4">10</value>
-			<value level="5">11</value>
-			<value level="6">11</value>
-			<value level="7">12</value>
+			<value level="1">1</value>
+			<value level="2">1</value>
+			<value level="3">1</value>
+			<value level="4">2</value>
+			<value level="5">2</value>
+			<value level="6">2</value>
+			<value level="7">2</value>
 		</mpInitialConsume>
 	</skill>
 	<skill id="16152" toLevel="7" name="Fire Spike">
@@ -867,22 +860,22 @@
 		<hitTime>1200</hitTime>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">24</value>
-			<value level="2">29</value>
-			<value level="3">34</value>
-			<value level="4">38</value>
-			<value level="5">43</value>
-			<value level="6">43</value>
-			<value level="7">48</value>
+			<value level="1">4</value>
+			<value level="2">5</value>
+			<value level="3">6</value>
+			<value level="4">6</value>
+			<value level="5">7</value>
+			<value level="6">7</value>
+			<value level="7">8</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">6</value>
-			<value level="2">7</value>
-			<value level="3">8</value>
-			<value level="4">10</value>
-			<value level="5">11</value>
-			<value level="6">11</value>
-			<value level="7">12</value>
+			<value level="1">1</value>
+			<value level="2">1</value>
+			<value level="3">1</value>
+			<value level="4">2</value>
+			<value level="5">2</value>
+			<value level="6">2</value>
+			<value level="7">2</value>
 		</mpInitialConsume>
 	</skill>
 	<skill id="16155" toLevel="1" name="Charmed Kefensis">
@@ -905,8 +898,8 @@
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>75</mpConsume>
-		<mpInitialConsume>19</mpInitialConsume>
+		<mpConsume>84</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="16157" toLevel="5" name="Grave Bleeding">
@@ -946,6 +939,7 @@
 			<value level="5">66</value>
 		</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -993,8 +987,8 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>77</mpConsume>
-		<mpInitialConsume>19</mpInitialConsume>
+		<mpConsume>86</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="16161" toLevel="1" name="Darion's Bleed">
@@ -1030,8 +1024,8 @@
 		<effectPoint>-1500</effectPoint>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>77</mpConsume>
-		<mpInitialConsume>19</mpInitialConsume>
+		<mpConsume>86</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="16163" toLevel="1" name="Darion's Sword Storm">
@@ -1041,8 +1035,8 @@
 		<effectPoint>-1500</effectPoint>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>77</mpConsume>
-		<mpInitialConsume>19</mpInitialConsume>
+		<mpConsume>86</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="16164" toLevel="1" name="Flame Flare">
@@ -1053,8 +1047,8 @@
 		<effectPoint>-1578</effectPoint>
 		<hitTime>1200</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>81</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>91</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="16165" toLevel="1" name="Dark Flash">
@@ -1064,8 +1058,8 @@
 		<effectPoint>-1500</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>77</mpConsume>
-		<mpInitialConsume>19</mpInitialConsume>
+		<mpConsume>86</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="16166" toLevel="3" name="Escape Death">
@@ -1117,6 +1111,7 @@
 		<effectPoint>-707</effectPoint>
 		<isDebuff>true</isDebuff>
 		<mpConsume>1</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16173" toLevel="1" name="Invincibility">
 		<!-- Makes you invincible. -->
@@ -1165,6 +1160,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="16179" toLevel="1" name="Beleth">
 		<!-- The greatest wizard in history, and also the most demonic. Through contact with the forbidden, he gained possession of a mysterious power unknown even to the gods. His most recent tracks have been through Hellbound, which underwent an astonishing transformation after he began experimenting with Chaos, a Human attribute. No one knows what he is thinking, or what he is after. -->
@@ -1286,6 +1282,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="16194" toLevel="1" name="Quiet Path to Death">
 		<!-- A lethal magical AoE attack. -->
@@ -1317,6 +1314,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16197" toLevel="1" name="Haughty Slaughter">
 		<!-- Physical AoE attack. -->

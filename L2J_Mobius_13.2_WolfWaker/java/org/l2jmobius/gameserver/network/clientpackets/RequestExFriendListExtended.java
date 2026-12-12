@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.friend.FriendList;
 
 /**
+ * This packet is sent by the client to request an extended friend list.<br>
+ * It allows the server to retrieve and send a more detailed list of friends to the player.
  * @author mrTJO, UnAfraid
  */
 public class RequestExFriendListExtended extends ClientPacket

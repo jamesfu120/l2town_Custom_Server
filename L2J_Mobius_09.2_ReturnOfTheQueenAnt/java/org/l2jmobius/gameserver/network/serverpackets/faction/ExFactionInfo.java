@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a {@code Faction} to the client.<br>
+ * It is used to update the player's view of faction data.
  * @author Mathael, Mobius
  */
 public class ExFactionInfo extends ServerPacket
@@ -35,6 +37,12 @@ public class ExFactionInfo extends ServerPacket
 	private final Player _player;
 	private final boolean _openDialog;
 	
+	/**
+	 * Creates a new {@code ExFactionInfo} packet.<br>
+	 * This constructor initializes the data for a faction information message.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param openDialog Set to {@code true} if a dialog should be opened, or {@code false} otherwise.
+	 */
 	public ExFactionInfo(Player player, boolean openDialog)
 	{
 		_player = player;

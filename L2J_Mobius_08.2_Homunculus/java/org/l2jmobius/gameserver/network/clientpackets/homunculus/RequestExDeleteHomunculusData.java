@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExDeleteHomuncu
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * This packet is sent by the client to request the deletion of specific homunculus data.<br>
+ * It allows a {@code Player} to remove information associated with their homunculus collection.
  * @author Mobius
  */
 public class RequestExDeleteHomunculusData extends ClientPacket

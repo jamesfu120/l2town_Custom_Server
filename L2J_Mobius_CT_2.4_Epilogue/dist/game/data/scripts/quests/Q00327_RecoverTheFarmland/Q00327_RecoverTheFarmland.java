@@ -1,34 +1,40 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00327_RecoverTheFarmland;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Recover the Farmland (327).
- * @author GKR
+ * @author GKR, Mobius
  */
 
 public class Q00327_RecoverTheFarmland extends Quest
@@ -80,10 +86,10 @@ public class Q00327_RecoverTheFarmland extends Quest
 	};
 	static
 	{
-		FRAGMENTS_REWARD_DATA.put("30034-03.html", new ItemHolder(CLAY_URN_FRAGMENT, 307));
-		FRAGMENTS_REWARD_DATA.put("30034-04.html", new ItemHolder(BRASS_TRINKET_PIECE, 368));
-		FRAGMENTS_REWARD_DATA.put("30034-05.html", new ItemHolder(BRONZE_MIRROR_PIECE, 368));
-		FRAGMENTS_REWARD_DATA.put("30034-06.html", new ItemHolder(JADE_NECKLACE_BEAD, 430));
+		FRAGMENTS_REWARD_DATA.put("iris_q0327_03.html", new ItemHolder(CLAY_URN_FRAGMENT, 307));
+		FRAGMENTS_REWARD_DATA.put("iris_q0327_04.html", new ItemHolder(BRASS_TRINKET_PIECE, 368));
+		FRAGMENTS_REWARD_DATA.put("iris_q0327_05.html", new ItemHolder(BRONZE_MIRROR_PIECE, 368));
+		FRAGMENTS_REWARD_DATA.put("iris_q0327_06.html", new ItemHolder(JADE_NECKLACE_BEAD, 430));
 		
 		FRAGMENTS_DROP_PROB.put(TUREK_ORK_ARCHER, 21);
 		FRAGMENTS_DROP_PROB.put(TUREK_ORK_FOOTMAN, 19);
@@ -116,80 +122,92 @@ public class Q00327_RecoverTheFarmland extends Quest
 		
 		switch (event)
 		{
-			case "30034-01.html":
-			case "30313-01.html":
-			case "30314-02.html":
-			case "30314-08.html":
-			case "30314-09.html":
-			case "30382-05a.html":
-			case "30382-05b.html":
-			case "30597-03.html":
-			case "30597-07.html":
+			case "iris_q0327_01.html":
+			case "trader_acellopy_q0327_01.html":
+			case "trader_nestle_q0327_02.html":
+			case "trader_nestle_q0327_08.html":
+			case "trader_nestle_q0327_09.html":
+			case "guard_leikan_q0327_05a.html":
+			case "guard_leikan_q0327_05b.html":
+			case "piotur_q0327_03.html":
+			case "piotur_q0327_07.html":
 			{
 				html = event;
 				break;
 			}
-			case "30382-03.htm":
+			case "guard_leikan_q0327_03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, LEIKANS_LETTER, 1);
 				qs.setCond(2);
 				html = event;
 				break;
 			}
-			case "30597-03.htm":
+			case "piotur_q0327_03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				html = event;
 				break;
 			}
-			case "30597-06.html":
+			case "piotur_q0327_06.html":
 			{
 				qs.exitQuest(true, true);
 				html = event;
 				break;
 			}
-			case "30034-03.html":
-			case "30034-04.html":
-			case "30034-05.html":
-			case "30034-06.html":
+			case "iris_q0327_03.html":
+			case "iris_q0327_04.html":
+			case "iris_q0327_05.html":
+			case "iris_q0327_06.html":
 			{
 				final ItemHolder item = FRAGMENTS_REWARD_DATA.get(event);
-				if (!hasQuestItems(player, item.getId()))
+				final int fragmentId = item.getId();
+				if (!hasQuestItems(player, fragmentId))
 				{
-					html = "30034-02.html";
+					html = "iris_q0327_02.html";
 				}
 				else
 				{
-					addExpAndSp(player, getQuestItemsCount(player, item.getId()) * item.getCount(), 0);
-					takeItems(player, item.getId(), -1);
+					addExpAndSp(player, getQuestItemsCount(player, fragmentId) * item.getCount(), 0);
+					takeItems(player, fragmentId, -1);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					html = event;
 				}
 				break;
 			}
-			case "30034-07.html":
+			case "iris_q0327_07.html":
 			{
 				boolean rewarded = false;
 				for (ItemHolder it : FULL_REWARD_DATA)
 				{
-					if (hasQuestItems(player, it.getId()))
+					final int relicId = it.getId();
+					if (hasQuestItems(player, relicId))
 					{
-						addExpAndSp(player, getQuestItemsCount(player, it.getId()) * it.getCount(), 0);
-						takeItems(player, it.getId(), -1);
+						addExpAndSp(player, getQuestItemsCount(player, relicId) * it.getCount(), 0);
+						takeItems(player, relicId, -1);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						rewarded = true;
 					}
 				}
 				
-				html = rewarded ? event : "30034-02.html";
+				html = rewarded ? event : "iris_q0327_02.html";
 				break;
 			}
-			case "30313-03.html":
+			case "trader_acellopy_q0327_03.html":
 			{
 				if (getQuestItemsCount(player, CLAY_URN_FRAGMENT) < 5)
 				{
-					html = "30313-02.html";
+					html = "trader_acellopy_q0327_02.html";
 				}
 				else
 				{
@@ -201,16 +219,16 @@ public class Q00327_RecoverTheFarmland extends Quest
 					}
 					else
 					{
-						html = "30313-10.html";
+						html = "trader_acellopy_q0327_10.html";
 					}
 				}
 				break;
 			}
-			case "30313-05.html":
+			case "trader_acellopy_q0327_05.html":
 			{
 				if (getQuestItemsCount(player, BRASS_TRINKET_PIECE) < 5)
 				{
-					html = "30313-04.html";
+					html = "trader_acellopy_q0327_04.html";
 				}
 				else
 				{
@@ -222,16 +240,16 @@ public class Q00327_RecoverTheFarmland extends Quest
 					}
 					else
 					{
-						html = "30313-10.html";
+						html = "trader_acellopy_q0327_10.html";
 					}
 				}
 				break;
 			}
-			case "30313-07.html":
+			case "trader_acellopy_q0327_07.html":
 			{
 				if (getQuestItemsCount(player, BRONZE_MIRROR_PIECE) < 5)
 				{
-					html = "30313-06.html";
+					html = "trader_acellopy_q0327_06.html";
 				}
 				else
 				{
@@ -243,16 +261,16 @@ public class Q00327_RecoverTheFarmland extends Quest
 					}
 					else
 					{
-						html = "30313-10.html";
+						html = "trader_acellopy_q0327_10.html";
 					}
 				}
 				break;
 			}
-			case "30313-09.html":
+			case "trader_acellopy_q0327_09.html":
 			{
 				if (getQuestItemsCount(player, JADE_NECKLACE_BEAD) < 5)
 				{
-					html = "30313-08.html";
+					html = "trader_acellopy_q0327_08.html";
 				}
 				else
 				{
@@ -264,16 +282,16 @@ public class Q00327_RecoverTheFarmland extends Quest
 					}
 					else
 					{
-						html = "30313-10.html";
+						html = "trader_acellopy_q0327_10.html";
 					}
 				}
 				break;
 			}
-			case "30314-03.html":
+			case "trader_nestle_q0327_03.html":
 			{
 				if (!hasQuestItems(player, ANCIENT_CLAY_URN))
 				{
-					html = "30314-07.html";
+					html = "trader_nestle_q0327_07.html";
 				}
 				else
 				{
@@ -283,11 +301,11 @@ public class Q00327_RecoverTheFarmland extends Quest
 				}
 				break;
 			}
-			case "30314-04.html":
+			case "trader_nestle_q0327_04.html":
 			{
 				if (!hasQuestItems(player, ANCIENT_BRASS_TIARA))
 				{
-					html = "30314-07.html";
+					html = "trader_nestle_q0327_07.html";
 				}
 				else
 				{
@@ -310,11 +328,11 @@ public class Q00327_RecoverTheFarmland extends Quest
 				}
 				break;
 			}
-			case "30314-05.html":
+			case "trader_nestle_q0327_05.html":
 			{
 				if (!hasQuestItems(player, ANCIENT_BRONZE_MIRROR))
 				{
-					html = "30314-07.html";
+					html = "trader_nestle_q0327_07.html";
 				}
 				else
 				{
@@ -324,11 +342,11 @@ public class Q00327_RecoverTheFarmland extends Quest
 				}
 				break;
 			}
-			case "30314-06.html":
+			case "trader_nestle_q0327_06.html":
 			{
 				if (!hasQuestItems(player, ANCIENT_JADE_NECKLACE))
 				{
-					html = "30314-07.html";
+					html = "trader_nestle_q0327_07.html";
 				}
 				else
 				{
@@ -344,28 +362,6 @@ public class Q00327_RecoverTheFarmland extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if (qs != null)
-		{
-			if ((npc.getId() == TUREK_ORK_SHAMAN) || (npc.getId() == TUREK_ORK_WARLORD))
-			{
-				giveItems(killer, TUREK_MEDALLION, 1);
-			}
-			else
-			{
-				giveItems(killer, TUREK_DOG_TAG, 1);
-			}
-			
-			if (getRandom(100) < FRAGMENTS_DROP_PROB.get(npc.getId()))
-			{
-				giveItems(killer, getRandom(CLAY_URN_FRAGMENT, JADE_NECKLACE_BEAD), 1);
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -377,17 +373,17 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (qs.isCreated())
 				{
-					html = ((player.getLevel() >= MIN_LEVEL) ? "30382-02.htm" : "30382-01.htm");
+					html = ((player.getLevel() >= MIN_LEVEL) ? "guard_leikan_q0327_02.htm" : "guard_leikan_q0327_01.htm");
 				}
 				else if (qs.isStarted())
 				{
 					if (hasQuestItems(player, LEIKANS_LETTER))
 					{
-						html = "30382-04.html";
+						html = "guard_leikan_q0327_04.html";
 					}
 					else
 					{
-						html = "30382-05.html";
+						html = "guard_leikan_q0327_05.html";
 						qs.setCond(5, true);
 					}
 				}
@@ -397,33 +393,29 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (qs.isCreated())
 				{
-					html = ((player.getLevel() >= MIN_LEVEL) ? "30597-02.htm" : "30597-01.htm");
+					html = ((player.getLevel() >= MIN_LEVEL) ? "piotur_q0327_02.htm" : "piotur_q0327_01.htm");
 				}
 				else if (qs.isStarted())
 				{
 					if (hasQuestItems(player, LEIKANS_LETTER))
 					{
-						html = "30597-03a.htm";
+						html = "piotur_q0327_03a.htm";
 						takeItems(player, LEIKANS_LETTER, -1);
 						qs.setCond(3, true);
 					}
+					else if (!hasQuestItems(player, TUREK_DOG_TAG) && !hasQuestItems(player, TUREK_MEDALLION))
+					{
+						html = "piotur_q0327_04.html";
+					}
 					else
 					{
-						if (!hasQuestItems(player, TUREK_DOG_TAG) && !hasQuestItems(player, TUREK_MEDALLION))
-						{
-							html = "30597-04.html";
-						}
-						else
-						{
-							html = "30597-05.html";
-							final long dogTags = getQuestItemsCount(player, TUREK_DOG_TAG);
-							final long medallions = getQuestItemsCount(player, TUREK_MEDALLION);
-							final long rewardCount = (dogTags * 40) + (medallions * 50) + (((dogTags + medallions) >= 10) ? 619 : 0);
-							giveAdena(player, rewardCount, true);
-							takeItems(player, TUREK_DOG_TAG, -1);
-							takeItems(player, TUREK_MEDALLION, -1);
-							qs.setCond(4, true);
-						}
+						html = "piotur_q0327_05.html";
+						final long dogTags = getQuestItemsCount(player, TUREK_DOG_TAG);
+						final long medallions = getQuestItemsCount(player, TUREK_MEDALLION);
+						giveAdena(player, (dogTags * 40) + (medallions * 50) + (((dogTags + medallions) >= 10) ? 619 : 0), true);
+						takeItems(player, TUREK_DOG_TAG, -1);
+						takeItems(player, TUREK_MEDALLION, -1);
+						qs.setCond(4, true);
 					}
 				}
 				break;
@@ -432,7 +424,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (qs.isStarted())
 				{
-					html = "30034-01.html";
+					html = "iris_q0327_01.html";
 				}
 				break;
 			}
@@ -440,7 +432,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (qs.isStarted())
 				{
-					html = "30313-01.html";
+					html = "trader_acellopy_q0327_01.html";
 				}
 				break;
 			}
@@ -448,12 +440,29 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (qs.isStarted())
 				{
-					html = "30314-01.html";
+					html = "trader_nestle_q0327_01.html";
 				}
 				break;
 			}
 		}
 		
 		return html;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false))
+		{
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		giveItems(killer, ((npcId == TUREK_ORK_SHAMAN) || (npcId == TUREK_ORK_WARLORD)) ? TUREK_MEDALLION : TUREK_DOG_TAG, 1);
+		if (getRandom(100) < FRAGMENTS_DROP_PROB.get(npcId))
+		{
+			giveItems(killer, getRandom(CLAY_URN_FRAGMENT, JADE_NECKLACE_BEAD), 1);
+		}
 	}
 }

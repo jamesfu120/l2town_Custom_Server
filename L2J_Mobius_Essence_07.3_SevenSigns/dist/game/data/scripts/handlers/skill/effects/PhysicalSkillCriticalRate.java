@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the calculation of critical hit rates for physical skills.<br>
+ * It modifies the {@code Stat} values associated with a character's physical attributes.
  * @author NasSeKa
  */
 public class PhysicalSkillCriticalRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code PhysicalSkillCriticalRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PhysicalSkillCriticalRate(StatSet params)
 	{
 		super(params, Stat.CRITICAL_RATE_SKILL);

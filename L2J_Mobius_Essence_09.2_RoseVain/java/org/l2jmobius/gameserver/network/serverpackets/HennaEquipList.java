@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of {@code Henna} items to the client.<br>
+ * It is used to display which henna items are currently equipped by a player.
  * @author Mobius
  */
 public class HennaEquipList extends ServerPacket
@@ -37,6 +39,11 @@ public class HennaEquipList extends ServerPacket
 	private final Player _player;
 	private final List<Henna> _hennaEquipList;
 	
+	/**
+	 * Creates a new {@code HennaEquipList} for a specific player.<br>
+	 * This constructor initializes the list based on the player's class.
+	 * @param player The {@code Player} object to retrieve data for.
+	 */
 	public HennaEquipList(Player player)
 	{
 		_player = player;

@@ -21,8 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.olympiad.CompetitionType;
 import org.l2jmobius.gameserver.mechanics.olympiad.Participant;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -60,7 +60,7 @@ public class Q00553_OlympiadUndefeated extends Quest
 		}
 		
 		String htmltext = event;
-		if (event.equalsIgnoreCase("31688-03.html"))
+		if (event.equalsIgnoreCase("31688-03.html") && qs.isCreated() && (player.getLevel() >= 75))
 		{
 			qs.startQuest();
 		}
@@ -75,7 +75,7 @@ public class Q00553_OlympiadUndefeated extends Quest
 					giveItems(player, MEDAL_OF_GLORY, 3);
 				}
 				
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 			}
 			else
 			{
@@ -184,7 +184,7 @@ public class Q00553_OlympiadUndefeated extends Quest
 			{
 				giveItems(player, OLY_CHEST, 4);
 				giveItems(player, MEDAL_OF_GLORY, 5);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = "31688-04.html";
 			}
 			else

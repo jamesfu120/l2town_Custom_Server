@@ -23,15 +23,29 @@ package org.l2jmobius.gameserver.handler;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Handles incoming voice-related commands from the client.<br>
+ * This class processes {@code String} messages and routes them to the appropriate logic.<br>
+ * It serves as a primary entry point for managing voiced interactions in the game.
+ */
 public class VoicedCommandHandler implements IHandler<IVoicedCommandHandler, String>
 {
 	private final Map<String, IVoicedCommandHandler> _datatable;
 	
+	/**
+	 * Initializes a new instance of the {@code VoicedCommandHandler}.<br>
+	 * This constructor sets up the internal data table for commands.
+	 */
 	protected VoicedCommandHandler()
 	{
 		_datatable = new HashMap<>();
 	}
 	
+	/**
+	 * Registers a new command handler into the system.<br>
+	 * This method adds all commands from the provided {@code IVoicedCommandHandler} to the internal table.
+	 * @param handler The {@code IVoicedCommandHandler} instance to register.
+	 */
 	@Override
 	public void registerHandler(IVoicedCommandHandler handler)
 	{
@@ -41,6 +55,12 @@ public class VoicedCommandHandler implements IHandler<IVoicedCommandHandler, Str
 		}
 	}
 	
+	/**
+	 * Removes a specific {@code IVoicedCommandHandler} from the internal registry.<br>
+	 * This method clears all command IDs associated with the provided handler.<br>
+	 * The operation is thread-safe because it uses the {@code synchronized} keyword.
+	 * @param handler The {@code IVoicedCommandHandler} instance to be removed.
+	 */
 	@Override
 	public synchronized void removeHandler(IVoicedCommandHandler handler)
 	{
@@ -50,18 +70,35 @@ public class VoicedCommandHandler implements IHandler<IVoicedCommandHandler, Str
 		}
 	}
 	
+	/**
+	 * Retrieves the handler associated with a specific voice command.<br>
+	 * It extracts the first word if the input contains spaces.
+	 * @param voicedCommand The raw string input from the user.
+	 * @return The {@code IVoicedCommandHandler} for the command, or {@code null} if not found.
+	 */
 	@Override
 	public IVoicedCommandHandler getHandler(String voicedCommand)
 	{
 		return _datatable.get(voicedCommand.contains(" ") ? voicedCommand.substring(0, voicedCommand.indexOf(' ')) : voicedCommand);
 	}
 	
+	/**
+	 * Returns the total number of registered handlers.<br>
+	 * This count represents the current size of the internal data table.
+	 * @return The number of handlers currently in the map.
+	 */
 	@Override
 	public int size()
 	{
 		return _datatable.size();
 	}
 	
+	/**
+	 * Provides the global instance of the {@code VoicedCommandHandler}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the handler registry from anywhere in the code.
+	 * @return The single instance of {@code VoicedCommandHandler}.
+	 */
 	public static VoicedCommandHandler getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -24,15 +24,15 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 
 /**
  * Q00564_KartiasLabyrinthSolo
  * @URL https://l2wiki.com/Basic_Mission:_Kartia%27s_Labyrinth_(Solo)
- * @author NightBR
+ * @author NightBR, Mobius
  */
 public class Q00564_BasicMissionKartiasLabyrinthSolo extends Quest
 {
@@ -78,6 +78,11 @@ public class Q00564_BasicMissionKartiasLabyrinthSolo extends Quest
 			}
 			case "34413-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -91,12 +96,22 @@ public class Q00564_BasicMissionKartiasLabyrinthSolo extends Quest
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34413-09.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				final StringBuilder str = new StringBuilder("000");
 				checkQuestCompleted(player, str); // Initialize the array with all quests completed
 				if (str.indexOf("1") == -1) // verify if no quest completed
@@ -122,7 +137,7 @@ public class Q00564_BasicMissionKartiasLabyrinthSolo extends Quest
 					
 					giveItems(player, SCROLL_OF_ESCAPE_KARTIAS_LABYRINTH, 1);
 					addExpAndSp(player, EXP, SP);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				break;

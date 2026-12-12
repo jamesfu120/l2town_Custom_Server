@@ -23,6 +23,15 @@
 		<set name="time" val="20160" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<skills>
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
+			<skill id="21149" level="1" /> <!-- Summon Agathion Nepal Snow -->
+			<skill id="23135" level="1" /> <!-- Agathion's Cute Trick - Nepal Snow -->
+			<skill id="27370" level="1" /> <!-- Anniversary Gift -->
+			<skill id="27371" level="1" /> <!-- Transformation Skill -->
+			<skill id="27372" level="1" /> <!-- Summon Friend -->
+			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
+		</skills>
 	</item>
 	<item id="26302" name="6th Anniversary Hat" type="Armor">
 		<!-- Hair accessory for the 6th anniversary of Lineage 2. Uses 2 hair accessory slots. -->
@@ -47,6 +56,15 @@
 		<set name="time" val="20160" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<skills>
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
+			<skill id="21149" level="1" /> <!-- Summon Agathion Nepal Snow -->
+			<skill id="23135" level="1" /> <!-- Agathion's Cute Trick - Nepal Snow -->
+			<skill id="27373" level="1" /> <!-- Anniversary Gift -->
+			<skill id="27374" level="1" /> <!-- Transformation Skill -->
+			<skill id="27375" level="1" /> <!-- Summon Friend -->
+			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
+		</skills>
 	</item>
 	<item id="26304" name="Campfire Flint" type="EtcItem">
 		<!-- You can start a campfire by using this flint. The warmth of the bonfire will decrease Skill Cooldown, increase PVE Damage, and bestow the Vampirig Rage effect. It will be effective only when the fire is started at a certain distance away from the village. Does not stack with the Christmas Tree effect. -->
@@ -56,6 +74,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="27377" level="1" /> <!-- Summon Campfire -->
+		</skills>
 	</item>
 	<item id="26305" name="Kotatsu" type="EtcItem">
 		<!-- Increases Speed, and reduces MP Consumption of Skills and PVE Damage. It will be effective only when summoned at a certain distance away from the village. Does not stack with the Christmas Tree effect. -->
@@ -63,11 +85,11 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
-		<set name="is_tradable" val="false" />
-		<set name="is_dropable" val="false" />
-		<set name="is_sellable" val="false" />
-		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="27379" level="1" /> <!-- Summon Warm Kotatsu -->
+		</skills>
 	</item>
 	<item id="26306" name="Offering Test Recipe 1" type="EtcItem">
 		<!-- For Dwarves only. rare_condition 100000000, rare_announce 1 -->
@@ -358,6 +380,9 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27380" level="1" /> <!-- Appearance Stone: LA2 Baseball Uniform -->
+		</skills>
 	</item>
 	<item id="26333" name="Lineage II Baseball Cap Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory to that of the Lineage II Baseball Cap. Can only be used on hair accessories that use 2 slots. -->
@@ -369,42 +394,65 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27381" level="1" /> <!-- Appearance Stone: LA2 Baseball Cap -->
+		</skills>
 	</item>
 	<item id="26334" name="School Uniform A Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of the entire armor into that of the School Uniform A. Can be used as a top or a one piece. It changes everything, making the appearance of all armor into that of the School Uniform A. Appearance is restored through the use of a Restoration Stone. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="SCROLL" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27382" level="1" /> <!-- Appearance Stone: School Uniform 1 -->
+		</skills>
 	</item>
 	<item id="26335" name="School Uniform Hair A Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory to that of the School Uniform Hair A. Can only be used on hair accessories that use 2 slots. -->
 		<set name="icon" val="BranchSys3.Icon.g_shape_shifting_hair2" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
-		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27383" level="1" /> <!-- Appearance Stone: School Uniform's Head Accessory 1 -->
+		</skills>
 	</item>
 	<item id="26336" name="School Uniform B Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of the entire armor into that of the School Uniform B. Can be used as a top or a one piece. It changes everything, making the appearance of all armor into that of the School Uniform B. Appearance is restored through the use of a Restoration Stone. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
-		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="SCROLL" />
-		<set name="handler" val="Appearance" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
-	</item>
-	<item id="26337" name="School Uniform Hair B Appearance Stone" type="EtcItem">
-		<!-- Changes the appearance of a hair accessory to that of the School Uniform Hair B. Can only be used on hair accessories that use 2 slots. -->
-		<set name="icon" val="BranchSys3.Icon.g_shape_shifting_hair2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="27384" level="1" /> <!-- Appearance Stone: School Uniform 2 -->
+		</skills>
+	</item>
+	<item id="26337" name="School Uniform Hair B Appearance Stone" type="EtcItem">
+		<!-- Changes the appearance of a hair accessory to that of the School Uniform Hair B. Can only be used on hair accessories that use 2 slots. -->
+		<set name="icon" val="BranchSys3.Icon.g_shape_shifting_hair2" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
+		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="27385" level="1" /> <!-- Appearance Stone: School Uniform's Head Accessory 2 -->
+		</skills>
 	</item>
 	<item id="26338" name="Talisman - Abundance Lv. 1 (High-grade)" type="Armor">
 		<!-- Max HP/MP/CP + 510, P. Def. + 971, M. Def. + 552, P. Evasion/M. Evasion + 7, Attribute Resistance + 15, Debuff Resistance + 15%, Received P. Critical Damage - 15%, PVP Damage - 15% when equipped. Can use the Power of Abundance skill. (P. Atk. + 15%, M. Atk. + 15%, Skill Power + 15%, Skill Critical Rate + 15%. Duration 1 minute. Cooldown 10 minutes.). Note: Effect for the Talisman of Abundance does not stack even when 2 or more are equipped. -->
@@ -414,9 +462,10 @@
 		<set name="bodypart" val="deco1" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="equip_reuse_delay" val="600" />
 		<skills>
 			<skill id="21477" level="1" /> <!-- Power of Abundance -->
-			<skill id="21364" level="1" subLevel="9001" /> <!-- Talisman - Abundance -->
+			<skill id="21364" level="1" subLevel="901" /> <!-- Talisman - Abundance -->
 		</skills>
 	</item>
 	<item id="26339" name="Talisman - Abundance Lv. 2 (High-grade)" type="Armor">
@@ -427,9 +476,10 @@
 		<set name="bodypart" val="deco1" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="equip_reuse_delay" val="600" />
 		<skills>
 			<skill id="21477" level="2" /> <!-- Power of Abundance -->
-			<skill id="21364" level="1" subLevel="9002" /> <!-- Talisman - Abundance -->
+			<skill id="21364" level="1" subLevel="902" /> <!-- Talisman - Abundance -->
 		</skills>
 	</item>
 	<item id="26340" name="Talisman - Abundance Lv. 3 (High-grade)" type="Armor">
@@ -440,9 +490,10 @@
 		<set name="bodypart" val="deco1" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="equip_reuse_delay" val="600" />
 		<skills>
 			<skill id="21477" level="3" /> <!-- Power of Abundance -->
-			<skill id="21364" level="1" subLevel="9003" /> <!-- Talisman - Abundance -->
+			<skill id="21364" level="1" subLevel="903" /> <!-- Talisman - Abundance -->
 		</skills>
 	</item>
 	<item id="26341" name="Talisman - Abundance Lv. 4 (High-grade)" type="Armor">
@@ -453,9 +504,10 @@
 		<set name="bodypart" val="deco1" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="equip_reuse_delay" val="600" />
 		<skills>
 			<skill id="21477" level="4" /> <!-- Power of Abundance -->
-			<skill id="21364" level="1" subLevel="9004" /> <!-- Talisman - Abundance -->
+			<skill id="21364" level="1" subLevel="904" /> <!-- Talisman - Abundance -->
 		</skills>
 	</item>
 	<item id="26342" name="Recipe: Talisman - Abundance Lv. 1 (High-grade)" type="EtcItem">
@@ -517,6 +569,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="FISH" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="9706" level="1" /> <!-- Kaliel's Wish Pouch -->
+		</skills>
 	</item>
 	<item id="26347" name="Kaliel's Token" type="EtcItem">
 		<!-- Kaliel's Token. Give it to Jolie (Event Manager) to receive a Gift Box or Soul Box. Deleted after event. -->
@@ -533,6 +589,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="9683" level="1" /> <!-- Kaliel's Soul Box -->
+		</skills>
 	</item>
 	<item id="26349" name="Kaliel's Gift Box Pouch" type="EtcItem">
 		<!-- Double-click to receive various valuable items with Kaliel's Blessing. Temporary event item. -->
@@ -542,6 +602,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="9684" level="1" /> <!-- Kaliel's Gift Box -->
+		</skills>
 	</item>
 	<item id="26350" name="Scroll: Enchant Weapon (A-grade)" type="EtcItem">
 		<!-- When enchanted, P. Atk. + 4 for one-handed swords/ blunts, daggers, spears, etc. (A-grade). P. Atk. + 5 for two-handed swords/ blunts, dualswords, and two-handed fist weapons. P. Atk. + 8 for bows. M. Atk. + 3 for all weapons. P. Atk./M. Atk. Increase doubles starting at + 4. -->
@@ -554,6 +618,10 @@
 		<set name="etcitem_type" val="ENCHT_WP" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="2006" level="1" /> <!-- Scroll: Enchant A-grade Weapon -->
+		</skills>
 	</item>
 	<item id="26351" name="Scroll: Enchant Armor (A-grade)" type="EtcItem">
 		<!-- P. Def. + 1 for armor and accessories (A-grade). Increases by 3 starting from + 4. It can safely be enchanted up to + 3. For one-piece armor, it can safely be enchanted up to + 4. HP gradually increases with each enchant level starting from + 4. -->
@@ -566,6 +634,10 @@
 		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="2007" level="1" /> <!-- Scroll: Enchant A-grade Armor -->
+		</skills>
 	</item>
 	<item id="26352" name="Scroll: Enchant Weapon (S-grade)" type="EtcItem">
 		<!-- When enchanted, P. Atk. + 5 for one-handed swords/ blunts, daggers, spears, etc. (S-grade). P. Atk. + 6 for two-handed swords/ blunts, dualswords, and two-handed fist weapons. P. Atk. + 10 for bows. M. Atk. + 4 for all weapons. P. Atk./M. Atk. Increase doubles starting at + 4. -->
@@ -578,6 +650,10 @@
 		<set name="etcitem_type" val="ENCHT_WP" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="2021" level="1" /> <!-- Scroll: Enchant S-grade Weapon -->
+		</skills>
 	</item>
 	<item id="26353" name="Scroll: Enchant Armor (S-grade)" type="EtcItem">
 		<!-- P. Def. + 1 for armor and accessories (S-grade). Increases by 3 starting from + 4. It can safely be enchanted up to + 3. For one-piece armor, it can safely be enchanted up to + 4. HP gradually increases with each enchant level starting from + 4. -->
@@ -590,6 +666,10 @@
 		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="2022" level="1" /> <!-- Scroll: Enchant S-grade Armor -->
+		</skills>
 	</item>
 	<item id="26354" name="Gem" type="EtcItem">
 		<!-- Used as an ingredient to purchase items from the in-game shop. -->

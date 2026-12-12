@@ -838,8 +838,76 @@
 	<skill id="18617" toLevel="1" name="Histie's Reward Box">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
+		<hitCancelTime>0.5</hitCancelTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>47213</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="0.5">
+						<item id="35327" count="1" /> <!-- Corroded Helios Shaper Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35328" count="1" /> <!-- Corroded Helios Cutter Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35329" count="1" /> <!-- Corroded Helios Slasher Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35330" count="1" /> <!-- Corroded Helios Avenger Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35331" count="1" /> <!-- Corroded Helios Fighter Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35332" count="1" /> <!-- Corroded Helios Stormer Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35333" count="1" /> <!-- Corroded Helios Thrower Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35334" count="1" /> <!-- Corroded Helios Guardian Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35335" count="1" /> <!-- Corroded Helios Buster Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35336" count="1" /> <!-- Corroded Helios Caster Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35337" count="1" /> <!-- Corroded Helios Retributer Fragment -->
+					</item>
+					<item chance="30">
+						<item id="36548" count="1" /> <!-- Corroded Mid-grade Weapon Fragment -->
+					</item>
+					<item chance="10">
+						<item id="36549" count="1" /> <!-- Corroded High-grade Weapon Fragment -->
+					</item>
+					<item chance="18">
+						<item id="35563" count="1" /> <!-- Giant's Energy -->
+					</item>
+					<item chance="11.5">
+						<item id="19440" count="1" /> <!-- R-grade Gemstone -->
+					</item>
+					<item chance="25">
+						<item id="2134" count="1" /> <!-- S-grade Gemstone -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="18618" toLevel="14" name="Scroll of Escape: Blackbird Campsite">
 		<icon>icon.skill0000</icon>
@@ -1231,10 +1299,10 @@
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="GiveXp">
-				<xp>100000000000</xp>
+				<xp>10000000</xp>
 			</effect>
 			<effect name="GiveSp">
-				<xp>240000000</xp>
+				<sp>24000</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -1574,7 +1642,7 @@
 				<stat>MEN</stat>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>10</PARALYZE>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1675,6 +1743,12 @@
 	<skill id="18652" toLevel="1" name="Destruction Scroll: Enchant Elemental Shirt">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>ITEM</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 	</skill>
 	<skill id="18653" toLevel="1" name="Lias Supply Items">
 		<icon>icon.skill0000</icon>
@@ -2235,7 +2309,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<ZONE>5</ZONE>
+				<DANGER_ZONE>5</DANGER_ZONE>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -2269,7 +2343,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
+				<CONFUSION>5</CONFUSION> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -2303,7 +2377,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
+				<CONFUSION>5</CONFUSION> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -2337,7 +2411,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
+				<CONFUSION>5</CONFUSION> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>

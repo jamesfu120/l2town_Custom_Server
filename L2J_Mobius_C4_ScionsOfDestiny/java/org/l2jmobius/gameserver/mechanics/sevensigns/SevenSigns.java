@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.sevensigns;
 
@@ -46,8 +50,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Seven Signs engine.
- * @author Tempy
+ * This class serves as the core engine for the Seven Signs mechanics.<br>
+ * It manages the logic, events, and data associated with this specific game feature.
+ * @author Tempy, Mobius
  */
 public class SevenSigns
 {
@@ -74,8 +79,7 @@ public class SevenSigns
 	public static final int PERIOD_START_MINS = 00;
 	public static final int PERIOD_START_DAY = Calendar.MONDAY;
 	
-	// The quest event and seal validation periods last for approximately one week
-	// with a 15 minutes "interval" period sandwiched between them.
+	// The quest event and seal validation periods each last approximately one week, with a 15-minute interval between them.
 	public static final int PERIOD_MINOR_LENGTH = 900000;
 	public static final int PERIOD_MAJOR_LENGTH = 604800000 - PERIOD_MINOR_LENGTH;
 	
@@ -140,6 +144,11 @@ public class SevenSigns
 	
 	private static final String UPDATE_STATUS = "UPDATE seven_signs_status SET current_cycle=?, active_period=?, previous_winner=?, dawn_stone_score=?, dawn_festival_score=?, dusk_stone_score=?, dusk_festival_score=?, avarice_owner=?, gnosis_owner=?, strife_owner=?, avarice_dawn_score=?, gnosis_dawn_score=?, strife_dawn_score=?, avarice_dusk_score=?, gnosis_dusk_score=?, strife_dusk_score=?, festival_cycle=?, accumulated_bonus0=?, accumulated_bonus1=?, accumulated_bonus2=?,accumulated_bonus3=?, accumulated_bonus4=?, date=? WHERE id=0";
 	
+	/**
+	 * Initializes the {@code SevenSigns} engine.<br>
+	 * This constructor loads configuration data and initializes seals.<br>
+	 * It also logs current competition status and schedules the next period change.
+	 */
 	protected SevenSigns()
 	{
 		try
@@ -156,13 +165,14 @@ public class SevenSigns
 		
 		if (isSealValidationPeriod())
 		{
-			if (getCabalHighestScore() == CABAL_NULL)
+			final int cabalHighestScore = getCabalHighestScore();
+			if (cabalHighestScore == CABAL_NULL)
 			{
 				LOGGER.info("SevenSigns: The competition ended with a tie last week.");
 			}
 			else
 			{
-				LOGGER.info("SevenSigns: The " + getCabalName(getCabalHighestScore()) + " were victorious last week.");
+				LOGGER.info("SevenSigns: The " + getCabalName(cabalHighestScore) + " were victorious last week.");
 			}
 		}
 		else if (getCabalHighestScore() == CABAL_NULL)
@@ -190,6 +200,12 @@ public class SevenSigns
 		LOGGER.info("SevenSigns: Next period begins in " + TimeUtil.formatDuration(milliToChange));
 	}
 	
+	/**
+	 * Checks if the next period change has already occurred.<br>
+	 * This method determines if the current time is past the scheduled start of the next cycle.<br>
+	 * It returns {@code true} if the last saved timestamp is before the calculated period change.
+	 * @return {@code true} if the period change is in the past, {@code false} otherwise.
+	 */
 	private boolean isNextPeriodChangeInPast()
 	{
 		final Calendar lastPeriodChange = Calendar.getInstance();
@@ -203,7 +219,7 @@ public class SevenSigns
 				lastPeriodChange.set(Calendar.MINUTE, PERIOD_START_MINS);
 				lastPeriodChange.set(Calendar.SECOND, 0);
 				
-				// if we hit next week, just turn back 1 week
+				// If we hit next week, just turn back 1 week.
 				if (Calendar.getInstance().before(lastPeriodChange))
 				{
 					lastPeriodChange.add(Calendar.HOUR, -24 * 7);
@@ -213,18 +229,21 @@ public class SevenSigns
 			case PERIOD_COMP_RECRUITING:
 			case PERIOD_COMP_RESULTS:
 			{
-				// because of the short duration of this period, just check it from last save
+				// Because of the short duration of this period, just check it from last save.
 				lastPeriodChange.setTimeInMillis(_lastSave.getTimeInMillis() + PERIOD_MINOR_LENGTH);
 				break;
 			}
 		}
 		
-		// because of previous "date" column usage, check only if it already contains usable data for us
+		// Because of previous "date" column usage, check only if it already contains usable data for us.
 		return (_lastSave.getTimeInMillis() > 7) && _lastSave.before(lastPeriodChange);
 	}
 	
 	/**
-	 * Registers all random spawns and auto-chats for Seven Signs NPCs, along with spawns for the Preachers of Doom and Orators of Revelations at the beginning of the Seal Validation period.
+	 * Spawns the NPCs required for the Seven Signs mechanics.<br>
+	 * This method checks if the current time is a seal validation or competition results period.<br>
+	 * It activates specific spawns based on the highest scoring cabal and the owner of the seals.<br>
+	 * If no special period is active, it ensures all related NPCs are deactivated.
 	 */
 	public void spawnSevenSignsNPC()
 	{
@@ -244,7 +263,9 @@ public class SevenSigns
 				AutoSpawnHandler.getInstance().setSpawnActive(spawnInst, true);
 			}
 			
-			if ((getSealOwner(SEAL_GNOSIS) == getCabalHighestScore()) && (getSealOwner(SEAL_GNOSIS) != CABAL_NULL))
+			final int sealOwnerGnosis = getSealOwner(SEAL_GNOSIS);
+			final int cabalHighestScore = getCabalHighestScore();
+			if ((sealOwnerGnosis == cabalHighestScore) && (sealOwnerGnosis != CABAL_NULL))
 			{
 				if (!NpcConfig.ANNOUNCE_MAMMON_SPAWN)
 				{
@@ -286,7 +307,8 @@ public class SevenSigns
 				}
 			}
 			
-			if ((getSealOwner(SEAL_AVARICE) == getCabalHighestScore()) && (getSealOwner(SEAL_AVARICE) != CABAL_NULL))
+			final int sealOwnerAvarice = getSealOwner(SEAL_AVARICE);
+			if ((sealOwnerAvarice == cabalHighestScore) && (sealOwnerAvarice != CABAL_NULL))
 			{
 				if (!NpcConfig.ANNOUNCE_MAMMON_SPAWN)
 				{
@@ -395,11 +417,25 @@ public class SevenSigns
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code SevenSigns} class.<br>
+	 * This provides a global access point for the seven signs engine.
+	 * @return The active {@code SevenSigns} instance.
+	 */
 	public static SevenSigns getInstance()
 	{
 		return SingletonHolder.INSTANCE;
 	}
 	
+	/**
+	 * Calculates the total contribution score based on different item counts.<br>
+	 * This method multiplies each count by its specific point value.<br>
+	 * The final sum is returned as an {@code int}.
+	 * @param blueCount The number of blue items.
+	 * @param greenCount The number of green items.
+	 * @param redCount The number of red items.
+	 * @return The total calculated contribution score.
+	 */
 	public static int calcContributionScore(int blueCount, int greenCount, int redCount)
 	{
 		int contrib = blueCount * BLUE_CONTRIB_POINTS;
@@ -408,6 +444,14 @@ public class SevenSigns
 		return contrib;
 	}
 	
+	/**
+	 * Calculates the total Ancient Adena reward based on stone counts.<br>
+	 * This method multiplies each color count by its specific value.
+	 * @param blueCount The number of blue stones.
+	 * @param greenCount The number of green stones.
+	 * @param redCount The number of red stones.
+	 * @return The total calculated reward as an {@code int}.
+	 */
 	public static int calcAncientAdenaReward(int blueCount, int greenCount, int redCount)
 	{
 		int reward = blueCount * SEAL_STONE_BLUE_VALUE;
@@ -416,6 +460,13 @@ public class SevenSigns
 		return reward;
 	}
 	
+	/**
+	 * Retrieves the short name for a specific cabal.<br>
+	 * This method converts an integer ID into a lowercase string.<br>
+	 * It returns {@code "No Cabal"} if the ID is not recognized.
+	 * @param cabal The integer ID of the cabal to look up.
+	 * @return A {@code String} representing the short name of the cabal.
+	 */
 	public static String getCabalShortName(int cabal)
 	{
 		switch (cabal)
@@ -428,11 +479,20 @@ public class SevenSigns
 			{
 				return "dusk";
 			}
+			default:
+			{
+				return "No Cabal";
+			}
 		}
-		
-		return "No Cabal";
 	}
 	
+	/**
+	 * Retrieves the full name of a cabal based on its ID.<br>
+	 * This method maps specific integer values to their corresponding names.<br>
+	 * If the ID does not match any known cabal, it returns "No Cabal".
+	 * @param cabal The unique identifier for the cabal.
+	 * @return The full name of the cabal as a {@code String}.
+	 */
 	public static String getCabalName(int cabal)
 	{
 		switch (cabal)
@@ -445,11 +505,20 @@ public class SevenSigns
 			{
 				return "Revolutionaries of Dusk";
 			}
+			default:
+			{
+				return "No Cabal";
+			}
 		}
-		
-		return "No Cabal";
 	}
 	
+	/**
+	 * Retrieves the display name of a specific seal.<br>
+	 * The name format depends on whether a short version is requested.
+	 * @param seal The unique identifier for the seal.
+	 * @param shortName If {@code true}, returns only the core name. If {@code false}, prefixes it with "Seal of ".
+	 * @return The formatted name of the seal as a {@code String}.
+	 */
 	public static String getSealName(int seal, boolean shortName)
 	{
 		String sealName = (!shortName) ? "Seal of " : "";
@@ -476,16 +545,40 @@ public class SevenSigns
 		return sealName;
 	}
 	
+	/**
+	 * Retrieves the current cycle number.<br>
+	 * This value represents the current iteration of the Seven Signs event.
+	 * @return The current cycle as an {@code int}.
+	 */
 	public int getCurrentCycle()
 	{
 		return _currentCycle;
 	}
 	
+	/**
+	 * Retrieves the cabal that won the previous competition period.
+	 * @return The winning cabal of the previous period as an {@code int}.
+	 */
+	public int getPreviousWinner()
+	{
+		return _previousWinner;
+	}
+	
+	/**
+	 * Retrieves the current active period.<br>
+	 * This value is used to determine which competition or event is currently running.
+	 * @return The {@code int} representing the current period.
+	 */
 	public int getCurrentPeriod()
 	{
 		return _activePeriod;
 	}
 	
+	/**
+	 * Calculates the number of days remaining until the next period change.<br>
+	 * It compares the day of the week for the next period against the start day.
+	 * @return The number of days left until the period changes.
+	 */
 	private int getDaysToPeriodChange()
 	{
 		final int numDays = _nextPeriodChange.get(Calendar.DAY_OF_WEEK) - PERIOD_START_DAY;
@@ -497,15 +590,25 @@ public class SevenSigns
 		return 7 - numDays;
 	}
 	
+	/**
+	 * Calculates the time remaining until the next period change.<br>
+	 * This value is returned in milliseconds.
+	 * @return The number of milliseconds left until the next period change.
+	 */
 	public long getMilliToPeriodChange()
 	{
 		return (_nextPeriodChange.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Updates the {@code _nextPeriodChange} calendar object.<br>
+	 * This method calculates when the next Seven Signs period will begin.<br>
+	 * It adjusts the date based on the current active period type.<br>
+	 * The calculation ensures the change occurs at the correct hour and minute.
+	 */
 	protected void setCalendarForNextPeriodChange()
 	{
-		// Calculate the number of days until the next period
-		// A period starts at 18:00 pm (local time), like on official servers.
+		// Calculate the number of days until the next period, which starts at 6:00 PM local time as on official servers.
 		switch (_activePeriod)
 		{
 			case PERIOD_SEAL_VALIDATION:
@@ -545,6 +648,11 @@ public class SevenSigns
 		LOGGER.info("SevenSigns: Next period change set to " + _nextPeriodChange.getTime());
 	}
 	
+	/**
+	 * Retrieves the human-readable name of the current active period.<br>
+	 * This method maps the internal {@code _activePeriod} state to a display string.
+	 * @return The name of the current period as a {@code String}.
+	 */
 	public String getCurrentPeriodName()
 	{
 		String periodName = null;
@@ -577,27 +685,38 @@ public class SevenSigns
 	}
 	
 	/**
-	 * @return {@code true} if it's competition period, {@code false} otherwise
+	 * Checks if the current active period is a competition.
+	 * @return {@code true} if the current period is {@code PERIOD_COMPETITION}, {@code false} otherwise.
 	 */
 	public boolean isCompetitionPeriod()
 	{
 		return (_activePeriod == PERIOD_COMPETITION);
 	}
 	
+	/**
+	 * Checks if the current active period is for seal validation.
+	 * @return {@code true} if the current period is {@code PERIOD_SEAL_VALIDATION}, otherwise {@code false}.
+	 */
 	public boolean isSealValidationPeriod()
 	{
 		return (_activePeriod == PERIOD_SEAL_VALIDATION);
 	}
 	
+	/**
+	 * Checks if the current active period is the competition results period.
+	 * @return {@code true} if the current period is {@code PERIOD_COMP_RESULTS}, otherwise {@code false}.
+	 */
 	public boolean isCompResultsPeriod()
 	{
 		return (_activePeriod == PERIOD_COMP_RESULTS);
 	}
 	
 	/**
-	 * returns true if the given date is in Seal Validation or in Quest Event Results period
-	 * @param date
-	 * @return
+	 * Checks if a specific date falls within the valid period for seals.<br>
+	 * This method calculates whether the provided {@code Calendar} object is inside the active seal validation window.<br>
+	 * It accounts for different period types and their respective lengths.
+	 * @param date The {@code Calendar} instance to check.
+	 * @return {@code true} if the date is within the valid period, {@code false} otherwise.
 	 */
 	public boolean isDateInSealValidPeriod(Calendar date)
 	{
@@ -650,6 +769,13 @@ public class SevenSigns
 		return true;
 	}
 	
+	/**
+	 * Retrieves the current score for a specific cabal.<br>
+	 * The score is calculated based on stone and festival points.<br>
+	 * It returns {@code 0} if the cabal is {@code CABAL_NULL}.
+	 * @param cabal The identifier of the cabal to check.
+	 * @return The calculated integer score for the given cabal.
+	 */
 	public int getCurrentScore(int cabal)
 	{
 		final double totalStoneScore = _dawnStoneScore + _duskStoneScore;
@@ -673,6 +799,13 @@ public class SevenSigns
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the current stone score for a specific cabal.<br>
+	 * This method returns the value based on the provided {@code cabal} ID.<br>
+	 * It returns {@code 0} if the cabal is unknown or invalid.
+	 * @param cabal The unique identifier of the cabal to check.
+	 * @return The current stone score as a {@code double}.
+	 */
 	public double getCurrentStoneScore(int cabal)
 	{
 		switch (cabal)
@@ -689,11 +822,20 @@ public class SevenSigns
 			{
 				return _duskStoneScore;
 			}
+			default:
+			{
+				return 0;
+			}
 		}
-		
-		return 0;
 	}
 	
+	/**
+	 * Retrieves the current festival score for a specific cabal.<br>
+	 * This method checks the provided {@code cabal} ID to return the correct score.<br>
+	 * It returns {@code 0} if the cabal is invalid or has no score.
+	 * @param cabal The unique identifier of the cabal.
+	 * @return The current festival score as an {@code int}.
+	 */
 	public int getCurrentFestivalScore(int cabal)
 	{
 		switch (cabal)
@@ -710,11 +852,19 @@ public class SevenSigns
 			{
 				return _duskFestivalScore;
 			}
+			default:
+			{
+				return 0;
+			}
 		}
-		
-		return 0;
 	}
 	
+	/**
+	 * Retrieves the ID of the cabal with the highest current score.<br>
+	 * It compares the scores of {@code CABAL_DUSK} and {@code CABAL_DAWN}.<br>
+	 * If both scores are equal, it returns {@code CABAL_NULL}.
+	 * @return The integer ID of the winning cabal.
+	 */
 	public int getCabalHighestScore()
 	{
 		if (getCurrentScore(CABAL_DUSK) == getCurrentScore(CABAL_DAWN))
@@ -731,11 +881,25 @@ public class SevenSigns
 		}
 	}
 	
+	/**
+	 * Retrieves the owner of a specific seal.<br>
+	 * This method looks up the owner ID from the internal map.
+	 * @param seal The unique identifier for the seal.
+	 * @return The owner ID associated with the provided {@code seal}.
+	 */
 	public int getSealOwner(int seal)
 	{
 		return _signsSealOwners.get(seal);
 	}
 	
+	/**
+	 * Calculates the total score for a specific seal based on the cabal.<br>
+	 * It returns 0 if the cabal is {@code CABAL_NULL}.<br>
+	 * Otherwise, it retrieves the value from the corresponding cabal map.
+	 * @param seal The unique identifier for the seal.
+	 * @param cabal The unique identifier for the cabal.
+	 * @return The total score for the given seal and cabal.
+	 */
 	public int getSealProportion(int seal, int cabal)
 	{
 		if (cabal == CABAL_NULL)
@@ -752,6 +916,12 @@ public class SevenSigns
 		}
 	}
 	
+	/**
+	 * Calculates the total number of members in a specific cabal.<br>
+	 * It iterates through all player data to count matching entries.
+	 * @param cabal The {@code int} identifier for the cabal.
+	 * @return The total count of members as an {@code int}.
+	 */
 	public int getTotalMembers(int cabal)
 	{
 		int cabalMembers = 0;
@@ -767,6 +937,13 @@ public class SevenSigns
 		return cabalMembers;
 	}
 	
+	/**
+	 * Retrieves the total number of stones contributed by a player.<br>
+	 * This method sums up the red, green, and blue stones for the given {@code objectId}.<br>
+	 * It returns 0 if no data exists for the player.
+	 * @param objectId The unique identifier of the player.
+	 * @return The total count of all stones owned by the player.
+	 */
 	public int getPlayerStoneContrib(int objectId)
 	{
 		final StatSet currPlayer = _signsPlayerData.get(objectId);
@@ -782,6 +959,13 @@ public class SevenSigns
 		return stoneCount;
 	}
 	
+	/**
+	 * Retrieves the contribution score for a specific player.<br>
+	 * This method looks up the {@code StatSet} associated with the provided {@code objectId}.<br>
+	 * If no data exists for the player, it returns {@code 0}.
+	 * @param objectId The unique identifier of the player.
+	 * @return The integer contribution score of the player.
+	 */
 	public int getPlayerContribScore(int objectId)
 	{
 		final StatSet currPlayer = _signsPlayerData.get(objectId);
@@ -793,6 +977,13 @@ public class SevenSigns
 		return currPlayer.getInt("contribution_score");
 	}
 	
+	/**
+	 * Retrieves the amount of ancient adena collected by a specific player.<br>
+	 * It looks up the {@code StatSet} associated with the provided {@code objectId}.<br>
+	 * If no data exists for the player, it returns {@code 0}.
+	 * @param objectId The unique identifier of the player.
+	 * @return The amount of ancient adena as an {@code int}.
+	 */
 	public int getPlayerAdenaCollect(int objectId)
 	{
 		final StatSet currPlayer = _signsPlayerData.get(objectId);
@@ -804,6 +995,13 @@ public class SevenSigns
 		return currPlayer.getInt("ancient_adena_amount");
 	}
 	
+	/**
+	 * Retrieves the seal ID for a specific player.<br>
+	 * It looks up the {@code StatSet} associated with the provided {@code objectId}.<br>
+	 * If no data is found, it returns {@code SEAL_NULL}.
+	 * @param objectId The unique identifier of the player.
+	 * @return The integer ID of the player's seal.
+	 */
 	public int getPlayerSeal(int objectId)
 	{
 		final StatSet currPlayer = _signsPlayerData.get(objectId);
@@ -815,6 +1013,12 @@ public class SevenSigns
 		return currPlayer.getInt("seal");
 	}
 	
+	/**
+	 * Retrieves the cabal type for a specific player.<br>
+	 * It checks the player's data to see if they belong to {@code dawn}, {@code dusk}, or no cabal.
+	 * @param objectId The unique identifier of the player.
+	 * @return The integer constant representing the player's cabal, such as {@code CABAL_DAWN} or {@code CABAL_DUSK}.
+	 */
 	public int getPlayerCabal(int objectId)
 	{
 		final StatSet currPlayer = _signsPlayerData.get(objectId);
@@ -839,7 +1043,9 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Restores all Seven Signs data and settings, usually called at server startup.
+	 * Loads all Seven Signs data from the database.<br>
+	 * This method populates player statistics and global status variables.<br>
+	 * It handles both character-specific data and general competition scores.
 	 */
 	protected void restoreSevenSignsData()
 	{
@@ -902,8 +1108,9 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Saves all Seven Signs player data.<br>
-	 * Should be called on period change and shutdown only.
+	 * Saves all current Seven Signs player data to the database.<br>
+	 * This method iterates through {@code _signsPlayerData} and updates each record.<br>
+	 * It uses a batch update to improve performance during the save process.
 	 */
 	public void saveSevenSignsData()
 	{
@@ -931,6 +1138,13 @@ public class SevenSigns
 		}
 	}
 	
+	/**
+	 * Saves the Seven Signs progress for a specific player to the database.<br>
+	 * This method retrieves the {@code StatSet} associated with the provided {@code objectId}.<br>
+	 * It updates values such as cabal, seal, stones, and scores in the database.<br>
+	 * If no data exists for the given ID, the method returns without taking action.
+	 * @param objectId The unique identifier of the player to save.
+	 */
 	public void saveSevenSignsData(int objectId)
 	{
 		final StatSet sevenDat = _signsPlayerData.get(objectId);
@@ -958,6 +1172,11 @@ public class SevenSigns
 		}
 	}
 	
+	/**
+	 * Saves the current Seven Signs status to the database.<br>
+	 * This method updates scores, seal owners, and festival data.<br>
+	 * It also records the timestamp of the last save operation.
+	 */
 	public void saveSevenSignsStatus()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -996,8 +1215,9 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Used to reset the cabal details of all players, and update the database.<br>
-	 * Primarily used when beginning a new cycle, and should otherwise never be called.
+	 * Resets the contribution data for all players.<br>
+	 * This method clears the cabal and seal information.<br>
+	 * It also sets the contribution score to {@code 0}.
 	 */
 	protected void resetPlayerData()
 	{
@@ -1012,12 +1232,13 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Used to specify cabal-related details for the specified player.<br>
-	 * This method checks to see if the player has registered before and will update the database if necessary.
-	 * @param objectId
-	 * @param chosenCabal
-	 * @param chosenSeal
-	 * @return the cabal ID the player has joined.
+	 * Updates or creates the Seven Signs data for a specific player.<br>
+	 * This method registers the player's chosen cabal and seal.<br>
+	 * It also updates the global seal totals based on the selected cabal.
+	 * @param objectId The unique identifier of the player.
+	 * @param chosenCabal The integer ID representing the chosen cabal.
+	 * @param chosenSeal The integer ID representing the chosen seal.
+	 * @return The {@code chosenCabal} value used during the update.
 	 */
 	public int setPlayerInfo(int objectId, int chosenCabal, int chosenSeal)
 	{
@@ -1077,11 +1298,12 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Returns the amount of ancient adena the specified player can claim, if any.<br>
-	 * If removeReward = True, all the ancient adena owed to them is removed, then DB is updated.
-	 * @param objectId
-	 * @param removeReward
-	 * @return
+	 * Retrieves the amount of ancient adena for a specific player.<br>
+	 * This method resets all stone counts and the current reward amount to 0.<br>
+	 * If {@code removeReward} is {@code true}, it saves the updated data to the database.
+	 * @param objectId The unique identifier of the player.
+	 * @param removeReward Whether to persist the reset values to the database.
+	 * @return The amount of ancient adena before it was reset.
 	 */
 	public int getAncientAdenaReward(int objectId, boolean removeReward)
 	{
@@ -1105,14 +1327,14 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Used to add the specified player's seal stone contribution points to the current total for their cabal.<br>
-	 * Returns the point score the contribution was worth.<br>
-	 * Each stone count <b>must be</b> broken down and specified by the stone's color.
-	 * @param objectId
-	 * @param blueCount
-	 * @param greenCount
-	 * @param redCount
-	 * @return
+	 * Updates the contribution data for a specific player.<br>
+	 * This method calculates scores based on stone counts and updates the player's stats.<br>
+	 * It also handles rewards and saves the updated data to the database.
+	 * @param objectId The unique identifier of the player.
+	 * @param blueCount The number of blue stones contributed.
+	 * @param greenCount The number of green stones contributed.
+	 * @param redCount The number of red stones contributed.
+	 * @return The contribution score added to the player, or -1 if it exceeds the maximum limit.
 	 */
 	public int addPlayerStoneContrib(int objectId, int blueCount, int greenCount, int redCount)
 	{
@@ -1156,10 +1378,12 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Adds the specified number of festival points to the specified cabal.<br>
-	 * Remember, the same number of points are <b>deducted from the rival cabal</b> to maintain proportionality.
-	 * @param cabal
-	 * @param amount
+	 * Updates the festival score for a specific cabal.<br>
+	 * This method adds the specified {@code amount} to one cabal's score.<br>
+	 * It automatically subtracts that same amount from the opposing cabal's score.<br>
+	 * The subtraction only occurs if the opposing cabal has enough points to prevent a negative value.
+	 * @param cabal The ID of the cabal receiving the score.
+	 * @param amount The number of points to add or subtract.
 	 */
 	public void addFestivalScore(int cabal, int amount)
 	{
@@ -1184,8 +1408,9 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Send info on the current Seven Signs period to the specified player.
-	 * @param player
+	 * Sends a system message to the player based on the current Seven Signs period.<br>
+	 * The message content depends on whether it is currently recruiting, competing, validating seals, or tallying results.
+	 * @param player The {@code Player} who will receive the message.
 	 */
 	public void sendCurrentPeriodMsg(Player player)
 	{
@@ -1215,8 +1440,10 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Sends the built-in system message specified by sysMsgId to all online players.
-	 * @param sysMsgId
+	 * Sends a system message to all online players.<br>
+	 * This method uses the provided {@code sysMsgId} to create a new {@code SystemMessage}.<br>
+	 * It broadcasts the message globally across the world.
+	 * @param sysMsgId The unique identifier for the system message to be sent.
 	 */
 	public void sendMessageToAll(SystemMessageId sysMsgId)
 	{
@@ -1224,9 +1451,9 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Used to initialize the seals for each cabal.<br>
-	 * (Used at startup or at beginning of a new cycle).<br>
-	 * This method should be called after <b>resetSeals()</b> and <b>calcNewSealOwners()</b> on a new cycle.
+	 * Initializes the Seven Signs system.<br>
+	 * This method logs the current status of all seals to the server log.<br>
+	 * It identifies which cabal owns each seal or if it remains unclaimed.
 	 */
 	protected void initializeSeals()
 	{
@@ -1251,7 +1478,8 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Only really used at the beginning of a new cycle, this method resets all seal-related data.
+	 * Resets the total counts for all seals.<br>
+	 * This method sets the values in {@code _signsDawnSealTotals} and {@code _signsDuskSealTotals} to {@code 0}.
 	 */
 	protected void resetSeals()
 	{
@@ -1264,8 +1492,9 @@ public class SevenSigns
 	}
 	
 	/**
-	 * Calculates the ownership of the three Seals of the Seven Signs, based on various criterion.<br>
-	 * Should only ever called at the beginning of a new cycle.
+	 * Calculates the new owners for each Seven Signs seal based on cabal scores and member preferences.<br>
+	 * It determines ownership by checking if a cabal meets the required percentage of member votes.<br>
+	 * The method also sends system messages to all players regarding the new seal status.
 	 */
 	protected void calcNewSealOwners()
 	{
@@ -1468,9 +1697,10 @@ public class SevenSigns
 	}
 	
 	/**
-	 * This method is called to remove all players from catacombs and necropolises, who belong to the losing cabal.<br>
-	 * Should only ever called at the beginning of Seal Validation.
-	 * @param compWinner
+	 * Teleports players out of the Seven Signs dungeon based on competition results.<br>
+	 * This method checks if a player belongs to the winning cabal during specific periods.<br>
+	 * Players who do not meet the requirements are moved to the nearest town.
+	 * @param compWinner The name of the winning cabal used for validation.
 	 */
 	protected void teleLosingCabalFromDungeons(String compWinner)
 	{
@@ -1607,6 +1837,12 @@ public class SevenSigns
 		}
 	}
 	
+	/**
+	 * Checks if a specific item belongs to the Dawn Posting category.<br>
+	 * It validates the {@code itemId} against predefined ranges.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the item is a Dawn Posting ticket, otherwise {@code false}.
+	 */
 	public boolean checkIsDawnPostingTicket(int itemId)
 	{
 		// TODO: I think it should be some kind of a list in the datapack for compare.
@@ -1653,6 +1889,12 @@ public class SevenSigns
 		return false;
 	}
 	
+	/**
+	 * Checks if the given item ID belongs to a rookie posting ticket.<br>
+	 * This method validates specific ranges of {@code itemId}.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the item is a rookie posting ticket, otherwise {@code false}.
+	 */
 	public boolean checkIsRookiePostingTicket(int itemId)
 	{
 		// TODO: I think it should be some kind of a list in the datapack for compare.
@@ -1679,6 +1921,14 @@ public class SevenSigns
 		return false;
 	}
 	
+	/**
+	 * Checks if a {@code Player} meets the requirements to perform a summon.<br>
+	 * This method validates specific restrictions based on current game periods and seals.<br>
+	 * It returns {@code true} if the action is blocked or if the player is {@code null}.<br>
+	 * Otherwise, it returns {@code false} if the summon is allowed.
+	 * @param player The {@code Player} attempting to perform the summon.
+	 * @return {@code true} if the summon is restricted or the input is {@code null}, {@code false} otherwise.
+	 */
 	public boolean checkSummonConditions(Player player)
 	{
 		if (player == null)

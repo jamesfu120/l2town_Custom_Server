@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 
 import quests.Q00022_TragedyInVonHellmannForest.Q00022_TragedyInVonHellmannForest;
 
+/**
+ * Lidia's Heart (23)
+ * @author Skache
+ */
 public class Q00023_LidiasHeart extends Quest
 {
 	// NPCs
@@ -44,7 +48,7 @@ public class Q00023_LidiasHeart extends Quest
 	private Npc _ghost = null;
 	
 	// Items
-	private static final int FOREST_OF_DEADMAN_MAP = 7063;
+	private static final int MAP_FOREST_OF_THE_DEAD = 7063;
 	private static final int SILVER_KEY = 7149;
 	private static final int LIDIA_HAIRPIN = 7148;
 	private static final int LIDIA_DIARY = 7064;
@@ -54,7 +58,7 @@ public class Q00023_LidiasHeart extends Quest
 	{
 		super(23, "Lidia's Heart");
 		
-		registerQuestItems(FOREST_OF_DEADMAN_MAP, SILVER_KEY, LIDIA_DIARY, SILVER_SPEAR);
+		registerQuestItems(SILVER_KEY, LIDIA_DIARY, SILVER_SPEAR);
 		
 		addStartNpc(INNOCENTIN);
 		addTalkId(INNOCENTIN, BROKEN_BOOKSHELF, GHOST_OF_VON_HELLMANN, VIOLET, BOX, TOMBSTONE);
@@ -74,13 +78,23 @@ public class Q00023_LidiasHeart extends Quest
 		{
 			case "31328-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 64))
+				{
+					break;
+				}
+				
 				st.startQuest();
-				giveItems(player, FOREST_OF_DEADMAN_MAP, 1);
+				giveItems(player, MAP_FOREST_OF_THE_DEAD, 1);
 				giveItems(player, SILVER_KEY, 1);
 				break;
 			}
 			case "31328-06.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
@@ -126,11 +140,21 @@ public class Q00023_LidiasHeart extends Quest
 			}
 			case "31328-19.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				break;
 			}
 			case "31524-04.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, LIDIA_DIARY))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				takeItems(player, LIDIA_DIARY, 1);
 				break;
@@ -141,41 +165,65 @@ public class Q00023_LidiasHeart extends Quest
 				{
 					_ghost = addSpawn(31524, 51432, -54570, -3136, 0, false, 60000);
 					_ghost.broadcastSay(ChatType.GENERAL, "Who awoke me?");
-					startQuestTimer("ghost_cleanup", 58000, null, player, false);
+					startScriptTimer("ghost_cleanup", 58000, player, false);
 				}
 				break;
 			}
 			case "31523-05.htm":
 			{
 				// Don't launch twice the same task...
-				if (getQuestTimer("tomb_digger", null, player) == null)
+				if (!hasScriptTimer("tomb_digger", player))
 				{
-					startQuestTimer("tomb_digger", 10000, null, player, false);
+					startScriptTimer("tomb_digger", 10000, player, false);
 				}
-				break;
-			}
-			case "tomb_digger":
-			{
-				htmltext = "31523-06.htm";
-				st.setCond(8, true);
-				giveItems(player, SILVER_KEY, 1);
 				break;
 			}
 			case "31530-02.htm":
 			{
+				if (!st.isCond(9) || !hasQuestItems(player, SILVER_KEY))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
-				takeItems(player, SILVER_KEY, 1);
+				takeItems(player, SILVER_KEY, -1);
 				giveItems(player, SILVER_SPEAR, 1);
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState st = getQuestState(player, false);
+		if (st == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "tomb_digger":
+			{
+				if (!st.isCond(7))
+				{
+					break;
+				}
+				
+				st.setCond(8, true);
+				giveItems(player, SILVER_KEY, 1);
+				showResult(player, "31523-06.htm", npc);
 				break;
 			}
 			case "ghost_cleanup":
 			{
 				_ghost = null;
-				return null;
+				return;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -188,21 +236,24 @@ public class Q00023_LidiasHeart extends Quest
 		{
 			case State.CREATED:
 			{
-				final QuestState st2 = player.getQuestState(Q00022_TragedyInVonHellmannForest.class.getSimpleName());
-				if ((st2 != null) && st2.isCompleted())
+				if (npc.getId() == INNOCENTIN)
 				{
-					if (player.getLevel() >= 64)
+					final QuestState st2 = player.getQuestState(Q00022_TragedyInVonHellmannForest.class.getSimpleName());
+					if ((st2 != null) && st2.isCompleted())
 					{
-						htmltext = "31328-01.htm";
+						if (player.getLevel() >= 64)
+						{
+							htmltext = "31328-01.htm";
+						}
+						else
+						{
+							htmltext = "31328-00a.htm";
+						}
 					}
 					else
 					{
-						htmltext = "31328-00a.htm";
+						htmltext = "31328-00.htm";
 					}
-				}
-				else
-				{
-					htmltext = "31328-00.htm";
 				}
 				break;
 			}
@@ -303,7 +354,7 @@ public class Q00023_LidiasHeart extends Quest
 							if (hasQuestItems(player, SILVER_SPEAR))
 							{
 								htmltext = "31386-03.htm";
-								takeItems(player, SILVER_SPEAR, 1);
+								takeItems(player, SILVER_SPEAR, -1);
 								giveAdena(player, 100000, true);
 								st.exitQuest(false, true);
 							}

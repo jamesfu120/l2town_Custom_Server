@@ -33,9 +33,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerFi
 import org.l2jmobius.gameserver.mechanics.fishing.FishingEndReason;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
@@ -45,7 +45,7 @@ import quests.Q10566_BestChoice.Q10566_BestChoice;
 /**
  * Let's Go Fishing (10575)
  * @URL https://l2wiki.com/Let%27s_Go_Fishing
- * @author NightBR, Werum
+ * @author NightBR, Werum, Mobius
  */
 public class Q10575_LetsGoFishing extends Quest
 {
@@ -100,12 +100,22 @@ public class Q10575_LetsGoFishing extends Quest
 			}
 			case "34138-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34138-05.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				// show Service/Help/Fishing page
 				player.sendPacket(new ExTutorialShowId(111));
 				qs.setCond(2, true);
@@ -124,7 +134,7 @@ public class Q10575_LetsGoFishing extends Quest
 					giveItems(player, REWARD_FISHING_ROD_PACK, 1);
 					giveItems(player, BAIT, 60);
 					qs.unset(COUNT_VAR);
-					qs.exitQuest(QuestType.ONE_TIME, true);
+					qs.exitQuest(QuestFinishType.ONE_TIME, true);
 					htmltext = event;
 				}
 				break;

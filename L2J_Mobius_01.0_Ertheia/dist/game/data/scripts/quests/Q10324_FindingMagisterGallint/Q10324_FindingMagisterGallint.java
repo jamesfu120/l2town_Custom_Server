@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10324_FindingMagisterGallint;
 
@@ -27,7 +31,7 @@ import quests.Q10323_TrainLikeItsReal.Q10323_TrainLikeItsReal;
 
 /**
  * Finding Magister Gallint (10324)
- * @author ivantotov, Gladicek
+ * @author ivantotov, Gladicek, Trevor The Third
  */
 public class Q10324_FindingMagisterGallint extends Quest
 {
@@ -37,6 +41,11 @@ public class Q10324_FindingMagisterGallint extends Quest
 	
 	// Misc
 	private static final int MAX_LEVEL = 20;
+	
+	// Rewards
+	private static final int EXP_REWARD = 3100;
+	private static final int SP_REWARD = 5;
+	private static final int ADENA_REWARD = 11000;
 	
 	public Q10324_FindingMagisterGallint()
 	{
@@ -61,7 +70,14 @@ public class Q10324_FindingMagisterGallint extends Quest
 		{
 			case "32974-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				break;
 			}
@@ -75,8 +91,8 @@ public class Q10324_FindingMagisterGallint extends Quest
 				if (qs.isStarted())
 				{
 					player.sendPacket(new TutorialShowHtml(npc.getObjectId(), "..\\L2Text\\QT_004_skill_01.htm", TutorialShowHtml.LARGE_WINDOW));
-					giveAdena(player, 110, true);
-					addExpAndSp(player, 3100, 5);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}

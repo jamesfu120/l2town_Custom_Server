@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Go to the Pastureland (19)
+ */
 public class Q00019_GoToThePastureland extends Quest
 {
 	// Items
@@ -66,7 +69,7 @@ public class Q00019_GoToThePastureland extends Quest
 			if (hasQuestItems(player, YOUNG_WILD_BEAST_MEAT))
 			{
 				htmltext = "31537-01.htm";
-				takeItems(player, YOUNG_WILD_BEAST_MEAT, 1);
+				takeItems(player, YOUNG_WILD_BEAST_MEAT, -1);
 				rewardItems(player, 57, 30000);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
 				st.exitQuest(false);
@@ -88,25 +91,28 @@ public class Q00019_GoToThePastureland extends Quest
 		switch (st.getState())
 		{
 			case State.CREATED:
+			{
 				htmltext = (player.getLevel() < 63) ? "31302-03.htm" : "31302-00.htm";
 				break;
-			
+			}
 			case State.STARTED:
-				switch (npc.getId())
+			{
+				final int id = npc.getId();
+				if (id == VLADIMIR)
 				{
-					case VLADIMIR:
-						htmltext = "31302-02.htm";
-						break;
-					
-					case TUNATUN:
-						htmltext = "31537-00.htm";
-						break;
+					htmltext = "31302-02.htm";
+				}
+				else if (id == TUNATUN)
+				{
+					htmltext = "31537-00.htm";
 				}
 				break;
-			
+			}
 			case State.COMPLETED:
+			{
 				htmltext = getAlreadyCompletedMsg(player);
 				break;
+			}
 		}
 		
 		return htmltext;

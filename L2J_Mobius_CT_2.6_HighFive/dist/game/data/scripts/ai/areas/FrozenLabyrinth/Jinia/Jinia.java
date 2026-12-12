@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import quests.Q10286_ReunionWithSirra.Q10286_ReunionWithSirra;
 
 /**
- * Jinia AI.
+ * This class defines the artificial intelligence behavior for the {@code Jinia} NPC.<br>
+ * It handles the logic for interactions and movements within its specific area.
  * @author Adry_85
  */
 public class Jinia extends Script
@@ -39,6 +40,11 @@ public class Jinia extends Script
 	// Misc
 	private static final int MIN_LEVEL = 82;
 	
+	/**
+	 * Private constructor for the {@code Jinia} class.<br>
+	 * This constructor initializes the NPC IDs and script events.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Jinia()
 	{
 		addStartNpc(JINIA);
@@ -46,6 +52,15 @@ public class Jinia extends Script
 		addTalkId(JINIA);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Jinia} NPC.<br>
+	 * This method processes logic based on the provided {@code event} string.<br>
+	 * It determines which HTML file to display or gives items to the player.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -75,6 +90,14 @@ public class Jinia extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with this NPC.<br>
+	 * It checks the quest progress and level of the {@code Player}.<br>
+	 * The method returns different HTML files based on specific conditions.
+	 * @param npc The {@code Npc} instance interacting with the player.
+	 * @param player The {@code Player} instance initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -94,6 +117,11 @@ public class Jinia extends Script
 		return "32781-02.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Jinia} class.<br>
+	 * It initializes a new instance of the {@code Jinia} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Jinia();

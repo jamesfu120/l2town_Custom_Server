@@ -8277,6 +8277,54 @@
 			<skill id="13568" level="3" minimumPieces="1" minimumEnchant="10" optional="true" /> <!-- Talisman Energy Lv.3 -->
 		</skills>
 	</set>
+	<set id="1000" minimumPieces="1">
+		<requiredItems>
+			<item id="83634" /> <!-- Talisman of Abundance -->
+		</requiredItems>
+		<optionalItems>
+			<item id="80957" /> <!-- Heavenly Talisman -->
+			<item id="34989" /> <!-- Talisman Longing -->
+			<item id="39572" /> <!-- Talisman Insanity -->
+		</optionalItems>
+		<skills>
+			<skill id="13568" level="3" minimumPieces="1" optional="true" /> <!-- Talisman Energy Lv.3 -->
+		</skills>
+	</set>
+	<set id="1001" minimumPieces="1">
+		<requiredItems>
+			<item id="83634" /> <!-- Talisman of Abundance -->
+		</requiredItems>
+		<optionalItems>
+			<item id="39643" /> <!-- Venir's Talisman Lv. 10 -->
+			<item id="39644" /> <!-- Venir's Talisman Lv. 11 -->
+			<item id="39645" /> <!-- Venir's Talisman Lv. 12 -->
+			<item id="39646" /> <!-- Venir's Talisman Lv. 13 -->
+			<item id="39647" /> <!-- Venir's Talisman Lv. 14 -->
+			<item id="39648" /> <!-- Venir's Talisman Lv. 15 -->
+			<item id="39649" /> <!-- Venir's Talisman Lv. 16 -->
+			<item id="39650" /> <!-- Venir's Talisman Lv. 17 -->
+			<item id="39651" /> <!-- Venir's Talisman Lv. 18 -->
+			<item id="39652" /> <!-- Venir's Talisman Lv. 19 -->
+			<item id="39653" /> <!-- Venir's Talisman Lv. 20 -->
+			<item id="39654" /> <!-- Venir's Talisman Lv. 21 -->
+			<item id="39655" /> <!-- Venir's Talisman Lv. 22 -->
+			<item id="39656" /> <!-- Venir's Talisman Lv. 23 -->
+			<item id="39657" /> <!-- Venir's Talisman Lv. 24 -->
+			<item id="82085" /> <!-- Soul Talisman Lv. 1 -->
+			<item id="82086" /> <!-- Soul Talisman Lv. 2 -->
+			<item id="82087" /> <!-- Soul Talisman Lv. 3 -->
+			<item id="82088" /> <!-- Soul Talisman Lv. 4 -->
+			<item id="82089" /> <!-- Soul Talisman Lv. 5 -->
+			<item id="82090" /> <!-- Soul Talisman Lv. 6 -->
+			<item id="82091" /> <!-- Soul Talisman Lv. 7 -->
+			<item id="82092" /> <!-- Soul Talisman Lv. 8 -->
+			<item id="82093" /> <!-- Soul Talisman Lv. 9 -->
+			<item id="82094" /> <!-- Soul Talisman Lv. 10 -->
+		</optionalItems>
+		<skills>
+			<skill id="27788" level="8" optional="true" /> <!-- Sayha's Trust -->
+		</skills>
+	</set>
 	<set id="999" minimumPieces="1">
 		<requiredItems>
 			<item id="29439" /> <!-- Greater Vital Stone -->

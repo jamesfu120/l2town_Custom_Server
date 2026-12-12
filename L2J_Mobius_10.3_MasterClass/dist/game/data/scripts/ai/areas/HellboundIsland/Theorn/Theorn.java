@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Theorn AI
+ * Defines the artificial intelligence behavior for the {@code Theorn} NPC.<br>
+ * This class handles the logic for how this specific entity interacts with players and the environment.
  * @author Gigi, Mobius
  * @date 2017-10-26 - [22:17:03]
  */
@@ -55,6 +56,10 @@ public class Theorn extends Script
 	private static final Skill RESEARCH_SUCCESS_5 = SkillData.getInstance().getSkill(16145, 1);
 	private static final Skill RESEARCH_FAIL = SkillData.getInstance().getSkill(16146, 1);
 	
+	/**
+	 * Initializes the {@code Theorn} script with required NPC data.<br>
+	 * Registers the necessary IDs for talking and spawning.
+	 */
 	private Theorn()
 	{
 		addStartNpc(THERON);
@@ -63,18 +68,20 @@ public class Theorn extends Script
 		addSpawnId(THERON);
 	}
 	
+	/**
+	 * Handles various events for the Theorn NPC.<br>
+	 * It processes research attempts, broadcasts messages, and manages reward distribution.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string containing HTML text if a research result is generated, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = null;
 		switch (event)
 		{
-			case "BROADCAST_TEXT":
-			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WILL_LEAVE_THIS_PLACE_ONCE_DAY_BREAKS_IF_YOU_WANT_A_REWARD_HURRY_UP_AND_GET_IT_BE_CAREFUL_NOT_TO_LOSE_THE_RESEARCH_REWARDS_IN_THE_VOID);
-				startQuestTimer("BROADCAST_TEXT", (60 + getRandom(10)) * 3000, npc, null);
-				break;
-			}
 			case "light_1":
 			{
 				htmltext = tryLuck(npc, player, RESEARCH_SUCCESS_1, true);
@@ -175,16 +182,45 @@ public class Theorn extends Script
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the broadcast and buff removal timers.<br>
+	 * It keeps the NPC announcing its reward messages and removes the buff of a failed research.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "BROADCAST_TEXT":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WILL_LEAVE_THIS_PLACE_ONCE_DAY_BREAKS_IF_YOU_WANT_A_REWARD_HURRY_UP_AND_GET_IT_BE_CAREFUL_NOT_TO_LOSE_THE_RESEARCH_REWARDS_IN_THE_VOID);
+				startScriptTimer("BROADCAST_TEXT", (60 + getRandom(10)) * 3000, npc);
+				break;
+			}
 			case "REMOVE_BUFF":
 			{
 				player.getEffectList().stopEffects(AbnormalType.STAR_AGATHION_EXP_SP_BUFF1);
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct dialogue screen for a player's first interaction.<br>
+	 * This method checks which reward buff the {@code Player} currently possesses.<br>
+	 * It returns the corresponding HTML file path based on that buff level.
+	 * @param npc The {@code Npc} instance interacting with the player.
+	 * @param player The {@code Player} instance initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -212,15 +248,27 @@ public class Theorn extends Script
 		return "33897.html";
 	}
 	
+	/**
+	 * Attempts to determine if a player succeeds in a research action.<br>
+	 * It checks the player's {@code sp} and {@code adena} balance first.<br>
+	 * If requirements are met, it calculates success based on the {@code isLight} flag.<br>
+	 * On failure, it triggers a specific skill and starts a quest timer.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param player The {@code Player} attempting the research.
+	 * @param skill The {@code Skill} to trigger on success.
+	 * @param isLight A boolean flag that modifies the success probability.
+	 * @return Returns {@code "nosp.html"} if requirements are not met, or {@code null} otherwise.
+	 */
 	private String tryLuck(Npc npc, Player player, Skill skill, boolean isLight)
 	{
-		if ((player.getSp() < 500000) || (player.getAdena() < 100000))
+		final long playerSp = player.getSp();
+		if ((playerSp < 500000) || (player.getAdena() < 100000))
 		{
 			return "nosp.html";
 		}
 		
 		takeItems(player, Inventory.ADENA_ID, 100000);
-		player.setSp(player.getSp() - 500000);
+		player.setSp(playerSp - 500000);
 		if (isLight ? getRandom(10) > 4 : getRandom(10) < 5)
 		{
 			SkillCaster.triggerCast(npc, player, skill);
@@ -228,16 +276,26 @@ public class Theorn extends Script
 		}
 		
 		SkillCaster.triggerCast(npc, player, RESEARCH_FAIL);
-		startQuestTimer("REMOVE_BUFF", 3000, npc, player);
+		startScriptTimer("REMOVE_BUFF", 3000, npc, player);
 		return null;
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It starts a broadcast text timer for the NPC.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("BROADCAST_TEXT", 3000, npc, null);
+		startScriptTimer("BROADCAST_TEXT", 3000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Theorn} class.<br>
+	 * It initializes a new instance of the {@code Theorn} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Theorn();

@@ -26,11 +26,21 @@ import org.l2jmobius.gameserver.entity.item.Henna;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client that a {@code Henna} item has been removed.<br>
+ * It is used to synchronize the removal of henna effects and items from the player's state.
+ */
 public class HennaItemRemoveInfo extends ServerPacket
 {
 	private final Player _player;
 	private final Henna _henna;
 	
+	/**
+	 * This constructor initializes a new {@code HennaItemRemoveInfo} packet.<br>
+	 * It stores the specific {@code Henna} item and the {@code Player} who is removing it.
+	 * @param henna The {@code Henna} item to be removed.
+	 * @param player The {@code Player} performing the removal action.
+	 */
 	public HennaItemRemoveInfo(Henna henna, Player player)
 	{
 		_henna = henna;

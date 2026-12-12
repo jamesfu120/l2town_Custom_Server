@@ -25,16 +25,27 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.network.buffer.ReadBuffer;
 import org.l2jmobius.commons.network.packet.PacketHandler;
 import org.l2jmobius.commons.network.packet.ReadablePacket;
-import org.l2jmobius.commons.util.TraceUtil;
 import org.l2jmobius.loginserver.enums.LoginFailReason;
 
 /**
+ * This class handles incoming network packets from the {@code LoginClient}.<br>
+ * It processes login-related requests and manages the communication between the client and the server.<br>
+ * It implements the {@code PacketHandler} interface to route specific data to the correct logic.
  * @author Mobius
  */
 public class LoginPacketHandler implements PacketHandler<LoginClient>
 {
 	private static final Logger LOGGER = Logger.getLogger(LoginPacketHandler.class.getName());
 	
+	/**
+	 * Processes an incoming network packet for a login client.<br>
+	 * This method reads the packet ID from the {@code ReadBuffer}.<br>
+	 * It validates the packet against the current connection state.<br>
+	 * Returns a new {@code ReadablePacket} if the request is valid.
+	 * @param buffer The buffer containing the incoming data.
+	 * @param client The client instance associated with the connection.
+	 * @return A new {@code ReadablePacket} or {@code null} if the packet is invalid.
+	 */
 	@Override
 	public ReadablePacket<LoginClient> handle(ReadBuffer buffer, LoginClient client)
 	{
@@ -47,7 +58,8 @@ public class LoginPacketHandler implements PacketHandler<LoginClient>
 		catch (Exception e)
 		{
 			LOGGER.warning("LoginPacketHandler: Problem receiving packet id from " + client);
-			LOGGER.warning(TraceUtil.getStackTrace(e));
+			// Usually a port scanner or bot that sent fewer than 3 bytes, no need to log the full stack trace.
+			// LOGGER.warning(TraceUtil.getStackTrace(e));
 			client.close(LoginFailReason.REASON_ACCESS_FAILED);
 			return null;
 		}

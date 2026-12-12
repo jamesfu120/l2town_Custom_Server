@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
+ * Handles the logic for the Merry Squashmas holiday event.<br>
+ * This class manages periodic activities and interactions for players during the event period.
  * @URL https://eu.4gameforum.com/threads/621704/
  * @author vGodFather
  */
@@ -491,6 +493,11 @@ public class MerrySquashmas extends LongTimeEvent
 	};
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code MerrySquashmas} event.<br>
+	 * This constructor registers all required IDs for attacks, kills, and spawns.<br>
+	 * It also sets up the manager NPC and its associated dialogue.
+	 */
 	public MerrySquashmas()
 	{
 		addAttackId(SQUASH_LIST);
@@ -504,6 +511,12 @@ public class MerrySquashmas extends LongTimeEvent
 		addTalkId(MANAGER);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It immobilizes the {@code Npc} and disables its core AI.<br>
+	 * If the {@code Npc} ID is in the large squash list, it becomes invincible.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -515,6 +528,15 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} attacks an {@code Npc}.<br>
+	 * It checks if the attacker is using a specific weapon to deal damage.<br>
+	 * If the requirements are not met, the {@code Npc} becomes invincible.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt by the attack.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -534,12 +556,23 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles logic when a player uses a specific skill on an {@code Npc}.<br>
+	 * This method checks if the {@code Skill} used is the Snowy Nectar skill.<br>
+	 * It triggers random spawns for specific squash types based on the target ID.
+	 * @param npc The {@code Npc} being targeted by the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object used in the action.
+	 * @param targets A collection of {@code WorldObject} entities hit by the skill.
+	 * @param isPet Whether the skill was cast by a pet.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isPet)
 	{
-		if (SQUASH_LIST.contains(npc.getId()) && (skill.getId() == SNOWY_NECTAR_SKILL))
+		final int npcId = npc.getId();
+		if (SQUASH_LIST.contains(npcId) && (skill.getId() == SNOWY_NECTAR_SKILL))
 		{
-			switch (npc.getId())
+			switch (npcId)
 			{
 				case 13399: // Snowy Squash Seed
 				{
@@ -555,6 +588,14 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It checks if the {@code Npc} belongs to the squash list.<br>
+	 * If it does, it triggers the item drop logic for the {@code killer}.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Indicates if the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -564,12 +605,26 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the filename of the dialogue to be displayed.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles the logic for dropping items from a monster.<br>
+	 * It checks the {@code mob} ID against the drop list.<br>
+	 * Items are dropped based on specific probabilities and crystal types.
+	 * @param mob The {@code Npc} that will drop the item.
+	 * @param player The {@code Player} who receives the dropped item.
+	 */
 	private void dropItem(Npc mob, Player player)
 	{
 		final int npcId = mob.getId();
@@ -600,6 +655,15 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the random spawning logic for an {@code Npc}.<br>
+	 * It determines which type of NPC to spawn based on a random percentage.<br>
+	 * If no spawn occurs, it triggers specific text for the {@code Npc}.
+	 * @param low The ID used for low-tier spawns.
+	 * @param medium The ID used for medium-tier spawns.
+	 * @param high The ID used for high-tier spawns.
+	 * @param npc The {@code Npc} instance to modify or use as a reference.
+	 */
 	private void randomSpawn(int low, int medium, int high, Npc npc)
 	{
 		final int _random = getRandom(100);
@@ -622,6 +686,12 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method handles the random broadcast of Chrono-related text.<br>
+	 * It sends a {@code CreatureSay} packet to all players if a random check passes.<br>
+	 * The message is selected from the {@code _CHRONO_TEXT} list.
+	 * @param npc The {@code Npc} instance that will broadcast the message.
+	 */
 	private void ChronoText(Npc npc)
 	{
 		if (getRandom(100) < 20)
@@ -630,6 +700,12 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method handles the random display of text for NPCs.<br>
+	 * It checks if a random number is less than {@code 20}.<br>
+	 * If successful, it broadcasts a random message from the {@code _NOCHRONO_TEXT} list.
+	 * @param npc The {@code Npc} object that will broadcast the text.
+	 */
 	private void noChronoText(Npc npc)
 	{
 		if (getRandom(100) < 20)
@@ -638,6 +714,12 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method handles the random display of dialogue for an {@code Npc}.<br>
+	 * It broadcasts a random message from the nectar text list.<br>
+	 * The message appears with a 30% chance.
+	 * @param npc The {@code Npc} instance that will broadcast the text.
+	 */
 	private void nectarText(Npc npc)
 	{
 		if (getRandom(100) < 30)
@@ -646,12 +728,24 @@ public class MerrySquashmas extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Spawns a new NPC at the current location.<br>
+	 * This method schedules a new {@code Npc} to appear after a delay.<br>
+	 * It then removes the current {@code Npc} from the world.
+	 * @param npcId The unique identifier for the next NPC type to spawn.
+	 * @param npc The current {@code Npc} instance that needs to be deleted.
+	 */
 	private void spawnNext(int npcId, Npc npc)
 	{
 		addSpawn(npcId, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 60000);
 		npc.deleteMe();
 	}
 	
+	/**
+	 * This is the entry point for the {@code MerrySquashmas} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MerrySquashmas();

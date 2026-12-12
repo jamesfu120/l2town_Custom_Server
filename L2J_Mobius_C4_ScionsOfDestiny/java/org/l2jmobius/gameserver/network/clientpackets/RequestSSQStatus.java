@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
 import org.l2jmobius.gameserver.network.serverpackets.SSQStatus;
 
 /**
- * Seven Signs Record Update Request packet type id 0xc7 format: cc
+ * This packet handles the request to update the status of a {@code SevenSigns} record.<br>
+ * It is used by the client to synchronize current sign data with the server.
  * @author Tempy
  */
 public class RequestSSQStatus extends ClientPacket

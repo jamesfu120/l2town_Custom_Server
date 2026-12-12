@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * Chef Monkey Event
+ * Handles the logic for the {@code ChefMonkeyEvent} world event.<br>
+ * This class manages the lifecycle and mechanics of the monkey chef activity.
  * @URL https://eu.4gameforum.com/threads/603119/
  * @author Mobius
  */
@@ -34,6 +35,11 @@ public class ChefMonkeyEvent extends LongTimeEvent
 	// NPC
 	private static final int CHEF_MONKEY = 34292;
 	
+	/**
+	 * Private constructor for the {@code ChefMonkeyEvent} class.<br>
+	 * This constructor initializes the event with required NPC IDs.<br>
+	 * It is not intended to be called from outside this class.
+	 */
 	private ChefMonkeyEvent()
 	{
 		addStartNpc(CHEF_MONKEY);
@@ -41,12 +47,24 @@ public class ChefMonkeyEvent extends LongTimeEvent
 		addTalkId(CHEF_MONKEY);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which dialogue file should be displayed.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34292-01.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ChefMonkeyEvent} class.<br>
+	 * It initializes a new instance of the event to start the process.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ChefMonkeyEvent();

@@ -70,7 +70,7 @@ public final class Q10533_OrfensAmbition extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "disciple_bacon_q10533_04.htm";

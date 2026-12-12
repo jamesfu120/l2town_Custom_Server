@@ -25,12 +25,18 @@ import org.l2jmobius.loginserver.enums.PlayFailReason;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * @version $Revision: 1.2.4.1 $ $Date: 2005/03/27 15:30:11 $
+ * This packet is sent to the client when a login attempt fails.<br>
+ * It contains the specific reason for the failure as defined by {@code PlayFailReason}.
  */
 public class PlayFail extends LoginServerPacket
 {
 	private final PlayFailReason _reason;
 	
+	/**
+	 * Creates a new {@code PlayFail} packet.<br>
+	 * This packet informs the client why they cannot start playing.
+	 * @param reason The specific {@code PlayFailReason} for the failure.
+	 */
 	public PlayFail(PlayFailReason reason)
 	{
 		_reason = reason;

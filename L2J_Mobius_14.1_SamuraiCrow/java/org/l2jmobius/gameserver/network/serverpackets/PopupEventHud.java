@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class handles the server packet for displaying event-related HUD elements to the client.<br>
+ * It is used to notify the player about active events or specific UI overlays.
  * @author Mobius
  */
 public class PopupEventHud extends ServerPacket
@@ -48,6 +50,12 @@ public class PopupEventHud extends ServerPacket
 	private final int _id;
 	private final boolean _enabled;
 	
+	/**
+	 * Creates a new instance of {@code PopupEventHud}.<br>
+	 * This constructor initializes the event ID and its active status.
+	 * @param id The unique identifier for the popup event.
+	 * @param enabled Whether the popup event is currently active.
+	 */
 	public PopupEventHud(int id, boolean enabled)
 	{
 		_id = id;

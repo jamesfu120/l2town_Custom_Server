@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the client request to occupy a special slot in the Aden Laboratory.<br>
+ * This packet is processed by {@code AdenLaboratoryManager} to manage laboratory interactions.
  * @author SaltyMike
  */
 public class RequestAdenLabSpecialSlot extends ClientPacket

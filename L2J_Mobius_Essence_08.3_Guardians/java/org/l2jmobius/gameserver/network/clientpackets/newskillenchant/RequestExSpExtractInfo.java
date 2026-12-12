@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.newskillenchant.ExSpExtractInfo;
 
 /**
+ * This packet is sent by the client to request information regarding Ex Sp extraction.<br>
+ * It allows the server to provide necessary details for the extraction process.
  * @author Serenitty
  */
 public class RequestExSpExtractInfo extends ClientPacket

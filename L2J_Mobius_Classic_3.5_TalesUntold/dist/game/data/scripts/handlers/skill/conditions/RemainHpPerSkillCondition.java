@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillConditionPercentType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a {@code Creature} has a minimum amount of health remaining.<br>
+ * This condition can be evaluated as a fixed value or a percentage of the maximum health.
  * @author UnAfraid, Mobius
  */
 public class RemainHpPerSkillCondition implements ISkillCondition
@@ -37,6 +39,11 @@ public class RemainHpPerSkillCondition implements ISkillCondition
 	private final SkillConditionPercentType _percentType;
 	private final SkillConditionAffectType _affectType;
 	
+	/**
+	 * Creates a new condition based on remaining health.<br>
+	 * It initializes the required amount and types from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public RemainHpPerSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount");
@@ -44,6 +51,15 @@ public class RemainHpPerSkillCondition implements ISkillCondition
 		_affectType = params.getEnum("affectType", SkillConditionAffectType.class);
 	}
 	
+	/**
+	 * Checks if the skill can be used based on health requirements.<br>
+	 * It validates the current HP percentage of either the {@code caster} or the {@code target}.<br>
+	 * The check depends on the configured affect type and amount.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the health conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

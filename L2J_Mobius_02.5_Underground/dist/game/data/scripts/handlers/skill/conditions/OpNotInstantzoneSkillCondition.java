@@ -23,14 +23,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill is not an instant zone skill.<br>
+ * This condition ensures that the skill does not affect a specific area instantly.
  * @author UnAfraid
  */
 public class OpNotInstantzoneSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if a skill is not an instant zone effect.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpNotInstantzoneSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method verifies if the {@code caster} has an instance ID of {@code 0}.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

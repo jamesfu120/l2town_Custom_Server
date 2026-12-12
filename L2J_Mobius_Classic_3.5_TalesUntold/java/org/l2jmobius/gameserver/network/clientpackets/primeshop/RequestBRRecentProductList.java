@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets.primeshop;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request a list of recently viewed products from the Prime Shop.<br>
+ * It allows the game server to identify which items the player has interacted with recently.
  * @author Gnacik, UnAfraid
  */
 public class RequestBRRecentProductList extends ClientPacket

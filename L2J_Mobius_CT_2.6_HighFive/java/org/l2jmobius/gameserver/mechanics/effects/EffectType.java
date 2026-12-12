@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.effects;
 
 /**
- * Effect types.
+ * Defines the different categories of effects available in the game.<br>
+ * This enum is used to classify various mechanics and status changes.
  * @author nBd
  */
 public enum EffectType

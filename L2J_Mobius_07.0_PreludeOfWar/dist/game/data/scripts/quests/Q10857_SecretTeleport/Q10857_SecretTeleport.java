@@ -32,7 +32,7 @@ import quests.Q10856_SuperionAppears.Q10856_SuperionAppears;
 /**
  * Secret Teleport (10857)
  * @URL https://l2wiki.com/Secret_Teleport
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10857_SecretTeleport extends Quest
 {
@@ -98,12 +98,22 @@ public class Q10857_SecretTeleport extends Quest
 			}
 			case "34222-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34243-03.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;

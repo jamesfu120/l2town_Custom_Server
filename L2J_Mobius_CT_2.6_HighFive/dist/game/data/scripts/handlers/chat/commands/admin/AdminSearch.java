@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
+ * Handles the admin command for searching items within the game database.<br>
+ * It allows administrators to find specific {@code ItemTemplate} data using search queries.
  * @author CostyKiller
  */
 public class AdminSearch implements IAdminCommandHandler
@@ -44,6 +46,13 @@ public class AdminSearch implements IAdminCommandHandler
 		"admin_search"
 	};
 	
+	/**
+	 * Processes the admin search command.<br>
+	 * It handles searching for items and navigating pages.
+	 * @param command The raw command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -82,6 +91,14 @@ public class AdminSearch implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Displays the search results to a player.<br>
+	 * It filters items based on the provided text and handles pagination.<br>
+	 * The result is sent as an {@code NpcHtmlMessage}.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param text The search query used to filter item names.
+	 * @param page The current page number to display.
+	 */
 	private void results(Player player, String text, int page)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(0);
@@ -145,6 +162,13 @@ public class AdminSearch implements IAdminCommandHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * This method retrieves the grade of an item.<br>
+	 * It returns a formatted HTML string based on the crystal type.<br>
+	 * If no specific crystal type matches, it returns the default grade value.
+	 * @param item The {@code ItemTemplate} to check for its grade.
+	 * @return A formatted {@code String} representing the item grade.
+	 */
 	private String getItemGrade(ItemTemplate item)
 	{
 		switch (item.getCrystalType())
@@ -188,6 +212,14 @@ public class AdminSearch implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * This method wraps a specific part of a string in an HTML font tag.<br>
+	 * It highlights the portion of {@code name} that matches the provided {@code text}.<br>
+	 * The resulting string uses the {@code LEVEL} color code.
+	 * @param text The substring to search for within the name.
+	 * @param name The full name string to be modified.
+	 * @return A new string containing the formatted HTML tags.
+	 */
 	private String getFontedWord(String text, String name)
 	{
 		final int position = name.toLowerCase().indexOf(text.toLowerCase());
@@ -198,6 +230,11 @@ public class AdminSearch implements IAdminCommandHandler
 		return str.toString();
 	}
 	
+	/**
+	 * Returns the list of available admin search commands.<br>
+	 * This method provides the strings used to identify valid inputs.
+	 * @return An array of {@code String} containing all registered commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

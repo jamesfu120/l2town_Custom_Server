@@ -21,33 +21,53 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code Ride} skill effect.<br>
+ * This class manages how a creature interacts with mounts or vehicles during travel.
  * @author Liamxroy
  */
 public class Ride extends AbstractEffect
 {
 	private final int _npcId;
 	
-	public Ride(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Ride} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also extracts the {@code npcId} from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Ride(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_npcId = params.getInt("npcId", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It checks if the {@code effected} creature is a player.<br>
+	 * If it is a player, they are mounted on an NPC.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effected.isPlayer())
 		{

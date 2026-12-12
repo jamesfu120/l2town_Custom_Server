@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLo
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrBroadcastEventState;
 
+/**
+ * Handles the logic for the {@code LoversJubilee} long-term event.<br>
+ * This class manages the progression and state of the jubilee activities.
+ */
 public class LoversJubilee extends LongTimeEvent
 {
 	// NPC
@@ -59,6 +63,10 @@ public class LoversJubilee extends LongTimeEvent
 	private static final int ONE_ROSE_PRICE = 500;
 	private static final int TEN_ROSES_PRICE = 5000;
 	
+	/**
+	 * Initializes the {@code LoversJubilee} event.<br>
+	 * Registers the starting NPC and required talk IDs.
+	 */
 	private LoversJubilee()
 	{
 		addStartNpc(ROSALIA);
@@ -66,6 +74,14 @@ public class LoversJubilee extends LongTimeEvent
 		addTalkId(ROSALIA);
 	}
 	
+	/**
+	 * Handles specific event logic for the Lovers Jubilee quest.<br>
+	 * It processes item rewards and checks player inventory based on the provided event ID.
+	 * @param event The unique identifier for the quest action to perform.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} performing the action.
+	 * @return The filename of the HTML text to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -252,12 +268,25 @@ public class LoversJubilee extends LongTimeEvent
 		return htmtext;
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * This method returns the filename of the dialogue to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "4305-001.htm";
 	}
 	
+	/**
+	 * This method handles the logic when a player logs into the game.<br>
+	 * It checks if the event is currently active.<br>
+	 * If active, it sends a broadcast packet to the player.
+	 * @param event The {@code OnPlayerLogin} event object containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -268,6 +297,11 @@ public class LoversJubilee extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code LoversJubilee} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LoversJubilee();

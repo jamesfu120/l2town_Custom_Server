@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.managers.PetitionManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * This class handles commands for GMs to respond to petitions.
+ * This class handles administrative commands for Game Masters.<br>
+ * It allows GMs to manage and respond to player petitions via the {@code PetitionManager}.
  * @author Tempy
  */
 public class AdminPetition implements IAdminCommandHandler
@@ -38,6 +39,14 @@ public class AdminPetition implements IAdminCommandHandler
 		"admin_force_peti"
 	};
 	
+	/**
+	 * Processes administrative commands related to player petitions.<br>
+	 * This method handles viewing, accepting, rejecting, and resetting petitions.<br>
+	 * It also allows for forcing a petition on a targeted player.
+	 * @param command The full command string sent by the administrator.
+	 * @param activeChar The {@code Player} object who is executing the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -125,6 +134,11 @@ public class AdminPetition implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid strings for petition management.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

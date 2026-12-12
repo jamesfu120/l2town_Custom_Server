@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the enchantment process for Hero Books.<br>
+ * It informs the client about the results of an enchantment attempt.
  * @author Index
  */
 public class ExHeroBookEnchant extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * This method creates a new {@code ExHeroBookEnchant} packet.<br>
+	 * It stores the enchantment result provided by the caller.
+	 * @param result The integer value representing the outcome of the enchantment.
+	 */
 	public ExHeroBookEnchant(int result)
 	{
 		_result = result;

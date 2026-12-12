@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a damage limit effect to a character.<br>
+ * It modifies the maximum amount of damage that can be dealt by an action.
  * @author Sdw
  */
 public class GetDamageLimit extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code GetDamageLimit} effect.<br>
+	 * This constructor initializes the effect using the provided stats.<br>
+	 * It applies changes to the {@code Stat.DAMAGE_LIMIT} stat.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public GetDamageLimit(StatSet params)
 	{
 		super(params, Stat.DAMAGE_LIMIT);

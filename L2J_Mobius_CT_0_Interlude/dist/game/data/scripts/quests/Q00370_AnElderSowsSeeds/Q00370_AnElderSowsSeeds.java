@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * An Elder Sows Seeds (370)
+ */
 public class Q00370_AnElderSowsSeeds extends Quest
 {
 	// NPC
@@ -75,6 +78,11 @@ public class Q00370_AnElderSowsSeeds extends Quest
 		{
 			case "30612-3.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 28))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -93,6 +101,11 @@ public class Q00370_AnElderSowsSeeds extends Quest
 			}
 			case "30612-9.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

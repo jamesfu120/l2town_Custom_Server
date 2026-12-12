@@ -24,24 +24,44 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Change Face effect implementation.
+ * This class handles the logic for the {@code ChangeFace} skill effect.<br>
+ * It manages the visual transformation of a character's appearance.
  * @author Zoey76
  */
 public class ChangeFace extends AbstractEffect
 {
 	private final int _value;
 	
+	/**
+	 * Creates a new instance of the {@code ChangeFace} effect.<br>
+	 * It initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ChangeFace(StatSet params)
 	{
 		_value = params.getInt("value", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the face change effect immediately.<br>
+	 * This method updates the appearance of a {@code Creature} if it is a player.<br>
+	 * It broadcasts the updated information to other players.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

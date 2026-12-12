@@ -28,12 +28,20 @@ import java.util.logging.LogRecord;
 
 import org.l2jmobius.commons.util.StringUtil;
 
+/**
+ * Formats log messages for file output.
+ */
 public class FileLogFormatter extends Formatter
 {
 	private static final String TAB = "\t";
 	
 	private static final DateTimeFormatter _dateFormat = DateTimeFormatter.ofPattern("yyyy.MM.dd HH:mm:ss,SSS");
 	
+	/**
+	 * Formats a log record into a tab-separated file entry of timestamp, level, thread id, logger name and message.
+	 * @param record the log record to format
+	 * @return the formatted log entry
+	 */
 	@Override
 	public String format(LogRecord record)
 	{

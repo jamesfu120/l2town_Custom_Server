@@ -21,7 +21,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -29,29 +29,51 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mute effect implementation.
+ * This class handles the {@code Mute} status effect.<br>
+ * It prevents a {@code Creature} from using skills or performing actions while active.
  */
 public class Mute extends AbstractEffect
 {
-	public Mute(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Mute(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * It returns the value associated with {@code EffectFlag.MUTED}.
+	 * @return The integer mask representing the mute flag.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.MUTED.getMask();
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MUTE;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It stops the target from casting any spells.<br>
+	 * It also notifies the target's AI that they are muted.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.abortCast();
 		effected.getAI().notifyActionMuted();

@@ -1,37 +1,381 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_02" minZ="-3760" maxZ="-3360">
+				<node x="24708" y="48192" />
+				<node x="29288" y="49288" />
+				<node x="29812" y="50876" />
+				<node x="26996" y="53284" />
+				<node x="23660" y="53552" />
+				<node x="22228" y="49220" />
+			</territory>
+		</territories>
+		<npc id="20013" count="2" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20473" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_02s" minZ="-3621" maxZ="-3321">
+				<node x="23468" y="49748" />
+				<node x="25588" y="50092" />
+				<node x="26440" y="51980" />
+				<node x="24172" y="51904" />
+			</territory>
+		</territories>
+		<npc id="20013" count="1" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_10" minZ="-3804" maxZ="-3504">
+				<node x="15196" y="50020" />
+				<node x="20712" y="52396" />
+				<node x="22032" y="54148" />
+				<node x="13700" y="54884" />
+				<node x="12552" y="53080" />
+				<node x="13200" y="51224" />
+			</territory>
+		</territories>
+		<npc id="20013" count="1" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="1" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20472" count="1" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_11" minZ="-3744" maxZ="-3344">
+				<node x="9728" y="53812" />
+				<node x="12460" y="53076" />
+				<node x="14072" y="55428" />
+				<node x="11040" y="59600" />
+				<node x="8452" y="58332" />
+			</territory>
+		</territories>
+		<npc id="20019" count="3" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20308" count="5" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_11s" minZ="-3712" maxZ="-3412">
+				<node x="9892" y="54772" />
+				<node x="11104" y="53684" />
+				<node x="12000" y="54848" />
+				<node x="10868" y="56616" />
+			</territory>
+		</territories>
+		<npc id="20019" count="1" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="1" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_12" minZ="-3700" maxZ="-3300">
+				<node x="2780" y="59360" />
+				<node x="6188" y="57296" />
+				<node x="11072" y="59652" />
+				<node x="6224" y="63080" />
+			</territory>
+		</territories>
+		<npc id="20308" count="1" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="1" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_18" minZ="-3792" maxZ="-3392">
+				<node x="24444" y="62088" />
+				<node x="28100" y="60940" />
+				<node x="29100" y="65300" />
+				<node x="25144" y="65264" />
+			</territory>
+		</territories>
+		<npc id="20472" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+		<npc id="20473" count="6" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_18s" minZ="-3724" maxZ="-3524">
+				<node x="25128" y="63632" />
+				<node x="26800" y="62196" />
+				<node x="27776" y="63396" />
+				<node x="26724" y="64908" />
+			</territory>
+		</territories>
+		<npc id="20509" count="3" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_19" minZ="-3728" maxZ="-3328">
+				<node x="23352" y="55320" />
+				<node x="28100" y="60916" />
+				<node x="24468" y="62076" />
+				<node x="21428" y="58564" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="4" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20472" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_19s" minZ="-3652" maxZ="-3352">
+				<node x="23300" y="58256" />
+				<node x="25180" y="58048" />
+				<node x="26728" y="59872" />
+				<node x="24956" y="60272" />
+			</territory>
+		</territories>
+		<npc id="20013" count="1" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20472" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_20" minZ="-3668" maxZ="-3168">
+				<node x="15564" y="55744" />
+				<node x="23220" y="55496" />
+				<node x="21412" y="58540" />
+				<node x="13952" y="58876" />
+				<node x="12616" y="58324" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="4" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="2" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20472" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_20s" minZ="-3600" maxZ="-3300">
+				<node x="18556" y="56248" />
+				<node x="19584" y="57448" />
+				<node x="17204" y="58464" />
+				<node x="16180" y="56244" />
+			</territory>
+		</territories>
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_21" minZ="-3676" maxZ="-3276">
+				<node x="12588" y="58332" />
+				<node x="13904" y="58872" />
+				<node x="12968" y="61688" />
+				<node x="11192" y="60712" />
+			</territory>
+		</territories>
+		<npc id="20019" count="3" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20460" count="2" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_22" minZ="-3844" maxZ="-3444">
+				<node x="7516" y="62884" />
+				<node x="11188" y="60736" />
+				<node x="12948" y="61712" />
+				<node x="10568" y="65244" />
+				<node x="5868" y="65212" />
+			</territory>
+		</territories>
+		<npc id="20036" count="5" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20308" count="3" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="2" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_22s" minZ="-3756" maxZ="-3456">
+				<node x="9200" y="62864" />
+				<node x="10076" y="62928" />
+				<node x="10280" y="63780" />
+				<node x="9448" y="64308" />
+				<node x="8876" y="63800" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="3" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_23" minZ="-3812" maxZ="-3412">
+				<node x="28920" y="60188" />
+				<node x="32524" y="58916" />
+				<node x="32560" y="65280" />
+				<node x="30040" y="65284" />
+			</territory>
+		</territories>
+		<npc id="20471" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior -->
+		<npc id="20473" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+		<npc id="20509" count="4" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_23s" minZ="-3668" maxZ="-3368">
+				<node x="30580" y="60492" />
+				<node x="32244" y="60744" />
+				<node x="31996" y="63084" />
+				<node x="30360" y="63228" />
+			</territory>
+		</territories>
+		<npc id="20471" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Warrior -->
+		<npc id="20473" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_24" minZ="-3764" maxZ="-3214">
+				<node x="29876" y="51948" />
+				<node x="32476" y="52484" />
+				<node x="32536" y="58928" />
+				<node x="28432" y="60296" />
+				<node x="24856" y="55652" />
+			</territory>
+		</territories>
+		<npc id="20471" count="6" respawnTime="15sec" /> <!-- Kaboo Orc Warrior -->
+		<npc id="20473" count="7" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_241s" minZ="-3540" maxZ="-3140">
+				<node x="26612" y="57152" />
+				<node x="28340" y="56928" />
+				<node x="29132" y="57744" />
+				<node x="28316" y="59252" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_242s" minZ="-3428" maxZ="-3128">
+				<node x="27792" y="53568" />
+				<node x="29972" y="53808" />
+				<node x="27756" y="55240" />
+				<node x="26708" y="55092" />
+			</territory>
+		</territories>
+		<npc id="20472" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_243s" minZ="-3672" maxZ="-3372">
+				<node x="31116" y="54492" />
+				<node x="32228" y="54768" />
+				<node x="32228" y="58068" />
+				<node x="31324" y="57548" />
+			</territory>
+		</territories>
+		<npc id="20509" count="3" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_01" minZ="-3792" maxZ="-3592">
+				<node x="5676" y="66908" />
+				<node x="5736" y="65692" />
+				<node x="10336" y="65788" />
+				<node x="7800" y="67508" />
+			</territory>
+		</territories>
+		<npc id="20036" count="2" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="3" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_02" minZ="-3816" maxZ="-3516">
+				<node x="300" y="65740" />
+				<node x="5000" y="65724" />
+				<node x="5092" y="66820" />
+				<node x="208" y="69640" />
+			</territory>
+		</territories>
+		<npc id="20466" count="1" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_03" minZ="-3540" maxZ="-3240">
+				<node x="5184" y="69420" />
+				<node x="8224" y="69864" />
+				<node x="8464" y="71056" />
+				<node x="5728" y="74060" />
+			</territory>
+		</territories>
+		<npc id="20036" count="5" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="4" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_04" minZ="-3892" maxZ="-3392">
+				<node x="424" y="72732" />
+				<node x="4356" y="69788" />
+				<node x="2920" y="74056" />
+				<node x="264" y="74820" />
+			</territory>
+		</territories>
+		<npc id="20036" count="2" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="2" respawnTime="15sec" /> <!-- Lirein Elder -->
+		<npc id="20466" count="3" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_05" minZ="-3872" maxZ="-3572">
+				<node x="3612" y="73264" />
+				<node x="4676" y="73120" />
+				<node x="5712" y="75844" />
+				<node x="4052" y="75508" />
+			</territory>
+		</territories>
+		<npc id="20036" count="2" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="2" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_06" minZ="-3884" maxZ="-3584">
+				<node x="232" y="75708" />
+				<node x="3380" y="75140" />
+				<node x="2492" y="79916" />
+				<node x="276" y="77908" />
+			</territory>
+		</territories>
+		<npc id="20036" count="2" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="4" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_07" minZ="-3700" maxZ="-3500">
+				<node x="4728" y="75656" />
+				<node x="5676" y="75868" />
+				<node x="5348" y="78796" />
+				<node x="3704" y="78528" />
+			</territory>
+		</territories>
+		<npc id="20044" count="3" respawnTime="15sec" /> <!-- Lirein Elder -->
+		<npc id="20466" count="3" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_08" minZ="-3664" maxZ="-3364">
+				<node x="3736" y="78528" />
+				<node x="5336" y="78796" />
+				<node x="7104" y="84200" />
+				<node x="4376" y="85876" />
+				<node x="3216" y="81580" />
+			</territory>
+		</territories>
+		<npc id="20044" count="7" respawnTime="15sec" /> <!-- Lirein Elder -->
+		<npc id="20466" count="7" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_08s" minZ="-3644" maxZ="-3344">
+				<node x="4372" y="82036" />
+				<node x="5380" y="82076" />
+				<node x="5380" y="83892" />
+				<node x="4232" y="83340" />
+			</territory>
+		</territories>
+		<npc id="20044" count="1" respawnTime="15sec" /> <!-- Lirein Elder -->
+		<npc id="20466" count="2" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
 	<spawn name="ElvenFortress">
 		<group>
-			<npc id="20013" x="13812" y="58199" z="-3336" heading="27350" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="17916" y="57524" z="-3472" heading="65482" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="18369" y="53964" z="-3608" heading="33290" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="18446" y="56003" z="-3544" heading="37153" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="21761" y="58353" z="-3480" heading="41875" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="23426" y="58016" z="-3400" heading="41451" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="23759" y="58016" z="-3400" heading="2430" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="24431" y="51503" z="-3352" heading="45184" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="24881" y="53284" z="-3456" heading="32969" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="26207" y="59491" z="-3552" heading="20503" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="26934" y="52853" z="-3336" heading="21863" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="27872" y="57276" z="-3240" heading="30271" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="28754" y="57624" z="-3320" heading="1282" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="28754" y="57740" z="-3344" heading="2096" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20019" x="10371" y="55580" z="-3432" heading="13534" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="12136" y="55836" z="-3464" heading="46817" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="12407" y="60503" z="-3512" heading="36582" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="12424" y="60482" z="-3520" heading="31618" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="12812" y="58499" z="-3352" heading="29867" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="15175" y="53793" z="-3656" heading="32862" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="16856" y="57524" z="-3456" heading="60977" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="17503" y="57219" z="-3472" heading="36201" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="18446" y="56172" z="-3520" heading="25684" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="20036" y="58031" z="-3512" heading="8707" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="22760" y="57342" z="-3360" heading="10348" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="24425" y="56668" z="-3488" heading="50865" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="24758" y="58353" z="-3416" heading="7385" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="25424" y="61049" z="-3528" heading="4994" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="9166" y="57923" z="-3408" heading="2857" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="9718" y="58017" z="-3352" heading="59572" respawnTime="60sec" /> <!-- Dryad Elder -->
 			<npc id="20033" x="12897" y="76729" z="-4272" heading="18483" respawnTime="60sec" /> <!-- Shade Horror -->
 			<npc id="20033" x="13071" y="76382" z="-4224" heading="20915" respawnTime="60sec" /> <!-- Shade Horror -->
 			<npc id="20033" x="13116" y="76814" z="-4272" heading="17981" respawnTime="60sec" /> <!-- Shade Horror -->
@@ -50,24 +394,6 @@
 			<npc id="20033" x="19623" y="79624" z="-4384" heading="22744" respawnTime="60sec" /> <!-- Shade Horror -->
 			<npc id="20033" x="20142" y="75676" z="-4384" heading="46604" respawnTime="60sec" /> <!-- Shade Horror -->
 			<npc id="20033" x="20304" y="75646" z="-4384" heading="15586" respawnTime="60sec" /> <!-- Shade Horror -->
-			<npc id="20036" x="10311" y="62901" z="-3544" heading="37890" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="11361" y="61728" z="-3552" heading="15292" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="11614" y="62562" z="-3624" heading="4522" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="2430" y="75378" z="-3624" heading="64754" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="2508" y="71294" z="-3592" heading="5444" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="2744" y="78472" z="-3592" heading="41954" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="2916" y="73051" z="-3648" heading="62104" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="4767" y="74072" z="-3680" heading="34418" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="5187" y="74480" z="-3640" heading="15283" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="6004" y="71044" z="-3328" heading="29325" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="6467" y="66881" z="-3632" heading="49413" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="6496" y="71044" z="-3352" heading="19315" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="6660" y="69652" z="-3408" heading="57352" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="6660" y="71276" z="-3376" heading="56966" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="6930" y="64786" z="-3616" heading="59255" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="6980" y="66428" z="-3672" heading="36856" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="8136" y="70116" z="-3416" heading="37646" respawnTime="60sec" /> <!-- Lirein -->
-			<npc id="20036" x="8667" y="62799" z="-3520" heading="44975" respawnTime="60sec" /> <!-- Lirein -->
 			<npc id="20040" x="12468" y="80035" z="-4080" heading="39908" respawnTime="60sec" /> <!-- Sukar Ratman -->
 			<npc id="20040" x="12471" y="75531" z="-4176" heading="31218" respawnTime="60sec" /> <!-- Sukar Ratman -->
 			<npc id="20040" x="12549" y="77773" z="-4176" heading="25301" respawnTime="60sec" /> <!-- Sukar Ratman -->
@@ -84,23 +410,6 @@
 			<npc id="20040" x="15217" y="80810" z="-4096" heading="18954" respawnTime="60sec" /> <!-- Sukar Ratman -->
 			<npc id="20040" x="15294" y="81635" z="-4096" heading="27611" respawnTime="60sec" /> <!-- Sukar Ratman -->
 			<npc id="20044" x="20886" y="71546" z="-3184" heading="8903" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="2508" y="72047" z="-3512" heading="17482" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="2508" y="72800" z="-3568" heading="41887" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="2587" y="79186" z="-3584" heading="37156" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="2744" y="75854" z="-3608" heading="34897" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="2744" y="76806" z="-3600" heading="37525" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="2901" y="75854" z="-3632" heading="4601" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="3992" y="80363" z="-3504" heading="53911" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="4403" y="83324" z="-3376" heading="34824" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="4574" y="78895" z="-3536" heading="46262" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="4782" y="77069" z="-3616" heading="46716" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="4880" y="78011" z="-3600" heading="8078" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="4978" y="77383" z="-3608" heading="6296" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="5156" y="81097" z="-3624" heading="4712" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="5350" y="79262" z="-3592" heading="57513" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="5350" y="80363" z="-3640" heading="27277" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="5932" y="81831" z="-3568" heading="64715" respawnTime="60sec" /> <!-- Lirein Elder -->
-			<npc id="20044" x="6320" y="82932" z="-3504" heading="17557" respawnTime="60sec" /> <!-- Lirein Elder -->
 			<npc id="20047" x="13084" y="80102" z="-4080" heading="55021" respawnTime="60sec" /> <!-- Sukar Ratman Captain -->
 			<npc id="20047" x="13280" y="78568" z="-4096" heading="34956" respawnTime="60sec" /> <!-- Sukar Ratman Captain -->
 			<npc id="20047" x="13319" y="80568" z="-4096" heading="12748" respawnTime="60sec" /> <!-- Sukar Ratman Captain -->
@@ -112,25 +421,6 @@
 			<npc id="20047" x="13898" y="80168" z="-4080" heading="2777" respawnTime="60sec" /> <!-- Sukar Ratman Captain -->
 			<npc id="20047" x="14128" y="80302" z="-4080" heading="36371" respawnTime="60sec" /> <!-- Sukar Ratman Captain -->
 			<npc id="20047" x="14164" y="80185" z="-4080" heading="36904" respawnTime="60sec" /> <!-- Sukar Ratman Captain -->
-			<npc id="20308" x="10378" y="59526" z="-3320" heading="3054" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="11005" y="61397" z="-3480" heading="46912" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="11331" y="58625" z="-3336" heading="41574" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="11603" y="55390" z="-3464" heading="47002" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="12183" y="60586" z="-3504" heading="12909" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="12407" y="61338" z="-3560" heading="54714" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="12693" y="53794" z="-3568" heading="19895" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="13249" y="55208" z="-3496" heading="60722" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="4347" y="75296" z="-3760" heading="65187" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="4872" y="73664" z="-3632" heading="21291" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="6332" y="70812" z="-3344" heading="33847" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="6660" y="71044" z="-3368" heading="22837" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="7026" y="64015" z="-3536" heading="42439" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="7540" y="67312" z="-3656" heading="43629" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="7780" y="66520" z="-3664" heading="17017" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="9197" y="58317" z="-3400" heading="19027" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="9296" y="63800" z="-3592" heading="25018" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="9704" y="63721" z="-3584" heading="36244" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="9796" y="62105" z="-3496" heading="61380" respawnTime="60sec" /> <!-- Hook Spider -->
 			<npc id="20336" x="36295" y="59082" z="-3624" heading="50821" respawnTime="60sec" /> <!-- Green Dryad -->
 			<npc id="20336" x="36811" y="57907" z="-3688" heading="15070" respawnTime="60sec" /> <!-- Green Dryad -->
 			<npc id="20336" x="37824" y="61054" z="-3528" heading="40595" respawnTime="60sec" /> <!-- Green Dryad -->
@@ -218,14 +508,6 @@
 			<npc id="20373" x="23863" y="77504" z="-4096" heading="3159" respawnTime="60sec" /> <!-- Baraq Orc Warrior Captain -->
 			<npc id="20373" x="24319" y="76356" z="-4096" heading="34159" respawnTime="60sec" /> <!-- Baraq Orc Warrior Captain -->
 			<npc id="20373" x="25134" y="76125" z="-4096" heading="24821" respawnTime="60sec" /> <!-- Baraq Orc Warrior Captain -->
-			<npc id="20460" x="11439" y="55042" z="-3472" heading="50731" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20460" x="11833" y="60496" z="-3464" heading="29984" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20460" x="12942" y="59581" z="-3392" heading="5942" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20460" x="16690" y="56466" z="-3520" heading="46272" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20460" x="18122" y="57048" z="-3472" heading="3194" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20460" x="18257" y="56650" z="-3464" heading="40358" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20460" x="18976" y="58369" z="-3416" heading="59532" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20460" x="20036" y="56848" z="-3488" heading="56407" respawnTime="60sec" /> <!-- Crimson Spider -->
 			<npc id="20463" x="20793" y="79569" z="-4096" heading="48683" respawnTime="60sec" /> <!-- Dungeon Skeleton Archer -->
 			<npc id="20463" x="21119" y="76845" z="-4280" heading="18236" respawnTime="60sec" /> <!-- Dungeon Skeleton Archer -->
 			<npc id="20463" x="21562" y="81257" z="-4096" heading="65273" respawnTime="60sec" /> <!-- Dungeon Skeleton Archer -->
@@ -247,37 +529,6 @@
 			<npc id="20464" x="24216" y="76349" z="-4096" heading="39617" respawnTime="60sec" /> <!-- Dungeon Skeleton Soldier -->
 			<npc id="20464" x="25347" y="81520" z="-4096" heading="11902" respawnTime="60sec" /> <!-- Dungeon Skeleton Soldier -->
 			<npc id="20464" x="25687" y="81520" z="-4096" heading="44668" respawnTime="60sec" /> <!-- Dungeon Skeleton Soldier -->
-			<npc id="20466" x="10434" y="59541" z="-3320" heading="3050" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="10956" y="61615" z="-3496" heading="8994" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="11799" y="62499" z="-3624" heading="10043" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="2160" y="68259" z="-3696" heading="56615" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="2304" y="71545" z="-3584" heading="30722" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="2508" y="71294" z="-3592" heading="46489" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="2916" y="72800" z="-3568" heading="55931" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="3604" y="80730" z="-3440" heading="29592" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="3822" y="73800" z="-3744" heading="42370" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="3992" y="82198" z="-3448" heading="41159" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="4186" y="79262" z="-3544" heading="27888" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="4194" y="78011" z="-3576" heading="22803" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="4488" y="76441" z="-3616" heading="14987" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="4574" y="83299" z="-3384" heading="1187" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="4782" y="78168" z="-3592" heading="46651" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="5156" y="79629" z="-3616" heading="62770" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="5187" y="74616" z="-3664" heading="65324" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="5350" y="80730" z="-3624" heading="23319" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="5372" y="83600" z="-3408" heading="28822" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="5544" y="80730" z="-3624" heading="36607" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="5840" y="69652" z="-3360" heading="9827" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="6320" y="83666" z="-3480" heading="32867" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="6332" y="72668" z="-3392" heading="15539" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="6375" y="67042" z="-3616" heading="29487" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="6968" y="66337" z="-3672" heading="54149" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="6988" y="70812" z="-3384" heading="55923" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="7152" y="71044" z="-3392" heading="6547" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="7195" y="66785" z="-3680" heading="12241" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="9214" y="63841" z="-3584" heading="25972" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="9948" y="63417" z="-3544" heading="58263" respawnTime="60sec" /> <!-- Pincer Spider -->
-			<npc id="20466" x="9956" y="62994" z="-3512" heading="2572" respawnTime="60sec" /> <!-- Pincer Spider -->
 			<npc id="20469" x="35596" y="54499" z="-3496" heading="47184" respawnTime="60sec" /> <!-- Kaboo Orc Archer -->
 			<npc id="20469" x="36510" y="64930" z="-3544" heading="13545" respawnTime="60sec" /> <!-- Kaboo Orc Archer -->
 			<npc id="20469" x="36557" y="64156" z="-3576" heading="16228" respawnTime="60sec" /> <!-- Kaboo Orc Archer -->
@@ -307,17 +558,6 @@
 			<npc id="20470" x="43664" y="61795" z="-3528" heading="26271" respawnTime="60sec" /> <!-- Kaboo Orc Soldier -->
 			<npc id="20470" x="45015" y="62300" z="-3496" heading="15994" respawnTime="60sec" /> <!-- Kaboo Orc Soldier -->
 			<npc id="20470" x="45252" y="62116" z="-3480" heading="63319" respawnTime="60sec" /> <!-- Kaboo Orc Soldier -->
-			<npc id="20471" x="27928" y="58620" z="-3440" heading="16843" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="28692" y="54321" z="-3272" heading="62841" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="29648" y="60188" z="-3480" heading="59830" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="29648" y="63050" z="-3720" heading="13598" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="29744" y="53725" z="-3320" heading="51121" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="29848" y="58203" z="-3376" heading="37019" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="30650" y="58332" z="-3416" heading="43308" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="30705" y="55256" z="-3344" heading="18144" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="31277" y="62752" z="-3576" heading="57508" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="31537" y="61534" z="-3536" heading="30044" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="31548" y="62647" z="-3552" heading="41818" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
 			<npc id="20471" x="33047" y="61839" z="-3576" heading="48735" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
 			<npc id="20471" x="33077" y="57616" z="-3648" heading="13283" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
 			<npc id="20471" x="33155" y="60750" z="-3632" heading="7860" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
@@ -340,48 +580,6 @@
 			<npc id="20471" x="39127" y="65241" z="-3576" heading="4243" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
 			<npc id="20471" x="41899" y="64820" z="-3648" heading="39180" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
 			<npc id="20472" x="13118" y="54666" z="-3496" heading="25284" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="14695" y="53724" z="-3616" heading="61567" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="16251" y="56241" z="-3544" heading="9905" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="16856" y="58369" z="-3320" heading="11217" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="18976" y="57862" z="-3472" heading="34854" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="21626" y="56848" z="-3368" heading="23145" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="22427" y="58016" z="-3416" heading="50034" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="23759" y="60712" z="-3488" heading="51911" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="24425" y="58690" z="-3416" heading="50206" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="25091" y="61723" z="-3528" heading="25564" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="25140" y="62248" z="-3528" heading="34896" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="25372" y="62030" z="-3520" heading="41711" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="25604" y="64646" z="-3672" heading="8886" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="26300" y="61594" z="-3520" heading="38400" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="26378" y="59935" z="-3584" heading="6027" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="26756" y="59701" z="-3560" heading="58697" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="27034" y="54979" z="-3168" heading="46089" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="27295" y="54654" z="-3240" heading="43228" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="27422" y="60712" z="-3616" heading="42233" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="27692" y="64646" z="-3592" heading="24847" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="27796" y="54401" z="-3264" heading="22750" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20473" x="24676" y="62684" z="-3544" heading="28841" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="24760" y="51380" z="-3352" heading="19996" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="25498" y="53039" z="-3336" heading="11541" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="25624" y="56118" z="-3368" heading="51317" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="26008" y="56118" z="-3264" heading="9855" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="26532" y="62902" z="-3552" heading="17194" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="26764" y="62248" z="-3552" heading="35580" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="26764" y="62466" z="-3560" heading="42744" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="26993" y="51581" z="-3440" heading="55015" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="27228" y="62684" z="-3576" heading="3055" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="27627" y="54715" z="-3224" heading="59243" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="27924" y="63338" z="-3592" heading="39372" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="28696" y="56952" z="-3232" heading="28552" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="28696" y="59871" z="-3536" heading="18165" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="29466" y="62096" z="-3696" heading="27616" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="29653" y="55386" z="-3296" heading="27740" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="30620" y="58749" z="-3424" heading="31527" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="31000" y="60556" z="-3456" heading="34681" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="31028" y="61764" z="-3544" heading="64133" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="31281" y="60006" z="-3488" heading="10445" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="31957" y="61479" z="-3560" heading="5177" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="32283" y="61949" z="-3560" heading="50850" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
 			<npc id="20504" x="15954" y="76584" z="-4384" heading="51771" respawnTime="60sec" /> <!-- Dread Soldier -->
 			<npc id="20504" x="16185" y="76952" z="-4384" heading="26425" respawnTime="60sec" /> <!-- Dread Soldier -->
 			<npc id="20504" x="17486" y="81190" z="-4352" heading="23496" respawnTime="60sec" /> <!-- Dread Soldier -->
@@ -398,16 +596,6 @@
 			<npc id="20504" x="24527" y="80973" z="-4096" heading="16907" respawnTime="60sec" /> <!-- Dread Soldier -->
 			<npc id="20504" x="25687" y="81653" z="-4096" heading="48838" respawnTime="60sec" /> <!-- Dread Soldier -->
 			<npc id="20504" x="25857" y="81710" z="-4096" heading="23739" respawnTime="60sec" /> <!-- Dread Soldier -->
-			<npc id="20509" x="25656" y="63681" z="-3576" heading="31723" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="26844" y="62331" z="-3552" heading="30489" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="27108" y="63681" z="-3568" heading="24073" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="30012" y="64004" z="-3680" heading="38666" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="31382" y="55234" z="-3480" heading="45695" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="31434" y="55121" z="-3472" heading="1648" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="31468" y="64004" z="-3704" heading="30532" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="31667" y="61722" z="-3544" heading="9608" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="31745" y="56199" z="-3536" heading="39407" respawnTime="60sec" /> <!-- Spore Fungus -->
-			<npc id="20509" x="32378" y="64640" z="-3696" heading="61157" respawnTime="60sec" /> <!-- Spore Fungus -->
 			<npc id="20509" x="33185" y="58848" z="-3648" heading="39807" respawnTime="60sec" /> <!-- Spore Fungus -->
 			<npc id="20509" x="33372" y="64803" z="-3640" heading="1278" respawnTime="60sec" /> <!-- Spore Fungus -->
 			<npc id="20509" x="33973" y="53961" z="-3504" heading="11581" respawnTime="60sec" /> <!-- Spore Fungus -->

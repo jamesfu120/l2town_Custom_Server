@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="GracianSurvivors">
+		<group>
+			<npc id="32632" x="16132" y="142821" z="-2696" heading="16384" respawnTime="60sec" /> <!-- Gracian Survivor - Dion -->
+			<npc id="32632" x="43648" y="-47742" z="-792" heading="50423" respawnTime="60sec" /> <!-- Gracian Survivor - Rune -->
+			<npc id="32632" x="82832" y="53088" z="-1488" heading="16384" respawnTime="60sec" /> <!-- Gracian Survivor - Oren -->
+			<npc id="32632" x="83659" y="148382" z="-3400" heading="32768" respawnTime="60sec" /> <!-- Gracian Survivor - Giran -->
+			<npc id="32632" x="87205" y="-143485" z="-1288" heading="16384" respawnTime="60sec" /> <!-- Gracian Survivor - Schuttgart -->
+			<npc id="32632" x="111129" y="219189" z="-3536" heading="49151" respawnTime="60sec" /> <!-- Gracian Survivor - Heine -->
+			<npc id="32632" x="147100" y="25605" z="-2008" heading="16384" respawnTime="60sec" /> <!-- Gracian Survivor - Aden -->
+			<npc id="32632" x="147843" y="-55146" z="-2728" heading="49152" respawnTime="60sec" /> <!-- Gracian Survivor - Goddard -->
+		</group>
+	</spawn>
+</list>

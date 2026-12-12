@@ -28,23 +28,43 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of craft points for a {@code Creature}.<br>
+ * It allows skills to dynamically increase or decrease the available crafting resources.
  * @author QuangNguyen
  */
 public class ModifyCraftPoints extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * This constructor initializes the effect with specific values.<br>
+	 * It extracts the amount from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public ModifyCraftPoints(StatSet params)
 	{
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect to a target creature immediately.<br>
+	 * This method adds craft points to the player's random craft pool.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill usage.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

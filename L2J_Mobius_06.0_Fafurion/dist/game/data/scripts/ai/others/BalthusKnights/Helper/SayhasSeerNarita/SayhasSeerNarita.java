@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Helper.SayhasSeerNarita;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -31,9 +30,11 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Sayha's Seer Narita AI
+ * This class defines the artificial intelligence behavior for the {@code SayhasSeerNarita} NPC.<br>
+ * It handles the specific actions and logic required for this entity within the game world.
  * @author Kazumi
  */
 public final class SayhasSeerNarita extends Script
@@ -52,12 +53,106 @@ public final class SayhasSeerNarita extends Script
 	private static final int p_CheckInterval = 4000;
 	private static final int p_TalkInterval = 15000;
 	
+	/**
+	 * Initializes the {@code SayhasSeerNarita} script.<br>
+	 * This constructor registers the required NPC and monster IDs.<br>
+	 * It also sets up the initial dialogue triggers for the character.
+	 */
 	public SayhasSeerNarita()
 	{
 		addSpawnId(NARITA, INVISIBLE_NPC);
 		addFirstTalkId(NARITA);
 	}
 	
+	/**
+	 * Handles the timers of Narita.<br>
+	 * It starts and keeps up the attack on Antharas, talks during the battle and decays Narita.
+	 * @param event The name of the timer.
+	 * @param params The parameters of the timer.
+	 * @param npc The {@code Npc} of the timer.
+	 * @param player The {@code Player} of the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "START_ATTACK":
+			{
+				final Npc antharas = params.getObject("antharas", Npc.class);
+				startScriptTimer("CHECK", p_CheckInterval, p_CheckInterval, npc);
+				npc.setRandomWalking(false);
+				npc.setTarget(antharas);
+				npc.setRunning();
+				addAttackDesire(npc, antharas);
+				break;
+			}
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						final Npc antharas = instance.getNpc(ANTHARAS);
+						npc.setTarget(antharas);
+						addSkillCastDesire(npc, npc.getTarget(), HydroAttackSkill, 20000);
+					}
+				}
+				break;
+			}
+			case "TALK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						switch (Rnd.get(1, 4))
+						{
+							case 1:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_1", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.NEVER_LET_YOUR_GUARD_DOWN_OR_DANGER_WILL_FIND_YOU_BEFORE_YOU_KNOW_IT);
+								break;
+							}
+							case 2:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_2", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_NEED_TO_USE_THE_ENERGY_OF_WIND_WELL);
+								break;
+							}
+							case 3:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_3", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TRUST_IN_YOUR_COMRADES_AND_GIVE_YOUR_BEST);
+								break;
+							}
+							case 4:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_4", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THERE_MUST_BE_MORE_WE_DON_T_KNOW_ABOUT_ANTHARAS);
+								break;
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "DECAY_NARITA":
+			{
+				npc.decayMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors based on the NPC ID.<br>
+	 * It handles logic for both Narita and the invisible NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -71,20 +166,15 @@ public final class SayhasSeerNarita extends Script
 				{
 					npc.setInvul(true);
 					npc.setTalkable(false);
-					final Npc antharas = instance.getNpc(ANTHARAS);
+					final StatSet params = new StatSet();
+					params.set("antharas", instance.getNpc(ANTHARAS));
 					if (instance.getFirstPlayer().getPlayerClass() == PlayerClass.SAYHA_SEER_BALTHUS)
 					{
-						ThreadPool.schedule(new TalkTask(npc, instance), p_TalkInterval);
+						startScriptTimer("TALK", p_TalkInterval, p_TalkInterval, npc);
 					}
 					
-					ThreadPool.schedule(() ->
-					{
-						ThreadPool.schedule(new CheckTask(npc, instance), p_CheckInterval);
-						npc.setRandomWalking(false);
-						npc.setTarget(antharas);
-						npc.setRunning();
-						addAttackDesire(npc, antharas);
-					}, 7000L); // 7 sec
+					// Seven seconds before Narita attacks Antharas.
+					startScriptTimer("START_ATTACK", params, 7000L, npc);
 				}
 				break;
 			}
@@ -107,10 +197,8 @@ public final class SayhasSeerNarita extends Script
 					}
 					else
 					{
-						ThreadPool.schedule(() ->
-						{
-							narita.decayMe();
-						}, 5000L); // 5 sec
+						// Five seconds before Narita decays.
+						startScriptTimer("DECAY_NARITA", 5000L, narita);
 					}
 				}
 				break;
@@ -118,85 +206,13 @@ public final class SayhasSeerNarita extends Script
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					final Npc antharas = _instance.getNpc(ANTHARAS);
-					_npc.setTarget(antharas);
-					addSkillCastDesire(_npc, _npc.getTarget(), HydroAttackSkill, 20000);
-				}
-			}
-		}
-	}
-	
-	private class TalkTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public TalkTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new TalkTask(_npc, _instance), p_TalkInterval);
-					switch (Rnd.get(1, 4))
-					{
-						case 1:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_1", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.NEVER_LET_YOUR_GUARD_DOWN_OR_DANGER_WILL_FIND_YOU_BEFORE_YOU_KNOW_IT);
-							break;
-						}
-						case 2:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_2", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_NEED_TO_USE_THE_ENERGY_OF_WIND_WELL);
-							break;
-						}
-						case 3:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_3", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TRUST_IN_YOUR_COMRADES_AND_GIVE_YOUR_BEST);
-							break;
-						}
-						case 4:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_4", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THERE_MUST_BE_MORE_WE_DON_T_KNOW_ABOUT_ANTHARAS);
-							break;
-						}
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display first.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -205,6 +221,11 @@ public final class SayhasSeerNarita extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code SayhasSeerNarita} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new SayhasSeerNarita();

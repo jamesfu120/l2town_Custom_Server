@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoomType;
 import org.l2jmobius.gameserver.network.serverpackets.ExMPCCPartymasterList;
 
 /**
+ * This packet handles the client request to retrieve a list of party masters.<br>
+ * It is used by the {@code ExMPCCPartymasterList} system to manage group visibility.
  * @author Sdw
  */
 public class RequestExMpccPartymasterList extends ClientPacket

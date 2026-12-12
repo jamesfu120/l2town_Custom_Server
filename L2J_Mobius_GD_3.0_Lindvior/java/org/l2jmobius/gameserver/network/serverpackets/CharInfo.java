@@ -1,0 +1,295 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package org.l2jmobius.gameserver.network.serverpackets;
+
+import java.util.Set;
+
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.config.GeneralConfig;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
+import org.l2jmobius.gameserver.entity.actor.instance.Decoy;
+import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
+import org.l2jmobius.gameserver.entity.zone.ZoneId;
+import org.l2jmobius.gameserver.managers.CursedWeaponsManager;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
+import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
+import org.l2jmobius.gameserver.network.GameClient;
+import org.l2jmobius.gameserver.network.ServerPackets;
+
+/**
+ * This class represents a packet containing detailed information about a character.<br>
+ * It is used to synchronize character data between the server and the client.<br>
+ * The {@code CharInfo} packet includes attributes such as appearance, inventory, and clan status.
+ * @author Mobius
+ */
+public class CharInfo extends ServerPacket
+{
+	private static final int[] PAPERDOLL_ORDER =
+	{
+		Inventory.PAPERDOLL_UNDER,
+		Inventory.PAPERDOLL_HEAD,
+		Inventory.PAPERDOLL_RHAND,
+		Inventory.PAPERDOLL_LHAND,
+		Inventory.PAPERDOLL_GLOVES,
+		Inventory.PAPERDOLL_CHEST,
+		Inventory.PAPERDOLL_LEGS,
+		Inventory.PAPERDOLL_FEET,
+		Inventory.PAPERDOLL_CLOAK,
+		Inventory.PAPERDOLL_RHAND,
+		Inventory.PAPERDOLL_HAIR,
+		Inventory.PAPERDOLL_HAIR2,
+		Inventory.PAPERDOLL_RBRACELET,
+		Inventory.PAPERDOLL_LBRACELET,
+		Inventory.PAPERDOLL_DECO1,
+		Inventory.PAPERDOLL_DECO2,
+		Inventory.PAPERDOLL_DECO3,
+		Inventory.PAPERDOLL_DECO4,
+		Inventory.PAPERDOLL_DECO5,
+		Inventory.PAPERDOLL_DECO6,
+		Inventory.PAPERDOLL_BELT
+	};
+	
+	private final Player _player;
+	private final Clan _clan;
+	private int _objId;
+	private int _x;
+	private int _y;
+	private int _z;
+	private int _heading;
+	private final int _mAtkSpd;
+	private final int _pAtkSpd;
+	private final int _runSpd;
+	private final int _walkSpd;
+	private final int _swimRunSpd;
+	private final int _swimWalkSpd;
+	private final int _flyRunSpd;
+	private final int _flyWalkSpd;
+	private final double _moveMultiplier;
+	private final double _attackSpeedMultiplier;
+	private int _enchantLevel = 0;
+	// private int _armorEnchant = 0;
+	private int _vehicleId = 0;
+	private final boolean _gmSeeInvis;
+	
+	/**
+	 * Creates a new {@code CharInfo} packet for a specific {@code Player}.<br>
+	 * This constructor initializes the character's position, stats, and appearance data.
+	 * @param player The {@code Player} object to retrieve information from.
+	 * @param gmSeeInvis Determines if game masters should see invisible players as {@code true}.
+	 */
+	public CharInfo(Player player, boolean gmSeeInvis)
+	{
+		_player = player;
+		_objId = player.getObjectId();
+		_clan = player.getClan();
+		if ((_player.getVehicle() != null) && (_player.getInVehiclePosition() != null))
+		{
+			_x = _player.getInVehiclePosition().getX();
+			_y = _player.getInVehiclePosition().getY();
+			_z = _player.getInVehiclePosition().getZ();
+			_vehicleId = _player.getVehicle().getObjectId();
+		}
+		else
+		{
+			_x = _player.getX();
+			_y = _player.getY();
+			_z = _player.getZ();
+		}
+		
+		_heading = _player.getHeading();
+		_mAtkSpd = _player.getMAtkSpd();
+		_pAtkSpd = _player.getPAtkSpd();
+		_attackSpeedMultiplier = _player.getAttackSpeedMultiplier();
+		_moveMultiplier = player.getMovementSpeedMultiplier();
+		_runSpd = (int) Math.round(player.getRunSpeed() / _moveMultiplier);
+		_walkSpd = (int) Math.round(player.getWalkSpeed() / _moveMultiplier);
+		_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / _moveMultiplier);
+		_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / _moveMultiplier);
+		_flyRunSpd = player.isFlying() ? _runSpd : 0;
+		_flyWalkSpd = player.isFlying() ? _walkSpd : 0;
+		_enchantLevel = player.getInventory().getWeaponEnchant();
+		// _armorEnchant = player.getInventory().getArmorSetEnchant();
+		_gmSeeInvis = gmSeeInvis;
+	}
+	
+	/**
+	 * Creates a new {@code CharInfo} packet using data from a {@code Decoy}.<br>
+	 * This constructor initializes the packet with the decoy's position and orientation.
+	 * @param decoy The {@code Decoy} object to extract information from.
+	 * @param gmSeeInvis Whether game masters should be able to see invisible entities.
+	 */
+	public CharInfo(Decoy decoy, boolean gmSeeInvis)
+	{
+		this(decoy.asPlayer(), gmSeeInvis); // init
+		_objId = decoy.getObjectId();
+		_x = decoy.getX();
+		_y = decoy.getY();
+		_z = decoy.getZ();
+		_heading = decoy.getHeading();
+	}
+	
+	@Override
+	public void writeImpl(GameClient client, WriteBuffer buffer)
+	{
+		ServerPackets.CHAR_INFO.writeId(this, buffer);
+		buffer.writeInt(_x); // Confirmed
+		buffer.writeInt(_y); // Confirmed
+		buffer.writeInt(_z); // Confirmed
+		buffer.writeInt(_vehicleId); // Confirmed
+		buffer.writeInt(_objId); // Confirmed
+		
+		final PlayerAppearance appearance = _player.getAppearance();
+		buffer.writeString(appearance.getVisibleName()); // Confirmed
+		buffer.writeInt(_player.getRace().ordinal()); // Confirmed
+		buffer.writeInt(appearance.isFemale()); // Confirmed
+		buffer.writeInt(_player.getBaseTemplate().getPlayerClass().getRootClass().getId());
+		
+		for (int slot : getPaperdollOrder())
+		{
+			buffer.writeInt(_player.getInventory().getPaperdollItemDisplayId(slot)); // Confirmed
+		}
+		
+		for (int slot : getPaperdollOrder())
+		{
+			final AugmentationInstance augment = _player.getInventory().getPaperdollAugmentation(slot);
+			buffer.writeShort(augment != null ? augment.getOption1Id() : 0);
+			buffer.writeShort(augment != null ? augment.getOption2Id() : 0);
+		}
+		
+		// buffer.writeByte(_armorEnchant);
+		
+		buffer.writeInt(_player.getInventory().getTalismanSlots());
+		buffer.writeInt(_player.getInventory().canEquipCloak());
+		
+		for (int slot : getPaperdollOrderVisualId())
+		{
+			buffer.writeInt(_player.getInventory().getPaperdollItemVisualId(slot));
+		}
+		
+		buffer.writeInt(_player.getPvpFlag());
+		buffer.writeInt(_player.getReputation());
+		
+		buffer.writeInt(_mAtkSpd);
+		buffer.writeInt(_pAtkSpd);
+		buffer.writeInt(0);
+		buffer.writeInt(_runSpd);
+		buffer.writeInt(_walkSpd);
+		buffer.writeInt(_swimRunSpd);
+		buffer.writeInt(_swimWalkSpd);
+		buffer.writeInt(_flyRunSpd);
+		buffer.writeInt(_flyWalkSpd);
+		buffer.writeInt(_flyRunSpd);
+		buffer.writeInt(_flyWalkSpd);
+		buffer.writeDouble(_moveMultiplier);
+		buffer.writeDouble(_attackSpeedMultiplier);
+		buffer.writeDouble(_player.getCollisionRadius());
+		buffer.writeDouble(_player.getCollisionHeight());
+		buffer.writeInt(_player.getVisualHair());
+		buffer.writeInt(_player.getVisualHairColor());
+		buffer.writeInt(_player.getVisualFace());
+		buffer.writeString(_gmSeeInvis ? "Invisible" : appearance.getVisibleTitle());
+		buffer.writeInt(appearance.getVisibleClanId());
+		buffer.writeInt(appearance.getVisibleClanCrestId());
+		buffer.writeInt(appearance.getVisibleAllyId());
+		buffer.writeInt(appearance.getVisibleAllyCrestId());
+		buffer.writeByte(!_player.isSitting()); // Confirmed
+		buffer.writeByte(_player.isRunning()); // Confirmed
+		buffer.writeByte(_player.isInCombat()); // Confirmed
+		buffer.writeByte(!_player.isInOlympiadMode() && _player.isAlikeDead()); // Confirmed
+		buffer.writeByte(_player.isInvisible());
+		buffer.writeByte(_player.getMountType().ordinal()); // 1-on Strider, 2-on Wyvern, 3-on Great Wolf, 0-no mount
+		buffer.writeByte(_player.getPrivateStoreType().getId()); // Confirmed
+		
+		final CubicList cubicList = _player.getCubicList();
+		buffer.writeShort(cubicList.size()); // Confirmed
+		cubicList.getCubics().keySet().forEach(buffer::writeShort);
+		
+		buffer.writeByte(_player.isInMatchingRoom()); // Confirmed
+		buffer.writeByte(_player.isInsideZone(ZoneId.WATER) ? 1 : _player.isFlyingMounted() ? 2 : 0);
+		buffer.writeShort(_player.getRecommendations().getHave()); // Confirmed
+		buffer.writeInt(_player.getMountNpcId() == 0 ? 0 : _player.getMountNpcId() + 1000000);
+		buffer.writeInt(_player.getPlayerClass().getId()); // Confirmed
+		buffer.writeInt(0); // TODO: Find me!
+		buffer.writeByte(_player.isMounted() ? 0 : _enchantLevel); // Confirmed
+		buffer.writeByte(_player.getTeam().getId()); // Confirmed
+		buffer.writeInt(_player.getClanCrestLargeId());
+		buffer.writeByte(_player.isNoble()); // Confirmed
+		buffer.writeByte(_player.isHero() || (_player.isGM() && GeneralConfig.GM_HERO_AURA)); // Confirmed
+		
+		buffer.writeByte(_player.isFishing()); // Confirmed
+		buffer.writeInt(_player.getFishX());
+		buffer.writeInt(_player.getFishY());
+		buffer.writeInt(_player.getFishZ());
+		
+		buffer.writeInt(appearance.getNameColor()); // Confirmed
+		buffer.writeInt(_heading); // Confirmed
+		buffer.writeInt(_player.getPledgeClass());
+		buffer.writeInt(_player.getPledgeType());
+		buffer.writeInt(appearance.getTitleColor()); // Confirmed
+		buffer.writeInt(_player.isCursedWeaponEquipped() ? CursedWeaponsManager.getInstance().getLevel(_player.getCursedWeaponEquippedId()) : 0);
+		buffer.writeInt(_clan != null ? _clan.getReputationScore() : 0);
+		buffer.writeInt(_player.getTransformationDisplayId()); // Confirmed
+		buffer.writeInt(_player.getAgathionId()); // Confirmed
+		
+		buffer.writeInt(1); // T2
+		buffer.writeInt(0);
+		buffer.writeInt(0);
+		buffer.writeInt(0);
+		
+		buffer.writeInt((int) Math.round(_player.getCurrentCp())); // Confirmed
+		buffer.writeInt((int) Math.round(_player.getCurrentHp())); // Confirmed
+		buffer.writeInt(_player.getMaxHp()); // Confirmed
+		buffer.writeInt((int) Math.round(_player.getCurrentMp())); // Confirmed
+		buffer.writeInt(_player.getMaxMp()); // Confirmed
+		
+		buffer.writeInt(0);
+		buffer.writeInt(0);
+		buffer.writeByte(0); // cBRLectureMark
+		
+		final Set<AbnormalVisualEffect> abnormalVisualEffects = _player.getEffectList().getCurrentAbnormalVisualEffects();
+		buffer.writeInt(abnormalVisualEffects.size() + (_gmSeeInvis ? 1 : 0)); // Confirmed
+		for (AbnormalVisualEffect abnormalVisualEffect : abnormalVisualEffects)
+		{
+			buffer.writeInt(abnormalVisualEffect.getClientId());
+		}
+		
+		if (_gmSeeInvis)
+		{
+			buffer.writeInt(AbnormalVisualEffect.STEALTH.getClientId());
+		}
+		
+		buffer.writeByte(0);
+	}
+	
+	/**
+	 * Retrieves the standard order of equipment slots for a character.<br>
+	 * This array defines how items are displayed on the paperdoll UI.
+	 * @return an {@code int[]} containing the slot indices in order.
+	 */
+	@Override
+	public int[] getPaperdollOrder()
+	{
+		return PAPERDOLL_ORDER;
+	}
+}

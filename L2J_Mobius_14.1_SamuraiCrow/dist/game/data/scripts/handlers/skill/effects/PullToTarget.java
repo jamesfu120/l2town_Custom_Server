@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for pulling a target creature toward a specific location.<br>
+ * This effect calculates the movement of an entity based on a destination point.
  * @author fruit
  */
 public class PullToTarget extends AbstractEffect
@@ -43,6 +45,12 @@ public class PullToTarget extends AbstractEffect
 	private final FlyType _type;
 	private final int _radius;
 	
+	/**
+	 * Initializes a new {@code PullToTarget} effect.<br>
+	 * This constructor extracts configuration values from the provided {@code StatSet}.<br>
+	 * It sets properties like speed, delay, and radius for the movement effect.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public PullToTarget(StatSet params)
 	{
 		_speed = params.getInt("speed", 0);
@@ -52,18 +60,39 @@ public class PullToTarget extends AbstractEffect
 		_radius = params.getInt("radius", 100);
 	}
 	
+	/**
+	 * Determines if the effect successfully applies to a target.<br>
+	 * It calculates the success probability based on the provided {@code Skill}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used for the calculation.
+	 * @return {@code true} if the effect succeeds, otherwise {@code false}.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(100, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill.<br>
+	 * This method pulls nearby creatures toward the target.
+	 * @param effector The creature who performs the action.
+	 * @param effected The primary target of the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -82,6 +111,13 @@ public class PullToTarget extends AbstractEffect
 		});
 	}
 	
+	/**
+	 * Moves a {@code Creature} to the location of another target.<br>
+	 * This method checks if the movement is valid before updating coordinates.<br>
+	 * It prevents moving raid mobs, non-attackable NPCs, or debuff-blocked characters.
+	 * @param creature The entity that will be moved.
+	 * @param flyToTarget The destination entity to move toward.
+	 */
 	private void flyToTarget(Creature creature, Creature flyToTarget)
 	{
 		// Prevent pulling raids and town NPCs.
@@ -97,10 +133,14 @@ public class PullToTarget extends AbstractEffect
 		}
 		
 		// In retail, you get debuff, but you are not even moved if there is obstacle. You are still disabled from using skills and moving though.
-		if (GeoEngine.getInstance().canMoveToTarget(creature.getX(), creature.getY(), creature.getZ(), flyToTarget.getX(), flyToTarget.getY(), flyToTarget.getZ(), flyToTarget.getInstanceWorld()))
+		final int targetX = flyToTarget.getX();
+		final int targetY = flyToTarget.getY();
+		final int targetZ = flyToTarget.getZ();
+		
+		if (GeoEngine.getInstance().canMoveToTarget(creature.getX(), creature.getY(), creature.getZ(), targetX, targetY, targetZ, flyToTarget.getInstanceWorld()))
 		{
 			creature.broadcastPacket(new FlyToLocation(creature, flyToTarget, _type, _speed, _delay, _animationSpeed));
-			creature.setXYZ(flyToTarget.getX(), flyToTarget.getY(), GeoEngine.getInstance().getHeight(flyToTarget.getX(), flyToTarget.getY(), flyToTarget.getZ()) + 20);
+			creature.setXYZ(targetX, targetY, GeoEngine.getInstance().getHeight(targetX, targetY, targetZ) + 20);
 			creature.broadcastPacket(new ValidateLocation(creature), false);
 			creature.revalidateZone(true);
 		}

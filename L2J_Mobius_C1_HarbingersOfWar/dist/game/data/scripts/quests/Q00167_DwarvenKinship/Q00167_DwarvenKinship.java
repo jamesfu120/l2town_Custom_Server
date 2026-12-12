@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Dwarven Kinship (167)
+ */
 public class Q00167_DwarvenKinship extends Quest
 {
 	// NPCs
@@ -59,28 +62,48 @@ public class Q00167_DwarvenKinship extends Quest
 		{
 			case "30350-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 15))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, CARLON_LETTER, 1);
 				break;
 			}
 			case "30255-03.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, CARLON_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(2);
-				takeItems(player, CARLON_LETTER, 1);
+				takeItems(player, CARLON_LETTER, -1);
 				giveItems(player, NORMAN_LETTER, 1);
 				giveAdena(player, 2000, true);
 				break;
 			}
 			case "30255-04.htm":
 			{
-				takeItems(player, CARLON_LETTER, 1);
+				if (!st.isCond(1) || !hasQuestItems(player, CARLON_LETTER))
+				{
+					break;
+				}
+				
+				takeItems(player, CARLON_LETTER, -1);
 				giveAdena(player, 3000, true);
 				st.exitQuest(false, true);
 				break;
 			}
 			case "30210-02.htm":
 			{
-				takeItems(player, NORMAN_LETTER, 1);
+				if (!st.isCond(2) || !hasQuestItems(player, NORMAN_LETTER))
+				{
+					break;
+				}
+				
+				takeItems(player, NORMAN_LETTER, -1);
 				giveAdena(player, 20000, true);
 				st.exitQuest(false, true);
 				break;

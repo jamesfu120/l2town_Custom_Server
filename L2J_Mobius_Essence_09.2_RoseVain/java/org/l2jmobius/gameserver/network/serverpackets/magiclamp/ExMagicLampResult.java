@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to communicate the result of an {@code ExMagicLamp} interaction.<br>
+ * It contains the necessary data for the client to display the outcome of the magic lamp action.
  * @author Serenitty
  */
 public class ExMagicLampResult extends ServerPacket
@@ -33,6 +35,12 @@ public class ExMagicLampResult extends ServerPacket
 	private final int _exp;
 	private final int _grade;
 	
+	/**
+	 * This constructor creates a new {@code ExMagicLampResult} object.<br>
+	 * It initializes the experience and grade values for the magic lamp result.
+	 * @param exp The amount of experience gained.
+	 * @param grade The quality grade of the item received.
+	 */
 	public ExMagicLampResult(int exp, int grade)
 	{
 		_exp = exp;

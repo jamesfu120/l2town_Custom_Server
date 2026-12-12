@@ -25,12 +25,23 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * Handles the synchronization of pledge power data between the server and the client.<br>
+ * This packet updates the client on changes to a {@code Clan}'s power levels.
+ */
 public class ManagePledgePower extends ServerPacket
 {
 	private final int _action;
 	private final Clan _clan;
 	private final int _rank;
 	
+	/**
+	 * This constructor initializes a new {@code ManagePledgePower} packet.<br>
+	 * It sets the required data for managing pledge power.
+	 * @param clan The {@code Clan} object associated with the action.
+	 * @param action The specific action to be performed.
+	 * @param rank The rank level of the player or clan.
+	 */
 	public ManagePledgePower(Clan clan, int action, int rank)
 	{
 		_clan = clan;

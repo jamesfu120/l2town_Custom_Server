@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class acts as a data container for {@code RelicCoupon} objects.<br>
+ * It manages the collection of coupons associated with a specific entity.
  * @author Liamxroy
  */
 public class RelicCouponHolder
@@ -28,17 +30,33 @@ public class RelicCouponHolder
 	private final int _itemId;
 	private final int _relicId;
 	
+	/**
+	 * Creates a new instance of {@code RelicCouponHolder}.<br>
+	 * This constructor initializes the item and relic identifiers.
+	 * @param itemId The unique identifier for the item.
+	 * @param dollId The unique identifier for the doll.
+	 */
 	public RelicCouponHolder(int itemId, int dollId)
 	{
 		_itemId = itemId;
 		_relicId = dollId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item.<br>
+	 * This value is stored in the {@code _itemId} field.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the relic.<br>
+	 * This value is stored within the {@code RelicCouponHolder}.
+	 * @return The {@code int} ID of the relic.
+	 */
 	public int getRelicId()
 	{
 		return _relicId;

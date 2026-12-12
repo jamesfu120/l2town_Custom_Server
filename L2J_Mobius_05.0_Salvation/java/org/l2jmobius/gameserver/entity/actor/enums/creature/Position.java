@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.entity.actor.enums.creature;
 import org.l2jmobius.gameserver.interfaces.ILocational;
 
 /**
+ * Represents the different types of positions a {@code creature} can occupy.<br>
+ * This enumeration is used to categorize spatial states within the game world.
  * @author Sdw
  */
 public enum Position
@@ -28,16 +30,11 @@ public enum Position
 	BACK;
 	
 	/**
-	 * Position calculation based on the retail-like formulas:<br>
-	 * <ul>
-	 * <li>heading: (unsigned short) abs(heading - (unsigned short)(int)floor(atan2(toY - fromY, toX - fromX) * 65535.0 / 6.283185307179586))</li>
-	 * <li>side: if (heading >= 0x2000 && heading <= 0x6000 || (unsigned int)(heading - 0xA000) <= 0x4000)</li>
-	 * <li>front: else if ((unsigned int)(heading - 0x2000) <= 0xC000)</li>
-	 * <li>back: otherwise.</li>
-	 * </ul>
-	 * @param from
-	 * @param to
-	 * @return
+	 * Calculates the relative position of one location compared to another.<br>
+	 * This method uses retail-like formulas to determine if a target is in front, side, or back.
+	 * @param from The starting location used as the reference point.
+	 * @param to The destination location to check against the reference.
+	 * @return The calculated {@code Position} relative to the source.
 	 */
 	public static Position getPosition(ILocational from, ILocational to)
 	{

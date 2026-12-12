@@ -1,24 +1,27 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10403_TheGuardianGiant;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -29,38 +32,39 @@ import quests.Q10402_NowhereToTurn.Q10402_NowhereToTurn;
 
 /**
  * The Guardian Giant (10403)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10403_TheGuardianGiant extends Quest
 {
 	// NPCs
-	private static final int NOVIAN = 33866;
-	private static final int AKUM = 27504; // Guardian Giant Akum
-	private static final int[] MONSTERS =
-	{
-		20650, // Kranrot
-		20648, // Paliote
-		20647, // Yintzu
-		20649, // Hamrut
-	};
+	private static final int NOVAIN = 33866;
+	private static final int GUARDIAN_GIANT_AKUM = 27504;
+	private static final int YINTZU = 20647;
+	private static final int PALIOTE = 20648;
+	private static final int HAMRUT = 20649;
+	private static final int KRANROT = 20650;
 	
 	// Items
-	private static final int FRAGMENT = 36713; // Guardian Giant's Nucleus Fragment
-	private static final int EAB = 948; // Scroll: Enchant Armor (B-grade)
+	private static final int GUARDIAN_GIANTS_NUCLEUS_FRAGMENT = 36713;
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 58;
 	private static final int MAX_LEVEL = 61;
 	
+	// Rewards
+	private static final int EXP_REWARD = 6579090;
+	private static final int SP_REWARD = 1578;
+	private static final int GUILD_COINS_REWARD = 40;
+	
 	public Q10403_TheGuardianGiant()
 	{
 		super(10403);
-		addStartNpc(NOVIAN);
-		addTalkId(NOVIAN);
-		addKillId(MONSTERS);
-		addKillId(AKUM);
-		registerQuestItems(FRAGMENT);
-		addCondNotRace(Race.ERTHEIA, "33866-08.html");
+		addStartNpc(NOVAIN);
+		addTalkId(NOVAIN);
+		addKillId(YINTZU, PALIOTE, HAMRUT, KRANROT);
+		addKillId(GUARDIAN_GIANT_AKUM);
+		registerQuestItems(GUARDIAN_GIANTS_NUCLEUS_FRAGMENT);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33866-09.htm");
 		addCondCompletedQuest(Q10402_NowhereToTurn.class.getSimpleName(), "33866-09.htm");
 	}
@@ -85,6 +89,11 @@ public class Q10403_TheGuardianGiant extends Quest
 			}
 			case "33866-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -94,13 +103,8 @@ public class Q10403_TheGuardianGiant extends Quest
 				if (qs.isCond(3))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAB, 5);
-					giveStoryQuestReward(player, 40);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 6_579_090, 1_578);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -157,18 +161,18 @@ public class Q10403_TheGuardianGiant extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted())
 		{
-			if (qs.isCond(2) && (npc.getId() == AKUM))
+			if (qs.isCond(2) && (npc.getId() == GUARDIAN_GIANT_AKUM))
 			{
 				qs.setCond(3, true);
-				takeItems(killer, FRAGMENT, -1);
+				takeItems(killer, GUARDIAN_GIANTS_NUCLEUS_FRAGMENT, -1);
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_WITH_THE_POWER_OF_THE_GODS_CEASE_YOUR_MASQUERADING_AS_OUR_MASTERS_OR_ELSE);
 			}
 			else if (qs.isCond(1))
 			{
-				if (giveItemRandomly(killer, FRAGMENT, 1, 50, 1, true))
+				if (giveItemRandomly(killer, GUARDIAN_GIANTS_NUCLEUS_FRAGMENT, 1, 50, 1, true))
 				{
 					qs.setCond(2, true);
-					final Npc akum = addSpawn(AKUM, npc);
+					final Npc akum = addSpawn(GUARDIAN_GIANT_AKUM, npc);
 					akum.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WHO_IS_IT_THAT_THREATENS_US_YOU_WITH_THE_POWER_OF_THE_GODS_WHY_DO_YOU_COVET_OUR_POWERS);
 					addAttackPlayerDesire(akum, killer);
 				}

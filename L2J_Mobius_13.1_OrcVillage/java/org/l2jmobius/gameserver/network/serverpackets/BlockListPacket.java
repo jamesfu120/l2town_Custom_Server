@@ -19,17 +19,24 @@ package org.l2jmobius.gameserver.network.serverpackets;
 import java.util.Set;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of blocked items.<br>
+ * It helps the client identify which objects should be hidden or restricted in the game world.
  * @author Sdw
  */
 public class BlockListPacket extends ServerPacket
 {
 	private final Set<Integer> _playerIds;
 	
+	/**
+	 * Creates a new {@code BlockListPacket} instance.<br>
+	 * This packet contains a list of blocked players.
+	 * @param playerIds A {@code Set} of unique {@code Integer} IDs for the blocked players.
+	 */
 	public BlockListPacket(Set<Integer> playerIds)
 	{
 		_playerIds = playerIds;
@@ -42,7 +49,7 @@ public class BlockListPacket extends ServerPacket
 		buffer.writeInt(_playerIds.size());
 		for (int playerId : _playerIds)
 		{
-			buffer.writeString(CharInfoTable.getInstance().getNameById(playerId));
+			buffer.writeString(PlayerInfoTable.getInstance().getNameById(playerId));
 			buffer.writeString(""); // memo ?
 		}
 	}

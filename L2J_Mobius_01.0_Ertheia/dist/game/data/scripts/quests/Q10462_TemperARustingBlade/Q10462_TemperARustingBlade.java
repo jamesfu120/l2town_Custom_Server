@@ -36,7 +36,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * Temper a Rusting Blade (10462) TODO Update to Helios cronicle. Quest start Iv 85
  * @URL https://l2wiki.com/Temper_a_Rusting_Blade
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10462_TemperARustingBlade extends Quest
 {
@@ -82,6 +82,11 @@ public class Q10462_TemperARustingBlade extends Quest
 			}
 			case "30677-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, PRACTICE_WEAPON, 1);
 				giveItems(player, PRACTICE_LIFE_STONE, 1);
@@ -91,6 +96,11 @@ public class Q10462_TemperARustingBlade extends Quest
 			}
 			case "30677-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 504210, 121);
 				qs.exitQuest(false, true);
 				htmltext = event;

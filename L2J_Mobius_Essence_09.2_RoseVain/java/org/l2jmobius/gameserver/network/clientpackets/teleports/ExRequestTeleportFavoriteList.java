@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.teleports.ExTeleportFavoritesList;
 
 /**
+ * This packet is sent by the client to request a list of favorite teleport locations.<br>
+ * It allows the server to return the saved coordinates for the player's favorites.
  * @author Mobius
  */
 public class ExRequestTeleportFavoriteList extends ClientPacket

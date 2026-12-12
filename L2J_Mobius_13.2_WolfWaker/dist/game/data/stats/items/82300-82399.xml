@@ -880,9 +880,6 @@
 		<set name="is_dropable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">200</stat>
 			<stat type="mDef">160</stat>

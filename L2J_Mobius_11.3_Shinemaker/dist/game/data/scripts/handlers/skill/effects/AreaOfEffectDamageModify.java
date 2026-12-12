@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class modifies the damage dealt by area of effect (AoE) skills.<br>
+ * It calculates the percentage change based on specific character stats.
  * @author QuangNguyen
  */
 public class AreaOfEffectDamageModify extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new instance of {@code AreaOfEffectDamageModify}.<br>
+	 * This constructor initializes the effect using specific statistics.
+	 * @param params The {@code StatSet} containing the modification values.
+	 */
 	public AreaOfEffectDamageModify(StatSet params)
 	{
 		super(params, Stat.AREA_OF_EFFECT_DAMAGE_MODIFY);

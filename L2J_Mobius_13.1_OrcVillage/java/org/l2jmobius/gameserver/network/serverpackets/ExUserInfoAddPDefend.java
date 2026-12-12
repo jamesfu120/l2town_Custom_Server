@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client to add a specific physical defense value to the user's information.<br>
+ * It is used to update the player's defensive stats dynamically.
  * @author Atronic, Norvox
  */
 public class ExUserInfoAddPDefend extends ServerPacket
@@ -37,6 +39,11 @@ public class ExUserInfoAddPDefend extends ServerPacket
 	private final int _objectId;
 	private final Map<ArmorPhysicalDefenceType, Integer> _stats;
 	
+	/**
+	 * This method initializes a packet to update physical defense stats.<br>
+	 * It extracts the object ID and defense types from the provided {@code Player}.
+	 * @param player The {@code Player} whose statistics will be used.
+	 */
 	public ExUserInfoAddPDefend(Player player)
 	{
 		_objectId = player.getObjectId();

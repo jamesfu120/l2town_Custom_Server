@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.geoengine.pathfinding.GeoLocation;
 import org.l2jmobius.gameserver.geoengine.pathfinding.PathFinding;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
+/**
+ * Represents a node in the pathfinding system for administrative commands.<br>
+ * This class handles specific logic related to navigating paths within the game world.
+ */
 public class AdminPathNode implements IAdminCommandHandler
 {
 	private static final String[] ADMIN_COMMANDS =
@@ -35,6 +39,14 @@ public class AdminPathNode implements IAdminCommandHandler
 		"admin_path_find"
 	};
 	
+	/**
+	 * Processes administrative commands sent by players.<br>
+	 * This method handles the {@code admin_path_find} command to calculate routes.<br>
+	 * It checks for active pathfinding and a valid target before returning results.
+	 * @param command The name of the command being executed.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -48,7 +60,7 @@ public class AdminPathNode implements IAdminCommandHandler
 			
 			if (activeChar.getTarget() != null)
 			{
-				final List<GeoLocation> path = PathFinding.getInstance().findPath(activeChar.getX(), activeChar.getY(), (short) activeChar.getZ(), activeChar.getTarget().getX(), activeChar.getTarget().getY(), (short) activeChar.getTarget().getZ(), activeChar.getInstanceId(), true);
+				final List<GeoLocation> path = PathFinding.getInstance().findPath(activeChar.getX(), activeChar.getY(), (short) activeChar.getZ(), activeChar.getTarget().getX(), activeChar.getTarget().getY(), (short) activeChar.getTarget().getZ(), activeChar.getInstanceWorld(), true);
 				if (path == null)
 				{
 					activeChar.sendSysMessage("No Route!");
@@ -69,6 +81,11 @@ public class AdminPathNode implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin path commands.<br>
+	 * This method returns all strings registered for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -26,8 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Pagan Temple teleport AI
- * @version Prelude of War Part 2 - 27 September 2019
+ * This class is a custom {@code Script} used to remove specific key drops from NPC XML files.<br>
+ * It allows for more convenient access to the Pagan Temple area.
  * @author Notorion
  */
 public class PaganKeys extends Script
@@ -41,11 +41,23 @@ public class PaganKeys extends Script
 	// Chance
 	private static final int DROP_CHANCE = 55;
 	
+	/**
+	 * Private constructor for the {@code PaganKeys} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private PaganKeys()
 	{
 		addKillId(RESURRECTED_WORKER);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * This method determines if a special key should be dropped based on the NPC type.<br>
+	 * It checks for specific drop chances and handles item distribution to the {@code Player}.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -62,6 +74,11 @@ public class PaganKeys extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code PaganKeys} class.<br>
+	 * It initializes a new instance of the script to run in the game.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PaganKeys();

@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39270" level="1" /> <!-- Dragon's Treasure Chest -->
 		</skills>
@@ -23,6 +24,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39271" level="1" /> <!-- Dragon's Shining Treasure Chest -->
 		</skills>
@@ -35,6 +37,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90503" name="Stone: Enchant C-grade Armor" additionalName="Sealed" type="EtcItem">
 		<!-- Enchant success rate +10% for C-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). -->
@@ -44,6 +47,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90504" name="Stone: Enchant B-grade Armor" additionalName="Sealed" type="EtcItem">
 		<!-- Enchant success rate +10% for B-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). -->
@@ -53,6 +57,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90505" name="Stone: Enchant A-grade Armor" additionalName="Sealed" type="EtcItem">
 		<!-- Enchant success rate +10% for A-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). -->
@@ -62,6 +67,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90506" name="Balthus Knights' Top-grade Mark" type="EtcItem">
 		<!-- Double-click to get a buff: acquired XP/ SP while hunting +20% for 2 h. Required level: 20+. When activated, allows participation in the Balthus Knights' prize draw for the duration of the effect. -->
@@ -86,6 +92,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90500" min="30" max="30" chance="100" /> <!-- Dragon's Treasure Chest -->
 		</capsuled_items>
@@ -114,6 +121,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90510" name="Talisman of Border Pack Lv. 5" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -125,6 +133,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49731" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -139,6 +148,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49732" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 6 - Sealed -->
 		</capsuled_items>
@@ -153,6 +163,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49733" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 7 - Sealed -->
 		</capsuled_items>
@@ -167,6 +178,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49734" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 8 - Sealed -->
 		</capsuled_items>
@@ -181,6 +193,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49735" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 9 - Sealed -->
 		</capsuled_items>
@@ -195,6 +208,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49736" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 10 - Sealed -->
 		</capsuled_items>
@@ -210,6 +224,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39274" level="1" /> <!-- Lesser GM's Blessing Chest -->
 		</skills>
@@ -225,6 +240,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39275" level="1" /> <!-- Greater GM's Blessing Chest -->
 		</skills>
@@ -240,6 +256,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39276" level="1" /> <!-- Greatest GM's Blessing Chest -->
 		</skills>
@@ -276,6 +293,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49589" min="180" max="180" chance="100" /> <!-- Golden Bait -->
 			<item id="38154" min="180" max="180" chance="100" /> <!-- Fishing Shot -->
@@ -290,6 +308,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39052" level="1" /> <!-- Golden Treasure Chest -->
 		</skills>
@@ -304,6 +323,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49588" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
 			<item id="90139" min="25920" max="25920" chance="100" /> <!-- Silver Bait - Sealed -->
@@ -320,10 +340,15 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
-		<set name="handler" val="ItemSkills" />
-		<skills>
-			<skill id="51008" level="1" /> <!-- Eva's Stable Scroll: Enchant Head Accessory (Low-grade) -->
-		</skills>
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
+		<capsuled_items>
+			<item id="90491" min="1" max="1" chance="60" /> <!-- Stone: Protect D-grade Armor -->
+			<item id="90483" min="1" max="1" chance="35" /> <!-- Stone: Save A-grade Armor -->
+			<item id="90487" min="1" max="1" chance="5" /> <!-- Stone: Enchant D-grade Armor -->
+		</capsuled_items>
 	</item>
 	<item id="90525" name="B-grade Armor Enchant Stone Pack" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -336,10 +361,11 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
-			<item id="90482" min="1" max="1" chance="33.34" /> <!-- Stone: Save B-grade Armor -->
-			<item id="90486" min="1" max="1" chance="33.33" /> <!-- Stone: Enchant C-grade Armor -->
-			<item id="90490" min="1" max="1" chance="33.33" /> <!-- Stone: Protect C-grade Armor -->
+			<item id="90490" min="1" max="1" chance="60" /> <!-- Stone: Protect C-grade Armor -->
+			<item id="90482" min="1" max="1" chance="35" /> <!-- Stone: Save B-grade Armor -->
+			<item id="90486" min="1" max="1" chance="5" /> <!-- Stone: Enchant C-grade Armor -->
 		</capsuled_items>
 	</item>
 	<item id="90526" name="Talisman of Baium Box" additionalName="30-day" type="EtcItem">
@@ -352,6 +378,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90527" min="1" max="1" chance="100" /> <!-- Talisman of Baium - 30-day -->
 		</capsuled_items>
@@ -384,6 +411,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90529" min="1" max="1" chance="100" /> <!-- Jade Lv. 5 - 30-day -->
 			<item id="90530" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 5 - 30-day -->
@@ -446,6 +474,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94388" min="1" max="1" chance="25" /> <!-- Package: +2 Queen Ant's Ring - Sealed -->
 			<item id="94393" min="1" max="1" chance="25" /> <!-- Package: +2 Orfen's Earring - Sealed -->
@@ -464,6 +493,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" chance="25" /> <!-- Queen Ant's Ring -->
 			<item id="6661" min="1" max="1" chance="25" /> <!-- Orfen's Earring -->
@@ -478,6 +508,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90535" name="Sigel's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +68. Sigel's Protection. - Max HP +5% -->
@@ -486,6 +517,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90536" name="Sigel's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +80. Sigel's Protection. - Max HP +6% -->
@@ -494,6 +526,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90537" name="Sigel's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +92. Sigel's Protection. - Max HP +7% -->
@@ -502,6 +535,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90538" name="Sigel's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +104. Sigel's Protection. - Max HP +8% -->
@@ -510,6 +544,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90539" name="Sigel's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +116. Sigel's Protection. - Max HP +9% -->
@@ -518,6 +553,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90540" name="Sigel's Soul Crystal Lv. 7" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +128. Sigel's Protection. - Max HP +10% -->
@@ -526,6 +562,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90541" name="Sigel's Soul Crystal Lv. 8" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +140. Sigel's Protection. - Max HP +12% -->
@@ -534,6 +571,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90542" name="Sigel's Soul Crystal Lv. 9" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +152. Sigel's Protection. - Max HP +14% -->
@@ -542,6 +580,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90543" name="Sigel's Soul Crystal Lv. 10" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +164. Sigel's Protection. - Max HP +16% -->
@@ -550,6 +589,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90544" name="Sigel's Soul Crystal Lv. 11" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +178. Sigel's Protection. - Max HP +18% -->
@@ -558,6 +598,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90545" name="Sigel's Soul Crystal Lv. 12" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +192. Sigel's Protection. - Max HP +20% -->
@@ -566,6 +607,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90546" name="Sigel's Soul Crystal Lv. 13" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +206. Sigel's Protection. - Max HP +22% -->
@@ -574,6 +616,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90547" name="Sigel's Soul Crystal Lv. 14" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Sigel's Defense. - P. Def. +227. Sigel's Protection. - Max HP +25% -->
@@ -582,6 +625,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90548" name="Sigel's Soul Crystal Lv. 15" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. <Soul crystal properties>. Sigel's Defense. - P. Def. +248. Sigel's Protection. - Max HP +28% -->
@@ -590,6 +634,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90549" name="Sigel's Rune Lv. 16" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -598,6 +643,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90550" name="Sigel's Rune Lv. 17" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -606,6 +652,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90551" name="Sigel's Rune Lv. 18" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -614,6 +661,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90552" name="Sigel's Rune Lv. 19" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -622,6 +670,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90553" name="Sigel's Rune Lv. 20" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -630,6 +679,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90554" name="Tyrr's Soul Crystal Lv. 1" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 9% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +3% -->
@@ -638,6 +688,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90555" name="Tyrr's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 11% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +4% -->
@@ -646,6 +697,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90556" name="Tyrr's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 13% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +5% -->
@@ -654,6 +706,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90557" name="Tyrr's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 15% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +6% -->
@@ -662,6 +715,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90558" name="Tyrr's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 17% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +6.5% -->
@@ -670,6 +724,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90559" name="Tyrr's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 19% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +7% -->
@@ -678,6 +733,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90560" name="Tyrr's Soul Crystal Lv. 7" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 21% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +7.5% -->
@@ -686,6 +742,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90561" name="Tyrr's Soul Crystal Lv. 8" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 23% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +8% -->
@@ -694,6 +751,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90562" name="Tyrr's Soul Crystal Lv. 9" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 25% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +8.5% -->
@@ -702,6 +760,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90563" name="Tyrr's Soul Crystal Lv. 10" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 27% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +9% -->
@@ -710,6 +769,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90564" name="Tyrr's Soul Crystal Lv. 11" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 29% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +9.3% -->
@@ -718,6 +778,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90565" name="Tyrr's Soul Crystal Lv. 12" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 31% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +9.6% -->
@@ -726,6 +787,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90566" name="Tyrr's Soul Crystal Lv. 13" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 33% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +10% -->
@@ -734,6 +796,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90567" name="Tyrr's Soul Crystal Lv. 14" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Tyrr's Critical Stun. - A 35% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +10.5% -->
@@ -742,6 +805,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90568" name="Tyrr's Soul Crystal Lv. 15" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. <Soul crystal properties>. Tyrr's Critical Stun. - A 37% chance to inflict Shock on the enemy after a physical critical attack. (requires a spear). Tyrr's Haste. - Atk. Spd. +11% -->
@@ -750,6 +814,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90569" name="Tyrr's Rune Lv. 16" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -758,6 +823,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90570" name="Tyrr's Rune Lv. 17" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -766,6 +832,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90571" name="Tyrr's Rune Lv. 18" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -774,6 +841,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90572" name="Tyrr's Rune Lv. 19" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -782,6 +850,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90573" name="Tyrr's Rune Lv. 20" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -790,6 +859,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90574" name="Othell's Soul Crystal Lv. 1" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +25. Othell's Death Force. - Vital Point Attack Rate +14% -->
@@ -798,6 +868,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90575" name="Othell's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +31. Othell's Death Force. - Vital Point Attack Rate +18% -->
@@ -806,6 +877,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90576" name="Othell's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +37. Othell's Death Force. - Vital Point Attack Rate +22% -->
@@ -814,6 +886,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90577" name="Othell's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +43. Othell's Death Force. - Vital Point Attack Rate +25% -->
@@ -822,6 +895,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90578" name="Othell's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +49. Othell's Death Force. - Vital Point Attack Rate +28% -->
@@ -830,6 +904,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90579" name="Othell's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +54. Othell's Death Force. - Vital Point Attack Rate +31% -->
@@ -838,6 +913,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90580" name="Othell's Soul Crystal Lv. 7" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +59. Othell's Death Force. - Vital Point Attack Rate +34% -->
@@ -846,6 +922,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90581" name="Othell's Soul Crystal Lv. 8" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +64. Othell's Death Force. - Vital Point Attack Rate +37% -->
@@ -854,6 +931,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90582" name="Othell's Soul Crystal Lv. 9" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +69. Othell's Death Force. - Vital Point Attack Rate +40% -->
@@ -862,6 +940,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90583" name="Othell's Soul Crystal Lv. 10" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +74. Othell's Death Force. - Vital Point Attack Rate +43% -->
@@ -870,6 +949,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90584" name="Othell's Soul Crystal Lv. 11" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +76. Othell's Death Force. - Vital Point Attack Rate +45% -->
@@ -878,6 +958,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90585" name="Othell's Soul Crystal Lv. 12" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +78. Othell's Death Force. - Vital Point Attack Rate +47% -->
@@ -886,6 +967,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90586" name="Othell's Soul Crystal Lv. 13" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +80. Othell's Death Force. - Vital Point Attack Rate +49% -->
@@ -894,6 +976,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90587" name="Othell's Soul Crystal Lv. 14" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +82. Othell's Death Force. - Vital Point Attack Rate +51% -->
@@ -902,6 +985,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90588" name="Othell's Soul Crystal Lv. 15" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Othell's Focus. - P. Critical Rate +84. Othell's Death Force. - Vital Point Attack Rate +53% -->
@@ -910,6 +994,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90589" name="Othell's Rune Lv. 16" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -918,6 +1003,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90590" name="Othell's Rune Lv. 17" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -926,6 +1012,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90591" name="Othell's Rune Lv. 18" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -934,6 +1021,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90592" name="Othell's Rune Lv. 19" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -942,6 +1030,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90593" name="Othell's Rune Lv. 20" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -950,6 +1039,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90594" name="Yul's Soul Crystal Lv. 1" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Yul's Critical Damage. - P. Critical Damage +92. Yul's Guidance. - P. Accuracy +2 -->
@@ -958,6 +1048,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90595" name="Yul's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Yul's Critical Damage. - P. Critical Damage +113. Yul's Guidance. - P. Accuracy +2.4 -->
@@ -966,6 +1057,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90596" name="Yul's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Yul's Critical Damage. - P. Critical Damage +134. Yul's Guidance. - P. Accuracy +2.8 -->
@@ -974,6 +1066,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90597" name="Yul's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Yul's Critical Damage. - P. Critical Damage +155. Yul's Guidance. - P. Accuracy +3.2 -->
@@ -982,6 +1075,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90598" name="Yul's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Yul's Critical Damage. - P. Critical Damage +176. Yul's Guidance. - P. Accuracy +3.6 -->
@@ -990,6 +1084,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90599" name="Yul's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- Has two properties. You can choose one of them and apply it to your weapon through a town blacksmith. Can be enhanced through compounding. <Soul crystal properties>. Yul's Critical Damage. - P. Critical Damage +196. Yul's Guidance. - P. Accuracy +4 -->
@@ -998,5 +1093,6 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

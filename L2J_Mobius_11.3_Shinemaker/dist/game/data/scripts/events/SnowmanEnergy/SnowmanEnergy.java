@@ -43,7 +43,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Snowman Energy event AI.
+ * Handles the artificial intelligence for the {@code SnowmanEnergy} event.<br>
+ * This class manages the behavior and logic of the snowman entities during the event.
  * @author NasSeKa
  */
 public class SnowmanEnergy extends LongTimeEvent
@@ -214,6 +215,10 @@ public class SnowmanEnergy extends LongTimeEvent
 	private static final String SNOWMAN_GIFT_RECIEVED_VAR = "SNOWMAN_GIFT_RECIEVED";
 	private static final int PLAYER_LEVEL = 105;
 	
+	/**
+	 * Private constructor for the {@code SnowmanEnergy} class.<br>
+	 * It initializes the event by registering required NPCs and monster IDs.
+	 */
 	private SnowmanEnergy()
 	{
 		addKillId(MONSTERS_SOLO);
@@ -225,6 +230,14 @@ public class SnowmanEnergy extends LongTimeEvent
 		addTalkId(SANTA);
 	}
 	
+	/**
+	 * Handles specific event logic for the snowman energy system.<br>
+	 * It processes requests like getting gifts or learning information.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The path to the HTML file to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -233,13 +246,14 @@ public class SnowmanEnergy extends LongTimeEvent
 		{
 			case "get_gift":
 			{
-				if (player.getLevel() < PLAYER_LEVEL)
+				final int playerLevel = player.getLevel();
+				if (playerLevel < PLAYER_LEVEL)
 				{
 					htmltext = "33888-no-level.htm";
 					break;
 				}
 				
-				if (player.getLevel() < PLAYER_LEVEL)
+				if (playerLevel < PLAYER_LEVEL)
 				{
 					htmltext = "33888-no-level.htm";
 				}
@@ -266,12 +280,27 @@ public class SnowmanEnergy extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles rewards and special effects based on the type of monster.<br>
+	 * It also manages spawning new monsters during the event period.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -279,11 +308,12 @@ public class SnowmanEnergy extends LongTimeEvent
 		{
 			if (getRandom(100) < 2)
 			{
-				if (ArrayUtil.contains(MONSTERS_SOLO, npc.getId()))
+				final int npcId = npc.getId();
+				if (ArrayUtil.contains(MONSTERS_SOLO, npcId))
 				{
 					addSpawn(RED_SNOWMAN, npc, true, 60000, false, player.getInstanceId());
 				}
-				else if (ArrayUtil.contains(MONSTERS_PARTY, npc.getId()))
+				else if (ArrayUtil.contains(MONSTERS_PARTY, npcId))
 				{
 					addSpawn(BLUE_SNOWMAN, npc, true, 60000, false, player.getInstanceId());
 				}
@@ -324,6 +354,12 @@ public class SnowmanEnergy extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the daily reset logic for the snowman event.<br>
+	 * This method clears gift data for both online and offline players.<br>
+	 * It checks if the current time is within the valid event period before proceeding.
+	 * @param event The {@code OnDailyReset} event object containing reset details.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -354,6 +390,11 @@ public class SnowmanEnergy extends LongTimeEvent
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code SnowmanEnergy} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SnowmanEnergy();

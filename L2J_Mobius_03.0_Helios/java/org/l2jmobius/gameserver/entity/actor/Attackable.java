@@ -54,6 +54,7 @@ import org.l2jmobius.gameserver.entity.actor.holders.npc.AggroInfo;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.DamageDoneInfo;
 import org.l2jmobius.gameserver.entity.actor.instance.GrandBoss;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
+import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
 import org.l2jmobius.gameserver.entity.actor.status.AttackableStatus;
 import org.l2jmobius.gameserver.entity.actor.tasks.attackable.CommandChannelTimer;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
@@ -65,7 +66,6 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.CursedWeaponsManager;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.managers.events.EventDropManager;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
@@ -77,18 +77,28 @@ import org.l2jmobius.gameserver.mechanics.siege.manor.Seed;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
+import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
+import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.SystemMessageId;
-import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.ExMagicAttackInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.taskmanagers.DecayTaskManager;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Represents an entity that can be attacked by other actors.<br>
+ * This class serves as the base for monsters and other hostile NPCs in the game world.<br>
+ * It handles core behaviors such as aggression, health management, and combat logic.
+ */
 public class Attackable extends Npc
 {
+	// Long range guard, cast on self when hit from beyond this distance.
+	private static final int LONG_RANGE_GUARD_DISTANCE = 150;
+	
 	// Raid
 	private boolean _isRaid = false;
 	private boolean _isRaidMinion = false;
@@ -125,12 +135,11 @@ public class Attackable extends Npc
 	private long _spawnTime = System.currentTimeMillis();
 	
 	/**
-	 * Constructor of Attackable (use Creature and Npc constructor).<br>
-	 * Actions:<br>
-	 * Call the Creature constructor to set the _template of the Attackable (copy skills from template to object and link _calculators to NPC_STD_CALCULATOR)<br>
-	 * Set the name of the Attackable<br>
-	 * Create a RandomAnimation Task that will be launched after the calculated delay if the server allow it.
-	 * @param template the template to apply to the NPC.
+	 * Creates a new {@code Attackable} instance using the provided template.<br>
+	 * This constructor initializes the entity as an attackable type.<br>
+	 * It sets the invulnerability status to {@code false}.<br>
+	 * It enables the requirement to reward experience and SP.
+	 * @param template The {@code NpcTemplate} used to initialize this entity.
 	 */
 	public Attackable(NpcTemplate template)
 	{
@@ -140,52 +149,94 @@ public class Attackable extends Npc
 		_mustGiveExpSp = true;
 	}
 	
+	/**
+	 * Retrieves the current status of the attackable entity.<br>
+	 * This method returns the {@code AttackableStatus} from the parent class.
+	 * @return The current {@code AttackableStatus}.
+	 */
 	@Override
 	public AttackableStatus getStatus()
 	{
 		return (AttackableStatus) super.getStatus();
 	}
 	
+	/**
+	 * Initializes the status of this {@code Attackable} entity.<br>
+	 * This method creates and sets a new {@code AttackableStatus} instance.
+	 */
 	@Override
 	public void initCharStatus()
 	{
 		setStatus(new AttackableStatus(this));
 	}
 	
+	/**
+	 * Initializes the artificial intelligence for this entity.<br>
+	 * This method creates and returns a new {@code AttackableAI} instance.
+	 * @return the initialized {@code CreatureAI} object.
+	 */
 	@Override
 	protected CreatureAI initAI()
 	{
 		return new AttackableAI(this);
 	}
 	
+	/**
+	 * Retrieves the current list of creatures that have aggressive behavior toward this entity.<br>
+	 * The map uses {@code Creature} as the key and {@code AggroInfo} as the value.
+	 * @return A {@code Map} containing all active aggro data.
+	 */
 	public Map<Creature, AggroInfo> getAggroList()
 	{
 		return _aggroList;
 	}
 	
+	/**
+	 * Checks if the entity is allowed to return to its original spawn point.<br>
+	 * This value determines whether the actor can reset its position.
+	 * @return {@code true} if the entity can return to its spawn point, {@code false} otherwise.
+	 */
 	public boolean canReturnToSpawnPoint()
 	{
 		return _canReturnToSpawnPoint;
 	}
 	
+	/**
+	 * Sets whether the entity is allowed to return to its original spawn point.<br>
+	 * Use {@code true} to enable this behavior.<br>
+	 * Use {@code false} to disable this behavior.
+	 * @param value The boolean value to set for returning to the spawn point.
+	 */
 	public void setCanReturnToSpawnPoint(boolean value)
 	{
 		_canReturnToSpawnPoint = value;
 	}
 	
+	/**
+	 * Checks if the entity can see through silent moves.<br>
+	 * This determines if stealth effects are ignored by this actor.
+	 * @return {@code true} if the entity can see through silent moves, {@code false} otherwise.
+	 */
 	public boolean canSeeThroughSilentMove()
 	{
 		return _seeThroughSilentMove;
 	}
 	
+	/**
+	 * Sets whether the entity can see through silent moves.<br>
+	 * This determines if a move performed silently is still detectable by this actor.
+	 * @param value The boolean value to set for {@code seeThroughSilentMove}.
+	 */
 	public void setSeeThroughSilentMove(boolean value)
 	{
 		_seeThroughSilentMove = value;
 	}
 	
 	/**
-	 * Use the skill if minimum checks are pass.
-	 * @param skill the skill
+	 * Executes a specific magic skill for this actor.<br>
+	 * This method checks if the conditions are met before casting.<br>
+	 * If a valid target is found, it sets the AI intention to cast at that target.
+	 * @param skill The {@code Skill} object to be used.
 	 */
 	public void useMagic(Skill skill)
 	{
@@ -202,36 +253,46 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Reduce the current HP of the Attackable, update its _aggroList and launch the doDie Task if necessary.
-	 * @param attacker The Creature who attacks
-	 * @param isDOT
-	 * @param skill
+	 * Reduces the current health points of this entity based on an incoming attack.<br>
+	 * This method handles damage calculation, aggro updates, and raid-specific mechanics.<br>
+	 * It also triggers minion assistance if the target is a monster with minions.
+	 * @param value The amount of damage to subtract from the current HP.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 * @param isDOT Whether the damage is part of a Damage Over Time effect.
+	 * @param directlyToHp Whether the damage should be applied directly to HP.
+	 * @param critical Whether the hit is a critical strike.
+	 * @param reflect Whether the damage should be reflected back to the attacker.
 	 */
 	@Override
 	public void reduceCurrentHp(double value, Creature attacker, Skill skill, boolean isDOT, boolean directlyToHp, boolean critical, boolean reflect)
 	{
-		if (_isRaid && !isMinion() && (attacker != null) && (attacker.getParty() != null) && attacker.getParty().isInCommandChannel() && attacker.getParty().getCommandChannel().meetRaidWarCondition(this))
+		if (_isRaid && !isMinion() && (attacker != null))
 		{
-			if (_firstCommandChannelAttacked == null) // looting right isn't set
+			final Party attackerParty = attacker.getParty();
+			if ((attackerParty != null) && attackerParty.isInCommandChannel() && attackerParty.getCommandChannel().meetRaidWarCondition(this))
 			{
-				synchronized (this)
+				if (_firstCommandChannelAttacked == null) // looting right isn't set
 				{
-					if (_firstCommandChannelAttacked == null)
+					synchronized (this)
 					{
-						_firstCommandChannelAttacked = attacker.getParty().getCommandChannel();
-						if (_firstCommandChannelAttacked != null)
+						if (_firstCommandChannelAttacked == null)
 						{
-							_commandChannelTimer = new CommandChannelTimer(this);
-							_commandChannelLastAttack = System.currentTimeMillis();
-							ThreadPool.schedule(_commandChannelTimer, 10000); // check for last attack
-							_firstCommandChannelAttacked.broadcastPacket(new CreatureSay(null, ChatType.PARTYROOM_ALL, "", "You have looting rights!")); // TODO: retail msg
+							_firstCommandChannelAttacked = attackerParty.getCommandChannel();
+							if (_firstCommandChannelAttacked != null)
+							{
+								_commandChannelTimer = new CommandChannelTimer(this);
+								_commandChannelLastAttack = System.currentTimeMillis();
+								ThreadPool.schedule(_commandChannelTimer, 10000); // check for last attack
+								_firstCommandChannelAttacked.broadcastPacket(new ExShowScreenMessage(NpcStringId.S1_S_COMMAND_CHANNEL_HAS_LOOTING_RIGHTS, ExShowScreenMessage.TOP_CENTER, 3000, _firstCommandChannelAttacked.getLeader().getName()));
+							}
 						}
 					}
 				}
-			}
-			else if (attacker.getParty().getCommandChannel().equals(_firstCommandChannelAttacked)) // is in same channel
-			{
-				_commandChannelLastAttack = System.currentTimeMillis(); // update last attack time
+				else if (attackerParty.getCommandChannel().equals(_firstCommandChannelAttacked)) // is in same channel
+				{
+					_commandChannelLastAttack = System.currentTimeMillis(); // update last attack time
+				}
 			}
 		}
 		
@@ -271,24 +332,32 @@ public class Attackable extends Npc
 		super.reduceCurrentHp(value, attacker, skill, isDOT, directlyToHp, critical, reflect);
 	}
 	
+	/**
+	 * Sets whether the entity must reward experience and SP.<br>
+	 * This flag determines if rewards are guaranteed upon death.
+	 * @param value The boolean value to set for mandatory rewards.
+	 */
 	public synchronized void setMustRewardExpSp(boolean value)
 	{
 		_mustGiveExpSp = value;
 	}
 	
+	/**
+	 * Checks if the entity is required to grant experience and SP.<br>
+	 * This check returns {@code false} if the entity is a fake player.
+	 * @return {@code true} if rewards are mandatory, {@code false} otherwise.
+	 */
 	public synchronized boolean getMustRewardExpSP()
 	{
 		return _mustGiveExpSp && !isFakePlayer();
 	}
 	
 	/**
-	 * Kill the Attackable (the corpse disappeared after 7 seconds), distribute rewards (EXP, SP, Drops...) and notify Quest Engine.<br>
-	 * Actions:<br>
-	 * Distribute Exp and SP rewards to Player (including Summon owner) that hit the Attackable and to their Party members<br>
-	 * Notify the Quest Engine of the Attackable death if necessary.<br>
-	 * Kill the Npc (the corpse disappeared after 7 seconds)<br>
-	 * Caution: This method DOESN'T GIVE rewards to Pet.
-	 * @param killer The Creature that has killed the Attackable
+	 * Handles the logic for when a creature dies.<br>
+	 * It processes death events and notifies relevant systems.<br>
+	 * This method is called to trigger corpse removal and reward distribution.
+	 * @param killer The {@code Creature} that dealt the killing blow.
+	 * @return {@code true} if the death was successful, {@code false} otherwise.
 	 */
 	@Override
 	public boolean doDie(Creature killer)
@@ -319,7 +388,8 @@ public class Attackable extends Npc
 			final Monster leader = mob.getLeader();
 			if ((leader != null) && leader.hasMinions())
 			{
-				final int respawnTime = NpcConfig.MINIONS_RESPAWN_TIME.containsKey(getId()) ? NpcConfig.MINIONS_RESPAWN_TIME.get(getId()) * 1000 : -1;
+				final int npcId = getId();
+				final int respawnTime = NpcConfig.MINIONS_RESPAWN_TIME.containsKey(npcId) ? NpcConfig.MINIONS_RESPAWN_TIME.get(npcId) * 1000 : -1;
 				leader.getMinionList().onMinionDie(mob, respawnTime);
 			}
 			
@@ -345,13 +415,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Distribute Exp and SP rewards to Player (including Summon owner) that hit the Attackable and to their Party members.<br>
-	 * Actions:<br>
-	 * Get the Player owner of the Servitor (if necessary) and Party in progress.<br>
-	 * Calculate the Experience and SP rewards in function of the level difference.<br>
-	 * Add Exp and SP rewards to Player (including Summon penalty) and to Party members in the known area of the last attacker.<br>
-	 * Caution : This method DOESN'T GIVE rewards to Pet.
-	 * @param lastAttacker The Creature that has killed the Attackable
+	 * Calculates and distributes rewards to players after a creature is defeated.<br>
+	 * This method identifies the main damage dealers and handles loot distribution.<br>
+	 * It also processes raid boss points and experience rewards based on damage dealt.
+	 * @param lastAttacker The {@code Creature} that dealt the final blow.
 	 */
 	@Override
 	protected void calculateRewards(Creature lastAttacker)
@@ -399,10 +466,11 @@ public class Attackable extends Npc
 					final DamageDoneInfo reward = rewards.computeIfAbsent(attacker, DamageDoneInfo::new);
 					reward.addDamage(damage);
 					
-					if (reward.getDamage() > maxDamage)
+					final long rewardDamage = reward.getDamage();
+					if (rewardDamage > maxDamage)
 					{
 						maxDealer = attacker;
-						maxDamage = reward.getDamage();
+						maxDamage = rewardDamage;
 					}
 				}
 			}
@@ -424,7 +492,7 @@ public class Attackable extends Npc
 				}
 				
 				PartyContainer found = null;
-				for (int i = 0, damagingPartiesSize = damagingParties.size(); i < damagingPartiesSize; i++)
+				for (int i = 0, damagingPartySize = damagingParties.size(); i < damagingPartySize; i++)
 				{
 					final PartyContainer p = damagingParties.get(i);
 					if (p.party == party)
@@ -444,9 +512,10 @@ public class Attackable extends Npc
 						continue;
 					}
 					
-					if (memberAggro.getDamage() > 1)
+					final long memberDamage = memberAggro.getDamage();
+					if (memberDamage > 1)
 					{
-						totalMemberDamage += memberAggro.getDamage();
+						totalMemberDamage += memberDamage;
 					}
 				}
 				
@@ -603,8 +672,10 @@ public class Attackable extends Npc
 							// Distribute the Exp and SP between the Player and its Summon.
 							if (!attacker.isDead())
 							{
-								exp = attacker.getStat().getValue(Stat.EXPSP_RATE, exp) * ClassBalanceConfig.EXP_AMOUNT_MULTIPLIERS[attacker.getPlayerClass().getId()];
-								sp = attacker.getStat().getValue(Stat.EXPSP_RATE, sp) * ClassBalanceConfig.SP_AMOUNT_MULTIPLIERS[attacker.getPlayerClass().getId()];
+								final PlayerStat attackerStat = attacker.getStat();
+								final int playerClassId = attacker.getPlayerClass().getId();
+								exp = attackerStat.getValue(Stat.EXPSP_RATE, exp) * ClassBalanceConfig.EXP_AMOUNT_MULTIPLIERS[playerClassId];
+								sp = attackerStat.getValue(Stat.EXPSP_RATE, sp) * ClassBalanceConfig.SP_AMOUNT_MULTIPLIERS[playerClassId];
 								
 								// Premium rates
 								if (attacker.hasPremiumStatus())
@@ -747,6 +818,12 @@ public class Attackable extends Npc
 		}
 	}
 	
+	/**
+	 * Adds a specific creature to the list of entities that have attacked this actor.<br>
+	 * This method ensures that the same {@code Creature} is not added more than once.<br>
+	 * It ignores {@code null} values and prevents adding the actor to its own list.
+	 * @param creature The {@code Creature} to be added to the attack list.
+	 */
 	@Override
 	public void addAttackerToAttackByList(Creature creature)
 	{
@@ -764,6 +841,12 @@ public class Attackable extends Npc
 		attackByList.add(creature);
 	}
 	
+	/**
+	 * Retrieves the creature that has dealt the most damage to this entity.<br>
+	 * It checks the {@code _aggroList} for the highest damage value.<br>
+	 * The attacker must also be within the {@code PlayerConfig.ALT_PARTY_RANGE}.
+	 * @return the {@code Creature} dealing the most damage, or {@code null} if no valid attacker is found.
+	 */
 	public Creature getMainDamageDealer()
 	{
 		if (_aggroList.isEmpty())
@@ -775,10 +858,22 @@ public class Attackable extends Npc
 		Creature damageDealer = null;
 		for (AggroInfo info : _aggroList.values())
 		{
-			if ((info != null) && (info.getDamage() > damage) && (calculateDistance3D(info.getAttacker()) < PlayerConfig.ALT_PARTY_RANGE))
+			if (info == null)
 			{
-				damage = info.getDamage();
-				damageDealer = info.getAttacker();
+				continue;
+			}
+			
+			final long infoDamage = info.getDamage();
+			if (infoDamage <= damage)
+			{
+				continue;
+			}
+			
+			final Creature infoAttacker = info.getAttacker();
+			if (calculateDistance3D(infoAttacker) < PlayerConfig.ALT_PARTY_RANGE)
+			{
+				damage = infoDamage;
+				damageDealer = infoAttacker;
 			}
 		}
 		
@@ -786,10 +881,12 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Add damage and hate to the attacker AggroInfo of the Attackable _aggroList.
-	 * @param attacker The Creature that gave damages to this Attackable
-	 * @param damage The number of damages given by the attacker Creature
-	 * @param skill
+	 * Applies damage from an attacker to this creature.<br>
+	 * This method updates the AI state and calculates hate values based on the damage dealt.<br>
+	 * It also triggers relevant events if the attacker is a player.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param damage The amount of damage to apply.
+	 * @param skill The {@code Skill} used for the attack, or {@code null} if no skill was used.
 	 */
 	public void addDamage(Creature attacker, int damage, Skill skill)
 	{
@@ -804,12 +901,24 @@ public class Attackable extends Npc
 			try
 			{
 				// If monster is on walk - stop it.
-				if (isWalker() && !isCoreAIDisabled() && WalkingManager.getInstance().isOnWalk(this))
+				if (isWalker() && !isCoreAIDisabled() && WalkingTaskManager.getInstance().isOnWalk(this))
 				{
-					WalkingManager.getInstance().stopMoving(this, false, true);
+					WalkingTaskManager.getInstance().stopMoving(this, false, true);
 				}
 				
-				getAI().notifyActionAttacked(attacker);
+				final CreatureAI ai = getAI();
+				if (ai instanceof AttackableAI)
+				{
+					// The faction call shares the hate of this hit, so the damage travels with the notify.
+					((AttackableAI) ai).notifyActionAttacked(attacker, damage);
+				}
+				else
+				{
+					ai.notifyActionAttacked(attacker);
+				}
+				
+				// After the ATTACKED notify, with the damage of the hit deciding whether the guard reacts.
+				tryLongRangeGuard(attacker, damage);
 				
 				// Calculate the amount of hate this attackable receives from this attack.
 				long hateValue = (long) ((((long) damage * 100) / (getLevel() + 7)) * getHateRatio(attacker));
@@ -830,6 +939,52 @@ public class Attackable extends Npc
 			{
 				LOGGER.log(Level.SEVERE, "", e);
 			}
+		}
+	}
+	
+	/**
+	 * Casts NPC Ultimate Defense on self when hit from range, declared by the AI parameter LongRangeGuardRate.<br>
+	 * When the attacker is further away than {@code LONG_RANGE_GUARD_DISTANCE}, the skill is cast with LongRangeGuardRate percent chance,<br>
+	 * unless the hit dealt no damage, which is what every skill retail excludes from the reaction has in common.<br>
+	 * When the attacker is within that distance, the effect is dispelled instead.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param damage The amount of damage the hit dealt.
+	 */
+	private void tryLongRangeGuard(Creature attacker, int damage)
+	{
+		if (!NpcConfig.LONG_RANGE_GUARD)
+		{
+			return;
+		}
+		
+		// Every skill retail leaves out of the reaction deals no damage, so the damage of the hit identifies them at runtime.
+		if (damage <= 0)
+		{
+			return;
+		}
+		
+		final int guardRate = getTemplate().getParameters().getInt("LongRangeGuardRate", -1);
+		if (guardRate <= 0)
+		{
+			return;
+		}
+		
+		if (calculateDistance2D(attacker) > LONG_RANGE_GUARD_DISTANCE)
+		{
+			if (!isAffectedBySkill(CommonSkill.NPC_ULTIMATE_DEFENSE.getId()) && (Rnd.get(100) < guardRate))
+			{
+				// Null where the chronicle does not carry the skill, which leaves the reaction inert rather than throwing.
+				final Skill guardSkill = CommonSkill.NPC_ULTIMATE_DEFENSE.getSkill();
+				if (guardSkill != null)
+				{
+					// Triggered, so the reaction does not interrupt what the monster is doing.
+					SkillCaster.triggerCast(this, this, guardSkill);
+				}
+			}
+		}
+		else if (isAffectedBySkill(CommonSkill.NPC_ULTIMATE_DEFENSE.getId()))
+		{
+			stopSkillEffects(SkillFinishType.REMOVED, CommonSkill.NPC_ULTIMATE_DEFENSE.getId());
 		}
 	}
 	
@@ -874,10 +1029,13 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Add damage and hate to the attacker AggroInfo of the Attackable _aggroList.
-	 * @param creature The Creature that gave damages to this Attackable
-	 * @param damage The number of damages given by the attacker Creature
-	 * @param aggroValue The hate (=damage) given by the attacker Creature
+	 * Adds damage and aggro value to a specific creature.<br>
+	 * This method updates the hate level of an attacker.<br>
+	 * It handles special cases for fake players and summons.<br>
+	 * It also ensures the AI intention becomes active if aggro is gained.
+	 * @param creature The {@code Creature} that dealt the damage.
+	 * @param damage The amount of damage dealt to this entity.
+	 * @param aggroValue The amount of hate or aggro to add.
 	 */
 	public void addDamageHate(Creature creature, long damage, long aggroValue)
 	{
@@ -891,6 +1049,12 @@ public class Attackable extends Npc
 		if (isFakePlayer() && !FakePlayersConfig.FAKE_PLAYER_AGGRO_FPC && attacker.isFakePlayer())
 		{
 			return;
+		}
+		
+		// A mounted fake player dismounts when attacked (no effect if it is not mounted).
+		if (isFakePlayer())
+		{
+			dismount();
 		}
 		
 		Player targetPlayer = attacker.asPlayer();
@@ -943,6 +1107,13 @@ public class Attackable extends Npc
 		}
 	}
 	
+	/**
+	 * Reduces the hate value of a specific target or all targets.<br>
+	 * If the target is {@code null}, it applies the change to every creature in the aggro list.<br>
+	 * This method also updates the global aggression state based on the resulting hate levels.
+	 * @param target The {@code Creature} whose hate should be reduced, or {@code null} to affect all targets.
+	 * @param amount The amount of hate to add to the target(s).
+	 */
 	public void reduceHate(Creature target, long amount)
 	{
 		if (target == null) // whole aggrolist
@@ -992,8 +1163,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Clears _aggroList hate of the Creature without removing from the list.
-	 * @param target
+	 * Removes the hate value for a specific creature.<br>
+	 * This method checks if the {@code target} exists in the aggro list.<br>
+	 * If found, it calls {@code stopHate()} on that entry.
+	 * @param target The {@code Creature} to remove from the hate list.
 	 */
 	public void stopHating(Creature target)
 	{
@@ -1010,7 +1183,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return the most hated Creature of the Attackable _aggroList.
+	 * Finds the creature that currently has the highest aggro level.<br>
+	 * This method checks the internal {@code _aggroList}.<br>
+	 * It returns {@code null} if no enemies are present or if this entity is dead.
+	 * @return The {@code Creature} with the most hate, or {@code null} if none exist.
 	 */
 	public Creature getMostHated()
 	{
@@ -1042,7 +1218,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return the 2 most hated Creature of the Attackable _aggroList.
+	 * Retrieves the two creatures that have caused the most aggro.<br>
+	 * It checks the current {@code _aggroList} to find these targets.<br>
+	 * If no valid aggro exists, it returns {@code null}.
+	 * @return A {@code List} containing the top two hated {@code Creature} objects.
 	 */
 	public List<Creature> get2MostHated()
 	{
@@ -1082,6 +1261,12 @@ public class Attackable extends Npc
 		return result;
 	}
 	
+	/**
+	 * Retrieves a list of creatures that currently have hate against this entity.<br>
+	 * This method filters the aggro list to include only those who meet the hate criteria.<br>
+	 * It returns {@code null} if there are no active aggressors or if the entity is dead.
+	 * @return A {@code List} of {@code Creature} objects that have hate, or {@code null}.
+	 */
 	public List<Creature> getHateList()
 	{
 		if (_aggroList.isEmpty() || isAlikeDead())
@@ -1101,8 +1286,11 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @param target The Creature whose hate level must be returned
-	 * @return the hate level of the Attackable against this Creature contained in _aggroList.
+	 * Retrieves the current hate value for a specific target.<br>
+	 * This method checks if the target is valid and currently attacking.<br>
+	 * It returns 0 if the target is null, not in the aggro list, or has special protections.
+	 * @param target The {@code Creature} to check for hate values.
+	 * @return The current hate value as a {@code long}.
 	 */
 	public long getHating(Creature target)
 	{
@@ -1117,9 +1305,10 @@ public class Attackable extends Npc
 			return 0;
 		}
 		
-		if (ai.getAttacker().isPlayer())
+		final Creature aiAttacker = ai.getAttacker();
+		if (aiAttacker.isPlayer())
 		{
-			final Player act = ai.getAttacker().asPlayer();
+			final Player act = aiAttacker.asPlayer();
 			if (act.isInvisible() || act.isInvul() || act.isSpawnProtected())
 			{
 				// Remove Object Should Use This Method and Can be Blocked While Interacting.
@@ -1128,13 +1317,13 @@ public class Attackable extends Npc
 			}
 		}
 		
-		if (!ai.getAttacker().isSpawned() || ai.getAttacker().isInvisible())
+		if (!aiAttacker.isSpawned() || aiAttacker.isInvisible())
 		{
 			_aggroList.remove(target);
 			return 0;
 		}
 		
-		if (ai.getAttacker().isAlikeDead())
+		if (aiAttacker.isAlikeDead() && !(aiAttacker.isPlayer() && aiAttacker.asPlayer().isFakeDeathSeenBy(this)))
 		{
 			ai.stopHate();
 			return 0;
@@ -1143,27 +1332,24 @@ public class Attackable extends Npc
 		return ai.getHate();
 	}
 	
+	/**
+	 * Handles the logic for dropping items when a creature dies.<br>
+	 * It uses the template of the current entity to determine loot.<br>
+	 * The {@code mainDamageDealer} is used to calculate specific rewards.
+	 * @param mainDamageDealer The {@code Creature} that dealt the most damage.
+	 */
 	public void doItemDrop(Creature mainDamageDealer)
 	{
 		doItemDrop(getTemplate(), mainDamageDealer);
 	}
 	
 	/**
-	 * Manage Base, Quests and Special Events drops of Attackable (called by calculateRewards).<br>
-	 * Concept:<br>
-	 * During a Special Event all Attackable can drop extra Items.<br>
-	 * Those extra Items are defined in the table allNpcDateDrops of the EventDroplist.<br>
-	 * Each Special Event has a start and end date to stop to drop extra Items automatically.<br>
-	 * Actions:<br>
-	 * Manage drop of Special Events created by GM for a defined period.<br>
-	 * Get all possible drops of this Attackable from NpcTemplate and add it Quest drops.<br>
-	 * For each possible drops (base + quests), calculate which one must be dropped (random).<br>
-	 * Get each Item quantity dropped (random).<br>
-	 * Create this or these Item corresponding to each Item Identifier dropped.<br>
-	 * If the autoLoot mode is actif and if the Creature that has killed the Attackable is a Player, Give the item(s) to the Player that has killed the Attackable.<br>
-	 * If the autoLoot mode isn't actif or if the Creature that has killed the Attackable is not a Player, add this or these item(s) in the world as a visible object at the position where mob was last.
-	 * @param npcTemplate
-	 * @param mainDamageDealer
+	 * Handles the logic for dropping items when an NPC dies.<br>
+	 * It determines which items to drop based on the {@code NpcTemplate}.<br>
+	 * The method checks if the {@code mainDamageDealer} is a player or a fake player.<br>
+	 * It also handles auto-loot mechanics and raid boss notifications.
+	 * @param npcTemplate The template containing the loot data for the NPC.
+	 * @param mainDamageDealer The creature that dealt the primary damage to the NPC.
 	 */
 	public void doItemDrop(NpcTemplate npcTemplate, Creature mainDamageDealer)
 	{
@@ -1256,7 +1442,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return the active weapon of this Attackable (= null).
+	 * Retrieves the weapon currently being used by the actor.<br>
+	 * This method returns {@code null} if no weapon is active.
+	 * @return the current {@code Item} being held as a weapon, or {@code null}.
 	 */
 	public Item getActiveWeapon()
 	{
@@ -1264,9 +1452,11 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Verifies if the creature is in the aggro list.
-	 * @param creature the creature
-	 * @return {@code true} if the creature is in the aggro list, {@code false} otherwise
+	 * Checks if a specific creature is currently in the aggro list.<br>
+	 * This method verifies that the {@code Creature} object is not {@code null}.<br>
+	 * It returns {@code true} if the creature exists in the internal aggro map.
+	 * @param creature The {@code Creature} to check for aggro status.
+	 * @return {@code true} if the creature is in the aggro list, otherwise {@code false}.
 	 */
 	public boolean isInAggroList(Creature creature)
 	{
@@ -1274,7 +1464,8 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Clear the _aggroList of the Attackable.
+	 * Clears the current list of aggressive entities.<br>
+	 * This method also resets all overhit related values to their default states.
 	 */
 	public void clearAggroList()
 	{
@@ -1287,7 +1478,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return {@code true} if there is a loot to sweep, {@code false} otherwise.
+	 * Checks if the sweep action is currently active.<br>
+	 * It returns {@code true} if there are items in the sweep list.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if a sweep is active, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isSweepActive()
@@ -1296,7 +1490,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return a copy of dummy items for the spoil loot.
+	 * Retrieves the list of items obtained from a sweep action.<br>
+	 * This method converts {@code ItemHolder} objects into {@code ItemTemplate} objects.<br>
+	 * It returns an empty list if no sweep items are present.
+	 * @return A {@code List} of {@code ItemTemplate} objects.
 	 */
 	public List<ItemTemplate> getSpoilLootItems()
 	{
@@ -1314,7 +1511,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return table containing all Item that can be spoiled.
+	 * Retrieves the collection of items gathered during a sweep.<br>
+	 * This method clears the internal storage after retrieval.
+	 * @return A {@code Collection} of {@code ItemHolder} objects or {@code null}.
 	 */
 	public Collection<ItemHolder> takeSweep()
 	{
@@ -1322,7 +1521,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return table containing all Item that can be harvested.
+	 * Retrieves and clears the current harvest item.<br>
+	 * This method returns the {@code ItemHolder} object if one exists.<br>
+	 * It sets the internal reference to {@code null} after retrieval.
+	 * @return the {@code ItemHolder} that was being harvested, or {@code null} if none exist.
 	 */
 	public ItemHolder takeHarvest()
 	{
@@ -1330,11 +1532,13 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Checks if the corpse is too old.
-	 * @param attacker the player to validate
-	 * @param remainingTime the time to check
-	 * @param sendMessage if {@code true} will send a message of corpse too old
-	 * @return {@code true} if the corpse is too old
+	 * Checks if a corpse is too old to be interacted with.<br>
+	 * This method verifies the remaining decay time of an entity.<br>
+	 * It may send a system message to the {@code attacker} if requested.
+	 * @param attacker The {@code Player} attempting to interact with the corpse.
+	 * @param remainingTime The threshold for the decay time.
+	 * @param sendMessage Whether to notify the player that the corpse is too old.
+	 * @return {@code true} if the corpse is considered too old, {@code false} otherwise.
 	 */
 	public boolean isOldCorpse(Player attacker, int remainingTime, boolean sendMessage)
 	{
@@ -1352,9 +1556,12 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @param sweeper the player to validate.
-	 * @param sendMessage sendMessage if {@code true} will send a message of sweep not allowed.
-	 * @return {@code true} if is the spoiler or is in the spoiler party.
+	 * Checks if the given {@code Player} has priority rights over a spoiler.<br>
+	 * This verifies if the player is the owner or part of the looter party.<br>
+	 * If they lack rights and {@code sendMessage} is {@code true}, a system message is sent.
+	 * @param sweeper The {@code Player} to check for ownership rights.
+	 * @param sendMessage Whether to send a notification if the player lacks rights.
+	 * @return {@code true} if the player has priority rights, {@code false} otherwise.
 	 */
 	public boolean checkSpoilOwner(Player sweeper, boolean sendMessage)
 	{
@@ -1372,8 +1579,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Set the over-hit flag on the Attackable.
-	 * @param status The status of the over-hit flag
+	 * Enables or disables the overhit mechanic.<br>
+	 * This method updates the {@code _overhit} flag for the actor.
+	 * @param status The boolean value to set for overhit status.
 	 */
 	public void overhitEnabled(boolean status)
 	{
@@ -1381,9 +1589,11 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Set the over-hit values like the attacker who did the strike and the amount of damage done by the skill.
-	 * @param attacker The Creature who hit on the Attackable using the over-hit enabled skill
-	 * @param damage The amount of damage done by the over-hit enabled skill on the Attackable
+	 * Calculates and sets the over-hit damage values for a creature.<br>
+	 * This method determines how much extra damage was dealt beyond the remaining health.<br>
+	 * If the strike does not kill the creature, all over-hit values are cleared.
+	 * @param attacker The {@code Creature} that performed the attack.
+	 * @param damage The total amount of damage dealt by the attack.
 	 */
 	public void setOverhitValues(Creature attacker, double damage)
 	{
@@ -1406,8 +1616,8 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Return the Creature who hit on the Attackable using an over-hit enabled skill.
-	 * @return Creature attacker
+	 * Retrieves the {@code Creature} that caused an overhit.
+	 * @return the {@code Creature} who performed the overhit or {@code null}.
 	 */
 	public Creature getOverhitAttacker()
 	{
@@ -1415,8 +1625,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Return the amount of damage done on the Attackable using an over-hit enabled skill.
-	 * @return double damage
+	 * Retrieves the current overhit damage value.<br>
+	 * This value is used to calculate extra damage dealt during an attack.
+	 * @return The {@code double} value of the overhit damage.
 	 */
 	public double getOverhitDamage()
 	{
@@ -1424,7 +1635,8 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return True if the Attackable was hit by an over-hit enabled skill.
+	 * Checks if the current attack is an overhit.
+	 * @return {@code true} if the attack is an overhit, {@code false} otherwise.
 	 */
 	public boolean isOverhit()
 	{
@@ -1432,11 +1644,13 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Calculate the Experience and SP to distribute to attacker (Player, Servitor or Party) of the Attackable.
-	 * @param charLevel The killer level
-	 * @param damage The damages given by the attacker (Player, Servitor or Party)
-	 * @param totalDamage The total damage done
-	 * @return
+	 * Calculates the experience and SP rewards for a character.<br>
+	 * This method determines rewards based on the level difference between the character and the monster.<br>
+	 * It applies specific multipliers if the character is high level and significantly stronger than the target.
+	 * @param charLevel The level of the character receiving the reward.
+	 * @param damage The amount of damage dealt by the character.
+	 * @param totalDamage The total damage received by the monster.
+	 * @return A {@code double[]} array containing the calculated experience and SP values.
 	 */
 	private double[] calculateExpAndSp(int charLevel, long damage, long totalDamage)
 	{
@@ -1511,6 +1725,13 @@ public class Attackable extends Npc
 		};
 	}
 	
+	/**
+	 * Calculates the experience bonus based on over-hit damage.<br>
+	 * This method determines a percentage of the total extra damage dealt relative to maximum health.<br>
+	 * The resulting bonus is capped at 25% of the base experience.
+	 * @param exp The base amount of experience to calculate the bonus from.
+	 * @return The calculated over-hit experience bonus as a {@code double}.
+	 */
 	public double calculateOverhitExp(double exp)
 	{
 		// Get the percentage based on the total of extra (over-hit) damage done relative to the total (maximum) ammount of HP on the Attackable.
@@ -1528,7 +1749,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Return True.
+	 * Checks if the entity is currently capable of being attacked.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the entity can be attacked.
 	 */
 	@Override
 	public boolean canBeAttacked()
@@ -1536,6 +1759,11 @@ public class Attackable extends Npc
 		return true;
 	}
 	
+	/**
+	 * This method is called when the actor is spawned into the world.<br>
+	 * It resets various internal states such as aggro lists and rewards.<br>
+	 * It also initializes the AI behavior based on the current region status.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -1583,12 +1811,13 @@ public class Attackable extends Npc
 			}
 			
 			// Set the intention of the Attackable to ACTIVE.
-			getAI().setIntentionActive();
+			final CreatureAI ai = getAI();
+			ai.setIntentionActive();
 			
 			// Check the region where this mob is, do not activate the AI if region is inactive.
 			if (!isInActiveRegion())
 			{
-				getAI().stopAITask();
+				ai.stopAITask();
 			}
 		}
 	}
@@ -1601,6 +1830,12 @@ public class Attackable extends Npc
 		return _spawnTime;
 	}
 	
+	/**
+	 * This method is called when an entity respawns.<br>
+	 * It resets the champion state and determines if the monster becomes a champion.<br>
+	 * It also updates the team status based on the champion configuration.<br>
+	 * Finally, it calls the superclass implementation to reset other NPC states.
+	 */
 	@Override
 	public void onRespawn()
 	{
@@ -1608,7 +1843,8 @@ public class Attackable extends Npc
 		_champion = false;
 		
 		// Set champion on next spawn.
-		if (ChampionMonstersConfig.CHAMPION_ENABLE && isMonster() && !isQuestMonster() && !getTemplate().isUndying() && !_isRaid && !_isRaidMinion && (ChampionMonstersConfig.CHAMPION_FREQUENCY > 0) && (getLevel() >= ChampionMonstersConfig.CHAMP_MIN_LEVEL) && (getLevel() <= ChampionMonstersConfig.CHAMP_MAX_LEVEL) && (ChampionMonstersConfig.CHAMPION_ENABLE_IN_INSTANCES || (getInstanceId() == 0)))
+		final int level = getLevel();
+		if (ChampionMonstersConfig.CHAMPION_ENABLE && isMonster() && !isQuestMonster() && !getTemplate().isUndying() && !_isRaid && !_isRaidMinion && (ChampionMonstersConfig.CHAMPION_FREQUENCY > 0) && (level >= ChampionMonstersConfig.CHAMP_MIN_LEVEL) && (level <= ChampionMonstersConfig.CHAMP_MAX_LEVEL) && (ChampionMonstersConfig.CHAMPION_ENABLE_IN_INSTANCES || (getInstanceId() == 0)))
 		{
 			if (Rnd.get(100) < ChampionMonstersConfig.CHAMPION_FREQUENCY)
 			{
@@ -1626,8 +1862,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Checks if it is spoiled.
-	 * @return {@code true} if it is spoiled, {@code false} otherwise
+	 * Checks if the current entity is a spoiler.<br>
+	 * Returns {@code true} if the internal ID is not {@code 0}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if spoiled, {@code false} otherwise.
 	 */
 	public boolean isSpoiled()
 	{
@@ -1635,8 +1873,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Gets the spoiler object ID.
-	 * @return the spoiler object ID if it is spoiled, 0 otherwise
+	 * Retrieves the unique identifier for the spoiler object.<br>
+	 * This value is used to identify specific spoiler entities in the game world.
+	 * @return The {@code int} ID of the spoiler object.
 	 */
 	public int getSpoilerObjectId()
 	{
@@ -1644,8 +1883,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Sets the spoiler object ID.
-	 * @param spoilerObjectId spoilerObjectId the spoiler object ID
+	 * Sets the unique identifier for a spoiler object.<br>
+	 * This value is used to link the entity to specific spoiler data.
+	 * @param spoilerObjectId The {@code int} ID of the spoiler object.
 	 */
 	public void setSpoilerObjectId(int spoilerObjectId)
 	{
@@ -1653,8 +1893,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Sets state of the mob to plundered.
-	 * @param player
+	 * Marks the entity as plundered by a specific player.<br>
+	 * This method updates the spoiler status and calculates the loot for the {@code Player}.
+	 * @param player The {@code Player} who plundered the entity.
 	 */
 	public void setPlundered(Player player)
 	{
@@ -1664,8 +1905,11 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Sets state of the mob to seeded. Parameters needed to be set before.
-	 * @param seeder
+	 * Sets the harvest item based on a specific {@code Player}.<br>
+	 * This method checks if the provided {@code seeder} matches the required seed.<br>
+	 * It calculates the drop count based on skills and level differences.<br>
+	 * The resulting {@code ItemHolder} is then stored in the harvest item field.
+	 * @param seeder The {@code Player} used to determine the harvest rewards.
 	 */
 	public void setSeeded(Player seeder)
 	{
@@ -1732,9 +1976,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Sets the seed parameters, but not the seed state
-	 * @param seed - instance {@link Seed} of used seed
-	 * @param seeder - player who sows the seed
+	 * Sets the initial random seed for this entity.<br>
+	 * This operation only occurs if a seed has not been set yet.
+	 * @param seed The {@code Seed} value to use for randomization.
+	 * @param seeder The {@code Player} who provided the seed.
 	 */
 	public void setSeeded(Seed seed, Player seeder)
 	{
@@ -1745,16 +1990,31 @@ public class Attackable extends Npc
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the seeder object.<br>
+	 * This ID is used to identify specific seeding entities.
+	 * @return The {@code int} value of the seeder object ID.
+	 */
 	public int getSeederId()
 	{
 		return _seederObjId;
 	}
 	
+	/**
+	 * Retrieves the current seed value.<br>
+	 * This value is used for random number generation.
+	 * @return the {@code Seed} object.
+	 */
 	public Seed getSeed()
 	{
 		return _seed;
 	}
 	
+	/**
+	 * Checks if the entity has been seeded.<br>
+	 * This is used to determine if random values are being generated from a fixed seed.
+	 * @return {@code true} if the entity is seeded, {@code false} otherwise.
+	 */
 	public boolean isSeeded()
 	{
 		return _seeded;
@@ -1764,34 +2024,61 @@ public class Attackable extends Npc
 	 * Check if the server allows Random Animation.
 	 */
 	// This is located here because Monster and FriendlyMob both extend this class. The other non-pc instances extend either Npc or Monster.
+	/**
+	 * Checks if the actor should play a random animation.<br>
+	 * This depends on the global configuration and whether random animations are enabled.<br>
+	 * It returns {@code false} if the actor is an instance of {@code GrandBoss}.
+	 * @return {@code true} if random animations are allowed for this actor, {@code false} otherwise.
+	 */
 	@Override
 	public boolean hasRandomAnimation()
 	{
 		return ((GeneralConfig.MAX_MONSTER_ANIMATION > 0) && isRandomAnimationEnabled() && !(this instanceof GrandBoss));
 	}
 	
+	/**
+	 * Sets the timer for the command channel.<br>
+	 * This method updates the {@code _commandChannelTimer} field with a new value.
+	 * @param commandChannelTimer The new {@code CommandChannelTimer} to assign.
+	 */
 	public void setCommandChannelTimer(CommandChannelTimer commandChannelTimer)
 	{
 		_commandChannelTimer = commandChannelTimer;
 	}
 	
+	/**
+	 * Retrieves the current timer for the command channel.
+	 * @return the {@code CommandChannelTimer} instance.
+	 */
 	public CommandChannelTimer getCommandChannelTimer()
 	{
 		return _commandChannelTimer;
 	}
 	
+	/**
+	 * Retrieves the first {@code CommandChannel} that was attacked.<br>
+	 * This value is used to track initial combat interactions.
+	 * @return The {@code CommandChannel} of the first attacker, or {@code null} if none exists.
+	 */
 	public CommandChannel getFirstCommandChannelAttacked()
 	{
 		return _firstCommandChannelAttacked;
 	}
 	
+	/**
+	 * Sets the first command channel that was attacked.<br>
+	 * This value is used to track the initial target of an attack.
+	 * @param firstCommandChannelAttacked The {@code CommandChannel} object representing the first attacked channel.
+	 */
 	public void setFirstCommandChannelAttacked(CommandChannel firstCommandChannelAttacked)
 	{
 		_firstCommandChannelAttacked = firstCommandChannelAttacked;
 	}
 	
 	/**
-	 * @return the _commandChannelLastAttack
+	 * Retrieves the timestamp of the last attack from the command channel.<br>
+	 * This value is used to track recent combat activity.
+	 * @return The {@code long} timestamp of the last attack.
 	 */
 	public long getCommandChannelLastAttack()
 	{
@@ -1799,13 +2086,20 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @param channelLastAttack the _commandChannelLastAttack to set
+	 * Updates the timestamp of the last attack on a specific command channel.<br>
+	 * This value is used to track recent combat activity.
+	 * @param channelLastAttack The timestamp of the last attack.
 	 */
 	public void setCommandChannelLastAttack(long channelLastAttack)
 	{
 		_commandChannelLastAttack = channelLastAttack;
 	}
 	
+	/**
+	 * Resets the aggro list and moves the entity back to its spawn point.<br>
+	 * This method clears all current targets.<br>
+	 * If the entity has an active AI, it sets the intention to move to the spawn location.
+	 */
 	public void returnHome()
 	{
 		clearAggroList();
@@ -1819,9 +2113,19 @@ public class Attackable extends Npc
 	/*
 	 * Return vitality points decrease (if positive) or increase (if negative) based on damage. Maximum for damage = maxHp.
 	 */
+	/**
+	 * Calculates the vitality points to be consumed based on character stats.<br>
+	 * This method returns a negative value representing the amount of vitality lost.<br>
+	 * It checks if the level and experience rewards are valid before calculating.
+	 * @param level The current level of the entity.
+	 * @param exp The experience reward to be processed.
+	 * @param isBoss A boolean indicating if the entity is a boss.
+	 * @return The negative vitality points value or 0 if conditions are not met.
+	 */
 	public int getVitalityPoints(int level, double exp, boolean isBoss)
 	{
-		if ((getLevel() <= 0) || (getExpReward(level) <= 0) || (isBoss && (NpcConfig.VITALITY_CONSUME_BY_BOSS == 0)))
+		final int currentLevel = getLevel();
+		if ((currentLevel <= 0) || (getExpReward(level) <= 0) || (isBoss && (NpcConfig.VITALITY_CONSUME_BY_BOSS == 0)))
 		{
 			return 0;
 		}
@@ -1829,11 +2133,11 @@ public class Attackable extends Npc
 		int points;
 		if (level < 85)
 		{
-			points = Math.max((int) ((exp / 1000) * Math.max(level - getLevel(), 1)), 1);
+			points = Math.max((int) ((exp / 1000) * Math.max(level - currentLevel, 1)), 1);
 		}
 		else
 		{
-			points = Math.max((int) ((exp / (isBoss ? NpcConfig.VITALITY_CONSUME_BY_BOSS : NpcConfig.VITALITY_CONSUME_BY_MOB)) * Math.max(level - getLevel(), 1)), 1);
+			points = Math.max((int) ((exp / (isBoss ? NpcConfig.VITALITY_CONSUME_BY_BOSS : NpcConfig.VITALITY_CONSUME_BY_MOB)) * Math.max(level - currentLevel, 1)), 1);
 		}
 		
 		return -points;
@@ -1842,12 +2146,20 @@ public class Attackable extends Npc
 	/*
 	 * True if vitality rate for exp and sp should be applied
 	 */
+	/**
+	 * Checks if the vitality rate should be applied to this entity.<br>
+	 * This depends on whether the entity is a champion and the global configuration.
+	 * @return {@code true} if the vitality rate is active, {@code false} otherwise.
+	 */
 	public boolean useVitalityRate()
 	{
 		return !_champion || ChampionMonstersConfig.CHAMPION_ENABLE_VITALITY;
 	}
 	
-	/** Return True if the Creature is RaidBoss or his minion. */
+	/**
+	 * Checks if the current entity is part of a raid.
+	 * @return {@code true} if it is a raid, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isRaid()
 	{
@@ -1855,8 +2167,10 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Set this Npc as a Raid instance.
-	 * @param isRaid
+	 * Sets whether the actor is currently in a raid.<br>
+	 * Use {@code true} to indicate the actor is part of a raid.<br>
+	 * Use {@code false} to indicate it is not.
+	 * @param isRaid The raid status to set.
 	 */
 	public void setIsRaid(boolean isRaid)
 	{
@@ -1864,8 +2178,9 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * Set this Npc as a Minion instance.
-	 * @param value
+	 * Sets whether the actor is considered a raid minion.<br>
+	 * This updates both the {@code _isRaid} and {@code _isRaidMinion} flags.
+	 * @param value The boolean value to set for the raid minion status.
 	 */
 	public void setIsRaidMinion(boolean value)
 	{
@@ -1873,12 +2188,22 @@ public class Attackable extends Npc
 		_isRaidMinion = value;
 	}
 	
+	/**
+	 * Checks if the current actor is a raid minion.<br>
+	 * This is used to identify specific types of monsters during raids.
+	 * @return {@code true} if the actor is a raid minion, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isRaidMinion()
 	{
 		return _isRaidMinion;
 	}
 	
+	/**
+	 * Checks if this actor is a minion.<br>
+	 * A minion is defined as any entity that has a leader.
+	 * @return {@code true} if the entity has a leader, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isMinion()
 	{
@@ -1886,31 +2211,53 @@ public class Attackable extends Npc
 	}
 	
 	/**
-	 * @return leader of this minion or null.
+	 * Retrieves the leader of the current group.<br>
+	 * This method currently returns {@code null}.
+	 * @return the {@code Attackable} leader or {@code null} if no leader exists.
 	 */
 	public Attackable getLeader()
 	{
 		return null;
 	}
 	
+	/**
+	 * Checks if the current actor is a champion.
+	 * @return {@code true} if the actor is a champion, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isChampion()
 	{
 		return _champion;
 	}
 	
+	/**
+	 * Checks if the entity can be attacked by others.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the entity is attackable.
+	 */
 	@Override
 	public boolean isAttackable()
 	{
 		return true;
 	}
 	
+	/**
+	 * Converts the current object into an {@code Attackable} type.<br>
+	 * This method returns the current instance to allow for method chaining.
+	 * @return The current instance cast as {@code Attackable}.
+	 */
 	@Override
 	public Attackable asAttackable()
 	{
 		return this;
 	}
 	
+	/**
+	 * Sets the current target for this actor.<br>
+	 * If {@code null} is provided, it clears the current target and resets aggression.<br>
+	 * This method updates the internal state of the AI and aggro list.
+	 * @param object The {@code WorldObject} to set as the new target.
+	 */
 	@Override
 	public void setTarget(WorldObject object)
 	{
@@ -1927,11 +2274,12 @@ public class Attackable extends Npc
 				_aggroList.remove(target);
 			}
 			
+			final CreatureAI ai = getAI();
 			if (_aggroList.isEmpty())
 			{
-				if (getAI() instanceof AttackableAI)
+				if (ai instanceof AttackableAI)
 				{
-					((AttackableAI) getAI()).setGlobalAggro(-25);
+					((AttackableAI) ai).setGlobalAggro(-25);
 				}
 				
 				if (!isFakePlayer())
@@ -1942,7 +2290,7 @@ public class Attackable extends Npc
 				clearAggroList();
 			}
 			
-			getAI().setIntentionActive();
+			ai.setIntentionActive();
 		}
 		
 		super.setTarget(object);

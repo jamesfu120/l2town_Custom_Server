@@ -43,7 +43,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kartia Helper Adolph AI.
+ * This class defines the artificial intelligence for the {@code KartiaHelperAdolph} NPC.<br>
+ * It handles the behavior and logic for this specific helper within the {@code KartiasLabyrinth} instance.
  * @author flanagak, Notorion
  */
 public class KartiaHelperAdolph extends Script
@@ -91,6 +92,10 @@ public class KartiaHelperAdolph extends Script
 		207, // Solo 95
 	};
 	
+	/**
+	 * Initializes the AI behavior for the Adolph helper.<br>
+	 * This constructor registers all necessary event listeners and IDs.
+	 */
 	private KartiaHelperAdolph()
 	{
 		addSpellFinishedId(KARTIA_ADOLPH);
@@ -100,8 +105,17 @@ public class KartiaHelperAdolph extends Script
 		setInstanceStatusChangeId(this::onInstanceStatusChange, KARTIA_SOLO_INSTANCES);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method manages movement logic and skill usage based on specific event types.<br>
+	 * It checks for player proximity to trigger teleportation or running behaviors.<br>
+	 * It also handles random skill execution during combat.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance that owns this script.
+	 * @param player The {@code Player} involved in the interaction.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if ((instance != null) && event.equals("CHECK_ACTION"))
@@ -185,12 +199,25 @@ public class KartiaHelperAdolph extends Script
 		}
 	}
 	
+	/**
+	 * Checks whether Adolph may attack the given monster.
+	 * @param npc The Adolph {@code Npc}.
+	 * @param monster The {@code Monster} to check.
+	 * @return {@code true} if the monster can be attacked, {@code false} otherwise.
+	 */
 	private boolean canAttack(Npc npc, Monster monster)
 	{
 		final int monsterId = monster.getId();
 		return monster.isTargetable() && !monster.isDead() && !ArrayUtil.contains(MIRRORS, monsterId) && !ArrayUtil.contains(KARTIA_FRIENDS, monsterId) && GeoEngine.getInstance().canSeeTarget(npc, monster);
 	}
 	
+	/**
+	 * Causes the {@code Npc} to use a random skill from its available set.<br>
+	 * It checks if the NPC has a valid target and is not currently casting.<br>
+	 * If the NPC health is below 50%, it prioritizes the ultimate skill.<br>
+	 * Otherwise, it selects one of five predefined skills at random.
+	 * @param npc The {@code Npc} instance that will perform the action.
+	 */
 	public void useRandomSkill(Npc npc)
 	{
 		final WorldObject target = npc.getTarget();
@@ -282,6 +309,12 @@ public class KartiaHelperAdolph extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is attacked.<br>
+	 * This method checks if an NPC should target an attacker based on specific conditions.<br>
+	 * It also triggers a special skill if the NPC is not already in combat.
+	 * @param event The {@code OnCreatureAttacked} event containing details about the attack.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final Npc npc = event.getTarget().asNpc();
@@ -305,28 +338,48 @@ public class KartiaHelperAdolph extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature dies.<br>
+	 * This method checks if the dead creature is an {@code Npc}.<br>
+	 * If it belongs to an {@code Instance}, that instance is destroyed.<br>
+	 * All active timers for the {@code Npc} are also cancelled.
+	 * @param event The {@code OnCreatureDeath} event containing the target data.
+	 */
 	public void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{
-			getTimers().cancelTimersOf(npc);
+			cancelScriptTimersOf(npc);
 			world.destroy(); // Kartia can't continue without Adolph
 		}
 	}
 	
+	/**
+	 * Handles changes to the status of an instance.<br>
+	 * This method checks if the instance is active and starts timers for specific NPCs.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
 		final int status = event.getStatus();
 		if (status == 1)
 		{
-			instance.getAliveNpcs(KARTIA_ADOLPH).forEach(adolph -> getTimers().addRepeatingTimer("CHECK_ACTION", 3000, adolph, null));
-			instance.getAliveNpcs(KARTIA_ADOLPH).forEach(adolph -> getTimers().addRepeatingTimer("USE_SKILL", 6000, adolph, null));
+			final List<Npc> aliveAdolphs = instance.getAliveNpcs(KARTIA_ADOLPH);
+			aliveAdolphs.forEach(adolph -> startScriptTimer("CHECK_ACTION", 3000, adolph, true));
+			aliveAdolphs.forEach(adolph -> startScriptTimer("USE_SKILL", 6000, adolph, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the seen entity is a player.<br>
+	 * If it is a player, it saves the player object into the NPC variables.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -336,6 +389,11 @@ public class KartiaHelperAdolph extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code KartiaHelperAdolph} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new KartiaHelperAdolph();

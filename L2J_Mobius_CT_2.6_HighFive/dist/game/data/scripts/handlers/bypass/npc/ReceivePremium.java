@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExGetPremiumItemList;
 
+/**
+ * Handles the bypass command for players to receive premium items.<br>
+ * This class processes the request and sends the corresponding {@code ExGetPremiumItemList} packet.
+ */
 public class ReceivePremium implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -33,6 +37,15 @@ public class ReceivePremium implements IBypassHandler
 		"ReceivePremium"
 	};
 	
+	/**
+	 * Handles the command to receive premium items.<br>
+	 * This method checks if the target is an NPC and if the player has available items.<br>
+	 * It sends a packet to the player if all conditions are met.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} that was targeted by the command.
+	 * @return {@code true} if the command was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -41,7 +54,7 @@ public class ReceivePremium implements IBypassHandler
 			return false;
 		}
 		
-		if (player.getPremiumItemList().isEmpty())
+		if (player.getPremiumItemList().getItems().isEmpty())
 		{
 			player.sendPacket(SystemMessageId.THERE_ARE_NO_MORE_DIMENSIONAL_ITEMS_TO_BE_FOUND);
 			return false;
@@ -51,6 +64,11 @@ public class ReceivePremium implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns all registered command strings.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

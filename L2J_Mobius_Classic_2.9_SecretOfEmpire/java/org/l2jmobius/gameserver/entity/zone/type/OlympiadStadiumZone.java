@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadMatchEnd;
 
 /**
- * An olympiad stadium
+ * Represents a specific zone configuration for an olympiad stadium.<br>
+ * This class handles the unique behaviors and settings required for olympiad events.
  * @author durgus, DS
  */
 public class OlympiadStadiumZone extends ZoneRespawn
@@ -45,6 +46,12 @@ public class OlympiadStadiumZone extends ZoneRespawn
 	private final List<Spawn> _buffers = new ArrayList<>(2);
 	private final List<Location> _spectatorLocations = new ArrayList<>(1);
 	
+	/**
+	 * Creates a new {@code OlympiadStadiumZone} instance.<br>
+	 * This constructor initializes the zone with a specific ID.<br>
+	 * It also loads or creates the default settings for this zone.
+	 * @param id The unique identifier for the stadium zone.
+	 */
 	public OlympiadStadiumZone(int id)
 	{
 		super(id);
@@ -82,12 +89,26 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Retrieves the configuration settings for this zone.<br>
+	 * This method returns a {@code Settings} object.
+	 * @return the {@code Settings} of the current zone.
+	 */
 	@Override
 	public Settings getSettings()
 	{
 		return (Settings) super.getSettings();
 	}
 	
+	/**
+	 * Parses a location from the configuration file.<br>
+	 * It handles specific types like {@code spectatorSpawn}.<br>
+	 * If the type is not recognized, it uses the parent class logic.
+	 * @param x The X coordinate of the location.
+	 * @param y The Y coordinate of the location.
+	 * @param z The Z coordinate of the location.
+	 * @param type The type of location to parse.
+	 */
 	@Override
 	public void parseLoc(int x, int y, int z, String type)
 	{
@@ -101,17 +122,30 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Adds a new task to the olympiad stadium settings.<br>
+	 * This method links an {@code OlympiadGameTask} to the current zone.
+	 * @param task The {@code OlympiadGameTask} to be registered.
+	 */
 	public void registerTask(OlympiadGameTask task)
 	{
 		getSettings().setTask(task);
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters the zone.<br>
+	 * It sets the PVP status and checks for olympiad requirements.<br>
+	 * Players who do not meet the entry criteria will be kicked.<br>
+	 * Pets are automatically unsummoned if they are present.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
 		creature.setInsideZone(ZoneId.PVP, true);
 		
-		if (creature.isPlayer() && (getSettings().getOlympiadTask() != null) && getSettings().getOlympiadTask().isBattleStarted())
+		final boolean isPlayer = creature.isPlayer();
+		if (isPlayer && (getSettings().getOlympiadTask() != null) && getSettings().getOlympiadTask().isBattleStarted())
 		{
 			creature.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_A_COMBAT_ZONE);
 			getSettings().getOlympiadTask().getGame().sendOlympiadInfo(creature);
@@ -123,7 +157,7 @@ public class OlympiadStadiumZone extends ZoneRespawn
 			if (player != null)
 			{
 				// Only participants, observers and GMs allowed.
-				if (!player.isGM() && !player.isInOlympiadMode() && !player.inObserverMode())
+				if (!player.isGM() && !player.isInOlympiadMode() && !player.getObserverMode().isActive())
 				{
 					ThreadPool.execute(new KickPlayer(player));
 				}
@@ -140,6 +174,12 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves the zone.<br>
+	 * It updates the {@code ZoneId} status for the creature.<br>
+	 * It sends specific packets if a player leaves during an active olympiad task.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -173,16 +213,31 @@ public class OlympiadStadiumZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Retrieves the list of doors for this stadium.<br>
+	 * This method returns all {@code Door} objects associated with the zone.
+	 * @return a {@code List} containing all {@code Door} instances.
+	 */
 	public List<Door> getDoors()
 	{
 		return _doors;
 	}
 	
+	/**
+	 * Retrieves the list of buffer spawns for this zone.<br>
+	 * These locations are used to manage player positioning.
+	 * @return a {@code List} of {@code Spawn} objects.
+	 */
 	public List<Spawn> getBuffers()
 	{
 		return _buffers;
 	}
 	
+	/**
+	 * Retrieves the list of locations where spectators can spawn.<br>
+	 * This method returns all predefined spectator points in the stadium.
+	 * @return a {@code List} of {@code Location} objects representing spectator spawns.
+	 */
 	public List<Location> getSpectatorSpawns()
 	{
 		return _spectatorLocations;

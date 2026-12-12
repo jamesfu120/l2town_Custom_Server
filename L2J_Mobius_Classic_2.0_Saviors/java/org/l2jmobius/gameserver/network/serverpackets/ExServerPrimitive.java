@@ -26,8 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * A packet used to draw points and lines on client.<br/>
- * <b>Note:</b> Names in points and lines are bugged they will appear even when not looking at them.
+ * This packet is used to draw points and lines on the client side.<br/>
+ * Note that names in these primitives are bugged and may appear even when not looking at them.
  * @author NosBit
  */
 public class ExServerPrimitive extends ServerPacket
@@ -40,10 +40,12 @@ public class ExServerPrimitive extends ServerPacket
 	private final List<Line> _lines = new ArrayList<>();
 	
 	/**
-	 * @param name A unique name this will be used to replace lines if second packet is sent
-	 * @param x the x coordinate usually middle of drawing area
-	 * @param y the y coordinate usually middle of drawing area
-	 * @param z the z coordinate usually middle of drawing area
+	 * Creates a new {@code ExServerPrimitive} instance.<br/>
+	 * This constructor initializes the primitive with a unique name and coordinates.
+	 * @param name A unique name used to identify or replace lines for this primitive.
+	 * @param x The x coordinate, typically representing the middle of the drawing area.
+	 * @param y The y coordinate, typically representing the middle of the drawing area.
+	 * @param z The z coordinate, typically representing the middle of the drawing area.
 	 */
 	public ExServerPrimitive(String name, int x, int y, int z)
 	{
@@ -54,8 +56,10 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * @param name A unique name this will be used to replace lines if second packet is sent
-	 * @param locational the ILocational to take coordinates usually middle of drawing area
+	 * Creates a new {@code ExServerPrimitive} using coordinates from an {@code ILocational}.<br/>
+	 * This is a convenience constructor for creating primitives at a specific location.<br/>
+	 * @param name The unique name used to identify or replace these primitives.
+	 * @param locational The location object providing the x, y, and z coordinates.
 	 */
 	public ExServerPrimitive(String name, ILocational locational)
 	{
@@ -63,13 +67,14 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a point to be displayed on client.
-	 * @param name the name that will be displayed over the point
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param x the x coordinate for this point
-	 * @param y the y coordinate for this point
-	 * @param z the z coordinate for this point
+	 * Adds a new point to the {@code ExServerPrimitive} object.<br/>
+	 * This method stores the coordinates and visual properties for rendering.
+	 * @param name The unique identifier for this point.<br/>
+	 * @param color The integer color value of the point.<br/>
+	 * @param isNameColored A boolean indicating if the name should be colored.<br/>
+	 * @param x The x coordinate of the point.<br/>
+	 * @param y The y coordinate of the point.<br/>
+	 * @param z The z coordinate of the point.
 	 */
 	public void addPoint(String name, int color, boolean isNameColored, int x, int y, int z)
 	{
@@ -77,11 +82,12 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a point to be displayed on client.
-	 * @param name the name that will be displayed over the point
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param locational the ILocational to take coordinates for this point
+	 * Adds a point to the primitive collection.<br/>
+	 * This method uses the coordinates from an {@code ILocational} object.<br/>
+	 * @param name The unique name for this point.<br/>
+	 * @param color The integer color value of the point.<br/>
+	 * @param isNameColored Whether the name should be colored.<br/>
+	 * @param locational The location containing the x, y, and z coordinates.
 	 */
 	public void addPoint(String name, int color, boolean isNameColored, ILocational locational)
 	{
@@ -89,11 +95,13 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a point to be displayed on client.
-	 * @param color the color
-	 * @param x the x coordinate for this point
-	 * @param y the y coordinate for this point
-	 * @param z the z coordinate for this point
+	 * Adds a new point to the primitive collection.<br/>
+	 * This method uses an empty string for the name.<br/>
+	 * It sets the name color property to {@code false}.
+	 * @param color The integer color value of the point.
+	 * @param x The x coordinate of the point.
+	 * @param y The y coordinate of the point.
+	 * @param z The z coordinate of the point.
 	 */
 	public void addPoint(int color, int x, int y, int z)
 	{
@@ -101,9 +109,10 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a point to be displayed on client.
-	 * @param color the color
-	 * @param locational the ILocational to take coordinates for this point
+	 * Adds a point to the primitive collection.<br/>
+	 * This method uses an empty name and sets {@code isNameColored} to {@code false}.<br/>
+	 * @param color The integer color value for the point.
+	 * @param locational The {@code ILocational} object defining the position of the point.
 	 */
 	public void addPoint(int color, ILocational locational)
 	{
@@ -111,13 +120,14 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a point to be displayed on client.
-	 * @param name the name that will be displayed over the point
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param x the x coordinate for this point
-	 * @param y the y coordinate for this point
-	 * @param z the z coordinate for this point
+	 * Adds a new point to the primitive collection.<br/>
+	 * This method uses a {@code Color} object for the visual appearance.<br/>
+	 * @param name The unique identifier for this point.<br/>
+	 * @param color The {@code Color} used to render the point.<br/>
+	 * @param isNameColored A boolean indicating if the name should be colored.<br/>
+	 * @param x The x coordinate of the point.<br/>
+	 * @param y The y coordinate of the point.<br/>
+	 * @param z The z coordinate of the point.
 	 */
 	public void addPoint(String name, Color color, boolean isNameColored, int x, int y, int z)
 	{
@@ -125,11 +135,12 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a point to be displayed on client.
-	 * @param name the name that will be displayed over the point
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param locational the ILocational to take coordinates for this point
+	 * Adds a new point to the primitive collection.<br/>
+	 * This method uses an {@code ILocational} object to determine coordinates.<br/>
+	 * @param name The unique identifier for this point.<br/>
+	 * @param color The {@code Color} of the point.<br/>
+	 * @param isNameColored A boolean indicating if the name should be colored.<br/>
+	 * @param locational The location data for the point.
 	 */
 	public void addPoint(String name, Color color, boolean isNameColored, ILocational locational)
 	{
@@ -137,11 +148,12 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a point to be displayed on client.
-	 * @param color the color
-	 * @param x the x coordinate for this point
-	 * @param y the y coordinate for this point
-	 * @param z the z coordinate for this point
+	 * Adds a new point to the primitive collection.<br/>
+	 * This method uses an empty string for the name and sets {@code isNameColored} to {@code false}.<br/>
+	 * @param color The {@code Color} of the point.<br/>
+	 * @param x The x coordinate of the point.<br/>
+	 * @param y The y coordinate of the point.<br/>
+	 * @param z The z coordinate of the point.
 	 */
 	public void addPoint(Color color, int x, int y, int z)
 	{
@@ -149,9 +161,10 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a point to be displayed on client.
-	 * @param color the color
-	 * @param locational the ILocational to take coordinates for this point
+	 * Adds a point to the primitive collection.<br/>
+	 * This method uses an empty name and sets {@code isNameColored} to {@code false}.<br/>
+	 * @param color The {@code Color} of the point.<br/>
+	 * @param locational The {@code ILocational} position of the point.
 	 */
 	public void addPoint(Color color, ILocational locational)
 	{
@@ -159,16 +172,17 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param name the name that will be displayed over the middle of line
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param x the x coordinate for this line start point
-	 * @param y the y coordinate for this line start point
-	 * @param z the z coordinate for this line start point
-	 * @param x2 the x coordinate for this line end point
-	 * @param y2 the y coordinate for this line end point
-	 * @param z2 the z coordinate for this line end point
+	 * Adds a new line to the {@code ExServerPrimitive} object.<br/>
+	 * This method defines a line between two sets of 3D coordinates.<br/>
+	 * @param name The unique identifier for this line.<br/>
+	 * @param color The color value for the line.<br/>
+	 * @param isNameColored Whether the name should be colored.<br/>
+	 * @param x The x coordinate of the starting point.<br/>
+	 * @param y The y coordinate of the starting point.<br/>
+	 * @param z The z coordinate of the starting point.<br/>
+	 * @param x2 The x coordinate of the ending point.<br/>
+	 * @param y2 The y coordinate of the ending point.<br/>
+	 * @param z2 The z coordinate of the ending point.
 	 */
 	public void addLine(String name, int color, boolean isNameColored, int x, int y, int z, int x2, int y2, int z2)
 	{
@@ -176,14 +190,15 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param name the name that will be displayed over the middle of line
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param locational the ILocational to take coordinates for this line start point
-	 * @param x2 the x coordinate for this line end point
-	 * @param y2 the y coordinate for this line end point
-	 * @param z2 the z coordinate for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method uses the coordinates from an {@code ILocational} object for the starting point.<br/>
+	 * @param name The unique identifier for this line.<br/>
+	 * @param color The integer color value of the line.<br/>
+	 * @param isNameColored Whether the name associated with the line should be colored.<br/>
+	 * @param locational The location providing the starting coordinates.<br/>
+	 * @param x2 The x coordinate of the end point.<br/>
+	 * @param y2 The y coordinate of the end point.<br/>
+	 * @param z2 The z coordinate of the end point.
 	 */
 	public void addLine(String name, int color, boolean isNameColored, ILocational locational, int x2, int y2, int z2)
 	{
@@ -191,14 +206,15 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param name the name that will be displayed over the middle of line
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param x the x coordinate for this line start point
-	 * @param y the y coordinate for this line start point
-	 * @param z the z coordinate for this line start point
-	 * @param locational2 the ILocational to take coordinates for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method uses coordinates from an {@code ILocational} object for the second point.<br/>
+	 * @param name The unique identifier for this line.<br/>
+	 * @param color The color value of the line.<br/>
+	 * @param isNameColored Whether the name should be colored.<br/>
+	 * @param x The x coordinate of the first point.<br/>
+	 * @param y The y coordinate of the first point.<br/>
+	 * @param z The z coordinate of the first point.<br/>
+	 * @param locational2 The location providing coordinates for the second point.
 	 */
 	public void addLine(String name, int color, boolean isNameColored, int x, int y, int z, ILocational locational2)
 	{
@@ -206,12 +222,13 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param name the name that will be displayed over the middle of line
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param locational the ILocational to take coordinates for this line start point
-	 * @param locational2 the ILocational to take coordinates for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method uses two {@code ILocational} objects to define the start and end points.<br/>
+	 * @param name The unique identifier for this line.<br/>
+	 * @param color The integer color value of the line.<br/>
+	 * @param isNameColored Whether the name associated with the line should be colored.<br/>
+	 * @param locational The starting location of the line.<br/>
+	 * @param locational2 The ending location of the line.
 	 */
 	public void addLine(String name, int color, boolean isNameColored, ILocational locational, ILocational locational2)
 	{
@@ -219,14 +236,16 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param color the color
-	 * @param x the x coordinate for this line start point
-	 * @param y the y coordinate for this line start point
-	 * @param z the z coordinate for this line start point
-	 * @param x2 the x coordinate for this line end point
-	 * @param y2 the y coordinate for this line end point
-	 * @param z2 the z coordinate for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method uses an empty string for the name.<br/>
+	 * It defines a line between two sets of coordinates.
+	 * @param color The color value of the line.<br/>
+	 * @param x The x coordinate of the first point.<br/>
+	 * @param y The y coordinate of the first point.<br/>
+	 * @param z The z coordinate of the first point.<br/>
+	 * @param x2 The x coordinate of the second point.<br/>
+	 * @param y2 The y coordinate of the second point.<br/>
+	 * @param z2 The z coordinate of the second point.
 	 */
 	public void addLine(int color, int x, int y, int z, int x2, int y2, int z2)
 	{
@@ -234,12 +253,13 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param color the color
-	 * @param locational the ILocational to take coordinates for this line start point
-	 * @param x2 the x coordinate for this line end point
-	 * @param y2 the y coordinate for this line end point
-	 * @param z2 the z coordinate for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method uses an empty name for the line.<br/>
+	 * @param color The color of the line.<br/>
+	 * @param locational The starting location of the line.<br/>
+	 * @param x2 The x coordinate of the end point.<br/>
+	 * @param y2 The y coordinate of the end point.<br/>
+	 * @param z2 The z coordinate of the end point.
 	 */
 	public void addLine(int color, ILocational locational, int x2, int y2, int z2)
 	{
@@ -247,12 +267,13 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param color the color
-	 * @param x the x coordinate for this line start point
-	 * @param y the y coordinate for this line start point
-	 * @param z the z coordinate for this line start point
-	 * @param locational2 the ILocational to take coordinates for this line end point
+	 * Adds a line to the primitive object.<br/>
+	 * This method uses an empty name for the line.<br/>
+	 * @param color The color of the line.<br/>
+	 * @param x The x coordinate of the starting point.<br/>
+	 * @param y The y coordinate of the starting point.<br/>
+	 * @param z The z coordinate of the starting point.<br/>
+	 * @param locational2 The location of the ending point.
 	 */
 	public void addLine(int color, int x, int y, int z, ILocational locational2)
 	{
@@ -260,10 +281,11 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param color the color
-	 * @param locational the ILocational to take coordinates for this line start point
-	 * @param locational2 the ILocational to take coordinates for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method connects two locations with a specific color.
+	 * @param color The color value of the line.<br/>
+	 * @param locational The starting location of the line.<br/>
+	 * @param locational2 The ending location of the line.
 	 */
 	public void addLine(int color, ILocational locational, ILocational locational2)
 	{
@@ -271,16 +293,17 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param name the name that will be displayed over the middle of line
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param x the x coordinate for this line start point
-	 * @param y the y coordinate for this line start point
-	 * @param z the z coordinate for this line start point
-	 * @param x2 the x coordinate for this line end point
-	 * @param y2 the y coordinate for this line end point
-	 * @param z2 the z coordinate for this line end point
+	 * Adds a line to the {@code ExServerPrimitive} object.<br/>
+	 * This method defines a line between two sets of 3D coordinates.<br/>
+	 * @param name The unique identifier for this line.<br/>
+	 * @param color The {@code Color} used to render the line.<br/>
+	 * @param isNameColored Whether the name should be colored.<br/>
+	 * @param x The starting X coordinate.<br/>
+	 * @param y The starting Y coordinate.<br/>
+	 * @param z The starting Z coordinate.<br/>
+	 * @param x2 The ending X coordinate.<br/>
+	 * @param y2 The ending Y coordinate.<br/>
+	 * @param z2 The ending Z coordinate.
 	 */
 	public void addLine(String name, Color color, boolean isNameColored, int x, int y, int z, int x2, int y2, int z2)
 	{
@@ -288,14 +311,15 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param name the name that will be displayed over the middle of line
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param locational the ILocational to take coordinates for this line start point
-	 * @param x2 the x coordinate for this line end point
-	 * @param y2 the y coordinate for this line end point
-	 * @param z2 the z coordinate for this line end point
+	 * Adds a line to the primitive drawing.<br/>
+	 * This method uses the location of an {@code ILocational} object for the starting point.<br/>
+	 * @param name The unique identifier for this line.<br/>
+	 * @param color The {@code Color} used to draw the line.<br/>
+	 * @param isNameColored Whether the name associated with the line should be colored.<br/>
+	 * @param locational The location object providing the starting coordinates.<br/>
+	 * @param x2 The x-coordinate of the end point.<br/>
+	 * @param y2 The y-coordinate of the end point.<br/>
+	 * @param z2 The z-coordinate of the end point.
 	 */
 	public void addLine(String name, Color color, boolean isNameColored, ILocational locational, int x2, int y2, int z2)
 	{
@@ -303,14 +327,15 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param name the name that will be displayed over the middle of line
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param x the x coordinate for this line start point
-	 * @param y the y coordinate for this line start point
-	 * @param z the z coordinate for this line start point
-	 * @param locational2 the ILocational to take coordinates for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method uses specific coordinates and a location object for positioning.<br/>
+	 * @param name The unique identifier for this line.<br/>
+	 * @param color The {@code Color} of the line.<br/>
+	 * @param isNameColored Whether the name should be colored.<br/>
+	 * @param x The starting X coordinate.<br/>
+	 * @param y The starting Y coordinate.<br/>
+	 * @param z The starting Z coordinate.<br/>
+	 * @param locational2 The destination location for the line.
 	 */
 	public void addLine(String name, Color color, boolean isNameColored, int x, int y, int z, ILocational locational2)
 	{
@@ -318,12 +343,13 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param name the name that will be displayed over the middle of line
-	 * @param color the color
-	 * @param isNameColored if {@code true} name will be colored as well.
-	 * @param locational the ILocational to take coordinates for this line start point
-	 * @param locational2 the ILocational to take coordinates for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method uses two {@code ILocational} objects to define the start and end points.<br/>
+	 * @param name The unique identifier for this line.<br/>
+	 * @param color The color of the line.<br/>
+	 * @param isNameColored Whether the name should be colored.<br/>
+	 * @param locational The starting location of the line.<br/>
+	 * @param locational2 The ending location of the line.
 	 */
 	public void addLine(String name, Color color, boolean isNameColored, ILocational locational, ILocational locational2)
 	{
@@ -331,14 +357,16 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param color the color
-	 * @param x the x coordinate for this line start point
-	 * @param y the y coordinate for this line start point
-	 * @param z the z coordinate for this line start point
-	 * @param x2 the x coordinate for this line end point
-	 * @param y2 the y coordinate for this line end point
-	 * @param z2 the z coordinate for this line end point
+	 * Adds a line to the primitive collection.<br/>
+	 * This method uses an empty string for the name.<br/>
+	 * It defines a line between two sets of coordinates.
+	 * @param color The {@code Color} of the line.<br/>
+	 * @param x The starting x coordinate.<br/>
+	 * @param y The starting y coordinate.<br/>
+	 * @param z The starting z coordinate.<br/>
+	 * @param x2 The ending x coordinate.<br/>
+	 * @param y2 The ending y coordinate.<br/>
+	 * @param z2 The ending z coordinate.
 	 */
 	public void addLine(Color color, int x, int y, int z, int x2, int y2, int z2)
 	{
@@ -346,12 +374,13 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param color the color
-	 * @param locational the ILocational to take coordinates for this line start point
-	 * @param x2 the x coordinate for this line end point
-	 * @param y2 the y coordinate for this line end point
-	 * @param z2 the z coordinate for this line end point
+	 * Adds a line to the primitive drawing.<br/>
+	 * This method uses an empty name for the line.<br/>
+	 * @param color The {@code Color} of the line.<br/>
+	 * @param locational The starting location of the line.<br/>
+	 * @param x2 The x coordinate of the end point.<br/>
+	 * @param y2 The y coordinate of the end point.<br/>
+	 * @param z2 The z coordinate of the end point.
 	 */
 	public void addLine(Color color, ILocational locational, int x2, int y2, int z2)
 	{
@@ -359,12 +388,13 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param color the color
-	 * @param x the x coordinate for this line start point
-	 * @param y the y coordinate for this line start point
-	 * @param z the z coordinate for this line start point
-	 * @param locational2 the ILocational to take coordinates for this line end point
+	 * Adds a line to the primitive drawing.<br/>
+	 * This method uses an empty name for the line.<br/>
+	 * @param color The {@code Color} of the line.<br/>
+	 * @param x The starting x coordinate.<br/>
+	 * @param y The starting y coordinate.<br/>
+	 * @param z The starting z coordinate.<br/>
+	 * @param locational2 The ending location for the line.
 	 */
 	public void addLine(Color color, int x, int y, int z, ILocational locational2)
 	{
@@ -372,10 +402,11 @@ public class ExServerPrimitive extends ServerPacket
 	}
 	
 	/**
-	 * Adds a line to be displayed on client
-	 * @param color the color
-	 * @param locational the ILocational to take coordinates for this line start point
-	 * @param locational2 the ILocational to take coordinates for this line end point
+	 * Adds a line to the primitive drawing.<br/>
+	 * This method connects two locations with a specific color.
+	 * @param color The {@code Color} of the line.<br/>
+	 * @param locational The starting location of the line.<br/>
+	 * @param locational2 The ending location of the line.
 	 */
 	public void addLine(Color color, ILocational locational, ILocational locational2)
 	{

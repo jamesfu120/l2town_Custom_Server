@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client that a sale in the {@code WorldExchange} has been completed.<br>
+ * It is used to update the user interface after a successful transaction.
  * @author Index
  */
 public class WorldExchangeSellCompleteAlarm extends ServerPacket
@@ -33,6 +35,12 @@ public class WorldExchangeSellCompleteAlarm extends ServerPacket
 	private final int _itemId;
 	private final long _amount;
 	
+	/**
+	 * This packet notifies the client that a sale in the world exchange is finished.<br>
+	 * It contains the details of the item sold and the quantity.
+	 * @param itemId The unique identifier for the item.
+	 * @param amount The total number of items sold.
+	 */
 	public WorldExchangeSellCompleteAlarm(int itemId, long amount)
 	{
 		_itemId = itemId;

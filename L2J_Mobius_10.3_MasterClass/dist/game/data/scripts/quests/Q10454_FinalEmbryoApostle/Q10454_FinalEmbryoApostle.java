@@ -76,6 +76,11 @@ public class Q10454_FinalEmbryoApostle extends Quest
 			}
 			case "34319-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -86,7 +91,7 @@ public class Q10454_FinalEmbryoApostle extends Quest
 				{
 					giveItems(player, SCROLL_ENCHANT_R_GRADE_WEAPON, 1);
 					giveItems(player, SCROLL_ENCHANT_R_GRADE_ARMOR, 1);
-					addExpAndSp(player, 3625549, 3263);
+					addExpAndSp(player, 3625549L, 3263);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}

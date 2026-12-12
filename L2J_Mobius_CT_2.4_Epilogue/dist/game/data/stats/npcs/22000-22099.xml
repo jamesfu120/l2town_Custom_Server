@@ -7803,6 +7803,9 @@
 	</npc>
 	<npc id="22074" level="53" type="Monster" name="Epic Cannon Golem">
 		<parameters>
+			<minions name="Privates">
+				<npc id="22075" count="2" respawnTime="0" weightPoint="1" /> <!-- Epic Cannon Golem Adjunct -->
+			</minions>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="93" />

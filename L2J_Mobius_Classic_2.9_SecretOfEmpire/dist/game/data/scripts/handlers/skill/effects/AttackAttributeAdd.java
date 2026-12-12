@@ -24,17 +24,32 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the addition of specific attributes to a creature's attack stats.<br>
+ * It modifies {@code AttributeType} values as part of a skill effect.<br>
+ * Use this handler when a skill needs to increase an actor's offensive power.
  * @author Sdw
  */
 public class AttackAttributeAdd extends AbstractEffect
 {
 	private final double _amount;
 	
+	/**
+	 * Adds a specific amount to an attack attribute.<br>
+	 * This effect uses the values provided in the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the attribute data.
+	 */
 	public AttackAttributeAdd(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 	}
 	
+	/**
+	 * Applies a stat boost to the target creature.<br>
+	 * This method identifies the highest attack element of the {@code effected} creature.<br>
+	 * It then increases the corresponding power stat by the effect amount.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

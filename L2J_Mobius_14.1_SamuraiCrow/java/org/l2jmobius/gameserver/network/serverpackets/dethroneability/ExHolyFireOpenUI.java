@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to open the {@code ExHolyFire} user interface.<br>
+ * It handles the visual display of the UI for players interacting with this specific feature.
  * @author CostyKiller
  */
 public class ExHolyFireOpenUI extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Opens the Holy Fire user interface for a specific player.<br>
+	 * This packet is sent to the client to display the relevant UI menu.
+	 * @param player The {@code Player} instance who will receive the UI.
+	 */
 	public ExHolyFireOpenUI(Player player)
 	{
 		_player = player;
@@ -48,11 +55,10 @@ public class ExHolyFireOpenUI extends ServerPacket
 		
 		for (int i = 1; i <= ConquestConfig.CONQUEST_MAX_SACRED_FIRE_SLOTS_COUNT; i++)
 		{
-			
 			final int currentState = _player.getVariables().getInt("SACRED_FIRE_SLOT_" + i, 0);
 			final long summonTime = _player.getVariables().getLong("SACRED_FIRE_SLOT_" + i + "_SUMMON_TIME", 0);
 			final int currentLifetime = (int) ((System.currentTimeMillis() - summonTime) / 1000);
-			final boolean rewardState = _player.getVariables().getInt("SACRED_FIRE_SLOT_" + i, 0) == 2;
+			final boolean rewardState = currentState == 2;
 			
 			buffer.writeByte(currentState); // int cState; 0 - you can summon the flame / 1 - summoning the flame / 2- summoning flame is finished get reward / 3 - flame is extinguished
 			buffer.writeInt((currentState == 1) ? currentLifetime : (currentState == 2) ? 1500 : 0); // int nElapsedTime; current lifetime value

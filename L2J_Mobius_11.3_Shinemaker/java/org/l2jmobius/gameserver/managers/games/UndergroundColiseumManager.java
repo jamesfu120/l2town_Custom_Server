@@ -54,6 +54,10 @@ import org.l2jmobius.gameserver.mechanics.undergroundColiseum.UCPoint;
 import org.l2jmobius.gameserver.mechanics.undergroundColiseum.UCReward;
 import org.l2jmobius.gameserver.mechanics.undergroundColiseum.UCTeam;
 
+/**
+ * Manages the logic and lifecycle of the Underground Coliseum game mode.<br>
+ * This class handles arena initialization, team management, and reward distribution based on configuration files.
+ */
 public class UndergroundColiseumManager implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(UndergroundColiseumManager.class.getName());
@@ -65,11 +69,20 @@ public class UndergroundColiseumManager implements IXmlReader
 	private ScheduledFuture<?> _regTask = null;
 	private final Map<Integer, UCBestTeam> _bestTeams = new HashMap<>(5);
 	
+	/**
+	 * Initializes the {@code UndergroundColiseumManager}.<br>
+	 * This constructor calls the {@code load()} method to prepare the manager.
+	 */
 	protected UndergroundColiseumManager()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the underground coliseum data from the configuration files.<br>
+	 * This method initializes the start and end times for the event.<br>
+	 * It parses the XML datapack and restores the best teams from the database.
+	 */
 	@Override
 	public void load()
 	{
@@ -84,7 +97,8 @@ public class UndergroundColiseumManager implements IXmlReader
 		
 		parseDatapackFile("data/UndergroundColiseum.xml");
 		
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _arenas.size() + " coliseum arenas.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _arenas.size() + " coliseum arenas.");
 		
 		if ((_periodStartTime < curerntTime) && (_periodEndTime > curerntTime))
 		{
@@ -94,12 +108,19 @@ public class UndergroundColiseumManager implements IXmlReader
 		{
 			final long nextTime = _periodStartTime - curerntTime;
 			_regTask = ThreadPool.schedule(new UCRegistrationTask(true), nextTime);
-			LOGGER.info(getClass().getSimpleName() + ": Starts at " + TimeUtil.getDateTimeString(_periodStartTime));
+			LOGGER.info(simpleName + ": Starts at " + TimeUtil.getDateTimeString(_periodStartTime));
 		}
 		
 		restoreBestTeams();
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load arena data.<br>
+	 * This method reads XML nodes to populate arenas, teams, points, and rewards.<br>
+	 * It stores the processed arenas into the internal collection.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -171,9 +192,10 @@ public class UndergroundColiseumManager implements IXmlReader
 								{
 									if ("item".equalsIgnoreCase(c.getNodeName()))
 									{
-										final int itemId = Integer.parseInt(c.getAttributes().getNamedItem("id").getNodeValue());
-										final long amount = Long.parseLong(c.getAttributes().getNamedItem("amount").getNodeValue());
-										final boolean useModifier = c.getAttributes().getNamedItem("useModifers") != null ? Boolean.parseBoolean(c.getAttributes().getNamedItem("useModifers").getNodeValue()) : false;
+										final NamedNodeMap cAttributes = c.getAttributes();
+										final int itemId = Integer.parseInt(cAttributes.getNamedItem("id").getNodeValue());
+										final long amount = Long.parseLong(cAttributes.getNamedItem("amount").getNodeValue());
+										final boolean useModifier = cAttributes.getNamedItem("useModifers") != null ? Boolean.parseBoolean(cAttributes.getNamedItem("useModifers").getNodeValue()) : false;
 										arena.setReward(new UCReward(itemId, amount, useModifier));
 									}
 								}
@@ -187,6 +209,11 @@ public class UndergroundColiseumManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the best teams from the database into memory.<br>
+	 * This method clears the current {@code _bestTeams} collection.<br>
+	 * It populates the map using data from the {@code underground_coliseum} table.
+	 */
 	private void restoreBestTeams()
 	{
 		_bestTeams.clear();
@@ -212,6 +239,13 @@ public class UndergroundColiseumManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Saves the best team data to the database.<br>
+	 * It inserts a new record if {@code isNew} is {@code true}.<br>
+	 * It updates an existing record if {@code isNew} is {@code false}.
+	 * @param team The {@code UCBestTeam} object containing the data to save.
+	 * @param isNew A boolean flag indicating whether to insert or update the record.
+	 */
 	private void saveBestTeam(UCBestTeam team, boolean isNew)
 	{
 		if (isNew)
@@ -219,7 +253,8 @@ public class UndergroundColiseumManager implements IXmlReader
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement ps = con.prepareStatement("INSERT INTO underground_coliseum (`arenaId`, `leader`, `wins`) VALUES (?,?,?) "))
 			{
-				ps.setInt(1, team.getArenaId());
+				final int arenaId = team.getArenaId();
+				ps.setInt(1, arenaId);
 				ps.setString(2, team.getLeaderName());
 				ps.setInt(3, team.getWins());
 				ps.executeUpdate();
@@ -234,9 +269,10 @@ public class UndergroundColiseumManager implements IXmlReader
 			try (Connection con = DatabaseFactory.getConnection())
 			{
 				final PreparedStatement stmt = con.prepareStatement("UPDATE underground_coliseum SET leader = ?, wins = ?  WHERE arenaId = ?");
-				stmt.setInt(1, team.getArenaId());
+				final int arenaId = team.getArenaId();
+				stmt.setInt(1, arenaId);
 				stmt.setInt(2, team.getWins());
-				stmt.setInt(3, team.getArenaId());
+				stmt.setInt(3, arenaId);
 				stmt.execute();
 				stmt.close();
 			}
@@ -247,11 +283,24 @@ public class UndergroundColiseumManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the best team for a specific arena.<br>
+	 * This method looks up the team data using the provided {@code arenaId}.
+	 * @param arenaId The unique identifier of the arena.
+	 * @return The {@code UCBestTeam} object associated with the given ID, or {@code null} if not found.
+	 */
 	public UCBestTeam getBestTeam(int arenaId)
 	{
 		return _bestTeams.get(arenaId);
 	}
 	
+	/**
+	 * Updates the best team information for a specific arena.<br>
+	 * This method updates an existing team or creates a new one if it does not exist.
+	 * @param arenaId The unique identifier of the arena.
+	 * @param name The name of the team leader.
+	 * @param wins The total number of wins for the team.
+	 */
 	public void updateBestTeam(int arenaId, String name, int wins)
 	{
 		if (_bestTeams.containsKey(arenaId))
@@ -272,6 +321,11 @@ public class UndergroundColiseumManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Calculates the start and end times for the next game period.<br>
+	 * It uses values from {@code UndergroundColiseumConfig}.<br>
+	 * The results are saved to the {@code GlobalVariablesManager}.
+	 */
 	private void generateNewDate()
 	{
 		final SchedulingPattern timePattern = new SchedulingPattern(UndergroundColiseumConfig.UC_START_TIME);
@@ -281,11 +335,21 @@ public class UndergroundColiseumManager implements IXmlReader
 		GlobalVariablesManager.getInstance().set("UC_STOP_TIME", _periodEndTime);
 	}
 	
+	/**
+	 * Retrieves a specific arena based on its unique identifier.
+	 * @param id The unique {@code int} ID of the arena to find.
+	 * @return The corresponding {@code UCArena} object, or {@code null} if not found.
+	 */
 	public UCArena getArena(int id)
 	{
 		return _arenas.get(id);
 	}
 	
+	/**
+	 * Updates the start status of the Underground Coliseum.<br>
+	 * This method updates all arenas and sends a global broadcast if enabled.
+	 * @param started The new start state to set. Use {@code true} to start or {@code false} to stop.
+	 */
 	public void setStarted(boolean started)
 	{
 		_isStarted = started;
@@ -307,16 +371,31 @@ public class UndergroundColiseumManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if the underground coliseum has started.
+	 * @return {@code true} if it has started, {@code false} otherwise.
+	 */
 	public boolean isStarted()
 	{
 		return _isStarted;
 	}
 	
+	/**
+	 * Retrieves all available arenas from the manager.<br>
+	 * This method returns a collection of {@code UCArena} objects.
+	 * @return A {@code Collection} containing all {@code UCArena} instances.
+	 */
 	public Collection<UCArena> getAllArenas()
 	{
 		return _arenas.values();
 	}
 	
+	/**
+	 * Toggles the operational status of the underground coliseum.<br>
+	 * This method manages registration tasks based on whether the event is starting or ending.<br>
+	 * It updates the internal state and schedules the next task accordingly.
+	 * @param isStart The boolean flag indicating if the event is starting (true) or ending (false).
+	 */
 	private void switchStatus(boolean isStart)
 	{
 		if (_regTask != null)
@@ -357,6 +436,11 @@ public class UndergroundColiseumManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code UndergroundColiseumManager}.<br>
+	 * This provides a global point of access to the manager.
+	 * @return The active {@code UndergroundColiseumManager} instance.
+	 */
 	public static UndergroundColiseumManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

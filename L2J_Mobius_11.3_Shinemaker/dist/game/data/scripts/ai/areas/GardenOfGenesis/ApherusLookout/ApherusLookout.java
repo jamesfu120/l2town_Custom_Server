@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * This class handles the script logic for the {@code ApherusLookout} area.<br>
+ * It manages specific NPC interactions and world events within this location.
  * @author Gigi
  */
 public class ApherusLookout extends Script
@@ -37,12 +39,24 @@ public class ApherusLookout extends Script
 	private static final int APHERUS_PACKAGE2 = 19003;
 	private static final int APERUS_KEY = 17373;
 	
+	/**
+	 * Initializes the {@code ApherusLookout} script.<br>
+	 * Registers the required NPC IDs for events and interactions.
+	 */
 	public ApherusLookout()
 	{
 		addKillId(APHERUS_LOOKOUT);
 		addFirstTalkId(APHERUS_PACKAGE, APHERUS_PACKAGE1, APHERUS_PACKAGE2);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code ApherusLookout} script.<br>
+	 * This method processes logic such as opening bags and giving items.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} containing HTML text, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -61,23 +75,45 @@ public class ApherusLookout extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning new items after a kill.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isPet A boolean indicating if the kill was made by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
-		final Npc aPackage = addSpawn(APHERUS_PACKAGE, npc.getX(), npc.getY(), npc.getZ(), 0, true, 120000, false);
+		final int npcX = npc.getX();
+		final int npcY = npc.getY();
+		final int npcZ = npc.getZ();
+		final Npc aPackage = addSpawn(APHERUS_PACKAGE, npcX, npcY, npcZ, 0, true, 120000, false);
 		aPackage.setImmobilized(true);
-		final Npc bPackage = addSpawn(APHERUS_PACKAGE1, npc.getX(), npc.getY(), npc.getZ(), 0, true, 120000, false);
+		final Npc bPackage = addSpawn(APHERUS_PACKAGE1, npcX, npcY, npcZ, 0, true, 120000, false);
 		bPackage.setImmobilized(true);
-		final Npc cPackage = addSpawn(APHERUS_PACKAGE2, npc.getX(), npc.getY(), npc.getZ(), 0, true, 120000, false);
+		final Npc cPackage = addSpawn(APHERUS_PACKAGE2, npcX, npcY, npcZ, 0, true, 120000, false);
 		cPackage.setImmobilized(true);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue screen to show first.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the ID of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "19001.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ApherusLookout} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ApherusLookout();

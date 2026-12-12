@@ -34,7 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 /**
  * Weeding Work (10378)
  * @URL https://l2wiki.com/Weeding_Work
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10378_WeedingWork extends Quest
 {
@@ -83,6 +83,11 @@ public class Q10378_WeedingWork extends Quest
 			}
 			case "33697-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, DADFPHYNA, NpcStringId.PLEASE_HELP_US_DISCOVER_THE_CAUSE_OF_THIS_CHAOS));
 				htmltext = event;
@@ -90,6 +95,11 @@ public class Q10378_WeedingWork extends Quest
 			}
 			case "33697-05.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveAdena(player, 3000000, true);
 				giveItems(player, SOE_GUILLOTINE_FORTRESS, 2);
 				addExpAndSp(player, 845059770, 202814);

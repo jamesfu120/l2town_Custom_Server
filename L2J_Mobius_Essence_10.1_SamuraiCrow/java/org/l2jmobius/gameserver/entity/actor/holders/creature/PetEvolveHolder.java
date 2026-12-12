@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.entity.actor.holders.creature;
 import org.l2jmobius.gameserver.data.enums.EvolveLevel;
 
 /**
+ * This class holds the evolution data for a pet.<br>
+ * It tracks the current {@code EvolveLevel} of the creature.
  * @author Berezkin Nikolay
  */
 public class PetEvolveHolder
@@ -33,6 +35,15 @@ public class PetEvolveHolder
 	private final long _exp;
 	private final String _name;
 	
+	/**
+	 * Creates a new {@code PetEvolveHolder} instance.<br>
+	 * This constructor initializes the pet's evolution data.
+	 * @param index The unique identifier for the pet.
+	 * @param evolve The integer value corresponding to the {@code EvolveLevel}.
+	 * @param name The display name of the pet.
+	 * @param level The current level of the pet.
+	 * @param exp The current experience points of the pet.
+	 */
 	public PetEvolveHolder(int index, int evolve, String name, int level, long exp)
 	{
 		_index = index;
@@ -42,26 +53,51 @@ public class PetEvolveHolder
 		_name = name;
 	}
 	
+	/**
+	 * Retrieves the unique index of this {@code PetEvolveHolder}.<br>
+	 * This value identifies the specific evolution entry.
+	 * @return The integer index of the holder.
+	 */
 	public int getIndex()
 	{
 		return _index;
 	}
 	
+	/**
+	 * Retrieves the current evolution level of the pet.<br>
+	 * This method returns the {@code EvolveLevel} associated with this holder.
+	 * @return the {@code EvolveLevel} of the pet.
+	 */
 	public EvolveLevel getEvolve()
 	{
 		return _evolve;
 	}
 	
+	/**
+	 * Retrieves the current level of the pet.<br>
+	 * This value is stored in the {@code _level} field.
+	 * @return The integer level of the pet.
+	 */
 	public int getLevel()
 	{
 		return _level;
 	}
 	
+	/**
+	 * Retrieves the current experience points of the pet.<br>
+	 * This value is stored as a {@code long}.
+	 * @return The total experience points.
+	 */
 	public long getExp()
 	{
 		return _exp;
 	}
 	
+	/**
+	 * Retrieves the name of the pet.<br>
+	 * This value is stored in the {@code PetEvolveHolder} instance.
+	 * @return The name as a {@code String}.
+	 */
 	public String getName()
 	{
 		return _name;

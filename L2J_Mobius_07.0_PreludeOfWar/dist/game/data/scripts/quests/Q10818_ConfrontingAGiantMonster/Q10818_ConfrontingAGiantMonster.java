@@ -34,7 +34,7 @@ import quests.Q10817_ExaltedOneWhoOvercomesTheLimit.Q10817_ExaltedOneWhoOvercome
 /**
  * Confronting a Giant Monster (10818)
  * @URL https://l2wiki.com/Confronting_a_Giant_Monster
- * @author Mobius, CostyKiller
+ * @author Mobius, CostyKiller, Mobius
  */
 public class Q10818_ConfrontingAGiantMonster extends Quest
 {
@@ -133,6 +133,11 @@ public class Q10818_ConfrontingAGiantMonster extends Quest
 			}
 			case "30537-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set(Integer.toString(ISTINA), "false");
 				qs.set(Integer.toString(OCTAVIS), "false");
@@ -143,6 +148,11 @@ public class Q10818_ConfrontingAGiantMonster extends Quest
 			}
 			case "30537-06b.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3);
 				qs.unset(Integer.toString(ISTINA));
 				qs.unset(Integer.toString(OCTAVIS));
@@ -164,7 +174,7 @@ public class Q10818_ConfrontingAGiantMonster extends Quest
 						
 						if (qs.isCond(2))
 						{
-							takeItems(player, DARK_SOUL_STONE, 1);
+							takeItems(player, DARK_SOUL_STONE, -1);
 							qs.unset(Integer.toString(ISTINA));
 							qs.unset(Integer.toString(OCTAVIS));
 							qs.unset(Integer.toString(TAUTI));

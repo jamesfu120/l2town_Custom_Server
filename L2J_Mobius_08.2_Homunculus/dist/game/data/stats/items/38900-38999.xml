@@ -186,6 +186,7 @@
 		<set name="etcitem_type" val="ENCHT_WP" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="38927" name="Sapphire" additionalName="Lv. 1" type="Armor">
 		<!-- Spiritshot and Blessed Spiritshot damage +1%. Effects of two identical jewels do not stack, the higher-level jewel takes precedence. <Enchanting>. 1. Compounding of two jewels of the same level. 2. Compounding with Jewel Energy. <Enhancing>. Greater Jewel can be obtained through compounding of two jewels of Lv. 5. -->
@@ -555,6 +556,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38955" name="Formal Wear Appearance Stone (100-day)" type="EtcItem">
 		<!-- Appearance stone that changes an armor's appearance for 100 days. Tops and one-pieces only. It modifies everything, making the appearance of all armor into that of formalwear. -->

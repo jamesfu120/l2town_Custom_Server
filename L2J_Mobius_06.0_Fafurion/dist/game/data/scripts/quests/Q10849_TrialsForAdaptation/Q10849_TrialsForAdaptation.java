@@ -32,7 +32,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * Trials for Adaptation (10849)
  * @URL https://l2wiki.com/Trials_for_Adaptation
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10849_TrialsForAdaptation extends Quest
 {
@@ -107,12 +107,22 @@ public class Q10849_TrialsForAdaptation extends Quest
 			}
 			case "34054-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34054-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;

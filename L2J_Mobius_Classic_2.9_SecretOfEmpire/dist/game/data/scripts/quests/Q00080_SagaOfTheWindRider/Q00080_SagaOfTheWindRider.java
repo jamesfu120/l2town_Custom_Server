@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Wind Rider (80)
  * @author QuangNguyen
  */
 public class Q00080_SagaOfTheWindRider extends Quest

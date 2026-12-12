@@ -95,6 +95,11 @@ public class Q10420_TheVarkaSilenosSupporters extends Quest
 			}
 			case "33853-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

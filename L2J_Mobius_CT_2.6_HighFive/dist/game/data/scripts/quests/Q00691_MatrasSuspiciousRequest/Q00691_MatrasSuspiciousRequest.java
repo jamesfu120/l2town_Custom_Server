@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00691_MatrasSuspiciousRequest;
 
@@ -24,11 +28,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Matras' Suspicious Request (691)
- * @author GKR
+ * @author Mobius
  */
 public class Q00691_MatrasSuspiciousRequest extends Quest
 {
@@ -39,31 +42,37 @@ public class Q00691_MatrasSuspiciousRequest extends Quest
 	private static final int RED_GEM = 10372;
 	private static final int DYNASTY_SOUL_II = 10413;
 	
-	// Reward
-	private static final Map<Integer, Integer> REWARD_CHANCES = new HashMap<>();
-	static
-	{
-		REWARD_CHANCES.put(22363, 890);
-		REWARD_CHANCES.put(22364, 261);
-		REWARD_CHANCES.put(22365, 560);
-		REWARD_CHANCES.put(22366, 560);
-		REWARD_CHANCES.put(22367, 190);
-		REWARD_CHANCES.put(22368, 129);
-		REWARD_CHANCES.put(22369, 210);
-		REWARD_CHANCES.put(22370, 787);
-		REWARD_CHANCES.put(22371, 257);
-		REWARD_CHANCES.put(22372, 656);
-	}
-	
 	// Misc
 	private static final int MIN_LEVEL = 76;
+	private static final int GEMS_PER_SOUL = 744;
+	private static final int ADENA_PER_GEM = 10000;
+	private static final String SUBMITTED_GEMS = "submitted_gems";
+	
+	// The roll is inclusive here, so a row of N lands on N + 1 draws in 1000.
+	// Then how many gems drop when it lands, and when it fails.
+	private static final Map<Integer, int[]> MONSTERS = new HashMap<>();
+	static
+	{
+		// @formatter:off
+		MONSTERS.put(22363, new int[] { 897, 1, 0 }); // Destroyed Corpse
+		MONSTERS.put(22364, new int[] { 261, 1, 0 }); // Soul Invader
+		MONSTERS.put(22365, new int[] { 560, 1, 0 }); // Guard of the Maze
+		MONSTERS.put(22366, new int[] { 560, 1, 0 }); // Guard of the Maze
+		MONSTERS.put(22367, new int[] { 190, 1, 0 }); // Mage of the Maze
+		MONSTERS.put(22368, new int[] { 129, 3, 2 }); // Guard Captain of the Maze
+		MONSTERS.put(22369, new int[] { 210, 1, 0 }); // Bishop of the Maze
+		MONSTERS.put(22370, new int[] { 787, 1, 0 }); // Guard Captain of the Pathway
+		MONSTERS.put(22371, new int[] { 257, 1, 0 }); // Guard of the Pathway
+		MONSTERS.put(22372, new int[] { 656, 1, 0 }); // Mage of the Pathway
+		// @formatter:on
+	}
 	
 	public Q00691_MatrasSuspiciousRequest()
 	{
 		super(691);
 		addStartNpc(MATRAS);
 		addTalkId(MATRAS);
-		addKillId(REWARD_CHANCES.keySet());
+		addKillId(MONSTERS.keySet());
 	}
 	
 	@Override
@@ -75,116 +84,112 @@ public class Q00691_MatrasSuspiciousRequest extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		switch (event)
+		if (event.equals("32245-02.htm") || event.equals("32245-04.htm"))
 		{
-			case "32245-02.htm":
-			case "32245-11.html":
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				htmltext = event;
-				break;
+				return null;
 			}
-			case "32245-04.htm":
+			
+			// The first page only puts the case; the accept lands on the second.
+			if (event.equals("32245-04.htm"))
 			{
 				qs.startQuest();
-				htmltext = event;
-				break;
 			}
-			case "take_reward":
+			
+			return event;
+		}
+		
+		if (!qs.isStarted())
+		{
+			return null;
+		}
+		
+		switch (event)
+		{
+			case "32245-11.html":
 			{
-				if (qs.isStarted())
-				{
-					final int gemsCount = qs.getInt("submitted_gems");
-					if (gemsCount >= 744)
-					{
-						qs.set("submitted_gems", Integer.toString(gemsCount - 744));
-						giveItems(player, DYNASTY_SOUL_II, 1);
-						htmltext = "32245-09.html";
-					}
-					else
-					{
-						htmltext = getHtm(player, "32245-10.html").replace("%itemcount%", qs.get("submitted_gems"));
-					}
-				}
-				break;
+				return event;
 			}
 			case "32245-08.html":
 			{
-				if (qs.isStarted())
+				final long brought = getQuestItemsCount(player, RED_GEM);
+				final int submitted = qs.getInt(SUBMITTED_GEMS) + (int) brought;
+				takeItems(player, RED_GEM, brought);
+				qs.set(SUBMITTED_GEMS, Integer.toString(submitted));
+				return getHtm(player, event).replace("%itemcount%", Integer.toString(submitted));
+			}
+			case "take_reward":
+			{
+				final int submitted = qs.getInt(SUBMITTED_GEMS);
+				if (submitted < GEMS_PER_SOUL)
 				{
-					final int submittedCount = qs.getInt("submitted_gems");
-					final int broughtCount = (int) getQuestItemsCount(player, RED_GEM);
-					final int finalCount = submittedCount + broughtCount;
-					takeItems(player, RED_GEM, broughtCount);
-					qs.set("submitted_gems", Integer.toString(finalCount));
-					htmltext = getHtm(player, "32245-08.html").replace("%itemcount%", Integer.toString(finalCount));
+					return getHtm(player, "32245-10.html").replace("%itemcount%", Integer.toString(submitted));
 				}
-				break;
+				
+				qs.set(SUBMITTED_GEMS, Integer.toString(submitted - GEMS_PER_SOUL));
+				giveItems(player, DYNASTY_SOUL_II, 1);
+				return "32245-09.html";
 			}
 			case "32245-12.html":
 			{
-				if (qs.isStarted())
-				{
-					giveAdena(player, (qs.getInt("submitted_gems") * 10000), true);
-					qs.exitQuest(true, true);
-					htmltext = event;
-				}
-				break;
+				giveAdena(player, (long) qs.getInt(SUBMITTED_GEMS) * ADENA_PER_GEM, true);
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player pl = getRandomPartyMember(player, 1);
-		if (pl == null)
-		{
-			return;
-		}
-		
-		int chance = REWARD_CHANCES.get(npc.getId());
-		final int numItems = Math.max((chance / 1000), 1);
-		chance = chance % 1000;
-		if (getRandom(1000) <= chance)
-		{
-			giveItems(player, RED_GEM, numItems);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "32245-01.htm" : "32245-03.html";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (hasQuestItems(player, RED_GEM))
-				{
-					htmltext = "32245-05.html";
-				}
-				else if (qs.getInt("submitted_gems") > 0)
-				{
-					htmltext = getHtm(player, "32245-07.html").replace("%itemcount%", qs.get("submitted_gems"));
-				}
-				else
-				{
-					htmltext = "32245-06.html";
-				}
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32245-01.htm" : "32245-03.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (hasQuestItems(player, RED_GEM))
+		{
+			return "32245-05.html";
+		}
+		
+		final int submitted = qs.getInt(SUBMITTED_GEMS);
+		if (submitted == 0)
+		{
+			return "32245-06.html";
+		}
+		
+		return getHtm(player, "32245-07.html").replace("%itemcount%", Integer.toString(submitted));
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		// A failed roll still pays on the maze captain, so it never drops nothing.
+		final int[] drop = MONSTERS.get(npc.getId());
+		final int count = getRandom(1000) <= drop[0] ? drop[1] : drop[2];
+		if (count == 0)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, RED_GEM, count);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

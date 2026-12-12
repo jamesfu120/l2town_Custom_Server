@@ -30,6 +30,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.util.StringUtil;
@@ -37,14 +38,17 @@ import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.entity.residences.ClanHallAuction;
 import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.handler.IWriteBoardHandler;
 import org.l2jmobius.gameserver.managers.CastleManager;
+import org.l2jmobius.gameserver.managers.ClanHallAuctionManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
-import org.l2jmobius.gameserver.mechanics.siege.TaxType;
+import org.l2jmobius.gameserver.mechanics.siege.CastleTaxType;
 
 /**
- * Region board.
+ * Handles the logic for region-specific community boards.<br>
+ * This class manages how messages are posted and displayed within specific game regions.
  * @author Zoey76, Skache
  */
 public class RegionBoard implements IWriteBoardHandler
@@ -84,12 +88,24 @@ public class RegionBoard implements IWriteBoardHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid command strings for this board.
+	 * @return an array of {@code String} containing the commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * Processes commands related to region information.<br>
+	 * It handles displaying the list of regions and specific details for a single region.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -104,7 +120,7 @@ public class RegionBoard implements IWriteBoardHandler
 				final Castle castle = CastleManager.getInstance().getCastleById(i + 1);
 				final Clan clan = ClanTable.getInstance().getClan(castle.getOwnerId());
 				
-				String link = list.replace("%region_id%", String.valueOf(i)).replace("%region_name%", String.valueOf(REGIONS[i])).replace("%region_owning_clan%", (clan != null ? "<a action=\"bypass _bbsclan_clanhome;" + clan.getId() + "\">" + clan.getName() + "</a>" : "NPC")).replace("%region_owning_clan_alliance%", ((clan != null) && (clan.getAllyName() != null) ? clan.getAllyName() : "None")).replace("%region_tax_rate%", castle.getTaxPercent(TaxType.BUY) + "%");
+				String link = list.replace("%region_id%", String.valueOf(i)).replace("%region_name%", String.valueOf(REGIONS[i])).replace("%region_owning_clan%", (clan != null ? "<a action=\"bypass _bbsclan_clanhome;" + clan.getId() + "\">" + clan.getName() + "</a>" : "NPC")).replace("%region_owning_clan_alliance%", ((clan != null) && (clan.getAllyName() != null) ? clan.getAllyName() : "None")).replace("%region_tax_rate%", castle.getTaxPercent(CastleTaxType.BUY) + "%");
 				sb.append(link);
 			}
 			
@@ -134,21 +150,27 @@ public class RegionBoard implements IWriteBoardHandler
 			final Castle castle = CastleManager.getInstance().getCastleById(regionId + 1);
 			final Clan clan = ClanTable.getInstance().getClan(castle.getOwnerId());
 			String html = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/region_show.html");
-			html = html.replace("%regionName%", castle.getName()).replace("%tax%", castle.getTaxPercent(TaxType.BUY) + "%").replace("%lord%", clan != null ? clan.getLeaderName() : "NPC").replace("%clanName%", (clan != null ? "<a action=\"bypass _bbsclan_clanhome;" + clan.getId() + "\">" + clan.getName() + "</a>" : "NPC")).replace("%allyName%", ((clan != null) && (clan.getAllyName() != null) ? clan.getAllyName() : "None")).replace("%siegeDate%", SIEGE_FORMAT.format(Instant.ofEpochMilli(castle.getSiegeDate().getTimeInMillis()).atZone(ZoneId.systemDefault())));
+			final String castleName = castle.getName();
+			html = html.replace("%regionName%", castleName).replace("%tax%", castle.getTaxPercent(CastleTaxType.BUY) + "%").replace("%lord%", clan != null ? clan.getLeaderName() : "NPC").replace("%clanName%", (clan != null ? "<a action=\"bypass _bbsclan_clanhome;" + clan.getId() + "\">" + clan.getName() + "</a>" : "NPC")).replace("%allyName%", ((clan != null) && (clan.getAllyName() != null) ? clan.getAllyName() : "None")).replace("%siegeDate%", SIEGE_FORMAT.format(Instant.ofEpochMilli(castle.getSiegeDate().getTimeInMillis()).atZone(ZoneId.systemDefault())));
 			
 			final StringBuilder hallsList = new StringBuilder();
 			hallsList.append("<br><br><table width=610 bgcolor=A7A19A><tr><td width=5></td><td width=200>Clan Hall Name</td><td width=200>Owning Clan</td><td width=200>Clan Leader Name</td><td width=5></td></tr></table><br1>");
-			final Map<Integer, ClanHall> clanHalls = getClanHallsByLocation(castle.getName());
+			final Map<Integer, ClanHall> clanHalls = getClanHallsByLocation(castleName);
 			if (clanHalls.isEmpty())
 			{
 				hallsList.append("<table width=610><tr><td align=\"left\">There are no clan halls in this region.</td></tr></table>");
 			}
 			else
 			{
-				for (ClanHall hall : clanHalls.values())
+				for (Entry<Integer, ClanHall> entry : clanHalls.entrySet())
 				{
+					final ClanHall hall = entry.getValue();
 					Clan hallOwner = ClanTable.getInstance().getClan(hall.getOwnerId());
-					hallsList.append("<table><tr><td width=5></td><td width=200>").append(hall.getName()).append("</td><td width=200>").append(hallOwner != null ? "<a action=\"bypass _bbsclan_clanhome;" + hallOwner.getId() + "\">" + hallOwner.getName() + "</a>" : "None").append("</td><td width=200>").append(hallOwner != null ? hallOwner.getLeaderName() : "None").append("</td><td width=5></td></tr></table><br1><img src=\"L2UI.Squaregray\" width=605 height=1><br1>");
+					
+					// Halls up for sale show when the weekly auction closes.
+					final ClanHallAuction auction = ClanHallAuctionManager.getInstance().getClanHallAuctionById(entry.getKey());
+					final String auctionDate = (auction != null) ? SIEGE_FORMAT.format(Instant.ofEpochMilli(System.currentTimeMillis() + ClanHallAuctionManager.getInstance().getRemainingTime()).atZone(ZoneId.systemDefault())) : "None";
+					hallsList.append("<table><tr><td width=5></td><td width=150>").append(hall.getName()).append("</td><td width=150>").append(hallOwner != null ? "<a action=\"bypass _bbsclan_clanhome;" + hallOwner.getId() + "\">" + hallOwner.getName() + "</a>" : "None").append("</td><td width=150>").append(hallOwner != null ? hallOwner.getLeaderName() : "None").append("</td><td width=150>").append(auctionDate).append("</td><td width=5></td></tr></table><br1><img src=\"L2UI.Squaregray\" width=605 height=1><br1>");
 				}
 			}
 			
@@ -159,6 +181,13 @@ public class RegionBoard implements IWriteBoardHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves all {@code ClanHall} objects for a specific location.<br>
+	 * This method queries the database using the provided {@code location} string.<br>
+	 * It returns a map where the key is the hall ID and the value is the {@code ClanHall} object.
+	 * @param location The name of the location to search for.
+	 * @return A {@code Map} containing the halls found at that location.
+	 */
 	private Map<Integer, ClanHall> getClanHallsByLocation(String location)
 	{
 		final Map<Integer, ClanHall> clanHalls = new HashMap<>();
@@ -186,6 +215,18 @@ public class RegionBoard implements IWriteBoardHandler
 		return clanHalls;
 	}
 	
+	/**
+	 * Processes a command to write information onto the community board.<br>
+	 * This method handles the input arguments provided by the {@code Player}.<br>
+	 * It currently returns {@code false} as it is not yet implemented.
+	 * @param player The {@code Player} who sent the command.
+	 * @param arg1 The first argument for the command.
+	 * @param arg2 The second argument for the command.
+	 * @param arg3 The third argument for the command.
+	 * @param arg4 The fourth argument for the command.
+	 * @param arg5 The fifth argument for the command.
+	 * @return {@code false} because the method is not yet implemented.
+	 */
 	@Override
 	public boolean writeCommunityBoardCommand(Player player, String arg1, String arg2, String arg3, String arg4, String arg5)
 	{

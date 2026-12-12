@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This effect prevents a creature from receiving ranged damage from the front.<br>
+ * It listens for {@code OnCreatureDamageReceived} events to filter incoming attacks.
  * @author Liamxroy
  */
 public class BlockFrontalRangedDamage extends AbstractEffect
@@ -43,11 +45,26 @@ public class BlockFrontalRangedDamage extends AbstractEffect
 	
 	private final double _damage;
 	
+	/**
+	 * Creates a new instance of {@code BlockFrontalRangedDamage}.<br>
+	 * This effect handles damage reduction for frontal ranged attacks.<br>
+	 * It initializes the damage value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public BlockFrontalRangedDamage(StatSet params)
 	{
 		_damage = params.getDouble("damage", 0);
 	}
 	
+	/**
+	 * Handles the logic for blocking frontal ranged damage.<br>
+	 * This method checks if an attacker is in front of and at a distance from the target.<br>
+	 * It calculates the remaining damage to be blocked based on the current effect state.
+	 * @param event The {@code OnCreatureDamageReceived} event containing damage details.
+	 * @param effected The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} that triggered the damage.
+	 * @return A {@code DamageReturn} object containing the modified damage value.
+	 */
 	private DamageReturn onDamageReceivedEvent(OnCreatureDamageReceived event, Creature effected, Skill skill)
 	{
 		if (event.isDamageOverTime())
@@ -86,6 +103,14 @@ public class BlockFrontalRangedDamage extends AbstractEffect
 		return new DamageReturn(false, true, false, newDamage);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the damage listener from the {@code effected} creature.<br>
+	 * It also removes the damage data for this creature from the internal map.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -93,6 +118,15 @@ public class BlockFrontalRangedDamage extends AbstractEffect
 		DAMAGE_HOLDER.remove(effected.getObjectId());
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It stores the damage value for the {@code effected} creature.<br>
+	 * It also adds a listener to handle incoming damage events.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The item used to cast the skill.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

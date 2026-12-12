@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren_t20_18_001">
+		<territories>
+			<territory name="oren_t20_18_001" minZ="-3776" maxZ="-3476">
+				<node x="28316" y="4256" />
+				<node x="32496" y="5352" />
+				<node x="32480" y="10004" />
+				<node x="29872" y="9844" />
+				<node x="28316" y="8608" />
+			</territory>
+		</territories>
+		<npc id="20529" count="3" respawnTime="15sec" /> <!-- Young Brown Keltir -->
+		<npc id="20532" count="3" respawnTime="15sec" /> <!-- Brown Keltir -->
+		<npc id="20536" count="4" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+	</spawn>
+	<spawn name="oren_t20_18_002">
+		<territories>
+			<territory name="oren_t20_18_002" minZ="-3772" maxZ="-3372">
+				<node x="25400" y="3308" />
+				<node x="28168" y="4256" />
+				<node x="28112" y="8492" />
+				<node x="24788" y="10940" />
+				<node x="19620" y="10848" />
+				<node x="17048" y="7948" />
+				<node x="18780" y="6020" />
+			</territory>
+		</territories>
+		<npc id="20529" count="5" respawnTime="15sec" /> <!-- Young Brown Keltir -->
+		<npc id="20532" count="8" respawnTime="15sec" /> <!-- Brown Keltir -->
+		<npc id="20536" count="10" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+	</spawn>
+	<spawn name="oren_t20_18_003">
+		<territories>
+			<territory name="oren_t20_18_003" minZ="-3776" maxZ="-3476">
+				<node x="30036" y="12200" />
+				<node x="32420" y="11992" />
+				<node x="32460" y="19600" />
+				<node x="29828" y="20712" />
+				<node x="28004" y="19996" />
+				<node x="28076" y="13480" />
+			</territory>
+		</territories>
+		<npc id="20529" count="4" respawnTime="15sec" /> <!-- Young Brown Keltir -->
+		<npc id="20532" count="6" respawnTime="15sec" /> <!-- Brown Keltir -->
+		<npc id="20536" count="7" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+	</spawn>
+	<spawn name="oren_t20_18_004">
+		<territories>
+			<territory name="oren_t20_18_004" minZ="-3800" maxZ="-3300">
+				<node x="20860" y="11156" />
+				<node x="24796" y="11200" />
+				<node x="27824" y="13536" />
+				<node x="27848" y="17312" />
+				<node x="20804" y="18276" />
+			</territory>
+		</territories>
+		<npc id="20529" count="5" respawnTime="15sec" /> <!-- Young Brown Keltir -->
+		<npc id="20532" count="7" respawnTime="15sec" /> <!-- Brown Keltir -->
+		<npc id="20536" count="8" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+	</spawn>
+	<spawn name="oren_t20_18_005">
+		<territories>
+			<territory name="oren_t20_18_005" minZ="-3724" maxZ="-3324">
+				<node x="20836" y="18416" />
+				<node x="27852" y="17404" />
+				<node x="27816" y="21108" />
+				<node x="25100" y="23292" />
+				<node x="22372" y="22700" />
+				<node x="20428" y="20000" />
+			</territory>
+		</territories>
+		<npc id="20536" count="4" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+		<npc id="20456" count="7" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="9" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t20_18_006">
+		<territories>
+			<territory name="oren_t20_18_006" minZ="-3656" maxZ="-2706">
+				<node x="12808" y="4404" />
+				<node x="18760" y="5752" />
+				<node x="16808" y="8040" />
+				<node x="11224" y="7332" />
+			</territory>
+		</territories>
+		<npc id="20456" count="4" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="7" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t20_18_007">
+		<territories>
+			<territory name="oren_t20_18_007" minZ="-3168" maxZ="-2418">
+				<node x="8468" y="2476" />
+				<node x="12692" y="4392" />
+				<node x="10668" y="7916" />
+				<node x="6240" y="8240" />
+				<node x="4324" y="3544" />
+			</territory>
+		</territories>
+		<npc id="20456" count="6" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="10" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="8" respawnTime="15sec" /> <!-- Imp -->
+	</spawn>
+	<spawn name="oren_t20_18_008">
+		<territories>
+			<territory name="oren_t20_18_008" minZ="-3436" maxZ="-2786">
+				<node x="2472" y="3168" />
+				<node x="4252" y="3448" />
+				<node x="6028" y="7676" />
+				<node x="2504" y="13380" />
+				<node x="236" y="13532" />
+				<node x="324" y="4196" />
+			</territory>
+		</territories>
+		<npc id="20456" count="6" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="10" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="12" respawnTime="15sec" /> <!-- Imp -->
+	</spawn>
+	<spawn name="oren_t20_18_009">
+		<territories>
+			<territory name="oren_t20_18_009" minZ="-3380" maxZ="-2980">
+				<node x="244" y="13704" />
+				<node x="2492" y="13688" />
+				<node x="2208" y="16292" />
+				<node x="204" y="18316" />
+			</territory>
+		</territories>
+		<npc id="20456" count="4" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="4" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t20_18_010">
+		<territories>
+			<territory name="oren_t20_18_010" minZ="-3768" maxZ="-3118">
+				<node x="112" y="21584" />
+				<node x="4076" y="21172" />
+				<node x="3344" y="23868" />
+				<node x="1272" y="24096" />
+				<node x="104" y="23532" />
+			</territory>
+		</territories>
+		<npc id="20456" count="3" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="3" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t20_18_011">
+		<territories>
+			<territory name="oren_t20_18_011" minZ="-3764" maxZ="-3314">
+				<node x="8052" y="24820" />
+				<node x="11076" y="24872" />
+				<node x="15976" y="29020" />
+				<node x="10076" y="29568" />
+				<node x="5496" y="26128" />
+			</territory>
+		</territories>
+		<npc id="20003" count="5" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="8" respawnTime="15sec" /> <!-- Imp -->
+		<npc id="20005" count="11" respawnTime="15sec" /> <!-- Imp Elder -->
+	</spawn>
+	<spawn name="oren_t20_18_012">
+		<territories>
+			<territory name="oren_t20_18_012" minZ="-3892" maxZ="-3642">
+				<node x="28528" y="6768" />
+				<node x="30648" y="6116" />
+				<node x="31916" y="8912" />
+				<node x="29616" y="9268" />
+			</territory>
+		</territories>
+		<npc id="18003" count="5" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20532" count="1" respawnTime="15sec" /> <!-- Brown Keltir -->
+	</spawn>
+	<spawn name="oren_t20_18_013">
+		<territories>
+			<territory name="oren_t20_18_013" minZ="-3856" maxZ="-3506">
+				<node x="22692" y="10092" />
+				<node x="24916" y="6908" />
+				<node x="27864" y="6920" />
+				<node x="27664" y="8272" />
+				<node x="24940" y="10048" />
+			</territory>
+		</territories>
+		<npc id="18003" count="5" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20532" count="2" respawnTime="15sec" /> <!-- Brown Keltir -->
+	</spawn>
+	<spawn name="oren_t20_18_015">
+		<territories>
+			<territory name="oren_t20_18_015" minZ="-3728" maxZ="-3478">
+				<node x="25264" y="4160" />
+				<node x="27716" y="4492" />
+				<node x="27688" y="6236" />
+				<node x="24404" y="6300" />
+			</territory>
+		</territories>
+		<npc id="20536" count="2" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+		<npc id="20456" count="2" respawnTime="15sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn name="oren_t20_18_016">
+		<territories>
+			<territory name="oren_t20_18_016" minZ="-3700" maxZ="-3400">
+				<node x="19780" y="6596" />
+				<node x="22680" y="5588" />
+				<node x="23692" y="7396" />
+				<node x="21988" y="9700" />
+			</territory>
+		</territories>
+		<npc id="20536" count="2" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+		<npc id="20456" count="3" respawnTime="15sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn name="oren_t20_18_017">
+		<territories>
+			<territory name="oren_t20_18_017" minZ="-3812" maxZ="-3412">
+				<node x="17848" y="7692" />
+				<node x="19100" y="6464" />
+				<node x="20932" y="9788" />
+				<node x="19952" y="10052" />
+			</territory>
+		</territories>
+		<npc id="20456" count="2" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="2" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t20_18_018">
+		<territories>
+			<territory name="oren_t20_18_018" minZ="-3776" maxZ="-3526">
+				<node x="29100" y="13552" />
+				<node x="32068" y="13200" />
+				<node x="32044" y="15356" />
+				<node x="29488" y="16056" />
+			</territory>
+		</territories>
+		<npc id="18003" count="4" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20532" count="1" respawnTime="15sec" /> <!-- Brown Keltir -->
+	</spawn>
+	<spawn name="oren_t20_18_019">
+		<territories>
+			<territory name="oren_t20_18_019" minZ="-3780" maxZ="-3580">
+				<node x="28896" y="16884" />
+				<node x="31776" y="15808" />
+				<node x="31376" y="18628" />
+				<node x="30012" y="20024" />
+				<node x="28624" y="19380" />
+			</territory>
+		</territories>
+		<npc id="20456" count="2" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="3" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t20_18_020">
+		<territories>
+			<territory name="oren_t20_18_020" minZ="-3792" maxZ="-3542">
+				<node x="24588" y="11860" />
+				<node x="27324" y="13852" />
+				<node x="27224" y="16116" />
+				<node x="23920" y="14528" />
+				<node x="21504" y="11972" />
+			</territory>
+		</territories>
+		<npc id="18003" count="7" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20532" count="1" respawnTime="15sec" /> <!-- Brown Keltir -->
+		<npc id="20536" count="1" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+	</spawn>
+	<spawn name="oren_t20_18_021">
+		<territories>
+			<territory name="oren_t20_18_021" minZ="-3744" maxZ="-3494">
+				<node x="21604" y="12808" />
+				<node x="23600" y="14848" />
+				<node x="22404" y="17516" />
+				<node x="21512" y="17452" />
+			</territory>
+		</territories>
+		<npc id="20456" count="2" respawnTime="15sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn name="oren_t20_18_022">
+		<territories>
+			<territory name="oren_t20_18_022" minZ="-3624" maxZ="-3324">
+				<node x="22292" y="18704" />
+				<node x="26168" y="18128" />
+				<node x="26260" y="21344" />
+				<node x="23420" y="22492" />
+			</territory>
+		</territories>
+		<npc id="20456" count="1" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="2" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="3" respawnTime="15sec" /> <!-- Imp -->
+	</spawn>
+	<spawn name="oren_t20_18_023">
+		<territories>
+			<territory name="oren_t20_18_023" minZ="-3000" maxZ="-2500">
+				<node x="5080" y="3864" />
+				<node x="7768" y="3972" />
+				<node x="10772" y="6620" />
+				<node x="6764" y="7604" />
+			</territory>
+		</territories>
+		<npc id="20456" count="2" respawnTime="15sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn name="oren_t20_18_024">
+		<territories>
+			<territory name="oren_t20_18_024" minZ="-3396" maxZ="-2796">
+				<node x="13076" y="5176" />
+				<node x="17512" y="5832" />
+				<node x="14452" y="7160" />
+			</territory>
+		</territories>
+		<npc id="20456" count="2" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="3" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t20_18_025">
+		<territories>
+			<territory name="oren_t20_18_025" minZ="-3372" maxZ="-2922">
+				<node x="868" y="4424" />
+				<node x="3808" y="3984" />
+				<node x="5064" y="7108" />
+				<node x="3400" y="8736" />
+				<node x="876" y="7392" />
+			</territory>
+		</territories>
+		<npc id="20003" count="2" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="3" respawnTime="15sec" /> <!-- Imp -->
+	</spawn>
+	<spawn name="oren_t20_18_026">
+		<territories>
+			<territory name="oren_t20_18_026" minZ="-3324" maxZ="-2924">
+				<node x="1564" y="9496" />
+				<node x="3872" y="9344" />
+				<node x="2072" y="12720" />
+				<node x="840" y="12312" />
+				<node x="868" y="10432" />
+			</territory>
+		</territories>
+		<npc id="20456" count="2" respawnTime="15sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn name="oren_t18_20_027">
+		<territories>
+			<territory name="oren_t18_20_027" minZ="-3612" maxZ="-3212">
+				<node x="556" y="21880" />
+				<node x="2448" y="22056" />
+				<node x="2900" y="23368" />
+				<node x="1504" y="23624" />
+				<node x="576" y="22896" />
+			</territory>
+		</territories>
+		<npc id="20003" count="2" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t18_20_028">
+		<territories>
+			<territory name="oren_t18_20_028" minZ="-3812" maxZ="-3562">
+				<node x="6984" y="26396" />
+				<node x="10588" y="25912" />
+				<node x="13036" y="27900" />
+				<node x="10980" y="28892" />
+			</territory>
+		</territories>
+		<npc id="20328" count="5" respawnTime="15sec" /> <!-- Goblin Lookout -->
+	</spawn>
+	<spawn name="oren_t21_18_029">
+		<territories>
+			<territory name="oren_t21_18_029" minZ="-3800" maxZ="-3200">
+				<node x="320" y="30620" />
+				<node x="2428" y="29900" />
+				<node x="5916" y="32392" />
+				<node x="300" y="32380" />
+			</territory>
+		</territories>
+		<npc id="20388" count="2" respawnTime="15sec" /> <!-- Balor Orc Lieutenant -->
+		<npc id="20387" count="2" respawnTime="15sec" /> <!-- Balor Orc Fighter Leader -->
+		<npc id="20400" count="2" respawnTime="15sec" /> <!-- Blood Fungus -->
+		<npc id="20433" count="2" respawnTime="15sec" /> <!-- Festering Bat -->
+	</spawn>
+</list>

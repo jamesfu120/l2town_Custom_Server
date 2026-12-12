@@ -82,7 +82,7 @@ public class Q10709_TheStolenSeed extends Quest
 				embryo.setInvul(true);
 				akum.setInvul(true);
 				
-				startQuestTimer("EMBRYO_DELAY", 3000, embryo, player);
+				startScriptTimer("EMBRYO_DELAY", 3000, embryo, player);
 			}
 			else
 			{
@@ -106,6 +106,11 @@ public class Q10709_TheStolenSeed extends Quest
 			}
 			case "33866-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -126,6 +131,22 @@ public class Q10709_TheStolenSeed extends Quest
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "EMBRYO_DELAY":
 			{
 				final Npc akum = npc.getTarget().asNpc();
@@ -142,8 +163,6 @@ public class Q10709_TheStolenSeed extends Quest
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override

@@ -20,15 +20,20 @@
  */
 package org.l2jmobius.gameserver.config;
 
+import java.time.MonthDay;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.network.serverpackets.ExChangeClientEffectInfo;
 
 /**
- * This class loads all the feature related configurations.
+ * This class is responsible for loading all feature-related configurations.<br>
+ * It provides access to settings that control various game features.
  * @author Mobius
  */
 public class FeatureConfig
@@ -36,7 +41,12 @@ public class FeatureConfig
 	// File
 	private static final String FEATURE_CONFIG_FILE = "./config/Feature.ini";
 	
-	// Constants
+	/** Parses "MMM dd" strings such as "Dec 20" or "Feb 01". */
+	private static final DateTimeFormatter MONTH_DAY_FMT = DateTimeFormatter.ofPattern("MMM dd", Locale.ENGLISH);
+	
+	// ------------------------------------------------------------------
+	// Siege / Castle / Fortress constants (unchanged)
+	// ------------------------------------------------------------------
 	public static List<Integer> SIEGE_HOUR_LIST;
 	public static int CASTLE_BUY_TAX_NEUTRAL;
 	public static int CASTLE_BUY_TAX_LIGHT;
@@ -139,12 +149,109 @@ public class FeatureConfig
 	public static int PK_PENALTY_LIST_MINIMUM_COUNT;
 	public static int ITEM_PENALTY_RESTORE_ADENA;
 	public static int ITEM_PENALTY_RESTORE_LCOIN;
+	
+	// ------------------------------------------------------------------
+	// Giran Zone Effect
+	// ------------------------------------------------------------------
+	
+	/** Fallback day effect (used when no season/calendar override is active). */
 	public static ExChangeClientEffectInfo GIRAN_DAY_EFFECT;
+	/** Fallback night effect (used when no season/calendar override is active). */
 	public static ExChangeClientEffectInfo GIRAN_NIGHT_EFFECT;
+	
+	/** When true, day/night effects are driven by the current meteorological season. */
+	public static boolean GIRAN_SEASON_EFFECT_ENABLED;
+	/** Day/night effects per season. Indexed by GiranSeason.ordinal(). */
+	public static ExChangeClientEffectInfo[] GIRAN_SEASON_DAY_EFFECTS;
+	public static ExChangeClientEffectInfo[] GIRAN_SEASON_NIGHT_EFFECTS;
+	
+	/** When true, matching calendar entries override the season (and fallback) effects. */
+	public static boolean GIRAN_CALENDAR_EFFECT_ENABLED;
+	/** Ordered list of custom date-range override entries. */
+	public static List<GiranCalendarEntry> GIRAN_CALENDAR_ENTRIES;
+	
+	// ------------------------------------------------------------------
+	// Wyvern / mounts
+	// ------------------------------------------------------------------
 	public static boolean ALLOW_WYVERN_ALWAYS;
 	public static boolean ALLOW_WYVERN_DURING_SIEGE;
 	public static boolean ALLOW_MOUNTS_DURING_SIEGE;
 	
+	// ------------------------------------------------------------------
+	// Supporting types
+	// ------------------------------------------------------------------
+	
+	/**
+	 * Four meteorological seasons used for the Giran zone effect.<br>
+	 * Boundaries are fixed calendar months (Northern Hemisphere): SPRING : Mar–May SUMMER : Jun–Aug AUTUMN : Sep–Nov WINTER : Dec–Feb
+	 */
+	public enum GiranSeason
+	{
+		SPRING,
+		SUMMER,
+		AUTUMN,
+		WINTER;
+		
+		public ExChangeClientEffectInfo getDayEffect()
+		{
+			return GIRAN_SEASON_DAY_EFFECTS[ordinal()];
+		}
+		
+		public ExChangeClientEffectInfo getNightEffect()
+		{
+			return GIRAN_SEASON_NIGHT_EFFECTS[ordinal()];
+		}
+	}
+	
+	/**
+	 * A single custom calendar override entry.<br>
+	 * Covers a date range [from, to] (inclusive, year-wrap supported) with separate day and night effects.
+	 */
+	public static class GiranCalendarEntry
+	{
+		private final MonthDay _from;
+		private final MonthDay _to;
+		private final ExChangeClientEffectInfo _dayEffect;
+		private final ExChangeClientEffectInfo _nightEffect;
+		
+		public GiranCalendarEntry(MonthDay from, MonthDay to, ExChangeClientEffectInfo dayEffect, ExChangeClientEffectInfo nightEffect)
+		{
+			_from = from;
+			_to = to;
+			_dayEffect = dayEffect;
+			_nightEffect = nightEffect;
+		}
+		
+		public MonthDay getFrom()
+		{
+			return _from;
+		}
+		
+		public MonthDay getTo()
+		{
+			return _to;
+		}
+		
+		public ExChangeClientEffectInfo getDayEffect()
+		{
+			return _dayEffect;
+		}
+		
+		public ExChangeClientEffectInfo getNightEffect()
+		{
+			return _nightEffect;
+		}
+	}
+	
+	// ------------------------------------------------------------------
+	// Load
+	// ------------------------------------------------------------------
+	
+	/**
+	 * Loads all configuration values from the {@code FEATURE_CONFIG_FILE}.<br>
+	 * It populates various static fields such as taxes, fees, and upgrade prices.<br>
+	 * This method should be called during the server initialization process.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FEATURE_CONFIG_FILE);
@@ -257,74 +364,129 @@ public class FeatureConfig
 		PK_PENALTY_LIST_MINIMUM_COUNT = config.getInt("PkPenaltyMinimumCount", 9);
 		ITEM_PENALTY_RESTORE_ADENA = config.getInt("PkPenaltyRestoreAdenaCost", 100);
 		ITEM_PENALTY_RESTORE_LCOIN = config.getInt("PkPenaltyRestoreLCoinCost", 100);
-		switch (config.getString("GiranDayEffect", ""))
-		{
-			case "Petals":
-			{
-				GIRAN_DAY_EFFECT = ExChangeClientEffectInfo.GIRAN_PETALS;
-				break;
-			}
-			case "Snow":
-			{
-				GIRAN_DAY_EFFECT = ExChangeClientEffectInfo.GIRAN_SNOW;
-				break;
-			}
-			case "Flowers":
-			{
-				GIRAN_DAY_EFFECT = ExChangeClientEffectInfo.GIRAN_FLOWERS;
-				break;
-			}
-			case "Water":
-			{
-				GIRAN_DAY_EFFECT = ExChangeClientEffectInfo.GIRAN_WATER;
-				break;
-			}
-			case "Autumn":
-			{
-				GIRAN_DAY_EFFECT = ExChangeClientEffectInfo.GIRAN_AUTUMN;
-				break;
-			}
-			default:
-			{
-				GIRAN_DAY_EFFECT = ExChangeClientEffectInfo.GIRAN_NORMAL;
-				break;
-			}
-		}
-		switch (config.getString("GiranNightEffect", ""))
-		{
-			case "Petals":
-			{
-				GIRAN_NIGHT_EFFECT = ExChangeClientEffectInfo.GIRAN_PETALS;
-				break;
-			}
-			case "Snow":
-			{
-				GIRAN_NIGHT_EFFECT = ExChangeClientEffectInfo.GIRAN_SNOW;
-				break;
-			}
-			case "Flowers":
-			{
-				GIRAN_NIGHT_EFFECT = ExChangeClientEffectInfo.GIRAN_FLOWERS;
-				break;
-			}
-			case "Water":
-			{
-				GIRAN_NIGHT_EFFECT = ExChangeClientEffectInfo.GIRAN_WATER;
-				break;
-			}
-			case "Autumn":
-			{
-				GIRAN_NIGHT_EFFECT = ExChangeClientEffectInfo.GIRAN_AUTUMN;
-				break;
-			}
-			default:
-			{
-				GIRAN_NIGHT_EFFECT = ExChangeClientEffectInfo.GIRAN_NORMAL;
-				break;
-			}
-		}
+		
+		// Giran fallback day/night effects.
+		GIRAN_DAY_EFFECT = parseEffect(config.getString("GiranDayEffect", "Normal"));
+		GIRAN_NIGHT_EFFECT = parseEffect(config.getString("GiranNightEffect", "Flowers"));
+		
+		// Giran season effects.
+		GIRAN_SEASON_EFFECT_ENABLED = config.getBoolean("GiranSeasonEffect", false);
+		GIRAN_SEASON_DAY_EFFECTS = new ExChangeClientEffectInfo[GiranSeason.values().length];
+		GIRAN_SEASON_NIGHT_EFFECTS = new ExChangeClientEffectInfo[GiranSeason.values().length];
+		GIRAN_SEASON_DAY_EFFECTS[GiranSeason.SPRING.ordinal()] = parseEffect(config.getString("GiranSpringDayEffect", "Flowers"));
+		GIRAN_SEASON_NIGHT_EFFECTS[GiranSeason.SPRING.ordinal()] = parseEffect(config.getString("GiranSpringNightEffect", "Petals"));
+		GIRAN_SEASON_DAY_EFFECTS[GiranSeason.SUMMER.ordinal()] = parseEffect(config.getString("GiranSummerDayEffect", "Water"));
+		GIRAN_SEASON_NIGHT_EFFECTS[GiranSeason.SUMMER.ordinal()] = parseEffect(config.getString("GiranSummerNightEffect", "Normal"));
+		GIRAN_SEASON_DAY_EFFECTS[GiranSeason.AUTUMN.ordinal()] = parseEffect(config.getString("GiranAutumnDayEffect", "Autumn"));
+		GIRAN_SEASON_NIGHT_EFFECTS[GiranSeason.AUTUMN.ordinal()] = parseEffect(config.getString("GiranAutumnNightEffect", "Normal"));
+		GIRAN_SEASON_DAY_EFFECTS[GiranSeason.WINTER.ordinal()] = parseEffect(config.getString("GiranWinterDayEffect", "Snow"));
+		GIRAN_SEASON_NIGHT_EFFECTS[GiranSeason.WINTER.ordinal()] = parseEffect(config.getString("GiranWinterNightEffect", "Snow"));
+		
+		// Giran calendar override entries.
+		GIRAN_CALENDAR_EFFECT_ENABLED = config.getBoolean("GiranCalendarEffect", false);
+		GIRAN_CALENDAR_ENTRIES = parseCalendarEntries(config.getString("GiranCalendarEntries", ""));
+		
 		ALLOW_WYVERN_ALWAYS = config.getBoolean("AllowRideWyvernAlways", false);
 		ALLOW_WYVERN_DURING_SIEGE = config.getBoolean("AllowRideWyvernDuringSiege", true);
 		ALLOW_MOUNTS_DURING_SIEGE = config.getBoolean("AllowRideMountsDuringSiege", false);
+	}
+	
+	// ------------------------------------------------------------------
+	// Helpers
+	// ------------------------------------------------------------------
+	
+	/**
+	 * Converts a string value into an {@code ExChangeClientEffectInfo} object.<br>
+	 * This method maps specific keywords to their corresponding effect types.<br>
+	 * It returns {@code ExChangeClientEffectInfo.GIRAN_NORMAL} if no match is found.
+	 * @param value The string representation of the effect to parse.
+	 * @return The parsed {@code ExChangeClientEffectInfo} object.
+	 */
+	private static ExChangeClientEffectInfo parseEffect(String value)
+	{
+		switch (value.trim())
+		{
+			case "Petals":
+			{
+				return ExChangeClientEffectInfo.GIRAN_PETALS;
+			}
+			case "Snow":
+			{
+				return ExChangeClientEffectInfo.GIRAN_SNOW;
+			}
+			case "Flowers":
+			{
+				return ExChangeClientEffectInfo.GIRAN_FLOWERS;
+			}
+			case "Water":
+			{
+				return ExChangeClientEffectInfo.GIRAN_WATER;
+			}
+			case "Autumn":
+			{
+				return ExChangeClientEffectInfo.GIRAN_AUTUMN;
+			}
+			default:
+			{
+				return ExChangeClientEffectInfo.GIRAN_NORMAL;
+			}
+		}
+	}
+	
+	/**
+	 * Converts a raw configuration string into a list of {@code GiranCalendarEntry} objects.<br>
+	 * The input string should contain entries separated by semicolons.<br>
+	 * Each entry must follow the format "MMM dd-MMM dd=Effect/Effect".<br>
+	 * Malformed entries are skipped and logged to the error stream.
+	 * @param raw The raw configuration string to parse.
+	 * @return A list of parsed {@code GiranCalendarEntry} objects or an empty list if the input is null or empty.
+	 */
+	private static List<GiranCalendarEntry> parseCalendarEntries(String raw)
+	{
+		if ((raw == null) || raw.trim().isEmpty())
+		{
+			return Collections.emptyList();
+		}
+		
+		final List<GiranCalendarEntry> entries = new ArrayList<>();
+		for (String token : raw.split(";"))
+		{
+			final String entry = token.trim();
+			if (entry.isEmpty())
+			{
+				continue;
+			}
+			
+			try
+			{
+				// Split on '=' to separate date range from effects.
+				// e.g. "Dec 20-Jan 05" and "Snow/Snow".
+				final int eqIdx = entry.indexOf('=');
+				final String rangePart = entry.substring(0, eqIdx).trim(); // "Dec 20-Jan 05"
+				final String effectPart = entry.substring(eqIdx + 1).trim(); // "Snow/Snow"
+				
+				// Split range on '-' but keep 3-char month + 2-char day groups.
+				// Format is "MMM dd-MMM dd" so the dash sits at index 6.
+				final String fromStr = rangePart.substring(0, 6).trim(); // "Dec 20"
+				final String toStr = rangePart.substring(7).trim(); // "Jan 05"
+				
+				final MonthDay from = MonthDay.parse(fromStr, MONTH_DAY_FMT);
+				final MonthDay to = MonthDay.parse(toStr, MONTH_DAY_FMT);
+				
+				// Split effects on '/'.
+				final String[] effects = effectPart.split("/");
+				final ExChangeClientEffectInfo dayEffect = parseEffect(effects[0].trim());
+				final ExChangeClientEffectInfo nightEffect = effects.length > 1 ? parseEffect(effects[1].trim()) : dayEffect;
+				
+				entries.add(new GiranCalendarEntry(from, to, dayEffect, nightEffect));
+			}
+			catch (Exception e)
+			{
+				// Log and skip malformed entry so a typo never prevents server startup.
+				System.err.println("[FeatureConfig] Skipping malformed GiranCalendarEntries entry: \"" + entry + "\" (" + e.getMessage() + ")");
+			}
+		}
+		
+		return Collections.unmodifiableList(entries);
 	}
 }

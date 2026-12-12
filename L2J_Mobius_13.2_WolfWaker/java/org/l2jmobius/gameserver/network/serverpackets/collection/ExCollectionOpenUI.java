@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to open the collection user interface.<br>
+ * It handles the initialization of the UI for viewing collected items.
  * @author Berezkin Nikolay
  */
 public class ExCollectionOpenUI extends ServerPacket

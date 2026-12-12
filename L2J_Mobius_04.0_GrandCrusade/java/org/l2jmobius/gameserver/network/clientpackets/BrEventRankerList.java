@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrLoadEventTopRankers;
 
 /**
- * Halloween rank list client Format: (ch)ddd
+ * This class handles the client-side packet for the Halloween event rank list.<br>
+ * It transmits the ranking data to the player in a {@code (ch)ddd} format.
  */
 public class BrEventRankerList extends ClientPacket
 {

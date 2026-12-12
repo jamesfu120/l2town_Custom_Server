@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of data for the Dethrone Shop from XML files.<br>
+ * It populates {@code DethroneShopHolder} objects with item templates and associated statistics.
  * @author Liamxroy
  */
 public class DethroneShopData implements IXmlReader
@@ -44,11 +46,20 @@ public class DethroneShopData implements IXmlReader
 	
 	private final List<DethroneShopHolder> _dethroneItems = new ArrayList<>();
 	
+	/**
+	 * This is a protected constructor for the {@code DethroneShopData} class.<br>
+	 * It initializes the data by calling the {@code load()} method.
+	 */
 	protected DethroneShopData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the shop data from the XML file.<br>
+	 * This method clears existing items and parses {@code data/DethroneShop.xml}.<br>
+	 * It logs a message indicating how many items were loaded or if the system is disabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -65,6 +76,13 @@ public class DethroneShopData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the shop data.<br>
+	 * This method reads product information from an XML file structure.<br>
+	 * It filters for enabled products and stores them in a list.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -221,6 +239,12 @@ public class DethroneShopData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves a specific product from the shop based on its unique identifier.<br>
+	 * This method searches through all loaded items to find a match.
+	 * @param id The unique {@code int} ID of the product to find.
+	 * @return The matching {@code DethroneShopHolder} object, or {@code null} if no match is found.
+	 */
 	public DethroneShopHolder getProduct(int id)
 	{
 		for (DethroneShopHolder product : _dethroneItems)
@@ -234,11 +258,21 @@ public class DethroneShopData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves all products from the shop.<br>
+	 * This method returns a collection of {@code DethroneShopHolder} objects.
+	 * @return A {@code Collection} containing all loaded {@code DethroneShopHolder} items.
+	 */
 	public Collection<DethroneShopHolder> getProducts()
 	{
 		return _dethroneItems;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code DethroneShopData}.<br>
+	 * This method provides a global access point to the shop data.
+	 * @return The single instance of {@code DethroneShopData}.
+	 */
 	public static DethroneShopData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

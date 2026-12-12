@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.zone;
 
 /**
- * Abstract class for Zone settings.
+ * This is an abstract base class for defining zone-specific configurations.<br>
+ * It provides common properties and behaviors shared by all types of zones in the game world.
  * @author UnAfraid
  */
 public abstract class AbstractZoneSettings

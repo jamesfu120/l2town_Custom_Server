@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.conditions.ICondition;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player meets a specific level requirement.<br>
+ * This {@code PlayerLevelCondition} is used to validate the character's current level against a target value.
  * @author Sdw
  */
 public class PlayerLevelCondition implements ICondition
@@ -29,15 +31,34 @@ public class PlayerLevelCondition implements ICondition
 	private final int _minLevel;
 	private final int _maxLevel;
 	
+	/**
+	 * Creates a new {@code PlayerLevelCondition} using the provided statistics.<br>
+	 * This constructor extracts level requirements from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the required min and max levels.
+	 */
 	public PlayerLevelCondition(StatSet params)
 	{
 		_minLevel = params.getInt("minLevel");
 		_maxLevel = params.getInt("maxLevel");
 	}
 	
+	/**
+	 * Checks if a {@code Creature} meets the required level range.<br>
+	 * This method verifies that the entity is a player.<br>
+	 * It also checks if the level is between {@code _minLevel} and {@code _maxLevel}.
+	 * @param creature The {@code Creature} to check.
+	 * @param object The {@code WorldObject} associated with the action.
+	 * @return {@code true} if the player's level is within the valid range, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Creature creature, WorldObject object)
 	{
-		return creature.isPlayer() && (creature.getLevel() >= _minLevel) && (creature.getLevel() < _maxLevel);
+		final boolean isPlayer = creature.isPlayer();
+		if (isPlayer)
+		{
+			return (creature.getLevel() >= _minLevel) && (creature.getLevel() < _maxLevel);
+		}
+		
+		return false;
 	}
 }

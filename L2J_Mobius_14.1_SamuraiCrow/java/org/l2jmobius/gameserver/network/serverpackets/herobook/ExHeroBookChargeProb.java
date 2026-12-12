@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client about the charge probability of an {@code ExHeroBook}.<br>
+ * It is used to synchronize the visual or mechanical charging chances for the player.
  * @author Atronic
  */
 public class ExHeroBookChargeProb extends ServerPacket
@@ -36,6 +38,12 @@ public class ExHeroBookChargeProb extends ServerPacket
 	private final int _chance;
 	private final int _category;
 	
+	/**
+	 * Creates a new {@code ExHeroBookChargeProb} packet.<br>
+	 * This packet handles the probability of charging a hero book.
+	 * @param chance The numerical chance value for the charge.
+	 * @param category The specific category identifier for the hero book.
+	 */
 	public ExHeroBookChargeProb(int chance, int category)
 	{
 		_chance = chance;

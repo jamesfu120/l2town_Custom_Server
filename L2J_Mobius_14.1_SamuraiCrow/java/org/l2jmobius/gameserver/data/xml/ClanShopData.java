@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of clan shop data from XML files.<br>
+ * It populates {@code ClanShopProductHolder} objects with item templates and pricing information.
  * @author Mobius
  */
 public class ClanShopData implements IXmlReader
@@ -41,19 +43,35 @@ public class ClanShopData implements IXmlReader
 	
 	private final List<ClanShopProductHolder> _clanShopProducts = new ArrayList<>();
 	
+	/**
+	 * Initializes a new instance of {@code ClanShopData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected ClanShopData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the clan shop data from the data file.<br>
+	 * This method clears existing products and parses {@code data/ClanShop.xml}.<br>
+	 * It logs the total number of products loaded to the logger.
+	 */
 	@Override
 	public void load()
 	{
 		_clanShopProducts.clear();
-		parseDatapackFile("config/ClanShop.xml");
+		parseDatapackFile("data/ClanShop.xml");
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _clanShopProducts.size() + " clan shop products.");
 	}
 	
+	/**
+	 * This method parses a {@code Document} to populate the clan shop products.<br>
+	 * It reads data from the provided {@code File} and creates new product holders.<br>
+	 * Each valid item found in the XML is added to the internal list.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -82,6 +100,12 @@ public class ClanShopData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves a specific product from the clan shop based on its item ID.<br>
+	 * This method searches through all loaded products to find a match.
+	 * @param itemId The unique identifier of the item to search for.
+	 * @return The {@code ClanShopProductHolder} if found, or {@code null} if no match exists.
+	 */
 	public ClanShopProductHolder getProduct(int itemId)
 	{
 		for (ClanShopProductHolder product : _clanShopProducts)
@@ -95,11 +119,21 @@ public class ClanShopData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves all products available in the clan shop.<br>
+	 * This method returns a list of {@code ClanShopProductHolder} objects.
+	 * @return A {@code List} containing all loaded {@code ClanShopProductHolder} items.
+	 */
 	public List<ClanShopProductHolder> getProducts()
 	{
 		return _clanShopProducts;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ClanShopData}.<br>
+	 * This method provides a global access point to the shop data.
+	 * @return The single instance of {@code ClanShopData}.
+	 */
 	public static ClanShopData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

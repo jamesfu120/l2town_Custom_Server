@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerLandingZone.
+ * Checks if a player is currently located within a specific landing zone.<br>
+ * This condition is used to verify the spatial position of an actor relative to a {@code ZoneId}.
  * @author Kerberos
  */
 public class ConditionPlayerLandingZone extends Condition
@@ -30,14 +31,24 @@ public class ConditionPlayerLandingZone extends Condition
 	private final boolean _value;
 	
 	/**
-	 * Instantiates a new condition player landing zone.
-	 * @param value the value
+	 * Creates a new instance of {@code ConditionPlayerLandingZone}.<br>
+	 * This constructor sets the internal state for the landing zone condition.
+	 * @param value The boolean value to assign to this condition.
 	 */
 	public ConditionPlayerLandingZone(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is in the landing zone.<br>
+	 * The result depends on the internal value of this condition.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

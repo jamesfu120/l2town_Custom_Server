@@ -2602,8 +2602,8 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>

@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.siege.FortSiege;
 
 /**
+ * This class handles the logic triggered when a {@code FortSiege} has concluded.<br>
+ * It serves as an event holder to notify the system that the siege is finished.
  * @author UnAfraid
  */
 public class OnFortSiegeFinish implements IBaseEvent
 {
 	private final FortSiege _siege;
 	
+	/**
+	 * This constructor initializes a new {@code OnFortSiegeFinish} event.<br>
+	 * It stores the specific {@code FortSiege} instance that has finished.
+	 * @param siege The {@code FortSiege} object associated with this event.
+	 */
 	public OnFortSiegeFinish(FortSiege siege)
 	{
 		_siege = siege;
 	}
 	
+	/**
+	 * Retrieves the {@code FortSiege} associated with this event.<br>
+	 * This method returns the siege object that triggered the finish event.
+	 * @return the {@code FortSiege} instance.
+	 */
 	public FortSiege getSiege()
 	{
 		return _siege;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the siege finish.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

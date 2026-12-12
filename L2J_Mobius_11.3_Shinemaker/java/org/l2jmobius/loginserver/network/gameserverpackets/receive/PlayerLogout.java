@@ -24,18 +24,20 @@ import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
 import org.l2jmobius.loginserver.GameServerThread;
 
 /**
- * Reads a logout notification reported by a connected game server.<br>
- * Consumes the packet payload and removes the decoded account from the login server state.
- * <ul>
- * <li>Skips the packet opcode already handled by the packet dispatcher.</li>
- * <li>Reads the account name from the packet body.</li>
- * <li>Removes the account from the target game server thread if valid.</li>
- * <li>Performs basic packet validation before processing.</li>
- * </ul>
+ * Handles a logout notification received from a connected game server.<br>
+ * This class extracts the account name and removes it from the {@code GameServerThread} state.<br>
+ * It performs basic validation before updating the login server records.
  * @author BazookaRpm
  */
 public class PlayerLogout extends SimpleReadablePacket
 {
+	/**
+	 * Constructs a new {@code PlayerLogout} packet.<br>
+	 * This constructor validates the input data and initializes the logout process.<br>
+	 * It removes the specified account from the provided game server thread.
+	 * @param decrypt The decrypted byte array containing the packet data.
+	 * @param server The {@code GameServerThread} where the player is logging out from.
+	 */
 	public PlayerLogout(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);

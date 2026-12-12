@@ -8,6 +8,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91301" name="Sayha's Spring Wind" type="EtcItem">
 		<!-- The item is filled with fresh breeze of the new spring. For 10 min. Sayha Grace points +100%, acquired XP/SP +150%. Cooldown: 20 min. This effect remains even after character's death. Available when more than one slot of the bar of Sayha's Grace points is filled. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. The item will be deleted after the event is over. -->
@@ -18,6 +19,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91302" name="Spring's Blessing Chest" type="EtcItem">
 		<!-- The chest is filled with Primavera's blessing. Double-click to obtain one of the following items: Fire/ Earth Dragon Belt, Enchant Scroll Ticket depending on the item grade or one of supplies items. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. The item will be deleted after the event is over. -->
@@ -28,6 +30,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91303" name="Brooch" additionalName="Lv. 4" type="Armor">
 		<!-- Activates 5 jewel slots when equipped. Inventory Slots +12. -->
@@ -722,6 +725,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91356" name="Jewel Power" type="EtcItem">
 		<!-- When combined with the jewel, you can obtain an upper level jewel. Take it to Dimensional Merchant to exchange for Shine Ore. Cannot be dropped. -->
@@ -730,6 +734,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91357" name="Emerald" additionalName="Lv. 1" type="Armor">
 		<!-- When equipped, CON +1. Effect does not stack with additional jewels of the same type. Cannot be exchanged, dropped, or sold in private store. Can be stored in a private warehouse. Can be shared within account through Dimensional Merchant. -->
@@ -861,6 +866,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91357" min="1" max="1" chance="100" /> <!-- Emerald - Lv. 1 -->
 		</capsuled_items>
@@ -875,6 +881,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91359" min="1" max="1" chance="100" /> <!-- Emerald - Lv. 3 -->
 		</capsuled_items>
@@ -889,6 +896,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91360" min="1" max="1" chance="100" /> <!-- Emerald - Lv. 4 -->
 		</capsuled_items>
@@ -903,6 +911,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91361" min="1" max="1" chance="100" /> <!-- Emerald - Lv. 5 -->
 		</capsuled_items>
@@ -914,6 +923,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91372" name="Good Deeds Bait" type="EtcItem">
 		<!-- Fishing bait for an event. Can be used to catch Mackerel, Whale, Good Deeds Coin. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. The item will be deleted after the event is over. -->
@@ -925,6 +935,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91373" name="Good Deeds Fishing Kit" type="EtcItem">
 		<!-- Double-click to obtain Good Deeds Bait (85 000 pcs.), Fishing Shot (85 000 pcs.), Golden Mermaid's Fishing Rod. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. The item will be deleted after the event is over. -->
@@ -937,6 +948,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49588" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
 			<item id="91372" min="85000" max="85000" chance="100" /> <!-- Good Deeds Bait -->
@@ -950,6 +962,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91375" name="Skilled Fisherman's Rune - Professional" additionalName="7-day" type="EtcItem">
 		<!-- A 7-day item. For Lv. 76 and below characters. When in inventory, Acquired XP/ SP +300% while fishing. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -959,6 +972,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91376" name="Skilled Fisherman's Rune - Master" additionalName="7-day" type="EtcItem">
 		<!-- A 7-day item. For characters of Lv. from 76 to 80 inclusive. When in inventory, Acquired XP/ SP +300% while fishing. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -968,6 +982,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91377" name="Skilled Fisherman's Rune - Expert" additionalName="7-day" type="EtcItem">
 		<!-- A 8-day item. For Lv. 81 and above characters. When in inventory, Acquired XP/ SP +300% while fishing. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -977,6 +992,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91378" name="Immortal Ant Queen's Ring" type="Armor">
 		<!-- MP +30, Poison Resistance and Atk. Rate +30%, P./ M. Accuracy +5, P. Atk. +10%, M. Atk. +15%, P. Critical Damage +15%, M. Critical Damage +10%. The effect doesn't stack if two identical rings are worn. Cannot be enchanted. -->
@@ -1084,6 +1100,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91385" name="Essence of Orfen" type="EtcItem">
 		<!-- Take this item and Black Ore Earring enchanted for +10 to +12 to Head Blacksmith Ferris to Aden Village to upgrade it and get an Immortal Orfen's Earring. -->
@@ -1091,6 +1108,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91386" name="Essence of Core" type="EtcItem">
 		<!-- Take this item and Phoenix Ring enchanted for +10 to +12 to Head Blacksmith Ferris to Aden Village to upgrade it and get a Ring of Immortal Core. -->
@@ -1098,6 +1116,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91387" name="Essence of Baium" type="EtcItem">
 		<!-- Take this item and Majestic Ring enchanted for +10 to +12 to Head Blacksmith Ferris to Aden Village to upgrade it and get an Immortal Baium's Ring. -->
@@ -1105,6 +1124,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91388" name="Essence of Zaken" type="EtcItem">
 		<!-- Take this item and Phoenix Earring enchanted for +10 to +12 to Head Blacksmith Ferris to Aden Village to upgrade it and get an Immortal Zaken's Earring. -->
@@ -1112,6 +1132,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91389" name="Essence of Antharas" type="EtcItem">
 		<!-- Take this item and Majestic Earring enchanted for +10 to +12 to Head Blacksmith Ferris to Aden Village to upgrade it and get an Immortal Antharas' Earring. -->
@@ -1119,6 +1140,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91390" name="Topaz Lv. 5" additionalName="15-day" type="Armor">
 		<!-- 15-day item. When equipped, disrupts the target's skill casting when used. Inflicts 2375 damage in PvP. Effect does not stack with additional jewels of the same type. Cannot be exchanged, dropped, or sold in private store. Can be stored in a private warehouse. -->
@@ -1141,6 +1163,11 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39076" level="2" /> <!-- Fish Stew - Guild's Gratitude -->
+		</skills>
 	</item>
 	<item id="91392" name="Night Goblin Liquor" type="EtcItem">
 		<!-- For 5 min., P. Atk. +15%, M. Atk. +23%, P./ M. Def. +15%, Atk. Spd./ Casting Spd. +15%, HP/ MP Recovery Bonus +30%. -->
@@ -1149,47 +1176,55 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91393" name="Forgotten Manuscript - Page 1" type="EtcItem">
 		<!-- A page of some forgotten manuscript. All four pages can be exchange for the book through Magic Books Trader Lorenzo in Aden. -->
 		<set name="icon" val="icon.etc_paper_white_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91394" name="Forgotten Manuscript - Page 2" type="EtcItem">
 		<!-- A page of some forgotten manuscript. All four pages can be exchange for the book through Magic Books Trader Lorenzo in Aden. -->
 		<set name="icon" val="icon.etc_paper_red_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91395" name="Forgotten Manuscript - Page 3" type="EtcItem">
 		<!-- A page of some forgotten manuscript. All four pages can be exchange for the book through Magic Books Trader Lorenzo in Aden. -->
 		<set name="icon" val="icon.etc_paper_blue_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91396" name="Forgotten Manuscript - Page 4" type="EtcItem">
 		<!-- A page of some forgotten manuscript. All four pages can be exchange for the book through Magic Books Trader Lorenzo in Aden. -->
 		<set name="icon" val="icon.etc_paper_black_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91397" name="Manuscript Fragment - Page 1" type="EtcItem">
 		<!-- A fragment of manuscript with some strange inscriptions. Take 100 such fragments to Magic Books Trader Lorenzo in Aden to exchange for Forgotten Manuscript - Page 1. -->
 		<set name="icon" val="icon.etc_piece_of_paper_gray_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91398" name="Manuscript Fragment - Page 2" type="EtcItem">
 		<!-- A fragment of manuscript with some strange inscriptions. If combined with Magical Tablet, there is a low chance of getting Forgotten Manuscript - Page 2. If the combination fails, you will get Manuscript Part - Page 2. -->
 		<set name="icon" val="icon.etc_piece_of_paper_gray_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91399" name="Manuscript Part - Page 2" type="EtcItem">
 		<!-- A fragment of manuscript with some strange inscriptions. Take 50 such parts and 3,000,000 Adena to Magic Books Trader Lorenzo in Aden to exchange for Forgotten Manuscript - Page 2. -->
 		<set name="icon" val="icon.letter_piece" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

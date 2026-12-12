@@ -342,7 +342,7 @@ public class Q00211_TrialOfTheChallenger extends Quest
 					}
 					case 10:
 					{
-						addExpAndSp(talker, 1067606, 69242);
+						addExpAndSp(talker, 533803, 34621);
 						giveAdena(talker, 194556, true);
 						giveItems(talker, MARK_OF_CHALLENGER, 1);
 						

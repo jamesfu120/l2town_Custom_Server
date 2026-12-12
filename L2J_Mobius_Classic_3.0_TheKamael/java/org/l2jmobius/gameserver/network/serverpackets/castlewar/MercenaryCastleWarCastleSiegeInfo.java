@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a {@code Castle} siege to mercenary players.<br>
+ * It provides the necessary data for clients to display current siege status.
  * @author Mobius
  */
 public class MercenaryCastleWarCastleSiegeInfo extends ServerPacket
@@ -37,6 +39,12 @@ public class MercenaryCastleWarCastleSiegeInfo extends ServerPacket
 	private final int _castleId;
 	private final Castle _castle;
 	
+	/**
+	 * Creates a new {@code MercenaryCastleWarCastleSiegeInfo} packet.<br>
+	 * This constructor initializes the siege information for a specific castle.<br>
+	 * It retrieves the {@code Castle} object using the provided ID.
+	 * @param castleId The unique identifier of the castle to load.
+	 */
 	public MercenaryCastleWarCastleSiegeInfo(int castleId)
 	{
 		_castleId = castleId;
@@ -64,7 +72,16 @@ public class MercenaryCastleWarCastleSiegeInfo extends ServerPacket
 			buffer.writeInt(0); // seconds?
 			buffer.writeInt(0); // crest?
 			final Clan clan = _castle.getOwner();
-			buffer.writeSizedString(clan != null ? clan.getName() : "-");
+			String clanName;
+			if (clan != null)
+			{
+				clanName = clan.getName();
+			}
+			else
+			{
+				clanName = "-";
+			}
+			buffer.writeSizedString(clanName);
 			buffer.writeSizedString(clan != null ? clan.getLeaderName() : "-");
 			
 			buffer.writeInt(0); // crest?

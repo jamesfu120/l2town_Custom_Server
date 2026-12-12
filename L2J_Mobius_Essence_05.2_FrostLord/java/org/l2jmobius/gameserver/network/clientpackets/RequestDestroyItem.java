@@ -40,7 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.7.2.4.2.6 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to destroy a specific item.<br>
+ * This packet processes the removal of an {@code Item} instance from the player's inventory or world.<br>
+ * It ensures that all necessary checks are performed before the item is permanently removed.
  */
 public class RequestDestroyItem extends ClientPacket
 {
@@ -125,7 +127,7 @@ public class RequestDestroyItem extends ClientPacket
 		}
 		
 		final int itemId = itemToRemove.getId();
-		if (!GeneralConfig.DESTROY_ALL_ITEMS && ((!player.isGM() && !itemToRemove.isDestroyable()) || CursedWeaponsManager.getInstance().isCursed(itemId)))
+		if (!GeneralConfig.DESTROY_ALL_ITEMS && ((!player.isGM() && !itemToRemove.isDestroyable() && !(GeneralConfig.ALLOW_DESTROY_QUEST_ITEM && itemToRemove.isQuestItem())) || CursedWeaponsManager.getInstance().isCursed(itemId)))
 		{
 			if (itemToRemove.isHeroItem())
 			{
@@ -150,9 +152,10 @@ public class RequestDestroyItem extends ClientPacket
 			return;
 		}
 		
-		if (_count > itemToRemove.getCount())
+		final long itemCount = itemToRemove.getCount();
+		if (_count > itemCount)
 		{
-			count = itemToRemove.getCount();
+			count = itemCount;
 		}
 		
 		if (itemToRemove.getTemplate().isPetItem())

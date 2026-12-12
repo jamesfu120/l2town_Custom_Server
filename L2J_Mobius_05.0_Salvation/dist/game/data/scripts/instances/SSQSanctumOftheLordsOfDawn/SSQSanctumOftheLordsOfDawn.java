@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import quests.Q00195_SevenSignsSecretRitualOfThePriests.Q00195_SevenSignsSecretRitualOfThePriests;
 
 /**
- * Sanctum of the Lords of Dawn instance zone.
+ * This class manages the logic for the {@code SSQSanctumOftheLordsOfDawn} instance zone.<br>
+ * It handles the specific scripts and mechanics required for this quest area.
  * @author Adry_85
  */
 public class SSQSanctumOftheLordsOfDawn extends InstanceScript
@@ -68,6 +69,11 @@ public class SSQSanctumOftheLordsOfDawn extends InstanceScript
 		new Location(-79939, 205857, -7888),
 	};
 	
+	/**
+	 * Initializes the {@code SSQSanctumOftheLordsOfDawn} instance script.<br>
+	 * This constructor sets up the starting NPCs and interaction IDs.<br>
+	 * It also defines which NPCs trigger aggro when a player enters their range.
+	 */
 	public SSQSanctumOftheLordsOfDawn()
 	{
 		super(TEMPLATE_ID);
@@ -77,20 +83,14 @@ public class SSQSanctumOftheLordsOfDawn extends InstanceScript
 		addInstanceCreatedId(TEMPLATE_ID);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance instance, Player player)
-	{
-		// Spawn guards and set save points
-		for (int i = 1; i <= 4; i++)
-		{
-			final List<Npc> npcs = instance.spawnGroup("save_point" + i);
-			for (Npc npc : npcs)
-			{
-				npc.setScriptValue(i - 1);
-			}
-		}
-	}
-	
+	/**
+	 * Handles specific script events for the instance.<br>
+	 * It manages spawning groups and teleporting players based on NPC interactions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -106,6 +106,23 @@ public class SSQSanctumOftheLordsOfDawn extends InstanceScript
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events of the instance.<br>
+	 * It teleports a player to the save point of the {@code Npc} that detected the intruder.
+	 * @param event The name of the timer event.
+	 * @param npc The {@code Npc} that started the timer.
+	 * @param player The {@code Player} the timer is bound to.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "teleportPlayer":
 			{
 				switch (npc.getId())
@@ -128,12 +145,38 @@ public class SSQSanctumOftheLordsOfDawn extends InstanceScript
 				}
 				
 				player.teleToLocation(SAVE_POINT[npc.getScriptValue()]);
+				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the instance is first created.<br>
+	 * It spawns the necessary guards and sets up save points for the player.
+	 * @param instance The {@code Instance} object that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance instance, Player player)
+	{
+		// Spawn guards and set save points
+		for (int i = 1; i <= 4; i++)
+		{
+			final List<Npc> npcs = instance.spawnGroup("save_point" + i);
+			for (Npc npc : npcs)
+			{
+				npc.setScriptValue(i - 1);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks quest conditions and items to trigger instance events or open doors.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML file ID for the dialogue.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -207,13 +250,25 @@ public class SSQSanctumOftheLordsOfDawn extends InstanceScript
 		return "";
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It triggers a specific skill effect and starts a teleport timer.
+	 * @param npc The {@code Npc} that the player has entered the aggro range of.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon A boolean indicating if the {@code Npc} was summoned.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
 		npc.broadcastPacket(new MagicSkillUse(npc, player, GUARD_SKILL.getSkillId(), 1, 2000, 1));
-		startQuestTimer("teleportPlayer", 2000, npc, player);
+		startScriptTimer("teleportPlayer", 2000, npc, player);
 	}
 	
+	/**
+	 * This method serves as the entry point for the application.<br>
+	 * It initializes a new instance of {@code SSQSanctumOftheLordsOfDawn}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQSanctumOftheLordsOfDawn();

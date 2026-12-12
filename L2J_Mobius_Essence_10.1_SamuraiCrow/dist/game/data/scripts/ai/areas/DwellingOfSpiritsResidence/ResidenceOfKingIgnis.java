@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * Defines the AI behavior and logic for the {@code ResidenceOfKingIgnis} area.<br>
+ * This script manages how NPCs interact within this specific location.
  * @author RobikBobik
  */
 public class ResidenceOfKingIgnis extends Script
@@ -47,13 +49,25 @@ public class ResidenceOfKingIgnis extends Script
 	private static final SkillHolder FIRE_RAG_9 = new SkillHolder(50050, 9);
 	private static final SkillHolder FIRE_RAG_10 = new SkillHolder(50050, 10);
 	
+	/**
+	 * Initializes the {@code ResidenceOfKingIgnis} script.<br>
+	 * Registers the attack ID for the NPC {@code IGNIS}.
+	 */
 	public ResidenceOfKingIgnis()
 	{
 		addAttackId(IGNIS);
 	}
 	
+	/**
+	 * Handles specific events for the {@code ResidenceOfKingIgnis} script.<br>
+	 * It checks if the {@code Npc} can cast a skill based on the provided event name.<br>
+	 * If conditions are met, it triggers the corresponding fire rage skill.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -138,55 +152,68 @@ public class ResidenceOfKingIgnis extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It checks the current health of the {@code Npc} to trigger specific quest timers.<br>
+	 * Different health thresholds determine which fire rage skill timer is started.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
 		if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.99)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.70)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_1", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_1", 1000, npc);
 		}
 		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.70)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.50)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_2", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_2", 1000, npc);
 		}
 		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.50)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.40)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_3", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_3", 1000, npc);
 		}
 		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.40)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.25)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_4", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_4", 1000, npc);
 		}
 		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.25)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.15)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_5", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_5", 1000, npc);
 		}
 		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.15)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.10)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_6", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_6", 1000, npc);
 		}
 		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.10)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.7)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_7", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_7", 1000, npc);
 		}
 		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.7)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.5)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_8", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_8", 1000, npc);
 		}
 		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.5)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.3)))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_9", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_9", 1000, npc);
 		}
 		else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.3))
 		{
-			startQuestTimer("CAST_FIRE_RAGE_10", 1000, npc, null);
+			startScriptTimer("CAST_FIRE_RAGE_10", 1000, npc);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ResidenceOfKingIgnis} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ResidenceOfKingIgnis();

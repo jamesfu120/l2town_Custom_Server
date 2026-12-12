@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
+ * This class handles the admin command for modifying player vitality.<br>
+ * It allows administrators to set or adjust {@code PlayerStat} values for a specific {@code Player}.
  * @author Psychokiller1888
  */
 public class AdminVitality implements IAdminCommandHandler
@@ -36,6 +38,14 @@ public class AdminVitality implements IAdminCommandHandler
 		"admin_get_vitality"
 	};
 	
+	/**
+	 * Processes admin commands related to player vitality.<br>
+	 * Checks if the command is valid and if the target is a {@code Player}.<br>
+	 * Executes actions like setting, filling, or checking vitality points.
+	 * @param command The full command string entered by the administrator.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was executed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -94,6 +104,11 @@ public class AdminVitality implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

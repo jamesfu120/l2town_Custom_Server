@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Holly AI.
+ * Defines the artificial intelligence behavior for the {@code Holly} NPC.<br>
+ * This class handles how the character interacts with players on Talking Island.
  * @author Gladicek
  */
 public class Holly extends Script
@@ -31,13 +32,25 @@ public class Holly extends Script
 	// NPCs
 	private static final int HOLLY = 33219;
 	
+	/**
+	 * Private constructor for the {@code Holly} class.<br>
+	 * This constructor initializes the NPC spawn ID.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Holly()
 	{
 		addSpawnId(HOLLY);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Holly} NPC.<br>
+	 * It processes text spam and social actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAM_TEXT") && (npc != null))
 		{
@@ -47,18 +60,26 @@ public class Holly extends Script
 		{
 			npc.broadcastSocialAction(6);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes the default animations and timers for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRandomAnimation(false);
-		startQuestTimer("SPAM_TEXT", 10000, npc, null, true);
-		startQuestTimer("SOCIAL_ACTION", 2000, npc, null, true);
+		startScriptTimer("SPAM_TEXT", 10000, npc, true);
+		startScriptTimer("SOCIAL_ACTION", 2000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Holly} class.<br>
+	 * It initializes a new instance of the {@code Holly} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Holly();

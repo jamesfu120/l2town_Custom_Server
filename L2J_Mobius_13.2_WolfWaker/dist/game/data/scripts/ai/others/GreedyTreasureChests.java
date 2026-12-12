@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Greedy Treasure Chests AI.
+ * This class implements the AI for greedy treasure chests.<br>
+ * It handles the behavior of chests that attack players who attempt to open them.
  * @URL https://dev.l2central.info/main/articles/355.html
  * @author CostyKiller, NasSeKa
  */
@@ -90,6 +91,11 @@ public class GreedyTreasureChests extends Script
 	private static final int RND_OFFSET = 10800000; // 3 hours = 10.800.000 milliseconds
 	private static final long RESPAWN_DELAY = 43200000; // 12 hours = 43.200.000 milliseconds
 	
+	/**
+	 * Initializes the {@code GreedyTreasureChests} script.<br>
+	 * Registers the starting NPCs and talk IDs for both chest levels.<br>
+	 * Configures the list of monsters that trigger the script.
+	 */
 	private GreedyTreasureChests()
 	{
 		super();
@@ -102,6 +108,14 @@ public class GreedyTreasureChests extends Script
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * It checks for a random chance to spawn a treasure chest based on the NPC's ID.<br>
+	 * The method manages specific respawn timers and locations using {@code GlobalVariablesManager}.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the NPC.
+	 * @param isSummon Whether the NPC was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -609,6 +623,11 @@ public class GreedyTreasureChests extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code GreedyTreasureChests} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GreedyTreasureChests();

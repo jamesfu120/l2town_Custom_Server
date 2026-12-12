@@ -26,7 +26,8 @@ import java.util.Set;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom auto play related configurations.
+ * This class loads all the custom auto play related configurations.<br>
+ * It provides access to settings used by the {@code AutoPlay} system.
  * @author Mobius
  */
 public class AutoPlayConfig
@@ -49,6 +50,11 @@ public class AutoPlayConfig
 	public static Set<Integer> IGNORED_AUTO_PICK_ITEMS = new HashSet<>();
 	public static String AUTO_PLAY_LOGIN_MESSAGE;
 	
+	/**
+	 * Loads the auto play configuration from the file system.<br>
+	 * This method populates all static fields in {@code AutoPlayConfig}.<br>
+	 * It reads values for skills, items, and range settings.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(AUTO_PLAY_CONFIG_FILE);

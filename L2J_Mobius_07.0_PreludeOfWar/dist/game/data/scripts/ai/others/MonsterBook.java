@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the logic for the {@code MonsterBook} item.<br>
+ * It manages how players interact with and view monster data within the game.
  * @author Mobius
  */
 public class MonsterBook extends Script
@@ -38,6 +40,11 @@ public class MonsterBook extends Script
 	private static final int MAXIMUM_REWARD_RANGE = 2500;
 	private static final int MINIMUM_PARTY_LEVEL = 99;
 	
+	/**
+	 * Private constructor for the {@code MonsterBook} class.<br>
+	 * This constructor initializes the monster card data.<br>
+	 * It populates the list of valid monster IDs from {@code MonsterBookData}.
+	 */
 	private MonsterBook()
 	{
 		for (MonsterBookCardHolder card : MonsterBookData.getInstance().getMonsterBookCards())
@@ -46,6 +53,15 @@ public class MonsterBook extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It rewards nearby players with a card from the monster book.<br>
+	 * Rewards are given to party members or the individual killer.<br>
+	 * Only players at level {@code 99} or higher receive the reward.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -70,6 +86,11 @@ public class MonsterBook extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code MonsterBook} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MonsterBook();

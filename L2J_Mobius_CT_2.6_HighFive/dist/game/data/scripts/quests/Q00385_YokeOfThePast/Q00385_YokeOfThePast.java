@@ -63,7 +63,7 @@ public class Q00385_YokeOfThePast extends Quest
 		MONSTER_CHANCES.put(21210, 0.202); // Vault Guardian
 		MONSTER_CHANCES.put(21211, 0.212); // Vault Seer
 		MONSTER_CHANCES.put(21213, 0.274); // Hallowed Monk
-		MONSTER_CHANCES.put(21214, 0.342); // Vault Sentinel
+		MONSTER_CHANCES.put(21214, 1.0); // Vault Sentinel, retail rolls out of 100 against 342 so it always drops
 		MONSTER_CHANCES.put(21215, 0.360); // Vault Monk
 		MONSTER_CHANCES.put(21217, 0.460); // Hallowed Priest
 		MONSTER_CHANCES.put(21218, 0.558); // Vault Overlord
@@ -72,13 +72,6 @@ public class Q00385_YokeOfThePast extends Quest
 		MONSTER_CHANCES.put(21222, 0.842); // Sepulcher Archon
 		MONSTER_CHANCES.put(21223, 0.862); // Sepulcher Inquisitor
 		MONSTER_CHANCES.put(21224, 0.940); // Sepulcher Guardian
-		MONSTER_CHANCES.put(21225, 0.970); // Sepulcher Sage
-		MONSTER_CHANCES.put(21226, 0.202); // Sepulcher Guardian
-		MONSTER_CHANCES.put(21227, 0.290); // Sepulcher Sage
-		MONSTER_CHANCES.put(21228, 0.316); // Sepulcher Guard
-		MONSTER_CHANCES.put(21229, 0.426); // Sepulcher Preacher
-		MONSTER_CHANCES.put(21230, 0.646); // Sepulcher Guard
-		MONSTER_CHANCES.put(21231, 0.654); // Sepulcher Preacher
 		MONSTER_CHANCES.put(21236, 0.238); // Barrow Sentinel
 		MONSTER_CHANCES.put(21237, 0.274); // Barrow Monk
 		MONSTER_CHANCES.put(21238, 0.342); // Grave Sentinel
@@ -86,19 +79,32 @@ public class Q00385_YokeOfThePast extends Quest
 		MONSTER_CHANCES.put(21240, 0.410); // Barrow Overlord
 		MONSTER_CHANCES.put(21241, 0.460); // Barrow Priest
 		MONSTER_CHANCES.put(21242, 0.558); // Grave Overlord
-		MONSTER_CHANCES.put(21243, 0.578); // Grave Priest
+		MONSTER_CHANCES.put(21243, 1.0); // Grave Priest, retail rolls out of 100 against 578 so it always drops
 		MONSTER_CHANCES.put(21244, 0.642); // Crypt Archon
-		MONSTER_CHANCES.put(21245, 0.700); // Crypt Inquisitor
+		MONSTER_CHANCES.put(21245, 0.710); // Crypt Inquisitor
 		MONSTER_CHANCES.put(21246, 0.842); // Tomb Archon
 		MONSTER_CHANCES.put(21247, 0.862); // Tomb Inquisitor
 		MONSTER_CHANCES.put(21248, 0.940); // Crypt Guardian
-		MONSTER_CHANCES.put(21249, 0.970); // Crypt Sage
-		MONSTER_CHANCES.put(21250, 0.798); // Tomb Guardian
-		MONSTER_CHANCES.put(21251, 0.710); // Tomb Sage
-		MONSTER_CHANCES.put(21252, 0.684); // Crypt Guard
-		MONSTER_CHANCES.put(21253, 0.574); // Crypt Preacher
-		MONSTER_CHANCES.put(21254, 0.354); // Tomb Guard
-		MONSTER_CHANCES.put(21255, 0.250); // Tomb Preacher
+	}
+	
+	// These always yield a scroll, the roll only decides whether it is one or two.
+	private static final Map<Integer, Integer> DOUBLE_CHANCES = new HashMap<>();
+	static
+	{
+		DOUBLE_CHANCES.put(21225, 30); // Sepulcher Sage
+		DOUBLE_CHANCES.put(21226, 202); // Sepulcher Guardian
+		DOUBLE_CHANCES.put(21227, 290); // Sepulcher Sage
+		DOUBLE_CHANCES.put(21228, 316); // Sepulcher Guard
+		DOUBLE_CHANCES.put(21229, 426); // Sepulcher Preacher
+		DOUBLE_CHANCES.put(21230, 646); // Sepulcher Guard
+		DOUBLE_CHANCES.put(21231, 654); // Sepulcher Preacher
+		DOUBLE_CHANCES.put(21249, 960); // Crypt Sage
+		DOUBLE_CHANCES.put(21250, 797); // Tomb Guardian
+		DOUBLE_CHANCES.put(21251, 700); // Tomb Sage
+		DOUBLE_CHANCES.put(21252, 683); // Crypt Guard
+		DOUBLE_CHANCES.put(21253, 573); // Crypt Preacher
+		DOUBLE_CHANCES.put(21254, 353); // Tomb Guard
+		DOUBLE_CHANCES.put(21255, 240); // Tomb Preacher
 	}
 	
 	// Misc
@@ -110,6 +116,7 @@ public class Q00385_YokeOfThePast extends Quest
 		addStartNpc(ZIGGURATS);
 		addTalkId(ZIGGURATS);
 		addKillId(MONSTER_CHANCES.keySet());
+		addKillId(DOUBLE_CHANCES.keySet());
 		registerQuestItems(SCROLL_OF_ANCIENT_MAGIC);
 	}
 	
@@ -136,6 +143,7 @@ public class Q00385_YokeOfThePast extends Quest
 					{
 						qs.startQuest();
 					}
+					
 					htmltext = event;
 					break;
 				}
@@ -186,9 +194,20 @@ public class Q00385_YokeOfThePast extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs != null)
+		if (qs == null)
 		{
-			giveItemRandomly(qs.getPlayer(), npc, SCROLL_OF_ANCIENT_MAGIC, 1, 0, MONSTER_CHANCES.get(npc.getId()), true);
+			return;
 		}
+		
+		final Player rewarded = qs.getPlayer();
+		final int npcId = npc.getId();
+		final Integer doubleChance = DOUBLE_CHANCES.get(npcId);
+		if (doubleChance == null)
+		{
+			giveItemRandomly(rewarded, npc, SCROLL_OF_ANCIENT_MAGIC, 1, 0, MONSTER_CHANCES.get(npcId), true);
+			return;
+		}
+		
+		giveItemRandomly(rewarded, npc, SCROLL_OF_ANCIENT_MAGIC, (getRandom(1000) < doubleChance) ? 2 : 1, 0, 1, true);
 	}
 }

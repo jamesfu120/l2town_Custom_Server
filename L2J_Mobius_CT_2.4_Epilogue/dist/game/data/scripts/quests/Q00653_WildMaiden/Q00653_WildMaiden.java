@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00653_WildMaiden;
 
@@ -20,11 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Wild Maiden (653)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q00653_WildMaiden extends Quest
 {
@@ -37,6 +40,8 @@ public class Q00653_WildMaiden extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 36;
+	private static final int ADENA_REWARD = 2553;
+	private static final int DESPAWN_DELAY = 3000;
 	
 	public Q00653_WildMaiden()
 	{
@@ -54,63 +59,69 @@ public class Q00653_WildMaiden extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
 		if (event.equals("32013-03.html"))
 		{
-			htmltext = event;
-		}
-		else if (event.equals("32013-04.htm"))
-		{
-			if (!hasQuestItems(player, SOE))
-			{
-				return "32013-05.htm";
-			}
-			
-			qs.startQuest();
-			takeItems(player, SOE, 1);
-			npc.deleteMe();
-			htmltext = (getRandom(2) == 0) ? event : "32013-04a.htm";
+			return qs.isCreated() ? event : null;
 		}
 		
-		return htmltext;
+		if (!event.equals("32013-04.htm"))
+		{
+			return null;
+		}
+		
+		if (!qs.isCreated())
+		{
+			return null;
+		}
+		
+		if (!hasQuestItems(player, SOE))
+		{
+			return "32013-05.htm";
+		}
+		
+		// Suki only listens to one adventurer, and lingers a moment before setting off.
+		if (!npc.isScriptValue(0))
+		{
+			return "32013-06.htm";
+		}
+		
+		npc.setScriptValue(1);
+		takeItems(player, SOE, 1);
+		qs.startQuest();
+		startScriptTimer("DESPAWN", DESPAWN_DELAY, npc);
+		return getRandom(2) == 0 ? event : "32013-04a.htm";
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("DESPAWN"))
+		{
+			npc.deleteMe();
+		}
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (npc.getId() == GALIBREDO)
 		{
-			case SUKI:
+			if (!qs.isStarted())
 			{
-				switch (qs.getState())
-				{
-					case State.CREATED:
-					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? "32013-01.htm" : "32013-01a.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						htmltext = "32013-02.htm";
-						break;
-					}
-				}
-				break;
+				return getNoQuestMsg(player);
 			}
-			case GALIBREDO:
-			{
-				if (qs.isStarted())
-				{
-					giveAdena(player, 2553, true);
-					qs.exitQuest(true, true);
-					htmltext = "30181-01.html";
-				}
-				break;
-			}
+			
+			giveAdena(player, ADENA_REWARD, true);
+			qs.exitQuest(true, true);
+			return "30181-01.html";
 		}
 		
-		return htmltext;
+		if (qs.isCreated())
+		{
+			return player.getLevel() >= MIN_LEVEL ? "32013-01.htm" : "32013-01a.htm";
+		}
+		
+		return qs.isStarted() ? "32013-02.htm" : getNoQuestMsg(player);
 	}
 }

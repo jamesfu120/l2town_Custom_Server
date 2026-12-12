@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExChangePostState;
 import org.l2jmobius.gameserver.network.serverpackets.ExReplyReceivedPost;
 
 /**
+ * This packet is sent to the client to confirm that a request has been successfully received.<br>
+ * It serves as an acknowledgment for various actions initiated by the player.
  * @author Migi, DS, Mobius
  */
 public class RequestReceivedPost extends ClientPacket

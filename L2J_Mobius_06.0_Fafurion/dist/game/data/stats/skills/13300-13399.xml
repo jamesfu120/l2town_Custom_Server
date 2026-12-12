@@ -383,7 +383,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DamageShield">
@@ -910,7 +910,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -935,7 +936,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -976,7 +978,6 @@
 			</effect>
 			<effect name="MagicMpCost" fromLevel="2" toLevel="5">
 				<amount>
-					<value level="1">0</value>
 					<value level="2">-7</value>
 					<value level="3">-7</value>
 					<value level="4">-7</value>
@@ -1509,7 +1510,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1533,7 +1535,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1585,7 +1588,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1619,12 +1623,13 @@
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>532</effectPoint>
-		<hitCancelTime>500</hitCancelTime>
+		<hitCancelTime>0.5</hitCancelTime>
 		<hitTime>4000</hitTime>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1662,7 +1667,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1700,7 +1706,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1738,7 +1745,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1776,7 +1784,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1814,7 +1823,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1852,7 +1862,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -2034,6 +2045,12 @@
 		<isMagic>4</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<specialLevel>-1</specialLevel>
+		<effects>
+			<effect name="GiveItemByExp">
+				<exp>100000000</exp>
+				<itemId>34741</itemId> <!-- XP Bottle -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="13377" toLevel="1" name="Scroll: XP">
 		<icon>icon.skill0000</icon>

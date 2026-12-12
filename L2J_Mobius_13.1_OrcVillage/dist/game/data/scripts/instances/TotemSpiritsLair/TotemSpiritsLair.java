@@ -20,7 +20,6 @@
  */
 package instances.TotemSpiritsLair;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -31,10 +30,13 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q10551_TotemSpiritsTrial.Q10551_TotemSpiritsTrial;
 
 /**
+ * This class manages the logic for the {@code TotemSpiritsLair} instance.<br>
+ * It handles script events and interactions within this specific zone.
  * @author CostyKiller
  */
 public class TotemSpiritsLair extends InstanceScript
@@ -80,6 +82,11 @@ public class TotemSpiritsLair extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 347;
 	
+	/**
+	 * Initializes the {@code TotemSpiritsLair} instance script.<br>
+	 * This constructor sets up the required NPCs and IDs for the instance.<br>
+	 * It registers starting points and interaction events for players.
+	 */
 	public TotemSpiritsLair()
 	{
 		super(TEMPLATE_ID);
@@ -92,12 +99,15 @@ public class TotemSpiritsLair extends InstanceScript
 		addKillId(MONSTERS);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance activeInstance, Player player)
-	{
-		activeInstance.setStatus(0);
-	}
-	
+	/**
+	 * Handles various script events for the Totem Spirits Lair instance.<br>
+	 * This method processes logic such as entering the instance, spawning groups, and teleporting players.<br>
+	 * It also returns specific HTML text when requested by certain event keys.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing HTML text if applicable, otherwise the result of the super class method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -108,7 +118,7 @@ public class TotemSpiritsLair extends InstanceScript
 			case "enterInstance":
 			{
 				enterInstance(player, npc, TEMPLATE_ID);
-				startQuestTimer("SPAWN_HESTUI", 3000, null, player);
+				startScriptTimer("SPAWN_HESTUI", 3000, player);
 				break;
 			}
 			case "reenterInstance":
@@ -146,6 +156,45 @@ public class TotemSpiritsLair extends InstanceScript
 				}
 				break;
 			}
+			case "teleportToGandi":
+			{
+				if (isInInstance(world))
+				{
+					final StatSet params = new StatSet();
+					params.set("world", world);
+					startScriptTimer("TELEPORT_GANDI", params, 5000, null, player);
+				}
+				break;
+			}
+			case "teleportToDudaMara":
+			{
+				if (isInInstance(world))
+				{
+					final StatSet params = new StatSet();
+					params.set("world", world);
+					startScriptTimer("TELEPORT_DUDA_MARA", params, 5000, null, player);
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles timer events for the Totem Spirits Lair instance.<br>
+	 * This method spawns the Hestui totem spirit avatar group and announces the first trial.
+	 * @param event The name of the event to be processed.
+	 * @param params The parameters of the event.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		final Instance world = player.getInstanceWorld();
+		switch (event)
+		{
 			case "SPAWN_HESTUI":
 			{
 				if (isInInstance(world))
@@ -155,39 +204,44 @@ public class TotemSpiritsLair extends InstanceScript
 				}
 				break;
 			}
-			case "teleportToGandi":
+			case "TELEPORT_GANDI":
 			{
-				if (isInInstance(world))
-				{
-					ThreadPool.schedule(() ->
-					{
-						player.teleToLocation(GANDI_TOTEM_AVATAR_LOCATION);
-						world.spawnGroup("GANDI_TOTEM_AVATAR");
-						showOnScreenMsg(player, NpcStringId.TOTEM_SPIRITS_SECOND_TRIAL_DEFEAT_GANDI_TOTEM_SPIRIT_S_AVATAR, ExShowScreenMessage.TOP_CENTER, 5000, true);
-						
-					}, 5000);
-				}
+				player.teleToLocation(GANDI_TOTEM_AVATAR_LOCATION);
+				params.getObject("world", Instance.class).spawnGroup("GANDI_TOTEM_AVATAR");
+				showOnScreenMsg(player, NpcStringId.TOTEM_SPIRITS_SECOND_TRIAL_DEFEAT_GANDI_TOTEM_SPIRIT_S_AVATAR, ExShowScreenMessage.TOP_CENTER, 5000, true);
 				break;
 			}
-			case "teleportToDudaMara":
+			case "TELEPORT_DUDA_MARA":
 			{
-				if (isInInstance(world))
-				{
-					ThreadPool.schedule(() ->
-					{
-						player.teleToLocation(DUDA_MARA_TOTEM_AVATAR_LOCATION);
-						world.spawnGroup("DUDA_MARA_TOTEM_AVATAR");
-						showOnScreenMsg(player, NpcStringId.TOTEM_SPIRITS_THIRD_TRIAL_DEFEAT_DUDA_MARA_TOTEM_SPIRIT_S_AVATAR, ExShowScreenMessage.TOP_CENTER, 5000, true);
-						
-					}, 5000);
-				}
+				player.teleToLocation(DUDA_MARA_TOTEM_AVATAR_LOCATION);
+				params.getObject("world", Instance.class).spawnGroup("DUDA_MARA_TOTEM_AVATAR");
+				showOnScreenMsg(player, NpcStringId.TOTEM_SPIRITS_THIRD_TRIAL_DEFEAT_DUDA_MARA_TOTEM_SPIRIT_S_AVATAR, ExShowScreenMessage.TOP_CENTER, 5000, true);
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It sets the status of the {@code activeInstance} to {@code 0}.
+	 * @param activeInstance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance activeInstance, Player player)
+	{
+		activeInstance.setStatus(0);
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the health of specific avatars to trigger special skills and messages.<br>
+	 * It updates the instance status based on the current HP percentage of the target.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -290,6 +344,14 @@ public class TotemSpiritsLair extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It checks if the killer has the active quest and triggers specific events based on the NPC ID.<br>
+	 * Some actions include spawning new entities or updating the quest state.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -330,6 +392,15 @@ public class TotemSpiritsLair extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks if the interaction occurs inside an instance.<br>
+	 * If so, it returns the specific HTML file for that spirit.<br>
+	 * Otherwise, it opens a chat window with the NPC.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the talk.
+	 * @return The name of the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -357,6 +428,11 @@ public class TotemSpiritsLair extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code TotemSpiritsLair} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new TotemSpiritsLair();

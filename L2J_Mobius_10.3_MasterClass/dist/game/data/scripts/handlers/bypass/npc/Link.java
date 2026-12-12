@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.entity.actor.instance.Teleporter;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the logic for NPC bypasses that involve linking players to specific locations.<br>
+ * This class processes requests to teleport or connect a {@code Player} via an {@code Teleporter}.
+ */
 public class Link implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -101,6 +105,15 @@ public class Link implements IBypassHandler
 		VALID_LINKS.add("warehouse/privatewh.htm");
 	}
 	
+	/**
+	 * Processes a command to display specific HTML content to the player.<br>
+	 * It validates the requested path against a list of allowed links.<br>
+	 * The method sends an {@code NpcHtmlMessage} containing the retrieved content.
+	 * @param command The full command string including the HTML path.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} associated with the command, if any.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -125,16 +138,22 @@ public class Link implements IBypassHandler
 			content = null;
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(target != null ? target.getObjectId() : 0);
+		final int objectId = target != null ? target.getObjectId() : 0;
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		if (content != null)
 		{
-			html.setHtml(content.replace("%objectId%", String.valueOf(target != null ? target.getObjectId() : 0)));
+			html.setHtml(content.replace("%objectId%", String.valueOf(objectId)));
 		}
 		
 		player.sendPacket(html);
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all valid commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

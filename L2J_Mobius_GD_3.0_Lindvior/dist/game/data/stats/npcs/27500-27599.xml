@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
+	<npc id="27500" level="80" type="Monster" name="Ketra's Commander Tayr" title="Quest Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="3290.17341040462" hpRegen="8.5" mp="1674.58745874587" mpRegen="3" />
+			<speed>
+				<walk ground="27" />
+				<run ground="128" />
+			</speed>
+			<attack physical="970.69492633158" magical="566.041531386912" critical="4" attackSpeed="253" range="40" />
+			<defence physical="341.420118343195" magical="249.965824984865" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="15" />
+			<height normal="36" />
+		</collision>
+	</npc>
+	<npc id="27501" level="80" type="Monster" name="Ketra's Chief Brakki" title="Quest Monster">
+		<race>ANIMAL</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="3290.17341040462" hpRegen="8.5" mp="1674.58745874587" mpRegen="3" />
+			<speed>
+				<walk ground="26" />
+				<run ground="128" />
+			</speed>
+			<attack physical="970.69492633158" magical="566.041531386912" critical="4" attackSpeed="253" range="40" />
+			<defence physical="341.420118343195" magical="249.965824984865" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+		</skillList>
+		<collision>
+			<radius normal="20" />
+			<height normal="33.5" />
+		</collision>
+	</npc>
+	<npc id="27502" level="80" type="Monster" name="Varka's Commander Mos" title="Quest Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="3290.17341040462" hpRegen="8.5" mp="1674.58745874587" mpRegen="3" />
+			<speed>
+				<walk ground="25" />
+				<run ground="128" />
+			</speed>
+			<attack physical="970.69492633158" magical="566.041531386912" critical="4" attackSpeed="253" range="40" />
+			<defence physical="341.420118343195" magical="249.965824984865" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="22" />
+			<height normal="51" />
+		</collision>
+	</npc>
+	<npc id="27503" level="80" type="Monster" name="Varka's Chief Horus" title="Quest Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="3290.17341040462" hpRegen="8.5" mp="1674.58745874587" mpRegen="3" />
+			<speed>
+				<walk ground="25" />
+				<run ground="128" />
+			</speed>
+			<attack physical="970.69492633158" magical="566.041531386912" critical="4" attackSpeed="253" range="40" />
+			<defence physical="341.420118343195" magical="249.965824984865" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="22" />
+			<height normal="51" />
+		</collision>
+	</npc>
+	<npc id="27504" level="60" type="Monster" name="Guardian Giant Akum" title="Quest Monster">
+		<race>GIANT</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="1933.52601156069" hpRegen="6.5" mp="1036.30363036304" mpRegen="2.4" />
+			<speed>
+				<walk ground="80" />
+				<run ground="128" />
+			</speed>
+			<attack physical="481.589643832618" magical="288.274713271616" critical="4" attackSpeed="253" range="40" />
+			<defence physical="247.651006711409" magical="181.628901145148" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="11" /> <!-- Giants -->
+		</skillList>
+		<collision>
+			<radius normal="30" />
+			<height normal="66" />
+		</collision>
+	</npc>
+	<npc id="27505" level="84" type="Monster" name="Awakening Meccadan" title="Quest Monster">
+		<parameters>
+			<minions name="Privates">
+				<npc id="27506" count="3" respawnTime="360" weightPoint="1" /> <!-- Meccadan's Minion -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="4039.3063583815" hpRegen="9.5" mp="1812.54125412541" mpRegen="3.3" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="1144.92859193494" magical="664.352564771105" critical="4" attackSpeed="253" range="40" />
+			<defence physical="358.381502890173" magical="262.118697418875" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="30" />
+			<height normal="52" />
+		</collision>
+	</npc>
+	<npc id="27506" level="84" type="Monster" name="Meccadan's Minion" title="Quest Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="4039.3063583815" hpRegen="9.5" mp="1812.54125412541" mpRegen="3.3" />
+			<speed>
+				<walk ground="18" />
+				<run ground="128" />
+			</speed>
+			<attack physical="1144.92859193494" magical="664.352564771105" critical="4" attackSpeed="253" range="40" />
+			<defence physical="358.381502890173" magical="262.118697418875" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="18" />
+			<height normal="29" />
+		</collision>
+	</npc>
+	<npc id="27507" level="99" type="Monster" name="One-armed Zombie" title="Quest Monster">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="15841.0404624277" hpRegen="10.5" mp="2355.11551155116" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="128" />
+			</speed>
+			<attack physical="17349.3367821712" magical="17852.6906583895" critical="4" attackSpeed="253" range="40" />
+			<defence physical="936.702127659575" magical="621.445123235728" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<collision>
+			<radius normal="20" />
+			<height normal="34" />
+		</collision>
+	</npc>
+	<npc id="27508" level="65" type="Monster" name="Swamp of Screams Scout" title="Embryo">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2193.06358381503" hpRegen="7.5" mp="1188.11881188119" mpRegen="2.7" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="582.923377586091" magical="346.554242720054" critical="4" attackSpeed="253" range="40" />
+			<defence physical="272.077922077922" magical="199.305644850199" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="6" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+	<npc id="27509" level="65" type="Monster" name="Forest of the Dead Scout" title="Embryo">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2193.06358381503" hpRegen="7.5" mp="1188.11881188119" mpRegen="2.7" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="582.923377586091" magical="346.554242720054" critical="4" attackSpeed="253" range="40" />
+			<defence physical="272.077922077922" magical="199.305644850199" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="6" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+	<npc id="27510" level="70" type="Monster" name="Ceremony Executor" title="Embryo">
+		<race>HUMAN</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2444.50867052023" hpRegen="7.5" mp="1345.21452145215" mpRegen="2.7" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="689.073201206577" magical="406.992513700146" critical="4" attackSpeed="253" range="40" />
+			<defence physical="296.22641509434" magical="216.700915374556" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" randomWalk="false" />
+		<skillList>
+			<skill id="4416" level="14" /> <!-- Humans -->
+		</skillList>
+		<collision>
+			<radius normal="9" />
+			<height normal="22" />
+		</collision>
+	</npc>
+	<npc id="27511" level="76" type="Monster" name="Ketra Backup Shooter" title="Embryo">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2758.38150289017" hpRegen="8.5" mp="1540.59405940594" mpRegen="3" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="824.85342678078" magical="483.260774426053" critical="4" attackSpeed="253" range="40" />
+			<defence physical="324.242424242424" magical="237.223722372237" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="6" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+	<npc id="27512" level="76" type="Monster" name="Ketra Backup Wizard" title="Embryo">
+		<race>HUMAN</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2758.38150289017" hpRegen="8.5" mp="1540.59405940594" mpRegen="3" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="824.85342678078" magical="483.260774426053" critical="4" attackSpeed="253" range="40" />
+			<defence physical="324.242424242424" magical="237.223722372237" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="14" /> <!-- Humans -->
+		</skillList>
+		<collision>
+			<radius normal="9" />
+			<height normal="22" />
+		</collision>
+	</npc>
+	<npc id="27513" level="78" type="Monster" name="Belos" title="Sakum's Clone">
+		<race>ANIMAL</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2974.56647398844" hpRegen="8.5" mp="1607.26072607261" mpRegen="3" />
+			<speed>
+				<walk ground="50" />
+				<run ground="128" />
+			</speed>
+			<attack physical="890.879471597946" magical="520.595639803445" critical="4" attackSpeed="253" range="40" />
+			<defence physical="332.934131736527" magical="243.473449141321" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+		</skillList>
+		<collision>
+			<radius normal="31" />
+			<height normal="22" />
+		</collision>
+	</npc>
+	<npc id="27514" level="76" type="Monster" name="Varka Backup Shooter" title="Embryo">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2758.38150289017" hpRegen="8.5" mp="1540.59405940594" mpRegen="3" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="824.85342678078" magical="483.260774426053" critical="4" attackSpeed="253" range="40" />
+			<defence physical="324.242424242424" magical="237.223722372237" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="6" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+	<npc id="27515" level="76" type="Monster" name="Varka Backup Wizard" title="Embryo">
+		<race>HUMAN</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2758.38150289017" hpRegen="8.5" mp="1540.59405940594" mpRegen="3" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="824.85342678078" magical="483.260774426053" critical="4" attackSpeed="253" range="40" />
+			<defence physical="324.242424242424" magical="237.223722372237" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="14" /> <!-- Humans -->
+		</skillList>
+		<collision>
+			<radius normal="9" />
+			<height normal="22" />
+		</collision>
+	</npc>
+	<npc id="27516" level="78" type="Monster" name="Kampf" title="Sakum's Clone">
+		<race>ANIMAL</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2974.56647398844" hpRegen="8.5" mp="1607.26072607261" mpRegen="3" />
+			<speed>
+				<walk ground="50" />
+				<run ground="128" />
+			</speed>
+			<attack physical="890.879471597946" magical="520.595639803445" critical="4" attackSpeed="253" range="40" />
+			<defence physical="332.934131736527" magical="243.473449141321" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+		</skillList>
+		<collision>
+			<radius normal="31" />
+			<height normal="22" />
+		</collision>
+	</npc>
+	<npc id="27517" level="65" type="Monster" name="Armed Assault" title="Embryo">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2193.06358381503" hpRegen="7.5" mp="1188.11881188119" mpRegen="2.7" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="582.923377586091" magical="346.554242720054" critical="4" attackSpeed="253" range="40" />
+			<defence physical="272.077922077922" magical="199.305644850199" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<collision>
+			<radius normal="6" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+</list>

@@ -32,7 +32,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ShowBoard;
 
 /**
- * A class containing useful methods for constructing HTML
+ * Helpers for building and sending HTML-based game-server messages.
  * @author NosBit, Mobius
  */
 public class HtmlUtil
@@ -40,12 +40,12 @@ public class HtmlUtil
 	private static final Logger LOGGER = Logger.getLogger(HtmlUtil.class.getName());
 	
 	/**
-	 * Generates an HTML representation of the CP (Combat Points) gauge. The gauge visually represents the current CP value relative to its maximum, displayed as either a percentage or a fraction.
-	 * @param width the width of the gauge, which determines its horizontal size
-	 * @param current the current CP value to display on the gauge
-	 * @param max the maximum CP value, used to calculate the fill ratio
-	 * @param displayAsPercentage if {@code true}, the gauge's text will show the CP as a percentage; if {@code false}, it will display the text as "current / max"
-	 * @return a string containing the HTML representation of the CP gauge, ready for rendering in the user interface
+	 * Builds the HTML for a CP gauge of the given width.
+	 * @param width Gauge width in pixels.
+	 * @param current Current CP value.
+	 * @param max Maximum CP value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @return The gauge HTML.
 	 */
 	public static String getCpGauge(int width, long current, long max, boolean displayAsPercentage)
 	{
@@ -53,12 +53,12 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of the HP (Health Points) gauge. This gauge visually represents the current HP value in relation to its maximum capacity, with an option to display the value as a percentage or as a fraction.
-	 * @param width the width of the gauge, controlling its horizontal size in the UI
-	 * @param current the current HP value to be displayed on the gauge
-	 * @param max the maximum HP value, used to calculate the fill level
-	 * @param displayAsPercentage if {@code true}, displays the HP value as a percentage in the center of the gauge; if {@code false}, displays the HP as "current / max"
-	 * @return a string containing the HTML representation of the HP gauge, formatted and ready for rendering within the user interface
+	 * Builds the HTML for an HP gauge of the given width.
+	 * @param width Gauge width in pixels.
+	 * @param current Current HP value.
+	 * @param max Maximum HP value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @return The gauge HTML.
 	 */
 	public static String getHpGauge(int width, long current, long max, boolean displayAsPercentage)
 	{
@@ -66,12 +66,12 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of the HP (Health Points) warning gauge. This gauge visually represents the current HP in relation to its maximum, typically displayed in a way that highlights low or critical HP levels.
-	 * @param width the width of the gauge, determining its horizontal size in the UI
-	 * @param current the current HP value to display on the warning gauge
-	 * @param max the maximum HP value, used to calculate the fill level
-	 * @param displayAsPercentage if {@code true}, displays the HP value as a percentage in the center of the gauge; if {@code false}, displays the HP as "current / max"
-	 * @return a string containing the HTML representation of the HP warning gauge, formatted and ready for rendering within the user interface
+	 * Builds the HTML for a low-HP warning gauge of the given width.
+	 * @param width Gauge width in pixels.
+	 * @param current Current HP value.
+	 * @param max Maximum HP value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @return The gauge HTML.
 	 */
 	public static String getHpWarnGauge(int width, long current, long max, boolean displayAsPercentage)
 	{
@@ -79,12 +79,12 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of the HP (Health Points) fill gauge. This gauge visually represents the fill level of current HP relative to its maximum.
-	 * @param width the width of the gauge, controlling its horizontal size in the UI
-	 * @param current the current HP value to be displayed on the gauge
-	 * @param max the maximum HP value, used to calculate the fill level
-	 * @param displayAsPercentage if {@code true}, displays the HP value as a percentage in the center of the gauge; if {@code false}, displays the HP as "current / max"
-	 * @return a string containing the HTML representation of the HP fill gauge, formatted and ready for rendering within the user interface
+	 * Builds the HTML for an HP fill gauge of the given width.
+	 * @param width Gauge width in pixels.
+	 * @param current Current HP value.
+	 * @param max Maximum HP value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @return The gauge HTML.
 	 */
 	public static String getHpFillGauge(int width, long current, long max, boolean displayAsPercentage)
 	{
@@ -92,12 +92,12 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of the MP (Mana Points) gauge. This gauge visually represents the current MP value relative to its maximum, with an option to display the value as either a percentage or a fraction.
-	 * @param width the width of the gauge, defining its horizontal size in the UI
-	 * @param current the current MP value to be displayed on the gauge
-	 * @param max the maximum MP value, used to calculate the fill ratio
-	 * @param displayAsPercentage if {@code true}, displays the MP value as a percentage in the center of the gauge; if {@code false}, displays the MP as "current / max"
-	 * @return a string containing the HTML representation of the MP gauge, formatted and ready for rendering within the user interface
+	 * Builds the HTML for an MP gauge of the given width.
+	 * @param width Gauge width in pixels.
+	 * @param current Current MP value.
+	 * @param max Maximum MP value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @return The gauge HTML.
 	 */
 	public static String getMpGauge(int width, long current, long max, boolean displayAsPercentage)
 	{
@@ -105,12 +105,12 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of the EXP (Experience Points) gauge. This gauge visually represents the current EXP level relative to its maximum, typically displayed as a percentage or fraction.
-	 * @param width the width of the gauge, controlling its horizontal size in the UI
-	 * @param current the current EXP value to display on the gauge
-	 * @param max the maximum EXP value, used to calculate the fill level
-	 * @param displayAsPercentage if {@code true}, displays the EXP value as a percentage in the center of the gauge; if {@code false}, displays the EXP as "current / max"
-	 * @return a string containing the HTML representation of the EXP gauge, formatted and ready for rendering within the user interface
+	 * Builds the HTML for an experience gauge of the given width.
+	 * @param width Gauge width in pixels.
+	 * @param current Current experience value.
+	 * @param max Maximum experience value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @return The gauge HTML.
 	 */
 	public static String getExpGauge(int width, long current, long max, boolean displayAsPercentage)
 	{
@@ -118,12 +118,12 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of the Food gauge. This gauge visually represents the current food level relative to its maximum, useful for monitoring food supply or status.
-	 * @param width the width of the gauge, defining its horizontal size in the UI
-	 * @param current the current food level to display on the gauge
-	 * @param max the maximum food level, used to calculate the fill ratio
-	 * @param displayAsPercentage if {@code true}, displays the food level as a percentage in the center of the gauge; if {@code false}, displays the food level as "current / max"
-	 * @return a string containing the HTML representation of the food gauge, formatted and ready for rendering within the user interface
+	 * Builds the HTML for a food gauge of the given width.
+	 * @param width Gauge width in pixels.
+	 * @param current Current food value.
+	 * @param max Maximum food value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @return The gauge HTML.
 	 */
 	public static String getFoodGauge(int width, long current, long max, boolean displayAsPercentage)
 	{
@@ -131,12 +131,12 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of the Weight gauge, which visually represents the current weight in relation to the maximum carrying capacity. The gauge color automatically adjusts based on the level of fullness.
-	 * @param width the width of the gauge, defining its horizontal size in the UI
-	 * @param current the current weight value to display on the gauge
-	 * @param max the maximum weight capacity, used to calculate the fill ratio
-	 * @param displayAsPercentage if {@code true}, displays the weight as a percentage in the center of the gauge; if {@code false}, displays the weight as "current / max"
-	 * @return a string containing the HTML representation of the weight gauge, formatted and ready for rendering within the user interface
+	 * Builds the HTML for a weight gauge, deriving the style level from the current ratio.
+	 * @param width Gauge width in pixels.
+	 * @param current Current weight value.
+	 * @param max Maximum weight value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @return The gauge HTML.
 	 */
 	public static String getWeightGauge(int width, long current, long max, boolean displayAsPercentage)
 	{
@@ -144,13 +144,13 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of the Weight gauge with a specific color level, reflecting the current weight relative to the maximum carrying capacity.
-	 * @param width the width of the gauge, defining its horizontal size in the UI
-	 * @param current the current weight value to display on the gauge
-	 * @param max the maximum weight capacity, used to calculate the fill ratio
-	 * @param displayAsPercentage if {@code true}, displays the weight as a percentage in the center of the gauge; if {@code false}, displays the weight as "current / max"
-	 * @param level the color level for the gauge, ranging from 1 (low) to 5 (high), with higher levels indicating a fuller or heavier gauge
-	 * @return a string containing the HTML representation of the weight gauge with the specified color level, ready for UI rendering
+	 * Builds the HTML for a weight gauge using an explicit style level.
+	 * @param width Gauge width in pixels.
+	 * @param current Current weight value.
+	 * @param max Maximum weight value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @param level Style level selecting the gauge appearance.
+	 * @return The gauge HTML.
 	 */
 	public static String getWeightGauge(int width, long current, long max, boolean displayAsPercentage, long level)
 	{
@@ -158,17 +158,16 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Generates an HTML representation of a gauge with customizable images, size, and display format.<br>
-	 * The gauge visually displays a current value relative to a maximum, either as a percentage or as "current / max."
-	 * @param width the width of the gauge, defining its horizontal size in the UI
-	 * @param currentValue the current value to display on the gauge
-	 * @param max the maximum value, used to calculate the fill ratio
-	 * @param displayAsPercentage if {@code true}, displays the value as a percentage in the center of the gauge; if {@code false}, displays the value as "current / max"
-	 * @param backgroundImage the path of the background image for the gauge
-	 * @param image the path of the foreground image for the gauge, representing the filled portion
-	 * @param imageHeight the height of the gauge's image in pixels
-	 * @param top vertical offset for the inner table to adjust alignment
-	 * @return a string containing the HTML representation of the gauge, formatted and ready for rendering within the user interface
+	 * Builds the HTML table for a progress gauge with the given images and dimensions.
+	 * @param width Gauge width in pixels.
+	 * @param currentValue Current progress value, clamped to {@code max}.
+	 * @param max Maximum progress value.
+	 * @param displayAsPercentage {@code true} to show a percentage, {@code false} to show a fraction.
+	 * @param backgroundImage Background image path.
+	 * @param image Foreground fill image path.
+	 * @param imageHeight Fill image height in pixels.
+	 * @param top Cell spacing applied to the text table.
+	 * @return The gauge HTML.
 	 */
 	private static String getGauge(int width, long currentValue, long max, boolean displayAsPercentage, String backgroundImage, String image, long imageHeight, long top)
 	{
@@ -234,10 +233,10 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Caches HTML bypass actions found in the provided HTML content, allowing specific player actions to be executed when the associated bypass links are clicked.
-	 * @param player the player for whom the bypass actions are being cached
-	 * @param scope the HTML action scope, which defines the lifetime and context of the cached actions
-	 * @param html the HTML content to scan for bypass actions
+	 * Parses the HTML for bypass actions and registers them on the player under the given scope.
+	 * @param player Player to register the actions on.
+	 * @param scope Scope under which the actions are registered.
+	 * @param html HTML content to parse.
 	 */
 	private static void buildHtmlBypassCache(Player player, HtmlActionScope scope, String html)
 	{
@@ -282,10 +281,10 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Caches HTML link actions found in the provided HTML content, enabling specific player actions to be executed when the associated links are clicked. This method also validates the link paths to ensure security.
-	 * @param player the player for whom the link actions are being cached
-	 * @param scope the HTML action scope, which defines the lifetime and context of the cached actions
-	 * @param html the HTML content to scan for link actions
+	 * Parses the HTML for link actions and registers valid ones on the player under the given scope.
+	 * @param player Player to register the actions on.
+	 * @param scope Scope under which the actions are registered.
+	 * @param html HTML content to parse.
 	 */
 	private static void buildHtmlLinkCache(Player player, HtmlActionScope scope, String html)
 	{
@@ -327,11 +326,12 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Builds the HTML action cache for the specified scope. An {@code npcObjId} of 0 indicates that the cached actions can be activated without proximity to an NPC spawned in the world.
-	 * @param player the player for whom the HTML action cache is being built
-	 * @param scope the scope within which the HTML action cache is valid
-	 * @param npcObjId the NPC object ID associated with the cached actions, where 0 indicates no specific NPC
-	 * @param html the HTML content to parse for cacheable actions
+	 * Sets the action origin object id and populates the bypass and link caches for the player.
+	 * @param player Player whose action cache is built.
+	 * @param scope Scope under which the actions are registered.
+	 * @param npcObjId Origin NPC object id.
+	 * @param html HTML content to cache.
+	 * @throws IllegalArgumentException If any argument is null or {@code npcObjId} is negative.
 	 */
 	public static void buildHtmlActionCache(Player player, HtmlActionScope scope, int npcObjId, String html)
 	{
@@ -351,10 +351,9 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Sends an NpcHtmlMessage to the specified player.<br>
-	 * The HtmlActionCache is built with an NPC origin of 0, meaning that the HTML links are not bound to a specific NPC.
-	 * @param player the player to whom the HTML content is sent
-	 * @param html the HTML content to send
+	 * Wraps the HTML in an {@code NpcHtmlMessage} and sends it to the player.
+	 * @param player Recipient player.
+	 * @param html HTML content to send.
 	 */
 	public static void sendHtml(Player player, String html)
 	{
@@ -364,10 +363,9 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Sends community board HTML content to the specified player.<br>
-	 * The HtmlActionCache is built with an NPC origin of 0, meaning that the HTML links are not bound to a specific NPC.
-	 * @param player the player to whom the HTML content is sent
-	 * @param html the HTML content for the community board
+	 * Sends community-board HTML to the player.
+	 * @param player Recipient player.
+	 * @param html HTML content to send.
 	 */
 	public static void sendCBHtml(Player player, String html)
 	{
@@ -375,12 +373,10 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Sends community board HTML content to the specified player.<br>
-	 * If {@code npcObjId} is greater than -1, the HtmlActionCache is built with {@code npcObjId} as the origin.<br>
-	 * An origin of 0 indicates that cached bypasses are not bound to a specific NPC.
-	 * @param player the player to whom the HTML content is sent
-	 * @param html the HTML content for the community board
-	 * @param npcObjId the NPC object ID to associate with the bypass actions, where 0 indicates no specific NPC
+	 * Sends community-board HTML to the player for the given NPC.
+	 * @param player Recipient player.
+	 * @param html HTML content to send.
+	 * @param npcObjId Associated NPC object id.
 	 */
 	public static void sendCBHtml(Player player, String html, int npcObjId)
 	{
@@ -388,11 +384,10 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Sends community board HTML content to the specified player and populates a multiedit field if {@code fillMultiEdit} is provided.<br>
-	 * The HtmlActionCache is built with an NPC origin of 0, indicating that the HTML links are not bound to a specific NPC.
-	 * @param player the player to whom the HTML content is sent
-	 * @param html the HTML content for the community board
-	 * @param fillMultiEdit the text to populate in the multiedit field; may be {@code null}
+	 * Sends community-board HTML to the player with multi-edit content.
+	 * @param player Recipient player.
+	 * @param html HTML content to send.
+	 * @param fillMultiEdit Multi-edit fill content.
 	 */
 	public static void sendCBHtml(Player player, String html, String fillMultiEdit)
 	{
@@ -400,13 +395,11 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Sends community board HTML content to the specified player and fills a multiedit field if {@code fillMultiEdit} is provided.<br>
-	 * If {@code npcObjId} is greater than -1, the HtmlActionCache is built with {@code npcObjId} as the origin.<br>
-	 * An origin of 0 indicates that cached bypasses are not bound to a specific NPC.
-	 * @param player the player to whom the HTML content is sent
-	 * @param html the HTML content for the community board
-	 * @param fillMultiEdit the text to populate in the multiedit field; may be {@code null}
-	 * @param npcObjId the NPC object ID to associate with the bypass actions, where 0 indicates no specific NPC
+	 * Sends community-board HTML to the player, splitting long content across multiple {@code ShowBoard} packets.
+	 * @param player Recipient player.
+	 * @param html HTML content to send.
+	 * @param fillMultiEdit Optional multi-edit fill content.
+	 * @param npcObjId Associated NPC object id, or negative for none.
 	 */
 	public static void sendCBHtml(Player player, String html, String fillMultiEdit, int npcObjId)
 	{
@@ -454,10 +447,9 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Fills the community board's multiedit window with specified text.<br>
-	 * This method should be called after {@code sendCBHtml} to ensure the multiedit field is populated.
-	 * @param player the player to whom the multiedit content is sent
-	 * @param text the text to populate in the multiedit field
+	 * Sends a {@code ShowBoard} packet populating the multi-edit board with the given text.
+	 * @param player Recipient player.
+	 * @param text Board text whose {@code <br>} tags are replaced with line separators.
 	 */
 	public static void fillMultiEditContent(Player player, String text)
 	{
@@ -465,11 +457,10 @@ public class HtmlUtil
 	}
 	
 	/**
-	 * Calculates the number of pages required to display all items with a specified page size.
-	 * @param totalItems the total number of items
-	 * @param itemsPerPage the number of items per page
-	 * @return the number of pages required
-	 * @throws IllegalArgumentException if {@code itemsPerPage} is zero or negative
+	 * Computes the number of pages needed to display the items.
+	 * @param totalItems Total item count.
+	 * @param itemsPerPage Maximum items per page.
+	 * @return The page count, or {@code 0} when {@code itemsPerPage} is not positive.
 	 */
 	public static int countPageNumber(int totalItems, int itemsPerPage)
 	{

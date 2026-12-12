@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.enums.UserInfoType;
 
 /**
+ * This packet notifies the client that a player has exited the beauty shop.<br>
+ * It is used to update the user interface and clear any active shop states.
  * @author Sdw
  */
 public class NotifyExitBeautyShop extends ClientPacket

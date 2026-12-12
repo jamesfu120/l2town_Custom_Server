@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class is dedicated to the management of EtcItem.
+ * This class manages the properties and behavior of {@code EtcItem} objects.<br>
+ * It handles specific logic for items that are not standard equipment or consumables.
  */
 public class EtcItem extends ItemTemplate
 {
@@ -41,14 +42,20 @@ public class EtcItem extends ItemTemplate
 	private boolean _isInfinite;
 	
 	/**
-	 * Constructor for EtcItem.
-	 * @param set StatSet designating the set of couples (key,value) for description of the Etc
+	 * Creates a new {@code EtcItem} instance.<br>
+	 * This constructor initializes the item using the provided statistics.
+	 * @param set The {@code StatSet} containing the key-value pairs for the item description.
 	 */
 	public EtcItem(StatSet set)
 	{
 		super(set);
 	}
 	
+	/**
+	 * Updates the item properties using a {@code StatSet}.<br>
+	 * This method populates fields like type, handler, and extractable counts.
+	 * @param set The {@code StatSet} containing the configuration data.
+	 */
 	@Override
 	public void set(StatSet set)
 	{
@@ -79,7 +86,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @return the type of Etc Item.
+	 * Retrieves the type of this {@code EtcItem}.<br>
+	 * This helps identify how the item behaves in the game.
+	 * @return the {@code EtcItemType} associated with this item.
 	 */
 	@Override
 	public EtcItemType getItemType()
@@ -88,7 +97,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @return the ID of the Etc item after applying the mask.
+	 * Retrieves the bitmask associated with this item type.<br>
+	 * This value is used to identify specific categories of items.
+	 * @return the integer mask for the {@code EtcItemType}.
 	 */
 	@Override
 	public int getItemMask()
@@ -97,7 +108,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @return {@code true} if the item is an etc item, {@code false} otherwise.
+	 * Checks if the current item is an {@code EtcItem}.<br>
+	 * This method always returns {@code true} because this class represents an {@code EtcItem}.
+	 * @return {@code true} if the item is an {@code EtcItem}.
 	 */
 	@Override
 	public boolean isEtcItem()
@@ -106,7 +119,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @return the handler name, null if no handler for item.
+	 * Retrieves the name of the handler associated with this {@code EtcItem}.<br>
+	 * This is used to identify which logic class processes this item.
+	 * @return The name of the handler as a {@code String}.
 	 */
 	public String getHandlerName()
 	{
@@ -114,7 +129,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @return the extractable items list.
+	 * Retrieves the list of products that can be extracted from this item.<br>
+	 * This method returns all {@code ExtractableProduct} objects associated with the item.
+	 * @return a {@code List} of {@code ExtractableProduct} items.
 	 */
 	public List<ExtractableProduct> getExtractableItems()
 	{
@@ -122,7 +139,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @return the minimum count of extractable items
+	 * Gets the minimum number of items that can be extracted.<br>
+	 * This value represents the lower bound for extraction results.
+	 * @return the minimum extractable count as an {@code int}.
 	 */
 	public int getExtractableCountMin()
 	{
@@ -130,7 +149,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @return the maximum count of extractable items
+	 * Returns the maximum number of items that can be extracted.<br>
+	 * This value is used to limit the extraction process for an {@code EtcItem}.
+	 * @return The maximum extractable count as an {@code int}.
 	 */
 	public int getExtractableCountMax()
 	{
@@ -138,7 +159,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @return true if item is infinite
+	 * Checks if the item has infinite properties.<br>
+	 * This is used to determine if the item can be used without being consumed.
+	 * @return {@code true} if the item is infinite, {@code false} otherwise.
 	 */
 	public boolean isInfinite()
 	{
@@ -146,7 +169,9 @@ public class EtcItem extends ItemTemplate
 	}
 	
 	/**
-	 * @param extractableProduct
+	 * Adds a new product to the list of extractable items.<br>
+	 * This method initializes the internal list if it is currently {@code null}.
+	 * @param extractableProduct The {@code ExtractableProduct} to be added.
 	 */
 	@Override
 	public void addCapsuledItem(ExtractableProduct extractableProduct)

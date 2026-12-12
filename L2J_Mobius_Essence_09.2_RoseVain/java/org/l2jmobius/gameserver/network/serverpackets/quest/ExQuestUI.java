@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send the extra quest user interface to a client.<br>
+ * It allows players to view specific details regarding their current quests.
  * @author Mobius
  */
 public class ExQuestUI extends ServerPacket
@@ -38,6 +40,12 @@ public class ExQuestUI extends ServerPacket
 	private final List<QuestState> _questStates = new ArrayList<>();
 	private int _activeQuestCount = 0;
 	
+	/**
+	 * Creates a new {@code ExQuestUI} packet for a specific player.<br>
+	 * This method collects all quest states from the {@code Player}.<br>
+	 * It also counts how many quests are currently active.
+	 * @param player The {@code Player} object to retrieve quest data from.
+	 */
 	public ExQuestUI(Player player)
 	{
 		for (QuestState questState : player.getAllQuestStates())

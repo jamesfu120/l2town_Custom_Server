@@ -20,6 +20,9 @@
  */
 package quests.Q00659_IdRatherBeCollectingFairyBreath;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,15 +30,24 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * I'd Rather Be Collecting Fairy Breath (659)
+ */
 public class Q00659_IdRatherBeCollectingFairyBreath extends Quest
 {
 	// NPCs
 	private static final int GALATEA = 30634;
 	
-	// Monsters
-	private static final int SOBBING_WIND = 21023;
-	private static final int BABBLING_WIND = 21024;
-	private static final int GIGGLING_WIND = 21025;
+	// Monsters and their chance out of 100 of dropping Fairy Breath
+	private static final Map<Integer, Integer> MOBS = new HashMap<>();
+	static
+	{
+		MOBS.put(20078, 98); // Whispering Wind
+		MOBS.put(21023, 82); // Sobbing Wind
+		MOBS.put(21024, 86); // Babbling Wind
+		MOBS.put(21025, 90); // Giggling Wind
+		MOBS.put(21026, 96); // Singing Wind
+	}
 	
 	// Item
 	private static final int FAIRY_BREATH = 8286;
@@ -46,7 +58,7 @@ public class Q00659_IdRatherBeCollectingFairyBreath extends Quest
 		registerQuestItems(FAIRY_BREATH);
 		addStartNpc(GALATEA);
 		addTalkId(GALATEA);
-		addKillId(GIGGLING_WIND, BABBLING_WIND, SOBBING_WIND);
+		addKillId(MOBS.keySet());
 	}
 	
 	@Override
@@ -63,6 +75,11 @@ public class Q00659_IdRatherBeCollectingFairyBreath extends Quest
 		{
 			case "30634-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 26))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -85,6 +102,11 @@ public class Q00659_IdRatherBeCollectingFairyBreath extends Quest
 			}
 			case "30634-08.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true);
 				break;
 			}
@@ -119,16 +141,11 @@ public class Q00659_IdRatherBeCollectingFairyBreath extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
+		if ((qs != null) && (getRandom(100) < MOBS.get(npc.getId())))
 		{
-			return;
-		}
-		
-		if (getRandom(10) < 9)
-		{
-			giveItems(player, FAIRY_BREATH, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			giveItems(qs.getPlayer(), FAIRY_BREATH, 1);
+			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

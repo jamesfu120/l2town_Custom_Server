@@ -21,7 +21,6 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
@@ -30,7 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Demon Prince Floor instance zone.
+ * Defines the logic and behavior for the {@code DemonPrinceFloor} instance zone.<br>
+ * This class handles the specific scripts and mechanics associated with this floor.
  * @author GKR
  */
 public class DemonPrinceFloor extends InstanceScript
@@ -43,25 +43,36 @@ public class DemonPrinceFloor extends InstanceScript
 	// Item
 	private static final int SEAL_BREAKER_5 = 15515;
 	
-	// Locations
+	// Location
 	private static final Location ENTRY_POINT = new Location(-22208, 277056, -8239);
-	private static final Location EXIT_POINT = new Location(-19024, 277122, -8256);
 	
 	// Misc
 	private static final int TEMPLATE_ID = 142;
 	private static final int MIN_LV = 78;
 	
+	/**
+	 * Initializes the {@code DemonPrinceFloor} instance script.<br>
+	 * This constructor sets up the required NPCs and talk IDs.<br>
+	 * It also registers the kill conditions for the floor.
+	 */
 	public DemonPrinceFloor()
 	{
+		super(TEMPLATE_ID);
 		addStartNpc(GK_4, CUBE);
 		addTalkId(GK_4, CUBE);
 		addKillId(DEMON_PRINCE);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * It checks for specific NPC IDs to trigger instance entry or teleportation.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A string representing the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = null;
 		if (npc.getId() == GK_4)
 		{
 			if (!player.isGM())
@@ -69,49 +80,58 @@ public class DemonPrinceFloor extends InstanceScript
 				final Party party = player.getParty();
 				if (party == null)
 				{
-					htmltext = "gk-noparty.htm";
+					return "gk-noparty.htm";
 				}
-				else if (!party.isLeader(player))
+				
+				if (!party.isLeader(player))
 				{
-					htmltext = "gk-noleader.htm";
+					return "gk-noleader.htm";
 				}
 			}
 			
-			if (htmltext == null)
+			if ((getPlayerInstance(player) != null) || checkConditions(player))
 			{
-				enterInstance(player, TEMPLATE_ID);
+				enterInstance(player, npc, TEMPLATE_ID);
 			}
 		}
-		else if (npc.getId() == CUBE)
+		else
 		{
-			final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
-			if (world != null)
+			final Instance instance = npc.getInstanceWorld();
+			if (instance != null)
 			{
-				world.removeAllowed(player);
-				teleportPlayer(player, EXIT_POINT, 0);
+				teleportPlayerOut(player, instance);
 			}
 		}
 		
-		return htmltext;
+		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for completing the instance and spawning new entities.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final int instanceId = npc.getInstanceId();
-		if (instanceId > 0)
+		final Instance instance = npc.getInstanceWorld();
+		if (instance != null)
 		{
-			final Instance inst = InstanceManager.getInstance().getInstance(instanceId);
-			final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
-			inst.setExitLoc(EXIT_POINT);
-			
-			finishInstance(world);
-			addSpawn(CUBE, -22144, 278744, -8239, 0, false, 0, false, instanceId);
+			addSpawn(CUBE, -22144, 278744, -8239, 0, false, 0, false, instance.getId());
+			instance.finishInstance();
 		}
 	}
 	
-	@Override
-	protected boolean checkConditions(Player player)
+	/**
+	 * Verifies if the {@code Player} meets all requirements to enter the instance.<br>
+	 * This method checks for GM status, party leadership, level, location, and items.<br>
+	 * It also ensures that no members are currently in another instance or on cooldown.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
+	private boolean checkConditions(Player player)
 	{
 		if (player.isGM())
 		{
@@ -139,14 +159,13 @@ public class DemonPrinceFloor extends InstanceScript
 				return false;
 			}
 			
-			if (InstanceManager.getInstance().getPlayerWorld(player) != null)
+			if (InstanceManager.getInstance().getPlayerInstance(player, false) != null)
 			{
 				party.broadcastPacket(new SystemMessage(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON).addPcName(partyMember));
 				return false;
 			}
 			
-			final Long reentertime = InstanceManager.getInstance().getInstanceTime(partyMember.getObjectId(), TEMPLATE_ID);
-			if (System.currentTimeMillis() < reentertime)
+			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember, TEMPLATE_ID))
 			{
 				party.broadcastPacket(new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET).addPcName(partyMember));
 				return false;
@@ -162,31 +181,38 @@ public class DemonPrinceFloor extends InstanceScript
 		return true;
 	}
 	
+	/**
+	 * Handles logic when a player enters the instance.<br>
+	 * Teleports players to the entry point and manages quest items if it is their first time.
+	 * @param player The {@code Player} entering the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean indicating if this is the player's first entrance.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
-		if (firstEntrance)
+		if (firstEnter)
 		{
 			final Party party = player.getParty();
 			if (party == null)
 			{
-				teleportPlayer(player, ENTRY_POINT, world.getInstanceId());
+				player.teleToLocation(ENTRY_POINT, instance);
 				player.destroyItemByItemId(ItemProcessType.QUEST, SEAL_BREAKER_5, 1, null, true);
-				world.addAllowed(player);
+				instance.addAllowed(player);
 			}
 			else
 			{
 				for (Player partyMember : party.getMembers())
 				{
-					teleportPlayer(partyMember, ENTRY_POINT, world.getInstanceId());
+					partyMember.teleToLocation(ENTRY_POINT, instance);
 					partyMember.destroyItemByItemId(ItemProcessType.QUEST, SEAL_BREAKER_5, 1, null, true);
-					world.addAllowed(partyMember);
+					instance.addAllowed(partyMember);
 				}
 			}
 		}
 		else
 		{
-			teleportPlayer(player, ENTRY_POINT, world.getInstanceId());
+			player.teleToLocation(ENTRY_POINT, instance);
 		}
 	}
 }

@@ -33,6 +33,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoomHistory;
 
 /**
+ * This class handles database operations for the party matching history.<br>
+ * It allows for retrieving and managing {@code MatchingRoomHistory} records from the SQL table.
  * @author Mobius
  */
 public class PartyMatchingHistoryTable
@@ -46,6 +48,11 @@ public class PartyMatchingHistoryTable
 	
 	private static final Deque<MatchingRoomHistory> HISTORY = new ArrayDeque<>(100);
 	
+	/**
+	 * Initializes the {@code PartyMatchingHistoryTable}.<br>
+	 * This constructor loads historical data from the database.<br>
+	 * It populates the internal history collection with up to 100 records.
+	 */
 	protected PartyMatchingHistoryTable()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -65,6 +72,13 @@ public class PartyMatchingHistoryTable
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + HISTORY.size() + " party matching history data.");
 	}
 	
+	/**
+	 * Adds a new entry to the room history list.<br>
+	 * This method creates a {@code MatchingRoomHistory} object.<br>
+	 * It ensures the history size does not exceed 100 entries.
+	 * @param title The name of the room.
+	 * @param leaderName The name of the room leader.
+	 */
 	public void addRoomHistory(String title, String leaderName)
 	{
 		synchronized (HISTORY)
@@ -77,11 +91,21 @@ public class PartyMatchingHistoryTable
 		}
 	}
 	
+	/**
+	 * Retrieves the list of previous matching room records.<br>
+	 * This method returns all entries stored in the {@code HISTORY} collection.
+	 * @return a {@code Collection} of {@code MatchingRoomHistory} objects.
+	 */
 	public Collection<MatchingRoomHistory> getHistory()
 	{
 		return HISTORY;
 	}
 	
+	/**
+	 * Saves the current matching history to the database.<br>
+	 * This method clears existing records and inserts new ones from the {@code HISTORY} collection.<br>
+	 * It handles any errors by logging a warning message.
+	 */
 	public void storeMe()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -106,6 +130,12 @@ public class PartyMatchingHistoryTable
 		}
 	}
 	
+	/**
+	 * Provides the global instance of the {@code PartyMatchingHistoryTable}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the history table data from anywhere in the code.
+	 * @return The single instance of {@code PartyMatchingHistoryTable}.
+	 */
 	public static PartyMatchingHistoryTable getInstance()
 	{
 		return SingletonHolder.INSTANCE;

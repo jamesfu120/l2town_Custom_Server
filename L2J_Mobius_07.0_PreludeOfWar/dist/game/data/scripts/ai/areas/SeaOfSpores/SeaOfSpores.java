@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Defines the AI behavior and logic for the {@code SeaOfSpores} area.<br>
+ * This class handles specific script interactions for NPCs within this zone.
  * @author NviX
  */
 public class SeaOfSpores extends Script
@@ -63,6 +65,10 @@ public class SeaOfSpores extends Script
 	private static final SkillHolder ABSORB_ENERGY2 = new SkillHolder(32481, 1);
 	private static final SkillHolder REFINED_ENERGY = new SkillHolder(32485, 1);
 	
+	/**
+	 * Initializes the {@code SeaOfSpores} script.<br>
+	 * Registers specific attack and kill IDs for various mobs.
+	 */
 	private SeaOfSpores()
 	{
 		addAttackId(ARIMA, ARIMUS);
@@ -71,34 +77,51 @@ public class SeaOfSpores extends Script
 		addKillId(ARIMA, ARIMUS);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if specific mobs should cast skills based on their health.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.7)) && !npc.isCastingNow())
 		{
-			if (npc.getId() == ARIMA)
+			final int npcId = npc.getId();
+			if (npcId == ARIMA)
 			{
 				npc.doCast(ABSORB_ENERGY2.getSkill());
 			}
-			else if (npc.getId() == ARIMUS)
+			else if (npcId == ARIMUS)
 			{
 				npc.doCast(ABSORB_ENERGY1.getSkill());
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed.<br>
+	 * This method manages special spawns and skill casts based on the mob type.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (ArrayUtil.contains(SOLO_MOBS, npc.getId()) && (getRandom(1000) < 2))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(SOLO_MOBS, npcId) && (getRandom(1000) < 2))
 		{
 			addSpawn(ARIMUS, npc, false, 300000);
 		}
-		else if (ArrayUtil.contains(GROUP_MOBS, npc.getId()) && (getRandom(1000) < 2))
+		else if (ArrayUtil.contains(GROUP_MOBS, npcId) && (getRandom(1000) < 2))
 		{
 			addSpawn(ARIMA, npc, false, 300000);
 		}
-		else if (npc.getId() == ARIMA)
+		else if (npcId == ARIMA)
 		{
 			List<Player> members = new ArrayList<>();
 			if (killer.getParty() != null)
@@ -121,7 +144,7 @@ public class SeaOfSpores extends Script
 				addSpawn(HARANE, npc, false, 300000);
 			}
 		}
-		else if (npc.getId() == ARIMUS)
+		else if (npcId == ARIMUS)
 		{
 			List<Player> members = new ArrayList<>();
 			if (killer.getParty() != null)
@@ -140,6 +163,11 @@ public class SeaOfSpores extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code SeaOfSpores} class.<br>
+	 * It initializes a new instance of the {@code SeaOfSpores} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SeaOfSpores();

@@ -25,18 +25,30 @@ import org.l2jmobius.gameserver.entity.actor.holders.npc.MinionHolder;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Ragna Orc Hero AI.
+ * Defines the artificial intelligence behavior for the Ragna Orc Hero.<br>
+ * This class handles the specific actions and logic for this NPC within the {@code DenOfEvil} area.
  * @author Zealar, Mobius
  */
 public class RagnaOrcHero extends Script
 {
 	private static final int RAGNA_ORC_HERO = 22693;
 	
+	/**
+	 * Private constructor for the {@code RagnaOrcHero} class.<br>
+	 * This constructor initializes the spawn ID for this script.<br>
+	 * It prevents other classes from creating new instances of this class.
+	 */
 	private RagnaOrcHero()
 	{
 		addSpawnId(RAGNA_ORC_HERO);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It initializes the minions for the NPC based on its parameters.<br>
+	 * It selects a random group of minions to add to the entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -46,6 +58,11 @@ public class RagnaOrcHero extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code RagnaOrcHero} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RagnaOrcHero();

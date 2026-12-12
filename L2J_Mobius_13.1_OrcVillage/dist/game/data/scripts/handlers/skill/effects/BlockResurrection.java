@@ -21,15 +21,26 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Block Resurrection effect implementation.
+ * This class implements the {@code BlockResurrection} effect.<br>
+ * It prevents a target from being resurrected while the effect is active.
  * @author UnAfraid
  */
 public class BlockResurrection extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code BlockResurrection} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public BlockResurrection(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * This method returns the specific {@code EffectFlag} associated with this class.
+	 * @return The {@code long} value representing the effect mask.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

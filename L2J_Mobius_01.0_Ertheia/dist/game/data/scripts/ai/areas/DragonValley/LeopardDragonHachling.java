@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Leopard Dragon Hachling AI.
+ * This class defines the artificial intelligence behavior for the {@code LeopardDragonHachling} NPC.<br>
+ * It handles the logic for how this creature interacts with players and its environment in Dragon Valley.
  * @author Mobius
  */
 public class LeopardDragonHachling extends Script
@@ -52,13 +53,24 @@ public class LeopardDragonHachling extends Script
 		TRANSFORM_LOCATIONS.add(new Location(122040, 115493, -3648));
 	}
 	
+	/**
+	 * Initializes the {@code LeopardDragonHachling} script.<br>
+	 * This constructor registers the default attack ID for the NPC.
+	 */
 	private LeopardDragonHachling()
 	{
 		addAttackId(DRAGON_HACHLING);
 	}
 	
+	/**
+	 * Handles specific events for the {@code LeopardDragonHachling} script.<br>
+	 * This method processes logic such as moving to transform locations and spawning leopards.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc != null) && event.equals("MOVE_TO_TRANSFORM"))
 		{
@@ -72,7 +84,7 @@ public class LeopardDragonHachling extends Script
 					addAttackDesire(leopard, player);
 				}
 				
-				cancelQuestTimer("MOVE_TO_TRANSFORM", npc, player);
+				cancelScriptTimer("MOVE_TO_TRANSFORM", npc, player);
 				npc.deleteMe();
 			}
 			else
@@ -81,10 +93,18 @@ public class LeopardDragonHachling extends Script
 				npc.getAI().setIntentionMoveTo(nearestLocation(npc));
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the {@code Npc} should transform and triggers specific behaviors.<br>
+	 * It also stops the current attack and moves the {@code Npc} to a new location.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -92,13 +112,19 @@ public class LeopardDragonHachling extends Script
 		{
 			npc.setScriptValue(1);
 			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, DRAGON_HACHLING, NpcStringId.HEY_THAT_HURT_YOU_JUST_WAIT_HERE_AND_I_LL_BE_BACK_AS_A_STRONGER_DRAGON));
-			startQuestTimer("MOVE_TO_TRANSFORM", 1000, npc, attacker, true);
+			startScriptTimer("MOVE_TO_TRANSFORM", 1000, npc, attacker, true);
 		}
 		
 		npc.abortAttack();
 		npc.getAI().setIntentionMoveTo(nearestLocation(npc));
 	}
 	
+	/**
+	 * Finds the closest transformation point for a given NPC.<br>
+	 * It compares the distance between the {@code npc} and all points in {@code TRANSFORM_LOCATIONS}.
+	 * @param npc The {@code Npc} used to calculate distances.
+	 * @return The nearest {@code Location} from the list.
+	 */
 	private Location nearestLocation(Npc npc)
 	{
 		Location gotoLoc = TRANSFORM_LOCATIONS.get(0);
@@ -113,6 +139,11 @@ public class LeopardDragonHachling extends Script
 		return gotoLoc;
 	}
 	
+	/**
+	 * This method serves as the entry point for the application.<br>
+	 * It initializes a new instance of {@code LeopardDragonHachling}.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new LeopardDragonHachling();

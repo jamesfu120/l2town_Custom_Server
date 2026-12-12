@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the synchronization of pledge crest data to the client.<br>
+ * It provides information about a {@code Crest} object associated with a clan.
  * @author Mobius
  */
 public class PledgeCrest extends ServerPacket
@@ -35,6 +37,13 @@ public class PledgeCrest extends ServerPacket
 	private final byte[] _data;
 	private final int _clanId;
 	
+	/**
+	 * Creates a new {@code PledgeCrest} packet.<br>
+	 * This constructor initializes the packet with specific crest and clan data.<br>
+	 * It retrieves the raw data from the {@code CrestTable} based on the provided ID.
+	 * @param crestId The unique identifier for the crest.
+	 * @param clanId The unique identifier for the clan.
+	 */
 	public PledgeCrest(int crestId, int clanId)
 	{
 		_crestId = crestId;
@@ -43,6 +52,13 @@ public class PledgeCrest extends ServerPacket
 		_clanId = clanId;
 	}
 	
+	/**
+	 * Creates a new {@code PledgeCrest} packet.<br>
+	 * This constructor initializes the packet with specific crest details.
+	 * @param crestId The unique identifier for the crest.
+	 * @param data The raw byte array containing the crest information.
+	 * @param clanId The unique identifier for the clan owning the crest.
+	 */
 	public PledgeCrest(int crestId, byte[] data, int clanId)
 	{
 		_crestId = crestId;

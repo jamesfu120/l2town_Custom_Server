@@ -27,12 +27,15 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.l2jmobius.gameserver.entity.Location;
+import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
 /**
- * Siege Flag Of Protection Manager.
+ * Manages the logic and state for the {@code SiegeFlagOfProtection}.<br>
+ * This class handles how protection flags interact with siege mechanics.<br>
+ * It ensures that protected areas are correctly identified during siege events.
  * @author CostyKiller
  */
 public class SiegeFlagOfProtectionManager
@@ -112,18 +115,25 @@ public class SiegeFlagOfProtectionManager
 		new Location(76968, -150632, -654) // Left
 	};
 	
+	/**
+	 * Initializes a new instance of the {@code SiegeFlagOfProtectionManager}.<br>
+	 * This constructor is protected to restrict instantiation.
+	 */
 	protected SiegeFlagOfProtectionManager()
 	{
 	}
 	
 	/**
-	 * Loads all flags of protection for all castles.
-	 * @param castle
+	 * Loads the flag for a specific castle.<br>
+	 * This method identifies the correct residence ID from the {@code Castle} object.<br>
+	 * It then creates a new {@code Spawn} and adds it to the tracked flags.
+	 * @param castle The {@code Castle} instance to load the flag for.
 	 */
 	public void loadFlags(Castle castle)
 	{
 		Spawn spawn = null;
-		switch (castle.getResidenceId())
+		final int residenceId = castle.getResidenceId();
+		switch (residenceId)
 		{
 			case 1:
 			{
@@ -131,7 +141,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_GLUDIO);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_GLUDIO));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -145,7 +155,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_DION);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_DION));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -159,7 +169,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_GIRAN);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_GIRAN));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -173,7 +183,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_OREN);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_OREN));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -187,7 +197,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_ADEN);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_ADEN));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -201,7 +211,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_INNADRIL);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_INNADRIL));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -215,7 +225,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_GODDARD);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_GODDARD));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -229,7 +239,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_RUNE);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_RUNE));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -243,7 +253,7 @@ public class SiegeFlagOfProtectionManager
 				{
 					spawn = new Spawn(FLAG_SCHUTTGART);
 					spawn.setXYZ(Quest.getRandomEntry(FLAG_LOC_SCHUTTGART));
-					getSpawnedFlags(castle.getResidenceId()).add(spawn);
+					getSpawnedFlags(residenceId).add(spawn);
 				}
 				catch (ClassNotFoundException | NoSuchMethodException | ClassCastException e)
 				{
@@ -255,8 +265,10 @@ public class SiegeFlagOfProtectionManager
 	}
 	
 	/**
-	 * Spawn flag of protection for castle.
-	 * @param castle the castle instance
+	 * Spawns the flag of protection for a specific castle.<br>
+	 * This method loads the flag data and triggers the spawn process.<br>
+	 * It handles errors by logging them to the server log.
+	 * @param castle The {@code Castle} object for which to spawn the flag.
 	 */
 	public void spawnFlag(Castle castle)
 	{
@@ -279,31 +291,42 @@ public class SiegeFlagOfProtectionManager
 	}
 	
 	/**
-	 * Unspawn flag of protection for castle.
-	 * @param castle the castle instance
+	 * Removes the protection flag from a specific castle.<br>
+	 * This method stops respawning and kills any active flag NPCs.<br>
+	 * It also clears the spawned flags for the castle's residence ID.
+	 * @param castle The {@code Castle} object to remove the flag from.
 	 */
 	public void unspawnFlag(Castle castle)
 	{
-		for (Spawn spawn : getSpawnedFlags(castle.getResidenceId()))
+		final int residenceId = castle.getResidenceId();
+		for (Spawn spawn : getSpawnedFlags(residenceId))
 		{
 			if ((spawn != null) && (spawn.getLastSpawn() != null))
 			{
 				spawn.stopRespawn();
-				spawn.getLastSpawn().doDie(spawn.getLastSpawn());
+				final Npc lastSpawn = spawn.getLastSpawn();
+				lastSpawn.doDie(lastSpawn);
 			}
 		}
 		
-		getSpawnedFlags(castle.getResidenceId()).clear();
+		getSpawnedFlags(residenceId).clear();
 	}
 	
+	/**
+	 * Retrieves the set of spawned flags for a specific castle.<br>
+	 * This method returns an existing set or creates a new one if none exist.
+	 * @param castleId The unique identifier for the castle.
+	 * @return A {@code Set} of {@code Spawn} objects associated with the given ID.
+	 */
 	public Set<Spawn> getSpawnedFlags(int castleId)
 	{
 		return FLAG_SPAWNS.computeIfAbsent(castleId, _ -> ConcurrentHashMap.newKeySet());
 	}
 	
 	/**
-	 * Gets the single instance of {@code SiegeFlagOfProtectionManager}.
-	 * @return single instance of {@code SiegeFlagOfProtectionManager}
+	 * Retrieves the singleton instance of the {@code SiegeFlagOfProtectionManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active instance of {@code SiegeFlagOfProtectionManager}.
 	 */
 	public static SiegeFlagOfProtectionManager getInstance()
 	{

@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to confirm that a character has been successfully deleted.<br>
+ * It informs the {@code GameClient} that the deletion process was completed.
+ */
 public class CharDeleteSuccess extends ServerPacket
 {
 	@Override

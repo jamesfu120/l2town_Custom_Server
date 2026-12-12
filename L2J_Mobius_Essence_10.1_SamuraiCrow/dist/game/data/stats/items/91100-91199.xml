@@ -244,10 +244,8 @@
 		<skills>
 			<skill id="51028" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Pisces -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="51030" level="1" /> <!-- Teleport: Gludio -->
-			<skill id="51031" level="1" /> <!-- Teleport: Dion -->
-			<skill id="51032" level="1" /> <!-- Teleport: Giran -->
-			<skill id="51033" level="1" /> <!-- Teleport: Oren -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="51100" level="1" /> <!-- Fishing Agathion's Blessing -->
 		</skills>
 	</item>
@@ -266,10 +264,8 @@
 		<skills>
 			<skill id="51029" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Cancer -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="51030" level="1" /> <!-- Teleport: Gludio -->
-			<skill id="51031" level="1" /> <!-- Teleport: Dion -->
-			<skill id="51032" level="1" /> <!-- Teleport: Giran -->
-			<skill id="51033" level="1" /> <!-- Teleport: Oren -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="51100" level="1" /> <!-- Fishing Agathion's Blessing -->
 		</skills>
 	</item>
@@ -280,6 +276,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91114" name="Old Inventory Expansion Ticket Lv. 2" type="EtcItem">
 		<!-- Old coupon for the inventory expansion. Expired long time ago and completely useless right now. Can be exchanged for an Inventory Expansion Ticket by the Fishing Guildsmen. -->
@@ -288,6 +285,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91115" name="Old Inventory Expansion Ticket Lv. 3" type="EtcItem">
 		<!-- Old coupon for the inventory expansion. Expired long time ago and completely useless right now. Can be exchanged for an Inventory Expansion Ticket by the Fishing Guildsmen. -->
@@ -296,6 +294,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91116" name="Nebula's Old Necklace Lv. 4" type="Armor">
 		<!-- MP +42, Water Resistance +80, acquired Attribute XP +15%. Cannot be enchanted. -->
@@ -335,12 +334,27 @@
 			<stat type="maxMp">50</stat>
 		</stats>
 		<skills>
-			<skill id="54027" level="5" /> <!-- Attribute XP Increase -->
-			<skill id="54023" level="5" /> <!-- Water Attack Defense -->
+			<skill id="54027" level="1" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Attribute XP Increase -->
+			<skill id="54023" level="1" /> <!-- Water Attack Defense -->
 			<skill id="54023" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Water Attack Defense -->
 			<skill id="54023" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Water Attack Defense -->
 			<skill id="54023" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Water Attack Defense -->
 			<skill id="54023" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Water Attack Defense -->
+			<skill id="54031" level="1" /> <!-- Nebula's Necklace -->
+			<skill id="54031" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Nebula's Necklace -->
+			<skill id="54031" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Nebula's Necklace -->
+			<skill id="54031" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Nebula's Necklace -->
+			<skill id="54031" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Nebula's Necklace -->
+			<skill id="54031" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Nebula's Necklace -->
+			<skill id="54031" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Nebula's Necklace -->
+			<skill id="54031" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Nebula's Necklace -->
+			<skill id="54031" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Nebula's Necklace -->
+			<skill id="54031" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Nebula's Necklace -->
+			<skill id="54031" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Nebula's Necklace -->
 		</skills>
 	</item>
 	<item id="91118" name="Ignis' Old Necklace Lv. 4" type="Armor">
@@ -380,12 +394,27 @@
 			<stat type="maxMp">50</stat>
 		</stats>
 		<skills>
-			<skill id="54027" level="5" /> <!-- Attribute XP Increase -->
-			<skill id="54024" level="5" /> <!-- Fire Attack Defense -->
+			<skill id="54027" level="1" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Attribute XP Increase -->
+			<skill id="54024" level="1" /> <!-- Fire Attack Defense -->
 			<skill id="54024" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fire Attack Defense -->
 			<skill id="54024" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fire Attack Defense -->
 			<skill id="54024" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fire Attack Defense -->
 			<skill id="54024" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fire Attack Defense -->
+			<skill id="54030" level="1" /> <!-- Ignis' Necklace -->
+			<skill id="54030" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Ignis' Necklace -->
+			<skill id="54030" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Ignis' Necklace -->
+			<skill id="54030" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Ignis' Necklace -->
+			<skill id="54030" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Ignis' Necklace -->
+			<skill id="54030" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Ignis' Necklace -->
+			<skill id="54030" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Ignis' Necklace -->
+			<skill id="54030" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Ignis' Necklace -->
+			<skill id="54030" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Ignis' Necklace -->
+			<skill id="54030" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Ignis' Necklace -->
+			<skill id="54030" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Ignis' Necklace -->
 		</skills>
 	</item>
 	<item id="91120" name="Procella's Old Necklace Lv. 4" type="Armor">
@@ -426,12 +455,27 @@
 			<stat type="maxMp">50</stat>
 		</stats>
 		<skills>
-			<skill id="54027" level="5" /> <!-- Attribute XP Increase -->
-			<skill id="54025" level="5" /> <!-- Wind Attack Defense -->
+			<skill id="54027" level="1" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Attribute XP Increase -->
+			<skill id="54025" level="1" /> <!-- Wind Attack Defense -->
 			<skill id="54025" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Wind Attack Defense -->
 			<skill id="54025" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Wind Attack Defense -->
 			<skill id="54025" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Wind Attack Defense -->
 			<skill id="54025" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Wind Attack Defense -->
+			<skill id="54032" level="1" /> <!-- Procella's Necklace -->
+			<skill id="54032" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Procella's Necklace -->
+			<skill id="54032" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Procella's Necklace -->
+			<skill id="54032" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Procella's Necklace -->
+			<skill id="54032" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Procella's Necklace -->
+			<skill id="54032" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Procella's Necklace -->
+			<skill id="54032" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Procella's Necklace -->
+			<skill id="54032" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Procella's Necklace -->
+			<skill id="54032" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Procella's Necklace -->
+			<skill id="54032" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Procella's Necklace -->
+			<skill id="54032" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Procella's Necklace -->
 		</skills>
 	</item>
 	<item id="91122" name="Petram's Old Necklace Lv. 4" type="Armor">
@@ -471,12 +515,27 @@
 			<stat type="maxMp">50</stat>
 		</stats>
 		<skills>
-			<skill id="54027" level="5" /> <!-- Attribute XP Increase -->
-			<skill id="54026" level="5" /> <!-- Earth Attack Defense -->
+			<skill id="54027" level="1" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Attribute XP Increase -->
+			<skill id="54027" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Attribute XP Increase -->
+			<skill id="54026" level="1" /> <!-- Earth Attack Defense -->
 			<skill id="54026" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Earth Attack Defense -->
 			<skill id="54026" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Earth Attack Defense -->
 			<skill id="54026" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Earth Attack Defense -->
 			<skill id="54026" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Earth Attack Defense -->
+			<skill id="54033" level="1" /> <!-- Petram's Necklace -->
+			<skill id="54033" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Petram's Necklace -->
+			<skill id="54033" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Petram's Necklace -->
+			<skill id="54033" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Petram's Necklace -->
+			<skill id="54033" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Petram's Necklace -->
+			<skill id="54033" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Petram's Necklace -->
+			<skill id="54033" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Petram's Necklace -->
+			<skill id="54033" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Petram's Necklace -->
+			<skill id="54033" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Petram's Necklace -->
+			<skill id="54033" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Petram's Necklace -->
+			<skill id="54033" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Petram's Necklace -->
 		</skills>
 	</item>
 	<item id="91124" name="Radiant Spirit's Varnish" type="EtcItem">
@@ -500,6 +559,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91126" name="Nebula's Breath" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for Agathion Nebula by Svein. -->
@@ -509,6 +569,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91127" name="Procella's Breath" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for Agathion Procella by Svein. -->
@@ -518,6 +579,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91128" name="Petram's Breath" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for Agathion Petram by Svein. -->
@@ -527,6 +589,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91129" name="Agathion Ignis" type="Armor">
 		<!-- Equipping it in the main slot summons Agathion Ignis and enables its primary skills. Fire Attack +100. -->
@@ -667,6 +730,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46254" min="2" max="2" chance="12.5" /> <!-- Dandy's Home Run Ball - Sealed -->
 			<item id="91136" min="2" max="2" chance="12.5" /> <!-- Dandy's Golden Ball - Sealed -->
@@ -856,6 +920,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90379" min="1" max="1" chance="11.111111" /> <!-- Topaz Jewelry Box Lv. 5 -->
 			<item id="90382" min="1" max="1" chance="11.111111" /> <!-- Garnet Jewelry Box Lv. 5 -->
@@ -879,6 +944,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48048" min="1" max="1" minEnchant="5" maxEnchant="5" chance="11.11111" /> <!-- Agathion Virgo -->
 			<item id="48049" min="1" max="1" minEnchant="5" maxEnchant="5" chance="11.11111" /> <!-- Agathion Capricorn -->
@@ -904,6 +970,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48048" min="1" max="1" minEnchant="10" maxEnchant="10" chance="9.090909090909091" /> <!-- Agathion Virgo -->
 			<item id="48049" min="1" max="1" minEnchant="10" maxEnchant="10" chance="9.090909090909091" /> <!-- Agathion Capricorn -->
@@ -931,6 +998,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91123" min="1" max="1" chance="25" /> <!-- Petram's Necklace -->
 			<item id="91119" min="1" max="1" chance="25" /> <!-- Ignis' Necklace -->
@@ -951,6 +1019,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90969" min="1" max="1" chance="50" /> <!-- Blessed Fire Dragon Pendant -->
 			<item id="90970" min="1" max="1" chance="50" /> <!-- Blessed Earth Dragon Pendant -->
@@ -967,6 +1036,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="8678" min="1" max="1" minEnchant="15" maxEnchant="15" chance="8.333333" /> <!-- Sirra's Blade -->
 			<item id="8679" min="1" max="1" minEnchant="15" maxEnchant="15" chance="8.333333" /> <!-- Ipos' Sword -->
@@ -1069,6 +1139,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91160" name="Agathion Enchant Scroll Pack" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1081,12 +1152,13 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
-			<item id="48046" min="2" max="2" chance="20" /> <!-- Scroll: Enchant Agathion -->
-			<item id="48047" min="1" max="1" chance="20" /> <!-- Scroll: Enchant High-grade Agathion -->
-			<item id="90963" min="1" max="1" chance="20" /> <!-- Stable Scroll: Enchant Agathion -->
-			<item id="90898" min="1" max="1" chance="20" /> <!-- Agathion's Soul -->
-			<item id="90899" min="1" max="1" chance="20" /> <!-- Agathion's Blessed Soul -->
+			<item id="48046" min="2" max="2" chance="62" /> <!-- Scroll: Enchant Agathion -->
+			<item id="48047" min="1" max="1" chance="27.5" /> <!-- Scroll: Enchant High-grade Agathion -->
+			<item id="90963" min="1" max="1" chance="8" /> <!-- Stable Scroll: Enchant Agathion -->
+			<item id="90898" min="1" max="1" chance="2" /> <!-- Agathion's Soul -->
+			<item id="90899" min="1" max="1" chance="0.5" /> <!-- Blessed Agathion's Soul -->
 		</capsuled_items>
 	</item>
 	<item id="91161" name="Agathion Bracelet Lv. 5" type="Armor">
@@ -1140,6 +1212,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="1" /> <!-- Anakim's Power -->
 		</skills>
@@ -1152,6 +1225,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="2" /> <!-- Anakim's Power -->
 		</skills>
@@ -1164,6 +1238,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="3" /> <!-- Anakim's Power -->
 		</skills>
@@ -1176,6 +1251,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="4" /> <!-- Anakim's Power -->
 		</skills>
@@ -1188,6 +1264,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="5" /> <!-- Anakim's Power -->
 		</skills>
@@ -1200,6 +1277,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="6" /> <!-- Anakim's Power -->
 		</skills>
@@ -1212,6 +1290,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="7" /> <!-- Anakim's Power -->
 		</skills>
@@ -1224,6 +1303,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="8" /> <!-- Anakim's Power -->
 		</skills>
@@ -1236,6 +1316,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="9" /> <!-- Anakim's Power -->
 		</skills>
@@ -1248,6 +1329,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54034" level="10" /> <!-- Anakim's Power -->
 		</skills>
@@ -1260,6 +1342,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="1" /> <!-- Lilith's Power -->
 		</skills>
@@ -1272,6 +1355,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="2" /> <!-- Lilith's Power -->
 		</skills>
@@ -1284,6 +1368,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="3" /> <!-- Lilith's Power -->
 		</skills>
@@ -1296,6 +1381,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="4" /> <!-- Lilith's Power -->
 		</skills>
@@ -1308,6 +1394,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="5" /> <!-- Lilith's Power -->
 		</skills>
@@ -1320,6 +1407,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="6" /> <!-- Lilith's Power -->
 		</skills>
@@ -1332,6 +1420,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="7" /> <!-- Lilith's Power -->
 		</skills>
@@ -1344,6 +1433,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="8" /> <!-- Lilith's Power -->
 		</skills>
@@ -1356,6 +1446,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="9" /> <!-- Lilith's Power -->
 		</skills>
@@ -1368,6 +1459,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54035" level="10" /> <!-- Lilith's Power -->
 		</skills>
@@ -1383,6 +1475,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="3" />
 		<set name="extractableCountMax" val="3" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91218" min="1" max="1" chance="42.5" /> <!-- Transformation Scroll: Panda -->
 			<item id="91219" min="1" max="1" chance="42.5" /> <!-- Transformation Scroll: Cat -->
@@ -1608,6 +1701,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51134" level="1" /> <!-- Scroll of Escape: Forge of Gods -->
 		</skills>
@@ -1623,6 +1717,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51135" level="1" /> <!-- Scroll of Escape: Garden of Eva -->
 		</skills>
@@ -1638,6 +1733,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51136" level="1" /> <!-- Scroll of Escape: Land of Winds -->
 		</skills>

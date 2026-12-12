@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This class handles the script logic for the {@code CallaxsAltar130} instance.<br>
+ * It manages player interactions and events within this specific instance zone.
  * @author Tanatos
  */
 public class CallaxsAltar130 extends InstanceScript
@@ -63,6 +65,11 @@ public class CallaxsAltar130 extends InstanceScript
 	private static final String WAVE = "wave";
 	private static final String ALIVE = "alive";
 	
+	/**
+	 * Initializes the {@code CallaxsAltar130} instance script.<br>
+	 * Sets up the required NPC IDs for talking and spawning.<br>
+	 * Registers the monsters that trigger events upon death.
+	 */
 	public CallaxsAltar130()
 	{
 		super(TEMPLATE_ID);
@@ -71,6 +78,14 @@ public class CallaxsAltar130 extends InstanceScript
 		addKillId(FOLLOWER, PRIEST, APOSTLE);
 	}
 	
+	/**
+	 * Handles various script events for the Callax's Altar instance.<br>
+	 * It manages entry requirements, monster spawning, and ritual progression.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return A string representing the HTML content to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -106,32 +121,8 @@ public class CallaxsAltar130 extends InstanceScript
 					world.getParameters().set(WAVE, 0);
 					world.getParameters().set(ALIVE, 0);
 					
-					startQuestTimer("startInstance", 10000, null, player);
+					startScriptTimer("startInstance", 10000, player);
 				}
-				break;
-			}
-			case "startInstance":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				showOnScreenMsg(world, NpcStringId.CALLAX_S_FOLLOWERS_ARE_CONDUCTING_A_RITUAL_THAT_WILL_TURN_THEM_INTO_MONSTERS_SELECT_A_SEAL_STONE_AND_STOP_THEM, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				world.spawnGroup("SEAL_STONES");
-				break;
-			}
-			case "spawnSeals":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				showOnScreenMsg(world, NpcStringId.ANOTHER_SEAL_STONE_HAS_APPEARED_SELECT_A_SEAL_STONE_AND_STOP_THE_RITUAL, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				world.spawnGroup("SEAL_STONES");
 				break;
 			}
 			case "stopTheRitual":
@@ -160,70 +151,24 @@ public class CallaxsAltar130 extends InstanceScript
 				{
 					showOnScreenMsg(world, NpcStringId.CALLAX_S_FOLLOWERS_HAVE_TURNED_INTO_FEARSOME_MONSTERS, ExShowScreenMessage.TOP_CENTER, 10000, true);
 					world.getParameters().set(EVENT, "apostle");
-					startQuestTimer("spawnApostle", 500, null, player);
+					startScriptTimer("spawnApostle", 500, player);
 				}
 				else if (random < (APOSTLE_CHANCE + PRIEST_CHANCE))
 				{
 					showOnScreenMsg(world, NpcStringId.CALLAX_S_FOLLOWERS_ARE_COMING_DEFEAT_THEM_AND_GET_READY_TO_FIGHT_CALLAX_S_PRIEST, ExShowScreenMessage.TOP_CENTER, 10000, true);
 					world.getParameters().set(EVENT, "priest");
 					world.getParameters().set(WAVE, 1);
-					startQuestTimer("spawnFollowers", 500, null, player);
+					startScriptTimer("spawnFollowers", 500, player);
 				}
 				else
 				{
 					showOnScreenMsg(world, NpcStringId.CALLAX_S_FOLLOWERS_HAVE_TURNED_INTO_MONSTERS, ExShowScreenMessage.TOP_CENTER, 10000, true);
 					world.getParameters().set(EVENT, "followers");
 					world.getParameters().set(WAVE, 1);
-					startQuestTimer("spawnFollowers", 500, null, player);
+					startScriptTimer("spawnFollowers", 500, player);
 				}
 				
 				world.getParameters().set(ALIVE, 0);
-				break;
-			}
-			case "spawnFollowers":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				world.spawnGroup("FOLLOWERS");
-				break;
-			}
-			case "spawnPriest":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				world.spawnGroup("PRIEST");
-				break;
-			}
-			case "spawnApostle":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				world.spawnGroup("APOSTLE");
-				break;
-			}
-			case "spawnRumia":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				showOnScreenMsg(world, NpcStringId.ALL_RITUALS_HAVE_BEEN_INTERRUPTED_TALK_TO_PRIESTESS_OF_LIGHT_RUMIA, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				world.spawnGroup("RUMIA");
-				world.finishInstance(5);
 				break;
 			}
 			case "leaveInstance":
@@ -239,9 +184,100 @@ public class CallaxsAltar130 extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timer events for the Callax's Altar instance.<br>
+	 * It manages the seal stones, the ritual monsters and the end of the ritual.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "startInstance":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				showOnScreenMsg(world, NpcStringId.CALLAX_S_FOLLOWERS_ARE_CONDUCTING_A_RITUAL_THAT_WILL_TURN_THEM_INTO_MONSTERS_SELECT_A_SEAL_STONE_AND_STOP_THEM, ExShowScreenMessage.TOP_CENTER, 10000, true);
+				world.spawnGroup("SEAL_STONES");
+				break;
+			}
+			case "spawnSeals":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				showOnScreenMsg(world, NpcStringId.ANOTHER_SEAL_STONE_HAS_APPEARED_SELECT_A_SEAL_STONE_AND_STOP_THE_RITUAL, ExShowScreenMessage.TOP_CENTER, 10000, true);
+				world.spawnGroup("SEAL_STONES");
+				break;
+			}
+			case "spawnFollowers":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				world.spawnGroup("FOLLOWERS");
+				break;
+			}
+			case "spawnPriest":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				world.spawnGroup("PRIEST");
+				break;
+			}
+			case "spawnApostle":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				world.spawnGroup("APOSTLE");
+				break;
+			}
+			case "spawnRumia":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				showOnScreenMsg(world, NpcStringId.ALL_RITUALS_HAVE_BEEN_INTERRUPTED_TALK_TO_PRIESTESS_OF_LIGHT_RUMIA, ExShowScreenMessage.TOP_CENTER, 10000, true);
+				world.spawnGroup("RUMIA");
+				world.finishInstance(5);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is inside an instance.<br>
+	 * If it is, it increments the {@code ALIVE} parameter in the world.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -255,6 +291,15 @@ public class CallaxsAltar130 extends InstanceScript
 		world.getParameters().set(ALIVE, alive + 1);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method rewards the {@code Player} based on the specific monster type.<br>
+	 * It also updates the remaining count of alive enemies in the instance.<br>
+	 * If no enemies remain, it triggers the end of the current wave.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -286,6 +331,13 @@ public class CallaxsAltar130 extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic for when a specific wave of enemies is completed.<br>
+	 * It checks the current event type and wave count to determine the next action.<br>
+	 * This method either increments the wave counter or triggers the end of the instance.
+	 * @param world The {@code Instance} where the event is taking place.
+	 * @param player The {@code Player} who completed the current wave.
+	 */
 	private void handleWaveEnd(Instance world, Player player)
 	{
 		final String e = world.getParameters().getString(EVENT, "");
@@ -296,7 +348,7 @@ public class CallaxsAltar130 extends InstanceScript
 			if (wave < FOLLOWERWAVES)
 			{
 				world.getParameters().set(WAVE, wave + 1);
-				startQuestTimer("spawnFollowers", 500, null, player);
+				startScriptTimer("spawnFollowers", 500, player);
 			}
 			else
 			{
@@ -310,14 +362,14 @@ public class CallaxsAltar130 extends InstanceScript
 			if (wave < PRIESTWAVES)
 			{
 				world.getParameters().set(WAVE, wave + 1);
-				startQuestTimer("spawnFollowers", 500, null, player);
+				startScriptTimer("spawnFollowers", 500, player);
 				return;
 			}
 			
 			if (wave == PRIESTWAVES)
 			{
 				world.getParameters().set(WAVE, PRIESTWAVES + 1);
-				startQuestTimer("spawnPriest", 500, null, player);
+				startScriptTimer("spawnPriest", 500, player);
 				return;
 			}
 			
@@ -331,6 +383,12 @@ public class CallaxsAltar130 extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Finalizes the current event and resets instance parameters.<br>
+	 * Increments the cycle count and starts the next quest timer.
+	 * @param world The {@code Instance} where the event occurs.
+	 * @param player The {@code Player} involved in the event.
+	 */
 	private void endEvent(Instance world, Player player)
 	{
 		world.getParameters().set(EVENT, "");
@@ -343,20 +401,32 @@ public class CallaxsAltar130 extends InstanceScript
 		
 		if (cycle < 3)
 		{
-			startQuestTimer("spawnSeals", 1000, null, player);
+			startScriptTimer("spawnSeals", 1000, player);
 		}
 		else
 		{
-			startQuestTimer("spawnRumia", 1000, null, player);
+			startScriptTimer("spawnRumia", 1000, player);
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue screen.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code CallaxsAltar130} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CallaxsAltar130();

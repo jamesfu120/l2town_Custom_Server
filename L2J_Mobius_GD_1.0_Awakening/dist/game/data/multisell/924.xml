@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
+	<npcs>
+		<npc>31688</npc> <!-- Olympiad Manager -->
+	</npcs>
+	<item>
+		<ingredient id="13722" count="30600" /> <!-- Olympiad Token -->
+		<production id="13751" count="1" /> <!-- Warrior's T-shirt -->
+	</item>
+	<item>
+		<ingredient id="13722" count="22000" /> <!-- Olympiad Token -->
+		<production id="13752" count="1" /> <!-- Olympiad Warrior's Ring -->
+	</item>
+	<item>
+		<ingredient id="13722" count="44000" /> <!-- Olympiad Token -->
+		<production id="13753" count="1" /> <!-- Olympiad Warrior's Necklace -->
+	</item>
+	<item>
+		<ingredient id="13722" count="33000" /> <!-- Olympiad Token -->
+		<production id="13754" count="1" /> <!-- Olympiad Warrior's Earring -->
+	</item>
+</list>

@@ -20,7 +20,7 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.BlockListPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * This packet is sent by the client to request a list of blocked players.<br>
+ * It allows the server to identify which entities should be hidden from the player's view.
+ */
 public class RequestBlock extends ClientPacket
 {
 	private static final int BLOCK = 0;
@@ -59,8 +63,8 @@ public class RequestBlock extends ClientPacket
 			return;
 		}
 		
-		final int targetId = CharInfoTable.getInstance().getIdByName(_name);
-		final int targetAL = CharInfoTable.getInstance().getAccessLevelById(targetId);
+		final int targetId = PlayerInfoTable.getInstance().getIdByName(_name);
+		final int targetAL = PlayerInfoTable.getInstance().getAccessLevelById(targetId);
 		
 		switch (_type)
 		{
@@ -70,22 +74,23 @@ public class RequestBlock extends ClientPacket
 				// TODO: Save in database? :P
 				if (FakePlayerData.getInstance().isTalkable(_name))
 				{
+					final String properName = FakePlayerData.getInstance().getProperName(_name);
 					if (_type == BLOCK)
 					{
 						final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_BEEN_ADDED_TO_YOUR_IGNORE_LIST);
-						sm.addString(FakePlayerData.getInstance().getProperName(_name));
+						sm.addString(properName);
 						player.sendPacket(sm);
 					}
 					else
 					{
 						final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_BEEN_REMOVED_FROM_YOUR_IGNORE_LIST);
-						sm.addString(FakePlayerData.getInstance().getProperName(_name));
+						sm.addString(properName);
 						player.sendPacket(sm);
 					}
 					return;
 				}
 				
-				// can't use block/unblock for locating invisible characters
+				// Can't use block/unblock for locating invisible characters.
 				if (targetId <= 0)
 				{
 					// Incorrect player name.
@@ -124,19 +129,20 @@ public class RequestBlock extends ClientPacket
 			}
 			case ALLBLOCK:
 			{
-				player.sendPacket(SystemMessageId.MESSAGE_REFUSAL_MODE);
+				player.sendPacket(SystemMessageId.YOU_ARE_NOW_BLOCKING_EVERYTHING);
 				BlockList.setBlockAll(player, true);
 				break;
 			}
 			case ALLUNBLOCK:
 			{
-				player.sendPacket(SystemMessageId.MESSAGE_ACCEPTANCE_MODE);
+				player.sendPacket(SystemMessageId.YOU_ARE_NO_LONGER_BLOCKING_EVERYTHING);
 				BlockList.setBlockAll(player, false);
 				break;
 			}
 			default:
 			{
 				PacketLogger.info("Unknown 0xA9 block type: " + _type);
+				break;
 			}
 		}
 	}

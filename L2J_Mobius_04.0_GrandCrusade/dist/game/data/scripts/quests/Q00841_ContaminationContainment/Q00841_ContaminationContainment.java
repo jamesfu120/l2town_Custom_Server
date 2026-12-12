@@ -37,14 +37,14 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLo
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
+import quests.Q00838_RequestFromTheMotherTreeGuardians.Q00838_RequestFromTheMotherTreeGuardians;
 import quests.Q10851_ElvenBotany.Q10851_ElvenBotany;
-import quests.not_done.Q00838_RequestFromTheMotherTreeGuardians;
 
 /**
  * Contamination Containment (841)
@@ -113,6 +113,11 @@ public final class Q00841_ContaminationContainment extends Quest
 			}
 			case "quest_accept":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.MOTHER_TREE_GUARDIANS) >= 2) && (player.getFactionLevel(Faction.MOTHER_TREE_GUARDIANS) < 4))
 				{
@@ -296,7 +301,7 @@ public final class Q00841_ContaminationContainment extends Quest
 				{
 					if (qs.getCond() == 5)
 					{
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						
 						final Quest qs838 = ScriptManager.getInstance().getScript(Q00838_RequestFromTheMotherTreeGuardians.class.getSimpleName());
 						if (qs838 != null)
@@ -332,7 +337,7 @@ public final class Q00841_ContaminationContainment extends Quest
 					{
 						if (hasQuestItems(player, FACTION_AMITY_TOKEN))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							
 							final Quest qs838 = ScriptManager.getInstance().getScript(Q00838_RequestFromTheMotherTreeGuardians.class.getSimpleName());
 							if (qs838 != null)
@@ -371,7 +376,7 @@ public final class Q00841_ContaminationContainment extends Quest
 				{
 					if (qs.getCond() == 6)
 					{
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						
 						final Quest qs838 = ScriptManager.getInstance().getScript(Q00838_RequestFromTheMotherTreeGuardians.class.getSimpleName());
 						if (qs838 != null)
@@ -407,7 +412,7 @@ public final class Q00841_ContaminationContainment extends Quest
 					{
 						if (hasQuestItems(player, FACTION_AMITY_TOKEN))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							
 							final Quest qs838 = ScriptManager.getInstance().getScript(Q00838_RequestFromTheMotherTreeGuardians.class.getSimpleName());
 							if (qs838 != null)
@@ -446,7 +451,7 @@ public final class Q00841_ContaminationContainment extends Quest
 				{
 					if (qs.getCond() == 7)
 					{
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						
 						final Quest qs838 = ScriptManager.getInstance().getScript(Q00838_RequestFromTheMotherTreeGuardians.class.getSimpleName());
 						if (qs838 != null)
@@ -482,7 +487,7 @@ public final class Q00841_ContaminationContainment extends Quest
 					{
 						if (hasQuestItems(player, FACTION_AMITY_TOKEN))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							
 							final Quest qs838 = ScriptManager.getInstance().getScript(Q00838_RequestFromTheMotherTreeGuardians.class.getSimpleName());
 							if (qs838 != null)

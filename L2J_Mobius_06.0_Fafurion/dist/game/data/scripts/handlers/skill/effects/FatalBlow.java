@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Fatal Blow effect implementation.
+ * This class handles the {@code FatalBlow} skill effect.<br>
+ * It manages the logic for applying fatal damage to a target creature.
  * @author Adry_85
  */
 public class FatalBlow extends AbstractEffect
@@ -43,6 +44,12 @@ public class FatalBlow extends AbstractEffect
 	private final double _abnormalPower;
 	private final boolean _overHit;
 	
+	/**
+	 * Creates a new instance of the {@code FatalBlow} effect.<br>
+	 * This constructor initializes all required statistics from a {@code StatSet}.<br>
+	 * It validates that the {@code power} key is used instead of {@code amount}.
+	 * @param params The {@code StatSet} containing configuration values for this effect.
+	 */
 	public FatalBlow(StatSet params)
 	{
 		_power = params.getDouble("power");
@@ -72,24 +79,51 @@ public class FatalBlow extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * It checks if the attack bypasses evasion and meets the success rate requirements.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill) && Formulas.calcBlowSuccess(effector, effected, skill, _chanceBoost);
 	}
 	
+	/**
+	 * Retrieves the category of this effect.<br>
+	 * This method identifies how the effect interacts with the game world.
+	 * @return The {@code EffectType} associated with this instance.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the fatal blow effect immediately.<br>
+	 * This method calculates damage based on power and critical chance.<br>
+	 * It then executes an attack from the {@code effector} to the {@code effected}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used for the effect.
+	 * @param item The item associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

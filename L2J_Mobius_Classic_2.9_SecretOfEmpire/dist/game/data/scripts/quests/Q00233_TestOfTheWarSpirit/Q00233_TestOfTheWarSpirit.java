@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00233_TestOfTheWarSpirit;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of The War Spirit (233)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00233_TestOfTheWarSpirit extends Quest
 {
@@ -146,24 +150,44 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 			}
 			case "30030-04.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, VIVIANTES_LETTER))
+				{
+					break;
+				}
+				
 				giveItems(player, VIVIANTES_LETTER, 1);
 				htmltext = event;
 				break;
 			}
 			case "30507-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, RACOYS_TOTEM))
+				{
+					break;
+				}
+				
 				giveItems(player, RACOYS_TOTEM, 1);
 				htmltext = event;
 				break;
 			}
 			case "30515-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, MANAKIAS_TOTEM))
+				{
+					break;
+				}
+				
 				giveItems(player, MANAKIAS_TOTEM, 1);
 				htmltext = event;
 				break;
 			}
 			case "30630-04.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, ORIMS_CONTRACT))
+				{
+					break;
+				}
+				
 				giveItems(player, ORIMS_CONTRACT, 1);
 				htmltext = event;
 				break;
@@ -183,6 +207,11 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 			}
 			case "30682-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, PEKIRONS_TOTEM))
+				{
+					break;
+				}
+				
 				giveItems(player, PEKIRONS_TOTEM, 1);
 				htmltext = event;
 				break;
@@ -393,10 +422,10 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 						if (hasQuestItems(player, BRAKIS_REMAINS1, HERMODTS_REMAINS1, KIRUNAS_REMAINS1, TONARS_REMAINS1))
 						{
 							giveItems(player, VENDETTA_TOTEM, 1);
-							takeItems(player, BRAKIS_REMAINS1, 1);
-							takeItems(player, TONARS_REMAINS1, 1);
-							takeItems(player, HERMODTS_REMAINS1, 1);
-							takeItems(player, KIRUNAS_REMAINS1, 1);
+							takeItems(player, BRAKIS_REMAINS1, -1);
+							takeItems(player, TONARS_REMAINS1, -1);
+							takeItems(player, HERMODTS_REMAINS1, -1);
+							takeItems(player, KIRUNAS_REMAINS1, -1);
 							qs.setCond(3);
 							htmltext = "30510-07.html";
 						}
@@ -413,7 +442,7 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 						}
 						else
 						{
-							takeItems(player, VENDETTA_TOTEM, 1);
+							takeItems(player, VENDETTA_TOTEM, -1);
 							giveItems(player, WARSPIRIT_TOTEM, 1);
 							giveItems(player, BRAKIS_REMAINS2, 1);
 							giveItems(player, TONARS_REMAINS2, 1);
@@ -453,7 +482,7 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 				{
 					if (hasQuestItems(player, RACOYS_TOTEM, VIVIANTES_LETTER) && !hasQuestItems(player, INSECT_DIAGRAM_BOOK))
 					{
-						takeItems(player, VIVIANTES_LETTER, 1);
+						takeItems(player, VIVIANTES_LETTER, -1);
 						giveItems(player, INSECT_DIAGRAM_BOOK, 1);
 						htmltext = "30436-01.html";
 					}
@@ -485,13 +514,13 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 					{
 						if (hasQuestItems(player, KIRUNAS_SKULL, KIRUNAS_RIB_BONE, KIRUNAS_SPINE, KIRUNAS_ARM_BONE, KIRUNAS_THIGH_BONE))
 						{
-							takeItems(player, RACOYS_TOTEM, 1);
-							takeItems(player, INSECT_DIAGRAM_BOOK, 1);
-							takeItems(player, KIRUNAS_SKULL, 1);
-							takeItems(player, KIRUNAS_RIB_BONE, 1);
-							takeItems(player, KIRUNAS_SPINE, 1);
-							takeItems(player, KIRUNAS_ARM_BONE, 1);
-							takeItems(player, KIRUNAS_THIGH_BONE, 1);
+							takeItems(player, RACOYS_TOTEM, -1);
+							takeItems(player, INSECT_DIAGRAM_BOOK, -1);
+							takeItems(player, KIRUNAS_SKULL, -1);
+							takeItems(player, KIRUNAS_RIB_BONE, -1);
+							takeItems(player, KIRUNAS_SPINE, -1);
+							takeItems(player, KIRUNAS_ARM_BONE, -1);
+							takeItems(player, KIRUNAS_THIGH_BONE, -1);
 							giveItems(player, KIRUNAS_REMAINS1, 1);
 							if (hasQuestItems(player, BRAKIS_REMAINS1, HERMODTS_REMAINS1, TONARS_REMAINS1))
 							{
@@ -521,12 +550,12 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 					{
 						if (hasQuestItems(player, HERMODTS_SKULL, HERMODTS_RIB_BONE, HERMODTS_SPINE, HERMODTS_ARM_BONE, HERMODTS_THIGH_BONE))
 						{
-							takeItems(player, MANAKIAS_TOTEM, 1);
-							takeItems(player, HERMODTS_SKULL, 1);
-							takeItems(player, HERMODTS_RIB_BONE, 1);
-							takeItems(player, HERMODTS_SPINE, 1);
-							takeItems(player, HERMODTS_ARM_BONE, 1);
-							takeItems(player, HERMODTS_THIGH_BONE, 1);
+							takeItems(player, MANAKIAS_TOTEM, -1);
+							takeItems(player, HERMODTS_SKULL, -1);
+							takeItems(player, HERMODTS_RIB_BONE, -1);
+							takeItems(player, HERMODTS_SPINE, -1);
+							takeItems(player, HERMODTS_ARM_BONE, -1);
+							takeItems(player, HERMODTS_THIGH_BONE, -1);
 							giveItems(player, HERMODTS_REMAINS1, 1);
 							if (hasQuestItems(player, BRAKIS_REMAINS1, KIRUNAS_REMAINS1, TONARS_REMAINS1))
 							{
@@ -560,7 +589,7 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 						}
 						else
 						{
-							takeItems(player, ORIMS_CONTRACT, 1);
+							takeItems(player, ORIMS_CONTRACT, -1);
 							takeItems(player, PORTAS_EYE, -1);
 							takeItems(player, EXCUROS_SCALE, -1);
 							takeItems(player, MORDEOS_TALON, -1);
@@ -597,12 +626,12 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 					{
 						if (hasQuestItems(player, TONARS_SKULL, TONARS_RIB_BONE, TONARS_SPINE, TONARS_ARM_BONE, TONARS_THIGH_BONE))
 						{
-							takeItems(player, PEKIRONS_TOTEM, 1);
-							takeItems(player, TONARS_SKULL, 1);
-							takeItems(player, TONARS_RIB_BONE, 1);
-							takeItems(player, TONARS_SPINE, 1);
-							takeItems(player, TONARS_ARM_BONE, 1);
-							takeItems(player, TONARS_THIGH_BONE, 1);
+							takeItems(player, PEKIRONS_TOTEM, -1);
+							takeItems(player, TONARS_SKULL, -1);
+							takeItems(player, TONARS_RIB_BONE, -1);
+							takeItems(player, TONARS_SPINE, -1);
+							takeItems(player, TONARS_ARM_BONE, -1);
+							takeItems(player, TONARS_THIGH_BONE, -1);
 							giveItems(player, TONARS_REMAINS1, 1);
 							if (hasQuestItems(player, BRAKIS_REMAINS1, HERMODTS_REMAINS1, KIRUNAS_REMAINS1))
 							{

@@ -16,12 +16,14 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
-import org.l2jmobius.gameserver.interfaces.IUpdateTypeComponent;
+import org.l2jmobius.gameserver.interfaces.MaskComponent;
 
 /**
+ * Defines the types of user information that can be synchronized across the network.<br>
+ * This enum is used to categorize different data updates for players and other entities.
  * @author Sdw
  */
-public enum UserInfoType implements IUpdateTypeComponent
+public enum UserInfoType implements MaskComponent
 {
 	RELATION(0x00, 4),
 	BASIC_INFO(0x01, 16),
@@ -53,6 +55,12 @@ public enum UserInfoType implements IUpdateTypeComponent
 	private final int _mask;
 	private final int _blockLength;
 	
+	/**
+	 * Creates a new instance of {@code UserInfoType}.<br>
+	 * This constructor initializes the internal data for the enum constant.
+	 * @param mask The unique identifier mask for this type.
+	 * @param blockLength The size of the data block in bytes.
+	 */
 	private UserInfoType(int mask, int blockLength)
 	{
 		_mask = mask;
@@ -60,8 +68,9 @@ public enum UserInfoType implements IUpdateTypeComponent
 	}
 	
 	/**
-	 * Gets the int mask.
-	 * @return the int mask
+	 * Retrieves the bitmask associated with this {@code UserInfoType}.<br>
+	 * This value is used to identify specific data types in network updates.
+	 * @return The integer mask for this type.
 	 */
 	@Override
 	public int getMask()
@@ -69,6 +78,11 @@ public enum UserInfoType implements IUpdateTypeComponent
 		return _mask;
 	}
 	
+	/**
+	 * Retrieves the size of the data block for this specific {@code UserInfoType}.<br>
+	 * This value represents how many bytes are used by the type.
+	 * @return The length of the data block as an {@code int}.
+	 */
 	public int getBlockLength()
 	{
 		return _blockLength;

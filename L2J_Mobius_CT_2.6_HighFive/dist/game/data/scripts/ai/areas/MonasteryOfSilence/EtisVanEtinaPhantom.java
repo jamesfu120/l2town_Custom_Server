@@ -30,7 +30,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Etis van Etina's Phantom AI (Seven Signs SSQ2 boss decoy).
+ * This class handles the artificial intelligence for the phantom of Etis van Etina.<br>
+ * It serves as a boss decoy within the Seven Signs SSQ2 content.<br>
+ * The {@code EtisVanEtinaPhantom} script manages the entity's behavior and actions.
  * @author Altur
  */
 public class EtisVanEtinaPhantom extends Script
@@ -59,6 +61,10 @@ public class EtisVanEtinaPhantom extends Script
 	private static final int DF_BLAST_RANGE = 100;
 	private static final int TARGET_SCAN_RANGE = 1500;
 	
+	/**
+	 * Private constructor for the {@code EtisVanEtinaPhantom} class.<br>
+	 * This constructor initializes the required IDs for spawning and events.
+	 */
 	private EtisVanEtinaPhantom()
 	{
 		addSpawnId(PHANTOM_REAL, PHANTOM_FAKE);
@@ -67,12 +73,20 @@ public class EtisVanEtinaPhantom extends Script
 		addSpellFinishedId(PHANTOM_REAL, PHANTOM_FAKE);
 	}
 	
+	/**
+	 * Handles specific logic for events triggered by the phantom AI.<br>
+	 * It processes skills like petrify and self-destruction based on the event type.<br>
+	 * This method ensures the {@code Npc} reacts correctly to game triggers.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance that is triggering the event.
+	 * @param player The {@code Player} involved in the interaction.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc == null) || npc.isDead())
 		{
-			return super.onEvent(event, npc, player);
+			return;
 		}
 		
 		if (event.equals(CAST_PETRIFY))
@@ -122,12 +136,18 @@ public class EtisVanEtinaPhantom extends Script
 				npc.doCast(DF_SELF_DESTRUCTION.getSkill());
 			}
 			
-			startQuestTimer(DF_THINK, DF_THINK_INTERVAL, npc, null);
+			startScriptTimer(DF_THINK, DF_THINK_INTERVAL, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when a spell finishes casting.<br>
+	 * It checks if the {@code Skill} used was a self-destruction skill.<br>
+	 * If it was, the {@code Npc} will be killed.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -143,6 +163,15 @@ public class EtisVanEtinaPhantom extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events received by an {@code Npc}.<br>
+	 * This method removes the receiver if certain death events occur.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The {@code Npc} that sent the event.
+	 * @param receiver The {@code Npc} receiving the event.
+	 * @param reference The {@code WorldObject} associated with the event.
+	 * @return The result of the superclass method call.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -163,6 +192,12 @@ public class EtisVanEtinaPhantom extends Script
 		return super.onEventReceived(eventName, sender, receiver, reference);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first spawns.<br>
+	 * It initializes the target for the NPC based on variables or nearby players.<br>
+	 * It also starts several quest timers to manage combat behavior.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -194,14 +229,22 @@ public class EtisVanEtinaPhantom extends Script
 			npc.setTarget(target[0]);
 		}
 		
-		startQuestTimer(CAST_PETRIFY, PETRIFY_DELAY, npc, null);
-		startQuestTimer(DELAYED_ATTACK, PETRIFY_DELAY + PETRIFY_DURATION + POST_PETRIFY_BUFFER, npc, null);
+		startScriptTimer(CAST_PETRIFY, PETRIFY_DELAY, npc);
+		startScriptTimer(DELAYED_ATTACK, PETRIFY_DELAY + PETRIFY_DURATION + POST_PETRIFY_BUFFER, npc);
 		if (npc.getId() == PHANTOM_FAKE)
 		{
-			startQuestTimer(DF_THINK, PETRIFY_DELAY + PETRIFY_DURATION + POST_PETRIFY_BUFFER + DF_THINK_INTERVAL, npc, null);
+			startScriptTimer(DF_THINK, PETRIFY_DELAY + PETRIFY_DURATION + POST_PETRIFY_BUFFER + DF_THINK_INTERVAL, npc);
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * This method checks if the dead entity is a real phantom.<br>
+	 * If it is, it broadcasts a specific death event.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -211,6 +254,11 @@ public class EtisVanEtinaPhantom extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code EtisVanEtinaPhantom} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new EtisVanEtinaPhantom();

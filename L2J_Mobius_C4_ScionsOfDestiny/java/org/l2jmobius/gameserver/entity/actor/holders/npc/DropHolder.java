@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.entity.actor.holders.npc;
 import org.l2jmobius.gameserver.entity.actor.enums.npc.DropType;
 
 /**
+ * This class manages the loot drops associated with an {@code NPC}.<br>
+ * It handles the logic for determining which items are dropped and their quantities.
  * @author Mobius
  */
 public class DropHolder
@@ -33,6 +35,15 @@ public class DropHolder
 	private final int _max;
 	private final double _chance;
 	
+	/**
+	 * Creates a new {@code DropHolder} instance.<br>
+	 * This object stores the loot configuration for an NPC.
+	 * @param dropType The category of the drop.
+	 * @param itemId The unique identifier for the item.
+	 * @param min The minimum quantity of the item.
+	 * @param max The maximum quantity of the item.
+	 * @param chance The probability of the item dropping.
+	 */
 	public DropHolder(DropType dropType, int itemId, int min, int max, double chance)
 	{
 		_dropType = dropType;
@@ -42,26 +53,51 @@ public class DropHolder
 		_chance = chance;
 	}
 	
+	/**
+	 * Retrieves the drop type associated with this holder.<br>
+	 * This value determines how the item is dropped in the game.
+	 * @return the {@code DropType} of this holder.
+	 */
 	public DropType getDropType()
 	{
 		return _dropType;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item.<br>
+	 * This value is used to identify which item is dropped.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the minimum quantity for this drop.<br>
+	 * This value represents the lower bound of the item count range.
+	 * @return The minimum integer value for the drop.
+	 */
 	public int getMin()
 	{
 		return _min;
 	}
 	
+	/**
+	 * Retrieves the maximum value for this drop.<br>
+	 * This value represents the upper limit of the item range.
+	 * @return The maximum integer value.
+	 */
 	public int getMax()
 	{
 		return _max;
 	}
 	
+	/**
+	 * Returns the drop probability.<br>
+	 * The value is represented as a {@code double}.
+	 * @return The chance of this drop occurring.
+	 */
 	public double getChance()
 	{
 		return _chance;

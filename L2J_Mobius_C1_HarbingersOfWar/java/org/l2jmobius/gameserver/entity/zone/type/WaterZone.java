@@ -29,13 +29,28 @@ import org.l2jmobius.gameserver.network.serverpackets.AbstractNpcInfo;
 import org.l2jmobius.gameserver.network.serverpackets.FakePlayerInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ServerObjectInfo;
 
+/**
+ * Represents a zone type specifically for water areas.<br>
+ * It handles the unique behaviors and properties associated with aquatic environments.
+ */
 public class WaterZone extends ZoneType
 {
+	/**
+	 * Creates a new instance of a {@code WaterZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this water zone.
+	 */
 	public WaterZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the water zone.<br>
+	 * It updates the creature's status to indicate it is inside the water.<br>
+	 * It handles specific logic for both players and NPCs based on their state.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -66,6 +81,12 @@ public class WaterZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the water zone.<br>
+	 * It updates the creature's status to indicate it is no longer in water.<br>
+	 * It handles specific logic for both players and NPCs.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -105,6 +126,11 @@ public class WaterZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Retrieves the maximum height of the water zone.<br>
+	 * This value is obtained from the {@code Zone} object.
+	 * @return The high {@code Z} coordinate as an {@code int}.
+	 */
 	public int getWaterZ()
 	{
 		return getZone().getHighZ();

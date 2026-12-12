@@ -719,6 +719,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="price" val="1" />
 		<set name="reuse_delay" val="44000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
@@ -733,6 +734,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="price" val="1" />
 		<set name="reuse_delay" val="44000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />

@@ -940,6 +940,7 @@
 		<!-- Special Talisman for Returning Heroes. P. Def. +22, M. Def. +11, P./ M. Evasion +1, Max. HP/MP/CP +80, Atk./Casting Spd. +9, Speed +4. Cannot be exchanged, dropped or sold, shared within account. -->
 		<set name="icon" val="icon.npoint_talisman_stat" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="120" />

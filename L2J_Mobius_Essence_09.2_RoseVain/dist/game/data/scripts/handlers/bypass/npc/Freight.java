@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PackageToList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
 /**
+ * Handles the bypass logic for {@code PlayerFreight} interactions.<br>
+ * This class manages how players interact with freight containers in the game world.
  * @author UnAfraid
  */
 public class Freight implements IBypassHandler
@@ -37,6 +39,15 @@ public class Freight implements IBypassHandler
 		"package_deposit"
 	};
 	
+	/**
+	 * Handles specific commands for the freight system.<br>
+	 * This method processes requests from a {@code Player}.<br>
+	 * It checks if the target is an NPC before executing logic.
+	 * @param command The name of the command to execute.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -85,6 +96,11 @@ public class Freight implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

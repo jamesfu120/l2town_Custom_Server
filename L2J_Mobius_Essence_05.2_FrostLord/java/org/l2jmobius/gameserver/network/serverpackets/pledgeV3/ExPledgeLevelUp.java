@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a pledge level increases.<br>
+ * It informs the user that their {@code Pledge} has reached a new level.
  * @author Berezkin Nikolay
  */
 public class ExPledgeLevelUp extends ServerPacket
 {
 	private final int _level;
 	
+	/**
+	 * This constructor creates a new {@code ExPledgeLevelUp} packet.<br>
+	 * It sets the pledge level to the provided value.
+	 * @param level The new level for the pledge.
+	 */
 	public ExPledgeLevelUp(int level)
 	{
 		_level = level;

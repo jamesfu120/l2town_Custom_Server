@@ -29,9 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import quests.Q00050_LanoscosSpecialBait.Q00050_LanoscosSpecialBait;
 
 /**
- * Chest Caught With A Bait Of Wind (27)<br>
- * Original Jython script by DooMIta.
- * @author nonom
+ * Chest Caught With A Bait Of Wind (27)
+ * @author Mobius
  */
 public class Q00027_ChestCaughtWithABaitOfWind extends Quest
 {
@@ -55,38 +54,56 @@ public class Q00027_ChestCaughtWithABaitOfWind extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "31570-03.htm":
 			{
-				st.startQuest();
+				if (qs.isCreated())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "31570-05.htm":
 			{
-				if (st.isCond(1) && hasQuestItems(player, BLUE_TREASURE_BOX))
+				if (qs.isCond(1))
 				{
-					htmltext = "31570-06.htm";
-					st.setCond(2, true);
-					giveItems(player, STRANGE_BLUESPRINT, 1);
-					takeItems(player, BLUE_TREASURE_BOX, -1);
+					if (hasQuestItems(player, BLUE_TREASURE_BOX))
+					{
+						htmltext = "31570-06.htm";
+						qs.setCond(2, true);
+						giveItems(player, STRANGE_BLUESPRINT, 1);
+						takeItems(player, BLUE_TREASURE_BOX, 1);
+					}
+					else
+					{
+						htmltext = "31570-08.htm";
+					}
 				}
 				break;
 			}
 			case "31434-02.htm":
 			{
-				if (st.isCond(2) && hasQuestItems(player, STRANGE_BLUESPRINT))
+				if (qs.isCond(2))
 				{
-					giveItems(player, BLACK_PEARL_RING, 1);
-					st.exitQuest(false, true);
-					htmltext = "31434-01.htm";
+					if (hasQuestItems(player, STRANGE_BLUESPRINT))
+					{
+						giveItems(player, BLACK_PEARL_RING, 1);
+						qs.exitQuest(false, true);
+						htmltext = "31434-01.htm";
+					}
+					else
+					{
+						htmltext = "31434-02.htm";
+					}
 				}
 				break;
 			}
@@ -98,9 +115,11 @@ public class Q00027_ChestCaughtWithABaitOfWind extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (st.getState())
+		final int npcId = npc.getId();
+		
+		switch (qs.getState())
 		{
 			case State.COMPLETED:
 			{
@@ -109,48 +128,41 @@ public class Q00027_ChestCaughtWithABaitOfWind extends Quest
 			}
 			case State.CREATED:
 			{
-				final QuestState qs = player.getQuestState(Q00050_LanoscosSpecialBait.class.getSimpleName());
-				if (npc.getId() == LANOSCO)
+				if (npcId == LANOSCO)
 				{
 					htmltext = "31570-02.htm";
-					if (qs != null)
+					
+					final QuestState qs50 = player.getQuestState(Q00050_LanoscosSpecialBait.class.getSimpleName());
+					if (qs50 != null)
 					{
-						htmltext = ((player.getLevel() >= 27) && qs.isCompleted()) ? "31570-01.htm" : htmltext;
+						htmltext = ((player.getLevel() >= 27) && qs50.isCompleted()) ? "31570-01.htm" : htmltext;
 					}
 				}
 				break;
 			}
 			case State.STARTED:
 			{
-				switch (npc.getId())
+				if (npcId == LANOSCO)
 				{
-					case LANOSCO:
+					if (qs.isCond(1))
 					{
-						if (st.isCond(1))
+						if (hasQuestItems(player, BLUE_TREASURE_BOX))
 						{
-							if (hasQuestItems(player, BLUE_TREASURE_BOX))
-							{
-								htmltext = "31570-04.htm";
-							}
-							else
-							{
-								htmltext = "31570-05.htm";
-							}
+							htmltext = "31570-04.htm";
 						}
 						else
 						{
-							htmltext = "31570-07.htm";
+							htmltext = "31570-05.htm";
 						}
-						break;
 					}
-					case SHALING:
+					else
 					{
-						if (st.isCond(2))
-						{
-							htmltext = "31434-00.htm";
-						}
-						break;
+						htmltext = "31570-07.htm";
 					}
+				}
+				else if (qs.isCond(2) && hasQuestItems(player, STRANGE_BLUESPRINT))
+				{
+					htmltext = "31434-00.htm";
 				}
 			}
 		}

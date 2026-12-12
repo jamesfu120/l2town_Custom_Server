@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91001" name="Box with 3 Jewels Lv. 3" type="EtcItem">
 		<!-- Double-click to obtain Pearl Lv. 3 (30-day), Diamond Lv. 3 (30-day), Jade Lv. 3 (30-day). -->
@@ -21,6 +22,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90864" min="1" max="1" chance="100" /> <!-- Pearl Lv. 3 - 30 days -->
 			<item id="90863" min="1" max="1" chance="100" /> <!-- Diamond Lv. 3 - 30 days -->
@@ -38,6 +40,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90980" min="1" max="1" chance="100" /> <!-- Pearl Lv. 4 - 30 days -->
 			<item id="90981" min="1" max="1" chance="100" /> <!-- Diamond Lv. 4 - 30 days -->
@@ -85,12 +88,13 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91006" name="Damaged Zaken's Earring" type="Armor">
 		<!-- Can be enchanted up to +10 with Balthus Knights' Varnish, Balthus Knights' Shining Varnish, or Balthus Knights' Glittering Varnish. Starting from +4, adds various effects. After enchanting to +10, can be exchanged for Zaken's Earring Lv. 1. -->
 		<set name="icon" val="icon.accessory_earring_of_zaken_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="rear;lear" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -110,6 +114,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91008" name="Dragon's Relic Chest" type="EtcItem">
 		<!-- Double-click to obtain Special Dragon Fruit and 1 extra random item: Fire Dragon Relic Chest, Land Dragon Relic Chest, Dragon's Heart, etc. -->
@@ -381,6 +386,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91027" name="Dragon's Miracle Potion" type="EtcItem">
 		<!-- For 20 min., Sayha's Grace points +5000, Acquired XP/ SP +20%, P./ M. Atk. +12%, P./ M. Def. +15%, P./ M. Critical Rate +20, P./ M. Critical Damage +5%, Max HP/ MP/ CP +25%, HP/ MP Recovery Bonus +30%, Sayha's Grace Consumption -10%. Has a certain chance to absorb 5% of the inflicted damage as HP. Can be stacked up to 3 times. Does not stack with the Special Dragon Fruit's effect. -->
@@ -390,6 +396,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91028" name="Dragon's Recovery Potion" additionalName="Not Available" type="EtcItem">
 		<!-- Instantly recovers 1000 HP. The remaining points are used to recover CP. -->
@@ -399,6 +406,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="51083" level="1" /> <!-- High-grade Maliss' HP Recovery Potion -->
+		</skills>
 	</item>
 	<item id="91029" name="Hidden Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Silver Bait, Dandy's Home Run Ball, Savior Scroll: Enchant Weapon/ Earring, Shining Savior's Earring, Zaken's Earring. -->
@@ -423,6 +435,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54028" level="1" /> <!-- Spirit's Blessing -->
 		</skills>
@@ -433,6 +446,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91032" name="Fire Spirit Evolution Stone" type="EtcItem">
 		<!-- Filled with the power of Fire Attribute. Use it to evolve Fire Spirit. -->
@@ -440,6 +454,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91033" name="Wind Spirit Evolution Stone" type="EtcItem">
 		<!-- Filled with the power of Wind Attribute. Use it to evolve Wind Spirit. -->
@@ -447,6 +462,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91034" name="Earth Spirit Evolution Stone" type="EtcItem">
 		<!-- Filled with the power of Earth Attribute. Use it to evolve Earth Spirit. -->
@@ -454,6 +470,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91035" name="Water Spirit Rough Jewel" type="EtcItem">
 		<!-- Rough Jewel with the power of Wind Attribute. Use it to acquire 9300 Water Attribute XP points. -->
@@ -464,6 +481,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91036" name="Fire Spirit Rough Jewel" type="EtcItem">
 		<!-- Rough Jewel with the power of Fire Attribute. Use it to acquire 9300 Fire Attribute XP points. -->
@@ -474,6 +492,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91037" name="Wind Spirit Rough Jewel" type="EtcItem">
 		<!-- Rough Jewel with the power of Wind Attribute. Use it to acquire 9300 Wind Attribute XP points. -->
@@ -484,6 +503,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91038" name="Earth Spirit Rough Jewel" type="EtcItem">
 		<!-- Rough Jewel with the power of Earth Attribute. Use it to acquire 9300 Earth Attribute XP points. -->
@@ -494,6 +514,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91039" name="Water Attribute Fragment" type="EtcItem">
 		<!-- A material filled with the power of Water Attribute. Can be used to create equipment with the power of Water Attribute. -->
@@ -503,6 +524,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91040" name="Fire Attribute Fragment" type="EtcItem">
 		<!-- A material filled with the power of Fire Attribute. Can be used to create equipment with the power of Fire Attribute. -->
@@ -512,6 +534,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91041" name="Wind Attribute Fragment" type="EtcItem">
 		<!-- A material filled with the power of Wind Attribute. Can be used to create equipment with the power of Wind Attribute. -->
@@ -521,6 +544,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91042" name="Earth Attribute Fragment" type="EtcItem">
 		<!-- A material filled with the power of Earth Attribute. Can be used to create equipment with the power of Earth Attribute. -->
@@ -530,6 +554,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91043" name="Nebula's Old Necklace" additionalName="Lv1" type="Armor">
 		<!-- MP +35, Water Attack Defense +20, Acquired Attribute XP +3%. Cannot be enchanted using enchanting items. -->
@@ -872,6 +897,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91060" name="Bracelet of Authority" type="Armor">
 		<!-- Activates 5 talisman slots. HP/ MP Recovery Rate +15%, P./ M. Accuracy +2, Weight Limit +10,000. -->
@@ -887,6 +913,7 @@
 		<!-- P./ M. Def. +13, Max HP +6%, Max MP +2%, P./ M. Atk. +2%. Can be upgraded to higher level with Talisman of Authority Fragment. Does not disappear in case of failure. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_g_Lv1" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1040,11 +1067,13 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91077" name="Venir's Talisman Lv. 1" type="Armor">
 		<!-- CON +1. Can be upgraded to higher level with Venir's Talisman Fragment. Does not disappear in case of failure. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1054,6 +1083,7 @@
 		<!-- CON/ MEN +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1063,6 +1093,7 @@
 		<!-- CON/ MEN/ DEX +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1072,6 +1103,7 @@
 		<!-- CON/ MEN/ DEX/ WIT +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1081,6 +1113,7 @@
 		<!-- CON/ MEN/ DEX/ WIT/ STR +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1090,6 +1123,7 @@
 		<!-- CON/ MEN/ DEX/ WIT/ STR/ INT +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 6. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1099,6 +1133,7 @@
 		<!-- CON +2, MEN/ DEX/ WIT/ STR/ INT +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 6. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1108,6 +1143,7 @@
 		<!-- CON/ MEN +2, DEX/ WIT/ STR/ INT +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 6. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1117,6 +1153,7 @@
 		<!-- CON/ MEN/ DEX +2, WIT/ STR/ INT +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 6. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1126,6 +1163,7 @@
 		<!-- CON/ MEN/ DEX/ WIT +2, STR/ INT +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 6. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1135,6 +1173,7 @@
 		<!-- CON/ MEN/ DEX/ WIT/ STR +2, INT +1. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 6. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1144,6 +1183,7 @@
 		<!-- CON/ MEN/ DEX/ WIT/ STR/ INT +2. With a certain chance absorbs 4% of the inflicted damage as HP and 2% as MP. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 12. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1153,6 +1193,7 @@
 		<!-- CON +3, MEN/ DEX/ WIT/ STR/ INT +2. Has a certain chance to absorb 4% of inflicted damage as HP and 2% as MP. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 12. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1162,6 +1203,7 @@
 		<!-- CON/ MEN +3, DEX/ WIT/ STR/ INT +2. Has a certain chance to absorb 4% of inflicted damage as HP and 2% as MP. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 12. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1171,6 +1213,7 @@
 		<!-- CON/ MEN/ DEX +3, WIT/ STR/ INT +2. Has a certain chance to absorb 4% of inflicted damage as HP and 2% as MP. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 12. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1180,6 +1223,7 @@
 		<!-- CON/ MEN/ DEX/ WIT +3, STR/ INT +2. Has a certain chance to absorb 4% of inflicted damage as HP and 2% as MP. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 12. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1189,6 +1233,7 @@
 		<!-- CON/ MEN/ DEX/ WIT/ STR +3, INT +2. Has a certain chance to absorb 4% of inflicted damage as HP and 2% as MP. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 12. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1198,6 +1243,7 @@
 		<!-- CON/ MEN/ DEX/ WIT/ STR/ INT +3, P./ M. Skill Cooldown -7%. With a certain chance absorbs 8% of the inflicted damage as HP and 4% as MP. Can be upgraded to higher level with Venir's Talisman Fragment. In case of failure the talisman level value drops to 18. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />

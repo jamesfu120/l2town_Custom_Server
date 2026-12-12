@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.enchant;
 
 /**
+ * Defines the possible outcomes of an item enchantment process.<br>
+ * This enum is used to determine what happens to an item after a successful or failed attempt.
  * @author UnAfraid
  */
 public enum EnchantResultType

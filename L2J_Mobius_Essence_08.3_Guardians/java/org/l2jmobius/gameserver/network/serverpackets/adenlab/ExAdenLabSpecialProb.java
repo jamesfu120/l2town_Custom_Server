@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the special probability data for the Aden Lab.<br>
+ * It is used to synchronize specific drop or event rates with the client.
  * @author SaltyMike
  */
 public class ExAdenLabSpecialProb extends ServerPacket
@@ -37,6 +39,13 @@ public class ExAdenLabSpecialProb extends ServerPacket
 	private final int _pageIndex;
 	private final Map<Integer, List<Integer>> _pkAdenLabSpecialGradeProb; // <optionIndex, List<chance>>
 	
+	/**
+	 * Creates a new {@code ExAdenLabSpecialProb} packet.<br>
+	 * This constructor initializes the boss ID, slot index, and probability map.
+	 * @param bossID The unique identifier for the boss.
+	 * @param slotID The specific slot index for the page.
+	 * @param pkAdenLabSpecialGradeProb A map containing the special grade probabilities.
+	 */
 	public ExAdenLabSpecialProb(int bossID, int slotID, Map<Integer, List<Integer>> pkAdenLabSpecialGradeProb)
 	{
 		_bossId = bossID;

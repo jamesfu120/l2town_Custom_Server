@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a creature starts combat while fishing.<br>
+ * It informs the {@code GameClient} that an entity has entered a hostile state during the fishing action.
  * @author -Wooden-
  */
 public class ExFishingStartCombat extends ServerPacket
@@ -33,6 +35,17 @@ public class ExFishingStartCombat extends ServerPacket
 	private final int _deceptiveMode;
 	private final int _mode;
 	
+	/**
+	 * Initializes a new {@code ExFishingStartCombat} packet.<br>
+	 * This packet is used to start combat for a fishing creature.<br>
+	 * It sets the initial state of the encounter.
+	 * @param creature The {@code Creature} that will enter combat.
+	 * @param time The duration or timestamp associated with the combat.
+	 * @param hp The health points of the creature.
+	 * @param mode The specific combat mode identifier.
+	 * @param lureType The type of lure used to catch the creature.
+	 * @param deceptiveMode The status of the deceptive mode for this encounter.
+	 */
 	public ExFishingStartCombat(Creature creature, int time, int hp, int mode, int lureType, int deceptiveMode)
 	{
 		_creature = creature;

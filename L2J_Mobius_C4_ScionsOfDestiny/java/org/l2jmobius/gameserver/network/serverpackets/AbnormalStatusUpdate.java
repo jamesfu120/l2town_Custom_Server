@@ -29,10 +29,19 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify it of an abnormal status update.<br>
+ * It handles synchronization for unexpected state changes in the game world.
+ */
 public class AbnormalStatusUpdate extends ServerPacket
 {
 	private final List<BuffInfo> _effects = new ArrayList<>();
 	
+	/**
+	 * Adds a new skill effect to the update list.<br>
+	 * This method ignores skills that are identified as healing potions.
+	 * @param info The {@code BuffInfo} object containing the skill details.
+	 */
 	public void addSkill(BuffInfo info)
 	{
 		if ((info != null) && info.isInUse() && !info.getSkill().isHealingPotionSkill())

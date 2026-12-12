@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of mission resets available for players.<br>
+ * This enum is used to categorize how a player's mission progress is cleared or reset.
  * @author kamikadzz
  */
 public enum MissionResetType

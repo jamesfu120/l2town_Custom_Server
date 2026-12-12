@@ -10,6 +10,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27572" level="1" /> <!-- Attribute Stone Box -->
 		</skills>
@@ -24,6 +25,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27573" level="1" /> <!-- Greater Attribute Stone Pack -->
 		</skills>
@@ -38,6 +40,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27574" level="1" /> <!-- Enchant Scroll Pack -->
 		</skills>
@@ -52,6 +55,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27575" level="1" /> <!-- Greater Enchant Scroll Pack -->
 		</skills>
@@ -66,6 +70,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27576" level="1" /> <!-- Enchant Stone Pack -->
 		</skills>
@@ -80,6 +85,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27577" level="1" /> <!-- Greater Enchant Stone Pack -->
 		</skills>
@@ -94,6 +100,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27578" level="1" /> <!-- Treasure Chest -->
 		</skills>
@@ -108,6 +115,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27579" level="1" /> <!-- Hero's Treasure Chest -->
 		</skills>
@@ -122,6 +130,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27581" level="1" /> <!-- Talisman of Abundance Pack -->
 		</skills>
@@ -136,6 +145,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27582" level="1" /> <!-- Treasure Chest -->
 		</skills>
@@ -150,6 +160,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27583" level="1" /> <!-- Hero's Treasure Chest -->
 		</skills>
@@ -214,6 +225,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27511" min="1" max="1" chance="100" /> <!-- Novice Adventurer's Shirt -->
 			<item id="27512" min="1" max="1" chance="100" /> <!-- Novice Adventurer's Circlet -->
@@ -284,6 +296,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27515" min="1" max="1" chance="100" /> <!-- Experienced Adventurer's Shirt -->
 			<item id="27516" min="1" max="1" chance="100" /> <!-- Experienced Adventurer's Circlet -->
@@ -347,6 +360,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27589" level="1" /> <!-- Adventurer's Support Cube -->
 		</skills>
@@ -361,6 +375,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27519" min="1" max="1" chance="100" /> <!-- Adventurer's Shirt -->
 			<item id="27520" min="1" max="1" chance="100" /> <!-- Adventurer's Circlet -->
@@ -457,6 +472,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37025" min="1" max="1" chance="100" /> <!-- Scroll of Escape: Alligator Island -->
 			<item id="37026" min="1" max="1" chance="100" /> <!-- Scroll of Escape: Outlaw Forest -->
@@ -483,6 +499,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27532" name="Diana's Ring" additionalName="Quest" type="EtcItem">
 		<!-- Diana's sapphire ring. Take it to Diana in the Talking Island Village. -->
@@ -492,6 +509,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27533" name="Diana's Necklace" additionalName="Quest" type="EtcItem">
 		<!-- Diana's ruby necklace. Take it to Diana in the Talking Island Village. -->
@@ -501,6 +519,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27534" name="Diana's Recommendation" additionalName="Event" type="EtcItem">
 		<!-- Allows to participate in the Mr. and Ms. Lineage 2 contest. Save it until the very end of the contest. -->
@@ -510,6 +529,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27535" name="+8 Shiny Elemental Shirt Pack" type="EtcItem">
 		<!-- Double-click to get a +8 Shiny Elemental Shirt. -->
@@ -518,6 +538,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37718" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Shiny Elemental Shirt -->
 		</capsuled_items>
@@ -532,6 +553,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46193" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Physical Reflect Shirt -->
 		</capsuled_items>
@@ -546,6 +568,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46194" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Magical Reflect Shirt -->
 		</capsuled_items>
@@ -576,6 +599,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27595" level="1" /> <!-- Lv. 4 Jewel Bundle -->
 		</skills>
@@ -617,6 +641,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38693" min="1" max="1" chance="100" /> <!-- Steel Yaksa Mace -->
 			<item id="38694" min="1" max="1" chance="100" /> <!-- Steel Saber*Sword of Revolution -->
@@ -641,6 +666,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38705" min="1" max="1" chance="100" /> <!-- Steel Spell Breaker -->
 			<item id="38706" min="1" max="1" chance="100" /> <!-- Steel Stormbringer*Ultimate Sword -->
@@ -665,6 +691,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38718" min="1" max="1" chance="100" /> <!-- Steel Keshanberk*Keshanberk -->
 			<item id="38719" min="1" max="1" chance="100" /> <!-- Steel Sword of Miracles -->
@@ -688,6 +715,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38728" min="1" max="1" chance="100" /> <!-- Steel Forgotten Blade -->
 			<item id="38729" min="1" max="1" chance="100" /> <!-- Steel Basalt Battlehammer -->
@@ -711,6 +739,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38646" min="1" max="1" chance="100" /> <!-- Steel Imperial Crusader Helmet -->
 			<item id="38651" min="1" max="1" chance="100" /> <!-- Steel Major Arcana Circlet -->
@@ -730,6 +759,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38644" min="1" max="1" chance="100" /> <!-- Steel Imperial Crusader Gauntlets -->
 			<item id="38649" min="1" max="1" chance="100" /> <!-- Steel Major Arcana Gloves -->
@@ -748,6 +778,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38739" min="1" max="1" chance="100" /> <!-- Steel Dynasty Phantom -->
 			<item id="38740" min="1" max="1" chance="100" /> <!-- Steel Dynasty Cudgel -->
@@ -771,6 +802,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38659" min="1" max="1" chance="100" /> <!-- Steel Dynasty Helmet -->
 			<item id="38665" min="1" max="1" chance="100" /> <!-- Steel Dynasty Circlet -->
@@ -820,6 +852,7 @@
 		<set name="bodypart" val="waist" />
 		<set name="time" val="43200" />
 		<set name="material" val="CLOTH" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="fireRes">15</stat>
@@ -866,6 +899,7 @@
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21483" level="1" /> <!-- Blessed Griffin Egg -->
 		</skills>
@@ -944,6 +978,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27522" min="1" max="1" chance="100" /> <!-- Adventurer's Support Cube - 30-day -->
 		</capsuled_items>
@@ -958,6 +993,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="26413" min="1" max="1" chance="100" /> <!-- Nevit's Rune Box (Dragon's Ascension) - 7-day -->
 			<item id="39637" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv. 4 -->
@@ -979,6 +1015,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="26413" min="2" max="2" chance="100" /> <!-- Nevit's Rune Box (Dragon's Ascension) - 7-day -->
 			<item id="27525" min="1" max="1" chance="100" /> <!-- Requiem Weapon Coupon -->
@@ -1005,6 +1042,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27561" min="1" max="1" chance="100" /> <!-- Ultimate Support Cube Box -->
 			<item id="27525" min="1" max="1" chance="100" /> <!-- Requiem Weapon Coupon -->
@@ -1035,6 +1073,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38693" min="1" max="1" chance="100" /> <!-- Steel Yaksa Mace -->
 			<item id="38694" min="1" max="1" chance="100" /> <!-- Steel Saber*Sword of Revolution -->
@@ -1060,6 +1099,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38705" min="1" max="1" chance="100" /> <!-- Steel Spell Breaker -->
 			<item id="38706" min="1" max="1" chance="100" /> <!-- Steel Stormbringer*Ultimate Sword -->
@@ -1085,6 +1125,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38718" min="1" max="1" chance="100" /> <!-- Steel Keshanberk*Keshanberk -->
 			<item id="38719" min="1" max="1" chance="100" /> <!-- Steel Sword of Miracles -->
@@ -1109,6 +1150,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38598" min="1" max="1" chance="100" /> <!-- Steel Draconic Bow -->
 			<item id="38728" min="1" max="1" chance="100" /> <!-- Steel Forgotten Blade -->
@@ -1134,6 +1176,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38599" min="1" max="1" chance="100" /> <!-- Steel Dynasty Sword -->
 			<item id="38739" min="1" max="1" chance="100" /> <!-- Steel Dynasty Phantom -->
@@ -1159,6 +1202,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="3" max="5" chance="100" /> <!-- Daily Coin -->
 		</capsuled_items>
@@ -1173,6 +1217,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="5" max="20" chance="100" /> <!-- Daily Coin -->
 		</capsuled_items>
@@ -1187,6 +1232,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="1" max="2" chance="100" /> <!-- Daily Coin -->
 		</capsuled_items>
@@ -1201,6 +1247,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="1" max="2" chance="100" /> <!-- Daily Coin -->
 		</capsuled_items>
@@ -1215,6 +1262,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="1" max="2" chance="100" /> <!-- Daily Coin -->
 		</capsuled_items>
@@ -1229,6 +1277,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="3" max="5" chance="100" /> <!-- Daily Coin -->
 		</capsuled_items>
@@ -1243,6 +1292,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="2" max="4" chance="100" /> <!-- Daily Coin -->
 		</capsuled_items>
@@ -1257,6 +1307,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="20" max="80" chance="100" /> <!-- Daily Coin -->
 		</capsuled_items>
@@ -1325,6 +1376,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="40320" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26046" level="6" /> <!-- XP Rune 100% -->
 		</skills>
@@ -1339,6 +1391,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="60" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26047" level="6" /> <!-- SP Rune 100% -->
 		</skills>
@@ -1353,6 +1406,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="60" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22588" level="3" /> <!-- High-grade Maphr's Rune -->
 		</skills>
@@ -1366,6 +1420,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27585" name="Top-grade Special Supply Box" additionalName="Standard" type="EtcItem">
 		<!-- Double-click to obtain a reward for clan hunting. -->
@@ -1378,6 +1433,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27611" level="1" /> <!-- Ruler's Special Supplies -->
 		</skills>
@@ -1393,6 +1449,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27612" level="1" /> <!-- Ruler's Special Supplies -->
 		</skills>
@@ -1408,6 +1465,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27613" level="1" /> <!-- Ruler's Special Supplies -->
 		</skills>
@@ -1423,6 +1481,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27614" level="1" /> <!-- Ruler's Special Supplies -->
 		</skills>
@@ -1437,6 +1496,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="1" max="1" chance="95" /> <!-- Daily Coin -->
 			<item id="27585" min="1" max="1" chance="5" /> <!-- Franco's Special Supplies - Common -->
@@ -1452,6 +1512,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="3" max="3" chance="95" /> <!-- Daily Coin -->
 			<item id="27586" min="1" max="1" chance="5" /> <!-- Franco's Special Supplies - Mid-grade -->
@@ -1467,6 +1528,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="4" max="4" chance="95" /> <!-- Daily Coin -->
 			<item id="27587" min="1" max="1" chance="5" /> <!-- Franco's Special Supplies - High-grade -->
@@ -1482,6 +1544,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="5" max="5" chance="95" /> <!-- Daily Coin -->
 			<item id="27588" min="1" max="1" chance="5" /> <!-- Franco's Special Supplies - Top-grade -->
@@ -1496,6 +1559,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27594" name="Maphr's Wind Scroll" type="EtcItem">
 		<!-- For 30 sec., Vitality Consumption +200%, acquired XP/ SP +200%. The effect remains after death. Cooldown: 1 min. Can be used only when 1 or more Vitality bars is full. Cannot be used in the Olympiad. The effect does not stack with those of Freya's Frozen Scroll, Freya's Scroll of Storm, Dandy's Scroll: Challenge, Emperor's Growth Scroll, Scroll: Midsummer Passion, Vital Wind, Wind of Bard. -->
@@ -1530,6 +1594,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="1800000" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27616" level="1" /> <!-- Vitality Sustaining Potion -->
 		</skills>
@@ -1543,6 +1608,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27597" name="Scroll of Blessing: R95-grade Weapon" type="EtcItem">
 		<!-- There is a high chance that Head Blacksmith whom you can find in any town will exchange standard Specter equipment for Blessed equipment. -->
@@ -1553,6 +1619,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27598" name="Scroll of Blessing: R99-grade Weapon" type="EtcItem">
 		<!-- There is a high chance that Head Blacksmith whom you can find in any town will exchange standard Helios equipment for Blessed equipment. -->
@@ -1563,6 +1630,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27599" name="Scroll of Blessing: R-grade Armor" type="EtcItem">
 		<!-- There is a high chance that Head Blacksmith whom you can find in any town will exchange standard Immortal or Twilight equipment for Blessed equipment. -->
@@ -1573,5 +1641,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

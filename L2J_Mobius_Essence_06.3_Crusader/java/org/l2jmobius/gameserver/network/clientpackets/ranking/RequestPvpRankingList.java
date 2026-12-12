@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExPvpRankingList;
 
 /**
+ * This packet is sent by the client to request the current PvP ranking list.<br>
+ * It allows the server to identify which rankings should be retrieved and sent back to the player.
  * @author Mobius
  */
 public class RequestPvpRankingList extends ClientPacket

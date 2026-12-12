@@ -31,12 +31,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of subjugated entities to the client.<br>
+ * It is used to update the UI with current subjugation data.
  * @author Berezkin Nikolay
  */
 public class ExSubjugationList extends ServerPacket
 {
 	private final List<Entry<Integer, PlayerPurgeHolder>> _playerHolder;
 	
+	/**
+	 * Creates a new {@code ExSubjugationList} from a map of players.<br>
+	 * This constructor filters out any entries where the value is {@code null}.
+	 * @param playerHolder A {@code Map} containing {@code Integer} IDs and their corresponding {@code PlayerPurgeHolder} objects.
+	 */
 	public ExSubjugationList(Map<Integer, PlayerPurgeHolder> playerHolder)
 	{
 		_playerHolder = playerHolder.entrySet().stream().filter(it -> it.getValue() != null).toList();
@@ -50,9 +57,10 @@ public class ExSubjugationList extends ServerPacket
 		for (Entry<Integer, PlayerPurgeHolder> integerPlayerPurgeHolderEntry : _playerHolder)
 		{
 			buffer.writeInt(integerPlayerPurgeHolderEntry.getKey());
-			buffer.writeInt(integerPlayerPurgeHolderEntry.getValue() != null ? integerPlayerPurgeHolderEntry.getValue().getPoints() : 0);
-			buffer.writeInt(integerPlayerPurgeHolderEntry.getValue() != null ? integerPlayerPurgeHolderEntry.getValue().getKeys() : 0);
-			buffer.writeInt(integerPlayerPurgeHolderEntry.getValue() != null ? integerPlayerPurgeHolderEntry.getValue().getRemainingKeys() : 40);
+			final PlayerPurgeHolder value = integerPlayerPurgeHolderEntry.getValue();
+			buffer.writeInt(value != null ? value.getPoints() : 0);
+			buffer.writeInt(value != null ? value.getKeys() : 0);
+			buffer.writeInt(value != null ? value.getRemainingKeys() : 40);
 		}
 	}
 }

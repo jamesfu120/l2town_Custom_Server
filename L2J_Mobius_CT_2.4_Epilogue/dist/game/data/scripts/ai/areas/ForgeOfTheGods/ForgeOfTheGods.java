@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Forge of the Gods AI
+ * This class handles the artificial intelligence for the {@code ForgeOfTheGods} area.<br>
+ * It defines the behaviors and logic for NPCs within this specific zone.
  * @author nonom, malyelfik
  */
 public class ForgeOfTheGods extends Script
@@ -81,15 +82,27 @@ public class ForgeOfTheGods extends Script
 	
 	// private static int _npcsAlive = 0; TODO: Require zone spawn support
 	
+	/**
+	 * Initializes the {@code ForgeOfTheGods} script.<br>
+	 * Registers required mob IDs for kills and spawns.<br>
+	 * Starts the refresh quest timer.
+	 */
 	private ForgeOfTheGods()
 	{
 		addKillId(FOG_MOBS);
 		addSpawnId(LAVASAURUSES);
-		startQuestTimer("refresh", REFRESH * 1000, null, null, true);
+		startScriptTimer("refresh", REFRESH * 1000, true);
 	}
 	
+	/**
+	 * Handles specific events for the Forge of the Gods script.<br>
+	 * It processes actions like suicide and refresh logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -107,10 +120,16 @@ public class ForgeOfTheGods extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning new mobs based on the kill count.<br>
+	 * It also manages specific spawn conditions for different areas.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -140,7 +159,7 @@ public class ForgeOfTheGods extends Script
 		}
 		else if ((_npcCount > BONUS_UPPER_LV05) && (rand <= FORGE_BONUS02))
 		{
-			mob = addSpawn(LAVASAURUSES[1], npc, true);
+			mob = addSpawn(LAVASAURUSES[4], npc, true);
 		}
 		else if (_npcCount > BONUS_UPPER_LV04)
 		{
@@ -170,12 +189,26 @@ public class ForgeOfTheGods extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It starts a suicide timer for the spawned entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("suicide", 60000, npc, null);
+		startScriptTimer("suicide", 60000, npc);
 	}
 	
+	/**
+	 * Spawns a Lavasaurus based on a random value and a list of mobs.<br>
+	 * This method checks if the {@code mobs} array has at least 2 elements.<br>
+	 * It selects a mob from the provided array using the {@code rand} value.
+	 * @param npc The {@code Npc} used as a reference for spawning.
+	 * @param rand A random integer used to determine which mob to spawn.
+	 * @param mobs A variable number of mob IDs to choose from.
+	 * @return The spawned {@code Npc} object or {@code null} if conditions are not met.
+	 */
 	private Npc spawnLavasaurus(Npc npc, int rand, int... mobs)
 	{
 		if (mobs.length < 2)
@@ -196,6 +229,11 @@ public class ForgeOfTheGods extends Script
 		return mob;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code ForgeOfTheGods} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ForgeOfTheGods();

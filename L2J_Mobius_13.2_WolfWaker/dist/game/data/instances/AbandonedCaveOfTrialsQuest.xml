@@ -62,7 +62,7 @@
 	</doorlist>
 	<spawnlist>
 		<group name="ENTRY_NPCS" spawnByDefault="true">
-			<npc id="32671" x="12529" y="-112513" z="-2984" heading="32536" respawnTime="60sec" /> <!-- Hestui's Unknown Warrior -->
+			<npc id="32671" x="12529" y="-112513" z="-2984" heading="32536" respawnTime="0sec" /> <!-- Hestui's Unknown Warrior -->
 			<npc id="32670" x="12545" y="-112400" z="-2984" heading="31328" respawnTime="60sec" /> <!-- Dokara - Tracker -->
 		</group>
 		<group name="PRISONERS" spawnByDefault="true">
@@ -139,8 +139,8 @@
 			<npc id="32676" x="23246" y="-115314" z="-3424" heading="11330" respawnTime="60sec" /> <!-- -->
 		</group>
 		<group name="STAGE5_MONSTERS" spawnByDefault="false">
-			<npc id="32671" x="23560" y="-114992" z="-3424" heading="48556" respawnTime="0sec" /> <!-- Hestui's Unknown Warrior -->
 			<npc id="27625" x="23592" y="-115118" z="-3424" heading="19424" respawnTime="0sec" /> <!-- Halkirk - Kasha Orc Warden Quest -->
+			<npc id="32671" x="23560" y="-114992" z="-3424" heading="48556" respawnTime="0sec" /> <!-- Hestui's Unknown Warrior -->
 		</group>
 	</spawnlist>
 </instance>

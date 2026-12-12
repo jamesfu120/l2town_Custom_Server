@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the registration of an {@code ExCollection} for a player.<br>
+ * It informs the client about new collection data being added to their account.
  * @author Index
  */
 public class ExCollectionRegister extends ServerPacket
@@ -36,6 +38,14 @@ public class ExCollectionRegister extends ServerPacket
 	private final int _index;
 	private final ItemEnchantHolder _collectionInfo;
 	
+	/**
+	 * Creates a new {@code ExCollectionRegister} packet.<br>
+	 * This constructor initializes the success status and collection details.
+	 * @param success The result of the registration attempt.
+	 * @param collectionId The unique identifier for the collection.
+	 * @param index The position or index within the collection.
+	 * @param collectionInfo The data holder containing item enchantment information.
+	 */
 	public ExCollectionRegister(boolean success, int collectionId, int index, ItemEnchantHolder collectionInfo)
 	{
 		_success = success ? 1 : 0;

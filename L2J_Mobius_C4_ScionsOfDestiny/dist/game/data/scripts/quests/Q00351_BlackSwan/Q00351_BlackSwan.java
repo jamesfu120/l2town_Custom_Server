@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Black Swan (351)
+ */
 public class Q00351_BlackSwan extends Quest
 {
 	// NPCs
@@ -63,6 +66,11 @@ public class Q00351_BlackSwan extends Quest
 		{
 			case "30916-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 32))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ORDER_OF_GOSTA, 1);
 				break;

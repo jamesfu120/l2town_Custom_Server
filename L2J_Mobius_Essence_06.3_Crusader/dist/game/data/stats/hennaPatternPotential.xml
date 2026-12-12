@@ -4,26 +4,45 @@
 		<fee step="1">
 			<requiredItem id="57" count="500000" /> <!-- Adena -->
 			<dailyCount>5</dailyCount>
-			<enchantExp count="0" chance="50" />
-			<enchantExp count="1" chance="50" />
+			<enchantExp count="0" chance="20" />
+			<enchantExp count="1" chance="80" />
 		</fee>
 		<fee step="2">
 			<requiredItem id="57" count="2000000" /> <!-- Adena -->
 			<dailyCount>5</dailyCount>
-			<enchantExp count="1" chance="90" />
-			<enchantExp count="2" chance="29" />
-			<enchantExp count="3" chance="1" />
+			<enchantExp count="1" chance="63" />
+			<enchantExp count="2" chance="32" />
+			<enchantExp count="3" chance="5" />
 		</fee>
 		<fee step="3">
 			<requiredItem id="96623" count="1" /> <!-- Dye Powder -->
 			<dailyCount>10</dailyCount>
-			<enchantExp count="1" chance="10" />
-			<enchantExp count="2" chance="75" />
+			<enchantExp count="2" chance="85" />
 			<enchantExp count="3" chance="12" />
 			<enchantExp count="4" chance="2" />
 			<enchantExp count="5" chance="1" />
 		</fee>
 	</enchantFees>
+	<!-- Crusader: private attempts per pattern slot 1-4 once all common attempts of the day are spent, patterns Lv. 10 or lower, reset at 6:30. -->
+	<!-- The notes give "Acquired XP 2~5" without chances; the stage 3 table (2/3/4/5 at 85/12/2/1) is used. Unconfirmed. -->
+	<privateFees maxLevel="10">
+		<fee step="1">
+			<requiredItem id="57" count="10000000" /> <!-- Adena -->
+			<dailyCount>5</dailyCount>
+			<enchantExp count="2" chance="85" />
+			<enchantExp count="3" chance="12" />
+			<enchantExp count="4" chance="2" />
+			<enchantExp count="5" chance="1" />
+		</fee>
+		<fee step="2">
+			<requiredItem id="57" count="20000000" /> <!-- Adena -->
+			<dailyCount>5</dailyCount>
+			<enchantExp count="2" chance="85" />
+			<enchantExp count="3" chance="12" />
+			<enchantExp count="4" chance="2" />
+			<enchantExp count="5" chance="1" />
+		</fee>
+	</privateFees>
 	<experiencePoints>
 		<hiddenPower level="1" exp="20" /> <!-- How many points do you need to fill a skillbonus. -->
 		<hiddenPower level="2" exp="30" />

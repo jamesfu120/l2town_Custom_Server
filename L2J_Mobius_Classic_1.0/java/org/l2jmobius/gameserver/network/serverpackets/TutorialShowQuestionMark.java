@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to display a question mark during the tutorial.<br>
+ * It helps guide the player by highlighting specific UI elements or actions.
+ */
 public class TutorialShowQuestionMark extends ServerPacket
 {
 	private final int _markId;
 	
+	/**
+	 * Creates a new {@code TutorialShowQuestionMark} packet.<br>
+	 * This method sets the ID for the question mark animation.
+	 * @param blink The unique identifier for the blinking effect.
+	 */
 	public TutorialShowQuestionMark(int blink)
 	{
 		_markId = blink;

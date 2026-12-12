@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
@@ -22,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
@@ -34,26 +39,47 @@ import org.l2jmobius.gameserver.mechanics.siege.SiegeGuardHolder;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeGuardType;
 
 /**
- * @author St3eT
+ * This class handles the loading and parsing of castle data from XML files.<br>
+ * It provides the necessary configuration for siege mechanics within the game world.
+ * @author St3eT, BazookaRpm
  */
 public class CastleData implements IXmlReader
 {
+	private static final Logger LOGGER = Logger.getLogger(CastleData.class.getName());
+	
 	private final Map<Integer, List<CastleSpawnHolder>> _spawns = new ConcurrentHashMap<>();
 	private final Map<Integer, List<SiegeGuardHolder>> _siegeGuards = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code CastleData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected CastleData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the castle data from the configuration files.<br>
+	 * This method clears existing data and parses the directory.<br>
+	 * It populates the internal maps with spawn and guard information.
+	 */
 	@Override
 	public void load()
 	{
 		_spawns.clear();
 		_siegeGuards.clear();
 		parseDatapackDirectory("data/residences/castles", true);
+		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _spawns.size() + " castle spawn lists and " + _siegeGuards.size() + " siege guard lists.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate castle data.<br>
+	 * This method reads spawn and siege guard information from the XML structure.<br>
+	 * It maps these values into internal collections based on the castle ID.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -68,9 +94,10 @@ public class CastleData implements IXmlReader
 						final int castleId = parseInteger(castleNode.getAttributes(), "id");
 						for (Node tpNode = castleNode.getFirstChild(); tpNode != null; tpNode = tpNode.getNextSibling())
 						{
-							final List<CastleSpawnHolder> spawns = new ArrayList<>();
-							if ("spawns".equals(tpNode.getNodeName()))
+							final String tpName = tpNode.getNodeName();
+							if ("spawns".equals(tpName))
 							{
+								final List<CastleSpawnHolder> spawns = new ArrayList<>();
 								for (Node npcNode = tpNode.getFirstChild(); npcNode != null; npcNode = npcNode.getNextSibling())
 								{
 									if ("npc".equals(npcNode.getNodeName()))
@@ -88,16 +115,16 @@ public class CastleData implements IXmlReader
 								
 								_spawns.put(castleId, spawns);
 							}
-							else if ("siegeGuards".equals(tpNode.getNodeName()))
+							else if ("siegeGuards".equals(tpName))
 							{
 								final List<SiegeGuardHolder> guards = new ArrayList<>();
+								final SiegeGuardType type = parseEnum(tpNode.getAttributes(), SiegeGuardType.class, "type");
 								for (Node npcNode = tpNode.getFirstChild(); npcNode != null; npcNode = npcNode.getNextSibling())
 								{
 									if ("guard".equals(npcNode.getNodeName()))
 									{
 										final NamedNodeMap np = npcNode.getAttributes();
 										final int itemId = parseInteger(np, "itemId");
-										final SiegeGuardType type = parseEnum(tpNode.getAttributes(), SiegeGuardType.class, "type");
 										final boolean stationary = parseBoolean(np, "stationary", false);
 										final int npcId = parseInteger(np, "npcId");
 										final int npcMaxAmount = parseInteger(np, "npcMaxAmount");
@@ -114,6 +141,13 @@ public class CastleData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves a list of spawn points for a specific castle and side.<br>
+	 * It filters the spawns based on the provided {@code CastleSide}.
+	 * @param castleId The unique identifier for the castle.
+	 * @param side The side of the castle to filter by.
+	 * @return A list of {@code CastleSpawnHolder} objects matching the criteria.
+	 */
 	public List<CastleSpawnHolder> getSpawnsForSide(int castleId, CastleSide side)
 	{
 		final List<CastleSpawnHolder> result = new ArrayList<>();
@@ -132,16 +166,24 @@ public class CastleData implements IXmlReader
 		return result;
 	}
 	
+	/**
+	 * Retrieves the list of siege guards for a specific castle.<br>
+	 * It uses the provided {@code castleId} to look up the data.<br>
+	 * If no guards are found, it returns an empty list.
+	 * @param castleId The unique identifier of the castle.
+	 * @return A {@code List} of {@code SiegeGuardHolder} objects.
+	 */
 	public List<SiegeGuardHolder> getSiegeGuardsForCastle(int castleId)
 	{
 		return _siegeGuards.getOrDefault(castleId, Collections.emptyList());
 	}
 	
-	public Map<Integer, List<SiegeGuardHolder>> getSiegeGuards()
-	{
-		return _siegeGuards;
-	}
-	
+	/**
+	 * Retrieves the global instance of {@code CastleData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access castle data from anywhere in the code.
+	 * @return The single instance of {@code CastleData}.
+	 */
 	public static CastleData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

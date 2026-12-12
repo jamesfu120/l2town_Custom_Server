@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the server response for a commission registration request.<br>
+ * It informs the client whether the registration was successful or failed.
  * @author NosBit
  */
 public class ExResponseCommissionRegister extends ServerPacket
@@ -31,6 +33,11 @@ public class ExResponseCommissionRegister extends ServerPacket
 	
 	private final int _result;
 	
+	/**
+	 * Creates a new instance of {@code ExResponseCommissionRegister}.<br>
+	 * This constructor sets the internal result value.
+	 * @param result The integer code representing the registration outcome.
+	 */
 	private ExResponseCommissionRegister(int result)
 	{
 		_result = result;

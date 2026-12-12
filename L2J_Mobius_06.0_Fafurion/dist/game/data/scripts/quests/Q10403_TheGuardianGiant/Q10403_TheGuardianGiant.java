@@ -84,6 +84,11 @@ public class Q10403_TheGuardianGiant extends Quest
 			}
 			case "33866-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

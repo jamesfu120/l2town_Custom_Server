@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client that a player has gained additional magical defense.<br>
+ * It is used to update the user information when {@code ArmorMagicalDefenceType} values change.
  * @author Atronic, Norvox
  */
 public class ExUserInfoAddMDefend extends ServerPacket
@@ -37,6 +39,12 @@ public class ExUserInfoAddMDefend extends ServerPacket
 	private final int _objectId;
 	private final Map<ArmorMagicalDefenceType, Integer> _stats;
 	
+	/**
+	 * This method initializes a packet to update magical defense stats.<br>
+	 * It extracts the object ID from the {@code Player}.<br>
+	 * It copies the current magical defense types into a new map.
+	 * @param player The {@code Player} whose statistics will be used to create the packet.
+	 */
 	public ExUserInfoAddMDefend(Player player)
 	{
 		_objectId = player.getObjectId();

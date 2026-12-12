@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Sweetest Venom (324)
+ */
 public class Q00324_SweetestVenom extends Quest
 {
 	// Item
@@ -63,7 +66,7 @@ public class Q00324_SweetestVenom extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30351-04.htm"))
+		if (event.equals("30351-04.htm") && st.isCreated() && (player.getLevel() >= 18))
 		{
 			st.startQuest();
 		}

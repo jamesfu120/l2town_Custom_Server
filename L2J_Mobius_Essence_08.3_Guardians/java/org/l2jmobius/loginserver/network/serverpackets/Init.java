@@ -24,18 +24,8 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * <pre>
- * Format: dd b dddd s
- * d: session id
- * d: protocol revision
- * b: 0x90 bytes : 0x80 bytes for the scrambled RSA public key
- *                 0x10 bytes at 0x00
- * d: unknow
- * d: unknow
- * d: unknow
- * d: unknow
- * s: blowfish key
- * </pre>
+ * This packet handles the initial handshake between the client and the server.<br>
+ * It contains the session ID, protocol revision, RSA public key, and the Blowfish key.
  */
 public class Init extends LoginServerPacket
 {
@@ -44,11 +34,23 @@ public class Init extends LoginServerPacket
 	private final byte[] _publicKey;
 	private final byte[] _blowfishKey;
 	
+	/**
+	 * Initializes a new {@code Init} packet using data from the provided client.<br>
+	 * This constructor extracts the public key, blowfish key, and session ID automatically.
+	 * @param client The {@code LoginClient} instance used to retrieve the required connection data.
+	 */
 	public Init(LoginClient client)
 	{
 		this(client.getScrambledModulus(), client.getBlowfishKey(), client.getSessionId());
 	}
 	
+	/**
+	 * Initializes a new {@code Init} packet.<br>
+	 * This constructor sets the required security keys and session identifier.
+	 * @param publickey The RSA public key as a {@code byte[]} array.
+	 * @param blowfishkey The Blowfish encryption key as a {@code byte[]} array.
+	 * @param sessionId The unique identifier for the current session.
+	 */
 	public Init(byte[] publickey, byte[] blowfishkey, int sessionId)
 	{
 		_sessionId = sessionId;

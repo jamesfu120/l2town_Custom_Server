@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.clandungeon.ExDungeonRankingMyInfo;
 
 /**
+ * This packet is sent by the client to request their own ranking information in a dungeon.<br>
+ * It allows the server to identify the player and return the relevant {@code ExDungeonRankingMyInfo} data.
  * @author Serenitty
  */
 public class RequestDungeonRankingMyInfo extends ClientPacket

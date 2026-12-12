@@ -31,8 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import quests.Q00241_PossessorOfAPreciousSoul1.Q00241_PossessorOfAPreciousSoul1;
 
 /**
- * Possessor Of A PreciousSoul part 2 (242)<br>
- * Original Jython script by disKret.
+ * Possessor Of A PreciousSoul part 2 (242)
  * @author Janiko, Joxit
  */
 public class Q00242_PossessorOfAPreciousSoul2 extends Quest
@@ -52,13 +51,13 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 	
 	// Items
 	private static final int VIRGILS_LETTER = 7677;
-	private static final int GOLDEN_HAIR = 7590;
 	private static final int ORB_OF_BINDING = 7595;
 	private static final int SORCERY_INGREDIENT = 7596;
 	private static final int CARADINE_LETTER = 7678;
 	
-	// Rewards
-	private static final int CHANCE_FOR_HAIR = 20;
+	// Misc
+	private static final int MIN_LEVEL = 60;
+	private static final int ORB_COUNT = 4;
 	
 	public Q00242_PossessorOfAPreciousSoul2()
 	{
@@ -66,7 +65,7 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 		addStartNpc(VIRGIL);
 		addTalkId(VIRGIL, KASSANDRA, OGMAR, MYSTERIOUS_KNIGHT, ANGEL_CORPSE, KALIS, MATILD, FALLEN_UNICORN, CORNERSTONE, PURE_UNICORN);
 		addKillId(RESTRAINER_OF_GLORY);
-		registerQuestItems(GOLDEN_HAIR, ORB_OF_BINDING, SORCERY_INGREDIENT);
+		registerQuestItems(ORB_OF_BINDING, SORCERY_INGREDIENT);
 	}
 	
 	@Override
@@ -75,7 +74,7 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 		final QuestState st = getQuestState(player, false);
 		if (st == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
 		if (!player.isSubClassActive())
@@ -83,105 +82,100 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 			return "no_sub.html";
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
-			case "31742-02.html":
+			case "virgil_q0242_03.html":
 			{
-				st.startQuest();
-				takeItems(player, VIRGILS_LETTER, -1);
+				final QuestState q241 = player.getQuestState(Q00241_PossessorOfAPreciousSoul1.class.getSimpleName());
+				if (st.isCreated() && (player.getLevel() >= MIN_LEVEL) && (q241 != null) && q241.isCompleted() && hasQuestItems(player, VIRGILS_LETTER))
+				{
+					st.startQuest();
+					takeItems(player, VIRGILS_LETTER, -1);
+					htmltext = event;
+				}
 				break;
 			}
-			case "31743-05.html":
+			case "kasandra_q0242_05.html":
 			{
 				if (st.isCond(1))
 				{
 					st.setCond(2, true);
+					htmltext = event;
 				}
 				break;
 			}
-			case "31744-02.html":
+			case "ogmar_q0242_02.html":
 			{
 				if (st.isCond(2))
 				{
 					st.setCond(3, true);
+					htmltext = event;
 				}
 				break;
 			}
-			case "31751-02.html":
+			case "mysterious_knight_q0242_02.html":
 			{
 				if (st.isCond(3))
 				{
 					st.setCond(4, true);
+					htmltext = event;
 				}
 				break;
 			}
-			case "30759-02.html":
+			case "witch_kalis_q0242_02.html":
 			{
 				if (st.isCond(6))
 				{
 					st.setCond(7, true);
+					htmltext = event;
 				}
 				break;
 			}
-			case "30738-02.html":
+			case "alchemist_matild_q0242_02.html":
 			{
 				if (st.isCond(7))
 				{
 					st.setCond(8, true);
 					giveItems(player, SORCERY_INGREDIENT, 1);
+					htmltext = event;
 				}
 				break;
 			}
-			case "30759-05.html":
+			case "witch_kalis_q0242_05.html":
 			{
 				if (st.isCond(8))
 				{
-					takeItems(player, GOLDEN_HAIR, -1);
 					takeItems(player, SORCERY_INGREDIENT, -1);
 					st.set("awaitsDrops", "1");
 					st.setCond(9, true);
 					st.set("cornerstones", "0");
+					htmltext = event;
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "PURE_UNICORN":
 			{
 				npc.getSpawn().stopRespawn();
 				npc.deleteMe();
-				final Npc pure = addSpawn(PURE_UNICORN, 85884, -76588, -3470, 30000);
-				startQuestTimer("FALLEN_UNICORN", 30000, pure, player);
-				return null;
+				startScriptTimer("FALLEN_UNICORN", 30000, addSpawn(PURE_UNICORN, 85884, -76588, -3470, 30000), player);
+				return;
 			}
 			case "FALLEN_UNICORN":
 			{
-				final Npc fallen = addSpawn(FALLEN_UNICORN, 85884, -76588, -3470, 0);
-				fallen.getSpawn().startRespawn();
-				return null;
+				addSpawn(FALLEN_UNICORN, 85884, -76588, -3470, 0).getSpawn().startRespawn();
+				return;
 			}
-		}
-		
-		return event;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, "awaitsDrops", "1");
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		final QuestState st = getQuestState(partyMember, false);
-		if (st.isCond(9) && (getQuestItemsCount(partyMember, ORB_OF_BINDING) < 4))
-		{
-			giveItems(partyMember, ORB_OF_BINDING, 1);
-			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-		
-		if (getQuestItemsCount(partyMember, ORB_OF_BINDING) >= 4)
-		{
-			st.unset("awaitsDrops");
 		}
 	}
 	
@@ -207,27 +201,22 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 						final QuestState qs = player.getQuestState(Q00241_PossessorOfAPreciousSoul1.class.getSimpleName());
 						if ((qs != null) && qs.isCompleted())
 						{
-							htmltext = (player.isSubClassActive() && (player.getLevel() >= 60)) ? "31742-01.htm" : "31742-00.htm";
+							htmltext = (player.isSubClassActive() && (player.getLevel() >= MIN_LEVEL)) ? "virgil_q0242_01.htm" : "virgil_q0242_02.htm";
 						}
 						break;
 					}
 					case State.STARTED:
 					{
-						switch (st.getCond())
+						if (st.isCond(1))
 						{
-							case 1:
-							{
-								htmltext = "31742-03.html";
-								break;
-							}
-							case 11:
-							{
-								htmltext = "31742-04.html";
-								giveItems(player, CARADINE_LETTER, 1);
-								addExpAndSp(player, 455764, 0);
-								st.exitQuest(false, true);
-								break;
-							}
+							htmltext = "virgil_q0242_04.html";
+						}
+						else if (st.isCond(11))
+						{
+							htmltext = "virgil_q0242_06.html";
+							giveItems(player, CARADINE_LETTER, 1);
+							addExpAndSp(player, 455764, 0);
+							st.exitQuest(false, true);
 						}
 						break;
 					}
@@ -245,17 +234,17 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 				{
 					case 1:
 					{
-						htmltext = "31743-01.html";
+						htmltext = "kasandra_q0242_01.html";
 						break;
 					}
 					case 2:
 					{
-						htmltext = "31743-06.html";
+						htmltext = "kasandra_q0242_06.html";
 						break;
 					}
 					case 11:
 					{
-						htmltext = "31743-07.html";
+						htmltext = "kasandra_q0242_07.html";
 						break;
 					}
 				}
@@ -263,18 +252,13 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 			}
 			case OGMAR:
 			{
-				switch (st.getCond())
+				if (st.isCond(2))
 				{
-					case 2:
-					{
-						htmltext = "31744-01.html";
-						break;
-					}
-					case 3:
-					{
-						htmltext = "31744-03.html";
-						break;
-					}
+					htmltext = "ogmar_q0242_01.html";
+				}
+				else if (st.isCond(3))
+				{
+					htmltext = "ogmar_q0242_03.html";
 				}
 				break;
 			}
@@ -284,26 +268,23 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 				{
 					case 3:
 					{
-						htmltext = "31751-01.html";
+						htmltext = "mysterious_knight_q0242_01.html";
 						break;
 					}
 					case 4:
 					{
-						htmltext = "31751-03.html";
+						htmltext = "mysterious_knight_q0242_03.html";
 						break;
 					}
 					case 5:
 					{
-						if (hasQuestItems(player, GOLDEN_HAIR))
-						{
-							st.setCond(6, true);
-							htmltext = "31751-04.html";
-						}
+						st.setCond(6, true);
+						htmltext = "mysterious_knight_q0242_04.html";
 						break;
 					}
 					case 6:
 					{
-						htmltext = "31751-05.html";
+						htmltext = "mysterious_knight_q0242_05.html";
 						break;
 					}
 				}
@@ -311,28 +292,26 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 			}
 			case ANGEL_CORPSE:
 			{
-				switch (st.getCond())
+				if (st.isCond(4))
 				{
-					case 4:
+					// Retail yields the hair on the third corpse searched, not on a roll.
+					npc.doDie(npc);
+					final int corpses = st.getInt("corpses") + 1;
+					if (corpses < 3)
 					{
-						npc.doDie(npc);
-						if (CHANCE_FOR_HAIR >= getRandom(100))
-						{
-							giveItems(player, GOLDEN_HAIR, 1);
-							st.setCond(5, true);
-							htmltext = "31752-01.html";
-						}
-						else
-						{
-							htmltext = "31752-02.html";
-						}
-						break;
+						st.set("corpses", Integer.toString(corpses));
+						htmltext = "dead_angel_q0242_01.html";
 					}
-					case 5:
+					else
 					{
-						htmltext = "31752-02.html";
-						break;
+						st.unset("corpses");
+						st.setCond(5, true);
+						htmltext = "dead_angel_q0242_02.html";
 					}
+				}
+				else if (st.isCond(5))
+				{
+					htmltext = "dead_angel_q0242_01.html";
 				}
 				break;
 			}
@@ -342,25 +321,25 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 				{
 					case 6:
 					{
-						htmltext = "30759-01.html";
+						htmltext = "witch_kalis_q0242_01.html";
 						break;
 					}
 					case 7:
 					{
-						htmltext = "30759-03.html";
+						htmltext = "witch_kalis_q0242_03.html";
 						break;
 					}
 					case 8:
 					{
 						if (hasQuestItems(player, SORCERY_INGREDIENT))
 						{
-							htmltext = "30759-04.html";
+							htmltext = "witch_kalis_q0242_04.html";
 						}
 						break;
 					}
 					case 9:
 					{
-						htmltext = "30759-06.html";
+						htmltext = "witch_kalis_q0242_06.html";
 						break;
 					}
 				}
@@ -368,86 +347,95 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 			}
 			case MATILD:
 			{
-				switch (st.getCond())
+				if (st.isCond(7))
 				{
-					case 7:
-					{
-						htmltext = "30738-01.html";
-						break;
-					}
-					case 8:
-					{
-						htmltext = "30738-03.html";
-						break;
-					}
+					htmltext = "alchemist_matild_q0242_01.html";
+				}
+				else if (st.isCond(8))
+				{
+					htmltext = "alchemist_matild_q0242_03.html";
 				}
 				break;
 			}
 			case CORNERSTONE:
 			{
-				if (st.isCond(9))
+				if (!st.isCond(9))
 				{
-					if (hasQuestItems(player, ORB_OF_BINDING))
-					{
-						htmltext = "31748-02.html";
-						takeItems(player, ORB_OF_BINDING, 1);
-						npc.doDie(npc);
-						
-						st.set("cornerstones", Integer.toString(st.getInt("cornerstones") + 1));
-						if (st.getInt("cornerstones") == 4)
-						{
-							st.setCond(10);
-						}
-						
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						npc.setTarget(player);
-						npc.doCast(SkillData.getInstance().getSkill(4546, 1));
-					}
-					else
-					{
-						htmltext = "31748-01.html";
-					}
+					break;
 				}
+				
+				if (!hasQuestItems(player, ORB_OF_BINDING))
+				{
+					htmltext = "holding_cornerstone_q0242_01.html";
+					break;
+				}
+				
+				htmltext = "holding_cornerstone_q0242_03.html";
+				takeItems(player, ORB_OF_BINDING, 1);
+				npc.doDie(npc);
+				
+				final int cornerstones = st.getInt("cornerstones") + 1;
+				st.set("cornerstones", Integer.toString(cornerstones));
+				if (cornerstones == ORB_COUNT)
+				{
+					st.setCond(10);
+				}
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+				npc.setTarget(player);
+				npc.doCast(SkillData.getInstance().getSkill(4546, 1));
 				break;
 			}
 			case FALLEN_UNICORN:
 			{
-				switch (st.getCond())
+				if (st.isCond(9))
 				{
-					case 9:
-					{
-						htmltext = "31746-01.html";
-						break;
-					}
-					case 10:
-					{
-						htmltext = "31746-02.html";
-						startQuestTimer("PURE_UNICORN", 3000, npc, player);
-						break;
-					}
+					htmltext = "fallen_unicorn_q0242_01.html";
+				}
+				else if (st.isCond(10))
+				{
+					htmltext = "fallen_unicorn_q0242_02.html";
+					startScriptTimer("PURE_UNICORN", 3000, npc, player);
 				}
 				break;
 			}
 			case PURE_UNICORN:
 			{
-				switch (st.getCond())
+				if (st.isCond(10))
 				{
-					case 10:
-					{
-						st.setCond(11, true);
-						htmltext = "31747-01.html";
-						break;
-					}
-					case 11:
-					{
-						htmltext = "31747-02.html";
-						break;
-					}
+					st.setCond(11, true);
+					htmltext = "white_unicorn_q0242_01.html";
+				}
+				else if (st.isCond(11))
+				{
+					htmltext = "white_unicorn_q0242_02.html";
 				}
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player partyMember = getRandomPartyMember(player, "awaitsDrops", "1");
+		if ((partyMember == null) || !partyMember.isSubClassActive())
+		{
+			return;
+		}
+		
+		final QuestState st = getQuestState(partyMember, false);
+		if (st.isCond(9) && (getQuestItemsCount(partyMember, ORB_OF_BINDING) < ORB_COUNT))
+		{
+			giveItems(partyMember, ORB_OF_BINDING, 1);
+			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+		
+		if (getQuestItemsCount(partyMember, ORB_OF_BINDING) >= ORB_COUNT)
+		{
+			st.unset("awaitsDrops");
+		}
 	}
 }

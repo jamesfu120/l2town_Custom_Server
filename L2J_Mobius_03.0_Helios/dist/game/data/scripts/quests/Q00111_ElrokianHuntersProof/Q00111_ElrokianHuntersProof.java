@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00111_ElrokianHuntersProof;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Elrokian Hunter's Proof (111)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00111_ElrokianHuntersProof extends Quest
 {
@@ -99,35 +103,40 @@ public class Q00111_ElrokianHuntersProof extends Quest
 		
 		switch (event)
 		{
-			case "32113-02.htm":
-			case "32113-05.htm":
-			case "32113-04.html":
-			case "32113-10.html":
-			case "32113-11.html":
-			case "32113-12.html":
-			case "32113-13.html":
-			case "32113-14.html":
-			case "32113-18.html":
-			case "32113-19.html":
-			case "32113-20.html":
-			case "32113-21.html":
-			case "32113-22.html":
-			case "32113-23.html":
-			case "32113-24.html":
-			case "32115-08.html":
-			case "32116-03.html":
+			case "marquez_q0111_03.htm":
+			case "marquez_q0111_04.htm":
+			case "marquez_q0111_05a.html":
+			case "marquez_q0111_08.html":
+			case "marquez_q0111_09.html":
+			case "marquez_q0111_10.html":
+			case "marquez_q0111_11.html":
+			case "marquez_q0111_12.html":
+			case "marquez_q0111_16.html":
+			case "marquez_q0111_17.html":
+			case "marquez_q0111_18.html":
+			case "marquez_q0111_19.html":
+			case "marquez_q0111_20.html":
+			case "marquez_q0111_21.html":
+			case "marquez_q0111_22.html":
+			case "asama_q0111_08.html":
+			case "kirikachin_q0111_03.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "32113-03.html":
+			case "marquez_q0111_05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setMemoState(1);
 				htmltext = event;
 				break;
 			}
-			case "32113-15.html":
+			case "marquez_q0111_13.html":
 			{
 				if (qs.isMemoState(3))
 				{
@@ -137,7 +146,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 				}
 				break;
 			}
-			case "32113-25.html":
+			case "marquez_q0111_23.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -148,7 +157,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 				}
 				break;
 			}
-			case "32115-03.html":
+			case "asama_q0111_03.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -158,7 +167,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 				}
 				break;
 			}
-			case "32115-06.html":
+			case "asama_q0111_06.html":
 			{
 				if (qs.isMemoState(9))
 				{
@@ -169,7 +178,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 				}
 				break;
 			}
-			case "32115-09.html":
+			case "asama_q0111_09.html":
 			{
 				if (qs.isMemoState(10))
 				{
@@ -179,7 +188,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 				}
 				break;
 			}
-			case "32116-04.html":
+			case "kirikachin_q0111_05.html":
 			{
 				if (qs.isMemoState(7))
 				{
@@ -189,7 +198,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 				}
 				break;
 			}
-			case "32116-07.html":
+			case "kirikachin_q0111_07.html":
 			{
 				if (qs.isMemoState(8))
 				{
@@ -199,15 +208,15 @@ public class Q00111_ElrokianHuntersProof extends Quest
 				}
 				break;
 			}
-			case "32116-10.html":
+			case "kirikachin_q0111_10.html":
 			{
 				if (qs.isMemoState(12) && hasQuestItems(player, PRACTICE_ELROKIAN_TRAP))
 				{
 					takeItems(player, PRACTICE_ELROKIAN_TRAP, -1);
 					giveItems(player, ELROKIAN_TRAP, 1);
 					giveItems(player, TRAP_STONE, 100);
-					giveAdena(player, 1071691, true);
-					addExpAndSp(player, 553524, 55538);
+					giveAdena(player, 1702800, true);
+					addExpAndSp(player, 19973970, 4793);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -216,27 +225,6 @@ public class Q00111_ElrokianHuntersProof extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
-		if (qs != null)
-		{
-			final ItemChanceHolder item = MOBS_DROP_CHANCES.get(npc.getId());
-			if (item.getCount() == qs.getMemoState())
-			{
-				if (qs.isCond(4) && giveItemRandomly(qs.getPlayer(), npc, item.getId(), 1, 50, item.getChance(), true))
-				{
-					qs.setCond(5);
-				}
-				else if (qs.isCond(10) && giveItemRandomly(qs.getPlayer(), npc, item.getId(), 1, 10, item.getChance(), true) && (getQuestItemsCount(qs.getPlayer(), ORNITHOMINUS_CLAW) >= 10) && (getQuestItemsCount(qs.getPlayer(), DEINONYCHUS_BONE) >= 10) && (getQuestItemsCount(qs.getPlayer(), PACHYCEPHALOSAURUS_SKIN) >= 10))
-				{
-					qs.setCond(11);
-				}
-			}
-		}
 	}
 	
 	@Override
@@ -258,7 +246,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 			{
 				if (npc.getId() == MARQUEZ)
 				{
-					htmltext = (player.getLevel() >= MIN_LEVEL) ? "32113-01.htm" : "32113-06.html";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "marquez_q0111_01.htm" : "marquez_q0111_02.html";
 				}
 				break;
 			}
@@ -272,59 +260,59 @@ public class Q00111_ElrokianHuntersProof extends Quest
 						{
 							case 1:
 							{
-								htmltext = "32113-07.html";
+								htmltext = "marquez_q0111_06.html";
 								break;
 							}
 							case 2:
 							{
-								htmltext = "32113-08.html";
+								htmltext = "marquez_q0111_06a.html";
 								break;
 							}
 							case 3:
 							{
-								htmltext = "32113-09.html";
+								htmltext = "marquez_q0111_07.html";
 								break;
 							}
 							case 4:
 							{
 								if (getQuestItemsCount(player, DIARY_FRAGMENT) < 50)
 								{
-									htmltext = "32113-16.html";
+									htmltext = "marquez_q0111_14.html";
 								}
 								else
 								{
 									takeItems(player, DIARY_FRAGMENT, -1);
 									qs.setMemoState(5);
-									htmltext = "32113-17.html";
+									htmltext = "marquez_q0111_15.html";
 								}
 								break;
 							}
 							case 5:
 							{
-								htmltext = "32113-26.html";
+								htmltext = "marquez_q0111_15a.html";
 								break;
 							}
 							case 6:
 							{
-								htmltext = "32113-27.html";
+								htmltext = "marquez_q0111_24.html";
 								break;
 							}
 							case 7:
 							case 8:
 							{
-								htmltext = "32113-28.html";
+								htmltext = "marquez_q0111_25.html";
 								break;
 							}
 							case 9:
 							{
-								htmltext = "32113-29.html";
+								htmltext = "marquez_q0111_26.html";
 								break;
 							}
 							case 10:
 							case 11:
 							case 12:
 							{
-								htmltext = "32113-30.html";
+								htmltext = "marquez_q0111_27.html";
 								break;
 							}
 						}
@@ -336,15 +324,15 @@ public class Q00111_ElrokianHuntersProof extends Quest
 						{
 							qs.setCond(2, true);
 							qs.setMemoState(2);
-							htmltext = "32114-01.html";
+							htmltext = "mushika_q0111_01.html";
 						}
 						else if ((qs.getMemoState() > 1) && (qs.getMemoState() < 10))
 						{
-							htmltext = "32114-02.html";
+							htmltext = "mushika_q0111_02.html";
 						}
 						else
 						{
-							htmltext = "32114-03.html";
+							htmltext = "mushika_q0111_03.html";
 						}
 						break;
 					}
@@ -354,12 +342,12 @@ public class Q00111_ElrokianHuntersProof extends Quest
 						{
 							case 1:
 							{
-								htmltext = "32115-01.html";
+								htmltext = "asama_q0111_01.html";
 								break;
 							}
 							case 2:
 							{
-								htmltext = "32115-02.html";
+								htmltext = "asama_q0111_02.html";
 								break;
 							}
 							case 3:
@@ -369,24 +357,24 @@ public class Q00111_ElrokianHuntersProof extends Quest
 							case 7:
 							case 8:
 							{
-								htmltext = "32115-04.html";
+								htmltext = "asama_q0111_04.html";
 								break;
 							}
 							case 9:
 							{
-								htmltext = "32115-05.html";
+								htmltext = "asama_q0111_05.html";
 								break;
 							}
 							case 10:
 							{
-								htmltext = "32115-07.html";
+								htmltext = "asama_q0111_07.html";
 								break;
 							}
 							case 11:
 							{
 								if ((getQuestItemsCount(player, ORNITHOMINUS_CLAW) < 10) || (getQuestItemsCount(player, DEINONYCHUS_BONE) < 10) || (getQuestItemsCount(player, PACHYCEPHALOSAURUS_SKIN) < 10))
 								{
-									htmltext = "32115-10.html";
+									htmltext = "asama_q0111_10.html";
 								}
 								else
 								{
@@ -396,13 +384,13 @@ public class Q00111_ElrokianHuntersProof extends Quest
 									takeItems(player, ORNITHOMINUS_CLAW, -1);
 									takeItems(player, DEINONYCHUS_BONE, -1);
 									takeItems(player, PACHYCEPHALOSAURUS_SKIN, -1);
-									htmltext = "32115-11.html";
+									htmltext = "asama_q0111_11.html";
 								}
 								break;
 							}
 							case 12:
 							{
-								htmltext = "32115-12.html";
+								htmltext = "asama_q0111_12.html";
 								break;
 							}
 						}
@@ -418,7 +406,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 							case 4:
 							case 5:
 							{
-								htmltext = "32116-01.html";
+								htmltext = "kirikachin_q0111_01.html";
 								break;
 							}
 							case 6:
@@ -428,30 +416,30 @@ public class Q00111_ElrokianHuntersProof extends Quest
 									qs.setMemoState(7);
 									qs.setCond(7, true);
 									takeItems(player, EXPEDITION_MEMBERS_LETTER, -1);
-									htmltext = "32116-02.html";
+									htmltext = "kirikachin_q0111_02.html";
 								}
 								break;
 							}
 							case 7:
 							{
-								htmltext = "32116-05.html";
+								htmltext = "kirikachin_q0111_04.html";
 								break;
 							}
 							case 8:
 							{
-								htmltext = "32116-06.html";
+								htmltext = "kirikachin_q0111_06.html";
 								break;
 							}
 							case 9:
 							case 10:
 							case 11:
 							{
-								htmltext = "32116-08.html";
+								htmltext = "kirikachin_q0111_08.html";
 								break;
 							}
 							case 12:
 							{
-								htmltext = "32116-09.html";
+								htmltext = "kirikachin_q0111_09.html";
 								break;
 							}
 						}
@@ -463,5 +451,29 @@ public class Q00111_ElrokianHuntersProof extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final ItemChanceHolder item = MOBS_DROP_CHANCES.get(npc.getId());
+		if (item.getCount() == qs.getMemoState())
+		{
+			final Player member = qs.getPlayer();
+			if (qs.isCond(4) && giveItemRandomly(member, npc, item.getId(), 1, 50, item.getChance(), true))
+			{
+				qs.setCond(5);
+			}
+			else if (qs.isCond(10) && giveItemRandomly(member, npc, item.getId(), 1, 10, item.getChance(), true) && (getQuestItemsCount(member, ORNITHOMINUS_CLAW) >= 10) && (getQuestItemsCount(member, DEINONYCHUS_BONE) >= 10) && (getQuestItemsCount(member, PACHYCEPHALOSAURUS_SKIN) >= 10))
+			{
+				qs.setCond(11);
+			}
+		}
 	}
 }

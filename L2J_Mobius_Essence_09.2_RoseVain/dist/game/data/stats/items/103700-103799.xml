@@ -428,6 +428,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40605" level="1" /> <!-- Orbis Temple's Time Stone -->
+		</skills>
 	</item>
 	<item id="103740" name="+2 Rare Accessory Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -515,6 +518,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40606" level="1" /> <!-- Scroll: Boost Attack (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103748" name="Scroll: Boost Attack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Atk. +100. M. Atk. +100. Max MP +100. Skill MP Consumption -3%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -526,6 +532,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40607" level="1" /> <!-- Scroll: Boost Attack (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103749" name="Scroll: Boost Defense (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Def. +200. M. Def. +200. All received Critical Damage -50. Acquired XP/ SP +10%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -537,6 +546,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40608" level="1" /> <!-- Scroll: Boost Defense (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103750" name="Scroll: Boost Defense (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Def. +200. M. Def. +200. All received Critical Damage -50. Acquired XP/ SP +10%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -548,6 +560,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40609" level="1" /> <!-- Scroll: Boost Defense (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103751" name="XP Growth Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Acquired XP/ SP +30%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -559,6 +574,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40610" level="1" /> <!-- XP Growth Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103752" name="XP Growth Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Acquired XP/ SP +30%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -570,6 +588,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40611" level="1" /> <!-- XP Growth Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103753" name="Not Available - Life Control Tower's Scroll of Blessing (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.etc_aidcharm_cancel_valbreath_i00" />
@@ -601,6 +622,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40614" level="1" /> <!-- Einhasad's Blessing Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103756" name="Einhasad's Blessing Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Acquired XP +50%. Acquired SP +50%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. <font color=ff6666>(When used with Einhasad's Protection, Dandy's Home Run Ball, Dandy's Golden Ball, a more powerful effect is active.)</font> -->
@@ -612,6 +636,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40615" level="1" /> <!-- Einhasad's Blessing Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103757" name="Not Available - Berserker's Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.bereserker_scroll_i00" />
@@ -622,6 +649,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40616" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103758" name="Not Available - Berserker's Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.bereserker_scroll_i00" />
@@ -632,6 +662,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40617" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103759" name="Stable Scroll: Enchant Rare Accessories (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A scroll for safe enchantment of rare accessories starting from +4. <font color=eeaa22><Enchant success rate></font>. 4 → 5: 0.1%. 5 → 6: 0.1%. <font color=eeaa22>In case of failure, the item's enchant value remains the same. <Only for rare accessories enchanted to +4 and higher.></font>. <font color=ff6666>Cannot be used for mass enchanting. Additional enhancement effects cannot be used.</font> -->
@@ -643,6 +676,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40448" level="1" /> <!-- Stable Scroll: Enchant Rare Accessories -->
+		</skills>
 	</item>
 	<item id="103760" name="Stable Scroll: Enchant Rare Accessories (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A scroll for safe enchantment of rare accessories starting from +4. <font color=eeaa22><Enchant success rate></font>. 4 → 5: 0.1%. 5 → 6: 0.1%. <font color=eeaa22>In case of failure, the item's enchant value remains the same. <Only for rare accessories enchanted to +4 and higher.></font>. <font color=ff6666>Cannot be used for mass enchanting. Additional enhancement effects cannot be used.</font> -->
@@ -654,6 +690,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40448" level="1" /> <!-- Stable Scroll: Enchant Rare Accessories -->
+		</skills>
 	</item>
 	<item id="103761" name="Package: Rare - Heroic Frintezza Doll Summon Coupon (Sealed)" type="EtcItem">
 		<!-- Double-click to obtain various items. <font color=ff6666>Note!</font>. The summon coupon package can be traded, but its contents are <font color=ff6666>unexchangeable</font>. -->

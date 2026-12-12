@@ -80,10 +80,11 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -120,6 +121,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>13688</power>
@@ -155,6 +157,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>13688</power>
@@ -244,7 +247,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-2</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-2</specialLevel>
 		<stayAfterDeath>true</stayAfterDeath>
 		<effects>
@@ -268,7 +272,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-2</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-2</specialLevel>
 	</skill>
 	<skill id="6409" toLevel="1" name="Reptilikon's Earthquake">
@@ -317,7 +322,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9125</power>
@@ -403,7 +408,7 @@
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<specialLevel>-1</specialLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9125</power>
@@ -469,6 +474,7 @@
 		<mpConsume>88</mpConsume>
 		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="ManaDamOverTime">
 				<power>4</power>
@@ -503,6 +509,7 @@
 		<mpConsume>88</mpConsume>
 		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="ManaDamOverTime">
 				<power>4</power>
@@ -537,6 +544,7 @@
 		<mpConsume>88</mpConsume>
 		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>69</power>
@@ -642,7 +650,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<mpConsume>121</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>2738</power>
@@ -750,12 +758,13 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>110</mpConsume>
-		<trait>HOLD</trait>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="Hp">
 				<amount>90</amount>
@@ -780,7 +789,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -810,7 +820,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<effects>
 			<effect name="HealPercent">
 				<power>30</power>
@@ -952,6 +963,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
+		<trait>DEBILITATION</trait>
 		<targetConditions>
 			<condition name="OpCheckClassList">
 				<classIds>
@@ -1017,6 +1029,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DamOverTimePercent">
 				<power>0.05</power>
@@ -1069,7 +1082,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1104,7 +1117,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="6439" toLevel="1" name="Inspiration of Wisdom">
 		<!-- none. Inflicted status: Infection (Bleed, Poison). -->
@@ -1123,7 +1136,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DefenceTrait">
 				<BLUNT>95</BLUNT>
@@ -1158,7 +1171,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DefenceTrait">
 				<BOW>99</BOW>
@@ -1193,7 +1206,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DefenceTrait">
 				<BLUNT>95</BLUNT>
@@ -1228,7 +1241,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<specialLevel>-1</specialLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PveMagicalSkillDamageBonus">
 				<amount>100</amount>
@@ -1253,7 +1266,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<specialLevel>-1</specialLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PvePhysicalAttackDamageBonus">
 				<amount>100</amount>
@@ -1282,7 +1295,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<specialLevel>-1</specialLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PvePhysicalAttackDamageBonus">
 				<amount>100</amount>

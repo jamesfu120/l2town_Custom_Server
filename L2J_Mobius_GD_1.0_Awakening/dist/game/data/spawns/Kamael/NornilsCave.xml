@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="NornilsCave">
+		<group>
+			<npc id="32255" x="-79624" y="55755" z="-4886" heading="49152" respawnTime="60sec" /> <!-- Icon of the Past -->
+			<npc id="32256" x="-88066" y="55755" z="-4500" heading="49152" respawnTime="60sec" /> <!-- Icon of the Present -->
+			<npc id="32257" x="-88453" y="51531" z="-4403" heading="49152" respawnTime="60sec" /> <!-- Icon of the Future -->
+		</group>
+	</spawn>
+</list>

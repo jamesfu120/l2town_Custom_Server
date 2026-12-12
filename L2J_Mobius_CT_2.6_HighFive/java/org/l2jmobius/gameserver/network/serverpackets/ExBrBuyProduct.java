@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the purchase of a product from an Exchange Broker.<br>
+ * It informs the client about the result of the transaction.
  * @author Mobius
  */
 public class ExBrBuyProduct extends ServerPacket
@@ -39,6 +41,11 @@ public class ExBrBuyProduct extends ServerPacket
 	
 	private final int _result;
 	
+	/**
+	 * This constructor initializes the {@code ExBrBuyProduct} packet.<br>
+	 * It sets the final result code for the purchase attempt.
+	 * @param result The integer status code returned by the server.
+	 */
 	public ExBrBuyProduct(int result)
 	{
 		_result = result;

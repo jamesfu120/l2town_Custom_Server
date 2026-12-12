@@ -104,6 +104,11 @@ public class Q10710_LifeEnergyRepository extends Quest
 			}
 			case "33867-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

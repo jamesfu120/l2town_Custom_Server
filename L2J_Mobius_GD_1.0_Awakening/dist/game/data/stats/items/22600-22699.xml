@@ -1,0 +1,868 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
+	<item id="22600" name="Mysterious Spiritshot Large Pack (C-Grade)" type="EtcItem">
+		<!-- Wrapped Pack containing 10,000 Mysterious Spiritshots C-Grade. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_spiritshot_c_i00" />
+		<set name="weight" val="1000" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22491" level="10" /> <!-- Mysterious Spiritshot c 10000 -->
+		</skills>
+	</item>
+	<item id="22601" name="Mysterious Spiritshot Pack (C-Grade)" type="EtcItem">
+		<!-- Wrapped Pack containing 5,000 Mysterious Spiritshots C-Grade. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_spiritshot_c_i00" />
+		<set name="weight" val="1000" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22492" level="5" /> <!-- Mysterious Spiritshot c 5000 -->
+		</skills>
+	</item>
+	<item id="22602" name="Mysterious Spiritshot Large Pack (B-Grade)" type="EtcItem">
+		<!-- Wrapped Pack containing 10,000 Mysterious Spiritshots B-Grade. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_spiritshot_b_i00" />
+		<set name="weight" val="1000" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22493" level="10" /> <!-- Mysterious Spiritshot b 10000 -->
+		</skills>
+	</item>
+	<item id="22603" name="Mysterious Spiritshot Pack (B-Grade)" type="EtcItem">
+		<!-- Wrapped Pack containing 5,000 Mysterious Spiritshots B-Grade. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_spiritshot_b_i00" />
+		<set name="weight" val="1000" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22494" level="5" /> <!-- Mysterious Spiritshot b 5000 -->
+		</skills>
+	</item>
+	<item id="22604" name="Mysterious Spiritshot Large Pack (A-Grade)" type="EtcItem">
+		<!-- Wrapped Pack containing 10,000 Mysterious Spiritshots A-Grade. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_spiritshot_a_i00" />
+		<set name="weight" val="1000" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22495" level="10" /> <!-- Mysterious Spiritshot a 10000 -->
+		</skills>
+	</item>
+	<item id="22605" name="Mysterious Spiritshot Pack (A-Grade)" type="EtcItem">
+		<!-- Wrapped Pack containing 5,000 Mysterious Spiritshots A-Grade. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_spiritshot_a_i00" />
+		<set name="weight" val="1000" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22496" level="5" /> <!-- Mysterious Spiritshot a 5000 -->
+		</skills>
+	</item>
+	<item id="22606" name="Mysterious Spiritshot Large Pack (S-Grade)" type="EtcItem">
+		<!-- Wrapped Pack containing 10,000 Mysterious Spiritshots S-Grade. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_spiritshot_s_i00" />
+		<set name="weight" val="1000" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22497" level="10" /> <!-- Mysterious Spiritshot s 10000 -->
+		</skills>
+	</item>
+	<item id="22607" name="Mysterious Spiritshot Pack (S-Grade)" type="EtcItem">
+		<!-- Wrapped Pack containing 5,000 Mysterious Spiritshots S-Grade. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_spiritshot_s_i00" />
+		<set name="weight" val="1000" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="PAPER" />
+		<capsuled_items>
+			<item id="21856" min="5000" max="5000" chance="100" /> <!-- Mysterious Spiritshot (S-Grade) -->
+		</capsuled_items>
+	</item>
+	<item id="22608" name="Vitality Maintaining Potion (30 Minutes) 2-Unit Pack" type="EtcItem">
+		<!-- Wrapped pack containing 2 Vitality Replenishing Potions. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="21251" min="2" max="2" chance="100" /> <!-- Vitality Maintaining Potion (30 Minutes) -->
+		</capsuled_items>
+	</item>
+	<item id="22609" name="Vitality Maintaining Potion (30 Minutes) 4-Unit Pack" type="EtcItem">
+		<!-- Wrapped pack containing 4 Vitality Replenishing Potions. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="21251" min="4" max="4" chance="100" /> <!-- Vitality Maintaining Potion (30 Minutes) -->
+		</capsuled_items>
+	</item>
+	<item id="22610" name="Luxury Cocktail" type="EtcItem">
+		<!-- Dimensional Item. Luxury Cocktail that contains the flavors of many rare fruits. When consumed, you will feel the effects of Horn Melody Lvl 1, Pipe Organ Melody Lvl 1, Guitar Melody Lvl 1, Harp Melody Lvl 1 and Lute Melody Lvl 1 for 30 minutes. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.etc_fruit_cocktail_i00" />
+		<set name="weight" val="5" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="for_npc" val="true" />
+		<set name="reuse_delay" val="3000" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<skills>
+			<skill id="9200" level="1" /> <!-- Elixir: Lute Melody -->
+			<skill id="9201" level="1" /> <!-- Elixir: Pipe Organ Melody -->
+			<skill id="9202" level="1" /> <!-- Elixir: Guitar Melody -->
+			<skill id="9203" level="1" /> <!-- Elixir: Harp Melody -->
+			<skill id="9198" level="1" /> <!-- Elixir: Horn Melody -->
+		</skills>
+	</item>
+	<item id="22611" name="New Lineage II Awakening Party Cloak" type="Armor">
+		<!-- Beautiful white cloak. Provided to celebrate the New Lineage II Awakening Party. Can be equipped only when the cloak slot is open. Cannot be exchanged or dropped. Can be destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.Icon.7anni_cloack_i02" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="bodypart" val="back" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="220" />
+		<set name="material" val="CLOTH" />
+		<conditions msgId="2453">
+			<player cloakStatus="true" />
+		</conditions>
+		<conditions>
+			<player level="80" />
+		</conditions>
+		<stats>
+			<stat type="pDef">25</stat>
+			<stat type="fireRes">7</stat>
+			<stat type="waterRes">7</stat>
+			<stat type="windRes">7</stat>
+			<stat type="earthRes">7</stat>
+			<stat type="holyRes">7</stat>
+			<stat type="darkRes">7</stat>
+		</stats>
+	</item>
+	<item id="22612" name="Rune of XP 30% 3-Hour Pack" type="EtcItem">
+		<!-- Dimentional Item Pack. A pack containing Rune of XP 30% (3-hour limited period). Can be dropped, registered to a private store, or destroyed. Cannot be dropped. Can be stored in a private warehouse. Cannot be exchanged once the pack is open. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="weight" val="100" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="20572" min="1" max="1" chance="100" /> <!-- Rune of XP 30% - 3-Hour Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="22613" name="Rune of XP 30% 1-Hour Pack" type="EtcItem">
+		<!-- Dimentional Item Pack. A pack containing Rune of XP 30% (1-hour limited period). Can be dropped, registered to a private store, or destroyed. Cannot be dropped. Can be stored in a private warehouse. Cannot be exchanged once the pack is open. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="weight" val="100" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="21084" min="1" max="1" chance="100" /> <!-- Rune of XP 30% - 1-Hour Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="22614" name="Rune of XP 50% 1-Hour Pack" type="EtcItem">
+		<!-- Dimentional Item Pack. A pack containing Rune of XP 50% (1-hour limited period). Can be dropped, registered to a private store, or destroyed. Cannot be dropped. Can be stored in a private warehouse. Cannot be exchanged once the pack is open. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="weight" val="100" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="22334" min="1" max="1" chance="100" /> <!-- Rune of XP 50% - 1-Hour Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="22615" name="Extra Entrance Pass - Rim Kamaloka" type="EtcItem">
+		<!-- An entrance pass that lets you enter Rim Kamaloka two more times. Can cancel the limit on entrance if used while a limit on entrance to Rim Kamaloka is in effect. Can only be used once a day outside the instance. After use, the effect disappears when the instance resets. Can be exchanged, registered to a private store, or destroyed. Cannot be dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.ticket_i00" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="weight" val="5" />
+		<set name="reuse_delay" val="86400000" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22499" level="1" /> <!-- Additional Pass - Rim Kamaloka -->
+		</skills>
+	</item>
+	<item id="22616" name="Jewelry Pack (A-Grade) - 30-Day" type="EtcItem">
+		<!-- Wrapped Pack containing an A-Grade Jewelry Set of Fortune that can be used for 30 days. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="reuse_delay" val="3000" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="14966" min="2" max="2" chance="100" /> <!-- Majestic Earring of Fortune - 30-Day Limited Period -->
+			<item id="14967" min="1" max="1" chance="100" /> <!-- Majestic Necklace of Fortune - 30-Day Limited Period -->
+			<item id="14968" min="2" max="2" chance="100" /> <!-- Majestic Ring of Fortune - 30-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="22617" name="Jewelry Pack (B-Grade) - 30-Day" type="EtcItem">
+		<!-- Wrapped Pack containing a B-Grade Jewelry Set of Fortune that can be used for 30 days. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="reuse_delay" val="3000" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="14970" min="1" max="1" chance="100" /> <!-- Fortune Necklace of Black Ore - 30-Day Limited Period -->
+			<item id="14969" min="2" max="2" chance="100" /> <!-- Fortune Earring of Black Ore - 30-Day Limited Period -->
+			<item id="14971" min="2" max="2" chance="100" /> <!-- Fortune Ring of Black Ore - 30-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="22618" name="Jewelry Pack (C-Grade) - 30-Day" type="EtcItem">
+		<!-- Wrapped Pack containing a C-Grade Jewelry Set of Fortune that can be used for 30 days. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="reuse_delay" val="3000" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="14973" min="1" max="1" chance="100" /> <!-- Fortune Necklace of Seal - 30-Day Limited Period -->
+			<item id="14972" min="2" max="2" chance="100" /> <!-- Fortune Earring of Seal - 30-Day Limited Period -->
+			<item id="14974" min="2" max="2" chance="100" /> <!-- Fortune Ring of Seal - 30-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="22619" name="Jewelry Pack (S-Grade) - 90-Day" type="EtcItem">
+		<!-- Wrapped Pack containing an S-Grade Jewelry Set of Fortune that can be used for 90 days. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="material" val="FISH" />
+		<capsuled_items>
+			<item id="21817" min="2" max="2" chance="100" /> <!-- Dynasty Earrings of Fortune - 90-Day Limited Period -->
+			<item id="21819" min="2" max="2" chance="100" /> <!-- Dynasty Ring of Fortune - 90-Day Limited Period -->
+			<item id="21818" min="1" max="1" chance="100" /> <!-- Dynasty Necklace of Fortune - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="22620" name="Miracle of Tree - Vitality Recovery" additionalName="Event" type="EtcItem">
+		<!-- An item provided upon completion of a Holiday Tree. Recovers Vitality when acquiring XP. Reuse delay is 4 hours. Will be deleted at the end of the holiday event. Cannot be exchanged or dropped. Can be destroyed. Cannot be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_xmas_miracle_i00" />
+		<set name="is_depositable" val="false" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="LIQUID" />
+		<set name="reuse_delay" val="14400000" />
+		<skills>
+			<skill id="21277" level="1" /> <!-- Miracle of Tree - Vitality Recovery -->
+		</skills>
+	</item>
+	<item id="22621" name="Vitality Recovery Potion" additionalName="1-hour" type="EtcItem">
+		<!-- Premium user exclusive item. When the Vitality Recover Potion is used, for 60 minutes, vitality is restored when XP is acquired. Cannot be exchanged or dropped. Can be destroyed. Cannot be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.br_essence_rose_i00" />
+		<set name="is_depositable" val="false" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="shared_reuse_group" val="106" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="time" val="60" />
+		<set name="material" val="LIQUID" />
+		<skills>
+			<skill id="21278" level="1" /> <!-- Vitality Recovery -->
+		</skills>
+	</item>
+	<item id="22622" name="Blessed Scroll of Escape" additionalName="1-day" type="EtcItem">
+		<!-- Premium user exclusive item. A magic scroll that moves you to the nearest village. Weight is 0. Cannot be exchanged or dropped. Can be destroyed. Cannot be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_scroll_of_return_i01" />
+		<set name="is_depositable" val="false" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="1440" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22501" level="1" /> <!-- Blessed Scroll of Escape -->
+		</skills>
+	</item>
+	<item id="22623" name="Blessed Scroll of Resurrection" additionalName="1-day" type="EtcItem">
+		<!-- Premium user exclusive item. A magic scroll that resurrects a dead character and restores his or her XP completely. Cannot be exchanged or dropped. Can be destroyed. Cannot be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_scroll_of_resurrection_i01" />
+		<set name="weight" val="120" />
+		<set name="is_depositable" val="false" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="handler" val="ItemSkills" />
+		<set name="time" val="1440" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22502" level="1" /> <!-- Blessed Scroll of Resurrection -->
+		</skills>
+	</item>
+	<item id="22624" name="Elixir of Life" additionalName="1-day" type="EtcItem">
+		<!-- Premium user exclusive item. Restores HP. Only characters above level 85 can use on themselves. Reuse delay is 2 minute(s). Cannot be exchanged or dropped. Can be destroyed. Cannot be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_super_potion_i02" />
+		<set name="weight" val="5" />
+		<set name="is_depositable" val="false" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="crystal_type" val="R" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="reuse_delay" val="120000" />
+		<set name="shared_reuse_group" val="6" />
+		<set name="is_event_restricted" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="1440" />
+		<set name="material" val="LIQUID" />
+		<skills>
+			<skill id="22503" level="7" /> <!-- Greater Elixir of Life (R-Grade) -->
+		</skills>
+	</item>
+	<item id="22625" name="Elixir of Mental Strength" additionalName="1-day" type="EtcItem">
+		<!-- Premium user exclusive item. Restores MP. Only characters above level 85 can use on themselves. Reuse delay is 2 minute(s). Cannot be exchanged or dropped. Can be destroyed. Cannot be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_super_potion_i00" />
+		<set name="weight" val="5" />
+		<set name="is_depositable" val="false" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="crystal_type" val="R" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="reuse_delay" val="120000" />
+		<set name="shared_reuse_group" val="6" />
+		<set name="is_event_restricted" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="1440" />
+		<set name="material" val="LIQUID" />
+		<skills>
+			<skill id="22504" level="7" /> <!-- Greater Elixir of Mental Strength (R-Grade) -->
+		</skills>
+	</item>
+	<item id="22626" name="Elixir of CP" additionalName="1-day" type="EtcItem">
+		<!-- Premium user exclusive item. Restores CP. Only characters above level 85 can use on themselves. Reuse delay is 2 minute(s). Cannot be exchanged or dropped. Can be destroyed. Cannot be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_super_potion_i01" />
+		<set name="weight" val="5" />
+		<set name="is_depositable" val="false" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="crystal_type" val="R" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="reuse_delay" val="120000" />
+		<set name="shared_reuse_group" val="7" />
+		<set name="is_event_restricted" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="1440" />
+		<set name="material" val="LIQUID" />
+		<skills>
+			<skill id="22505" level="7" /> <!-- Greater Elixir of CP (R-Grade) -->
+		</skills>
+	</item>
+	<item id="22627" name="Scroll: Enchant Weapon (R-Grade)" type="EtcItem">
+		<!-- Premium user exclusive item. When enchanted, increases P. Atk. by 6 for R-grade one-handed swords, one-handed blunts, daggers, spears, and other weapons. Increases P. Atk. by 7 for two-handed swords, two-handed blunts, dual swords, two-handed fist weapons, and crossbows. Increases P. Atk. by 12 for bows. Increases M. Atk. by 5 for all weapons. P. Atk./M. Atk. are greatly increased starting at +4. All amounts are increased for blessed weapons. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.scroll_of_enchant_weapon_i06" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22506" level="1" /> <!-- Scroll: Enchant Weapon (R-Grade) -->
+		</skills>
+	</item>
+	<item id="22628" name="Scroll: Enchant Armor (R-Grade)" type="EtcItem">
+		<!-- Premium user exclusive item. When enchanted, increases P. Def. by 2 for R-grade armor and accessories. It is greatly increased starting at +4. Can be safely enchanted to +3. When enchanted +4 or more, HP also increases according to the enchant value. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.scroll_of_enchant_armor_i06" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22507" level="1" /> <!-- Scroll: Enchant Armor (R-Grade) -->
+		</skills>
+	</item>
+	<item id="22629" name="High-level Stone of Life (R-grade)" type="EtcItem">
+		<!-- Premium user exclusive item. A high-level mineral that has been petrified inside a creature through physical or magical damage. Can be used by characters who are above level 85. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.r_mineral_rare_i00" />
+		<set name="weight" val="2" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="LIFE_STONE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+	</item>
+	<item id="22630" name="Top-level Stone of Life (R-grade)" type="EtcItem">
+		<!-- Premium user exclusive item. A top-level mineral that has been petrified inside a creature through physical or magical damage. Can be used by characters who are above level 85. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.r_mineral_unique_i00" />
+		<set name="weight" val="2" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="LIFE_STONE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+	</item>
+	<item id="22631" name="High-level Stone of Life (R95-grade)" type="EtcItem">
+		<!-- Premium user exclusive item. A high-level mineral that has been petrified inside a creature through physical or magical damage. Can be used by characters who are above level 95. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.r95_mineral_rare_i00" />
+		<set name="weight" val="2" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="LIFE_STONE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+	</item>
+	<item id="22632" name="Top-level Stone of Life (R95-grade)" type="EtcItem">
+		<!-- Premium user exclusive item. A top-level mineral that has been petrified inside a creature through physical or magical damage. Can be used by characters who are above level 95. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.r95_mineral_unique_i00" />
+		<set name="weight" val="2" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="LIFE_STONE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+	</item>
+	<item id="22633" name="High-level Stone of Life (R99-grade)" type="EtcItem">
+		<!-- Premium user exclusive item. A high-level mineral that has been petrified inside a creature through physical or magical damage. Can be used by characters who are above level 99. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.r99_mineral_rare_i00" />
+		<set name="weight" val="2" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="LIFE_STONE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+	</item>
+	<item id="22634" name="Top-level Stone of Life (R99-grade)" type="EtcItem">
+		<!-- Premium user exclusive item. A top-level mineral that has been petrified inside a creature through physical or magical damage. Can be used by characters who are above level 99. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.r99_mineral_unique_i00" />
+		<set name="weight" val="2" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="LIFE_STONE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+	</item>
+	<item id="22635" name="Fire Stone" type="EtcItem">
+		<!-- Premium user exclusive item. Fire attack increases by 5 when bestowed on a weapon. Fire attack and water defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-3. Additional elemental attributes cannot be bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_fire_stone_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="1" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<skills>
+			<skill id="22508" level="1" /> <!-- Fire Stone -->
+		</skills>
+	</item>
+	<item id="22636" name="Water Stone" type="EtcItem">
+		<!-- Premium user exclusive item. Water attack increases by 5 when bestowed on a weapon. Water attack and fire defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-3. Additional elemental attributes cannot be bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_water_stone_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="1" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<skills>
+			<skill id="22509" level="1" /> <!-- Water Stone -->
+		</skills>
+	</item>
+	<item id="22637" name="Earth Stone" type="EtcItem">
+		<!-- Premium user exclusive item. Earth attack increases by 5 when bestowed on a weapon. Earth attack and wind defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-3. Additional elemental attributes cannot be bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_earth_stone_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="1" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<skills>
+			<skill id="22511" level="1" /> <!-- Earth Stone -->
+		</skills>
+	</item>
+	<item id="22638" name="Wind Stone" type="EtcItem">
+		<!-- Premium user exclusive item. Wind attack increases by 5 when bestowed on a weapon. Wind attack and earth defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-3. Additional elemental attributes cannot be bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_wind_stone_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="1" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<skills>
+			<skill id="22510" level="1" /> <!-- Wind Stone -->
+		</skills>
+	</item>
+	<item id="22639" name="Dark Stone" type="EtcItem">
+		<!-- Premium user exclusive item. Dark attack increases by 5 when bestowed on a weapon. Dark attack and holy defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-3. Additional elemental attributes cannot be bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_unholy_stone_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="1" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<skills>
+			<skill id="22513" level="1" /> <!-- Dark Stone -->
+		</skills>
+	</item>
+	<item id="22640" name="Holy Stone" type="EtcItem">
+		<!-- Premium user exclusive item. Holy attack increases by 5 when bestowed on a weapon. Holy attack and dark defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-3. Additional elemental attributes cannot be bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_holy_stone_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="1" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<skills>
+			<skill id="22512" level="1" /> <!-- Holy Stone -->
+		</skills>
+	</item>
+	<item id="22641" name="Fire Crystal" type="EtcItem">
+		<!-- Premium user exclusive item. Fire attack increases by 5 when bestowed on a weapon. Fire attack and water defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-6. The crystal's power disappears when additional elemental attributes are bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_fire_crystal_i00" />
+		<set name="weight" val="1" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22514" level="2" /> <!-- Fire Crystal -->
+		</skills>
+	</item>
+	<item id="22642" name="Water Crystal" type="EtcItem">
+		<!-- Premium user exclusive item. Water attack increases by 5 when bestowed on a weapon. Water attack and fire defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-6. The crystal's power disappears when additional elemental attributes are bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_water_crystal_i00" />
+		<set name="weight" val="1" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22515" level="2" /> <!-- Water Crystal -->
+		</skills>
+	</item>
+	<item id="22643" name="Earth Crystal" type="EtcItem">
+		<!-- Premium user exclusive item. Earth attack increases by 5 when bestowed on a weapon. Earth attack and wind defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-6. The crystal's power disappears when additional elemental attributes are bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_earth_crystal_i00" />
+		<set name="weight" val="1" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22517" level="2" /> <!-- Earth Crystal -->
+		</skills>
+	</item>
+	<item id="22644" name="Wind Crystal" type="EtcItem">
+		<!-- Premium user exclusive item. Wind attack increases by 5 when bestowed on a weapon. Wind attack and earth defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-6. The crystal's power disappears when additional elemental attributes are bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_wind_crystal_i00" />
+		<set name="weight" val="1" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22516" level="2" /> <!-- Wind Crystal -->
+		</skills>
+	</item>
+	<item id="22645" name="Dark Crystal" type="EtcItem">
+		<!-- Premium user exclusive item. Dark attack increases by 5 when bestowed on a weapon. Dark attack and holy defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-6. The crystal's power disappears when additional elemental attributes are bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_unholy_crystal_i00" />
+		<set name="weight" val="1" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22519" level="2" /> <!-- Dark Crystal -->
+		</skills>
+	</item>
+	<item id="22646" name="Holy Crystal" type="EtcItem">
+		<!-- Premium user exclusive item. Holy attack increases by 5 when bestowed on a weapon. Holy attack and dark defense increase by 6 when bestowed on armor. Elemental attributes can be bestowed from levels 1-6. The crystal's power disappears when additional elemental attributes are bestowed. Additionally, a maximum of three types of elemental enhancement can be bestowed on armor, and opposite attributes cannot be bestowed together. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_holy_crystal_i00" />
+		<set name="weight" val="1" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR" />
+		<set name="handler" val="EnchantAttribute" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22518" level="2" /> <!-- Holy Crystal -->
+		</skills>
+	</item>
+	<item id="22647" name="Blessed Scroll: Enchant Weapon (R-Grade)" type="EtcItem">
+		<!-- Premium user exclusive item. When enchanted, increases P. Atk. by 6 for R-grade one-handed swords, one-handed blunts, daggers, spears, and other weapons. Increases P. Atk. by 7 for two-handed swords, two-handed blunts, dual swords, two-handed fist weapons, and crossbows. Increases P. Atk. by 12 for bows. Increases M. Atk. by 5 for all weapons. P. Atk./M. Atk. are greatly increased starting at +4. All amounts are increased for blessed weapons. If enchanting fails, the item will not be crystallized, but the enchant value will be reset to 0. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.blessed_scroll_of_enchant_weapon_i06" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_WEAPON" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="BLESS_ENCHT_WP" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22520" level="1" /> <!-- Blessed Scroll: Enchant Weapon (R-Grade) -->
+		</skills>
+	</item>
+	<item id="22648" name="Blessed Scroll: Enchant Armor (R-Grade)" type="EtcItem">
+		<!-- Premium user exclusive item. When enchanted, increases P. Def. by 2 for R-grade armor and accessories. It is greatly increased starting at +4. Can be safely enchanted to +3. When enchanted +4 or more, HP also increases according to the enchant value. If enchanting fails, the item will not be crystallized, but the enchant value will be reset to 0. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.blessed_scroll_of_enchant_armor_i06" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22521" level="1" /> <!-- Blessed Scroll: Enchant Armor (R-Grade) -->
+		</skills>
+	</item>
+	<item id="22649" name="Blessed Three-headed Dragon's Egg" additionalName="1-day" type="EtcItem">
+		<!-- Using a Blessed Three-headed Dragon's Egg will give you great strength. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys3.Icon.g_threehead_source" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="1440" />
+		<set name="handler" val="ItemSkills" />
+		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="22500" level="1" /> <!-- Blessed Three-headed Dragon's Egg -->
+		</skills>
+	</item>
+</list>

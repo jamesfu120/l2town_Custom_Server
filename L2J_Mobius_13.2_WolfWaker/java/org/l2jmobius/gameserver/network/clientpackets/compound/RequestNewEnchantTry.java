@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantOneFail;
 import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantSucess;
 
 /**
+ * Handles a request from the client to attempt a new enchantment.<br>
+ * This packet triggers the logic for processing combination items and determining success or failure.
  * @author NasSeKa
  */
 public class RequestNewEnchantTry extends ClientPacket
@@ -110,7 +112,8 @@ public class RequestNewEnchantTry extends ClientPacket
 			return;
 		}
 		
-		if (combinationItem.getCommission() > player.getAdena())
+		final long commission = combinationItem.getCommission();
+		if (commission > player.getAdena())
 		{
 			player.sendPacket(new ExEnchantFail(itemOne.getId(), itemTwo.getId()));
 			player.removeRequest(request.getClass());
@@ -142,7 +145,7 @@ public class RequestNewEnchantTry extends ClientPacket
 		}
 		
 		// Take required items.
-		if (player.destroyItem(ItemProcessType.FEE, itemOne, 1, null, true) && player.destroyItem(ItemProcessType.FEE, itemTwo, 1, null, true) && ((combinationItem.getCommission() <= 0) || player.reduceAdena(ItemProcessType.FEE, combinationItem.getCommission(), player, true)))
+		if (player.destroyItem(ItemProcessType.FEE, itemOne, 1, null, true) && player.destroyItem(ItemProcessType.FEE, itemTwo, 1, null, true) && ((commission <= 0) || player.reduceAdena(ItemProcessType.FEE, commission, player, true)))
 		{
 			final InventoryUpdate iu = new InventoryUpdate();
 			if (item != null)

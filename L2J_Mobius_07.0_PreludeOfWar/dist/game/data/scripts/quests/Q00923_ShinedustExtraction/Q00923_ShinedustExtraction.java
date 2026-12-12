@@ -25,38 +25,39 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Shinedust Extraction (923)
  * @URL https://l2wiki.com/Shinedust_Extraction
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00923_ShinedustExtraction extends Quest
 {
 	// NPCs
-	private static final int SCHUMADRIBA = 34217;
+	private static final int SHUMADRIBA = 34217;
 	
 	// Monsters
 	private static final int[] MONSTERS =
 	{
-		23733, // Lesser Giant Warrior
-		23734, // Lesser Giant Wizard
-		23746, // Recovering Lesser Giant Warrior
-		23747, // Recovering Lesser Giant Wizard
-		23739, // Marka
-		23740, // Schlien
-		23741, // Berimah
-		23742, // Naia Bathus
-		23743, // Naia Carcass
-		23744, // Naia Kshana
-		23745, // Naia Lucas
+		23748, // Hero of the Younger Giants
+		23733, // Junior Giant Warrior
+		23734, // Junior Giant Mage
+		23746, // Evolving Giant Warrior
+		23747, // Mage of the Evolving Giants
+		23739, // Mark
+		23740, // Surien
+		23741, // Berima
+		23742, // Batus Nyei
+		23743, // Krakos Nayi
+		23744, // Kshana Nayi
+		23745, // Lucus nyei
 	};
 	
 	// Items
-	private static final int SHINEDUST = 46747;
+	private static final int SHINING_DUST = 46747;
 	private static final int BASIC_SUPPLY_BOX = 47184;
 	private static final int INTERMEDIATE_SUPPLY_BOX = 47185;
 	private static final int ADVANCED_SUPPLY_BOX = 47186;
@@ -67,10 +68,10 @@ public class Q00923_ShinedustExtraction extends Quest
 	public Q00923_ShinedustExtraction()
 	{
 		super(923);
-		addStartNpc(SCHUMADRIBA);
-		addTalkId(SCHUMADRIBA);
+		addStartNpc(SHUMADRIBA);
+		addTalkId(SHUMADRIBA);
 		addKillId(MONSTERS);
-		registerQuestItems(SHINEDUST);
+		registerQuestItems(SHINING_DUST);
 		addCondMinLevel(MIN_LEVEL, "34217-00.htm");
 	}
 	
@@ -100,6 +101,11 @@ public class Q00923_ShinedustExtraction extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.GIANT_TRACKERS) >= 1) && (player.getFactionLevel(Faction.GIANT_TRACKERS) < 3))
 				{
@@ -133,18 +139,33 @@ public class Q00923_ShinedustExtraction extends Quest
 			}
 			case "34217-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34217-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34217-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -156,7 +177,7 @@ public class Q00923_ShinedustExtraction extends Quest
 				{
 					case 5:
 					{
-						if ((getQuestItemsCount(player, SHINEDUST) == 200) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, SHINING_DUST) >= 200) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -173,7 +194,7 @@ public class Q00923_ShinedustExtraction extends Quest
 							
 							addExpAndSp(player, 14_831_100_000L, 14_831_100);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -184,7 +205,7 @@ public class Q00923_ShinedustExtraction extends Quest
 					}
 					case 6:
 					{
-						if ((getQuestItemsCount(player, SHINEDUST) == 400) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, SHINING_DUST) >= 400) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -201,7 +222,7 @@ public class Q00923_ShinedustExtraction extends Quest
 							
 							addExpAndSp(player, 29_662_200_000L, 29_662_200);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -212,7 +233,7 @@ public class Q00923_ShinedustExtraction extends Quest
 					}
 					case 7:
 					{
-						if ((getQuestItemsCount(player, SHINEDUST) == 600) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, SHINING_DUST) >= 600) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -229,7 +250,7 @@ public class Q00923_ShinedustExtraction extends Quest
 							
 							addExpAndSp(player, 44_493_300_000L, 44_493_300);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -307,7 +328,7 @@ public class Q00923_ShinedustExtraction extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{
@@ -337,7 +358,7 @@ public class Q00923_ShinedustExtraction extends Quest
 			{
 				case 2:
 				{
-					if (giveItemRandomly(player, npc, SHINEDUST, 1, 200, 1, true))
+					if (giveItemRandomly(player, npc, SHINING_DUST, 1, 200, 1, true))
 					{
 						qs.setCond(5, true);
 					}
@@ -345,7 +366,7 @@ public class Q00923_ShinedustExtraction extends Quest
 				}
 				case 3:
 				{
-					if (giveItemRandomly(player, npc, SHINEDUST, 1, 400, 1, true))
+					if (giveItemRandomly(player, npc, SHINING_DUST, 1, 400, 1, true))
 					{
 						qs.setCond(6, true);
 					}
@@ -353,7 +374,7 @@ public class Q00923_ShinedustExtraction extends Quest
 				}
 				case 4:
 				{
-					if (giveItemRandomly(player, npc, SHINEDUST, 1, 600, 1, true))
+					if (giveItemRandomly(player, npc, SHINING_DUST, 1, 600, 1, true))
 					{
 						qs.setCond(7, true);
 					}

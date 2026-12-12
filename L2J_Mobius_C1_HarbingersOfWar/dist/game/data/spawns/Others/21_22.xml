@@ -1,21 +1,702 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="dion_t21_22_001">
+		<territories>
+			<territory name="dion_t21_22_001" minZ="-3448" maxZ="-2848">
+				<node x="33072" y="131220" />
+				<node x="40004" y="131200" />
+				<node x="39160" y="133148" />
+				<node x="33072" y="133844" />
+			</territory>
+		</territories>
+		<npc id="20062" count="5" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20205" count="5" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="5" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t21_22_002">
+		<territories>
+			<territory name="dion_t21_22_002" minZ="-3696" maxZ="-2996">
+				<node x="39952" y="131208" />
+				<node x="45928" y="131164" />
+				<node x="44040" y="132492" />
+				<node x="39488" y="132496" />
+			</territory>
+		</territories>
+		<npc id="20062" count="2" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t21_22_003">
+		<territories>
+			<territory name="dion_t21_22_003" minZ="-3336" maxZ="-2336">
+				<node x="33008" y="134944" />
+				<node x="36224" y="134100" />
+				<node x="39840" y="134220" />
+				<node x="37920" y="138420" />
+				<node x="33024" y="142484" />
+			</territory>
+		</territories>
+		<npc id="20291" count="6" respawnTime="75sec" /> <!-- Enku Orc Champion -->
+		<npc id="20224" count="6" respawnTime="75sec" /> <!-- Ol Mahum Ranger -->
+		<npc id="20265" count="6" respawnTime="75sec" /> <!-- Monster Eye Searcher -->
+		<npc id="20062" count="6" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="dion_t21_22_004">
+		<territories>
+			<territory name="dion_t21_22_004" minZ="-3568" maxZ="-2468">
+				<node x="39944" y="133424" />
+				<node x="42156" y="133108" />
+				<node x="44800" y="134196" />
+				<node x="44740" y="135536" />
+				<node x="39368" y="135312" />
+			</territory>
+		</territories>
+		<npc id="20291" count="3" respawnTime="75sec" /> <!-- Enku Orc Champion -->
+		<npc id="20224" count="2" respawnTime="75sec" /> <!-- Ol Mahum Ranger -->
+		<npc id="20265" count="3" respawnTime="75sec" /> <!-- Monster Eye Searcher -->
+		<npc id="20062" count="2" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="dion_t21_22_005">
+		<territories>
+			<territory name="dion_t21_22_005" minZ="-3436" maxZ="-2336">
+				<node x="45380" y="134132" />
+				<node x="48064" y="134612" />
+				<node x="50568" y="135704" />
+				<node x="48664" y="136260" />
+				<node x="44776" y="135472" />
+			</territory>
+		</territories>
+		<npc id="20291" count="2" respawnTime="75sec" /> <!-- Enku Orc Champion -->
+		<npc id="20224" count="1" respawnTime="75sec" /> <!-- Ol Mahum Ranger -->
+		<npc id="20265" count="2" respawnTime="75sec" /> <!-- Monster Eye Searcher -->
+		<npc id="20062" count="1" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="dion_t21_22_006">
+		<territories>
+			<territory name="dion_t21_22_006" minZ="-3552" maxZ="-2152">
+				<node x="50264" y="131236" />
+				<node x="59148" y="131232" />
+				<node x="59464" y="133088" />
+				<node x="52496" y="132884" />
+			</territory>
+		</territories>
+		<npc id="20062" count="4" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20205" count="4" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="4" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t21_22_007">
+		<territories>
+			<territory name="dion_t21_22_007" minZ="-3800" maxZ="-3200">
+				<node x="62296" y="135124" />
+				<node x="65252" y="135208" />
+				<node x="65236" y="139868" />
+				<node x="64088" y="139256" />
+			</territory>
+		</territories>
+		<npc id="20062" count="2" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="3" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t21_22_008">
+		<territories>
+			<territory name="dion_t21_22_008" minZ="-3740" maxZ="-3140">
+				<node x="63896" y="143024" />
+				<node x="65276" y="142012" />
+				<node x="65224" y="146248" />
+				<node x="63724" y="144112" />
+			</territory>
+		</territories>
+		<npc id="20062" count="2" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t21_22_009">
+		<territories>
+			<territory name="dion_t21_22_009" minZ="-3768" maxZ="-2768">
+				<node x="62616" y="148796" />
+				<node x="65244" y="147880" />
+				<node x="65228" y="155148" />
+				<node x="63516" y="153204" />
+			</territory>
+		</territories>
+		<npc id="20062" count="3" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20205" count="3" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="4" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t21_22_010">
+		<territories>
+			<territory name="dion_t21_22_010" minZ="-3708" maxZ="-2208">
+				<node x="60324" y="159056" />
+				<node x="65180" y="158012" />
+				<node x="65140" y="163496" />
+				<node x="54384" y="163368" />
+			</territory>
+		</territories>
+		<npc id="20062" count="7" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20068" count="8" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="7" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t21_22_011">
+		<territories>
+			<territory name="dion_t21_22_011" minZ="-3832" maxZ="-2432">
+				<node x="43028" y="160908" />
+				<node x="54884" y="162900" />
+				<node x="54156" y="163464" />
+				<node x="33444" y="163340" />
+				<node x="33420" y="162304" />
+			</territory>
+		</territories>
+		<npc id="20062" count="6" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20068" count="6" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="6" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t21_22_012">
+		<territories>
+			<territory name="dion_t21_22_012" minZ="-3764" maxZ="-2564">
+				<node x="33076" y="151944" />
+				<node x="38432" y="156636" />
+				<node x="38500" y="157964" />
+				<node x="33000" y="159320" />
+			</territory>
+		</territories>
+		<npc id="20062" count="5" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+		<npc id="20205" count="5" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="5" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t21_22_013">
+		<territories>
+			<territory name="dion_t21_22_013" minZ="-3844" maxZ="-3244">
+				<node x="38192" y="144396" />
+				<node x="39628" y="143848" />
+				<node x="41860" y="145596" />
+				<node x="41824" y="149464" />
+				<node x="41200" y="151176" />
+				<node x="40008" y="151744" />
+				<node x="37992" y="151364" />
+				<node x="36964" y="150648" />
+				<node x="35648" y="148644" />
+				<node x="36188" y="147260" />
+			</territory>
+		</territories>
+		<npc id="20223" count="7" respawnTime="90sec" /> <!-- Mandragora Sprout -->
+		<npc id="20154" count="7" respawnTime="90sec" /> <!-- Mandragora Sprout -->
+		<npc id="20155" count="3" respawnTime="90sec" /> <!-- Mandragora Sapling -->
+		<npc id="20156" count="3" respawnTime="90sec" /> <!-- Mandragora Blossom -->
+	</spawn>
+	<spawn name="dion_t21_22_014">
+		<territories>
+			<territory name="dion_t21_22_014" minZ="-3812" maxZ="-3212">
+				<node x="42232" y="145840" />
+				<node x="44048" y="145488" />
+				<node x="45876" y="150632" />
+				<node x="44468" y="151512" />
+				<node x="41848" y="151596" />
+			</territory>
+		</territories>
+		<npc id="20201" count="4" respawnTime="90sec" /> <!-- Ghoul -->
+		<npc id="20083" count="4" respawnTime="90sec" /> <!-- Granite Golem -->
+		<npc id="20202" count="4" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="dion_t21_22_015">
+		<territories>
+			<territory name="dion_t21_22_015" minZ="-3788" maxZ="-3188">
+				<node x="46664" y="143508" />
+				<node x="48964" y="142572" />
+				<node x="50512" y="145032" />
+				<node x="47004" y="147268" />
+				<node x="45100" y="146336" />
+				<node x="44600" y="145172" />
+			</territory>
+		</territories>
+		<npc id="20083" count="4" respawnTime="90sec" /> <!-- Granite Golem -->
+		<npc id="20202" count="4" respawnTime="90sec" /> <!-- Dead Seeker -->
+		<npc id="20144" count="4" respawnTime="90sec" /> <!-- Hangman Tree -->
+	</spawn>
+	<spawn name="dion_t21_22_016">
+		<territories>
+			<territory name="dion_t21_22_016" minZ="-3832" maxZ="-3432">
+				<node x="44928" y="146380" />
+				<node x="47064" y="147308" />
+				<node x="49020" y="149376" />
+				<node x="46620" y="150268" />
+				<node x="44824" y="147836" />
+				<node x="44440" y="146768" />
+			</territory>
+		</territories>
+		<npc id="20201" count="2" respawnTime="90sec" /> <!-- Ghoul -->
+		<npc id="20083" count="2" respawnTime="90sec" /> <!-- Granite Golem -->
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="dion_t21_22_017">
+		<territories>
+			<territory name="dion_t21_22_017" minZ="-3820" maxZ="-3220">
+				<node x="47096" y="147260" />
+				<node x="50452" y="145188" />
+				<node x="51300" y="146364" />
+				<node x="51104" y="147516" />
+				<node x="49120" y="149308" />
+			</territory>
+		</territories>
+		<npc id="20083" count="3" respawnTime="90sec" /> <!-- Granite Golem -->
+		<npc id="20202" count="3" respawnTime="90sec" /> <!-- Dead Seeker -->
+		<npc id="20144" count="3" respawnTime="90sec" /> <!-- Hangman Tree -->
+	</spawn>
+	<spawn name="dion_t21_22_018">
+		<territories>
+			<territory name="dion_t21_22_018" minZ="-3068" maxZ="-2668">
+				<node x="42528" y="152444" />
+				<node x="45144" y="152192" />
+				<node x="45620" y="154480" />
+				<node x="44056" y="155268" />
+			</territory>
+		</territories>
+		<npc id="20199" count="3" respawnTime="90sec" /> <!-- Amber Basilisk -->
+		<npc id="20200" count="3" respawnTime="90sec" /> <!-- Strain -->
+	</spawn>
+	<spawn name="dion_t21_22_019">
+		<territories>
+			<territory name="dion_t21_22_019" minZ="-2896" maxZ="-2496">
+				<node x="45524" y="151632" />
+				<node x="47832" y="150480" />
+				<node x="48800" y="151236" />
+				<node x="50352" y="154060" />
+				<node x="47488" y="155520" />
+				<node x="45644" y="154456" />
+				<node x="45156" y="152220" />
+			</territory>
+		</territories>
+		<npc id="20160" count="7" respawnTime="90sec" /> <!-- Neer Crawler -->
+		<npc id="20198" count="7" respawnTime="90sec" /> <!-- Neer Ghoul Berserker -->
+	</spawn>
+	<spawn name="dion_t21_22_020">
+		<territories>
+			<territory name="dion_t21_22_020" minZ="-2588" maxZ="-2188">
+				<node x="53848" y="148252" />
+				<node x="55476" y="149496" />
+				<node x="56336" y="152828" />
+				<node x="54400" y="154016" />
+				<node x="52672" y="153856" />
+				<node x="49888" y="149952" />
+				<node x="51588" y="147672" />
+			</territory>
+		</territories>
+		<npc id="20171" count="5" respawnTime="90sec" /> <!-- Specter -->
+		<npc id="20197" count="5" respawnTime="90sec" /> <!-- Sorrow Maiden -->
+		<npc id="20160" count="5" respawnTime="90sec" /> <!-- Neer Crawler -->
+	</spawn>
+	<spawn name="dion_t21_22_021">
+		<territories>
+			<territory name="dion_t21_22_021" minZ="-3312" maxZ="-2512">
+				<node x="51816" y="145376" />
+				<node x="56960" y="145136" />
+				<node x="56548" y="146956" />
+				<node x="55956" y="148228" />
+				<node x="52092" y="147168" />
+			</territory>
+		</territories>
+		<npc id="20171" count="6" respawnTime="90sec" /> <!-- Specter -->
+		<npc id="20197" count="6" respawnTime="90sec" /> <!-- Sorrow Maiden -->
+	</spawn>
+	<spawn name="dion_t21_22_022">
+		<territories>
+			<territory name="dion_t21_22_022" minZ="-3244" maxZ="-2644">
+				<node x="50864" y="142516" />
+				<node x="51404" y="142336" />
+				<node x="53116" y="145304" />
+				<node x="51484" y="145412" />
+				<node x="50468" y="144232" />
+				<node x="50416" y="143208" />
+			</territory>
+		</territories>
+		<npc id="20171" count="2" respawnTime="90sec" /> <!-- Specter -->
+		<npc id="20197" count="2" respawnTime="90sec" /> <!-- Sorrow Maiden -->
+	</spawn>
+	<spawn name="dion_t21_22_023">
+		<territories>
+			<territory name="dion_t21_22_023" minZ="-3244" maxZ="-2444">
+				<node x="52004" y="140384" />
+				<node x="54064" y="140504" />
+				<node x="52044" y="143484" />
+				<node x="51328" y="142308" />
+			</territory>
+		</territories>
+		<npc id="20156" count="2" respawnTime="90sec" /> <!-- Mandragora Blossom -->
+		<npc id="20171" count="2" respawnTime="90sec" /> <!-- Specter -->
+	</spawn>
+	<spawn name="dion_t21_22_024">
+		<territories>
+			<territory name="dion_t21_22_024" minZ="-3168" maxZ="-2368">
+				<node x="55112" y="140172" />
+				<node x="56220" y="140500" />
+				<node x="56448" y="140984" />
+				<node x="55992" y="142120" />
+				<node x="53016" y="142088" />
+				<node x="54088" y="140508" />
+			</territory>
+		</territories>
+		<npc id="20156" count="3" respawnTime="90sec" /> <!-- Mandragora Blossom -->
+		<npc id="20171" count="3" respawnTime="90sec" /> <!-- Specter -->
+	</spawn>
+	<spawn name="dion_t21_22_025">
+		<territories>
+			<territory name="dion_t21_22_025" minZ="-3284" maxZ="-2684">
+				<node x="54000" y="142072" />
+				<node x="55972" y="142140" />
+				<node x="56556" y="143428" />
+				<node x="55340" y="143552" />
+			</territory>
+		</territories>
+		<npc id="20156" count="3" respawnTime="90sec" /> <!-- Mandragora Blossom -->
+		<npc id="20171" count="3" respawnTime="90sec" /> <!-- Specter -->
+	</spawn>
+	<spawn name="dion_t21_22_026">
+		<territories>
+			<territory name="dion_t21_22_026" minZ="-3304" maxZ="-2704">
+				<node x="55332" y="143588" />
+				<node x="56604" y="143476" />
+				<node x="57216" y="145132" />
+				<node x="54708" y="145284" />
+			</territory>
+		</territories>
+		<npc id="20171" count="3" respawnTime="90sec" /> <!-- Specter -->
+		<npc id="20197" count="3" respawnTime="90sec" /> <!-- Sorrow Maiden -->
+	</spawn>
+	<spawn name="dion_t21_22_027">
+		<territories>
+			<territory name="dion_t21_22_027" minZ="-3400" maxZ="-2900">
+				<node x="44632" y="140140" />
+				<node x="50056" y="140484" />
+				<node x="48920" y="142036" />
+				<node x="46568" y="143068" />
+			</territory>
+		</territories>
+		<npc id="20160" count="4" respawnTime="90sec" /> <!-- Neer Crawler -->
+		<npc id="20198" count="4" respawnTime="90sec" /> <!-- Neer Ghoul Berserker -->
+	</spawn>
+	<spawn name="dion_t21_22_028">
+		<territories>
+			<territory name="dion_t21_22_028" minZ="-3376" maxZ="-2776">
+				<node x="42460" y="142060" />
+				<node x="44596" y="140296" />
+				<node x="46448" y="143056" />
+				<node x="45032" y="144376" />
+				<node x="43064" y="145300" />
+				<node x="42160" y="145216" />
+				<node x="41760" y="144832" />
+				<node x="41824" y="143284" />
+			</territory>
+		</territories>
+		<npc id="20199" count="6" respawnTime="90sec" /> <!-- Amber Basilisk -->
+		<npc id="20200" count="6" respawnTime="90sec" /> <!-- Strain -->
+	</spawn>
+	<spawn name="dion_t21_22_029">
+		<territories>
+			<territory name="dion_t21_22_029" minZ="-3964" maxZ="-3664">
+				<node x="38508" y="145708" />
+				<node x="40016" y="144872" />
+				<node x="41432" y="146328" />
+				<node x="41184" y="147240" />
+				<node x="38476" y="147456" />
+				<node x="37936" y="147036" />
+			</territory>
+		</territories>
+		<npc id="20155" count="3" respawnTime="90sec" /> <!-- Mandragora Sapling -->
+		<npc id="20156" count="3" respawnTime="90sec" /> <!-- Mandragora Blossom -->
+	</spawn>
+	<spawn name="dion_t21_22_030">
+		<territories>
+			<territory name="dion_t21_22_030" minZ="-3900" maxZ="-3600">
+				<node x="38464" y="148680" />
+				<node x="40968" y="148700" />
+				<node x="41452" y="149168" />
+				<node x="40936" y="150724" />
+				<node x="38552" y="150636" />
+				<node x="37480" y="149728" />
+				<node x="37580" y="149080" />
+			</territory>
+		</territories>
+		<npc id="20155" count="3" respawnTime="90sec" /> <!-- Mandragora Sapling -->
+		<npc id="20156" count="3" respawnTime="90sec" /> <!-- Mandragora Blossom -->
+	</spawn>
+	<spawn name="dion_t21_22_031">
+		<territories>
+			<territory name="dion_t21_22_031" minZ="-3812" maxZ="-3212">
+				<node x="42948" y="149028" />
+				<node x="44560" y="149060" />
+				<node x="44944" y="150532" />
+				<node x="43744" y="151108" />
+				<node x="42684" y="150572" />
+			</territory>
+		</territories>
+		<npc id="20201" count="2" respawnTime="90sec" /> <!-- Ghoul -->
+	</spawn>
+	<spawn name="dion_t21_22_032">
+		<territories>
+			<territory name="dion_t21_22_032" minZ="-3792" maxZ="-3592">
+				<node x="42692" y="146588" />
+				<node x="43780" y="146240" />
+				<node x="44296" y="147772" />
+				<node x="42756" y="147872" />
+			</territory>
+		</territories>
+		<npc id="20200" count="2" respawnTime="90sec" /> <!-- Strain -->
+	</spawn>
+	<spawn name="dion_t21_22_033">
+		<territories>
+			<territory name="dion_t21_22_033" minZ="-3820" maxZ="-3620">
+				<node x="45104" y="147232" />
+				<node x="46832" y="147652" />
+				<node x="47928" y="149064" />
+				<node x="46552" y="149568" />
+			</territory>
+		</territories>
+		<npc id="20200" count="2" respawnTime="90sec" /> <!-- Strain -->
+	</spawn>
+	<spawn name="dion_t21_22_034">
+		<territories>
+			<territory name="dion_t21_22_034" minZ="-3784" maxZ="-3584">
+				<node x="45184" y="145564" />
+				<node x="46608" y="144248" />
+				<node x="47948" y="146084" />
+				<node x="46756" y="146796" />
+			</territory>
+		</territories>
+		<npc id="20201" count="2" respawnTime="90sec" /> <!-- Ghoul -->
+		<npc id="20144" count="2" respawnTime="90sec" /> <!-- Hangman Tree -->
+	</spawn>
+	<spawn name="dion_t21_22_035">
+		<territories>
+			<territory name="dion_t21_22_035" minZ="-3816" maxZ="-3516">
+				<node x="47780" y="143400" />
+				<node x="49020" y="143348" />
+				<node x="49632" y="145112" />
+				<node x="48732" y="145528" />
+				<node x="46864" y="144172" />
+			</territory>
+		</territories>
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+		<npc id="20144" count="2" respawnTime="90sec" /> <!-- Hangman Tree -->
+	</spawn>
+	<spawn name="dion_t21_22_036">
+		<territories>
+			<territory name="dion_t21_22_036" minZ="-3664" maxZ="-3364">
+				<node x="49184" y="146256" />
+				<node x="50404" y="145760" />
+				<node x="50928" y="147156" />
+				<node x="50132" y="147956" />
+			</territory>
+		</territories>
+		<npc id="20144" count="2" respawnTime="90sec" /> <!-- Hangman Tree -->
+	</spawn>
+	<spawn name="dion_t21_22_037">
+		<territories>
+			<territory name="dion_t21_22_037" minZ="-2928" maxZ="-2628">
+				<node x="43380" y="152868" />
+				<node x="44816" y="152756" />
+				<node x="45084" y="154160" />
+				<node x="44268" y="154516" />
+			</territory>
+		</territories>
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="dion_t21_22_038">
+		<territories>
+			<territory name="dion_t21_22_038" minZ="-2812" maxZ="-2612">
+				<node x="46132" y="153600" />
+				<node x="48040" y="153868" />
+				<node x="48828" y="154436" />
+				<node x="47412" y="154844" />
+				<node x="46112" y="154312" />
+			</territory>
+		</territories>
+		<npc id="20201" count="2" respawnTime="90sec" /> <!-- Ghoul -->
+	</spawn>
+	<spawn name="dion_t21_22_039">
+		<territories>
+			<territory name="dion_t21_22_039" minZ="-2840" maxZ="-2640">
+				<node x="47252" y="151916" />
+				<node x="48120" y="152108" />
+				<node x="47868" y="153516" />
+				<node x="46928" y="153372" />
+			</territory>
+		</territories>
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="dion_t21_22_040">
+		<territories>
+			<territory name="dion_t21_22_040" minZ="-2884" maxZ="-2584">
+				<node x="48448" y="153564" />
+				<node x="48824" y="151864" />
+				<node x="49816" y="153828" />
+				<node x="49004" y="154236" />
+			</territory>
+		</territories>
+		<npc id="20198" count="2" respawnTime="90sec" /> <!-- Neer Ghoul Berserker -->
+	</spawn>
+	<spawn name="dion_t21_22_041">
+		<territories>
+			<territory name="dion_t21_22_041" minZ="-2908" maxZ="-2608">
+				<node x="45608" y="151976" />
+				<node x="46944" y="151268" />
+				<node x="46516" y="153236" />
+				<node x="45744" y="153312" />
+			</territory>
+		</territories>
+		<npc id="20144" count="2" respawnTime="90sec" /> <!-- Hangman Tree -->
+	</spawn>
+	<spawn name="dion_t21_22_042">
+		<territories>
+			<territory name="dion_t21_22_042" minZ="-2560" maxZ="-2260">
+				<node x="50604" y="150080" />
+				<node x="52056" y="148320" />
+				<node x="54544" y="149616" />
+				<node x="51764" y="151608" />
+			</territory>
+		</territories>
+		<npc id="20200" count="2" respawnTime="90sec" /> <!-- Strain -->
+	</spawn>
+	<spawn name="dion_t21_22_043">
+		<territories>
+			<territory name="dion_t21_22_043" minZ="-2544" maxZ="-2144">
+				<node x="52304" y="151744" />
+				<node x="54676" y="150028" />
+				<node x="55468" y="152292" />
+				<node x="54024" y="153456" />
+				<node x="52672" y="152956" />
+			</territory>
+		</territories>
+		<npc id="20198" count="2" respawnTime="90sec" /> <!-- Neer Ghoul Berserker -->
+	</spawn>
+	<spawn name="dion_t21_22_044">
+		<territories>
+			<territory name="dion_t21_22_044" minZ="-3116" maxZ="-2816">
+				<node x="52876" y="145852" />
+				<node x="56172" y="145664" />
+				<node x="55476" y="147280" />
+				<node x="52932" y="146756" />
+			</territory>
+		</territories>
+		<npc id="20160" count="2" respawnTime="90sec" /> <!-- Neer Crawler -->
+	</spawn>
+	<spawn name="dion_t21_22_045">
+		<territories>
+			<territory name="dion_t21_22_045" minZ="-3044" maxZ="-2644">
+				<node x="54376" y="140868" />
+				<node x="55748" y="140656" />
+				<node x="55844" y="141804" />
+				<node x="53736" y="141784" />
+			</territory>
+		</territories>
+		<npc id="20197" count="2" respawnTime="90sec" /> <!-- Sorrow Maiden -->
+	</spawn>
+	<spawn name="dion_t21_22_046">
+		<territories>
+			<territory name="dion_t21_22_046" minZ="-3132" maxZ="-2732">
+				<node x="51428" y="142408" />
+				<node x="52132" y="141388" />
+				<node x="53256" y="141404" />
+				<node x="52108" y="142804" />
+			</territory>
+		</territories>
+		<npc id="20197" count="2" respawnTime="90sec" /> <!-- Sorrow Maiden -->
+	</spawn>
+	<spawn name="dion_t21_22_047">
+		<territories>
+			<territory name="dion_t21_22_047" minZ="-3396" maxZ="-2996">
+				<node x="45152" y="140588" />
+				<node x="47812" y="140728" />
+				<node x="47024" y="142160" />
+				<node x="46304" y="142392" />
+			</territory>
+		</territories>
+		<npc id="20200" count="2" respawnTime="90sec" /> <!-- Strain -->
+	</spawn>
+	<spawn name="dion_t21_22_048">
+		<territories>
+			<territory name="dion_t21_22_048" minZ="-3372" maxZ="-3072">
+				<node x="43484" y="141916" />
+				<node x="44560" y="140816" />
+				<node x="45804" y="142776" />
+				<node x="44556" y="143468" />
+			</territory>
+		</territories>
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="dion_t21_22_049">
+		<territories>
+			<territory name="dion_t21_22_049" minZ="-3340" maxZ="-2940">
+				<node x="42296" y="143348" />
+				<node x="43156" y="142116" />
+				<node x="44316" y="143884" />
+				<node x="43396" y="144680" />
+				<node x="42416" y="144480" />
+			</territory>
+		</territories>
+		<npc id="20144" count="2" respawnTime="90sec" /> <!-- Hangman Tree -->
+	</spawn>
+	<spawn name="dion_t21_22_050">
+		<territories>
+			<territory name="dion_t21_22_050" minZ="-3800" maxZ="-3400">
+				<node x="49896" y="141556" />
+				<node x="50664" y="141976" />
+				<node x="49624" y="143540" />
+				<node x="49052" y="142676" />
+			</territory>
+		</territories>
+		<npc id="20200" count="2" respawnTime="90sec" /> <!-- Strain -->
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="dion_t21_22_052">
+		<territories>
+			<territory name="dion_t21_22_052" minZ="-3800" maxZ="-3400">
+				<node x="50700" y="140648" />
+				<node x="51384" y="140368" />
+				<node x="51176" y="141156" />
+				<node x="50836" y="141552" />
+				<node x="50276" y="141228" />
+			</territory>
+		</territories>
+		<npc id="20200" count="2" respawnTime="90sec" /> <!-- Strain -->
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="dion_t21_22_053">
+		<territories>
+			<territory name="dion_t21_22_053" minZ="-3648" maxZ="-3248">
+				<node x="48596" y="149956" />
+				<node x="49228" y="149848" />
+				<node x="50688" y="151924" />
+				<node x="50272" y="152152" />
+			</territory>
+		</territories>
+		<npc id="20200" count="2" respawnTime="90sec" /> <!-- Strain -->
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="dion_t21_22_054">
+		<territories>
+			<territory name="dion_t21_22_054" minZ="-3624" maxZ="-3224">
+				<node x="50660" y="152840" />
+				<node x="51004" y="152496" />
+				<node x="52124" y="154148" />
+				<node x="51276" y="155188" />
+			</territory>
+		</territories>
+		<npc id="20200" count="2" respawnTime="90sec" /> <!-- Strain -->
+		<npc id="20202" count="2" respawnTime="90sec" /> <!-- Dead Seeker -->
+	</spawn>
+	<spawn name="quest_030919_21_22_001">
+		<territories>
+			<territory name="quest_030919_21_22_001" minZ="-3924" maxZ="-3524">
+				<node x="53144" y="142832" />
+				<node x="54148" y="142836" />
+				<node x="53568" y="144576" />
+				<node x="53204" y="144332" />
+				<node x="52884" y="143680" />
+			</territory>
+		</territories>
+		<npc id="27099" count="8" respawnTime="600sec" /> <!-- Nameless Revenant -->
+	</spawn>
 	<spawn name="21_22">
-		<npc id="20265" x="34709" y="133380" z="-2953" heading="59577" respawnDelay="24" /> <!-- Monster Eye Searcher -->
-		<npc id="27099" x="53112" y="143483" z="-3907" heading="0" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="53213" y="142949" z="-3907" heading="0" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="53314" y="143127" z="-3907" heading="0" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="53716" y="143127" z="-3907" heading="0" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="53817" y="142949" z="-3907" heading="0" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="53817" y="143305" z="-3907" heading="0" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="53817" y="143661" z="-3907" heading="0" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="54320" y="143483" z="-3907" heading="0" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="56527" y="142222" z="-2574" heading="37199" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="57050" y="143335" z="-2746" heading="7193" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="57085" y="142244" z="-2401" heading="27505" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="57732" y="142739" z="-2391" heading="5555" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="27099" x="57981" y="143790" z="-2681" heading="6212" respawnDelay="600" /> <!-- Nameless Revenant -->
-		<npc id="30631" x="44694" y="146500" z="-3682" heading="12288" respawnDelay="60" /> <!-- Roderik -->
-		<npc id="30632" x="45411" y="149100" z="-3681" heading="42000" respawnDelay="60" /> <!-- Endrigo -->
+		<npc id="30631" x="44694" y="146500" z="-3682" heading="12288" respawnTime="60sec" /> <!-- Roderik -->
+		<npc id="30632" x="45411" y="149100" z="-3681" heading="42000" respawnTime="60sec" /> <!-- Endrigo -->
 	</spawn>
 </list>

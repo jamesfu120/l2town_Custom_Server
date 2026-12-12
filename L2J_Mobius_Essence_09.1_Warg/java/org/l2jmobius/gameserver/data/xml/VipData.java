@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.config.VipSystemConfig;
 import org.l2jmobius.gameserver.mechanics.vip.VipInfo;
 
 /**
+ * This class handles the loading and parsing of VIP system data from XML files.<br>
+ * It provides the necessary structure to initialize {@code VipInfo} objects based on configuration.<br>
+ * It implements {@code IXmlReader} to facilitate seamless integration with the server's data loading system.
  * @author marciox25
  */
 public class VipData implements IXmlReader
@@ -42,11 +45,21 @@ public class VipData implements IXmlReader
 	
 	private final Map<Byte, VipInfo> _vipTiers = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code VipData} class.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the internal data structures for use.
+	 */
 	protected VipData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the VIP data from the configuration files.<br>
+	 * This method checks if the VIP system is enabled before proceeding.<br>
+	 * It clears existing data and parses the {@code data/Vip.xml} file.
+	 */
 	@Override
 	public void load()
 	{
@@ -60,6 +73,13 @@ public class VipData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _vipTiers.size() + " vips.");
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document} to populate VIP tier data.<br>
+	 * This method reads the file structure and maps each VIP entry to its corresponding properties.<br>
+	 * It handles errors by logging messages when required attributes are missing or invalid.
+	 * @param document The {@code Document} object containing the XML data to be parsed.
+	 * @param file The {@code File} object representing the source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -130,8 +150,9 @@ public class VipData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of VipData.
-	 * @return single instance of VipData
+	 * Retrieves the singleton instance of {@code VipData}.<br>
+	 * This method provides a global access point to the VIP data.
+	 * @return The single instance of {@code VipData}.
 	 */
 	public static VipData getInstance()
 	{
@@ -146,11 +167,22 @@ public class VipData implements IXmlReader
 		protected static final VipData INSTANCE = new VipData();
 	}
 	
+	/**
+	 * Retrieves the skill ID associated with a specific VIP tier.<br>
+	 * This method looks up the {@code VipInfo} for the given {@code tier}.
+	 * @param tier The byte value representing the VIP tier level.
+	 * @return The integer ID of the skill assigned to that tier.
+	 */
 	public int getSkillId(byte tier)
 	{
 		return _vipTiers.get(tier).getSkill();
 	}
 	
+	/**
+	 * Retrieves the collection of all VIP tiers.<br>
+	 * Each tier is mapped by its unique {@code Byte} identifier.
+	 * @return A {@code Map} containing the {@code VipInfo} for every tier.
+	 */
 	public Map<Byte, VipInfo> getVipTiers()
 	{
 		return _vipTiers;

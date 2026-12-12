@@ -125,6 +125,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39900" level="1" /> <!-- Omega's Fishing Shot -->
+		</skills>
 	</item>
 	<item id="83310" name="Jouri's Bait" type="EtcItem">
 		<!-- Simple bait prepared by Jouri for the competition. Fishing time: around 5 sec. Fishing cooldown: 15 sec. Fishing basic success rate: 40%. Success rate is almost 100% when using Omega's Fishing Shot. -->
@@ -432,6 +435,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39899" level="1" /> <!-- Watermelon -->
+		</skills>
 	</item>
 	<item id="83338" name="Einhasad's Treasure Chest" type="EtcItem">
 		<!-- A chest with Einhasad's treasures. Double-click to obtain 1 rare item. -->

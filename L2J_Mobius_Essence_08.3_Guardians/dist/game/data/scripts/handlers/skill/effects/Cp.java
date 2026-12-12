@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * CP change effect. It is mostly used for potions and static damage.
+ * Handles the modification of a creature's {@code CP} value.<br>
+ * This effect is primarily utilized for items like potions and for applying static damage.
  * @author Nik
  */
 public class Cp extends AbstractEffect
@@ -35,18 +36,37 @@ public class Cp extends AbstractEffect
 	private final int _amount;
 	private final StatModifierType _mode;
 	
+	/**
+	 * Creates a new {@code Cp} effect instance.<br>
+	 * This constructor initializes the amount and mode from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Cp(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 		_mode = params.getEnum("mode", StatModifierType.class, StatModifierType.DIFF);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies an instant CP change effect to a target creature.<br>
+	 * This method calculates the restoration amount based on the skill mode and item type.<br>
+	 * It updates the target's current CP and sends a notification message.
+	 * @param effector The {@code Creature} who performed the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used to trigger the effect, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

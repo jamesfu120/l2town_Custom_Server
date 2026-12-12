@@ -29,13 +29,24 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide information about a player's contribution rank within a pledge.<br>
+ * It allows the game client to display the specific ranking level of a {@code ClanMember}.
  * @author Mobius
  */
 public class ExPledgeContributionRank extends ServerPacket
 {
+	/** The client reads the name of a rank row into a buffer of this many characters, so the field carries the padding rather than a terminated string. */
+	private static final int NAME_FIELD_LENGTH = 25;
+	
 	private final Clan _clan;
 	private final int _cycle;
 	
+	/**
+	 * Creates a new {@code ExPledgeContributionRank} packet.<br>
+	 * This packet contains information about a clan's contribution rank for a specific cycle.
+	 * @param clan The {@code Clan} object associated with the rank.
+	 * @param cycle The specific cycle number for this ranking.
+	 */
 	public ExPledgeContributionRank(Clan clan, int cycle)
 	{
 		_clan = clan;
@@ -60,7 +71,7 @@ public class ExPledgeContributionRank extends ServerPacket
 			{
 				final Player player = member.getPlayer();
 				buffer.writeInt(order++); // Order?
-				buffer.writeString(String.format("%1$-" + 24 + "s", player.getName()));
+				writeFixedString(player.getName(), NAME_FIELD_LENGTH, buffer);
 				buffer.writeInt(player.getPledgeType());
 				if (_cycle == 1)
 				{
@@ -76,7 +87,7 @@ public class ExPledgeContributionRank extends ServerPacket
 			else
 			{
 				buffer.writeInt(order++); // Order?
-				buffer.writeString(String.format("%1$-" + 24 + "s", member.getName()));
+				writeFixedString(member.getName(), NAME_FIELD_LENGTH, buffer);
 				buffer.writeInt(member.getPledgeType());
 				if (_cycle == 1)
 				{

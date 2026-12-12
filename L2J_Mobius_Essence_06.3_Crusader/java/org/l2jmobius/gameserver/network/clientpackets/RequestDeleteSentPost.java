@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.holders.MailMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ExChangePostState;
 
 /**
+ * Handles the client request to delete a sent post.<br>
+ * This packet is used to remove a message from the user's outgoing mail history.
  * @author Migi, DS
  */
 public class RequestDeleteSentPost extends ClientPacket

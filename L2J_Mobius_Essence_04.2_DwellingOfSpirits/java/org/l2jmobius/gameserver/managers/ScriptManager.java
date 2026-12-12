@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.config.DevelopmentConfig;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.scripting.ScriptEngine;
 
+/**
+ * Manages the loading and execution of game scripts.<br>
+ * It handles {@code Quest} objects and interacts with the {@code ScriptEngine}.
+ */
 public class ScriptManager
 {
 	private static final Logger LOGGER = Logger.getLogger(ScriptManager.class.getName());
@@ -39,10 +43,19 @@ public class ScriptManager
 	/** Map containing all the scripts. */
 	private final Map<String, Quest> _scripts = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code ScriptManager}.<br>
+	 * This constructor is protected to prevent direct instantiation from outside the package.
+	 */
 	protected ScriptManager()
 	{
 	}
 	
+	/**
+	 * Reloads a specific script from the provided folder.<br>
+	 * This method checks if the script exists before calling its {@code reload()} method.
+	 * @param questFolder The name of the folder containing the script to reload.
+	 */
 	public void reload(String questFolder)
 	{
 		final Quest q = getScript(questFolder);
@@ -53,8 +66,10 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Reloads a the quest by ID.
-	 * @param questId the ID of the quest to be reloaded
+	 * Reloads a specific quest based on its unique identifier.<br>
+	 * This method finds the {@code Quest} object associated with the provided ID.<br>
+	 * If the quest exists, it triggers the internal reload process.
+	 * @param questId The unique integer ID of the quest to reload.
 	 */
 	public void reload(int questId)
 	{
@@ -66,7 +81,10 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Unload all quests and scripts and reload them.
+	 * This method reloads all scripts currently registered in the system.<br>
+	 * It first clears all existing scripts from memory.<br>
+	 * Then it executes the script list using {@code ScriptEngine}.<br>
+	 * Finally, it generates a report of the current status.
 	 */
 	public void reloadAllScripts()
 	{
@@ -86,7 +104,9 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Unload all quests and scripts.
+	 * Removes all active scripts and quests from the server.<br>
+	 * This method calls {@code unload(false)} on every {@code Quest} object.<br>
+	 * It then clears both the quest and script maps.
 	 */
 	public void unloadAllScripts()
 	{
@@ -116,16 +136,21 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Logs how many quests and scripts are loaded.
+	 * Logs the current status of loaded content.<br>
+	 * This method prints the total count of {@code Quest} objects in both the quests and scripts maps.<br>
+	 * It uses the {@code LOGGER} to output these counts to the server logs.
 	 */
 	public void report()
 	{
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _quests.size() + " quests.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _scripts.size() + " scripts.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _quests.size() + " quests.");
+		LOGGER.info(simpleName + ": Loaded " + _scripts.size() + " scripts.");
 	}
 	
 	/**
-	 * Calls {@link Quest#onSave()} in all quests and scripts.
+	 * Saves all current quests to the database.<br>
+	 * Saves all current scripts to the database.<br>
+	 * This method iterates through both {@code _quests} and {@code _scripts} collections.
 	 */
 	public void save()
 	{
@@ -143,11 +168,11 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Retrieves a Quest object by its name from either the _quests or _scripts map.<br>
-	 * This method first checks the _quests map for the specified name.<br>
-	 * If not found, it falls back to checking the _scripts map.
-	 * @param name the name of the quest/script to retrieve
-	 * @return the Quest object associated with the given name if found in either map, or null if the name is not present in either map
+	 * Retrieves a {@code Quest} object based on its name.<br>
+	 * This method first searches in the quests map.<br>
+	 * If not found, it searches in the scripts map.
+	 * @param name The unique name of the quest or script to find.
+	 * @return The matching {@code Quest} object, or {@code null} if no match exists.
 	 */
 	public Quest getScript(String name)
 	{
@@ -156,9 +181,11 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Gets a quest by ID.
-	 * @param questId the ID of the quest to get
-	 * @return if found, the quest, {@code null} otherwise
+	 * Retrieves a {@code Quest} object based on its unique identifier.<br>
+	 * This method searches through all loaded quests.<br>
+	 * It returns {@code null} if no quest matches the provided ID.
+	 * @param questId The unique integer ID of the quest to find.
+	 * @return The matching {@code Quest} object or {@code null}.
 	 */
 	public Quest getQuest(int questId)
 	{
@@ -174,8 +201,10 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Adds a new quest.
-	 * @param quest the quest to be added
+	 * Adds a new {@code Quest} to the manager.<br>
+	 * If a quest with the same name exists, it will be replaced.<br>
+	 * The old quest is automatically unloaded if it is overwritten.
+	 * @param quest The {@code Quest} object to add to the system.
 	 */
 	public void addQuest(Quest quest)
 	{
@@ -185,15 +214,11 @@ public class ScriptManager
 		}
 		
 		// FIXME: unloading the old quest at this point is a tad too late.
-		// the new quest has already initialized itself and read the data, starting
-		// an unpredictable number of tasks with that data. The old quest will now
-		// save data which will never be read.
-		// However, requesting the newQuest to re-read the data is not necessarily a
-		// good option, since the newQuest may have already started timers, spawned NPCs
-		// or taken any other action which it might re-take by re-reading the data.
-		// the current solution properly closes the running tasks of the old quest but
-		// ignores the data; perhaps the least of all evils...
-		final Quest old = _quests.put(quest.getName(), quest);
+		// The new quest has initialized and read the data to start an unpredictable number of tasks, while the old quest will save data that will never be read.
+		// Requesting the newQuest to re-read the data is not necessarily ideal because it might cause the quest to repeat actions like starting timers or spawning NPCs.
+		// The current solution properly closes the running tasks of the old quest but ignores the data, which is perhaps the least of all evils.
+		final String name = quest.getName();
+		final Quest old = _quests.put(name, quest);
 		if (old != null)
 		{
 			old.unload();
@@ -202,37 +227,52 @@ public class ScriptManager
 		
 		if (DevelopmentConfig.SHOW_QUEST_LOAD_IN_LOGS)
 		{
-			final String questName = quest.getName().contains("_") ? quest.getName().substring(quest.getName().indexOf('_') + 1) : quest.getName();
+			final String questName = name.contains("_") ? name.substring(name.indexOf('_') + 1) : name;
 			LOGGER.info("Loaded quest " + StringUtil.separateWords(questName) + ".");
 		}
 	}
 	
 	/**
-	 * Removes a script.
-	 * @param script the script to remove
-	 * @return {@code true} if the script was removed, {@code false} otherwise
+	 * Removes a specific script from the manager.<br>
+	 * It checks both the quests and scripts collections.<br>
+	 * Returns {@code true} if the script was successfully removed.<br>
+	 * Returns {@code false} if the script was not found.
+	 * @param script The {@code Quest} object to be removed.
+	 * @return A boolean indicating success.
 	 */
 	public boolean removeScript(Quest script)
 	{
-		if (_quests.containsKey(script.getName()))
+		final String scriptName = script.getName();
+		if (_quests.containsKey(scriptName))
 		{
-			_quests.remove(script.getName());
+			_quests.remove(scriptName);
 			return true;
 		}
-		else if (_scripts.containsKey(script.getName()))
+		else if (_scripts.containsKey(scriptName))
 		{
-			_scripts.remove(script.getName());
+			_scripts.remove(scriptName);
 			return true;
 		}
 		
 		return false;
 	}
 	
+	/**
+	 * Retrieves all currently loaded quests.<br>
+	 * This method returns a map of quest identifiers to {@code Quest} objects.
+	 * @return A {@code Map} containing all active quests.
+	 */
 	public Map<String, Quest> getQuests()
 	{
 		return _quests;
 	}
 	
+	/**
+	 * Unloads a specific quest from the system.<br>
+	 * This method saves the quest data before removing it.
+	 * @param ms The {@code Quest} object to be unloaded.
+	 * @return {@code true} if the script was successfully removed, {@code false} otherwise.
+	 */
 	public boolean unload(Quest ms)
 	{
 		ms.onSave();
@@ -240,8 +280,9 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Gets all the registered scripts.
-	 * @return all the scripts
+	 * Retrieves all registered scripts.<br>
+	 * This method returns a map of script names to {@code Quest} objects.
+	 * @return A {@code Map} containing all available scripts.
 	 */
 	public Map<String, Quest> getScripts()
 	{
@@ -249,8 +290,10 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Adds a script.
-	 * @param script the script to be added
+	 * Adds a new {@code Quest} script to the manager.<br>
+	 * If a script with the same name already exists, it will be unloaded and replaced.<br>
+	 * This method logs the loading status if enabled in the configuration.
+	 * @param script The {@code Quest} object to register as a script.
 	 */
 	public void addScript(Quest script)
 	{
@@ -268,8 +311,10 @@ public class ScriptManager
 	}
 	
 	/**
-	 * Gets the single instance of {@code ScriptManager}.
-	 * @return single instance of {@code ScriptManager}
+	 * Retrieves the global instance of the {@code ScriptManager}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access script and quest management features.
+	 * @return The single shared instance of {@code ScriptManager}.
 	 */
 	public static ScriptManager getInstance()
 	{

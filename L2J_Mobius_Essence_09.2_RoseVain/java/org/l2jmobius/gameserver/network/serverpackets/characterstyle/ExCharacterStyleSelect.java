@@ -26,12 +26,18 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to handle character style selection.<br>
+ * It allows the player to choose their visual appearance from available options.
  * @author Brado
  */
 public class ExCharacterStyleSelect extends ServerPacket
 {
 	public static final ExCharacterStyleSelect STATIC_PACKET = new ExCharacterStyleSelect();
 	
+	/**
+	 * Creates a new instance of the {@code ExCharacterStyleSelect} packet.<br>
+	 * This packet is used to handle character style selection.
+	 */
 	public ExCharacterStyleSelect()
 	{
 	}

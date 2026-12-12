@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide a list of items that can be crafted via the limit shop.<br>
+ * It contains the necessary data for the client to display these specific craftable products.
  * @author Mobius
  */
 public class ExPurchaseLimitCraftItemList extends ServerPacket
@@ -40,6 +42,14 @@ public class ExPurchaseLimitCraftItemList extends ServerPacket
 	private final int _totalPages;
 	private final Collection<LimitShopProductHolder> _products;
 	
+	/**
+	 * Creates a packet to display the limited craft items. <br>
+	 * This is used for paginated shop views.
+	 * @param player The {@code Player} receiving the packet.
+	 * @param page The current page number being displayed.
+	 * @param totalPages The total number of pages available.
+	 * @param products The collection of {@code LimitShopProductHolder} items to display.
+	 */
 	public ExPurchaseLimitCraftItemList(Player player, int page, int totalPages, Collection<LimitShopProductHolder> products)
 	{
 		_player = player;
@@ -57,52 +67,57 @@ public class ExPurchaseLimitCraftItemList extends ServerPacket
 		buffer.writeInt(_products.size());
 		for (LimitShopProductHolder product : _products)
 		{
+			final int productId = product.getProductionId();
 			buffer.writeInt(product.getId()); // nSlotNum
-			buffer.writeInt(product.getProductionId()); // nItemClassID
+			buffer.writeInt(productId); // nItemClassID
 			
 			// Check limits.
 			if (product.getAccountDailyLimit() > 0) // Sale period.
 			{
-				if (_player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_DAILY_COUNT + product.getProductionId(), 0) >= product.getAccountDailyLimit())
+				final int dailyLimit = product.getAccountDailyLimit();
+				if (_player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_DAILY_COUNT + productId, 0) >= dailyLimit)
 				{
 					buffer.writeInt(0);
 				}
 				else
 				{
-					buffer.writeInt(product.getAccountDailyLimit() - _player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_DAILY_COUNT + product.getProductionId(), 0));
+					buffer.writeInt(dailyLimit - _player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_DAILY_COUNT + productId, 0));
 				}
 			}
 			else if (product.getAccountWeeklyLimit() > 0)
 			{
-				if (_player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_WEEKLY_COUNT + product.getProductionId(), 0) >= product.getAccountWeeklyLimit())
+				final int weeklyLimit = product.getAccountWeeklyLimit();
+				if (_player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_WEEKLY_COUNT + productId, 0) >= weeklyLimit)
 				{
 					buffer.writeInt(0);
 				}
 				else
 				{
-					buffer.writeInt(product.getAccountWeeklyLimit() - _player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_WEEKLY_COUNT + product.getProductionId(), 0));
+					buffer.writeInt(weeklyLimit - _player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_WEEKLY_COUNT + productId, 0));
 				}
 			}
 			else if (product.getAccountMonthlyLimit() > 0)
 			{
-				if (_player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_MONTHLY_COUNT + product.getProductionId(), 0) >= product.getAccountMonthlyLimit())
+				final int monthlyLimit = product.getAccountMonthlyLimit();
+				if (_player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_MONTHLY_COUNT + productId, 0) >= monthlyLimit)
 				{
 					buffer.writeInt(0);
 				}
 				else
 				{
-					buffer.writeInt(product.getAccountMonthlyLimit() - _player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_MONTHLY_COUNT + product.getProductionId(), 0));
+					buffer.writeInt(monthlyLimit - _player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_MONTHLY_COUNT + productId, 0));
 				}
 			}
 			else if (product.getAccountBuyLimit() > 0) // Count limit.
 			{
-				if (_player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_COUNT + product.getProductionId(), 0) >= product.getAccountBuyLimit())
+				final int buyLimit = product.getAccountBuyLimit();
+				if (_player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_COUNT + productId, 0) >= buyLimit)
 				{
 					buffer.writeInt(0);
 				}
 				else
 				{
-					buffer.writeInt(product.getAccountBuyLimit() - _player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_COUNT + product.getProductionId(), 0));
+					buffer.writeInt(buyLimit - _player.getAccountVariables().getInt(AccountVariables.LCOIN_SHOP_PRODUCT_COUNT + productId, 0));
 				}
 			}
 			else // No account limits.

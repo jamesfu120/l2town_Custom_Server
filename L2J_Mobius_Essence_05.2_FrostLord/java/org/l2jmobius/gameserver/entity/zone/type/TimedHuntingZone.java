@@ -31,15 +31,29 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Represents a hunting zone that is active only during specific time intervals.<br>
+ * This class handles the logic for spawning creatures and managing player access based on {@code TimedHuntingZoneData}.
  * @author Mobius
  */
 public class TimedHuntingZone extends ZoneType
 {
+	/**
+	 * Creates a new instance of a {@code TimedHuntingZone}.<br>
+	 * This constructor initializes the zone with a specific unique identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public TimedHuntingZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Creature} enters this zone.<br>
+	 * This method checks if the creature is a {@code Player}.<br>
+	 * It updates the player's status and handles PvP or No-PvP settings based on the zone data.<br>
+	 * If no valid hunting zone is found, it teleports non-GM players to a town.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -113,6 +127,12 @@ public class TimedHuntingZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Handles logic when a creature leaves the timed hunting zone.<br>
+	 * This method updates the player's zone status and clears PvP or No-PvP flags.<br>
+	 * It also notifies nearby players if the creature is not teleporting.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

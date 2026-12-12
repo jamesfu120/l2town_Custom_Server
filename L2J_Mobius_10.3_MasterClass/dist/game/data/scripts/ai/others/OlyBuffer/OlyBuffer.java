@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 
 /**
- * Olympiad Buffer AI.
+ * This class handles the artificial intelligence for an Olympiad buffer.<br>
+ * It manages how the NPC provides buffs to players during competition events.
  * @author St3eT, Mobius
  */
 public class OlyBuffer extends Script
@@ -43,6 +44,10 @@ public class OlyBuffer extends Script
 		CommonSkill.OLYMPIAD_MELODY,
 	};
 	
+	/**
+	 * Private constructor for the {@code OlyBuffer} class.<br>
+	 * This constructor initializes the script and registers necessary NPCs if Olympiad is enabled.
+	 */
 	private OlyBuffer()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -53,6 +58,13 @@ public class OlyBuffer extends Script
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction when a player talks to an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the NPC's script value.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -65,6 +77,15 @@ public class OlyBuffer extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles specific events for the Olympiad Buffer NPC.<br>
+	 * It applies different buffs based on the provided event name.<br>
+	 * The method also sets a script value and schedules the NPC to be deleted.
+	 * @param event The type of event to trigger, such as "guardian", "berserker", or "magician".
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance receiving the buffs.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -78,10 +99,30 @@ public class OlyBuffer extends Script
 		}
 		
 		npc.setScriptValue(1);
-		getTimers().addTimer("DELETE_ME", 5000, evnt -> npc.deleteMe());
+		startScriptTimer("DELETE_ME", 5000, npc);
 		return "olympiad_master003.htm";
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DELETE_ME":
+			{
+				npc.deleteMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method applies specific buffs to a {@code Player}.<br>
+	 * It iterates through the predefined list of {@code CommonSkill} skills.<br>
+	 * The {@code SkillCaster} triggers each skill from the {@code Npc}.
+	 * @param npc The {@code Npc} that will cast the skills.
+	 * @param player The {@code Player} who will receive the buffs.
+	 */
 	private void applyBuffs(Npc npc, Player player)
 	{
 		for (CommonSkill holder : BUFFS)
@@ -90,6 +131,11 @@ public class OlyBuffer extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code OlyBuffer} application.<br>
+	 * It initializes a new instance of the {@code OlyBuffer} class.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new OlyBuffer();

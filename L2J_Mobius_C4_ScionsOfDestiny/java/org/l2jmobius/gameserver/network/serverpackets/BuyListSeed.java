@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of available seeds for purchase.<br>
+ * It contains data required to populate the seed selection interface.
  * @author l3x
  */
 public class BuyListSeed extends ServerPacket
@@ -34,6 +36,13 @@ public class BuyListSeed extends ServerPacket
 	private final int _money;
 	private final List<SeedProduction> _list = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code BuyListSeed} packet.<br>
+	 * This method initializes the money and castle ID values.<br>
+	 * It also populates the seed production list based on the provided {@code castleId}.
+	 * @param currentMoney The amount of money currently held by the player.
+	 * @param castleId The unique identifier for the castle.
+	 */
 	public BuyListSeed(int currentMoney, int castleId)
 	{
 		_money = currentMoney;

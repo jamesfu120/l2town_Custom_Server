@@ -28,17 +28,33 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player meets the requirements to use a skill that increases item symbols.<br>
+ * This condition validates specific criteria for {@code SymbolSealIncreaseItem} skills.
  * @author CostyKiller
  */
 public class CanUseSymbolSealIncreaseItemSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition to check if an item's seal can be increased.<br>
+	 * It initializes the required amount from the provided configuration.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CanUseSymbolSealIncreaseItemSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill}.<br>
+	 * This method verifies that the {@code caster} is a player.<br>
+	 * It also ensures the player does not exceed the maximum symbol seal points after using the skill.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

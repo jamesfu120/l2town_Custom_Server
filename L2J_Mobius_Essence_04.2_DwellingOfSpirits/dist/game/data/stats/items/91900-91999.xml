@@ -200,6 +200,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91907" name="+10 High Quality Agathion Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain a random +10 High Quality Agathion. -->
@@ -213,6 +214,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91606" min="1" max="1" minEnchant="10" maxEnchant="10" chance="5.882353" /> <!-- High Quality Agathion Virgo - Fire Dragon -->
 			<item id="91607" min="1" max="1" minEnchant="10" maxEnchant="10" chance="5.882353" /> <!-- High Quality Agathion Capricorn - Fire Dragon -->
@@ -245,6 +247,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6364" min="1" max="1" minEnchant="12" maxEnchant="12" chance="9.090909" /> <!-- Forgotten Blade -->
 			<item id="6365" min="1" max="1" minEnchant="12" maxEnchant="12" chance="9.090909" /> <!-- Basalt Battlehammer -->
@@ -270,6 +273,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51138" level="1" /> <!-- Wind Treasure Chest -->
 		</skills>
@@ -302,6 +306,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="50150" level="1" /> <!-- Sayha's Effect Scroll (Event) -->
+		</skills>
 	</item>
 	<item id="91912" name="HP Potion" type="EtcItem">
 		<!-- Instantly restores 50 HP. If HP is full, CP is restored. -->
@@ -332,6 +340,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1391" min="1" max="1" chance="100" /> <!-- Spellbook: Empower -->
 			<item id="1398" min="1" max="1" chance="100" /> <!-- Spellbook: Focus -->
@@ -354,6 +363,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1519" min="1" max="1" chance="100" /> <!-- Amulet: Chant of Empower -->
 			<item id="1523" min="1" max="1" chance="100" /> <!-- Amulet: Chant of Focus -->
@@ -477,6 +487,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91921" name="Scroll: Disarm" type="EtcItem">
 		<!-- A scroll for learning the Disarm skill. <Class>. Doombringer. <Skill effect>. Disarms enemy. -->
@@ -484,6 +495,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91922" name="Scroll: Lightning Barrier" type="EtcItem">
 		<!-- A scroll for learning the Lightning Barrier skill. <Class>. Soul Hound. <Skill effect>. Creates a lightning shield. Paralyzes an attacking enemy. -->
@@ -491,6 +503,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91923" name="Scroll: Lightning" type="EtcItem">
 		<!-- A scroll for learning the Lightning skill. <Class>. Soul Hound. <Skill effect>. Strike enemy with lightning and paralyzes them. -->
@@ -498,6 +511,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91924" name="Scroll: Mental Panic" type="EtcItem">
 		<!-- A scroll for learning the Mental Panic skill. <Class>. Trickster. <Skill effect>. Inflicts Fear on the enemy. -->
@@ -505,6 +519,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91925" name="Scroll: Soul Stigma" type="EtcItem">
 		<!-- A scroll for learning the Soul Stigma skill. <Class>. Trickster. <Skill effect>. Marks the target. Decreases target's P. Critical Damage and M. Skill Critical Damage. -->
@@ -512,6 +527,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91926" name="+3 Dragon Belt Chest" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain specified items. -->
@@ -524,6 +540,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91862" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Dragon Belt -->
 		</capsuled_items>
@@ -766,6 +783,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="2" />
 		<set name="extractableCountMax" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="1" max="1" chance="100" /> <!-- Sayha's Blessing -->
 			<item id="91216" min="1" max="1" chance="3.703704" /> <!-- +16 B-grade Weapon Pack -->
@@ -804,6 +822,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91943" name="Crystal of Shadows" type="EtcItem">
 		<!-- A mysterious crystal that contains the dark energy. Required for learning Collect Shadow Souls Lv. 2. <Classes>. All Kamael classes after the 3rd class change. <Skill effect>. Allows to obtain Shadow Souls. -->
@@ -812,6 +831,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91944" name="Book of Light" type="EtcItem">
 		<!-- A mystery book imbued with power of light. Used to learn the Light Master Lv. 2 skill. <Classes>. Kamael after the 2nd class change. <Skill effect>. In Light Veil. P. Atk. +280. Atk. Spd. +80. Casting Spd. +120. Speed +15. P./ M. Def. +10%. P. Skill Critical Damage +200. M. Skill Critical Damage +200. Increases HP/ MP Recovery Rate. Has a certain chance to recover HP/ MP after an attack. -->
@@ -820,6 +840,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91945" name="Book of Darkness" type="EtcItem">
 		<!-- A mystery book imbued with power of darkness. Used to learn the Shadow Master Lv. 2 skill. <Classes>. Kamael after the 2nd class change. <Skill effect>. In Shadow Veil. P. Atk. +500. Atk. Spd. +200. Casting Spd. +250. Speed +20. P. Skill Critical Damage +200. M. Skill Critical Damage +200. Has a certain chance to activate a powerful magic skill after an attack. Enables the ultimate skills. -->
@@ -828,6 +849,7 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91946" name="Spellbook: Mount Griffin" type="EtcItem">
 		<!-- A spellbook for learning the Mount Griffin skill. Required level: 76 (after the 3rd class change). <Classes>. Kamael classes after the 3rd class change. <Skill effect>. Allows to mount Griffin. -->
@@ -837,6 +859,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="76" />
 		</conditions>
@@ -852,6 +875,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91896" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Admiral's Estoc -->
 		</capsuled_items>
@@ -867,6 +891,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91882" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Saber Tooth -->
 		</capsuled_items>
@@ -929,6 +954,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50166" level="1" /> <!-- Scroll: Enchant Talisman of Baium -->
 		</skills>
@@ -1258,6 +1284,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91916" min="1" max="1" minEnchant="16" maxEnchant="16" chance="100" /> <!-- Enhanced Warrior's Rapier -->
 		</capsuled_items>
@@ -1273,6 +1300,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91915" min="1" max="1" minEnchant="16" maxEnchant="16" chance="100" /> <!-- Enhanced Ancient Warrior's Sword -->
 		</capsuled_items>
@@ -1287,6 +1315,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="7891" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Ecliptic Axe -->
 		</capsuled_items>
@@ -1314,6 +1343,7 @@
 		<set name="weight" val="5" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91973" name="Special Dragon's Miracle Potion Lv. 1" additionalName="Event" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Atk. +250. M. Atk. +380. P. Def. +320. M. Def. +450. Atk. Spd. +50. Casting Spd. +50. Max HP +2500. Max MP +1500. Max CP +2500. HP Recovery Rate +10. MP Recovery Rate +10. P. Critical Rate +30. M. Critical Rate +30. P. Critical Damage +10%. M. Critical Damage +10%. Acquired XP +50%. Acquired SP +50%. Sayha's Grace Consumption -20%. There is a certain chance to absorb 5% of the inflicted damage as HP. Duration: 20 min. <font color=ff6666>(When it is used with Special Dragon's Miracle Potion, the effect is changed.)</font> -->
@@ -1345,7 +1375,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="50151" level="1" /> <!-- HP Potion -->
+			<skill id="50171" level="1" /> <!-- HP Potion -->
 		</skills>
 	</item>
 	<item id="91975" name="Combat Scroll (Event)" type="EtcItem">
@@ -1375,6 +1405,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3031" min="100" max="100" chance="40" /> <!-- Spirit Ore -->
 			<item id="91912" min="20" max="20" chance="30" /> <!-- HP Potion (Exchangeable) -->
@@ -1412,6 +1443,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="2" />
 		<set name="extractableCountMax" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="95803" min="1" max="1" chance="100" /> <!-- Hardin's Soul Crystal Lv. 1 - Rare -->
 			<item id="95812" min="1" max="1" chance="100" /> <!-- Hardin's Soul Crystal Lv. 10 - Rare -->
@@ -1453,6 +1485,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91981" min="1" max="1" chance="11.11111" /> <!-- Giants' Coin -->
 			<item id="91981" min="3" max="3" chance="11.11111" /> <!-- Giants' Coin -->
@@ -1472,6 +1505,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91982" name="+10 Special White Sayha's Cloak Chest" type="EtcItem">
 		<!-- Double-click to obtain specified items. -->
@@ -1483,6 +1517,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91720" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Special White Sayha's Cloak -->
 		</capsuled_items>
@@ -1562,6 +1597,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="358" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Blue Wolf Breastplate -->
 			<item id="2380" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Blue Wolf Gaiters -->
@@ -1581,6 +1617,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2391" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Blue Wolf Leather Armor -->
 			<item id="90462" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Blue Wolf Helmet - Light Armor -->
@@ -1599,6 +1636,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2398" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Blue Wolf Tunic -->
 			<item id="2403" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Blue Wolf Stockings -->
@@ -1618,6 +1656,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2381" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Doom Plate Armor -->
 			<item id="90464" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Doom Helmet - Heavy Armor -->
@@ -1636,6 +1675,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2392" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Doom Leather Armor -->
 			<item id="90465" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Doom Helmet - Light Armor -->
@@ -1654,6 +1694,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2404" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Doom Stockings -->
 			<item id="2399" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Doom Tunic -->
@@ -1673,6 +1714,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2406" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Avadon Robe -->
 			<item id="90457" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Avadon Circlet (Robe) -->
@@ -1691,6 +1733,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="398" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Plated Leather Armor -->
 			<item id="418" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Plated Leather Gaiters -->
@@ -1708,6 +1751,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50181" level="1" /> <!-- A-grade Luxury Box -->
 		</skills>
@@ -1725,6 +1769,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91954" min="1" max="1" chance="14" /> <!-- Scroll of Escape: Tower of Insolence (1st Floor) -->
 			<item id="91955" min="1" max="1" chance="14" /> <!-- Scroll of Escape: Tower of Insolence (2nd Floor) -->
@@ -1746,6 +1791,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94620" min="1" max="1" chance="100" /> <!-- Primeval Isle's Time Stone - Event -->
 		</capsuled_items>
@@ -1761,6 +1807,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94620" min="1" max="1" chance="100" /> <!-- Primeval Isle's Time Stone - Event -->
 		</capsuled_items>
@@ -1776,5 +1823,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

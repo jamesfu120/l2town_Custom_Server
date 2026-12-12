@@ -23,17 +23,34 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Command channel condition
+ * This class represents a condition that checks the current command channel of an actor.<br>
+ * It is used to restrict access or actions based on which channel a {@code Player} or {@code Npc} is currently using.
  * @author malyelfik
  */
 public class ConditionCommandChannel extends Condition
 {
+	/**
+	 * Creates a new {@code ConditionCommandChannel} instance.<br>
+	 * This condition checks if a player is associated with the correct command channel.<br>
+	 * It sets a specific system message for failed attempts.
+	 * @param template The {@code InstanceTemplate} for this condition.
+	 * @param parameters The {@code StatSet} containing required values.
+	 * @param onlyLeader Determines if only the leader can pass the check.
+	 * @param showMessageAndHtml Determines if the error message and HTML should be displayed.
+	 */
 	public ConditionCommandChannel(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, true, showMessageAndHtml);
 		setSystemMessage(SystemMessageId.YOU_CANNOT_ENTER_BECAUSE_YOU_ARE_NOT_ASSOCIATED_WITH_THE_CURRENT_COMMAND_CHANNEL);
 	}
 	
+	/**
+	 * Checks if the {@code Player} is currently in a command channel.<br>
+	 * This method ignores the {@code Npc} parameter.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} involved in the action.
+	 * @return {@code true} if the player is in a command channel, {@code false} otherwise.
+	 */
 	@Override
 	public boolean test(Player player, Npc npc)
 	{

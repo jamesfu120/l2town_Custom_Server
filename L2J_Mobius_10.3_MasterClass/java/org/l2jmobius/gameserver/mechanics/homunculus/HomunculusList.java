@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.managers.HomunculusManager;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * Manages a collection of {@code Homunculus} entities associated with a specific player.<br>
+ * This class provides helper methods to track and manipulate the active homunculi for a user.
  * @author nexvill, Mobius
  */
 public class HomunculusList
@@ -45,11 +47,22 @@ public class HomunculusList
 	private final Player _owner;
 	private final Map<Integer, SkillHolder> _skills = new ConcurrentHashMap<>();
 	
+	/**
+	 * Creates a new {@code HomunculusList} for a specific player.<br>
+	 * This list manages the homunculi owned by the provided {@code Player}.
+	 * @param owner The {@code Player} who owns this list.
+	 */
 	public HomunculusList(Player owner)
 	{
 		_owner = owner;
 	}
 	
+	/**
+	 * Resets the internal list of homunculuses.<br>
+	 * This method fetches all homunculuses belonging to the {@code _owner}.<br>
+	 * It ensures the count does not exceed {@code PlayerConfig.MAX_HOMUNCULUS_COUNT}.<br>
+	 * Finally, it calls {@code refreshStats(false)} to update values.
+	 */
 	public void restore()
 	{
 		_homunculusList = new ArrayList<>();
@@ -59,9 +72,10 @@ public class HomunculusList
 			_homunculusList.add(homunculus);
 		}
 		
-		if (_homunculusList.size() > PlayerConfig.MAX_HOMUNCULUS_COUNT)
+		final int listSize = _homunculusList.size();
+		if (listSize > PlayerConfig.MAX_HOMUNCULUS_COUNT)
 		{
-			for (int i = PlayerConfig.MAX_HOMUNCULUS_COUNT; i < _homunculusList.size(); i++)
+			for (int i = PlayerConfig.MAX_HOMUNCULUS_COUNT; i < listSize; i++)
 			{
 				_homunculusList.remove(i);
 			}
@@ -70,6 +84,13 @@ public class HomunculusList
 		refreshStats(false);
 	}
 	
+	/**
+	 * Retrieves a {@code Homunculus} from a specific slot.<br>
+	 * It searches through the internal list for a matching index.<br>
+	 * Returns {@code null} if no homunculus is found in that slot.
+	 * @param slot The index of the slot to check.
+	 * @return The {@code Homunculus} at the given slot, or {@code null}.
+	 */
 	public Homunculus get(int slot)
 	{
 		for (Homunculus homunculus : _homunculusList)
@@ -83,6 +104,12 @@ public class HomunculusList
 		return null;
 	}
 	
+	/**
+	 * Checks if a specific homunculus exists in the list.<br>
+	 * It searches for a match based on the provided template ID.
+	 * @param templateId The unique identifier of the homunculus to find.
+	 * @return {@code true} if the homunculus is found, otherwise {@code false}.
+	 */
 	public boolean hasHomunculus(int templateId)
 	{
 		for (Homunculus homunculus : _homunculusList)
@@ -96,21 +123,45 @@ public class HomunculusList
 		return false;
 	}
 	
+	/**
+	 * Returns the total number of homunculi in the list.<br>
+	 * This count includes all occupied slots.
+	 * @return The current size of the {@code HomunculusList}.
+	 */
 	public int size()
 	{
 		return _homunculusList.size();
 	}
 	
+	/**
+	 * Calculates the number of available slots for homunculi.<br>
+	 * It subtracts the current {@code size()} from the maximum allowed count.<br>
+	 * The result will never be less than {@code 0}.
+	 * @return The number of free slots remaining.
+	 */
 	public int getFreeSize()
 	{
 		return Math.max(0, PlayerConfig.MAX_HOMUNCULUS_COUNT - size());
 	}
 	
+	/**
+	 * Checks if the list has no available slots.<br>
+	 * It returns {@code true} if all positions are occupied.<br>
+	 * It returns {@code false} if there is at least one free space.
+	 * @return {@code true} if the list is full, otherwise {@code false}.
+	 */
 	public boolean isFull()
 	{
 		return getFreeSize() == 0;
 	}
 	
+	/**
+	 * Adds a {@code Homunculus} to the current list.<br>
+	 * This method checks if there is enough space before adding.<br>
+	 * It updates the owner's stats and sends the new skill list.
+	 * @param homunculus The {@code Homunculus} object to add.
+	 * @return {@code true} if the addition was successful, otherwise {@code false}.
+	 */
 	public boolean add(Homunculus homunculus)
 	{
 		if (isFull())
@@ -132,11 +183,23 @@ public class HomunculusList
 		return false;
 	}
 	
+	/**
+	 * Updates the information for a specific {@code Homunculus}.<br>
+	 * This method communicates with the {@code HomunculusManager} to apply changes.
+	 * @param homunculus The {@code Homunculus} object to be updated.
+	 * @return {@code true} if the update was successful, {@code false} otherwise.
+	 */
 	public boolean update(Homunculus homunculus)
 	{
 		return HomunculusManager.getInstance().update(_owner, homunculus);
 	}
 	
+	/**
+	 * Removes a specific {@code Homunculus} from the list.<br>
+	 * This method also deletes the entity from the database and updates the remaining slots.
+	 * @param homunculus The {@code Homunculus} object to remove.
+	 * @return {@code true} if the removal was successful, {@code false} otherwise.
+	 */
 	public boolean remove(Homunculus homunculus)
 	{
 		// Remove from list.
@@ -178,6 +241,12 @@ public class HomunculusList
 		return false;
 	}
 	
+	/**
+	 * Recalculates the stats for all active homunculi in the list.<br>
+	 * It updates the internal health, attack, defense, and skill values.
+	 * @param send Determines whether to synchronize the updated stats with the client.
+	 * @return {@code true} if the statistics were successfully refreshed.
+	 */
 	public boolean refreshStats(boolean send)
 	{
 		_hp = 0;
@@ -415,26 +484,51 @@ public class HomunculusList
 		return updateSkillList;
 	}
 	
+	/**
+	 * Retrieves the current health points of the {@code HomunculusList}.<br>
+	 * This value represents the total HP available.
+	 * @return The current health points as an {@code int}.
+	 */
 	public int getHp()
 	{
 		return _hp;
 	}
 	
+	/**
+	 * Retrieves the attack power of the homunculus list.<br>
+	 * This value represents the total attack stat.
+	 * @return The current {@code int} value for attack.
+	 */
 	public int getAtk()
 	{
 		return _atk;
 	}
 	
+	/**
+	 * Retrieves the defense value of the homunculus list.<br>
+	 * This value represents the total defense stat.
+	 * @return The current {@code int} defense value.
+	 */
 	public int getDef()
 	{
 		return _def;
 	}
 	
+	/**
+	 * Retrieves the critical hit rate of the homunculus list.<br>
+	 * This value represents the current percentage chance to land a critical strike.
+	 * @return The current {@code int} value of the critical hit rate.
+	 */
 	public int getCritRate()
 	{
 		return _critRate;
 	}
 	
+	/**
+	 * Returns a string representation of the {@code HomunculusList}.<br>
+	 * This includes the name of the owner.
+	 * @return A string containing the list details.
+	 */
 	@Override
 	public String toString()
 	{

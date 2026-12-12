@@ -27,18 +27,35 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Player Can Take Fort condition implementation.
+ * This class implements the {@code ConditionPlayerCanTakeFort} logic.<br>
+ * It checks if a player meets the requirements to capture a fort.<br>
+ * It ensures that only eligible players can perform this action.
  * @author Adry_85
  */
 public class ConditionPlayerCanTakeFort extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new condition to check if a player can take a fort.<br>
+	 * This constructor sets the required state for the condition.
+	 * @param value The boolean value used to determine if the action is allowed.
+	 */
 	public ConditionPlayerCanTakeFort(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is allowed to take a fort.<br>
+	 * This method validates player status, clan leadership, and siege conditions.<br>
+	 * It also verifies the target location and distance requirements.
+	 * @param effector The creature performing the action.
+	 * @param effected The target creature or object being interacted with.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

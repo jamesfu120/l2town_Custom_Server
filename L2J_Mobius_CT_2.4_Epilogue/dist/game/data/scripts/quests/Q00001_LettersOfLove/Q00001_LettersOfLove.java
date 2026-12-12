@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00001_LettersOfLove;
 
@@ -27,7 +31,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Letters of Love (1)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q00001_LettersOfLove extends Quest
 {
@@ -76,7 +80,7 @@ public class Q00001_LettersOfLove extends Quest
 			}
 			case "30048-06.htm":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();
 					giveItems(player, DARINS_LETTER, 1);
@@ -103,67 +107,55 @@ public class Q00001_LettersOfLove extends Quest
 			}
 			case State.STARTED:
 			{
+				final int npcId = npc.getId();
 				switch (qs.getCond())
 				{
 					case 1:
 					{
-						switch (npc.getId())
+						if (npcId == DARIN)
 						{
-							case DARIN:
+							htmltext = "30048-07.html";
+						}
+						else if (npcId == ROXXY)
+						{
+							if (hasQuestItems(player, DARINS_LETTER) && !hasQuestItems(player, ROXXYS_KERCHIEF))
 							{
-								htmltext = "30048-07.html";
-								break;
-							}
-							case ROXXY:
-							{
-								if (hasQuestItems(player, DARINS_LETTER) && !hasQuestItems(player, ROXXYS_KERCHIEF))
-								{
-									takeItems(player, DARINS_LETTER, -1);
-									giveItems(player, ROXXYS_KERCHIEF, 1);
-									qs.setCond(2, true);
-									htmltext = "30006-01.html";
-								}
-								break;
+								takeItems(player, DARINS_LETTER, -1);
+								giveItems(player, ROXXYS_KERCHIEF, 1);
+								qs.setCond(2, true);
+								htmltext = "30006-01.html";
 							}
 						}
 						break;
 					}
 					case 2:
 					{
-						switch (npc.getId())
+						if (npcId == DARIN)
 						{
-							case DARIN:
+							if (hasQuestItems(player, ROXXYS_KERCHIEF))
 							{
-								if (hasQuestItems(player, ROXXYS_KERCHIEF))
-								{
-									takeItems(player, ROXXYS_KERCHIEF, -1);
-									giveItems(player, DARINS_RECEIPT, 1);
-									qs.setCond(3, true);
-									htmltext = "30048-08.html";
-								}
-								break;
+								takeItems(player, ROXXYS_KERCHIEF, -1);
+								giveItems(player, DARINS_RECEIPT, 1);
+								qs.setCond(3, true);
+								htmltext = "30048-08.html";
 							}
-							case ROXXY:
+						}
+						else if (npcId == ROXXY)
+						{
+							if (hasQuestItems(player, ROXXYS_KERCHIEF))
 							{
-								if (hasQuestItems(player, ROXXYS_KERCHIEF))
-								{
-									htmltext = "30006-02.html";
-								}
-								break;
+								htmltext = "30006-02.html";
 							}
 						}
 						break;
 					}
 					case 3:
 					{
-						switch (npc.getId())
+						switch (npcId)
 						{
 							case DARIN:
 							{
-								if (hasQuestItems(player, DARINS_RECEIPT) || !hasQuestItems(player, BAULROS_POTION))
-								{
-									htmltext = "30048-09.html";
-								}
+								htmltext = hasQuestItems(player, DARINS_RECEIPT) ? "30048-09.html" : "30048-07.html";
 								break;
 							}
 							case ROXXY:
@@ -194,10 +186,16 @@ public class Q00001_LettersOfLove extends Quest
 					}
 					case 4:
 					{
-						switch (npc.getId())
+						switch (npcId)
 						{
 							case DARIN:
 							{
+								if (!hasQuestItems(player, BAULROS_POTION))
+								{
+									htmltext = "30048-07.html";
+									break;
+								}
+								
 								// Newbie Guide.
 								final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
 								if (newbieGuide != null)
@@ -209,11 +207,15 @@ public class Q00001_LettersOfLove extends Quest
 										setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1);
 										showOnScreenMsg(player, "Delivery duty complete. \\n Go find the Newbie Guide.", 2, 5000);
 									}
-									else if ((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 10) != 1)
+									else
 									{
-										setNRMemo(newbieGuideQs, GUIDE_MISSION);
-										setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 1);
-										showOnScreenMsg(player, "Delivery duty complete. \\n Go find the Newbie Guide.", 2, 5000);
+										final int memoState = getNRMemoState(newbieGuideQs, GUIDE_MISSION);
+										if ((memoState % 10) != 1)
+										{
+											setNRMemo(newbieGuideQs, GUIDE_MISSION);
+											setNRMemoState(newbieGuideQs, GUIDE_MISSION, memoState + 1);
+											showOnScreenMsg(player, "Delivery duty complete. \\n Go find the Newbie Guide.", 2, 5000);
+										}
 									}
 								}
 								

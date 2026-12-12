@@ -23,14 +23,17 @@ import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
 
 /**
- * Olympiad NPCs Instance
+ * Manages the behavior and logic for {@code Olympiad} NPC instances.<br>
+ * This class handles specific interactions related to olympiad events within the game world.
  * @author godson
  */
 public class OlympiadManager extends Npc
 {
 	/**
-	 * Creates an olympiad manager.
-	 * @param template the olympiad manager NPC template
+	 * Creates a new instance of {@code OlympiadManager}.<br>
+	 * This constructor initializes the NPC using the provided template.<br>
+	 * It also sets the specific instance type to {@code InstanceType.OlympiadManager}.
+	 * @param template The {@code NpcTemplate} used to create this manager.
 	 */
 	public OlympiadManager(NpcTemplate template)
 	{
@@ -38,6 +41,13 @@ public class OlympiadManager extends Npc
 		setInstanceType(InstanceType.OlympiadManager);
 	}
 	
+	/**
+	 * Displays a specific chat window to a player.<br>
+	 * This method determines the correct HTML file based on the provided value and suffix.
+	 * @param player The {@code Player} who will see the window.
+	 * @param value An integer used to identify the specific description or content.
+	 * @param suffix A string appended to the filename, which can be {@code null}.
+	 */
 	public void showChatWindow(Player player, int value, String suffix)
 	{
 		String filename = Olympiad.OLYMPIAD_HTML_PATH;

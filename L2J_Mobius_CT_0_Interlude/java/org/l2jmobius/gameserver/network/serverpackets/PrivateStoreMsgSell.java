@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify them of a successful sale in a private store.<br>
+ * It handles the communication for selling items between players.
+ */
 public class PrivateStoreMsgSell extends ServerPacket
 {
 	private final int _objectId;
 	private String _message;
 	
+	/**
+	 * Creates a new {@code PrivateStoreMsgSell} packet for a specific player.<br>
+	 * This constructor automatically sets the object ID from the {@code Player}.<br>
+	 * It also determines the sell message based on the player's current selling status.
+	 * @param player The {@code Player} instance to use for creating the packet.
+	 */
 	public PrivateStoreMsgSell(Player player)
 	{
 		_objectId = player.getObjectId();
@@ -39,6 +49,12 @@ public class PrivateStoreMsgSell extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code PrivateStoreMsgSell} packet.<br>
+	 * This packet is used to send a sell message to the client.
+	 * @param objectId The unique identifier for the item or object.
+	 * @param message The text content of the sell message.
+	 */
 	public PrivateStoreMsgSell(int objectId, String message)
 	{
 		_objectId = objectId;

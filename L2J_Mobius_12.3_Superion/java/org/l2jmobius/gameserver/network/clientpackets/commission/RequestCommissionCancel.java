@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets.commission;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
- * This Packet doesn't seem to be doing anything.
+ * Represents a client request to cancel an active commission.<br>
+ * Currently, this packet does not perform any actions on the server side.
  * @author NosBit
  */
 public class RequestCommissionCancel extends ClientPacket

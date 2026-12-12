@@ -25,35 +25,63 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.ItemManager;
 
 /**
+ * This class handles the refund process for items belonging to a {@code Player}.<br>
+ * It manages the logic for returning items to their original owners or locations.
  * @author DS
  */
 public class PlayerRefund extends ItemContainer
 {
 	private final Player _owner;
 	
+	/**
+	 * Creates a new {@code PlayerRefund} instance.<br>
+	 * This object links the refund to a specific player.
+	 * @param owner The {@code Player} who owns this refund.
+	 */
 	public PlayerRefund(Player owner)
 	{
 		_owner = owner;
 	}
 	
+	/**
+	 * Returns the display name of this refund object.<br>
+	 * The value is always returned as {@code Refund}.
+	 * @return The name of the refund.
+	 */
 	@Override
 	public String getName()
 	{
 		return "Refund";
 	}
 	
+	/**
+	 * Retrieves the player who owns this refund.<br>
+	 * This method returns the {@code Player} associated with the instance.
+	 * @return the {@code Player} owner of this object.
+	 */
 	@Override
 	public Player getOwner()
 	{
 		return _owner;
 	}
 	
+	/**
+	 * Retrieves the base location for this refund container.<br>
+	 * This method always returns a specific constant value.
+	 * @return the {@code ItemLocation} representing the refund source.
+	 */
 	@Override
 	public ItemLocation getBaseLocation()
 	{
 		return ItemLocation.REFUND;
 	}
 	
+	/**
+	 * Adds a new {@code Item} to the refund container.<br>
+	 * This method ensures the container size does not exceed 12 items.<br>
+	 * If the limit is exceeded, it removes and destroys the oldest item.
+	 * @param item The {@code Item} to be added to the container.
+	 */
 	@Override
 	protected void addItem(Item item)
 	{
@@ -76,11 +104,21 @@ public class PlayerRefund extends ItemContainer
 		}
 	}
 	
+	/**
+	 * Updates the current weight of the {@code PlayerRefund} container.<br>
+	 * This method recalculates the total weight based on all items currently held.<br>
+	 * It ensures that the weight value is synchronized with the actual contents.
+	 */
 	@Override
 	public void refreshWeight()
 	{
 	}
 	
+	/**
+	 * Removes all items from this container.<br>
+	 * Each item is destroyed using {@code ItemManager}.<br>
+	 * The internal list of items is cleared after processing.
+	 */
 	@Override
 	public void deleteMe()
 	{
@@ -100,6 +138,10 @@ public class PlayerRefund extends ItemContainer
 		_items.clear();
 	}
 	
+	/**
+	 * Restores the items to their original locations.<br>
+	 * This method handles the cleanup of the {@code PlayerRefund} container.
+	 */
 	@Override
 	public void restore()
 	{

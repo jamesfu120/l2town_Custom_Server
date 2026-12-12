@@ -76,6 +76,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="59870" level="1" /> <!-- Transformation Scroll: Eritros Saber -->
+		</skills>
 	</item>
 	<item id="72505" name="Eritros Saber Outfit" additionalName="Sealed" type="Armor">
 		<!-- Eritros Saber's appearance. -->
@@ -133,6 +136,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="59871" level="1" /> <!-- Anniversary Firecracker -->
+		</skills>
 	</item>
 	<item id="72510" name="Rare Pack: Rare - Heroic Doll Summon Coupon (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -367,6 +373,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="59875" level="1" /> <!-- Winner's Fireworks -->
+		</skills>
 	</item>
 	<item id="72524" name="Winner's Fireworks" additionalName="Sealed" type="EtcItem">
 		<!-- A special gift for the winners of the "Player of the Year" contest. Double-click to launch spectacular fireworks into the sky. -->
@@ -378,6 +387,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="59876" level="1" /> <!-- Winner's Fireworks -->
+		</skills>
 	</item>
 	<item id="72525" name="Autumn Hunt Festival Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -407,6 +419,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="59877" level="1" /> <!-- Kill Effect - Eerie Ghost -->
+		</skills>
 	</item>
 	<item id="72527" name="Halloween's Dark Jar (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A mysterious jar hexed by a witch. Double-click to obtain various items. -->
@@ -464,6 +479,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="59884" level="1" /> <!-- Halloween Transformation Scroll -->
+		</skills>
 	</item>
 	<item id="72531" name="Ghost Detector (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Detects Halloween ghosts (1 of 3 types). If you are lucky, you will find a witch's ghost. Cooldown: 20 min. -->
@@ -475,6 +493,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="59882" level="1" /> <!-- Ghost Detector (Time-limited) -->
+		</skills>
 	</item>
 	<item id="72532" name="Halloween Candy (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A candy in a colorful wrap. Take it to Halloween Girl to get a buff. -->
@@ -495,6 +516,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<skills>
+			<skill id="59886" level="1" /> <!-- Aden Warrior's Support -->
+		</skills>
 	</item>
 	<item id="72534" name="Aden Pass Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain the following. -->

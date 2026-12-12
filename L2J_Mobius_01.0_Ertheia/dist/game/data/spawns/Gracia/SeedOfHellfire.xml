@@ -1763,46 +1763,6 @@
 		<npc id="23215" respawnTime="80sec" respawnRandom="10sec" /> <!-- Zofan -->
 		<npc id="23216" respawnTime="80sec" respawnRandom="10sec" /> <!-- Zofan -->
 	</spawn>
-	<spawn name="kadif03_1522_251m1">
-		<territories>
-			<territory name="kadif03_1522_251" minZ="-12021" maxZ="-11521">
-				<node x="-149450" y="142029" />
-				<node x="-145265" y="142032" />
-				<node x="-145240" y="144256" />
-				<node x="-149471" y="144217" />
-			</territory>
-		</territories>
-	</spawn>
-	<spawn name="kadif03_1522_252m1">
-		<territories>
-			<territory name="kadif03_1522_252" minZ="-12269" maxZ="-11769">
-				<node x="-151369" y="145156" />
-				<node x="-149159" y="145167" />
-				<node x="-149178" y="149308" />
-				<node x="-151395" y="149295" />
-			</territory>
-		</territories>
-	</spawn>
-	<spawn name="kadif03_1522_253m1">
-		<territories>
-			<territory name="kadif03_1522_253" minZ="-12271" maxZ="-11771">
-				<node x="-149442" y="150219" />
-				<node x="-145257" y="150222" />
-				<node x="-145232" y="152446" />
-				<node x="-149463" y="152407" />
-			</territory>
-		</territories>
-	</spawn>
-	<spawn name="kadif03_1522_254m1">
-		<territories>
-			<territory name="kadif03_1522_254" minZ="-12276" maxZ="-11776">
-				<node x="-145542" y="145148" />
-				<node x="-143332" y="145159" />
-				<node x="-143351" y="149300" />
-				<node x="-145569" y="149287" />
-			</territory>
-		</territories>
-	</spawn>
 	<spawn name="kadif03_1522_201m1">
 		<territories>
 			<territory name="kadif03_1522_201" minZ="-11966" maxZ="-11966">

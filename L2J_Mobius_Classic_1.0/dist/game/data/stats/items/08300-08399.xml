@@ -13,6 +13,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8327" name="Steel Sword Blade" type="EtcItem">
 		<!-- Vital material used by Dwarves to make Steel Swords. Available at any shop. -->
@@ -24,6 +25,7 @@
 		<set name="price" val="2383" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8343" name="Lesser Giant's Hammer Piece" type="EtcItem">
 		<!-- Vital material used by Dwarves to make Lesser Giant's Hammers. Available at any shop. -->
@@ -35,6 +37,7 @@
 		<set name="price" val="3952" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8388" name="Spellbook: Greater Might" type="EtcItem">
 		<!-- Spellbook needed to learn Great Might. Used by Prophets. Required level: 58 -->
@@ -45,6 +48,7 @@
 		<set name="price" val="6750" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8389" name="Spellbook: Greater Shield" type="EtcItem">
 		<!-- Spellbook needed to learn Greater Shield. Used by Prophets. Required level: 58 -->
@@ -55,6 +59,7 @@
 		<set name="price" val="6750" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8397" name="Spellbook: Clarity" type="EtcItem">
 		<!-- Spellbook needed to learn Clarity. Used by Elven Elders. Required level: 58 -->
@@ -65,5 +70,6 @@
 		<set name="price" val="6750" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

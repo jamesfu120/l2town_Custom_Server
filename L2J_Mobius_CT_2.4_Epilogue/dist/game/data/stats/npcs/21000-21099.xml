@@ -3198,6 +3198,10 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4077" level="4" /> <!-- NPC Aura Burn -->
 			<skill name="Skill02_ID" id="4033" level="4" /> <!-- NPC Burn -->
 		</parameters>
@@ -3384,6 +3388,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4154" level="4" /> <!-- NPC MP Drain - Magic -->
 			<skill name="Skill02_ID" id="4160" level="4" /> <!-- NPC Aura Burn - Magic -->
 		</parameters>
@@ -3484,6 +3494,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4078" level="4" /> <!-- NPC Flamestrike -->
 			<skill name="Skill02_ID" id="4065" level="4" /> <!-- NPC Heal -->
 		</parameters>
@@ -3571,6 +3587,9 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4065" level="4" /> <!-- NPC Heal -->
 			<skill name="Skill03_ID" id="4038" level="4" /> <!-- Decrease Atk. Spd. -->
 		</parameters>
@@ -5125,6 +5144,10 @@
 	</npc>
 	<npc id="21075" level="63" type="Monster" name="Slaughter Bathin">
 		<parameters>
+			<minions name="Privates">
+				<npc id="21076" count="1" respawnTime="0" weightPoint="1" /> <!-- Bathin's Knight -->
+				<npc id="21077" count="1" respawnTime="0" weightPoint="1" /> <!-- Bathin's Wizard -->
+			</minions>
 			<param name="MoveAroundSocial" value="74" />
 			<param name="MoveAroundSocial1" value="74" />
 			<param name="MoveAroundSocial2" value="74" />
@@ -5403,6 +5426,10 @@
 	</npc>
 	<npc id="21078" level="70" type="Monster" name="Magus Valac">
 		<parameters>
+			<minions name="Privates">
+				<npc id="21079" count="1" respawnTime="0" weightPoint="1" /> <!-- Valac's Creature -->
+				<npc id="21080" count="1" respawnTime="0" weightPoint="1" /> <!-- Valac's Guardian Spirit -->
+			</minions>
 			<param name="MoveAroundSocial" value="114" />
 			<param name="MoveAroundSocial1" value="114" />
 			<param name="MoveAroundSocial2" value="114" />
@@ -5679,6 +5706,10 @@
 	</npc>
 	<npc id="21081" level="75" type="Monster" name="Power Angel Amon">
 		<parameters>
+			<minions name="Privates">
+				<npc id="21082" count="1" respawnTime="0" weightPoint="1" /> <!-- Amon's Captain of the Guards -->
+				<npc id="21083" count="1" respawnTime="0" weightPoint="1" /> <!-- Amon's Spirits -->
+			</minions>
 			<param name="MoveAroundSocial" value="50" />
 			<param name="MoveAroundSocial1" value="50" />
 			<param name="MoveAroundSocial2" value="50" />

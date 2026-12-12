@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaList;
 
 /**
+ * This packet is sent by the client to request a list of available new hennas.<br>
+ * It allows the game server to provide the necessary data for displaying henna options.
  * @author Index, Serenitty
  */
 public class RequestNewHennaList extends ClientPacket

@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.data.holders.RelicDataHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and management of relic data from XML files.<br>
+ * It parses configuration settings to define various relic properties and attributes.
  * @author CostyKiller
  */
 public class RelicData implements IXmlReader
@@ -44,6 +46,11 @@ public class RelicData implements IXmlReader
 	
 	private static final Map<Integer, RelicDataHolder> RELICS = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code RelicData} class.<br>
+	 * This constructor checks if the relic system is enabled in the configuration.<br>
+	 * If enabled, it automatically calls the {@code load()} method to populate data.
+	 */
 	protected RelicData()
 	{
 		if (RelicSystemConfig.RELIC_SYSTEM_ENABLED)
@@ -52,6 +59,11 @@ public class RelicData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the relic data from the configuration files.<br>
+	 * This method clears existing data and parses the XML file if enabled.<br>
+	 * It logs the total number of relics loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -72,6 +84,12 @@ public class RelicData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the relic data.<br>
+	 * It reads all entries from the XML file and stores them in a map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -118,9 +136,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the relic data associated with a specified relic ID.
-	 * @param id the unique ID of the relic to retrieve
-	 * @return the {@code RelicDataHolder} containing the details of the relic, or {@code null} if no relic is associated with the specified ID
+	 * Retrieves a specific relic based on its unique identifier.<br>
+	 * This method looks up the data in the internal registry.
+	 * @param id The unique integer ID of the relic to find.
+	 * @return The {@code RelicDataHolder} associated with the given ID, or {@code null} if not found.
 	 */
 	public RelicDataHolder getRelic(int id)
 	{
@@ -128,9 +147,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the skill ID associated with a specified relic ID.
-	 * @param id the unique ID of the relic to retrieve the skill ID for
-	 * @return the skill ID of the relic, or {@code 0} if no relic is associated with the specified ID
+	 * Retrieves the skill ID associated with a specific relic.<br>
+	 * This method looks up the relic data using the provided {@code id}.
+	 * @param id The unique identifier of the relic.
+	 * @return The integer ID of the skill linked to the relic.
 	 */
 	public int getRelicSkillId(int id)
 	{
@@ -138,9 +158,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the skill level associated with a specified relic ID.
-	 * @param id the unique ID of the relic to retrieve the skill level for
-	 * @return the skill level of the relic, or {@code 0} if no relic is associated with the specified ID
+	 * Retrieves the skill level for a specific relic.<br>
+	 * This method looks up the relic by its unique identifier.
+	 * @param id The unique {@code int} identifier of the relic.
+	 * @return The skill level as an {@code int}.
 	 */
 	public int getRelicSkillLevel(int id)
 	{
@@ -148,14 +169,20 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a collection of all available relic data.
-	 * @return a collection of {@code RelicDataHolder} objects representing all relics
+	 * Retrieves all loaded relic data.<br>
+	 * This method returns a collection of every {@code RelicDataHolder} in the system.
+	 * @return A {@code Collection} containing all {@code RelicDataHolder} objects.
 	 */
 	public Collection<RelicDataHolder> getRelics()
 	{
 		return RELICS.values();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code RelicData}.<br>
+	 * This method provides a global access point to the relic data.
+	 * @return The single instance of {@code RelicData}.
+	 */
 	public static RelicData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

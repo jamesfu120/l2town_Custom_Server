@@ -28,10 +28,17 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of available relic summons to the client.<br>
+ * It contains data for various {@code RelicData} entries categorized by their summon types.
  * @author Brado
  */
 public class ExRelicsSummonList extends ServerPacket
 {
+	/**
+	 * Creates a new {@code ExRelicsSummonList} packet for a specific player.<br>
+	 * This packet is used to send the list of available summons to the client.
+	 * @param player The {@code Player} object who will receive this packet.
+	 */
 	public ExRelicsSummonList(Player player)
 	{
 	}

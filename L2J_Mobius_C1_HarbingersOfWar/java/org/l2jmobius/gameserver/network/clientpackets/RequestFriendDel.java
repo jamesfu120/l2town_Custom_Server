@@ -24,15 +24,17 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Friends;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to remove a friend from their list.<br>
+ * This packet processes the removal of a specific player and updates the database accordingly.
  */
 public class RequestFriendDel extends ClientPacket
 {
@@ -55,7 +57,7 @@ public class RequestFriendDel extends ClientPacket
 			return;
 		}
 		
-		final int id = CharInfoTable.getInstance().getIdByName(_name);
+		final int id = PlayerInfoTable.getInstance().getIdByName(_name);
 		if (id == -1)
 		{
 			sm = new SystemMessage(SystemMessageId.S1_IS_NOT_ON_YOUR_FRIEND_LIST);
@@ -64,7 +66,8 @@ public class RequestFriendDel extends ClientPacket
 			return;
 		}
 		
-		if (!player.getFriendList().contains(id))
+		final Friends friends = player.getFriends();
+		if (!friends.contains(id))
 		{
 			sm = new SystemMessage(SystemMessageId.S1_IS_NOT_ON_YOUR_FRIEND_LIST);
 			sm.addString(_name);
@@ -75,10 +78,11 @@ public class RequestFriendDel extends ClientPacket
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement("DELETE FROM character_friends WHERE (charId=? AND friendId=?) OR (charId=? AND friendId=?)"))
 		{
-			statement.setInt(1, player.getObjectId());
+			final int objectId = player.getObjectId();
+			statement.setInt(1, objectId);
 			statement.setInt(2, id);
 			statement.setInt(3, id);
-			statement.setInt(4, player.getObjectId());
+			statement.setInt(4, objectId);
 			statement.execute();
 			
 			// Player deleted from your friend list.
@@ -86,12 +90,12 @@ public class RequestFriendDel extends ClientPacket
 			sm.addString(_name);
 			player.sendPacket(sm);
 			
-			player.getFriendList().remove(Integer.valueOf(id));
+			friends.remove(id);
 			
 			final Player target = World.getPlayer(_name);
 			if (target != null)
 			{
-				target.getFriendList().remove(Integer.valueOf(player.getObjectId()));
+				friends.remove(objectId);
 			}
 		}
 		catch (Exception e)

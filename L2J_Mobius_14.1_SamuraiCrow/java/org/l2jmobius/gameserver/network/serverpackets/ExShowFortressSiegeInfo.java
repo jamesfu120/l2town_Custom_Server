@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends fortress siege information to the client.<br>
+ * It provides details about active sieges and their current status.
  * @author KenM
  */
 public class ExShowFortressSiegeInfo extends ServerPacket
@@ -36,7 +38,10 @@ public class ExShowFortressSiegeInfo extends ServerPacket
 	private final int _csize2;
 	
 	/**
-	 * @param fort
+	 * Creates a new {@code ExShowFortressSiegeInfo} packet.<br>
+	 * This method extracts siege data from the provided {@code Fort} object.<br>
+	 * It populates fields like fortress size and commander counts.
+	 * @param fort The {@code Fort} object containing the siege information.
 	 */
 	public ExShowFortressSiegeInfo(Fort fort)
 	{

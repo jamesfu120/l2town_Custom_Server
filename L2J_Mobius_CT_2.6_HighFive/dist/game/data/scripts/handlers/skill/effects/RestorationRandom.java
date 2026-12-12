@@ -34,7 +34,6 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ExtractableProductItem;
 import org.l2jmobius.gameserver.entity.item.holders.RestorationItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -43,19 +42,23 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Restoration Random effect implementation.<br>
- * This effect is present in item skills that "extract" new items upon usage.<br>
- * This effect has been unhardcoded in order to work on targets as well.
+ * Implements the restoration random effect for item skills.<br>
+ * This effect allows items to be extracted upon usage and can be applied to targets.<br>
+ * It handles the logic for generating new items from existing ones.
  * @author Zoey76, Mobius
  */
 public class RestorationRandom extends AbstractEffect
 {
 	private final List<ExtractableProductItem> _products = new ArrayList<>();
 	
-	public RestorationRandom(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code RestorationRandom} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also parses the item groups from the {@code params} set to determine possible extraction results.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public RestorationRandom(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		for (StatSet group : params.getList("items", StatSet.class))
 		{
 			final List<RestorationItemHolder> items = new ArrayList<>();
@@ -68,14 +71,28 @@ public class RestorationRandom extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect is triggered immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic for extracting items when a restoration skill starts.<br>
+	 * It calculates which items to create based on random chances.<br>
+	 * If successful, it adds the new items to the player's inventory.
+	 * @param effector The creature that performed the action.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		final double rndNum = 100 * Rnd.nextDouble();
 		double chance = 0;
@@ -83,12 +100,10 @@ public class RestorationRandom extends AbstractEffect
 		final List<RestorationItemHolder> creationList = new ArrayList<>();
 		
 		// Explanation for future changes:
-		// You get one chance for the current skill, then you can fall into
-		// one of the "areas" like in a roulette.
+		// You get one chance for the current skill, then you may land in one of the areas like a roulette.
 		// Example: for an item like Id1,A1,30;Id2,A2,50;Id3,A3,20;
 		// #---#-----#--#
-		// 0--30----80-100
-		// If you get chance equal 45% you fall into the second zone 30-80.
+		// If your chance equals 45%, you fall into the second zone of 30-80.
 		// Meaning you get the second production list.
 		// Calculate extraction
 		for (ExtractableProductItem expi : _products)
@@ -134,25 +149,33 @@ public class RestorationRandom extends AbstractEffect
 			final InventoryUpdate playerIU = new InventoryUpdate();
 			for (Entry<Item, Long> entry : extractedItems.entrySet())
 			{
-				if (entry.getKey().getTemplate().isStackable())
+				final Item key = entry.getKey();
+				if (key.getTemplate().isStackable())
 				{
-					playerIU.addModifiedItem(entry.getKey());
+					playerIU.addModifiedItem(key);
 				}
 				else
 				{
-					for (Item itemInstance : player.getInventory().getAllItemsByItemId(entry.getKey().getId()))
+					for (Item itemInstance : player.getInventory().getAllItemsByItemId(key.getId()))
 					{
 						playerIU.addModifiedItem(itemInstance);
 					}
 				}
 				
-				sendMessage(player, entry.getKey(), entry.getValue().longValue());
+				sendMessage(player, key, entry.getValue().longValue());
 			}
 			
 			player.sendInventoryUpdate(playerIU);
 		}
 	}
 	
+	/**
+	 * Sends a notification message to the player about an obtained item.<br>
+	 * The message content changes based on the quantity and enchantment level.
+	 * @param player The {@code Player} who receives the message.
+	 * @param item The {@code Item} that was obtained.
+	 * @param count The number of items received.
+	 */
 	private void sendMessage(Player player, Item item, long count)
 	{
 		final SystemMessage sm;

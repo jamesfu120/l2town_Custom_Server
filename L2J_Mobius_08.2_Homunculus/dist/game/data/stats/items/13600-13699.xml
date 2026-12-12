@@ -1668,13 +1668,12 @@
 		<set name="is_dropable" val="false" />
 		<set name="crystal_type" val="S80" />
 		<set name="is_sellable" val="false" />
-		<conditions msgId="2453">
+		<conditions>
 			<and>
 				<player castle="-1" />
 				<!-- owns a castle -->
 				<player pledgeClass="0" /> <!-- Normal member -->
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>
@@ -1696,12 +1695,11 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<conditions msgId="2453">
+		<conditions>
 			<and>
 				<player castle="-1" />
 				<!-- owns a castle -->
 				<player pledgeClass="0" /> <!-- Normal member -->
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>
@@ -1724,14 +1722,13 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<conditions msgId="2453">
+		<conditions>
 			<and>
 				<player castle="-1" />
 				<!-- owns a castle -->
 				<player categoryType="ROGUE_CLOACK" />
 				<player pledgeClass="0" /> <!-- Normal member -->
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>
@@ -1754,14 +1751,13 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<conditions msgId="2453">
+		<conditions>
 			<and>
 				<player castle="-1" />
 				<!-- owns a castle -->
 				<player categoryType="MAGE_CLOACK" />
 				<player pledgeClass="0" /> <!-- Normal member -->
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>
@@ -1784,13 +1780,12 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<conditions msgId="2453">
+		<conditions>
 			<and>
 				<player castle="-1" />
 				<!-- owns a castle -->
 				<player pledgeClass="0" /> <!-- Normal member -->
 				<player races="KAMAEL" />
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>

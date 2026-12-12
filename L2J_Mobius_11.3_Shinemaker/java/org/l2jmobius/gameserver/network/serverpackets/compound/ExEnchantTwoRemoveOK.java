@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to confirm a successful removal of an enchantment.<br>
+ * It informs the player that the {@code ExEnchantTwo} action was completed successfully.
  * @author UnAfraid
  */
 public class ExEnchantTwoRemoveOK extends ServerPacket
 {
 	public static final ExEnchantTwoRemoveOK STATIC_PACKET = new ExEnchantTwoRemoveOK();
 	
+	/**
+	 * This is a private constructor for the {@code ExEnchantTwoRemoveOK} class.<br>
+	 * It is used to initialize the packet object.<br>
+	 * The {@code STATIC_PACKET} instance uses this constructor.
+	 */
 	private ExEnchantTwoRemoveOK()
 	{
 	}

@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExReplyPostItemList;
 
 /**
+ * This packet is sent by the client to request a list of items.<br>
+ * It allows the server to respond with relevant item data for the player.
  * @author Migi, DS
  */
 public class RequestPostItemList extends ClientPacket

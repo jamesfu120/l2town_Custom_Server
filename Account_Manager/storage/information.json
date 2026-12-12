@@ -1,0 +1,131 @@
+{
+    "rules": {
+        "home": [
+            "link",
+            "Season overview",
+            "index.php"
+        ],
+        "season-label": [
+            "label",
+            "EXAMPLE SEASON",
+            ""
+        ],
+        "title": [
+            "title",
+            "Server guide",
+            ""
+        ],
+        "server-rules": [
+            "link",
+            "Read the server rules",
+            "server-rules.php"
+        ],
+        "fact-619aad1b467a": [
+            "fact",
+            "Chronicle",
+            "{{Chronicle}}"
+        ],
+        "fact-8eab0f09df01": [
+            "fact",
+            "Experience",
+            "{{Experience}}"
+        ],
+        "fact-df84d795c739": [
+            "fact",
+            "Client limit",
+            "{{Client limit}}"
+        ],
+        "fact-d00aae6b7fbf": [
+            "fact",
+            "Shop",
+            "{{Shop}}"
+        ],
+        "progression": [
+            "section",
+            "Progression and drop rates",
+            "Quest rewards follow their own quest tables. The season begins with C-grade equipment, with higher grades earned through play."
+        ],
+        "item-drop-rate": [
+            "fact",
+            "Item drop rate",
+            "{{Item drops}}"
+        ],
+        "boxing": [
+            "section",
+            "Boxing and automation rules",
+            "Play one character at a time. Automated combat, movement scripts and unattended farming are prohibited."
+        ],
+        "season": [
+            "section",
+            "Season and wipe policy",
+            "Characters keep their progress between the opening, arena and siege stages. Any end-of-season reset or transfer is announced separately."
+        ],
+        "competition": [
+            "section",
+            "Season progression",
+            ""
+        ],
+        "milestone-0": [
+            "milestone",
+            "Opening week · C-grade start",
+            "Everyone begins in C grade and earns higher grades through play."
+        ],
+        "milestone-1": [
+            "milestone",
+            "Week two · First Olympiad",
+            "Enter the first individual competition and climb the season rankings."
+        ],
+        "milestone-2": [
+            "milestone",
+            "Week three · Castle siege",
+            "Rally your clan for the first fight for the castle."
+        ],
+        "siege-link": [
+            "link",
+            "First siege briefing",
+            "index.php?view=siege"
+        ],
+        "downloads": [
+            "link",
+            "Get the client and patch",
+            "download.php"
+        ]
+    },
+    "siege": {
+        "home": [
+            "link",
+            "Season overview",
+            "index.php"
+        ],
+        "season-label": [
+            "label",
+            "EXAMPLE SEASON",
+            ""
+        ],
+        "title": [
+            "title",
+            "First siege briefing",
+            ""
+        ],
+        "point-0": [
+            "paragraph",
+            "Before the siege, the clan leader registers the clan at the castle.",
+            ""
+        ],
+        "point-1": [
+            "paragraph",
+            "Attackers contest the castle seal while defenders protect the inner keep.",
+            ""
+        ],
+        "point-2": [
+            "paragraph",
+            "The clan holding the castle at the end of the siege takes control.",
+            ""
+        ],
+        "competition-link": [
+            "link",
+            "Season progression",
+            "index.php?view=rules#competition"
+        ]
+    }
+}

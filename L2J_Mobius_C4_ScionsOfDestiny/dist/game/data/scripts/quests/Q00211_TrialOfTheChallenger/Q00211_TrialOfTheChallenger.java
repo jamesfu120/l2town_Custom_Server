@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Trial of the Challenger (211)
+ */
 public class Q00211_TrialOfTheChallenger extends Quest
 {
 	// NPCs
@@ -87,26 +90,35 @@ public class Q00211_TrialOfTheChallenger extends Quest
 		{
 			case "30644-05.htm":
 			{
-				st.startQuest();
-				if (!player.getVariables().getBoolean("secondClassChange35", false))
+				if (!st.isCreated() || (player.getLevel() < 35))
 				{
-					htmltext = "30644-05a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_35.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange35", true);
+					break;
 				}
+				
+				st.startQuest();
 				break;
 			}
 			case "30645-02.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, LETTER_OF_KASH))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, LETTER_OF_KASH, 1);
+				takeItems(player, LETTER_OF_KASH, -1);
 				break;
 			}
 			case "30646-04.htm":
 			case "30646-06.htm":
 			{
+				if (!st.isCond(7) || !hasQuestItems(player, WATCHER_EYE_2))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
-				takeItems(player, WATCHER_EYE_2, 1);
+				takeItems(player, WATCHER_EYE_2, -1);
 				break;
 			}
 			case "30647-04.htm":
@@ -194,7 +206,7 @@ public class Q00211_TrialOfTheChallenger extends Quest
 						{
 							htmltext = "30644-07.htm";
 							st.setCond(3, true);
-							takeItems(player, SCROLL_OF_SHYSLASSYS, 1);
+							takeItems(player, SCROLL_OF_SHYSLASSYS, -1);
 							giveItems(player, LETTER_OF_KASH, 1);
 						}
 						else if (cond == 3)
@@ -226,7 +238,7 @@ public class Q00211_TrialOfTheChallenger extends Quest
 						{
 							htmltext = "30645-04.htm";
 							st.setCond(6, true);
-							takeItems(player, WATCHER_EYE_1, 1);
+							takeItems(player, WATCHER_EYE_1, -1);
 						}
 						else if (cond == 6)
 						{
@@ -255,9 +267,10 @@ public class Q00211_TrialOfTheChallenger extends Quest
 						else if (cond == 10)
 						{
 							htmltext = "30646-07.htm";
-							takeItems(player, BROKEN_KEY, 1);
+							takeItems(player, BROKEN_KEY, -1);
 							giveItems(player, MARK_OF_CHALLENGER, 1);
 							addExpAndSp(player, 72394, 11250);
+							giveItems(player, DIMENSIONAL_DIAMOND, 8);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}

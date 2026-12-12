@@ -1263,6 +1263,10 @@
 		</stats>
 		<skills>
 			<skill id="36039" level="1" /> <!-- 7th Anniversary Event Shirt: Base Effect -->
+			<skill id="36040" level="1" type="ON_ENCHANT" type_value="1" /> <!-- 7th Anniversary Event Shirt: Enchant Effect -->
+			<skill id="36136" level="1" type="ON_ENCHANT" type_value="4" /> <!-- 7th Anniversary Event Shirt: Enchant Effect - Stats -->
+			<skill id="21236" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Power Shirt: Blessed Escape Power -->
+			<skill id="21237" level="1" type="ON_ENCHANT" type_value="9" /> <!-- Power Shirt: Invincibility -->
 		</skills>
 	</item>
 	<item id="21581" name="Scroll: Enchant Power Shirt" type="EtcItem">
@@ -1309,9 +1313,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">25</stat>
 			<stat type="fireRes">7</stat>
@@ -1350,9 +1351,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">25</stat>
 			<stat type="fireRes">7</stat>
@@ -1391,9 +1389,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">25</stat>
 			<stat type="fireRes">7</stat>
@@ -1416,9 +1411,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">25</stat>
 			<stat type="fireRes">7</stat>
@@ -1457,9 +1449,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">25</stat>
 			<stat type="fireRes">7</stat>

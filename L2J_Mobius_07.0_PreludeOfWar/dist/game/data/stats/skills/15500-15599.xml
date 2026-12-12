@@ -241,7 +241,7 @@
 		<mpConsume>10</mpConsume>
 		<reuseDelay>4000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>-8000</power>
@@ -421,14 +421,15 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>8000</reuseDelay>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -441,8 +442,10 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="15532" toLevel="1" name="Pupil Focus">
 		<!-- Emits power from the eyes for powerful damage. -->
@@ -465,6 +468,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15534" toLevel="1" name="Mutilate Body">
 		<!-- Cuts enemy for powerful damage. -->
@@ -622,6 +626,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15544" toLevel="2" name="Rush Attack">
 		<!-- Powerful rush attack on enemy. -->
@@ -727,6 +732,7 @@
 		<hitTime>7600</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15554" toLevel="1" name="Broad Hit">
 		<!-- Powerful attack on target and nearby enemies. -->
@@ -759,6 +765,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="15557" toLevel="1" name="Crane Strike">
 		<!-- Decreases target's Atk. Spd. by 10%. -->
@@ -793,6 +800,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>7000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15560" toLevel="1" name="Hurricane Attack">
 		<!-- Swings a sword to Knock Back target and nearby enemies and inflict Bleed. -->
@@ -817,6 +825,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15562" toLevel="1" name="Lethal Edge">
 		<!-- Instantly kills a party member. -->
@@ -888,7 +897,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="15567" toLevel="1" name="Aerial Yoke">
 		<!-- Aerial Yoke. -->
@@ -918,6 +927,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15570" toLevel="1" name="Master Siege Shield">
 		<!-- For 30 sec., reflects 50% of received damage. -->
@@ -972,6 +982,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>100</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15574" toLevel="1" name="Master Siege Hammer">
 		<!-- Powerful attack on castle doors and walls. -->
@@ -1154,7 +1165,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -1219,6 +1230,7 @@
 		<effectPoint>-574</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15596" toLevel="1" name="Presentation - Lindvior's Takeoff">
 		<!-- Lindvior takes off. -->

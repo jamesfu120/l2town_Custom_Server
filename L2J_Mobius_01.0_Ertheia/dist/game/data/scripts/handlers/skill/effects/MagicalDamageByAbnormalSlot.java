@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Magical damage by abnormal slot effect implementation.
+ * This class handles the application of magical damage based on an abnormal slot.<br>
+ * It calculates and applies damage to a target when specific {@code AbnormalType} conditions are met.
  * @author Sdw
  */
 public class MagicalDamageByAbnormalSlot extends AbstractEffect
@@ -40,6 +41,12 @@ public class MagicalDamageByAbnormalSlot extends AbstractEffect
 	private final double _power;
 	private final Set<AbnormalType> _abnormals;
 	
+	/**
+	 * Creates a new instance of {@code MagicalDamageByAbnormalSlot}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts the power and the set of abnormal types.
+	 * @param params The {@code StatSet} containing configuration data.
+	 */
 	public MagicalDamageByAbnormalSlot(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -64,24 +71,52 @@ public class MagicalDamageByAbnormalSlot extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * This method checks if the {@code effected} creature fails to evade the attack.<br>
+	 * It returns {@code true} if the hit is successful and {@code false} otherwise.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the attack hits, {@code false} if it is evaded.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MAGICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if this effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of a magical damage skill.<br>
+	 * This method checks for abnormal types and calculates magic damage.<br>
+	 * It also handles special cases like fake death and spirit shots.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -113,8 +148,9 @@ public class MagicalDamageByAbnormalSlot extends AbstractEffect
 			effected.stopFakeDeath(true);
 		}
 		
-		final boolean sps = skill.useSpiritShot() && effector.isChargedShot(ShotType.SPIRITSHOTS);
-		final boolean bss = skill.useSpiritShot() && effector.isChargedShot(ShotType.BLESSED_SPIRITSHOTS);
+		final boolean useSpiritShot = skill.useSpiritShot();
+		final boolean sps = useSpiritShot && effector.isChargedShot(ShotType.SPIRITSHOTS);
+		final boolean bss = useSpiritShot && effector.isChargedShot(ShotType.BLESSED_SPIRITSHOTS);
 		final boolean mcrit = Formulas.calcCrit(skill.getMagicCriticalRate(), effector, effected, skill);
 		final double damage = Formulas.calcMagicDam(effector, effected, skill, effector.getMAtk(), _power, effected.getMDef(), sps, bss, mcrit);
 		

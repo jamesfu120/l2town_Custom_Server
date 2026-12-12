@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.handler;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Community Board interface.
+ * Defines the operations for handling actions related to writing on a community board.<br>
+ * This interface allows for processing user input to update or create content on public boards.
  * @author Zoey76
  */
 public interface IWriteBoardHandler extends IParseBoardHandler

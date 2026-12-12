@@ -28,9 +28,9 @@ import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuestLocation;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuestLocation;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestDialog;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotification;
 
@@ -157,7 +157,6 @@ public class Q10506_AStepToYourDestiny2 extends Quest
 					}
 					break;
 				}
-				
 			}
 				
 				return null;

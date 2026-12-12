@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48401" name="Item Unseal Scroll" additionalName="15-minute" type="EtcItem">
 		<!-- Use to unseal a sealed item. -->
@@ -19,6 +20,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48411" name="Item Unseal Scroll (15-min) Box" additionalName="15-minute" type="EtcItem">
 		<!-- Double-click to obtain 10 Item Unseal Scrolls (15-min). -->
@@ -33,6 +35,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48401" min="10" max="10" chance="100" /> <!-- Item Unseal Scroll - 15-minute -->
 		</capsuled_items>

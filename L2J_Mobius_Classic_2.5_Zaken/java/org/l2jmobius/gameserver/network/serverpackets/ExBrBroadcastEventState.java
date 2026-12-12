@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Special event info packet.
+ * This class represents a special packet used to broadcast information about an event state.<br>
+ * It is sent from the server to clients to synchronize specific event data.
  * @author Kerberos, mrTJO
  */
 public class ExBrBroadcastEventState extends ServerPacket
@@ -42,12 +43,31 @@ public class ExBrBroadcastEventState extends ServerPacket
 	private String _param5;
 	private String _param6;
 	
+	/**
+	 * Creates a new {@code ExBrBroadcastEventState} packet.<br>
+	 * This constructor initializes the basic event data.
+	 * @param eventId The unique identifier for the specific event.
+	 * @param eventState The current status of the event.
+	 */
 	public ExBrBroadcastEventState(int eventId, int eventState)
 	{
 		_eventId = eventId;
 		_eventState = eventState;
 	}
 	
+	/**
+	 * Creates a new {@code ExBrBroadcastEventState} packet with all parameters.<br>
+	 * This constructor initializes the event data for broadcast to clients.
+	 * @param eventId The unique identifier for the specific event.
+	 * @param eventState The current state of the event, such as visibility or progress.
+	 * @param param0 Additional integer parameter 0.
+	 * @param param1 Additional integer parameter 1.
+	 * @param param2 Additional integer parameter 2.
+	 * @param param3 Additional integer parameter 3.
+	 * @param param4 Additional integer parameter 4.
+	 * @param param5 Additional string parameter 5.
+	 * @param param6 Additional string parameter 6.
+	 */
 	public ExBrBroadcastEventState(int eventId, int eventState, int param0, int param1, int param2, int param3, int param4, String param5, String param6)
 	{
 		_eventId = eventId;

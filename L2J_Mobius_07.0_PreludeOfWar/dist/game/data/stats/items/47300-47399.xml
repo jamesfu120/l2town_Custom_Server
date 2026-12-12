@@ -194,6 +194,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47312" name="Universal Seasoning" type="EtcItem">
 		<!-- A seasoning available for purchase from a chef at each residence. Take Ugly Fish, Nimble Fish, and Universal Seasoning to the chef to make Royal Fish Soup. -->
@@ -202,6 +203,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47313" name="Bloody Eternal Helmet" additionalName="Attack Type/ Heavy Armor" type="Armor">
 		<!-- Received PvE Damage -3%. PvE Damage +1%. For Tyrr, Sigel and Iss classes only. -->
@@ -751,6 +753,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47313" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Helmet - Attack Type/ Heavy Armor -->
 			<item id="47314" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Breastplate - Attack Type/ Heavy Armor -->
@@ -770,6 +773,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47319" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Leather Helmet - Assassin Type/ Light Armor -->
 			<item id="47320" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Leather Armor - Assassin Type/ Light Armor -->
@@ -789,6 +793,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47324" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Circlet - Magic Type/ Robe -->
 			<item id="47325" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Tunic - Magic Type/ Robe -->
@@ -808,6 +813,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47329" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Helmet - Defense Type/ Heavy Armor -->
 			<item id="47330" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Breastplate - Defense Type/ Heavy Armor -->
@@ -827,6 +833,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47335" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Leather Helmet - Enchant Type/ Light Armor -->
 			<item id="47336" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Leather Armor - Enchant Type/ Light Armor -->
@@ -846,6 +853,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47340" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Circlet - Recovery Type/ Robe -->
 			<item id="47341" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Bloody Eternal Tunic - Recovery Type/ Robe -->
@@ -1230,6 +1238,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47379" name="Red Dark/ Bloody Coupon" additionalName="Event" type="EtcItem">
 		<!-- Red Libra-only Item. Craftsman Black exchanges this for Helios Weapons. -->
@@ -1238,6 +1247,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47380" name="Blessed Lucky Weapon Enchant Stone Chest - R" additionalName="Event" type="EtcItem">
 		<!-- Red Libra-only Item. Double-click to obtain one of the following: Blessed Lucky Enchant Stone: Weapon (R-grade), Blessed High-grade Lucky Enchant Stone: Weapon (R-grade). -->
@@ -1247,6 +1257,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47381" name="Blessed Lucky Armor Enchant Stone Chest - R" additionalName="Event" type="EtcItem">
 		<!-- Red Libra-only Item. Double-click to obtain one of the following: Blessed Lucky Enchant Stone: Armor (R-grade), Blessed High-grade Lucky Enchant Stone: Armor (R-grade). -->
@@ -1256,6 +1267,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47382" name="Freya's Frozen Scroll" additionalName="Event" type="EtcItem">
 		<!-- Vitality consumption +100%. XP/SP acquisition +100% while hunting. Remains after death. Duration is 10 min. Cooldown is 9 min. Only usable when 1 or more Vitality slot is full. Cannot be used in the Olympiad. -->
@@ -1287,6 +1299,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47384" name="Express Bus Pass Card" type="EtcItem">
 		<!-- A bus card that can be used to get on the Express Bus. Use to acquire 100,000,000,000 EXP and 240,000,000 SP. Characters with Lv. 99 or higher only. -->
@@ -1301,6 +1314,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1902">
 			<player levelRange="99;255" />
 		</conditions>
@@ -1318,6 +1332,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47386" name="Sibi's Letter" additionalName="Event" type="EtcItem">
 		<!-- Letter from Sibi, the Balthus Knights' Supply Officer. -->
@@ -1343,6 +1358,7 @@
 		<set name="reuse_delay" val="86400000" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47385" min="3" max="3" chance="100" /> <!-- Lucky Gift Coupon - 2-hour -->
 		</capsuled_items>
@@ -1382,6 +1398,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34987" min="1" max="1" chance="25" /> <!-- Talisman - Hellfire -->
 			<item id="34989" min="1" max="1" chance="25" /> <!-- Talisman - Longing -->
@@ -1400,6 +1417,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39644" min="1" max="1" chance="25" /> <!-- Venir's Talisman - Lv. 11 -->
 			<item id="39645" min="1" max="1" chance="25" /> <!-- Venir's Talisman - Lv. 12 -->
@@ -1412,7 +1430,13 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="18652" level="1" /> <!-- Destruction Scroll: Enchant Elemental Shirt -->
+		</skills>
 	</item>
 	<item id="47393" name="Dark/ White Assassin Suit Supply Box" type="EtcItem">
 		<!-- Festival Fairy's Lucky Gift. Double-click to obtain a White Assassin/ White Knight Suit Appearance Stone. -->
@@ -1426,6 +1450,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47464" min="1" max="1" chance="34" /> <!-- Appearance Stone: White Assassin Suit -->
 			<item id="40270" min="1" max="1" chance="34" /> <!-- Appearance Stone: Dark Assassin Suit -->
@@ -1453,6 +1478,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="19465" min="1" max="1" chance="25" /> <!-- Bottle of Antharas' Soul -->
 			<item id="19466" min="1" max="1" chance="25" /> <!-- Bottle of Valakas' Soul -->
@@ -1470,6 +1496,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36167" min="1" max="1" chance="33.333" /> <!-- Nurka's Belt -->
 			<item id="36168" min="1" max="1" chance="33.333" /> <!-- Lidia's Belt -->
@@ -1504,6 +1531,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35569" min="2" max="2" chance="75" /> <!-- Bloody Armor Enhancement Stone -->
 		</capsuled_items>
@@ -1519,6 +1547,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49783" min="1500" max="1500" chance="75" /> <!-- Festival Fairy's Coin of Luck - Event -->
 		</capsuled_items>

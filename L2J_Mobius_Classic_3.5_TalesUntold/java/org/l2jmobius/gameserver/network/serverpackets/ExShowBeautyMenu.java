@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display the beauty menu.<br>
+ * It allows players to view and interact with cosmetic options.
  * @author Sdw
  */
 public class ExShowBeautyMenu extends ServerPacket
@@ -33,6 +35,12 @@ public class ExShowBeautyMenu extends ServerPacket
 	private final Player _player;
 	private final int _type;
 	
+	/**
+	 * This constructor initializes a new {@code ExShowBeautyMenu} packet.<br>
+	 * It sets the target {@code Player} and the menu {@code type}.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param type The specific beauty menu type to display.
+	 */
 	public ExShowBeautyMenu(Player player, int type)
 	{
 		_player = player;

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00296_TarantulasSpiderSilk;
 
@@ -29,7 +33,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Tarantula's Spider Silk (296)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00296_TarantulasSpiderSilk extends Quest
 {
@@ -66,7 +70,6 @@ public class Q00296_TarantulasSpiderSilk extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String html = null;
 		if (qs == null)
 		{
 			return null;
@@ -76,123 +79,135 @@ public class Q00296_TarantulasSpiderSilk extends Quest
 		{
 			case "30519-03.htm":
 			{
-				if (qs.isCreated())
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					qs.startQuest();
-					html = event;
+					break;
 				}
-				break;
+				
+				qs.startQuest();
+				return event;
 			}
 			case "30519-06.html":
 			{
-				if (qs.isStarted())
+				if (!qs.isStarted())
 				{
-					qs.exitQuest(true, true);
-					html = event;
+					break;
 				}
-				break;
+				
+				qs.exitQuest(true, true);
+				return event;
 			}
 			case "30519-07.html":
 			{
-				if (qs.isStarted())
+				if (!qs.isStarted())
 				{
-					html = event;
+					break;
 				}
-				break;
+				
+				return event;
 			}
 			case "30548-03.html":
 			{
-				if (qs.isStarted())
+				if (!qs.isStarted())
 				{
-					if (hasQuestItems(player, TARANTULA_SPINNERETTE))
-					{
-						giveItems(player, TARANTULA_SPIDER_SILK, (15 + getRandom(9)) * getQuestItemsCount(player, TARANTULA_SPINNERETTE));
-						takeItems(player, TARANTULA_SPINNERETTE, -1);
-						html = event;
-					}
-					else
-					{
-						html = "30548-02.html";
-					}
+					break;
 				}
-				break;
+				
+				if (!hasQuestItems(player, TARANTULA_SPINNERETTE))
+				{
+					return "30548-02.html";
+				}
+				
+				// Retail rolls the rate once and applies it to the whole stack.
+				giveItems(player, TARANTULA_SPIDER_SILK, (15 + getRandom(9)) * getQuestItemsCount(player, TARANTULA_SPINNERETTE));
+				takeItems(player, TARANTULA_SPINNERETTE, -1);
+				return event;
 			}
 		}
 		
-		return html;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			final int chance = getRandom(100);
-			if (chance > 95)
-			{
-				giveItemRandomly(killer, npc, TARANTULA_SPINNERETTE, 1, 0, 1, true);
-			}
-			else if (chance > 45)
-			{
-				giveItemRandomly(killer, npc, TARANTULA_SPIDER_SILK, 1, 0, 1, true);
-			}
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
-		String html = getNoQuestMsg(talker);
-		if (qs.isCreated() && (npc.getId() == TRADER_MION))
+		if (npc.getId() == DEFENDER_NATHAN)
 		{
-			html = (talker.getLevel() >= MIN_LEVEL ? "30519-02.htm" : "30519-01.htm");
+			return qs.isStarted() ? "30548-01.html" : getNoQuestMsg(talker);
 		}
-		else if (qs.isStarted())
+		
+		if (qs.isCreated())
 		{
-			if (npc.getId() == TRADER_MION)
+			return (talker.getLevel() >= MIN_LEVEL) ? "30519-02.htm" : "30519-01.htm";
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		final long silk = getQuestItemsCount(talker, TARANTULA_SPIDER_SILK);
+		if (silk < 1)
+		{
+			return "30519-04.html";
+		}
+		
+		giveAdena(talker, (silk * 30) + ((silk >= 10) ? 2000 : 0), true);
+		takeItems(talker, TARANTULA_SPIDER_SILK, -1);
+		rewardNewbieGuide(talker);
+		return "30519-05.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		final int chance = getRandom(100);
+		if (chance > 95)
+		{
+			giveItemRandomly(killer, npc, TARANTULA_SPINNERETTE, 1, 0, 1, true);
+		}
+		else if (chance > 45)
+		{
+			giveItemRandomly(killer, npc, TARANTULA_SPIDER_SILK, 1, 0, 1, true);
+		}
+	}
+	
+	/**
+	 * Marks the Newbie Guide mission that every silk turn-in closes out.
+	 * @param player the player being paid
+	 */
+	private void rewardNewbieGuide(Player player)
+	{
+		final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+		if (newbieGuide == null)
+		{
+			return;
+		}
+		
+		final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+		if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
+		{
+			setNRMemo(newbieGuideQs, GUIDE_MISSION);
+			setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
+			showOnScreenMsg(player, "Last duty complete. \\n Go find the Newbie Guide.", 2, 5000);
+		}
+		else
+		{
+			final int memoState = getNRMemoState(newbieGuideQs, GUIDE_MISSION);
+			if (((memoState % 100000000) / 10000000) != 1)
 			{
-				final long silk = getQuestItemsCount(talker, TARANTULA_SPIDER_SILK);
-				if (silk >= 1)
-				{
-					giveAdena(talker, (silk * 30) + (silk >= 10 ? 2000 : 0), true);
-					takeItems(talker, TARANTULA_SPIDER_SILK, -1);
-					
-					// Newbie Guide.
-					final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-					if (newbieGuide != null)
-					{
-						final QuestState newbieGuideQs = newbieGuide.getQuestState(talker, true);
-						if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-						{
-							setNRMemo(newbieGuideQs, GUIDE_MISSION);
-							setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
-							showOnScreenMsg(talker, "Last duty complete. \\n Go find the Newbie Guide.", 2, 5000);
-						}
-						else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 100000000) / 10000000) != 1)
-						{
-							setNRMemo(newbieGuideQs, GUIDE_MISSION);
-							setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 10000000);
-							showOnScreenMsg(talker, "Last duty complete. \\n Go find the Newbie Guide.", 2, 5000);
-						}
-						
-						newbieGuideQs.setState(State.COMPLETED);
-					}
-					
-					html = "30519-05.html";
-				}
-				else
-				{
-					html = "30519-04.html";
-				}
-			}
-			else if (npc.getId() == DEFENDER_NATHAN)
-			{
-				html = "30548-01.html";
+				setNRMemoState(newbieGuideQs, GUIDE_MISSION, memoState + 10000000);
+				showOnScreenMsg(player, "Last duty complete. \\n Go find the Newbie Guide.", 2, 5000);
 			}
 		}
 		
-		return html;
+		newbieGuideQs.setState(State.COMPLETED);
 	}
 }

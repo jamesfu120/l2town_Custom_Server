@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the different types of enchantments that can be applied to skills.<br>
+ * This enumeration is used by {@code Skill} mechanics to determine specific enchantment behaviors.
  * @author Sdw
  */
 public enum SkillEnchantType

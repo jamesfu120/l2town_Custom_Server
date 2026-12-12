@@ -27,13 +27,20 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Resist Skill effect implementation.
+ * This class handles the logic for the {@code Resist} skill effect.<br>
+ * It manages how characters resist specific types of damage or status effects.
  * @author UnAfraid
  */
 public class ResistSkill extends AbstractEffect
 {
 	private final List<SkillHolder> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ResistSkill} instance.<br>
+	 * This constructor parses skill IDs and levels from the provided data.<br>
+	 * It populates the internal list of skills based on the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the required skill configuration.
+	 */
 	public ResistSkill(StatSet params)
 	{
 		for (int i = 1;; i++)
@@ -54,6 +61,15 @@ public class ResistSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies skill immunities to the target creature.<br>
+	 * The {@code effected} creature will ignore specific skills based on the internal list.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that caused this effect.
+	 * @param item The item used to trigger the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -63,6 +79,14 @@ public class ResistSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes all skill ignores from the {@code effected} creature.<br>
+	 * The removal is based on the list of skills held by this effect.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who was affected by the skill.
+	 * @param skill The skill that triggered this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

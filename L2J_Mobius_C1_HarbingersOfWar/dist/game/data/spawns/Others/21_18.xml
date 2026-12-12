@@ -1,19 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="21_18">
-		<npc id="27166" x="63707" y="31164" z="-3736" heading="0" respawnDelay="180" /> <!-- Abyssal Jewel 2 -->
-		<npc id="29015" x="43090" y="16054" z="-4392" heading="43570" respawnDelay="360" /> <!-- Raikel -->
-		<npc id="29015" x="43199" y="17004" z="-4392" heading="31405" respawnDelay="360" /> <!-- Raikel -->
-		<npc id="29015" x="43255" y="17641" z="-4392" heading="36796" respawnDelay="360" /> <!-- Raikel -->
-		<npc id="29015" x="43341" y="16527" z="-4392" heading="54879" respawnDelay="360" /> <!-- Raikel -->
-		<npc id="29015" x="43531" y="17094" z="-4392" heading="3019" respawnDelay="360" /> <!-- Raikel -->
-		<npc id="29017" x="43343" y="18890" z="-4320" heading="33871" respawnDelay="360" /> <!-- Riba -->
-		<npc id="29017" x="43612" y="17300" z="-4392" heading="45502" respawnDelay="360" /> <!-- Riba -->
-		<npc id="29017" x="44004" y="17969" z="-4392" heading="2888" respawnDelay="360" /> <!-- Riba -->
-		<npc id="29017" x="44683" y="16938" z="-4392" heading="20274" respawnDelay="360" /> <!-- Riba -->
-		<npc id="29017" x="45087" y="16644" z="-4392" heading="27508" respawnDelay="360" /> <!-- Riba -->
-		<npc id="29017" x="45216" y="16508" z="-4368" heading="31287" respawnDelay="360" /> <!-- Riba -->
-		<npc id="29018" x="43602" y="16055" z="-4392" heading="51150" respawnDelay="360" /> <!-- Riba Iren -->
-		<npc id="29018" x="44681" y="18047" z="-4392" heading="12257" respawnDelay="360" /> <!-- Riba Iren -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren_t21_18_001">
+		<territories>
+			<territory name="oren_t21_18_001" minZ="-3732" maxZ="-3082">
+				<node x="32964" y="5608" />
+				<node x="35748" y="5468" />
+				<node x="40424" y="7828" />
+				<node x="38372" y="11912" />
+				<node x="33056" y="12080" />
+			</territory>
+		</territories>
+		<npc id="20536" count="7" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+		<npc id="20456" count="10" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="12" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t21_18_002">
+		<territories>
+			<territory name="oren_t21_18_002" minZ="-3736" maxZ="-3236">
+				<node x="33004" y="12100" />
+				<node x="36692" y="12040" />
+				<node x="33488" y="19512" />
+				<node x="33028" y="19508" />
+			</territory>
+		</territories>
+		<npc id="20536" count="3" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
+		<npc id="20456" count="6" respawnTime="15sec" /> <!-- Ashen Wolf -->
+		<npc id="20003" count="6" respawnTime="15sec" /> <!-- Goblin -->
+	</spawn>
+	<spawn name="oren_t21_18_003">
+		<territories>
+			<territory name="oren_t21_18_003" minZ="-3244" maxZ="-2894">
+				<node x="38988" y="7064" />
+				<node x="41256" y="6096" />
+				<node x="42560" y="7076" />
+				<node x="40464" y="7796" />
+			</territory>
+		</territories>
+		<npc id="20003" count="3" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="3" respawnTime="15sec" /> <!-- Imp -->
+	</spawn>
+	<spawn name="oren_t21_18_004">
+		<territories>
+			<territory name="oren_t21_18_004" minZ="-3736" maxZ="-3386">
+				<node x="33660" y="9088" />
+				<node x="35256" y="9452" />
+				<node x="36064" y="11256" />
+				<node x="33988" y="11588" />
+			</territory>
+		</territories>
+		<npc id="20456" count="3" respawnTime="15sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn name="oren_t21_18_005">
+		<territories>
+			<territory name="oren_t21_18_005" minZ="-3504" maxZ="-3104">
+				<node x="36004" y="6076" />
+				<node x="37868" y="7104" />
+				<node x="38176" y="9812" />
+				<node x="37220" y="9500" />
+			</territory>
+		</territories>
+		<npc id="20003" count="2" respawnTime="15sec" /> <!-- Goblin -->
+		<npc id="20004" count="3" respawnTime="15sec" /> <!-- Imp -->
+	</spawn>
+	<spawn name="oren_t21_18_006">
+		<territories>
+			<territory name="oren_t21_18_006" minZ="-3720" maxZ="-3370">
+				<node x="33548" y="12288" />
+				<node x="35388" y="13308" />
+				<node x="35156" y="14656" />
+				<node x="33444" y="14740" />
+			</territory>
+		</territories>
+		<npc id="20456" count="3" respawnTime="15sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn name="t21_18_qmob_031130">
+		<npc id="27166" x="64144" y="31680" z="-3760" heading="0" respawnTime="180sec" /> <!-- Abyssal Jewel 2 -->
+	</spawn>
+	<spawn name="orphen_t21_18_001_01">
+		<npc id="29018" x="43656" y="17560" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba Iren -->
+		<npc id="29018" x="43444" y="17332" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba Iren -->
+		<npc id="29018" x="43464" y="17048" z="-4356" heading="0" respawnTime="60sec" /> <!-- Riba Iren -->
+		<npc id="29018" x="43700" y="16900" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba Iren -->
+		<npc id="29015" x="44448" y="16656" z="-4352" heading="0" respawnTime="60sec" /> <!-- Raikel -->
+		<npc id="29015" x="44440" y="17060" z="-4352" heading="0" respawnTime="60sec" /> <!-- Raikel -->
+		<npc id="29015" x="44408" y="17480" z="-4352" heading="0" respawnTime="60sec" /> <!-- Raikel -->
+		<npc id="29015" x="43740" y="17984" z="-4352" heading="0" respawnTime="60sec" /> <!-- Raikel -->
+		<npc id="29015" x="43832" y="16552" z="-4352" heading="0" respawnTime="60sec" /> <!-- Raikel -->
+		<npc id="29015" x="44364" y="17856" z="-4352" heading="0" respawnTime="60sec" /> <!-- Raikel -->
+		<npc id="29017" x="44168" y="16908" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="44128" y="17580" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="43916" y="17776" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="43972" y="16740" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="43488" y="17768" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="43224" y="16844" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="43128" y="17220" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="43504" y="16644" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="43196" y="17580" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
+		<npc id="29017" x="44176" y="17240" z="-4352" heading="0" respawnTime="60sec" /> <!-- Riba -->
 	</spawn>
 </list>

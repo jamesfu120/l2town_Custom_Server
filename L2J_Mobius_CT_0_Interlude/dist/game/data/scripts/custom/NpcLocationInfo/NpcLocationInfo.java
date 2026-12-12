@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Npc Location Info AI.
+ * This class handles the AI logic for {@code NpcLocationInfo}.<br>
+ * It manages how NPCs interact with and provide information about specific locations.
  * @author Nyaran
  */
 public class NpcLocationInfo extends Script
@@ -214,12 +215,25 @@ public class NpcLocationInfo extends Script
 		30587, // Gantaki Zu Urutu
 	};
 	
+	/**
+	 * Private constructor for the {@code NpcLocationInfo} class.<br>
+	 * It initializes the required NPC data and talk IDs.
+	 */
 	private NpcLocationInfo()
 	{
 		addStartNpc(NPC);
 		addTalkId(NPC);
 	}
 	
+	/**
+	 * Handles specific events triggered by the script.<br>
+	 * It checks if the {@code event} is a numeric ID belonging to known NPCs.<br>
+	 * If valid, it adds the NPC location to the player's radar and returns a specific HTML file.
+	 * @param event The event string or NPC ID passed to the script.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance receiving the action.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -249,6 +263,14 @@ public class NpcLocationInfo extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the quest state.<br>
+	 * If the {@code Npc} is in the predefined list, it returns its specific ID file.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to be displayed to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -263,6 +285,11 @@ public class NpcLocationInfo extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code NpcLocationInfo} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new NpcLocationInfo();

@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import quests.Q10556_ForgottenPowerStartOfFate.Q10556_ForgottenPowerStartOfFate;
 
 /**
- * Power of Abelius instance zone.
+ * This class defines the logic for the {@code PowerOfAbelius} instance zone.<br>
+ * It handles the script execution and mechanics specific to this area.
  * @author Kazumi
  */
 public final class PowerOfAbelius extends InstanceScript
@@ -40,12 +41,25 @@ public final class PowerOfAbelius extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 272;
 	
+	/**
+	 * Initializes the {@code PowerOfAbelius} instance script.<br>
+	 * Sets the template ID to {@code 272}.<br>
+	 * Registers the first talk NPC with ID {@code 34386}.
+	 */
 	public PowerOfAbelius()
 	{
 		super(TEMPLATE_ID);
 		addFirstTalkId(MASTER_DEFENDER);
 	}
 	
+	/**
+	 * Handles the dialogue shown when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks the race of the {@code Player} and returns the correct HTML file.<br>
+	 * It ensures the interaction happens within a valid {@code Instance}.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the name of the HTML file to display, or {@code null} if no dialogue is found.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -72,6 +86,14 @@ public final class PowerOfAbelius extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * It processes quest progression and instance entry logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -91,12 +113,18 @@ public final class PowerOfAbelius extends InstanceScript
 				{
 					enterInstance(player, npc, TEMPLATE_ID);
 				}
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code PowerOfAbelius} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PowerOfAbelius();

@@ -25,15 +25,28 @@ import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * Sends the full list of party members to a client.<br>
+ * This packet is used to update the small party window UI.<br>
+ * It contains data for all {@code Player} and {@code Summon} entities in the group.
+ */
 public class PartySmallWindowAll extends ServerPacket
 {
 	private final Party _party;
 	private final Player _exclude;
 	
+	/**
+	 * This constructor initializes a new {@code PartySmallWindowAll} packet.<br>
+	 * It sets the player to be excluded from the update.<br>
+	 * It also sets the {@code Party} object to be processed.
+	 * @param exclude The {@code Player} who should not receive this specific update.
+	 * @param party The {@code Party} group associated with this packet.
+	 */
 	public PartySmallWindowAll(Player exclude, Party party)
 	{
 		_exclude = exclude;
@@ -74,15 +87,16 @@ public class PartySmallWindowAll extends ServerPacket
 			buffer.writeInt(0); // T2.3
 			if (member.hasSummon())
 			{
-				buffer.writeInt(member.getSummon().getObjectId());
-				buffer.writeInt(member.getSummon().getId() + 1000000);
-				buffer.writeInt(member.getSummon().getSummonType());
-				buffer.writeString(member.getSummon().getName());
-				buffer.writeInt((int) member.getSummon().getCurrentHp());
-				buffer.writeInt(member.getSummon().getMaxHp());
-				buffer.writeInt((int) member.getSummon().getCurrentMp());
-				buffer.writeInt(member.getSummon().getMaxMp());
-				buffer.writeInt(member.getSummon().getLevel());
+				final Summon summon = member.getSummon();
+				buffer.writeInt(summon.getObjectId());
+				buffer.writeInt(summon.getId() + 1000000);
+				buffer.writeInt(summon.getSummonType());
+				buffer.writeString(summon.getName());
+				buffer.writeInt((int) summon.getCurrentHp());
+				buffer.writeInt(summon.getMaxHp());
+				buffer.writeInt((int) summon.getCurrentMp());
+				buffer.writeInt(summon.getMaxMp());
+				buffer.writeInt(summon.getLevel());
 			}
 			else
 			{

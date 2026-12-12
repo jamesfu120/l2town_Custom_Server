@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Castle Warehouse Keeper AI.
+ * This class handles the artificial intelligence for the {@code CastleWarehouse} keeper.<br>
+ * It defines the behaviors and logic for this specific NPC script.
  * @author malyelfik
  */
 public class CastleWarehouse extends Script
@@ -43,6 +44,10 @@ public class CastleWarehouse extends Script
 	private static final int BLOOD_OATH = 9910;
 	private static final int BLOOD_ALLIANCE = 9911;
 	
+	/**
+	 * Private constructor for the {@code CastleWarehouse} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private CastleWarehouse()
 	{
 		addStartNpc(NPCS);
@@ -50,6 +55,14 @@ public class CastleWarehouse extends Script
 		addFirstTalkId(NPCS);
 	}
 	
+	/**
+	 * Handles specific events for the Castle Warehouse NPC.<br>
+	 * This method determines which HTML response to show based on player actions and clan status.
+	 * @param event The name of the event or HTML file requested.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to display, or {@code null} if no event matches.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -114,12 +127,24 @@ public class CastleWarehouse extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} speaks to an {@code Npc}.<br>
+	 * This method determines which dialogue file to display first.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "warehouse-01.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code CastleWarehouse} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleWarehouse();

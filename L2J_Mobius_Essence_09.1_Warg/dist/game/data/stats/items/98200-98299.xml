@@ -148,6 +148,7 @@
 			<skill id="50390" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Blessed Circlet of Hero +7 -->
 			<skill id="50390" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Blessed Circlet of Hero +8 -->
 			<skill id="50390" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Blessed Circlet of Hero +9 -->
+			<skill id="50390" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Blessed Circlet of Hero -->
 		</skills>
 	</item>
 	<item id="98206" name="Dye Coupon Lv. 11 (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -354,7 +355,7 @@
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="soulshots" val="2" />
@@ -372,7 +373,7 @@
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="soulshots" val="2" />
@@ -597,7 +598,7 @@
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1560" />

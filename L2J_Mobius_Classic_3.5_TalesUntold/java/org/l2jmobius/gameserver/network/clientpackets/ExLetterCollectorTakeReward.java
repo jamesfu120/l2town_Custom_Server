@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.managers.events.LetterCollectorManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the client request to claim rewards from a letter collector.<br>
+ * This packet processes the logic for granting items or other rewards to the {@code Player}.
  * @author Index, Mobius
  */
 public class ExLetterCollectorTakeReward extends ClientPacket
@@ -91,6 +93,14 @@ public class ExLetterCollectorTakeReward extends ClientPacket
 		player.addItem(ItemProcessType.REWARD, rewardItem.getId(), rewardItem.getCount(), player, true);
 	}
 	
+	/**
+	 * Selects a random reward from a list based on weighted chances.<br>
+	 * It uses a random value to determine which {@code ItemChanceHolder} is picked.<br>
+	 * If no item matches the roll or an invalid ID is found, it returns {@code null}.
+	 * @param rewards The list of possible rewards to choose from.
+	 * @param holderChance The maximum probability range for the selection.
+	 * @return The selected {@code ItemHolder} or {@code null} if nothing was awarded.
+	 */
 	private ItemHolder getRandomReward(List<ItemChanceHolder> rewards, double holderChance)
 	{
 		final double chance = Rnd.get(holderChance);

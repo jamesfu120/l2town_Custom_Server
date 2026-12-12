@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00464_Oath;
 
@@ -23,13 +27,13 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Oath (464)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00464_Oath extends Quest
 {
@@ -48,6 +52,21 @@ public class Q00464_Oath extends Quest
 		{31588,	15449, 17696, 42910}
 	};
 	// @formatter:on
+	
+	// Each destination shows its own pair of pages, keyed by npc id.
+	private static final Map<Integer, String> PAGES = new HashMap<>();
+	static
+	{
+		PAGES.put(32596, "director_sophia_q0464_");
+		PAGES.put(30657, "cardinal_seresin_q0464_");
+		PAGES.put(30839, "trader_holly_q0464_");
+		PAGES.put(30899, "gatekeeper_flauen_q0464_");
+		PAGES.put(31350, "falsepriest_dominic_q0464_");
+		PAGES.put(30539, "chichirin_q0464_");
+		PAGES.put(30297, "master_tobias_q0464_");
+		PAGES.put(31960, "blacksmith_buryun_q0464_");
+		PAGES.put(31588, "saint_agnes_q0464_");
+	}
 	
 	// Items
 	private static final int STRONGBOX = 15537;
@@ -100,7 +119,7 @@ public class Q00464_Oath extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "32596-04.html":
+			case "director_sophia_q0464_04.html":
 			{
 				if (!hasQuestItems(player, BOOK))
 				{
@@ -116,42 +135,42 @@ public class Q00464_Oath extends Quest
 				{
 					case 2:
 					{
-						htmltext = "32596-04.html";
+						htmltext = "director_sophia_q0464_04.html";
 						break;
 					}
 					case 3:
 					{
-						htmltext = "32596-04a.html";
+						htmltext = "director_sophia_q0464_04a.html";
 						break;
 					}
 					case 4:
 					{
-						htmltext = "32596-04b.html";
+						htmltext = "director_sophia_q0464_04b.html";
 						break;
 					}
 					case 5:
 					{
-						htmltext = "32596-04c.html";
+						htmltext = "director_sophia_q0464_04c.html";
 						break;
 					}
 					case 6:
 					{
-						htmltext = "32596-04d.html";
+						htmltext = "director_sophia_q0464_04d.html";
 						break;
 					}
 					case 7:
 					{
-						htmltext = "32596-04e.html";
+						htmltext = "director_sophia_q0464_04e.html";
 						break;
 					}
 					case 8:
 					{
-						htmltext = "32596-04f.html";
+						htmltext = "director_sophia_q0464_04f.html";
 						break;
 					}
 					case 9:
 					{
-						htmltext = "32596-04g.html";
+						htmltext = "director_sophia_q0464_04g.html";
 						break;
 					}
 				}
@@ -167,12 +186,12 @@ public class Q00464_Oath extends Quest
 				final int i = qs.getCond() - 1;
 				addExpAndSp(player, NPC[i][1], NPC[i][2]);
 				giveAdena(player, NPC[i][3], true);
-				qs.exitQuest(QuestType.DAILY, true);
-				htmltext = npc.getId() + "-02.html";
+				qs.exitQuest(QuestFinishType.DAILY, true);
+				htmltext = PAGES.get(npc.getId()) + "02.html";
 				break;
 			}
-			case "32596-02.html":
-			case "32596-03.html":
+			case "director_sophia_q0464_02.html":
+			case "director_sophia_q0464_03.html":
 			{
 				break;
 			}
@@ -180,6 +199,74 @@ public class Q00464_Oath extends Quest
 			{
 				htmltext = null;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isStarted())
+		{
+			final int npcId = npc.getId();
+			if (npcId == NPC[0][0])
+			{
+				switch (qs.getCond())
+				{
+					case 1:
+					{
+						htmltext = "director_sophia_q0464_01.html";
+						break;
+					}
+					case 2:
+					{
+						htmltext = "director_sophia_q0464_05.html";
+						break;
+					}
+					case 3:
+					{
+						htmltext = "director_sophia_q0464_05a.html";
+						break;
+					}
+					case 4:
+					{
+						htmltext = "director_sophia_q0464_05b.html";
+						break;
+					}
+					case 5:
+					{
+						htmltext = "director_sophia_q0464_05c.html";
+						break;
+					}
+					case 6:
+					{
+						htmltext = "director_sophia_q0464_05d.html";
+						break;
+					}
+					case 7:
+					{
+						htmltext = "director_sophia_q0464_05e.html";
+						break;
+					}
+					case 8:
+					{
+						htmltext = "director_sophia_q0464_05f.html";
+						break;
+					}
+					case 9:
+					{
+						htmltext = "director_sophia_q0464_05g.html";
+						break;
+					}
+				}
+			}
+			else if ((qs.getCond() > 1) && (qs.getInt("npc") == npcId))
+			{
+				htmltext = PAGES.get(npcId) + "01.html";
 			}
 		}
 		
@@ -201,7 +288,7 @@ public class Q00464_Oath extends Quest
 			}
 			case State.STARTED:
 			{
-				htmltext = "strongbox-02.html";
+				htmltext = "strongbox_of_promise_q0464_06.html";
 				break;
 			}
 			case State.COMPLETED:
@@ -213,7 +300,7 @@ public class Q00464_Oath extends Quest
 				}
 				else
 				{
-					htmltext = "strongbox-03.html";
+					htmltext = "strongbox_of_promise_q0464_07.html";
 				}
 				break;
 			}
@@ -226,11 +313,11 @@ public class Q00464_Oath extends Quest
 				qs.startQuest();
 				takeItems(player, STRONGBOX, 1);
 				giveItems(player, BOOK, 1);
-				htmltext = "strongbox-01.htm";
+				htmltext = "strongbox_of_promise_q0464_05.htm";
 			}
 			else
 			{
-				htmltext = "strongbox-00.htm";
+				htmltext = "strongbox_of_promise_q0464_04.htm";
 			}
 		}
 		
@@ -244,73 +331,5 @@ public class Q00464_Oath extends Quest
 		{
 			npc.dropItem(killer, STRONGBOX, 1);
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isStarted())
-		{
-			final int npcId = npc.getId();
-			if (npcId == NPC[0][0])
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "32596-01.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "32596-05.html";
-						break;
-					}
-					case 3:
-					{
-						htmltext = "32596-05a.html";
-						break;
-					}
-					case 4:
-					{
-						htmltext = "32596-05b.html";
-						break;
-					}
-					case 5:
-					{
-						htmltext = "32596-05c.html";
-						break;
-					}
-					case 6:
-					{
-						htmltext = "32596-05d.html";
-						break;
-					}
-					case 7:
-					{
-						htmltext = "32596-05e.html";
-						break;
-					}
-					case 8:
-					{
-						htmltext = "32596-05f.html";
-						break;
-					}
-					case 9:
-					{
-						htmltext = "32596-05g.html";
-						break;
-					}
-				}
-			}
-			else if ((qs.getCond() > 1) && (qs.getInt("npc") == npcId))
-			{
-				htmltext = npcId + "-01.html";
-			}
-		}
-		
-		return htmltext;
 	}
 }

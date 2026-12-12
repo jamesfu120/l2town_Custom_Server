@@ -16,8 +16,8 @@
  */
 package handlers.items;
 
-import org.l2jmobius.gameserver.data.holders.PetData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.PetItemHolder;
@@ -25,10 +25,21 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the logic for items that can summon pets or other entities.<br>
+ * This class manages how {@code SummonItems} interact with players and the game world.
  * @author HorridoJoho, UnAfraid
  */
 public class SummonItems extends ItemSkillsTemplate
 {
+	/**
+	 * Handles the logic for using a summon item.<br>
+	 * This method checks if the player is allowed to use the item based on their current state.<br>
+	 * It validates conditions like combat status, pet ownership, and trade status.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} being used.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -73,7 +84,7 @@ public class SummonItems extends ItemSkillsTemplate
 			return false;
 		}
 		
-		final PetData petData = PetDataTable.getInstance().getPetDataByItemId(item.getId());
+		final PetDataHolder petData = PetData.getInstance().getPetDataHolderByItemId(item.getId());
 		if ((petData == null) || (petData.getNpcId() == -1))
 		{
 			return false;

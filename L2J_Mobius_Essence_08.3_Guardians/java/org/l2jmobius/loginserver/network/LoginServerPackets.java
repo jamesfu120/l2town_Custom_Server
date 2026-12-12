@@ -23,6 +23,8 @@ package org.l2jmobius.loginserver.network;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
+ * This class defines the unique identifiers for all network packets used by the login server.<br>
+ * It serves as a central registry to map packet types to their respective {@code SimpleWritablePacket} implementations.
  * @author Mobius
  */
 public enum LoginServerPackets
@@ -42,11 +44,21 @@ public enum LoginServerPackets
 	
 	private final int _id;
 	
+	/**
+	 * Creates a new instance of the {@code LoginServerPackets} enum.<br>
+	 * This method assigns a unique identifier to the packet type.
+	 * @param id The unique integer ID for the packet.
+	 */
 	LoginServerPackets(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Writes the unique identifier of this packet to the provided packet object.<br>
+	 * This method uses {@code SimpleWritablePacket#writeByte(int)} to store the ID.
+	 * @param packet The {@code SimpleWritablePacket} where the ID will be written.
+	 */
 	public void writeId(SimpleWritablePacket packet)
 	{
 		packet.writeByte(_id);

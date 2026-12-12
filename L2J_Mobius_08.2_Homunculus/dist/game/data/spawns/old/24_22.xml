@@ -1,5 +1,270 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_002" minZ="-3281" maxZ="-2681">
+				<node x="151437" y="147934" />
+				<node x="151663" y="147729" />
+				<node x="151658" y="147514" />
+				<node x="151797" y="147400" />
+				<node x="151837" y="147217" />
+				<node x="153092" y="147241" />
+				<node x="152924" y="148306" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_003" minZ="-3303" maxZ="-2703">
+				<node x="154174" y="148105" />
+				<node x="154159" y="148319" />
+				<node x="153904" y="148364" />
+				<node x="152929" y="148309" />
+				<node x="153098" y="147244" />
+				<node x="153931" y="147218" />
+				<node x="154130" y="147802" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="2" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_004" minZ="-3317" maxZ="-2717">
+				<node x="151715" y="148835" />
+				<node x="151634" y="148402" />
+				<node x="151417" y="148273" />
+				<node x="151391" y="148109" />
+				<node x="151448" y="147938" />
+				<node x="152920" y="148312" />
+				<node x="151551" y="149456" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="2" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_005" minZ="-3427" maxZ="-2727">
+				<node x="152925" y="148314" />
+				<node x="153196" y="149554" />
+				<node x="151667" y="149786" />
+				<node x="151497" y="149597" />
+				<node x="151541" y="149471" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_006" minZ="-3401" maxZ="-2801">
+				<node x="154307" y="148882" />
+				<node x="154194" y="149158" />
+				<node x="154534" y="149199" />
+				<node x="153197" y="149541" />
+				<node x="152927" y="148313" />
+				<node x="154469" y="148366" />
+				<node x="154304" y="148531" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_007" minZ="-3481" maxZ="-2781">
+				<node x="153202" y="149558" />
+				<node x="153108" y="150498" />
+				<node x="151610" y="150685" />
+				<node x="151455" y="150412" />
+				<node x="151667" y="149792" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_008" minZ="-3499" maxZ="-2899">
+				<node x="154536" y="149204" />
+				<node x="154439" y="149312" />
+				<node x="154596" y="149854" />
+				<node x="153113" y="150502" />
+				<node x="153211" y="149543" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_009" minZ="-3630" maxZ="-3030">
+				<node x="152944" y="151227" />
+				<node x="152550" y="151646" />
+				<node x="151905" y="151463" />
+				<node x="151675" y="151075" />
+				<node x="151606" y="150698" />
+				<node x="153106" y="150510" />
+				<node x="153322" y="151473" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_010" minZ="-3717" maxZ="-2817">
+				<node x="154225" y="150397" />
+				<node x="154365" y="151121" />
+				<node x="153839" y="151597" />
+				<node x="153295" y="151438" />
+				<node x="153115" y="150509" />
+				<node x="154554" y="149836" />
+			</territory>
+		</territories>
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_011" minZ="-3961" maxZ="-3061">
+				<node x="156363" y="149768" />
+				<node x="155231" y="149587" />
+				<node x="155218" y="149073" />
+				<node x="155233" y="148737" />
+				<node x="156413" y="148564" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_012" minZ="-3732" maxZ="-2832">
+				<node x="156979" y="148943" />
+				<node x="157280" y="149927" />
+				<node x="156368" y="149781" />
+				<node x="156399" y="148627" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_013" minZ="-3827" maxZ="-3027">
+				<node x="157596" y="150852" />
+				<node x="155109" y="150818" />
+				<node x="155475" y="150243" />
+				<node x="155226" y="149595" />
+				<node x="157275" y="149935" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="2" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_014" minZ="-3861" maxZ="-3061">
+				<node x="155087" y="150825" />
+				<node x="155895" y="150839" />
+				<node x="155651" y="152569" />
+				<node x="154356" y="152307" />
+				<node x="153850" y="151663" />
+				<node x="154691" y="150852" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_015" minZ="-3805" maxZ="-3005">
+				<node x="155900" y="150839" />
+				<node x="157622" y="150859" />
+				<node x="158290" y="151589" />
+				<node x="155662" y="152593" />
+			</territory>
+		</territories>
+		<npc id="22263" count="2" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_016" minZ="-3751" maxZ="-2851">
+				<node x="157575" y="151869" />
+				<node x="157592" y="153485" />
+				<node x="156682" y="153353" />
+				<node x="156546" y="153157" />
+				<node x="155678" y="152598" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="1" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_017" minZ="-3578" maxZ="-2878">
+				<node x="158887" y="153505" />
+				<node x="158278" y="153625" />
+				<node x="157606" y="153513" />
+				<node x="157580" y="151871" />
+				<node x="158372" y="151564" />
+				<node x="158927" y="151534" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="2" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="2" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="innadril18_2422_018" minZ="-3624" maxZ="-2924">
+				<node x="160969" y="151474" />
+				<node x="160783" y="152915" />
+				<node x="158895" y="153461" />
+				<node x="158935" y="151537" />
+			</territory>
+		</territories>
+		<npc id="22263" count="1" respawnTime="30sec" /> <!-- Sonneratia -->
+		<npc id="22264" count="1" respawnTime="30sec" /> <!-- Castalia -->
+		<npc id="22265" count="2" respawnTime="30sec" /> <!-- Chrysocolla -->
+		<npc id="22266" count="1" respawnTime="30sec" /> <!-- Pythia -->
+	</spawn>
 	<spawn name="24_22">
 		<group>
 			<npc id="22263" x="149236" y="160240" z="-3144" heading="2888" respawnTime="60sec" /> <!-- Sonneratia -->
@@ -21,26 +286,7 @@
 			<npc id="22263" x="154791" y="155286" z="-3696" heading="53238" respawnTime="60sec" /> <!-- Sonneratia -->
 			<npc id="22263" x="155234" y="154475" z="-3680" heading="22779" respawnTime="60sec" /> <!-- Sonneratia -->
 			<npc id="22263" x="154966" y="154480" z="-3680" heading="41331" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="159101" y="152266" z="-3400" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="158446" y="151736" z="-3312" heading="16915" respawnTime="60sec" /> <!-- Sonneratia -->
 			<npc id="22263" x="158282" y="147608" z="-3152" heading="35324" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="157677" y="151442" z="-3336" heading="55449" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="156144" y="148642" z="-3664" heading="50733" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="156598" y="151317" z="-3640" heading="58797" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="155933" y="149737" z="-3688" heading="58573" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="156774" y="149778" z="-3616" heading="38960" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="156618" y="152726" z="-3568" heading="35095" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="153967" y="148374" z="-3264" heading="2728" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="153621" y="147529" z="-3224" heading="12474" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="154258" y="151347" z="-3584" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="153796" y="150464" z="-3432" heading="65217" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="153653" y="151285" z="-3504" heading="25359" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="153852" y="150041" z="-3384" heading="51047" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="152747" y="148778" z="-3264" heading="19872" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="151999" y="148088" z="-3208" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="152585" y="148189" z="-3240" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="152071" y="151183" z="-3488" heading="20190" respawnTime="60sec" /> <!-- Sonneratia -->
-			<npc id="22263" x="152325" y="150566" z="-3448" respawnTime="60sec" /> <!-- Sonneratia -->
 			<npc id="22264" x="149102" y="159829" z="-3176" heading="40645" respawnTime="60sec" /> <!-- Castalia -->
 			<npc id="22264" x="149207" y="159923" z="-3192" heading="64056" respawnTime="60sec" /> <!-- Castalia -->
 			<npc id="22264" x="151723" y="158339" z="-3408" heading="3481" respawnTime="60sec" /> <!-- Castalia -->
@@ -60,26 +306,6 @@
 			<npc id="22264" x="158779" y="155469" z="-3752" heading="16304" respawnTime="60sec" /> <!-- Castalia -->
 			<npc id="22264" x="160037" y="154917" z="-3752" heading="46234" respawnTime="60sec" /> <!-- Castalia -->
 			<npc id="22264" x="160792" y="154451" z="-3752" heading="38047" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="158259" y="152684" z="-3496" heading="24426" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="158564" y="152991" z="-3496" heading="60119" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="160248" y="152219" z="-3456" heading="44280" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="157558" y="151432" z="-3384" heading="41072" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="157348" y="153209" z="-3504" heading="55647" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="157131" y="149524" z="-3560" heading="8219" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="156347" y="149237" z="-3632" heading="52982" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="156930" y="149992" z="-3584" heading="31743" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="155372" y="149294" z="-3760" heading="57956" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="153859" y="148187" z="-3240" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="154423" y="151508" z="-3624" heading="57196" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="153327" y="148862" z="-3280" heading="39807" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="152505" y="149482" z="-3336" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="151923" y="149063" z="-3232" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="152667" y="147703" z="-3224" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="153378" y="150069" z="-3376" heading="11618" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="153425" y="150404" z="-3424" heading="37147" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="152669" y="151301" z="-3488" heading="57336" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="153105" y="149950" z="-3376" heading="32057" respawnTime="60sec" /> <!-- Castalia -->
-			<npc id="22264" x="151763" y="149992" z="-3320" heading="35759" respawnTime="60sec" /> <!-- Castalia -->
 			<npc id="22265" x="150783" y="158098" z="-3344" heading="19891" respawnTime="60sec" /> <!-- Chrysocolla -->
 			<npc id="22265" x="153320" y="157460" z="-3520" respawnTime="60sec" /> <!-- Chrysocolla -->
 			<npc id="22265" x="152484" y="156738" z="-3608" heading="41457" respawnTime="60sec" /> <!-- Chrysocolla -->
@@ -94,27 +320,6 @@
 			<npc id="22265" x="155260" y="154491" z="-3680" heading="60803" respawnTime="60sec" /> <!-- Chrysocolla -->
 			<npc id="22265" x="154385" y="155832" z="-3672" heading="56910" respawnTime="60sec" /> <!-- Chrysocolla -->
 			<npc id="22265" x="154273" y="155602" z="-3680" heading="46314" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="158863" y="151919" z="-3336" heading="59356" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="159050" y="152886" z="-3480" heading="42503" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="158670" y="153001" z="-3496" heading="13807" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="160109" y="151787" z="-3384" heading="62442" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="157220" y="153231" z="-3504" heading="57977" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="156481" y="148781" z="-3640" heading="36429" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="156201" y="150418" z="-3656" heading="37205" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="155844" y="149495" z="-3712" heading="20626" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="156108" y="152285" z="-3624" heading="29467" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="154127" y="149289" z="-3336" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="153797" y="148016" z="-3232" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="155540" y="150919" z="-3776" heading="42668" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="155286" y="150734" z="-3768" heading="43020" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="152169" y="149263" z="-3272" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="151923" y="148913" z="-3232" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="152227" y="148238" z="-3232" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="152913" y="148189" z="-3224" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="153759" y="150661" z="-3448" heading="46372" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="151776" y="150734" z="-3448" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="153357" y="150171" z="-3392" heading="54397" respawnTime="60sec" /> <!-- Chrysocolla -->
-			<npc id="22265" x="153037" y="149796" z="-3368" heading="36566" respawnTime="60sec" /> <!-- Chrysocolla -->
 			<npc id="22266" x="155590" y="154778" z="-3696" heading="30142" respawnTime="60sec" /> <!-- Pythia -->
 			<npc id="22266" x="155327" y="155084" z="-3720" heading="65102" respawnTime="60sec" /> <!-- Pythia -->
 			<npc id="22266" x="155773" y="155972" z="-3704" heading="7490" respawnTime="60sec" /> <!-- Pythia -->
@@ -130,24 +335,6 @@
 			<npc id="22266" x="158918" y="154894" z="-3752" heading="52683" respawnTime="60sec" /> <!-- Pythia -->
 			<npc id="22266" x="158509" y="155127" z="-3752" heading="57941" respawnTime="60sec" /> <!-- Pythia -->
 			<npc id="22266" x="160229" y="154968" z="-3752" heading="14103" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="158498" y="153299" z="-3448" heading="3479" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="160498" y="152390" z="-3488" heading="39740" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="157227" y="152466" z="-3536" heading="18783" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="156976" y="149447" z="-3608" heading="58746" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="155877" y="149126" z="-3704" heading="17719" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="155595" y="150907" z="-3768" heading="30110" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="155581" y="150096" z="-3776" heading="36474" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="156066" y="152186" z="-3632" heading="24127" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="153797" y="147275" z="-3216" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="153921" y="147503" z="-3216" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="154021" y="151132" z="-3512" heading="5927" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="154495" y="149768" z="-3312" heading="8975" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="153247" y="148862" z="-3272" heading="63967" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="152085" y="149117" z="-3256" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="151771" y="148463" z="-3192" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="152175" y="147973" z="-3216" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="152003" y="151040" z="-3480" heading="5090" respawnTime="60sec" /> <!-- Pythia -->
-			<npc id="22266" x="152890" y="149883" z="-3384" heading="14331" respawnTime="60sec" /> <!-- Pythia -->
 			<npc id="22267" x="152864" y="155936" z="-3680" heading="33339" respawnTime="310sec" /> <!-- Dark Water Dragon -->
 			<npc id="22267" x="152487" y="157607" z="-3472" heading="12051" respawnTime="310sec" /> <!-- Dark Water Dragon -->
 			<npc id="22267" x="151248" y="155216" z="-3680" respawnTime="310sec" /> <!-- Dark Water Dragon -->

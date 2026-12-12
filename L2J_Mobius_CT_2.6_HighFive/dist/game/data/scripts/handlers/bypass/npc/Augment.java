@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowVariationCancelWindow;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowVariationMakeWindow;
 
+/**
+ * Handles the bypass logic for the {@code Augment} NPC interaction.<br>
+ * This class manages the transition between different UI windows during the augmentation process.
+ */
 public class Augment implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -35,6 +39,15 @@ public class Augment implements IBypassHandler
 		"Augment"
 	};
 	
+	/**
+	 * Handles the Augment command for players.<br>
+	 * This method checks if the target is an NPC.<br>
+	 * It processes specific numeric arguments to open or close windows.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} instance who executed the command.
+	 * @param target The {@code Creature} being targeted by the player.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -67,6 +80,11 @@ public class Augment implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} objects containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

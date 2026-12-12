@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.holders.PetSkillAcquireHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of pet acquisition data from XML files.<br>
+ * It maps specific conditions to the pets that can be obtained by players.
  * @author Berezkin Nikolay
  */
 public class PetAcquireList implements IXmlReader
@@ -45,11 +47,20 @@ public class PetAcquireList implements IXmlReader
 	
 	private final Map<Integer, List<PetSkillAcquireHolder>> _skills = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code PetAcquireList} class.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected PetAcquireList()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the pet skill data from the XML file.<br>
+	 * This method clears existing skills and parses the {@code data/PetAcquireList.xml} file.<br>
+	 * It logs a message indicating how many skills were loaded or if the system is disabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -66,6 +77,12 @@ public class PetAcquireList implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the skill lists.<br>
+	 * This method reads data from the XML structure and maps it to internal holders.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -106,9 +123,10 @@ public class PetAcquireList implements IXmlReader
 								{
 									final String[] itemIds = itemAttr.split(";");
 									final String[] itemAmounts = itemAmountAttr.split(";");
-									if (itemIds.length == itemAmounts.length)
+									final int idsLength = itemIds.length;
+									if (idsLength == itemAmounts.length)
 									{
-										for (int i = 0; i < itemIds.length; i++)
+										for (int i = 0; i < idsLength; i++)
 										{
 											final int itemId = Integer.parseInt(itemIds[i].trim());
 											final long itemAmount = Long.parseLong(itemAmounts[i].trim());
@@ -132,16 +150,33 @@ public class PetAcquireList implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves a list of skills for a specific pet type.<br>
+	 * This method looks up the {@code type} in the internal skill map.
+	 * @param type The unique identifier for the pet type.
+	 * @return A {@code List} of {@code PetSkillAcquireHolder} objects, or {@code null} if no skills are found.
+	 */
 	public List<PetSkillAcquireHolder> getSkills(int type)
 	{
 		return _skills.get(type);
 	}
 	
+	/**
+	 * Retrieves all skills associated with pets.<br>
+	 * This method returns the internal map of skill holders.
+	 * @return a {@code Map} where the key is the pet type and the value is a {@code List} of {@code PetSkillAcquireHolder}.
+	 */
 	public Map<Integer, List<PetSkillAcquireHolder>> getAllSkills()
 	{
 		return _skills;
 	}
 	
+	/**
+	 * Retrieves the unique special skill ID for a specific pet type.<br>
+	 * This method maps the {@code petType} to its corresponding skill code.
+	 * @param petType The integer identifier of the pet type.
+	 * @return The integer ID of the special skill associated with the given pet type.
+	 */
 	public int getSpecialSkillByType(int petType)
 	{
 		switch (petType)
@@ -177,6 +212,12 @@ public class PetAcquireList implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Provides the global instance of {@code PetAcquireList}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the loaded pet skill data.
+	 * @return The single instance of {@code PetAcquireList}.
+	 */
 	public static PetAcquireList getInstance()
 	{
 		return SingletonHolder.INSTANCE;

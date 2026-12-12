@@ -366,7 +366,7 @@ import quests.Q00661_MakingTheHarvestGroundsSafe.Q00661_MakingTheHarvestGroundsS
 import quests.Q00662_AGameOfCards.Q00662_AGameOfCards;
 import quests.Q00663_SeductiveWhispers.Q00663_SeductiveWhispers;
 import quests.Q00688_DefeatTheElrokianRaiders.Q00688_DefeatTheElrokianRaiders;
-import quests.Q00999_T0Tutorial.Q00999_T0Tutorial;
+import quests.Q00999_Tutorial.Q00999_Tutorial;
 
 /**
  * @author NosBit, Mobius
@@ -720,7 +720,7 @@ public class QuestMasterHandler
 		Q00662_AGameOfCards.class,
 		Q00663_SeductiveWhispers.class,
 		Q00688_DefeatTheElrokianRaiders.class,
-		Q00999_T0Tutorial.class
+		Q00999_Tutorial.class
 	};
 	
 	public static void main(String[] args)

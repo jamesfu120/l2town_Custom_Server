@@ -9,6 +9,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17592" level="1" /> <!-- Appearance Stone: Blue Mackerel - One-handed Sword -->
 		</skills>
@@ -22,6 +23,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17593" level="1" /> <!-- Appearance Stone: Trumpetfish - Dagger -->
 		</skills>
@@ -35,6 +37,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17594" level="1" /> <!-- Appearance Stone: Shark - Two-handed Sword -->
 		</skills>
@@ -48,6 +51,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17595" level="1" /> <!-- Appearance Stone: Squid - Spear -->
 		</skills>
@@ -62,6 +66,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17596" level="1" /> <!-- Appearance Stone: Sea Horse - Two-handed Staff -->
 		</skills>
@@ -75,6 +80,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17597" level="1" /> <!-- Appearance Stone: Lobster - Fist Weapon -->
 		</skills>
@@ -88,6 +94,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17598" level="1" /> <!-- Appearance Stone: Giant Crab - Bow -->
 		</skills>
@@ -101,6 +108,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17599" level="1" /> <!-- Appearance Stone: Crayfish - Crossbow -->
 		</skills>
@@ -114,6 +122,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17600" level="1" /> <!-- Appearance Stone: Starfish - Sigil -->
 		</skills>
@@ -127,6 +136,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17601" level="1" /> <!-- Appearance Stone: Turtle - Shield -->
 		</skills>
@@ -140,6 +150,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17602" level="1" /> <!-- Appearance Stone: Blue Mackerel - Dual Swords -->
 		</skills>

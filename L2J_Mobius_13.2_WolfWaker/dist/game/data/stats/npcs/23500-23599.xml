@@ -254,7 +254,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="480429.5" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="552957" magical="69370" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -329,7 +329,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="480429.5" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="552957" magical="69370" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -408,7 +408,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="480429.5" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="552957" magical="69370" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -481,7 +481,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="480429.5" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="552957" magical="69370" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -561,7 +561,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="520304.6" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -640,7 +640,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="520304.6" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -709,7 +709,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="520304.6" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -780,7 +780,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="520304.6" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -853,7 +853,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="480429.5" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="552957" magical="69370" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -889,7 +889,7 @@
 			<skill id="23708" level="2" /> <!-- Dark Breaker -->
 			<skill id="23709" level="2" /> <!-- Chaos Breaker -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="600" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ATELIA_CLAN</clan>
 			</clanList>
@@ -925,7 +925,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="480429.5" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="552957" magical="69370" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -961,7 +961,7 @@
 			<skill id="23708" level="2" /> <!-- Dark Breaker -->
 			<skill id="23709" level="2" /> <!-- Chaos Breaker -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="600" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ATELIA_CLAN</clan>
 			</clanList>
@@ -997,7 +997,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="520304.6" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -1032,7 +1032,7 @@
 			<skill id="23706" level="2" /> <!-- Dark Fire -->
 			<skill id="23707" level="2" /> <!-- Chaos Fire -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="600" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ATELIA_CLAN</clan>
 			</clanList>
@@ -1068,7 +1068,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="520304.6" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -1103,7 +1103,7 @@
 			<skill id="23706" level="2" /> <!-- Dark Fire -->
 			<skill id="23707" level="2" /> <!-- Chaos Fire -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="600" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ATELIA_CLAN</clan>
 			</clanList>
@@ -1139,7 +1139,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="520304.6" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1175,7 +1175,7 @@
 			<skill id="23708" level="3" /> <!-- Dark Breaker -->
 			<skill id="23709" level="3" /> <!-- Chaos Breaker -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="600" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ATELIA_CLAN</clan>
 			</clanList>
@@ -1211,7 +1211,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="563489" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -1246,7 +1246,7 @@
 			<skill id="23706" level="3" /> <!-- Dark Fire -->
 			<skill id="23707" level="3" /> <!-- Chaos Fire -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="600" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ATELIA_CLAN</clan>
 			</clanList>
@@ -1287,7 +1287,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1328145" hpRegen="11.4" mp="50920" mpRegen="30" />
 			<attack physical="1207441" magical="183861" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="47557" magical="14359" />
+			<defence physical="47557" magical="14359" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1333,7 +1333,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1365,7 +1365,7 @@
 			<skill id="23664" level="1" /> <!-- Holy Blast -->
 			<skill id="23670" level="1" /> <!-- Holy Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -1399,7 +1399,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4043" magical="1637" />
+			<defence physical="4043" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1431,7 +1431,7 @@
 			<skill id="23664" level="1" /> <!-- Holy Blast -->
 			<skill id="23670" level="1" /> <!-- Holy Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -1465,7 +1465,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1498,7 +1498,7 @@
 			<skill id="23663" level="1" /> <!-- Wind Blast -->
 			<skill id="23669" level="1" /> <!-- Wind Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -1532,7 +1532,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1565,7 +1565,7 @@
 			<skill id="23663" level="1" /> <!-- Wind Blast -->
 			<skill id="23669" level="1" /> <!-- Wind Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -1598,7 +1598,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="94599" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="80900" magical="7919" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
@@ -1653,7 +1653,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1686,7 +1686,7 @@
 			<skill id="23663" level="1" /> <!-- Wind Blast -->
 			<skill id="23669" level="1" /> <!-- Wind Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -1727,7 +1727,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1760,7 +1760,7 @@
 			<skill id="23663" level="1" /> <!-- Wind Blast -->
 			<skill id="23669" level="1" /> <!-- Wind Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -1793,7 +1793,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="388323" magical="47516" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2761" magical="1118" />
+			<defence physical="2761" magical="1118" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1842,7 +1842,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="388323" magical="47516" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2761" magical="1118" />
+			<defence physical="2761" magical="1118" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1893,7 +1893,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1926,7 +1926,7 @@
 			<skill id="23666" level="1" /> <!-- Darkness Blast -->
 			<skill id="23672" level="1" /> <!-- Dark Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -1960,7 +1960,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4043" magical="1637" />
+			<defence physical="4043" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -1993,7 +1993,7 @@
 			<skill id="23666" level="1" /> <!-- Darkness Blast -->
 			<skill id="23672" level="1" /> <!-- Dark Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -2027,7 +2027,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="647205" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2062,7 +2062,7 @@
 			<skill id="23668" level="1" /> <!-- Mass Power Slam -->
 			<skill id="23671" level="1" /> <!-- Earth Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -2096,7 +2096,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2130,7 +2130,7 @@
 			<skill id="23668" level="1" /> <!-- Mass Power Slam -->
 			<skill id="23671" level="1" /> <!-- Earth Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -2163,7 +2163,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="94599" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="80900" magical="7919" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
@@ -2218,7 +2218,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2252,7 +2252,7 @@
 			<skill id="23668" level="1" /> <!-- Mass Power Slam -->
 			<skill id="23671" level="1" /> <!-- Earth Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -2292,7 +2292,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2326,7 +2326,7 @@
 			<skill id="23668" level="1" /> <!-- Mass Power Slam -->
 			<skill id="23671" level="1" /> <!-- Earth Defense Down -->
 		</skillList>
-		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>GARDEN_CLAN</clan>
 			</clanList>
@@ -2359,7 +2359,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="388323" magical="47516" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2761" magical="1118" />
+			<defence physical="2761" magical="1118" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2409,7 +2409,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="388323" magical="47516" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2761" magical="1118" />
+			<defence physical="2761" magical="1118" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2461,7 +2461,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="94599" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="80900" magical="7919" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
@@ -2509,7 +2509,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="94599" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="80900" magical="7919" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
@@ -2558,7 +2558,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10245260" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2621,7 +2621,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10245260" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2682,7 +2682,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="16643400" hpRegen="11.4" mp="25460" mpRegen="30" />
 			<attack physical="888220" magical="103583" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4737" magical="1918" />
+			<defence physical="4737" magical="1918" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2725,7 +2725,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10245260" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4043" magical="1637" />
+			<defence physical="4043" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2768,7 +2768,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10245260" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="757976" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2812,7 +2812,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -2872,7 +2872,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -2938,7 +2938,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3004,7 +3004,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3072,7 +3072,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3140,7 +3140,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3204,7 +3204,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3268,7 +3268,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -3334,7 +3334,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="160" />
@@ -3397,7 +3397,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="181682" hpRegen="11.8" mp="2546" mpRegen="30" />
 			<attack physical="46075" magical="4293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4722" magical="3238" />
+			<defence physical="4722" magical="3238" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="140" />
@@ -3454,7 +3454,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1142455.14738582" hpRegen="3196.73550601444" mp="50148" mpRegen="30" />
 			<attack physical="1006201" magical="153218" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="39631" magical="11966" />
+			<defence physical="39631" magical="11966" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3504,7 +3504,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1713682.72107872" hpRegen="3196.73550601444" mp="50148" mpRegen="30" />
 			<attack physical="1006201" magical="153218" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="39631" magical="11966" />
+			<defence physical="39631" magical="11966" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3547,7 +3547,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="638514.437324064" hpRegen="3661.30206196195" mp="49380" mpRegen="30" />
 			<attack physical="838501" magical="127682" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="33026" magical="9972" />
+			<defence physical="33026" magical="9972" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3591,7 +3591,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="109188.4" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="552957" magical="69370" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3641,7 +3641,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="824743.4" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4043" magical="1637" />
+			<defence physical="4043" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="190" />
@@ -3684,7 +3684,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="824743.4" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4043" magical="1637" />
+			<defence physical="4043" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -3728,7 +3728,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="824743.4" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="430668" magical="90519" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="3517" magical="1637" />
+			<defence physical="3517" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="30" />
 				<run ground="190" />
@@ -3771,7 +3771,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="824743.4" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="190" />
@@ -3814,7 +3814,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="824743.4" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="28" />
 				<run ground="190" />
@@ -3866,7 +3866,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="58233" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="69119" magical="6936" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3924,7 +3924,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3984,7 +3984,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="58233" hpRegen="11.4" mp="24308" mpRegen="30" />
 			<attack physical="69119" magical="6936" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2949" magical="1194" />
+			<defence physical="2949" magical="1194" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4040,7 +4040,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="809007" magical="79194" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3452" magical="1398" />
+			<defence physical="3452" magical="1398" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -4101,7 +4101,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="63066" hpRegen="11.4" mp="24690" mpRegen="30" />
 			<attack physical="80900" magical="7919" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2416" magical="1817" />
+			<defence physical="2416" magical="1817" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />

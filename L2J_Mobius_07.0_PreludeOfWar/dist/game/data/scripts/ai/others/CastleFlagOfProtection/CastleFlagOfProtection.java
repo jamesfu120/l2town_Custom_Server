@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Castle Flag of Protection AI.
+ * This class handles the artificial intelligence for the {@code CastleFlagOfProtection} entity.<br>
+ * It defines the behaviors and logic required for this specific script to function within the game world.
  * @author CostyKiller
  */
 public class CastleFlagOfProtection extends Script
@@ -42,11 +43,22 @@ public class CastleFlagOfProtection extends Script
 	private static final int FLAG_RUNE = 36748; // 8 Rune Castle
 	private static final int FLAG_SCHUTTGART = 36749; // 9 Schuttgart Castle
 	
+	/**
+	 * Private constructor for the {@code CastleFlagOfProtection} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private CastleFlagOfProtection()
 	{
 		addFirstTalkId(FLAG_GLUDIO, FLAG_DION, FLAG_GIRAN, FLAG_OREN, FLAG_ADEN, FLAG_INNADRIL, FLAG_GODDARD, FLAG_RUNE, FLAG_SCHUTTGART);
 	}
 	
+	/**
+	 * Determines the correct HTML text to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks the quest state of the {@code Player} to decide which dialogue file to use.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} containing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -64,6 +76,11 @@ public class CastleFlagOfProtection extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code CastleFlagOfProtection} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleFlagOfProtection();

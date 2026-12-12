@@ -24,7 +24,7 @@ import org.l2jmobius.gameserver.config.FloodProtectorConfig;
 import org.l2jmobius.gameserver.network.GameClient;
 
 /**
- * Collection of flood protectors for single player.
+ * Holds the per-player collection of flood protectors guarding individual client actions.
  * @author fordfrog, Mobius
  */
 public class FloodProtectors
@@ -46,8 +46,8 @@ public class FloodProtectors
 	private final FloodProtectorAction _playerAction;
 	
 	/**
-	 * Creates new instance of FloodProtectors.
-	 * @param client game client for which the collection of flood protectors is being created.
+	 * Creates flood protector actions for a client.
+	 * @param client client these protectors guard
 	 */
 	public FloodProtectors(GameClient client)
 	{
@@ -68,76 +68,136 @@ public class FloodProtectors
 		_playerAction = new FloodProtectorAction(client, FloodProtectorConfig.FLOOD_PROTECTOR_PLAYER_ACTION);
 	}
 	
+	/**
+	 * Indicates whether using an item is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canUseItem()
 	{
 		return _useItem.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether rolling dice is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canRollDice()
 	{
 		return _rollDice.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether using a pet summon item is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canUsePetSummonItem()
 	{
 		return _itemPetSummon.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether using hero voice is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canUseHeroVoice()
 	{
 		return _heroVoice.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether using global chat is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canUseGlobalChat()
 	{
 		return _globalChat.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether changing subclass is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canChangeSubclass()
 	{
 		return _subclass.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether dropping an item is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canDropItem()
 	{
 		return _dropItem.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether using a server bypass is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canUseServerBypass()
 	{
 		return _serverBypass.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether using multi-sell is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canUseMultiSell()
 	{
 		return _multiSell.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether performing a transaction is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canPerformTransaction()
 	{
 		return _transaction.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether manufacturing is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canManufacture()
 	{
 		return _manufacture.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether sending mail is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canSendMail()
 	{
 		return _sendMail.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether selecting a character is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canSelectCharacter()
 	{
 		return _characterSelect.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether using the item auction is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canUseItemAuction()
 	{
 		return _itemAuction.canPerformAction();
 	}
 	
+	/**
+	 * Indicates whether performing a general player action is currently permitted.
+	 * @return {@code true} if permitted, {@code false} otherwise
+	 */
 	public boolean canPerformPlayerAction()
 	{
 		return _playerAction.canPerformAction();

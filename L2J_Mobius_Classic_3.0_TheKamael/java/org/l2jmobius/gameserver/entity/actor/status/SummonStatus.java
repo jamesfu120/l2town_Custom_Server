@@ -27,19 +27,45 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.Duel;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Represents the status effects and properties specific to {@code Summon} entities.<br>
+ * This class handles how summons interact with game mechanics and player actions.
+ */
 public class SummonStatus extends PlayableStatus
 {
+	/**
+	 * Creates a new {@code SummonStatus} instance.<br>
+	 * This constructor links the status to a specific {@code Summon}.
+	 * @param activeChar The {@code Summon} character associated with this status.
+	 */
 	public SummonStatus(Summon activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Reduces the health points of the summon.<br>
+	 * This method updates the current HP based on a specific amount.<br>
+	 * It also records which creature caused the damage.
+	 * @param value The amount of health to subtract.
+	 * @param attacker The {@code Creature} that performed the attack.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker)
 	{
 		reduceHp(value, attacker, true, false, false);
 	}
 	
+	/**
+	 * Reduces the health of the summon and handles damage transfer to the owner or party.<br>
+	 * This method checks for duel status and calculates shared damage based on stats.<br>
+	 * It also manages CP reduction if the transferred damage exceeds available CP.
+	 * @param amount The amount of damage to apply.
+	 * @param attacker The creature performing the attack.
+	 * @param awake Whether the summon is currently awake.
+	 * @param isDOT Whether this damage is from a Damage Over Time effect.
+	 * @param isHPConsumption Whether this damage is caused by HP consumption.
+	 */
 	@Override
 	public void reduceHp(double amount, Creature attacker, boolean awake, boolean isDOT, boolean isHPConsumption)
 	{
@@ -50,14 +76,15 @@ public class SummonStatus extends PlayableStatus
 		}
 		
 		final Player attackerPlayer = attacker.asPlayer();
-		if ((attackerPlayer != null) && ((summon.getOwner() == null) || (summon.getOwner().getDuelId() != attackerPlayer.getDuelId())))
+		final Player summonOwner = summon.getOwner();
+		if ((attackerPlayer != null) && ((summonOwner == null) || (summonOwner.getDuelId() != attackerPlayer.getDuelId())))
 		{
 			attackerPlayer.setDuelState(Duel.DUELSTATE_INTERRUPTED);
 		}
 		
 		double value = amount;
 		final Player caster = summon.getTransferingDamageTo();
-		if (summon.getOwner().getParty() != null)
+		if ((summonOwner != null) && (summonOwner.getParty() != null))
 		{
 			if ((caster != null) && LocationUtil.checkIfInRange(1000, summon, caster, true) && !caster.isDead() && summon.getParty().getMembers().contains(caster))
 			{
@@ -91,7 +118,7 @@ public class SummonStatus extends PlayableStatus
 				}
 			}
 		}
-		else if ((caster != null) && (caster == summon.getOwner()) && LocationUtil.checkIfInRange(1000, summon, caster, true) && !caster.isDead()) // When no party, transfer only to owner (caster).
+		else if ((caster != null) && (caster == summonOwner) && LocationUtil.checkIfInRange(1000, summon, caster, true) && !caster.isDead()) // When no party, transfer only to owner (caster).
 		{
 			int transferDmg = ((int) value * (int) summon.getStat().getValue(Stat.TRANSFER_DAMAGE_TO_PLAYER, 0)) / 100;
 			transferDmg = Math.min((int) caster.getCurrentHp() - 1, transferDmg);
@@ -114,6 +141,11 @@ public class SummonStatus extends PlayableStatus
 		super.reduceHp(value, attacker, awake, isDOT, isHPConsumption);
 	}
 	
+	/**
+	 * Retrieves the active character associated with this status.<br>
+	 * This method returns the {@code Summon} object.
+	 * @return the current {@code Summon} entity.
+	 */
 	@Override
 	public Summon getActiveChar()
 	{

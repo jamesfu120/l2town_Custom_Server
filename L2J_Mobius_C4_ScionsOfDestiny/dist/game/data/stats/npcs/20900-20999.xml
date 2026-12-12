@@ -1414,9 +1414,9 @@
 			<param name="MoveAroundSocial1" value="50" />
 			<param name="MoveAroundSocial2" value="60" />
 			<minions name="Privates">
-				<npc id="20936" count="1" respawnTime="300" weightPoint="1" /> <!-- Tanor Silenos -->
-				<npc id="20937" count="1" respawnTime="300" weightPoint="1" /> <!-- Tanor Silenos Grunt -->
-				<npc id="20938" count="1" respawnTime="300" weightPoint="1" /> <!-- Tanor Silenos Scout -->
+				<npc id="20936" count="1" respawnTime="0" weightPoint="1" /> <!-- Tanor Silenos -->
+				<npc id="20937" count="1" respawnTime="0" weightPoint="1" /> <!-- Tanor Silenos Grunt -->
+				<npc id="20938" count="1" respawnTime="0" weightPoint="1" /> <!-- Tanor Silenos Scout -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -1936,7 +1936,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4067" level="5" /> <!-- NPC Mortal Blow -->
 		</parameters>
-		<race>GIANT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="3448" sp="267" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2011,11 +2011,11 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<minions name="Privates">
 				<npc id="20945" count="2" respawnTime="0" weightPoint="1" /> <!-- Cadeine -->
-				<npc id="20946" count="2" respawnTime="0" weightPoint="1" /> <!-- Sanhidro -->
+				<npc id="20946" count="1" respawnTime="0" weightPoint="1" /> <!-- Sanhidro -->
 			</minions>
 			<skill name="PhysicalSpecial" id="4032" level="5" /> <!-- NPC Strike -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<acquire exp="3718" sp="296" />
@@ -2162,7 +2162,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="5" /> <!-- NPC Strike -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="157" /> <!-- rhand: Spiked Club -->
 		<acquire exp="4350" sp="367" />
@@ -2235,12 +2235,12 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 			<minions name="Privates">
-				<npc id="20948" count="2" respawnTime="0" weightPoint="1" /> <!-- Bartal -->
+				<npc id="20948" count="1" respawnTime="0" weightPoint="1" /> <!-- Bartal -->
 				<npc id="20949" count="2" respawnTime="0" weightPoint="1" /> <!-- Luminun -->
 			</minions>
 			<skill name="PhysicalSpecial" id="4073" level="6" /> <!-- Stun -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="160" /> <!-- rhand: Battle Axe -->
 		<acquire exp="4683" sp="406" />
@@ -2469,7 +2469,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<minions name="Privates">
 				<npc id="20951" count="2" respawnTime="0" weightPoint="1" /> <!-- Pobby's Maid -->
-				<npc id="20952" count="2" respawnTime="0" weightPoint="1" /> <!-- Pobby Escort -->
+				<npc id="20952" count="1" respawnTime="0" weightPoint="1" /> <!-- Pobby Escort -->
 			</minions>
 			<skill name="PhysicalSpecial" id="4073" level="5" /> <!-- Stun -->
 		</parameters>
@@ -2696,8 +2696,8 @@
 			<param name="MoveAroundSocial1" value="215" />
 			<param name="MoveAroundSocial2" value="215" />
 			<minions name="Privates">
-				<npc id="20954" count="1" max="2" respawnTime="0" /> <!-- Hungry Corpse -->
-				<npc id="20955" count="1" max="2" respawnTime="0" /> <!-- Ghost War -->
+				<npc id="20954" count="2" respawnTime="0" /> <!-- Hungry Corpse -->
+				<npc id="20955" count="2" respawnTime="0" /> <!-- Ghost War -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -2928,8 +2928,8 @@
 			<param name="MoveAroundSocial1" value="110" />
 			<param name="MoveAroundSocial2" value="110" />
 			<minions name="Privates">
-				<npc id="20957" count="1" max="2" respawnTime="0" /> <!-- Nihil Invader -->
-				<npc id="20958" count="1" max="2" respawnTime="0" /> <!-- Death Blade -->
+				<npc id="20957" count="2" respawnTime="0" /> <!-- Nihil Invader -->
+				<npc id="20958" count="2" respawnTime="0" /> <!-- Death Blade -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -3237,7 +3237,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="20960" count="1" max="1" respawnTime="0" /> <!-- Bloody Ghost -->
+				<npc id="20960" count="2" respawnTime="0" /> <!-- Bloody Ghost -->
 				<npc id="20961" count="1" max="1" respawnTime="0" /> <!-- Bloody Knight -->
 				<npc id="20962" count="1" max="1" respawnTime="0" /> <!-- Bloody Priest -->
 			</minions>
@@ -3327,7 +3327,7 @@
 		<acquire exp="6757" sp="670" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
-			<attack physical="688.86373" magical="470.40463" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
 			<speed>
 				<walk ground="23" />
@@ -3387,7 +3387,7 @@
 			<height normal="31" grown="37.5" />
 		</collision>
 	</npc>
-	<npc id="20965" level="72" type="Monster" name="Chimera Piece">
+	<npc id="20965" level="73" type="Monster" name="Chimera Piece">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3403,7 +3403,7 @@
 		<acquire exp="7391" sp="730" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2586.66898" hpRegen="8.5" mp="1442.4" mpRegen="3" />
-			<attack physical="752.73928" magical="514.02335" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="752.73928" magical="514.02335" random="50" critical="1" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="310.02959" magical="226.8662" />
 			<speed>
 				<walk ground="80" />
@@ -3454,8 +3454,8 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="34" />
-			<height normal="28" />
+			<radius normal="13" />
+			<height normal="22" />
 		</collision>
 	</npc>
 	<npc id="20966" level="74" type="Monster" name="Black Shadow">
@@ -3464,8 +3464,8 @@
 			<param name="MoveAroundSocial1" value="60" />
 			<param name="MoveAroundSocial2" value="60" />
 			<minions name="Privates">
-				<npc id="20964" count="1" max="2" respawnTime="0" /> <!-- Huge Footmark -->
-				<npc id="20965" count="1" max="2" respawnTime="0" /> <!-- Chimera Piece -->
+				<npc id="20964" count="2" respawnTime="0" /> <!-- Huge Footmark -->
+				<npc id="20965" count="2" respawnTime="0" /> <!-- Chimera Piece -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -3478,7 +3478,7 @@
 		<acquire exp="7747" sp="808" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2632.19636" hpRegen="8.5" mp="1475" mpRegen="3" />
-			<attack physical="773.81598" magical="528.41601" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="773.81598" magical="528.41601" random="30" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="314.65987" magical="230.25444" />
 			<speed>
 				<walk ground="80" />
@@ -3531,8 +3531,8 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="30" />
-			<height normal="100" />
+			<radius normal="15" />
+			<height normal="35" />
 		</collision>
 	</npc>
 	<npc id="20967" level="76" type="Monster" name="Past Creature">
@@ -3547,7 +3547,7 @@
 		<acquire exp="8010" sp="856" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2758.05923328" hpRegen="8.5" mp="1540.8" mpRegen="3" />
-			<attack physical="824.422073095" magical="562.9734023" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="824.422073095" magical="562.9734023" random="30" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="323.78455" magical="236.93149" />
 			<speed>
 				<walk ground="80" />
@@ -3612,7 +3612,7 @@
 		<acquire exp="7791" sp="853" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="27" />
@@ -3671,14 +3671,14 @@
 			<height normal="35" grown="41.5" />
 		</collision>
 	</npc>
-	<npc id="20969" level="79" type="Monster" name="Giant's Shadow">
+	<npc id="20969" level="78" type="Monster" name="Giant's Shadow">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
 			<param name="MoveAroundSocial2" value="120" />
 			<minions name="Privates">
-				<npc id="20967" count="1" max="2" respawnTime="0" /> <!-- Past Creature -->
-				<npc id="20968" count="1" max="2" respawnTime="0" /> <!-- Nonexistent Man -->
+				<npc id="20967" count="2" respawnTime="0" /> <!-- Past Creature -->
+				<npc id="20968" count="2" respawnTime="0" /> <!-- Nonexistent Man -->
 			</minions>
 		</parameters>
 		<race>GIANT</race>
@@ -3687,7 +3687,7 @@
 		<acquire exp="6357" sp="723" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="12" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="80" />
@@ -3740,7 +3740,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="21" />
+			<radius normal="50" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -3761,7 +3761,7 @@
 		<acquire exp="5457" sp="561" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2586.66898" hpRegen="8.5" mp="1442.4" mpRegen="3" />
-			<attack physical="752.73928" magical="514.02335" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="66" width="120" />
+			<attack physical="752.73928" magical="514.02335" random="30" critical="4" accuracy="5" attackSpeed="253" type="POLE" range="40" distance="66" width="120" />
 			<defence physical="310.02959" magical="226.8662" />
 			<speed>
 				<walk ground="15" />
@@ -3809,7 +3809,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="21" />
+			<radius normal="50" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -3830,7 +3830,7 @@
 		<acquire exp="7801" sp="823" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="66" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="POLE" range="40" distance="66" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="15" />
@@ -3876,7 +3876,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="21" />
+			<radius normal="50" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -3899,7 +3899,7 @@
 		<acquire exp="5485" sp="579" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="66" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="50" critical="1" accuracy="9" attackSpeed="253" type="POLE" range="40" distance="66" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="15" />
@@ -3949,7 +3949,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="21" />
+			<radius normal="50" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -3959,7 +3959,7 @@
 			<param name="MoveAroundSocial1" value="110" />
 			<param name="MoveAroundSocial2" value="110" />
 			<minions name="Privates">
-				<npc id="20970" count="1" max="1" respawnTime="0" /> <!-- Soldier of Ancient Times -->
+				<npc id="20970" count="2" respawnTime="0" /> <!-- Soldier of Ancient Times -->
 				<npc id="20971" count="1" max="1" respawnTime="0" /> <!-- Warrior of Ancient Times -->
 				<npc id="20972" count="1" max="1" respawnTime="0" /> <!-- Shaman of Ancient Times -->
 			</minions>
@@ -3970,7 +3970,7 @@
 		<acquire exp="8479" sp="918" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="66" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="POLE" range="40" distance="66" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="15" />
@@ -4032,7 +4032,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="21" />
+			<radius normal="50" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -4042,8 +4042,8 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="80" />
 			<minions name="Privates">
-				<npc id="20976" count="1" max="2" respawnTime="0" /> <!-- Spiteful Soul Fighter -->
-				<npc id="20975" count="1" max="2" respawnTime="0" /> <!-- Spiteful Soul Wizard -->
+				<npc id="20976" count="3" respawnTime="0" /> <!-- Spiteful Soul Fighter -->
+				<npc id="20975" count="2" respawnTime="0" /> <!-- Spiteful Soul Wizard -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -5236,7 +5236,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4067" level="3" /> <!-- NPC Mortal Blow -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="182" /> <!-- rhand: Doom Hammer -->
 		<acquire exp="2749" sp="171" />
@@ -5309,7 +5309,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="MagicHeal" id="4097" level="3" /> <!-- NPC Chant of Life -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="128" /> <!-- rhand: Knight's Sword -->
 		<acquire exp="2609" sp="163" />
@@ -5379,7 +5379,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4073" level="4" /> <!-- Stun -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="5131" /> <!-- rhand: Parhit Staff -->
 		<acquire exp="10278" sp="714" />
@@ -5453,7 +5453,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4067" level="4" /> <!-- NPC Mortal Blow -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="5128" /> <!-- rhand: Crokian Blade -->
 		<acquire exp="9200" sp="630" />
@@ -5521,7 +5521,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<skill name="PhysicalSpecial" id="4228" level="4" /> <!-- NPC Double Dagger Attack -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="5127" /> <!-- rhand: Dailaon Knife -->
 		<acquire exp="9762" sp="668" />

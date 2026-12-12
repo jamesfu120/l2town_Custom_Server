@@ -25,12 +25,23 @@ import org.l2jmobius.gameserver.entity.actor.holders.creature.VehiclePathPoint;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends a list of teleport points for an airship to the client.<br>
+ * It is used to synchronize navigation data for vehicle movement.
+ */
 public class ExAirShipTeleportList extends ServerPacket
 {
 	private final int _dockId;
 	private final VehiclePathPoint[][] _teleports;
 	private final int[] _fuelConsumption;
 	
+	/**
+	 * Creates a new {@code ExAirShipTeleportList} packet.<br>
+	 * This constructor initializes the teleport data for an airship dock.
+	 * @param dockId The unique identifier for the dock.
+	 * @param teleports A 2D array of {@code VehiclePathPoint} objects representing teleport locations.
+	 * @param fuelConsumption An array of integers representing the fuel cost for each teleport.
+	 */
 	public ExAirShipTeleportList(int dockId, VehiclePathPoint[][] teleports, int[] fuelConsumption)
 	{
 		_dockId = dockId;

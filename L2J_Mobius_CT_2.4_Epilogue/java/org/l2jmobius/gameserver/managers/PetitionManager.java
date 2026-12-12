@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Petition Manager
+ * Manages the lifecycle and logic of player petitions.<br>
+ * This class handles creating, updating, and processing {@code Petition} objects within the game world.
  * @author Tempy
  */
 public class PetitionManager
@@ -47,12 +48,21 @@ public class PetitionManager
 	private final Map<Integer, Petition> _pendingPetitions;
 	private final Map<Integer, Petition> _completedPetitions;
 	
+	/**
+	 * Initializes the {@code PetitionManager}.<br>
+	 * This constructor sets up the internal maps for pending and completed petitions.
+	 */
 	protected PetitionManager()
 	{
 		_pendingPetitions = new HashMap<>();
 		_completedPetitions = new HashMap<>();
 	}
 	
+	/**
+	 * Removes all entries from the completed petitions collection.<br>
+	 * This method clears the internal storage of finished petitions.<br>
+	 * It logs the number of pending petitions remaining after the clear operation.
+	 */
 	public void clearCompletedPetitions()
 	{
 		final int numPetitions = _pendingPetitions.size();
@@ -60,6 +70,11 @@ public class PetitionManager
 		LOGGER.info(getClass().getSimpleName() + ": Completed petition data cleared. " + numPetitions + " petitions removed.");
 	}
 	
+	/**
+	 * Removes all items from the pending petition queue.<br>
+	 * This method clears the internal map of active petitions.<br>
+	 * It logs the number of petitions that were removed.
+	 */
 	public void clearPendingPetitions()
 	{
 		final int numPetitions = _pendingPetitions.size();
@@ -67,6 +82,14 @@ public class PetitionManager
 		LOGGER.info(getClass().getSimpleName() + ": Pending petition queue cleared. " + numPetitions + " petitions removed.");
 	}
 	
+	/**
+	 * Accepts a pending petition for an administrator.<br>
+	 * This method updates the petition state to {@code IN_PROCESS}.<br>
+	 * It sends confirmation messages to both the petitioner and the responder.
+	 * @param respondingAdmin The {@code Player} who is accepting the petition.
+	 * @param petitionId The unique identifier of the petition.
+	 * @return {@code true} if the petition was successfully accepted, otherwise {@code false}.
+	 */
 	public boolean acceptPetition(Player respondingAdmin, int petitionId)
 	{
 		if (!isValidPetition(petitionId))
@@ -101,16 +124,24 @@ public class PetitionManager
 		return true;
 	}
 	
+	/**
+	 * Cancels a petition currently in progress for the given player.<br>
+	 * This method checks if the {@code Player} is either the petitioner or the responder.<br>
+	 * It then updates the petition state to a cancelled status.
+	 * @param player The {@code Player} who wants to cancel their active petition.
+	 * @return {@code true} if the petition was successfully cancelled, otherwise {@code false}.
+	 */
 	public boolean cancelActivePetition(Player player)
 	{
 		for (Petition currPetition : _pendingPetitions.values())
 		{
-			if ((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == player.getObjectId()))
+			final int objectId = player.getObjectId();
+			if ((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == objectId))
 			{
 				return (currPetition.endPetitionConsultation(PetitionState.PETITIONER_CANCEL));
 			}
 			
-			if ((currPetition.getResponder() != null) && (currPetition.getResponder().getObjectId() == player.getObjectId()))
+			if ((currPetition.getResponder() != null) && (currPetition.getResponder().getObjectId() == objectId))
 			{
 				return (currPetition.endPetitionConsultation(PetitionState.RESPONDER_CANCEL));
 			}
@@ -119,6 +150,12 @@ public class PetitionManager
 		return false;
 	}
 	
+	/**
+	 * This method checks for any pending petitions belonging to a specific player.<br>
+	 * If a petition is found, it sends all associated log messages to the {@code Player}.<br>
+	 * The check only proceeds if the {@code petitioner} object is not {@code null}.
+	 * @param petitioner The {@code Player} who may have an active petition.
+	 */
 	public void checkPetitionMessages(Player petitioner)
 	{
 		if (petitioner != null)
@@ -143,6 +180,13 @@ public class PetitionManager
 		}
 	}
 	
+	/**
+	 * Ends an active petition for a specific player.<br>
+	 * This method checks if the {@code Player} is a GM and has an active pending petition.<br>
+	 * If found, it marks the petition as {@code PetitionState.COMPLETED}.
+	 * @param player The {@code Player} who is currently responding to a petition.
+	 * @return {@code true} if the petition was successfully ended, otherwise {@code false}.
+	 */
 	public boolean endActivePetition(Player player)
 	{
 		if (!player.isGM())
@@ -166,21 +210,42 @@ public class PetitionManager
 		return false;
 	}
 	
+	/**
+	 * Retrieves all petitions that have been finished.<br>
+	 * This method returns the internal collection of completed items.
+	 * @return A {@code Map} where the key is an {@code Integer} ID and the value is a {@code Petition}.
+	 */
 	public Map<Integer, Petition> getCompletedPetitions()
 	{
 		return _completedPetitions;
 	}
 	
+	/**
+	 * Retrieves all petitions that are currently pending.
+	 * @return A {@code Map} where the key is an {@code Integer} ID and the value is a {@code Petition} object.
+	 */
 	public Map<Integer, Petition> getPendingPetitions()
 	{
 		return _pendingPetitions;
 	}
 	
+	/**
+	 * Retrieves the total number of petitions currently waiting for a response.<br>
+	 * This method counts all entries in the {@code _pendingPetitions} map.
+	 * @return The count of pending petitions as an {@code int}.
+	 */
 	public int getPendingPetitionCount()
 	{
 		return _pendingPetitions.size();
 	}
 	
+	/**
+	 * Calculates the total number of petitions associated with a specific player.<br>
+	 * This includes both pending and completed petitions.<br>
+	 * If the provided {@code Player} is {@code null}, it returns 0.
+	 * @param player The {@code Player} to check for petition counts.
+	 * @return The total count of petitions for the given player.
+	 */
 	public int getPlayerTotalPetitionCount(Player player)
 	{
 		if (player == null)
@@ -189,6 +254,7 @@ public class PetitionManager
 		}
 		
 		int petitionCount = 0;
+		final int objectId = player.getObjectId();
 		for (Petition currPetition : _pendingPetitions.values())
 		{
 			if (currPetition == null)
@@ -196,7 +262,7 @@ public class PetitionManager
 				continue;
 			}
 			
-			if ((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == player.getObjectId()))
+			if ((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == objectId))
 			{
 				petitionCount++;
 			}
@@ -209,7 +275,7 @@ public class PetitionManager
 				continue;
 			}
 			
-			if ((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == player.getObjectId()))
+			if ((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == objectId))
 			{
 				petitionCount++;
 			}
@@ -218,6 +284,11 @@ public class PetitionManager
 		return petitionCount;
 	}
 	
+	/**
+	 * Checks if any petition is currently being processed.<br>
+	 * It iterates through all pending petitions to find one in the {@code IN_PROCESS} state.
+	 * @return {@code true} if at least one petition is in progress, otherwise {@code false}.
+	 */
 	public boolean isPetitionInProcess()
 	{
 		for (Petition currPetition : _pendingPetitions.values())
@@ -236,15 +307,29 @@ public class PetitionManager
 		return false;
 	}
 	
+	/**
+	 * Checks if a specific petition is currently being processed.<br>
+	 * It verifies the petition exists and checks its current state.
+	 * @param petitionId The unique identifier of the petition to check.
+	 * @return {@code true} if the petition is in the {@code IN_PROCESS} state, otherwise {@code false}.
+	 */
 	public boolean isPetitionInProcess(int petitionId)
 	{
 		return isValidPetition(petitionId) && (_pendingPetitions.get(petitionId).getState() == PetitionState.IN_PROCESS);
 	}
 	
+	/**
+	 * Checks if a specific player is currently involved in an active petition.<br>
+	 * This method returns {@code true} if the player is either the petitioner or the responder.<br>
+	 * It only considers petitions that are currently in the {@code IN_PROCESS} state.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the player is part of a consultation, otherwise {@code false}.
+	 */
 	public boolean isPlayerInConsultation(Player player)
 	{
 		if (player != null)
 		{
+			final int objectId = player.getObjectId();
 			for (Petition currPetition : _pendingPetitions.values())
 			{
 				if ((currPetition == null) || (currPetition.getState() != PetitionState.IN_PROCESS))
@@ -252,7 +337,7 @@ public class PetitionManager
 					continue;
 				}
 				
-				if (((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == player.getObjectId())) || ((currPetition.getResponder() != null) && (currPetition.getResponder().getObjectId() == player.getObjectId())))
+				if (((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == objectId)) || ((currPetition.getResponder() != null) && (currPetition.getResponder().getObjectId() == objectId)))
 				{
 					return true;
 				}
@@ -262,11 +347,23 @@ public class PetitionManager
 		return false;
 	}
 	
+	/**
+	 * Checks if the petitioning system is enabled.<br>
+	 * This value is retrieved from {@code PlayerConfig}.
+	 * @return {@code true} if petitioning is allowed, {@code false} otherwise.
+	 */
 	public boolean isPetitioningAllowed()
 	{
 		return PlayerConfig.PETITIONING_ALLOWED;
 	}
 	
+	/**
+	 * Checks if a specific player has an active pending petition.<br>
+	 * This method iterates through all current petitions to find a match.<br>
+	 * It returns {@code true} if the player is found as a petitioner.
+	 * @param petitioner The {@code Player} object to check.
+	 * @return {@code true} if a petition is pending, otherwise {@code false}.
+	 */
 	public boolean isPlayerPetitionPending(Player petitioner)
 	{
 		if (petitioner != null)
@@ -288,11 +385,24 @@ public class PetitionManager
 		return false;
 	}
 	
+	/**
+	 * Checks if a petition is currently pending.<br>
+	 * It verifies if the {@code petitionId} exists in the pending map.
+	 * @param petitionId The unique identifier of the petition to check.
+	 * @return {@code true} if the petition is pending, {@code false} otherwise.
+	 */
 	private boolean isValidPetition(int petitionId)
 	{
 		return _pendingPetitions.containsKey(petitionId);
 	}
 	
+	/**
+	 * Rejects a pending petition and assigns the admin as the responder.<br>
+	 * This method updates the {@code Petition} state to rejected.
+	 * @param respondingAdmin The {@code Player} who is rejecting the petition.
+	 * @param petitionId The unique identifier of the petition to reject.
+	 * @return {@code true} if the petition was successfully rejected, {@code false} otherwise.
+	 */
 	public boolean rejectPetition(Player respondingAdmin, int petitionId)
 	{
 		if (!isValidPetition(petitionId))
@@ -310,11 +420,21 @@ public class PetitionManager
 		return currPetition.endPetitionConsultation(PetitionState.RESPONDER_REJECT);
 	}
 	
+	/**
+	 * Sends a message to both the petitioner and responder of an active petition.<br>
+	 * This method identifies if the {@code Player} is involved in any pending petitions.<br>
+	 * It logs the message and sends it as a {@code CreatureSay} packet.
+	 * @param player The {@code Player} who is sending the message.
+	 * @param messageText The content of the message to be sent.
+	 * @return {@code true} if the message was successfully sent, or {@code false} otherwise.
+	 */
 	public boolean sendActivePetitionMessage(Player player, String messageText)
 	{
 		// if (!isPlayerInConsultation(player))
 		// return false;
 		CreatureSay cs;
+		final int objectId = player.getObjectId();
+		final String playerName = player.getName();
 		for (Petition currPetition : _pendingPetitions.values())
 		{
 			if (currPetition == null)
@@ -322,9 +442,9 @@ public class PetitionManager
 				continue;
 			}
 			
-			if ((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == player.getObjectId()))
+			if ((currPetition.getPetitioner() != null) && (currPetition.getPetitioner().getObjectId() == objectId))
 			{
-				cs = new CreatureSay(player, ChatType.PETITION_PLAYER, player.getName(), messageText);
+				cs = new CreatureSay(player, ChatType.PETITION_PLAYER, playerName, messageText);
 				currPetition.addLogMessage(cs);
 				
 				currPetition.sendResponderPacket(cs);
@@ -332,9 +452,9 @@ public class PetitionManager
 				return true;
 			}
 			
-			if ((currPetition.getResponder() != null) && (currPetition.getResponder().getObjectId() == player.getObjectId()))
+			if ((currPetition.getResponder() != null) && (currPetition.getResponder().getObjectId() == objectId))
 			{
-				cs = new CreatureSay(player, ChatType.PETITION_GM, player.getName(), messageText);
+				cs = new CreatureSay(player, ChatType.PETITION_GM, playerName, messageText);
 				currPetition.addLogMessage(cs);
 				
 				currPetition.sendResponderPacket(cs);
@@ -346,6 +466,12 @@ public class PetitionManager
 		return false;
 	}
 	
+	/**
+	 * Sends a list of all currently pending petitions to the specified player.<br>
+	 * This method generates an HTML message containing details like submission time, petitioner name, and petition type.<br>
+	 * It also includes buttons for viewing or rejecting petitions if they are not currently in process.
+	 * @param player The {@code Player} who will receive the petition list packet.
+	 */
 	public void sendPendingPetitionList(Player player)
 	{
 		final StringBuilder htmlContent = new StringBuilder(600 + (_pendingPetitions.size() * 300));
@@ -374,13 +500,15 @@ public class PetitionManager
 			htmlContent.append("<tr><td width=\"130\">");
 			if (currPetition.getState() != PetitionState.IN_PROCESS)
 			{
-				htmlContent.append("<table width=\"130\" cellpadding=\"2\"><tr><td><button value=\"View\" action=\"bypass -h admin_view_petition " + currPetition.getId() + "\" width=\"50\" height=\"21\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td><td><button value=\"Reject\" action=\"bypass -h admin_reject_petition " + currPetition.getId() + "\" width=\"50\" height=\"21\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr></table>");
+				final int currPetitionId = currPetition.getId();
+				htmlContent.append("<table width=\"130\" cellpadding=\"2\"><tr><td><button value=\"View\" action=\"bypass -h admin_view_petition " + currPetitionId + "\" width=\"50\" height=\"21\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td><td><button value=\"Reject\" action=\"bypass -h admin_reject_petition " + currPetitionId + "\" width=\"50\" height=\"21\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr></table>");
 			}
 			else
 			{
 				htmlContent.append("<font color=\"" + (currPetition.getResponder().isOnline() ? "00FF00" : "999999") + "\">" + currPetition.getResponder().getName() + "</font>");
 			}
-			htmlContent.append("</td>" + currPetition.getTypeAsString() + "<td width=\"140\" align=right>" + currPetition.getTypeAsString() + "</td></tr></table></td></tr>");
+			final String typeAsString = currPetition.getTypeAsString();
+			htmlContent.append("</td>" + typeAsString + "<td width=\"140\" align=right>" + typeAsString + "</td></tr></table></td></tr>");
 			color = !color;
 			petcount++;
 			if (petcount > 10)
@@ -397,6 +525,15 @@ public class PetitionManager
 		player.sendPacket(htmlMsg);
 	}
 	
+	/**
+	 * Submits a new petition from a player.<br>
+	 * This method creates a {@code Petition} object and adds it to the pending list.<br>
+	 * It also broadcasts a notification message to all GMs.
+	 * @param petitioner The {@code Player} who is submitting the petition.
+	 * @param petitionText The text content of the petition.
+	 * @param petitionType The category or type of the petition.
+	 * @return The unique {@code int} ID of the newly created petition.
+	 */
 	public int submitPetition(Player petitioner, String petitionText, int petitionType)
 	{
 		// Create a new petition instance and add it to the list of pending petitions.
@@ -410,6 +547,13 @@ public class PetitionManager
 		return newPetitionId;
 	}
 	
+	/**
+	 * Displays the details of a specific petition to an administrator.<br>
+	 * This method checks if the {@code Player} has GM privileges and if the {@code petitionId} is valid.<br>
+	 * It then sends an {@code NpcHtmlMessage} containing the petition content and metadata.
+	 * @param player The {@code Player} who will view the petition details.
+	 * @param petitionId The unique identifier of the petition to display.
+	 */
 	public void viewPetition(Player player, int petitionId)
 	{
 		if (!player.isGM() || !isValidPetition(petitionId))
@@ -430,8 +574,9 @@ public class PetitionManager
 	}
 	
 	/**
-	 * Gets the single instance of {@code PetitionManager}.
-	 * @return single instance of {@code PetitionManager}
+	 * Retrieves the single instance of the {@code PetitionManager}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The active {@code PetitionManager} instance.
 	 */
 	public static PetitionManager getInstance()
 	{

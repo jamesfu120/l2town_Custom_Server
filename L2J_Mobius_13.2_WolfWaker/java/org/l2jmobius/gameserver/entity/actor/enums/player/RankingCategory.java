@@ -26,6 +26,8 @@ import static org.l2jmobius.gameserver.entity.actor.enums.player.RankingScope.TO
 import static org.l2jmobius.gameserver.entity.actor.enums.player.RankingScope.TOP_150;
 
 /**
+ * Defines the different categories used for player rankings.<br>
+ * This enum helps organize how players are grouped and sorted in the ranking system.
  * @author Berezkin Nikolay
  */
 public enum RankingCategory
@@ -36,6 +38,12 @@ public enum RankingCategory
 	CLAN,
 	FRIEND;
 	
+	/**
+	 * Retrieves the {@code RankingScope} based on the group type and a specific ID.<br>
+	 * This method determines how rankings are filtered for different categories.
+	 * @param id The unique identifier used to determine the scope.
+	 * @return The corresponding {@code RankingScope} or {@code null} if no match is found.
+	 */
 	public RankingScope getScopeByGroup(int id)
 	{
 		switch (this)

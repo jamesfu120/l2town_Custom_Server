@@ -21,13 +21,14 @@ import java.util.Calendar;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Black Marketeer of Mammon - Exchange Adena for AA.
+ * This class defines the artificial intelligence behavior for the {@code BlackMarketeerOfMammon} NPC.<br>
+ * It handles the logic for how this specific entity interacts with players and the game world.
  * @author Adry_85
  */
 public class BlackMarketeerOfMammon extends Script
@@ -38,18 +39,38 @@ public class BlackMarketeerOfMammon extends Script
 	// Misc
 	private static final int MIN_LEVEL = 60;
 	
+	/**
+	 * Private constructor for the {@code BlackMarketeerOfMammon} class.<br>
+	 * This constructor initializes the NPC IDs for the script.<br>
+	 * It registers the start, talk, and first talk IDs.
+	 */
 	private BlackMarketeerOfMammon()
 	{
 		addStartNpc(BLACK_MARKETEER);
 		addTalkId(BLACK_MARKETEER);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on availability.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		return exchangeAvailable() ? "31092-01.html" : "31092-02.html";
 	}
 	
+	/**
+	 * Handles specific events for the Black Marketeer of Mammon script.<br>
+	 * It processes item exchanges and returns the appropriate HTML response.
+	 * @param event The name of the current event or HTML file to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display next.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -73,7 +94,7 @@ public class BlackMarketeerOfMammon extends Script
 							takeItems(player, Inventory.ADENA_ID, 2000000);
 							giveItems(player, Inventory.ANCIENT_ADENA_ID, 500000);
 							htmltext = "31092-04.html";
-							qs.exitQuest(QuestType.DAILY, false);
+							qs.exitQuest(QuestFinishType.DAILY, false);
 						}
 						else
 						{
@@ -95,6 +116,11 @@ public class BlackMarketeerOfMammon extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Checks if the exchange is currently active.<br>
+	 * The exchange only works between {@code 20:00} and {@code 23:59}.
+	 * @return {@code true} if the current time is within the allowed range, {@code false} otherwise.
+	 */
 	private boolean exchangeAvailable()
 	{
 		final Calendar currentTime = Calendar.getInstance();
@@ -109,6 +135,11 @@ public class BlackMarketeerOfMammon extends Script
 		return (currentTime.compareTo(minTime) >= 0) && (currentTime.compareTo(maxtTime) <= 0);
 	}
 	
+	/**
+	 * This is the entry point for the {@code BlackMarketeerOfMammon} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new BlackMarketeerOfMammon();

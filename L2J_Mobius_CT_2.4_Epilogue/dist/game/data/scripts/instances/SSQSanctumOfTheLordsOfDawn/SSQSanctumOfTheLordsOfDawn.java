@@ -16,11 +16,12 @@
  */
 package instances.SSQSanctumOfTheLordsOfDawn;
 
+import java.util.List;
+
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
-import org.l2jmobius.gameserver.managers.InstanceManager;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
@@ -32,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import quests.Q00195_SevenSignsSecretRitualOfThePriests.Q00195_SevenSignsSecretRitualOfThePriests;
 
 /**
- * Sanctum of the Lords of Dawn instance zone.
+ * This class manages the logic for the {@code SSQSanctumOfTheLordsOfDawn} instance zone.<br>
+ * It handles the specific scripts and mechanics required for this quest area.
  * @author Adry_85
  */
 public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
@@ -53,15 +55,14 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 	// Skill
 	private static final SkillHolder GUARD_SKILL = new SkillHolder(5978, 1);
 	
-	// Locations
-	private static final Location ENTER = new Location(-76161, 213401, -7120, 0, 0);
-	private static final Location EXIT = new Location(-12585, 122305, -2989, 0, 0);
+	// Location
+	private static final Location ENTER = new Location(-76161, 213401, -7120, 0);
 	
 	// Misc
 	private static final int TEMPLATE_ID = 111;
-	private static int DOOR_ONE = 17240001;
-	private static int DOOR_TWO = 17240003;
-	private static int DOOR_THREE = 17240005;
+	private static final int DOOR_ONE = 17240001;
+	private static final int DOOR_TWO = 17240003;
+	private static final int DOOR_THREE = 17240005;
 	private static final Location[] SAVE_POINT =
 	{
 		new Location(-75775, 213415, -7120),
@@ -70,21 +71,34 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 		new Location(-79939, 205857, -7888),
 	};
 	
-	private SSQSanctumOfTheLordsOfDawn()
+	/**
+	 * Initializes the {@code SSQSanctumOfTheLordsOfDawn} instance script.<br>
+	 * This constructor sets up the starting NPCs and interaction IDs.<br>
+	 * It also defines which NPCs trigger aggro when a player enters their range.
+	 */
+	public SSQSanctumOfTheLordsOfDawn()
 	{
+		super(TEMPLATE_ID);
 		addStartNpc(LIGHT_OF_DAWN);
 		addTalkId(LIGHT_OF_DAWN, IDENTITY_CONFIRM_DEVICE, PASSWORD_ENTRY_DEVICE, DARKNESS_OF_DAWN, SHELF);
 		addAggroRangeEnterId(GUARDS_OF_THE_DAWN, GUARDS_OF_THE_DAWN_2, GUARDS_OF_THE_DAWN_3);
 	}
 	
+	/**
+	 * Handles specific script events for the instance.<br>
+	 * It manages spawning groups and teleporting players based on NPC interactions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
 			case "spawn":
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+				final Instance world = player.getInstanceWorld();
 				if (world != null)
 				{
 					world.spawnGroup("high_priest_of_dawn");
@@ -94,7 +108,8 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 			}
 			case "teleportPlayer":
 			{
-				switch (npc.getId())
+				final int npcId = npc.getId();
+				switch (npcId)
 				{
 					case GUARDS_OF_THE_DAWN:
 					{
@@ -113,16 +128,16 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 					}
 				}
 				
-				final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
+				final Instance world = npc.getInstanceWorld();
 				if (world != null)
 				{
 					boolean teleported = false;
 					for (Npc monster : world.getParameters().getList("save_point1", Npc.class))
 					{
-						if ((monster != null) && (monster.getObjectId() == npc.getObjectId()))
+						if ((monster != null) && (monster.getObjectId() == npcId))
 						{
 							teleported = true;
-							player.teleToLocation(SAVE_POINT[0], player.getInstanceId(), 0);
+							player.teleToLocation(SAVE_POINT[0], 0);
 							break;
 						}
 					}
@@ -131,10 +146,10 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 					{
 						for (Npc monster : world.getParameters().getList("save_point2", Npc.class))
 						{
-							if ((monster != null) && (monster.getObjectId() == npc.getObjectId()))
+							if ((monster != null) && (monster.getObjectId() == npcId))
 							{
 								teleported = true;
-								player.teleToLocation(SAVE_POINT[1], player.getInstanceId(), 0);
+								player.teleToLocation(SAVE_POINT[1], 0);
 								break;
 							}
 						}
@@ -144,10 +159,10 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 					{
 						for (Npc monster : world.getParameters().getList("save_point3", Npc.class))
 						{
-							if ((monster != null) && (monster.getObjectId() == npc.getObjectId()))
+							if ((monster != null) && (monster.getObjectId() == npcId))
 							{
 								teleported = true;
-								player.teleToLocation(SAVE_POINT[2], player.getInstanceId(), 0);
+								player.teleToLocation(SAVE_POINT[2], 0);
 								break;
 							}
 						}
@@ -157,9 +172,9 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 					{
 						for (Npc monster : world.getParameters().getList("save_point4", Npc.class))
 						{
-							if ((monster != null) && (monster.getObjectId() == npc.getObjectId()))
+							if ((monster != null) && (monster.getObjectId() == npcId))
 							{
-								player.teleToLocation(SAVE_POINT[3], player.getInstanceId(), 0);
+								player.teleToLocation(SAVE_POINT[3], 0);
 								break;
 							}
 						}
@@ -167,25 +182,42 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 				}
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It spawns the necessary guards and sets up save points on the first entry.<br>
+	 * The player is then teleported to the entrance location.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
-		if (firstEntrance)
+		if (firstEnter)
 		{
-			world.addAllowed(player);
-			world.setParameter("save_point1", world.spawnGroup("save_point1"));
-			world.setParameter("save_point2", world.spawnGroup("save_point2"));
-			world.setParameter("save_point3", world.spawnGroup("save_point3"));
-			world.setParameter("save_point4", world.spawnGroup("save_point4"));
+			// Spawn guards and set save points
+			for (int i = 1; i <= 4; i++)
+			{
+				final List<Npc> npcs = instance.spawnGroup("save_point" + i);
+				for (Npc npc : npcs)
+				{
+					npc.setScriptValue(i - 1);
+				}
+			}
 		}
 		
-		teleportPlayer(player, ENTER, world.getInstanceId());
+		player.teleToLocation(ENTER, instance);
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks quest conditions and items to trigger instance events or open doors.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML file ID for the dialogue.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -196,7 +228,7 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 				final QuestState qs = talker.getQuestState(Q00195_SevenSignsSecretRitualOfThePriests.class.getSimpleName());
 				if ((qs != null) && qs.isCond(3) && hasQuestItems(talker, IDENTITY_CARD) && (talker.getTransformationId() == 113))
 				{
-					enterInstance(talker, TEMPLATE_ID);
+					enterInstance(talker, npc, TEMPLATE_ID);
 					return "32575-01.html";
 				}
 				
@@ -204,34 +236,27 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 			}
 			case IDENTITY_CONFIRM_DEVICE:
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
+				final Instance world = npc.getInstanceWorld();
 				if (world != null)
 				{
 					if (hasQuestItems(talker, IDENTITY_CARD) && (talker.getTransformationId() == 113))
 					{
-						final int doorst = world.getParameters().getInt("doorst", 0);
-						if (doorst == 0)
+						if (world.isStatus(0))
 						{
-							world.openDoor(DOOR_ONE);
 							talker.sendPacket(SystemMessageId.BY_USING_THE_INVISIBLE_SKILL_SNEAK_INTO_THE_DAWN_S_DOCUMENT_STORAGE);
 							talker.sendPacket(SystemMessageId.MALE_GUARDS_CAN_DETECT_THE_CONCEALMENT_BUT_THE_FEMALE_GUARDS_CANNOT);
 							talker.sendPacket(SystemMessageId.FEMALE_GUARDS_NOTICE_THE_DISGUISES_FROM_FAR_AWAY_BETTER_THAN_THE_MALE_GUARDS_DO_SO_BEWARE);
-							world.setParameter("doorst", doorst + 1);
+							world.openCloseDoor(DOOR_ONE, true);
+							world.setStatus(1);
 							npc.decayMe();
 						}
-						else if (doorst == 1)
+						else if (world.isStatus(1))
 						{
-							world.openDoor(DOOR_TWO);
-							world.setParameter("doorst", doorst + 1);
+							world.openCloseDoor(DOOR_TWO, true);
+							world.setStatus(2);
 							npc.decayMe();
-							for (Player plr : world.getAllowed())
-							{
-								if (plr != null)
-								{
-									playMovie(plr, Movie.SSQ_RITUAL_OF_PRIEST);
-									startQuestTimer("spawn", 35000, null, talker);
-								}
-							}
+							playMovie(talker, Movie.SSQ_RITUAL_OF_PRIEST);
+							startScriptTimer("spawn", 35000, talker);
 						}
 						
 						return "32578-01.html";
@@ -243,25 +268,22 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 			}
 			case PASSWORD_ENTRY_DEVICE:
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
+				final Instance world = npc.getInstanceWorld();
 				if (world != null)
 				{
-					world.openDoor(DOOR_THREE);
+					world.openCloseDoor(DOOR_THREE, true);
 					return "32577-01.html";
 				}
 				break;
 			}
 			case DARKNESS_OF_DAWN:
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(talker);
-				world.removeAllowed(talker);
-				talker.teleToLocation(EXIT, 0);
+				finishInstance(talker, 0);
 				return "32579-01.html";
 			}
 			case SHELF:
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
-				InstanceManager.getInstance().getInstance(world.getInstanceId()).setDuration(300000);
+				finishInstance(talker);
 				talker.teleToLocation(-75925, 213399, -7128);
 				return "32580-01.html";
 			}
@@ -270,14 +292,26 @@ public class SSQSanctumOfTheLordsOfDawn extends InstanceScript
 		return "";
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It triggers a specific skill effect and starts a teleport timer.
+	 * @param npc The {@code Npc} that the player has entered the aggro range of.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon A boolean indicating if the {@code Npc} was summoned.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
 		npc.disableCoreAI(true); // disable core AI
 		npc.broadcastPacket(new MagicSkillUse(npc, player, GUARD_SKILL.getSkillId(), 1, 2000, 1));
-		startQuestTimer("teleportPlayer", 2000, npc, player);
+		startScriptTimer("teleportPlayer", 2000, npc, player);
 	}
 	
+	/**
+	 * This method serves as the entry point for the application.<br>
+	 * It initializes a new instance of {@code SSQSanctumOfTheLordsOfDawn}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQSanctumOfTheLordsOfDawn();

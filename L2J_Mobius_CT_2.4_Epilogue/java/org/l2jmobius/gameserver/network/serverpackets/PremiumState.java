@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class handles the network packet for updating a player's premium status.<br>
+ * It informs the {@code GameClient} whether the user currently has an active premium subscription.
  * @author GodKratos
  */
 public class PremiumState extends ServerPacket
@@ -28,6 +30,12 @@ public class PremiumState extends ServerPacket
 	private final int _objectId;
 	private final int _state;
 	
+	/**
+	 * Creates a new {@code PremiumState} packet.<br>
+	 * This constructor initializes the object ID and its current state.
+	 * @param objectId The unique identifier for the object.
+	 * @param state The current status of the premium state.
+	 */
 	public PremiumState(int objectId, int state)
 	{
 		_objectId = objectId;

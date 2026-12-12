@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a player enters an observation mode.<br>
+ * It informs the client that they are now viewing the game from an observer perspective.
  * @author Skache
  */
 public class ObservationEnter extends ServerPacket
@@ -34,11 +36,23 @@ public class ObservationEnter extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * Creates a new {@code ObservationEnter} packet using a location object.<br>
+	 * This method extracts the coordinates from the provided {@code Location}.
+	 * @param loc The {@code Location} containing the x, y, and z coordinates.
+	 */
 	public ObservationEnter(Location loc)
 	{
 		this(loc.getX(), loc.getY(), loc.getZ());
 	}
 	
+	/**
+	 * Creates a new {@code ObservationEnter} packet using specific coordinates.<br>
+	 * This constructor sets the position of the observation point.
+	 * @param x The X coordinate of the location.
+	 * @param y The Y coordinate of the location.
+	 * @param z The Z coordinate of the location.
+	 */
 	public ObservationEnter(int x, int y, int z)
 	{
 		_x = x;

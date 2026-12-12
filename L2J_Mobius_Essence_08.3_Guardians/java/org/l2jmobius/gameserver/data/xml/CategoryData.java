@@ -1,22 +1,27 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -24,81 +29,133 @@ import java.util.Set;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
-import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 
 /**
- * @author NosBit, xban1x
+ * This class handles the loading and storage of category data from XML files.<br>
+ * It maps {@code CategoryType} values to their respective configurations within the game server.<br>
+ * The catalog is published only after the whole file parses, so a reload never exposes an empty or partially filled map to the membership checks that read it.
+ * @author BazookaRpm
  */
 public class CategoryData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(CategoryData.class.getName());
 	
-	private final Map<CategoryType, Set<Integer>> _categories = new EnumMap<>(CategoryType.class);
+	private volatile Map<CategoryType, Set<Integer>> _categories = Collections.emptyMap();
 	
+	/**
+	 * Initializes a new instance of {@code CategoryData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the internal data structures for use.
+	 */
 	protected CategoryData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the category data from the XML file.<br>
+	 * The active categories are replaced only when the file parses successfully.
+	 */
 	@Override
 	public void load()
 	{
-		_categories.clear();
+		final Map<CategoryType, Set<Integer>> previous = _categories;
 		parseDatapackFile("data/CategoryData.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _categories.size() + " categories.");
-	}
-	
-	@Override
-	public void parseDocument(Document document, File file)
-	{
-		for (Node node = document.getFirstChild(); node != null; node = node.getNextSibling())
+		if (_categories == previous)
 		{
-			if ("list".equalsIgnoreCase(node.getNodeName()))
-			{
-				for (Node list_node = node.getFirstChild(); list_node != null; list_node = list_node.getNextSibling())
-				{
-					if ("category".equalsIgnoreCase(list_node.getNodeName()))
-					{
-						final NamedNodeMap attrs = list_node.getAttributes();
-						final CategoryType categoryType = CategoryType.findByName(attrs.getNamedItem("name").getNodeValue());
-						if (categoryType == null)
-						{
-							LOGGER.warning(getClass().getSimpleName() + ": Can't find category by name: " + attrs.getNamedItem("name").getNodeValue());
-							continue;
-						}
-						
-						final Set<Integer> ids = new HashSet<>();
-						for (Node category_node = list_node.getFirstChild(); category_node != null; category_node = category_node.getNextSibling())
-						{
-							if ("id".equalsIgnoreCase(category_node.getNodeName()))
-							{
-								ids.add(Integer.parseInt(category_node.getTextContent()));
-							}
-						}
-						
-						_categories.put(categoryType, ids);
-					}
-				}
-			}
+			LOGGER.warning("CategoryData: Could not load categories. Keeping the active data.");
+			return;
 		}
+		
+		LOGGER.info("CategoryData: Loaded " + _categories.size() + " categories.");
 	}
 	
 	/**
-	 * Checks if a specified ID is present in a given category type.
-	 * @param type the category type to check
-	 * @param id the ID to be checked within the category
-	 * @return {@code true} if the ID is in the specified category, {@code false} if the ID is not in the category or if the category was not found
+	 * Parses the provided {@code Document} to populate category data.<br>
+	 * It reads entries from the XML file and maps them to {@code CategoryType}.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source used for identifying the data context.
+	 */
+	@Override
+	public void parseDocument(Document document, File file)
+	{
+		if (document == null)
+		{
+			LOGGER.warning("CategoryData: Cannot parse a null XML document.");
+			return;
+		}
+		
+		final Node rootNode = document.getDocumentElement();
+		if ((rootNode == null) || !"list".equalsIgnoreCase(rootNode.getNodeName()))
+		{
+			throw new IllegalArgumentException("CategoryData: Invalid root node in " + getFilePath(file) + ". Expected list.");
+		}
+		
+		final Map<CategoryType, Set<Integer>> categories = new EnumMap<>(CategoryType.class);
+		for (Node categoryNode = rootNode.getFirstChild(); categoryNode != null; categoryNode = categoryNode.getNextSibling())
+		{
+			if (!"category".equalsIgnoreCase(categoryNode.getNodeName()))
+			{
+				continue;
+			}
+			
+			final String name = parseString(categoryNode.getAttributes(), "name");
+			if (name == null)
+			{
+				throw new IllegalArgumentException("CategoryData: Missing category name in " + getFilePath(file) + ".");
+			}
+			
+			final CategoryType categoryType = CategoryType.findByName(name);
+			if (categoryType == null)
+			{
+				LOGGER.warning("CategoryData: Can't find category by name: " + name);
+				continue;
+			}
+			
+			final Set<Integer> ids = new HashSet<>();
+			for (Node idNode = categoryNode.getFirstChild(); idNode != null; idNode = idNode.getNextSibling())
+			{
+				if (!"id".equalsIgnoreCase(idNode.getNodeName()))
+				{
+					continue;
+				}
+				
+				ids.add(Integer.valueOf(idNode.getTextContent()));
+			}
+			
+			// Kept as last wins, matching the tolerance shown to unknown category names above.
+			if (categories.put(categoryType, Collections.unmodifiableSet(ids)) != null)
+			{
+				LOGGER.warning("CategoryData: Duplicate category " + categoryType + " in " + getFilePath(file) + ". The last definition is used.");
+			}
+		}
+		
+		if (categories.isEmpty())
+		{
+			throw new IllegalArgumentException("CategoryData: No categories were found in " + getFilePath(file) + ".");
+		}
+		
+		_categories = categories;
+	}
+	
+	/**
+	 * Checks if a specific ID belongs to a given category.<br>
+	 * This method looks up the set of IDs associated with the {@code CategoryType}.<br>
+	 * It returns {@code true} if the ID is found in that set.
+	 * @param type The {@code CategoryType} to check against.
+	 * @param id The unique identifier to verify.
+	 * @return {@code true} if the ID exists in the category, otherwise {@code false}.
 	 */
 	public boolean isInCategory(CategoryType type, int id)
 	{
 		final Set<Integer> category = getCategoryByType(type);
 		if (category == null)
 		{
-			LOGGER.warning(getClass().getSimpleName() + ": Can't find category type: " + type);
+			LOGGER.warning("CategoryData: Can't find category type: " + type);
 			return false;
 		}
 		
@@ -106,15 +163,33 @@ public class CategoryData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the category set associated with the specified category type.
-	 * @param type the category type to retrieve
-	 * @return a {@code Set} containing all IDs within the specified category, or {@code null} if the category does not exist
+	 * Retrieves all category IDs associated with a specific type.<br>
+	 * This method looks up the data in the internal map.
+	 * @param type The {@code CategoryType} to filter by.
+	 * @return An unmodifiable {@code Set<Integer>} containing the matching IDs, or {@code null} if no matches exist.
 	 */
 	public Set<Integer> getCategoryByType(CategoryType type)
 	{
 		return _categories.get(type);
 	}
 	
+	/**
+	 * Converts a {@code File} object into its absolute path string.<br>
+	 * Returns the string {@code <unknown>} if the input is {@code null}.
+	 * @param file The {@code File} to describe.
+	 * @return The absolute path, or {@code <unknown>} when the file is not available.
+	 */
+	private String getFilePath(File file)
+	{
+		return file != null ? file.getAbsolutePath() : "<unknown>";
+	}
+	
+	/**
+	 * Retrieves the global instance of {@code CategoryData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access category data throughout the application.
+	 * @return The single instance of {@code CategoryData}.
+	 */
 	public static CategoryData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

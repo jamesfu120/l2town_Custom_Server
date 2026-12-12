@@ -25,20 +25,33 @@ import java.util.Collection;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.holders.RecipeHolder;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to provide a list of items for a specific recipe.<br>
+ * It contains the data required to display the necessary components in the {@code RecipeBook}.
+ */
 public class RecipeBookItemList extends ServerPacket
 {
 	private final Collection<RecipeHolder> _recipes;
 	private final boolean _isDwarvenCraft;
 	private final int _maxMp;
 	
+	/**
+	 * Creates a new {@code RecipeBookItemList} for a specific player.<br>
+	 * This constructor determines which recipe book to use based on the craft type.<br>
+	 * It also stores the maximum MP of the player.
+	 * @param player The {@code Player} object whose data will be used.
+	 * @param isDwarvenCraft Set to {@code true} for Dwarven recipes, or {@code false} for common recipes.
+	 */
 	public RecipeBookItemList(Player player, boolean isDwarvenCraft)
 	{
 		_isDwarvenCraft = isDwarvenCraft;
 		_maxMp = player.getMaxMp();
-		_recipes = (isDwarvenCraft ? player.getDwarvenRecipeBook() : player.getCommonRecipeBook());
+		final RecipeBook recipeBook = player.getRecipeBook();
+		_recipes = (isDwarvenCraft ? recipeBook.getDwarven() : recipeBook.getCommon());
 	}
 	
 	@Override

@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the Orc fortress related configurations.
+ * This class loads all configuration settings related to the Orc Fortress.<br>
+ * It provides easy access to these values throughout the game server.
  * @author Mobius
  */
 public class OrcFortressConfig
@@ -36,6 +37,11 @@ public class OrcFortressConfig
 	public static int ORC_FORTRESS_HOUR;
 	public static int ORC_FORTRESS_MINUTE;
 	
+	/**
+	 * Loads the configuration settings for the Orc fortress.<br>
+	 * It reads values from the {@code ORC_FORTRESS_CONFIG_FILE}.<br>
+	 * This method updates the static fields in this class.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ORC_FORTRESS_CONFIG_FILE);

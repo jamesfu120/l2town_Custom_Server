@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsExchange;
 
 /**
+ * This packet is sent by the client to request an exchange of relics.<br>
+ * It handles the initial communication for trading relic items between players.
  * @author Galagard
  */
 public class RequestRelicsExchange extends ClientPacket

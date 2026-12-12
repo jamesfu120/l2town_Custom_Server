@@ -76,6 +76,11 @@ public class Q10455_ElikiasLetter extends Quest
 			}
 			case "31620-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, ELRIKIAS_LETTER, 1);
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, ELRIKIA_VERDURE_ELDER, NpcStringId.YOU_MUST_ACTIVATE_THE_WARP_GATE_BEHIND_ME_IN_ORDER_TO_TELEPORT_TO_HELLBOUND));

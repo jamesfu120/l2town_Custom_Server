@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.krateisCube;
 
+/**
+ * Defines the types of messages used for communication within the {@code KrateiCube} mechanic.<br>
+ * This enum helps identify different network packets or actions related to the cube system.
+ */
 public enum KrateiMsgType
 {
 	INITIALIZED,

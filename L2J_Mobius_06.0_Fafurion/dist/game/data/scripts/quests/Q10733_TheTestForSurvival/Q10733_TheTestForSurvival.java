@@ -71,6 +71,11 @@ public class Q10733_TheTestForSurvival extends Quest
 			}
 			case "33932-02.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new ExTutorialShowId(11));
 				giveItems(player, GERETH_RECOMMENDATION, 1);

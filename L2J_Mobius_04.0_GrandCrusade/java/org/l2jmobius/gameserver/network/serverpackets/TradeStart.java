@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to initiate a trade between two players.<br>
+ * It contains the necessary data to open the trade window and display items.
  * @author Mobius
  */
 public class TradeStart extends AbstractItemPacket
@@ -40,6 +42,12 @@ public class TradeStart extends AbstractItemPacket
 	private final Collection<Item> _itemList;
 	private int _mask = 0;
 	
+	/**
+	 * Initializes a new {@code TradeStart} packet for a specific player.<br>
+	 * This method identifies the trade partner and gathers available items.<br>
+	 * It also calculates a bitmask based on various social relationships.
+	 * @param player The {@code Player} who is initiating the trade.
+	 */
 	public TradeStart(Player player)
 	{
 		_player = player;
@@ -47,22 +55,25 @@ public class TradeStart extends AbstractItemPacket
 		_itemList = _player.getInventory().getAvailableItems(true, (_player.isGM() && GeneralConfig.GM_TRADE_RESTRICTED_ITEMS), false);
 		if (_partner != null)
 		{
-			if (player.getFriendList().contains(_partner.getObjectId()))
+			final int objectId = player.getObjectId();
+			if (player.getFriends().contains(_partner.getObjectId()))
 			{
 				_mask |= 0x01;
 			}
 			
-			if ((player.getClanId() > 0) && (player.getClanId() == _partner.getClanId()))
+			final int clanId = player.getClanId();
+			if ((clanId > 0) && (clanId == _partner.getClanId()))
 			{
 				_mask |= 0x02;
 			}
 			
-			if ((MentorManager.getInstance().getMentee(player.getObjectId(), _partner.getObjectId()) != null) || (MentorManager.getInstance().getMentee(_partner.getObjectId(), player.getObjectId()) != null))
+			if ((MentorManager.getInstance().getMentee(objectId, _partner.getObjectId()) != null) || (MentorManager.getInstance().getMentee(_partner.getObjectId(), objectId) != null))
 			{
 				_mask |= 0x04;
 			}
 			
-			if ((player.getAllyId() > 0) && (player.getAllyId() == _partner.getAllyId()))
+			final int allyId = player.getAllyId();
+			if ((allyId > 0) && (allyId == _partner.getAllyId()))
 			{
 				_mask |= 0x08;
 			}

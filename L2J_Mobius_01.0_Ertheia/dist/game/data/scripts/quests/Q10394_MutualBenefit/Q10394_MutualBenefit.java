@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10394_MutualBenefit;
 
@@ -30,29 +34,34 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Mutual Benefit (10394)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10394_MutualBenefit extends Quest
 {
 	// NPCs
 	private static final int KELIOS = 33862;
-	private static final int GARGOYLE = 20241; // Hunter Gargoyle
-	private static final int BASILISK = 20573; // Tarlk Basilisk
-	private static final int ELDER_BASILISK = 20574; // Elder Tarlk Basilisk
+	private static final int HUNTER_GARGOYLE = 20241;
+	private static final int TARLK_BASILISK = 20573;
+	private static final int ELDER_TARLK_BASILISK = 20574;
 	
 	// Items
-	private static final int EAC = 952; // Scroll: Enchant Armor (C-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 46;
 	private static final int MAX_LEVEL = 52;
+	
+	// Rewards
+	private static final int EXP_REWARD = 3151312;
+	private static final int SP_REWARD = 756;
+	private static final int GUILD_COINS_REWARD = 26;
 	
 	public Q10394_MutualBenefit()
 	{
 		super(10394);
 		addStartNpc(KELIOS);
 		addTalkId(KELIOS);
-		addKillId(GARGOYLE, BASILISK, ELDER_BASILISK);
+		addKillId(HUNTER_GARGOYLE, TARLK_BASILISK, ELDER_TARLK_BASILISK);
 		addCondNotRace(Race.ERTHEIA, "33862-09.html");
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33862-08.htm");
 	}
@@ -77,7 +86,15 @@ public class Q10394_MutualBenefit extends Quest
 			}
 			case "33862-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setMemoStateEx(HUNTER_GARGOYLE, 0);
+				qs.setMemoStateEx(TARLK_BASILISK, 0);
+				qs.setMemoStateEx(ELDER_TARLK_BASILISK, 0);
 				htmltext = event;
 				break;
 			}
@@ -86,13 +103,8 @@ public class Q10394_MutualBenefit extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAC, 6);
-					giveStoryQuestReward(player, 26);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 3_151_312, 756);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -143,45 +155,45 @@ public class Q10394_MutualBenefit extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
-			int killedGargoyle = qs.getInt("killed_" + GARGOYLE);
-			int killedBasilisk = qs.getInt("killed_" + BASILISK);
-			int killedElderBasilisk = qs.getInt("killed_" + ELDER_BASILISK);
-			
 			switch (npc.getId())
 			{
-				case GARGOYLE:
+				case HUNTER_GARGOYLE:
 				{
+					final int killedGargoyle = qs.getMemoStateEx(HUNTER_GARGOYLE);
 					if (killedGargoyle < 15)
 					{
-						killedGargoyle++;
-						qs.set("killed_" + GARGOYLE, killedGargoyle);
+						qs.setMemoStateEx(HUNTER_GARGOYLE, killedGargoyle + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
-				case BASILISK:
+				case TARLK_BASILISK:
 				{
+					final int killedBasilisk = qs.getMemoStateEx(TARLK_BASILISK);
 					if (killedBasilisk < 20)
 					{
-						killedBasilisk++;
-						qs.set("killed_" + BASILISK, killedBasilisk);
+						qs.setMemoStateEx(TARLK_BASILISK, killedBasilisk + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
-				case ELDER_BASILISK:
+				case ELDER_TARLK_BASILISK:
 				{
+					final int killedElderBasilisk = qs.getMemoStateEx(ELDER_TARLK_BASILISK);
 					if (killedElderBasilisk < 20)
 					{
-						killedElderBasilisk++;
-						qs.set("killed_" + ELDER_BASILISK, killedElderBasilisk);
+						qs.setMemoStateEx(ELDER_TARLK_BASILISK, killedElderBasilisk + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 			}
 			
-			if ((killedGargoyle == 15) && (killedBasilisk == 20) && (killedElderBasilisk == 20))
+			final int killedGargoyles = qs.getMemoStateEx(HUNTER_GARGOYLE);
+			final int killedBasilisks = qs.getMemoStateEx(TARLK_BASILISK);
+			final int killedElderBasilisks = qs.getMemoStateEx(ELDER_TARLK_BASILISK);
+			
+			if ((killedGargoyles == 15) && (killedBasilisks == 20) && (killedElderBasilisks == 20))
 			{
 				qs.setCond(2, true);
 			}
@@ -195,9 +207,9 @@ public class Q10394_MutualBenefit extends Quest
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(3);
-			npcLogList.add(new NpcLogListHolder(GARGOYLE, false, qs.getInt("killed_" + GARGOYLE)));
-			npcLogList.add(new NpcLogListHolder(BASILISK, false, qs.getInt("killed_" + BASILISK)));
-			npcLogList.add(new NpcLogListHolder(ELDER_BASILISK, false, qs.getInt("killed_" + ELDER_BASILISK)));
+			npcLogList.add(new NpcLogListHolder(HUNTER_GARGOYLE, false, qs.getMemoStateEx(HUNTER_GARGOYLE)));
+			npcLogList.add(new NpcLogListHolder(TARLK_BASILISK, false, qs.getMemoStateEx(TARLK_BASILISK)));
+			npcLogList.add(new NpcLogListHolder(ELDER_TARLK_BASILISK, false, qs.getMemoStateEx(ELDER_TARLK_BASILISK)));
 			return npcLogList;
 		}
 		

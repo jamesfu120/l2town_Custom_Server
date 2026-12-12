@@ -20,13 +20,14 @@
  */
 package ai.others.BalthusKnights.Helper.SupportTroopLieutenantRash;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Support Troop Lieutenant Rash AI
+ * This class defines the artificial intelligence behavior for the {@code SupportTroopLieutenantRash} NPC.<br>
+ * It handles the specific logic and actions for this support troop unit.
  * @author Kazumi
  */
 public final class SupportTroopLieutenantRash extends Script
@@ -41,11 +42,43 @@ public final class SupportTroopLieutenantRash extends Script
 	private static final int p_CheckFirstInterval = 1000;
 	private static final int p_CheckInterval = 3000;
 	
+	/**
+	 * Initializes the {@code SupportTroopLieutenantRash} script.<br>
+	 * Registers the NPC ID for this specific troop lieutenant.
+	 */
 	public SupportTroopLieutenantRash()
 	{
 		addSpawnId(RASH);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 5))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						startScriptTimer("CHECK", p_CheckInterval, npc);
+						final Npc antharas_trans = instance.getNpc(ANTHARAS_TRANSFORM);
+						addAttackDesire(npc, antharas_trans);
+					}
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes the behavior for specific instance types.<br>
+	 * It sets properties like invulnerability and target selection.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -55,38 +88,17 @@ public final class SupportTroopLieutenantRash extends Script
 			npc.setInvul(true);
 			npc.setTalkable(false);
 			final Npc antharasTrans = instance.getNpc(ANTHARAS_TRANSFORM);
-			ThreadPool.schedule(new CheckTask(npc, instance), p_CheckFirstInterval);
+			startScriptTimer("CHECK", p_CheckFirstInterval, npc);
 			npc.setRandomWalking(false);
 			npc.setTarget(antharasTrans);
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 5))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					final Npc antharas_trans = _instance.getNpc(ANTHARAS_TRANSFORM);
-					addAttackDesire(_npc, antharas_trans);
-				}
-			}
-		}
-	}
-	
+	/**
+	 * This is the entry point for the {@code SupportTroopLieutenantRash} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SupportTroopLieutenantRash();

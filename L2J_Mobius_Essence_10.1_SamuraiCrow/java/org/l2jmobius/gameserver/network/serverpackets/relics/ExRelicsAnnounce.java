@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to announce the existence of exclusive relics to the client.<br>
+ * It informs players about new relic content available in the game world.
  * @author CostyKiller
  */
 public class ExRelicsAnnounce extends ServerPacket
@@ -34,6 +36,12 @@ public class ExRelicsAnnounce extends ServerPacket
 	private final String _announceName;
 	private final int _relicId;
 	
+	/**
+	 * Sends a notification to the player about a specific relic.<br>
+	 * This method sets up the announcement data for the {@code Player}.
+	 * @param player The {@code Player} who will receive the announcement.
+	 * @param relicId The unique identifier of the relic being announced.
+	 */
 	public ExRelicsAnnounce(Player player, int relicId)
 	{
 		_relicId = relicId;
@@ -44,7 +52,6 @@ public class ExRelicsAnnounce extends ServerPacket
 		else if ("ru".equals(player.getLang()))
 		{
 			_announceName = "Некто";
-			
 		}
 		else
 		{

@@ -75,6 +75,11 @@ public class Q10858_QueenRamonaControllerOfTheVessel extends Quest
 			}
 			case "leader_kekrops_q10858_05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

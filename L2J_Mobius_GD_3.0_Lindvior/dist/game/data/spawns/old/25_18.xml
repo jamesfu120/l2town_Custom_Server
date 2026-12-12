@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="aden01_qm2518_01" minZ="-3488" maxZ="-3188">
+				<node x="168652" y="18140" />
+				<node x="170548" y="16352" />
+				<node x="171220" y="16408" />
+				<node x="171152" y="18040" />
+				<node x="170036" y="19124" />
+				<node x="168664" y="19096" />
+			</territory>
+		</territories>
+		<npc id="27181" count="1" respawnTime="3min" /> <!-- Imperial Gravekeeper -->
+	</spawn>
+	<spawn name="25_18">
+		<group>
+			<npc id="27181" x="169448" y="21516" z="-3404" respawnTime="180sec" /> <!-- Imperial Gravekeeper -->
+		</group>
+	</spawn>
+</list>

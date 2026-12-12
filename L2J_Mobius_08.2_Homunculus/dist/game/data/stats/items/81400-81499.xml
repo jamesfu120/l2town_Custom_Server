@@ -9,6 +9,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81401" name="Festival Fairy's Potion - Red Assassin" type="EtcItem">
 		<!-- Changes appearance by wearing Red Assassin Suit for 24 h. -->
@@ -19,6 +20,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81402" name="Festival Fairy's Potion - Blue Assassin" type="EtcItem">
 		<!-- Changes appearance by wearing Blue Assassin Suit for 24 h. -->
@@ -29,6 +31,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81403" name="Festival Fairy's Potion - Pink Assassin" type="EtcItem">
 		<!-- Changes appearance by wearing Pink Assassin Suit for 24 h. -->
@@ -39,6 +42,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81404" name="Festival Fairy's Potion - Demon Priest" type="EtcItem">
 		<!-- Changes appearance by wearing Demon Priest Outfit for 24 h. -->
@@ -49,6 +53,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81405" name="+8 Blessed Eternal Heavy Armor Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +8 Blessed Eternal Heavy Armor set (no shield). -->
@@ -60,6 +65,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81406" name="+8 Blessed Eternal Light Armor Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +8 Blessed Eternal Light Armor set. -->
@@ -71,6 +77,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81407" name="+8 Blessed Eternal Robe Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +8 Blessed Eternal Robe set (no sigil). -->
@@ -82,6 +89,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81408" name="+10 Blessed Eternal Heavy Armor Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +10 Blessed Eternal Heavy Armor set (no shield). -->
@@ -93,6 +101,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81409" name="+10 Blessed Eternal Light Armor Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +10 Blessed Eternal Light Armor set. -->
@@ -104,6 +113,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81410" name="+10 Blessed Eternal Robe Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +10 Blessed Eternal Robe set (no sigil). -->
@@ -115,6 +125,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81411" name="+14 Blessed Helios Shaper Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Shaper. -->
@@ -126,6 +137,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81412" name="+14 Blessed Helios Cutter Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Cutter. -->
@@ -137,6 +149,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81413" name="+14 Blessed Helios Slasher Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Slasher. -->
@@ -148,6 +161,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81414" name="+14 Blessed Helios Avenger Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Avenger. -->
@@ -159,6 +173,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81415" name="+14 Blessed Helios Fighter Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Fighter. -->
@@ -170,6 +185,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81416" name="+14 Blessed Helios Stormer Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Stormer. -->
@@ -181,6 +197,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81417" name="+14 Blessed Helios Thrower Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Thrower. -->
@@ -192,6 +209,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81418" name="+14 Blessed Helios Shooter Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Shooter. -->
@@ -203,6 +221,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81419" name="+14 Blessed Helios Buster Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Buster. -->
@@ -214,6 +233,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81420" name="+14 Blessed Helios Caster Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Caster. -->
@@ -225,6 +245,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81421" name="+14 Blessed Helios Retributer Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Retributer. -->
@@ -236,6 +257,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81422" name="+14 Blessed Helios Dual Swords Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Dual Swords. -->
@@ -247,6 +269,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81423" name="+14 Blessed Helios Dual Daggers Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Dual Daggers. -->
@@ -258,6 +281,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81424" name="+14 Blessed Helios Dual Blunt Weapon Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +14 Blessed Helios Dual Blunt Weapon. -->
@@ -269,6 +293,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81425" name="+8 Blessed Eternal Armor Coupon" additionalName="Event" type="EtcItem">
 		<!-- Can be exchanged for +8 Blessed Eternal armor set (at your choice) through Festival Fairy. -->
@@ -600,6 +625,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81452" name="Benusta's Shining Reward Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following rewards: adena, a rare item, an R99-/ R110-grade armor or weapon. -->
@@ -701,6 +727,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81454" name="Atlas' Earring" additionalName="Vitality" type="Armor">
 		<!-- A special mentor's earring. When enchanted, increases Stupor Atk./ Resistance, Attribute Resistance, Vampiric Rage effect, P. Critical Damage, P./ M. Skill Critical Damage, and decreases MP Consumption. Effects of two identical earrings do not stack. <Special effects>. Vitality Bonus +3%. <Enchanting>Use Scroll: Enchant Atlas' Earring. Can be augmented. -->
@@ -846,6 +873,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="itemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39656" level="1" /> <!-- Honey Dark Beer -->
 		</skills>
@@ -858,6 +886,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81462" name="Enhanced Dice" type="EtcItem">
 		<!-- Special dice for the "Journey through Aden" game. After dice roll you got values from 5 to 6. -->
@@ -867,6 +896,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81463" name="Tower of Insolence's Time Stone (Lower Floor)" type="EtcItem">
 		<!-- Adds 60 min. to the hunting time in Tower of Insolence (Lower Floor). Required level: 110+. -->
@@ -880,6 +910,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39657" level="1" /> <!-- Tower of Insolence's Prolongation Stone -->
 		</skills>

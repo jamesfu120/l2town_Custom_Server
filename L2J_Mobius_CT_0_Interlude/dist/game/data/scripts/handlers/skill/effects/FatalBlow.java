@@ -19,7 +19,7 @@ package handlers.skill.effects;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -27,36 +27,69 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Fatal Blow effect implementation.
+ * This class handles the {@code FatalBlow} skill effect.<br>
+ * It manages the logic for applying fatal damage to a target creature.
  * @author Adry_85
  */
 public class FatalBlow extends AbstractEffect
 {
-	public FatalBlow(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code FatalBlow} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public FatalBlow(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * It checks if the attack bypasses evasion and meets the success rate requirements.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcPhysicalSkillEvasion(effector, effected, skill) && Formulas.calcBlowSuccess(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the category of this effect.<br>
+	 * This method identifies how the effect interacts with the game world.
+	 * @return The {@code EffectType} associated with this instance.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic when a fatal blow effect begins.<br>
+	 * It calculates damage based on various factors like soul shots and critical hits.<br>
+	 * The damage is then applied to the target creature.<br>
+	 * It also manages attack breaks and damage notifications.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector.isAlikeDead())
 		{

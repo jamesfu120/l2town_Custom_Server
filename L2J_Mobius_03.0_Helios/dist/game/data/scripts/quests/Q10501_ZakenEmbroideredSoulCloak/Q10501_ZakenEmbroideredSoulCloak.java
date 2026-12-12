@@ -1,22 +1,25 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10501_ZakenEmbroideredSoulCloak;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,7 +30,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Zaken Embroidered Soul Cloak (10501)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q10501_ZakenEmbroideredSoulCloak extends Quest
 {
@@ -58,28 +61,33 @@ public class Q10501_ZakenEmbroideredSoulCloak extends Quest
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		if ((qs == null) || !qs.isCond(1) || !LocationUtil.checkIfInRange(1500, npc, player, false))
 		{
-			final long currentCount = getQuestItemsCount(player, ZAKENS_SOUL_FRAGMENT);
-			final long count = getRandom(1, 3);
-			if (count >= (FRAGMENT_COUNT - currentCount))
-			{
-				giveItems(player, ZAKENS_SOUL_FRAGMENT, FRAGMENT_COUNT - currentCount);
-				qs.setCond(2, true);
-			}
-			else
-			{
-				giveItems(player, ZAKENS_SOUL_FRAGMENT, count);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
+			return;
 		}
+		
+		final long missing = FRAGMENT_COUNT - getQuestItemsCount(player, ZAKENS_SOUL_FRAGMENT);
+		if (missing <= 0)
+		{
+			return;
+		}
+		
+		final long count = Math.min(missing, getRandom(1, 2));
+		giveItems(player, ZAKENS_SOUL_FRAGMENT, count);
+		if (count == missing)
+		{
+			qs.setCond(2, true);
+			return;
+		}
+		
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && (player.getLevel() >= MIN_LEVEL) && event.equals("32612-04.html"))
+		if ((qs != null) && qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && event.equals("32612-04.html"))
 		{
 			qs.startQuest();
 			return event;
@@ -108,24 +116,16 @@ public class Q10501_ZakenEmbroideredSoulCloak extends Quest
 			}
 			case State.STARTED:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(1))
 				{
-					case 1:
-					{
-						htmltext = "32612-05.html";
-						break;
-					}
-					case 2:
-					{
-						if (getQuestItemsCount(player, ZAKENS_SOUL_FRAGMENT) >= FRAGMENT_COUNT)
-						{
-							giveItems(player, SOUL_CLOAK_OF_ZAKEN, 1);
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							qs.exitQuest(false, true);
-							htmltext = "32612-06.html";
-						}
-						break;
-					}
+					htmltext = "32612-05.html";
+				}
+				else if (qs.isCond(2) && (getQuestItemsCount(player, ZAKENS_SOUL_FRAGMENT) >= FRAGMENT_COUNT))
+				{
+					giveItems(player, SOUL_CLOAK_OF_ZAKEN, 1);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					qs.exitQuest(false, true);
+					htmltext = "32612-06.html";
 				}
 				break;
 			}

@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the bonus to experience and skill points gained from fishing.<br>
+ * It applies a percentage-based modifier to the rewards received during fishing activities.
  * @author Mobius
  */
 public class FishingExpSpBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code FishingExpSpBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public FishingExpSpBonus(StatSet params)
 	{
 		super(params, Stat.FISHING_EXP_SP_BONUS);

@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantOneFail;
 import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantSucess;
 
 /**
+ * Handles a request from the client to attempt a new enchantment.<br>
+ * This packet triggers the logic for processing combination items and determining success or failure.
  * @author UnAfraid
  */
 public class RequestNewEnchantTry extends ClientPacket

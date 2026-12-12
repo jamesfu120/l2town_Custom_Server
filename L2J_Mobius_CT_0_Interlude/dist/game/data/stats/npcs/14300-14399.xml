@@ -1,6 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="14300" level="27" type="Pet" name="Boxer the Unicorn">
+	<npc id="14300" level="46" type="Pet" name="Boxer the Unicorn">
+		<parameters>
+			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
+			<param name="step1_action01" value="45" />
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="1967" hpRegen="8.69" mp="638" mpRegen="2.14" />
+			<attack physical="248.05" magical="169.39" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="182.2" magical="133" />
+			<speed>
+				<walk ground="27" />
+				<run ground="140" />
+			</speed>
+			<hitTime>710</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="11" />
+			<height normal="18" />
+		</collision>
+	</npc>
+	<npc id="14301" level="50" type="Pet" name="Boxer the Unicorn">
+		<parameters>
+			<skill name="HealMagic" id="4025" level="3" /> <!-- Master Recharge -->
+			<param name="step1_action01" value="45" />
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2273" hpRegen="8.69" mp="748" mpRegen="2.14" />
+			<attack physical="305.5" magical="208.65" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="200.24" magical="147" />
+			<speed>
+				<walk ground="27" />
+				<run ground="140" />
+			</speed>
+			<hitTime>710</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="11" />
+			<height normal="18" />
+		</collision>
+	</npc>
+	<npc id="14302" level="54" type="Pet" name="Boxer the Unicorn">
+		<parameters>
+			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
+			<param name="step1_action01" value="45" />
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2594" hpRegen="10.27" mp="861" mpRegen="2.45" />
+			<attack physical="370.7" magical="253.13" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="218.9" magical="160.18" />
+			<speed>
+				<walk ground="27" />
+				<run ground="140" />
+			</speed>
+			<hitTime>710</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="11" />
+			<height normal="18" />
+		</collision>
+	</npc>
+	<npc id="14303" level="58" type="Pet" name="Boxer the Unicorn">
 		<parameters>
 			<skill name="HealMagic" id="4025" level="4" /> <!-- Master Recharge -->
 			<param name="step1_action01" value="45" />
@@ -8,99 +98,9 @@
 		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="824" hpRegen="5.53" mp="367" mpRegen="1.53" />
-			<attack physical="80.08" magical="62.1" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="118.75" magical="101.79" />
-			<speed>
-				<walk ground="27" />
-				<run ground="140" />
-			</speed>
-			<hitTime>710</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="3" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="11" />
-			<height normal="18" />
-		</collision>
-	</npc>
-	<npc id="14301" level="37" type="Pet" name="Boxer the Unicorn">
-		<parameters>
-			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
-			<param name="step1_action01" value="45" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1356" hpRegen="7.11" mp="553" mpRegen="1.84" />
-			<attack physical="155.4" magical="122.72" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="154.7" magical="129.2" />
-			<speed>
-				<walk ground="27" />
-				<run ground="140" />
-			</speed>
-			<hitTime>710</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="3" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="11" />
-			<height normal="18" />
-		</collision>
-	</npc>
-	<npc id="14302" level="46" type="Pet" name="Boxer the Unicorn">
-		<parameters>
-			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
-			<param name="step1_action01" value="45" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1967" hpRegen="8.69" mp="816" mpRegen="2.14" />
-			<attack physical="260.65" magical="187.86" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="191.1" magical="161" />
-			<speed>
-				<walk ground="27" />
-				<run ground="140" />
-			</speed>
-			<hitTime>710</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="3" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="11" />
-			<height normal="18" />
-		</collision>
-	</npc>
-	<npc id="14303" level="54" type="Pet" name="Boxer the Unicorn">
-		<parameters>
-			<skill name="HealMagic" id="4025" level="5" /> <!-- Master Recharge -->
-			<param name="step1_action01" value="45" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2594" hpRegen="10.27" mp="1102" mpRegen="2.45" />
-			<attack physical="381.6" magical="267.81" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="222.23" magical="190.45" />
+			<vitals hp="2925" hpRegen="10.27" mp="977" mpRegen="2.45" />
+			<attack physical="442.9" magical="302.44" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="237.99" magical="174.15" />
 			<speed>
 				<walk ground="27" />
 				<run ground="140" />
@@ -1390,127 +1390,7 @@
 			<height normal="18" />
 		</collision>
 	</npc>
-	<npc id="14343" level="27" type="Pet" name="Mirage the Unicorn">
-		<parameters>
-			<skill name="DDMagic" id="4261" level="2" /> <!-- Mega Storm Strike -->
-			<param name="step1_action01" value="46" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="824" hpRegen="5.53" mp="367" mpRegen="1.53" />
-			<attack physical="80.08" magical="62.1" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="118.75" magical="101.79" />
-			<speed>
-				<walk ground="27" />
-				<run ground="140" />
-			</speed>
-			<hitTime>690</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="1" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="13" />
-			<height normal="17" />
-		</collision>
-	</npc>
-	<npc id="14344" level="37" type="Pet" name="Mirage the Unicorn">
-		<parameters>
-			<skill name="DDMagic" id="4261" level="2" /> <!-- Mega Storm Strike -->
-			<param name="step1_action01" value="46" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1356" hpRegen="7.11" mp="553" mpRegen="1.84" />
-			<attack physical="155.4" magical="122.72" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="154.7" magical="129.2" />
-			<speed>
-				<walk ground="27" />
-				<run ground="140" />
-			</speed>
-			<hitTime>690</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="1" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="13" />
-			<height normal="17" />
-		</collision>
-	</npc>
-	<npc id="14345" level="47" type="Pet" name="Mirage the Unicorn">
-		<parameters>
-			<skill name="DDMagic" id="4261" level="3" /> <!-- Mega Storm Strike -->
-			<param name="step1_action01" value="46" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2042" hpRegen="8.69" mp="851" mpRegen="2.14" />
-			<attack physical="277.55" magical="200.88" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="197.34" magical="165.9" />
-			<speed>
-				<walk ground="27" />
-				<run ground="140" />
-			</speed>
-			<hitTime>690</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="1" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="13" />
-			<height normal="17" />
-		</collision>
-	</npc>
-	<npc id="14346" level="54" type="Pet" name="Mirage the Unicorn">
-		<parameters>
-			<skill name="DDMagic" id="4261" level="3" /> <!-- Mega Storm Strike -->
-			<param name="step1_action01" value="46" />
-		</parameters>
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2594" hpRegen="10.27" mp="1102" mpRegen="2.45" />
-			<attack physical="381.6" magical="267.81" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="222.23" magical="190.45" />
-			<speed>
-				<walk ground="27" />
-				<run ground="140" />
-			</speed>
-			<hitTime>690</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-		</skillList>
-		<shots soul="1" spirit="1" />
-		<exCrtEffect>false</exCrtEffect>
-		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
-		<collision>
-			<radius normal="13" />
-			<height normal="17" />
-		</collision>
-	</npc>
-	<npc id="14347" level="22" type="Pet" name="Mirage the Unicorn">
+	<npc id="14343" level="22" type="Pet" name="Mirage the Unicorn">
 		<parameters>
 			<skill name="DDMagic" id="4261" level="4" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
@@ -1518,9 +1398,9 @@
 		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="619" hpRegen="5.53" mp="279" mpRegen="1.53" />
-			<attack physical="52.36" magical="38.64" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="96.9" magical="83.52" />
+			<vitals hp="619" hpRegen="5.53" mp="219" mpRegen="1.53" />
+			<attack physical="51.75" magical="35.34" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="92.7" magical="67.8" />
 			<speed>
 				<walk ground="27" />
 				<run ground="140" />
@@ -1540,7 +1420,37 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="14348" level="32" type="Pet" name="Mirage the Unicorn">
+	<npc id="14344" level="27" type="Pet" name="Mirage the Unicorn">
+		<parameters>
+			<skill name="DDMagic" id="4261" level="2" /> <!-- Mega Storm Strike -->
+			<param name="step1_action01" value="46" />
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="824" hpRegen="5.53" mp="287" mpRegen="1.53" />
+			<attack physical="74.99" magical="51.2" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="108.29" magical="79.24" />
+			<speed>
+				<walk ground="27" />
+				<run ground="140" />
+			</speed>
+			<hitTime>690</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="1" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="13" />
+			<height normal="17" />
+		</collision>
+	</npc>
+	<npc id="14345" level="32" type="Pet" name="Mirage the Unicorn">
 		<parameters>
 			<skill name="DDMagic" id="4261" level="4" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
@@ -1548,9 +1458,9 @@
 		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1069" hpRegen="7.11" mp="458" mpRegen="1.84" />
-			<attack physical="107.8" magical="81.42" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="128.35" magical="107.92" />
+			<vitals hp="1069" hpRegen="7.11" mp="358" mpRegen="1.84" />
+			<attack physical="106.2" magical="72.5" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="125.58" magical="91.89" />
 			<speed>
 				<walk ground="27" />
 				<run ground="140" />
@@ -1562,7 +1472,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
-		<shots soul="1" spirit="1" />
+		<shots soul="2" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1570,17 +1480,17 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="14349" level="42" type="Pet" name="Mirage the Unicorn">
+	<npc id="14346" level="37" type="Pet" name="Mirage the Unicorn">
 		<parameters>
-			<skill name="DDMagic" id="4261" level="5" /> <!-- Mega Storm Strike -->
+			<skill name="DDMagic" id="4261" level="2" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
 		</parameters>
 		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1681" hpRegen="8.69" mp="679" mpRegen="2.14" />
-			<attack physical="202.15" magical="141.36" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="167.7" magical="141.4" />
+			<vitals hp="1356" hpRegen="7.11" mp="433" mpRegen="1.84" />
+			<attack physical="146.8" magical="100.26" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="144.5" magical="105.7" />
 			<speed>
 				<walk ground="27" />
 				<run ground="140" />
@@ -1592,7 +1502,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
-		<shots soul="1" spirit="1" />
+		<shots soul="2" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1600,7 +1510,7 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="14350" level="50" type="Pet" name="Mirage the Unicorn">
+	<npc id="14347" level="42" type="Pet" name="Mirage the Unicorn">
 		<parameters>
 			<skill name="DDMagic" id="4261" level="5" /> <!-- Mega Storm Strike -->
 			<param name="step1_action01" value="46" />
@@ -1608,9 +1518,9 @@
 		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2273" hpRegen="8.69" mp="957" mpRegen="2.14" />
-			<attack physical="305.4" magical="208.56" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="197.38" magical="169" />
+			<vitals hp="1681" hpRegen="8.69" mp="531" mpRegen="2.14" />
+			<attack physical="198.35" magical="135.44" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="164.9" magical="120.7" />
 			<speed>
 				<walk ground="27" />
 				<run ground="140" />
@@ -1622,7 +1532,97 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
-		<shots soul="1" spirit="1" />
+		<shots soul="2" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="13" />
+			<height normal="17" />
+		</collision>
+	</npc>
+	<npc id="14348" level="47" type="Pet" name="Mirage the Unicorn">
+		<parameters>
+			<skill name="DDMagic" id="4261" level="3" /> <!-- Mega Storm Strike -->
+			<param name="step1_action01" value="46" />
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2042" hpRegen="8.69" mp="665" mpRegen="2.14" />
+			<attack physical="261.7" magical="178.7" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="186.64" magical="136.6" />
+			<speed>
+				<walk ground="27" />
+				<run ground="140" />
+			</speed>
+			<hitTime>690</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="13" />
+			<height normal="17" />
+		</collision>
+	</npc>
+	<npc id="14349" level="50" type="Pet" name="Mirage the Unicorn">
+		<parameters>
+			<skill name="DDMagic" id="4261" level="5" /> <!-- Mega Storm Strike -->
+			<param name="step1_action01" value="46" />
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2273" hpRegen="8.69" mp="748" mpRegen="2.14" />
+			<attack physical="305.5" magical="208.65" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="200.24" magical="147" />
+			<speed>
+				<walk ground="27" />
+				<run ground="140" />
+			</speed>
+			<hitTime>690</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<collision>
+			<radius normal="13" />
+			<height normal="17" />
+		</collision>
+	</npc>
+	<npc id="14350" level="54" type="Pet" name="Mirage the Unicorn">
+		<parameters>
+			<skill name="DDMagic" id="4261" level="3" /> <!-- Mega Storm Strike -->
+			<param name="step1_action01" value="46" />
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
+			<vitals hp="2594" hpRegen="10.27" mp="861" mpRegen="2.45" />
+			<attack physical="370.7" magical="253.13" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="218.9" magical="160.18" />
+			<speed>
+				<walk ground="27" />
+				<run ground="140" />
+			</speed>
+			<hitTime>690</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		</skillList>
+		<shots soul="3" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1654,7 +1654,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1686,7 +1686,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1718,7 +1718,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1750,7 +1750,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1782,7 +1782,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1814,7 +1814,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1846,7 +1846,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1878,7 +1878,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1910,7 +1910,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1942,7 +1942,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -1974,7 +1974,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2006,7 +2006,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2038,7 +2038,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2070,7 +2070,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2102,7 +2102,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2134,7 +2134,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2166,7 +2166,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2198,7 +2198,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<collision>
@@ -2230,7 +2230,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2263,7 +2263,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2296,7 +2296,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2329,7 +2329,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2362,7 +2362,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2395,7 +2395,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2428,7 +2428,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2461,7 +2461,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2494,7 +2494,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2527,7 +2527,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2560,7 +2560,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2593,7 +2593,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2626,7 +2626,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2659,7 +2659,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2692,7 +2692,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2725,7 +2725,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2758,7 +2758,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2791,7 +2791,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2824,7 +2824,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2857,7 +2857,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2890,7 +2890,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2923,7 +2923,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="7" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -2942,7 +2942,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1260.979824" hpRegen="5.5" mp="531" mpRegen="2.1" />
 			<attack physical="218.180501" magical="135.44454" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="164.88513" magical="120.65578" />
+			<defence physical="164.88513" magical="120.65578" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -2974,7 +2974,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1475.744136" hpRegen="5.5" mp="637.8" mpRegen="2.1" />
 			<attack physical="272.85786" magical="169.38777" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="182.18816" magical="133.31739" />
+			<defence physical="182.18816" magical="133.31739" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -2988,7 +2988,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="1" />
+		<shots soul="3" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -3006,7 +3006,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1705.201236" hpRegen="5.5" mp="747.8" mpRegen="2.1" />
 			<attack physical="336.103966" magical="208.6504" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="200.23844" magical="146.5258" />
+			<defence physical="200.23844" magical="146.5258" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -3020,7 +3020,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="1" />
+		<shots soul="3" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -3038,7 +3038,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1946.107416" hpRegen="6.5" mp="861" mpRegen="2.4" />
 			<attack physical="407.757944" magical="253.13256" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="218.89589" magical="160.17851" />
+			<defence physical="218.89589" magical="160.17851" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -3052,7 +3052,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="2" spirit="1" />
+		<shots soul="3" spirit="1" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -3070,7 +3070,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2194.419192" hpRegen="6.5" mp="977.4" mpRegen="2.4" />
 			<attack physical="487.18912" magical="302.44274" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="237.99429" magical="174.1539" />
+			<defence physical="237.99429" magical="174.1539" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -3084,7 +3084,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -3102,7 +3102,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2319.888528" hpRegen="6.5" mp="1036.8" mpRegen="2.4" />
 			<attack physical="529.480061" magical="328.69659" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="247.65008" magical="181.21958" />
+			<defence physical="247.65008" magical="181.21958" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -3116,7 +3116,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -3134,7 +3134,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2445.372984" hpRegen="7.5" mp="1097" mpRegen="2.7" />
 			<attack physical="573.236301" magical="355.86007" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="257.34267" magical="188.3122" />
+			<defence physical="257.34267" magical="188.3122" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -3148,7 +3148,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -3166,7 +3166,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2570.185524" hpRegen="7.5" mp="1158" mpRegen="2.7" />
 			<attack physical="618.225025" magical="383.78868" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="267.04468" magical="195.41171" />
+			<defence physical="267.04468" magical="195.41171" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -3180,7 +3180,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -3198,7 +3198,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2693.61258" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
 			<attack physical="664.178933" magical="412.31647" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="276.72752" magical="202.49719" />
+			<defence physical="276.72752" magical="202.49719" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -3212,7 +3212,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="3" spirit="2" />
+		<shots soul="4" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>

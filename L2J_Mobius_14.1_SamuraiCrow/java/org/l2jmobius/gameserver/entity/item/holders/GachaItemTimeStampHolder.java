@@ -22,11 +22,25 @@ package org.l2jmobius.gameserver.entity.item.holders;
 
 import org.l2jmobius.gameserver.entity.item.enums.UniqueGachaRank;
 
+/**
+ * This class manages the timestamp for items obtained through a gacha system.<br>
+ * It extends {@code GachaItemHolder} to provide specific tracking of when an item was acquired.
+ */
 public class GachaItemTimeStampHolder extends GachaItemHolder
 {
 	private final long _timeStamp;
 	private boolean _storedInDatabase;
 	
+	/**
+	 * Creates a new instance of {@code GachaItemTimeStampHolder}.<br>
+	 * This constructor initializes the item data and its storage status.
+	 * @param itemId The unique identifier for the item.
+	 * @param itemCount The total number of items.
+	 * @param enchantLevel The current level of enchantment.
+	 * @param rank The {@code UniqueGachaRank} assigned to the item.
+	 * @param timeStamp The system time when the item was created.
+	 * @param stored A boolean indicating if the data is saved in the database.
+	 */
 	public GachaItemTimeStampHolder(int itemId, long itemCount, int enchantLevel, UniqueGachaRank rank, long timeStamp, boolean stored)
 	{
 		super(itemId, itemCount, 0, enchantLevel, rank);
@@ -34,11 +48,22 @@ public class GachaItemTimeStampHolder extends GachaItemHolder
 		_storedInDatabase = stored;
 	}
 	
+	/**
+	 * Retrieves the unique timestamp associated with this item.<br>
+	 * This value is stored internally as a {@code long}.
+	 * @return The current timestamp of the item.
+	 */
 	public long getTimeStamp()
 	{
 		return _timeStamp;
 	}
 	
+	/**
+	 * Calculates the difference between the current time and the item's timestamp.<br>
+	 * The result represents how many seconds have passed since the item was received.<br>
+	 * It converts both values to seconds before performing the subtraction.
+	 * @return The number of seconds elapsed as an {@code int}.
+	 */
 	public int getTimeStampFromNow()
 	{
 		final long timeOfReceive = _timeStamp / 1000L;
@@ -46,6 +71,11 @@ public class GachaItemTimeStampHolder extends GachaItemHolder
 		return (int) (currentTime - timeOfReceive);
 	}
 	
+	/**
+	 * Checks if the item status is currently saved in the database.<br>
+	 * If it is not saved, this method updates the status to {@code true}.
+	 * @return {@code true} if the status was already saved, or {@code false} if it was just updated.
+	 */
 	public boolean getStoredStatus()
 	{
 		if (_storedInDatabase)

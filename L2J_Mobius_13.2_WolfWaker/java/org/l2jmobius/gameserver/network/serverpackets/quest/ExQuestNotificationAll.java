@@ -32,12 +32,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Sends a notification to all players regarding an exceptional quest event.<br>
+ * This packet is used to broadcast global quest updates to every connected client.
  * @author Magik
  */
 public class ExQuestNotificationAll extends ServerPacket
 {
 	private final Map<Integer, Integer> _notifications = new HashMap<>();
 	
+	/**
+	 * Creates a notification for all active quests of a player.<br>
+	 * This method collects the current progress count for every active {@code Quest}.<br>
+	 * It stores these values in a map using the quest ID as the key.
+	 * @param player The {@code Player} whose quest data will be processed.
+	 */
 	public ExQuestNotificationAll(Player player)
 	{
 		for (Quest quest : player.getAllActiveQuests())

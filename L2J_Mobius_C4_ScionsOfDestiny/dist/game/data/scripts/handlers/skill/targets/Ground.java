@@ -16,65 +16,88 @@
  */
 package handlers.skill.targets;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.zone.ZoneId;
+import org.l2jmobius.gameserver.entity.zone.ZoneRegion;
+import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.handler.ITargetTypeHandler;
-import org.l2jmobius.gameserver.mechanics.effects.EffectType;
+import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @author St3eT
+ * Handles targets based on a specific ground location.<br>
+ * It returns {@code null} or the player if the current skill's ground location meets the required conditions.
+ * @author Nik
  */
 public class Ground implements ITargetTypeHandler
 {
-	@Override
-	public List<WorldObject> getTargetList(Skill skill, Creature creature, boolean onlyFirst, Creature target)
-	{
-		final List<WorldObject> targetList = new ArrayList<>();
-		final Player player = creature.asPlayer();
-		final int maxTargets = skill.getAffectLimit();
-		final boolean srcInArena = (creature.isInsideZone(ZoneId.PVP) && !creature.isInsideZone(ZoneId.SIEGE));
-		World.forEachVisibleObject(creature, Creature.class, character ->
-		{
-			if ((character != null) && character.isInsideRadius2D(player.getCurrentSkillWorldPosition(), skill.getAffectRange()))
-			{
-				if (!Skill.checkForAreaOffensiveSkills(creature, character, skill, srcInArena))
-				{
-					return;
-				}
-				
-				if (character.isDoor())
-				{
-					return;
-				}
-				
-				targetList.add(character);
-				
-				if ((maxTargets > 0) && (targetList.size() >= maxTargets))
-				{
-					return;
-				}
-			}
-		});
-		
-		if (targetList.isEmpty() && skill.hasEffectType(EffectType.SUMMON_NPC))
-		{
-			targetList.add(creature);
-		}
-		
-		return targetList;
-	}
-	
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.GROUND} value.
+	 * @return The {@code TargetType} enum constant for ground targets.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.GROUND;
+	}
+	
+	/**
+	 * Determines the valid target for a ground-based skill.<br>
+	 * This method checks if the player's current skill world position is valid based on distance, visibility, and zone restrictions.<br>
+	 * It returns the {@code Creature} if the location is valid or {@code null} otherwise.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently selected by the user.
+	 * @param skill The {@code Skill} being cast.
+	 * @param forceUse Whether to ignore certain restrictions.
+	 * @param dontMove If {@code true}, returns {@code null} if the player is too far from the target position.
+	 * @param sendMessage Whether to send a system message to the player on failure.
+	 * @return The {@code Creature} if the ground location is valid, or {@code null}.
+	 */
+	@Override
+	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
+	{
+		if (creature.isPlayer())
+		{
+			final Location worldPosition = creature.asPlayer().getCurrentSkillWorldPosition();
+			if (worldPosition != null)
+			{
+				final int x = worldPosition.getX();
+				final int y = worldPosition.getY();
+				final int z = worldPosition.getZ();
+				if (dontMove && !creature.isInsideRadius2D(x, y, z, skill.getCastRange() + creature.getTemplate().getCollisionRadius()))
+				{
+					return null;
+				}
+				
+				if (!GeoEngine.getInstance().canSeeTarget(creature, worldPosition) || (skill.isFlyType() && !GeoEngine.getInstance().canMoveToTarget(creature, worldPosition)))
+				{
+					if (sendMessage)
+					{
+						creature.sendPacket(SystemMessageId.CANNOT_SEE_TARGET);
+					}
+					
+					return null;
+				}
+				
+				final ZoneRegion zoneRegion = ZoneManager.getInstance().getRegion(creature);
+				if (skill.hasNegativeEffect() && !creature.isInInstance() && !zoneRegion.checkEffectRangeInsidePeaceZone(skill, x, y, z))
+				{
+					if (sendMessage)
+					{
+						creature.sendPacket(SystemMessageId.YOU_CANNOT_ATTACK_THE_TARGET_IN_THE_PEACE_ZONE);
+					}
+					
+					return null;
+				}
+				
+				return creature; // Return yourself to know that your ground location is legit.
+			}
+		}
+		
+		return null;
 	}
 }

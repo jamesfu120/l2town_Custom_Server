@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of critical damage effects to a character.<br>
+ * It modifies the {@code Stat} values associated with critical hits during combat.
  * @author Sdw
  */
 public class CriticalDamage extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code CriticalDamage} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public CriticalDamage(StatSet params)
 	{
 		super(params, Stat.CRITICAL_DAMAGE, Stat.CRITICAL_DAMAGE_ADD);

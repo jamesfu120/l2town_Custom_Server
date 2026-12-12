@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Clan Penalty user command.
+ * Handles the {@code ClanPenalty} user command.<br>
+ * This class allows players to view or manage penalties associated with a clan.
  * @author Tempy
  */
 public class ClanPenalty implements IUserCommandHandler
@@ -37,6 +38,13 @@ public class ClanPenalty implements IUserCommandHandler
 		100
 	};
 	
+	/**
+	 * Handles the execution of a clan penalty command.<br>
+	 * This method checks for various clan-related restrictions and sends an HTML message to the player.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -48,18 +56,21 @@ public class ClanPenalty implements IUserCommandHandler
 		boolean penalty = false;
 		final StringBuilder htmlContent = new StringBuilder(500);
 		htmlContent.append("<html><body><center><table width=270 border=0 bgcolor=111111><tr><td width=170>Penalty</td><td width=100 align=center>Expiration Date</td></tr></table><table width=270 border=0><tr>");
-		if (player.getClanJoinExpiryTime() > System.currentTimeMillis())
+		
+		final long clanJoinExpiryTime = player.getClanJoinExpiryTime();
+		if (clanJoinExpiryTime > System.currentTimeMillis())
 		{
 			htmlContent.append("<td width=170>Unable to join a clan.</td><td width=100 align=center>");
-			htmlContent.append(DATE_FORMAT.format(Instant.ofEpochMilli(player.getClanJoinExpiryTime()).atZone(ZoneId.systemDefault())));
+			htmlContent.append(DATE_FORMAT.format(Instant.ofEpochMilli(clanJoinExpiryTime).atZone(ZoneId.systemDefault())));
 			htmlContent.append("</td>");
 			penalty = true;
 		}
 		
-		if (player.getClanCreateExpiryTime() > System.currentTimeMillis())
+		final long clanCreateExpiryTime = player.getClanCreateExpiryTime();
+		if (clanCreateExpiryTime > System.currentTimeMillis())
 		{
 			htmlContent.append("<td width=170>Unable to create a clan.</td><td width=100 align=center>");
-			htmlContent.append(DATE_FORMAT.format(Instant.ofEpochMilli(player.getClanCreateExpiryTime()).atZone(ZoneId.systemDefault())));
+			htmlContent.append(DATE_FORMAT.format(Instant.ofEpochMilli(clanCreateExpiryTime).atZone(ZoneId.systemDefault())));
 			htmlContent.append("</td>");
 			penalty = true;
 		}
@@ -87,6 +98,11 @@ public class ClanPenalty implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available command IDs.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing all valid command identifiers.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

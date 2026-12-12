@@ -19,6 +19,7 @@ package quests.Q00080_SagaOfTheWindRider;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Wind Rider (80)
  * @author Emperorc
  */
 public class Q00080_SagaOfTheWindRider extends AbstractSagaQuest

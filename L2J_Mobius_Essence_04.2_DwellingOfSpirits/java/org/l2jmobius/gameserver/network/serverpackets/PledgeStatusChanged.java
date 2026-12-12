@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet notifies the client that a {@code Clan} pledge status has changed.<br>
+ * It is used to synchronize the visual state of pledges for players in the game world.
  * @author Mobius
  */
 public class PledgeStatusChanged extends ServerPacket
 {
 	private final Clan _clan;
 	
+	/**
+	 * This packet notifies the client that a {@code Clan} pledge status has changed.<br>
+	 * It stores the specific {@code Clan} object involved in the update.
+	 * @param clan The {@code Clan} whose status was updated.
+	 */
 	public PledgeStatusChanged(Clan clan)
 	{
 		_clan = clan;

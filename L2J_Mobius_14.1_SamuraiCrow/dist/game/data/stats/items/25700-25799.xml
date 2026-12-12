@@ -789,6 +789,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26900" level="1" /> <!-- Visual Enchant Stone: Low-grade / Random Effect -->
 		</skills>
@@ -802,6 +803,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26901" level="1" /> <!-- Visual Enchant Stone: Mid-grade / Random Effect -->
 		</skills>
@@ -815,6 +817,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26902" level="1" /> <!-- Visual Enchant Stone: High-grade / Random Effect -->
 		</skills>
@@ -828,6 +831,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26903" level="1" /> <!-- Visual Enchant Stone: Low- or Mid-grade / Random Effect -->
 		</skills>
@@ -841,6 +845,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26904" level="1" /> <!-- Visual Enchant Stone: Random Grade / Random Effect -->
 		</skills>
@@ -854,6 +859,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26905" level="1" /> <!-- Visual Enchant Stone: Mid- or High-grade / Random Effect -->
 		</skills>
@@ -867,6 +873,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26910" level="1" /> <!-- Vintage Casket -->
 		</skills>
@@ -880,6 +887,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26911" level="1" /> <!-- Shabby Casket -->
 		</skills>
@@ -893,6 +901,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26912" level="1" /> <!-- Vintage Casket -->
 		</skills>
@@ -906,6 +915,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26913" level="1" /> <!-- Shabby Casket -->
 		</skills>
@@ -922,6 +932,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37868" min="1" max="1" chance="100" /> <!-- Hero's Weapon - Dagger - 15-day -->
 			<item id="37869" min="1" max="1" chance="100" /> <!-- Hero's Weapon - One-handed Sword - 15-day -->
@@ -951,6 +962,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26914" level="1" /> <!-- Pandora's Box -->
 		</skills>
@@ -1015,6 +1027,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26919" level="1" /> <!-- Extra Pass -->
 		</skills>
@@ -1028,6 +1041,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26920" level="1" /> <!-- Extra Pass -->
 		</skills>
@@ -1041,6 +1055,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26921" level="1" /> <!-- Extra Pass -->
 		</skills>
@@ -1054,6 +1069,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26922" level="1" /> <!-- Extra Pass -->
 		</skills>
@@ -1067,6 +1083,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26923" level="1" /> <!-- Extra Pass -->
 		</skills>

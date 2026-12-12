@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00412_PathOfTheDarkWizard;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Dark Wizard (412)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00412_PathOfTheDarkWizard extends Quest
 {
@@ -92,31 +96,31 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 					{
 						if (hasQuestItems(player, JEWEL_OF_DARKNESS))
 						{
-							htmltext = "30421-04.htm";
+							htmltext = "varika_q0412_04.htm";
 						}
 						else
 						{
 							qs.startQuest();
 							giveItems(player, SEEDS_OF_DESPAIR, 1);
-							htmltext = "30421-05.htm";
+							htmltext = "varika_q0412_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30421-02.htm";
+						htmltext = "varika_q0412_02.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.DARK_WIZARD)
 				{
-					htmltext = "30421-02a.htm";
+					htmltext = "varika_q0412_02a.htm";
 				}
 				else
 				{
-					htmltext = "30421-03.htm";
+					htmltext = "varika_q0412_03.htm";
 				}
 				break;
 			}
-			case "30421-06.html":
+			case "varika_q0412_06.html":
 			{
 				if (hasQuestItems(player, SEEDS_OF_ANGER))
 				{
@@ -124,11 +128,11 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 				}
 				else
 				{
-					htmltext = "30421-07.html";
+					htmltext = "varika_q0412_07.html";
 				}
 				break;
 			}
-			case "30421-09.html":
+			case "varika_q0412_09.html":
 			{
 				if (hasQuestItems(player, SEEDS_OF_HORROR))
 				{
@@ -136,11 +140,11 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 				}
 				else
 				{
-					htmltext = "30421-10.html";
+					htmltext = "varika_q0412_10.html";
 				}
 				break;
 			}
-			case "30421-11.html":
+			case "varika_q0412_12.html":
 			{
 				if (hasQuestItems(player, SEEDS_OF_LUNACY))
 				{
@@ -148,23 +152,23 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 				}
 				else if (!hasQuestItems(player, SEEDS_OF_LUNACY) && hasQuestItems(player, SEEDS_OF_DESPAIR))
 				{
-					htmltext = "30421-12.html";
+					htmltext = "varika_q0412_13.html";
 				}
 				break;
 			}
-			case "30421-08.html":
-			case "30415-02.html":
+			case "varika_q0412_08.html":
+			case "charkeren_q0412_02.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30415-03.html":
+			case "charkeren_q0412_03.html":
 			{
 				giveItems(player, LUCKY_KEY, 1);
 				htmltext = event;
 				break;
 			}
-			case "30418-02.html":
+			case "annsery_q0412_02.html":
 			{
 				giveItems(player, CANDLE, 1);
 				htmltext = event;
@@ -173,68 +177,6 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			switch (npc.getId())
-			{
-				case MARSH_ZOMBIE:
-				{
-					if (hasQuestItems(killer, LUCKY_KEY) && (getQuestItemsCount(killer, FAMILYS_REMAINS) < 3) && (getRandom(2) == 0))
-					{
-						giveItems(killer, FAMILYS_REMAINS, 1);
-						if (getQuestItemsCount(killer, FAMILYS_REMAINS) == 3)
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case MISERY_SKELETON:
-				case SKELETON_HUNTER:
-				case SKELETON_HUNTER_ARCHER:
-				{
-					if (hasQuestItems(killer, CANDLE) && (getQuestItemsCount(killer, KNEE_BONE) < 2) && (getRandom(2) == 0))
-					{
-						giveItems(killer, KNEE_BONE, 1);
-						if (getQuestItemsCount(killer, KNEE_BONE) == 2)
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case SKELETON_SCOUT:
-				{
-					if (hasQuestItems(killer, HUB_SCENT) && (getQuestItemsCount(killer, HEART_OF_LUNACY) < 3) && (getRandom(2) == 0))
-					{
-						giveItems(killer, HEART_OF_LUNACY, 1);
-						if (getQuestItemsCount(killer, HEART_OF_LUNACY) == 3)
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-			}
-		}
 	}
 	
 	@Override
@@ -248,11 +190,11 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 			{
 				if (!hasQuestItems(player, JEWEL_OF_DARKNESS))
 				{
-					htmltext = "30421-01.htm";
+					htmltext = "varika_q0412_01.htm";
 				}
 				else
 				{
-					htmltext = "30421-04.htm";
+					htmltext = "varika_q0412_04.htm";
 				}
 			}
 		}
@@ -282,25 +224,25 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30421-13.html";
+						htmltext = "varika_q0412_16.html";
 					}
 					else if (hasQuestItems(player, SEEDS_OF_DESPAIR))
 					{
 						if (!hasAtLeastOneQuestItem(player, FAMILYS_REMAINS, LUCKY_KEY, CANDLE, HUB_SCENT, KNEE_BONE, HEART_OF_LUNACY))
 						{
-							htmltext = "30421-14.html";
+							htmltext = "varika_q0412_17.html";
 						}
 						else if (!hasQuestItems(player, SEEDS_OF_ANGER))
 						{
-							htmltext = "30421-08.html";
+							htmltext = "varika_q0412_08.html";
 						}
 						else if (!hasQuestItems(player, SEEDS_OF_HORROR))
 						{
-							htmltext = "30421-15.html";
+							htmltext = "varika_q0412_19.html";
 						}
 						else if (!hasQuestItems(player, SEEDS_OF_LUNACY))
 						{
-							htmltext = "30421-12.html";
+							htmltext = "varika_q0412_13.html";
 						}
 					}
 					break;
@@ -311,23 +253,23 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 					{
 						if (!hasAtLeastOneQuestItem(player, FAMILYS_REMAINS, LUCKY_KEY))
 						{
-							htmltext = "30415-01.html";
+							htmltext = "charkeren_q0412_01.html";
 						}
 						else if (hasQuestItems(player, LUCKY_KEY) && (getQuestItemsCount(player, FAMILYS_REMAINS) < 3))
 						{
-							htmltext = "30415-04.html";
+							htmltext = "charkeren_q0412_04.html";
 						}
 						else
 						{
 							giveItems(player, SEEDS_OF_ANGER, 1);
 							takeItems(player, FAMILYS_REMAINS, -1);
-							takeItems(player, LUCKY_KEY, 1);
-							htmltext = "30415-05.html";
+							takeItems(player, LUCKY_KEY, -1);
+							htmltext = "charkeren_q0412_05.html";
 						}
 					}
 					else
 					{
-						htmltext = "30415-06.html";
+						htmltext = "charkeren_q0412_06.html";
 					}
 					break;
 				}
@@ -337,18 +279,18 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 					{
 						if (!hasAtLeastOneQuestItem(player, CANDLE, KNEE_BONE))
 						{
-							htmltext = "30418-01.html";
+							htmltext = "annsery_q0412_01.html";
 						}
 						else if (hasQuestItems(player, CANDLE) && (getQuestItemsCount(player, KNEE_BONE) < 2))
 						{
-							htmltext = "30418-03.html";
+							htmltext = "annsery_q0412_03.html";
 						}
 						else
 						{
 							giveItems(player, SEEDS_OF_HORROR, 1);
 							takeItems(player, KNEE_BONE, -1);
-							takeItems(player, CANDLE, 1);
-							htmltext = "30418-04.html";
+							takeItems(player, CANDLE, -1);
+							htmltext = "annsery_q0412_04.html";
 						}
 					}
 					break;
@@ -360,18 +302,18 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						if (!hasAtLeastOneQuestItem(player, HUB_SCENT, HEART_OF_LUNACY))
 						{
 							giveItems(player, HUB_SCENT, 1);
-							htmltext = "30419-01.html";
+							htmltext = "arkenia_q0412_01.html";
 						}
 						else if (hasQuestItems(player, HUB_SCENT) && (getQuestItemsCount(player, HEART_OF_LUNACY) < 3))
 						{
-							htmltext = "30419-02.html";
+							htmltext = "arkenia_q0412_02.html";
 						}
 						else
 						{
 							giveItems(player, SEEDS_OF_LUNACY, 1);
 							takeItems(player, HEART_OF_LUNACY, -1);
-							takeItems(player, HUB_SCENT, 1);
-							htmltext = "30419-03.html";
+							takeItems(player, HUB_SCENT, -1);
+							htmltext = "arkenia_q0412_03.html";
 						}
 					}
 					break;
@@ -380,5 +322,67 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			switch (npc.getId())
+			{
+				case MARSH_ZOMBIE:
+				{
+					if (hasQuestItems(killer, LUCKY_KEY) && (getQuestItemsCount(killer, FAMILYS_REMAINS) < 3) && (getRandom(2) == 0))
+					{
+						giveItems(killer, FAMILYS_REMAINS, 1);
+						if (getQuestItemsCount(killer, FAMILYS_REMAINS) >= 3)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case MISERY_SKELETON:
+				case SKELETON_HUNTER:
+				case SKELETON_HUNTER_ARCHER:
+				{
+					if (hasQuestItems(killer, CANDLE) && (getQuestItemsCount(killer, KNEE_BONE) < 2) && (getRandom(2) == 0))
+					{
+						giveItems(killer, KNEE_BONE, 1);
+						if (getQuestItemsCount(killer, KNEE_BONE) >= 2)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case SKELETON_SCOUT:
+				{
+					if (hasQuestItems(killer, HUB_SCENT) && (getQuestItemsCount(killer, HEART_OF_LUNACY) < 3) && (getRandom(2) == 0))
+					{
+						giveItems(killer, HEART_OF_LUNACY, 1);
+						if (getQuestItemsCount(killer, HEART_OF_LUNACY) >= 3)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+			}
+		}
 	}
 }

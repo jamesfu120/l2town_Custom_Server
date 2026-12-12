@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionTargetActiveSkillId.
+ * Checks if the target is currently using a specific skill.<br>
+ * This condition validates whether a {@code Skill} with a given ID is active on the target entity.
  */
 public class ConditionTargetActiveSkillId extends Condition
 {
@@ -33,8 +34,10 @@ public class ConditionTargetActiveSkillId extends Condition
 	private final int _skillLevel;
 	
 	/**
-	 * Instantiates a new condition target active skill id.
-	 * @param skillId the skill id
+	 * Creates a new condition that checks for a specific active skill.<br>
+	 * This constructor sets the required {@code skillId}.<br>
+	 * The default skill level is set to {@code -1}.
+	 * @param skillId The unique identifier of the skill to check.
 	 */
 	public ConditionTargetActiveSkillId(int skillId)
 	{
@@ -43,9 +46,10 @@ public class ConditionTargetActiveSkillId extends Condition
 	}
 	
 	/**
-	 * Instantiates a new condition target active skill id.
-	 * @param skillId the skill id
-	 * @param skillLevel the skill level
+	 * Creates a new {@code ConditionTargetActiveSkillId} object.<br>
+	 * This condition checks for a specific skill and level.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The required level of the skill.
 	 */
 	public ConditionTargetActiveSkillId(int skillId, int skillLevel)
 	{
@@ -53,6 +57,15 @@ public class ConditionTargetActiveSkillId extends Condition
 		_skillLevel = skillLevel;
 	}
 	
+	/**
+	 * Checks if the target creature knows a specific skill.<br>
+	 * It verifies if the skill level meets the required criteria.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} being checked for the condition.
+	 * @param skill The {@code Skill} object associated with the check.
+	 * @param item The {@code ItemTemplate} involved in the interaction.
+	 * @return {@code true} if the target knows the skill at the correct level, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

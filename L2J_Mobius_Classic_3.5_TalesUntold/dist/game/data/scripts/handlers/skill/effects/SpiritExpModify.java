@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of {@code Stat}.SpiritExp values.<br>
+ * It applies specific changes to a character's spirit experience based on active effects.
  * @author JoeAlisson
  */
 public class SpiritExpModify extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code SpiritExpModify} effect.<br>
+	 * This constructor initializes the effect using specific statistics.<br>
+	 * It targets the {@code Stat.ELEMENTAL_SPIRIT_BONUS_EXP} stat.
+	 * @param params The {@code StatSet} containing the modification values.
+	 */
 	public SpiritExpModify(StatSet params)
 	{
 		super(params, Stat.ELEMENTAL_SPIRIT_BONUS_EXP);

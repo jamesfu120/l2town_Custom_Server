@@ -26,7 +26,9 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * Event: Letter Collector
+ * Manages the logic for the {@code LetterCollector} event.<br>
+ * This class handles player interactions and data loading for collecting letters.<br>
+ * It extends {@code LongTimeEvent} to manage the lifecycle of the event.
  * @URL http://www.lineage2.com/en/news/events/letter-collector-event-05112016.php
  * @author Mobius, Gigi
  */
@@ -121,6 +123,10 @@ public class LetterCollector extends LongTimeEvent
 		new ItemHolder(39633, 1), // Fortune Pocket - Stage 5
 	};
 	
+	/**
+	 * Private constructor for the {@code LetterCollector} class.<br>
+	 * This constructor initializes the event by registering the required NPCs and talk IDs.
+	 */
 	private LetterCollector()
 	{
 		addStartNpc(ANGEL_CAT);
@@ -128,6 +134,15 @@ public class LetterCollector extends LongTimeEvent
 		addTalkId(ANGEL_CAT);
 	}
 	
+	/**
+	 * Handles the logic for specific event interactions.<br>
+	 * It checks if a {@code Player} has the required items to receive rewards.<br>
+	 * Depending on the {@code event} type, it consumes items and returns the appropriate HTML text.
+	 * @param event The identifier for the current event action.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} participating in the event.
+	 * @return The name of the HTML file to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -219,6 +234,11 @@ public class LetterCollector extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the reward for the event.<br>
+	 * This method selects a random item from various reward pools based on probability.
+	 * @return the selected {@code ItemHolder} object.
+	 */
 	private ItemHolder getReward()
 	{
 		if (getRandom(100) < 1)
@@ -239,12 +259,24 @@ public class LetterCollector extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the filename for the initial dialogue.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-1.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code LetterCollector} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LetterCollector();

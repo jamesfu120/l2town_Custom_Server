@@ -26,18 +26,31 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to display a board.<br>
+ * It provides the necessary data for the game client to render the board interface.
+ */
 public class ShowBoard extends ServerPacket
 {
 	private final String _content;
 	private int _showBoard = 1; // 1 show, 0 hide
 	
+	/**
+	 * Creates a new {@code ShowBoard} packet.<br>
+	 * This method combines the provided ID and HTML content into a single string.<br>
+	 * The resulting content is used to display information on the client side.
+	 * @param htmlCode The HTML code to be displayed on the board.
+	 * @param id The unique identifier for the board.
+	 */
 	public ShowBoard(String htmlCode, String id)
 	{
 		_content = id + "\u0008" + htmlCode;
 	}
 	
 	/**
-	 * Hides the community board
+	 * Initializes a new {@code ShowBoard} packet with default values.<br>
+	 * This constructor sets the board visibility to {@code 0}.<br>
+	 * It also clears the content string to an empty value.
 	 */
 	public ShowBoard()
 	{
@@ -45,6 +58,11 @@ public class ShowBoard extends ServerPacket
 		_content = "";
 	}
 	
+	/**
+	 * Creates a new {@code ShowBoard} packet using a list of strings.<br>
+	 * This method joins the elements into a single content string.
+	 * @param arg The list of strings to be included in the board content.
+	 */
 	public ShowBoard(List<String> arg)
 	{
 		final StringBuilder builder = new StringBuilder(256).append("1002\u0008");

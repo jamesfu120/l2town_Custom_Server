@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Dark Wizard (412)
+ */
 public class Q00412_PathOfTheDarkWizard extends Quest
 {
 	// NPCs
@@ -103,7 +106,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 				{
 					htmltext = "30421-08.htm";
 				}
-				else if (getQuestItemsCount(player, FAMILY_REMAINS) == 3)
+				else if (getQuestItemsCount(player, FAMILY_REMAINS) >= 3)
 				{
 					htmltext = "30421-18.htm";
 				}
@@ -115,7 +118,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 				{
 					htmltext = "30421-09.htm";
 				}
-				else if (getQuestItemsCount(player, KNEE_BONE) == 2)
+				else if (getQuestItemsCount(player, KNEE_BONE) >= 2)
 				{
 					htmltext = "30421-19.htm";
 				}
@@ -131,12 +134,22 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 			}
 			case "30415-03.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, LUCKY_KEY))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				giveItems(player, LUCKY_KEY, 1);
 				break;
 			}
 			case "30418-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, CANDLE))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				giveItems(player, CANDLE, 1);
 				break;
@@ -168,10 +181,10 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						if (hasQuestItems(player, SEED_OF_ANGER, SEED_OF_HORROR, SEED_OF_LUNACY))
 						{
 							htmltext = "30421-16.htm";
-							takeItems(player, SEED_OF_ANGER, 1);
-							takeItems(player, SEED_OF_DESPAIR, 1);
-							takeItems(player, SEED_OF_HORROR, 1);
-							takeItems(player, SEED_OF_LUNACY, 1);
+							takeItems(player, SEED_OF_ANGER, -1);
+							takeItems(player, SEED_OF_DESPAIR, -1);
+							takeItems(player, SEED_OF_HORROR, -1);
+							takeItems(player, SEED_OF_LUNACY, -1);
 							giveItems(player, JEWEL_OF_DARKNESS, 1);
 							addExpAndSp(player, 3200, 1650);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -193,12 +206,12 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						{
 							htmltext = "30415-01.htm";
 						}
-						else if (getQuestItemsCount(player, FAMILY_REMAINS) == 3)
+						else if (getQuestItemsCount(player, FAMILY_REMAINS) >= 3)
 						{
 							htmltext = "30415-05.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							takeItems(player, FAMILY_REMAINS, -1);
-							takeItems(player, LUCKY_KEY, 1);
+							takeItems(player, LUCKY_KEY, -1);
 							giveItems(player, SEED_OF_ANGER, 1);
 						}
 						else
@@ -217,11 +230,11 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						{
 							htmltext = "30418-01.htm";
 						}
-						else if (getQuestItemsCount(player, KNEE_BONE) == 2)
+						else if (getQuestItemsCount(player, KNEE_BONE) >= 2)
 						{
 							htmltext = "30418-04.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							takeItems(player, CANDLE, 1);
+							takeItems(player, CANDLE, -1);
 							takeItems(player, KNEE_BONE, -1);
 							giveItems(player, SEED_OF_HORROR, 1);
 						}
@@ -243,12 +256,12 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							giveItems(player, HUB_SCENT, 1);
 						}
-						else if (getQuestItemsCount(player, HEART_OF_LUNACY) == 3)
+						else if (getQuestItemsCount(player, HEART_OF_LUNACY) >= 3)
 						{
 							htmltext = "30419-03.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							takeItems(player, HEART_OF_LUNACY, -1);
-							takeItems(player, HUB_SCENT, 1);
+							takeItems(player, HUB_SCENT, -1);
 							giveItems(player, SEED_OF_LUNACY, 1);
 						}
 						else

@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the client regarding a curious house member.<br>
+ * It is used to synchronize appearance data for specific house interactions.
  * @author Sdw
  */
 public class ExCuriousHouseMemberUpdate extends ServerPacket
@@ -33,6 +35,11 @@ public class ExCuriousHouseMemberUpdate extends ServerPacket
 	public int _currentHp;
 	public int _currentCp;
 	
+	/**
+	 * Creates a new update packet for an curious house member.<br>
+	 * This constructor initializes the packet with data from the provided {@code Player}.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public ExCuriousHouseMemberUpdate(Player player)
 	{
 		_objId = player.getObjectId();

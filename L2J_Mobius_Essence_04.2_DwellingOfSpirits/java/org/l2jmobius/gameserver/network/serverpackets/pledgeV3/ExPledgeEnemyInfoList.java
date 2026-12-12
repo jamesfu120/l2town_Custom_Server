@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of enemy information to the client.<br>
+ * It is used to update the UI with data regarding current pledge enemies.
  * @author Berezkin Nikolay
  */
 public class ExPledgeEnemyInfoList extends ServerPacket
@@ -38,6 +40,11 @@ public class ExPledgeEnemyInfoList extends ServerPacket
 	private final Clan _playerClan;
 	private final List<ClanWar> _warList;
 	
+	/**
+	 * Creates a new {@code ExPledgeEnemyInfoList} packet for a specific clan.<br>
+	 * This constructor filters the wars to find mutual conflicts or those where the clan is the attacker.
+	 * @param playerClan The {@code Clan} object of the player sending the request.
+	 */
 	public ExPledgeEnemyInfoList(Clan playerClan)
 	{
 		_playerClan = playerClan;

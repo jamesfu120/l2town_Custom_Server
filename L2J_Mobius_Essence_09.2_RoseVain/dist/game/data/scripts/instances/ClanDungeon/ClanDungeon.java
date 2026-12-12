@@ -22,16 +22,16 @@ package instances.ClanDungeon;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.managers.events.ClanDungeonRankingManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
@@ -39,10 +39,13 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and progression for the {@code ClanDungeon} instance.<br>
+ * This class handles NPC spawning, rewards, and dungeon-specific events.
  * @URL https://l2wiki.com/essence/articles/1988.html
- * @author Serenitty
+ * @author Serenitty, Mobius
  */
 public class ClanDungeon extends InstanceScript
 {
@@ -70,6 +73,7 @@ public class ClanDungeon extends InstanceScript
 	}
 	
 	private static final String SELECTED_ZONE = "SELECTED_ZONE_VAR";
+	private static final ZoneType AUTHORITY_ZONE = ZoneManager.getInstance().getZoneByName("fg_authority_thz");
 	private static final String BANDIT_KILL_COUNT = "BANDIT_KILL_COUNT";
 	
 	private static final long BOSS_SPAWN_DELAY = 1 * 600_000;
@@ -88,6 +92,11 @@ public class ClanDungeon extends InstanceScript
 	
 	private static final int TEMPLATE_ID = 235;
 	
+	/**
+	 * Private constructor for the {@code ClanDungeon} class.<br>
+	 * It initializes the instance script with required NPCs and IDs.<br>
+	 * This constructor is not intended to be called from outside the class.
+	 */
 	private ClanDungeon()
 	{
 		super(TEMPLATE_ID);
@@ -101,6 +110,14 @@ public class ClanDungeon extends InstanceScript
 		addInstanceDestroyId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles various events within the Clan Dungeon instance.<br>
+	 * It manages entry requirements, NPC interactions, and boss spawning logic.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string representing a UI file or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -108,7 +125,8 @@ public class ClanDungeon extends InstanceScript
 		{
 			case "ENTER":
 			{
-				if ((player.getClan() != null) && (player.getClan().getLeader().getObjectId() == player.getObjectId()) && (player.getCommandChannel() != null))
+				final Clan clan = player.getClan();
+				if ((clan != null) && (clan.getLeader().getObjectId() == player.getObjectId()) && (player.getCommandChannel() != null))
 				{
 					for (Player member : player.getCommandChannel().getMembers())
 					{
@@ -128,18 +146,18 @@ public class ClanDungeon extends InstanceScript
 				// Clan checks.
 				if (!player.isGM())
 				{
-					if ((player.getClan() == null) || (player.getClan().getLeaderId() != player.getObjectId()) || (player.getCommandChannel() == null))
+					if ((clan == null) || (clan.getLeaderId() != player.getObjectId()) || (player.getCommandChannel() == null))
 					{
 						return "no-cc.htm";
 					}
 					
-					if (player.getClan().getLevel() < 3)
+					if (clan.getLevel() < 3)
 					{
 						player.sendMessage("Your clan must be at least level 3.");
 						return "no-cc.htm";
 					}
 					
-					if (player.getClan().getLeader().getObjectId() != player.getObjectId())
+					if (clan.getLeader().getObjectId() != player.getObjectId())
 					{
 						player.sendMessage("You must be the clan leader to enter this instance.");
 						return "no-leader.htm";
@@ -156,66 +174,6 @@ public class ClanDungeon extends InstanceScript
 				}
 				
 				enterInstance(player, npc, TEMPLATE_ID);
-				break;
-			}
-			case "LANGDRE_TALK":
-			{
-				final Instance world = npc.getInstanceWorld();
-				if (world != null)
-				{
-					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.GET_READY_THE_MONSTERS_WILL_APPEAR_SHORTLY);
-				}
-				break;
-			}
-			case "START_COUNTDOWN":
-			{
-				final Instance world = npc.getInstanceWorld();
-				if (world != null)
-				{
-					world.getParameters().set("clan_dungeon_stage", 1);
-					
-					for (Player plr : world.getPlayers())
-					{
-						plr.sendPacket(new ExSendUIEvent(plr, false, false, 1200, 0, NpcStringId.TIME_LEFT));
-					}
-					
-					startQuestTimer("SPAWN", 4000, npc, player);
-					startQuestTimer("FINALBOSS", BOSS_SPAWN_DELAY, npc, player, false);
-					HandleRankingPoints(world);
-				}
-				break;
-			}
-			case "SPAWN":
-			{
-				final Instance world = player.getInstanceWorld();
-				{
-					final int ZONE = world.getParameters().getInt(SELECTED_ZONE);
-					world.spawnGroup("DUNGEON_" + ZONE);
-				}
-				
-				for (Npc mobNpc : world.getAliveNpcs())
-				{
-					if ((player.getInstanceWorld() == mobNpc.getInstanceWorld()) && mobNpc.isAttackable())
-					{
-						final Attackable mob = (Attackable) mobNpc;
-						mob.setTarget(player);
-						mob.setRunning();
-						mob.addDamageHate(player, 1, 999);
-						mob.getAI().setIntentionAttack(player);
-					}
-				}
-				break;
-			}
-			case "FINALBOSS":
-			{
-				final Instance world = player.getInstanceWorld();
-				final int ZONE = world.getParameters().getInt(SELECTED_ZONE);
-				world.despawnGroup("DUNGEON_" + ZONE);
-				world.spawnGroup("DUNGEON_" + ZONE + "_BOSS");
-				if (ZONE == 1)
-				{
-					player.sendPacket(new ExShowScreenMessage(2, -1, 2, 0, 0, 0, 0, true, 8000, false, null, NpcStringId.ONLY_THE_BRAVEST_CAN_GET_INTO_THE_BANDIT_STRONGHOLD, null));
-				}
 				break;
 			}
 			case "BONUS":
@@ -367,7 +325,6 @@ public class ClanDungeon extends InstanceScript
 					{
 						player.teleToLocation(TeleportWhereType.TOWN, null);
 					}
-					
 				}
 				break;
 			}
@@ -376,12 +333,132 @@ public class ClanDungeon extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Runs the timed steps of the dungeon: the Langdre talk, the countdown, the monster spawns and the final boss.
+	 * @param event The name of the timer to process.
+	 * @param params The {@code StatSet} parameters of the timer.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("RANKING_POINTS_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			Player leader = null;
+			
+			for (Player member : instance.getPlayers())
+			{
+				if ((member.getCommandChannel() != null))
+				{
+					leader = member.getCommandChannel().getLeader();
+					break;
+				}
+				else if (member.getParty() != null)
+				{
+					leader = member.getParty().getLeader();
+					break;
+				}
+				else if (member.isGM())
+				{
+					leader = member;
+					break;
+				}
+			}
+			
+			if (leader != null)
+			{
+				ClanDungeonRankingManager.getInstance().addPointsForPlayer(leader, 60);
+			}
+			return;
+		}
+		
+		switch (event)
+		{
+			case "LANGDRE_TALK":
+			{
+				final Instance world = npc.getInstanceWorld();
+				if (world != null)
+				{
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.GET_READY_THE_MONSTERS_WILL_APPEAR_SHORTLY);
+				}
+				break;
+			}
+			case "START_COUNTDOWN":
+			{
+				final Instance world = npc.getInstanceWorld();
+				if (world != null)
+				{
+					world.getParameters().set("clan_dungeon_stage", 1);
+					
+					for (Player plr : world.getPlayers())
+					{
+						plr.sendPacket(new ExSendUIEvent(plr, false, false, 1200, 0, NpcStringId.TIME_LEFT));
+					}
+					
+					startScriptTimer("SPAWN", 4000, npc, player);
+					startScriptTimer("FINALBOSS", BOSS_SPAWN_DELAY, npc, player, false);
+					HandleRankingPoints(world, player);
+				}
+				break;
+			}
+			case "SPAWN":
+			{
+				final Instance world = player.getInstanceWorld();
+				{
+					final int ZONE = world.getParameters().getInt(SELECTED_ZONE);
+					world.spawnGroup("DUNGEON_" + ZONE);
+				}
+				
+				for (Npc mobNpc : world.getAliveNpcs())
+				{
+					if ((player.getInstanceWorld() == mobNpc.getInstanceWorld()) && mobNpc.isAttackable())
+					{
+						final Attackable mob = (Attackable) mobNpc;
+						mob.setTarget(player);
+						mob.setRunning();
+						mob.addDamageHate(player, 1, 999);
+						mob.getAI().setIntentionAttack(player);
+					}
+				}
+				break;
+			}
+			case "FINALBOSS":
+			{
+				final Instance world = player.getInstanceWorld();
+				final int ZONE = world.getParameters().getInt(SELECTED_ZONE);
+				world.despawnGroup("DUNGEON_" + ZONE);
+				world.spawnGroup("DUNGEON_" + ZONE + "_BOSS");
+				if (ZONE == 1)
+				{
+					player.sendPacket(new ExShowScreenMessage(2, -1, 2, 0, 0, 0, 0, true, 8000, false, null, NpcStringId.ONLY_THE_BRAVEST_CAN_GET_INTO_THE_BANDIT_STRONGHOLD, null));
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} leaves an {@code Instance}.<br>
+	 * This method sends a UI event to the player.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
 		player.sendPacket(new ExSendUIEvent(player, false, false, 0, 0, NpcStringId.TIME_LEFT));
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It tracks bandit kills to trigger dungeon events and manages boss rewards.<br>
+	 * The method also determines if the instance should finish based on specific conditions.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the entity.
+	 * @param isSummon Indicates whether the kill was from a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -454,53 +531,39 @@ public class ClanDungeon extends InstanceScript
 		}
 	}
 	
-	private void HandleRankingPoints(Instance instance)
+	/**
+	 * This method manages the periodic distribution of ranking points.<br>
+	 * It identifies the leader of the instance and awards them points every 60 seconds.<br>
+	 * The task is bound to the given player.
+	 * @param instance The {@code Instance} where the ranking points are handled.
+	 * @param owner The {@code Player} the ranking point task is bound to.
+	 */
+	private void HandleRankingPoints(Instance instance, Player owner)
 	{
-		final ScheduledFuture<?> spawnTask = ThreadPool.scheduleAtFixedRate(() ->
-		{
-			Player leader = null;
-			
-			for (Player player : instance.getPlayers())
-			{
-				if ((player.getCommandChannel() != null))
-				{
-					leader = player.getCommandChannel().getLeader();
-					break;
-				}
-				else if (player.getParty() != null)
-				{
-					leader = player.getParty().getLeader();
-					break;
-				}
-				else if (player.isGM())
-				{
-					leader = player;
-					break;
-				}
-			}
-			
-			if (leader != null)
-			{
-				ClanDungeonRankingManager.getInstance().addPointsForPlayer(leader, 60);
-			}
-			
-		}, 1 * 60 * 1000, 1 * 60 * 1000);
-		
-		instance.setParameter("RankingPointTask", spawnTask);
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		startScriptTimer("RANKING_POINTS_" + instance.getId(), params, 1 * 60 * 1000, 1 * 60 * 1000, null, owner);
 	}
 	
+	/**
+	 * This method is called when an {@code Instance} is destroyed.<br>
+	 * It cancels the ranking point task if it is still running.
+	 * @param instance The {@code Instance} being destroyed.
+	 */
 	@Override
 	public void onInstanceDestroy(Instance instance)
 	{
-		final ScheduledFuture<?> task = instance.getParameters().getObject("RankingPointTask", ScheduledFuture.class);
-		if ((task != null) && !task.isDone())
-		{
-			task.cancel(true);
-		}
-		
-		instance.setParameter("RankingPointTask", null);
+		cancelScriptTimers("RANKING_POINTS_" + instance.getId());
 	}
 	
+	/**
+	 * Determines the dialogue to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks the current dungeon stage and remaining time to return the correct HTML file.<br>
+	 * It also handles quest timers and updates the selected zone parameters based on player location.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -522,10 +585,10 @@ public class ClanDungeon extends InstanceScript
 			return "34423-1.htm";
 		}
 		
-		startQuestTimer("LANGDRE_TALK", 1000, npc, null);
-		startQuestTimer("START_COUNTDOWN", 2000, npc, player);
+		startScriptTimer("LANGDRE_TALK", 1000, npc);
+		startScriptTimer("START_COUNTDOWN", 2000, npc, player);
 		
-		if (ZoneManager.getInstance().getZoneByName("fg_authority_thz").getPlayersInside().contains(player))
+		if (AUTHORITY_ZONE.getPlayersInside().contains(player))
 		{
 			world.getParameters().set(SELECTED_ZONE, 2);
 		}
@@ -537,6 +600,11 @@ public class ClanDungeon extends InstanceScript
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code ClanDungeon} class.<br>
+	 * It initializes a new instance of the {@code ClanDungeon} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ClanDungeon();

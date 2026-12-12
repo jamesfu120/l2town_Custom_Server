@@ -20,6 +20,8 @@
  */
 package instances.KartiasLabyrinth;
 
+import java.util.List;
+
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -38,24 +40,13 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kartia Helper Eliyah's Guardian Spirit
+ * Represents the Guardian Spirit of Kartia Helper Eliyah.<br>
+ * This script handles the behavior and logic for this specific entity within the {@code KartiasLabyrinth} instance.
  * @author flanagak
  */
 public class KartiaHelperGuardian extends Script
 {
 	// NPCs
-	private static final int[] KARTIA_ELIYAH =
-	{
-		33615, // Eliyah (Kartia 85)
-		33626, // Eliyah (Kartia 90)
-		33637, // Eliyah (Kartia 95)
-	};
-	private static final int[] KARTIA_ADOLPH =
-	{
-		33609, // Adolph (Kartia 85)
-		33620, // Adolph (Kartia 90)
-		33631, // Adolph (Kartia 95)
-	};
 	private static final int[] KARTIA_FRIENDS =
 	{
 		33617, // Elise (Kartia 85)
@@ -92,6 +83,10 @@ public class KartiaHelperGuardian extends Script
 		207, // Solo 95
 	};
 	
+	/**
+	 * Private constructor for the {@code KartiaHelperGuardian} class.<br>
+	 * It initializes the required event listeners and creature IDs.
+	 */
 	private KartiaHelperGuardian()
 	{
 		addCreatureSeeId(KARTIA_GUARDIANS);
@@ -100,8 +95,15 @@ public class KartiaHelperGuardian extends Script
 		setInstanceStatusChangeId(this::onInstanceStatusChange, KARTIA_SOLO_INSTANCES);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method manages movement logic and skill usage based on specific event types.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} associated with the NPC action.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (instance == null)
@@ -153,17 +155,31 @@ public class KartiaHelperGuardian extends Script
 		}
 	}
 	
+	/**
+	 * Handles changes to the status of an instance.<br>
+	 * This method checks if the instance is active and starts timers for guardians.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current world and status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
 		final int status = event.getStatus();
 		if (status == 1)
 		{
-			instance.getAliveNpcs(KARTIA_GUARDIANS).forEach(guardian -> getTimers().addRepeatingTimer("CHECK_ACTION", 3000, guardian, null));
-			instance.getAliveNpcs(KARTIA_GUARDIANS).forEach(guardian -> getTimers().addRepeatingTimer("USE_SKILL", 6000, guardian, null));
+			final List<Npc> aliveGuardians = instance.getAliveNpcs(KARTIA_GUARDIANS);
+			aliveGuardians.forEach(guardian -> startScriptTimer("CHECK_ACTION", 3000, guardian, true));
+			aliveGuardians.forEach(guardian -> startScriptTimer("USE_SKILL", 6000, guardian, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It identifies the type of creature and stores it in the NPC variables.<br>
+	 * Players are stored as {@code PLAYER_OBJECT}.<br>
+	 * Specific NPCs like Adolph or Eliyah are stored in their respective object variables.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -171,16 +187,34 @@ public class KartiaHelperGuardian extends Script
 		{
 			npc.getVariables().set("PLAYER_OBJECT", creature.asPlayer());
 		}
-		else if (ArrayUtil.contains(KARTIA_ADOLPH, creature.getId()))
+		else
 		{
-			npc.getVariables().set("ADOLPH_OBJECT", creature);
-		}
-		else if (ArrayUtil.contains(KARTIA_ELIYAH, creature.getId()))
-		{
-			npc.getVariables().set("ELIYAH_OBJECT", creature);
+			switch (creature.getId())
+			{
+				case 33609: // Adolph (Kartia 85)
+				case 33620: // Adolph (Kartia 90)
+				case 33631: // Adolph (Kartia 95)
+				{
+					npc.getVariables().set("ADOLPH_OBJECT", creature);
+					break;
+				}
+				case 33615: // Eliyah (Kartia 85)
+				case 33626: // Eliyah (Kartia 90)
+				case 33637: // Eliyah (Kartia 95)
+				{
+					npc.getVariables().set("ELIYAH_OBJECT", creature);
+					break;
+				}
+			}
 		}
 	}
 	
+	/**
+	 * Causes the {@code Npc} to cast a random skill on its current target.<br>
+	 * This method checks if the target is valid and not a friend before casting.<br>
+	 * It selects between two specific skills based on instance parameters.
+	 * @param npc The {@code Npc} that will perform the action.
+	 */
 	public void useRandomSkill(Npc npc)
 	{
 		final WorldObject target = npc.getTarget();
@@ -221,6 +255,12 @@ public class KartiaHelperGuardian extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is attacked.<br>
+	 * This method checks if an NPC should target an attacker based on specific conditions.<br>
+	 * It ensures the NPC is not already in combat and the attacker is not a friend.
+	 * @param event The {@code OnCreatureAttacked} event containing details about the attack.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final Npc npc = event.getTarget().asNpc();
@@ -235,17 +275,28 @@ public class KartiaHelperGuardian extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature dies.<br>
+	 * This method cancels active timers for the target {@code Npc}.<br>
+	 * It also triggers the death animation for the attacker.
+	 * @param event The {@code OnCreatureDeath} event containing the target and attacker.
+	 */
 	public void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{
-			getTimers().cancelTimersOf(npc);
+			cancelScriptTimersOf(npc);
 			npc.doDie(event.getAttacker());
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code KartiaHelperGuardian} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KartiaHelperGuardian();

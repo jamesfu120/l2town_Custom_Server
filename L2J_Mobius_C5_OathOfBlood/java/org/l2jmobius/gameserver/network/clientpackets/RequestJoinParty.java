@@ -1,0 +1,292 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package org.l2jmobius.gameserver.network.clientpackets;
+
+import org.l2jmobius.gameserver.config.GeneralConfig;
+import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
+import org.l2jmobius.gameserver.entity.groups.Party;
+import org.l2jmobius.gameserver.entity.groups.PartyDistributionType;
+import org.l2jmobius.gameserver.network.GameClient;
+import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.network.serverpackets.AskJoinParty;
+import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+
+/**
+ * Handles a request from the client to join a specific party.<br>
+ * This packet is processed by the server to validate and execute the joining logic.
+ */
+public class RequestJoinParty extends ClientPacket
+{
+	private String _name;
+	private int _partyDistributionTypeId;
+	
+	@Override
+	protected void readImpl()
+	{
+		_name = readString();
+		_partyDistributionTypeId = readInt();
+	}
+	
+	@Override
+	protected void runImpl()
+	{
+		final Player requestor = getPlayer();
+		if (requestor == null)
+		{
+			return;
+		}
+		
+		final Player target = World.getPlayer(_name);
+		if (target == null)
+		{
+			requestor.sendPacket(SystemMessageId.YOU_MUST_FIRST_SELECT_A_USER_TO_INVITE_TO_YOUR_PARTY);
+			return;
+		}
+		
+		final GameClient targetClient = target.getClient();
+		if ((targetClient == null) || targetClient.isDetached())
+		{
+			requestor.sendMessage("Player is in offline mode.");
+			return;
+		}
+		
+		if (requestor.isPartyBanned())
+		{
+			requestor.sendMessage("You have been reported as an illegal program user, so participating in a party is not allowed.");
+			requestor.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
+		if (target.isPartyBanned())
+		{
+			requestor.sendMessage(target.getName() + " has been reported as an illegal program user and cannot join a party.");
+			return;
+		}
+		
+		if (!target.isVisibleFor(requestor))
+		{
+			requestor.sendPacket(SystemMessageId.THAT_IS_THE_INCORRECT_TARGET);
+			return;
+		}
+		
+		final boolean requestorRegistered = requestor.isRegisteredOnEvent();
+		final boolean targetRegistered = target.isRegisteredOnEvent();
+		if (requestorRegistered || targetRegistered)
+		{
+			if (GeneralConfig.ALLOW_PARTY_IN_SAME_EVENT)
+			{
+				if (!((requestor.getInstanceId() == target.getInstanceId()) && requestorRegistered && targetRegistered))
+				{
+					requestor.sendMessage("Event paticipants cannot be invited to parties.");
+					return;
+				}
+				
+				if (!requestor.getTeam().equals(target.getTeam()))
+				{
+					requestor.sendMessage("You cannot be invited to a party of another team.");
+					return;
+				}
+			}
+			else
+			{
+				requestor.sendMessage("Event paticipants cannot be invited to parties.");
+				return;
+			}
+		}
+		
+		SystemMessage sm;
+		if (target.isInParty())
+		{
+			sm = new SystemMessage(SystemMessageId.S1_IS_A_MEMBER_OF_ANOTHER_PARTY_AND_CANNOT_BE_INVITED);
+			sm.addString(target.getName());
+			requestor.sendPacket(sm);
+			return;
+		}
+		
+		// Nobody can invite to a party while blocking everything, or invite a player who blocks everything.
+		if (requestor.getMessageRefusal())
+		{
+			requestor.sendPacket(SystemMessageId.WHILE_BLOCKING_EVERYTHING_IT_IS_NOT_POSSIBLE_TO_SEND_INVITATIONS_FOR_ORGANIZING_PARTIES);
+			return;
+		}
+		
+		if (target.getMessageRefusal())
+		{
+			requestor.sendPacket(new SystemMessage(SystemMessageId.S1_IS_BLOCKING_EVERYTHING).addString(target.getName()));
+			return;
+		}
+		
+		if (BlockList.isBlocked(target, requestor))
+		{
+			sm = new SystemMessage(SystemMessageId.S1_HAS_PLACED_YOU_ON_HIS_HER_IGNORE_LIST);
+			sm.addString(target.getName());
+			requestor.sendPacket(sm);
+			return;
+		}
+		
+		if (target == requestor)
+		{
+			requestor.sendPacket(SystemMessageId.YOU_HAVE_INVITED_THE_WRONG_TARGET);
+			return;
+		}
+		
+		if (target.isCursedWeaponEquipped() || requestor.isCursedWeaponEquipped())
+		{
+			requestor.sendPacket(SystemMessageId.INVALID_TARGET);
+			return;
+		}
+		
+		if (target.isJailed() || requestor.isJailed())
+		{
+			requestor.sendMessage("You cannot invite a player while is in Jail.");
+			return;
+		}
+		
+		final boolean targetInOlympiad = target.isInOlympiadMode();
+		final boolean requestorInOlympiad = requestor.isInOlympiadMode();
+		if (targetInOlympiad || requestorInOlympiad)
+		{
+			if ((targetInOlympiad != requestorInOlympiad) || (target.getOlympiadGameId() != requestor.getOlympiadGameId()) || (target.getOlympiadSide() != requestor.getOlympiadSide()))
+			{
+				requestor.sendMessage("A user currently participating in the Olympiad cannot send party and friend invitations.");
+				return;
+			}
+		}
+		
+		if (requestor.isProcessingRequest())
+		{
+			requestor.sendPacket(SystemMessageId.WAITING_FOR_ANOTHER_REPLY);
+			return;
+		}
+		
+		if (target.isProcessingRequest())
+		{
+			sm = new SystemMessage(SystemMessageId.S1_IS_BUSY_PLEASE_TRY_AGAIN_LATER);
+			sm.addString(target.getName());
+			requestor.sendPacket(sm);
+			return;
+		}
+		
+		final Party party = requestor.getParty();
+		if ((party != null) && !party.isLeader(requestor))
+		{
+			requestor.sendPacket(SystemMessageId.ONLY_THE_LEADER_CAN_GIVE_OUT_INVITATIONS);
+			return;
+		}
+		
+		sm = new SystemMessage(SystemMessageId.YOU_HAVE_INVITED_S1_TO_YOUR_PARTY);
+		sm.addString(target.getName());
+		requestor.sendPacket(sm);
+		
+		if (!requestor.isInParty())
+		{
+			createNewParty(target, requestor);
+		}
+		else
+		{
+			if (requestor.getParty().isInDimensionalRift())
+			{
+				requestor.sendMessage("You cannot invite a player when you are in the Dimensional Rift.");
+			}
+			else
+			{
+				addTargetToParty(target, requestor);
+			}
+		}
+	}
+	
+	/**
+	 * Sends a party invitation to another player.<br>
+	 * This method checks if the requestor is the leader and if the party has space.<br>
+	 * It also verifies if the target is currently busy with another task.
+	 * @param target The {@code Player} who will receive the invitation.
+	 * @param requestor The {@code Player} who is sending the invitation.
+	 */
+	private void addTargetToParty(Player target, Player requestor)
+	{
+		final Party party = requestor.getParty();
+		
+		// Summary of people already in party and people that get invitation.
+		if (!party.isLeader(requestor))
+		{
+			requestor.sendPacket(SystemMessageId.ONLY_THE_LEADER_CAN_GIVE_OUT_INVITATIONS);
+			return;
+		}
+		
+		if (party.getMemberCount() >= 9)
+		{
+			requestor.sendPacket(SystemMessageId.THE_PARTY_IS_FULL);
+			return;
+		}
+		
+		if (party.getPendingInvitation() && !party.isInvitationRequestExpired())
+		{
+			requestor.sendPacket(SystemMessageId.WAITING_FOR_ANOTHER_REPLY);
+			return;
+		}
+		
+		if (!target.isProcessingRequest())
+		{
+			requestor.onTransactionRequest(target);
+			
+			// in case a leader change has happened, use party's mode
+			target.sendPacket(new AskJoinParty(requestor.getName(), party.getDistributionType()));
+			party.setPendingInvitation(true);
+		}
+		else
+		{
+			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_IS_BUSY_PLEASE_TRY_AGAIN_LATER);
+			sm.addString(target.getName());
+			requestor.sendPacket(sm);
+		}
+	}
+	
+	/**
+	 * Creates a new {@code Party} for the requestor based on the distribution type.<br>
+	 * It sends an invitation to the target player if no pending request exists.<br>
+	 * If a request is already pending, it notifies the requestor to wait.
+	 * @param target The player who receives the party invitation.
+	 * @param requestor The player who initiates the new party creation.
+	 */
+	private void createNewParty(Player target, Player requestor)
+	{
+		final PartyDistributionType partyDistributionType = PartyDistributionType.findById(_partyDistributionTypeId);
+		if (partyDistributionType == null)
+		{
+			return;
+		}
+		
+		if (!target.isProcessingRequest())
+		{
+			target.sendPacket(new AskJoinParty(requestor.getName(), partyDistributionType));
+			target.setActiveRequester(requestor);
+			requestor.onTransactionRequest(target);
+			requestor.setPartyDistributionType(partyDistributionType);
+		}
+		else
+		{
+			requestor.sendPacket(SystemMessageId.WAITING_FOR_ANOTHER_REPLY);
+		}
+	}
+}

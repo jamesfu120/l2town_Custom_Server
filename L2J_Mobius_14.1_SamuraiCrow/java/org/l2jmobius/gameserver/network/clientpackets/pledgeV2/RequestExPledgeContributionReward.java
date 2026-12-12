@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeContributionInfo;
 
 /**
+ * This packet is sent by the client to request information about experience rewards for pledge contributions.<br>
+ * It allows the server to process and return the relevant {@code ExPledgeContributionInfo} data.
  * @author Mobius
  */
 public class RequestExPledgeContributionReward extends ClientPacket
@@ -55,13 +57,14 @@ public class RequestExPledgeContributionReward extends ClientPacket
 			return;
 		}
 		
-		if (player.getVariables().getInt(PlayerVariables.CLAN_CONTRIBUTION_REWARDED_COUNT, 0) >= 5)
+		final int rewardedCount = player.getVariables().getInt(PlayerVariables.CLAN_CONTRIBUTION_REWARDED_COUNT, 0);
+		if (rewardedCount >= 5)
 		{
 			player.sendMessage("You have already been rewarded for this cycle.");
 			return;
 		}
 		
-		player.getVariables().set(PlayerVariables.CLAN_CONTRIBUTION_REWARDED_COUNT, player.getVariables().getInt(PlayerVariables.CLAN_CONTRIBUTION_REWARDED_COUNT, 0) + 1);
+		player.getVariables().set(PlayerVariables.CLAN_CONTRIBUTION_REWARDED_COUNT, rewardedCount + 1);
 		
 		player.setFame(player.getFame() + FeatureConfig.CLAN_CONTRIBUTION_FAME_REWARD);
 		player.sendMessage("You have been rewarded with " + FeatureConfig.CLAN_CONTRIBUTION_FAME_REWARD + " fame points.");

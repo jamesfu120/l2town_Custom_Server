@@ -11,6 +11,7 @@
 		<set name="weight" val="10" />
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hairall" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="26301" name="Anniversary Agathion" additionalName="14-day" type="Armor">
 		<!-- An accessory for the Lineage II anniversary. Summons Agathion Nepal Snow. -->
@@ -23,6 +24,7 @@
 		<set name="time" val="20160" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
 			<skill id="21149" level="1" /> <!-- Summon Agathion Nepal Snow -->
@@ -44,6 +46,7 @@
 		<set name="weight" val="10" />
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hairall" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="26303" name="Anniversary Agathion" additionalName="14-day" type="Armor">
 		<!-- An accessory for the Lineage II anniversary. Summons Agathion Nepal Snow. -->
@@ -56,6 +59,7 @@
 		<set name="time" val="20160" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
 			<skill id="21149" level="1" /> <!-- Summon Agathion Nepal Snow -->
@@ -75,6 +79,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27377" level="1" /> <!-- Summon Campfire -->
 		</skills>
@@ -87,6 +92,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27379" level="1" /> <!-- Summon Warm Kotatsu -->
 		</skills>
@@ -160,6 +166,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="price" val="1000" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">78</stat>
 			<stat type="mAtk">39</stat>
@@ -177,6 +184,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="price" val="1000" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="26314" name="Offering Test Ingredient 4" type="EtcItem">
 		<!-- Stackable item worth 1000 Adena. Premium item. -->
@@ -227,6 +235,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39634" min="10" max="10" chance="100" /> <!-- Venir's Talisman Lv. 1 -->
 		</capsuled_items>
@@ -240,6 +249,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39635" min="10" max="10" chance="100" /> <!-- Venir's Talisman Lv. 2 -->
 		</capsuled_items>
@@ -253,6 +263,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39636" min="8" max="8" chance="100" /> <!-- Venir's Talisman Lv. 3 -->
 		</capsuled_items>
@@ -266,6 +277,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39637" min="6" max="6" chance="100" /> <!-- Venir's Talisman Lv. 4 -->
 		</capsuled_items>
@@ -279,6 +291,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39638" min="4" max="4" chance="100" /> <!-- Venir's Talisman Lv. 5 -->
 		</capsuled_items>
@@ -292,6 +305,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39639" min="2" max="2" chance="100" /> <!-- Venir's Talisman Lv. 6 -->
 		</capsuled_items>
@@ -401,9 +415,11 @@
 	<item id="26334" name="School Uniform A Appearance Stone" type="EtcItem">
 		<!-- Changes your armor appearance into that of School Uniform 1. Upper and full-body armor only. Other armor pieces also start looking like School Uniform 1. To restore the default appearance, use Scroll: Restore Equipment. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="SCROLL" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="STEEL" />
 		<skills>
@@ -413,11 +429,13 @@
 	<item id="26335" name="School Uniform Hair A Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of a head accessory to that of School Uniform's Head Accessory 1. Can only be used on head accessories equipped in 2 slots. -->
 		<set name="icon" val="BranchSys3.Icon.g_shape_shifting_hair2" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
-		<set name="material" val="STEEL" />
 		<skills>
 			<skill id="27383" level="1" /> <!-- Appearance Stone: School Uniform's Head Accessory 1 -->
 		</skills>
@@ -425,11 +443,13 @@
 	<item id="26336" name="School Uniform B Appearance Stone" type="EtcItem">
 		<!-- Changes your armor appearance into that of School Uniform 2. Upper and full-body armor only. Other armor pieces also start looking like School Uniform 2. To restore the default appearance, use Scroll: Restore Equipment. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="SCROLL" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
-		<set name="material" val="STEEL" />
 		<skills>
 			<skill id="27384" level="1" /> <!-- Appearance Stone: School Uniform 2 -->
 		</skills>
@@ -437,11 +457,13 @@
 	<item id="26337" name="School Uniform Hair B Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of a head accessory to that of School Uniform's Head Accessory 2. Can only be used on head accessories equipped in 2 slots. -->
 		<set name="icon" val="BranchSys3.Icon.g_shape_shifting_hair2" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
-		<set name="material" val="STEEL" />
 		<skills>
 			<skill id="27385" level="1" /> <!-- Appearance Stone: School Uniform's Head Accessory 2 -->
 		</skills>
@@ -455,6 +477,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="equip_reuse_delay" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21477" level="1" /> <!-- Power of Abundance -->
 			<skill id="21364" level="1" subLevel="9001" /> <!-- Talisman of Abundance -->
@@ -469,6 +492,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="equip_reuse_delay" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21477" level="2" /> <!-- Power of Abundance -->
 			<skill id="21364" level="1" subLevel="9002" /> <!-- Talisman of Abundance -->
@@ -483,6 +507,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="equip_reuse_delay" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21477" level="3" /> <!-- Power of Abundance -->
 			<skill id="21364" level="1" subLevel="9003" /> <!-- Talisman of Abundance -->
@@ -497,6 +522,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="equip_reuse_delay" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21477" level="4" /> <!-- Power of Abundance -->
 			<skill id="21364" level="1" subLevel="9004" /> <!-- Talisman of Abundance -->
@@ -558,6 +584,7 @@
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9706" level="1" /> <!-- Kaliel's Wish Pouch -->
 		</skills>
@@ -568,6 +595,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="26348" name="Kaliel's Soul Pouch" type="EtcItem">
 		<!-- Double-click to obtain various items blessed by Kaliel that will help you acquire more XP. -->
@@ -578,6 +606,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9683" level="1" /> <!-- Kaliel's Soul Box -->
 		</skills>
@@ -591,6 +620,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9684" level="1" /> <!-- Kaliel's Gift Box -->
 		</skills>
@@ -607,6 +637,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2006" level="1" /> <!-- Scroll: Enchant A-grade Weapon -->
 		</skills>
@@ -623,6 +654,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2007" level="1" /> <!-- Scroll: Enchant A-grade Armor -->
 		</skills>
@@ -639,6 +671,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2021" level="1" /> <!-- Scroll: Enchant S-grade Weapon -->
 		</skills>
@@ -655,6 +688,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2022" level="1" /> <!-- Scroll: Enchant S-grade Armor -->
 		</skills>
@@ -667,6 +701,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="26355" name="Pirate Captain Outfit" type="Armor">
 		<!-- When equipped, changes the appearance of your armor, but not that of weapons, head accessories and accessories. -->
@@ -730,6 +765,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27388" level="1" /> <!-- Automatic Appearance Stone: Tears Weapon -->
 		</skills>
@@ -746,6 +782,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27389" level="1" /> <!-- Automatic Appearance Stone: Tears Weapon -->
 		</skills>
@@ -1199,6 +1236,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
 			<skill id="21388" level="1" /> <!-- Summon Agathion Anakim -->
@@ -1265,6 +1303,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27420" level="1" /> <!-- Rose (Female) Transformation -->
 		</skills>
@@ -1279,6 +1318,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27419" level="1" /> <!-- Rose (Male) Transformation -->
 		</skills>

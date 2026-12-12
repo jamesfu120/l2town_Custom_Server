@@ -98,6 +98,11 @@ public class Q10955_NewLifeLessons extends Quest
 			}
 			case "34210-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

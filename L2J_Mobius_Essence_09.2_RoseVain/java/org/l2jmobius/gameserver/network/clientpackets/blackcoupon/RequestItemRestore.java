@@ -35,6 +35,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.blackcoupon.ItemRestoreResult;
 
+/**
+ * Handles the client request to restore an item using a black coupon.<br>
+ * This packet triggers the restoration logic managed by {@code BlackCouponManager}.
+ */
 public class RequestItemRestore extends ClientPacket
 {
 	private int _brokenItemId;
@@ -58,7 +62,16 @@ public class RequestItemRestore extends ClientPacket
 		
 		final BlackCouponManager manager = BlackCouponManager.getInstance();
 		// Outside the event the coupon is never set (NPE), and the check must cover the count that is destroyed.
-		if (!manager.getEventStatus() || (player.getInventory().getInventoryItemCount(manager.getBlackCouponId(), -1) < manager.getBlackCouponCount()))
+		if (!manager.getEventStatus())
+		{
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			player.sendPacket(ItemRestoreResult.FAIL);
+			return;
+		}
+		
+		final int blackCouponId = manager.getBlackCouponId();
+		final long blackCouponCount = manager.getBlackCouponCount();
+		if (player.getInventory().getInventoryItemCount(blackCouponId, -1) < blackCouponCount)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			player.sendPacket(ItemRestoreResult.FAIL);
@@ -77,7 +90,7 @@ public class RequestItemRestore extends ClientPacket
 		}
 		
 		final ItemRestoreHolder restoreHolder = filter.stream().filter(holder -> holder.getEnchantLevel() == _enchantLevel).min(Comparator.comparingLong(ItemRestoreHolder::getDestroyDate)).orElse(null);
-		if ((restoreHolder == null) || !player.destroyItemByItemId(ItemProcessType.FEE, manager.getBlackCouponId(), manager.getBlackCouponCount(), player, true))
+		if ((restoreHolder == null) || !player.destroyItemByItemId(ItemProcessType.FEE, blackCouponId, blackCouponCount, player, true))
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			player.sendPacket(ItemRestoreResult.FAIL);

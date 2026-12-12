@@ -17,7 +17,7 @@
 		<acquire exp="1157" sp="0" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="702.208201892744" hpRegen="3.5" mp="372.262773722628" mpRegen="1.5" />
-			<attack physical="172.641566084189" magical="94.0808080790808" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="172.641566084189" magical="94.0808080790808" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="129.508196721311" magical="95.0633534096499" />
 			<speed>
 				<walk ground="45" />
@@ -2111,7 +2111,7 @@
 		<acquire exp="11979" sp="2" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1570.34700315457" hpRegen="4.5" mp="832.116788321168" mpRegen="1.8" />
-			<attack physical="488.262910798122" magical="234.025196405062" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="488.262910798122" magical="234.025196405062" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="214.788732394366" magical="157.065670584741" />
 			<speed>
 				<walk ground="70" />
@@ -2185,7 +2185,7 @@
 		<acquire exp="12276" sp="2" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1621.45110410095" hpRegen="5.5" mp="861.313868613139" mpRegen="2.1" />
-			<attack physical="511.667819360127" magical="244.913382009707" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="511.667819360127" magical="244.913382009707" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="219.326128417038" magical="160.349861743359" />
 			<speed>
 				<walk ground="55" />

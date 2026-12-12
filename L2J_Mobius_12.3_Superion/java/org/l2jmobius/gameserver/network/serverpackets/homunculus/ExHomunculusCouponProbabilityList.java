@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of probabilities for the {@code Homunculus} coupon system to the client.<br>
+ * It allows the game client to display the correct chances associated with specific homunculus types.
  * @author Index
  */
 public class ExHomunculusCouponProbabilityList extends ServerPacket
@@ -37,6 +39,13 @@ public class ExHomunculusCouponProbabilityList extends ServerPacket
 	private final Player _player;
 	private final int _couponId;
 	
+	/**
+	 * Creates a new packet to send homunculus coupon probabilities.<br>
+	 * This constructor initializes the data for a specific {@code Player}.<br>
+	 * It also sets the required {@code couponId}.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param couponId The unique identifier for the coupon.
+	 */
 	public ExHomunculusCouponProbabilityList(Player player, int couponId)
 	{
 		_player = player;

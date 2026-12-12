@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the transmission of a list containing relic probabilities to the client.<br>
+ * It allows the game server to communicate specific drop rates or chances for various relics.
  * @author Brado
  */
 public class RelicsProbList extends ServerPacket
@@ -38,6 +40,13 @@ public class RelicsProbList extends ServerPacket
 	private final int _grade;
 	private Map<Integer, Long> _relics = new LinkedHashMap<>();
 	
+	/**
+	 * Creates a new {@code RelicsProbList} packet.<br>
+	 * This constructor initializes the relic data for the client.
+	 * @param type The category type of the relics.
+	 * @param grade The quality grade of the relics.
+	 * @param relics A map containing the relic IDs and their corresponding probabilities.
+	 */
 	public RelicsProbList(int type, int grade, Map<Integer, Long> relics)
 	{
 		_type = type;

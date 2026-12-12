@@ -26,9 +26,11 @@ import java.util.List;
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the Balthus knights related configurations.
+ * This class handles the loading of all configuration settings related to Balthus knights.<br>
+ * It provides a centralized way to manage these specific game parameters.
  * @author Mobius
  */
 public class BalthusKnightsConfig
@@ -44,6 +46,11 @@ public class BalthusKnightsConfig
 	public static List<ItemHolder> BALTHUS_KNIGHTS_REWARDS = new ArrayList<>();
 	public static boolean BALTHUS_KNIGHTS_REWARD_SKILLS;
 	
+	/**
+	 * Loads the configuration settings for Balthus knights.<br>
+	 * This method reads values from the {@code BALTHUS_KNIGHTS_CONFIG_FILE}.<br>
+	 * It populates the static fields of this class.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(BALTHUS_KNIGHTS_CONFIG_FILE);
@@ -55,15 +62,7 @@ public class BalthusKnightsConfig
 		BALTHUS_KNIGHTS_LOCATION = new Location(Integer.parseInt(balthusKnightsLocation[0]), Integer.parseInt(balthusKnightsLocation[1]), Integer.parseInt(balthusKnightsLocation[2]));
 		
 		BALTHUS_KNIGHTS_REWARDS.clear();
-		for (String s : config.getString("BalthusKnightsRewards", "46919;1").split(","))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			
-			BALTHUS_KNIGHTS_REWARDS.add(new ItemHolder(Integer.parseInt(s.split(";")[0]), Integer.parseInt(s.split(";")[1])));
-		}
+		BALTHUS_KNIGHTS_REWARDS.addAll(ItemHolderParser.parseItemHolders(config, "BalthusKnightsRewards", "46919,1"));
 		
 		BALTHUS_KNIGHTS_REWARD_SKILLS = config.getBoolean("BalthusKnightsRewardSkills", true);
 	}

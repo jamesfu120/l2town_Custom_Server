@@ -28,7 +28,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 
 /**
- * This class loads all the custom multilingual support related configurations.
+ * This class loads all the custom multilingual support related configurations.<br>
+ * It provides settings for handling multiple languages within the game server.
  * @author Mobius
  */
 public class MultilingualSupportConfig
@@ -44,6 +45,11 @@ public class MultilingualSupportConfig
 	public static List<String> MULTILANG_ALLOWED = new ArrayList<>();
 	public static boolean MULTILANG_VOICED_ALLOW;
 	
+	/**
+	 * Loads the multilingual support settings from the configuration file.<br>
+	 * This method populates all static fields in {@code MultilingualSupportConfig}.<br>
+	 * It sets defaults for language codes and enables specific features.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(MULTILANGUAL_SUPPORT_CONFIG_FILE);

@@ -25,24 +25,45 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Item Effect: Gives teleport bookmark slots to the owner.
+ * This effect grants additional teleport bookmark slots to the owner of an item.<br>
+ * It is used to expand the player's available bookmarks through specific items.
  * @author Nik
  */
 public class AddTeleportBookmarkSlot extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * This method initializes the effect with specific parameters.<br>
+	 * It sets the number of teleport bookmark slots to be added.<br>
+	 * The value is retrieved from the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public AddTeleportBookmarkSlot(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method increases the teleport bookmark slots for a {@code Player}.<br>
+	 * It sends a system message to notify the player of the change.
+	 * @param effector The creature who triggers the effect.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with this effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

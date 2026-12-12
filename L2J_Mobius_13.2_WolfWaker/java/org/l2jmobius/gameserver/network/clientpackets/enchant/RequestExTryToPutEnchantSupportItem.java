@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.ExPutEnchantSuppor
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ChangedEnchantTargetItemProbabilityList;
 
 /**
+ * Handles the client request to attempt placing an {@code EnchantSupportItem} onto a target item.<br>
+ * This packet initiates the process for applying support enchantments during the enchantment sequence.
  * @author KenM
  */
 public class RequestExTryToPutEnchantSupportItem extends ClientPacket
@@ -74,7 +76,7 @@ public class RequestExTryToPutEnchantSupportItem extends ClientPacket
 		
 		final EnchantScroll scrollTemplate = EnchantItemData.getInstance().getEnchantScroll(scroll);
 		final EnchantSupportItem supportTemplate = EnchantItemData.getInstance().getSupportItem(support);
-		if ((scrollTemplate == null) || (supportTemplate == null) || !scrollTemplate.isValid(item, supportTemplate))
+		if ((scrollTemplate == null) || (supportTemplate == null) || !scrollTemplate.isValid(item, supportTemplate) || !supportTemplate.isValid(item, null))
 		{
 			// Message may be custom.
 			player.sendPacket(SystemMessageId.INAPPROPRIATE_ENCHANT_CONDITIONS);

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00167_DwarvenKinship;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Dwarven Kinship (167)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00167_DwarvenKinship extends Quest
 {
@@ -52,55 +56,57 @@ public class Q00167_DwarvenKinship extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (event)
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "warehouse_keeper_norman_q0323_02.html":
 			{
-				case "30210-02.html":
+				if (qs.isCond(2) && hasQuestItems(player, NORMANS_LETTER))
 				{
-					if (qs.isCond(2) && hasQuestItems(player, NORMANS_LETTER))
-					{
-						giveAdena(player, 20000, true);
-						qs.exitQuest(false, true);
-						htmltext = event;
-					}
-					break;
-				}
-				case "30255-02.html":
-				{
+					giveAdena(player, 20000, true);
+					qs.exitQuest(false, true);
 					htmltext = event;
-					break;
 				}
-				case "30255-03.html":
+				break;
+			}
+			case "harprock_q0323_02.html":
+			{
+				htmltext = event;
+				break;
+			}
+			case "harprock_q0323_03.html":
+			{
+				if (qs.isCond(1) && hasQuestItems(player, CARLONS_LETTER))
 				{
-					if (qs.isCond(1) && hasQuestItems(player, CARLONS_LETTER))
-					{
-						takeItems(player, CARLONS_LETTER, -1);
-						giveItems(player, NORMANS_LETTER, 1);
-						giveAdena(player, 2000, true);
-						qs.setCond(2);
-						htmltext = event;
-					}
-					break;
-				}
-				case "30255-04.html":
-				{
-					if (qs.isCond(1) && hasQuestItems(player, CARLONS_LETTER))
-					{
-						giveAdena(player, 15000, true);
-						qs.exitQuest(false, true);
-						htmltext = event;
-					}
-					break;
-				}
-				case "30350-03.htm":
-				{
-					qs.startQuest();
-					giveItems(player, CARLONS_LETTER, 1);
+					takeItems(player, CARLONS_LETTER, -1);
+					giveItems(player, NORMANS_LETTER, 1);
+					giveAdena(player, 2000, true);
+					qs.setCond(2);
 					htmltext = event;
-					break;
 				}
+				break;
+			}
+			case "harprock_q0323_04.html":
+			{
+				if (qs.isCond(1) && hasQuestItems(player, CARLONS_LETTER))
+				{
+					giveAdena(player, 15000, true);
+					qs.exitQuest(false, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "calculain_q0323_04.htm":
+			{
+				qs.startQuest();
+				giveItems(player, CARLONS_LETTER, 1);
+				htmltext = event;
+				break;
 			}
 		}
 		
@@ -120,14 +126,14 @@ public class Q00167_DwarvenKinship extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? "30350-02.htm" : "30350-01.htm";
+						htmltext = (player.getLevel() >= MIN_LEVEL) ? "calculain_q0323_03.htm" : "calculain_q0323_02.htm";
 						break;
 					}
 					case State.STARTED:
 					{
 						if (qs.isCond(1) && hasQuestItems(player, CARLONS_LETTER))
 						{
-							htmltext = "30350-04.html";
+							htmltext = "calculain_q0323_05.html";
 						}
 						break;
 					}
@@ -143,11 +149,11 @@ public class Q00167_DwarvenKinship extends Quest
 			{
 				if (qs.isCond(1) && hasQuestItems(player, CARLONS_LETTER))
 				{
-					htmltext = "30255-01.html";
+					htmltext = "harprock_q0323_01.html";
 				}
 				else if (qs.isCond(2) && hasQuestItems(player, NORMANS_LETTER))
 				{
-					htmltext = "30255-05.html";
+					htmltext = "harprock_q0323_05.html";
 				}
 				break;
 			}
@@ -155,7 +161,7 @@ public class Q00167_DwarvenKinship extends Quest
 			{
 				if (qs.isCond(2) && hasQuestItems(player, NORMANS_LETTER))
 				{
-					htmltext = "30210-01.html";
+					htmltext = "warehouse_keeper_norman_q0323_01.html";
 				}
 				break;
 			}

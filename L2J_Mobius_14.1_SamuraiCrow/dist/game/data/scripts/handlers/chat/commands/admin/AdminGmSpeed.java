@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * A retail-like implementation of //gmspeed builder command.
+ * Handles the {@code //gmspeed} admin command to modify movement speed.<br>
+ * This provides a retail-like implementation for adjusting game speed.
  * @author lord_rex
  */
 public class AdminGmSpeed implements IAdminCommandHandler
@@ -42,6 +43,14 @@ public class AdminGmSpeed implements IAdminCommandHandler
 	
 	private static final Set<Stat> SPEED_STATS = EnumSet.of(Stat.RUN_SPEED, Stat.WALK_SPEED, Stat.SWIM_RUN_SPEED, Stat.SWIM_WALK_SPEED, Stat.FLY_RUN_SPEED, Stat.FLY_WALK_SPEED);
 	
+	/**
+	 * Processes the admin game speed command.<br>
+	 * It adjusts the movement speed of a target creature or player.<br>
+	 * The command requires a numeric value between 0 and 10.
+	 * @param command The full command string sent by the user.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -112,6 +121,11 @@ public class AdminGmSpeed implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available commands for this handler.<br>
+	 * This method returns all registered command strings.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

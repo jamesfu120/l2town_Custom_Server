@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Wrath of Verdure (267)
+ */
 public class Q00267_WrathOfVerdure extends Quest
 {
 	// Items
@@ -56,11 +59,11 @@ public class Q00267_WrathOfVerdure extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31853-03.htm"))
+		if (event.equals("31853-03.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 4))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31853-06.htm"))
+		else if (event.equals("31853-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

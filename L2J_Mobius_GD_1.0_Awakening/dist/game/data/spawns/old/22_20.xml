@@ -1,0 +1,797 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma01" minZ="-3496" maxZ="-3096">
+				<node x="85506" y="95105" />
+				<node x="84154" y="94935" />
+				<node x="83788" y="94311" />
+				<node x="84071" y="93382" />
+				<node x="86705" y="92874" />
+				<node x="89784" y="92913" />
+				<node x="86986" y="94818" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma02" minZ="-3364" maxZ="-3064">
+				<node x="87824" y="90141" />
+				<node x="90193" y="90351" />
+				<node x="90154" y="92865" />
+				<node x="86020" y="92802" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma03" minZ="-3532" maxZ="-3132">
+				<node x="90226" y="90225" />
+				<node x="93824" y="90350" />
+				<node x="93807" y="91179" />
+				<node x="94404" y="91216" />
+				<node x="93846" y="92149" />
+				<node x="92407" y="92828" />
+				<node x="90231" y="93038" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma04" minZ="-3664" maxZ="-3164">
+				<node x="90621" y="86217" />
+				<node x="93117" y="86786" />
+				<node x="94874" y="88615" />
+				<node x="94808" y="89710" />
+				<node x="94466" y="90314" />
+				<node x="90876" y="90210" />
+				<node x="90934" y="87988" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma05" minZ="-3772" maxZ="-3272">
+				<node x="90628" y="82190" />
+				<node x="93474" y="82874" />
+				<node x="93266" y="84255" />
+				<node x="93018" y="86680" />
+				<node x="90623" y="86146" />
+				<node x="90518" y="83819" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma06" minZ="-3628" maxZ="-3028">
+				<node x="93898" y="78545" />
+				<node x="93745" y="80663" />
+				<node x="93279" y="81267" />
+				<node x="93419" y="82805" />
+				<node x="89967" y="81996" />
+				<node x="90102" y="80395" />
+				<node x="90114" y="78154" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma07" minZ="-3624" maxZ="-3024">
+				<node x="90126" y="75727" />
+				<node x="92012" y="75066" />
+				<node x="93712" y="76300" />
+				<node x="93881" y="78502" />
+				<node x="90110" y="78107" />
+				<node x="90130" y="76314" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma08" minZ="-3764" maxZ="-3164">
+				<node x="83574" y="81143" />
+				<node x="84317" y="78566" />
+				<node x="90032" y="80379" />
+				<node x="89805" y="82652" />
+				<node x="88113" y="82041" />
+				<node x="87565" y="81617" />
+				<node x="86704" y="81466" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma09" minZ="-3736" maxZ="-3236">
+				<node x="84825" y="76246" />
+				<node x="90083" y="76311" />
+				<node x="90055" y="80311" />
+				<node x="84326" y="78491" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma10" minZ="-3700" maxZ="-3100">
+				<node x="90010" y="75377" />
+				<node x="90003" y="76237" />
+				<node x="84872" y="76159" />
+				<node x="85344" y="74443" />
+				<node x="86602" y="73053" />
+				<node x="87873" y="73006" />
+				<node x="88387" y="74005" />
+				<node x="88585" y="74722" />
+				<node x="88585" y="74722" />
+			</territory>
+		</territories>
+		<npc id="18864" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma11" minZ="-3764" maxZ="-3064">
+				<node x="80624" y="78522" />
+				<node x="84158" y="78474" />
+				<node x="83401" y="81285" />
+				<node x="82869" y="81739" />
+				<node x="81475" y="82293" />
+				<node x="80331" y="81043" />
+			</territory>
+		</territories>
+		<npc id="18864" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_Hdoma12" minZ="-3764" maxZ="-3164">
+				<node x="83830" y="75409" />
+				<node x="85090" y="74493" />
+				<node x="84190" y="78433" />
+				<node x="80674" y="78445" />
+				<node x="80768" y="77501" />
+			</territory>
+		</territories>
+		<npc id="18864" count="1" respawnTime="20sec" respawnRandom="5sec" /> <!-- Fantasy Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma01" minZ="-3512" maxZ="-3112">
+				<node x="85439" y="95696" />
+				<node x="84086" y="95526" />
+				<node x="83051" y="95004" />
+				<node x="83248" y="92984" />
+				<node x="85144" y="92799" />
+				<node x="89859" y="93553" />
+				<node x="86919" y="95409" />
+			</territory>
+		</territories>
+		<npc id="22768" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma02" minZ="-3380" maxZ="-3080">
+				<node x="87160" y="89628" />
+				<node x="90161" y="89872" />
+				<node x="90176" y="93580" />
+				<node x="85156" y="92788" />
+			</territory>
+		</territories>
+		<npc id="22768" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma03" minZ="-3548" maxZ="-3148">
+				<node x="90194" y="90193" />
+				<node x="94901" y="90359" />
+				<node x="94883" y="91074" />
+				<node x="95510" y="91111" />
+				<node x="94697" y="92266" />
+				<node x="92940" y="93410" />
+				<node x="90191" y="93580" />
+			</territory>
+		</territories>
+		<npc id="22768" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma04" minZ="-3680" maxZ="-3180">
+				<node x="89949" y="85908" />
+				<node x="94192" y="86646" />
+				<node x="96014" y="88663" />
+				<node x="95948" y="89758" />
+				<node x="95591" y="90355" />
+				<node x="90307" y="90177" />
+				<node x="90295" y="87920" />
+			</territory>
+		</territories>
+		<npc id="22768" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma05" minZ="-3788" maxZ="-3288">
+				<node x="89934" y="82096" />
+				<node x="94266" y="82945" />
+				<node x="94058" y="84326" />
+				<node x="93753" y="86416" />
+				<node x="90085" y="85791" />
+				<node x="89695" y="85273" />
+				<node x="89798" y="83627" />
+			</territory>
+		</territories>
+		<npc id="22768" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22770" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma06" minZ="-3644" maxZ="-3044">
+				<node x="94708" y="78626" />
+				<node x="94588" y="80744" />
+				<node x="94050" y="81312" />
+				<node x="94190" y="82850" />
+				<node x="89935" y="81964" />
+				<node x="90070" y="80363" />
+				<node x="90082" y="78122" />
+			</territory>
+		</territories>
+		<npc id="22768" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma07" minZ="-3640" maxZ="-3040">
+				<node x="90067" y="74941" />
+				<node x="92412" y="73948" />
+				<node x="94417" y="75628" />
+				<node x="94604" y="78552" />
+				<node x="90078" y="78075" />
+				<node x="90098" y="76282" />
+			</territory>
+		</territories>
+		<npc id="22768" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma08" minZ="-3780" maxZ="-3180">
+				<node x="83278" y="81946" />
+				<node x="84183" y="78534" />
+				<node x="90000" y="80347" />
+				<node x="89686" y="83454" />
+				<node x="87995" y="82844" />
+				<node x="87447" y="82420" />
+				<node x="86586" y="82269" />
+			</territory>
+		</territories>
+		<npc id="22768" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma09" minZ="-3752" maxZ="-3252">
+				<node x="84713" y="76214" />
+				<node x="90051" y="76279" />
+				<node x="90023" y="80279" />
+				<node x="84214" y="78459" />
+			</territory>
+		</territories>
+		<npc id="22768" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma10" minZ="-3716" maxZ="-3116">
+				<node x="89999" y="73969" />
+				<node x="90071" y="76239" />
+				<node x="84745" y="76174" />
+				<node x="85418" y="73245" />
+				<node x="86572" y="72032" />
+				<node x="87844" y="71986" />
+				<node x="88920" y="73066" />
+				<node x="88848" y="74410" />
+				<node x="88848" y="74410" />
+			</territory>
+		</territories>
+		<npc id="22768" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma11" minZ="-3780" maxZ="-3080">
+				<node x="79693" y="78474" />
+				<node x="84126" y="78442" />
+				<node x="83204" y="82112" />
+				<node x="83012" y="83447" />
+				<node x="80916" y="83668" />
+				<node x="79400" y="80996" />
+			</territory>
+		</territories>
+		<npc id="22768" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma12" minZ="-3780" maxZ="-3180">
+				<node x="84052" y="74360" />
+				<node x="85353" y="73299" />
+				<node x="84220" y="78339" />
+				<node x="79100" y="78407" />
+				<node x="79933" y="76452" />
+			</territory>
+		</territories>
+		<npc id="22768" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma_a1" minZ="-3764" maxZ="-3464">
+				<node x="83885" y="80497" />
+				<node x="83325" y="80678" />
+				<node x="82690" y="80480" />
+				<node x="82628" y="79804" />
+				<node x="82713" y="79397" />
+				<node x="82713" y="79397" />
+				<node x="82025" y="78227" />
+				<node x="81718" y="77815" />
+				<node x="81959" y="77379" />
+				<node x="82656" y="77511" />
+				<node x="82656" y="77511" />
+				<node x="83152" y="77939" />
+				<node x="83913" y="78957" />
+				<node x="84190" y="79474" />
+				<node x="84276" y="80099" />
+			</territory>
+		</territories>
+		<npc id="22769" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma_a2" minZ="-3344" maxZ="-3044">
+				<node x="91337" y="77665" />
+				<node x="92093" y="78507" />
+				<node x="92023" y="79105" />
+				<node x="90291" y="79743" />
+				<node x="89466" y="79279" />
+				<node x="89466" y="79279" />
+				<node x="89600" y="77834" />
+				<node x="88778" y="76650" />
+				<node x="89692" y="76002" />
+				<node x="90764" y="77561" />
+			</territory>
+		</territories>
+		<npc id="22768" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma_a3" minZ="-3744" maxZ="-3444">
+				<node x="92252" y="83601" />
+				<node x="92511" y="84114" />
+				<node x="92404" y="84883" />
+				<node x="92551" y="85384" />
+				<node x="91803" y="85573" />
+				<node x="91803" y="85573" />
+				<node x="91274" y="84945" />
+				<node x="91187" y="84524" />
+				<node x="91292" y="83863" />
+			</territory>
+		</territories>
+		<npc id="22768" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22772" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma_a4" minZ="-3608" maxZ="-3208">
+				<node x="93513" y="87903" />
+				<node x="93911" y="88740" />
+				<node x="93830" y="89533" />
+				<node x="93276" y="89513" />
+				<node x="92059" y="88226" />
+				<node x="92059" y="88226" />
+				<node x="91971" y="87777" />
+				<node x="92480" y="87548" />
+				<node x="92819" y="87217" />
+				<node x="93286" y="87391" />
+			</territory>
+		</territories>
+		<npc id="22768" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22769" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Warrior -->
+		<npc id="22770" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_doma_a5" minZ="-3288" maxZ="-2788">
+				<node x="88568" y="92008" />
+				<node x="90012" y="92048" />
+				<node x="90093" y="92642" />
+				<node x="88464" y="92784" />
+				<node x="87451" y="93745" />
+				<node x="87451" y="93745" />
+				<node x="86372" y="92881" />
+				<node x="87136" y="92149" />
+			</territory>
+		</territories>
+		<npc id="22768" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Scout -->
+		<npc id="22770" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Soldier -->
+		<npc id="22771" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Berserker -->
+		<npc id="22772" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Archer -->
+		<npc id="22774" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Tanta Lizardman Summoner -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rrug01" minZ="-3744" maxZ="-3144">
+				<node x="81339" y="81736" />
+				<node x="80393" y="80565" />
+				<node x="80497" y="79902" />
+				<node x="81724" y="80391" />
+				<node x="81885" y="79224" />
+				<node x="80356" y="78399" />
+				<node x="80814" y="76584" />
+				<node x="81330" y="76044" />
+				<node x="83112" y="75632" />
+				<node x="85032" y="74338" />
+				<node x="85686" y="75194" />
+				<node x="84159" y="76994" />
+				<node x="84260" y="77769" />
+				<node x="85274" y="78338" />
+				<node x="85637" y="81077" />
+				<node x="84431" y="81804" />
+				<node x="83397" y="81505" />
+				<node x="82001" y="82940" />
+				<node x="80864" y="82644" />
+			</territory>
+		</territories>
+		<npc id="18865" count="8" respawnTime="30sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+		<npc id="18866" count="7" respawnTime="20sec" respawnRandom="5sec" /> <!-- Rainbow Frog -->
+		<npc id="18868" count="16" respawnTime="10sec" respawnRandom="5sec" /> <!-- Vitality Plant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rrug02" minZ="-3568" maxZ="-3168">
+				<node x="88468" y="81335" />
+				<node x="87339" y="79594" />
+				<node x="88198" y="78376" />
+				<node x="86473" y="78348" />
+				<node x="86211" y="77578" />
+				<node x="87362" y="76016" />
+				<node x="86617" y="74523" />
+				<node x="88157" y="73135" />
+				<node x="89169" y="74499" />
+				<node x="91685" y="75475" />
+				<node x="92553" y="74971" />
+				<node x="92809" y="75466" />
+				<node x="92157" y="76350" />
+				<node x="92619" y="76950" />
+				<node x="93781" y="76709" />
+				<node x="94152" y="79492" />
+				<node x="93084" y="81226" />
+				<node x="91457" y="81814" />
+				<node x="90533" y="81086" />
+			</territory>
+		</territories>
+		<npc id="18865" count="10" respawnTime="30sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+		<npc id="18866" count="9" respawnTime="20sec" respawnRandom="5sec" /> <!-- Rainbow Frog -->
+		<npc id="18868" count="20" respawnTime="10sec" respawnRandom="5sec" /> <!-- Vitality Plant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rrug03" minZ="-3668" maxZ="-3368">
+				<node x="93994" y="83476" />
+				<node x="93310" y="84016" />
+				<node x="93185" y="86210" />
+				<node x="91345" y="86454" />
+				<node x="90583" y="86343" />
+				<node x="90099" y="85399" />
+				<node x="90527" y="83859" />
+				<node x="89915" y="83247" />
+				<node x="90323" y="82619" />
+				<node x="92175" y="82214" />
+				<node x="93839" y="82582" />
+			</territory>
+		</territories>
+		<npc id="18865" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+		<npc id="18866" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Rainbow Frog -->
+		<npc id="18868" count="10" respawnTime="10sec" respawnRandom="5sec" /> <!-- Vitality Plant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rrug04" minZ="-3608" maxZ="-3108">
+				<node x="94588" y="90508" />
+				<node x="93165" y="91174" />
+				<node x="92774" y="90205" />
+				<node x="91874" y="90026" />
+				<node x="91449" y="89018" />
+				<node x="90269" y="88575" />
+				<node x="91409" y="86478" />
+				<node x="93203" y="86272" />
+				<node x="94154" y="87126" />
+				<node x="94506" y="87978" />
+				<node x="95623" y="89043" />
+				<node x="95175" y="89795" />
+				<node x="94841" y="90063" />
+			</territory>
+		</territories>
+		<npc id="18865" count="5" respawnTime="30sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+		<npc id="18866" count="5" respawnTime="20sec" respawnRandom="5sec" /> <!-- Rainbow Frog -->
+		<npc id="18868" count="12" respawnTime="10sec" respawnRandom="5sec" /> <!-- Vitality Plant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rrug05" minZ="-3568" maxZ="-2968">
+				<node x="91070" y="92840" />
+				<node x="86774" y="94622" />
+				<node x="86165" y="93839" />
+				<node x="85237" y="94836" />
+				<node x="83887" y="93863" />
+				<node x="84716" y="93221" />
+				<node x="85714" y="92670" />
+				<node x="86767" y="90828" />
+				<node x="90862" y="90747" />
+				<node x="91384" y="91633" />
+				<node x="92561" y="92566" />
+				<node x="92346" y="93226" />
+			</territory>
+		</territories>
+		<npc id="18865" count="6" respawnTime="30sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+		<npc id="18866" count="6" respawnTime="20sec" respawnRandom="5sec" /> <!-- Rainbow Frog -->
+		<npc id="18868" count="12" respawnTime="10sec" respawnRandom="5sec" /> <!-- Vitality Plant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rug01" minZ="-3716" maxZ="-3416">
+				<node x="84900" y="73795" />
+				<node x="87732" y="72139" />
+				<node x="88334" y="72910" />
+				<node x="86558" y="74502" />
+				<node x="87295" y="75990" />
+				<node x="86749" y="76682" />
+			</territory>
+		</territories>
+		<npc id="18865" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rug02" minZ="-3752" maxZ="-3452">
+				<node x="84223" y="77014" />
+				<node x="85742" y="75221" />
+				<node x="86714" y="76764" />
+				<node x="85338" y="78318" />
+				<node x="84304" y="77728" />
+			</territory>
+		</territories>
+		<npc id="18865" count="3" respawnTime="20sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rug03" minZ="-3680" maxZ="-3280">
+				<node x="85322" y="78385" />
+				<node x="88034" y="78422" />
+				<node x="87192" y="79571" />
+				<node x="88418" y="81396" />
+				<node x="85892" y="82552" />
+			</territory>
+		</territories>
+		<npc id="18865" count="4" respawnTime="20sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rug04" minZ="-3608" maxZ="-3308">
+				<node x="88087" y="81760" />
+				<node x="88841" y="81373" />
+				<node x="90468" y="81167" />
+				<node x="91738" y="82199" />
+				<node x="89919" y="82579" />
+				<node x="89306" y="83476" />
+			</territory>
+		</territories>
+		<npc id="18865" count="1" respawnTime="20sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rug05" minZ="-3500" maxZ="-3200">
+				<node x="90424" y="89901" />
+				<node x="91425" y="89425" />
+				<node x="91986" y="90457" />
+				<node x="92808" y="90630" />
+				<node x="93595" y="92473" />
+				<node x="92575" y="92471" />
+				<node x="91488" y="91591" />
+			</territory>
+		</territories>
+		<npc id="18865" count="2" respawnTime="20sec" respawnRandom="5sec" /> <!-- Sticky Mushroom -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_mb2220_ugozg02" minZ="-3780" maxZ="-3380">
+				<node x="96778" y="85146" />
+				<node x="97387" y="85738" />
+				<node x="97317" y="86298" />
+				<node x="96166" y="86012" />
+				<node x="95526" y="85644" />
+				<node x="95658" y="84927" />
+				<node x="96011" y="84802" />
+			</territory>
+		</territories>
+		<npc id="18867" count="3" respawnTime="10sec" respawnRandom="5sec" /> <!-- Abyss Weed -->
+		<npc id="18868" count="3" respawnTime="10sec" respawnRandom="5sec" /> <!-- Vitality Plant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_qm2220_01" minZ="-3776" maxZ="-3476">
+				<node x="98056" y="79316" />
+				<node x="98116" y="76416" />
+				<node x="97108" y="76352" />
+				<node x="95516" y="79240" />
+				<node x="96132" y="79892" />
+			</territory>
+		</territories>
+		<npc id="20577" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman -->
+		<npc id="20578" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Archer -->
+		<npc id="20579" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Soldier -->
+		<npc id="20580" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Warrior -->
+		<npc id="20581" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Shaman -->
+		<npc id="20582" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Overlord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_qm2220_02" minZ="-3640" maxZ="-3340">
+				<node x="94615" y="74573" />
+				<node x="97017" y="76457" />
+				<node x="95484" y="79247" />
+				<node x="95036" y="77252" />
+				<node x="95027" y="76436" />
+			</territory>
+		</territories>
+		<npc id="20577" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman -->
+		<npc id="20578" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Archer -->
+		<npc id="20579" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Soldier -->
+		<npc id="20580" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Warrior -->
+		<npc id="20581" count="2" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Shaman -->
+		<npc id="20582" count="1" respawnTime="30sec" respawnRandom="5sec" /> <!-- Leto Lizardman Overlord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_qm2220_04" minZ="-3496" maxZ="-3096">
+				<node x="82892" y="86896" />
+				<node x="83512" y="86424" />
+				<node x="85716" y="88811" />
+				<node x="85387" y="89905" />
+				<node x="83340" y="88824" />
+			</territory>
+		</territories>
+		<npc id="20780" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Bloody Axe's Escort -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_qm2220_05" minZ="-3556" maxZ="-3256">
+				<node x="82832" y="92484" />
+				<node x="82672" y="91491" />
+				<node x="85020" y="91044" />
+				<node x="84858" y="92012" />
+			</territory>
+		</territories>
+		<npc id="20780" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Bloody Axe's Escort -->
+	</spawn>
+	<spawn name="22_20">
+		<group>
+			<npc id="20780" x="83395" y="91302" z="-3408" heading="33521" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
+			<npc id="20780" x="84308" y="89510" z="-3376" heading="27811" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
+			<npc id="27323" x="96199" y="76801" z="-3568" heading="275" respawnTime="60sec" /> <!-- Divine Emissary -->
+			<npc id="27323" x="96199" y="76601" z="-3560" heading="275" respawnTime="60sec" /> <!-- Divine Emissary -->
+			<npc id="27323" x="96199" y="77001" z="-3576" heading="275" respawnTime="60sec" /> <!-- Divine Emissary -->
+			<npc id="27323" x="95999" y="76801" z="-3544" heading="275" respawnTime="60sec" /> <!-- Divine Emissary -->
+			<npc id="27323" x="96399" y="76801" z="-3592" heading="275" respawnTime="60sec" /> <!-- Divine Emissary -->
+			<npc id="18865" x="92068" y="82012" z="-3544" heading="50181" respawnTime="60sec" /> <!-- Sticky Mushroom -->
+			<npc id="18868" x="92341" y="90726" z="-3440" heading="800" respawnTime="60sec" /> <!-- Vitality Plant -->
+			<npc id="18868" x="86018" y="94015" z="-3296" heading="22774" respawnTime="60sec" /> <!-- Vitality Plant -->
+			<npc id="22768" x="91496" y="86119" z="-3592" heading="15906" respawnTime="60sec" /> <!-- Tanta Lizardman Scout -->
+			<npc id="22769" x="91859" y="86108" z="-3592" heading="47723" respawnTime="60sec" /> <!-- Tanta Lizardman Warrior -->
+			<npc id="22772" x="91091" y="86073" z="-3536" heading="26261" respawnTime="60sec" /> <!-- Tanta Lizardman Archer -->
+			<npc id="22773" x="91863" y="88156" z="-3496" heading="35050" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="90972" y="88101" z="-3424" heading="26614" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="89320" y="91017" z="-3328" heading="58825" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="88053" y="90307" z="-3288" heading="10620" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="91462" y="90393" z="-3424" heading="3968" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="90431" y="92178" z="-3280" heading="13519" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="91048" y="90357" z="-3392" heading="47277" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="87915" y="92793" z="-3136" heading="22578" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="87481" y="92012" z="-3152" heading="25901" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="86979" y="93666" z="-3184" heading="21680" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="84492" y="94336" z="-3464" heading="55752" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="84917" y="94645" z="-3456" heading="8191" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="85223" y="94883" z="-3440" heading="20718" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="91593" y="81221" z="-3456" heading="30577" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="91294" y="81388" z="-3488" heading="53792" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="91482" y="81231" z="-3456" heading="57339" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="91326" y="78712" z="-3216" heading="38852" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="91255" y="79091" z="-3232" heading="60355" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="88647" y="75521" z="-3304" heading="14259" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="88362" y="77498" z="-3376" heading="46318" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="88385" y="77354" z="-3368" heading="59511" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="86554" y="73823" z="-3528" heading="27898" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="86593" y="73458" z="-3512" heading="18688" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="86587" y="74559" z="-3520" heading="36125" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="88134" y="77811" z="-3416" heading="12141" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="92238" y="90680" z="-3424" heading="59624" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="88562" y="91600" z="-3240" heading="47477" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="88059" y="91682" z="-3200" heading="54134" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="92929" y="87720" z="-3560" heading="32767" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22773" x="90536" y="79206" z="-3248" heading="8655" respawnTime="60sec" /> <!-- Tanta Lizardman Wizard -->
+			<npc id="22774" x="92350" y="86311" z="-3600" heading="47344" respawnTime="60sec" /> <!-- Tanta Lizardman Summoner -->
+			<npc id="32740" x="94874" y="83585" z="-3416" heading="29836" respawnTime="60sec" /> <!-- Batracos -->
+			<npc id="32741" x="86486" y="86105" z="-2880" heading="51036" respawnTime="60sec" /> <!-- Ankumi -->
+			<npc id="32742" x="86351" y="85797" z="-2872" heading="64112" respawnTime="60sec" /> <!-- Laki -->
+			<npc id="32743" x="86381" y="85967" z="-2864" heading="59652" respawnTime="60sec" /> <!-- Sally -->
+			<npc id="32744" x="86522" y="85792" z="-2888" heading="57244" respawnTime="60sec" /> <!-- Johnny -->
+		</group>
+	</spawn>
+</list>

@@ -8,6 +8,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="3" /> <!-- Fire Dragon's Rune - Lv. 3 -->
+		</skills>
 	</item>
 	<item id="61001" name="Fire Dragon's Rune" additionalName="Lv. 4" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +40, P. Def. +2%. -->
@@ -17,6 +20,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="4" /> <!-- Fire Dragon's Rune - Lv. 4 -->
+		</skills>
 	</item>
 	<item id="61002" name="Fire Dragon's Rune" additionalName="Lv. 5" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +50, P. Def. +3%, Skill Power +1%. -->
@@ -26,6 +32,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="5" /> <!-- Fire Dragon's Rune - Lv. 5 -->
+		</skills>
 	</item>
 	<item id="61003" name="Fire Dragon's Rune" additionalName="Lv. 6" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +60, P. Def. +4%, Skill Power +2%, received PvP/ PvE damage -1%. -->
@@ -35,6 +44,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="6" /> <!-- Fire Dragon's Rune - Lv. 6 -->
+		</skills>
 	</item>
 	<item id="61004" name="Fire Dragon's Rune" additionalName="Lv. 7" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +70, P. Def. +5%, Skill Power +3%, received PvP/ PvE damage -2%, received damage when immobilized -5%. -->
@@ -44,6 +56,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="7" /> <!-- Fire Dragon's Rune - Lv. 7 -->
+		</skills>
 	</item>
 	<item id="61005" name="Fire Dragon's Rune" additionalName="Lv. 8" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +80, P. Def. +5%, Skill Power +4%, received PvP/ PvE damage -3%, received damage when immobilized -10%. -->
@@ -53,6 +68,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="8" /> <!-- Fire Dragon's Rune - Lv. 8 -->
+		</skills>
 	</item>
 	<item id="61006" name="Fire Dragon's Rune" additionalName="Lv. 9" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +90, P. Def. +5%, Skill Power +5%, received PvP/ PvE damage -4%, received damage when immobilized -15%. -->
@@ -62,6 +80,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="9" /> <!-- Fire Dragon's Rune - Lv. 9 -->
+		</skills>
 	</item>
 	<item id="61007" name="Fire Dragon's Rune" additionalName="Lv. 10" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +100, P. Def. +5%, Skill Power +5%, received PvP/ PvE damage -5%, received damage when immobilized -20%. -->
@@ -71,6 +92,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="10" /> <!-- Fire Dragon's Rune - Lv. 10 -->
+		</skills>
 	</item>
 	<item id="61008" name="Fire Dragon's Flame" type="EtcItem">
 		<!-- The trembling flame hides the true power of the Fire Dragon. Can be used for crafting special items. -->
@@ -251,6 +275,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29700" level="1" /> <!-- Ghost Detector -->
+		</skills>
 	</item>
 	<item id="61020" name="Halloween Coin" type="EtcItem">
 		<!-- Can be used for crafting or exchanged for special items. -->
@@ -448,6 +475,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="39807" level="1" /> <!-- Beora's Energy Rune -->
+		</skills>
 	</item>
 	<item id="61032" name="Freya's Bloody Rune" additionalName="1-day" type="EtcItem">
 		<!-- When in inventory, PvE damage +15%. -->
@@ -458,6 +488,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="1440" />
+		<skills>
+			<skill id="18647" level="1" /> <!-- Freya's Bloody Rune -->
+		</skills>
 	</item>
 	<item id="61033" name="Freya's Bloody Rune Box (1-day)" type="EtcItem">
 		<!-- Double-click to obtain Freya's Bloody Rune (1-day). -->
@@ -557,6 +590,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29735" level="1" /> <!-- Earth Dragon's Protection -->
+		</skills>
 	</item>
 	<item id="61042" name="Earth Dragon's Amulet" type="EtcItem">
 		<!-- An amulet imbued with the Earth Dragon's power. Required for crafting and enhancing Earth Dragon's Runes. -->
@@ -576,6 +612,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="1" /> <!-- Earth Dragon's Rune - Lv. 1 -->
+		</skills>
 	</item>
 	<item id="61044" name="Earth Dragon's Rune" additionalName="Lv. 2" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +20. -->
@@ -585,6 +624,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="2" /> <!-- Earth Dragon's Rune - Lv. 2 -->
+		</skills>
 	</item>
 	<item id="61045" name="Earth Dragon's Rune" additionalName="Lv. 3" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +30, P. Def. +1%. -->
@@ -594,6 +636,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="3" /> <!-- Earth Dragon's Rune - Lv. 3 -->
+		</skills>
 	</item>
 	<item id="61046" name="Earth Dragon's Rune" additionalName="Lv. 4" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +40, P. Def. +2%. -->
@@ -603,6 +648,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="4" /> <!-- Earth Dragon's Rune - Lv. 4 -->
+		</skills>
 	</item>
 	<item id="61047" name="Earth Dragon's Rune" additionalName="Lv. 5" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +50, P. Def. +3%, Skill Power +1%. -->
@@ -612,6 +660,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="5" /> <!-- Earth Dragon's Rune - Lv. 5 -->
+		</skills>
 	</item>
 	<item id="61048" name="Earth Dragon's Rune" additionalName="Lv. 6" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +60, P. Def. +4%, Skill Power +2%, received PvP/ PvE damage -1%. -->
@@ -621,6 +672,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="6" /> <!-- Earth Dragon's Rune - Lv. 6 -->
+		</skills>
 	</item>
 	<item id="61049" name="Earth Dragon's Rune" additionalName="Lv. 7" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +70, P. Def. +5%, Skill Power +3%, received PvP/ PvE damage -2%, received damage when immobilized -5%. -->
@@ -630,6 +684,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="7" /> <!-- Earth Dragon's Rune - Lv. 7 -->
+		</skills>
 	</item>
 	<item id="61050" name="Earth Dragon's Rune" additionalName="Lv. 8" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +80, P. Def. +5%, Skill Power +4%, received PvP/ PvE damage -3%, received damage when immobilized -10%. -->
@@ -639,6 +696,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="8" /> <!-- Earth Dragon's Rune - Lv. 8 -->
+		</skills>
 	</item>
 	<item id="61051" name="Earth Dragon's Rune" additionalName="Lv. 9" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +90, P. Def. +5%, Skill Power +5%, received PvP/ PvE damage -4%, received damage when immobilized -15%. -->
@@ -648,6 +708,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="9" /> <!-- Earth Dragon's Rune - Lv. 9 -->
+		</skills>
 	</item>
 	<item id="61052" name="Earth Dragon's Rune" additionalName="Lv. 10" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +100, P. Def. +5%, Skill Power +5%, received PvP/ PvE damage -5%, received damage when immobilized -20%. -->
@@ -657,6 +720,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="10" /> <!-- Earth Dragon's Rune - Lv. 10 -->
+		</skills>
 	</item>
 	<item id="61053" name="Earth Dragon's Flame" type="EtcItem">
 		<!-- The trembling flame hides the true power of the Earth Dragon. Can be used for crafting special items. -->
@@ -698,6 +764,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29748" level="1" /> <!-- Festive Magic Drink -->
+		</skills>
 	</item>
 	<item id="61057" name="Spirit Chest" type="EtcItem">
 		<!-- A chest filled with immortal souls. Double-click to obtain a special item. Can be added to a collection. -->

@@ -86,7 +86,28 @@
 		<effectRange>1200</effectRange>
 		<hitTime>1500</hitTime>
 		<isMagic>0</isMagic>
-		<mpConsume>6</mpConsume>
+		<mpConsume>
+			<value level="1">6</value>
+			<value level="2">14</value>
+			<value level="3">22</value>
+			<value level="4">28</value>
+			<value level="5">34</value>
+			<value level="6">39</value>
+			<value level="7">42</value>
+			<value level="8">45</value>
+			<value level="9">48</value>
+			<value level="10">50</value>
+			<value level="11">52</value>
+			<value level="12">54</value>
+			<value level="13">56</value>
+			<value level="14">58</value>
+			<value level="15">60</value>
+			<value level="16">62</value>
+			<value level="17">64</value>
+			<value level="18">66</value>
+			<value level="19">68</value>
+			<value level="20">70</value>
+		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlot">
@@ -411,27 +432,49 @@
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>
-			<value level="1">121</value>
-			<value level="2">132</value>
-			<value level="3">143</value>
-			<value level="4">154</value>
-			<value level="5">165</value>
-			<value level="6">176</value>
-			<value level="7">187</value>
-			<value level="8">198</value>
-			<value level="9">209</value>
-			<value level="10">220</value>
-			<value level="11">231</value>
-			<value level="12">242</value>
-			<value level="13">253</value>
-			<value level="14">264</value>
-			<value level="15">275</value>
-			<value level="16">286</value>
-			<value level="17">297</value>
-			<value level="18">308</value>
-			<value level="19">319</value>
-			<value level="20">330</value>
+			<value level="1">9</value>
+			<value level="2">13</value>
+			<value level="3">17</value>
+			<value level="4">21</value>
+			<value level="5">25</value>
+			<value level="6">29</value>
+			<value level="7">33</value>
+			<value level="8">37</value>
+			<value level="9">41</value>
+			<value level="10">45</value>
+			<value level="11">49</value>
+			<value level="12">53</value>
+			<value level="13">57</value>
+			<value level="14">61</value>
+			<value level="15">65</value>
+			<value level="16">69</value>
+			<value level="17">73</value>
+			<value level="18">77</value>
+			<value level="19">81</value>
+			<value level="20">85</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">8</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+			<value level="11">11</value>
+			<value level="12">12</value>
+			<value level="13">13</value>
+			<value level="14">14</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="49169" toLevel="20" name="Crystal Cannon - Short-ranged">
@@ -533,7 +576,42 @@
 		<effectPoint>-60</effectPoint>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>13</mpConsume>
+		<mpConsume>
+			<value level="1">8</value>
+			<value level="2">13</value>
+			<value level="3">17</value>
+			<value level="4">21</value>
+			<value level="5">25</value>
+			<value level="6">29</value>
+			<value level="7">33</value>
+			<value level="8">37</value>
+			<value level="9">41</value>
+			<value level="10">45</value>
+			<value level="11">49</value>
+			<value level="12">53</value>
+			<value level="13">57</value>
+			<value level="14">61</value>
+			<value level="15">65</value>
+			<value level="16">69</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">8</value>
+			<value level="5">10</value>
+			<value level="6">12</value>
+			<value level="7">14</value>
+			<value level="8">16</value>
+			<value level="9">18</value>
+			<value level="10">20</value>
+			<value level="11">22</value>
+			<value level="12">24</value>
+			<value level="13">26</value>
+			<value level="14">28</value>
+			<value level="15">30</value>
+			<value level="16">32</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="49173" toLevel="16" name="Biting Ice - Long-ranged">
@@ -585,7 +663,34 @@
 		<effectPoint>-60</effectPoint>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>13</mpConsume>
+		<mpConsume>
+			<value level="1">7</value>
+			<value level="2">14</value>
+			<value level="3">21</value>
+			<value level="4">28</value>
+			<value level="5">35</value>
+			<value level="6">42</value>
+			<value level="7">49</value>
+			<value level="8">56</value>
+			<value level="9">63</value>
+			<value level="10">70</value>
+			<value level="11">77</value>
+			<value level="12">84</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">6</value>
+			<value level="3">9</value>
+			<value level="4">12</value>
+			<value level="5">15</value>
+			<value level="6">18</value>
+			<value level="7">21</value>
+			<value level="8">24</value>
+			<value level="9">27</value>
+			<value level="10">30</value>
+			<value level="11">33</value>
+			<value level="12">36</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="49177" toLevel="12" name="Waving Movements - Long-ranged">
@@ -618,6 +723,10 @@
 		<hitTime>1400</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>250</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 	</skill>
 	<skill id="49180" toLevel="8" name="Icing">
@@ -652,6 +761,28 @@
 		<!-- Level 8: <Buff skill>. <font color="FFFF00">For the guardian:</font>. When using Avalanche, applies <font color="FFFFFF">Cold Wave</font> to the enemy. Received M. Skill Critical Rate +10%. Received M. Skill Critical Damage +10%. <font color="FFFF00">For the master:</font>. Fear Resistance +10%. Hold Resistance +20%. MP Recovery Rate +15. Duration: 180 sec. Reflects 5% of received damage. Duration: 8 sec. -->
 		<icon>icon.mercenary_race_raven</icon>
 		<operateType>P</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>
+			<value level="1">25</value>
+			<value level="2">33</value>
+			<value level="3">41</value>
+			<value level="4">49</value>
+			<value level="5">57</value>
+			<value level="6">65</value>
+			<value level="7">73</value>
+			<value level="8">81</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">5</value>
+			<value level="2">7</value>
+			<value level="3">9</value>
+			<value level="4">11</value>
+			<value level="5">13</value>
+			<value level="6">15</value>
+			<value level="7">17</value>
+			<value level="8">19</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>

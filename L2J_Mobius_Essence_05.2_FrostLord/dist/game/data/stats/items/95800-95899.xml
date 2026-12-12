@@ -740,7 +740,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="40261" level="1" /> <!-- Scroll: 1,000,000,000 SP -->
+			<skill id="40261" level="2" /> <!-- Scroll: 1,000,000,000 SP -->
 		</skills>
 	</item>
 	<item id="95849" name="Freya's Necklace (Time-limited)" additionalName="Sealed" type="Armor">

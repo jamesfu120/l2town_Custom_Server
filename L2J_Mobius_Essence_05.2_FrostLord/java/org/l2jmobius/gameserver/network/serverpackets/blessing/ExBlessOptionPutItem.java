@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to handle placing an item into a blessing option.<br>
+ * It informs the {@code GameClient} about the specific item being processed.
  * @author Horus
  */
 public class ExBlessOptionPutItem extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * This constructor initializes the {@code ExBlessOptionPutItem} packet.<br>
+	 * It sets the internal result value based on the provided input.
+	 * @param result The integer result to be sent to the client.
+	 */
 	public ExBlessOptionPutItem(int result)
 	{
 		_result = result;

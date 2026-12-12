@@ -132,6 +132,11 @@ public class Q10874_AgainstTheNewEnemy extends Quest
 			}
 			case "34230-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_4))
 				{
 					qs.startQuest();

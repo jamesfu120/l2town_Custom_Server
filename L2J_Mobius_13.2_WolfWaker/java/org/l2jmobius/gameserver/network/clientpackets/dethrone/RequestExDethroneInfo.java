@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneInfo;
 
 /**
+ * This packet is sent by the client to request information regarding an ex-dethroned player.<br>
+ * It allows the game server to provide specific details about a previous ruler's status.
  * @author Lefteris
  */
 public class RequestExDethroneInfo extends ClientPacket

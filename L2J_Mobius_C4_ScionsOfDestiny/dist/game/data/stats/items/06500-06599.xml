@@ -1079,7 +1079,6 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 		<skills>
-			<skill id="3552" level="1" /> <!-- Special Ability: PvP Damage -->
 			<skill id="3570" level="1" type="ON_ENCHANT_4" /> <!-- Special Ability: Robust Health -->
 		</skills>
 	</item>
@@ -1280,7 +1279,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">274</stat>
-			<stat type="mAtk">193</stat>
+			<stat type="mAtk">175</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1311,7 +1310,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">274</stat>
-			<stat type="mAtk">193</stat>
+			<stat type="mAtk">175</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1342,7 +1341,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">274</stat>
-			<stat type="mAtk">193</stat>
+			<stat type="mAtk">175</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>

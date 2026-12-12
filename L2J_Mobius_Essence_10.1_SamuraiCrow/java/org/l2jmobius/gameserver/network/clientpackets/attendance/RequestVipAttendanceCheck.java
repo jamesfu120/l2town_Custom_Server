@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.data.holders.AttendanceItemHolder;
 import org.l2jmobius.gameserver.data.xml.AttendanceRewardData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceInfoHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Attendance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceProgress;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -36,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.attendance.ExVipAttendance
 import org.l2jmobius.gameserver.network.serverpackets.attendance.ExVipAttendanceList;
 
 /**
+ * This packet is sent by the client to request a check for VIP attendance rewards.<br>
+ * It allows the server to verify if the {@code Player} is eligible for specific rewards based on their attendance history.
  * @author Mobius, Serenitty, CostyKiller
  */
 public class RequestVipAttendanceCheck extends ClientPacket
@@ -82,8 +85,11 @@ public class RequestVipAttendanceCheck extends ClientPacket
 	}
 	
 	/**
-	 * Normal mode: deduct coin fee and confirm attendance check.
-	 * @param player
+	 * Processes a standard attendance check for the player.<br>
+	 * It verifies if the player has enough {@code Inventory.LCOIN_ID} items.<br>
+	 * If successful, it removes 100 coins and sends an {@code ExVipAttendanceCheck} packet.<br>
+	 * Otherwise, it sends a "not enough money" system message.
+	 * @param player The {@code Player} object to perform the check on.
 	 */
 	private void handleNormalCheck(Player player)
 	{
@@ -98,20 +104,23 @@ public class RequestVipAttendanceCheck extends ClientPacket
 	}
 	
 	/**
-	 * Real-days mode: purchase the next missed day in order, earliest first. Available as soon as the timer is done. The client controls the coin item ID (91663) and count (100) - hardcoded in client dat files and cannot be changed server-side.<br>
-	 * Config.ATTENDANCE_REWARD_EINHASAD_COIN_CHECK controls the threshold sent to the client in ExVipAttendanceList (MinimumLevel field) which drives the coin cost UI display.
-	 * @param player
+	 * Handles the purchase of missed attendance rewards for a player.<br>
+	 * Checks if the player has enough coins and no pending free claims.<br>
+	 * Deducts 100 {@code Inventory.LCOIN_ID} from the inventory.<br>
+	 * Grants the next available reward and updates all characters on the account.
+	 * @param player The {@code Player} attempting to purchase a missed day.
 	 */
 	private void handleMissedDayPurchase(Player player)
 	{
 		// Timer still running - reward not yet available.
-		if (player.getAttendanceDelay() > 0)
+		final Attendance attendance = player.getAttendance();
+		if (attendance.getDelay() > 0)
 		{
 			player.sendPacket(SystemMessageId.NOT_ENOUGH_MONEY_TO_USE_THE_FUNCTION);
 			return;
 		}
 		
-		final AttendanceInfoHolder attendanceInfo = player.getAttendanceInfo();
+		final AttendanceProgress attendanceInfo = attendance.getProgress();
 		
 		// Free claim still pending - player must claim the first unclaimed day before purchasing missed days.
 		if (attendanceInfo.isRewardAvailable())
@@ -139,7 +148,7 @@ public class RequestVipAttendanceCheck extends ClientPacket
 		player.addItem(ItemProcessType.REWARD, reward.getItemId(), reward.getItemCount(), player, true);
 		
 		// Advance index.
-		player.setAttendanceInfo(nextMissedDay);
+		attendance.setProgress(nextMissedDay);
 		
 		// Update other players on the same account.
 		if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_SHARE_ACCOUNT && (!OfflineTradeConfig.OFFLINE_DISCONNECT_SAME_ACCOUNT || !OfflinePlayConfig.OFFLINE_PLAY_DISCONNECT_SAME_ACCOUNT))
@@ -148,7 +157,7 @@ public class RequestVipAttendanceCheck extends ClientPacket
 			{
 				if (worldPlayer.getAccountName().equals(player.getAccountName()))
 				{
-					worldPlayer.setAttendanceInfo(nextMissedDay);
+					attendance.setProgress(nextMissedDay);
 					worldPlayer.sendPacket(new ExVipAttendanceList(worldPlayer));
 				}
 			}

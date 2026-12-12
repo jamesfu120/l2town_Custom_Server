@@ -24,12 +24,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to update the world chat count.<br>
+ * It helps synchronize the number of active messages in the global chat.
  * @author UnAfraid
  */
 public class ExWorldChatCnt extends ServerPacket
 {
 	private final int _points;
 	
+	/**
+	 * Creates a new {@code ExWorldChatCnt} packet for a specific player.<br>
+	 * This method calculates the available world chat points based on the player's level and usage.<br>
+	 * It ensures that the point count is never less than {@code 0}.
+	 * @param player The {@code Player} object used to retrieve level and chat point data.
+	 */
 	public ExWorldChatCnt(Player player)
 	{
 		_points = (player.getLevel() < GeneralConfig.WORLD_CHAT_MIN_LEVEL) || (VipSystemConfig.VIP_SYSTEM_ENABLED && (player.getVipTier() <= 0)) ? 0 : Math.max(player.getWorldChatPoints() - player.getWorldChatUsed(), 0);

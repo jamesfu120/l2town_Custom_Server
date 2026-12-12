@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of increasing the amount of items dropped by monsters.<br>
+ * It modifies the drop rate based on a percentage defined in {@code BonusDropAmount}.
  * @author Mobius
  */
 public class BonusDropAmount extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code BonusDropAmount} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public BonusDropAmount(StatSet params)
 	{
 		super(params, Stat.BONUS_DROP_AMOUNT);

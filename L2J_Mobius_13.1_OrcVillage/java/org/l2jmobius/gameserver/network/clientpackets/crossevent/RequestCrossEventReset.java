@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.network.clientpackets.crossevent;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CrossEventProgress;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.managers.events.CrossEventManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
@@ -28,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventInf
 import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventReset;
 
 /**
+ * This packet is sent by the client to request a reset of a cross event.<br>
+ * It interacts with {@code CrossEventManager} to handle the reset logic.
  * @author Smoto
  */
 public class RequestCrossEventReset extends ClientPacket
@@ -47,7 +50,8 @@ public class RequestCrossEventReset extends ClientPacket
 			return;
 		}
 		
-		final int resetCount = player.getPlayerResetCount();
+		final CrossEventProgress crossEventProgress = player.getCrossEventProgress();
+		final int resetCount = crossEventProgress.getResetCount();
 		if ((resetCount < 1) || CrossEventManager.getInstance().getRegularRewardsList().isEmpty())
 		{
 			return;
@@ -61,8 +65,8 @@ public class RequestCrossEventReset extends ClientPacket
 		
 		player.sendPacket(new ExCrossEventReset());
 		
-		player.setPlayerResetCount(resetCount - 1);
-		player.getCrossEventCells().clear();
+		crossEventProgress.setResetCount(resetCount - 1);
+		crossEventProgress.getCells().clear();
 		CrossEventManager.getInstance().resetAdvancedRewards(player);
 		player.sendPacket(new ExCrossEventInfo(player));
 	}

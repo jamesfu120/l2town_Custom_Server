@@ -20,13 +20,18 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets.commission;
 
+import java.util.Collection;
+
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.ItemCommissionManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExCloseCommission;
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExResponseCommissionItemList;
 
 /**
+ * This packet is sent by the client to request a list of registrable items for a commission.<br>
+ * It allows the server to provide the necessary data for the player to see which items can be submitted.
  * @author Mobius
  */
 public class RequestCommissionRegistrableItemList extends ClientPacket
@@ -51,7 +56,8 @@ public class RequestCommissionRegistrableItemList extends ClientPacket
 			return;
 		}
 		
-		player.sendPacket(new ExResponseCommissionItemList(1, player.getInventory().getAvailableItems(false, false, false)));
-		player.sendPacket(new ExResponseCommissionItemList(2, player.getInventory().getAvailableItems(false, false, false)));
+		final Collection<Item> availableItems = player.getInventory().getAvailableItems(false, false, false);
+		player.sendPacket(new ExResponseCommissionItemList(1, availableItems));
+		player.sendPacket(new ExResponseCommissionItemList(2, availableItems));
 	}
 }

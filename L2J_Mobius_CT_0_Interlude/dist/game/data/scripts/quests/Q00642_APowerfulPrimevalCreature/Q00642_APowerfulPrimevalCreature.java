@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * A Powerful Primeval Creature (642)
+ */
 public class Q00642_APowerfulPrimevalCreature extends Quest
 {
 	// NPC
@@ -73,7 +76,7 @@ public class Q00642_APowerfulPrimevalCreature extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("32105-04.htm"))
+		if (event.equals("32105-04.htm") && st.isCreated() && (player.getLevel() >= 75))
 		{
 			st.startQuest();
 		}
@@ -150,7 +153,7 @@ public class Q00642_APowerfulPrimevalCreature extends Quest
 		
 		if (npc.getId() == ANCIENT_EGG)
 		{
-			if (getRandom(100) < 1)
+			if (getRandom(100) < 40)
 			{
 				giveItems(player, DINOSAUR_EGG, 1);
 				if (getQuestItemsCount(player, DINOSAUR_TISSUE) >= 150)
@@ -163,7 +166,7 @@ public class Q00642_APowerfulPrimevalCreature extends Quest
 				}
 			}
 		}
-		else if (getRandom(100) < 33)
+		else if (getRandom(100) < 40)
 		{
 			rewardItems(player, DINOSAUR_TISSUE, 1);
 			if ((getQuestItemsCount(player, DINOSAUR_TISSUE) >= 150) && hasQuestItems(player, DINOSAUR_EGG))

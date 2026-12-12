@@ -31,17 +31,29 @@ import org.l2jmobius.gameserver.mechanics.homunculus.HomunculusTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of homunculus data from XML files.<br>
+ * It maps configuration values to {@code HomunculusTemplate} objects for use in the game server.
  * @author Mobius
  */
 public class HomunculusData implements IXmlReader
 {
 	private static final Map<Integer, HomunculusTemplate> TEMPLATES = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code HomunculusData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the data for use by the game server.
+	 */
 	protected HomunculusData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the homunculus data from the XML file.<br>
+	 * This method clears existing templates and parses the default datapack.<br>
+	 * It logs the total number of loaded templates to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -50,6 +62,12 @@ public class HomunculusData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + TEMPLATES.size() + " templates.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load homunculus data.<br>
+	 * This method populates the internal template map from an XML file.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -57,20 +75,27 @@ public class HomunculusData implements IXmlReader
 		{
 			final StatSet set = new StatSet(parseAttributes(homunculusNode));
 			final int id = set.getInt("id");
-			TEMPLATES.put(id, new HomunculusTemplate(id, set.getInt("type"), set.getInt("basicSkillId"), set.getInt("basicSkillLevel"), set.getInt("skillId1"), set.getInt("skillId2"), set.getInt("skillId3"), set.getInt("skillId4"), set.getInt("skillId5"), set.getInt("hpLevel1"), set.getInt("atkLevel1"), set.getInt("defLevel1"), set.getInt("expToLevel2"), set.getInt("hpLevel2"), set.getInt("atkLevel2"), set.getInt("defLevel2"), set.getInt("expToLevel3"), set.getInt("hpLevel3"), set.getInt("atkLevel3"), set.getInt("defLevel3"), set.getInt("expToLevel4"), set.getInt("hpLevel4"), set.getInt("atkLevel4"), set.getInt("defLevel4"), set.getInt("expToLevel5"), set.getInt("hpLevel5"), set.getInt("atkLevel5"), set.getInt("defLevel5"), set.getInt("expToLevel6"), set.getInt("critRate")));
+			TEMPLATES.put(id, new HomunculusTemplate(id, set.getString("name"), set.getInt("type"), set.getInt("basicSkillId"), set.getInt("basicSkillLevel"), set.getInt("skillId1"), set.getInt("skillId2"), set.getInt("skillId3"), set.getInt("skillId4"), set.getInt("skillId5"), set.getInt("hpLevel1"), set.getInt("atkLevel1"), set.getInt("defLevel1"), set.getInt("expToLevel2"), set.getInt("hpLevel2"), set.getInt("atkLevel2"), set.getInt("defLevel2"), set.getInt("expToLevel3"), set.getInt("hpLevel3"), set.getInt("atkLevel3"), set.getInt("defLevel3"), set.getInt("expToLevel4"), set.getInt("hpLevel4"), set.getInt("atkLevel4"), set.getInt("defLevel4"), set.getInt("expToLevel5"), set.getInt("hpLevel5"), set.getInt("atkLevel5"), set.getInt("defLevel5"), set.getInt("expToLevel6"), set.getInt("critRate")));
 		}));
 	}
 	
 	/**
-	 * Retrieves the {@link HomunculusTemplate} associated with the specified ID.
-	 * @param id the unique identifier of the homunculus template
-	 * @return the {@link HomunculusTemplate} corresponding to the given ID, or {@code null} if no template with the specified ID exists
+	 * Retrieves a specific {@code HomunculusTemplate} from the loaded data.<br>
+	 * This method uses the provided unique identifier to find the template.
+	 * @param id The unique ID of the homunculus template to retrieve.
+	 * @return The {@code HomunculusTemplate} associated with the given ID, or {@code null} if not found.
 	 */
 	public HomunculusTemplate getTemplate(int id)
 	{
 		return TEMPLATES.get(id);
 	}
 	
+	/**
+	 * Retrieves the global instance of {@code HomunculusData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access shared homunculus data throughout the application.
+	 * @return The single instance of {@code HomunculusData}.
+	 */
 	public static HomunculusData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

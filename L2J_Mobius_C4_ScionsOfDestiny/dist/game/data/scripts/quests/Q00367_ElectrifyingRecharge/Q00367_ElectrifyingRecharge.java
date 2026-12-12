@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
+/**
+ * Electrifying Recharge! (367)
+ */
 public class Q00367_ElectrifyingRecharge extends Quest
 {
 	// NPCs
@@ -84,23 +87,43 @@ public class Q00367_ElectrifyingRecharge extends Quest
 		{
 			case "30673-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 37))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, LORAIN_LAMP, 1);
 				break;
 			}
 			case "30673-09.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, LORAIN_LAMP))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
 				giveItems(player, LORAIN_LAMP, 1);
 				break;
 			}
 			case "30673-08.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
 			case "30673-07.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, LORAIN_LAMP))
+				{
+					break;
+				}
+				
 				st.setCond(1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
 				giveItems(player, LORAIN_LAMP, 1);
@@ -182,7 +205,7 @@ public class Q00367_ElectrifyingRecharge extends Quest
 		if ((skill.getId() == 4072) && hasQuestItems(player, LORAIN_LAMP))
 		{
 			final int randomItem = getRandom(5876, 5880);
-			takeItems(player, LORAIN_LAMP, 1);
+			takeItems(player, LORAIN_LAMP, -1);
 			giveItems(player, randomItem, 1);
 			if (randomItem == 5879)
 			{

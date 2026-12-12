@@ -1,42 +1,755 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="dion_t20_23_001">
+		<territories>
+			<territory name="dion_t20_23_001" minZ="-3856" maxZ="-3056">
+				<node x="60" y="163896" />
+				<node x="2552" y="163980" />
+				<node x="3624" y="166548" />
+				<node x="2472" y="167404" />
+				<node x="152" y="167484" />
+			</territory>
+		</territories>
+		<npc id="20204" count="2" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_002">
+		<territories>
+			<territory name="dion_t20_23_002" minZ="-3704" maxZ="-2904">
+				<node x="132" y="167564" />
+				<node x="2468" y="167492" />
+				<node x="2596" y="171340" />
+				<node x="12" y="171968" />
+			</territory>
+		</territories>
+		<npc id="20204" count="2" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_003">
+		<territories>
+			<territory name="dion_t20_23_003" minZ="-3608" maxZ="-2808">
+				<node x="68" y="172232" />
+				<node x="2608" y="171580" />
+				<node x="5212" y="172956" />
+				<node x="4884" y="174704" />
+				<node x="3292" y="176088" />
+				<node x="152" y="176080" />
+			</territory>
+		</territories>
+		<npc id="20204" count="3" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="3" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_004">
+		<territories>
+			<territory name="dion_t20_23_004" minZ="-3776" maxZ="-3176">
+				<node x="5416" y="172508" />
+				<node x="8028" y="172656" />
+				<node x="8108" y="174552" />
+				<node x="5012" y="174704" />
+			</territory>
+		</territories>
+		<npc id="20204" count="2" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_005">
+		<territories>
+			<territory name="dion_t20_23_005" minZ="-3768" maxZ="-2968">
+				<node x="4916" y="174788" />
+				<node x="7972" y="174652" />
+				<node x="11044" y="177208" />
+				<node x="9112" y="179292" />
+				<node x="5852" y="180900" />
+				<node x="3336" y="176128" />
+			</territory>
+		</territories>
+		<npc id="20205" count="6" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="4" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="5" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_006">
+		<territories>
+			<territory name="dion_t20_23_006" minZ="-3824" maxZ="-3024">
+				<node x="236" y="176240" />
+				<node x="3240" y="176192" />
+				<node x="5792" y="180980" />
+				<node x="4736" y="182640" />
+				<node x="212" y="182728" />
+			</territory>
+		</territories>
+		<npc id="20205" count="5" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="3" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="4" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_007">
+		<territories>
+			<territory name="dion_t20_23_007" minZ="-3868" maxZ="-2868">
+				<node x="168" y="182868" />
+				<node x="4412" y="182724" />
+				<node x="4776" y="185276" />
+				<node x="2276" y="186224" />
+				<node x="264" y="186232" />
+			</territory>
+		</territories>
+		<npc id="20205" count="3" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="3" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_008">
+		<territories>
+			<territory name="dion_t20_23_008" minZ="-3780" maxZ="-3380">
+				<node x="284" y="187028" />
+				<node x="3504" y="186872" />
+				<node x="6096" y="189484" />
+				<node x="216" y="192808" />
+			</territory>
+		</territories>
+		<npc id="20292" count="3" respawnTime="75sec" /> <!-- Enku Orc Shaman -->
+		<npc id="20291" count="2" respawnTime="75sec" /> <!-- Enku Orc Champion -->
+		<npc id="20224" count="4" respawnTime="75sec" /> <!-- Ol Mahum Ranger -->
+		<npc id="20205" count="3" respawnTime="75sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="dion_t20_23_009">
+		<territories>
+			<territory name="dion_t20_23_009" minZ="-3616" maxZ="-2816">
+				<node x="7408" y="181288" />
+				<node x="11480" y="178524" />
+				<node x="12528" y="179200" />
+				<node x="13228" y="180392" />
+				<node x="10900" y="182168" />
+			</territory>
+		</territories>
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="2" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_010">
+		<territories>
+			<territory name="dion_t20_23_010" minZ="-3056" maxZ="-2256">
+				<node x="8980" y="181808" />
+				<node x="10008" y="182056" />
+				<node x="10456" y="183844" />
+				<node x="8952" y="185060" />
+				<node x="7928" y="184384" />
+				<node x="7824" y="183712" />
+			</territory>
+		</territories>
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="1" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_011">
+		<territories>
+			<territory name="dion_t20_23_011" minZ="-3352" maxZ="-2352">
+				<node x="5856" y="181064" />
+				<node x="8580" y="181736" />
+				<node x="7080" y="184108" />
+				<node x="4872" y="182756" />
+			</territory>
+		</territories>
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="1" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_012">
+		<territories>
+			<territory name="dion_t20_23_012" minZ="-3736" maxZ="-3336">
+				<node x="13368" y="180244" />
+				<node x="15484" y="180652" />
+				<node x="16160" y="181672" />
+				<node x="14388" y="182948" />
+				<node x="13208" y="182340" />
+			</territory>
+		</territories>
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="1" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_013">
+		<territories>
+			<territory name="dion_t20_23_013" minZ="-3760" maxZ="-2960">
+				<node x="10956" y="182228" />
+				<node x="11936" y="181440" />
+				<node x="13924" y="183712" />
+				<node x="14112" y="184576" />
+				<node x="11956" y="186984" />
+			</territory>
+		</territories>
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="2" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_014">
+		<territories>
+			<territory name="dion_t20_23_014" minZ="-3532" maxZ="-2432">
+				<node x="9092" y="184928" />
+				<node x="11296" y="184516" />
+				<node x="11756" y="186584" />
+				<node x="11080" y="187224" />
+				<node x="9872" y="186788" />
+				<node x="8796" y="185504" />
+			</territory>
+		</territories>
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20250" count="1" respawnTime="75sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="dion_t20_23_015">
+		<territories>
+			<territory name="dion_t20_23_015" minZ="-3864" maxZ="-3264">
+				<node x="8132" y="188304" />
+				<node x="10780" y="187952" />
+				<node x="14628" y="189812" />
+				<node x="14052" y="191424" />
+				<node x="8332" y="189324" />
+			</territory>
+		</territories>
+		<npc id="20292" count="2" respawnTime="75sec" /> <!-- Enku Orc Shaman -->
+		<npc id="20291" count="2" respawnTime="75sec" /> <!-- Enku Orc Champion -->
+		<npc id="20224" count="2" respawnTime="75sec" /> <!-- Ol Mahum Ranger -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="dion_t20_23_016">
+		<territories>
+			<territory name="dion_t20_23_016" minZ="-3784" maxZ="-3184">
+				<node x="14656" y="189928" />
+				<node x="20872" y="190852" />
+				<node x="20392" y="192316" />
+				<node x="14104" y="191524" />
+			</territory>
+		</territories>
+		<npc id="20292" count="2" respawnTime="75sec" /> <!-- Enku Orc Shaman -->
+		<npc id="20291" count="2" respawnTime="75sec" /> <!-- Enku Orc Champion -->
+		<npc id="20224" count="2" respawnTime="75sec" /> <!-- Ol Mahum Ranger -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="dion_t20_23_017">
+		<territories>
+			<territory name="dion_t20_23_017" minZ="-3712" maxZ="-3112">
+				<node x="16104" y="188984" />
+				<node x="18568" y="187504" />
+				<node x="20596" y="189536" />
+				<node x="20520" y="190388" />
+				<node x="20164" y="190584" />
+				<node x="16032" y="189996" />
+			</territory>
+		</territories>
+		<npc id="20266" count="1" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20068" count="3" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="2" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_018">
+		<territories>
+			<territory name="dion_t20_23_018" minZ="-3568" maxZ="-2968">
+				<node x="15908" y="186184" />
+				<node x="18624" y="186004" />
+				<node x="18692" y="187344" />
+				<node x="15760" y="189252" />
+				<node x="13640" y="188440" />
+				<node x="13884" y="187380" />
+			</territory>
+		</territories>
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20068" count="3" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="2" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_019">
+		<territories>
+			<territory name="dion_t20_23_019" minZ="-3660" maxZ="-3060">
+				<node x="14828" y="185088" />
+				<node x="17700" y="184424" />
+				<node x="17816" y="186068" />
+				<node x="16244" y="186164" />
+			</territory>
+		</territories>
+		<npc id="20266" count="1" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20068" count="2" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="1" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_020">
+		<territories>
+			<territory name="dion_t20_23_020" minZ="-3848" maxZ="-3048">
+				<node x="22244" y="188504" />
+				<node x="25648" y="188236" />
+				<node x="28208" y="190736" />
+				<node x="26592" y="193644" />
+				<node x="20372" y="192384" />
+			</territory>
+		</territories>
+		<npc id="20068" count="5" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="4" respawnTime="75sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="6" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_021">
+		<territories>
+			<territory name="dion_t20_23_021" minZ="-3612" maxZ="-3012">
+				<node x="19356" y="187076" />
+				<node x="22432" y="185820" />
+				<node x="23372" y="186244" />
+				<node x="21540" y="189612" />
+				<node x="19848" y="188116" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="2" respawnTime="75sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="1" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_022">
+		<territories>
+			<territory name="dion_t20_23_022" minZ="-3640" maxZ="-3040">
+				<node x="23368" y="186288" />
+				<node x="25572" y="186168" />
+				<node x="25608" y="188168" />
+				<node x="24376" y="188300" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="2" respawnTime="75sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="1" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_023">
+		<territories>
+			<territory name="dion_t20_23_023" minZ="-3740" maxZ="-3140">
+				<node x="25604" y="186164" />
+				<node x="29872" y="186408" />
+				<node x="30944" y="189796" />
+				<node x="28264" y="190740" />
+				<node x="25644" y="188152" />
+			</territory>
+		</territories>
+		<npc id="20204" count="3" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20068" count="2" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="3" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_024">
+		<territories>
+			<territory name="dion_t20_23_024" minZ="-3768" maxZ="-3168">
+				<node x="30924" y="189864" />
+				<node x="32504" y="190232" />
+				<node x="32488" y="192248" />
+				<node x="29860" y="194180" />
+				<node x="27640" y="191896" />
+				<node x="28276" y="190820" />
+			</territory>
+		</territories>
+		<npc id="20204" count="2" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20068" count="2" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="3" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_025">
+		<territories>
+			<territory name="dion_t20_23_025" minZ="-3776" maxZ="-3076">
+				<node x="30036" y="184140" />
+				<node x="32488" y="184308" />
+				<node x="32532" y="189336" />
+				<node x="31448" y="189384" />
+				<node x="29920" y="186376" />
+			</territory>
+		</territories>
+		<npc id="20204" count="2" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20068" count="1" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="3" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_026">
+		<territories>
+			<territory name="dion_t20_23_026" minZ="-3780" maxZ="-2980">
+				<node x="26592" y="183952" />
+				<node x="29980" y="184152" />
+				<node x="29872" y="186400" />
+				<node x="25584" y="186088" />
+			</territory>
+		</territories>
+		<npc id="20204" count="1" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20068" count="2" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="2" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_027">
+		<territories>
+			<territory name="dion_t20_23_027" minZ="-3780" maxZ="-3180">
+				<node x="30156" y="177108" />
+				<node x="32448" y="177536" />
+				<node x="32564" y="181308" />
+				<node x="28924" y="180288" />
+				<node x="26692" y="178140" />
+			</territory>
+		</territories>
+		<npc id="20204" count="3" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20068" count="2" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="4" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_028">
+		<territories>
+			<territory name="dion_t20_23_028" minZ="-3520" maxZ="-2920">
+				<node x="26492" y="179032" />
+				<node x="28504" y="180564" />
+				<node x="27160" y="184000" />
+				<node x="26360" y="183848" />
+			</territory>
+		</territories>
+		<npc id="20204" count="1" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20068" count="2" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="2" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_029">
+		<territories>
+			<territory name="dion_t20_23_029" minZ="-3612" maxZ="-2512">
+				<node x="19064" y="181940" />
+				<node x="19192" y="180356" />
+				<node x="25848" y="184724" />
+				<node x="25328" y="186076" />
+				<node x="20716" y="185908" />
+			</territory>
+		</territories>
+		<npc id="20068" count="4" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="3" respawnTime="75sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="5" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_030">
+		<territories>
+			<territory name="dion_t20_23_030" minZ="-3776" maxZ="-3276">
+				<node x="16116" y="177836" />
+				<node x="18096" y="177432" />
+				<node x="20116" y="179572" />
+				<node x="18104" y="181560" />
+				<node x="16560" y="181244" />
+				<node x="16060" y="180620" />
+			</territory>
+		</territories>
+		<npc id="20068" count="3" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="2" respawnTime="75sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="2" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_031">
+		<territories>
+			<territory name="dion_t20_23_031" minZ="-3784" maxZ="-3084">
+				<node x="19548" y="176624" />
+				<node x="22292" y="175940" />
+				<node x="23480" y="176968" />
+				<node x="19892" y="179200" />
+				<node x="18124" y="177440" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="3" respawnTime="75sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="2" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_032">
+		<territories>
+			<territory name="dion_t20_23_032" minZ="-3804" maxZ="-3304">
+				<node x="3420" y="164000" />
+				<node x="4060" y="163984" />
+				<node x="6188" y="165732" />
+				<node x="6676" y="167020" />
+				<node x="4216" y="166536" />
+			</territory>
+		</territories>
+		<npc id="20204" count="3" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="3" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="3" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_033">
+		<territories>
+			<territory name="dion_t20_23_033" minZ="-3760" maxZ="-3160">
+				<node x="4172" y="166708" />
+				<node x="7580" y="167612" />
+				<node x="8100" y="168664" />
+				<node x="8148" y="169188" />
+				<node x="5864" y="171252" />
+				<node x="4228" y="171096" />
+				<node x="3304" y="169744" />
+				<node x="3164" y="167684" />
+			</territory>
+		</territories>
+		<npc id="20204" count="2" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="1" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_034">
+		<territories>
+			<territory name="dion_t20_23_034" minZ="-3760" maxZ="-3560">
+				<node x="7652" y="164044" />
+				<node x="12540" y="164012" />
+				<node x="11860" y="166540" />
+				<node x="9856" y="169124" />
+			</territory>
+		</territories>
+		<npc id="20204" count="4" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="3" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_035">
+		<territories>
+			<territory name="dion_t20_23_035" minZ="-3784" maxZ="-3184">
+				<node x="12668" y="163972" />
+				<node x="16872" y="163948" />
+				<node x="18124" y="165712" />
+				<node x="17864" y="166236" />
+				<node x="13544" y="167584" />
+				<node x="11904" y="166696" />
+			</territory>
+		</territories>
+		<npc id="20204" count="3" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="3" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="3" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_036">
+		<territories>
+			<territory name="dion_t20_23_036" minZ="-3596" maxZ="-2996">
+				<node x="18872" y="165592" />
+				<node x="22052" y="165772" />
+				<node x="23012" y="167372" />
+				<node x="21736" y="169412" />
+				<node x="18184" y="167488" />
+			</territory>
+		</territories>
+		<npc id="20204" count="3" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="2" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_037">
+		<territories>
+			<territory name="dion_t20_23_037" minZ="-3696" maxZ="-3096">
+				<node x="17640" y="163964" />
+				<node x="22756" y="163920" />
+				<node x="22108" y="165708" />
+				<node x="18816" y="165512" />
+			</territory>
+		</territories>
+		<npc id="20204" count="2" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="1" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_038">
+		<territories>
+			<territory name="dion_t20_23_038" minZ="-3712" maxZ="-2912">
+				<node x="22824" y="163936" />
+				<node x="29220" y="163944" />
+				<node x="28136" y="167344" />
+				<node x="23052" y="167312" />
+				<node x="22152" y="165804" />
+			</territory>
+		</territories>
+		<npc id="20204" count="5" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="3" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="4" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_039">
+		<territories>
+			<territory name="dion_t20_23_039" minZ="-3612" maxZ="-2912">
+				<node x="23056" y="167288" />
+				<node x="29900" y="167364" />
+				<node x="29020" y="172076" />
+				<node x="22280" y="171916" />
+				<node x="21140" y="170244" />
+			</territory>
+		</territories>
+		<npc id="20204" count="4" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="3" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="4" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+		<npc id="20068" count="4" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+	</spawn>
+	<spawn name="dion_t20_23_040">
+		<territories>
+			<territory name="dion_t20_23_040" minZ="-3800" maxZ="-3200">
+				<node x="29268" y="163976" />
+				<node x="32180" y="163968" />
+				<node x="31416" y="165788" />
+				<node x="29900" y="167316" />
+				<node x="28184" y="167312" />
+			</territory>
+		</territories>
+		<npc id="20204" count="1" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="2" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="1" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_041">
+		<territories>
+			<territory name="dion_t20_23_041" minZ="-3596" maxZ="-2796">
+				<node x="29948" y="167320" />
+				<node x="31200" y="166124" />
+				<node x="31652" y="166752" />
+				<node x="31828" y="169412" />
+				<node x="29564" y="169468" />
+			</territory>
+		</territories>
+		<npc id="20204" count="1" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="1" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_042">
+		<territories>
+			<territory name="dion_t20_23_042" minZ="-3772" maxZ="-3172">
+				<node x="29432" y="170452" />
+				<node x="32376" y="170380" />
+				<node x="32336" y="172224" />
+				<node x="29128" y="171848" />
+			</territory>
+		</territories>
+		<npc id="20204" count="1" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="1" respawnTime="75sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="1" respawnTime="75sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="dion_t20_23_043">
+		<territories>
+			<territory name="dion_t20_23_043" minZ="-3792" maxZ="-3192">
+				<node x="29740" y="172688" />
+				<node x="32460" y="173044" />
+				<node x="32516" y="174956" />
+				<node x="29472" y="175568" />
+				<node x="26096" y="175240" />
+				<node x="26084" y="173596" />
+			</territory>
+		</territories>
+		<npc id="20204" count="3" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20068" count="2" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20251" count="3" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_044">
+		<territories>
+			<territory name="dion_t20_23_044" minZ="-3596" maxZ="-3196">
+				<node x="4488" y="167668" />
+				<node x="6696" y="168208" />
+				<node x="5728" y="169936" />
+				<node x="4224" y="170608" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+	</spawn>
+	<spawn name="dion_t20_23_045">
+		<territories>
+			<territory name="dion_t20_23_045" minZ="-3304" maxZ="-2504">
+				<node x="740" y="173836" />
+				<node x="2580" y="172652" />
+				<node x="4344" y="173756" />
+				<node x="2736" y="175208" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+	</spawn>
+	<spawn name="dion_t20_23_046">
+		<territories>
+			<territory name="dion_t20_23_046" minZ="-3840" maxZ="-3240">
+				<node x="1064" y="177336" />
+				<node x="2900" y="178268" />
+				<node x="4200" y="180184" />
+				<node x="2412" y="181792" />
+				<node x="784" y="180632" />
+			</territory>
+		</territories>
+		<npc id="20204" count="1" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20068" count="1" respawnTime="75sec" /> <!-- Monster Eye Destroyer -->
+	</spawn>
+	<spawn name="dion_t20_23_047">
+		<territories>
+			<territory name="dion_t20_23_047" minZ="-3856" maxZ="-3256">
+				<node x="184" y="183800" />
+				<node x="1148" y="184388" />
+				<node x="1204" y="185316" />
+				<node x="228" y="185952" />
+			</territory>
+		</territories>
+		<npc id="20292" count="1" respawnTime="75sec" /> <!-- Enku Orc Shaman -->
+		<npc id="20291" count="1" respawnTime="75sec" /> <!-- Enku Orc Champion -->
+	</spawn>
+	<spawn name="dion_t20_23_048">
+		<territories>
+			<territory name="dion_t20_23_048" minZ="-3832" maxZ="-3432">
+				<node x="1196" y="188228" />
+				<node x="3288" y="187856" />
+				<node x="4220" y="189404" />
+				<node x="1452" y="190572" />
+			</territory>
+		</territories>
+		<npc id="20062" count="2" respawnTime="75sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn name="dion_t20_23_049">
+		<territories>
+			<territory name="dion_t20_23_049" minZ="-3748" maxZ="-3148">
+				<node x="22516" y="189732" />
+				<node x="25348" y="189108" />
+				<node x="26528" y="191836" />
+				<node x="23484" y="192132" />
+			</territory>
+		</territories>
+		<npc id="20066" count="1" respawnTime="75sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20252" count="1" respawnTime="75sec" /> <!-- Delu Lizardman Scout -->
+	</spawn>
+	<spawn name="dion_t20_23_050">
+		<territories>
+			<territory name="dion_t20_23_050" minZ="-3768" maxZ="-3368">
+				<node x="26796" y="187436" />
+				<node x="29316" y="187084" />
+				<node x="29596" y="189256" />
+				<node x="28000" y="189576" />
+			</territory>
+		</territories>
+		<npc id="20204" count="1" respawnTime="75sec" /> <!-- Bloody Bee -->
+		<npc id="20251" count="1" respawnTime="75sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="dion_t20_23_051">
+		<territories>
+			<territory name="dion_t20_23_051" minZ="-3752" maxZ="-3352">
+				<node x="29124" y="178844" />
+				<node x="31004" y="179276" />
+				<node x="30844" y="180036" />
+				<node x="28628" y="179476" />
+			</territory>
+		</territories>
+		<npc id="20252" count="1" respawnTime="75sec" /> <!-- Delu Lizardman Scout -->
+	</spawn>
+	<spawn name="quest_t20_23_001">
+		<territories>
+			<territory name="quest_t20_23_001" minZ="-3588" maxZ="-3388">
+				<node x="4480" y="169116" />
+				<node x="5880" y="168820" />
+				<node x="6016" y="169132" />
+				<node x="5132" y="170220" />
+				<node x="4392" y="170588" />
+				<node x="4032" y="169960" />
+			</territory>
+		</territories>
+		<npc id="27053" count="1" respawnTime="600sec" /> <!-- Chuchu -->
+	</spawn>
+	<spawn name="quest_030919_20_23_001">
+		<territories>
+			<territory name="quest_030919_20_23_001" minZ="-3212" maxZ="-3012">
+				<node x="6284" y="184089" />
+				<node x="6834" y="184648" />
+				<node x="6439" y="184871" />
+				<node x="6157" y="184669" />
+				<node x="6043" y="184444" />
+			</territory>
+		</territories>
+		<npc id="27112" count="1" respawnTime="180sec" /> <!-- Gorr -->
+	</spawn>
+	<spawn name="quest_030919_20_23_002">
+		<territories>
+			<territory name="quest_030919_20_23_002" minZ="-3388" maxZ="-3188">
+				<node x="20671" y="184509" />
+				<node x="20945" y="184213" />
+				<node x="21388" y="184856" />
+				<node x="21085" y="185004" />
+				<node x="20742" y="184815" />
+			</territory>
+		</territories>
+		<npc id="27113" count="1" respawnTime="180sec" /> <!-- Baraham -->
+	</spawn>
+	<spawn name="quest_030919_20_23_003">
+		<territories>
+			<territory name="quest_030919_20_23_003" minZ="-3721" maxZ="-3521">
+				<node x="23354" y="187991" />
+				<node x="23554" y="187991" />
+				<node x="23554" y="188191" />
+				<node x="23354" y="188191" />
+			</territory>
+		</territories>
+		<npc id="27103" count="1" respawnTime="180sec" /> <!-- Unicorn Racer -->
+	</spawn>
 	<spawn name="20_23">
-		<npc id="20204" x="4057" y="172350" z="-3169" heading="0" respawnDelay="29" /> <!-- Bloody Bee -->
-		<npc id="20204" x="4057" y="174130" z="-3251" heading="0" respawnDelay="29" /> <!-- Bloody Bee -->
-		<npc id="20204" x="4259" y="171994" z="-3222" heading="0" respawnDelay="29" /> <!-- Bloody Bee -->
-		<npc id="20204" x="4964" y="173596" z="-3311" heading="0" respawnDelay="29" /> <!-- Bloody Bee -->
-		<npc id="20204" x="5737" y="170685" z="-3489" heading="43104" respawnDelay="29" /> <!-- Bloody Bee -->
-		<npc id="20204" x="7097" y="172528" z="-3526" heading="53339" respawnDelay="29" /> <!-- Bloody Bee -->
-		<npc id="20781" x="7460" y="164143" z="-3578" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="9490" y="165669" z="-3711" heading="37933" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="10701" y="164480" z="-3706" heading="56988" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="13111" y="163982" z="-3634" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="13419" y="170608" z="-3542" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="13479" y="165624" z="-3659" heading="26330" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="13521" y="171142" z="-3542" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="14175" y="170766" z="-3573" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="17360" y="171976" z="-3542" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="18064" y="171798" z="-3542" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="18668" y="171442" z="-3542" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="19388" y="164478" z="-3424" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="19992" y="164834" z="-3400" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="20124" y="167308" z="-3386" heading="27324" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="21584" y="164628" z="-3403" heading="48534" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="22236" y="167496" z="-3341" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="24020" y="166650" z="-3286" heading="41781" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="24923" y="164532" z="-3370" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="25024" y="164354" z="-3370" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="25352" y="168281" z="-3249" heading="60048" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="25596" y="169983" z="-3360" heading="7684" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="27631" y="167611" z="-3297" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="27933" y="168501" z="-3271" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="28374" y="164559" z="-3636" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="31160" y="165346" z="-3636" heading="36287" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="27093" x="28448" y="174080" z="-3408" heading="0" respawnDelay="60" /> <!-- Delu Chief Kalkis -->
-		<npc id="27103" x="23354" y="187991" z="-3716" heading="0" respawnDelay="180" /> <!-- Unicorn Racer -->
-		<npc id="27112" x="6317" y="184549" z="-3161" heading="25731" respawnDelay="180" /> <!-- Gorr -->
-		<npc id="27113" x="20898" y="184689" z="-3358" heading="0" respawnDelay="180" /> <!-- Baraham -->
-		<npc id="30616" x="19509" y="192096" z="-3724" heading="20480" respawnDelay="60" /> <!-- Kepra -->
-		<npc id="30636" x="23471" y="188092" z="-3604" heading="16384" respawnDelay="60" /> <!-- Camoniell -->
+		<npc id="30616" x="17744" y="189834" z="-3581" heading="20480" respawnTime="60sec" /> <!-- Kepra -->
+		<npc id="30636" x="23471" y="188092" z="-3604" heading="16384" respawnTime="60sec" /> <!-- Camoniell -->
 	</spawn>
 </list>

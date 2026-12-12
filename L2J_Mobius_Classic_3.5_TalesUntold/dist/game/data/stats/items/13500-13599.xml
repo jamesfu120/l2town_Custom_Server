@@ -20,12 +20,16 @@
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="39062" level="1" /> <!-- Black Mask Teleport -->
+			<skill id="35009" level="1" /> <!-- Black Mask Power -->
+		</skills>
 	</item>
 	<item id="13520" name="Event - Jindo Dog Hat" type="Armor">
 		<!-- Hat of a Jindo Dog. Uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.accessory_jindo_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -40,7 +44,7 @@
 		<!-- Hat of a Shaggy Dog. Uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.accessory_sapsal_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="neck" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />

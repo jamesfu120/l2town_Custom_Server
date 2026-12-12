@@ -21,6 +21,9 @@ import org.l2jmobius.gameserver.managers.ClanEntryManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeRecruitBoardSearch;
 
 /**
+ * Handles the client request to search for available pledges on the recruitment board.<br>
+ * This packet is sent by a {@code Player} to initiate a search query.<br>
+ * It triggers the server to process the search and return the results.
  * @author Sdw
  */
 public class RequestPledgeRecruitBoardSearch extends ClientPacket

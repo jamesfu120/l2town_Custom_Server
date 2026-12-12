@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Handles the UI data for the Extra Subjugation Gacha system.<br>
+ * This packet sends necessary information to the client to display the gacha interface.
  * @author Berezkin Nikolay
  */
 public class ExSubjugationGachaUI extends ServerPacket
 {
 	private final int _keys;
 	
+	/**
+	 * Creates a new instance of {@code ExSubjugationGachaUI}.<br>
+	 * This constructor initializes the UI with a specific number of keys.
+	 * @param keys The number of keys to be displayed in the UI.
+	 */
 	public ExSubjugationGachaUI(int keys)
 	{
 		_keys = keys;

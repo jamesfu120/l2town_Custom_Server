@@ -20,12 +20,14 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
-import org.l2jmobius.gameserver.interfaces.IUpdateTypeComponent;
+import org.l2jmobius.gameserver.interfaces.MaskComponent;
 
 /**
+ * Defines the different types of item lists used within the network protocol.<br>
+ * This enum helps identify how specific collections of items should be handled or updated.
  * @author Mobius
  */
-public enum ItemListType implements IUpdateTypeComponent
+public enum ItemListType implements MaskComponent
 {
 	AUGMENT_BONUS(1),
 	ELEMENTAL_ATTRIBUTE(2),
@@ -36,11 +38,21 @@ public enum ItemListType implements IUpdateTypeComponent
 	
 	private final int _mask;
 	
+	/**
+	 * Creates a new instance of {@code ItemListType}.<br>
+	 * This constructor assigns the bitwise mask to the internal field.
+	 * @param mask The integer value used to identify the specific item type.
+	 */
 	private ItemListType(int mask)
 	{
 		_mask = mask;
 	}
 	
+	/**
+	 * Retrieves the bitmask associated with this {@code ItemListType}.<br>
+	 * This value is used to identify specific item types in bitwise operations.
+	 * @return The integer mask value.
+	 */
 	@Override
 	public int getMask()
 	{

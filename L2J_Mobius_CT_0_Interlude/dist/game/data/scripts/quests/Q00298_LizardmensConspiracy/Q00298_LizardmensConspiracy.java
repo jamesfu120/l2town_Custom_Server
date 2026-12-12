@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Lizardmen's Conspiracy (298)
+ */
 public class Q00298_LizardmensConspiracy extends Quest
 {
 	// NPCs
@@ -61,14 +64,24 @@ public class Q00298_LizardmensConspiracy extends Quest
 		{
 			case "30333-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 25))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, PATROL_REPORT, 1);
 				break;
 			}
 			case "30344-1.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, PATROL_REPORT))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, PATROL_REPORT, 1);
+				takeItems(player, PATROL_REPORT, -1);
 				break;
 			}
 			case "30344-4.htm":

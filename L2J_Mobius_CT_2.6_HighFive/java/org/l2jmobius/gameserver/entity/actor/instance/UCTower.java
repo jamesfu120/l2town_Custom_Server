@@ -26,28 +26,59 @@ import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.undergroundColiseum.UCTeam;
 
+/**
+ * Represents a tower structure within the Underground Coliseum.<br>
+ * This entity serves as a stationary point for team-based mechanics and objectives.
+ */
 public class UCTower extends Folk
 {
 	private UCTeam _team;
 	
+	/**
+	 * Creates a new {@code UCTower} instance.<br>
+	 * This constructor initializes the tower with a specific team and template.
+	 * @param team The {@code UCTeam} that this tower belongs to.
+	 * @param template The {@code NpcTemplate} used to define the tower's properties.
+	 */
 	public UCTower(UCTeam team, NpcTemplate template)
 	{
 		super(template);
 		_team = team;
 	}
 	
+	/**
+	 * Checks if this tower can be targeted by an attack.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the tower is attackable, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeAttacked()
 	{
 		return true;
 	}
 	
+	/**
+	 * Checks if a specific creature can be targeted for an auto-attack.<br>
+	 * This method currently always returns {@code true}.
+	 * @param creature The {@code Creature} to check.
+	 * @return {@code true} if the creature can be attacked, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature creature)
 	{
 		return true;
 	}
 	
+	/**
+	 * Reduces the current health of this tower based on incoming damage.<br>
+	 * It checks if the {@code attacker} is on a different team before applying damage.<br>
+	 * If the damage exceeds the remaining health, it triggers the death logic.
+	 * @param damage The amount of health to subtract from the tower.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param awake Whether the tower is currently in an awake state.
+	 * @param isDOT Indicates if the damage is from a Damage Over Time effect.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void reduceCurrentHp(double damage, Creature attacker, boolean awake, boolean isDOT, Skill skill)
 	{
@@ -56,9 +87,10 @@ public class UCTower extends Folk
 			return;
 		}
 		
-		if (damage < getStatus().getCurrentHp())
+		final double currentHp = getStatus().getCurrentHp();
+		if (damage < currentHp)
 		{
-			getStatus().setCurrentHp(getStatus().getCurrentHp() - damage);
+			getStatus().setCurrentHp(currentHp - damage);
 		}
 		else
 		{
@@ -66,6 +98,12 @@ public class UCTower extends Folk
 		}
 	}
 	
+	/**
+	 * Handles the logic for when this tower is defeated.<br>
+	 * It checks if the death is valid and removes the tower from its team.
+	 * @param killer The {@code Creature} that dealt the final blow.
+	 * @return {@code true} if the tower died successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -83,6 +121,11 @@ public class UCTower extends Folk
 		return true;
 	}
 	
+	/**
+	 * Retrieves the team associated with this tower.<br>
+	 * It maps the internal {@code UCTeam} index to a {@code Team} type.
+	 * @return The {@code Team} of the tower.
+	 */
 	@Override
 	public Team getTeam()
 	{

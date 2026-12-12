@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a percentage bonus to the drop rate.<br>
+ * It allows skills or items to increase the probability of obtaining loot.
  * @author Mobius
  */
 public class BonusDropRate extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code BonusDropRate} effect.<br>
+	 * This constructor initializes the effect using a set of statistics.<br>
+	 * It applies the values to the {@code Stat.BONUS_DROP_RATE} stat.
+	 * @param params The {@code StatSet} containing the bonus values.
+	 */
 	public BonusDropRate(StatSet params)
 	{
 		super(params, Stat.BONUS_DROP_RATE);

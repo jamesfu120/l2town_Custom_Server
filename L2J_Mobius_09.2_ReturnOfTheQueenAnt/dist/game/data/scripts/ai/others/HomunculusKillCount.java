@@ -34,12 +34,21 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusPointInfo;
 
 /**
+ * This class tracks the number of kills performed by a {@code Player} using their homunculus.<br>
+ * It updates the player's kill count whenever a homunculus successfully defeats an enemy.
  * @author CostyKiller
  */
 public class HomunculusKillCount extends Script
 {
 	private static final int LEVEL_DIFFERENCE = 9;
 	
+	/**
+	 * Handles the logic when a player kills an attackable monster.<br>
+	 * It updates the homunculus kill count for players within range.<br>
+	 * The update only occurs if the level difference is 9 or less.<br>
+	 * The maximum allowed kill count is set to 500.
+	 * @param event The {@code OnAttackableKill} event containing the attacker and target.
+	 */
 	@RegisterEvent(EventType.ON_ATTACKABLE_KILL)
 	@RegisterType(ListenerRegisterType.GLOBAL_MONSTERS)
 	public void onAttackableKill(OnAttackableKill event)
@@ -79,6 +88,11 @@ public class HomunculusKillCount extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code HomunculusKillCount} script.<br>
+	 * It initializes a new instance of the class to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HomunculusKillCount();

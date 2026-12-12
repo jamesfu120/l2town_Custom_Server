@@ -24,7 +24,6 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -38,13 +37,14 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.NpcStringId;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q10538_GiantsEvolution.Q10538_GiantsEvolution;
 
 /**
  * Kamael Disarray (10537)
  * @URL https://l2wiki.com/Kamael_Disarray
- * @author Gigi
+ * @author Gigi, Mobius
  * @date 2018-02-04 - [12:06:33]
  */
 public class Q10537_KamaelDisarray extends Quest
@@ -114,12 +114,22 @@ public class Q10537_KamaelDisarray extends Quest
 			}
 			case "34237-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34218-04.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveItems(player, MINIONS_SHINE_STONE, 1);
 				qs.setCond(2, true);
 				htmltext = event;
@@ -127,6 +137,11 @@ public class Q10537_KamaelDisarray extends Quest
 			}
 			case "34218-06.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				takeItems(player, MINIONS_SHINE_STONE, -1);
 				giveItems(player, MINIONS_REPOT, 1);
 				qs.setCond(4, true);
@@ -135,6 +150,11 @@ public class Q10537_KamaelDisarray extends Quest
 			}
 			case "34237-07.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				takeItems(player, MINIONS_REPOT, -1);
 				qs.setCond(5, true);
 				htmltext = event;
@@ -144,21 +164,8 @@ public class Q10537_KamaelDisarray extends Quest
 			{
 				addSpawn(STHOR, 183825, 47249, -4360, 13558, false, 15000);
 				Npc vatle = addSpawn(VETLE, 183872, 47271, -4360, 28150, false, 15000);
-				startQuestTimer("attack", 8000, vatle, player);
+				startScriptTimer("attack", 8000, vatle, player);
 				qs.setCond(6, true);
-				break;
-			}
-			case "attack":
-			{
-				World.forEachVisibleObjectInRange(npc, FriendlyNpc.class, 500, cha ->
-				{
-					if (cha.getId() == RETBACH)
-					{
-						npc.setTarget(cha);
-						npc.getAI().setIntentionAttack(cha);
-						ThreadPool.schedule(() -> cha.reduceCurrentHp(1000000, npc, null), 6000);
-					}
-				});
 				break;
 			}
 			case "34237-10.html":
@@ -184,6 +191,40 @@ public class Q10537_KamaelDisarray extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.equals("REDUCE_HP"))
+		{
+			npc.reduceCurrentHp(1000000, params.getObject("attacker", Npc.class), null);
+			return;
+		}
+		
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "attack":
+			{
+				World.forEachVisibleObjectInRange(npc, FriendlyNpc.class, 500, cha ->
+				{
+					if (cha.getId() == RETBACH)
+					{
+						npc.setTarget(cha);
+						npc.getAI().setIntentionAttack(cha);
+						final StatSet hpParams = new StatSet();
+						hpParams.set("attacker", npc);
+						startScriptTimer("REDUCE_HP", hpParams, 6000, cha);
+					}
+				});
+				break;
+			}
+		}
 	}
 	
 	@Override

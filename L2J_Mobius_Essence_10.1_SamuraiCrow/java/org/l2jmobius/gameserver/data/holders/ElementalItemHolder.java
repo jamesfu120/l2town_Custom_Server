@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
 import org.l2jmobius.gameserver.entity.item.enums.ElementalItemType;
 
 /**
+ * This class acts as a data holder for items that possess elemental properties.<br>
+ * It stores information related to {@code ElementalItemType} and associated attributes.
  * @author Mobius
  */
 public class ElementalItemHolder
@@ -33,6 +35,14 @@ public class ElementalItemHolder
 	private final ElementalItemType _type;
 	private final int _power;
 	
+	/**
+	 * Creates a new {@code ElementalItemHolder} instance.<br>
+	 * This constructor initializes the item properties.
+	 * @param itemId The unique identifier for the item.
+	 * @param element The type of elemental attribute.
+	 * @param type The category of the elemental item.
+	 * @param power The strength value of the element.
+	 */
 	public ElementalItemHolder(int itemId, AttributeType element, ElementalItemType type, int power)
 	{
 		_itemId = itemId;
@@ -41,21 +51,41 @@ public class ElementalItemHolder
 		_power = power;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this item.<br>
+	 * This value is used to identify the specific item in the game database.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the element type associated with this item.<br>
+	 * This method returns the {@code AttributeType} assigned to the holder.
+	 * @return The {@code AttributeType} of the element.
+	 */
 	public AttributeType getElement()
 	{
 		return _element;
 	}
 	
+	/**
+	 * Retrieves the elemental type of this item.<br>
+	 * This method returns the {@code ElementalItemType} associated with the holder.
+	 * @return the {@code ElementalItemType} of the item.
+	 */
 	public ElementalItemType getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the power level of the elemental item.<br>
+	 * This value is stored in the {@code _power} field.
+	 * @return The integer value representing the item's power.
+	 */
 	public int getPower()
 	{
 		return _power;

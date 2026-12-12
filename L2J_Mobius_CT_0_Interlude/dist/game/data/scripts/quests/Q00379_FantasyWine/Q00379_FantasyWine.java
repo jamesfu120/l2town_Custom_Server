@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Fantasy Wine (379)
+ */
 public class Q00379_FantasyWine extends Quest
 {
 	// NPCs
@@ -63,11 +66,21 @@ public class Q00379_FantasyWine extends Quest
 		{
 			case "30074-3.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 20))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30074-6.htm":
 			{
+				if (!st.isCond(1) || (getQuestItemsCount(player, LEAF) < 80) || (getQuestItemsCount(player, STONE) < 100))
+				{
+					break;
+				}
+				
 				takeItems(player, LEAF, 80);
 				takeItems(player, STONE, 100);
 				final int rand = getRandom(10);
@@ -92,6 +105,11 @@ public class Q00379_FantasyWine extends Quest
 			}
 			case "30074-2a.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true);
 				break;
 			}

@@ -11,6 +11,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18155" level="1" /> <!-- Freya's Recovery Potion -->
 		</skills>
@@ -47,6 +48,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18211" level="1" /> <!-- Extra Pass: Spezion (Epic) -->
 		</skills>
@@ -63,6 +65,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18211" level="1" /> <!-- Extra Pass: Spezion (Epic) -->
 		</skills>
@@ -92,6 +95,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40305" min="1" max="1" chance="100" /> <!-- R99-grade Expertise Rune - 30-day -->
 		</capsuled_items>
@@ -107,6 +111,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40306" min="1" max="1" chance="100" /> <!-- R99-grade Expertise Rune Pack - 30-day -->
 			<item id="37673" min="1" max="1" chance="100" /> <!-- Package: Mysterious Friend Summon Bracelet (30-day) -->
@@ -123,6 +128,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40306" min="1" max="1" chance="100" /> <!-- R99-grade Expertise Rune Pack - 30-day -->
 			<item id="37673" min="1" max="1" chance="100" /> <!-- Package: Mysterious Friend Summon Bracelet (30-day) -->
@@ -140,6 +146,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -181,9 +188,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="220" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">20</stat>
 		</stats>
@@ -194,6 +198,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40314" name="Santa Hat" additionalName="STR" type="Armor">
 		<!-- Equipped in 2 head accessory slots. When equipped, STR +3. -->
@@ -1183,6 +1188,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48133" min="1" max="1" chance="100" /> <!-- Agathion Charm: Joon (30-day) -->
 		</capsuled_items>
@@ -1197,6 +1203,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40363" name="Carrot" type="EtcItem">
 		<!-- Collect 40 and bring them to High Horse Galup at any settlement to get a special gift. -->
@@ -1214,6 +1221,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40363" min="7" max="63" chance="100" /> <!-- Carrot -->
 		</capsuled_items>
@@ -1229,6 +1237,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="22887" min="1" max="1" chance="0.82" /> <!-- Unicorn Bracelet -->
 			<item id="22265" min="1" max="1" chance="0.82" /> <!-- Unicorn Horn Circlet - Event -->
@@ -1267,6 +1276,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40367" name="Angel Cat's Blessing Pack" type="EtcItem">
 		<!-- Double-click to obtain an Angel Cat's Blessing (1-hour). Cannot be used in the Olympiad. -->
@@ -1278,6 +1288,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35669" min="1" max="1" chance="100" /> <!-- Angel Cat's Blessing -->
 		</capsuled_items>
@@ -1293,6 +1304,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40369" name="Napoleon Hat" additionalName="30-day" type="Armor">
 		<!-- A hat accessory for conquering the world. -->

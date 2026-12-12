@@ -15,6 +15,7 @@
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">22</stat>
 			<stat type="mAtk">6</stat>
@@ -40,6 +41,7 @@
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">22</stat>
 			<stat type="mAtk">6</stat>
@@ -65,6 +67,7 @@
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">22</stat>
 			<stat type="mAtk">6</stat>
@@ -93,6 +96,7 @@
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">30000</stat>
 			<stat type="mAtk">6</stat>
@@ -121,6 +125,7 @@
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">15</stat>
 			<stat type="mAtk">17</stat>
@@ -146,6 +151,7 @@
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">30000</stat>
 			<stat type="mAtk">6</stat>
@@ -171,6 +177,7 @@
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">22</stat>
 			<stat type="mAtk">6</stat>
@@ -198,6 +205,7 @@
 		<set name="reuse_delay" val="10" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">120</stat>
 			<stat type="mAtk">6</stat>
@@ -220,6 +228,7 @@
 		<set name="price" val="190200" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -239,6 +248,7 @@
 		<set name="price" val="190200" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -258,6 +268,7 @@
 		<set name="price" val="37300" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -278,6 +289,7 @@
 		<set name="price" val="76900" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">51</stat>
 		</stats>
@@ -294,6 +306,7 @@
 		<set name="price" val="106000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -314,6 +327,7 @@
 		<set name="price" val="130800" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -333,6 +347,7 @@
 		<set name="price" val="130800" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -352,6 +367,7 @@
 		<set name="price" val="23300" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -372,6 +388,7 @@
 		<set name="price" val="43000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">32</stat>
 		</stats>
@@ -388,6 +405,7 @@
 		<set name="price" val="48000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -407,6 +425,7 @@
 		<set name="price" val="2520" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -422,6 +441,7 @@
 		<set name="price" val="6100" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -437,6 +457,7 @@
 		<set name="price" val="22900" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -452,6 +473,7 @@
 		<set name="price" val="75200" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -467,6 +489,7 @@
 		<set name="price" val="12400" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -482,6 +505,7 @@
 		<set name="price" val="2520" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -497,6 +521,7 @@
 		<set name="price" val="6100" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -512,6 +537,7 @@
 		<set name="price" val="22900" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -527,6 +553,7 @@
 		<set name="price" val="57400" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -542,6 +569,7 @@
 		<set name="price" val="12400" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
@@ -557,6 +585,7 @@
 		<set name="price" val="838000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="rEvas">-8</stat>
 			<stat type="rShld">20</stat>
@@ -574,6 +603,7 @@
 		<set name="price" val="1096000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="rEvas">-8</stat>
 			<stat type="rShld">20</stat>
@@ -591,6 +621,7 @@
 		<set name="price" val="1422000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="rEvas">-8</stat>
 			<stat type="rShld">20</stat>
@@ -608,6 +639,7 @@
 		<set name="price" val="1096000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="rEvas">-8</stat>
 			<stat type="rShld">20</stat>
@@ -625,6 +657,7 @@
 		<set name="price" val="246900" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="rEvas">-8</stat>
 			<stat type="rShld">20</stat>

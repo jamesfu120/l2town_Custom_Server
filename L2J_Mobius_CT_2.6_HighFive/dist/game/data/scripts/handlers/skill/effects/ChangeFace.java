@@ -18,34 +18,53 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Change Face effect implementation.
+ * This class handles the logic for the {@code ChangeFace} skill effect.<br>
+ * It manages the visual transformation of a character's appearance.
  * @author Zoey76
  */
 public class ChangeFace extends AbstractEffect
 {
 	private final int _value;
 	
-	public ChangeFace(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code ChangeFace} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also extracts a value from the {@code params} set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ChangeFace(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_value = params.getInt("value", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when this effect begins.<br>
+	 * It updates the face appearance of the {@code effector}.<br>
+	 * This only occurs if both creatures are players and the target is alive.
+	 * @param effector The creature who triggered the effect.
+	 * @param effected The creature who received the effect.
+	 * @param skill The {@code Skill} that caused this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effector == null) || (effected == null) || !effector.isPlayer() || !effected.isPlayer() || effected.isAlikeDead())
 		{

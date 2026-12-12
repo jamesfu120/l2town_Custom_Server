@@ -31,7 +31,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 /**
  * Anomaly in the Enchanted Valley (10843)
  * @URL https://l2wiki.com/Anomaly_in_the_Enchanted_Valley
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10843_AnomalyInTheEnchantedValley extends Quest
 {
@@ -75,6 +75,11 @@ public class Q10843_AnomalyInTheEnchantedValley extends Quest
 			}
 			case "30610-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SOE, 1);
 				showOnScreenMsg(player, NpcStringId.TALK_TO_MIMYU, ExShowScreenMessage.TOP_CENTER, 8000);
@@ -83,6 +88,11 @@ public class Q10843_AnomalyInTheEnchantedValley extends Quest
 			}
 			case "30747-03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, SOE, 3);
 				qs.exitQuest(false, true);
 				htmltext = event;

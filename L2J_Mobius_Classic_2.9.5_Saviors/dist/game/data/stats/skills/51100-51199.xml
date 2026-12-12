@@ -140,9 +140,43 @@
 	<skill id="51114" toLevel="1" name="Agathion Enchant Scroll Pack">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91160</itemConsumeId> <!-- Agathion Enchant Scroll Pack -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="62">
+						<item id="48046" count="2" /> <!-- Agathion Enchant Scroll -->
+					</item>
+					<item chance="27.5">
+						<item id="48047" count="1" /> <!-- Quality Agathion Enchant Scroll -->
+					</item>
+					<item chance="8">
+						<item id="90963" count="1" /> <!-- Solid Scroll: Enchant Agathion -->
+					</item>
+					<item chance="2">
+						<item id="90898" count="1" /> <!-- Agathion's Soul -->
+					</item>
+					<item chance="0.5">
+						<item id="90899" count="1" /> <!-- Blessed Agathion's Soul -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="51115" toLevel="1" name="Top-grade Jewel Box">
 		<icon>icon.skill0000</icon>

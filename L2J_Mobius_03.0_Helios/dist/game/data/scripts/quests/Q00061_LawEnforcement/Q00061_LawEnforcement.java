@@ -62,6 +62,11 @@ public class Q00061_LawEnforcement extends Quest
 			}
 			case "32222-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.setMemoState(1);
 				qs.startQuest();
 				htmltext = event;

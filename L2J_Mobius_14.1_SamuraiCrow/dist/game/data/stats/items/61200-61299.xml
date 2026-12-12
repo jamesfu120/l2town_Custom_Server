@@ -32,6 +32,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29805" level="1" /> <!-- PA Points -->
+		</skills>
 	</item>
 	<item id="61202" name="PA Point Reward Pack" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

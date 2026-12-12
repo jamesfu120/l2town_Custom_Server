@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles requests from the client to enchant an item.<br>
+ * It processes the enchantment logic and sends the result back to the player.
  * @author nBd
  */
 public class RequestEnchant extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * Creates a new {@code RequestEnchant} packet.<br>
+	 * This constructor sets the enchantment result value.
+	 * @param result The integer result of the enchantment.
+	 */
 	public RequestEnchant(int result)
 	{
 		_result = result;

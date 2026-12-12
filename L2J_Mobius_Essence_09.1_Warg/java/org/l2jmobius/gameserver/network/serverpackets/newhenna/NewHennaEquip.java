@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to handle the equipment of a new henna.<br>
+ * It informs the game client that a specific henna has been successfully equipped.
  * @author Index, Serenitty
  */
 public class NewHennaEquip extends ServerPacket
@@ -34,6 +36,13 @@ public class NewHennaEquip extends ServerPacket
 	private final int _hennaId;
 	private final boolean _success;
 	
+	/**
+	 * Creates a new {@code NewHennaEquip} packet.<br>
+	 * This packet informs the client about equipping a henna item.
+	 * @param slotId The unique identifier for the equipment slot.
+	 * @param hennaId The unique identifier for the henna item.
+	 * @param success A boolean indicating if the equip action was successful.
+	 */
 	public NewHennaEquip(int slotId, int hennaId, boolean success)
 	{
 		_slotId = slotId;

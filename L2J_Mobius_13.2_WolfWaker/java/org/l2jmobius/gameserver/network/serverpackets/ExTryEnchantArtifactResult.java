@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to communicate the result of an artifact enchantment attempt.<br>
+ * It informs the player whether the enchantment was successful or failed.
  * @author Bonux
  */
 public class ExTryEnchantArtifactResult extends ServerPacket
@@ -38,6 +40,12 @@ public class ExTryEnchantArtifactResult extends ServerPacket
 	private final int _state;
 	private final int _enchant;
 	
+	/**
+	 * Creates a new {@code ExTryEnchantArtifactResult} packet.<br>
+	 * This constructor initializes the result of an artifact enchantment attempt.
+	 * @param state The status of the enchantment, such as {@code SUCCESS}, {@code FAIL}, or {@code ERROR}.
+	 * @param enchant The level of enchantment achieved.
+	 */
 	public ExTryEnchantArtifactResult(int state, int enchant)
 	{
 		_state = state;

@@ -46,6 +46,7 @@ import org.l2jmobius.gameserver.config.custom.OfflinePlayConfig;
 import org.l2jmobius.gameserver.config.custom.OfflineTradeConfig;
 import org.l2jmobius.gameserver.config.custom.OnlineInfoConfig;
 import org.l2jmobius.gameserver.config.custom.PasswordChangeConfig;
+import org.l2jmobius.gameserver.config.custom.PinSecurityConfig;
 import org.l2jmobius.gameserver.config.custom.PremiumSystemConfig;
 import org.l2jmobius.gameserver.config.custom.PrivateStoreRangeConfig;
 import org.l2jmobius.gameserver.config.custom.PvpAnnounceConfig;
@@ -72,6 +73,11 @@ import org.l2jmobius.gameserver.config.custom.WeddingConfig;
  */
 public class ConfigLoader
 {
+	/**
+	 * Initializes all server configuration files.<br>
+	 * This method calls the {@code load()} method on every configuration class.<br>
+	 * It ensures that all settings are loaded into memory during startup.
+	 */
 	public static void init()
 	{
 		ServerConfig.load();
@@ -118,6 +124,7 @@ public class ConfigLoader
 		OfflineTradeConfig.load();
 		OnlineInfoConfig.load();
 		PasswordChangeConfig.load();
+		PinSecurityConfig.load();
 		PremiumSystemConfig.load();
 		PrivateStoreRangeConfig.load();
 		PvpAnnounceConfig.load();

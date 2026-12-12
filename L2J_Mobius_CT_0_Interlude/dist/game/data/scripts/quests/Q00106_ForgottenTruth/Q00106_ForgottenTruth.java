@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Forgotten Truth (106)
+ */
 public class Q00106_ForgottenTruth extends Quest
 {
 	// NPCs
@@ -77,7 +80,7 @@ public class Q00106_ForgottenTruth extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30358-05.htm"))
+		if (event.equals("30358-05.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 10))
 		{
 			st.startQuest();
 			giveItems(player, ONYX_TALISMAN_1, 1);
@@ -132,7 +135,7 @@ public class Q00106_ForgottenTruth extends Quest
 						else if (cond == 4)
 						{
 							htmltext = "30358-07.htm";
-							takeItems(player, KARTIA_TRANSLATION, 1);
+							takeItems(player, KARTIA_TRANSLATION, -1);
 							giveItems(player, ELDRITCH_DAGGER, 1);
 							giveItems(player, LESSER_HEALING_POTION, 100);
 							
@@ -183,7 +186,7 @@ public class Q00106_ForgottenTruth extends Quest
 						{
 							htmltext = "30133-01.htm";
 							st.setCond(2, true);
-							takeItems(player, ONYX_TALISMAN_1, 1);
+							takeItems(player, ONYX_TALISMAN_1, -1);
 							giveItems(player, ONYX_TALISMAN_2, 1);
 						}
 						else if (cond == 2)
@@ -194,9 +197,9 @@ public class Q00106_ForgottenTruth extends Quest
 						{
 							htmltext = "30133-03.htm";
 							st.setCond(4, true);
-							takeItems(player, ONYX_TALISMAN_2, 1);
-							takeItems(player, ANCIENT_SCROLL, 1);
-							takeItems(player, ANCIENT_CLAY_TABLET, 1);
+							takeItems(player, ONYX_TALISMAN_2, -1);
+							takeItems(player, ANCIENT_SCROLL, -1);
+							takeItems(player, ANCIENT_CLAY_TABLET, -1);
 							giveItems(player, KARTIA_TRANSLATION, 1);
 						}
 						else if (cond == 4)

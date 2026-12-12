@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00042_HelpTheUncle;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Help The Uncle! (42)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00042_HelpTheUncle extends Quest
 {
@@ -70,11 +74,21 @@ public class Q00042_HelpTheUncle extends Quest
 		{
 			case "30828-01.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "30828-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, TRIDENT))
 				{
 					takeItems(player, TRIDENT, 1);
@@ -88,7 +102,12 @@ public class Q00042_HelpTheUncle extends Quest
 			}
 			case "30828-06.html":
 			{
-				if (getQuestItemsCount(player, MAP_PIECE) == 30)
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
+				if (getQuestItemsCount(player, MAP_PIECE) >= 30)
 				{
 					takeItems(player, MAP_PIECE, -1);
 					giveItems(player, MAP, 1);
@@ -102,6 +121,11 @@ public class Q00042_HelpTheUncle extends Quest
 			}
 			case "30735-02.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, MAP))
 				{
 					takeItems(player, MAP, -1);
@@ -134,7 +158,7 @@ public class Q00042_HelpTheUncle extends Quest
 		if ((qs != null) && qs.isCond(2))
 		{
 			giveItems(player, MAP_PIECE, 1);
-			if (getQuestItemsCount(player, MAP_PIECE) == 30)
+			if (getQuestItemsCount(player, MAP_PIECE) >= 30)
 			{
 				qs.setCond(3, true);
 			}

@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This packet is sent to the client to provide the unique identifier of a selected quest zone.<br>
+ * It allows the game client to synchronize which specific area is currently active for a quest.
  * @author St3eT
  */
 public class ExSendSelectedQuestZoneID extends ClientPacket

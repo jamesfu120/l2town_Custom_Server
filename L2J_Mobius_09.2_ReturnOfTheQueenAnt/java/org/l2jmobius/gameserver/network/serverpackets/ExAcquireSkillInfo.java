@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide information about a skill that has been acquired.<br>
+ * It contains details regarding the {@code Skill} and its associated learning data.
  * @author Mobius
  */
 public class ExAcquireSkillInfo extends ServerPacket
@@ -46,10 +48,11 @@ public class ExAcquireSkillInfo extends ServerPacket
 	private final List<Skill> _skillRem = new ArrayList<>();
 	
 	/**
-	 * Special constructor for Alternate Skill Learning system.<br>
-	 * Sets a custom amount of SP.
-	 * @param player
-	 * @param skillLearn the skill learn.
+	 * Creates a new {@code ExAcquireSkillInfo} packet for the Alternate Skill Learning system.<br>
+	 * This constructor extracts all necessary data from the provided {@code SkillLearn} object.<br>
+	 * It also identifies which skills must be removed from the {@code Player}.
+	 * @param player The {@code Player} who is learning the skill.
+	 * @param skillLearn The {@code SkillLearn} object containing the skill details.
 	 */
 	public ExAcquireSkillInfo(Player player, SkillLearn skillLearn)
 	{

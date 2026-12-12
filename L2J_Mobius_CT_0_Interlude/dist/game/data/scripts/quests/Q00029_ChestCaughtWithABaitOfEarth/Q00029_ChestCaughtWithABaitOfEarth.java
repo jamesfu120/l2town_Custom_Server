@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00052_WilliesSpecialBait.Q00052_WilliesSpecialBait;
 
+/**
+ * Chest Caught With A Bait Of Earth (29)
+ */
 public class Q00029_ChestCaughtWithABaitOfEarth extends Quest
 {
 	// NPCs
@@ -61,11 +64,21 @@ public class Q00029_ChestCaughtWithABaitOfEarth extends Quest
 		{
 			case "31574-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 48))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31574-07.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, SMALL_PURPLE_TREASURE_CHEST))
 				{
 					st.setCond(2);
@@ -80,10 +93,15 @@ public class Q00029_ChestCaughtWithABaitOfEarth extends Quest
 			}
 			case "30909-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, SMALL_GLASS_BOX))
 				{
 					htmltext = "30909-02.htm";
-					takeItems(player, SMALL_GLASS_BOX, 1);
+					takeItems(player, SMALL_GLASS_BOX, -1);
 					giveItems(player, PLATED_LEATHER_GLOVES, 1);
 					st.exitQuest(false, true);
 				}

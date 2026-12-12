@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.html;
 
 /**
+ * Defines a functional interface for handling HTML page requests.<br>
+ * It allows the server to process and return specific content based on requested pages.
  * @author UnAfraid
  */
 @FunctionalInterface

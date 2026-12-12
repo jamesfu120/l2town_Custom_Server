@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00418_PathOfTheArtisan;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Artisan (418)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00418_PathOfTheArtisan extends Quest
 {
@@ -113,6 +117,11 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "30527-06.htm":
 			{
+				if (!qs.isCreated() || (player.getPlayerClass() != PlayerClass.DWARVEN_FIGHTER) || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SILVERYS_RING, 1);
 				htmltext = event;
@@ -120,7 +129,12 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "30527-08b.html":
 			{
-				takeItems(player, SILVERYS_RING, 1);
+				if (!hasQuestItems(player, SILVERYS_RING) || (getQuestItemsCount(player, BOOGLE_RATMAN_TOOTH) < 10) || (getQuestItemsCount(player, BOOGLE_RATMAN_LEADERS_TOOTH) < 2))
+				{
+					break;
+				}
+				
+				takeItems(player, SILVERYS_RING, -1);
 				takeItems(player, BOOGLE_RATMAN_TOOTH, -1);
 				takeItems(player, BOOGLE_RATMAN_LEADERS_TOOTH, -1);
 				giveItems(player, PASS_1ST_CERTIFICATE, 1);
@@ -130,7 +144,12 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "30527-08c.html":
 			{
-				takeItems(player, SILVERYS_RING, 1);
+				if (!hasQuestItems(player, SILVERYS_RING) || (getQuestItemsCount(player, BOOGLE_RATMAN_TOOTH) < 10) || (getQuestItemsCount(player, BOOGLE_RATMAN_LEADERS_TOOTH) < 2))
+				{
+					break;
+				}
+				
+				takeItems(player, SILVERYS_RING, -1);
 				takeItems(player, BOOGLE_RATMAN_TOOTH, -1);
 				takeItems(player, BOOGLE_RATMAN_LEADERS_TOOTH, -1);
 				qs.setMemoState(10);
@@ -165,7 +184,7 @@ public class Q00418_PathOfTheArtisan extends Quest
 			{
 				if (hasQuestItems(player, KLUTOS_LETTER))
 				{
-					takeItems(player, KLUTOS_LETTER, 1);
+					takeItems(player, KLUTOS_LETTER, -1);
 					giveItems(player, FOOTPRINT_OF_THIEF, 1);
 					qs.setCond(5, true);
 					htmltext = event;
@@ -177,8 +196,8 @@ public class Q00418_PathOfTheArtisan extends Quest
 				if (hasQuestItems(player, FOOTPRINT_OF_THIEF, STOLEN_SECRET_BOX))
 				{
 					giveItems(player, PASS_2ND_CERTIFICATE, 1);
-					takeItems(player, FOOTPRINT_OF_THIEF, 1);
-					takeItems(player, STOLEN_SECRET_BOX, 1);
+					takeItems(player, FOOTPRINT_OF_THIEF, -1);
+					takeItems(player, STOLEN_SECRET_BOX, -1);
 					giveItems(player, SECRET_BOX, 1);
 					qs.setCond(7, true);
 					htmltext = event;
@@ -187,6 +206,11 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "30317-04.html":
 			{
+				if (!hasQuestItems(player, PASS_1ST_CERTIFICATE) || hasAtLeastOneQuestItem(player, FOOTPRINT_OF_THIEF, KLUTOS_LETTER, PASS_2ND_CERTIFICATE, SECRET_BOX))
+				{
+					break;
+				}
+				
 				giveItems(player, KLUTOS_LETTER, 1);
 				qs.setCond(4, true);
 				htmltext = event;
@@ -194,6 +218,11 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "30317-07.html":
 			{
+				if (!hasQuestItems(player, PASS_1ST_CERTIFICATE) || hasAtLeastOneQuestItem(player, FOOTPRINT_OF_THIEF, KLUTOS_LETTER, PASS_2ND_CERTIFICATE, SECRET_BOX))
+				{
+					break;
+				}
+				
 				giveItems(player, KLUTOS_LETTER, 1);
 				qs.setCond(4);
 				htmltext = event;
@@ -433,7 +462,7 @@ public class Q00418_PathOfTheArtisan extends Quest
 				{
 					if (hasQuestItems(killer, SILVERYS_RING) && (getQuestItemsCount(killer, BOOGLE_RATMAN_TOOTH) < 10) && (getRandom(10) < 7))
 					{
-						if (getQuestItemsCount(killer, BOOGLE_RATMAN_TOOTH) == 9)
+						if (getQuestItemsCount(killer, BOOGLE_RATMAN_TOOTH) >= 9)
 						{
 							giveItems(killer, BOOGLE_RATMAN_TOOTH, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -456,7 +485,7 @@ public class Q00418_PathOfTheArtisan extends Quest
 					{
 						if (getRandom(10) < 5)
 						{
-							if (getQuestItemsCount(killer, BOOGLE_RATMAN_LEADERS_TOOTH) == 1)
+							if (getQuestItemsCount(killer, BOOGLE_RATMAN_LEADERS_TOOTH) >= 1)
 							{
 								giveItems(killer, BOOGLE_RATMAN_LEADERS_TOOTH, 1);
 								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);

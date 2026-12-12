@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Dark Water Dragon's AI.
+ * This class handles the artificial intelligence for the {@code DarkWaterDragon} NPC.<br>
+ * It defines the behaviors and actions performed by this creature within its area.
  */
 public class DarkWaterDragon extends Script
 {
@@ -46,6 +47,11 @@ public class DarkWaterDragon extends Script
 	private static Set<Integer> MY_TRACKING_SET = ConcurrentHashMap.newKeySet(); // Used to track instances of npcs
 	private static Map<Integer, Player> ID_MAP = new ConcurrentHashMap<>(); // Used to track instances of npcs
 	
+	/**
+	 * Initializes the {@code DarkWaterDragon} script.<br>
+	 * Registers all required NPC IDs for events.<br>
+	 * Clears the internal tracking sets for new instances.
+	 */
 	private DarkWaterDragon()
 	{
 		final int[] mobs =
@@ -64,26 +70,34 @@ public class DarkWaterDragon extends Script
 		SECOND_SPAWN.clear();
 	}
 	
+	/**
+	 * Handles specific events for the Dark Water Dragon script.<br>
+	 * This method manages spawn timers and special logic like poison effects.<br>
+	 * It also handles the despawning of Fafurion and item drops.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (npc != null)
 		{
 			if (event.equalsIgnoreCase("first_spawn")) // timer to start timer "1"
 			{
-				startQuestTimer("1", 40000, npc, null, true); // spawns detractor every 40 seconds
+				startScriptTimer("1", 40000, npc, true); // spawns detractor every 40 seconds
 			}
 			else if (event.equalsIgnoreCase("second_spawn")) // timer to start timer "2"
 			{
-				startQuestTimer("2", 40000, npc, null, true); // spawns detractor every 40 seconds
+				startScriptTimer("2", 40000, npc, true); // spawns detractor every 40 seconds
 			}
 			else if (event.equalsIgnoreCase("third_spawn")) // timer to start timer "3"
 			{
-				startQuestTimer("3", 40000, npc, null, true); // spawns detractor every 40 seconds
+				startScriptTimer("3", 40000, npc, true); // spawns detractor every 40 seconds
 			}
 			else if (event.equalsIgnoreCase("fourth_spawn")) // timer to start timer "4"
 			{
-				startQuestTimer("4", 40000, npc, null, true); // spawns detractor every 40 seconds
+				startScriptTimer("4", 40000, npc, true); // spawns detractor every 40 seconds
 			}
 			else if (event.equalsIgnoreCase("1")) // spawns a detractor
 			{
@@ -103,14 +117,15 @@ public class DarkWaterDragon extends Script
 			}
 			else if (event.equalsIgnoreCase("fafurion_despawn")) // Fafurion Kindred disappears and drops reward
 			{
-				cancelQuestTimer("fafurion_poison", npc, null);
-				cancelQuestTimer("1", npc, null);
-				cancelQuestTimer("2", npc, null);
-				cancelQuestTimer("3", npc, null);
-				cancelQuestTimer("4", npc, null);
+				cancelScriptTimer("fafurion_poison", npc);
+				cancelScriptTimer("1", npc);
+				cancelScriptTimer("2", npc);
+				cancelScriptTimer("3", npc);
+				cancelScriptTimer("4", npc);
 				
-				MY_TRACKING_SET.remove(npc.getObjectId());
-				final Player removed = ID_MAP.remove(npc.getObjectId());
+				final int objectId = npc.getObjectId();
+				MY_TRACKING_SET.remove(objectId);
+				final Player removed = ID_MAP.remove(objectId);
 				if (removed != null)
 				{
 					npc.asAttackable().doItemDrop(NpcData.getInstance().getTemplate(18485), removed);
@@ -122,26 +137,34 @@ public class DarkWaterDragon extends Script
 			{
 				if (npc.getCurrentHp() <= 500)
 				{
-					cancelQuestTimer("fafurion_despawn", npc, null);
-					cancelQuestTimer("first_spawn", npc, null);
-					cancelQuestTimer("second_spawn", npc, null);
-					cancelQuestTimer("third_spawn", npc, null);
-					cancelQuestTimer("fourth_spawn", npc, null);
-					cancelQuestTimer("1", npc, null);
-					cancelQuestTimer("2", npc, null);
-					cancelQuestTimer("3", npc, null);
-					cancelQuestTimer("4", npc, null);
-					MY_TRACKING_SET.remove(npc.getObjectId());
-					ID_MAP.remove(npc.getObjectId());
+					cancelScriptTimer("fafurion_despawn", npc);
+					cancelScriptTimer("first_spawn", npc);
+					cancelScriptTimer("second_spawn", npc);
+					cancelScriptTimer("third_spawn", npc);
+					cancelScriptTimer("fourth_spawn", npc);
+					cancelScriptTimer("1", npc);
+					cancelScriptTimer("2", npc);
+					cancelScriptTimer("3", npc);
+					cancelScriptTimer("4", npc);
+					
+					final int objectId = npc.getObjectId();
+					MY_TRACKING_SET.remove(objectId);
+					ID_MAP.remove(objectId);
 				}
 				
 				npc.reduceCurrentHp(500, npc, null); // poison kills Fafurion if he is not healed
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * This method triggers the spawning of shades based on health thresholds.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who initiated the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon True if the attack was performed by a summon, false otherwise.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -153,25 +176,38 @@ public class DarkWaterDragon extends Script
 			{
 				// Spawn first 5 shades on first attack on Dark Water Dragon
 				final Creature originalAttacker = isSummon ? attacker.getServitors().values().stream().findFirst().orElse(attacker.getPet()) : attacker;
-				spawnShade(originalAttacker, SHADE1, npc.getX() + 100, npc.getY() + 100, npc.getZ());
-				spawnShade(originalAttacker, SHADE2, npc.getX() + 100, npc.getY() - 100, npc.getZ());
-				spawnShade(originalAttacker, SHADE1, npc.getX() - 100, npc.getY() + 100, npc.getZ());
-				spawnShade(originalAttacker, SHADE2, npc.getX() - 100, npc.getY() - 100, npc.getZ());
-				spawnShade(originalAttacker, SHADE1, npc.getX() - 150, npc.getY() + 150, npc.getZ());
+				final int nx = npc.getX();
+				final int ny = npc.getY();
+				final int nz = npc.getZ();
+				spawnShade(originalAttacker, SHADE1, nx + 100, ny + 100, nz);
+				spawnShade(originalAttacker, SHADE2, nx + 100, ny - 100, nz);
+				spawnShade(originalAttacker, SHADE1, nx - 100, ny + 100, nz);
+				spawnShade(originalAttacker, SHADE2, nx - 100, ny - 100, nz);
+				spawnShade(originalAttacker, SHADE1, nx - 150, ny + 150, nz);
 			}
 			else if ((npc.getCurrentHp() < (npc.getMaxHp() / 2.0)) && SECOND_SPAWN.add(npcObjId))
 			{
 				// Spawn second 5 shades on half hp of on Dark Water Dragon
 				final Creature originalAttacker = isSummon ? attacker.getServitors().values().stream().findFirst().orElse(attacker.getPet()) : attacker;
-				spawnShade(originalAttacker, SHADE2, npc.getX() + 100, npc.getY() + 100, npc.getZ());
-				spawnShade(originalAttacker, SHADE1, npc.getX() + 100, npc.getY() - 100, npc.getZ());
-				spawnShade(originalAttacker, SHADE2, npc.getX() - 100, npc.getY() + 100, npc.getZ());
-				spawnShade(originalAttacker, SHADE1, npc.getX() - 100, npc.getY() - 100, npc.getZ());
-				spawnShade(originalAttacker, SHADE2, npc.getX() - 150, npc.getY() + 150, npc.getZ());
+				final int nx = npc.getX();
+				final int ny = npc.getY();
+				final int nz = npc.getZ();
+				spawnShade(originalAttacker, SHADE2, nx + 100, ny + 100, nz);
+				spawnShade(originalAttacker, SHADE1, nx + 100, ny - 100, nz);
+				spawnShade(originalAttacker, SHADE2, nx - 100, ny + 100, nz);
+				spawnShade(originalAttacker, SHADE1, nx - 100, ny - 100, nz);
+				spawnShade(originalAttacker, SHADE2, nx - 150, ny + 150, nz);
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic that occurs when an {@code Npc} is killed.<br>
+	 * This method manages specific spawns and quest timers based on the NPC type.
+	 * @param npc The {@code Npc} instance that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -186,21 +222,27 @@ public class DarkWaterDragon extends Script
 		}
 		else if (npcId == FAFURION)
 		{
-			cancelQuestTimer("fafurion_poison", npc, null);
-			cancelQuestTimer("fafurion_despawn", npc, null);
-			cancelQuestTimer("first_spawn", npc, null);
-			cancelQuestTimer("second_spawn", npc, null);
-			cancelQuestTimer("third_spawn", npc, null);
-			cancelQuestTimer("fourth_spawn", npc, null);
-			cancelQuestTimer("1", npc, null);
-			cancelQuestTimer("2", npc, null);
-			cancelQuestTimer("3", npc, null);
-			cancelQuestTimer("4", npc, null);
+			cancelScriptTimer("fafurion_poison", npc);
+			cancelScriptTimer("fafurion_despawn", npc);
+			cancelScriptTimer("first_spawn", npc);
+			cancelScriptTimer("second_spawn", npc);
+			cancelScriptTimer("third_spawn", npc);
+			cancelScriptTimer("fourth_spawn", npc);
+			cancelScriptTimer("1", npc);
+			cancelScriptTimer("2", npc);
+			cancelScriptTimer("3", npc);
+			cancelScriptTimer("4", npc);
 			MY_TRACKING_SET.remove(npcObjId);
 			ID_MAP.remove(npcObjId);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles special logic for the {@code FAFURION} npc.<br>
+	 * It triggers the spawning of multiple Detractors and manages quest timers.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -211,25 +253,36 @@ public class DarkWaterDragon extends Script
 			// Spawn 4 Detractors on spawn of Fafurion
 			final int x = npc.getX();
 			final int y = npc.getY();
-			addSpawn(DETRACTOR2, x + 100, y + 100, npc.getZ(), 0, false, 40000);
-			addSpawn(DETRACTOR1, x + 100, y - 100, npc.getZ(), 0, false, 40000);
-			addSpawn(DETRACTOR2, x - 100, y + 100, npc.getZ(), 0, false, 40000);
-			addSpawn(DETRACTOR1, x - 100, y - 100, npc.getZ(), 0, false, 40000);
-			cancelQuestTimer("first_spawn", npc, null);
-			cancelQuestTimer("second_spawn", npc, null);
-			cancelQuestTimer("third_spawn", npc, null);
-			cancelQuestTimer("fourth_spawn", npc, null);
-			cancelQuestTimer("fafurion_poison", npc, null);
-			cancelQuestTimer("fafurion_despawn", npc, null);
-			startQuestTimer("first_spawn", 2000, npc, null); // timer to delay timer "1"
-			startQuestTimer("second_spawn", 4000, npc, null); // timer to delay timer "2"
-			startQuestTimer("third_spawn", 8000, npc, null); // timer to delay timer "3"
-			startQuestTimer("fourth_spawn", 10000, npc, null); // timer to delay timer "4"
-			startQuestTimer("fafurion_poison", 3000, npc, null, true); // Every three seconds reduces Fafurions hp like it is poisoned
-			startQuestTimer("fafurion_despawn", 120000, npc, null); // Fafurion Kindred disappears after two minutes
+			final int z = npc.getZ();
+			addSpawn(DETRACTOR2, x + 100, y + 100, z, 0, false, 40000);
+			addSpawn(DETRACTOR1, x + 100, y - 100, z, 0, false, 40000);
+			addSpawn(DETRACTOR2, x - 100, y + 100, z, 0, false, 40000);
+			addSpawn(DETRACTOR1, x - 100, y - 100, z, 0, false, 40000);
+			cancelScriptTimer("first_spawn", npc);
+			cancelScriptTimer("second_spawn", npc);
+			cancelScriptTimer("third_spawn", npc);
+			cancelScriptTimer("fourth_spawn", npc);
+			cancelScriptTimer("fafurion_poison", npc);
+			cancelScriptTimer("fafurion_despawn", npc);
+			startScriptTimer("first_spawn", 2000, npc); // timer to delay timer "1"
+			startScriptTimer("second_spawn", 4000, npc); // timer to delay timer "2"
+			startScriptTimer("third_spawn", 8000, npc); // timer to delay timer "3"
+			startScriptTimer("fourth_spawn", 10000, npc); // timer to delay timer "4"
+			startScriptTimer("fafurion_poison", 3000, npc, true); // Every three seconds reduces Fafurions hp like it is poisoned
+			startScriptTimer("fafurion_despawn", 120000, npc); // Fafurion Kindred disappears after two minutes
 		}
 	}
 	
+	/**
+	 * Spawns a Shade NPC at the specified coordinates.<br>
+	 * The new NPC will target the provided {@code attacker}.<br>
+	 * It is initialized with immediate aggression toward the source.
+	 * @param attacker The {@code Creature} that triggered the spawn.
+	 * @param npcId The unique ID of the Shade to spawn.
+	 * @param x The X coordinate for spawning.
+	 * @param y The Y coordinate for spawning.
+	 * @param z The Z coordinate for spawning.
+	 */
 	public void spawnShade(Creature attacker, int npcId, int x, int y, int z)
 	{
 		final Npc shade = addSpawn(npcId, x, y, z, 0, false, 0);
@@ -238,6 +291,11 @@ public class DarkWaterDragon extends Script
 		shade.getAI().setIntentionAttack(attacker);
 	}
 	
+	/**
+	 * This is the entry point for the {@code DarkWaterDragon} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DarkWaterDragon();

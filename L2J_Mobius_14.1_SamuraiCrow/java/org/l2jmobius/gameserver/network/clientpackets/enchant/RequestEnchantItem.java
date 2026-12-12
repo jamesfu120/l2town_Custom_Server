@@ -56,6 +56,9 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.EnchantResult;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.challengepoint.ExEnchantChallengePointInfo;
 
 /**
+ * Handles the client request to enchant an item.<br>
+ * This packet initiates the enchantment process for a specific {@code Item}.<br>
+ * It validates the requirements and triggers the corresponding server-side logic.
  * @author Mobius
  */
 public class RequestEnchantItem extends ClientPacket
@@ -82,13 +85,23 @@ public class RequestEnchantItem extends ClientPacket
 		}
 		
 		final EnchantItemRequest request = player.getRequest(EnchantItemRequest.class);
-		if ((request == null) || request.isProcessing())
+		if (request == null)
 		{
 			return;
 		}
 		
+		// Atomically claim the request so two concurrent enchant packets cannot both pass and over-enchant past the cap.
+		synchronized (request)
+		{
+			if (request.isProcessing())
+			{
+				return;
+			}
+			
+			request.setProcessing(true);
+		}
+		
 		request.setEnchantingItem(_objectId);
-		request.setProcessing(true);
 		
 		if (!player.isOnline() || getClient().isDetached())
 		{
@@ -115,6 +128,8 @@ public class RequestEnchantItem extends ClientPacket
 		final EnchantScroll scrollTemplate = EnchantItemData.getInstance().getEnchantScroll(scroll);
 		if (scrollTemplate == null)
 		{
+			// Leaving the request behind would keep it processing and block every following enchant packet.
+			player.removeRequest(request.getClass());
 			return;
 		}
 		
@@ -131,8 +146,8 @@ public class RequestEnchantItem extends ClientPacket
 			}
 		}
 		
-		// First validation check, also over enchant check.
-		if (!scrollTemplate.isValid(item, supportTemplate) || (PlayerConfig.DISABLE_OVER_ENCHANTING && ((item.getEnchantLevel() == scrollTemplate.getMaxEnchantLevel()) || ((item.getTemplate().getEnchantLimit() != 0) && (item.getEnchantLevel() == item.getTemplate().getEnchantLimit())))))
+		// First validation check, also over enchant check. The support item has a grade and a level range of its own.
+		if (!scrollTemplate.isValid(item, supportTemplate) || ((supportTemplate != null) && !supportTemplate.isValid(item, null)) || (PlayerConfig.DISABLE_OVER_ENCHANTING && ((item.getEnchantLevel() == scrollTemplate.getMaxEnchantLevel()) || ((item.getTemplate().getEnchantLimit() != 0) && (item.getEnchantLevel() == item.getTemplate().getEnchantLimit())))))
 		{
 			player.sendPacket(SystemMessageId.INAPPROPRIATE_ENCHANT_CONDITIONS);
 			player.removeRequest(request.getClass());
@@ -240,31 +255,18 @@ public class RequestEnchantItem extends ClientPacket
 							item.clearEnchantStats();
 						}
 						
-						if (supportTemplate != null)
+						// The support item, when there is one, decides how many levels the success grants.
+						int enchantValue = supportTemplate != null ? supportTemplate.getRandomEnchantValue() : scrollTemplate.getRandomEnchantValue();
+						if ((challengePointsGroupId > 0) && (challengePointsOptionIndex == EnchantChallengePointData.OPTION_OVER_UP_PROB))
 						{
-							final int randomSupportValue = Rnd.get(1, 100) >= supportTemplate.getRandomEnchantChance() ? supportTemplate.getRandomEnchantMin() : Rnd.get(supportTemplate.getRandomEnchantMin(), supportTemplate.getRandomEnchantMax());
-							item.setEnchantLevel(Math.min(item.getEnchantLevel() + randomSupportValue, supportTemplate.getMaxEnchantLevel()));
+							final EnchantChallengePointsOptionInfo optionInfo = EnchantChallengePointData.getInstance().getOptionInfo(challengePointsGroupId, challengePointsOptionIndex);
+							if ((optionInfo != null) && (item.getEnchantLevel() >= optionInfo.minEnchant()) && (item.getEnchantLevel() <= optionInfo.maxEnchant()) && (Rnd.get(100) < optionInfo.chance()))
+							{
+								enchantValue++;
+							}
 						}
 						
-						if (supportTemplate == null)
-						{
-							final int randomScrollValue = Rnd.get(1, 100) >= scrollTemplate.getRandomEnchantChance() ? scrollTemplate.getRandomEnchantMin() : Rnd.get(scrollTemplate.getRandomEnchantMin(), scrollTemplate.getRandomEnchantMax());
-							item.setEnchantLevel(Math.min(item.getEnchantLevel() + randomScrollValue, scrollTemplate.getMaxEnchantLevel()));
-						}
-						else
-						{
-							int enchantValue = 1;
-							if ((challengePointsGroupId > 0) && (challengePointsOptionIndex == EnchantChallengePointData.OPTION_OVER_UP_PROB))
-							{
-								final EnchantChallengePointsOptionInfo optionInfo = EnchantChallengePointData.getInstance().getOptionInfo(challengePointsGroupId, challengePointsOptionIndex);
-								if ((optionInfo != null) && (item.getEnchantLevel() >= optionInfo.minEnchant()) && (item.getEnchantLevel() <= optionInfo.maxEnchant()) && (Rnd.get(100) < optionInfo.chance()))
-								{
-									enchantValue = 2;
-								}
-							}
-							
-							item.setEnchantLevel(item.getEnchantLevel() + enchantValue);
-						}
+						item.setEnchantLevel(Math.min(item.getEnchantLevel() + enchantValue, scrollTemplate.getMaxEnchantLevel()));
 						
 						if (item.isEquipped())
 						{
@@ -353,6 +355,9 @@ public class RequestEnchantItem extends ClientPacket
 									player.sendSkillList();
 								}
 							});
+							
+							// Set skills that need a higher enchant apply at once, without a re-equip.
+							player.getInventory().refreshArmorSets(item);
 						}
 						
 						player.broadcastUserInfo(); // Update user info.
@@ -447,13 +452,21 @@ public class RequestEnchantItem extends ClientPacket
 							}
 						}
 						
-						if (challengePointsBlessed || challengePointsBlessedDown || scrollTemplate.isBlessed() || scrollTemplate.isBlessedDown() /* || ((supportTemplate != null) && supportTemplate.isDown()) */ || ((supportTemplate != null) && supportTemplate.isBlessed()))
+						// Down type support items keep the item and only lower its enchant value.
+						final boolean supportDown = (supportTemplate != null) && supportTemplate.isDown();
+						if (challengePointsBlessed || challengePointsBlessedDown || scrollTemplate.isBlessed() || scrollTemplate.isBlessedDown() || supportDown || ((supportTemplate != null) && supportTemplate.isBlessed()))
 						{
 							// Blessed enchant: Enchant value down by 1.
-							if (scrollTemplate.isBlessedDown() || challengePointsBlessedDown)
+							if (scrollTemplate.isBlessedDown() || challengePointsBlessedDown || supportDown)
 							{
-								player.sendPacket(SystemMessageId.THE_ENCHANT_VALUE_IS_DECREASED_BY_1);
-								item.setEnchantLevel(Math.max(0, item.getEnchantLevel() - 1));
+								// A down type support takes away its own amount, anything else lowers the value by 1.
+								final int decrease = ((supportTemplate != null) && supportTemplate.isDown()) ? supportTemplate.getFailDecrease() : 1;
+								if (decrease == 1)
+								{
+									player.sendPacket(SystemMessageId.THE_ENCHANT_VALUE_IS_DECREASED_BY_1);
+								}
+								
+								item.setEnchantLevel(Math.max(0, item.getEnchantLevel() - decrease));
 							}
 							else // Blessed enchant: Clear enchant value.
 							{

@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillList;
 
 /**
+ * This packet is sent by the client to request a reset of their ability points.<br>
+ * It allows players to clear their current skill progression to redistribute points.
  * @author Mobius
  */
 public class RequestResetAbilityPoint extends ClientPacket

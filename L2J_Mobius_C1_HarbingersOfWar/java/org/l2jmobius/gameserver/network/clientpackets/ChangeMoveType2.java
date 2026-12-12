@@ -22,6 +22,10 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Handles the client request to change the movement type of a {@code Player}.<br>
+ * This packet updates how the character moves within the game world.
+ */
 public class ChangeMoveType2 extends ClientPacket
 {
 	private boolean _typeRun;

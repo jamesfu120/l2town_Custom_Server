@@ -27,10 +27,20 @@ import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
+ * Handles skill effects specifically targeting friendly {@code Player} entities.<br>
+ * This class ensures that the effect is applied only to allies within a valid range.
  * @author Nik
  */
 public class FriendPc implements IAffectObjectHandler
 {
+	/**
+	 * Checks if the {@code target} is considered a friend of the {@code creature}.<br>
+	 * This method evaluates various social relationships like clans, parties, and alliances.<br>
+	 * It also considers specific game modes such as siege or pvp zones.
+	 * @param creature The entity performing the action.
+	 * @param target The entity being targeted.
+	 * @return {@code true} if the target is a friend, {@code false} otherwise.
+	 */
 	@Override
 	public boolean checkAffectedObject(Creature creature, Creature target)
 	{
@@ -103,7 +113,8 @@ public class FriendPc implements IAffectObjectHandler
 			}
 			
 			// Alliance.
-			if ((player.getAllyId() != 0) && (player.getAllyId() == targetPlayer.getAllyId()))
+			final int playerAllyId = player.getAllyId();
+			if ((playerAllyId != 0) && (playerAllyId == targetPlayer.getAllyId()))
 			{
 				return true;
 			}
@@ -122,6 +133,11 @@ public class FriendPc implements IAffectObjectHandler
 		return target.isAutoAttackable(creature);
 	}
 	
+	/**
+	 * Retrieves the type of affect object associated with this handler.<br>
+	 * This method identifies which {@code AffectObject} category is being handled.
+	 * @return The {@code AffectObject} enum value representing the target type.
+	 */
 	@Override
 	public Enum<AffectObject> getAffectObjectType()
 	{

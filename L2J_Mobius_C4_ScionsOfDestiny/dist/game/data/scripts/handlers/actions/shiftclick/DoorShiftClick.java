@@ -25,11 +25,23 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.handler.IActionShiftHandler;
+import org.l2jmobius.gameserver.network.serverpackets.DoorInfo;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
-import org.l2jmobius.gameserver.network.serverpackets.StaticObjectInfo;
 
+/**
+ * Handles the logic for a shift-click action performed on a {@code Door} object.<br>
+ * This class determines how players interact with doors when holding the shift key.
+ */
 public class DoorShiftClick implements IActionShiftHandler
 {
+	/**
+	 * Handles the shift-click action on a {@code WorldObject}.<br>
+	 * If the {@code Player} is an administrator, it displays detailed door information.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact The interaction state of the action.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -37,7 +49,7 @@ public class DoorShiftClick implements IActionShiftHandler
 		{
 			player.setTarget(target);
 			final Door door = target.asDoor();
-			player.sendPacket(new StaticObjectInfo(door));
+			player.sendPacket(new DoorInfo(door));
 			
 			final NpcHtmlMessage html = new NpcHtmlMessage();
 			html.setFile(player, "data/html/admin/doorinfo.htm");
@@ -46,6 +58,7 @@ public class DoorShiftClick implements IActionShiftHandler
 			html.replace("%hpmax%", String.valueOf(door.getMaxHp()));
 			html.replace("%objid%", String.valueOf(target.getObjectId()));
 			html.replace("%doorid%", String.valueOf(door.getId()));
+			html.replace("%level%", door.getLevel() > 0 ? String.valueOf(door.getLevel()) : "-");
 			html.replace("%minx%", String.valueOf(door.getX(0)));
 			html.replace("%miny%", String.valueOf(door.getY(0)));
 			html.replace("%minz%", String.valueOf(door.getZMin()));
@@ -59,6 +72,11 @@ public class DoorShiftClick implements IActionShiftHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the instance type associated with this action.<br>
+	 * This method returns the {@code InstanceType.Door} value.
+	 * @return The {@code InstanceType} for the door interaction.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages the core logic and lifecycle of the {@code Olympiad} game mode.<br>
+ * It handles event progression, participant tracking, and stadium state updates.
  * @author GodKratos, DS
  */
 public class OlympiadGameManager implements Runnable
@@ -41,6 +43,11 @@ public class OlympiadGameManager implements Runnable
 	private final List<OlympiadStadium> _tasks;
 	private int _delay = 0;
 	
+	/**
+	 * Initializes the {@code OlympiadGameManager}.<br>
+	 * This constructor loads all available {@code OlympiadStadiumZone} zones.<br>
+	 * It populates the internal task list with a fixed number of stadiums.
+	 */
 	protected OlympiadGameManager()
 	{
 		final Collection<OlympiadStadiumZone> zones = ZoneManager.getInstance().getAllZones(OlympiadStadiumZone.class);
@@ -63,11 +70,21 @@ public class OlympiadGameManager implements Runnable
 		LOGGER.info("Olympiad System: Loaded " + _tasks.size() + " stadiums.");
 	}
 	
+	/**
+	 * Checks if the olympiad battle has begun.<br>
+	 * Returns {@code true} if the battle is active.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The current status of the battle.
+	 */
 	protected boolean isBattleStarted()
 	{
 		return _battleStarted;
 	}
 	
+	/**
+	 * Starts the olympiad battle.<br>
+	 * Sets the {@code _battleStarted} flag to {@code true}.
+	 */
 	protected void startBattle()
 	{
 		_battleStarted = true;
@@ -99,8 +116,7 @@ public class OlympiadGameManager implements Runnable
 					{
 						if (!task.isRunning())
 						{
-							// Fair arena distribution
-							// 0,2,4,6,8.. arenas checked for classed or teams first.
+							// Check even-numbered arenas (0, 2, 4, 6, 8) for classes or teams first to ensure fair distribution.
 							if (readyClassed != null)
 							{
 								newGame = OlympiadGameClassed.createGame(i, readyClassed);
@@ -189,6 +205,11 @@ public class OlympiadGameManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Checks if every olympiad task has completed.<br>
+	 * It iterates through all stadiums to verify their status.
+	 * @return {@code true} if no tasks are currently running, otherwise {@code false}.
+	 */
 	public boolean isAllTasksFinished()
 	{
 		for (OlympiadStadium stadium : _tasks)
@@ -203,6 +224,13 @@ public class OlympiadGameManager implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Retrieves a specific task from the list of olympiad stadiums.<br>
+	 * It uses the provided index to find the correct {@code OlympiadGameTask}.<br>
+	 * Returns {@code null} if the ID is out of bounds.
+	 * @param id The unique index of the stadium task.
+	 * @return The {@code OlympiadGameTask} associated with the given ID, or {@code null}.
+	 */
 	public OlympiadGameTask getOlympiadTask(int id)
 	{
 		if ((id < 0) || (id >= _tasks.size()))
@@ -213,11 +241,23 @@ public class OlympiadGameManager implements Runnable
 		return _tasks.get(id).getTask();
 	}
 	
+	/**
+	 * Retrieves the total count of stadiums currently in the game.<br>
+	 * This method returns the size of the internal {@code _tasks} list.
+	 * @return The number of active stadiums as an {@code int}.
+	 */
 	public int getNumberOfStadiums()
 	{
 		return _tasks.size();
 	}
 	
+	/**
+	 * Updates the total damage dealt by a competitor during an olympiad.<br>
+	 * This method checks if the {@code Player} is part of a valid game task.<br>
+	 * If valid, it adds the specified amount to the game's damage tracker.
+	 * @param attacker The {@code Player} who dealt the damage.
+	 * @param damage The amount of damage to record.
+	 */
 	public void notifyCompetitorDamage(Player attacker, int damage)
 	{
 		if (attacker == null)
@@ -238,11 +278,22 @@ public class OlympiadGameManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Retrieves the list of all current olympiad tasks.<br>
+	 * This method returns the internal collection of {@code OlympiadStadium} objects.
+	 * @return a {@code List} containing all {@code OlympiadStadium} tasks.
+	 */
 	public List<OlympiadStadium> getTasks()
 	{
 		return _tasks;
 	}
 	
+	/**
+	 * Retrieves the global instance of the {@code OlympiadGameManager}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the manager from anywhere in the code.
+	 * @return The single instance of {@code OlympiadGameManager}.
+	 */
 	public static OlympiadGameManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

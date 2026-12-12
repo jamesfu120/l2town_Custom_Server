@@ -27,6 +27,8 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.database.DatabaseFactory;
 
 /**
+ * Represents a system-wide announcement message to be displayed to players.<br>
+ * This class handles the data and logic for broadcasting information across the game server.
  * @author UnAfraid
  */
 public class Announcement implements IAnnouncement
@@ -42,6 +44,13 @@ public class Announcement implements IAnnouncement
 	private String _content;
 	private String _author;
 	
+	/**
+	 * Creates a new {@code Announcement} object.<br>
+	 * This constructor initializes the announcement with specific details.
+	 * @param type The {@code AnnouncementType} of this message.
+	 * @param content The text body of the announcement.
+	 * @param author The name of the person who created it.
+	 */
 	public Announcement(AnnouncementType type, String content, String author)
 	{
 		_type = type;
@@ -49,6 +58,12 @@ public class Announcement implements IAnnouncement
 		_author = author;
 	}
 	
+	/**
+	 * Creates a new {@code Announcement} object from a database result set.<br>
+	 * This constructor populates the fields using data from the provided {@code ResultSet}.
+	 * @param rset The {@code ResultSet} containing the announcement data.
+	 * @throws SQLException If an error occurs while accessing the database results.
+	 */
 	public Announcement(ResultSet rset) throws SQLException
 	{
 		_id = rset.getInt("id");
@@ -57,54 +72,100 @@ public class Announcement implements IAnnouncement
 		_author = rset.getString("author");
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code Announcement}.<br>
+	 * This value is used to identify the record in the database.
+	 * @return The unique integer ID of the announcement.
+	 */
 	@Override
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the type of this announcement.<br>
+	 * This method returns the {@code AnnouncementType} assigned to the object.
+	 * @return The {@code AnnouncementType} of the current announcement.
+	 */
 	@Override
 	public AnnouncementType getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Sets the category of the announcement.<br>
+	 * This updates the {@code _type} field with the provided value.
+	 * @param type The new {@code AnnouncementType} to assign.
+	 */
 	@Override
 	public void setType(AnnouncementType type)
 	{
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the text content of this announcement.<br>
+	 * This method returns the string stored in the {@code _content} field.
+	 * @return The content as a {@code String}.
+	 */
 	@Override
 	public String getContent()
 	{
 		return _content;
 	}
 	
+	/**
+	 * Sets the text content for this {@code Announcement}.<br>
+	 * This updates the internal {@code _content} field.
+	 * @param content The new string to set as the announcement content.
+	 */
 	@Override
 	public void setContent(String content)
 	{
 		_content = content;
 	}
 	
+	/**
+	 * Retrieves the name of the person who created this announcement.<br>
+	 * This method returns the value stored in the {@code _author} field.
+	 * @return The author's name as a {@code String}.
+	 */
 	@Override
 	public String getAuthor()
 	{
 		return _author;
 	}
 	
+	/**
+	 * Sets the name of the person who created the announcement.<br>
+	 * This updates the {@code _author} field.
+	 * @param author The name of the author to set.
+	 */
 	@Override
 	public void setAuthor(String author)
 	{
 		_author = author;
 	}
 	
+	/**
+	 * Checks if the current {@code Announcement} object is valid.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the announcement is valid.
+	 */
 	@Override
 	public boolean isValid()
 	{
 		return true;
 	}
 	
+	/**
+	 * Saves the current announcement data into the database.<br>
+	 * This method uses an {@code INSERT} query to create a new record.<br>
+	 * It updates the internal {@code _id} field with the generated key.
+	 * @return {@code true} if the save was successful, or {@code false} if an error occurred.
+	 */
 	@Override
 	public boolean storeMe()
 	{
@@ -132,6 +193,11 @@ public class Announcement implements IAnnouncement
 		return true;
 	}
 	
+	/**
+	 * Updates the current announcement data in the database.<br>
+	 * This method uses the {@code UPDATE_QUERY} to save changes.
+	 * @return {@code true} if the update was successful, or {@code false} if an error occurred.
+	 */
 	@Override
 	public boolean updateMe()
 	{
@@ -153,6 +219,11 @@ public class Announcement implements IAnnouncement
 		return true;
 	}
 	
+	/**
+	 * Removes this announcement from the database.<br>
+	 * It uses the unique {@code _id} to identify which record to delete.
+	 * @return {@code true} if the deletion was successful, or {@code false} if an error occurred.
+	 */
 	@Override
 	public boolean deleteMe()
 	{

@@ -20,102 +20,67 @@
  */
 package org.l2jmobius.loginserver.network.clientpackets;
 
+import org.l2jmobius.loginserver.LoginServer;
 import org.l2jmobius.loginserver.config.LoginConfig;
 import org.l2jmobius.loginserver.controller.LoginController;
-import org.l2jmobius.loginserver.data.GameServerTable;
-import org.l2jmobius.loginserver.network.AbstractClientPacket;
+import org.l2jmobius.loginserver.controller.SessionKey;
+import org.l2jmobius.loginserver.enums.LoginFailReason;
+import org.l2jmobius.loginserver.enums.PlayFailReason;
 import org.l2jmobius.loginserver.network.LoginClient;
 import org.l2jmobius.loginserver.network.gameserverpackets.receive.ServerStatus;
-import org.l2jmobius.loginserver.network.serverpackets.LoginFail;
-import org.l2jmobius.loginserver.network.serverpackets.PlayFail;
 import org.l2jmobius.loginserver.network.serverpackets.PlayOk;
 
 /**
- * Fromat is ddc d: first part of session id d: second part of session id c: server ID (session ID is sent in LoginOk packet and fixed to 0x55555555 0x44444444)
+ * This packet is sent by the client to request a connection to a specific game server.<br>
+ * It contains two {@code d} values for the session ID and one {@code c} value for the server ID.
  */
-public class RequestServerLogin extends AbstractClientPacket
+public class RequestServerLogin extends LoginClientPacket
 {
-	// private static final Logger LOGGER = Logger.getLogger(RequestServerLogin.class.getName());
+	private int _skey1;
+	private int _skey2;
+	private int _serverId;
 	
-	private final int _key1;
-	private final int _key2;
-	private final int _server_id;
-	
-	public int getKey1()
+	@Override
+	protected boolean readImpl()
 	{
-		return _key1;
-	}
-	
-	public int getKey2()
-	{
-		return _key2;
-	}
-	
-	public int getServerID()
-	{
-		return _server_id;
-	}
-	
-	public RequestServerLogin(byte[] rawPacket, LoginClient client)
-	{
-		super(rawPacket, client);
-		_key1 = readInt();
-		_key2 = readInt();
+		if (remaining() >= 9)
+		{
+			_skey1 = readInt();
+			_skey2 = readInt();
+			_serverId = readByte();
+			return true;
+		}
 		
-		_server_id = readByte(); // = rawPacket[9] &0xff;
+		return false;
 	}
 	
 	@Override
 	public void run()
 	{
-		final int status = GameServerTable.getInstance().getGameServerStatus(getServerID());
-		if ((status == ServerStatus.STATUS_DOWN) || ((status == ServerStatus.STATUS_GM_ONLY) && (getClient().getAccessLevel() <= 0)))
-		{
-			getClient().sendPacket(new PlayFail(PlayFail.REASON_SYSTEM_ERROR));
-			return;
-		}
+		final LoginClient client = getClient();
+		final SessionKey sk = client.getSessionKey();
 		
-		final LoginController lc = LoginController.getInstance();
-		final int onlinePlayers = lc.getOnlinePlayerCount(getServerID());
-		if (onlinePlayers >= lc.getMaxAllowedOnlinePlayers(getServerID()))
+		// If we didn't showed the license we can't check these values.
+		if (!LoginConfig.SHOW_LICENCE || sk.checkLoginPair(_skey1, _skey2))
 		{
-			if (onlinePlayers == 0)
+			final int status = LoginServer.getInstance().getStatus();
+			if ((status == ServerStatus.STATUS_DOWN) || ((status == ServerStatus.STATUS_GM_ONLY) && (client.getAccessLevel() < 1)))
 			{
-				getClient().sendPacket(new PlayFail(PlayFail.REASON_SYSTEM_ERROR));
-				return;
+				client.close(LoginFailReason.REASON_ACCESS_FAILED);
 			}
-			
-			if (getClient().getAccessLevel() <= 0)
+			else if (LoginController.getInstance().isLoginPossible(client, _serverId))
 			{
-				getClient().sendPacket(new PlayFail(PlayFail.REASON_TOO_MANY_PLAYERS));
-				return;
+				client.setJoinedGS(true);
+				client.sendPacket(new PlayOk(sk));
+			}
+			else
+			{
+				client.close(PlayFailReason.REASON_SERVER_OVERLOADED);
 			}
 		}
-		
-		if (LoginConfig.SHOW_LICENCE)
+		else
 		{
-			if (!getClient().getSessionKey().checkLoginPair(_key1, _key2))
-			{
-				getClient().sendPacket(new LoginFail(LoginFail.REASON_ACCESS_FAILED));
-				return;
-			}
-			
-			// if (LoginConfig.L2WALKER_PROTECTION && !getClient().hasAgreed())
-			// {
-			// LOGGER.warning("Account " + getClient().getAccount() + " tried to log in using a 3rd party program.");
-			// getClient().sendPacket(new LoginFail(LoginFail.REASON_ACCESS_FAILED));
-			// return;
-			// }
-			
-			getClient().setHasAgreed(false);
+			client.close(LoginFailReason.REASON_ACCESS_FAILED);
 		}
-		
-		if (getClient().getLastServer() != getServerID())
-		{
-			lc.saveLastServer(getClient().getAccount(), getServerID());
-		}
-		
-		getClient().sendPacket(new PlayOk(getClient().getSessionKey()));
-		getClient().setAccount(null);
 	}
 }

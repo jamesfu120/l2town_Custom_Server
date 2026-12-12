@@ -28,16 +28,16 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Dreaming of Peace (774)
  * @URL https://l2wiki.com/Dreaming_of_Peace
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00774_DreamingOfPeace extends Quest
 {
@@ -113,16 +113,26 @@ public class Q00774_DreamingOfPeace extends Quest
 			}
 			case "30370-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30370-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveAdena(player, 559020, true);
 				addExpAndSp(player, 646727130, 646710);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -158,7 +168,7 @@ public class Q00774_DreamingOfPeace extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

@@ -1640,7 +1640,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="69677529" hpRegen="16039" mp="41920" mpRegen="30" />
 			<attack physical="33816" magical="6016" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="3204" magical="1795" />
+			<defence physical="3204" magical="1795" evasion="-11" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />

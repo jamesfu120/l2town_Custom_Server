@@ -20,55 +20,45 @@
  */
 package org.l2jmobius.loginserver.network.clientpackets;
 
-import org.l2jmobius.loginserver.data.GameServerTable;
-import org.l2jmobius.loginserver.network.AbstractClientPacket;
+import org.l2jmobius.loginserver.enums.LoginFailReason;
 import org.l2jmobius.loginserver.network.LoginClient;
-import org.l2jmobius.loginserver.network.serverpackets.LoginFail;
+import org.l2jmobius.loginserver.network.serverpackets.ServerList;
 
 /**
- * Format: ddc d: fist part of session id d: second part of session id c: ? (session ID is sent in LoginOk packet and fixed to 0x55555555 0x44444444)
+ * This packet is sent by the client to request a list of available game servers.<br>
+ * It contains two {@code double} values representing parts of the session ID.
  */
-public class RequestServerList extends AbstractClientPacket
+public class RequestServerList extends LoginClientPacket
 {
-	private final int _key1;
-	private final int _key2;
-	private final int _data3;
+	private int _skey1;
+	private int _skey2;
+	@SuppressWarnings("unused")
+	private int _data3;
 	
-	public int getKey1()
+	@Override
+	protected boolean readImpl()
 	{
-		return _key1;
-	}
-	
-	public int getKey2()
-	{
-		return _key2;
-	}
-	
-	public int getData3()
-	{
-		return _data3;
-	}
-	
-	public RequestServerList(byte[] rawPacket, LoginClient client)
-	{
-		super(rawPacket, client);
-		_key1 = readInt(); // loginOk 1
-		_key2 = readInt(); // loginOk 2
-		_data3 = readByte(); // ?
+		if (remaining() >= 8)
+		{
+			_skey1 = readInt(); // loginOk 1
+			_skey2 = readInt(); // loginOk 2
+			return true;
+		}
+		
+		return false;
 	}
 	
 	@Override
 	public void run()
 	{
-		if ((getClient().getSessionKey() != null) && getClient().getSessionKey().checkLoginPair(_key1, _key2))
+		final LoginClient client = getClient();
+		if (client.getSessionKey().checkLoginPair(_skey1, _skey2))
 		{
-			getClient().setHasAgreed(true);
-			GameServerTable.getInstance().createServerList(getClient());
-			
+			client.sendPacket(new ServerList(client));
 		}
 		else
 		{
-			getClient().sendPacket(new LoginFail(LoginFail.REASON_ACCESS_FAILED));
+			client.close(LoginFailReason.REASON_ACCESS_FAILED);
 		}
 	}
 }

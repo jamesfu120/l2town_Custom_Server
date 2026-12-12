@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleWarCastleSiegeAttackerList;
 import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleWarCastleSiegeDefenderList;
 
+/**
+ * Handles the client-side notification for a mercenary member joining a pledge.<br>
+ * This packet updates the local client state regarding active siege participants.
+ */
 public class ExPledgeMercenaryMemberJoin extends ClientPacket
 {
 	private int _castleId;

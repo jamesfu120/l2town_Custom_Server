@@ -25,8 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10844_BloodyBattleSeizingSupplies.Q10844_BloodyBattleSeizingSupplies;
@@ -34,7 +34,7 @@ import quests.Q10844_BloodyBattleSeizingSupplies.Q10844_BloodyBattleSeizingSuppl
 /**
  * Sabotage the Embryo Supplies (845)
  * @URL https://l2wiki.com/Sabotage_the_Embryo_Supplies
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00845_SabotageTheEmbryoSupplies extends Quest
 {
@@ -105,6 +105,11 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.KINGDOM_ROYAL_GUARDS) >= 5) && (player.getFactionLevel(Faction.KINGDOM_ROYAL_GUARDS) < 8))
 				{
@@ -138,18 +143,33 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 			}
 			case "34235-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34235-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34235-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -161,7 +181,7 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 				{
 					case 5:
 					{
-						if ((getQuestItemsCount(player, EMBRYO_SUPPLIES) == 40) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, EMBRYO_SUPPLIES) >= 40) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -178,7 +198,7 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 							
 							addExpAndSp(player, 18155754360L, 18155700);
 							addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -189,7 +209,7 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 					}
 					case 6:
 					{
-						if ((getQuestItemsCount(player, EMBRYO_SUPPLIES) == 80) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, EMBRYO_SUPPLIES) >= 80) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -206,7 +226,7 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 							
 							addExpAndSp(player, 36311508720L, 36311400);
 							addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -217,7 +237,7 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 					}
 					case 7:
 					{
-						if ((getQuestItemsCount(player, EMBRYO_SUPPLIES) == 120) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, EMBRYO_SUPPLIES) >= 120) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -234,7 +254,7 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 							
 							addExpAndSp(player, 54467263080L, 54467100);
 							addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -312,7 +332,7 @@ public class Q00845_SabotageTheEmbryoSupplies extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

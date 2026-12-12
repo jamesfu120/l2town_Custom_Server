@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom depositable item related configurations.
+ * This class loads all configuration data for custom depositable items.<br>
+ * It allows the server to recognize and handle specific items that can be stored in deposits.
  * @author Mobius
  */
 public class CustomDepositableItemsConfig
@@ -35,6 +36,11 @@ public class CustomDepositableItemsConfig
 	public static boolean CUSTOM_DEPOSITABLE_ENABLED;
 	public static boolean CUSTOM_DEPOSITABLE_QUEST_ITEMS;
 	
+	/**
+	 * Loads the configuration for custom depositable items.<br>
+	 * This method reads values from the {@code ./config/Custom/CustomDepositableItems.ini} file.<br>
+	 * It updates the {@code CUSTOM_DEPOSITABLE_ENABLED} and {@code CUSTOM_DEPOSITABLE_QUEST_ITEMS} variables.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CUSTOM_DEPOSITABLE_ITEMS_CONFIG_FILE);

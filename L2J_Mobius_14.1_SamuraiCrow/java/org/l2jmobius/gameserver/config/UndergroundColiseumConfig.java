@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the Underground Coliseum related configurations.
+ * This class loads all configuration settings related to the Underground Coliseum.<br>
+ * It provides easy access to these values throughout the game server.
  * @author Mobius
  */
 public class UndergroundColiseumConfig
@@ -38,6 +39,11 @@ public class UndergroundColiseumConfig
 	public static int UC_PARTY_SIZE;
 	public static int UC_RESS_TIME;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates all static variables in {@code UndergroundColiseumConfig}.<br>
+	 * It uses a {@code ConfigReader} to read values from the local config directory.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(UNDERGROUND_COLISEUM_CONFIG_FILE);

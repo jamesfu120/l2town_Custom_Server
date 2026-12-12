@@ -693,7 +693,7 @@
 			<height normal="44" grown="56" />
 		</collision>
 	</npc>
-	<npc id="21207" level="80" type="Monster" name="Nephilim Commander">
+	<npc id="21207" level="78" type="Monster" name="Nephilim Commander">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
@@ -707,7 +707,7 @@
 		<acquire exp="39789" sp="4696" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="65" />
@@ -4364,7 +4364,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4073" level="5" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="12983" sp="1110" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4423,7 +4423,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="21260" level="50" type="Monster" name="Betrayer Orc Hero">
+	<npc id="21260" level="50" type="FriendlyNpc" name="Betrayer Orc Hero">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -4449,7 +4449,7 @@
 			</speed>
 			<hitTime>540</hitTime>
 		</stats>
-		<status undying="false" canBeSown="true" />
+		<status undying="false" canBeSown="true" talkable="false" />
 		<skillList>
 			<skill id="4073" level="5" /> <!-- Shock -->
 			<skill id="4085" level="1" /> <!-- Critical Power -->
@@ -5400,7 +5400,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4067" level="6" /> <!-- NPC Mortal Blow -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4178" sp="398" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5473,7 +5473,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4032" level="6" /> <!-- NPC Strike -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4178" sp="398" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5550,7 +5550,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4244" level="6" /> <!-- NPC Wild Sweep -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4178" sp="398" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5626,16 +5626,16 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2938" sp="280" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2295" hpRegen="5.93" mp="1388" mpRegen="2.78" />
-			<attack physical="654.64" magical="463.08" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="249.91" magical="217.16" />
+			<attack physical="654.64" magical="463.08" random="7" critical="8" accuracy="0" attackSpeed="247.42" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="249.91" magical="217.16" evasion="10" />
 			<speed>
 				<walk ground="23" />
-				<run ground="190" />
+				<run ground="188.1" />
 			</speed>
 			<hitTime>540</hitTime>
 		</stats>
@@ -5917,11 +5917,11 @@
 		<acquire exp="3026" sp="292" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2346" hpRegen="5.93" mp="1423" mpRegen="2.78" />
-			<attack physical="681.52" magical="484.84" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="681.52" magical="484.84" random="7" critical="8" accuracy="0" attackSpeed="247.42" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="300.83" magical="222.65" />
 			<speed>
-				<walk ground="45" />
-				<run ground="185" />
+				<walk ground="44.1" />
+				<run ground="162.9" />
 			</speed>
 			<hitTime>460</hitTime>
 		</stats>
@@ -5980,7 +5980,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4520" sp="442" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6011,19 +6011,20 @@
 				<group chance="70">
 					<item id="57" min="622" max="1263" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="0.0985">
-					<item id="80" min="1" max="1" chance="0.1919" /> <!-- Tallum Blade -->
-					<item id="150" min="1" max="1" chance="0.1919" /> <!-- Elemental Sword -->
-					<item id="5548" min="1" max="1" chance="39.2602" /> <!-- Tallum Blade Edge -->
-					<item id="5547" min="1" max="1" chance="39.2602" /> <!-- Elemental Sword Edge -->
+				<group chance="0.0004">
+					<item id="80" min="1" max="1" chance="50" /> <!-- Tallum Blade -->
+					<item id="150" min="1" max="1" chance="50" /> <!-- Elemental Sword -->
 				</group>
-				<group chance="17.0964">
-					<item id="4040" min="1" max="1" chance="0.8873" /> <!-- Mold Lubricant -->
-					<item id="1879" min="1" max="1" chance="7.3922" /> <!-- Cokes -->
-					<item id="1875" min="1" max="1" chance="2.9573" /> <!-- Stone of Purity -->
-					<item id="1870" min="1" max="1" chance="44.3544" /> <!-- Coal -->
-					<item id="1865" min="1" max="1" chance="44.3539" /> <!-- Varnish -->
-					<item id="730" min="1" max="1" chance="0.0374" /> <!-- Scroll: Enchant Armor (Grade A) -->
+				<group chance="22.9014">
+					<item id="5548" min="1" max="1" chance="0.16899" /> <!-- Tallum Blade Edge -->
+					<item id="5547" min="1" max="1" chance="0.16899" /> <!-- Elemental Sword Edge -->
+					<item id="5456" min="1" max="1" chance="0.01135" /> <!-- Recipe: Tallum Glaive(60%) -->
+					<item id="4040" min="1" max="1" chance="0.88947" /> <!-- Mold Lubricant -->
+					<item id="1879" min="1" max="1" chance="7.79734" /> <!-- Cokes -->
+					<item id="1875" min="1" max="1" chance="2.61469" /> <!-- Stone of Purity -->
+					<item id="1870" min="1" max="1" chance="43.6655" /> <!-- Coal -->
+					<item id="1865" min="1" max="1" chance="43.6655" /> <!-- Varnish -->
+					<item id="730" min="1" max="1" chance="0.02795" /> <!-- Scroll: Enchant Armor (Grade A) -->
 				</group>
 			</drop>
 			<spoil>
@@ -6049,7 +6050,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4073" level="6" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4520" sp="442" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6084,19 +6085,20 @@
 				<group chance="70">
 					<item id="57" min="622" max="1263" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="0.0986">
-					<item id="5548" min="1" max="1" chance="39.2639" /> <!-- Tallum Blade Edge -->
-					<item id="5547" min="1" max="1" chance="39.2639" /> <!-- Elemental Sword Edge -->
-					<item id="150" min="1" max="1" chance="0.1919" /> <!-- Elemental Sword -->
-					<item id="80" min="1" max="1" chance="0.1918" /> <!-- Tallum Blade -->
+				<group chance="0.0004">
+					<item id="80" min="1" max="1" chance="50" /> <!-- Tallum Blade -->
+					<item id="150" min="1" max="1" chance="50" /> <!-- Elemental Sword -->
 				</group>
-				<group chance="17.0933">
-					<item id="1870" min="1" max="1" chance="44.3622" /> <!-- Coal -->
-					<item id="1865" min="1" max="1" chance="44.3616" /> <!-- Varnish -->
-					<item id="1879" min="1" max="1" chance="7.3935" /> <!-- Cokes -->
-					<item id="4040" min="1" max="1" chance="0.8874" /> <!-- Mold Lubricant -->
-					<item id="730" min="1" max="1" chance="0.0374" /> <!-- Scroll: Enchant Armor (Grade A) -->
-					<item id="1875" min="1" max="1" chance="2.9579" /> <!-- Stone of Purity -->
+				<group chance="21.7889">
+					<item id="5548" min="1" max="1" chance="0.17761" /> <!-- Tallum Blade Edge -->
+					<item id="5547" min="1" max="1" chance="0.17761" /> <!-- Elemental Sword Edge -->
+					<item id="5456" min="1" max="1" chance="0.02432" /> <!-- Recipe: Tallum Glaive(60%) -->
+					<item id="4040" min="1" max="1" chance="1.27496" /> <!-- Mold Lubricant -->
+					<item id="1879" min="1" max="1" chance="7.17108" /> <!-- Cokes -->
+					<item id="1875" min="1" max="1" chance="2.69954" /> <!-- Stone of Purity -->
+					<item id="1870" min="1" max="1" chance="41.7226" /> <!-- Coal -->
+					<item id="1865" min="1" max="1" chance="45.8949" /> <!-- Varnish -->
+					<item id="730" min="1" max="1" chance="0.02937" /> <!-- Scroll: Enchant Armor (Grade A) -->
 				</group>
 			</drop>
 			<spoil>
@@ -6122,7 +6124,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4520" sp="442" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6157,19 +6159,20 @@
 				<group chance="70">
 					<item id="57" min="622" max="1263" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="0.0986">
-					<item id="5548" min="1" max="1" chance="39.2639" /> <!-- Tallum Blade Edge -->
-					<item id="5547" min="1" max="1" chance="39.2639" /> <!-- Elemental Sword Edge -->
-					<item id="150" min="1" max="1" chance="0.1919" /> <!-- Elemental Sword -->
-					<item id="80" min="1" max="1" chance="0.1918" /> <!-- Tallum Blade -->
+				<group chance="0.0004">
+					<item id="80" min="1" max="1" chance="50" /> <!-- Tallum Blade -->
+					<item id="150" min="1" max="1" chance="50" /> <!-- Elemental Sword -->
 				</group>
-				<group chance="17.0933">
-					<item id="1870" min="1" max="1" chance="44.3622" /> <!-- Coal -->
-					<item id="1865" min="1" max="1" chance="44.3616" /> <!-- Varnish -->
-					<item id="1879" min="1" max="1" chance="7.3935" /> <!-- Cokes -->
-					<item id="4040" min="1" max="1" chance="0.8874" /> <!-- Mold Lubricant -->
-					<item id="730" min="1" max="1" chance="0.0374" /> <!-- Scroll: Enchant Armor (Grade A) -->
-					<item id="1875" min="1" max="1" chance="2.9579" /> <!-- Stone of Purity -->
+				<group chance="22.5361">
+					<item id="5548" min="1" max="1" chance="0.17172" /> <!-- Tallum Blade Edge -->
+					<item id="5547" min="1" max="1" chance="0.17172" /> <!-- Elemental Sword Edge -->
+					<item id="5456" min="1" max="1" chance="0.02441" /> <!-- Recipe: Tallum Glaive(60%) -->
+					<item id="4040" min="1" max="1" chance="0.72018" /> <!-- Mold Lubricant -->
+					<item id="1879" min="1" max="1" chance="7.04337" /> <!-- Cokes -->
+					<item id="1875" min="1" max="1" chance="2.55013" /> <!-- Stone of Purity -->
+					<item id="1870" min="1" max="1" chance="44.3732" /> <!-- Coal -->
+					<item id="1865" min="1" max="1" chance="44.3732" /> <!-- Varnish -->
+					<item id="730" min="1" max="1" chance="0.0284" /> <!-- Scroll: Enchant Armor (Grade A) -->
 				</group>
 			</drop>
 			<spoil>
@@ -6194,16 +6197,16 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="3178" sp="311" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2395" hpRegen="5.93" mp="1458" mpRegen="2.78" />
-			<attack physical="983.92" magical="507.28" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="983.92" magical="507.28" random="7" critical="8" accuracy="0" attackSpeed="178" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="308.2" magical="227.53" />
 			<speed>
 				<walk ground="30" />
-				<run ground="170" />
+				<run ground="168.3" />
 			</speed>
 			<hitTime>490</hitTime>
 		</stats>
@@ -6262,7 +6265,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4560" sp="452" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6335,7 +6338,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="SelfRangeDDMagic" id="4072" level="7" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4560" sp="452" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6412,7 +6415,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4244" level="7" /> <!-- NPC Wild Sweep -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="4560" sp="452" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6488,16 +6491,16 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="3207" sp="318" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2444" hpRegen="5.93" mp="1493" mpRegen="2.78" />
-			<attack physical="949" magical="468" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="949" magical="468" random="7" critical="8" accuracy="0" attackSpeed="178" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="296.1" magical="206.28" />
 			<speed>
-				<walk ground="80" />
-				<run ground="170" />
+				<walk ground="19.8" />
+				<run ground="168.3" />
 			</speed>
 			<hitTime>460</hitTime>
 		</stats>
@@ -6737,19 +6740,20 @@
 				<group chance="70">
 					<item id="57" min="661" max="1347" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="0.1105">
-					<item id="5548" min="1" max="1" chance="37.3522" /> <!-- Tallum Blade Edge -->
-					<item id="5547" min="1" max="1" chance="37.3522" /> <!-- Elemental Sword Edge -->
-					<item id="150" min="1" max="1" chance="0.1689" /> <!-- Elemental Sword -->
-					<item id="80" min="1" max="1" chance="0.1689" /> <!-- Tallum Blade -->
+				<group chance="0.0004">
+					<item id="80" min="1" max="1" chance="50" /> <!-- Tallum Blade -->
+					<item id="150" min="1" max="1" chance="50" /> <!-- Elemental Sword -->
 				</group>
-				<group chance="23.2268">
-					<item id="1872" min="1" max="1" chance="46.3638" /> <!-- Animal Bone -->
-					<item id="1867" min="1" max="1" chance="46.3633" /> <!-- Animal Skin -->
-					<item id="1881" min="1" max="1" chance="4.6365" /> <!-- Coarse Bone Powder -->
-					<item id="4041" min="1" max="1" chance="0.3026" /> <!-- Mold Hardener -->
-					<item id="1808" min="1" max="1" chance="0.0155" /> <!-- Recipe: Soulshot: S Grade -->
-					<item id="1875" min="1" max="1" chance="2.3183" /> <!-- Stone of Purity -->
+				<group chance="30.9445">
+					<item id="5548" min="1" max="1" chance="0.13346" /> <!-- Tallum Blade Edge -->
+					<item id="5547" min="1" max="1" chance="0.13346" /> <!-- Elemental Sword Edge -->
+					<item id="5456" min="1" max="1" chance="0.02488" /> <!-- Recipe: Tallum Glaive(60%) -->
+					<item id="4041" min="1" max="1" chance="0.20618" /> <!-- Mold Hardener -->
+					<item id="1881" min="1" max="1" chance="4.14322" /> <!-- Coarse Bone Powder -->
+					<item id="1875" min="1" max="1" chance="2.34161" /> <!-- Stone of Purity -->
+					<item id="1872" min="1" max="1" chance="46.1656" /> <!-- Animal Bone -->
+					<item id="1867" min="1" max="1" chance="46.1656" /> <!-- Animal Skin -->
+					<item id="1808" min="1" max="1" chance="0.01163" /> <!-- Recipe: Soulshot: S Grade -->
 				</group>
 			</drop>
 			<spoil>
@@ -6779,11 +6783,11 @@
 		<acquire exp="3365" sp="338" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2492" hpRegen="6.72" mp="1529" mpRegen="3.09" />
-			<attack physical="984.88" magical="488.4" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="984.88" magical="488.4" random="7" critical="8" accuracy="0" attackSpeed="178" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="303.03" magical="210.6" />
 			<speed>
-				<walk ground="36" />
-				<run ground="155" />
+				<walk ground="35.1" />
+				<run ground="158.4" />
 			</speed>
 			<hitTime>460</hitTime>
 		</stats>
@@ -6988,7 +6992,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4579" level="7" /> <!-- Bleed -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="21732" sp="2154" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7063,7 +7067,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="7" /> <!-- NPC Strike -->
 			<!-- <skill name="SelfBuff" id="4090" level="1" /> --> <!-- NPC Wolf Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="21826" sp="2190" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7222,7 +7226,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="7" /> <!-- NPC Strike -->
 			<!-- <skill name="SelfBuff" id="4091" level="1" /> --> <!-- NPC Ogre Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="22443" sp="2280" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">

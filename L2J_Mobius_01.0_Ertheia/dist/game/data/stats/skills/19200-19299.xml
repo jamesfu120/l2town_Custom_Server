@@ -106,15 +106,15 @@
 				<CROSSBOW>-60</CROSSBOW>
 				<TWOHANDCROSSBOW>-60</TWOHANDCROSSBOW>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1030">
+			<effect name="PhysicalDefence" fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="130">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1030">{-0.6 - 0.4 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="130">{-0.6 - 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">{-2 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">{-2 * subIndex}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -127,8 +127,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">300</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>SONG_WEAPON</abnormalType> <!-- find proper name -->
 		<affectScope>SINGLE</affectScope>
@@ -181,8 +181,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">30</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>SONG_OF_ARCHERY</abnormalType>
 		<affectObject>FRIEND</affectObject>
@@ -210,8 +210,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">30</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>DANCE_OF_SAGE</abnormalType>
 		<affectObject>FRIEND</affectObject>
@@ -238,8 +238,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">300</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>SONG_WEAPON</abnormalType> <!-- find proper name -->
 		<affectObject>FRIEND</affectObject>
@@ -301,21 +301,21 @@
 			<effect name="BlockSkill">
 				<magicTypes>3</magicTypes>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1030">
+			<effect name="PhysicalDefence" fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="130">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1030">{-0.6 - 0.4 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="130">{-0.6 - 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="MagicalDefence" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="MagicalDefence" fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">{-0.6 - 0.4 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">{-0.6 - 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3030">{-2 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="330">{-2 * subIndex}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -328,8 +328,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">30</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalVisualEffect>DIVINITY</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
@@ -373,38 +373,38 @@
 				<npcId>15154</npcId>
 				<lifeTime>30</lifeTime>
 			</effect>
-			<effect name="ManaHeal" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1030">
+			<effect name="ManaHeal" fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="130">
 				<power>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">532</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">570</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">607</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1004" toSubLevel="1004">644</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1005" toSubLevel="1005">681</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1006" toSubLevel="1006">718</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1007" toSubLevel="1007">756</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1008" toSubLevel="1008">793</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1009" toSubLevel="1009">830</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1010" toSubLevel="1010">867</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1011">904</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1012" toSubLevel="1012">942</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1013" toSubLevel="1013">979</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1014" toSubLevel="1014">1016</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1015" toSubLevel="1015">1053</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1016" toSubLevel="1016">1090</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1017" toSubLevel="1017">1128</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1018" toSubLevel="1018">1165</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1019" toSubLevel="1019">1202</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1020" toSubLevel="1020">1240</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1021" toSubLevel="1021">1264</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1022" toSubLevel="1022">1289</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1023" toSubLevel="1023">1314</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1024" toSubLevel="1024">1339</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1025" toSubLevel="1025">1363</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1026" toSubLevel="1026">1389</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1027" toSubLevel="1027">1413</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1028" toSubLevel="1028">1438</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1029" toSubLevel="1029">1463</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1030" toSubLevel="1030">1488</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="101">532</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="102" toSubLevel="102">570</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="103" toSubLevel="103">607</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="104" toSubLevel="104">644</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="105" toSubLevel="105">681</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="106" toSubLevel="106">718</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="107" toSubLevel="107">756</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="108" toSubLevel="108">793</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="109" toSubLevel="109">830</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="110" toSubLevel="110">867</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="111">904</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="112" toSubLevel="112">942</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="113" toSubLevel="113">979</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="114" toSubLevel="114">1016</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="115" toSubLevel="115">1053</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="116" toSubLevel="116">1090</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="117" toSubLevel="117">1128</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="118" toSubLevel="118">1165</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="119" toSubLevel="119">1202</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="120" toSubLevel="120">1240</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="121" toSubLevel="121">1264</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="122" toSubLevel="122">1289</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="123" toSubLevel="123">1314</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="124" toSubLevel="124">1339</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="125" toSubLevel="125">1363</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="126" toSubLevel="126">1389</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="127" toSubLevel="127">1413</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="128" toSubLevel="128">1438</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="129" toSubLevel="129">1463</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="130" toSubLevel="130">1488</value>
 				</power>
 			</effect>
 		</effects>
@@ -427,8 +427,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">30</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1020">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="120">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>SHILLIEN_PROTECTION</abnormalType>
 		<abnormalVisualEffect>SHILLIEN_PROTECTION</abnormalVisualEffect>
@@ -1050,8 +1050,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">30</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>SONG_OF_WISDOM</abnormalType> <!-- TODO: confirm -->
 		<affectObject>FRIEND</affectObject>
@@ -1078,8 +1078,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">30</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>CRIPPLING_DANCE</abnormalType> <!-- TODO: confirm -->
 		<affectObject>FRIEND</affectObject>

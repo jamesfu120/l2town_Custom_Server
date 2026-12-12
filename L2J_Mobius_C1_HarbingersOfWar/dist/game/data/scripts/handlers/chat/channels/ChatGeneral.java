@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.chat.channels;
 
@@ -30,8 +34,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * General Chat Handler.
- * @author durgus
+ * This class handles the logic for the general chat channel.<br>
+ * It processes messages sent by players to the global chat area.
+ * @author durgus, Mobius
  */
 public class ChatGeneral implements IChatHandler
 {
@@ -40,6 +45,15 @@ public class ChatGeneral implements IChatHandler
 		ChatType.GENERAL,
 	};
 	
+	/**
+	 * Processes a chat message sent by a player.<br>
+	 * This method handles command parsing, level requirements, and chat bans.<br>
+	 * It also manages faction-based visibility for the outgoing message.
+	 * @param type The {@code ChatType} of the channel being used.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param paramsValue A string containing additional parameters for commands.
+	 * @param text The raw text content of the chat message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String paramsValue, String text)
 	{
@@ -86,11 +100,12 @@ public class ChatGeneral implements IChatHandler
 				return;
 			}
 			
-			final CreatureSay cs = new CreatureSay(activeChar, type, activeChar.getAppearance().getVisibleName(), text);
-			final CreatureSay csRandom = new CreatureSay(activeChar, type, activeChar.getAppearance().getVisibleName(), ChatRandomizer.randomize(text));
+			final String visibleName = activeChar.getAppearance().getVisibleName();
+			final CreatureSay cs = new CreatureSay(activeChar, type, visibleName, text);
+			final CreatureSay csRandom = new CreatureSay(activeChar, type, visibleName, ChatRandomizer.randomize(text));
 			World.forEachVisibleObjectInRange(activeChar, Player.class, 1250, player ->
 			{
-				if ((player != null) && !BlockList.isBlocked(player, activeChar))
+				if ((player != null) && !BlockList.isBlocked(player, activeChar) && activeChar.isVisibleFor(player))
 				{
 					if (FactionSystemConfig.FACTION_SYSTEM_ENABLED)
 					{
@@ -121,6 +136,11 @@ public class ChatGeneral implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available chat types.<br>
+	 * This method returns all {@code ChatType} categories supported by this handler.
+	 * @return An array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

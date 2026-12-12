@@ -25,17 +25,35 @@ import java.security.Key;
 import java.security.KeyPair;
 import java.security.interfaces.RSAPublicKey;
 
+/**
+ * This class handles the generation and management of scrambled key pairs.<br>
+ * It is used to secure communication between the client and the server.<br>
+ * {@code ScrambledKeyPair} provides a structured way to store cryptographic keys.
+ */
 public class ScrambledKeyPair
 {
 	private final KeyPair _pair;
 	private final byte[] _scrambledModulus;
 	
+	/**
+	 * Creates a new {@code ScrambledKeyPair} instance.<br>
+	 * This constructor takes an existing {@code KeyPair} and scrambles its modulus.<br>
+	 * It extracts the public key to perform the scrambling operation.
+	 * @param pair The {@code KeyPair} used to initialize this object.
+	 */
 	public ScrambledKeyPair(KeyPair pair)
 	{
 		_pair = pair;
 		_scrambledModulus = scrambleModulus(((RSAPublicKey) _pair.getPublic()).getModulus());
 	}
 	
+	/**
+	 * Converts a {@code BigInteger} modulus into a scrambled byte array.<br>
+	 * This method applies several bitwise operations and swaps to obfuscate the data.<br>
+	 * It ensures the resulting array is formatted correctly for internal use.
+	 * @param modulus The {@code BigInteger} value to be scrambled.
+	 * @return A {@code byte[]} containing the scrambled result.
+	 */
 	private byte[] scrambleModulus(BigInteger modulus)
 	{
 		byte[] scrambledMod = modulus.toByteArray();
@@ -75,16 +93,31 @@ public class ScrambledKeyPair
 		return scrambledMod;
 	}
 	
+	/**
+	 * Retrieves the scrambled modulus from the key pair.<br>
+	 * This value is used for secure communication.
+	 * @return a {@code byte[]} containing the scrambled modulus.
+	 */
 	public byte[] getScrambledModulus()
 	{
 		return _scrambledModulus;
 	}
 	
+	/**
+	 * Retrieves the private key from the internal {@code KeyPair}.<br>
+	 * This method provides access to the secret part of the key pair.
+	 * @return The {@code Key} object representing the private key.
+	 */
 	public Key getPrivateKey()
 	{
 		return _pair.getPrivate();
 	}
 	
+	/**
+	 * Retrieves the public key from the internal {@code KeyPair}.<br>
+	 * This method provides access to the public component of the keys.
+	 * @return The {@code Key} object representing the public key.
+	 */
 	public Key getPublicKey()
 	{
 		return _pair.getPublic();

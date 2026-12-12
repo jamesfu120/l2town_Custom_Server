@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.clientpackets.RequestAcquireSkill;
 
 /**
- * Trandon AI.
+ * This class defines the artificial intelligence behavior for the {@code Trandon} NPC.<br>
+ * It handles specific actions and logic for this entity within the Talking Island area.
  * @author malyelfik
  */
 public class Trandon extends Script
@@ -57,6 +58,10 @@ public class Trandon extends Script
 	private static final String SUB_CERTIFICATE_COUNT_VAR = "SUB_CERTIFICATE_COUNT";
 	private static final String DUAL_CERTIFICATE_COUNT_VAR = "DUAL_CERTIFICATE_COUNT";
 	
+	/**
+	 * Initializes the {@code Trandon} script.<br>
+	 * Registers the NPC and talk IDs for this script.
+	 */
 	private Trandon()
 	{
 		addStartNpc(NPC_ID);
@@ -64,6 +69,15 @@ public class Trandon extends Script
 		addTalkId(NPC_ID);
 	}
 	
+	/**
+	 * Handles various events for the Trandon NPC.<br>
+	 * It processes requests for sub-class and dual-class certifications.<br>
+	 * The method returns the appropriate HTML text based on player status.
+	 * @param event The event string containing the action to perform.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -349,6 +363,12 @@ public class Trandon extends Script
 	}
 	
 	// TODO: Move this to char skills
+	/**
+	 * Handles the logic when a player changes their subclass.<br>
+	 * This method checks if the player is dual-classing or has no active subclass.<br>
+	 * It then grants the appropriate skills based on those conditions.
+	 * @param event The {@code OnPlayerSubChange} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_SUB_CHANGE)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onSubChange(OnPlayerSubChange event)
@@ -362,6 +382,12 @@ public class Trandon extends Script
 		giveSkills(player, "SubSkillList");
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method checks if the player is active or has specific class statuses.<br>
+	 * It then grants the appropriate skills to the {@code Player}.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onLogin(OnPlayerLogin event)
@@ -376,9 +402,10 @@ public class Trandon extends Script
 	}
 	
 	/**
-	 * Checks if player has all sub certifications for current subclass
-	 * @param player
-	 * @return
+	 * Checks if the player has completed all required sub-class certifications.<br>
+	 * It verifies that the sub-class is active and all necessary variables exist.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
 	 */
 	private boolean hasAllSubCertifications(Player player)
 	{
@@ -400,9 +427,10 @@ public class Trandon extends Script
 	}
 	
 	/**
-	 * Checks if player has any sub certification
-	 * @param player
-	 * @return
+	 * Checks if the player has any sub-class certifications.<br>
+	 * It looks for specific skill variables associated with sub-classes.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if at least one certification is found, otherwise {@code false}.
 	 */
 	private boolean hasSubCertificate(Player player)
 	{
@@ -423,9 +451,10 @@ public class Trandon extends Script
 	}
 	
 	/**
-	 * Checks if player has any dual certification
-	 * @param player
-	 * @return
+	 * Checks if the player has any dual skill variables.<br>
+	 * It iterates through all required levels for dual skills.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if at least one dual skill variable exists, otherwise {@code false}.
 	 */
 	private boolean hasDualCertificate(Player player)
 	{
@@ -441,16 +470,36 @@ public class Trandon extends Script
 		return false;
 	}
 	
+	/**
+	 * Generates a unique variable name for a sub-skill.<br>
+	 * The name is based on the {@code Player} class index and the provided {@code level}.
+	 * @param player The {@code Player} object used to retrieve the class index.
+	 * @param level The skill level to include in the variable name.
+	 * @return A {@code String} containing the formatted variable name.
+	 */
 	private String getSubSkillVariableName(Player player, int level)
 	{
 		return "SubSkill-" + player.getClassIndex() + "-" + level;
 	}
 	
+	/**
+	 * Generates the variable name for a dual skill based on its level.<br>
+	 * The result follows the format {@code DualSkill-level}.
+	 * @param level The skill level to use in the name.
+	 * @return A string representing the formatted variable name.
+	 */
 	private String getDualSkillVariableName(int level)
 	{
 		return "DualSkill-" + level;
 	}
 	
+	/**
+	 * Removes specific skills from a {@code Player}.<br>
+	 * It reads the skill list from the player variables based on the provided {@code type}.<br>
+	 * The method clears the variable and updates the player's skill list.
+	 * @param player The {@code Player} who will have their skills removed.
+	 * @param type The name of the variable containing the skill strings.
+	 */
 	private void takeSkills(Player player, String type)
 	{
 		final PlayerVariables vars = player.getVariables();
@@ -470,6 +519,13 @@ public class Trandon extends Script
 		}
 	}
 	
+	/**
+	 * Grants specific skills to a {@code Player}.<br>
+	 * It reads skill data from the player's variables based on the provided {@code type}.<br>
+	 * The method parses strings formatted as "ID-Level" and adds them to the character.
+	 * @param player The {@code Player} who will receive the skills.
+	 * @param type The variable name used to store the skill list.
+	 */
 	private void giveSkills(Player player, String type)
 	{
 		final String list = player.getVariables().getString(type, "");
@@ -485,12 +541,24 @@ public class Trandon extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the path to the HTML file that should be displayed.
+	 * @param npc The {@code Npc} instance being interacted with.
+	 * @param player The {@code Player} instance initiating the conversation.
+	 * @return A {@code String} representing the filename of the dialogue script.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Trandon} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new Trandon();

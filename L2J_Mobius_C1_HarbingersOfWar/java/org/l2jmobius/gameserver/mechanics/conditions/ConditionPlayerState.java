@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerState.
+ * This class checks if a {@code Player} is in a specific {@code PlayerState}.<br>
+ * It allows for conditional logic based on the current status of a player.
  * @author mkizub
  */
 public class ConditionPlayerState extends Condition
@@ -32,9 +33,10 @@ public class ConditionPlayerState extends Condition
 	private final boolean _required;
 	
 	/**
-	 * Instantiates a new condition player state.
-	 * @param check the player state to be verified.
-	 * @param required the required value.
+	 * Creates a new {@code ConditionPlayerState} instance.<br>
+	 * This condition checks if a player is in a specific state.
+	 * @param check The {@code PlayerState} to verify.
+	 * @param required The boolean value that the state must match.
 	 */
 	public ConditionPlayerState(PlayerState check, boolean required)
 	{
@@ -42,6 +44,15 @@ public class ConditionPlayerState extends Condition
 		_required = required;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets specific state requirements.<br>
+	 * This method evaluates conditions like movement, position, or player status.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

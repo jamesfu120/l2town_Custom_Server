@@ -20,6 +20,8 @@
  */
 package instances.EtisVanEtinaSolo;
 
+import java.util.List;
+
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -42,7 +44,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Etina Helper Aliber AI.
+ * This class defines the artificial intelligence for the {@code EtinaHelperAliber} NPC.<br>
+ * It handles the behavior and actions of this helper during the solo instance.
  * @author CostyKiller
  */
 public class EtinaHelperAliber extends Script
@@ -95,6 +98,10 @@ public class EtinaHelperAliber extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Private constructor for the {@code EtinaHelperAliber} class.<br>
+	 * This constructor initializes the script's event listeners and IDs.
+	 */
 	private EtinaHelperAliber()
 	{
 		addSpellFinishedId(ETINA_HELPER_ALIBER);
@@ -103,8 +110,15 @@ public class EtinaHelperAliber extends Script
 		setInstanceStatusChangeId(this::onInstanceStatusChange, ETINA_SOLO_INSTANCES);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC AI.<br>
+	 * It manages movement logic and barricade destruction based on specific event types.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance executing the script.
+	 * @param player The {@code Player} associated with this action.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (instance != null)
@@ -160,7 +174,8 @@ public class EtinaHelperAliber extends Script
 				{
 					final FriendlyNpc aliber = (FriendlyNpc) instance.getNpc(ETINA_HELPER_ALIBER);
 					boolean destroyed = instance.getParameters().getBoolean("BARRICADE_DESTROYED", false);
-					if (!instance.getNpcsOfGroup("BARRICADES_1").isEmpty())
+					final List<Npc> barricades = instance.getNpcsOfGroup("BARRICADES_1");
+					if (!barricades.isEmpty())
 					{
 						aliber.setRunning();
 						aliber.setInvul(true);
@@ -169,7 +184,7 @@ public class EtinaHelperAliber extends Script
 						{
 							aliber.broadcastPacket(new MagicSkillUse(aliber, aliber, BARRICADE_DESTRUCTION.getSkillId(), 1, 500, 0));
 							aliber.broadcastPacket(new ExShowScreenMessage(NpcStringId.ALIBER_IS_CASTING_A_SPELL_TO_DESTROY_THE_BARRICADE, ExShowScreenMessage.TOP_CENTER, 7000, true));
-							instance.getNpcsOfGroup("BARRICADES_1").forEach(barricade ->
+							barricades.forEach(barricade ->
 							{
 								if (barricade != null)
 								{
@@ -184,7 +199,7 @@ public class EtinaHelperAliber extends Script
 							aliber.getAI().setIntentionMoveTo(SKILL_CAST_LOCATIONS[0]);
 						}
 					}
-					else if (!instance.getNpcsOfGroup("BARRICADES_2").isEmpty() && (instance.getAliveNpcCount(CORRIDOR_MOBS_1) == 0) && instance.getNpcsOfGroup("BARRICADES_1").isEmpty())
+					else if (!instance.getNpcsOfGroup("BARRICADES_2").isEmpty() && (instance.getAliveNpcCount(CORRIDOR_MOBS_1) == 0) && barricades.isEmpty())
 					{
 						aliber.setRunning();
 						if ((aliber.calculateDistance2D(SKILL_CAST_LOCATIONS[1]) < 10) && !destroyed && !aliber.isMoving())
@@ -256,6 +271,12 @@ public class EtinaHelperAliber extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a creature is attacked.<br>
+	 * This method checks if the target is a {@code FriendlyNpc}.<br>
+	 * It triggers a specific NPC dialogue based on certain conditions.
+	 * @param event The {@code OnCreatureAttacked} event containing attacker and target data.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final FriendlyNpc npc = (FriendlyNpc) event.getTarget();
@@ -269,18 +290,32 @@ public class EtinaHelperAliber extends Script
 		}
 	}
 	
+	/**
+	 * Handles changes to the status of an instance.<br>
+	 * This method checks if the instance is in a specific state.<br>
+	 * It starts repeating timers for NPCs when conditions are met.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final int status = event.getStatus();
 		if ((status == 1) || (status == 2) || (status == 3))
 		{
 			final Instance instance = event.getWorld();
-			instance.getAliveNpcs(ETINA_HELPER_ALIBER).forEach(etinaHelperAliber -> getTimers().addRepeatingTimer("CHECK_ACTION", 3000, etinaHelperAliber, null));
-			instance.getAliveNpcs(ETINA_HELPER_ALIBER).forEach(etinaHelperAliber -> getTimers().addRepeatingTimer("USE_SKILL", 6000, etinaHelperAliber, null));
-			instance.getAliveNpcs(ETINA_HELPER_ALIBER).forEach(etinaHelperAliber -> getTimers().addRepeatingTimer("DESTROY_BARRICADES", 5000, etinaHelperAliber, null));
+			final List<Npc> aliveNpcs = instance.getAliveNpcs(ETINA_HELPER_ALIBER);
+			aliveNpcs.forEach(etinaHelperAliber -> startScriptTimer("CHECK_ACTION", 3000, etinaHelperAliber, true));
+			aliveNpcs.forEach(etinaHelperAliber -> startScriptTimer("USE_SKILL", 6000, etinaHelperAliber, true));
+			aliveNpcs.forEach(etinaHelperAliber -> startScriptTimer("DESTROY_BARRICADES", 5000, etinaHelperAliber, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the seen entity is a {@code Player}.<br>
+	 * If it is a player, it saves the player object into the NPC variables.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -290,6 +325,11 @@ public class EtinaHelperAliber extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EtinaHelperAliber} script.<br>
+	 * It initializes a new instance of the class.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EtinaHelperAliber();

@@ -12,6 +12,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="fireRes">15</stat>
@@ -32,11 +33,12 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80802" name="Lucky Pouch" type="EtcItem">
 		<!-- A gift from Lakfi-Lakfi to celebrate the year of the Golden Pig. Double-click to obtain Lakfi-Lakfi's Oink Scroll and the event reward. -->
 		<set name="icon" val="icon.christmas_card_box2" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -50,7 +52,7 @@
 	<item id="80803" name="Golden Lucky Pouch" type="EtcItem">
 		<!-- A gift from Lakfi-Lakfi to celebrate the year of the Golden Pig. Double-click to obtain Lakfi-Lakfi's Oink Scroll, Lakfi-Lakfi's Special Energy and the event reward. -->
 		<set name="icon" val="icon.christmas_card_box1" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -72,6 +74,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39511" level="1" /> <!-- Retired Legend's Scroll -->
 		</skills>
@@ -86,6 +89,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39509" level="1" /> <!-- New Year Energy of Hope -->
 		</skills>
@@ -101,6 +105,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -116,6 +121,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80808" name="Gran Kain's Greater Cube" type="EtcItem">
 		<!-- Double-click to obtain Gran Kain's Gift Box. Grants Royal Black Save Ticket on the 1st use, and Royal Gold Save Ticket on the 10th use. Cannot be used in the Olympiad. -->
@@ -125,6 +131,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80809" name="Gran Kain's Top-grade Cube" type="EtcItem">
 		<!-- Double-click to obtain Gran Kain's Top-grade Gift Box. Grants Gran Kain's Scroll: Enchant R-grade Armor on the 1st use, and Gran Kain's Scroll: Enchant R-grade Weapon on the 10th use. Cannot be used in the Olympiad. -->
@@ -134,6 +141,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80810" name="Gran Kain's Cube Special Supply" type="EtcItem">
 		<!-- Double-click to obtain Glowing Dragon's Attribute Potions of each type (6 pcs.), Honey Vitality Beer (18 pcs.), Fallen Angel's Ring Pack (2 pcs.). -->
@@ -229,6 +237,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39512" level="1" /> <!-- Heavenly Fantasia Cookie -->
 		</skills>
@@ -244,6 +253,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39513" level="1" /> <!-- Fantasia Harmony - GM's Blessing -->
 			<skill id="39765" level="1" /> <!-- Musician's Melody - GM's Blessing -->
@@ -354,6 +364,7 @@
 		<set name="weight" val="5" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39516" level="1" /> <!-- Elixir of Harmony -->
 		</skills>
@@ -369,6 +380,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80824" name="Proof of Preparation" type="EtcItem">
 		<!-- A proof of killing monsters, collected for Eva's Knight Lionel Hunter from Heine. Take it to Lionel Hunter. -->
@@ -381,6 +393,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80825" name="Proof of Settlement" type="EtcItem">
 		<!-- Item received as proof of having participated in the Olympiad or the Ceremony of Chaos. Take it to the Captain Kurtiz in the Town of Aden to receive the certificate for finishing the mission. -->
@@ -393,6 +406,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80826" name="Proof of Reputation" type="EtcItem">
 		<!-- A proof of killing monsters, collected for Eva's Knight Lionel Hunter from Heine. Take it to Lionel Hunter. -->
@@ -405,6 +419,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80827" name="Proof of Pride" type="EtcItem">
 		<!-- A proof of killing monsters, collected for Eva's Knight Lionel Hunter from Heine. Take it to Lionel Hunter. -->
@@ -417,6 +432,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80828" name="Sylvain's Certificate" type="EtcItem">
 		<!-- A certificate for completing High Priest Sylvain's mission. Take all your certificates to Lionel Hunter in Heine to get new abilities. -->
@@ -428,6 +444,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80829" name="Seresin's Certificate" type="EtcItem">
 		<!-- A certificate for completing Cardinal Seresin's mission. Take all your certificates to Lionel Hunter in Heine to get new abilities. -->
@@ -439,6 +456,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80830" name="Nevit's Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain a random rare item. -->
@@ -455,7 +473,7 @@
 	<item id="80831" name="Nevit's Growth Support Box" type="EtcItem">
 		<!-- Double-click the box to obtain either a Shining Nevit's Gold Hourglass, Freya's Ice Rose or one of various items at random. -->
 		<set name="icon" val="icon.etc_pi_gift_box_i00" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
@@ -495,6 +513,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -505,7 +524,7 @@
 	<item id="80834" name="Jackpot Wish Lucky Pouch" type="EtcItem">
 		<!-- Lucky Pouch received as a gift from the Golden Pig. Double-click to obtain Lindvior's Earring/ Blessed Valakas' Necklace/ Blessed Antharas' Earring or various materials. -->
 		<set name="icon" val="icon.christmas_card_box1" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -615,20 +634,60 @@
 	<item id="80840" name="PA Event Box" type="EtcItem">
 		<!-- A box that can be purchased for PA points. Double-click to obtain +8 Angel Accessory, My Teleport Scroll, Shining Platinum Ornament and supplies for PA. -->
 		<set name="icon" val="icon.etc_jewel_box_i00" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="PEEL" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="13302" min="2" max="2" chance="10" /> <!-- My Teleport Scroll - Event -->
+			<item id="48941" min="1" max="1" chance="10" /> <!-- +8 Angel's Necklace Pack -->
+			<item id="48942" min="1" max="1" chance="10" /> <!-- +8 Angel's Earring Pack -->
+			<item id="80745" min="5" max="5" chance="10" /> <!-- Ice Rose - PA -->
+			<item id="80746" min="8" max="8" chance="10" /> <!-- Scroll of Storm - PA -->
+			<item id="80747" min="2" max="2" chance="10" /> <!-- Honey Dark Beer - PA -->
+			<item id="80748" min="3" max="3" chance="10" /> <!-- Glowing Dragon's Attribute Potion - PA - XP -->
+			<item id="80820" min="2" max="2" chance="10" /> <!-- Wondrous Cocktail - PA -->
+			<item id="81156" min="1" max="1" chance="10" /> <!-- +8 Angel's Ring Pack -->
+			<item id="81347" min="1" max="1" chance="10" /> <!-- Shining Platinum Ornament -->
+		</capsuled_items>
 	</item>
 	<item id="80841" name="Appearance Stone Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Appearance Stone: Dark/ White Assassin Suit, Appearance Stone: Vampiric Style, Appearance Stone: Formal Wear. -->
 		<set name="icon" val="icon.event_six_party_box_i00" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="PEEL" />
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="46275" min="1" max="1" chance="5" /> <!-- Package: Appearance Stone: Vampiric Style -->
+			<item id="46276" min="1" max="1" chance="5" /> <!-- Package: Appearance Stone: Ninja Outfit -->
+			<item id="46277" min="1" max="1" chance="5" /> <!-- Package: Appearance Stone: Metal Suit -->
+			<item id="47461" min="1" max="1" chance="5" /> <!-- Appearance Stone: Red Pirate Outfit -->
+			<item id="47462" min="1" max="1" chance="5" /> <!-- Appearance Stone: Pirate Outfit -->
+			<item id="47463" min="1" max="1" chance="5" /> <!-- Appearance Stone: Purple Cowboy Garment -->
+			<item id="47464" min="1" max="1" chance="5" /> <!-- Appearance Stone: Light Assassin Outfit -->
+			<item id="40270" min="1" max="1" chance="5" /> <!-- Appearance Stone: Dark Assassin Suit -->
+			<item id="46270" min="1" max="1" chance="5" /> <!-- Appearance Stone: Dark Knight Suit -->
+			<item id="47363" min="1" max="1" chance="5" /> <!-- Appearance Stone: Red Noblesse Garment -->
+			<item id="47364" min="1" max="1" chance="5" /> <!-- Appearance Stone: White Noblesse Garment -->
+			<item id="47365" min="1" max="1" chance="5" /> <!-- Appearance Stone: Blue Musketeer Garment -->
+			<item id="47366" min="1" max="1" chance="5" /> <!-- Appearance Stone: Red Musketeer Garment -->
+			<item id="47672" min="1" max="1" chance="5" /> <!-- Appearance Stone: Formal Wear -->
+			<item id="48023" min="1" max="1" chance="5" /> <!-- Appearance Stone: White Knight Outfit -->
+			<item id="48024" min="1" max="1" chance="5" /> <!-- Appearance Stone: Healer Outfit -->
+			<item id="48025" min="1" max="1" chance="5" /> <!-- Appearance Stone: Chevalier Garment -->
+			<item id="48026" min="1" max="1" chance="5" /> <!-- Appearance Stone: Kat the Cat Costume -->
+			<item id="48027" min="1" max="1" chance="5" /> <!-- Appearance Stone: Barbarian Wolf Costume -->
+			<item id="48028" min="1" max="1" chance="5" /> <!-- Appearance Stone: Valkyrie Costume -->
+		</capsuled_items>
 	</item>
 	<item id="80842" name="Honey Dark Beer" type="EtcItem">
 		<!-- For 30 min., all basic stats +3, Vitality bonus +30%. The effect remains after death. Cooldown: 5 min. Cannot be used in the Olympiad. -->
@@ -648,10 +707,25 @@
 	<item id="80843" name="Shiny Gold Bar Box" type="EtcItem">
 		<!-- Double-click to obtain 1 to 15,000 Shiny Gold Bars. -->
 		<set name="icon" val="icon.ev_charge_box" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="PEEL" />
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="48315" min="1" max="1" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="3" max="3" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="20" max="20" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="50" max="50" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="100" max="100" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="15000" max="15000" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="10" max="10" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="500" max="500" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="1000" max="1000" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="48315" min="10000" max="10000" chance="10" /> <!-- Shiny Gold Bar -->
+		</capsuled_items>
 	</item>
 	<item id="80844" name="Lucy's Valentine's Day Chocolate Box" type="EtcItem">
 		<!-- Double-click to obtain Sweet Chocolate. Take it and something else to Rok. -->
@@ -665,6 +739,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80845" name="Lucy's Valentine's Day Chocolate Box" type="EtcItem">
 		<!-- Double-click to obtain Sweet Chocolate and a letter. Take them to Rok. -->
@@ -675,6 +750,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80846" name="Lucy's Opened Letter" type="EtcItem">
 		<!-- A letter from Lucy to Rok. Its wax seal is broken, but the text is legible, so you can still give it to Rok. -->
@@ -687,11 +763,12 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80847" name="Lucy's Return Present" type="EtcItem">
 		<!-- A reward box from Lucy. Double-click to obtain 120 Golden Pig's Lucky Coins. -->
 		<set name="icon" val="icon.etc_elite_marguene_collection_box_i00" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -751,6 +828,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35527" level="1" /> <!-- Enchant Scroll: PA Challenge -->
 		</skills>
@@ -758,7 +836,7 @@
 	<item id="80851" name="+10 Agathion Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain a random agathion charm enchanted to +10. -->
 		<set name="icon" val="icon.event_orc_coinbox" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LEATHER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -775,12 +853,15 @@
 		<set name="icon" val="icon.bm_dragon_breath" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="300000" />
+		<set name="etcitem_type" val="SCROLL" />
 		<skills>
 			<skill id="39533" level="1" /> <!-- PA Shining Nevit's Gold Hourglass -->
 		</skills>
@@ -796,6 +877,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80854" name="Vampire's Ichor" type="EtcItem">
 		<!-- Item obtained as proof of having defeated the monsters in Bloody Swampland at the request of Black Wizard Lapathia. Take it to Dual Class Master Joachim in the Town of Aden. -->
@@ -808,6 +890,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80855" name="Energy of Mysterious Power" type="EtcItem">
 		<!-- Mysterious energy found from a vampire's fluids. An unknown power can be felt. -->
@@ -819,6 +902,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80856" name="Hot Energy" type="EtcItem">
 		<!-- Item obtained as proof of having defeated the monsters in Blazing Swamp or War-Torn Plains. Take it to Dual Class Master Joachim in the Town of Aden. -->
@@ -831,6 +915,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80857" name="Scroll of Escape: Herphah" type="EtcItem">
 		<!-- Teleports you to where Herphah is. -->
@@ -844,6 +929,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39535" level="1" /> <!-- Scroll of Escape: Herphah -->
 		</skills>
@@ -860,6 +946,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39536" level="1" /> <!-- Scroll of Escape: Joachim -->
 		</skills>

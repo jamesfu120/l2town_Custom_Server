@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
- * This class handles following admin commands: - character_disconnect = disconnects target player
- * @version $Revision: 1.2.4.4 $ $Date: 2005/04/11 10:06:00 $
+ * This class handles the {@code character_disconnect} admin command.<br>
+ * It allows administrators to disconnect a target player from the game world.
  */
 public class AdminDisconnect implements IAdminCommandHandler
 {
@@ -37,6 +37,14 @@ public class AdminDisconnect implements IAdminCommandHandler
 		"admin_character_disconnect"
 	};
 	
+	/**
+	 * Processes an admin command sent by a player.<br>
+	 * This method checks if the {@code command} matches the allowed list.<br>
+	 * It executes the corresponding action on the {@code activeChar}.
+	 * @param command The name of the command to execute.
+	 * @param activeChar The {@code Player} who is sending the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -48,12 +56,23 @@ public class AdminDisconnect implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all command strings handled by this class.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Disconnects a target player from the server.<br>
+	 * This method checks if the target is a {@code Player}.<br>
+	 * It prevents an admin from disconnecting their own character.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 */
 	private void disconnectCharacter(Player activeChar)
 	{
 		final WorldObject target = activeChar.getTarget();

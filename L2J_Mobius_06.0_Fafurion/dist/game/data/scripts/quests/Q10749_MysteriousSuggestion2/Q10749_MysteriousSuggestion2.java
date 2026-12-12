@@ -28,8 +28,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.ceremonyofchaos.OnCeremonyOfChaosMatchResult;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -79,6 +79,11 @@ public final class Q10749_MysteriousSuggestion2 extends Quest
 			}
 			case "grankain_lumiere_q10749_03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -150,7 +155,7 @@ public final class Q10749_MysteriousSuggestion2 extends Quest
 						{
 							if (player.getClan().getLevel() >= 3)
 							{
-								qs.exitQuest(QuestType.DAILY, true);
+								qs.exitQuest(QuestFinishType.DAILY, true);
 								player.setFame(player.getFame() + 3000);
 								giveItems(player, MYSTERIOUS_POWER, 1);
 								giveItems(player, MYSTERIOUS_SHADOW, 1);
@@ -158,12 +163,12 @@ public final class Q10749_MysteriousSuggestion2 extends Quest
 								break;
 							}
 							
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = "grankain_lumiere_q10749_09.htm";
 							break;
 						}
 						
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						htmltext = "grankain_lumiere_q10749_08.htm";
 						break;
 					}
@@ -188,7 +193,7 @@ public final class Q10749_MysteriousSuggestion2 extends Quest
 				if ((qs != null) && qs.isCond(1))
 				{
 					giveItems(player, TOURNAMENT_REMNANTS_II, 1);
-					if (getQuestItemsCount(player, TOURNAMENT_REMNANTS_II) == 5)
+					if (getQuestItemsCount(player, TOURNAMENT_REMNANTS_II) >= 5)
 					{
 						qs.setCond(2);
 					}

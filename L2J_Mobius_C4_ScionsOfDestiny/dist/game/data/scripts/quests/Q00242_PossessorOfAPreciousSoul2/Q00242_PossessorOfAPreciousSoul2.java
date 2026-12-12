@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Possessor Of A PreciousSoul part 2 (242)
+ */
 public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 {
 	// NPCs
@@ -78,22 +81,42 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 		{
 			case "31743-05.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "31744-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "31751-02.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				st.set("angel", "0");
 				break;
 			}
 			case "30759-02.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				break;
 			}
@@ -101,11 +124,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 			{
 				if (hasQuestItems(player, SORCERY_INGREDIENT))
 				{
-					st.set("orb", "0");
 					st.set("cornerstone", "0");
 					st.setCond(9, true);
-					takeItems(player, GOLDEN_HAIR, 1);
-					takeItems(player, SORCERY_INGREDIENT, 1);
+					takeItems(player, GOLDEN_HAIR, -1);
+					takeItems(player, SORCERY_INGREDIENT, -1);
 				}
 				else
 				{
@@ -116,6 +138,11 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 			}
 			case "30738-02.htm":
 			{
+				if (!st.isCond(7) || hasQuestItems(player, SORCERY_INGREDIENT))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
 				giveItems(player, SORCERY_INGREDIENT, 1);
 				break;
@@ -125,18 +152,19 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 				if (hasQuestItems(player, ORB_OF_BINDING))
 				{
 					npc.doDie(npc);
-					takeItems(player, ORB_OF_BINDING, 1);
 					
 					int cornerstones = st.getInt("cornerstone");
 					cornerstones++;
 					if (cornerstones == 4)
 					{
-						st.unset("orb");
+						// The last one takes whatever is left, which is how retail clears a surplus.
+						takeItems(player, ORB_OF_BINDING, -1);
 						st.unset("cornerstone");
 						st.setCond(10, true);
 					}
 					else
 					{
+						takeItems(player, ORB_OF_BINDING, 1);
 						st.set("cornerstone", Integer.toString(cornerstones));
 					}
 				}
@@ -146,27 +174,35 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "spu":
 			{
 				addSpawn(PURE_UNICORN, 85884, -76588, -3470, 0, false, 0);
-				return null;
+				return;
 			}
 			case "dspu":
 			{
 				npc.getSpawn().stopRespawn();
 				npc.deleteMe();
-				startQuestTimer("sfu", 2000, null, player, false);
-				return null;
+				startScriptTimer("sfu", 2000, player, false);
+				return;
 			}
 			case "sfu":
 			{
 				final Npc unicorn = addSpawn(FALLEN_UNICORN, 85884, -76588, -3470, 0, false, 0);
 				unicorn.getSpawn().startRespawn();
-				return null;
+				return;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -372,7 +408,7 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 								_unicorn = true;
 								npc.getSpawn().stopRespawn(); // Despawn fallen unicorn
 								npc.deleteMe();
-								startQuestTimer("spu", 3000, npc, player, false);
+								startScriptTimer("spu", 3000, npc, player, false);
 							}
 							
 							htmltext = "31746-02.htm";
@@ -387,7 +423,7 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 							if (_unicorn) // Global variable check to prevent multiple spawns
 							{
 								_unicorn = false;
-								startQuestTimer("dspu", 3000, npc, player, false);
+								startScriptTimer("dspu", 3000, npc, player, false);
 							}
 							
 							htmltext = "31747-01.htm";
@@ -414,19 +450,14 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isCond(9) || !player.isSubClassActive())
+		// One orb every kill with no limit, given to a nearby party member at random rather than to the killer.
+		final Player member = getRandomPartyMember(player, 9);
+		if ((member == null) || !member.isSubClassActive())
 		{
 			return;
 		}
 		
-		int orbs = st.getInt("orb"); // check orbs internally, because player can use them before he gets them all
-		if (orbs < 4)
-		{
-			orbs++;
-			st.set("orb", Integer.toString(orbs));
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			giveItems(player, ORB_OF_BINDING, 1);
-		}
+		giveItems(member, ORB_OF_BINDING, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

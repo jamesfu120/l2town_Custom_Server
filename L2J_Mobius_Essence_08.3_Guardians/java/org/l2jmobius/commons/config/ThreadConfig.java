@@ -23,7 +23,8 @@ package org.l2jmobius.commons.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the threadpool related configurations.
+ * This class loads all the threadpool related configurations.<br>
+ * It provides access to settings used for managing various execution threads in the system.
  * @author Mobius
  */
 public class ThreadConfig
@@ -37,6 +38,11 @@ public class ThreadConfig
 	public static int INSTANT_THREAD_POOL_SIZE;
 	public static boolean THREADS_FOR_LOADING;
 	
+	/**
+	 * Loads the thread pool settings from the configuration file.<br>
+	 * It initializes static variables like {@code SCHEDULED_THREAD_POOL_SIZE}.<br>
+	 * If a value is missing, it calculates defaults based on available processors.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(THREADS_CONFIG_FILE);

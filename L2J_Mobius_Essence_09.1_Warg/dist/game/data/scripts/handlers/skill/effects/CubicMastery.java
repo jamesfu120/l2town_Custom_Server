@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of the {@code CubicMastery} skill effect.<br>
+ * This class modifies character stats based on the specific requirements of the skill.
  * @author Sdw
  */
 public class CubicMastery extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code CubicMastery}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public CubicMastery(StatSet params)
 	{
 		super(params, Stat.MAX_CUBIC);

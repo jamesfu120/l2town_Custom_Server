@@ -40,6 +40,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 import ai.others.Atingo;
 
+/**
+ * This class defines the AI behavior for the {@code Beoro} NPC within the BeeHive area.<br>
+ * It handles the logic for how these entities interact with players and other NPCs.
+ */
 public class Beoro extends Script
 {
 	private static final int BEORO = 25948;
@@ -68,6 +72,11 @@ public class Beoro extends Script
 	}
 	private boolean _beoroTransformAttempted = false;
 	
+	/**
+	 * Private constructor for the {@code Beoro} class.<br>
+	 * This constructor initializes the spawn and attack IDs.<br>
+	 * It registers the necessary IDs for the {@code BEORO} entity.
+	 */
 	private Beoro()
 	{
 		addSpawnId(BEORO);
@@ -75,6 +84,12 @@ public class Beoro extends Script
 		addSkillSeeId(BEORO, HERMIT_BEORO, ROYDA);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It resets the transformation attempt flag to {@code false}.<br>
+	 * It also clears all spawn health percentages for the {@code ROYDA} boss.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -85,17 +100,27 @@ public class Beoro extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages special transformations and summons based on health percentages.<br>
+	 * It also handles specific interactions for different NPC IDs like {@code BEORO} and {@code ROYDA}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		if ((npc.getId() != ROYDA) && !attacker.isPet())
+		final int npcId = npc.getId();
+		if ((npcId != ROYDA) && !attacker.isPet())
 		{
 			petrify(npc, attacker);
 			npc.setCurrentHp(npc.getCurrentHp() + damage);
 			return;
 		}
 		
-		if (npc.getId() == BEORO)
+		if (npcId == BEORO)
 		{
 			synchronized (this)
 			{
@@ -112,7 +137,7 @@ public class Beoro extends Script
 			}
 		}
 		
-		if ((npc.getId() == BEORO) || (npc.getId() == HERMIT_BEORO))
+		if ((npcId == BEORO) || (npcId == HERMIT_BEORO))
 		{
 			synchronized (npc)
 			{
@@ -128,7 +153,7 @@ public class Beoro extends Script
 			}
 		}
 		
-		if (npc.getId() == ROYDA)
+		if (npcId == ROYDA)
 		{
 			synchronized (npc)
 			{
@@ -142,6 +167,16 @@ public class Beoro extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a skill used by a {@code Player}.<br>
+	 * It checks if the {@code npc} is one of the targets in the provided collection.<br>
+	 * If the {@code npc} is targeted and {@code isSummon} is {@code false}, it triggers the petrify effect.
+	 * @param npc The {@code Npc} entity that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A collection of {@code WorldObject} entities targeted by the skill.
+	 * @param isSummon A boolean indicating if the skill was cast by a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -166,6 +201,14 @@ public class Beoro extends Script
 		}
 	}
 	
+	/**
+	 * This method applies a petrify effect to a target.<br>
+	 * It removes specific skill effects from the {@code Playable}.<br>
+	 * It then applies the roar skill and resets the aggro level.<br>
+	 * Finally, it clears the current target if it matches the {@code Playable}.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param playable The {@code Playable} entity being petrified.
+	 */
 	private void petrify(Npc npc, Playable playable)
 	{
 		playable.stopSkillEffects(SkillFinishType.REMOVED, 50196); // Opal
@@ -184,6 +227,11 @@ public class Beoro extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Beoro} class.<br>
+	 * It initializes a new instance of the {@code Beoro} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Beoro();

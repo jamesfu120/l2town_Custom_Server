@@ -31,7 +31,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger Skill By Dual Range effect implementation.
+ * This class handles the {@code TriggerSkillByDualRange} effect.<br>
+ * It manages skill triggers based on a dual range requirement.<br>
+ * It is used to process specific skill mechanics within the game engine.
  * @author Mobius
  */
 public class TriggerSkillByDualRange extends AbstractEffect
@@ -41,6 +43,11 @@ public class TriggerSkillByDualRange extends AbstractEffect
 	private final int _distance;
 	private final boolean _adjustLevel;
 	
+	/**
+	 * Initializes a new effect that triggers different skills based on distance.<br>
+	 * It uses the provided {@code StatSet} to configure the skill types and range.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public TriggerSkillByDualRange(StatSet params)
 	{
 		// Just use closeSkill and rangeSkill parameters.
@@ -50,18 +57,37 @@ public class TriggerSkillByDualRange extends AbstractEffect
 		_adjustLevel = params.getBoolean("adjustLevel", true);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DUAL_RANGE;
 	}
 	
+	/**
+	 * Triggers a skill based on the distance between two creatures.<br>
+	 * It selects a skill from either a close or long range holder.<br>
+	 * The method also updates PvP status if necessary.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} being targeted.
+	 * @param skill The base {@code Skill} used to determine level and sub-level.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

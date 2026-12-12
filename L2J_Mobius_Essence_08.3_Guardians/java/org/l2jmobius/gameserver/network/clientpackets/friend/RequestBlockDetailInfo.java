@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.friend.ExBlockDetailInfo;
 
 /**
+ * This packet is sent by the client to request detailed information about a blocked player.<br>
+ * It allows the server to identify which specific user's block details need to be retrieved.
  * @author Atronic
  */
 public class RequestBlockDetailInfo extends ClientPacket

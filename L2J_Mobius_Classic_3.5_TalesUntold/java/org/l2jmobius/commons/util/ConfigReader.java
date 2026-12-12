@@ -35,7 +35,7 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.time.TimeUtil;
 
 /**
- * ConfigReader is a utility class that reads and provides access to configuration properties from a file.
+ * Reads and provides typed access to configuration properties loaded from a file.
  * @author Mobius
  */
 public class ConfigReader
@@ -46,8 +46,8 @@ public class ConfigReader
 	private final File _file;
 	
 	/**
-	 * Constructs a ConfigReader with the specified file path using the system's default Charset.
-	 * @param filePath the path to the configuration file
+	 * Loads properties from the file at the given path.
+	 * @param filePath The configuration file path.
 	 */
 	public ConfigReader(String filePath)
 	{
@@ -71,9 +71,9 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Checks if the specified configuration key exists in the configurations.
-	 * @param config the configuration key
-	 * @return true if the key exists, false otherwise
+	 * Checks whether the given configuration key exists.
+	 * @param config The configuration key.
+	 * @return {@code true} if found, {@code false} otherwise.
 	 */
 	public boolean containsKey(String config)
 	{
@@ -81,9 +81,9 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a String.
-	 * @param config the configuration key
-	 * @return the property value as a String, or null if the key does not exist
+	 * Retrieves the raw value mapped to the given key.
+	 * @param config The configuration key.
+	 * @return The value, or {@code null} if not found.
 	 */
 	public String getValue(String config)
 	{
@@ -91,8 +91,8 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Returns an unmodifiable collection of all property names that have string values.
-	 * @return a {@link Collection} of property names as strings.
+	 * Retrieves all property names with a string value.
+	 * @return A {@code Collection} of property names.
 	 */
 	public Collection<String> getStringPropertyNames()
 	{
@@ -100,10 +100,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a boolean.
-	 * @param config the configuration key
-	 * @param defaultValue the default value if the key does not exist or is malformed
-	 * @return the property value as a boolean, or the default value if the key does not exist or is malformed
+	 * Retrieves a {@code boolean} value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The value returned when the key is missing.
+	 * @return The parsed {@code boolean}, or {@code defaultValue}.
 	 */
 	public boolean getBoolean(String config, boolean defaultValue)
 	{
@@ -128,10 +128,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a byte.
-	 * @param config the configuration key
-	 * @param defaultValue the default value if the key does not exist or is malformed
-	 * @return the property value as a byte, or the default value if the key does not exist or is malformed
+	 * Retrieves a {@code byte} value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The value returned when missing or unparseable.
+	 * @return The parsed {@code byte}, or {@code defaultValue}.
 	 */
 	public byte getByte(String config, byte defaultValue)
 	{
@@ -156,10 +156,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a short.
-	 * @param config the configuration key
-	 * @param defaultValue the default value if the key does not exist or is malformed
-	 * @return the property value as a short, or the default value if the key does not exist or is malformed
+	 * Retrieves a {@code short} value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The value returned when missing or unparseable.
+	 * @return The parsed {@code short}, or {@code defaultValue}.
 	 */
 	public short getShort(String config, short defaultValue)
 	{
@@ -184,10 +184,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as an int.
-	 * @param config the configuration key
-	 * @param defaultValue the default value if the key does not exist or is malformed
-	 * @return the property value as an int, or the default value if the key does not exist or is malformed
+	 * Retrieves an {@code int} value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The value returned when missing or unparseable.
+	 * @return The parsed {@code int}, or {@code defaultValue}.
 	 */
 	public int getInt(String config, int defaultValue)
 	{
@@ -212,10 +212,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a long.
-	 * @param config the configuration key
-	 * @param defaultValue the default value if the key does not exist or is malformed
-	 * @return the property value as a long, or the default value if the key does not exist or is malformed
+	 * Retrieves a {@code long} value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The value returned when missing or unparseable.
+	 * @return The parsed {@code long}, or {@code defaultValue}.
 	 */
 	public long getLong(String config, long defaultValue)
 	{
@@ -240,10 +240,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a float.
-	 * @param config the configuration key
-	 * @param defaultValue the default value if the key does not exist or is malformed
-	 * @return the property value as a float, or the default value if the key does not exist or is malformed
+	 * Retrieves a {@code float} value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The value returned when missing or unparseable.
+	 * @return The parsed {@code float}, or {@code defaultValue}.
 	 */
 	public float getFloat(String config, float defaultValue)
 	{
@@ -268,10 +268,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a double.
-	 * @param config the configuration key
-	 * @param defaultValue the default value if the key does not exist or is malformed
-	 * @return the property value as a double, or the default value if the key does not exist or is malformed
+	 * Retrieves a {@code double} value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The value returned when missing or unparseable.
+	 * @return The parsed {@code double}, or {@code defaultValue}.
 	 */
 	public double getDouble(String config, double defaultValue)
 	{
@@ -296,10 +296,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a String.
-	 * @param config the configuration key
-	 * @param defaultValue the default value if the key does not exist
-	 * @return the property value as a String, or the default value if the key does not exist
+	 * Retrieves a {@code String} value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The value returned when the key is missing.
+	 * @return The value, or {@code defaultValue}.
 	 */
 	public String getString(String config, String defaultValue)
 	{
@@ -314,12 +314,12 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as an enum constant of the specified type.
-	 * @param <T> the type of the enum
-	 * @param config the configuration key
-	 * @param clazz the enum class to parse the value as
-	 * @param defaultValue the default value if the key does not exist or is malformed
-	 * @return the property value as an enum constant, or the default value if the key does not exist or is malformed
+	 * Retrieves the enum constant mapped to the given key.
+	 * @param <T> The enum type.
+	 * @param config The configuration key.
+	 * @param clazz The enum class.
+	 * @param defaultValue The value returned when missing or unparseable.
+	 * @return The matching enum constant, or {@code defaultValue}.
 	 */
 	public <T extends Enum<T>> T getEnum(String config, Class<T> clazz, T defaultValue)
 	{
@@ -344,10 +344,10 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as a Duration.
-	 * @param config the configuration key
-	 * @param defaultValue the default value as a string if the key does not exist or is malformed
-	 * @return the property value as a Duration, or the parsed default value if the key does not exist or is malformed
+	 * Retrieves a {@code Duration} parsed from the value for the given key.
+	 * @param config The configuration key.
+	 * @param defaultValue The default value parsed when missing or unparseable.
+	 * @return The parsed {@code Duration}.
 	 */
 	public Duration getDuration(String config, String defaultValue)
 	{
@@ -372,11 +372,11 @@ public class ConfigReader
 	}
 	
 	/**
-	 * Retrieves the value associated with the specified key as an int array.
-	 * @param config the configuration key
-	 * @param delimiter the separator used to split the string into integers
-	 * @param defaultValue the default value as a string if the key does not exist or is malformed
-	 * @return the property value, or the default value if the key does not exist or is malformed, as an int array
+	 * Retrieves an {@code int} array parsed from the value, split on the delimiter.
+	 * @param config The configuration key.
+	 * @param delimiter The value delimiter.
+	 * @param defaultValue The fallback value parsed when missing or unparseable.
+	 * @return The parsed {@code int} array, or an empty array.
 	 */
 	public int[] getIntArray(String config, String delimiter, String defaultValue)
 	{

@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExAcquireSkillInfo;
 
 /**
- * Request Acquire Skill Info client packet implementation.
+ * This packet is sent by the client to request information about acquiring a specific skill.<br>
+ * It allows the server to validate and return the necessary data for learning a skill.
  * @author Zoey76
  */
 public class RequestAcquireSkillInfo extends ClientPacket

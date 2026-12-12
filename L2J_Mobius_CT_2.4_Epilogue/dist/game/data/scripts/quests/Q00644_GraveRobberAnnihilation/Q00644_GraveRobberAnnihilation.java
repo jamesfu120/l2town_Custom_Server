@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00644_GraveRobberAnnihilation;
 
@@ -24,11 +28,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Grave Robber Annihilation (644)
- * @author netvirus
+ * @author Mobius
  */
 public class Q00644_GraveRobberAnnihilation extends Quest
 {
@@ -44,17 +47,19 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 	
 	// Monsters
 	private static final Map<Integer, Double> MONSTER_DROP_CHANCES = new HashMap<>();
+	static
+	{
+		MONSTER_DROP_CHANCES.put(22003, 0.714); // Grave Robber Scout
+		MONSTER_DROP_CHANCES.put(22004, 0.841); // Grave Robber Lookout
+		MONSTER_DROP_CHANCES.put(22005, 0.746); // Grave Robber Guard
+		MONSTER_DROP_CHANCES.put(22006, 0.778); // Grave Robber Ranger
+		MONSTER_DROP_CHANCES.put(22008, 0.810); // Grave Robber Fighter
+	}
 	
 	// Rewards
 	private static final Map<String, ItemHolder> REWARDS = new HashMap<>();
 	static
 	{
-		MONSTER_DROP_CHANCES.put(22003, 0.714); // Grave Robber Scout
-		MONSTER_DROP_CHANCES.put(22004, 0.841); // Grave Robber Lookout
-		MONSTER_DROP_CHANCES.put(22005, 0.778); // Grave Robber Ranger
-		MONSTER_DROP_CHANCES.put(22006, 0.746); // Grave Robber Guard
-		MONSTER_DROP_CHANCES.put(22008, 0.810); // Grave Robber Fighter
-		
 		REWARDS.put("varnish", new ItemHolder(1865, 30)); // Varnish
 		REWARDS.put("animalskin", new ItemHolder(1867, 40)); // Animal Skin
 		REWARDS.put("animalbone", new ItemHolder(1872, 40)); // Animal Bone
@@ -76,30 +81,26 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
 			case "32017-03.htm":
 			{
-				if (qs.isCreated())
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					qs.startQuest();
-					htmltext = event;
+					return null;
 				}
-				break;
+				
+				qs.startQuest();
+				return event;
 			}
 			case "32017-06.html":
 			{
-				if (qs.isCond(2) && (getQuestItemsCount(player, ORC_GOODS) >= ORC_GOODS_REQUIRED_COUNT))
-				{
-					htmltext = event;
-				}
-				break;
+				return qs.isCond(2) && (getQuestItemsCount(player, ORC_GOODS) >= ORC_GOODS_REQUIRED_COUNT) ? event : null;
 			}
 			case "varnish":
 			case "animalskin":
@@ -108,56 +109,51 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 			case "coal":
 			case "ironore":
 			{
-				if (qs.isCond(2))
+				if (!qs.isCond(2) || (getQuestItemsCount(player, ORC_GOODS) < ORC_GOODS_REQUIRED_COUNT))
 				{
-					final ItemHolder reward = REWARDS.get(event);
-					rewardItems(player, reward.getId(), reward.getCount());
-					qs.exitQuest(true, true);
-					htmltext = "32017-07.html";
+					return null;
 				}
-				break;
+				
+				final ItemHolder reward = REWARDS.get(event);
+				giveItems(player, reward.getId(), reward.getCount());
+				qs.exitQuest(true, true);
+				return "32017-07.html";
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
-		if ((qs != null) && giveItemRandomly(killer, npc, ORC_GOODS, 1, ORC_GOODS_REQUIRED_COUNT, MONSTER_DROP_CHANCES.get(npc.getId()), true))
-		{
-			qs.setCond(2, true);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = ((player.getLevel() >= MIN_LEVEL) ? "32017-01.htm" : "32017-02.htm");
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.isCond(2) && (getQuestItemsCount(player, ORC_GOODS) >= ORC_GOODS_REQUIRED_COUNT))
-				{
-					htmltext = "32017-04.html";
-				}
-				else
-				{
-					htmltext = "32017-05.html";
-				}
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32017-01.htm" : "32017-02.htm";
 		}
 		
-		return htmltext;
+		if (qs.isStarted())
+		{
+			return qs.isCond(2) && (getQuestItemsCount(player, ORC_GOODS) >= ORC_GOODS_REQUIRED_COUNT) ? "32017-04.html" : "32017-05.html";
+		}
+		
+		return getNoQuestMsg(player);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 1, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		// The helper plays the middle sound itself once the last of the goods lands.
+		if (giveItemRandomly(qs.getPlayer(), npc, ORC_GOODS, 1, ORC_GOODS_REQUIRED_COUNT, MONSTER_DROP_CHANCES.get(npc.getId()), true))
+		{
+			qs.setCond(2);
+		}
 	}
 }

@@ -13,6 +13,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">400</stat>
 		</stats>

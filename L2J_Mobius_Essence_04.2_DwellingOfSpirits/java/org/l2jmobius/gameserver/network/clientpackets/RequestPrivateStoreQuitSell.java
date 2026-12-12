@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 
 /**
- * @version $Revision: 1.2.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the request from a client to stop selling items in a private store.<br>
+ * This packet is processed by {@code RequestPrivateStoreQuitSell} to update the store status.
  */
 public class RequestPrivateStoreQuitSell extends ClientPacket
 {

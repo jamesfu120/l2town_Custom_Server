@@ -19,16 +19,17 @@ package handlers.skill.effects;
 import org.l2jmobius.gameserver.data.xml.CubicData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
 import org.l2jmobius.gameserver.entity.actor.instance.Cubic;
 import org.l2jmobius.gameserver.entity.actor.templates.CubicTemplate;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summons a cubic from XML template data.<br>
- * Keeps High Five skill parameters as runtime overrides.
+ * Handles the logic for the {@code SummonCubic} skill effect.<br>
+ * This class manages the spawning and behavior of a {@code Cubic} entity.
  * @author Zoey76
  */
 public class SummonCubic extends AbstractEffect
@@ -41,9 +42,13 @@ public class SummonCubic extends AbstractEffect
 	private final int _cubicMaxCount;
 	private final int _cubicSkillChance;
 	
-	public SummonCubic(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code SummonCubic} effect.<br>
+	 * This constructor initializes the cubic properties from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public SummonCubic(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 		_cubicId = params.getInt("cubicId", -1);
 		_cubicLevel = params.getInt("cubicLvl", params.getInt("cubicSkillLevel", 0));
 		_cubicPower = params.getInt("cubicPower", 0);
@@ -53,14 +58,28 @@ public class SummonCubic extends AbstractEffect
 		_cubicSkillChance = params.getInt("cubicSkillChance", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when a cubic is summoned.<br>
+	 * This method validates the target and summons the correct {@code Cubic} based on the skill level.<br>
+	 * It ensures the player does not exceed their maximum cubic count.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || !effected.isPlayer() || effected.isAlikeDead())
 		{
@@ -74,7 +93,7 @@ public class SummonCubic extends AbstractEffect
 		}
 		
 		final Player player = effected.asPlayer();
-		if (player.inObserverMode() || player.isMounted())
+		if (player.getObserverMode().isActive() || player.isMounted())
 		{
 			return;
 		}
@@ -92,24 +111,25 @@ public class SummonCubic extends AbstractEffect
 			return;
 		}
 		
-		final Cubic cubic = player.getCubicById(_cubicId);
+		final CubicList cubicList = player.getCubicList();
+		final Cubic cubic = cubicList.getById(_cubicId);
 		if (cubic != null)
 		{
-			player.removeCubic(_cubicId);
+			cubicList.remove(_cubicId);
 		}
 		else
 		{
 			final int allowedCubicCount = Math.max(1, player.getStat().getMaxCubicCount());
-			while (player.getCubics().size() >= allowedCubicCount)
+			while (cubicList.size() >= allowedCubicCount)
 			{
-				if (player.removeFirstCubic() == null)
+				if (cubicList.removeFirst() == null)
 				{
 					break;
 				}
 			}
 		}
 		
-		player.addCubic(_cubicId, template.getLevel(), _cubicPower, _cubicDelay, _cubicSkillChance, _cubicMaxCount, _cubicDuration, effected != effector);
+		cubicList.add(_cubicId, template.getLevel(), _cubicPower, _cubicDelay, _cubicSkillChance, _cubicMaxCount, _cubicDuration, effected != effector);
 		player.broadcastUserInfo();
 	}
 }

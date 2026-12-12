@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when an item is compounded.<br>
+ * It holds the necessary data for processing compound-related mechanics.
  * @author CostyKiller
  */
 public class OnItemCompound implements IBaseEvent
@@ -33,22 +35,44 @@ public class OnItemCompound implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * Creates a new {@code OnItemCompound} event.<br>
+	 * This constructor links a specific {@code Player} with an {@code Item}.<br>
+	 * It is used to handle events related to compound items.
+	 * @param player The {@code Player} who triggered the event.
+	 * @param item The {@code Item} involved in the event.
+	 */
 	public OnItemCompound(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the item action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item instance involved in the compound action.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

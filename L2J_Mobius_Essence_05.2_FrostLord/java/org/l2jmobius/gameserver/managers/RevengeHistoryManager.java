@@ -51,6 +51,9 @@ import org.l2jmobius.gameserver.network.serverpackets.revenge.ExPvpBookShareReve
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the history of revenge actions within the game world.<br>
+ * This class handles tracking, retrieving, and updating {@code RevengeHistoryHolder} data for players.<br>
+ * It provides methods to interact with the database and synchronize revenge information across the server.
  * @author Mobius
  */
 public class RevengeHistoryManager
@@ -79,6 +82,11 @@ public class RevengeHistoryManager
 		200
 	};
 	
+	/**
+	 * Initializes the {@code RevengeHistoryManager} by loading data from the database.<br>
+	 * It populates the internal cache with all existing records from the character revenge history table.<br>
+	 * If an error occurs during loading, a warning is logged to the system logger.
+	 */
 	protected RevengeHistoryManager()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -114,6 +122,11 @@ public class RevengeHistoryManager
 		}
 	}
 	
+	/**
+	 * Saves the current revenge history to the database.<br>
+	 * This method removes expired entries from memory first.<br>
+	 * It then clears existing records and inserts updated data into the database.
+	 */
 	public void storeMe()
 	{
 		for (Entry<Integer, List<RevengeHistoryHolder>> entry : REVENGE_HISTORY.entrySet())
@@ -125,8 +138,10 @@ public class RevengeHistoryManager
 				final List<RevengeHistoryHolder> removals = new ArrayList<>();
 				for (RevengeHistoryHolder holder : history)
 				{
-					if (((holder.getKillTime() != 0) && ((holder.getKillTime() + REVENGE_DURATION) < currentTime)) || //
-						((holder.getShareTime() != 0) && ((holder.getShareTime() + REVENGE_DURATION) < currentTime)))
+					final long killTime = holder.getKillTime();
+					final long shareTime = holder.getShareTime();
+					if (((killTime != 0) && ((killTime + REVENGE_DURATION) < currentTime)) || //
+						((shareTime != 0) && ((shareTime + REVENGE_DURATION) < currentTime)))
 					{
 						removals.add(holder);
 					}
@@ -186,6 +201,13 @@ public class RevengeHistoryManager
 		}
 	}
 	
+	/**
+	 * Records a new kill in the revenge history.<br>
+	 * This method updates the {@code REVENGE_HISTORY} for the victim.<br>
+	 * It sends notification packets to the victim if the killer is not already listed.
+	 * @param victim The {@code Player} who was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 */
 	public void addNewKill(Player victim, Player killer)
 	{
 		try
@@ -224,6 +246,14 @@ public class RevengeHistoryManager
 		}
 	}
 	
+	/**
+	 * Finds the current location of a killer from the revenge history.<br>
+	 * Checks if the killer is online and in a valid zone.<br>
+	 * Deducts adena if the player has remaining location reveals.<br>
+	 * Sends the killer's location to the {@code Player}.
+	 * @param player The {@code Player} requesting the location.
+	 * @param killerName The name of the killer to locate.
+	 */
 	public void locateKiller(Player player, String killerName)
 	{
 		final List<RevengeHistoryHolder> history = REVENGE_HISTORY.get(player.getObjectId());
@@ -263,16 +293,26 @@ public class RevengeHistoryManager
 		
 		if (revenge.getShowLocationRemaining() > 0)
 		{
-			final int price = LOCATION_PRICE[Math.min(LOCATION_PRICE.length - revenge.getShowLocationRemaining(), LOCATION_PRICE.length - 1)];
+			final int remaining = revenge.getShowLocationRemaining();
+			final int price = LOCATION_PRICE[Math.min(LOCATION_PRICE.length - remaining, LOCATION_PRICE.length - 1)];
 			if (player.reduceAdena(ItemProcessType.FEE, price, player, true))
 			{
-				revenge.setShowLocationRemaining(revenge.getShowLocationRemaining() - 1);
+				revenge.setShowLocationRemaining(remaining - 1);
 				player.sendPacket(new ExPvpBookShareRevengeKillerLocation(killer));
 				player.sendPacket(new ExPvpBookShareRevengeList(player));
 			}
 		}
 	}
 	
+	/**
+	 * Verifies if the player can teleport to the killer.<br>
+	 * Checks if both players are online and alive.<br>
+	 * Ensures neither player is in a restricted zone or instance.<br>
+	 * Validates that the player is not currently in combat.
+	 * @param player The player attempting to use the teleport.
+	 * @param killer The target player to teleport to.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	private boolean checkTeleportConditions(Player player, Player killer)
 	{
 		if ((killer == null) || !killer.isOnline())
@@ -314,6 +354,13 @@ public class RevengeHistoryManager
 		return true;
 	}
 	
+	/**
+	 * Teleports a player to the location of their killer.<br>
+	 * This method checks if the revenge history exists and if teleport conditions are met.<br>
+	 * It also deducts the required fee from the player's inventory before moving them.
+	 * @param player The {@code Player} who wants to teleport.
+	 * @param killerName The name of the killer to locate.
+	 */
 	public void teleportToKiller(Player player, String killerName)
 	{
 		final List<RevengeHistoryHolder> history = REVENGE_HISTORY.get(player.getObjectId());
@@ -348,12 +395,13 @@ public class RevengeHistoryManager
 			return;
 		}
 		
-		if (revenge.getTeleportRemaining() > 0)
+		final int teleportRemaining = revenge.getTeleportRemaining();
+		if (teleportRemaining > 0)
 		{
-			final int price = TELEPORT_PRICE[Math.min(TELEPORT_PRICE.length - revenge.getTeleportRemaining(), TELEPORT_PRICE.length - 1)];
+			final int price = TELEPORT_PRICE[Math.min(TELEPORT_PRICE.length - teleportRemaining, TELEPORT_PRICE.length - 1)];
 			if (player.destroyItemByItemId(ItemProcessType.FEE, Inventory.LCOIN_ID, price, player, true))
 			{
-				revenge.setTeleportRemaining(revenge.getTeleportRemaining() - 1);
+				revenge.setTeleportRemaining(teleportRemaining - 1);
 				HIDE_SKILL.getSkill().applyEffects(player, player);
 				for (Summon summon : player.getServitorsAndPets())
 				{
@@ -365,6 +413,14 @@ public class RevengeHistoryManager
 		}
 	}
 	
+	/**
+	 * Teleports a player to the location of a shared killer.<br>
+	 * This method checks if the revenge was shared and if teleport charges remain.<br>
+	 * It also consumes 100 {@code Inventory.LCOIN_ID} from the player's inventory.
+	 * @param player The {@code Player} who wants to teleport.
+	 * @param victimName The name of the victim in the revenge history.
+	 * @param killerName The name of the killer to teleport to.
+	 */
 	public void teleportToSharedKiller(Player player, String victimName, String killerName)
 	{
 		if (player.getName().equals(killerName))
@@ -404,9 +460,10 @@ public class RevengeHistoryManager
 			return;
 		}
 		
-		if ((revenge.getSharedTeleportRemaining() > 0) && player.destroyItemByItemId(ItemProcessType.FEE, Inventory.LCOIN_ID, 100, player, true))
+		final int sharedTeleportRemaining = revenge.getSharedTeleportRemaining();
+		if ((sharedTeleportRemaining > 0) && player.destroyItemByItemId(ItemProcessType.FEE, Inventory.LCOIN_ID, 100, player, true))
 		{
-			revenge.setSharedTeleportRemaining(revenge.getSharedTeleportRemaining() - 1);
+			revenge.setSharedTeleportRemaining(sharedTeleportRemaining - 1);
 			HIDE_SKILL.getSkill().applyEffects(player, player);
 			for (Summon summon : player.getServitorsAndPets())
 			{
@@ -417,6 +474,15 @@ public class RevengeHistoryManager
 		}
 	}
 	
+	/**
+	 * Sends a request for help to other players regarding a specific killer.<br>
+	 * This method checks if the player has an active revenge history with the killer.<br>
+	 * It deducts {@code 100000} adena from the player to initiate the shared revenge.<br>
+	 * Depending on the type, it notifies either clan members or top ranked players.
+	 * @param player The player requesting help.
+	 * @param killer The player who killed the requester.
+	 * @param type The type of request where {@code 1} is for clan and {@code 2} is for top ranks.
+	 */
 	public void requestHelp(Player player, Player killer, int type)
 	{
 		final List<RevengeHistoryHolder> history = REVENGE_HISTORY.get(player.getObjectId());
@@ -425,10 +491,11 @@ public class RevengeHistoryManager
 			return;
 		}
 		
+		final String killerName = killer.getName();
 		RevengeHistoryHolder revenge = null;
 		for (RevengeHistoryHolder holder : history)
 		{
-			if (holder.getKillerName().equals(killer.getName()))
+			if (holder.getKillerName().equals(killerName))
 			{
 				revenge = holder;
 				break;
@@ -497,7 +564,7 @@ public class RevengeHistoryManager
 				final int targetObjectId = target.getObjectId();
 				saveToRevengeHistory(player, killer, revenge, currentTime, targetObjectId);
 				
-				target.sendPacket(new ExPvpBookShareRevengeNewRevengeInfo(player.getName(), killer.getName(), RevengeType.HELP_REQUEST));
+				target.sendPacket(new ExPvpBookShareRevengeNewRevengeInfo(player.getName(), killerName, RevengeType.HELP_REQUEST));
 				target.sendPacket(new ExPvpBookShareRevengeList(target));
 			}
 		}
@@ -505,6 +572,16 @@ public class RevengeHistoryManager
 		player.sendPacket(new ExPvpBookShareRevengeList(player));
 	}
 	
+	/**
+	 * Saves a new revenge entry to the history for a specific object.<br>
+	 * This method updates the {@code REVENGE_HISTORY} map with a new {@code RevengeHistoryHolder}.<br>
+	 * It removes any existing duplicate entries before adding the new record.
+	 * @param player The victim of the action.
+	 * @param killer The player who performed the action.
+	 * @param revenge The current revenge data holder.
+	 * @param currentTime The current server time in milliseconds.
+	 * @param objectId The unique identifier for the history list.
+	 */
 	private void saveToRevengeHistory(Player player, Player killer, RevengeHistoryHolder revenge, long currentTime, int objectId)
 	{
 		final List<RevengeHistoryHolder> targetHistory = REVENGE_HISTORY.containsKey(objectId) ? REVENGE_HISTORY.get(objectId) : new CopyOnWriteArrayList<>();
@@ -521,11 +598,22 @@ public class RevengeHistoryManager
 		REVENGE_HISTORY.put(objectId, targetHistory);
 	}
 	
+	/**
+	 * Retrieves the revenge history for a specific player.<br>
+	 * This method looks up the records associated with the {@code Player} object ID.
+	 * @param player The {@code Player} whose history is being requested.
+	 * @return A {@code Collection} of {@code RevengeHistoryHolder} objects for the player.
+	 */
 	public Collection<RevengeHistoryHolder> getHistory(Player player)
 	{
 		return REVENGE_HISTORY.get(player.getObjectId());
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code RevengeHistoryManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code RevengeHistoryManager} instance.
+	 */
 	public static RevengeHistoryManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

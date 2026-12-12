@@ -19,18 +19,33 @@ package org.l2jmobius.gameserver.entity.item.combination;
 import org.l2jmobius.gameserver.entity.item.holders.ItemEnchantHolder;
 
 /**
+ * Represents an item received as a reward from a combination process.<br>
+ * This class extends {@code ItemHolder} to store the specific result of a successful craft.
  * @author UnAfraid
  */
 public class CombinationItemReward extends ItemEnchantHolder
 {
 	private final CombinationItemType _type;
 	
+	/**
+	 * Creates a new {@code CombinationItemReward} object.<br>
+	 * This constructor initializes the item properties and its specific type.
+	 * @param id The unique identifier for the item.
+	 * @param count The quantity of the item to be awarded.
+	 * @param type The {@code CombinationItemType} category of the reward.
+	 * @param enchant The enchantment level of the rewarded item.
+	 */
 	public CombinationItemReward(int id, int count, CombinationItemType type, int enchant)
 	{
 		super(id, count, enchant);
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the type of the combination item.<br>
+	 * This method returns the {@code CombinationItemType} associated with this reward.
+	 * @return the {@code CombinationItemType} of the reward.
+	 */
 	public CombinationItemType getType()
 	{
 		return _type;

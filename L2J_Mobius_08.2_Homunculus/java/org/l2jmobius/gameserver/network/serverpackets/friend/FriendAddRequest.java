@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to request the addition of a new friend.<br>
+ * It contains the necessary data for the user to confirm or deny a friend request.
  * @author Mobius
  */
 public class FriendAddRequest extends ServerPacket
 {
 	private final String _requestorName;
 	
+	/**
+	 * Creates a new {@code FriendAddRequest} object.<br>
+	 * This packet is used to send a friend request to another player.
+	 * @param requestorName The name of the player sending the request.
+	 */
 	public FriendAddRequest(String requestorName)
 	{
 		_requestorName = requestorName;

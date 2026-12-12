@@ -25,19 +25,45 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Duel;
 
+/**
+ * Represents the status effects and conditions specific to {@code Npc} entities.<br>
+ * This class handles how non-player characters interact with various game statuses.
+ */
 public class NpcStatus extends CreatureStatus
 {
+	/**
+	 * Creates a new {@code NpcStatus} instance for a specific NPC.<br>
+	 * This constructor initializes the status using the provided {@code activeChar}.
+	 * @param activeChar The {@code Npc} character associated with this status.
+	 */
 	public NpcStatus(Npc activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Reduces the health points of this {@code Creature}.<br>
+	 * It takes a specific amount to subtract from the current health.<br>
+	 * The method also records which entity performed the action.
+	 * @param value The amount of health to remove.
+	 * @param attacker The {@code Creature} that caused the damage.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker)
 	{
 		reduceHp(value, attacker, true, false, false);
 	}
 	
+	/**
+	 * Reduces the health points of the associated {@code Npc}.<br>
+	 * This method handles damage logic and updates the attacker list.<br>
+	 * It also checks for duel status if the attacker is a player.
+	 * @param value The amount of health to subtract.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param awake Whether the target is currently awake.
+	 * @param isDOT Whether this damage is from a Damage Over Time effect.
+	 * @param isHpConsumption Whether this reduction is due to HP consumption.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker, boolean awake, boolean isDOT, boolean isHpConsumption)
 	{
@@ -62,6 +88,11 @@ public class NpcStatus extends CreatureStatus
 		super.reduceHp(value, attacker, awake, isDOT, isHpConsumption);
 	}
 	
+	/**
+	 * Retrieves the current active {@code Npc} associated with this status.<br>
+	 * This method converts the internal character to an {@code Npc} type.
+	 * @return The active {@code Npc} object.
+	 */
 	@Override
 	public Npc getActiveChar()
 	{

@@ -1,36 +1,36 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00235_MimirsElixir;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
-import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
-import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
 /**
  * Mimir's Elixir (235)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00235_MimirsElixir extends Quest
 {
@@ -58,27 +58,16 @@ public class Q00235_MimirsElixir extends Quest
 	private static final SkillHolder QUEST_MIMIRS_ELIXIR = new SkillHolder(4339, 1);
 	
 	// Mobs
-	private static final Map<Integer, ItemChanceHolder> MOBS = new HashMap<>();
-	static
-	{
-		MOBS.put(20965, new ItemChanceHolder(SAGES_STONE, 4, 1)); // chimera_piece
-		MOBS.put(21090, new ItemChanceHolder(BLOOD_FIRE, 7, 1)); // bloody_guardian
-	}
+	private static final int CHIMERA_PIECE = 20965;
+	private static final int BLOODY_GUARDIAN = 21090;
 	
 	public Q00235_MimirsElixir()
 	{
 		super(235);
 		addStartNpc(LADD);
 		addTalkId(LADD, JOAN, ALCHEMISTS_MIXING_URN);
-		addKillId(MOBS.keySet());
+		addKillId(CHIMERA_PIECE, BLOODY_GUARDIAN);
 		registerQuestItems(MAGISTERS_MIXING_STONE, BLOOD_FIRE, MIMIRS_ELIXIR, TRUE_GOLD, SAGES_STONE);
-	}
-	
-	@Override
-	public boolean checkPartyMember(Player member, Npc npc)
-	{
-		final QuestState qs = getQuestState(member, false);
-		return ((qs != null) && (qs.isMemoState(3) || qs.isMemoState(6)));
 	}
 	
 	@Override
@@ -93,22 +82,25 @@ public class Q00235_MimirsElixir extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30721-02.htm":
-			case "30721-03.htm":
-			case "30721-04.htm":
-			case "30721-05.htm":
+			case "magister_ladd_q0235_02.htm":
+			case "magister_ladd_q0235_03.htm":
+			case "magister_ladd_q0235_04.htm":
+			case "magister_ladd_q0235_05.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30721-06.htm":
+			case "magister_ladd_q0235_06.htm":
 			{
-				qs.setMemoState(1);
-				qs.startQuest();
-				htmltext = event;
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && hasQuestItems(player, STAR_OF_DESTINY))
+				{
+					qs.setMemoState(1);
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
-			case "30721-12.html":
+			case "magister_ladd_q0235_09.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -118,7 +110,7 @@ public class Q00235_MimirsElixir extends Quest
 				}
 				break;
 			}
-			case "30721-15.html":
+			case "magister_ladd_q0235_12.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -129,7 +121,7 @@ public class Q00235_MimirsElixir extends Quest
 				}
 				break;
 			}
-			case "30721-18.html":
+			case "magister_ladd_q0235_15.html":
 			{
 				if (qs.isMemoState(8))
 				{
@@ -137,7 +129,7 @@ public class Q00235_MimirsElixir extends Quest
 				}
 				break;
 			}
-			case "30721-19.html":
+			case "magister_ladd_q0235_16.html":
 			{
 				if (qs.isMemoState(8) && hasQuestItems(player, MAGISTERS_MIXING_STONE, MIMIRS_ELIXIR))
 				{
@@ -146,12 +138,12 @@ public class Q00235_MimirsElixir extends Quest
 					takeItems(player, STAR_OF_DESTINY, -1);
 					giveItems(player, ENCHANT_WEAPON_A, 1);
 					qs.exitQuest(false, true);
-					player.sendPacket(new SocialAction(player.getObjectId(), 3));
+					player.broadcastSocialAction(3);
 					htmltext = event;
 				}
 				break;
 			}
-			case "30718-02.html":
+			case "magister_joan_q0235_02.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -159,7 +151,7 @@ public class Q00235_MimirsElixir extends Quest
 				}
 				break;
 			}
-			case "30718-03.html":
+			case "magister_joan_q0235_03.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -169,23 +161,23 @@ public class Q00235_MimirsElixir extends Quest
 				}
 				break;
 			}
-			case "30718-06.html":
+			case "magister_joan_q0235_06.html":
 			{
 				if (qs.isMemoState(4) && hasQuestItems(player, SAGES_STONE))
 				{
 					giveItems(player, TRUE_GOLD, 1);
-					takeItems(player, SAGES_STONE, -1);
+					takeItems(player, SAGES_STONE, 1);
 					qs.setMemoState(5);
 					qs.setCond(5, true);
 					htmltext = event;
 				}
 				break;
 			}
-			case "31149-02.html":
-			case "31149-05.html":
-			case "31149-07.html":
-			case "31149-09.html":
-			case "31149-10.html":
+			case "alchemical_mixing_jar_q0235_02.html":
+			case "alchemical_mixing_jar_q0235_05.html":
+			case "alchemical_mixing_jar_q0235_07.html":
+			case "alchemical_mixing_jar_q0235_10.html":
+			case "alchemical_mixing_jar_q0235_11.html":
 			{
 				if (qs.isMemoState(7))
 				{
@@ -197,7 +189,7 @@ public class Q00235_MimirsElixir extends Quest
 			{
 				if (qs.isMemoState(7))
 				{
-					htmltext = ((hasQuestItems(player, PURE_SILVER)) ? "31149-04.html" : "31149-03.html");
+					htmltext = ((hasQuestItems(player, PURE_SILVER)) ? "alchemical_mixing_jar_q0235_04.html" : "alchemical_mixing_jar_q0235_03.html");
 				}
 				break;
 			}
@@ -205,7 +197,7 @@ public class Q00235_MimirsElixir extends Quest
 			{
 				if (qs.isMemoState(7))
 				{
-					htmltext = ((hasQuestItems(player, TRUE_GOLD)) ? "31149-06.html" : "31149-03.html");
+					htmltext = ((hasQuestItems(player, TRUE_GOLD)) ? "alchemical_mixing_jar_q0235_06.html" : "alchemical_mixing_jar_q0235_03.html");
 				}
 				break;
 			}
@@ -213,11 +205,11 @@ public class Q00235_MimirsElixir extends Quest
 			{
 				if (qs.isMemoState(7))
 				{
-					htmltext = ((hasQuestItems(player, BLOOD_FIRE)) ? "31149-08.html" : "31149-03.html");
+					htmltext = ((hasQuestItems(player, BLOOD_FIRE)) ? "alchemical_mixing_jar_q0235_09.html" : "alchemical_mixing_jar_q0235_03.html");
 				}
 				break;
 			}
-			case "31149-11.html":
+			case "alchemical_mixing_jar_q0235_12.html":
 			{
 				if (qs.isMemoState(7) && hasQuestItems(player, BLOOD_FIRE, PURE_SILVER, TRUE_GOLD))
 				{
@@ -235,25 +227,6 @@ public class Q00235_MimirsElixir extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		if (getRandom(5) == 0)
-		{
-			final Player luckyPlayer = getRandomPartyMember(player, npc);
-			if (luckyPlayer != null)
-			{
-				final ItemChanceHolder item = MOBS.get(npc.getId());
-				if (giveItemRandomly(luckyPlayer, npc, item.getId(), item.getCount(), item.getCount(), 1, true))
-				{
-					final QuestState qs = luckyPlayer.getQuestState(getName());
-					qs.setMemoState((int) item.getChance());
-					qs.setCond((int) item.getChance());
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -264,15 +237,15 @@ public class Q00235_MimirsElixir extends Quest
 			{
 				if (player.getRace() == Race.KAMAEL)
 				{
-					htmltext = "30721-09.html";
+					htmltext = "magister_ladd_q0235_01c.html";
 				}
 				else if (player.getLevel() < MIN_LEVEL)
 				{
-					htmltext = "30721-08.html";
+					htmltext = "magister_ladd_q0235_01a.html";
 				}
 				else
 				{
-					htmltext = ((hasQuestItems(player, STAR_OF_DESTINY)) ? "30721-01.htm" : "30721-07.html");
+					htmltext = ((hasQuestItems(player, STAR_OF_DESTINY)) ? "magister_ladd_q0235_01.htm" : "magister_ladd_q0235_01b.html");
 				}
 			}
 		}
@@ -286,30 +259,30 @@ public class Q00235_MimirsElixir extends Quest
 					{
 						case 1:
 						{
-							htmltext = ((hasQuestItems(player, PURE_SILVER)) ? "30721-11.html" : "30721-10.html");
+							htmltext = ((hasQuestItems(player, PURE_SILVER)) ? "magister_ladd_q0235_08.html" : "magister_ladd_q0235_07.html");
 							break;
 						}
 						case 2:
 						case 3:
 						case 4:
 						{
-							htmltext = "30721-13.html";
+							htmltext = "magister_ladd_q0235_10.html";
 							break;
 						}
 						case 5:
 						{
-							htmltext = "30721-14.html";
+							htmltext = "magister_ladd_q0235_11.html";
 							break;
 						}
 						case 6:
 						case 7:
 						{
-							htmltext = "30721-16.html";
+							htmltext = "magister_ladd_q0235_13.html";
 							break;
 						}
 						case 8:
 						{
-							htmltext = "30721-17.html";
+							htmltext = "magister_ladd_q0235_14.html";
 							break;
 						}
 					}
@@ -321,17 +294,17 @@ public class Q00235_MimirsElixir extends Quest
 					{
 						case 2:
 						{
-							htmltext = "30718-01.html";
+							htmltext = "magister_joan_q0235_01.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "30718-04.html";
+							htmltext = "magister_joan_q0235_04.html";
 							break;
 						}
 						case 4:
 						{
-							htmltext = "30718-05.html";
+							htmltext = "magister_joan_q0235_05.html";
 							break;
 						}
 					}
@@ -341,7 +314,7 @@ public class Q00235_MimirsElixir extends Quest
 				{
 					if (qs.isMemoState(7) && hasQuestItems(player, MAGISTERS_MIXING_STONE))
 					{
-						htmltext = "31149-01.html";
+						htmltext = "alchemical_mixing_jar_q0235_01.html";
 					}
 					break;
 				}
@@ -356,5 +329,45 @@ public class Q00235_MimirsElixir extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public boolean checkPartyMember(Player member, Npc npc)
+	{
+		final QuestState qs = getQuestState(member, false);
+		if (qs == null)
+		{
+			return false;
+		}
+		
+		if (npc.getId() == CHIMERA_PIECE)
+		{
+			return qs.isMemoState(3) && !hasQuestItems(member, SAGES_STONE);
+		}
+		
+		return qs.isMemoState(6) && !hasQuestItems(member, BLOOD_FIRE);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		if (getRandom(5) != 0)
+		{
+			return;
+		}
+		
+		final Player luckyPlayer = getRandomPartyMember(player, npc);
+		if (luckyPlayer == null)
+		{
+			return;
+		}
+		
+		final boolean chimera = npc.getId() == CHIMERA_PIECE;
+		giveItems(luckyPlayer, chimera ? SAGES_STONE : BLOOD_FIRE, 1);
+		playSound(luckyPlayer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		
+		final QuestState qs = getQuestState(luckyPlayer, false);
+		qs.setMemoState(chimera ? 4 : 7);
+		qs.setCond(chimera ? 4 : 7);
 	}
 }

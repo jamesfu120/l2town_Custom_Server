@@ -40,13 +40,23 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 
 /**
- * Mercenary Ticket Item Handler.
+ * Handles the logic for the Mercenary Ticket item.<br>
+ * This class manages how players interact with and use these tickets within the game.
  * @author St3eT
  */
 public class MercTicket extends Script implements IItemHandler
 {
 	private final Map<Integer, Item> _items = new ConcurrentHashMap<>();
 	
+	/**
+	 * Handles the logic for using a mercenary ticket.<br>
+	 * This method checks if the player has the correct permissions and location requirements.<br>
+	 * It validates the castle ownership and distance between mercenaries before confirming placement.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} being used by the actor.
+	 * @param forceUse A boolean indicating if the action should be forced.
+	 * @return {@code true} if the usage is successful and continues, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -96,6 +106,13 @@ public class MercTicket extends Script implements IItemHandler
 		return true;
 	}
 	
+	/**
+	 * Handles the player's response to a mercenary ticket dialog.<br>
+	 * This method checks if the player is eligible to place a ticket.<br>
+	 * It validates the distance between mercenaries before confirming the action.<br>
+	 * If successful, it adds the ticket and removes the item from the inventory.
+	 * @param event The {@code OnPlayerDlgAnswer} event containing the player and their response.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_DLG_ANSWER)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerDlgAnswer(OnPlayerDlgAnswer event)

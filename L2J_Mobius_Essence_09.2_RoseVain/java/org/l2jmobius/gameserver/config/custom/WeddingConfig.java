@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom wedding related configurations.
+ * This class loads all the custom wedding related configurations.<br>
+ * It provides access to settings defined in the configuration files for the wedding system.
  * @author Mobius
  */
 public class WeddingConfig
@@ -42,6 +43,11 @@ public class WeddingConfig
 	public static boolean WEDDING_FORMALWEAR;
 	public static int WEDDING_DIVORCE_COSTS;
 	
+	/**
+	 * Loads the wedding configuration settings from the file.<br>
+	 * This method populates all static fields in {@code WeddingConfig}.<br>
+	 * It uses a {@code ConfigReader} to read values from the local config path.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(WEDDING_CONFIG_FILE);

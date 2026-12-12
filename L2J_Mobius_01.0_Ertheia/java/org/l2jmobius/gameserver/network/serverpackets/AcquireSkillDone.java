@@ -21,10 +21,16 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to confirm that a skill has been successfully acquired.<br>
+ * It informs the player that their skill list has been updated.
  * @author Kerberos
  */
 public class AcquireSkillDone extends ServerPacket
 {
+	/**
+	 * This packet is sent to the client when a skill has been successfully acquired.<br>
+	 * It informs the player that their new skill is now available for use.
+	 */
 	public AcquireSkillDone()
 	{
 	}

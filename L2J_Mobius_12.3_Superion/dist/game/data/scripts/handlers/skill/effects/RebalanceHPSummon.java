@@ -26,27 +26,51 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Rebalance HP effect implementation.
+ * This class handles the {@code RebalanceHP} effect specifically for {@code Summon} entities.<br>
+ * It ensures that health points are adjusted correctly when this effect is applied to a summon.
  * @author Adry_85, earendil
  */
 public class RebalanceHPSummon extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code RebalanceHPSummon} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public RebalanceHPSummon(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.REBALANCE_HP;
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill.<br>
+	 * This method rebalances the health of the {@code effector} and their nearby summons based on their total HP percentage.
+	 * @param effector The creature who casts the skill.
+	 * @param effected The creature who is affected by the skill.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -97,9 +121,10 @@ public class RebalanceHPSummon extends AbstractEffect
 		if (newHP > effector.getCurrentHp()) // The target gets healed.
 		{
 			// The heal will be blocked if the current hp passes the limit.
-			if (effector.getCurrentHp() > effector.getMaxRecoverableHp())
+			final double currentEffectorHp = effector.getCurrentHp();
+			if (currentEffectorHp > effector.getMaxRecoverableHp())
 			{
-				newHP = effector.getCurrentHp();
+				newHP = currentEffectorHp;
 			}
 			else if (newHP > effector.getMaxRecoverableHp())
 			{

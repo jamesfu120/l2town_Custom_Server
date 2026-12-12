@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Cannon AI.
+ * This class handles the artificial intelligence for the {@code Cannon} boss.<br>
+ * It defines the behaviors and actions performed by this specific entity during combat.
  * @author St3eT
  */
 public class Cannon extends Script
@@ -62,6 +63,11 @@ public class Cannon extends Script
 		TRANSFORM_DATA.put(22967, 22981); // Median Phantom -> Median Escort Swordsman
 	}
 	
+	/**
+	 * Private constructor for the {@code Cannon} class.<br>
+	 * This constructor initializes the required NPC IDs and event triggers.<br>
+	 * It registers all necessary script hooks during object creation.
+	 */
 	private Cannon()
 	{
 		addStartNpc(CANNONS);
@@ -73,6 +79,14 @@ public class Cannon extends Script
 		addKillId(TRANSFORM_DATA.values());
 	}
 	
+	/**
+	 * Handles specific events for the cannon script.<br>
+	 * It manages item usage, recharge states, and monster transformations.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the cannon.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -96,10 +110,27 @@ public class Cannon extends Script
 					npc.setTitle("Cannon is loading");
 					npc.broadcastInfo();
 					addSkillCastDesire(npc, npc, PRESENT_SKILL, 23);
-					startQuestTimer("CANNON_RECHARGE", 300000, npc, null);
+					startScriptTimer("CANNON_RECHARGE", 300000, npc);
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the script timers of the cannon script.<br>
+	 * It manages the cannon recharge, light zone check and countdown timers.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} instance the timer runs on.
+	 * @param player The {@code Player} the timer runs for.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "CANNON_RECHARGE":
 			{
 				npc.setScriptValue(1);
@@ -117,7 +148,7 @@ public class Cannon extends Script
 						final Npc transformed = addSpawn(TRANSFORM_DATA.get(monster.getId()), monster);
 						transformed.getVariables().set("DROP_MEMORY_FRAGMENT", true);
 						transformed.getVariables().set("COUNTDOWN_TIME", 21);
-						startQuestTimer("COUTDOWN", 100, transformed, null);
+						startScriptTimer("COUTDOWN", 100, transformed);
 						monster.deleteMe();
 					}
 				});
@@ -126,24 +157,31 @@ public class Cannon extends Script
 			case "COUTDOWN":
 			{
 				final int time = npc.getVariables().getInt("COUNTDOWN_TIME", 0) - 1;
-				npc.setTitle(npc.isDead() ? null : Integer.toString(time));
+				final boolean dead = npc.isDead();
+				npc.setTitle(dead ? null : Integer.toString(time));
 				npc.broadcastInfo();
 				if (time == 0)
 				{
 					npc.deleteMe();
 				}
-				else if (!npc.isDead())
+				else if (!dead)
 				{
 					npc.getVariables().set("COUNTDOWN_TIME", time);
-					startQuestTimer("COUTDOWN", 1000, npc, null);
+					startScriptTimer("COUTDOWN", 1000, npc);
 				}
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method determines which items the NPC should drop based on its variables.<br>
+	 * It may drop memory fragments or cannonballs depending on specific conditions.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the NPC was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -158,12 +196,25 @@ public class Cannon extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It starts the recharge timer for the cannon.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("CANNON_RECHARGE", 1000, npc, null);
+		startScriptTimer("CANNON_RECHARGE", 1000, npc);
 	}
 	
+	/**
+	 * This method is called when a spell finishes casting.<br>
+	 * It handles specific effects for the {@code PRESENT_SKILL}.<br>
+	 * It triggers an earthquake and spawns a light source.
+	 * @param npc The {@code Npc} that cast the skill.
+	 * @param player The {@code Player} who was targeted by the skill.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -173,16 +224,28 @@ public class Cannon extends Script
 			npc.broadcastPacket(new Earthquake(npc, 10, 5));
 			npc.broadcastPacket(new OnEventTrigger(npcParams.getInt("TRIGGER_ID"), true));
 			final Npc light = addSpawn(INVISIBLE_NPC, npcParams.getInt("LIGHT_ZONE_POS_X"), npcParams.getInt("LIGHT_ZONE_POS_Y"), npcParams.getInt("LIGHT_ZONE_POS_Z"), 0, false, 10000);
-			startQuestTimer("LIGHT_CHECK", 500, light, null);
+			startScriptTimer("LIGHT_CHECK", 500, light);
 		}
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} containing the filename for the dialogue UI.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "cannon.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Cannon} class.<br>
+	 * It initializes a new instance of the {@code Cannon} script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Cannon();

@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="aden_2417_01">
+		<territories>
+			<territory name="aden_2417_01" minZ="-3568" maxZ="-2868">
+				<node x="131204" y="-16824" />
+				<node x="135540" y="-16788" />
+				<node x="134408" y="-14252" />
+				<node x="131164" y="-12356" />
+			</territory>
+		</territories>
+		<npc id="20686" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+		<npc id="20685" count="6" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+	</spawn>
+	<spawn name="aden_2417_02">
+		<territories>
+			<territory name="aden_2417_02" minZ="-4368" maxZ="-3368">
+				<node x="131216" y="-12184" />
+				<node x="135480" y="-12812" />
+				<node x="135240" y="-10960" />
+				<node x="133568" y="-8436" />
+				<node x="131320" y="-8292" />
+			</territory>
+		</territories>
+		<npc id="20686" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+		<npc id="20685" count="6" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+	</spawn>
+	<spawn name="aden_2417_03">
+		<territories>
+			<territory name="aden_2417_03" minZ="-4180" maxZ="-2880">
+				<node x="131180" y="-8044" />
+				<node x="133728" y="-8200" />
+				<node x="135888" y="-6616" />
+				<node x="133584" y="-2316" />
+				<node x="131228" y="-2320" />
+			</territory>
+		</territories>
+		<npc id="20686" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+		<npc id="20683" count="7" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+		<npc id="20684" count="7" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+	</spawn>
+	<spawn name="aden_2417_04">
+		<territories>
+			<territory name="aden_2417_04" minZ="-4440" maxZ="-3040">
+				<node x="133948" y="-2516" />
+				<node x="136044" y="-6460" />
+				<node x="139720" y="-2712" />
+				<node x="140196" y="-228" />
+				<node x="134416" y="-252" />
+			</territory>
+		</territories>
+		<npc id="20685" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20683" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+		<npc id="20684" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+	</spawn>
+	<spawn name="aden_2417_05">
+		<territories>
+			<territory name="aden_2417_05" minZ="-4052" maxZ="-2852">
+				<node x="134356" y="-5728" />
+				<node x="136208" y="-3876" />
+				<node x="134784" y="-2588" />
+				<node x="133456" y="-4188" />
+			</territory>
+		</territories>
+		<npc id="20686" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_2417_06">
+		<territories>
+			<territory name="aden_2417_06" minZ="-4560" maxZ="-3760">
+				<node x="146140" y="-4000" />
+				<node x="148240" y="-1552" />
+				<node x="148240" y="-208" />
+				<node x="140440" y="-236" />
+				<node x="139888" y="-2584" />
+			</territory>
+		</territories>
+		<npc id="20685" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20683" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+		<npc id="20684" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+	</spawn>
+	<spawn name="aden_2417_07">
+		<territories>
+			<territory name="aden_2417_07" minZ="-4644" maxZ="-3944">
+				<node x="148524" y="-1592" />
+				<node x="158004" y="-5136" />
+				<node x="157676" y="-340" />
+				<node x="148604" y="-372" />
+			</territory>
+		</territories>
+		<npc id="20685" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20683" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+		<npc id="20684" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+	</spawn>
+	<spawn name="aden_2417_08">
+		<territories>
+			<territory name="aden_2417_08" minZ="-3924" maxZ="-3424">
+				<node x="159372" y="-4224" />
+				<node x="160276" y="-5076" />
+				<node x="161080" y="-4192" />
+				<node x="159196" y="-1416" />
+			</territory>
+		</territories>
+		<npc id="20685" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20686" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_2417_09">
+		<territories>
+			<territory name="aden_2417_09" minZ="-3640" maxZ="-3140">
+				<node x="163608" y="-2804" />
+				<node x="163568" y="-2020" />
+				<node x="162180" y="-1480" />
+				<node x="160432" y="-2020" />
+				<node x="161312" y="-3616" />
+			</territory>
+		</territories>
+		<npc id="20685" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20684" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+	</spawn>
+	<spawn name="aden_2417_10">
+		<territories>
+			<territory name="aden_2417_10" minZ="-3696" maxZ="-2996">
+				<node x="160436" y="-1912" />
+				<node x="161952" y="-1428" />
+				<node x="161688" y="-260" />
+				<node x="160040" y="-320" />
+			</territory>
+		</territories>
+		<npc id="20685" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20684" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+	</spawn>
+	<spawn name="aden_2417_11">
+		<territories>
+			<territory name="aden_2417_11" minZ="-4484" maxZ="-2984">
+				<node x="159868" y="-12176" />
+				<node x="160572" y="-7532" />
+				<node x="158392" y="-5300" />
+				<node x="155100" y="-4140" />
+				<node x="156148" y="-10600" />
+			</territory>
+		</territories>
+		<npc id="20685" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20686" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_2417_12">
+		<territories>
+			<territory name="aden_2417_12" minZ="-4088" maxZ="-3188">
+				<node x="157104" y="-9200" />
+				<node x="158720" y="-9724" />
+				<node x="158888" y="-7228" />
+				<node x="157192" y="-6696" />
+			</territory>
+		</territories>
+		<npc id="20683" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+	</spawn>
+	<spawn name="aden_2417_13">
+		<territories>
+			<territory name="aden_2417_13" minZ="-3704" maxZ="-2504">
+				<node x="161060" y="-10072" />
+				<node x="163552" y="-9920" />
+				<node x="163528" y="-4444" />
+				<node x="161476" y="-5160" />
+			</territory>
+		</territories>
+		<npc id="20686" count="7" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_2417_14">
+		<territories>
+			<territory name="aden_2417_14" minZ="-3616" maxZ="-2616">
+				<node x="162436" y="-13332" />
+				<node x="163604" y="-12580" />
+				<node x="163624" y="-10008" />
+				<node x="161072" y="-10152" />
+				<node x="160756" y="-11920" />
+			</territory>
+		</territories>
+		<npc id="20686" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_2417_15">
+		<territories>
+			<territory name="aden_2417_15" minZ="-3192" maxZ="-1992">
+				<node x="160188" y="-16500" />
+				<node x="160984" y="-16272" />
+				<node x="162260" y="-13296" />
+				<node x="160740" y="-12080" />
+				<node x="159792" y="-13944" />
+			</territory>
+		</territories>
+		<npc id="20686" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_2417_16">
+		<territories>
+			<territory name="aden_2417_16" minZ="-1964" maxZ="-764">
+				<node x="156080" y="-19984" />
+				<node x="158712" y="-21344" />
+				<node x="159156" y="-17912" />
+				<node x="158452" y="-16620" />
+				<node x="157316" y="-17376" />
+			</territory>
+		</territories>
+		<npc id="20678" count="5" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20679" count="5" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_17">
+		<territories>
+			<territory name="aden_2417_17" minZ="-2848" maxZ="-2048">
+				<node x="152588" y="-20304" />
+				<node x="153616" y="-20992" />
+				<node x="155632" y="-19584" />
+				<node x="156048" y="-18088" />
+				<node x="152880" y="-17908" />
+			</territory>
+		</territories>
+		<npc id="20678" count="5" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20679" count="5" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_18">
+		<territories>
+			<territory name="aden_2417_18" minZ="-2612" maxZ="-1812">
+				<node x="153720" y="-22172" />
+				<node x="155948" y="-21936" />
+				<node x="156428" y="-20864" />
+				<node x="155320" y="-19868" />
+				<node x="153544" y="-21088" />
+			</territory>
+		</territories>
+		<npc id="20678" count="5" respawnTime="95sec" /> <!-- Punishment of Undead -->
+	</spawn>
+	<spawn name="aden_2417_19">
+		<territories>
+			<territory name="aden_2417_19" minZ="-3696" maxZ="-3096">
+				<node x="150784" y="-21312" />
+				<node x="151856" y="-20304" />
+				<node x="152480" y="-16488" />
+				<node x="151016" y="-16532" />
+				<node x="149624" y="-18684" />
+			</territory>
+		</territories>
+		<npc id="20680" count="1" respawnTime="95sec" /> <!-- Marsh Drake -->
+		<npc id="20679" count="2" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_20">
+		<territories>
+			<territory name="aden_2417_20" minZ="-4248" maxZ="-2848">
+				<node x="149092" y="-24724" />
+				<node x="153068" y="-22360" />
+				<node x="152420" y="-20820" />
+				<node x="149592" y="-23740" />
+			</territory>
+		</territories>
+		<npc id="20680" count="4" respawnTime="95sec" /> <!-- Marsh Drake -->
+		<npc id="20679" count="4" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_21">
+		<territories>
+			<territory name="aden_2417_21" minZ="-4352" maxZ="-2852">
+				<node x="146116" y="-27840" />
+				<node x="147660" y="-26932" />
+				<node x="148184" y="-25128" />
+				<node x="145476" y="-24500" />
+				<node x="143656" y="-27472" />
+			</territory>
+		</territories>
+		<npc id="20680" count="5" respawnTime="95sec" /> <!-- Marsh Drake -->
+	</spawn>
+	<spawn name="aden_2417_22">
+		<territories>
+			<territory name="aden_2417_22" minZ="-4232" maxZ="-2732">
+				<node x="141084" y="-24552" />
+				<node x="143116" y="-28032" />
+				<node x="145428" y="-24476" />
+				<node x="142380" y="-23428" />
+			</territory>
+		</territories>
+		<npc id="20680" count="5" respawnTime="95sec" /> <!-- Marsh Drake -->
+	</spawn>
+	<spawn name="aden_2417_23">
+		<territories>
+			<territory name="aden_2417_23" minZ="-3632" maxZ="-2932">
+				<node x="141960" y="-22088" />
+				<node x="142852" y="-22900" />
+				<node x="143172" y="-21532" />
+				<node x="142684" y="-20092" />
+			</territory>
+		</territories>
+		<npc id="20678" count="3" respawnTime="95sec" /> <!-- Punishment of Undead -->
+	</spawn>
+	<spawn name="aden_2417_24">
+		<territories>
+			<territory name="aden_2417_24" minZ="-4488" maxZ="-3488">
+				<node x="144436" y="-24160" />
+				<node x="145432" y="-24340" />
+				<node x="145316" y="-20648" />
+				<node x="143780" y="-20616" />
+				<node x="143280" y="-21456" />
+			</territory>
+		</territories>
+		<npc id="20680" count="3" respawnTime="95sec" /> <!-- Marsh Drake -->
+		<npc id="20679" count="2" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_25">
+		<territories>
+			<territory name="aden_2417_25" minZ="-4840" maxZ="-4240">
+				<node x="148948" y="-24328" />
+				<node x="148952" y="-20772" />
+				<node x="147292" y="-19288" />
+				<node x="146172" y="-19744" />
+				<node x="145456" y="-23204" />
+				<node x="147376" y="-24484" />
+			</territory>
+		</territories>
+		<npc id="20680" count="5" respawnTime="95sec" /> <!-- Marsh Drake -->
+	</spawn>
+	<spawn name="aden_2417_40_rrrr">
+		<territories>
+			<territory name="aden_2417_40_rrrr" minZ="-4264" maxZ="-3264">
+				<node x="138792" y="-19172" />
+				<node x="145192" y="-19156" />
+				<node x="144840" y="-18476" />
+				<node x="141104" y="-17844" />
+				<node x="138684" y="-18776" />
+			</territory>
+		</territories>
+		<npc id="20678" count="2" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20677" count="3" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_26">
+		<territories>
+			<territory name="aden_2417_26" minZ="-3612" maxZ="-2612">
+				<node x="139752" y="-21656" />
+				<node x="140716" y="-19344" />
+				<node x="138608" y="-19316" />
+				<node x="134692" y="-20252" />
+				<node x="134964" y="-20576" />
+			</territory>
+		</territories>
+		<npc id="20675" count="3" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="4" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_27">
+		<territories>
+			<territory name="aden_2417_27" minZ="-3260" maxZ="-2760">
+				<node x="134432" y="-19792" />
+				<node x="132680" y="-16988" />
+				<node x="136540" y="-16864" />
+				<node x="136920" y="-17604" />
+				<node x="136524" y="-18996" />
+			</territory>
+		</territories>
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="3" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_28">
+		<territories>
+			<territory name="aden_2417_28" minZ="-4536" maxZ="-3836">
+				<node x="139372" y="-16112" />
+				<node x="139740" y="-12616" />
+				<node x="137828" y="-11012" />
+				<node x="135448" y="-10876" />
+				<node x="135732" y="-12520" />
+			</territory>
+		</territories>
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_29">
+		<territories>
+			<territory name="aden_2417_29" minZ="-4536" maxZ="-3836">
+				<node x="140936" y="-5976" />
+				<node x="142084" y="-3240" />
+				<node x="139812" y="-2860" />
+				<node x="135920" y="-6732" />
+				<node x="138524" y="-7520" />
+			</territory>
+		</territories>
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_30">
+		<territories>
+			<territory name="aden_2417_30" minZ="-4368" maxZ="-3868">
+				<node x="146792" y="-5240" />
+				<node x="150068" y="-5936" />
+				<node x="151132" y="-2848" />
+				<node x="148272" y="-1808" />
+			</territory>
+		</territories>
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_31">
+		<territories>
+			<territory name="aden_2417_31" minZ="-4512" maxZ="-3812">
+				<node x="150096" y="-5944" />
+				<node x="153140" y="-6908" />
+				<node x="154892" y="-4272" />
+				<node x="151132" y="-2960" />
+			</territory>
+		</territories>
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_32">
+		<territories>
+			<territory name="aden_2417_32" minZ="-4564" maxZ="-4064">
+				<node x="139572" y="-16104" />
+				<node x="140728" y="-16928" />
+				<node x="146904" y="-18088" />
+				<node x="139920" y="-12792" />
+			</territory>
+		</territories>
+		<npc id="20676" count="5" respawnTime="95sec" /> <!-- Judge of Marsh -->
+		<npc id="20678" count="4" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20679" count="2" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_33">
+		<territories>
+			<territory name="aden_2417_33" minZ="-4692" maxZ="-4092">
+				<node x="147076" y="-17808" />
+				<node x="150424" y="-12688" />
+				<node x="147712" y="-12816" />
+				<node x="145624" y="-16784" />
+			</territory>
+		</territories>
+		<npc id="20678" count="3" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20679" count="4" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_34">
+		<territories>
+			<territory name="aden_2417_34" minZ="-4588" maxZ="-3988">
+				<node x="139612" y="-9532" />
+				<node x="144004" y="-5576" />
+				<node x="142528" y="-5148" />
+				<node x="138680" y="-7700" />
+			</territory>
+		</territories>
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="2" respawnTime="95sec" /> <!-- Tulben -->
+		<npc id="20676" count="3" respawnTime="95sec" /> <!-- Judge of Marsh -->
+	</spawn>
+	<spawn name="aden_2417_35">
+		<territories>
+			<territory name="aden_2417_35" minZ="-4580" maxZ="-4030">
+				<node x="147160" y="-18072" />
+				<node x="151848" y="-14964" />
+				<node x="153188" y="-12460" />
+				<node x="150580" y="-12776" />
+			</territory>
+		</territories>
+		<npc id="20678" count="4" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20679" count="4" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_36">
+		<territories>
+			<territory name="aden_2417_36" minZ="-4608" maxZ="-4108">
+				<node x="144136" y="-9196" />
+				<node x="150000" y="-8976" />
+				<node x="152976" y="-7172" />
+				<node x="144000" y="-5724" />
+			</territory>
+		</territories>
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_37">
+		<territories>
+			<territory name="aden_2417_37" minZ="-4588" maxZ="-4088">
+				<node x="140220" y="-12728" />
+				<node x="145432" y="-16692" />
+				<node x="147412" y="-12904" />
+				<node x="141500" y="-11720" />
+			</territory>
+		</territories>
+		<npc id="20678" count="5" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20679" count="4" respawnTime="95sec" /> <!-- Marsh Stalker -->
+	</spawn>
+	<spawn name="aden_2417_38">
+		<territories>
+			<territory name="aden_2417_38" minZ="-4616" maxZ="-4116">
+				<node x="140236" y="-12364" />
+				<node x="143932" y="-9160" />
+				<node x="143776" y="-6048" />
+				<node x="138448" y="-10932" />
+			</territory>
+		</territories>
+		<npc id="20678" count="2" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+		<npc id="20676" count="2" respawnTime="95sec" /> <!-- Judge of Marsh -->
+	</spawn>
+	<spawn name="aden_2417_39">
+		<territories>
+			<territory name="aden_2417_39" minZ="-4552" maxZ="-3952">
+				<node x="139488" y="-9656" />
+				<node x="138476" y="-7612" />
+				<node x="135752" y="-6804" />
+				<node x="133848" y="-8324" />
+				<node x="135240" y="-10796" />
+				<node x="137912" y="-10932" />
+			</territory>
+		</territories>
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_40">
+		<territories>
+			<territory name="aden_2417_40" minZ="-4576" maxZ="-4076">
+				<node x="153048" y="-12248" />
+				<node x="153824" y="-11132" />
+				<node x="153180" y="-7244" />
+				<node x="150388" y="-9088" />
+				<node x="150608" y="-12484" />
+			</territory>
+		</territories>
+		<npc id="20678" count="1" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+		<npc id="20676" count="1" respawnTime="95sec" /> <!-- Judge of Marsh -->
+	</spawn>
+	<spawn name="aden_2417_41">
+		<territories>
+			<territory name="aden_2417_41" minZ="-4584" maxZ="-4084">
+				<node x="147556" y="-12584" />
+				<node x="150272" y="-12336" />
+				<node x="150168" y="-9260" />
+				<node x="146192" y="-9312" />
+			</territory>
+		</territories>
+		<npc id="20678" count="2" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20677" count="1" respawnTime="95sec" /> <!-- Tulben -->
+		<npc id="20676" count="1" respawnTime="95sec" /> <!-- Judge of Marsh -->
+	</spawn>
+	<spawn name="aden_2417_42">
+		<territories>
+			<territory name="aden_2417_42" minZ="-4608" maxZ="-4108">
+				<node x="141692" y="-11556" />
+				<node x="147316" y="-12616" />
+				<node x="146024" y="-9336" />
+				<node x="144148" y="-9456" />
+			</territory>
+		</territories>
+		<npc id="20675" count="1" respawnTime="95sec" /> <!-- Tairim -->
+		<npc id="20677" count="2" respawnTime="95sec" /> <!-- Tulben -->
+	</spawn>
+	<spawn name="aden_2417_43">
+		<territories>
+			<territory name="aden_2417_43" minZ="-4644" maxZ="-3744">
+				<node x="153912" y="-11028" />
+				<node x="155880" y="-9820" />
+				<node x="154876" y="-4512" />
+				<node x="153176" y="-7020" />
+			</territory>
+		</territories>
+		<npc id="20678" count="2" respawnTime="95sec" /> <!-- Punishment of Undead -->
+		<npc id="20677" count="2" respawnTime="95sec" /> <!-- Tulben -->
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+	</spawn>
+	<spawn name="aden_2417_44">
+		<territories>
+			<territory name="aden_2417_44" minZ="-4252" maxZ="-3452">
+				<node x="153472" y="-14432" />
+				<node x="153868" y="-15100" />
+				<node x="155828" y="-12100" />
+				<node x="155036" y="-10896" />
+			</territory>
+		</territories>
+		<npc id="20677" count="3" respawnTime="95sec" /> <!-- Tulben -->
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+	</spawn>
+	<spawn name="aden_2417_45">
+		<territories>
+			<territory name="aden_2417_45" minZ="-4580" maxZ="-4080">
+				<node x="146720" y="-9612" />
+				<node x="150124" y="-9512" />
+				<node x="149380" y="-7932" />
+				<node x="142044" y="-7728" />
+			</territory>
+		</territories>
+		<npc id="20677" count="2" respawnTime="95sec" /> <!-- Tulben -->
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+	</spawn>
+	<spawn name="aden_2417_46">
+		<territories>
+			<territory name="aden_2417_46" minZ="-4584" maxZ="-4084">
+				<node x="146288" y="-9688" />
+				<node x="139716" y="-9500" />
+				<node x="141916" y="-7872" />
+			</territory>
+		</territories>
+		<npc id="20677" count="2" respawnTime="95sec" /> <!-- Tulben -->
+		<npc id="20675" count="2" respawnTime="95sec" /> <!-- Tairim -->
+	</spawn>
+	<spawn name="aden_2417_19_party">
+		<territories>
+			<territory name="aden_2417_19_party" minZ="-3696" maxZ="-3096">
+				<node x="150784" y="-21312" />
+				<node x="151856" y="-20304" />
+				<node x="152480" y="-16488" />
+				<node x="151016" y="-16532" />
+				<node x="149624" y="-18684" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_28_party">
+		<territories>
+			<territory name="aden_2417_28_party" minZ="-4536" maxZ="-3836">
+				<node x="139372" y="-16112" />
+				<node x="139740" y="-12616" />
+				<node x="137828" y="-11012" />
+				<node x="135448" y="-10876" />
+				<node x="135732" y="-12520" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_29_party">
+		<territories>
+			<territory name="aden_2417_29_party" minZ="-4536" maxZ="-3836">
+				<node x="140936" y="-5976" />
+				<node x="142084" y="-3240" />
+				<node x="139812" y="-2860" />
+				<node x="135920" y="-6732" />
+				<node x="138524" y="-7520" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_30_party">
+		<territories>
+			<territory name="aden_2417_30_party" minZ="-4368" maxZ="-3868">
+				<node x="146792" y="-5240" />
+				<node x="150068" y="-5936" />
+				<node x="151132" y="-2848" />
+				<node x="148272" y="-1808" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_31_party">
+		<territories>
+			<territory name="aden_2417_31_party" minZ="-4512" maxZ="-3812">
+				<node x="150096" y="-5944" />
+				<node x="153140" y="-6908" />
+				<node x="154892" y="-4272" />
+				<node x="151132" y="-2960" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_32_party">
+		<territories>
+			<territory name="aden_2417_32_party" minZ="-4564" maxZ="-4064">
+				<node x="139572" y="-16104" />
+				<node x="140728" y="-16928" />
+				<node x="146904" y="-18088" />
+				<node x="139920" y="-12792" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_33_party">
+		<territories>
+			<territory name="aden_2417_33_party" minZ="-4692" maxZ="-4092">
+				<node x="147076" y="-17808" />
+				<node x="150424" y="-12688" />
+				<node x="147712" y="-12816" />
+				<node x="145624" y="-16784" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_34_party">
+		<territories>
+			<territory name="aden_2417_34_party" minZ="-4588" maxZ="-3988">
+				<node x="139612" y="-9532" />
+				<node x="144004" y="-5576" />
+				<node x="142528" y="-5148" />
+				<node x="138680" y="-7700" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_35_party">
+		<territories>
+			<territory name="aden_2417_35_party" minZ="-4580" maxZ="-4030">
+				<node x="147160" y="-18072" />
+				<node x="151848" y="-14964" />
+				<node x="153188" y="-12460" />
+				<node x="150580" y="-12776" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_36_party">
+		<territories>
+			<territory name="aden_2417_36_party" minZ="-4608" maxZ="-4108">
+				<node x="144136" y="-9196" />
+				<node x="150000" y="-8976" />
+				<node x="152976" y="-7172" />
+				<node x="144000" y="-5724" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_37_party">
+		<territories>
+			<territory name="aden_2417_37_party" minZ="-4588" maxZ="-4088">
+				<node x="140220" y="-12728" />
+				<node x="145432" y="-16692" />
+				<node x="147412" y="-12904" />
+				<node x="141500" y="-11720" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_38_party">
+		<territories>
+			<territory name="aden_2417_38_party" minZ="-4616" maxZ="-4116">
+				<node x="140236" y="-12364" />
+				<node x="143932" y="-9160" />
+				<node x="143776" y="-6048" />
+				<node x="138448" y="-10932" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_39_party">
+		<territories>
+			<territory name="aden_2417_39_party" minZ="-4552" maxZ="-3952">
+				<node x="139488" y="-9656" />
+				<node x="138476" y="-7612" />
+				<node x="135752" y="-6804" />
+				<node x="133848" y="-8324" />
+				<node x="135240" y="-10796" />
+				<node x="137912" y="-10932" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_40_party">
+		<territories>
+			<territory name="aden_2417_40_party" minZ="-4576" maxZ="-4076">
+				<node x="153048" y="-12248" />
+				<node x="153824" y="-11132" />
+				<node x="153180" y="-7244" />
+				<node x="150388" y="-9088" />
+				<node x="150608" y="-12484" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_41_party">
+		<territories>
+			<territory name="aden_2417_41_party" minZ="-4584" maxZ="-4084">
+				<node x="147556" y="-12584" />
+				<node x="150272" y="-12336" />
+				<node x="150168" y="-9260" />
+				<node x="146192" y="-9312" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_42_party">
+		<territories>
+			<territory name="aden_2417_42_party" minZ="-4608" maxZ="-4108">
+				<node x="141692" y="-11556" />
+				<node x="147316" y="-12616" />
+				<node x="146024" y="-9336" />
+				<node x="144148" y="-9456" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_43_party">
+		<territories>
+			<territory name="aden_2417_43_party" minZ="-4644" maxZ="-3744">
+				<node x="153912" y="-11028" />
+				<node x="155880" y="-9820" />
+				<node x="154876" y="-4512" />
+				<node x="153176" y="-7020" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_45_party">
+		<territories>
+			<territory name="aden_2417_45_party" minZ="-4580" maxZ="-4080">
+				<node x="146720" y="-9612" />
+				<node x="150124" y="-9512" />
+				<node x="149380" y="-7932" />
+				<node x="142044" y="-7728" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+	<spawn name="aden_2417_46_party">
+		<territories>
+			<territory name="aden_2417_46_party" minZ="-4584" maxZ="-4084">
+				<node x="146288" y="-9688" />
+				<node x="139716" y="-9500" />
+				<node x="141916" y="-7872" />
+			</territory>
+		</territories>
+		<npc id="20773" count="1" respawnTime="270sec" /> <!-- Conjurer Bat Lord -->
+	</spawn>
+</list>

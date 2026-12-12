@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom fake player related configurations.
+ * This class loads all the custom fake player related configurations.<br>
+ * It provides access to settings used for managing simulated players in the game world.
  * @author Mobius
  */
 public class FakePlayersConfig
@@ -44,6 +45,11 @@ public class FakePlayersConfig
 	public static boolean FAKE_PLAYER_CAN_DROP_ITEMS;
 	public static boolean FAKE_PLAYER_CAN_PICKUP;
 	
+	/**
+	 * Loads the configuration settings for fake players.<br>
+	 * This method reads values from the {@code FAKE_PLAYERS_CONFIG_FILE}.<br>
+	 * It updates all static boolean fields in this class.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FAKE_PLAYERS_CONFIG_FILE);

@@ -33,7 +33,9 @@ import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Full Moon Festival<br>
+ * Manages the logic for the Chuseok Harvest Festival event.<br>
+ * This class handles the festival mechanics and activities for players.<br>
+ * It extends {@code LongTimeEvent} to manage its duration.
  * @URL https://l2central.info/main/events_and_promos/2090.html?lang=en
  * @author CostyKiller, Tanatos
  */
@@ -55,12 +57,25 @@ public class ChuseokHarvestFestival extends LongTimeEvent
 	private static final Location GIRAN_LOC = new Location(81115, 148769, -3464);
 	private static final Location RUNE_LOC = new Location(46000, -47746, -792);
 	
+	/**
+	 * Initializes the {@code ChuseokHarvestFestival} event.<br>
+	 * This constructor registers the required NPCs and talk IDs.
+	 */
 	private ChuseokHarvestFestival()
 	{
 		addStartNpc(MOON_CHILD, FULL_MOON);
 		addFirstTalkId(MOON_CHILD, FULL_MOON);
+		addVariableToClear(VITALITY_RUNE_VAR);
 	}
 	
+	/**
+	 * Handles specific interactions for the Chuseok Harvest Festival event.<br>
+	 * This method processes requests like getting tickets, buffs, or teleporting.
+	 * @param event The identifier of the action being performed.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -123,12 +138,26 @@ public class ChuseokHarvestFestival extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles logic when a player logs into the server.<br>
+	 * It checks if the event is currently active.<br>
+	 * If inactive, it removes specific skill effects from the {@code Player}.<br>
+	 * If active, it applies the {@code MOON_BLESSING} effect to the {@code Player}.
+	 * @param event The {@code OnPlayerLogin} event containing the {@code Player} data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -156,6 +185,12 @@ public class ChuseokHarvestFestival extends LongTimeEvent
 		MOON_BLESSING.getSkill().applyEffects(player, player);
 	}
 	
+	/**
+	 * This method handles logic when a player logs out.<br>
+	 * It checks if the {@code Player} is affected by the moon blessing skill.<br>
+	 * If they are, it removes that specific skill effect.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogout(OnPlayerLogout event)
@@ -172,6 +207,11 @@ public class ChuseokHarvestFestival extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ChuseokHarvestFestival} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new ChuseokHarvestFestival();

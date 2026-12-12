@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.actions.user;
 
@@ -34,11 +38,21 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
- * Social Action player action handler.
- * @author Nik
+ * This class handles social actions performed by players.<br>
+ * It manages interactions such as requesting to be a couple or other social behaviors.
+ * @author Nik, Mobius
  */
 public class SocialAction implements IActionUserHandler
 {
+	/**
+	 * Handles the execution of social actions for a {@code Player}.<br>
+	 * This method determines which social animation or interaction to trigger.<br>
+	 * It checks the option ID provided in the {@code ActionDataHolder}.
+	 * @param player The {@code Player} performing the action.
+	 * @param data The {@code ActionDataHolder} containing the specific action details.
+	 * @param ctrlPressed Indicates if the {@code Ctrl} key is currently held down.
+	 * @param shiftPressed Indicates if the {@code Shift} key is currently held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -77,15 +91,30 @@ public class SocialAction implements IActionUserHandler
 			case 18: // Couple Dance
 			{
 				useCoupleSocial(player, data.getOptionId());
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} can perform a social action.<br>
+	 * It prevents the action if the player is currently fishing.<br>
+	 * If allowed, it broadcasts the action and notifies any active listeners.
+	 * @param player The {@code Player} attempting to use the social action.
+	 * @param id The unique identifier for the specific social action.
+	 * @return {@code true} if the action was processed successfully, or {@code false} if blocked by fishing.
+	 */
 	private boolean useSocial(Player player, int id)
 	{
 		if (player.isFishing())
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_DO_THAT_WHILE_FISHING_3);
+			return false;
+		}
+		
+		// Social actions are impossible while riding.
+		if (player.isMounted())
+		{
 			return false;
 		}
 		
@@ -103,6 +132,11 @@ public class SocialAction implements IActionUserHandler
 		return true;
 	}
 	
+	/**
+	 * Sends a denial message to the player.<br>
+	 * Responds to the current transaction for the {@code Player}.
+	 * @param player The {@code Player} who was denied the action.
+	 */
 	private void scheduleDeny(Player player)
 	{
 		if (player != null)
@@ -112,6 +146,13 @@ public class SocialAction implements IActionUserHandler
 		}
 	}
 	
+	/**
+	 * Handles the logic for initiating a couple social action with another player.<br>
+	 * It validates distances, combat states, and various activity restrictions for both players.<br>
+	 * If all conditions are met, it links the players and sends a request packet to the partner.
+	 * @param player The {@code Player} who is initiating the action.
+	 * @param id The unique identifier for the social action.
+	 */
 	private void useCoupleSocial(Player player, int id)
 	{
 		if (player == null)

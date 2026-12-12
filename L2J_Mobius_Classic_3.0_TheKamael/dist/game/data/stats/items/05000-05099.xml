@@ -13,6 +13,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5001" name="Recipe: Lance (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a Lance. Requires Create Item Lv. 7. The success rate is 60%. -->
@@ -27,6 +28,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5002" name="Recipe: Deadman's Glory (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Deadman's Glory. Requires Create Item Lv. 7. The success rate is 60%. -->
@@ -41,6 +43,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5003" name="Recipe: Art of Battle Axe (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Art of Battle Axe. Requires Create Item Lv. 7. The success rate is 60%. -->
@@ -55,6 +58,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5004" name="Recipe: Staff of Evil Spirits (60%)" type="EtcItem">
 		<!-- For Dwarves only. Requires Create Item Lv. 7. The success rate is 60%. -->
@@ -69,6 +73,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5005" name="Recipe: Demon's Dagger (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Demon's Dagger. Requires Create Item Lv. 7. The success rate is 60%. -->
@@ -83,6 +88,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5006" name="Recipe: Bellion Cestus (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Bellion Cestus. Requires Create Item Lv. 7. The success rate is 60%. -->
@@ -97,6 +103,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5007" name="Recipe: Bow of Peril (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a Bow of Peril. Requires Create Item Lv. 7. The success rate is 60%. -->
@@ -111,6 +118,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5008" name="Recipe: Pata (60%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a Pata. Requires Create Item Lv. 6. The success rate is 60%. -->
@@ -125,6 +133,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5009" name="Trophy of Alliance" type="EtcItem">
 		<!-- Required for Clan Hall wars. -->
@@ -136,6 +145,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5010" name="Echo Crystal - Theme of Victory" type="EtcItem">
 		<!-- Echo crystal that plays the theme music of victory. Will work once and then disappear. -->
@@ -149,6 +159,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2066" level="1" /> <!-- Item - Theme Sound Crystal -->
 		</skills>
@@ -165,6 +176,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5012" name="Leikan's Note" type="EtcItem">
 		<!-- Letter received from Guard Leikan. Take it to Piotur at the farm east of the Orc Barracks. -->
@@ -175,6 +187,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5013" name="Spellbook: Elemental Assault" type="EtcItem">
 		<!-- Spellbook needed to learn Elemental Assault. Used by Sorcerers and Spellsingers. Required level: 72 -->
@@ -185,6 +198,7 @@
 		<set name="price" val="7200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5014" name="Spellbook: Elemental Symphony" type="EtcItem">
 		<!-- Spellbook needed to learn Elemental Symphony. Used by Spellsingers. Required level: 72 -->
@@ -195,6 +209,7 @@
 		<set name="price" val="7200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5015" name="Spellbook: Elemental Storm" type="EtcItem">
 		<!-- Spellbook needed to learn Elemental Storm. Used by Spellhowlers. Required level: 72 -->
@@ -205,5 +220,6 @@
 		<set name="price" val="7200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

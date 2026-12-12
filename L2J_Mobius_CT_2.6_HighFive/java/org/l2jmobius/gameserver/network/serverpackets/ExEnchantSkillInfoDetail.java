@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides detailed information about a specific enchantment skill.<br>
+ * It is used to send comprehensive data regarding the {@code EnchantSkillType} to the client.
  * @author KenM
  */
 public class ExEnchantSkillInfoDetail extends ServerPacket
@@ -50,6 +52,14 @@ public class ExEnchantSkillInfoDetail extends ServerPacket
 	private int _sp;
 	private final int _adenacount;
 	
+	/**
+	 * Creates a new {@code ExEnchantSkillInfoDetail} packet for a specific enchantment.<br>
+	 * This constructor calculates the costs and requirements based on the provided skill data.
+	 * @param type The type of enchantment to perform.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @param ply The {@code Player} instance used to calculate specific rates.
+	 */
 	public ExEnchantSkillInfoDetail(int type, int skillId, int skillLevel, Player ply)
 	{
 		final EnchantSkillLearn enchantLearn = EnchantSkillGroupsData.getInstance().getSkillEnchantmentBySkillId(skillId);

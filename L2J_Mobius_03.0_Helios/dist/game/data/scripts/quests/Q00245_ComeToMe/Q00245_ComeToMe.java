@@ -28,9 +28,9 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.Mentee;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.managers.MentorManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
@@ -109,11 +109,11 @@ public class Q00245_ComeToMe extends Quest
 		{
 			return event;
 		}
-		else if (event.equals("30847-04.htm"))
+		else if (event.equals("30847-04.htm") && qs.isCreated() && player.isMentee() && player.isAcademyMember())
 		{
 			qs.startQuest();
 		}
-		else if (event.equals("30847-07.htm"))
+		else if (event.equals("30847-07.htm") && qs.isCond(2) && hasQuestItems(player, FLAME_ASHES))
 		{
 			qs.set("talk", "1");
 			takeItems(player, FLAME_ASHES, -1);
@@ -207,7 +207,7 @@ public class Q00245_ComeToMe extends Quest
 								htmltext = getNoQuestLevelRewardMsg(player);
 							}
 							
-							qs.exitQuest(QuestType.ONE_TIME, true);
+							qs.exitQuest(QuestFinishType.ONE_TIME, true);
 							break;
 						}
 					}

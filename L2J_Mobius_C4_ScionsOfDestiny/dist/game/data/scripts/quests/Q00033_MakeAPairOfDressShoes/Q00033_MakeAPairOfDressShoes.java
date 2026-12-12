@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00037_MakeFormalWear.Q00037_MakeFormalWear;
 
+/**
+ * Make a Pair of Dress Shoes (33)
+ */
 public class Q00033_MakeAPairOfDressShoes extends Quest
 {
 	// NPCs
@@ -64,21 +67,41 @@ public class Q00033_MakeAPairOfDressShoes extends Quest
 		{
 			case "30838-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31520-1.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "30838-3.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "30838-5.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, LEATHER) >= 200) && (getQuestItemsCount(player, THREAD) >= 600) && (getQuestItemsCount(player, ADENA) >= 200000))
 				{
 					st.setCond(4, true);
@@ -94,6 +117,11 @@ public class Q00033_MakeAPairOfDressShoes extends Quest
 			}
 			case "30164-1.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				if (getQuestItemsCount(player, ADENA) >= 300000)
 				{
 					st.setCond(5, true);
@@ -107,6 +135,11 @@ public class Q00033_MakeAPairOfDressShoes extends Quest
 			}
 			case "30838-7.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				giveItems(player, DRESS_SHOES_BOX, 1);
 				st.exitQuest(false, true);
 				break;

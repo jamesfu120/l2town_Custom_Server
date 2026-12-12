@@ -29,10 +29,12 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Gather the Flames (617)
+ */
 public class Q00617_GatherTheFlames extends Quest
 {
 	// NPCs
-	private static final int HILDA = 31271;
 	private static final int VULCAN = 31539;
 	
 	// Items
@@ -46,8 +48,8 @@ public class Q00617_GatherTheFlames extends Quest
 		CHANCES.put(21653, 510000);
 		CHANCES.put(21387, 530000);
 		CHANCES.put(21655, 530000);
-		CHANCES.put(21390, 560000);
-		CHANCES.put(21656, 690000);
+		CHANCES.put(21390, 690000);
+		CHANCES.put(21656, 560000);
 		CHANCES.put(21389, 550000);
 		CHANCES.put(21388, 530000);
 		CHANCES.put(21383, 510000);
@@ -89,76 +91,78 @@ public class Q00617_GatherTheFlames extends Quest
 	{
 		super(617, "Gather the Flames");
 		registerQuestItems(TORCH);
-		addStartNpc(VULCAN, HILDA);
-		addTalkId(VULCAN, HILDA);
+		addStartNpc(VULCAN);
+		addTalkId(VULCAN);
 		addKillId(CHANCES.keySet());
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState st = getQuestState(player, false);
 		if (st == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("31539-03.htm") || event.equals("31271-03.htm"))
+		switch (event)
 		{
-			st.startQuest();
-		}
-		else if (event.equals("31539-05.htm"))
-		{
-			if (getQuestItemsCount(player, TORCH) >= 1000)
+			case "31539-03.htm":
 			{
-				htmltext = "31539-07.htm";
+				if (!st.isCreated() || (player.getLevel() < 74))
+				{
+					return null;
+				}
+				
+				st.startQuest();
+				return event;
+			}
+			case "31539-05.htm":
+			{
+				if (!st.isStarted() || (getQuestItemsCount(player, TORCH) < 1000))
+				{
+					return null;
+				}
+				
 				takeItems(player, TORCH, 1000);
 				giveItems(player, getRandomEntry(REWARD), 1);
+				return "31539-07.htm";
+			}
+			case "31539-08.htm":
+			{
+				if (!st.isStarted())
+				{
+					return null;
+				}
+				
+				takeItems(player, TORCH, -1);
+				st.exitQuest(true, true);
+				return event;
+			}
+			case "31539-06.htm":
+			{
+				return event;
 			}
 		}
-		else if (event.equals("31539-08.htm"))
-		{
-			takeItems(player, TORCH, -1);
-			st.exitQuest(true, true);
-		}
 		
-		return htmltext;
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
 		final QuestState st = getQuestState(player, true);
-		
-		switch (st.getState())
+		if (st.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = npc.getId() + ((player.getLevel() >= 74) ? "-01.htm" : "-02.htm");
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (npc.getId())
-				{
-					case VULCAN:
-					{
-						htmltext = (getQuestItemsCount(player, TORCH) >= 1000) ? "31539-04.htm" : "31539-05.htm";
-						break;
-					}
-					case HILDA:
-					{
-						htmltext = "31271-04.htm";
-						break;
-					}
-				}
-				break;
-			}
+			return (player.getLevel() >= 74) ? "31539-01.htm" : "31539-02.htm";
 		}
 		
-		return htmltext;
+		if (st.isStarted())
+		{
+			return (getQuestItemsCount(player, TORCH) >= 1000) ? "31539-04.htm" : "31539-05.htm";
+		}
+		
+		return getNoQuestMsg(player);
 	}
 	
 	@Override

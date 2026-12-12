@@ -18,11 +18,13 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.data.xml.EnchantSkillGroupsData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.EnchantSkillLearn;
 import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfoDetail;
 
 /**
- * Format (ch) ddd c: (id) 0xD0 h: (subid) 0x31 d: type d: skill id d: skill level
+ * This packet is sent by the client to request detailed information about an enchanted skill.<br>
+ * It allows the server to provide specific data regarding {@code SkillEnchantType} details.
  * @author -Wooden-
  */
 public class RequestExEnchantSkillInfoDetail extends ClientPacket
@@ -54,52 +56,60 @@ public class RequestExEnchantSkillInfoDetail extends ClientPacket
 		}
 		
 		int reqskillLevel = -2;
-		if ((_type == 0) || (_type == 1))
+		switch (_type)
 		{
-			reqskillLevel = _skillLevel - 1; // enchant
-		}
-		else if (_type == 2)
-		{
-			reqskillLevel = _skillLevel + 1; // untrain
-		}
-		else if (_type == 3)
-		{
-			reqskillLevel = _skillLevel; // change route
+			case 0:
+			case 1:
+			{
+				reqskillLevel = _skillLevel - 1; // Enchant.
+				break;
+			}
+			case 2:
+			{
+				reqskillLevel = _skillLevel + 1; // Untrain.
+				break;
+			}
+			case 3:
+			{
+				reqskillLevel = _skillLevel; // Change route.
+				break;
+			}
 		}
 		
-		final int playerskillLevel = player.getSkillLevel(_skillId);
+		final Skill known = player.getKnownSkill(_skillId);
+		final int playerskillLevel = known == null ? 0 : (known.getSubLevel() > 0 ? known.getSubLevel() : known.getLevel());
 		
-		// does not have such skill
+		// Does not have such skill.
 		if (playerskillLevel == 0)
 		{
 			return;
 		}
 		
-		// if reqlevel is 100,200,.. check base skill level enchant
+		// If reqlevel is 100,200,.. check base skill level enchant.
 		if ((reqskillLevel % 100) == 0)
 		{
 			final EnchantSkillLearn esl = EnchantSkillGroupsData.getInstance().getSkillEnchantmentBySkillId(_skillId);
 			if (esl != null)
 			{
-				// if player does not have min level to enchant
+				// If player does not have min level to enchant.
 				if (playerskillLevel != esl.getBaseLevel())
 				{
 					return;
 				}
 			}
-			// enchant data does not exist?
+			// Enchant data does not exist?
 			else
 			{
 				return;
 			}
 		}
-		// change route is different skill level but same enchant
+		// Change route is different skill level but same enchant.
 		else if ((playerskillLevel != reqskillLevel) && (_type == 3) && ((playerskillLevel % 100) != (_skillLevel % 100)))
 		{
 			return;
 		}
 		
-		// send skill enchantment detail
+		// Send skill enchantment detail.
 		player.sendPacket(new ExEnchantSkillInfoDetail(_type, _skillId, _skillLevel, player));
 	}
 }

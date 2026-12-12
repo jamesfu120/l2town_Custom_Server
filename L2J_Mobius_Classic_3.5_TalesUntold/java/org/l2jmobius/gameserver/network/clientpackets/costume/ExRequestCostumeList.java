@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.costume.ExSendCostumeListFull;
 
 /**
+ * This packet is sent by the client to request a list of available costumes.<br>
+ * The server responds with the full costume data using {@code ExSendCostumeListFull}.
  * @author JoeAlisson
  */
 public class ExRequestCostumeList extends ClientPacket

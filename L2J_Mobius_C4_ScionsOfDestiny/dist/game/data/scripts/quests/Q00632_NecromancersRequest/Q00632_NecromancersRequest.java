@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Necromancer's Request (632)
+ */
 public class Q00632_NecromancersRequest extends Quest
 {
 	// Monsters
@@ -70,7 +73,7 @@ public class Q00632_NecromancersRequest extends Quest
 	public Q00632_NecromancersRequest()
 	{
 		super(632, "Necromancer's Request");
-		registerQuestItems(VAMPIRE_HEART, ZOMBIE_BRAIN);
+		registerQuestItems(VAMPIRE_HEART);
 		addStartNpc(31522); // Mysterious Wizard
 		addTalkId(31522);
 		addKillId(VAMPIRES);
@@ -87,7 +90,7 @@ public class Q00632_NecromancersRequest extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31522-03.htm"))
+		if (event.equals("31522-03.htm") && st.isCreated() && (player.getLevel() >= 63))
 		{
 			st.startQuest();
 		}
@@ -104,7 +107,7 @@ public class Q00632_NecromancersRequest extends Quest
 				htmltext = "31522-09.htm";
 			}
 		}
-		else if (event.equals("31522-08.htm"))
+		else if (event.equals("31522-08.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets.luckygame;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request information about starting a {@code LuckyGame}.<br>
+ * It allows the server to provide necessary data for initializing the game session.
  * @author Sdw
  */
 public class RequestLuckyGameStartInfo extends ClientPacket

@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Dream Maker event AI.
+ * This class handles the artificial intelligence for the {@code DreamMaker} event.<br>
+ * It manages the behaviors and actions of the event entity during its active period.
  * @author CostyKiller
  */
 public class DreamMaker extends LongTimeEvent
@@ -53,13 +54,26 @@ public class DreamMaker extends LongTimeEvent
 		new SkillHolder(34035, 2), // Luck's Kindness
 	};
 	
+	/**
+	 * Private constructor for the {@code DreamMaker} class.<br>
+	 * This constructor initializes the event by registering required NPCs and talk IDs.
+	 */
 	private DreamMaker()
 	{
 		addStartNpc(MOO_COW);
 		addFirstTalkId(MOO_COW);
 		addTalkId(MOO_COW);
+		addVariableToClear("DREAM_MAKER_GIFT_RECEIVED", "DREAM_MAKER_GIFT_EXCHANGED", "DREAM_MAKER_BUFF_DELAY");
 	}
 	
+	/**
+	 * Handles specific event logic for the Dream Maker NPC.<br>
+	 * It processes requests for gifts, item exchanges, and buffs based on player requirements.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML text file path to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -179,15 +193,24 @@ public class DreamMaker extends LongTimeEvent
 				{
 					htmltext = "34590-buff-no-level.htm";
 				}
-				else if ((player.getVariables().getLong("DREAM_MAKER_BUFF_DELAY", 0) > 0) && (player.getVariables().getLong("DREAM_MAKER_BUFF_DELAY", 0) <= (System.currentTimeMillis() + 86400000)))
-				{
-					htmltext = "34590-buff-already-received.htm";
-				}
 				else
 				{
-					SkillCaster.triggerCast(npc, player, getRandomEntry(BUFFS).getSkill());
-					player.getVariables().set("DREAM_MAKER_BUFF_DELAY", System.currentTimeMillis());
-					htmltext = "34590-buff-received.htm";
+					final long dreamMakerBuffDelay = player.getVariables().getLong("DREAM_MAKER_BUFF_DELAY", 0);
+					if ((dreamMakerBuffDelay > 0) && ((dreamMakerBuffDelay + 86400000) >= System.currentTimeMillis()))
+					{
+						final long remainingTime = ((dreamMakerBuffDelay + 86400000) - System.currentTimeMillis()) / 1000;
+						final long hours = remainingTime / 3600;
+						final long minutes = (remainingTime % 3600) / 60;
+						final long seconds = remainingTime % 60;
+						player.sendMessage("You can get the buff again in: " + hours + "h " + minutes + "m " + seconds + "s.");
+						htmltext = "34590-buff-already-received.htm";
+					}
+					else
+					{
+						SkillCaster.triggerCast(npc, player, getRandomEntry(BUFFS).getSkill());
+						player.getVariables().set("DREAM_MAKER_BUFF_DELAY", System.currentTimeMillis());
+						htmltext = "34590-buff-received.htm";
+					}
 				}
 				break;
 			}
@@ -214,12 +237,24 @@ public class DreamMaker extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic for when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code DreamMaker} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DreamMaker();

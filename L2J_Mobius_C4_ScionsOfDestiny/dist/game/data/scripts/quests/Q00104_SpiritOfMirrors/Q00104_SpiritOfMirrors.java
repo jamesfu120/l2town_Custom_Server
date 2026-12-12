@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Spirit of Mirrors (104)
+ */
 public class Q00104_SpiritOfMirrors extends Quest
 {
 	// NPCs
@@ -78,7 +81,7 @@ public class Q00104_SpiritOfMirrors extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30017-03.htm"))
+		if (event.equals("30017-03.htm") && st.isCreated() && (player.getRace() == Race.HUMAN) && (player.getLevel() >= 10))
 		{
 			st.startQuest();
 			giveItems(player, GALLINS_OAK_WAND, 1);

@@ -38,7 +38,7 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
@@ -124,7 +124,8 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<trait>PSYCHIC</trait>
+		<magicLevel>99</magicLevel>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Compelling" />
 			<effect name="BlockControl" />
@@ -203,11 +204,9 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -273,17 +272,14 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>50</BLEED>
-				<POISON>50</POISON>
+				<INFECTION>50</INFECTION>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_ALIGNMENT;ARMOR_UNHOLY;DANCE_OF_LIGHT;SONG_OF_INVOCATION;RESIST_BLEEDING</dispel>
@@ -339,18 +335,16 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<DERANGEMENT>50</DERANGEMENT>
-				<SLEEP>50</SLEEP>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<CONFUSION>50</CONFUSION>
+				<STUPOR>50</STUPOR>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_PROTECTION;RESIST_DEBUFF_DISPEL</dispel>
@@ -464,7 +458,8 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>696</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>252</mpConsume>
+		<mpConsume>224</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<effects>
 			<effect name="ReuseSkillById">
 				<skillId>10509</skillId> <!-- Heart Breaker -->
@@ -544,6 +539,7 @@
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -582,7 +578,8 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>89</magicLevel>
-		<mpConsume>916</mpConsume>
+		<mpConsume>734</mpConsume>
+		<mpInitialConsume>182</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -765,36 +762,11 @@
 		<targetType>SELF</targetType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">10</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
-				</SHOCK>
-				<PARALYZE>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</PARALYZE>
-				<DERANGEMENT>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</DERANGEMENT>
-				<AIRBIND>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</AIRBIND>
-				<KNOCKBACK>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</KNOCKBACK>
-				<KNOCKDOWN>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</KNOCKDOWN>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1308,20 +1280,21 @@
 		<!-- Level 11: Wields the burning chain to draw nearby enemies to you with 25044 power. Ignites them for 10 seconds Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<icon>icon.skill19556</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
-		<abnormalLevel>5</abnormalLevel>
-		<abnormalTime>10</abnormalTime>
-		<abnormalType>STUN</abnormalType>
-		<activateRate>80</activateRate>
+		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
-		<affectScope>POINT_BLANK</affectScope>
+		<affectScope>RANGE</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>600</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-20000</effectPoint>
+		<effectRange>1100</effectRange>
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
@@ -1341,20 +1314,20 @@
 			<value level="11">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">159</value>
-			<value level="2">162</value>
-			<value level="3">167</value>
-			<value level="4">173</value>
-			<value level="5">179</value>
-			<value level="6">184</value>
-			<value level="7">190</value>
-			<value level="8">196</value>
-			<value level="9">202</value>
-			<value level="10">206</value>
-			<value level="11">210</value>
+			<value level="1">166</value>
+			<value level="2">173</value>
+			<value level="3">179</value>
+			<value level="4">185</value>
+			<value level="5">191</value>
+			<value level="6">197</value>
+			<value level="7">199</value>
+			<value level="8">201</value>
+			<value level="9">203</value>
+			<value level="10">205</value>
+			<value level="11">207</value>
 		</mpConsume>
 		<reuseDelay>45000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1383,6 +1356,11 @@
 					<value level="11">25044</value>
 				</power>
 			</effect>
+			<effect name="CallSkill">
+				<skillId>11139</skillId> <!-- Ignite -->
+				<skillLevel>1</skillLevel>
+				<skillLevelScaleTo>5</skillLevelScaleTo>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="19553" toLevel="7" name="Revenging Thorn">
@@ -1394,15 +1372,15 @@
 		<!-- Level 6: Attacks nearby enemies with thorns with 58921 power pulling them to you. Recovers 5% HP. If cast while Grand Fortress Lv. 5 is active, the skill has increased power and range. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<!-- Level 7: Attacks nearby enemies with thorns with 61439 power pulling them to you. Recovers 5% HP. If cast while Grand Fortress Lv. 5 is active, the skill has increased power and range. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<icon>icon.skill19553</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
-		<affectLimit>10-10</affectLimit>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>300</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<coolTime>500</coolTime>
@@ -1430,7 +1408,7 @@
 			<value level="7">57</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1455,6 +1433,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -1471,15 +1450,16 @@
 		<!-- Level 6: Attacks nearby enemies with thorns with 49840 power pulling them to you. Recovers 10% HP. If cast while Grand Fortress Lv. 5 is active, the skill has increased power and range. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<!-- Level 7: Attacks nearby enemies with thorns with 51970 power pulling them to you. Recovers 10% HP. If cast while Grand Fortress Lv. 5 is active, the skill has increased power and range. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<icon>icon.skill19553</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>10-10</affectLimit>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>500</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<coolTime>500</coolTime>
@@ -1507,7 +1487,7 @@
 			<value level="7">57</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1532,6 +1512,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -1548,12 +1529,12 @@
 		<!-- Level 6: Creates a cyclone that pulls nearby enemies to you with 69941 power. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<!-- Level 7: Creates a cyclone that pulls nearby enemies to you with 73087 power. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<icon>icon.skill19554</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
-		<affectLimit>10-10</affectLimit>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
@@ -1584,7 +1565,7 @@
 			<value level="7">57</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1609,6 +1590,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 	</skill>
 	<skill id="19556" toLevel="7" name="Inhale Soul">
@@ -1622,11 +1604,14 @@
 		<icon>icon.skill19555</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalTime>5</abnormalTime>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>300</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
 		<coolTime>500</coolTime>
@@ -1655,7 +1640,7 @@
 			<value level="7">57</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1668,6 +1653,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">49310</value>
@@ -1686,6 +1672,10 @@
 		<icon>icon.skill19555</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>STUN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -1711,7 +1701,7 @@
 			<value level="4">51</value>
 			<value level="5">53</value>
 		</mpConsume>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1724,6 +1714,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">35222</value>
@@ -1770,16 +1761,9 @@
 			<value level="6">107</value>
 			<value level="7">109</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">40</value>
-			<value level="2">44</value>
-			<value level="3">48</value>
-			<value level="4">51</value>
-			<value level="5">53</value>
-			<value level="6">55</value>
-			<value level="7">57</value>
-		</mpConsume>
+		<mpConsume>185</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1829,12 +1813,12 @@
 		<!-- Level 10: Swings the black thorn chain to attack the target and nearby enemies with 23966 power pulling them to you. Restores 10% HP. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<!-- Level 11: Swings the black thorn chain to attack the target and nearby enemies with 25044 power pulling them to you. Restores 10% HP. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<icon>icon.skill19557</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
-		<affectLimit>10-10</affectLimit>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>600</affectRange>
@@ -1866,21 +1850,21 @@
 			<value level="11">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">40</value>
-			<value level="2">44</value>
-			<value level="3">48</value>
-			<value level="4">51</value>
-			<value level="5">53</value>
-			<value level="6">55</value>
-			<value level="7">57</value>
-			<value level="8">57</value>
-			<value level="9">57</value>
-			<value level="10">57</value>
-			<value level="11">57</value>
+			<value level="1">166</value>
+			<value level="2">173</value>
+			<value level="3">179</value>
+			<value level="4">185</value>
+			<value level="5">191</value>
+			<value level="6">197</value>
+			<value level="7">199</value>
+			<value level="8">201</value>
+			<value level="9">203</value>
+			<value level="10">205</value>
+			<value level="11">207</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>45000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1909,6 +1893,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -2032,6 +2017,10 @@
 		<icon>icon.skill19559</icon>
 		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -2073,7 +2062,7 @@
 			<value level="11">207</value>
 		</mpConsume>
 		<reuseDelay>45000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2086,6 +2075,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">15166</value>
@@ -2204,6 +2194,7 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<reuseDelay>10000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>30</amount>
@@ -2344,12 +2335,12 @@
 		<!-- Level 10: Summons a huge wave that attacks the target and nearby enemies with 23966 power pulling them to you. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<!-- Level 11: Summons a huge wave that attacks the target and nearby enemies with 25044 power pulling them to you. Requires a sword or a blunt weapon. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
 		<icon>icon.skill19558</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
-		<affectLimit>10-10</affectLimit>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>600</affectRange>
@@ -2381,21 +2372,21 @@
 			<value level="11">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">40</value>
-			<value level="2">44</value>
-			<value level="3">48</value>
-			<value level="4">51</value>
-			<value level="5">53</value>
-			<value level="6">55</value>
-			<value level="7">57</value>
-			<value level="8">57</value>
-			<value level="9">57</value>
-			<value level="10">57</value>
-			<value level="11">57</value>
+			<value level="1">166</value>
+			<value level="2">173</value>
+			<value level="3">179</value>
+			<value level="4">185</value>
+			<value level="5">191</value>
+			<value level="6">197</value>
+			<value level="7">199</value>
+			<value level="8">201</value>
+			<value level="9">203</value>
+			<value level="10">205</value>
+			<value level="11">207</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>45000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2425,6 +2416,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 	</skill>
 	<skill id="19568" toLevel="1" name="Nine Aegis">
@@ -2458,12 +2450,10 @@
 				<amount>25</amount>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 				<BOW>50</BOW>
 				<CROSSBOW>50</CROSSBOW>
 				<TWOHANDCROSSBOW>50</TWOHANDCROSSBOW>
-				<DERANGEMENT>50</DERANGEMENT>
 			</effect>
 			<effect name="TransferDamageToPlayer">
 				<amount>25</amount>
@@ -2816,6 +2806,7 @@
 		</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -2884,8 +2875,9 @@
 		<basicProperty>MAGIC</basicProperty>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
@@ -2984,6 +2976,22 @@
 		<activateRate>30</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">86</value>
+			<value level="3">88</value>
+			<value level="4">90</value>
+			<value level="5">92</value>
+			<value level="6">94</value>
+			<value level="7">96</value>
+			<value level="8">98</value>
+			<value level="9">101</value>
+			<value level="10">103</value>
+			<value level="11">105</value>
+			<value level="12">107</value>
+			<value level="13">109</value>
+		</magicLevel>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockSkill">
 				<magicTypes>0;1;2;3;4;5;7;22;</magicTypes>
@@ -2999,6 +3007,7 @@
 		<abnormalTime>7</abnormalTime>
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDefence">

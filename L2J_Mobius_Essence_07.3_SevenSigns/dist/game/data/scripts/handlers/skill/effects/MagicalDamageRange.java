@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Magical damage effect implementation.
+ * This class handles the application of magical damage over a specific range.<br>
+ * It serves as an implementation of {@code AbstractEffect} for skill-based magic damage.
  * @author Adry_85
  */
 public class MagicalDamageRange extends AbstractEffect
@@ -35,6 +36,12 @@ public class MagicalDamageRange extends AbstractEffect
 	private final double _power;
 	private final double _shieldDefPercent;
 	
+	/**
+	 * Creates a new instance of {@code MagicalDamageRange}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts the required power and shield defense percentages.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MagicalDamageRange(StatSet params)
 	{
 		_power = params.getDouble("power");
@@ -46,24 +53,51 @@ public class MagicalDamageRange extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the magical damage effect successfully hits the target.<br>
+	 * It checks if the {@code effected} creature fails to evade the attack.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MAGICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if this effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant magical damage effect to a target.<br>
+	 * This method calculates damage based on magic defense and shield stats.<br>
+	 * It also handles special cases like fake death and spirit shots.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -92,8 +126,9 @@ public class MagicalDamageRange extends AbstractEffect
 		
 		if (mDef != -1)
 		{
-			final boolean sps = skill.useSpiritShot() && effector.isChargedShot(ShotType.SPIRITSHOTS);
-			final boolean bss = skill.useSpiritShot() && effector.isChargedShot(ShotType.BLESSED_SPIRITSHOTS);
+			final boolean spiritShot = skill.useSpiritShot();
+			final boolean sps = spiritShot && effector.isChargedShot(ShotType.SPIRITSHOTS);
+			final boolean bss = spiritShot && effector.isChargedShot(ShotType.BLESSED_SPIRITSHOTS);
 			
 			damage = Formulas.calcMagicDam(effector, effected, skill, effector.getMAtk(), _power, mDef, sps, bss, mcrit);
 		}

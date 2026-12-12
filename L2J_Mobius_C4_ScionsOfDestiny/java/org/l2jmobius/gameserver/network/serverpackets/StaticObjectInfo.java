@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a packet sent to the client containing information about a {@code StaticObject}.<br>
+ * It is used to synchronize the state and properties of static world objects with the game client.
  * @author KenM
  */
 public class StaticObjectInfo extends ServerPacket
@@ -30,12 +32,24 @@ public class StaticObjectInfo extends ServerPacket
 	private final int _staticObjectId;
 	private final int _objectId;
 	
+	/**
+	 * Creates a new {@code StaticObjectInfo} packet from a {@code StaticObject}.<br>
+	 * This constructor initializes the packet with default values.<br>
+	 * It extracts the ID and mesh index from the provided object.
+	 * @param staticObject The {@code StaticObject} to use for initialization.
+	 */
 	public StaticObjectInfo(StaticObject staticObject)
 	{
 		_staticObjectId = staticObject.getId();
 		_objectId = staticObject.getObjectId();
 	}
 	
+	/**
+	 * Creates a new {@code StaticObjectInfo} object from a {@code Door}.<br>
+	 * This constructor determines the correct static object ID based on the door's properties.<br>
+	 * It checks if the door is in a peace zone or if it is a wall.
+	 * @param door The {@code Door} instance to use for creating the packet.
+	 */
 	public StaticObjectInfo(Door door)
 	{
 		_staticObjectId = door.getId();

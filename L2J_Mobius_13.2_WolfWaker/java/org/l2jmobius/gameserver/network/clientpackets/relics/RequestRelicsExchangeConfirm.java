@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsExchangeCon
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsPointInfo;
 
 /**
+ * This packet is sent by the client to confirm a relic exchange request.<br>
+ * It allows the server to finalize the transaction between players.
  * @author CostyKiller
  */
 public class RequestRelicsExchangeConfirm extends ClientPacket

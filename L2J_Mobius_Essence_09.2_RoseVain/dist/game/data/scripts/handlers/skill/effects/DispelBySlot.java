@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dispel By Slot effect implementation.
+ * This class handles the {@code DispelBySlot} effect.<br>
+ * It removes specific effects from a target based on their assigned slot.
  * @author Gnacik, Zoey76, Adry_85
  */
 public class DispelBySlot extends AbstractEffect
@@ -37,6 +38,12 @@ public class DispelBySlot extends AbstractEffect
 	private final String _dispel;
 	private final Map<AbnormalType, Short> _dispelAbnormals;
 	
+	/**
+	 * Creates a new {@code DispelBySlot} effect instance.<br>
+	 * This constructor initializes the dispel settings from a {@code StatSet}.<br>
+	 * It parses the required abnormal types and their stack counts.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public DispelBySlot(StatSet params)
 	{
 		_dispel = params.getString("dispel");
@@ -55,18 +62,37 @@ public class DispelBySlot extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Returns the type of effect associated with this instance.<br>
+	 * This method identifies the specific {@code EffectType} for the dispel logic.
+	 * @return The {@code EffectType} constant representing a slot-based dispel.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DISPEL_BY_SLOT;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a dispel action.<br>
+	 * This method removes specific abnormal effects from the target creature.<br>
+	 * It also handles stopping transformations if they match the criteria.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

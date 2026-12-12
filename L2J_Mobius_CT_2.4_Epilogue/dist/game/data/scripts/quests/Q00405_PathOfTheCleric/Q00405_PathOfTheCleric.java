@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00405_PathOfTheCleric;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Cleric (405)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00405_PathOfTheCleric extends Quest
 {
@@ -91,44 +95,33 @@ public class Q00405_PathOfTheCleric extends Quest
 					{
 						if (hasQuestItems(player, MARK_OF_FAITH))
 						{
-							htmltext = "30022-04.htm";
+							htmltext = "gigon_q0405_04.htm";
 						}
 						else
 						{
 							qs.startQuest();
 							giveItems(player, LETTER_OF_ORDER_1ST, 1);
-							htmltext = "30022-05.htm";
+							htmltext = "gigon_q0405_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30022-03.htm";
+						htmltext = "gigon_q0405_03.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.CLERIC)
 				{
-					htmltext = "30022-02a.htm";
+					htmltext = "gigon_q0405_02a.htm";
 				}
 				else
 				{
-					htmltext = "30022-02.htm";
+					htmltext = "gigon_q0405_02.htm";
 				}
 				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true) && hasQuestItems(killer, NECKLACE_OF_MOTHER) && !hasQuestItems(killer, PENDANT_OF_MOTHER))
-		{
-			giveItems(killer, PENDANT_OF_MOTHER, 1);
-			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-		}
 	}
 	
 	@Override
@@ -142,11 +135,11 @@ public class Q00405_PathOfTheCleric extends Quest
 			{
 				if (!hasQuestItems(player, MARK_OF_FAITH))
 				{
-					htmltext = "30022-01.htm";
+					htmltext = "gigon_q0405_01.htm";
 				}
 				else
 				{
-					htmltext = "30022-04.htm";
+					htmltext = "gigon_q0405_04.htm";
 				}
 			}
 		}
@@ -158,13 +151,13 @@ public class Q00405_PathOfTheCleric extends Quest
 				{
 					if (!hasQuestItems(player, LEMONIELLS_COVENANT) && hasQuestItems(player, LETTER_OF_ORDER_2ND))
 					{
-						htmltext = "30022-07.html";
+						htmltext = "gigon_q0405_07.html";
 					}
 					else if (hasQuestItems(player, LETTER_OF_ORDER_2ND, LEMONIELLS_COVENANT))
 					{
 						giveAdena(player, 163800, true);
-						takeItems(player, LETTER_OF_ORDER_2ND, 1);
-						takeItems(player, LEMONIELLS_COVENANT, 1);
+						takeItems(player, LETTER_OF_ORDER_2ND, -1);
+						takeItems(player, LEMONIELLS_COVENANT, -1);
 						giveItems(player, MARK_OF_FAITH, 1);
 						final int level = player.getLevel();
 						if (level >= 20)
@@ -182,23 +175,23 @@ public class Q00405_PathOfTheCleric extends Quest
 						
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30022-09.html";
+						htmltext = "gigon_q0405_09.html";
 					}
 					else if (hasQuestItems(player, LETTER_OF_ORDER_1ST))
 					{
 						if (hasQuestItems(player, BOOK_OF_VIVYAN, BOOK_OF_SIMPLON, BOOK_OF_PRAGA))
 						{
-							takeItems(player, LETTER_OF_ORDER_1ST, 1);
+							takeItems(player, LETTER_OF_ORDER_1ST, -1);
 							giveItems(player, LETTER_OF_ORDER_2ND, 1);
-							takeItems(player, BOOK_OF_VIVYAN, 1);
+							takeItems(player, BOOK_OF_VIVYAN, -1);
 							takeItems(player, BOOK_OF_SIMPLON, -1);
-							takeItems(player, BOOK_OF_PRAGA, 1);
+							takeItems(player, BOOK_OF_PRAGA, -1);
 							qs.setCond(3, true);
-							htmltext = "30022-08.html";
+							htmltext = "gigon_q0405_08.html";
 						}
 						else
 						{
-							htmltext = "30022-06.html";
+							htmltext = "gigon_q0405_06.html";
 						}
 					}
 					break;
@@ -209,14 +202,14 @@ public class Q00405_PathOfTheCleric extends Quest
 					{
 						if (!hasQuestItems(player, CERTIFICATE_OF_GALLINT) && hasQuestItems(player, LIONELS_BOOK))
 						{
-							takeItems(player, LIONELS_BOOK, 1);
+							takeItems(player, LIONELS_BOOK, -1);
 							giveItems(player, CERTIFICATE_OF_GALLINT, 1);
 							qs.setCond(5, true);
-							htmltext = "30017-01.html";
+							htmltext = "gallin_q0405_01.html";
 						}
 						else
 						{
-							htmltext = "30017-02.html";
+							htmltext = "gallin_q0405_02.html";
 						}
 					}
 					break;
@@ -233,11 +226,11 @@ public class Q00405_PathOfTheCleric extends Quest
 								qs.setCond(2, true);
 							}
 							
-							htmltext = "30030-01.html";
+							htmltext = "vivi_q0405_01.html";
 						}
 						else
 						{
-							htmltext = "30030-02.html";
+							htmltext = "vivi_q0405_02.html";
 						}
 					}
 					break;
@@ -254,11 +247,11 @@ public class Q00405_PathOfTheCleric extends Quest
 								qs.setCond(2, true);
 							}
 							
-							htmltext = "30253-01.html";
+							htmltext = "trader_simplon_q0405_01.html";
 						}
 						else
 						{
-							htmltext = "30253-02.html";
+							htmltext = "trader_simplon_q0405_02.html";
 						}
 					}
 					break;
@@ -270,27 +263,27 @@ public class Q00405_PathOfTheCleric extends Quest
 						if (!hasAtLeastOneQuestItem(player, BOOK_OF_PRAGA, NECKLACE_OF_MOTHER))
 						{
 							giveItems(player, NECKLACE_OF_MOTHER, 1);
-							htmltext = "30333-01.html";
+							htmltext = "guard_praga_q0405_01.html";
 						}
 						else if (!hasAtLeastOneQuestItem(player, BOOK_OF_PRAGA, PENDANT_OF_MOTHER) && hasQuestItems(player, NECKLACE_OF_MOTHER))
 						{
-							htmltext = "30333-02.html";
+							htmltext = "guard_praga_q0405_02.html";
 						}
 						else if (!hasQuestItems(player, BOOK_OF_PRAGA) && hasQuestItems(player, NECKLACE_OF_MOTHER, PENDANT_OF_MOTHER))
 						{
 							giveItems(player, BOOK_OF_PRAGA, 1);
-							takeItems(player, PENDANT_OF_MOTHER, 1);
-							takeItems(player, NECKLACE_OF_MOTHER, 1);
+							takeItems(player, PENDANT_OF_MOTHER, -1);
+							takeItems(player, NECKLACE_OF_MOTHER, -1);
 							if ((getQuestItemsCount(player, BOOK_OF_SIMPLON) >= 3) && (getQuestItemsCount(player, BOOK_OF_VIVYAN) >= 1) && (getQuestItemsCount(player, BOOK_OF_PRAGA) >= 0))
 							{
 								qs.setCond(2, true);
 							}
 							
-							htmltext = "30333-03.html";
+							htmltext = "guard_praga_q0405_03.html";
 						}
 						else if (hasQuestItems(player, BOOK_OF_PRAGA))
 						{
-							htmltext = "30333-04.html";
+							htmltext = "guard_praga_q0405_04.html";
 						}
 					}
 					break;
@@ -299,28 +292,28 @@ public class Q00405_PathOfTheCleric extends Quest
 				{
 					if (!hasQuestItems(player, LETTER_OF_ORDER_2ND))
 					{
-						htmltext = "30408-02.html";
+						htmltext = "lemoniell_q0405_02.html";
 					}
 					else if (!hasAtLeastOneQuestItem(player, LIONELS_BOOK, LEMONIELLS_COVENANT, CERTIFICATE_OF_GALLINT) && hasQuestItems(player, LETTER_OF_ORDER_2ND))
 					{
 						giveItems(player, LIONELS_BOOK, 1);
 						qs.setCond(4, true);
-						htmltext = "30408-01.html";
+						htmltext = "lemoniell_q0405_01.html";
 					}
 					else if (!hasAtLeastOneQuestItem(player, LEMONIELLS_COVENANT, CERTIFICATE_OF_GALLINT) && hasQuestItems(player, LETTER_OF_ORDER_2ND, LIONELS_BOOK))
 					{
-						htmltext = "30408-03.html";
+						htmltext = "lemoniell_q0405_03.html";
 					}
 					else if (!hasAtLeastOneQuestItem(player, LIONELS_BOOK, LEMONIELLS_COVENANT) && hasQuestItems(player, LETTER_OF_ORDER_2ND, CERTIFICATE_OF_GALLINT))
 					{
-						takeItems(player, CERTIFICATE_OF_GALLINT, 1);
+						takeItems(player, CERTIFICATE_OF_GALLINT, -1);
 						giveItems(player, LEMONIELLS_COVENANT, 1);
 						qs.setCond(6, true);
-						htmltext = "30408-04.html";
+						htmltext = "lemoniell_q0405_04.html";
 					}
 					else if (!hasAtLeastOneQuestItem(player, LIONELS_BOOK, CERTIFICATE_OF_GALLINT) && hasQuestItems(player, LETTER_OF_ORDER_2ND, LEMONIELLS_COVENANT))
 					{
-						htmltext = "30408-05.html";
+						htmltext = "lemoniell_q0405_05.html";
 					}
 					break;
 				}
@@ -328,5 +321,16 @@ public class Q00405_PathOfTheCleric extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true) && hasQuestItems(killer, NECKLACE_OF_MOTHER) && !hasQuestItems(killer, PENDANT_OF_MOTHER))
+		{
+			giveItems(killer, PENDANT_OF_MOTHER, 1);
+			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+		}
 	}
 }

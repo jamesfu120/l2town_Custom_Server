@@ -37,7 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.7.2.4.2.6 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to destroy a specific item.<br>
+ * This packet processes the removal of an {@code Item} instance from the player's inventory or world.<br>
+ * It ensures that all necessary checks are performed before the item is permanently removed.
  */
 public class RequestDestroyItem extends ClientPacket
 {
@@ -93,20 +95,13 @@ public class RequestDestroyItem extends ClientPacket
 		}
 		
 		// Cannot discard item that the skill is consuming.
-		if (player.isCastingNow() && (player.getCurrentSkill() != null) && (player.getCurrentSkill().getSkill().getItemConsumeId() == itemToRemove.getId()))
+		if (player.isCastingNow(s -> s.getSkill().getItemConsumeId() == itemToRemove.getId()))
 		{
-			player.sendPacket(SystemMessageId.QUEST_ITEMS_CANNOT_BE_DISCARDED_OR_DESTROYED);
+			player.sendPacket(SystemMessageId.THAT_ITEM_CANNOT_BE_DISCARDED);
 			return;
 		}
 		
-		// Cannot discard item that the skill is consuming.
-		if (player.isCastingSimultaneouslyNow() && (player.getLastSimultaneousSkillCast() != null) && (player.getLastSimultaneousSkillCast().getItemConsumeId() == itemToRemove.getId()))
-		{
-			player.sendPacket(SystemMessageId.QUEST_ITEMS_CANNOT_BE_DISCARDED_OR_DESTROYED);
-			return;
-		}
-		
-		if (!GeneralConfig.DESTROY_ALL_ITEMS && (!player.isGM() && !itemToRemove.isDestroyable()))
+		if (!GeneralConfig.DESTROY_ALL_ITEMS && (!player.isGM() && !itemToRemove.isDestroyable() && !(GeneralConfig.ALLOW_DESTROY_QUEST_ITEM && itemToRemove.isQuestItem())))
 		{
 			if (itemToRemove.isHeroItem())
 			{

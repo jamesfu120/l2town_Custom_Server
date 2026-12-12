@@ -1169,6 +1169,9 @@
 	<npc id="22616" level="81" type="Monster" name="Seed of Pain">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
+			<param name="Skill03_Probability" value="30" />
 			<skill name="Skill01_ID" id="5882" level="1" /> <!-- Weakened Pommel -->
 			<skill name="Skill02_ID" id="5890" level="1" /> <!-- Tainted Mass Shackle -->
 			<skill name="Skill03_ID" id="5905" level="1" /> <!-- Confusing Nuph -->
@@ -3310,6 +3313,8 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill02_Probablity" value="2000" />
+			<param name="Skill02_Check_Dist" value="1" />
 			<skill name="Skill01_ID" id="4591" level="9" /> <!-- Decrease Speed -->
 			<skill name="Skill02_ID" id="4047" level="9" /> <!-- Hold -->
 		</parameters>
@@ -3384,6 +3389,8 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill02_Probablity" value="2000" />
+			<param name="Skill02_Check_Dist" value="1" />
 			<skill name="Skill01_ID" id="4157" level="9" /> <!-- NPC Blaze - Magic -->
 			<skill name="Skill02_ID" id="4047" level="9" /> <!-- Hold -->
 		</parameters>
@@ -3907,6 +3914,8 @@
 	<npc id="22650" level="83" type="Monster" name="Mucrokian Fanatic">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4670" level="9" /> <!-- Short Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4012,6 +4021,8 @@
 	<npc id="22651" level="83" type="Monster" name="Mucrokian Ascetic">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4582" level="9" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4056,7 +4067,7 @@
 		<dropLists>
 			<drop>
 				<group chance="70">
-					<item id="57" min="1477" max="3449" chance="100" /> <!-- Adena -->
+					<item id="57" min="1527" max="3083" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.0495">
 					<item id="10215" min="1" max="1" chance="0.1382" /> <!-- Icarus Sawsword -->
@@ -4122,6 +4133,8 @@
 	<npc id="22652" level="84" type="Monster" name="Mucrokian Savior">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4670" level="9" /> <!-- Short Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4232,6 +4245,8 @@
 	<npc id="22653" level="84" type="Monster" name="Mucrokian Preacher">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4582" level="9" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4276,7 +4291,7 @@
 		<dropLists>
 			<drop>
 				<group chance="70">
-					<item id="57" min="1500" max="3065" chance="100" /> <!-- Adena -->
+					<item id="57" min="1552" max="3172" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.5373">
 					<item id="9573" min="1" max="1" chance="50.8986" /> <!-- Life Stone - Level 80 -->
@@ -4340,6 +4355,8 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4067" level="9" /> <!-- NPC Mortal Blow -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4444,6 +4461,8 @@
 	<npc id="22655" level="84" type="Monster" name="Awakened Mucrokian">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4072" level="9" /> <!-- Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4553,6 +4572,8 @@
 	<npc id="22656" level="83" type="Monster" name="Suppressor">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4670" level="9" /> <!-- Short Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4661,6 +4682,8 @@
 	<npc id="22657" level="84" type="Monster" name="Exterminator">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4670" level="9" /> <!-- Short Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4770,6 +4793,8 @@
 	<npc id="22658" level="83" type="Monster" name="Sentinel Waterspirit">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4582" level="9" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5910" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4814,7 +4839,7 @@
 		<dropLists>
 			<drop>
 				<group chance="70">
-					<item id="57" min="1372" max="3204" chance="100" /> <!-- Adena -->
+					<item id="57" min="1527" max="3083" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.8182">
 					<item id="9573" min="1" max="1" chance="32.6075" /> <!-- Life Stone - Level 80 -->
@@ -4878,6 +4903,8 @@
 	<npc id="22659" level="84" type="Monster" name="Guardian Waterspirit">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4582" level="9" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5910" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4926,23 +4953,27 @@
 					<item id="57" min="1552" max="3172" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.3962">
-					<item id="15699" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Tunic -->
-					<item id="15702" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Stockings -->
-					<item id="15650" min="1" max="1" chance="0.5" /> <!-- Sealed Moirai Tunic Piece -->
-					<item id="15653" min="1" max="1" chance="0.5" /> <!-- Sealed Moirai Stockings Piece -->
+					<item id="9452" min="1" max="1" chance="0.4382" /> <!-- Sealed Dynasty Earring -->
+					<item id="9453" min="1" max="1" chance="0.3286" /> <!-- Sealed Dynasty Necklace -->
+					<item id="9454" min="1" max="1" chance="0.6573" /> <!-- Sealed Dynasty Ring -->
+					<item id="9991" min="1" max="1" chance="31.0688" /> <!-- Sealed Dynasty Earring Gemstone -->
+					<item id="9992" min="1" max="1" chance="23.8445" /> <!-- Sealed Dynasty Necklace Gemstone -->
+					<item id="9993" min="1" max="1" chance="43.6626" /> <!-- Sealed Dynasty Ring Gemstone -->
 				</group>
-				<group chance="9.9518">
-					<item id="1879" min="1" max="1" chance="58.6218" /> <!-- Cokes -->
-					<item id="1885" min="1" max="1" chance="29.3109" /> <!-- High-Grade Suede -->
-					<item id="9628" min="1" max="1" chance="2.7587" /> <!-- Leonard -->
-					<item id="9630" min="1" max="1" chance="1.8512" /> <!-- Orichalcum -->
-					<item id="9629" min="1" max="1" chance="1.5293" /> <!-- Adamantine -->
-					<item id="9573" min="1" max="1" chance="2.4426" /> <!-- Life Stone - Level 80 -->
-					<item id="9574" min="1" max="1" chance="0.6106" /> <!-- Mid-Grade Life Stone - Level 80 -->
-					<item id="9575" min="1" max="1" chance="0.0611" /> <!-- High-Grade Life Stone - Level 80 -->
-					<item id="9551" min="1" max="1" chance="2.8138" /> <!-- Divine Stone -->
-					<item id="6622" min="1" max="1" chance="0.5" /> <!-- Giant's Codex -->
-					<item id="14219" min="1" max="1" chance="0.1" /> <!-- Forgotten Scroll - Magician's Will -->
+				<group chance="10.0971">
+					<item id="1879" min="1" max="1" chance="57.7782" /> <!-- Cokes -->
+					<item id="1885" min="1" max="1" chance="28.8891" /> <!-- High-Grade Suede -->
+					<item id="9628" min="1" max="1" chance="2.719" /> <!-- Leonard -->
+					<item id="9630" min="1" max="1" chance="1.8246" /> <!-- Orichalcum -->
+					<item id="9629" min="1" max="1" chance="1.5073" /> <!-- Adamantine -->
+					<item id="9573" min="1" max="1" chance="2.4075" /> <!-- Life Stone - Level 80 -->
+					<item id="9574" min="1" max="1" chance="0.6018" /> <!-- Mid-Grade Life Stone - Level 80 -->
+					<item id="9575" min="1" max="1" chance="0.0602" /> <!-- High-Grade Life Stone - Level 80 -->
+					<item id="9551" min="1" max="1" chance="2.7733" /> <!-- Divine Stone -->
+					<item id="6622" min="1" max="1" chance="1.439" /> <!-- Giant's Codex -->
+				</group>
+				<group chance="0.0608">
+					<item id="14219" min="1" max="1" chance="100" /> <!-- Forgotten Scroll - Magician's Will -->
 				</group>
 				<group chance="42">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -6439,6 +6470,9 @@
 			<minions name="Privates2">
 				<npc id="22684" count="1" respawnTime="0" weightPoint="1" /> <!-- Servitor of Darkness -->
 			</minions>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4254" level="9" /> <!-- NPC Prominence - Slow -->
 			<!-- <skill name="SelfBuff" id="6145" level="1" /> --> <!-- Earthworm's Evil Aura -->
 			<skill name="SelfDeBuff1" id="5699" level="7" /> <!-- Decrease P. Def -->
@@ -6553,6 +6587,9 @@
 			<minions name="Privates2">
 				<npc id="22686" count="1" respawnTime="0" weightPoint="1" /> <!-- Servitor of Darkness -->
 			</minions>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4254" level="9" /> <!-- NPC Prominence - Slow -->
 			<!-- <skill name="SelfBuff" id="6145" level="1" /> --> <!-- Earthworm's Evil Aura -->
 			<skill name="SelfDeBuff1" id="5699" level="7" /> <!-- Decrease P. Def -->
@@ -8398,6 +8435,12 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="SelfRangeHealProb" value="1000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4158" level="9" /> <!-- NPC Prominence - Magic -->
 			<skill name="Skill02_ID" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="SelfRangeHeal" id="4613" level="9" /> <!-- NPC Clan Heal -->
@@ -8530,6 +8573,12 @@
 			<minions name="Privates2">
 				<npc id="22692" count="1" respawnTime="0" weightPoint="1" /> <!-- Ragna Orc Warrior -->
 			</minions>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4158" level="9" /> <!-- NPC Prominence - Magic -->
 			<skill name="Skill02_ID" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="DeBuff" id="4046" level="9" /> <!-- Sleep -->

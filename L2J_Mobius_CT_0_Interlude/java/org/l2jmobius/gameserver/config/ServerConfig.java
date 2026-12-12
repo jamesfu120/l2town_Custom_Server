@@ -56,7 +56,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.commons.util.StringUtil;
 
 /**
- * This class loads all the server related configurations.
+ * This class is responsible for loading all server-related configurations.<br>
+ * It provides a centralized way to access global settings used throughout the {@code gameserver}.
  * @author Mobius
  */
 public class ServerConfig
@@ -114,6 +115,11 @@ public class ServerConfig
 	public static int SERVER_ID;
 	public static byte[] HEX_ID;
 	
+	/**
+	 * Loads all server configurations from the configuration files.<br>
+	 * This method initializes global variables such as ports, paths, and patterns.<br>
+	 * It also triggers the loading of chat filters and hex IDs.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(SERVER_CONFIG_FILE);
@@ -244,9 +250,8 @@ public class ServerConfig
 	}
 	
 	/**
-	 * Loads the chat filter words from the specified file.<br>
-	 * This method reads lines from the {@code CHAT_FILTER_FILE}, trims whitespace and ignores empty lines or lines starting with a '#' character.<br>
-	 * The filtered words are collected into the {@code FILTER_LIST}. If an error occurs during file reading, a warning message is logged.
+	 * Loads the list of filtered words from the configuration file.<br>
+	 * It reads lines from {@code CHAT_FILTER_FILE} and ignores comments or empty lines.
 	 */
 	private static void loadChatFilter()
 	{
@@ -262,11 +267,9 @@ public class ServerConfig
 	}
 	
 	/**
-	 * Loads the HexID configuration from a properties file.<br>
-	 * This method reads the {@code HEXID_FILE} and attempts to load the server ID and hexadecimal ID if available.<br>
-	 * If the file exists, it parses the properties to retrieve the {@code ServerID} and {@code HexID} values.<br>
-	 * The {@code ServerID} is stored as an integer, while the {@code HexID} is converted from a hexadecimal string to a byte array.<br>
-	 * If the file does not contain valid data or cannot be loaded, a warning is logged and the system attempts to retrieve the HexID from another source.
+	 * Loads the server identification data from a configuration file.<br>
+	 * This method reads the {@code ServerID} and {@code HexID} values.<br>
+	 * It converts the hex string into a {@code byte[]} array for use by the system.
 	 */
 	private static void loadHexid()
 	{
@@ -295,10 +298,10 @@ public class ServerConfig
 	}
 	
 	/**
-	 * Save hexadecimal ID of the server in the config file.<br>
-	 * Check {@link #HEXID_FILE}.
-	 * @param serverId the ID of the server whose hexId to save
-	 * @param hexId the hexadecimal ID to store
+	 * Saves a specific hexadecimal ID for a given server.<br>
+	 * This method updates the configuration file with the provided values.
+	 * @param serverId The unique identifier of the server.
+	 * @param hexId The hexadecimal string to be saved.
 	 */
 	public static void saveHexid(int serverId, String hexId)
 	{
@@ -306,10 +309,12 @@ public class ServerConfig
 	}
 	
 	/**
-	 * Save hexadecimal ID of the server in the config file.
-	 * @param serverId the ID of the server whose hexId to save
-	 * @param hexId the hexadecimal ID to store
-	 * @param fileName name of the config file
+	 * Saves the unique HexID for a specific server into a configuration file.<br>
+	 * This method creates a new file if it does not already exist.<br>
+	 * It uses the {@code Properties} class to store the data.
+	 * @param serverId The unique identifier for the server.
+	 * @param hexId The HexID string to be saved.
+	 * @param fileName The path to the file where the configuration will be stored.
 	 */
 	private static void saveHexid(int serverId, String hexId, String fileName)
 	{
@@ -338,9 +343,11 @@ public class ServerConfig
 	}
 	
 	/**
-	 * Calculates a bitwise ID representing the types of servers specified. Each server type is associated with a unique bit position, allowing multiple types to be combined in a single integer using bitwise OR.
-	 * @param serverTypes An array of server type names as strings. Any unrecognized types are ignored.
-	 * @return An integer representing the combined server types, where each bit corresponds to a specific server type. The result is 0 if no recognized types are provided.
+	 * Converts an array of server type strings into a bitmask integer.<br>
+	 * This method checks each string in the {@code String[]} array.<br>
+	 * It maps specific keywords to their corresponding bit values.
+	 * @param serverTypes An array of strings representing different server types.
+	 * @return The resulting integer bitmask for the provided server types.
 	 */
 	public static int getServerTypeId(String[] serverTypes)
 	{

@@ -276,9 +276,6 @@
 		<set name="price" val="29674485" />
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -306,9 +303,6 @@
 		<set name="price" val="32971650" />
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -336,9 +330,6 @@
 		<set name="price" val="29674485" />
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -367,9 +358,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_dropable" val="false" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -398,9 +386,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_dropable" val="false" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -429,9 +414,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_dropable" val="false" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>

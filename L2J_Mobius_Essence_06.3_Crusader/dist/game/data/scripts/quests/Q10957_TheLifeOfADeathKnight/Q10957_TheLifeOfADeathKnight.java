@@ -88,6 +88,11 @@ public class Q10957_TheLifeOfADeathKnight extends Quest
 			}
 			case "34138-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() > 2))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -109,6 +114,11 @@ public class Q10957_TheLifeOfADeathKnight extends Quest
 			}
 			case "34138-10.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				if (!player.getVariables().getBoolean(REWARD_CHECK_VAR2, false))
 				{
 					player.getVariables().set(REWARD_CHECK_VAR2, true);
@@ -118,6 +128,7 @@ public class Q10957_TheLifeOfADeathKnight extends Quest
 					giveItems(player, SOULSHOT_REWARD);
 				}
 				
+				addExpAndSp(player, 224, 3);
 				giveStoryBuffReward(npc, player);
 				SkillCaster.triggerCast(player, player, DK_TRANSORMATION.getSkill());
 				
@@ -226,7 +237,7 @@ public class Q10957_TheLifeOfADeathKnight extends Quest
 		}
 		
 		final QuestState qs = getQuestState(player, false);
-		if ((qs == null) || (player.getLevel() < 20))
+		if (((qs == null) || qs.isCreated()) && (player.getLevel() < 3))
 		{
 			showOnScreenMsg(player, NpcStringId.SPEAK_TO_HEAD_TRAINER_KILREMANGE, ExShowScreenMessage.TOP_CENTER, 10000, player.getName());
 			return;

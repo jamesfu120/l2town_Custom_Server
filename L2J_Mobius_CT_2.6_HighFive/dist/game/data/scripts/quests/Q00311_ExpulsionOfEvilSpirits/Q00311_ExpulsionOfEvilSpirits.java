@@ -1,27 +1,32 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00311_ExpulsionOfEvilSpirits;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.SkillData;
+import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -35,161 +40,157 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Expulsion of Evil Spirits (311)
- * @author Zoey76
+ * @author Trevor The Third
  */
 public class Q00311_ExpulsionOfEvilSpirits extends Quest
 {
 	// NPCs
 	private static final int CHAIREN = 32655;
-	private static final int ALTAR = 18811;
-	private static final int VARANGKA = 18808;
+	private static final int RAGNA_ORC = 22691;
+	private static final int RAGNA_ORC_WARRIOR = 22692;
+	private static final int RAGNA_ORC_HERO = 22693;
+	private static final int RAGNA_ORC_COMMANDER = 22694;
+	private static final int RAGNA_ORC_HEALER = 22695;
+	private static final int RAGNA_ORC_SHAMAN = 22696;
+	private static final int RAGNA_ORC_SEER = 22697;
+	private static final int RAGNA_ORC_ARCHER = 22698;
+	private static final int RAGNA_ORC_SNIPER = 22699;
+	private static final int VARANGKAS_DRE_VANUL = 22701;
+	private static final int VARANGKA_DESTROYER = 22702;
+	private static final int GUARDIAN_OF_THE_ALTAR = 18811;
+	private static final int DARK_SHAMAN_VARANGKA = 18808;
+	private static final int VARANGKAS_CONFIDANT = 18809;
+	private static final int VARANGKAS_SERVANT = 18810;
+	private static final int VARANGKAS_GUARDIAN = 18836;
+	private static final Map<Integer, Double> MONSTERS = new HashMap<>();
+	static
+	{
+		MONSTERS.put(RAGNA_ORC, 0.694);
+		MONSTERS.put(RAGNA_ORC_WARRIOR, 0.716);
+		MONSTERS.put(RAGNA_ORC_HERO, 0.736);
+		MONSTERS.put(RAGNA_ORC_COMMANDER, 0.712);
+		MONSTERS.put(RAGNA_ORC_HEALER, 0.698);
+		MONSTERS.put(RAGNA_ORC_SHAMAN, 0.692);
+		MONSTERS.put(RAGNA_ORC_SEER, 0.640);
+		MONSTERS.put(RAGNA_ORC_ARCHER, 0.716);
+		MONSTERS.put(RAGNA_ORC_SNIPER, 0.752);
+		MONSTERS.put(VARANGKAS_DRE_VANUL, 0.716);
+		MONSTERS.put(VARANGKA_DESTROYER, 0.662);
+		MONSTERS.put(GUARDIAN_OF_THE_ALTAR, 0.0);
+		MONSTERS.put(DARK_SHAMAN_VARANGKA, 0.7);
+		MONSTERS.put(VARANGKAS_CONFIDANT, 0.694);
+		MONSTERS.put(VARANGKAS_SERVANT, 0.694);
+		MONSTERS.put(VARANGKAS_GUARDIAN, 0.694);
+	}
+	
+	// Locations
+	private static final Location GUARDIAN_OF_THE_ALTAR_LOCATION_SPAWN = new Location(74120, -101920, -960, 32760);
+	private static final Location SHAMAN_LOCATION_SPAWN = new Location(74914, -101922, -967, 0);
+	private static final Location OUTSIDE_ALTAR_LOCATION = new Location(71986, -103443, -1000, 0);
 	
 	// Items
 	private static final int PROTECTION_SOULS_PENDANT = 14848;
 	private static final int SOUL_CORE_CONTAINING_EVIL_SPIRIT = 14881;
 	private static final int RAGNA_ORCS_AMULET = 14882;
 	
-	// Monsters
-	private static final Map<Integer, Double> MONSTERS = new HashMap<>();
-	static
-	{
-		MONSTERS.put(22691, 0.694); // Ragna Orc
-		MONSTERS.put(22692, 0.716); // Ragna Orc Warrior
-		MONSTERS.put(22693, 0.736); // Ragna Orc Hero
-		MONSTERS.put(22694, 0.712); // Ragna Orc Commander
-		MONSTERS.put(22695, 0.698); // Ragna Orc Healer
-		MONSTERS.put(22696, 0.692); // Ragna Orc Shaman
-		MONSTERS.put(22697, 0.640); // Ragna Orc Seer
-		MONSTERS.put(22698, 0.716); // Ragna Orc Archer
-		MONSTERS.put(22699, 0.752); // Ragna Orc Sniper
-		MONSTERS.put(22701, 0.716); // Varangka's Dre Vanul
-		MONSTERS.put(22702, 0.662); // Varangka's Destroyer
-		MONSTERS.put(18808, 0.7);
-		MONSTERS.put(18809, 0.694);
-		MONSTERS.put(18810, 0.694);
-	}
-	
 	// Misc
 	private static final int MIN_LEVEL = 80;
 	private static final int SOUL_CORE_COUNT = 10;
 	private static final int RAGNA_ORCS_KILLS_COUNT = 100;
-	private static final int RAGNA_ORCS_AMULET_COUNT = 10;
+	private static final int DEBUFF_SKILL_ID = 6148;
+	private static final double ALTAR_GUARDIAN_INV_THERSHOLD = 0.05;
+	private static final double SHAMAN_FIRST_INV_THERSHOLD = 0.75;
+	private static final double SHAMAN_SECOND_INV_THERSHOLD = 0.5;
+	private static final double SHAMAN_THIRD_INV_THERSHOLD = 0.25;
+	private static final int GUARDIANS_SPAWN_COUNT = 2;
+	private static final int GUARDIANS_SPAWN_MAX = 4;
+	private static final int GUARDIANS_SPAWN_DELAY = 60000; // 1min
+	private static final int DESPAWN_DELAY = 600000; // 10min
 	protected static final ZoneType ALTARZONE = ZoneManager.getInstance().getZoneById(20201);
-	protected static Npc _altar;
-	private static Npc _varangka;
-	private static Npc _varangkaMinion1;
-	private static Npc _varangkaMinion2;
+	protected static Npc _altarGuardian;
+	private static Npc _varangkaShaman;
 	private static long respawnTime = 0;
 	
+	/**
+	 * Initializes quest NPCs, zones, kill/attack listeners, and registered items,<br>
+	 * then schedules the altar guardian spawn based on the last saved respawn timestamp.
+	 */
 	public Q00311_ExpulsionOfEvilSpirits()
 	{
 		super(311);
 		addStartNpc(CHAIREN);
 		addTalkId(CHAIREN);
+		addEnterZoneId(ALTARZONE.getId());
+		addAttackId(GUARDIAN_OF_THE_ALTAR);
+		addAttackId(DARK_SHAMAN_VARANGKA);
 		addKillId(MONSTERS.keySet());
 		registerQuestItems(SOUL_CORE_CONTAINING_EVIL_SPIRIT, RAGNA_ORCS_AMULET);
-		addEnterZoneId(ALTARZONE.getId());
-		addAttackId(ALTAR);
 		
-		try
-		{
-			respawnTime = GlobalVariablesManager.getInstance().getLong("VarangkaRespawn", 0);
-		}
-		catch (Exception e)
-		{
-			
-		}
-		
+		respawnTime = GlobalVariablesManager.getInstance().getLong("VarangkaRespawn", 0);
 		GlobalVariablesManager.getInstance().set("VarangkaRespawn", respawnTime);
 		if ((respawnTime == 0) || ((respawnTime - System.currentTimeMillis()) < 0))
 		{
-			startQuestTimer("altarSpawn", 5000, null, null);
+			startScriptTimer("ALTAR_SPAWN", 5000);
 		}
 		else
 		{
-			startQuestTimer("altarSpawn", respawnTime - System.currentTimeMillis(), null, null);
+			startScriptTimer("ALTAR_SPAWN", respawnTime - System.currentTimeMillis());
 		}
 	}
 	
+	/**
+	 * Handles dialogue transitions and reward exchange events.
+	 * @param event event identifier (HTML link id)
+	 * @param npc the NPC associated with the event, if any
+	 * @param player the player triggering the event
+	 * @return the next HTML page to display, or {@code null} if none
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if (event.equalsIgnoreCase("altarSpawn"))
-		{
-			if (!checkIfSpawned(ALTAR))
-			{
-				_altar = addSpawn(ALTAR, 74120, -101920, -960, 32760, false, 0);
-				_altar.setInvul(true);
-				GlobalVariablesManager.getInstance().set("VarangkaRespawn", 0);
-				if (LocationUtil.checkIfInRange(1200, npc, player, true))
-				{
-					ThreadPool.schedule(new zoneCheck(player), 1000);
-				}
-			}
-			
-			return null;
-		}
-		else if (event.equalsIgnoreCase("minion1") && checkIfSpawned(VARANGKA))
-		{
-			if (!checkIfSpawned(VARANGKA + 1) && checkIfSpawned(VARANGKA))
-			{
-				_varangkaMinion1 = addSpawn(VARANGKA + 1, player.getX() + Rnd.get(10, 50), player.getY() + Rnd.get(10, 50), -967, 0, false, 0);
-				_varangkaMinion1.setRunning();
-				
-				final Player targetPlayer = _varangka.getTarget().asPlayer();
-				_varangkaMinion1.asAttackable().addDamageHate(targetPlayer, 1, 99999);
-				_varangkaMinion1.getAI().setIntentionAttack(targetPlayer);
-			}
-			
-			return null;
-		}
-		else if (event.equalsIgnoreCase("minion2"))
-		{
-			if (!checkIfSpawned(VARANGKA + 2) && checkIfSpawned(VARANGKA))
-			{
-				_varangkaMinion2 = addSpawn(VARANGKA + 2, player.getX() + Rnd.get(10, 50), player.getY() + Rnd.get(10, 50), -967, 0, false, 0);
-				_varangkaMinion2.setRunning();
-				
-				final Player targetPlayer = _varangka.getTarget().asPlayer();
-				_varangkaMinion2.asAttackable().addDamageHate(targetPlayer, 1, 99999);
-				_varangkaMinion2.getAI().setIntentionAttack(targetPlayer);
-			}
-			
-			return null;
-		}
-		
-		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
-		{
-			return null;
-		}
-		
 		String htmltext = null;
-		if (player.getLevel() < MIN_LEVEL)
-		{
-			return null;
-		}
 		
 		switch (event)
 		{
-			case "32655-03.htm":
-			case "32655-15.html":
+			case "cheiren_q0311_03.htm":
+			case "cheiren_q0311_04.htm":
 			{
+				final QuestState qs = getQuestState(player, false);
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				if (event.equals("cheiren_q0311_04.htm"))
+				{
+					qs.startQuest();
+				}
+				
 				htmltext = event;
 				break;
 			}
-			case "32655-04.htm":
+			case "cheiren_q0311_15.html":
 			{
-				qs.startQuest();
+				final QuestState qs = getQuestState(player, false);
+				if ((qs == null) || !qs.isCond(1))
+				{
+					return null;
+				}
+				
 				htmltext = event;
 				break;
 			}
-			case "32655-11.html":
+			case "cheiren_q0311_11.html":
 			{
+				final QuestState qs = getQuestState(player, false);
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				if (getQuestItemsCount(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT) >= SOUL_CORE_COUNT)
 				{
 					takeItems(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT, SOUL_CORE_COUNT);
@@ -198,21 +199,27 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 				}
 				else
 				{
-					htmltext = "32655-12.html";
+					htmltext = "cheiren_q0311_12.html";
 				}
 				break;
 			}
-			case "32655-13.html":
+			case "cheiren_q0311_13.html":
 			{
-				if (!hasQuestItems(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT) && (getQuestItemsCount(player, RAGNA_ORCS_AMULET) >= RAGNA_ORCS_AMULET_COUNT))
+				final QuestState qs = getQuestState(player, false);
+				if (!qs.isCond(1))
 				{
-					qs.exitQuest(true, true);
-					htmltext = event;
+					return null;
 				}
-				else
+				
+				// Retail only lets the mission go once nothing is left to trade in.
+				if (hasAtLeastOneQuestItem(player, SOUL_CORE_CONTAINING_EVIL_SPIRIT, RAGNA_ORCS_AMULET))
 				{
-					htmltext = "32655-14.html";
+					htmltext = "cheiren_q0311_14.html";
+					break;
 				}
+				
+				qs.exitQuest(true, true);
+				htmltext = event;
 				break;
 			}
 		}
@@ -220,75 +227,117 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 		return htmltext;
 	}
 	
+	/**
+	 * Handles quest timers for the altar spawn, the area checks, the guardian waves and the wave spawns.
+	 * @param event timer name
+	 * @param npc the NPC associated with the timer, if any
+	 * @param player the player associated with the timer, if any
+	 */
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 2, npc);
-		if (qs != null)
+		switch (event)
 		{
-			final Player member = qs.getPlayer();
-			if (npc.getId() == VARANGKA)
+			case "ALTAR_SPAWN":
 			{
-				if (!qs.isCond(1))
+				if (!checkIfSpawned(GUARDIAN_OF_THE_ALTAR))
+				{
+					_altarGuardian = addSpawn(GUARDIAN_OF_THE_ALTAR, GUARDIAN_OF_THE_ALTAR_LOCATION_SPAWN, false, 0);
+					GlobalVariablesManager.getInstance().set("VarangkaRespawn", 0);
+					for (Player playerInside : ALTARZONE.getPlayersInside())
+					{
+						startScriptTimer("ZONE_CHECK", 1000, playerInside);
+					}
+				}
+				break;
+			}
+			case "CHECK_AREA":
+			{
+				if (checkIfSpawned(DARK_SHAMAN_VARANGKA))
+				{
+					startScriptTimer("CHECK_AREA", DESPAWN_DELAY);
+				}
+				else
+				{
+					_altarGuardian.setCurrentHp(_altarGuardian.getMaxHp());
+					_altarGuardian.setInvul(false);
+				}
+				break;
+			}
+			case "CLEAR_AREA":
+			{
+				for (Creature creature : ALTARZONE.getCharactersInside())
+				{
+					if ((creature instanceof Attackable) && (creature.getId() >= DARK_SHAMAN_VARANGKA) && (creature.getId() <= (RAGNA_ORC_SNIPER)))
+					{
+						creature.deleteMe();
+					}
+				}
+				break;
+			}
+			case "SPAWN_GUARDIANS":
+			{
+				if (checkIfSpawned(DARK_SHAMAN_VARANGKA))
+				{
+					int _count = 0;
+					for (Creature creature : ALTARZONE.getCharactersInside())
+					{
+						if ((creature instanceof Attackable) && (creature.getId() == VARANGKAS_GUARDIAN))
+						{
+							_count++;
+						}
+					}
+					
+					if (_count < GUARDIANS_SPAWN_MAX)
+					{
+						final int spawnCount = (GUARDIANS_SPAWN_MAX - _count) >= 2 ? GUARDIANS_SPAWN_COUNT : 1;
+						for (int i = 0; i < spawnCount; i++)
+						{
+							final Npc spawn = addSpawn(VARANGKAS_GUARDIAN, _varangkaShaman.getX() + Rnd.get(10, 50), _varangkaShaman.getY() + Rnd.get(10, 50), _varangkaShaman.getZ(), 0, false, DESPAWN_DELAY);
+							attackPlayer(_varangkaShaman, spawn);
+						}
+					}
+				}
+				startScriptTimer("SPAWN_GUARDIANS", GUARDIANS_SPAWN_DELAY);
+				break;
+			}
+			case "SPAWN_WAVE":
+			{
+				if (checkIfSpawned(DARK_SHAMAN_VARANGKA))
+				{
+					final Npc spawn1 = addSpawn(RAGNA_ORC_HERO, _varangkaShaman.getX() + Rnd.get(10, 50), _varangkaShaman.getY() + Rnd.get(10, 50), _varangkaShaman.getZ(), 0, false, DESPAWN_DELAY);
+					final Npc spawn2 = addSpawn(RAGNA_ORC_SEER, _varangkaShaman.getX() + Rnd.get(10, 50), _varangkaShaman.getY() + Rnd.get(10, 50), _varangkaShaman.getZ(), 0, false, DESPAWN_DELAY);
+					attackPlayer(_varangkaShaman, spawn1);
+					attackPlayer(_varangkaShaman, spawn2);
+				}
+				break;
+			}
+			case "ZONE_CHECK":
+			{
+				if ((_altarGuardian == null) || !ALTARZONE.isCharacterInZone(player))
 				{
 					return;
 				}
 				
-				_altar.doDie(killer);
-				_altar = null;
-				_varangka = null;
-				if (checkIfSpawned(VARANGKA + 1))
+				final QuestState qs = getQuestState(player, false);
+				if ((qs != null) && hasQuestItems(player, PROTECTION_SOULS_PENDANT))
 				{
-					_varangkaMinion1.doDie(killer);
+					return;
 				}
 				
-				if (checkIfSpawned(VARANGKA + 2))
-				{
-					_varangkaMinion2.doDie(killer);
-				}
-				
-				cancelQuestTimers("minion1");
-				cancelQuestTimers("minion2");
-				_varangkaMinion1 = null;
-				_varangkaMinion2 = null;
-				final long respawn = Rnd.get(14400000, 28800000);
-				GlobalVariablesManager.getInstance().set("VarangkaRespawn", System.currentTimeMillis() + respawn);
-				startQuestTimer("altarSpawn", respawn, null, null);
-				takeItems(member, PROTECTION_SOULS_PENDANT, 1);
-				return;
-			}
-			else if (npc.getId() == (VARANGKA + 1))
-			{
-				_varangkaMinion1 = null;
-				startQuestTimer("minion1", Rnd.get(60000, 120000), npc, killer);
-				return;
-			}
-			else if (npc.getId() == (VARANGKA + 2))
-			{
-				_varangkaMinion2 = null;
-				startQuestTimer("minion2", Rnd.get(60000, 120000), npc, killer);
-				return;
-			}
-			
-			final int count = qs.getMemoStateEx(1) + 1;
-			if ((count >= RAGNA_ORCS_KILLS_COUNT) && (getRandom(20) < ((count % 100) + 1)))
-			{
-				qs.setMemoStateEx(1, 0);
-				giveItems(member, SOUL_CORE_CONTAINING_EVIL_SPIRIT, 1);
-				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-			else
-			{
-				qs.setMemoStateEx(1, count);
-			}
-			
-			if (MONSTERS.get(npc.getId()) < Rnd.get(1d))
-			{
-				giveItems(member, RAGNA_ORCS_AMULET, 1);
+				castDebuffAndKick(player);
+				startScriptTimer("ZONE_CHECK", 3000, player);
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Builds the dialogue shown when a player talks to Chairen, based on quest state and whether the player is currently carrying quest items.
+	 * @param npc the NPC being talked to
+	 * @param player the talking player
+	 * @return the HTML page to display
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -296,112 +345,224 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 		String htmltext = getNoQuestMsg(player);
 		if (qs.isCreated())
 		{
-			htmltext = (player.getLevel() >= MIN_LEVEL) ? "32655-01.htm" : "32655-02.htm";
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "cheiren_q0311_01.htm" : "cheiren_q0311_02.htm";
 		}
 		else if (qs.isStarted())
 		{
-			htmltext = hasAtLeastOneQuestItem(player, RAGNA_ORCS_AMULET, SOUL_CORE_CONTAINING_EVIL_SPIRIT) ? "32655-06.html" : "32655-05.html";
+			htmltext = hasAtLeastOneQuestItem(player, RAGNA_ORCS_AMULET, SOUL_CORE_CONTAINING_EVIL_SPIRIT) ? "cheiren_q0311_06.html" : "cheiren_q0311_05.html";
 		}
 		
 		return htmltext;
 	}
 	
-	@Override
-	public void onAttack(Npc npc, Player player, int damage, boolean isPet)
-	{
-		QuestState qs = player.getQuestState(Q00311_ExpulsionOfEvilSpirits.class.getSimpleName());
-		if (qs == null)
-		{
-			return;
-		}
-		
-		if (hasQuestItems(player, PROTECTION_SOULS_PENDANT) && (Rnd.get(100) < 20))
-		{
-			if ((_varangka == null) && !checkIfSpawned(VARANGKA))
-			{
-				_varangka = addSpawn(VARANGKA, 74914, -101922, -967, 0, false, 0);
-				if ((_varangkaMinion1 == null) && !checkIfSpawned(VARANGKA + 1))
-				{
-					_varangkaMinion1 = addSpawn(VARANGKA + 1, 74914 + Rnd.get(10, 50), -101922 + Rnd.get(10, 50), -967, 0, false, 0);
-				}
-				
-				if ((_varangkaMinion2 == null) && !checkIfSpawned(VARANGKA + 2))
-				{
-					_varangkaMinion2 = addSpawn(VARANGKA + 2, 74914 + Rnd.get(10, 50), -101922 + Rnd.get(10, 50), -967, 0, false, 0);
-				}
-				
-				for (Creature creature : ALTARZONE.getCharactersInside())
-				{
-					if ((creature instanceof Attackable) && (creature.getId() >= VARANGKA) && (creature.getId() <= (VARANGKA + 2)))
-					{
-						creature.setRunning();
-						creature.asAttackable().addDamageHate(player, 1, 99999);
-						creature.getAI().setIntentionAttack(player);
-					}
-				}
-			}
-		}
-		else if (!hasQuestItems(player, PROTECTION_SOULS_PENDANT))
-		{
-			ThreadPool.schedule(new zoneCheck(player), 1000);
-		}
-	}
-	
+	/**
+	 * Starts the pendant/debuff check loop for a player entering the altar zone.
+	 * @param creature the entering creature
+	 * @param zone the zone entered
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isPlayer())
 		{
-			ThreadPool.schedule(new zoneCheck(creature.asPlayer()), 1000);
+			final Player player = creature.asPlayer();
+			startScriptTimer("ZONE_CHECK", 1000, player);
 		}
 	}
 	
-	private class zoneCheck implements Runnable
+	/**
+	 * Handles HP-threshold triggers on the altar guardian and dark shaman — spawning the shaman/guardian waves and toggling invulnerability phases.
+	 * @param npc the NPC being attacked
+	 * @param player the attacking player
+	 * @param damage damage dealt
+	 * @param isPet whether the attacker was a pet/summon
+	 */
+	@Override
+	public void onAttack(Npc npc, Player player, int damage, boolean isPet)
 	{
-		private static final int DEBUFF_SKILL_ID = 6148;
-		private static final int DEBUFF_SKILL_LEVEL = 1;
-		
-		private final Player _player;
-		
-		protected zoneCheck(Player player)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			_player = player;
+			return;
 		}
 		
-		@Override
-		public void run()
+		switch (npc.getId())
 		{
-			if ((_altar != null) && ALTARZONE.isCharacterInZone(_player))
+			case GUARDIAN_OF_THE_ALTAR:
 			{
-				final QuestState qs = _player.getQuestState(Q00311_ExpulsionOfEvilSpirits.class.getSimpleName());
-				if (qs == null)
+				if (!hasQuestItems(player, PROTECTION_SOULS_PENDANT))
 				{
-					castDebuff(_player);
-					ThreadPool.schedule(new zoneCheck(_player), 3000);
+					startScriptTimer("ZONE_CHECK", 1000, player);
 				}
-				else if (!hasQuestItems(_player, PROTECTION_SOULS_PENDANT))
+				
+				if (npc.getCurrentHp() > (npc.getMaxHp() * ALTAR_GUARDIAN_INV_THERSHOLD))
 				{
-					castDebuff(_player);
-					ThreadPool.schedule(new zoneCheck(_player), 3000);
+					return;
 				}
+				
+				if (!_altarGuardian.isInvul())
+				{
+					_altarGuardian.setInvul(true);
+					_varangkaShaman = addSpawn(DARK_SHAMAN_VARANGKA, SHAMAN_LOCATION_SPAWN, false, DESPAWN_DELAY);
+					attackPlayer(_altarGuardian, _varangkaShaman);
+					startScriptTimer("SPAWN_GUARDIANS", GUARDIANS_SPAWN_DELAY);
+					startScriptTimer("CHECK_AREA", DESPAWN_DELAY, npc);
+				}
+				break;
 			}
-		}
-		
-		private void castDebuff(Player player)
-		{
-			for (BuffInfo info : player.getEffectList().getDebuffs())
+			case DARK_SHAMAN_VARANGKA:
 			{
-				if (info.getSkill().getId() == DEBUFF_SKILL_ID)
+				if (_varangkaShaman.isInvul())
 				{
-					info.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DEBUFF_SKILL_ID);
+					int _count = 0;
+					for (Creature creature : ALTARZONE.getCharactersInside())
+					{
+						if ((creature instanceof Attackable) && (creature.getId() >= RAGNA_ORC_WARRIOR) && (creature.getId() <= (RAGNA_ORC_SEER)))
+						{
+							_count++;
+						}
+					}
+					
+					if (_count == 0)
+					{
+						_varangkaShaman.setInvul(false);
+					}
 				}
+				
+				final int valShamanVarangka = npc.getScriptValue();
+				if (valShamanVarangka >= 3)
+				{
+					return;
+				}
+				
+				if (npc.getCurrentHp() > (npc.getMaxHp() * SHAMAN_FIRST_INV_THERSHOLD))
+				{
+					return;
+				}
+				
+				if ((valShamanVarangka == 1) && (npc.getCurrentHp() > (npc.getMaxHp() * SHAMAN_SECOND_INV_THERSHOLD)))
+				{
+					return;
+				}
+				
+				if ((valShamanVarangka == 2) && (npc.getCurrentHp() > (npc.getMaxHp() * SHAMAN_THIRD_INV_THERSHOLD)))
+				{
+					return;
+				}
+				
+				npc.setScriptValue(valShamanVarangka + 1);
+				_varangkaShaman.setInvul(true);
+				startScriptTimer("SPAWN_WAVE", 200);
+				break;
 			}
-			
-			_altar.broadcastPacket(new MagicSkillUse(_altar, player, DEBUFF_SKILL_ID, DEBUFF_SKILL_LEVEL, 1000, 0));
-			SkillData.getInstance().getSkill(DEBUFF_SKILL_ID, 1).applyEffects(_altar, player);
 		}
 	}
 	
+	/**
+	 * Awards quest progress on monster kills: clears zone state on boss deaths, tracks Ragna Orc kill counts toward soul cores, and rolls amulet drops.
+	 * @param npc the killed NPC
+	 * @param killer the player who landed the kill
+	 * @param isSummon whether the kill was made by a summon
+	 */
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (npc.getId())
+		{
+			case GUARDIAN_OF_THE_ALTAR:
+			{
+				_altarGuardian = null;
+				cancelScriptTimers("CHECK_AREA");
+				startScriptTimer("CLEAR_AREA", 500);
+				
+				takeItems(qs.getPlayer(), PROTECTION_SOULS_PENDANT, 1);
+				
+				final long respawn = Rnd.get(14400000, 28800000);
+				GlobalVariablesManager.getInstance().set("VarangkaRespawn", System.currentTimeMillis() + respawn);
+				startScriptTimer("ALTAR_SPAWN", respawn);
+				break;
+			}
+			case DARK_SHAMAN_VARANGKA:
+			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
+				if (checkIfSpawned(GUARDIAN_OF_THE_ALTAR))
+				{
+					_altarGuardian.doDie(killer);
+				}
+				
+				_varangkaShaman = null;
+				cancelScriptTimers("SPAWN_GUARDIANS");
+				break;
+			}
+		}
+		
+		final Player member = qs.getPlayer();
+		final int count = qs.getMemoStateEx(1) + 1;
+		if ((count >= RAGNA_ORCS_KILLS_COUNT) && (getRandom(20) < ((count % 100) + 1)))
+		{
+			qs.setMemoStateEx(1, 0);
+			giveItems(member, SOUL_CORE_CONTAINING_EVIL_SPIRIT, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+		else
+		{
+			qs.setMemoStateEx(1, count);
+		}
+		
+		if (Rnd.get(1d) < MONSTERS.get(npc.getId()))
+		{
+			giveItems(member, RAGNA_ORCS_AMULET, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+	}
+	
+	/**
+	 * Sets a spawned NPC to attack whoever the trigger NPC is currently targeting, falling back to a random player in the zone if no target is set.
+	 * @param targetTrigger the NPC whose current target should be copied
+	 * @param spawnedNpc the NPC to send into attack mode
+	 */
+	private void attackPlayer(Npc targetTrigger, Npc spawnedNpc)
+	{
+		if (targetTrigger.getTarget() != null)
+		{
+			final Player targetPlayer = targetTrigger.getTarget().asPlayer();
+			spawnedNpc.setRunning();
+			spawnedNpc.asAttackable().addDamageHate(targetPlayer, 1, 99999);
+			spawnedNpc.getAI().setIntentionAttack(targetPlayer);
+		}
+		else
+		{
+			final List<Player> players = ALTARZONE.getPlayersInside();
+			final Player target = (!players.isEmpty()) ? players.get(getRandom(0, (players.size() - 1))) : null;
+			
+			if (target != null)
+			{
+				spawnedNpc.setRunning();
+				spawnedNpc.asAttackable().addDamageHate(target, 1, 99999);
+				spawnedNpc.getAI().setIntentionAttack(target);
+			}
+			else
+			{
+				spawnedNpc.getAI().setIntentionActive();
+			}
+		}
+	}
+	
+	/**
+	 * Checks whether an NPC with the given id is currently present in the altar zone.
+	 * @param npcId the NPC id to look for
+	 * @return {@code true} if at least one matching NPC is in the zone
+	 */
 	private boolean checkIfSpawned(int npcId)
 	{
 		for (Creature creature : ALTARZONE.getCharactersInside())
@@ -411,7 +572,25 @@ public class Q00311_ExpulsionOfEvilSpirits extends Quest
 				return true;
 			}
 		}
-		
 		return false;
+	}
+	
+	/**
+	 * Debuffs a player who stays in the altar zone without the protection pendant and teleports them out.
+	 * @param player the player to punish
+	 */
+	private void castDebuffAndKick(Player player)
+	{
+		for (BuffInfo info : player.getEffectList().getDebuffs())
+		{
+			if (info.getSkill().getId() == DEBUFF_SKILL_ID)
+			{
+				info.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, DEBUFF_SKILL_ID);
+			}
+		}
+		
+		_altarGuardian.broadcastPacket(new MagicSkillUse(_altarGuardian, player, DEBUFF_SKILL_ID, 1, 1000, 0));
+		SkillData.getInstance().getSkill(DEBUFF_SKILL_ID, 1).applyEffects(_altarGuardian, player);
+		player.teleToLocation(OUTSIDE_ALTAR_LOCATION, true);
 	}
 }

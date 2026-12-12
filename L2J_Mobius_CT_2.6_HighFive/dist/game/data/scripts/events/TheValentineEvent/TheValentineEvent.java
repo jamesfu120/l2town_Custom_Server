@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 
 /**
- * The Valentine Event event AI.
+ * This class handles the artificial intelligence for {@code TheValentineEvent}.<br>
+ * It manages the logic and behaviors associated with this specific long-time event.
  * @author Gnacik
  */
 public class TheValentineEvent extends LongTimeEvent
@@ -36,6 +37,11 @@ public class TheValentineEvent extends LongTimeEvent
 	// Misc
 	private static final String COMPLETED = TheValentineEvent.class.getSimpleName() + "_completed";
 	
+	/**
+	 * Private constructor for the {@code TheValentineEvent} class.<br>
+	 * It initializes the required NPC IDs and talk sequences.<br>
+	 * This constructor is not intended to be called from outside this class.
+	 */
 	private TheValentineEvent()
 	{
 		addStartNpc(NPC);
@@ -43,6 +49,15 @@ public class TheValentineEvent extends LongTimeEvent
 		addTalkId(NPC);
 	}
 	
+	/**
+	 * Handles the logic for specific event triggers.<br>
+	 * It checks the {@code event} type and updates the player state.<br>
+	 * It may grant items or play sounds based on completion status.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML text to be displayed to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -63,12 +78,24 @@ public class TheValentineEvent extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code TheValentineEvent} class.<br>
+	 * It initializes a new instance of the event to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TheValentineEvent();

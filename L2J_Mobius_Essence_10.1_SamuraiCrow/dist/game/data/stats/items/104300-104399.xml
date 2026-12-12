@@ -733,6 +733,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40658" level="1" /> <!-- Wolf's Growth Scroll -->
+		</skills>
 	</item>
 	<item id="104344" name="Prestigious Special Equipment Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -971,6 +974,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40659" level="1" /> <!-- Kill Effect - Refreshing Ice Bomb -->
+		</skills>
 	</item>
 	<item id="104363" name="Kill Effect - Refreshing Ice Bomb" additionalName="Sealed" type="EtcItem">
 		<!-- A material for changing a kill effect. -->
@@ -981,6 +987,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40659" level="1" /> <!-- Kill Effect - Refreshing Ice Bomb -->
+		</skills>
 	</item>
 	<item id="104364" name="Name Background - Summer Sea" type="EtcItem">
 		<!-- A material for changing a name background. <font color=ff6666>Note!</font>. Can only be sold through the world trade. -->
@@ -1281,6 +1290,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="1" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104384" name="+8 Talisman of Aden Coupon - Summer Festival (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for +8 Talisman of Aden Pack or for +8 Special Equipment Pack - Summer Festival (requires 85 mln adena). -->

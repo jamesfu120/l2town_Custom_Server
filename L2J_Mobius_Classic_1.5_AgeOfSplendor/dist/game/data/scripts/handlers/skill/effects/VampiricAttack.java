@@ -17,12 +17,15 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code VampiricAttack} skill effect.<br>
+ * It allows a creature to heal based on the damage dealt during an attack.
  * @author Sdw
  */
 public class VampiricAttack extends AbstractEffect
@@ -30,16 +33,30 @@ public class VampiricAttack extends AbstractEffect
 	private final double _amount;
 	private final double _sum;
 	
+	/**
+	 * Creates a new {@code VampiricAttack} effect.<br>
+	 * This constructor initializes the attack values from a provided set of statistics.<br>
+	 * It calculates the base amount and the total sum based on the chance provided in the parameters.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public VampiricAttack(StatSet params)
 	{
 		_amount = params.getDouble("amount");
 		_sum = _amount * params.getDouble("chance");
 	}
 	
+	/**
+	 * Applies the vampiric effect to a specific creature.<br>
+	 * This method updates the {@code Stat} of the target.<br>
+	 * It modifies both the damage absorption and the vampiric sum.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
-		effected.getStat().mergeAdd(Stat.ABSORB_DAMAGE_PERCENT, _amount / 100);
-		effected.getStat().addToVampiricSum(_sum);
+		final CreatureStat stat = effected.getStat();
+		stat.mergeAdd(Stat.ABSORB_DAMAGE_PERCENT, _amount / 100);
+		stat.addToVampiricSum(_sum);
 	}
 }

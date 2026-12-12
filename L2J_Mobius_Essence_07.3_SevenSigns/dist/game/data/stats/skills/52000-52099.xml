@@ -50,6 +50,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>10000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-30</amount>
@@ -163,9 +164,6 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">59</value>
-		</mpConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>10000</reuseDelay>
 		<trait>SLEEP</trait>
@@ -197,9 +195,6 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">59</value>
-		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<reuseDelayGroup>48</reuseDelayGroup>
 		<trait>SHOCK</trait>
@@ -232,9 +227,6 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">59</value>
-		</mpConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>10000</reuseDelay>
 		<trait>SLEEP</trait>
@@ -266,9 +258,6 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">53</value>
-		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 		<trait>ANOMALY</trait>
 		<effects>
@@ -297,9 +286,6 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">59</value>
-		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<reuseDelayGroup>48</reuseDelayGroup>
 		<trait>SHOCK</trait>
@@ -331,9 +317,6 @@
 		<isMagic>1</isMagic>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">54</value>
-		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 		<effects>

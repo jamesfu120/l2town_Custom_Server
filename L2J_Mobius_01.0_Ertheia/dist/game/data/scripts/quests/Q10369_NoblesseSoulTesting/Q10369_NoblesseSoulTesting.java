@@ -18,7 +18,6 @@ package quests.Q10369_NoblesseSoulTesting;
 
 import java.util.Collection;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -134,7 +133,7 @@ public class Q10369_NoblesseSoulTesting extends Quest
 	{
 		if (player == null)
 		{
-			return super.onEvent(event, npc, player);
+			return null;
 		}
 		
 		final QuestState qs = getQuestState(player, false);
@@ -272,6 +271,19 @@ public class Q10369_NoblesseSoulTesting extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "BOTTLE_HINT":
+			{
+				showOnScreenMsg(player, NpcStringId.IF_YOU_DOUBLE_CLICK_THE_EMPTY_BOTTLE_IT_WILL_BECOME_FULL_OF_WATER, ExShowScreenMessage.TOP_CENTER, 5000);
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -521,10 +533,7 @@ public class Q10369_NoblesseSoulTesting extends Quest
 					if (!hasQuestItems(player, HOT_SPRINGS_WATER_BOTTLE))
 					{
 						showOnScreenMsg(player, NpcStringId.OPEN_THE_ITEM_SCREEN_AND_DOUBLE_CLICK_THE_EMPTY_WATER_BOTTLE, ExShowScreenMessage.TOP_CENTER, 5000);
-						ThreadPool.schedule(() ->
-						{
-							showOnScreenMsg(player, NpcStringId.IF_YOU_DOUBLE_CLICK_THE_EMPTY_BOTTLE_IT_WILL_BECOME_FULL_OF_WATER, ExShowScreenMessage.TOP_CENTER, 5000);
-						}, 5000);
+						startScriptTimer("BOTTLE_HINT", 5000, player);
 					}
 				}
 				else if (qs.isCond(16))

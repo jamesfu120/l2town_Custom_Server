@@ -22,6 +22,8 @@ package org.l2jmobius.gameserver.network.serverpackets;
 
 import static org.l2jmobius.gameserver.data.xml.MultisellData.PAGE_SIZE;
 
+import java.util.List;
+
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.holders.MultisellEntryHolder;
 import org.l2jmobius.gameserver.data.holders.PreparedMultisellListHolder;
@@ -31,10 +33,13 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.entity.item.holders.ItemInfo;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items from a multisell NPC to the client.<br>
+ * It contains information about the available items and their respective quantities.
  * @author Mobius
  */
 public class MultiSellList extends AbstractItemPacket
@@ -45,6 +50,14 @@ public class MultiSellList extends AbstractItemPacket
 	private final PreparedMultisellListHolder _list;
 	private final boolean _finished;
 	
+	/**
+	 * Creates a new {@code MultiSellList} packet for a specific player.<br>
+	 * This constructor initializes the list data and calculates the remaining items to display.<br>
+	 * It determines if there are more pages left based on the {@code PAGE_SIZE}.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param list The {@code PreparedMultisellListHolder} containing the sell entries.
+	 * @param index The current position in the list to start from.
+	 */
 	public MultiSellList(Player player, PreparedMultisellListHolder list, int index)
 	{
 		_player = player;
@@ -95,14 +108,17 @@ public class MultiSellList extends AbstractItemPacket
 			
 			// Those values will be passed down to MultiSellChoose packet.
 			buffer.writeShort(itemEnchantment != null ? itemEnchantment.getEnchantLevel() : 0); // enchant level
-			buffer.writeInt((itemEnchantment != null) && (itemEnchantment.getAugmentation() != null) ? itemEnchantment.getAugmentation().getOption1Id() : 0);
-			buffer.writeInt((itemEnchantment != null) && (itemEnchantment.getAugmentation() != null) ? itemEnchantment.getAugmentation().getOption2Id() : 0);
+			final AugmentationInstance itemAugmentation = itemEnchantment != null ? itemEnchantment.getAugmentation() : null;
+			buffer.writeInt(itemAugmentation != null ? itemAugmentation.getOption1Id() : 0);
+			buffer.writeInt(itemAugmentation != null ? itemAugmentation.getOption2Id() : 0);
 			writeItemElemental(itemEnchantment, buffer);
-			buffer.writeShort(entry.getProducts().size());
+			final List<ItemChanceHolder> products = entry.getProducts();
+			buffer.writeShort(products.size());
 			buffer.writeShort(entry.getIngredients().size());
-			for (ItemChanceHolder product : entry.getProducts())
+			for (ItemChanceHolder product : products)
 			{
-				final ItemTemplate template = ItemData.getInstance().getTemplate(product.getId());
+				final int productId = product.getId();
+				final ItemTemplate template = ItemData.getInstance().getTemplate(productId);
 				final ItemInfo displayItemEnchantment = _list.isMaintainEnchantment() && (itemEnchantment != null) && (template != null) && template.getClass().equals(itemEnchantment.getItem().getClass()) ? itemEnchantment : null;
 				if (template != null)
 				{
@@ -112,7 +128,7 @@ public class MultiSellList extends AbstractItemPacket
 				}
 				else
 				{
-					buffer.writeInt(product.getId());
+					buffer.writeInt(productId);
 					buffer.writeLong(0);
 					buffer.writeShort(65535);
 				}
@@ -120,14 +136,16 @@ public class MultiSellList extends AbstractItemPacket
 				buffer.writeLong(_list.getProductCount(product));
 				buffer.writeShort(product.getEnchantmentLevel() > 0 ? product.getEnchantmentLevel() : displayItemEnchantment != null ? displayItemEnchantment.getEnchantLevel() : 0); // enchant level
 				buffer.writeInt((int) Math.ceil(product.getChance())); // chance
-				buffer.writeInt((displayItemEnchantment != null) && (displayItemEnchantment.getAugmentation() != null) ? displayItemEnchantment.getAugmentation().getOption1Id() : 0);
-				buffer.writeInt((displayItemEnchantment != null) && (displayItemEnchantment.getAugmentation() != null) ? displayItemEnchantment.getAugmentation().getOption2Id() : 0);
+				final AugmentationInstance productAugmentation = displayItemEnchantment != null ? displayItemEnchantment.getAugmentation() : null;
+				buffer.writeInt(productAugmentation != null ? productAugmentation.getOption1Id() : 0);
+				buffer.writeInt(productAugmentation != null ? productAugmentation.getOption2Id() : 0);
 				writeItemElemental(displayItemEnchantment, buffer);
 			}
 			
 			for (ItemChanceHolder ingredient : entry.getIngredients())
 			{
-				final ItemTemplate template = ItemData.getInstance().getTemplate(ingredient.getId());
+				final int ingredientId = ingredient.getId();
+				final ItemTemplate template = ItemData.getInstance().getTemplate(ingredientId);
 				final ItemInfo displayItemEnchantment = (itemEnchantment != null) && (template != null) && template.getClass().equals(itemEnchantment.getItem().getClass()) ? itemEnchantment : null;
 				if (template != null)
 				{
@@ -136,14 +154,15 @@ public class MultiSellList extends AbstractItemPacket
 				}
 				else
 				{
-					buffer.writeInt(ingredient.getId());
+					buffer.writeInt(ingredientId);
 					buffer.writeShort(65535);
 				}
 				
 				buffer.writeLong(_list.getIngredientCount(ingredient));
 				buffer.writeShort(ingredient.getEnchantmentLevel() > 0 ? ingredient.getEnchantmentLevel() : displayItemEnchantment != null ? displayItemEnchantment.getEnchantLevel() : 0); // enchant level
-				buffer.writeInt((displayItemEnchantment != null) && (displayItemEnchantment.getAugmentation() != null) ? displayItemEnchantment.getAugmentation().getOption1Id() : 0);
-				buffer.writeInt((displayItemEnchantment != null) && (displayItemEnchantment.getAugmentation() != null) ? displayItemEnchantment.getAugmentation().getOption2Id() : 0);
+				final AugmentationInstance ingredientAugmentation = displayItemEnchantment != null ? displayItemEnchantment.getAugmentation() : null;
+				buffer.writeInt(ingredientAugmentation != null ? ingredientAugmentation.getOption1Id() : 0);
+				buffer.writeInt(ingredientAugmentation != null ? ingredientAugmentation.getOption2Id() : 0);
 				writeItemElemental(displayItemEnchantment, buffer);
 			}
 		}

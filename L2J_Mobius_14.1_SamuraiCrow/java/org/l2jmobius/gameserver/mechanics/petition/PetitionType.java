@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.petition;
 
 /**
- * Enum with petition types.
+ * This enum defines the different types of petitions available in the game.<br>
+ * It is used to categorize and identify various petition mechanics within {@code Petition}.
  * @author xban1x
  */
 public enum PetitionType

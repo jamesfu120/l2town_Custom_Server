@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.EventMonster;
+import org.l2jmobius.gameserver.entity.groups.CommandChannel;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -47,7 +49,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemCreate;
 import org.l2jmobius.gameserver.util.GMAudit;
 
 /**
- * Manages the creation and destruction of items within the game.
+ * This class manages the lifecycle of items within the game world.<br>
+ * It handles the creation and destruction of {@code Item} instances.
  * @author Mobius
  */
 public class ItemManager
@@ -55,18 +58,22 @@ public class ItemManager
 	private static final Logger LOGGER = Logger.getLogger(ItemManager.class.getName());
 	private static final Logger LOGGER_ITEMS = Logger.getLogger("item");
 	
+	/**
+	 * Private constructor for the {@code ItemManager} class.<br>
+	 * This prevents other classes from creating new instances of this manager.
+	 */
 	private ItemManager()
 	{
 	}
 	
 	/**
-	 * Creates a new item based on the specified parameters and logs the creation process.<br>
-	 * This overloaded version does not require a reference object.
-	 * @param process an ItemProcessType identifier of the process triggering this action
-	 * @param itemId the item ID of the item to be created
-	 * @param count the quantity of the item for stackable items
-	 * @param actor the player requesting the item creation
-	 * @return the created item
+	 * Creates a new {@code Item} instance based on the provided details.<br>
+	 * This method handles the creation logic for various item processes.
+	 * @param process The type of process used to create the item.
+	 * @param itemId The unique identifier of the item template.
+	 * @param count The quantity of the item to create.
+	 * @param actor The {@code Player} who is performing the action.
+	 * @return The newly created {@code Item} object.
 	 */
 	public static Item createItem(ItemProcessType process, int itemId, int count, Player actor)
 	{
@@ -74,14 +81,15 @@ public class ItemManager
 	}
 	
 	/**
-	 * Creates an item with a specified ID, quantity, and logs the creation.<br>
-	 * This method handles loot privileges, adds the item to the world, configures logging settings and notifies scripts of the creation.
-	 * @param process an ItemProcessType identifier for the process triggering the action (e.g., "LOOT" or "BUY")
-	 * @param itemId the unique ID of the item to create
-	 * @param count the quantity of the item for stackable items
-	 * @param actor the creature (typically a player) requesting the item creation
-	 * @param reference an object referencing the action, such as an NPC selling an item or previous item in transformation
-	 * @return the created item with the specified parameters
+	 * Creates and initializes a new {@code Item} instance in the world.<br>
+	 * This method handles loot logic, stack counts, and logging based on the provided parameters.<br>
+	 * It also notifies any active scripts for item creation events.
+	 * @param process The type of process used to create the item.
+	 * @param itemId The unique identifier of the item template.
+	 * @param count The quantity of the item if it is stackable.
+	 * @param actor The {@code Creature} performing the action.
+	 * @param reference An object providing context for the creation, such as a monster or world object.
+	 * @return The newly created {@code Item} instance.
 	 */
 	public static Item createItem(ItemProcessType process, int itemId, int count, Creature actor, Object reference)
 	{
@@ -94,9 +102,10 @@ public class ItemManager
 			{
 				// If in CommandChannel and was killing a World/RaidBoss.
 				final Attackable raid = (Attackable) reference;
-				if ((raid.getFirstCommandChannelAttacked() != null) && !PlayerConfig.AUTO_LOOT_RAIDS)
+				final CommandChannel firstCC = raid.getFirstCommandChannelAttacked();
+				if ((firstCC != null) && !PlayerConfig.AUTO_LOOT_RAIDS)
 				{
-					item.setOwnerId(raid.getFirstCommandChannelAttacked().getLeaderObjectId());
+					item.setOwnerId(firstCC.getLeaderObjectId());
 					itemLootShedule = ThreadPool.schedule(new ResetOwner(item), PlayerConfig.LOOT_RAIDS_PRIVILEGE_INTERVAL);
 					item.setItemLootShedule(itemLootShedule);
 				}
@@ -118,15 +127,16 @@ public class ItemManager
 			item.setCount(count);
 		}
 		
+		final ItemTemplate itemTemplate = item.getTemplate();
 		if ((GeneralConfig.LOG_ITEMS && ((!GeneralConfig.LOG_ITEMS_SMALL_LOG) && (!GeneralConfig.LOG_ITEMS_IDS_ONLY))) || (GeneralConfig.LOG_ITEMS_SMALL_LOG && (item.isEquipable() || (item.getId() == Inventory.ADENA_ID))) || (GeneralConfig.LOG_ITEMS_IDS_ONLY && GeneralConfig.LOG_ITEMS_IDS_LIST.contains(item.getId())))
 		{
 			if (item.isEnchanted())
 			{
-				LOGGER_ITEMS.info(StringUtil.concat("CREATE:", String.valueOf(process), ", item ", String.valueOf(item.getObjectId()), ":+", String.valueOf(item.getEnchantLevel()), " ", item.getTemplate().getName(), "(", String.valueOf(item.getCount()), "), ", String.valueOf(actor), ", ", String.valueOf(reference)));
+				LOGGER_ITEMS.info(StringUtil.concat("CREATE:", String.valueOf(process), ", item ", String.valueOf(item.getObjectId()), ":+", String.valueOf(item.getEnchantLevel()), " ", itemTemplate.getName(), "(", String.valueOf(item.getCount()), "), ", String.valueOf(actor), ", ", String.valueOf(reference)));
 			}
 			else
 			{
-				LOGGER_ITEMS.info(StringUtil.concat("CREATE:", String.valueOf(process), ", item ", String.valueOf(item.getObjectId()), ":", item.getTemplate().getName(), "(", String.valueOf(item.getCount()), "), ", String.valueOf(actor), ", ", String.valueOf(reference)));
+				LOGGER_ITEMS.info(StringUtil.concat("CREATE:", String.valueOf(process), ", item ", String.valueOf(item.getObjectId()), ":", itemTemplate.getName(), "(", String.valueOf(item.getCount()), "), ", String.valueOf(actor), ", ", String.valueOf(reference)));
 			}
 		}
 		
@@ -135,7 +145,8 @@ public class ItemManager
 			String referenceName = "no-reference";
 			if (reference instanceof WorldObject)
 			{
-				referenceName = (((WorldObject) reference).getName() != null ? ((WorldObject) reference).getName() : "no-name");
+				final String worldObjName = ((WorldObject) reference).getName();
+				referenceName = (worldObjName != null ? worldObjName : "no-name");
 			}
 			else if (reference instanceof String)
 			{
@@ -147,34 +158,38 @@ public class ItemManager
 		}
 		
 		// Notify to scripts.
-		if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_CREATE, item.getTemplate()))
+		final EventDispatcher eventDispatcher = EventDispatcher.getInstance();
+		if (eventDispatcher.hasListener(EventType.ON_ITEM_CREATE, itemTemplate))
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnItemCreate(item, actor, reference), item.getTemplate());
+			eventDispatcher.notifyEventAsync(new OnItemCreate(item, actor, reference), itemTemplate);
 		}
 		
 		return item;
 	}
 	
 	/**
-	 * Destroys the specified item, making it unusable, removes it from the world and logs the deletion.<br>
-	 * This method also handles special cases, such as deleting pets associated with pet control items.
-	 * @param process an ItemProcessType identifier for the process triggering this action
-	 * @param item the item instance to be destroyed
-	 * @param actor the player requesting the item destruction
-	 * @param reference an object referencing the action, such as an NPC or another item
+	 * Removes an {@code Item} from the game world and database.<br>
+	 * This method updates the item status to {@code VOID} and releases its unique ID.<br>
+	 * It also handles logging for specific processes and deletes associated pets if applicable.
+	 * @param process The type of process used to destroy the item.
+	 * @param item The {@code Item} instance to be removed.
+	 * @param actor The {@code Player} who performed the action.
+	 * @param reference An optional object providing context for the destruction.
 	 */
 	public static void destroyItem(ItemProcessType process, Item item, Player actor, Object reference)
 	{
 		synchronized (item)
 		{
 			final long old = item.getCount();
+			final ItemTemplate itemTemplate = item.getTemplate();
 			item.setCount(0);
 			item.setOwnerId(0);
 			item.setItemLocation(ItemLocation.VOID);
 			item.setLastChange(Item.REMOVED);
 			
 			World.removeObject(item);
-			IdManager.getInstance().releaseId(item.getObjectId());
+			final int objectId = item.getObjectId();
+			IdManager.getInstance().releaseId(objectId);
 			
 			if ((process != null) && (process != ItemProcessType.NONE))
 			{
@@ -182,11 +197,11 @@ public class ItemManager
 				{
 					if (item.isEnchanted())
 					{
-						LOGGER_ITEMS.info(StringUtil.concat("DELETE:", String.valueOf(process), ", item ", String.valueOf(item.getObjectId()), ":+", String.valueOf(item.getEnchantLevel()), " ", item.getTemplate().getName(), "(", String.valueOf(item.getCount()), "), PrevCount(", String.valueOf(old), "), ", String.valueOf(actor), ", ", String.valueOf(reference)));
+						LOGGER_ITEMS.info(StringUtil.concat("DELETE:", String.valueOf(process), ", item ", String.valueOf(objectId), ":+", String.valueOf(item.getEnchantLevel()), " ", itemTemplate.getName(), "(", String.valueOf(old), "), PrevCount(", String.valueOf(old), "), ", String.valueOf(actor), ", ", String.valueOf(reference)));
 					}
 					else
 					{
-						LOGGER_ITEMS.info(StringUtil.concat("DELETE:", String.valueOf(process), ", item ", String.valueOf(item.getObjectId()), ":", item.getTemplate().getName(), "(", String.valueOf(item.getCount()), "), PrevCount(", String.valueOf(old), "), ", String.valueOf(actor), ", ", String.valueOf(reference)));
+						LOGGER_ITEMS.info(StringUtil.concat("DELETE:", String.valueOf(process), ", item ", String.valueOf(objectId), ":", itemTemplate.getName(), "(", String.valueOf(old), "), PrevCount(", String.valueOf(old), "), ", String.valueOf(actor), ", ", String.valueOf(reference)));
 					}
 				}
 				
@@ -203,18 +218,18 @@ public class ItemManager
 					}
 					
 					final String targetName = (actor.getTarget() != null ? actor.getTarget().getName() : "no-target");
-					GMAudit.logAction(String.valueOf(actor), StringUtil.concat(String.valueOf(process), "(id: ", String.valueOf(item.getId()), " count: ", String.valueOf(item.getCount()), " itemObjId: ", String.valueOf(item.getObjectId()), ")"), targetName, StringUtil.concat("Object referencing this action is: ", referenceName));
+					GMAudit.logAction(String.valueOf(actor), StringUtil.concat(String.valueOf(process), "(id: ", String.valueOf(item.getId()), " count: ", String.valueOf(old), " itemObjId: ", String.valueOf(objectId), ")"), targetName, StringUtil.concat("Object referencing this action is: ", referenceName));
 				}
 			}
 			
 			// If it's a pet control item, delete the pet as well.
-			if (item.getTemplate().isPetItem())
+			if (itemTemplate.isPetItem())
 			{
 				try (Connection con = DatabaseFactory.getConnection();
 					PreparedStatement statement = con.prepareStatement("DELETE FROM pets WHERE item_obj_id=?"))
 				{
 					// Delete the pet in database.
-					statement.setInt(1, item.getObjectId());
+					statement.setInt(1, objectId);
 					statement.execute();
 				}
 				catch (Exception e)

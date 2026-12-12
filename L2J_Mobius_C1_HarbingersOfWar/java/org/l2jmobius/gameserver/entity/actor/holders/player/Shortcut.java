@@ -22,6 +22,9 @@ package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
 
+/**
+ * Represents a player shortcut entry mapping a location or action to a hotkey slot.
+ */
 public class Shortcut
 {
 	/** Slot from 0 to 11. */
@@ -35,6 +38,14 @@ public class Shortcut
 	/** Shortcut level (skills). */
 	private final int _level;
 	
+	/**
+	 * Creates a shortcut with the given slot, page, type, id and level.
+	 * @param slot The slot position (0-11).
+	 * @param page The page number (0-9).
+	 * @param type The {@code ShortcutType}.
+	 * @param id The shortcut id.
+	 * @param level The level (mainly for skills).
+	 */
 	public Shortcut(int slot, int page, ShortcutType type, int id, int level)
 	{
 		_slot = slot;
@@ -45,8 +56,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut ID.
-	 * @return the ID
+	 * Retrieves the shortcut id.
+	 * @return The id as an {@code int}.
 	 */
 	public int getId()
 	{
@@ -54,8 +65,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut level.
-	 * @return the level
+	 * Retrieves the level of this shortcut (mainly for skills).
+	 * @return The level as an {@code int}.
 	 */
 	public int getLevel()
 	{
@@ -63,8 +74,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut page.
-	 * @return the page
+	 * Retrieves the page number.
+	 * @return The page as an {@code int}.
 	 */
 	public int getPage()
 	{
@@ -72,8 +83,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut slot.
-	 * @return the slot
+	 * Retrieves the slot index.
+	 * @return The slot as an {@code int}.
 	 */
 	public int getSlot()
 	{
@@ -81,8 +92,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut type.
-	 * @return the type
+	 * Retrieves the shortcut type.
+	 * @return The {@code ShortcutType}.
 	 */
 	public ShortcutType getType()
 	{

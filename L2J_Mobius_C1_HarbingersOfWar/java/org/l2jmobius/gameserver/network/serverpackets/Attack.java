@@ -31,45 +31,56 @@ import org.l2jmobius.gameserver.entity.actor.holders.creature.Hit;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify it of an attack occurring in the game world.<br>
+ * It contains details about the attacker, the target, and the resulting damage.
+ */
 public class Attack extends ServerPacket
 {
 	private final int _attackerObjId;
-	private final boolean _soulshot;
-	private final int _ssGrade;
 	private final Location _attackerLoc;
 	private final Location _targetLoc;
 	private final List<Hit> _hits = new ArrayList<>();
 	
 	/**
-	 * @param attacker
-	 * @param target
-	 * @param useShots
-	 * @param ssGrade
+	 * Creates a new {@code Attack} packet.<br>
+	 * This packet represents an attack action between two creatures.<br>
+	 * It stores the attacker and target information.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
 	 */
-	public Attack(Creature attacker, Creature target, boolean useShots, int ssGrade)
+	public Attack(Creature attacker, Creature target)
 	{
 		_attackerObjId = attacker.getObjectId();
-		_soulshot = useShots;
-		_ssGrade = ssGrade;
 		_attackerLoc = new Location(attacker);
 		_targetLoc = new Location(target);
 	}
 	
 	/**
-	 * Adds hit to the attack (Attacks such as dual dagger/sword/fist has two hits)
-	 * @param target
-	 * @param damage
-	 * @param miss
-	 * @param crit
-	 * @param shld
+	 * Adds a new {@code Hit} to the list of hits.<br>
+	 * This method updates the internal collection used for attack data.
+	 * @param hit The {@code Hit} object to be added.
 	 */
-	public void addHit(Creature target, int damage, boolean miss, boolean crit, byte shld)
+	public void addHit(Hit hit)
 	{
-		_hits.add(new Hit(target, damage, miss, crit, shld, _soulshot, _ssGrade));
+		_hits.add(hit);
 	}
 	
 	/**
-	 * @return {@code true} if current attack contains at least 1 hit.
+	 * Retrieves the list of all hits associated with this attack.<br>
+	 * This method returns the internal {@code List} of {@code Hit} objects.
+	 * @return a {@code List} containing all {@code Hit} instances.
+	 */
+	public List<Hit> getHits()
+	{
+		return _hits;
+	}
+	
+	/**
+	 * Checks if the attack contains any hits.<br>
+	 * Returns {@code true} if there is at least one hit in the list.<br>
+	 * Returns {@code false} if the list is empty.
+	 * @return a boolean indicating whether the attack has hits.
 	 */
 	public boolean hasHits()
 	{
@@ -77,23 +88,40 @@ public class Attack extends ServerPacket
 	}
 	
 	/**
-	 * @return {@code true} if attack has soul shot charged.
-	 */
-	public boolean hasSoulshot()
-	{
-		return _soulshot;
-	}
-	
-	/**
-	 * Writes current hit
-	 * @param hit
-	 * @param buffer
+	 * Writes the details of a single {@code Hit} into the provided buffer.<br>
+	 * This method handles serializing target ID, damage and flags.
+	 * @param hit The {@code Hit} object containing the data to write.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
 	 */
 	private void writeHit(Hit hit, WriteBuffer buffer)
 	{
 		buffer.writeInt(hit.getTargetId());
 		buffer.writeInt(hit.getDamage());
-		buffer.writeByte(hit.getFlags());
+		
+		int flags = 0;
+		if (hit.isMiss())
+		{
+			flags = 0x80;
+		}
+		else
+		{
+			if (hit.isShotUsed())
+			{
+				flags = 0x10 | hit.getGrade();
+			}
+			
+			if (hit.isCritical())
+			{
+				flags |= 0x20;
+			}
+			
+			if (hit.isBlocked())
+			{
+				flags |= 0x40;
+			}
+		}
+		
+		buffer.writeByte(flags);
 	}
 	
 	@Override

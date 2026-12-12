@@ -24,6 +24,7 @@ import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
@@ -37,7 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.2.2.3.2.5 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to crystallize an item.<br>
+ * This packet initiates the process of converting a specific {@code Item} into its crystal form based on server configurations.
  */
 public class RequestCrystallizeItem extends ClientPacket
 {
@@ -84,9 +86,10 @@ public class RequestCrystallizeItem extends ClientPacket
 		{
 			player.sendPacket(SystemMessageId.CANNOT_CRYSTALLIZE_CRYSTALLIZATION_SKILL_LEVEL_TOO_LOW);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
-			if ((player.getRace() != Race.DWARF) && (player.getPlayerClass().getId() != 117) && (player.getPlayerClass().getId() != 55))
+			final int classId = player.getPlayerClass().getId();
+			if ((player.getRace() != Race.DWARF) && (classId != 117) && (classId != 55))
 			{
-				PacketLogger.info("Player " + getClient() + " used crystalize with classid: " + player.getPlayerClass().getId());
+				PacketLogger.info("Player " + getClient() + " used crystalize with classid: " + classId);
 			}
 			return;
 		}
@@ -103,7 +106,7 @@ public class RequestCrystallizeItem extends ClientPacket
 			
 			if (_count > item.getCount())
 			{
-				_count = player.getInventory().getItemByObjectId(_objectId).getCount();
+				_count = inventory.getItemByObjectId(_objectId).getCount();
 			}
 		}
 		
@@ -113,9 +116,10 @@ public class RequestCrystallizeItem extends ClientPacket
 			return;
 		}
 		
-		if (!itemToRemove.getTemplate().isCrystallizable() || (itemToRemove.getTemplate().getCrystalCount() <= 0) || (itemToRemove.getTemplate().getCrystalType() == CrystalType.NONE))
+		final ItemTemplate template = itemToRemove.getTemplate();
+		if (!template.isCrystallizable() || (template.getCrystalCount() <= 0) || (template.getCrystalType() == CrystalType.NONE))
 		{
-			PacketLogger.warning(player.getName() + " (" + player.getObjectId() + ") tried to crystallize " + itemToRemove.getTemplate().getId());
+			PacketLogger.warning(player.getName() + " (" + player.getObjectId() + ") tried to crystallize " + template.getId());
 			return;
 		}
 		
@@ -128,7 +132,7 @@ public class RequestCrystallizeItem extends ClientPacket
 		// Check if the char can crystallize items and return if false;
 		boolean canCrystallize = true;
 		
-		switch (itemToRemove.getTemplate().getCrystalTypePlus())
+		switch (template.getCrystalTypePlus())
 		{
 			case C:
 			{
@@ -199,7 +203,7 @@ public class RequestCrystallizeItem extends ClientPacket
 		
 		// remove from inventory
 		final Item removedItem = player.getInventory().destroyItem(ItemProcessType.DESTROY, _objectId, _count, player, null);
-		if (removedItem == null) // Crystals were given even when nothing was destroyed.
+		if (removedItem == null)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			player.setInCrystallize(false);
@@ -211,8 +215,8 @@ public class RequestCrystallizeItem extends ClientPacket
 		player.sendPacket(iu); // Sent inventory update for destruction instantly.
 		
 		// add crystals
-		final int crystalId = itemToRemove.getTemplate().getCrystalItemId();
-		final int crystalAmount = itemToRemove.getCrystalCount();
+		final int crystalId = template.getCrystalItemId();
+		final int crystalAmount = template.getCrystalCount();
 		final Item createditem = player.getInventory().addItem(ItemProcessType.COMPENSATE, crystalId, crystalAmount, player, player);
 		player.sendMessage(removedItem.getName() + " has been crystallized.");
 		

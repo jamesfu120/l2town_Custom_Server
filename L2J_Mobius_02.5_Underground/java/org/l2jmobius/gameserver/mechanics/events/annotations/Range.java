@@ -23,6 +23,9 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * Defines a spatial range for an event or mechanic.<br>
+ * This annotation is used to specify the distance limits of an effect.<br>
+ * It can be applied multiple times to a method using {@code Ranges}.
  * @author UnAfraid
  */
 @Repeatable(Ranges.class)

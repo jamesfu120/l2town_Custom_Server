@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to a player when another player has finished their trade.<br>
+ * It notifies the client that the trading session with the other party is complete.
+ */
 public class TradeOtherDone extends ServerPacket
 {
 	public static final TradeOtherDone STATIC_PACKET = new TradeOtherDone();
 	
+	/**
+	 * Private constructor for the {@code TradeOtherDone} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code TradeOtherDone.STATIC_PACKET} to access the singleton instance.
+	 */
 	private TradeOtherDone()
 	{
 	}

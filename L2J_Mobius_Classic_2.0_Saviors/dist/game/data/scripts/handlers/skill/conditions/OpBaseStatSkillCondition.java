@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a creature meets the required base statistic for a skill.<br>
+ * This condition compares the current {@code BaseStat} of an actor against a specified value.
  * @author Mobius
  */
 public class OpBaseStatSkillCondition implements ISkillCondition
@@ -36,6 +38,12 @@ public class OpBaseStatSkillCondition implements ISkillCondition
 	private final int _min;
 	private final int _max;
 	
+	/**
+	 * Creates a new skill condition based on base statistics.<br>
+	 * This constructor extracts the required values from a {@code StatSet}.<br>
+	 * It sets the target {@code BaseStat}, minimum value, and maximum value.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public OpBaseStatSkillCondition(StatSet params)
 	{
 		_stat = params.getEnum("stat", BaseStat.class);
@@ -43,6 +51,14 @@ public class OpBaseStatSkillCondition implements ISkillCondition
 		_max = params.getInt("max", 2147483647);
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the required base stat requirements.<br>
+	 * It verifies if the current stat value falls between the defined minimum and maximum limits.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @return {@code true} if the stat is within the required range, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

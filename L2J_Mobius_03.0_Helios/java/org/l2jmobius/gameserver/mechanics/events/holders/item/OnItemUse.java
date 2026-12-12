@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a player uses an {@code Item}.<br>
+ * It holds the necessary data for processing item usage logic within the game engine.
  * @author Mobius
  */
 public class OnItemUse implements IBaseEvent
@@ -33,22 +35,43 @@ public class OnItemUse implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * Creates a new {@code OnItemUse} event.<br>
+	 * This method initializes the event with a specific player and item.
+	 * @param player The {@code Player} who used the item.
+	 * @param item The {@code Item} that was used.
+	 */
 	public OnItemUse(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who used the item.
+	 * @return the {@code Player} instance.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the item that was used by the player.
+	 * @return the {@code Item} instance.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

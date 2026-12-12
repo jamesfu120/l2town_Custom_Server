@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00190_LostDream;
 
@@ -25,7 +29,7 @@ import quests.Q00187_NikolasHeart.Q00187_NikolasHeart;
 
 /**
  * Lost Dream (190)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00190_LostDream extends Quest
 {
@@ -58,7 +62,7 @@ public class Q00190_LostDream extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30512-03.htm":
+			case "head_blacksmith_kusto_q0190_03.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -68,7 +72,7 @@ public class Q00190_LostDream extends Quest
 				}
 				break;
 			}
-			case "30512-06.html":
+			case "head_blacksmith_kusto_q0190_06.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -78,7 +82,7 @@ public class Q00190_LostDream extends Quest
 				}
 				break;
 			}
-			case "30113-02.html":
+			case "juria_q0190_02.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -86,7 +90,7 @@ public class Q00190_LostDream extends Quest
 				}
 				break;
 			}
-			case "30113-03.html":
+			case "juria_q0190_03.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -114,7 +118,7 @@ public class Q00190_LostDream extends Quest
 				final QuestState q187 = player.getQuestState(Q00187_NikolasHeart.class.getSimpleName());
 				if ((q187 != null) && q187.isCompleted())
 				{
-					htmltext = (player.getLevel() >= MIN_LEVEL) ? "30512-01.htm" : "30512-02.htm";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "head_blacksmith_kusto_q0190_01.htm" : "head_blacksmith_kusto_q0190_02.htm";
 				}
 			}
 		}
@@ -126,20 +130,20 @@ public class Q00190_LostDream extends Quest
 				{
 					if (memoState == 1)
 					{
-						htmltext = "30512-04.html";
+						htmltext = "head_blacksmith_kusto_q0190_04.html";
 					}
 					else if (memoState == 2)
 					{
-						htmltext = "30512-05.html";
+						htmltext = "head_blacksmith_kusto_q0190_05.html";
 					}
 					else if ((memoState >= 3) && (memoState <= 4))
 					{
-						htmltext = "30512-07.html";
+						htmltext = "head_blacksmith_kusto_q0190_07.html";
 					}
 					else if (memoState == 5)
 					{
-						htmltext = "30512-08.html";
-						giveAdena(player, 109427, true);
+						htmltext = "head_blacksmith_kusto_q0190_08.html";
+						giveAdena(player, 127224, true);
 						if (player.getLevel() < MAX_LEVEL_FOR_EXP_SP)
 						{
 							addExpAndSp(player, 309467, 20614);
@@ -153,11 +157,11 @@ public class Q00190_LostDream extends Quest
 				{
 					if (memoState == 1)
 					{
-						htmltext = "30113-01.html";
+						htmltext = "juria_q0190_01.html";
 					}
 					else if (memoState == 2)
 					{
-						htmltext = "30113-04.html";
+						htmltext = "juria_q0190_04.html";
 					}
 					break;
 				}
@@ -167,11 +171,11 @@ public class Q00190_LostDream extends Quest
 					{
 						qs.setMemoState(5);
 						qs.setCond(5, true);
-						htmltext = "30621-01.html";
+						htmltext = "maestro_nikola_q0190_01.html";
 					}
 					else if (memoState == 5)
 					{
-						htmltext = "30621-02.html";
+						htmltext = "maestro_nikola_q0190_02.html";
 					}
 					break;
 				}
@@ -181,11 +185,11 @@ public class Q00190_LostDream extends Quest
 					{
 						qs.setMemoState(4);
 						qs.setCond(4, true);
-						htmltext = "30673-01.html";
+						htmltext = "researcher_lorain_q0190_01.html";
 					}
 					else if (memoState == 4)
 					{
-						htmltext = "30673-02.html";
+						htmltext = "researcher_lorain_q0190_02.html";
 					}
 					break;
 				}

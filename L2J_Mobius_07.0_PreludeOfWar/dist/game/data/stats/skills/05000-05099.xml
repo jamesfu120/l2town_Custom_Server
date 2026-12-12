@@ -105,7 +105,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>5964</power>
@@ -216,7 +216,7 @@
 			<value level="4">HEAL_EFFECT_DOWN</value>
 			<value level="5">STUN</value>
 		</abnormalType>
-		<abnormalVisualEffect>DANCE_ROOT</abnormalVisualEffect>
+		<abnormalVisualEffect>DANCE_STUN</abnormalVisualEffect>
 		<activateRate>
 			<value level="1">-1</value>
 			<value level="2">-1</value>
@@ -276,18 +276,12 @@
 			<value level="4">0</value>
 			<value level="5">0</value>
 		</specialLevel>
-		<trait>
-			<value level="1">NONE</value>
-			<value level="2">NONE</value>
-			<value level="3">NONE</value>
-			<value level="4">DERANGEMENT</value>
-			<value level="5">DERANGEMENT</value>
-		</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="DispelByCategory" fromLevel="5" toLevel="5">
 				<slot>BUFF</slot>
-				<rate>20</rate>
-				<max>10</max>
+				<rate>10</rate>
+				<max>20</max>
 			</effect>
 			<effect name="HealPercent" fromLevel="1" toLevel="1">
 				<power>3</power>
@@ -314,13 +308,13 @@
 			</effect>
 			<effect name="Speed">
 				<amount>
-					<value level="1">1</value>
-					<value level="2">1</value>
-					<value level="3">1.2</value>
-					<value level="4">1</value>
-					<value level="5">1</value>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">20</value>
+					<value level="4">0</value>
+					<value level="5">0</value>
 				</amount>
-				<mode>DIFF</mode>
+				<mode>PER</mode>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
 				<amount>
@@ -453,7 +447,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -610,7 +604,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -715,7 +709,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="5021" toLevel="12" name="Inspiration of Einhasad">
 		<!-- State of dealing Holy attack. -->
@@ -742,19 +736,33 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<mpConsume>
-			<value level="1">13</value>
-			<value level="2">20</value>
-			<value level="3">27</value>
-			<value level="4">35</value>
-			<value level="5">45</value>
-			<value level="6">55</value>
-			<value level="7">65</value>
-			<value level="8">69</value>
-			<value level="9">73</value>
-			<value level="10">75</value>
-			<value level="11">77</value>
-			<value level="12">78</value>
+			<value level="1">10</value>
+			<value level="2">16</value>
+			<value level="3">21</value>
+			<value level="4">28</value>
+			<value level="5">36</value>
+			<value level="6">44</value>
+			<value level="7">52</value>
+			<value level="8">55</value>
+			<value level="9">58</value>
+			<value level="10">60</value>
+			<value level="11">61</value>
+			<value level="12">62</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">7</value>
+			<value level="5">9</value>
+			<value level="6">11</value>
+			<value level="7">13</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>25000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -850,7 +858,7 @@
 			<value level="11">90</value>
 			<value level="12">95</value>
 		</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="5024" toLevel="12" name="Decrease Atk. Spd.">
 		<!-- Level 1: Atk. Spd. decreases momentarily. Effect 1. -->
@@ -1653,19 +1661,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5051" toLevel="12" name="Blazing Circle">
 		<icon>icon.skill0000</icon>
@@ -1845,19 +1867,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -1905,19 +1941,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5055" toLevel="12" name="Aqua Splash">
 		<icon>icon.skill0000</icon>
@@ -1949,19 +1999,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5056" toLevel="12" name="Hurricane">
 		<icon>icon.skill0000</icon>
@@ -2065,19 +2129,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5058" toLevel="12" name="Tempest">
 		<icon>icon.skill0000</icon>
@@ -2109,19 +2187,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5059" toLevel="12" name="Rock Strike">
 		<icon>icon.skill0000</icon>
@@ -2151,19 +2243,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5060" toLevel="12" name="Earthquake">
 		<icon>icon.skill0000</icon>
@@ -2193,19 +2299,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5061" toLevel="12" name="Earthquake">
 		<icon>icon.skill0000</icon>
@@ -2237,19 +2357,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5062" toLevel="12" name="Holy Strike">
 		<icon>icon.skill0000</icon>
@@ -2279,19 +2413,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5063" toLevel="12" name="Holy Circle">
 		<icon>icon.skill0000</icon>
@@ -2321,19 +2469,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5064" toLevel="12" name="Holy Blast">
 		<icon>icon.skill0000</icon>
@@ -2365,19 +2527,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5065" toLevel="12" name="Unholy Strike">
 		<icon>icon.skill0000</icon>
@@ -2407,19 +2583,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -2467,19 +2657,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5067" toLevel="12" name="Unholy Blast">
 		<icon>icon.skill0000</icon>
@@ -2511,19 +2715,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="5068" toLevel="12" name="Decrease Speed">
 		<!-- Speed decreases momentarily. Effect 3. -->
@@ -2559,19 +2777,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 		<reuseDelay>7000</reuseDelay>
 	</skill>
 	<skill id="5069" toLevel="12" name="Decrease Atk. Spd.">
@@ -2608,19 +2840,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="5070" toLevel="12" name="Decrease Casting Spd.">
@@ -2657,19 +2903,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="5071" toLevel="12" name="Decrease P. Atk.">
@@ -2706,19 +2966,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="5072" toLevel="12" name="Decrease M. Atk.">
@@ -2755,19 +3029,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">7</value>
-			<value level="2">10</value>
-			<value level="3">14</value>
-			<value level="4">18</value>
-			<value level="5">23</value>
-			<value level="6">28</value>
-			<value level="7">33</value>
-			<value level="8">35</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
-			<value level="11">39</value>
-			<value level="12">39</value>
+			<value level="1">5</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">18</value>
+			<value level="6">22</value>
+			<value level="7">26</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">31</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">8</value>
+			<value level="10">8</value>
+			<value level="11">8</value>
+			<value level="12">8</value>
+		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="5073" toLevel="12" name="Power Shot">
@@ -3166,11 +3454,12 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>
-			<value level="1">75</value>
-			<value level="2">75</value>
-			<value level="3">75</value>
-			<value level="4">20</value>
+			<value level="1">60</value>
+			<value level="2">60</value>
+			<value level="3">60</value>
+			<value level="4">5</value>
 		</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<effects>
 			<effect name="FatalBlow">
 				<power>
@@ -3240,7 +3529,7 @@
 			<value level="3">93</value>
 			<value level="4">5</value>
 		</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -3336,7 +3625,7 @@
 		<magicLevel>-1</magicLevel>
 		<mpConsume>23</mpConsume>
 		<specialLevel>-1</specialLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<canKill>true</canKill>
@@ -3445,7 +3734,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -3587,6 +3876,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 	</skill>
 </list>

@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 
 /**
+ * This class handles the calculation of fees associated with the {@code ensoul} mechanic.<br>
+ * It determines the costs required for players to perform specific actions within this system.
  * @author UnAfraid
  */
 public class EnsoulFee
@@ -29,31 +31,65 @@ public class EnsoulFee
 	private final ItemHolder[] _ensoulFee = new ItemHolder[3];
 	private final ItemHolder[] _resoulFees = new ItemHolder[3];
 	
+	/**
+	 * Creates a new {@code EnsoulFee} instance.<br>
+	 * This constructor sets the required crystal type for the fee.
+	 * @param type The {@code CrystalType} associated with this fee.
+	 */
 	public EnsoulFee(CrystalType type)
 	{
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the type of crystal associated with this fee.<br>
+	 * This method returns the {@code CrystalType} stored in the object.
+	 * @return The {@code CrystalType} of the fee.
+	 */
 	public CrystalType getCrystalType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Sets the required item for a specific ensoul fee.<br>
+	 * This updates the {@code _ensoulFee} array at the given position.
+	 * @param index The position in the array to update.
+	 * @param item The {@code ItemHolder} object to assign.
+	 */
 	public void setEnsoul(int index, ItemHolder item)
 	{
 		_ensoulFee[index] = item;
 	}
 	
+	/**
+	 * Sets a specific {@code ItemHolder} for the resoul fee.<br>
+	 * This updates the array at the given position.
+	 * @param index The position in the array to update.
+	 * @param item The {@code ItemHolder} to store at the specified index.
+	 */
 	public void setResoul(int index, ItemHolder item)
 	{
 		_resoulFees[index] = item;
 	}
 	
+	/**
+	 * Retrieves an {@code ItemHolder} from the ensoul fee list.<br>
+	 * The item is located at the specified position in the array.
+	 * @param index The position of the item to retrieve.
+	 * @return The {@code ItemHolder} at the given index.
+	 */
 	public ItemHolder getEnsoul(int index)
 	{
 		return _ensoulFee[index];
 	}
 	
+	/**
+	 * Retrieves a specific {@code ItemHolder} from the resoul fees list.<br>
+	 * This method uses the provided {@code index} to find the item.
+	 * @param index The position of the item in the array.
+	 * @return The {@code ItemHolder} at the specified position.
+	 */
 	public ItemHolder getResoul(int index)
 	{
 		return _resoulFees[index];

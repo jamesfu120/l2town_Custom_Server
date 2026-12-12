@@ -52,14 +52,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.PolygonTerritory;
 
 /**
- * Seed of Destruction instance zone.<br>
- * TODO:
- * <ul>
- * <li>No random mob spawns after mob kill.</li>
- * <li>Implement Seed of Destruction Defense state and one party instances.</li>
- * <li>Use proper zone spawn system.</li>
- * </ul>
- * Please maintain consistency between the Seed scripts.
+ * This class handles the logic for the first stage of the Seed of Destruction instance zone.<br>
+ * It manages the progression and mechanics specific to this initial area.
  * @author Gigiikun
  */
 public class Stage1 extends InstanceScript implements IXmlReader
@@ -192,6 +186,11 @@ public class Stage1 extends InstanceScript implements IXmlReader
 	private static final int TEMPLATE_ID = 110; // this is the client number
 	private static final int MAX_DEVICESPAWNEDMOBCOUNT = 100; // prevent too much mob spawn
 	
+	/**
+	 * Initializes the {@code Stage1} instance.<br>
+	 * This constructor sets up initial NPCs, traps, and zone behaviors.<br>
+	 * It calls {@code load} to load configuration data.
+	 */
 	public Stage1()
 	{
 		super(TEMPLATE_ID);
@@ -211,6 +210,67 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		addDespawnId(SPAWN_DEVICE);
 	}
 	
+	/**
+	 * Handles specific timer events triggered within the instance.<br>
+	 * This method processes logic for spawning mobs, checking door status, and managing NPC health.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the interaction.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
+		{
+			switch (event)
+			{
+				case "Spawn":
+				{
+					final List<Player> players = new ArrayList<>(world.getPlayers());
+					final int deviceCount = world.getParameters().getInt("deviceCount", 0);
+					if ((deviceCount < MAX_DEVICESPAWNEDMOBCOUNT) && !players.isEmpty() && !getRandomEntry(players).isDead())
+					{
+						world.setParameter("deviceCount", deviceCount + 1);
+						
+						final Attackable mob = addSpawn(getRandomEntry(SPAWN_MOB_IDS), npc.getSpawn().getLocation(), false, 0, false, world.getId()).asAttackable();
+						mob.setSeeThroughSilentMove(true);
+						mob.setRunning();
+						mob.getAI().setIntentionMoveTo(world.getStatus() >= 7 ? MOVE_TO_TIAT : MOVE_TO_DOOR);
+					}
+					break;
+				}
+				case "DoorCheck":
+				{
+					final Door tmp = world.getDoor(FORTRESS_DOOR);
+					if (tmp.getCurrentHp() < tmp.getMaxHp())
+					{
+						world.setParameter("deviceCount", 0);
+						spawnFlaggedNPCs(world, 6);
+						world.broadcastPacket(new ExShowScreenMessage(NpcStringId.ENEMIES_ARE_TRYING_TO_DESTROY_THE_FORTRESS_EVERYONE_DEFEND_THE_FORTRESS, ExShowScreenMessage.MIDDLE_CENTER, 1000));
+					}
+					else
+					{
+						startScriptTimer("DoorCheck", 10000, npc);
+					}
+					break;
+				}
+				case "TiatFullHp":
+				{
+					if (!npc.hasBlockActions() && !npc.isHpBlocked())
+					{
+						npc.setCurrentHp(npc.getMaxHp());
+					}
+					break;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Loads the configuration data for the Seed of Destruction.<br>
+	 * This method parses the XML datapack file and logs the number of loaded spawn zones.
+	 */
 	@Override
 	public void load()
 	{
@@ -218,6 +278,13 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		LOGGER.info("Seed of Destruction: Loaded " + _spawnZoneList.size() + " spawn zones data.");
 	}
 	
+	/**
+	 * Parses the XML document to load spawn data and zone territories.<br>
+	 * This method populates the internal spawn lists and kill requirements.<br>
+	 * It processes both individual NPC spawns and specific zone areas.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the configuration data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -228,7 +295,8 @@ public class Stage1 extends InstanceScript implements IXmlReader
 			{
 				for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
 				{
-					if (d.getNodeName().equals("npc"))
+					final String dNodeName = d.getNodeName();
+					if (dNodeName.equals("npc"))
 					{
 						for (Node e = d.getFirstChild(); e != null; e = e.getNextSibling())
 						{
@@ -244,7 +312,8 @@ public class Stage1 extends InstanceScript implements IXmlReader
 								
 								for (Node f = e.getFirstChild(); f != null; f = f.getNextSibling())
 								{
-									if (f.getNodeName().equals("loc"))
+									final String fNodeName = f.getNodeName();
+									if (fNodeName.equals("loc"))
 									{
 										attrs = f.getAttributes();
 										
@@ -262,7 +331,7 @@ public class Stage1 extends InstanceScript implements IXmlReader
 										
 										_spawnList.get(flag).add(spw);
 									}
-									else if (f.getNodeName().equals("zone"))
+									else if (fNodeName.equals("zone"))
 									{
 										attrs = f.getAttributes();
 										
@@ -283,7 +352,7 @@ public class Stage1 extends InstanceScript implements IXmlReader
 							}
 						}
 					}
-					else if (d.getNodeName().equals("spawnZones"))
+					else if (dNodeName.equals("spawnZones"))
 					{
 						for (Node e = d.getFirstChild(); e != null; e = e.getNextSibling())
 						{
@@ -316,6 +385,14 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		addKillId(killIds);
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the spawn state and configures doors within the {@code Instance}.<br>
+	 * Doors that are part of {@code ATTACKABLE_DOORS} are set to be attackable.<br>
+	 * All doors in the instance are closed.
+	 * @param instance The {@code Instance} being created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -331,11 +408,25 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if all required NPCs for the progress have been defeated.<br>
+	 * It verifies that no living NPCs with a specific script value remain in the {@code Instance}.
+	 * @param world The {@code Instance} to check.
+	 * @return {@code true} if all target NPCs are dead, {@code false} otherwise.
+	 */
 	protected boolean checkKillProgress(Instance world)
 	{
 		return world.getNpcs().stream().noneMatch(n -> !n.isDead() && n.isScriptValue(1));
 	}
 	
+	/**
+	 * Spawns NPCs based on a specific flag.<br>
+	 * It iterates through the spawn list associated with the provided {@code flag}.<br>
+	 * If an NPC is set to a zone, it spawns at a random point within that territory.<br>
+	 * Otherwise, it spawns at fixed coordinates.
+	 * @param world The {@code Instance} where NPCs will be spawned.
+	 * @param flag The integer ID used to identify the specific spawn group.
+	 */
 	private void spawnFlaggedNPCs(Instance world, int flag)
 	{
 		for (SODSpawn spw : _spawnList.get(flag))
@@ -350,7 +441,10 @@ public class Stage1 extends InstanceScript implements IXmlReader
 						final Location location = terr.getRandomPoint();
 						if (location != null)
 						{
-							spawn(world, spw.npcId, location.getX(), location.getY(), GeoEngine.getInstance().getHeight(location.getX(), location.getY(), location.getZ()), getRandom(65535), spw.isNeededNextFlag);
+							final int x = location.getX();
+							final int y = location.getY();
+							final int z = location.getZ();
+							spawn(world, spw.npcId, x, y, GeoEngine.getInstance().getHeight(x, y, z), getRandom(65535), spw.isNeededNextFlag);
 						}
 					}
 				}
@@ -366,6 +460,12 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Handles the spawning of NPCs based on the current instance status.<br>
+	 * It updates the world status and opens specific doors depending on the stage.<br>
+	 * This method manages transitions between different phases of the encounter.
+	 * @param world The {@code Instance} where the NPCs will be spawned.
+	 */
 	protected void spawnState(Instance world)
 	{
 		world.incStatus();
@@ -426,6 +526,17 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Spawns a specific NPC into the provided instance.<br>
+	 * This method handles special logic for traps, quest timers, and minions based on the {@code npcId}.
+	 * @param world The {@code Instance} where the NPC will be spawned.
+	 * @param npcId The unique identifier of the NPC to spawn.
+	 * @param x The X coordinate for the spawn location.
+	 * @param y The Y coordinate for the spawn location.
+	 * @param z The Z coordinate for the spawn location.
+	 * @param h The height value for the spawn location.
+	 * @param addToKillTable Whether to add this NPC to the kill table by setting a script value.
+	 */
 	protected void spawn(Instance world, int npcId, int x, int y, int z, int h, boolean addToKillTable)
 	{
 		// traps
@@ -448,12 +559,12 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		
 		if (npcId == TIAT_VIDEO_NPC)
 		{
-			startQuestTimer("DoorCheck", 10000, npc, null);
+			startScriptTimer("DoorCheck", 10000, npc);
 		}
 		else if (npcId == SPAWN_DEVICE)
 		{
 			npc.disableCoreAI(true);
-			startQuestTimer("Spawn", 10000, npc, null, true);
+			startScriptTimer("Spawn", 10000, npc, true);
 		}
 		else if (npcId == TIAT)
 		{
@@ -464,12 +575,24 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables the core AI for the spawned entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.disableCoreAI(true);
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player} and triggers instance events.<br>
+	 * It can initiate state changes or play movies based on the world status.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The type of {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -489,6 +612,16 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the health of specific NPCs to trigger world state changes.<br>
+	 * It can also initiate new NPC spawns based on current instance status.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -511,64 +644,20 @@ public class Stage1 extends InstanceScript implements IXmlReader
 			else if ((world.getStatus() <= 8) && (npc.getCurrentHp() < (npc.getMaxHp() / 2)))
 			{
 				spawnState(world);
-				startQuestTimer("TiatFullHp", 3000, npc, null);
+				startScriptTimer("TiatFullHp", 3000, npc);
 				world.setReenterTime();
 			}
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		final Instance world = npc.getInstanceWorld();
-		if (world != null)
-		{
-			switch (event)
-			{
-				case "Spawn":
-				{
-					final List<Player> players = new ArrayList<>(world.getPlayers());
-					final int deviceCount = world.getParameters().getInt("deviceCount", 0);
-					if ((deviceCount < MAX_DEVICESPAWNEDMOBCOUNT) && !players.isEmpty() && !getRandomEntry(players).isDead())
-					{
-						world.setParameter("deviceCount", deviceCount + 1);
-						
-						final Attackable mob = addSpawn(getRandomEntry(SPAWN_MOB_IDS), npc.getSpawn().getLocation(), false, 0, false, world.getId()).asAttackable();
-						mob.setSeeThroughSilentMove(true);
-						mob.setRunning();
-						mob.getAI().setIntentionMoveTo(world.getStatus() >= 7 ? MOVE_TO_TIAT : MOVE_TO_DOOR);
-					}
-					break;
-				}
-				case "DoorCheck":
-				{
-					final Door tmp = world.getDoor(FORTRESS_DOOR);
-					if (tmp.getCurrentHp() < tmp.getMaxHp())
-					{
-						world.setParameter("deviceCount", 0);
-						spawnFlaggedNPCs(world, 6);
-						world.broadcastPacket(new ExShowScreenMessage(NpcStringId.ENEMIES_ARE_TRYING_TO_DESTROY_THE_FORTRESS_EVERYONE_DEFEND_THE_FORTRESS, ExShowScreenMessage.MIDDLE_CENTER, 1000));
-					}
-					else
-					{
-						startQuestTimer("DoorCheck", 10000, npc, null);
-					}
-					break;
-				}
-				case "TiatFullHp":
-				{
-					if (!npc.hasBlockActions() && !npc.isHpBlocked())
-					{
-						npc.setCurrentHp(npc.getMaxHp());
-					}
-					break;
-				}
-			}
-		}
-		
-		return null;
-	}
-	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the instance status and triggers specific events based on the NPC type.<br>
+	 * It manages state transitions, spawning new entities, and finishing the instance.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -621,7 +710,8 @@ public class Stage1 extends InstanceScript implements IXmlReader
 				{
 					if (world.getStatus() >= 7)
 					{
-						if (npc.getId() == TIAT)
+						final int npcId = npc.getId();
+						if (npcId == TIAT)
 						{
 							world.incStatus();
 							playMovie(World.getVisibleObjectsInRange(npc, Player.class, 8000), Movie.SC_BOSS_TIAT_ENDING_SUCCES);
@@ -629,22 +719,36 @@ public class Stage1 extends InstanceScript implements IXmlReader
 							world.finishInstance();
 							GraciaSeedsManager.getInstance().increaseSoDTiatKilled();
 						}
-						else if (npc.getId() == TIAT_GUARD)
+						else if (npcId == TIAT_GUARD)
 						{
 							addMinion(npc.asMonster().getLeader(), TIAT_GUARD);
 						}
 					}
+					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} despawns.<br>
+	 * This method cancels the "Spawn" quest timer for the specific {@code Npc}.
+	 * @param npc The {@code Npc} that has despawned.
+	 */
 	@Override
 	public void onNpcDespawn(Npc npc)
 	{
-		cancelQuestTimer("Spawn", npc, null);
+		cancelScriptTimer("Spawn", npc);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * It checks the current state of the Seed of Destruction instance.<br>
+	 * Depending on the state, it either enters the instance or teleports the player.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -669,6 +773,13 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Trap} is activated by a {@code Creature}.<br>
+	 * This method spawns specific NPCs if the action is {@code TRAP_TRIGGERED}.
+	 * @param trap The {@code Trap} instance that was interacted with.
+	 * @param trigger The {@code Creature} that triggered the trap.
+	 * @param action The type of {@code TrapAction} performed.
+	 */
 	@Override
 	public void onTrapAction(Trap trap, Creature trigger, TrapAction action)
 	{
@@ -683,6 +794,11 @@ public class Stage1 extends InstanceScript implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Stage1} class.<br>
+	 * It initializes a new instance of {@code Stage1}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Stage1();

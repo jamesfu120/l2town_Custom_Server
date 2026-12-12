@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an attempt to acquire a pet skill.<br>
+ * It informs the player whether the action was successful or failed.
  * @author Mobius
  */
 public class ExAcquirePetSkillResult extends ServerPacket
@@ -34,6 +36,13 @@ public class ExAcquirePetSkillResult extends ServerPacket
 	private final int _skillLevel;
 	private final boolean _success;
 	
+	/**
+	 * This constructor creates a new {@code ExAcquirePetSkillResult} packet.<br>
+	 * It stores the result of an attempt to acquire a pet skill.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill acquired.
+	 * @param success A boolean indicating if the acquisition was successful.
+	 */
 	public ExAcquirePetSkillResult(int skillId, int skillLevel, boolean success)
 	{
 		_skillId = skillId;

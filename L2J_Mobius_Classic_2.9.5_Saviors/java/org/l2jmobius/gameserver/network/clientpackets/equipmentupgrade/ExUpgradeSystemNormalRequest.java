@@ -39,6 +39,11 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.equipmentupgrade.ExUpgradeSystemNormalResult;
 import org.l2jmobius.gameserver.network.serverpackets.equipmentupgrade.ExUpgradeSystemResult;
 
+/**
+ * Handles a request from the client to perform a normal equipment upgrade.<br>
+ * This packet processes the logic for upgrading an {@code Item} using specified materials and types.<br>
+ * It validates the requirements and sends back an {@code ExUpgradeSystemResult}.
+ */
 public class ExUpgradeSystemNormalRequest extends ClientPacket
 {
 	private int _objectId;
@@ -96,14 +101,20 @@ public class ExUpgradeSystemNormalRequest extends ClientPacket
 			return;
 		}
 		
-		if ((existingItem.getTemplate().getId() != upgradeHolder.getRequiredItem().getId()) || (existingItem.getEnchantLevel() != upgradeHolder.getRequiredItem().getEnchantLevel()) || existingItem.isAugmented() || (existingItem.getAttributes() != null))
+		final ItemEnchantHolder requiredItem = upgradeHolder.getRequiredItem();
+		if ((existingItem.getTemplate().getId() != requiredItem.getId()) || (existingItem.getEnchantLevel() != requiredItem.getEnchantLevel()) || existingItem.isAugmented() || (existingItem.getAttributes() != null))
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.FAILED_THE_OPERATION));
 			player.sendPacket(new ExUpgradeSystemResult(0, 0));
 			return;
 		}
 		
-		player.destroyItem(ItemProcessType.FEE, _objectId, 1, player, true);
+		if (!player.destroyItem(ItemProcessType.FEE, _objectId, 1, player, true))
+		{
+			player.sendPacket(new ExUpgradeSystemResult(0, 0));
+			return;
+		}
+		
 		for (ItemHolder material : upgradeHolder.getMaterials())
 		{
 			player.destroyItemByItemId(ItemProcessType.FEE, material.getId(), material.getCount(), player, true);

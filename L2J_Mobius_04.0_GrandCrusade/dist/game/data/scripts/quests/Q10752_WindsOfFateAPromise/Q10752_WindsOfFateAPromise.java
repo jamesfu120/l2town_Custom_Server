@@ -133,6 +133,11 @@ public class Q10752_WindsOfFateAPromise extends Quest
 			case "33942-05.html":
 			case "33943-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

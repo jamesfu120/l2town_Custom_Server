@@ -1412,7 +1412,13 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="18652" level="1" /> <!-- Shining Scroll: Enchant Elemental Shirt -->
+		</skills>
 	</item>
 	<item id="47393" name="Dark Assassin/White Noblesse Suit Supply Item" type="EtcItem">
 		<!-- Top-grade Balthus Knight Supply Item. Use to obtain a Dark Assassin/White Noblesse Suit appearance stone. Will be deleted when the event ends. -->

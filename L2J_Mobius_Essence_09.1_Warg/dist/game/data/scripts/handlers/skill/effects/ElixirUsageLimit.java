@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for limiting how many times an elixir can be used.<br>
+ * It ensures that specific usage constraints are applied to elixirs within the game.
  * @author Mobius
  */
 public class ElixirUsageLimit extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code ElixirUsageLimit} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ElixirUsageLimit(StatSet params)
 	{
 		super(params, Stat.ELIXIR_USAGE_LIMIT);

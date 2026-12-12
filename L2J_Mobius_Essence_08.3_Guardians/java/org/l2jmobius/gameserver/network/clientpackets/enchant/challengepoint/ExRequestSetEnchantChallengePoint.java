@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ExChangedEn
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ExChangedEnchantTargetItemProbList.EnchantProbInfo;
 
 /**
+ * Handles the client request to set a specific enchant challenge point.<br>
+ * This packet is used when a player chooses an option for an enchantment process.
  * @author Serenitty
  */
 public class ExRequestSetEnchantChallengePoint extends ClientPacket

@@ -35,6 +35,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the construction of server packets for character rankings.<br>
+ * It processes ranking data to be sent to the {@code GameClient}.<br>
+ * It works in conjunction with the {@code RankManager} to provide updated leaderboard information.
  * @author NviX, Mobius
  */
 public class ExRankingCharRankers extends ServerPacket
@@ -47,6 +50,16 @@ public class ExRankingCharRankers extends ServerPacket
 	private final Map<Integer, StatSet> _playerList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
+	/**
+	 * Creates a new {@code ExRankingCharRankers} packet.<br>
+	 * This constructor initializes the ranking data for a specific player.<br>
+	 * It retrieves the current rank lists from the {@code RankManager}.
+	 * @param player The {@code Player} object who is requesting the rankings.
+	 * @param group The group identifier for the ranking.
+	 * @param scope The scope of the ranking to display.
+	 * @param race The race identifier for filtering.
+	 * @param baseclass The base class identifier for filtering.
+	 */
 	public ExRankingCharRankers(Player player, int group, int scope, int race, int baseclass)
 	{
 		_player = player;
@@ -119,7 +132,7 @@ public class ExRankingCharRankers extends ServerPacket
 									buffer.writeInt(plr.getInt("classId"));
 									buffer.writeInt(plr.getInt("race"));
 									buffer.writeInt(id2); // server rank
-									writeSnapshot(buffer, _snapshotList, plr.getInt("charId"), id2, 0, 0); // Was the requester's row for every line.
+									writeSnapshot(buffer, _snapshotList, plr.getInt("charId"), id2, 0, 0);
 								}
 							}
 						}
@@ -273,11 +286,12 @@ public class ExRankingCharRankers extends ServerPacket
 				}
 				case 3: // friend
 				{
-					if (!_player.getFriendList().isEmpty())
+					final Set<Integer> playerFriendList = _player.getFriends().getIds();
+					if (!playerFriendList.isEmpty())
 					{
 						final Set<Integer> friendList = ConcurrentHashMap.newKeySet();
 						int count = 1;
-						for (int id : _player.getFriendList())
+						for (int id : playerFriendList)
 						{
 							for (StatSet temp : _playerList.values())
 							{
@@ -441,8 +455,7 @@ public class ExRankingCharRankers extends ServerPacket
 	}
 	
 	/**
-	 * Writes the three snapshot ranks of {@code charId}, or the fallback values when it is not in {@code snapshot}.
-	 * A row missing from the snapshot wrote nothing and shifted every following row.
+	 * Writes the three snapshot ranks of {@code charId}, or the fallback values when it is not in {@code snapshot}. A row missing from the snapshot wrote nothing and shifted every following row.
 	 * @param buffer the packet buffer
 	 * @param snapshot the snapshot list to search
 	 * @param charId the character to look up

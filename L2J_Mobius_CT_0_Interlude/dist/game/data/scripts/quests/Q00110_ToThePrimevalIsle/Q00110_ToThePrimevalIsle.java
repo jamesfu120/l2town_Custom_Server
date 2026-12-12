@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * To the Primeval Isle (110)
+ */
 public class Q00110_ToThePrimevalIsle extends Quest
 {
 	// NPCs
@@ -53,14 +56,14 @@ public class Q00110_ToThePrimevalIsle extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31338-02.htm"))
+		if (event.equals("31338-02.htm") && st.isCreated() && (player.getLevel() >= 75))
 		{
 			st.startQuest();
 			giveItems(player, ANCIENT_BOOK, 1);
 		}
-		else if (event.equals("32113-03.htm") && hasQuestItems(player, ANCIENT_BOOK))
+		else if (event.equals("32113-03.htm") && hasQuestItems(player, ANCIENT_BOOK) && st.isStarted())
 		{
-			takeItems(player, ANCIENT_BOOK, 1);
+			takeItems(player, ANCIENT_BOOK, -1);
 			giveAdena(player, 169380, true);
 			st.exitQuest(false, true);
 		}

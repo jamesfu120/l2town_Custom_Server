@@ -24,10 +24,10 @@ import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kartia Support Troop AI.
+ * This class handles the artificial intelligence for the {@code KartiaSupportTroop} NPC.<br>
+ * It defines the behaviors and logic for these units within the {@code KartiasLabyrinth} instance.
  * @author St3eT
  */
 public class KartiaSupportTroop extends Script
@@ -40,18 +40,29 @@ public class KartiaSupportTroop extends Script
 		33646, // Support Troop (Kartia 95)
 	};
 	
+	/**
+	 * Private constructor for the {@code KartiaSupportTroop} class.<br>
+	 * It initializes the script by registering the required spawn IDs.
+	 */
 	private KartiaSupportTroop()
 	{
 		addSpawnId(SUPPORT_TROOPS);
 	}
 	
+	/**
+	 * Handles periodic events for the {@code KartiaSupportTroop}.<br>
+	 * It manages NPC dialogue and target selection logic.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} associated with this action, if any.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_SAY") && !npc.isDead())
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DEFEAT_ALL_THE_MONSTERS);
-			getTimers().addTimer("NPC_SAY", 20000, npc, null);
+			startScriptTimer("NPC_SAY", 20000, npc);
 		}
 		else if (event.equals("CHECK_TARGET") && (!npc.isInCombat() || !npc.isAttackingNow() || (npc.getTarget() == null)))
 		{
@@ -66,17 +77,28 @@ public class KartiaSupportTroop extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It checks if the {@code Npc} belongs to a world.<br>
+	 * If it does, it broadcasts a message and starts several timers.
+	 * @param npc The {@code Npc} instance that was just created.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		if (npc.getInstanceWorld() != null)
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.VANGUARD_OF_ADEN_WE_HAVE_RETURNED);
-			getTimers().addTimer("NPC_SAY", 20000, npc, null);
-			getTimers().addRepeatingTimer("CHECK_TARGET", 1000, npc, null);
+			startScriptTimer("NPC_SAY", 20000, npc);
+			startScriptTimer("CHECK_TARGET", 1000, npc, true);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code KartiaSupportTroop} class.<br>
+	 * It initializes a new instance of the script to start the AI logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new KartiaSupportTroop();

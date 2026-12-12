@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to announce the existence of exclusive relics to the client.<br>
+ * It informs players about new relic content available in the game world.
  * @author CostyKiller
  */
 public class ExRelicsAnnounce extends ServerPacket
@@ -41,11 +43,25 @@ public class ExRelicsAnnounce extends ServerPacket
 	private final int _relicId;
 	private final boolean _shouldSend;
 	
+	/**
+	 * Sends a notification to the player about a specific relic.<br>
+	 * This method sets up the announcement data for the {@code Player}.
+	 * @param player The {@code Player} who will receive the announcement.
+	 * @param relicId The unique identifier of the relic being announced.
+	 */
 	public ExRelicsAnnounce(Player player, int relicId)
 	{
 		this(player, relicId, TYPE_COMPOUND);
 	}
 	
+	/**
+	 * Creates a new announcement packet for a relic.<br>
+	 * This method determines if the announcement should be sent based on configuration settings.<br>
+	 * It checks the relic type and grade before setting the final announcement name.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param relicId The unique identifier of the relic.
+	 * @param announceType The type of announcement, such as {@code TYPE_SUMMON} or {@code TYPE_COMPOUND}.
+	 */
 	public ExRelicsAnnounce(Player player, int relicId, int announceType)
 	{
 		_relicId = relicId;

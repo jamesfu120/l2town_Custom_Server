@@ -10,6 +10,7 @@
 		<set name="price" val="8720" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5531" name="Heavy Sword Edge" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make a Heavy Sword. Can be sold. -->
@@ -21,6 +22,7 @@
 		<set name="price" val="2383" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5549" name="Metallic Thread" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -32,6 +34,7 @@
 		<set name="price" val="2000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5550" name="Reinforced Metal Plate" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -43,6 +46,7 @@
 		<set name="price" val="15000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5551" name="Reorin's Mold" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -54,6 +58,7 @@
 		<set name="price" val="238000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5552" name="Warsmith' Mold" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -65,6 +70,7 @@
 		<set name="price" val="385000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5553" name="Arcsmith' Anvil" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -76,6 +82,7 @@
 		<set name="price" val="531200" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5554" name="Warsmith' Holder" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -87,6 +94,7 @@
 		<set name="price" val="884000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5562" name="Echo Crystal - Theme of Christmas I" type="EtcItem">
 		<!-- Echo crystal that plays the 1st carol. It disappears after one use. -->
@@ -179,6 +187,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5568" name="Sla's Letter" type="EtcItem">
 		<!-- Sla's letter to her disciples. Deliver it to Ramus on Talking Island. -->
@@ -191,6 +200,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5569" name="Water Rune" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Lords of Dawn. -->
@@ -199,6 +209,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5570" name="Water Mantra" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Revolutionaries of Dusk. -->
@@ -207,6 +218,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5571" name="Wind Rune" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Lords of Dawn. -->
@@ -215,6 +227,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5572" name="Wind Mantra" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Revolutionaries of Dusk. -->
@@ -223,6 +236,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5573" name="Fire Rune" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Lords of Dawn. -->
@@ -231,6 +245,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5574" name="Fire Mantra" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Revolutionaries of Dusk. -->
@@ -239,6 +254,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5576" name="Sound Test Boots" type="Armor">
 		<set name="icon" val="icon.armor_t30_b_i00" />
@@ -342,6 +358,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="Book" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5589" name="Momentum Stone" type="EtcItem">
 		<!-- Recharges the Momentum of a Gladiator or a Tyrant 1 level at a time. Can be used to charge up to 2 levels. -->
@@ -355,6 +372,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2165" level="1" /> <!-- Momentum Stone -->
 		</skills>

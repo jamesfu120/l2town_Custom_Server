@@ -29,17 +29,32 @@ import org.l2jmobius.gameserver.entity.item.Henna;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends a list of {@code Henna} items to the client.<br>
+ * It is used to display which henna items are currently equipped by a player.
+ */
 public class HennaEquipList extends ServerPacket
 {
 	private final Player _player;
 	private final List<Henna> _hennaEquipList;
 	
+	/**
+	 * Creates a new {@code HennaEquipList} for a specific player.<br>
+	 * This constructor initializes the list based on the player's class.
+	 * @param player The {@code Player} object to retrieve data for.
+	 */
 	public HennaEquipList(Player player)
 	{
 		_player = player;
 		_hennaEquipList = HennaData.getInstance().getHennaList(player.getPlayerClass());
 	}
 	
+	/**
+	 * Creates a new {@code HennaEquipList} packet for a specific player.<br>
+	 * This constructor initializes the packet with a list of {@code Henna} items.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param list The {@code List} of {@code Henna} objects to be sent.
+	 */
 	public HennaEquipList(Player player, List<Henna> list)
 	{
 		_player = player;

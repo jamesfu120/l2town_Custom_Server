@@ -29,8 +29,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPCCafePointInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Manages the logic for PC Cafe points within the game server.<br>
+ * This class handles point calculations and updates for players.<br>
+ * It provides functionality to interact with {@code PremiumSystemConfig} settings.
+ */
 public class PcCafePointsManager
 {
+	/**
+	 * Starts a recurring task to reward the player with PC Cafe points.<br>
+	 * This method checks if the premium system is enabled for retail-like accounts.<br>
+	 * It schedules the {@code giveRetailPcCafePoint} method at a fixed rate.
+	 * @param player The {@code Player} who will receive the rewards.
+	 */
 	public void run(Player player)
 	{
 		// PC-points only premium accounts.
@@ -39,12 +50,19 @@ public class PcCafePointsManager
 			return;
 		}
 		
-		ThreadPool.scheduleAtFixedRate(() -> giveRetailPcCafePont(player), PremiumSystemConfig.PC_CAFE_REWARD_TIME, PremiumSystemConfig.PC_CAFE_REWARD_TIME);
+		ThreadPool.scheduleAtFixedRate(() -> giveRetailPcCafePoint(player), PremiumSystemConfig.PC_CAFE_REWARD_TIME, PremiumSystemConfig.PC_CAFE_REWARD_TIME);
 	}
 	
-	public void giveRetailPcCafePont(Player player)
+	/**
+	 * Awards retail PC Cafe points to a player.<br>
+	 * This method checks if the system and player meet all required conditions.<br>
+	 * It calculates the points based on configuration settings.<br>
+	 * The final point total is updated and sent to the player.
+	 * @param player The {@code Player} who will receive the points.
+	 */
+	public void giveRetailPcCafePoint(Player player)
 	{
-		if (!PremiumSystemConfig.PC_CAFE_ENABLED || !PremiumSystemConfig.PC_CAFE_RETAIL_LIKE || (player.isOnlineInt() == 0) || (!player.hasPremiumStatus() && PremiumSystemConfig.PC_CAFE_ONLY_PREMIUM) || player.isInOfflineMode())
+		if (!PremiumSystemConfig.PC_CAFE_ENABLED || !PremiumSystemConfig.PC_CAFE_RETAIL_LIKE || (player.isOnlineInt() == 0) || (!player.hasPremiumStatus() && PremiumSystemConfig.PC_CAFE_ONLY_PREMIUM) || player.getOfflineMode().isEnabled())
 		{
 			return;
 		}
@@ -73,17 +91,25 @@ public class PcCafePointsManager
 			message = new SystemMessage(SystemMessageId.YOU_EARNED_S1_PC_POINT_S);
 		}
 		
-		if ((player.getPcCafePoints() + points) > PremiumSystemConfig.PC_CAFE_MAX_POINTS)
+		final int pcCafePoints = player.getPcCafePoints();
+		if ((pcCafePoints + points) > PremiumSystemConfig.PC_CAFE_MAX_POINTS)
 		{
-			points = PremiumSystemConfig.PC_CAFE_MAX_POINTS - player.getPcCafePoints();
+			points = PremiumSystemConfig.PC_CAFE_MAX_POINTS - pcCafePoints;
 		}
 		
 		message.addLong(points);
 		player.sendPacket(message);
-		player.setPcCafePoints(player.getPcCafePoints() + points);
-		player.sendPacket(new ExPCCafePointInfo(player.getPcCafePoints(), points, 1));
+		player.setPcCafePoints(pcCafePoints + points);
+		player.sendPacket(new ExPCCafePointInfo(pcCafePoints + points, points, 1));
 	}
 	
+	/**
+	 * Awards PC Cafe points to a player based on the experience gained.<br>
+	 * This method checks for various conditions like zone restrictions and premium status.<br>
+	 * It calculates the points earned and updates the {@code Player} balance.
+	 * @param player The {@code Player} who will receive the points.
+	 * @param exp The amount of experience used to calculate the reward.
+	 */
 	public void givePcCafePoint(Player player, double exp)
 	{
 		if (PremiumSystemConfig.PC_CAFE_RETAIL_LIKE || !PremiumSystemConfig.PC_CAFE_ENABLED || player.isInsideZone(ZoneId.PEACE) || player.isInsideZone(ZoneId.PVP) || player.isInsideZone(ZoneId.SIEGE) || (player.isOnlineInt() == 0) || player.isJailed())
@@ -97,7 +123,8 @@ public class PcCafePointsManager
 			return;
 		}
 		
-		if (player.getPcCafePoints() >= PremiumSystemConfig.PC_CAFE_MAX_POINTS)
+		final int pcCafePoints = player.getPcCafePoints();
+		if (pcCafePoints >= PremiumSystemConfig.PC_CAFE_MAX_POINTS)
 		{
 			final SystemMessage message = new SystemMessage(SystemMessageId.YOU_HAVE_EARNED_THE_MAXIMUM_NUMBER_OF_PC_POINTS);
 			player.sendPacket(message);
@@ -131,20 +158,21 @@ public class PcCafePointsManager
 			message = new SystemMessage(SystemMessageId.YOU_EARNED_S1_PC_POINT_S);
 		}
 		
-		if ((player.getPcCafePoints() + points) > PremiumSystemConfig.PC_CAFE_MAX_POINTS)
+		if ((pcCafePoints + points) > PremiumSystemConfig.PC_CAFE_MAX_POINTS)
 		{
-			points = PremiumSystemConfig.PC_CAFE_MAX_POINTS - player.getPcCafePoints();
+			points = PremiumSystemConfig.PC_CAFE_MAX_POINTS - pcCafePoints;
 		}
 		
 		message.addLong(points);
 		player.sendPacket(message);
-		player.setPcCafePoints(player.getPcCafePoints() + points);
+		player.setPcCafePoints(pcCafePoints + points);
 		player.sendPacket(new ExPCCafePointInfo(player.getPcCafePoints(), points, 1));
 	}
 	
 	/**
-	 * Gets the single instance of {@code PcCafePointsManager}.
-	 * @return single instance of {@code PcCafePointsManager}
+	 * Retrieves the singleton instance of the {@code PcCafePointsManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code PcCafePointsManager} instance.
 	 */
 	public static PcCafePointsManager getInstance()
 	{

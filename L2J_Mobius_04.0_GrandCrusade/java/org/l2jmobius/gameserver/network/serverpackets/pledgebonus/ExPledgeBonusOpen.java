@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to open the pledge bonus interface.<br>
+ * It allows players to view and interact with their clan's reward bonuses.
  * @author UnAfraid
  */
 public class ExPledgeBonusOpen extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Opens the pledge bonus window for a specific player.<br>
+	 * This packet is sent to the client to display rewards.
+	 * @param player The {@code Player} object who will receive the packet.
+	 */
 	public ExPledgeBonusOpen(Player player)
 	{
 		_player = player;
@@ -60,18 +67,6 @@ public class ExPledgeBonusOpen extends ServerPacket
 		if (highestHuntingBonus == null)
 		{
 			PacketLogger.warning("Couldn't find highest available clan hunting bonus!!");
-			return;
-		}
-		
-		if (highestMembersOnlineBonus.getSkillReward() == null)
-		{
-			PacketLogger.warning("Couldn't find skill reward for highest available members online bonus!!");
-			return;
-		}
-		
-		if (highestHuntingBonus.getItemReward() == null)
-		{
-			PacketLogger.warning("Couldn't find item reward for highest available hunting bonus!!");
 			return;
 		}
 		

@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send the list of bosses in the Aden Lab to the client.<br>
+ * It allows the game client to display the correct boss information for this specific area.
  * @author SaltyMike
  */
 public class ExAdenLabBossList extends ServerPacket
 {
 	private final List<Integer> _bossList = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExAdenLabBossList} packet.<br>
+	 * This constructor populates the internal boss list with provided IDs.
+	 * @param bossList A {@code List} of {@code Integer} values representing the bosses.
+	 */
 	public ExAdenLabBossList(List<Integer> bossList)
 	{
 		_bossList.addAll(bossList);

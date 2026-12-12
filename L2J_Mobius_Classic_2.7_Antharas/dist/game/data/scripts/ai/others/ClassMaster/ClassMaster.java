@@ -64,7 +64,8 @@ import org.l2jmobius.gameserver.network.serverpackets.TutorialCloseHtml;
 import org.l2jmobius.gameserver.network.serverpackets.TutorialShowQuestionMark;
 
 /**
- * Class Master AI.
+ * This class handles the artificial intelligence for the {@code ClassMaster} NPC.<br>
+ * It manages interactions related to player classes and skill progression.
  * @author Nik, Mobius
  */
 public class ClassMaster extends Script implements IXmlReader
@@ -85,6 +86,11 @@ public class ClassMaster extends Script implements IXmlReader
 	private boolean _showPopupWindow;
 	private final List<ClassChangeData> _classChangeData = new ArrayList<>();
 	
+	/**
+	 * Initializes a new instance of the {@code ClassMaster} class.<br>
+	 * This constructor calls the {@code load()} method to prepare data.<br>
+	 * It also registers the necessary NPCs and talk IDs for class masters.
+	 */
 	public ClassMaster()
 	{
 		load();
@@ -93,6 +99,11 @@ public class ClassMaster extends Script implements IXmlReader
 		addFirstTalkId(CLASS_MASTERS);
 	}
 	
+	/**
+	 * Loads the class change data from the configuration file.<br>
+	 * This method clears existing data and parses {@code config/ClassMaster.xml}.<br>
+	 * It logs the total number of loaded options to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -102,12 +113,24 @@ public class ClassMaster extends Script implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _classChangeData.size() + " class change options.");
 	}
 	
+	/**
+	 * Checks if the system is currently in validation mode.<br>
+	 * This method always returns {@code false}.
+	 * @return {@code true} if validating, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isValidating()
 	{
 		return false;
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load class change configuration data.<br>
+	 * This method reads settings from an XML file and populates internal lists.<br>
+	 * It checks for enabled status before processing any options.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -219,6 +242,12 @@ public class ClassMaster extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method is called when a spawn template is activated.<br>
+	 * It checks if the {@code _spawnClassMasters} flag is enabled.<br>
+	 * If true, it triggers the spawning of all relevant masters.
+	 * @param template The {@code SpawnTemplate} being activated.
+	 */
 	@Override
 	public void onSpawnActivate(SpawnTemplate template)
 	{
@@ -228,18 +257,39 @@ public class ClassMaster extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method is called when a spawn is deactivated.<br>
+	 * It removes all entities associated with the provided {@code SpawnTemplate}.
+	 * @param template The {@code SpawnTemplate} to be processed.
+	 */
 	@Override
 	public void onSpawnDeactivate(SpawnTemplate template)
 	{
 		template.despawnAll();
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the HTML file to display during this interaction.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the filename of the HTML content to show.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "test_server_helper001.html";
 	}
 	
+	/**
+	 * Handles various events triggered by the Class Master NPC.<br>
+	 * It processes actions like class changes, skill learning, and clan level updates.<br>
+	 * The method returns an HTML string to be displayed to the player based on the event type.
+	 * @param eventValue The identifier for the specific action or event to perform.
+	 * @param npc The {@code Npc} instance interacting with the player.
+	 * @param player The {@code Player} instance performing the action.
+	 * @return A {@code String} containing HTML content, or {@code null} if the action is invalid.
+	 */
 	@Override
 	public String onEvent(String eventValue, Npc npc, Player player)
 	{
@@ -260,8 +310,7 @@ public class ClassMaster extends Script implements IXmlReader
 				break;
 			}
 			/*
-			 * case "setnoble": { if (player.isNoble()) { htmltext = "test_server_helper025b.html"; } else if (player.getLevel() < 75) { htmltext = "test_server_helper025a.html"; } else { player.setNoble(true); player.broadcastUserInfo(); // TODO: SetOneTimeQuestFlag(talker, 10385, 1); htmltext =
-			 * "test_server_helper025.html"; } break; }
+			 * case "setnoble": { if (player.isNoble()) { htmltext = "test_server_helper025b.html"; } else if (player.getLevel() < 75) { htmltext = "test_server_helper025a.html"; } else { player.setNoble(true); player.broadcastUserInfo(); // TODO: SetOneTimeQuestFlag(talker, 10385, 1); htmltext = "test_server_helper025.html"; } break; }
 			 */
 			case "firstclass":
 			{
@@ -299,9 +348,7 @@ public class ClassMaster extends Script implements IXmlReader
 				break;
 			}
 			/*
-			 * case "awaken": { if (player.isInCategory(CategoryType.FOURTH_CLASS_GROUP) && (player.getLevel() > 84)) { if (changeToNextClass(player)) { player.sendPacket(new PlaySound("ItemSound.quest_fanfare_2")); player.broadcastUserInfo(); player.store(false); // Save player cause if server
-			 * crashes before this char is saved, he will lose class and the money payed for class change. htmltext = "test_server_helper021.html"; } } else if (player.isInCategory(CategoryType.AWAKEN_GROUP)) { htmltext = "test_server_helper011a.html"; } else { htmltext =
-			 * "test_server_helper011b.html"; } break; }
+			 * case "awaken": { if (player.isInCategory(CategoryType.FOURTH_CLASS_GROUP) && (player.getLevel() > 84)) { if (changeToNextClass(player)) { player.sendPacket(new PlaySound("ItemSound.quest_fanfare_2")); player.broadcastUserInfo(); player.store(false); // Save player cause if server crashes before this char is saved, he will lose class and the money payed for class change. htmltext = "test_server_helper021.html"; } } else if (player.isInCategory(CategoryType.AWAKEN_GROUP)) { htmltext = "test_server_helper011a.html"; } else { htmltext = "test_server_helper011b.html"; } break; }
 			 */
 			case "setclass":
 			{
@@ -474,6 +521,13 @@ public class ClassMaster extends Script implements IXmlReader
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML file path for a player's first occupation change.<br>
+	 * This method checks the {@code Player} category, race, level, and class type.<br>
+	 * It returns the filename of the helper guide based on these attributes.
+	 * @param player The {@code Player} object to check for occupation data.
+	 * @return A {@code String} containing the name of the HTML file or {@code null}.
+	 */
 	private String getFirstOccupationChangeHtml(Player player)
 	{
 		String htmltext = null;
@@ -569,6 +623,13 @@ public class ClassMaster extends Script implements IXmlReader
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the appropriate HTML file for a player's second occupation change.<br>
+	 * It checks the {@code Player} category and level to select the correct helper file.<br>
+	 * The method returns specific filenames based on the current {@code PlayerClass}.
+	 * @param player The {@code Player} object used to check class and level requirements.
+	 * @return A {@code String} containing the name of the HTML file to be displayed.
+	 */
 	private String getSecondOccupationChangeHtml(Player player)
 	{
 		String htmltext = null;
@@ -758,16 +819,24 @@ public class ClassMaster extends Script implements IXmlReader
 		return htmltext;
 	}
 	
+	/**
+	 * Attempts to transition a player to their next available class.<br>
+	 * This method checks requirements, handles item payments, and updates the player's class data.<br>
+	 * It returns {@code true} if the change was successful or {@code false} otherwise.
+	 * @param player The {@code Player} object to perform the class change on.
+	 * @return {@code true} if the class change succeeded, {@code false} if it failed.
+	 */
 	private boolean changeToNextClass(Player player)
 	{
 		PlayerClass newClass = null;
-		if (player.getPlayerClass() == PlayerClass.FEMALE_SOUL_HOUND)
+		final PlayerClass playerClass = player.getPlayerClass();
+		if (playerClass == PlayerClass.FEMALE_SOUL_HOUND)
 		{
 			newClass = PlayerClass.FEOH_SOUL_HOUND; // Fix for Female Soulhounds
 		}
 		else
 		{
-			newClass = Arrays.stream(PlayerClass.values()).filter(cid -> player.getPlayerClass() == cid.getParent()).findAny().orElse(null);
+			newClass = Arrays.stream(PlayerClass.values()).filter(cid -> playerClass == cid.getParent()).findAny().orElse(null);
 		}
 		
 		if (newClass == null)
@@ -775,7 +844,7 @@ public class ClassMaster extends Script implements IXmlReader
 			LOGGER.warning(getClass().getSimpleName() + ": No new classId found for " + player);
 			return false;
 		}
-		else if (newClass == player.getPlayerClass())
+		else if (newClass == playerClass)
 		{
 			LOGGER.warning(getClass().getSimpleName() + ": New classId found for " + player + " is exactly the same as the one he currently is!");
 			return false;
@@ -803,9 +872,10 @@ public class ClassMaster extends Script implements IXmlReader
 			if (data != null)
 			{
 				// Required items.
-				if (!data.getItemsRequired().isEmpty())
+				final List<ItemHolder> requiredItems = data.getItemsRequired();
+				if (!requiredItems.isEmpty())
 				{
-					for (ItemHolder ri : data.getItemsRequired())
+					for (ItemHolder ri : requiredItems)
 					{
 						if (player.getInventory().getInventoryItemCount(ri.getId(), -1) < ri.getCount())
 						{
@@ -814,16 +884,17 @@ public class ClassMaster extends Script implements IXmlReader
 						}
 					}
 					
-					for (ItemHolder ri : data.getItemsRequired())
+					for (ItemHolder ri : requiredItems)
 					{
 						player.destroyItemByItemId(ItemProcessType.FEE, ri.getId(), ri.getCount(), player, true);
 					}
 				}
 				
 				// Give possible rewards.
-				if (!data.getItemsRewarded().isEmpty())
+				final List<ItemHolder> rewardedItems = data.getItemsRewarded();
+				if (!rewardedItems.isEmpty())
 				{
-					for (ItemHolder ri : data.getItemsRewarded())
+					for (ItemHolder ri : rewardedItems)
 					{
 						giveItems(player, ri);
 					}
@@ -873,6 +944,12 @@ public class ClassMaster extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Displays a tutorial popup to the player.<br>
+	 * This method checks if the player meets specific level and category requirements.<br>
+	 * If the conditions are met, it sends a {@code TutorialShowQuestionMark} packet.
+	 * @param player The {@code Player} who will receive the popup.
+	 */
 	private void showPopupWindow(Player player)
 	{
 		if (!_showPopupWindow)
@@ -881,9 +958,12 @@ public class ClassMaster extends Script implements IXmlReader
 		}
 		
 		// @formatter:off
-		if ((player.isInCategory(CategoryType.FIRST_CLASS_GROUP) && (player.getLevel() >= 20)) ||
-			((player.isInCategory(CategoryType.SECOND_CLASS_GROUP) || player.isInCategory(CategoryType.FIRST_CLASS_GROUP)) && (player.getLevel() >= 40)) ||
-			(player.isInCategory(CategoryType.THIRD_CLASS_GROUP) && (player.getLevel() >= 76)) /*||
+		final boolean isFirstClass = player.isInCategory(CategoryType.FIRST_CLASS_GROUP);
+		final int level = player.getLevel();
+
+		if ((isFirstClass && (level >= 20)) ||
+			((player.isInCategory(CategoryType.SECOND_CLASS_GROUP) || isFirstClass) && (level >= 40)) ||
+			(player.isInCategory(CategoryType.THIRD_CLASS_GROUP) && (level >= 76)) /*||
 			(player.isInCategory(CategoryType.FOURTH_CLASS_GROUP) && (player.getLevel() >= 85))*/)
 		// @formatter:on
 		{
@@ -891,6 +971,12 @@ public class ClassMaster extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player clicks on a specific tutorial mark.<br>
+	 * It checks if the player meets the level and category requirements to show class change information.<br>
+	 * If valid, it displays the appropriate HTML content to the player.
+	 * @param event The {@code OnPlayerPressTutorialMark} event containing the player and mark ID.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_PRESS_TUTORIAL_MARK)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerPressTutorialMark(OnPlayerPressTutorialMark event)
@@ -921,11 +1007,17 @@ public class ClassMaster extends Script implements IXmlReader
 		
 		if (html != null)
 		{
-			showResult(event.getPlayer(), html);
+			showResult(player, html);
 			// player.sendPacket(new TutorialShowHtml(html));
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player executes a bypass command.<br>
+	 * This method checks if the command starts with {@code Script ClassMaster }.<br>
+	 * If it matches, it processes the event and sends a result to the player.
+	 * @param event The {@code OnPlayerBypass} event containing the player and their command.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_BYPASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerBypass(OnPlayerBypass event)
@@ -938,6 +1030,11 @@ public class ClassMaster extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player changes their profession.<br>
+	 * This method triggers a popup window for the affected player.
+	 * @param event The {@code OnPlayerProfessionChange} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_PROFESSION_CHANGE)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerProfessionChange(OnPlayerProfessionChange event)
@@ -945,6 +1042,11 @@ public class ClassMaster extends Script implements IXmlReader
 		showPopupWindow(event.getPlayer());
 	}
 	
+	/**
+	 * This method is called when a player's level changes.<br>
+	 * It triggers the display of a popup window for the affected player.
+	 * @param event The {@code OnPlayerLevelChanged} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LEVEL_CHANGED)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLevelChanged(OnPlayerLevelChanged event)
@@ -952,6 +1054,11 @@ public class ClassMaster extends Script implements IXmlReader
 		showPopupWindow(event.getPlayer());
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method triggers a popup window for the player.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -959,6 +1066,14 @@ public class ClassMaster extends Script implements IXmlReader
 		showPopupWindow(event.getPlayer());
 	}
 	
+	/**
+	 * Generates an HTML string representing the available class change options.<br>
+	 * It filters options based on the player's current categories.<br>
+	 * The output includes requirements and rewards for each valid option.
+	 * @param player The {@code Player} object to check for category eligibility.
+	 * @param selectedClassId The {@code int} ID of the class currently being viewed.
+	 * @return A formatted HTML string containing the list of options.
+	 */
 	private String getClassChangeOptions(Player player, int selectedClassId)
 	{
 		final StringBuilder sb = new StringBuilder();
@@ -1105,6 +1220,12 @@ public class ClassMaster extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Determines if the player should see a selection menu for class changes.<br>
+	 * This happens if there are specific item requirements or multiple rewards available.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if options should be shown, {@code false} otherwise.
+	 */
 	private boolean checkIfClassChangeHasOptions(Player player)
 	{
 		boolean showOptions = false;
@@ -1140,6 +1261,12 @@ public class ClassMaster extends Script implements IXmlReader
 		return showOptions;
 	}
 	
+	/**
+	 * Retrieves the class change data for a specific position.<br>
+	 * It checks if the provided {@code index} is within the valid range of the list.
+	 * @param index The position of the data to retrieve.
+	 * @return The {@code ClassChangeData} at the specified index, or {@code null} if it is out of bounds.
+	 */
 	private ClassChangeData getClassChangeData(int index)
 	{
 		if ((index >= 0) && (index < _classChangeData.size()))
@@ -1150,6 +1277,11 @@ public class ClassMaster extends Script implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code ClassMaster} application.<br>
+	 * It initializes a new instance of the {@code ClassMaster} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ClassMaster();

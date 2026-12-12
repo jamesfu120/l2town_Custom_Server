@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the addition of extra CP to a player when they consume a potion.<br>
+ * It calculates the bonus based on the percentage defined in the skill effect.<br>
+ * The {@code AdditionalPotionCpPer} class extends {@code AbstractStatAddEffect}.
  * @author Liamxroy
  */
 public class AdditionalPotionCpPer extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code AdditionalPotionCpPer}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public AdditionalPotionCpPer(StatSet params)
 	{
 		super(params, Stat.ADDITIONAL_POTION_CP_PER);

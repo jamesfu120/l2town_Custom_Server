@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="140" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="5" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="5" />
-	<exitPoint x="113793" y="-109342" z="-845" />
+	<time duration="5" empty="1" />
+	<locations>
+		<exit type="FIXED">
+			<location x="113793" y="-109342" z="-845" />
+		</exit>
+	</locations>
 	<spawnlist>
 		<group name="general">
 			<!-- Jinia -->

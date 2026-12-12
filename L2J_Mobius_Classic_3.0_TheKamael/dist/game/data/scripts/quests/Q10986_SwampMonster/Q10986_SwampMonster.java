@@ -120,6 +120,11 @@ public class Q10986_SwampMonster extends Quest
 		{
 			case "30137-01.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

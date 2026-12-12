@@ -20,17 +20,30 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.zone.ZoneRespawn;
 
 /**
+ * Represents a specialized zone for player residences.<br>
+ * This class extends {@code ZoneRespawn} to provide specific behaviors for residential areas.
  * @author xban1x
  */
 public abstract class ResidenceZone extends ZoneRespawn
 {
 	private int _residenceId;
 	
+	/**
+	 * Creates a new instance of a {@code ResidenceZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for the zone.
+	 */
 	protected ResidenceZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Removes all players from the zone who are not members of the specified clan.<br>
+	 * Players belonging to {@code owningClanId} will remain in the zone.<br>
+	 * All other players are teleported to the banish spawn location.
+	 * @param owningClanId The unique ID of the clan allowed to stay in the residence.
+	 */
 	public void banishForeigners(int owningClanId)
 	{
 		for (Player temp : getPlayersInside())
@@ -44,11 +57,21 @@ public abstract class ResidenceZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Sets the unique identifier for this residence.<br>
+	 * This value is used to identify specific residential zones.
+	 * @param residenceId The {@code int} ID of the residence.
+	 */
 	protected void setResidenceId(int residenceId)
 	{
 		_residenceId = residenceId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this residence.<br>
+	 * This ID is used to identify specific residential zones.
+	 * @return The {@code int} value of the residence ID.
+	 */
 	public int getResidenceId()
 	{
 		return _residenceId;

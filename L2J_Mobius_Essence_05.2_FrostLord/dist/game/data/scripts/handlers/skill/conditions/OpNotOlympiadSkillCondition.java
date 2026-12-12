@@ -23,14 +23,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill is not an Olympiad skill.<br>
+ * This condition returns {@code true} if the skill does not belong to the Olympiad category.
  * @author Sdw
  */
 public class OpNotOlympiadSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if a skill is not an Olympiad skill.<br>
+	 * It uses the provided {@code StatSet} to initialize the requirements.
+	 * @param params The {@code StatSet} containing the necessary parameters.
+	 */
 	public OpNotOlympiadSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition ensures the player is not currently in Olympiad mode.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the player is not in Olympiad mode, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the transmission of tactical sign data to the client.<br>
+ * It is used to synchronize visual markers or signs within the game world.
  * @author Sdw
  */
 public class ExTacticalSign extends ServerPacket
@@ -29,6 +31,12 @@ public class ExTacticalSign extends ServerPacket
 	private final Creature _target;
 	private final int _tokenId;
 	
+	/**
+	 * Creates a new {@code ExTacticalSign} packet.<br>
+	 * This packet identifies a specific target and its associated ID.
+	 * @param target The {@code Creature} that is being targeted.
+	 * @param tokenId The unique identifier for the tactical sign.
+	 */
 	public ExTacticalSign(Creature target, int tokenId)
 	{
 		_target = target;

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.managers.WorldExchangeManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to purchase an item from the World Exchange.<br>
+ * This packet is sent by a {@code Player} to initiate a transaction with the {@code WorldExchangeManager}.
  * @author Index
  */
 public class ExWorldExchangeBuyItem extends ClientPacket

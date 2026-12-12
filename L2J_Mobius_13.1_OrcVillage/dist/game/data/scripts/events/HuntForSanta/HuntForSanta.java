@@ -37,8 +37,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * The Hunt for Santa Begins!<br>
- * Info - http://www.lineage2.com/en/news/events/hunt-for-santa.php
+ * Manages the "Hunt for Santa" holiday event.<br>
+ * This class handles the logic and progression for the seasonal activity.<br>
+ * It provides mechanics for players to participate in finding Santa.
  * @author Mobius
  */
 public class HuntForSanta extends LongTimeEvent
@@ -54,6 +55,10 @@ public class HuntForSanta extends LongTimeEvent
 	// Item
 	private static final int SANTAS_MARK = 40313;
 	
+	/**
+	 * Initializes the event configuration.<br>
+	 * Registers the starting {@code Npc} and required talk IDs.
+	 */
 	private HuntForSanta()
 	{
 		addStartNpc(NOELLE);
@@ -61,6 +66,14 @@ public class HuntForSanta extends LongTimeEvent
 		addTalkId(NOELLE);
 	}
 	
+	/**
+	 * Handles specific event logic for the Hunt for Santa activity.<br>
+	 * It processes buff applications based on the provided {@code event} string.
+	 * @param event The unique identifier or HTML file name for the current action.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} receiving the effects or rewards.
+	 * @return A {@code String} containing the HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -76,27 +89,28 @@ public class HuntForSanta extends LongTimeEvent
 			case "receiveBuffStocking":
 			{
 				htmltext = applyBuff(npc, player, BUFF_STOCKING.getSkill());
-				startQuestTimer("rewardBuffStocking" + player.getObjectId(), 7200000, null, player);
+				startScriptTimer("rewardBuffStocking" + player.getObjectId(), 7200000, player);
 				break;
 			}
 			case "receiveBuffTree":
 			{
 				htmltext = applyBuff(npc, player, BUFF_TREE.getSkill());
-				startQuestTimer("rewardBuffTree" + player.getObjectId(), 7200000, null, player);
+				startScriptTimer("rewardBuffTree" + player.getObjectId(), 7200000, player);
 				break;
 			}
 			case "receiveBuffSnowman":
 			{
 				htmltext = applyBuff(npc, player, BUFF_SNOWMAN.getSkill());
-				startQuestTimer("rewardBuffSnowman" + player.getObjectId(), 7200000, null, player);
+				startScriptTimer("rewardBuffSnowman" + player.getObjectId(), 7200000, player);
 				break;
 			}
 			case "receiveBuffAll":
 			{
 				htmltext = applyAllBuffs(npc, player);
-				startQuestTimer("rewardBuffStocking" + player.getObjectId(), 7200000, null, player);
-				startQuestTimer("rewardBuffTree" + player.getObjectId(), 7200000, null, player);
-				startQuestTimer("rewardBuffSnowman" + player.getObjectId(), 7200000, null, player);
+				final int objectId = player.getObjectId();
+				startScriptTimer("rewardBuffStocking" + objectId, 7200000, player);
+				startScriptTimer("rewardBuffTree" + objectId, 7200000, player);
+				startScriptTimer("rewardBuffSnowman" + objectId, 7200000, player);
 				break;
 			}
 			case "changeBuff":
@@ -107,6 +121,18 @@ public class HuntForSanta extends LongTimeEvent
 			}
 		}
 		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timers that reward the Santa marks when a buff runs out.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} receiving the reward.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
 		if (event.startsWith("rewardBuffStocking") //
 			|| event.startsWith("rewardBuffSnowman") //
 			|| event.startsWith("rewardBuffTree"))
@@ -116,16 +142,30 @@ public class HuntForSanta extends LongTimeEvent
 				giveItems(player, SANTAS_MARK, 1);
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34008.htm";
 	}
 	
+	/**
+	 * Removes existing buffs from the {@code Player}.<br>
+	 * Triggers a new {@code Skill} cast from the {@code Npc} to the {@code Player}.<br>
+	 * Returns the filename for the success message.
+	 * @param npc The {@code Npc} casting the skill.
+	 * @param player The {@code Player} receiving the buff.
+	 * @param skill The {@code Skill} to be applied.
+	 * @return A {@code String} representing the HTML file name.
+	 */
 	private String applyBuff(Npc npc, Player player, Skill skill)
 	{
 		removeBuffs(player);
@@ -133,6 +173,14 @@ public class HuntForSanta extends LongTimeEvent
 		return "34008-2.htm";
 	}
 	
+	/**
+	 * Applies multiple buffs to party members near the {@code Npc}.<br>
+	 * Checks if the {@code Player} is a leader of a large enough party.<br>
+	 * Removes old buffs before applying new ones to nearby members.
+	 * @param npc The {@code Npc} casting the skills.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string representing the HTML file to display.
+	 */
 	private String applyAllBuffs(Npc npc, Player player)
 	{
 		final Party party = player.getParty();
@@ -159,16 +207,29 @@ public class HuntForSanta extends LongTimeEvent
 		return "34008-4.htm";
 	}
 	
+	/**
+	 * Removes specific event buffs from the player.<br>
+	 * This method stops the effects for stocking, tree, and snowman skills.<br>
+	 * It also cancels the associated quest timers for these rewards.
+	 * @param player The {@code Player} whose buffs need to be removed.
+	 */
 	private void removeBuffs(Player player)
 	{
+		final int objectId = player.getObjectId();
 		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, BUFF_STOCKING.getSkill());
 		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, BUFF_TREE.getSkill());
 		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, BUFF_SNOWMAN.getSkill());
-		cancelQuestTimer("rewardBuffStocking" + player.getObjectId(), null, player);
-		cancelQuestTimer("rewardBuffTree" + player.getObjectId(), null, player);
-		cancelQuestTimer("rewardBuffSnowman" + player.getObjectId(), null, player);
+		cancelScriptTimer("rewardBuffStocking" + objectId, player);
+		cancelScriptTimer("rewardBuffTree" + objectId, player);
+		cancelScriptTimer("rewardBuffSnowman" + objectId, player);
 	}
 	
+	/**
+	 * This method is called when a player logs into the game.<br>
+	 * It checks for specific active buffs on the {@code Player}.<br>
+	 * If found, it starts quest timers based on the buff duration.
+	 * @param event The {@code OnPlayerLogin} event containing the login data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -179,23 +240,28 @@ public class HuntForSanta extends LongTimeEvent
 		final BuffInfo buffSnowman = player.getEffectList().getBuffInfoBySkillId(BUFF_SNOWMAN.getSkillId());
 		if (buffStocking != null)
 		{
-			cancelQuestTimer("rewardBuffStocking" + player.getObjectId(), null, player);
-			startQuestTimer("rewardBuffStocking" + player.getObjectId(), buffStocking.getTime() * 1000, null, player);
+			final int objectId = player.getObjectId();
+			startScriptTimer("rewardBuffStocking" + objectId, buffStocking.getTime() * 1000, player);
 		}
 		
 		if (buffTree != null)
 		{
-			cancelQuestTimer("rewardBuffTree" + player.getObjectId(), null, player);
-			startQuestTimer("rewardBuffTree" + player.getObjectId(), buffTree.getTime() * 1000, null, player);
+			final int objectId = player.getObjectId();
+			startScriptTimer("rewardBuffTree" + objectId, buffTree.getTime() * 1000, player);
 		}
 		
 		if (buffSnowman != null)
 		{
-			cancelQuestTimer("rewardBuffSnowman" + player.getObjectId(), null, player);
-			startQuestTimer("rewardBuffSnowman" + player.getObjectId(), buffSnowman.getTime() * 1000, null, player);
+			final int objectId = player.getObjectId();
+			startScriptTimer("rewardBuffSnowman" + objectId, buffSnowman.getTime() * 1000, player);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code HuntForSanta} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new HuntForSanta();

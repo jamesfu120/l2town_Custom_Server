@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Interface for chat handlers
+ * This interface defines the standard methods for handling different types of chat messages.<br>
+ * Implementations are responsible for processing {@code ChatType} events sent by players.
  * @author durgus
  */
 public interface IChatHandler

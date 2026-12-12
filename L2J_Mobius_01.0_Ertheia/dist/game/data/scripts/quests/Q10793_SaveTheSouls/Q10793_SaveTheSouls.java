@@ -93,6 +93,11 @@ public class Q10793_SaveTheSouls extends Quest
 			}
 			case "33849-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

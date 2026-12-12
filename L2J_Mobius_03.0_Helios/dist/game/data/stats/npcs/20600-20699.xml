@@ -1045,7 +1045,7 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai type="ARCHER" clanHelpRange="300" aggroRange="450">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -2782,7 +2782,7 @@
 		<acquire exp="18464" sp="4" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1880.1261829653" hpRegen="6.5" mp="1007.29927007299" mpRegen="2.4" />
-			<attack physical="637.796887796888" magical="302.919175113863" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="637.796887796888" magical="302.919175113863" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="243.540243540244" magical="178.248353430835" />
 			<speed>
 				<walk ground="60" />
@@ -2846,7 +2846,7 @@
 		<acquire exp="21467" sp="5" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2037.22397476341" hpRegen="6.5" mp="1097.32360097324" mpRegen="2.4" />
-			<attack physical="719.44611679711" magical="340.304744375994" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="719.44611679711" magical="340.304744375994" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="257.623171530456" magical="188.872427476382" />
 			<speed>
 				<walk ground="37" />
@@ -3799,7 +3799,7 @@
 		<acquire exp="14413" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1724.29022082019" hpRegen="6.5" mp="918.08596918086" mpRegen="2.4" />
-			<attack physical="560.344827586207" magical="267.355541221739" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="560.344827586207" magical="267.355541221739" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="228.965517241379" magical="167.239980982745" />
 			<speed>
 				<walk ground="140" />
@@ -3882,7 +3882,7 @@
 		<acquire exp="14142" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1776.02523659306" hpRegen="6.5" mp="948.094079480941" mpRegen="2.4" />
-			<attack physical="585.82399335824" magical="279.179919070387" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="585.82399335824" magical="279.179919070387" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="233.328315520096" magical="170.923078632308" />
 			<speed>
 				<walk ground="70" />

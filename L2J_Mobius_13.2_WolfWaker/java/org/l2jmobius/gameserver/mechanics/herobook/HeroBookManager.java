@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.herobook.ExHeroBookEnchant
 import org.l2jmobius.gameserver.network.serverpackets.herobook.ExHeroBookInfo;
 
 /**
+ * Manages the logic and data for {@code HeroBook} items.<br>
+ * This class handles book interactions, enchantments, and related mechanics.
  * @author Index, Atronic
  */
 public class HeroBookManager
@@ -478,11 +480,28 @@ public class HeroBookManager
 		ITEMS_WANDERINGS.put(83578, 10);
 	}
 	
+	/**
+	 * Attempts to enchant the hero book for a specific player.<br>
+	 * It checks if the provided items are sufficient for the enchantment process.<br>
+	 * This method uses category 1 by default.
+	 * @param player The {@code Player} who is attempting the enchantment.
+	 * @param requestedItems A {@code Map} containing item IDs and their corresponding quantities.
+	 * @return {@code true} if the enchantment was successful, or {@code false} otherwise.
+	 */
 	public boolean tryEnchant(Player player, Map<Integer, Long> requestedItems)
 	{
 		return tryEnchant(player, requestedItems, (byte) 1);
 	}
 	
+	/**
+	 * Attempts to enchant a hero book for the specified player.<br>
+	 * This method checks if the player has enough items and adena to proceed.<br>
+	 * If successful, it consumes the items and updates the progress.
+	 * @param player The {@code Player} attempting the enchantment.
+	 * @param requestedItems A map of item object IDs and their required quantities.
+	 * @param category The hero book category to use for calculation.
+	 * @return {@code true} if the enchantment was successful, {@code false} otherwise.
+	 */
 	public static boolean tryEnchant(Player player, Map<Integer, Long> requestedItems, byte category)
 	{
 		final HeroBookInfoHolder holder = player.getHeroBookProgress(category);
@@ -530,9 +549,10 @@ public class HeroBookManager
 			}
 		}
 		
-		if (nextLevelExp < (holder.getCurrentExp() + addExp))
+		final int currentExp = holder.getCurrentExp();
+		if (nextLevelExp < (currentExp + addExp))
 		{
-			final int difference = (holder.getCurrentExp() + addExp) - nextLevelExp;
+			final int difference = (currentExp + addExp) - nextLevelExp;
 			adenaCommission -= (staticAdenaCommission * difference);
 		}
 		
@@ -543,7 +563,8 @@ public class HeroBookManager
 		
 		for (Item item : inventoryItems)
 		{
-			if (!player.destroyItem(ItemProcessType.FEE, item.getObjectId(), requestedItems.get(item.getObjectId()), player, true))
+			final int objectId = item.getObjectId();
+			if (!player.destroyItem(ItemProcessType.FEE, objectId, requestedItems.get(objectId), player, true))
 			{
 				return false;
 			}
@@ -554,16 +575,29 @@ public class HeroBookManager
 			return false;
 		}
 		
-		holder.setCurrentExp(holder.getCurrentExp() + addExp);
+		holder.setCurrentExp(currentExp + addExp);
 		saveCurrentPlayerProgress(player, holder, category);
 		return true;
 	}
 	
+	/**
+	 * Attempts to increase the hero book level for a specific player.<br>
+	 * This method checks if the player meets the requirements to level up.<br>
+	 * It automatically handles the logic for category 1.
+	 * @param player The {@code Player} object to update.
+	 */
 	public void tryIncreaseLevel(Player player)
 	{
 		tryIncreaseLevel(player, 1);
 	}
 	
+	/**
+	 * Attempts to increase the hero book level for a specific player.<br>
+	 * This method calculates the success chance based on current experience.<br>
+	 * If successful, it updates the level and grants rewards.
+	 * @param player The {@code Player} who is attempting the level up.
+	 * @param category The integer ID of the hero book category.
+	 */
 	public static void tryIncreaseLevel(Player player, int category)
 	{
 		final HeroBookInfoHolder holder = player.getHeroBookProgress((byte) category);
@@ -579,11 +613,12 @@ public class HeroBookManager
 		}
 		else
 		{
-			final int expForNextLevel = getExpForNextLevel(Math.min(holder.getCurrentLevel(), 275), category);
+			final int currentLevel = holder.getCurrentLevel();
+			final int expForNextLevel = getExpForNextLevel(Math.min(currentLevel, 275), category);
 			final double successChance = ((double) holder.getCurrentExp() / expForNextLevel) * 100;
 			if (Rnd.get(100.0) <= successChance)
 			{
-				holder.setCurrentLevel(holder.getCurrentLevel() + 1);
+				holder.setCurrentLevel(currentLevel + 1);
 				holder.setCurrentExp(0);
 				saveCurrentPlayerProgress(player, holder, category);
 				resultStatus = true;
@@ -606,16 +641,36 @@ public class HeroBookManager
 		player.sendPacket(new ExHeroBookEnchant(resultStatus ? 0 : 1));
 	}
 	
+	/**
+	 * Sends the current hero book progress to the player.<br>
+	 * This method creates an {@code ExHeroBookInfo} packet.<br>
+	 * It then sends that packet to the specified {@code Player}.
+	 * @param player The {@code Player} who will receive the progress update.
+	 */
 	public void sendCurrentPlayerProgress(Player player)
 	{
 		player.sendPacket(new ExHeroBookInfo());
 	}
 	
+	/**
+	 * Saves the current progress of a player for a specific hero book.<br>
+	 * This method updates the data provided in the {@code HeroBookInfoHolder}.
+	 * @param player The {@code Player} whose progress is being saved.
+	 * @param holder The {@code HeroBookInfoHolder} containing the progress data.
+	 */
 	public void saveCurrentPlayerProgress(Player player, HeroBookInfoHolder holder)
 	{
 		saveCurrentPlayerProgress(player, holder, 1);
 	}
 	
+	/**
+	 * Saves the current progress of a player's hero book.<br>
+	 * This method updates the {@code Player} object with data from the {@code HeroBookInfoHolder}.<br>
+	 * It also sets the appropriate variable based on the provided {@code category}.
+	 * @param player The {@code Player} whose progress is being saved.
+	 * @param holder The {@code HeroBookInfoHolder} containing the current level and experience.
+	 * @param category The category identifier used to determine which variable to update.
+	 */
 	public static void saveCurrentPlayerProgress(Player player, HeroBookInfoHolder holder, int category)
 	{
 		player.updateHeroBookProgress(holder);
@@ -629,11 +684,26 @@ public class HeroBookManager
 		}
 	}
 	
+	/**
+	 * Retrieves the current hero book progress for a specific player.<br>
+	 * It reads the level and experience from the {@code PlayerVariables}.<br>
+	 * If no data exists, it returns a new {@code HeroBookInfoHolder} with default values.
+	 * @param player The {@code Player} whose progress is being retrieved.
+	 * @return A {@code HeroBookInfoHolder} containing the current level and experience.
+	 */
 	public static HeroBookInfoHolder getCurrentPlayerProgress(Player player)
 	{
 		return getCurrentPlayerProgress(player, 1);
 	}
 	
+	/**
+	 * Retrieves the current progress of a player for a specific hero book category.<br>
+	 * It looks up the saved level and experience from the {@code PlayerVariables}.<br>
+	 * If no data is found, it returns a new holder starting at level 1 with 0 experience.
+	 * @param player The {@code Player} whose progress is being retrieved.
+	 * @param category The integer ID of the hero book category.
+	 * @return A {@code HeroBookInfoHolder} containing the current level and experience.
+	 */
 	public static HeroBookInfoHolder getCurrentPlayerProgress(Player player, int category)
 	{
 		final String rawValue = (category == 2) ? player.getVariables().getString(PlayerVariables.HERO_BOOK_WANDERINGS_PROGRESS, null) : player.getVariables().getString(PlayerVariables.HERO_BOOK_PROGRESS, null);
@@ -654,22 +724,35 @@ public class HeroBookManager
 		return holder;
 	}
 	
+	/**
+	 * This method updates the skills for a {@code Player} based on their current hero book level.<br>
+	 * It removes old skills and adds all new skills associated with the player's progress.
+	 * @param player The {@code Player} whose skills need to be updated.
+	 */
 	public static void applyLevelEffects(Player player)
 	{
 		applyLevelEffects(player, 1);
 		applyLevelEffects(player, 2);
 	}
 	
+	/**
+	 * Applies the skills and effects associated with a hero book level.<br>
+	 * This method updates the {@code Player} based on their current progress in a specific category.<br>
+	 * It handles both passive skill additions and active effect applications.
+	 * @param player The {@code Player} who will receive the effects.
+	 * @param category The category identifier for the hero book.
+	 */
 	public static void applyLevelEffects(Player player, int category)
 	{
 		final HeroBookInfoHolder holder = getCurrentPlayerProgress(player, category);
 		final int baseSkillId = (category == 2) ? 37205 : 36318;
 		
 		final Map<Integer, SkillHolder> bestById = new HashMap<>();
-		bestById.put(baseSkillId, new SkillHolder(baseSkillId, holder.getCurrentLevel()));
+		final int currentLevel = holder.getCurrentLevel();
+		bestById.put(baseSkillId, new SkillHolder(baseSkillId, currentLevel));
 		
 		final Map<Integer, HeroBookLevelHolder> table = (category == 2) ? EXPERIENCE_WANDERINGS : EXPERIENCE;
-		for (int lvl = 1; lvl <= holder.getCurrentLevel(); lvl++)
+		for (int lvl = 1; lvl <= currentLevel; lvl++)
 		{
 			final HeroBookLevelHolder h = table.get(lvl);
 			if ((h == null) || (h.getSkills() == null))
@@ -700,17 +783,38 @@ public class HeroBookManager
 		}
 	}
 	
+	/**
+	 * Checks if a specific item ID exists in the system.<br>
+	 * This method verifies if the provided {@code itemId} is registered.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the item is valid, otherwise {@code false}.
+	 */
 	public static boolean isValidItem(int itemId)
 	{
 		return ITEMS.containsKey(itemId);
 	}
 	
+	/**
+	 * Calculates the experience required to reach the next level.<br>
+	 * It looks up the current level in the internal experience map.<br>
+	 * If the level is not found, it returns {@code 0}.
+	 * @param level The current hero book level.
+	 * @return The amount of experience needed for the next level.
+	 */
 	public static int getExpForNextLevel(int level)
 	{
 		final HeroBookLevelHolder holder = EXPERIENCE.get(level);
 		return holder != null ? holder.getExp() : 0;
 	}
 	
+	/**
+	 * Calculates the experience required to reach the next level.<br>
+	 * It checks the specific category provided.<br>
+	 * If the category is not found, it defaults to the standard experience table.
+	 * @param level The current level of the hero book.
+	 * @param category The category identifier for the experience table.
+	 * @return The amount of experience needed for the next level or 0 if not found.
+	 */
 	public static int getExpForNextLevel(int level, int category)
 	{
 		final Map<Integer, HeroBookLevelHolder> map = (category == 2) ? EXPERIENCE_WANDERINGS : EXPERIENCE;

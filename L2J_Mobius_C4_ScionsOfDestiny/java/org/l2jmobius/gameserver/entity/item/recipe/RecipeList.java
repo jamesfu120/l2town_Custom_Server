@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.data.holders.RecipeStatHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class describes a Recipe used by Dwarf to craft Item. All RecipeList are made of RecipeHolder (1 line of the recipe : Item-Quantity needed).
+ * This class represents a collection of recipes used by Dwarves to craft items.<br>
+ * Each {@code RecipeList} consists of multiple {@code RecipeHolder} objects, where each holder defines a specific item and its required quantity.
  */
 public class RecipeList
 {
@@ -63,8 +64,9 @@ public class RecipeList
 	private final boolean _isDwarvenRecipe;
 	
 	/**
-	 * Constructor of RecipeList (create a new Recipe).
-	 * @param set
+	 * Creates a new {@code RecipeList} instance using the provided data.<br>
+	 * This constructor initializes all fields from the {@code StatSet}.
+	 * @param set The {@code StatSet} containing the recipe configuration.
 	 */
 	public RecipeList(StatSet set)
 	{
@@ -82,8 +84,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * Add a RecipeHolder to the RecipeList (add a line Item-Quantity needed to the Recipe).
-	 * @param recipe
+	 * Adds a new {@code RecipeHolder} to the internal list of recipes.<br>
+	 * This method updates the {@code _recipes} array by creating a larger copy.
+	 * @param recipe The {@code RecipeHolder} object to be added.
 	 */
 	public void addRecipe(RecipeHolder recipe)
 	{
@@ -95,8 +98,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * Add a RecipeStatHolder of the statUse parameter to the RecipeList.
-	 * @param statUse
+	 * Adds a new {@code RecipeStatHolder} to the list of stats used by this recipe.<br>
+	 * This method updates the internal array of statistics.
+	 * @param statUse The {@code RecipeStatHolder} object to add.
 	 */
 	public void addStatUse(RecipeStatHolder statUse)
 	{
@@ -108,8 +112,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * Add a RecipeStatHolder of the altStatChange parameter to the RecipeList.
-	 * @param statChange
+	 * Adds a new alternative statistic change to the recipe list.<br>
+	 * This method updates the internal {@code _altStatChange} array.
+	 * @param statChange The {@code RecipeStatHolder} to be added.
 	 */
 	public void addAltStatChange(RecipeStatHolder statChange)
 	{
@@ -121,7 +126,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the Identifier of the Instance.
+	 * Returns the unique identifier of this {@code RecipeList}.<br>
+	 * This value is used to distinguish between different instances.
+	 * @return the unique identifier as an {@code int}.
 	 */
 	public int getId()
 	{
@@ -129,7 +136,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the crafting level needed to use this RecipeList.
+	 * Returns the crafting level required for this {@code RecipeList}.<br>
+	 * This value is used to check if a player meets the requirements.
+	 * @return The required crafting level as an {@code int}.
 	 */
 	public int getLevel()
 	{
@@ -137,7 +146,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the Identifier of the RecipeList.
+	 * Retrieves the unique identifier for this {@code RecipeList}.<br>
+	 * This ID is used to distinguish between different recipes.
+	 * @return The {@code int} value of the recipe ID.
 	 */
 	public int getRecipeId()
 	{
@@ -145,7 +156,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the name of the RecipeList.
+	 * Returns the name of the {@code RecipeList}.<br>
+	 * This value is stored in the {@code _recipeName} field.
+	 * @return The name of the recipe as a {@code String}.
 	 */
 	public String getRecipeName()
 	{
@@ -153,7 +166,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the crafting success rate when using the RecipeList.
+	 * Returns the success rate for this recipe.<br>
+	 * This value represents the chance of successfully crafting an item.
+	 * @return The success rate as an {@code int}.
 	 */
 	public int getSuccessRate()
 	{
@@ -161,7 +176,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the Identifier of the Item crafted with this RecipeList.
+	 * Returns the unique identifier of the item crafted by this recipe.<br>
+	 * This value corresponds to the {@code _itemId} field.
+	 * @return The ID of the crafted item as an {@code int}.
 	 */
 	public int getItemId()
 	{
@@ -169,7 +186,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the quantity of Item crafted when using this RecipeList.
+	 * Returns the total count of items crafted.<br>
+	 * This value is retrieved from the internal {@code _count} field.
+	 * @return The number of items produced by this recipe.
 	 */
 	public int getCount()
 	{
@@ -177,7 +196,10 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return {@code true} if this a Dwarven recipe or {@code false} if it is a Common recipe
+	 * Checks if the recipe is a Dwarven type.<br>
+	 * Returns {@code true} if it is a Dwarven recipe.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The result of the check.
 	 */
 	public boolean isDwarvenRecipe()
 	{
@@ -185,7 +207,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the table containing all RecipeHolder (1 line of the recipe : Item-Quantity needed) of the RecipeList.
+	 * Retrieves all the recipes associated with this {@code RecipeList}.<br>
+	 * Each entry represents one line of the crafting requirements.
+	 * @return an array of {@code RecipeHolder} objects.
 	 */
 	public RecipeHolder[] getRecipes()
 	{
@@ -193,7 +217,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the table containing all RecipeStatHolder of the statUse parameter of the RecipeList.
+	 * Retrieves the list of statistics used for this recipe.<br>
+	 * This method returns an array of {@code RecipeStatHolder} objects.
+	 * @return an array of {@code RecipeStatHolder} containing the stat use data.
 	 */
 	public RecipeStatHolder[] getStatUse()
 	{
@@ -201,7 +227,9 @@ public class RecipeList
 	}
 	
 	/**
-	 * @return the table containing all RecipeStatHolder of the AltStatChange parameter of the RecipeList.
+	 * Retrieves the list of alternative stat changes for this recipe.<br>
+	 * These stats are applied when a recipe is successfully crafted.
+	 * @return an array of {@code RecipeStatHolder} objects representing the alt stat changes.
 	 */
 	public RecipeStatHolder[] getAltStatChange()
 	{

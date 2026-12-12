@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.StatModifierType;
@@ -32,6 +33,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a stat bonus based on a character's level.<br>
+ * It allows for scaling attributes dynamically as the {@code Creature} gains experience.
  * @author Mobius
  */
 public class StatAddForLevel extends AbstractEffect
@@ -39,6 +42,12 @@ public class StatAddForLevel extends AbstractEffect
 	private final Stat _stat;
 	private final Map<Integer, Double> _values;
 	
+	/**
+	 * Creates a new {@code StatAddForLevel} effect.<br>
+	 * This constructor initializes the stat and its values based on the provided parameters.<br>
+	 * It requires the mode to be set to {@code StatModifierType.DIFF}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public StatAddForLevel(StatSet params)
 	{
 		_stat = params.getEnum("stat", Stat.class);
@@ -57,13 +66,35 @@ public class StatAddForLevel extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies a stat bonus to a {@code Creature}.<br>
+	 * The bonus is determined by the level of the target.<br>
+	 * This method updates the stats based on the provided {@code Skill}.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
 		final Double amount = _values.get(effected.getLevel());
 		if (amount != null)
 		{
-			effected.getStat().mergeAdd(_stat, amount);
+			// Track for UI packets.
+			final CreatureStat stat = effected.getStat();
+			switch (_stat)
+			{
+				case WEAPON_BONUS_PHYSICAL_ATTACK:
+				{
+					stat.addWeaponPAtkLevelBonus(amount);
+					break;
+				}
+				case WEAPON_BONUS_MAGIC_ATTACK:
+				{
+					stat.addWeaponMAtkLevelBonus(amount);
+					break;
+				}
+			}
+			stat.mergeAdd(_stat, amount);
 		}
 	}
 }

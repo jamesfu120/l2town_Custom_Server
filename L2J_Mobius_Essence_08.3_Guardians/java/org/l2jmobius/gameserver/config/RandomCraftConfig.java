@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the random craft related configurations.
+ * This class loads all the random craft related configurations.<br>
+ * It provides access to settings used for managing random crafting mechanics.
  * @author Mobius
  */
 public class RandomCraftConfig
@@ -37,6 +38,11 @@ public class RandomCraftConfig
 	public static int RANDOM_CRAFT_CREATE_FEE;
 	public static boolean DROP_RANDOM_CRAFT_MATERIALS;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates the static fields of {@code RandomCraftConfig}.<br>
+	 * It uses the default values if specific keys are missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(RANDOM_CRAFT_FILE);

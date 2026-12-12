@@ -73,6 +73,11 @@ public class Q10746_SeeTheWorld extends Quest
 		{
 			case "33933-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

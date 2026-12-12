@@ -28,8 +28,8 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * This class handles following admin commands: - heal = restores HP/MP/CP on target, name or radius
- * @version $Revision: 1.2.4.5 $ $Date: 2005/04/11 10:06:06 $ Small typo fix by Zoey76 24/02/2011
+ * This class handles the {@code heal} admin command.<br>
+ * It restores {@code HP}, {@code MP}, and {@code CP} to a target, specific name, or radius.
  */
 public class AdminHeal implements IAdminCommandHandler
 {
@@ -38,6 +38,14 @@ public class AdminHeal implements IAdminCommandHandler
 		"admin_heal"
 	};
 	
+	/**
+	 * Processes an admin command sent by a player.<br>
+	 * This method checks if the {@code command} is for healing.<br>
+	 * It executes the appropriate heal logic based on the input string.
+	 * @param command The raw command string entered by the user.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -61,17 +69,35 @@ public class AdminHeal implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all strings associated with this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Processes the healing command for a specific player.<br>
+	 * This method restores health and mana to the target.<br>
+	 * It is called when an admin uses the heal command.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 */
 	private void handleHeal(Player activeChar)
 	{
 		handleHeal(activeChar, null);
 	}
 	
+	/**
+	 * Processes the heal command for a specific target or radius.<br>
+	 * It restores HP, MP, and CP to the selected entity.<br>
+	 * If a number is provided, it heals all visible creatures in that radius.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param player The name of the target player or the radius value as a {@code String}.
+	 */
 	private void handleHeal(Player activeChar, String player)
 	{
 		WorldObject obj = activeChar.getTarget();

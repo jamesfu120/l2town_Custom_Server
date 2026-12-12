@@ -28,23 +28,45 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of a creature's maximum assassination points.<br>
+ * It is used to adjust the upper limit of points available for specific skills or mechanics.
  * @author Mobius
  */
 public class ModifyAssassinationPointsMax extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * This constructor initializes the effect with a specific amount.<br>
+	 * It retrieves the value from the {@code StatSet}.<br>
+	 * The final amount is multiplied by {@code 10000}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ModifyAssassinationPointsMax(StatSet params)
 	{
 		_amount = params.getInt("amount") * 10000;
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method updates the maximum assassination points of the {@code effected} player.<br>
+	 * It checks if the target is a valid {@code Player} before applying changes.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

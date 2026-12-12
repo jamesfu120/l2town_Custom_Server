@@ -25,15 +25,18 @@ import java.io.StringWriter;
 import java.util.StringJoiner;
 
 /**
- * Utility class for handling and formatting stack traces.
+ * This utility class provides methods for handling and formatting stack traces.<br>
+ * It simplifies the process of converting exceptions into readable strings.
  * @author Mobius
  */
 public class TraceUtil
 {
 	/**
-	 * Returns the stack trace of a throwable as a String.
-	 * @param throwable the throwable whose stack trace is needed
-	 * @return the stack trace as a String
+	 * Converts a {@code Throwable} object into a readable string.<br>
+	 * This method captures the full stack trace of the provided exception.<br>
+	 * It is useful for logging errors to a file or console.
+	 * @param throwable The {@code Throwable} object to process.
+	 * @return A {@code String} containing the formatted stack trace.
 	 */
 	public static String getStackTrace(Throwable throwable)
 	{
@@ -43,9 +46,11 @@ public class TraceUtil
 	}
 	
 	/**
-	 * Constructs a string from an array of stack trace elements, each element on a new line.
-	 * @param stackTraceElements the array of stack trace elements
-	 * @return a String containing the stack trace elements, each on a new line
+	 * Converts an array of {@code StackTraceElement} objects into a single string.<br>
+	 * Each element is joined by the system line separator.<br>
+	 * This method is useful for logging or displaying stack traces manually.
+	 * @param stackTraceElements An array of {@code StackTraceElement} objects to format.
+	 * @return A formatted string containing all elements from the array.
 	 */
 	public static String getTraceString(StackTraceElement[] stackTraceElements)
 	{

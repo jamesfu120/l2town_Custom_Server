@@ -43,6 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages the logic and lifecycle of the fishing championship event.<br>
+ * This class handles player participation, scoring, and rewards during the competition.
  * @author n0nam3
  * @date 08/08/2010 15:11
  */
@@ -56,6 +58,11 @@ public class FishingChampionshipManager
 	
 	private static final FishingChampionshipManager INSTANCE = new FishingChampionshipManager();
 	
+	/**
+	 * Retrieves the singleton instance of the {@code FishingChampionshipManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code FishingChampionshipManager} instance.
+	 */
 	public static FishingChampionshipManager getInstance()
 	{
 		return INSTANCE;
@@ -71,6 +78,11 @@ public class FishingChampionshipManager
 	protected double _minFishLength = 0;
 	protected boolean _needRefresh = true;
 	
+	/**
+	 * Private constructor for the {@code FishingChampionshipManager} class.<br>
+	 * This constructor is not intended to be called directly by other classes.<br>
+	 * It initializes the manager and schedules the championship completion tasks.
+	 */
 	private FishingChampionshipManager()
 	{
 		restoreData();
@@ -88,6 +100,11 @@ public class FishingChampionshipManager
 		}
 	}
 	
+	/**
+	 * Updates the championship end date to a specific time.<br>
+	 * This method calculates the next available end time based on the current {@code _enddate}.<br>
+	 * It sets the time to 19:00:00 on a Wednesday, six days after the previous end date.
+	 */
 	protected void setEndOfChamp()
 	{
 		final Calendar finishtime = Calendar.getInstance();
@@ -100,6 +117,11 @@ public class FishingChampionshipManager
 		_enddate = finishtime.getTimeInMillis();
 	}
 	
+	/**
+	 * Loads the fishing championship data from the database.<br>
+	 * It populates the {@code _tmpPlayers} and {@code _winPlayers} lists.<br>
+	 * This method handles both rewarded and unrewarded entries.
+	 */
 	private void restoreData()
 	{
 		_enddate = GlobalVariablesManager.getInstance().getLong("fishChampionshipEnd", 0);
@@ -130,6 +152,12 @@ public class FishingChampionshipManager
 		}
 	}
 	
+	/**
+	 * Handles the logic for a player catching a new fish during a championship.<br>
+	 * It calculates the fish length based on the provided lure and updates the rankings.
+	 * @param pl The {@code Player} who caught the fish.
+	 * @param lureId The unique identifier of the lure used.
+	 */
 	public synchronized void newFish(Player pl, int lureId)
 	{
 		if (!GeneralConfig.ALT_FISH_CHAMPIONSHIP_ENABLED)
@@ -138,7 +166,7 @@ public class FishingChampionshipManager
 		}
 		
 		double len = Rnd.get(60, 89) + (Rnd.get(0, 1000) / 1000.);
-		if ((lureId >= 8484) && (lureId <= 8486))
+		if (((lureId >= 8484) && (lureId <= 8486)) || (lureId == 6528))
 		{
 			len += Rnd.get(0, 3000) / 1000.;
 		}
@@ -199,45 +227,86 @@ public class FishingChampionshipManager
 		}
 	}
 	
+	/**
+	 * Updates the {@code _minFishLength} value based on current participants.<br>
+	 * It iterates through all players in the temporary list to find the smallest length.
+	 */
 	private void recalculateMinLength()
 	{
 		double minLen = 99999.;
 		for (Fisher fisher : _tmpPlayers)
 		{
-			if (fisher.getLength() < minLen)
+			final double length = fisher.getLength();
+			if (length < minLen)
 			{
-				minLen = fisher.getLength();
+				minLen = length;
 			}
 		}
 		
 		_minFishLength = minLen;
 	}
 	
+	/**
+	 * Calculates the time left until the championship ends.<br>
+	 * The result is returned in minutes.
+	 * @return The number of minutes remaining as a {@code long}.
+	 */
 	public long getTimeRemaining()
 	{
 		return (_enddate - System.currentTimeMillis()) / 60000;
 	}
 	
+	/**
+	 * Retrieves the name of a winner based on their rank.<br>
+	 * If the requested rank is out of bounds, it returns {@code None}.
+	 * @param par The rank of the winner to retrieve.
+	 * @return The name of the winner or {@code None}.
+	 */
 	public String getWinnerName(int par)
 	{
 		return _winPlayersName.size() >= par ? _winPlayersName.get(par - 1) : "None";
 	}
 	
+	/**
+	 * Retrieves the name of a player based on their rank.<br>
+	 * It returns {@code None} if the requested index is out of bounds.
+	 * @param par The rank position to retrieve.
+	 * @return The name of the player at the specified rank or {@code None}.
+	 */
 	public String getCurrentName(int par)
 	{
 		return _playersName.size() >= par ? _playersName.get(par - 1) : "None";
 	}
 	
+	/**
+	 * Retrieves the length of a winning fish based on its rank.<br>
+	 * It returns the value from the internal list or {@code 0} if the index is out of bounds.
+	 * @param par The rank of the fish to retrieve.
+	 * @return The length of the fish as a {@code String}.
+	 */
 	public String getFishLength(int par)
 	{
 		return _winFishLength.size() >= par ? _winFishLength.get(par - 1) : "0";
 	}
 	
+	/**
+	 * Retrieves the length of a fish based on its rank.<br>
+	 * It returns the value from the {@code _fishLength} list.<br>
+	 * If the requested rank is out of bounds, it returns {@code "0"}.
+	 * @param par The rank of the fish to retrieve.
+	 * @return The length of the fish as a {@code String}.
+	 */
 	public String getCurrentFishLength(int par)
 	{
 		return _fishLength.size() >= par ? _fishLength.get(par - 1) : "0";
 	}
 	
+	/**
+	 * Checks if a specific player is one of the winners.<br>
+	 * It compares the provided name against the list of winning names.
+	 * @param playerName The name of the player to check.
+	 * @return {@code true} if the player is a winner, otherwise {@code false}.
+	 */
 	public boolean isWinner(String playerName)
 	{
 		for (String name : _winPlayersName)
@@ -251,16 +320,24 @@ public class FishingChampionshipManager
 		return false;
 	}
 	
+	/**
+	 * Grants the reward to a winning player.<br>
+	 * This method checks if the {@code Player} is among the winners.<br>
+	 * It gives them an item based on their rank in the championship.<br>
+	 * A success message is sent to the player via an HTML packet.
+	 * @param pl The {@code Player} who should receive the reward.
+	 */
 	public void getReward(Player pl)
 	{
 		for (Fisher fisher : _winPlayers)
 		{
-			if (fisher.getName().equalsIgnoreCase(pl.getName()) && (fisher.getRewardType() != 2))
+			final String playerName = pl.getName();
+			if (fisher.getName().equalsIgnoreCase(playerName) && (fisher.getRewardType() != 2))
 			{
 				int rewardCnt = 0;
 				for (int x = 0; x < _winPlayersName.size(); x++)
 				{
-					if (_winPlayersName.get(x).equalsIgnoreCase(pl.getName()))
+					if (_winPlayersName.get(x).equalsIgnoreCase(playerName))
 					{
 						switch (x)
 						{
@@ -306,6 +383,12 @@ public class FishingChampionshipManager
 		}
 	}
 	
+	/**
+	 * Displays the current leaderboard results to a player.<br>
+	 * It sends an {@code NpcHtmlMessage} containing the top 5 rankings.<br>
+	 * The message includes names, fish lengths, and reward information.
+	 * @param pl The {@code Player} who will receive the result message.
+	 */
 	public void showMidResult(Player pl)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -340,6 +423,13 @@ public class FishingChampionshipManager
 		pl.sendPacket(html);
 	}
 	
+	/**
+	 * Displays the fishing championship results screen to a player.<br>
+	 * This method sends an {@code NpcHtmlMessage} containing the top five winners and their fish lengths.<br>
+	 * It also populates the HTML with reward information and the remaining time.
+	 * @param pl The {@code Player} who will receive the championship screen.
+	 * @param npc The {@code Folk} NPC used to identify the object ID for the message.
+	 */
 	public void showChampScreen(Player pl, Folk npc)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -365,6 +455,11 @@ public class FishingChampionshipManager
 		pl.sendPacket(html);
 	}
 	
+	/**
+	 * Shuts down the fishing championship manager.<br>
+	 * This method updates the global end date and saves all results to the database.<br>
+	 * It clears existing records and inserts data for both winners and participants.
+	 */
 	public void shutdown()
 	{
 		GlobalVariablesManager.getInstance().set("fishChampionshipEnd", _enddate);
@@ -401,6 +496,11 @@ public class FishingChampionshipManager
 		}
 	}
 	
+	/**
+	 * Updates the internal lists of player names and fish lengths.<br>
+	 * This method sorts the temporary players by their length in descending order.<br>
+	 * It clears existing data before populating the results.
+	 */
 	private synchronized void refreshResult()
 	{
 		_needRefresh = false;
@@ -411,9 +511,10 @@ public class FishingChampionshipManager
 		Fisher fisher1;
 		Fisher fisher2;
 		
-		for (int x = 0; x <= (_tmpPlayers.size() - 1); x++)
+		final int tmpPlayerSize = _tmpPlayers.size();
+		for (int x = 0; x <= (tmpPlayerSize - 1); x++)
 		{
-			for (int y = 0; y <= (_tmpPlayers.size() - 2); y++)
+			for (int y = 0; y <= (tmpPlayerSize - 2); y++)
 			{
 				fisher1 = _tmpPlayers.get(y);
 				fisher2 = _tmpPlayers.get(y + 1);
@@ -425,13 +526,19 @@ public class FishingChampionshipManager
 			}
 		}
 		
-		for (int x = 0; x <= (_tmpPlayers.size() - 1); x++)
+		for (int x = 0; x <= (tmpPlayerSize - 1); x++)
 		{
-			_playersName.add(_tmpPlayers.get(x).getName());
-			_fishLength.add(String.valueOf(_tmpPlayers.get(x).getLength()));
+			final Fisher player = _tmpPlayers.get(x);
+			_playersName.add(player.getName());
+			_fishLength.add(String.valueOf(player.getLength()));
 		}
 	}
 	
+	/**
+	 * Updates the winning results for the fishing championship.<br>
+	 * This method sorts the winners by their fish length in descending order.<br>
+	 * It then clears and repopulates the {@code _winPlayersName} and {@code _winFishLength} lists.
+	 */
 	protected void refreshWinResult()
 	{
 		_winPlayersName.clear();
@@ -440,9 +547,10 @@ public class FishingChampionshipManager
 		Fisher fisher1;
 		Fisher fisher2;
 		
-		for (int x = 0; x <= (_winPlayers.size() - 1); x++)
+		final int winPlayerSize = _winPlayers.size();
+		for (int x = 0; x <= (winPlayerSize - 1); x++)
 		{
-			for (int y = 0; y <= (_winPlayers.size() - 2); y++)
+			for (int y = 0; y <= (winPlayerSize - 2); y++)
 			{
 				fisher1 = _winPlayers.get(y);
 				fisher2 = _winPlayers.get(y + 1);
@@ -454,10 +562,11 @@ public class FishingChampionshipManager
 			}
 		}
 		
-		for (int x = 0; x <= (_winPlayers.size() - 1); x++)
+		for (int x = 0; x <= (winPlayerSize - 1); x++)
 		{
-			_winPlayersName.add(_winPlayers.get(x).getName());
-			_winFishLength.add(String.valueOf(_winPlayers.get(x).getLength()));
+			final Fisher player = _winPlayers.get(x);
+			_winPlayersName.add(player.getName());
+			_winFishLength.add(String.valueOf(player.getLength()));
 		}
 	}
 	
@@ -484,7 +593,7 @@ public class FishingChampionshipManager
 			setEndOfChamp();
 			shutdown();
 			
-			LOGGER.info("FishingChampionshipManager : new event period start.");
+			LOGGER.info("FishingChampionshipManager: new event period start.");
 			ThreadPool.schedule(new finishChamp(), _enddate - System.currentTimeMillis());
 		}
 	}

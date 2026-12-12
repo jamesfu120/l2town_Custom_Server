@@ -44,18 +44,34 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLo
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Handles the logic for the {@code BlackCoupon} event.<br>
+ * This class manages coupon distribution and processing for players.<br>
+ * It interacts with {@code BlackCouponManager} to coordinate event actions.
+ */
 public class BlackCoupon extends LongTimeEvent implements IXmlReader
 {
+	/**
+	 * Private constructor for the {@code BlackCoupon} class.<br>
+	 * This constructor initializes the event status via {@code BlackCouponManager}.<br>
+	 * It also triggers the {@code load()} method if the event is currently active.
+	 */
 	private BlackCoupon()
 	{
 		final BlackCouponManager manager = BlackCouponManager.getInstance();
-		manager.setEventStatus(isEventPeriod());
-		if (isEventPeriod())
+		final boolean eventPeriod = isEventPeriod();
+		manager.setEventStatus(eventPeriod);
+		if (eventPeriod)
 		{
 			load();
 		}
 	}
 	
+	/**
+	 * Loads the event configuration from the data pack.<br>
+	 * This method checks if the event is currently active.<br>
+	 * If active, it calls {@code parseDatapackFile} to read the XML file.
+	 */
 	@Override
 	public void load()
 	{
@@ -65,6 +81,13 @@ public class BlackCoupon extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the configuration data from an XML document.<br>
+	 * This method populates the {@code BlackCouponManager} with coupon settings.<br>
+	 * It handles item IDs, counts, date ranges, and restore categories.
+	 * @param doc The {@code Document} object containing the XML content.
+	 * @param f The {@code File} object representing the source file path.
+	 */
 	@Override
 	public void parseDocument(Document doc, File f)
 	{
@@ -82,8 +105,10 @@ public class BlackCoupon extends LongTimeEvent implements IXmlReader
 				manager.setDateRange(range.get(0), range.get(1));
 				needToParse.set(configSet.getBoolean("parseExchangeItemsBelow", true));
 			});
-			manager.setRestoreIdFromXml(needToParse.get());
-			if (needToParse.get())
+			
+			final boolean needToParseVal = needToParse.get();
+			manager.setRestoreIdFromXml(needToParseVal);
+			if (needToParseVal)
 			{
 				final Map<Integer, Map<BlackCouponRestoreCategory, Integer>> xmlRestoreList = new HashMap<>();
 				forEach(listNode, "exchange", exchangeNode ->
@@ -104,6 +129,12 @@ public class BlackCoupon extends LongTimeEvent implements IXmlReader
 		});
 	}
 	
+	/**
+	 * This method handles the logic when a player logs into the game.<br>
+	 * It checks if the event is currently active.<br>
+	 * If active, it restores records for the {@code Player}.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -120,6 +151,12 @@ public class BlackCoupon extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method handles the logic when a player logs out.<br>
+	 * It checks if the event is currently active.<br>
+	 * If valid, it removes the player records from the {@code BlackCouponManager}.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogout(OnPlayerLogout event)
@@ -136,6 +173,11 @@ public class BlackCoupon extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code BlackCoupon} class.<br>
+	 * It creates a new instance of the event to initialize it.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BlackCoupon();

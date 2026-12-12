@@ -171,6 +171,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40214" min="1" max="1" chance="100" /> <!-- Blessed Antharas' Earring Pack - 7-day -->
 			<item id="40215" min="1" max="1" chance="100" /> <!-- Blessed Valakas' Necklace Pack - 7-day -->
@@ -190,6 +191,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37732" min="1" max="1" chance="100" /> <!-- Blessed Antharas' Earring - 7-day -->
 		</capsuled_items>
@@ -205,6 +207,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37733" min="1" max="1" chance="100" /> <!-- Blessed Valakas' Necklace - 7-day -->
 		</capsuled_items>
@@ -220,6 +223,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37734" min="1" max="1" chance="100" /> <!-- Tauti's Ring - 7-day -->
 		</capsuled_items>
@@ -235,6 +239,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37735" min="1" max="1" chance="100" /> <!-- Earth Wyrm's Heart Ring - 7-day -->
 		</capsuled_items>
@@ -250,6 +255,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37736" min="1" max="1" chance="100" /> <!-- Blessed Zaken's Earring - 7-day -->
 		</capsuled_items>
@@ -322,6 +328,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40225" name="Scroll of Escape - Pagan Temple" type="EtcItem">
 		<!-- Teleports you to Knight Captain Kargos, who is related to the Pagan Temple. -->
@@ -333,6 +340,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40226" name="Freya's Frozen Lamp" type="EtcItem">
 		<!-- Double-click to obtain a Freya's Frozen Scroll and a Freya's Recovery Potion. Has a chance of obtaining one of the following items: Freya's Wish Box, Sirra's Wish Box, or a Snowman's Wish Box. -->
@@ -355,6 +363,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="540000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18126" level="1" /> <!-- Freya's Frozen Scroll -->
 		</skills>
@@ -399,6 +408,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="540000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18126" level="1" /> <!-- Freya's Frozen Scroll -->
 		</skills>
@@ -486,6 +496,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18133" level="1" /> <!-- Release Agathion's Seal - Freya -->
 			<skill id="18134" level="1" /> <!-- Freya's Cuteness -->
@@ -508,6 +519,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40239" name="Freya's Heart" type="EtcItem">
 		<!-- For 60 min., P. Atk. +5%, M. Atk. +20%, P./ M. Def. +5%, Atk. Spd./ Casting Spd. +5%, Max HP/ MP +5%. Acquired XP/ SP +50% while hunting. Does not stack with Letter's Collector Gift or Art of Seduction buffs. -->
@@ -518,6 +530,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="5" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40240" name="Dark Assassin Suit" type="Armor">
 		<!-- Dark Assassin Suit. Equipping this disables armor. Hair accessories, weapons, and magic armor remain equipped. -->
@@ -542,6 +555,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40231" min="1" max="1" chance="100" /> <!-- Freya's Frozen Scroll - Event -->
 		</capsuled_items>
@@ -555,6 +569,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40237" min="1" max="1" chance="100" /> <!-- Agathion Freya - 30-day -->
 		</capsuled_items>
@@ -1113,6 +1128,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40272" name="Orc's Luxury Old Box" type="EtcItem">
 		<!-- A box of relics gathered by the Aspiricing Orc Ruler of Aden. -->
@@ -1120,6 +1136,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40273" name="Ertheia's Boost Scroll" type="EtcItem">
 		<!-- For +30 min., P./ M. Atk. +30%, Critical Damage for standard attacks +15%, P. Skill Critical Damage +15%, M. Skill Critical Damage +15%, Speed +20. MP Consumption -15%. -->
@@ -1130,6 +1147,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40274" name="Buff Helmet" type="Armor">
 		<!-- Uses 2 hair accessory slots. -->
@@ -1291,6 +1309,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40290" name="Lara's Key Card Pack" additionalName="Normal" type="EtcItem">
 		<!-- Double-click to obtain Lara's Key Card. -->
@@ -1302,6 +1321,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38750" min="1" max="1" chance="100" /> <!-- Uldie's Portrait With No Make-up -->
 		</capsuled_items>
@@ -1383,6 +1403,9 @@
 			<stat type="pAtkRange">40</stat>
 			<stat type="randomDamage">20</stat>
 		</stats>
+		<skills>
+			<skill id="3047" level="2" /> <!-- Special Ability: Acumen -->
+		</skills>
 	</item>
 	<item id="40294" name="Steel Imperial Staff - Empower" type="Weapon">
 		<!-- <Special Option>. M. Atk. +60. PvP damage increased. Cannot augment or bestow a Soul Crystal option. -->
@@ -1409,6 +1432,9 @@
 			<stat type="pAtkRange">40</stat>
 			<stat type="randomDamage">20</stat>
 		</stats>
+		<skills>
+			<skill id="3575" level="1" /> <!-- Special Ability: Empower -->
+		</skills>
 	</item>
 	<item id="40295" name="Steel Dynasty Staff - Acumen" type="Weapon">
 		<!-- <Special Option>. Casting Spd. +15%. PvP damage increased. Cannot augment or bestow a Soul Crystal option. -->
@@ -1435,6 +1461,9 @@
 			<stat type="pAtkRange">40</stat>
 			<stat type="randomDamage">20</stat>
 		</stats>
+		<skills>
+			<skill id="3047" level="2" /> <!-- Special Ability: Acumen -->
+		</skills>
 	</item>
 	<item id="40296" name="Monster Weapon Appearance Stone: Turikki's Blunt Weapon" type="EtcItem">
 		<!-- Changes the appearance of a one-handed blunt weapon into that of a Turikki's Blunt Weapon. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -1443,6 +1472,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40297" name="Monster Weapon Appearance Stone: Tayga Archer's Bow" type="EtcItem">
 		<!-- Changes the appearance of a bow into that of a Tayga Archer's Bow. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -1451,6 +1481,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40298" name="Turikki's Blunt Weapon" type="Weapon">
 		<!-- Monster weapon. -->
@@ -1480,7 +1511,7 @@
 		<!-- Monster weapon. -->
 		<set name="icon" val="icon.pailaka_invader_bow_wp_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="weapon_type" val="BOW" />
 		<set name="crystal_type" val="D" />
 		<set name="is_dropable" val="false" />

@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Elven Knight (406)
+ */
 public class Q00406_PathOfTheElvenKnight extends Quest
 {
 	// NPCs
@@ -82,13 +85,23 @@ public class Q00406_PathOfTheElvenKnight extends Quest
 			}
 			case "30327-06.htm":
 			{
+				if (!st.isCreated() || (player.getPlayerClass() != PlayerClass.ELVEN_FIGHTER) || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30317-02.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, SORIUS_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, SORIUS_LETTER, 1);
+				takeItems(player, SORIUS_LETTER, -1);
 				giveItems(player, KLUTO_MEMO, 1);
 				break;
 			}
@@ -134,8 +147,8 @@ public class Q00406_PathOfTheElvenKnight extends Quest
 						else if (cond == 6)
 						{
 							htmltext = "30327-10.htm";
-							takeItems(player, KLUTO_BOX, 1);
-							takeItems(player, KLUTO_MEMO, 1);
+							takeItems(player, KLUTO_BOX, -1);
+							takeItems(player, KLUTO_MEMO, -1);
 							giveItems(player, ELVEN_KNIGHT_BROOCH, 1);
 							addExpAndSp(player, 3200, 2280);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));

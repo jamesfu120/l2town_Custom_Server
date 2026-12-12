@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.request.SayuneRequest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to move a character while in flight.<br>
+ * This packet is processed by the {@code SayuneRequest} system.
  * @author UnAfraid
  */
 public class RequestFlyMove extends ClientPacket

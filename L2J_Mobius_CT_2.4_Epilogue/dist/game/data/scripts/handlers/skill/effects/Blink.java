@@ -18,8 +18,8 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.FlyType;
@@ -29,33 +29,43 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Blink effect implementation.<br>
- * This class handles warp effects, disappear and quickly turn up in a near location.<br>
- * If geodata enabled and an object is between initial and final point, flight is stopped just before colliding with object.<br>
- * Flight course and radius are set as skill properties (flyCourse and flyRadius):
- * <ul>
- * <li>Fly Radius means the distance between starting point and final point, it must be an integer.</li>
- * <li>Fly Course means the movement direction: imagine a compass above player's head, making north player's heading. So if fly course is 180, player will go backwards (good for blink, e.g.).</li>
- * </ul>
- * By the way, if flyCourse = 360 or 0, player will be moved in in front of him.<br>
- * If target is effector, put in XML self="1", this will make _actor = getEffector(). This, combined with target type, allows more complex actions like flying target's backwards or player's backwards.
+ * Handles the {@code Blink} warp effect where an actor disappears and reappears at a nearby location.<br>
+ * It uses {@code flyRadius} for distance and {@code flyCourse} for direction, with collision detection enabled if geodata is active.
  * @author DrHouse
  */
 public class Blink extends AbstractEffect
 {
-	public Blink(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Constructs a new {@code Blink} effect.<br>
+	 * This initializes the effect with specific conditions and data sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Blink(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the initial logic when a blink effect starts.<br>
+	 * It calculates the destination based on the skill properties and current heading.<br>
+	 * The {@code effected} creature is moved to the new location and its actions are reset.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		final int radius = skill.getFlyRadius();
 		final double angle = LocationUtil.convertHeadingToDegree(effected.getHeading());
@@ -63,10 +73,13 @@ public class Blink extends AbstractEffect
 		final double course = Math.toRadians(skill.getFlyCourse());
 		final int x1 = (int) (Math.cos(Math.PI + radian + course) * radius);
 		final int y1 = (int) (Math.sin(Math.PI + radian + course) * radius);
-		final int x = effected.getX() + x1;
-		final int y = effected.getY() + y1;
-		final int z = effected.getZ();
-		final Location destination = GeoEngine.getInstance().getValidLocation(effected.getX(), effected.getY(), effected.getZ(), x, y, z, effected.getInstanceId());
+		final int xEffectedX = effected.getX();
+		final int yEffectedY = effected.getY();
+		final int zEffectedZ = effected.getZ();
+		final int x = xEffectedX + x1;
+		final int y = yEffectedY + y1;
+		final int z = zEffectedZ;
+		final Location destination = GeoEngine.getInstance().getValidLocation(xEffectedX, yEffectedY, zEffectedZ, x, y, z, effected.getInstanceWorld());
 		effected.getAI().setIntentionIdle();
 		effected.broadcastPacket(new FlyToLocation(effected, destination, FlyType.DUMMY));
 		effected.abortAttack();

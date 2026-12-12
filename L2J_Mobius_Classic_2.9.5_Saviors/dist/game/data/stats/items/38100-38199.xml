@@ -10,6 +10,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="FishShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17386" level="1" /> <!-- Normal Fishing Shot -->
 		</skills>

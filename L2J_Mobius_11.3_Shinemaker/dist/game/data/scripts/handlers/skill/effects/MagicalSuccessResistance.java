@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the calculation for magical success resistance.<br>
+ * This effect modifies the percentage of successful magical actions based on character stats.
  * @author Sdw
  */
 public class MagicalSuccessResistance extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code MagicalSuccessResistance} effect.<br>
+	 * This constructor initializes the resistance based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicalSuccessResistance(StatSet params)
 	{
 		super(params, Stat.MAGIC_SUCCESS_RES);

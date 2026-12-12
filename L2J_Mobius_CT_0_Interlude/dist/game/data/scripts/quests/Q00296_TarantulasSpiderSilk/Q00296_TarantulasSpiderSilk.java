@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Tarantula's Spider Silk (296)
+ */
 public class Q00296_TarantulasSpiderSilk extends Quest
 {
 	// NPCs
@@ -77,6 +80,11 @@ public class Q00296_TarantulasSpiderSilk extends Quest
 			}
 			case "30519-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, TARANTULA_SPIDER_SILK, -1);
 				takeItems(player, TARANTULA_SPINNERETTE, -1);
 				st.exitQuest(true, true);

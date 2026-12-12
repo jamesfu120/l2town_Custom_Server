@@ -184,6 +184,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80017" name="Red Mask of Victory" additionalName="2018" type="Armor">
 		<!-- An event head accessory. Additional effects are applied when equipped along with Knight's/ Wizard's/ Warrior's Circlet enchanted to +7. Equipped in 1 head accessory slot. M. Def. +6%, Debuff Resistance +7%, P. Atk./ M. Atk./ P. Def. +1%. -->
@@ -237,6 +238,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39401" level="1" /> <!-- White Potion -->
 		</skills>
@@ -789,6 +791,7 @@
 		<!-- 1 common soul crystal and 1 special soul crystal can be inserted. Cannot be enchanted or crystallized. -->
 		<set name="icon" val="icon.bm_polyne_R99_1_heavy_shield" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="R" />
 		<set name="material" val="DAMASCUS" />
@@ -1212,6 +1215,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Musician's Melody - Emperor's Special Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1228,6 +1232,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Musician's Melody - Emperor's Special Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1244,6 +1249,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Musician's Melody - Emperor's Special Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1263,6 +1269,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39405" level="1" /> <!-- Challenger's Scroll of Growth -->
 		</skills>
@@ -1278,6 +1285,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39406" level="1" /> <!-- Emperor's Extra Pass: Altar of Shillien -->
 		</skills>

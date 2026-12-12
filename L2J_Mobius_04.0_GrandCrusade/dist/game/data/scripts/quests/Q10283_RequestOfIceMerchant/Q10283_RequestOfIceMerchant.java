@@ -1,34 +1,35 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10283_RequestOfIceMerchant;
 
-import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00115_TheOtherSideOfTruth.Q00115_TheOtherSideOfTruth;
 
 /**
  * Request of Ice Merchant (10283)
- * @author Gnacik
- * @version 2013-02-07 Updated to High Five
+ * @author Mobius
  */
 public class Q10283_RequestOfIceMerchant extends Quest
 {
@@ -37,146 +38,179 @@ public class Q10283_RequestOfIceMerchant extends Quest
 	private static final int KIER = 32022;
 	private static final int JINIA = 32760;
 	
-	// Location
-	private static final Location MOVE_TO_END = new Location(104457, -107010, -3698, 0);
-	
 	// Misc
-	private boolean _jiniaOnSpawn = false;
+	private static final int JINIA_LIFETIME = 180000;
+	
+	// Variables
+	private boolean isBusy = false;
+	private int talker = 0;
 	
 	public Q10283_RequestOfIceMerchant()
 	{
 		super(10283);
 		addStartNpc(RAFFORTY);
 		addTalkId(RAFFORTY, KIER, JINIA);
-		addFirstTalkId(JINIA);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
-		}
-		
-		if (npc.getId() == RAFFORTY)
-		{
-			if (event.equalsIgnoreCase("32020-03.htm"))
-			{
-				qs.startQuest();
-			}
-			else if (event.equalsIgnoreCase("32020-07.htm"))
-			{
-				qs.setCond(2, true);
-			}
-		}
-		else if ((npc.getId() == KIER) && event.equalsIgnoreCase("spawn"))
-		{
-			if (_jiniaOnSpawn)
-			{
-				htmltext = "32022-02.html";
-			}
-			else
-			{
-				addSpawn(JINIA, 104473, -107549, -3695, 44954, false, 180000);
-				_jiniaOnSpawn = true;
-				startQuestTimer("despawn", 180000, npc, player);
-				return null;
-			}
-		}
-		else if (event.equalsIgnoreCase("despawn"))
-		{
-			_jiniaOnSpawn = false;
 			return null;
 		}
-		else if ((npc.getId() == JINIA) && event.equalsIgnoreCase("32760-04.html"))
-		{
-			giveAdena(player, 190000, true);
-			addExpAndSp(player, 627000, 50300);
-			qs.exitQuest(false, true);
-			npc.setRunning();
-			npc.getAI().setIntentionMoveTo(MOVE_TO_END);
-			npc.decayMe();
-		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public String onFirstTalk(Npc npc, Player player)
-	{
-		if (npc.isInInstance())
+		switch (event)
 		{
-			return "32760-10.html";
-		}
-		
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(2))
-		{
-			return "32760-01.html";
+			case "32020-03.htm":
+			{
+				return (qs.isCreated() && canStart(player)) ? event : null;
+			}
+			case "32020-04.htm":
+			{
+				if (!qs.isCreated() || !canStart(player))
+				{
+					return null;
+				}
+				
+				qs.startQuest();
+				qs.setMemoState(1);
+				return event;
+			}
+			case "32020-05.html":
+			case "32020-06.html":
+			{
+				return qs.isMemoState(1) ? event : null;
+			}
+			case "32020-07.html":
+			{
+				if (!qs.isMemoState(1))
+				{
+					return null;
+				}
+				
+				qs.setMemoState(2);
+				qs.setCond(2);
+				return event;
+			}
+			case "32022-02.html":
+			{
+				if (!qs.isMemoState(2))
+				{
+					return null;
+				}
+				
+				if (isBusy)
+				{
+					// Only the one who called her out gets to speak with her.
+					return talker == player.getObjectId() ? event : "32022-03.html";
+				}
+				
+				isBusy = true;
+				talker = player.getObjectId();
+				qs.setCond(3);
+				startScriptTimer("DESPAWN", JINIA_LIFETIME, addSpawn(JINIA, 104476, -107535, -3688, 44954, false, 0, false));
+				return event;
+			}
+			case "32760-02.html":
+			case "32760-03.html":
+			{
+				return qs.isMemoState(2) ? event : null;
+			}
+			case "32760-04.html":
+			{
+				if (!qs.isMemoState(2))
+				{
+					return null;
+				}
+				
+				giveAdena(player, 190000, true);
+				addExpAndSp(player, 627000, 150);
+				qs.exitQuest(false, true);
+				startScriptTimer("DESPAWN", 2000, npc);
+				return event;
+			}
 		}
 		
 		return null;
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		// Jinia leaves of her own accord once her three minutes are up, so the statue never stays locked.
+		if ("DESPAWN".equals(event))
+		{
+			isBusy = false;
+			talker = 0;
+			npc.deleteMe();
+		}
+	}
+	
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
 		final QuestState qs = getQuestState(player, true);
+		final int npcId = npc.getId();
+		if (qs.isCompleted())
+		{
+			switch (npcId)
+			{
+				case RAFFORTY:
+				{
+					return "32020-02.html";
+				}
+				case KIER:
+				{
+					return "32022-04.html";
+				}
+				case JINIA:
+				{
+					return "32760-06.html";
+				}
+			}
+			
+			return getNoQuestMsg(player);
+		}
 		
-		switch (npc.getId())
+		if (qs.isCreated())
+		{
+			return canStart(player) ? "32020-01.htm" : "32020-08.htm";
+		}
+		
+		switch (npcId)
 		{
 			case RAFFORTY:
 			{
-				switch (qs.getState())
+				if (qs.isMemoState(1))
 				{
-					case State.CREATED:
-					{
-						final QuestState prev = player.getQuestState(Q00115_TheOtherSideOfTruth.class.getSimpleName());
-						htmltext = ((prev != null) && prev.isCompleted() && (player.getLevel() >= 82)) ? "32020-01.htm" : "32020-00.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						if (qs.isCond(1))
-						{
-							htmltext = "32020-04.htm";
-						}
-						else if (qs.isCond(2))
-						{
-							htmltext = "32020-08.htm";
-						}
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = "32020-09.htm";
-						break;
-					}
+					return "32020-09.html";
 				}
-				break;
+				
+				return qs.isMemoState(2) ? "32020-10.html" : getNoQuestMsg(player);
 			}
 			case KIER:
 			{
-				if (qs.isCond(2))
-				{
-					htmltext = "32022-01.html";
-				}
-				break;
+				return qs.isMemoState(2) ? "32022-01.html" : getNoQuestMsg(player);
 			}
 			case JINIA:
 			{
-				if (qs.isCond(2))
+				if (!qs.isMemoState(2))
 				{
-					htmltext = "32760-02.html";
+					return getNoQuestMsg(player);
 				}
-				break;
+				
+				return talker == player.getObjectId() ? "32760-01.html" : "32760-05.html";
 			}
 		}
 		
-		return htmltext;
+		return getNoQuestMsg(player);
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		final QuestState previous = player.getQuestState(Q00115_TheOtherSideOfTruth.class.getSimpleName());
+		return (player.getLevel() >= 82) && (previous != null) && previous.isCompleted();
 	}
 }

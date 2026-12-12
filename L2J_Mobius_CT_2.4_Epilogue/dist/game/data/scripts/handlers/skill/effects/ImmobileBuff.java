@@ -17,36 +17,62 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Immobile Buff effect implementation.
+ * This class handles the {@code Immobile} buff effect.<br>
+ * It prevents a {@code Creature} from moving while the effect is active.
  * @author mkizub
  */
 public class ImmobileBuff extends Buff
 {
-	public ImmobileBuff(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of an {@code ImmobileBuff}.<br>
+	 * This constructor initializes the buff with specific conditions and stats.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ImmobileBuff(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
+		super(params);
 	}
 	
+	/**
+	 * Returns the type of effect associated with this buff.<br>
+	 * This method identifies whether the effect is a buff or a debuff.
+	 * @return the {@code EffectType} of this instance.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.BUFF;
 	}
 	
+	/**
+	 * This method is called when the buff effect ends.<br>
+	 * It removes the immobilization status from the target creature.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to apply the buff.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.setImmobilized(false);
 	}
 	
+	/**
+	 * This method is called when the buff starts.<br>
+	 * It sets the {@code effected} creature to an immobilized state.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.setImmobilized(true);
 	}

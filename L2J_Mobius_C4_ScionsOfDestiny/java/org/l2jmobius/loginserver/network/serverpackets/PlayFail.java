@@ -20,28 +20,32 @@
  */
 package org.l2jmobius.loginserver.network.serverpackets;
 
-import org.l2jmobius.loginserver.network.AbstractServerPacket;
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.loginserver.enums.PlayFailReason;
+import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * @version $Revision: 1.2.4.1 $ $Date: 2005/03/27 15:30:11 $
+ * This packet is sent to the client when a login attempt fails.<br>
+ * It contains the specific reason for the failure as defined by {@code PlayFailReason}.
  */
-public class PlayFail extends AbstractServerPacket
+public class PlayFail extends LoginServerPacket
 {
-	public static int REASON_TOO_MANY_PLAYERS = 0x0f; // too many players on server
-	public static int REASON_SYSTEM_ERROR = 0x01; // system error
-	public static int REASON_USER_OR_PASS_WRONG = 0x02;
-	public static int REASON3 = 0x03;
-	public static int REASON4 = 0x04;
+	private final PlayFailReason _reason;
 	
-	public PlayFail(int reason)
+	/**
+	 * Creates a new {@code PlayFail} packet.<br>
+	 * This packet informs the client why they cannot start playing.
+	 * @param reason The specific {@code PlayFailReason} for the failure.
+	 */
+	public PlayFail(PlayFailReason reason)
 	{
-		writeByte(0x06);
-		writeByte(reason);
+		_reason = reason;
 	}
 	
 	@Override
-	public byte[] getContent()
+	protected void writeImpl(LoginClient client, WriteBuffer buffer)
 	{
-		return getBytes();
+		buffer.writeByte(0x06);
+		buffer.writeByte(_reason.getCode());
 	}
 }

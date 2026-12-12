@@ -31,6 +31,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseDepositList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
+/**
+ * Handles the bypass logic for private warehouse interactions.<br>
+ * This class allows players to access and manage their personal storage via an NPC.<br>
+ * It processes requests for depositing and withdrawing items from the {@code WareHouse} system.
+ */
 public class PrivateWarehouse implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -39,6 +44,15 @@ public class PrivateWarehouse implements IBypassHandler
 		"depositp"
 	};
 	
+	/**
+	 * Handles specific commands for the private warehouse system.<br>
+	 * This method checks if the player is interacting with a valid NPC.<br>
+	 * It processes {@code withdrawp} and {@code depositp} actions.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -59,12 +73,13 @@ public class PrivateWarehouse implements IBypassHandler
 		
 		try
 		{
-			if (command.toLowerCase().startsWith(COMMANDS[0])) // WithdrawP
+			final String lowerCommand = command.toLowerCase();
+			if (lowerCommand.startsWith(COMMANDS[0])) // WithdrawP
 			{
 				showWithdrawWindow(player);
 				return true;
 			}
-			else if (command.toLowerCase().startsWith(COMMANDS[1])) // DepositP
+			else if (lowerCommand.startsWith(COMMANDS[1])) // DepositP
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				player.setActiveWarehouse(player.getWarehouse());
@@ -83,6 +98,12 @@ public class PrivateWarehouse implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Opens the private warehouse withdrawal window for a specific player.<br>
+	 * It checks if the player has any items deposited before sending the packet.<br>
+	 * If the warehouse is empty, it sends an error message to the player.
+	 * @param player The {@code Player} who will view the warehouse contents.
+	 */
 	private void showWithdrawWindow(Player player)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -97,6 +118,11 @@ public class PrivateWarehouse implements IBypassHandler
 		player.sendPacket(new WareHouseWithdrawalList(player, WareHouseWithdrawalList.PRIVATE));
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

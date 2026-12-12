@@ -31,34 +31,31 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="50" max="117" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.8544">
+					<item id="36517" min="1" max="1" chance="70.0067" /> <!-- Leather -->
+					<item id="36552" min="1" max="1" chance="3.1571" /> <!-- Armor Fragment -->
+					<item id="36522" min="1" max="1" chance="26.8362" /> <!-- Silver -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.5287" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.1023" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0004" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0021" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="27.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="76" max="114" chance="70" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="2" /> <!-- Leather -->
-				<item id="36522" min="1" max="1" chance="0.75187969924812" /> <!-- Silver -->
-				<item id="36552" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.75187969924812" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.3003003003003" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22401" level="83" type="Monster" name="Parme's Healer">
 		<parameters>
@@ -91,43 +88,39 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="18" max="42" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.096">
+					<item id="164" min="1" max="1" chance="0.0499" /> <!-- Elysian -->
+					<item id="5533" min="1" max="1" chance="8.3169" /> <!-- Elysian Head -->
+					<item id="213" min="1" max="1" chance="0.0499" /> <!-- Branch of the Mother Tree -->
+					<item id="5544" min="1" max="1" chance="8.3169" /> <!-- Branch of the Mother Tree Head -->
+					<item id="7895" min="1" max="1" chance="0.0499" /> <!-- Flaming Dragon Skull -->
+					<item id="8342" min="1" max="1" chance="41.5833" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="7902" min="1" max="1" chance="0.0499" /> <!-- Doom Crusher -->
+					<item id="8349" min="1" max="1" chance="41.5833" /> <!-- Doom Crusher Head -->
+				</group>
+				<group chance="0.0057">
+					<item id="960" min="1" max="1" chance="13.9238" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="14166" min="1" max="1" chance="67.2648" /> <!-- Life Stone - Lv. 84 -->
+					<item id="14167" min="1" max="1" chance="16.7959" /> <!-- Mid-grade Life Stone - Lv. 84 -->
+					<item id="14168" min="1" max="1" chance="1.6796" /> <!-- High-grade Life Stone - Lv. 84 -->
+					<item id="14169" min="1" max="1" chance="0.3359" /> <!-- Top-grade Life Stone - Lv. 84 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5481" min="1" max="1" chance="0.0786" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				<item id="3036" min="1" max="1" chance="0.0039" /> <!-- Recipe: Spiritshot (S-grade) -->
+				<item id="5487" min="1" max="1" chance="0.0789" /> <!-- Sealed Robe of Nightmare Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="27.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="18" max="42" chance="70" /> <!-- Adena -->
-				<item id="14166" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 84 -->
-				<item id="5544" min="1" max="1" chance="0.0750187546886722" /> <!-- Branch of the Mother Tree Head -->
-				<item id="8349" min="1" max="1" chance="0.0750187546886722" /> <!-- Doom Crusher Head -->
-				<item id="5533" min="1" max="1" chance="0.0750187546886722" /> <!-- Elysian Head -->
-				<item id="8342" min="1" max="1" chance="0.0750187546886722" /> <!-- Flaming Dragon Skull Piece -->
-				<item id="14167" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 84 -->
-				<item id="14168" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 84 -->
-				<item id="960" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="213" min="1" max="1" chance="0.01" /> <!-- Branch of the Mother Tree -->
-				<item id="14169" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 84 -->
-				<item id="7902" min="1" max="1" chance="0.01" /> <!-- Doom Crusher -->
-				<item id="7895" min="1" max="1" chance="0.01" /> <!-- Flaming Dragon Skull -->
-				<item id="164" min="1" max="1" chance="0.01" /> <!-- Elysian -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="5481" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Majestic Leather Armor Fabric -->
-				<item id="5487" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="3036" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Spiritshot (S-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22402" level="83" type="Monster" name="Shadow Column">
 		<parameters>
@@ -162,34 +155,31 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="48" max="113" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.6544">
+					<item id="36527" min="1" max="1" chance="79.2148" /> <!-- Synthetic Fiber -->
+					<item id="36562" min="1" max="1" chance="2.7046" /> <!-- Greater Cokes -->
+					<item id="36537" min="1" max="1" chance="18.0806" /> <!-- Leather Braid -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.5079" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.0983" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0004" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.002" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="68" />
 			<height normal="80" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="57" max="111" chance="70" /> <!-- Adena -->
-				<item id="36527" min="1" max="1" chance="2" /> <!-- Synthetic Fiber -->
-				<item id="36537" min="1" max="1" chance="0.3003003003003" /> <!-- Leather Braid -->
-				<item id="36562" min="1" max="1" chance="0.0750187546886722" /> <!-- Greater Cokes -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.75187969924812" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.0750187546886722" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22416" level="82" type="Monster" name="Kechi's Guard Captain">
 		<parameters>
@@ -197,10 +187,10 @@
 			<param name="MoveAroundSocial1" value="124" />
 			<param name="MoveAroundSocial2" value="124" />
 			<minions name="Privates">
-				<npc id="22417" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22308" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22309" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22310" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="22417" count="1" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
+				<npc id="22308" count="1" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
+				<npc id="22309" count="1" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
+				<npc id="22310" count="1" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="0" />
@@ -246,27 +236,34 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1393" max="3254" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.7179">
+					<item id="960" min="1" max="1" chance="35.4217" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="9547" min="1" max="1" chance="35.4217" /> <!-- Water Stone -->
+					<item id="1808" min="1" max="1" chance="19.6787" /> <!-- Recipe: Soulshot (S-grade) -->
+					<item id="36904" min="1" max="1" chance="2.7503" /> <!-- Recipe: Silver Wire - Upgrade -->
+					<item id="36873" min="1" max="1" chance="3.2494" /> <!-- Recipe: Synthetic Fiber - Downgrade -->
+					<item id="36924" min="1" max="1" chance="3.4782" /> <!-- Recipe: Armor Fragment - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="14.7094" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="2.8459" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0113" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0586" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1393" max="3254" chance="70" /> <!-- Adena -->
-				<item id="1808" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Soulshot (S-grade) -->
-				<item id="9547" min="1" max="1" chance="0.3003003003003" /> <!-- Water Stone -->
-				<item id="960" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="36904" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Silver Wire - Upgrade -->
-				<item id="36873" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Synthetic Fiber - Downgrade -->
-				<item id="36924" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Armor Fragment - Upgrade -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="15" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="2.5" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22417" level="82" type="Monster" name="Kechi's Guard">
 		<parameters>
@@ -287,6 +284,8 @@
 			<param name="Skill03_Type" value="2" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="600" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4593" level="1" />
 			<skill name="Skill02_ID" id="4160" level="10" />
 			<skill name="Skill03_ID" id="4104" level="10" />
@@ -330,31 +329,38 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="224" max="522" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2354">
+					<item id="9547" min="1" max="1" chance="10.4016" /> <!-- Water Stone -->
+					<item id="3036" min="1" max="1" chance="5.7787" /> <!-- Recipe: Spiritshot (S-grade) -->
+					<item id="36865" min="1" max="1" chance="0.334" /> <!-- Recipe: Silver - Downgrade -->
+					<item id="36905" min="1" max="1" chance="0.8076" /> <!-- Recipe: Silver Wire - Combination -->
+					<item id="36874" min="1" max="1" chance="4.9612" /> <!-- Recipe: Synthetic Fiber - Upgrade -->
+					<item id="36931" min="1" max="1" chance="0.6679" /> <!-- Recipe: Accessory Gem - Downgrade -->
+					<item id="10483" min="1" max="1" chance="60.1945" /> <!-- Life Stone - Lv. 82 -->
+					<item id="10484" min="1" max="1" chance="15.0486" /> <!-- Mid-grade Life Stone - Lv. 82 -->
+					<item id="10485" min="1" max="1" chance="1.5049" /> <!-- High-grade Life Stone - Lv. 82 -->
+					<item id="10486" min="1" max="1" chance="0.301" /> <!-- Top-grade Life Stone - Lv. 82 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="2.3602" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.4566" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0018" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0094" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="52" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="224" max="522" chance="70" /> <!-- Adena -->
-				<item id="10483" min="1" max="1" chance="0.3003003003003" /> <!-- Life Stone - Lv. 82 -->
-				<item id="10484" min="1" max="1" chance="0.149925037481259" /> <!-- Mid-grade Life Stone - Lv. 82 -->
-				<item id="9547" min="1" max="1" chance="0.149925037481259" /> <!-- Water Stone -->
-				<item id="10485" min="1" max="1" chance="0.03000300030003" /> <!-- High-grade Life Stone - Lv. 82 -->
-				<item id="3036" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Spiritshot (S-grade) -->
-				<item id="10486" min="1" max="1" chance="0.0149992500374981" /> <!-- Top-grade Life Stone - Lv. 82 -->
-				<item id="36931" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Accessory Gem - Downgrade -->
-				<item id="36865" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Silver - Downgrade -->
-				<item id="36905" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Silver Wire - Combination -->
-				<item id="36874" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Synthetic Fiber - Upgrade -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="2.5" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.3003003003003" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22418" level="82" type="Monster" name="Burning Illith">
 		<parameters>
@@ -401,28 +407,35 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="153" max="358" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0527">
+					<item id="959" min="1" max="1" chance="4.5481" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="9547" min="1" max="1" chance="45.4814" /> <!-- Water Stone -->
+					<item id="3957" min="1" max="1" chance="25.2674" /> <!-- Recipe: Blessed Spiritshot (S-grade) -->
+					<item id="36866" min="1" max="1" chance="7.5924" /> <!-- Recipe: Silver - Upgrade -->
+					<item id="36915" min="1" max="1" chance="0.9735" /> <!-- Recipe: Weapon Fragment - Downgrade -->
+					<item id="36890" min="1" max="1" chance="0.9524" /> <!-- Recipe: Leather Braid - Downgrade -->
+					<item id="36932" min="1" max="1" chance="15.1848" /> <!-- Recipe: Accessory Gem - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.6173" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.3129" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0012" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0064" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="34" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="153" max="358" chance="70" /> <!-- Adena -->
-				<item id="9547" min="1" max="1" chance="0.149925037481259" /> <!-- Water Stone -->
-				<item id="3957" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Blessed Spiritshot (S-grade) -->
-				<item id="36890" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Leather Braid - Downgrade -->
-				<item id="36932" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Accessory Gem - Upgrade -->
-				<item id="36866" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Silver - Upgrade -->
-				<item id="36915" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Weapon Fragment - Downgrade -->
-				<item id="959" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="1.5" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.3003003003003" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22419" level="82" type="Monster" name="Flame Illith">
 		<parameters>
@@ -438,6 +451,8 @@
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4157" level="10" />
 			<skill name="Skill02_ID" id="4160" level="10" />
 		</parameters>
@@ -477,30 +492,37 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="144" max="336" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1764">
+					<item id="960" min="1" max="1" chance="9.9133" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="9547" min="1" max="1" chance="9.9133" /> <!-- Water Stone -->
+					<item id="5157" min="1" max="1" chance="5.5074" /> <!-- Recipe: Soulshot Compressed Package (S-grade) -->
+					<item id="36891" min="1" max="1" chance="1.0793" /> <!-- Recipe: Leather Braid - Upgrade -->
+					<item id="36939" min="1" max="1" chance="0.1553" /> <!-- Recipe: Greater Cokes - Downgrade -->
+					<item id="10483" min="1" max="1" chance="57.3684" /> <!-- Life Stone - Lv. 82 -->
+					<item id="10484" min="1" max="1" chance="14.3421" /> <!-- Mid-grade Life Stone - Lv. 82 -->
+					<item id="10485" min="1" max="1" chance="1.4342" /> <!-- High-grade Life Stone - Lv. 82 -->
+					<item id="10486" min="1" max="1" chance="0.2867" /> <!-- Top-grade Life Stone - Lv. 82 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.517" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.2935" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0012" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.006" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="34" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="144" max="336" chance="70" /> <!-- Adena -->
-				<item id="10483" min="1" max="1" chance="0.3003003003003" /> <!-- Life Stone - Lv. 82 -->
-				<item id="10484" min="1" max="1" chance="0.149925037481259" /> <!-- Mid-grade Life Stone - Lv. 82 -->
-				<item id="9547" min="1" max="1" chance="0.149925037481259" /> <!-- Water Stone -->
-				<item id="10485" min="1" max="1" chance="0.03000300030003" /> <!-- High-grade Life Stone - Lv. 82 -->
-				<item id="5157" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Soulshot Compressed Package (S-grade) -->
-				<item id="960" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="10486" min="1" max="1" chance="0.0149992500374981" /> <!-- Top-grade Life Stone - Lv. 82 -->
-				<item id="36891" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Leather Braid - Upgrade -->
-				<item id="36939" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Greater Cokes - Downgrade -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="1.5" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.3003003003003" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22420" level="82" type="Monster" name="Brimstone Illith">
 		<parameters>
@@ -555,27 +577,34 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="157" max="367" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0423">
+					<item id="9547" min="1" max="1" chance="67.7011" /> <!-- Water Stone -->
+					<item id="36857" min="1" max="1" chance="5.6705" /> <!-- Recipe: Leather - Downgrade -->
+					<item id="36873" min="1" max="1" chance="6.2105" /> <!-- Recipe: Synthetic Fiber - Downgrade -->
+					<item id="36916" min="1" max="1" chance="7.5344" /> <!-- Recipe: Weapon Fragment - Upgrade -->
+					<item id="36892" min="1" max="1" chance="7.3706" /> <!-- Recipe: Leather Braid - Combination -->
+					<item id="36940" min="1" max="1" chance="5.5129" /> <!-- Recipe: Greater Cokes - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.6585" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.3209" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0013" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0066" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="34" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="157" max="367" chance="70" /> <!-- Adena -->
-				<item id="9547" min="1" max="1" chance="0.149925037481259" /> <!-- Water Stone -->
-				<item id="36857" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Leather - Downgrade -->
-				<item id="36892" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Leather Braid - Combination -->
-				<item id="36873" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Synthetic Fiber - Downgrade -->
-				<item id="36940" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Greater Cokes - Upgrade -->
-				<item id="36916" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Weapon Fragment - Upgrade -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="1.5" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.3003003003003" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22443" level="45" type="Monster" name="Kertang's Messenger">
 		<parameters>
@@ -615,21 +644,28 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="21" max="49" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8991">
+					<item id="36527" min="1" max="1" chance="87.7202" /> <!-- Synthetic Fiber -->
+					<item id="36557" min="1" max="1" chance="12.2798" /> <!-- Accessory Gem -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="11.6197" /> <!-- Thread -->
+				<item id="36880" min="1" max="1" chance="0.001" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="21" max="49" chance="70" /> <!-- Adena -->
-				<item id="36527" min="1" max="1" chance="0.75187969924812" /> <!-- Synthetic Fiber -->
-				<item id="36557" min="1" max="1" chance="0.3003003003003" /> <!-- Accessory Gem -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="10" /> <!-- Thread -->
-				<item id="36880" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thread - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22444" level="55" type="Monster" name="Kertang's Messenger">
 		<parameters>
@@ -675,6 +711,25 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="32" max="74" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3121">
+					<item id="36537" min="1" max="1" chance="86.9877" /> <!-- Leather Braid -->
+					<item id="36562" min="1" max="1" chance="13.0123" /> <!-- Greater Cokes -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="11.6832" /> <!-- Thread -->
+				<item id="36532" min="1" max="1" chance="0.2554" /> <!-- Thin Braid -->
+				<item id="36880" min="1" max="1" chance="0.001" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="36" />
@@ -719,21 +774,28 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="44" max="104" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5395">
+					<item id="36542" min="1" max="1" chance="100" /> <!-- Silver Wire -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.3559" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0003" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0014" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="44" max="104" chance="70" /> <!-- Adena -->
-				<item id="36542" min="1" max="1" chance="0.75187969924812" /> <!-- Silver Wire -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.3003003003003" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22446" level="75" type="Monster" name="Kertang's Messenger">
 		<parameters>
@@ -774,22 +836,29 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="56" max="132" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.0234">
+					<item id="36517" min="1" max="1" chance="95.1376" /> <!-- Leather -->
+					<item id="36547" min="1" max="1" chance="4.8624" /> <!-- Weapon Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.4527" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0003" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0018" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="56" max="132" chance="70" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="1.5" /> <!-- Leather -->
-				<item id="36547" min="1" max="1" chance="0.0750187546886722" /> <!-- Weapon Fragment -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.3003003003003" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22447" level="80" type="Monster" name="Kertang's Messenger">
 		<parameters>
@@ -833,23 +902,30 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="60" max="141" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.5403">
+					<item id="36522" min="1" max="1" chance="89.4741" /> <!-- Silver -->
+					<item id="36552" min="1" max="1" chance="10.5259" /> <!-- Armor Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.6342" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.1227" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0005" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0025" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="60" max="141" chance="70" /> <!-- Adena -->
-				<item id="36522" min="1" max="1" chance="1.5" /> <!-- Silver -->
-				<item id="36552" min="1" max="1" chance="0.3003003003003" /> <!-- Armor Fragment -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.75187969924812" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.3003003003003" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22452" level="25" type="Monster" name="White Skull Kanabion">
 		<parameters>
@@ -901,17 +977,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="1" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.01262" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -973,17 +1058,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="1" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.01262" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1047,17 +1141,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="1.25" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.114904" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1114,17 +1217,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="1.25" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.281139" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1184,17 +1296,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="1.3" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.281139" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1257,17 +1378,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.410547" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1323,17 +1453,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="1.75" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.703117" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1392,17 +1531,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="1.75" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.703117" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1462,17 +1610,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="2" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="1.875149" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1530,17 +1687,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="2" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="2.201126" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1599,17 +1765,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="2" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="2.201126" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1671,17 +1846,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="956" min="1" max="1" chance="2" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="956" min="1" max="1" chance="2.423462" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1739,17 +1923,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="952" min="1" max="1" chance="1" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="952" min="1" max="1" chance="1.113108" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1810,17 +2003,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="952" min="1" max="1" chance="1" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="952" min="1" max="1" chance="1.113108" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1883,17 +2085,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="952" min="1" max="1" chance="1" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="952" min="1" max="1" chance="1.225544" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1950,17 +2161,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="952" min="1" max="1" chance="1.25" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="952" min="1" max="1" chance="1.3777" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2020,17 +2240,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="952" min="1" max="1" chance="1.25" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="952" min="1" max="1" chance="1.3777" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2092,17 +2321,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="952" min="1" max="1" chance="1.25" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="952" min="1" max="1" chance="1.516861" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2159,17 +2397,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="948" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="948" min="1" max="1" chance="0.314772" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2229,17 +2476,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="948" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="948" min="1" max="1" chance="0.314772" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2301,17 +2557,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="948" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="948" min="1" max="1" chance="0.346568" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2369,17 +2634,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="948" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="948" min="1" max="1" chance="0.359245" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2439,17 +2713,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="948" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="948" min="1" max="1" chance="0.359245" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2511,17 +2794,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="948" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="948" min="1" max="1" chance="0.397463" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2579,17 +2871,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="730" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="730" min="1" max="1" chance="0.142399" /> <!-- Scroll: Enchant Armor (A-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2648,17 +2949,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="730" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="730" min="1" max="1" chance="0.142399" /> <!-- Scroll: Enchant Armor (A-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2719,17 +3029,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="730" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="730" min="1" max="1" chance="0.157548" /> <!-- Scroll: Enchant Armor (A-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2785,17 +3104,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="730" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="730" min="1" max="1" chance="0.16214" /> <!-- Scroll: Enchant Armor (A-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2854,17 +3182,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="730" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="730" min="1" max="1" chance="0.16214" /> <!-- Scroll: Enchant Armor (A-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2925,17 +3262,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="730" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="730" min="1" max="1" chance="0.179958" /> <!-- Scroll: Enchant Armor (A-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2991,17 +3337,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="960" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="960" min="1" max="1" chance="0.090491" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3060,17 +3415,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="960" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="960" min="1" max="1" chance="0.090491" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3133,17 +3497,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="960" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<item id="960" min="1" max="1" chance="0.100435" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00333_HuntOfTheBlackLion;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Hunt Of The Black Lion (333)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00333_HuntOfTheBlackLion extends Quest
 {
@@ -139,7 +143,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30735-04.htm":
+			case "sophia_q0333_04.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -148,24 +152,24 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30735-05.html":
-			case "30735-06.html":
-			case "30735-07.html":
-			case "30735-08.html":
-			case "30735-09.html":
-			case "30130-05.html":
-			case "30531-05.html":
-			case "30735-21.html":
-			case "30735-24a.html":
-			case "30735-25b.html":
-			case "30736-06.html":
-			case "30736-09.html":
-			case "30737-07.html":
+			case "sophia_q0333_05.html":
+			case "sophia_q0333_06.html":
+			case "sophia_q0333_07.html":
+			case "sophia_q0333_08.html":
+			case "sophia_q0333_09.html":
+			case "undres_q0333_05.html":
+			case "first_elder_lockirin_q0333_05.html":
+			case "sophia_q0333_21.html":
+			case "sophia_q0333_24a.html":
+			case "sophia_q0333_25b.html":
+			case "redfoot_q0333_06.html":
+			case "redfoot_q0333_09.html":
+			case "morgan_q0333_07.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30735-10.html":
+			case "sophia_q0333_10.html":
 			{
 				if (!hasQuestItems(player, SOPHYAS_1ST_ORDER))
 				{
@@ -174,7 +178,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30735-11.html":
+			case "sophia_q0333_11.html":
 			{
 				if (!hasQuestItems(player, SOPHYAS_2ND_ORDER))
 				{
@@ -183,7 +187,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30735-12.html":
+			case "sophia_q0333_12.html":
 			{
 				if (!hasQuestItems(player, SOPHYAS_3RD_ORDER))
 				{
@@ -192,7 +196,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30735-13.html":
+			case "sophia_q0333_13.html":
 			{
 				if (!hasQuestItems(player, SOPHYAS_4TH_ORDER))
 				{
@@ -201,7 +205,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30735-16.html":
+			case "sophia_q0333_16.html":
 			{
 				if (getQuestItemsCount(player, LIONS_CLAW) < 10)
 				{
@@ -235,7 +239,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					}
 					
 					takeItems(player, LIONS_CLAW, 10);
-					htmltext = "30735-17a.html";
+					htmltext = "sophia_q0333_17a.html";
 				}
 				else if ((getQuestItemsCount(player, LIONS_CLAW) >= 10) && (getQuestItemsCount(player, LIONS_EYE) >= 4) && (getQuestItemsCount(player, LIONS_EYE) <= 7))
 				{
@@ -265,7 +269,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					}
 					
 					takeItems(player, LIONS_CLAW, 10);
-					htmltext = "30735-18b.html";
+					htmltext = "sophia_q0333_18b.html";
 				}
 				else if ((getQuestItemsCount(player, LIONS_CLAW) >= 10) && (getQuestItemsCount(player, LIONS_EYE) >= 8))
 				{
@@ -295,11 +299,11 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					}
 					
 					takeItems(player, LIONS_CLAW, 10);
-					htmltext = "30735-19b.html";
+					htmltext = "sophia_q0333_19b.html";
 				}
 				break;
 			}
-			case "30735-20.html":
+			case "sophia_q0333_20.html":
 			{
 				takeItems(player, SOPHYAS_1ST_ORDER, -1);
 				takeItems(player, SOPHYAS_2ND_ORDER, -1);
@@ -308,7 +312,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30735-26.html":
+			case "sophia_q0333_26.html":
 			{
 				if (hasQuestItems(player, BLACK_LION_MARK))
 				{
@@ -318,7 +322,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30130-04.html":
+			case "undres_q0333_04.html":
 			{
 				if (hasQuestItems(player, COMPLETE_STATUE_OF_SHILEN))
 				{
@@ -328,7 +332,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30471-03.html":
+			case "blacksmith_rupio_q0333_03.html":
 			{
 				if (!hasQuestItems(player, STATUE_OF_SHILEN_HEAD, STATUE_OF_SHILEN_TORSO, STATUE_OF_SHILEN_ARM, STATUE_OF_SHILEN_LEG))
 				{
@@ -343,7 +347,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						takeItems(player, STATUE_OF_SHILEN_TORSO, 1);
 						takeItems(player, STATUE_OF_SHILEN_ARM, 1);
 						takeItems(player, STATUE_OF_SHILEN_LEG, 1);
-						htmltext = "30471-04.html";
+						htmltext = "blacksmith_rupio_q0333_04.html";
 					}
 					else
 					{
@@ -351,12 +355,12 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						takeItems(player, STATUE_OF_SHILEN_TORSO, 1);
 						takeItems(player, STATUE_OF_SHILEN_ARM, 1);
 						takeItems(player, STATUE_OF_SHILEN_LEG, 1);
-						htmltext = "30471-05.html";
+						htmltext = "blacksmith_rupio_q0333_05.html";
 					}
 				}
 				break;
 			}
-			case "30471-06.html":
+			case "blacksmith_rupio_q0333_06.html":
 			{
 				if (!hasQuestItems(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE))
 				{
@@ -371,7 +375,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE, 1);
 						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE, 1);
 						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE, 1);
-						htmltext = "30471-07.html";
+						htmltext = "blacksmith_rupio_q0333_07.html";
 					}
 					else
 					{
@@ -379,12 +383,12 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE, 1);
 						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE, 1);
 						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE, 1);
-						htmltext = "30471-08.html";
+						htmltext = "blacksmith_rupio_q0333_08.html";
 					}
 				}
 				break;
 			}
-			case "30531-04.html":
+			case "first_elder_lockirin_q0333_04.html":
 			{
 				if (hasQuestItems(player, COMPLETE_ANCIENT_TABLET))
 				{
@@ -394,7 +398,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30736-03.html":
+			case "redfoot_q0333_03.html":
 			{
 				if ((getQuestItemsCount(player, Inventory.ADENA_ID) < 650) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
 				{
@@ -425,17 +429,17 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						if (chance1 < 33)
 						{
 							giveItems(player, GLUDIO_APPLES, 1);
-							htmltext = "30736-04a.html";
+							htmltext = "redfoot_q0333_04a.html";
 						}
 						else if (chance1 < 66)
 						{
 							giveItems(player, DION_CORN_MEAL, 1);
-							htmltext = "30736-04b.html";
+							htmltext = "redfoot_q0333_04b.html";
 						}
 						else
 						{
 							giveItems(player, DIRE_WOLF_PELTS, 1);
-							htmltext = "30736-04c.html";
+							htmltext = "redfoot_q0333_04c.html";
 						}
 					}
 					else if (chance < 60)
@@ -443,17 +447,17 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						if (chance1 < 33)
 						{
 							giveItems(player, MOONSTONE, 1);
-							htmltext = "30736-04d.html";
+							htmltext = "redfoot_q0333_04d.html";
 						}
 						else if (chance1 < 66)
 						{
 							giveItems(player, GLUDIO_WHEAT_FLOUR, 1);
-							htmltext = "30736-04e.html";
+							htmltext = "redfoot_q0333_04e.html";
 						}
 						else
 						{
 							giveItems(player, SPIDERSILK_ROPE, 1);
-							htmltext = "30736-04f.html";
+							htmltext = "redfoot_q0333_04f.html";
 						}
 					}
 					else if (chance < 70)
@@ -461,17 +465,17 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						if (chance1 < 33)
 						{
 							giveItems(player, ALEXANDRITE, 1);
-							htmltext = "30736-04g.html";
+							htmltext = "redfoot_q0333_04g.html";
 						}
 						else if (chance1 < 66)
 						{
 							giveItems(player, SILVER_TEA_SERVICE, 1);
-							htmltext = "30736-04h.html";
+							htmltext = "redfoot_q0333_04h.html";
 						}
 						else
 						{
 							giveItems(player, MECHANIC_GOLEM_SPACE_PARTS, 1);
-							htmltext = "30736-04i.html";
+							htmltext = "redfoot_q0333_04i.html";
 						}
 					}
 					else if (chance < 75)
@@ -479,23 +483,23 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						if (chance1 < 33)
 						{
 							giveItems(player, FIRE_EMERALD, 1);
-							htmltext = "30736-04j.html";
+							htmltext = "redfoot_q0333_04j.html";
 						}
 						else if (chance1 < 66)
 						{
 							giveItems(player, AVELLAN_SILK_FROCK, 1);
-							htmltext = "30736-04k.html";
+							htmltext = "redfoot_q0333_04k.html";
 						}
 						else
 						{
 							giveItems(player, FERIOTIC_PORCELAIN_URM, 1);
-							htmltext = "30736-04l.html";
+							htmltext = "redfoot_q0333_04l.html";
 						}
 					}
 					else if (chance < 76)
 					{
 						giveItems(player, IMPERIAL_DIAMOND, 1);
-						htmltext = "30736-04m.html";
+						htmltext = "redfoot_q0333_04m.html";
 					}
 					else if (getRandom(100) < 50)
 					{
@@ -516,7 +520,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 							giveItems(player, STATUE_OF_SHILEN_LEG, 1);
 						}
 						
-						htmltext = "30736-04n.html";
+						htmltext = "redfoot_q0333_04n.html";
 					}
 					else
 					{
@@ -537,16 +541,16 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 							giveItems(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE, 1);
 						}
 						
-						htmltext = "30736-04o.html";
+						htmltext = "redfoot_q0333_04o.html";
 					}
 				}
 				else if ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) < 1)
 				{
-					htmltext = "30736-05.html";
+					htmltext = "redfoot_q0333_05.html";
 				}
 				break;
 			}
-			case "30736-07.html":
+			case "redfoot_q0333_07.html":
 			{
 				if (player.getAdena() < (200 + (qs.getMemoState() * 200)))
 				{
@@ -554,89 +558,89 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				else if ((qs.getMemoState() * 100) > 200)
 				{
-					htmltext = "30736-08.html";
+					htmltext = "redfoot_q0333_08.html";
 				}
 				else
 				{
 					if (chance < 5)
 					{
-						htmltext = "30736-08a.html";
+						htmltext = "redfoot_q0333_08a.html";
 					}
 					else if (chance < 10)
 					{
-						htmltext = "30736-08b.html";
+						htmltext = "redfoot_q0333_08b.html";
 					}
 					else if (chance < 15)
 					{
-						htmltext = "30736-08c.html";
+						htmltext = "redfoot_q0333_08c.html";
 					}
 					else if (chance < 20)
 					{
-						htmltext = "30736-08d.html";
+						htmltext = "redfoot_q0333_08d.html";
 					}
 					else if (chance < 25)
 					{
-						htmltext = "30736-08e.html";
+						htmltext = "redfoot_q0333_08e.html";
 					}
 					else if (chance < 30)
 					{
-						htmltext = "30736-08f.html";
+						htmltext = "redfoot_q0333_08f.html";
 					}
 					else if (chance < 35)
 					{
-						htmltext = "30736-08g.html";
+						htmltext = "redfoot_q0333_08g.html";
 					}
 					else if (chance < 40)
 					{
-						htmltext = "30736-08h.html";
+						htmltext = "redfoot_q0333_08h.html";
 					}
 					else if (chance < 45)
 					{
-						htmltext = "30736-08i.html";
+						htmltext = "redfoot_q0333_08i.html";
 					}
 					else if (chance < 50)
 					{
-						htmltext = "30736-08j.html";
+						htmltext = "redfoot_q0333_08j.html";
 					}
 					else if (chance < 55)
 					{
-						htmltext = "30736-08k.html";
+						htmltext = "redfoot_q0333_08k.html";
 					}
 					else if (chance < 60)
 					{
-						htmltext = "30736-08l.html";
+						htmltext = "redfoot_q0333_08l.html";
 					}
 					else if (chance < 65)
 					{
-						htmltext = "30736-08m.html";
+						htmltext = "redfoot_q0333_08m.html";
 					}
 					else if (chance < 70)
 					{
-						htmltext = "30736-08n.html";
+						htmltext = "redfoot_q0333_08n.html";
 					}
 					else if (chance < 75)
 					{
-						htmltext = "30736-08o.html";
+						htmltext = "redfoot_q0333_08o.html";
 					}
 					else if (chance < 80)
 					{
-						htmltext = "30736-08p.html";
+						htmltext = "redfoot_q0333_08p.html";
 					}
 					else if (chance < 85)
 					{
-						htmltext = "30736-08q.html";
+						htmltext = "redfoot_q0333_08q.html";
 					}
 					else if (chance < 90)
 					{
-						htmltext = "30736-08r.html";
+						htmltext = "redfoot_q0333_08r.html";
 					}
 					else if (chance < 95)
 					{
-						htmltext = "30736-08s.html";
+						htmltext = "redfoot_q0333_08s.html";
 					}
 					else
 					{
-						htmltext = "30736-08t.html";
+						htmltext = "redfoot_q0333_08t.html";
 					}
 					
 					takeItems(player, Inventory.ADENA_ID, 200 + (qs.getMemoState() * 200));
@@ -644,7 +648,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				}
 				break;
 			}
-			case "30737-06.html":
+			case "morgan_q0333_06.html":
 			{
 				if ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) < 1)
 				{
@@ -681,20 +685,209 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					if (getQuestItemsCount(player, GUILD_COIN) < 40)
 					{
 						giveAdena(player, 100, true);
-						htmltext = "30737-03.html";
+						htmltext = "morgan_q0333_03.html";
 					}
 					else if ((getQuestItemsCount(player, GUILD_COIN) >= 40) && (getQuestItemsCount(player, GUILD_COIN) < 80))
 					{
 						giveAdena(player, 200, true);
-						htmltext = "30737-04.html";
+						htmltext = "morgan_q0333_04.html";
 					}
 					else
 					{
 						giveAdena(player, 300, true);
-						htmltext = "30737-05.html";
+						htmltext = "morgan_q0333_05.html";
 					}
 				}
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			if (npc.getId() == MERCENARY_CAPTAIN_SOPHYA)
+			{
+				if (player.getLevel() < MIN_LEVEL)
+				{
+					htmltext = "sophia_q0333_01.htm";
+				}
+				else
+				{
+					if (!hasQuestItems(player, BLACK_LION_MARK))
+					{
+						htmltext = "sophia_q0333_02.htm";
+					}
+					else
+					{
+						htmltext = "sophia_q0333_03.htm";
+					}
+				}
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case MERCENARY_CAPTAIN_SOPHYA:
+				{
+					if ((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 0)
+					{
+						htmltext = "sophia_q0333_14.html";
+					}
+					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) >= 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) < 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) < 1))
+					{
+						htmltext = "sophia_q0333_15.html";
+					}
+					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) >= 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) < 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
+					{
+						htmltext = "sophia_q0333_15a.html";
+					}
+					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) >= 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) >= 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) == 0))
+					{
+						final long itemcount = getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON);
+						if (itemcount < 20)
+						{
+							// Do nothing.
+						}
+						else if (itemcount < 50)
+						{
+							giveItems(player, LIONS_CLAW, 1);
+						}
+						else if (itemcount < 100)
+						{
+							giveItems(player, LIONS_CLAW, 2);
+						}
+						else
+						{
+							giveItems(player, LIONS_CLAW, 3);
+						}
+						
+						final long ash = getQuestItemsCount(player, UNDEAD_ASH);
+						final long insignia = getQuestItemsCount(player, BLOODY_AXE_INSIGNIA);
+						final long fang = getQuestItemsCount(player, DELU_LIZARDMAN_FANG);
+						final long talon = getQuestItemsCount(player, STAKATO_TALON);
+						giveAdena(player, ((ash * 35) + (insignia * 35) + (fang * 35) + (talon * 35)), true);
+						takeItems(player, UNDEAD_ASH, -1);
+						takeItems(player, BLOODY_AXE_INSIGNIA, -1);
+						takeItems(player, DELU_LIZARDMAN_FANG, -1);
+						takeItems(player, STAKATO_TALON, -1);
+						qs.setMemoState(0);
+						htmltext = "sophia_q0333_22.html";
+					}
+					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) >= 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) >= 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
+					{
+						final long itemcount = getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON);
+						if (itemcount < 20)
+						{
+							// Do nothing.
+						}
+						else if (itemcount < 50)
+						{
+							giveItems(player, LIONS_CLAW, 1);
+						}
+						else if (itemcount < 100)
+						{
+							giveItems(player, LIONS_CLAW, 2);
+						}
+						else
+						{
+							giveItems(player, LIONS_CLAW, 3);
+						}
+						
+						giveAdena(player, (getQuestItemsCount(player, UNDEAD_ASH) * 35), true);
+						giveAdena(player, (getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) * 35), true);
+						giveAdena(player, (getQuestItemsCount(player, DELU_LIZARDMAN_FANG) * 35), true);
+						giveAdena(player, (getQuestItemsCount(player, STAKATO_TALON) * 35), true);
+						takeItems(player, UNDEAD_ASH, -1);
+						takeItems(player, BLOODY_AXE_INSIGNIA, -1);
+						takeItems(player, DELU_LIZARDMAN_FANG, -1);
+						takeItems(player, STAKATO_TALON, -1);
+						qs.setMemoState(0);
+						htmltext = "sophia_q0333_23.html";
+					}
+					break;
+				}
+				case ABYSSAL_CELEBRANT_UNDRIAS:
+				{
+					if (!hasQuestItems(player, COMPLETE_STATUE_OF_SHILEN))
+					{
+						if ((getQuestItemsCount(player, STATUE_OF_SHILEN_HEAD) + getQuestItemsCount(player, STATUE_OF_SHILEN_TORSO) + getQuestItemsCount(player, STATUE_OF_SHILEN_ARM) + getQuestItemsCount(player, STATUE_OF_SHILEN_LEG)) >= 1)
+						{
+							htmltext = "undres_q0333_02.html";
+						}
+						else
+						{
+							htmltext = "undres_q0333_01.html";
+						}
+					}
+					else
+					{
+						htmltext = "undres_q0333_03.html";
+					}
+					break;
+				}
+				case BLACKSMITH_RUPIO:
+				{
+					if (((getQuestItemsCount(player, STATUE_OF_SHILEN_HEAD) + getQuestItemsCount(player, STATUE_OF_SHILEN_TORSO) + getQuestItemsCount(player, STATUE_OF_SHILEN_ARM) + getQuestItemsCount(player, STATUE_OF_SHILEN_LEG)) >= 1) || ((getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE)) >= 1))
+					{
+						htmltext = "blacksmith_rupio_q0333_02.html";
+					}
+					else
+					{
+						htmltext = "blacksmith_rupio_q0333_01.html";
+					}
+					break;
+				}
+				case IRON_GATES_LOCKIRIN:
+				{
+					if (!hasQuestItems(player, COMPLETE_ANCIENT_TABLET))
+					{
+						if ((getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE)) >= 1)
+						{
+							htmltext = "first_elder_lockirin_q0333_02.html";
+						}
+						else
+						{
+							htmltext = "first_elder_lockirin_q0333_01.html";
+						}
+					}
+					else
+					{
+						htmltext = "first_elder_lockirin_q0333_03.html";
+					}
+					break;
+				}
+				case MERCENARY_REEDFOOT:
+				{
+					if ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1)
+					{
+						htmltext = "redfoot_q0333_02.html";
+					}
+					else
+					{
+						htmltext = "redfoot_q0333_01.html";
+					}
+					break;
+				}
+				case GUILDSMAN_MORGON:
+				{
+					if ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1)
+					{
+						htmltext = "morgan_q0333_02.html";
+					}
+					else
+					{
+						htmltext = "morgan_q0333_01.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -1019,7 +1212,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					if (hasQuestItems(killer, SOPHYAS_3RD_ORDER))
 					{
 						giveItems(killer, DELU_LIZARDMAN_FANG, 4);
-						playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
@@ -1028,200 +1221,11 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					if (hasQuestItems(killer, SOPHYAS_4TH_ORDER))
 					{
 						giveItems(killer, STAKATO_TALON, 8);
-						playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			if (npc.getId() == MERCENARY_CAPTAIN_SOPHYA)
-			{
-				if (player.getLevel() < MIN_LEVEL)
-				{
-					htmltext = "30735-01.htm";
-				}
-				else
-				{
-					if (!hasQuestItems(player, BLACK_LION_MARK))
-					{
-						htmltext = "30735-02.htm";
-					}
-					else
-					{
-						htmltext = "30735-03.htm";
-					}
-				}
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case MERCENARY_CAPTAIN_SOPHYA:
-				{
-					if ((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 0)
-					{
-						htmltext = "30735-14.html";
-					}
-					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) < 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) < 1))
-					{
-						htmltext = "30735-15.html";
-					}
-					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) < 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
-					{
-						htmltext = "30735-15a.html";
-					}
-					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) >= 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) == 0))
-					{
-						final long itemcount = getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON);
-						if (itemcount < 20)
-						{
-							// Do nothing.
-						}
-						else if (itemcount < 50)
-						{
-							giveItems(player, LIONS_CLAW, 1);
-						}
-						else if (itemcount < 100)
-						{
-							giveItems(player, LIONS_CLAW, 2);
-						}
-						else
-						{
-							giveItems(player, LIONS_CLAW, 3);
-						}
-						
-						final long ash = getQuestItemsCount(player, UNDEAD_ASH);
-						final long insignia = getQuestItemsCount(player, BLOODY_AXE_INSIGNIA);
-						final long fang = getQuestItemsCount(player, DELU_LIZARDMAN_FANG);
-						final long talon = getQuestItemsCount(player, STAKATO_TALON);
-						giveAdena(player, ((ash * 35) + (insignia * 35) + ((fang + 35) + (talon * 35))), true);
-						takeItems(player, UNDEAD_ASH, -1);
-						takeItems(player, BLOODY_AXE_INSIGNIA, -1);
-						takeItems(player, DELU_LIZARDMAN_FANG, -1);
-						takeItems(player, STAKATO_TALON, -1);
-						qs.setMemoState(0);
-						htmltext = "30735-22.html";
-					}
-					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) >= 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
-					{
-						final long itemcount = getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON);
-						if (itemcount < 20)
-						{
-							// Do nothing.
-						}
-						else if (itemcount < 50)
-						{
-							giveItems(player, LIONS_CLAW, 1);
-						}
-						else if (itemcount < 100)
-						{
-							giveItems(player, LIONS_CLAW, 2);
-						}
-						else
-						{
-							giveItems(player, LIONS_CLAW, 3);
-						}
-						
-						giveAdena(player, (getQuestItemsCount(player, UNDEAD_ASH) * 35), true);
-						giveAdena(player, (getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) * 35), true);
-						giveAdena(player, (getQuestItemsCount(player, DELU_LIZARDMAN_FANG) * 35), true);
-						giveAdena(player, (getQuestItemsCount(player, STAKATO_TALON) * 35), true);
-						takeItems(player, UNDEAD_ASH, -1);
-						takeItems(player, BLOODY_AXE_INSIGNIA, -1);
-						takeItems(player, DELU_LIZARDMAN_FANG, -1);
-						takeItems(player, STAKATO_TALON, -1);
-						qs.setMemoState(0);
-						htmltext = "30735-23.html";
-					}
-					break;
-				}
-				case ABYSSAL_CELEBRANT_UNDRIAS:
-				{
-					if (!hasQuestItems(player, COMPLETE_STATUE_OF_SHILEN))
-					{
-						if ((getQuestItemsCount(player, STATUE_OF_SHILEN_HEAD) + getQuestItemsCount(player, STATUE_OF_SHILEN_TORSO) + getQuestItemsCount(player, STATUE_OF_SHILEN_ARM) + getQuestItemsCount(player, STATUE_OF_SHILEN_LEG)) >= 1)
-						{
-							htmltext = "30130-02.html";
-						}
-						else
-						{
-							htmltext = "30130-01.html";
-						}
-					}
-					else
-					{
-						htmltext = "30130-03.html";
-					}
-					break;
-				}
-				case BLACKSMITH_RUPIO:
-				{
-					if (((getQuestItemsCount(player, STATUE_OF_SHILEN_HEAD) + getQuestItemsCount(player, STATUE_OF_SHILEN_TORSO) + getQuestItemsCount(player, STATUE_OF_SHILEN_ARM) + getQuestItemsCount(player, STATUE_OF_SHILEN_LEG)) >= 1) || ((getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE)) >= 1))
-					{
-						htmltext = "30471-02.html";
-					}
-					else
-					{
-						htmltext = "30471-01.html";
-					}
-					break;
-				}
-				case IRON_GATES_LOCKIRIN:
-				{
-					if (!hasQuestItems(player, COMPLETE_ANCIENT_TABLET))
-					{
-						if ((getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE) + getQuestItemsCount(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE)) >= 1)
-						{
-							htmltext = "30531-02.html";
-						}
-						else
-						{
-							htmltext = "30531-01.html";
-						}
-					}
-					else
-					{
-						htmltext = "30531-03.html";
-					}
-					break;
-				}
-				case MERCENARY_REEDFOOT:
-				{
-					if ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1)
-					{
-						htmltext = "30736-02.html";
-					}
-					else
-					{
-						htmltext = "30736-01.html";
-					}
-					break;
-				}
-				case GUILDSMAN_MORGON:
-				{
-					if ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1)
-					{
-						htmltext = "30737-02.html";
-					}
-					else
-					{
-						htmltext = "30737-01.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

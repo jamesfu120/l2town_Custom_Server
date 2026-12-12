@@ -41,6 +41,9 @@ public class Q10422_AssassinationOfTheVarkaSilenosChief extends Quest
 	private static final int CHIEF_HORUS = 27503;
 	private static final int KAMPF = 27516;
 	
+	// Items
+	private static final int EAS = 26353; // Scroll: Enchant Armor (S-grade)
+	
 	// Misc
 	private static final int MIN_LEVEL = 76;
 	private static final int MAX_LEVEL = 80;
@@ -79,6 +82,11 @@ public class Q10422_AssassinationOfTheVarkaSilenosChief extends Quest
 			}
 			case "33853-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -92,13 +100,14 @@ public class Q10422_AssassinationOfTheVarkaSilenosChief extends Quest
 			{
 				if (qs.isCond(2))
 				{
-					final int stoneId = Integer.parseInt(event.replace("reward_", ""));
+					final int stoneId = Integer.parseInt(event.replaceAll("reward_", ""));
 					qs.exitQuest(false, true);
 					giveItems(player, stoneId, 15);
+					giveItems(player, EAS, 2);
 					giveStoryQuestReward(npc, player);
 					if ((player.getLevel() >= MIN_LEVEL) && (player.getLevel() <= MAX_LEVEL))
 					{
-						addExpAndSp(player, 351479151, 1839);
+						addExpAndSp(player, 7_665_840, 1839);
 					}
 					
 					htmltext = "33853-07.html";

@@ -23,7 +23,6 @@ package quests.Q10426_AssassinationOfTheKetraOrcCommander;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -32,31 +31,34 @@ import quests.Q10425_TheKetraOrcSupporters.Q10425_TheKetraOrcSupporters;
 
 /**
  * Assassination of the Ketra Orc Commander (10426)
- * @author Stayway
+ * @author Stayway, Trevor The Third
  */
 public class Q10426_AssassinationOfTheKetraOrcCommander extends Quest
 {
 	// NPCs
 	private static final int LUGONNES = 33852;
-	private static final int COMMANDER_TAYR = 27500;
+	private static final int KETRAS_COMMANDER_TAYR = 27500;
 	
 	// Items
-	private static final int EAS = 26353; // Scroll: Enchant Armor (S-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 76;
 	private static final int MAX_LEVEL = 80;
+	
+	// Rewards
+	private static final int EXP_REWARD = 7665840;
+	private static final int SP_REWARD = 1839;
+	private static final int GUILD_COINS_REWARD = 30;
 	
 	public Q10426_AssassinationOfTheKetraOrcCommander()
 	{
 		super(10426);
 		addStartNpc(LUGONNES);
 		addTalkId(LUGONNES);
-		addKillId(COMMANDER_TAYR);
-		addCondNotRace(Race.ERTHEIA, "33852-08.html");
-		addCondInCategory(CategoryType.WIZARD_GROUP, "33852-09.htm");
-		addCondMinLevel(MIN_LEVEL, "33852-09.htm");
-		addCondMaxLevel(MAX_LEVEL, "33852-09.htm");
+		addKillId(KETRAS_COMMANDER_TAYR);
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33852-09.htm");
+		addCondInCategory(CategoryType.MAGE_GROUP, "33852-09.htm");
 		addCondCompletedQuest(Q10425_TheKetraOrcSupporters.class.getSimpleName(), "33852-09.htm");
 	}
 	
@@ -80,30 +82,23 @@ public class Q10426_AssassinationOfTheKetraOrcCommander extends Quest
 			}
 			case "33852-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "reward_9546":
-			case "reward_9547":
-			case "reward_9548":
-			case "reward_9549":
-			case "reward_9550":
-			case "reward_9551":
+			case "33852-07.html":
 			{
 				if (qs.isCond(2))
 				{
-					final int stoneId = Integer.parseInt(event.replaceAll("reward_", ""));
 					qs.exitQuest(false, true);
-					giveItems(player, stoneId, 15);
-					giveItems(player, EAS, 2);
-					giveStoryQuestReward(player, 30);
-					if ((player.getLevel() >= MIN_LEVEL) && (player.getLevel() <= MAX_LEVEL))
-					{
-						addExpAndSp(player, 7_665_840, 1839);
-					}
-					
-					htmltext = "33852-07.html";
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
+					htmltext = event;
 				}
 				break;
 			}

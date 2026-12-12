@@ -37,7 +37,8 @@ import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Custom implementation for Provisional Clan Halls.
+ * This class provides a custom implementation for Provisional Clan Halls.<br>
+ * It handles the logic and behavior specific to these temporary structures within the game world.
  * @author Mobius
  */
 public class ProvisionalHalls extends Script
@@ -69,6 +70,11 @@ public class ProvisionalHalls extends Script
 	private static final String HALL_RETURN_VAR = "PCH_RETURN";
 	private static final Map<Integer, Object> HALL_LOCKS = new ConcurrentHashMap<>();
 	
+	/**
+	 * Private constructor for the {@code ProvisionalHalls} class.<br>
+	 * This constructor initializes the script by registering NPCs and quest timers.<br>
+	 * It ensures that hall reset timers are correctly synchronized with the global variables.
+	 */
 	private ProvisionalHalls()
 	{
 		addStartNpc(KERRY);
@@ -80,12 +86,20 @@ public class ProvisionalHalls extends Script
 			final long resetTime = GlobalVariablesManager.getInstance().getLong(HALL_TIME_VAR + id, 0);
 			if (resetTime > 0)
 			{
-				cancelQuestTimers(HALL_RESET_VAR + id);
-				startQuestTimer(HALL_RESET_VAR + id, Math.max(1000, (TWO_WEEKS - (System.currentTimeMillis() - resetTime) - 30000)), null, null);
+				cancelScriptTimers(HALL_RESET_VAR + id);
+				startScriptTimer(HALL_RESET_VAR + id, Math.max(1000, (TWO_WEEKS - (System.currentTimeMillis() - resetTime) - 30000)));
 			}
 		}
 	}
 	
+	/**
+	 * Handles various events for the Provisional Clan Hall system.<br>
+	 * It processes logic for buying, entering, and leaving halls.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the system.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -149,7 +163,7 @@ public class ProvisionalHalls extends Script
 							}
 							
 							player.sendMessage("Congratulations! You now own a provisional clan hall!");
-							startQuestTimer(HALL_RESET_VAR + id, TWO_WEEKS - (System.currentTimeMillis() - calendar.getTimeInMillis()), null, null);
+							startScriptTimer(HALL_RESET_VAR + id, TWO_WEEKS - (System.currentTimeMillis() - calendar.getTimeInMillis()));
 							return null;
 						}
 					}
@@ -188,7 +202,21 @@ public class ProvisionalHalls extends Script
 			final String[] location = player.getVariables().getString(HALL_RETURN_VAR, "-112574,256057,-1449,-1").split(",");
 			player.teleToLocation(Integer.parseInt(location[0]), Integer.parseInt(location[1]), Integer.parseInt(location[2]), Integer.parseInt(location[3]));
 		}
-		else if (event.startsWith(HALL_RESET_VAR))
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the hall reset timers of the Provisional Clan Hall system.<br>
+	 * It frees a hall once its two week period has passed.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the system.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.startsWith(HALL_RESET_VAR))
 		{
 			final String id = event.replace(HALL_RESET_VAR, "");
 			if (((GlobalVariablesManager.getInstance().getLong(HALL_TIME_VAR + id, 0) + TWO_WEEKS) - 60000) <= System.currentTimeMillis())
@@ -207,10 +235,16 @@ public class ProvisionalHalls extends Script
 				GlobalVariablesManager.getInstance().remove(HALL_OWNER_VAR + id);
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It checks the current day of the week to determine which HTML file to display.<br>
+	 * If it is a weekend, it returns a different dialogue than on weekdays.
+	 * @param npc The {@code Npc} entity that the player is talking to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -224,6 +258,11 @@ public class ProvisionalHalls extends Script
 		return "33359-01b.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ProvisionalHalls} class.<br>
+	 * It initializes a new instance of the script to start the system.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new ProvisionalHalls();

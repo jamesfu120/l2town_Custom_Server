@@ -145,6 +145,9 @@ import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * This enum defines the various types of game events available in the system.<br>
+ * It serves as a registry for identifying specific actions such as creature movements, player interactions, and server state changes.<br>
+ * These constants are used to categorize {@code IBaseEvent} instances throughout the mechanics engine.
  * @author UnAfraid, Mobius
  */
 public enum EventType
@@ -311,27 +314,55 @@ public enum EventType
 	private final Class<? extends IBaseEvent> _eventClass;
 	private final Class<?>[] _returnClass;
 	
+	/**
+	 * Creates a new {@code EventType} instance.<br>
+	 * This method defines the primary event class and its associated return types.
+	 * @param eventClass The specific {@code IBaseEvent} subclass that this type represents.
+	 * @param returnClasss A variable number of classes that can be returned by this event.
+	 */
 	EventType(Class<? extends IBaseEvent> eventClass, Class<?>... returnClasss)
 	{
 		_eventClass = eventClass;
 		_returnClass = returnClasss;
 	}
 	
+	/**
+	 * Retrieves the specific event class associated with this object.<br>
+	 * This class must be a subclass of {@code IBaseEvent}.
+	 * @return The {@code Class} representing the event type.
+	 */
 	public Class<? extends IBaseEvent> getEventClass()
 	{
 		return _eventClass;
 	}
 	
+	/**
+	 * Retrieves the classes that are returned by this event.<br>
+	 * This method provides access to the {@code Class<?>[]} array associated with the event.
+	 * @return an array of {@code Class<?>} objects representing the return types.
+	 */
 	public Class<?>[] getReturnClasses()
 	{
 		return _returnClass;
 	}
 	
+	/**
+	 * Checks if the provided class matches the registered event class.<br>
+	 * This method compares the {@code clazz} parameter with the internal event type.
+	 * @param clazz The class to check.
+	 * @return {@code true} if the class matches, otherwise {@code false}.
+	 */
 	public boolean isEventClass(Class<?> clazz)
 	{
 		return _eventClass == clazz;
 	}
 	
+	/**
+	 * Checks if the provided class is registered as a return class.<br>
+	 * This method verifies if {@code clazz} exists within the internal collection of return classes.
+	 * @param clazz The class to check.
+	 * @return {@code true} if the class is a return class, otherwise {@code false}.
+	 */
 	public boolean isReturnClass(Class<?> clazz)
 	{
 		return ArrayUtil.contains(_returnClass, clazz);

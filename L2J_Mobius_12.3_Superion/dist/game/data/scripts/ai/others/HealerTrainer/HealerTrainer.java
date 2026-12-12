@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExAcquirableSkillListByClass;
 
 /**
- * Trainer healers AI.
+ * This class handles the artificial intelligence for healer trainers.<br>
+ * It manages how these NPCs interact with players to teach healing skills.
  * @author Zoey76
  */
 public class HealerTrainer extends Script
@@ -60,6 +61,10 @@ public class HealerTrainer extends Script
 		CategoryType.SIXTH_CLASS_GROUP
 	};
 	
+	/**
+	 * Private constructor for the {@code HealerTrainer} class.<br>
+	 * This constructor initializes the script by registering NPCs and talk IDs.
+	 */
 	private HealerTrainer()
 	{
 		addStartNpc(HEALER_TRAINERS);
@@ -67,6 +72,14 @@ public class HealerTrainer extends Script
 		addFirstTalkId(HEALER_TRAINERS);
 	}
 	
+	/**
+	 * Handles specific events for the healer trainer script.<br>
+	 * It processes skill transfers and cleansing based on player requirements.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -167,9 +180,11 @@ public class HealerTrainer extends Script
 	}
 	
 	/**
-	 * Verify if the player has the required item.
-	 * @param player the player to verify
-	 * @return {@code true} if the player has the item for the current class, {@code false} otherwise
+	 * Checks if the player has a specific skill transfer item.<br>
+	 * The required item depends on the player's class.<br>
+	 * It returns {@code true} if the item is found in the inventory.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the item exists, otherwise {@code false}.
 	 */
 	private static boolean hasTransferSkillItems(Player player)
 	{
@@ -194,18 +209,31 @@ public class HealerTrainer extends Script
 			default:
 			{
 				itemId = -1;
+				break;
 			}
 		}
 		
 		return (player.getInventory().getInventoryItemCount(itemId, -1) > 0);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue window.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code HealerTrainer} class.<br>
+	 * It initializes a new instance of the trainer script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new HealerTrainer();

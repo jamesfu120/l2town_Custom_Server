@@ -94,6 +94,11 @@ public class Q11013_ShilensHunt extends Quest
 		{
 			case "30600-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

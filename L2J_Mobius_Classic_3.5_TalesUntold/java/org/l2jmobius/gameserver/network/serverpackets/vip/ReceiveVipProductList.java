@@ -32,10 +32,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to provide a list of available VIP products.<br>
+ * It contains data regarding {@code PrimeShopItem} objects for display in the VIP shop interface.
+ */
 public class ReceiveVipProductList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * This packet sends a list of VIP products to the client.<br>
+	 * It identifies which {@code Player} should receive the data.
+	 * @param player The {@code Player} object receiving the product list.
+	 */
 	public ReceiveVipProductList(Player player)
 	{
 		_player = player;
@@ -56,14 +65,15 @@ public class ReceiveVipProductList extends ServerPacket
 		buffer.writeLong(_player.getGoldCoin()); // Gold Coin Amount
 		buffer.writeLong(_player.getSilverCoin()); // Silver Coin Amount
 		buffer.writeByte(1); // Show Reward tab
+		final int productsSize = products.size();
 		if (gift != null)
 		{
-			buffer.writeInt(products.size() + 1);
+			buffer.writeInt(productsSize + 1);
 			writeProduct(gift, buffer);
 		}
 		else
 		{
-			buffer.writeInt(products.size());
+			buffer.writeInt(productsSize);
 		}
 		
 		for (PrimeShopGroup product : products)
@@ -72,6 +82,12 @@ public class ReceiveVipProductList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes the details of a {@code PrimeShopGroup} to the provided buffer.<br>
+	 * This method handles serializing product data like price and items.
+	 * @param product The {@code PrimeShopGroup} object containing the shop data.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
 	private void writeProduct(PrimeShopGroup product, WriteBuffer buffer)
 	{
 		buffer.writeInt(product.getBrId());

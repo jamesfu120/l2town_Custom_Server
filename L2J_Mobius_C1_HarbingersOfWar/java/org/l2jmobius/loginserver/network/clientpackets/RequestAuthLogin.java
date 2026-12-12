@@ -20,98 +20,114 @@
  */
 package org.l2jmobius.loginserver.network.clientpackets;
 
-import java.util.Collection;
-
-import org.l2jmobius.loginserver.GameServerListener;
-import org.l2jmobius.loginserver.GameServerThread;
 import org.l2jmobius.loginserver.config.LoginConfig;
+import org.l2jmobius.loginserver.controller.AccountInfo;
 import org.l2jmobius.loginserver.controller.LoginController;
-import org.l2jmobius.loginserver.data.GameServerTable;
-import org.l2jmobius.loginserver.network.AbstractClientPacket;
+import org.l2jmobius.loginserver.data.GameServerTable.GameServerInfo;
+import org.l2jmobius.loginserver.enums.AccountKickedReason;
+import org.l2jmobius.loginserver.enums.LoginFailReason;
+import org.l2jmobius.loginserver.network.ConnectionState;
 import org.l2jmobius.loginserver.network.LoginClient;
-import org.l2jmobius.loginserver.network.LoginClient.LoginClientState;
 import org.l2jmobius.loginserver.network.serverpackets.AccountKicked;
-import org.l2jmobius.loginserver.network.serverpackets.LoginFail;
 import org.l2jmobius.loginserver.network.serverpackets.LoginOk;
+import org.l2jmobius.loginserver.network.serverpackets.ServerList;
 
 /**
- * Format: x 0 (a leading null) x: the rsa encrypted block with the login an password.
+ * This class handles the authentication request sent by the client to the login server.<br>
+ * It contains an RSA encrypted block containing the user's login credentials.<br>
+ * The packet is used to initiate the secure login process.
  */
-public class RequestAuthLogin extends AbstractClientPacket
+public class RequestAuthLogin extends LoginClientPacket
 {
-	private String _account;
-	private String _password;
+	private static final int CREDENTIALS_SIZE = 28;
+	private static final int NAME_LENGTH = 14;
 	
-	public RequestAuthLogin(byte[] rawPacket, LoginClient client)
+	private final byte[] _raw = new byte[CREDENTIALS_SIZE];
+	
+	@Override
+	protected boolean readImpl()
 	{
-		super(rawPacket, client);
+		if (remaining() >= CREDENTIALS_SIZE)
+		{
+			readBytes(_raw);
+			return true;
+		}
+		
+		return false;
 	}
 	
 	@Override
 	public void run()
 	{
-		final byte[] buffer = getByteBuffer();
-		
-		_account = new String(buffer, 1, 14).trim();
-		_account = _account.toLowerCase();
-		_password = new String(buffer, 15, 14).trim();
-		
-		final LoginController login = LoginController.getInstance();
-		
-		// IP banned due to entering wrong password many times.
-		if (login.isBannedAddress(getClient().getSocket().getInetAddress().getHostAddress()))
+		final LoginClient client = getClient();
+		final String user = new String(_raw, 0, NAME_LENGTH).trim();
+		final String password = new String(_raw, NAME_LENGTH, NAME_LENGTH).trim();
+		final String clientAddr = client.getIp();
+		final LoginController lc = LoginController.getInstance();
+		final AccountInfo info = lc.retriveAccountInfo(clientAddr, user, password);
+		if (info == null)
 		{
-			getClient().sendPacket(new AccountKicked(AccountKicked.REASON_ILLEGAL_USE));
+			// Account or password was wrong.
+			client.close(LoginFailReason.REASON_USER_OR_PASS_WRONG);
 			return;
 		}
 		
-		if (!login.isLoginValid(_account, _password, getClient()))
+		final String login = info.getLogin();
+		switch (lc.tryCheckinAccount(client, clientAddr, info))
 		{
-			getClient().sendPacket(new LoginFail(LoginFail.REASON_USER_OR_PASS_WRONG));
-			return;
-		}
-		
-		// Account BANNED (must always be checked after isLoginValid).
-		if (getClient().getAccessLevel() < 0)
-		{
-			getClient().sendPacket(new AccountKicked(AccountKicked.REASON_ILLEGAL_USE));
-			return;
-		}
-		
-		getClient().setAccount(_account);
-		
-		final LoginClient connected = login.getConnectedClient(_account);
-		if (connected != null)
-		{
-			connected.sendPacket(new LoginFail(LoginFail.REASON_ACCOUNT_IN_USE));
-			getClient().sendPacket(new LoginFail(LoginFail.REASON_ACCOUNT_IN_USE));
-			return;
-		}
-		
-		final Collection<GameServerThread> gslist = GameServerListener.getGameServers();
-		synchronized (gslist)
-		{
-			for (GameServerThread gameServer : gslist)
+			case AUTH_SUCCESS:
 			{
-				if (gameServer.getPlayersInGame().contains(_account))
+				client.setAccount(login);
+				client.setConnectionState(ConnectionState.AUTHED_LOGIN);
+				client.setSessionKey(lc.assignSessionKeyToClient(login, client));
+				lc.getCharactersOnAccount(login);
+				if (LoginConfig.SHOW_LICENCE)
 				{
-					gameServer.kickPlayer(_account);
-					getClient().sendPacket(new LoginFail(LoginFail.REASON_ACCOUNT_IN_USE));
-					return;
+					client.sendPacket(new LoginOk(client.getSessionKey()));
 				}
+				else
+				{
+					client.sendPacket(new ServerList(client));
+				}
+				break;
 			}
-		}
-		
-		getClient().setState(LoginClientState.AUTHED_LOGIN);
-		login.assignKeyToLogin(getClient());
-		
-		if (LoginConfig.SHOW_LICENCE)
-		{
-			getClient().sendPacket(new LoginOk(getClient().getSessionKey()));
-		}
-		else
-		{
-			GameServerTable.getInstance().createServerList(getClient());
+			case INVALID_PASSWORD:
+			{
+				client.close(LoginFailReason.REASON_USER_OR_PASS_WRONG);
+				break;
+			}
+			case ACCOUNT_BANNED:
+			{
+				client.close(new AccountKicked(AccountKickedReason.REASON_PERMANENTLY_BANNED));
+				return;
+			}
+			case ALREADY_ON_LS:
+			{
+				final LoginClient oldClient = lc.getAuthedClient(login);
+				if (oldClient != null)
+				{
+					// Kick the other client.
+					oldClient.close(LoginFailReason.REASON_ACCOUNT_IN_USE);
+					lc.removeAuthedLoginClient(login);
+				}
+				
+				// Also kick current client.
+				client.close(LoginFailReason.REASON_ACCOUNT_IN_USE);
+				break;
+			}
+			case ALREADY_ON_GS:
+			{
+				final GameServerInfo gsi = lc.getAccountOnGameServer(login);
+				if (gsi != null)
+				{
+					client.close(LoginFailReason.REASON_ACCOUNT_IN_USE);
+					if (gsi.isAuthed())
+					{
+						gsi.getGameServerThread().kickPlayer(login);
+					}
+				}
+				break;
+			}
 		}
 	}
 }

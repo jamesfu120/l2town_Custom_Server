@@ -75,6 +75,11 @@ public class Q10762_MarionetteSpirit extends Quest
 			}
 			case "33966-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

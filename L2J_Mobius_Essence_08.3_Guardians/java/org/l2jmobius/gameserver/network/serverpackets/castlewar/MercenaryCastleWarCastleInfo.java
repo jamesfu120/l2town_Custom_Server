@@ -26,18 +26,25 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
-import org.l2jmobius.gameserver.mechanics.siege.TaxType;
+import org.l2jmobius.gameserver.mechanics.siege.CastleTaxType;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a castle to mercenary players.<br>
+ * It provides details regarding the {@code Castle} and its current status during a war.
  * @author Serenitty, Mobius
  */
 public class MercenaryCastleWarCastleInfo extends ServerPacket
 {
 	private final Castle _castle;
 	
+	/**
+	 * Creates a new {@code MercenaryCastleWarCastleInfo} packet for a specific castle.<br>
+	 * This constructor retrieves the {@code Castle} object using the provided ID.
+	 * @param castleId The unique identifier of the castle to load.
+	 */
 	public MercenaryCastleWarCastleInfo(int castleId)
 	{
 		_castle = CastleManager.getInstance().getCastleById(castleId);
@@ -68,11 +75,11 @@ public class MercenaryCastleWarCastleInfo extends ServerPacket
 		buffer.writeInt(clan != null ? clan.getCrestLargeId() : 0); // CastleOwnerPledgeCrestDBID
 		buffer.writeSizedString(clan != null ? clan.getName() : "-"); // CastleOwnerPledgeName
 		buffer.writeSizedString(clan != null ? clan.getLeaderName() : "-"); // CastleOwnerPledgeMasterName
-		buffer.writeInt(_castle.getTaxPercent(TaxType.BUY)); // CastleTaxRate
+		buffer.writeInt(_castle.getTaxPercent(CastleTaxType.BUY)); // CastleTaxRate
 		buffer.writeLong(_castle.getTempTreasury());
 		
 		final long treasury = _castle.getTreasury();
-		buffer.writeLong((long) (treasury + (treasury * _castle.getTaxRate(TaxType.BUY)))); // TotalIncome
+		buffer.writeLong((long) (treasury + (treasury * _castle.getTaxRate(CastleTaxType.BUY)))); // TotalIncome
 		
 		final Calendar siegeDate = _castle.getSiegeDate();
 		buffer.writeInt(siegeDate != null ? (int) (siegeDate.getTimeInMillis() / 1000) : 0); // NextSiegeTime

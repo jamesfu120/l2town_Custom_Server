@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a percentage bonus to physical attack and defense stats during PvP.<br>
+ * This effect modifies the {@code Stat} values for players in combat scenarios.
  * @author Sdw
  */
 public class PvpPhysicalAttackDefenceBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code PvpPhysicalAttackDefenceBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PvpPhysicalAttackDefenceBonus(StatSet params)
 	{
 		super(params, Stat.PVP_PHYSICAL_ATTACK_DEFENCE);

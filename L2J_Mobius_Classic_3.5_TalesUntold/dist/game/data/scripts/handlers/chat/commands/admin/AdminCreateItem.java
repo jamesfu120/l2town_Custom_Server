@@ -38,8 +38,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAdenaInvenCount;
 import org.l2jmobius.gameserver.network.serverpackets.GMViewItemList;
 
 /**
- * This class handles following admin commands: - itemcreate = show menu - create_item <id> [num] = creates num items with respective id, if num is not specified, assumes 1.
- * @version $Revision: 1.2.2.2.2.3 $ $Date: 2005/04/11 10:06:06 $
+ * Handles administrative commands for creating items in the game world.<br>
+ * It processes {@code itemcreate} to display a menu and {@code create_item <id> [num]} to spawn specific quantities of an item.<br>
+ * If no quantity is provided, it defaults to {@code 1}.
  */
 public class AdminCreateItem implements IAdminCommandHandler
 {
@@ -54,6 +55,13 @@ public class AdminCreateItem implements IAdminCommandHandler
 		"admin_use_item"
 	};
 	
+	/**
+	 * Processes administrative commands related to item creation and manipulation.<br>
+	 * It handles actions like creating items, giving items to targets, and deleting objects.
+	 * @param command The string content of the command sent by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -210,17 +218,18 @@ public class AdminCreateItem implements IAdminCommandHandler
 				return false;
 			}
 			
+			final String templateName = template.getName();
 			for (Player onlinePlayer : World.getPlayers())
 			{
 				if ((activeChar != onlinePlayer) && onlinePlayer.isOnline() && ((onlinePlayer.getClient() != null) && !onlinePlayer.getClient().isDetached()))
 				{
 					onlinePlayer.getInventory().addItem(ItemProcessType.REWARD, idval, numval, onlinePlayer, activeChar);
-					onlinePlayer.sendMessage("Admin spawned " + numval + " " + template.getName() + " in your inventory.");
+					onlinePlayer.sendMessage("Admin spawned " + numval + " " + templateName + " in your inventory.");
 					counter++;
 				}
 			}
 			
-			activeChar.sendMessage(counter + " players rewarded with " + template.getName());
+			activeChar.sendMessage(counter + " players rewarded with " + templateName);
 		}
 		else if (command.startsWith("admin_delete_item"))
 		{
@@ -311,12 +320,26 @@ public class AdminCreateItem implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return a {@code String[]} containing all registered commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Creates a specific amount of an item for a player.<br>
+	 * Validates if the item exists and if it can be stacked.<br>
+	 * Sends confirmation messages to both players involved.
+	 * @param activeChar The admin player executing the command.
+	 * @param target The player who will receive the items.
+	 * @param id The unique identifier of the item template.
+	 * @param num The quantity of items to create.
+	 */
 	private void createItem(Player activeChar, Player target, int id, long num)
 	{
 		final ItemTemplate template = ItemData.getInstance().getTemplate(id);
@@ -344,6 +367,15 @@ public class AdminCreateItem implements IAdminCommandHandler
 		target.sendPacket(new ExAdenaInvenCount(target));
 	}
 	
+	/**
+	 * Creates a specific amount of an item for a player.<br>
+	 * This method also handles applying an enchantment level if applicable.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param target The {@code Player} who will receive the items.
+	 * @param id The unique identifier of the item template.
+	 * @param num The quantity of items to create.
+	 * @param enchant The enchantment level to apply to the new item.
+	 */
 	private void createItem(Player activeChar, Player target, int id, long num, int enchant)
 	{
 		final ItemTemplate template = ItemData.getInstance().getTemplate(id);
@@ -380,6 +412,12 @@ public class AdminCreateItem implements IAdminCommandHandler
 		target.sendPacket(new ExAdenaInvenCount(target));
 	}
 	
+	/**
+	 * Determines the maximum possible enchantment level for a specific item.<br>
+	 * It checks if the item is a weapon, accessory, or armor to find the correct limit.
+	 * @param itemInstance The {@code Item} instance to check.
+	 * @return The maximum enchantment level as an {@code int}.
+	 */
 	public int getMaxEnchant(Item itemInstance)
 	{
 		if (itemInstance.isWeapon())
@@ -396,6 +434,13 @@ public class AdminCreateItem implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the unique ID for a specific currency based on its name.<br>
+	 * This method maps common coin names to their corresponding internal IDs.<br>
+	 * It returns 0 if the provided name does not match any known currency.
+	 * @param name The name of the coin to look up.
+	 * @return The integer ID of the coin, or 0 if not found.
+	 */
 	private int getCoinId(String name)
 	{
 		int id;

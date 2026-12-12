@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.OnDailyReset;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * Legend's Mark event AI.
+ * Handles the artificial intelligence for the {@code LegendsMark} event.<br>
+ * This class manages the behavior and logic of the event's NPCs.
  * @author Manax
  */
 public class LegendsMark extends LongTimeEvent
@@ -197,14 +198,28 @@ public class LegendsMark extends LongTimeEvent
 	private static final int DROP_MAX = 1;
 	private static final double CHANCE = 1.5;
 	
+	/**
+	 * Private constructor for the {@code LegendsMark} class.<br>
+	 * This constructor initializes the event data.<br>
+	 * It registers the required NPCs and monster IDs.
+	 */
 	private LegendsMark()
 	{
 		addStartNpc(DREAMER);
 		addFirstTalkId(DREAMER);
 		addTalkId(DREAMER);
 		addKillId(MONSTERS);
+		addVariableToClear(PROPHECY_FRAGMENTS_DROP_COUNT_VAR);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code LegendsMark} system.<br>
+	 * This method processes different event types like HTML messages or item rewards.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity interacting with the event.
+	 * @return A {@code String} containing HTML text if applicable, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -233,12 +248,27 @@ public class LegendsMark extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * It generates a specific HTML file path based on the NPC's ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method rewards the {@code Player} with items based on specific conditions.<br>
+	 * It checks if the player meets the required level and daily drop limits.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -253,6 +283,12 @@ public class LegendsMark extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the daily reset logic for the event.<br>
+	 * This method clears the drop count variables for both online and offline players.<br>
+	 * It checks if the current time is within the valid event period before proceeding.
+	 * @param event The {@code OnDailyReset} event object.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -283,6 +319,11 @@ public class LegendsMark extends LongTimeEvent
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code LegendsMark} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LegendsMark();

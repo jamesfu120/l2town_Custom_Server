@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Mercenary and Mercenary Captain teleport AI.
+ * Handles the teleportation logic for {@code Mercenary} and {@code MercenaryCaptain} NPCs.<br>
+ * This script manages how these entities move between specific locations in Dragon Valley.
  * @author Gigi
  */
 public class MercenaryTeleport extends Script
@@ -58,25 +59,49 @@ public class MercenaryTeleport extends Script
 		LOCATIONS.put("WhirlingVortexJunction", new Location(102278, 113038, -3720));
 	}
 	
+	/**
+	 * Initializes the teleport script with required NPC IDs.<br>
+	 * Registers starting NPCs and first talk identifiers for the {@code MercenaryTeleport} class.
+	 */
 	private MercenaryTeleport()
 	{
 		addStartNpc(NAMO, MERCENARY, MERCENARY_CAPTAIN);
 		addFirstTalkId(NAMO, MERCENARY, MERCENARY_CAPTAIN);
 	}
 	
+	/**
+	 * Handles specific events for the mercenary teleport script.<br>
+	 * Teleports the {@code Player} to a location based on the provided event name.
+	 * @param event The key used to look up the destination location in the map.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} who will be teleported.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		player.teleToLocation(LOCATIONS.get(event), true);
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It returns the filename of the specific NPC's dialogue script.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code MercenaryTeleport} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MercenaryTeleport();

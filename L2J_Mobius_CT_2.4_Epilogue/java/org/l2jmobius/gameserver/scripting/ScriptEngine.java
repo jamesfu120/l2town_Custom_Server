@@ -46,6 +46,8 @@ import org.l2jmobius.gameserver.config.ServerConfig;
 import org.l2jmobius.gameserver.scripting.engine.ScriptExecutor;
 
 /**
+ * This class manages the loading and execution of game scripts.<br>
+ * It parses script files from the filesystem and provides them to the {@code ScriptExecutor}.
  * @author Mobius
  */
 public class ScriptEngine implements IXmlReader
@@ -55,16 +57,27 @@ public class ScriptEngine implements IXmlReader
 	public static final Path SCRIPT_FOLDER = ServerConfig.SCRIPT_ROOT.toPath();
 	public static final Path MASTER_HANDLER_FILE = Paths.get(SCRIPT_FOLDER.toString(), "handlers", "MasterHandler.java");
 	public static final Path EFFECT_MASTER_HANDLER_FILE = Paths.get(SCRIPT_FOLDER.toString(), "handlers", "EffectMasterHandler.java");
+	public static final Path SKILL_CONDITION_HANDLER_FILE = Paths.get(SCRIPT_FOLDER.toString(), "handlers", "SkillConditionMasterHandler.java");
 	
 	private static final ScriptExecutor SCRIPT_EXECUTOR = new ScriptExecutor();
 	private static final Set<String> EXCLUSIONS = new HashSet<>();
 	
+	/**
+	 * Initializes a new instance of the {@code ScriptEngine}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the engine to read scripts from the server configuration.
+	 */
 	protected ScriptEngine()
 	{
 		// Load Scripts.xml
 		load();
 	}
 	
+	/**
+	 * Loads the script configuration from the server files.<br>
+	 * This method clears existing exclusions and parses {@code config/Scripts.xml}.<br>
+	 * It logs the total number of excluded files to the logger.
+	 */
 	@Override
 	public void load()
 	{
@@ -73,6 +86,13 @@ public class ScriptEngine implements IXmlReader
 		LOGGER.info("Loaded " + EXCLUSIONS.size() + " files to exclude.");
 	}
 	
+	/**
+	 * Parses an XML document to identify files that should be excluded from the script engine.<br>
+	 * This method reads exclusion rules and applies them to the files in the {@code SCRIPT_FOLDER}.<br>
+	 * It handles nested include paths to determine which scripts are skipped during loading.
+	 * @param document The {@code Document} object containing the XML configuration.
+	 * @param file The {@code File} associated with the current parsing operation.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -136,6 +156,13 @@ public class ScriptEngine implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Recursively scans a directory to find script files.<br>
+	 * It adds all {@code .java} files to the provided list.<br>
+	 * Files listed in {@code EXCLUSIONS} are ignored.
+	 * @param dir The root directory to start scanning from.
+	 * @param files The list where discovered file paths will be added.
+	 */
 	private void processDirectory(File dir, List<Path> files)
 	{
 		for (File file : dir.listFiles())
@@ -155,6 +182,13 @@ public class ScriptEngine implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Executes a script from the specified file path.<br>
+	 * This method resolves the path and checks if it exists before running.<br>
+	 * If an error occurs during execution, it logs the stack trace and throws an exception.
+	 * @param sourceFiles The {@code Path} to the script file to be executed.
+	 * @throws Exception If the file is missing or if the script fails to run.
+	 */
 	public void executeScript(Path sourceFiles) throws Exception
 	{
 		Path path = sourceFiles;
@@ -186,6 +220,12 @@ public class ScriptEngine implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Executes all scripts located in the script folder.<br>
+	 * This method checks if quests are enabled before starting.<br>
+	 * It logs a warning for any script that fails to execute.
+	 * @throws Exception If an error occurs during the script execution process.
+	 */
 	public void executeScriptList() throws Exception
 	{
 		if (DevelopmentConfig.NO_QUESTS)
@@ -199,15 +239,28 @@ public class ScriptEngine implements IXmlReader
 		final Map<Path, Throwable> invokationErrors = SCRIPT_EXECUTOR.executeScripts(files);
 		for (Entry<Path, Throwable> entry : invokationErrors.entrySet())
 		{
-			LOGGER.warning(getClass().getSimpleName() + ": " + entry.getKey() + " failed execution! " + entry.getValue().getMessage());
+			// Reflection wraps script errors in InvocationTargetException, which has no message, so log the cause.
+			final Throwable error = entry.getValue();
+			final Throwable cause = (error.getCause() != null) ? error.getCause() : error;
+			LOGGER.warning(getClass().getSimpleName() + ": " + entry.getKey() + " failed execution! " + TraceUtil.getStackTrace(cause));
 		}
 	}
 	
+	/**
+	 * Retrieves the path of the script currently being processed.<br>
+	 * This method queries the {@code ScriptExecutor} for the active file.
+	 * @return The {@code Path} of the current loading script.
+	 */
 	public Path getCurrentLoadingScript()
 	{
 		return SCRIPT_EXECUTOR.getCurrentExecutingScript();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code ScriptEngine}.<br>
+	 * Use this method to access the global script engine.
+	 * @return The active {@code ScriptEngine} instance.
+	 */
 	public static ScriptEngine getInstance()
 	{
 		return SingletonHolder.INSTANCE;

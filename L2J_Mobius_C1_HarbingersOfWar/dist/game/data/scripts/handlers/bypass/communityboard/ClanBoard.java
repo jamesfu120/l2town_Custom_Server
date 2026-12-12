@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
+import org.l2jmobius.gameserver.communitybbs.BB.Forum;
+import org.l2jmobius.gameserver.communitybbs.Manager.TopicBBSManager;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
@@ -34,7 +36,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
- * Clan board.
+ * Handles the logic for the clan community board.<br>
+ * This class allows players to interact with and write messages on a specific board associated with a {@code Clan}.
  * @author Zoey76, Skache
  */
 public class ClanBoard implements IWriteBoardHandler
@@ -47,12 +50,24 @@ public class ClanBoard implements IWriteBoardHandler
 		"_bbsclan_clanhome"
 	};
 	
+	/**
+	 * Retrieves the list of supported commands.<br>
+	 * This method returns all valid command strings for this board.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * Processes bypass commands related to the clan board.<br>
+	 * It handles listing clans, viewing clan homes, and managing notices.
+	 * @param command The string command sent by the player.
+	 * @param player The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was processed successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -100,7 +115,17 @@ public class ClanBoard implements IWriteBoardHandler
 			{
 				try
 				{
-					clanHome(player, Integer.parseInt(command.split(";")[1]));
+					final String[] params = command.split(";");
+					final int clanId = Integer.parseInt(params[1]);
+					// Only members reach the boards of their own clan.
+					if ((params.length > 2) && (player.getClanId() == clanId) && (params[2].equals("announce") || params[2].equals("cbb")))
+					{
+						showClanBoard(player, params[2]);
+					}
+					else
+					{
+						clanHome(player, clanId);
+					}
 				}
 				catch (Exception e)
 				{
@@ -153,6 +178,14 @@ public class ClanBoard implements IWriteBoardHandler
 		return true;
 	}
 	
+	/**
+	 * Displays the clan notice interface to a specific player.<br>
+	 * It checks if the clan level is sufficient to have communities.<br>
+	 * If the player is the leader, it allows them to edit the notice.<br>
+	 * Otherwise, it displays the current notice for viewing.
+	 * @param player The {@code Player} who is viewing the notice.
+	 * @param clanId The unique identifier of the clan.
+	 */
 	private void clanNotice(Player player, int clanId)
 	{
 		final Clan cl = ClanTable.getInstance().getClan(clanId);
@@ -196,7 +229,7 @@ public class ClanBoard implements IWriteBoardHandler
 					}
 					else
 					{
-						html.append("<tr><td fixwidth=610> Clan Notice Function:&nbsp;&nbsp;<a action=\"bypass _bbsclan_clannotice_enable\">&$227;</a>&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&$228;");
+						html.append("<tr><td fixwidth=610> Clan Notice Function:&nbsp;&nbsp;<a action=\"bypass _bbsclan_clannotice_enable\">&$227;</a>&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;$228;");
 					}
 					
 					html.append("</td></tr></table><img src=\"L2UI.Squaregray\" width=\"610\" height=\"1\"><br> <br><table width=610 border=0 cellspacing=2 cellpadding=0><tr><td>Edit Notice: </td></tr><tr><td height=5></td></tr><tr><td><MultiEdit var =\"Content\" width=610 height=100></td></tr></table><br><table width=610 border=0 cellspacing=0 cellpadding=0><tr><td height=5></td></tr><tr><td align=center FIXWIDTH=65><button value=\"&$140;\" action=\"Write Notice Set _ Content Content Content\" back=\"L2UI.pledgeButten1\" width=65 height=20 fore=\"L2UI.pledgeButten1\" ></td><td align=center FIXWIDTH=45></td><td align=center FIXWIDTH=500></td></tr></table></center></body></html>");
@@ -217,6 +250,13 @@ public class ClanBoard implements IWriteBoardHandler
 		}
 	}
 	
+	/**
+	 * Displays a paginated list of clans to the player.<br>
+	 * This method generates an HTML table containing clan details based on the provided page index.<br>
+	 * It handles navigation buttons and sends the final message via {@code CommunityBoardHandler}.
+	 * @param player The {@code Player} who will receive the clan list.
+	 * @param indexValue The page number to display.
+	 */
 	private void clanList(Player player, int indexValue)
 	{
 		int index = indexValue;
@@ -227,7 +267,7 @@ public class ClanBoard implements IWriteBoardHandler
 		
 		final StringBuilder html = new StringBuilder(2048);
 		html.append("<html><body><br><center><table><tr><td FIXWIDTH=15>&nbsp;</td><td width=630 height=30 align=left><a action=\"bypass _bbshome\">Home</a>&nbsp;>&nbsp;Clan Community</td></tr></table>");
-		html.append("<table border=0 cellspacing=0 cellpadding=0 width=625 bgcolor=222222>");
+		html.append("<table border=0 cellspacing=0 cellpadding=0 width=625>");
 		html.append("<tr><td height=10></td></tr>");
 		html.append("<tr><td fixWIDTH=5></td><td fixWIDTH=630>");
 		
@@ -324,17 +364,31 @@ public class ClanBoard implements IWriteBoardHandler
 		CommunityBoardHandler.separateAndSend(html.toString(), player);
 	}
 	
+	/**
+	 * Teleports the {@code Player} to their clan home.<br>
+	 * This method retrieves the current clan ID from the {@code Player}.<br>
+	 * It then calls the overloaded {@code clanHome} method with that ID.
+	 * @param player The {@code Player} who will be teleported.
+	 */
 	private void clanHome(Player player)
 	{
 		clanHome(player, player.getClan().getId());
 	}
 	
+	/**
+	 * Displays the home page for a specific clan.<br>
+	 * It checks if the clan exists and meets the minimum level requirement.<br>
+	 * If requirements are met, it sends an HTML layout with clan details to the player.
+	 * @param player The {@code Player} who is viewing the board.
+	 * @param clanId The unique identifier of the {@code Clan}.
+	 */
 	private void clanHome(Player player, int clanId)
 	{
 		final Clan cl = ClanTable.getInstance().getClan(clanId);
 		if (cl != null)
 		{
-			if (cl.getLevel() < 2)
+			final int clanLevel = cl.getLevel();
+			if (clanLevel < 2)
 			{
 				player.sendMessage("There are no communities in my clan. Clan communities are allowed for clans with skill levels of 2 and higher.");
 				onCommand("_bbsclan_clanlist", player);
@@ -350,8 +404,8 @@ public class ClanBoard implements IWriteBoardHandler
 				html.append("<tr><td height=10></td></tr>");
 				html.append("<tr><td fixWIDTH=5></td><td fixwidth=630>");
 				
-				// Show the buttons only if the player is the clan leader.
-				if (player.getObjectId() == cl.getLeaderId())
+				// Clan members reach the clan boards, only the clan leader the management links.
+				if (player.getClanId() == clanId)
 				{
 					html.append("<a action=\"bypass _bbsclan_clanhome;");
 					html.append(clanId);
@@ -359,6 +413,14 @@ public class ClanBoard implements IWriteBoardHandler
 					html.append("<a action=\"bypass _bbsclan_clanhome;");
 					html.append(clanId);
 					html.append(";cbb\">[Clan Bulletin Board]</a>&nbsp;&nbsp;");
+				}
+				else
+				{
+					html.append("<img src=\"L2UI.SquareBlank\" width=\"0\" height=\"0\">&nbsp;&nbsp;");
+				}
+				
+				if (player.getObjectId() == cl.getLeaderId())
+				{
 					html.append("<a action=\"bypass _bbsclan_clanhome;");
 					html.append(clanId);
 					html.append(";cbb\">[Clan Management]</a>&nbsp;&nbsp;");
@@ -366,10 +428,6 @@ public class ClanBoard implements IWriteBoardHandler
 					html.append("<a action=\"bypass _bbsclan_clannotice_edit;");
 					html.append(clanId);
 					html.append(";cnotice\">[Clan Notice]</a>&nbsp;&nbsp;");
-				}
-				else
-				{
-					html.append("<img src=\"L2UI.SquareBlank\" width=\"0\" height=\"0\">&nbsp;&nbsp;");
 				}
 				
 				html.append("</td><td fixWIDTH=5></td></tr>");
@@ -383,7 +441,7 @@ public class ClanBoard implements IWriteBoardHandler
 				html.append("</td></tr>");
 				html.append("<tr><td height=7></td></tr>");
 				html.append("<tr><td fixWIDTH=100 align=left>CLAN LEVEL</td><td fixWIDTH=195 align=left height=16>");
-				html.append(cl.getLevel());
+				html.append(clanLevel);
 				html.append("</td></tr>");
 				html.append("<tr><td height=7></td></tr>");
 				html.append("<tr><td fixWIDTH=100 align=left>CLAN MEMBERS</td><td fixWIDTH=195 align=left height=16>");
@@ -395,7 +453,8 @@ public class ClanBoard implements IWriteBoardHandler
 				html.append("</td></tr>");
 				html.append("<tr><td height=7></td></tr>");
 				html.append("<tr><td fixWIDTH=100 align=left>ALLIANCE</td><td fixWIDTH=195 align=left height=16>");
-				html.append((cl.getAllyName() != null) ? cl.getAllyName() : "");
+				final String allyName = cl.getAllyName();
+				html.append((allyName != null) ? allyName : "");
 				html.append("</td></tr></table></td><td fixWIDTH=5></td></tr>");
 				html.append("<tr><td height=10></td></tr></table>");
 				html.append("<img src=\"L2UI.squareblank\" width=\"1\" height=\"5\"><img src=\"L2UI.squaregray\" width=\"610\" height=\"1\"><br></center><br> <br></body></html>");
@@ -404,6 +463,32 @@ public class ClanBoard implements IWriteBoardHandler
 		}
 	}
 	
+	/**
+	 * Shows the announcement or free board of the {@code Player} clan.
+	 * @param player The {@code Player} who opened the board.
+	 * @param type {@code announce} for the announcement board, {@code cbb} for the free board.
+	 */
+	private void showClanBoard(Player player, String type)
+	{
+		final Clan clan = player.getClan();
+		final Forum forum = (clan == null) ? null : clan.getBoard(type.equals("announce") ? Clan.ANNOUNCEMENT_BOARD : Clan.FREE_BOARD);
+		if (forum == null)
+		{
+			clanHome(player);
+			return;
+		}
+		
+		TopicBBSManager.getInstance().parsecmd("_bbstopics;read;" + forum.getID(), player);
+	}
+	
+	/**
+	 * This method handles the logic for searching clans.<br>
+	 * It filters clans based on the provided criteria.<br>
+	 * It then generates and sends an HTML response to the {@code Player}.
+	 * @param player The {@code Player} who is performing the search.
+	 * @param searchType The type of search to perform.
+	 * @param searchKeyword The keyword used to filter the results.
+	 */
 	private void clanSearch(Player player, String searchType, String searchKeyword)
 	{
 		List<Clan> clans = filterClans(searchType, searchKeyword);
@@ -411,6 +496,13 @@ public class ClanBoard implements IWriteBoardHandler
 		CommunityBoardHandler.separateAndSend(html.toString(), player);
 	}
 	
+	/**
+	 * Filters the list of available clans based on specific criteria.<br>
+	 * It checks for matches in clan names or leader names.
+	 * @param searchType The category used to filter the results.
+	 * @param searchKeyword The text string to look for within the chosen category.
+	 * @return A {@code List} of {@code Clan} objects that match the search criteria.
+	 */
 	private List<Clan> filterClans(String searchType, String searchKeyword)
 	{
 		List<Clan> clans = new ArrayList<>();
@@ -448,6 +540,16 @@ public class ClanBoard implements IWriteBoardHandler
 		return clans;
 	}
 	
+	/**
+	 * Generates the HTML content for the clan search results page.<br>
+	 * It builds a table displaying information about clans based on the provided list.<br>
+	 * If no clans are found, it displays a message indicating that no matches were found.
+	 * @param player The {@code Player} who is performing the search.
+	 * @param clans A {@code List} of {@code Clan} objects to be displayed in the results.
+	 * @param searchType The type of search being performed, such as "Clan Name" or "Clan Ruler".
+	 * @param searchKeyword The specific text used to filter the clans.
+	 * @return A {@code StringBuilder} containing the complete HTML string.
+	 */
 	private StringBuilder generateSearchHtml(Player player, List<Clan> clans, String searchType, String searchKeyword)
 	{
 		StringBuilder html = new StringBuilder(2048);
@@ -458,7 +560,8 @@ public class ClanBoard implements IWriteBoardHandler
 			html.append("&nbsp;&gt; <a action=\"bypass _bbsclan_clanlist\"> Search </a>");
 		}
 		html.append("</td></tr></table><table border=0 cellspacing=0 cellpadding=0 width=625 bgcolor=222222><tr><td height=10></td></tr><tr><td fixWIDTH=5></td><td fixWIDTH=630><a action=\"bypass _bbsclan_clanhome;");
-		html.append(player.getClan() != null ? player.getClan().getId() : 0);
+		Clan myClan = player.getClan();
+		html.append(myClan != null ? myClan.getId() : 0);
 		html.append("\">[GO TO MY CLAN]</a>&nbsp;&nbsp;</td><td fixWIDTH=5></td></tr><tr><td height=10></td></tr></table><br><table border=0 cellspacing=0 cellpadding=2 bgcolor=222222 width=625><tr><td FIXWIDTH=5></td><td FIXWIDTH=200 align=center>CLAN NAME</td><td FIXWIDTH=200 align=center>CLAN LEADER</td><td FIXWIDTH=100 align=center>CLAN LEVEL</td><td FIXWIDTH=100 align=center>CLAN MEMBERS</td><td FIXWIDTH=5></td></tr></table><img src=\"L2UI.Squareblank\" width=\"1\" height=\"5\">");
 		
 		if (!clans.isEmpty())
@@ -492,6 +595,15 @@ public class ClanBoard implements IWriteBoardHandler
 		return html;
 	}
 	
+	/**
+	 * Generates the HTML content for a clan mail message.<br>
+	 * This method builds a formatted table with input fields for the title and content.<br>
+	 * It includes navigation links and buttons to send or list clans.
+	 * @param player The {@code Player} who is viewing the mail interface.
+	 * @param clanId The unique identifier of the target clan.
+	 * @param clanName The display name of the target clan.
+	 * @return A {@code String} containing the full HTML body for the mail window.
+	 */
 	public String generateClanMailHtml(Player player, int clanId, String clanName)
 	{
 		StringBuilder html = new StringBuilder();
@@ -538,6 +650,13 @@ public class ClanBoard implements IWriteBoardHandler
 		return html.toString();
 	}
 	
+	/**
+	 * Sends a mail to the clan leader based on the provided {@code clanId}.<br>
+	 * This method checks if the {@code Player} is the leader of the specified clan.<br>
+	 * If the requirements are met, it generates and sends the mail content.
+	 * @param player The {@code Player} who is initiating the action.
+	 * @param clanId The unique identifier for the clan.
+	 */
 	private void sendClanMail(Player player, int clanId)
 	{
 		final Clan clan = ClanTable.getInstance().getClan(clanId);
@@ -553,10 +672,29 @@ public class ClanBoard implements IWriteBoardHandler
 			return;
 		}
 		
+		// Clan mail is available from clan level 2.
+		if (clan.getLevel() < 2)
+		{
+			player.sendMessage("Clan mail can only be sent by clans of level 2 or above.");
+			clanList(player, 1);
+			return;
+		}
+		
 		String content = generateClanMailHtml(player, clanId, clan.getName());
 		CommunityBoardHandler.separateAndSend(content, player);
 	}
 	
+	/**
+	 * Processes various community board commands for the player.<br>
+	 * This method handles setting clan notices, sending clan mail, and searching for clans.
+	 * @param player The {@code Player} executing the command.
+	 * @param arg1 The first argument identifying the action type.
+	 * @param arg2 The second argument used for IDs or specific flags.
+	 * @param arg3 The third argument containing content or keywords.
+	 * @param arg4 The fourth argument for additional data like search types.
+	 * @param arg5 The fifth argument for additional data like mail subjects.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean writeCommunityBoardCommand(Player player, String arg1, String arg2, String arg3, String arg4, String arg5)
 	{
@@ -573,12 +711,13 @@ public class ClanBoard implements IWriteBoardHandler
 		}
 		else if (arg1.equalsIgnoreCase("mail"))
 		{
-			if (Integer.parseInt(arg2) != player.getClanId())
+			final int clanId = player.getClanId();
+			if (Integer.parseInt(arg2) != clanId)
 			{
 				return true;
 			}
 			
-			if (clan == null)
+			if ((clan == null) || !player.isClanLeader() || (clan.getLevel() < 2))
 			{
 				return true;
 			}
@@ -598,7 +737,7 @@ public class ClanBoard implements IWriteBoardHandler
 			}
 			
 			MailBoard.getInstance().sendMail(membersList.toString(), arg4, arg5, player);
-			clanHome(player, player.getClanId());
+			clanHome(player, clanId);
 		}
 		else if (arg1.equals("-1") && arg2.equals("0"))
 		{

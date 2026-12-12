@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.data.xml.ItemData;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 
 /**
+ * This class acts as a data container for products sold in the {@code PrimeShop}.<br>
+ * It holds the necessary information required to define and display shop items.
  * @author Mobius
  */
 public class PrimeShopProductHolder
@@ -37,6 +39,16 @@ public class PrimeShopProductHolder
 	private final int _weight;
 	private final boolean _tradable;
 	
+	/**
+	 * Creates a new {@code PrimeShopProductHolder} instance.<br>
+	 * This constructor initializes the product with basic shop data.<br>
+	 * It also fetches weight and tradability from the item template.
+	 * @param productId The unique identifier for the shop product.
+	 * @param category The category group for this product.
+	 * @param points The cost in points to purchase the item.
+	 * @param item The ID of the item being sold.
+	 * @param count The quantity of the item provided per purchase.
+	 */
 	public PrimeShopProductHolder(int productId, int category, int points, int item, int count)
 	{
 		_productId = productId;
@@ -58,36 +70,72 @@ public class PrimeShopProductHolder
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this product.<br>
+	 * This ID corresponds to the entry in the shop data.
+	 * @return The {@code int} value of the product ID.
+	 */
 	public int getProductId()
 	{
 		return _productId;
 	}
 	
+	/**
+	 * Retrieves the category of the product.<br>
+	 * This value identifies which group the item belongs to in the shop.
+	 * @return The integer ID representing the product category.
+	 */
 	public int getCategory()
 	{
 		return _category;
 	}
 	
+	/**
+	 * Retrieves the cost of the product.<br>
+	 * This value represents the points required to purchase the item.
+	 * @return The price of the product as an {@code int}.
+	 */
 	public int getPrice()
 	{
 		return _points;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item. <br>
+	 * This ID corresponds to the {@code ItemTemplate}.
+	 * @return The integer ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the total number of items for this product.<br>
+	 * This value corresponds to the {@code _count} field.
+	 * @return The quantity of items available in this product.
+	 */
 	public int getItemCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the weight of the item.<br>
+	 * This value is stored in the {@code PrimeShopProductHolder} instance.
+	 * @return The weight as an {@code int}.
+	 */
 	public int getItemWeight()
 	{
 		return _weight;
 	}
 	
+	/**
+	 * Checks if the product can be traded.<br>
+	 * Returns {@code true} if trading is allowed.<br>
+	 * Returns {@code false} if trading is restricted.
+	 * @return The trade status of the product.
+	 */
 	public boolean isTradable()
 	{
 		return _tradable;

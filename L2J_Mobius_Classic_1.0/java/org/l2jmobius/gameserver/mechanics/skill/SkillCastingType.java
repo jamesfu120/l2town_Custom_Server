@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill;
 
 /**
+ * Defines the different types of casting mechanics for skills.<br>
+ * This enum is used to determine how a skill is executed by the game engine.
  * @author Nik
  */
 public enum SkillCastingType
@@ -30,11 +32,21 @@ public enum SkillCastingType
 	
 	private final int _clientBarId;
 	
+	/**
+	 * Creates a new {@code SkillCastingType} instance.<br>
+	 * This constructor sets the internal ID used by the client.
+	 * @param clientBarId The unique identifier for the casting bar.
+	 */
 	SkillCastingType(int clientBarId)
 	{
 		_clientBarId = clientBarId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the client bar.<br>
+	 * This value is used to determine which UI element displays the skill progress.
+	 * @return The {@code int} value of the client bar ID.
+	 */
 	public int getClientBarId()
 	{
 		return _clientBarId;

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.collection.ExCollectionFavoriteList;
 
 /**
+ * This packet is sent by the client to request the list of favorite collections.<br>
+ * It allows the player to view their saved collection preferences.
  * @author Berezkin Nikolay
  */
 public class RequestCollectionFavoriteList extends ClientPacket

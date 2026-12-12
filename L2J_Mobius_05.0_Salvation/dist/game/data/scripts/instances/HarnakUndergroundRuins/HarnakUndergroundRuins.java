@@ -42,7 +42,8 @@ import org.l2jmobius.gameserver.util.StatSet;
 import quests.Q10338_SeizeYourDestiny.Q10338_SeizeYourDestiny;
 
 /**
- * Harnak Underground Ruins Instance Zone.
+ * Defines the logic and behavior for the {@code HarnakUndergroundRuins} instance zone.<br>
+ * This class handles all script events, NPC interactions, and quest progression within this specific area.
  * @author Sdw
  */
 public class HarnakUndergroundRuins extends InstanceScript
@@ -95,6 +96,11 @@ public class HarnakUndergroundRuins extends InstanceScript
 		MOB_CATEGORY.put(CategoryType.HEALER_CATEGORY, WEISS_ELE);
 	}
 	
+	/**
+	 * Initializes the {@code HarnakUndergroundRuins} instance script.<br>
+	 * This constructor sets up required NPCs and zone behaviors.<br>
+	 * It registers specific IDs for kills, attacks, and visibility.
+	 */
 	public HarnakUndergroundRuins()
 	{
 		super(TEMPLATE_ID);
@@ -107,6 +113,13 @@ public class HarnakUndergroundRuins extends InstanceScript
 		addStartNpc(HADEL);
 	}
 	
+	/**
+	 * Handles the entry, the guard speeches and the seal control device of the Harnak Underground Ruins instance.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the current event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return A {@code String} representing the result of the event processing.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -115,36 +128,6 @@ public class HarnakUndergroundRuins extends InstanceScript
 			case "enter_instance":
 			{
 				enterInstance(player, npc, TEMPLATE_ID);
-				break;
-			}
-			case "message1":
-			{
-				showOnScreenMsg(player, NpcStringId.AN_INTRUDER_INTERESTING, ExShowScreenMessage.TOP_CENTER, 5000);
-				break;
-			}
-			case "message2":
-			{
-				showOnScreenMsg(player, NpcStringId.PROVE_YOUR_WORTH, ExShowScreenMessage.TOP_CENTER, 5000);
-				break;
-			}
-			case "message3":
-			{
-				showOnScreenMsg(player, NpcStringId.ONLY_THOSE_STRONG_ENOUGH_SHALL_PROCEED, ExShowScreenMessage.TOP_CENTER, 5000);
-				break;
-			}
-			case "message4":
-			{
-				showOnScreenMsg(player, NpcStringId.THOUGH_SMALL_THIS_POWER_WILL_HELP_YOU_GREATLY, ExShowScreenMessage.TOP_CENTER, 5000);
-				break;
-			}
-			case "message5":
-			{
-				showOnScreenMsg(player, NpcStringId.ARE_YOU_STRONG_OR_WEAK_OF_THE_LIGHT_OR_DARKNESS, ExShowScreenMessage.TOP_CENTER, 5000);
-				break;
-			}
-			case "message6":
-			{
-				showOnScreenMsg(player, NpcStringId.ONLY_THOSE_OF_LIGHT_MAY_PASS_OTHERS_MUST_PROVE_THEIR_STRENGTH, ExShowScreenMessage.TOP_CENTER, 5000);
 				break;
 			}
 			case "razkan_say":
@@ -187,6 +170,78 @@ public class HarnakUndergroundRuins extends InstanceScript
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DIE_TRAITOR);
 				break;
 			}
+			case "activate_seal":
+			{
+				final Instance world = player.getInstanceWorld();
+				if ((world != null) && npc.isScriptValue(0))
+				{
+					npc.setScriptValue(1);
+					
+					final int enabledSeal = world.getParameters().getInt("enabledSeal", 0) + 1;
+					world.setParameter("enabledSeal", enabledSeal);
+					if (enabledSeal == 2)
+					{
+						final QuestState qs = player.getQuestState(Q10338_SeizeYourDestiny.class.getSimpleName());
+						if ((qs != null) && qs.isCond(2))
+						{
+							qs.setCond(3, true);
+						}
+						
+						cancelScriptTimer("fail_instance", player);
+						world.removeNpcs();
+						playMovie(player, Movie.SC_AWAKENING_BOSS_ENDING_A);
+						startScriptTimer("spawn_hermuncus", 25050, npc, player);
+					}
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Harnak Underground Ruins instance.<br>
+	 * It manages NPC spawning, dialogue messages, and quest logic based on the timer name.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} that owns the timer.
+	 * @param player The {@code Player} associated with this action.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "message1":
+			{
+				showOnScreenMsg(player, NpcStringId.AN_INTRUDER_INTERESTING, ExShowScreenMessage.TOP_CENTER, 5000);
+				break;
+			}
+			case "message2":
+			{
+				showOnScreenMsg(player, NpcStringId.PROVE_YOUR_WORTH, ExShowScreenMessage.TOP_CENTER, 5000);
+				break;
+			}
+			case "message3":
+			{
+				showOnScreenMsg(player, NpcStringId.ONLY_THOSE_STRONG_ENOUGH_SHALL_PROCEED, ExShowScreenMessage.TOP_CENTER, 5000);
+				break;
+			}
+			case "message4":
+			{
+				showOnScreenMsg(player, NpcStringId.THOUGH_SMALL_THIS_POWER_WILL_HELP_YOU_GREATLY, ExShowScreenMessage.TOP_CENTER, 5000);
+				break;
+			}
+			case "message5":
+			{
+				showOnScreenMsg(player, NpcStringId.ARE_YOU_STRONG_OR_WEAK_OF_THE_LIGHT_OR_DARKNESS, ExShowScreenMessage.TOP_CENTER, 5000);
+				break;
+			}
+			case "message6":
+			{
+				showOnScreenMsg(player, NpcStringId.ONLY_THOSE_OF_LIGHT_MAY_PASS_OTHERS_MUST_PROVE_THEIR_STRENGTH, ExShowScreenMessage.TOP_CENTER, 5000);
+				break;
+			}
 			case "spawn_npc1":
 			{
 				final Instance world = player.getInstanceWorld();
@@ -219,7 +274,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 					if (powerSource != null)
 					{
 						powerSource.setTarget(player);
-						startQuestTimer("cast_light_heal", 3000, powerSource, player);
+						startScriptTimer("cast_light_heal", 3000, powerSource, player);
 					}
 				}
 				break;
@@ -281,7 +336,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 					for (Npc n : npcs)
 					{
 						n.setTarget(player);
-						startQuestTimer("cast_defense_maximum", 1, n, player);
+						startScriptTimer("cast_defense_maximum", 1, n, player);
 					}
 					
 					world.setParameter("wave", 3);
@@ -301,7 +356,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 						world.setParameter("defenseCounter", defenseCounter);
 						if (defenseCounter < 3)
 						{
-							startQuestTimer("cast_defense_maximum", 60000, npc, player);
+							startScriptTimer("cast_defense_maximum", 60000, npc, player);
 						}
 						else
 						{
@@ -310,7 +365,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 					}
 					else
 					{
-						startQuestTimer("cast_defense_maximum", 1, npc, player);
+						startScriptTimer("cast_defense_maximum", 1, npc, player);
 					}
 				}
 				break;
@@ -327,7 +382,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 							npc.doCast(LIGHT_HEAL.getSkill());
 						}
 						
-						startQuestTimer("cast_light_heal", 3000, npc, player);
+						startScriptTimer("cast_light_heal", 3000, npc, player);
 					}
 				}
 				break;
@@ -339,7 +394,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 				{
 					world.removeNpcs();
 					playMovie(player, Movie.SC_AWAKENING_BOSS_ENDING_B);
-					startQuestTimer("exit", 13500, npc, player);
+					startScriptTimer("exit", 13500, npc, player);
 				}
 				break;
 			}
@@ -364,32 +419,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 					for (Npc n : npcs)
 					{
 						n.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DISABLE_DEVICE_WILL_GO_OUT_OF_CONTROL_IN_1_MINUTE);
-						startQuestTimer("seal_say", 10000, n, player);
-					}
-				}
-				break;
-			}
-			case "activate_seal":
-			{
-				final Instance world = player.getInstanceWorld();
-				if ((world != null) && npc.isScriptValue(0))
-				{
-					npc.setScriptValue(1);
-					
-					final int enabledSeal = world.getParameters().getInt("enabledSeal", 0) + 1;
-					world.setParameter("enabledSeal", enabledSeal);
-					if (enabledSeal == 2)
-					{
-						final QuestState qs = player.getQuestState(Q10338_SeizeYourDestiny.class.getSimpleName());
-						if ((qs != null) && qs.isCond(2))
-						{
-							qs.setCond(3, true);
-						}
-						
-						cancelQuestTimer("fail_instance", null, player);
-						world.removeNpcs();
-						playMovie(player, Movie.SC_AWAKENING_BOSS_ENDING_A);
-						startQuestTimer("spawn_hermuncus", 25050, npc, player);
+						startScriptTimer("seal_say", 10000, n, player);
 					}
 				}
 				break;
@@ -456,11 +486,11 @@ public class HarnakUndergroundRuins extends InstanceScript
 					
 					if (timerCount <= 4)
 					{
-						startQuestTimer("seal_say", 10000, npc, player);
+						startScriptTimer("seal_say", 10000, npc, player);
 					}
 					else if ((timerCount > 4) && (timerCount <= 9))
 					{
-						startQuestTimer("seal_say", 1000, npc, player);
+						startScriptTimer("seal_say", 1000, npc, player);
 					}
 					
 					world.setParameter("timerCount", timerCount);
@@ -487,13 +517,19 @@ public class HarnakUndergroundRuins extends InstanceScript
 				showOnScreenMsg(player, NpcStringId.I_HERMUNCUS_GIVE_MY_POWER_TO_THOSE_WHO_FIGHT_FOR_ME, ExShowScreenMessage.TOP_CENTER, 5000);
 				npc.broadcastSay(ChatType.WHISPER, NpcStringId.RECEIVE_THIS_POWER_FORM_THE_ANCIENT_GIANT);
 				npc.broadcastSay(ChatType.WHISPER, NpcStringId.USE_THIS_NEW_POWER_WHEN_THE_TIME_IS_RIGHT);
-				startQuestTimer("message4", 3000, npc, player);
+				startScriptTimer("message4", 3000, npc, player);
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages quest progression and NPC spawning based on the instance status.<br>
+	 * It checks specific NPC IDs to trigger room transitions or wave timers.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -506,7 +542,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 				{
 					if (world.getAliveNpcCount() == 0)
 					{
-						startQuestTimer("spawn_npc2", 100, npc, killer);
+						startScriptTimer("spawn_npc2", 100, npc, killer);
 						world.setStatus(1);
 					}
 					break;
@@ -552,7 +588,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 						}
 						case WEISS_ELE:
 						{
-							startQuestTimer("spawn_npc2", 100, npc, killer);
+							startScriptTimer("spawn_npc2", 100, npc, killer);
 							break;
 						}
 					}
@@ -568,12 +604,12 @@ public class HarnakUndergroundRuins extends InstanceScript
 						{
 							case 1:
 							{
-								startQuestTimer("spawn_wave2", 100, npc, killer);
+								startScriptTimer("spawn_wave2", 100, npc, killer);
 								break;
 							}
 							case 2:
 							{
-								startQuestTimer("spawn_wave3", 100, npc, killer);
+								startScriptTimer("spawn_wave3", 100, npc, killer);
 								break;
 							}
 							case 3:
@@ -589,16 +625,25 @@ public class HarnakUndergroundRuins extends InstanceScript
 				{
 					if (npc.getId() == HARNAKS_WRAITH)
 					{
-						cancelQuestTimer("fail_instance", null, killer);
+						cancelScriptTimer("fail_instance", killer);
 						world.removeNpcs();
 						playMovie(killer, Movie.SC_AWAKENING_BOSS_ENDING_A);
-						startQuestTimer("spawn_hermuncus", 25050, npc, killer);
+						startScriptTimer("spawn_hermuncus", 25050, npc, killer);
 					}
+					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Moves a specific NPC to the first room location.<br>
+	 * This method updates the NPC position and broadcasts a message.<br>
+	 * It also starts a quest timer and updates the world parameter.
+	 * @param npcId The unique identifier of the NPC to move.
+	 * @param message The {@code NpcStringId} message to broadcast.
+	 * @param world The {@code Instance} where the action occurs.
+	 */
 	private void moveNpcRoom1(int npcId, NpcStringId message, Instance world)
 	{
 		final Npc npc = world.getNpc(npcId);
@@ -606,21 +651,31 @@ public class HarnakUndergroundRuins extends InstanceScript
 		{
 			npc.getAI().setIntentionMoveTo(NPC_ROOM1_LOC);
 			npc.broadcastSay(ChatType.NPC_GENERAL, message);
-			startQuestTimer("timer", 2600, npc, null);
+			startScriptTimer("timer", 2600, npc);
 			world.setParameter("currentNpc", npcId);
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} attacks an {@code Npc}.<br>
+	 * This method checks the instance status to trigger specific events.<br>
+	 * It can display messages or cast skills based on the {@code Npc} health.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param player The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
 		final Instance world = player.getInstanceWorld();
 		if (world != null)
 		{
+			final int npcId = npc.getId();
 			if (world.isStatus(1))
 			{
 				final int currentNpc = world.getParameters().getInt("currentNpc");
-				if (npc.getId() != currentNpc)
+				if (npcId != currentNpc)
 				{
 					world.setStatus(0);
 					for (Npc n : world.getAliveNpcs())
@@ -636,65 +691,88 @@ public class HarnakUndergroundRuins extends InstanceScript
 					npc.doCast(ULTIMATE_BUFF.getSkill());
 				}
 			}
-			else if (world.isStatus(3) && (npc.getId() == HARNAKS_WRAITH))
+			else if (world.isStatus(3) && (npcId == HARNAKS_WRAITH))
 			{
 				final NpcVariables vars = npc.getVariables();
-				if (!vars.getBoolean("message1", false) && (((npc.getCurrentHp() / npc.getMaxHp()) * 100) > 80))
+				final double currentHp = npc.getCurrentHp();
+				final int maxHp = npc.getMaxHp();
+				if (!vars.getBoolean("message1", false) && (((currentHp / maxHp) * 100) > 80))
 				{
 					showOnScreenMsg(player, NpcStringId.FREE_ME_FROM_THIS_BINDING_OF_LIGHT, ExShowScreenMessage.TOP_CENTER, 5000);
 					vars.set("message1", true);
 				}
-				else if (!vars.getBoolean("message2", false) && (((npc.getCurrentHp() / npc.getMaxHp()) * 100) <= 80))
+				else if (!vars.getBoolean("message2", false) && (((currentHp / maxHp) * 100) <= 80))
 				{
 					showOnScreenMsg(player, NpcStringId.DESTROY_THE_GHOST_OF_HARNAK_THIS_CORRUPTED_CREATURE, ExShowScreenMessage.TOP_CENTER, 5000);
 					vars.set("message2", true);
 				}
-				else if (!vars.getBoolean("message3", false) && (((npc.getCurrentHp() / npc.getMaxHp()) * 100) <= 60))
+				else if (!vars.getBoolean("message3", false) && (((currentHp / maxHp) * 100) <= 60))
 				{
 					showOnScreenMsg(player, NpcStringId.FREE_ME_AND_I_PROMISE_YOU_THE_POWER_OF_GIANTS, ExShowScreenMessage.TOP_CENTER, 5000);
 					vars.set("message3", true);
 				}
-				else if (((npc.getCurrentHp() / npc.getMaxHp()) * 100) <= 50)
+				else if (((currentHp / maxHp) * 100) <= 50)
 				{
 					world.incStatus();
 					player.sendPacket(new ExSendUIEvent(player, false, false, 60, 0, NpcStringId.REMAINING_TIME));
 					showOnScreenMsg(player, NpcStringId.NO_THE_SEAL_CONTROLS_HAVE_BEEN_EXPOSED_GUARDS_PROTECT_THE_SEAL_CONTROLS, ExShowScreenMessage.TOP_CENTER, 10000);
-					startQuestTimer("spawn_npc4", 1, npc, player);
-					cancelQuestTimer("fail_instance", null, player);
-					startQuestTimer("fail_instance", 60000, null, player);
+					startScriptTimer("spawn_npc4", 1, npc, player);
+					startScriptTimer("fail_instance", 60000, player);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If it is, it starts specific quest timers for the player.<br>
+	 * A special timer is started if the {@code Npc} matches the {@code POWER_SOURCE} ID.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
 		if (creature.isPlayer())
 		{
 			final Player player = creature.asPlayer();
-			startQuestTimer("cast_release_power", 2000, npc, player);
+			startScriptTimer("cast_release_power", 2000, npc, player);
 			if (npc.getId() == POWER_SOURCE)
 			{
-				startQuestTimer("whisper_to_player", 2000, npc, player);
+				startScriptTimer("whisper_to_player", 2000, npc, player);
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} enters the instance.<br>
+	 * It triggers specific quest timers if it is the first time the player enters.
+	 * @param player The {@code Player} entering the zone.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first entry.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
 		super.onEnter(player, instance, firstEnter);
 		if (firstEnter)
 		{
-			startQuestTimer("fail_instance", 1260000, null, player);
-			startQuestTimer("message1", 2500, null, player);
-			startQuestTimer("message2", 5000, null, player);
-			startQuestTimer("message3", 8500, null, player);
-			startQuestTimer("spawn_npc1", 10000, null, player);
+			startScriptTimer("fail_instance", 1260000, player);
+			startScriptTimer("message1", 2500, player);
+			startScriptTimer("message2", 5000, player);
+			startScriptTimer("message3", 8500, player);
+			startScriptTimer("spawn_npc1", 10000, player);
 		}
 	}
 	
+	/**
+	 * Handles logic when a creature enters a specific zone.<br>
+	 * This method checks if the {@code creature} is a {@code Player}.<br>
+	 * It triggers quest timers and movies based on the {@code ZoneType}.
+	 * @param creature The entity entering the zone.
+	 * @param zone The type of zone entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -715,10 +793,10 @@ public class HarnakUndergroundRuins extends InstanceScript
 					{
 						world.incStatus();
 						
-						startQuestTimer("message2", 100, null, player);
-						startQuestTimer("message5", 2600, null, player);
-						startQuestTimer("message6", 5100, null, player);
-						startQuestTimer("spawn_wave1", 5100, null, player);
+						startScriptTimer("message2", 100, player);
+						startScriptTimer("message5", 2600, player);
+						startScriptTimer("message6", 5100, player);
+						startScriptTimer("spawn_wave1", 5100, player);
 					}
 					break;
 				}
@@ -727,7 +805,7 @@ public class HarnakUndergroundRuins extends InstanceScript
 					if (!world.getParameters().getBoolean("openingPlayed", false))
 					{
 						world.setParameter("openingPlayed", true);
-						startQuestTimer("spawn_npc3", 29950, null, player);
+						startScriptTimer("spawn_npc3", 29950, player);
 						playMovie(player, Movie.SC_AWAKENING_BOSS_OPENING);
 					}
 					break;
@@ -736,6 +814,11 @@ public class HarnakUndergroundRuins extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code HarnakUndergroundRuins} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new HarnakUndergroundRuins();

@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the grand boss related configurations.
+ * This class handles the loading of all configuration data related to grand bosses.<br>
+ * It provides access to settings used by the {@code GrandBoss} system.
  * @author Mobius
  */
 public class GrandBossConfig
@@ -56,6 +57,11 @@ public class GrandBossConfig
 	public static boolean DISABLE_RAIDBOSS_HEAL_FROM_PLAYERS;
 	public static boolean DISABLE_RAIDBOSS_BUFF_FROM_PLAYERS;
 	
+	/**
+	 * Loads all grand boss configurations from the configuration file.<br>
+	 * This method populates static variables with values defined in {@code GrandBoss.ini}.<br>
+	 * It uses {@code ConfigReader} to parse integers and booleans for various bosses.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(GRANDBOSS_CONFIG_FILE);
@@ -67,7 +73,7 @@ public class GrandBossConfig
 		VALAKAS_SPAWN_INTERVAL = config.getInt("IntervalOfValakasSpawn", 264);
 		VALAKAS_SPAWN_RANDOM = config.getInt("RandomOfValakasSpawn", 72);
 		VALAKAS_RECOGNIZE_HERO = config.getBoolean("ValakasRecognizeHero", true);
-		BAIUM_SPAWN_INTERVAL = config.getInt("IntervalOfBaiumSpawn", 168);
+		BAIUM_SPAWN_INTERVAL = config.getInt("IntervalOfBaiumSpawn", 120);
 		BAIUM_SPAWN_RANDOM = config.getInt("RandomOfBaiumSpawn", 48);
 		BAIUM_RECOGNIZE_HERO = config.getBoolean("BaiumRecognizeHero", true);
 		CORE_SPAWN_INTERVAL = config.getInt("IntervalOfCoreSpawn", 60);

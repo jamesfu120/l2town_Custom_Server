@@ -34,19 +34,34 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.EtcItem;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.item.enums.SpecialItemType;
 import org.l2jmobius.gameserver.entity.item.holders.ExtractableProduct;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.IItemHandler;
+import org.l2jmobius.gameserver.managers.DailyResetManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.serverpackets.ExPCCafePointInfo;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Extractable Items handler.
+ * This class handles the logic for extracting items from other objects.<br>
+ * It manages how {@code Item} instances are processed to produce {@code ExtractableProduct} results.
  * @author HorridoJoho, Mobius
  */
 public class ExtractableItems implements IItemHandler
 {
+	private static final int MAX_EXTRACTION_ATTEMPTS = 100;
+	
+	/**
+	 * Handles the logic for extracting items from an {@code EtcItem}.<br>
+	 * It checks if the user is a {@code Player} and has enough inventory space.<br>
+	 * The original item is destroyed and replaced with new items based on defined chances.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse Whether to force the usage of the item.
+	 * @return {@code true} if the extraction was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -72,84 +87,123 @@ public class ExtractableItems implements IItemHandler
 		}
 		
 		// destroy item
-		if (!player.destroyItem(ItemProcessType.FEE, item.getObjectId(), 1, player, true))
+		if (!DailyResetManager.RESET_ITEMS.contains(item.getId()) && !player.destroyItem(ItemProcessType.FEE, item.getObjectId(), 1, player, true))
 		{
 			return false;
 		}
 		
+		boolean specialReward = false;
 		final Map<Item, Long> extractedItems = new HashMap<>();
 		final List<Item> enchantedItems = new ArrayList<>();
+		final int extractableCountMax = etcitem.getExtractableCountMax();
 		if (etcitem.getExtractableCountMin() > 0)
 		{
-			while (extractedItems.size() < etcitem.getExtractableCountMin())
+			int attempts = 0;
+			while ((extractedItems.size() < etcitem.getExtractableCountMin()) && (++attempts <= MAX_EXTRACTION_ATTEMPTS))
 			{
+				int roll = Rnd.get(100000);
+				int total = 0;
 				for (ExtractableProduct expi : exitems)
 				{
-					if ((etcitem.getExtractableCountMax() > 0) && (extractedItems.size() == etcitem.getExtractableCountMax()))
+					if ((extractableCountMax > 0) && (extractedItems.size() == extractableCountMax))
 					{
 						break;
 					}
 					
-					if (Rnd.get(100000) <= expi.getChance())
+					total += expi.getChance();
+					if (total <= roll)
 					{
-						final long min = (long) (expi.getMin() * RatesConfig.RATE_EXTRACTABLE);
-						final long max = (long) (expi.getMax() * RatesConfig.RATE_EXTRACTABLE);
-						long createItemAmount = (max == min) ? min : (Rnd.get((max - min) + 1) + min);
-						if (createItemAmount == 0)
+						continue;
+					}
+					
+					final long min = (long) (expi.getMin() * RatesConfig.RATE_EXTRACTABLE);
+					final long max = (long) (expi.getMax() * RatesConfig.RATE_EXTRACTABLE);
+					long createItemAmount = (max == min) ? min : (Rnd.get((max - min) + 1) + min);
+					if (createItemAmount == 0)
+					{
+						continue;
+					}
+					
+					// Do not extract the same item.
+					boolean alreadyExtracted = false;
+					for (Item i : extractedItems.keySet())
+					{
+						if (i.getTemplate().getId() == expi.getId())
 						{
-							continue;
+							alreadyExtracted = true;
+							break;
+						}
+					}
+					
+					if (alreadyExtracted && (exitems.size() >= extractableCountMax))
+					{
+						continue;
+					}
+					
+					if (expi.getId() == -1) // Prime points
+					{
+						player.setPrimePoints(player.getPrimePoints() + (int) createItemAmount);
+						player.sendMessage("You have obtained " + (createItemAmount / 100) + " Euro!");
+						specialReward = true;
+						
+						// Reset the accumulated chance for the remaining products.
+						total = 0;
+						roll = Rnd.get(100000);
+						continue;
+					}
+					else if (expi.getId() == SpecialItemType.PC_CAFE_POINTS.getClientId())
+					{
+						final int currentPoints = player.getPcCafePoints();
+						final int upgradePoints = player.getPcCafePoints() + (int) createItemAmount;
+						player.setPcCafePoints(upgradePoints);
+						final SystemMessage message = new SystemMessage(SystemMessageId.YOU_EARNED_S1_PC_POINT_S).addInt((int) createItemAmount);
+						player.sendPacket(message);
+						player.sendPacket(new ExPCCafePointInfo(currentPoints, upgradePoints, 1));
+						specialReward = true;
+						
+						// Reset the accumulated chance for the remaining products.
+						total = 0;
+						roll = Rnd.get(100000);
+						continue;
+					}
+					
+					final ItemTemplate template = ItemData.getInstance().getTemplate(expi.getId());
+					if (template == null)
+					{
+						LOGGER.warning("ExtractableItems: Could not find " + item + " product template with id " + expi.getId() + "!");
+						continue;
+					}
+					
+					if (template.isStackable() || (createItemAmount == 1))
+					{
+						final Item newItem = player.addItem(ItemProcessType.REWARD, expi.getId(), createItemAmount, player, false);
+						if (expi.getMaxEnchant() > 0)
+						{
+							newItem.setEnchantLevel(Rnd.get(expi.getMinEnchant(), expi.getMaxEnchant()));
+							enchantedItems.add(newItem);
 						}
 						
-						// Do not extract the same item.
-						boolean alreadyExtracted = false;
-						for (Item i : extractedItems.keySet())
+						addItem(extractedItems, newItem, createItemAmount);
+					}
+					else
+					{
+						while (createItemAmount > 0)
 						{
-							if (i.getTemplate().getId() == expi.getId())
-							{
-								alreadyExtracted = true;
-								break;
-							}
-						}
-						
-						if (alreadyExtracted && (exitems.size() >= etcitem.getExtractableCountMax()))
-						{
-							continue;
-						}
-						
-						final ItemTemplate template = ItemData.getInstance().getTemplate(expi.getId());
-						if (template == null)
-						{
-							LOGGER.warning("ExtractableItems: Could not find " + item + " product template with id " + expi.getId() + "!");
-							continue;
-						}
-						
-						if (template.isStackable() || (createItemAmount == 1))
-						{
-							final Item newItem = player.addItem(ItemProcessType.REWARD, expi.getId(), createItemAmount, player, false);
+							final Item newItem = player.addItem(ItemProcessType.REWARD, expi.getId(), 1, player, false);
 							if (expi.getMaxEnchant() > 0)
 							{
 								newItem.setEnchantLevel(Rnd.get(expi.getMinEnchant(), expi.getMaxEnchant()));
 								enchantedItems.add(newItem);
 							}
 							
-							addItem(extractedItems, newItem, createItemAmount);
-						}
-						else
-						{
-							while (createItemAmount > 0)
-							{
-								final Item newItem = player.addItem(ItemProcessType.REWARD, expi.getId(), 1, player, false);
-								if (expi.getMaxEnchant() > 0)
-								{
-									newItem.setEnchantLevel(Rnd.get(expi.getMinEnchant(), expi.getMaxEnchant()));
-									enchantedItems.add(newItem);
-								}
-								
-								addItem(extractedItems, newItem, 1);
-								createItemAmount--;
-							}
+							addItem(extractedItems, newItem, 1);
+							createItemAmount--;
 						}
 					}
+					
+					// Reset the accumulated chance for the remaining products.
+					total = 0;
+					roll = Rnd.get(100000);
 				}
 			}
 		}
@@ -157,7 +211,7 @@ public class ExtractableItems implements IItemHandler
 		{
 			for (ExtractableProduct expi : exitems)
 			{
-				if ((etcitem.getExtractableCountMax() > 0) && (extractedItems.size() == etcitem.getExtractableCountMax()))
+				if ((extractableCountMax > 0) && (extractedItems.size() == extractableCountMax))
 				{
 					break;
 				}
@@ -169,6 +223,25 @@ public class ExtractableItems implements IItemHandler
 					long createItemAmount = (max == min) ? min : (Rnd.get((max - min) + 1) + min);
 					if (createItemAmount == 0)
 					{
+						continue;
+					}
+					
+					if (expi.getId() == -1) // Prime points
+					{
+						player.setPrimePoints(player.getPrimePoints() + (int) createItemAmount);
+						player.sendMessage("You have obtained " + (createItemAmount / 100) + " Euro!");
+						specialReward = true;
+						continue;
+					}
+					else if (expi.getId() == SpecialItemType.PC_CAFE_POINTS.getClientId())
+					{
+						final int currentPoints = player.getPcCafePoints();
+						final int upgradePoints = player.getPcCafePoints() + (int) createItemAmount;
+						player.setPcCafePoints(upgradePoints);
+						final SystemMessage message = new SystemMessage(SystemMessageId.YOU_EARNED_S1_PC_POINT_S).addInt((int) createItemAmount);
+						player.sendPacket(message);
+						player.sendPacket(new ExPCCafePointInfo(currentPoints, upgradePoints, 1));
+						specialReward = true;
 						continue;
 					}
 					
@@ -209,7 +282,7 @@ public class ExtractableItems implements IItemHandler
 			}
 		}
 		
-		if (extractedItems.isEmpty())
+		if (extractedItems.isEmpty() && !specialReward)
 		{
 			player.sendPacket(SystemMessageId.THERE_WAS_NOTHING_FOUND_INSIDE);
 		}
@@ -233,11 +306,25 @@ public class ExtractableItems implements IItemHandler
 		return true;
 	}
 	
+	/**
+	 * Adds a new item to the collection of extracted items.<br>
+	 * It updates the total count if the item already exists in the {@code Map}.
+	 * @param extractedItems The map containing current items and their counts.
+	 * @param newItem The {@code Item} to be added or updated.
+	 * @param count The amount of the {@code newItem} to add.
+	 */
 	private void addItem(Map<Item, Long> extractedItems, Item newItem, long count)
 	{
 		extractedItems.merge(newItem, count, Long::sum);
 	}
 	
+	/**
+	 * Sends a notification message to the player about an obtained item.<br>
+	 * The message content changes based on the item count and enchantment status.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param item The {@code Item} that was obtained.
+	 * @param count The number of items received.
+	 */
 	private void sendMessage(Player player, Item item, long count)
 	{
 		final SystemMessage sm;

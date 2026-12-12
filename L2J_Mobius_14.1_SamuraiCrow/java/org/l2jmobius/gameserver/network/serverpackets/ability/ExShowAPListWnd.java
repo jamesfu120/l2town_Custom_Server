@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to display the Active Power list window to the client.<br>
+ * It handles the synchronization of active power data for the user interface.
  * @author Sdw
  */
 public class ExShowAPListWnd extends ServerPacket
 {
 	public static final ExShowAPListWnd STATIC_PACKET = new ExShowAPListWnd();
 	
+	/**
+	 * Private constructor for the {@code ExShowAPListWnd} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the static instance.
+	 */
 	private ExShowAPListWnd()
 	{
 	}

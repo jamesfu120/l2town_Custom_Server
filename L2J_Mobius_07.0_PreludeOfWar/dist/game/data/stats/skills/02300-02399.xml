@@ -116,7 +116,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -145,9 +145,9 @@
 		<effects>
 			<effect name="GiveSp">
 				<sp>
-					<value level="1">50000</value>
-					<value level="2">100000</value>
-					<value level="3">200000</value>
+					<value level="1">500</value>
+					<value level="2">1000</value>
+					<value level="3">2000</value>
 				</sp>
 			</effect>
 		</effects>
@@ -2892,9 +2892,9 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>20</HOLD>
-				<DERANGEMENT>20</DERANGEMENT>
-				<SLEEP>20</SLEEP>
+				<OBSTRUCTION>20</OBSTRUCTION>
+				<CONFUSION>20</CONFUSION>
+				<STUPOR>20</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -2960,11 +2960,11 @@
 		<magicLevel>75</magicLevel>
 		<mpConsume>25</mpConsume>
 		<reuseDelay>15000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>

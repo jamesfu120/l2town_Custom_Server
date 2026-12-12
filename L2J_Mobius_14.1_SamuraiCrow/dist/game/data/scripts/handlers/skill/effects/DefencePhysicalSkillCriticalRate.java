@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of increasing or decreasing the critical hit rate for physical skills.<br>
+ * It modifies the {@code Stat} associated with physical skill critical rates during combat.
  * @author Mobius
  */
 public class DefencePhysicalSkillCriticalRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code DefencePhysicalSkillCriticalRate}.<br>
+	 * This effect modifies the physical skill critical rate.<br>
+	 * It uses the provided statistics to initialize the values.
+	 * @param params The {@code StatSet} containing the initial values for this effect.
+	 */
 	public DefencePhysicalSkillCriticalRate(StatSet params)
 	{
 		super(params, Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_RATE, Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_RATE_ADD);

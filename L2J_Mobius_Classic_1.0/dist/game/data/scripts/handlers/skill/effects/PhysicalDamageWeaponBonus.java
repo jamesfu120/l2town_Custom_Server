@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
@@ -32,9 +36,10 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Physical damage effect implementation.<br>
- * <b>Note</b>: Initial formula taken from PhysicalDamage.
- * @author Adry_85, Nik
+ * This class handles the calculation of physical damage bonuses provided by weapons.<br>
+ * It applies specific weapon-based modifiers to a creature's attack power.<br>
+ * The initial formula is derived from {@code PhysicalDamage}.
+ * @author Adry_85, Nik, CostyKiller
  */
 public class PhysicalDamageWeaponBonus extends AbstractEffect
 {
@@ -46,6 +51,12 @@ public class PhysicalDamageWeaponBonus extends AbstractEffect
 	
 	private final Map<WeaponType, Double> _weaponBonus = new EnumMap<>(WeaponType.class);
 	
+	/**
+	 * Creates a new instance of {@code PhysicalDamageWeaponBonus}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets properties like power, critical chance, and weapon bonuses.
+	 * @param params The {@code StatSet} containing all configuration values.
+	 */
 	public PhysicalDamageWeaponBonus(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -69,24 +80,51 @@ public class PhysicalDamageWeaponBonus extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the skill successfully hits the target.<br>
+	 * This method checks if the {@code effector} succeeds in bypassing the evasion of the {@code effected} creature.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the category of this effect.<br>
+	 * This method returns the {@code EffectType} associated with physical damage.
+	 * @return The {@code EffectType} for this specific bonus.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the physical damage effect instantly between two creatures.<br>
+	 * This method calculates the final damage based on various modifiers and stats.<br>
+	 * It also handles special states like fake death and overhit status.
+	 * @param effector The creature performing the attack.
+	 * @param effected The creature receiving the attack.
+	 * @param skill The skill being used for the attack.
+	 * @param item The item used to perform the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -154,16 +192,15 @@ public class PhysicalDamageWeaponBonus extends AbstractEffect
 			{
 				if (effector.isChargedShot(ShotType.SOULSHOTS))
 				{
-					ssmod = Math.max(1, 2 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100)); // 2.04 for dual weapon?
+					ssmod = Math.max(1, 2 * effector.getStat().getValue(Stat.SHOTS_BONUS)); // 2.04 for dual weapon?
 				}
 				else if (effector.isChargedShot(ShotType.BLESSED_SOULSHOTS))
 				{
-					ssmod = Math.max(1, 4 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100));
+					ssmod = Math.max(1, 4 * effector.getStat().getValue(Stat.SHOTS_BONUS));
 				}
 			}
 			
-			// ...................____________Melee Damage_____________......................................___________________Ranged Damage____________________
-			// ATTACK CALCULATION 77 * ((pAtk * lvlMod) + power) / pdef            RANGED ATTACK CALCULATION 70 * ((pAtk * lvlMod) + power + patk + power) / pdef
+			// Melee damage is calculated as 77 * ((pAtk * lvlMod) + power) / pdef, while ranged attack damage is calculated as 70 * ((pAtk * lvlMod) + power + patk + power) / pdef.
 			// ```````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^``````````````````````````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 			final double baseMod = (weaponMod * ((attack * effector.getLevelMod()) + power + rangedBonus)) / defence;
 			

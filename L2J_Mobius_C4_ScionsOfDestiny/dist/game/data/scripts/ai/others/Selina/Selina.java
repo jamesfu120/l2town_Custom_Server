@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Mercenary Medic Selina AI.
+ * This class handles the artificial intelligence for the Mercenary Medic Selina.<br>
+ * It defines her behaviors and actions as a {@code Script}.
  * @author Zoey76
  */
 public class Selina extends Script
@@ -53,6 +54,11 @@ public class Selina extends Script
 		BUFFS.put("4357", new BuffHolder(4357, 2, 6)); // Haste
 	}
 	
+	/**
+	 * Initializes the {@code Selina} script.<br>
+	 * This constructor registers all necessary NPC and talk IDs.<br>
+	 * It prepares the AI for interaction with players.
+	 */
 	public Selina()
 	{
 		addStartNpc(SELINA);
@@ -61,6 +67,16 @@ public class Selina extends Script
 		addSpellFinishedId(SELINA);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Player}.<br>
+	 * It checks if the player has enough items to receive a buff.<br>
+	 * If valid, it casts the skill and returns the result.<br>
+	 * Otherwise, it logs a warning or returns a default message.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the response or HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -70,7 +86,7 @@ public class Selina extends Script
 			if ((getQuestItemsCount(player, GOLDEN_RAM_COIN) >= buff.getCost()))
 			{
 				castSkill(npc, player, buff);
-				return super.onEvent(event, npc, player);
+				return null;
 			}
 		}
 		else
@@ -81,6 +97,13 @@ public class Selina extends Script
 		return "31556-02.html";
 	}
 	
+	/**
+	 * Determines the correct dialogue to show when a player talks to this NPC for the first time.<br>
+	 * It checks if the {@code Player} has specific quest items.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the filename of the HTML dialogue to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -101,6 +124,14 @@ public class Selina extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles logic after a spell is completed.<br>
+	 * This method checks if the {@code Skill} used provides a specific buff.<br>
+	 * If it does, it removes the required amount of {@code GOLDEN_RAM_COIN} from the {@code Player}.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who received the effect or paid the cost.
+	 * @param skill The {@code Skill} object used to trigger this event.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -111,6 +142,11 @@ public class Selina extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Selina} class.<br>
+	 * It initializes a new instance of the {@code Selina} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Selina();

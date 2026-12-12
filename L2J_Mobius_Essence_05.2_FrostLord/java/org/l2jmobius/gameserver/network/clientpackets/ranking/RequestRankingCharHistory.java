@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExRankingCharHistory;
 
 /**
+ * This packet is sent by the client to request the ranking history of a specific character.<br>
+ * It allows the game client to retrieve and display past ranking data for characters.
  * @author Brado
  */
 public class RequestRankingCharHistory extends ClientPacket

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Underground Military Compound -->
+<instance id="176" maxWorlds="100" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
+	<time duration="20" empty="0" />
+	<locations>
+		<enter type="FIXED">
+			<location x="-113988" y="248076" z="-7903" />
+		</enter>
+		<exit type="ORIGIN" />
+	</locations>
+	<conditions>
+		<condition type="Level">
+			<param name="max" value="20" />
+		</condition>
+	</conditions>
+	<spawnlist>
+		<group name="NPC's">
+			<!-- Aymen -->
+			<npc id="33193" x="-114014" y="247680" z="-7872" heading="13665" />
+			<!-- Guard -->
+			<npc id="33021" x="-114514" y="247680" z="-7903" heading="6800" />
+			<!-- Combat Soldier -->
+			<npc id="19153" x="-114559" y="248421" z="-7903" heading="60044" />
+			<npc id="19153" x="-114625" y="248031" z="-7903" heading="60044" />
+			<npc id="19153" x="-115037" y="248212" z="-7903" heading="60044" />
+			<npc id="19153" x="-114953" y="247819" z="-7903" heading="60044" />
+		</group>
+		<group name="first_wave">
+			<!-- Crawler -->
+			<npc id="23113" x="-114554" y="248416" z="-7903" heading="3010" />
+			<npc id="23113" x="-114620" y="248026" z="-7903" heading="52643" />
+			<npc id="23113" x="-115032" y="248208" z="-7903" heading="11689" />
+			<npc id="23113" x="-114948" y="247814" z="-7903" heading="49052" />
+		</group>
+		<group name="second_wave" spawnByDefault="false">
+			<!-- Crawler -->
+			<npc id="23113" x="-114554" y="248416" z="-7903" heading="3010" />
+			<npc id="23113" x="-114620" y="248026" z="-7903" heading="52643" />
+			<npc id="23113" x="-115032" y="248208" z="-7903" heading="11689" />
+			<npc id="23113" x="-114948" y="247814" z="-7903" heading="49052" />
+		</group>
+	</spawnlist>
+</instance>

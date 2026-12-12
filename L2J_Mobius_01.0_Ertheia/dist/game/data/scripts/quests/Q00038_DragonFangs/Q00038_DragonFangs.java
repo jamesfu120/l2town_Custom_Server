@@ -83,6 +83,11 @@ public class Q00038_DragonFangs extends Quest
 		{
 			case "30386-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -112,7 +117,7 @@ public class Q00038_DragonFangs extends Quest
 					if (hasQuestItems(player, TOTEM_TOOTH_1ST))
 					{
 						qs.setCond(4, true);
-						takeItems(player, TOTEM_TOOTH_1ST, 1);
+						takeItems(player, TOTEM_TOOTH_1ST, -1);
 						giveItems(player, LETTER_1ST, 1);
 						htmltext = event;
 					}
@@ -130,7 +135,7 @@ public class Q00038_DragonFangs extends Quest
 					if (hasQuestItems(player, LETTER_2ND))
 					{
 						qs.setCond(6, true);
-						takeItems(player, LETTER_2ND, 1);
+						takeItems(player, LETTER_2ND, -1);
 						htmltext = event;
 					}
 					else
@@ -186,7 +191,7 @@ public class Q00038_DragonFangs extends Quest
 					if (hasQuestItems(player, LETTER_1ST))
 					{
 						qs.setCond(5, true);
-						takeItems(player, LETTER_1ST, 1);
+						takeItems(player, LETTER_1ST, -1);
 						giveItems(player, LETTER_2ND, 1);
 						htmltext = event;
 					}

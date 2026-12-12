@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerPressTutorialMark;
 
 /**
+ * Handles the client request to display a tutorial question mark.<br>
+ * This packet triggers the {@code OnPlayerPressTutorialMark} event for the player.
  * @author Mobius
  */
 public class RequestTutorialQuestionMark extends ClientPacket

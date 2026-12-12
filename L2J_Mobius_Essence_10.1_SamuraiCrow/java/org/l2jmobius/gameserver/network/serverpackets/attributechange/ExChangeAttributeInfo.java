@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to notify the client about changes to specific attributes.<br>
+ * It contains information regarding modified {@code AttributeType} values for an entity.
  * @author Mobius
  */
 public class ExChangeAttributeInfo extends ServerPacket
@@ -50,6 +52,13 @@ public class ExChangeAttributeInfo extends ServerPacket
 	private int _attributes;
 	private int _itemObjId;
 	
+	/**
+	 * Creates a new {@code ExChangeAttributeInfo} packet.<br>
+	 * This constructor calculates the attribute masks based on an {@code Item}.<br>
+	 * It identifies all attributes except for the one assigned to the item.
+	 * @param crystalItemId The unique ID of the crystal item.
+	 * @param item The {@code Item} instance used to determine the attributes.
+	 */
 	public ExChangeAttributeInfo(int crystalItemId, Item item)
 	{
 		_crystalItemId = crystalItemId;

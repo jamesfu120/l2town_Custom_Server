@@ -195,7 +195,7 @@
 		<operateType>A1</operateType>
 		<targetType>OTHERS</targetType>
 		<affectObject>FRIEND</affectObject>
-		<affectScope>PARTY</affectScope>
+		<affectScope>SINGLE</affectScope>
 		<effectPoint>467</effectPoint>
 		<effectRange>-2</effectRange>
 		<famePointConsume>900</famePointConsume>
@@ -472,7 +472,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
@@ -912,6 +912,12 @@
 		<operateType>P</operateType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
+		<passiveConditions>
+			<condition name="OpAlignment">
+				<alignment>LAWFUL</alignment>
+				<affectType>CASTER</affectType>
+			</condition>
+		</passiveConditions>
 		<effects>
 			<effect name="MaxCp">
 				<amount>3000</amount>
@@ -968,7 +974,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="PossessHolything" />
@@ -994,7 +1000,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="PossessHolything" />
@@ -1546,6 +1552,8 @@
 		<affectScope>SINGLE</affectScope>
 		<hitTime>180000</hitTime>
 		<isMagic>2</isMagic>
+		<itemConsumeCount>400</itemConsumeCount>
+		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-grade) -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">85</value>
@@ -1553,7 +1561,7 @@
 			<value level="3">95</value>
 			<value level="4">99</value>
 		</magicLevel>
-		<mpConsume>530</mpConsume>
+		<mpInitialConsume>530</mpInitialConsume>
 		<reuseDelay>7200000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonSiegeGolem" />
@@ -1582,6 +1590,8 @@
 		<affectScope>SINGLE</affectScope>
 		<hitTime>30000</hitTime>
 		<isMagic>2</isMagic>
+		<itemConsumeCount>600</itemConsumeCount>
+		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-grade) -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">85</value>
@@ -1589,7 +1599,7 @@
 			<value level="3">95</value>
 			<value level="4">99</value>
 		</magicLevel>
-		<mpConsume>530</mpConsume>
+		<mpInitialConsume>530</mpInitialConsume>
 		<reuseDelay>1200000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonSiegeGolem" />
@@ -1619,6 +1629,8 @@
 		<hitCancelTime>7.5</hitCancelTime>
 		<hitTime>10000</hitTime>
 		<isMagic>2</isMagic>
+		<itemConsumeCount>500</itemConsumeCount>
+		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-grade) -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">85</value>
@@ -1626,7 +1638,7 @@
 			<value level="3">95</value>
 			<value level="4">99</value>
 		</magicLevel>
-		<mpConsume>530</mpConsume>
+		<mpInitialConsume>530</mpInitialConsume>
 		<reuseDelay>7200000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonSiegeGolem" />
@@ -1712,10 +1724,11 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>
-			<value level="1">1</value>
-			<value level="2">2</value>
-		</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>
+			<value level="1">0</value>
+			<value level="2">1</value>
+		</mpInitialConsume>
 		<reuseDelay>
 			<value level="1">0</value>
 			<value level="2">150000</value>

@@ -29,24 +29,45 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Give magical attack when casting speed exceeding limits by %.
+ * This class handles the effect of granting a magical attack bonus.<br>
+ * It is triggered when the casting speed exceeds the defined limits by a specific percentage.
  * @author SaltyMike
  */
 public class ExceedingMagicalAttackSpeed extends AbstractEffect
 {
 	private final int _percent;
 	
+	/**
+	 * Creates a new instance of {@code ExceedingMagicalAttackSpeed}.<br>
+	 * This constructor initializes the effect using provided statistics.<br>
+	 * It sets the percentage value from the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ExceedingMagicalAttackSpeed(StatSet params)
 	{
 		_percent = params.getInt("percent", 100);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the magical attack speed effect immediately.<br>
+	 * This method calculates and updates stats for the {@code effector}.<br>
+	 * It handles capping the magic attack speed based on configuration limits.
+	 * @param effector The creature receiving the stat changes.
+	 * @param effected The creature targeted by the skill.
+	 * @param skill The skill being cast.
+	 * @param item The item used to trigger the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

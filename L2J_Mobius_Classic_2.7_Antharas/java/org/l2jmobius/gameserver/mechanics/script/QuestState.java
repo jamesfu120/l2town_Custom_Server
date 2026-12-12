@@ -35,7 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowQuestMark;
 import org.l2jmobius.gameserver.network.serverpackets.QuestList;
 
 /**
- * Quest state class.
+ * Represents the current progress and status of a quest for a player.
  * @author Luis Arias, Mobius
  */
 public class QuestState
@@ -74,10 +74,10 @@ public class QuestState
 	private boolean _isExitQuestOnCleanUp = false;
 	
 	/**
-	 * Constructor of the QuestState. Creates the QuestState object and sets the player's progress of the quest to this QuestState.
-	 * @param quest the {@link Quest} object associated with the QuestState
-	 * @param player the owner of this {@link QuestState} object
-	 * @param state the initial state of the quest
+	 * Creates a quest state for a player, tracking the given quest and initial progress.
+	 * @param quest The quest being tracked.
+	 * @param player The owning {@code Player}.
+	 * @param state The initial progress value.
 	 */
 	public QuestState(Quest quest, Player player, byte state)
 	{
@@ -88,7 +88,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return the name of the quest of this QuestState
+	 * Retrieves the name of the associated quest.
+	 * @return The quest name as a {@code String}.
 	 */
 	public String getQuestName()
 	{
@@ -96,7 +97,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return the {@link Quest} object of this QuestState
+	 * Retrieves the associated quest.
+	 * @return The {@code Quest}.
 	 */
 	public Quest getQuest()
 	{
@@ -104,7 +106,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return the {@link Player} object of the owner of this QuestState
+	 * Retrieves the player who owns this quest state.
+	 * @return The owning {@code Player}.
 	 */
 	public Player getPlayer()
 	{
@@ -112,8 +115,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return the current State of this QuestState
-	 * @see org.l2jmobius.gameserver.mechanics.script.State
+	 * Retrieves the current quest state.
+	 * @return The current state value as a {@code byte}.
 	 */
 	public byte getState()
 	{
@@ -121,8 +124,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return {@code true} if the State of this QuestState is CREATED, {@code false} otherwise
-	 * @see org.l2jmobius.gameserver.mechanics.script.State
+	 * Indicates whether the quest is in the created state.
+	 * @return {@code true} if just created, {@code false} otherwise.
 	 */
 	public boolean isCreated()
 	{
@@ -130,8 +133,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return {@code true} if the State of this QuestState is STARTED, {@code false} otherwise
-	 * @see org.l2jmobius.gameserver.mechanics.script.State
+	 * Indicates whether the quest has been started.
+	 * @return {@code true} if started, {@code false} otherwise.
 	 */
 	public boolean isStarted()
 	{
@@ -139,8 +142,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return {@code true} if the State of this QuestState is COMPLETED, {@code false} otherwise
-	 * @see org.l2jmobius.gameserver.mechanics.script.State
+	 * Indicates whether the quest has been completed.
+	 * @return {@code true} if completed, {@code false} otherwise.
 	 */
 	public boolean isCompleted()
 	{
@@ -148,9 +151,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @param state the new state of the quest to set
-	 * @see #setState(byte state, boolean saveInDb)
-	 * @see org.l2jmobius.gameserver.mechanics.script.State
+	 * Updates the quest state and persists it to the database.
+	 * @param state The new state value.
 	 */
 	public void setState(byte state)
 	{
@@ -158,10 +160,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Change the state of this quest to the specified value.
-	 * @param state the new state of the quest to set
-	 * @param saveInDb if {@code true}, will save the state change in the database
-	 * @see org.l2jmobius.gameserver.mechanics.script.State
+	 * Updates the quest state, optionally persisting the change.
+	 * @param state The new state value.
+	 * @param saveInDb {@code true} to persist the change.
 	 */
 	public void setState(byte state, boolean saveInDb)
 	{
@@ -193,9 +194,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Add parameter used in quests.
-	 * @param variable String pointing out the name of the variable for quest
-	 * @param value String pointing out the value of the variable for quest
+	 * Sets a quest variable in memory without database synchronization, updating the condition for the cond variable.
+	 * @param variable The variable name.
+	 * @param value The value to assign, treated as empty when {@code null}.
 	 */
 	public void setInternal(String variable, String value)
 	{
@@ -229,6 +230,11 @@ public class QuestState
 		_vars.put(variable, value);
 	}
 	
+	/**
+	 * Sets a numeric quest variable.
+	 * @param variable The variable name.
+	 * @param value The integer value to assign.
+	 */
 	public void set(String variable, int value)
 	{
 		if (_simulated)
@@ -240,18 +246,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Return value of parameter "value" after adding the couple (var,value) in class variable "vars".<br>
-	 * Actions:<br>
-	 * <ul>
-	 * <li>Initialize class variable "vars" if is null.</li>
-	 * <li>Initialize parameter "value" if is null</li>
-	 * <li>Add/Update couple (var,value) in class variable Map "vars"</li>
-	 * <li>If the key represented by "var" exists in Map "vars", the couple (var,value) is updated in the database.<br>
-	 * The key is known as existing if the preceding value of the key (given as result of function put()) is not null.<br>
-	 * If the key doesn't exist, the couple is added/created in the database</li>
-	 * <ul>
-	 * @param variable String indicating the name of the variable for quest
-	 * @param value String indicating the value of the variable for quest
+	 * Sets a quest variable, persists it and updates the condition when the cond variable changes.
+	 * @param variable The variable name.
+	 * @param value The value to assign, treated as empty when {@code null}.
 	 */
 	public void set(String variable, String value)
 	{
@@ -315,17 +312,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Internally handles the progression of the quest so that it is ready for sending appropriate packets to the client.<br>
-	 * <u><i>Actions :</i></u><br>
-	 * <ul>
-	 * <li>Check if the new progress number resets the quest to a previous (smaller) step.</li>
-	 * <li>If not, check if quest progress steps have been skipped.</li>
-	 * <li>If skipped, prepare the variable completedStateFlags appropriately to be ready for sending to clients.</li>
-	 * <li>If no steps were skipped, flags do not need to be prepared...</li>
-	 * <li>If the passed step resets the quest to a previous step, reset such that steps after the parameter are not considered, while skipped steps before the parameter, if any, maintain their info.</li>
-	 * </ul>
-	 * @param cond the current quest progress condition (0 - 31 including)
-	 * @param old the previous quest progress condition to check against
+	 * Updates the quest condition, managing skip flags and synchronizing progress with the client.
+	 * @param cond The new condition value.
+	 * @param old The previous condition value.
 	 */
 	private void setCond(int cond, int old)
 	{
@@ -341,9 +330,7 @@ public class QuestState
 		
 		int completedStateFlags = 0;
 		
-		// cond 0 and 1 do not need completedStateFlags. Also, if cond > 1, the 1st step must
-		// always exist (i.e. it can never be skipped). So if cond is 2, we can still safely
-		// assume no steps have been skipped.
+		// Conditions 0 and 1 do not need completedStateFlags; furthermore, since the first step cannot be skipped when condition is greater than 1, we can safely assume no steps have been skipped if the condition is 2.
 		// Finally, more than 31 steps CANNOT be supported in any way with skipping.
 		if ((cond < 3) || (cond > 31))
 		{
@@ -411,8 +398,8 @@ public class QuestState
 	}
 	
 	/**
-	 * Removes a quest variable from the list of existing quest variables.
-	 * @param variable the name of the variable to remove
+	 * Removes a quest variable from memory and the database, resetting the condition for the cond variable.
+	 * @param variable The variable name.
 	 */
 	public void unset(String variable)
 	{
@@ -439,8 +426,9 @@ public class QuestState
 	}
 	
 	/**
-	 * @param variable the name of the variable to get
-	 * @return the value of the variable from the list of quest variables
+	 * Retrieves the value of a quest variable.
+	 * @param variable The variable name.
+	 * @return The variable value, or {@code null} if absent.
 	 */
 	public String get(String variable)
 	{
@@ -453,8 +441,9 @@ public class QuestState
 	}
 	
 	/**
-	 * @param variable the name of the variable to get
-	 * @return the integer value of the variable or 0 if the variable does not exist or its value is not an integer
+	 * Retrieves the integer value of a quest variable.
+	 * @param variable The variable name.
+	 * @return The parsed integer, or {@code 0} if missing or invalid.
 	 */
 	public int getInt(String variable)
 	{
@@ -483,10 +472,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Checks if the quest state progress ({@code cond}) is at the specified step.
-	 * @param condition the condition to check against
-	 * @return {@code true} if the quest condition is equal to {@code condition}, {@code false} otherwise
-	 * @see #getInt(String var)
+	 * Indicates whether the current condition matches the given value.
+	 * @param condition The value to compare.
+	 * @return {@code true} if they match, {@code false} otherwise.
 	 */
 	public boolean isCond(int condition)
 	{
@@ -494,10 +482,8 @@ public class QuestState
 	}
 	
 	/**
-	 * Sets the quest state progress ({@code cond}) to the specified step.
-	 * @param value the new value of the quest state progress
-	 * @see #set(String var, String value)
-	 * @see #setCond(int, boolean)
+	 * Sets the quest condition, playing a sound when set to done.
+	 * @param value The new condition value.
 	 */
 	public void setCond(int value)
 	{
@@ -513,7 +499,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return the current quest progress ({@code cond})
+	 * Retrieves the current condition value.
+	 * @return The condition value, or {@code 0} if not started.
 	 */
 	public int getCond()
 	{
@@ -526,8 +513,8 @@ public class QuestState
 	}
 	
 	/**
-	 * Get bit set representing completed conds.
-	 * @return if none cond is set {@code 0}, otherwise cond bit set.
+	 * Retrieves the current condition bit set, decoding skipped-step flags.
+	 * @return The condition value, or {@code 0} if not started.
 	 */
 	public int getCondBitSet()
 	{
@@ -555,12 +542,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Check if a given variable is set for this quest.
-	 * @param variable the variable to check
-	 * @return {@code true} if the variable is set, {@code false} otherwise
-	 * @see #get(String)
-	 * @see #getInt(String)
-	 * @see #getCond()
+	 * Indicates whether a quest variable has been set.
+	 * @param variable The variable name.
+	 * @return {@code true} if it exists, {@code false} otherwise.
 	 */
 	public boolean isSet(String variable)
 	{
@@ -568,11 +552,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Sets the quest state progress ({@code cond}) to the specified step.
-	 * @param value the new value of the quest state progress
-	 * @param playQuestMiddle if {@code true}, plays "ItemSound.quest_middle"
-	 * @see #setCond(int value)
-	 * @see #set(String var, String value)
+	 * Updates the quest condition, optionally playing the middle quest sound.
+	 * @param value The new condition value.
+	 * @param playQuestMiddle {@code true} to play the middle quest sound.
 	 */
 	public void setCond(int value, boolean playQuestMiddle)
 	{
@@ -593,6 +575,10 @@ public class QuestState
 		}
 	}
 	
+	/**
+	 * Sets the memo state for this quest.
+	 * @param value The new memo state value.
+	 */
 	public void setMemoState(int value)
 	{
 		if (_simulated)
@@ -604,7 +590,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return the current Memo State
+	 * Retrieves the memo state of this quest.
+	 * @return The memo state value, or {@code 0} if not started.
 	 */
 	public int getMemoState()
 	{
@@ -616,15 +603,20 @@ public class QuestState
 		return 0;
 	}
 	
+	/**
+	 * Indicates whether the memo state matches the given value.
+	 * @param memoState The value to compare.
+	 * @return {@code true} if they match, {@code false} otherwise.
+	 */
 	public boolean isMemoState(int memoState)
 	{
 		return getInt(MEMO_VAR) == memoState;
 	}
 	
 	/**
-	 * Gets the memo state ex.
-	 * @param slot the slot where the value was saved
-	 * @return the memo state ex
+	 * Retrieves the extended memo state for the given slot.
+	 * @param slot The memo state slot index.
+	 * @return The slot value, or {@code 0} if not started.
 	 */
 	public int getMemoStateEx(int slot)
 	{
@@ -637,9 +629,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Sets the memo state ex.
-	 * @param slot the slot where the value will be saved
-	 * @param value the value
+	 * Sets the extended memo state for the given slot.
+	 * @param slot The memo state slot index.
+	 * @param value The value to store.
 	 */
 	public void setMemoStateEx(int slot, int value)
 	{
@@ -652,10 +644,10 @@ public class QuestState
 	}
 	
 	/**
-	 * Verifies if the given value is equal to the current memos state ex.
-	 * @param slot the slot where the value was saved
-	 * @param memoStateEx the value to verify
-	 * @return {@code true} if the values are equal, {@code false} otherwise
+	 * Indicates whether the extended memo state at a slot matches the given value.
+	 * @param slot The memo state slot index.
+	 * @param memoStateEx The value to compare.
+	 * @return {@code true} if they match, {@code false} otherwise.
 	 */
 	public boolean isMemoStateEx(int slot, int memoStateEx)
 	{
@@ -663,7 +655,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @return {@code true} if quest is to be exited on clean up by QuestStateManager, {@code false} otherwise
+	 * Indicates whether the quest should be removed during cleanup.
+	 * @return {@code true} if it should be cleaned up, {@code false} otherwise.
 	 */
 	public boolean isExitQuestOnCleanUp()
 	{
@@ -671,7 +664,8 @@ public class QuestState
 	}
 	
 	/**
-	 * @param isExitQuestOnCleanUp {@code true} if quest is to be exited on clean up by QuestStateManager, {@code false} otherwise
+	 * Sets whether the quest should be removed during cleanup.
+	 * @param isExitQuestOnCleanUp {@code true} to exit the quest on cleanup.
 	 */
 	public void setIsExitQuestOnCleanUp(boolean isExitQuestOnCleanUp)
 	{
@@ -684,8 +678,7 @@ public class QuestState
 	}
 	
 	/**
-	 * Set condition to 1, state to STARTED and play the "ItemSound.quest_accept".<br>
-	 * Works only if state is CREATED and the quest is not a custom quest.
+	 * Starts the quest for the player, updating state and sending acceptance packets for non-custom quests.
 	 */
 	public void startQuest()
 	{
@@ -704,7 +697,7 @@ public class QuestState
 	}
 	
 	/**
-	 * Drops the quest like a repeatable exit, without the quest complete notification that {@link #exitQuest(QuestType)} sends.
+	 * Drops the quest like a repeatable exit, without the quest complete notification that {@link #exitQuest(QuestFinishType)} sends.
 	 */
 	public void abortQuest()
 	{
@@ -712,14 +705,10 @@ public class QuestState
 	}
 	
 	/**
-	 * Finishes the quest and removes all quest items associated with this quest from the player's inventory.<br>
-	 * If {@code type} is {@code QuestType.ONE_TIME}, also removes all other quest data associated with this quest.
-	 * @param type the {@link QuestType} of the quest
-	 * @see #exitQuest(QuestType type, boolean playExitQuest)
-	 * @see #exitQuest(boolean repeatable)
-	 * @see #exitQuest(boolean repeatable, boolean playExitQuest)
+	 * Finishes the quest by type, scheduling a restart for daily quests and notifying listeners.
+	 * @param type The quest type being finished.
 	 */
-	public void exitQuest(QuestType type)
+	public void exitQuest(QuestFinishType type)
 	{
 		if (_simulated)
 		{
@@ -739,7 +728,7 @@ public class QuestState
 			// case REPEATABLE:
 			default:
 			{
-				exitQuest(type == QuestType.REPEATABLE);
+				exitQuest(type == QuestFinishType.REPEATABLE);
 				break;
 			}
 		}
@@ -752,15 +741,11 @@ public class QuestState
 	}
 	
 	/**
-	 * Finishes the quest and removes all quest items associated with this quest from the player's inventory.<br>
-	 * If {@code type} is {@code QuestType.ONE_TIME}, also removes all other quest data associated with this quest.
-	 * @param type the {@link QuestType} of the quest
-	 * @param playExitQuest if {@code true}, plays "ItemSound.quest_finish"
-	 * @see #exitQuest(QuestType type)
-	 * @see #exitQuest(boolean repeatable)
-	 * @see #exitQuest(boolean repeatable, boolean playExitQuest)
+	 * Finishes the quest by type, optionally playing the completion sound.
+	 * @param type The quest type being finished.
+	 * @param playExitQuest {@code true} to play the completion sound.
 	 */
-	public void exitQuest(QuestType type, boolean playExitQuest)
+	public void exitQuest(QuestFinishType type, boolean playExitQuest)
 	{
 		if (_simulated)
 		{
@@ -775,12 +760,8 @@ public class QuestState
 	}
 	
 	/**
-	 * Finishes the quest and removes all quest items associated with this quest from the player's inventory.<br>
-	 * If {@code repeatable} is set to {@code false}, also removes all other quest data associated with this quest.
-	 * @param repeatable if {@code true}, deletes all data and variables of this quest, otherwise keeps them
-	 * @see #exitQuest(QuestType type)
-	 * @see #exitQuest(QuestType type, boolean playExitQuest)
-	 * @see #exitQuest(boolean repeatable, boolean playExitQuest)
+	 * Finishes the quest, removing death notifications and registered items and deleting or completing the state.
+	 * @param repeatable {@code true} to delete the state, {@code false} to mark it completed.
 	 */
 	private void exitQuest(boolean repeatable)
 	{
@@ -814,13 +795,9 @@ public class QuestState
 	}
 	
 	/**
-	 * Finishes the quest and removes all quest items associated with this quest from the player's inventory.<br>
-	 * If {@code repeatable} is set to {@code false}, also removes all other quest data associated with this quest.
-	 * @param repeatable if {@code true}, deletes all data and variables of this quest, otherwise keeps them
-	 * @param playExitQuest if {@code true}, plays "ItemSound.quest_finish"
-	 * @see #exitQuest(QuestType type)
-	 * @see #exitQuest(QuestType type, boolean playExitQuest)
-	 * @see #exitQuest(boolean repeatable)
+	 * Finishes the quest, optionally playing the completion sound, and notifies listeners.
+	 * @param repeatable {@code true} for a repeatable quest, {@code false} for a one-time quest.
+	 * @param playExitQuest {@code true} to play the completion sound.
 	 */
 	public void exitQuest(boolean repeatable, boolean playExitQuest)
 	{
@@ -838,12 +815,12 @@ public class QuestState
 		// Notify to scripts
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_QUEST_COMPLETE, _player))
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerQuestComplete(_player, getQuest().getId(), repeatable ? QuestType.REPEATABLE : QuestType.ONE_TIME), _player);
+			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerQuestComplete(_player, getQuest().getId(), repeatable ? QuestFinishType.REPEATABLE : QuestFinishType.ONE_TIME), _player);
 		}
 	}
 	
 	/**
-	 * Set the restart time for the daily quests.
+	 * Calculates and stores the next restart time based on the daily reset threshold.
 	 */
 	public void setRestartTime()
 	{
@@ -864,8 +841,8 @@ public class QuestState
 	}
 	
 	/**
-	 * Check if a daily quest is available to be started over.
-	 * @return {@code true} if the quest is available, {@code false} otherwise.
+	 * Indicates whether the quest is available again.
+	 * @return {@code true} if the restart time has passed or is unset, {@code false} otherwise.
 	 */
 	public boolean isNowAvailable()
 	{
@@ -873,6 +850,10 @@ public class QuestState
 		return (val != null) && (Long.parseLong(val) <= System.currentTimeMillis());
 	}
 	
+	/**
+	 * Sets whether the quest state is being simulated.
+	 * @param simulated {@code true} to enable simulation mode.
+	 */
 	public void setSimulated(boolean simulated)
 	{
 		_simulated = simulated;

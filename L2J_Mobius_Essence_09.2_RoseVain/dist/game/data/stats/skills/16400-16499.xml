@@ -28,6 +28,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<reuseDelay>3000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="16403" toLevel="1" name="Dimensional Judgment">
 		<!-- Strikes a nearby target with Judgment of Death, dealing 150,000 damage. -->
@@ -67,6 +68,7 @@
 		<hitTime>2400</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>3000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="16407" toLevel="1" name="Dimensional Resurrection Block">
 		<!-- Stops the target from resurrecting for 60 sec. -->
@@ -87,6 +89,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="16409" toLevel="3" name="Trap Hold">
 		<!-- Immobilizes the enemy for an instant. -->
@@ -146,6 +149,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="16412" toLevel="3" name="Petrifying Trap">
 		<!-- Immobilizes enemy -->
@@ -154,6 +158,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>TURN_STONE</trait>
 	</skill>
 	<skill id="16413" toLevel="3" name="Trap Poison">
 		<!-- Poison decreases HP. -->
@@ -162,6 +167,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16414" toLevel="1" name="Peaceful Zone - Recovery">
 		<!-- Max HP +10%, Max MP +30%. Cooldown: 10 sec. -->

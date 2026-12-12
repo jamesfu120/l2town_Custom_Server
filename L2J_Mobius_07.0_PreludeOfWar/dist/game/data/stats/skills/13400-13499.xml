@@ -1215,14 +1215,12 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>25</SHOCK>
-				<POISON>25</POISON>
-				<BLEED>25</BLEED>
+				<CONFUSION>25</CONFUSION>
+				<INFECTION>25</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>25</SHOCK>
-				<POISON>25</POISON>
-				<BLEED>25</BLEED>
+				<CONFUSION>25</CONFUSION>
+				<INFECTION>25</INFECTION>
 			</effect>
 			<effect name="CriticalDamage">
 				<amount>15</amount>
@@ -1237,7 +1235,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="Accuracy">
@@ -1258,14 +1256,12 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>25</SLEEP>
-				<PARALYZE>25</PARALYZE>
-				<DERANGEMENT>25</DERANGEMENT>
+				<STUPOR>25</STUPOR>
+				<CONFUSION>25</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>25</SLEEP>
-				<PARALYZE>25</PARALYZE>
-				<DERANGEMENT>25</DERANGEMENT>
+				<STUPOR>25</STUPOR>
+				<CONFUSION>25</CONFUSION>
 			</effect>
 			<effect name="HealEffect">
 				<amount>10</amount>
@@ -1295,15 +1291,13 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>20</PARALYZE>
-				<DERANGEMENT>20</DERANGEMENT>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>20</PARALYZE>
-				<DERANGEMENT>20</DERANGEMENT>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
@@ -1522,10 +1516,10 @@
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>15</BLEED>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1539,10 +1533,10 @@
 				<attribute>HOLY</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>15</POISON>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1556,10 +1550,10 @@
 				<attribute>HOLY</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<BLEED>15</BLEED>
+				<INFECTION>15</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1573,10 +1567,10 @@
 				<attribute>DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1590,10 +1584,10 @@
 				<attribute>EARTH</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>15</DERANGEMENT>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1607,10 +1601,10 @@
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1624,10 +1618,10 @@
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1641,10 +1635,10 @@
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>15</POISON>
+				<INFECTION>15</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1658,10 +1652,10 @@
 				<attribute>WIND</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>15</DERANGEMENT>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1675,10 +1669,10 @@
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>15</BLEED>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1696,10 +1690,10 @@
 				<attribute>HOLY</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>15</POISON>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1717,10 +1711,10 @@
 				<attribute>WIND</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<BLEED>15</BLEED>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1738,10 +1732,10 @@
 				<attribute>DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1759,10 +1753,10 @@
 				<attribute>EARTH</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>15</DERANGEMENT>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1780,10 +1774,10 @@
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1801,10 +1795,10 @@
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1822,10 +1816,10 @@
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>15</POISON>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1843,10 +1837,10 @@
 				<attribute>WIND</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>15</DERANGEMENT>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1865,10 +1859,10 @@
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>15</BLEED>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1887,10 +1881,10 @@
 				<attribute>HOLY</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>15</POISON>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1909,10 +1903,10 @@
 				<attribute>HOLY</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<BLEED>15</BLEED>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1930,10 +1924,10 @@
 				<attribute>DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1952,10 +1946,10 @@
 				<attribute>EARTH</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>15</DERANGEMENT>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1974,10 +1968,10 @@
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -1996,10 +1990,10 @@
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2018,10 +2012,10 @@
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>15</POISON>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2040,10 +2034,10 @@
 				<attribute>WIND</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>15</DERANGEMENT>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>

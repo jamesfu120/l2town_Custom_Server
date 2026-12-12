@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.managers.ClanEntryManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeRecruitBoardDetail;
 
 /**
+ * This packet is sent by the client to request details about a specific pledge recruitment board.<br>
+ * It allows the server to identify which {@code PledgeRecruitInfo} the player is interacting with.
  * @author Sdw
  */
 public class RequestPledgeRecruitBoardDetail extends ClientPacket

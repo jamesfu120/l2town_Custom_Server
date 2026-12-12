@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.punishment.PunishmentTask;
 import org.l2jmobius.gameserver.mechanics.punishment.PunishmentType;
 
 /**
+ * Defines the contract for handling various types of player punishments.<br>
+ * It provides methods to execute {@code PunishmentTask} objects based on specific {@code PunishmentType} values.
  * @author UnAfraid
  */
 public interface IPunishmentHandler

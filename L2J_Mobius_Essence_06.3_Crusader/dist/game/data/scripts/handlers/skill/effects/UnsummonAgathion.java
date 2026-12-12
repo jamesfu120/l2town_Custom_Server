@@ -28,21 +28,41 @@ import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoCubic;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Unsummon Agathion effect implementation.
+ * Handles the logic for the {@code UnsummonAgathion} skill effect.<br>
+ * This class manages the removal of an Agathion when it is unsummoned.
  * @author Zoey76
  */
 public class UnsummonAgathion extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code UnsummonAgathion} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the necessary parameters for the effect.
+	 */
 	public UnsummonAgathion(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of unsummoning an Agathion.<br>
+	 * This method removes the active Agathion from a {@code Player}.<br>
+	 * It updates the player's state and notifies all nearby clients.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who is affected by the action.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

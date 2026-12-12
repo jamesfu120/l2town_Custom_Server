@@ -163,6 +163,7 @@ import quests.Q00499_IncarnationOfGluttonyKaliosSolo.Q00499_IncarnationOfGlutton
 import quests.Q00500_BrothersBoundInChains.Q00500_BrothersBoundInChains;
 import quests.Q00501_ProofOfClanAlliance.Q00501_ProofOfClanAlliance;
 import quests.Q00503_PursuitOfClanAmbition.Q00503_PursuitOfClanAmbition;
+import quests.Q00504_CompetitionForTheBanditStronghold.Q00504_CompetitionForTheBanditStronghold;
 import quests.Q00508_AClansReputation.Q00508_AClansReputation;
 import quests.Q00509_AClansFame.Q00509_AClansFame;
 import quests.Q00510_AClansPrestige.Q00510_AClansPrestige;
@@ -187,6 +188,7 @@ import quests.Q00647_InfluxOfMachines.Q00647_InfluxOfMachines;
 import quests.Q00648_AnIceMerchantsDream.Q00648_AnIceMerchantsDream;
 import quests.Q00650_ABrokenDream.Q00650_ABrokenDream;
 import quests.Q00652_AnAgedExAdventurer.Q00652_AnAgedExAdventurer;
+import quests.Q00655_AGrandPlanForTamingWildBeasts.Q00655_AGrandPlanForTamingWildBeasts;
 import quests.Q00662_AGameOfCards.Q00662_AGameOfCards;
 import quests.Q00663_SeductiveWhispers.Q00663_SeductiveWhispers;
 import quests.Q00688_DefeatTheElrokianRaiders.Q00688_DefeatTheElrokianRaiders;
@@ -207,6 +209,8 @@ import quests.Q00762_AnOminousRequest.Q00762_AnOminousRequest;
 import quests.Q00763_ADauntingTask.Q00763_ADauntingTask;
 import quests.Q00764_WeakeningTheVarkaSilenosForces.Q00764_WeakeningTheVarkaSilenosForces;
 import quests.Q00765_WeakeningTheKetraOrcForces.Q00765_WeakeningTheKetraOrcForces;
+import quests.Q00770_MaintainingTheFieldBusiness.Q00770_MaintainingTheFieldBusiness;
+import quests.Q00771_PartakingInThePurificationCampaign.Q00771_PartakingInThePurificationCampaign;
 import quests.Q00772_PurifyingSouls.Q00772_PurifyingSouls;
 import quests.Q00775_RetrievingTheChaosFragment.Q00775_RetrievingTheChaosFragment;
 import quests.Q00776_SlayDarkLordEkimus.Q00776_SlayDarkLordEkimus;
@@ -234,6 +238,7 @@ import quests.Q00829_MaphrsSalvation.Q00829_MaphrsSalvation;
 import quests.Q00830_TheWayOfTheGiantsPawn.Q00830_TheWayOfTheGiantsPawn;
 import quests.Q00831_SayhasScheme.Q00831_SayhasScheme;
 import quests.Q00833_DevilsTreasureTauti.Q00833_DevilsTreasureTauti;
+import quests.Q00834_AgainstDragonclaw.Q00834_AgainstDragonclaw;
 import quests.Q00835_PitiableMelisa.Q00835_PitiableMelisa;
 import quests.Q00901_HowLavasaurusesAreMade.Q00901_HowLavasaurusesAreMade;
 import quests.Q00902_ReclaimOurEra.Q00902_ReclaimOurEra;
@@ -390,6 +395,7 @@ import quests.Q10450_ADarkAmbition.Q10450_ADarkAmbition;
 import quests.Q10452_IsItEdible.Q10452_IsItEdible;
 import quests.Q10453_StoppingTheWindDragon.Q10453_StoppingTheWindDragon;
 import quests.Q10455_ElikiasLetter.Q10455_ElikiasLetter;
+import quests.Q10456_OperationRescue.Q10456_OperationRescue;
 import quests.Q10457_KefensisIllusion.Q10457_KefensisIllusion;
 import quests.Q10459_ASickAmbition.Q10459_ASickAmbition;
 import quests.Q10460_ReturnOfTheAlligatorHunter.Q10460_ReturnOfTheAlligatorHunter;
@@ -403,6 +409,7 @@ import quests.Q10502_FreyaEmbroideredSoulCloak.Q10502_FreyaEmbroideredSoulCloak;
 import quests.Q10503_FrintezzaEmbroideredSoulCloak.Q10503_FrintezzaEmbroideredSoulCloak;
 import quests.Q10504_JewelOfAntharas.Q10504_JewelOfAntharas;
 import quests.Q10505_JewelOfValakas.Q10505_JewelOfValakas;
+import quests.Q10506_DianasRequest.Q10506_DianasRequest;
 import quests.Q10701_TheRoadToDestruction.Q10701_TheRoadToDestruction;
 import quests.Q10702_TheRoadToInfinity.Q10702_TheRoadToInfinity;
 import quests.Q10703_BottleOfIstinasSoul.Q10703_BottleOfIstinasSoul;
@@ -412,6 +419,8 @@ import quests.Q10707_FlamesOfSorrow.Q10707_FlamesOfSorrow;
 import quests.Q10708_StrengthenTheBarrier.Q10708_StrengthenTheBarrier;
 import quests.Q10709_TheStolenSeed.Q10709_TheStolenSeed;
 import quests.Q10710_LifeEnergyRepository.Q10710_LifeEnergyRepository;
+import quests.Q10726_TheMinstrelsSongPart5.Q10726_TheMinstrelsSongPart5;
+import quests.Q10731_TheMinstrelsSongPart6.Q10731_TheMinstrelsSongPart6;
 import quests.Q10732_AForeignLand.Q10732_AForeignLand;
 import quests.Q10733_TheTestForSurvival.Q10733_TheTestForSurvival;
 import quests.Q10734_DoOrDie.Q10734_DoOrDie;
@@ -507,21 +516,16 @@ import quests.Q10840_TimeToRecover.Q10840_TimeToRecover;
 import quests.Q10841_DeepInsideAteliaFortress.Q10841_DeepInsideAteliaFortress;
 import quests.Q10843_AnomalyInTheEnchantedValley.Q10843_AnomalyInTheEnchantedValley;
 import quests.Q10844_BloodyBattleSeizingSupplies.Q10844_BloodyBattleSeizingSupplies;
+import quests.Q10845_BloodyBattleRescueTheSmiths.Q10845_BloodyBattleRescueTheSmiths;
 import quests.Q10846_BloodyBattleMeetingTheCommander.Q10846_BloodyBattleMeetingTheCommander;
 import quests.not_done.Q00480_AnotherLegacyOfCrumaTower;
-import quests.not_done.Q00504_CompetitionForTheBanditStronghold;
-import quests.not_done.Q00655_AGrandPlanForTamingWildBeasts;
 import quests.not_done.Q00750_SevenFlowers;
 import quests.not_done.Q00767_BanishingEvil;
 import quests.not_done.Q00768_TerrorOfTown;
 import quests.not_done.Q00769_TheTruthConcealedInBeauty;
-import quests.not_done.Q00770_MaintainingTheFieldBusiness;
-import quests.not_done.Q00771_PartakingInThePurificationCampaign;
 import quests.not_done.Q10352_LegacyOfCrumaTower;
 import quests.not_done.Q10357_AltarOfBloodThatAwakensDestruction;
-import quests.not_done.Q10456_OperationRescue;
 import quests.not_done.Q10458_ToTheDesertQuarry;
-import quests.not_done.Q10506_DianasRequest;
 import quests.not_done.Q10713_TheHerosJourneyBloodySwampland;
 import quests.not_done.Q10714_TheHerosJourneySeedOfAnnihilation;
 import quests.not_done.Q10715_TheHerosJourneyHarnakUndergroundRuins;
@@ -537,7 +541,6 @@ import quests.not_done.Q10729_TheHerosJourneyGuillotineFortress;
 import quests.not_done.Q10730_TheHerosJourneyOrbisTemple;
 import quests.not_done.Q10747_TheHerosJourneyPaganTemple;
 import quests.not_done.Q10809_TheHerosJourneyBlazingSwamp;
-import quests.not_done.Q10845_BloodyBattleRescueTheSmiths;
 
 /**
  * @author NosBit, Mobius
@@ -689,7 +692,7 @@ public class QuestMasterHandler
 		Q00500_BrothersBoundInChains.class,
 		Q00501_ProofOfClanAlliance.class,
 		Q00503_PursuitOfClanAmbition.class,
-		Q00504_CompetitionForTheBanditStronghold.class, // TODO: Not done.
+		Q00504_CompetitionForTheBanditStronghold.class,
 		Q00508_AClansReputation.class,
 		Q00509_AClansFame.class,
 		Q00510_AClansPrestige.class,
@@ -714,7 +717,7 @@ public class QuestMasterHandler
 		Q00648_AnIceMerchantsDream.class,
 		Q00650_ABrokenDream.class,
 		Q00652_AnAgedExAdventurer.class,
-		Q00655_AGrandPlanForTamingWildBeasts.class, // TODO: Not done.
+		Q00655_AGrandPlanForTamingWildBeasts.class,
 		Q00662_AGameOfCards.class,
 		Q00663_SeductiveWhispers.class,
 		Q00688_DefeatTheElrokianRaiders.class,
@@ -739,8 +742,8 @@ public class QuestMasterHandler
 		Q00767_BanishingEvil.class, // TODO: Not done.
 		Q00768_TerrorOfTown.class, // TODO: Not done.
 		Q00769_TheTruthConcealedInBeauty.class, // TODO: Not done.
-		Q00770_MaintainingTheFieldBusiness.class, // TODO: Not done.
-		Q00771_PartakingInThePurificationCampaign.class, // TODO: Not done.
+		Q00770_MaintainingTheFieldBusiness.class,
+		Q00771_PartakingInThePurificationCampaign.class,
 		Q00772_PurifyingSouls.class,
 		Q00775_RetrievingTheChaosFragment.class,
 		Q00776_SlayDarkLordEkimus.class,
@@ -768,6 +771,7 @@ public class QuestMasterHandler
 		Q00830_TheWayOfTheGiantsPawn.class,
 		Q00831_SayhasScheme.class,
 		Q00833_DevilsTreasureTauti.class,
+		Q00834_AgainstDragonclaw.class,
 		Q00835_PitiableMelisa.class,
 		Q00901_HowLavasaurusesAreMade.class,
 		Q00902_ReclaimOurEra.class,
@@ -941,7 +945,7 @@ public class QuestMasterHandler
 		Q10503_FrintezzaEmbroideredSoulCloak.class,
 		Q10504_JewelOfAntharas.class,
 		Q10505_JewelOfValakas.class,
-		Q10506_DianasRequest.class, // TODO: Not done.
+		Q10506_DianasRequest.class,
 		Q10701_TheRoadToDestruction.class,
 		Q10702_TheRoadToInfinity.class,
 		Q10703_BottleOfIstinasSoul.class,
@@ -960,10 +964,12 @@ public class QuestMasterHandler
 		Q10722_TheHerosJourneyFortuna.class, // TODO: Not done.
 		Q10724_TheHerosJourneyIsleOfSouls.class, // TODO: Not done.
 		Q10725_TheHerosJourneyNornilsCave.class, // TODO: Not done.
+		Q10726_TheMinstrelsSongPart5.class,
 		Q10727_TheHerosJourneySealOfShilen.class, // TODO: Not done.
 		Q10728_TheHerosJourneyCemetary.class, // TODO: Not done.
 		Q10729_TheHerosJourneyGuillotineFortress.class, // TODO: Not done.
 		Q10730_TheHerosJourneyOrbisTemple.class, // TODO: Not done.
+		Q10731_TheMinstrelsSongPart6.class,
 		Q10732_AForeignLand.class,
 		Q10733_TheTestForSurvival.class,
 		Q10734_DoOrDie.class,

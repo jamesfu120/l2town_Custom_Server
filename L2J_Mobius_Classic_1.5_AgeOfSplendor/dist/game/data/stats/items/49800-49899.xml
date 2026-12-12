@@ -10,6 +10,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49825" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- 1-day item. Cannot be traded/dropped/used in a private store. Can be stored in a warehouse. Uses 1 Fishing Shot.. When fishing, XP/SP bonus +50%. Can be used in Giran / Gludin harbor. Cooldown is 1 min. -->
@@ -21,6 +22,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49826" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- 3-day item. Cannot be traded/dropped/used in a private store. Can be stored in a warehouse. Uses 1 Fishing Shot.. When fishing, XP/SP bonus +50%. Can be used in Giran / Gludin harbor. Cooldown is 1 min. -->
@@ -32,6 +34,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49827" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- 7-day item. Cannot be traded/dropped/used in a private store. Can be stored in a warehouse. Uses 1 Fishing Shot.. When fishing, XP/SP bonus +50%. Can be used in Giran / Gludin harbor. Cooldown is 1 min. -->
@@ -43,6 +46,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49828" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- 30-day item. Cannot be traded/dropped/used in a private store. Can be stored in a warehouse. Uses 1 Fishing Shot.. When fishing, XP/SP bonus +50%. Can be used in Giran / Gludin harbor. Cooldown is 1 min. -->
@@ -54,6 +58,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49829" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- Cannot be dropped. Can be stored in a warehouse. Uses 1 Fishing Shot.. When fishing, XP/SP bonus +50%. Can be used in Giran / Gludin harbor. Cooldown is 1 min. -->
@@ -65,6 +70,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49830" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Full Plate Armor. -->
@@ -76,6 +82,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49831" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Full Plate Helmet. -->
@@ -87,6 +94,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49832" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Full Plate Shield. -->
@@ -98,6 +106,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49833" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Drake Leather Armor. -->
@@ -109,6 +118,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49834" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Drake Leather Boots. -->
@@ -120,6 +130,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49835" name="Food Sack" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Divine Tunic. -->
@@ -131,6 +142,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49836" name="Food Sack" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Divine Stockings. -->
@@ -142,6 +154,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49837" name="Food Sack" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Divine Gloves. -->
@@ -153,6 +166,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49838" name="Food Sack" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Doom Shield. -->
@@ -164,6 +178,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49839" name="Rifken's Dish" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Doom Plate Armor. -->
@@ -175,6 +190,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49840" name="Rifken's Recipe Book" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Doom Helmet. -->
@@ -186,6 +202,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49841" name="Bitter Cold Vodka" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Doom Gloves. -->
@@ -197,6 +214,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49842" name="Bitter Cold Vodka" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Doom Boots. -->
@@ -208,6 +226,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49843" name="Bitter Cold Vodka" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Blue Wolf Breastplate. -->
@@ -219,6 +238,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49844" name="Sayha's Blessing Chest" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Blue Wolf Gaiters. -->
@@ -229,6 +249,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49845" name="Sayha's Blessing" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Blue Wolf Helmet. -->
@@ -239,6 +260,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49846" name="Sayha's Silver Light Blessing" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Blue Wolf Gloves. -->
@@ -249,6 +271,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49847" name="Sayha's Golden Light Blessing" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Blue Wolf Boots. -->
@@ -259,6 +282,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49848" name="Fire Dragon Pendant Chest +10" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Leather Armor of Doom. -->
@@ -270,6 +294,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49467" min="1" max="1" chance="100" minEnchant="10" maxEnchant="10" /> <!-- Fire Dragon Pendant -->
 		</capsuled_items>
@@ -283,6 +308,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49850" name="Ornament Supply Box (A-grade)" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Avadon Circlet. -->
@@ -294,6 +320,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39187" level="1" /> <!-- Ornament Supply Box (A-grade) -->
 		</skills>
@@ -307,6 +334,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49852" name="Secret Book of Baggins' Enchantments - IV" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Avadon Boots. -->
@@ -316,6 +344,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49853" name="Secret Book of Baggins' Enchantments - V" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Blue Wolf Tunic. -->
@@ -325,6 +354,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49854" name="Melissa's MP Recovery Potion" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Blue Wolf Stockings. -->
@@ -339,6 +369,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39198" level="1" /> <!-- Melissa's MP Recovery Potion -->
 		</skills>
@@ -352,6 +383,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49856" name="Sayha's Silver Gift" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Black Ore Ring. -->
@@ -362,6 +394,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49857" name="Sayha's Gift" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Black Ore Earring. -->
@@ -372,6 +405,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49858" name="Wind Token" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Brigandine. -->
@@ -382,6 +416,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49859" name="Weapon Exchange Coupon" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Brigandine Gaiters. -->
@@ -393,6 +428,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49860" name="Hero's Wondrous Cubic" additionalName="7-day" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Brigandine Helmet. -->
@@ -405,6 +441,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49861" name="Life Stone - Tester" additionalName="Tester" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Brigandine Shield. -->
@@ -412,6 +449,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="2" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49862" name="Bracelet of Border Chest" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Manticore Skin Shirt. -->
@@ -424,6 +462,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49703" min="1" max="1" chance="100" /> <!-- Bracelet of Border -->
 		</capsuled_items>
@@ -434,6 +473,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49864" name="Best Dye of STR (STR + 1 DEX - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Manticore Skin Boots. -->
@@ -441,6 +481,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49865" name="Best Dye of CON (CON + 1 STR - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Mithril Tunic. -->
@@ -448,6 +489,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49866" name="Best Dye of CON (CON + 1 DEX - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Mithril Stockings. -->
@@ -455,6 +497,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49867" name="Best Dye of DEX (DEX + 1 STR - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Double-click to obtain all the ingredients necessary for making Elven Mithril Gloves. -->
@@ -462,6 +505,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49868" name="Best Dye of DEX (DEX + 1 CON - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Magic Potion of quick MP recovery. No cooldown. Cannot be used upon full MP. -->
@@ -469,6 +513,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49869" name="Best Dye of INT (INT + 1 MEN - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Get as many these coins as you can and see what will happen! Cannot be traded/dropped/used in a private store. Can be stored in a warehouse. -->
@@ -476,6 +521,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49870" name="Best Dye of INT (INT + 1 WIT - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Double-click to obtain 1 My Teleport Book, 3 My Teleports and 10 My Teleport Scrolls. -->
@@ -483,5 +529,6 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

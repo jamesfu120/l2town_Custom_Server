@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This packet is sent by the client to request that a character stop moving.<br>
+ * It informs the server to halt any current movement actions for the {@code Player}.
  * @author Mobius
  */
 public class RequestStopMove extends ClientPacket

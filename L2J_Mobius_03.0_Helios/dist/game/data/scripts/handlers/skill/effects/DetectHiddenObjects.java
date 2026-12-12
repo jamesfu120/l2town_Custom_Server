@@ -25,21 +25,40 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Detect Hidden Objects effect implementation.
+ * This class handles the logic for the {@code DetectHiddenObjects} skill effect.<br>
+ * It allows players to perceive objects that are otherwise hidden in the game world.
  * @author UnAfraid
  */
 public class DetectHiddenObjects extends AbstractEffect
 {
+	/**
+	 * Initializes a new {@code DetectHiddenObjects} effect.<br>
+	 * This constructor sets up the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public DetectHiddenObjects(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill on a target.<br>
+	 * This method reveals hidden doors if they are affected by the skill.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} or object receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

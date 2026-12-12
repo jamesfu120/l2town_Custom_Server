@@ -22,7 +22,6 @@ package handlers.bypass.npc;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.StringTokenizer;
 import java.util.concurrent.TimeUnit;
@@ -33,7 +32,6 @@ import org.l2jmobius.gameserver.config.NpcConfig;
 import org.l2jmobius.gameserver.config.RatesConfig;
 import org.l2jmobius.gameserver.config.custom.PremiumSystemConfig;
 import org.l2jmobius.gameserver.data.xml.ItemData;
-import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -45,10 +43,13 @@ import org.l2jmobius.gameserver.entity.actor.holders.npc.DropHolder;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
+import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
+ * This class handles the modification of NPC visual properties via bypass commands.<br>
+ * It allows for dynamic adjustments to how NPCs appear in the game world.
  * @author NosBit, Mobius
  */
 public class NpcViewMod implements IBypassHandler
@@ -60,6 +61,15 @@ public class NpcViewMod implements IBypassHandler
 	
 	private static final int DROP_LIST_ITEMS_PER_PAGE = 10;
 	
+	/**
+	 * Processes a bypass command sent by a player.<br>
+	 * This method handles commands like view, droplist, skills, and aggrolist.<br>
+	 * It identifies the target {@code Creature} and sends the corresponding information to the player.
+	 * @param command The full command string provided by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @param bypassOrigin The {@code Creature} that initiated the bypass action.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature bypassOrigin)
 	{
@@ -197,12 +207,24 @@ public class NpcViewMod implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * Sends an information window to the player regarding a specific NPC.<br>
+	 * This method populates an HTML message with stats like HP, MP, and attack values.<br>
+	 * It also calculates respawn times based on the NPC spawn configuration.
+	 * @param player The {@code Player} who will receive the information packet.
+	 * @param npc The {@code Npc} whose data will be displayed in the view.
+	 */
 	public static void sendNpcView(Player player, Npc npc)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -225,9 +247,11 @@ public class NpcViewMod implements IBypassHandler
 			long min = Long.MAX_VALUE;
 			for (TimeUnit tu : TimeUnit.values())
 			{
-				final long minTimeFromMillis = tu.convert(npcSpawn.getRespawnMinDelay(), TimeUnit.MILLISECONDS);
-				final long maxTimeFromMillis = tu.convert(npcSpawn.getRespawnMaxDelay(), TimeUnit.MILLISECONDS);
-				if ((TimeUnit.MILLISECONDS.convert(minTimeFromMillis, tu) == npcSpawn.getRespawnMinDelay()) && (TimeUnit.MILLISECONDS.convert(maxTimeFromMillis, tu) == npcSpawn.getRespawnMaxDelay()) && (min > minTimeFromMillis))
+				final int minRespawnDelayVal = npcSpawn.getRespawnMinDelay();
+				final int maxRespawnDelayVal = npcSpawn.getRespawnMaxDelay();
+				final long minTimeFromMillis = tu.convert(minRespawnDelayVal, TimeUnit.MILLISECONDS);
+				final long maxTimeFromMillis = tu.convert(maxRespawnDelayVal, TimeUnit.MILLISECONDS);
+				if ((TimeUnit.MILLISECONDS.convert(minTimeFromMillis, tu) == minRespawnDelayVal) && (TimeUnit.MILLISECONDS.convert(maxTimeFromMillis, tu) == maxRespawnDelayVal) && (min > minTimeFromMillis))
 				{
 					min = minTimeFromMillis;
 					timeUnit = tu;
@@ -256,7 +280,7 @@ public class NpcViewMod implements IBypassHandler
 		html.replace("%mdef%", (int) npc.getMDef(player, null));
 		html.replace("%atkspd%", npc.getPAtkSpd());
 		html.replace("%castspd%", npc.getMAtkSpd());
-		html.replace("%critrate%", npc.getStat().getCriticalHit(player, null));
+		html.replace("%critrate%", npc.getStat().getCriticalHit());
 		html.replace("%evasion%", npc.getEvasionRate(player));
 		html.replace("%accuracy%", npc.getStat().getAccuracy());
 		html.replace("%speed%", (int) npc.getStat().getMoveSpeed());
@@ -264,6 +288,13 @@ public class NpcViewMod implements IBypassHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Sends a custom HTML message to the player showing the skills of an {@code Npc}.<br>
+	 * This method builds a table containing skill icons, names, IDs, and levels.<br>
+	 * The generated content is injected into a specific HTML template.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param npc The {@code Npc} whose skills will be displayed.
+	 */
 	private void sendNpcSkillView(Player player, Npc npc)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -304,6 +335,13 @@ public class NpcViewMod implements IBypassHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Sends the aggro list of an {@code Npc} to a {@code Player}.<br>
+	 * This method builds an HTML message containing the names, hate values, and damage of all current attackers.<br>
+	 * It replaces placeholders in the template with actual data from the {@code Npc}.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param npc The {@code Npc} whose aggro list is being displayed.
+	 */
 	private void sendAggroListView(Player player, Npc npc)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -334,6 +372,13 @@ public class NpcViewMod implements IBypassHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Generates the HTML buttons for displaying NPC drops.<br>
+	 * It checks if the {@code Npc} has any drop groups, death drops, or spoil lists.<br>
+	 * The method returns an HTML table containing the appropriate buttons based on available data.
+	 * @param npc The {@code Npc} object to check for drop information.
+	 * @return A {@code String} containing the HTML code for the buttons.
+	 */
 	private static String getDropListButtons(Npc npc)
 	{
 		final StringBuilder sb = new StringBuilder();
@@ -359,6 +404,15 @@ public class NpcViewMod implements IBypassHandler
 		return sb.toString();
 	}
 	
+	/**
+	 * Sends a formatted list of drops for an {@code Npc} to a {@code Player}.<br>
+	 * It calculates drop rates and amounts based on server configurations and player stats.<br>
+	 * The method handles pagination and displays the results in an HTML-like format.
+	 * @param player The {@code Player} receiving the drop information.
+	 * @param npc The {@code Npc} whose drops are being displayed.
+	 * @param dropType The type of drops to display, such as {@code DropType#SPOIL}.
+	 * @param pageValue The specific page number to display from the list.
+	 */
 	private void sendNpcDropList(Player player, Npc npc, DropType dropType, int pageValue)
 	{
 		List<DropHolder> dropList = null;
@@ -398,7 +452,7 @@ public class NpcViewMod implements IBypassHandler
 			return;
 		}
 		
-		Collections.sort(dropList, (d1, d2) -> Integer.valueOf(d1.getItemId()).compareTo(Integer.valueOf(d2.getItemId())));
+		dropList.sort((d1, d2) -> Integer.compare(d1.getItemId(), d2.getItemId()));
 		
 		int pages = dropList.size() / DROP_LIST_ITEMS_PER_PAGE;
 		if ((DROP_LIST_ITEMS_PER_PAGE * pages) < dropList.size())

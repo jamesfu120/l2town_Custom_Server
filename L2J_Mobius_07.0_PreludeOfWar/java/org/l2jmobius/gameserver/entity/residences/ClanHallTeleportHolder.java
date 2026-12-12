@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
+ * This class represents a specific {@code Location} used for teleporting to a clan hall.<br>
+ * It stores the necessary coordinates and data required to handle these teleports.
  * @author St3eT
  */
 public class ClanHallTeleportHolder extends Location
@@ -28,6 +30,16 @@ public class ClanHallTeleportHolder extends Location
 	private final int _minFunctionLevel;
 	private final int _cost;
 	
+	/**
+	 * Creates a new {@code ClanHallTeleportHolder} at a specific location.<br>
+	 * This constructor initializes the teleport destination and its requirements.
+	 * @param npcStringId The unique identifier for the NPC associated with this teleport.
+	 * @param x The X coordinate of the teleport destination.
+	 * @param y The Y coordinate of the teleport destination.
+	 * @param z The Z coordinate of the teleport destination.
+	 * @param minFunctionLevel The minimum level required to use this teleport.
+	 * @param cost The amount of currency required to use this teleport.
+	 */
 	public ClanHallTeleportHolder(int npcStringId, int x, int y, int z, int minFunctionLevel, int cost)
 	{
 		super(x, y, z);
@@ -36,16 +48,31 @@ public class ClanHallTeleportHolder extends Location
 		_cost = cost;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the NPC associated with this teleport.<br>
+	 * This ID is used to identify the specific entity in the game world.
+	 * @return the {@code NpcStringId} of the NPC.
+	 */
 	public NpcStringId getNpcStringId()
 	{
 		return _npcStringId;
 	}
 	
+	/**
+	 * Retrieves the minimum function level required for this teleport.<br>
+	 * This value is used to check if a player meets the necessary requirements.
+	 * @return The minimum function level as an {@code int}.
+	 */
 	public int getMinFunctionLevel()
 	{
 		return _minFunctionLevel;
 	}
 	
+	/**
+	 * Retrieves the teleportation cost.<br>
+	 * This value represents the amount required to use this specific teleport.
+	 * @return The {@code int} value of the cost.
+	 */
 	public int getCost()
 	{
 		return _cost;

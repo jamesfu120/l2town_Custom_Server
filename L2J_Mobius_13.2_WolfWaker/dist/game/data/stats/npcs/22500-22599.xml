@@ -656,6 +656,9 @@
 			<param name="IsAggressive" value="1" />
 			<param name="MovingAttack" value="0" />
 			<param name="MoveArounding" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="5961" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -701,6 +704,9 @@
 			<param name="IsAggressive" value="1" />
 			<param name="MovingAttack" value="0" />
 			<param name="MoveArounding" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="5962" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>

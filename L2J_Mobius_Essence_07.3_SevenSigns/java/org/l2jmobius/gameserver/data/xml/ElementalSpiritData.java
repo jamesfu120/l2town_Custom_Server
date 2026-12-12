@@ -34,6 +34,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.entity.item.holders.ElementalSpiritTemplateHolder;
 
 /**
+ * This class handles the loading and storage of {@code ElementalSpirit} data from XML files.<br>
+ * It provides a structured way to access properties for different elemental spirits in the game.
  * @author JoeAlisson
  */
 public class ElementalSpiritData implements IXmlReader
@@ -53,11 +55,20 @@ public class ElementalSpiritData implements IXmlReader
 	
 	private static final Map<Byte, Map<Byte, ElementalSpiritTemplateHolder>> SPIRIT_DATA = new HashMap<>(4);
 	
+	/**
+	 * Initializes a new instance of the {@code ElementalSpiritData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected ElementalSpiritData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the elemental spirit data from the XML file.<br>
+	 * This method initializes the {@code SPIRIT_DATA} map by parsing the datapack.<br>
+	 * It logs the total number of templates loaded to the server log.
+	 */
 	@Override
 	public void load()
 	{
@@ -65,12 +76,24 @@ public class ElementalSpiritData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + SPIRIT_DATA.size() + " elemental spirit templates.");
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document} into spirit data.<br>
+	 * This method reads all spirits defined in the provided file.
+	 * @param document The {@code Document} object containing the XML structure.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
 		forEach(document, "list", list -> forEach(list, "spirit", this::parseSpirit));
 	}
 	
+	/**
+	 * Parses a single spirit node from the XML data.<br>
+	 * This method extracts attributes and child nodes to create an {@code ElementalSpiritTemplateHolder}.<br>
+	 * It populates the holder with level information, evolution items, and absorption items.
+	 * @param spiritNode The {@code Node} representing a spirit in the XML document.
+	 */
 	private void parseSpirit(Node spiritNode)
 	{
 		final NamedNodeMap attributes = spiritNode.getAttributes();
@@ -111,11 +134,23 @@ public class ElementalSpiritData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Retrieves a specific spirit template based on its type and stage.<br>
+	 * This method looks up the data in the internal registry.
+	 * @param type The {@code byte} identifier for the spirit type.
+	 * @param stage The {@code byte} value representing the evolution stage.
+	 * @return The corresponding {@code ElementalSpiritTemplateHolder} or {@code null}.
+	 */
 	public ElementalSpiritTemplateHolder getSpirit(byte type, byte stage)
 	{
 		return SPIRIT_DATA.getOrDefault(type, Collections.emptyMap()).get(stage);
 	}
 	
+	/**
+	 * Retrieves the global instance of {@code ElementalSpiritData}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The single shared instance of {@code ElementalSpiritData}.
+	 */
 	public static ElementalSpiritData getInstance()
 	{
 		return Singleton.INSTANCE;

@@ -1190,13 +1190,13 @@
 			<skill id="50527" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Frost Lord's Dagger -->
 			<skill id="50527" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Frost Lord's Dagger -->
 			<skill id="50527" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Frost Lord's Dagger -->
-			<skill id="50402" level="1" type="ON_BLESSING" /> <!-- Weapon Blessing Effect -->
-			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- +5 Boss Weapon Blessing Effect -->
-			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- +6 Boss' Weapon Blessing Effect -->
-			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- +7 Boss' Weapon Blessing Effect -->
-			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- +8 Boss' Weapon Blessing Effect -->
-			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- +9 Boss' Weapon Blessing Effect -->
-			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- +10 Boss' Weapon Blessing Effect -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
+			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
+			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
+			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
+			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
+			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
 		</skills>
 	</item>
 	<item id="96755" name="Frost Lord's Spear" additionalName="Sealed" type="Weapon">
@@ -1345,13 +1345,13 @@
 			<skill id="50535" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Frost Lord's Blade Fists -->
 			<skill id="50535" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Frost Lord's Blade Fists -->
 			<skill id="50535" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Frost Lord's Blade Fists -->
-			<skill id="50404" level="1" type="ON_BLESSING" /> <!-- Weapon Blessing Effect -->
-			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- +5 Boss Weapon Blessing Effect -->
-			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- +6 Boss' Weapon Blessing Effect -->
-			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- +7 Boss' Weapon Blessing Effect -->
-			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- +8 Boss' Weapon Blessing Effect -->
-			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- +9 Boss' Weapon Blessing Effect -->
-			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- +10 Boss' Weapon Blessing Effect -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
+			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
+			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
+			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
+			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
+			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
 		</skills>
 	</item>
 	<item id="96758" name="Frost Lord's Magic Blunt Weapon" additionalName="Sealed" type="Weapon">
@@ -1449,13 +1449,13 @@
 			<skill id="50533" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Frost Lord's Staff -->
 			<skill id="50533" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Frost Lord's Staff -->
 			<skill id="50533" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Frost Lord's Staff -->
-			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Weapon Blessing Effect -->
-			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- +5 Boss Weapon Blessing Effect -->
-			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- +6 Boss' Weapon Blessing Effect -->
-			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- +7 Boss' Weapon Blessing Effect -->
-			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- +8 Boss' Weapon Blessing Effect -->
-			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- +9 Boss' Weapon Blessing Effect -->
-			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- +10 Boss' Weapon Blessing Effect -->
+			<skill id="50399" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
+			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
+			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
+			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
+			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
+			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
 		</skills>
 	</item>
 	<item id="96760" name="Frost Lord's Ancient Sword" additionalName="Sealed" type="Weapon">
@@ -1652,13 +1652,13 @@
 			<skill id="50534" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Frost Lord's Dual Swords -->
 			<skill id="50534" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Frost Lord's Dual Swords -->
 			<skill id="50534" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Frost Lord's Dual Swords -->
-			<skill id="50404" level="1" type="ON_BLESSING" /> <!-- Weapon Blessing Effect -->
-			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- +5 Boss Weapon Blessing Effect -->
-			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- +6 Boss' Weapon Blessing Effect -->
-			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- +7 Boss' Weapon Blessing Effect -->
-			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- +8 Boss' Weapon Blessing Effect -->
-			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- +9 Boss' Weapon Blessing Effect -->
-			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- +10 Boss' Weapon Blessing Effect -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
+			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
+			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
+			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
+			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
+			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
 		</skills>
 	</item>
 	<item id="96764" name="Package: Beleth's Soul Eater" additionalName="Sealed" type="EtcItem">

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers;
 
@@ -139,6 +143,7 @@ import handlers.chat.commands.admin.AdminAdmin;
 import handlers.chat.commands.admin.AdminAnnouncements;
 import handlers.chat.commands.admin.AdminAugment;
 import handlers.chat.commands.admin.AdminBuffs;
+import handlers.chat.commands.admin.AdminCalendar;
 import handlers.chat.commands.admin.AdminCamera;
 import handlers.chat.commands.admin.AdminCastle;
 import handlers.chat.commands.admin.AdminChangeAccessLevel;
@@ -161,6 +166,7 @@ import handlers.chat.commands.admin.AdminFakePlayers;
 import handlers.chat.commands.admin.AdminFence;
 import handlers.chat.commands.admin.AdminFightCalculator;
 import handlers.chat.commands.admin.AdminFortSiege;
+import handlers.chat.commands.admin.AdminFreeCam;
 import handlers.chat.commands.admin.AdminGeodata;
 import handlers.chat.commands.admin.AdminGm;
 import handlers.chat.commands.admin.AdminGmChat;
@@ -174,6 +180,7 @@ import handlers.chat.commands.admin.AdminHtml;
 import handlers.chat.commands.admin.AdminHwid;
 import handlers.chat.commands.admin.AdminInstance;
 import handlers.chat.commands.admin.AdminInstanceZone;
+import handlers.chat.commands.admin.AdminInventory;
 import handlers.chat.commands.admin.AdminInvul;
 import handlers.chat.commands.admin.AdminKick;
 import handlers.chat.commands.admin.AdminKill;
@@ -316,6 +323,7 @@ import handlers.skill.targets.affectscope.Fan;
 import handlers.skill.targets.affectscope.FanPB;
 import handlers.skill.targets.affectscope.Party;
 import handlers.skill.targets.affectscope.PartyPledge;
+import handlers.skill.targets.affectscope.PartyPledgeAlly;
 import handlers.skill.targets.affectscope.Pledge;
 import handlers.skill.targets.affectscope.PointBlank;
 import handlers.skill.targets.affectscope.Range;
@@ -329,8 +337,10 @@ import handlers.skill.targets.affectscope.SummonExceptMaster;
 import handlers.skill.targets.affectscope.ValakasScope;
 
 /**
- * Master handler.
- * @author UnAfraid
+ * This class serves as the master handler for managing various game actions and commands.<br>
+ * It coordinates the registration and execution of multiple {@code IHandler} implementations.<br>
+ * Use this class to access core logic for user interactions, chat systems, and administrative commands.
+ * @author UnAfraid, Mobius
  */
 public class MasterHandler
 {
@@ -384,6 +394,7 @@ public class MasterHandler
 			AdminAnnouncements.class,
 			AdminAugment.class,
 			AdminBuffs.class,
+			AdminCalendar.class,
 			AdminCamera.class,
 			AdminChangeAccessLevel.class,
 			AdminClan.class,
@@ -406,6 +417,7 @@ public class MasterHandler
 			AdminFence.class,
 			AdminFightCalculator.class,
 			AdminFortSiege.class,
+			AdminFreeCam.class,
 			AdminGeodata.class,
 			AdminGm.class,
 			AdminGmChat.class,
@@ -419,6 +431,7 @@ public class MasterHandler
 			AdminHwid.class,
 			AdminInstance.class,
 			AdminInstanceZone.class,
+			AdminInventory.class,
 			AdminInvul.class,
 			AdminKick.class,
 			AdminKill.class,
@@ -477,6 +490,7 @@ public class MasterHandler
 			Observation.class,
 			PlayerHelp.class,
 			PrivateWarehouse.class,
+			Rebirth.class,
 			ReleaseAttribute.class,
 			ScriptLink.class,
 			SkillList.class,
@@ -639,6 +653,7 @@ public class MasterHandler
 			FanPB.class,
 			Party.class,
 			PartyPledge.class,
+			PartyPledgeAlly.class,
 			Pledge.class,
 			PointBlank.class,
 			Range.class,
@@ -678,6 +693,12 @@ public class MasterHandler
 		}
 	};
 	
+	/**
+	 * This is the main entry point for loading game handlers.<br>
+	 * It initializes all required {@code IHandler} instances and registers them.<br>
+	 * The method logs the progress of the loading process to the console.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		LOGGER.info("Loading Handlers...");

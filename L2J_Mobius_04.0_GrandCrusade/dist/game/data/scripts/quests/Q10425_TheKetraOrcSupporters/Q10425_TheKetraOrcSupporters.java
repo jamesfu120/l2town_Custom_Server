@@ -65,6 +65,9 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 		27512, // Varka Backup Wizard
 	};
 	
+	// Items
+	private static final int EAS = 26353; // Scroll: Enchant Armor (S-grade)
+	
 	// Misc
 	private static final int MIN_LEVEL = 76;
 	private static final int MAX_LEVEL = 80;
@@ -102,6 +105,11 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 			}
 			case "33852-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -111,10 +119,11 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
+					giveItems(player, EAS, 2);
 					giveStoryQuestReward(npc, player);
 					if ((player.getLevel() >= MIN_LEVEL) && (player.getLevel() <= MAX_LEVEL))
 					{
-						addExpAndSp(player, 492760460, 5519);
+						addExpAndSp(player, 22_997_520, 5519);
 					}
 					
 					htmltext = event;
@@ -165,33 +174,33 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 				int wizardCount = qs.getInt("KillCount_" + EMBRYO_WIZARD);
 				if (npc.getId() == EMBRYO_SHOOTER)
 				{
-					if (shooterCount < 100)
+					if (shooterCount < 50)
 					{
 						qs.set("KillCount_" + EMBRYO_SHOOTER, ++shooterCount);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 				}
-				else if (wizardCount < 100)
+				else if (wizardCount < 50)
 				{
 					qs.set("KillCount_" + EMBRYO_WIZARD, ++wizardCount);
 					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				
-				if ((shooterCount >= 100) && (wizardCount >= 100))
+				if ((shooterCount >= 50) && (wizardCount >= 50))
 				{
 					qs.setCond(2, true);
 				}
 			}
 			else if (ArrayUtil.contains(WIZARD_MONSTERS, npc.getId()))
 			{
-				if (qs.getInt("KillCount_" + EMBRYO_WIZARD) < 100)
+				if (qs.getInt("KillCount_" + EMBRYO_WIZARD) < 50)
 				{
 					final Npc embryo = addSpawn(EMBRYO_WIZARD, npc, false, 60000);
 					addAttackPlayerDesire(embryo, killer);
 					embryo.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_DARE_INTERFERE_WITH_EMBRYO_SURELY_YOU_WISH_FOR_DEATH);
 				}
 			}
-			else if (qs.getInt("KillCount_" + EMBRYO_SHOOTER) < 100)
+			else if (qs.getInt("KillCount_" + EMBRYO_SHOOTER) < 50)
 			{
 				final Npc embryo = addSpawn(EMBRYO_SHOOTER, npc, false, 60000);
 				addAttackPlayerDesire(embryo, killer);

@@ -349,6 +349,7 @@
 		<effectPoint>-574</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15429" toLevel="1" name="Hold">
 		<!-- Lindvior's AoE Aerial Yoke. -->
@@ -658,8 +659,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>82</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>81</mpConsume>
+		<mpInitialConsume>21</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="HpDrain">
@@ -739,8 +740,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>226</mpConsume>
-		<mpInitialConsume>56</mpInitialConsume>
+		<mpConsume>225</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>400</power>
@@ -812,8 +813,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>6</mpConsume>
-		<mpInitialConsume>1</mpInitialConsume>
+		<mpConsume>5</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>400</power>
@@ -1070,7 +1071,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>109</mpConsume>
+		<mpConsume>87</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>INFECTION</trait>
 		<effects>
@@ -1095,8 +1097,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>42</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpConsume>41</mpConsume>
+		<mpInitialConsume>11</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>400</power>
@@ -1116,8 +1118,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>102</mpConsume>
-		<mpInitialConsume>25</mpInitialConsume>
+		<mpConsume>101</mpConsume>
+		<mpInitialConsume>26</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -1140,8 +1142,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>30</mpConsume>
-		<mpInitialConsume>7</mpInitialConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>450</power>
@@ -1163,8 +1165,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>30</mpConsume>
-		<mpInitialConsume>7</mpInitialConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<effects>
 			<effect name="DeathLink">
 				<power>350</power>
@@ -1576,6 +1578,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15487" toLevel="1" name="Disarray">
 		<!-- Inflicts physical damage on a single target. -->
@@ -1635,6 +1638,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15493" toLevel="1" name="Charge">
 		<!-- Launches an attack on a target. -->

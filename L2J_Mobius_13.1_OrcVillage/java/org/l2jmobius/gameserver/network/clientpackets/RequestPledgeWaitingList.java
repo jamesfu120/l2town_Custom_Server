@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeWaitingList;
 
 /**
+ * This packet is sent by the client to request a list of players currently in the pledge waiting list.<br>
+ * It allows the player to see who is awaiting entry into a specific pledge.
  * @author Sdw
  */
 public class RequestPledgeWaitingList extends ClientPacket

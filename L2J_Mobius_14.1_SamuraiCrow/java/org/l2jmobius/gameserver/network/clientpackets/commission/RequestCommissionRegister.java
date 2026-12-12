@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExCloseCommission;
 
 /**
+ * This packet is sent by the client to request registration for a commission.<br>
+ * It allows a {@code Player} to initiate the process of joining a specific commission.
  * @author NosBit, Ren
  */
 public class RequestCommissionRegister extends ClientPacket

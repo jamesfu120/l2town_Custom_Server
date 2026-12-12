@@ -20,7 +20,6 @@
  */
 package ai.bosses.Kuka;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.SchedulingPattern;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.xml.NpcData;
@@ -42,6 +41,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code Kuka} boss.<br>
+ * It handles specific combat logic, skills, and interactions for this unique NPC.
  * @author Symb1OS
  */
 public class Kuka extends Script
@@ -73,6 +74,11 @@ public class Kuka extends Script
 	private final SchedulingPattern _despawnKukaPattern;
 	private final SchedulingPattern _despawnJisraPattern;
 	
+	/**
+	 * Initializes the {@code Kuka} script.<br>
+	 * Sets up event IDs and scheduling patterns.<br>
+	 * Starts background threads for spawning and despawning NPCs.
+	 */
 	private Kuka()
 	{
 		addFirstTalkId(KHAMIN);
@@ -86,11 +92,19 @@ public class Kuka extends Script
 		_despawnKukaPattern = new SchedulingPattern(KUKA_DESPAWN_PATTERN);
 		_despawnJisraPattern = new SchedulingPattern(JISRA_DESPAWN_PATTERN);
 		
-		ThreadPool.scheduleAtFixedRate(() -> onSpawn(KUKA, KUKA_LOC, _respawnKukaPattern), _respawnKukaPattern.getDelayToNextFromNow(), 1000 * 60 * 60 * 2);
-		ThreadPool.scheduleAtFixedRate(() -> onDespawn(KUKA), _despawnKukaPattern.getDelayToNextFromNow(), 1000 * 60 * 60 * 2);
-		ThreadPool.scheduleAtFixedRate(() -> onDespawn(JISRA), _despawnJisraPattern.getDelayToNextFromNow(), 1000 * 60 * 60 * 2);
+		startScriptTimer("SPAWN_KUKA", _respawnKukaPattern.getDelayToNextFromNow(), 1000 * 60 * 60 * 2);
+		startScriptTimer("DESPAWN_KUKA", _despawnKukaPattern.getDelayToNextFromNow(), 1000 * 60 * 60 * 2);
+		startScriptTimer("DESPAWN_JISRA", _despawnJisraPattern.getDelayToNextFromNow(), 1000 * 60 * 60 * 2);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Kuka} script.<br>
+	 * It checks for a teleport request and moves the player if allowed.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return A string representing the result or a message ID, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -108,13 +122,43 @@ public class Kuka extends Script
 		return event;
 	}
 	
-	// @Override
-	// public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "SPAWN_KUKA":
+			{
+				onSpawn(KUKA, KUKA_LOC, _respawnKukaPattern);
+				break;
+			}
+			case "DESPAWN_KUKA":
+			{
+				onDespawn(KUKA);
+				break;
+			}
+			case "DESPAWN_JISRA":
+			{
+				onDespawn(JISRA);
+				break;
+			}
+		}
+	}
+	
+	// Overrides the attack method for an NPC when hit by a player.
 	// {
 	// // TODO: Jisra casting self buff.
 	// return super.onAttack(npc, attacker, damage, isSummon);
 	// }
 	
+	/**
+	 * Handles the logic that occurs when an {@code Npc} is killed.<br>
+	 * This method triggers specific rewards or events based on which NPC died.<br>
+	 * It handles special interactions for both Kuka and Jisra NPCs.
+	 * @param npc The {@code Npc} instance that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill occurred via a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -134,7 +178,6 @@ public class Kuka extends Script
 			
 			final Npc jisra = onSpawn(JISRA, JISRA_LOC, null);
 			addAttackPlayerDesire(jisra, killer);
-			
 		}
 		else if (npcId == JISRA)
 		{
@@ -144,6 +187,13 @@ public class Kuka extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if a player is allowed to enter the zone.<br>
+	 * If they are not permitted, they are teleported out and receive a message.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The type of the {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -154,6 +204,12 @@ public class Kuka extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a boss despawns.<br>
+	 * This method removes all active monsters associated with the given {@code bossId}.<br>
+	 * It deletes the spawn data from the database and removes the NPCs from the world.
+	 * @param bossId The unique identifier of the boss to despawn.
+	 */
 	private void onDespawn(int bossId)
 	{
 		for (Spawn spawn : SpawnTable.getInstance().getSpawns(bossId))
@@ -169,6 +225,14 @@ public class Kuka extends Script
 		}
 	}
 	
+	/**
+	 * Handles the creation of a new {@code Npc} instance.<br>
+	 * It retrieves the template using the provided ID and registers it in the database.
+	 * @param id The unique identifier for the {@code NpcTemplate}.
+	 * @param location The world coordinates where the NPC will appear.
+	 * @param respawnPattern The pattern used to determine when the NPC should reappear.
+	 * @return The newly created {@code Npc} object, or {@code null} if the spawn failed.
+	 */
 	private Npc onSpawn(int id, Location location, SchedulingPattern respawnPattern)
 	{
 		final NpcTemplate template = NpcData.getInstance().getTemplate(id);
@@ -190,23 +254,48 @@ public class Kuka extends Script
 		return null;
 	}
 	
+	/**
+	 * Checks if the NPC is currently active.<br>
+	 * It returns {@code true} if the status is {@code ALIVE} or {@code COMBAT}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param npc The unique identifier of the NPC to check.
+	 * @return {@code true} if the NPC is alive or in combat, {@code false} otherwise.
+	 */
 	private boolean isAlive(int npc)
 	{
 		final RaidBossStatus status = DatabaseSpawnManager.getInstance().getStatus(npc);
 		return (status == RaidBossStatus.ALIVE) || (status == RaidBossStatus.COMBAT);
 	}
 	
+	/**
+	 * Checks if the {@code Player} is allowed to enter a specific zone.<br>
+	 * This logic considers the current time, boss status, and active buffs.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the movement is permitted, {@code false} otherwise.
+	 */
 	private boolean canMoveToZone(Player player)
 	{
 		return _enterZonePattern.match(System.currentTimeMillis()) || isAlive(KUKA) || player.getEffectList().isAffectedBySkill(PROOF_OF_COURAGE);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Kuka} class.<br>
+	 * It initializes a new instance of the {@code Kuka} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Kuka();

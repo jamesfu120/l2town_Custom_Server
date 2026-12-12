@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/RouteData.xsd">
+	<!-- Antharas's Lair -->
+	<!-- Drake Leader patrol 1, retail super point anta01, starts in its maker box sp01 -->
+	<route name="antharas_patrol_01" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="144499" spawnY="114437" spawnZ="-3712" />
+		<target id="22848" spawnX="144659" spawnY="114437" spawnZ="-3712" />
+		<point X="144588" Y="114415" Z="-3712" delay="0" run="true" />
+		<point X="145028" Y="113964" Z="-3720" delay="0" run="true" />
+		<point X="145565" Y="112796" Z="-3720" delay="0" run="true" />
+		<point X="147292" Y="112298" Z="-3720" delay="0" run="true" />
+		<point X="148870" Y="112879" Z="-3720" delay="0" run="true" />
+		<point X="149289" Y="114446" Z="-3720" delay="0" run="true" />
+		<point X="148699" Y="115797" Z="-3720" delay="0" run="true" />
+		<point X="147622" Y="116455" Z="-3696" delay="0" run="true" />
+		<point X="146089" Y="116189" Z="-3720" delay="0" run="true" />
+		<point X="145478" Y="115466" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Drake Leader patrol 2, retail super point anta02, starts in its maker box sp02 -->
+	<route name="antharas_patrol_02" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="147022" spawnY="116440" spawnZ="-3704" />
+		<target id="22848" spawnX="147182" spawnY="116440" spawnZ="-3704" />
+		<point X="147121" Y="116447" Z="-3704" delay="0" run="true" />
+		<point X="145821" Y="116127" Z="-3720" delay="0" run="true" />
+		<point X="145068" Y="115317" Z="-3720" delay="0" run="true" />
+		<point X="145179" Y="114573" Z="-3720" delay="0" run="true" />
+		<point X="145000" Y="113473" Z="-3720" delay="0" run="true" />
+		<point X="145932" Y="112608" Z="-3720" delay="0" run="true" />
+		<point X="146666" Y="112633" Z="-3720" delay="0" run="true" />
+		<point X="147091" Y="112393" Z="-3720" delay="0" run="true" />
+		<point X="148426" Y="111834" Z="-3720" delay="0" run="true" />
+		<point X="149058" Y="112739" Z="-3720" delay="0" run="true" />
+		<point X="149142" Y="114352" Z="-3720" delay="0" run="true" />
+		<point X="149043" Y="115349" Z="-3720" delay="0" run="true" />
+		<point X="148261" Y="116040" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Drake Leader patrol 3, retail super point anta03, starts in its maker box sp03 -->
+	<route name="antharas_patrol_03" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="148961" spawnY="115706" spawnZ="-3704" />
+		<target id="22848" spawnX="149121" spawnY="115706" spawnZ="-3704" />
+		<point X="149046" Y="115713" Z="-3704" delay="0" run="true" />
+		<point X="148057" Y="116273" Z="-3720" delay="0" run="true" />
+		<point X="146962" Y="116166" Z="-3720" delay="0" run="true" />
+		<point X="146389" Y="116343" Z="-3720" delay="0" run="true" />
+		<point X="145427" Y="115902" Z="-3720" delay="0" run="true" />
+		<point X="145046" Y="115063" Z="-3720" delay="0" run="true" />
+		<point X="144970" Y="114122" Z="-3720" delay="0" run="true" />
+		<point X="145268" Y="113186" Z="-3720" delay="0" run="true" />
+		<point X="145917" Y="112638" Z="-3720" delay="0" run="true" />
+		<point X="147622" Y="112236" Z="-3720" delay="0" run="true" />
+		<point X="148443" Y="111807" Z="-3720" delay="0" run="true" />
+		<point X="149182" Y="113166" Z="-3720" delay="0" run="true" />
+		<point X="149326" Y="114798" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Drake Leader patrol 4, retail super point anta04, starts in its maker box sp04 -->
+	<route name="antharas_patrol_04" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="148891" spawnY="112462" spawnZ="-3720" />
+		<target id="22848" spawnX="149051" spawnY="112462" spawnZ="-3720" />
+		<point X="148969" Y="112462" Z="-3720" delay="0" run="true" />
+		<point X="149307" Y="114122" Z="-3720" delay="0" run="true" />
+		<point X="149288" Y="115027" Z="-3720" delay="0" run="true" />
+		<point X="149201" Y="115569" Z="-3704" delay="0" run="true" />
+		<point X="147999" Y="116333" Z="-3720" delay="0" run="true" />
+		<point X="147147" Y="116334" Z="-3712" delay="0" run="true" />
+		<point X="146400" Y="116303" Z="-3720" delay="0" run="true" />
+		<point X="145724" Y="116099" Z="-3720" delay="0" run="true" />
+		<point X="145416" Y="115539" Z="-3720" delay="0" run="true" />
+		<point X="144759" Y="115017" Z="-3720" delay="0" run="true" />
+		<point X="145048" Y="114051" Z="-3720" delay="0" run="true" />
+		<point X="145052" Y="113345" Z="-3720" delay="0" run="true" />
+		<point X="145976" Y="112652" Z="-3720" delay="0" run="true" />
+		<point X="146742" Y="112671" Z="-3720" delay="0" run="true" />
+		<point X="147298" Y="112206" Z="-3720" delay="0" run="true" />
+		<point X="148285" Y="111836" Z="-3720" delay="0" run="true" />
+		<point X="148868" Y="112217" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Drake Leader patrol 5, retail super point anta05, starts in its maker box sp05 -->
+	<route name="antharas_patrol_05" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="146326" spawnY="112414" spawnZ="-3720" />
+		<target id="22848" spawnX="146486" spawnY="112414" spawnZ="-3720" />
+		<point X="146396" Y="112467" Z="-3720" delay="0" run="true" />
+		<point X="147275" Y="112366" Z="-3720" delay="0" run="true" />
+		<point X="148404" Y="111708" Z="-3720" delay="0" run="true" />
+		<point X="149011" Y="112200" Z="-3720" delay="0" run="true" />
+		<point X="148978" Y="112976" Z="-3720" delay="0" run="true" />
+		<point X="149389" Y="114042" Z="-3720" delay="0" run="true" />
+		<point X="149190" Y="115059" Z="-3720" delay="0" run="true" />
+		<point X="148757" Y="115760" Z="-3720" delay="0" run="true" />
+		<point X="148243" Y="115972" Z="-3720" delay="0" run="true" />
+		<point X="147309" Y="116338" Z="-3704" delay="0" run="true" />
+		<point X="146711" Y="116448" Z="-3720" delay="0" run="true" />
+		<point X="146132" Y="116125" Z="-3720" delay="0" run="true" />
+		<point X="145514" Y="115844" Z="-3720" delay="0" run="true" />
+		<point X="144996" Y="114996" Z="-3720" delay="0" run="true" />
+		<point X="144919" Y="114193" Z="-3720" delay="0" run="true" />
+		<point X="145296" Y="113303" Z="-3720" delay="0" run="true" />
+		<point X="145900" Y="112548" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Drake Leader patrol 6, retail super point anta06, starts in its maker box sp06 -->
+	<route name="antharas_patrol_06" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="145147" spawnY="115616" spawnZ="-3720" />
+		<target id="22848" spawnX="145307" spawnY="115616" spawnZ="-3720" />
+		<point X="145243" Y="115607" Z="-3720" delay="0" run="true" />
+		<point X="144847" Y="115093" Z="-3720" delay="0" run="true" />
+		<point X="144861" Y="114199" Z="-3720" delay="0" run="true" />
+		<point X="145144" Y="113171" Z="-3720" delay="0" run="true" />
+		<point X="145911" Y="112548" Z="-3720" delay="0" run="true" />
+		<point X="146522" Y="112680" Z="-3720" delay="0" run="true" />
+		<point X="147183" Y="112253" Z="-3720" delay="0" run="true" />
+		<point X="148265" Y="111844" Z="-3720" delay="0" run="true" />
+		<point X="148866" Y="112217" Z="-3720" delay="0" run="true" />
+		<point X="149181" Y="113493" Z="-3720" delay="0" run="true" />
+		<point X="149235" Y="115266" Z="-3720" delay="0" run="true" />
+		<point X="148119" Y="116207" Z="-3720" delay="0" run="true" />
+		<point X="146757" Y="116484" Z="-3712" delay="0" run="true" />
+		<point X="145609" Y="115952" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Drake Leader patrol 7, retail super point anta07, starts in its maker box sp07 -->
+	<route name="antharas_patrol_07" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="147395" spawnY="112241" spawnZ="-3720" />
+		<target id="22848" spawnX="147555" spawnY="112241" spawnZ="-3720" />
+		<point X="147470" Y="112233" Z="-3720" delay="0" run="true" />
+		<point X="148062" Y="112676" Z="-3720" delay="0" run="true" />
+		<point X="148825" Y="112787" Z="-3720" delay="0" run="true" />
+		<point X="149111" Y="114411" Z="-3720" delay="0" run="true" />
+		<point X="149144" Y="115414" Z="-3720" delay="0" run="true" />
+		<point X="147399" Y="116543" Z="-3696" delay="0" run="true" />
+		<point X="146176" Y="116041" Z="-3720" delay="0" run="true" />
+		<point X="144933" Y="115060" Z="-3720" delay="0" run="true" />
+		<point X="145177" Y="113945" Z="-3720" delay="0" run="true" />
+		<point X="145195" Y="113291" Z="-3720" delay="0" run="true" />
+		<point X="146235" Y="112582" Z="-3720" delay="0" run="true" />
+		<point X="147183" Y="112277" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Drake Leader patrol 8, retail super point anta08, starts in its maker box sp08 -->
+	<route name="antharas_patrol_08" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="147976" spawnY="115899" spawnZ="-3720" />
+		<target id="22848" spawnX="148136" spawnY="115899" spawnZ="-3720" />
+		<point X="148061" Y="115909" Z="-3720" delay="0" run="true" />
+		<point X="147307" Y="116433" Z="-3704" delay="0" run="true" />
+		<point X="146655" Y="116399" Z="-3720" delay="0" run="true" />
+		<point X="146032" Y="115995" Z="-3720" delay="0" run="true" />
+		<point X="145633" Y="116057" Z="-3720" delay="0" run="true" />
+		<point X="144925" Y="115154" Z="-3720" delay="0" run="true" />
+		<point X="144808" Y="114123" Z="-3720" delay="0" run="true" />
+		<point X="145036" Y="113883" Z="-3720" delay="0" run="true" />
+		<point X="145096" Y="113268" Z="-3720" delay="0" run="true" />
+		<point X="145787" Y="112631" Z="-3720" delay="0" run="true" />
+		<point X="146682" Y="112832" Z="-3720" delay="0" run="true" />
+		<point X="147141" Y="112184" Z="-3720" delay="0" run="true" />
+		<point X="148343" Y="111922" Z="-3720" delay="0" run="true" />
+		<point X="149016" Y="112619" Z="-3720" delay="0" run="true" />
+		<point X="149372" Y="114234" Z="-3720" delay="0" run="true" />
+		<point X="149286" Y="115316" Z="-3720" delay="0" run="true" />
+		<point X="148599" Y="115938" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Drake Leader patrol 9, retail super point anta09, starts in its maker box sp09 -->
+	<route name="antharas_patrol_09" repeat="true" repeatStyle="cycle">
+		<target id="22848" spawnX="149002" spawnY="114032" spawnZ="-3720" />
+		<target id="22848" spawnX="149162" spawnY="114032" spawnZ="-3720" />
+		<point X="149090" Y="114015" Z="-3720" delay="0" run="true" />
+		<point X="149261" Y="115199" Z="-3720" delay="0" run="true" />
+		<point X="148620" Y="116040" Z="-3720" delay="0" run="true" />
+		<point X="147369" Y="116408" Z="-3704" delay="0" run="true" />
+		<point X="146526" Y="116372" Z="-3720" delay="0" run="true" />
+		<point X="145452" Y="115861" Z="-3720" delay="0" run="true" />
+		<point X="144951" Y="115161" Z="-3720" delay="0" run="true" />
+		<point X="145011" Y="113841" Z="-3720" delay="0" run="true" />
+		<point X="145332" Y="113052" Z="-3720" delay="0" run="true" />
+		<point X="146005" Y="112544" Z="-3720" delay="0" run="true" />
+		<point X="146795" Y="112506" Z="-3720" delay="0" run="true" />
+		<point X="148371" Y="111951" Z="-3720" delay="0" run="true" />
+		<point X="149008" Y="112730" Z="-3720" delay="0" run="true" />
+		<point X="149184" Y="113764" Z="-3720" delay="0" run="true" />
+	</route>
+	<!-- Knoriks course 1, retail super point 24_21_course1, run once from where the Guardian Manager creates it -->
+	<route name="antharas_course_1" repeat="false" repeatStyle="back">
+		<target id="22857" spawnX="140604" spawnY="114508" spawnZ="-3720" />
+		<point X="140604" Y="114508" Z="-3720" delay="0" run="true" />
+		<point X="141213" Y="114571" Z="-3720" delay="0" run="true" />
+		<point X="142089" Y="114339" Z="-3720" delay="0" run="true" />
+		<point X="142576" Y="113686" Z="-3720" delay="0" run="true" />
+		<point X="143010" Y="113831" Z="-3720" delay="0" run="true" />
+		<point X="143602" Y="114477" Z="-3720" delay="0" run="true" />
+		<point X="143991" Y="114774" Z="-3720" delay="0" run="true" />
+		<point X="144817" Y="114949" Z="-3720" delay="0" run="true" />
+		<point X="145290" Y="115368" Z="-3720" delay="0" run="true" />
+		<point X="145585" Y="115841" Z="-3720" delay="0" run="true" />
+		<point X="146135" Y="116140" Z="-3720" delay="0" run="true" />
+		<point X="146707" Y="116377" Z="-3720" delay="0" run="true" />
+		<point X="147285" Y="116135" Z="-3720" delay="0" run="true" />
+		<point X="148116" Y="116153" Z="-3720" delay="0" run="true" />
+		<point X="148834" Y="115673" Z="-3720" delay="0" run="true" />
+		<point X="149253" Y="114841" Z="-3720" delay="0" run="true" />
+		<point X="149268" Y="114236" Z="-3720" delay="0" run="true" />
+		<point X="149118" Y="113220" Z="-3720" delay="0" run="true" />
+		<point X="148658" Y="112282" Z="-3720" delay="0" run="true" />
+		<point X="148093" Y="112008" Z="-3720" delay="0" run="true" />
+		<point X="147011" Y="112399" Z="-3720" delay="0" run="true" />
+		<point X="145848" Y="112771" Z="-3720" delay="0" run="true" />
+		<point X="145003" Y="113763" Z="-3720" delay="0" run="true" />
+		<point X="145123" Y="114965" Z="-3720" delay="0" run="true" />
+		<point X="145672" Y="115854" Z="-3720" delay="0" run="true" />
+		<point X="146267" Y="116153" Z="-3720" delay="0" run="true" />
+		<point X="146862" Y="116277" Z="-3720" delay="0" run="true" />
+		<point X="147254" Y="117077" Z="-3712" delay="0" run="true" />
+		<point X="148486" Y="117838" Z="-3712" delay="0" run="true" />
+	</route>
+	<!-- Knoriks course 2, retail super point 24_21_course2, run once from where the Guardian Manager creates it -->
+	<route name="antharas_course_2" repeat="false" repeatStyle="back">
+		<target id="22857" spawnX="143820" spawnY="110172" spawnZ="-3936" />
+		<point X="143820" Y="110172" Z="-3936" delay="0" run="true" />
+		<point X="142599" Y="110060" Z="-3944" delay="0" run="true" />
+		<point X="142477" Y="110686" Z="-3944" delay="0" run="true" />
+		<point X="142736" Y="111263" Z="-3944" delay="0" run="true" />
+		<point X="143154" Y="111808" Z="-3944" delay="0" run="true" />
+		<point X="143567" Y="112067" Z="-3944" delay="0" run="true" />
+		<point X="142814" Y="111870" Z="-3944" delay="0" run="true" />
+		<point X="142081" Y="112055" Z="-3800" delay="0" run="true" />
+		<point X="141859" Y="112305" Z="-3720" delay="0" run="true" />
+		<point X="141448" Y="112739" Z="-3720" delay="0" run="true" />
+		<point X="140917" Y="113042" Z="-3720" delay="0" run="true" />
+		<point X="140686" Y="112332" Z="-3720" delay="0" run="true" />
+		<point X="140641" Y="111953" Z="-3720" delay="0" run="true" />
+		<point X="140545" Y="111532" Z="-3840" delay="0" run="true" />
+		<point X="140581" Y="110501" Z="-3944" delay="0" run="true" />
+		<point X="141167" Y="109649" Z="-3944" delay="0" run="true" />
+		<point X="142038" Y="109301" Z="-3944" delay="0" run="true" />
+		<point X="142990" Y="108693" Z="-3944" delay="0" run="true" />
+		<point X="142849" Y="108131" Z="-3944" delay="0" run="true" />
+		<point X="142639" Y="107729" Z="-3944" delay="0" run="true" />
+		<point X="142548" Y="107332" Z="-3944" delay="0" run="true" />
+		<point X="143270" Y="107225" Z="-3944" delay="0" run="true" />
+		<point X="144648" Y="107664" Z="-3944" delay="0" run="true" />
+		<point X="144471" Y="108299" Z="-3944" delay="0" run="true" />
+		<point X="145009" Y="108670" Z="-3944" delay="0" run="true" />
+		<point X="146240" Y="109339" Z="-3944" delay="0" run="true" />
+		<point X="147700" Y="109819" Z="-3944" delay="0" run="true" />
+	</route>
+	<!-- Knoriks course 3, retail super point 24_21_course3, run once from where the Guardian Manager creates it -->
+	<route name="antharas_course_3" repeat="false" repeatStyle="back">
+		<target id="22857" spawnX="146460" spawnY="109809" spawnZ="-3424" />
+		<point X="146460" Y="109809" Z="-3424" delay="0" run="true" />
+		<point X="146523" Y="109139" Z="-3472" delay="0" run="true" />
+		<point X="146565" Y="108198" Z="-3704" delay="0" run="true" />
+		<point X="146959" Y="107785" Z="-3920" delay="0" run="true" />
+		<point X="147629" Y="107309" Z="-4040" delay="0" run="true" />
+		<point X="148344" Y="107544" Z="-4176" delay="0" run="true" />
+		<point X="149032" Y="108402" Z="-4352" delay="0" run="true" />
+		<point X="149869" Y="108299" Z="-4568" delay="0" run="true" />
+		<point X="150297" Y="107596" Z="-4680" delay="0" run="true" />
+		<point X="151286" Y="107257" Z="-4872" delay="0" run="true" />
+		<point X="152409" Y="107695" Z="-5072" delay="0" run="true" />
+		<point X="153554" Y="107857" Z="-5152" delay="0" run="true" />
+		<point X="153552" Y="108326" Z="-5152" delay="0" run="true" />
+		<point X="153496" Y="108810" Z="-5152" delay="0" run="true" />
+		<point X="152927" Y="109267" Z="-5152" delay="0" run="true" />
+		<point X="151702" Y="109307" Z="-5152" delay="0" run="true" />
+		<point X="151116" Y="109293" Z="-5136" delay="0" run="true" />
+		<point X="150287" Y="109522" Z="-5120" delay="0" run="true" />
+		<point X="149574" Y="109763" Z="-5224" delay="0" run="true" />
+		<point X="149387" Y="110508" Z="-5400" delay="0" run="true" />
+		<point X="149404" Y="110880" Z="-5464" delay="0" run="true" />
+		<point X="149815" Y="111397" Z="-5504" delay="0" run="true" />
+		<point X="151689" Y="111304" Z="-5520" delay="0" run="true" />
+		<point X="153164" Y="111658" Z="-5520" delay="0" run="true" />
+		<point X="153551" Y="111249" Z="-5520" delay="0" run="true" />
+		<point X="153437" Y="110763" Z="-5520" delay="0" run="true" />
+		<point X="152339" Y="110422" Z="-5520" delay="0" run="true" />
+	</route>
+	<!-- Knoriks course 4, retail super point 24_21_course4, run once from where the Guardian Manager creates it -->
+	<route name="antharas_course_4" repeat="false" repeatStyle="back">
+		<target id="22857" spawnX="145484" spawnY="120220" spawnZ="-3912" />
+		<point X="145484" Y="120220" Z="-3912" delay="0" run="true" />
+		<point X="146262" Y="121372" Z="-3912" delay="0" run="true" />
+		<point X="146180" Y="121825" Z="-3912" delay="0" run="true" />
+		<point X="145691" Y="121944" Z="-3912" delay="0" run="true" />
+		<point X="144585" Y="121464" Z="-3912" delay="0" run="true" />
+		<point X="143985" Y="121211" Z="-3904" delay="0" run="true" />
+		<point X="143526" Y="121078" Z="-3912" delay="0" run="true" />
+		<point X="141770" Y="121528" Z="-3912" delay="0" run="true" />
+		<point X="140740" Y="120742" Z="-3896" delay="0" run="true" />
+		<point X="140174" Y="119815" Z="-3912" delay="0" run="true" />
+		<point X="140492" Y="119201" Z="-3912" delay="0" run="true" />
+		<point X="141119" Y="117931" Z="-3912" delay="0" run="true" />
+		<point X="142105" Y="117257" Z="-3912" delay="0" run="true" />
+		<point X="143028" Y="117334" Z="-3912" delay="0" run="true" />
+		<point X="142917" Y="118083" Z="-3904" delay="0" run="true" />
+		<point X="142349" Y="118750" Z="-3896" delay="0" run="true" />
+		<point X="142659" Y="119882" Z="-3912" delay="0" run="true" />
+	</route>
+</routes>

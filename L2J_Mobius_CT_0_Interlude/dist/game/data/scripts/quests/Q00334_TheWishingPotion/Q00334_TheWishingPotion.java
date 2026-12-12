@@ -57,8 +57,6 @@ public class Q00334_TheWishingPotion extends Quest
 	private static final int DEMONS_TUNIC_ID = 441;
 	private static final int DEMONS_STOCKINGS_ID = 472;
 	private static final int NECKLACE_OF_GRACE_ID = 931;
-	private static final int SPELLBOOK_ICEBOLT_ID = 1049;
-	private static final int SPELLBOOK_BATTLEHEAL_ID = 1050;
 	private static final int DEMONS_TUNIC_FABRIC_ID = 1979;
 	private static final int DEMONS_STOCKINGS_PATTERN_ID = 1980;
 	private static final int DEMONS_BOOTS_ID = 2435;
@@ -84,11 +82,41 @@ public class Q00334_TheWishingPotion extends Quest
 	private static final int ANT_SOLDIER_APHID_ID = 3689;
 	private static final int TYRANTS_CHITIN_ID = 3690;
 	private static final int BUGBEAR_BLOOD_ID = 3691;
+	private static final int MUSICAL_SCORE_THEME_OF_LOVE = 4408;
+	private static final int MUSICAL_SCORE_THEME_OF_BATTLE = 4409;
+	private static final long WISDOM_CHEST_DESPAWN_DELAY = 120000;
+	
+	// Spellbooks and amulets granted by a wish of wisdom, one from each table.
+	private static final int[] WISDOM_TABLE_1 =
+	{
+		// @formatter:off
+		3081, 3076, 3075, 3074, 4917, 3077, 3080, 3079, 3078, 4928, 4931, 4932,
+		5013, 3067, 3064, 3061, 3062, 3058, 4206, 3065, 3060, 3063, 4208, 3057,
+		3059, 3066, 4911, 4918, 3092, 3039, 4922, 3091, 3093, 3431
+		// @formatter:on
+	};
+	private static final int[] WISDOM_TABLE_2 =
+	{
+		// @formatter:off
+		3430, 3429, 3073, 3941, 3071, 3069, 3072, 4200, 3068, 3070, 4912, 3100,
+		3101, 3098, 3094, 3102, 4913, 3095, 3096, 3097, 3099, 3085, 3086, 3082,
+		4907, 3088, 4207, 3087, 3084, 3083, 4929, 4933, 4919, 3045
+		// @formatter:on
+	};
+	private static final int[] WISDOM_TABLE_3 =
+	{
+		// @formatter:off
+		4923, 4201, 4914, 3942, 3090, 4909, 3089, 4930, 4934, 4920, 3041, 4924,
+		3114, 3105, 3110, 3104, 3113, 3103, 4204, 3108, 4926, 3112, 3107, 4205,
+		3109, 3111, 3106, 4925, 3117, 3115, 3118, 3116, 4927
+		// @formatter:on
+	};
 	private static final int DROP_CHANCE_FORBIDDEN_LOVE_SCROLL_ID = 3;
 	private static final int DROP_CHANCE_NECKLACE_OF_GRACE_ID = 5;
 	private static final int DROP_CHANCE_GOLD_BAR_ID = 10;
 	private static final int[][] DROPLIST_COND =
-	{// @formatter:off
+	{
+		// @formatter:off
 		{1, 2, SECRET_KEEPER_TREE, 0, SECRET_BOOK_ID, 1, 100, 1},
 		{3, 0, AMBER_BASILISK, 0, AMBER_SCALE_ID, 1, 15, 1},
 		{3, 0, WHISPERING_WIND, 0, WIND_SOULSTONE_ID, 1, 20, 1},
@@ -101,8 +129,8 @@ public class Q00334_TheWishingPotion extends Quest
 		{3, 0, TYRANT_KINGPIN, 0, TYRANTS_CHITIN_ID, 1, 50, 1},
 		{3, 0, TURAK_BUGBEAR, 0, BUGBEAR_BLOOD_ID, 1, 15, 1},
 		{3, 0, TURAK_BUGBEAR_WARRIOR, 0, BUGBEAR_BLOOD_ID, 1, 25, 1}
-		
-	}; // @formatter:on
+		// @formatter:on
+	};
 	
 	public Q00334_TheWishingPotion()
 	{
@@ -133,6 +161,11 @@ public class Q00334_TheWishingPotion extends Quest
 		{
 			case "30738-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() <= 29))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ALCHEMY_TEXT_ID, 1);
 				break;
@@ -243,19 +276,9 @@ public class Q00334_TheWishingPotion extends Quest
 						addSpawn(GRIMA, player);
 						addSpawn(GRIMA, player);
 					}
-					else if (WISH_CHANCE >= 66)
-					{
-						giveAdena(player, 10000, true);
-					}
-					else if (getRandom(100) < 2)
-					{
-						giveAdena(player, (getRandom(10) + 1) * 1000000, true);
-					}
 					else
 					{
-						addSpawn(GRIMA, player);
-						addSpawn(GRIMA, player);
-						addSpawn(GRIMA, player);
+						giveAdena(player, 10000, true);
 					}
 				}
 				else
@@ -293,19 +316,15 @@ public class Q00334_TheWishingPotion extends Quest
 			{
 				if (getQuestItemsCount(player, WISH_POTION_ID) >= 1)
 				{
-					takeItems(player, 3467, 1);
-					final int WISH_CHANCE = getRandom(100) + 1;
-					if (WISH_CHANCE <= 33)
+					takeItems(player, WISH_POTION_ID, 1);
+					if (getRandom(3) == 0)
 					{
-						giveItems(player, SPELLBOOK_ICEBOLT_ID, 1);
-					}
-					else if (WISH_CHANCE <= 66)
-					{
-						giveItems(player, SPELLBOOK_BATTLEHEAL_ID, 1);
+						giveWisdom(player);
 					}
 					else
 					{
-						addSpawn(WISDOM_CHEST, player);
+						addSpawn(WISDOM_CHEST, player, false, WISDOM_CHEST_DESPAWN_DELAY);
+						st.set("wisdom", "1");
 					}
 				}
 				else
@@ -317,6 +336,17 @@ public class Q00334_TheWishingPotion extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	private void giveWisdom(Player player)
+	{
+		giveItems(player, getRandomEntry(WISDOM_TABLE_1), 1);
+		giveItems(player, getRandomEntry(WISDOM_TABLE_2), 1);
+		giveItems(player, getRandomEntry(WISDOM_TABLE_3), 1);
+		if (getRandom(3) == 0)
+		{
+			giveItems(player, HEART_OF_PAAGRIO_ID, 1);
+		}
 	}
 	
 	@Override
@@ -370,13 +400,13 @@ public class Q00334_TheWishingPotion extends Quest
 						htmltext = "30738-11.htm";
 					}
 				}
-				else if ((cond == 1) && (getQuestItemsCount(player, ALCHEMY_TEXT_ID) == 1))
+				else if ((cond == 1) && (getQuestItemsCount(player, ALCHEMY_TEXT_ID) >= 1))
 				{
 					htmltext = "30738-04.htm";
 				}
 				else if (cond == 2)
 				{
-					if ((getQuestItemsCount(player, SECRET_BOOK_ID) == 1) && (getQuestItemsCount(player, ALCHEMY_TEXT_ID) == 1))
+					if ((getQuestItemsCount(player, SECRET_BOOK_ID) >= 1) && (getQuestItemsCount(player, ALCHEMY_TEXT_ID) >= 1))
 					{
 						htmltext = "30738-05.htm";
 					}
@@ -410,25 +440,43 @@ public class Q00334_TheWishingPotion extends Quest
 			}
 			case WISDOM_CHEST:
 			{
-				final int dropChance = getRandom(100);
-				if (dropChance < 20)
+				// Only the player whose wish summoned the chest can open it.
+				if (st.getInt("wisdom") != 1)
 				{
-					giveItems(player, SPELLBOOK_ICEBOLT_ID, 1);
-					giveItems(player, SPELLBOOK_BATTLEHEAL_ID, 1);
-					st.getPlayer().getTarget().decayMe();
-					htmltext = "30743-06.htm";
+					break;
 				}
-				else if (dropChance < 30)
+				
+				st.unset("wisdom");
+				final int page = getRandom(10);
+				if (page < 2)
 				{
-					giveItems(player, HEART_OF_PAAGRIO_ID, 1);
-					st.getPlayer().getTarget().decayMe();
-					htmltext = "30743-06.htm";
+					htmltext = "30743-01.htm";
+				}
+				else if (page < 4)
+				{
+					htmltext = "30743-02.htm";
+				}
+				else if (page < 6)
+				{
+					htmltext = "30743-03.htm";
+				}
+				else if (page == 6)
+				{
+					htmltext = "30743-04.htm";
+				}
+				else if (page < 9)
+				{
+					htmltext = "30743-05.htm";
 				}
 				else
 				{
-					st.getPlayer().getTarget().decayMe();
-					htmltext = "30743-0" + (getRandom(5) + 1) + ".htm";
+					htmltext = "30743-06.htm";
 				}
+				
+				giveWisdom(player);
+				giveItems(player, MUSICAL_SCORE_THEME_OF_LOVE, 1);
+				giveItems(player, MUSICAL_SCORE_THEME_OF_BATTLE, 1);
+				npc.deleteMe();
 				break;
 			}
 			case RUPINA:
@@ -554,7 +602,7 @@ public class Q00334_TheWishingPotion extends Quest
 	
 	public boolean checkIngr(QuestState st, Player player)
 	{
-		if ((getQuestItemsCount(player, AMBER_SCALE_ID) == 1) && (getQuestItemsCount(player, WIND_SOULSTONE_ID) == 1) && (getQuestItemsCount(player, GLASS_EYE_ID) == 1) && (getQuestItemsCount(player, HORROR_ECTOPLASM_ID) == 1) && (getQuestItemsCount(player, SILENOS_HORN_ID) == 1) && (getQuestItemsCount(player, ANT_SOLDIER_APHID_ID) == 1) && (getQuestItemsCount(player, TYRANTS_CHITIN_ID) == 1) && (getQuestItemsCount(player, BUGBEAR_BLOOD_ID) == 1))
+		if ((getQuestItemsCount(player, AMBER_SCALE_ID) >= 1) && (getQuestItemsCount(player, WIND_SOULSTONE_ID) >= 1) && (getQuestItemsCount(player, GLASS_EYE_ID) >= 1) && (getQuestItemsCount(player, HORROR_ECTOPLASM_ID) >= 1) && (getQuestItemsCount(player, SILENOS_HORN_ID) >= 1) && (getQuestItemsCount(player, ANT_SOLDIER_APHID_ID) >= 1) && (getQuestItemsCount(player, TYRANTS_CHITIN_ID) >= 1) && (getQuestItemsCount(player, BUGBEAR_BLOOD_ID) >= 1))
 		{
 			st.setCond(4, true);
 			return true;

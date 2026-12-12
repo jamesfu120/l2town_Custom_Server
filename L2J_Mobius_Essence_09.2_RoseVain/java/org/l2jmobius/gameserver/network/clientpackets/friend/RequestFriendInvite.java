@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.friend.FriendAddRequest;
 
+/**
+ * Handles the client request to send a friend invitation to another player.<br>
+ * This packet initiates the process of adding a new user to the {@code BlockList}.
+ */
 public class RequestFriendInvite extends ClientPacket
 {
 	private String _name;
@@ -41,6 +45,12 @@ public class RequestFriendInvite extends ClientPacket
 		_name = readString();
 	}
 	
+	/**
+	 * Sends a failure message to the player.<br>
+	 * This method is called when a friend request is denied.<br>
+	 * It also completes the current transaction for the {@code Player}.
+	 * @param player The {@code Player} who attempted to add a friend.
+	 */
 	private void scheduleDeny(Player player)
 	{
 		if (player != null)
@@ -127,9 +137,16 @@ public class RequestFriendInvite extends ClientPacket
 		}
 		
 		// Target already in friend list.
-		if (player.getFriendList().contains(friend.getObjectId()))
+		if (player.getFriends().contains(friend.getObjectId()))
 		{
 			player.sendPacket(SystemMessageId.THIS_PLAYER_IS_ALREADY_REGISTERED_ON_YOUR_FRIENDS_LIST);
+			return;
+		}
+		
+		// Friend list is full.
+		if (player.getFriends().getIds().size() >= 128)
+		{
+			player.sendPacket(SystemMessageId.YOU_CAN_ONLY_ENTER_UP_128_NAMES_IN_YOUR_FRIENDS_LIST);
 			return;
 		}
 		
@@ -157,6 +174,14 @@ public class RequestFriendInvite extends ClientPacket
 		player.sendPacket(sm);
 	}
 	
+	/**
+	 * Checks if a friend invitation is blocked by the target's privacy settings.<br>
+	 * It verifies if the requestor belongs to the same clan as the target.<br>
+	 * This allows friends from the same clan to bypass certain restrictions.
+	 * @param target The {@code Player} receiving the invitation.
+	 * @param requestor The {@code Player} sending the invitation.
+	 * @return {@code true} if the invitation is restricted, {@code false} otherwise.
+	 */
 	private boolean checkInviteByIgnoredSettings(Player target, Player requestor)
 	{
 		final ClientSettings targetClientSettings = target.getClientSettings();

@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Set Skill effect implementation.
+ * This class handles the logic for applying a skill effect that sets a specific skill.<br>
+ * It allows for the modification of character abilities based on defined script data.
  * @author Zoey76
  */
 public class SetSkill extends AbstractEffect
@@ -32,18 +33,37 @@ public class SetSkill extends AbstractEffect
 	private final int _skillId;
 	private final int _skillLevel;
 	
+	/**
+	 * Creates a new {@code SetSkill} effect.<br>
+	 * This constructor initializes the skill ID and level from the provided data.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public SetSkill(StatSet params)
 	{
 		_skillId = params.getInt("skillId", 0);
 		_skillLevel = params.getInt("skillLevel", 1);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies a skill to a player immediately.<br>
+	 * This method checks if the target is a player before adding the skill.<br>
+	 * It retrieves the specific {@code Skill} based on the internal ID and level.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used for the effect.
+	 * @param item The item associated with this effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

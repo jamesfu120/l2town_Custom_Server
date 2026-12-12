@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.events.returns;
 
 /**
+ * This class serves as the base for all event return mechanics.<br>
+ * It provides common functionality for handling rewards or results triggered by game events.
  * @author UnAfraid
  */
 public abstract class AbstractEventReturn
@@ -24,6 +26,12 @@ public abstract class AbstractEventReturn
 	private final boolean _override;
 	private final boolean _abort;
 	
+	/**
+	 * Creates a new instance of {@code AbstractEventReturn}.<br>
+	 * This constructor sets the behavior for overriding and aborting events.
+	 * @param override Set to {@code true} if this event should override others.
+	 * @param abort Set to {@code true} if this event should stop further processing.
+	 */
 	public AbstractEventReturn(boolean override, boolean abort)
 	{
 		_override = override;
@@ -31,7 +39,9 @@ public abstract class AbstractEventReturn
 	}
 	
 	/**
-	 * @return {@code true} if return back object must be overridden by this object, {@code false} otherwise.
+	 * Checks if this event is allowed to override other events.<br>
+	 * Returns the current status of the {@code _override} flag.
+	 * @return {@code true} if the event can override others, {@code false} otherwise.
 	 */
 	public boolean override()
 	{
@@ -39,7 +49,9 @@ public abstract class AbstractEventReturn
 	}
 	
 	/**
-	 * @return {@code true} if notification has to be terminated, {@code false} otherwise.
+	 * Checks if the event should be cancelled.<br>
+	 * This method returns the value of the internal {@code _abort} flag.
+	 * @return {@code true} if the event is aborted, {@code false} otherwise.
 	 */
 	public boolean abort()
 	{

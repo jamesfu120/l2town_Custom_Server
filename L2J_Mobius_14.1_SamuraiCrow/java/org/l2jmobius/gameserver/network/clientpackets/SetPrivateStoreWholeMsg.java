@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExPrivateStoreSetWholeMsg;
 
 /**
+ * Handles the client request to set a private store for an entire area.<br>
+ * This packet processes the data sent by the {@code Player} to update the world state.
  * @author KenM
  */
 public class SetPrivateStoreWholeMsg extends ClientPacket

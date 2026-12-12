@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * Handles the script logic for the Mary Reed encounter within the {@code ThroneOfHeroes} instance.<br>
+ * This class manages specific NPC interactions and events related to this boss.
  * @author CostyKiller
  */
 public class ThroneOfHeroesMaryReed extends InstanceScript
@@ -54,6 +56,11 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 		NpcStringId.MARY_REED_REVEALS_HER_TRUE_POWER
 	};
 	
+	/**
+	 * Initializes the {@code ThroneOfHeroesMaryReed} instance script.<br>
+	 * This constructor sets up the required NPCs and monster IDs.<br>
+	 * It registers the starting NPC and various event triggers.
+	 */
 	public ThroneOfHeroesMaryReed()
 	{
 		super(TEMPLATE_ID);
@@ -64,12 +71,14 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 		addKillId(MARY_REED);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance activeInstance, Player player)
-	{
-		activeInstance.setStatus(0);
-	}
-	
+	/**
+	 * Handles specific script events for the Mary Reed instance.<br>
+	 * It manages instance entry, raid announcements, and monster spawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -78,7 +87,7 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 			case "enterInstance":
 			{
 				enterInstance(player, npc, TEMPLATE_ID);
-				startQuestTimer("ANNOUNCE_RAID_START", 10000, null, player);
+				startScriptTimer("ANNOUNCE_RAID_START", 10000, player);
 				break;
 			}
 			case "reenterInstance":
@@ -90,13 +99,30 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific timer events for the Throne of Heroes instance.<br>
+	 * It manages raid announcements and monster spawning.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "ANNOUNCE_RAID_START":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.THE_CHALLENGE_FOR_THE_THRONE_OF_HEROES_MARY_REED_WILL_BEGIN_SHORTLY_PLEASE_GET_READY_HEROES, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					startQuestTimer("ANNOUNCE_RAID_PREP", 15000, null, player);
+					startScriptTimer("ANNOUNCE_RAID_PREP", 15000, player);
 				}
 				break;
 			}
@@ -106,7 +132,7 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.THE_BATTLE_WITH_MARY_REED_STARTS_IN_10_SEC, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					startQuestTimer("ANNOUNCE_5", 10000, null, player);
+					startScriptTimer("ANNOUNCE_5", 10000, player);
 				}
 				break;
 			}
@@ -116,7 +142,7 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.FIVE_SECONDS, ExShowScreenMessage.TOP_CENTER, 1000, true);
-					startQuestTimer("ANNOUNCE_4", 1000, null, player);
+					startScriptTimer("ANNOUNCE_4", 1000, player);
 				}
 				break;
 			}
@@ -126,7 +152,7 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.FOUR_SECONDS, ExShowScreenMessage.TOP_CENTER, 1000, true);
-					startQuestTimer("ANNOUNCE_3", 1000, null, player);
+					startScriptTimer("ANNOUNCE_3", 1000, player);
 				}
 				break;
 			}
@@ -136,7 +162,7 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.THREE_SECONDS_2, ExShowScreenMessage.TOP_CENTER, 1000, true);
-					startQuestTimer("ANNOUNCE_2", 1000, null, player);
+					startScriptTimer("ANNOUNCE_2", 1000, player);
 				}
 				break;
 			}
@@ -146,7 +172,7 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.TWO_SECONDS_2, ExShowScreenMessage.TOP_CENTER, 1000, true);
-					startQuestTimer("ANNOUNCE_1", 1000, null, player);
+					startScriptTimer("ANNOUNCE_1", 1000, player);
 				}
 				break;
 			}
@@ -156,7 +182,7 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.ONE_SECOND_2, ExShowScreenMessage.TOP_CENTER, 1000, true);
-					startQuestTimer("SPAWN_MARY_REED", 1000, null, player);
+					startScriptTimer("SPAWN_MARY_REED", 1000, player);
 				}
 				break;
 			}
@@ -176,7 +202,7 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.MARY_REED_SUMMONS_ZAKEN_ZAKEN_WILL_BE_HERE_VERY_SOON, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					startQuestTimer("MARY_REED_SPAWNS_ZAKEN", 10000, npc, null);
+					startScriptTimer("MARY_REED_SPAWNS_ZAKEN", 10000, npc);
 				}
 				break;
 			}
@@ -191,10 +217,29 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the instance is first created.<br>
+	 * It sets the status of the {@code activeInstance} to {@code 0}.
+	 * @param activeInstance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance activeInstance, Player player)
+	{
+		activeInstance.setStatus(0);
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the health of specific NPCs to trigger special events.<br>
+	 * It manages status changes and displays messages during the fight.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -202,11 +247,12 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 		if (isInInstance(world))
 		{
 			final int hpPer = npc.getCurrentHpPercent();
-			if (npc.getId() == MARY_REED)
+			final int npcId = npc.getId();
+			if (npcId == MARY_REED)
 			{
 				if ((hpPer <= 50) && world.isStatus(0))
 				{
-					startQuestTimer("ANNOUNCE_MARY_REED_SPAWNS_ZAKEN", 10000, npc, null);
+					startScriptTimer("ANNOUNCE_MARY_REED_SPAWNS_ZAKEN", 10000, npc);
 					world.setStatus(1);
 				}
 				else if ((hpPer <= 30) && world.isStatus(1))
@@ -215,13 +261,21 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 					world.setStatus(2);
 				}
 			}
-			else if ((npc.getId() == MARY_REED_MINION_ZAKEN) && world.isStatus(2))
+			else if ((npcId == MARY_REED_MINION_ZAKEN) && world.isStatus(2))
 			{
 				showOnScreenMsg(world, ZAKEN_MESSAGES[getRandom(4)], ExShowScreenMessage.TOP_CENTER, 5000, true);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for the Mary Reed boss.<br>
+	 * It manages quest timers, minion despawning, and treasure chest spawning.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -231,16 +285,19 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 			if (npc.getId() == MARY_REED)
 			{
 				// Despawn minions and stop timer
-				cancelQuestTimer("ANNOUNCE_MARY_REED_SPAWNS_ZAKEN", npc, killer);
-				cancelQuestTimer("MARY_REED_SPAWNS_ZAKEN", npc, killer);
+				cancelScriptTimer("ANNOUNCE_MARY_REED_SPAWNS_ZAKEN", npc, killer);
+				cancelScriptTimer("MARY_REED_SPAWNS_ZAKEN", npc, killer);
 				world.getAliveNpcs(MARY_REED_MINION_ZAKEN).forEach(beast -> beast.doDie(null));
 				
 				// Spawn treasure chests
 				boolean eightCCMembersOrMore = ((killer.getCommandChannel() != null) && (killer.getCommandChannel().getMemberCount() >= 8));
 				if (killer.isGM() || eightCCMembersOrMore)
 				{
-					addSpawn(TREASURE_CHEST, killer.getX() + getRandom(-150, 150), killer.getY() + getRandom(-150, 150), killer.getZ() + 20, 0, false, 0, true, world.getId());
-					addSpawn(TREASURE_CHEST, killer.getX() + getRandom(-150, 150), killer.getY() + getRandom(-150, 150), killer.getZ() + 20, 0, false, 0, true, world.getId());
+					final int killerX = killer.getX();
+					final int killerY = killer.getY();
+					final int killerZ = killer.getZ();
+					addSpawn(TREASURE_CHEST, killerX + getRandom(-150, 150), killerY + getRandom(-150, 150), killerZ + 20, 0, false, 0, true, world.getId());
+					addSpawn(TREASURE_CHEST, killerX + getRandom(-150, 150), killerY + getRandom(-150, 150), killerZ + 20, 0, false, 0, true, world.getId());
 				}
 				else
 				{
@@ -259,6 +316,11 @@ public class ThroneOfHeroesMaryReed extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ThroneOfHeroesMaryReed} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new ThroneOfHeroesMaryReed();

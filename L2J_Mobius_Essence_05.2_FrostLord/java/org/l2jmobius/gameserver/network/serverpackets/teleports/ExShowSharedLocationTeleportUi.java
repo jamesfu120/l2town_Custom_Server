@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to display the user interface for shared location teleports.<br>
+ * It provides the necessary data to show where a player can teleport using a {@code SharedTeleportHolder}.
  * @author NasSeKa
  */
 public class ExShowSharedLocationTeleportUi extends ServerPacket
 {
 	private final SharedTeleportHolder _teleport;
 	
+	/**
+	 * Creates a new {@code ExShowSharedLocationTeleportUi} packet.<br>
+	 * This packet displays the shared location teleport UI to the client.
+	 * @param teleport The {@code SharedTeleportHolder} containing the teleport data.
+	 */
 	public ExShowSharedLocationTeleportUi(SharedTeleportHolder teleport)
 	{
 		_teleport = teleport;

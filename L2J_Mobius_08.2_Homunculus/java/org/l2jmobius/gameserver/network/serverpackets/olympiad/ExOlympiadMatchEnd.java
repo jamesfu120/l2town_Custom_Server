@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to clients when an Olympiad match has ended.<br>
+ * It informs the player that the competition is over.
  * @author GodKratos
  */
 public class ExOlympiadMatchEnd extends ServerPacket
 {
 	public static final ExOlympiadMatchEnd STATIC_PACKET = new ExOlympiadMatchEnd();
 	
+	/**
+	 * Private constructor for the {@code ExOlympiadMatchEnd} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExOlympiadMatchEnd.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExOlympiadMatchEnd()
 	{
 	}

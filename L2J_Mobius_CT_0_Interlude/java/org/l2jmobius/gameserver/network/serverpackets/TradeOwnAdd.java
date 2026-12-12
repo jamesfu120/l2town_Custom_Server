@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
 /**
+ * This packet is sent to the client to add an item owned by the player to a trade window.<br>
+ * It allows for the visual update of items being moved into the trading interface.
  * @author Yme
  */
 public class TradeOwnAdd extends ServerPacket
 {
 	private final TradeItem _item;
 	
+	/**
+	 * This constructor initializes a new {@code TradeOwnAdd} packet.<br>
+	 * It stores the specific {@code TradeItem} to be sent to the client.
+	 * @param item The {@code TradeItem} object to include in the packet.
+	 */
 	public TradeOwnAdd(TradeItem item)
 	{
 		_item = item;
@@ -38,11 +45,14 @@ public class TradeOwnAdd extends ServerPacket
 	{
 		ServerPackets.TRADE_OWN_ADD.writeId(this, buffer);
 		buffer.writeShort(1); // items added count
-		buffer.writeShort(_item.getItem().getType1()); // item type1
+		final int type1 = _item.getItem().getType1();
+		buffer.writeShort(type1); // item type1
 		buffer.writeInt(_item.getObjectId());
 		buffer.writeInt(_item.getItem().getDisplayId());
-		buffer.writeInt(_item.getCount());
-		buffer.writeShort(_item.getItem().getType2()); // item type2
+		final int count = _item.getCount();
+		buffer.writeInt(count);
+		final int type2 = _item.getItem().getType2();
+		buffer.writeShort(type2); // item type2
 		buffer.writeShort(_item.getCustomType1());
 		buffer.writeInt(_item.getItem().getBodyPart().getMask()); // rev 415 slot 0006-lr.ear 0008-neck 0030-lr.finger 0040-head 0080-?? 0100-l.hand 0200-gloves 0400-chest 0800-pants 1000-feet 2000-?? 4000-r.hand 8000-r.hand
 		buffer.writeShort(_item.getEnchant()); // enchant level

@@ -25,36 +25,68 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * An effect that blocks a debuff. Acts like DOTA's Linken Sphere.
+ * This effect provides protection by blocking incoming debuffs.<br>
+ * It functions similarly to the Linken Sphere from DOTA.<br>
+ * The {@code AbnormalShield} prevents negative status effects from being applied.
  * @author Nik
  */
 public class AbnormalShield extends AbstractEffect
 {
 	private final int _times;
 	
+	/**
+	 * Creates a new {@code AbnormalShield} effect.<br>
+	 * This constructor initializes the shield using the provided statistics.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public AbnormalShield(StatSet params)
 	{
 		_times = params.getInt("times", -1);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It sets the number of blocked debuffs on the target creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used to trigger this effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.setAbnormalShieldBlocks(_times);
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * This value is used to identify specific behaviors of the {@code AbnormalShield}.
+	 * @return The {@code long} mask representing the {@code EffectFlag.ABNORMAL_SHIELD} flag.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.ABNORMAL_SHIELD.getMask();
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the shield status from the target creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.setAbnormalShieldBlocks(Integer.MIN_VALUE);
 	}
 	
+	/**
+	 * Retrieves the type of this effect.<br>
+	 * This method returns a constant value representing an abnormal shield.
+	 * @return The {@code EffectType} associated with this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{

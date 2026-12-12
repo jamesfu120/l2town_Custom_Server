@@ -23,22 +23,39 @@ package org.l2jmobius.gameserver.network;
 import java.util.logging.Logger;
 
 /**
+ * This class handles the logging of network packets sent and received by the server.<br>
+ * It allows developers to monitor communication between the client and the {@code gameserver}.
  * @author Mobius
  */
 public class PacketLogger
 {
 	private static final Logger LOGGER = Logger.getLogger(PacketLogger.class.getName());
 	
+	/**
+	 * Logs a warning message to the server console.<br>
+	 * This method is thread-safe because it is {@code synchronized}.
+	 * @param message The text to be logged as a warning.
+	 */
 	public static synchronized void warning(String message)
 	{
 		LOGGER.warning(message);
 	}
 	
+	/**
+	 * Logs an information message to the server log.<br>
+	 * This method is thread-safe because it is {@code synchronized}.
+	 * @param message The {@code String} message to be logged.
+	 */
 	public static synchronized void info(String message)
 	{
 		LOGGER.info(message);
 	}
 	
+	/**
+	 * Logs a message at the {@code finer} level.<br>
+	 * This method is used for detailed debugging information.
+	 * @param message The string to be logged.
+	 */
 	public static synchronized void finer(String message)
 	{
 		LOGGER.finer(message);

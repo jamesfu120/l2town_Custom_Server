@@ -237,6 +237,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50831" level="1" /> <!-- 21st Anniversary Game History Pack -->
+		</skills>
 	</item>
 	<item id="103212" name="Black Hat - Gracia" additionalName="Sealed" type="Armor">
 		<!-- A chapeau that is given those who has been playing Lineage 2 for a long time. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -250,6 +253,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50832" level="1" /> <!-- 21st Anniversary Game History Pack -->
+		</skills>
 	</item>
 	<item id="103213" name="Rad Hat - Destruction" additionalName="Sealed" type="Armor">
 		<!-- A chapeau that is given those who has been playing Lineage 2 for a long time. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -263,6 +269,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50833" level="1" /> <!-- 21st Anniversary Game History Pack -->
+		</skills>
 	</item>
 	<item id="103214" name="Golden Hat - Aden" additionalName="Sealed" type="Armor">
 		<!-- A chapeau that is given those who has been playing Lineage 2 for a long time. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -276,6 +285,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50834" level="1" /> <!-- 21st Anniversary Game History Pack -->
+		</skills>
 	</item>
 	<item id="103215" name="+6 ~ +8 Special Armor Pack" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1133,6 +1145,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="1" /> <!-- Blue Snake Doll Lv. 1 -->
+		</skills>
 	</item>
 	<item id="103263" name="Wolf's Rune Lv. 2 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+20</font>. M. Atk. <font color="FFBB00">+20</font>. P. Def. <font color="FFBB00">+40</font>. M. Def. <font color="FFBB00">+40</font>. Acquired XP/ SP <font color="FFBB00">+2%</font>. MP Recovery Rate <font color="FFBB00">+2</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 1-4 - 10,000 adena required -->
@@ -1142,6 +1157,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="2" /> <!-- Blue Snake Doll Lv. 2 -->
+		</skills>
 	</item>
 	<item id="103264" name="Wolf's Rune Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+30</font>. M. Atk. <font color="FFBB00">+30</font>. P. Def. <font color="FFBB00">+60</font>. M. Def. <font color="FFBB00">+60</font>. Acquired XP/ SP <font color="FFBB00">+3%</font>. MP Recovery Rate <font color="FFBB00">+3</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 1-4 - 10,000 adena required -->
@@ -1151,6 +1169,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="3" /> <!-- Blue Snake Doll Lv. 3 -->
+		</skills>
 	</item>
 	<item id="103265" name="Wolf's Rune Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+40</font>. M. Atk. <font color="FFBB00">+40</font>. P. Def. <font color="FFBB00">+80</font>. M. Def. <font color="FFBB00">+80</font>. Acquired XP/ SP <font color="FFBB00">+4%</font>. MP Recovery Rate <font color="FFBB00">+4</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 1-4 - 10,000 adena required -->
@@ -1160,6 +1181,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="4" /> <!-- Blue Snake Doll Lv. 4 -->
+		</skills>
 	</item>
 	<item id="103266" name="Wolf's Rune Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+50</font>. M. Atk. <font color="FFBB00">+50</font>. P. Def. <font color="FFBB00">+100</font>. M. Def. <font color="FFBB00">+100</font>. Acquired XP/ SP <font color="FFBB00">+5%</font>. MP Recovery Rate <font color="FFBB00">+5</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 150,000 adena required -->
@@ -1169,6 +1193,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="5" /> <!-- Blue Snake Doll Lv. 5 -->
+		</skills>
 	</item>
 	<item id="103267" name="Wolf's Rune Lv. 6 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+60</font>. M. Atk. <font color="FFBB00">+60</font>. P. Def. <font color="FFBB00">+120</font>. M. Def. <font color="FFBB00">+120</font>. Acquired XP/ SP <font color="FFBB00">+6%</font>. MP Recovery Rate <font color="FFBB00">+6</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 150,000 adena required -->
@@ -1178,6 +1205,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="6" /> <!-- Blue Snake Doll Lv. 6 -->
+		</skills>
 	</item>
 	<item id="103268" name="Wolf's Rune Lv. 7 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+70</font>. M. Atk. <font color="FFBB00">+70</font>. P. Def. <font color="FFBB00">+140</font>. M. Def. <font color="FFBB00">+140</font>. Acquired XP/ SP <font color="FFBB00">+7%</font>. MP Recovery Rate <font color="FFBB00">+7</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 150,000 adena required -->
@@ -1187,6 +1217,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="7" /> <!-- Blue Snake Doll Lv. 7 -->
+		</skills>
 	</item>
 	<item id="103269" name="Wolf's Rune Lv. 8 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+80</font>. M. Atk. <font color="FFBB00">+80</font>. P. Def. <font color="FFBB00">+160</font>. M. Def. <font color="FFBB00">+160</font>. Acquired XP/ SP <font color="FFBB00">+8%</font>. MP Recovery Rate <font color="FFBB00">+8</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 150,000 adena required -->
@@ -1196,6 +1229,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="8" /> <!-- Blue Snake Doll Lv. 8 -->
+		</skills>
 	</item>
 	<item id="103270" name="Wolf's Rune Lv. 9 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+100</font>. M. Atk. <font color="FFBB00">+100</font>. P. Def. <font color="FFBB00">+180</font>. M. Def. <font color="FFBB00">+180</font>. Acquired XP/ SP <font color="FFBB00">+9%</font>. MP Recovery Rate <font color="FFBB00">+9</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 150,000 adena required -->
@@ -1205,6 +1241,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="9" /> <!-- Blue Snake Doll Lv. 9 -->
+		</skills>
 	</item>
 	<item id="103271" name="Wolf's Rune Lv. 10 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+120</font>. M. Atk. <font color="FFBB00">+120</font>. P. Def. <font color="FFBB00">+200</font>. M. Def. <font color="FFBB00">+200</font>. Acquired XP/ SP <font color="FFBB00">+10%</font>. MP Recovery Rate <font color="FFBB00">+10</font>. Stun Resistance <font color="FFBB00">+10%</font>. MEN <font color="FFBB00">+1</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 200,000 adena required -->
@@ -1214,6 +1253,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="10" /> <!-- Blue Snake Doll Lv. 10 -->
+		</skills>
 	</item>
 	<item id="103272" name="Wolf's Rune Lv. 11 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+140</font>. M. Atk. <font color="FFBB00">+140</font>. P. Def. <font color="FFBB00">+280</font>. M. Def. <font color="FFBB00">+280</font>. Acquired XP/ SP <font color="FFBB00">+12%</font>. MP Recovery Rate <font color="FFBB00">+11</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+1%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 200,000 adena required -->
@@ -1223,6 +1265,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="11" /> <!-- Blue Snake Doll Lv. 11 -->
+		</skills>
 	</item>
 	<item id="103273" name="Wolf's Rune Lv. 12 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+160</font>. M. Atk. <font color="FFBB00">+160</font>. P. Def. <font color="FFBB00">+320</font>. M. Def. <font color="FFBB00">+320</font>. Acquired XP/ SP <font color="FFBB00">+15%</font>. MP Recovery Rate <font color="FFBB00">+12</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+1.5%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 200,000 adena required -->
@@ -1232,6 +1277,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="12" /> <!-- Blue Snake Doll Lv. 12 -->
+		</skills>
 	</item>
 	<item id="103274" name="Wolf's Rune Lv. 13 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+200</font>. M. Atk. <font color="FFBB00">+200</font>. P. Def. <font color="FFBB00">+400</font>. M. Def. <font color="FFBB00">+400</font>. Acquired XP/ SP <font color="FFBB00">+20%</font>. MP Recovery Rate <font color="FFBB00">+13</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+2%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. Makes additional hits to the target on attack. Damage is based on your attack type. Trigger rate: <font color="FFBB00">1%</font>. P. Atk.: Power <font color="FFBB00">4000</font>. M. Atk.: Power <font color="FFBB00">150</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 200,000 adena required -->
@@ -1241,6 +1289,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="13" /> <!-- Blue Snake Doll Lv. 13 -->
+		</skills>
 	</item>
 	<item id="103275" name="Wolf's Rune Lv. 14 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+250</font>. M. Atk. <font color="FFBB00">+250</font>. P. Def. <font color="FFBB00">+500</font>. M. Def. <font color="FFBB00">+500</font>. Acquired XP/ SP <font color="FFBB00">+25%</font>. MP Recovery Rate <font color="FFBB00">+14</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+2.5%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. INT<font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. Makes additional hits to the target on attack. Damage is based on your attack type. Trigger rate: <font color="FFBB00">2%</font>. P. Atk.: Power <font color="FFBB00">5500</font>. M. Atk.: Power <font color="FFBB00">165</font>.. <font color=ff6666><Compounding fee></font>Blue Snake Doll Lv. 10-14 - 200,000 adena required -->
@@ -1250,6 +1301,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="14" /> <!-- Blue Snake Doll Lv. 14 -->
+		</skills>
 	</item>
 	<item id="103276" name="Wolf's Rune Lv. 15 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+300</font>. M. Atk. <font color="FFBB00">+300</font>. P. Def. <font color="FFBB00">+600</font>. M. Def. <font color="FFBB00">+600</font>. Acquired XP/ SP <font color="FFBB00">+30%</font>. MP Recovery Rate <font color="FFBB00">+15</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+3%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. INT <font color="FFBB00">+1</font>. STR <font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. Makes additional hits to the target on attack. Damage is based on your attack type. Trigger rate: <font color="FFBB00">3%</font>. P. Atk.: Power <font color="FFBB00">8000</font>. M. Atk.: Power <font color="FFBB00">200</font>. -->
@@ -1259,6 +1313,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="15" /> <!-- Blue Snake Doll Lv. 15 -->
+		</skills>
 	</item>
 	<item id="103277" name="Wolf's Rune Lv. 1 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+10</font>. M. Atk. <font color="FFBB00">+10</font>. P. Def. <font color="FFBB00">+20</font>. M. Def. <font color="FFBB00">+20</font>. Acquired XP/ SP <font color="FFBB00">+1%</font>. MP Recovery Rate <font color="FFBB00">+1</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 1-4 - 1000 adena required -->
@@ -1268,6 +1325,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="1" /> <!-- Blue Snake Doll Lv. 1 -->
+		</skills>
 	</item>
 	<item id="103278" name="Wolf's Rune Lv. 2 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+20</font>. M. Atk. <font color="FFBB00">+20</font>. P. Def. <font color="FFBB00">+40</font>. M. Def. <font color="FFBB00">+40</font>. Acquired XP/ SP <font color="FFBB00">+2%</font>. MP Recovery Rate <font color="FFBB00">+2</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 1-4 - 1000 adena required -->
@@ -1277,6 +1337,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="2" /> <!-- Blue Snake Doll Lv. 2 -->
+		</skills>
 	</item>
 	<item id="103279" name="Wolf's Rune Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+30</font>. M. Atk. <font color="FFBB00">+30</font>. P. Def. <font color="FFBB00">+60</font>. M. Def. <font color="FFBB00">+60</font>. Acquired XP/ SP <font color="FFBB00">+3%</font>. MP Recovery Rate <font color="FFBB00">+3</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 1-4 - 1000 adena required -->
@@ -1286,6 +1349,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="3" /> <!-- Blue Snake Doll Lv. 3 -->
+		</skills>
 	</item>
 	<item id="103280" name="Wolf's Rune Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+40</font>. M. Atk. <font color="FFBB00">+40</font>. P. Def. <font color="FFBB00">+80</font>. M. Def. <font color="FFBB00">+80</font>. Acquired XP/ SP <font color="FFBB00">+4%</font>. MP Recovery Rate <font color="FFBB00">+4</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 1-4 - 1000 adena required -->
@@ -1295,6 +1361,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="4" /> <!-- Blue Snake Doll Lv. 4 -->
+		</skills>
 	</item>
 	<item id="103281" name="Wolf's Rune Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+50</font>. M. Atk. <font color="FFBB00">+50</font>. P. Def. <font color="FFBB00">+100</font>. M. Def. <font color="FFBB00">+100</font>. Acquired XP/ SP <font color="FFBB00">+5%</font>. MP Recovery Rate <font color="FFBB00">+5</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 10,000 adena required -->
@@ -1304,6 +1373,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="5" /> <!-- Blue Snake Doll Lv. 5 -->
+		</skills>
 	</item>
 	<item id="103282" name="Wolf's Rune Lv. 6 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+60</font>. M. Atk. <font color="FFBB00">+60</font>. P. Def. <font color="FFBB00">+120</font>. M. Def. <font color="FFBB00">+120</font>. Acquired XP/ SP <font color="FFBB00">+6%</font>. MP Recovery Rate <font color="FFBB00">+6</font></font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 10,000 adena required -->
@@ -1313,6 +1385,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="6" /> <!-- Blue Snake Doll Lv. 6 -->
+		</skills>
 	</item>
 	<item id="103283" name="Wolf's Rune Lv. 7 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+70</font>. M. Atk. <font color="FFBB00">+70</font>. P. Def. <font color="FFBB00">+140</font>. M. Def. <font color="FFBB00">+140</font>. Acquired XP/ SP <font color="FFBB00">+7%</font>. MP Recovery Rate <font color="FFBB00">+7</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 10,000 adena required -->
@@ -1322,6 +1397,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="7" /> <!-- Blue Snake Doll Lv. 7 -->
+		</skills>
 	</item>
 	<item id="103284" name="Wolf's Rune Lv. 8 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+80</font>. M. Atk. <font color="FFBB00">+80</font>. P. Def. <font color="FFBB00">+160</font>. M. Def. <font color="FFBB00">+160</font>. Acquired XP/ SP <font color="FFBB00">+8%</font>. MP Recovery Rate <font color="FFBB00">+8</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 10,000 adena required -->
@@ -1331,6 +1409,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="8" /> <!-- Blue Snake Doll Lv. 8 -->
+		</skills>
 	</item>
 	<item id="103285" name="Wolf's Rune Lv. 9 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+100</font>. M. Atk. <font color="FFBB00">+100</font>. P. Def. <font color="FFBB00">+180</font>. M. Def. <font color="FFBB00">+180</font>. Acquired XP/ SP <font color="FFBB00">+9%</font>. MP Recovery Rate <font color="FFBB00">+9</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 5-9 - 10,000 adena required -->
@@ -1340,6 +1421,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="9" /> <!-- Blue Snake Doll Lv. 9 -->
+		</skills>
 	</item>
 	<item id="103286" name="Wolf's Rune Lv. 10 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+120</font>. M. Atk. <font color="FFBB00">+120</font>. P. Def. <font color="FFBB00">+200</font>. M. Def. <font color="FFBB00">+200</font>. Acquired XP/ SP <font color="FFBB00">+10%</font>. MP Recovery Rate <font color="FFBB00">+10</font>. Stun Resistance <font color="FFBB00">+10%</font>. MEN <font color="FFBB00">+1</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 25,000 adena required -->
@@ -1349,6 +1433,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="10" /> <!-- Blue Snake Doll Lv. 10 -->
+		</skills>
 	</item>
 	<item id="103287" name="Wolf's Rune Lv. 11 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+140</font>. M. Atk. <font color="FFBB00">+140</font>. P. Def. <font color="FFBB00">+280</font>. M. Def. <font color="FFBB00">+280</font>. Acquired XP/ SP <font color="FFBB00">+12%</font>. MP Recovery Rate <font color="FFBB00">+11</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+1%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 25,000 adena required -->
@@ -1358,6 +1445,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="11" /> <!-- Blue Snake Doll Lv. 11 -->
+		</skills>
 	</item>
 	<item id="103288" name="Wolf's Rune Lv. 12 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+160</font>. M. Atk. <font color="FFBB00">+160</font>. P. Def. <font color="FFBB00">+320</font>. M. Def. <font color="FFBB00">+320</font>. Acquired XP/ SP <font color="FFBB00">+15%</font>. MP Recovery Rate <font color="FFBB00">+12</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+1.5%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 25,000 adena required -->
@@ -1367,6 +1457,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="12" /> <!-- Blue Snake Doll Lv. 12 -->
+		</skills>
 	</item>
 	<item id="103289" name="Wolf's Rune Lv. 13 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+200</font>. M. Atk. <font color="FFBB00">+200</font>. P. Def. <font color="FFBB00">+400</font>. M. Def. <font color="FFBB00">+400</font>. Acquired XP/ SP <font color="FFBB00">+20%</font>. MP Recovery Rate <font color="FFBB00">+13</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+2%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. Makes additional hits to the target on attack. Damage is based on your attack type. Trigger rate: <font color="FFBB00">1%</font>. P. Atk.: Power <font color="FFBB00">4000</font>. M. Atk.: Power <font color="FFBB00">150</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 25,000 adena required -->
@@ -1376,6 +1469,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="13" /> <!-- Blue Snake Doll Lv. 13 -->
+		</skills>
 	</item>
 	<item id="103290" name="Wolf's Rune Lv. 14 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Magic Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+250</font>. M. Atk. <font color="FFBB00">+250</font>. P. Def. <font color="FFBB00">+500</font>. M. Def. <font color="FFBB00">+500</font>. Acquired XP/ SP <font color="FFBB00">+25%</font>. MP Recovery Rate <font color="FFBB00">+14</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+2.5%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. INT<font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. Makes additional hits to the target on attack. Damage is based on your attack type. Trigger rate: <font color="FFBB00">2%</font>. P. Atk.: Power <font color="FFBB00">5500</font>. M. Atk.: Power <font color="FFBB00">165</font>. <font color=ff6666><Compounding fee></font>. Blue Snake Doll Lv. 10-14 - 25,000 adena required -->
@@ -1385,6 +1481,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="14" /> <!-- Blue Snake Doll Lv. 14 -->
+		</skills>
 	</item>
 	<item id="103291" name="Wolf's Rune Lv. 15 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+300</font>. M. Atk. <font color="FFBB00">+300</font>. P. Def. <font color="FFBB00">+600</font>. M. Def. <font color="FFBB00">+600</font>. Acquired XP/ SP <font color="FFBB00">+30%</font>. MP Recovery Rate <font color="FFBB00">+15</font>. Stun Resistance <font color="FFBB00">+10%</font>. PvE damage <font color="FFBB00">+3%</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. INT <font color="FFBB00">+1</font>. STR <font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. Makes additional hits to the target on attack. Damage is based on your attack type. Trigger rate: <font color="FFBB00">3%</font>. P. Atk.: Power <font color="FFBB00">8000</font>. M. Atk.: Power <font color="FFBB00">200</font>. -->
@@ -1394,6 +1493,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50852" level="15" /> <!-- Blue Snake Doll Lv. 15 -->
+		</skills>
 	</item>
 	<item id="103292" name="Wolf's Rune Lv. 1 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+10</font>. M. Atk. <font color="FFBB00">+10</font>. P. Def. <font color="FFBB00">+10</font>. M. Def. <font color="FFBB00">+10</font>. Max HP <font color="FFBB00">+10</font>. Max MP <font color="FFBB00">+10</font>. Acquired XP <font color="FFBB00">+1%</font>. Acquired SP <font color="FFBB00">+1%</font>. MP Recovery Rate <font color="FFBB00">+1</font> -->
@@ -1403,6 +1505,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="1" /> <!-- Wolf's Rune Lv. 1 -->
+		</skills>
 	</item>
 	<item id="103293" name="Wolf's Rune Lv. 2 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+20</font>. M. Atk. <font color="FFBB00">+20</font>. P. Def. <font color="FFBB00">+20</font>. M. Def. <font color="FFBB00">+20</font>. Max HP <font color="FFBB00">+20</font>. Max MP <font color="FFBB00">+20</font>. Acquired XP <font color="FFBB00">+2%</font>. Acquired SP <font color="FFBB00">+2%</font>. MP Recovery Rate <font color="FFBB00">+2</font> -->
@@ -1412,6 +1517,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="2" /> <!-- Wolf's Rune Lv. 2 -->
+		</skills>
 	</item>
 	<item id="103294" name="Wolf's Rune Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+30</font>. M. Atk. <font color="FFBB00">+30</font>. P. Def. <font color="FFBB00">+30</font>. M. Def. <font color="FFBB00">+30</font>. Max HP <font color="FFBB00">+30</font>. Max MP <font color="FFBB00">+30</font>. Acquired XP <font color="FFBB00">+3%</font>. Acquired SP <font color="FFBB00">+3%</font>. MP Recovery Rate <font color="FFBB00">+3</font> -->
@@ -1421,6 +1529,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="3" /> <!-- Wolf's Rune Lv. 3 -->
+		</skills>
 	</item>
 	<item id="103295" name="Wolf's Rune Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+40</font>. M. Atk. <font color="FFBB00">+40</font>. P. Def. <font color="FFBB00">+40</font>. M. Def. <font color="FFBB00">+40</font>. Max HP <font color="FFBB00">+40</font>. Max MP <font color="FFBB00">+40</font>. Acquired XP <font color="FFBB00">+4%</font>. Acquired SP <font color="FFBB00">+4%</font>. MP Recovery Rate <font color="FFBB00">+4</font> -->
@@ -1430,6 +1541,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="4" /> <!-- Wolf's Rune Lv. 4 -->
+		</skills>
 	</item>
 	<item id="103296" name="Wolf's Rune Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+50</font>. M. Atk. <font color="FFBB00">+50</font>. P. Def. <font color="FFBB00">+50</font>. M. Def. <font color="FFBB00">+50</font>. Max HP <font color="FFBB00">+50</font>. Max MP <font color="FFBB00">+50</font>. Acquired XP <font color="FFBB00">+5%</font>. Acquired SP <font color="FFBB00">+5%</font>. MP Recovery Rate <font color="FFBB00">+5</font> -->
@@ -1439,6 +1553,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="5" /> <!-- Wolf's Rune Lv. 5 -->
+		</skills>
 	</item>
 	<item id="103297" name="Wolf's Rune Lv. 6 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+60</font>. M. Atk. <font color="FFBB00">+60</font>. P. Def. <font color="FFBB00">+60</font>. M. Def. <font color="FFBB00">+60</font>. Max HP <font color="FFBB00">+60</font>. Max MP <font color="FFBB00">+60</font>. Acquired XP <font color="FFBB00">+6%</font>. Acquired SP <font color="FFBB00">+6%</font>. MP Recovery Rate <font color="FFBB00">+6</font> -->
@@ -1448,6 +1565,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="6" /> <!-- Wolf's Rune Lv. 6 -->
+		</skills>
 	</item>
 	<item id="103298" name="Wolf's Rune Lv. 7 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+70</font>. M. Atk. <font color="FFBB00">+70</font>. P. Def. <font color="FFBB00">+70</font>. M. Def. <font color="FFBB00">+70</font>. Max HP <font color="FFBB00">+70</font>. Max MP <font color="FFBB00">+70</font>. Acquired XP <font color="FFBB00">+7%</font>. Acquired SP <font color="FFBB00">+7%</font>. MP Recovery Rate <font color="FFBB00">+7</font> -->
@@ -1457,6 +1577,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="7" /> <!-- Wolf's Rune Lv. 7 -->
+		</skills>
 	</item>
 	<item id="103299" name="Wolf's Rune Lv. 8 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+80</font>. M. Atk. <font color="FFBB00">+80</font>. P. Def. <font color="FFBB00">+80</font>. M. Def. <font color="FFBB00">+80</font>. Max HP <font color="FFBB00">+80</font>. Max MP <font color="FFBB00">+80</font>. Acquired XP <font color="FFBB00">+8%</font>. Acquired SP <font color="FFBB00">+8%</font>. MP Recovery Rate <font color="FFBB00">+8</font> -->
@@ -1466,5 +1589,8 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="8" /> <!-- Wolf's Rune Lv. 8 -->
+		</skills>
 	</item>
 </list>

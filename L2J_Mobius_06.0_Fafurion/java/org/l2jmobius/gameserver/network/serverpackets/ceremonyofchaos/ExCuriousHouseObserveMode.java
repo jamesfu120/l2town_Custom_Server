@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the observation mode for the Curious House in the Ceremony of Chaos.<br>
+ * It informs the client whether the player is currently allowed to observe the event.
  * @author UnAfraid
  */
 public class ExCuriousHouseObserveMode extends ServerPacket
@@ -31,6 +33,11 @@ public class ExCuriousHouseObserveMode extends ServerPacket
 	
 	private final int _spectating;
 	
+	/**
+	 * Creates a new instance of {@code ExCuriousHouseObserveMode}.<br>
+	 * This constructor sets the internal spectating state.
+	 * @param spectating The integer value representing the observation mode.
+	 */
 	private ExCuriousHouseObserveMode(int spectating)
 	{
 		_spectating = spectating;

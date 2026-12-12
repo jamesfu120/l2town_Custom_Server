@@ -10,6 +10,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38399" min="1" max="1" chance="100" /> <!-- Expertise Rune (C-grade) - 2-hour -->
 		</capsuled_items>
@@ -37,6 +38,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38401" min="1" max="1" chance="100" /> <!-- Expertise Rune (B-grade) - 2-hour -->
 		</capsuled_items>
@@ -64,6 +66,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38403" min="1" max="1" chance="100" /> <!-- Expertise Rune (A-grade) - 2-hour -->
 		</capsuled_items>
@@ -91,6 +94,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38405" min="1" max="1" chance="100" /> <!-- Expertise Rune (S-grade) - 2-hour -->
 		</capsuled_items>
@@ -118,6 +122,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38407" min="1" max="1" chance="100" /> <!-- Expertise Rune (S80-grade) - 2-hour -->
 		</capsuled_items>
@@ -145,6 +150,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38409" min="1" max="1" chance="100" /> <!-- Expertise Rune (R-grade) - 2-hour -->
 		</capsuled_items>
@@ -172,6 +178,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38411" min="1" max="1" chance="100" /> <!-- Expertise Rune (R95-grade) - 2-hour -->
 		</capsuled_items>
@@ -200,6 +207,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38413" min="1" max="1" chance="100" /> <!-- Expertise Rune (R99-grade) - 2-hour -->
 		</capsuled_items>
@@ -213,6 +221,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38416" name="Trumpetfish Appearance Stone: Dual Dagger" additionalName="30-day" type="EtcItem">
 		<!-- Turns the appearance of a dual dagger into that of a Trumpetfish. 30-day. -->
@@ -223,6 +232,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38417" name="Blue Mackerel Appearance Stone: Dual Blunt Weapon" type="EtcItem">
 		<!-- Turns the appearance of a dual blunt weapon into that of a Blue Mackerel. -->
@@ -232,6 +242,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38418" name="Trumpetfish Appearance Stone: Dual Dagger" type="EtcItem">
 		<!-- Turns the appearance of a dual dagger into that of a Trumpetfish. -->
@@ -241,6 +252,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38419" name="Blue Mackerel Appearance Stone: One-handed Blunt Weapon" additionalName="30-day" type="EtcItem">
 		<!-- Turns the appearance of a one-handed blunt weapon into that of a Blue Mackerel. 30-day. -->
@@ -251,6 +263,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38420" name="Blue Mackerel Appearance Stone: One-handed Blunt Weapon" type="EtcItem">
 		<!-- Turns the appearance of a one-handed blunt weapon into that of a Blue Mackerel. -->
@@ -260,6 +273,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38421" name="Blue Mackerel: One-handed Blunt Weapon" type="Weapon">
 		<!-- Blue Mackerel-shaped weapon. One-handed blunt weapon. -->
@@ -492,7 +506,7 @@
 		<!-- Monster weapon. Bow -->
 		<set name="icon" val="icon.pailaka_invader_bow_wp_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="weapon_type" val="BOW" />
 		<set name="damage_range" val="0;0;10;0" />
 		<set name="immediate_effect" val="true" />
@@ -672,6 +686,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38161" min="1" max="1" chance="100" /> <!-- Agathion - Blessed Virgo -->
 		</capsuled_items>
@@ -685,6 +700,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38162" min="1" max="1" chance="100" /> <!-- Agathion - Twinkling Virgo -->
 		</capsuled_items>
@@ -698,6 +714,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38163" min="1" max="1" chance="100" /> <!-- Agathion - Radiant Virgo -->
 		</capsuled_items>
@@ -711,6 +728,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38164" min="1" max="1" chance="100" /> <!-- Agathion - Virgo -->
 		</capsuled_items>
@@ -724,6 +742,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38165" min="1" max="1" chance="100" /> <!-- Agathion - Faint Virgo -->
 		</capsuled_items>

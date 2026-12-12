@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client about an item that has been deleted from the world.<br>
+ * It contains details necessary to synchronize the removal of the object for the player.
  * @author Index, Mobius
  */
 public class ItemDeletionInfo extends ServerPacket
 {
 	private final Map<Integer, Integer> _itemDates;
 	
+	/**
+	 * Constructs a new {@code ItemDeletionInfo} object.<br>
+	 * This constructor initializes the internal map of item dates.<br>
+	 * It retrieves the data from the {@code ItemDeletionInfoManager}.
+	 */
 	public ItemDeletionInfo()
 	{
 		_itemDates = ItemDeletionInfoManager.getInstance().getItemDates();

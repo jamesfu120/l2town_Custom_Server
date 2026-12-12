@@ -22,10 +22,12 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @version $Revision: 1.4.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to initiate a pledge war.<br>
+ * This packet processes the transition of a {@code Clan} into a {@code ClanWar} state.
  */
 public class RequestReplyStartPledgeWar extends ClientPacket
 {
@@ -53,13 +55,26 @@ public class RequestReplyStartPledgeWar extends ClientPacket
 			return;
 		}
 		
-		if (_answer == 1)
+		// Accepting is allowed during an alliance battle, only declaring is blocked.
+		final Clan requestorClan = requestor.getClan();
+		final Clan playerClan = player.getClan();
+		if ((_answer == 1) && (requestorClan != null) && (playerClan != null) && !requestorClan.isAtClanWarWith(playerClan.getId()) && (requestorClan.getWarList().size() < ClanTable.MAX_CLAN_WARS) && (playerClan.getWarList().size() < ClanTable.MAX_CLAN_WARS))
 		{
 			ClanTable.getInstance().storeClanWars(requestor.getClanId(), player.getClanId());
+			requestor.sendPacket(SystemMessageId.CLAN_WAR_HAS_BEEN_ACCEPTED);
+			for (Player member : requestorClan.getOnlineMembers(0))
+			{
+				member.broadcastUserInfo();
+			}
+			
+			for (Player member : playerClan.getOnlineMembers(0))
+			{
+				member.broadcastUserInfo();
+			}
 		}
 		else
 		{
-			requestor.sendPacket(SystemMessageId.THE_S1_CLAN_DID_NOT_RESPOND_WAR_PROCLAMATION_HAS_BEEN_REFUSED_2);
+			requestor.sendPacket(SystemMessageId.CLAN_WAR_HAS_BEEN_REFUSED);
 		}
 		
 		player.setActiveRequester(null);

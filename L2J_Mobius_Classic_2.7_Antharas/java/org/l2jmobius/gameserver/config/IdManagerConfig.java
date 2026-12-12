@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the id manager related configurations.
+ * This class handles the loading of all configuration settings related to the {@code IdManager}.<br>
+ * It provides access to the parameters required for managing unique identifiers within the game server.
  * @author Mobius
  */
 public class IdManagerConfig
@@ -39,6 +40,11 @@ public class IdManagerConfig
 	public static double RESIZE_THRESHOLD;
 	public static double RESIZE_MULTIPLIER;
 	
+	/**
+	 * Loads the configuration settings from the {@code ID_MANAGER_CONFIG_FILE}.<br>
+	 * It populates the static fields of {@code IdManagerConfig}.<br>
+	 * This method should be called during the server startup process.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ID_MANAGER_CONFIG_FILE);

@@ -1063,9 +1063,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="pDef">50</stat>
@@ -1099,9 +1096,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="pDef">50</stat>
@@ -1135,9 +1129,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="pDef">50</stat>
@@ -1171,9 +1162,6 @@
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="pDef">50</stat>
@@ -1207,9 +1195,6 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="20" />
 		<set name="equip_reuse_delay" val="300" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">80</stat>
 			<stat type="pDef">50</stat>
@@ -1236,6 +1221,8 @@
 			<skill id="27872" level="18" type="ON_ENCHANT" type_value="18" /> <!-- Elmoreden Cloak: Enchant Effect -->
 			<skill id="27872" level="19" type="ON_ENCHANT" type_value="19" /> <!-- Elmoreden Cloak: Enchant Effect -->
 			<skill id="27872" level="20" type="ON_ENCHANT" type_value="20" /> <!-- Elmoreden Cloak: Enchant Effect -->
+			<skill id="27879" level="1" type="ON_ENCHANT" type_value="18" /> <!-- Ignore Damage -->
+			<skill id="27880" level="1" type="ON_ENCHANT" type_value="20" /> <!-- Blessing of Elmoreden -->
 		</skills>
 	</item>
 	<item id="28590" name="Aden Cloak - Legendary" type="Armor">
@@ -1252,9 +1239,6 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="20" />
 		<set name="equip_reuse_delay" val="300" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">80</stat>
 			<stat type="pDef">50</stat>
@@ -1281,6 +1265,8 @@
 			<skill id="27874" level="18" type="ON_ENCHANT" type_value="18" /> <!-- Aden Cloak: Enchant Effect -->
 			<skill id="27874" level="19" type="ON_ENCHANT" type_value="19" /> <!-- Aden Cloak: Enchant Effect -->
 			<skill id="27874" level="20" type="ON_ENCHANT" type_value="20" /> <!-- Aden Cloak: Enchant Effect -->
+			<skill id="27881" level="1" type="ON_ENCHANT" type_value="13" /> <!-- Aden's Blessing -->
+			<skill id="27883" level="1" type="ON_ENCHANT" type_value="20" /> <!-- Spirit of Aden -->
 		</skills>
 	</item>
 	<item id="28591" name="Legendary Elmore Cloak" type="Armor">
@@ -1297,9 +1283,6 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="20" />
 		<set name="equip_reuse_delay" val="300" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">80</stat>
 			<stat type="pDef">50</stat>
@@ -1326,6 +1309,8 @@
 			<skill id="27876" level="18" type="ON_ENCHANT" type_value="18" /> <!-- Elmore Cloak: Enchant Effect -->
 			<skill id="27876" level="19" type="ON_ENCHANT" type_value="19" /> <!-- Elmore Cloak: Enchant Effect -->
 			<skill id="27876" level="20" type="ON_ENCHANT" type_value="20" /> <!-- Elmore Cloak: Enchant Effect -->
+			<skill id="27882" level="1" type="ON_ENCHANT" type_value="13" /> <!-- Blessing of Elmore -->
+			<skill id="27884" level="1" type="ON_ENCHANT" type_value="20" /> <!-- Spirit of Elmore -->
 		</skills>
 	</item>
 	<item id="28592" name="Legendary Ferios Cloak" type="Armor">
@@ -1342,9 +1327,6 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="20" />
 		<set name="equip_reuse_delay" val="300" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">80</stat>
 			<stat type="pDef">50</stat>
@@ -1371,6 +1353,7 @@
 			<skill id="27878" level="18" type="ON_ENCHANT" type_value="18" /> <!-- Ferios Cloak: Enchant Effect -->
 			<skill id="27878" level="19" type="ON_ENCHANT" type_value="19" /> <!-- Ferios Cloak: Enchant Effect -->
 			<skill id="27878" level="20" type="ON_ENCHANT" type_value="20" /> <!-- Ferios Cloak: Enchant Effect -->
+			<skill id="27885" level="1" type="ON_ENCHANT" type_value="20" /> <!-- Blessing of Ferios -->
 		</skills>
 	</item>
 	<item id="28593" name="Scroll: Enchant Cloak" type="EtcItem">

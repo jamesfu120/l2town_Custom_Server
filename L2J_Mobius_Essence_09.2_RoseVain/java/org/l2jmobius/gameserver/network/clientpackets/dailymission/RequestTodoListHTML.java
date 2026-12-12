@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets.dailymission;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request the daily mission list in HTML format.<br>
+ * It allows the game server to provide a formatted view of current objectives.
  * @author Mobius
  */
 public class RequestTodoListHTML extends ClientPacket

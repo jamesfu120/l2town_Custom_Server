@@ -84,6 +84,11 @@ public class Q10907_WhereFlowersBlossom extends Quest
 		{
 			case "34599-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if ((player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();

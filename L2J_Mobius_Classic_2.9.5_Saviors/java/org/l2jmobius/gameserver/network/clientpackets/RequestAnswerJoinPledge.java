@@ -35,7 +35,9 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListAll;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.4.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to join a pledge.<br>
+ * This packet processes the player's attempt to enter a specific {@code Clan}.<br>
+ * It validates the request and sends the appropriate response back to the client.
  */
 public class RequestAnswerJoinPledge extends ClientPacket
 {

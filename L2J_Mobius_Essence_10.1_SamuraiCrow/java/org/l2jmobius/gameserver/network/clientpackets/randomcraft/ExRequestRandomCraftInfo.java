@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftRandomInfo;
 
 /**
+ * This packet is sent by the client to request information about random crafting.<br>
+ * It allows the server to provide necessary data for the {@code RandomCraftConfig} system.
  * @author Mode
  */
 public class ExRequestRandomCraftInfo extends ClientPacket

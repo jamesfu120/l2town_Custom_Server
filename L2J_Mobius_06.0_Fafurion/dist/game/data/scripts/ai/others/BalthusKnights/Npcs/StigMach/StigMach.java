@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
 /**
- * Stig Mach AI
+ * This class defines the artificial intelligence behavior for the {@code StigMach} NPC.<br>
+ * It handles the logic and actions performed by this specific entity within the game world.
  * @author Kazumi
  */
 public final class StigMach extends Script
@@ -44,11 +45,23 @@ public final class StigMach extends Script
 	// Skills
 	private static final SkillHolder SKILL_BALTHUS_KNIGHT_MEMBER = new SkillHolder(32130, 1);
 	
+	/**
+	 * Constructs a new {@code StigMach} instance.<br>
+	 * This constructor registers the initial talk ID for the NPC.<br>
+	 * It initializes the script with the required default settings.
+	 */
 	public StigMach()
 	{
 		addFirstTalkId(STIG);
 	}
 	
+	/**
+	 * Determines the initial dialogue for a player meeting this NPC.<br>
+	 * It checks the {@code PlayerVariables.BALTHUS_PHASE} variable to decide which HTML file to show.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -65,6 +78,12 @@ public final class StigMach extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player selects an option from an NPC menu.<br>
+	 * This method checks for specific menu IDs to trigger actions.<br>
+	 * It can cause the NPC to target the player and cast a skill.
+	 * @param event The {@code OnNpcMenuSelect} event containing the interaction details.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MENU_SELECT)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(STIG)
@@ -81,6 +100,11 @@ public final class StigMach extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code StigMach} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new StigMach();

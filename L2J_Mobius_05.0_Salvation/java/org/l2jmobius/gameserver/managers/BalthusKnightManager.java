@@ -26,14 +26,17 @@ import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
 /**
- * This class manage the Balthus Knight Path.
+ * This class manages the logic for the Balthus Knight path.<br>
+ * It handles specific mechanics and requirements associated with this progression.
  * @author Kazumi
  */
 public final class BalthusKnightManager
 {
 	/**
-	 * Remove Dragon Weapons on enter world
-	 * @param player
+	 * Removes specific dragon weapons from the player's inventory.<br>
+	 * This method checks for several item IDs and destroys them if found.<br>
+	 * It ensures the player does not carry restricted items.
+	 * @param player The {@code Player} whose inventory will be checked.
 	 */
 	public static void removeDragonWeapons(Player player)
 	{
@@ -74,8 +77,10 @@ public final class BalthusKnightManager
 	}
 	
 	/**
-	 * Check spawn location on enter world
-	 * @param player
+	 * Checks the current phase of a player to determine their spawn location.<br>
+	 * It teleports the {@code Player} based on the value stored in {@code PlayerVariables.BALTHUS_PHASE}.<br>
+	 * If the phase is unknown, it resets the phase and moves the player to the barracks.
+	 * @param player The {@code Player} object to check and teleport.
 	 */
 	public static void checkSpawnLocation(Player player)
 	{
@@ -106,8 +111,9 @@ public final class BalthusKnightManager
 	}
 	
 	/**
-	 * Gets the single instance of {@code BalthusKnightManager}.
-	 * @return single instance of {@code BalthusKnightManager}
+	 * Retrieves the singleton instance of the {@code BalthusKnightManager}.<br>
+	 * Use this method to access the manager's functionality from anywhere in the code.
+	 * @return The single instance of {@code BalthusKnightManager}.
 	 */
 	public static BalthusKnightManager getInstance()
 	{

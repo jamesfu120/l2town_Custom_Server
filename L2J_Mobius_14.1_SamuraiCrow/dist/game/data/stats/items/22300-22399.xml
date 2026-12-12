@@ -370,7 +370,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="ENCHT_WP" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="2006" level="1" /> <!-- Scroll: Enchant A-grade Weapon -->
@@ -388,7 +388,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="ENCHT_WP" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="2015" level="1" /> <!-- Scroll: Enchant B-grade Weapon -->
@@ -406,7 +406,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="ENCHT_AM" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="2007" level="1" /> <!-- Scroll: Enchant A-grade Armor -->
@@ -424,7 +424,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="ENCHT_AM" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="2016" level="1" /> <!-- Scroll: Enchant B-grade Armor -->
@@ -752,7 +752,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="ENCHT_WP" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="2017" level="1" /> <!-- Scroll: Enchant C-grade Weapon -->
@@ -770,7 +770,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="ENCHT_AM" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="2018" level="1" /> <!-- Scroll: Enchant C-grade Armor -->
@@ -788,7 +788,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="ENCHT_WP" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="2019" level="1" /> <!-- Scroll: Enchant D-grade Weapon -->
@@ -806,7 +806,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="ENCHT_AM" />
-		<set name="handler" val="ItemSkills" />
+		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="2020" level="1" /> <!-- Scroll: Enchant D-grade Armor -->

@@ -24,13 +24,8 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Thread factory for creating and managing threads for network server tasks.<br>
- * Provides custom naming conventions and priority management for better thread identification and performance tuning.
- * <ul>
- * <li>Generates unique thread names with pool and thread sequence numbers.</li>
- * <li>Enforces priority constraints based on thread group limitations.</li>
- * <li>Handles integer overflow for thread sequence numbering.</li>
- * </ul>
+ * This factory creates and manages threads specifically for network server tasks.<br>
+ * It provides custom naming conventions and priority management to improve thread identification and performance tuning.
  * @author BazookaRpm
  */
 public class PacketThreadFactory implements ThreadFactory
@@ -49,9 +44,11 @@ public class PacketThreadFactory implements ThreadFactory
 	private final int _threadPriority;
 	
 	/**
-	 * Creates a new network thread factory with specified base name and priority.
-	 * @param baseName base name for thread naming
-	 * @param priority thread priority level
+	 * Creates a new {@code PacketThreadFactory} instance.<br>
+	 * This constructor sets the naming prefix and thread priority.<br>
+	 * It ensures that the provided values are safe for use by the factory.
+	 * @param baseName The string used as the start of the thread name. If {@code null} or empty, it defaults to {@code Thread}.
+	 * @param priority The priority level for new threads. This value is clamped between {@code Thread.MIN_PRIORITY} and {@code Thread.MAX_PRIORITY}.
 	 */
 	public PacketThreadFactory(String baseName, int priority)
 	{
@@ -74,9 +71,11 @@ public class PacketThreadFactory implements ThreadFactory
 	}
 	
 	/**
-	 * Creates a new thread for the given task with configured naming and priority.
-	 * @param task the runnable task
-	 * @return newly created thread
+	 * Creates and configures a new {@code Thread}.<br>
+	 * This method assigns the task to a new thread with a unique name.<br>
+	 * It also sets the appropriate priority based on the factory settings.
+	 * @param task The {@code Runnable} task to be executed by the new thread.
+	 * @return A newly created {@code Thread} instance.
 	 */
 	@Override
 	public Thread newThread(Runnable task)
@@ -96,8 +95,10 @@ public class PacketThreadFactory implements ThreadFactory
 	}
 	
 	/**
-	 * Gets the next thread index with overflow protection.
-	 * @return next available thread index
+	 * Retrieves the next unique sequence number for thread naming.<br>
+	 * This method handles potential integer overflows.<br>
+	 * It resets the counter to {@code INITIAL_SEQUENCE_VALUE} if it wraps around.
+	 * @return the next available integer index.
 	 */
 	private int nextIndex()
 	{

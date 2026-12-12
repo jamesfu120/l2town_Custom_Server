@@ -88,7 +88,7 @@
 		<!-- Formal wear for both male (tuxedo) and female (wedding dress) characters. Currently equipped armor and weapons will be unequipped and cannot be used while the character is wearing formal wear. Hair accessories and magic items will not be unequipped. -->
 		<set name="icon" val="icon.armor_t2000_ul_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="armor_type" val="HEAVY" />
+		<set name="armor_type" val="MAGIC" />
 		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="CLOTH" />

@@ -32,13 +32,9 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Phantom Mask special effect handler.
- * <p>
- * When a player equipped with a Phantom Mask kills a titled monster of level 76 or higher, there is a chance to spawn an additional Ghost Knight NPC depending on the mask enchant level.
- * </p>
- * <p>
- * The original monster always drops normally. The spawned monster is an additional enemy.
- * </p>
+ * Handles the special effect for the {@code Phantom Mask} item.<br>
+ * When a player kills a titled monster of level {@code 76} or higher, it may spawn an additional Ghost Knight NPC based on the mask's enchant level.<br>
+ * The original monster drops normally while the spawned entity acts as an extra enemy.
  * @author Galagard
  * @since 21/12/2025
  */
@@ -64,15 +60,29 @@ public class PhantomMaskEffect extends Script
 	/** Chance out of 1000 */
 	private static final int SPAWN_CHANCE = 1000;
 	
+	/**
+	 * Private constructor for the {@code PhantomMaskEffect} class.<br>
+	 * This constructor is not intended to be called from outside the class.
+	 */
 	private PhantomMaskEffect()
 	{
 		NpcData.getInstance().getTemplates(tpl -> (tpl.getLevel() >= 76) && (tpl.getTitle() != null) && !tpl.getTitle().isEmpty() && !MASK_LEVEL_TO_NPC.containsValue(tpl.getId())).forEach(tpl ->
 		{
-			addAttackId(tpl.getId());
-			addKillId(tpl.getId());
+			final int tplId = tpl.getId();
+			addAttackId(tplId);
+			addKillId(tplId);
 		});
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} attacks an {@code Npc}.<br>
+	 * This method checks if the attacker is wearing a specific mask.<br>
+	 * It marks eligible NPCs to trigger special effects.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -101,6 +111,14 @@ public class PhantomMaskEffect extends Script
 		npc.getVariables().set(PHANTOM_MARK_VAR, true);
 	}
 	
+	/**
+	 * This method handles the logic when an {@code Npc} is killed.<br>
+	 * It checks if the {@code Player} killer has a high-level Phantom Mask equipped.<br>
+	 * If all conditions are met, it may spawn an additional ghost enemy.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -121,12 +139,13 @@ public class PhantomMaskEffect extends Script
 			return;
 		}
 		
-		if (item.getEnchantLevel() < 7)
+		final int enchantLevel = item.getEnchantLevel();
+		if (enchantLevel < 7)
 		{
 			return;
 		}
 		
-		final Integer ghostNpcId = MASK_LEVEL_TO_NPC.get(item.getEnchantLevel());
+		final Integer ghostNpcId = MASK_LEVEL_TO_NPC.get(enchantLevel);
 		if (ghostNpcId == null)
 		{
 			return;
@@ -141,6 +160,11 @@ public class PhantomMaskEffect extends Script
 		addSpawn(ghostNpcId, npc.getX(), npc.getY(), npc.getZ() + 20, npc.getHeading(), true, 0, true).asAttackable().addDamageHate(attacker, 0, 500);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code PhantomMaskEffect} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PhantomMaskEffect();

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a packet containing a list of combination probabilities.<br>
+ * It is used to send data regarding the success rates of various item combinations to the client.
  * @author Mobius
  */
 public class CombinationProbList extends ServerPacket
@@ -33,6 +35,13 @@ public class CombinationProbList extends ServerPacket
 	private final int _twoSlotServerId;
 	private final float _chance;
 	
+	/**
+	 * Creates a new {@code CombinationProbList} object.<br>
+	 * This constructor initializes the server IDs and the success chance.
+	 * @param oneSlotServerId The ID for the first slot.
+	 * @param twoSlotServerId The ID for the second slot.
+	 * @param chance The probability of a successful combination.
+	 */
 	public CombinationProbList(int oneSlotServerId, int twoSlotServerId, float chance)
 	{
 		_oneSlotServerId = oneSlotServerId;

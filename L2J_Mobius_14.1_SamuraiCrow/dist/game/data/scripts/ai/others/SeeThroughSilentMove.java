@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * See Through Silent Move AI.
+ * This class implements an AI script for NPCs that can see through silent moves.<br>
+ * It allows entities to detect and react to players moving while using the {@code SilentMove} skill.
  * @author Gigiikun
  */
 public class SeeThroughSilentMove extends Script
@@ -42,11 +43,21 @@ public class SeeThroughSilentMove extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Initializes the script with specific monster IDs.<br>
+	 * This method registers the {@code MONSTERS} array to the spawn system.
+	 */
 	private SeeThroughSilentMove()
 	{
 		addSpawnId(MONSTERS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the {@code Npc} can be attacked.<br>
+	 * If it is attackable, it enables the see through silent move property.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -56,6 +67,11 @@ public class SeeThroughSilentMove extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SeeThroughSilentMove} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SeeThroughSilentMove();

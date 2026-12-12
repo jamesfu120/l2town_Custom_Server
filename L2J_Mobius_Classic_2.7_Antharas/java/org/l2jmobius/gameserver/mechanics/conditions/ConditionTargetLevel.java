@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionTargetLevel.
+ * This class checks if a target entity meets a specific level requirement.<br>
+ * It is used to validate the level of a {@code Creature} or other targets within mechanics.
  * @author mkizub
  */
 public class ConditionTargetLevel extends Condition
@@ -29,14 +30,25 @@ public class ConditionTargetLevel extends Condition
 	private final int _level;
 	
 	/**
-	 * Instantiates a new condition target level.
-	 * @param level the level
+	 * Creates a new {@code ConditionTargetLevel} instance.<br>
+	 * This sets the required level for the condition.
+	 * @param level The minimum level required to satisfy this condition.
 	 */
 	public ConditionTargetLevel(int level)
 	{
 		_level = level;
 	}
 	
+	/**
+	 * Checks if the target creature meets the required level.<br>
+	 * It compares the level of the {@code effected} creature against the internal level requirement.<br>
+	 * Returns {@code false} if the {@code effected} parameter is {@code null}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being checked for the condition.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the target level is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

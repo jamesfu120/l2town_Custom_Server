@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.html;
 
 /**
+ * This interface defines the contract for formatting HTML bypass codes.<br>
+ * It is used to process and clean strings that contain special characters or tags.
  * @author UnAfraid
  */
 public interface IBypassFormatter

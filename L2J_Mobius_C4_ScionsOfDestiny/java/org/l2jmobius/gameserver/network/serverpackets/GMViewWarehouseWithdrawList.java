@@ -30,12 +30,21 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to a {@code Player} when a Game Master views the warehouse withdrawal list.<br>
+ * It contains a collection of {@code Item} instances that are currently being processed for withdrawal.
+ */
 public class GMViewWarehouseWithdrawList extends AbstractItemPacket
 {
 	private final Collection<Item> _items;
 	private final String _playerName;
 	private final int _money;
 	
+	/**
+	 * Creates a packet to show the warehouse withdrawal list for a specific player.<br>
+	 * This method retrieves all items and currency from the {@code Player} warehouse.
+	 * @param player The {@code Player} whose warehouse data will be included in the packet.
+	 */
 	public GMViewWarehouseWithdrawList(Player player)
 	{
 		_items = player.getWarehouse().getItems();
@@ -43,6 +52,12 @@ public class GMViewWarehouseWithdrawList extends AbstractItemPacket
 		_money = player.getWarehouse().getAdena();
 	}
 	
+	/**
+	 * This constructor creates a packet to show warehouse withdrawal details.<br>
+	 * It retrieves the items and money from the {@code Clan} warehouse.<br>
+	 * The leader's name is used as the player name for this view.
+	 * @param clan The {@code Clan} object containing the warehouse data.
+	 */
 	public GMViewWarehouseWithdrawList(Clan clan)
 	{
 		_playerName = clan.getLeaderName();
@@ -74,8 +89,9 @@ public class GMViewWarehouseWithdrawList extends AbstractItemPacket
 				
 				if (item.isWeapon())
 				{
-					buffer.writeShort(((Weapon) item.getTemplate()).getSoulShotCount());
-					buffer.writeShort(((Weapon) item.getTemplate()).getSpiritShotCount());
+					final Weapon weapon = (Weapon) item.getTemplate();
+					buffer.writeShort(weapon.getSoulShotCount());
+					buffer.writeShort(weapon.getSpiritShotCount());
 				}
 				else
 				{

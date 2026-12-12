@@ -30,7 +30,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 
 /**
- * This class loads all the custom dualbox check related configurations.
+ * This class loads all configuration settings related to the custom dualbox check.<br>
+ * It provides access to the parameters used by {@code DualboxCheck} to identify and handle multiple accounts from a single source.
  * @author Mobius
  */
 public class DualboxCheckConfig
@@ -49,6 +50,11 @@ public class DualboxCheckConfig
 	public static boolean DUALBOX_COUNT_OFFLINE_TRADERS;
 	public static Map<Integer, Integer> DUALBOX_CHECK_WHITELIST;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates all static fields in {@code DualboxCheckConfig}.<br>
+	 * It reads values for player limits and whitelist entries.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(DUALBOX_CHECK_CONFIG_FILE);

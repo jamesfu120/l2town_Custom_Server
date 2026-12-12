@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Protect the Water Source (159)
+ */
 public class Q00159_ProtectTheWaterSource extends Quest
 {
 	// Items
@@ -54,7 +57,7 @@ public class Q00159_ProtectTheWaterSource extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30154-04.htm"))
+		if (event.equals("30154-04.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 12))
 		{
 			st.startQuest();
 			giveItems(player, HYACINTH_CHARM_1, 1);
@@ -99,7 +102,7 @@ public class Q00159_ProtectTheWaterSource extends Quest
 					htmltext = "30154-06.htm";
 					st.setCond(3, true);
 					takeItems(player, PLAGUE_DUST, -1);
-					takeItems(player, HYACINTH_CHARM_1, 1);
+					takeItems(player, HYACINTH_CHARM_1, -1);
 					giveItems(player, HYACINTH_CHARM_2, 1);
 				}
 				else if (cond == 3)
@@ -109,7 +112,7 @@ public class Q00159_ProtectTheWaterSource extends Quest
 				else if (cond == 4)
 				{
 					htmltext = "30154-08.htm";
-					takeItems(player, HYACINTH_CHARM_2, 1);
+					takeItems(player, HYACINTH_CHARM_2, -1);
 					takeItems(player, PLAGUE_DUST, -1);
 					giveAdena(player, 18250, true);
 					st.exitQuest(false, true);

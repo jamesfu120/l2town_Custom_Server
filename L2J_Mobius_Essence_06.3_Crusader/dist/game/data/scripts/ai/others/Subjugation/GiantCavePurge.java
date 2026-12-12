@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationSidebar;
 
 /**
+ * Handles the logic for the {@code GiantCavePurge} event.<br>
+ * This script manages player progress and rewards during the purge activity.
  * @author Berezkin Nikolay, Serenitty
  */
 public class GiantCavePurge extends Script
@@ -41,11 +43,24 @@ public class GiantCavePurge extends Script
 	private static final int PURGE_MAX_POINT = 1000000;
 	private static final SubjugationHolder PURGE_DATA = SubjugationData.getInstance().getSubjugation(CATEGORY);
 	
+	/**
+	 * Initializes the {@code GiantCavePurge} script.<br>
+	 * This constructor registers all required NPC IDs for the purge.<br>
+	 * It uses data from the {@code PURGE_DATA} holder.
+	 */
 	private GiantCavePurge()
 	{
 		addKillId(PURGE_DATA.getNpcs().keySet().stream().mapToInt(it -> it).toArray());
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method updates the player's purge points and keys.<br>
+	 * It also checks for hot time bonuses and sends a sidebar packet.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the {@code Npc} was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -63,10 +78,12 @@ public class GiantCavePurge extends Script
 				}
 			}
 			
-			final int pointsForMob = isHotTime ? PURGE_DATA.getNpcs().get(npc.getId()) * 2 : PURGE_DATA.getNpcs().get(npc.getId());
-			final int currentPurgePoints = (killer.getPurgePoints().get(CATEGORY) == null) ? 0 : killer.getPurgePoints().get(CATEGORY).getPoints();
-			final int currentKeys = (killer.getPurgePoints().get(CATEGORY) == null) ? 0 : killer.getPurgePoints().get(CATEGORY).getKeys();
-			final int remainingKeys = (killer.getPurgePoints().get(CATEGORY) == null) ? 0 : killer.getPurgePoints().get(CATEGORY).getRemainingKeys();
+			final int npcId = npc.getId();
+			final int pointsForMob = isHotTime ? PURGE_DATA.getNpcs().get(npcId) * 2 : PURGE_DATA.getNpcs().get(npcId);
+			final PlayerPurgeHolder purgeData = (killer.getPurgePoints().get(CATEGORY) == null) ? null : killer.getPurgePoints().get(CATEGORY);
+			final int currentPurgePoints = (purgeData == null) ? 0 : purgeData.getPoints();
+			final int currentKeys = (purgeData == null) ? 0 : purgeData.getKeys();
+			final int remainingKeys = (purgeData == null) ? 0 : purgeData.getRemainingKeys();
 			killer.getPurgePoints().put(CATEGORY, new PlayerPurgeHolder(Math.min(PURGE_MAX_POINT, currentPurgePoints + pointsForMob), currentKeys, remainingKeys));
 			lastCategory(killer);
 			checkPurgeComplete(killer);
@@ -74,6 +91,12 @@ public class GiantCavePurge extends Script
 		}
 	}
 	
+	/**
+	 * Checks if the player has completed a purge action.<br>
+	 * It verifies if the points reach {@code PURGE_MAX_POINT}.<br>
+	 * If successful, it updates the player's points and keys.
+	 * @param player The {@code Player} object to check.
+	 */
 	private void checkPurgeComplete(Player player)
 	{
 		final int points = player.getPurgePoints().get(CATEGORY).getPoints();
@@ -84,6 +107,12 @@ public class GiantCavePurge extends Script
 		}
 	}
 	
+	/**
+	 * Updates the last processed category for a player.<br>
+	 * This method checks if the current category is already set.<br>
+	 * If not, it updates the {@code PlayerVariables.PURGE_LAST_CATEGORY} to {@code CATEGORY}.
+	 * @param player The {@code Player} object to update.
+	 */
 	private void lastCategory(Player player)
 	{
 		if (player.getPurgeLastCategory() == CATEGORY)
@@ -95,6 +124,11 @@ public class GiantCavePurge extends Script
 		player.getVariables().set(PlayerVariables.PURGE_LAST_CATEGORY, CATEGORY);
 	}
 	
+	/**
+	 * This is the entry point for the {@code GiantCavePurge} script.<br>
+	 * It initializes a new instance of the {@code GiantCavePurge} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GiantCavePurge();

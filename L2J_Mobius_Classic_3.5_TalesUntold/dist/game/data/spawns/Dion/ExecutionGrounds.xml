@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="dion01_qm2023_03" minZ="-2829" maxZ="-1929">
+				<node x="56743" y="141465" />
+				<node x="57926" y="142725" />
+				<node x="57423" y="143831" />
+				<node x="56481" y="142459" />
+			</territory>
+		</territories>
+		<npc id="27099" count="4" respawnTime="3min" />
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="dion01_qm2023_04" minZ="-3907" maxZ="-3507">
+				<node x="53205" y="142949" />
+				<node x="54067" y="143000" />
+				<node x="53601" y="144535" />
+				<node x="52923" y="143673" />
+			</territory>
+		</territories>
+		<npc id="27099" count="5" respawnTime="3min" />
+	</spawn>
 	<spawn name="ExecutionGrounds">
 		<group>
 			<npc id="30631" x="44694" y="146500" z="-3682" heading="12288" respawnTime="60sec" />
@@ -203,20 +225,11 @@
 			<npc id="20197" x="53202" y="140953" z="-3185" heading="0" respawnTime="35sec" />
 			<npc id="27099" x="58003" y="141934" z="-2088" heading="51707" respawnTime="600sec" />
 			<npc id="27099" x="56527" y="142222" z="-2574" heading="37199" respawnTime="600sec" />
-			<npc id="27099" x="56713" y="141936" z="-2478" heading="37345" respawnTime="600sec" />
-			<npc id="27099" x="57085" y="142244" z="-2401" heading="27505" respawnTime="600sec" />
 			<npc id="27099" x="57981" y="143790" z="-2681" heading="6212" respawnTime="600sec" />
 			<npc id="27099" x="57050" y="143335" z="-2746" heading="7193" respawnTime="600sec" />
-			<npc id="27099" x="56893" y="141692" z="-2430" heading="44616" respawnTime="600sec" />
-			<npc id="27099" x="57732" y="142739" z="-2391" heading="5555" respawnTime="600sec" />
 			<npc id="27099" x="53213" y="142949" z="-3907" heading="0" respawnTime="600sec" />
-			<npc id="27099" x="53716" y="143127" z="-3907" heading="0" respawnTime="600sec" />
-			<npc id="27099" x="53817" y="143305" z="-3907" heading="0" respawnTime="600sec" />
 			<npc id="27099" x="53817" y="142949" z="-3907" heading="0" respawnTime="600sec" />
 			<npc id="27099" x="54320" y="143483" z="-3907" heading="0" respawnTime="600sec" />
-			<npc id="27099" x="53314" y="143127" z="-3907" heading="0" respawnTime="600sec" />
-			<npc id="27099" x="53817" y="143661" z="-3907" heading="0" respawnTime="600sec" />
-			<npc id="27099" x="53112" y="143483" z="-3907" heading="0" respawnTime="600sec" />
 		</group>
 	</spawn>
 </list>

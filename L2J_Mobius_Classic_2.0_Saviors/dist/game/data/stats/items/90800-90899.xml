@@ -225,6 +225,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90856" name="Eva's Life Stone - Hair Accessory" type="EtcItem">
 		<!-- Bring it to Augmenting Blacksmiths Jeris and Jeros in Giran/Aden, to use it for augmentation. Augmentation requires C-grade Gemstones (30 pcs.). Cannot be dropped. -->
@@ -234,6 +235,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90857" name="Shiny Eva's Life Stone - Hair Accessory" type="EtcItem">
 		<!-- Bring it to Augmenting Blacksmiths Jeris and Jeros in Giran/Aden, to use it for augmentation. Augmentation requires A-grade Gemstones (100 pcs.). Cannot be dropped. -->
@@ -243,6 +245,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90858" name="Eva's Enhancement Pack - Hair Accessory" type="EtcItem">
 		<!-- Double-click to acquire one of the following items: 2 Scrolls: Enchant Hair Accessory, 1 High-grade Scroll: Enchant Hair Accessory, 1 Life Stone - Hair Accessory, 1 Giants Life Stone. Cannot be dropped. -->
@@ -253,6 +256,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90859" name="Eva's Hair Accessory Pack" type="EtcItem">
 		<!-- Double-click to acquire one of the following items: White Uniform Hat, Napoleon Hat, Ninja Hair Accessory, Warrior's Helmet, First Mate Hat, Artisan's Goggles. Cannot be dropped. -->
@@ -263,5 +267,10 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39311" level="1" /> <!-- Eva's Hair Accessory Pack -->
+		</skills>
 	</item>
 </list>

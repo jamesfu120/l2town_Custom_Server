@@ -29,7 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Audits Game Master's actions.
+ * Audits Game Master actions to per-GM log files.
  */
 public class GMAudit
 {
@@ -49,12 +49,11 @@ public class GMAudit
 	};
 	
 	/**
-	 * Logs a Game Master's action to a dedicated file. If the Game Master's name contains invalid characters, they are replaced with underscores.<br>
-	 * If the name is still invalid, it is replaced with "INVALID_GM_NAME_<current date>".
-	 * @param gmName the name of the Game Master performing the action
-	 * @param action the action performed by the Game Master
-	 * @param target the target's name associated with the action
-	 * @param params additional parameters or details related to the action
+	 * Appends a Game Master action to a per-GM audit file, sanitizing the name into the filename.
+	 * @param gmName the acting Game Master name
+	 * @param action the action description
+	 * @param target the affected entity name
+	 * @param params additional action parameters
 	 */
 	public static void logAction(String gmName, String action, String target, String params)
 	{
@@ -80,10 +79,10 @@ public class GMAudit
 	}
 	
 	/**
-	 * Logs a Game Master's action to a dedicated file without additional parameters.
-	 * @param gmName the name of the Game Master performing the action
-	 * @param action the action performed by the Game Master
-	 * @param target the target's name associated with the action
+	 * Records a Game Master action to the audit log with no extra parameters.
+	 * @param gmName the acting Game Master name
+	 * @param action the action description
+	 * @param target the affected entity name
 	 */
 	public static void logAction(String gmName, String action, String target)
 	{
@@ -91,9 +90,9 @@ public class GMAudit
 	}
 	
 	/**
-	 * Replaces any illegal characters in a string with underscores to make it suitable for use in filenames.
-	 * @param name the string to sanitize
-	 * @return a sanitized version of the string, with illegal characters replaced by underscores
+	 * Replaces all filename-illegal characters in the name with underscores.
+	 * @param name the original name
+	 * @return the sanitized name
 	 */
 	private static String sanitizeFileName(String name)
 	{
@@ -107,9 +106,9 @@ public class GMAudit
 	}
 	
 	/**
-	 * Checks if a filename is valid by attempting to resolve its canonical path.
-	 * @param name the file name to validate
-	 * @return {@code true} if the file name is valid, {@code false} otherwise
+	 * Checks whether the name resolves to a valid file path via its canonical path.
+	 * @param name the name to validate
+	 * @return {@code true} if valid, {@code false} if an {@code IOException} occurs
 	 */
 	private static boolean isValidFileName(String name)
 	{

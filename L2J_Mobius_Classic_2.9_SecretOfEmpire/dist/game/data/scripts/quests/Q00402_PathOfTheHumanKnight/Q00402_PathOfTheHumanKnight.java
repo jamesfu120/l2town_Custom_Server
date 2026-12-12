@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00402_PathOfTheHumanKnight;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Human Knight (402)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00402_PathOfTheHumanKnight extends Quest
 {
@@ -139,6 +143,11 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 			}
 			case "30417-08.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SQUIRES_MARK, 1);
 				htmltext = event;
@@ -157,25 +166,25 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				if (hasQuestItems(player, SQUIRES_MARK) && ((CoinCount) == 2))
 				{
 					giveItems(player, SWORD_OF_RITUAL, 1);
-					takeItems(player, COIN_OF_LORDS1, 1);
-					takeItems(player, COIN_OF_LORDS2, 1);
-					takeItems(player, COIN_OF_LORDS3, 1);
-					takeItems(player, COIN_OF_LORDS4, 1);
-					takeItems(player, COIN_OF_LORDS5, 1);
-					takeItems(player, COIN_OF_LORDS6, 1);
-					takeItems(player, GLUDIO_GUARDS_1ST_BADGE, 1);
-					takeItems(player, GLUDIO_GUARDS_2ND_BADGE, 1);
-					takeItems(player, GLUDIO_GUARDS_3RD_BADGE, 1);
-					takeItems(player, EINHASADS_1ST_TEMPLE_BADGE, 1);
-					takeItems(player, EINHASADS_2ND_TEMPLE_BADGE, 1);
-					takeItems(player, EINHASADS_3RD_TEMPLE_BADGE, 1);
+					takeItems(player, COIN_OF_LORDS1, -1);
+					takeItems(player, COIN_OF_LORDS2, -1);
+					takeItems(player, COIN_OF_LORDS3, -1);
+					takeItems(player, COIN_OF_LORDS4, -1);
+					takeItems(player, COIN_OF_LORDS5, -1);
+					takeItems(player, COIN_OF_LORDS6, -1);
+					takeItems(player, GLUDIO_GUARDS_1ST_BADGE, -1);
+					takeItems(player, GLUDIO_GUARDS_2ND_BADGE, -1);
+					takeItems(player, GLUDIO_GUARDS_3RD_BADGE, -1);
+					takeItems(player, EINHASADS_1ST_TEMPLE_BADGE, -1);
+					takeItems(player, EINHASADS_2ND_TEMPLE_BADGE, -1);
+					takeItems(player, EINHASADS_3RD_TEMPLE_BADGE, -1);
 					takeItems(player, BUGBEAR_NECKLACE, 1);
 					takeItems(player, EINHASAD_CRUCIFIX, 1);
 					takeItems(player, VENOMOUS_SPIDERS_LEG, 1);
 					takeItems(player, LIZARDMANS_TOTEM, 1);
 					takeItems(player, GIANT_SPIDERS_HUSK, 1);
 					takeItems(player, SKULL_OF_SILENT_HORROR, 1);
-					takeItems(player, SQUIRES_MARK, 1);
+					takeItems(player, SQUIRES_MARK, -1);
 					final int level = player.getLevel();
 					if (level >= 20)
 					{
@@ -201,25 +210,25 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				if (hasQuestItems(player, SQUIRES_MARK) && ((CoinCount) > 2) && ((CoinCount) < 6))
 				{
 					giveItems(player, SWORD_OF_RITUAL, 1);
-					takeItems(player, COIN_OF_LORDS1, 1);
-					takeItems(player, COIN_OF_LORDS2, 1);
-					takeItems(player, COIN_OF_LORDS3, 1);
-					takeItems(player, COIN_OF_LORDS4, 1);
-					takeItems(player, COIN_OF_LORDS5, 1);
-					takeItems(player, COIN_OF_LORDS6, 1);
-					takeItems(player, GLUDIO_GUARDS_1ST_BADGE, 1);
-					takeItems(player, GLUDIO_GUARDS_2ND_BADGE, 1);
-					takeItems(player, GLUDIO_GUARDS_3RD_BADGE, 1);
-					takeItems(player, EINHASADS_1ST_TEMPLE_BADGE, 1);
-					takeItems(player, EINHASADS_2ND_TEMPLE_BADGE, 1);
-					takeItems(player, EINHASADS_3RD_TEMPLE_BADGE, 1);
+					takeItems(player, COIN_OF_LORDS1, -1);
+					takeItems(player, COIN_OF_LORDS2, -1);
+					takeItems(player, COIN_OF_LORDS3, -1);
+					takeItems(player, COIN_OF_LORDS4, -1);
+					takeItems(player, COIN_OF_LORDS5, -1);
+					takeItems(player, COIN_OF_LORDS6, -1);
+					takeItems(player, GLUDIO_GUARDS_1ST_BADGE, -1);
+					takeItems(player, GLUDIO_GUARDS_2ND_BADGE, -1);
+					takeItems(player, GLUDIO_GUARDS_3RD_BADGE, -1);
+					takeItems(player, EINHASADS_1ST_TEMPLE_BADGE, -1);
+					takeItems(player, EINHASADS_2ND_TEMPLE_BADGE, -1);
+					takeItems(player, EINHASADS_3RD_TEMPLE_BADGE, -1);
 					takeItems(player, BUGBEAR_NECKLACE, 1);
 					takeItems(player, EINHASAD_CRUCIFIX, 1);
 					takeItems(player, VENOMOUS_SPIDERS_LEG, 1);
 					takeItems(player, LIZARDMANS_TOTEM, 1);
 					takeItems(player, GIANT_SPIDERS_HUSK, 1);
 					takeItems(player, SKULL_OF_SILENT_HORROR, 1);
-					takeItems(player, SQUIRES_MARK, 1);
+					takeItems(player, SQUIRES_MARK, -1);
 					final int level = player.getLevel();
 					if (level >= 20)
 					{
@@ -242,36 +251,66 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 			}
 			case "30031-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, EINHASADS_3RD_TEMPLE_BADGE))
+				{
+					break;
+				}
+				
 				giveItems(player, EINHASADS_3RD_TEMPLE_BADGE, 1);
 				htmltext = event;
 				break;
 			}
 			case "30037-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, EINHASADS_2ND_TEMPLE_BADGE))
+				{
+					break;
+				}
+				
 				giveItems(player, EINHASADS_2ND_TEMPLE_BADGE, 1);
 				htmltext = event;
 				break;
 			}
 			case "30289-03.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, EINHASADS_1ST_TEMPLE_BADGE))
+				{
+					break;
+				}
+				
 				giveItems(player, EINHASADS_1ST_TEMPLE_BADGE, 1);
 				htmltext = event;
 				break;
 			}
 			case "30039-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, GLUDIO_GUARDS_3RD_BADGE))
+				{
+					break;
+				}
+				
 				giveItems(player, GLUDIO_GUARDS_3RD_BADGE, 1);
 				htmltext = event;
 				break;
 			}
 			case "30379-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, GLUDIO_GUARDS_2ND_BADGE))
+				{
+					break;
+				}
+				
 				giveItems(player, GLUDIO_GUARDS_2ND_BADGE, 1);
 				htmltext = event;
 				break;
 			}
 			case "30332-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, GLUDIO_GUARDS_1ST_BADGE))
+				{
+					break;
+				}
+				
 				giveItems(player, GLUDIO_GUARDS_1ST_BADGE, 1);
 				htmltext = event;
 				break;
@@ -296,7 +335,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 					if (hasQuestItems(killer, EINHASADS_2ND_TEMPLE_BADGE) && (getQuestItemsCount(killer, LIZARDMANS_TOTEM) < 20) && (getRandom(10) < 5))
 					{
 						giveItems(killer, LIZARDMANS_TOTEM, 1);
-						if (getQuestItemsCount(killer, LIZARDMANS_TOTEM) == 20)
+						if (getQuestItemsCount(killer, LIZARDMANS_TOTEM) >= 20)
 						{
 							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -314,7 +353,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 					if (hasQuestItems(killer, GLUDIO_GUARDS_2ND_BADGE) && (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) < 20))
 					{
 						giveItems(killer, VENOMOUS_SPIDERS_LEG, 1);
-						if (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) == 20)
+						if (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) >= 20)
 						{
 							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -332,7 +371,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 					if (hasQuestItems(killer, GLUDIO_GUARDS_3RD_BADGE) && (getQuestItemsCount(killer, GIANT_SPIDERS_HUSK) < 20) && (getRandom(10) < 4))
 					{
 						giveItems(killer, GIANT_SPIDERS_HUSK, 1);
-						if (getQuestItemsCount(killer, GIANT_SPIDERS_HUSK) == 20)
+						if (getQuestItemsCount(killer, GIANT_SPIDERS_HUSK) >= 20)
 						{
 							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -348,7 +387,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 					if (hasQuestItems(killer, EINHASADS_3RD_TEMPLE_BADGE) && (getQuestItemsCount(killer, SKULL_OF_SILENT_HORROR) < 10) && (getRandom(10) < 4))
 					{
 						giveItems(killer, SKULL_OF_SILENT_HORROR, 1);
-						if (getQuestItemsCount(killer, SKULL_OF_SILENT_HORROR) == 10)
+						if (getQuestItemsCount(killer, SKULL_OF_SILENT_HORROR) >= 10)
 						{
 							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -364,7 +403,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 					if (hasQuestItems(killer, GLUDIO_GUARDS_1ST_BADGE) && (getQuestItemsCount(killer, BUGBEAR_NECKLACE) < 10))
 					{
 						giveItems(killer, BUGBEAR_NECKLACE, 1);
-						if (getQuestItemsCount(killer, BUGBEAR_NECKLACE) == 10)
+						if (getQuestItemsCount(killer, BUGBEAR_NECKLACE) >= 10)
 						{
 							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -380,7 +419,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 					if (hasQuestItems(killer, EINHASADS_1ST_TEMPLE_BADGE) && (getQuestItemsCount(killer, EINHASAD_CRUCIFIX) < 12) && (getRandom(10) < 5))
 					{
 						giveItems(killer, EINHASAD_CRUCIFIX, 1);
-						if (getQuestItemsCount(killer, EINHASAD_CRUCIFIX) == 12)
+						if (getQuestItemsCount(killer, EINHASAD_CRUCIFIX) >= 12)
 						{
 							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -439,13 +478,13 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 						else
 						{
 							giveItems(player, SWORD_OF_RITUAL, 1);
-							takeItems(player, COIN_OF_LORDS1, 1);
-							takeItems(player, COIN_OF_LORDS2, 1);
-							takeItems(player, COIN_OF_LORDS3, 1);
-							takeItems(player, COIN_OF_LORDS4, 1);
-							takeItems(player, COIN_OF_LORDS5, 1);
-							takeItems(player, COIN_OF_LORDS6, 1);
-							takeItems(player, SQUIRES_MARK, 1);
+							takeItems(player, COIN_OF_LORDS1, -1);
+							takeItems(player, COIN_OF_LORDS2, -1);
+							takeItems(player, COIN_OF_LORDS3, -1);
+							takeItems(player, COIN_OF_LORDS4, -1);
+							takeItems(player, COIN_OF_LORDS5, -1);
+							takeItems(player, COIN_OF_LORDS6, -1);
+							takeItems(player, SQUIRES_MARK, -1);
 							final int level = player.getLevel();
 							if (level >= 20)
 							{
@@ -482,7 +521,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 						else
 						{
 							giveItems(player, COIN_OF_LORDS6, 1);
-							takeItems(player, EINHASADS_3RD_TEMPLE_BADGE, 1);
+							takeItems(player, EINHASADS_3RD_TEMPLE_BADGE, -1);
 							takeItems(player, SKULL_OF_SILENT_HORROR, -1);
 							htmltext = "30031-04.html";
 						}
@@ -508,7 +547,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 						else
 						{
 							giveItems(player, COIN_OF_LORDS4, 1);
-							takeItems(player, EINHASADS_2ND_TEMPLE_BADGE, 1);
+							takeItems(player, EINHASADS_2ND_TEMPLE_BADGE, -1);
 							takeItems(player, LIZARDMANS_TOTEM, -1);
 							htmltext = "30037-04.html";
 						}
@@ -534,7 +573,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 						else
 						{
 							giveItems(player, COIN_OF_LORDS2, 1);
-							takeItems(player, EINHASADS_1ST_TEMPLE_BADGE, 1);
+							takeItems(player, EINHASADS_1ST_TEMPLE_BADGE, -1);
 							takeItems(player, EINHASAD_CRUCIFIX, -1);
 							htmltext = "30289-05.html";
 						}
@@ -560,7 +599,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 						else
 						{
 							giveItems(player, COIN_OF_LORDS5, 1);
-							takeItems(player, GLUDIO_GUARDS_3RD_BADGE, 1);
+							takeItems(player, GLUDIO_GUARDS_3RD_BADGE, -1);
 							takeItems(player, GIANT_SPIDERS_HUSK, -1);
 							htmltext = "30039-04.html";
 						}
@@ -586,7 +625,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 						else
 						{
 							giveItems(player, COIN_OF_LORDS3, 1);
-							takeItems(player, GLUDIO_GUARDS_2ND_BADGE, 1);
+							takeItems(player, GLUDIO_GUARDS_2ND_BADGE, -1);
 							takeItems(player, VENOMOUS_SPIDERS_LEG, -1);
 							htmltext = "30379-04.html";
 						}
@@ -612,7 +651,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 						else
 						{
 							giveItems(player, COIN_OF_LORDS1, 1);
-							takeItems(player, GLUDIO_GUARDS_1ST_BADGE, 1);
+							takeItems(player, GLUDIO_GUARDS_1ST_BADGE, -1);
 							takeItems(player, BUGBEAR_NECKLACE, -1);
 							htmltext = "30332-04.html";
 						}

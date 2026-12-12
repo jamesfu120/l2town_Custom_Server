@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Roxxy AI.
+ * This class defines the artificial intelligence behavior for the {@code Roxxy} NPC.<br>
+ * It handles the logic and interactions for this character on Talking Island.
  * @author Mobius
  */
 public class Roxxy extends Script
@@ -35,29 +36,49 @@ public class Roxxy extends Script
 	// NPC
 	private static final int ROXXY = 30006;
 	
+	/**
+	 * Private constructor for the {@code Roxxy} class.<br>
+	 * This constructor initializes the spawn ID for the NPC.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Roxxy()
 	{
 		addSpawnId(ROXXY);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Roxxy} script.<br>
+	 * It checks for a {@code TEXT_SPAM} event to trigger NPC dialogue.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("TEXT_SPAM") && (npc != null))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.SPEAK_WITH_ME_ABOUT_TRAVELING_AROUND_ADEN, 1000);
-			startQuestTimer("TEXT_SPAM", getRandom(10000, 30000), npc, null, false);
+			startScriptTimer("TEXT_SPAM", getRandom(10000, 30000), npc, false);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes specific timers for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("TEXT_SPAM", 10000, npc, null, false);
+		startScriptTimer("TEXT_SPAM", 10000, npc, false);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Roxxy} class.<br>
+	 * It initializes a new instance of the {@code Roxxy} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Roxxy();

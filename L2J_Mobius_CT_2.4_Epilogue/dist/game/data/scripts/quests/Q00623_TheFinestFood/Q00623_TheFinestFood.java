@@ -31,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * The Finest Food (623)
- * @author Janiko
+ * @author Mobius
  */
 public class Q00623_TheFinestFood extends Quest
 {
@@ -77,64 +77,56 @@ public class Q00623_TheFinestFood extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		switch (event)
+		if (event.equals("31521-03.htm"))
 		{
-			case "31521-03.htm":
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				if (qs.isCreated())
-				{
-					qs.startQuest();
-					htmltext = event;
-				}
-				break;
+				return null;
 			}
-			case "31521-06.html":
-			{
-				if (qs.isCond(2))
-				{
-					if (hasAllItems(player, true, LEAF_OF_FLAVA, BUFFALO_MEAT, HORN_OF_ANTELOPE))
-					{
-						final int random = getRandom(1000);
-						if (random < 120)
-						{
-							giveAdena(player, 25000, true);
-							rewardItems(player, RING_OF_AURAKYRA);
-						}
-						else if (random < 240)
-						{
-							giveAdena(player, 65000, true);
-							rewardItems(player, SEALED_SANDDRAGONS_EARING);
-						}
-						else if (random < 340)
-						{
-							giveAdena(player, 25000, true);
-							rewardItems(player, DRAGON_NECKLACE);
-						}
-						else if (random < 940)
-						{
-							giveAdena(player, 73000, true);
-							addExpAndSp(player, 230000, 18200);
-						}
-						
-						qs.exitQuest(true, true);
-						htmltext = event;
-					}
-					else
-					{
-						htmltext = "31521-07.html";
-					}
-				}
-				break;
-			}
+			
+			qs.startQuest();
+			return event;
 		}
 		
-		return htmltext;
+		if (!event.equals("31521-06.html") || !qs.isCond(2))
+		{
+			return null;
+		}
+		
+		if (!hasAllItems(player, true, LEAF_OF_FLAVA, BUFFALO_MEAT, HORN_OF_ANTELOPE))
+		{
+			return "31521-07.html";
+		}
+		
+		final int random = getRandom(1000);
+		if (random < 120)
+		{
+			giveAdena(player, 25000, true);
+			giveItems(player, RING_OF_AURAKYRA);
+		}
+		else if (random < 240)
+		{
+			giveAdena(player, 65000, true);
+			giveItems(player, SEALED_SANDDRAGONS_EARING);
+		}
+		else if (random < 340)
+		{
+			giveAdena(player, 25000, true);
+			giveItems(player, DRAGON_NECKLACE);
+		}
+		else
+		{
+			giveAdena(player, 73000, true);
+			addExpAndSp(player, 230000, 18200);
+		}
+		
+		qs.exitQuest(true, true);
+		return event;
 	}
 	
 	@Override
@@ -142,36 +134,24 @@ public class Q00623_TheFinestFood extends Quest
 	{
 		final QuestState qs = getQuestState(talker, true);
 		String htmltext = getNoQuestMsg(talker);
-		switch (npc.getId())
+		if (qs.isCreated())
 		{
-			case JEREMY:
+			htmltext = (talker.getLevel() >= MIN_LEVEL) ? "31521-01.htm" : "31521-02.htm";
+		}
+		else if (qs.isStarted())
+		{
+			if (qs.isCond(1))
 			{
-				if (qs.isCreated())
-				{
-					htmltext = (talker.getLevel() >= MIN_LEVEL) ? "31521-01.htm" : "31521-02.htm";
-				}
-				else if (qs.isStarted())
-				{
-					switch (qs.getCond())
-					{
-						case 1:
-						{
-							htmltext = "31521-04.html";
-							break;
-						}
-						case 2:
-						{
-							htmltext = "31521-05.html";
-							break;
-						}
-					}
-				}
-				else if (qs.isCompleted())
-				{
-					htmltext = getAlreadyCompletedMsg(talker);
-				}
-				break;
+				htmltext = "31521-04.html";
 			}
+			else if (qs.isCond(2))
+			{
+				htmltext = "31521-05.html";
+			}
+		}
+		else if (qs.isCompleted())
+		{
+			htmltext = getAlreadyCompletedMsg(talker);
 		}
 		
 		return htmltext;
@@ -180,9 +160,16 @@ public class Q00623_TheFinestFood extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
+		// Retail draws the killer and every party member on cond 1 at the same weight.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 1, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
 		final ItemHolder holder = MONSTER_DROPS.get(npc.getId());
-		if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, holder.getId(), 1, holder.getCount(), 1, true) && hasAllItems(qs.getPlayer(), true, BUFFALO_MEAT, HORN_OF_ANTELOPE, LEAF_OF_FLAVA))
+		if (giveItemRandomly(member, npc, holder.getId(), 1, holder.getCount(), 1, true) && hasAllItems(member, true, BUFFALO_MEAT, HORN_OF_ANTELOPE, LEAF_OF_FLAVA))
 		{
 			qs.setCond(2);
 		}

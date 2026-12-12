@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import quests.Q10376_BloodyGoodTime.Q10376_BloodyGoodTime;
 
 /**
- * Advent Of Delusion instance zone.
+ * This class defines the logic for the {@code AdventOfDelusion} instance zone.<br>
+ * It handles the script execution and mechanics specific to this area.
  * @author Trevor The Third
  */
 public class AdventOfDelusion extends InstanceScript
@@ -44,12 +45,26 @@ public class AdventOfDelusion extends InstanceScript
 	// Location
 	private static final Location GODDARD = new Location(147725, -56517, -2780);
 	
+	/**
+	 * Initializes the {@code AdventOfDelusion} instance script.<br>
+	 * Sets the template ID to {@code 211}.<br>
+	 * Registers {@code BLOOD_THIRST} as a killable boss.
+	 */
 	public AdventOfDelusion()
 	{
 		super(TEMPLATE_ID);
 		addKillId(BLOOD_THIRST);
 	}
 	
+	/**
+	 * Handles specific events for the instance.<br>
+	 * It manages entering and exiting the zone.<br>
+	 * It also updates the quest state for the {@code Player}.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -75,9 +90,17 @@ public class AdventOfDelusion extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the quest progress for the {@code Player}.<br>
+	 * The update occurs if specific quest conditions are met.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -92,6 +115,11 @@ public class AdventOfDelusion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code AdventOfDelusion} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AdventOfDelusion();

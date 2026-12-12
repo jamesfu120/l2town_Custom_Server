@@ -66,7 +66,7 @@ public class Q10290_LandDragonConqueror extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if (event.equals("30755-05.htm"))
+		if (event.equals("30755-05.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			giveItems(player, SHABBY_NECKLACE, 1);

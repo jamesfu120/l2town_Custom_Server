@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} changes their mentee status.<br>
+ * It holds the necessary data for handling mentor-related state updates.
  * @author UnAfraid
  */
 public class OnPlayerMenteeStatus implements IBaseEvent
@@ -28,22 +30,42 @@ public class OnPlayerMenteeStatus implements IBaseEvent
 	private final Player _mentee;
 	private final boolean _isOnline;
 	
+	/**
+	 * Creates a new {@code OnPlayerMenteeStatus} event.<br>
+	 * This constructor initializes the status of a specific player.
+	 * @param mentee The {@code Player} object representing the mentee.
+	 * @param isOnline A boolean indicating if the mentee is currently online.
+	 */
 	public OnPlayerMenteeStatus(Player mentee, boolean isOnline)
 	{
 		_mentee = mentee;
 		_isOnline = isOnline;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who is currently being mentored.
+	 * @return the {@code Player} object representing the mentee.
+	 */
 	public Player getMentee()
 	{
 		return _mentee;
 	}
 	
+	/**
+	 * Checks if the mentee player is currently online.<br>
+	 * This method returns the status stored in this event holder.
+	 * @return {@code true} if the mentee is online, {@code false} otherwise.
+	 */
 	public boolean isMenteeOnline()
 	{
 		return _isOnline;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -21,6 +21,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.mechanics.conditions.Condition;
@@ -33,6 +34,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of stat bonuses for two-handed blunt weapons.<br>
+ * This effect modifies {@code Stat} values based on specific weapon types and slots.
  * @author Sdw, Mobius
  */
 public class TwoHandedBluntBonus extends AbstractEffect
@@ -73,6 +76,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 	private final double _speedAmount;
 	private final StatModifierType _speedMode;
 	
+	/**
+	 * Creates a new instance of the two-handed blunt bonus effect.<br>
+	 * This constructor initializes all attack and speed modifiers from the provided data set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public TwoHandedBluntBonus(StatSet params)
 	{
 		_pAtkAmount = params.getDouble("pAtkAmount", 0);
@@ -109,20 +117,28 @@ public class TwoHandedBluntBonus extends AbstractEffect
 		_speedMode = params.getEnum("speedMode", StatModifierType.class, StatModifierType.DIFF);
 	}
 	
+	/**
+	 * Applies the two-handed blunt weapon bonuses to a creature.<br>
+	 * This method checks if the creature is using a blunt weapon in the correct slot.<br>
+	 * If conditions are met, it modifies various stats like attack, speed, and accuracy.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
 		if (_weaponTypeCondition.test(effected, effected, skill) && _slotCondition.test(effected, effected, skill))
 		{
+			final CreatureStat stat = effected.getStat();
 			if (_pAtkAmount != 0)
 			{
 				if (_pAtkMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.PHYSICAL_ATTACK, _pAtkAmount);
+					stat.mergeAdd(Stat.PHYSICAL_ATTACK, _pAtkAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.PHYSICAL_ATTACK, (_pAtkAmount / 100) + 1);
+					stat.mergeMul(Stat.PHYSICAL_ATTACK, (_pAtkAmount / 100) + 1);
 				}
 			}
 			
@@ -130,11 +146,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_mAtkMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.MAGIC_ATTACK, _mAtkAmount);
+					stat.mergeAdd(Stat.MAGIC_ATTACK, _mAtkAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.MAGIC_ATTACK, (_mAtkAmount / 100) + 1);
+					stat.mergeMul(Stat.MAGIC_ATTACK, (_mAtkAmount / 100) + 1);
 				}
 			}
 			
@@ -142,11 +158,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_pAtkSpeedMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.PHYSICAL_ATTACK_SPEED, _pAtkSpeedAmount);
+					stat.mergeAdd(Stat.PHYSICAL_ATTACK_SPEED, _pAtkSpeedAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.PHYSICAL_ATTACK_SPEED, (_pAtkSpeedAmount / 100) + 1);
+					stat.mergeMul(Stat.PHYSICAL_ATTACK_SPEED, (_pAtkSpeedAmount / 100) + 1);
 				}
 			}
 			
@@ -154,11 +170,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_mAtkSpeedMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.MAGIC_ATTACK_SPEED, _mAtkSpeedAmount);
+					stat.mergeAdd(Stat.MAGIC_ATTACK_SPEED, _mAtkSpeedAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.MAGIC_ATTACK_SPEED, (_mAtkSpeedAmount / 100) + 1);
+					stat.mergeMul(Stat.MAGIC_ATTACK_SPEED, (_mAtkSpeedAmount / 100) + 1);
 				}
 			}
 			
@@ -166,11 +182,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_pAccuracyMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.ACCURACY_COMBAT, _pAccuracyAmount);
+					stat.mergeAdd(Stat.ACCURACY_COMBAT, _pAccuracyAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.ACCURACY_COMBAT, (_pAccuracyAmount / 100) + 1);
+					stat.mergeMul(Stat.ACCURACY_COMBAT, (_pAccuracyAmount / 100) + 1);
 				}
 			}
 			
@@ -178,11 +194,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_mAccuracyMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.ACCURACY_MAGIC, _mAccuracyAmount);
+					stat.mergeAdd(Stat.ACCURACY_MAGIC, _mAccuracyAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.ACCURACY_MAGIC, (_mAccuracyAmount / 100) + 1);
+					stat.mergeMul(Stat.ACCURACY_MAGIC, (_mAccuracyAmount / 100) + 1);
 				}
 			}
 			
@@ -190,11 +206,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_pCritRateMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.CRITICAL_RATE, _pCritRateAmount);
+					stat.mergeAdd(Stat.CRITICAL_RATE, _pCritRateAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.CRITICAL_RATE, (_pCritRateAmount / 100) + 1);
+					stat.mergeMul(Stat.CRITICAL_RATE, _pCritRateAmount / 100);
 				}
 			}
 			
@@ -202,11 +218,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_mCritRateMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.MAGIC_CRITICAL_RATE, _mCritRateAmount);
+					stat.mergeAdd(Stat.MAGIC_CRITICAL_RATE, _mCritRateAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.MAGIC_CRITICAL_RATE, (_mCritRateAmount / 100) + 1);
+					stat.mergeMul(Stat.MAGIC_CRITICAL_RATE, (_mCritRateAmount / 100) + 1);
 				}
 			}
 			
@@ -214,11 +230,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_pCritDamageMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.CRITICAL_DAMAGE_ADD, _pCritDamageAmount);
+					stat.mergeAdd(Stat.CRITICAL_DAMAGE_ADD, _pCritDamageAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.CRITICAL_DAMAGE, (_pCritDamageAmount / 100) + 1);
+					stat.mergeMul(Stat.CRITICAL_DAMAGE, (_pCritDamageAmount / 100) + 1);
 				}
 			}
 			
@@ -226,11 +242,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_mCritDamageMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.MAGIC_CRITICAL_DAMAGE_ADD, _mCritDamageAmount);
+					stat.mergeAdd(Stat.MAGIC_CRITICAL_DAMAGE_ADD, _mCritDamageAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.MAGIC_CRITICAL_DAMAGE, (_mCritDamageAmount / 100) + 1);
+					stat.mergeMul(Stat.MAGIC_CRITICAL_DAMAGE, (_mCritDamageAmount / 100) + 1);
 				}
 			}
 			
@@ -238,11 +254,11 @@ public class TwoHandedBluntBonus extends AbstractEffect
 			{
 				if (_speedMode == StatModifierType.DIFF)
 				{
-					effected.getStat().mergeAdd(Stat.MOVE_SPEED, _speedAmount);
+					stat.mergeAdd(Stat.MOVE_SPEED, _speedAmount);
 				}
 				else // PER
 				{
-					effected.getStat().mergeMul(Stat.MOVE_SPEED, (_speedAmount / 100) + 1);
+					stat.mergeMul(Stat.MOVE_SPEED, (_speedAmount / 100) + 1);
 				}
 			}
 		}

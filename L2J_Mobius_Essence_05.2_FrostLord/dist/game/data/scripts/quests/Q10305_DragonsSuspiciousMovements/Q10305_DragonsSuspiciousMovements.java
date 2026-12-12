@@ -95,6 +95,11 @@ public class Q10305_DragonsSuspiciousMovements extends Quest
 			}
 			case "30857-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

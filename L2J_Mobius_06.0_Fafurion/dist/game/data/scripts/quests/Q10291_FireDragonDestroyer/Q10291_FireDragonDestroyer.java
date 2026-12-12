@@ -62,7 +62,7 @@ public class Q10291_FireDragonDestroyer extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if (event.equals("31540-05.htm"))
+		if (event.equals("31540-05.htm") && qs.isCreated() && (player.getLevel() >= 85))
 		{
 			qs.startQuest();
 			giveItems(player, POOR_NECKLACE, 1);

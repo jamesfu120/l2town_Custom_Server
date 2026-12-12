@@ -28,7 +28,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Making the Harvest Grounds Safe (661)
@@ -55,6 +54,11 @@ public class Q00661_MakingTheHarvestGroundsSafe extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 21;
+	private static final int STING_PRICE = 57;
+	private static final int GEM_PRICE = 56;
+	private static final int CLAW_PRICE = 60;
+	private static final int BONUS_COUNT = 10;
+	private static final int ADENA_BONUS = 5773;
 	
 	public Q00661_MakingTheHarvestGroundsSafe()
 	{
@@ -69,97 +73,86 @@ public class Q00661_MakingTheHarvestGroundsSafe extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
+		}
+		
+		if (event.equals("30210-03.htm"))
+		{
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+			{
+				return null;
+			}
+			
+			qs.startQuest();
+			return event;
+		}
+		
+		if (!qs.isStarted())
+		{
+			return null;
 		}
 		
 		switch (event)
 		{
-			case "30210-01.htm":
-			case "30210-02.htm":
-			case "30210-04.html":
 			case "30210-06.html":
 			{
-				htmltext = event;
-				break;
-			}
-			case "30210-03.htm":
-			{
-				if (qs.isCreated())
-				{
-					qs.startQuest();
-					htmltext = event;
-				}
-				break;
+				return event;
 			}
 			case "30210-08.html":
 			{
-				final long stingCount = getQuestItemsCount(player, BIG_HORNET_STING);
-				final long gemCount = getQuestItemsCount(player, CLOUD_GEM);
-				final long clawCount = getQuestItemsCount(player, YOUNG_ARANEID_CLAW);
-				long reward = (57 * stingCount) + (56 * gemCount) + (60 * clawCount);
-				if ((stingCount + gemCount + clawCount) >= 10)
+				final long stings = getQuestItemsCount(player, BIG_HORNET_STING);
+				final long gems = getQuestItemsCount(player, CLOUD_GEM);
+				final long claws = getQuestItemsCount(player, YOUNG_ARANEID_CLAW);
+				final long proofs = stings + gems + claws;
+				if (proofs == 0)
 				{
-					reward += 5773;
+					return "30210-07.html";
 				}
 				
-				takeItems(player, BIG_HORNET_STING, -1);
-				takeItems(player, CLOUD_GEM, -1);
-				takeItems(player, YOUNG_ARANEID_CLAW, -1);
-				giveAdena(player, reward, true);
-				htmltext = event;
-				break;
+				// Ten proofs or more earn a lump sum on top of the going rate.
+				takeItems(player, -1, BIG_HORNET_STING, CLOUD_GEM, YOUNG_ARANEID_CLAW);
+				giveAdena(player, (STING_PRICE * stings) + (GEM_PRICE * gems) + (CLAW_PRICE * claws) + (proofs >= BONUS_COUNT ? ADENA_BONUS : 0), true);
+				return event;
 			}
 			case "30210-09.html":
 			{
 				qs.exitQuest(true, true);
-				htmltext = event;
-				break;
+				return event;
 			}
 		}
 		
-		return htmltext;
+		return null;
 	}
 	
 	@Override
-	public String onTalk(Npc npc, Player talker)
+	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(talker, true);
-		String htmltext = getNoQuestMsg(talker);
-		switch (qs.getState())
+		final QuestState qs = getQuestState(player, true);
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (talker.getLevel() >= MIN_LEVEL) ? "30210-01.htm" : "30210-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (hasQuestItems(talker, BIG_HORNET_STING, CLOUD_GEM, YOUNG_ARANEID_CLAW))
-				{
-					htmltext = "30210-04.html";
-				}
-				else
-				{
-					htmltext = "30210-05.html";
-				}
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "30210-01.htm" : "30210-02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		return hasAtLeastOneQuestItem(player, BIG_HORNET_STING, CLOUD_GEM, YOUNG_ARANEID_CLAW) ? "30210-04.html" : "30210-05.html";
 	}
 	
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs != null)
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 1, npc);
+		if (qs == null)
 		{
-			final ItemChanceHolder item = MONSTER_CHANCES.get(npc.getId());
-			giveItemRandomly(qs.getPlayer(), npc, item.getId(), item.getCount(), 0, item.getChance(), true);
+			return;
 		}
+		
+		final ItemChanceHolder item = MONSTER_CHANCES.get(npc.getId());
+		giveItemRandomly(qs.getPlayer(), npc, item.getId(), item.getCount(), 0, item.getChance(), true);
 	}
 }

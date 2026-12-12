@@ -27,15 +27,16 @@ import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.handler.IUserCommandHandler;
+import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.SetupGauge;
-import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Unstuck user command.
+ * Handles the {@code /unstuck} chat command for players.<br>
+ * This class allows a player to teleport to a safe location if they are stuck in the game world.
  */
 public class Unstuck implements IUserCommandHandler
 {
@@ -44,6 +45,14 @@ public class Unstuck implements IUserCommandHandler
 		52
 	};
 	
+	/**
+	 * Handles the execution of the unstuck command.<br>
+	 * Checks if the {@code Player} is eligible to use the escape skill.<br>
+	 * Executes the appropriate escape logic based on permissions and configuration.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who attempted to execute the command.
+	 * @return {@code true} if the command was successfully executed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -71,12 +80,10 @@ public class Unstuck implements IUserCommandHandler
 			return false;
 		}
 		
-		if (player.isCastingNow() || player.isMovementDisabled() || player.isMuted() || player.isAlikeDead() || player.inObserverMode() || player.isCombatFlagEquipped())
+		if (player.isCastingNow() || player.isMovementDisabled() || player.isAffected(EffectFlag.FEAR) || player.isSitting() || player.isMuted() || player.isAlikeDead() || player.cannotEscape() || player.getObserverMode().isActive() || player.isCombatFlagEquipped())
 		{
 			return false;
 		}
-		
-		player.forceIsCasting(GameTimeTaskManager.getInstance().getGameTicks() + (unstuckTimer / GameTimeTaskManager.MILLIS_IN_TICK));
 		
 		final Skill escape = SkillData.getInstance().getSkill(2099, 1); // 5 minutes escape
 		final Skill gmEscape = SkillData.getInstance().getSkill(2100, 1); // 1 second escape
@@ -122,7 +129,7 @@ public class Unstuck implements IUserCommandHandler
 		// End SoE Animation section
 		
 		// continue execution later
-		player.setSkillCast(ThreadPool.schedule(new EscapeFinalizer(player), unstuckTimer));
+		ThreadPool.schedule(new EscapeFinalizer(player), unstuckTimer);
 		return true;
 	}
 	
@@ -145,12 +152,16 @@ public class Unstuck implements IUserCommandHandler
 			
 			_player.setIn7sDungeon(false);
 			_player.enableAllSkills();
-			_player.setCastingNow(false);
-			_player.setInstanceId(0);
+			_player.setInstanceById(0);
 			_player.teleToLocation(TeleportWhereType.TOWN);
 		}
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * These IDs are used to identify which commands this class processes.
+	 * @return an {@code int[]} array containing the valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Beyond the Hills of Winter (116)
+ */
 public class Q00116_BeyondTheHillsOfWinter extends Quest
 {
 	// NPCs
@@ -64,17 +67,32 @@ public class Q00116_BeyondTheHillsOfWinter extends Quest
 		{
 			case "30535-02.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.DWARF) || (player.getLevel() < 30))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30535-05.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, GOODS, 1);
 				break;
 			}
 			case "materials":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, GOODS))
+				{
+					break;
+				}
+				
 				htmltext = "32052-02.htm";
 				takeItems(player, GOODS, -1);
 				rewardItems(player, SSD, 1650);
@@ -83,6 +101,11 @@ public class Q00116_BeyondTheHillsOfWinter extends Quest
 			}
 			case "adena":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, GOODS))
+				{
+					break;
+				}
+				
 				htmltext = "32052-02.htm";
 				takeItems(player, GOODS, -1);
 				giveAdena(player, 16500, true);

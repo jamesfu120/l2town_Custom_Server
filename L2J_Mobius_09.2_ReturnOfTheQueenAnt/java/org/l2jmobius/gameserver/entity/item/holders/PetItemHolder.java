@@ -19,17 +19,29 @@ package org.l2jmobius.gameserver.entity.item.holders;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * This class manages the items associated with a pet entity.<br>
+ * It acts as a container for {@code Item} instances linked to specific pets.
  * @author UnAfraid
  */
 public class PetItemHolder
 {
 	private final Item _item;
 	
+	/**
+	 * Creates a new {@code PetItemHolder} instance.<br>
+	 * This constructor assigns the provided {@code Item} to the holder.
+	 * @param item The {@code Item} to be stored in this holder.
+	 */
 	public PetItemHolder(Item item)
 	{
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this holder.<br>
+	 * This method returns the internal item instance.
+	 * @return The {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;

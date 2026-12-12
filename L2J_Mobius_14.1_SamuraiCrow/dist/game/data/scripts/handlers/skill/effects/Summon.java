@@ -16,6 +16,7 @@
  */
 package handlers.skill.effects;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -32,7 +33,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon effect implementation.
+ * This class handles the logic for summon effects in the game.<br>
+ * It manages the creation and behavior of summoned entities like servitors.<br>
+ * It extends {@code AbstractEffect} to provide specific summoning functionality.
  * @author UnAfraid
  */
 public class Summon extends AbstractEffect
@@ -43,6 +46,12 @@ public class Summon extends AbstractEffect
 	private final int _lifeTime;
 	private final int _consumeItemInterval;
 	
+	/**
+	 * Creates a new {@code Summon} effect.<br>
+	 * This constructor initializes the summon properties from a {@code StatSet}.<br>
+	 * It validates that the provided parameters are not empty.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public Summon(StatSet params)
 	{
 		if (params.isEmpty())
@@ -57,18 +66,37 @@ public class Summon extends AbstractEffect
 		_lifeTime = params.getInt("lifeTime", 3600) > 0 ? params.getInt("lifeTime", 3600) * 1000 : -1;
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value representing a summon.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant summon logic for a player.<br>
+	 * This method creates a new {@code Servitor} based on the configured NPC data.<br>
+	 * It also handles clearing existing servitors and applying shared buffs from the master.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to perform the summon.
+	 * @param item The {@code Item} consumed during the process.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -85,13 +113,16 @@ public class Summon extends AbstractEffect
 		
 		final NpcTemplate template = NpcData.getInstance().getTemplate(_npcId);
 		final Servitor summon = new Servitor(template, player);
-		final int consumeItemInterval = (_consumeItemInterval > 0 ? _consumeItemInterval : (template.getRace() != Race.SIEGE_WEAPON ? 240 : 60)) * 1000;
+		final boolean siegeWeapon = template.getRace() == Race.SIEGE_WEAPON;
+		final double timeMultiplier = siegeWeapon ? 1 : PlayerConfig.SUMMON_TIME_MULTIPLIER;
+		final int lifeTime = _lifeTime > 0 ? (int) (_lifeTime * timeMultiplier) : _lifeTime;
+		final int consumeItemInterval = (int) ((_consumeItemInterval > 0 ? _consumeItemInterval : (siegeWeapon ? 60 : 240)) * 1000 * timeMultiplier);
 		
 		summon.setName(template.getName());
 		summon.setTitle(effected.getName());
 		summon.setReferenceSkill(skill.getId());
 		summon.setExpMultiplier(_expMultiplier);
-		summon.setLifeTime(_lifeTime);
+		summon.setLifeTime(lifeTime);
 		summon.setItemConsume(_consumeItem);
 		summon.setItemConsumeInterval(consumeItemInterval);
 		

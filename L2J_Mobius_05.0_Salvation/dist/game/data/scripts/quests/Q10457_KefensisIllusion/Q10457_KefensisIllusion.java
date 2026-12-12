@@ -91,12 +91,22 @@ public class Q10457_KefensisIllusion extends Quest
 			}
 			case "31590-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "31590-07.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveAdena(player, 2373300, true);
 				addExpAndSp(player, 3876316782L, 9303137);

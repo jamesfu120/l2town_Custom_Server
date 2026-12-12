@@ -24,6 +24,7 @@ import org.l2jmobius.gameserver.data.xml.RecipeData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
@@ -35,8 +36,9 @@ import org.l2jmobius.gameserver.network.serverpackets.RecipeShopItemInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * It appears you are able to successfully create from manufacture store while casting, while in manufacture store and within 250 range. So basic checks<br>
- * from your own recipe list crafting are skipped. With the exception of trading, if you request trade, it is cancelled, if you are already trading, you get message.
+ * Handles the client request to craft an item from a recipe shop.<br>
+ * This packet triggers the creation of an item based on the selected recipe.<br>
+ * It validates the player's actions and updates the game world accordingly.
  * @author Nik
  */
 public class RequestRecipeShopMakeItem extends ClientPacket
@@ -124,13 +126,15 @@ public class RequestRecipeShopMakeItem extends ClientPacket
 			return;
 		}
 		
-		if (!manufacturer.hasRecipeList(recipe.getId()))
+		final int recipeId = recipe.getId();
+		final RecipeBook recipeBook = manufacturer.getRecipeBook();
+		if (!recipeBook.has(recipeId))
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " sent a false recipe id.", GeneralConfig.DEFAULT_PUNISH);
 			return;
 		}
 		
-		final Long manufactureRecipeCost = manufacturer.getManufactureItems().get(_recipeId);
+		final Long manufactureRecipeCost = recipeBook.getShopItems().get(_recipeId);
 		if (manufactureRecipeCost == null)
 		{
 			return;
@@ -156,7 +160,9 @@ public class RequestRecipeShopMakeItem extends ClientPacket
 		}
 		
 		// Check if all offerings are legit.
-		if ((_offeredItems != null) && (recipe.getMaxOffering() > 0) && (recipe.getMaxOfferingBonus() > 0))
+		final long maxOffering = recipe.getMaxOffering();
+		final double maxOfferingBonus = recipe.getMaxOfferingBonus();
+		if ((_offeredItems != null) && (maxOffering > 0) && (maxOfferingBonus > 0))
 		{
 			for (ItemHolder offer : _offeredItems)
 			{
@@ -190,7 +196,7 @@ public class RequestRecipeShopMakeItem extends ClientPacket
 		
 		// Take offerings to increase chance
 		double offeringBonus = 0;
-		if ((_offeredItems != null) && (recipe.getMaxOffering() > 0) && (recipe.getMaxOfferingBonus() > 0))
+		if ((_offeredItems != null) && (maxOffering > 0) && (maxOfferingBonus > 0))
 		{
 			long offeredAdenaWorth = 0;
 			for (ItemHolder offer : _offeredItems)
@@ -202,7 +208,7 @@ public class RequestRecipeShopMakeItem extends ClientPacket
 				}
 			}
 			
-			offeringBonus = Math.min((offeredAdenaWorth / recipe.getMaxOffering()) * recipe.getMaxOfferingBonus(), recipe.getMaxOfferingBonus());
+			offeringBonus = Math.min((offeredAdenaWorth / maxOffering) * maxOfferingBonus, maxOfferingBonus);
 		}
 		
 		final PlayerStat stat = player.getStat();
@@ -216,54 +222,60 @@ public class RequestRecipeShopMakeItem extends ClientPacket
 				player.sendPacket(SystemMessageId.CRITICAL_CRAFT);
 			}
 			
-			if (craftedItem.getCount() > 1)
+			final long craftedItemCount = craftedItem.getCount();
+			final String playerName = player.getName();
+			final String manufacturerName = manufacturer.getName();
+			final int craftedItemId = craftedItem.getId();
+			
+			if (craftedItemCount > 1)
 			{
 				SystemMessage sm = new SystemMessage(SystemMessageId.S3_S2_S_HAVE_BEEN_CREATED_FOR_C1_AT_THE_PRICE_OF_S4_ADENA);
-				sm.addString(player.getName());
-				sm.addInt((int) craftedItem.getCount());
-				sm.addItemName(craftedItem.getId());
+				sm.addString(playerName);
+				sm.addInt((int) craftedItemCount);
+				sm.addItemName(craftedItemId);
 				sm.addLong(manufactureRecipeCost);
 				manufacturer.sendPacket(sm);
 				
 				sm = new SystemMessage(SystemMessageId.C1_CREATED_S3_S2_S_AT_THE_PRICE_OF_S4_ADENA);
-				sm.addString(manufacturer.getName());
-				sm.addInt((int) craftedItem.getCount());
-				sm.addItemName(craftedItem.getId());
+				sm.addString(manufacturerName);
+				sm.addInt((int) craftedItemCount);
+				sm.addItemName(craftedItemId);
 				sm.addLong(manufactureRecipeCost);
 				player.sendPacket(sm);
 			}
 			else
 			{
 				SystemMessage sm = new SystemMessage(SystemMessageId.S2_HAS_BEEN_CREATED_FOR_C1_AFTER_THE_PAYMENT_OF_S3_ADENA_WAS_RECEIVED);
-				sm.addString(player.getName());
-				sm.addItemName(craftedItem.getId());
+				sm.addString(playerName);
+				sm.addItemName(craftedItemId);
 				sm.addLong(manufactureRecipeCost);
 				manufacturer.sendPacket(sm);
 				
 				sm = new SystemMessage(SystemMessageId.C1_CREATED_S2_AFTER_RECEIVING_S3_ADENA);
-				sm.addString(manufacturer.getName());
-				sm.addItemName(craftedItem.getId());
+				sm.addString(manufacturerName);
+				sm.addItemName(craftedItemId);
 				sm.addLong(manufactureRecipeCost);
 				player.sendPacket(sm);
 			}
 		}
 		else
 		{
+			final int craftedItemId = craftedItem.getId();
 			SystemMessage sm = new SystemMessage(SystemMessageId.YOU_FAILED_TO_CREATE_S2_FOR_C1_AT_THE_PRICE_OF_S3_ADENA);
 			sm.addString(player.getName());
-			sm.addItemName(craftedItem.getId());
+			sm.addItemName(craftedItemId);
 			sm.addLong(manufactureRecipeCost);
 			manufacturer.sendPacket(sm);
 			
 			sm = new SystemMessage(SystemMessageId.C1_HAS_FAILED_TO_CREATE_S2_AT_THE_PRICE_OF_S3_ADENA);
 			sm.addString(manufacturer.getName());
-			sm.addItemName(craftedItem.getId());
+			sm.addItemName(craftedItemId);
 			sm.addLong(manufactureRecipeCost);
 			player.sendPacket(sm);
 		}
 		
 		// Show manufacturing window.
-		player.sendPacket(new RecipeShopItemInfo(manufacturer, recipe.getId(), success, _manufacturePrice, recipe.getMaxOffering()));
+		player.sendPacket(new RecipeShopItemInfo(manufacturer, recipeId, success, _manufacturePrice, maxOffering));
 		manufacturer.setCrafting(false);
 	}
 }

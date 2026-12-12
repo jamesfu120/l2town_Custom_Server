@@ -20,6 +20,7 @@ import java.util.logging.Level;
 
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -29,11 +30,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
- * Beast SoulShot Handler
+ * Handles the logic for the {@code BeastSoulShot} item.<br>
+ * This class manages how the item interacts with players and summons when used.
  * @author Tempy
  */
 public class BeastSoulShot implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a Soulshot item on a pet or servitor.<br>
+	 * Validates if the user is a {@code Player} with an active, living summon.<br>
+	 * Checks if there are enough shots available to charge the required skills.<br>
+	 * Consumes the items and triggers the visual effects for the soulshot.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The {@code Item} being used.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -50,7 +62,8 @@ public class BeastSoulShot implements IItemHandler
 			return false;
 		}
 		
-		if (activeOwner.getSummon().isDead())
+		final Summon activeSummon = activeOwner.getSummon();
+		if (activeSummon.isDead())
 		{
 			activeOwner.sendPacket(SystemMessageId.WHEN_PET_OR_SERVITOR_IS_DEAD_SOULSHOTS_OR_SPIRITSHOTS_FOR_PET_OR_SERVITOR_ARE_NOT_AVAILABLE);
 			return false;
@@ -64,7 +77,7 @@ public class BeastSoulShot implements IItemHandler
 		}
 		
 		final int itemId = item.getId();
-		final short shotConsumption = activeOwner.getSummon().getSoulShotsPerHit();
+		final short shotConsumption = activeSummon.getSoulShotsPerHit();
 		final long shotCount = item.getCount();
 		
 		if (shotCount < shotConsumption)
@@ -78,7 +91,7 @@ public class BeastSoulShot implements IItemHandler
 			return false;
 		}
 		
-		if (activeOwner.getSummon().isChargedShot(ShotType.SOULSHOTS))
+		if (activeSummon.isChargedShot(ShotType.SOULSHOTS))
 		{
 			// SoulShots are already active.
 			return false;
@@ -97,8 +110,8 @@ public class BeastSoulShot implements IItemHandler
 		
 		// Pet uses the power of spirit.
 		activeOwner.sendPacket(SystemMessageId.PET_USES_THE_POWER_OF_SPIRIT);
-		activeOwner.getSummon().setChargedShot(ShotType.SOULSHOTS, true);
-		activeOwner.broadcastSkillPacket(new MagicSkillUse(activeOwner.getSummon(), activeOwner.getSummon(), skills[0].getSkillId(), skills[0].getSkillLevel(), 0, 0), activeOwner);
+		activeSummon.setChargedShot(ShotType.SOULSHOTS, true);
+		activeOwner.broadcastSkillPacket(new MagicSkillUse(activeSummon, activeSummon, skills[0].getSkillId(), skills[0].getSkillLevel(), 0, 0), activeOwner);
 		return true;
 	}
 }

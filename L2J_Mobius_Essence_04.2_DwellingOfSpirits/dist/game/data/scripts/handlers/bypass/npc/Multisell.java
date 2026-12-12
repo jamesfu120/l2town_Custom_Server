@@ -27,6 +27,11 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 
+/**
+ * Handles the logic for {@code Multisell} NPC bypasses.<br>
+ * This class processes requests to sell multiple items at once from a specific vendor.<br>
+ * It interacts with {@code MultisellData} to validate and execute bulk sales.
+ */
 public class Multisell implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -35,6 +40,15 @@ public class Multisell implements IBypassHandler
 		"exc_multisell"
 	};
 	
+	/**
+	 * Processes a command sent by a {@code Player}.<br>
+	 * This method handles multisell and exclusive multisell actions.<br>
+	 * It checks if the {@code target} is an NPC before executing.
+	 * @param command The string command entered by the player.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -46,13 +60,14 @@ public class Multisell implements IBypassHandler
 		try
 		{
 			int listId;
-			if (command.toLowerCase().startsWith(COMMANDS[0])) // multisell
+			final String lowerCommand = command.toLowerCase();
+			if (lowerCommand.startsWith(COMMANDS[0])) // multisell
 			{
 				listId = Integer.parseInt(command.substring(9).trim());
 				MultisellData.getInstance().separateAndSend(listId, player, target.asNpc(), false);
 				return true;
 			}
-			else if (command.toLowerCase().startsWith(COMMANDS[1])) // exc_multisell
+			else if (lowerCommand.startsWith(COMMANDS[1])) // exc_multisell
 			{
 				listId = Integer.parseInt(command.substring(13).trim());
 				MultisellData.getInstance().separateAndSend(listId, player, target.asNpc(), true);
@@ -69,6 +84,11 @@ public class Multisell implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * These are the strings that trigger the {@code onCommand} method.
+	 * @return An array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

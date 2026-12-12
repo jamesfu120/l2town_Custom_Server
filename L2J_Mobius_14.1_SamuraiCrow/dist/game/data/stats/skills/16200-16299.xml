@@ -745,6 +745,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16225" toLevel="8" name="Mass Bleed">
 		<!-- Level 1: Inflicts Bleed on the target and decreases HP. Effect 11. Inflicted status: Infection (Bleed, Poison). -->
@@ -787,7 +788,7 @@
 		<mpConsume>1</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -847,7 +848,7 @@
 		<magicLevel>-1</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -886,11 +887,11 @@
 		</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -927,13 +928,13 @@
 		<mpConsume>1</mpConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>10000</reuseDelay>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -969,20 +970,20 @@
 		</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<DERANGEMENT>100</DERANGEMENT>
-				<SHOCK>100</SHOCK>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SLEEP>100</SLEEP>
-				<AIRBIND>100</AIRBIND>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1059,7 +1060,7 @@
 		</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />

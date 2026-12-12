@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Tower Of Infinitum.
+ * Defines the logic and behavior for the {@code TowerOfInfinitum} zone.<br>
+ * This class handles specific AI scripts and mechanics within this area.
  * @author GKR
  */
 public class TowerOfInfinitum extends Script
@@ -88,6 +89,10 @@ public class TowerOfInfinitum extends Script
 		});
 	}
 	
+	/**
+	 * Initializes the {@code TowerOfInfinitum} script.<br>
+	 * Registers all required NPCs and talk IDs for the zone.
+	 */
 	public TowerOfInfinitum()
 	{
 		addStartNpc(JERIAN);
@@ -102,6 +107,14 @@ public class TowerOfInfinitum extends Script
 	
 	private static final Location ENTER_LOCATION = new Location(-22204, 277056, -15023);
 	
+	/**
+	 * Handles specific events for NPCs within the Tower of Infinitum.<br>
+	 * It manages teleportation logic and HTML responses based on player actions.
+	 * @param event The name of the event triggered by the player.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing the HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{

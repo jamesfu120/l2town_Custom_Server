@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class defines the AI behavior for NPCs located in the {@code Lezonne} area.<br>
+ * It handles specific script logic and interactions for entities within this zone.
  * @author Notorion
  */
 public class Lezonne extends Script
@@ -47,6 +49,10 @@ public class Lezonne extends Script
 		new SkillHolder(30812, 1), // Fantasia Harmony
 	};
 	
+	/**
+	 * Private constructor for the {@code Lezonne} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Lezonne()
 	{
 		addStartNpc(LEZONNE);
@@ -54,6 +60,14 @@ public class Lezonne extends Script
 		addFirstTalkId(LEZONNE);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Lezonne} script.<br>
+	 * It processes interactions like viewing information or donating items.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -82,18 +96,29 @@ public class Lezonne extends Script
 				}
 				break;
 			}
-			
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Lezonne} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Lezonne();

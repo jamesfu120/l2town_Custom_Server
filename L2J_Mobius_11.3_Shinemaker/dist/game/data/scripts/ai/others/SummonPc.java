@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Summon Pc AI.<br>
- * Summon the player to the NPC on attack.
+ * This {@code SummonPc} script handles the logic for summoning a player to an NPC during an attack.<br>
+ * It triggers when an NPC targets a {@code Player}.
  * @author Zoey76
  */
 public class SummonPc extends Script
@@ -37,12 +37,24 @@ public class SummonPc extends Script
 	// Skill
 	private static final SkillHolder SUMMON_PC = new SkillHolder(4161, 1);
 	
+	/**
+	 * Private constructor for the {@code SummonPc} class.<br>
+	 * This constructor initializes the required attack and spell IDs.
+	 */
 	private SummonPc()
 	{
 		addAttackId(PORTA, PERUM);
 		addSpellFinishedId(PORTA, PERUM);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the NPC should cast a summon skill based on distance and chance.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the NPC.
+	 * @param isSummon A boolean indicating if the attack is a summon action.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -52,13 +64,16 @@ public class SummonPc extends Script
 		{
 			if (chance < 50)
 			{
-				if ((SUMMON_PC.getSkill().getMpConsume() < npc.getCurrentMp()) && (SUMMON_PC.getSkill().getHpConsume() < npc.getCurrentHp()) && !npc.isSkillDisabled(SUMMON_PC.getSkill()))
+				final double currentMp = npc.getCurrentMp();
+				final double currentHp = npc.getCurrentHp();
+				final boolean skillDisabled = npc.isSkillDisabled(SUMMON_PC.getSkill());
+				if ((SUMMON_PC.getSkill().getMpConsume() < currentMp) && (SUMMON_PC.getSkill().getHpConsume() < currentHp) && !skillDisabled)
 				{
 					npc.setTarget(attacker);
 					npc.doCast(SUMMON_PC.getSkill());
 				}
 				
-				if ((SUMMON_PC.getSkill().getMpConsume() < npc.getCurrentMp()) && (SUMMON_PC.getSkill().getHpConsume() < npc.getCurrentHp()) && !npc.isSkillDisabled(SUMMON_PC.getSkill()))
+				if ((SUMMON_PC.getSkill().getMpConsume() < currentMp) && (SUMMON_PC.getSkill().getHpConsume() < currentHp) && !skillDisabled)
 				{
 					npc.setTarget(attacker);
 					npc.doCast(SUMMON_PC.getSkill());
@@ -78,6 +93,14 @@ public class SummonPc extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic after a spell is completed.<br>
+	 * This method checks if the {@code SUMMON_PC} skill was used.<br>
+	 * If valid, it teleports the {@code Player} to the {@code Npc}.
+	 * @param npc The {@code Npc} that cast or received the effect.
+	 * @param player The {@code Player} who performed the action.
+	 * @param skill The {@code Skill} object used in this event.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -88,6 +111,11 @@ public class SummonPc extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SummonPc} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SummonPc();

@@ -24,14 +24,25 @@ import java.util.Map.Entry;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends a list of items that can be sold back to the recipe shop.<br>
+ * It is used to inform the client about available sellable recipes.
+ */
 public class RecipeShopSellList extends ServerPacket
 {
 	private final Player _buyer;
 	private final Player _manufacturer;
 	
+	/**
+	 * Creates a new {@code RecipeShopSellList} packet.<br>
+	 * This packet identifies the players involved in a recipe sale.
+	 * @param buyer The {@code Player} who is purchasing the item.
+	 * @param manufacturer The {@code Player} who created the item.
+	 */
 	public RecipeShopSellList(Player buyer, Player manufacturer)
 	{
 		_buyer = buyer;
@@ -46,14 +57,15 @@ public class RecipeShopSellList extends ServerPacket
 		buffer.writeInt((int) _manufacturer.getCurrentMp()); // Creator's MP
 		buffer.writeInt(_manufacturer.getMaxMp()); // Creator's MP
 		buffer.writeLong(_buyer.getAdena()); // Buyer Adena
-		if (!_manufacturer.hasManufactureShop())
+		final RecipeBook recipeBook = _manufacturer.getRecipeBook();
+		if (!recipeBook.hasShop())
 		{
 			buffer.writeInt(0);
 		}
 		else
 		{
-			buffer.writeInt(_manufacturer.getManufactureItems().size());
-			for (Entry<Integer, Long> item : _manufacturer.getManufactureItems().entrySet())
+			buffer.writeInt(recipeBook.getShopItems().size());
+			for (Entry<Integer, Long> item : recipeBook.getShopItems().entrySet())
 			{
 				buffer.writeInt(item.getKey());
 				buffer.writeInt(0); // CanCreate?

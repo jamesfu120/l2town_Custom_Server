@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * The Quiet Killer (784)
  * @URL https://l2wiki.com/The_Quiet_Killer
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00784_TheQuietKiller extends Quest
 {
@@ -98,6 +98,11 @@ public class Q00784_TheQuietKiller extends Quest
 			}
 			case "31554-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set(Integer.toString(STAKATO_CHITIN), 0);
 				qs.set(Integer.toString(QUALITY_STAKATO_CHITIN), 0);
@@ -105,13 +110,18 @@ public class Q00784_TheQuietKiller extends Quest
 			}
 			case "31554-09.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) < 100))
 				{
 					takeItems(player, STAKATO_CHITIN, -1);
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 14140350, 3393);
 					giveItems(player, EMISSARYS_REWARD_BOX, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && ((getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) >= 100) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) <= 199)))
@@ -120,7 +130,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 28280700, 6786);
 					giveItems(player, EMISSARYS_REWARD_BOX, 2);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && ((getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) >= 200) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) <= 299)))
@@ -129,7 +139,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 42421050, 10179);
 					giveItems(player, EMISSARYS_REWARD_BOX, 3);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && ((getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) >= 300) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) <= 399)))
@@ -138,7 +148,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 56561400, 13572);
 					giveItems(player, EMISSARYS_REWARD_BOX, 4);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && ((getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) >= 400) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) <= 499)))
@@ -147,7 +157,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 70701750, 16965);
 					giveItems(player, EMISSARYS_REWARD_BOX, 5);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && ((getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) >= 500) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) <= 599)))
@@ -156,7 +166,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 84842100, 20358);
 					giveItems(player, EMISSARYS_REWARD_BOX, 6);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && ((getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) >= 600) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) <= 699)))
@@ -165,7 +175,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 98982450, 23751);
 					giveItems(player, EMISSARYS_REWARD_BOX, 7);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && ((getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) >= 700) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) <= 799)))
@@ -174,7 +184,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 113122800, 27144);
 					giveItems(player, EMISSARYS_REWARD_BOX, 8);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, STAKATO_CHITIN) >= 50) && ((getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) >= 800) && (getQuestItemsCount(player, QUALITY_STAKATO_CHITIN) <= 899)))
@@ -183,7 +193,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 127263150, 30537);
 					giveItems(player, EMISSARYS_REWARD_BOX, 9);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				
@@ -193,7 +203,7 @@ public class Q00784_TheQuietKiller extends Quest
 					takeItems(player, QUALITY_STAKATO_CHITIN, -1);
 					addExpAndSp(player, 141403500, 33930);
 					giveItems(player, EMISSARYS_REWARD_BOX, 10);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 			}

@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of items available for withdrawal from the warehouse.<br>
+ * It allows the player to see which {@code Item} instances can be retrieved.
  * @author Mobius
  */
 public class WareHouseWithdrawalList extends AbstractItemPacket
@@ -57,6 +59,14 @@ public class WareHouseWithdrawalList extends AbstractItemPacket
 	 */
 	private int _whType;
 	
+	/**
+	 * Creates a new {@code WareHouseWithdrawalList} packet.<br>
+	 * This constructor initializes the withdrawal data for a specific player.<br>
+	 * It also captures the current warehouse items and stackable item IDs.
+	 * @param sendType The type of message being sent.
+	 * @param player The {@code Player} who is performing the withdrawal.
+	 * @param type The type of warehouse being accessed.
+	 */
 	public WareHouseWithdrawalList(int sendType, Player player, int type)
 	{
 		_sendType = sendType;

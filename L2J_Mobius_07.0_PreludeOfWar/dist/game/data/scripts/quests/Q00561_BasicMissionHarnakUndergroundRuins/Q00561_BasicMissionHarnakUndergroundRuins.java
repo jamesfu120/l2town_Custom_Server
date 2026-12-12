@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
@@ -33,7 +33,7 @@ import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 /**
  * Q00561_BasicMissionHarnakUndergroundRuins
  * @URL http://l2on.net/en/?c=quests&id=561&game=1
- * @author NightBR
+ * @author NightBR, Mobius
  */
 public class Q00561_BasicMissionHarnakUndergroundRuins extends Quest
 {
@@ -88,18 +88,33 @@ public class Q00561_BasicMissionHarnakUndergroundRuins extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-05.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
 			}
 			case "34413-09.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				// Show Service/Help/Faction System page
 				// TODO: Find the correct Id for player.sendPacket(new ExTutorialShowId(22));
 				player.sendPacket(new TutorialShowHtml(npc.getObjectId(), "..\\L2Text\\help_faction.htm", TutorialShowHtml.LARGE_WINDOW));
@@ -109,16 +124,26 @@ public class Q00561_BasicMissionHarnakUndergroundRuins extends Quest
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveItems(player, SCROLL_OF_ESCAPE_HARNAK_UNDERGROUND_RUINS, 1);
 				addExpAndSp(player, EXP, SP);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, FP); // add FP points to ADVENTURE_GUILD Faction
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
 			case "30848-04.html": // ELISA
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Show Service/Help/Gatekeeper page
 				player.sendPacket(new ExTutorialShowId(55));
 				qs.setCond(3, true);
@@ -127,6 +152,11 @@ public class Q00561_BasicMissionHarnakUndergroundRuins extends Quest
 			}
 			case "30006-04.html": // MILIA
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -216,7 +246,7 @@ public class Q00561_BasicMissionHarnakUndergroundRuins extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

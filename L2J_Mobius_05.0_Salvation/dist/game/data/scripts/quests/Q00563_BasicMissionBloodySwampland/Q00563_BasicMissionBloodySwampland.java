@@ -24,14 +24,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Q00563_BasicMissionBloodySwampland
  * @URL https://l2wiki.com/Basic_Mission:_Bloody_Swampland
- * @author NightBR
+ * @author NightBR, Mobius
  */
 public class Q00563_BasicMissionBloodySwampland extends Quest
 {
@@ -78,12 +78,22 @@ public class Q00563_BasicMissionBloodySwampland extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-06.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				final StringBuilder str = new StringBuilder("00");
 				checkQuestCompleted(player, str); // Initialize the array with all quests completed
 				if (str.indexOf("11") != -1) // verify if all quests completed
@@ -91,7 +101,7 @@ public class Q00563_BasicMissionBloodySwampland extends Quest
 					giveItems(player, SCROLL_OF_ESCAPE_BLOODY_SWAMPLAND, 1);
 					addExpAndSp(player, EXP, SP);
 					addFactionPoints(player, Faction.ADVENTURE_GUILD, FP); // add FP points to ADVENTURE_GUILD Faction
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				else
@@ -164,7 +174,7 @@ public class Q00563_BasicMissionBloodySwampland extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

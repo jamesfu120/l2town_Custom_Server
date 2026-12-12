@@ -8,6 +8,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55193" level="1" /> <!-- Sealed Rune Lvl 1 -->
 		</skills>
@@ -20,6 +21,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55194" level="1" /> <!-- Sealed Rune Lvl 2 -->
 		</skills>
@@ -32,6 +34,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55195" level="1" /> <!-- Sealed Rune Lvl 3 -->
 		</skills>
@@ -44,6 +47,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55196" level="1" /> <!-- Sealed Rune Lvl 4 -->
 		</skills>
@@ -56,6 +60,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55197" level="1" /> <!-- Sealed Rune Lvl 5 -->
 		</skills>
@@ -68,6 +73,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55198" level="1" /> <!-- Sealed Rune Lvl 6 -->
 		</skills>
@@ -80,6 +86,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55199" level="1" /> <!-- Sealed Rune Lvl 7 -->
 		</skills>
@@ -92,6 +99,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55200" level="1" /> <!-- Sealed Rune Lvl 8 -->
 		</skills>
@@ -104,6 +112,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55201" level="1" /> <!-- Sealed Rune Lvl 9 -->
 		</skills>
@@ -116,6 +125,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55202" level="1" /> <!-- Sealed Rune Lv. 10 -->
 		</skills>
@@ -128,6 +138,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55203" level="1" /> <!-- Sealed Rune Lv. 11 -->
 		</skills>
@@ -140,6 +151,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55204" level="1" /> <!-- Sealed Rune Lv. 12 -->
 		</skills>
@@ -152,6 +164,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55205" level="1" /> <!-- Sealed Rune Lv. 13 -->
 		</skills>
@@ -163,6 +176,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70014" name="Sealed Rune - Lv. 15" additionalName="Not in Use" type="EtcItem">
 		<!-- Double-click to receive one Rune - Lv. 15, which you can insert into your weapon. Cannot be sold in the grocery store. -->
@@ -171,6 +185,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70015" name="Sealed Rune - Lv. 16" additionalName="Not in Use" type="EtcItem">
 		<!-- Double-click to receive one Rune - Lv. 16, which you can insert into your weapon. Cannot be sold in the grocery store. -->
@@ -179,6 +194,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70016" name="Sealed Rune - Lv. 17" additionalName="Not in Use" type="EtcItem">
 		<!-- Double-click to receive one Rune - Lv. 17, which you can insert into your weapon. Cannot be sold in the grocery store. -->
@@ -187,6 +203,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70017" name="Sealed Rune - Lv. 18" additionalName="Not in Use" type="EtcItem">
 		<!-- Double-click to receive one Rune - Lv. 18, which you can insert into your weapon. Cannot be sold in the grocery store. -->
@@ -195,6 +212,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70018" name="Sealed Rune - Lv. 19" additionalName="Not in Use" type="EtcItem">
 		<!-- Double-click to receive one Rune - Lv. 19, which you can insert into your weapon. Cannot be sold in the grocery store. -->
@@ -203,6 +221,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70019" name="Sealed Rune - Lv. 20" additionalName="Not in Use" type="EtcItem">
 		<!-- Double-click to receive one Rune - Lv. 20, which you can insert into your weapon. Cannot be sold in the grocery store. -->
@@ -211,6 +230,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70020" name="Clan's Supplies" additionalName="Low Grade" type="EtcItem">
 		<!-- A box with the reward for clan members for hunting monsters. It may contain Daily Coin or Clan's Special Supplies (Low-grade). Cannot be exchanged, dropped, or sold in a private store. -->
@@ -225,6 +245,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70024" min="1" max="1" chance="100" /> <!-- Daily Coin -->
 			<item id="70025" min="1" max="1" chance="100" /> <!-- Clan's Special Supplies - Low Grade -->
@@ -243,6 +264,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70024" min="2" max="4" chance="100" /> <!-- Daily Coin -->
 			<item id="70026" min="1" max="1" chance="100" /> <!-- Clan's Special Supplies - Medium Grade -->
@@ -261,6 +283,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70024" min="4" max="6" chance="100" /> <!-- Daily Coin -->
 			<item id="70027" min="1" max="1" chance="100" /> <!-- Clan's Special Supplies - High Grade -->
@@ -279,6 +302,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70024" min="6" max="8" chance="100" /> <!-- Daily Coin -->
 			<item id="70028" min="1" max="1" chance="100" /> <!-- Clan's Special Supplies - Highest Grade -->
@@ -293,6 +317,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70025" name="Clan's Special Supplies" additionalName="Low Grade" type="EtcItem">
 		<!-- A reward for your gaming as part of a clan. Contains one of many various clan rewards. Cannot be exchanged, dropped, or sold in a private store. -->
@@ -306,6 +331,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55172" level="1" /> <!-- Clan's Special Supplies -->
 		</skills>
@@ -322,6 +348,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55173" level="1" /> <!-- Clan's Special Supplies -->
 		</skills>
@@ -338,6 +365,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55174" level="1" /> <!-- Clan's Special Supplies -->
 		</skills>
@@ -354,6 +382,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55175" level="1" /> <!-- Clan's Special Supplies -->
 		</skills>
@@ -371,6 +400,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55176" level="1" /> <!-- Yellow Talisman - P. Atk. -->
 		</skills>
@@ -388,6 +418,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55177" level="1" /> <!-- Yellow Talisman - Atk. Spd. -->
 		</skills>
@@ -405,6 +436,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55178" level="1" /> <!-- Yellow Talisman - M. Def. -->
 		</skills>
@@ -422,6 +454,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55179" level="1" /> <!-- Yellow Talisman - M. Atk. -->
 		</skills>
@@ -439,6 +472,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55180" level="1" /> <!-- Yellow Talisman - Casting Spd. -->
 		</skills>
@@ -456,6 +490,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55181" level="1" /> <!-- Yellow Talisman - Accuracy -->
 		</skills>
@@ -473,6 +508,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55182" level="1" /> <!-- Yellow Talisman - P. Def. -->
 		</skills>
@@ -490,6 +526,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55183" level="1" /> <!-- Yellow Talisman - Speed -->
 		</skills>
@@ -507,6 +544,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55184" level="1" /> <!-- Yellow Talisman - Evasion -->
 		</skills>
@@ -524,6 +562,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55185" level="1" /> <!-- Yellow Talisman - Healing -->
 		</skills>
@@ -541,6 +580,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55186" level="1" /> <!-- Blue Talisman - Invisibility -->
 		</skills>
@@ -658,6 +698,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70047" name="Instant Acceleration Potion" type="EtcItem">
 		<!-- Greatly increases Speed for a short period of time. -->
@@ -666,6 +707,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70048" name="Scroll of Escape: Mithril Mines" type="EtcItem">
 		<!-- A magical scroll that relocates you to the northern entrance to Mithril Mines. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -677,6 +719,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70049" name="Scroll of Escape: School of Dark Arts" type="EtcItem">
 		<!-- A magical scroll that relocates you to the entrance to School of Dark Arts. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -688,6 +731,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70050" name="Scroll of Escape: Orc Barracks" type="EtcItem">
 		<!-- A magical scroll that relocates you to Orc Barracks. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -699,6 +743,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70051" name="Scroll of Escape: Ruins of Agony" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Ruins of Agony. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -710,6 +755,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70052" name="Scroll of Escape: Ruins of Despair" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Ruins of Despair. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -721,6 +767,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70053" name="Scroll of Escape: Abandoned Camp" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Abandoned Camp. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -732,6 +779,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70054" name="Scroll of Escape: Ant Nest" type="EtcItem">
 		<!-- A magical scroll that relocates you to the western entrance to Ant Nest. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -743,6 +791,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70055" name="Scroll of Escape: Cruma Tower" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Cruma Tower. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -754,6 +803,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70056" name="Scroll of Escape: Death Pass" type="EtcItem">
 		<!-- A magical scroll that relocates you to the northern part of Death Valley. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -765,6 +815,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70057" name="Scroll of Escape: Dragon Valley" type="EtcItem">
 		<!-- A magical scroll that relocates you to the crossroads at Dragon Valley. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -776,6 +827,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70058" name="Scroll of Escape: Antharas' Lair" type="EtcItem">
 		<!-- A magical scroll that relocates you to the entrance to Antharas' Lair. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -787,6 +839,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70059" name="Scroll of Escape: Outlaw Forest" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Outlaw Forest. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -798,6 +851,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70060" name="Scroll of Escape: Alligator Island" type="EtcItem">
 		<!-- A magical scroll that relocates you to the northern part of Alligator Island. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -809,6 +863,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70061" name="Scroll of Escape: Forgotten Temple" type="EtcItem">
 		<!-- A magical scroll that relocates you to the entrance to Forgotten Temple. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -820,6 +875,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70062" name="Scroll of Escape: Hunting Zone 15" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Hunting Zone. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -831,6 +887,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70063" name="Scroll of Escape: Hunting Zone 16" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Hunting Zone. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -842,6 +899,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70064" name="Scroll of Escape: Hunting Zone 17" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Hunting Zone. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -853,6 +911,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70065" name="Scroll of Escape: Hunting Zone 18" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Hunting Zone. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -864,6 +923,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70066" name="Scroll of Escape: Hunting Zone 19" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Hunting Zone. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -875,6 +935,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70067" name="Scroll of Escape: Hunting Zone 20" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Hunting Zone. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -886,6 +947,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70068" name="Scroll of Invisibility" type="EtcItem">
 		<!-- Makes you invisible to monsters for 1 minute, decreasing your Speed by -40%. Monsters do not attack first. Cannot be exchanged, dropped, destroyed, or sold. Can be stored in a private warehouse. -->
@@ -898,6 +960,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70069" name="Scroll: Intense Slasher - Lv. 1" type="EtcItem">
 		<!-- Inflicts physical damage by using the intense power of spirit. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a warehouse. Intended for Lv. 20 and higher. -->
@@ -1366,6 +1429,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70094" name="XP Rune - 100%" additionalName="2 hours" type="EtcItem">
 		<!-- A 2-hour item. When in inventory, your XP and SP gain is increased by 100%. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -1400,6 +1464,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">19</stat>
 		</stats>
@@ -1417,6 +1482,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">47</stat>
 		</stats>
@@ -1434,6 +1500,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">29</stat>
 		</stats>
@@ -1450,6 +1517,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">23</stat>
 		</stats>
@@ -1467,6 +1535,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">30</stat>
 			<stat type="maxMp">67</stat>

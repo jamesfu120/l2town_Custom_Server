@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00624_TheFinestIngredientsPart1;
 
@@ -25,11 +29,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * The Finest Ingredients - Part 1.
- * @author Citizen, jurchiks, xban1x
+ * @author Mobius
  */
 public class Q00624_TheFinestIngredientsPart1 extends Quest
 {
@@ -69,33 +72,54 @@ public class Q00624_TheFinestIngredientsPart1 extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (event)
+			return null;
+		}
+		
+		if (event.equals("31521-02.htm"))
+		{
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				case "31521-02.htm":
-				{
-					qs.startQuest();
-					htmltext = event;
-					break;
-				}
-				case "31521-05.html":
-				{
-					if (qs.isCond(2) && (getQuestItemsCount(player, getRegisteredItemIds()) == 150))
-					{
-						giveItems(player, ICE_CRYSTAL, 1);
-						giveItems(player, SOY_SAUCE_JAR, 1);
-						qs.exitQuest(true, true);
-						htmltext = "31521-05.html";
-					}
-					else
-					{
-						htmltext = "31521-06.html";
-					}
-					break;
-				}
+				return null;
 			}
+			
+			qs.startQuest();
+			return event;
+		}
+		
+		if (!event.equals("31521-05.html"))
+		{
+			return null;
+		}
+		
+		if (!qs.isCond(2) || (getQuestItemsCount(player, getRegisteredItemIds()) != 150))
+		{
+			return "31521-06.html";
+		}
+		
+		giveItems(player, ICE_CRYSTAL, 1);
+		giveItems(player, SOY_SAUCE_JAR, 1);
+		qs.exitQuest(true, true);
+		return event;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "31521-01.htm" : "31521-00.htm";
+		}
+		else if (qs.isCond(1))
+		{
+			htmltext = "31521-03.html";
+		}
+		else if (qs.isCond(2))
+		{
+			htmltext = "31521-04.html";
 		}
 		
 		return htmltext;
@@ -105,62 +129,26 @@ public class Q00624_TheFinestIngredientsPart1 extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final Player partyMember = getRandomPartyMember(killer, 1);
-		if ((partyMember != null) && partyMember.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
+		if ((partyMember == null) || !partyMember.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
 		{
-			final int item = MONSTER_DROPS.get(npc.getId());
-			final long count = getQuestItemsCount(partyMember, item);
-			if ((count + 1) >= 50)
-			{
-				if (count < 50)
-				{
-					giveItems(partyMember, item, 50 - count);
-					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_FANFARE_MIDDLE);
-				}
-				
-				if (getQuestItemsCount(partyMember, getRegisteredItemIds()) == 150)
-				{
-					getQuestState(partyMember, false).setCond(2, true);
-				}
-			}
-			else
-			{
-				giveItems(partyMember, item, 1);
-				playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "31521-01.htm" : "31521-00.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "31521-03.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "31521-04.html";
-						break;
-					}
-				}
-				break;
-			}
+			return;
 		}
 		
-		return htmltext;
+		final Integer item = MONSTER_DROPS.get(npc.getId());
+		if (getQuestItemsCount(partyMember, item) >= 50)
+		{
+			return;
+		}
+		
+		giveItems(partyMember, item, 1);
+		
+		// Retail keeps the plain pickup sound until the third ingredient is the one that lands.
+		if (getQuestItemsCount(partyMember, getRegisteredItemIds()) == 150)
+		{
+			getQuestState(partyMember, false).setCond(2, true);
+			return;
+		}
+		
+		playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

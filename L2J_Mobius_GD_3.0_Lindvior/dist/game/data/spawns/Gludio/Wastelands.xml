@@ -1,0 +1,1261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_01" minZ="-3756" maxZ="-3056">
+				<node x="-46699" y="180151" />
+				<node x="-46095" y="179600" />
+				<node x="-43933" y="179775" />
+				<node x="-43399" y="181189" />
+				<node x="-45530" y="182296" />
+			</territory>
+		</territories>
+		<npc id="23024" count="2" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="2" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23097" count="4" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_02" minZ="-3893" maxZ="-3193">
+				<node x="-45527" y="184601" />
+				<node x="-45855" y="182562" />
+				<node x="-44261" y="181702" />
+				<node x="-43756" y="182929" />
+				<node x="-43708" y="183701" />
+			</territory>
+		</territories>
+		<npc id="23024" count="2" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="2" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23097" count="3" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_03" minZ="-3686" maxZ="-3186">
+				<node x="-43998" y="185431" />
+				<node x="-45063" y="185337" />
+				<node x="-45029" y="184401" />
+				<node x="-43895" y="183840" />
+				<node x="-42718" y="185355" />
+				<node x="-43819" y="186519" />
+			</territory>
+		</territories>
+		<npc id="23024" count="1" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="1" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23097" count="2" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_05" minZ="-3662" maxZ="-3162">
+				<node x="-43075" y="189011" />
+				<node x="-44476" y="188473" />
+				<node x="-43888" y="186705" />
+				<node x="-43016" y="185771" />
+				<node x="-42160" y="186649" />
+				<node x="-42145" y="187897" />
+			</territory>
+		</territories>
+		<npc id="23024" count="4" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="4" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23097" count="2" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_07" minZ="-3687" maxZ="-3187">
+				<node x="-39148" y="185672" />
+				<node x="-42565" y="185280" />
+				<node x="-42594" y="184890" />
+				<node x="-39100" y="185330" />
+			</territory>
+		</territories>
+		<npc id="20192" count="2" respawnTime="30sec" /> <!-- Tyrant -->
+		<npc id="23026" count="1" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="1" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_10" minZ="-3687" maxZ="-3187">
+				<node x="-36227" y="190312" />
+				<node x="-35117" y="188705" />
+				<node x="-32936" y="188019" />
+				<node x="-32961" y="191940" />
+				<node x="-35106" y="191553" />
+			</territory>
+		</territories>
+		<npc id="20192" count="3" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23024" count="2" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="2" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23026" count="2" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_11" minZ="-3687" maxZ="-3187">
+				<node x="-35983" y="193770" />
+				<node x="-35050" y="191651" />
+				<node x="-32972" y="192024" />
+				<node x="-32979" y="194049" />
+			</territory>
+		</territories>
+		<npc id="20192" count="3" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23024" count="2" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="2" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23026" count="2" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_13" minZ="-3672" maxZ="-3172">
+				<node x="-43672" y="179857" />
+				<node x="-43865" y="179413" />
+				<node x="-42652" y="177941" />
+				<node x="-41444" y="177476" />
+				<node x="-41167" y="178264" />
+				<node x="-42415" y="178476" />
+			</territory>
+		</territories>
+		<npc id="23024" count="3" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="2" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_14" minZ="-3774" maxZ="-3274">
+				<node x="-40080" y="176863" />
+				<node x="-39934" y="176121" />
+				<node x="-38942" y="175360" />
+				<node x="-38914" y="177067" />
+				<node x="-39603" y="177079" />
+				<node x="-40156" y="177925" />
+				<node x="-41137" y="178230" />
+				<node x="-41393" y="177458" />
+			</territory>
+		</territories>
+		<npc id="23024" count="2" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="3" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_15" minZ="-3910" maxZ="-3210">
+				<node x="-37389" y="176998" />
+				<node x="-38844" y="177005" />
+				<node x="-38871" y="175108" />
+				<node x="-38607" y="174300" />
+				<node x="-37159" y="174518" />
+				<node x="-37152" y="175397" />
+			</territory>
+		</territories>
+		<npc id="23026" count="3" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_16" minZ="-3910" maxZ="-3210">
+				<node x="-37499" y="172482" />
+				<node x="-37110" y="170962" />
+				<node x="-36776" y="168571" />
+				<node x="-35707" y="168555" />
+				<node x="-35684" y="172008" />
+				<node x="-36832" y="174476" />
+				<node x="-38504" y="174216" />
+			</territory>
+		</territories>
+		<npc id="23024" count="5" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="6" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_17" minZ="-4279" maxZ="-3579">
+				<node x="-32983" y="171857" />
+				<node x="-35396" y="172462" />
+				<node x="-35248" y="169468" />
+				<node x="-32978" y="168920" />
+			</territory>
+		</territories>
+		<npc id="23026" count="4" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="5" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_20" minZ="-4267" maxZ="-3467">
+				<node x="-34840" y="177312" />
+				<node x="-37356" y="177199" />
+				<node x="-37115" y="175615" />
+				<node x="-33700" y="175282" />
+				<node x="-32912" y="175779" />
+				<node x="-32945" y="178905" />
+				<node x="-34229" y="178013" />
+			</territory>
+		</territories>
+		<npc id="23026" count="4" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="5" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_23" minZ="-4126" maxZ="-3526">
+				<node x="-34508" y="184615" />
+				<node x="-35638" y="184716" />
+				<node x="-35392" y="183889" />
+				<node x="-34367" y="182738" />
+				<node x="-32923" y="182901" />
+				<node x="-32937" y="185603" />
+			</territory>
+		</territories>
+		<npc id="23026" count="2" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+		<npc id="23099" count="4" respawnTime="20sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_25" minZ="-4211" maxZ="-3611">
+				<node x="-33563" y="182231" />
+				<node x="-34142" y="181181" />
+				<node x="-32933" y="179666" />
+				<node x="-32930" y="182659" />
+			</territory>
+		</territories>
+		<npc id="23026" count="1" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+		<npc id="23100" count="4" respawnTime="20sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_27" minZ="-3756" maxZ="-3056">
+				<node x="-51436" y="177166" />
+				<node x="-51039" y="176388" />
+				<node x="-46864" y="177186" />
+				<node x="-46531" y="179519" />
+				<node x="-48417" y="179492" />
+			</territory>
+		</territories>
+		<npc id="20070" count="1" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1823_p1" minZ="-3443" maxZ="-2443">
+				<node x="-40635" y="179802" />
+				<node x="-37177" y="179514" />
+				<node x="-36440" y="182247" />
+				<node x="-39952" y="183238" />
+				<node x="-41162" y="182928" />
+				<node x="-41315" y="181851" />
+			</territory>
+		</territories>
+		<npc id="20745" count="7" respawnTime="55sec" /> <!-- Gigantiops -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_0001" minZ="-4476" maxZ="-3876">
+				<node x="-27002" y="190393" />
+				<node x="-25557" y="191236" />
+				<node x="-24214" y="192819" />
+				<node x="-25372" y="192819" />
+			</territory>
+		</territories>
+		<npc id="23024" count="3" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="4" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_0002" minZ="-3780" maxZ="-3180">
+				<node x="-30366" y="189238" />
+				<node x="-29488" y="188923" />
+				<node x="-29265" y="189247" />
+				<node x="-29733" y="190620" />
+				<node x="-31032" y="190614" />
+			</territory>
+		</territories>
+		<npc id="23026" count="2" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_0003" minZ="-4476" maxZ="-3876">
+				<node x="-29284" y="185433" />
+				<node x="-27441" y="186887" />
+				<node x="-26950" y="186376" />
+				<node x="-28765" y="184927" />
+			</territory>
+		</territories>
+		<npc id="23026" count="4" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="3" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_0004" minZ="-4476" maxZ="-3876">
+				<node x="-23246" y="185843" />
+				<node x="-21566" y="185208" />
+				<node x="-20712" y="187233" />
+				<node x="-24130" y="186928" />
+			</territory>
+		</territories>
+		<npc id="23026" count="2" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_0005" minZ="-4476" maxZ="-3876">
+				<node x="-30345" y="180845" />
+				<node x="-27807" y="180017" />
+				<node x="-27664" y="180656" />
+				<node x="-30388" y="181485" />
+			</territory>
+		</territories>
+		<npc id="23026" count="2" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_0006" minZ="-4476" maxZ="-3876">
+				<node x="-27196" y="179126" />
+				<node x="-25820" y="179319" />
+				<node x="-25862" y="179856" />
+				<node x="-26804" y="179811" />
+				<node x="-27581" y="180457" />
+				<node x="-27727" y="179840" />
+			</territory>
+		</territories>
+		<npc id="23026" count="1" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="1" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_0007" minZ="-4172" maxZ="-3572">
+				<node x="-12375" y="177349" />
+				<node x="-9215" y="178858" />
+				<node x="-9108" y="177634" />
+				<node x="-11307" y="176129" />
+			</territory>
+		</territories>
+		<npc id="20067" count="2" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="2" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="1" respawnTime="27sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_001" minZ="-4476" maxZ="-3876">
+				<node x="-15717" y="194423" />
+				<node x="-15205" y="194423" />
+				<node x="-15197" y="196413" />
+				<node x="-15806" y="196413" />
+			</territory>
+		</territories>
+		<npc id="23099" count="2" respawnTime="27sec" /> <!-- Ant Soldier -->
+		<npc id="23100" count="4" respawnTime="27sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_002" minZ="-4520" maxZ="-3920">
+				<node x="-16936" y="192103" />
+				<node x="-15497" y="192130" />
+				<node x="-14363" y="193152" />
+				<node x="-14984" y="194339" />
+				<node x="-15880" y="194337" />
+			</territory>
+		</territories>
+		<npc id="23099" count="3" respawnTime="27sec" /> <!-- Ant Soldier -->
+		<npc id="23100" count="4" respawnTime="27sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_004" minZ="-4237" maxZ="-3737">
+				<node x="-17757" y="186114" />
+				<node x="-13181" y="186303" />
+				<node x="-13321" y="187599" />
+				<node x="-19657" y="187293" />
+			</territory>
+		</territories>
+		<npc id="23024" count="5" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="6" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_0066" minZ="-4476" maxZ="-3876">
+				<node x="-18617" y="180115" />
+				<node x="-14588" y="180002" />
+				<node x="-14703" y="180946" />
+				<node x="-18420" y="180641" />
+			</territory>
+		</territories>
+		<npc id="20070" count="3" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="27sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_01" minZ="-4115" maxZ="-3515">
+				<node x="-14678" y="174641" />
+				<node x="-13152" y="173004" />
+				<node x="-12162" y="173748" />
+				<node x="-11350" y="175515" />
+				<node x="-12927" y="176801" />
+			</territory>
+		</territories>
+		<npc id="20067" count="4" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="3" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_03" minZ="-4253" maxZ="-3753">
+				<node x="-13062" y="177224" />
+				<node x="-10777" y="178377" />
+				<node x="-12058" y="180837" />
+				<node x="-14537" y="180590" />
+			</territory>
+		</territories>
+		<npc id="20067" count="4" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="3" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="27sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_04" minZ="-4237" maxZ="-3737">
+				<node x="-14551" y="180748" />
+				<node x="-12423" y="180925" />
+				<node x="-12387" y="183520" />
+				<node x="-13530" y="183597" />
+			</territory>
+		</territories>
+		<npc id="20067" count="2" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="2" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="3" respawnTime="27sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_05" minZ="-4221" maxZ="-3521">
+				<node x="-10444" y="181671" />
+				<node x="-9522" y="180857" />
+				<node x="-9048" y="181986" />
+				<node x="-8585" y="184285" />
+				<node x="-10210" y="184358" />
+				<node x="-10602" y="183301" />
+			</territory>
+		</territories>
+		<npc id="23024" count="1" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="1" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_07" minZ="-3735" maxZ="-3235">
+				<node x="-10762" y="187707" />
+				<node x="-7299" y="187020" />
+				<node x="-5646" y="189208" />
+				<node x="-5907" y="190108" />
+				<node x="-5647" y="190981" />
+				<node x="-9030" y="191159" />
+			</territory>
+		</territories>
+		<npc id="23024" count="4" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="5" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23097" count="10" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_09" minZ="-3741" maxZ="-3241">
+				<node x="-6744" y="191138" />
+				<node x="-4679" y="191020" />
+				<node x="-4405" y="192588" />
+				<node x="-4518" y="195002" />
+				<node x="-5311" y="196416" />
+				<node x="-6867" y="196391" />
+			</territory>
+		</territories>
+		<npc id="23024" count="4" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="4" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23097" count="8" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_10" minZ="-3730" maxZ="-3030">
+				<node x="-10111" y="196388" />
+				<node x="-8944" y="194187" />
+				<node x="-6909" y="193898" />
+				<node x="-6979" y="196380" />
+			</territory>
+		</territories>
+		<npc id="23024" count="3" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="3" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23097" count="5" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_11" minZ="-3963" maxZ="-3463">
+				<node x="-8494" y="191219" />
+				<node x="-6883" y="191146" />
+				<node x="-6888" y="193815" />
+				<node x="-8195" y="194011" />
+			</territory>
+		</territories>
+		<npc id="23024" count="2" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="2" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23097" count="5" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_12" minZ="-3977" maxZ="-3477">
+				<node x="-14660" y="194838" />
+				<node x="-12910" y="192574" />
+				<node x="-10759" y="193984" />
+				<node x="-12949" y="196276" />
+				<node x="-14670" y="196146" />
+			</territory>
+		</territories>
+		<npc id="23026" count="8" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="7" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_13" minZ="-4381" maxZ="-3681">
+				<node x="-15282" y="187647" />
+				<node x="-12922" y="187809" />
+				<node x="-11786" y="191153" />
+				<node x="-12638" y="192144" />
+				<node x="-16084" y="191836" />
+				<node x="-16344" y="190745" />
+			</territory>
+		</territories>
+		<npc id="23026" count="7" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="8" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_19" minZ="-4230" maxZ="-3530">
+				<node x="-26967" y="196379" />
+				<node x="-24146" y="192834" />
+				<node x="-22510" y="194015" />
+				<node x="-23832" y="196391" />
+			</territory>
+		</territories>
+		<npc id="23024" count="8" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="8" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_28" minZ="-4279" maxZ="-3579">
+				<node x="-31860" y="171428" />
+				<node x="-26851" y="171545" />
+				<node x="-25213" y="173553" />
+				<node x="-24839" y="175971" />
+				<node x="-26708" y="176444" />
+				<node x="-28330" y="174572" />
+				<node x="-31759" y="174021" />
+			</territory>
+		</territories>
+		<npc id="23024" count="10" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="15" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_30" minZ="-4253" maxZ="-3153">
+				<node x="-24759" y="175870" />
+				<node x="-25083" y="173491" />
+				<node x="-22012" y="172782" />
+				<node x="-21339" y="174338" />
+				<node x="-21842" y="176061" />
+			</territory>
+		</territories>
+		<npc id="20192" count="3" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23099" count="8" respawnTime="20sec" /> <!-- Ant Soldier -->
+		<npc id="23100" count="4" respawnTime="20sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_31" minZ="-4253" maxZ="-3153">
+				<node x="-25137" y="173415" />
+				<node x="-27228" y="170834" />
+				<node x="-24497" y="170210" />
+				<node x="-22328" y="171090" />
+				<node x="-22057" y="172718" />
+			</territory>
+		</territories>
+		<npc id="20192" count="3" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23099" count="8" respawnTime="20sec" /> <!-- Ant Soldier -->
+		<npc id="23100" count="4" respawnTime="20sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_32" minZ="-3777" maxZ="-3077">
+				<node x="-28718" y="191773" />
+				<node x="-28306" y="193980" />
+				<node x="-29251" y="195407" />
+				<node x="-29899" y="195846" />
+				<node x="-32643" y="193467" />
+				<node x="-32650" y="190783" />
+				<node x="-29794" y="190718" />
+			</territory>
+		</territories>
+		<npc id="23024" count="3" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="3" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23099" count="12" respawnTime="20sec" /> <!-- Ant Soldier -->
+		<npc id="23100" count="6" respawnTime="27sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_33" minZ="-4353" maxZ="-3653">
+				<node x="-29502" y="180345" />
+				<node x="-30252" y="183497" />
+				<node x="-28906" y="184869" />
+				<node x="-30453" y="186537" />
+				<node x="-32622" y="186208" />
+				<node x="-32646" y="179254" />
+				<node x="-30122" y="179420" />
+			</territory>
+		</territories>
+		<npc id="23024" count="5" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="5" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23099" count="27" respawnTime="20sec" /> <!-- Ant Soldier -->
+		<npc id="23100" count="22" respawnTime="20sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_35" minZ="-3377" maxZ="-2677">
+				<node x="-20591" y="181843" />
+				<node x="-19026" y="182662" />
+				<node x="-19065" y="183738" />
+				<node x="-20480" y="185078" />
+				<node x="-22426" y="183293" />
+				<node x="-22462" y="182264" />
+			</territory>
+		</territories>
+		<npc id="23026" count="4" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="4" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_36" minZ="-4261" maxZ="-3361">
+				<node x="-21340" y="174573" />
+				<node x="-19210" y="174931" />
+				<node x="-19344" y="176138" />
+				<node x="-21193" y="177599" />
+				<node x="-21948" y="176739" />
+			</territory>
+		</territories>
+		<npc id="23024" count="4" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="4" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23026" count="3" respawnTime="27sec" /> <!-- Sahara -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_37" minZ="-4285" maxZ="-3285">
+				<node x="-21245" y="177869" />
+				<node x="-20249" y="177083" />
+				<node x="-18881" y="179356" />
+				<node x="-19108" y="180028" />
+				<node x="-21608" y="179368" />
+			</territory>
+		</territories>
+		<npc id="23024" count="2" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="2" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_38" minZ="-3233" maxZ="-2733">
+				<node x="-28998" y="176770" />
+				<node x="-27437" y="177284" />
+				<node x="-27434" y="178359" />
+				<node x="-29334" y="178763" />
+				<node x="-30761" y="177552" />
+			</territory>
+		</territories>
+		<npc id="23024" count="3" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23025" count="6" respawnTime="27sec" /> <!-- Weary Jaguar Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_p2" minZ="-3967" maxZ="-3167">
+				<node x="-38355" y="185734" />
+				<node x="-35818" y="186172" />
+				<node x="-35318" y="187114" />
+				<node x="-35379" y="188894" />
+				<node x="-36445" y="190464" />
+				<node x="-38455" y="191317" />
+			</territory>
+		</territories>
+		<npc id="20192" count="2" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23026" count="3" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="3" respawnTime="27sec" /> <!-- Granite Golem -->
+		<npc id="23099" count="5" respawnTime="55sec" /> <!-- Ant Soldier -->
+		<npc id="23100" count="4" respawnTime="55sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_p3" minZ="-4515" maxZ="-3715">
+				<node x="-22652" y="187204" />
+				<node x="-15734" y="187565" />
+				<node x="-17909" y="192542" />
+				<node x="-19424" y="192839" />
+				<node x="-23448" y="192084" />
+				<node x="-23873" y="189733" />
+			</territory>
+		</territories>
+		<npc id="20745" count="7" respawnTime="55sec" /> <!-- Gigantiops -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_p5" minZ="-3791" maxZ="-2891">
+				<node x="-5304" y="196336" />
+				<node x="-9458" y="196334" />
+				<node x="-8088" y="193529" />
+				<node x="-8254" y="191887" />
+				<node x="-10243" y="188615" />
+				<node x="-7163" y="187411" />
+				<node x="-5564" y="189299" />
+				<node x="-6062" y="189874" />
+				<node x="-4374" y="191759" />
+			</territory>
+		</territories>
+		<npc id="20745" count="6" respawnTime="55sec" /> <!-- Gigantiops -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_pp2" minZ="-3967" maxZ="-3167">
+				<node x="-38278" y="185694" />
+				<node x="-38307" y="185120" />
+				<node x="-37765" y="184760" />
+				<node x="-37199" y="184757" />
+				<node x="-37043" y="185893" />
+			</territory>
+		</territories>
+		<npc id="23026" count="1" respawnTime="20sec" /> <!-- Sahara -->
+		<npc id="23099" count="1" respawnTime="45sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_pp3" minZ="-3967" maxZ="-3167">
+				<node x="-37102" y="185220" />
+				<node x="-37172" y="184729" />
+				<node x="-36589" y="184245" />
+				<node x="-36126" y="184222" />
+				<node x="-36115" y="184964" />
+			</territory>
+		</territories>
+		<npc id="23098" count="1" respawnTime="20sec" /> <!-- Granite Golem -->
+		<npc id="23099" count="1" respawnTime="45sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_s01" minZ="-4271" maxZ="-3771">
+				<node x="-25531" y="186685" />
+				<node x="-23195" y="187181" />
+				<node x="-24776" y="189627" />
+				<node x="-24741" y="191633" />
+				<node x="-27100" y="190060" />
+				<node x="-27285" y="187156" />
+			</territory>
+		</territories>
+		<npc id="20192" count="2" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23026" count="6" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_s02" minZ="-4182" maxZ="-3582">
+				<node x="-20221" y="187637" />
+				<node x="-20288" y="190557" />
+				<node x="-23949" y="190791" />
+				<node x="-23919" y="189963" />
+				<node x="-23392" y="189267" />
+				<node x="-22534" y="187177" />
+			</territory>
+		</territories>
+		<npc id="20192" count="8" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23026" count="5" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="4" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_s03" minZ="-4227" maxZ="-3327">
+				<node x="-21008" y="192362" />
+				<node x="-20621" y="193275" />
+				<node x="-21737" y="193303" />
+				<node x="-23600" y="192587" />
+				<node x="-23920" y="190958" />
+				<node x="-20317" y="190737" />
+			</territory>
+		</territories>
+		<npc id="20192" count="2" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23026" count="2" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="2" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_s04" minZ="-4389" maxZ="-3789">
+				<node x="-20076" y="187446" />
+				<node x="-17370" y="186005" />
+				<node x="-15328" y="187332" />
+				<node x="-17257" y="191966" />
+				<node x="-20102" y="191594" />
+			</territory>
+		</territories>
+		<npc id="20192" count="4" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23026" count="6" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="6" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_s05" minZ="-4364" maxZ="-3864">
+				<node x="-19859" y="192678" />
+				<node x="-19647" y="191809" />
+				<node x="-18272" y="192024" />
+				<node x="-18304" y="193353" />
+				<node x="-19992" y="193801" />
+			</territory>
+		</territories>
+		<npc id="23098" count="1" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_s06" minZ="-4254" maxZ="-3754">
+				<node x="-21171" y="196379" />
+				<node x="-21789" y="194314" />
+				<node x="-18222" y="193358" />
+				<node x="-17715" y="196315" />
+			</territory>
+		</territories>
+		<npc id="20192" count="2" respawnTime="27sec" /> <!-- Tyrant -->
+		<npc id="23026" count="5" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="4" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_001" minZ="-3858" maxZ="-3358">
+				<node x="-23537" y="202751" />
+				<node x="-22621" y="202419" />
+				<node x="-20809" y="203152" />
+				<node x="-20729" y="203971" />
+			</territory>
+		</territories>
+		<npc id="20067" count="2" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="1" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_01" minZ="-4166" maxZ="-3566">
+				<node x="-20552" y="204019" />
+				<node x="-21072" y="201137" />
+				<node x="-18916" y="201205" />
+				<node x="-17984" y="203451" />
+			</territory>
+		</territories>
+		<npc id="20067" count="3" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="1" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="3" respawnTime="27sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_02" minZ="-3972" maxZ="-3472">
+				<node x="-26533" y="199858" />
+				<node x="-23907" y="199901" />
+				<node x="-22622" y="201934" />
+				<node x="-25264" y="203401" />
+				<node x="-27448" y="201484" />
+			</territory>
+		</territories>
+		<npc id="20067" count="4" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="2" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="1" respawnTime="27sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_03" minZ="-3830" maxZ="-3330">
+				<node x="-28631" y="198892" />
+				<node x="-27477" y="199041" />
+				<node x="-26471" y="199587" />
+				<node x="-27369" y="201202" />
+			</territory>
+		</territories>
+		<npc id="20070" count="1" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="27sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_05" minZ="-4166" maxZ="-3566">
+				<node x="-18396" y="205305" />
+				<node x="-20424" y="204109" />
+				<node x="-17754" y="203508" />
+				<node x="-17113" y="204620" />
+			</territory>
+		</territories>
+		<npc id="20067" count="2" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="2" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_07" minZ="-4035" maxZ="-3435">
+				<node x="-27857" y="197530" />
+				<node x="-27019" y="196683" />
+				<node x="-23737" y="196685" />
+				<node x="-22507" y="198049" />
+			</territory>
+		</territories>
+		<npc id="20072" count="1" respawnTime="27sec" /> <!-- Basilisk -->
+		<npc id="23098" count="4" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_08" minZ="-4258" maxZ="-3658">
+				<node x="-21082" y="201067" />
+				<node x="-20898" y="196778" />
+				<node x="-17320" y="196772" />
+				<node x="-16751" y="198576" />
+				<node x="-17577" y="199302" />
+				<node x="-17562" y="201203" />
+			</territory>
+		</territories>
+		<npc id="20072" count="2" respawnTime="27sec" /> <!-- Basilisk -->
+		<npc id="23026" count="5" respawnTime="27sec" /> <!-- Sahara -->
+		<npc id="23098" count="4" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_09" minZ="-4166" maxZ="-3466">
+				<node x="-17477" y="203383" />
+				<node x="-16334" y="201448" />
+				<node x="-14536" y="199932" />
+				<node x="-13629" y="200726" />
+				<node x="-17166" y="203906" />
+			</territory>
+		</territories>
+		<npc id="20067" count="6" respawnTime="27sec" /> <!-- Monster Eye Watcher -->
+		<npc id="23097" count="3" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_10" minZ="-4258" maxZ="-3558">
+				<node x="-16841" y="197917" />
+				<node x="-17212" y="196761" />
+				<node x="-15015" y="196773" />
+				<node x="-15025" y="197970" />
+				<node x="-14092" y="198577" />
+				<node x="-14431" y="199533" />
+			</territory>
+		</territories>
+		<npc id="23024" count="5" respawnTime="27sec" /> <!-- Weary Jaguar -->
+		<npc id="23098" count="3" respawnTime="27sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_11" minZ="-3994" maxZ="-3394">
+				<node x="-14436" y="199836" />
+				<node x="-13760" y="197922" />
+				<node x="-12135" y="198184" />
+				<node x="-10939" y="199320" />
+				<node x="-13319" y="200689" />
+			</territory>
+		</territories>
+		<npc id="20070" count="3" respawnTime="27sec" /> <!-- Lesser Basilisk -->
+		<npc id="23097" count="9" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1924_12" minZ="-3785" maxZ="-3085">
+				<node x="-11257" y="198117" />
+				<node x="-10745" y="196766" />
+				<node x="-6645" y="196726" />
+				<node x="-8686" y="198004" />
+			</territory>
+		</territories>
+		<npc id="20072" count="3" respawnTime="27sec" /> <!-- Basilisk -->
+		<npc id="23097" count="4" respawnTime="27sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio05_1923_15" minZ="-5434" maxZ="-5244">
+				<node x="-15553" y="180518" />
+				<node x="-15362" y="180414" />
+				<node x="-15205" y="181181" />
+				<node x="-15475" y="181186" />
+			</territory>
+		</territories>
+		<npc id="20087" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio05_1923_16" minZ="-5431" maxZ="-5251">
+				<node x="-15321" y="179351" />
+				<node x="-15078" y="179903" />
+				<node x="-15292" y="180393" />
+				<node x="-15563" y="180463" />
+				<node x="-16299" y="180045" />
+				<node x="-16305" y="179821" />
+				<node x="-15505" y="179281" />
+			</territory>
+		</territories>
+		<npc id="20084" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ant Patrol -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio36_1823_07" minZ="-3392" maxZ="-2692">
+				<node x="-47796" y="186396" />
+				<node x="-45192" y="187036" />
+				<node x="-44864" y="190220" />
+				<node x="-46472" y="190852" />
+			</territory>
+		</territories>
+		<npc id="21012" count="1" respawnTime="25sec" /> <!-- Magical Eye -->
+		<npc id="21014" count="3" respawnTime="25sec" /> <!-- Lesser Warlike Tyrant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio36_1924_01" minZ="-3791" maxZ="-2991">
+				<node x="-32723" y="196696" />
+				<node x="-31863" y="196729" />
+				<node x="-30263" y="199106" />
+				<node x="-32630" y="200675" />
+			</territory>
+		</territories>
+		<npc id="21014" count="1" respawnTime="25sec" /> <!-- Lesser Warlike Tyrant -->
+		<npc id="21016" count="2" respawnTime="25sec" /> <!-- Warlike Tyrant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio36_1924_02" minZ="-3572" maxZ="-2972">
+				<node x="-32614" y="200737" />
+				<node x="-30454" y="199409" />
+				<node x="-28184" y="202384" />
+				<node x="-30412" y="202705" />
+			</territory>
+		</territories>
+		<npc id="21016" count="4" respawnTime="25sec" /> <!-- Warlike Tyrant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio36_1924_03" minZ="-3533" maxZ="-2833">
+				<node x="-30297" y="202768" />
+				<node x="-28614" y="202547" />
+				<node x="-26672" y="204649" />
+				<node x="-28718" y="204710" />
+			</territory>
+		</territories>
+		<npc id="21016" count="3" respawnTime="25sec" /> <!-- Warlike Tyrant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio42_1924_01" minZ="-3828" maxZ="-2228">
+				<node x="-15180" y="205748" />
+				<node x="-13772" y="203620" />
+				<node x="-11052" y="201872" />
+				<node x="-7852" y="203940" />
+				<node x="-12504" y="208884" />
+			</territory>
+		</territories>
+		<npc id="20059" count="1" respawnTime="20sec" /> <!-- Monster Eye Patrol -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio42_1924_03" minZ="-3780" maxZ="-2580">
+				<node x="-5749" y="197993" />
+				<node x="-4285" y="199373" />
+				<node x="-5944" y="201128" />
+				<node x="-8460" y="199936" />
+			</territory>
+		</territories>
+		<npc id="20059" count="1" respawnTime="20sec" /> <!-- Monster Eye Patrol -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_05" minZ="-3987" maxZ="-3847">
+				<node x="-27322" y="193433" />
+				<node x="-27163" y="193670" />
+				<node x="-27229" y="193921" />
+				<node x="-27436" y="193961" />
+				<node x="-27624" y="193623" />
+				<node x="-27564" y="193470" />
+			</territory>
+		</territories>
+		<npc id="21265" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+		<npc id="21266" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_06" minZ="-3981" maxZ="-3841">
+				<node x="-27594" y="192935" />
+				<node x="-27449" y="192977" />
+				<node x="-27333" y="193417" />
+				<node x="-27563" y="193453" />
+				<node x="-27697" y="193091" />
+			</territory>
+		</territories>
+		<npc id="21265" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_09" minZ="-3981" maxZ="-3841">
+				<node x="-27926" y="191635" />
+				<node x="-27718" y="191910" />
+				<node x="-27882" y="191979" />
+				<node x="-28095" y="191698" />
+			</territory>
+		</territories>
+		<npc id="21265" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_10" minZ="-3978" maxZ="-3838">
+				<node x="-27884" y="191461" />
+				<node x="-27918" y="191609" />
+				<node x="-28104" y="191676" />
+				<node x="-28275" y="191536" />
+				<node x="-28244" y="191305" />
+				<node x="-28057" y="191281" />
+			</territory>
+		</territories>
+		<npc id="21267" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_13" minZ="-3981" maxZ="-3841">
+				<node x="-28355" y="190580" />
+				<node x="-28344" y="190742" />
+				<node x="-28996" y="190616" />
+				<node x="-28906" y="190446" />
+			</territory>
+		</territories>
+		<npc id="21266" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_14" minZ="-3981" maxZ="-3841">
+				<node x="-28928" y="190431" />
+				<node x="-29013" y="190603" />
+				<node x="-29744" y="190264" />
+				<node x="-29658" y="190108" />
+			</territory>
+		</territories>
+		<npc id="21265" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_16" minZ="-3981" maxZ="-3841">
+				<node x="-29933" y="189583" />
+				<node x="-30092" y="189639" />
+				<node x="-30442" y="189268" />
+				<node x="-30245" y="188899" />
+				<node x="-29839" y="189230" />
+			</territory>
+		</territories>
+		<npc id="21265" count="2" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_18" minZ="-3981" maxZ="-3841">
+				<node x="-30464" y="188608" />
+				<node x="-30639" y="188715" />
+				<node x="-31042" y="188451" />
+				<node x="-30909" y="188307" />
+			</territory>
+		</territories>
+		<npc id="21266" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_21" minZ="-3981" maxZ="-3841">
+				<node x="-29891" y="190889" />
+				<node x="-29812" y="191128" />
+				<node x="-29969" y="191254" />
+				<node x="-30068" y="190985" />
+			</territory>
+		</territories>
+		<npc id="21267" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_27" minZ="-3979" maxZ="-3839">
+				<node x="-28574" y="192347" />
+				<node x="-28415" y="192485" />
+				<node x="-28678" y="193254" />
+				<node x="-28875" y="193215" />
+			</territory>
+		</territories>
+		<npc id="21266" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio44_1923_31" minZ="-3987" maxZ="-3847">
+				<node x="-27845" y="194373" />
+				<node x="-27526" y="194420" />
+				<node x="-27453" y="194575" />
+				<node x="-27885" y="194557" />
+			</territory>
+		</territories>
+		<npc id="21267" count="1" respawnTime="70sec" respawnRandom="15sec" /> <!-- Cave Ant Larva -->
+	</spawn>
+	<spawn name="Wastelands">
+		<group>
+			<npc id="20070" x="-21545" y="199381" z="-4160" heading="44123" respawnTime="60sec" /> <!-- Lesser Basilisk -->
+			<npc id="30436" x="-16832" y="210256" z="-3664" heading="55000" respawnTime="60sec" /> <!-- Sarien -->
+			<npc id="30437" x="-17312" y="208976" z="-3664" heading="3000" respawnTime="60sec" /> <!-- Rolento -->
+			<npc id="30730" x="-17305" y="209742" z="-3664" heading="61440" respawnTime="60sec" /> <!-- Jax -->
+			<npc id="30981" x="-18960" y="209834" z="-3648" respawnTime="60sec" /> <!-- Dark Judge -->
+			<npc id="32293" x="-16745" y="209719" z="-3664" heading="51120" respawnTime="60sec" /> <!-- Jirrone -->
+			<npc id="33088" x="-16370" y="208925" z="-3656" respawnTime="60sec" /> <!-- Teleport Device -->
+			<npc id="33179" x="-16292" y="208788" z="-3656" heading="27076" respawnTime="60sec" /> <!-- Fred -->
+			<npc id="33433" x="-16856" y="208492" z="-3648" heading="55900" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-16836" y="208448" z="-3648" heading="7656" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-16815" y="207717" z="-3648" heading="16016" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-16768" y="208384" z="-3640" heading="16932" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-16869" y="207802" z="-3640" heading="57716" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-16816" y="207775" z="-3648" heading="41220" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-15744" y="208640" z="-3664" heading="9472" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-15651" y="208677" z="-3664" heading="31988" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-15544" y="208880" z="-3664" heading="10852" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-15784" y="208676" z="-3664" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-15552" y="208988" z="-3664" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-15488" y="208896" z="-3664" heading="21912" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33433" x="-15488" y="209024" z="-3664" heading="43904" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33434" x="-16226" y="208095" z="-3664" heading="8168" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33434" x="-16316" y="209652" z="-3664" heading="12772" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16179" y="208154" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16114" y="208116" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16056" y="208224" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16118" y="208256" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16152" y="208200" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16089" y="208164" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16244" y="208187" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16188" y="208288" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16213" y="208234" z="-3664" heading="43192" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16399" y="209787" z="-3664" heading="49340" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16163" y="209698" z="-3664" heading="41876" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16211" y="209726" z="-3664" heading="44816" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16273" y="209746" z="-3664" heading="45472" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33437" x="-16331" y="209769" z="-3664" heading="46664" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="19140" x="-29972" y="186905" z="-3936" heading="54496" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-29865" y="186932" z="-3928" heading="11708" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-29508" y="186754" z="-3920" heading="44828" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-29466" y="186942" z="-3920" heading="24580" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-25938" y="183538" z="-3600" heading="57172" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-25672" y="183120" z="-3592" heading="10132" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-26101" y="183377" z="-3600" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="20072" x="-29537" y="195863" z="-3672" heading="39538" respawnTime="60sec" /> <!-- Basilisk -->
+			<npc id="20072" x="-18529" y="195578" z="-4208" heading="9881" respawnTime="60sec" /> <!-- Basilisk -->
+			<npc id="20087" x="-16339" y="181338" z="-5472" heading="20401" respawnTime="60sec" /> <!-- Ant Soldier -->
+			<npc id="20088" x="-16145" y="181171" z="-5408" heading="23840" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
+			<npc id="20192" x="-18460" y="196497" z="-4208" heading="9881" respawnTime="60sec" /> <!-- Tyrant -->
+			<npc id="21266" x="-27735" y="194373" z="-3944" respawnTime="70sec" /> <!-- Cave Ant Larva -->
+			<npc id="21267" x="-27433" y="193734" z="-3944" heading="41813" respawnTime="70sec" /> <!-- Cave Ant Larva -->
+			<npc id="21267" x="-29021" y="191910" z="-3842" respawnTime="70sec" /> <!-- Cave Ant Larva -->
+			<npc id="21267" x="-28382" y="192961" z="-3842" respawnTime="70sec" /> <!-- Cave Ant Larva -->
+			<npc id="21265" x="-29021" y="191554" z="-3944" respawnTime="70sec" /> <!-- Cave Ant Larva -->
+			<npc id="21265" x="-28685" y="192427" z="-3842" respawnTime="70sec" /> <!-- Cave Ant Larva -->
+			<npc id="21266" x="-27578" y="194579" z="-3944" respawnTime="70sec" /> <!-- Cave Ant Larva -->
+			<npc id="21266" x="-29966" y="190638" z="-3944" heading="2059" respawnTime="70sec" /> <!-- Cave Ant Larva -->
+			<npc id="23026" x="-17674" y="196273" z="-4192" heading="9881" respawnTime="60sec" /> <!-- Sahara -->
+			<npc id="27459" x="-25703" y="183431" z="-3600" heading="28819" respawnTime="60sec" /> <!-- Regenerated Kanilov -->
+			<npc id="27460" x="-29554" y="186990" z="-3928" heading="29156" respawnTime="60sec" /> <!-- Regenerated Poslof -->
+			<npc id="30612" x="-16895" y="194229" z="-4208" heading="11000" respawnTime="60sec" /> <!-- Casian -->
+			<npc id="32368" x="-21982" y="186630" z="-4016" respawnTime="60sec" /> <!-- Weathered Rock -->
+			<npc id="33073" x="-24992" y="188648" z="-3976" respawnTime="60sec" /> <!-- Teleport Device -->
+			<npc id="33516" x="-25882" y="183251" z="-3592" heading="61588" respawnTime="60sec" /> <!-- Joel -->
+			<npc id="33517" x="-29650" y="186897" z="-3936" heading="61926" respawnTime="60sec" /> <!-- Schuazen -->
+			<npc id="33524" x="-24595" y="188784" z="-3944" heading="35500" respawnTime="60sec" /> <!-- Renfad -->
+			<npc id="19140" x="-36014" y="191918" z="-3640" heading="22128" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-36767" y="192314" z="-3616" heading="58316" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-35936" y="191742" z="-3640" heading="46468" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-37289" y="191625" z="-3616" heading="2856" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-37061" y="191362" z="-3616" heading="6296" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="19140" x="-36910" y="192418" z="-3608" heading="49984" respawnTime="60sec" /> <!-- Antharas Decoration 5 -->
+			<npc id="27453" x="-36518" y="191503" z="-3632" heading="12534" respawnTime="60sec" /> <!-- Sakum -->
+			<npc id="33518" x="-37093" y="192069" z="-3592" heading="2697" respawnTime="60sec" /> <!-- Selon -->
+			<npc id="33435" x="-15191" y="209983" z="-3660" heading="-24416" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33435" x="-16354" y="208414" z="-3652" heading="-19348" respawnTime="60sec" /> <!-- Guard -->
+		</group>
+	</spawn>
+</list>

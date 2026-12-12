@@ -29,26 +29,55 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the effects for the {@code SayhaGraceSupport} skill.<br>
+ * This class manages how the support buff interacts with players and creatures.
  * @author Mode
  */
 public class SayhaGraceSupport extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of {@code SayhaGraceSupport}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public SayhaGraceSupport(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * It returns {@code true} only if the target is a valid {@code Player}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return (effected != null) && effected.isPlayer();
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of the skill to a target.<br>
+	 * This method calculates and sets a random duration for the {@code SayhaGraceSupport} buff.<br>
+	 * The duration is determined based on a random percentage check.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item involved in the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

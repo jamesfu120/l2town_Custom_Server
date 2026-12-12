@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * D0 0F 00 5A 00 77 00 65 00 72 00 67 00 00 00
+ * Handles the client request to remove a player from an MPCC.<br>
+ * This packet is used by the game client to initiate an ousting action.
  * @author -Wooden-, JankisLT
  */
 public class RequestExOustFromMPCC extends ClientPacket
@@ -59,16 +60,17 @@ public class RequestExOustFromMPCC extends ClientPacket
 				return;
 			}
 			
-			target.getParty().getCommandChannel().removeParty(target.getParty());
+			final Party targetParty = target.getParty();
+			targetParty.getCommandChannel().removeParty(targetParty);
 			
 			SystemMessage sm = new SystemMessage(SystemMessageId.YOU_WERE_DISMISSED_FROM_THE_COMMAND_CHANNEL);
-			target.getParty().broadcastPacket(sm);
+			targetParty.broadcastPacket(sm);
 			
 			// Check if CC has not been canceled.
 			if (party.isInCommandChannel())
 			{
 				sm = new SystemMessage(SystemMessageId.C1_S_PARTY_HAS_BEEN_DISMISSED_FROM_THE_COMMAND_CHANNEL);
-				sm.addString(target.getParty().getLeader().getName());
+				sm.addString(targetParty.getLeader().getName());
 				party.getCommandChannel().broadcastPacket(sm);
 			}
 		}

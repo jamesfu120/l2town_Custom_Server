@@ -28,15 +28,19 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.ArmorType;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
+import org.l2jmobius.gameserver.entity.item.type.ItemType;
 import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents a stone used to modify the visual appearance of an entity.<br>
+ * It stores data regarding which {@code BodyPart} is affected and what specific changes are applied.
  * @author UnAfraid, JankisLT
  */
 public class AppearanceStone
@@ -57,6 +61,12 @@ public class AppearanceStone
 	private Set<Race> _racesNot;
 	private Set<AppearanceHolder> _allVisualIds;
 	
+	/**
+	 * Creates a new {@code AppearanceStone} instance using the provided data.<br>
+	 * This constructor initializes all stone properties from a {@code StatSet}.<br>
+	 * It handles default values for types, costs, and life times.
+	 * @param set The {@code StatSet} containing the configuration data.
+	 */
 	public AppearanceStone(StatSet set)
 	{
 		_id = set.getInt("id");
@@ -87,7 +97,7 @@ public class AppearanceStone
 				case ALL:
 				{
 					addCrystalType(CrystalType.NONE);
-					// fallthrough
+					// Fallthrough.
 				}
 				case WEAPON:
 				case ARMOR:
@@ -99,6 +109,7 @@ public class AppearanceStone
 							addCrystalType(cryType);
 						}
 					}
+					break;
 				}
 			}
 		}
@@ -126,51 +137,94 @@ public class AppearanceStone
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code AppearanceStone}.
+	 * @return The {@code int} ID of the stone.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the unique visual identifier for this appearance stone.<br>
+	 * This value is used to identify how the item looks in the game world.
+	 * @return The {@code int} value of the visual ID.
+	 */
 	public int getVisualId()
 	{
 		return _visualId;
 	}
 	
+	/**
+	 * Retrieves the cost of this {@code AppearanceStone}.
+	 * @return The cost as an {@code int}.
+	 */
 	public int getCost()
 	{
 		return _cost;
 	}
 	
+	/**
+	 * Retrieves the total duration of the appearance effect.<br>
+	 * The value is returned in milliseconds.
+	 * @return the life time as a {@code long}.
+	 */
 	public long getLifeTime()
 	{
 		return _lifeTime;
 	}
 	
+	/**
+	 * Retrieves the appearance type of this stone.
+	 * @return the {@code AppearanceType} associated with this stone.
+	 */
 	public AppearanceType getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the weapon type associated with this appearance stone.
+	 * @return the {@code WeaponType} of the stone.
+	 */
 	public WeaponType getWeaponType()
 	{
 		return _weaponType;
 	}
 	
+	/**
+	 * Retrieves the armor type associated with this appearance stone.
+	 * @return the {@code ArmorType} of the stone.
+	 */
 	public ArmorType getArmorType()
 	{
 		return _armorType;
 	}
 	
+	/**
+	 * Retrieves the hand type associated with this appearance stone.
+	 * @return the {@code AppearanceHandType} of the stone.
+	 */
 	public AppearanceHandType getHandType()
 	{
 		return _handType;
 	}
 	
+	/**
+	 * Retrieves the magic type associated with this appearance stone.
+	 * @return the {@code AppearanceMagicType} of the stone.
+	 */
 	public AppearanceMagicType getMagicType()
 	{
 		return _magicType;
 	}
 	
+	/**
+	 * Adds a new {@code CrystalType} to the set of allowed crystal types.<br>
+	 * This method initializes the internal set if it is currently {@code null}.
+	 * @param type The {@code CrystalType} to add to this appearance stone.
+	 */
 	public void addCrystalType(CrystalType type)
 	{
 		if (_crystalTypes == null)
@@ -181,11 +235,21 @@ public class AppearanceStone
 		_crystalTypes.add(type);
 	}
 	
+	/**
+	 * Retrieves the set of crystal types associated with this stone.<br>
+	 * Returns an empty {@code Set} if no types are defined.
+	 * @return a {@code Set} of {@code CrystalType} objects.
+	 */
 	public Set<CrystalType> getCrystalTypes()
 	{
 		return _crystalTypes != null ? _crystalTypes : Collections.emptySet();
 	}
 	
+	/**
+	 * Adds a new target type to the collection of valid targets.<br>
+	 * This method ensures that the {@code _targetTypes} set is initialized before adding.
+	 * @param type The {@code AppearanceTargetType} to add.
+	 */
 	public void addTargetType(AppearanceTargetType type)
 	{
 		if (_targetTypes == null)
@@ -196,11 +260,21 @@ public class AppearanceStone
 		_targetTypes.add(type);
 	}
 	
+	/**
+	 * Retrieves the set of target types associated with this stone.<br>
+	 * Returns an empty {@code Set} if no target types are defined.
+	 * @return a {@code Set} of {@code AppearanceTargetType} values.
+	 */
 	public Set<AppearanceTargetType> getTargetTypes()
 	{
 		return _targetTypes != null ? _targetTypes : Collections.emptySet();
 	}
 	
+	/**
+	 * Adds a specific body part to the set of allowed parts.<br>
+	 * This method ensures that the {@code _bodyParts} collection is initialized before adding.
+	 * @param bodyPart The {@code BodyPart} to be added.
+	 */
 	public void addBodyPart(BodyPart bodyPart)
 	{
 		if (_bodyParts == null)
@@ -211,6 +285,11 @@ public class AppearanceStone
 		_bodyParts.add(bodyPart);
 	}
 	
+	/**
+	 * Adds a new visual identifier to the collection.<br>
+	 * This method ensures that the {@code _allVisualIds} set is initialized before adding.
+	 * @param appearanceHolder The {@code AppearanceHolder} object to add.
+	 */
 	public void addVisualId(AppearanceHolder appearanceHolder)
 	{
 		if (_allVisualIds == null)
@@ -221,16 +300,31 @@ public class AppearanceStone
 		_allVisualIds.add(appearanceHolder);
 	}
 	
+	/**
+	 * Retrieves the set of visual identifiers associated with this stone.<br>
+	 * Returns an empty {@code Set} if no visual IDs are present.
+	 * @return a {@code Set} of {@code AppearanceHolder} objects.
+	 */
 	public Set<AppearanceHolder> getVisualIds()
 	{
 		return _allVisualIds != null ? _allVisualIds : Collections.emptySet();
 	}
 	
+	/**
+	 * Retrieves the set of body parts associated with this appearance stone.<br>
+	 * Returns an empty {@code Set} if no body parts are defined.
+	 * @return a {@code Set} of {@code BodyPart} objects.
+	 */
 	public Set<BodyPart> getBodyParts()
 	{
 		return _bodyParts != null ? _bodyParts : Collections.emptySet();
 	}
 	
+	/**
+	 * Adds a specific race to the allowed list.<br>
+	 * This method updates the internal set of {@code Race} types.
+	 * @param race The {@code Race} to add to the collection.
+	 */
 	public void addRace(Race race)
 	{
 		if (_races == null)
@@ -241,11 +335,21 @@ public class AppearanceStone
 		_races.add(race);
 	}
 	
+	/**
+	 * Retrieves the set of races associated with this appearance stone.<br>
+	 * Returns an empty {@code Set} if no races are defined.
+	 * @return a {@code Set} of {@code Race} objects.
+	 */
 	public Set<Race> getRaces()
 	{
 		return _races != null ? _races : Collections.emptySet();
 	}
 	
+	/**
+	 * Adds a race to the exclusion list.<br>
+	 * This prevents the appearance from being applied to specific races.
+	 * @param race The {@code Race} type to exclude.
+	 */
 	public void addRaceNot(Race race)
 	{
 		if (_racesNot == null)
@@ -256,15 +360,23 @@ public class AppearanceStone
 		_racesNot.add(race);
 	}
 	
+	/**
+	 * Retrieves the set of races that are excluded from this appearance.<br>
+	 * Returns an empty {@code Set} if no races are excluded.
+	 * @return a {@code Set} of {@code Race} types that are not allowed.
+	 */
 	public Set<Race> getRacesNot()
 	{
 		return _racesNot != null ? _racesNot : Collections.emptySet();
 	}
 	
 	/**
-	 * @param player the actor requesting to use this appearance.
-	 * @param targetItem the item to be modified with this appearance.
-	 * @return {@code true} if the item is valid for appearance change, {@code false} otherwise.
+	 * Validates if a {@code Player} can apply this appearance to a specific {@code Item}.<br>
+	 * It checks various requirements such as item type, race restrictions, and body parts.<br>
+	 * If any condition fails, it sends an appropriate system message to the player.
+	 * @param player The player attempting to modify the item.
+	 * @param targetItem The item being checked for appearance compatibility.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
 	 */
 	public boolean checkConditions(Player player, Item targetItem)
 	{
@@ -294,13 +406,19 @@ public class AppearanceStone
 					return false;
 				}
 				
-				if ((targetItem.isWeapon() && !getTargetTypes().contains(AppearanceTargetType.WEAPON)) || (targetItem.isArmor() && !getTargetTypes().contains(AppearanceTargetType.ARMOR) && !((targetItem.getTemplate().getBodyPart() == BodyPart.HAIR) || (targetItem.getTemplate().getBodyPart() == BodyPart.HAIR2) || (targetItem.getTemplate().getBodyPart() == BodyPart.HAIRALL))) || (targetItem.isEtcItem() && !getTargetTypes().contains(AppearanceTargetType.ACCESSORY)))
+				final boolean isWeapon = targetItem.isWeapon();
+				final boolean isArmor = targetItem.isArmor();
+				final boolean isEtcItem = targetItem.isEtcItem();
+				final BodyPart bodyPart = targetItem.getTemplate().getBodyPart();
+				final boolean isHair = (bodyPart == BodyPart.HAIR) || (bodyPart == BodyPart.HAIR2) || (bodyPart == BodyPart.HAIRALL);
+				
+				if ((isWeapon && !getTargetTypes().contains(AppearanceTargetType.WEAPON)) || (isArmor && !getTargetTypes().contains(AppearanceTargetType.ARMOR) && !isHair) || (isEtcItem && !getTargetTypes().contains(AppearanceTargetType.ACCESSORY)))
 				{
 					player.sendPacket(SystemMessageId.THIS_ITEM_DOES_NOT_MEET_REQUIREMENTS);
 					return false;
 				}
 				
-				if (((targetItem.getTemplate().getBodyPart() == BodyPart.HAIR) || (targetItem.getTemplate().getBodyPart() == BodyPart.HAIR2) || (targetItem.getTemplate().getBodyPart() == BodyPart.HAIRALL)) && !getTargetTypes().contains(AppearanceTargetType.ACCESSORY))
+				if (isHair && !getTargetTypes().contains(AppearanceTargetType.ACCESSORY))
 				{
 					player.sendPacket(SystemMessageId.THIS_ITEM_DOES_NOT_MEET_REQUIREMENTS);
 					return false;
@@ -399,14 +517,16 @@ public class AppearanceStone
 		
 		if (_weaponType != WeaponType.NONE)
 		{
-			if (!targetItem.isWeapon() || (targetItem.getItemType() != _weaponType))
+			final boolean isWeapon = targetItem.isWeapon();
+			final ItemType itemType = targetItem.getItemType();
+			if (!isWeapon || (itemType != _weaponType))
 			{
 				if (_weaponType != WeaponType.CROSSBOW)
 				{
 					player.sendPacket(SystemMessageId.THIS_ITEM_CANNOT_BE_USED_AS_AN_APPEARANCE_WEAPON);
 					return false;
 				}
-				else if ((targetItem.getItemType() != WeaponType.CROSSBOW) && (targetItem.getItemType() != WeaponType.TWOHANDCROSSBOW))
+				else if ((itemType != WeaponType.CROSSBOW) && (itemType != WeaponType.TWOHANDCROSSBOW))
 				{
 					player.sendPacket(SystemMessageId.THIS_ITEM_CANNOT_BE_USED_AS_AN_APPEARANCE_WEAPON);
 					return false;
@@ -484,24 +604,38 @@ public class AppearanceStone
 		return true;
 	}
 	
+	/**
+	 * Finds a matching {@code AppearanceHolder} for the given {@code Item}.<br>
+	 * This method checks if the item matches the requirements of any visual IDs.<br>
+	 * It validates body parts, weapon types, hand types, and magic properties.
+	 * @param targetItem The {@code Item} to check for a visual change.
+	 * @return The first matching {@code AppearanceHolder} or {@code null} if no match is found.
+	 */
 	public AppearanceHolder findVisualChange(Item targetItem)
 	{
+		final ItemTemplate targetTemplate = targetItem.getTemplate();
+		final BodyPart targetBodyPart = targetTemplate.getBodyPart();
+		final boolean targetIsArmor = targetItem.isArmor();
+		final boolean targetIsWeapon = targetItem.isWeapon();
+		final ItemType targetItemType = targetItem.getItemType();
 		for (AppearanceHolder holder : _allVisualIds)
 		{
-			if (targetItem.isArmor() && (holder.getBodyPart() != BodyPart.NONE) && (targetItem.getTemplate().getBodyPart() != holder.getBodyPart()))
+			final BodyPart holderBodyPart = holder.getBodyPart();
+			if (targetIsArmor && (holderBodyPart != BodyPart.NONE) && (targetBodyPart != holderBodyPart))
 			{
 				continue;
 			}
 			
-			if (holder.getWeaponType() != WeaponType.NONE)
+			final WeaponType holderWeaponType = holder.getWeaponType();
+			if (holderWeaponType != WeaponType.NONE)
 			{
-				if (!targetItem.isWeapon() || (targetItem.getItemType() != holder.getWeaponType()))
+				if (!targetIsWeapon || (targetItemType != holderWeaponType))
 				{
-					if (holder.getWeaponType() != WeaponType.CROSSBOW)
+					if (holderWeaponType != WeaponType.CROSSBOW)
 					{
 						continue;
 					}
-					else if ((targetItem.getItemType() != WeaponType.CROSSBOW) && (targetItem.getItemType() != WeaponType.TWOHANDCROSSBOW))
+					else if ((targetItemType != WeaponType.CROSSBOW) && (targetItemType != WeaponType.TWOHANDCROSSBOW))
 					{
 						continue;
 					}
@@ -511,7 +645,7 @@ public class AppearanceStone
 				{
 					case ONE_HANDED:
 					{
-						if (targetItem.getTemplate().getBodyPart() != BodyPart.R_HAND)
+						if (targetBodyPart != BodyPart.R_HAND)
 						{
 							continue;
 						}
@@ -519,7 +653,7 @@ public class AppearanceStone
 					}
 					case TWO_HANDED:
 					{
-						if (targetItem.getTemplate().getBodyPart() != BodyPart.LR_HAND)
+						if (targetBodyPart != BodyPart.LR_HAND)
 						{
 							continue;
 						}
@@ -531,7 +665,7 @@ public class AppearanceStone
 				{
 					case MAGICAL:
 					{
-						if (!targetItem.getTemplate().isMagicWeapon())
+						if (!targetTemplate.isMagicWeapon())
 						{
 							continue;
 						}
@@ -539,21 +673,23 @@ public class AppearanceStone
 					}
 					case PHYISICAL:
 					{
-						if (targetItem.getTemplate().isMagicWeapon())
+						if (targetTemplate.isMagicWeapon())
 						{
 							continue;
 						}
+						break;
 					}
 				}
 			}
 			
-			if (holder.getArmorType() != ArmorType.NONE)
+			final ArmorType holderArmorType = holder.getArmorType();
+			if (holderArmorType != ArmorType.NONE)
 			{
-				switch (holder.getArmorType())
+				switch (holderArmorType)
 				{
 					case SHIELD:
 					{
-						if (!targetItem.isArmor() || (targetItem.getItemType() != ArmorType.SHIELD))
+						if (!targetIsArmor || (targetItemType != ArmorType.SHIELD))
 						{
 							continue;
 						}
@@ -561,10 +697,11 @@ public class AppearanceStone
 					}
 					case SIGIL:
 					{
-						if (!targetItem.isArmor() || (targetItem.getItemType() != ArmorType.SIGIL))
+						if (!targetIsArmor || (targetItemType != ArmorType.SIGIL))
 						{
 							continue;
 						}
+						break;
 					}
 				}
 			}

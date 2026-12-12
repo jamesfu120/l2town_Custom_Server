@@ -49,6 +49,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.IllegalActionPunishmen
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Couple;
 import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -60,6 +61,7 @@ import org.l2jmobius.gameserver.managers.CoupleManager;
 import org.l2jmobius.gameserver.managers.DimensionalRiftManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
+import org.l2jmobius.gameserver.managers.PinSecurityManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.managers.ServerRestartManager;
 import org.l2jmobius.gameserver.managers.SiegeManager;
@@ -73,6 +75,7 @@ import org.l2jmobius.gameserver.mechanics.siege.clanhalls.SiegableHall;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.variables.AccountVariables;
+import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.ConnectionState;
 import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -105,6 +108,11 @@ import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
+/**
+ * Handles the packet sent by a client when it enters the game world.<br>
+ * This class processes the initial synchronization and data loading for a player joining the server.<br>
+ * It ensures that all necessary world information is correctly initialized for the {@code Player}.
+ */
 public class EnterWorld extends ClientPacket
 {
 	private static final Map<String, ClientHardwareInfoHolder> TRACE_HWINFO = new ConcurrentHashMap<>();
@@ -131,17 +139,16 @@ public class EnterWorld extends ClientPacket
 		player.sendPacket(new UserInfo(player));
 		
 		// Restore to instanced area if enabled.
+		final PlayerVariables vars = player.getVariables();
 		if (GeneralConfig.RESTORE_PLAYER_INSTANCE)
 		{
-			player.setInstanceId(InstanceManager.getInstance().getPlayer(player.getObjectId()));
-		}
-		else
-		{
-			final int instanceId = InstanceManager.getInstance().getPlayer(player.getObjectId());
-			if (instanceId > 0)
+			final Instance instance = InstanceManager.getInstance().getPlayerInstance(player, false);
+			if ((instance != null) && (instance.getId() == vars.getInt(PlayerVariables.INSTANCE_RESTORE, 0)))
 			{
-				InstanceManager.getInstance().getInstance(instanceId).removePlayer(player.getObjectId());
+				player.setInstance(instance);
 			}
+			
+			vars.remove(PlayerVariables.INSTANCE_RESTORE);
 		}
 		
 		if (!player.isGM())
@@ -337,7 +344,7 @@ public class EnterWorld extends ClientPacket
 		player.sendPacket(new FriendList(player));
 		SystemMessage sm = new SystemMessage(SystemMessageId.S1_FRIEND_HAS_LOGGED_IN);
 		sm.addString(player.getName());
-		for (int id : player.getFriendList())
+		for (int id : player.getFriends().getIds())
 		{
 			final WorldObject obj = World.findObject(id);
 			if (obj != null)
@@ -575,6 +582,7 @@ public class EnterWorld extends ClientPacket
 		
 		// EnterWorld has finished.
 		player.setEnteredWorld();
+		PinSecurityManager.getInstance().onEnterWorld(player);
 		
 		// Wedding checks.
 		if (WeddingConfig.ALLOW_WEDDING)
@@ -619,6 +627,12 @@ public class EnterWorld extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Sends a notification to all online members of a player's clan.<br>
+	 * This method checks if the {@code Player} belongs to a clan.<br>
+	 * It updates the member list and broadcasts a login message.
+	 * @param player The {@code Player} who just logged into the game.
+	 */
 	private void notifyClanMembers(Player player)
 	{
 		final Clan clan = player.getClan();
@@ -633,6 +647,12 @@ public class EnterWorld extends ClientPacket
 		}
 	}
 	
+	/**
+	 * This method handles the tutorial logic for a specific quest.<br>
+	 * It checks if the {@code Player} has an active quest state for the tutorial.<br>
+	 * If the quest exists, it triggers the next event for that player.
+	 * @param player The {@code Player} object to check and update.
+	 */
 	private void loadTutorial(Player player)
 	{
 		final QuestState qs = player.getQuestState("Q00255_Tutorial");

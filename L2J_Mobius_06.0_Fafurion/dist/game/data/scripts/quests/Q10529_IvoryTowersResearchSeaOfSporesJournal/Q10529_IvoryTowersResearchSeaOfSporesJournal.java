@@ -95,6 +95,11 @@ public final class Q10529_IvoryTowersResearchSeaOfSporesJournal extends Quest
 		{
 			case "quest_accept":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = "disciple_bacon_q10529_05.htm";
 				break;

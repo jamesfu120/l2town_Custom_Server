@@ -21,7 +21,9 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionInventory.
+ * This class handles conditions related to an actor's inventory.<br>
+ * It provides a base for checking if specific items are present or missing.<br>
+ * Use {@code ConditionInventory} to implement requirements based on item ownership.
  * @author mkizub
  */
 public abstract class ConditionInventory extends Condition
@@ -29,8 +31,9 @@ public abstract class ConditionInventory extends Condition
 	protected final int _slot;
 	
 	/**
-	 * Instantiates a new condition inventory.
-	 * @param slot the slot
+	 * Creates a new instance of {@code ConditionInventory}.<br>
+	 * This constructor sets the specific inventory slot for the condition.
+	 * @param slot The index of the inventory slot.
 	 */
 	public ConditionInventory(int slot)
 	{

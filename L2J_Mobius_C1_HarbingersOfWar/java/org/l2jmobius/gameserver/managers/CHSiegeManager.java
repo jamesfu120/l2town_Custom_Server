@@ -37,6 +37,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and lifecycle of Clan Hall sieges.<br>
+ * It handles interactions between {@code Clan} entities and {@code SiegableHall} objects.<br>
+ * This manager ensures that siege mechanics are correctly synchronized across the server.
  * @author BiggBoss
  */
 public class CHSiegeManager
@@ -46,11 +49,20 @@ public class CHSiegeManager
 	
 	private final Map<Integer, SiegableHall> _siegableHalls = new HashMap<>();
 	
+	/**
+	 * Initializes the {@code CHSiegeManager} instance.<br>
+	 * This constructor triggers the loading of clan halls from the database.
+	 */
 	protected CHSiegeManager()
 	{
 		loadClanHalls();
 	}
 	
+	/**
+	 * Loads all conquerable clan halls from the database.<br>
+	 * Clears the existing {@code _siegableHalls} map before loading new data.<br>
+	 * Populates the {@code ClanHallTable} with each loaded hall.
+	 */
 	private void loadClanHalls()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -73,7 +85,7 @@ public class CHSiegeManager
 				set.set("scheduleConfig", rs.getString("schedule_config"));
 				final SiegableHall hall = new SiegableHall(set);
 				_siegableHalls.put(id, hall);
-				ClanHallTable.addClanHall(hall);
+				ClanHallTable.getInstance().addClanHall(hall);
 			}
 			
 			LOGGER.info(getClass().getSimpleName() + ": Loaded " + _siegableHalls.size() + " conquerable clan halls.");
@@ -84,21 +96,48 @@ public class CHSiegeManager
 		}
 	}
 	
+	/**
+	 * Retrieves all halls that can be conquered.<br>
+	 * This method returns the internal collection of {@code SiegableHall} objects.
+	 * @return A {@code Map} where the key is the hall ID and the value is the {@code SiegableHall} object.
+	 */
 	public Map<Integer, SiegableHall> getConquerableHalls()
 	{
 		return _siegableHalls;
 	}
 	
+	/**
+	 * Retrieves a {@code SiegableHall} based on the provided ID.<br>
+	 * This method looks up the hall in the internal map.<br>
+	 * It returns {@code null} if no hall is found.
+	 * @param clanHall The unique identifier of the clan hall.
+	 * @return The corresponding {@code SiegableHall} object or {@code null}.
+	 */
 	public SiegableHall getSiegableHall(int clanHall)
 	{
 		return _siegableHalls.get(clanHall);
 	}
 	
+	/**
+	 * Finds the {@code SiegableHall} closest to a specific {@code Creature}.<br>
+	 * It searches within a default distance of 10000 units.
+	 * @param creature The {@code Creature} used to determine the search location.
+	 * @return The nearest {@code SiegableHall} or {@code null} if none are found.
+	 */
 	public SiegableHall getNearbyClanHall(Creature creature)
 	{
 		return getNearbyClanHall(creature.getX(), creature.getY(), 10000);
 	}
 	
+	/**
+	 * Finds a {@code SiegableHall} near the specified coordinates.<br>
+	 * It checks all registered halls to see if they are within the given range.<br>
+	 * Returns the first hall found that matches the criteria.
+	 * @param x The x-coordinate of the search center.
+	 * @param y The y-coordinate of the search center.
+	 * @param maxDist The maximum distance to search from the coordinates.
+	 * @return The {@code SiegableHall} object if found, or {@code null} if no hall is nearby.
+	 */
 	public SiegableHall getNearbyClanHall(int x, int y, int maxDist)
 	{
 		ClanHallZone zone = null;
@@ -114,12 +153,28 @@ public class CHSiegeManager
 		return null;
 	}
 	
+	/**
+	 * Retrieves the {@code ClanHallSiegeEngine} for a creature.<br>
+	 * It finds the nearest {@code SiegableHall} to the provided {@code Creature}.<br>
+	 * If no hall is found, it returns {@code null}.
+	 * @param creature The {@code Creature} used to locate the nearby siege.
+	 * @return The {@code ClanHallSiegeEngine} associated with the hall, or {@code null}.
+	 */
 	public ClanHallSiegeEngine getSiege(Creature creature)
 	{
 		final SiegableHall hall = getNearbyClanHall(creature);
 		return hall == null ? null : hall.getSiege();
 	}
 	
+	/**
+	 * Registers a {@code Clan} to participate in the siege of a specific {@code SiegableHall}.<br>
+	 * This method validates the clan level, registration status, and ownership rules.<br>
+	 * It sends feedback messages to the {@code Player} if any requirements are not met.<br>
+	 * If all conditions are valid, the clan is added to the attacker list of the hall.
+	 * @param clan The {@code Clan} attempting to register for the siege.
+	 * @param hall The {@code SiegableHall} that is being contested.
+	 * @param player The {@code Player} who initiated the registration request.
+	 */
 	public void registerClan(Clan clan, SiegableHall hall, Player player)
 	{
 		if (clan.getLevel() < ConquerableHallSiegeConfig.CHS_CLAN_MINLEVEL)
@@ -160,6 +215,13 @@ public class CHSiegeManager
 		}
 	}
 	
+	/**
+	 * Removes a {@code Clan} from the registration of a specific {@code SiegableHall}.<br>
+	 * This method checks if the hall is currently accepting registrations.<br>
+	 * If it is, the clan is removed from the list of attackers.
+	 * @param clan The {@code Clan} to be unregistered.
+	 * @param hall The {@code SiegableHall} associated with the registration.
+	 */
 	public void unRegisterClan(Clan clan, SiegableHall hall)
 	{
 		if (!hall.isRegistering())
@@ -170,6 +232,12 @@ public class CHSiegeManager
 		hall.removeAttacker(clan);
 	}
 	
+	/**
+	 * Checks if a specific clan is currently participating in any siege.<br>
+	 * It iterates through all active halls to see if the clan is an attacker.
+	 * @param clan The {@code Clan} object to check.
+	 * @return {@code true} if the clan is attacking, {@code false} otherwise.
+	 */
 	public boolean isClanParticipating(Clan clan)
 	{
 		for (SiegableHall hall : _siegableHalls.values())
@@ -183,6 +251,11 @@ public class CHSiegeManager
 		return false;
 	}
 	
+	/**
+	 * This method is called when the server shuts down.<br>
+	 * It saves the current attackers for all active sieges.<br>
+	 * It iterates through every {@code SiegableHall} in the manager.
+	 */
 	public void onServerShutDown()
 	{
 		for (SiegableHall hall : _siegableHalls.values())
@@ -196,6 +269,11 @@ public class CHSiegeManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code CHSiegeManager}.<br>
+	 * This provides a global access point for siege management.
+	 * @return The active {@code CHSiegeManager} instance.
+	 */
 	public static CHSiegeManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

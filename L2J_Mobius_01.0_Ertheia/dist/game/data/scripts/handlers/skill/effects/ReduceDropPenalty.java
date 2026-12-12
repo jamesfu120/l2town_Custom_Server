@@ -17,6 +17,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.ReduceDropType;
@@ -24,6 +25,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of reducing drop penalties for a {@code Creature}.<br>
+ * It modifies the loot drop logic based on specific skill mechanics.<br>
+ * It interacts with {@code Stat} values to determine the final penalty reduction.
  * @author Sdw
  */
 public class ReduceDropPenalty extends AbstractEffect
@@ -32,6 +36,12 @@ public class ReduceDropPenalty extends AbstractEffect
 	private final double _deathPenalty;
 	private final ReduceDropType _type;
 	
+	/**
+	 * Creates a new {@code ReduceDropPenalty} effect.<br>
+	 * This constructor initializes the penalty values from a provided set.<br>
+	 * It extracts experience, death penalty, and drop type data.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ReduceDropPenalty(StatSet params)
 	{
 		_exp = params.getDouble("exp", 0);
@@ -39,6 +49,12 @@ public class ReduceDropPenalty extends AbstractEffect
 		_type = params.getEnum("type", ReduceDropType.class, ReduceDropType.MOB);
 	}
 	
+	/**
+	 * Applies the reduction effects to a specific creature.<br>
+	 * This method updates stats based on the type of skill used.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being cast.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
@@ -46,30 +62,34 @@ public class ReduceDropPenalty extends AbstractEffect
 		{
 			case MOB:
 			{
-				effected.getStat().mergeMul(Stat.REDUCE_EXP_LOST_BY_MOB, (_exp / 100) + 1);
-				effected.getStat().mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_MOB, (_deathPenalty / 100) + 1);
+				final CreatureStat stat = effected.getStat();
+				stat.mergeMul(Stat.REDUCE_EXP_LOST_BY_MOB, (_exp / 100) + 1);
+				stat.mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_MOB, (_deathPenalty / 100) + 1);
 				break;
 			}
 			case PK:
 			{
-				effected.getStat().mergeMul(Stat.REDUCE_EXP_LOST_BY_PVP, (_exp / 100) + 1);
-				effected.getStat().mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_PVP, (_deathPenalty / 100) + 1);
+				final CreatureStat stat = effected.getStat();
+				stat.mergeMul(Stat.REDUCE_EXP_LOST_BY_PVP, (_exp / 100) + 1);
+				stat.mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_PVP, (_deathPenalty / 100) + 1);
 				break;
 			}
 			case RAID:
 			{
-				effected.getStat().mergeMul(Stat.REDUCE_EXP_LOST_BY_RAID, (_exp / 100) + 1);
-				effected.getStat().mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_RAID, (_deathPenalty / 100) + 1);
+				final CreatureStat stat = effected.getStat();
+				stat.mergeMul(Stat.REDUCE_EXP_LOST_BY_RAID, (_exp / 100) + 1);
+				stat.mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_RAID, (_deathPenalty / 100) + 1);
 				break;
 			}
 			case ANY:
 			{
-				effected.getStat().mergeMul(Stat.REDUCE_EXP_LOST_BY_MOB, (_exp / 100) + 1);
-				effected.getStat().mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_MOB, (_deathPenalty / 100) + 1);
-				effected.getStat().mergeMul(Stat.REDUCE_EXP_LOST_BY_PVP, (_exp / 100) + 1);
-				effected.getStat().mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_PVP, (_deathPenalty / 100) + 1);
-				effected.getStat().mergeMul(Stat.REDUCE_EXP_LOST_BY_RAID, (_exp / 100) + 1);
-				effected.getStat().mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_RAID, (_deathPenalty / 100) + 1);
+				final CreatureStat stat = effected.getStat();
+				stat.mergeMul(Stat.REDUCE_EXP_LOST_BY_MOB, (_exp / 100) + 1);
+				stat.mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_MOB, (_deathPenalty / 100) + 1);
+				stat.mergeMul(Stat.REDUCE_EXP_LOST_BY_PVP, (_exp / 100) + 1);
+				stat.mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_PVP, (_deathPenalty / 100) + 1);
+				stat.mergeMul(Stat.REDUCE_EXP_LOST_BY_RAID, (_exp / 100) + 1);
+				stat.mergeMul(Stat.REDUCE_DEATH_PENALTY_BY_RAID, (_deathPenalty / 100) + 1);
 				break;
 			}
 		}

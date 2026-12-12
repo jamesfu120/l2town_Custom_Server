@@ -41,6 +41,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import instances.BalthusKnights.AntharasNest;
 import quests.Q10554_GiftForYou.Q10554_GiftForYou;
@@ -87,7 +88,7 @@ public final class Q10555_ChargeAtAntharas extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated())
 		{
 			qs.startQuest();
 			htmltext = "stig_q10555_05.htm";
@@ -95,6 +96,20 @@ public final class Q10555_ChargeAtAntharas extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "despawn_me":
+			{
+				npc.decayMe();
+				showOnScreenMsg(params.getObject("player", Player.class), NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -192,11 +207,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.roien_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_CUTTER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case BROME:
@@ -207,11 +220,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.brome_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_SLASHER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case MION:
@@ -222,11 +233,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.mion_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_SHAPER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case TAKHUN:
@@ -237,11 +246,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.takun_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_DUALSWORD, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case TARIAH:
@@ -252,11 +259,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.taria_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_FIGHTER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case ELIAS:
@@ -267,11 +272,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_BUSTER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case ELENA:
@@ -282,11 +285,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elena_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_BUSTER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case ULTRIAN:
@@ -297,11 +298,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_STORMER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case NARITA:
@@ -312,11 +311,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.narita_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_STORMER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 						case KAYLEEN:
@@ -327,11 +324,9 @@ public final class Q10555_ChargeAtAntharas extends Quest
 							instance.broadcastPacket(new PlaySound(3, "Npcdialog1.cairin2_ep50_battle_5", 0, 0, 0, 0, 0));
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WEAPON_WILL_GIVE_YOU_POWER);
 							showOnScreenMsg(player, NpcStringId.EQUIP_AN_ANTHARAS_THROWER, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							getTimers().addTimer("despawn_me", 5000L, n ->
-							{
-								npc.decayMe();
-								showOnScreenMsg(player, NpcStringId.USE_THE_ITEM_SKILL_ANTHARAS_BREATH_ON_ANTHARAS, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							});
+							final StatSet params = new StatSet();
+							params.set("player", player);
+							startScriptTimer("despawn_me", params, 5000L, npc);
 							break;
 						}
 					}

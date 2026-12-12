@@ -76,6 +76,11 @@ public class Q10354_ResurrectedOwnerOfHall extends Quest
 			}
 			case "32892-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

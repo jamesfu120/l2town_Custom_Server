@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.auction;
 
 /**
+ * Represents the possible states of an item auction.<br>
+ * This enum is used to track whether an auction is active, completed, or failed.
  * @author Forsaiken
  */
 public enum ItemAuctionState
@@ -27,16 +29,33 @@ public enum ItemAuctionState
 	
 	private final byte _stateId;
 	
+	/**
+	 * Creates a new instance of {@code ItemAuctionState}.<br>
+	 * This constructor sets the internal ID for the auction status.
+	 * @param stateId The unique identifier for the auction state.
+	 */
 	private ItemAuctionState(byte stateId)
 	{
 		_stateId = stateId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the current auction state.<br>
+	 * This value is used to identify the status in the database.
+	 * @return The {@code byte} ID of the {@code ItemAuctionState}.
+	 */
 	public byte getStateId()
 	{
 		return _stateId;
 	}
 	
+	/**
+	 * Converts a numeric ID into its corresponding {@code ItemAuctionState}.<br>
+	 * This method searches through all available states.<br>
+	 * It returns the matching state if found.
+	 * @param stateId The byte value representing the auction state.
+	 * @return The matching {@code ItemAuctionState} or {@code null} if no match exists.
+	 */
 	public static ItemAuctionState stateForStateId(byte stateId)
 	{
 		for (ItemAuctionState state : ItemAuctionState.values())

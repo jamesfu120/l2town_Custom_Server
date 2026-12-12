@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListDelete
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.3.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to withdraw a player from their current pledge.<br>
+ * This packet initiates the process of removing a {@code Player} from a {@code Clan}.
  */
 public class RequestWithdrawalPledge extends ClientPacket
 {
@@ -69,11 +70,12 @@ public class RequestWithdrawalPledge extends ClientPacket
 		clan.removeClanMember(player.getObjectId(), System.currentTimeMillis() + (PlayerConfig.ALT_CLAN_JOIN_DAYS * 86400000)); // 24*60*60*1000 = 86400000
 		
 		final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_LEFT_THE_CLAN);
-		sm.addString(player.getName());
+		final String name = player.getName();
+		sm.addString(name);
 		clan.broadcastToOnlineMembers(sm);
 		
 		// Remove the Player From the Member list.
-		clan.broadcastToOnlineMembers(new PledgeShowMemberListDelete(player.getName()));
+		clan.broadcastToOnlineMembers(new PledgeShowMemberListDelete(name));
 		clan.broadcastToOnlineMembers(new ExPledgeCount(clan));
 		player.sendPacket(SystemMessageId.YOU_HAVE_LEFT_THE_CLAN);
 		player.sendPacket(SystemMessageId.YOU_CANNOT_JOIN_ANOTHER_CLAN_FOR_24_H_AFTER_LEAVING_THE_PREVIOUS_ONE);

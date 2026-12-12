@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Request from the Farm Owner (259)
+ */
 public class Q00259_RequestFromTheFarmOwner extends Quest
 {
 	// NPCs
@@ -70,11 +73,21 @@ public class Q00259_RequestFromTheFarmOwner extends Quest
 		{
 			case "30497-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 15))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30497-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

@@ -314,6 +314,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3941" name="Spellbook: Mass Resurrection" type="EtcItem">
 		<!-- Spellbook needed to learn Mass Resurrection. Used by Bishops. Required level: 40 -->
@@ -324,6 +325,7 @@
 		<set name="price" val="4600" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3942" name="Spellbook: Party Return" type="EtcItem">
 		<!-- Spellbook needed to learn Party Return. Used by Elven Elders. Required level: 48. -->
@@ -335,6 +337,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3943" name="Amulet: Pa'agrio's Heart" type="EtcItem">
 		<!-- Amulet required for the Pa'agrio's Heart spell. Used by Overlords. Required level: 44 -->
@@ -345,6 +348,7 @@
 		<set name="price" val="3850" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3944" name="Spellbook: Light" type="EtcItem">
 		<!-- Spellbook needed to learn Decrease Weight. Used by Elven Oracles. Required level: 35 -->
@@ -356,6 +360,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3947" name="Blessed Spiritshot (No-grade)" type="EtcItem">
 		<!-- Increases weapon's magic power. Used with No-grade weapons. Take it to the Dimensional Merchant to exchange for a new Spiritshot. -->
@@ -476,6 +481,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3954" name="Recipe: Blessed Spiritshot (C-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Blessed Spiritshots (C-grade). Not used. Take it to Dimensional Merchant to get some adena. -->
@@ -490,6 +496,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3955" name="Recipe: Blessed Spiritshot (B-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Blessed Spiritshots (B-grade). Not used. Take it to Dimensional Merchant to get some adena. -->
@@ -504,6 +511,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3956" name="Recipe: Blessed Spiritshot (A-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Blessed Spiritshots (A-grade). Not used. Take it to Dimensional Merchant to get some adena. -->
@@ -518,6 +526,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3957" name="Recipe: Blessed Spiritshot (S-grade) (100%)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Blessed Spiritshots (S-grade). Not used. Take it to Dimensional Merchant to get some adena. -->
@@ -531,6 +540,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="recipe_id" val="327" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3958" name="Blessed Scroll of Escape" type="EtcItem">
 		<!-- Teleports to the nearest village. -->
@@ -572,6 +582,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3961" name="Mercenary Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -583,6 +594,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3962" name="Mercenary Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -594,6 +606,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3963" name="Mercenary Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -605,6 +618,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3964" name="Mercenary Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -616,6 +630,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3965" name="Mercenary Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -627,6 +642,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3966" name="Mercenary Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -638,6 +654,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3967" name="Mercenary Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -649,6 +666,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3968" name="Mercenary Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -660,6 +678,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3969" name="Mercenary Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -671,6 +690,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3970" name="Mercenary Posting Ticket (Teleporter1)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -682,6 +702,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3971" name="Mercenary Posting Ticket (Teleporter2)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -693,6 +714,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3972" name="Mercenary Posting Ticket (Teleporter3)" type="EtcItem">
 		<!-- Can't be used. -->
@@ -704,6 +726,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3973" name="Mercenary Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Dion/Sword/Stationary. -->
@@ -715,6 +738,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3974" name="Mercenary Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Dion/Spear/Stationary. -->
@@ -726,6 +750,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3975" name="Mercenary Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Dion/Bow/Stationary. -->
@@ -737,6 +762,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3976" name="Mercenary Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Dion/Cleric/Stationary. -->
@@ -748,6 +774,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3977" name="Mercenary Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Dion/Wizard/Stationary. -->
@@ -759,6 +786,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3978" name="Mercenary Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Dion/Sword/Mobile. -->
@@ -770,6 +798,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3979" name="Mercenary Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Dion/Spear/Mobile. -->
@@ -781,6 +810,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3980" name="Mercenary Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Dion/Bow/Mobile. -->
@@ -792,6 +822,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3981" name="Mercenary Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Dion/Cleric/Mobile. -->
@@ -803,6 +834,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3982" name="Mercenary Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Dion/Wizard/Mobile. -->
@@ -814,6 +846,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3983" name="Mercenary Posting Ticket (Teleporter1)" type="EtcItem">
 		<!-- Placed in Dion, at the Teleporter or inside the castle, this ticket allows teleportation to the inner castle or the guardian's location. -->
@@ -825,6 +858,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3984" name="Mercenary Posting Ticket (Teleporter2)" type="EtcItem">
 		<!-- Placed in Dion, at the Teleporter or inside the castle, this ticket allows teleportation to the outer castle or the guardian's location. -->
@@ -836,6 +870,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3985" name="Mercenary Posting Ticket (Teleporter3)" type="EtcItem">
 		<!-- Placed in Dion, at the Teleporter or inside the castle, this ticket allows teleportation to the inner or outer castle. -->
@@ -847,6 +882,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3986" name="Mercenary Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Giran/Sword/Stationary. -->
@@ -858,6 +894,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3987" name="Mercenary Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Giran/Spear/Stationary. -->
@@ -869,6 +906,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3988" name="Mercenary Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Giran/Bow/Stationary. -->
@@ -880,6 +918,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3989" name="Mercenary Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Giran/Cleric/Stationary. -->
@@ -891,6 +930,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3990" name="Mercenary Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Giran/Wizard/Stationary. -->
@@ -902,6 +942,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3991" name="Mercenary Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Giran/Sword/Mobile. -->
@@ -913,6 +954,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3992" name="Mercenary Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Giran/Spear/Mobile. -->
@@ -924,6 +966,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3993" name="Mercenary Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Giran/Bow/Mobile. -->
@@ -935,6 +978,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3994" name="Mercenary Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Giran/Cleric/Mobile. -->
@@ -946,6 +990,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3995" name="Mercenary Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Giran/Wizard/Mobile. -->
@@ -957,6 +1002,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3996" name="Mercenary Posting Ticket (Teleporter1)" type="EtcItem">
 		<!-- Placed in Giran, at the Teleporter or inside the castle, this ticket allows teleportation to the inner castle or the guardian's location. -->
@@ -968,6 +1014,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3997" name="Mercenary Posting Ticket (Teleporter2)" type="EtcItem">
 		<!-- Placed in Giran, at the Teleporter or inside the castle, this ticket allows teleportation to the outer castle or the guardian's location. -->
@@ -979,6 +1026,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3998" name="Mercenary Posting Ticket (Teleporter3)" type="EtcItem">
 		<!-- Placed in Giran, at the Teleporter or inside the castle, this ticket allows teleportation to the inner or outer castle. -->
@@ -990,6 +1038,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="3999" name="Mercenary Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Oren/Sword/Stationary. -->
@@ -1001,5 +1050,6 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

@@ -277,6 +277,7 @@
 		<coolTime>500</coolTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>6</isMagic>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="62135" toLevel="1" name="Chaos Power Flash">
 		<icon>icon.skill0000</icon>
@@ -339,6 +340,7 @@
 		<operateType>A1</operateType>
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62146" toLevel="1" name="Kasha's Cooldown Increase">
 		<!-- For 5 sec., the target's P./ M. Skill Cooldown +100%. Inflicted status: Debilitation. -->
@@ -347,6 +349,7 @@
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62147" toLevel="1" name="Kasha's Focus Reduction">
 		<!-- For 5 sec., the target's Critical Rate for basic attacks and P./ M. skills -50%. Inflicted status: Debilitation. -->
@@ -354,6 +357,7 @@
 		<operateType>A1</operateType>
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62148" toLevel="1" name="Kasha's Cooldown Increase">
 		<!-- For 5 sec., the target's P./ M. Skill Cooldown +100%. Inflicted status: Debilitation. -->
@@ -362,6 +366,7 @@
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62149" toLevel="1" name="Kasha's Focus Reduction">
 		<!-- For 5 sec., the target's Critical Rate for basic attacks and P./ M. skills -50%. Inflicted status: Debilitation. -->
@@ -369,6 +374,7 @@
 		<operateType>A1</operateType>
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62150" toLevel="1" name="Kasha's Cooldown Increase">
 		<!-- For 5 sec., the target's P./ M. Skill Cooldown +100%. Inflicted status: Debilitation. -->
@@ -377,6 +383,7 @@
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62151" toLevel="1" name="Kasha Sniper's Power Shot">
 		<operateType>A1</operateType>
@@ -943,7 +950,7 @@
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpNotAffectedBySkill">
 				<skillId>62189</skillId> <!-- Akkan's Protection -->
@@ -966,9 +973,8 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<KNOCKBACK>100</KNOCKBACK>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1009,8 +1015,7 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -1068,7 +1073,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>130</magicLevel>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PullBack">
 				<speed>600</speed>
@@ -1096,7 +1101,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9000</power>
@@ -1157,7 +1162,7 @@
 		<mpConsume>116</mpConsume>
 		<mpInitialConsume>29</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>150000</power>

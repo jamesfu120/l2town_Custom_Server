@@ -3,15 +3,15 @@
 	<item id="8190" name="Demonic Sword Zariche" skillId="3603">
 		<disapearChance val="50" /> <!-- in % -->
 		<dropRate val="1" /> <!-- 100000 for 100% -->
-		<duration val="300" /> <!-- in minutes -->
-		<durationLost val="3" /> <!-- in minutes -->
+		<duration val="4320" /> <!-- in minutes -->
+		<durationLost val="1440" /> <!-- in minutes without a PK -->
 		<stageKills val="10" /> <!-- Integer -->
 	</item>
 	<item id="8689" name="Blood Sword Akamanah" skillId="3629">
 		<disapearChance val="50" /> <!-- in % -->
 		<dropRate val="1" /> <!-- 100000 for 100% -->
-		<duration val="300" /> <!-- in minutes -->
-		<durationLost val="3" /> <!-- in minutes -->
+		<duration val="4320" /> <!-- in minutes -->
+		<durationLost val="1440" /> <!-- in minutes without a PK -->
 		<stageKills val="10" /> <!-- Integer -->
 	</item>
 </list>

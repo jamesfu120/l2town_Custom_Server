@@ -27,18 +27,33 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the script behavior for the {@code VentusMaid} NPC.<br>
+ * It handles specific interactions and logic within the {@code VentusTemple} instance.
  * @author Index
  */
 public class VentusMaid extends Script
 {
 	public static final int VENTUS_MAID_NPC_ID = 34314;
 	
+	/**
+	 * Private constructor for the {@code VentusMaid} class.<br>
+	 * It initializes the script with required NPC IDs.<br>
+	 * This prevents other classes from creating new instances of this class.
+	 */
 	private VentusMaid()
 	{
 		addFirstTalkId(VENTUS_MAID_NPC_ID);
 		addCreatureSeeId(VENTUS_MAID_NPC_ID);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to this {@code Npc} for the first time.<br>
+	 * This method updates the instance status based on current progress.<br>
+	 * It ensures the interaction only happens within the correct instance zone.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return The result of the parent {@code onFirstTalk} method.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -70,6 +85,13 @@ public class VentusMaid extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This method is triggered when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a player inside the correct instance.<br>
+	 * If the conditions are met, it updates the instance status and makes the NPC undying.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} being seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -91,6 +113,11 @@ public class VentusMaid extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code VentusMaid} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new VentusMaid();

@@ -52,7 +52,6 @@
 		<skill skillName="Stun Attack" skillId="100" skillLevel="6" getLevel="25" levelUpSp="2300" learnedByNpc="true" />
 		<skill skillName="Fast Spell Casting" skillId="228" skillLevel="1" getLevel="25" levelUpSp="6900" learnedByNpc="true" />
 		<skill skillName="Fast Mana Recovery" skillId="229" skillLevel="1" getLevel="25" levelUpSp="6900" learnedByNpc="true" />
-		<skill skillName="Life Drain" skillId="1090" skillLevel="4" getLevel="25" levelUpSp="5800" learnedByNpc="true" />
 		<skill skillName="Soul Cry" skillId="1001" skillLevel="3" getLevel="25" levelUpSp="6900" learnedByNpc="true" />
 		<skill skillName="Blaze Quake" skillId="1101" skillLevel="1" getLevel="25" levelUpSp="6900" learnedByNpc="true">
 			<item id="1532" count="1" /> <!-- Amulet: Eternal Flame -->
@@ -83,7 +82,6 @@
 		<skill skillName="Stun Attack" skillId="100" skillLevel="9" getLevel="30" levelUpSp="4400" learnedByNpc="true" />
 		<skill skillName="Boost Mana" skillId="213" skillLevel="2" getLevel="30" levelUpSp="13000" learnedByNpc="true" />
 		<skill skillName="Quick Recovery" skillId="164" skillLevel="2" getLevel="30" levelUpSp="13000" learnedByNpc="true" />
-		<skill skillName="Life Drain" skillId="1090" skillLevel="5" getLevel="30" levelUpSp="11000" learnedByNpc="true" />
 		<skill skillName="Frost Flame" skillId="1107" skillLevel="2" getLevel="30" levelUpSp="13000" learnedByNpc="true" />
 		<skill skillName="Chant of Shielding" skillId="1009" skillLevel="2" getLevel="30" levelUpSp="13000" learnedByNpc="true" />
 		<skill skillName="Power of Paagrio" skillId="1003" skillLevel="1" getLevel="30" levelUpSp="13000" learnedByNpc="true">
@@ -114,7 +112,6 @@
 		<skill skillName="Stun Attack" skillId="100" skillLevel="12" getLevel="35" levelUpSp="7200" learnedByNpc="true" />
 		<skill skillName="Fast HP Recovery" skillId="212" skillLevel="1" getLevel="35" levelUpSp="22000" learnedByNpc="true" />
 		<skill skillName="Fast Mana Recovery" skillId="229" skillLevel="2" getLevel="35" levelUpSp="22000" learnedByNpc="true" />
-		<skill skillName="Life Drain" skillId="1090" skillLevel="6" getLevel="35" levelUpSp="18000" learnedByNpc="true" />
 		<skill skillName="Soul Cry" skillId="1001" skillLevel="4" getLevel="35" levelUpSp="22000" learnedByNpc="true" />
 		<skill skillName="Blaze Quake" skillId="1101" skillLevel="2" getLevel="35" levelUpSp="22000" learnedByNpc="true" />
 		<skill skillName="Soul Shield" skillId="1010" skillLevel="3" getLevel="35" levelUpSp="22000" learnedByNpc="true" />

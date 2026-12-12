@@ -43,10 +43,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Physical damage effect implementation.<br>
- * Current formulas were tested to be the best matching retail, damage appears to be identical:<br>
- * For melee skills: 70 * graciaSkillBonus1.10113 * (patk * lvlmod + power) * crit * ss * skillpowerbonus / pdef<br>
- * For ranged skills: 70 * (patk * lvlmod + power + patk + power) * crit * ss * skillpower / pdef<br>
+ * Handles the calculation of physical damage dealt to targets.<br>
+ * This class implements specific formulas for both melee and ranged skills to match retail behavior.
  * @author Nik, Mobius
  */
 public class PhysicalDamageByTargets extends AbstractEffect
@@ -67,6 +65,12 @@ public class PhysicalDamageByTargets extends AbstractEffect
 	private final double _targetMultiplier;
 	private final Set<Race> _races = EnumSet.noneOf(Race.class);
 	
+	/**
+	 * Creates a new instance of {@code PhysicalDamageByTargets} using the provided parameters.<br>
+	 * This constructor initializes all damage variables and modifiers from the {@code StatSet}.<br>
+	 * It handles calculations for power, defense, critical chance, and race modifiers.
+	 * @param params The {@code StatSet} containing all necessary configuration values for the effect.
+	 */
 	public PhysicalDamageByTargets(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -113,24 +117,51 @@ public class PhysicalDamageByTargets extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the skill successfully hits the target.<br>
+	 * This method checks if the attack bypasses the evasion of the {@code effected} creature.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the skill hits, and {@code false} if it is evaded.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the physical damage effect to a target.<br>
+	 * This method calculates and executes damage based on various stats and modifiers.<br>
+	 * It handles defense reduction, shield mechanics, and special skill multipliers.
+	 * @param effector The creature performing the attack.
+	 * @param effected The creature receiving the damage.
+	 * @param skill The {@code Skill} being used to perform the attack.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -242,13 +273,11 @@ public class PhysicalDamageByTargets extends AbstractEffect
 					if (effected.isInsideRadius3D(target, 550))
 					{
 						enemiesHitCount++;
-						
 					}
 				}
 				
 				if (enemiesHitCount > _maxTargetMultiplier)
 				{
-					
 					enemiesHitCount = _maxTargetMultiplier;
 				}
 				
@@ -271,16 +300,15 @@ public class PhysicalDamageByTargets extends AbstractEffect
 				{
 					if (effector.isChargedShot(ShotType.SOULSHOTS))
 					{
-						ssmod = Math.max(1, (2 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100)) - (effected.getStat().getValue(Stat.SOULSHOT_RESISTANCE, 0) / 100)); // 2.04 for dual weapon?
+						ssmod = Math.max(1, (2 * effector.getStat().getValue(Stat.SHOTS_BONUS)) - (effected.getStat().getValue(Stat.SOULSHOT_RESISTANCE, 0) / 100)); // 2.04 for dual weapon?
 					}
 					else if (effector.isChargedShot(ShotType.BLESSED_SOULSHOTS))
 					{
-						ssmod = Math.max(1, (4 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100)) - (effected.getStat().getValue(Stat.SOULSHOT_RESISTANCE, 0) / 100));
+						ssmod = Math.max(1, (4 * effector.getStat().getValue(Stat.SHOTS_BONUS)) - (effected.getStat().getValue(Stat.SOULSHOT_RESISTANCE, 0) / 100));
 					}
 				}
 				
-				// ...................____________Melee Damage_____________......................................___________________Ranged Damage____________________
-				// ATTACK CALCULATION 77 * ((pAtk * lvlMod) + power) / pdef            RANGED ATTACK CALCULATION 70 * ((pAtk * lvlMod) + power + patk + power) / pdef
+				// Melee damage is calculated as 77 * ((pAtk * lvlMod) + power) / pdef, while ranged attack damage is calculated as 70 * ((pAtk * lvlMod) + power + patk + power) / pdef.
 				// ```````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^``````````````````````````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 				final double baseMod = (weaponMod * ((attack * effector.getLevelMod()) + power + rangedBonus)) / defence;
 				

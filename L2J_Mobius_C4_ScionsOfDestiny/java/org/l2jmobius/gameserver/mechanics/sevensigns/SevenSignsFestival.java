@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.sevensigns;
 
@@ -36,7 +40,7 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.config.FeatureConfig;
 import org.l2jmobius.gameserver.data.SpawnTable;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
@@ -55,13 +59,9 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Seven Signs Festival of Darkness Engine.<br>
- * TODO:<br>
- * <ul>
- * <li>Archer mobs should target healer characters over other party members.</li>
- * <li>Added 29 Sep: Players that leave a party during the Seven Signs Festival will now take damage and cannot be healed.</li>
- * </ul>
- * @author Tempy
+ * This class serves as the core engine for the Seven Signs Festival of Darkness.<br>
+ * It manages the festival mechanics, including monster behavior and party restrictions.
+ * @author Tempy, Mobius
  */
 public class SevenSignsFestival
 {
@@ -118,9 +118,9 @@ public class SevenSignsFestival
 	 * All data is given by: X, Y, Z (coords), Heading, NPC ID (if necessary).<br>
 	 * This may be moved externally in time, but the data should not change.
 	 */
-	// @formatter:off
 	public static final int[][] FESTIVAL_DAWN_PLAYER_SPAWNS =
 	{
+		// @formatter:off
 		{ -79187, 113186, -4895, 0 }, // 31 and below
 		{ -75918, 110137, -4895, 0 }, // 42 and below
 		{ -73835, 111969, -4895, 0 }, // 53 and below
@@ -746,8 +746,8 @@ public class SevenSignsFestival
 			{ -80253, 84600, -5183, -1, 18118 },
 			{ -80253, 84780, -5183, -1, 18118 },
 		}
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	private FestivalManager _managerInstance;
 	protected ScheduledFuture<?> _managerScheduledTask;
@@ -774,11 +774,15 @@ public class SevenSignsFestival
 	private final Map<Integer, Long> _duskFestivalScores = new HashMap<>();
 	
 	/**
-	 * _festivalData is essentially an instance of the seven_signs_festival table and should be treated as such. Data is initially accessed by the related Seven Signs cycle, with _signsCycle representing data for the current round of Festivals. The actual table data is stored as a series of StatSet
-	 * constructs. These are accessed by the use of an offset based on the number of festivals, thus: offset = FESTIVAL_COUNT + festivalId (Data for Dawn is always accessed by offset > FESTIVAL_COUNT)
+	 * _festivalData is essentially an instance of the seven_signs_festival table and should be treated as such. Data is initially accessed by the related Seven Signs cycle, with _signsCycle representing data for the current round of Festivals. The actual table data is stored as a series of StatSet constructs. These are accessed by the use of an offset based on the number of festivals, thus: offset = FESTIVAL_COUNT + festivalId (Data for Dawn is always accessed by offset > FESTIVAL_COUNT)
 	 */
 	private final Map<Integer, Map<Integer, StatSet>> _festivalData = new HashMap<>();
 	
+	/**
+	 * Initializes the {@code SevenSignsFestival} engine.<br>
+	 * This constructor restores festival data and starts the manager.<br>
+	 * It also registers a spawn listener if validation is not active.
+	 */
 	protected SevenSignsFestival()
 	{
 		restoreFestivalData();
@@ -793,15 +797,22 @@ public class SevenSignsFestival
 		startFestivalManager();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code SevenSignsFestival} class.<br>
+	 * This method provides a global access point to the festival manager.
+	 * @return The active {@code SevenSignsFestival} instance.
+	 */
 	public static SevenSignsFestival getInstance()
 	{
 		return SingletonHolder.INSTANCE;
 	}
 	
 	/**
-	 * Returns the associated name (level range) to a given festival ID.
-	 * @param festivalID
-	 * @return String festivalName
+	 * Retrieves the display name of a festival based on its ID.<br>
+	 * This method maps specific level limits to human-readable strings.<br>
+	 * If the {@code festivalID} does not match any known limit, it returns "No Level Limit".
+	 * @param festivalID The unique identifier for the festival level limit.
+	 * @return A {@code String} representing the name of the festival.
 	 */
 	public static String getFestivalName(int festivalID)
 	{
@@ -840,9 +851,11 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Returns the maximum allowed player level for the given festival type.
-	 * @param festivalId
-	 * @return int maxLevel
+	 * Retrieves the maximum level allowed for a specific festival.<br>
+	 * It checks the {@code festivalId} against predefined limits.<br>
+	 * If no specific limit is found, it defaults to the global maximum minus 1.
+	 * @param festivalId The unique identifier of the festival.
+	 * @return The maximum level as an {@code int}.
 	 */
 	public static int getMaxLevelForFestival(int festivalId)
 	{
@@ -876,9 +889,11 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Returns true if the monster ID given is of an archer/marksman type.
-	 * @param npcId
-	 * @return boolean isArcher
+	 * Checks if a specific NPC is an archer for the festival.<br>
+	 * This method validates the {@code npcId} against a predefined range.<br>
+	 * It returns {@code true} if the ID matches the archer criteria.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return {@code true} if the NPC is an archer, otherwise {@code false}.
 	 */
 	protected static boolean isFestivalArcher(int npcId)
 	{
@@ -892,9 +907,11 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Returns true if the monster ID given is a festival chest.
-	 * @param npcId
-	 * @return boolean isChest
+	 * Checks if the given {@code npcId} is a festival chest.<br>
+	 * Returns {@code true} if the ID is outside the specific range of festival chests.<br>
+	 * Returns {@code false} if the ID belongs to a festival chest.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return {@code true} if it is not a festival chest, {@code false} otherwise.
 	 */
 	protected static boolean isFestivalChest(int npcId)
 	{
@@ -902,8 +919,9 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Primarily used to terminate the Festival Manager, when the Seven Signs period changes.
-	 * @return ScheduledFuture festManagerScheduler
+	 * Retrieves the scheduled task for the festival manager.<br>
+	 * This method starts the manager if it has not been initialized yet.
+	 * @return a {@code ScheduledFuture<?>} representing the festival manager task.
 	 */
 	protected ScheduledFuture<?> getFestivalManagerSchedule()
 	{
@@ -916,12 +934,13 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Used to start the Festival Manager, if the current period is not Seal Validation.
+	 * Initializes and starts the {@code FestivalManager}.<br>
+	 * It schedules the manager to run automatically every cycle.<br>
+	 * The first execution is delayed based on the server configuration.
 	 */
 	protected void startFestivalManager()
 	{
-		// Start the Festival Manager for the first time after the server has started
-		// at the specified time, then invoke it automatically after every cycle.
+		// Start the Festival Manager once the server reaches the specified time and then invoke it automatically every cycle.
 		_managerInstance = new FestivalManager();
 		setNextFestivalStart(FeatureConfig.ALT_FESTIVAL_MANAGER_START + FESTIVAL_SIGNUP_TIME);
 		_managerScheduledTask = ThreadPool.scheduleAtFixedRate(_managerInstance, FeatureConfig.ALT_FESTIVAL_MANAGER_START, FeatureConfig.ALT_FESTIVAL_CYCLE_LENGTH);
@@ -930,7 +949,9 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Restores saved festival data, basic settings from the properties file and past high score data from the database.
+	 * Loads festival data from the database into memory.<br>
+	 * This method populates {@code _festivalData} and {@code _accumulatedBonuses}.<br>
+	 * It handles both general festival information and status bonuses.
 	 */
 	protected void restoreFestivalData()
 	{
@@ -998,8 +1019,10 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Stores current festival data, basic settings to the properties file and past high score data to the database. If updateSettings = true, then all Seven Signs data is updated in the database.
-	 * @param updateSettings
+	 * Saves the current festival data to the database.<br>
+	 * This method iterates through all active cycles and updates the records.<br>
+	 * If {@code updateSettings} is {@code true}, it also saves the Seven Signs status.
+	 * @param updateSettings Determines whether to save additional configuration settings.
 	 */
 	public void saveFestivalData(boolean updateSettings)
 	{
@@ -1035,8 +1058,11 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Used to reset all festival data at the beginning of a new quest event period.
-	 * @param updateSettings
+	 * Resets the festival data to its default state.<br>
+	 * This method clears accumulated bonuses and participant lists.<br>
+	 * It initializes a new set of data for the current cycle.<br>
+	 * Finally, it removes blood offerings from all online players.
+	 * @param updateSettings Determines whether to update settings during the save process.
 	 */
 	protected void resetFestivalData(boolean updateSettings)
 	{
@@ -1086,8 +1112,7 @@ public class SevenSignsFestival
 			newData.put(i, tempStats);
 		}
 		
-		// Add the newly created cycle data to the existing festival data, and
-		// subsequently save it to the database.
+		// Add the new cycle data to the existing festival data and save it to the database.
 		_festivalData.put(_signsCycle, newData);
 		
 		saveFestivalData(updateSettings);
@@ -1105,31 +1130,60 @@ public class SevenSignsFestival
 		LOGGER.info("SevenSignsFestival: Reinitialized engine for next competition period.");
 	}
 	
+	/**
+	 * Retrieves the current cycle number of the festival.<br>
+	 * This value represents how many times the festival has repeated.
+	 * @return The current {@code int} cycle count.
+	 */
 	public int getCurrentFestivalCycle()
 	{
 		return _festivalCycle;
 	}
 	
+	/**
+	 * Checks if the festival data has been loaded into memory.<br>
+	 * This is used to verify that the engine is ready for use.
+	 * @return {@code true} if initialized, {@code false} otherwise.
+	 */
 	public boolean isFestivalInitialized()
 	{
 		return _festivalInitialized;
 	}
 	
+	/**
+	 * Checks if a festival event is currently active.
+	 * @return {@code true} if the festival is running, {@code false} otherwise.
+	 */
 	public boolean isFestivalInProgress()
 	{
 		return _festivalInProgress;
 	}
 	
+	/**
+	 * Calculates the start time for the next festival cycle.<br>
+	 * This method updates {@code _nextFestivalCycleStart} based on the current system time.<br>
+	 * It uses the duration defined in {@code FeatureConfig.ALT_FESTIVAL_CYCLE_LENGTH}.
+	 */
 	public void setNextCycleStart()
 	{
 		_nextFestivalCycleStart = System.currentTimeMillis() + FeatureConfig.ALT_FESTIVAL_CYCLE_LENGTH;
 	}
 	
+	/**
+	 * Sets the start time for the next festival.<br>
+	 * This method calculates the timestamp based on the current system time.
+	 * @param milliFromNow The number of milliseconds to add to the current time.
+	 */
 	public void setNextFestivalStart(long milliFromNow)
 	{
 		_nextFestivalStart = System.currentTimeMillis() + milliFromNow;
 	}
 	
+	/**
+	 * Calculates the time remaining until the next festival cycle starts.<br>
+	 * Returns a negative value if the seal validation period is active.
+	 * @return The number of minutes until the next cycle, or -1 if in validation period.
+	 */
 	public long getMinsToNextCycle()
 	{
 		if (SevenSigns.getInstance().isSealValidationPeriod())
@@ -1140,6 +1194,12 @@ public class SevenSignsFestival
 		return (_nextFestivalCycleStart - System.currentTimeMillis()) / 60000;
 	}
 	
+	/**
+	 * Calculates the time remaining until the next festival starts.<br>
+	 * It returns the duration in minutes.<br>
+	 * If the seal validation period is active, it returns -1.
+	 * @return The number of minutes until the next festival or -1 if invalid.
+	 */
 	public int getMinsToNextFestival()
 	{
 		if (SevenSigns.getInstance().isSealValidationPeriod())
@@ -1150,6 +1210,13 @@ public class SevenSignsFestival
 		return (int) (((_nextFestivalStart - System.currentTimeMillis()) / 60000) + 1);
 	}
 	
+	/**
+	 * Gets a formatted string showing the time until the next festival.<br>
+	 * It checks if the server is currently in the Seal Validation period first.<br>
+	 * If it is, it returns a specific warning message.<br>
+	 * Otherwise, it returns the countdown based on {@code getMinsToNextFestival()}.
+	 * @return A formatted string containing the festival status or countdown.
+	 */
 	public String getTimeToNextFestivalStr()
 	{
 		if (SevenSigns.getInstance().isSealValidationPeriod())
@@ -1161,9 +1228,11 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Returns the current festival ID and oracle ID that the specified player is in, but will return the default of {-1, -1} if the player is not found as a participant.
-	 * @param player
-	 * @return int[] playerFestivalInfo
+	 * Retrieves the festival information for a specific {@code Player}.<br>
+	 * It checks if the player is participating in either the Dawn or Dusk festivals.<br>
+	 * If no participation is found, it returns default values.
+	 * @param player The {@code Player} to check for festival participation.
+	 * @return An array where index 0 is the festival type and index 1 is the festival ID.
 	 */
 	public int[] getFestivalForPlayer(Player player)
 	{
@@ -1179,7 +1248,8 @@ public class SevenSignsFestival
 			List<Integer> participants = _dawnFestivalParticipants.get(festivalId);
 			
 			// If there are no participants in this festival, move on to the next.
-			if ((participants != null) && participants.contains(player.getObjectId()))
+			final int objectId = player.getObjectId();
+			if ((participants != null) && participants.contains(objectId))
 			{
 				playerFestivalInfo[0] = SevenSigns.CABAL_DAWN;
 				playerFestivalInfo[1] = festivalId;
@@ -1187,7 +1257,7 @@ public class SevenSignsFestival
 			}
 			
 			participants = _duskFestivalParticipants.get(++festivalId);
-			if ((participants != null) && participants.contains(player.getObjectId()))
+			if ((participants != null) && participants.contains(objectId))
 			{
 				playerFestivalInfo[0] = SevenSigns.CABAL_DUSK;
 				playerFestivalInfo[1] = festivalId;
@@ -1201,6 +1271,13 @@ public class SevenSignsFestival
 		return playerFestivalInfo;
 	}
 	
+	/**
+	 * Checks if the given {@code Player} is a participant in any festival.<br>
+	 * This method returns {@code false} if the seal validation period is active.<br>
+	 * It also returns {@code false} if no manager instance exists.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is a participant, otherwise {@code false}.
+	 */
 	public boolean isParticipant(Player player)
 	{
 		if (SevenSigns.getInstance().isSealValidationPeriod())
@@ -1213,9 +1290,10 @@ public class SevenSignsFestival
 			return false;
 		}
 		
+		final int objectId = player.getObjectId();
 		for (List<Integer> participants : _dawnFestivalParticipants.values())
 		{
-			if ((participants != null) && participants.contains(player.getObjectId()))
+			if ((participants != null) && participants.contains(objectId))
 			{
 				return true;
 			}
@@ -1223,7 +1301,7 @@ public class SevenSignsFestival
 		
 		for (List<Integer> participants : _duskFestivalParticipants.values())
 		{
-			if ((participants != null) && participants.contains(player.getObjectId()))
+			if ((participants != null) && participants.contains(objectId))
 			{
 				return true;
 			}
@@ -1232,6 +1310,13 @@ public class SevenSignsFestival
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of participants for a specific festival.<br>
+	 * This method checks which oracle type is being used to determine the correct participant list.
+	 * @param oracle The {@code int} ID representing the oracle type.
+	 * @param festivalId The {@code int} ID of the festival.
+	 * @return A {@code List<Integer>} containing the participants.
+	 */
 	public List<Integer> getParticipants(int oracle, int festivalId)
 	{
 		if (oracle == SevenSigns.CABAL_DAWN)
@@ -1242,6 +1327,14 @@ public class SevenSignsFestival
 		return _duskFestivalParticipants.get(festivalId);
 	}
 	
+	/**
+	 * Retrieves the list of participants from a previous festival.<br>
+	 * This method checks the {@code oracle} type to determine which data set to return.<br>
+	 * It returns the history for either the Dawn or Dusk cycle based on the provided ID.
+	 * @param oracle The type of oracle used for the festival.
+	 * @param festivalId The unique identifier for the specific festival.
+	 * @return A {@code List<Integer>} containing the IDs of previous participants.
+	 */
 	public List<Integer> getPreviousParticipants(int oracle, int festivalId)
 	{
 		if (oracle == SevenSigns.CABAL_DAWN)
@@ -1252,6 +1345,14 @@ public class SevenSignsFestival
 		return _duskPreviousParticipants.get(festivalId);
 	}
 	
+	/**
+	 * Updates the list of participants for a specific festival.<br>
+	 * This method maps players from a {@code Party} to their respective festival ID.<br>
+	 * It determines which internal map to use based on the {@code oracle} type.
+	 * @param oracle The type of oracle used for the festival.
+	 * @param festivalId The unique identifier for the current festival.
+	 * @param festivalParty The {@code Party} containing the players who are participating.
+	 */
 	public void setParticipants(int oracle, int festivalId, Party festivalParty)
 	{
 		List<Integer> participants = null;
@@ -1279,6 +1380,13 @@ public class SevenSignsFestival
 		}
 	}
 	
+	/**
+	 * Updates the participant status for a {@code Player} in a festival.<br>
+	 * This method handles player relocation and party management during the event.<br>
+	 * It ensures that participants are correctly assigned to the active festival instance.
+	 * @param player The {@code Player} whose participation needs updating.
+	 * @param festivalParty The {@code Party} associated with the festival, or {@code null} if none.
+	 */
 	public void updateParticipants(Player player, Party festivalParty)
 	{
 		if (!isParticipant(player))
@@ -1324,6 +1432,13 @@ public class SevenSignsFestival
 		}
 	}
 	
+	/**
+	 * Retrieves the final score for a specific festival.<br>
+	 * This method checks which oracle is being used to determine the correct score map.
+	 * @param oracle The {@code int} ID of the oracle, such as {@code SevenSigns.CABAL_DAWN}.
+	 * @param festivalId The unique identifier for the festival.
+	 * @return The final score as a {@code long}.
+	 */
 	public long getFinalScore(int oracle, int festivalId)
 	{
 		if (oracle == SevenSigns.CABAL_DAWN)
@@ -1334,16 +1449,25 @@ public class SevenSignsFestival
 		return _duskFestivalScores.get(festivalId);
 	}
 	
+	/**
+	 * Retrieves the highest score for a specific oracle and festival.<br>
+	 * This method looks up the data associated with the provided IDs.
+	 * @param oracle The unique identifier for the oracle.
+	 * @param festivalId The unique identifier for the festival.
+	 * @return The highest score as an {@code int}.
+	 */
 	public int getHighestScore(int oracle, int festivalId)
 	{
 		return getHighestScoreData(oracle, festivalId).getInt("score");
 	}
 	
 	/**
-	 * Returns a stats set containing the highest score <b>this cycle</b> for the the specified cabal and associated festival ID.
-	 * @param oracle
-	 * @param festivalId
-	 * @return StatSet festivalDat
+	 * Retrieves the score data for a specific festival and oracle.<br>
+	 * It calculates the correct internal ID based on the {@code oracle} type.<br>
+	 * If no data exists, it returns a new {@code StatSet} with default values.
+	 * @param oracle The unique identifier for the oracle.
+	 * @param festivalId The unique identifier for the festival.
+	 * @return A {@code StatSet} containing the score and member information.
 	 */
 	public StatSet getHighestScoreData(int oracle, int festivalId)
 	{
@@ -1372,9 +1496,11 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Returns a stats set containing the highest ever recorded score data for the specified festival.
-	 * @param festivalId
-	 * @return StatSet result
+	 * Retrieves the {@code StatSet} containing the highest score for a specific festival.<br>
+	 * This method searches through all recorded cycles and identifies the maximum score.<br>
+	 * It returns the data associated with that top score.
+	 * @param festivalId The unique identifier of the festival to search for.
+	 * @return The {@code StatSet} with the highest score, or {@code null} if no data is found.
 	 */
 	public StatSet getOverallHighestScoreData(int festivalId)
 	{
@@ -1403,12 +1529,14 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Set the final score details for the last participants of the specified festival data. Returns <b>true</b> if the score is higher than that previously recorded <b>this cycle</b>.
-	 * @param player
-	 * @param oracle
-	 * @param festivalId
-	 * @param offeringScore
-	 * @return boolean isHighestScore
+	 * Updates the highest score for a specific festival and cabal.<br>
+	 * This method checks if the new offering exceeds the current high score.<br>
+	 * It updates the records and awards points to the winning cabal if applicable.
+	 * @param player The {@code Player} who is submitting the score.
+	 * @param oracle The type of cabal being updated.
+	 * @param festivalId The unique identifier for the festival.
+	 * @param offeringScore The new score to be evaluated and saved.
+	 * @return {@code true} if the score was a new high record and processed, {@code false} otherwise.
 	 */
 	public boolean setFinalScore(Player player, int oracle, int festivalId, long offeringScore)
 	{
@@ -1434,20 +1562,13 @@ public class SevenSignsFestival
 		// Check if this is the highest score for this level range so far for the player's cabal.
 		if (offeringScore > thisCabalHighScore)
 		{
-			// If the current score is greater than that for the other cabal,
-			// then they already have the points from this festival.
-			if (thisCabalHighScore > otherCabalHighScore)
-			{
-				return false;
-			}
-			
 			final List<Integer> prevParticipants = getPreviousParticipants(oracle, festivalId);
 			
 			// Record a string list of the party members involved.
 			final StringJoiner sj = new StringJoiner(",");
 			for (Integer partyMember : prevParticipants)
 			{
-				sj.add(CharInfoTable.getInstance().getNameById(partyMember));
+				sj.add(PlayerInfoTable.getInstance().getNameById(partyMember));
 			}
 			
 			// Update the highest scores and party list.
@@ -1455,8 +1576,8 @@ public class SevenSignsFestival
 			currFestData.set("score", offeringScore);
 			currFestData.set("members", sj.toString());
 			
-			// Only add the score to the cabal's overall if it's higher than the other cabal's score.
-			if (offeringScore > otherCabalHighScore)
+			// The festival points are only gained when this score takes the lead from the other cabal, a cabal already leading has them.
+			if ((thisCabalHighScore <= otherCabalHighScore) && (offeringScore > otherCabalHighScore))
 			{
 				final int contribPoints = FESTIVAL_LEVEL_SCORES[festivalId];
 				
@@ -1472,11 +1593,22 @@ public class SevenSignsFestival
 		return false;
 	}
 	
+	/**
+	 * Retrieves the total bonus accumulated for a specific festival.<br>
+	 * It looks up the value using the provided {@code festivalId}.
+	 * @param festivalId The unique identifier of the festival.
+	 * @return The integer value of the accumulated bonus.
+	 */
 	public int getAccumulatedBonus(int festivalId)
 	{
 		return _accumulatedBonuses.get(festivalId);
 	}
 	
+	/**
+	 * Calculates the sum of all accumulated bonuses.<br>
+	 * It iterates through the {@code _accumulatedBonuses} list to compute the total.
+	 * @return The total sum of all accumulated bonuses as an {@code int}.
+	 */
 	public int getTotalAccumulatedBonus()
 	{
 		int totalAccumBonus = 0;
@@ -1488,6 +1620,14 @@ public class SevenSignsFestival
 		return totalAccumBonus;
 	}
 	
+	/**
+	 * Adds a bonus to the accumulated total for a specific festival.<br>
+	 * The calculation depends on the stone type and the amount provided.<br>
+	 * This method updates the internal storage of bonuses.
+	 * @param festivalId The unique identifier for the festival.
+	 * @param stoneType The type of seal stone used to calculate the bonus.
+	 * @param stoneAmount The quantity of stones being added.
+	 */
 	public void addAccumulatedBonus(int festivalId, int stoneType, int stoneAmount)
 	{
 		int eachStoneBonus = 0;
@@ -1516,9 +1656,12 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Calculate and return the proportion of the accumulated bonus for the festival where the player was in the winning party, if the winning party's cabal won the event. The accumulated bonus is then updated, with the player's share deducted.
-	 * @param player
-	 * @return playerBonus (the share of the bonus for the party)
+	 * Calculates the bonus for a {@code Player} based on their festival participation.<br>
+	 * This method checks if the player belongs to the highest scoring cabal.<br>
+	 * It then divides the total accumulated bonus of the festival by the number of members.<br>
+	 * The remaining balance is updated in the internal storage.
+	 * @param player The {@code Player} receiving the bonus calculation.
+	 * @return The calculated bonus amount as an {@code int}.
 	 */
 	public int distribAccumulatedBonus(Player player)
 	{
@@ -1552,9 +1695,10 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Used to send a "shout" message to all players currently present in an Oracle.<br>
-	 * Primarily used for Festival Guide and Witch related speech.
-	 * @param npcString
+	 * Sends a specific message to all players.<br>
+	 * This method uses the provided {@code npcString} as the content.<br>
+	 * It handles the delivery of messages from multiple sources.
+	 * @param npcString The text content to be sent to everyone.
 	 */
 	public void sendMessageToAll(String npcString)
 	{
@@ -1568,8 +1712,10 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * @param npcString
-	 * @param npc
+	 * Sends a shout message from an {@code Npc} to all players.<br>
+	 * The message is broadcast as an {@code NPC_SHOUT}.
+	 * @param npcString The text content of the message to send.
+	 * @param npc The {@code Npc} entity that will "speak" the message.
 	 */
 	public void sendMessageToAll(String npcString, Npc npc)
 	{
@@ -1578,10 +1724,11 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Basically a wrapper-call to signal to increase the challenge of the specified festival.
-	 * @param oracle
-	 * @param festivalId
-	 * @return boolean isChalIncreased
+	 * Increases the challenge level for a specific festival instance.<br>
+	 * This method updates the progress of the festival based on current conditions.
+	 * @param oracle The unique identifier for the oracle.
+	 * @param festivalId The unique identifier for the festival.
+	 * @return {@code true} if the challenge was successfully increased, {@code false} otherwise.
 	 */
 	public boolean increaseChallenge(int oracle, int festivalId)
 	{
@@ -1590,8 +1737,10 @@ public class SevenSignsFestival
 	}
 	
 	/**
-	 * Used with the SpawnListener, to update the required "chat guide" instances, for use with announcements in the oracles.
-	 * @param npc
+	 * This method is called when an {@code Npc} enters the world.<br>
+	 * It checks if the {@code Npc} matches specific IDs to assign them as chat guides.<br>
+	 * If the provided {@code npc} is {@code null}, the method returns immediately.
+	 * @param npc The {@code Npc} instance that was just spawned.
 	 */
 	public void npcSpawned(Npc npc)
 	{
@@ -1644,8 +1793,7 @@ public class SevenSignsFestival
 					return;
 				}
 				
-				// If the next period is due to start before the end of this
-				// festival cycle, then don't run it.
+				// Do not run if the next period starts before the end of this festival cycle.
 				if (SevenSigns.getInstance().getMilliToPeriodChange() < FeatureConfig.ALT_FESTIVAL_CYCLE_LENGTH)
 				{
 					return;
@@ -1779,8 +1927,7 @@ public class SevenSignsFestival
 					// Ignore.
 				}
 				
-				// Spawn an extra set of monsters (archers) on the free platforms with
-				// a faster respawn when killed.
+				// Spawn an extra set of archer monsters on the free platforms with a faster respawn rate when killed.
 				for (DarknessFestival festivalInst : _festivalInstances.values())
 				{
 					festivalInst.spawnFestivalMonsters(FESTIVAL_DEFAULT_RESPAWN / 2, 2);

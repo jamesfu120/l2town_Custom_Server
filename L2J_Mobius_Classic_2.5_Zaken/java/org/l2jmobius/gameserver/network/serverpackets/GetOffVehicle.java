@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify it that a player has dismounted from a vehicle.<br>
+ * It handles the synchronization of the character's position and state after leaving a mount.
  * @author Maktakien
  */
 public class GetOffVehicle extends ServerPacket
@@ -32,11 +34,13 @@ public class GetOffVehicle extends ServerPacket
 	private final int _z;
 	
 	/**
-	 * @param charObjId
-	 * @param boatObjId
-	 * @param x
-	 * @param y
-	 * @param z
+	 * This packet handles the action of a character getting off a vehicle.<br>
+	 * It updates the position of the character to the specified coordinates.
+	 * @param charObjId The unique identifier for the character.
+	 * @param boatObjId The unique identifier for the boat.
+	 * @param x The X coordinate for the new position.
+	 * @param y The Y coordinate for the new position.
+	 * @param z The Z coordinate for the new position.
 	 */
 	public GetOffVehicle(int charObjId, int boatObjId, int x, int y, int z)
 	{

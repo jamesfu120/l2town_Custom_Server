@@ -24,7 +24,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
@@ -32,11 +31,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.instance.QuestGuard;
+import org.l2jmobius.gameserver.entity.actor.instance.FriendlyNpc;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.managers.FortManager;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
@@ -44,12 +42,14 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
  * Hope within the Darkness (727)
@@ -57,12 +57,6 @@ import org.l2jmobius.gameserver.util.LocationUtil;
  */
 public class Q00727_HopeWithinTheDarkness extends Quest
 {
-	protected class CAUWorld extends InstanceWorld
-	{
-		public boolean underAttack = false;
-		public boolean allMonstersDead = true;
-	}
-	
 	public static class CastleDungeon
 	{
 		private final int INSTANCEID;
@@ -120,10 +114,10 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 	};
 	
 	// Reward
-	private static final int KNIGHT_EPALUETTE = 9912;
+	private static final int KNIGHTS_EPAULETTE = 9912;
 	
 	// Skills
-	private static Map<Integer, SkillHolder> NPC_BUFFS = new HashMap<>();
+	private static final Map<Integer, SkillHolder> NPC_BUFFS = new HashMap<>();
 	static
 	{
 		NPC_BUFFS.put(NPC_KNIGHT, new SkillHolder(5970, 1));
@@ -156,9 +150,9 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 	};
 	
 	// Misc
-	private static final boolean DEBUG = false;
 	private static final int MIN_LEVEL = 80;
-	private static final boolean CHECK_FOR_CONTRACT = true;
+	private static final int EPAULETTE_COUNT = 159;
+	private static final int PARTY_RANGE = 1000;
 	private static final long REENTER_INTERVAL = 14400000;
 	private static final long INITIAL_SPAWN_DELAY = 120000; // Spawn NPCs and 1st Wave bosses (2 min)
 	private static final long WAVE_SPAWN_DELAY = 480000; // Spawn next wave's bosses (8 min)
@@ -214,24 +208,53 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
 		if (event.equalsIgnoreCase("enter"))
 		{
-			return enterInstance(player, "CastlePailaka.xml", PLAYER_SPAWN_POINT, CASTLE_DUNGEONS.get(npc.getId()), checkEnterConditions(player, npc));
+			return enterInstance(player, PLAYER_SPAWN_POINT, CASTLE_DUNGEONS.get(npc.getId()), checkEnterConditions(player, npc));
 		}
-		else if (event.equalsIgnoreCase("suicide"))
+		
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			tmpworld.setStatus(5);
-			final Instance inst = InstanceManager.getInstance().getInstance(npc.getInstanceId());
-			if (inst != null)
+			return null;
+		}
+		
+		switch (event)
+		{
+			case "CastleWarden-02.htm":
+			case "CastleWarden-14.html":
 			{
-				for (Npc _npc : inst.getNpcs())
+				return event;
+			}
+			case "CastleWarden-05.htm":
+			{
+				if (qs.isCreated())
+				{
+					qs.startQuest();
+				}
+				
+				return event;
+			}
+		}
+		
+		return null;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("suicide"))
+		{
+			final Instance world = npc.getInstanceWorld();
+			if (world != null)
+			{
+				world.setStatus(5);
+				for (Npc _npc : world.getNpcs())
 				{
 					if ((_npc != null) && ((_npc.getId() >= NPC_KNIGHT) && (_npc.getId() <= NPC_WARRIOR)))
 					{
-						cancelQuestTimer("check_for_foes", _npc, null);
-						cancelQuestTimer("buff", _npc, null);
+						cancelScriptTimer("check_for_foes", _npc);
+						cancelScriptTimer("buff", _npc);
 						if (!_npc.isDead())
 						{
 							_npc.doDie(null);
@@ -240,11 +263,8 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 				}
 				
 				// Destroy instance after 5 minutes
-				inst.setDuration(5 * 60000);
-				inst.setEmptyDestroyTime(0);
+				world.setDuration(5);
 			}
-			
-			return null;
 		}
 		else if (event.equalsIgnoreCase("buff"))
 		{
@@ -257,8 +277,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 				}
 			});
 			
-			startQuestTimer("buff", 120000, npc, null);
-			return null;
+			startScriptTimer("buff", 120000, npc);
 		}
 		else if (event.equalsIgnoreCase("check_for_foes"))
 		{
@@ -266,48 +285,145 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 			{
 				World.forEachVisibleObjectInRange(npc, Creature.class, npc.getAggroRange(), foe ->
 				{
-					if (foe.isAttackable() && !(foe instanceof QuestGuard))
+					if (foe.isAttackable() && !(foe instanceof FriendlyNpc))
 					{
-						((QuestGuard) npc).addDamageHate(foe, 0, 999);
+						((FriendlyNpc) npc).addDamageHate(foe, 0, 999);
 						npc.getAI().setIntentionAttack(foe);
 					}
 				});
 			}
 			
-			startQuestTimer("check_for_foes", 5000, npc, null);
-			return null;
+			startScriptTimer("check_for_foes", 5000, npc);
 		}
 		
-		QuestState qs = player.getQuestState(getName());
-		if (qs == null)
+		switch (event)
 		{
-			qs = newQuestState(player);
-		}
-		
-		final int cond = qs.getCond();
-		if (event.equalsIgnoreCase("CastleWarden-05.htm"))
-		{
-			if (cond == 0)
+			// Spawns npcs and bosses.
+			case "SPAWN_NPCS_INITIAL":
+			case "NPCS_FROM_STATUS_0":
+			case "NPCS_FROM_STATUS_1":
 			{
-				qs.startQuest();
+				final Instance world = params.getObject("world", Instance.class);
+				try
+				{
+					if (world.getStatus() == 0)
+					{
+						world.spawnGroup("victims");
+						world.spawnGroup("bosses_1");
+						
+						startScriptTimer("NPCS_FROM_STATUS_0", params, WAVE_SPAWN_DELAY, null, world.getFirstPlayer());
+						startScriptTimer("PRIVATES_FROM_STATUS_0", params, PRIVATE_SPAWN_DELAY, null, world.getFirstPlayer());
+					}
+					else if (world.getStatus() == 1)
+					{
+						world.spawnGroup("bosses_2");
+						
+						startScriptTimer("NPCS_FROM_STATUS_1", params, WAVE_SPAWN_DELAY, null, world.getFirstPlayer());
+						startScriptTimer("PRIVATES_FROM_STATUS_1", params, PRIVATE_SPAWN_DELAY, null, world.getFirstPlayer());
+					}
+					else if (world.getStatus() == 2)
+					{
+						world.spawnGroup("bosses_3");
+						
+						startScriptTimer("PRIVATES_FROM_STATUS_2", params, PRIVATE_SPAWN_DELAY, null, world.getFirstPlayer());
+					}
+				}
+				catch (Exception e)
+				{
+					LOGGER.warning("Castle HopeWithinTheDarkness NPC Spawn error: " + e);
+				}
+				break;
+			}
+			// Spawns monsters (minions).
+			case "PRIVATES_FROM_STATUS_0":
+			case "PRIVATES_FROM_STATUS_1":
+			case "PRIVATES_FROM_STATUS_2":
+			{
+				final Instance world = params.getObject("world", Instance.class);
+				try
+				{
+					if (world.getStatus() == 0)
+					{
+						world.spawnGroup("monsters_first_wave");
+						
+						world.setParameter("underAttack", true);
+					}
+					else if (world.getStatus() == 1)
+					{
+						world.spawnGroup("monsters_second_wave");
+					}
+					else if (world.getStatus() == 2)
+					{
+						world.spawnGroup("monsters_third_wave");
+					}
+					
+					world.setStatus(world.getStatus() + 1);
+				}
+				catch (Exception e)
+				{
+					LOGGER.warning("Castle HopeWithinTheDarkness Monster Spawn error: " + e);
+				}
+				break;
+			}
+			// Manages complete dungeon event.
+			case "COMPLETE_DUNGEON":
+			{
+				final Instance world = params.getObject("world", Instance.class);
+				try
+				{
+					if (world.getStatus() == 4)
+					{
+						world.setParameter("underAttack", false);
+						
+						for (Npc _npc : world.getNpcs())
+						{
+							if ((_npc != null) && ((_npc.getId() >= NPC_KNIGHT) && (_npc.getId() <= NPC_WARRIOR)))
+							{
+								cancelScriptTimer("check_for_foes", _npc);
+								cancelScriptTimer("buff", _npc);
+								if (_npc.getId() == NPC_KNIGHT)
+								{
+									_npc.broadcastPacket(new NpcSay(_npc.getObjectId(), ChatType.SHOUT, _npc.getId(), STRINGID_WIN));
+								}
+							}
+						}
+						
+						if (player != null)
+						{
+							final Party party = player.getParty();
+							if (party == null)
+							{
+								rewardPlayer(player);
+							}
+							else
+							{
+								for (Player partyMember : party.getMembers())
+								{
+									if ((partyMember != null) && (partyMember.getInstanceId() == player.getInstanceId()))
+									{
+										rewardPlayer(partyMember);
+									}
+								}
+							}
+						}
+					}
+				}
+				catch (Exception e)
+				{
+					LOGGER.warning("Complete dungeon manage error: " + e);
+				}
+				break;
 			}
 		}
-		else if (event.equalsIgnoreCase("CastleWarden-15.htm"))
-		{
-			qs.exitQuest(true, true);
-		}
-		
-		return htmltext;
 	}
 	
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(player);
-		if (tmpworld instanceof CAUWorld)
+		final Instance world = player.getInstanceWorld();
+		if (world != null)
 		{
-			final CAUWorld world = (CAUWorld) tmpworld;
-			if (world.underAttack)
+			if (world.getParameters().getBoolean("underAttack", false))
 			{
 				return "Victim-02.html";
 			}
@@ -329,61 +445,57 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 	{
 		String htmltext = Quest.getNoQuestMsg(player);
 		final QuestState qs = getQuestState(player, true);
-		if ((npc.getId() >= NPC_KNIGHT) && (npc.getId() <= NPC_WARRIOR))
+		final int npcId = npc.getId();
+		if ((npcId >= NPC_KNIGHT) && (npcId <= NPC_WARRIOR))
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(player);
-			if (tmpworld instanceof CAUWorld)
+			final Instance world = player.getInstanceWorld();
+			if (world != null)
 			{
-				final CAUWorld world = (CAUWorld) tmpworld;
-				world.removeAllowed(player);
-				final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
-				final Location loc = inst.getExitLoc();
-				teleportPlayer(player, loc, 0);
+				world.ejectPlayer(player);
 				return null;
 			}
 		}
 		
-		if ((player.getClan() == null) || (npc.getCastle() == null) || (player.getClan().getCastleId() != npc.getCastle().getResidenceId()))
+		final Clan clan = player.getClan();
+		final Castle castle = npc.getCastle();
+		if ((clan == null) || (castle == null) || (clan.getCastleId() != castle.getResidenceId()))
 		{
 			return "CastleWarden-03.html";
 		}
-		else if (qs != null)
+		
+		int cond = 0;
+		if (qs.isCreated())
 		{
-			final int npcId = npc.getId();
-			int cond = 0;
-			if (qs.isCreated())
+			qs.setCond(0);
+		}
+		else
+		{
+			cond = qs.getCond();
+		}
+		
+		if (CASTLE_DUNGEONS.containsKey(npcId) && (cond == 0))
+		{
+			if (player.getLevel() >= MIN_LEVEL)
 			{
-				qs.setCond(0);
+				htmltext = "CastleWarden-01.htm";
 			}
 			else
 			{
-				cond = qs.getCond();
+				htmltext = "CastleWarden-04.html";
+				qs.exitQuest(true);
 			}
-			
-			if (CASTLE_DUNGEONS.containsKey(npcId) && (cond == 0))
+		}
+		else if (CASTLE_DUNGEONS.containsKey(npcId) && (cond > 0) && (qs.isStarted()))
+		{
+			if (cond == 1)
 			{
-				if (player.getLevel() >= 80)
-				{
-					htmltext = "CastleWarden-01.htm";
-				}
-				else
-				{
-					htmltext = "CastleWarden-04.html";
-					qs.exitQuest(true);
-				}
+				htmltext = "CastleWarden-15.htm";
 			}
-			else if (CASTLE_DUNGEONS.containsKey(npcId) && (cond > 0) && (qs.isStarted()))
+			else if (cond == 3)
 			{
-				if (cond == 1)
-				{
-					htmltext = "CastleWarden-15.htm";
-				}
-				else if (cond == 3)
-				{
-					rewardItems(player, KNIGHT_EPALUETTE, 159);
-					qs.exitQuest(true, true);
-					htmltext = "CastleWarden-16.html";
-				}
+				rewardItems(player, KNIGHTS_EPAULETTE, EPAULETTE_COUNT);
+				qs.exitQuest(true, true);
+				htmltext = "CastleWarden-16.html";
 			}
 		}
 		
@@ -414,7 +526,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 				if ((attacker.getBuffCount() > 0) || (attacker.getDanceCount() > 0))
 				{
 					npc.setTarget(attacker);
-					npc.doSimultaneousCast(RAID_CURSE.getSkill());
+					SkillCaster.triggerCast(npc, attacker, RAID_CURSE.getSkill());
 				}
 				else if (player.getParty() != null)
 				{
@@ -423,7 +535,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 						if ((pmember.getBuffCount() > 0) || (pmember.getDanceCount() > 0))
 						{
 							npc.setTarget(pmember);
-							npc.doSimultaneousCast(RAID_CURSE.getSkill());
+							SkillCaster.triggerCast(npc, pmember, RAID_CURSE.getSkill());
 						}
 					}
 				}
@@ -439,44 +551,40 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), STRINGID_DIE[npc.getId() - 36562]));
 			
 			// All other friendly NPCs do suicide - start timer
-			startQuestTimer("suicide", 1500, npc, null);
-			cancelQuestTimer("check_for_foes", npc, null);
-			cancelQuestTimer("buff", npc, null);
+			startScriptTimer("suicide", 1500, npc);
+			cancelScriptTimer("check_for_foes", npc);
+			cancelScriptTimer("buff", npc);
 		}
 		
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof CAUWorld)
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
 		{
-			final CAUWorld world = (CAUWorld) tmpworld;
 			if (ArrayUtil.contains(BOSSES, npc.getId()))
 			{
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), STRINGID_BOSS_DEATH));
 			}
 			
-			if ((tmpworld.getStatus() == 3) && (ArrayUtil.contains(BOSSES, npc.getId()) || ArrayUtil.contains(MONSTERS, npc.getId())))
+			if ((world.getStatus() == 3) && (ArrayUtil.contains(BOSSES, npc.getId()) || ArrayUtil.contains(MONSTERS, npc.getId())))
 			{
-				world.allMonstersDead = true;
-				final Instance inst = InstanceManager.getInstance().getInstance(tmpworld.getInstanceId());
-				if (inst != null)
+				boolean allMonstersDead = true;
+				for (Npc _npc : world.getNpcs())
 				{
-					for (Npc _npc : inst.getNpcs())
+					if ((_npc != null) && !_npc.isDead() && (ArrayUtil.contains(BOSSES, _npc.getId()) || ArrayUtil.contains(MONSTERS, _npc.getId())))
 					{
-						if ((_npc != null) && !_npc.isDead() && (ArrayUtil.contains(BOSSES, _npc.getId()) || ArrayUtil.contains(MONSTERS, _npc.getId())))
-						{
-							world.allMonstersDead = false;
-							break;
-						}
+						allMonstersDead = false;
+						break;
 					}
+				}
+				
+				if (allMonstersDead)
+				{
+					world.setStatus(4);
 					
-					if (world.allMonstersDead)
-					{
-						tmpworld.setStatus(4);
-						
-						// Destroy instance after 5 minutes
-						inst.setDuration(5 * 60000);
-						inst.setEmptyDestroyTime(0);
-						ThreadPool.schedule(new completeDungeon(world, player), 1500);
-					}
+					// Destroy instance after 5 minutes
+					world.setDuration(5);
+					final StatSet params = new StatSet();
+					params.set("world", world);
+					startScriptTimer("COMPLETE_DUNGEON", params, 1500, null, player);
 				}
 			}
 		}
@@ -486,62 +594,62 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 	public void onSpawn(Npc npc)
 	{
 		// Buff players every two minutes, check for foes in aggro range
-		if ((npc.getId() >= NPC_KNIGHT) && (npc.getId() <= NPC_WARRIOR))
+		final int npcId = npc.getId();
+		if ((npcId >= NPC_KNIGHT) && (npcId <= NPC_WARRIOR))
 		{
-			startQuestTimer("buff", 120000, npc, null);
-			startQuestTimer("check_for_foes", 120000, npc, null);
-			if (npc.getId() == NPC_KNIGHT)
+			startScriptTimer("buff", 120000, npc);
+			startScriptTimer("check_for_foes", 120000, npc);
+			if (npcId == NPC_KNIGHT)
 			{
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), STRINGID_WELCOME));
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npcId, STRINGID_WELCOME));
 			}
+			
+			return;
 		}
-		else if (Arrays.binarySearch(BOSSES, npc.getId()) >= 0)
+		
+		final int boss = Arrays.binarySearch(BOSSES, npcId);
+		if (boss >= 0)
 		{
-			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), STRINGID_BOSS_SPAWN[Arrays.binarySearch(BOSSES, npc.getId())]));
+			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npcId, STRINGID_BOSS_SPAWN[boss]));
 		}
 	}
 	
 	private String checkEnterConditions(Player player, Npc npc)
 	{
-		if (DEBUG)
-		{
-			return null;
-		}
-		
 		final Castle castle = npc.getCastle();
 		final CastleDungeon dungeon = CASTLE_DUNGEONS.get(npc.getId());
-		boolean haveContract = false;
 		if ((player == null) || (castle == null) || (dungeon == null))
 		{
 			return "CastleWarden-03.html";
 		}
 		
-		// Check if castle have contract with fortress
-		if (CHECK_FOR_CONTRACT)
+		final int castleId = castle.getResidenceId();
+		boolean haveContract = false;
+		
+		// The castle only opens the dungeon while one of its forts is under contract.
+		for (Fort fort : FortManager.getInstance().getForts())
 		{
-			for (Fort fort : FortManager.getInstance().getForts())
+			if (fort.getContractedCastleId() == castleId)
 			{
-				if (fort.getContractedCastleId() == castle.getResidenceId())
-				{
-					haveContract = true;
-					break;
-				}
-			}
-			
-			if (!haveContract)
-			{
-				return "CastleWarden-13a.html";
+				haveContract = true;
+				break;
 			}
 		}
 		
-		QuestState qs = player.getQuestState(getName());
+		if (!haveContract)
+		{
+			return "CastleWarden-13a.html";
+		}
+		
+		final String questName = getName();
+		QuestState qs = player.getQuestState(questName);
 		
 		// Check if player has quest
 		if ((qs == null) || qs.isCreated())
 		{
 			// Check if player is from clan, that owns castle
 			final Clan clan = player.getClan();
-			if ((clan == null) || (clan.getCastleId() != castle.getResidenceId()))
+			if ((clan == null) || (clan.getCastleId() != castleId))
 			{
 				return "CastleWarden-08.html";
 			}
@@ -567,7 +675,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 		
 		for (Player partyMember : party.getMembers())
 		{
-			qs = partyMember.getQuestState(getName());
+			qs = partyMember.getQuestState(questName);
 			
 			// Check if each party member has quest
 			if ((qs == null) || qs.isCreated())
@@ -575,14 +683,14 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 				return getHtm(player, "CastleWarden-12.html").replace("%player%", partyMember.getName());
 			}
 			
-			final Clan clan = player.getClan();
-			if ((clan == null) || (clan.getCastleId() != castle.getResidenceId()))
+			final Clan memberClan = partyMember.getClan();
+			if ((memberClan == null) || (memberClan.getCastleId() != castleId))
 			{
 				return getHtm(player, "CastleWarden-11.html").replace("%player%", partyMember.getName());
 			}
 			
 			// Check if each party member not very far from leader
-			if (!LocationUtil.checkIfInRange(1000, player, partyMember, true))
+			if (!LocationUtil.checkIfInRange(PARTY_RANGE, player, partyMember, true))
 			{
 				return getHtm(player, "CastleWarden-17.html").replace("%player%", partyMember.getName());
 			}
@@ -596,21 +704,31 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 		return null;
 	}
 	
-	protected String enterInstance(Player player, String template, Location coords, CastleDungeon dungeon, String ret)
+	protected String enterInstance(Player player, Location coords, CastleDungeon dungeon, String ret)
 	{
 		// Check for existing instances for this player
-		InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 		
 		// Existing instance
 		if (world != null)
 		{
-			if (!(world instanceof CAUWorld))
+			boolean castleDungeon = false;
+			for (CastleDungeon existing : CASTLE_DUNGEONS.values())
+			{
+				if (existing.getInstanceId() == world.getTemplateId())
+				{
+					castleDungeon = true;
+					break;
+				}
+			}
+			
+			if (!castleDungeon)
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
 				return "";
 			}
 			
-			teleportPlayer(player, coords, world.getInstanceId());
+			teleportPlayer(player, coords, world.getId());
 			return "";
 		}
 		
@@ -621,185 +739,34 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 		}
 		
 		final Party party = player.getParty();
-		world = new CAUWorld();
-		final Instance instance = InstanceManager.getInstance().createDynamicInstance(dungeon.getInstanceId());
-		world.setInstance(instance);
-		instance.setExitLoc(new Location(player));
-		final int instanceId = world.getInstanceId();
-		dungeon.setReEnterTime(System.currentTimeMillis() + REENTER_INTERVAL);
-		InstanceManager.getInstance().addWorld(world);
-		ThreadPool.schedule(new spawnNpcs((CAUWorld) world), INITIAL_SPAWN_DELAY);
-		if (DEBUG)
-		{
-			LOGGER.info("Castle HopeWithinTheDarkness started " + template + " Instance: " + instanceId + " created by player: " + player.getName());
-		}
-		
-		// Teleport players
-		if (player.getParty() == null)
+		if (party == null)
 		{
 			return "CastleWarden-09.html";
 		}
 		
+		world = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(dungeon.getInstanceId()), player);
+		final int instanceId = world.getId();
+		dungeon.setReEnterTime(System.currentTimeMillis() + REENTER_INTERVAL);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SPAWN_NPCS_INITIAL", params, INITIAL_SPAWN_DELAY, null, player);
+		
+		// Teleport players
 		for (Player partyMember : party.getMembers())
 		{
 			teleportPlayer(partyMember, coords, instanceId);
 			world.addAllowed(partyMember);
-			if (partyMember.getQuestState(getName()) == null)
+			
+			QuestState memberState = getQuestState(partyMember, false);
+			if (memberState == null)
 			{
-				newQuestState(partyMember);
+				memberState = newQuestState(partyMember);
 			}
 			
-			partyMember.getQuestState(getName()).setCond(2);
+			memberState.setCond(2);
 		}
 		
 		return getHtm(player, "CastleWarden-13.html").replace("%clan%", player.getClan().getName());
-	}
-	
-	// Spawns npcs and bosses
-	private class spawnNpcs implements Runnable
-	{
-		private final CAUWorld _world;
-		
-		public spawnNpcs(CAUWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			try
-			{
-				final Instance instance = InstanceManager.getInstance().getInstance(_world.getInstanceId());
-				if (_world.getStatus() == 0)
-				{
-					instance.spawnGroup("victims");
-					instance.spawnGroup("bosses_1");
-					
-					ThreadPool.schedule(new spawnNpcs(_world), WAVE_SPAWN_DELAY);
-					ThreadPool.schedule(new spawnPrivates(_world), PRIVATE_SPAWN_DELAY);
-				}
-				else if (_world.getStatus() == 1)
-				{
-					instance.spawnGroup("bosses_2");
-					
-					ThreadPool.schedule(new spawnNpcs(_world), WAVE_SPAWN_DELAY);
-					ThreadPool.schedule(new spawnPrivates(_world), PRIVATE_SPAWN_DELAY);
-				}
-				else if (_world.getStatus() == 2)
-				{
-					instance.spawnGroup("bosses_3");
-					
-					ThreadPool.schedule(new spawnPrivates(_world), PRIVATE_SPAWN_DELAY);
-				}
-			}
-			catch (Exception e)
-			{
-				LOGGER.warning("Castle HopeWithinTheDarkness NPC Spawn error: " + e);
-			}
-		}
-	}
-	
-	// Spawns monsters (minions)
-	private class spawnPrivates implements Runnable
-	{
-		private final CAUWorld _world;
-		
-		public spawnPrivates(CAUWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			try
-			{
-				final Instance instance = InstanceManager.getInstance().getInstance(_world.getInstanceId());
-				if (_world.getStatus() == 0)
-				{
-					instance.spawnGroup("monsters_first_wave");
-					
-					_world.underAttack = true;
-				}
-				else if (_world.getStatus() == 1)
-				{
-					instance.spawnGroup("monsters_second_wave");
-				}
-				else if (_world.getStatus() == 2)
-				{
-					instance.spawnGroup("monsters_third_wave");
-				}
-				
-				_world.setStatus(_world.getStatus() + 1);
-			}
-			catch (Exception e)
-			{
-				LOGGER.warning("Castle HopeWithinTheDarkness Monster Spawn error: " + e);
-			}
-		}
-	}
-	
-	// Manages complete dungeon event
-	private class completeDungeon implements Runnable
-	{
-		private final CAUWorld _world;
-		private final Player _player;
-		
-		public completeDungeon(CAUWorld world, Player player)
-		{
-			_world = world;
-			_player = player;
-		}
-		
-		@Override
-		public void run()
-		{
-			try
-			{
-				if (_world.getStatus() == 4)
-				{
-					_world.underAttack = false;
-					
-					final Instance inst = InstanceManager.getInstance().getInstance(_world.getInstanceId());
-					for (Npc _npc : inst.getNpcs())
-					{
-						if ((_npc != null) && ((_npc.getId() >= NPC_KNIGHT) && (_npc.getId() <= NPC_WARRIOR)))
-						{
-							cancelQuestTimer("check_for_foes", _npc, null);
-							cancelQuestTimer("buff", _npc, null);
-							if (_npc.getId() == NPC_KNIGHT)
-							{
-								_npc.broadcastPacket(new NpcSay(_npc.getObjectId(), ChatType.SHOUT, _npc.getId(), STRINGID_WIN));
-							}
-						}
-					}
-					
-					if (_player != null)
-					{
-						final Party party = _player.getParty();
-						if (party == null)
-						{
-							rewardPlayer(_player);
-						}
-						else
-						{
-							for (Player partyMember : party.getMembers())
-							{
-								if ((partyMember != null) && (partyMember.getInstanceId() == _player.getInstanceId()))
-								{
-									rewardPlayer(partyMember);
-								}
-							}
-						}
-					}
-				}
-			}
-			catch (Exception e)
-			{
-				LOGGER.warning("Complete dungeon manage error: " + e);
-			}
-		}
 	}
 	
 	protected void rewardPlayer(Player player)

@@ -510,7 +510,8 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<trait>DISARM</trait>
 		<effects>
@@ -525,8 +526,12 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="Speed">
-				<amount>-10</amount>
+				<amount>-30</amount>
 				<mode>PER</mode>
+			</effect>
+			<effect name="DamOverTime">
+				<power>1000</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
@@ -553,7 +558,8 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="Disarmor">
@@ -567,8 +573,12 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="Speed">
-				<amount>-10</amount>
+				<amount>-30</amount>
 				<mode>PER</mode>
+			</effect>
+			<effect name="DamOverTime">
+				<power>1000</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
@@ -578,7 +588,7 @@
 		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>8</abnormalLevel>
-		<abnormalTime>5</abnormalTime>
+		<abnormalTime>10</abnormalTime>
 		<abnormalType>ROGUE_DEBUFF1</abnormalType>
 		<abnormalVisualEffect>TURN_FLEE</abnormalVisualEffect>
 		<activateRate>120</activateRate>
@@ -587,19 +597,20 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>600</castRange>
+		<castRange>900</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>900</effectRange>
+		<effectRange>1100</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
-		<reuseDelay>120000</reuseDelay>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
+		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="SkillTurningOverTime">
-				<chance>8</chance>
+				<chance>10</chance>
 				<ticks>1</ticks>
 			</effect>
 		</effects>
@@ -1190,7 +1201,7 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
-		<mpConsume>200</mpConsume>
+		<mpInitialConsume>200</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="51299" toLevel="10" name="Dimension Guard">
@@ -1209,7 +1220,7 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
-		<mpConsume>100</mpConsume>
+		<mpInitialConsume>100</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 	</skill>
 </list>

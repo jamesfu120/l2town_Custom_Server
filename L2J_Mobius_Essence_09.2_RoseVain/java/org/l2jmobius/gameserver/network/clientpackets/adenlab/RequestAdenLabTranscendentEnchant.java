@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the client request to perform a transcendent enchantment within the Aden Laboratory.<br>
+ * This packet triggers the logic defined in {@code AdenLaboratoryManager} to process the enchantment.
  * @author SaltyMike
  */
 public class RequestAdenLabTranscendentEnchant extends ClientPacket

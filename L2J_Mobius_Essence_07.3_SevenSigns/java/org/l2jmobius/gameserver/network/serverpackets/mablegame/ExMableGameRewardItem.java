@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is used to send reward items to the client during Mable Game events.<br>
+ * It handles the data required to display and grant specific items to players.
+ */
 public class ExMableGameRewardItem extends ServerPacket
 {
 	private final int _itemId;
 	private final long _itemCount;
 	
+	/**
+	 * Creates a new {@code ExMableGameRewardItem} packet.<br>
+	 * This object represents an item reward given to a player.
+	 * @param itemId The unique identifier for the item.
+	 * @param itemCount The total number of items to give.
+	 */
 	public ExMableGameRewardItem(int itemId, long itemCount)
 	{
 		_itemId = itemId;

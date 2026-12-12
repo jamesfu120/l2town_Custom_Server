@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the magic lamp related configurations.
+ * This class loads all the magic lamp related configurations.<br>
+ * It provides access to settings used by the {@code MagicLamp} system.
  * @author Mobius
  */
 public class MagicLampConfig
@@ -40,6 +41,11 @@ public class MagicLampConfig
 	public static int MAGIC_LAMP_MAX_LEVEL_EXP;
 	public static double MAGIC_LAMP_CHARGE_RATE;
 	
+	/**
+	 * Loads the magic lamp configuration settings from the file.<br>
+	 * This method populates all static variables in {@code MagicLampConfig}.<br>
+	 * It uses default values if specific keys are missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(MAGIC_LAMP_FILE);

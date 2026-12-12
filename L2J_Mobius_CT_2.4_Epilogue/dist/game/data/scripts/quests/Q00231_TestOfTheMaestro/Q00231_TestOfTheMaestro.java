@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00231_TestOfTheMaestro;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of The Maestro (231)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00231_TestOfTheMaestro extends Quest
 {
@@ -136,9 +140,9 @@ public class Q00231_TestOfTheMaestro extends Quest
 				if (hasQuestItems(player, PAINT_OF_TELEPORT_DEVICE))
 				{
 					giveItems(player, BROKEN_TELEPORT_DEVICE, 1);
-					takeItems(player, PAINT_OF_TELEPORT_DEVICE, 1);
+					takeItems(player, PAINT_OF_TELEPORT_DEVICE, -1);
 					player.teleToLocation(140352, -194133, -3146);
-					startQuestTimer("SPAWN_KING_BUGBEAR", 5000, npc, player);
+					startScriptTimer("SPAWN_KING_BUGBEAR", 5000, npc, player);
 					htmltext = event;
 				}
 				break;
@@ -157,11 +161,26 @@ public class Q00231_TestOfTheMaestro extends Quest
 					takeItems(player, STINGER_WASP_NEEDLE, -1);
 					takeItems(player, MARSH_SPIDERS_WEB, -1);
 					takeItems(player, BLOOD_OF_LEECH, -1);
-					takeItems(player, INGREDIENTS_OF_ANTIDOTE, 1);
+					takeItems(player, INGREDIENTS_OF_ANTIDOTE, -1);
 					htmltext = event;
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "SPAWN_KING_BUGBEAR":
 			{
 				addAttackDesire(addSpawn(KING_BUGBEAR, 140395, -194147, -3146, 0, false, 200000, false), player);
@@ -170,8 +189,6 @@ public class Q00231_TestOfTheMaestro extends Quest
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -284,7 +301,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 					{
 						giveAdena(player, 372154, true);
 						giveItems(player, MARK_OF_MAESTRO, 1);
-						addExpAndSp(player, 2085244, 141240);
+						addExpAndSp(player, 1029122, 70620);
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
 						htmltext = "30531-06.html";
@@ -311,7 +328,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 						else
 						{
 							giveItems(player, RECOMMENDATION_OF_BALANKI, 1);
-							takeItems(player, LETTER_OF_SOLDER_DERACHMENT, 1);
+							takeItems(player, LETTER_OF_SOLDER_DERACHMENT, -1);
 							qs.setMemoState(1);
 							if (hasQuestItems(player, RECOMMENDATION_OF_ARIN, RECOMMENDATION_OF_FILAUR))
 							{
@@ -349,7 +366,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 						else if (hasQuestItems(player, REPORT_OF_CRUMA) && !hasQuestItems(player, ARCHITECTURE_OF_CRUMA))
 						{
 							giveItems(player, RECOMMENDATION_OF_FILAUR, 1);
-							takeItems(player, REPORT_OF_CRUMA, 1);
+							takeItems(player, REPORT_OF_CRUMA, -1);
 							qs.setMemoState(1);
 							if (hasQuestItems(player, RECOMMENDATION_OF_BALANKI, RECOMMENDATION_OF_ARIN))
 							{
@@ -409,10 +426,10 @@ public class Q00231_TestOfTheMaestro extends Quest
 						else if (hasQuestItems(player, BROKEN_TELEPORT_DEVICE))
 						{
 							giveItems(player, TELEPORT_DEVICE, 5);
-							takeItems(player, BROKEN_TELEPORT_DEVICE, 1);
+							takeItems(player, BROKEN_TELEPORT_DEVICE, -1);
 							htmltext = "30556-06.html";
 						}
-						else if (getQuestItemsCount(player, TELEPORT_DEVICE) == 5)
+						else if (getQuestItemsCount(player, TELEPORT_DEVICE) >= 5)
 						{
 							htmltext = "30556-07.html";
 						}
@@ -433,7 +450,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 					{
 						giveItems(player, LETTER_OF_SOLDER_DERACHMENT, 1);
 						takeItems(player, NECKLACE_OF_KAMUTU, 1);
-						takeItems(player, PAINT_OF_KAMURU, 1);
+						takeItems(player, PAINT_OF_KAMURU, -1);
 						htmltext = "30671-04.html";
 					}
 					else if (hasQuestItems(player, LETTER_OF_SOLDER_DERACHMENT))
@@ -457,7 +474,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 						if (hasQuestItems(player, ARCHITECTURE_OF_CRUMA) && !hasAtLeastOneQuestItem(player, INGREDIENTS_OF_ANTIDOTE, REPORT_OF_CRUMA))
 						{
 							giveItems(player, INGREDIENTS_OF_ANTIDOTE, 1);
-							takeItems(player, ARCHITECTURE_OF_CRUMA, 1);
+							takeItems(player, ARCHITECTURE_OF_CRUMA, -1);
 							htmltext = "30673-01.html";
 						}
 						else if (hasQuestItems(player, INGREDIENTS_OF_ANTIDOTE) && !hasQuestItems(player, REPORT_OF_CRUMA))

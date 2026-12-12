@@ -18,7 +18,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -61,7 +61,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -104,7 +104,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -150,7 +150,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4027" level="1" /> <!-- Gludio Heal -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -197,7 +197,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4026" level="1" /> <!-- Gludio Flame -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -464,7 +464,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -507,7 +507,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -550,7 +550,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -596,7 +596,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4027" level="1" /> <!-- Gludio Heal -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -643,7 +643,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4026" level="1" /> <!-- Gludio Flame -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -910,7 +910,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -953,7 +953,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -996,7 +996,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -1042,7 +1042,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4027" level="1" /> <!-- Gludio Heal -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -1089,7 +1089,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4026" level="1" /> <!-- Gludio Flame -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -1356,7 +1356,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -1399,7 +1399,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -1442,7 +1442,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -1488,7 +1488,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4027" level="1" /> <!-- Gludio Heal -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -1535,7 +1535,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4026" level="1" /> <!-- Gludio Flame -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -1802,7 +1802,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -1845,7 +1845,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -1888,7 +1888,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -1934,7 +1934,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4027" level="1" /> <!-- Gludio Heal -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -1981,7 +1981,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4026" level="1" /> <!-- Gludio Flame -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->

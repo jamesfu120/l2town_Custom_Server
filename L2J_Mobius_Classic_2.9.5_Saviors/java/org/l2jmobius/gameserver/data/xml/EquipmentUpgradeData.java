@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of equipment upgrade data from XML files.<br>
+ * It maps configuration values to {@code EquipmentUpgradeHolder} objects for use in the game server.
  * @author Mobius
  */
 public class EquipmentUpgradeData implements IXmlReader
@@ -45,11 +47,21 @@ public class EquipmentUpgradeData implements IXmlReader
 	private static final Logger LOGGER = Logger.getLogger(EquipmentUpgradeData.class.getName());
 	private static final Map<UpgradeType, Map<Integer, EquipmentUpgradeHolder>> _upgrades = new HashMap<>();
 	
+	/**
+	 * This is the default constructor for {@code EquipmentUpgradeData}.<br>
+	 * It automatically calls the {@code load()} method.<br>
+	 * This ensures that all upgrade data is loaded when the object is created.
+	 */
 	protected EquipmentUpgradeData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the equipment upgrade data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of upgrades loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -58,11 +70,18 @@ public class EquipmentUpgradeData implements IXmlReader
 		_upgrades.put(UpgradeType.NORMAL, new HashMap<>());
 		_upgrades.put(UpgradeType.SPECIAL, new HashMap<>());
 		parseDatapackDirectory("data/stats/upgrade", false);
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _upgrades.get(UpgradeType.RARE).size() + " rare upgrade equipment data.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _upgrades.get(UpgradeType.NORMAL).size() + " normal upgrade equipment data.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _upgrades.get(UpgradeType.SPECIAL).size() + " special upgrade equipment data.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _upgrades.get(UpgradeType.RARE).size() + " rare upgrade equipment data.");
+		LOGGER.info(simpleName + ": Loaded " + _upgrades.get(UpgradeType.NORMAL).size() + " normal upgrade equipment data.");
+		LOGGER.info(simpleName + ": Loaded " + _upgrades.get(UpgradeType.SPECIAL).size() + " special upgrade equipment data.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load equipment upgrade data.<br>
+	 * This method reads the XML structure and populates the internal upgrade map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -145,14 +164,15 @@ public class EquipmentUpgradeData implements IXmlReader
 			
 			if (!Objects.equals(bonus, ""))
 			{
-				final int bonusId = Integer.parseInt(bonus.split(",")[0]);
+				final String[] bonusSplit = bonus.split(",");
+				final int bonusId = Integer.parseInt(bonusSplit[0]);
 				if (ItemData.getInstance().getTemplate(bonusId) == null)
 				{
 					LOGGER.info(getClass().getSimpleName() + ": Required bonus with id " + bonusId + " does not exist.");
 				}
 				else
 				{
-					bonusItems.add(new ItemEnchantHolder(bonusId, Integer.parseInt(bonus.split(",")[1])));
+					bonusItems.add(new ItemEnchantHolder(bonusId, Integer.parseInt(bonusSplit[1])));
 				}
 			}
 			
@@ -165,11 +185,23 @@ public class EquipmentUpgradeData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves a specific equipment upgrade based on its type and unique ID.<br>
+	 * This method looks up the data in the internal upgrade map.
+	 * @param type The {@code UpgradeType} of the upgrade to find.
+	 * @param id The unique integer {@code id} of the upgrade.
+	 * @return The corresponding {@code EquipmentUpgradeHolder} object.
+	 */
 	public EquipmentUpgradeHolder getUpgrade(UpgradeType type, int id)
 	{
 		return _upgrades.get(type).get(id);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code EquipmentUpgradeData}.<br>
+	 * This method provides a global access point to the upgrade data.
+	 * @return The single instance of {@code EquipmentUpgradeData}.
+	 */
 	public static EquipmentUpgradeData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

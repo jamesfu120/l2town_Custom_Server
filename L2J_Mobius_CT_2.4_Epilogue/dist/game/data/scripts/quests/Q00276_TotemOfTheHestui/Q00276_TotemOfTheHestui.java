@@ -1,29 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00276_TotemOfTheHestui;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
-import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -34,7 +34,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Totem of the Hestui (276)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00276_TotemOfTheHestui extends Quest
 {
@@ -56,16 +56,17 @@ public class Q00276_TotemOfTheHestui extends Quest
 		1500,
 	};
 	
-	// Misc
-	private static final List<ItemHolder> SPAWN_CHANCES = new ArrayList<>();
-	static
+	// Parasites carried and the inclusive Rand(100) ceiling that spawns the totem, tested in order.
+	private static final TotemChance[] SPAWN_CHANCES =
 	{
-		SPAWN_CHANCES.add(new ItemHolder(79, 100));
-		SPAWN_CHANCES.add(new ItemHolder(69, 20));
-		SPAWN_CHANCES.add(new ItemHolder(59, 15));
-		SPAWN_CHANCES.add(new ItemHolder(49, 10));
-		SPAWN_CHANCES.add(new ItemHolder(39, 2));
-	}
+		new TotemChance(79, 100),
+		new TotemChance(69, 20),
+		new TotemChance(59, 15),
+		new TotemChance(49, 10),
+		new TotemChance(39, 2),
+	};
+	
+	// Misc
 	private static final int MIN_LEVEL = 15;
 	private static final int GUIDE_MISSION = 41;
 	
@@ -81,119 +82,133 @@ public class Q00276_TotemOfTheHestui extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30571-03.htm"))
+		if (!event.equals("30571-03.htm") || (player.getRace() != Race.ORC) || (player.getLevel() < MIN_LEVEL))
 		{
-			qs.startQuest();
-			return event;
+			return null;
 		}
 		
-		return null;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, killer, npc, true))
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCreated())
 		{
-			switch (npc.getId())
-			{
-				case KASHA_BEAR:
-				{
-					final long chance1 = getQuestItemsCount(killer, KASHA_PARASITE);
-					final int chance2 = getRandom(100);
-					boolean chance3 = true;
-					for (ItemHolder spawnChance : SPAWN_CHANCES)
-					{
-						if ((chance1 >= spawnChance.getId()) && (chance2 <= spawnChance.getCount()))
-						{
-							addSpawn(KASHA_BEAR_TOTEM, killer);
-							takeItems(killer, KASHA_PARASITE, -1);
-							chance3 = false;
-							break;
-						}
-					}
-					
-					if (chance3)
-					{
-						giveItemRandomly(killer, KASHA_PARASITE, 1, 0, 1, true);
-					}
-					break;
-				}
-				case KASHA_BEAR_TOTEM:
-				{
-					if (giveItemRandomly(killer, KASHA_CRYSTAL, 1, 1, 1, true))
-					{
-						qs.setCond(2);
-					}
-					break;
-				}
-			}
+			return null;
 		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (player.getRace() != Race.ORC)
 			{
-				htmltext = (player.getRace() == Race.ORC) ? (player.getLevel() >= MIN_LEVEL) ? "30571-02.htm" : "30571-01.htm" : "30571-00.htm";
-				break;
+				return "30571-00.htm";
 			}
-			case State.STARTED:
+			
+			return (player.getLevel() >= MIN_LEVEL) ? "30571-02.htm" : "30571-01.htm";
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		// Retail keys the turn-in on holding the crystal, not on the cond.
+		if (!hasQuestItems(player, KASHA_CRYSTAL))
+		{
+			return "30571-04.html";
+		}
+		
+		// Newbie Guide.
+		final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+		if (newbieGuide != null)
+		{
+			final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+			if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
 			{
-				switch (qs.getCond())
+				setNRMemo(newbieGuideQs, GUIDE_MISSION);
+				setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
+				showOnScreenMsg(player, "Last duty complete. \\n Go find the Newbie Guide.", 2, 5000);
+			}
+			else
+			{
+				final int memoState = getNRMemoState(newbieGuideQs, GUIDE_MISSION);
+				if (((memoState % 100000000) / 10000000) != 1)
 				{
-					case 1:
-					{
-						htmltext = "30571-04.html";
-						break;
-					}
-					case 2:
-					{
-						if (hasQuestItems(player, KASHA_CRYSTAL))
-						{
-							// Newbie Guide.
-							final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-							if (newbieGuide != null)
-							{
-								final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-								if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-								{
-									setNRMemo(newbieGuideQs, GUIDE_MISSION);
-									setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
-									showOnScreenMsg(player, "Last duty complete. \\n Go find the Newbie Guide.", 2, 5000);
-								}
-								else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 100000000) / 10000000) != 1)
-								{
-									setNRMemo(newbieGuideQs, GUIDE_MISSION);
-									setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 10000000);
-									showOnScreenMsg(player, "Last duty complete. \\n Go find the Newbie Guide.", 2, 5000);
-								}
-								
-								newbieGuideQs.setState(State.COMPLETED);
-							}
-							
-							for (int reward : REWARDS)
-							{
-								rewardItems(player, reward, 1);
-							}
-							
-							qs.exitQuest(true, true);
-							htmltext = "30571-05.html";
-						}
-						break;
-					}
+					setNRMemoState(newbieGuideQs, GUIDE_MISSION, memoState + 10000000);
+					showOnScreenMsg(player, "Last duty complete. \\n Go find the Newbie Guide.", 2, 5000);
 				}
-				break;
+			}
+			
+			newbieGuideQs.setState(State.COMPLETED);
+		}
+		
+		for (int reward : REWARDS)
+		{
+			rewardItems(player, reward, 1);
+		}
+		
+		qs.exitQuest(true, true);
+		return "30571-05.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail resolves the receiver through the last attacker on both mobs, so no party distribution here.
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isCond(1) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, killer, npc, true))
+		{
+			return;
+		}
+		
+		if (npc.getId() == KASHA_BEAR_TOTEM)
+		{
+			if (giveItemRandomly(killer, KASHA_CRYSTAL, 1, 1, 1, true))
+			{
+				qs.setCond(2);
+			}
+			return;
+		}
+		
+		// The more parasites carried the likelier the totem appears; the first tier that fits wins.
+		final long parasites = getQuestItemsCount(killer, KASHA_PARASITE);
+		final int roll = getRandom(100);
+		for (TotemChance spawn : SPAWN_CHANCES)
+		{
+			if ((parasites >= spawn.getParasites()) && (roll <= spawn.getChance()))
+			{
+				addSpawn(KASHA_BEAR_TOTEM, killer);
+				takeItems(killer, KASHA_PARASITE, -1);
+				return;
 			}
 		}
 		
-		return htmltext;
+		giveItemRandomly(killer, KASHA_PARASITE, 1, 0, 1, true);
+	}
+	
+	private static class TotemChance
+	{
+		private final int _parasites;
+		private final int _chance;
+		
+		public TotemChance(int parasites, int chance)
+		{
+			_parasites = parasites;
+			_chance = chance;
+		}
+		
+		public int getParasites()
+		{
+			return _parasites;
+		}
+		
+		public int getChance()
+		{
+			return _chance;
+		}
 	}
 }

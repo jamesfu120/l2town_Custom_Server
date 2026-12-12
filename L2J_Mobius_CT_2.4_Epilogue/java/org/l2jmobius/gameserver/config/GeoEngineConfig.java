@@ -26,7 +26,8 @@ import java.nio.file.Paths;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the geo engine related configurations.
+ * This class handles the loading of all configuration settings for the {@code GeoEngine}.<br>
+ * It provides access to various parameters used by the geo engine system.
  * @author Mobius
  */
 public class GeoEngineConfig
@@ -36,7 +37,6 @@ public class GeoEngineConfig
 	
 	// Constants
 	public static Path GEODATA_PATH;
-	public static Path PATHNODE_PATH;
 	public static Path GEOEDIT_PATH;
 	public static int PATHFINDING;
 	public static String PATHFIND_BUFFERS;
@@ -44,15 +44,18 @@ public class GeoEngineConfig
 	public static float MEDIUM_WEIGHT;
 	public static float HIGH_WEIGHT;
 	public static boolean ADVANCED_DIAGONAL_STRATEGY;
-	public static boolean AVOID_OBSTRUCTED_PATH_NODES;
 	public static float DIAGONAL_WEIGHT;
 	public static int MAX_POSTFILTER_PASSES;
 	
+	/**
+	 * Loads the configuration settings for the geo engine.<br>
+	 * This method reads values from the {@code GEOENGINE_CONFIG_FILE}.<br>
+	 * It populates all static fields in the {@code GeoEngineConfig} class.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(GEOENGINE_CONFIG_FILE);
 		GEODATA_PATH = Paths.get(ServerConfig.DATAPACK_ROOT.getPath() + "/" + config.getString("GeoDataPath", "geodata"));
-		PATHNODE_PATH = Paths.get(ServerConfig.DATAPACK_ROOT.getPath() + "/" + config.getString("PathnodePath", "pathnode"));
 		GEOEDIT_PATH = Paths.get(ServerConfig.DATAPACK_ROOT.getPath() + "/" + config.getString("GeoEditPath", "saves"));
 		PATHFINDING = config.getInt("PathFinding", 0);
 		PATHFIND_BUFFERS = config.getString("PathFindBuffers", "100x6;128x6;192x6;256x4;320x4;384x4;500x2");
@@ -60,7 +63,6 @@ public class GeoEngineConfig
 		MEDIUM_WEIGHT = config.getFloat("MediumWeight", 2);
 		HIGH_WEIGHT = config.getFloat("HighWeight", 3);
 		ADVANCED_DIAGONAL_STRATEGY = config.getBoolean("AdvancedDiagonalStrategy", true);
-		AVOID_OBSTRUCTED_PATH_NODES = config.getBoolean("AvoidObstructedPathNodes", true);
 		DIAGONAL_WEIGHT = config.getFloat("DiagonalWeight", 0.707f);
 		MAX_POSTFILTER_PASSES = config.getInt("MaxPostfilterPasses", 3);
 	}

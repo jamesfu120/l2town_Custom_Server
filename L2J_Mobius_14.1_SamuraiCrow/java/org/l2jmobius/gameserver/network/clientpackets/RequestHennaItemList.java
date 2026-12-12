@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.HennaEquipList;
 
 /**
+ * This packet is sent by the client to request a list of available henna items.<br>
+ * It allows the server to respond with the appropriate {@code HennaEquipList} data.
  * @author Tempy
  */
 public class RequestHennaItemList extends ClientPacket

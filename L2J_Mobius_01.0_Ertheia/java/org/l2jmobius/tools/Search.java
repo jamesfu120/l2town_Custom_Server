@@ -75,15 +75,19 @@ import javax.swing.WindowConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableRowSorter;
 
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.commons.ui.DarkTheme;
+import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.SplashScreen;
+import org.l2jmobius.commons.ui.WindowSize;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * A search tool that searches for patterns in files within a directory, while ignoring specified folders or files.
+ * A search tool that finds specific patterns within files inside a directory.<br>
+ * It allows users to exclude certain folders or files from the search results.
  * @author Mobius
  */
 public class Search extends JFrame
@@ -133,7 +137,9 @@ public class Search extends JFrame
 	private List<String> _selectedFilePaths = new ArrayList<>();
 	
 	/**
-	 * Starts the search tool and interacts with the user.
+	 * Initializes the application by determining the display mode.<br>
+	 * It checks the configuration to decide whether to launch the GUI or the console.<br>
+	 * If a GUI is enabled, it sets necessary system properties and activates themes.
 	 */
 	private Search()
 	{
@@ -159,6 +165,10 @@ public class Search extends JFrame
 			{
 				DarkTheme.activate();
 			}
+			else
+			{
+				LightTheme.activate();
+			}
 			
 			gui();
 		}
@@ -168,6 +178,12 @@ public class Search extends JFrame
 		}
 	}
 	
+	/**
+	 * Initializes and displays the graphical user interface for the search tool.<br>
+	 * This method sets up the splash screen, window properties, and all UI components.<br>
+	 * It configures the search fields, file type checkboxes, result table, and progress bar.<br>
+	 * It also attaches necessary action listeners to handle user interactions.
+	 */
 	private void gui()
 	{
 		// Show Splash Screen for 3 seconds.
@@ -196,6 +212,7 @@ public class Search extends JFrame
 		setTitle("Mobius - Search");
 		setMinimumSize(new Dimension(800, 600));
 		setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		WindowSize.applyDefault(this);
 		setLocationRelativeTo(null);
 		
 		// Create the search panel.
@@ -318,9 +335,10 @@ public class Search extends JFrame
 		resultTable.setAutoCreateRowSorter(true);
 		
 		// Set the preferred width of the Matches column to a smaller value.
-		final TableColumn matchesColumn1 = resultTable.getColumnModel().getColumn(0);
+		final TableColumnModel columnModel = resultTable.getColumnModel();
+		final TableColumn matchesColumn1 = columnModel.getColumn(0);
 		matchesColumn1.setPreferredWidth(740);
-		final TableColumn matchesColumn2 = resultTable.getColumnModel().getColumn(1);
+		final TableColumn matchesColumn2 = columnModel.getColumn(1);
 		matchesColumn2.setPreferredWidth(60);
 		
 		// Create a custom cell renderer to align text to the right.
@@ -440,8 +458,10 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Opens the specified file with the operating system's default application.
-	 * @param filePath The path of the file to open.
+	 * Opens the specified file using the system default application.<br>
+	 * It checks if the file exists before attempting to open it.<br>
+	 * If the desktop is not supported, an error message is printed.
+	 * @param filePath The path of the file to be opened.
 	 */
 	private void openFile(String filePath)
 	{
@@ -472,8 +492,10 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Opens the file's location in the system's file explorer.
-	 * @param filePath The path of the file.
+	 * Opens the folder containing the specified file in the system's file explorer.<br>
+	 * It checks if the file exists and if the desktop environment is supported.<br>
+	 * If browsing the directory fails, it attempts to open the parent directory instead.
+	 * @param filePath The path of the file to locate.
 	 */
 	private void openFileLocation(String filePath)
 	{
@@ -511,9 +533,10 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Copies the actual file to the system clipboard,<br>
-	 * allowing the user to paste the file into another folder or location using the operating system's file explorer.
-	 * @param filePaths The paths to copy to the clipboard.
+	 * Copies a list of files to the system clipboard.<br>
+	 * This method verifies that all provided paths exist before copying.<br>
+	 * If any file is missing, it prints an error and stops.
+	 * @param filePaths A {@code List} of strings representing the paths to copy.
 	 */
 	private void copyFile(List<String> filePaths)
 	{
@@ -568,9 +591,10 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Copies the file path to the system clipboard as a string.<br>
-	 * This allows the user to paste the file path into other applications.
-	 * @param filePaths The paths to copy to the clipboard.
+	 * Copies a list of file paths to the system clipboard.<br>
+	 * It joins all paths using the system line separator.<br>
+	 * The result is stored as a {@code StringSelection}.
+	 * @param filePaths A {@code List} of strings containing the file paths to copy.
 	 */
 	private void copyFileLocation(List<String> filePaths)
 	{
@@ -584,9 +608,10 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Displays a dialog with the properties of the specified file,<br>
-	 * including its name, size, creation date and last modified date.
-	 * @param filePath The path of the file whose properties are to be displayed.
+	 * Displays the properties of a specific file in a dialog box.<br>
+	 * It shows the name, size, creation date, and last modified time.<br>
+	 * If an error occurs, it displays an error message to the user.
+	 * @param filePath The path to the file to be displayed.
 	 */
 	private void showProperties(String filePath)
 	{
@@ -619,8 +644,9 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Formats the file size in a human-readable format (e.g., KB, MB, GB).
-	 * @param size The file size in bytes.
+	 * Converts a file size from bytes into a human-readable string.<br>
+	 * It automatically selects the best unit like KB, MB, or GB.
+	 * @param size The size of the file in bytes.
 	 * @return A formatted string representing the file size.
 	 */
 	private String formatFileSize(long size)
@@ -643,6 +669,12 @@ public class Search extends JFrame
 		}
 	}
 	
+	/**
+	 * Starts or stops the file search process based on the current state.<br>
+	 * It validates the input text and determines which file extensions to include.<br>
+	 * The search runs in a background thread using {@code SwingWorker}.<br>
+	 * It updates the UI with progress, results, and final statistics.
+	 */
 	private void performGuiSearch()
 	{
 		if (_isSearching)
@@ -849,6 +881,11 @@ public class Search extends JFrame
 		worker.execute();
 	}
 	
+	/**
+	 * Starts the search process using the console interface.<br>
+	 * It prompts the user for a regex pattern and scans files in {@code START_DIR}.<br>
+	 * The results are printed directly to the standard output.
+	 */
 	private void console()
 	{
 		System.out.println("=========================================================");
@@ -917,9 +954,10 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Checks if a file should be processed based on the ignore list and allowed extensions.
-	 * @param path The path to check.
-	 * @return True if the file should be processed, false otherwise.
+	 * Determines if a file is eligible for processing.<br>
+	 * It checks the path against an ignore list and validates allowed extensions.
+	 * @param path The {@code Path} of the file to check.
+	 * @return {@code true} if the file should be processed, {@code false} otherwise.
 	 */
 	private boolean shouldProcessFile(Path path)
 	{
@@ -952,10 +990,12 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Counts the number of times the specified regex pattern appears in the file.
-	 * @param file The file to check.
-	 * @param pattern The compiled regex pattern.
-	 * @return The number of matches found in the file.
+	 * Counts how many times a specific pattern appears in a file.<br>
+	 * It reads the file content using {@code UTF-8} encoding.<br>
+	 * If an {@code IOException} occurs, it returns 0.
+	 * @param file The {@code Path} to the file being searched.
+	 * @param pattern The {@code Pattern} to search for within the file.
+	 * @return The total number of matches found in the file content.
 	 */
 	private int countPatternMatches(Path file, Pattern pattern)
 	{
@@ -980,10 +1020,10 @@ public class Search extends JFrame
 	}
 	
 	/**
-	 * Main method to run the search tool.
-	 * @param args Command-line arguments. Supported arguments:<br>
-	 *            - `-ext`: Comma-separated list of file extensions to search (e.g., `-ext=java,xml,html`).<br>
-	 *            - `-caseSensitive`: Disable case-insensitive search (case-sensitive search will be performed).
+	 * This is the main entry point for the application.<br>
+	 * It parses command-line arguments to configure settings.<br>
+	 * It then launches the graphical user interface on the event dispatch thread.
+	 * @param args A list of command-line arguments used to set configuration options.
 	 */
 	public static void main(String[] args)
 	{

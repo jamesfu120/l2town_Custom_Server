@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillConditionAffectType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is currently wearing a specific item to use a skill.<br>
+ * This condition validates the equipment status of the {@code Creature} before executing a {@code Skill}.
  * @author Mobius
  */
 public class OpEquipItemSkillCondition implements ISkillCondition
@@ -39,6 +41,12 @@ public class OpEquipItemSkillCondition implements ISkillCondition
 	private final Set<Integer> _itemIds = new HashSet<>();
 	private final SkillConditionAffectType _affectType;
 	
+	/**
+	 * Creates a new condition based on equipped items.<br>
+	 * This constructor initializes the required item IDs and the affect type.<br>
+	 * It reads these values from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public OpEquipItemSkillCondition(StatSet params)
 	{
 		final List<Integer> itemIds = params.getList("itemIds", Integer.class);
@@ -54,6 +62,14 @@ public class OpEquipItemSkillCondition implements ISkillCondition
 		_affectType = params.getEnum("affectType", SkillConditionAffectType.class);
 	}
 	
+	/**
+	 * Checks if the skill can be used based on equipped items.<br>
+	 * It verifies if specific item IDs are worn by the caster, the target, or both.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

@@ -917,8 +917,8 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">30</value>
-					<value level="2">60</value>
+					<value level="1">3</value>
+					<value level="2">6</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -1241,9 +1241,9 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">40</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">4</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -2288,7 +2288,7 @@
 		</reuseDelay>
 		<reuseDelayGroup>35226</reuseDelayGroup>
 		<staticReuse>true</staticReuse>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -2337,7 +2337,7 @@
 		</reuseDelay>
 		<reuseDelayGroup>35226</reuseDelayGroup>
 		<staticReuse>true</staticReuse>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
@@ -2385,11 +2385,11 @@
 		</reuseDelay>
 		<reuseDelayGroup>35226</reuseDelayGroup>
 		<staticReuse>true</staticReuse>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2539,21 +2539,13 @@
 				<chance>30</chance>
 			</effect>
 			<effect name="AttackTrait"> <!-- CONFUSION ATTACK -->
-				<AGGRESSION>30</AGGRESSION>
-				<SHOCK>30</SHOCK>
-				<AIRBIND>30</AIRBIND>
-				<KNOCKDOWN>30</KNOCKDOWN>
-				<KNOCKBACK>30</KNOCKBACK>
-				<PARALYZE>30</PARALYZE>
+				<OBSTRUCTION>30</OBSTRUCTION>
+				<CONFUSION>30</CONFUSION>
 				<PULL>30</PULL>
 			</effect>
 			<effect name="DefenceTrait"> <!-- CONFUSION RESISTANCE -->
-				<AGGRESSION>30</AGGRESSION>
-				<SHOCK>30</SHOCK>
-				<AIRBIND>30</AIRBIND>
-				<KNOCKDOWN>30</KNOCKDOWN>
-				<KNOCKBACK>30</KNOCKBACK>
-				<PARALYZE>30</PARALYZE>
+				<OBSTRUCTION>30</OBSTRUCTION>
+				<CONFUSION>30</CONFUSION>
 				<PULL>30</PULL>
 			</effect>
 		</effects>

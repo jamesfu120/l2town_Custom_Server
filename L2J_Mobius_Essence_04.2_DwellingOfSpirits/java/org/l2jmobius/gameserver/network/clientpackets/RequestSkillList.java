@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * @version 1.4
+ * This packet is sent by the client to request a list of available skills.<br>
+ * It allows the server to identify which skills should be displayed to the {@code Player}.
  */
 public class RequestSkillList extends ClientPacket
 {

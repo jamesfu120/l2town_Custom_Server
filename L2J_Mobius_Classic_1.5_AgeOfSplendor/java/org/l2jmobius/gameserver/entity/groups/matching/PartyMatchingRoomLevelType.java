@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.groups.matching;
 
+/**
+ * Defines the different difficulty levels for party matching rooms.<br>
+ * This enum is used to categorize and filter matchmaking based on player progression.
+ */
 public enum PartyMatchingRoomLevelType
 {
 	MY_LEVEL_RANGE,

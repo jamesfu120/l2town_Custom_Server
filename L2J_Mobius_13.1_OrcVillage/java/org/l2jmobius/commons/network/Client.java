@@ -23,24 +23,20 @@ package org.l2jmobius.commons.network;
 import java.util.Collection;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.l2jmobius.commons.network.buffer.ReadBuffer;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.commons.network.handler.ReadHandler;
-import org.l2jmobius.commons.network.handler.WriteHandler;
 import org.l2jmobius.commons.network.packet.WritablePacket;
 import org.l2jmobius.commons.network.pool.ResourcePool;
+import org.l2jmobius.commons.network.protection.FloodGuard;
+import org.l2jmobius.commons.network.protection.ProtectionConfig;
 
 /**
- * Abstract client entity that owns a {@link Connection} and manages packet I/O.<br>
- * <br>
- * <b>Fair-send mechanism:</b> a single global {@link ConcurrentLinkedQueue} ({@code PENDING_CLIENTS}) is used across all active clients. Whenever a client wants to send it atomically acquires the {@code _writing} flag, then adds itself to the pending queue.<br>
- * The client polled from the front of the queue sends its next packet. This round-robin approach ensures no single client can monopolise the I/O threads when many clients are active simultaneously.<br>
- * <br>
- * <b>Packet dropping:</b> when {@link ConnectionConfig#dropPackets} is enabled, packets that return {@code true} from {@link WritablePacket#canBeDropped} are silently discarded once the estimated outbound queue exceeds {@link ConnectionConfig#dropPacketThreshold}.
- * @param <T> the concrete {@link Connection} subtype bound to this client
+ * Abstract client that manages packet I/O over an owned {@code Connection}, using a shared queue for fair sending.
+ * @param <T> The {@code Connection} subtype bound to this client.
  * @author JoeAlisson, Mobius
  */
 public abstract class Client<T extends Connection<?>>
@@ -53,20 +49,23 @@ public abstract class Client<T extends Connection<?>>
 	
 	private final T _connection;
 	private final Queue<WritablePacket<? extends Client<T>>> _packetsToWrite = new ConcurrentLinkedQueue<>();
+	/** Inbound packets awaiting execution; drained one at a time so packets from one client never run concurrently. */
+	private final Queue<Runnable> _packetsToExecute = new LinkedBlockingQueue<>(ProtectionConfig.PACKET_QUEUE_LIMIT);
+	private final AtomicBoolean _executing = new AtomicBoolean();
 	private final AtomicBoolean _writing = new AtomicBoolean();
 	private final AtomicBoolean _disconnecting = new AtomicBoolean();
 	private final AtomicBoolean _closing = new AtomicBoolean();
 	private final AtomicInteger _estimateQueueSize = new AtomicInteger();
 	private final AtomicInteger _dataSentSize = new AtomicInteger();
+	private final FloodGuard _floodGuard = new FloodGuard();
 	
 	// Read-side state (accessed only on the single async-read thread for this client).
 	private boolean _readingPayload;
 	private int _expectedReadSize;
 	
 	/**
-	 * Constructs a client bound to the given connection.
-	 * @param connection the open connection; must not be {@code null} or closed
-	 * @throws IllegalArgumentException if {@code connection} is {@code null} or already closed
+	 * Creates a client bound to the given connection, which must be open.
+	 * @param connection The active connection to associate with this client.
 	 */
 	protected Client(T connection)
 	{
@@ -79,8 +78,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Queues {@code packet} for transmission and triggers the fair-send loop if needed.
-	 * @param packet the packet to send; ignored if {@code null}
+	 * Queues a packet for sending and triggers fair dispatch, ignoring it when disconnected, null or droppable.
+	 * @param packet The packet to send.
 	 */
 	protected void writePacket(WritablePacket<? extends Client<T>> packet)
 	{
@@ -95,8 +94,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Queues multiple packets and triggers the fair-send loop if needed.
-	 * @param packets the collection of packets to send; ignored if {@code null} or empty
+	 * Queues a collection of packets for sending and triggers fair dispatch, ignoring it when disconnected, null or empty.
+	 * @param packets The packets to send.
 	 */
 	protected void writePackets(Collection<WritablePacket<? extends Client<T>>> packets)
 	{
@@ -111,9 +110,9 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Determines if a packet can be dropped based on the connection's drop packet settings.
-	 * @param packet The packet to check.
-	 * @return True if the packet can be dropped, false otherwise.
+	 * Checks whether the packet may be discarded because dropping is enabled, the queue is over the threshold and the packet permits it.
+	 * @param packet The packet to evaluate.
+	 * @return {@code true} if the packet can be dropped, {@code false} otherwise.
 	 */
 	@SuppressWarnings(
 	{
@@ -126,7 +125,7 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Enters the send loop for this client if it is not already active.
+	 * Starts fair dispatch via a compare-and-set on the write flag when no other thread is writing.
 	 */
 	private void writeFairPacket()
 	{
@@ -137,8 +136,7 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Adds this client to the global pending queue, then polls one client to send its next packet.<br>
-	 * The polled client may be {@code this} or any other client waiting to send.
+	 * Enqueues this client and dispatches the next pending write turn.
 	 */
 	private void sendFairPacket()
 	{
@@ -151,7 +149,7 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Sends the next queued packet, or releases the write lock if the queue is empty.
+	 * Writes the next queued packet, or releases the write resource and disconnects when closing once the queue drains.
 	 */
 	private void writeNextPacket()
 	{
@@ -167,14 +165,9 @@ public abstract class Client<T extends Connection<?>>
 				return;
 			}
 			
-			if (_closing.get())
+			// A close(packet) may have queued its final packet concurrently, or another thread may be writing it right now; that thread's completion path will come back here and disconnect.
+			if (_closing.get() && !hasPendingWrite())
 			{
-				// A close(packet) may have queued its final packet concurrently, or another thread may be writing it right now; that thread's completion path will come back here and disconnect.
-				if (!_packetsToWrite.isEmpty() || _writing.get())
-				{
-					return;
-				}
-				
 				disconnect();
 			}
 		}
@@ -186,9 +179,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Writes a specified packet to the connection. Encrypts the data, writes headers and manages the buffer.<br>
-	 * If the packet cannot be written, it handles resource release and retries.
-	 * @param packet The packet to be written.
+	 * Serializes, encrypts and writes a single packet, discarding it on failure.
+	 * @param packet The packet to send.
 	 */
 	@SuppressWarnings(
 	{
@@ -236,9 +228,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Handles scenarios where a packet could not be written successfully.<br>
-	 * Releases any associated buffer resources and re-attempts the packet send if the client is still connected.
-	 * @param buffer The buffer containing packet data, which may need resource release.
+	 * Releases the buffer on a failed write and resumes fair dispatch if still connected.
+	 * @param buffer The buffer whose data was not written.
 	 */
 	private void handleNotWritten(WriteBuffer buffer)
 	{
@@ -254,7 +245,7 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Starts reading the next packet header from the connection.
+	 * Begins reading a new packet header of {@code ConnectionConfig.HEADER_SIZE} bytes.
 	 */
 	public void read()
 	{
@@ -264,8 +255,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Transitions to payload-reading mode for the given data size.
-	 * @param dataSize the number of payload bytes to read
+	 * Begins reading a payload of the given size.
+	 * @param dataSize The number of payload bytes to read.
 	 */
 	public void readPayload(int dataSize)
 	{
@@ -275,7 +266,7 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Closes the connection immediately, discarding all pending outbound packets.
+	 * Closes the connection with no final packet.
 	 */
 	public void close()
 	{
@@ -283,9 +274,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Sends {@code packet} (if non-null) and then closes the connection.<br>
-	 * All other queued packets are discarded.
-	 * @param packet a final packet to transmit before closing, or {@code null}
+	 * Clears the queue, marks the client closing, optionally queues a final packet, and triggers dispatch.
+	 * @param packet The final packet to send before closing, or {@code null}.
 	 */
 	public void close(WritablePacket<? extends Client<T>> packet)
 	{
@@ -306,8 +296,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Called by {@link WriteHandler} after a partial write; adjusts the remaining-bytes counter and retries the write with the remainder.
-	 * @param result the number of bytes that were successfully sent
+	 * Subtracts the sent byte count and resumes writing on the connection.
+	 * @param result The number of bytes already sent.
 	 */
 	public void resumeSend(int result)
 	{
@@ -316,7 +306,62 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Called by {@link WriteHandler} after a complete write; releases buffers and sends the next packet.
+	 * Checks whether a write is still queued or in progress.
+	 * @return {@code true} if a packet is queued or another thread is writing, {@code false} otherwise.
+	 */
+	private boolean hasPendingWrite()
+	{
+		return !_packetsToWrite.isEmpty() || _writing.get();
+	}
+	
+	/**
+	 * Queues an inbound packet task for this client.<br>
+	 * Packets from one client are executed one at a time, so a check performed by one packet cannot be invalidated by another packet of the same client running concurrently.
+	 * @param task The packet execution task to queue.
+	 * @return {@code true} if the caller must start draining the queue, {@code false} if another thread is already draining it or the queue is full.
+	 */
+	public boolean queuePacketExecution(Runnable task)
+	{
+		if (!_packetsToExecute.offer(task))
+		{
+			// Dropping the packet beats exhausting the heap; the read side rate limit is what keeps a flood from reaching this point.
+			return false;
+		}
+		
+		return _executing.compareAndSet(false, true);
+	}
+	
+	/**
+	 * Runs queued inbound packet tasks until none remain.
+	 */
+	public void drainPacketExecution()
+	{
+		while (true)
+		{
+			// The flag is released in a finally, so a task that throws cannot leave this client unable to ever execute another packet.
+			try
+			{
+				Runnable task;
+				while ((task = _packetsToExecute.poll()) != null)
+				{
+					task.run();
+				}
+			}
+			finally
+			{
+				_executing.set(false);
+			}
+			
+			// A packet may have been queued by another thread between the empty poll above and the release of the flag; that thread's CAS failed, so this thread must drain it.
+			if (_packetsToExecute.isEmpty() || !_executing.compareAndSet(false, true))
+			{
+				return;
+			}
+		}
+	}
+	
+	/**
+	 * Releases the connection write buffer and dispatches the next fair packet.
 	 */
 	public void finishWriting()
 	{
@@ -324,6 +369,10 @@ public abstract class Client<T extends Connection<?>>
 		sendFairPacket();
 	}
 	
+	/**
+	 * Releases the connection write buffer and clears the writing flag.
+	 * @return {@code true} if the buffer was released, {@code false} otherwise.
+	 */
 	private boolean releaseWritingResource()
 	{
 		final boolean released = _connection.releaseWritingBuffer();
@@ -332,7 +381,7 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Disconnects the client: calls {@link #onDisconnection()}, clears all pending packets, and closes the underlying channel. Guaranteed to execute at most once.
+	 * Disconnects once, invoking {@code onDisconnection()}, clearing the queue and closing the connection.
 	 */
 	public void disconnect()
 	{
@@ -351,8 +400,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Returns the connection bound to this client.
-	 * @return the connection
+	 * Retrieves the underlying connection.
+	 * @return The {@code T} connection.
 	 */
 	public T getConnection()
 	{
@@ -360,8 +409,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Returns the total size of the data being sent in the current write operation.
-	 * @return bytes currently in flight
+	 * Retrieves the tracked size of data sent.
+	 * @return The data sent size in bytes.
 	 */
 	public int getDataSentSize()
 	{
@@ -369,8 +418,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Returns the remote peer's IP address.
-	 * @return IP string, or an empty string if unavailable
+	 * Retrieves the remote host address, or an empty string when there is no connection.
+	 * @return The remote host address.
 	 */
 	public String getHostAddress()
 	{
@@ -378,8 +427,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Returns {@code true} if the connection is open and a close has not been requested.
-	 * @return {@code true} if connected
+	 * Indicates whether the connection is open and not closing.
+	 * @return {@code true} if connected, {@code false} otherwise.
 	 */
 	public boolean isConnected()
 	{
@@ -387,8 +436,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Returns the estimated number of packets waiting in the outbound queue.
-	 * @return estimated queue depth
+	 * Retrieves the estimated outbound queue size.
+	 * @return The number of packets waiting in the queue.
 	 */
 	public int getEstimateQueueSize()
 	{
@@ -396,8 +445,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Returns the {@link ResourcePool} used by the underlying connection.
-	 * @return the resource pool
+	 * Retrieves the resource pool of the connection.
+	 * @return The {@code ResourcePool} instance.
 	 */
 	public ResourcePool getResourcePool()
 	{
@@ -405,8 +454,17 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Returns {@code true} when the client is in the middle of reading a packet payload (as opposed to reading a header).
-	 * @return {@code true} if reading payload
+	 * Retrieves the guard metering the incoming packet rate of this connection.
+	 * @return The {@code FloodGuard} of this client.
+	 */
+	public FloodGuard getFloodGuard()
+	{
+		return _floodGuard;
+	}
+	
+	/**
+	 * Indicates whether a payload is currently being read.
+	 * @return {@code true} if reading a payload, {@code false} otherwise.
 	 */
 	public boolean isReadingPayload()
 	{
@@ -414,8 +472,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Called by {@link ReadHandler} after a partial read; subtracts the bytes already received and issues another read for the remainder.
-	 * @param bytesRead the number of bytes received in the partial read
+	 * Subtracts the bytes already read and resumes reading.
+	 * @param bytesRead The number of bytes successfully read.
 	 */
 	public void resumeRead(int bytesRead)
 	{
@@ -424,8 +482,8 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Returns the number of bytes still expected from the current read operation.
-	 * @return remaining expected bytes
+	 * Retrieves the number of bytes expected for the current read.
+	 * @return The expected read size in bytes.
 	 */
 	public int getExpectedReadSize()
 	{
@@ -433,33 +491,30 @@ public abstract class Client<T extends Connection<?>>
 	}
 	
 	/**
-	 * Encrypts the packet data in-place within {@code data}.
-	 * @param data the outbound buffer containing the data to encrypt
-	 * @param offset byte offset at which the encryptable region starts
-	 * @param size number of bytes to encrypt
-	 * @return {@code true} if encryption succeeded; {@code false} to abort sending
+	 * Encrypts the outbound buffer region in place.
+	 * @param data The outbound buffer to encrypt.
+	 * @param offset The offset where the region starts.
+	 * @param size The number of bytes to encrypt.
+	 * @return {@code true} if encryption succeeded, {@code false} to abort sending.
 	 */
 	public abstract boolean encrypt(WriteBuffer data, int offset, int size);
 	
 	/**
-	 * Decrypts the packet data in-place within {@code data}.
-	 * @param data the inbound buffer containing the data to decrypt
-	 * @param offset byte offset at which the decryptable region starts
-	 * @param size number of bytes to decrypt
-	 * @return {@code true} if decryption succeeded; {@code false} to abort processing
+	 * Decrypts the inbound buffer region in place.
+	 * @param data The inbound buffer to decrypt.
+	 * @param offset The offset where the region starts.
+	 * @param size The number of bytes to decrypt.
+	 * @return {@code true} if decryption succeeded, {@code false} to abort processing.
 	 */
 	public abstract boolean decrypt(ReadBuffer data, int offset, int size);
 	
 	/**
-	 * Called once when the client disconnects.<br>
-	 * Implementations must persist state and release all application-level resources.<br>
-	 * No further packets can be sent after this method returns.
+	 * Invoked once on disconnect to persist state and release resources; no packets may be sent afterwards.
 	 */
 	protected abstract void onDisconnection();
 	
 	/**
-	 * Called once immediately after the connection is accepted.<br>
-	 * Implementations should not block; outbound packets may be sent from this method onward.
+	 * Invoked once after the connection is accepted; must not block and may send outbound packets.
 	 */
 	public abstract void onConnected();
 }

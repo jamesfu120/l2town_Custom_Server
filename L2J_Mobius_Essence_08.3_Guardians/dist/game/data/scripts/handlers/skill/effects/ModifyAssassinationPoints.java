@@ -28,23 +28,46 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of assassination points for a {@code Creature}.<br>
+ * It is triggered as an effect when a skill is executed.<br>
+ * It allows for dynamic adjustments to the target's current assassination point value.
  * @author Mobius
  */
 public class ModifyAssassinationPoints extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * This constructor initializes the effect with a specific point value.<br>
+	 * It retrieves the {@code amount} from the provided {@code StatSet}.<br>
+	 * The final internal value is calculated by multiplying the input by {@code 10000}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ModifyAssassinationPoints(StatSet params)
 	{
 		_amount = params.getInt("amount") * 10000;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method updates the assassination points of the {@code effected} creature.<br>
+	 * It checks if the target is a valid {@code Player} before applying changes.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

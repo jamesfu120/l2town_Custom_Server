@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to a client to request permission to join an ally group.<br>
+ * It allows the server to handle requests for joining specific social structures.
  * @author Mobius
  */
 public class AskJoinAlly extends ServerPacket
@@ -34,9 +36,11 @@ public class AskJoinAlly extends ServerPacket
 	private final int _requestorObjId;
 	
 	/**
-	 * @param requestorObjId
-	 * @param requestorName
-	 * @param requestorAllyName
+	 * This packet is sent to a player who wants to join an ally.<br>
+	 * It contains the details of the person making the request.
+	 * @param requestorObjId The unique ID of the object making the request.
+	 * @param requestorName The name of the character making the request.
+	 * @param requestorAllyName The name of the ally they wish to join.
 	 */
 	public AskJoinAlly(int requestorObjId, String requestorName, String requestorAllyName)
 	{

@@ -1,5 +1,1276 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_01" minZ="5958" maxZ="6158">
+				<node x="114503" y="15495" />
+				<node x="114955" y="15605" />
+				<node x="115226" y="15918" />
+				<node x="115226" y="16213" />
+				<node x="114944" y="16539" />
+				<node x="114475" y="16618" />
+				<node x="114114" y="16342" />
+				<node x="114059" y="15913" />
+			</territory>
+		</territories>
+		<npc id="23066" count="5" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23068" count="3" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_06" minZ="5944" maxZ="6144">
+				<node x="115280" y="13272" />
+				<node x="116176" y="13652" />
+				<node x="115696" y="14312" />
+				<node x="115124" y="14076" />
+			</territory>
+		</territories>
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_07" minZ="5948" maxZ="6148">
+				<node x="116296" y="13720" />
+				<node x="116996" y="14428" />
+				<node x="116300" y="14876" />
+				<node x="115864" y="14420" />
+			</territory>
+		</territories>
+		<npc id="23065" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_08" minZ="5948" maxZ="6148">
+				<node x="114148" y="13253" />
+				<node x="115136" y="13253" />
+				<node x="114970" y="14039" />
+				<node x="114339" y="14039" />
+			</territory>
+		</territories>
+		<npc id="23065" count="3" respawnTime="250sec" respawnRandom="80sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="250sec" respawnRandom="80sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_09" minZ="5956" maxZ="6156">
+				<node x="115871" y="17721" />
+				<node x="116315" y="17252" />
+				<node x="116990" y="17677" />
+				<node x="116265" y="18409" />
+			</territory>
+		</territories>
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_10" minZ="5956" maxZ="6156">
+				<node x="114336" y="18117" />
+				<node x="114967" y="18117" />
+				<node x="115155" y="18880" />
+				<node x="114148" y="18880" />
+			</territory>
+		</territories>
+		<npc id="23064" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_11" minZ="5956" maxZ="6156">
+				<node x="113542" y="17815" />
+				<node x="114192" y="18096" />
+				<node x="114023" y="18859" />
+				<node x="113110" y="18465" />
+			</territory>
+		</territories>
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_12" minZ="5948" maxZ="6148">
+				<node x="112324" y="17684" />
+				<node x="112974" y="17290" />
+				<node x="113424" y="17752" />
+				<node x="112999" y="18372" />
+			</territory>
+		</territories>
+		<npc id="23065" count="2" respawnTime="250sec" respawnRandom="80sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="250sec" respawnRandom="80sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_13" minZ="5956" maxZ="6156">
+				<node x="111873" y="16667" />
+				<node x="112618" y="16573" />
+				<node x="112880" y="17186" />
+				<node x="112268" y="17580" />
+			</territory>
+		</territories>
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_14" minZ="5944" maxZ="6144">
+				<node x="111869" y="15586" />
+				<node x="112576" y="15699" />
+				<node x="112576" y="16405" />
+				<node x="111869" y="16555" />
+			</territory>
+		</territories>
+		<npc id="23064" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_16" minZ="5958" maxZ="6158">
+				<node x="116729" y="16454" />
+				<node x="117415" y="16590" />
+				<node x="117082" y="17587" />
+				<node x="116406" y="17266" />
+			</territory>
+		</territories>
+		<npc id="23064" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="3" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden28_2318_17" minZ="5955" maxZ="6155">
+				<node x="116434" y="14966" />
+				<node x="117068" y="14551" />
+				<node x="117424" y="15449" />
+				<node x="116728" y="15649" />
+			</territory>
+		</territories>
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden29_2318_02" minZ="6965" maxZ="7165">
+				<node x="114453" y="17147" />
+				<node x="115096" y="17795" />
+				<node x="114505" y="18378" />
+				<node x="113553" y="18097" />
+			</territory>
+		</territories>
+		<npc id="23066" count="3" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="2" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="2" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden29_2318_04" minZ="6961" maxZ="7161">
+				<node x="114772" y="13805" />
+				<node x="115710" y="14092" />
+				<node x="114835" y="14859" />
+				<node x="114204" y="14333" />
+			</territory>
+		</territories>
+		<npc id="23066" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="2" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="2" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden29_2318_05" minZ="6964" maxZ="7164">
+				<node x="113728" y="16421" />
+				<node x="114292" y="16961" />
+				<node x="113297" y="17958" />
+				<node x="112784" y="17388" />
+			</territory>
+		</territories>
+		<npc id="23066" count="2" respawnTime="40sec" respawnRandom="80sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="2" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="2" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden29_2318_06" minZ="6960" maxZ="7160">
+				<node x="115977" y="14164" />
+				<node x="116525" y="14738" />
+				<node x="115551" y="15709" />
+				<node x="114967" y="15184" />
+			</territory>
+		</territories>
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="80sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="2" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="2" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden29_2318_07" minZ="6956" maxZ="7156">
+				<node x="114568" y="16784" />
+				<node x="115376" y="15948" />
+				<node x="115828" y="16396" />
+				<node x="115000" y="17220" />
+			</territory>
+		</territories>
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="80sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden29_2318_08" minZ="6948" maxZ="7148">
+				<node x="113468" y="14144" />
+				<node x="114724" y="15352" />
+				<node x="113972" y="16116" />
+				<node x="112712" y="14844" />
+			</territory>
+		</territories>
+		<npc id="23066" count="3" respawnTime="40sec" respawnRandom="80sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23068" count="3" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden29_2318_p02" minZ="6965" maxZ="7165">
+				<node x="114453" y="17147" />
+				<node x="115096" y="17795" />
+				<node x="114505" y="18378" />
+				<node x="113553" y="18097" />
+			</territory>
+		</territories>
+		<npc id="23111" count="2" respawnTime="300sec" respawnRandom="80sec" /> <!-- Heaven's Palace Seraphim -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden29_2318_p09" minZ="6948" maxZ="7148">
+				<node x="113468" y="14144" />
+				<node x="114724" y="15352" />
+				<node x="113972" y="16116" />
+				<node x="112712" y="14844" />
+			</territory>
+		</territories>
+		<npc id="23111" count="4" respawnTime="300sec" respawnRandom="80sec" /> <!-- Heaven's Palace Seraphim -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden30_2318_01" minZ="7952" maxZ="8152">
+				<node x="114524" y="15444" />
+				<node x="115032" y="15640" />
+				<node x="115236" y="16200" />
+				<node x="114792" y="16680" />
+				<node x="114232" y="16472" />
+				<node x="114008" y="15936" />
+			</territory>
+		</territories>
+		<npc id="23066" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="4" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="5" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden30_2318_02" minZ="7964" maxZ="8164">
+				<node x="114152" y="16772" />
+				<node x="115120" y="16776" />
+				<node x="115212" y="17160" />
+				<node x="114856" y="17312" />
+				<node x="114388" y="17304" />
+				<node x="113944" y="17120" />
+			</territory>
+		</territories>
+		<npc id="23066" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="1" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="4" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden30_2318_03" minZ="7956" maxZ="8156">
+				<node x="115340" y="15564" />
+				<node x="115696" y="15368" />
+				<node x="115872" y="15808" />
+				<node x="115888" y="16304" />
+				<node x="115612" y="16660" />
+				<node x="115360" y="16444" />
+			</territory>
+		</territories>
+		<npc id="23066" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="1" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="2" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden30_2318_04" minZ="7960" maxZ="8160">
+				<node x="113540" y="15472" />
+				<node x="113916" y="15788" />
+				<node x="113948" y="16504" />
+				<node x="113588" y="16760" />
+				<node x="113400" y="16300" />
+				<node x="113400" y="15828" />
+			</territory>
+		</territories>
+		<npc id="23066" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="1" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="2" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden30_2318_05" minZ="7960" maxZ="8160">
+				<node x="114896" y="14828" />
+				<node x="115324" y="15012" />
+				<node x="114988" y="15364" />
+				<node x="114256" y="15356" />
+				<node x="114024" y="14996" />
+				<node x="114392" y="14828" />
+			</territory>
+		</territories>
+		<npc id="23066" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+		<npc id="23067" count="2" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Judge -->
+		<npc id="23068" count="2" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden33_2318_01" minZ="-5104" maxZ="-4904">
+				<node x="113424" y="14015" />
+				<node x="114040" y="13766" />
+				<node x="114265" y="14706" />
+				<node x="113316" y="15674" />
+				<node x="112377" y="15513" />
+				<node x="112636" y="14849" />
+			</territory>
+		</territories>
+		<npc id="23047" count="2" respawnTime="90sec" respawnRandom="20sec" /> <!-- Terestian -->
+		<npc id="23050" count="2" respawnTime="90sec" respawnRandom="20sec" /> <!-- Escort Knight's Vengeful Spirit -->
+		<npc id="23101" count="2" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden33_2318_02" minZ="-5103" maxZ="-4903">
+				<node x="115159" y="13688" />
+				<node x="116005" y="14066" />
+				<node x="116634" y="14726" />
+				<node x="116953" y="15467" />
+				<node x="115980" y="15715" />
+				<node x="115077" y="14717" />
+			</territory>
+		</territories>
+		<npc id="23047" count="2" respawnTime="70sec" respawnRandom="20sec" /> <!-- Terestian -->
+		<npc id="23050" count="2" respawnTime="70sec" respawnRandom="20sec" /> <!-- Escort Knight's Vengeful Spirit -->
+		<npc id="23101" count="2" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden33_2318_03" minZ="-5136" maxZ="-4936">
+				<node x="116004" y="16464" />
+				<node x="116932" y="16612" />
+				<node x="116540" y="17564" />
+				<node x="116052" y="18008" />
+				<node x="115224" y="18440" />
+				<node x="114996" y="17440" />
+			</territory>
+		</territories>
+		<npc id="23047" count="2" respawnTime="90sec" respawnRandom="20sec" /> <!-- Terestian -->
+		<npc id="23050" count="2" respawnTime="90sec" respawnRandom="20sec" /> <!-- Escort Knight's Vengeful Spirit -->
+		<npc id="23101" count="2" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden33_2318_04" minZ="-5144" maxZ="-4944">
+				<node x="112324" y="16666" />
+				<node x="113236" y="16408" />
+				<node x="114280" y="17364" />
+				<node x="114156" y="18423" />
+				<node x="113336" y="18063" />
+				<node x="112658" y="17408" />
+			</territory>
+		</territories>
+		<npc id="23047" count="3" respawnTime="80sec" respawnRandom="121sec" /> <!-- Terestian -->
+		<npc id="23050" count="3" respawnTime="80sec" respawnRandom="20sec" /> <!-- Escort Knight's Vengeful Spirit -->
+		<npc id="23101" count="3" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden34_2318_02" minZ="-3664" maxZ="-3464">
+				<node x="113360" y="14132" />
+				<node x="114088" y="13760" />
+				<node x="114324" y="15004" />
+				<node x="113584" y="15724" />
+				<node x="112380" y="15556" />
+				<node x="112720" y="14688" />
+			</territory>
+		</territories>
+		<npc id="23045" count="3" respawnTime="40sec" respawnRandom="10sec" /> <!-- Wings of Viciousness -->
+		<npc id="23046" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Byron's Knight -->
+		<npc id="23047" count="3" respawnTime="80sec" respawnRandom="20sec" /> <!-- Terestian -->
+		<npc id="23048" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Drill Demon -->
+		<npc id="23050" count="3" respawnTime="80sec" respawnRandom="20sec" /> <!-- Escort Knight's Vengeful Spirit -->
+		<npc id="23101" count="1" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden34_2318_03" minZ="-3644" maxZ="-3444">
+				<node x="112381" y="16669" />
+				<node x="113600" y="16448" />
+				<node x="114304" y="17152" />
+				<node x="114072" y="18352" />
+				<node x="113269" y="17990" />
+				<node x="112729" y="17452" />
+			</territory>
+		</territories>
+		<npc id="23045" count="3" respawnTime="40sec" respawnRandom="10sec" /> <!-- Wings of Viciousness -->
+		<npc id="23046" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Byron's Knight -->
+		<npc id="23047" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Terestian -->
+		<npc id="23048" count="1" respawnTime="90sec" respawnRandom="20sec" /> <!-- Drill Demon -->
+		<npc id="23050" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Escort Knight's Vengeful Spirit -->
+		<npc id="23101" count="1" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden34_2318_04" minZ="-3648" maxZ="-3448">
+				<node x="115784" y="16456" />
+				<node x="116960" y="16724" />
+				<node x="116620" y="17392" />
+				<node x="115972" y="18032" />
+				<node x="115200" y="18348" />
+				<node x="115048" y="17148" />
+			</territory>
+		</territories>
+		<npc id="23045" count="3" respawnTime="40sec" respawnRandom="10sec" /> <!-- Wings of Viciousness -->
+		<npc id="23046" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Byron's Knight -->
+		<npc id="23047" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Terestian -->
+		<npc id="23048" count="1" respawnTime="90sec" respawnRandom="20sec" /> <!-- Drill Demon -->
+		<npc id="23050" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Escort Knight's Vengeful Spirit -->
+		<npc id="23101" count="1" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden34_2318_05" minZ="-3648" maxZ="-3448">
+				<node x="115212" y="13852" />
+				<node x="115964" y="14152" />
+				<node x="116612" y="14784" />
+				<node x="116880" y="15536" />
+				<node x="115756" y="15752" />
+				<node x="115012" y="15040" />
+			</territory>
+		</territories>
+		<npc id="23045" count="3" respawnTime="40sec" respawnRandom="10sec" /> <!-- Wings of Viciousness -->
+		<npc id="23046" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Byron's Knight -->
+		<npc id="23047" count="3" respawnTime="80sec" respawnRandom="20sec" /> <!-- Terestian -->
+		<npc id="23048" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Drill Demon -->
+		<npc id="23050" count="3" respawnTime="80sec" respawnRandom="20sec" /> <!-- Escort Knight's Vengeful Spirit -->
+		<npc id="23101" count="1" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden35_2318_01" minZ="-2160" maxZ="-1960">
+				<node x="114324" y="14992" />
+				<node x="114976" y="15004" />
+				<node x="115280" y="15128" />
+				<node x="115600" y="15432" />
+				<node x="115724" y="15728" />
+				<node x="115724" y="16388" />
+				<node x="115560" y="16720" />
+				<node x="115280" y="17008" />
+				<node x="114980" y="17136" />
+				<node x="114304" y="17144" />
+				<node x="114032" y="17024" />
+				<node x="113696" y="16700" />
+				<node x="113596" y="16416" />
+				<node x="113580" y="15720" />
+				<node x="113692" y="15436" />
+				<node x="114008" y="15108" />
+			</territory>
+		</territories>
+		<npc id="23045" count="3" respawnTime="40sec" respawnRandom="10sec" /> <!-- Wings of Viciousness -->
+		<npc id="23046" count="3" respawnTime="40sec" respawnRandom="10sec" /> <!-- Byron's Knight -->
+		<npc id="23101" count="3" respawnTime="300sec" respawnRandom="20sec" /> <!-- Slaughter Bathin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden35_2318_02" minZ="-2156" maxZ="-1956">
+				<node x="113288" y="14124" />
+				<node x="114140" y="13764" />
+				<node x="114304" y="14672" />
+				<node x="113308" y="15716" />
+				<node x="112288" y="15496" />
+				<node x="112744" y="14672" />
+			</territory>
+		</territories>
+		<npc id="23048" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Drill Demon -->
+		<npc id="23056" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Vampire Queen -->
+		<npc id="23057" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden35_2318_03" minZ="-2164" maxZ="-1964">
+				<node x="116615" y="14792" />
+				<node x="116979" y="15548" />
+				<node x="115949" y="15704" />
+				<node x="115028" y="14724" />
+				<node x="115189" y="13775" />
+				<node x="115987" y="14105" />
+			</territory>
+		</territories>
+		<npc id="23048" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Drill Demon -->
+		<npc id="23056" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Vampire Queen -->
+		<npc id="23057" count="2" respawnTime="90sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden35_2318_04" minZ="-2160" maxZ="-1960">
+				<node x="115991" y="16420" />
+				<node x="116975" y="16560" />
+				<node x="116639" y="17348" />
+				<node x="116019" y="18019" />
+				<node x="115168" y="18367" />
+				<node x="115056" y="17415" />
+			</territory>
+		</territories>
+		<npc id="23048" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Drill Demon -->
+		<npc id="23056" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Vampire Queen -->
+		<npc id="23057" count="3" respawnTime="90sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_01" minZ="-688" maxZ="-488">
+				<node x="111900" y="15636" />
+				<node x="113436" y="15896" />
+				<node x="113424" y="16200" />
+				<node x="111856" y="16500" />
+			</territory>
+		</territories>
+		<npc id="23051" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_02" minZ="-676" maxZ="-476">
+				<node x="112228" y="14680" />
+				<node x="113692" y="15068" />
+				<node x="113492" y="15728" />
+				<node x="111944" y="15352" />
+			</territory>
+		</territories>
+		<npc id="23051" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_03" minZ="-684" maxZ="-484">
+				<node x="112368" y="16640" />
+				<node x="113472" y="16352" />
+				<node x="113644" y="16700" />
+				<node x="112960" y="17732" />
+			</territory>
+		</territories>
+		<npc id="23051" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_04" minZ="-688" maxZ="-488">
+				<node x="113732" y="16836" />
+				<node x="114352" y="17188" />
+				<node x="114100" y="18300" />
+				<node x="113384" y="18032" />
+			</territory>
+		</territories>
+		<npc id="23051" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_05" minZ="-676" maxZ="-476">
+				<node x="114972" y="17220" />
+				<node x="115240" y="17088" />
+				<node x="116504" y="17604" />
+				<node x="115272" y="18452" />
+			</territory>
+		</territories>
+		<npc id="23051" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_06" minZ="-684" maxZ="-484">
+				<node x="115788" y="16344" />
+				<node x="117352" y="16724" />
+				<node x="117052" y="17388" />
+				<node x="115428" y="16992" />
+			</territory>
+		</territories>
+		<npc id="23051" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_07" minZ="-692" maxZ="-492">
+				<node x="115844" y="15896" />
+				<node x="117436" y="15624" />
+				<node x="117420" y="16456" />
+				<node x="115824" y="16208" />
+			</territory>
+		</territories>
+		<npc id="23051" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_08" minZ="-680" maxZ="-480">
+				<node x="115660" y="15348" />
+				<node x="116320" y="14336" />
+				<node x="116924" y="15488" />
+				<node x="115816" y="15728" />
+			</territory>
+		</territories>
+		<npc id="23051" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_09" minZ="-684" maxZ="-484">
+				<node x="115180" y="13808" />
+				<node x="116020" y="14156" />
+				<node x="115516" y="15224" />
+				<node x="115004" y="14944" />
+			</territory>
+		</territories>
+		<npc id="23051" count="3" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_10" minZ="-684" maxZ="-484">
+				<node x="112844" y="14432" />
+				<node x="114072" y="13680" />
+				<node x="114348" y="14880" />
+				<node x="114044" y="15016" />
+			</territory>
+		</territories>
+		<npc id="23051" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Byron's Confidant -->
+		<npc id="23053" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="2" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden36_2318_12" minZ="-676" maxZ="-476">
+				<node x="114312" y="16372" />
+				<node x="114888" y="16368" />
+				<node x="115040" y="16736" />
+				<node x="114012" y="16508" />
+			</territory>
+		</territories>
+		<npc id="23053" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Brutal Warrior -->
+		<npc id="23057" count="1" respawnTime="150sec" respawnRandom="20sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden37_2318_01" minZ="888" maxZ="1088">
+				<node x="112808" y="15872" />
+				<node x="114000" y="15936" />
+				<node x="113992" y="17812" />
+				<node x="113556" y="17640" />
+				<node x="113028" y="16992" />
+			</territory>
+		</territories>
+		<npc id="23053" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden37_2318_02" minZ="888" maxZ="1088">
+				<node x="114440" y="15116" />
+				<node x="114888" y="15112" />
+				<node x="114900" y="17876" />
+				<node x="114432" y="17872" />
+			</territory>
+		</territories>
+		<npc id="23053" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="3" respawnTime="60sec" respawnRandom="10sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden37_2318_03" minZ="888" maxZ="1088">
+				<node x="115300" y="14424" />
+				<node x="116260" y="15200" />
+				<node x="116476" y="16280" />
+				<node x="116296" y="16916" />
+				<node x="115296" y="16512" />
+			</territory>
+		</territories>
+		<npc id="23053" count="3" respawnTime="60sec" respawnRandom="10sec" /> <!-- Brutal Warrior -->
+		<npc id="23054" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Demon Knight -->
+		<npc id="23055" count="3" respawnTime="60sec" respawnRandom="10sec" /> <!-- Demon Priest -->
+		<npc id="23057" count="3" respawnTime="60sec" respawnRandom="10sec" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden37_2318_04" minZ="896" maxZ="1096">
+				<node x="115089" y="13331" />
+				<node x="116223" y="13741" />
+				<node x="116903" y="14387" />
+				<node x="116283" y="14841" />
+				<node x="115767" y="14367" />
+				<node x="115017" y="14051" />
+			</territory>
+		</territories>
+		<npc id="23053" count="2" /> <!-- Brutal Warrior -->
+		<npc id="23055" count="2" /> <!-- Demon Priest -->
+		<npc id="23057" count="3" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden37_2318_05" minZ="895" maxZ="1095">
+				<node x="112380" y="14390" />
+				<node x="113080" y="13751" />
+				<node x="114172" y="13292" />
+				<node x="114256" y="14070" />
+				<node x="113524" y="14365" />
+				<node x="112964" y="14867" />
+			</territory>
+		</territories>
+		<npc id="23053" count="3" /> <!-- Brutal Warrior -->
+		<npc id="23055" count="3" /> <!-- Demon Priest -->
+		<npc id="23057" count="1" /> <!-- Bonehead Slave -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden37_2318_06" minZ="898" maxZ="1098">
+				<node x="114082" y="18810" />
+				<node x="115180" y="18826" />
+				<node x="116221" y="18385" />
+				<node x="116928" y="17721" />
+				<node x="116297" y="17285" />
+				<node x="115776" y="17876" />
+				<node x="115021" y="18190" />
+				<node x="114234" y="18172" />
+				<node x="113474" y="17859" />
+				<node x="112968" y="17321" />
+				<node x="112396" y="17744" />
+				<node x="113112" y="18399" />
+			</territory>
+		</territories>
+		<npc id="23054" count="1" /> <!-- Demon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden37_2318_p01" minZ="888" maxZ="1088">
+				<node x="112808" y="15872" />
+				<node x="114000" y="15936" />
+				<node x="113992" y="17812" />
+				<node x="113556" y="17640" />
+				<node x="113028" y="16992" />
+			</territory>
+		</territories>
+		<npc id="23104" count="3" respawnTime="220sec" respawnRandom="50sec" /> <!-- Elmoreden's Lady -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden37_2318_p03" minZ="888" maxZ="1088">
+				<node x="115300" y="14424" />
+				<node x="116260" y="15200" />
+				<node x="116476" y="16280" />
+				<node x="116296" y="16916" />
+				<node x="115296" y="16512" />
+			</territory>
+		</territories>
+		<npc id="23104" count="3" respawnTime="220sec" respawnRandom="50sec" /> <!-- Elmoreden's Lady -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden38_2318_01" minZ="1912" maxZ="2112">
+				<node x="112816" y="15535" />
+				<node x="113915" y="15528" />
+				<node x="113924" y="16612" />
+				<node x="112820" y="16596" />
+			</territory>
+		</territories>
+		<npc id="23058" count="4" respawnTime="60sec" respawnRandom="10sec" /> <!-- Platinum Tribe Soldier -->
+		<npc id="23059" count="4" respawnTime="60sec" respawnRandom="10sec" /> <!-- Platinum Tribe Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden38_2318_02" minZ="1904" maxZ="2104">
+				<node x="114093" y="14243" />
+				<node x="115256" y="14256" />
+				<node x="115240" y="15260" />
+				<node x="114119" y="15214" />
+			</territory>
+		</territories>
+		<npc id="23058" count="3" respawnTime="90sec" respawnRandom="10sec" /> <!-- Platinum Tribe Soldier -->
+		<npc id="23059" count="5" respawnTime="90sec" respawnRandom="10sec" /> <!-- Platinum Tribe Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden38_2318_04" minZ="1912" maxZ="2112">
+				<node x="114056" y="15524" />
+				<node x="115260" y="15524" />
+				<node x="115260" y="16608" />
+				<node x="114056" y="16608" />
+			</territory>
+		</territories>
+		<npc id="23058" count="3" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Soldier -->
+		<npc id="23059" count="4" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Archer -->
+		<npc id="23060" count="1" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Warrior -->
+		<npc id="23108" count="1" respawnTime="300sec" respawnRandom="80sec" /> <!-- Binder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden38_2318_05" minZ="1912" maxZ="2112">
+				<node x="114120" y="16884" />
+				<node x="115196" y="16872" />
+				<node x="115184" y="17868" />
+				<node x="114132" y="17880" />
+			</territory>
+		</territories>
+		<npc id="23060" count="2" respawnTime="110sec" respawnRandom="10sec" /> <!-- Platinum Tribe Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden38_2318_06" minZ="1912" maxZ="2112">
+				<node x="112971" y="16823" />
+				<node x="113872" y="16824" />
+				<node x="113866" y="17656" />
+				<node x="113288" y="17378" />
+			</territory>
+		</territories>
+		<npc id="23060" count="2" respawnTime="90sec" respawnRandom="10sec" /> <!-- Platinum Tribe Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden38_2318_07" minZ="1920" maxZ="2120">
+				<node x="115444" y="16835" />
+				<node x="116397" y="16807" />
+				<node x="116210" y="17128" />
+				<node x="115684" y="17653" />
+				<node x="115408" y="17824" />
+			</territory>
+		</territories>
+		<npc id="23059" count="2" respawnTime="90sec" respawnRandom="10sec" /> <!-- Platinum Tribe Archer -->
+		<npc id="23060" count="2" respawnTime="90sec" respawnRandom="10sec" /> <!-- Platinum Tribe Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden38_2318_08" minZ="1919" maxZ="2119">
+				<node x="115471" y="15470" />
+				<node x="116458" y="15462" />
+				<node x="116453" y="16643" />
+				<node x="115463" y="16626" />
+			</territory>
+		</territories>
+		<npc id="23059" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Platinum Tribe Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden39_2318_01" minZ="2956" maxZ="3156">
+				<node x="113672" y="16116" />
+				<node x="113864" y="15608" />
+				<node x="114312" y="15368" />
+				<node x="114800" y="15560" />
+				<node x="115032" y="16092" />
+				<node x="114864" y="16564" />
+				<node x="114408" y="16792" />
+				<node x="113924" y="16660" />
+			</territory>
+		</territories>
+		<npc id="23061" count="5" respawnTime="110sec" respawnRandom="10sec" /> <!-- Platinum Tribe Shaman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden39_2318_02" minZ="2921" maxZ="3271">
+				<node x="114168" y="14322" />
+				<node x="114719" y="14269" />
+				<node x="114587" y="14937" />
+				<node x="114032" y="15014" />
+				<node x="113713" y="14527" />
+			</territory>
+		</territories>
+		<npc id="23060" count="1" respawnTime="50sec" respawnRandom="10sec" /> <!-- Platinum Tribe Warrior -->
+		<npc id="23061" count="1" respawnTime="70sec" respawnRandom="10sec" /> <!-- Platinum Tribe Shaman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden39_2318_05" minZ="2919" maxZ="3269">
+				<node x="113932" y="17199" />
+				<node x="115027" y="17082" />
+				<node x="115431" y="17608" />
+				<node x="114290" y="17847" />
+				<node x="113710" y="17623" />
+			</territory>
+		</territories>
+		<npc id="23059" count="2" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Archer -->
+		<npc id="23060" count="1" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden39_2318_06" minZ="2912" maxZ="3112">
+				<node x="115224" y="14440" />
+				<node x="115764" y="14636" />
+				<node x="116320" y="15492" />
+				<node x="115376" y="15696" />
+				<node x="115144" y="15276" />
+			</territory>
+		</territories>
+		<npc id="23060" count="1" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden39_2318_07" minZ="2920" maxZ="3270">
+				<node x="113630" y="18089" />
+				<node x="115557" y="18118" />
+				<node x="115798" y="18610" />
+				<node x="115196" y="18792" />
+				<node x="114091" y="18791" />
+				<node x="113473" y="18545" />
+			</territory>
+		</territories>
+		<npc id="23059" count="3" respawnTime="100sec" respawnRandom="10sec" /> <!-- Platinum Tribe Archer -->
+		<npc id="23060" count="3" respawnTime="100sec" respawnRandom="10sec" /> <!-- Platinum Tribe Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden39_2318_p01" minZ="2956" maxZ="3156">
+				<node x="113672" y="16116" />
+				<node x="113864" y="15608" />
+				<node x="114312" y="15368" />
+				<node x="114800" y="15560" />
+				<node x="115032" y="16092" />
+				<node x="114864" y="16564" />
+				<node x="114408" y="16792" />
+				<node x="113924" y="16660" />
+			</territory>
+		</territories>
+		<npc id="23108" count="1" respawnTime="300sec" respawnRandom="80sec" /> <!-- Binder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden39_2318_p05" minZ="2924" maxZ="3124">
+				<node x="113916" y="17198" />
+				<node x="115032" y="17075" />
+				<node x="115492" y="17676" />
+				<node x="114288" y="17856" />
+				<node x="113688" y="17632" />
+			</territory>
+		</territories>
+		<npc id="23108" count="1" respawnTime="300sec" respawnRandom="80sec" /> <!-- Binder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden39_2318_p06" minZ="2912" maxZ="3112">
+				<node x="115224" y="14440" />
+				<node x="115764" y="14636" />
+				<node x="116320" y="15492" />
+				<node x="115376" y="15696" />
+				<node x="115144" y="15276" />
+			</territory>
+		</territories>
+		<npc id="23108" count="2" respawnTime="300sec" respawnRandom="80sec" /> <!-- Binder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden40_2318_02" minZ="3932" maxZ="4282">
+				<node x="113541" y="14650" />
+				<node x="114501" y="14244" />
+				<node x="114830" y="15099" />
+				<node x="113866" y="15458" />
+			</territory>
+		</territories>
+		<npc id="23061" count="1" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Shaman -->
+		<npc id="23063" count="2" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+		<npc id="23108" count="1" respawnTime="300sec" respawnRandom="80sec" /> <!-- Binder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden40_2318_04" minZ="3930" maxZ="4280">
+				<node x="115235" y="15268" />
+				<node x="116040" y="14944" />
+				<node x="116445" y="15878" />
+				<node x="115613" y="16210" />
+			</territory>
+		</territories>
+		<npc id="23061" count="2" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Shaman -->
+		<npc id="23063" count="2" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+		<npc id="23108" count="1" respawnTime="300sec" respawnRandom="80sec" /> <!-- Binder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden40_2318_05" minZ="3932" maxZ="4282">
+				<node x="113987" y="15776" />
+				<node x="114959" y="15385" />
+				<node x="115356" y="16327" />
+				<node x="114380" y="16731" />
+			</territory>
+		</territories>
+		<npc id="23061" count="1" respawnTime="120sec" respawnRandom="10sec" /> <!-- Platinum Tribe Shaman -->
+		<npc id="23063" count="2" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden40_2318_06" minZ="3933" maxZ="4283">
+				<node x="114524" y="17013" />
+				<node x="115433" y="16626" />
+				<node x="115802" y="17479" />
+				<node x="114863" y="17889" />
+			</territory>
+		</territories>
+		<npc id="23063" count="3" respawnTime="100sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+		<npc id="23108" count="1" respawnTime="300sec" respawnRandom="80sec" /> <!-- Binder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden40_2318_07" minZ="3931" maxZ="4281">
+				<node x="115709" y="16496" />
+				<node x="116467" y="16174" />
+				<node x="116271" y="16790" />
+				<node x="116010" y="17230" />
+			</territory>
+		</territories>
+		<npc id="23061" count="1" respawnTime="50sec" respawnRandom="10sec" /> <!-- Platinum Tribe Shaman -->
+		<npc id="23063" count="1" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden40_2318_08" minZ="3938" maxZ="4138">
+				<node x="112802" y="15468" />
+				<node x="113285" y="14678" />
+				<node x="113645" y="15626" />
+				<node x="112734" y="16049" />
+			</territory>
+		</territories>
+		<npc id="23063" count="1" respawnTime="50sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden40_2318_e02" minZ="3938" maxZ="4138">
+				<node x="113964" y="14588" />
+				<node x="114164" y="14588" />
+				<node x="114164" y="14788" />
+				<node x="113964" y="14788" />
+			</territory>
+		</territories>
+		<npc id="23073" count="1" respawnTime="30min" /> <!-- Kenneth Bastian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_01" minZ="4940" maxZ="5290">
+				<node x="113224" y="15134" />
+				<node x="114182" y="16067" />
+				<node x="113200" y="17042" />
+				<node x="113047" y="16428" />
+				<node x="113241" y="15939" />
+			</territory>
+		</territories>
+		<npc id="23063" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="3" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_03" minZ="4941" maxZ="5291">
+				<node x="114638" y="16375" />
+				<node x="114851" y="16819" />
+				<node x="114387" y="17230" />
+				<node x="114288" y="17839" />
+				<node x="113621" y="17548" />
+			</territory>
+		</territories>
+		<npc id="23063" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_04" minZ="4940" maxZ="5290">
+				<node x="115677" y="16833" />
+				<node x="116066" y="17170" />
+				<node x="115415" y="17670" />
+				<node x="115180" y="17333" />
+			</territory>
+		</territories>
+		<npc id="23063" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+		<npc id="23065" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Terminator -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_05" minZ="4938" maxZ="5288">
+				<node x="116067" y="15011" />
+				<node x="116352" y="15796" />
+				<node x="116355" y="16403" />
+				<node x="116118" y="17012" />
+				<node x="115014" y="16046" />
+			</territory>
+		</territories>
+		<npc id="23063" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+		<npc id="23064" count="2" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23066" count="2" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_06" minZ="4944" maxZ="5144">
+				<node x="115112" y="14328" />
+				<node x="115720" y="14628" />
+				<node x="116048" y="14884" />
+				<node x="115656" y="15276" />
+				<node x="115088" y="14740" />
+			</territory>
+		</territories>
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_07" minZ="4934" maxZ="5284">
+				<node x="114693" y="14991" />
+				<node x="115276" y="15069" />
+				<node x="114672" y="15698" />
+				<node x="114093" y="15107" />
+			</territory>
+		</territories>
+		<npc id="23063" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Knight -->
+		<npc id="23064" count="1" respawnTime="60sec" respawnRandom="10sec" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23066" count="1" respawnTime="40sec" respawnRandom="10sec" /> <!-- Heaven's Palace Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_09" minZ="4949" maxZ="5149">
+				<node x="117380" y="15490" />
+				<node x="117396" y="16635" />
+				<node x="117085" y="17590" />
+				<node x="116385" y="17155" />
+				<node x="116684" y="16475" />
+				<node x="116662" y="15661" />
+				<node x="116394" y="15010" />
+				<node x="117055" y="14592" />
+			</territory>
+		</territories>
+		<npc id="23065" count="1" /> <!-- Heaven's Palace Terminator -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_10" minZ="4950" maxZ="5150">
+				<node x="115186" y="13332" />
+				<node x="116200" y="13735" />
+				<node x="116957" y="14391" />
+				<node x="116339" y="14857" />
+				<node x="115764" y="14377" />
+				<node x="115063" y="14080" />
+				<node x="114249" y="14060" />
+				<node x="113523" y="14378" />
+				<node x="113008" y="14834" />
+				<node x="112383" y="14418" />
+				<node x="113101" y="13722" />
+				<node x="114074" y="13323" />
+			</territory>
+		</territories>
+		<npc id="23064" count="3" /> <!-- Heaven's Palace Fighter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_11" minZ="4947" maxZ="5147">
+				<node x="112223" y="14575" />
+				<node x="112884" y="15016" />
+				<node x="112622" y="15668" />
+				<node x="112616" y="16505" />
+				<node x="112894" y="17121" />
+				<node x="112251" y="17566" />
+				<node x="111896" y="16603" />
+				<node x="111875" y="15548" />
+			</territory>
+		</territories>
+		<npc id="23064" count="1" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="5" /> <!-- Heaven's Palace Terminator -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_12" minZ="4944" maxZ="5144">
+				<node x="112374" y="17730" />
+				<node x="112959" y="17319" />
+				<node x="113475" y="17861" />
+				<node x="114223" y="18174" />
+				<node x="114983" y="18166" />
+				<node x="115772" y="17853" />
+				<node x="116340" y="17292" />
+				<node x="116934" y="17675" />
+				<node x="116177" y="18414" />
+				<node x="115165" y="18806" />
+				<node x="114082" y="18821" />
+				<node x="113065" y="18395" />
+			</territory>
+		</territories>
+		<npc id="23064" count="1" /> <!-- Heaven's Palace Fighter -->
+		<npc id="23065" count="2" /> <!-- Heaven's Palace Terminator -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_p01" minZ="4940" maxZ="5140">
+				<node x="113200" y="14904" />
+				<node x="114336" y="16040" />
+				<node x="113140" y="17208" />
+				<node x="112844" y="16440" />
+				<node x="112844" y="15724" />
+			</territory>
+		</territories>
+		<npc id="23111" count="2" respawnTime="300sec" respawnRandom="80sec" /> <!-- Heaven's Palace Seraphim -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_p03" minZ="4940" maxZ="5140">
+				<node x="114640" y="16340" />
+				<node x="115820" y="17528" />
+				<node x="114932" y="17908" />
+				<node x="114272" y="17952" />
+				<node x="113484" y="17588" />
+			</territory>
+		</territories>
+		<npc id="23111" count="2" respawnTime="300sec" respawnRandom="80sec" /> <!-- Heaven's Palace Seraphim -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden41_2318_p05" minZ="4936" maxZ="5136">
+				<node x="116072" y="14900" />
+				<node x="116456" y="15804" />
+				<node x="116464" y="16420" />
+				<node x="116144" y="17168" />
+				<node x="114948" y="16048" />
+			</territory>
+		</territories>
+		<npc id="23111" count="3" respawnTime="300sec" respawnRandom="80sec" /> <!-- Heaven's Palace Seraphim -->
+	</spawn>
 	<spawn name="TowerOfInsolence">
 		<group>
 			<npc id="23044" x="115374" y="16283" z="-5104" heading="14993" respawnTime="60sec" /> <!-- Exhausted Vengeful Spirit -->
@@ -23,33 +1294,6 @@
 			<npc id="23069" x="116500" y="15141" z="-5104" heading="6050" respawnTime="60sec" /> <!-- Vladimir's Warrior -->
 			<npc id="23069" x="113010" y="15179" z="-5102" heading="30662" respawnTime="60sec" /> <!-- Vladimir's Warrior -->
 			<npc id="23069" x="113735" y="14452" z="-5104" heading="59422" respawnTime="60sec" /> <!-- Vladimir's Warrior -->
-			<npc id="23050" x="116139" y="16908" z="-5104" heading="56585" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="115735" y="17796" z="-5104" heading="19462" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="115556" y="14550" z="-5104" heading="44199" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="116503" y="15031" z="-5104" heading="4715" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="113090" y="15133" z="-5104" heading="31659" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="113739" y="14385" z="-5104" heading="55842" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="113620" y="17490" z="-5104" heading="8982" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="112916" y="16950" z="-5104" heading="38456" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="113007" y="17686" z="-5102" heading="15640" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23047" x="115996" y="16931" z="-5104" heading="51733" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="112913" y="17077" z="-5104" heading="33170" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="113734" y="17599" z="-5104" heading="3613" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="113222" y="17552" z="-5104" heading="34565" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="113694" y="14608" z="-5104" heading="48731" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="113158" y="14958" z="-5104" heading="27875" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="116758" y="15031" z="-5104" heading="65057" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="115628" y="14502" z="-5104" heading="36436" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="115920" y="17576" z="-5104" heading="10432" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23101" x="112678" y="16967" z="-5104" heading="34262" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="113003" y="17718" z="-5104" heading="15781" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="113771" y="17769" z="-5104" heading="1278" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="113748" y="14456" z="-5104" heading="51447" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="113019" y="15152" z="-5104" heading="21836" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="116064" y="14448" z="-5104" heading="47412" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="116071" y="15386" z="-5104" heading="61931" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="115439" y="17896" z="-5104" heading="17127" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="116553" y="16873" z="-5104" heading="55419" respawnTime="60sec" /> <!-- Slaughter Bathin -->
 			<npc id="21077" x="115397" y="16233" z="-5104" heading="65239" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21077" x="116463" y="16965" z="-5104" heading="1501" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21077" x="115496" y="18090" z="-5104" heading="15961" respawnTime="60sec" /> <!-- Bathin's Wizard -->
@@ -72,54 +1316,6 @@
 			<npc id="23069" x="114397" y="16251" z="-3613" heading="35641" respawnTime="60sec" /> <!-- Vladimir's Warrior -->
 			<npc id="23069" x="115153" y="16147" z="-3613" heading="60208" respawnTime="60sec" /> <!-- Vladimir's Warrior -->
 			<npc id="23069" x="114568" y="15592" z="-3613" heading="52638" respawnTime="60sec" /> <!-- Vladimir's Warrior -->
-			<npc id="23050" x="115425" y="15136" z="-3613" heading="54135" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="116418" y="15162" z="-3613" heading="64980" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="115777" y="14237" z="-3613" heading="40486" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="116118" y="16851" z="-3611" heading="61375" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="115773" y="17826" z="-3613" heading="21937" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="115322" y="17348" z="-3613" heading="41607" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="112996" y="15392" z="-3613" heading="30491" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="113431" y="14342" z="-3613" heading="53194" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="113946" y="14701" z="-3613" heading="8977" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="112864" y="16927" z="-3613" heading="29651" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="113630" y="17095" z="-3613" heading="2017" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23050" x="113878" y="17842" z="-3612" heading="12398" respawnTime="60sec" /> <!-- Escort Knight's Vengeful Spirit -->
-			<npc id="23047" x="112943" y="15389" z="-3613" heading="27945" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="113534" y="14275" z="-3613" heading="52144" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="113931" y="14770" z="-3613" heading="8298" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="113858" y="17845" z="-3613" heading="18521" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="113633" y="17132" z="-3613" heading="46241" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="112858" y="16868" z="-3613" heading="36626" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="116097" y="15245" z="-3613" heading="62994" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="115684" y="14251" z="-3613" heading="45041" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="115444" y="15045" z="-3613" heading="20561" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="115972" y="16924" z="-3611" heading="60883" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="115827" y="17805" z="-3613" heading="18233" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23047" x="115333" y="17415" z="-3613" heading="40210" respawnTime="60sec" /> <!-- Terestian -->
-			<npc id="23045" x="112989" y="16831" z="-3613" heading="33040" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="113694" y="17210" z="-3613" heading="2766" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="113674" y="17936" z="-3613" heading="9767" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="113013" y="15254" z="-3613" heading="33783" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="113397" y="14417" z="-3613" heading="53353" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="114071" y="14780" z="-3613" heading="5478" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="116219" y="15311" z="-3611" heading="64283" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="115734" y="14226" z="-3613" heading="46950" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="115258" y="14921" z="-3613" heading="27895" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="116221" y="16723" z="-3613" heading="52592" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="115485" y="17202" z="-3613" heading="32631" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23101" x="116180" y="17578" z="-3613" heading="4696" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="113009" y="17317" z="-3613" heading="25811" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="113091" y="14627" z="-3613" heading="64836" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="116044" y="14638" z="-3613" heading="55057" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23046" x="116310" y="17647" z="-3613" heading="7029" respawnTime="60sec" /> <!-- Byron's Knight -->
-			<npc id="23045" x="115589" y="18075" z="-3613" heading="19956" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23046" x="113182" y="17473" z="-3611" heading="22461" respawnTime="60sec" /> <!-- Byron's Knight -->
-			<npc id="23046" x="113040" y="14643" z="-3613" heading="40034" respawnTime="60sec" /> <!-- Byron's Knight -->
-			<npc id="23046" x="116211" y="14592" z="-3613" heading="63010" respawnTime="60sec" /> <!-- Byron's Knight -->
-			<npc id="23048" x="116316" y="17592" z="-3613" heading="10698" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="113331" y="14993" z="-3613" heading="36931" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="116275" y="14683" z="-3613" heading="58779" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="113301" y="17539" z="-3613" heading="29233" respawnTime="60sec" /> <!-- Drill Demon -->
 			<npc id="21077" x="114633" y="16346" z="-3613" heading="37268" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21077" x="114771" y="15655" z="-3613" heading="48198" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21077" x="115106" y="16186" z="-3613" heading="8917" respawnTime="60sec" /> <!-- Bathin's Wizard -->
@@ -134,36 +1330,9 @@
 			<npc id="21077" x="113361" y="17378" z="-3613" heading="2420" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21077" x="113580" y="14661" z="-3613" heading="65240" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21076" x="113581" y="14742" z="-3613" heading="16255" respawnTime="60sec" /> <!-- Bathin's Knight -->
-			<npc id="23045" x="114197" y="15497" z="-2131" heading="56102" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="114258" y="16470" z="-2131" heading="8024" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23045" x="115104" y="16202" z="-2131" heading="64671" respawnTime="60sec" /> <!-- Wings of Viciousness -->
-			<npc id="23101" x="114299" y="16384" z="-2131" heading="22015" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="114284" y="15564" z="-2131" heading="43150" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23101" x="115097" y="16444" z="-2131" heading="26904" respawnTime="60sec" /> <!-- Slaughter Bathin -->
-			<npc id="23046" x="114931" y="16436" z="-2131" heading="33270" respawnTime="60sec" /> <!-- Byron's Knight -->
-			<npc id="23046" x="114245" y="15625" z="-2131" heading="39961" respawnTime="60sec" /> <!-- Byron's Knight -->
-			<npc id="23046" x="114594" y="16252" z="-2131" heading="13965" respawnTime="60sec" /> <!-- Byron's Knight -->
 			<npc id="23070" x="114523" y="16174" z="-2131" heading="41449" respawnTime="60sec" /> <!-- Lazearth' Warrior -->
 			<npc id="23070" x="114163" y="15641" z="-2131" heading="51488" respawnTime="60sec" /> <!-- Lazearth' Warrior -->
 			<npc id="23070" x="114996" y="16232" z="-2131" heading="13028" respawnTime="60sec" /> <!-- Lazearth' Warrior -->
-			<npc id="23048" x="115556" y="14439" z="-2131" heading="43675" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="116468" y="15045" z="-2131" heading="5611" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="115983" y="15106" z="-2131" heading="46230" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="115412" y="17897" z="-2131" heading="17277" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="116376" y="17228" z="-2131" heading="58467" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="115919" y="17141" z="-2131" heading="24100" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="112957" y="15292" z="-2129" heading="28244" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="113656" y="14142" z="-2129" heading="53787" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23048" x="113900" y="14679" z="-2131" heading="9549" respawnTime="60sec" /> <!-- Drill Demon -->
-			<npc id="23056" x="113490" y="14199" z="-2131" heading="42096" respawnTime="60sec" /> <!-- Vampire Queen -->
-			<npc id="23056" x="113836" y="14729" z="-2131" heading="7520" respawnTime="60sec" /> <!-- Vampire Queen -->
-			<npc id="23056" x="112864" y="15279" z="-2131" heading="25718" respawnTime="60sec" /> <!-- Vampire Queen -->
-			<npc id="23056" x="115926" y="15083" z="-2131" heading="60998" respawnTime="60sec" /> <!-- Vampire Queen -->
-			<npc id="23056" x="115428" y="14377" z="-2131" heading="11446" respawnTime="60sec" /> <!-- Vampire Queen -->
-			<npc id="23056" x="116554" y="14969" z="-2131" heading="1516" respawnTime="60sec" /> <!-- Vampire Queen -->
-			<npc id="23056" x="115581" y="17824" z="-2131" heading="15950" respawnTime="60sec" /> <!-- Vampire Queen -->
-			<npc id="23056" x="115993" y="17022" z="-2131" heading="51429" respawnTime="60sec" /> <!-- Vampire Queen -->
-			<npc id="23056" x="116688" y="17050" z="-2131" heading="64232" respawnTime="60sec" /> <!-- Vampire Queen -->
 			<npc id="21077" x="115708" y="17664" z="-2131" heading="23833" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21077" x="116571" y="17057" z="-2131" heading="59229" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21077" x="116009" y="17137" z="-2131" heading="25603" respawnTime="60sec" /> <!-- Bathin's Wizard -->
@@ -182,14 +1351,6 @@
 			<npc id="21077" x="116930" y="15065" z="-2131" heading="57509" respawnTime="60sec" /> <!-- Bathin's Wizard -->
 			<npc id="21076" x="116815" y="15080" z="-2131" heading="30337" respawnTime="60sec" /> <!-- Bathin's Knight -->
 			<npc id="21076" x="115578" y="17934" z="-2131" heading="14661" respawnTime="60sec" /> <!-- Bathin's Knight -->
-			<npc id="23057" x="113659" y="14138" z="-2131" heading="46065" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="112835" y="15273" z="-2131" heading="21011" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="113884" y="14777" z="-2131" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="115512" y="14481" z="-2131" heading="46138" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="116497" y="15022" z="-2131" heading="3854" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="115693" y="17732" z="-2131" heading="10786" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="115965" y="16970" z="-2131" heading="32635" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="116617" y="16933" z="-2131" heading="57379" respawnTime="60sec" /> <!-- Bonehead Slave -->
 			<npc id="23072" x="116130" y="17602" z="-2131" heading="14172" respawnTime="60sec" /> <!-- Birestian -->
 			<npc id="23072" x="116195" y="14379" z="-2131" heading="57934" respawnTime="60sec" /> <!-- Birestian -->
 			<npc id="23072" x="112716" y="15067" z="-2131" heading="36711" respawnTime="60sec" /> <!-- Birestian -->
@@ -218,74 +1379,14 @@
 			<npc id="23070" x="116301" y="17753" z="-649" heading="16689" respawnTime="60sec" /> <!-- Lazearth' Warrior -->
 			<npc id="23070" x="115642" y="18319" z="-649" heading="16697" respawnTime="60sec" /> <!-- Lazearth' Warrior -->
 			<npc id="23070" x="114691" y="16636" z="-649" heading="42459" respawnTime="60sec" /> <!-- Lazearth' Warrior -->
-			<npc id="23051" x="116348" y="14875" z="-649" heading="22326" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="115494" y="14101" z="-647" heading="36869" respawnTime="60sec" /> <!-- Byron's Confidant -->
 			<npc id="23051" x="114756" y="15289" z="-649" heading="31066" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="113907" y="14155" z="-647" heading="46079" respawnTime="60sec" /> <!-- Byron's Confidant -->
 			<npc id="23051" x="113106" y="14598" z="-647" heading="26169" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="112757" y="15347" z="-649" heading="22682" respawnTime="60sec" /> <!-- Byron's Confidant -->
 			<npc id="23051" x="113823" y="15485" z="-647" heading="65165" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="112989" y="16001" z="-649" heading="34566" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="112995" y="16829" z="-649" heading="26245" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="113672" y="17887" z="-649" heading="9263" respawnTime="60sec" /> <!-- Byron's Confidant -->
 			<npc id="23051" x="114657" y="16626" z="-649" heading="44597" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="115571" y="18138" z="-649" heading="10809" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="116513" y="16835" z="-647" heading="49806" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="116969" y="16026" z="-649" heading="402" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23057" x="116878" y="16023" z="-649" heading="98" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="116198" y="15067" z="-649" heading="55318" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="114710" y="15371" z="-649" heading="33915" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="115294" y="14638" z="-649" heading="56157" respawnTime="60sec" /> <!-- Bonehead Slave -->
 			<npc id="23057" x="114611" y="13838" z="-649" heading="49498" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="113770" y="14174" z="-649" heading="44001" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="112969" y="14486" z="-649" heading="30869" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="112699" y="15267" z="-649" heading="20603" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="112905" y="16068" z="-647" heading="33047" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="113010" y="17043" z="-649" heading="24558" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="114031" y="17700" z="-649" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="114871" y="16610" z="-647" heading="58360" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="115585" y="18129" z="-649" heading="11904" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="116388" y="16747" z="-649" heading="49352" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23053" x="116326" y="14701" z="-649" heading="53393" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="115451" y="14360" z="-649" heading="51934" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="114830" y="15345" z="-649" heading="25429" respawnTime="60sec" /> <!-- Brutal Warrior -->
 			<npc id="23053" x="114632" y="14003" z="-649" heading="48903" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="113862" y="14142" z="-649" heading="47372" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="113093" y="14422" z="-649" heading="64442" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="112561" y="15057" z="-649" heading="28994" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="112946" y="16041" z="-649" heading="36131" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="112982" y="17174" z="-649" heading="22782" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="113802" y="17737" z="-649" heading="5732" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="114663" y="16577" z="-647" heading="55964" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="115576" y="17983" z="-649" heading="11617" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="116425" y="16800" z="-649" heading="55636" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="116773" y="16089" z="-649" heading="1755" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23055" x="116341" y="15033" z="-649" heading="57317" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="115522" y="14254" z="-649" heading="57583" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="114639" y="15544" z="-649" heading="22324" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="113633" y="14008" z="-649" heading="42685" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="112850" y="14449" z="-647" heading="33758" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="112687" y="15305" z="-649" heading="20213" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="112425" y="16115" z="-649" heading="31568" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="112864" y="16961" z="-649" heading="28534" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="113863" y="17762" z="-649" heading="2850" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="114678" y="16617" z="-649" heading="54325" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="115539" y="18081" z="-649" heading="49264" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="116455" y="16863" z="-647" heading="54335" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="117013" y="16154" z="-647" heading="1614" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23054" x="116618" y="15333" z="-649" heading="64992" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="115441" y="14222" z="-649" heading="50805" respawnTime="60sec" /> <!-- Demon Knight -->
 			<npc id="23054" x="114808" y="13884" z="-647" heading="52739" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="113799" y="14097" z="-649" heading="40607" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="112625" y="15228" z="-649" heading="21207" respawnTime="60sec" /> <!-- Demon Knight -->
 			<npc id="23054" x="113848" y="15589" z="-649" heading="6794" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="112440" y="15937" z="-649" heading="32351" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="112755" y="17012" z="-649" heading="10599" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="113841" y="18082" z="-649" heading="14251" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="114742" y="16543" z="-649" heading="57947" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="115688" y="18264" z="-649" heading="9433" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="116995" y="16876" z="-647" heading="61593" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="117049" y="16147" z="-647" heading="288" respawnTime="60sec" /> <!-- Demon Knight -->
 			<npc id="23072" x="116418" y="14782" z="-649" heading="54915" respawnTime="60sec" /> <!-- Birestian -->
 			<npc id="23072" x="115593" y="14046" z="-647" heading="53194" respawnTime="60sec" /> <!-- Birestian -->
 			<npc id="23072" x="113370" y="14286" z="-648" heading="37365" respawnTime="60sec" /> <!-- Birestian -->
@@ -312,26 +1413,11 @@
 			<npc id="23071" x="117034" y="15895" z="-649" heading="60531" respawnTime="60sec" /> <!-- Beastian -->
 			<npc id="23071" x="115470" y="16001" z="-647" heading="30547" respawnTime="60sec" /> <!-- Beastian -->
 			<npc id="23051" x="116228" y="14028" z="924" heading="43465" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="115497" y="13977" z="924" heading="30542" respawnTime="60sec" /> <!-- Byron's Confidant -->
 			<npc id="23051" x="115096" y="13653" z="924" heading="40047" respawnTime="60sec" /> <!-- Byron's Confidant -->
 			<npc id="23051" x="113758" y="13695" z="926" heading="33930" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="113212" y="14484" z="924" heading="19538" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="115403" y="14851" z="926" heading="43951" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="116278" y="15585" z="924" heading="12266" respawnTime="60sec" /> <!-- Byron's Confidant -->
 			<npc id="23051" x="115545" y="16462" z="926" heading="22426" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23057" x="115394" y="16448" z="924" heading="29965" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="116097" y="15709" z="924" heading="57023" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="115383" y="14874" z="924" heading="41437" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="115083" y="13519" z="924" heading="54578" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="115535" y="14009" z="924" heading="10930" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="116328" y="14218" z="924" heading="1589" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="112730" y="14336" z="924" heading="29375" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="113443" y="15199" z="924" heading="35915" respawnTime="60sec" /> <!-- Bonehead Slave -->
-			<npc id="23057" x="113104" y="16549" z="926" heading="16350" respawnTime="60sec" /> <!-- Bonehead Slave -->
 			<npc id="23057" x="115058" y="17130" z="962" heading="59096" respawnTime="60sec" /> <!-- Bonehead Slave -->
 			<npc id="23051" x="113144" y="16367" z="924" heading="30130" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23051" x="113832" y="17339" z="924" heading="10729" respawnTime="60sec" /> <!-- Byron's Confidant -->
-			<npc id="23057" x="113896" y="17271" z="924" heading="57028" respawnTime="60sec" /> <!-- Bonehead Slave -->
 			<npc id="23107" x="114456" y="16020" z="924" heading="36991" respawnTime="60sec" /> <!-- Elmoreden's Warrior -->
 			<npc id="23107" x="114784" y="15390" z="924" heading="52717" respawnTime="60sec" /> <!-- Elmoreden's Warrior -->
 			<npc id="23107" x="114805" y="16011" z="924" heading="46596" respawnTime="60sec" /> <!-- Elmoreden's Warrior -->
@@ -339,30 +1425,6 @@
 			<npc id="23107" x="114791" y="16686" z="924" heading="11105" respawnTime="60sec" /> <!-- Elmoreden's Warrior -->
 			<npc id="23107" x="114531" y="17261" z="924" heading="18960" respawnTime="60sec" /> <!-- Elmoreden's Warrior -->
 			<npc id="23107" x="114841" y="17445" z="924" heading="5328" respawnTime="60sec" /> <!-- Elmoreden's Warrior -->
-			<npc id="23053" x="115764" y="14979" z="924" heading="62744" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="115953" y="15462" z="924" heading="42930" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="115674" y="16335" z="924" heading="31418" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="114660" y="17751" z="924" heading="31696" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="113844" y="17061" z="924" heading="49450" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="113133" y="16388" z="924" heading="38515" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="113594" y="15207" z="924" heading="364" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="115298" y="13617" z="924" heading="57993" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="116322" y="14108" z="926" heading="18664" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="113496" y="13985" z="926" heading="34045" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="113173" y="14451" z="924" heading="22744" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23053" x="112680" y="14389" z="924" heading="33654" respawnTime="60sec" /> <!-- Brutal Warrior -->
-			<npc id="23055" x="113784" y="13807" z="924" heading="55367" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="112775" y="14212" z="924" heading="29149" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="115097" y="13599" z="924" heading="61357" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="116128" y="14605" z="924" heading="11102" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="113521" y="15169" z="924" heading="23574" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="113074" y="16368" z="924" heading="17248" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="113699" y="16928" z="926" heading="41195" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="114868" y="17710" z="926" heading="1016" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="116092" y="16929" z="924" heading="63558" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="115775" y="16205" z="924" heading="39600" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="116092" y="15576" z="924" heading="51378" respawnTime="60sec" /> <!-- Demon Priest -->
-			<npc id="23055" x="115502" y="14773" z="924" heading="42393" respawnTime="60sec" /> <!-- Demon Priest -->
 			<npc id="23106" x="114599" y="15367" z="924" heading="27398" respawnTime="60sec" /> <!-- Elmoreden's Maid -->
 			<npc id="23106" x="114750" y="15595" z="924" heading="10424" respawnTime="60sec" /> <!-- Elmoreden's Maid -->
 			<npc id="23106" x="114793" y="15951" z="924" heading="14279" respawnTime="60sec" /> <!-- Elmoreden's Maid -->
@@ -381,42 +1443,12 @@
 			<npc id="23105" x="113888" y="15068" z="926" heading="48703" respawnTime="60sec" /> <!-- Elmoreden's Archer -->
 			<npc id="23105" x="115573" y="14713" z="924" heading="40959" respawnTime="60sec" /> <!-- Elmoreden's Archer -->
 			<npc id="23105" x="116248" y="16343" z="926" heading="13487" respawnTime="60sec" /> <!-- Elmoreden's Archer -->
-			<npc id="23104" x="116195" y="16359" z="924" heading="35823" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
 			<npc id="23104" x="114831" y="17887" z="924" heading="7042" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
-			<npc id="23104" x="113497" y="16101" z="924" heading="46570" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
-			<npc id="23104" x="115420" y="15666" z="924" heading="7497" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
 			<npc id="23104" x="116007" y="16873" z="924" heading="11242" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
-			<npc id="23104" x="113055" y="16521" z="924" heading="42076" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
-			<npc id="23104" x="113906" y="16625" z="924" heading="7395" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
 			<npc id="23104" x="113920" y="15050" z="924" heading="49962" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
 			<npc id="23104" x="114857" y="15048" z="924" heading="64421" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
-			<npc id="23104" x="116268" y="15637" z="924" heading="15106" respawnTime="60sec" /> <!-- Elmoreden's Lady -->
-			<npc id="23054" x="116147" y="16204" z="924" heading="15768" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="115650" y="14739" z="924" heading="46295" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="113795" y="14758" z="924" heading="43370" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="113220" y="16753" z="924" heading="16237" respawnTime="60sec" /> <!-- Demon Knight -->
 			<npc id="23054" x="114234" y="17897" z="924" heading="8514" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23054" x="115578" y="17556" z="924" heading="61814" respawnTime="60sec" /> <!-- Demon Knight -->
-			<npc id="23058" x="113610" y="16322" z="1943" heading="5391" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="113658" y="15749" z="1943" heading="50023" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="113016" y="15733" z="1945" heading="32072" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="113047" y="16441" z="1945" heading="15693" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="114545" y="14436" z="1943" heading="55800" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="114342" y="14986" z="1943" heading="22533" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="114934" y="15119" z="1943" heading="6774" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="114887" y="15779" z="1944" heading="62671" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="115035" y="16248" z="1943" heading="14520" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23058" x="114417" y="16093" z="1943" heading="34293" respawnTime="60sec" /> <!-- Platinum Tribe Soldier -->
-			<npc id="23059" x="114713" y="15843" z="1943" heading="58988" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="114270" y="16319" z="1943" heading="24111" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="114354" y="14956" z="1943" heading="19449" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="114707" y="14426" z="1943" heading="50821" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="114941" y="15083" z="1943" heading="9088" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
 			<npc id="23059" x="113585" y="14704" z="1943" heading="55681" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="113001" y="15681" z="1943" heading="38622" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="113119" y="16214" z="1943" heading="16633" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="113554" y="16146" z="1943" heading="63947" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="113742" y="15629" z="1943" heading="52140" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
 			<npc id="23109" x="113089" y="15832" z="1943" heading="61633" respawnTime="60sec" /> <!-- Bound Warrior -->
 			<npc id="23109" x="113136" y="16390" z="1945" heading="15766" respawnTime="60sec" /> <!-- Bound Warrior -->
 			<npc id="23109" x="113496" y="16284" z="1943" heading="1332" respawnTime="60sec" /> <!-- Bound Warrior -->
@@ -427,12 +1459,6 @@
 			<npc id="23109" x="114357" y="16010" z="1943" heading="24877" respawnTime="60sec" /> <!-- Bound Warrior -->
 			<npc id="23109" x="114885" y="16024" z="1943" heading="61243" respawnTime="60sec" /> <!-- Bound Warrior -->
 			<npc id="23109" x="114851" y="16397" z="1943" heading="17153" respawnTime="60sec" /> <!-- Bound Warrior -->
-			<npc id="23060" x="115800" y="17309" z="1943" heading="25216" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="115753" y="17041" z="1943" heading="43582" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="114923" y="17189" z="1943" heading="53893" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="114420" y="17561" z="1943" heading="25551" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="113248" y="17026" z="1943" heading="38261" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="113540" y="17358" z="1943" heading="8633" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
 			<npc id="23110" x="113312" y="17129" z="1943" heading="29031" respawnTime="60sec" /> <!-- Bound Archer -->
 			<npc id="23110" x="113625" y="16999" z="1943" heading="51724" respawnTime="60sec" /> <!-- Bound Archer -->
 			<npc id="23110" x="114254" y="17061" z="1943" heading="46497" respawnTime="60sec" /> <!-- Bound Archer -->
@@ -459,10 +1485,7 @@
 			<npc id="23071" x="114276" y="17035" z="1943" heading="35140" respawnTime="60sec" /> <!-- Beastian -->
 			<npc id="23071" x="113332" y="17183" z="1943" heading="35992" respawnTime="60sec" /> <!-- Beastian -->
 			<npc id="23108" x="113463" y="17265" z="1943" heading="36315" respawnTime="60sec" /> <!-- Binder -->
-			<npc id="23108" x="114676" y="17387" z="1943" heading="1484" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23108" x="115959" y="17115" z="1943" heading="61381" respawnTime="60sec" /> <!-- Binder -->
-			<npc id="23108" x="114648" y="16045" z="1943" heading="47167" respawnTime="60sec" /> <!-- Binder -->
-			<npc id="23108" x="115853" y="14892" z="1943" heading="6169" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23108" x="113356" y="15006" z="1945" heading="22601" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23108" x="113536" y="15962" z="1943" heading="13378" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23073" x="113411" y="15990" z="1943" heading="65177" respawnTime="60sec" /> <!-- Kenneth Bastian -->
@@ -483,9 +1506,6 @@
 			<npc id="23059" x="116897" y="16201" z="2953" heading="15704" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
 			<npc id="23059" x="117030" y="16884" z="2953" heading="12389" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
 			<npc id="23059" x="116322" y="17460" z="2953" heading="27461" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="114716" y="18502" z="2953" heading="32881" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="113948" y="18267" z="2955" heading="36430" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="115376" y="18346" z="2954" heading="64740" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
 			<npc id="23109" x="115489" y="18463" z="2953" heading="15377" respawnTime="60sec" /> <!-- Bound Warrior -->
 			<npc id="23109" x="114915" y="18489" z="2953" heading="32619" respawnTime="60sec" /> <!-- Bound Warrior -->
 			<npc id="23109" x="113655" y="18430" z="2953" heading="31782" respawnTime="60sec" /> <!-- Bound Warrior -->
@@ -499,9 +1519,6 @@
 			<npc id="23060" x="116989" y="16131" z="2955" heading="52524" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
 			<npc id="23060" x="116802" y="16922" z="2953" heading="15617" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
 			<npc id="23060" x="116487" y="17611" z="2953" heading="20384" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="115605" y="18445" z="2953" heading="60009" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="114590" y="18533" z="2953" heading="32660" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="113661" y="18406" z="2955" heading="35896" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
 			<npc id="23110" x="113984" y="18314" z="2953" heading="32700" respawnTime="60sec" /> <!-- Bound Archer -->
 			<npc id="23110" x="114634" y="18313" z="2953" heading="11269" respawnTime="60sec" /> <!-- Bound Archer -->
 			<npc id="23110" x="115408" y="18079" z="2953" heading="59611" respawnTime="60sec" /> <!-- Bound Archer -->
@@ -521,38 +1538,16 @@
 			<npc id="23071" x="113128" y="16208" z="2953" heading="48141" respawnTime="60sec" /> <!-- Beastian -->
 			<npc id="23071" x="113498" y="15013" z="2955" heading="23433" respawnTime="60sec" /> <!-- Beastian -->
 			<npc id="23071" x="114334" y="14751" z="2953" heading="63020" respawnTime="60sec" /> <!-- Beastian -->
-			<npc id="23108" x="115494" y="15149" z="2953" heading="57730" respawnTime="60sec" /> <!-- Binder -->
-			<npc id="23108" x="114462" y="17550" z="2955" heading="24376" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23108" x="113306" y="16973" z="2953" heading="37007" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23108" x="113518" y="15050" z="2953" heading="52751" respawnTime="60sec" /> <!-- Binder -->
-			<npc id="23108" x="114297" y="14842" z="2953" heading="721" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23108" x="115479" y="16524" z="2954" heading="16555" respawnTime="60sec" /> <!-- Binder -->
-			<npc id="23108" x="114312" y="16013" z="2990" heading="42711" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23073" x="114380" y="15800" z="2990" heading="55223" respawnTime="60sec" /> <!-- Kenneth Bastian -->
 			<npc id="23073" x="114039" y="15928" z="2990" heading="29022" respawnTime="60sec" /> <!-- Kenneth Bastian -->
 			<npc id="23073" x="114149" y="16224" z="2990" heading="12672" respawnTime="60sec" /> <!-- Kenneth Bastian -->
 			<npc id="23073" x="114543" y="16138" z="2990" heading="63294" respawnTime="60sec" /> <!-- Kenneth Bastian -->
-			<npc id="23061" x="114286" y="16590" z="2990" heading="55999" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23061" x="113902" y="16294" z="2990" heading="39957" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23061" x="113984" y="15651" z="2990" heading="50906" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23061" x="114577" y="15639" z="2990" heading="682" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23061" x="114797" y="16142" z="2990" heading="12294" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23059" x="114806" y="17143" z="3963" heading="48933" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="116079" y="16832" z="3963" heading="62164" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="116239" y="15619" z="3963" heading="61298" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="115448" y="17310" z="3963" heading="25218" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="114384" y="16020" z="3963" heading="42943" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="114446" y="14893" z="3963" heading="945" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
 			<npc id="23059" x="113871" y="14757" z="3964" heading="35234" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="115079" y="14495" z="3963" heading="61754" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="114710" y="15948" z="3963" heading="11381" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23059" x="115124" y="17284" z="3965" heading="12996" respawnTime="60sec" /> <!-- Platinum Tribe Archer -->
-			<npc id="23060" x="115131" y="17305" z="3963" heading="12996" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
 			<npc id="23060" x="116173" y="16676" z="3963" heading="58721" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="115807" y="15481" z="3963" heading="45454" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
 			<npc id="23060" x="115362" y="17491" z="3963" heading="16740" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="114661" y="16154" z="3963" heading="44766" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
-			<npc id="23060" x="114458" y="14836" z="3963" heading="58277" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
 			<npc id="23060" x="113763" y="14787" z="3963" heading="34310" respawnTime="60sec" /> <!-- Platinum Tribe Warrior -->
 			<npc id="23110" x="114250" y="14408" z="3965" heading="56530" respawnTime="60sec" /> <!-- Bound Archer -->
 			<npc id="23110" x="114063" y="15174" z="3965" heading="18797" respawnTime="60sec" /> <!-- Bound Archer -->
@@ -567,18 +1562,7 @@
 			<npc id="23072" x="116229" y="16503" z="3963" heading="50162" respawnTime="60sec" /> <!-- Birestian -->
 			<npc id="23072" x="115883" y="15601" z="3963" heading="45096" respawnTime="60sec" /> <!-- Birestian -->
 			<npc id="23071" x="115805" y="15410" z="3965" heading="38128" respawnTime="60sec" /> <!-- Beastian -->
-			<npc id="23108" x="116057" y="15480" z="3963" heading="2826" respawnTime="60sec" /> <!-- Binder -->
 			<npc id="23073" x="115929" y="15389" z="3963" heading="39214" respawnTime="60sec" /> <!-- Kenneth Bastian -->
-			<npc id="23061" x="115867" y="15857" z="3963" heading="16669" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23063" x="115443" y="15428" z="3963" heading="40759" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="115548" y="15628" z="3963" heading="11341" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="116224" y="16656" z="3963" heading="14472" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="115628" y="17441" z="3965" heading="9843" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="115074" y="17706" z="3963" heading="27605" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="114332" y="16219" z="3963" heading="39501" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="114819" y="15640" z="3965" heading="55947" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="113967" y="14955" z="3963" heading="41554" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="114213" y="14838" z="3963" heading="60674" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
 			<npc id="23073" x="113835" y="14550" z="3965" heading="48836" respawnTime="60sec" /> <!-- Kenneth Bastian -->
 			<npc id="23073" x="114613" y="15044" z="3963" heading="60882" respawnTime="60sec" /> <!-- Kenneth Bastian -->
 			<npc id="23073" x="115136" y="16155" z="3963" heading="6339" respawnTime="60sec" /> <!-- Kenneth Bastian -->
@@ -588,31 +1572,10 @@
 			<npc id="23071" x="114234" y="14766" z="3963" heading="48976" respawnTime="60sec" /> <!-- Beastian -->
 			<npc id="23071" x="115009" y="14481" z="3963" heading="61823" respawnTime="60sec" /> <!-- Beastian -->
 			<npc id="23073" x="115162" y="14620" z="3963" heading="7692" respawnTime="60sec" /> <!-- Kenneth Bastian -->
-			<npc id="23073" x="114046" y="14688" z="3963" heading="30333" respawnTime="60sec" /> <!-- Kenneth Bastian -->
 			<npc id="23073" x="114421" y="16449" z="3964" heading="15740" respawnTime="60sec" /> <!-- Kenneth Bastian -->
 			<npc id="23073" x="114956" y="17223" z="3963" heading="21688" respawnTime="60sec" /> <!-- Kenneth Bastian -->
-			<npc id="23061" x="116167" y="16586" z="3963" heading="49151" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23061" x="115887" y="15605" z="3963" heading="45322" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23061" x="114196" y="15897" z="3963" heading="33833" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23061" x="114043" y="15067" z="3963" heading="41068" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23061" x="114653" y="14378" z="3963" heading="49471" respawnTime="60sec" /> <!-- Platinum Tribe Shaman -->
-			<npc id="23063" x="115187" y="17186" z="3963" heading="33319" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="113420" y="16187" z="4973" heading="49730" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="113455" y="15287" z="4973" heading="47110" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="114683" y="15456" z="4973" heading="9819" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
 			<npc id="23063" x="115339" y="14910" z="4973" heading="55380" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="115877" y="15446" z="4975" heading="12689" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="116027" y="16211" z="4973" heading="12820" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="115766" y="16972" z="4973" heading="18956" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="115209" y="17347" z="4973" heading="26616" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23063" x="114208" y="17228" z="4975" heading="21852" respawnTime="60sec" /> <!-- Heaven's Palace Knight -->
-			<npc id="23064" x="114076" y="17327" z="4973" heading="1796" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="113357" y="16380" z="4973" heading="44823" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
 			<npc id="23064" x="113512" y="15391" z="4973" heading="49038" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="114789" y="15305" z="4973" heading="4246" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="115488" y="14845" z="4973" heading="58119" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="115825" y="15427" z="4973" heading="13092" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="115962" y="16242" z="4973" heading="11360" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
 			<npc id="23064" x="115820" y="16840" z="4973" heading="19787" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
 			<npc id="23064" x="115238" y="17206" z="4973" heading="27373" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
 			<npc id="23112" x="114163" y="17184" z="4973" heading="24545" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
@@ -628,35 +1591,14 @@
 			<npc id="23112" x="115247" y="17370" z="4973" heading="23874" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
 			<npc id="23112" x="113960" y="17352" z="4973" heading="41942" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
 			<npc id="23112" x="113598" y="16230" z="4973" heading="54625" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
-			<npc id="23065" x="113598" y="16230" z="4973" heading="54625" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="113571" y="15530" z="4973" heading="47897" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
 			<npc id="23065" x="113752" y="15047" z="4973" heading="59363" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
 			<npc id="23065" x="114599" y="15418" z="4973" heading="9002" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
 			<npc id="23065" x="115486" y="14868" z="4973" heading="57020" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
 			<npc id="23065" x="116008" y="15067" z="4973" heading="2045" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
 			<npc id="23065" x="116169" y="16115" z="4973" heading="15750" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="115321" y="17229" z="4973" heading="24049" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="114013" y="17465" z="4973" heading="28243" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23111" x="113309" y="16679" z="4973" heading="42860" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="113455" y="15673" z="4973" heading="50654" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="113619" y="14931" z="4973" heading="47191" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
 			<npc id="23111" x="114580" y="15598" z="4973" heading="7610" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
 			<npc id="23111" x="115552" y="14949" z="4973" heading="27194" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="115935" y="15751" z="4973" heading="10900" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="115643" y="16179" z="4973" heading="27876" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="115744" y="16747" z="4973" heading="12847" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="115276" y="17471" z="4973" heading="42661" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="114108" y="17413" z="4973" heading="41565" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23066" x="113383" y="16670" z="4973" heading="12866" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113864" y="16149" z="4973" heading="56189" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113638" y="15732" z="4973" heading="36526" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113300" y="15157" z="4973" heading="41950" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114264" y="15240" z="4973" heading="12063" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115694" y="15008" z="4973" heading="64722" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115992" y="15871" z="4973" heading="16547" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115718" y="16620" z="4973" heading="19050" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
 			<npc id="23066" x="115345" y="17414" z="4973" heading="20803" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114010" y="17525" z="4973" heading="37822" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
 			<npc id="23074" x="113567" y="16598" z="4973" heading="58314" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="113252" y="15455" z="4973" heading="37417" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="114512" y="15350" z="4973" heading="6630" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
@@ -664,77 +1606,13 @@
 			<npc id="23074" x="115416" y="15924" z="4973" heading="27357" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="114604" y="16727" z="4973" heading="25343" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="114125" y="16040" z="4973" heading="55466" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
-			<npc id="23064" x="117152" y="16744" z="5983" heading="13966" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="116703" y="17114" z="5983" heading="26449" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="116522" y="17907" z="5984" heading="18433" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="115028" y="18556" z="5983" heading="16559" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="114480" y="18294" z="5983" heading="38274" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="113704" y="18506" z="5983" heading="30959" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="113167" y="17681" z="5983" heading="42860" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="112430" y="17313" z="5983" heading="37806" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="112396" y="16421" z="5985" heading="51463" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="112069" y="15629" z="5985" heading="25887" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="112475" y="15144" z="5983" heading="56081" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23065" x="112450" y="15274" z="5983" heading="18365" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="112207" y="15585" z="5983" heading="16790" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="112094" y="15501" z="5983" heading="39435" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="112339" y="15126" z="5983" heading="55956" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="112390" y="16170" z="5983" heading="10013" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="112345" y="16460" z="5983" heading="17989" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="112403" y="17221" z="5983" heading="11280" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
 			<npc id="23065" x="112664" y="17345" z="5983" heading="4626" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="112883" y="17987" z="5983" heading="12160" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="113128" y="17922" z="5983" heading="62831" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="113541" y="18516" z="5983" heading="11564" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="113913" y="18509" z="5983" heading="217" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="114305" y="18410" z="5983" heading="63598" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="114513" y="18448" z="5983" heading="60587" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="115223" y="18605" z="5983" heading="64572" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="115132" y="18433" z="5983" heading="44076" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="116410" y="17961" z="5983" heading="4592" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="116663" y="17785" z="5983" heading="56576" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="116918" y="16953" z="5985" heading="35906" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="116765" y="16688" z="5983" heading="43690" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="117124" y="16471" z="5983" heading="59865" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="117090" y="16713" z="5983" heading="17839" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="116983" y="14976" z="5983" heading="4405" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="116952" y="14857" z="5983" heading="46493" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="116449" y="14083" z="5985" heading="43216" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="116260" y="14191" z="5983" heading="27353" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="114997" y="13577" z="5983" heading="32953" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="115008" y="13691" z="5983" heading="15380" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="114341" y="13439" z="5983" heading="33443" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23064" x="114465" y="13462" z="5983" heading="59228" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="115047" y="13591" z="5983" heading="7536" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="116026" y="14012" z="5983" heading="9848" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23064" x="116831" y="14881" z="5983" heading="7368" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23065" x="115488" y="13835" z="5983" heading="2287" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23065" x="115597" y="13915" z="5983" heading="6603" respawnTime="60sec" /> <!-- Heaven's Palace Terminator -->
-			<npc id="23064" x="115617" y="13788" z="5985" heading="14241" respawnTime="60sec" /> <!-- Heaven's Palace Fighter -->
-			<npc id="23068" x="114548" y="16286" z="5983" heading="9859" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114832" y="16190" z="5983" heading="59899" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114512" y="15754" z="5983" heading="42548" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
 			<npc id="23074" x="114414" y="15852" z="5983" heading="24575" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="114636" y="15787" z="5983" heading="62565" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="114987" y="16190" z="5983" heading="8910" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="114770" y="16432" z="5983" heading="24008" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="114352" y="16295" z="5983" heading="34704" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
 			<npc id="23074" x="114180" y="16115" z="5983" heading="32665" respawnTime="60sec" /> <!-- Heaven's Palace Noble Warrior -->
-			<npc id="23066" x="114382" y="15667" z="5983" heading="52342" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114868" y="15912" z="5983" heading="62345" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114496" y="16476" z="5983" heading="20780" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114545" y="16007" z="5983" heading="43062" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114364" y="13504" z="5983" heading="59263" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115407" y="13958" z="5983" heading="19198" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="116230" y="14501" z="5983" heading="9803" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="116724" y="15306" z="5983" heading="12574" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="116635" y="17013" z="5983" heading="21682" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="116318" y="17775" z="5983" heading="21663" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115085" y="18676" z="5983" heading="17262" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114053" y="18574" z="5983" heading="24488" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113004" y="17945" z="5985" heading="35489" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="112500" y="17414" z="5983" heading="44111" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="112282" y="16289" z="5983" heading="48436" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
 			<npc id="23112" x="115115" y="16556" z="6993" heading="53676" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
 			<npc id="23112" x="114705" y="16024" z="6993" heading="54788" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
 			<npc id="23112" x="113849" y="16945" z="6995" heading="39701" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
@@ -747,9 +1625,6 @@
 			<npc id="23112" x="114743" y="17881" z="6993" heading="14527" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
 			<npc id="23112" x="114085" y="17912" z="6994" heading="30397" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
 			<npc id="23112" x="113761" y="15574" z="6993" heading="42391" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim Escort -->
-			<npc id="23111" x="113259" y="14986" z="6993" heading="21278" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="113733" y="15478" z="6993" heading="7451" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="114067" y="15106" z="6993" heading="59331" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
 			<npc id="23111" x="114536" y="15963" z="6993" heading="11338" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
 			<npc id="23111" x="115035" y="16417" z="6993" heading="8027" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
 			<npc id="23111" x="115364" y="15320" z="6993" heading="50938" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
@@ -758,21 +1633,7 @@
 			<npc id="23111" x="113576" y="17336" z="6993" heading="20575" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
 			<npc id="23111" x="114837" y="14059" z="6993" heading="55285" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
 			<npc id="23111" x="115279" y="14274" z="6993" heading="2555" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="114575" y="17831" z="6993" heading="24644" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23111" x="113986" y="17955" z="6993" heading="25536" respawnTime="60sec" /> <!-- Heaven's Palace Seraphim -->
-			<npc id="23066" x="114014" y="18052" z="6993" heading="13452" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114624" y="17917" z="6993" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114292" y="17655" z="6993" heading="40395" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114986" y="16470" z="6993" heading="45654" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
 			<npc id="23066" x="115196" y="15504" z="6993" heading="57124" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115846" y="14854" z="6995" heading="56702" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113912" y="16673" z="6993" heading="22773" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113351" y="17360" z="6995" heading="24538" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113906" y="15590" z="6993" heading="45246" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113177" y="15073" z="6995" heading="39778" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114572" y="14215" z="6993" heading="10804" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115404" y="14059" z="6993" heading="977" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114562" y="15989" z="6993" heading="12107" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
 			<npc id="23075" x="115450" y="15000" z="6993" heading="51108" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
 			<npc id="23075" x="116081" y="14726" z="6994" heading="62060" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
 			<npc id="23075" x="115212" y="15791" z="6995" heading="19867" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
@@ -783,35 +1644,6 @@
 			<npc id="23075" x="114606" y="16145" z="6993" heading="22050" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
 			<npc id="23075" x="113893" y="16768" z="6993" heading="24087" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
 			<npc id="23075" x="113294" y="17423" z="6993" heading="24500" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
-			<npc id="23068" x="115958" y="14517" z="6995" heading="54391" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="115407" y="15368" z="6993" heading="23140" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114506" y="15570" z="6993" heading="31058" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="113605" y="14435" z="6993" heading="48279" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="113973" y="15706" z="6995" heading="13240" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="113664" y="16708" z="6993" heading="25556" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="113145" y="17495" z="6993" heading="22101" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114675" y="17715" z="6995" heading="17605" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="113963" y="17949" z="6993" heading="24513" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114766" y="14113" z="6993" heading="54726" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="115007" y="14477" z="6993" heading="17864" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23067" x="114914" y="14496" z="6993" heading="30665" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="114749" y="13895" z="6993" heading="42168" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="113759" y="17164" z="6993" heading="19696" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="113364" y="17153" z="6993" heading="38062" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="114825" y="17939" z="6995" heading="24987" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="114189" y="18032" z="6993" heading="32639" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="115621" y="15361" z="6995" heading="60246" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="116071" y="14557" z="6993" heading="53433" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23066" x="113628" y="15700" z="7993" heading="45956" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="113790" y="16219" z="7993" heading="10222" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114935" y="16986" z="7995" heading="25774" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114237" y="16935" z="7993" heading="36017" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114400" y="16310" z="7993" heading="37905" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114907" y="16000" z="7993" heading="60420" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115543" y="16481" z="7993" heading="15884" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="115565" y="15685" z="7993" heading="49683" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114977" y="15094" z="7993" heading="40035" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
-			<npc id="23066" x="114262" y="15157" z="7993" heading="33202" respawnTime="60sec" /> <!-- Heaven's Palace Priest -->
 			<npc id="23075" x="114433" y="15083" z="7993" heading="34071" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
 			<npc id="23075" x="114906" y="15130" z="7993" heading="64865" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
 			<npc id="23075" x="115624" y="15678" z="7993" heading="7480" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
@@ -822,30 +1654,6 @@
 			<npc id="23075" x="115012" y="16828" z="7993" heading="60442" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
 			<npc id="23075" x="113739" y="15640" z="7993" heading="49436" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
 			<npc id="23075" x="113673" y="16162" z="7995" heading="12615" respawnTime="60sec" /> <!-- Heaven's Palace Noble Knight -->
-			<npc id="23068" x="113551" y="15907" z="7993" heading="48055" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="113671" y="16518" z="7993" heading="18453" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114194" y="17038" z="7993" heading="8870" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114929" y="17096" z="7993" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114224" y="16242" z="7993" heading="40907" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114843" y="15882" z="7993" heading="64363" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114301" y="16975" z="7993" heading="34270" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="115146" y="16917" z="7993" heading="64226" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114302" y="16277" z="7993" heading="45200" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114718" y="15742" z="7993" heading="55855" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114904" y="16427" z="7993" heading="9793" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="115604" y="15757" z="7993" heading="46560" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="114387" y="15246" z="7993" heading="31888" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="115063" y="15129" z="7993" heading="50887" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23068" x="115478" y="16508" z="7993" heading="20501" respawnTime="60sec" /> <!-- Heaven's Palace Sniper -->
-			<npc id="23067" x="114262" y="15923" z="7993" heading="32567" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="114959" y="15849" z="7993" heading="63349" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="114322" y="16051" z="7993" heading="28244" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="114675" y="15964" z="7993" heading="63015" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="115071" y="16843" z="7993" heading="43186" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="113674" y="16215" z="7993" heading="49818" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="115741" y="15999" z="7993" heading="2890" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="115020" y="15092" z="7993" heading="9753" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
-			<npc id="23067" x="114374" y="15202" z="7993" heading="27798" respawnTime="60sec" /> <!-- Heaven's Palace Judge -->
 			<npc id="31862" x="112624" y="14032" z="10080" heading="0" respawnTime="60sec" /> <!-- Angelic Vortex -->
 		</group>
 	</spawn>

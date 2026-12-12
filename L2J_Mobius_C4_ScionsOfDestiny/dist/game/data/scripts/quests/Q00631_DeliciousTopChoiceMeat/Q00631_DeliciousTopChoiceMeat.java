@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Delicious Top Choice Meat (631)
+ */
 public class Q00631_DeliciousTopChoiceMeat extends Quest
 {
 	// NPC
@@ -101,7 +104,7 @@ public class Q00631_DeliciousTopChoiceMeat extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31537-03.htm"))
+		if (event.equals("31537-03.htm") && st.isCreated())
 		{
 			if (player.getLevel() >= 65)
 			{
@@ -113,7 +116,7 @@ public class Q00631_DeliciousTopChoiceMeat extends Quest
 				st.exitQuest(true);
 			}
 		}
-		else if (StringUtil.isNumeric(event))
+		else if (StringUtil.isNumeric(event) && st.isStarted() && (Integer.parseInt(event) >= 0) && (Integer.parseInt(event) < 6))
 		{
 			if (getQuestItemsCount(player, TOP_QUALITY_MEAT) >= 120)
 			{

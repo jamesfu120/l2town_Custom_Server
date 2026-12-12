@@ -85,14 +85,14 @@ public class Q00102_SeaOfSporesFever extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30284-02.htm"))
+		if ((qs != null) && event.equals("30284-02.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			giveItems(player, ALBERIUS_LETTER, 1);
 			return event;
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
 	@Override
@@ -153,7 +153,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 							{
 								if (hasQuestItems(player, COBENDELLS_MEDICINE1))
 								{
-									takeItems(player, COBENDELLS_MEDICINE1, 1);
+									takeItems(player, COBENDELLS_MEDICINE1, -1);
 									giveItems(player, ALBERIUS_LIST, 1);
 									qs.setCond(5);
 									htmltext = "30284-04.html";
@@ -205,7 +205,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 					{
 						if (hasQuestItems(player, ALBERIUS_LETTER))
 						{
-							takeItems(player, ALBERIUS_LETTER, 1);
+							takeItems(player, ALBERIUS_LETTER, -1);
 							giveItems(player, EVERGREEN_AMULET, 1);
 							qs.setCond(2, true);
 							htmltext = "30156-03.html";

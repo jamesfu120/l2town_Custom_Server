@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Merlot AI.
+ * Defines the artificial intelligence behavior for the {@code Merlot} NPC.<br>
+ * This class handles the specific actions and logic for this character within its area.
  * @author crystalgarden
  */
 public class Merlot extends Script
@@ -45,6 +46,10 @@ public class Merlot extends Script
 	// Location
 	private static final Location DIMENSIONAL_RAID = new Location(116503, 75392, -2712); // Merlot Position
 	
+	/**
+	 * Private constructor for the {@code Merlot} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Merlot()
 	{
 		addStartNpc(MERLOT);
@@ -52,6 +57,14 @@ public class Merlot extends Script
 		addFirstTalkId(MERLOT);
 	}
 	
+	/**
+	 * Handles specific events for the Merlot NPC.<br>
+	 * This method processes quest logic and player interactions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -95,12 +108,24 @@ public class Merlot extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the dialogue file to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the filename for the first dialogue.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34018.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Merlot} class.<br>
+	 * It initializes a new instance of the {@code Merlot} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Merlot();

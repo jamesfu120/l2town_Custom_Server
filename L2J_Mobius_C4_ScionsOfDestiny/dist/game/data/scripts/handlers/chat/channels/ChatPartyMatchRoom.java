@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Party Match Room chat handler.
+ * Handles chat messages specifically for the party match room.<br>
+ * It manages communication between players within a {@code MatchingRoom}.
  * @author Gnacik
  */
 public class ChatPartyMatchRoom implements IChatHandler
@@ -37,6 +38,15 @@ public class ChatPartyMatchRoom implements IChatHandler
 		ChatType.PARTYMATCH_ROOM,
 	};
 	
+	/**
+	 * Handles chat messages sent within a party match room.<br>
+	 * This method checks for bans and jail status before broadcasting the message.<br>
+	 * It also handles faction-specific chat restrictions if enabled.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the recipient or target.
+	 * @param text The content of the message to be displayed.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -87,6 +97,11 @@ public class ChatPartyMatchRoom implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of supported chat types.<br>
+	 * This method returns all {@code ChatType} values handled by this class.
+	 * @return an array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

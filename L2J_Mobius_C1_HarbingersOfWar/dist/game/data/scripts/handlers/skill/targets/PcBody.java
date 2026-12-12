@@ -16,89 +16,126 @@
  */
 package handlers.skill.targets;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.instance.Pet;
-import org.l2jmobius.gameserver.entity.zone.ZoneId;
+import org.l2jmobius.gameserver.entity.actor.Playable;
+import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.handler.ITargetTypeHandler;
+import org.l2jmobius.gameserver.managers.SiegeManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
+import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @author UnAfraid
+ * This class handles targets for skills that affect a dead {@code Playable} entity.<br>
+ * It specifically allows targeting the bodies of deceased players or pets.
+ * @author Nik
  */
 public class PcBody implements ITargetTypeHandler
 {
-	@Override
-	public List<WorldObject> getTargetList(Skill skill, Creature creature, boolean onlyFirst, Creature target)
-	{
-		final List<WorldObject> targetList = new ArrayList<>();
-		if ((target != null) && target.isDead())
-		{
-			final Player player;
-			if (creature.isPlayer())
-			{
-				player = creature.asPlayer();
-			}
-			else
-			{
-				player = null;
-			}
-			
-			final Player targetPlayer;
-			if (target.isPlayer())
-			{
-				targetPlayer = target.asPlayer();
-			}
-			else
-			{
-				targetPlayer = null;
-			}
-			
-			final Pet targetPet;
-			if (target.isPet())
-			{
-				targetPet = target.asPet();
-			}
-			else
-			{
-				targetPet = null;
-			}
-			
-			if ((player != null) && ((targetPlayer != null) || (targetPet != null)))
-			{
-				boolean condGood = true;
-				if (skill.hasEffectType(EffectType.RESURRECTION) && (targetPlayer != null))
-				{
-					// check target is not in a active siege zone
-					if (targetPlayer.isInsideZone(ZoneId.SIEGE) && !targetPlayer.isInSiege())
-					{
-						condGood = false;
-						creature.sendMessage("It is impossible to be ressurected in battlefields where siege wars are in process.");
-					}
-				}
-				
-				if (condGood)
-				{
-					targetList.add(target);
-					return targetList;
-				}
-			}
-		}
-		
-		creature.sendPacket(SystemMessageId.TARGET_IS_INCORRECT);
-		return targetList;
-	}
-	
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.PC_BODY} constant.
+	 * @return The {@code TargetType} enum value for this specific handler.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.PC_BODY;
+	}
+	
+	/**
+	 * Validates and retrieves a target for a specific skill.<br>
+	 * This method checks if the selected target is a dead player or pet.<br>
+	 * It also verifies resurrection requirements, distance, and line of sight.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the user.
+	 * @param skill The {@code Skill} being cast.
+	 * @param forceUse Whether to force the use of the skill.
+	 * @param dontMove Whether the creature is prevented from moving toward the target.
+	 * @param sendMessage Whether to send feedback messages to the player.
+	 * @return The validated {@code WorldObject} as a target, or {@code null} if invalid.
+	 */
+	@Override
+	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
+	{
+		if (selectedTarget == null)
+		{
+			return null;
+		}
+		
+		if (!selectedTarget.isCreature())
+		{
+			return null;
+		}
+		
+		if (!selectedTarget.isPlayer() && !selectedTarget.isPet())
+		{
+			if (sendMessage)
+			{
+				creature.sendPacket(SystemMessageId.INCORRECT_TARGET);
+			}
+			
+			return null;
+		}
+		
+		final Playable target = selectedTarget.asPlayable();
+		if (target.isDead())
+		{
+			if (skill.hasEffectType(EffectType.RESURRECTION))
+			{
+				if (creature.isResurrectionBlocked() || target.isResurrectionBlocked())
+				{
+					if (sendMessage)
+					{
+						creature.sendPacket(SystemMessageId.REJECT_RESURRECTION); // Reject resurrection
+						target.sendPacket(SystemMessageId.REJECT_RESURRECTION); // Reject resurrection
+					}
+					
+					return null;
+				}
+				
+				// Check the siege rules when the target lies on an active siege battlefield.
+				final Siege siege = target.isPlayer() && (skill.getId() != 2393) ? SiegeManager.getInstance().getSiege(target) : null; // Blessed Scroll of Battlefield Resurrection
+				if ((siege != null) && siege.isInProgress() && !siege.canResurrect(target.asPlayer(), sendMessage ? creature : null))
+				{
+					return null;
+				}
+			}
+			
+			// Check for cast range if character cannot move. TODO: char will start follow until within castrange, but if his moving is blocked by geodata, this msg will be sent.
+			if (dontMove && (creature.calculateDistance2D(target) > skill.getCastRange()))
+			{
+				if (sendMessage)
+				{
+					creature.sendPacket(SystemMessageId.THE_DISTANCE_IS_TOO_FAR_AND_SO_THE_CASTING_HAS_BEEN_STOPPED);
+				}
+				
+				return null;
+			}
+			
+			// Geodata check when character is within range.
+			if (!GeoEngine.getInstance().canSeeTarget(creature, target) || (skill.isFlyType() && !GeoEngine.getInstance().canMoveToTarget(creature, target)))
+			{
+				if (sendMessage)
+				{
+					creature.sendPacket(SystemMessageId.CANNOT_SEE_TARGET);
+				}
+				
+				return null;
+			}
+			
+			return target;
+		}
+		
+		// If target is not dead or not player/pet it will not even bother to walk within range, unlike Enemy target type.
+		if (sendMessage)
+		{
+			creature.sendPacket(SystemMessageId.INCORRECT_TARGET);
+		}
+		
+		return null;
 	}
 }

@@ -22,8 +22,15 @@ package org.l2jmobius.log.handler;
 
 import java.io.IOException;
 
+/**
+ * Asynchronous file log handler for Olympiad events.
+ */
 public class OlympiadLogHandler extends AsyncFileHandler
 {
+	/**
+	 * Initializes the handler for logging Olympiad events.
+	 * @throws IOException if the log file cannot be accessed
+	 */
 	public OlympiadLogHandler() throws IOException
 	{
 		super();

@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Parcel Delivery (13)
+ */
 public class Q00013_ParcelDelivery extends Quest
 {
 	// NPCs
@@ -53,14 +56,14 @@ public class Q00013_ParcelDelivery extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31274-2.htm"))
+		if (event.equals("31274-2.htm") && st.isCreated() && (player.getLevel() >= 74))
 		{
 			st.startQuest();
 			giveItems(player, PACKAGE, 1);
 		}
-		else if (event.equals("31539-1.htm"))
+		else if (event.equals("31539-1.htm") && st.isStarted() && hasQuestItems(player, PACKAGE))
 		{
-			takeItems(player, PACKAGE, 1);
+			takeItems(player, PACKAGE, -1);
 			giveAdena(player, 82656, true);
 			st.exitQuest(false, true);
 		}

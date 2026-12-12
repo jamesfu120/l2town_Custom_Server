@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.data.xml.OptionData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Used to store an augmentation and its bonuses.
+ * Augmentation template of a single mineral.<br>
+ * Holds the option groups that can be rolled for each weapon discipline.
  * @author durgus
  */
 public class Augmentation
@@ -33,6 +34,12 @@ public class Augmentation
 	private int _effectsId = 0;
 	private AugmentationStatBonus _bonus = null;
 	
+	/**
+	 * Creates a new {@code Augmentation} instance.<br>
+	 * This constructor initializes the internal effect ID.<br>
+	 * It also creates a new {@code AugmentationStatBonus} object.
+	 * @param effects The unique identifier for the augmentation effects.
+	 */
 	public Augmentation(int effects)
 	{
 		_effectsId = effects;
@@ -99,8 +106,9 @@ public class Augmentation
 	}
 	
 	/**
-	 * Get the augmentation "id" used in serverpackets.
-	 * @return augmentationId
+	 * Retrieves the unique identifier for this augmentation.<br>
+	 * This ID corresponds to the {@code effectsId} field.
+	 * @return The integer ID of the augmentation.
 	 */
 	public int getAugmentationId()
 	{
@@ -108,8 +116,9 @@ public class Augmentation
 	}
 	
 	/**
-	 * Applies the bonuses to the player.
-	 * @param player
+	 * Applies the bonus associated with this {@code Augmentation} to a {@code Player}.<br>
+	 * This method updates the player's stats based on the internal {@code _bonus} object.
+	 * @param player The {@code Player} who will receive the bonus.
 	 */
 	public void applyBonus(Player player)
 	{
@@ -117,8 +126,9 @@ public class Augmentation
 	}
 	
 	/**
-	 * Removes the augmentation bonuses from the player.
-	 * @param player
+	 * Removes the bonus effect from a specific {@code Player}.<br>
+	 * This method updates the state of the {@code _bonus} for the given actor.
+	 * @param player The {@code Player} instance to remove the bonus from.
 	 */
 	public void removeBonus(Player player)
 	{

@@ -64,7 +64,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance manager.
+ * Manages the lifecycle and data of game instances.<br>
+ * This class handles the loading, creation, and tracking of {@code Instance} objects.
  * @author evill33t, GodKratos, malyelfik, Mobius
  */
 public class InstanceManager implements IXmlReader
@@ -88,6 +89,10 @@ public class InstanceManager implements IXmlReader
 	// Player reenter times
 	private final Map<Integer, Map<Integer, Long>> _playerTimes = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code InstanceManager}.<br>
+	 * This constructor calls the {@code load()} method to prepare data.
+	 */
 	protected InstanceManager()
 	{
 		load();
@@ -96,25 +101,37 @@ public class InstanceManager implements IXmlReader
 	// --------------------------------------------------------------------
 	// Instance data loader
 	// --------------------------------------------------------------------
+	/**
+	 * Loads all necessary data for instances from the configuration files.<br>
+	 * This method clears existing data and populates instance names, templates, and player reenter times.
+	 */
 	@Override
 	public void load()
 	{
 		// Load instance names.
 		_instanceNames.clear();
 		parseDatapackFile("data/InstanceNames.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _instanceNames.size() + " instance names.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _instanceNames.size() + " instance names.");
 		
 		// Load instance templates.
 		_instanceTemplates.clear();
 		parseDatapackDirectory("data/instances", true);
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _instanceTemplates.size() + " instance templates.");
+		LOGGER.info(simpleName + ": Loaded " + _instanceTemplates.size() + " instance templates.");
 		
 		// Load player's reenter data.
 		_playerTimes.clear();
 		restoreInstanceTimes();
-		LOGGER.info(getClass().getSimpleName() + ": Loaded instance reenter times for " + _playerTimes.size() + " players.");
+		LOGGER.info(simpleName + ": Loaded instance reenter times for " + _playerTimes.size() + " players.");
 	}
 	
+	/**
+	 * Parses the XML content of a document to load instance data.<br>
+	 * This method iterates through all nodes in the {@code Document}.<br>
+	 * It identifies and processes specific tags like "list" and "instance".
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the loaded document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -137,8 +154,9 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Read instance names from XML file.
-	 * @param n starting XML tag
+	 * Parses the instance names from an XML node.<br>
+	 * It extracts the id and name attributes to populate internal maps.
+	 * @param n The {@code Node} containing the instance data.
 	 */
 	private void parseInstanceName(Node n)
 	{
@@ -153,9 +171,11 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Parse instance template from XML file.
-	 * @param instanceNode start XML tag
-	 * @param file currently parsed file
+	 * Parses an instance template from an XML node.<br>
+	 * This method extracts data such as rates, locations, and spawns to create a new {@code InstanceTemplate}.<br>
+	 * It also handles special configurations like doors, buffs, and reenter times.
+	 * @param instanceNode The {@code Node} containing the instance template data.
+	 * @param file The {@code File} source of the XML document.
 	 */
 	private void parseInstanceTemplate(Node instanceNode, File file)
 	{
@@ -435,9 +455,10 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Parses a Location object from the given node.
-	 * @param node the XML node to parse
-	 * @return a Location object with x, y, z, and heading values, or default values if attributes are missing
+	 * Converts an XML {@code Node} into a {@code Location} object.<br>
+	 * It extracts the x, y, z, and heading attributes from the node.
+	 * @param node The XML {@code Node} containing location data.
+	 * @return A new {@code Location} instance based on the parsed values.
 	 */
 	private Location parseLocation(Node node)
 	{
@@ -450,8 +471,9 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Create new instance with default template.
-	 * @return newly created default instance.
+	 * Creates a new {@code Instance} object.<br>
+	 * This method generates an instance with a unique ID and default settings.
+	 * @return A new {@code Instance} object.
 	 */
 	public Instance createInstance()
 	{
@@ -459,10 +481,12 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Create new instance from given template.
-	 * @param template template used for instance creation
-	 * @param player player who create instance.
-	 * @return newly created instance if success, otherwise {@code null}
+	 * Creates a new {@code Instance} based on the provided template and player.<br>
+	 * This method generates a unique ID for the new instance.<br>
+	 * It returns {@code null} if the {@code template} is {@code null}.
+	 * @param template The {@code InstanceTemplate} to use for creating the instance.
+	 * @param player The {@code Player} who will enter the instance.
+	 * @return A new {@code Instance} object, or {@code null} if the template is missing.
 	 */
 	public Instance createInstance(InstanceTemplate template, Player player)
 	{
@@ -470,10 +494,12 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Create new instance with template defined in datapack.
-	 * @param id template id of instance
-	 * @param player player who create instance
-	 * @return newly created instance if template was found, otherwise {@code null}
+	 * Creates a new {@code Instance} based on a template ID.<br>
+	 * This method checks if the provided {@code id} exists in the templates.<br>
+	 * It returns a new instance associated with the specified {@code Player}.
+	 * @param id The unique identifier for the instance template.
+	 * @param player The {@code Player} who will enter the instance.
+	 * @return A new {@code Instance} object, or {@code null} if the template is missing.
 	 */
 	public Instance createInstance(int id, Player player)
 	{
@@ -487,9 +513,9 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get instance world with given ID.
-	 * @param instanceId ID of instance
-	 * @return instance itself if found, otherwise {@code null}
+	 * Retrieves a specific instance based on its unique identifier.
+	 * @param instanceId The unique ID of the instance to find.
+	 * @return The {@code Instance} associated with the provided ID, or {@code null} if not found.
 	 */
 	public Instance getInstance(int instanceId)
 	{
@@ -497,8 +523,8 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get all active instances.
-	 * @return Collection of all instances
+	 * Retrieves all currently active instances.
+	 * @return A {@code Collection} of {@code Instance} objects.
 	 */
 	public Collection<Instance> getInstances()
 	{
@@ -506,10 +532,11 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get instance world for player.
-	 * @param player player who wants to get instance world
-	 * @param isInside when {@code true} find world where player is currently located, otherwise find world where player can enter
-	 * @return instance if found, otherwise {@code null}
+	 * Retrieves the {@code Instance} associated with a specific {@code Player}.<br>
+	 * It checks if the player is currently inside or allowed to enter based on the {@code isInside} flag.
+	 * @param player The {@code Player} to check for an instance.
+	 * @param isInside A boolean indicating if we are looking for the instance the player is currently in.
+	 * @return The matching {@code Instance} or {@code null} if no match is found.
 	 */
 	public Instance getPlayerInstance(Player player, boolean isInside)
 	{
@@ -535,8 +562,10 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get ID for newly created instance.
-	 * @return instance id
+	 * Generates a unique identifier for a new instance.<br>
+	 * This method ensures the returned {@code int} is not already in use.<br>
+	 * It increments the internal counter until a free ID is found.
+	 * @return The next available unique instance ID.
 	 */
 	private synchronized int getNewInstanceId()
 	{
@@ -554,8 +583,9 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Register instance world.
-	 * @param instance instance which should be registered
+	 * Adds a new {@code Instance} to the internal registry.<br>
+	 * This method ensures that the instance is stored using its unique ID.
+	 * @param instance The {@code Instance} object to register.
 	 */
 	public void register(Instance instance)
 	{
@@ -563,9 +593,10 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Unregister instance world.<br>
-	 * <b><font color=red>To remove instance world properly use {@link Instance#destroy()}.</font></b>
-	 * @param instanceId ID of instance to unregister
+	 * Removes an instance from the internal tracking system.<br>
+	 * This method deletes the entry associated with the provided {@code instanceId}.<br>
+	 * It checks if the ID exists before attempting to remove it.
+	 * @param instanceId The unique identifier of the instance to remove.
 	 */
 	public void unregister(int instanceId)
 	{
@@ -576,9 +607,10 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get instance name from file "InstanceNames.xml"
-	 * @param templateId template ID of instance
-	 * @return name of instance if found, otherwise {@code null}
+	 * Retrieves the name of an instance based on its template ID.<br>
+	 * This method looks up the name in the internal map.
+	 * @param templateId The unique identifier for the instance template.
+	 * @return The name of the instance as a {@code String}.
 	 */
 	public String getInstanceName(int templateId)
 	{
@@ -586,8 +618,9 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Returns all instance templates as StringStringHolder (id, name).
-	 * @return a collection of StringStringHolder.
+	 * Retrieves the collection of names for instance templates.<br>
+	 * This method returns all registered template names stored in the manager.
+	 * @return a {@code Collection} of {@code StringStringHolder} objects containing the template names.
 	 */
 	public Collection<StringStringHolder> getInstanceTemplateNames()
 	{
@@ -595,7 +628,9 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Restore instance reenter data for all players.
+	 * Loads the instance reenter penalties from the database.<br>
+	 * This method checks if a player's penalty time is still active.<br>
+	 * If valid, it calls {@code setReenterPenalty} to apply the restriction.
 	 */
 	private void restoreInstanceTimes()
 	{
@@ -625,15 +660,16 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get all instance re-enter times for specified player.<br>
-	 * This method also removes the penalties that have already expired.
-	 * @param player instance of player who wants to get re-enter data
-	 * @return map in form templateId, penaltyEndTime
+	 * Retrieves all active instance re-entry penalties for a specific player.<br>
+	 * This method also removes expired penalties from the database and the internal cache.
+	 * @param player The {@code Player} whose instance times are being retrieved.
+	 * @return A {@code Map<Integer, Long>} containing the instance IDs and their corresponding expiration timestamps.
 	 */
 	public Map<Integer, Long> getAllInstanceTimes(Player player)
 	{
 		// When player don't have any instance penalty.
-		final Map<Integer, Long> instanceTimes = _playerTimes.get(player.getObjectId());
+		final int objectId = player.getObjectId();
+		final Map<Integer, Long> instanceTimes = _playerTimes.get(objectId);
 		if ((instanceTimes == null) || instanceTimes.isEmpty())
 		{
 			return Collections.emptyMap();
@@ -657,7 +693,7 @@ public class InstanceManager implements IXmlReader
 			{
 				for (Integer id : invalidPenalty)
 				{
-					ps.setInt(1, player.getObjectId());
+					ps.setInt(1, objectId);
 					ps.setInt(2, id);
 					ps.addBatch();
 				}
@@ -675,11 +711,11 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Set re-enter penalty for specified player.<br>
-	 * <font color=red><b>This method store penalty into memory only. Use {@link Instance#setReenterTime} to set instance penalty properly.</b></font>
-	 * @param objectId object ID of player
-	 * @param id instance template id
-	 * @param time penalty time
+	 * Sets the re-entry penalty for a specific object and ID.<br>
+	 * This method updates the cooldown time in the internal map.
+	 * @param objectId The unique identifier for the object.
+	 * @param id The specific identifier for the instance or entry.
+	 * @param time The amount of time to set as the penalty.
 	 */
 	public void setReenterPenalty(int objectId, int id, long time)
 	{
@@ -687,11 +723,12 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get re-enter time to instance (by template ID) for player.<br>
-	 * This method also removes penalty if expired.
-	 * @param player player who wants to get re-enter time
-	 * @param id template ID of instance
-	 * @return penalty end time if penalty is found, otherwise -1
+	 * Retrieves the remaining reenter penalty time for a specific instance.<br>
+	 * It checks if the player has an active penalty for the given {@code id}.<br>
+	 * If the penalty has expired or does not exist, it returns -1.
+	 * @param player The {@code Player} object who is checking the time.
+	 * @param id The unique identifier of the instance.
+	 * @return The remaining time in milliseconds, or -1 if no active penalty exists.
 	 */
 	public long getInstanceTime(Player player, int id)
 	{
@@ -714,21 +751,24 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Remove re-enter penalty for specified instance from player.
-	 * @param player player who wants to delete penalty
-	 * @param id template id of instance world
+	 * Removes the reenter penalty time for a specific instance.<br>
+	 * This method updates both the database and the internal cache.
+	 * @param player The {@code Player} who owns the instance data.
+	 * @param id The unique identifier of the instance to clear.
 	 */
 	public void deleteInstanceTime(Player player, int id)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(DELETE_INSTANCE_TIME))
 		{
-			ps.setInt(1, player.getObjectId());
+			final Integer playerObjectId = player.getObjectId();
+			ps.setInt(1, playerObjectId);
 			ps.setInt(2, id);
 			ps.execute();
-			if (_playerTimes.get(player.getObjectId()) != null)
+			final Map<Integer, Long> playerInstances = _playerTimes.get(playerObjectId);
+			if (playerInstances != null)
 			{
-				_playerTimes.get(player.getObjectId()).remove(id);
+				playerInstances.remove(id);
 			}
 		}
 		catch (Exception e)
@@ -738,9 +778,9 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get instance template by template ID.
-	 * @param id template id of instance
-	 * @return instance template if found, otherwise {@code null}
+	 * Retrieves a specific instance template from the internal cache.
+	 * @param id The unique identifier of the template to find.
+	 * @return The {@code InstanceTemplate} associated with the given {@code id}.
 	 */
 	public InstanceTemplate getInstanceTemplate(int id)
 	{
@@ -748,8 +788,8 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get all instances template.
-	 * @return Collection of all instance templates
+	 * Retrieves all loaded instance templates.
+	 * @return a {@code Collection} of {@code InstanceTemplate} objects.
 	 */
 	public Collection<InstanceTemplate> getInstanceTemplates()
 	{
@@ -757,9 +797,10 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Get count of created instance worlds with same template ID.
-	 * @param templateId template id of instance
-	 * @return count of created instances
+	 * Counts the number of active instances for a specific template.<br>
+	 * It iterates through all registered worlds to find matches.
+	 * @param templateId The unique identifier for the instance template.
+	 * @return The total count of instances matching the provided {@code templateId}.
 	 */
 	public long getWorldCount(int templateId)
 	{
@@ -776,8 +817,9 @@ public class InstanceManager implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of {@code InstanceManager}.
-	 * @return single instance of {@code InstanceManager}
+	 * Retrieves the singleton instance of {@code InstanceManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The single {@code InstanceManager} instance.
 	 */
 	public static InstanceManager getInstance()
 	{

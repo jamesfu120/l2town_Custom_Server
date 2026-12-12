@@ -20,5 +20,9 @@
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="39062" level="1" /> <!-- Black Mask Teleport -->
+			<skill id="35009" level="1" /> <!-- Black Mask Power -->
+		</skills>
 	</item>
 </list>

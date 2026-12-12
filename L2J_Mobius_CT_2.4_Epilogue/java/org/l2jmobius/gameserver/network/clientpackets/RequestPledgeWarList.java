@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveWarList;
 
 /**
- * Format: (ch) dd
+ * This packet is sent by the client to request a list of active pledge wars.<br>
+ * It allows the player to view current war information in the game interface.
  * @author -Wooden-
  */
 public class RequestPledgeWarList extends ClientPacket

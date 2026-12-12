@@ -1110,7 +1110,9 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
 		<set name="isAppearanceable" val="true" />
-		<set name="equip_condition" val="{{ec_nobless;1}}" />
+		<conditions msgId="1518">
+			<player isNoble="true" />
+		</conditions>
 	</item>
 	<item id="7695" name="Forget-me-not Hairpin" type="Armor">
 		<!-- Hairpin with a forget-me-not flower pattern. Hair accessory exclusively for female characters. Used as ingredient for quest: One Who Faces the Limit. -->

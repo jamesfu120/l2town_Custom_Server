@@ -7,7 +7,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="275812.15839248" hpRegen="34.0387779378852" mp="478.8" mpRegen="1.8" />
 			<attack physical="1" magical="18.6629186045602" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="469.65105" magical="229.12" />
+			<defence physical="469.65105" magical="229.12" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="270" />
@@ -40,7 +40,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="465138.193425178" hpRegen="53.8546339421093" mp="747.8" mpRegen="2.1" />
 			<attack physical="1" magical="56.5276785347001" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="600.71532" magical="293.06" />
+			<defence physical="600.71532" magical="293.06" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="270" />
@@ -73,7 +73,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="465138.193425178" hpRegen="53.8546339421093" mp="747.8" mpRegen="2.1" />
 			<attack physical="1" magical="56.5276785347001" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="600.71532" magical="293.06" />
+			<defence physical="600.71532" magical="293.06" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="270" />
@@ -106,7 +106,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2384623.50864054" hpRegen="2530.1828558908" mp="3015.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -115,25 +115,6 @@
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="35" />
-			<height normal="77.5" />
-		</collision>
-		<skillList>
-			<skill id="4494" level="1" /> <!-- Raid Boss -->
-			<skill id="7122" level="1" /> <!-- Lv. 85 Raid Boss -->
-			<skill id="4416" level="12" /> <!-- Bugs -->
-			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="11">
@@ -188,32 +169,14 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25739" level="75" type="RaidBoss" name="Angel Priest of Baium" title="Raid Boss">
-		<race>DIVINE</race>
-		<sex>MALE</sex>
-		<equipment rhand="98" />
-		<acquire exp="174960000" sp="3936600" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="2384623.50864054" hpRegen="2530.1828558908" mp="3015.6" mpRegen="6" />
-			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
-			<speed>
-				<walk ground="50" />
-				<run ground="170" />
-			</speed>
-			<hitTime>760</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
-			<radius normal="22" />
-			<height normal="120" />
+			<radius normal="35" />
+			<height normal="77.5" />
 		</collision>
 		<skillList>
 			<skill id="4494" level="1" /> <!-- Raid Boss -->
-			<skill id="7123" level="1" /> <!-- Lv. 85 Raid Boss -->
-			<skill id="4416" level="8" /> <!-- Angels -->
+			<skill id="7122" level="1" /> <!-- Lv. 85 Raid Boss -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
 			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
@@ -225,6 +188,30 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25739" level="75" type="RaidBoss" name="Angel Priest of Baium" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25740" count="1" respawnTime="120" weightPoint="1" /> <!-- Angel Blade -->
+				<npc id="25741" count="4" respawnTime="120" weightPoint="1" /> <!-- Angel's Staff -->
+			</minions>
+		</parameters>
+		<race>DIVINE</race>
+		<sex>MALE</sex>
+		<equipment rhand="98" />
+		<acquire exp="174960000" sp="3936600" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="2384623.50864054" hpRegen="2530.1828558908" mp="3015.6" mpRegen="6" />
+			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="170" />
+			</speed>
+			<hitTime>760</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="13">
@@ -279,99 +266,14 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25740" level="75" type="Folk" name="Angel Blade" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
-		<race>DIVINE</race>
-		<sex>FEMALE</sex>
-		<equipment rhand="120" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<vitals hp="1043476.32254695" hpRegen="506.036571178161" mp="1507.8" mpRegen="3" />
-			<attack physical="10698.2918054569" magical="6512.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957.73869" magical="467.22" />
-			<speed>
-				<walk ground="50" />
-				<run ground="170" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="10" magical="10" />
-		</stats>
-		<status attackable="true" />
 		<collision>
-			<radius normal="8" />
-			<height normal="30" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="8" /> <!-- Angels -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
-	</npc>
-	<npc id="25741" level="75" type="Folk" name="Angel's Staff" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
-		<race>DIVINE</race>
-		<sex>MALE</sex>
-		<equipment rhand="206" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<vitals hp="1043476.32254695" hpRegen="506.036571178161" mp="1507.8" mpRegen="3" />
-			<attack physical="10698.2918054569" magical="6512.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957.73869" magical="467.22" />
-			<speed>
-				<walk ground="50" />
-				<run ground="170" />
-			</speed>
-			<hitTime>480</hitTime>
-			<abnormalResist physical="10" magical="10" />
-		</stats>
-		<status attackable="true" />
-		<collision>
-			<radius normal="11" />
-			<height normal="38.5" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="8" /> <!-- Angels -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
-	</npc>
-	<npc id="25742" level="75" type="RaidBoss" name="Priest of Core Decar" title="Raid Boss">
-		<race>GIANT</race>
-		<sex>MALE</sex>
-		<acquire exp="174960000" sp="3936600" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="2384623.50864054" hpRegen="2530.1828558908" mp="3015.6" mpRegen="6" />
-			<attack physical="15385.5614" magical="6675.005" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
-			<speed>
-				<walk ground="30" />
-				<run ground="140" />
-			</speed>
-			<hitTime>580</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
-		<collision>
-			<radius normal="45" />
-			<height normal="81.6" />
+			<radius normal="22" />
+			<height normal="120" />
 		</collision>
 		<skillList>
 			<skill id="4494" level="1" /> <!-- Raid Boss -->
-			<skill id="7124" level="1" /> <!-- Lv. 85 Raid Boss -->
-			<skill id="4416" level="11" /> <!-- Giants -->
+			<skill id="7123" level="1" /> <!-- Lv. 85 Raid Boss -->
+			<skill id="4416" level="8" /> <!-- Angels -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
 			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
@@ -380,9 +282,76 @@
 			<skill id="4412" level="11" /> <!-- Average P. Def. -->
 			<skill id="4413" level="11" /> <!-- Average M. Def. -->
 			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25740" level="75" type="Monster" name="Angel Blade" title="Raid Fighter">
+		<race>DIVINE</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="120" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1043476.32254695" hpRegen="506.036571178161" mp="1507.8" mpRegen="3" />
+			<attack physical="10698.2918054569" magical="6512.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="957.73869" magical="467.22" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="170" />
+			</speed>
+		</stats>
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="8" /> <!-- Divine -->
+			<skill id="4729" level="7" /> <!-- Mortal Blow -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai clanHelpRange="300" />
+		<collision>
+			<radius normal="8" />
+			<height normal="30" />
+		</collision>
+	</npc>
+	<npc id="25741" level="75" type="Monster" name="Angel's Staff" title="Raid Fighter">
+		<race>DIVINE</race>
+		<sex>MALE</sex>
+		<equipment rhand="206" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1043476.32254695" hpRegen="506.036571178161" mp="1507.8" mpRegen="3" />
+			<attack physical="10698.2918054569" magical="6512.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="957.73869" magical="467.22" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="170" />
+			</speed>
+		</stats>
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="8" /> <!-- Divine -->
+			<skill id="4183" level="7" /> <!-- P. Atk. Decrease -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai clanHelpRange="300" />
+		<collision>
+			<radius normal="11" />
+			<height normal="38.5" />
+		</collision>
+	</npc>
+	<npc id="25742" level="75" type="RaidBoss" name="Priest of Core Decar" title="Raid Boss">
+		<race>GIANT</race>
+		<sex>MALE</sex>
+		<acquire exp="174960000" sp="3936600" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="2384623.50864054" hpRegen="2530.1828558908" mp="3015.6" mpRegen="6" />
+			<attack physical="15385.5614" magical="6675.005" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
+			<speed>
+				<walk ground="30" />
+				<run ground="140" />
+			</speed>
+			<hitTime>580</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="13">
@@ -437,31 +406,14 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25743" level="75" type="RaidBoss" name="Priest Orfen Lord Ipos" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="174960000" sp="3936600" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="2384623.50864054" hpRegen="2530.1828558908" mp="3015.6" mpRegen="6" />
-			<attack physical="15385.5614" magical="6675.005" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
-			<speed>
-				<walk ground="90" />
-				<run ground="140" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
-			<radius normal="56" />
-			<height normal="76.1" />
+			<radius normal="45" />
+			<height normal="81.6" />
 		</collision>
 		<skillList>
 			<skill id="4494" level="1" /> <!-- Raid Boss -->
-			<skill id="7125" level="1" /> <!-- Lv. 85 Raid Boss -->
-			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="7124" level="1" /> <!-- Lv. 85 Raid Boss -->
+			<skill id="4416" level="11" /> <!-- Giants -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
 			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
@@ -473,6 +425,23 @@
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25743" level="75" type="RaidBoss" name="Priest Orfen Lord Ipos" title="Raid Boss">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="174960000" sp="3936600" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="2384623.50864054" hpRegen="2530.1828558908" mp="3015.6" mpRegen="6" />
+			<attack physical="15385.5614" magical="6675.005" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
+			<speed>
+				<walk ground="90" />
+				<run ground="140" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="13">
@@ -527,6 +496,25 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="56" />
+			<height normal="76.1" />
+		</collision>
+		<skillList>
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="7125" level="1" /> <!-- Lv. 85 Raid Boss -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+		</skillList>
 	</npc>
 	<npc id="25744" level="55" type="RaidBoss" name="Zombie Lord Dorkhon" title="Raid Boss">
 		<race>UNDEAD</race>
@@ -535,7 +523,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="758696.25" hpRegen="2330" mp="303479" mpRegen="10" />
 			<attack physical="5256.65" magical="2063.82" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="670" magical="327" />
+			<defence physical="670" magical="327" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="160" />
@@ -544,6 +532,41 @@
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="73" min="1" max="1" chance="7.2" /> <!-- Shamshir -->
+					<item id="74" min="1" max="1" chance="7.2" /> <!-- Katana -->
+					<item id="94" min="1" max="1" chance="7.2" /> <!-- Bec de Corbin -->
+					<item id="131" min="1" max="1" chance="7.2" /> <!-- Spirit Sword -->
+					<item id="133" min="1" max="1" chance="7.2" /> <!-- Raid Sword -->
+					<item id="195" min="1" max="1" chance="7.2" /> <!-- Cursed Staff -->
+					<item id="227" min="1" max="1" chance="7.1" /> <!-- Stiletto -->
+					<item id="242" min="1" max="1" chance="7.1" /> <!-- Soulfire Dirk -->
+					<item id="282" min="1" max="1" chance="7.1" /> <!-- Elemental Bow -->
+					<item id="285" min="1" max="1" chance="7.1" /> <!-- Noble Elven Bow -->
+					<item id="325" min="1" max="1" chance="7.1" /> <!-- Horn of Glory -->
+					<item id="91898" min="1" max="1" chance="7.1" /> <!-- Chevalier Rapier -->
+					<item id="91883" min="1" max="1" chance="7.1" /> <!-- Immortal Edge -->
+					<item id="2502" min="1" max="1" chance="7.1" /> <!-- Dwarven War Hammer -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
+				</group>
+				<group chance="30">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) - Exchangeable -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="36" />
 			<height normal="26.1" />
@@ -563,6 +586,24 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25745" level="55" type="RaidBoss" name="Orc Timak Darphen" title="Raid Boss">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="6719" />
+		<acquire exp="52925400" sp="1587762" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="758696.25" hpRegen="2330" mp="303479" mpRegen="10" />
+			<attack physical="5256.65" magical="2063.82" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="670" magical="327" evasion="-18" />
+			<speed>
+				<walk ground="24" />
+				<run ground="160" />
+			</speed>
+			<hitTime>510</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -598,24 +639,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25745" level="55" type="RaidBoss" name="Orc Timak Darphen" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<equipment rhand="6719" />
-		<acquire exp="52925400" sp="1587762" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="758696.25" hpRegen="2330" mp="303479" mpRegen="10" />
-			<attack physical="5256.65" magical="2063.82" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="670" magical="327" />
-			<speed>
-				<walk ground="24" />
-				<run ground="160" />
-			</speed>
-			<hitTime>510</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="17" />
 			<height normal="46.2" />
@@ -635,28 +658,69 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25746" level="60" type="RaidBoss" name="Evil Magikus" title="Raid Boss">
+		<race>BEAST</race>
+		<sex>MALE</sex>
+		<acquire exp="83980800" sp="2519424" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
+			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742" magical="362" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
-				<group chance="70">
-					<item id="73" min="1" max="1" chance="7.2" /> <!-- Shamshir -->
-					<item id="74" min="1" max="1" chance="7.2" /> <!-- Katana -->
-					<item id="94" min="1" max="1" chance="7.2" /> <!-- Bec de Corbin -->
-					<item id="131" min="1" max="1" chance="7.2" /> <!-- Spirit Sword -->
-					<item id="133" min="1" max="1" chance="7.2" /> <!-- Raid Sword -->
-					<item id="195" min="1" max="1" chance="7.2" /> <!-- Cursed Staff -->
-					<item id="227" min="1" max="1" chance="7.1" /> <!-- Stiletto -->
-					<item id="242" min="1" max="1" chance="7.1" /> <!-- Soulfire Dirk -->
-					<item id="282" min="1" max="1" chance="7.1" /> <!-- Elemental Bow -->
-					<item id="285" min="1" max="1" chance="7.1" /> <!-- Noble Elven Bow -->
-					<item id="325" min="1" max="1" chance="7.1" /> <!-- Horn of Glory -->
-					<item id="91898" min="1" max="1" chance="7.1" /> <!-- Chevalier Rapier -->
-					<item id="91883" min="1" max="1" chance="7.1" /> <!-- Immortal Edge -->
-					<item id="2502" min="1" max="1" chance="7.1" /> <!-- Dwarven War Hammer -->
+				<group chance="25">
+					<item id="135" min="1" max="1" chance="10" /> <!-- Samurai Long Sword -->
+					<item id="204" min="1" max="1" chance="10" /> <!-- Deadman's Staff -->
+					<item id="205" min="1" max="1" chance="10" /> <!-- Ghoul's Staff -->
+					<item id="206" min="1" max="1" chance="10" /> <!-- Demon's Staff -->
+					<item id="228" min="1" max="1" chance="10" /> <!-- Crystal Dagger -->
+					<item id="266" min="1" max="1" chance="10" /> <!-- Great Pata -->
+					<item id="286" min="1" max="1" chance="10" /> <!-- Eminence Bow -->
+					<item id="299" min="1" max="1" chance="10" /> <!-- Orcish Poleaxe -->
+					<item id="91896" min="1" max="1" chance="10" /> <!-- Admiral's Estoc -->
+					<item id="2503" min="1" max="1" chance="10" /> <!-- Yaksa Mace -->
+				</group>
+				<group chance="90">
+					<item id="356" min="1" max="1" chance="6.66" /> <!-- Full Plate Armor -->
+					<item id="401" min="1" max="1" chance="6.66" /> <!-- Drake Leather Armor -->
+					<item id="442" min="1" max="1" chance="6.66" /> <!-- Divine Tunic -->
+					<item id="473" min="1" max="1" chance="6.66" /> <!-- Divine Stockings -->
+					<item id="499" min="1" max="1" chance="6.66" /> <!-- Mithril Helmet -->
+					<item id="603" min="1" max="1" chance="6.66" /> <!-- Divine Boots -->
+					<item id="1128" min="1" max="1" chance="6.66" /> <!-- Adamantite Boots -->
+					<item id="2414" min="1" max="1" chance="6.66" /> <!-- Full Plate Helmet -->
+					<item id="2437" min="1" max="1" chance="6.66" /> <!-- Drake Leather Boots -->
+					<item id="2438" min="1" max="1" chance="6.66" /> <!-- Full Plate Boots -->
+					<item id="2461" min="1" max="1" chance="6.66" /> <!-- Drake Leather Gloves -->
+					<item id="2462" min="1" max="1" chance="6.66" /> <!-- Full Plate Gauntlets -->
+					<item id="2463" min="1" max="1" chance="6.66" /> <!-- Divine Gloves -->
+					<item id="2468" min="1" max="1" chance="6.66" /> <!-- Blessed Gloves -->
+					<item id="2497" min="1" max="1" chance="6.76" /> <!-- Full Plate Shield -->
+				</group>
+				<group chance="95">
+					<item id="855" min="1" max="1" chance="11.11" /> <!-- Nassen's Earring -->
+					<item id="857" min="1" max="1" chance="11.11" /> <!-- Holy Earring -->
+					<item id="886" min="1" max="1" chance="11.11" /> <!-- Ring of Seal -->
+					<item id="888" min="1" max="1" chance="11.11" /> <!-- Blessed Ring -->
+					<item id="919" min="1" max="1" chance="11.11" /> <!-- Blessed Necklace -->
+					<item id="119" min="1" max="1" chance="11.11" /> <!-- Necklace of Seal -->
+					<item id="854" min="1" max="1" chance="11.11" /> <!-- Earring of Seal -->
+					<item id="885" min="1" max="1" chance="11.11" /> <!-- Ring of Ages -->
+					<item id="917" min="1" max="1" chance="11.12" /> <!-- Necklace of Mermaid -->
 				</group>
 				<group chance="100">
 					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
 				</group>
-				<group chance="30">
+				<group chance="100">
 					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) - Exchangeable -->
 				</group>
 				<group chance="10">
@@ -670,23 +734,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25746" level="60" type="RaidBoss" name="Evil Magikus" title="Raid Boss">
-		<race>BEAST</race>
-		<sex>MALE</sex>
-		<acquire exp="83980800" sp="2519424" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
-			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742" magical="362" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="36" />
 			<height normal="55.5" />
@@ -706,6 +753,23 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25747" level="60" type="RaidBoss" name="Rael Mahum Radium" title="Raid Boss">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="83980800" sp="2519424" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
+			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742" magical="362" evasion="-18" />
+			<speed>
+				<walk ground="40" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="25">
@@ -765,23 +829,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25747" level="60" type="RaidBoss" name="Rael Mahum Radium" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="83980800" sp="2519424" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
-			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742" magical="362" />
-			<speed>
-				<walk ground="40" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="72.75" />
@@ -801,6 +848,23 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25748" level="60" type="RaidBoss" name="Rael Mahum Supercium" title="Raid Boss">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="83980800" sp="2519424" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
+			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742" magical="362" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="25">
@@ -860,23 +924,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25748" level="60" type="RaidBoss" name="Rael Mahum Supercium" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="83980800" sp="2519424" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
-			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742" magical="362" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="50.25" />
@@ -896,6 +943,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25749" level="60" type="RaidBoss" name="Tayga Feron King" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25753" count="5" respawnTime="120" weightPoint="1" /> <!-- Tayga Archer -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="83980800" sp="2519424" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
+			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742" magical="362" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="25">
@@ -955,23 +1024,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25749" level="60" type="RaidBoss" name="Tayga Feron King" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="83980800" sp="2519424" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
-			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742" magical="362" />
-			<speed>
-				<walk ground="60" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="18" />
 			<height normal="55.8" />
@@ -991,6 +1043,29 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25750" level="60" type="RaidBoss" name="Tayga Marga Shaman" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25752" count="5" respawnTime="120" weightPoint="1" /> <!-- Tayga Warrior -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="38564" lhand="38432" />
+		<acquire exp="83980800" sp="2519424" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
+			<attack physical="7489.35" magical="3082.47" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="742" magical="362" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="25">
@@ -1050,24 +1125,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25750" level="60" type="RaidBoss" name="Tayga Marga Shaman" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<equipment rhand="38564" lhand="38432" />
-		<acquire exp="83980800" sp="2519424" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
-			<attack physical="7489.35" magical="3082.47" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="742" magical="362" />
-			<speed>
-				<walk ground="60" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="55.5" />
@@ -1087,6 +1144,29 @@
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25751" level="60" type="RaidBoss" name="Tayga Septon Champion" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25753" count="5" respawnTime="120" weightPoint="1" /> <!-- Tayga Archer -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="38429" lhand="38435" />
+		<acquire exp="83980800" sp="2519424" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
+			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742" magical="362" evasion="-18" />
+			<speed>
+				<walk ground="40" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="25">
@@ -1146,24 +1226,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25751" level="60" type="RaidBoss" name="Tayga Septon Champion" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<equipment rhand="38429" lhand="38435" />
-		<acquire exp="83980800" sp="2519424" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1005193.5" hpRegen="4970" mp="335065" mpRegen="10" />
-			<attack physical="7489.35" magical="3082.47" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742" magical="362" />
-			<speed>
-				<walk ground="40" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="54" />
@@ -1183,53 +1245,93 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25752" level="60" type="Monster" name="Tayga Warrior" title="Raid Fighter">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="38434" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="42592" hpRegen="13" mp="33506" mpRegen="10" />
+			<attack physical="1997" magical="3023" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742" magical="526" evasion="-18" />
+			<speed>
+				<walk ground="40" />
+				<run ground="190" />
+			</speed>
+		</stats>
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="6" /> <!-- Humanoid -->
+			<skill id="4742" level="6" /> <!-- Power Strike -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<collision>
+			<radius normal="12" />
+			<height normal="27.4" />
+		</collision>
+	</npc>
+	<npc id="25753" level="60" type="Monster" name="Tayga Archer" title="Raid Fighter">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="38430" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="42592" hpRegen="13" mp="33506" mpRegen="10" />
+			<attack physical="1497" magical="3023" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
+			<defence physical="742" magical="526" evasion="-18" />
+			<speed>
+				<walk ground="75" />
+				<run ground="160" />
+			</speed>
+		</stats>
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="6" /> <!-- Humanoid -->
+			<skill id="4761" level="6" /> <!-- Stun -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<collision>
+			<radius normal="12" />
+			<height normal="26.6" />
+		</collision>
+	</npc>
+	<npc id="25754" level="65" type="RaidBoss" name="Flamestone Giant" title="Raid Boss">
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="13" />
+				<run ground="175" />
+			</speed>
+			<hitTime>470</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
-				<group chance="25">
-					<item id="135" min="1" max="1" chance="10" /> <!-- Samurai Long Sword -->
-					<item id="204" min="1" max="1" chance="10" /> <!-- Deadman's Staff -->
-					<item id="205" min="1" max="1" chance="10" /> <!-- Ghoul's Staff -->
-					<item id="206" min="1" max="1" chance="10" /> <!-- Demon's Staff -->
-					<item id="228" min="1" max="1" chance="10" /> <!-- Crystal Dagger -->
-					<item id="266" min="1" max="1" chance="10" /> <!-- Great Pata -->
-					<item id="286" min="1" max="1" chance="10" /> <!-- Eminence Bow -->
-					<item id="299" min="1" max="1" chance="10" /> <!-- Orcish Poleaxe -->
-					<item id="91896" min="1" max="1" chance="10" /> <!-- Admiral's Estoc -->
-					<item id="2503" min="1" max="1" chance="10" /> <!-- Yaksa Mace -->
-				</group>
-				<group chance="90">
-					<item id="356" min="1" max="1" chance="6.66" /> <!-- Full Plate Armor -->
-					<item id="401" min="1" max="1" chance="6.66" /> <!-- Drake Leather Armor -->
-					<item id="442" min="1" max="1" chance="6.66" /> <!-- Divine Tunic -->
-					<item id="473" min="1" max="1" chance="6.66" /> <!-- Divine Stockings -->
-					<item id="499" min="1" max="1" chance="6.66" /> <!-- Mithril Helmet -->
-					<item id="603" min="1" max="1" chance="6.66" /> <!-- Divine Boots -->
-					<item id="1128" min="1" max="1" chance="6.66" /> <!-- Adamantite Boots -->
-					<item id="2414" min="1" max="1" chance="6.66" /> <!-- Full Plate Helmet -->
-					<item id="2437" min="1" max="1" chance="6.66" /> <!-- Drake Leather Boots -->
-					<item id="2438" min="1" max="1" chance="6.66" /> <!-- Full Plate Boots -->
-					<item id="2461" min="1" max="1" chance="6.66" /> <!-- Drake Leather Gloves -->
-					<item id="2462" min="1" max="1" chance="6.66" /> <!-- Full Plate Gauntlets -->
-					<item id="2463" min="1" max="1" chance="6.66" /> <!-- Divine Gloves -->
-					<item id="2468" min="1" max="1" chance="6.66" /> <!-- Blessed Gloves -->
-					<item id="2497" min="1" max="1" chance="6.76" /> <!-- Full Plate Shield -->
+				<group chance="54">
+					<item id="78" min="1" max="1" chance="10" /> <!-- Great Sword -->
+					<item id="91" min="1" max="1" chance="10" /> <!-- Heavy War Axe -->
+					<item id="142" min="1" max="1" chance="10" /> <!-- Keshanberk -->
+					<item id="229" min="1" max="1" chance="10" /> <!-- Kris -->
+					<item id="243" min="1" max="1" chance="10" /> <!-- Twilight Knife -->
+					<item id="267" min="1" max="1" chance="10" /> <!-- Arthro Nail -->
+					<item id="284" min="1" max="1" chance="10" /> <!-- Dark Elven Longbow -->
+					<item id="91901" min="1" max="1" chance="10" /> <!-- Military Fleuret -->
+					<item id="91886" min="1" max="1" chance="10" /> <!-- Innominate Victory -->
+					<item id="300" min="1" max="1" chance="10" /> <!-- Great Axe -->
 				</group>
 				<group chance="95">
-					<item id="855" min="1" max="1" chance="11.11" /> <!-- Nassen's Earring -->
-					<item id="857" min="1" max="1" chance="11.11" /> <!-- Holy Earring -->
-					<item id="886" min="1" max="1" chance="11.11" /> <!-- Ring of Seal -->
-					<item id="888" min="1" max="1" chance="11.11" /> <!-- Blessed Ring -->
-					<item id="919" min="1" max="1" chance="11.11" /> <!-- Blessed Necklace -->
-					<item id="119" min="1" max="1" chance="11.11" /> <!-- Necklace of Seal -->
-					<item id="854" min="1" max="1" chance="11.11" /> <!-- Earring of Seal -->
-					<item id="885" min="1" max="1" chance="11.11" /> <!-- Ring of Ages -->
-					<item id="917" min="1" max="1" chance="11.12" /> <!-- Necklace of Mermaid -->
+					<item id="856" min="1" max="1" chance="33.33" /> <!-- Adamantite Earring -->
+					<item id="887" min="1" max="3" chance="33.33" /> <!-- Adamantite Ring -->
+					<item id="918" min="1" max="1" chance="33.34" /> <!-- Adamantite Necklace -->
 				</group>
 				<group chance="100">
-					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
-				</group>
-				<group chance="100">
-					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) - Exchangeable -->
+					<item id="948" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
+					<item id="947" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Weapon (B-grade) - Exchangeable -->
 				</group>
 				<group chance="10">
 					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
@@ -1242,91 +1344,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25752" level="60" type="Folk" name="Tayga Warrior" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<equipment rhand="38434" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<vitals hp="42592" hpRegen="13" mp="33506" mpRegen="10" />
-			<attack physical="1997" magical="3023" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742" magical="526" />
-			<speed>
-				<walk ground="40" />
-				<run ground="190" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="10" magical="10" />
-		</stats>
-		<status attackable="true" />
-		<collision>
-			<radius normal="12" />
-			<height normal="27.4" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="6" /> <!-- Humanoids -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
-	</npc>
-	<npc id="25753" level="60" type="Folk" name="Tayga Archer" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<equipment rhand="38430" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<vitals hp="42592" hpRegen="13" mp="33506" mpRegen="10" />
-			<attack physical="1497" magical="3023" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="742" magical="526" />
-			<speed>
-				<walk ground="75" />
-				<run ground="160" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="10" magical="10" />
-		</stats>
-		<status attackable="true" />
-		<collision>
-			<radius normal="12" />
-			<height normal="26.6" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="6" /> <!-- Humanoids -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="9" /> <!-- Bow -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
-	</npc>
-	<npc id="25754" level="65" type="RaidBoss" name="Flamestone Giant" title="Raid Boss">
-		<race>CONSTRUCT</race>
-		<sex>MALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="13" />
-				<run ground="175" />
-			</speed>
-			<hitTime>470</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="38" />
 			<height normal="45" />
@@ -1346,6 +1363,23 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25755" level="65" type="RaidBoss" name="Gross Salamander" title="Raid Boss">
+		<race>ELEMENTAL</race>
+		<sex>FEMALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="39" />
+				<run ground="175" />
+			</speed>
+			<hitTime>480</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1380,23 +1414,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25755" level="65" type="RaidBoss" name="Gross Salamander" title="Raid Boss">
-		<race>ELEMENTAL</race>
-		<sex>FEMALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="39" />
-				<run ground="175" />
-			</speed>
-			<hitTime>480</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="30" />
 			<height normal="39" />
@@ -1416,6 +1433,23 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25756" level="65" type="RaidBoss" name="Gross Dre Vanul" title="Raid Boss">
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="175" />
+			</speed>
+			<hitTime>350</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1450,23 +1484,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25756" level="65" type="RaidBoss" name="Gross Dre Vanul" title="Raid Boss">
-		<race>DEMONIC</race>
-		<sex>MALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="80" />
-				<run ground="175" />
-			</speed>
-			<hitTime>350</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="26" />
 			<height normal="43.15" />
@@ -1486,6 +1503,23 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25757" level="65" type="RaidBoss" name="Gross Ifrit" title="Raid Boss">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="39" />
+				<run ground="175" />
+			</speed>
+			<hitTime>480</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1520,23 +1554,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25757" level="65" type="RaidBoss" name="Gross Ifrit" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="39" />
-				<run ground="175" />
-			</speed>
-			<hitTime>480</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="14.4" />
 			<height normal="60.6" />
@@ -1556,6 +1573,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25758" level="65" type="RaidBoss" name="Fiend Goblier" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25765" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Servant -->
+			</minions>
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1590,23 +1629,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25758" level="65" type="RaidBoss" name="Fiend Goblier" title="Raid Boss">
-		<race>DEMONIC</race>
-		<sex>MALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="31.5" />
 			<height normal="61.5" />
@@ -1626,6 +1648,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25759" level="65" type="RaidBoss" name="Fiend Cherkia" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25765" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Servant -->
+			</minions>
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1660,23 +1704,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25759" level="65" type="RaidBoss" name="Fiend Cherkia" title="Raid Boss">
-		<race>DEMONIC</race>
-		<sex>MALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="60" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="25.2" />
 			<height normal="52.8" />
@@ -1696,6 +1723,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25760" level="65" type="RaidBoss" name="Fiend Harthemon" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25765" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Servant -->
+			</minions>
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="25" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1730,23 +1779,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25760" level="65" type="RaidBoss" name="Fiend Harthemon" title="Raid Boss">
-		<race>DEMONIC</race>
-		<sex>MALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="25" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="54" />
 			<height normal="59.1" />
@@ -1766,6 +1798,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25761" level="65" type="RaidBoss" name="Fiend Sarboth" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25764" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Collector -->
+			</minions>
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="45" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1800,23 +1854,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25761" level="65" type="RaidBoss" name="Fiend Sarboth" title="Raid Boss">
-		<race>DEMONIC</race>
-		<sex>MALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="45" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="25" />
 			<height normal="68" />
@@ -1836,6 +1873,29 @@
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25762" level="65" type="RaidBoss" name="Demon Bedukel" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25765" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Servant -->
+			</minions>
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<equipment rhand="8203" lhand="8203" />
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="79" />
+				<run ground="175" />
+			</speed>
+			<hitTime>430</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1870,24 +1930,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25762" level="65" type="RaidBoss" name="Demon Bedukel" title="Raid Boss">
-		<race>DEMONIC</race>
-		<sex>MALE</sex>
-		<equipment rhand="8203" lhand="8203" />
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="79" />
-				<run ground="175" />
-			</speed>
-			<hitTime>430</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="20" />
 			<height normal="56" />
@@ -1907,6 +1949,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25763" level="65" type="RaidBoss" name="Bloody Witch Rumilla" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25764" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Collector -->
+			</minions>
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="98560800" sp="2956824" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
+			<attack physical="10166.8" magical="4218.92" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="815" magical="397" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="54">
@@ -1941,23 +2005,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25763" level="65" type="RaidBoss" name="Bloody Witch Rumilla" title="Raid Boss">
-		<race>UNDEAD</race>
-		<sex>FEMALE</sex>
-		<acquire exp="98560800" sp="2956824" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
-			<attack physical="10166.8" magical="4218.92" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
-			<speed>
-				<walk ground="60" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="24" />
 			<height normal="80" />
@@ -1977,107 +2024,53 @@
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="54">
-					<item id="78" min="1" max="1" chance="10" /> <!-- Great Sword -->
-					<item id="91" min="1" max="1" chance="10" /> <!-- Heavy War Axe -->
-					<item id="142" min="1" max="1" chance="10" /> <!-- Keshanberk -->
-					<item id="229" min="1" max="1" chance="10" /> <!-- Kris -->
-					<item id="243" min="1" max="1" chance="10" /> <!-- Twilight Knife -->
-					<item id="267" min="1" max="1" chance="10" /> <!-- Arthro Nail -->
-					<item id="284" min="1" max="1" chance="10" /> <!-- Dark Elven Longbow -->
-					<item id="91901" min="1" max="1" chance="10" /> <!-- Military Fleuret -->
-					<item id="91886" min="1" max="1" chance="10" /> <!-- Innominate Victory -->
-					<item id="300" min="1" max="1" chance="10" /> <!-- Great Axe -->
-				</group>
-				<group chance="95">
-					<item id="856" min="1" max="1" chance="33.33" /> <!-- Adamantite Earring -->
-					<item id="887" min="1" max="3" chance="33.33" /> <!-- Adamantite Ring -->
-					<item id="918" min="1" max="1" chance="33.34" /> <!-- Adamantite Necklace -->
-				</group>
-				<group chance="100">
-					<item id="948" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
-					<item id="947" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Weapon (B-grade) - Exchangeable -->
-				</group>
-				<group chance="10">
-					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
-				</group>
-				<group chance="10">
-					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
-				</group>
-				<group chance="10">
-					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
-	<npc id="25764" level="65" type="Folk" name="Demon Collector" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
+	<npc id="25764" level="65" type="Monster" name="Demon Collector" title="Raid Fighter">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="48897" hpRegen="15" mp="38466" mpRegen="10" />
 			<attack physical="2469" magical="3960" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="576" />
+			<defence physical="815" magical="576" evasion="-18" />
 			<speed>
 				<walk ground="110" />
 				<run ground="190" />
 			</speed>
-			<hitTime>440</hitTime>
-			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<status attackable="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4743" level="6" /> <!-- Power Strike -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
 		<collision>
 			<radius normal="40" />
 			<height normal="23" />
 		</collision>
-		<skillList>
-			<skill id="4416" level="1" /> <!-- Undead -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
 	</npc>
-	<npc id="25765" level="65" type="Folk" name="Demon Servant" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
+	<npc id="25765" level="65" type="Monster" name="Demon Servant" title="Raid Fighter">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="48897" hpRegen="15" mp="38466" mpRegen="10" />
 			<attack physical="1851" magical="3960" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="815" magical="576" />
+			<defence physical="815" magical="576" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="160" />
 			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<status attackable="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4761" level="6" /> <!-- Stun -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
 		<collision>
 			<radius normal="13" />
 			<height normal="26" />
 		</collision>
-		<skillList>
-			<skill id="4416" level="1" /> <!-- Undead -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="9" /> <!-- Bow -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
 	</npc>
 	<npc id="25766" level="70" type="RaidBoss" name="Monster Minotaur" title="Raid Boss">
 		<race>HUMANOID</race>
@@ -2087,7 +2080,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
 			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
+			<defence physical="887" magical="433" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="175" />
@@ -2096,6 +2089,74 @@
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="50">
+					<item id="78" min="1" max="1" chance="4.8" /> <!-- Great Sword -->
+					<item id="79" min="1" max="1" chance="4.8" /> <!-- Damascus Sword -->
+					<item id="91" min="1" max="1" chance="4.8" /> <!-- Heavy War Axe -->
+					<item id="92" min="1" max="1" chance="4.8" /> <!-- Spirit's Staff -->
+					<item id="97" min="1" max="1" chance="4.8" /> <!-- Lance -->
+					<item id="142" min="1" max="1" chance="4.8" /> <!-- Keshanberk -->
+					<item id="148" min="1" max="1" chance="4.8" /> <!-- Sword of Valhalla -->
+					<item id="171" min="1" max="1" chance="4.8" /> <!-- Deadman's Glory -->
+					<item id="175" min="1" max="1" chance="4.8" /> <!-- Art of Battle Axe -->
+					<item id="210" min="1" max="1" chance="4.8" /> <!-- Staff of Evil Spirits -->
+					<item id="229" min="1" max="1" chance="4.8" /> <!-- Kris -->
+					<item id="234" min="1" max="1" chance="4.8" /> <!-- Demon's Dagger -->
+					<item id="243" min="1" max="1" chance="4.8" /> <!-- Twilight Knife -->
+					<item id="264" min="1" max="1" chance="4.7" /> <!-- Pata -->
+					<item id="267" min="1" max="1" chance="4.7" /> <!-- Arthro Nail -->
+					<item id="268" min="1" max="1" chance="4.7" /> <!-- Bellion Cestus -->
+					<item id="284" min="1" max="1" chance="4.7" /> <!-- Dark Elven Longbow -->
+					<item id="287" min="1" max="1" chance="4.7" /> <!-- Bow of Peril -->
+					<item id="91885" min="1" max="1" chance="4.7" /> <!-- Dismantler -->
+					<item id="91900" min="1" max="1" chance="4.7" /> <!-- Colichemarde -->
+					<item id="300" min="1" max="1" chance="4.7" /> <!-- Great Axe -->
+				</group>
+				<group chance="90">
+					<item id="110" min="1" max="1" chance="4.77" /> <!-- Doom Shield -->
+					<item id="357" min="1" max="1" chance="4.76" /> <!-- Zubei's Breastplate -->
+					<item id="383" min="1" max="1" chance="4.76" /> <!-- Zubei's Gaiters -->
+					<item id="503" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Helmet -->
+					<item id="554" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Boots -->
+					<item id="600" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Boots -->
+					<item id="612" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Gauntlets -->
+					<item id="633" min="1" max="1" chance="4.76" /> <!-- Zubei's Shield -->
+					<item id="673" min="1" max="1" chance="4.76" /> <!-- Avadon Shield -->
+					<item id="2376" min="1" max="1" chance="4.76" /> <!-- Avadon Breastplate -->
+					<item id="2379" min="1" max="1" chance="4.76" /> <!-- Avadon Gaiters -->
+					<item id="2384" min="1" max="1" chance="4.76" /> <!-- Zubei's Leather Shirt -->
+					<item id="2388" min="1" max="1" chance="4.76" /> <!-- Zubei's Leather Gaiters -->
+					<item id="2390" min="1" max="1" chance="4.76" /> <!-- Avadon Leather Armor -->
+					<item id="2397" min="1" max="1" chance="4.76" /> <!-- Tunic of Zubei -->
+					<item id="2399" min="1" max="1" chance="4.77" /> <!-- Tunic of Doom -->
+					<item id="2402" min="1" max="1" chance="4.77" /> <!-- Stockings of Zubei -->
+					<item id="2404" min="1" max="1" chance="4.77" /> <!-- Stockings of Doom -->
+					<item id="2406" min="1" max="1" chance="4.76" /> <!-- Avadon Robe -->
+					<item id="2415" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Circlet -->
+					<item id="2464" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Gloves -->
+				</group>
+				<group chance="90">
+					<item id="856" min="1" max="1" chance="33.33" /> <!-- Adamantite Earring -->
+					<item id="887" min="1" max="1" chance="33.34" /> <!-- Adamantite Ring -->
+					<item id="918" min="1" max="1" chance="33.33" /> <!-- Adamantite Necklace -->
+				</group>
+				<group chance="100">
+					<item id="947" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (B-grade) - Exchangeable -->
+					<item id="948" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
+				</group>
+				<group chance="5">
+					<item id="91530" min="1" max="1" chance="100" /> <!-- Weapon Varnish (B-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91537" min="1" max="1" chance="100" /> <!-- Armor Varnish (B-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91544" min="1" max="1" chance="100" /> <!-- Accessory Varnish (B-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="60" />
 			<height normal="75.75" />
@@ -2115,6 +2176,23 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25767" level="70" type="RaidBoss" name="Monster Bulleroth" title="Raid Boss">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="52" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -2183,23 +2261,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25767" level="70" type="RaidBoss" name="Monster Bulleroth" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="52" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="48" />
@@ -2219,6 +2280,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25768" level="70" type="RaidBoss" name="Dorcaus" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25771" count="5" respawnTime="120" weightPoint="1" /> <!-- Centaur Thrower -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="38" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -2287,23 +2370,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25768" level="70" type="RaidBoss" name="Dorcaus" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="38" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="60.75" />
@@ -2323,6 +2389,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25769" level="70" type="RaidBoss" name="Kerfaus" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25771" count="5" respawnTime="120" weightPoint="1" /> <!-- Centaur Thrower -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="40" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -2391,23 +2479,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25769" level="70" type="RaidBoss" name="Kerfaus" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="40" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="18" />
 			<height normal="57" />
@@ -2427,6 +2498,29 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25770" level="70" type="RaidBoss" name="Milinaus" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25771" count="5" respawnTime="120" weightPoint="1" /> <!-- Centaur Thrower -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="38427" />
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="30" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -2495,24 +2589,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25770" level="70" type="RaidBoss" name="Milinaus" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<equipment rhand="38427" />
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="30" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="46.5" />
@@ -2532,6 +2608,52 @@
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25771" level="70" type="Monster" name="Centaur Thrower" title="Raid Fighter">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="38446" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="56685" hpRegen="15" mp="44592" mpRegen="10" />
+			<attack physical="2197" magical="4686" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
+			<defence physical="887" magical="629" evasion="-18" />
+			<speed>
+				<walk ground="40" />
+				<run ground="160" />
+			</speed>
+		</stats>
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="6" /> <!-- Humanoid -->
+			<skill id="4761" level="7" /> <!-- Stun -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<collision>
+			<radius normal="15" />
+			<height normal="34.5" />
+		</collision>
+	</npc>
+	<npc id="25772" level="70" type="RaidBoss" name="Evil Orc Zetahl" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Puppet Orc Archer -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -2600,57 +2722,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25771" level="70" type="Folk" name="Centaur Thrower" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<equipment rhand="38446" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<vitals hp="56685" hpRegen="15" mp="44592" mpRegen="10" />
-			<attack physical="2197" magical="4686" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="887" magical="629" />
-			<speed>
-				<walk ground="40" />
-				<run ground="160" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="10" magical="10" />
-		</stats>
-		<status attackable="true" />
-		<collision>
-			<radius normal="15" />
-			<height normal="34.5" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="6" /> <!-- Humanoids -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="9" /> <!-- Bow -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
-	</npc>
-	<npc id="25772" level="70" type="RaidBoss" name="Evil Orc Zetahl" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="30" />
 			<height normal="40.8" />
@@ -2670,6 +2741,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25773" level="70" type="RaidBoss" name="Evil Orc Tabris" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Puppet Orc Archer -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -2738,23 +2831,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25773" level="70" type="RaidBoss" name="Evil Orc Tabris" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="28" />
 			<height normal="54.5" />
@@ -2774,6 +2850,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25774" level="70" type="RaidBoss" name="Evil Orc Ravolas" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Puppet Orc Archer -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -2842,23 +2940,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25774" level="70" type="RaidBoss" name="Evil Orc Ravolas" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="26" />
 			<height normal="50" />
@@ -2878,6 +2959,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25775" level="70" type="RaidBoss" name="Evil Orc Dephracor" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Puppet Orc Archer -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -2946,23 +3049,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25775" level="70" type="RaidBoss" name="Evil Orc Dephracor" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="30" />
 			<height normal="47.4" />
@@ -2982,6 +3068,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25776" level="70" type="RaidBoss" name="Amden Orc Turahot" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Puppet Orc Archer -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="42" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -3050,23 +3158,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25776" level="70" type="RaidBoss" name="Amden Orc Turahot" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="42" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="56.25" />
@@ -3086,6 +3177,29 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25777" level="70" type="RaidBoss" name="Amden Orc Turation" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Puppet Orc Archer -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="38425" />
+		<acquire exp="114307200" sp="3429216" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
+			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="887" magical="433" evasion="-18" />
+			<speed>
+				<walk ground="48" />
+				<run ground="175" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="50">
@@ -3154,24 +3268,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25777" level="70" type="RaidBoss" name="Amden Orc Turation" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<equipment rhand="38425" />
-		<acquire exp="114307200" sp="3429216" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
-			<attack physical="13143.975" magical="5207.84" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
-			<speed>
-				<walk ground="48" />
-				<run ground="175" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="22.5" />
 			<height normal="51" />
@@ -3191,108 +3287,30 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="50">
-					<item id="78" min="1" max="1" chance="4.8" /> <!-- Great Sword -->
-					<item id="79" min="1" max="1" chance="4.8" /> <!-- Damascus Sword -->
-					<item id="91" min="1" max="1" chance="4.8" /> <!-- Heavy War Axe -->
-					<item id="92" min="1" max="1" chance="4.8" /> <!-- Spirit's Staff -->
-					<item id="97" min="1" max="1" chance="4.8" /> <!-- Lance -->
-					<item id="142" min="1" max="1" chance="4.8" /> <!-- Keshanberk -->
-					<item id="148" min="1" max="1" chance="4.8" /> <!-- Sword of Valhalla -->
-					<item id="171" min="1" max="1" chance="4.8" /> <!-- Deadman's Glory -->
-					<item id="175" min="1" max="1" chance="4.8" /> <!-- Art of Battle Axe -->
-					<item id="210" min="1" max="1" chance="4.8" /> <!-- Staff of Evil Spirits -->
-					<item id="229" min="1" max="1" chance="4.8" /> <!-- Kris -->
-					<item id="234" min="1" max="1" chance="4.8" /> <!-- Demon's Dagger -->
-					<item id="243" min="1" max="1" chance="4.8" /> <!-- Twilight Knife -->
-					<item id="264" min="1" max="1" chance="4.7" /> <!-- Pata -->
-					<item id="267" min="1" max="1" chance="4.7" /> <!-- Arthro Nail -->
-					<item id="268" min="1" max="1" chance="4.7" /> <!-- Bellion Cestus -->
-					<item id="284" min="1" max="1" chance="4.7" /> <!-- Dark Elven Longbow -->
-					<item id="287" min="1" max="1" chance="4.7" /> <!-- Bow of Peril -->
-					<item id="91885" min="1" max="1" chance="4.7" /> <!-- Dismantler -->
-					<item id="91900" min="1" max="1" chance="4.7" /> <!-- Colichemarde -->
-					<item id="300" min="1" max="1" chance="4.7" /> <!-- Great Axe -->
-				</group>
-				<group chance="90">
-					<item id="110" min="1" max="1" chance="4.77" /> <!-- Doom Shield -->
-					<item id="357" min="1" max="1" chance="4.76" /> <!-- Zubei's Breastplate -->
-					<item id="383" min="1" max="1" chance="4.76" /> <!-- Zubei's Gaiters -->
-					<item id="503" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Helmet -->
-					<item id="554" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Boots -->
-					<item id="600" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Boots -->
-					<item id="612" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Gauntlets -->
-					<item id="633" min="1" max="1" chance="4.76" /> <!-- Zubei's Shield -->
-					<item id="673" min="1" max="1" chance="4.76" /> <!-- Avadon Shield -->
-					<item id="2376" min="1" max="1" chance="4.76" /> <!-- Avadon Breastplate -->
-					<item id="2379" min="1" max="1" chance="4.76" /> <!-- Avadon Gaiters -->
-					<item id="2384" min="1" max="1" chance="4.76" /> <!-- Zubei's Leather Shirt -->
-					<item id="2388" min="1" max="1" chance="4.76" /> <!-- Zubei's Leather Gaiters -->
-					<item id="2390" min="1" max="1" chance="4.76" /> <!-- Avadon Leather Armor -->
-					<item id="2397" min="1" max="1" chance="4.76" /> <!-- Tunic of Zubei -->
-					<item id="2399" min="1" max="1" chance="4.77" /> <!-- Tunic of Doom -->
-					<item id="2402" min="1" max="1" chance="4.77" /> <!-- Stockings of Zubei -->
-					<item id="2404" min="1" max="1" chance="4.77" /> <!-- Stockings of Doom -->
-					<item id="2406" min="1" max="1" chance="4.76" /> <!-- Avadon Robe -->
-					<item id="2415" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Circlet -->
-					<item id="2464" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Gloves -->
-				</group>
-				<group chance="90">
-					<item id="856" min="1" max="1" chance="33.33" /> <!-- Adamantite Earring -->
-					<item id="887" min="1" max="1" chance="33.34" /> <!-- Adamantite Ring -->
-					<item id="918" min="1" max="1" chance="33.33" /> <!-- Adamantite Necklace -->
-				</group>
-				<group chance="100">
-					<item id="947" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (B-grade) - Exchangeable -->
-					<item id="948" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
-				</group>
-				<group chance="5">
-					<item id="91530" min="1" max="1" chance="100" /> <!-- Weapon Varnish (B-grade) -->
-				</group>
-				<group chance="5">
-					<item id="91537" min="1" max="1" chance="100" /> <!-- Armor Varnish (B-grade) -->
-				</group>
-				<group chance="5">
-					<item id="91544" min="1" max="1" chance="100" /> <!-- Accessory Varnish (B-grade) -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
-	<npc id="25778" level="70" type="Folk" name="Puppet Orc Archer" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
+	<npc id="25778" level="70" type="Monster" name="Puppet Orc Archer" title="Raid Fighter">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="288" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="56685" hpRegen="15" mp="44592" mpRegen="10" />
 			<attack physical="2197" magical="4686" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="887" magical="629" />
+			<defence physical="887" magical="629" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="160" />
 			</speed>
-			<hitTime>910</hitTime>
-			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<status attackable="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="6" /> <!-- Humanoid -->
+			<skill id="4761" level="7" /> <!-- Stun -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
 		<collision>
 			<radius normal="12" />
 			<height normal="27" />
 		</collision>
-		<skillList>
-			<skill id="4416" level="6" /> <!-- Humanoids -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="9" /> <!-- Bow -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
 	</npc>
 	<npc id="25779" level="75" type="RaidBoss" name="Gariott" title="Raid Boss">
 		<race>CONSTRUCT</race>
@@ -3301,7 +3319,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
 			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957" magical="467" />
+			<defence physical="957" magical="467" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -3310,6 +3328,57 @@
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="14">
+					<item id="80" min="1" max="1" chance="7.7" /> <!-- Tallum Blade -->
+					<item id="98" min="1" max="1" chance="7.7" /> <!-- Halberd -->
+					<item id="150" min="1" max="1" chance="7.7" /> <!-- Elemental Sword -->
+					<item id="212" min="1" max="1" chance="7.7" /> <!-- Dasparion's Staff -->
+					<item id="235" min="1" max="1" chance="7.7" /> <!-- Bloody Orchid -->
+					<item id="269" min="1" max="1" chance="7.7" /> <!-- Blood Tornado -->
+					<item id="7899" min="1" max="1" chance="7.7" /> <!-- Destroyer Hammer -->
+					<item id="288" min="1" max="1" chance="7.7" /> <!-- Carnage Bow -->
+					<item id="2504" min="1" max="1" chance="7.7" /> <!-- Meteor Shower -->
+					<item id="7884" min="1" max="1" chance="7.7" /> <!-- Infernal Master -->
+					<item id="91903" min="1" max="1" chance="7.7" /> <!-- Lacerator -->
+					<item id="91889" min="1" max="1" chance="7.6" /> <!-- Divine Pain -->
+					<item id="7894" min="1" max="1" chance="7.7" /> <!-- Spiritual Eye -->
+				</group>
+				<group chance="65">
+					<item id="5287" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Breastplate -->
+					<item id="5288" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Gaiters -->
+					<item id="5289" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5290" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Gloves -->
+					<item id="5291" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Boots -->
+					<item id="5292" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5293" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Plate Armor -->
+					<item id="5294" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Helmet -->
+					<item id="5295" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Gloves -->
+					<item id="5296" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Boots -->
+					<item id="5297" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Leather Armor -->
+					<item id="5298" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Leggings -->
+					<item id="5301" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Leather Armor -->
+					<item id="5304" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Tunic -->
+					<item id="5305" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Stockings -->
+					<item id="5308" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Robe -->
+				</group>
+				<group chance="90">
+					<item id="6323" min="1" max="1" chance="33.33" /> <!-- Sealed Phoenix Necklace -->
+					<item id="6324" min="1" max="1" chance="33.34" /> <!-- Sealed Phoenix Earring -->
+					<item id="6325" min="1" max="1" chance="33.33" /> <!-- Sealed Phoenix Ring -->
+				</group>
+				<group chance="15">
+					<item id="91530" min="1" max="1" chance="100" /> <!-- Weapon Varnish (B-grade) -->
+				</group>
+				<group chance="15">
+					<item id="91537" min="1" max="1" chance="100" /> <!-- Armor Varnish (B-grade) -->
+				</group>
+				<group chance="15">
+					<item id="91544" min="1" max="1" chance="100" /> <!-- Accessory Varnish (B-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="63" />
 			<height normal="69" />
@@ -3329,6 +3398,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25780" level="75" type="RaidBoss" name="Varbasion" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25786" count="5" respawnTime="120" weightPoint="1" /> <!-- Lesser Giant Soldier -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="131220000" sp="3936600" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
+			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="957" magical="467" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="14">
@@ -3380,23 +3471,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25780" level="75" type="RaidBoss" name="Varbasion" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="131220000" sp="3936600" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
-			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957" magical="467" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="45" />
 			<height normal="68.25" />
@@ -3416,6 +3490,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25781" level="75" type="RaidBoss" name="Varmoni" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25785" count="5" respawnTime="120" weightPoint="1" /> <!-- Lesser Giant Warrior -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="131220000" sp="3936600" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
+			<attack physical="16176.6" magical="6568.38" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="957" magical="467" evasion="-18" />
+			<speed>
+				<walk ground="50" />
+				<run ground="175" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="14">
@@ -3467,23 +3563,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25781" level="75" type="RaidBoss" name="Varmoni" title="Raid Boss">
-		<race>HUMANOID</race>
-		<sex>MALE</sex>
-		<acquire exp="131220000" sp="3936600" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
-			<attack physical="16176.6" magical="6568.38" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="957" magical="467" />
-			<speed>
-				<walk ground="50" />
-				<run ground="175" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="30" />
 			<height normal="60" />
@@ -3503,6 +3582,28 @@
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25782" level="75" type="RaidBoss" name="Overlord Muscel" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25786" count="5" respawnTime="120" weightPoint="1" /> <!-- Lesser Giant Soldier -->
+			</minions>
+		</parameters>
+		<race>GIANT</race>
+		<sex>MALE</sex>
+		<acquire exp="131220000" sp="3936600" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
+			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="957" magical="467" evasion="-18" />
+			<speed>
+				<walk ground="55" />
+				<run ground="175" />
+			</speed>
+			<hitTime>400</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="14">
@@ -3554,23 +3655,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25782" level="75" type="RaidBoss" name="Overlord Muscel" title="Raid Boss">
-		<race>GIANT</race>
-		<sex>MALE</sex>
-		<acquire exp="131220000" sp="3936600" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
-			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957" magical="467" />
-			<speed>
-				<walk ground="55" />
-				<run ground="175" />
-			</speed>
-			<hitTime>400</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="48" />
 			<height normal="77.25" />
@@ -3590,6 +3674,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25783" level="75" type="RaidBoss" name="Bathus Elbogen" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25786" count="5" respawnTime="120" weightPoint="1" /> <!-- Lesser Giant Soldier -->
+			</minions>
+		</parameters>
+		<race>GIANT</race>
+		<sex>MALE</sex>
+		<acquire exp="131220000" sp="3936600" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
+			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="957" magical="467" evasion="-18" />
+			<speed>
+				<walk ground="55" />
+				<run ground="175" />
+			</speed>
+			<hitTime>400</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="14">
@@ -3641,23 +3747,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25783" level="75" type="RaidBoss" name="Bathus Elbogen" title="Raid Boss">
-		<race>GIANT</race>
-		<sex>MALE</sex>
-		<acquire exp="131220000" sp="3936600" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
-			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957" magical="467" />
-			<speed>
-				<walk ground="55" />
-				<run ground="175" />
-			</speed>
-			<hitTime>400</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="36" />
 			<height normal="70.5" />
@@ -3677,6 +3766,28 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
+	</npc>
+	<npc id="25784" level="75" type="RaidBoss" name="Daumen Kshana" title="Raid Boss">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25785" count="5" respawnTime="120" weightPoint="1" /> <!-- Lesser Giant Warrior -->
+			</minions>
+		</parameters>
+		<race>GIANT</race>
+		<sex>MALE</sex>
+		<acquire exp="131220000" sp="3936600" raidPoints="5" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
+			<attack physical="16176.6" magical="6568.38" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="957" magical="467" evasion="-18" />
+			<speed>
+				<walk ground="55" />
+				<run ground="175" />
+			</speed>
+			<hitTime>400</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="14">
@@ -3728,23 +3839,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25784" level="75" type="RaidBoss" name="Daumen Kshana" title="Raid Boss">
-		<race>GIANT</race>
-		<sex>MALE</sex>
-		<acquire exp="131220000" sp="3936600" raidPoints="5" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
-			<attack physical="16176.6" magical="6568.38" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="957" magical="467" />
-			<speed>
-				<walk ground="55" />
-				<run ground="175" />
-			</speed>
-			<hitTime>400</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" />
 		<collision>
 			<radius normal="36" />
 			<height normal="72.75" />
@@ -3764,127 +3858,77 @@
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="14">
-					<item id="80" min="1" max="1" chance="7.7" /> <!-- Tallum Blade -->
-					<item id="98" min="1" max="1" chance="7.7" /> <!-- Halberd -->
-					<item id="150" min="1" max="1" chance="7.7" /> <!-- Elemental Sword -->
-					<item id="212" min="1" max="1" chance="7.7" /> <!-- Dasparion's Staff -->
-					<item id="235" min="1" max="1" chance="7.7" /> <!-- Bloody Orchid -->
-					<item id="269" min="1" max="1" chance="7.7" /> <!-- Blood Tornado -->
-					<item id="7899" min="1" max="1" chance="7.7" /> <!-- Destroyer Hammer -->
-					<item id="288" min="1" max="1" chance="7.7" /> <!-- Carnage Bow -->
-					<item id="2504" min="1" max="1" chance="7.7" /> <!-- Meteor Shower -->
-					<item id="7884" min="1" max="1" chance="7.7" /> <!-- Infernal Master -->
-					<item id="91903" min="1" max="1" chance="7.7" /> <!-- Lacerator -->
-					<item id="91889" min="1" max="1" chance="7.6" /> <!-- Divine Pain -->
-					<item id="7894" min="1" max="1" chance="7.7" /> <!-- Spiritual Eye -->
-				</group>
-				<group chance="65">
-					<item id="5287" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Breastplate -->
-					<item id="5288" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Gaiters -->
-					<item id="5289" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Helmet -->
-					<item id="5290" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Gloves -->
-					<item id="5291" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Boots -->
-					<item id="5292" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Shield -->
-					<item id="5293" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Plate Armor -->
-					<item id="5294" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Helmet -->
-					<item id="5295" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Gloves -->
-					<item id="5296" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Boots -->
-					<item id="5297" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Leather Armor -->
-					<item id="5298" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Leggings -->
-					<item id="5301" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Leather Armor -->
-					<item id="5304" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Tunic -->
-					<item id="5305" min="1" max="1" chance="6.25" /> <!-- Sealed Tallum Stockings -->
-					<item id="5308" min="1" max="1" chance="6.25" /> <!-- Sealed Dark Crystal Robe -->
-				</group>
-				<group chance="90">
-					<item id="6323" min="1" max="1" chance="33.33" /> <!-- Sealed Phoenix Necklace -->
-					<item id="6324" min="1" max="1" chance="33.34" /> <!-- Sealed Phoenix Earring -->
-					<item id="6325" min="1" max="1" chance="33.33" /> <!-- Sealed Phoenix Ring -->
-				</group>
-				<group chance="15">
-					<item id="91530" min="1" max="1" chance="100" /> <!-- Weapon Varnish (B-grade) -->
-				</group>
-				<group chance="15">
-					<item id="91537" min="1" max="1" chance="100" /> <!-- Armor Varnish (B-grade) -->
-				</group>
-				<group chance="15">
-					<item id="91544" min="1" max="1" chance="100" /> <!-- Accessory Varnish (B-grade) -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
-	<npc id="25785" level="75" type="Folk" name="Lesser Giant Warrior" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
+	<npc id="25785" level="75" type="Monster" name="Lesser Giant Warrior" title="Raid Fighter">
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<equipment rhand="3937" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="70968" hpRegen="17" mp="55828" mpRegen="10" />
 			<attack physical="3333" magical="5676" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957" magical="678" />
+			<defence physical="957" magical="678" evasion="-18" />
 			<speed>
 				<walk ground="15" />
 				<run ground="190" />
 			</speed>
-			<hitTime>580</hitTime>
-			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<status attackable="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="11" /> <!-- Giant -->
+			<skill id="4743" level="7" /> <!-- Power Strike -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
 		<collision>
 			<radius normal="31.5" />
 			<height normal="69" />
 		</collision>
-		<skillList>
-			<skill id="4416" level="11" /> <!-- Giants -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
 	</npc>
-	<npc id="25786" level="75" type="Folk" name="Lesser Giant Soldier" title="Raid Fighter">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
+	<npc id="25786" level="75" type="Monster" name="Lesser Giant Soldier" title="Raid Fighter">
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<equipment rhand="4028" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="70968" hpRegen="17" mp="55828" mpRegen="10" />
 			<attack physical="2500" magical="5676" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="957" magical="678" />
+			<defence physical="957" magical="678" evasion="-18" />
 			<speed>
 				<walk ground="15" />
 				<run ground="160" />
 			</speed>
-			<hitTime>560</hitTime>
-			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<status attackable="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4416" level="11" /> <!-- Giant -->
+			<skill id="4761" level="7" /> <!-- Stun -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
 		<collision>
 			<radius normal="50" />
 			<height normal="66" />
 		</collision>
-		<skillList>
-			<skill id="4416" level="11" /> <!-- Giants -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="9" /> <!-- Bow -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-		</skillList>
 	</npc>
 	<npc id="25787" level="25" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
+		<dropLists>
+			<drop>
+				<group chance="90">
+					<item id="955" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Weapon (D-grade) - Exchangeable -->
+					<item id="956" min="2" max="8" chance="50" /> <!-- Scroll: Enchant Armor (D-grade) - Exchangeable -->
+				</group>
+				<group chance="6">
+					<item id="33806" min="1" max="1" chance="50" /> <!-- Improved Scroll: Enchant Weapon (D-grade) - Exchangeable -->
+					<item id="33812" min="1" max="1" chance="50" /> <!-- Improved Scroll: Enchant Armor (D-grade) - Exchangeable -->
+				</group>
+				<group chance="5">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="37.5" />
 			<height normal="72" />
@@ -3893,7 +3937,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="437200" hpRegen="424" mp="218600" mpRegen="10" />
 			<attack physical="552" magical="96" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="305" magical="149" />
+			<defence physical="305" magical="149" evasion="-18" />
 			<speed>
 				<walk ground="63" />
 				<run ground="175" />
@@ -3918,29 +3962,29 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
 		<ai aggroRange="0" />
+	</npc>
+	<npc id="25788" level="35" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
 		<dropLists>
 			<drop>
-				<group chance="90">
+				<group chance="50">
 					<item id="955" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Weapon (D-grade) - Exchangeable -->
 					<item id="956" min="2" max="8" chance="50" /> <!-- Scroll: Enchant Armor (D-grade) - Exchangeable -->
 				</group>
-				<group chance="6">
+				<group chance="9">
 					<item id="33806" min="1" max="1" chance="50" /> <!-- Improved Scroll: Enchant Weapon (D-grade) - Exchangeable -->
 					<item id="33812" min="1" max="1" chance="50" /> <!-- Improved Scroll: Enchant Armor (D-grade) - Exchangeable -->
 				</group>
-				<group chance="5">
+				<group chance="10">
 					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
 				</group>
-				<group chance="5">
+				<group chance="10">
 					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
 				</group>
-				<group chance="5">
+				<group chance="10">
 					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25788" level="35" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
 		<collision>
 			<radius normal="37.5" />
 			<height normal="72" />
@@ -3949,7 +3993,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="482940" hpRegen="431" mp="241470" mpRegen="10" />
 			<attack physical="1225" magical="269" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="410" magical="200" />
+			<defence physical="410" magical="200" evasion="-18" />
 			<speed>
 				<walk ground="63" />
 				<run ground="175" />
@@ -3974,15 +4018,13 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
 		<ai aggroRange="0" />
+	</npc>
+	<npc id="25789" level="45" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
 		<dropLists>
 			<drop>
-				<group chance="50">
-					<item id="955" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Weapon (D-grade) - Exchangeable -->
-					<item id="956" min="2" max="8" chance="50" /> <!-- Scroll: Enchant Armor (D-grade) - Exchangeable -->
-				</group>
-				<group chance="9">
-					<item id="33806" min="1" max="1" chance="50" /> <!-- Improved Scroll: Enchant Weapon (D-grade) - Exchangeable -->
-					<item id="33812" min="1" max="1" chance="50" /> <!-- Improved Scroll: Enchant Armor (D-grade) - Exchangeable -->
+				<group chance="40">
+					<item id="951" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Weapon (C-grade) - Exchangeable -->
+					<item id="952" min="2" max="8" chance="50" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
 				</group>
 				<group chance="10">
 					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
@@ -3995,8 +4037,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25789" level="45" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
 		<collision>
 			<radius normal="37.5" />
 			<height normal="72" />
@@ -4005,7 +4045,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="533467" hpRegen="440" mp="266734" mpRegen="10" />
 			<attack physical="2495" magical="742" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="533" magical="260" />
+			<defence physical="533" magical="260" evasion="-18" />
 			<speed>
 				<walk ground="63" />
 				<run ground="175" />
@@ -4030,25 +4070,25 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
 		<ai aggroRange="0" />
+	</npc>
+	<npc id="25790" level="55" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
 		<dropLists>
 			<drop>
-				<group chance="40">
-					<item id="951" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Weapon (C-grade) - Exchangeable -->
-					<item id="952" min="2" max="8" chance="50" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
+				<group chance="100">
+					<item id="951" min="1" max="3" chance="50" /> <!-- Scroll: Enchant Weapon (C-grade) - Exchangeable -->
+					<item id="952" min="5" max="15" chance="50" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
 				</group>
 				<group chance="10">
-					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
 				</group>
 				<group chance="10">
-					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
 				</group>
 				<group chance="10">
-					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25790" level="55" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
 		<collision>
 			<radius normal="23" />
 			<height normal="64" />
@@ -4057,7 +4097,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="758696.25" hpRegen="2330" mp="303479" mpRegen="10" />
 			<attack physical="5256.65" magical="2063.82" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="670" magical="327" />
+			<defence physical="670" magical="327" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="175" />
@@ -4082,11 +4122,13 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
 		<ai aggroRange="0" />
+	</npc>
+	<npc id="25791" level="65" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
 		<dropLists>
 			<drop>
 				<group chance="100">
-					<item id="951" min="1" max="3" chance="50" /> <!-- Scroll: Enchant Weapon (C-grade) - Exchangeable -->
-					<item id="952" min="5" max="15" chance="50" /> <!-- Scroll: Enchant Armor (C-grade) - Exchangeable -->
+					<item id="947" min="1" max="3" chance="50" /> <!-- Scroll: Enchant Weapon (B-grade) - Exchangeable -->
+					<item id="948" min="5" max="15" chance="50" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
 				</group>
 				<group chance="10">
 					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
@@ -4099,8 +4141,6 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25791" level="65" type="RaidBoss" name="Death Knight" title="Raid Soul Drinker">
 		<collision>
 			<radius normal="23" />
 			<height normal="64" />
@@ -4109,7 +4149,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
 			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
+			<defence physical="815" magical="397" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="175" />
@@ -4134,25 +4174,25 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
 		<ai aggroRange="0" />
+	</npc>
+	<npc id="25792" type="RaidBoss" level="75" name="Death Knight" title="Raid Soul Drinker">
 		<dropLists>
 			<drop>
 				<group chance="100">
-					<item id="947" min="1" max="3" chance="50" /> <!-- Scroll: Enchant Weapon (B-grade) - Exchangeable -->
-					<item id="948" min="5" max="15" chance="50" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
+					<item id="729" min="1" max="3" chance="50" /> <!-- Scroll: Enchant Weapon (A-grade) - Exchangeable -->
+					<item id="730" min="5" max="15" chance="50" /> <!-- Scroll: Enchant Armor (A-grade) - Exchangeable -->
 				</group>
-				<group chance="10">
-					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				<group chance="15">
+					<item id="91530" min="1" max="1" chance="100" /> <!-- Weapon Varnish (B-grade) -->
 				</group>
-				<group chance="10">
-					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				<group chance="15">
+					<item id="91537" min="1" max="1" chance="100" /> <!-- Armor Varnish (B-grade) -->
 				</group>
-				<group chance="10">
-					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				<group chance="15">
+					<item id="91544" min="1" max="1" chance="100" /> <!-- Accessory Varnish (B-grade) -->
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="25792" type="RaidBoss" level="75" name="Death Knight" title="Raid Soul Drinker">
 		<collision>
 			<radius normal="23" />
 			<height normal="64" />
@@ -4161,7 +4201,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1674864" hpRegen="7530" mp="558288" mpRegen="10" />
 			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957" magical="467" />
+			<defence physical="957" magical="467" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="175" />
@@ -4186,23 +4226,6 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
 		<ai aggroRange="0" />
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="729" min="1" max="3" chance="50" /> <!-- Scroll: Enchant Weapon (A-grade) - Exchangeable -->
-					<item id="730" min="5" max="15" chance="50" /> <!-- Scroll: Enchant Armor (A-grade) - Exchangeable -->
-				</group>
-				<group chance="15">
-					<item id="91530" min="1" max="1" chance="100" /> <!-- Weapon Varnish (B-grade) -->
-				</group>
-				<group chance="15">
-					<item id="91537" min="1" max="1" chance="100" /> <!-- Armor Varnish (B-grade) -->
-				</group>
-				<group chance="15">
-					<item id="91544" min="1" max="1" chance="100" /> <!-- Accessory Varnish (B-grade) -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25793" level="75" type="RaidBoss" name="Giant Golden Pig" title="Raid Boss">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -4211,7 +4234,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="18648000" hpRegen="718" mp="18000" mpRegen="99" />
 			<attack physical="1" magical="4400" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3300" magical="2200" />
+			<defence physical="3300" magical="2200" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="270" />
@@ -4238,13 +4261,18 @@
 		</skillList>
 	</npc>
 	<npc id="25794" level="62" type="Monster" name="Kutis" title="Kutus' Nemesis">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25814" count="3" respawnTime="0" weightPoint="1" /> <!-- Kutis' Pawn -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="77" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="704038" hpRegen="1079.97583140151" mp="352019" mpRegen="5.4" />
 			<attack physical="6424" magical="3232" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="772" magical="376" />
+			<defence physical="772" magical="376" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -4279,13 +4307,18 @@
 		</ai>
 	</npc>
 	<npc id="25795" level="64" type="Monster" name="Garan" title="Korim's Messenger">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25815" count="3" respawnTime="0" weightPoint="1" /> <!-- Garan's Vanguard -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="160" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="776201.895" hpRegen="1118.36289877863" mp="373457" mpRegen="5.4" />
 			<attack physical="7082.46" magical="3563.28" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="867.4192" magical="422.4736" />
+			<defence physical="867.4192" magical="422.4736" evasion="-18" />
 			<speed>
 				<walk ground="36" />
 				<run ground="170" />
@@ -4320,13 +4353,18 @@
 		</ai>
 	</npc>
 	<npc id="25796" level="66" type="Monster" name="Batur" title="Kelbar's Leader">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25816" count="3" respawnTime="0" weightPoint="1" /> <!-- Batur's Priest -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="75" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="896513.188725" hpRegen="1151.90540931605" mp="396201" mpRegen="5.4" />
 			<attack physical="7808.41215" magical="3928.5162" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="974.63221312" magical="474.69133696" />
+			<defence physical="974.63221312" magical="474.69133696" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -4361,13 +4399,18 @@
 		</ai>
 	</npc>
 	<npc id="25797" level="68" type="Monster" name="Venir" title="Kraven's Best Friend">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25817" count="3" respawnTime="0" weightPoint="1" /> <!-- Venir's Spirit -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>UNDEAD</race>
 		<equipment rhand="76" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1084780.95835725" hpRegen="1181.28501318891" mp="420329" mpRegen="5.4" />
 			<attack physical="8608.774395375" magical="4331.1891105" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1095.09675466163" magical="533.363186208256" />
+			<defence physical="1095.09675466163" magical="533.363186208256" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="170" />
@@ -4402,13 +4445,18 @@
 		</ai>
 	</npc>
 	<npc id="25798" level="70" type="Monster" name="Oel" title="Blue Flag Captain">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25818" count="3" respawnTime="0" weightPoint="1" /> <!-- Oel's Vanguard -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="2503" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1312584.95961227" hpRegen="1207.39267133816" mp="445927" mpRegen="5.4" />
 			<attack physical="6643.82163963066" magical="3342.59519602838" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1230.45071353781" magical="599.286876023597" />
+			<defence physical="1230.45071353781" magical="599.286876023597" evasion="-18" />
 			<speed>
 				<walk ground="70" />
 				<run ground="170" />
@@ -4443,13 +4491,18 @@
 		</ai>
 	</npc>
 	<npc id="25799" level="72" type="Monster" name="Taranka" title="Kandra's Follower">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25819" count="3" respawnTime="0" weightPoint="1" /> <!-- Taranka's Healer -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="2502" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1588227.80113085" hpRegen="1231.25747352404" mp="482270" mpRegen="6" />
 			<attack physical="10464.0190824183" magical="5264.58743374469" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1382.53442173108" magical="673.358733900113" />
+			<defence physical="1382.53442173108" magical="673.358733900113" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="170" />

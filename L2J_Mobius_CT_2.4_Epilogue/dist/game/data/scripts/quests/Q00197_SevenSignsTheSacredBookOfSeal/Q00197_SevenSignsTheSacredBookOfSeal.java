@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00197_SevenSignsTheSacredBookOfSeal;
 
@@ -31,7 +35,7 @@ import quests.Q00196_SevenSignsSealOfTheEmperor.Q00196_SevenSignsSealOfTheEmpero
 
 /**
  * Seven Signs, The Sacred Book of Seal (197)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 {
@@ -63,18 +67,6 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ((npc.getId() == SHILENS_EVIL_THOUGHTS) && "despawn".equals(event))
-		{
-			if (!npc.isDead())
-			{
-				isBusy = false;
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), "Next time, you will not escape!"));
-				npc.deleteMe();
-			}
-			
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -84,19 +76,19 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32593-02.htm":
-			case "32593-03.htm":
+			case "priest_wood_q0197_04.htm":
+			case "priest_wood_q0197_05.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "32593-04.html":
+			case "priest_wood_q0197_06.html":
 			{
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "32593-08.html":
+			case "priest_wood_q0197_08.html":
 			{
 				if (qs.isCond(6) && hasQuestItems(player, MYSTERIOUS_HAND_WRITTEN_TEXT, SCULPTURE_OF_DOUBT))
 				{
@@ -104,7 +96,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "32593-09.html":
+			case "priest_wood_q0197_09.html":
 			{
 				if (qs.isCond(6))
 				{
@@ -121,8 +113,8 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "30857-02.html":
-			case "30857-03.html":
+			case "highpriest_orven_q0197_02.html":
+			case "highpriest_orven_q0197_03.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -130,7 +122,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "30857-04.html":
+			case "highpriest_orven_q0197_04.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -139,7 +131,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "32594-02.html":
+			case "ciper_officer_leopard_q0197_02.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -147,7 +139,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "32594-03.html":
+			case "ciper_officer_leopard_q0197_03.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -156,8 +148,8 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "32595-02.html":
-			case "32595-03.html":
+			case "great_master_lawrence_q0197_02.html":
+			case "great_master_lawrence_q0197_03.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -165,7 +157,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "32595-04.html":
+			case "great_master_lawrence_q0197_04.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -176,13 +168,13 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 					monster.setRunning();
 					monster.addDamageHate(player, 0, 999);
 					monster.getAI().setIntentionAttack(player);
-					startQuestTimer("despawn", 300000, monster, null);
+					startScriptTimer("despawn", 300000, monster);
 				}
 				break;
 			}
-			case "32595-06.html":
-			case "32595-07.html":
-			case "32595-08.html":
+			case "great_master_lawrence_q0197_07.html":
+			case "great_master_lawrence_q0197_08.html":
+			case "great_master_lawrence_q0197_09.html":
 			{
 				if (qs.isCond(4) && hasQuestItems(player, SCULPTURE_OF_DOUBT))
 				{
@@ -190,7 +182,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "32595-09.html":
+			case "great_master_lawrence_q0197_10.html":
 			{
 				if (qs.isCond(4) && hasQuestItems(player, SCULPTURE_OF_DOUBT))
 				{
@@ -199,8 +191,8 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "32596-02.html":
-			case "32596-03.html":
+			case "director_sophia_q0197_02.html":
+			case "director_sophia_q0197_03.html":
 			{
 				if (qs.isCond(5) && hasQuestItems(player, SCULPTURE_OF_DOUBT))
 				{
@@ -208,7 +200,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				}
 				break;
 			}
-			case "32596-04.html":
+			case "director_sophia_q0197_04.html":
 			{
 				if (qs.isCond(5) && hasQuestItems(player, SCULPTURE_OF_DOUBT))
 				{
@@ -221,6 +213,20 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ((npc.getId() == SHILENS_EVIL_THOUGHTS) && "despawn".equals(event))
+		{
+			if (!npc.isDead())
+			{
+				isBusy = false;
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), "Next time, you will not escape!"));
+				npc.deleteMe();
+			}
+		}
 	}
 	
 	@Override
@@ -241,7 +247,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 		}
 		
 		isBusy = false;
-		cancelQuestTimers("despawn");
+		cancelScriptTimers("despawn");
 		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), partyMember.getName() + "! You may have won this time... But next time, I will surely capture you!"));
 	}
 	
@@ -262,7 +268,7 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 				if (npc.getId() == WOOD)
 				{
 					qs = player.getQuestState(Q00196_SevenSignsSealOfTheEmperor.class.getSimpleName());
-					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "32593-01.htm" : "32593-05.html";
+					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "priest_wood_q0197_03.htm" : "priest_wood_q0197_02.html";
 				}
 				break;
 			}
@@ -274,11 +280,11 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 					{
 						if ((qs.getCond() > 0) && (qs.getCond() < 6))
 						{
-							htmltext = "32593-06.html";
+							htmltext = "priest_wood_q0197_10.html";
 						}
 						else if (qs.isCond(6) && hasQuestItems(player, MYSTERIOUS_HAND_WRITTEN_TEXT, SCULPTURE_OF_DOUBT))
 						{
-							htmltext = "32593-07.html";
+							htmltext = "priest_wood_q0197_07.html";
 						}
 						break;
 					}
@@ -286,11 +292,11 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 					{
 						if (qs.isCond(1))
 						{
-							htmltext = "30857-01.html";
+							htmltext = "highpriest_orven_q0197_01.html";
 						}
 						else if (qs.getCond() >= 2)
 						{
-							htmltext = "30857-05.html";
+							htmltext = "highpriest_orven_q0197_05.html";
 						}
 						break;
 					}
@@ -298,11 +304,11 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 					{
 						if (qs.isCond(2))
 						{
-							htmltext = "32594-01.html";
+							htmltext = "ciper_officer_leopard_q0197_01.html";
 						}
 						else if (qs.getCond() >= 3)
 						{
-							htmltext = "32594-04.html";
+							htmltext = "ciper_officer_leopard_q0197_04.html";
 						}
 						break;
 					}
@@ -310,18 +316,18 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 					{
 						if (qs.isCond(3))
 						{
-							htmltext = isBusy ? "32595-05.html" : "32595-01.html";
+							htmltext = isBusy ? "great_master_lawrence_q0197_04a.html" : "great_master_lawrence_q0197_01.html";
 						}
 						else if (qs.isCond(4))
 						{
 							if (hasQuestItems(player, SCULPTURE_OF_DOUBT))
 							{
-								htmltext = "32595-06.html";
+								htmltext = "great_master_lawrence_q0197_07.html";
 							}
 						}
 						else if ((qs.getCond() >= 5) && hasQuestItems(player, SCULPTURE_OF_DOUBT))
 						{
-							htmltext = "32595-10.html";
+							htmltext = "great_master_lawrence_q0197_11.html";
 						}
 						break;
 					}
@@ -331,12 +337,12 @@ public class Q00197_SevenSignsTheSacredBookOfSeal extends Quest
 						{
 							if (hasQuestItems(player, SCULPTURE_OF_DOUBT))
 							{
-								htmltext = "32596-01.html";
+								htmltext = "director_sophia_q0197_01.html";
 							}
 						}
 						else if ((qs.getCond() >= 6) && hasQuestItems(player, SCULPTURE_OF_DOUBT, MYSTERIOUS_HAND_WRITTEN_TEXT))
 						{
-							htmltext = "32596-05.html";
+							htmltext = "director_sophia_q0197_05.html";
 						}
 						break;
 					}

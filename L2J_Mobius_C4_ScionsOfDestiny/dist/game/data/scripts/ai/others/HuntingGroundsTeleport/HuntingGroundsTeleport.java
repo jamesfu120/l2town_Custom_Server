@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Hunting Grounds teleport AI.
+ * This class handles the artificial intelligence for hunting grounds teleportation.<br>
+ * It manages how NPCs behave when interacting with teleport mechanics in these areas.
  * @author Charus
  */
 public class HuntingGroundsTeleport extends Script
@@ -42,24 +43,36 @@ public class HuntingGroundsTeleport extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code HuntingGroundsTeleport} script.<br>
+	 * It registers the required NPCs and talk IDs for this teleport.
+	 */
 	private HuntingGroundsTeleport()
 	{
 		addStartNpc(PRIESTS);
 		addTalkId(PRIESTS);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It determines which teleport HTML text to return based on the player's cabal and seal status.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the path to the HTML file to display.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final SevenSigns ss = SevenSigns.getInstance();
-		final int playerCabal = ss.getPlayerCabal(player.getObjectId());
+		final int objectId = player.getObjectId();
+		final int playerCabal = ss.getPlayerCabal(objectId);
 		if (playerCabal == SevenSigns.CABAL_NULL)
 		{
 			return ArrayUtil.contains(DAWN_NPCS, npc.getId()) ? "dawn_tele-no.htm" : "dusk_tele-no.htm";
 		}
 		
 		String htmltext = "";
-		final boolean check = ss.isSealValidationPeriod() && (playerCabal == ss.getSealOwner(SevenSigns.SEAL_GNOSIS)) && (ss.getPlayerSeal(player.getObjectId()) == SevenSigns.SEAL_GNOSIS);
+		final boolean check = ss.isSealValidationPeriod() && (playerCabal == ss.getSealOwner(SevenSigns.SEAL_GNOSIS)) && (ss.getPlayerSeal(objectId) == SevenSigns.SEAL_GNOSIS);
 		switch (npc.getId())
 		{
 			case 31078:
@@ -131,6 +144,11 @@ public class HuntingGroundsTeleport extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code HuntingGroundsTeleport} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HuntingGroundsTeleport();

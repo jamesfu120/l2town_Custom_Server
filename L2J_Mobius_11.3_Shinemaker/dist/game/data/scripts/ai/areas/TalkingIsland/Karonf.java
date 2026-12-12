@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Karonf AI.
+ * This class defines the artificial intelligence behavior for the {@code Karonf} NPC.<br>
+ * It handles the logic and interactions for this entity within the Talking Island area.
  * @author St3eT
  */
 public class Karonf extends Script
@@ -34,13 +35,24 @@ public class Karonf extends Script
 	// NPC
 	private static final int KARONF = 33242;
 	
+	/**
+	 * Private constructor for the {@code Karonf} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Karonf()
 	{
 		addSpawnId(KARONF);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Karonf} script.<br>
+	 * It processes movement and shouting logic based on the provided event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_MOVE"))
 		{
@@ -50,7 +62,7 @@ public class Karonf extends Script
 				addMoveToDesire(npc, GeoEngine.getInstance().getValidLocation(npc.getLocation().getX(), npc.getLocation().getY(), npc.getLocation().getZ(), randomLoc.getX(), randomLoc.getY(), randomLoc.getZ(), npc.getInstanceWorld()), 23);
 			}
 			
-			startQuestTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc);
 		}
 		else if (event.equals("NPC_SHOUT"))
 		{
@@ -64,19 +76,27 @@ public class Karonf extends Script
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.SOME_FOLKS_DON_T_KNOW_WHAT_THEY_ARE_DOING);
 			}
 			
-			startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is first created.<br>
+	 * It initializes the timers for specific NPC actions.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc, null);
-		startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+		startScriptTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc);
+		startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Karonf} class.<br>
+	 * It initializes a new instance of the {@code Karonf} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Karonf();

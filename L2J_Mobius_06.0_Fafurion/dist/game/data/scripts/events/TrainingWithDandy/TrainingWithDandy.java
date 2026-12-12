@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Training with Dandy
+ * Handles the logic for the "Training with Dandy" event.<br>
+ * This class manages the progression and mechanics of the training session.
  * @author Gigi
  * @date 2019-08-27 - [17:41:16]
  */
@@ -43,13 +44,27 @@ public class TrainingWithDandy extends LongTimeEvent
 	// Misc
 	private static final String GIVE_DANDI_BUFF_VAR = "GIVE_DANDI_BUFF";
 	
+	/**
+	 * Initializes the {@code TrainingWithDandy} event.<br>
+	 * Sets up the required NPC and talk IDs for the event.
+	 */
 	private TrainingWithDandy()
 	{
 		addStartNpc(DANDY);
 		addFirstTalkId(DANDY);
 		addTalkId(DANDY);
+		addVariableToClear(GIVE_DANDI_BUFF_VAR);
 	}
 	
+	/**
+	 * Handles specific events for the Training with Dandy system.<br>
+	 * It processes logic based on the provided {@code event} string.<br>
+	 * This method determines which HTML file to display next.
+	 * @param event The identifier of the current event.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -86,12 +101,24 @@ public class TrainingWithDandy extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML file to display for the dialogue.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to load.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-1.htm";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TrainingWithDandy} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TrainingWithDandy();

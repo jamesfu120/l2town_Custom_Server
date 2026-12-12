@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.network.GameClient;
 
 /**
+ * This class holds the data for an event triggered when a player is restored.<br>
+ * It provides necessary context for handling {@code OnPlayerRestore} logic within the game engine.
  * @author UnAfraid
  */
 public class OnPlayerRestore implements IBaseEvent
@@ -29,6 +31,13 @@ public class OnPlayerRestore implements IBaseEvent
 	private final String _name;
 	private final GameClient _client;
 	
+	/**
+	 * Creates a new {@code OnPlayerRestore} event instance.<br>
+	 * This constructor initializes the player data for the restoration event.
+	 * @param objectId The unique identifier of the player object.
+	 * @param name The display name of the player.
+	 * @param client The {@code GameClient} associated with the player.
+	 */
 	public OnPlayerRestore(int objectId, String name, GameClient client)
 	{
 		_objectId = objectId;
@@ -36,21 +45,41 @@ public class OnPlayerRestore implements IBaseEvent
 		_client = client;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the object.<br>
+	 * This value is stored during the creation of the {@code OnPlayerRestore} instance.
+	 * @return The {@code int} ID of the object.
+	 */
 	public int getObjectId()
 	{
 		return _objectId;
 	}
 	
+	/**
+	 * Retrieves the name of the player.<br>
+	 * This value is stored during object creation.
+	 * @return The {@code String} name of the player.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the {@code GameClient} associated with this event.<br>
+	 * This method returns the client instance used during the restoration process.
+	 * @return The {@code GameClient} object.
+	 */
 	public GameClient getClient()
 	{
 		return _client;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

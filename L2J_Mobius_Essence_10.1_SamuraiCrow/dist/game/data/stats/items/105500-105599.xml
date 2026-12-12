@@ -1263,7 +1263,7 @@
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="DAGGER" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
@@ -1293,6 +1293,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40675" level="1" /> <!-- Mother Tree's Orphanage Time Stone -->
+		</skills>
 	</item>
 	<item id="105575" name="Mother Tree's Orphanage Time Stone" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Mother Tree's Orphanage. <font color=ff6666>Note!</font>. Required level: 80+. Cooldown: 10 sec. -->
@@ -1305,6 +1308,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40676" level="1" /> <!-- Mother Tree's Orphanage Time Stone -->
+		</skills>
 	</item>
 	<item id="105576" name="Mother Tree's Orphanage Time Stone (Time-limited)" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Mother Tree's Orphanage. <font color=ff6666>Note!</font>. Required level: 80+. Cooldown: 10 sec. -->
@@ -1317,6 +1323,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40677" level="1" /> <!-- Mother Tree's Orphanage Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="105577" name="Mother Tree's Orphanage Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Mother Tree's Orphanage. <font color=ff6666>Note!</font>. Required level: 80+. Cooldown: 10 sec. -->
@@ -1329,6 +1338,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40678" level="1" /> <!-- Mother Tree's Orphanage Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="105578" name="November Samurai Pass Special Kit (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

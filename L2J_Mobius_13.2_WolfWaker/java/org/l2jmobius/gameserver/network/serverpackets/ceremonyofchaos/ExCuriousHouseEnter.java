@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player enters the Curious House during the Ceremony of Chaos.<br>
+ * It handles the transition logic for entering this specific instance.
  * @author UnAfraid
  */
 public class ExCuriousHouseEnter extends ServerPacket
 {
 	public static final ExCuriousHouseEnter STATIC_PACKET = new ExCuriousHouseEnter();
 	
+	/**
+	 * Private constructor for the {@code ExCuriousHouseEnter} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExCuriousHouseEnter.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExCuriousHouseEnter()
 	{
 	}

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client that a costume collection skill has been activated.<br>
+ * It is used to synchronize the active state of skills within the {@code CostumeCollectionData} system.
  * @author JoeAlisson
  */
 public class ExCostumeCollectionSkillActive extends ServerPacket

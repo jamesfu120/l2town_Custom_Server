@@ -30,11 +30,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client about an abnormal status update received from a target.<br>
+ * It is used to synchronize specific state changes that occur during interactions with other entities.
+ */
 public class ExAbnormalStatusUpdateFromTarget extends ServerPacket
 {
 	private final Creature _creature;
 	private final List<BuffInfo> _effects = new ArrayList<>();
 	
+	/**
+	 * Creates a new packet to update the client about abnormal statuses from a target.<br>
+	 * This constructor filters and collects active non-toggle effects from the {@code Creature}.
+	 * @param creature The {@code Creature} whose status effects will be processed.
+	 */
 	public ExAbnormalStatusUpdateFromTarget(Creature creature)
 	{
 		_creature = creature;

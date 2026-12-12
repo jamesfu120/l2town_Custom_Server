@@ -69,6 +69,7 @@
 		<operateType>A1</operateType>
 		<isDebuff>true</isDebuff>
 		<castRange>1000</castRange>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62408" toLevel="1" name="Baluan's Cooldown Increase">
 		<!-- For 5 sec., the target's skill cooldown +100%. Inflicted status: Debilitation. -->
@@ -77,6 +78,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isDebuff>true</isDebuff>
 		<castRange>1000</castRange>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62409" toLevel="1" name="Baluan's Power Shot">
 		<!-- For 5 sec., the target's all Critical Rate -50%. Inflicted status: Debilitation. -->
@@ -85,6 +87,7 @@
 		<hitTime>500</hitTime>
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62410" toLevel="1" name="Baluan's Spike">
 		<!-- For 5 sec., the target's skill cooldown +100%. Inflicted status: Debilitation. -->
@@ -94,6 +97,7 @@
 		<hitTime>1000</hitTime>
 		<coolTime>500</coolTime>
 		<effectPoint>-115</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62411" toLevel="1" name="Baluan's Bomber">
 		<!-- For 5 sec., the target's all Critical Rate -50%. Inflicted status: Debilitation. -->
@@ -102,6 +106,7 @@
 		<hitTime>1000</hitTime>
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62412" toLevel="1" name="Baluan's Spike">
 		<!-- For 5 sec., the target's skill cooldown +100%. Inflicted status: Debilitation. -->
@@ -111,6 +116,7 @@
 		<hitTime>1000</hitTime>
 		<coolTime>500</coolTime>
 		<effectPoint>-115</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62413" toLevel="1" name="Baluan's Power Attack">
 		<!-- For 5 sec., the target's all Critical Rate -50%. Inflicted status: Debilitation. -->
@@ -119,6 +125,7 @@
 		<hitTime>500</hitTime>
 		<coolTime>500</coolTime>
 		<effectPoint>-115</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62414" toLevel="1" name="Demon of Dissent Baluan">
 		<!-- Noone knows why Baluan has returned, but there are rumors that those who dare to fight him will have to pass a special challenge. <Additional features>. Received damage limit: 22222. Received damage from basic dual swords/ dual daggers/ dual blunt weapons/ fist weapons attacks: 11111. -->
@@ -146,6 +153,7 @@
 		<isDebuff>true</isDebuff>
 		<hitTime>3000</hitTime>
 		<effectPoint>-700</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62418" toLevel="1" name="Baluan's Frost Dispel">
 		<!-- For 10 sec., the target's skill cooldown +100%. Inflicted status: Debilitation. -->
@@ -154,6 +162,7 @@
 		<isDebuff>true</isDebuff>
 		<hitTime>3000</hitTime>
 		<effectPoint>-700</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62419" toLevel="1" name="Baluan's Inner Flame Explosion">
 		<icon>icon.skill32100</icon>
@@ -247,6 +256,7 @@
 		<coolTime>500</coolTime>
 		<reuseDelay>3000</reuseDelay>
 		<effectPoint>-704</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="62430" toLevel="1" name="Pursuit">
 		<!-- Samurai's resilience manifests not in waiting, but in moving forward relentlessly. A basic attack. Charges toward the target stunning them for 3 sec. Deals damage equal to 180% of P. Atk. Resets the Maneuver's cooldown. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). Requires a one-handed sword. Consumes 1 Soulstone. -->
@@ -259,6 +269,7 @@
 		<coolTime>500</coolTime>
 		<reuseDelay>3000</reuseDelay>
 		<effectPoint>-669</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="62431" toLevel="1" name="Clever Maneuver">
 		<!-- Samurai's sword does not hit the enemy, it opens the way. <font color="ECECEC"><Maneuver (ranged)></font>. A basic attack. Charges toward the target stunning them for 3 sec. Deals damage equal to 120% of P. Atk. to the target and nearby enemies. Base success rate: 60%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). <font color="ECECEC"><Clever Maneuver (melee)></font>. A basic attack. Deals damage equal to 120% of P. Atk. to nearby enemies. The enemies' received Critical Rate from basic attacks +10%. Base success rate: 60%. Inflicted status: Debilitation. -->
@@ -270,6 +281,7 @@
 		<coolTime>500</coolTime>
 		<reuseDelay>3000</reuseDelay>
 		<effectPoint>-507</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="62432" toLevel="1" name="Strike">
 		<!-- Samurai's resilience manifests not in waiting, but in moving forward relentlessly. <font color="ECECEC"><Strike (ranged)></font>. A basic attack. Charges toward the target stunning them for 3 sec. Deals damage equal to 120% of P. Atk. Resets the Maneuver's cooldown. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). <font color="ECECEC"><Strke (melee)></font>. A basic attack. Deals damage equal to 220% of P. Atk. Resets the Maneuver's cooldown. Base success rate: 60%. Inflicted status: Debilitation. -->
@@ -282,6 +294,7 @@
 		<coolTime>500</coolTime>
 		<reuseDelay>3000</reuseDelay>
 		<effectPoint>-669</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="62433" toLevel="1" name="Thousand Wounds">
 		<!-- Death awaits those who choose the way of the sword. A basic attack. Attacks the target and enemies in front of them and behind them, dealing damage equal to 200% of your P. Atk. The damage increases in accordance with the number of affected enemies. Requires a one-handed sword. -->
@@ -408,6 +421,7 @@
 		<coolTime>500</coolTime>
 		<reuseDelay>45000</reuseDelay>
 		<effectPoint>-114</effectPoint>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="62441" toLevel="1" name="Omen">
 		<!-- Changes come when your senses know the truth. For 7 sec., P. Atk. +30%, Critical Damage for basic attacks +15%. When using a one-handed sword, greatly increases basic attack range. Requires a one-handed sword. Consumes 15 Soulstones. -->

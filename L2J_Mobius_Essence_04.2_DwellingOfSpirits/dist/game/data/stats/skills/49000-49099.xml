@@ -141,7 +141,7 @@
 			<value level="17">18</value>
 			<value level="18">18</value>
 			<value level="19">17</value>
-			<value level="16">19</value>
+			<value level="20">16</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">1</value>
@@ -262,7 +262,7 @@
 			<value level="17">18</value>
 			<value level="18">18</value>
 			<value level="19">17</value>
-			<value level="16">19</value>
+			<value level="20">16</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">1</value>
@@ -367,6 +367,7 @@
 		<mpConsume>40</mpConsume>
 		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>20</reuseDelay>
+		<trait>HOLD</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="BlockSkill">
@@ -1371,6 +1372,7 @@
 		<hitTime>1000</hitTime>
 		<mpConsume>30</mpConsume>
 		<reuseDelay>3</reuseDelay>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="AddHate">
 				<power>100</power>
@@ -1464,6 +1466,7 @@
 		</effectPoint>
 		<hitTime>1000</hitTime>
 		<reuseDelay>3</reuseDelay>
+		<trait>HATE</trait>
 		<effects>
 			<effect name="GetAgro" />
 			<effect name="AddHate">
@@ -1488,6 +1491,7 @@
 		<affectScope>POINT_BLANK</affectScope>
 		<effectPoint>-400</effectPoint>
 		<isDebuff>true</isDebuff>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -1751,6 +1755,7 @@
 			<value level="5">40</value>
 		</mpConsume>
 		<reuseDelay>20</reuseDelay>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2386,6 +2391,7 @@
 		<coolTime>1</coolTime>
 		<hitTime>500</hitTime>
 		<nextAction>ATTACK</nextAction>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="PullBack">
 				<chance>100</chance>

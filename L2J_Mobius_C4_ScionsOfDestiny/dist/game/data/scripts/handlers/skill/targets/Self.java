@@ -16,29 +16,57 @@
  */
 package handlers.skill.targets;
 
-import java.util.Collections;
-import java.util.List;
-
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.handler.ITargetTypeHandler;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @author UnAfraid
+ * This handler is used to target the caster of a skill.<br>
+ * It allows a {@code Skill} to be applied directly to the player who initiated it.
+ * @author Nik
  */
 public class Self implements ITargetTypeHandler
 {
-	@Override
-	public List<WorldObject> getTargetList(Skill skill, Creature creature, boolean onlyFirst, Creature target)
-	{
-		return Collections.singletonList(creature);
-	}
-	
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.SELF} value.
+	 * @return The {@code TargetType} enum constant for self-targeting.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.SELF;
+	}
+	
+	/**
+	 * Determines the target for a skill when targeting oneself.<br>
+	 * It checks if the action is allowed in peace zones.<br>
+	 * Returns {@code null} if the skill is blocked by zone rules.
+	 * @param creature The creature attempting to use the skill.
+	 * @param selectedTarget The object currently selected by the user.
+	 * @param skill The skill being executed.
+	 * @param forceUse Whether to force the skill usage regardless of conditions.
+	 * @param dontMove Whether to prevent the creature from moving during the action.
+	 * @param sendMessage Whether to send a system message to the player if blocked.
+	 * @return The {@code Creature} object as the target, or {@code null} if invalid.
+	 */
+	@Override
+	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
+	{
+		if (creature.isInsideZone(ZoneId.PEACE) && skill.hasNegativeEffect())
+		{
+			if (sendMessage)
+			{
+				creature.sendPacket(SystemMessageId.YOU_CANNOT_ATTACK_THE_TARGET_IN_THE_PEACE_ZONE);
+			}
+			
+			return null;
+		}
+		
+		return creature;
 	}
 }

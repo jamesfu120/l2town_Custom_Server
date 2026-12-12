@@ -37,8 +37,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerQu
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuestLocation;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuestLocation;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestDialog;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotification;
 
@@ -49,7 +49,6 @@ import quests.Q10164_ToTheWorld.Q10164_ToTheWorld;
  */
 public class Q10163_AnotherStepToTruth extends Quest
 {
-	
 	private static final int QUEST_ID = 10163;
 	
 	public Q10163_AnotherStepToTruth()
@@ -147,7 +146,6 @@ public class Q10163_AnotherStepToTruth extends Quest
 					player.sendPacket(new ExQuestDialog(10164, QuestDialogType.ACCEPT));
 				}
 				break;
-				
 			}
 		}
 		

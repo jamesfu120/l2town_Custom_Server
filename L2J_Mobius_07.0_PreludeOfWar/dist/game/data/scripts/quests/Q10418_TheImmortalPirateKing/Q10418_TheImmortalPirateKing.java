@@ -30,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * The Immortal Pirate King (10418)
  * @URL https://l2wiki.com/The_Immortal_Pirate_King
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10418_TheImmortalPirateKing extends Quest
 {
@@ -73,12 +73,22 @@ public class Q10418_TheImmortalPirateKing extends Quest
 			}
 			case "30121-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30121-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveAdena(player, 359064, true);
 				addExpAndSp(player, 34720560, 41664);

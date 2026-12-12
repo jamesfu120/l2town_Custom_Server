@@ -25,10 +25,21 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class handles the final calculation of the evasion rate stat.<br>
+ * It ensures that the {@code Stat} value is correctly processed before being applied to a {@code Creature}.
  * @author UnAfraid
  */
 public class MEvasionRateFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final evasion rate for a specific {@code Creature}.<br>
+	 * This method applies bonuses based on level and attributes.<br>
+	 * It handles different logic for players and non-player entities.
+	 * @param creature The {@code Creature} to calculate the stat for.
+	 * @param base The {@code OptionalDouble} containing the base value.
+	 * @param stat The {@code Stat} type being calculated.
+	 * @return The final calculated evasion rate as a {@code double}.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{
@@ -58,6 +69,13 @@ public class MEvasionRateFinalizer implements IStatFunction
 		return validateValue(creature, Stat.defaultValue(creature, stat, baseValue), Double.NEGATIVE_INFINITY, creature.isPlayable() ? PlayerConfig.MAX_EVASION : Double.MAX_VALUE);
 	}
 	
+	/**
+	 * Calculates the bonus value for a body part based on its enchantment.<br>
+	 * This method considers both the level and whether the item is blessed.
+	 * @param enchantLevel The current level of the enchantment.
+	 * @param isBlessed Whether the item has the blessed property.
+	 * @return The calculated bonus as a {@code double}.
+	 */
 	@Override
 	public double calcEnchantBodyPartBonus(int enchantLevel, boolean isBlessed)
 	{

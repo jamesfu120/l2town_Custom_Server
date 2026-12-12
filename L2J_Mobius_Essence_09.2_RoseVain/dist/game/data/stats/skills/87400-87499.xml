@@ -225,6 +225,7 @@
 		<effectPoint>-400</effectPoint>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="BlockSkill">
 				<skillIds>47941;47928;176;420;47811;45282;45281;45159;45244;45260;87159;45051;45312;47511;47513;45402;87105;47404;47406;47408;47698;47699;47700;47402;47341;47001;87307;47440;1556;87067;87068;87069;47441;47917;88254;45288;1335;47242;88304;47247;47253;87006;87009;87708;87810;87811;87812;88408</skillIds>
@@ -1406,7 +1407,12 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">3</value>
+			<value level="4">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1448,7 +1454,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1630,7 +1640,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1716,10 +1730,10 @@
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
 		<itemConsumeCount>
-			<value level="1">3</value>
+			<value level="1">1</value>
 			<value level="2">10</value>
-			<value level="3">10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-			<value level="4">10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+			<value level="3">20</value>
+			<value level="4">20</value>
 		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>
@@ -1772,13 +1786,12 @@
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
 		<itemConsumeCount>
-			<value level="1">3</value>
-			<value level="2">10</value>
-			<value level="3">20</value>
-			<value level="4">20</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-			<value fromLevel="3" toLevel="4" fromSubLevel="1001" toSubLevel="1001">22</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-			<value fromLevel="3" toLevel="4" fromSubLevel="1002" toSubLevel="1002">23</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-			<value fromLevel="3" toLevel="4" fromSubLevel="1003" toSubLevel="1003">25</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+			<value fromLevel="1" toLevel="1">1</value>
+			<value fromLevel="2" toLevel="2">10</value>
+			<value fromLevel="3" toLevel="4">20</value>
+			<value fromLevel="3" toLevel="4" fromSubLevel="1001" toSubLevel="1001">23</value>
+			<value fromLevel="3" toLevel="4" fromSubLevel="1002" toSubLevel="1002">25</value>
+			<value fromLevel="3" toLevel="4" fromSubLevel="1003" toSubLevel="1003">30</value>
 		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the registration of a character's style.<br>
+ * It is used to synchronize custom appearance data between the server and the client.
  * @author Brado
  */
 public class ExCharacterStyleRegister extends ServerPacket
@@ -35,6 +37,11 @@ public class ExCharacterStyleRegister extends ServerPacket
 	
 	private final byte _result;
 	
+	/**
+	 * Creates a new {@code ExCharacterStyleRegister} packet.<br>
+	 * This constructor sets the success or failure status of the registration.
+	 * @param result The byte value representing the outcome of the operation.
+	 */
 	public ExCharacterStyleRegister(byte result)
 	{
 		_result = result;

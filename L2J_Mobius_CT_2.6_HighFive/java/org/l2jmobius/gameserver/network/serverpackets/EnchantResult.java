@@ -24,12 +24,23 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to communicate the outcome of an enchantment attempt.<br>
+ * It contains information regarding whether the process succeeded or failed.
+ */
 public class EnchantResult extends ServerPacket
 {
 	private final int _result;
 	private final int _crystal;
 	private final int _count;
 	
+	/**
+	 * Creates a new {@code EnchantResult} packet.<br>
+	 * This constructor uses default values for the enchant level and options.
+	 * @param result The outcome of the enchantment process.
+	 * @param crystal The amount of crystal used or remaining.
+	 * @param count The number of items affected.
+	 */
 	public EnchantResult(int result, int crystal, int count)
 	{
 		_result = result;

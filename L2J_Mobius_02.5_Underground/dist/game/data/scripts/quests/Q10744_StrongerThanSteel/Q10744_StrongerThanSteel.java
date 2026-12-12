@@ -74,6 +74,11 @@ public class Q10744_StrongerThanSteel extends Quest
 			}
 			case "33953-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

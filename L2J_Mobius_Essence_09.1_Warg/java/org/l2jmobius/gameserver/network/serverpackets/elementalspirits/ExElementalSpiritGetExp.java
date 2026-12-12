@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide information about experience points.<br>
+ * It is specifically used for {@code ExElementalSpirit} mechanics.
  * @author JoeAlisson
  */
 public class ExElementalSpiritGetExp extends ServerPacket
@@ -33,6 +35,12 @@ public class ExElementalSpiritGetExp extends ServerPacket
 	private final long _experience;
 	private final byte _type;
 	
+	/**
+	 * This packet sends experience information to the client.<br>
+	 * It is used for elemental spirits.
+	 * @param type The type of the spirit.
+	 * @param experience The amount of experience gained.
+	 */
 	public ExElementalSpiritGetExp(byte type, long experience)
 	{
 		_type = type;

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the extraction of an {@code ExCostume} item.<br>
+ * It informs the client about the result of the extraction process.
  * @author JoeAlisson
  */
 public class ExCostumeExtract extends ServerPacket
@@ -37,10 +39,20 @@ public class ExCostumeExtract extends ServerPacket
 	private int _extractedItem;
 	private long _totalAmount;
 	
+	/**
+	 * Private constructor for the {@code ExCostumeExtract} class.<br>
+	 * This constructor is not intended to be called directly by other classes.
+	 */
 	private ExCostumeExtract()
 	{
 	}
 	
+	/**
+	 * Creates a failed extraction packet for a specific costume.<br>
+	 * This method is used when an extraction attempt does not succeed.
+	 * @param costumeId The unique identifier of the costume involved in the extraction.
+	 * @return A new {@code ExCostumeExtract} object with the failure status.
+	 */
 	public static ExCostumeExtract failed(int costumeId)
 	{
 		final ExCostumeExtract packet = new ExCostumeExtract();
@@ -48,6 +60,15 @@ public class ExCostumeExtract extends ServerPacket
 		return packet;
 	}
 	
+	/**
+	 * Creates a successful extraction packet for a specific costume.<br>
+	 * This method sets the success flag to {@code true}.<br>
+	 * It populates the packet with data from the provided costume and extracted item.
+	 * @param costume The {@code CostumeTable} containing the costume information.
+	 * @param extractItem The ID of the item that was successfully extracted.
+	 * @param amount The quantity of the extracted item.
+	 * @return A new {@code ExCostumeExtract} packet object.
+	 */
 	public static ExCostumeExtract success(CostumeTable costume, int extractItem, long amount)
 	{
 		final ExCostumeExtract packet = new ExCostumeExtract();

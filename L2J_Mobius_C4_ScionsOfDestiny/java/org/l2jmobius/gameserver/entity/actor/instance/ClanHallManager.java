@@ -47,6 +47,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.AgitDecoInfo;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Manages the lifecycle and logic of {@code ClanHall} instances.<br>
+ * This class handles hall creation, ownership, and specific clan-related mechanics.
+ */
 public class ClanHallManager extends Merchant
 {
 	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -59,8 +63,10 @@ public class ClanHallManager extends Merchant
 	private int _clanHallId = -1;
 	
 	/**
-	 * Creates clan hall manager.
-	 * @param template the clan hall manager NPC template
+	 * Creates a new instance of {@code ClanHallManager}.<br>
+	 * This constructor initializes the manager using a specific NPC template.<br>
+	 * It sets the instance type to {@code InstanceType.ClanHallManager}.
+	 * @param template The {@code NpcTemplate} used to create this manager.
 	 */
 	public ClanHallManager(NpcTemplate template)
 	{
@@ -68,12 +74,24 @@ public class ClanHallManager extends Merchant
 		setInstanceType(InstanceType.ClanHallManager);
 	}
 	
+	/**
+	 * Checks if the current instance functions as a warehouse.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the instance is a warehouse.
+	 */
 	@Override
 	public boolean isWarehouse()
 	{
 		return true;
 	}
 	
+	/**
+	 * Processes bypass commands for the Clan Hall manager.<br>
+	 * It handles actions like teleporting out, banishing foreigners, and managing hall functions.<br>
+	 * The method checks player permissions before executing any command.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string containing the bypass command to execute.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -961,6 +979,11 @@ public class ClanHallManager extends Merchant
 							}
 							else if (val.equalsIgnoreCase("edit_item"))
 							{
+								if (!hasItemCreation())
+								{
+									return;
+								}
+								
 								val = st.nextToken();
 								final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
 								html.setFile(player, "data/html/clanHallManager/functions-apply.htm");
@@ -1080,6 +1103,11 @@ public class ClanHallManager extends Merchant
 							}
 							else if (val.equalsIgnoreCase("item"))
 							{
+								if (!hasItemCreation())
+								{
+									return;
+								}
+								
 								if (st.countTokens() >= 1)
 								{
 									if (getClanHall().getOwnerId() == 0)
@@ -1281,7 +1309,7 @@ public class ClanHallManager extends Merchant
 						final String support_grade1 = "[<a action=\"bypass -h npc_%objectId%_manage other edit_support 1\">Level 1</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_support 2\">Level 2</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_support 4\">Level 4</a>]";
 						final String support_grade2 = "[<a action=\"bypass -h npc_%objectId%_manage other edit_support 3\">Level 3</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_support 4\">Level 4</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_support 5\">Level 5</a>]";
 						final String support_grade3 = "[<a action=\"bypass -h npc_%objectId%_manage other edit_support 3\">Level 3</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_support 5\">Level 5</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_support 7\">Level 7</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_support 8\">Level 8</a>]";
-						final String item = "[<a action=\"bypass -h npc_%objectId%_manage other edit_item 1\">Level 1</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_item 2\">Level 2</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_item 3\">Level 3</a>]";
+						final String item = hasItemCreation() ? "[<a action=\"bypass -h npc_%objectId%_manage other edit_item 1\">Level 1</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_item 2\">Level 2</a>][<a action=\"bypass -h npc_%objectId%_manage other edit_item 3\">Level 3</a>]" : "";
 						if (getClanHall().getFunction(ClanHall.FUNC_TELEPORT) != null)
 						{
 							html.replace("%tele%", "Stage " + getClanHall().getFunction(ClanHall.FUNC_TELEPORT).getLevel() + "</font> (<font color=\"FFAABB\">" + getClanHall().getFunction(ClanHall.FUNC_TELEPORT).getLease() + "</font>Adena /" + (FeatureConfig.CH_TELE_FEE_RATIO / 1000 / 60 / 60 / 24) + " Day)");
@@ -1630,7 +1658,7 @@ public class ClanHallManager extends Merchant
 						skill = SkillData.getInstance().getSkill(skillId, skillLevel);
 						if (skill.hasEffectType(EffectType.SUMMON))
 						{
-							player.doSimultaneousCast(skill);
+							player.doCast(skill);
 						}
 						else
 						{
@@ -1729,6 +1757,22 @@ public class ClanHallManager extends Merchant
 		super.onBypassFeedback(player, command);
 	}
 	
+	/**
+	 * Magic Machine item production is only installed in siegable halls and B-grade or higher auction halls.
+	 * @return {@code true} if this clan hall offers item production
+	 */
+	private boolean hasItemCreation()
+	{
+		return getClanHall().isSiegableHall() || (getClanHall().getGrade() >= 2);
+	}
+	
+	/**
+	 * Sends an HTML message to a specific player.<br>
+	 * This method replaces placeholders in the {@code NpcHtmlMessage} with the correct IDs.<br>
+	 * The final packet is then sent to the {@code Player}.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param html The {@code NpcHtmlMessage} containing the content to be displayed.
+	 */
 	private void sendHtmlMessage(Player player, NpcHtmlMessage html)
 	{
 		html.replace("%objectId%", String.valueOf(getObjectId()));
@@ -1736,6 +1780,12 @@ public class ClanHallManager extends Merchant
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Displays the chat window for a specific player.<br>
+	 * This method determines which HTML file to show based on the player's permissions.<br>
+	 * It sends the resulting {@code NpcHtmlMessage} packet to the player.
+	 * @param player The {@code Player} who will view the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
@@ -1757,13 +1807,20 @@ public class ClanHallManager extends Merchant
 			fileName = "data/html/clanHallManager/chamberlain-of.htm";
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, fileName);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		html.replace("%npcId%", String.valueOf(getId()));
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Checks if the player meets the requirements to access the clan hall.<br>
+	 * It verifies ownership based on the player's status and clan ID.
+	 * @param player The {@code Player} object to check.
+	 * @return An integer representing the validation result.
+	 */
 	protected int validateCondition(Player player)
 	{
 		if (getClanHall() == null)
@@ -1790,7 +1847,9 @@ public class ClanHallManager extends Merchant
 	}
 	
 	/**
-	 * @return the PledgeHall this Npc belongs to.
+	 * Retrieves the {@code ClanHall} associated with this manager.<br>
+	 * It searches for a nearby hall if the current ID is invalid.
+	 * @return the {@code ClanHall} object or {@code null} if no hall is found.
 	 */
 	public ClanHall getClanHall()
 	{
@@ -1816,6 +1875,12 @@ public class ClanHallManager extends Merchant
 		return ClanHallTable.getInstance().getClanHallById(_clanHallId);
 	}
 	
+	/**
+	 * Updates the decoration information for a player.<br>
+	 * This method retrieves the {@code ClanHall} owned by the player's clan.<br>
+	 * If the hall exists, it sends an {@code AgitDecoInfo} packet to the player.
+	 * @param player The {@code Player} who needs their decoration data updated.
+	 */
 	private void revalidateDeco(Player player)
 	{
 		final AuctionableHall ch = ClanHallTable.getInstance().getClanHallByOwner(player.getClan());

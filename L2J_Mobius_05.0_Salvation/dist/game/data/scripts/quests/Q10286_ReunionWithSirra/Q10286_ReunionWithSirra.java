@@ -72,6 +72,11 @@ public class Q10286_ReunionWithSirra extends Quest
 		{
 			case "32020-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setMemoState(1);
 				htmltext = event;

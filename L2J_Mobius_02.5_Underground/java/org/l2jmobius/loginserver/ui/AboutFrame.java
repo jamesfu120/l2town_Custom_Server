@@ -20,6 +20,7 @@
  */
 package org.l2jmobius.loginserver.ui;
 
+import java.awt.Container;
 import java.awt.Desktop;
 import java.awt.Font;
 import java.awt.Window.Type;
@@ -36,6 +37,8 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 /**
+ * Displays a graphical window containing information about the application.<br>
+ * This {@code AboutFrame} provides details regarding the software version and credits.
  * @author Mobius
  */
 public class AboutFrame
@@ -45,6 +48,10 @@ public class AboutFrame
 	private final URI _uri;
 	private JFrame _frmAbout;
 	
+	/**
+	 * Constructs a new {@code AboutFrame} instance.<br>
+	 * This constructor initializes the UI components and sets the window to visible.
+	 */
 	public AboutFrame()
 	{
 		initialize();
@@ -52,6 +59,11 @@ public class AboutFrame
 		_frmAbout.setVisible(true);
 	}
 	
+	/**
+	 * Sets up the initial state of the {@code AboutFrame}.<br>
+	 * This method configures the {@code JFrame}, layout, and labels.<br>
+	 * It also sets up the clickable link to the website.
+	 */
 	private void initialize()
 	{
 		_frmAbout = new JFrame();
@@ -60,24 +72,25 @@ public class AboutFrame
 		_frmAbout.setBounds(100, 100, 297, 197);
 		_frmAbout.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		_frmAbout.setType(Type.UTILITY);
-		_frmAbout.getContentPane().setLayout(null);
+		final Container contentPane = _frmAbout.getContentPane();
+		contentPane.setLayout(null);
 		
 		final JLabel lblLjmobius = new JLabel("L2jMobius");
 		lblLjmobius.setFont(new Font("Tahoma", Font.PLAIN, 32));
 		lblLjmobius.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLjmobius.setBounds(10, 11, 271, 39);
-		_frmAbout.getContentPane().add(lblLjmobius);
+		contentPane.add(lblLjmobius);
 		
 		final JLabel lblData = new JLabel("2013-" + Calendar.getInstance().get(Calendar.YEAR));
 		lblData.setHorizontalAlignment(SwingConstants.CENTER);
 		lblData.setBounds(10, 44, 271, 14);
-		_frmAbout.getContentPane().add(lblData);
+		contentPane.add(lblData);
 		
 		final JLabel lblLoginServer = new JLabel("Login Server");
 		lblLoginServer.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLoginServer.setFont(new Font("Tahoma", Font.PLAIN, 14));
 		lblLoginServer.setBounds(10, 86, 271, 23);
-		_frmAbout.getContentPane().add(lblLoginServer);
+		contentPane.add(lblLoginServer);
 		
 		final JLabel site = new JLabel(URL);
 		site.setText("<html><font color=\"#000099\"><u>" + URL + "</u></font></html>");
@@ -101,12 +114,19 @@ public class AboutFrame
 				}
 			}
 		});
-		_frmAbout.getContentPane().add(site);
+		contentPane.add(site);
 		
 		// Center frame to screen.
 		_frmAbout.setLocationRelativeTo(null);
 	}
 	
+	/**
+	 * Converts a string into a {@code URI} object.<br>
+	 * This method handles the conversion logic internally.<br>
+	 * It throws an {@code IllegalArgumentException} if the string is invalid.
+	 * @param str The string to be converted into a {@code URI}.
+	 * @return A new {@code URI} instance created from the provided string.
+	 */
 	private static URI createURI(String str)
 	{
 		try

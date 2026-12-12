@@ -53,7 +53,7 @@
 				<node x="23632" y="119637" />
 			</territory>
 		</territories>
-		<npc id="25273" dbSave="true" dbName="carnamakos" respawnTime="24hour" respawnRandom="12hour" /> <!-- Carnamakos -->
+		<npc id="25273" dbSave="true" dbName="carnamakos" respawnTime="36hour" respawnRandom="24hour" /> <!-- Carnamakos -->
 	</spawn>
 	<spawn name="innadril05_mb2225_01m1" ai="DEFAULT_USE_DB_MAKER">
 		<territories>
@@ -449,7 +449,7 @@
 				<node x="148585" y="116458" />
 			</territory>
 		</territories>
-		<npc id="25725" x="148482" y="117859" z="-3712" heading="36584" dbSave="true" dbName="dragon_beast" respawnTime="4hour" /> <!-- Drake Lord -->
+		<npc id="25725" x="152316" y="110439" z="-5520" heading="2826" dbSave="true" dbName="dragon_beast" respawnTime="4hour" /> <!-- Drake Lord -->
 	</spawn>
 	<spawn name="aden06_mb2518_08m1" ai="DEFAULT_USE_DB_MAKER">
 		<territories>
@@ -1647,7 +1647,7 @@
 		<npc id="25775" x="213715" y="115261" z="-856" heading="0" dbSave="true" dbName="Apherus" respawnTime="24hour" respawnRandom="3hour" /> <!-- Apherus -->
 	</spawn>
 	<spawn>
-		<npc id="25886" x="48986" y="145825" z="-3592" heading="0" dbSave="true" dbName="Houpon the Warden Overseer" respawnTime="24hour" respawnRandom="12hour" /> <!-- Houpon the Warden Overseer -->
+		<npc id="25886" x="48201" y="147390" z="-3408" heading="35250" dbSave="true" dbName="Houpon the Warden Overseer" respawnTime="24hour" respawnRandom="12hour" /> <!-- Houpon the Warden Overseer -->
 	</spawn>
 	<spawn>
 		<npc id="25887" x="43883" y="145950" z="-3696" heading="0" dbSave="true" dbName="Crook the Mad" respawnTime="24hour" respawnRandom="12hour" /> <!-- Crook the Mad -->
@@ -1659,7 +1659,7 @@
 		<npc id="25902" x="-103672" y="48392" z="-1498" heading="13361" dbSave="true" dbName="Gigantic Golem" respawnTime="24hour" respawnRandom="12hour" /> <!-- Gigantic Golem -->
 	</spawn>
 	<spawn>
-		<npc id="25922" x="17819" y="-149959" z="-64" heading="0" dbSave="true" dbName="Nerva Chief Turakan" respawnTime="24hour" respawnRandom="12hour" /> <!-- Nerva Chief Turakan -->
+		<npc id="25922" x="17627" y="-148290" z="-184" heading="18283" dbSave="true" dbName="Nerva Chief Turakan" respawnTime="24hour" respawnRandom="12hour" /> <!-- Nerva Chief Turakan -->
 	</spawn>
 	<spawn>
 		<npc id="25945" x="-23912" y="-91528" z="-3617" heading="0" dbSave="true" dbName="Megaloprepis" respawnTime="24hour" respawnRandom="12hour" /> <!-- Megaloprepis -->
@@ -1668,7 +1668,7 @@
 		<npc id="25946" x="-40696" y="-116632" z="-1924" heading="0" dbSave="true" dbName="Antharas' Herald Komabor" respawnTime="24hour" respawnRandom="12hour" /> <!-- Antharas' Herald Komabor -->
 	</spawn>
 	<spawn>
-		<npc id="25947" x="-14683" y="-96518" z="-2215" heading="0" dbSave="true" dbName="Skellrus' Herald Iskios" respawnTime="24hour" respawnRandom="12hour" /> <!-- Skellrus' Herald Iskios -->
+		<npc id="25947" x="-11371" y="-98330" z="-2776" heading="56664" dbSave="true" dbName="Skellrus' Herald Iskios" respawnTime="24hour" respawnRandom="12hour" /> <!-- Skellrus' Herald Iskios -->
 	</spawn>
 	<spawn>
 		<npc id="25948" x="-16185" y="-80297" z="-3408" heading="0" dbSave="true" dbName="Valakas' Herald Potigia" respawnTime="24hour" respawnRandom="12hour" /> <!-- Valakas' Herald Potigia -->
@@ -1677,7 +1677,7 @@
 		<npc id="25949" x="296" y="-104472" z="-2536" heading="0" dbSave="true" dbName="Lindvior's Herald Numa" respawnTime="24hour" respawnRandom="12hour" /> <!-- Lindvior's Herald Numa -->
 	</spawn>
 	<spawn>
-		<npc id="25950" x="-2787" y="-72803" z="-3690" heading="0" dbSave="true" dbName="Fafurion's Herald Aquarion" respawnTime="24hour" respawnRandom="12hour" /> <!-- Fafurion's Herald Aquarion -->
+		<npc id="25950" x="-3675" y="-74280" z="-3704" heading="22444" dbSave="true" dbName="Fafurion's Herald Aquarion" respawnTime="24hour" respawnRandom="12hour" /> <!-- Fafurion's Herald Aquarion -->
 	</spawn>
 	<spawn>
 		<npc id="25956" x="-124702" y="51903" z="-560" heading="0" dbSave="true" dbName="Vengeful Eligos" respawnTime="24hour" respawnRandom="12hour" /> <!-- Vengeful Eligos -->
@@ -1743,7 +1743,7 @@
 		<npc id="25991" x="36040" y="61416" z="-3634" heading="0" dbSave="true" dbName="Maliss' Avatar" respawnTime="24hour" respawnRandom="12hour" /> <!-- Maliss' Avatar -->
 	</spawn>
 	<spawn>
-		<npc id="25992" x="31946" y="56184" z="-3536" heading="0" dbSave="true" dbName="Embryo Garron" respawnTime="24hour" respawnRandom="12hour" /> <!-- Embryo Garron -->
+		<npc id="25992" x="33556" y="55539" z="-3568" heading="0" dbSave="true" dbName="Embryo Garron" respawnTime="24hour" respawnRandom="12hour" /> <!-- Embryo Garron -->
 	</spawn>
 	<spawn>
 		<npc id="25993" x="30859" y="40926" z="-2992" heading="0" dbSave="true" dbName="Embryo Nigel" respawnTime="24hour" respawnRandom="12hour" /> <!-- Embryo Nigel -->
@@ -1752,7 +1752,7 @@
 		<npc id="25994" x="22536" y="62904" z="-3266" heading="0" dbSave="true" dbName="Embryo Dabos" respawnTime="24hour" respawnRandom="12hour" /> <!-- Embryo Dabos -->
 	</spawn>
 	<spawn>
-		<npc id="26000" x="-96712" y="109912" z="-3479" heading="0" dbSave="true" dbName="Amden Orc Turahot" respawnTime="24hour" respawnRandom="12hour" /> <!-- Amden Orc Turahot -->
+		<npc id="26000" x="-96212" y="111442" z="-3432" heading="6132" dbSave="true" dbName="Amden Orc Turahot" respawnTime="24hour" respawnRandom="12hour" /> <!-- Amden Orc Turahot -->
 	</spawn>
 	<spawn>
 		<npc id="26001" x="-98930" y="115921" z="-3296" heading="0" dbSave="true" dbName="Amden Orc Turation" respawnTime="24hour" respawnRandom="12hour" /> <!-- Amden Orc Turation -->
@@ -1923,10 +1923,10 @@
 		<npc id="25930" x="16086" y="-119455" z="-880" heading="7324" dbSave="true" dbName="Thesakar" respawnTime="24hour" respawnRandom="12hour" /> <!-- Thesakar -->
 	</spawn>
 	<spawn>
-		<npc id="25931" x="16037" y="-119436" z="-880" heading="38391" dbSave="true" dbName="Theor" respawnTime="24hour" respawnRandom="12hour" /> <!-- Theor -->
+		<npc id="25931" x="16318" y="-119300" z="-872" heading="40015" dbSave="true" dbName="Theor" respawnTime="24hour" respawnRandom="6hour" chaseRange="1500" /> <!-- Theor -->
 	</spawn>
 	<spawn>
-		<npc id="25932" x="-13255" y="46299" z="-3648" heading="0" dbSave="true" dbName="Transformed: Dartanion" respawnTime="24hour" respawnRandom="12hour" /> <!-- Transformed: Dartanion -->
+		<npc id="25932" x="-14170" y="44830" z="-3592" heading="55536" dbSave="true" dbName="Transformed: Dartanion" respawnTime="24hour" respawnRandom="12hour" /> <!-- Transformed: Dartanion -->
 	</spawn>
 	<spawn>
 		<npc id="25933" x="206842" y="108263" z="-2125" heading="0" dbSave="true" dbName="Garden Patrol Captain" respawnTime="24hour" respawnRandom="12hour" /> <!-- Garden Patrol Captain -->
@@ -1935,7 +1935,7 @@
 		<npc id="25937" x="-84084" y="59598" z="-2608" heading="0" dbSave="true" dbName="Spicula Negative" respawnTime="24hour" respawnRandom="12hour" /> <!-- Spicula Negative -->
 	</spawn>
 	<spawn>
-		<npc id="26137" x="191869" y="56112" z="-7626" heading="34264" dbSave="true" dbName="Mimir" respawnTime="24hour" respawnRandom="12hour" /> <!-- Mimir -->
+		<npc id="26137" x="191762" y="56414" z="-7624" heading="31900" dbSave="true" dbName="Mimir" respawnTime="12hour" chaseRange="2000" /> <!-- Mimir -->
 	</spawn>
 	<spawn>
 		<npc id="26162" x="140047" y="183193" z="-3680" heading="0" dbSave="true" dbName="Demon Worshipper Dorgon" respawnTime="24hour" respawnRandom="12hour" /> <!-- Demon Worshipper Dorgon -->

@@ -29,8 +29,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.taskmanagers.DecayTaskManager;
 
 /**
- * This class handles following admin commands: - res = resurrects target Creature
- * @version $Revision: 1.2.4.5 $ $Date: 2005/04/11 10:06:06 $
+ * This class handles the {@code res} admin command.<br>
+ * It allows administrators to resurrect a target {@code Creature}.
  */
 public class AdminRes implements IAdminCommandHandler
 {
@@ -40,6 +40,14 @@ public class AdminRes implements IAdminCommandHandler
 		"admin_res_monster"
 	};
 	
+	/**
+	 * Processes admin commands for resurrecting players or monsters.<br>
+	 * This method checks the {@code command} string to determine which action to take.<br>
+	 * It returns {@code true} if a valid command was recognized.
+	 * @param command The raw command string entered by the user.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -63,17 +71,36 @@ public class AdminRes implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all command strings handled by this class.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Processes the resurrection command for a player.<br>
+	 * This method handles the logic when an admin uses the {@code res} command.<br>
+	 * It identifies the target and triggers the resurrection process.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 */
 	private void handleRes(Player activeChar)
 	{
 		handleRes(activeChar, null);
 	}
 	
+	/**
+	 * Handles the resurrection logic for an admin command.<br>
+	 * It determines which target to resurrect based on the provided parameter.<br>
+	 * If {@code resParam} is a name, it targets that player.<br>
+	 * If {@code resParam} is a number, it resurrects all players in that radius.
+	 * @param activeChar The player who executed the command.
+	 * @param resParam The optional target name or radius value.
+	 */
 	private void handleRes(Player activeChar, String resParam)
 	{
 		WorldObject obj = activeChar.getTarget();
@@ -111,11 +138,24 @@ public class AdminRes implements IAdminCommandHandler
 		doResurrect(obj.asCreature());
 	}
 	
+	/**
+	 * This method handles the resurrection of a non-player creature.<br>
+	 * It is called when the target is not a {@code Player}.<br>
+	 * It uses an empty string for the radius parameter.
+	 * @param activeChar The {@code Player} who executes the command.
+	 */
 	private void handleNonPlayerRes(Player activeChar)
 	{
 		handleNonPlayerRes(activeChar, "");
 	}
 	
+	/**
+	 * Resurrects non-player entities based on a target or radius.<br>
+	 * If {@code radiusStr} is provided, it resurrects all {@code Creature} objects within that range.<br>
+	 * Otherwise, it attempts to resurrect the specific target object.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param radiusStr A string representing the area radius for mass resurrection.
+	 */
 	private void handleNonPlayerRes(Player activeChar, String radiusStr)
 	{
 		final WorldObject obj = activeChar.getTarget();
@@ -152,6 +192,13 @@ public class AdminRes implements IAdminCommandHandler
 		doResurrect(obj.asCreature());
 	}
 	
+	/**
+	 * Resurrects a dead {@code Creature}.<br>
+	 * Checks if the target is actually dead before proceeding.<br>
+	 * Restores experience for players or cancels decay for monsters.<br>
+	 * Calls the {@code doRevive} method on the target.
+	 * @param targetChar The {@code Creature} to be resurrected.
+	 */
 	private void doResurrect(Creature targetChar)
 	{
 		if (!targetChar.isDead())

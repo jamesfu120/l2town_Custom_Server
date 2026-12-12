@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of magic accuracy effects to a character.<br>
+ * It modifies the {@code Stat} values associated with magical precision during combat.
  * @author Sdw
  */
 public class MagicAccuracy extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code MagicAccuracy} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicAccuracy(StatSet params)
 	{
 		super(params, Stat.ACCURACY_MAGIC);

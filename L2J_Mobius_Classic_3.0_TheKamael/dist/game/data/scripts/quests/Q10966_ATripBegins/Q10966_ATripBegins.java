@@ -37,7 +37,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * A Trip Begins (10966)
- * @author RobikBobik
+ * @author RobikBobik, Mobius
  * @Notee: Based on NA server September 2019
  */
 public class Q10966_ATripBegins extends Quest
@@ -108,6 +108,11 @@ public class Q10966_ATripBegins extends Quest
 			}
 			case "30332-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.TALK_TO_BELLA));
 				htmltext = event;
@@ -115,6 +120,11 @@ public class Q10966_ATripBegins extends Quest
 			}
 			case "30256-01.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;

@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the loading and management of character style data from XML files.<br>
+ * It provides a centralized repository for mapping styles to various game entities like items and skills.
  * @author Brado, Galagard
  */
 public class CharacterStylesData implements IXmlReader
@@ -53,6 +55,11 @@ public class CharacterStylesData implements IXmlReader
 	private final ConcurrentMap<Integer, SkillHolder> _cachedKillEffectMap = new ConcurrentHashMap<>();
 	private final ConcurrentMap<Integer, Integer> _cachedArmorMap = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code CharacterStylesData}.<br>
+	 * This constructor calls the {@code load()} method.<br>
+	 * It also triggers the {@code buildCacheMaps()} method.
+	 */
 	public CharacterStylesData()
 	{
 		load();
@@ -72,6 +79,11 @@ public class CharacterStylesData implements IXmlReader
 		// }
 	}
 	
+	/**
+	 * Loads the character style data from the default XML file.<br>
+	 * This method clears existing data and parses {@code data/CharacterStylesData.xml}.<br>
+	 * It logs the total number of styles loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -79,18 +91,31 @@ public class CharacterStylesData implements IXmlReader
 		SWAP_COST_HOLDER.clear();
 		parseDatapackFile("data/CharacterStylesData.xml");
 		
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + STYLES.size() + " Character Styles.");
+		final String className = getClass().getSimpleName();
+		LOGGER.info(className + ": Loaded " + STYLES.size() + " Character Styles.");
 		for (CharacterStyleCategoryType type : STYLES.keySet())
 		{
-			LOGGER.info(getClass().getSimpleName() + ": " + type + " -> " + STYLES.get(type).size() + " styles.");
+			LOGGER.info(className + ":   " + type + " -> " + STYLES.get(type).size() + " styles.");
 		}
 	}
 	
+	/**
+	 * Loads a specific datapack from the file system.<br>
+	 * This method uses the provided {@code relativePath} to locate and parse the data.
+	 * @param relativePath The path to the datapack file.
+	 */
 	public void loadDatapack(String relativePath)
 	{
 		parseDatapackFile(relativePath);
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate character style data.<br>
+	 * This method reads categories and styles from an XML file structure.<br>
+	 * It populates internal maps with style information and costs.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -181,6 +206,14 @@ public class CharacterStylesData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Parses item costs from an XML node and adds them to a list.<br>
+	 * It looks for specific tags defined by the {@code costTag} parameter.<br>
+	 * Each found item is added as a new {@code ItemHolder} to the {@code targetList}.
+	 * @param parentNode The {@code Node} containing the cost information.
+	 * @param costTag The name of the XML tag to search for.
+	 * @param targetList The {@code List} where the parsed {@code ItemHolder} objects will be stored.
+	 */
 	private void parseCost(Node parentNode, String costTag, List<ItemHolder> targetList)
 	{
 		forEach(parentNode, costTag, costNode -> forEach(costNode, "item", itemNode ->
@@ -195,6 +228,11 @@ public class CharacterStylesData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Initializes the internal cache maps for weapon, armor, and kill effect styles.<br>
+	 * This method clears existing data and populates {@code _cachedWeaponMap}, {@code _cachedArmorMap}, and {@code _cachedKillEffectMap}.<br>
+	 * It iterates through all {@code CharacterStyleCategoryType} values to build these caches.
+	 */
 	public void buildCacheMaps()
 	{
 		_cachedWeaponMap.clear();
@@ -209,54 +247,105 @@ public class CharacterStylesData implements IXmlReader
 				final int visualId = holder.getShiftWeaponId();
 				if (visualId > 0)
 				{
-					if (type == CharacterStyleCategoryType.APPEARANCE_ARMOR) // Categoria 3
+					if (type == CharacterStyleCategoryType.APPEARANCE_ARMOR) // Category 3
 					{
 						_cachedArmorMap.put(holder.getStyleId(), visualId);
 					}
-					else if (type == CharacterStyleCategoryType.APPEARANCE_WEAPON) // Categoria 0
+					else if (type == CharacterStyleCategoryType.APPEARANCE_WEAPON) // Category 0
 					{
 						_cachedWeaponMap.put(holder.getStyleId(), visualId);
 					}
 				}
 				
-				if ((type == CharacterStyleCategoryType.KILL_EFFECT) && (holder.getSkillHolder() != null))
+				if (type == CharacterStyleCategoryType.KILL_EFFECT)
 				{
-					_cachedKillEffectMap.put(holder.getStyleId(), holder.getSkillHolder());
+					final SkillHolder skillHolder = holder.getSkillHolder();
+					if (skillHolder != null)
+					{
+						_cachedKillEffectMap.put(holder.getStyleId(), skillHolder);
+					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the visual identifier for a weapon based on a style ID.<br>
+	 * This method looks up the value in the internal cache.<br>
+	 * It returns {@code 0} if no mapping is found.
+	 * @param styleId The unique identifier of the character style.
+	 * @return The integer visual ID of the weapon, or {@code 0} if not found.
+	 */
 	public int getWeaponVisualId(int styleId)
 	{
 		return _cachedWeaponMap.getOrDefault(styleId, 0);
 	}
 	
+	/**
+	 * Retrieves the visual ID for armor associated with a specific style.<br>
+	 * This method looks up the value in the internal cache.
+	 * @param styleId The unique identifier of the character style.
+	 * @return The armor visual ID, or 0 if no mapping exists.
+	 */
 	public int getArmorVisualId(int styleId)
 	{
 		return _cachedArmorMap.getOrDefault(styleId, 0);
 	}
 	
+	/**
+	 * Retrieves the weapon style associated with a specific style ID.<br>
+	 * This method looks up the value in the internal cache.<br>
+	 * It returns {@code 0} if no matching style is found.
+	 * @param styleId The unique identifier for the character style.
+	 * @return The integer representing the weapon style or {@code 0}.
+	 */
 	public int getWeaponStyleByStyleId(int styleId)
 	{
 		return _cachedWeaponMap.getOrDefault(styleId, 0);
 	}
 	
+	/**
+	 * Retrieves the kill effect style associated with a specific ID.<br>
+	 * This method looks up the data in the internal cache.
+	 * @param styleId The unique identifier for the style.
+	 * @return The {@code SkillHolder} corresponding to the provided {@code styleId}, or {@code null} if not found.
+	 */
 	public SkillHolder getKillEffectStyleByStyleId(int styleId)
 	{
 		return _cachedKillEffectMap.get(styleId);
 	}
 	
+	/**
+	 * Retrieves the armor style ID associated with a specific style.<br>
+	 * This method looks up the value in the internal cache map.<br>
+	 * It returns {@code 0} if the style ID is not found.
+	 * @param styleId The unique identifier for the character style.
+	 * @return The armor style ID or {@code 0} if it does not exist.
+	 */
 	public int getArmorStyleByStyleId(int styleId)
 	{
 		return _cachedArmorMap.getOrDefault(styleId, 0);
 	}
 	
+	/**
+	 * Retrieves a list of styles based on the provided category.<br>
+	 * If no styles exist for the category, an empty list is returned.
+	 * @param category The {@code CharacterStyleCategoryType} to filter by.
+	 * @return A {@code List} of {@code CharacterStyleDataHolder} objects.
+	 */
 	public List<CharacterStyleDataHolder> getStylesByCategory(CharacterStyleCategoryType category)
 	{
 		return STYLES.getOrDefault(category, Collections.emptyList());
 	}
 	
+	/**
+	 * Retrieves a specific character style based on its category and unique ID.<br>
+	 * This method searches through all styles in the provided {@code category}.<br>
+	 * It returns the matching {@code CharacterStyleDataHolder} if found.
+	 * @param category The {@code CharacterStyleCategoryType} to search within.
+	 * @param styleId The unique integer identifier for the style.
+	 * @return The matching {@code CharacterStyleDataHolder} or {@code null} if no match exists.
+	 */
 	public CharacterStyleDataHolder getSpecificStyleByCategoryAndId(CharacterStyleCategoryType category, int styleId)
 	{
 		for (CharacterStyleDataHolder holder : getStylesByCategory(category))
@@ -269,11 +358,22 @@ public class CharacterStylesData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves the item used for swapping costs based on a specific category.<br>
+	 * This method looks up the {@code ItemHolder} associated with the provided {@code CharacterStyleCategoryType}.
+	 * @param category The category type to look up.
+	 * @return The {@code ItemHolder} for the given category, or {@code null} if not found.
+	 */
 	public ItemHolder getSwapCostItemByCategory(CharacterStyleCategoryType category)
 	{
 		return SWAP_COST_HOLDER.get(category);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code CharacterStylesData}.<br>
+	 * Use this method to retrieve the global data manager for character styles.
+	 * @return The single shared instance of {@code CharacterStylesData}.
+	 */
 	public static CharacterStylesData getInstance()
 	{
 		return Singleton.INSTANCE;

@@ -34,9 +34,9 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
@@ -117,6 +117,11 @@ public class Q00773_ToCalmTheFlood extends Quest
 			}
 			case "fairy_civilian_quest_q0773_05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -126,7 +131,7 @@ public class Q00773_ToCalmTheFlood extends Quest
 				{
 					if (player.getLevel() >= MIN_LEVEL)
 					{
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						giveAdena(player, 1_448_604, true);
 						addExpAndSp(player, 429526470, 429510);
 						final Quest qs749 = ScriptManager.getInstance().getScript(Q00749_TiesWithTheGuardians.class.getSimpleName());

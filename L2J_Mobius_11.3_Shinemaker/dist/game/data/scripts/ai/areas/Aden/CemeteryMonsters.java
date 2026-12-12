@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Cemetery Monsters AI
+ * This class handles the artificial intelligence for monsters located in the Aden Cemetery.<br>
+ * It defines specific behaviors and scripts for these entities to interact with players.
  * @author Gigi
  * @date 2018-07-10 - [20:17:37]
  */
@@ -93,12 +94,25 @@ public class CemeteryMonsters extends Script
 		NpcStringId.I_HEAR_HIS_MAJESTY_S_VOICE_I_HEAR_IT_EVERY_WAKING_MOMENT,
 	};
 	
+	/**
+	 * Initializes the {@code CemeteryMonsters} script.<br>
+	 * Registers the list of monsters for attack events.<br>
+	 * Sets up specific kill IDs for designated NPCs.
+	 */
 	private CemeteryMonsters()
 	{
 		addAttackId(MONSTERS);
 		addKillId(CHIEF_QUARTERMASTER, ROYAL_QUARTERMASTER, PERSONAL_MAGICIAN);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method may trigger random dialogue for the {@code Npc}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -108,6 +122,13 @@ public class CemeteryMonsters extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method may grant bonus experience or spawn new enemies.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -135,6 +156,11 @@ public class CemeteryMonsters extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code CemeteryMonsters} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CemeteryMonsters();

@@ -27,18 +27,33 @@ import org.l2jmobius.gameserver.entity.item.recipe.RecipeList;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to provide a list of items for a specific recipe.<br>
+ * It contains the data required to display the necessary components in the {@code RecipeBook}.
+ */
 public class RecipeBookItemList extends ServerPacket
 {
 	private Collection<RecipeList> _recipes;
 	private final boolean _isDwarvenCraft;
 	private final int _maxMp;
 	
+	/**
+	 * Creates a new {@code RecipeBookItemList} object.<br>
+	 * This constructor initializes the craft type and maximum mana points.
+	 * @param isDwarvenCraft The boolean value indicating if the items are for dwarven crafting.
+	 * @param maxMp The maximum amount of mana points allowed.
+	 */
 	public RecipeBookItemList(boolean isDwarvenCraft, int maxMp)
 	{
 		_isDwarvenCraft = isDwarvenCraft;
 		_maxMp = maxMp;
 	}
 	
+	/**
+	 * Adds a collection of recipes to the item list.<br>
+	 * This method sets the internal {@code _recipes} field.
+	 * @param recipeBook The collection of {@code RecipeList} objects to add.
+	 */
 	public void addRecipes(Collection<RecipeList> recipeBook)
 	{
 		_recipes = recipeBook;

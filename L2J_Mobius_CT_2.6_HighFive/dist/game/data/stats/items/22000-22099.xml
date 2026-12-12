@@ -1098,6 +1098,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="1440" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26046" level="1" /> <!-- Rune of Experience Points 10% -->
 			<skill id="26046" level="2" /> <!-- Rune of Experience Points 20% -->
@@ -1120,6 +1121,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26046" level="1" /> <!-- Rune of Experience Points 10% -->
 			<skill id="26046" level="2" /> <!-- Rune of Experience Points 20% -->
@@ -1142,6 +1144,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="20160" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26046" level="1" /> <!-- Rune of Experience Points 10% -->
 			<skill id="26046" level="2" /> <!-- Rune of Experience Points 20% -->
@@ -1164,6 +1167,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="43200" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26046" level="1" /> <!-- Rune of Experience Points 10% -->
 			<skill id="26046" level="2" /> <!-- Rune of Experience Points 20% -->
@@ -1186,6 +1190,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="1440" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26047" level="1" /> <!-- Rune of SP 10% -->
 			<skill id="26047" level="2" /> <!-- Rune of SP 20% -->
@@ -1208,6 +1213,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26047" level="1" /> <!-- Rune of SP 10% -->
 			<skill id="26047" level="2" /> <!-- Rune of SP 20% -->
@@ -1230,6 +1236,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="20160" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26047" level="1" /> <!-- Rune of SP 10% -->
 			<skill id="26047" level="2" /> <!-- Rune of SP 20% -->
@@ -1252,6 +1259,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="43200" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26047" level="1" /> <!-- Rune of SP 10% -->
 			<skill id="26047" level="2" /> <!-- Rune of SP 20% -->
@@ -1274,6 +1282,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="1440" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26048" level="1" /> <!-- Rune of Crystal Form Level 1 -->
 			<skill id="26048" level="2" /> <!-- Rune of Crystal Form Level 2 -->
@@ -1296,6 +1305,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10080" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26048" level="1" /> <!-- Rune of Crystal Form Level 1 -->
 			<skill id="26048" level="2" /> <!-- Rune of Crystal Form Level 2 -->
@@ -1318,6 +1328,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="20160" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26048" level="1" /> <!-- Rune of Crystal Form Level 1 -->
 			<skill id="26048" level="2" /> <!-- Rune of Crystal Form Level 2 -->
@@ -1340,6 +1351,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="43200" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26048" level="1" /> <!-- Rune of Crystal Form Level 1 -->
 			<skill id="26048" level="2" /> <!-- Rune of Crystal Form Level 2 -->
@@ -1362,6 +1374,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="1440" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26049" level="1" /> <!-- Rune of Feather -->
 		</skills>

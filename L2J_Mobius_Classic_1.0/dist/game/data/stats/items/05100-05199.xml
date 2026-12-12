@@ -8,6 +8,7 @@
 		<set name="price" val="10000" />
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5127" name="Dailaon Knife" type="Weapon">
 		<set name="icon" val="icon.weapon_monster_i00" />
@@ -374,6 +375,7 @@
 		<set name="weight" val="10" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="price" val="100" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5153" name="Recipe: Soulshot Compressed Package (D-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Soulshot Compressed Package (D-grade). Requires Create Item - Skill Lv. 2. The success rate is 100%. -->
@@ -388,6 +390,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5154" name="Recipe: Soulshot Compressed Package (C-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Soulshot Compressed Package (C-grade). Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -402,6 +405,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5155" name="Recipe: Soulshot Compressed Package (B-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Soulshot Compressed Package (B-grade). Requires Create Item - Skill Lv. 6. The success rate is 100%. -->
@@ -416,6 +420,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5158" name="Recipe: Spiritshot Compressed Package (D-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Spiritshot Compressed Package (D-grade). Requires Create Item - Skill Lv. 2. The success rate is 100%. -->
@@ -430,6 +435,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5159" name="Recipe: Spiritshot Compressed Package (C-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Spiritshot Compressed Package (C-grade). Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -444,6 +450,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5160" name="Recipe: Spiritshot Compressed Package (B-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Spiritshot Compressed Package (B-grade). Requires Create Item - Skill Lv. 6. The success rate is 100%. -->
@@ -458,6 +465,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5163" name="Recipe: Blessed Spiritshot Compressed Package (D-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Blessed Spiritshot Compressed Package (D-grade). Requires Create Item - Skill Lv. 2. The success rate is 100%. -->
@@ -472,6 +480,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5164" name="Recipe: Blessed Spiritshot Compressed Package (C-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Blessed Spiritshot Compressed Package (C-grade). Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -486,6 +495,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5165" name="Recipe: Blessed Spiritshot Compressed Package (B-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Blessed Spiritshot Compressed Package (B-grade). Requires Create Item - Skill Lv. 6. The success rate is 100%. -->
@@ -500,6 +510,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5192" name="Magic Rope (D-grade)" type="EtcItem">
 		<!-- Rope that has magical power. It is made by weaving strips of lizard leather together. Using this rope to tie an item will reduce its weight so that it will be easier to carry. -->
@@ -510,6 +521,7 @@
 		<set name="price" val="100" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5193" name="Magic Rope (C-grade)" type="EtcItem">
 		<!-- Rope that has magical power. It is made by weaving strips of lizard leather together. Using this rope to tie an item will reduce its weight so that it will be easier to carry. -->
@@ -520,6 +532,7 @@
 		<set name="price" val="150" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5194" name="Magic Rope (B-grade)" type="EtcItem">
 		<!-- Rope that has magical power. It is made by weaving strips of lizard leather together. Using this rope to tie an item will reduce its weight so that it will be easier to carry. -->
@@ -530,6 +543,7 @@
 		<set name="price" val="250" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5197" name="Chest Key - Grade 8" type="EtcItem">
 		<!-- Opens a level 1 treasure chest with a success rate of 60%. When opening a higher level treasure chest, the success rate will decrease. -->

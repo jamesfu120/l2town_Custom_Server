@@ -21,12 +21,23 @@ import org.l2jmobius.commons.network.packet.WritablePacket;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
+ * This is the base class for all network packets sent from the login server to the client.<br>
+ * It provides a foundation for handling communication between {@code LoginClient} and the server.
  * @author KenM
  */
 public abstract class LoginServerPacket extends WritablePacket<LoginClient>
 {
 	// public static final Logger LOGGER = Logger.getLogger(LoginServerPacket.class.getName());
 	
+	/**
+	 * This method writes the packet data to the provided buffer.<br>
+	 * It calls the internal {@code writeImpl} method to perform the operation.<br>
+	 * It returns {@code true} if the writing was successful.<br>
+	 * It returns {@code false} if an exception occurred during the process.
+	 * @param client The {@code LoginClient} receiving the packet.
+	 * @param buffer The {@code WriteBuffer} used to store the outgoing data.
+	 * @return A boolean indicating whether the write operation succeeded.
+	 */
 	@Override
 	protected boolean write(LoginClient client, WriteBuffer buffer)
 	{

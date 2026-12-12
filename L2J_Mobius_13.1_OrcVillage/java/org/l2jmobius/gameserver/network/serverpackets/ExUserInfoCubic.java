@@ -18,16 +18,24 @@ package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the transmission of extended user information for cubic data.<br>
+ * It allows the server to send specific player details to the client.
  * @author Sdw
  */
 public class ExUserInfoCubic extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExUserInfoCubic} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExUserInfoCubic(Player player)
 	{
 		_player = player;
@@ -38,8 +46,9 @@ public class ExUserInfoCubic extends ServerPacket
 	{
 		ServerPackets.EX_USER_INFO_CUBIC.writeId(this, buffer);
 		buffer.writeInt(_player.getObjectId());
-		buffer.writeShort(_player.getCubics().size());
-		_player.getCubics().keySet().forEach(buffer::writeShort);
+		final CubicList cubicList = _player.getCubicList();
+		buffer.writeShort(cubicList.size());
+		cubicList.getCubics().keySet().forEach(buffer::writeShort);
 		buffer.writeInt(_player.getAgathionId());
 	}
 }

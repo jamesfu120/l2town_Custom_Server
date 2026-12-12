@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.serverpackets.adenlab.ExAdenLabBossInfo;
 
 /**
+ * Handles administrative commands related to the Aden Laboratory.<br>
+ * This class allows administrators to manage laboratory data and interact with {@code AdenLaboratoryManager}.
  * @author SaltyMike
  */
 public class AdminAdenLab implements IAdminCommandHandler
@@ -47,6 +49,13 @@ public class AdminAdenLab implements IAdminCommandHandler
 		"admin_adenlab_reload"
 	};
 	
+	/**
+	 * Processes administrative commands related to the Aden Laboratory.<br>
+	 * This method handles reloading data, resetting player progress, and setting maximum progression.
+	 * @param command The name of the command to execute.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was recognized and processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -69,25 +78,26 @@ public class AdminAdenLab implements IAdminCommandHandler
 				return false;
 			}
 			
+			final Player targetPlayer = target.asPlayer();
 			for (Entry<Byte, Map<Integer, AdenLabHolder>> entry : AdenLaboratoryData.getInstance().getAllAdenLabData().entrySet())
 			{
 				final byte bossId = entry.getKey();
-				target.asPlayer().setAdenLabCurrentlyUnlockedPage(bossId, 1);
-				target.asPlayer().setAdenLabNormalGameOpenedCardsCount(bossId, 0);
-				target.asPlayer().getAdenLabSpecialGameStagesDrawnOptions().clear();
-				target.asPlayer().getAdenLabSpecialGameStagesConfirmedOptions().clear();
-				target.asPlayer().setAdenLabCurrentTranscendLevel(bossId, 0);
+				targetPlayer.getAdenLabProgress().setUnlockedPage(bossId, 1);
+				targetPlayer.getAdenLabProgress().setOpenedCardsCount(bossId, 0);
+				targetPlayer.getAdenLabProgress().getDrawnOptions().clear();
+				targetPlayer.getAdenLabProgress().getConfirmedOptions().clear();
+				targetPlayer.getAdenLabProgress().setTranscendLevel(bossId, 0);
 				
-				AdenLaboratoryManager.deletePlayerSkills(target.asPlayer(), bossId);
-				target.asPlayer().sendPacket(new ExAdenLabBossInfo(bossId, target.asPlayer()));
+				AdenLaboratoryManager.deletePlayerSkills(targetPlayer, bossId);
+				targetPlayer.sendPacket(new ExAdenLabBossInfo(bossId, targetPlayer));
 			}
 			
-			AdenLaboratoryManager.deletePlayerData(target.asPlayer());
-			AdenLaboratoryManager.calculateAdenLabCombatPower(target.asPlayer());
+			AdenLaboratoryManager.deletePlayerData(targetPlayer);
+			AdenLaboratoryManager.calculateAdenLabCombatPower(targetPlayer);
 			
-			target.asPlayer().getInventory().applyItemSkills();
-			target.asPlayer().getStat().recalculateStats(true);
-			PunishmentManager.handleIllegalPlayerAction(target.asPlayer(), "Your Aden Lab progression has been reset by an admin.", IllegalActionPunishmentType.KICK);
+			targetPlayer.getInventory().applyItemSkills();
+			targetPlayer.getStat().recalculateStats(true);
+			PunishmentManager.handleIllegalPlayerAction(targetPlayer, "Your Aden Lab progression has been reset by an admin.", IllegalActionPunishmentType.KICK);
 		}
 		else if (command.startsWith("admin_adenlab_setmax"))
 		{
@@ -107,28 +117,34 @@ public class AdminAdenLab implements IAdminCommandHandler
 			}
 			
 			final byte bossId = Byte.parseByte(parts[1]);
-			if ((target.asPlayer().getAdenLabCurrentlyUnlockedPage(bossId) >= 25) && (target.asPlayer().getAdenLabCurrentTranscendLevel(bossId) >= 3))
+			final Player targetPlayer = target.asPlayer();
+			if ((targetPlayer.getAdenLabProgress().getUnlockedPage(bossId) >= 25) && (targetPlayer.getAdenLabProgress().getTranscendLevel(bossId) >= 3))
 			{
 				activeChar.sendMessage("Your target's Aden Lab progression is already maxed out.");
 				return false;
 			}
 			
-			target.asPlayer().setAdenLabCurrentlyUnlockedPage(bossId, 25);
-			target.asPlayer().setAdenLabCurrentTranscendLevel(bossId, 3);
-			target.asPlayer().setAdenLabSpecialGameConfirmedOptionsBulk(AdenLaboratoryManager.getSpecialGameOptionsFromString("1,16,1,50;1,5,1,20;1,21,1,50;1,21,2,50;1,10,1,50"));
-			target.asPlayer().setAdenLabNormalGameOpenedCardsCount(bossId, 0);
+			targetPlayer.getAdenLabProgress().setUnlockedPage(bossId, 25);
+			targetPlayer.getAdenLabProgress().setTranscendLevel(bossId, 3);
+			targetPlayer.getAdenLabProgress().setConfirmedOptions(AdenLaboratoryManager.getSpecialGameOptionsFromString("1,16,1,50;1,5,1,20;1,21,1,50;1,21,2,50;1,10,1,50"));
+			targetPlayer.getAdenLabProgress().setOpenedCardsCount(bossId, 0);
 			
-			AdenLaboratoryManager.checkPlayerSkills(target.asPlayer());
-			AdenLaboratoryManager.calculateAdenLabCombatPower(target.asPlayer());
+			AdenLaboratoryManager.checkPlayerSkills(targetPlayer);
+			AdenLaboratoryManager.calculateAdenLabCombatPower(targetPlayer);
 			
-			target.asPlayer().getInventory().applyItemSkills();
-			target.asPlayer().getStat().recalculateStats(true);
-			target.asPlayer().sendPacket(new ExAdenLabBossInfo(bossId, target.asPlayer()));
+			targetPlayer.getInventory().applyItemSkills();
+			targetPlayer.getStat().recalculateStats(true);
+			targetPlayer.sendPacket(new ExAdenLabBossInfo(bossId, targetPlayer));
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

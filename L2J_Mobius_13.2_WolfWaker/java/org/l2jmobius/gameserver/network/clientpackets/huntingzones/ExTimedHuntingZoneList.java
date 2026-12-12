@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZoneList;
 
 /**
+ * This class handles the client-side packet for receiving a list of timed hunting zones.<br>
+ * It allows the game client to display active and upcoming hunting zone information.
  * @author Mobius
  */
 public class ExTimedHuntingZoneList extends ClientPacket

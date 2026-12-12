@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * Handles the event triggered when a player transfers an {@code Item} within a Clan Warehouse.<br>
+ * This class manages the logic for moving items between containers during warehouse interactions.
  * @author UnAfraid
  */
 public class OnPlayerClanWHItemTransfer implements IBaseEvent
@@ -32,6 +34,14 @@ public class OnPlayerClanWHItemTransfer implements IBaseEvent
 	private final long _count;
 	private final ItemContainer _container;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerClanWHItemTransfer} event.<br>
+	 * It stores the data for an item transfer between players in a clan warehouse.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param item The {@code Item} being moved.
+	 * @param count The amount of the {@code Item} to be transferred.
+	 * @param container The {@code ItemContainer} where the item is located or moving to.
+	 */
 	public OnPlayerClanWHItemTransfer(Player player, Item item, long count, ItemContainer container)
 	{
 		_player = player;
@@ -40,26 +50,51 @@ public class OnPlayerClanWHItemTransfer implements IBaseEvent
 		_container = container;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who initiated the item transfer.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item being transferred.
+	 * @return The {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the number of items involved in this transfer.<br>
+	 * This value represents the quantity of the {@code Item}.
+	 * @return The total count of items.
+	 */
 	public long getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the {@code ItemContainer} associated with this event.<br>
+	 * This container holds the items being transferred.
+	 * @return The {@code ItemContainer} instance.
+	 */
 	public ItemContainer getContainer()
 	{
 		return _container;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This identifies the specific action being performed.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

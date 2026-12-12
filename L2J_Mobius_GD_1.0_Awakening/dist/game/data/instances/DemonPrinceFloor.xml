@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tower of Infinitum - Demon Prince Floor -->
+<instance id="142" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
+	<time duration="30" empty="10" />
+	<misc allowPlayerSummon="false" />
+	<locations>
+		<enter type="FIXED">
+			<location x="-22208" y="277056" z="-8239" />
+		</enter>
+		<exit type="FIXED">
+			<location x="-22213" y="277138" z="-9930" />
+		</exit>
+	</locations>
+	<conditions>
+		<condition type="Party" showMessageAndHtml="true">
+			<param name="html" value="gk-noparty.htm" />
+		</condition>
+		<condition type="PartyLeader" showMessageAndHtml="true">
+			<param name="html" value="gk-noleader.htm" />
+		</condition>
+		<condition type="Level">
+			<param name="min" value="78" />
+		</condition>
+		<condition type="Distance">
+			<param name="distance" value="500" />
+		</condition>
+		<condition type="Item">
+			<param name="id" value="15515" /> <!-- Seal Breaker Lv. 5 -->
+			<param name="count" value="1" />
+			<param name="take" value="true" />
+		</condition>
+		<condition type="Reenter" />
+	</conditions>
+	<reenter apply="ON_FINISH">
+		<reset day="WEDNESDAY" hour="6" minute="30" />
+		<reset day="SATURDAY" hour="6" minute="30" />
+	</reenter>
+	<spawnlist>
+		<group>
+			<npc id="25540" x="-22199" y="278407" z="-8264" heading="0" /> <!-- Demon Prince -->
+		</group>
+	</spawnlist>
+</instance>

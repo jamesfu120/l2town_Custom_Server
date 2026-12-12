@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
 /**
+ * This class holds the configuration and metadata for {@code Olympiad} events.<br>
+ * It provides easy access to global settings such as duration, rewards, and requirements.
  * @author JIV
  */
 public class OlympiadInfo
@@ -29,6 +31,17 @@ public class OlympiadInfo
 	private final int _curPoints;
 	private final int _diffPoints;
 	
+	/**
+	 * Creates a new {@code OlympiadInfo} object.<br>
+	 * This constructor initializes all fields for an olympiad participant.
+	 * @param name The name of the player.
+	 * @param clan The name of the player's clan.
+	 * @param clanId The unique identifier for the clan.
+	 * @param classId The unique identifier for the character class.
+	 * @param dmg The damage value of the participant.
+	 * @param curPoints The current points earned by the participant.
+	 * @param diffPoints The difference in points.
+	 */
 	public OlympiadInfo(String name, String clan, int clanId, int classId, int dmg, int curPoints, int diffPoints)
 	{
 		_name = name;
@@ -41,7 +54,9 @@ public class OlympiadInfo
 	}
 	
 	/**
-	 * @return the name the player's name.
+	 * Retrieves the name of the olympiad.<br>
+	 * This method returns the {@code String} value stored in the private field.
+	 * @return The name of the olympiad.
 	 */
 	public String getName()
 	{
@@ -49,7 +64,9 @@ public class OlympiadInfo
 	}
 	
 	/**
-	 * @return the name the player's clan name.
+	 * Retrieves the name of the clan.<br>
+	 * This method returns the {@code String} value stored in the private field.
+	 * @return The name of the clan as a {@code String}.
 	 */
 	public String getClanName()
 	{
@@ -57,7 +74,9 @@ public class OlympiadInfo
 	}
 	
 	/**
-	 * @return the name the player's clan id.
+	 * Retrieves the unique identifier for the clan.<br>
+	 * This value is used to identify which clan a player belongs to.
+	 * @return The {@code int} ID of the clan.
 	 */
 	public int getClanId()
 	{
@@ -65,7 +84,9 @@ public class OlympiadInfo
 	}
 	
 	/**
-	 * @return the name the player's class id.
+	 * Retrieves the unique identifier for the class. <br>
+	 * This value is stored in the {@code _classId} field.
+	 * @return The integer ID of the class.
 	 */
 	public int getClassId()
 	{
@@ -73,7 +94,9 @@ public class OlympiadInfo
 	}
 	
 	/**
-	 * @return the name the player's damage.
+	 * Retrieves the damage value for this {@code OlympiadInfo}.<br>
+	 * This value is stored in the internal field {@code _dmg}.
+	 * @return The total damage as an {@code int}.
 	 */
 	public int getDamage()
 	{
@@ -81,7 +104,9 @@ public class OlympiadInfo
 	}
 	
 	/**
-	 * @return the name the player's current points.
+	 * Retrieves the current points for the olympiad.<br>
+	 * This value is stored in the {@code _curPoints} field.
+	 * @return The current number of points as an {@code int}.
 	 */
 	public int getCurrentPoints()
 	{
@@ -89,7 +114,9 @@ public class OlympiadInfo
 	}
 	
 	/**
-	 * @return the name the player's points difference since this match.
+	 * Retrieves the difference points for this olympiad entry.<br>
+	 * This value represents the point gap calculated during the event.
+	 * @return The current {@code int} value of difference points.
 	 */
 	public int getDiffPoints()
 	{

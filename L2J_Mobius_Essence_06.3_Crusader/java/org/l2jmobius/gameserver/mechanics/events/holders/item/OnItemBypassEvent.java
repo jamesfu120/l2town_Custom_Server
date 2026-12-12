@@ -22,6 +22,9 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when an item bypasses specific mechanics or checks.<br>
+ * It allows for the modification of behavior related to {@code Item} interactions.<br>
+ * Use this class to handle custom logic for items that should ignore standard restrictions.
  * @author UnAfraid
  */
 public class OnItemBypassEvent implements IBaseEvent
@@ -30,6 +33,14 @@ public class OnItemBypassEvent implements IBaseEvent
 	private final Player _player;
 	private final String _event;
 	
+	/**
+	 * Creates a new {@code OnItemBypassEvent} instance.<br>
+	 * This constructor initializes the event with specific data.<br>
+	 * It stores the item, the player, and the event name.
+	 * @param item The {@code Item} involved in the bypass.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param event The unique identifier for the event type.
+	 */
 	public OnItemBypassEvent(Item item, Player player, String event)
 	{
 		_item = item;
@@ -37,21 +48,41 @@ public class OnItemBypassEvent implements IBaseEvent
 		_event = event;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that triggered the bypass.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the item bypass.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the name of the specific event.<br>
+	 * This value is stored as a {@code String}.
+	 * @return The name of the event.
+	 */
 	public String getEvent()
 	{
 		return _event;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

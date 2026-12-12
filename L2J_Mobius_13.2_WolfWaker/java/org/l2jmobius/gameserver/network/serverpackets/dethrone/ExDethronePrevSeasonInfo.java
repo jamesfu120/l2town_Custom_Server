@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet provides information about the previous season's dethrone results.<br>
+ * It is used to synchronize historical conquest data with the client.
  * @author CostyKiller, Mobius
  */
 public class ExDethronePrevSeasonInfo extends ServerPacket
@@ -48,6 +50,13 @@ public class ExDethronePrevSeasonInfo extends ServerPacket
 	private int _rankPercent = 0;
 	private String _conquerorName = "";
 	
+	/**
+	 * Creates a new packet containing information about the previous season's results.<br>
+	 * This constructor calculates the player's rank and reward status based on historical data.
+	 * @param player The {@code Player} object for whom the info is being retrieved.
+	 * @param prevServerPoints The total server points from the previous season.
+	 * @param prevServerSoulOrbs The total server soul orbs from the previous season.
+	 */
 	public ExDethronePrevSeasonInfo(Player player, Long prevServerPoints, Long prevServerSoulOrbs)
 	{
 		_player = player;
@@ -124,8 +133,7 @@ public class ExDethronePrevSeasonInfo extends ServerPacket
 	{
 		ServerPackets.EX_DETHRONE_PREV_SEASON_INFO.writeId(this, buffer);
 		
-		// Previous Results
-		// Terr. Owner
+		// Previous results belong to the territory owner.
 		buffer.writeSizedString(_conquerorName); // sConquerorName
 		buffer.writeInt(_rank); // My Rank
 		buffer.writeInt(_rankPercent); // My Rank percent

@@ -1,40 +1,64 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * @author Tempy
+ * This packet is used to send quest information to a {@code Player}.<br>
+ * It allows game masters to view the current status of quests.<br>
+ * The data includes details about {@code Quest} objects and their {@code QuestState}.
+ * @author Tempy, Skache
  */
 public class GmViewQuestInfo extends ServerPacket
 {
 	private final Player _player;
+	private final List<Item> _questItems = new ArrayList<>();
 	
+	/**
+	 * This constructor initializes the {@code GmViewQuestInfo} packet.<br>
+	 * It captures the current quest data for a specific player.<br>
+	 * It also collects the quest items the player is carrying.
+	 * @param player The {@code Player} object whose quest information will be sent.
+	 */
 	public GmViewQuestInfo(Player player)
 	{
 		_player = player;
+		for (Item item : player.getInventory().getItems())
+		{
+			if (item.isQuestItem())
+			{
+				_questItems.add(item);
+			}
+		}
 	}
 	
 	@Override
@@ -43,15 +67,7 @@ public class GmViewQuestInfo extends ServerPacket
 		ServerPackets.GM_VIEW_QUEST_INFO.writeId(this, buffer);
 		buffer.writeString(_player.getName());
 		final List<Quest> questList = _player.getAllActiveQuests();
-		if (questList.isEmpty())
-		{
-			buffer.writeByte(0);
-			buffer.writeShort(0);
-			buffer.writeShort(0);
-			return;
-		}
-		
-		buffer.writeShort(questList.size()); // quest count
+		buffer.writeShort(questList.size()); // Quest count.
 		for (Quest q : questList)
 		{
 			buffer.writeInt(q.getId());
@@ -62,7 +78,17 @@ public class GmViewQuestInfo extends ServerPacket
 				continue;
 			}
 			
-			buffer.writeInt(qs.getCond()); // stage of quest progress
+			buffer.writeInt(qs.getCond()); // Stage of quest progress.
+		}
+		
+		buffer.writeShort(_questItems.size()); // Quest item count.
+		for (Item item : _questItems)
+		{
+			final ItemTemplate template = item.getTemplate();
+			buffer.writeInt(item.getObjectId());
+			buffer.writeInt(template.getDisplayId());
+			buffer.writeInt((int) item.getCount());
+			buffer.writeInt(template.getBodyPart().getMask());
 		}
 	}
 }

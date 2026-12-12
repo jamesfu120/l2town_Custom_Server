@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * This packet is sent by the client to request an action menu for a specific target.<br>
+ * It allows the player to see available interactions with a {@code WorldObject} or another entity.
  * @author Mobius
  */
 public class RequestTargetActionMenu extends ClientPacket

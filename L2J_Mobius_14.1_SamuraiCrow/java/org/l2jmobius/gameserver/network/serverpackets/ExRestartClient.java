@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify it of an upcoming server restart.<br>
+ * It allows the {@code GameClient} to prepare for a connection closure.
  * @author -Wooden-
  */
 public class ExRestartClient extends ServerPacket
 {
 	public static final ExRestartClient STATIC_PACKET = new ExRestartClient();
 	
+	/**
+	 * Private constructor for the {@code ExRestartClient} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExRestartClient.STATIC_PACKET} to access the shared instance.
+	 */
 	private ExRestartClient()
 	{
 	}

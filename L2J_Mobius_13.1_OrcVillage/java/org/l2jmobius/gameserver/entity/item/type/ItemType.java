@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.type;
 
 /**
- * Created for allow comparing different item types
+ * This interface defines the base structure for identifying and comparing different item types.<br>
+ * It allows the system to distinguish between various categories of items consistently.
  * @author DS
  */
 public interface ItemType

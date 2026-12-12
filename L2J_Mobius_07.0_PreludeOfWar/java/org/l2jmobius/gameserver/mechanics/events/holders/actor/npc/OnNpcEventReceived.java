@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when an {@code Npc} receives a specific game event.<br>
+ * It serves as a data holder for processing logic related to NPC interactions.
  * @author UnAfraid
  */
 public class OnNpcEventReceived implements IBaseEvent
@@ -31,6 +33,14 @@ public class OnNpcEventReceived implements IBaseEvent
 	private final Npc _receiver;
 	private final WorldObject _reference;
 	
+	/**
+	 * Creates a new instance of an NPC event.<br>
+	 * This constructor initializes the event with all required data.
+	 * @param eventName The name of the specific event being triggered.
+	 * @param sender The {@code Npc} that initiated the event.
+	 * @param receiver The {@code Npc} that is receiving the event.
+	 * @param reference The {@code WorldObject} associated with this event.
+	 */
 	public OnNpcEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
 		_eventName = eventName;
@@ -39,26 +49,51 @@ public class OnNpcEventReceived implements IBaseEvent
 		_reference = reference;
 	}
 	
+	/**
+	 * Retrieves the name of the event.<br>
+	 * This value is stored in the {@code _eventName} field.
+	 * @return The name of the event as a {@code String}.
+	 */
 	public String getEventName()
 	{
 		return _eventName;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} that sent this event.<br>
+	 * This method returns the sender object stored in the event holder.
+	 * @return The {@code Npc} who initiated the event.
+	 */
 	public Npc getSender()
 	{
 		return _sender;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} that received this event.<br>
+	 * This method returns the target of the event action.
+	 * @return the {@code Npc} receiver
+	 */
 	public Npc getReceiver()
 	{
 		return _receiver;
 	}
 	
+	/**
+	 * Retrieves the {@code WorldObject} associated with this event.<br>
+	 * This object serves as a reference for the event's context.
+	 * @return The {@code WorldObject} reference.
+	 */
 	public WorldObject getReference()
 	{
 		return _reference;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

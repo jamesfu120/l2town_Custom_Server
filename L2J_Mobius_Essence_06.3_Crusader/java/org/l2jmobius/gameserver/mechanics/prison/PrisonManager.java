@@ -38,6 +38,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages the prison mechanics for players within the game world.<br>
+ * This class handles player imprisonment, tracking, and related logic.<br>
+ * It interacts with {@code PrisonConfig} to apply specific rules.
  * @author Liamxroy
  */
 public class PrisonManager
@@ -46,6 +49,13 @@ public class PrisonManager
 	
 	public static final Map<Integer, Prisoner> PRISONERS = new ConcurrentHashMap<>();
 	
+	/**
+	 * Checks if a {@code Player} meets the requirements to be sent to prison.<br>
+	 * This method evaluates reputation and PK kills against configuration limits.<br>
+	 * It triggers the prisoner processing logic if conditions are met.
+	 * @param player The {@code Player} object to check for prison eligibility.
+	 * @param whileOnline A boolean indicating if the process should occur while the player is online.
+	 */
 	public static void processPK(Player player, boolean whileOnline)
 	{
 		if (player.getReputation() <= PrisonConfig.REPUTATION_FOR_ZONE_1)
@@ -75,11 +85,23 @@ public class PrisonManager
 		}
 	}
 	
+	/**
+	 * Handles the logic for placing a {@code Player} into prison.<br>
+	 * It creates a new {@code Prisoner} object and updates the player's status.<br>
+	 * If {@code whileOnline} is {@code true}, it teleports the player to the entrance.<br>
+	 * Otherwise, it sets the player's location invisibly.
+	 * @param player The {@code Player} being imprisoned.
+	 * @param zoneId The unique identifier for the prison zone.
+	 * @param sentenceTime The duration of the prison sentence in milliseconds.
+	 * @param entrance The {@code Location} where the prisoner will be placed.
+	 * @param whileOnline Determines if the action happens immediately or via location update.
+	 */
 	private static void processPrisoner(Player player, int zoneId, long sentenceTime, Location entrance, boolean whileOnline)
 	{
-		final Prisoner prisoner = new Prisoner(player.getObjectId(), zoneId, sentenceTime);
+		final int objectId = player.getObjectId();
+		final Prisoner prisoner = new Prisoner(objectId, zoneId, sentenceTime);
 		player.setPrisonerInfo(prisoner);
-		PRISONERS.put(player.getObjectId(), prisoner);
+		PRISONERS.put(objectId, prisoner);
 		if (whileOnline)
 		{
 			if (OlympiadManager.getInstance().isRegistered(player))
@@ -95,6 +117,12 @@ public class PrisonManager
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} is currently in prison.<br>
+	 * It retrieves prisoner data from the {@code PRISONERS} map or the database.<br>
+	 * If no prisoner record exists, it processes the player as a PK.
+	 * @param player The {@code Player} to check and load.
+	 */
 	public static void loadPrisoner(Player player)
 	{
 		if (player.getReputation() >= 0)
@@ -102,9 +130,10 @@ public class PrisonManager
 			return;
 		}
 		
-		if (PRISONERS.containsKey(player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if (PRISONERS.containsKey(objectId))
 		{
-			player.setPrisonerInfo(PRISONERS.get(player.getObjectId()));
+			player.setPrisonerInfo(PRISONERS.get(objectId));
 			player.setLocationInvisible(PrisonManager.getEntranceLocById(player.getPrisonerInfo().getZoneId()));
 		}
 		else if (!loadPrisonerFromDB(player))
@@ -113,13 +142,22 @@ public class PrisonManager
 		}
 	}
 	
+	/**
+	 * Loads a player's prisoner data from the database.<br>
+	 * It updates the {@code Player} object with the correct prison information.<br>
+	 * The method returns {@code true} if the data was successfully loaded.<br>
+	 * It returns {@code false} if no record was found or an error occurred.
+	 * @param player The {@code Player} whose data needs to be loaded.
+	 * @return {@code true} if successful, {@code false} otherwise.
+	 */
 	public static boolean loadPrisonerFromDB(Player player)
 	{
 		boolean output = false;
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement("SELECT * FROM prisoners WHERE charId=?"))
 		{
-			statement.setInt(1, player.getObjectId());
+			final int objectId = player.getObjectId();
+			statement.setInt(1, objectId);
 			try (ResultSet rs = statement.executeQuery())
 			{
 				if (rs.next())
@@ -127,7 +165,7 @@ public class PrisonManager
 					final Prisoner prisoner = new Prisoner(rs.getInt("charId"), rs.getInt("zoneId"), rs.getLong("sentenceTime"), rs.getLong("timeSpent"), rs.getInt("bailAmount"));
 					player.setPrisonerInfo(prisoner);
 					player.setLocationInvisible(PrisonManager.getEntranceLocById(rs.getInt("zoneId")));
-					PRISONERS.put(player.getObjectId(), prisoner);
+					PRISONERS.put(objectId, prisoner);
 					output = true;
 				}
 			}
@@ -144,14 +182,21 @@ public class PrisonManager
 		return output;
 	}
 	
+	/**
+	 * Saves the current prisoner data for a {@code Player} to the database.<br>
+	 * This method updates the record if the player is already in the {@code PRISONERS} map.<br>
+	 * It handles the insertion or update of sentence time, time spent, zone ID, and bail amount.
+	 * @param player The {@code Player} object whose data needs to be saved.
+	 */
 	public static void savePrisonerOnDB(Player player)
 	{
-		if (PRISONERS.containsKey(player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if (PRISONERS.containsKey(objectId))
 		{
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement statement = con.prepareStatement("INSERT INTO prisoners (charId,sentenceTime,timeSpent,zoneId,bailAmount) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE sentenceTime=?,timeSpent=?,zoneId=?, bailAmount=?"))
 			{
-				statement.setInt(1, player.getObjectId());
+				statement.setInt(1, objectId);
 				statement.setLong(2, player.getPrisonerInfo().getSentenceTime());
 				statement.setLong(3, player.getPrisonerInfo().getTimeSpent());
 				statement.setInt(4, player.getPrisonerInfo().getZoneId());
@@ -167,11 +212,23 @@ public class PrisonManager
 		}
 	}
 	
+	/**
+	 * Saves a {@code Prisoner} object to the internal memory map.<br>
+	 * This method uses the provided {@code playerId} as the unique key.<br>
+	 * It updates the current state of prisoners in the game session.
+	 * @param playerId The unique identifier for the player.
+	 * @param prisoner The {@code Prisoner} object to be stored.
+	 */
 	public static void savePrisonerOnVar(int playerId, Prisoner prisoner)
 	{
 		PRISONERS.put(playerId, prisoner);
 	}
 	
+	/**
+	 * Saves all current prisoner data to the database.<br>
+	 * This method clears the existing records in the {@code prisoners} table.<br>
+	 * It then inserts updated information for every entry in the {@code PRISONERS} map.
+	 */
 	public static void savePrisoners()
 	{
 		if (!PRISONERS.isEmpty())
@@ -183,10 +240,11 @@ public class PrisonManager
 				dps.executeUpdate();
 				for (Entry<Integer, Prisoner> entry : PRISONERS.entrySet())
 				{
+					final Prisoner prisoner = entry.getValue();
 					ips.setInt(1, entry.getKey());
-					ips.setLong(2, entry.getValue().getSentenceTime());
-					ips.setLong(3, entry.getValue().getTimeSpent());
-					ips.setLong(4, entry.getValue().getZoneId());
+					ips.setLong(2, prisoner.getSentenceTime());
+					ips.setLong(3, prisoner.getTimeSpent());
+					ips.setLong(4, prisoner.getZoneId());
 					ips.addBatch();
 				}
 				
@@ -199,6 +257,11 @@ public class PrisonManager
 		}
 	}
 	
+	/**
+	 * Loads all prisoner data from the database into memory.<br>
+	 * This method populates the {@code PRISONERS} map with records from the {@code prisoners} table.<br>
+	 * It handles any database errors by logging a severe error message.
+	 */
 	public static void restorePrisoners()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -217,6 +280,13 @@ public class PrisonManager
 		}
 	}
 	
+	/**
+	 * Retrieves the entrance location for a specific prison zone.<br>
+	 * This method looks up the coordinates based on the provided {@code zoneId}.<br>
+	 * It returns the default location if the ID is not recognized.
+	 * @param zoneId The unique identifier of the prison zone.
+	 * @return The {@code Location} object for the entrance.
+	 */
 	public static Location getEntranceLocById(int zoneId)
 	{
 		switch (zoneId)
@@ -236,6 +306,13 @@ public class PrisonManager
 		}
 	}
 	
+	/**
+	 * Retrieves the release location for a specific prison zone.<br>
+	 * This method looks up coordinates based on the provided {@code zoneId}.<br>
+	 * It returns a default location if the ID is not recognized.
+	 * @param zoneId The unique identifier of the prison zone.
+	 * @return The {@code Location} where prisoners are released.
+	 */
 	public static Location getReleaseLoc(int zoneId)
 	{
 		switch (zoneId)
@@ -255,6 +332,12 @@ public class PrisonManager
 		}
 	}
 	
+	/**
+	 * Retrieves the reputation points awarded for a specific zone.<br>
+	 * This value is pulled from the {@code PrisonConfig} based on the provided ID.
+	 * @param zoneId The unique identifier of the prison zone.
+	 * @return The number of reputation points received.
+	 */
 	public static int getRepPointsReceived(int zoneId)
 	{
 		switch (zoneId)

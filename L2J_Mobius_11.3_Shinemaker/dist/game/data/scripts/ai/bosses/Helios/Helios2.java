@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code Helios2} boss.<br>
+ * It handles the logic for skills, movements, and interactions during combat.
  * @author NviX
  */
 public class Helios2 extends Script
@@ -43,14 +45,27 @@ public class Helios2 extends Script
 	private static final SkillHolder HELIOS_PLASMA_PRESSURE = new SkillHolder(16614, 1);
 	private static final SkillHolder HELIOS_PLASMA_WALL = new SkillHolder(16615, 1);
 	
+	/**
+	 * Private constructor for the {@code Helios2} class.<br>
+	 * It initializes the required attack and spell IDs.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Helios2()
 	{
 		addAttackId(HELIOS);
 		addSpellFinishedId(HELIOS);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Helios2} script.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"}.<br>
+	 * If so, it calls {@code manageSkills} on the provided {@code npc}.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -63,10 +78,18 @@ public class Helios2 extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on current health and damage.<br>
+	 * It also triggers skill management for specific boss IDs.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -97,11 +120,26 @@ public class Helios2 extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method recalculates behavior based on the last attack.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt during the attack.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat data.<br>
+	 * This method recalculates aggro values and tracks the primary target.
+	 * @param attacker The {@code Creature} that dealt damage.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt by the attacker.
+	 * @param aggro The current aggro value of the target.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -124,12 +162,26 @@ public class Helios2 extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} finishes.<br>
+	 * It triggers the logic to manage skills for the boss.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted or involved.
+	 * @param skill The {@code Skill} that has just completed execution.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is eligible to cast a skill based on combat status.<br>
+	 * The method identifies the nearest valid target from quest variables.<br>
+	 * It selects a random skill and executes it if all conditions are met.
+	 * @param npc The {@code Npc} instance whose skills will be managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -180,6 +232,11 @@ public class Helios2 extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Helios2} class.<br>
+	 * It initializes a new instance of the {@code Helios2} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Helios2();

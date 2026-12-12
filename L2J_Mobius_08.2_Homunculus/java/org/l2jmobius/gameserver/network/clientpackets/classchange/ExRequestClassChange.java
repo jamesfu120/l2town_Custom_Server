@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.network.serverpackets.classchange.ExClassChangeSetAlarm;
 
 /**
+ * Handles the client request to change a character's class.<br>
+ * This packet is used when a player attempts to transition into a new {@code PlayerClass}.
  * @author Mobius
  */
 public class ExRequestClassChange extends ClientPacket

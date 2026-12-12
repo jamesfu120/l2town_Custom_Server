@@ -24,7 +24,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
@@ -66,9 +67,13 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>
-			<value level="1">75</value>
-			<value level="2">224</value>
+			<value level="1">60</value>
+			<value level="2">179</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">45</value>
+		</mpInitialConsume>
 		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
@@ -121,7 +126,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>74</mpConsume>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<soulMaxConsumeCount>1</soulMaxConsumeCount>
 		<trait>DISARM</trait>
 		<effects>
@@ -236,7 +242,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<effects>
 			<effect name="DefenceTrait">
 				<HOLD>100</HOLD>
@@ -269,7 +276,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<effects>
 			<effect name="DefenceTrait">
 				<HOLD>100</HOLD>
@@ -820,7 +828,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<effects>
 			<effect name="DamageBlock">
 				<type>BLOCK_HP</type>
@@ -1543,7 +1551,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>68</mpConsume>
+		<mpConsume>54</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -1564,7 +1573,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>68</mpConsume>
+		<mpConsume>54</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -1585,7 +1595,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>68</mpConsume>
+		<mpConsume>54</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -1606,7 +1617,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>68</mpConsume>
+		<mpConsume>54</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -2038,10 +2050,15 @@
 			<value level="3">74</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">85</value>
-			<value level="2">88</value>
-			<value level="3">92</value>
+			<value level="1">68</value>
+			<value level="2">70</value>
+			<value level="3">73</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">17</value>
+			<value level="2">18</value>
+			<value level="3">19</value>
+		</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="5991" toLevel="1" name="Presentation - Summon Tiat">

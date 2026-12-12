@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for physical evasion effects.<br>
+ * This class determines how a character avoids physical damage based on their stats.
  * @author Sdw
  */
 public class PhysicalEvasion extends AbstractConditionalHpEffect
 {
+	/**
+	 * Creates a new {@code PhysicalEvasion} effect.<br>
+	 * This constructor initializes the evasion rate based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PhysicalEvasion(StatSet params)
 	{
 		super(params, Stat.EVASION_RATE);

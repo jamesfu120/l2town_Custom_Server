@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Hunting Leto Lizardman (300)
+ */
 public class Q00300_HuntingLetoLizardman extends Quest
 {
 	// Monsters
@@ -72,7 +75,7 @@ public class Q00300_HuntingLetoLizardman extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30126-03.htm"))
+		if (event.equals("30126-03.htm") && st.isCreated() && (player.getLevel() >= 34))
 		{
 			st.startQuest();
 		}

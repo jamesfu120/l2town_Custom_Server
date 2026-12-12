@@ -195,6 +195,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39324" min="1" max="1" chance="20" /> <!-- Eternal Armor Crafting Pack -->
 			<item id="39325" min="1" max="1" chance="20" /> <!-- Eternal Armor Pack -->
@@ -212,6 +213,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17840" level="1" /> <!-- Eternal Crafting Pack -->
 		</skills>
@@ -225,6 +227,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17841" level="1" /> <!-- Eternal Completion Pack -->
 		</skills>
@@ -238,6 +241,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17842" level="1" /> <!-- +5 Eternal Pack -->
 		</skills>
@@ -251,6 +255,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17843" level="1" /> <!-- +6 Eternal Pack -->
 		</skills>
@@ -264,6 +269,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17844" level="1" /> <!-- +8 Eternal Pack -->
 		</skills>
@@ -279,6 +285,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39330" min="1" max="1" chance="20" /> <!-- Seraph Armor Crafting Pack -->
 			<item id="39331" min="1" max="1" chance="20" /> <!-- Seraph Armor Pack -->
@@ -296,6 +303,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17845" level="1" /> <!-- Seraph Crafting Pack -->
 		</skills>
@@ -309,6 +317,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17846" level="1" /> <!-- Seraph Completion Pack -->
 		</skills>
@@ -322,6 +331,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17847" level="1" /> <!-- +5 Seraph Pack -->
 		</skills>
@@ -335,6 +345,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17848" level="1" /> <!-- +6 Seraph Pack -->
 		</skills>
@@ -348,6 +359,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17849" level="1" /> <!-- +8 Seraph Pack -->
 		</skills>
@@ -363,6 +375,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39336" min="1" max="1" chance="40" /> <!-- Twilight Armor Crafting Pack -->
 			<item id="39337" min="1" max="1" chance="30" /> <!-- Twilight Armor Pack -->
@@ -380,6 +393,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17850" level="1" /> <!-- Twilight Crafting Pack -->
 		</skills>
@@ -393,6 +407,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17851" level="1" /> <!-- Twilight Completion Pack -->
 		</skills>
@@ -406,6 +421,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17852" level="1" /> <!-- +5 Twilight Pack -->
 		</skills>
@@ -419,6 +435,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17853" level="1" /> <!-- +6 Twilight Pack -->
 		</skills>
@@ -432,6 +449,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17854" level="1" /> <!-- +8 Twilight Pack -->
 		</skills>
@@ -442,6 +460,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39342" name="Crafting Ingredients Pack" type="EtcItem">
 		<!-- Can acquire 10 units of an ingredient needed for item crafting. -->
@@ -453,6 +472,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17839" level="1" /> <!-- Crafting Ingredients Pack -->
 		</skills>
@@ -466,6 +486,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17872" level="1" /> <!-- Amaranthine Pack -->
 		</skills>
@@ -479,6 +500,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17873" level="1" /> <!-- Amaranthine Crafting Pack -->
 		</skills>
@@ -492,6 +514,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17874" level="1" /> <!-- Amaranthine Completion Pack -->
 		</skills>
@@ -505,6 +528,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17875" level="1" /> <!-- +4 Amaranthine Pack -->
 		</skills>
@@ -518,6 +542,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17876" level="1" /> <!-- +5 Amaranthine Pack -->
 		</skills>
@@ -531,6 +556,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17877" level="1" /> <!-- +6 Amaranthine Pack -->
 		</skills>
@@ -544,6 +570,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17878" level="1" /> <!-- +7 Amaranthine Pack -->
 		</skills>
@@ -557,6 +584,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17879" level="1" /> <!-- +8 Amaranthine Pack -->
 		</skills>
@@ -570,6 +598,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17864" level="1" /> <!-- Specter Pack -->
 		</skills>
@@ -583,6 +612,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17865" level="1" /> <!-- Specter Crafting Pack -->
 		</skills>
@@ -596,6 +626,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17866" level="1" /> <!-- Specter Completion Pack -->
 		</skills>
@@ -609,6 +640,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17867" level="1" /> <!-- +4 Specter Pack -->
 		</skills>
@@ -622,6 +654,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17868" level="1" /> <!-- +5 Specter Pack -->
 		</skills>
@@ -635,6 +668,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17869" level="1" /> <!-- +6 Specter Pack -->
 		</skills>
@@ -648,6 +682,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17870" level="1" /> <!-- +7 Specter Pack -->
 		</skills>
@@ -661,6 +696,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17871" level="1" /> <!-- +8 Specter Pack -->
 		</skills>
@@ -674,6 +710,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17856" level="1" /> <!-- Apocalypse Pack -->
 		</skills>
@@ -686,6 +723,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17857" level="1" /> <!-- Apocalypse Crafting Pack -->
 		</skills>
@@ -698,6 +736,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17858" level="1" /> <!-- Apocalypse Completion Pack -->
 		</skills>
@@ -710,6 +749,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17859" level="1" /> <!-- +4 Apocalypse Pack -->
 		</skills>
@@ -722,6 +762,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17860" level="1" /> <!-- +5 Apocalypse Pack -->
 		</skills>
@@ -734,6 +775,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17861" level="1" /> <!-- +6 Apocalypse Pack -->
 		</skills>
@@ -746,6 +788,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17862" level="1" /> <!-- +7 Apocalypse Pack -->
 		</skills>
@@ -758,6 +801,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17863" level="1" /> <!-- +8 Apocalypse Pack -->
 		</skills>
@@ -769,6 +813,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17883" level="1" /> <!-- Daily Attendance Reward -->
 		</skills>
@@ -780,6 +825,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17884" level="1" /> <!-- Reward: Week 1 -->
 		</skills>
@@ -792,6 +838,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17885" level="1" /> <!-- Reward: Week 2 -->
 		</skills>
@@ -804,6 +851,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17886" level="1" /> <!-- Reward: Week 3 -->
 		</skills>
@@ -815,6 +863,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17887" level="1" /> <!-- Reward: Week 4 -->
 		</skills>
@@ -826,6 +875,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17855" level="1" /> <!-- Vesper Pack -->
 		</skills>
@@ -839,6 +889,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17880" level="1" /> <!-- Scroll: 1,000,000 SP -->
 		</skills>
@@ -852,6 +903,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17881" level="1" /> <!-- Scroll: 5,000,000 SP -->
 		</skills>
@@ -865,6 +917,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17882" level="1" /> <!-- Scroll: 10,000,000 SP -->
 		</skills>
@@ -875,6 +928,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39377" name="10th Anniversary Festival's Cloak Pack" type="EtcItem">
 		<!-- Dimensional Item Pack. Lineage II 10th Anniversary item. It contains 1 of 3 10th Anniversary Festival's Cloaks. Cannot be shared once opened. -->
@@ -894,6 +948,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39379" name="Formal Wear" type="Armor">
 		<!-- Formal Wear appears as a tuxedo for men and a wedding dress for women. -->
@@ -922,6 +977,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39382" name="Lv. 2 Windy CHA Dye" additionalName="CHA +2" type="EtcItem">
 		<!-- Lv. 1 Windy CHA Dye (CHA +2). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -931,6 +987,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39383" name="Lv. 3 Windy CHA Dye" additionalName="CHA +3" type="EtcItem">
 		<!-- Lv. 1 Windy CHA Dye (CHA +3). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -940,6 +997,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39384" name="Lv. 4 Windy CHA Dye" additionalName="CHA +4" type="EtcItem">
 		<!-- Lv. 1 Windy CHA Dye (CHA +4). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -949,6 +1007,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39385" name="Lv. 5 Windy CHA Dye" additionalName="CHA +5" type="EtcItem">
 		<!-- Lv. 1 Windy CHA Dye (CHA +5). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -958,6 +1017,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39386" name="Lv. 1 Windy LUC Dye" additionalName="LUC +1" type="EtcItem">
 		<!-- Lv. 1 Windy LUC Dye (LUC +1). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -967,6 +1027,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39387" name="Lv. 2 Windy LUC Dye" additionalName="LUC +2" type="EtcItem">
 		<!-- Lv. 1 Windy LUC Dye (LUC +2). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -976,6 +1037,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39388" name="Lv. 3 Windy LUC Dye" additionalName="LUC +3" type="EtcItem">
 		<!-- Lv. 1 Windy LUC Dye (LUC +3). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -985,6 +1047,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39389" name="Lv. 4 Windy LUC Dye" additionalName="LUC +4" type="EtcItem">
 		<!-- Lv. 1 Windy LUC Dye (LUC +4). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -994,6 +1057,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39390" name="Lv. 5 Windy LUC Dye" additionalName="LUC +5" type="EtcItem">
 		<!-- Lv. 1 Windy LUC Dye (LUC +5). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1003,6 +1067,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39391" name="Lv. 1 Legendary STR Dye (Charisma)" additionalName="STR +3 CHA +1" type="EtcItem">
 		<!-- Lv. 1 Legendary STR Dye (Charisma) (STR +3 CHA +1). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1012,6 +1077,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39392" name="Lv. 1 Legendary DEX Dye (Charisma)" additionalName="DEX +3 CHA +1" type="EtcItem">
 		<!-- Lv. 1 Legendary DEX Dye (Charisma) (DEX +3 CHA +1). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1021,6 +1087,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39393" name="Lv. 1 Legendary CON Dye (Charisma)" additionalName="CON +3 CHA +1" type="EtcItem">
 		<!-- Lv. 1 Legendary CON Dye (Charisma) (CON +3 CHA +1). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1030,6 +1097,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39394" name="Lv. 1 Legendary INT Dye (Charisma)" additionalName="INT +3 CHA +1" type="EtcItem">
 		<!-- Lv. 1 Legendary INT Dye (Charisma) (INT +3 CHA +1). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1039,6 +1107,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39395" name="Lv. 1 Legendary WIT Dye (Charisma)" additionalName="WIT +3 CHA +1" type="EtcItem">
 		<!-- Lv. 1 Legendary WIT Dye (Charisma) (WIT +3 CHA +1). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1048,6 +1117,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39396" name="Lv. 1 Legendary MEN Dye (Charisma)" additionalName="MEN +3 CHA +1" type="EtcItem">
 		<!-- Lv. 1 Legendary MEN Dye (Charisma) (MEN +3 CHA +1). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1056,6 +1126,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39397" name="Lv. 2 Legendary STR Dye (Charisma)" additionalName="STR +4 CHA +2" type="EtcItem">
 		<!-- Lv. 2 Legendary STR Dye (Charisma) (STR +4 CHA +2). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1065,6 +1136,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39398" name="Lv. 2 Legendary DEX Dye (Charisma)" additionalName="DEX +4 CHA +2" type="EtcItem">
 		<!-- Lv. 2 Legendary DEX Dye (Charisma) (DEX +4 CHA +2). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1074,6 +1146,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39399" name="Lv. 2 Legendary CON Dye (Charisma)" additionalName="CON +4 CHA +2" type="EtcItem">
 		<!-- Lv. 2 Legendary CON Dye (Charisma) (CON +4 CHA +2). Collect and take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. Can be used after Awakening, or 3rd Liberation. All classes. -->
@@ -1082,5 +1155,6 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

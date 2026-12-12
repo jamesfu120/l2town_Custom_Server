@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the client regarding the status of the Eternal Tower.<br>
+ * It synchronizes current progress and state information for the player.
  * @author Mobius
  */
 public class EtcStatusUpdate extends ServerPacket
@@ -34,6 +36,12 @@ public class EtcStatusUpdate extends ServerPacket
 	private final Player _player;
 	private int _mask;
 	
+	/**
+	 * Creates a new {@code EtcStatusUpdate} packet for a specific player.<br>
+	 * This constructor calculates the status mask based on the player's current state.<br>
+	 * It checks for chat restrictions, zone location, and active charms.
+	 * @param player The {@code Player} object used to determine the status mask.
+	 */
 	public EtcStatusUpdate(Player player)
 	{
 		_player = player;

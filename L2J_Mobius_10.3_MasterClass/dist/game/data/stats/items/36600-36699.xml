@@ -70,6 +70,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36605" name="Blessed Appearance Stone: Hair Accessory" type="EtcItem">
 		<!-- Required for changing a head accessory's appearance. Works for items that use the same number of head accessory slots. You need an appearance item, which remains intact after its appearance is extracted. No change in stats. Double-click to use. Note!. If you extract an appearance of a female-only accessory, you won't be able to equip it on male characters. -->
@@ -84,6 +85,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36606" name="Scroll: Modify R-grade Weapon" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of an R-grade weapon to that of a different weapon of the same grade or a lower grade. You need an appearance item, which is destroyed after its appearance is extracted. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -542,6 +544,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36631" name="Blessed Appearance Stone: Hair Accessory" additionalName="7-day" type="EtcItem">
 		<!-- Required for changing a head accessory's appearance. Works for items that use the same number of head accessory slots. You need an appearance item, which remains intact after its appearance is extracted. No change in stats. Double-click to use. Note!. If you extract an appearance of a female-only accessory, you won't be able to equip it on male characters. -->
@@ -557,6 +560,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36632" name="Emerald Weapon - One-handed Sword" type="Weapon">
 		<!-- An emerald weapon. Type: one-handed sword. An item for changing a weapon's appearance. -->
@@ -958,6 +962,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36649" name="Emerald Weapon Appearance Stone: Dagger" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a dagger to that of an Emerald dagger. 7-day. -->
@@ -973,6 +978,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36650" name="Emerald Weapon Appearance Stone: Two-handed Sword" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a two-handed sword to that of Emerald two-handed sword. 7-day. -->
@@ -988,6 +994,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36651" name="Emerald Weapon Appearance Stone: Fist Weapon" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a fist weapon to that of an Emerald fist weapon. 7-day. -->
@@ -1003,6 +1010,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36652" name="Emerald Weapon Appearance Stone: Spear" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a spear to that of an Emerald spear. 7-day. -->
@@ -1018,6 +1026,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36653" name="Emerald Weapon Appearance Stone: Bow" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a bow to that of an Emerald bow. 7-day. -->
@@ -1033,6 +1042,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36654" name="Emerald Weapon Appearance Stone: Crossbow" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a crossbow to that of an Emerald crossbow. 7-day. -->
@@ -1048,6 +1058,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36655" name="Emerald Weapon Appearance Stone: One-handed Blunt" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed blunt to that of an Emerald one-handed blunt. 7-day. -->
@@ -1063,6 +1074,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36656" name="Emerald Weapon Appearance Stone: Two-handed Blunt" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a two-handed blunt to that of an Emerald two-handed blunt. 7-day. -->
@@ -1078,6 +1090,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36657" name="Emerald Weapon Appearance Stone: One-handed Staff" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed staff to that of Emerald one-handed staff. 7-day. -->
@@ -1093,6 +1106,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36658" name="Emerald Weapon Appearance Stone: Two-handed Staff" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a two-handed staff to that of Emerald two-handed staff. 7-day. -->
@@ -1108,6 +1122,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36659" name="Emerald Weapon Appearance Stone: Dual Sword" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of dual swords to that of Emerald dual swords. 7-day. -->
@@ -1123,6 +1138,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36660" name="Emerald Weapon Appearance Stone: Dual Dagger" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of dual daggers to that of Emerald dual daggers. 7-day. -->
@@ -1138,6 +1154,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36661" name="Emerald Weapon Appearance Stone: Dual Blunt Weapon" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of dual blunt weapon to that of Emerald dual blunt weapon. 7-day. -->
@@ -1153,6 +1170,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36662" name="Emerald Weapon Appearance Stone: Shield" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a shield to that of an Emerald shield. 7-day. An appearance-modified item cannot be exchanged until it gets back to its original appearance. -->
@@ -1168,6 +1186,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36663" name="Emerald Weapon Appearance Stone: Sigil" additionalName="7-day" type="EtcItem">
 		<!-- Changes the appearance of a sigil to that of an Emerald sigil. 7-day. An appearance-modified item cannot be exchanged until it gets back to its original appearance. -->
@@ -1183,6 +1202,7 @@
 		<set name="time" val="10080" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36664" name="Anniversary Hat" type="Armor">
 		<!-- A hat for the anniversary of Lineage II. When equipped, enables emoticon skills. -->
@@ -1195,6 +1215,7 @@
 		<set name="weight" val="10" />
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hairall" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36665" name="Nerva's Temporary Prison Key" type="EtcItem">
 		<!-- Key obtained after killing monsters at Raider's Crossroads. Opens the Nerva temporary prison gate. -->
@@ -1204,6 +1225,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36666" name="Unidentified Suspicious Badge" type="EtcItem">
 		<!-- Suspicious badge from a dead monster in the Sea of Spores. Take it to Paterson's Disciple, Bacon, in the Sea of Spores to receive a reward. -->
@@ -1214,6 +1236,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36667" name="Giant's Alphabet" type="EtcItem">
 		<!-- Giant's Alphabet that Stakatos are collecting in the Sea of Spores. Take it to Paterson's Disciple, Bacon, in the Sea of Spores to receive a reward. -->
@@ -1224,6 +1247,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36668" name="Intact Stakato Shell" type="EtcItem">
 		<!-- A Stakato shell from the Swamp of Screams. Take it to Mercenary Kahman in the Swamp of Screams to get a reward. -->
@@ -1234,6 +1258,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36669" name="Intact Stakato Talon" type="EtcItem">
 		<!-- A Stakato talon from the Swamp of Screams. Take it to Mercenary Kahman in the Swamp of Screams to get a reward. -->
@@ -1244,6 +1269,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36670" name="Monster Bone" type="EtcItem">
 		<!-- Monster bone from the Forest of the Dead. Take it to the Mysterious Wizard at the Forest of the Dead to receive a reward. -->
@@ -1254,6 +1280,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36671" name="Monster Blood" type="EtcItem">
 		<!-- Monster blood from the Forest of the Dead. Take it to the Mysterious Wizard at the Forest of the Dead to receive a reward. -->
@@ -1264,6 +1291,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36672" name="Evil Eye of Darkness" type="EtcItem">
 		<!-- Mark of Daimon the White-Eyed instilled in monsters at the Wall of Argos. Take it to Giant's Minion Janitt at the Wall of Argos to receive a reward. -->
@@ -1274,6 +1302,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36673" name="Powerful Dark Malice" type="EtcItem">
 		<!-- Thought of Daimon the White-Eyed instilled in monsters at the Wall of Argos. Take it to Giant's Minion Janitt at the Wall of Argos to receive a reward. -->
@@ -1284,6 +1313,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36674" name="Varka's Badge: Soldier" type="EtcItem">
 		<!-- Badge of Silenos Soldiers at Varka Silenos Barracks. Take it to Giant's Minion Hansen at Varka Silenos Barracks to receive a reward. -->
@@ -1294,6 +1324,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36675" name="Varka's Badge: General" type="EtcItem">
 		<!-- Badge of Silenos Officers at Varka Silenos Barracks. Take it to Giant's Minion Hansen at Varka Silenos Barracks to receive a reward. -->
@@ -1304,6 +1335,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36676" name="Ketra's Badge: Soldier" type="EtcItem">
 		<!-- Badge of a Ketra Soldier. Take it to Giant's Minion Lugonnes in the Ketra Orc Outpost to get a reward. -->
@@ -1314,6 +1346,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36677" name="Ketra's Badge: General" type="EtcItem">
 		<!-- Badge of a Ketra General. Take it to Giant's Minion Lugonnes in the Ketra Orc Outpost to get a reward. -->
@@ -1324,6 +1357,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36678" name="Refugee's Necklace" type="EtcItem">
 		<!-- Refugee's Necklace. Take it to Rune Backup Trooper Falk in the Land of Chaos to receive a reward. -->
@@ -1335,6 +1369,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36679" name="Chunk of a Corpse" type="EtcItem">
 		<!-- Corpse Piece obtained after killing monsters in the Land of Chaos. Take it to Investigator Quincy in the Land of Chaos to receive a reward. -->
@@ -1346,6 +1381,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36680" name="Soul of Darkness" type="EtcItem">
 		<!-- Soul of Darkness obtained after killing monsters in the Land of Chaos. Take it to Investigator Quincy in the Land of Chaos to receive a reward. -->
@@ -1357,6 +1393,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36681" name="Curious Letter" type="EtcItem">
 		<!-- Curious Letter from Rune Captain Mathias. Take it to Flame Patrol Vice Captain Tuska near Gainak. -->
@@ -1368,6 +1405,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36682" name="Turakan's Secret Letter" type="EtcItem">
 		<!-- Turakan's Secret Letter obtained after killing monsters at Raider's Crossroads. Take it to Flame Patrol Warrior Bruener at the entrance of Raider's Crossroads. -->
@@ -1379,6 +1417,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36683" name="Broken Weapon Fragment" type="EtcItem">
 		<!-- Broken Weapon Fragment obtained after killing monsters at Raider's Crossroads. Take it to Flame Patrol Warrior Bruener at the entrance of Raider's Crossroads. -->
@@ -1390,6 +1429,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36684" name="Mark of a Thief" type="EtcItem">
 		<!-- Mark of a Thief obtained after killing monsters at Raider's Crossroads. Take it to Flame Patrol Warrior Bruener at the entrance of Raider's Crossroads to receive a reward. -->
@@ -1400,6 +1440,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36685" name="Reinforcements' Badge" type="EtcItem">
 		<!-- Reinforcements' Badge received from Flame Patrol Vice Captain Tuska. Take it to Flame Patrol Warrior Bruener at the entrance of Raider's Crossroads. -->
@@ -1411,6 +1452,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36686" name="Demon Heart" type="EtcItem">
 		<!-- Demon Heart obtained after killing a monster at Gainak. Take it to Flame Patrol Vice Captain Tuska near Gainak. -->
@@ -1421,6 +1463,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36687" name="Embryo's Suspicious Fragment" type="EtcItem">
 		<!-- Suspicious Fragment obtained after killing monsters in the Plains of the Lizardmen. Take it to Investigator Laki in the Plains of the Lizardmen to receive a reward. -->
@@ -1432,6 +1475,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36688" name="Fantasy Mushroom's Spore Sac" type="EtcItem">
 		<!-- Fantasy Mushroom's Spore obtained after collecting herbs in the Plains of the Lizardmen. Take it to Investigator Sally in the Plains of the Lizardmen to receive a reward. -->
@@ -1443,6 +1487,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36689" name="Sticky Mushroom's Spore Sac" type="EtcItem">
 		<!-- Sticky Mushroom Pouch obtained after collecting herbs in the Plains of the Lizardmen. Take it to Investigator Sally in the Plains of the Lizardmen to receive a reward. -->
@@ -1454,6 +1499,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36690" name="Vitality Leaf Pouch" type="EtcItem">
 		<!-- Vitality Leaf obtained after collecting herbs in the Plains of the Lizardmen. Take it to Investigator Sally in the Plains of the Lizardmen to receive a reward. -->
@@ -1465,6 +1511,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36691" name="Lizard Blood" type="EtcItem">
 		<!-- Vial of Tanta Blood obtained after killing monsters in the Plains of the Lizardmen. Take it to Researcher Ankumi at the Sel Mahum Training Grounds to receive a reward. -->
@@ -1476,6 +1523,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36692" name="Evidence of a Conspiracy" type="EtcItem">
 		<!-- Evidence of a Conspiracy obtained after killing monsters at the Sel Mahum Training Grounds. Take it to Investigator Roa at the Sel Mahum Training Grounds to receive a reward. -->
@@ -1487,6 +1535,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36693" name="Sel Mahum Signet" type="EtcItem">
 		<!-- Obtained for killing monsters in the Sel Mahum Training Grounds. Take it to Investigator Rua at the Sel Mahum Training Grounds to receive a reward. -->
@@ -1498,6 +1547,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36694" name="Mark of Glory" type="EtcItem">
 		<!-- Mark obtained at the siege of dimension. 14-day. -->
@@ -1506,6 +1556,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36695" name="Mark of Chaos" type="EtcItem">
 		<!-- Mark obtained at the siege of dimension. -->
@@ -1515,6 +1566,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36696" name="Faint Soul of Light" type="EtcItem">
 		<!-- Faint Soul of Light obtained after killing monsters in the Land of Chaos. Take it to Investigator Quincy in the Land of Chaos to receive a reward. -->
@@ -1526,6 +1578,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36697" name="Precious Blood Stone" type="EtcItem">
 		<!-- Precious Blood Stone obtained after killing monsters in the Plains of the Lizardmen. Take it to Researcher Ankumi at the Sel Mahum Training Grounds to receive a reward. -->
@@ -1537,6 +1590,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36698" name="Elite Mahum ID Tag" type="EtcItem">
 		<!-- Elite Mahum ID Tag obtained after killing monsters at the Sel Mahum Training Grounds. Take it to Investigator Roa at the Sel Mahum Training Grounds to receive a reward. -->
@@ -1548,6 +1602,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36699" name="Nerva's Icon" type="EtcItem">
 		<!-- Nerva's Icon obtained after killing monsters at Raider's Crossroads. Take it to Flame Patrol Warrior Bruener at the entrance of Raider's Crossroads to receive a reward. -->
@@ -1558,5 +1613,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

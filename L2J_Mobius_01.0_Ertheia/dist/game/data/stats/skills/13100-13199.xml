@@ -459,7 +459,8 @@
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>35</mpConsume>
+		<mpConsume>28</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<conditions>

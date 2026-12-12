@@ -25,8 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10831_UnbelievableSight.Q10831_UnbelievableSight;
@@ -34,7 +34,7 @@ import quests.Q10831_UnbelievableSight.Q10831_UnbelievableSight;
 /**
  * Memories of the Wind (931)
  * @URL https://l2wiki.com/Memories_of_the_Wind
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00931_MemoriesOfTheWind extends Quest
 {
@@ -44,7 +44,6 @@ public class Q00931_MemoriesOfTheWind extends Quest
 	// Monsters
 	private static final int EL_FERA = 23797;
 	private static final int EL_FLOATO = 23559;
-	private static final int ENERGY_OF_WIND = 19647;
 	private static final int KERBEROS_LAGER_N = 23550; // (night)
 	private static final int KERBEROS_LAGER = 23541;
 	private static final int KERBEROS_FORT_N = 23551; // (night)
@@ -77,7 +76,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 		addStartNpc(CYPHONA);
 		addTalkId(CYPHONA);
 		addKillId(EL_FERA, EL_FLOATO);
-		addKillId(ENERGY_OF_WIND, KERBEROS_LAGER, KERBEROS_LAGER_N, KERBEROS_FORT, KERBEROS_FORT_N, KERBEROS_NERO, KERBEROS_NERO_N, FURY_SYLPH_BARRENA, FURY_SYLPH_BARRENA_N, FURY_SYLPH_TEMPTRESS, FURY_SYLPH_TEMPTRESS_N, FURY_SYLPH_PURKA, FURY_SYLPH_PURKA_N, FURY_KERBEROS_LEGER, FURY_KERBEROS_LEGER_N, FURY_KERBEROS_NERO, FURY_KERBEROS_NERO_N);
+		addKillId(KERBEROS_LAGER, KERBEROS_LAGER_N, KERBEROS_FORT, KERBEROS_FORT_N, KERBEROS_NERO, KERBEROS_NERO_N, FURY_SYLPH_BARRENA, FURY_SYLPH_BARRENA_N, FURY_SYLPH_TEMPTRESS, FURY_SYLPH_TEMPTRESS_N, FURY_SYLPH_PURKA, FURY_SYLPH_PURKA_N, FURY_KERBEROS_LEGER, FURY_KERBEROS_LEGER_N, FURY_KERBEROS_NERO, FURY_KERBEROS_NERO_N);
 		registerQuestItems(MEMORIES_OF_THE_WIND);
 		addCondMinLevel(MIN_LEVEL, "34055-00.htm");
 		addCondCompletedQuest(Q10831_UnbelievableSight.class.getSimpleName(), "34055-00.htm");
@@ -108,6 +107,11 @@ public class Q00931_MemoriesOfTheWind extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if (player.getFactionLevel(Faction.UNWORLDLY_VISITORS) >= 3)
 				{
@@ -131,12 +135,22 @@ public class Q00931_MemoriesOfTheWind extends Quest
 			}
 			case "34055-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34055-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
@@ -148,7 +162,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 				{
 					case 4:
 					{
-						if ((getQuestItemsCount(player, MEMORIES_OF_THE_WIND) == 12) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MEMORIES_OF_THE_WIND) >= 12) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -165,7 +179,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 							
 							addExpAndSp(player, 22_221_427_950L, 22_221_360);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -176,7 +190,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 					}
 					case 5:
 					{
-						if ((getQuestItemsCount(player, MEMORIES_OF_THE_WIND) == 24) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MEMORIES_OF_THE_WIND) >= 24) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -193,7 +207,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 							
 							addExpAndSp(player, 44_442_855_900L, 44_442_720);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -260,7 +274,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{
@@ -299,23 +313,9 @@ public class Q00931_MemoriesOfTheWind extends Quest
 				case FURY_KERBEROS_LEGER_N:
 				case FURY_KERBEROS_NERO_N:
 				{
-					if (getRandom(100) < 50)
-					{
-						final Npc mob = addSpawn(ENERGY_OF_WIND, npc.getX(), npc.getY(), npc.getZ(), 0, true, 120000);
-						addAttackPlayerDesire(mob, killer, 5);
-					}
-					else if (getRandom(100) < 25)
+					if (getRandom(100) < 25)
 					{
 						final Npc mob = addSpawn(EL_FERA, npc.getX(), npc.getY(), npc.getZ(), 0, true, 120000);
-						addAttackPlayerDesire(mob, killer, 5);
-					}
-					break;
-				}
-				case ENERGY_OF_WIND:
-				{
-					if (getRandom(100) < 50)
-					{
-						final Npc mob = addSpawn(EL_FLOATO, npc.getX(), npc.getY(), npc.getZ(), 0, true, 120000);
 						addAttackPlayerDesire(mob, killer, 5);
 					}
 					break;

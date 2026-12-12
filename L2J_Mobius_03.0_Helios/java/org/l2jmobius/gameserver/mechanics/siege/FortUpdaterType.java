@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.siege;
 
+/**
+ * Defines the types of updates available for fort mechanics.<br>
+ * This enum is used to categorize different ways a fort can be modified or updated during siege events.
+ */
 public enum FortUpdaterType
 {
 	MAX_OWN_TIME, // Gives fort back to NPC clan.

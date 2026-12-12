@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.olympiad.CompetitionType;
 import org.l2jmobius.gameserver.mechanics.olympiad.Participant;
 
 /**
+ * This class holds the data for an olympiad match result event.<br>
+ * It is triggered when a competition concludes to provide information about the winners and participants.
  * @author UnAfraid
  */
 public class OnOlympiadMatchResult implements IBaseEvent
@@ -30,6 +32,14 @@ public class OnOlympiadMatchResult implements IBaseEvent
 	private final Participant _loser;
 	private final CompetitionType _type;
 	
+	/**
+	 * Creates a new {@code OnOlympiadMatchResult} object.<br>
+	 * This constructor stores the results of an olympiad match.<br>
+	 * It records who won, who lost, and the type of competition.
+	 * @param winner The {@code Participant} who won the match.
+	 * @param looser The {@code Participant} who lost the match.
+	 * @param type The {@code CompetitionType} of the olympiad.
+	 */
 	public OnOlympiadMatchResult(Participant winner, Participant looser, CompetitionType type)
 	{
 		_winner = winner;
@@ -37,21 +47,41 @@ public class OnOlympiadMatchResult implements IBaseEvent
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the winner of the olympiad match.<br>
+	 * This method returns the {@code Participant} who won the competition.
+	 * @return the winning {@code Participant} object.
+	 */
 	public Participant getWinner()
 	{
 		return _winner;
 	}
 	
+	/**
+	 * Retrieves the participant who lost the olympiad match.<br>
+	 * This method returns the {@code Participant} object associated with the losing side.
+	 * @return The {@code Participant} who lost the match.
+	 */
 	public Participant getLoser()
 	{
 		return _loser;
 	}
 	
+	/**
+	 * Retrieves the type of competition for this match result.<br>
+	 * This method returns the {@code CompetitionType} associated with the event.
+	 * @return the {@code CompetitionType} of the match.
+	 */
 	public CompetitionType getCompetitionType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this result.
+	 */
 	@Override
 	public EventType getType()
 	{

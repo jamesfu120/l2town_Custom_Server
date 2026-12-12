@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.npc;
 
 /**
+ * Defines the different types of artificial intelligence behaviors for {@code NPC} entities.<br>
+ * This enumeration determines how an actor reacts to its environment and other players.
  * @author Zoey76
  */
 public enum AIType

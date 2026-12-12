@@ -20,9 +20,9 @@
  */
 package ai.others.BalthusKnights.Helper.TartiFriend;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.Location;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
@@ -41,7 +41,8 @@ import instances.BalthusKnights.AntharasNest;
 import quests.Q10555_ChargeAtAntharas.Q10555_ChargeAtAntharas;
 
 /**
- * Tarti Friend AI
+ * This class handles the artificial intelligence for the {@code TartiFriend} NPC.<br>
+ * It manages behaviors and interactions for this specific entity within the game world.
  * @author Kazumi
  */
 public final class TartiFriend extends Script
@@ -68,6 +69,10 @@ public final class TartiFriend extends Script
 	private static boolean _firstAttacked;
 	private static boolean _firstAntharasTalk;
 	
+	/**
+	 * Initializes the {@code TartiFriend} script.<br>
+	 * Registers the required IDs for talking, spawning, and killing events.
+	 */
 	public TartiFriend()
 	{
 		addFirstTalkId(TARTI_FRIEND);
@@ -75,12 +80,25 @@ public final class TartiFriend extends Script
 		addKillId(GEM_DRAGON_ANTHARAS);
 	}
 	
+	/**
+	 * Handles the dialogue when a player speaks to the NPC for the first time.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} containing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "tarti_friend_tu001.htm";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors and timers based on the NPC ID.<br>
+	 * It handles logic for both the Tarti Friend and Antharas entities.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -90,50 +108,36 @@ public final class TartiFriend extends Script
 		{
 			case TARTI_FRIEND:
 			{
-				ThreadPool.schedule(() ->
-				{
-					final StatSet npcVars = npc.getVariables();
-					npc.setInvul(true);
-					_firstAttacked = true;
-					if (instance.getTemplateId() == 271)
-					{
-						_firstAntharasTalk = true;
-					}
-					
-					getTimers().addTimer("p_CheckTimer", p_CheckInterval, npc, null);
-					if ((instance.getTemplateId() == 269) || (instance.getTemplateId() == 270))
-					{
-						getTimers().addTimer("p_TalkTimer", p_TalkInterval, npc, null);
-					}
-					
-					final Player player = instance.getFirstPlayer();
-					if (player != null)
-					{
-						npcVars.set("PLAYER_OBJECT", player);
-					}
-					
-				}, 3000); // 3 Sec
+				// Three seconds after spawn before the Tarti friend starts its timers.
+				startScriptTimer("TARTI_SETUP", 3000, npc);
 				break;
 			}
 			case ANTHARAS:
 			{
 				final Npc tarti = instance.getNpc(TARTI_FRIEND);
-				getTimers().cancelTimer("p_CheckTimer", tarti, null);
-				getTimers().addTimer("p_CheckAntharasTimer", p_CheckFirstAntharasInterval, tarti, null);
+				cancelScriptTimer("p_CheckTimer", tarti);
+				startScriptTimer("p_CheckAntharasTimer", p_CheckFirstAntharasInterval, tarti);
 				break;
 			}
 			case ANTHARAS_TRANSFORM:
 			{
 				final Npc tarti = instance.getNpc(TARTI_FRIEND);
-				getTimers().cancelTimer("p_CheckAntharasTimer", tarti, null);
-				getTimers().addTimer("p_CheckTransTimer", p_CheckFirstTransInterval, tarti, null);
+				cancelScriptTimer("p_CheckAntharasTimer", tarti);
+				startScriptTimer("p_CheckTransTimer", p_CheckFirstTransInterval, tarti);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC. <br>
+	 * It manages movement logic, dialogue triggers, and combat behaviors based on specific event strings.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that triggered the timer.
+	 * @param player The {@code Player} instance involved in the interaction, if any.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		Instance instance = npc.getInstanceWorld();
 		if ((instance != null) && event.equals("p_CheckTimer"))
@@ -142,7 +146,7 @@ public final class TartiFriend extends Script
 			{
 				if (!npc.isDead() && !npc.isDecayed())
 				{
-					getTimers().addTimer("p_CheckTimer", p_CheckInterval, npc, null);
+					startScriptTimer("p_CheckTimer", p_CheckInterval, npc);
 					final StatSet npcVars = npc.getVariables();
 					final Player target = npcVars.getObject("PLAYER_OBJECT", Player.class);
 					if (target != null)
@@ -173,7 +177,7 @@ public final class TartiFriend extends Script
 			{
 				if (!npc.isDead() && !npc.isDecayed())
 				{
-					getTimers().addTimer("p_TalkTimer", p_TalkInterval, npc, null);
+					startScriptTimer("p_TalkTimer", p_TalkInterval, npc);
 					switch (instance.getTemplateId())
 					{
 						case 269:
@@ -230,7 +234,7 @@ public final class TartiFriend extends Script
 			{
 				if (!npc.isDead() && !npc.isDecayed())
 				{
-					getTimers().addTimer("p_CheckAntharasTimer", p_CheckAntharasInterval, npc, null);
+					startScriptTimer("p_CheckAntharasTimer", p_CheckAntharasInterval, npc);
 					final Npc antharas = instance.getNpc(ANTHARAS);
 					if (antharas != null)
 					{
@@ -248,7 +252,7 @@ public final class TartiFriend extends Script
 			{
 				if (!npc.isDead() && !npc.isDecayed())
 				{
-					getTimers().addTimer("p_CheckTransTimer", p_CheckTransInterval, npc, null);
+					startScriptTimer("p_CheckTransTimer", p_CheckTransInterval, npc);
 					if (_firstAntharasTalk)
 					{
 						instance.broadcastPacket(new PlaySound(3, "Npcdialog1.tarti_ep50_battle_7", 0, 0, 0, 0, 0));
@@ -267,8 +271,37 @@ public final class TartiFriend extends Script
 				}
 			}
 		}
+		else if ((instance != null) && event.equals("TARTI_SETUP"))
+		{
+			final StatSet npcVars = npc.getVariables();
+			npc.setInvul(true);
+			_firstAttacked = true;
+			final int templateId = instance.getTemplateId();
+			if (templateId == 271)
+			{
+				_firstAntharasTalk = true;
+			}
+			
+			startScriptTimer("p_CheckTimer", p_CheckInterval, npc);
+			if ((templateId == 269) || (templateId == 270))
+			{
+				startScriptTimer("p_TalkTimer", p_TalkInterval, npc);
+			}
+			
+			final Player firstPlayer = instance.getFirstPlayer();
+			if (firstPlayer != null)
+			{
+				npcVars.set("PLAYER_OBJECT", firstPlayer);
+			}
+		}
 	}
 	
+	/**
+	 * Handles logic when a creature receives damage.<br>
+	 * This method checks if the attacker is a {@code Player}.<br>
+	 * It triggers specific behaviors for the Tarti friend based on the instance template ID.
+	 * @param event The {@code OnCreatureDamageReceived} event containing target and attacker details.
+	 */
 	public void onCreatureDamageReceived(OnCreatureDamageReceived event)
 	{
 		final Npc npc = event.getTarget().asNpc();
@@ -298,9 +331,10 @@ public final class TartiFriend extends Script
 					{
 						tarti.setTarget(npc);
 						tarti.setRunning();
-						if (tarti.getTarget() != null)
+						final WorldObject tartiTarget = tarti.getTarget();
+						if (tartiTarget != null)
 						{
-							addMoveToDesire(tarti, tarti.getTarget().getLocation(), 23);
+							addMoveToDesire(tarti, tartiTarget.getLocation(), 23);
 						}
 						
 						addSkillCastDesire(tarti, npc, HydroAttackSkill, 10000);
@@ -318,6 +352,13 @@ public final class TartiFriend extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * This method checks if the killed entity was a specific boss and updates quest states.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -335,6 +376,11 @@ public final class TartiFriend extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code TartiFriend} class.<br>
+	 * It initializes a new instance of the {@code TartiFriend} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TartiFriend();

@@ -31,12 +31,20 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of various effects triggered by a {@code Skill}.<br>
+ * It processes and executes the mechanics associated with specific skill instances.<br>
+ * Use this class to manage how skills interact with {@code Creature} entities.
  * @author Mobius
  */
 public class ApplySkillEffects extends AbstractEffect
 {
 	private final List<SkillHolder> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new effect that applies specific skills.<br>
+	 * It parses skill data from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the skill strings.
+	 */
 	public ApplySkillEffects(StatSet params)
 	{
 		final String skills = params.getString("skills", null);
@@ -49,12 +57,25 @@ public class ApplySkillEffects extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies all skills associated with this effect immediately.<br>
+	 * This method iterates through the internal skill list and triggers their effects.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

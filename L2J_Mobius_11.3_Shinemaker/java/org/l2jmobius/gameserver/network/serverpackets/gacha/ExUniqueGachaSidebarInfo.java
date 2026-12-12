@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet sends information regarding the sidebar of the Exclusive Unique Gacha.<br>
+ * It provides the client with necessary data to display the gacha interface correctly.
+ */
 public class ExUniqueGachaSidebarInfo extends ServerPacket
 {
 	@Override

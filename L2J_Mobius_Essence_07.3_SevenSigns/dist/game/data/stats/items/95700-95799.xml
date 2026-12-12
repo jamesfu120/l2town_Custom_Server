@@ -1658,7 +1658,7 @@
 		<!-- NC Dinos Shortstop Cap. <Effect>. All stats +1. <font color=eeaa22>Equipped in the left head accessory slot.</font>. <font color=ff6666>Cannot be enchanted or augmented.</font> -->
 		<set name="icon" val="icon.ev_dinos_baseball_cap" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />

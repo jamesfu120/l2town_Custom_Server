@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeShowInfoUpdate;
 
 /**
+ * This packet is sent by the client to announce a change in the pledge information.<br>
+ * It triggers an update for other players to synchronize the current pledge status.
  * @author Atronic
  */
 public class RequestExPledgeAnnounceSet extends ClientPacket

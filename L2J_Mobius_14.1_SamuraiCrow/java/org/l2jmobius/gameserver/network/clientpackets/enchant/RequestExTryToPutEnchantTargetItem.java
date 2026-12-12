@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ExChangedEn
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ExChangedEnchantTargetItemProbList.EnchantProbInfo;
 
 /**
+ * Handles the client request to attempt placing an item into an enchantment target.<br>
+ * This packet is used when a player tries to interact with an enchantment system to set the base item.
  * @author KenM
  */
 public class RequestExTryToPutEnchantTargetItem extends ClientPacket
@@ -95,7 +97,8 @@ public class RequestExTryToPutEnchantTargetItem extends ClientPacket
 		}
 		
 		request.setEnchantingItem(_objectId);
-		request.setEnchantLevel(item.getEnchantLevel());
+		final int enchantLevel = item.getEnchantLevel();
+		request.setEnchantLevel(enchantLevel);
 		
 		request.setTimestamp(System.currentTimeMillis());
 		player.sendPacket(new ExPutEnchantTargetItemResult(_objectId));
@@ -114,7 +117,7 @@ public class RequestExTryToPutEnchantTargetItem extends ClientPacket
 				if ((pendingGroupId == groupId) && ((pendingOptionIndex == EnchantChallengePointData.OPTION_PROB_INC1) || (pendingOptionIndex == EnchantChallengePointData.OPTION_PROB_INC2)))
 				{
 					final EnchantChallengePointsOptionInfo optionInfo = EnchantChallengePointData.getInstance().getOptionInfo(pendingGroupId, pendingOptionIndex);
-					if ((optionInfo != null) && (item.getEnchantLevel() >= optionInfo.minEnchant()) && (item.getEnchantLevel() <= optionInfo.maxEnchant()))
+					if ((optionInfo != null) && (enchantLevel >= optionInfo.minEnchant()) && (enchantLevel <= optionInfo.maxEnchant()))
 					{
 						challengePointsChance = optionInfo.chance();
 						player.getChallengeInfo().setChallengePointsPendingRecharge(-1, -1);

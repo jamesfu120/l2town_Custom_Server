@@ -26,13 +26,17 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.item.type.ActionType;
+import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.EnchantResult;
 
 /**
- * @version $Revision: 1.3.2.1.2.5 $ $Date: 2005/03/29 23:15:33 $
+ * Handles the client request to give an {@code Item} to a {@code Pet}.<br>
+ * This packet processes the transfer of items from the player's inventory to their pet.<br>
+ * It validates the action and updates the relevant inventories accordingly.
  */
 public class RequestGiveItemToPet extends ClientPacket
 {
@@ -87,13 +91,22 @@ public class RequestGiveItemToPet extends ClientPacket
 			return;
 		}
 		
-		if (_amount > item.getCount())
+		final long itemCount = item.getCount();
+		if (_amount > itemCount)
 		{
-			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to give item with oid " + _objectId + " to pet but has invalid count " + _amount + " item count: " + item.getCount(), GeneralConfig.DEFAULT_PUNISH);
+			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to give item with oid " + _objectId + " to pet but has invalid count " + _amount + " item count: " + itemCount, GeneralConfig.DEFAULT_PUNISH);
 			return;
 		}
 		
 		if (item.isHeroItem() || !item.isDropable() || !item.isDestroyable() || !item.isTradeable())
+		{
+			player.sendPacket(SystemMessageId.ITEM_NOT_AVAILABLE_FOR_PETS);
+			return;
+		}
+		
+		// Pets cannot carry arrows or shots of any kind.
+		final ActionType action = item.getTemplate().getDefaultAction();
+		if ((item.getItemType() == EtcItemType.ARROW) || (action == ActionType.SOULSHOT) || (action == ActionType.SPIRITSHOT) || (action == ActionType.SUMMON_SOULSHOT) || (action == ActionType.SUMMON_SPIRITSHOT) || (action == ActionType.FISHINGSHOT))
 		{
 			player.sendPacket(SystemMessageId.ITEM_NOT_AVAILABLE_FOR_PETS);
 			return;

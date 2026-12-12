@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
- * Shortcut type enumerated.
+ * Defines the different types of shortcuts available to a player.<br>
+ * This enumeration is used to categorize various shortcut actions within the game.
  * @author Zoey76
  */
 public enum ShortcutType

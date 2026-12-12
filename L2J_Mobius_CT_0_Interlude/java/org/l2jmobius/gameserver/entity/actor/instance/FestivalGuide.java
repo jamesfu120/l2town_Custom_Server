@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Festival of Darkness Guide (Seven Signs)
+ * This class represents the Festival of Darkness Guide NPC for the Seven Signs event.<br>
+ * It provides information and guidance to players regarding the festival mechanics.
  * @author Tempy
  */
 public class FestivalGuide extends Npc
@@ -39,8 +40,10 @@ public class FestivalGuide extends Npc
 	private final int _redStonesNeeded;
 	
 	/**
-	 * Creates a festival guide.
-	 * @param template the festival guide NPC template
+	 * Creates a new instance of the festival guide.<br>
+	 * This constructor initializes the NPC with specific festival data based on its ID.<br>
+	 * It sets the required stone counts and festival types for different levels.
+	 * @param template The {@code NpcTemplate} used to create this guide.
 	 */
 	public FestivalGuide(NpcTemplate template)
 	{
@@ -156,20 +159,38 @@ public class FestivalGuide extends Npc
 				_blueStonesNeeded = 0;
 				_greenStonesNeeded = 0;
 				_redStonesNeeded = 0;
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the type of festival associated with this guide.<br>
+	 * This value identifies which specific event is currently active.
+	 * @return the {@code int} representing the festival type.
+	 */
 	public int getFestivalType()
 	{
 		return _festivalType;
 	}
 	
+	/**
+	 * Retrieves the oracle value for the current festival.<br>
+	 * This value is used to determine specific festival mechanics.
+	 * @return the {@code int} value of the festival oracle.
+	 */
 	public int getFestivalOracle()
 	{
 		return _festivalOracle;
 	}
 	
+	/**
+	 * Retrieves the required number of stones for a specific type.<br>
+	 * This method checks the {@code stoneType} against known IDs.<br>
+	 * It returns the count needed for blue, green, or red stones.
+	 * @param stoneType The unique ID representing the type of stone to check.
+	 * @return The number of stones required, or -1 if the type is unknown.
+	 */
 	public int getStoneCount(int stoneType)
 	{
 		switch (stoneType)
@@ -193,6 +214,16 @@ public class FestivalGuide extends Npc
 		}
 	}
 	
+	/**
+	 * Displays an HTML chat window to a specific {@code Player}.<br>
+	 * The method constructs a filename based on the provided parameters.<br>
+	 * It replaces placeholders in the HTML with dynamic festival data.<br>
+	 * Finally, it sends the message and an {@code ActionFailed} packet to the player.
+	 * @param player The {@code Player} who will receive the chat window.
+	 * @param value An integer used to determine the specific HTML file and content.
+	 * @param suffix A string appended to the value for filename construction.
+	 * @param isDescription A boolean that determines if a description or festival file should be loaded.
+	 */
 	public void showChatWindow(Player player, int value, String suffix, boolean isDescription)
 	{
 		String filename = SevenSigns.SEVEN_SIGNS_HTML_PATH + "festival/";
@@ -200,9 +231,10 @@ public class FestivalGuide extends Npc
 		filename += (suffix != null) ? value + suffix + ".htm" : value + ".htm";
 		
 		// Send a Server->Client NpcHtmlMessage containing the text of the Npc to the Player
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		html.replace("%festivalType%", SevenSignsFestival.getFestivalName(_festivalType));
 		html.replace("%cycleMins%", String.valueOf(SevenSignsFestival.getInstance().getMinsToNextCycle()));
 		if (!isDescription && "2b".equals(value + suffix))
@@ -235,6 +267,12 @@ public class FestivalGuide extends Npc
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 	
+	/**
+	 * Generates an HTML table for the festival statistics.<br>
+	 * This method calculates scores and determines winners for each festival type.<br>
+	 * It retrieves data from {@code SevenSignsFestival}.
+	 * @return a {@code String} containing the formatted HTML table.
+	 */
 	private static String getStatsTable()
 	{
 		final StringBuilder tableHtml = new StringBuilder(1000);
@@ -261,6 +299,12 @@ public class FestivalGuide extends Npc
 		return tableHtml.toString();
 	}
 	
+	/**
+	 * Generates an HTML table of the current festival bonuses.<br>
+	 * It retrieves scores for each level range from {@code SevenSignsFestival}.<br>
+	 * The result is formatted as a string of table rows.
+	 * @return A {@code String} containing the HTML table.
+	 */
 	private static String getBonusTable()
 	{
 		final StringBuilder tableHtml = new StringBuilder(500);

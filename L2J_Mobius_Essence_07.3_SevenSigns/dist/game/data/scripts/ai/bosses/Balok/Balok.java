@@ -25,10 +25,8 @@ import java.util.HashSet;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.atomic.AtomicReference;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.data.xml.SpawnData;
@@ -62,6 +60,8 @@ import org.l2jmobius.gameserver.network.serverpackets.balok.BalrogWarBossInfo;
 import org.l2jmobius.gameserver.network.serverpackets.balok.BalrogWarHud;
 
 /**
+ * This class handles the artificial intelligence and logic for the {@code Balok} boss.<br>
+ * It manages combat behaviors, special mechanics, and interactions with players during the encounter.
  * @author Serenitty
  */
 public class Balok extends Script
@@ -143,15 +143,21 @@ public class Balok extends Script
 	private boolean _midBossFirstSpawn = false;
 	private boolean _midBossSecondSpawn = false;
 	private int _firstKillBalokId = 0;
-	ScheduledFuture<?> _rewardTask;
 	
+	/**
+	 * Initializes the {@code Balok} event manager.<br>
+	 * Registers required kill IDs and zone transitions.<br>
+	 * Calculates the next scheduled start time based on configuration.<br>
+	 * Schedules the recurring event to run every 24 hours.
+	 */
 	private Balok()
 	{
 		addKillId(VIRA, KESMA, PRAIS, HEEDER, HEARAK);
 		addKillId(FINAL_BOSSES);
 		addKillId(NORMAL_MOBS);
-		addExitZoneId(BALOK_BATTLE_ZONE.getId());
-		addEnterZoneId(BALOK_BATTLE_ZONE.getId());
+		final int BALOK_BATTLE_ZONEId = BALOK_BATTLE_ZONE.getId();
+		addExitZoneId(BALOK_BATTLE_ZONEId);
+		addEnterZoneId(BALOK_BATTLE_ZONEId);
 		
 		final long currentTime = System.currentTimeMillis();
 		final Calendar startTime = Calendar.getInstance();
@@ -163,9 +169,54 @@ public class Balok extends Script
 			startTime.add(Calendar.DAY_OF_YEAR, 1);
 		}
 		
-		ThreadPool.scheduleAtFixedRate(this::startEvent, startTime.getTimeInMillis() - currentTime, 86400000); // 86400000 = 1 day
+		// Repeat the event every day.
+		startScriptTimer("START_EVENT", startTime.getTimeInMillis() - currentTime, 86400000);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "START_EVENT":
+			{
+				startEvent();
+				break;
+			}
+			case "PREPARATION_10_MIN":
+			{
+				inPreparation10();
+				break;
+			}
+			case "PREPARATION_SOON":
+			{
+				inPreparationSoon();
+				break;
+			}
+			case "START_SPAWN_MOBS":
+			{
+				startSpawnMobs();
+				break;
+			}
+			case "FINISH_AND_REWARD":
+			{
+				finishAndReward();
+				break;
+			}
+			case "TOP_RANKING_REWARD_FINISH":
+			{
+				topRankingRewardFinish();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Initializes the event state and starts the preparation phase.<br>
+	 * Sets the remaining time using {@code PREPARATION_TIME}.<br>
+	 * Updates the global status and stage via {@code BattleWithBalokManager}.<br>
+	 * Sets the progress to {@code true} and calls {@code inPreparation}.
+	 */
 	private void startEvent()
 	{
 		GlobalVariablesManager.getInstance().set(GlobalVariablesManager.BALOK_REMAIN_TIME, System.currentTimeMillis() + PREPARATION_TIME);
@@ -175,27 +226,52 @@ public class Balok extends Script
 		inPreparation();
 	}
 	
+	/**
+	 * Sets the event status to {@code 1}.<br>
+	 * Broadcasts a new {@code BalrogWarHud} to all online players.<br>
+	 * Sends a system message notifying players that the battle starts in 20 minutes.<br>
+	 * Schedules the {@code inPreparation10} method to run after 600,000 milliseconds.
+	 */
 	private void inPreparation()
 	{
 		setStatus(1);
 		World.broadcastToAllOnlinePlayers(new BalrogWarHud(_status, 0));
 		World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.BATTLE_WITH_BALOK_STARTS_IN_20_MIN));
-		ThreadPool.schedule(this::inPreparation10, 600000); // 10 minutes
+		// Ten minutes before the next preparation stage.
+		startScriptTimer("PREPARATION_10_MIN", 600000);
 	}
 	
+	/**
+	 * This method initiates the final countdown for the event.<br>
+	 * It broadcasts a system message to all online players.<br>
+	 * It sets the required spawn data from {@code SpawnData}.<br>
+	 * It schedules the {@code inPreparationSoon} task to run after 540000 milliseconds.
+	 */
 	private void inPreparation10()
 	{
 		World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.BATTLE_WITH_BALOK_STARTS_IN_10_MIN));
 		NORMAL_BATTLE_MOBS.set(SpawnData.getInstance().getSpawnByName("BalokBattleground"));
-		ThreadPool.schedule(this::inPreparationSoon, 540000); // 9 minutes
+		// Nine minutes before the battle starts.
+		startScriptTimer("PREPARATION_SOON", 540000);
 	}
 	
+	/**
+	 * Sends a message to all online players that the event is starting soon.<br>
+	 * Schedules the {@code startSpawnMobs} method to run after 60000 milliseconds.
+	 */
 	private void inPreparationSoon()
 	{
 		World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.BATTLE_WITH_BALOK_IS_STARTING_SOON));
-		ThreadPool.schedule(this::startSpawnMobs, 60000); // 1 minute
+		// One minute before the monsters spawn.
+		startScriptTimer("START_SPAWN_MOBS", 60000);
 	}
 	
+	/**
+	 * Initializes the battle sequence for the Balok event.<br>
+	 * This method resets the stage and sets the battle status to active.<br>
+	 * It broadcasts messages to all online players.<br>
+	 * It spawns the initial group of mobs and schedules the reward task.
+	 */
 	private void startSpawnMobs()
 	{
 		GlobalVariablesManager.getInstance().remove(GlobalVariablesManager.BALOK_REMAIN_TIME);
@@ -206,9 +282,16 @@ public class Balok extends Script
 		World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.MONSTERS_ARE_SPAWNING_ON_THE_BALOK_BATTLEGROUND));
 		World.broadcastToAllOnlinePlayers(new BalrogWarHud(_status, _stage));
 		NORMAL_BATTLE_MOBS.get().getGroups().forEach(SpawnGroup::spawnAll);
-		_rewardTask = ThreadPool.schedule(this::finishAndReward, BATTLE_TIME); // 30 minutes
+		// Thirty minutes of battle.
+		startScriptTimer("FINISH_AND_REWARD", BATTLE_TIME);
 	}
 	
+	/**
+	 * Spawns the first wave of intermediate bosses.<br>
+	 * Checks if the first wave has already been triggered.<br>
+	 * Adds {@code KESMA}, {@code PRAIS}, and {@code VIRA} to the spawn list.<br>
+	 * Updates the boss status and broadcasts a message to all players.
+	 */
 	private void spawnInterBossesFirstWave()
 	{
 		if (!_midBossFirstSpawn && !_firstWaveKilled)
@@ -222,6 +305,12 @@ public class Balok extends Script
 		}
 	}
 	
+	/**
+	 * Spawns the second wave of intermediate bosses.<br>
+	 * This method checks if the second wave has already been triggered.<br>
+	 * It adds {@code HEARAK} and {@code HEEDER} to the spawn list.<br>
+	 * It updates the status flags and broadcasts a message to all players.
+	 */
 	private void spawnInterBossesSecondWave()
 	{
 		if (!_midBossSecondSpawn && !_secondWaveKilled)
@@ -236,6 +325,11 @@ public class Balok extends Script
 		}
 	}
 	
+	/**
+	 * This method determines which final boss stage to trigger.<br>
+	 * It uses a random check to decide between {@code finalBossPlus} and {@code finalBoss}.<br>
+	 * The method updates the global stage and broadcasts information to all players.
+	 */
 	private void bypassRandomStage()
 	{
 		if (!_midBossSecondSpawn && (getRandom(100) < 3))
@@ -256,6 +350,12 @@ public class Balok extends Script
 		World.broadcastToAllOnlinePlayers(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
 	}
 	
+	/**
+	 * Updates the status of intermediate bosses during the event.<br>
+	 * Checks if the {@code _midbossDefeatCount} has reached specific thresholds.<br>
+	 * Sets the first wave as killed when required.<br>
+	 * Broadcasts current boss information to all online players if the stage is below 4.
+	 */
 	private void interBossesStatus()
 	{
 		if (_midbossDefeatCount == 3)
@@ -274,6 +374,11 @@ public class Balok extends Script
 		}
 	}
 	
+	/**
+	 * Spawns the final {@code Balok} boss into the world.<br>
+	 * Determines a random type for the boss based on weighted probabilities.<br>
+	 * Updates the global status and broadcasts messages to all online players.
+	 */
 	private void spawnBalok()
 	{
 		final int random = getRandom(100);
@@ -300,6 +405,11 @@ public class Balok extends Script
 		World.broadcastToAllOnlinePlayers(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
 	}
 	
+	/**
+	 * Handles the logic for spawning the final boss.<br>
+	 * It checks if specific victory conditions are met to trigger {@code finalBossPlus()}.<br>
+	 * If the requirements are not met, it calls {@code spawnBalok()} instead.
+	 */
 	private void finalBoss()
 	{
 		if (((_stage == 4) && (getMidbossDefeatCount() == 5) && (_firstKillBalokId == KESMA)) || (_globalPoints > 1500000))
@@ -312,6 +422,12 @@ public class Balok extends Script
 		}
 	}
 	
+	/**
+	 * Handles the final stage of the boss encounter.<br>
+	 * Sets the boss type to {@code LORD_BALOK}.<br>
+	 * Updates the current stage to {@code 5}.<br>
+	 * Broadcasts messages and spawns the final boss.
+	 */
 	private void finalBossPlus()
 	{
 		_stage = 5;
@@ -323,6 +439,11 @@ public class Balok extends Script
 		World.broadcastToAllOnlinePlayers(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
 	}
 	
+	/**
+	 * Determines the reward item based on the current stage and boss status.<br>
+	 * It sets the reward ID in {@code BattleWithBalokManager}.<br>
+	 * The logic handles consolation prizes and specific treasure chests.
+	 */
 	private void rewardType()
 	{
 		int rewardId = -1;
@@ -349,6 +470,12 @@ public class Balok extends Script
 		BattleWithBalokManager.getInstance().setReward(rewardId);
 	}
 	
+	/**
+	 * Gives a random reward to the {@code Player} for landing the last hit.<br>
+	 * The method selects an item based on a random percentage.<br>
+	 * It also broadcasts a message to the battle zone.
+	 * @param player The {@code Player} who received the reward.
+	 */
 	private void lastHitRewardMonsters(Player player)
 	{
 		final int rnd = Rnd.get(100);
@@ -372,6 +499,14 @@ public class Balok extends Script
 		player.addItem(ItemProcessType.REWARD, reward, 1, player, true);
 	}
 	
+	/**
+	 * Handles the reward logic for a player who deals the last hit to a specific {@code Npc}.<br>
+	 * It checks if the {@code Npc} is part of the final bosses.<br>
+	 * If it is, the player receives an Improved Scroll: Enchant A-grade Weapon.<br>
+	 * A broadcast message is sent to all players in the battle zone.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the last hit.
+	 */
 	private void lastHitRewardBalok(Npc npc, Player player)
 	{
 		int reward = 0;
@@ -388,93 +523,170 @@ public class Balok extends Script
 		BALOK_BATTLE_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.S1_HAS_OBTAINED_SCROLL_ENCHANT_WEAPON, ExShowScreenMessage.BOTTOM_RIGHT, 10000, false, player.getName()));
 	}
 	
+	/**
+	 * Updates the current progress status of the event.<br>
+	 * This method sets the {@code _inProgress} flag to the provided value.
+	 * @param value The new status to set as {@code true} or {@code false}.
+	 */
 	private void setInProgress(boolean value)
 	{
 		_inProgress = value;
 	}
 	
+	/**
+	 * Updates the status of whether {@code Balok} has been defeated.<br>
+	 * This method sets the internal flag to either {@code true} or {@code false}.
+	 * @param value The new kill status for the boss.
+	 */
 	private void setBalokKilled(boolean value)
 	{
 		_balokKilled = value;
 	}
 	
+	/**
+	 * Updates the status of the first wave completion.<br>
+	 * Sets the {@code _firstWaveKilled} flag to the provided {@code value}.
+	 * @param value The new state for the first wave killed status.
+	 */
 	private void setFirstWaveKilled(boolean value)
 	{
 		_firstWaveKilled = value;
 	}
 	
+	/**
+	 * Updates the status of the second wave completion.<br>
+	 * Sets the {@code _secondWaveKilled} flag to the provided value.
+	 * @param value The new status for the second wave killed state.
+	 */
 	private void setSecondWaveKilled(boolean value)
 	{
 		_secondWaveKilled = value;
 	}
 	
+	/**
+	 * Updates the status of the first mid-boss spawn.<br>
+	 * This method sets whether the first mid-boss has appeared.
+	 * @param value The boolean state to set for the first mid-boss spawn.
+	 */
 	private void setMidBossFirstSpawn(boolean value)
 	{
 		_midBossFirstSpawn = value;
 	}
 	
+	/**
+	 * Checks if the first mid-boss has already spawned.<br>
+	 * This method returns the current state of {@code _midBossFirstSpawn}.
+	 * @return {@code true} if the mid-boss has spawned, {@code false} otherwise.
+	 */
 	public boolean midBossSpawn()
 	{
 		return _midBossFirstSpawn;
 	}
 	
+	/**
+	 * Updates the status of the second mid-boss spawn.<br>
+	 * This method sets whether the second wave of mid-bosses has been triggered.
+	 * @param value The new state to set for the second mid-boss spawn.
+	 */
 	private void setMidBossSecondSpawn(boolean value)
 	{
 		_midBossSecondSpawn = value;
 	}
 	
+	/**
+	 * Checks if the second mid-boss has spawned.
+	 * @return {@code true} if the second mid-boss is currently spawned, {@code false} otherwise.
+	 */
 	public boolean midBossSecondSpawn()
 	{
 		return _midBossSecondSpawn;
 	}
 	
+	/**
+	 * Updates the current status of the boss.<br>
+	 * This method sets the internal {@code _status} variable to a new value.
+	 * @param value The new status integer to assign.
+	 */
 	private void setStatus(int value)
 	{
 		_status = value;
 	}
 	
+	/**
+	 * Updates the total global points.<br>
+	 * This method adds a specific amount to the current score.
+	 * @param value The number of points to add.
+	 */
 	private void addGlobalPoints(int value)
 	{
 		_globalPoints += value;
 	}
 	
+	/**
+	 * Retrieves the current number of midbosses defeated.
+	 * @return the total count of defeated midbosses as an {@code int}.
+	 */
 	private int getMidbossDefeatCount()
 	{
 		return _midbossDefeatCount;
 	}
 	
+	/**
+	 * Increases the total count of defeated midbosses.<br>
+	 * This method also broadcasts updated boss information to all online players.
+	 * @param value The amount to add to the current defeat count.
+	 */
 	private void addMidbossDefeatCount(int value)
 	{
 		_midbossDefeatCount += value;
 		World.broadcastToAllOnlinePlayers(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
 	}
 	
+	/**
+	 * Sets the type of the final {@code Balok}.<br>
+	 * This value determines which variant is used for the last stage.
+	 * @param value The integer ID representing the specific boss type.
+	 */
 	private void setFinalBaloktype(int value)
 	{
 		_finalBalokType = value;
 	}
 	
+	/**
+	 * Updates the current status of the final Balok.<br>
+	 * This method sets the {@code _finalBalokStatus} field to a new value.
+	 * @param value The new status integer to assign.
+	 */
 	private void setFinalBalokStatus(int value)
 	{
 		_finalBalokStatus = value;
 	}
 	
+	/**
+	 * This method handles the logic triggered when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It updates global points, manages boss progression stages, and triggers rewards.<br>
+	 * The method also checks for specific conditions to spawn new waves of enemies or final bosses.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was from a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		if (NORMAL_MOBS.contains(npc.getId()))
+		final int npcId = npc.getId();
+		if (NORMAL_MOBS.contains(npcId))
 		{
-			BattleWithBalokManager.getInstance().addPointsForPlayer(player, npc.getId() == SCORPION);
-			addGlobalPoints(npc.getId() == SCORPION ? GrandBossConfig.BALOK_POINTS_PER_MONSTER * 10 : GrandBossConfig.BALOK_POINTS_PER_MONSTER);
+			BattleWithBalokManager.getInstance().addPointsForPlayer(player, npcId == SCORPION);
+			addGlobalPoints(npcId == SCORPION ? GrandBossConfig.BALOK_POINTS_PER_MONSTER * 10 : GrandBossConfig.BALOK_POINTS_PER_MONSTER);
 			BattleWithBalokManager.getInstance().setGlobalPoints(_globalPoints);
 		}
 		
-		if (INTERMID_BOSSES.contains(npc.getId()) && (_firstKillBalokId == 0)) // to lord balok plus
+		if (INTERMID_BOSSES.contains(npcId) && (_firstKillBalokId == 0)) // to lord balok plus
 		{
-			_firstKillBalokId = npc.getId();
+			_firstKillBalokId = npcId;
 		}
 		
-		if (FINAL_BOSSES.contains(npc.getId()))
+		if (FINAL_BOSSES.contains(npcId))
 		{
 			if (_stage == 5)
 			{
@@ -491,7 +703,7 @@ public class Balok extends Script
 			finishAndReward();
 		}
 		
-		if (npc.getId() == KESMA)
+		if (npcId == KESMA)
 		{
 			addMidbossDefeatCount(1);
 			_kesmaStatus = 2;
@@ -499,7 +711,7 @@ public class Balok extends Script
 			lastHitRewardMonsters(player);
 		}
 		
-		if (npc.getId() == PRAIS)
+		if (npcId == PRAIS)
 		{
 			addMidbossDefeatCount(1);
 			_praisStatus = 2;
@@ -507,7 +719,7 @@ public class Balok extends Script
 			lastHitRewardMonsters(player);
 		}
 		
-		if (npc.getId() == VIRA)
+		if (npcId == VIRA)
 		{
 			addMidbossDefeatCount(1);
 			_viraStatus = 2;
@@ -515,7 +727,7 @@ public class Balok extends Script
 			lastHitRewardMonsters(player);
 		}
 		
-		if (npc.getId() == HEARAK)
+		if (npcId == HEARAK)
 		{
 			addMidbossDefeatCount(1);
 			_hearakStatus = 2;
@@ -523,7 +735,7 @@ public class Balok extends Script
 			lastHitRewardMonsters(player);
 		}
 		
-		if (npc.getId() == HEEDER)
+		if (npcId == HEEDER)
 		{
 			addMidbossDefeatCount(1);
 			_heederStatus = 2;
@@ -578,6 +790,12 @@ public class Balok extends Script
 		}
 	}
 	
+	/**
+	 * Ends the current battle and distributes rewards.<br>
+	 * Updates all boss statuses to a finished state.<br>
+	 * Clears active mobs and broadcasts the final results to players.<br>
+	 * Schedules the top ranking reward distribution after 40 minutes.
+	 */
 	public void finishAndReward()
 	{
 		_status = 3;
@@ -636,14 +854,18 @@ public class Balok extends Script
 			player.getVariables().set(PlayerVariables.BALOK_AVAILABLE_REWARD, 1);
 		}
 		
-		if (_rewardTask != null)
-		{
-			_rewardTask.cancel(true);
-		}
+		cancelScriptTimer("FINISH_AND_REWARD");
 		
-		ThreadPool.schedule(this::topRankingRewardFinish, 2400000); // 40 minutes
+		// Forty minutes before the top ranking rewards.
+		startScriptTimer("TOP_RANKING_REWARD_FINISH", 2400000);
 	}
 	
+	/**
+	 * Sends rewards to the top players of the Balok battle.<br>
+	 * This method identifies the top 30 rankers using {@code BattleWithBalokManager}.<br>
+	 * It creates a special mail for each player and adds a reward item.<br>
+	 * The mail is then sent via {@code MailManager}.
+	 */
 	public void sendRankingReward()
 	{
 		for (Entry<Integer, Integer> ranker : BattleWithBalokManager.getInstance().getTopPlayers(30).entrySet())
@@ -661,12 +883,24 @@ public class Balok extends Script
 		}
 	}
 	
+	/**
+	 * Finalizes the reward distribution for top-ranking players.<br>
+	 * This method calls {@code sendRankingReward()} to grant prizes.<br>
+	 * It also removes the {@code BALOK_REMAIN_TIME} from {@code GlobalVariablesManager}.
+	 */
 	private void topRankingRewardFinish()
 	{
 		sendRankingReward();
 		GlobalVariablesManager.getInstance().remove(GlobalVariablesManager.BALOK_REMAIN_TIME);
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * It checks if an event is currently in progress.<br>
+	 * If active, it sends a HUD packet to the {@code Player}.<br>
+	 * It also broadcasts boss information to all online players.
+	 * @param event The {@code OnPlayerLogin} event containing player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -686,6 +920,11 @@ public class Balok extends Script
 		World.broadcastToAllOnlinePlayers(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Balok} class.<br>
+	 * It initializes a new instance of the {@code Balok} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Balok();

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the data for special slots within the Aden Lab.<br>
+ * It is used to synchronize slot information between the server and the client.
  * @author SaltyMike
  */
 public class ExAdenLabSpecialSlot extends ServerPacket
@@ -37,6 +39,14 @@ public class ExAdenLabSpecialSlot extends ServerPacket
 	private final Map<Byte, Integer> _drawnOptionGrades;
 	private final Map<Byte, Integer> _fixedOptionGrades;
 	
+	/**
+	 * Creates a new {@code ExAdenLabSpecialSlot} packet.<br>
+	 * This constructor initializes the slot data for the Aden Lab system.
+	 * @param bossId The unique identifier for the boss.
+	 * @param slotId The index of the page or slot.
+	 * @param drawnOptionGrades A map containing the grades of the drawn options.
+	 * @param fixedOptionGrades A map containing the grades of the fixed options.
+	 */
 	public ExAdenLabSpecialSlot(int bossId, int slotId, Map<Byte, Integer> drawnOptionGrades, Map<Byte, Integer> fixedOptionGrades)
 	{
 		_bossId = bossId;

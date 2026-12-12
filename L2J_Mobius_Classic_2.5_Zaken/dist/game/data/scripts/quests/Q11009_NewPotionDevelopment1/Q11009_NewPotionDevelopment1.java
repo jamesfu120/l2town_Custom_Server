@@ -87,6 +87,11 @@ public class Q11009_NewPotionDevelopment1 extends Quest
 		{
 			case "30220-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

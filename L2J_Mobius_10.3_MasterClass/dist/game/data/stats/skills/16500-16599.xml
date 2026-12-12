@@ -382,6 +382,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16520" toLevel="4" name="Shield of Atelia">
 		<!-- Level 1: P./ M. Def. +30%. -->
@@ -493,8 +494,10 @@
 		<effectPoint>867</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>46</mpConsume>
+		<mpConsume>37</mpConsume>
+		<mpInitialConsume>9</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16531" toLevel="1" name="Barton's Potential Force">
 		<!-- P. Atk. +20% for 60 sec. when using dual swords/ dual blunt weapon. Greatly increases P. Critical Rate, Skill Power that consumes Momentum by 20%. -->
@@ -526,6 +529,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>29</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16534" toLevel="1" name="Elise's Protection Prayer">
 		<!-- Recovers party members' HP by 100%. Aden Vanguard Elise appears and makes all party members invincible and recovers HP by 100%. Can only be used inside the Command Post. -->
@@ -548,8 +552,8 @@
 		<effectPoint>1733</effectPoint>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>194</mpConsume>
-		<mpInitialConsume>49</mpInitialConsume>
+		<mpConsume>195</mpConsume>
+		<mpInitialConsume>48</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 	</skill>
 	<skill id="16536" toLevel="1" name="Hayuk's Phoenix Arrow">
@@ -584,6 +588,7 @@
 		<mpConsume>214</mpConsume>
 		<mpInitialConsume>53</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16539" toLevel="1" name="Eliyah's Elemental Detonation">
 		<!-- Aden Vanguard Eliyah appears and launches an Elemental bomb to Commander Burnstein. Decrease Burnstein's HP by 200% and Resistance to all elements by 30% for 30 sec. Can only be used inside the Command Post. -->
@@ -644,6 +649,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>2000</hitTime>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16546" toLevel="1" name="Banished Captive">
 		<!-- Your character calls for Geork who will fight by your side for 60 min. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -651,7 +657,9 @@
 		<operateType>A2</operateType>
 		<effectPoint>-687</effectPoint>
 		<isMagic>1</isMagic>
-		<mpConsume>78</mpConsume>
+		<mpConsume>70</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16547" toLevel="10" name="Danger Zone Resistance">
 		<!-- Level 1: Slightly resistant to Danger Zone Attack. -->
@@ -716,7 +724,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9000</power>
@@ -770,6 +778,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<mpConsume>19</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9000</power>
@@ -800,6 +809,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -846,6 +856,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>35</mpConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16557" toLevel="1" name="Dancing Blade">
 		<!-- Deals powerful AoE damage to enemies inflicting Bleed. Inflicted status: Infection (Bleed, Poison). -->
@@ -856,6 +867,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16558" toLevel="1" name="Kelbim's Death Force">
 		<!-- Increases your deadly attack rate. -->
@@ -877,6 +889,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16560" toLevel="1" name="Dragonclaw Ultimate Defense">
 		<!-- Increases your P. Def. -->
@@ -909,6 +922,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>28</mpConsume>
 		<mpInitialConsume>7</mpInitialConsume>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16563" toLevel="1" name="Dragonclaw Iron Punch">
 		<!-- Launches a powerful blow at the enemy. -->
@@ -932,6 +946,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>35</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16565" toLevel="1" name="Dragonclaw Divine Flash">
 		<!-- A divine energy is exploded to deal damage to opponents in range. -->
@@ -941,8 +956,8 @@
 		<effectPoint>-408</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>46</mpConsume>
-		<mpInitialConsume>11</mpInitialConsume>
+		<mpConsume>45</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 	</skill>
 	<skill id="16566" toLevel="1" name="Dragonclaw Battle Heal">
 		<!-- The target's HP is recovered at a fast rate. -->
@@ -1108,6 +1123,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>8000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16578" toLevel="1" name="Dragonclaw Crush">
 		<!-- Attacks nearby enemies and stuns them. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1118,6 +1134,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16579" toLevel="1" name="Dragonclaw Vortex">
 		<!-- A cyclone leading to the Fire Dimension is caused, dealing fire attribute damage to the enemy. For 30 sec., Speed 10%, Atk. Spd. 10%, Magic Speed 10%, and Fire Attribute resistance 20 down. -->
@@ -1138,6 +1155,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>40000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16581" toLevel="3" name="Growth Accelerator">
 		<!-- Level 1: Hunger stirs up fury. -->
@@ -1182,6 +1200,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16585" toLevel="1" name="Dragonclaw Cannon">
 		<!-- A powerful barrage of cannon fire is launched around the target. -->
@@ -1213,6 +1232,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>100</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16588" toLevel="1" name="Time Bomb Explosion">
 		<!-- Is burning due to an explosion. Received damage +50%. -->
@@ -1249,7 +1269,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>1500</power> <!-- TODO -->
@@ -1302,7 +1322,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -1439,7 +1459,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<mpConsume>10</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage"> <!-- TODO -->
 				<power>100000</power>

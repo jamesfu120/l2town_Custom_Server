@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Handles a request from the client to move an entity toward a specific destination.<br>
+ * This packet is used to update the position of a {@code Player} based on target coordinates.
  * @author Mobius
  */
 public class MoveToward extends ClientPacket
@@ -60,12 +62,15 @@ public class MoveToward extends ClientPacket
 		final double frontDistance = player.getMoveSpeed();
 		final int x1 = (int) (Math.cos(Math.PI + radian + course) * frontDistance);
 		final int y1 = (int) (Math.sin(Math.PI + radian + course) * frontDistance);
-		final int x = player.getX() + x1;
-		final int y = player.getY() + y1;
-		final Location destination = GeoEngine.getInstance().getValidLocation(player.getX(), player.getY(), player.getZ(), x, y, player.getZ(), player.getInstanceWorld());
+		final int px = player.getX();
+		final int py = player.getY();
+		final int pz = player.getZ();
+		final int x = px + x1;
+		final int y = py + y1;
+		final Location destination = GeoEngine.getInstance().getValidLocation(px, py, pz, x, y, pz, player.getInstanceWorld());
 		
 		player.setCursorKeyMovement(true);
-		player.setLastServerPosition(player.getX(), player.getY(), player.getZ());
+		player.setLastServerPosition(px, py, pz);
 		player.getAI().setIntentionMoveTo(destination);
 		
 		// Remove queued skill upon move request.

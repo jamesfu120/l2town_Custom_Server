@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
+ * This packet handles the feedback received from a client regarding a petition request.<br>
+ * It processes the response to update the server state accordingly.
  * @author Plim
  */
 public class RequestPetitionFeedback extends ClientPacket

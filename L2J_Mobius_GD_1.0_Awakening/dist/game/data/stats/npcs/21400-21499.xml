@@ -1,0 +1,3661 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
+	<npc id="21400" level="78" type="Monster" name="Hexa Beetle">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<skill name="PhysicalSpecial" id="4573" level="8" /> <!-- NPC Sonic Blaster -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="33055" sp="3663" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="340.4407808" magical="226.669315301277" evasion="0" />
+			<speed>
+				<walk ground="45" />
+				<run ground="145" />
+			</speed>
+			<hitTime>590</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4573" level="8" /> <!-- NPC Sonic Blaster -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2132" max="4979" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.1982">
+					<item id="305" min="1" max="1" chance="0.3504" /> <!-- Tallum Glaive -->
+					<item id="5541" min="1" max="1" chance="99.6496" /> <!-- Tallum Glaive Edge -->
+				</group>
+				<group chance="46.6531">
+					<item id="1873" min="1" max="1" chance="27.679" /> <!-- Silver Nugget -->
+					<item id="1868" min="3" max="9" chance="26.7441" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="16.0465" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="3" chance="13.1805" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="2.3066" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0055" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1533" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2883" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0288" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5528" min="1" max="1" chance="18.8162" /> <!-- Sealed Majestic Circlet Design -->
+				<item id="4042" min="1" max="1" chance="26.2298" /> <!-- Enria -->
+				<item id="1876" min="1" max="3" chance="94.353" /> <!-- Mithril Ore -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="25" grown="30" />
+			<height normal="54.5" grown="67" />
+		</collision>
+	</npc>
+	<npc id="21401" level="78" type="Monster" name="Hexa Beetle">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<skill name="W_LongRangeDDMagic" id="4573" level="8" /> <!-- NPC Sonic Blaster -->
+			<skill name="SelfRangeDDMagic" id="4072" level="8" /> <!-- Stun -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="29086" sp="3224" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="340.4407808" magical="226.669315301277" evasion="0" />
+			<speed>
+				<walk ground="45" />
+				<run ground="145" />
+			</speed>
+			<hitTime>590</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4072" level="8" /> <!-- Stun -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4573" level="8" /> <!-- NPC Sonic Blaster -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1876" max="4381" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.8143">
+					<item id="305" min="1" max="1" chance="0.3504" /> <!-- Tallum Glaive -->
+					<item id="5541" min="1" max="1" chance="99.6496" /> <!-- Tallum Glaive Edge -->
+				</group>
+				<group chance="41.0526">
+					<item id="1873" min="1" max="1" chance="27.679" /> <!-- Silver Nugget -->
+					<item id="1868" min="3" max="9" chance="26.7441" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="16.0465" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="3" chance="13.1805" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="2.3066" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0055" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1533" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2883" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0288" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5528" min="1" max="1" chance="16.5574" /> <!-- Sealed Majestic Circlet Design -->
+				<item id="4042" min="1" max="1" chance="23.081" /> <!-- Enria -->
+				<item id="1876" min="1" max="3" chance="83.0263" /> <!-- Mithril Ore -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="25" grown="30" />
+			<height normal="54.5" grown="67" />
+		</collision>
+	</npc>
+	<npc id="21402" level="78" type="Monster" name="Katraxis">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="85" />
+			<param name="MoveAroundSocial1" value="85" />
+			<param name="MoveAroundSocial2" value="85" />
+			<skill name="SelfRangeDDMagic" id="4072" level="8" /> <!-- Stun -->
+			<!-- <skill name="SelfBuff" id="4090" level="1" /> --> <!-- NPC Wolf Spirit Totem -->
+			<skill name="PhysicalSpecial" id="4032" level="8" /> <!-- NPC Strike -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="30012" sp="3326" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
+			<attack physical="884.2525659" magical="609.868172336" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="340.4407808" magical="226.669315301277" evasion="0" />
+			<speed>
+				<walk ground="37" />
+				<run ground="165" />
+			</speed>
+			<hitTime>540</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4032" level="8" /> <!-- NPC Strike -->
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4072" level="8" /> <!-- Stun -->
+			<skill id="4090" level="1" /> <!-- NPC Wolf Spirit Totem -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Daggers -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1936" max="4520" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.9072">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="42.6386">
+					<item id="1868" min="3" max="9" chance="35.3108" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="6.8744" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="10.5932" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="7.0622" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="3.5311" /> <!-- Thons -->
+					<item id="959" min="1" max="1" chance="0.0055" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1457" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2864" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0287" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5157" min="1" max="1" chance="0.3175" /> <!-- Recipe: Soulshot (S) Compressed Package (100%) -->
+				<item id="5534" min="1" max="1" chance="3.923" /> <!-- Soul Bow Stave -->
+				<item id="4044" min="1" max="1" chance="28.5564" /> <!-- Thons -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="52.8" />
+		</collision>
+	</npc>
+	<npc id="21403" level="78" type="Monster" name="Katraxis">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="85" />
+			<param name="MoveAroundSocial1" value="85" />
+			<param name="MoveAroundSocial2" value="85" />
+			<skill name="PhysicalSpecial" id="4643" level="8" /> <!-- Decrease Speed -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="34642" sp="3839" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
+			<attack physical="884.2525659" magical="609.868172336" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="340.4407808" magical="226.669315301277" evasion="0" />
+			<speed>
+				<walk ground="37" />
+				<run ground="165" />
+			</speed>
+			<hitTime>540</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Daggers -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4643" level="8" /> <!-- Decrease Speed -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2234" max="5218" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.3556">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="49.2152">
+					<item id="1868" min="3" max="9" chance="35.3108" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="42.373" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="10.5932" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="7.0622" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="3.5311" /> <!-- Thons -->
+					<item id="959" min="1" max="1" chance="0.0055" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1457" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2864" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0287" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5157" min="1" max="1" chance="0.3665" /> <!-- Recipe: Soulshot (S) Compressed Package (100%) -->
+				<item id="5534" min="1" max="1" chance="4.528" /> <!-- Soul Bow Stave -->
+				<item id="4044" min="1" max="1" chance="32.9609" /> <!-- Thons -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="52.8" />
+		</collision>
+	</npc>
+	<npc id="21404" level="78" type="Monster" name="Tera Beetle">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<skill name="W_LongRangeDDMagic" id="4157" level="9" /> <!-- NPC Blaze - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4561" level="9" /> <!-- NPC Fire Burn - Magic -->
+			<skill name="W_ClanBuff" id="4576" level="3" /> <!-- NPC Clan Buff - Damage Shield -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="59625" sp="6692" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" />
+			<speed>
+				<walk ground="45" />
+				<run ground="185" />
+			</speed>
+			<hitTime>590</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4157" level="9" /> <!-- NPC Blaze - Magic -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="10" /> <!-- Slightly Weak P. Atk. -->
+			<skill id="4411" level="10" /> <!-- Slightly Weak M. Atk. -->
+			<skill id="4412" level="20" /> <!-- Extremely Strong P. Def. -->
+			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4561" level="9" /> <!-- NPC Fire Burn - Magic -->
+			<skill id="4576" level="3" /> <!-- NPC Clan Buff - Damage Shield -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2516" max="5876" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="6.2179">
+					<item id="5326" min="1" max="1" chance="0.3341" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5487" min="1" max="1" chance="49.6659" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5329" min="1" max="1" chance="0.3341" /> <!-- Sealed Majestic Robe -->
+					<item id="5488" min="1" max="1" chance="49.6659" /> <!-- Sealed Majestic Robe Fabric -->
+				</group>
+				<group chance="40.948">
+					<item id="1869" min="2" max="6" chance="32.1285" /> <!-- Iron Ore -->
+					<item id="1870" min="2" max="6" chance="25.7028" /> <!-- Coal -->
+					<item id="1871" min="3" max="9" chance="21.419" /> <!-- Charcoal -->
+					<item id="1872" min="7" max="21" chance="12.2394" /> <!-- Animal Bone -->
+					<item id="1867" min="12" max="36" chance="7.1397" /> <!-- Animal Skin -->
+					<item id="959" min="1" max="1" chance="0.0074" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.5509" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3877" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0387" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5167" min="1" max="1" chance="0.4128" /> <!-- Recipe: Blessed Spiritshot (S) Compressed Package (100%) -->
+				<item id="5515" min="1" max="1" chance="31.3718" /> <!-- Sealed Majestic Gauntlets Design -->
+				<item id="6901" min="1" max="1" chance="0.9288" /> <!-- Recipe: Shining Arrow (100%) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="25" grown="30" />
+			<height normal="54.5" grown="67" />
+		</collision>
+	</npc>
+	<npc id="21405" level="78" type="Monster" name="Tera Beetle">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<skill name="DDMagic" id="4001" level="9" /> <!-- NPC Windstrike -->
+			<!-- <skill name="SelfBuff" id="4029" level="3" /> --> <!-- NPC Shield -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="28587" sp="3209" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" />
+			<speed>
+				<walk ground="45" />
+				<run ground="185" />
+			</speed>
+			<hitTime>590</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4001" level="9" /> <!-- NPC Windstrike -->
+			<skill id="4029" level="3" /> <!-- NPC Shield -->
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1798" max="4199" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.4429">
+					<item id="5326" min="1" max="1" chance="0.3341" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5487" min="1" max="1" chance="49.6659" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5329" min="1" max="1" chance="0.3341" /> <!-- Sealed Majestic Robe -->
+					<item id="5488" min="1" max="1" chance="49.6659" /> <!-- Sealed Majestic Robe Fabric -->
+				</group>
+				<group chance="41.9646">
+					<item id="1869" min="2" max="6" chance="21.4222" /> <!-- Iron Ore -->
+					<item id="1870" min="2" max="6" chance="17.1378" /> <!-- Coal -->
+					<item id="1871" min="3" max="9" chance="14.2815" /> <!-- Charcoal -->
+					<item id="1872" min="7" max="21" chance="8.1608" /> <!-- Animal Bone -->
+					<item id="1867" min="1" max="3" chance="38.0839" /> <!-- Animal Skin -->
+					<item id="959" min="1" max="1" chance="0.0052" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.0813" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2703" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0272" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5167" min="1" max="1" chance="0.2949" /> <!-- Recipe: Blessed Spiritshot (S) Compressed Package (100%) -->
+				<item id="5515" min="1" max="1" chance="22.4164" /> <!-- Sealed Majestic Gauntlets Design -->
+				<item id="6901" min="1" max="1" chance="0.6636" /> <!-- Recipe: Shining Arrow (100%) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="25" grown="30" />
+			<height normal="54.5" grown="67" />
+		</collision>
+	</npc>
+	<npc id="21406" level="78" type="Monster" name="Knight of Empire">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="215" />
+			<param name="MoveAroundSocial1" value="215" />
+			<param name="MoveAroundSocial2" value="215" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<skill name="W_LongRangeDDMagic" id="4157" level="9" /> <!-- NPC Blaze - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4561" level="9" /> <!-- NPC Fire Burn - Magic -->
+			<skill name="DeBuff" id="4117" level="9" /> <!-- Paralysis -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="150" lhand="103" /> <!-- rhand: Elemental Sword lhand: Tower Shield -->
+		<acquire exp="42271" sp="4745" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" shield="171" shieldRate="20" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="40" />
+				<run ground="145" />
+			</speed>
+			<hitTime>170</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4117" level="9" /> <!-- Paralysis -->
+			<skill id="4157" level="9" /> <!-- NPC Blaze - Magic -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="15" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4561" level="9" /> <!-- NPC Fire Burn - Magic -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="MAGE" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2449" max="5719" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="19.928">
+					<item id="5314" min="1" max="1" chance="0.2472" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="14.1444" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5319" min="1" max="1" chance="0.2472" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="28.2889" /> <!-- Sealed Majestic Boots Lining -->
+					<item id="5313" min="1" max="1" chance="0.2472" /> <!-- Sealed Gauntlet of Nightmare -->
+					<item id="5514" min="1" max="1" chance="28.2889" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5318" min="1" max="1" chance="0.2472" /> <!-- Sealed Majestic Gauntlet -->
+					<item id="5515" min="1" max="1" chance="28.289" /> <!-- Sealed Majestic Gauntlets Design -->
+				</group>
+				<group chance="42.4654">
+					<item id="1873" min="2" max="6" chance="10.5666" /> <!-- Silver Nugget -->
+					<item id="1868" min="3" max="9" chance="35.222" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="21.1332" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="30.1903" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="2.9109" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.007" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.4554" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3639" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0364" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5523" min="1" max="1" chance="6.1566" /> <!-- Sealed Majestic Plate Armor Pattern -->
+				<item id="5277" min="1" max="1" chance="0.4017" /> <!-- Recipe: Greater Spiritshot (S) Compressed Package(100%) -->
+				<item id="5527" min="1" max="1" chance="21.6142" /> <!-- Sealed Helm of Nightmare Design -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="25" />
+		</collision>
+	</npc>
+	<npc id="21407" level="78" type="Monster" name="Knight of Empire">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="215" />
+			<param name="MoveAroundSocial1" value="215" />
+			<param name="MoveAroundSocial2" value="215" />
+			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
+			<skill name="DeBuff" id="4663" level="1" /> <!-- NPC Hate -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="150" lhand="103" /> <!-- rhand: Elemental Sword lhand: Tower Shield -->
+		<acquire exp="27052" sp="3036" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" shield="171" shieldRate="20" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="40" />
+				<run ground="145" />
+			</speed>
+			<hitTime>170</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4032" level="9" /> <!-- NPC Strike -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="11" /> <!-- HP Increase (3x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="15" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4663" level="1" /> <!-- NPC Hate -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>3</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1570" max="3666" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="14.5784">
+					<item id="5314" min="1" max="1" chance="0.2166" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="24.7834" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5319" min="1" max="1" chance="0.2166" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="24.7834" /> <!-- Sealed Majestic Boots Lining -->
+					<item id="5313" min="1" max="1" chance="0.2166" /> <!-- Sealed Gauntlet of Nightmare -->
+					<item id="5514" min="1" max="1" chance="24.7834" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5318" min="1" max="1" chance="0.2166" /> <!-- Sealed Majestic Gauntlet -->
+					<item id="5515" min="1" max="1" chance="24.7834" /> <!-- Sealed Majestic Gauntlets Design -->
+				</group>
+				<group chance="43.4067">
+					<item id="1873" min="1" max="1" chance="32.093" /> <!-- Silver Nugget -->
+					<item id="1868" min="3" max="9" chance="26.7441" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="16.0465" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="22.9235" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="1.8254" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0044" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="0.9127" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2282" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0228" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5523" min="1" max="1" chance="3.9463" /> <!-- Sealed Majestic Plate Armor Pattern -->
+				<item id="5277" min="1" max="1" chance="0.2575" /> <!-- Recipe: Greater Spiritshot (S) Compressed Package(100%) -->
+				<item id="5527" min="1" max="1" chance="13.8546" /> <!-- Sealed Helm of Nightmare Design -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="25" />
+		</collision>
+	</npc>
+	<npc id="21408" level="78" type="Monster" name="Royal Guard of Empire">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<param name="IsTeleport" value="0" />
+			<skill name="PhysicalSpecial" id="4579" level="9" /> <!-- Bleed -->
+			<skill name="SelfRangeDeBuff" id="4036" level="9" /> <!-- Poison -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="304" /> <!-- rhand: Orcish Halberd -->
+		<acquire exp="36790" sp="4129" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="50" />
+				<run ground="190" />
+			</speed>
+			<hitTime>210</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4036" level="9" /> <!-- Poison -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4438" level="2" /> <!-- Greater Resist Sleep -->
+			<skill id="4579" level="9" /> <!-- Bleed -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2314" max="5404" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.5848">
+					<item id="81" min="1" max="1" chance="0.1131" /> <!-- Dragon Slayer -->
+					<item id="5529" min="1" max="1" chance="32.1652" /> <!-- Dragon Slayer Edge -->
+					<item id="151" min="1" max="1" chance="0.1131" /> <!-- Sword of Miracles -->
+					<item id="5546" min="1" max="1" chance="35.3304" /> <!-- Sword of Miracles Edge -->
+					<item id="2500" min="1" max="1" chance="0.1131" /> <!-- Dark Legion's Edge -->
+					<item id="5545" min="1" max="1" chance="32.1651" /> <!-- Dark Legion's Edge Blade -->
+				</group>
+				<group chance="39.7567">
+					<item id="1868" min="3" max="9" chance="35.3108" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="42.373" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="10.5932" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="7.0622" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="3.5311" /> <!-- Thons -->
+					<item id="959" min="1" max="1" chance="0.0071" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.4689" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3672" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0368" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5282" min="1" max="1" chance="0.3796" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
+				<item id="5529" min="1" max="1" chance="4.6862" /> <!-- Dragon Slayer Edge -->
+				<item id="6901" min="1" max="1" chance="0.8541" /> <!-- Recipe: Shining Arrow (100%) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" grown="12" />
+			<height normal="28" grown="33" />
+		</collision>
+	</npc>
+	<npc id="21409" level="78" type="Monster" name="Royal Guard of Empire">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<param name="IsTeleport" value="0" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<skill name="DDMagic" id="4592" level="9" /> <!-- Decrease P. Def. -->
+			<skill name="SelfRangeDeBuff" id="4036" level="9" /> <!-- Poison -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="304" /> <!-- rhand: Orcish Halberd -->
+		<acquire exp="41142" sp="4618" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="50" />
+				<run ground="190" />
+			</speed>
+			<hitTime>210</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4036" level="9" /> <!-- Poison -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="9" /> <!-- Slightly Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Slightly Weak M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4592" level="9" /> <!-- Decrease P. Def. -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2587" max="6043" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.0088">
+					<item id="81" min="1" max="1" chance="0.1131" /> <!-- Dragon Slayer -->
+					<item id="5529" min="1" max="1" chance="32.1652" /> <!-- Dragon Slayer Edge -->
+					<item id="151" min="1" max="1" chance="0.1131" /> <!-- Sword of Miracles -->
+					<item id="5546" min="1" max="1" chance="35.3304" /> <!-- Sword of Miracles Edge -->
+					<item id="2500" min="1" max="1" chance="0.1131" /> <!-- Dark Legion's Edge -->
+					<item id="5545" min="1" max="1" chance="32.1651" /> <!-- Dark Legion's Edge Blade -->
+				</group>
+				<group chance="44.4591">
+					<item id="1868" min="3" max="9" chance="35.3108" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="42.373" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="10.5932" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="7.0622" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="3.5311" /> <!-- Thons -->
+					<item id="959" min="1" max="1" chance="0.0071" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.4689" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3672" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0368" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5282" min="1" max="1" chance="0.4245" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
+				<item id="5529" min="1" max="1" chance="5.2405" /> <!-- Dragon Slayer Edge -->
+				<item id="6901" min="1" max="1" chance="0.9551" /> <!-- Recipe: Shining Arrow (100%) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" grown="12" />
+			<height normal="28" grown="33" />
+		</collision>
+	</npc>
+	<npc id="21410" level="78" type="Monster" name="Guardian Scarab">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="65" />
+			<param name="MoveAroundSocial1" value="65" />
+			<param name="MoveAroundSocial2" value="65" />
+			<param name="MaxRoarCount" value="3" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpeedBonus" value="40" />
+			<param name="HealBonus" value="2.4" />
+			<param name="SpiritShotRate" value="30" />
+			<skill name="Fury" id="4317" level="1" /> <!-- Increase Rage Might -->
+			<skill name="SelfRangePhysicalSpecial" id="4599" level="9" /> <!-- Decrease Speed -->
+			<skill name="PhysicalSpecial" id="4073" level="9" /> <!-- Stun -->
+			<skill name="DeBuff" id="4047" level="9" /> <!-- Hold -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="38010" sp="4316" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="354.8183475" magical="239.180922" evasion="3" />
+			<speed>
+				<walk ground="45" />
+				<run ground="195" />
+			</speed>
+			<hitTime>520</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4047" level="9" /> <!-- Hold -->
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4073" level="9" /> <!-- Stun -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4317" level="1" /> <!-- Increase Rage Might -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4599" level="9" /> <!-- Decrease Speed -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2283" max="5332" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="16.1488">
+					<item id="6327" min="1" max="1" chance="0.343" /> <!-- Sealed Majestic Earring -->
+					<item id="6342" min="1" max="3" chance="19.3996" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6326" min="1" max="1" chance="0.2572" /> <!-- Sealed Majestic Necklace -->
+					<item id="6344" min="1" max="1" chance="37.663" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6328" min="1" max="1" chance="0.5144" /> <!-- Sealed Majestic Ring -->
+					<item id="6346" min="1" max="3" chance="41.8228" /> <!-- Sealed Majestic Ring Gemstone -->
+				</group>
+				<group chance="42.173">
+					<item id="1867" min="5" max="15" chance="11.3448" /> <!-- Animal Skin -->
+					<item id="1872" min="1" max="3" chance="37.8161" /> <!-- Animal Bone -->
+					<item id="1882" min="1" max="1" chance="18.908" /> <!-- Leather -->
+					<item id="1894" min="1" max="1" chance="2.9855" /> <!-- Crafted Leather -->
+					<item id="4042" min="1" max="1" chance="2.7326" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0656" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.3663" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3416" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0342" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="40" max="120" chance="26.5894" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5538" min="1" max="1" chance="4.6231" /> <!-- Dragon Grinder Edge -->
+				<item id="5282" min="1" max="1" chance="0.3745" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
+				<item id="5541" min="1" max="1" chance="4.6221" /> <!-- Tallum Glaive Edge -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="26.5" />
+		</collision>
+	</npc>
+	<npc id="21411" level="78" type="Monster" name="Guardian Scarab">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="65" />
+			<param name="MoveAroundSocial1" value="65" />
+			<param name="MoveAroundSocial2" value="65" />
+			<skill name="PhysicalSpecial" id="4077" level="9" /> <!-- NPC Aura Burn -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="30336" sp="3445" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="354.8183475" magical="239.180922" evasion="3" />
+			<speed>
+				<walk ground="45" />
+				<run ground="195" />
+			</speed>
+			<hitTime>520</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4077" level="9" /> <!-- NPC Aura Burn -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1861" max="4346" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="18.273">
+					<item id="6327" min="1" max="1" chance="0.2471" /> <!-- Sealed Majestic Earring -->
+					<item id="6342" min="1" max="1" chance="41.9302" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6326" min="1" max="1" chance="0.1853" /> <!-- Sealed Majestic Necklace -->
+					<item id="6344" min="1" max="1" chance="27.1349" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6328" min="1" max="1" chance="0.3706" /> <!-- Sealed Majestic Ring -->
+					<item id="6346" min="1" max="3" chance="30.1319" /> <!-- Sealed Majestic Ring Gemstone -->
+				</group>
+				<group chance="34.3782">
+					<item id="1867" min="5" max="15" chance="11.3448" /> <!-- Animal Skin -->
+					<item id="1872" min="1" max="3" chance="37.8161" /> <!-- Animal Bone -->
+					<item id="1882" min="1" max="1" chance="18.908" /> <!-- Leather -->
+					<item id="1894" min="1" max="1" chance="2.9855" /> <!-- Crafted Leather -->
+					<item id="4042" min="1" max="1" chance="2.7326" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0656" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.3663" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3416" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0342" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="40" max="120" chance="26.5894" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5538" min="1" max="1" chance="3.7686" /> <!-- Dragon Grinder Edge -->
+				<item id="5282" min="1" max="1" chance="0.3053" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
+				<item id="5541" min="1" max="1" chance="3.7678" /> <!-- Tallum Glaive Edge -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="26.5" />
+		</collision>
+	</npc>
+	<npc id="21412" level="78" type="Monster" name="Ustralith">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="85" />
+			<param name="MoveAroundSocial1" value="85" />
+			<param name="MoveAroundSocial2" value="85" />
+			<skill name="Heal" id="4613" level="9" /> <!-- NPC Clan Heal -->
+			<skill name="Buff" id="4575" level="2" /> <!-- NPC Clan Buff - Haste -->
+			<skill name="DeBuff" id="4577" level="9" /> <!-- Decrease Accuracy -->
+			<skill name="W_ShortRangeDDMagic" id="4077" level="9" /> <!-- NPC Aura Burn -->
+			<skill name="W_LongRangeDDMagic" id="4568" level="9" /> <!-- NPC AE Solar Flare -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="48414" sp="5497" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
+			<attack physical="938.20801458" magical="656.66638089" random="5" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="354.8183475" magical="239.180922" evasion="3" />
+			<speed>
+				<walk ground="37" />
+				<run ground="130" />
+			</speed>
+			<hitTime>540</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4077" level="9" /> <!-- NPC Aura Burn -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="9" /> <!-- Slightly Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Slightly Weak M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Daggers -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4568" level="9" /> <!-- NPC AE Solar Flare -->
+			<skill id="4575" level="2" /> <!-- NPC Clan Buff - Haste -->
+			<skill id="4577" level="9" /> <!-- Decrease Accuracy -->
+			<skill id="4613" level="9" /> <!-- NPC Clan Heal -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="MAGE" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2970" max="6936" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="17.186">
+					<item id="5315" min="1" max="1" chance="0.4417" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5495" min="1" max="3" chance="23.8441" /> <!-- Sealed Shield of Nightmare Fragment -->
+					<item id="5312" min="1" max="1" chance="0.3091" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="37.548" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.3091" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="37.548" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="37.1447">
+					<item id="1873" min="3" max="9" chance="7.2987" /> <!-- Silver Nugget -->
+					<item id="1868" min="4" max="12" chance="27.3701" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="21.8961" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="31.2801" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="4.0362" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0969" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.0181" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.5045" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0504" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="150" max="450" chance="9.1233" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1876" min="1" max="5" chance="92.4871" /> <!-- Mithril Ore -->
+				<item id="5545" min="1" max="1" chance="6.0155" /> <!-- Dark Legion's Edge Blade -->
+				<item id="1808" min="1" max="1" chance="0.4873" /> <!-- Recipe: Soulshot (S-Grade) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="28" />
+			<height normal="66" />
+		</collision>
+	</npc>
+	<npc id="21413" level="78" type="Monster" name="Ustralith">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="85" />
+			<param name="MoveAroundSocial1" value="85" />
+			<param name="MoveAroundSocial2" value="85" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpeedBonus" value="40" />
+			<param name="HealBonus" value="2.4" />
+			<param name="SpiritShotRate" value="30" />
+			<skill name="PhysicalSpecial" id="4582" level="9" /> <!-- Poison -->
+			<skill name="DeBuff" id="4047" level="9" /> <!-- Hold -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="37229" sp="4227" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
+			<attack physical="938.20801458" magical="656.66638089" random="5" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="354.8183475" magical="239.180922" evasion="3" />
+			<speed>
+				<walk ground="37" />
+				<run ground="130" />
+			</speed>
+			<hitTime>540</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4047" level="9" /> <!-- Hold -->
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Daggers -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4582" level="9" /> <!-- Poison -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2284" max="5334" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="16.3648">
+					<item id="5315" min="1" max="1" chance="0.3567" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5495" min="1" max="1" chance="38.5067" /> <!-- Sealed Shield of Nightmare Fragment -->
+					<item id="5312" min="1" max="1" chance="0.2496" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="30.3187" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.2496" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="30.3187" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="39.6308">
+					<item id="1873" min="1" max="1" chance="32.0837" /> <!-- Silver Nugget -->
+					<item id="1868" min="4" max="12" chance="20.0523" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="16.0418" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="22.9169" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="2.909" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0698" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.4545" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3636" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0364" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="150" max="450" chance="6.6842" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1876" min="1" max="5" chance="71.1201" /> <!-- Mithril Ore -->
+				<item id="5545" min="1" max="1" chance="4.6257" /> <!-- Dark Legion's Edge Blade -->
+				<item id="1808" min="1" max="1" chance="0.3747" /> <!-- Recipe: Soulshot (S-Grade) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="28" />
+			<height normal="66" />
+		</collision>
+	</npc>
+	<npc id="21414" level="78" type="Monster" name="Assassin of Empire">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<skill name="W_LongRangeDDMagic" id="4603" level="9" /> <!-- Decrease P. Atk. -->
+			<skill name="W_ShortRangeDDMagic" id="4561" level="9" /> <!-- NPC Fire Burn - Magic -->
+			<skill name="MagicHeal" id="4613" level="9" /> <!-- NPC Clan Heal -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="946" lhand="945" /> <!-- rhand: Skeleton Dagger lhand: Skeleton Buckler -->
+		<acquire exp="36181" sp="4108" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
+			<attack physical="938.20801458" magical="656.66638089" random="5" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="80" />
+				<run ground="175" />
+			</speed>
+			<hitTime>520</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="9" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Daggers -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4561" level="9" /> <!-- NPC Fire Burn - Magic -->
+			<skill id="4603" level="9" /> <!-- Decrease P. Atk. -->
+			<skill id="4613" level="9" /> <!-- NPC Clan Heal -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="MAGE" aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2220" max="5184" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.33">
+					<item id="164" min="1" max="1" chance="0.0876" /> <!-- Elysian -->
+					<item id="5533" min="1" max="1" chance="24.9198" /> <!-- Elysian Head -->
+					<item id="213" min="1" max="1" chance="0.0876" /> <!-- Branch of the Mother Tree -->
+					<item id="5544" min="1" max="1" chance="24.8952" /> <!-- Branch of the Mother Tree Head -->
+					<item id="7895" min="1" max="1" chance="0.0876" /> <!-- Flaming Dragon Skull -->
+					<item id="8342" min="1" max="1" chance="24.9198" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="7902" min="1" max="1" chance="0.0876" /> <!-- Doom Crusher -->
+					<item id="8349" min="1" max="1" chance="24.9148" /> <!-- Doom Crusher Head -->
+				</group>
+				<group chance="47.7987">
+					<item id="1871" min="1" max="3" chance="27.6689" /> <!-- Charcoal -->
+					<item id="1866" min="2" max="6" chance="13.8345" /> <!-- Suede -->
+					<item id="1877" min="1" max="1" chance="3.3203" /> <!-- Adamantite Nugget -->
+					<item id="4041" min="1" max="1" chance="0.7218" /> <!-- Mold Hardener -->
+					<item id="4040" min="1" max="1" chance="2.8128" /> <!-- Mold Lubricant -->
+					<item id="960" min="1" max="1" chance="0.0563" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.172" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.293" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0293" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="20" max="60" chance="51.8793" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4040" min="1" max="1" chance="32.7722" /> <!-- Mold Lubricant -->
+				<item id="1877" min="1" max="1" chance="41.4708" /> <!-- Adamantite Nugget -->
+				<item id="6344" min="1" max="1" chance="24.0213" /> <!-- Sealed Majestic Necklace Beads -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="28.5" />
+		</collision>
+	</npc>
+	<npc id="21415" level="78" type="Monster" name="Assassin of Empire">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<skill name="PhysicalSpecial" id="4579" level="9" /> <!-- Bleed -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="946" lhand="945" /> <!-- rhand: Skeleton Dagger lhand: Skeleton Buckler -->
+		<acquire exp="36499" sp="4144" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
+			<attack physical="938.20801458" magical="656.66638089" random="5" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="80" />
+				<run ground="175" />
+			</speed>
+			<hitTime>520</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="10" /> <!-- Slightly Weak P. Atk. -->
+			<skill id="4411" level="10" /> <!-- Slightly Weak M. Atk. -->
+			<skill id="4412" level="12" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Daggers -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4579" level="9" /> <!-- Bleed -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2239" max="5229" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.3592">
+					<item id="164" min="1" max="1" chance="0.0876" /> <!-- Elysian -->
+					<item id="5533" min="1" max="1" chance="24.9198" /> <!-- Elysian Head -->
+					<item id="213" min="1" max="1" chance="0.0876" /> <!-- Branch of the Mother Tree -->
+					<item id="5544" min="1" max="1" chance="24.8952" /> <!-- Branch of the Mother Tree Head -->
+					<item id="7895" min="1" max="1" chance="0.0876" /> <!-- Flaming Dragon Skull -->
+					<item id="8342" min="1" max="1" chance="24.9198" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="7902" min="1" max="1" chance="0.0876" /> <!-- Doom Crusher -->
+					<item id="8349" min="1" max="1" chance="24.9148" /> <!-- Doom Crusher Head -->
+				</group>
+				<group chance="48.2189">
+					<item id="1871" min="1" max="3" chance="27.6689" /> <!-- Charcoal -->
+					<item id="1866" min="2" max="6" chance="13.8345" /> <!-- Suede -->
+					<item id="1877" min="1" max="1" chance="3.3203" /> <!-- Adamantite Nugget -->
+					<item id="4041" min="1" max="1" chance="0.7218" /> <!-- Mold Hardener -->
+					<item id="4040" min="1" max="1" chance="2.8128" /> <!-- Mold Lubricant -->
+					<item id="960" min="1" max="1" chance="0.0563" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.172" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.293" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0293" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="20" max="60" chance="51.8793" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4040" min="1" max="1" chance="33.0603" /> <!-- Mold Lubricant -->
+				<item id="1877" min="1" max="1" chance="41.8353" /> <!-- Adamantite Nugget -->
+				<item id="6344" min="1" max="1" chance="24.2324" /> <!-- Sealed Majestic Necklace Beads -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="28.5" />
+		</collision>
+	</npc>
+	<npc id="21416" level="78" type="Monster" name="Imperial Commander">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="85" />
+			<param name="MoveAroundSocial1" value="85" />
+			<param name="MoveAroundSocial2" value="85" />
+			<skill name="W_LongRangeDDMagic" id="4665" level="9" /> <!-- NPC 100% HP Drain - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="134" lhand="6721" /> <!-- rhand: Sword of Nightmare lhand: Monster Only(Shield of Imperial Warlord Zombie) -->
+		<acquire exp="43189" sp="4904" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="39" />
+				<run ground="140" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="8" /> <!-- Weak M. Atk. -->
+			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="17" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4665" level="9" /> <!-- NPC 100% HP Drain - Magic -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="MAGE" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2296" max="5362" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.4482">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="43.8763">
+					<item id="1866" min="2" max="6" chance="21.6999" /> <!-- Suede -->
+					<item id="1871" min="1" max="3" chance="43.3997" /> <!-- Charcoal -->
+					<item id="5220" min="1" max="1" chance="5.208" /> <!-- Metal Hardener -->
+					<item id="1885" min="1" max="1" chance="10.8499" /> <!-- High-Grade Suede -->
+					<item id="4041" min="1" max="1" chance="1.1322" /> <!-- Mold Hardener -->
+					<item id="960" min="1" max="1" chance="0.0634" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.3206" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3302" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0329" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="100" max="300" chance="16.2749" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5480" min="1" max="1" chance="7.6051" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="1885" min="1" max="1" chance="89.3618" /> <!-- High-Grade Suede -->
+				<item id="4041" min="1" max="1" chance="9.3247" /> <!-- Mold Hardener -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="7" grown="8" />
+			<height normal="30" grown="36" />
+		</collision>
+	</npc>
+	<npc id="21417" level="78" type="Monster" name="Imperial Commander">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="85" />
+			<param name="MoveAroundSocial1" value="85" />
+			<param name="MoveAroundSocial2" value="85" />
+			<skill name="DDMagic" id="4002" level="9" /> <!-- NPC HP Drain -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="134" lhand="6721" /> <!-- rhand: Sword of Nightmare lhand: Monster Only(Shield of Imperial Warlord Zombie) -->
+		<acquire exp="75344" sp="8555" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="39" />
+				<run ground="140" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4002" level="9" /> <!-- NPC HP Drain -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="18" /> <!-- Extremely Strong P. Def. -->
+			<skill id="4413" level="9" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3577" max="8355" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="5.3732">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="37.6722">
+					<item id="1866" min="2" max="6" chance="21.6999" /> <!-- Suede -->
+					<item id="1871" min="1" max="3" chance="43.3997" /> <!-- Charcoal -->
+					<item id="5220" min="1" max="1" chance="5.208" /> <!-- Metal Hardener -->
+					<item id="1885" min="1" max="1" chance="10.8499" /> <!-- High-Grade Suede -->
+					<item id="4041" min="1" max="1" chance="1.1322" /> <!-- Mold Hardener -->
+					<item id="960" min="1" max="1" chance="0.115" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.3968" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.5992" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0599" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="100" max="300" chance="16.2749" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5480" min="1" max="1" chance="11.8508" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="1885" min="1" max="3" chance="69.6251" /> <!-- High-Grade Suede -->
+				<item id="4041" min="1" max="1" chance="14.5305" /> <!-- Mold Hardener -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="7" grown="8" />
+			<height normal="30" grown="36" />
+		</collision>
+	</npc>
+	<npc id="21418" level="78" type="Monster" name="Imperial Royal Guard">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="74" />
+			<param name="MoveAroundSocial1" value="74" />
+			<param name="MoveAroundSocial2" value="74" />
+			<param name="WeaponID" value="5286" /> <!-- Berserker Blade -->
+			<param name="SelfBuff" value="0" />
+			<skill name="PhysicalSpecial" id="4572" level="9" /> <!-- NPC Triple Sonic Slash -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="142" /> <!-- rhand: Keshanberk -->
+		<acquire exp="32123" sp="3691" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="27" />
+				<run ground="160" />
+			</speed>
+			<hitTime>710</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4572" level="9" /> <!-- NPC Triple Sonic Slash -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1853" max="4327" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="13.2753">
+					<item id="5315" min="1" max="1" chance="0.3567" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5495" min="1" max="1" chance="38.5067" /> <!-- Sealed Shield of Nightmare Fragment -->
+					<item id="5312" min="1" max="1" chance="0.2496" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="30.3187" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.2496" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="30.3187" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="49.2298">
+					<item id="1868" min="3" max="9" chance="35.3108" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="42.373" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="10.5932" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="7.0622" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="3.5311" /> <!-- Thons -->
+					<item id="959" min="1" max="1" chance="0.0046" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="0.9498" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2375" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0237" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="3036" min="1" max="1" chance="0.3039" /> <!-- Recipe: Spiritshot S -->
+				<item id="5528" min="1" max="1" chance="16.3529" /> <!-- Sealed Majestic Circlet Design -->
+				<item id="4044" min="1" max="1" chance="29.603" /> <!-- Thons -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="12" grown="14.5" />
+			<height normal="31" grown="36" />
+		</collision>
+	</npc>
+	<npc id="21419" level="78" type="Monster" name="Imperial Royal Guard">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="74" />
+			<param name="MoveAroundSocial1" value="74" />
+			<param name="MoveAroundSocial2" value="74" />
+			<param name="WeaponID" value="5286" /> <!-- Berserker Blade -->
+			<skill name="PhysicalSpecial1" id="4573" level="9" /> <!-- NPC Sonic Blaster -->
+			<skill name="PhysicalSpecial2" id="4572" level="9" /> <!-- NPC Triple Sonic Slash -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="142" /> <!-- rhand: Keshanberk -->
+		<acquire exp="32694" sp="3756" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="27" />
+				<run ground="160" />
+			</speed>
+			<hitTime>710</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4572" level="9" /> <!-- NPC Triple Sonic Slash -->
+			<skill id="4573" level="9" /> <!-- NPC Sonic Blaster -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1887" max="4407" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="13.5199">
+					<item id="5315" min="1" max="1" chance="0.3567" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5495" min="1" max="1" chance="38.5067" /> <!-- Sealed Shield of Nightmare Fragment -->
+					<item id="5312" min="1" max="1" chance="0.2496" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="30.3187" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.2496" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="30.3187" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="41.5652">
+					<item id="1868" min="3" max="9" chance="35.3108" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="42.373" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="10.5932" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="7.0622" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="3.5311" /> <!-- Thons -->
+					<item id="959" min="1" max="1" chance="0.0055" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1457" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2864" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0287" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="3036" min="1" max="1" chance="0.3095" /> <!-- Recipe: Spiritshot S -->
+				<item id="5528" min="1" max="1" chance="16.6543" /> <!-- Sealed Majestic Circlet Design -->
+				<item id="4044" min="1" max="1" chance="30.1486" /> <!-- Thons -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="12" grown="14.5" />
+			<height normal="31" grown="36" />
+		</collision>
+	</npc>
+	<npc id="21420" level="78" type="Monster" name="Ashuras">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="100" />
+			<param name="MoveAroundSocial1" value="100" />
+			<param name="MoveAroundSocial2" value="100" />
+			<param name="MaxRoarCount" value="3" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpeedBonus" value="40" />
+			<param name="HealBonus" value="2.4" />
+			<param name="SpiritShotRate" value="30" />
+			<skill name="Fury" id="4317" level="1" /> <!-- Increase Rage Might -->
+			<skill name="SelfRangePhysicalSpecial" id="4072" level="7" /> <!-- Stun -->
+			<skill name="PhysicalSpecial" id="4572" level="7" /> <!-- NPC Triple Sonic Slash -->
+			<skill name="DeBuff" id="4076" level="3" /> <!-- Decrease Speed -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="38520" sp="4425" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="41" />
+				<run ground="200" />
+			</speed>
+			<hitTime>500</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4072" level="7" /> <!-- Stun -->
+			<skill id="4076" level="3" /> <!-- Decrease Speed -->
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4317" level="1" /> <!-- Increase Rage Might -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4572" level="7" /> <!-- NPC Triple Sonic Slash -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2306" max="5385" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.4593">
+					<item id="164" min="1" max="1" chance="0.0876" /> <!-- Elysian -->
+					<item id="5533" min="1" max="1" chance="24.9198" /> <!-- Elysian Head -->
+					<item id="213" min="1" max="1" chance="0.0876" /> <!-- Branch of the Mother Tree -->
+					<item id="5544" min="1" max="1" chance="24.8952" /> <!-- Branch of the Mother Tree Head -->
+					<item id="7895" min="1" max="1" chance="0.0876" /> <!-- Flaming Dragon Skull -->
+					<item id="8342" min="1" max="1" chance="24.9198" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="7902" min="1" max="1" chance="0.0876" /> <!-- Doom Crusher -->
+					<item id="8349" min="1" max="1" chance="24.9148" /> <!-- Doom Crusher Head -->
+				</group>
+				<group chance="39.9855">
+					<item id="1873" min="2" max="6" chance="10.5666" /> <!-- Silver Nugget -->
+					<item id="1868" min="3" max="9" chance="35.222" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="21.1332" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="30.1903" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="2.9109" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.007" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.4554" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3639" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0364" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5533" min="1" max="1" chance="4.6692" /> <!-- Elysian Head -->
+				<item id="5157" min="1" max="1" chance="0.3783" /> <!-- Recipe: Soulshot (S) Compressed Package (100%) -->
+				<item id="5534" min="1" max="1" chance="4.6733" /> <!-- Soul Bow Stave -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="37.5" />
+		</collision>
+	</npc>
+	<npc id="21421" level="78" type="Monster" name="Ashuras">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="100" />
+			<param name="MoveAroundSocial1" value="100" />
+			<param name="MoveAroundSocial2" value="100" />
+			<skill name="DDMagic" id="4592" level="9" /> <!-- Decrease P. Def. -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="36159" sp="4154" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="41" />
+				<run ground="200" />
+			</speed>
+			<hitTime>500</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4592" level="9" /> <!-- Decrease P. Def. -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2165" max="5055" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.2473">
+					<item id="164" min="1" max="1" chance="0.0876" /> <!-- Elysian -->
+					<item id="5533" min="1" max="1" chance="24.9198" /> <!-- Elysian Head -->
+					<item id="213" min="1" max="1" chance="0.0876" /> <!-- Branch of the Mother Tree -->
+					<item id="5544" min="1" max="1" chance="24.8952" /> <!-- Branch of the Mother Tree Head -->
+					<item id="7895" min="1" max="1" chance="0.0876" /> <!-- Flaming Dragon Skull -->
+					<item id="8342" min="1" max="1" chance="24.9198" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="7902" min="1" max="1" chance="0.0876" /> <!-- Doom Crusher -->
+					<item id="8349" min="1" max="1" chance="24.9148" /> <!-- Doom Crusher Head -->
+				</group>
+				<group chance="47.3684">
+					<item id="1873" min="2" max="6" chance="10.5666" /> <!-- Silver Nugget -->
+					<item id="1868" min="3" max="9" chance="35.222" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="21.1332" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="30.1903" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="2.3066" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0055" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1533" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2883" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0288" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5533" min="1" max="1" chance="4.383" /> <!-- Elysian Head -->
+				<item id="5157" min="1" max="1" chance="0.3551" /> <!-- Recipe: Soulshot (S) Compressed Package (100%) -->
+				<item id="5534" min="1" max="1" chance="4.3869" /> <!-- Soul Bow Stave -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="37.5" />
+		</collision>
+	</npc>
+	<npc id="21422" level="78" type="Monster" name="Dancer of Empire">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpeedBonus" value="40" />
+			<param name="HealBonus" value="2.4" />
+			<param name="SpiritShotRate" value="30" />
+			<skill name="W_LongRangeDDMagic" id="4566" level="9" /> <!-- NPC Eruption - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
+			<skill name="DDMagic" id="4657" level="9" /> <!-- Hold -->
+			<skill name="DeBuff" id="4037" level="2" /> <!-- Decrease P. Atk. -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="41480" sp="4766" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="80" />
+				<run ground="120" />
+			</speed>
+			<hitTime>560</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4037" level="2" /> <!-- Decrease P. Atk. -->
+			<skill id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
+			<skill id="4233" level="1" /> <!-- Vampiric Attack -->
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4566" level="9" /> <!-- NPC Eruption - Magic -->
+			<skill id="4657" level="9" /> <!-- Hold -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai type="MAGE" aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2483" max="5799" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.7294">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="45.8403">
+					<item id="1867" min="4" max="12" chance="18.6063" /> <!-- Animal Skin -->
+					<item id="1872" min="1" max="3" chance="49.6169" /> <!-- Animal Bone -->
+					<item id="1882" min="1" max="1" chance="24.8084" /> <!-- Leather -->
+					<item id="1894" min="1" max="1" chance="3.9171" /> <!-- Crafted Leather -->
+					<item id="4042" min="1" max="1" chance="2.7342" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0066" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.3671" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3418" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0341" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5162" min="1" max="1" chance="0.4074" /> <!-- Recipe: Spiritshot (S) Compressed Package (100%) -->
+				<item id="5538" min="1" max="1" chance="5.0281" /> <!-- Dragon Grinder Edge -->
+				<item id="5167" min="1" max="1" chance="0.4074" /> <!-- Recipe: Blessed Spiritshot (S) Compressed Package (100%) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+	</npc>
+	<npc id="21423" level="78" type="Monster" name="Dancer of Empire">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<skill name="W_LongRangeDDMagic" id="4566" level="9" /> <!-- NPC Eruption - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
+			<skill name="MagicHeal" id="4613" level="9" /> <!-- NPC Clan Heal -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="43973" sp="5052" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="80" />
+				<run ground="120" />
+			</speed>
+			<hitTime>560</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
+			<skill id="4233" level="1" /> <!-- Vampiric Attack -->
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4566" level="9" /> <!-- NPC Eruption - Magic -->
+			<skill id="4613" level="9" /> <!-- NPC Clan Heal -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai type="MAGE" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2632" max="6147" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.9535">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="48.5944">
+					<item id="1867" min="4" max="12" chance="18.6063" /> <!-- Animal Skin -->
+					<item id="1872" min="1" max="3" chance="49.6169" /> <!-- Animal Bone -->
+					<item id="1882" min="1" max="1" chance="24.8084" /> <!-- Leather -->
+					<item id="1894" min="1" max="1" chance="3.9171" /> <!-- Crafted Leather -->
+					<item id="4042" min="1" max="1" chance="2.7342" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0066" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.3671" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3418" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0341" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5162" min="1" max="1" chance="0.4318" /> <!-- Recipe: Spiritshot (S) Compressed Package (100%) -->
+				<item id="5538" min="1" max="1" chance="5.3301" /> <!-- Dragon Grinder Edge -->
+				<item id="5167" min="1" max="1" chance="0.4318" /> <!-- Recipe: Blessed Spiritshot (S) Compressed Package (100%) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+	</npc>
+	<npc id="21424" level="78" type="Monster" name="Ashkenas">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="100" />
+			<param name="MoveAroundSocial1" value="100" />
+			<param name="MoveAroundSocial2" value="100" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpeedBonus" value="40" />
+			<param name="HealBonus" value="2.4" />
+			<param name="SpiritShotRate" value="30" />
+			<skill name="PhysicalSpecial" id="4077" level="9" /> <!-- NPC Aura Burn -->
+			<skill name="DDMagic1" id="4596" level="9" /> <!-- Bleed -->
+			<skill name="DeBuff" id="4076" level="3" /> <!-- Decrease Speed -->
+			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="55732" sp="6403" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="41" />
+				<run ground="190" />
+			</speed>
+			<hitTime>500</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4076" level="3" /> <!-- Decrease Speed -->
+			<skill id="4077" level="9" /> <!-- NPC Aura Burn -->
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="14" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="8" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="8" /> <!-- Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4596" level="9" /> <!-- Bleed -->
+			<skill id="4633" level="3" /> <!-- NPC Buff - Acumen Empower Berserk -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3336" max="7791" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="5.005">
+					<item id="305" min="1" max="1" chance="0.3504" /> <!-- Tallum Glaive -->
+					<item id="5541" min="1" max="1" chance="99.6496" /> <!-- Tallum Glaive Edge -->
+				</group>
+				<group chance="41.6863">
+					<item id="1873" min="2" max="6" chance="13.1054" /> <!-- Silver Nugget -->
+					<item id="1868" min="15" max="45" chance="8.7369" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="26.2107" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="37.4439" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="4.0397" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0097" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.0199" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.505" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0504" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5544" min="1" max="1" chance="6.7489" /> <!-- Branch of the Mother Tree Head -->
+				<item id="5272" min="1" max="1" chance="0.5473" /> <!-- Recipe: Greater Soulshot (S) Compressed Package(100%) -->
+				<item id="5545" min="1" max="1" chance="6.7568" /> <!-- Dark Legion's Edge Blade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="37.5" />
+		</collision>
+	</npc>
+	<npc id="21425" level="78" type="Monster" name="Ashkenas">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="100" />
+			<param name="MoveAroundSocial1" value="100" />
+			<param name="MoveAroundSocial2" value="100" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpeedBonus" value="40" />
+			<param name="HealBonus" value="2.4" />
+			<param name="SpiritShotRate" value="30" />
+			<skill name="PhysicalSpecial" id="4584" level="9" /> <!-- Reducing P. Def Stun -->
+			<skill name="DDMagic1" id="4565" level="9" /> <!-- NPC Eruption -->
+			<skill name="DeBuff" id="4098" level="9" /> <!-- Silence -->
+			<!-- <skill name="SelfBuff" id="4632" level="3" /> --> <!-- NPC Buff - Acumen Empower WildMagic -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="56667" sp="6510" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="10" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="41" />
+				<run ground="190" />
+			</speed>
+			<hitTime>500</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4098" level="9" /> <!-- Silence -->
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="14" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="8" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="8" /> <!-- Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4565" level="9" /> <!-- NPC Eruption -->
+			<skill id="4584" level="9" /> <!-- Reducing P. Def Stun -->
+			<skill id="4632" level="3" /> <!-- NPC Buff - Acumen Empower WildMagic -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3392" max="7922" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="5.089">
+					<item id="305" min="1" max="1" chance="0.3504" /> <!-- Tallum Glaive -->
+					<item id="5541" min="1" max="1" chance="99.6496" /> <!-- Tallum Glaive Edge -->
+				</group>
+				<group chance="42.3858">
+					<item id="1873" min="2" max="6" chance="14.7121" /> <!-- Silver Nugget -->
+					<item id="1868" min="15" max="45" chance="9.8081" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="29.4242" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="42.0346" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="4.0397" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0097" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.0199" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.505" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0504" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5544" min="1" max="1" chance="6.8621" /> <!-- Branch of the Mother Tree Head -->
+				<item id="5272" min="1" max="1" chance="0.5565" /> <!-- Recipe: Greater Soulshot (S) Compressed Package(100%) -->
+				<item id="5545" min="1" max="1" chance="6.8702" /> <!-- Dark Legion's Edge Blade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="37.5" />
+		</collision>
+	</npc>
+	<npc id="21426" level="78" type="Monster" name="Abraxion">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="90" />
+			<param name="MoveAroundSocial1" value="90" />
+			<param name="MoveAroundSocial2" value="90" />
+			<skill name="SelfBuff1" id="4576" level="3" /> <!-- NPC Clan Buff - Damage Shield -->
+			<skill name="SelfBuff2" id="4585" level="3" /> <!-- NPC Clan Buff - Berserk Might -->
+			<skill name="SelfBuff3" id="4595" level="3" /> <!-- NPC Clan Buff - Acumen Shield -->
+			<skill name="SelfBuff4" id="4609" level="4" /> <!-- NPC Clan Buff - Vampiric Rage -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="65249" sp="7585" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
+			<attack physical="985.66600746" magical="699.2575207596" random="20" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="367.3536375" magical="253.534464" evasion="5" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="31" />
+				<run ground="130" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="15" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="6" /> <!-- Blunt Weapons -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4576" level="3" /> <!-- NPC Clan Buff - Damage Shield -->
+			<skill id="4585" level="3" /> <!-- NPC Clan Buff - Berserk Might -->
+			<skill id="4595" level="3" /> <!-- NPC Clan Buff - Acumen Shield -->
+			<skill id="4609" level="4" /> <!-- NPC Clan Buff - Vampiric Rage -->
+			<skill id="4789" level="8" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3040" max="7098" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.5652">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="38.0129">
+					<item id="1873" min="3" max="9" chance="9.9725" /> <!-- Silver Nugget -->
+					<item id="1868" min="4" max="12" chance="37.3967" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="29.9174" /> <!-- Mithril Ore -->
+					<item id="1895" min="3" max="9" chance="6.1056" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="4.0362" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0969" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.0181" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.5045" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0504" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="150" max="450" chance="12.4655" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6698" min="1" max="1" chance="44.0755" /> <!-- Sealed Tateossian Earring Part -->
+				<item id="6699" min="1" max="1" chance="48.9076" /> <!-- Sealed Tateossian Ring Gem -->
+				<item id="6700" min="1" max="1" chance="26.8632" /> <!-- Sealed Tateossian Necklace Chain -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="21" grown="24" />
+			<height normal="50" grown="60" />
+		</collision>
+	</npc>
+	<npc id="21427" level="78" type="Monster" name="Abraxion">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="90" />
+			<param name="MoveAroundSocial1" value="90" />
+			<param name="MoveAroundSocial2" value="90" />
+			<skill name="PhysicalSpecial" id="4560" level="9" /> <!-- NPC Fire Burn -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="38349" sp="4458" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
+			<attack physical="985.66600746" magical="699.2575207596" random="20" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="367.3536375" magical="253.534464" evasion="5" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="31" />
+				<run ground="130" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="15" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="6" /> <!-- Blunt Weapons -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4560" level="9" /> <!-- NPC Fire Burn -->
+			<skill id="4789" level="8" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2069" max="4833" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.1082">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="45.3109">
+					<item id="1873" min="1" max="1" chance="32.0837" /> <!-- Silver Nugget -->
+					<item id="1868" min="4" max="12" chance="20.0523" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="16.0418" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="22.9169" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="2.3054" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0553" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1527" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2882" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0289" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="150" max="450" chance="6.6842" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6698" min="1" max="1" chance="30.0088" /> <!-- Sealed Tateossian Earring Part -->
+				<item id="6699" min="1" max="1" chance="33.2987" /> <!-- Sealed Tateossian Ring Gem -->
+				<item id="6700" min="1" max="1" chance="18.2898" /> <!-- Sealed Tateossian Necklace Chain -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="21" grown="24" />
+			<height normal="50" grown="60" />
+		</collision>
+	</npc>
+	<npc id="21428" level="78" type="Monster" name="Hasturan">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="90" />
+			<param name="MoveAroundSocial1" value="90" />
+			<param name="MoveAroundSocial2" value="90" />
+			<skill name="SelfRangeDDMagic" id="4571" level="9" /> <!-- NPC Blazing Circle -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="36620" sp="4257" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
+			<attack physical="985.66600746" magical="699.2575207596" random="20" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="367.3536375" magical="253.534464" evasion="5" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="31" />
+				<run ground="150" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4233" level="1" /> <!-- Vampiric Attack -->
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="6" /> <!-- Blunt Weapons -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4571" level="9" /> <!-- NPC Blazing Circle -->
+			<skill id="4789" level="8" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2140" max="4997" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.2118">
+					<item id="236" min="1" max="1" chance="0.3502" /> <!-- Soul Separator -->
+					<item id="5537" min="1" max="1" chance="99.6498" /> <!-- Soul Separator Head -->
+				</group>
+				<group chance="47.1558">
+					<item id="1868" min="4" max="12" chance="19.5665" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="31.3065" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="7.8266" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="5.2177" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="2.6089" /> <!-- Thons -->
+					<item id="960" min="1" max="1" chance="0.055" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1452" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2863" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0285" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="30" max="90" chance="32.6109" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6701" min="1" max="1" chance="8.4097" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+				<item id="6702" min="1" max="1" chance="10.8255" /> <!-- Sealed Imperial Crusader Gaiters Pattern -->
+				<item id="6703" min="1" max="1" chance="22.4895" /> <!-- Sealed Imperial Crusader Gauntlets Design -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="21" grown="24" />
+			<height normal="50" grown="60" />
+		</collision>
+	</npc>
+	<npc id="21429" level="78" type="Monster" name="Hasturan">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="90" />
+			<param name="MoveAroundSocial1" value="90" />
+			<param name="MoveAroundSocial2" value="90" />
+			<skill name="W_LongRangeDDMagic" id="4151" level="9" /> <!-- NPC Windstrike - Magic -->
+			<skill name="PhysicalSpecialRange" id="4072" level="9" /> <!-- Stun -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="38238" sp="4445" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
+			<attack physical="985.66600746" magical="699.2575207596" random="20" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="367.3536375" magical="253.534464" evasion="5" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="31" />
+				<run ground="150" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4072" level="9" /> <!-- Stun -->
+			<skill id="4151" level="9" /> <!-- NPC Windstrike - Magic -->
+			<skill id="4233" level="1" /> <!-- Vampiric Attack -->
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="10" /> <!-- Slightly Weak P. Atk. -->
+			<skill id="4411" level="10" /> <!-- Slightly Weak M. Atk. -->
+			<skill id="4412" level="12" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="6" /> <!-- Blunt Weapons -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4789" level="8" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2234" max="5218" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.3537">
+					<item id="236" min="1" max="1" chance="0.3502" /> <!-- Soul Separator -->
+					<item id="5537" min="1" max="1" chance="99.6498" /> <!-- Soul Separator Head -->
+				</group>
+				<group chance="49.2394">
+					<item id="1868" min="4" max="12" chance="26.473" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="42.3568" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="10.5892" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="7.0595" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="3.5297" /> <!-- Thons -->
+					<item id="960" min="1" max="1" chance="0.055" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.1452" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.2863" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0285" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="150" max="450" chance="8.8243" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6701" min="1" max="1" chance="8.7813" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+				<item id="6702" min="1" max="1" chance="11.3038" /> <!-- Sealed Imperial Crusader Gaiters Pattern -->
+				<item id="6703" min="1" max="1" chance="23.4832" /> <!-- Sealed Imperial Crusader Gauntlets Design -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="21" grown="24" />
+			<height normal="50" grown="60" />
+		</collision>
+	</npc>
+	<npc id="21430" level="78" type="Monster" name="Arimanes">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="100" />
+			<param name="MoveAroundSocial1" value="100" />
+			<param name="MoveAroundSocial2" value="100" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<skill name="W_LongRangeDDMagic" id="4257" level="9" /> <!-- NPC Hydroblast - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
+			<skill name="Buff1" id="4585" level="3" /> <!-- NPC Clan Buff - Berserk Might -->
+			<skill name="Buff2" id="4601" level="3" /> <!-- NPC Clan Buff - Acumen Focus -->
+			<skill name="RangeDeBuff" id="4577" level="9" /> <!-- Decrease Accuracy -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<equipment rhand="6722" /> <!-- rhand: Monster Only(Ahrimanes) -->
+		<acquire exp="52809" sp="6139" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
+			<attack physical="985.66600746" magical="699.2575207596" random="10" critical="4" accuracy="9.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="367.3536375" magical="253.534464" evasion="5" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="35" />
+				<run ground="210" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
+			<skill id="4257" level="9" /> <!-- NPC Hydroblast - Magic -->
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="9" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="4" /> <!-- One-handed Sword -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4577" level="9" /> <!-- Decrease Accuracy -->
+			<skill id="4585" level="3" /> <!-- NPC Clan Buff - Berserk Might -->
+			<skill id="4601" level="3" /> <!-- NPC Clan Buff - Acumen Focus -->
+			<skill id="4789" level="8" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai type="MAGE" aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3086" max="7206" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.5998">
+					<item id="5320" min="1" max="1" chance="0.3352" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.6648" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.3352" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.6648" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="38.5881">
+					<item id="1873" min="3" max="9" chance="9.9725" /> <!-- Silver Nugget -->
+					<item id="1868" min="4" max="12" chance="37.3967" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="29.9174" /> <!-- Mithril Ore -->
+					<item id="1895" min="3" max="9" chance="6.1056" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="4.0362" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0969" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.0181" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.5045" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0504" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="150" max="450" chance="12.4655" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6704" min="1" max="1" chance="32.4316" /> <!-- Sealed Imperial Crusader Boots Design -->
+				<item id="6705" min="1" max="1" chance="31.7667" /> <!-- Sealed Imperial Crusader Shield Part -->
+				<item id="6706" min="1" max="1" chance="36.9508" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" grown="17" />
+			<height normal="57.75" grown="69" />
+		</collision>
+	</npc>
+	<npc id="21431" level="78" type="Monster" name="Arimanes">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="100" />
+			<param name="MoveAroundSocial1" value="100" />
+			<param name="MoveAroundSocial2" value="100" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<skill name="PhysicalSpecial" id="4560" level="9" /> <!-- NPC Fire Burn -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<equipment rhand="6722" /> <!-- rhand: Monster Only(Ahrimanes) -->
+		<acquire exp="45045" sp="5236" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
+			<attack physical="985.66600746" magical="699.2575207596" random="10" critical="4" accuracy="9.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="367.3536375" magical="253.534464" evasion="5" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="35" />
+				<run ground="210" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="9" /> <!-- Slightly Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Slightly Weak M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="4" /> <!-- One-handed Sword -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4560" level="9" /> <!-- NPC Fire Burn -->
+			<skill id="4789" level="8" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2632" max="6146" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="6.4824">
+					<item id="5320" min="1" max="1" chance="0.3352" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.6648" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.3352" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.6648" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="45.6679">
+					<item id="1873" min="3" max="9" chance="7.2987" /> <!-- Silver Nugget -->
+					<item id="1868" min="4" max="12" chance="27.3701" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="21.8961" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="31.2801" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="2.909" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0698" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.4545" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.3636" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0364" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="150" max="450" chance="9.1233" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6704" min="1" max="1" chance="27.6632" /> <!-- Sealed Imperial Crusader Boots Design -->
+				<item id="6705" min="1" max="1" chance="27.0961" /> <!-- Sealed Imperial Crusader Shield Part -->
+				<item id="6706" min="1" max="1" chance="31.5179" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" grown="17" />
+			<height normal="57.75" grown="69" />
+		</collision>
+	</npc>
+	<npc id="21432" level="78" type="Monster" name="Chakram Beetle">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<minions name="Privates">
+				<npc id="21433" count="1" respawnTime="0" weightPoint="1" /> <!-- Jamadar Beetle -->
+			</minions>
+			<skill name="PhysicalSpecial" id="4040" level="9" /> <!-- NPC Bow Attack -->
+			<skill name="MagicHeal" id="4065" level="9" /> <!-- NPC Heal -->
+			<!-- <skill name="SelfBuff" id="4341" level="1" /> --> <!-- Ultimate Buff, 3rd -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="72931" sp="8186" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" />
+			<speed>
+				<walk ground="45" />
+				<run ground="170" />
+			</speed>
+			<hitTime>590</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4040" level="9" /> <!-- NPC Bow Attack -->
+			<skill id="4065" level="9" /> <!-- NPC Heal -->
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4341" level="1" /> <!-- Ultimate Buff, 3rd -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="15" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3767" max="8798" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="5.6535">
+					<item id="270" min="1" max="1" chance="0.3503" /> <!-- Dragon Grinder -->
+					<item id="5538" min="1" max="1" chance="99.6497" /> <!-- Dragon Grinder Edge -->
+				</group>
+				<group chance="47.0737">
+					<item id="1873" min="2" max="6" chance="14.7121" /> <!-- Silver Nugget -->
+					<item id="1868" min="15" max="45" chance="9.8081" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="29.4242" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="42.0346" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="4.0397" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.009" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.0199" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.505" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0504" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5534" min="1" max="1" chance="7.6353" /> <!-- Soul Bow Stave -->
+				<item id="1808" min="1" max="1" chance="0.618" /> <!-- Recipe: Soulshot (S-Grade) -->
+				<item id="5537" min="1" max="1" chance="7.6301" /> <!-- Soul Separator Head -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="19" />
+			<height normal="54.5" />
+		</collision>
+	</npc>
+	<npc id="21433" level="78" type="Monster" name="Jamadar Beetle">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<skill name="PhysicalSpecial" id="4579" level="8" /> <!-- Bleed -->
+			<skill name="MagicHeal" id="4065" level="7" /> <!-- NPC Heal -->
+			<!-- <skill name="SelfBuff" id="4340" level="1" /> --> <!-- Ultimate Buff, 2nd -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="70728" sp="7839" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="340.4407808" magical="226.669315301277" evasion="0" />
+			<speed>
+				<walk ground="45" />
+				<run ground="175" />
+			</speed>
+			<hitTime>590</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4065" level="7" /> <!-- NPC Heal -->
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4340" level="1" /> <!-- Ultimate Buff, 2nd -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="15" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4579" level="8" /> <!-- Bleed -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3750" max="8758" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.0093">
+					<item id="5320" min="1" max="1" chance="0.3313" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.6687" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.3313" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.6687" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="46.8599">
+					<item id="1873" min="2" max="6" chance="14.7121" /> <!-- Silver Nugget -->
+					<item id="1868" min="15" max="45" chance="9.8081" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="29.4242" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="42.0346" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="4.0397" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0097" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.0199" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.505" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0504" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5538" min="1" max="1" chance="7.594" /> <!-- Dragon Grinder Edge -->
+				<item id="5167" min="1" max="1" chance="0.6152" /> <!-- Recipe: Blessed Spiritshot (S) Compressed Package (100%) -->
+				<item id="5541" min="1" max="1" chance="7.5924" /> <!-- Tallum Glaive Edge -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="20" grown="25" />
+			<height normal="43.6" grown="52.5" />
+		</collision>
+	</npc>
+	<npc id="21434" level="78" type="Monster" name="Seer of Blood">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="90" />
+			<param name="MoveAroundSocial1" value="90" />
+			<param name="MoveAroundSocial2" value="90" />
+			<minions name="Privates">
+				<npc id="21435" count="1" respawnTime="0" weightPoint="1" /> <!-- Guide of Offering -->
+				<npc id="21436" count="4" respawnTime="0" weightPoint="1" /> <!-- Leader of Offering -->
+				<npc id="21823" count="2" respawnTime="0" weightPoint="1" /> <!-- Executor of Offerings -->
+			</minions>
+			<param name="SummonSlave" value="21437" /> <!-- Offering Bug -->
+			<skill name="PhysicalSpecial1" id="4605" level="9" /> <!-- Surrender To Fire -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="141369" sp="16242" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
+			<attack physical="961.93701102" magical="677.644106544" random="20" critical="1" accuracy="13" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="361.0859925" magical="246.330714" evasion="4" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="31" />
+				<run ground="150" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="20" /> <!-- Extremely Strong P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="6" /> <!-- Blunt Weapons -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4605" level="9" /> <!-- Surrender To Fire -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>TOMB</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="6588" max="15386" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="16.2268">
+					<item id="5320" min="1" max="1" chance="0.3352" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.6648" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.3352" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.6648" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="49.3498">
+					<item id="1871" min="4" max="12" chance="50.2401" /> <!-- Charcoal -->
+					<item id="1866" min="7" max="21" chance="17.8632" /> <!-- Suede -->
+					<item id="1877" min="1" max="1" chance="16.0768" /> <!-- Adamantite Nugget -->
+					<item id="4041" min="1" max="1" chance="3.495" /> <!-- Mold Hardener -->
+					<item id="4040" min="1" max="1" chance="8.0863" /> <!-- Mold Lubricant -->
+					<item id="959" min="1" max="1" chance="0.0162" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="3.3693" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.8423" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0842" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1877" min="1" max="3" chance="63.1579" /> <!-- Adamantite Nugget -->
+				<item id="6342" min="1" max="3" chance="55.0856" /> <!-- Sealed Majestic Earring Gemstone -->
+				<item id="5282" min="1" max="1" chance="1.0808" /> <!-- Recipe: Greater Blessed Spiritshot (S) Compressed Package(100%) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="21" grown="24" />
+			<height normal="50" grown="60" />
+		</collision>
+	</npc>
+	<npc id="21435" level="78" type="Monster" name="Guide of Offering">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="85" />
+			<param name="MoveAroundSocial1" value="85" />
+			<param name="MoveAroundSocial2" value="85" />
+			<skill name="MobHate" id="4663" level="1" /> <!-- NPC Hate -->
+			<!-- <skill name="SelfBuff" id="4091" level="1" /> --> <!-- NPC Ogre Spirit Totem -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="134" lhand="6721" /> <!-- rhand: Sword of Nightmare lhand: Monster Only(Shield of Imperial Warlord Zombie) -->
+		<acquire exp="71536" sp="8029" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" shield="171" shieldRate="20" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="39" />
+				<run ground="150" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4091" level="1" /> <!-- NPC Ogre Spirit Totem -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4663" level="1" /> <!-- NPC Hate -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4499" max="10507" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="6.7573">
+					<item id="289" min="1" max="1" chance="0.35" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.65" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="44.6511">
+					<item id="1871" min="9" max="27" chance="13.0124" /> <!-- Charcoal -->
+					<item id="1866" min="2" max="6" chance="39.0372" /> <!-- Suede -->
+					<item id="1877" min="1" max="1" chance="9.3689" /> <!-- Adamantite Nugget -->
+					<item id="4041" min="1" max="1" chance="2.0367" /> <!-- Mold Hardener -->
+					<item id="4040" min="1" max="1" chance="6.1033" /> <!-- Mold Lubricant -->
+					<item id="960" min="1" max="1" chance="0.1221" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.543" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.6358" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0636" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="100" max="300" chance="29.2779" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="3036" min="1" max="1" chance="0.7381" /> <!-- Recipe: Spiritshot S -->
+				<item id="5538" min="1" max="1" chance="9.1103" /> <!-- Dragon Grinder Edge -->
+				<item id="1877" min="1" max="1" chance="81.8535" /> <!-- Adamantite Nugget -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="7" grown="8" />
+			<height normal="30" grown="36" />
+		</collision>
+	</npc>
+	<npc id="21436" level="78" type="Monster" name="Leader of Offering">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="85" />
+			<param name="MoveAroundSocial1" value="85" />
+			<param name="MoveAroundSocial2" value="85" />
+			<skill name="PhysicalSpecial" id="4605" level="9" /> <!-- Surrender To Fire -->
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="134" lhand="6721" /> <!-- rhand: Sword of Nightmare lhand: Monster Only(Shield of Imperial Warlord Zombie) -->
+		<acquire exp="74207" sp="8329" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="348.2025" magical="231.837152158566" evasion="0" shield="171" shieldRate="20" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
+			</attribute>
+			<speed>
+				<walk ground="39" />
+				<run ground="150" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4605" level="9" /> <!-- Surrender To Fire -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4667" max="10899" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.0055">
+					<item id="236" min="1" max="1" chance="0.3502" /> <!-- Soul Separator -->
+					<item id="5537" min="1" max="1" chance="99.6498" /> <!-- Soul Separator Head -->
+				</group>
+				<group chance="39.8279">
+					<item id="1867" min="4" max="12" chance="30.8529" /> <!-- Animal Skin -->
+					<item id="1872" min="7" max="21" chance="16.4549" /> <!-- Animal Bone -->
+					<item id="1882" min="1" max="1" chance="41.1372" /> <!-- Leather -->
+					<item id="1894" min="1" max="1" chance="6.4954" /> <!-- Crafted Leather -->
+					<item id="4042" min="1" max="1" chance="5.9149" /> <!-- Enria -->
+					<item id="959" min="1" max="1" chance="0.0142" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="2.9574" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.7394" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.074" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1894" min="1" max="1" chance="74.4816" /> <!-- Crafted Leather -->
+				<item id="5541" min="1" max="1" chance="9.4484" /> <!-- Tallum Glaive Edge -->
+				<item id="3957" min="1" max="1" chance="0.7656" /> <!-- Recipe: Blessed Spiritshot S -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="7" grown="8" />
+			<height normal="30" grown="36" />
+		</collision>
+	</npc>
+	<npc id="21437" level="78" type="Monster" name="Offering Bug">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="65" />
+			<param name="MoveAroundSocial1" value="65" />
+			<param name="MoveAroundSocial2" value="65" />
+			<skill name="PhysicalSpecial1" id="4605" level="8" /> <!-- Surrender To Fire -->
+			<skill name="MagicHeal" id="4613" level="8" /> <!-- NPC Clan Heal -->
+			<skill name="Bomb" id="4614" level="8" /> <!-- NPC Death Bomb -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="29956" sp="3320" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="340.4407808" magical="226.669315301277" evasion="0" />
+			<speed>
+				<walk ground="45" />
+				<run ground="180" />
+			</speed>
+			<hitTime>520</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4605" level="8" /> <!-- Surrender To Fire -->
+			<skill id="4613" level="8" /> <!-- NPC Clan Heal -->
+			<skill id="4614" level="8" /> <!-- NPC Death Bomb -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1932" max="4512" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.8985">
+					<item id="164" min="1" max="1" chance="0.0876" /> <!-- Elysian -->
+					<item id="5533" min="1" max="1" chance="24.9198" /> <!-- Elysian Head -->
+					<item id="213" min="1" max="1" chance="0.0876" /> <!-- Branch of the Mother Tree -->
+					<item id="5544" min="1" max="1" chance="24.8952" /> <!-- Branch of the Mother Tree Head -->
+					<item id="7895" min="1" max="1" chance="0.0876" /> <!-- Flaming Dragon Skull -->
+					<item id="8342" min="1" max="1" chance="24.9198" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="7902" min="1" max="1" chance="0.0876" /> <!-- Doom Crusher -->
+					<item id="8349" min="1" max="1" chance="24.9148" /> <!-- Doom Crusher Head -->
+				</group>
+				<group chance="41.6048">
+					<item id="1871" min="1" max="3" chance="27.6689" /> <!-- Charcoal -->
+					<item id="1866" min="2" max="6" chance="13.8345" /> <!-- Suede -->
+					<item id="1877" min="1" max="1" chance="3.3203" /> <!-- Adamantite Nugget -->
+					<item id="4041" min="1" max="1" chance="0.7218" /> <!-- Mold Hardener -->
+					<item id="4040" min="1" max="1" chance="2.8128" /> <!-- Mold Lubricant -->
+					<item id="960" min="1" max="1" chance="0.0563" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="1.172" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.293" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0293" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="20" max="60" chance="51.8793" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1877" min="1" max="1" chance="34.2037" /> <!-- Adamantite Nugget -->
+				<item id="4041" min="1" max="1" chance="7.4356" /> <!-- Mold Hardener -->
+				<item id="5544" min="1" max="1" chance="3.9083" /> <!-- Branch of the Mother Tree Head -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="22" />
+		</collision>
+	</npc>
+	<npc id="21438" level="65" type="Monster" name="Heathen Warrior">
+		<parameters>
+			<param name="MoveAroundSocial" value="80" />
+			<param name="MoveAroundSocial1" value="80" />
+			<param name="MoveAroundSocial2" value="80" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<param name="LongRangeGuardRate" value="5" />
+			<skill name="PhysicalSpecial" id="4032" level="6" />
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="946" lhand="945" /> <!-- Skeleton Dagger / Skeleton Buckler -->
+		<acquire exp="1790" sp="200" />
+		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
+			<vitals hp="2193.05993690852" hpRegen="7.5" mp="1188.15896188159" mpRegen="2.7" />
+			<attack physical="810.634538192247" magical="378.959428059065" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="272.257862619308" magical="199.235974453633" shield="136" shieldRate="20" />
+			<speed>
+				<walk ground="80" />
+				<run ground="175" />
+			</speed>
+			<hitTime>520</hitTime>
+			<abnormalResist physical="10" magical="10" />
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4032" level="6" /> <!-- Power Strike -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
+			<skill id="4275" level="2" /> <!-- Holy Attack Vulnerability -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4279" level="1" /> <!-- Fire Vulnerability -->
+			<skill id="4408" level="8" /> <!-- HP Increase (1/4x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="9" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4415" level="7" /> <!-- Dagger -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>0.25</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+			<clanList>
+				<clan>UNDEAD</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="229" max="535" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1567">
+					<item id="79" min="1" max="1" chance="0.1503" /> <!-- Sword of Damascus -->
+					<item id="4114" min="1" max="1" chance="33.2016" /> <!-- Sword of Damascus Blade -->
+					<item id="7883" min="1" max="1" chance="0.1503" /> <!-- Guardian Sword -->
+					<item id="8330" min="1" max="1" chance="33.1458" /> <!-- Guardian Sword Blade -->
+					<item id="7889" min="1" max="1" chance="0.1503" /> <!-- Wizard's Tear -->
+					<item id="8336" min="1" max="1" chance="33.2017" /> <!-- Blade of the Wizard's Tear -->
+				</group>
+				<group chance="1.996">
+					<item id="1873" min="1" max="1" chance="35.7284" /> <!-- Silver Nugget -->
+					<item id="1895" min="1" max="1" chance="25.5203" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="1.4887" /> <!-- Enria -->
+					<item id="729" min="1" max="1" chance="0.0099" /> <!-- Scroll: Enchant Weapon (A-Grade) -->
+					<item id="8729" min="1" max="1" chance="1.1909" /> <!-- Life Stone - Level 64 -->
+					<item id="8739" min="1" max="1" chance="0.2977" /> <!-- Mid-Grade Life Stone - Level 64 -->
+					<item id="8749" min="1" max="1" chance="0.0298" /> <!-- High-Grade Life Stone - Level 64 -->
+					<item id="8759" min="1" max="1" chance="0.0059" /> <!-- Top-Grade Life Stone - Level 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4077" min="1" max="1" chance="2.7151" /> <!-- Doom Shield Fragment -->
+				<item id="6333" min="1" max="1" chance="0.3465" /> <!-- Recipe: Sealed Phoenix Ring(70%) -->
+				<item id="4078" min="1" max="1" chance="0.8816" /> <!-- Blue Wolf Breastplate Part -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="28.5" />
+		</collision>
+	</npc>
+	<npc id="21439" level="66" type="Monster" name="Heathen Inmate">
+		<parameters>
+			<param name="MoveAroundSocial" value="130" />
+			<param name="MoveAroundSocial1" value="130" />
+			<param name="MoveAroundSocial2" value="130" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<param name="LongRangeGuardRate" value="5" />
+			<skill name="PhysicalSpecial" id="4073" level="6" />
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<acquire exp="1845" sp="208" />
+		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
+			<vitals hp="2246.05678233438" hpRegen="7.5" mp="1219.78913219789" mpRegen="2.7" />
+			<attack physical="833.555496312095" magical="391.94395092611" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="221.531286436067" magical="238.816362325065" />
+			<speed>
+				<walk ground="15" />
+				<run ground="175" />
+			</speed>
+			<hitTime>450</hitTime>
+			<abnormalResist physical="10" magical="10" />
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4073" level="6" /> <!-- Stun -->
+			<skill id="4275" level="2" /> <!-- Holy Attack Vulnerability -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4408" level="8" /> <!-- HP Increase (1/4x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="9" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>0.25</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+			<clanList>
+				<clan>UNDEAD</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="237" max="553" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1615">
+					<item id="97" min="1" max="1" chance="0.4523" /> <!-- Lance -->
+					<item id="4115" min="1" max="1" chance="99.5477" /> <!-- Lance Blade -->
+				</group>
+				<group chance="2.2431">
+					<item id="1873" min="1" max="1" chance="32.8609" /> <!-- Silver Nugget -->
+					<item id="5456" min="1" max="1" chance="0.0152" /> <!-- Recipe: Tallum Glaive(60%) -->
+					<item id="8729" min="1" max="1" chance="1.0954" /> <!-- Life Stone - Level 64 -->
+					<item id="8739" min="1" max="1" chance="0.2738" /> <!-- Mid-Grade Life Stone - Level 64 -->
+					<item id="8749" min="1" max="1" chance="0.0274" /> <!-- High-Grade Life Stone - Level 64 -->
+					<item id="8759" min="1" max="1" chance="0.0053" /> <!-- Top-Grade Life Stone - Level 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4116" min="1" max="1" chance="0.2726" /> <!-- Deadman's Glory Stone -->
+				<item id="5276" min="1" max="1" chance="0.0416" /> <!-- Recipe: Greater Spiritshot (A) Compressed Package(100%) -->
+				<item id="4117" min="1" max="1" chance="0.2726" /> <!-- Art of Battle Axe Blade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="30" grown="15.5" />
+			<height normal="40" grown="48.5" />
+		</collision>
+	</npc>
+	<npc id="21440" level="67" type="Monster" name="Heathen Archer">
+		<parameters>
+			<param name="MoveAroundSocial" value="157" />
+			<param name="MoveAroundSocial1" value="157" />
+			<param name="MoveAroundSocial2" value="157" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<param name="LongRangeGuardRate" value="5" />
+			<skill name="PhysicalSpecial" id="4040" level="6" />
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="284" /> <!-- Dark Elven Longbow -->
+		<acquire exp="2020" sp="230" />
+		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
+			<vitals hp="2296.52996845426" hpRegen="7.5" mp="1251.41930251419" mpRegen="2.7" />
+			<attack physical="703.779112870022" magical="405.308035287561" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<defence physical="225.517454433117" magical="242.443868386023" />
+			<speed>
+				<walk ground="40" />
+				<run ground="155" />
+			</speed>
+			<hitTime>800</hitTime>
+			<abnormalResist physical="10" magical="10" />
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4040" level="6" /> <!-- Power Shot -->
+			<skill id="4071" level="3" /> <!-- Bow/Crossbow Resistance -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
+			<skill id="4275" level="2" /> <!-- Holy Attack Vulnerability -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4279" level="1" /> <!-- Fire Vulnerability -->
+			<skill id="4408" level="8" /> <!-- HP Increase (1/4x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="9" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4415" level="9" /> <!-- Bow -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>0.25</sNpcPropHpRate>
+		<ai type="ARCHER" clanHelpRange="300" aggroRange="300">
+			<clanList>
+				<clan>UNDEAD</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="260" max="607" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8321">
+					<item id="2398" min="1" max="1" chance="0.1309" /> <!-- Blue Wolf Tunic -->
+					<item id="4084" min="1" max="1" chance="21.1296" /> <!-- Blue Wolf Tunic Fabric -->
+					<item id="2399" min="1" max="1" chance="0.1309" /> <!-- Tunic of Doom -->
+					<item id="4085" min="1" max="1" chance="21.1296" /> <!-- Tunic of Doom Pattern -->
+					<item id="2403" min="1" max="1" chance="0.2096" /> <!-- Blue Wolf Stockings -->
+					<item id="4086" min="1" max="1" chance="28.5298" /> <!-- Blue Wolf Stockings Pattern -->
+					<item id="2404" min="1" max="1" chance="0.2096" /> <!-- Stockings of Doom -->
+					<item id="4087" min="1" max="1" chance="28.53" /> <!-- Stockings of Doom Pattern -->
+				</group>
+				<group chance="1.3541">
+					<item id="1879" min="1" max="1" chance="24.895" /> <!-- Cokes -->
+					<item id="1875" min="1" max="1" chance="9.958" /> <!-- Stone of Purity -->
+					<item id="4040" min="1" max="1" chance="2.9874" /> <!-- Mold Lubricant -->
+					<item id="6335" min="1" max="1" chance="0.2872" /> <!-- Recipe: Sealed Majestic Necklace(70%) -->
+					<item id="8730" min="1" max="1" chance="1.6597" /> <!-- Life Stone - Level 67 -->
+					<item id="8740" min="1" max="1" chance="0.4149" /> <!-- Mid-Grade Life Stone - Level 67 -->
+					<item id="8750" min="1" max="1" chance="0.0415" /> <!-- High-Grade Life Stone - Level 67 -->
+					<item id="8760" min="1" max="1" chance="0.0083" /> <!-- Top-Grade Life Stone - Level 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4040" min="1" max="1" chance="1.3695" /> <!-- Mold Lubricant -->
+				<item id="1875" min="1" max="1" chance="4.5648" /> <!-- Stone of Purity -->
+				<item id="4099" min="1" max="1" chance="3.074" /> <!-- Sealed Doom Boots Part -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="27" />
+		</collision>
+	</npc>
+	<npc id="21441" level="68" type="Monster" name="Heathen Soldier">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<param name="LongRangeGuardRate" value="5" />
+			<skill name="PhysicalSpecial" id="4072" level="6" />
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="96" /> <!-- Scythe -->
+		<acquire exp="1959" sp="228" />
+		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
+			<vitals hp="2347.00315457413" hpRegen="7.5" mp="1282.23844282238" mpRegen="2.7" />
+			<attack physical="891.807478373778" magical="418.643482502829" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="287.007904228378" magical="209.743774639837" />
+			<speed>
+				<walk ground="50" />
+				<run ground="170" />
+			</speed>
+			<hitTime>210</hitTime>
+			<abnormalResist physical="10" magical="10" />
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4072" level="6" /> <!-- Stun -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
+			<skill id="4275" level="2" /> <!-- Holy Attack Vulnerability -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4279" level="1" /> <!-- Fire Vulnerability -->
+			<skill id="4408" level="8" /> <!-- HP Increase (1/4x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="9" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>0.25</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+			<clanList>
+				<clan>UNDEAD</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="253" max="590" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1335">
+					<item id="212" min="1" max="1" chance="0.1045" /> <!-- Dasparion's Staff -->
+					<item id="5543" min="1" max="1" chance="25.0791" /> <!-- Dasparion's Staff Head -->
+					<item id="2504" min="1" max="1" chance="0.1045" /> <!-- Meteor Shower -->
+					<item id="5532" min="1" max="1" chance="24.8449" /> <!-- Meteor Shower Head -->
+					<item id="7894" min="1" max="1" chance="0.1045" /> <!-- Spiritual Eye -->
+					<item id="8341" min="1" max="1" chance="24.8131" /> <!-- Spiritual Eye Piece -->
+					<item id="7899" min="1" max="1" chance="0.1045" /> <!-- Destroyer Hammer -->
+					<item id="8346" min="1" max="1" chance="24.8449" /> <!-- Hammer Piece of Destroyer -->
+				</group>
+				<group chance="1.4315">
+					<item id="4043" min="1" max="1" chance="4.5804" /> <!-- Asofe -->
+					<item id="5442" min="1" max="1" chance="0.0254" /> <!-- Recipe: Soul Bow(60%) -->
+					<item id="8730" min="1" max="1" chance="1.5268" /> <!-- Life Stone - Level 67 -->
+					<item id="8740" min="1" max="1" chance="0.3817" /> <!-- Mid-Grade Life Stone - Level 67 -->
+					<item id="8750" min="1" max="1" chance="0.0382" /> <!-- High-Grade Life Stone - Level 67 -->
+					<item id="8760" min="1" max="1" chance="0.0077" /> <!-- Top-Grade Life Stone - Level 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5448" min="1" max="1" chance="0.0123" /> <!-- Recipe: Soul Separator(60%) -->
+				<item id="5494" min="1" max="1" chance="1.3985" /> <!-- Sealed Dark Crystal Shield Fragment -->
+				<item id="729" min="1" max="1" chance="0.0074" /> <!-- Scroll: Enchant Weapon (A-Grade) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" grown="12" />
+			<height normal="28" grown="33" />
+		</collision>
+	</npc>
+	<npc id="21442" level="69" type="Monster" name="Heathen Knight">
+		<parameters>
+			<param name="MoveAroundSocial" value="215" />
+			<param name="MoveAroundSocial1" value="215" />
+			<param name="MoveAroundSocial2" value="215" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="30" />
+			<param name="LongRangeGuardRate" value="5" />
+			<skill name="PhysicalSpecial" id="4232" level="6" />
+		</parameters>
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<equipment rhand="150" lhand="103" /> <!-- Elemental Sword / Tower Shield -->
+		<acquire exp="2017" sp="236" />
+		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
+			<vitals hp="2397.47634069401" hpRegen="7.5" mp="1314.6796431468" mpRegen="2.7" />
+			<attack physical="921.470167730237" magical="431.947159244166" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="291.291749275583" magical="213.363849929887" shield="146" shieldRate="20" />
+			<speed>
+				<walk ground="40" />
+				<run ground="165" />
+			</speed>
+			<hitTime>170</hitTime>
+			<abnormalResist physical="10" magical="10" />
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4232" level="6" /> <!-- Spinning Slasher -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
+			<skill id="4275" level="2" /> <!-- Holy Attack Vulnerability -->
+			<skill id="4278" level="1" /> <!-- Dark Attack -->
+			<skill id="4279" level="1" /> <!-- Fire Vulnerability -->
+			<skill id="4408" level="8" /> <!-- HP Increase (1/4x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="9" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>0.25</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
+			<clanList>
+				<clan>UNDEAD</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="261" max="609" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1378">
+					<item id="212" min="1" max="1" chance="0.1045" /> <!-- Dasparion's Staff -->
+					<item id="5543" min="1" max="1" chance="25.0791" /> <!-- Dasparion's Staff Head -->
+					<item id="2504" min="1" max="1" chance="0.1045" /> <!-- Meteor Shower -->
+					<item id="5532" min="1" max="1" chance="24.8449" /> <!-- Meteor Shower Head -->
+					<item id="7894" min="1" max="1" chance="0.1045" /> <!-- Spiritual Eye -->
+					<item id="8341" min="1" max="1" chance="24.8131" /> <!-- Spiritual Eye Piece -->
+					<item id="7899" min="1" max="1" chance="0.1045" /> <!-- Destroyer Hammer -->
+					<item id="8346" min="1" max="1" chance="24.8449" /> <!-- Hammer Piece of Destroyer -->
+				</group>
+				<group chance="1.3437">
+					<item id="4043" min="1" max="1" chance="4.5787" /> <!-- Asofe -->
+					<item id="5450" min="1" max="1" chance="0.0254" /> <!-- Recipe: Dragon Grinder(60%) -->
+					<item id="8487" min="1" max="1" chance="0.0375" /> <!-- Recipe: Destroyer Hammer (60%) -->
+					<item id="8730" min="1" max="1" chance="1.5262" /> <!-- Life Stone - Level 67 -->
+					<item id="8740" min="1" max="1" chance="0.3816" /> <!-- Mid-Grade Life Stone - Level 67 -->
+					<item id="8750" min="1" max="1" chance="0.0382" /> <!-- High-Grade Life Stone - Level 67 -->
+					<item id="8760" min="1" max="1" chance="0.0076" /> <!-- Top-Grade Life Stone - Level 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5448" min="1" max="1" chance="0.0127" /> <!-- Recipe: Soul Separator(60%) -->
+				<item id="6341" min="1" max="1" chance="1.9011" /> <!-- Sealed Phoenix Earring Gemstone -->
+				<item id="729" min="1" max="1" chance="0.0076" /> <!-- Scroll: Enchant Weapon (A-Grade) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="25" />
+		</collision>
+	</npc>
+</list>

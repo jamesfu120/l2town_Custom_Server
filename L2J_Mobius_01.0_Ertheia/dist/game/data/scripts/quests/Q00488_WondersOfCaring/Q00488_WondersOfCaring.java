@@ -19,8 +19,8 @@ package quests.Q00488_WondersOfCaring;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -82,6 +82,11 @@ public class Q00488_WondersOfCaring extends Quest
 			}
 			case "32327-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -121,7 +126,7 @@ public class Q00488_WondersOfCaring extends Quest
 					}
 					else if (npc.getId() == DOLPHREN)
 					{
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						giveAdena(player, 490_545, true);
 						if (player.getLevel() >= MIN_LEVEL)
 						{

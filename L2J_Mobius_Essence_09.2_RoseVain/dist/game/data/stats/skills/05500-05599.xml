@@ -716,7 +716,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>83</mpConsume>
+		<mpConsume>66</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalDefence">
@@ -747,7 +748,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>83</mpConsume>
+		<mpConsume>66</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>971</power>
@@ -822,9 +824,9 @@
 			<value level="3">23</value>
 			<value level="4">31</value>
 			<value level="5">40</value>
-			<value level="6">50</value>
-			<value level="7">58</value>
-			<value level="8">62</value>
+			<value level="6">49</value>
+			<value level="7">57</value>
+			<value level="8">61</value>
 			<value level="9">64</value>
 			<value level="10">66</value>
 			<value level="11">68</value>
@@ -836,9 +838,9 @@
 			<value level="3">6</value>
 			<value level="4">8</value>
 			<value level="5">10</value>
-			<value level="6">12</value>
-			<value level="7">14</value>
-			<value level="8">15</value>
+			<value level="6">13</value>
+			<value level="7">15</value>
+			<value level="8">16</value>
 			<value level="9">16</value>
 			<value level="10">17</value>
 			<value level="11">17</value>
@@ -916,9 +918,9 @@
 			<value level="3">23</value>
 			<value level="4">31</value>
 			<value level="5">40</value>
-			<value level="6">50</value>
-			<value level="7">58</value>
-			<value level="8">62</value>
+			<value level="6">49</value>
+			<value level="7">57</value>
+			<value level="8">61</value>
 			<value level="9">64</value>
 			<value level="10">66</value>
 			<value level="11">68</value>
@@ -930,9 +932,9 @@
 			<value level="3">6</value>
 			<value level="4">8</value>
 			<value level="5">10</value>
-			<value level="6">12</value>
-			<value level="7">14</value>
-			<value level="8">15</value>
+			<value level="6">13</value>
+			<value level="7">15</value>
+			<value level="8">16</value>
 			<value level="9">16</value>
 			<value level="10">17</value>
 			<value level="11">17</value>
@@ -2815,8 +2817,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>118</mpConsume>
-		<mpInitialConsume>30</mpInitialConsume>
+		<mpConsume>119</mpConsume>
+		<mpInitialConsume>29</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="HpDrain">

@@ -519,18 +519,14 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>25</POISON>
-				<PARALYZE>15</PARALYZE>
-				<SLEEP>15</SLEEP>
-				<BLEED>25</BLEED>
-				<SHOCK>15</SHOCK>
+				<INFECTION>25</INFECTION>
+				<CONFUSION>15</CONFUSION>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>25</BLEED>
-				<SHOCK>15</SHOCK>
-				<POISON>25</POISON>
-				<SLEEP>15</SLEEP>
-				<PARALYZE>15</PARALYZE>
+				<INFECTION>25</INFECTION>
+				<CONFUSION>15</CONFUSION>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="DamageShield">
 				<amount>4</amount>
@@ -1584,10 +1580,10 @@
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">80</value>
 					<value level="2">100</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1674,7 +1670,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalDefence">
@@ -1787,7 +1783,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalEvasion">
@@ -2050,10 +2046,10 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<DERANGEMENT>10</DERANGEMENT>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>10</DERANGEMENT>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>12</amount>

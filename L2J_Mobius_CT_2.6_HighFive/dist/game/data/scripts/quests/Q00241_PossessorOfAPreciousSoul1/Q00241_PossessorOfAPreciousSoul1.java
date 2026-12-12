@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00241_PossessorOfAPreciousSoul1;
 
@@ -24,9 +28,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Possessor Of A PreciousSoul part 1 (241)<br>
- * Original Jython script by disKret.
- * @author Joxit
+ * Possessor Of A PreciousSoul part 1 (241)
+ * @author Joxit, Mobius
  */
 public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 {
@@ -59,9 +62,14 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 	private static final int RAHORAKTIS_MEDICINE = 7599;
 	private static final int VIRGILS_LETTER = 7677;
 	
-	// Rewards
-	private static final int CRIMSON_MOSS_CHANCE = 30;
-	private static final int MALRUK_SUCCUBUS_CLAW_CHANCE = 60;
+	// Misc
+	private static final int CLAW_COUNT = 10;
+	private static final int MOSS_COUNT = 5;
+	private static final int MIN_LEVEL = 50;
+	
+	// Retail rolls both drops out of 1000.
+	private static final int CRIMSON_MOSS_CHANCE = 100;
+	private static final int MALRUK_SUCCUBUS_CLAW_CHANCE = 100;
 	
 	public Q00241_PossessorOfAPreciousSoul1()
 	{
@@ -78,7 +86,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
 		if (!player.isSubClassActive())
@@ -86,11 +94,16 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 			return "no_sub.html";
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "31739-02.html":
 			{
-				qs.startQuest();
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "30753-02.html":
@@ -98,6 +111,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if (qs.isCond(1))
 				{
 					qs.setCond(2, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -106,6 +120,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if (qs.isCond(2))
 				{
 					qs.setCond(3, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -115,6 +130,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				{
 					takeItems(player, LEGEND_OF_SEVENTEEN, -1);
 					qs.setCond(5, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -123,16 +139,18 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if (qs.isCond(5))
 				{
 					qs.setCond(6, true);
+					htmltext = event;
 				}
 				break;
 			}
 			case "31042-05.html":
 			{
-				if (qs.isCond(7) && (getQuestItemsCount(player, MALRUK_SUCCUBUS_CLAW) >= 10))
+				if (qs.isCond(7) && (getQuestItemsCount(player, MALRUK_SUCCUBUS_CLAW) >= CLAW_COUNT))
 				{
 					takeItems(player, MALRUK_SUCCUBUS_CLAW, -1);
 					giveItems(player, ECHO_CRYSTAL, 1);
 					qs.setCond(8, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -142,6 +160,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				{
 					takeItems(player, ECHO_CRYSTAL, -1);
 					qs.setCond(9, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -151,6 +170,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				{
 					giveItems(player, POETRY_BOOK, 1);
 					qs.setCond(10, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -160,6 +180,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				{
 					takeItems(player, POETRY_BOOK, -1);
 					qs.setCond(11, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -168,6 +189,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if (qs.isCond(11))
 				{
 					qs.setCond(12, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -176,6 +198,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if (qs.isCond(12))
 				{
 					qs.setCond(13, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -184,16 +207,18 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if (qs.isCond(13))
 				{
 					qs.setCond(14, true);
+					htmltext = event;
 				}
 				break;
 			}
 			case "31336-05.html":
 			{
-				if (qs.isCond(15) && (getQuestItemsCount(player, CRIMSON_MOSS) >= 5))
+				if (qs.isCond(15) && (getQuestItemsCount(player, CRIMSON_MOSS) >= MOSS_COUNT))
 				{
 					takeItems(player, CRIMSON_MOSS, -1);
 					giveItems(player, RAHORAKTIS_MEDICINE, 1);
 					qs.setCond(16, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -203,6 +228,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				{
 					takeItems(player, RAHORAKTIS_MEDICINE, -1);
 					qs.setCond(17, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -211,6 +237,15 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if (qs.isCond(17))
 				{
 					qs.setCond(18, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "31740-04.html":
+			{
+				if (qs.getCond() >= 18)
+				{
+					htmltext = event;
 				}
 				break;
 			}
@@ -221,84 +256,13 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 					giveItems(player, VIRGILS_LETTER, 1);
 					addExpAndSp(player, 263043, 0);
 					qs.exitQuest(false, true);
+					htmltext = event;
 				}
 				break;
 			}
 		}
 		
-		return event;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember;
-		final QuestState qs;
-		switch (npc.getId())
-		{
-			case BARAHAM:
-			{
-				partyMember = getRandomPartyMember(player, 3);
-				if (partyMember == null)
-				{
-					return;
-				}
-				
-				qs = getQuestState(partyMember, false);
-				giveItems(player, LEGEND_OF_SEVENTEEN, 1);
-				qs.setCond(4, true);
-				break;
-			}
-			case MALRUK_SUCCUBUS_1:
-			case MALRUK_SUCCUBUS_TUREN_1:
-			case MALRUK_SUCCUBUS_2:
-			case MALRUK_SUCCUBUS_TUREN_2:
-			{
-				partyMember = getRandomPartyMember(player, 6);
-				if (partyMember == null)
-				{
-					return;
-				}
-				
-				qs = getQuestState(partyMember, false);
-				if ((MALRUK_SUCCUBUS_CLAW_CHANCE >= getRandom(100)) && (getQuestItemsCount(partyMember, MALRUK_SUCCUBUS_CLAW) < 10))
-				{
-					giveItems(partyMember, MALRUK_SUCCUBUS_CLAW, 1);
-					if (getQuestItemsCount(partyMember, MALRUK_SUCCUBUS_CLAW) == 10)
-					{
-						qs.setCond(7, true);
-					}
-					else
-					{
-						playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-				}
-				break;
-			}
-			case TAIK_ORC_SUPPLY_LEADER:
-			{
-				partyMember = getRandomPartyMember(player, 14);
-				if (partyMember == null)
-				{
-					return;
-				}
-				
-				qs = getQuestState(partyMember, false);
-				if ((CRIMSON_MOSS_CHANCE >= getRandom(100)) && (getQuestItemsCount(partyMember, CRIMSON_MOSS) < 5))
-				{
-					giveItems(partyMember, CRIMSON_MOSS, 1);
-					if (getQuestItemsCount(partyMember, CRIMSON_MOSS) == 5)
-					{
-						qs.setCond(15, true);
-					}
-					else
-					{
-						playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-				}
-				break;
-			}
-		}
+		return htmltext;
 	}
 	
 	@Override
@@ -320,7 +284,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (((player.getLevel() >= 50) && player.isSubClassActive()) ? "31739-01.htm" : "31739-00.htm");
+						htmltext = (((player.getLevel() >= MIN_LEVEL) && player.isSubClassActive()) ? "31739-01.htm" : "31739-00.htm");
 						break;
 					}
 					case State.STARTED:
@@ -384,35 +348,25 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 			}
 			case GABRIELLE:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(1))
 				{
-					case 1:
-					{
-						htmltext = "30753-01.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "30753-03.html";
-						break;
-					}
+					htmltext = "30753-01.html";
+				}
+				else if (qs.isCond(2))
+				{
+					htmltext = "30753-03.html";
 				}
 				break;
 			}
 			case GILMORE:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(2))
 				{
-					case 2:
-					{
-						htmltext = "30754-01.html";
-						break;
-					}
-					case 3:
-					{
-						htmltext = "30754-03.html";
-						break;
-					}
+					htmltext = "30754-01.html";
+				}
+				else if (qs.isCond(3))
+				{
+					htmltext = "30754-03.html";
 				}
 				break;
 			}
@@ -432,7 +386,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 					}
 					case 7:
 					{
-						if (getQuestItemsCount(player, MALRUK_SUCCUBUS_CLAW) >= 10)
+						if (getQuestItemsCount(player, MALRUK_SUCCUBUS_CLAW) >= CLAW_COUNT)
 						{
 							htmltext = "31042-03.html";
 						}
@@ -448,18 +402,13 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 			}
 			case STEDMIEL:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(9))
 				{
-					case 9:
-					{
-						htmltext = "30692-01.html";
-						break;
-					}
-					case 10:
-					{
-						htmltext = "30692-03.html";
-						break;
-					}
+					htmltext = "30692-01.html";
+				}
+				else if (qs.isCond(10))
+				{
+					htmltext = "30692-03.html";
 				}
 				break;
 			}
@@ -492,18 +441,13 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 			}
 			case OGMAR:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(12))
 				{
-					case 12:
-					{
-						htmltext = "31744-01.html";
-						break;
-					}
-					case 13:
-					{
-						htmltext = "31744-03.html";
-						break;
-					}
+					htmltext = "31744-01.html";
+				}
+				else if (qs.isCond(13))
+				{
+					htmltext = "31744-03.html";
 				}
 				break;
 			}
@@ -523,7 +467,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 					}
 					case 15:
 					{
-						if (getQuestItemsCount(player, CRIMSON_MOSS) >= 5)
+						if (getQuestItemsCount(player, CRIMSON_MOSS) >= MOSS_COUNT)
 						{
 							htmltext = "31336-03.html";
 						}
@@ -539,21 +483,13 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 			}
 			case KASSANDRA:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(16) && hasQuestItems(player, RAHORAKTIS_MEDICINE))
 				{
-					case 16:
-					{
-						if (hasQuestItems(player, RAHORAKTIS_MEDICINE))
-						{
-							htmltext = "31743-01.html";
-						}
-						break;
-					}
-					case 17:
-					{
-						htmltext = "31743-03.html";
-						break;
-					}
+					htmltext = "31743-01.html";
+				}
+				else if (qs.isCond(17))
+				{
+					htmltext = "31743-03.html";
 				}
 				break;
 			}
@@ -568,5 +504,66 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		switch (npc.getId())
+		{
+			case BARAHAM:
+			{
+				final Player partyMember = getRandomPartyMember(player, 3);
+				if (partyMember == null)
+				{
+					return;
+				}
+				
+				giveItems(partyMember, LEGEND_OF_SEVENTEEN, 1);
+				getQuestState(partyMember, false).setCond(4, true);
+				break;
+			}
+			case MALRUK_SUCCUBUS_1:
+			case MALRUK_SUCCUBUS_TUREN_1:
+			case MALRUK_SUCCUBUS_2:
+			case MALRUK_SUCCUBUS_TUREN_2:
+			{
+				collect(player, 6, MALRUK_SUCCUBUS_CLAW, CLAW_COUNT, MALRUK_SUCCUBUS_CLAW_CHANCE, 7);
+				break;
+			}
+			case TAIK_ORC_SUPPLY_LEADER:
+			{
+				collect(player, 14, CRIMSON_MOSS, MOSS_COUNT, CRIMSON_MOSS_CHANCE, 15);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Rolls a drop for one random party member on the given cond, then advances them when the set is complete.
+	 * @param killer the player who landed the kill
+	 * @param cond the cond a member must be on to qualify
+	 * @param itemId the item to drop
+	 * @param count how many the member needs
+	 * @param chance the retail drop chance, out of 1000
+	 * @param nextCond the cond to set once the set is complete
+	 */
+	private void collect(Player killer, int cond, int itemId, int count, int chance, int nextCond)
+	{
+		final Player partyMember = getRandomPartyMember(killer, cond);
+		if ((partyMember == null) || (getRandom(1000) >= chance) || (getQuestItemsCount(partyMember, itemId) >= count))
+		{
+			return;
+		}
+		
+		giveItems(partyMember, itemId, 1);
+		if (getQuestItemsCount(partyMember, itemId) >= count)
+		{
+			getQuestState(partyMember, false).setCond(nextCond, true);
+		}
+		else
+		{
+			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

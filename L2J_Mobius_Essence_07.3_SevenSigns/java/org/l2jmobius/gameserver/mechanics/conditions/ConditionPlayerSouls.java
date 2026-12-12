@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SoulType;
 
 /**
- * The Class ConditionPlayerSouls.
+ * This class checks if a player possesses a specific number of souls.<br>
+ * It is used to verify soul requirements for various game mechanics or skills.
  */
 public class ConditionPlayerSouls extends Condition
 {
@@ -34,9 +35,10 @@ public class ConditionPlayerSouls extends Condition
 	private final SoulType _type;
 	
 	/**
-	 * Instantiates a new condition player souls.
-	 * @param souls the souls
-	 * @param type the soul type
+	 * Creates a new {@code ConditionPlayerSouls} object.<br>
+	 * This condition checks for specific soul requirements.
+	 * @param souls The amount of souls required.
+	 * @param type The {@code SoulType} category to check.
 	 */
 	public ConditionPlayerSouls(int souls, SoulType type)
 	{
@@ -44,6 +46,16 @@ public class ConditionPlayerSouls extends Condition
 		_type = type;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the soul requirement.<br>
+	 * It verifies that the {@code effector} is a player.<br>
+	 * It also checks if the player has enough charged souls.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

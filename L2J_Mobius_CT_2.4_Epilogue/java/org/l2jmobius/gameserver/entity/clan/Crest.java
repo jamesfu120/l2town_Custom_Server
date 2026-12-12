@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.entity.clan;
 import org.l2jmobius.gameserver.entity.clan.enums.CrestType;
 
 /**
+ * Represents a clan crest within the game world.<br>
+ * This class manages the visual and functional data associated with a specific {@code CrestType}.
  * @author NosBit
  */
 public class Crest
@@ -27,6 +29,13 @@ public class Crest
 	private final byte[] _data;
 	private final CrestType _type;
 	
+	/**
+	 * Creates a new instance of the {@code Crest} class.<br>
+	 * This constructor initializes all required fields for a crest object.
+	 * @param id The unique identifier for the crest.
+	 * @param data The raw byte array containing the crest information.
+	 * @param type The {@code CrestType} category of this crest.
+	 */
 	public Crest(int id, byte[] data, CrestType type)
 	{
 		_id = id;
@@ -34,16 +43,31 @@ public class Crest
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code Crest}.<br>
+	 * This value is assigned when the object is created.
+	 * @return The {@code int} ID of the crest.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the raw data associated with this {@code Crest}.<br>
+	 * This method returns the internal byte array.
+	 * @return a {@code byte[]} containing the crest data.
+	 */
 	public byte[] getData()
 	{
 		return _data;
 	}
 	
+	/**
+	 * Retrieves the type of the {@code Crest}.<br>
+	 * This method returns the specific category assigned to this crest.
+	 * @return the {@code CrestType} of the current crest.
+	 */
 	public CrestType getType()
 	{
 		return _type;

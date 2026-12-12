@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillConditionAffectType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be cast based on the {@code AbnormalType} of the target.<br>
+ * This condition validates whether the current state allows for specific abnormal effects.
  * @author UnAfraid
  */
 public class OpCheckAbnormalSkillCondition implements ISkillCondition
@@ -34,6 +36,11 @@ public class OpCheckAbnormalSkillCondition implements ISkillCondition
 	private final boolean _hasAbnormal;
 	private final SkillConditionAffectType _affectType;
 	
+	/**
+	 * Creates a new {@code OpCheckAbnormalSkillCondition} using the provided parameters.<br>
+	 * This constructor initializes the condition type, level, and affect type from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public OpCheckAbnormalSkillCondition(StatSet params)
 	{
 		_type = params.getEnum("type", AbnormalType.class);
@@ -42,6 +49,15 @@ public class OpCheckAbnormalSkillCondition implements ISkillCondition
 		_affectType = params.getEnum("affectType", SkillConditionAffectType.class, SkillConditionAffectType.TARGET);
 	}
 	
+	/**
+	 * Checks if the skill can be used based on abnormal status conditions.<br>
+	 * It verifies if the {@code caster} or {@code target} has a specific abnormal type.<br>
+	 * The check depends on the required level and the expected presence of the effect.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

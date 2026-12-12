@@ -20,7 +20,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<specialLevel>-1</specialLevel>
-		<trait>CHANGEBODY</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="ChangeBody">
 				<templates>
@@ -34,17 +34,14 @@
 			<effect name="BuffBlock" />
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>CHANGEBODY,9</dispel>
@@ -66,7 +63,7 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>CHANGEBODY,-1</dispel>
@@ -348,7 +345,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>300</power>
@@ -552,7 +549,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<specialLevel>-1</specialLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>190000</power>
@@ -606,7 +603,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -656,7 +653,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>98</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -687,7 +684,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -717,7 +714,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -747,7 +744,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>98</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -778,7 +775,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>98</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -1128,7 +1125,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>190000</power>
@@ -1142,11 +1139,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1169,6 +1164,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>190000</power>
@@ -1201,7 +1197,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>170000</power>
@@ -1215,11 +1211,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1243,7 +1237,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -1283,7 +1277,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>230</power>
@@ -1330,7 +1324,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>230</power>
@@ -1377,7 +1371,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>230</power>
@@ -1418,7 +1412,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>210000</power>
@@ -1429,11 +1423,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<AIRBIND>100</AIRBIND>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1464,7 +1456,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>210000</power>
@@ -1475,11 +1467,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<AIRBIND>100</AIRBIND>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1510,6 +1500,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>180000</power>
@@ -1539,6 +1530,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>180000</power>
@@ -1569,7 +1561,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>280000</power>
@@ -1599,7 +1591,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>240000</power>
@@ -1610,11 +1602,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<AIRBIND>100</AIRBIND>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1642,7 +1632,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>350000</power>
@@ -1674,7 +1664,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>350000</power>
@@ -1705,7 +1695,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>5000</power>
@@ -1751,7 +1741,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="HpDrain">
 				<power>420</power>
@@ -1762,13 +1752,14 @@
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<SHOCK>100</SHOCK>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1854,7 +1845,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -1947,7 +1938,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>580</power>
@@ -1979,7 +1970,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>580</power>
@@ -2143,7 +2134,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>-1000000</amount>
@@ -2204,7 +2195,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>190000</power>
@@ -2217,11 +2208,9 @@
 				<speed>400</speed>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2244,7 +2233,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>190000</power>
@@ -2258,11 +2247,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2308,7 +2295,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>120000</power>
@@ -2342,7 +2329,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<trait>CHANGEBODY</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="ChangeBody">
 				<templates>
@@ -2389,7 +2376,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>1000</power>
@@ -2416,7 +2403,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<specialLevel>-1</specialLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="Hp">
 				<amount>-50</amount>
@@ -2497,7 +2484,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15078" toLevel="1" name="Scream Penetration">
 		<!-- Attacks an enemy at the front. -->
@@ -2568,7 +2555,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15082" toLevel="1" name="Thunder Arrow Shaft">
 		<!-- Inflicts powerful damage on nearby targets. -->
@@ -2629,7 +2616,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15085" toLevel="1" name="Lunacy">
 		<!-- Summons an invincible subordinate. -->
@@ -2668,7 +2655,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15087" toLevel="1" name="Chaos Shield">
 		<!-- Increases P./ M. Def. -->
@@ -2717,7 +2704,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15089" toLevel="1" name="Call Subordinate">
 		<!-- Summons a certain number of subordinates. -->
@@ -2782,7 +2769,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<specialLevel>-1</specialLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15092" toLevel="1" name="Magic Shield Destroy">
 		<!-- Inflicts Knockdown. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockdown, Knockdown). -->
@@ -2803,7 +2790,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<specialLevel>-1</specialLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15093" toLevel="1" name="Knock Down">
 		<!-- Destroys the shield and significantly decreases P./ M. Def. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -2824,7 +2811,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<specialLevel>-1</specialLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15094" toLevel="1" name="Clan's Flag">
 		<!-- Summons the Clan's Flag that applies buffs to the caster and nearby allies, and debuffs to nearby enemies. Consumes 2000 Spirit Ore. Available only to the clan leader. -->
@@ -2914,7 +2901,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<specialLevel>-1</specialLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15097" toLevel="1" name="Raid Boss">
 		<!-- One of the three demons that guard Kartia's Labyrinth. He came through the Interworld Rift on orders from Shillien from the Abyss of Hell. He is a high-ranking demon, and is often called the demon of greed. -->

@@ -21,7 +21,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -30,33 +30,59 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Relax effect implementation.
+ * This class handles the {@code Relax} effect logic.<br>
+ * It defines how the relaxation mechanic behaves when applied to a creature.
  */
 public class Relax extends AbstractEffect
 {
 	private final double _power;
 	
-	public Relax(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code Relax} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It also extracts the power value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Relax(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * It returns the value associated with {@code EffectFlag.RELAXING}.
+	 * @return The integer mask representing the relaxing flag.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.RELAXING.getMask();
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.RELAXING;
 	}
 	
+	/**
+	 * Handles the logic for the effect when it triggers over time.<br>
+	 * It checks if the target is alive and sitting before applying mana reduction.<br>
+	 * It also handles specific conditions for toggle skills regarding health and mana.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the effect continues, or {@code false} if it should stop.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead())
 		{
@@ -86,8 +112,18 @@ public class Relax extends AbstractEffect
 		return skill.isToggle();
 	}
 	
+	/**
+	 * This method is called when the effect first begins.<br>
+	 * It forces the {@code effected} creature to enter a resting state.<br>
+	 * Players will be forced to stand up if they were sitting down.<br>
+	 * Non-player creatures will have their AI intention set to rest.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isPlayer())
 		{

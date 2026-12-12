@@ -28,14 +28,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player meets the requirements to perform a fishing reeling skill.<br>
+ * This condition validates specific criteria for {@code Skill} execution during fishing activities.
  * @author Mobius
  */
 public class OpFishingReelingSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code OpFishingReelingSkillCondition}.<br>
+	 * This constructor initializes the condition using provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpFishingReelingSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the player is allowed to use a specific skill.<br>
+	 * This method verifies if the {@code caster} is currently in the fishing zone.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being used.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the player is in the correct zone, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

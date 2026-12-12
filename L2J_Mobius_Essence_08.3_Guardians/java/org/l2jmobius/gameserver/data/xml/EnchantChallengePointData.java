@@ -34,6 +34,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * Loads and provides enchant challenge point data from XML.
  * @author Serenitty
  */
 public class EnchantChallengePointData implements IXmlReader
@@ -53,11 +54,17 @@ public class EnchantChallengePointData implements IXmlReader
 	private int _maxPoints;
 	private int _maxTicketCharge;
 	
+	/**
+	 * Constructs the singleton and loads the configuration data.
+	 */
 	public EnchantChallengePointData()
 	{
 		load();
 	}
 	
+	/**
+	 * Clears the cached maps and parses the enchant challenge points XML.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -68,6 +75,11 @@ public class EnchantChallengePointData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _groupOptions.size() + " groups and " + _fees.size() + " options.");
 	}
 	
+	/**
+	 * Parses the XML document to populate max points, fees, group options and items.
+	 * @param document The {@code Document} containing the parsed XML.
+	 * @param file The source {@code File}.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -77,15 +89,16 @@ public class EnchantChallengePointData implements IXmlReader
 			{
 				for (Node z = n.getFirstChild(); z != null; z = z.getNextSibling())
 				{
-					if ("maxPoints".equalsIgnoreCase(z.getNodeName()))
+					final String zName = z.getNodeName();
+					if ("maxPoints".equalsIgnoreCase(zName))
 					{
 						_maxPoints = Integer.parseInt(z.getTextContent());
 					}
-					else if ("maxTicketCharge".equalsIgnoreCase(z.getNodeName()))
+					else if ("maxTicketCharge".equalsIgnoreCase(zName))
 					{
 						_maxTicketCharge = Integer.parseInt(z.getTextContent());
 					}
-					else if ("fees".equalsIgnoreCase(z.getNodeName()))
+					else if ("fees".equalsIgnoreCase(zName))
 					{
 						for (Node d = z.getFirstChild(); d != null; d = d.getNextSibling())
 						{
@@ -98,7 +111,7 @@ public class EnchantChallengePointData implements IXmlReader
 							}
 						}
 					}
-					else if ("groups".equalsIgnoreCase(z.getNodeName()))
+					else if ("groups".equalsIgnoreCase(zName))
 					{
 						for (Node d = z.getFirstChild(); d != null; d = d.getNextSibling())
 						{
@@ -116,7 +129,8 @@ public class EnchantChallengePointData implements IXmlReader
 								
 								for (Node e = d.getFirstChild(); e != null; e = e.getNextSibling())
 								{
-									if ("option".equalsIgnoreCase(e.getNodeName()))
+									final String eName = e.getNodeName();
+									if ("option".equalsIgnoreCase(eName))
 									{
 										final NamedNodeMap optionAttrs = e.getAttributes();
 										final int index = parseInteger(optionAttrs, "index");
@@ -125,7 +139,7 @@ public class EnchantChallengePointData implements IXmlReader
 										final int maxEnchant = parseInteger(optionAttrs, "maxEnchant");
 										options.put(index, new EnchantChallengePointsOptionInfo(index, chance, minEnchant, maxEnchant));
 									}
-									else if ("item".equals(e.getNodeName()))
+									else if ("item".equals(eName))
 									{
 										final NamedNodeMap itemAttrs = e.getAttributes();
 										final String[] itemIdsStr = parseString(itemAttrs, "id").split(";");
@@ -163,31 +177,61 @@ public class EnchantChallengePointData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the maximum number of points allowed.
+	 * @return The maximum points as an {@code int}.
+	 */
 	public int getMaxPoints()
 	{
 		return _maxPoints;
 	}
 	
+	/**
+	 * Retrieves the maximum allowed ticket charge.
+	 * @return The maximum ticket charge as an {@code int}.
+	 */
 	public int getMaxTicketCharge()
 	{
 		return _maxTicketCharge;
 	}
 	
+	/**
+	 * Retrieves the option configuration for the given group and option index.
+	 * @param groupId The group id.
+	 * @param optionIndex The option index within the group.
+	 * @return The matching {@code EnchantChallengePointsOptionInfo}.
+	 */
 	public EnchantChallengePointsOptionInfo getOptionInfo(int groupId, int optionIndex)
 	{
 		return _groupOptions.get(groupId).get(optionIndex);
 	}
 	
+	/**
+	 * Retrieves the challenge point item info for the given item id.
+	 * @param itemId The item id to look up.
+	 * @return The matching {@code EnchantChallengePointsItemInfo}, or {@code null} if not found.
+	 */
 	public EnchantChallengePointsItemInfo getInfoByItemId(int itemId)
 	{
 		return _items.get(itemId);
 	}
 	
+	/**
+	 * Retrieves the fee for the given option index.
+	 * @param optionIndex The option index.
+	 * @return The fee as an {@code int}.
+	 */
 	public int getFeeForOptionIndex(int optionIndex)
 	{
 		return _fees.get(optionIndex);
 	}
 	
+	/**
+	 * Awards challenge points for a failed enchantment based on the item enchant level.
+	 * @param player The {@code Player} who attempted the enchantment.
+	 * @param item The enchanted {@code Item}.
+	 * @return An {@code int[]} of group id and points awarded, or {@code -1} for both if the item is unknown.
+	 */
 	public int[] handleFailure(Player player, Item item)
 	{
 		final EnchantChallengePointsItemInfo info = getInfoByItemId(item.getId());
@@ -204,9 +248,10 @@ public class EnchantChallengePointData implements IXmlReader
 		final int pointsToGive = info.pointsByEnchantLevel().getOrDefault(item.getEnchantLevel(), 0);
 		if (pointsToGive > 0)
 		{
-			player.getChallengeInfo().getChallengePoints().compute(groupId, (_, v) -> v == null ? Math.min(getMaxPoints(), pointsToGive) : Math.min(getMaxPoints(), v + pointsToGive));
-			player.getChallengeInfo().setNowGroup(groupId);
-			player.getChallengeInfo().setNowGroup(pointsToGive);
+			final var challengeInfo = player.getChallengeInfo();
+			challengeInfo.getChallengePoints().compute(groupId, (_, v) -> v == null ? Math.min(getMaxPoints(), pointsToGive) : Math.min(getMaxPoints(), v + pointsToGive));
+			challengeInfo.setNowGroup(groupId);
+			challengeInfo.setNowGroup(pointsToGive);
 		}
 		
 		return new int[]
@@ -216,14 +261,31 @@ public class EnchantChallengePointData implements IXmlReader
 		};
 	}
 	
+	/**
+	 * Configuration for a single enchant challenge option, holding probability and level constraints.
+	 * @param index The option index.
+	 * @param chance The probability of this option.
+	 * @param minEnchant The minimum enchant level.
+	 * @param maxEnchant The maximum enchant level.
+	 */
 	public record EnchantChallengePointsOptionInfo(int index, int chance, int minEnchant, int maxEnchant)
 	{
 	}
 	
+	/**
+	 * Information for an item in the enchant challenge, mapping enchant levels to point costs.
+	 * @param itemId The item id.
+	 * @param groupId The group id.
+	 * @param pointsByEnchantLevel A map of enchant level to point cost.
+	 */
 	public record EnchantChallengePointsItemInfo(int itemId, int groupId, Map<Integer, Integer> pointsByEnchantLevel)
 	{
 	}
 	
+	/**
+	 * Retrieves the singleton instance.
+	 * @return The single {@code EnchantChallengePointData} instance.
+	 */
 	public static EnchantChallengePointData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

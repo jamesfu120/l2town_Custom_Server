@@ -37,7 +37,7 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 /**
  * Declaration of War (10569)
  * @URL https://l2wiki.com/Declaration_of_War
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10569_DeclarationOfWar extends Quest
 {
@@ -112,6 +112,11 @@ public class Q10569_DeclarationOfWar extends Quest
 			}
 			case "34222-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -123,6 +128,11 @@ public class Q10569_DeclarationOfWar extends Quest
 			}
 			case "34243-03.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;

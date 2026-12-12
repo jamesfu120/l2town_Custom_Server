@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00333_HuntOfTheBlackLion;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Hunt Of The Black Lion (333)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00333_HuntOfTheBlackLion extends Quest
 {
@@ -122,7 +126,6 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 		addTalkId(MERCENARY_CAPTAIN_SOPHYA, ABYSSAL_CELEBRANT_UNDRIAS, BLACKSMITH_RUPIO, IRON_GATES_LOCKIRIN, MERCENARY_REEDFOOT, GUILDSMAN_MORGON);
 		addKillId(MARSH_STAKATO, NEER_CRAWLER, SPECTER, SORROW_MAIDEN, NEER_CRAWLER_BERSERKER, STRAIN, GHOUL, OL_MAHUM_GUERILLA, OL_MAHUM_RAIDER, OL_MAHUM_MARKSMAN, OL_MAHUM_SERGEANT, OL_MAHUM_CAPTAIN, MARSH_STAKATO_WORKER, MARSH_STAKATO_SOLDIER, MARSH_STAKATO_DRONE, DELU_LIZARDMAN, DELU_LIZARDMAN_SCOUT, DELU_LIZARDMAN_WARRIOR, DELU_LIZARDMAN_HEADHUNTER, MARSH_STAKATO_MARQUESS);
 		registerQuestItems(BLACK_LION_MARK, CARGO_BOX_1ST, CARGO_BOX_2ND, CARGO_BOX_3RD, CARGO_BOX_4TH, STATUE_OF_SHILEN_HEAD, STATUE_OF_SHILEN_TORSO, STATUE_OF_SHILEN_ARM, STATUE_OF_SHILEN_LEG, COMPLETE_STATUE_OF_SHILEN, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE, COMPLETE_ANCIENT_TABLET, SOPHYAS_1ST_ORDER, SOPHYAS_2ND_ORDER, SOPHYAS_3RD_ORDER, SOPHYAS_4TH_ORDER, LIONS_CLAW, LIONS_EYE, GUILD_COIN, UNDEAD_ASH, BLOODY_AXE_INSIGNIA, DELU_LIZARDMAN_FANG, STAKATO_TALON);
-		addCondMaxLevel(39, getNoQuestMsg(null));
 	}
 	
 	@Override
@@ -302,6 +305,11 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 			}
 			case "30735-20.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, SOPHYAS_1ST_ORDER, -1);
 				takeItems(player, SOPHYAS_2ND_ORDER, -1);
 				takeItems(player, SOPHYAS_3RD_ORDER, -1);
@@ -324,7 +332,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				if (hasQuestItems(player, COMPLETE_STATUE_OF_SHILEN))
 				{
 					giveAdena(player, 30000, true);
-					takeItems(player, COMPLETE_STATUE_OF_SHILEN, 1);
+					takeItems(player, COMPLETE_STATUE_OF_SHILEN, -1);
 					htmltext = event;
 				}
 				break;
@@ -340,18 +348,18 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					if (getRandom(100) < 50)
 					{
 						giveItems(player, COMPLETE_STATUE_OF_SHILEN, 1);
-						takeItems(player, STATUE_OF_SHILEN_HEAD, 1);
-						takeItems(player, STATUE_OF_SHILEN_TORSO, 1);
-						takeItems(player, STATUE_OF_SHILEN_ARM, 1);
-						takeItems(player, STATUE_OF_SHILEN_LEG, 1);
+						takeItems(player, STATUE_OF_SHILEN_HEAD, -1);
+						takeItems(player, STATUE_OF_SHILEN_TORSO, -1);
+						takeItems(player, STATUE_OF_SHILEN_ARM, -1);
+						takeItems(player, STATUE_OF_SHILEN_LEG, -1);
 						htmltext = "30471-04.html";
 					}
 					else
 					{
-						takeItems(player, STATUE_OF_SHILEN_HEAD, 1);
-						takeItems(player, STATUE_OF_SHILEN_TORSO, 1);
-						takeItems(player, STATUE_OF_SHILEN_ARM, 1);
-						takeItems(player, STATUE_OF_SHILEN_LEG, 1);
+						takeItems(player, STATUE_OF_SHILEN_HEAD, -1);
+						takeItems(player, STATUE_OF_SHILEN_TORSO, -1);
+						takeItems(player, STATUE_OF_SHILEN_ARM, -1);
+						takeItems(player, STATUE_OF_SHILEN_LEG, -1);
 						htmltext = "30471-05.html";
 					}
 				}
@@ -368,18 +376,18 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					if (getRandom(100) < 50)
 					{
 						giveItems(player, COMPLETE_ANCIENT_TABLET, 1);
-						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE, 1);
-						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE, 1);
-						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE, 1);
-						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE, 1);
+						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE, -1);
+						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE, -1);
+						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE, -1);
+						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE, -1);
 						htmltext = "30471-07.html";
 					}
 					else
 					{
-						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE, 1);
-						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE, 1);
-						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE, 1);
-						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE, 1);
+						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_1ST_PIECE, -1);
+						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_2ND_PIECE, -1);
+						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_3RD_PIECE, -1);
+						takeItems(player, FRAGMENT_OF_ANCIENT_TABLET_4TH_PIECE, -1);
 						htmltext = "30471-08.html";
 					}
 				}
@@ -390,7 +398,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 				if (hasQuestItems(player, COMPLETE_ANCIENT_TABLET))
 				{
 					giveAdena(player, 30000, true);
-					takeItems(player, COMPLETE_ANCIENT_TABLET, 1);
+					takeItems(player, COMPLETE_ANCIENT_TABLET, -1);
 					htmltext = event;
 				}
 				break;
@@ -1073,15 +1081,15 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 					{
 						htmltext = "30735-14.html";
 					}
-					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) < 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) < 1))
+					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) >= 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) < 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) < 1))
 					{
 						htmltext = "30735-15.html";
 					}
-					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) < 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
+					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) >= 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) < 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
 					{
 						htmltext = "30735-15a.html";
 					}
-					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) >= 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) == 0))
+					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) >= 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) >= 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) == 0))
 					{
 						final long itemcount = getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON);
 						if (itemcount < 20)
@@ -1113,7 +1121,7 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 						qs.setMemoState(0);
 						htmltext = "30735-22.html";
 					}
-					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) == 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) >= 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
+					else if (((getQuestItemsCount(player, SOPHYAS_1ST_ORDER) + getQuestItemsCount(player, SOPHYAS_2ND_ORDER) + getQuestItemsCount(player, SOPHYAS_3RD_ORDER) + getQuestItemsCount(player, SOPHYAS_4TH_ORDER)) >= 1) && ((getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON)) >= 1) && ((getQuestItemsCount(player, CARGO_BOX_1ST) + getQuestItemsCount(player, CARGO_BOX_2ND) + getQuestItemsCount(player, CARGO_BOX_3RD) + getQuestItemsCount(player, CARGO_BOX_4TH)) >= 1))
 					{
 						final long itemcount = getQuestItemsCount(player, UNDEAD_ASH) + getQuestItemsCount(player, BLOODY_AXE_INSIGNIA) + getQuestItemsCount(player, DELU_LIZARDMAN_FANG) + getQuestItemsCount(player, STAKATO_TALON);
 						if (itemcount < 20)

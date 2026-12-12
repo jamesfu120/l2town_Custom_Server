@@ -41,9 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import custom.Validators.SubClassSkills;
 
 /**
- * Avant-Garde AI.<br>
- * Sub-Class Certification system, skill learning and certification canceling.<br>
- * Transformation skill learning and transformation scroll sell.
+ * Handles the {@code AvantGarde} AI logic for players.<br>
+ * Manages sub-class certifications, skill learning, and transformation scroll mechanics.
  * @author Zoey76
  */
 public class AvantGarde extends Script
@@ -68,6 +67,11 @@ public class AvantGarde extends Script
 		"ClassAbility80-"
 	};
 	
+	/**
+	 * Initializes the {@code AvantGarde} script.<br>
+	 * Registers the required NPC and talk IDs.<br>
+	 * Sets up the skill acquisition ID.
+	 */
 	public AvantGarde()
 	{
 		addStartNpc(AVANT_GARDE);
@@ -76,6 +80,14 @@ public class AvantGarde extends Script
 		addAcquireSkillId(AVANT_GARDE);
 	}
 	
+	/**
+	 * Handles the logic when a player attempts to acquire a skill.<br>
+	 * It displays specific skill lists based on the acquisition type.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} attempting to learn the skill.
+	 * @param skill The {@code Skill} being acquired.
+	 * @param type The {@code AcquireSkillType} category of the skill.
+	 */
 	@Override
 	public void onAcquireSkill(Npc npc, Player player, Skill skill, AcquireSkillType type)
 	{
@@ -94,6 +106,15 @@ public class AvantGarde extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events for the Avant-Garde NPC.<br>
+	 * This method processes requests like learning skills, buying items, and canceling certifications.<br>
+	 * It returns the HTML content to display based on the player's status and actions.
+	 * @param event The name of the event or HTML file being requested.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} containing the HTML text to be sent to the client.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -293,12 +314,26 @@ public class AvantGarde extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method returns the path to the HTML file displayed during the first dialogue.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "32323-01.html";
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method returns the path to the HTML file for the dialogue.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -306,8 +341,10 @@ public class AvantGarde extends Script
 	}
 	
 	/**
-	 * Display the Sub-Class Skill list to the player.
-	 * @param player the player
+	 * Displays the list of available sub-class skills to a player.<br>
+	 * It retrieves valid skills from {@code SkillTreeData}.<br>
+	 * If no skills are found, it sends a system message to the player.
+	 * @param player The {@code Player} who will receive the skill list.
 	 */
 	public static void showSubClassSkillList(Player player)
 	{
@@ -317,10 +354,12 @@ public class AvantGarde extends Script
 		
 		for (SkillLearn s : subClassSkills)
 		{
-			if (SkillData.getInstance().getSkill(s.getSkillId(), s.getSkillLevel()) != null)
+			final int skillId = s.getSkillId();
+			final int skillLevel = s.getSkillLevel();
+			if (SkillData.getInstance().getSkill(skillId, skillLevel) != null)
 			{
 				count++;
-				asl.addSkill(s.getSkillId(), s.getSkillLevel(), s.getSkillLevel(), 0, 0);
+				asl.addSkill(skillId, skillLevel, skillLevel, 0, 0);
 			}
 		}
 		
@@ -335,8 +374,11 @@ public class AvantGarde extends Script
 	}
 	
 	/**
-	 * This displays Transformation Skill List to the player.
-	 * @param player the active character.
+	 * Displays the list of available transformation skills to the player.<br>
+	 * It checks for learnable skills based on the current character data.<br>
+	 * If no skills are available, it sends a message regarding the required level.<br>
+	 * Otherwise, it sends an {@code AcquireSkillList} packet containing all valid skills.
+	 * @param player The {@code Player} who will receive the skill list or notification.
 	 */
 	public static void showTransformSkillList(Player player)
 	{
@@ -374,6 +416,11 @@ public class AvantGarde extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AvantGarde} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new AvantGarde();

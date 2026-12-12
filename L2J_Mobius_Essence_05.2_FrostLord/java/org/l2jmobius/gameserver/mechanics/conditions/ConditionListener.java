@@ -17,11 +17,9 @@
 package org.l2jmobius.gameserver.mechanics.conditions;
 
 /**
- * The listener interface for receiving condition events.<br>
- * The class that is interested in processing a condition event implements this interface,<br>
- * and the object created with that class is registered with a component using the component's<br>
- * <code>addConditionListener<code> method.<br>
- * When the condition event occurs, that object's appropriate method is invoked.
+ * This interface allows classes to listen for and process condition events.<br>
+ * Classes implementing {@code ConditionListener} are registered via a component's {@code addConditionListener} method.<br>
+ * The appropriate methods will be invoked automatically when a condition event occurs.
  * @author mkizub
  */
 public interface ConditionListener

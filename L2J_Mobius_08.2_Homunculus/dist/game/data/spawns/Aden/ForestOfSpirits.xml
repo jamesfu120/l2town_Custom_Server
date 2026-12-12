@@ -1,5 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="pf_1725_0011" minZ="-14281" maxZ="-13981">
+				<node x="-82166" y="245900" />
+				<node x="-82466" y="245900" />
+				<node x="-82466" y="245900" />
+				<node x="-82466" y="245900" />
+				<node x="-82616" y="246159" />
+				<node x="-82316" y="246159" />
+			</territory>
+		</territories>
+		<npc id="24625" count="1" respawnTime="18sec" /> <!-- Treant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="pf_1725_0021" minZ="-14281" maxZ="-13981">
+				<node x="-81966" y="245900" />
+				<node x="-82066" y="245900" />
+				<node x="-82266" y="246246" />
+				<node x="-82666" y="246246" />
+				<node x="-82716" y="246333" />
+				<node x="-82216" y="246333" />
+			</territory>
+		</territories>
+		<npc id="24628" count="1" respawnTime="24sec" /> <!-- Honeybee -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="pf_1725_0022" minZ="-14281" maxZ="-13981">
+				<node x="-82716" y="246333" />
+				<node x="-82666" y="246246" />
+				<node x="-82866" y="245900" />
+				<node x="-82666" y="245553" />
+				<node x="-82716" y="245466" />
+				<node x="-82966" y="245900" />
+			</territory>
+		</territories>
+		<npc id="24626" count="1" respawnTime="24sec" /> <!-- Ratel -->
+		<npc id="24629" count="1" respawnTime="24sec" /> <!-- Growler -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="pf_1725_0023" minZ="-14281" maxZ="-13981">
+				<node x="-82716" y="245466" />
+				<node x="-82666" y="245553" />
+				<node x="-82266" y="245553" />
+				<node x="-82066" y="245900" />
+				<node x="-81966" y="245900" />
+				<node x="-82216" y="245466" />
+			</territory>
+		</territories>
+		<npc id="24627" count="1" respawnTime="24sec" /> <!-- Kiku -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="pf_1725_0031" minZ="-14281" maxZ="-13981">
+				<node x="-81766" y="245900" />
+				<node x="-81866" y="245900" />
+				<node x="-82166" y="246419" />
+				<node x="-82766" y="246419" />
+				<node x="-82816" y="246506" />
+				<node x="-82116" y="246506" />
+			</territory>
+		</territories>
+		<npc id="24629" count="1" respawnTime="26sec" /> <!-- Growler -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="pf_1725_0032" minZ="-14281" maxZ="-13981">
+				<node x="-82816" y="246506" />
+				<node x="-82766" y="246419" />
+				<node x="-83066" y="245900" />
+				<node x="-82766" y="245380" />
+				<node x="-82816" y="245293" />
+				<node x="-83166" y="245900" />
+			</territory>
+		</territories>
+		<npc id="24628" count="1" respawnTime="26sec" /> <!-- Honeybee -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="pf_1725_0033" minZ="-14281" maxZ="-13981">
+				<node x="-82816" y="245293" />
+				<node x="-82766" y="245380" />
+				<node x="-82166" y="245380" />
+				<node x="-81866" y="245900" />
+				<node x="-81766" y="245900" />
+				<node x="-82116" y="245293" />
+			</territory>
+		</territories>
+		<npc id="24629" count="1" respawnTime="26sec" /> <!-- Growler -->
+	</spawn>
 	<spawn name="ForestOfSpirits">
 		<group>
 			<npc id="24630" x="-81336" y="245944" z="-14157" heading="16530" respawnTime="60sec" /> <!-- Evolved Growler -->
@@ -7,22 +99,14 @@
 			<npc id="24629" x="-81640" y="246168" z="-14157" heading="10603" respawnTime="60sec" /> <!-- Growler -->
 			<npc id="24629" x="-81848" y="246664" z="-14157" heading="18802" respawnTime="60sec" /> <!-- Growler -->
 			<npc id="24629" x="-82744" y="246344" z="-14153" heading="54507" respawnTime="60sec" /> <!-- Growler -->
-			<npc id="24629" x="-82856" y="245848" z="-14160" heading="46992" respawnTime="60sec" /> <!-- Growler -->
-			<npc id="24629" x="-82449" y="245293" z="-14160" heading="55619" respawnTime="60sec" /> <!-- Growler -->
-			<npc id="24627" x="-82312" y="245528" z="-14157" heading="18259" respawnTime="60sec" /> <!-- Kiku -->
 			<npc id="24627" x="-81944" y="245864" z="-14156" heading="7064" respawnTime="60sec" /> <!-- Kiku -->
 			<npc id="24627" x="-81960" y="246376" z="-14157" heading="21032" respawnTime="60sec" /> <!-- Kiku -->
 			<npc id="24627" x="-82456" y="246568" z="-14154" heading="30288" respawnTime="60sec" /> <!-- Kiku -->
-			<npc id="24628" x="-82216" y="246200" z="-14158" heading="50624" respawnTime="60sec" /> <!-- Honeybee -->
-			<npc id="24628" x="-83000" y="246056" z="-14156" heading="64254" respawnTime="60sec" /> <!-- Honeybee -->
-			<npc id="24625" x="-82328" y="245928" z="-14160" heading="57922" respawnTime="60sec" /> <!-- Treant -->
 			<npc id="24625" x="-82696" y="246072" z="-14149" heading="17355" respawnTime="60sec" /> <!-- Treant -->
 			<npc id="24625" x="-81784" y="245592" z="-14157" heading="62351" respawnTime="60sec" /> <!-- Treant -->
 			<npc id="24625" x="-81784" y="245704" z="-14157" heading="16979" respawnTime="60sec" /> <!-- Treant -->
-			<npc id="24626" x="-82712" y="245576" z="-14152" heading="36094" respawnTime="60sec" /> <!-- Ratel -->
 			<npc id="24626" x="-81848" y="246232" z="-14157" heading="7048" respawnTime="60sec" /> <!-- Ratel -->
 			<npc id="24626" x="-82168" y="245272" z="-14160" heading="45511" respawnTime="60sec" /> <!-- Ratel -->
-			<npc id="24629" x="-82120" y="246424" z="-14154" heading="15639" respawnTime="60sec" /> <!-- Growler -->
 			<npc id="24630" x="-82712" y="246552" z="-14153" heading="27043" respawnTime="60sec" /> <!-- Evolved Growler -->
 			<npc id="24629" x="-82968" y="246264" z="-14151" heading="41494" respawnTime="60sec" /> <!-- Growler -->
 			<npc id="24627" x="-82696" y="245384" z="-14153" heading="59660" respawnTime="60sec" /> <!-- Kiku -->

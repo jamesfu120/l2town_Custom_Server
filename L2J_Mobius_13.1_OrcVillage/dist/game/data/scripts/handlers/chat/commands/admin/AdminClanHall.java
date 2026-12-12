@@ -31,6 +31,7 @@ import java.util.regex.Pattern;
 
 import org.l2jmobius.gameserver.data.xml.ClanHallData;
 import org.l2jmobius.gameserver.entity.Location;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.residences.ClanHall;
@@ -45,7 +46,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Clan Hall admin commands.
+ * Handles administrative commands related to {@code ClanHall} management.<br>
+ * This class allows administrators to perform various actions on clan residences.
  * @author St3eT, Mobius
  */
 public class AdminClanHall implements IAdminCommandHandler
@@ -57,6 +59,14 @@ public class AdminClanHall implements IAdminCommandHandler
 		"admin_clanhall",
 	};
 	
+	/**
+	 * Processes the admin clan hall command.<br>
+	 * This method checks if the input {@code command} matches the required keyword.<br>
+	 * If it matches, it triggers the bypass processing for the {@code Player}.
+	 * @param command The full command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -70,6 +80,14 @@ public class AdminClanHall implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Executes a specific administrative action on a {@code ClanHall}.<br>
+	 * It handles operations like opening doors, teleporting, and changing ownership.
+	 * @param player The {@code Player} who is executing the command.
+	 * @param clanHallId The unique identifier of the {@code ClanHall}.
+	 * @param action The name of the action to perform.
+	 * @param actionVal The value or parameter required for the specific action.
+	 */
 	private void doAction(Player player, int clanHallId, String action, String actionVal)
 	{
 		final ClanHall clanHall = ClanHallData.getInstance().getClanHallById(clanHallId);
@@ -105,6 +123,7 @@ public class AdminClanHall implements IAdminCommandHandler
 							default:
 							{
 								loc = player.getLocation();
+								break;
 							}
 						}
 						
@@ -114,9 +133,10 @@ public class AdminClanHall implements IAdminCommandHandler
 				}
 				case "give":
 				{
-					if ((player.getTarget() != null) && player.getTarget().isPlayer())
+					final WorldObject targetPlayer = player.getTarget();
+					if ((targetPlayer != null) && targetPlayer.isPlayer())
 					{
-						final Clan targetClan = player.getTarget().asPlayer().getClan();
+						final Clan targetClan = targetPlayer.asPlayer().getClan();
 						if ((targetClan == null) || (targetClan.getHideoutId() != 0))
 						{
 							player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
@@ -163,6 +183,13 @@ public class AdminClanHall implements IAdminCommandHandler
 		onCommand("admin_clanhall id=" + clanHallId, player);
 	}
 	
+	/**
+	 * Sends the list of clan halls to a specific player.<br>
+	 * This method generates an HTML page showing all available residences.<br>
+	 * It handles pagination based on the provided page number.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param page The page number to display.
+	 */
 	private void sendClanHallList(Player player, int page)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
@@ -177,8 +204,9 @@ public class AdminClanHall implements IAdminCommandHandler
 			.style(ButtonsStyle.INSTANCE)
 			.bodyHandler((pages, clanHall, sb) ->
 		{
+			final long residenceId = clanHall.getResidenceId();
 			sb.append("<table border=0 cellpadding=0 cellspacing=0 bgcolor=\"363636\">");
-			sb.append("<tr><td align=center fixwidth=\"250\"><font color=\"LEVEL\">&%" + clanHall.getResidenceId() + "; (" + clanHall.getResidenceId() + ")</font></td></tr>");
+			sb.append("<tr><td align=center fixwidth=\"250\"><font color=\"LEVEL\">&" + residenceId + "; (" + residenceId + ")</font></td></tr>");
 			sb.append("</table>");
 
 			sb.append("<table border=0 cellpadding=0 cellspacing=0 bgcolor=\"363636\">");
@@ -191,13 +219,13 @@ public class AdminClanHall implements IAdminCommandHandler
 			sb.append("<tr>");
 			sb.append("<td align=center fixwidth=\"83\">Location:</td>");
 			sb.append("<td align=center fixwidth=\"83\"></td>");
-			sb.append("<td align=center fixwidth=\"83\">&^" + clanHall.getResidenceId() + ";</td>");
+			sb.append("<td align=center fixwidth=\"83\">&^" + residenceId + ";</td>");
 			sb.append("</tr>");
 			
 			sb.append("<tr>");
 			sb.append("<td align=center fixwidth=\"83\">Detailed Info:</td>");
 			sb.append("<td align=center fixwidth=\"83\"></td>");
-			sb.append("<td align=center fixwidth=\"83\"><button value=\"Show me!\" action=\"bypass -h admin_clanhall id=" + clanHall.getResidenceId() + "\" width=\"85\" height=\"20\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+			sb.append("<td align=center fixwidth=\"83\"><button value=\"Show me!\" action=\"bypass -h admin_clanhall id=" + residenceId + "\" width=\"85\" height=\"20\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
 			sb.append("</tr>");
 			
 			
@@ -211,6 +239,14 @@ public class AdminClanHall implements IAdminCommandHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Sends the detailed information of a specific clan hall to a player.<br>
+	 * It retrieves the data using the provided {@code clanHallId}.<br>
+	 * If the hall exists, it displays its owner, grade, and functions in an HTML message.<br>
+	 * If the hall is not found, it sends an error message to the {@code Player}.
+	 * @param player The {@code Player} who will receive the information.
+	 * @param clanHallId The unique identifier of the {@code ClanHall} to display.
+	 */
 	private void sendClanHallDetails(Player player, int clanHallId)
 	{
 		final ClanHall clanHall = ClanHallData.getInstance().getClanHallById(clanHallId);
@@ -238,12 +274,13 @@ public class AdminClanHall implements IAdminCommandHandler
 				sb.append("<table border=0 cellpadding=0 cellspacing=0 bgcolor=\"363636\">");
 				clanHall.getFunctions().forEach(function ->
 				{
+					final int functionId = function.getId();
 					sb.append("<tr>");
-					sb.append("<td align=center fixwidth=\"40\">" + function.getId() + "</td>");
+					sb.append("<td align=center fixwidth=\"40\">" + functionId + "</td>");
 					sb.append("<td align=center fixwidth=\"200\">" + function.getType().toString() + "</td>");
 					sb.append("<td align=center fixwidth=\"40\">" + function.getLevel() + "</td>");
 					sb.append("<td align=center fixwidth=\"200\">" + FUNCTION_FORMAT.format(Instant.ofEpochMilli(function.getExpiration()).atZone(ZoneId.systemDefault())) + "</td>");
-					sb.append("<td align=center fixwidth=\"100\"><button value=\"Remove\" action=\"bypass -h admin_clanhall id=" + clanHallId + " action=cancelFunc actionVal=" + function.getId() + "\" width=50 height=21 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+					sb.append("<td align=center fixwidth=\"100\"><button value=\"Remove\" action=\"bypass -h admin_clanhall id=" + clanHallId + " action=cancelFunc actionVal=" + functionId + "\" width=50 height=21 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
 					sb.append("</tr>");
 				});
 				sb.append("</table>");
@@ -263,6 +300,12 @@ public class AdminClanHall implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Parses the command string to perform various clan hall actions.<br>
+	 * It determines whether to show a list, details, or execute an action based on the input.
+	 * @param player The {@code Player} who executed the command.
+	 * @param command The raw command string provided by the user.
+	 */
 	private void processBypass(Player player, String command)
 	{
 		final int page = parseInt(command, "page", 0);
@@ -284,6 +327,15 @@ public class AdminClanHall implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Parses an integer value from a command string.<br>
+	 * It looks for a specific parameter name followed by an equals sign.<br>
+	 * If the value is missing or invalid, it returns the default value.
+	 * @param command The full command string to search.
+	 * @param paramName The name of the parameter to extract.
+	 * @param defaultValue The value to return if parsing fails.
+	 * @return The parsed integer or the {@code defaultValue}.
+	 */
 	private int parseInt(String command, String paramName, int defaultValue)
 	{
 		final Pattern pattern = Pattern.compile(paramName + "=([^\\s]+)");
@@ -303,6 +355,15 @@ public class AdminClanHall implements IAdminCommandHandler
 		return defaultValue;
 	}
 	
+	/**
+	 * Extracts a specific value from a command string based on a parameter name.<br>
+	 * It looks for the pattern {@code paramName=value}.<br>
+	 * If the parameter is not found, it returns the provided default value.
+	 * @param command The full command string to search within.
+	 * @param paramName The name of the parameter to look for (e.g., "id").
+	 * @param defaultValue The value to return if the parameter is missing.
+	 * @return The extracted value as a {@code String} or the default value.
+	 */
 	private String parseString(String command, String paramName, String defaultValue)
 	{
 		final Pattern pattern = Pattern.compile(paramName + "=([^\\s]+)");
@@ -315,6 +376,11 @@ public class AdminClanHall implements IAdminCommandHandler
 		return defaultValue;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered commands for this handler.
+	 * @return An array of {@code String} representing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

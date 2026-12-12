@@ -24,11 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Equivalent of DefenceMagicCriticalDamage for physical skills.
+ * This class handles the critical damage reduction effect for physical skills.<br>
+ * It serves as the physical equivalent to {@code DefenceMagicCriticalDamage}.
  * @author Mobius
  */
 public class DefencePhysicalSkillCriticalDamage extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code DefencePhysicalSkillCriticalDamage}.<br>
+	 * This effect handles physical skill critical damage.<br>
+	 * It uses the provided statistics to initialize the effect.
+	 * @param params The {@code StatSet} containing the required values for this effect.
+	 */
 	public DefencePhysicalSkillCriticalDamage(StatSet params)
 	{
 		super(params, Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_DAMAGE, Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_DAMAGE_ADD);

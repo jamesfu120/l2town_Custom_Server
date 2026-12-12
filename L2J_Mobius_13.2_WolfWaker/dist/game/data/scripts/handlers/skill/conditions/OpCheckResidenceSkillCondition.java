@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is currently inside a {@code ClanHall} residence.<br>
+ * This condition ensures that the skill can only be used within specific residential areas.
  * @author Sdw
  */
 public class OpCheckResidenceSkillCondition implements ISkillCondition
@@ -36,12 +38,26 @@ public class OpCheckResidenceSkillCondition implements ISkillCondition
 	private final Set<Integer> _residenceIds = new HashSet<>();
 	private final boolean _isWithin;
 	
+	/**
+	 * Creates a new condition to check if a player is inside a specific residence.<br>
+	 * It initializes the required residence IDs and the proximity status from the provided data.
+	 * @param params The {@code StatSet} containing configuration values like "residenceIds" and "isWithin".
+	 */
 	public OpCheckResidenceSkillCondition(StatSet params)
 	{
 		_residenceIds.addAll(params.getList("residenceIds", Integer.class));
 		_isWithin = params.getBoolean("isWithin");
 	}
 	
+	/**
+	 * Checks if the caster meets the residence requirements for a skill.<br>
+	 * This method verifies the player's clan hall status.<br>
+	 * It returns {@code true} if the condition is met and {@code false} otherwise.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the skill can be used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

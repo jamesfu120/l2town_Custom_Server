@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the enchantment information for new henna items.<br>
+ * It sends specific potency data to the client when an item is enchanted.
  * @author Index, Serenitty
  */
 public class NewHennaPotenEnchant extends ServerPacket
@@ -36,9 +38,24 @@ public class NewHennaPotenEnchant extends ServerPacket
 	private final int _dailyStep;
 	private final int _dailyCount;
 	private final int _activeStep;
+	private final int _privateStep;
+	private final int _privateCount;
 	private final boolean _success;
 	
-	public NewHennaPotenEnchant(int slotId, int enchantStep, int enchantExp, int dailyStep, int dailyCount, int activeStep, boolean success)
+	/**
+	 * Creates a new {@code NewHennaPotenEnchant} packet.<br>
+	 * This packet sends enchantment results to the client.
+	 * @param slotId The unique identifier for the item slot.
+	 * @param enchantStep The current step of the enchantment process.
+	 * @param enchantExp The experience points gained from the enchantment.
+	 * @param dailyStep The current progress step for the daily limit.
+	 * @param dailyCount The total count of daily attempts used.
+	 * @param activeStep The currently active step in the sequence.
+	 * @param privateStep The current private step of the slot.
+	 * @param privateCount The remaining private attempts of the slot.
+	 * @param success A boolean indicating if the enchantment was successful.
+	 */
+	public NewHennaPotenEnchant(int slotId, int enchantStep, int enchantExp, int dailyStep, int dailyCount, int activeStep, int privateStep, int privateCount, boolean success)
 	{
 		_slotId = slotId;
 		_enchantStep = enchantStep;
@@ -46,6 +63,8 @@ public class NewHennaPotenEnchant extends ServerPacket
 		_dailyStep = dailyStep;
 		_dailyCount = dailyCount;
 		_activeStep = activeStep;
+		_privateStep = privateStep;
+		_privateCount = privateCount;
 		_success = success;
 	}
 	
@@ -60,7 +79,7 @@ public class NewHennaPotenEnchant extends ServerPacket
 		buffer.writeShort(_dailyCount);
 		buffer.writeShort(_activeStep);
 		buffer.writeByte(_success);
-		buffer.writeShort(_dailyStep);
-		buffer.writeShort(_dailyCount);
+		buffer.writeShort(_privateStep);
+		buffer.writeShort(_privateCount);
 	}
 }

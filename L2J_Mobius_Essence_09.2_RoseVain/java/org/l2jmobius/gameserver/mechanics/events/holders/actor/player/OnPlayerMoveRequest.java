@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents a request event triggered when a {@code Player} attempts to move.<br>
+ * It holds the necessary data for processing movement mechanics within the game world.
  * @author UnAfraid
  */
 public class OnPlayerMoveRequest implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerMoveRequest implements IBaseEvent
 	private final Player _player;
 	private final Location _location;
 	
+	/**
+	 * Creates a new {@code OnPlayerMoveRequest} event.<br>
+	 * This object stores the movement data for a specific player.
+	 * @param player The {@code Player} who is moving.
+	 * @param loc The {@code Location} where the player moved to.
+	 */
 	public OnPlayerMoveRequest(Player player, Location loc)
 	{
 		_player = player;
 		_location = loc;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this move request.<br>
+	 * This method returns the player who initiated the movement.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the location associated with this move request.<br>
+	 * This method returns the {@code Location} object stored in the request.
+	 * @return The {@code Location} of the player movement.
+	 */
 	public Location getLocation()
 	{
 		return _location;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the request.
+	 * @return The {@code EventType} for this move request.
+	 */
 	@Override
 	public EventType getType()
 	{

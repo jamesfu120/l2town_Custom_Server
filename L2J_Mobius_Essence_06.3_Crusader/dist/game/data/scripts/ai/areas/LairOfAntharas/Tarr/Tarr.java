@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the AI behavior for the {@code Tarr} NPC.<br>
+ * It handles specific interactions and logic within the Lair of Antharas area.
  * @author Mobius
  */
 public class Tarr extends Script
@@ -33,6 +35,10 @@ public class Tarr extends Script
 	// NPC
 	private static final int TARR = 34161;
 	
+	/**
+	 * Private constructor for the {@code Tarr} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Tarr()
 	{
 		addStartNpc(TARR);
@@ -40,12 +46,25 @@ public class Tarr extends Script
 		addFirstTalkId(TARR);
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It returns a specific HTML message based on whether the NPC is in a peace zone.<br>
+	 * The message includes a teleport button if the conditions are met.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A formatted HTML string containing the dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return getHtm(player, "34161.htm").replace("%bridge%", npc.isInsideZone(ZoneId.PEACE) ? "<Button ALIGN=LEFT ICON=\"TELEPORT\" action=\"bypass -h npc_%objectId%_teleport OTHER 2\">Bridge - 50,000 adena</Button>" : "");
 	}
 	
+	/**
+	 * This is the entry point for the {@code Tarr} script.<br>
+	 * It initializes a new instance of the {@code Tarr} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Tarr();

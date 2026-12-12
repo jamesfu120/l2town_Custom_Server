@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path of the Elven Scout (407)
+ */
 public class Q00407_PathOfTheElvenScout extends Quest
 {
 	// NPCs
@@ -89,7 +92,7 @@ public class Q00407_PathOfTheElvenScout extends Quest
 				giveItems(player, REISA_LETTER, 1);
 			}
 		}
-		else if (event.equals("30337-03.htm"))
+		else if (event.equals("30337-03.htm") && st.isCond(1) && hasQuestItems(player, REISA_LETTER))
 		{
 			st.setCond(2, true);
 			takeItems(player, REISA_LETTER, -1);

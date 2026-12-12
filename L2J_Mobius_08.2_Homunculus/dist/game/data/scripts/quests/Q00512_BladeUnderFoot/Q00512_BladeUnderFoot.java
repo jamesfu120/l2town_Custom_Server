@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
 /**
@@ -85,12 +85,22 @@ public class Q00512_BladeUnderFoot extends Quest
 			}
 			case "Warden-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "Warden-10.html":
 			{
-				qs.exitQuest(QuestType.REPEATABLE);
+				if (!qs.isStarted())
+				{
+					return null;
+				}
+				
+				qs.exitQuest(QuestFinishType.REPEATABLE);
 				break;
 			}
 			default:

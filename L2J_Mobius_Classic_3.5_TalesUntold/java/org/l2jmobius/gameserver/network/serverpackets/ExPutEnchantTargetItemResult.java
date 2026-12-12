@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client of the result when an item is placed as a target for enchanting.<br>
+ * It handles the feedback sent from the server to the player after the {@code ExPutEnchantTargetItem} action.
  * @author nBd
  */
 public class ExPutEnchantTargetItemResult extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * Creates a new instance of {@code ExPutEnchantTargetItemResult}.<br>
+	 * This constructor sets the final result value.
+	 * @param result The integer result code to be sent to the client.
+	 */
 	public ExPutEnchantTargetItemResult(int result)
 	{
 		_result = result;

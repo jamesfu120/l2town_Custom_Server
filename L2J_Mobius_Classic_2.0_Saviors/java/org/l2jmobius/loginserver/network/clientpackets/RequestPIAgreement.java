@@ -19,6 +19,8 @@ package org.l2jmobius.loginserver.network.clientpackets;
 import org.l2jmobius.loginserver.network.serverpackets.PIAgreementAck;
 
 /**
+ * This packet is sent by the client to request a Private Investment agreement.<br>
+ * It initiates the process for the user to acknowledge and accept the {@code PIAgreement} terms.
  * @author UnAfraid
  */
 public class RequestPIAgreement extends LoginClientPacket

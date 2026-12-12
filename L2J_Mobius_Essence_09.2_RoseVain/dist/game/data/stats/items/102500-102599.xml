@@ -237,6 +237,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="40521" level="4" /> <!-- Kill Effect - Sea Flavor -->
+		</skills>
 	</item>
 	<item id="102519" name="Summer Memories Package (Time-limited)" type="EtcItem">
 		<!-- Double-click to obtain Summer Memory <font color=ff6666>(unexchangeable)</font>. <font color=ff6666>Note!</font>. The package can be traded, but its contents are <font color=ff6666>unexchangeable</font>. -->

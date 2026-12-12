@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Dilios AI
+ * This class defines the artificial intelligence behavior for the {@code GeneralDilios} NPC.<br>
+ * It handles the logic and interactions for this specific character within the game world.
  * @author JIV, Sephiroth, Apocalipce
  */
 public class GeneralDilios extends Script
@@ -48,17 +49,28 @@ public class GeneralDilios extends Script
 		NpcStringId.MESSENGER_INFORM_THE_BROTHERS_IN_KUCEREUS_CLAN_OUTPOST_BRAVE_ADVENTURERS_WHO_HAVE_CHALLENGED_THE_SEED_OF_INFINITY_ARE_CURRENTLY_INFILTRATING_THE_HALL_OF_EROSION_THROUGH_THE_DEFENSIVELY_WEAK_HALL_OF_SUFFERING,
 		// NpcStringId.MESSENGER_INFORM_THE_BROTHERS_IN_KUCEREUS_CLAN_OUTPOST_SWEEPING_THE_SEED_OF_INFINITY_IS_CURRENTLY_COMPLETE_TO_THE_HEART_OF_THE_SEED_EKIMUS_IS_BEING_DIRECTLY_ATTACKED_AND_THE_UNDEAD_REMAINING_IN_THE_HALL_OF_SUFFERING_ARE_BEING_ERADICATED,
 		NpcStringId.MESSENGER_INFORM_THE_PATRONS_OF_THE_KEUCEREUS_ALLIANCE_BASE_THE_SEED_OF_INFINITY_IS_CURRENTLY_SECURED_UNDER_THE_FLAG_OF_THE_KEUCEREUS_ALLIANCE
-		// NpcStringId.MESSENGER_INFORM_THE_PATRONS_OF_THE_KEUCEREUS_ALLIANCE_BASE_THE_RESURRECTED_UNDEAD_IN_THE_SEED_OF_INFINITY_ARE_POURING_INTO_THE_HALL_OF_SUFFERING_AND_THE_HALL_OF_EROSION
-		// NpcStringId.MESSENGER_INFORM_THE_BROTHERS_IN_KUCEREUS_CLAN_OUTPOST_EKIMUS_IS_ABOUT_TO_BE_REVIVED_BY_THE_RESURRECTED_UNDEAD_IN_SEED_OF_INFINITY_SEND_ALL_REINFORCEMENTS_TO_THE_HEART_AND_THE_HALL_OF_SUFFERING
+		// Inform the patrons of the Keucereus alliance base that the resurrected undead in the Seed of Infinity are pouring into the Hall of Suffering and the Hall of Erosion, and tell the brothers in the Kucereus clan outpost that Ekimus is about to be revived by the resurrected undead in the Seed of Infinity, so send all reinforcements to the Heart and the Hall of Suffering.
 	};
 	
+	/**
+	 * Initializes a new instance of the {@code GeneralDilios} class.<br>
+	 * This constructor registers the required spawn IDs for the NPC logic.
+	 */
 	public GeneralDilios()
 	{
 		addSpawnId(GENERAL_ID, GUARD_ID);
 	}
 	
+	/**
+	 * Handles specific events for the Dilios NPC.<br>
+	 * This method processes commands and animation triggers.<br>
+	 * It manages broadcasts and script timers based on the event type.
+	 * @param event The name of the timer that fired.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.startsWith("command_"))
 		{
@@ -66,7 +78,7 @@ public class GeneralDilios extends Script
 			if (value < 6)
 			{
 				_general.broadcastPacket(new NpcSay(_general.getObjectId(), ChatType.NPC_GENERAL, GENERAL_ID, NpcStringId.STABBING_THREE_TIMES));
-				startQuestTimer("guard_animation_0", 3400, null, null);
+				startScriptTimer("guard_animation_0", 3400);
 			}
 			else
 			{
@@ -74,7 +86,7 @@ public class GeneralDilios extends Script
 				_general.broadcastPacket(new NpcSay(_general.getObjectId(), ChatType.NPC_SHOUT, GENERAL_ID, getRandomEntry(DILIOS_TEXT)));
 			}
 			
-			startQuestTimer("command_" + (value + 1), 60000, null, null);
+			startScriptTimer("command_" + (value + 1), 60000);
 		}
 		else if (event.startsWith("guard_animation_"))
 		{
@@ -86,22 +98,27 @@ public class GeneralDilios extends Script
 			
 			if (value < 2)
 			{
-				startQuestTimer("guard_animation_" + (value + 1), 1500, null, null);
+				startScriptTimer("guard_animation_" + (value + 1), 1500);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the script timer if the NPC is a general.<br>
+	 * It adds the spawn location to the guard set if the NPC is a guard.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (npc.getId() == GENERAL_ID)
+		final int npcId = npc.getId();
+		if (npcId == GENERAL_ID)
 		{
-			startQuestTimer("command_0", 60000, null, null);
+			startScriptTimer("command_0", 60000);
 			_general = npc;
 		}
-		else if (npc.getId() == GUARD_ID)
+		else if (npcId == GUARD_ID)
 		{
 			_guards.add(npc.getSpawn());
 		}

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of skills that can be acquired by a specific character class.<br>
+ * It is used to populate the skill selection interface for the client.
  * @author UnAfraid
  */
 public class ExAcquirableSkillListByClass extends ServerPacket
@@ -32,6 +34,12 @@ public class ExAcquirableSkillListByClass extends ServerPacket
 	private final Collection<SkillLearn> _learnable;
 	private final AcquireSkillType _type;
 	
+	/**
+	 * Creates a new {@code ExAcquirableSkillListByClass} packet.<br>
+	 * This packet contains skills that can be learned based on a specific class and acquisition type.
+	 * @param learnable The collection of {@code SkillLearn} objects to include in the list.
+	 * @param type The {@code AcquireSkillType} used to filter the skills.
+	 */
 	public ExAcquirableSkillListByClass(Collection<SkillLearn> learnable, AcquireSkillType type)
 	{
 		_learnable = learnable;
@@ -47,8 +55,9 @@ public class ExAcquirableSkillListByClass extends ServerPacket
 		for (SkillLearn skill : _learnable)
 		{
 			buffer.writeInt(skill.getSkillId());
-			buffer.writeShort(skill.getSkillLevel());
-			buffer.writeShort(skill.getSkillLevel());
+			final int skillLevel = skill.getSkillLevel();
+			buffer.writeShort(skillLevel);
+			buffer.writeShort(skillLevel);
 			buffer.writeByte(skill.getGetLevel());
 			buffer.writeLong(skill.getLevelUpSp());
 			buffer.writeByte(skill.getRequiredItems().size());

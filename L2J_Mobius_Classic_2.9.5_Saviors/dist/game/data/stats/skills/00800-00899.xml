@@ -1753,7 +1753,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>30</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -2680,7 +2680,8 @@
 			<value level="10">84</value>
 			<value level="11">85</value>
 		</magicLevel>
-		<mpConsume>30</mpConsume>
+		<mpConsume>20</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>23000</reuseDelay>
 		<conditions>
@@ -3358,7 +3359,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>69</mpConsume>
+		<mpConsume>55</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="MaxHp">
@@ -3393,7 +3395,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>56</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="MagicalAttack">

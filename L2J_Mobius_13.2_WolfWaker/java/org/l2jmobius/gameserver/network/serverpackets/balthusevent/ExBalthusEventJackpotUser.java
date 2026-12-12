@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to a user who has won the jackpot in the Balthus event.<br>
+ * It contains the necessary data to notify the client of this specific win.
  * @author Index
  */
 public class ExBalthusEventJackpotUser extends ServerPacket

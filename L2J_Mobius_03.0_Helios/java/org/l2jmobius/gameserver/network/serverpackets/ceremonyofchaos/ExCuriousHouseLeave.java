@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player leaves the Curious House.<br>
+ * It handles the synchronization of the {@code CeremonyOfChaos} instance state.
  * @author UnAfraid
  */
 public class ExCuriousHouseLeave extends ServerPacket
 {
 	public static final ExCuriousHouseLeave STATIC_PACKET = new ExCuriousHouseLeave();
 	
+	/**
+	 * This is a private constructor for the {@code ExCuriousHouseLeave} class.<br>
+	 * It prevents other classes from creating new instances of this packet.<br>
+	 * The {@code STATIC_PACKET} instance should be used instead.
+	 */
 	private ExCuriousHouseLeave()
 	{
 	}

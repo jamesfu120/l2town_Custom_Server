@@ -25,14 +25,38 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Silent Move effect implementation.
+ * This class handles the {@code SilentMove} effect.<br>
+ * It allows a character to move without making any noise or being detected.<br>
+ * It extends {@code AbstractEffect} to manage its behavior within the game engine.
  */
 public class SilentMove extends AbstractEffect
 {
+	private final int _chance;
+	
+	/**
+	 * Creates a new instance of the {@code SilentMove} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public SilentMove(StatSet params)
 	{
+		_chance = params.getInt("chance", 100); // Retail p_avoid_agro.
 	}
 	
+	/**
+	 * Returns the chance to avoid aggro, the retail p_avoid_agro value (Fake Death uses it for its shake-off roll).
+	 * @return The chance in percent, {@code 100} by default.
+	 */
+	public int getChance()
+	{
+		return _chance;
+	}
+	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the value associated with {@code EffectFlag.SILENT_MOVE}.
+	 * @return the {@code long} mask representing the silent move flag.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

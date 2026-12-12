@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Library of Sages instance zone.
+ * Defines the logic and behavior for the {@code SSQLibraryOfSages} instance zone.<br>
+ * This class handles the specific scripts and mechanics associated with this area.
  * @author Adry_85
  */
 public class SSQLibraryOfSages extends InstanceScript
@@ -56,6 +57,10 @@ public class SSQLibraryOfSages extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 156;
 	
+	/**
+	 * Initializes the {@code SSQLibraryOfSages} instance script.<br>
+	 * Sets up the required NPCs and talk IDs for the zone.
+	 */
 	public SSQLibraryOfSages()
 	{
 		super(TEMPLATE_ID);
@@ -64,6 +69,14 @@ public class SSQLibraryOfSages extends InstanceScript
 		addTalkId(SOPHIA1, SOPHIA2, SOPHIA3);
 	}
 	
+	/**
+	 * Handles specific script events for the Library of Sages instance.<br>
+	 * This method processes actions like teleporting and quest updates.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -81,24 +94,16 @@ public class SSQLibraryOfSages extends InstanceScript
 				}
 				case "exit":
 				{
-					cancelQuestTimer("FOLLOW", npc, player);
+					cancelScriptTimer("FOLLOW", npc, player);
 					world.setParameter("elcadia", null);
 					elcadia.deleteMe();
 					teleportPlayerOut(player, world);
 					break;
 				}
-				case "FOLLOW":
-				{
-					npc.setRunning();
-					npc.getAI().startFollow(player);
-					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ELCADIA_DIALOGS));
-					startQuestTimer("FOLLOW", 10000, npc, player);
-					break;
-				}
 				case "ENTER":
 				{
 					final Location loc = world.getEnterLocation();
-					cancelQuestTimer("FOLLOW", npc, player);
+					cancelScriptTimer("FOLLOW", npc, player);
 					player.teleToLocation(loc, world);
 					elcadia.teleToLocation(loc, world);
 					break;
@@ -106,15 +111,47 @@ public class SSQLibraryOfSages extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timer events for the Library of Sages instance.<br>
+	 * This method makes the Elcadia follow the player.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ((player.getInstanceWorld() != null) && event.equals("FOLLOW"))
+		{
+			npc.setRunning();
+			npc.getAI().startFollow(player);
+			npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ELCADIA_DIALOGS));
+			startScriptTimer("FOLLOW", 10000, npc, player);
+		}
+	}
+	
+	/**
+	 * Shows the default dialog of the {@code Npc} when a {@code Player} talks to it.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method triggers the instance entry for the player.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return The result of the super class {@code onTalk} method.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -122,16 +159,29 @@ public class SSQLibraryOfSages extends InstanceScript
 		return super.onTalk(npc, talker);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It spawns the required NPC and starts a quest timer.<br>
+	 * It also saves the spawned NPC to the instance parameters.
+	 * @param player The {@code Player} who entered the zone.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean indicating if this is the first time the player enters.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
 		super.onEnter(player, instance, firstEnter);
 		
 		final Npc npc = addSpawn(ELCADIA_INSTANCE, player, false, 0, false, instance.getId());
-		startQuestTimer("FOLLOW", 3000, npc, player);
+		startScriptTimer("FOLLOW", 3000, npc, player);
 		instance.setParameter("elcadia", npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SSQLibraryOfSages} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQLibraryOfSages();

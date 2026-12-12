@@ -30,6 +30,8 @@ import org.w3c.dom.Node;
 import org.l2jmobius.commons.util.IXmlReader;
 
 /**
+ * This class handles the parsing of clan level data from XML files.<br>
+ * It maps configuration values to internal data structures for use by the game server.
  * @author Mobius
  */
 public class ClanLevelData implements IXmlReader
@@ -42,11 +44,21 @@ public class ClanLevelData implements IXmlReader
 	private int MAX_CLAN_LEVEL = 0;
 	private int MAX_CLAN_EXP = 0;
 	
+	/**
+	 * Constructs a new {@code ClanLevelData} object.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes the data required for clan levels.
+	 */
 	protected ClanLevelData()
 	{
 		load();
 	}
 	
+	/**
+	 * Initializes the internal arrays for clan data.<br>
+	 * This method reads the configuration from {@code data/ClanLevelData.xml}.<br>
+	 * It sets up the experience and member limits for all levels.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -58,6 +70,13 @@ public class ClanLevelData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + (EXPECTED_CLAN_LEVEL_DATA - 1) /* level 0 excluded */ + " clan level data.");
 	}
 	
+	/**
+	 * This method reads clan level data from an XML file.<br>
+	 * It populates the internal arrays with experience and member limits.<br>
+	 * The {@code document} object must contain a valid list of clan entries.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} object representing the source on disk.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -91,21 +110,42 @@ public class ClanLevelData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the experience required to reach a specific clan level.<br>
+	 * This method looks up the value in the {@code CLAN_EXP} array.
+	 * @param clanLevel The level of the clan to check.
+	 * @return The amount of experience needed for the given level.
+	 */
 	public int getLevelExp(int clanLevel)
 	{
 		return CLAN_EXP[clanLevel];
 	}
 	
+	/**
+	 * Retrieves the maximum level allowed for a clan.<br>
+	 * This value is loaded from the configuration data.
+	 * @return The highest possible clan level as an {@code int}.
+	 */
 	public int getMaxLevel()
 	{
 		return MAX_CLAN_LEVEL;
 	}
 	
+	/**
+	 * Returns the maximum experience required for a clan.<br>
+	 * This value is retrieved from the loaded configuration data.
+	 * @return The maximum clan experience as an {@code int}.
+	 */
 	public int getMaxExp()
 	{
 		return MAX_CLAN_EXP;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ClanLevelData}.<br>
+	 * This method provides global access to the loaded clan level configuration.
+	 * @return The single instance of {@code ClanLevelData}.
+	 */
 	public static ClanLevelData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

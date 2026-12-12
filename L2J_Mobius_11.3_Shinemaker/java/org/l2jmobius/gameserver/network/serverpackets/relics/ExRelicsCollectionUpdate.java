@@ -20,130 +20,55 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets.relics;
 
-import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.config.RelicSystemConfig;
-import org.l2jmobius.gameserver.data.holders.RelicCollectionDataHolder;
-import org.l2jmobius.gameserver.data.holders.RelicDataHolder;
-import org.l2jmobius.gameserver.data.xml.OptionData;
-import org.l2jmobius.gameserver.data.xml.RelicCollectionData;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicCollectionData;
-import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
-import org.l2jmobius.gameserver.mechanics.options.Options;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the client with the current state of a player's relic collection.<br>
+ * It synchronizes the data held in {@code PlayerRelicCollectionData} to ensure the UI reflects the correct information.
  * @author CostyKiller
  */
 public class ExRelicsCollectionUpdate extends ServerPacket
 {
-	private final Player _player;
 	private final int _relicId;
 	private final int _relicLevel;
+	private final List<Integer> _completedCollectionIds;
 	
+	/**
+	 * Updates the relic collection for a specific player.<br>
+	 * This packet sends information about a relic's level to the client.
+	 * @param player The {@code Player} receiving the update.
+	 * @param relicId The unique identifier of the relic.
+	 * @param relicLevel The current level of the relic.
+	 */
 	public ExRelicsCollectionUpdate(Player player, int relicId, int relicLevel)
 	{
-		_player = player;
 		_relicId = relicId;
 		_relicLevel = relicLevel;
+		
+		// Registering the collection touches the relic list, the database and the player, so it happens here rather than while the packet is written on the network thread.
+		_completedCollectionIds = player.getRelicList().updateCollection(relicId);
 	}
 	
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_RELICS_COLLECTION_UPDATE.writeId(this, buffer);
-		
-		final Collection<PlayerRelicData> storedRelics = _player.getRelics();
-		PlayerRelicData existingRelic = null;
-		
-		// Check if the relic with the same ID exists.
-		for (PlayerRelicData relic : storedRelics)
+		if (_completedCollectionIds.isEmpty())
 		{
-			if ((relic.getRelicId() == _relicId) && (relic.getRelicIndex() == 0)) // Only relics with index 0 can be added to collection.
-			{
-				existingRelic = relic;
-				break;
-			}
+			return;
 		}
 		
-		// Check if obtained relic is required in some collection.
-		final List<Integer> completedCollectionIds = new ArrayList<>();
-		if (existingRelic != null)
-		{
-			final int relicId = existingRelic.getRelicId();
-			int neededRelicCollectionId = 0;
-			int neededRelicIndex = 0;
-			int neededRelicLevel = 0;
-			for (RelicCollectionDataHolder cRelicCollectionHolder : RelicCollectionData.getInstance().getRelicCollections())
-			{
-				// Find the relicId into collections.
-				for (RelicDataHolder relicData : cRelicCollectionHolder.getRelics())
-				{
-					// Relic id found.
-					if ((relicData.getRelicId() == relicId) && (!_player.isRelicRegisteredInCollection(relicId, cRelicCollectionHolder.getCollectionId())))
-					{
-						for (int i = 0; i < cRelicCollectionHolder.getRelics().size(); i++)
-						{
-							final RelicDataHolder relic = cRelicCollectionHolder.getRelic(i);
-							if ((relic.getRelicId() == relicId))
-							{
-								neededRelicCollectionId = cRelicCollectionHolder.getCollectionId();
-								neededRelicIndex = i; // Position found.
-								neededRelicLevel = cRelicCollectionHolder.getRelic(i).getEnchantLevel();
-								
-								// Add relic to collection if matches the level needed.
-								if (existingRelic.getRelicLevel() >= neededRelicLevel)
-								{
-									if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
-									{
-										_player.sendMessage("2.Relic id: " + existingRelic.getRelicId() + " with level: " + existingRelic.getRelicLevel() + " needed in collection: " + neededRelicCollectionId);
-									}
-									
-									// Update Relic Collections from db.
-									_player.getRelicCollections().add(new PlayerRelicCollectionData(neededRelicCollectionId, existingRelic.getRelicId(), neededRelicLevel, neededRelicIndex));
-									_player.storeRelicCollections();
-									_player.sendPacket(new ExRelicsCollectionInfo(_player));
-									
-									// Activate the reward when this relic completes the collection.
-									if (_player.isCompleteRelicCollection(neededRelicCollectionId))
-									{
-										completedCollectionIds.add(neededRelicCollectionId);
-										_player.sendPacket(new ExRelicsCollectionCompleteAnnounce(neededRelicCollectionId));
-										
-										final Options options = OptionData.getInstance().getOptions(cRelicCollectionHolder.getOptionId());
-										if (options != null)
-										{
-											options.apply(_player);
-											if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
-											{
-												_player.sendMessage("Added Skill for complete collection: " + options.getPassiveSkills());
-											}
-										}
-									}
-									
-									if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
-									{
-										_player.sendMessage("Added Relic Id: " + existingRelic.getRelicId() + " into Collection Id: " + neededRelicCollectionId);
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		
-		buffer.writeInt(completedCollectionIds.size()); // Collection array size.
-		for (int completedCollectionId : completedCollectionIds)
+		buffer.writeInt(_completedCollectionIds.size()); // Collection array size.
+		for (int completedCollectionId : _completedCollectionIds)
 		{
 			buffer.writeInt(completedCollectionId); // Collection id.
-			buffer.writeByte(true); // Collection is complete.
+			buffer.writeByte(true); // Collection is complete?
 			buffer.writeInt(1); // Registered relics in collection size.
 			buffer.writeInt(1); // Array position.
 			buffer.writeInt(_relicId); // Relic id.

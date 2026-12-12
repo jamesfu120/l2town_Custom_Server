@@ -28,23 +28,44 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the modification of beast points for a {@code Creature}.<br>
+ * This effect adjusts the beast point values based on specific skill mechanics.
  * @author Mobius
  */
 public class ModifyBeastPoints extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * Initializes a new effect to modify beast points.<br>
+	 * This constructor extracts the required values from the provided configuration.
+	 * @param params The {@code StatSet} containing the modification data.
+	 */
 	public ModifyBeastPoints(StatSet params)
 	{
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method updates the beast points of the {@code effected} creature.<br>
+	 * It checks if the target is a {@code Player} before applying changes.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

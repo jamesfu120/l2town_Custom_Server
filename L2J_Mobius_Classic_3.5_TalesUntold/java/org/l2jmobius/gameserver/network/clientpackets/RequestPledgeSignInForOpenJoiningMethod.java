@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListAll;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to sign into a pledge using an open joining method.<br>
+ * This packet allows players to join a {@code Clan} when it is configured for public recruitment.
  * @author Mobius
  */
 public class RequestPledgeSignInForOpenJoiningMethod extends ClientPacket

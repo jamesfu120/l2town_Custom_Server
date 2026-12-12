@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10455_ElikiasLetter.Q10455_ElikiasLetter;
@@ -36,7 +36,7 @@ import quests.Q10455_ElikiasLetter.Q10455_ElikiasLetter;
 /**
  * Vestige of the Magic Power (783)
  * @URL https://l2wiki.com/Vestige_of_the_Magic_Power
- * @author Gigi, Iris
+ * @author Gigi, Iris, Mobius
  */
 public class Q00783_VestigeOfTheMagicPower extends Quest
 {
@@ -99,31 +99,56 @@ public class Q00783_VestigeOfTheMagicPower extends Quest
 			}
 			case "31595-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "31595-05a.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "31595-06a.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "31595-07a.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "31595-05b.htm":
 			{
-				qs.exitQuest(QuestType.DAILY, true);
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				addFactionPoints(player, Faction.BLACKBIRD_CLAN, 100);
 				giveItemRandomly(player, BASIC_SUPPLY_BOX, 1, 1, 0.9, false);
 				giveItemRandomly(player, INTERMEDIATE_SUPPLY_BOX, 1, 1, 0.4, false);
@@ -134,7 +159,12 @@ public class Q00783_VestigeOfTheMagicPower extends Quest
 			}
 			case "31595-06b.htm":
 			{
-				qs.exitQuest(QuestType.DAILY, true);
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				addFactionPoints(player, Faction.BLACKBIRD_CLAN, 200);
 				giveItemRandomly(player, BASIC_SUPPLY_BOX, 1, 1, 0.4, false);
 				giveItemRandomly(player, INTERMEDIATE_SUPPLY_BOX, 1, 1, 0.9, false);
@@ -145,7 +175,12 @@ public class Q00783_VestigeOfTheMagicPower extends Quest
 			}
 			case "31595-07b.htm":
 			{
-				qs.exitQuest(QuestType.DAILY, true);
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				addFactionPoints(player, Faction.BLACKBIRD_CLAN, 300);
 				giveItemRandomly(player, BASIC_SUPPLY_BOX, 1, 1, 0.2, false);
 				giveItemRandomly(player, INTERMEDIATE_SUPPLY_BOX, 1, 1, 0.5, false);

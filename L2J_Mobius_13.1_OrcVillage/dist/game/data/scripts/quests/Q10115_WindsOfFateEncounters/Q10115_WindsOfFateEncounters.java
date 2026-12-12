@@ -37,8 +37,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerQu
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuestLocation;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuestLocation;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.serverpackets.classchange.ExClassChangeSetAlarm;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestDialog;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotification;
@@ -50,7 +50,6 @@ import quests.Q10116_ChangedSpirits.Q10116_ChangedSpirits;
  */
 public class Q10115_WindsOfFateEncounters extends Quest
 {
-	
 	// Class change rewards
 	private static final int SS_R = 33780;
 	private static final int BSS_R = 33794;

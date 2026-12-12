@@ -12,6 +12,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="736" min="1" max="1" chance="100" /> <!-- Scroll of Escape -->
 			<item id="29651" min="3" max="3" chance="100" /> <!-- Healing Potion - Not Available -->
@@ -30,6 +31,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="737" min="1" max="1" chance="100" /> <!-- Scroll of Resurrection -->
 			<item id="29651" min="3" max="3" chance="100" /> <!-- Healing Potion - Not Available -->
@@ -48,6 +50,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="736" min="1" max="1" chance="100" /> <!-- Scroll of Escape -->
 			<item id="737" min="1" max="1" chance="100" /> <!-- Scroll of Resurrection -->
@@ -67,6 +70,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="736" min="1" max="1" chance="100" /> <!-- Scroll of Escape -->
 			<item id="737" min="1" max="1" chance="100" /> <!-- Scroll of Resurrection -->
@@ -86,6 +90,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1538" min="1" max="1" chance="100" /> <!-- Improved Scroll of Escape -->
 			<item id="29652" min="3" max="3" chance="100" /> <!-- Greater Healing Potion - Not Available -->
@@ -104,6 +109,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3936" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Resurrection -->
 			<item id="29652" min="3" max="3" chance="100" /> <!-- Greater Healing Potion - Not Available -->
@@ -122,6 +128,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1538" min="1" max="1" chance="100" /> <!-- Improved Scroll of Escape -->
 			<item id="3936" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Resurrection -->
@@ -142,6 +149,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="1" /> <!-- Acquired XP/ SP -->
 		</skills>
@@ -157,6 +165,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="2" /> <!-- XP/SP Scroll - Normal -->
 		</skills>
@@ -172,6 +181,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="4" /> <!-- XP/SP Scroll - High -->
 		</skills>
@@ -189,6 +199,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55003" level="1" /> <!-- 1st Class Buff Scroll -->
 		</skills>
@@ -206,6 +217,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55004" level="2" /> <!-- 2nd Class Buff Scroll -->
 		</skills>
@@ -219,6 +231,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55699" level="1" /> <!-- Scroll: Song of Hunter -->
 		</skills>
@@ -234,6 +247,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55700" level="1" /> <!-- Scroll: Dance of Fire -->
 		</skills>
@@ -246,6 +260,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="55005" level="1" /> <!-- Scroll: Enchant D-grade Weapon -->
 		</skills>
@@ -258,6 +275,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="55006" level="1" /> <!-- Scroll: Enchant D-grade Armor -->
 		</skills>
@@ -270,6 +290,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="55007" level="1" /> <!-- Scroll: Enchant C-grade Weapon -->
 		</skills>
@@ -282,6 +305,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="55008" level="1" /> <!-- Scroll: Enchant C-grade Armor -->
 		</skills>
@@ -294,6 +320,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="55009" level="1" /> <!-- Protecting Scroll: Enchant D-grade Weapon -->
 		</skills>
@@ -306,6 +335,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="55011" level="1" /> <!-- Protecting Scroll: Enchant D-grade Armor -->
 		</skills>
@@ -318,6 +350,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="55010" level="1" /> <!-- Protecting Scroll: Enchant C-grade Weapon -->
 		</skills>
@@ -330,6 +365,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
 		<skills>
 			<skill id="55012" level="1" /> <!-- Protecting Scroll: Enchant C-grade Armor -->
 		</skills>
@@ -343,6 +381,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="SoulShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9293" level="1" /> <!-- Mysterious No-grade Soulshot -->
 		</skills>
@@ -356,6 +395,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="BlessedSpiritShot" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9300" level="1" /> <!-- Blessed No-grade Spiritshot -->
 		</skills>
@@ -370,6 +410,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="SoulShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9294" level="1" /> <!-- Mysterious D-grade Soulshot -->
 		</skills>
@@ -384,6 +425,7 @@
 		<set name="handler" val="BlessedSpiritShot" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9301" level="1" /> <!-- Mysterious Blessed D-grade Spiritshot -->
 		</skills>
@@ -398,6 +440,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="SoulShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9295" level="1" /> <!-- Mysterious C-grade Soulshot -->
 		</skills>
@@ -412,6 +455,7 @@
 		<set name="handler" val="BlessedSpiritShot" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9302" level="1" /> <!-- Mysterious Blessed C-grade Spiritshot -->
 		</skills>
@@ -425,6 +469,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55013" level="1" /> <!-- Improved Scroll of Escape -->
 		</skills>
@@ -438,6 +483,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55014" level="1" /> <!-- Blessed Scroll of Resurrection -->
 		</skills>
@@ -452,6 +498,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55015" level="1" /> <!-- Quick Healing Potion -->
 		</skills>
@@ -469,6 +516,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55016" level="1" /> <!-- Major Quick Healing Potion -->
 		</skills>
@@ -485,6 +533,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29034" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 2nd month. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -498,6 +547,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29035" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 3rd month. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -511,6 +561,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29036" name="Refined Romantic Chapeau: Red" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -524,6 +575,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29037" name="Refined Angel Ring" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A refined angel's ring. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -537,6 +589,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29038" name="Refined Wizard Hat" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A refined wizard's hat. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -550,6 +603,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29039" name="Laborer Hat" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A hat worn by Lei Feng. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -563,6 +617,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29040" name="Top Hat" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A hat of a mysterious magician. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -575,6 +630,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29041" name="Vigilante Hat" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Vigilante Hat. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -588,6 +644,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29042" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 10th month. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -601,6 +658,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29043" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 11th month. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -614,6 +672,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29044" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 12th month. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -627,6 +686,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29045" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 1st month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -639,6 +699,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29046" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 2nd month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -651,6 +712,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29047" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 3rd month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -663,6 +725,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29048" name="Refined Romantic Chapeau: Red" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -675,6 +738,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29049" name="Refined Angel Ring" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A refined angel's ring. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -687,6 +751,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29050" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 6th month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -699,6 +764,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29051" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 7th month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -711,6 +777,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29052" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 8th month. Available for the 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -723,6 +790,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29053" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 9th month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -735,6 +803,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29054" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 10th month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -747,6 +816,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29055" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 11th month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -759,6 +829,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29056" name="Adventurer's Hat (Event)" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A head accessory for the 12th month. Available for 30 d. Enables a special skill. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
@@ -771,6 +842,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29057" name="Agathion Virgo" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Virgo. -->
@@ -784,6 +856,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29058" name="Agathion Virgo" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Virgo (30-day). Enables its special skill. -->
@@ -796,6 +869,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29059" name="Agathion Capricorn" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Capricorn. -->
@@ -809,6 +883,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29060" name="Agathion Capricorn" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Capricorn. Available for 30 d. Enables a special skill. -->
@@ -821,6 +896,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29061" name="Agathion Libra" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Libra. -->
@@ -834,6 +910,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29062" name="Agathion Libra" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Libra (30-day). Enables its special skill. -->
@@ -846,6 +923,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29063" name="Agathion Aries" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Aries. -->
@@ -859,6 +937,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29064" name="Agathion Aries" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Aries (30-day). Enables its special skill. -->
@@ -871,6 +950,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29065" name="Agathion Taurus" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Taurus. -->
@@ -884,6 +964,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29066" name="Agathion Taurus" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Taurus. 30-day item. Allows to use special skill. -->
@@ -896,6 +977,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29067" name="Agathion Leo" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Leo. -->
@@ -909,6 +991,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29068" name="Agathion Leo" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Leo (30-day). Enables its special skill. -->
@@ -921,6 +1004,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29069" name="Agathion Gemini" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Gemini. -->
@@ -934,6 +1018,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29070" name="Agathion Gemini" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Gemini (30-day). Enables its special skill. -->
@@ -946,6 +1031,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29071" name="Agathion Scorpio" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Agathion Scorpio. -->
@@ -959,6 +1045,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29072" name="Agathion Scorpio" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Scorpio. 30-day item. Allows to use special skill. -->
@@ -971,6 +1058,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29073" name="Agathion Aquarius" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Aquarius. -->
@@ -984,6 +1072,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29074" name="Agathion Aquarius" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Aquarius (30-day). Enables its special skill. -->
@@ -996,6 +1085,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29075" name="Agathion Pisces" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Pisces. -->
@@ -1009,6 +1099,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29076" name="Agathion Pisces" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Pisces. 30-day item. Allows to use special skill. -->
@@ -1021,6 +1112,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29077" name="Agathion Sagittarius" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Sagittarius. -->
@@ -1034,6 +1126,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29078" name="Agathion Sagittarius" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Sagittarius. 30-day item. Allows to use special skill. -->
@@ -1046,6 +1139,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29079" name="Agathion Cancer" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A bracelet for summoning Agathion Cancer. -->
@@ -1059,6 +1153,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29080" name="Agathion Cancer" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. Summons Cancer. 30-day item. Allows to use special skill. -->
@@ -1071,6 +1166,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29081" name="Premium STR Dye (STR +1 CON -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. STR Dye. Take 10 units of this dye to the Tattoo Maker to get a tattoo that boosts your stats. Requirements: all classes after the 1st class change. -->
@@ -1079,6 +1175,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29082" name="Premium STR Dye (STR +1 DEX -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1087,6 +1184,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29083" name="Premium CON Dye (CON +1 STR -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. CON Dye. Take 10 units of this dye to the Tattoo Maker to get a tattoo that boosts your stats. Requirements: all classes after the 1st class change. -->
@@ -1095,6 +1193,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29084" name="Premium CON Dye (CON +1 DEX -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1103,6 +1202,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29085" name="Premium DEX Dye (DEX +1 STR -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. DEX Dye. Take 10 units of this dye to the Tattoo Maker to get a tattoo that boosts your stats. Requirements: all classes after the 1st class change. -->
@@ -1111,6 +1211,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29086" name="Premium DEX Dye (DEX +1 CON -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1119,6 +1220,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29087" name="Premium INT Dye (INT +1 MEN -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. INT Dye. Take 10 units of this dye to the Tattoo Maker to get a tattoo that boosts your stats. Requirements: all classes after the 1st class change. -->
@@ -1127,6 +1229,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29088" name="Premium INT Dye (INT +1 WIT -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1135,6 +1238,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29089" name="Premium MEN Dye (MEN +1 INT -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. MEN Dye. Take 10 units of this dye to the Tattoo Maker to get a tattoo that boosts your stats. Requirements: all classes after the 1st class change. -->
@@ -1143,6 +1247,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29090" name="Premium MEN Dye (MEN +1 WIT -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1151,6 +1256,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29091" name="Premium WIT Dye (WIT +1 INT -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. WIT Dye. Take 10 units of this dye to the Tattoo Maker to get a tattoo that boosts your stats. Requirements: all classes after the 1st class change. -->
@@ -1159,6 +1265,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29092" name="Premium WIT Dye (WIT +1 MEN -1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1167,6 +1274,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29093" name="Premium STR Dye (STR +2 CON -2)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1175,6 +1283,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29094" name="Premium STR Dye (STR +2 DEX -2)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1183,6 +1292,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29095" name="Premium CON Dye (CON +2 STR -2)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1191,6 +1301,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29096" name="Premium CON Dye (CON +2 DEX -2)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1199,6 +1310,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29097" name="Premium DEX Dye (DEX +2 STR -2)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1207,6 +1319,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29098" name="Premium DEX Dye (DEX +2 CON -2)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1215,6 +1328,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29099" name="Premium INT Dye (INT +2 MEN -2)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 10 units and take them to the Symbol Maker in town to get a symbol that boosts your abilities. Requirements: all classes after the 1st class change. -->
@@ -1223,5 +1337,6 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

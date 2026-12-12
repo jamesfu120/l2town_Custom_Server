@@ -16,7 +16,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="KnockBack" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">
 				<distance>0</distance>

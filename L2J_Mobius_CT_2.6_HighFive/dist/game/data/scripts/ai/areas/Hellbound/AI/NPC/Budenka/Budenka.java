@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Budenka AI.
+ * This class defines the artificial intelligence behavior for the {@code Budenka} NPC.<br>
+ * It handles the logic and actions performed by this entity within the game world.
  * @author St3eT
  */
 public class Budenka extends Script
@@ -33,6 +34,10 @@ public class Budenka extends Script
 	private static final int STANDART_CERT = 9851;
 	private static final int PREMIUM_CERT = 9852;
 	
+	/**
+	 * Initializes the {@code Budenka} script.<br>
+	 * Registers the required NPC IDs for events and dialogue.
+	 */
 	public Budenka()
 	{
 		addStartNpc(BUDENKA);
@@ -40,6 +45,14 @@ public class Budenka extends Script
 		addTalkId(BUDENKA);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Budenka} NPC.<br>
+	 * It checks the {@code event} string to determine which HTML content to return.
+	 * @param event The name of the event or HTML file to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file as a {@code String}, or {@code null} if no match is found.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -59,6 +72,14 @@ public class Budenka extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the NPC's response when a player talks to it for the first time.<br>
+	 * It checks the player's inventory for specific quest items.<br>
+	 * The method determines which HTML dialogue file to display based on those items.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

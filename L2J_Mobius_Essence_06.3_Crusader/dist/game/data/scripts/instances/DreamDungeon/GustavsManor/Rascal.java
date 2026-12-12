@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * This class defines the script logic for the {@code Rascal} NPC.<br>
+ * It handles specific interactions and behaviors within the {@code GustavsManor} instance.
  * @author Index
  */
 public class Rascal extends Script
@@ -38,11 +40,23 @@ public class Rascal extends Script
 	private static final NpcStringId STRING_ID_01 = NpcStringId.MASTER_GUSTAV_TOOK_MY_HORSIE;
 	private static final NpcStringId STRING_ID_02 = NpcStringId.THE_HORSIE_IS_IN_THE_MANOR_I_WILL_OPEN_THE_DOORS_AND_WE_LL_GO_IN_AND_PLAY;
 	
+	/**
+	 * Private constructor for the {@code Rascal} class.<br>
+	 * This constructor initializes the NPC script and registers its first talk ID.
+	 */
 	private Rascal()
 	{
 		addFirstTalkId(RASCAL_NPC_ID);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to this NPC for the first time.<br>
+	 * This method updates the instance status and broadcasts messages based on current progress.<br>
+	 * It ensures the interaction only occurs within the correct instance zone.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The result of the interaction or the superclass method call.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -85,6 +99,11 @@ public class Rascal extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Rascal} class.<br>
+	 * It initializes a new instance of the {@code Rascal} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Rascal();

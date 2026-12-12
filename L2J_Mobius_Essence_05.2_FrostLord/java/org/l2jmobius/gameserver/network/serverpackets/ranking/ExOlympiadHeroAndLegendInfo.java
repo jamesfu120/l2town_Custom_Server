@@ -31,12 +31,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about the Olympiad heroes and legends to the client.<br>
+ * It contains data retrieved from the {@code RankManager}.
  * @author NviX, Mobius
  */
 public class ExOlympiadHeroAndLegendInfo extends ServerPacket
 {
 	private final Collection<HeroInfo> _heroes;
 	
+	/**
+	 * Creates a new instance of {@code ExOlympiadHeroAndLegendInfo}.<br>
+	 * This constructor initializes the hero list from the {@code RankManager}.<br>
+	 * It captures a snapshot of all current hero information.
+	 */
 	public ExOlympiadHeroAndLegendInfo()
 	{
 		_heroes = RankManager.getInstance().getSnapshotHeroList();

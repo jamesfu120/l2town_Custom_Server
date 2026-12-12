@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Freya's Steward AI.
+ * This class handles the artificial intelligence for the {@code FreyasSteward} NPC.<br>
+ * It defines the behaviors and logic for this specific boss companion.
  * @author Adry_85
  */
 public class FreyasSteward extends Script
@@ -36,6 +37,11 @@ public class FreyasSteward extends Script
 	// Misc
 	private static final int MIN_LEVEL = 82;
 	
+	/**
+	 * Private constructor for the {@code FreyasSteward} class.<br>
+	 * This constructor initializes the NPC IDs and talk scripts.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private FreyasSteward()
 	{
 		addStartNpc(FREYAS_STEWARD);
@@ -43,12 +49,28 @@ public class FreyasSteward extends Script
 		addTalkId(FREYAS_STEWARD);
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the filename for the dialogue.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "32029.html";
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the player meets the level requirement.<br>
+	 * If they are high enough, it teleports them to a specific location.<br>
+	 * Otherwise, it returns a dialogue file.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code String} containing the dialogue path or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -61,6 +83,11 @@ public class FreyasSteward extends Script
 		return "32029-1.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code FreyasSteward} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FreyasSteward();

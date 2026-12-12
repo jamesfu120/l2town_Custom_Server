@@ -75,6 +75,11 @@ public class Q10978_MissingPets extends Quest
 			}
 			case "30869-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -24,7 +24,8 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * ThreadFactory implementation that allows setting a thread name prefix, priority, and daemon status when creating new threads.
+ * This class is an implementation of {@code ThreadFactory}.<br>
+ * It allows for customizing the thread name prefix, priority, and daemon status when creating new threads.
  * @author Mobius
  * @since October 18th 2022
  */
@@ -36,8 +37,10 @@ public class ThreadProvider implements ThreadFactory
 	private final boolean _daemon;
 	
 	/**
-	 * Creates a new ThreadProvider with the specified prefix, normal thread priority, and non-daemon threads.
-	 * @param prefix the prefix to be used for thread names
+	 * Creates a new {@code ThreadProvider}.<br>
+	 * This constructor sets the thread priority to {@code ThreadPriority.PRIORITY_5}.<br>
+	 * It also sets the daemon status to {@code false}.
+	 * @param prefix The string used as a prefix for naming new threads.
 	 */
 	public ThreadProvider(String prefix)
 	{
@@ -45,9 +48,10 @@ public class ThreadProvider implements ThreadFactory
 	}
 	
 	/**
-	 * Creates a new ThreadProvider with the specified prefix and daemon status, and normal thread priority.
-	 * @param prefix the prefix to be used for thread names
-	 * @param daemon whether the threads should be daemon threads
+	 * Creates a new {@code ThreadProvider}.<br>
+	 * This constructor sets the thread priority to {@code ThreadPriority.PRIORITY_5}.
+	 * @param prefix The string used as a prefix for naming new threads.
+	 * @param daemon Set to {@code true} if the threads should be daemon threads, otherwise {@code false}.
 	 */
 	public ThreadProvider(String prefix, boolean daemon)
 	{
@@ -55,9 +59,11 @@ public class ThreadProvider implements ThreadFactory
 	}
 	
 	/**
-	 * Creates a new ThreadProvider with the specified prefix and priority, and non-daemon threads.
-	 * @param prefix the prefix to be used for thread names
-	 * @param priority the priority of the threads
+	 * Creates a new {@code ThreadProvider}.<br>
+	 * This constructor sets the thread priority.<br>
+	 * It defaults to non-daemon threads.
+	 * @param prefix The string used as a prefix for naming new threads.
+	 * @param priority The {@code ThreadPriority} level assigned to new threads.
 	 */
 	public ThreadProvider(String prefix, ThreadPriority priority)
 	{
@@ -65,10 +71,11 @@ public class ThreadProvider implements ThreadFactory
 	}
 	
 	/**
-	 * Creates a new ThreadProvider with the specified prefix, priority, and daemon status.
-	 * @param prefix the prefix to be used for thread names
-	 * @param priority the priority of the threads
-	 * @param daemon whether the threads should be daemon threads
+	 * Creates a new {@code ThreadProvider} with custom settings.<br>
+	 * This constructor sets the name prefix, thread priority, and daemon status.
+	 * @param prefix The string used as a prefix for naming new threads.
+	 * @param priority The {@code ThreadPriority} level assigned to new threads.
+	 * @param daemon Set to {@code true} if the threads should be daemon threads, otherwise {@code false}.
 	 */
 	public ThreadProvider(String prefix, ThreadPriority priority, boolean daemon)
 	{
@@ -78,9 +85,12 @@ public class ThreadProvider implements ThreadFactory
 	}
 	
 	/**
-	 * Creates a new Thread with the specified Runnable object and with the properties defined in this ThreadProvider.
-	 * @param runnable the object whose run method is invoked when this thread is started
-	 * @return the created Thread
+	 * Creates a new {@code Thread} for the given task.<br>
+	 * The thread is assigned a unique name based on the internal prefix.<br>
+	 * It also inherits the priority and daemon status of this provider.<br>
+	 * The returned thread is not started; starting it is the caller's responsibility.
+	 * @param runnable The task to be executed by the new thread.
+	 * @return The newly created {@code Thread}.
 	 */
 	@Override
 	public Thread newThread(Runnable runnable)

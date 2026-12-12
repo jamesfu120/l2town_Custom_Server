@@ -13,12 +13,13 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
-		<itemConsumeCount>2</itemConsumeCount>
-		<itemConsumeId>49758</itemConsumeId>
+		<itemConsumeCount>3000</itemConsumeCount>
+		<itemConsumeId>1461</itemConsumeId> <!-- A-grade Crystal -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 		<stayAfterDeath>true</stayAfterDeath>
+		<trait>HOLD</trait>
 		<effects>
 			<effect name="BlockEscape" />
 		</effects>
@@ -38,8 +39,8 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>2</itemConsumeCount>
-		<itemConsumeId>49758</itemConsumeId>
+		<itemConsumeCount>2000</itemConsumeCount>
+		<itemConsumeId>1461</itemConsumeId> <!-- A-grade Crystal -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>

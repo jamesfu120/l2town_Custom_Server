@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="12" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="15" />
-	<allowSummon val="false" />
-	<exitPoint x="-119538" y="87177" z="-12592" />
+	<time duration="15" />
+	<locations>
+		<exit type="FIXED">
+			<location x="-119538" y="87177" z="-12592" />
+		</exit>
+	</locations>
 	<spawnlist>
 		<group name="general">
 			<!-- Rodenpicula -->

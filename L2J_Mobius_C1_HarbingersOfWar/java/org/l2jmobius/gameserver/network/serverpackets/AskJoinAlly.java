@@ -24,12 +24,24 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to a client to request permission to join an ally group.<br>
+ * It allows the server to handle requests for joining specific social structures.
+ */
 public class AskJoinAlly extends ServerPacket
 {
 	private final int _requestorId;
 	private final String _requestorName;
 	private final String _requestorAllyName;
 	
+	/**
+	 * This packet is sent when a player asks to join an ally.<br>
+	 * It contains the details of the person making the request.<br>
+	 * It also includes the name of the target ally.
+	 * @param requestorId The unique ID of the player sending the request.
+	 * @param requestorName The display name of the player sending the request.
+	 * @param requestorAllyName The name of the ally being joined.
+	 */
 	public AskJoinAlly(int requestorId, String requestorName, String requestorAllyName)
 	{
 		_requestorId = requestorId;

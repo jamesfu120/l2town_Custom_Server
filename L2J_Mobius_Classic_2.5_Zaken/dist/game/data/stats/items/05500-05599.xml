@@ -10,6 +10,7 @@
 		<set name="price" val="11842" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5503" name="Sealed Majestic Boot Lining" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Majestic Boots. Can be sold. -->
@@ -21,6 +22,7 @@
 		<set name="price" val="11842" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5508" name="Sealed Dark Crystal Glove Design" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Dark Crystal Gloves. Can be sold. -->
@@ -32,6 +34,7 @@
 		<set name="price" val="8530" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5509" name="Sealed Tallum Glove Design" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Tallum Gloves. Can be sold. -->
@@ -43,6 +46,7 @@
 		<set name="price" val="8530" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5514" name="Sealed Gauntlets of Nightmare Design" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Gauntlets of Nightmare. Can be sold. -->
@@ -54,6 +58,7 @@
 		<set name="price" val="11842" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5515" name="Sealed Majestic Gauntlet Design" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Majestic Gauntlets. Can be sold. -->
@@ -65,6 +70,7 @@
 		<set name="price" val="11842" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5520" name="Sealed Dark Crystal Breastplate Pattern" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Dark Crystal Breastplate. Can be sold. -->
@@ -76,6 +82,7 @@
 		<set name="price" val="31015" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5521" name="Sealed Tallum Plate Armor Pattern" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Tallum Plate Armor. Can be sold. -->
@@ -87,6 +94,7 @@
 		<set name="price" val="43953" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5522" name="Sealed Armor of Nightmare Pattern" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Armor of Nightmare. Can be sold. -->
@@ -98,6 +106,7 @@
 		<set name="price" val="58728" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5523" name="Sealed Majestic Plate Armor Pattern" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Majestic Plate Armor. Can be sold. -->
@@ -109,6 +118,7 @@
 		<set name="price" val="58728" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5524" name="Sealed Dark Crystal Gaiter Pattern" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Dark Crystal Gaiters. Can be sold. -->
@@ -120,6 +130,7 @@
 		<set name="price" val="20292" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5525" name="Sealed Dark Crystal Helmet Design" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Dark Crystal Helmet. Can be sold. -->
@@ -131,6 +142,7 @@
 		<set name="price" val="12938" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5526" name="Sealed Tallum Helmet Design" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Tallum Helmet. Can be sold. -->
@@ -142,6 +154,7 @@
 		<set name="price" val="12938" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5527" name="Sealed Helm of Nightmare Design" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Helm of Nightmare. Can be sold. -->
@@ -153,6 +166,7 @@
 		<set name="price" val="16728" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5528" name="Sealed Majestic Circlet Design" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sealed Majestic Circlet. Can be sold. -->
@@ -164,6 +178,7 @@
 		<set name="price" val="16728" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5529" name="Dragon Slayer Edge" type="EtcItem">
 		<!-- Key material that Dwarves use to make Dragon Slayer. Can be sold. -->
@@ -175,6 +190,7 @@
 		<set name="price" val="72900" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5530" name="Berserker Blade Edge" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make a Berserker Blade. Can be sold. -->
@@ -186,6 +202,7 @@
 		<set name="price" val="8720" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5531" name="Heavy Sword Edge" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make a Heavy Sword. Can be sold. -->
@@ -197,6 +214,7 @@
 		<set name="price" val="2383" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5532" name="Meteor Shower Head" type="EtcItem">
 		<!-- Key material that Dwarves use to make Meteor Shower. Can be sold. -->
@@ -208,6 +226,7 @@
 		<set name="price" val="59308" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5533" name="Elysian Head" type="EtcItem">
 		<!-- Key material that Dwarves use to make Elysian. Can be sold. -->
@@ -219,6 +238,7 @@
 		<set name="price" val="72914" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5534" name="Soul Bow Shaft" type="EtcItem">
 		<!-- Key material that Dwarves use to make Soul Bow. Can be sold. -->
@@ -230,6 +250,7 @@
 		<set name="price" val="72850" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5535" name="Carnage Bow Shaft" type="EtcItem">
 		<!-- Key material that Dwarves use to make Carnage Bow. Can be sold. -->
@@ -241,6 +262,7 @@
 		<set name="price" val="58615" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5536" name="Bloody Orchid Head" type="EtcItem">
 		<!-- Key material that Dwarves use to make Bloody Orchid. Can be sold. -->
@@ -252,6 +274,7 @@
 		<set name="price" val="58785" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5537" name="Soul Separator Head" type="EtcItem">
 		<!-- Key material that Dwarves use to make Soul Separator. Can be sold. -->
@@ -263,6 +286,7 @@
 		<set name="price" val="72900" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5538" name="Dragon Grinder Edge" type="EtcItem">
 		<!-- Key material that Dwarves use to make Dragon Grinder. Can be sold. -->
@@ -274,6 +298,7 @@
 		<set name="price" val="72914" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5539" name="Blood Tornado Edge" type="EtcItem">
 		<!-- Key material that Dwarves use to make Blood Tornado. Can be sold. -->
@@ -285,6 +310,7 @@
 		<set name="price" val="59308" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5541" name="Tallum Glaive Edge" type="EtcItem">
 		<!-- Key material that Dwarves use to make Tallum Glaive. Can be sold. -->
@@ -296,6 +322,7 @@
 		<set name="price" val="72929" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5542" name="Halberd Edge" type="EtcItem">
 		<!-- Key material that Dwarves use to make a Halberd. Can be sold. -->
@@ -307,6 +334,7 @@
 		<set name="price" val="59308" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5543" name="Dasparion's Staff Head" type="EtcItem">
 		<!-- Key material that Dwarves use to make Dasparion's Staff. Can be sold. -->
@@ -318,6 +346,7 @@
 		<set name="price" val="58754" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5544" name="Branch of the Mother Tree Head" type="EtcItem">
 		<!-- Key material that Dwarves use to make Branch of the Mother Tree. Can be sold. -->
@@ -329,6 +358,7 @@
 		<set name="price" val="72986" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5545" name="Dark Legion's Edge Blade" type="EtcItem">
 		<!-- Key material that Dwarves use to make Dark Legion's Edge. Can be sold. -->
@@ -340,6 +370,7 @@
 		<set name="price" val="72900" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5546" name="Sword of Miracles Edge" type="EtcItem">
 		<!-- Key material that Dwarves use to make Sword of Miracles. Can be sold. -->
@@ -351,6 +382,7 @@
 		<set name="price" val="66369" />
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5547" name="Elemental Sword Edge" type="EtcItem">
 		<!-- Key material that Dwarves use to make Elemental Sword. Can be sold. -->
@@ -362,6 +394,7 @@
 		<set name="price" val="58785" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5548" name="Tallum Blade Edge" type="EtcItem">
 		<!-- Key material that Dwarves use to make Tallum Blade. Can be sold. -->
@@ -373,6 +406,7 @@
 		<set name="price" val="58785" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5549" name="Metallic Thread" type="EtcItem">
 		<!-- Material used to make Dwarven items. Can be sold in any shop. -->
@@ -384,6 +418,7 @@
 		<set name="price" val="2000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5550" name="Reinforced Metal Plate" type="EtcItem">
 		<!-- Material used to make Dwarven items. Can be sold in any shop. -->
@@ -395,6 +430,7 @@
 		<set name="price" val="15000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5551" name="Reorin's Mold" type="EtcItem">
 		<!-- Material used to make Dwarven items. Can be sold in any shop. -->
@@ -406,6 +442,7 @@
 		<set name="price" val="238000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5552" name="Warsmith' Mold" type="EtcItem">
 		<!-- Material used to make Dwarven items. Can be sold in any shop. -->
@@ -417,6 +454,7 @@
 		<set name="price" val="385000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5553" name="Arcsmith' Anvil" type="EtcItem">
 		<!-- Material used to make Dwarven items. Can be sold in any shop. -->
@@ -428,6 +466,7 @@
 		<set name="price" val="531200" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5554" name="Warsmith' Holder" type="EtcItem">
 		<!-- Material used to make Dwarven items. Can be sold in any shop. -->
@@ -439,6 +478,7 @@
 		<set name="price" val="884000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5562" name="Echo Crystal - Theme of Christmas I" type="EtcItem">
 		<!-- Echo crystal that plays the 1st carol. It disappears after one use. -->
@@ -531,6 +571,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5568" name="Sla's Letter" type="EtcItem">
 		<!-- Sla's letter to her disciples. Deliver it to Ramus on Talking Island. -->
@@ -543,6 +584,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5569" name="Water Rune" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Lords of Dawn. -->
@@ -551,6 +593,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5570" name="Water Mantra" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Revolutionaries of Dusk. -->
@@ -559,6 +602,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5571" name="Wind Rune" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Lords of Dawn. -->
@@ -567,6 +611,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5572" name="Wind Mantra" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Revolutionaries of Dusk. -->
@@ -575,6 +620,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5573" name="Fire Rune" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Lords of Dawn. -->
@@ -583,6 +629,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5574" name="Fire Mantra" type="EtcItem">
 		<!-- Fragment of Seal Stone collected by the Revolutionaries of Dusk. -->
@@ -591,6 +638,7 @@
 		<set name="material" val="GOLD" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5576" name="Sound Test Boots" type="Armor">
 		<set name="icon" val="icon.armor_t30_b_i00" />
@@ -694,6 +742,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="Book" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5589" name="Momentum Stone" type="EtcItem">
 		<!-- Recharges the Momentum of a Gladiator or a Tyrant 1 level at a time. Can be used to charge up to 2 levels. -->
@@ -707,6 +756,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2165" level="1" /> <!-- Momentum Stone -->
 		</skills>

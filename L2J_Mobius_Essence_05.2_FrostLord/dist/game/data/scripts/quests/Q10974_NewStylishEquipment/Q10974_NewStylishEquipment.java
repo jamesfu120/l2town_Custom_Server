@@ -84,6 +84,11 @@ public class Q10974_NewStylishEquipment extends Quest
 			}
 			case "30857-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				
 				// TODO: Find a better way to do this: Tempfix for not giving items when already have them in inventory (bugging abort and re-accepting).
@@ -127,6 +132,11 @@ public class Q10974_NewStylishEquipment extends Quest
 			}
 			case "30857-05.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				
 				// TODO: Find a better way to do this: Tempfix for not giving items when already have them in inventory (bugging abort and re-accepting).
@@ -170,6 +180,11 @@ public class Q10974_NewStylishEquipment extends Quest
 			}
 			case "30857-07.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				
 				// TODO: Find a better way to do this: Tempfix for not giving items when already have them in inventory (bugging abort and re-accepting).

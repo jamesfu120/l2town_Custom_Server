@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.groups;
 
@@ -27,8 +31,9 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * This class serves as a container for command channels.
- * @author chris_00
+ * This class serves as a container for command channels.<br>
+ * It manages groups of players who are subscribed to specific commands.
+ * @author chris_00, Mobius
  */
 public class CommandChannel extends AbstractPlayerGroup
 {
@@ -37,8 +42,10 @@ public class CommandChannel extends AbstractPlayerGroup
 	private int _channelLvl;
 	
 	/**
-	 * Create a new command channel and add the leader's party to it.
-	 * @param leader the leader of this command channel
+	 * Creates a new {@code CommandChannel} instance.<br>
+	 * This method sets the leader and adds their party to the channel.<br>
+	 * It also initializes the channel level based on the leader's party.
+	 * @param leader The {@code Player} who will lead this command channel.
 	 */
 	public CommandChannel(Player leader)
 	{
@@ -47,13 +54,15 @@ public class CommandChannel extends AbstractPlayerGroup
 		_parties.add(party);
 		_channelLvl = party.getLevel();
 		party.setCommandChannel(this);
-		party.broadcastString("A command channel has been closed.");
+		party.broadcastString("A command channel has been opened.");
 		// party.broadcastPacket(ExOpenMPCC.STATIC_PACKET);
 	}
 	
 	/**
-	 * Add a party to this command channel.
-	 * @param party the party to add
+	 * Adds a {@code Party} to this command channel.<br>
+	 * This method updates the channel level if necessary.<br>
+	 * It also sends notification packets to the party members.
+	 * @param party The {@code Party} object to be added.
 	 */
 	public void addParty(Party party)
 	{
@@ -65,19 +74,27 @@ public class CommandChannel extends AbstractPlayerGroup
 		// Update the CCinfo for existing players.
 		// broadcastPacket(new ExMPCCPartyInfoUpdate(party, 1));
 		_parties.add(party);
-		if (party.getLevel() > _channelLvl)
+		final int partyLevel = party.getLevel();
+		if (partyLevel > _channelLvl)
 		{
-			_channelLvl = party.getLevel();
+			_channelLvl = partyLevel;
 		}
 		
 		party.setCommandChannel(this);
 		party.broadcastString("You have participated in the command channel.");
 		// party.broadcastPacket(ExOpenMPCC.STATIC_PACKET);
+		
+		if (_parties.size() == 5)
+		{
+			broadcastString("The command channel has been activated.");
+		}
 	}
 	
 	/**
-	 * Remove a party from this command channel.
-	 * @param party the party to remove
+	 * Removes a specific {@code Party} from this command channel.<br>
+	 * This method updates the channel level and notifies the removed party.<br>
+	 * If fewer than two parties remain, the channel is disbanded automatically.
+	 * @param party The {@code Party} object to remove from the collection.
 	 */
 	public void removeParty(Party party)
 	{
@@ -90,14 +107,21 @@ public class CommandChannel extends AbstractPlayerGroup
 		_channelLvl = 0;
 		for (Party pty : _parties)
 		{
-			if (pty.getLevel() > _channelLvl)
+			final int ptyLevel = pty.getLevel();
+			if (ptyLevel > _channelLvl)
 			{
-				_channelLvl = pty.getLevel();
+				_channelLvl = ptyLevel;
 			}
 		}
 		
 		party.setCommandChannel(null);
 		// party.broadcastPacket(new ExCloseMPCC());
+		
+		if (_parties.size() == 4)
+		{
+			broadcastString("The command channel has been deactivated.");
+		}
+		
 		if (_parties.size() < 2)
 		{
 			broadcastString("A command channel has been closed.");
@@ -111,7 +135,9 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Disband this command channel.
+	 * Closes the current command channel.<br>
+	 * This method removes all parties from the {@code _parties} collection.<br>
+	 * It clears the internal list of parties to disband the group.
 	 */
 	public void disbandChannel()
 	{
@@ -130,7 +156,9 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * @return the total count of all members of this command channel
+	 * Calculates the total number of members in this command channel.<br>
+	 * It sums up the member counts from all parties currently in the channel.
+	 * @return The total count of players belonging to all parties.
 	 */
 	@Override
 	public int getMemberCount()
@@ -148,7 +176,8 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * @return a list of all parties in this command channel
+	 * Retrieves all parties currently in this command channel.
+	 * @return a {@code Collection} of {@code Party} objects.
 	 */
 	public Collection<Party> getParties()
 	{
@@ -156,7 +185,9 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * @return a list of all members in this command channel
+	 * Retrieves all players belonging to this command channel.<br>
+	 * This method collects every {@code Player} from all parties currently in the group.
+	 * @return a {@code List} of all {@code Player} objects in the channel.
 	 */
 	@Override
 	public List<Player> getMembers()
@@ -171,7 +202,9 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * @return the level of this command channel (equals the level of the highest-leveled character in this command channel)
+	 * Retrieves the current level of this command channel.<br>
+	 * This value is stored in the {@code _channelLvl} field.
+	 * @return the integer level of the channel.
 	 */
 	@Override
 	public int getLevel()
@@ -179,19 +212,29 @@ public class CommandChannel extends AbstractPlayerGroup
 		return _channelLvl;
 	}
 	
+	/**
+	 * Sets the leader for this command channel.<br>
+	 * This method also updates the channel level if the new leader has a higher level.
+	 * @param leader The {@code Player} to be set as the new leader.
+	 */
 	@Override
 	public void setLeader(Player leader)
 	{
 		_commandLeader = leader;
-		if (leader.getLevel() > _channelLvl)
+		
+		final int leaderLevel = leader.getLevel();
+		if (leaderLevel > _channelLvl)
 		{
-			_channelLvl = leader.getLevel();
+			_channelLvl = leaderLevel;
 		}
 	}
 	
 	/**
-	 * @param obj
-	 * @return true if proper condition for RaidWar
+	 * Checks if the current channel meets the requirements to participate in a raid war.<br>
+	 * It verifies that the target object is a raid creature.<br>
+	 * It also checks if the member count is sufficient based on the configuration.
+	 * @param obj The world object to check.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	public boolean meetRaidWarCondition(WorldObject obj)
 	{
@@ -204,7 +247,9 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * @return the leader of this command channel
+	 * Retrieves the leader of this command channel.<br>
+	 * Returns the {@code Player} object representing the leader.
+	 * @return the current leader of the channel, or {@code null} if no leader exists.
 	 */
 	@Override
 	public Player getLeader()
@@ -213,9 +258,10 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Check if a given player is in this command channel.
-	 * @param player the player to check
-	 * @return {@code true} if he does, {@code false} otherwise
+	 * Checks if a specific player is part of this command channel.<br>
+	 * It looks through all parties associated with the channel.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is found, otherwise {@code false}.
 	 */
 	@Override
 	public boolean containsPlayer(Player player)
@@ -235,8 +281,11 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Iterates over all command channel members without the need to allocate a new list
-	 * @see org.l2jmobius.gameserver.entity.groups.AbstractPlayerGroup#forEachMember(Function)
+	 * Performs an action on every member of every party in this channel.<br>
+	 * It applies the provided {@code Function} to each {@code Player}.<br>
+	 * If any operation returns {@code false}, the process stops early.
+	 * @param function a function to apply to each {@code Player}
+	 * @return {@code true} if all operations succeeded, or {@code false} otherwise
 	 */
 	@Override
 	public boolean forEachMember(Function<Player, Boolean> function)
@@ -256,10 +305,10 @@ public class CommandChannel extends AbstractPlayerGroup
 	}
 	
 	/**
-	 * Check whether the leader of this command channel is the same as the leader of the specified command channel<br>
-	 * (which essentially means they're the same group).
-	 * @param cc the other command channel to check against
-	 * @return {@code true} if this command channel equals the specified command channel, {@code false} otherwise
+	 * Checks if this command channel is the same as another one.<br>
+	 * It compares the unique leader object IDs of both channels.
+	 * @param cc The other {@code CommandChannel} to compare against.
+	 * @return {@code true} if the channels have the same leader ID, {@code false} otherwise.
 	 */
 	public boolean equals(CommandChannel cc)
 	{

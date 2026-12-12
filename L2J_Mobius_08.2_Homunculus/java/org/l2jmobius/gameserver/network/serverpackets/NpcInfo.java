@@ -42,9 +42,11 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.NpcInfoType;
 
 /**
+ * This class represents a packet used to send information about an {@code Npc} to the client.<br>
+ * It contains various details such as names, types, and other attributes required for rendering NPCs in the game world.
  * @author Mobius
  */
-public class NpcInfo extends AbstractMaskPacket<NpcInfoType>
+public class NpcInfo extends AbstractComponentPacket<NpcInfoType>
 {
 	private final Npc _npc;
 	private final byte[] _masks =
@@ -65,6 +67,12 @@ public class NpcInfo extends AbstractMaskPacket<NpcInfoType>
 	private int _statusMask = 0;
 	private final Set<AbnormalVisualEffect> _abnormalVisualEffects;
 	
+	/**
+	 * Creates a new {@code NpcInfo} packet from an {@code Npc} object.<br>
+	 * This constructor initializes the necessary data components for the network packet.<br>
+	 * It checks various NPC properties to determine which information types should be included.
+	 * @param npc The {@code Npc} entity used to populate the packet data.
+	 */
 	public NpcInfo(Npc npc)
 	{
 		_npc = npc;
@@ -115,22 +123,24 @@ public class NpcInfo extends AbstractMaskPacket<NpcInfoType>
 			addComponentType(NpcInfoType.CLONE);
 		}
 		
-		if (npc.getMaxHp() > 0)
+		final int maxHp = npc.getMaxHp();
+		if (maxHp > 0)
 		{
 			addComponentType(NpcInfoType.MAX_HP);
 		}
 		
-		if (npc.getMaxMp() > 0)
+		final int maxMp = npc.getMaxMp();
+		if (maxMp > 0)
 		{
 			addComponentType(NpcInfoType.MAX_MP);
 		}
 		
-		if (npc.getCurrentHp() <= npc.getMaxHp())
+		if (npc.getCurrentHp() <= maxHp)
 		{
 			addComponentType(NpcInfoType.CURRENT_HP);
 		}
 		
-		if (npc.getCurrentMp() <= npc.getMaxMp())
+		if (npc.getCurrentMp() <= maxMp)
 		{
 			addComponentType(NpcInfoType.CURRENT_MP);
 		}
@@ -180,9 +190,10 @@ public class NpcInfo extends AbstractMaskPacket<NpcInfoType>
 			addComponentType(NpcInfoType.SUMMONED);
 		}
 		
-		if ((npc.getClanId() > 0) && npc.isTargetable() && npc.isShowName())
+		final int clanId = npc.getClanId();
+		if ((clanId > 0) && npc.isTargetable() && npc.isShowName())
 		{
-			final Clan clan = ClanTable.getInstance().getClan(npc.getClanId());
+			final Clan clan = ClanTable.getInstance().getClan(clanId);
 			if ((clan != null) && ((npc instanceof Doppelganger) || (!npc.isMonster() && npc.isInsideZone(ZoneId.PEACE))))
 			{
 				_clanId = clan.getId();
@@ -229,18 +240,35 @@ public class NpcInfo extends AbstractMaskPacket<NpcInfoType>
 		}
 	}
 	
+	/**
+	 * Retrieves the bitmask array for this packet.<br>
+	 * This array defines which components are included in the {@code NpcInfo} data.
+	 * @return a {@code byte[]} containing the mask values.
+	 */
 	@Override
 	protected byte[] getMasks()
 	{
 		return _masks;
 	}
 	
+	/**
+	 * This method is called when a new mask is added to the packet.<br>
+	 * It triggers the calculation of the block size for the specific component.
+	 * @param component The type of {@code NpcInfoType} being processed.
+	 */
 	@Override
-	protected void onNewMaskAdded(NpcInfoType component)
+	protected void onComponentAdded(NpcInfoType component)
 	{
 		calcBlockSize(_npc, component);
 	}
 	
+	/**
+	 * Calculates the required buffer size for a specific {@code NpcInfoType}.<br>
+	 * It updates either {@code _initSize} or {@code _blockSize} based on the type.<br>
+	 * The calculation accounts for variable string lengths like names and titles.
+	 * @param npc The {@code Npc} entity to retrieve data from.
+	 * @param type The specific {@code NpcInfoType} being processed.
+	 */
 	private void calcBlockSize(Npc npc, NpcInfoType type)
 	{
 		switch (type)
@@ -287,7 +315,8 @@ public class NpcInfo extends AbstractMaskPacket<NpcInfoType>
 				final String lang = player.getLang();
 				if ((lang != null) && !lang.equals("en"))
 				{
-					localisation = NpcNameLocalisationData.getInstance().getLocalisation(lang, _npc.getId());
+					final int _npcId = _npc.getId();
+					localisation = NpcNameLocalisationData.getInstance().getLocalisation(lang, _npcId);
 					if (localisation != null)
 					{
 						if (!containsMask(NpcInfoType.NAME))
@@ -312,7 +341,7 @@ public class NpcInfo extends AbstractMaskPacket<NpcInfoType>
 							}
 							else
 							{
-								_initSize += title.replace(NpcData.getInstance().getTemplate(_npc.getId()).getTitle(), localisation[1]).length() * 2;
+								_initSize += title.replace(NpcData.getInstance().getTemplate(_npcId).getTitle(), localisation[1]).length() * 2;
 							}
 						}
 					}
@@ -525,13 +554,14 @@ public class NpcInfo extends AbstractMaskPacket<NpcInfoType>
 		
 		if (containsMask(NpcInfoType.ABNORMALS))
 		{
-			buffer.writeShort(_abnormalVisualEffects.size() + (_npc.isInvisible() ? 1 : 0));
+			boolean invisible = _npc.isInvisible();
+			buffer.writeShort(_abnormalVisualEffects.size() + (invisible ? 1 : 0));
 			for (AbnormalVisualEffect abnormalVisualEffect : _abnormalVisualEffects)
 			{
 				buffer.writeShort(abnormalVisualEffect.getClientId());
 			}
 			
-			if (_npc.isInvisible())
+			if (invisible)
 			{
 				buffer.writeShort(AbnormalVisualEffect.STEALTH.getClientId());
 			}

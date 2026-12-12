@@ -29,9 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import quests.Q00052_WilliesSpecialBait.Q00052_WilliesSpecialBait;
 
 /**
- * Chest Caught With A Bait Of Earth (29)<br>
- * Original Jython script by Skeleton.
- * @author nonom
+ * Chest Caught With A Bait Of Earth (29)
+ * @author Mobius
  */
 public class Q00029_ChestCaughtWithABaitOfEarth extends Quest
 {
@@ -55,38 +54,56 @@ public class Q00029_ChestCaughtWithABaitOfEarth extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "31574-04.htm":
 			{
-				st.startQuest();
+				if (qs.isCreated())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "31574-08.htm":
 			{
-				if (st.isCond(1) && hasQuestItems(player, PURPLE_TREASURE_BOX))
+				if (qs.isCond(1))
 				{
-					giveItems(player, SMALL_GLASS_BOX, 1);
-					takeItems(player, PURPLE_TREASURE_BOX, -1);
-					st.setCond(2, true);
-					htmltext = "31574-07.htm";
+					if (hasQuestItems(player, PURPLE_TREASURE_BOX))
+					{
+						giveItems(player, SMALL_GLASS_BOX, 1);
+						takeItems(player, PURPLE_TREASURE_BOX, 1);
+						qs.setCond(2, true);
+						htmltext = "31574-07.htm";
+					}
+					else
+					{
+						htmltext = "31574-08.htm";
+					}
 				}
 				break;
 			}
 			case "30909-03.htm":
 			{
-				if (st.isCond(2) && hasQuestItems(player, SMALL_GLASS_BOX))
+				if (qs.isCond(2))
 				{
-					giveItems(player, PLATED_LEATHER_GLOVES, 1);
-					st.exitQuest(false, true);
-					htmltext = "30909-02.htm";
+					if (hasQuestItems(player, SMALL_GLASS_BOX))
+					{
+						giveItems(player, PLATED_LEATHER_GLOVES, 1);
+						qs.exitQuest(false, true);
+						htmltext = "30909-02.htm";
+					}
+					else
+					{
+						htmltext = "30909-03.htm";
+					}
 				}
 				break;
 			}
@@ -98,11 +115,11 @@ public class Q00029_ChestCaughtWithABaitOfEarth extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		final int npcId = npc.getId();
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.COMPLETED:
 			{
@@ -111,50 +128,41 @@ public class Q00029_ChestCaughtWithABaitOfEarth extends Quest
 			}
 			case State.CREATED:
 			{
-				final QuestState qs = player.getQuestState(Q00052_WilliesSpecialBait.class.getSimpleName());
 				if (npcId == WILLIE)
 				{
 					htmltext = "31574-02.htm";
-					if (qs != null)
+					
+					final QuestState qs52 = player.getQuestState(Q00052_WilliesSpecialBait.class.getSimpleName());
+					if (qs52 != null)
 					{
-						htmltext = ((player.getLevel() >= 48) && qs.isCompleted()) ? "31574-01.htm" : htmltext;
+						htmltext = ((player.getLevel() >= 48) && qs52.isCompleted()) ? "31574-01.htm" : htmltext;
 					}
 				}
 				break;
 			}
 			case State.STARTED:
 			{
-				switch (npcId)
+				if (npcId == WILLIE)
 				{
-					case WILLIE:
+					if (qs.isCond(1))
 					{
-						switch (st.getCond())
+						if (hasQuestItems(player, PURPLE_TREASURE_BOX))
 						{
-							case 1:
-							{
-								htmltext = "31574-06.htm";
-								if (hasQuestItems(player, PURPLE_TREASURE_BOX))
-								{
-									htmltext = "31574-05.htm";
-								}
-								break;
-							}
-							case 2:
-							{
-								htmltext = "31574-09.htm";
-								break;
-							}
+							htmltext = "31574-05.htm";
 						}
-						break;
+						else
+						{
+							htmltext = "31574-06.htm";
+						}
 					}
-					case ANABEL:
+					else if (qs.isCond(2))
 					{
-						if (st.isCond(2))
-						{
-							htmltext = "30909-01.htm";
-						}
-						break;
+						htmltext = "31574-09.htm";
 					}
+				}
+				else if (qs.isCond(2) && hasQuestItems(player, SMALL_GLASS_BOX))
+				{
+					htmltext = "30909-01.htm";
 				}
 				break;
 			}

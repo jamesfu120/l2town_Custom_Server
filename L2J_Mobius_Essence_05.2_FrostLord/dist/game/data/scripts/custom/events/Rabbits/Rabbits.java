@@ -40,8 +40,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Rabbits event.<br>
- * Chests are hidden at Fantasy Isle and players must use the Rabbit transformation's skills to find and open them.
+ * Handles the {@code Rabbits} event logic.<br>
+ * Players must use specific transformation skills to locate and open hidden chests on Fantasy Isle.
  * @author Gnacik, Zoey76
  */
 public class Rabbits extends Event
@@ -69,9 +69,9 @@ public class Rabbits extends Event
 	 * Higher the chance harder the item.<br>
 	 * ItemId, chance in percent, min amount, max amount
 	 */
-	// @formatter:off
 	private static final int[][] DROPLIST =
 	{
+		// @formatter:off
 		{  1540,  80, 10, 15 },	// Quick Healing Potion
 		{  1538,  60,  5, 10 },	// Blessed Scroll of Escape
 		{  3936,  40,  5, 10 },	// Blessed Scroll of Ressurection
@@ -81,9 +81,14 @@ public class Rabbits extends Event
 		{ 20034,   5,  1, 1 },	// Revita Pop
 		{ 20004,   1,  1, 1 },	// Energy Ginseng
 		{ 20004,   0,  1, 1 }	// Energy Ginseng
+		// @formatter:on
 	};
-	// @formatter:on
 	
+	/**
+	 * Initializes the {@code Rabbits} event.<br>
+	 * Registers necessary NPCs and skills for the event.<br>
+	 * Loads the configuration data from the files.
+	 */
 	private Rabbits()
 	{
 		addFirstTalkId(NPC_MANAGER, CHEST);
@@ -95,6 +100,78 @@ public class Rabbits extends Event
 		loadConfig();
 	}
 	
+	/**
+	 * Handles specific logic for different event types.<br>
+	 * It manages transformations, player states, and event completion.
+	 * @param event The unique identifier or name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the current action.
+	 * @param player The {@code Player} interacting with the event.
+	 * @return A {@code String} containing the HTML text if applicable, otherwise {@code null}.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		String htmltext = null;
+		switch (event)
+		{
+			case "900101-1.htm":
+			{
+				htmltext = "900101-1.htm";
+				break;
+			}
+			case "transform":
+			{
+				if (player.isTransformed())
+				{
+					player.untransform();
+				}
+				
+				if (player.isSitting())
+				{
+					player.standUp();
+				}
+				
+				RABBIT_TRANSFORMATION.getSkill().applyEffects(player, player);
+				_players.add(player);
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles periodic timer events for the rabbit event.<br>
+	 * This method checks if the {@code event} string starts with {@code Schedule}.<br>
+	 * If it does, it starts the event and adds a new timer to the schedule.
+	 * @param event The name or type of the event to process.
+	 * @param params A {@code StatSet} containing configuration data like patterns and names.
+	 * @param npc The {@code Npc} associated with this event trigger.
+	 * @param player The {@code Player} involved in this event trigger.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("Schedule"))
+		{
+			eventStart(null);
+			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
+			final long delay = schedulingPattern.getDelayToNextFromNow();
+			startScriptTimer(event, params, delay + 5000); // Added 5 seconds to prevent overlapping.
+			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+		}
+		else if (event.equals("END_RABBITS_EVENT"))
+		{
+			World.broadcastToAllOnlinePlayers("Rabbits Event: Time up!");
+			eventStop();
+		}
+	}
+	
+	/**
+	 * Loads the event configuration from an XML file.<br>
+	 * This method parses the data pack located at {@code data/scripts/custom/events/Rabbits/config.xml}.<br>
+	 * It initializes the event schedules and parameters into the system timers.
+	 */
 	private void loadConfig()
 	{
 		new IXmlReader()
@@ -126,7 +203,7 @@ public class Rabbits extends Event
 								params.set("Name", name);
 								params.set("SchedulingPattern", pattern);
 								final long delay = schedulingPattern.getDelayToNextFromNow();
-								getTimers().addTimer("Schedule" + count.incrementAndGet(), params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
+								startScriptTimer("Schedule" + count.incrementAndGet(), params, delay + 5000); // Added 5 seconds to prevent overlapping.
 								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 								break;
 							}
@@ -137,19 +214,13 @@ public class Rabbits extends Event
 		}.load();
 	}
 	
-	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
-	{
-		if (event.startsWith("Schedule"))
-		{
-			eventStart(null);
-			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
-			final long delay = schedulingPattern.getDelayToNextFromNow();
-			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
-		}
-	}
-	
+	/**
+	 * Starts the Rabbits event for the specified player.<br>
+	 * This method checks if the event is already active and verifies that custom NPCs are enabled.<br>
+	 * If successful, it spawns the manager and chests, then broadcasts a start message to all players.
+	 * @param eventMaker The {@code Player} who initiated the event.
+	 * @return {@code true} if the event started successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean eventStart(Player eventMaker)
 	{
@@ -163,8 +234,9 @@ public class Rabbits extends Event
 		// Check starting conditions
 		if (!GeneralConfig.CUSTOM_NPC_DATA)
 		{
-			LOGGER.info(getName() + ": Event can't be started, because custom NPCs are disabled!");
-			eventMaker.sendMessage("Event " + getName() + " can't be started because custom NPCs are disabled!");
+			final String name = getName();
+			LOGGER.info(name + ": Event can't be started, because custom NPCs are disabled!");
+			eventMaker.sendMessage("Event " + name + " can't be started because custom NPCs are disabled!");
 			return false;
 		}
 		
@@ -187,10 +259,16 @@ public class Rabbits extends Event
 		World.broadcastToAllOnlinePlayers("Rabbits Event: After that time all chests will disappear...");
 		
 		// Schedule event end
-		startQuestTimer("END_RABBITS_EVENT", EVENT_TIME * 60000, null, eventMaker);
+		startScriptTimer("END_RABBITS_EVENT", EVENT_TIME * 60000, eventMaker);
 		return true;
 	}
 	
+	/**
+	 * Stops the current rabbit event.<br>
+	 * This method sets the event to inactive and cleans up all active NPCs.<br>
+	 * It also removes transformations from players and broadcasts a finish message.
+	 * @return {@code true} if the event was successfully stopped, or {@code false} if it was already inactive.
+	 */
 	@Override
 	public boolean eventStop()
 	{
@@ -204,7 +282,7 @@ public class Rabbits extends Event
 		_isActive = false;
 		
 		// Cancel timer
-		cancelQuestTimers("END_RABBITS_EVENT");
+		cancelScriptTimers("END_RABBITS_EVENT");
 		
 		// Despawn NPCs
 		for (Npc npc : _npcs)
@@ -232,54 +310,34 @@ public class Rabbits extends Event
 		return true;
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		String htmltext = null;
-		switch (event)
-		{
-			case "900101-1.htm":
-			{
-				htmltext = "900101-1.htm";
-				break;
-			}
-			case "transform":
-			{
-				if (player.isTransformed())
-				{
-					player.untransform();
-				}
-				
-				if (player.isSitting())
-				{
-					player.standUp();
-				}
-				
-				RABBIT_TRANSFORMATION.getSkill().applyEffects(player, player);
-				_players.add(player);
-				break;
-			}
-			case "END_RABBITS_EVENT":
-			{
-				World.broadcastToAllOnlinePlayers("Rabbits Event: Time up!");
-				eventStop();
-				break;
-			}
-		}
-		
-		return htmltext;
-	}
-	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It returns the filename of the dialogue to be displayed.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles the logic when a player uses a specific skill on an {@code Npc}.<br>
+	 * This method checks for special interactions based on the {@code Skill} used.<br>
+	 * It can reveal invisible NPCs or trigger item drops and NPC removal.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} that was executed.
+	 * @param targets A collection of {@code WorldObject} items affected by the skill.
+	 * @param isSummon Indicates if the skill used was a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
-		if (skill.getId() == RABBIT_TORNADO.getSkillId())
+		final int skillId = skill.getId();
+		if (skillId == RABBIT_TORNADO.getSkillId())
 		{
 			if (!npc.isInvisible() && targets.contains(npc))
 			{
@@ -294,12 +352,22 @@ public class Rabbits extends Event
 				}
 			}
 		}
-		else if ((skill.getId() == RABBIT_MAGIC_EYE.getSkillId()) && npc.isInvisible() && npc.isInsideRadius2D(caster, skill.getAffectRange()))
+		else if ((skillId == RABBIT_MAGIC_EYE.getSkillId()) && npc.isInvisible() && npc.isInsideRadius2D(caster, skill.getAffectRange()))
 		{
 			npc.setInvisible(false);
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * It checks if the attack was made using a specific skill.<br>
+	 * If the skill is not {@code RABBIT_TORNADO}, it applies a curse effect.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -309,6 +377,14 @@ public class Rabbits extends Event
 		}
 	}
 	
+	/**
+	 * Handles the logic for dropping items from an {@code Npc}.<br>
+	 * It selects a random item from the provided {@code droplist} based on weight.<br>
+	 * The method then calls {@code npc.dropItem} to give the item to the {@code Player}.
+	 * @param npc The {@code Npc} that will drop the item.
+	 * @param player The {@code Player} who will receive the item.
+	 * @param droplist A 2D array where each row contains the item ID, weight, and quantity range.
+	 */
 	private void dropItem(Npc npc, Player player, int[][] droplist)
 	{
 		final int chance = getRandom(100);
@@ -322,6 +398,19 @@ public class Rabbits extends Event
 		}
 	}
 	
+	/**
+	 * Registers a new {@code Npc} into the internal collection.<br>
+	 * This method handles spawning the entity and configuring its initial state.<br>
+	 * It specifically applies restrictions to chests such as making them invisible and immobile.
+	 * @param npcs The collection where the spawned {@code Npc} will be stored.
+	 * @param npcId The unique identifier for the {@code Npc} type.
+	 * @param x The X coordinate for the spawn location.
+	 * @param y The Y coordinate for the spawn location.
+	 * @param z The Z coordinate for the spawn location.
+	 * @param heading The initial rotation of the spawned entity.
+	 * @param randomOffSet Whether to apply a random position offset.
+	 * @param despawnDelay The time in milliseconds before the entity despawns.
+	 */
 	private void recordSpawn(Collection<Npc> npcs, int npcId, int x, int y, int z, int heading, boolean randomOffSet, long despawnDelay)
 	{
 		final Npc npc = addSpawn(npcId, x, y, z, heading, randomOffSet, despawnDelay);
@@ -335,12 +424,24 @@ public class Rabbits extends Event
 		npcs.add(npc);
 	}
 	
+	/**
+	 * Checks if a specific action should be bypassed for a player.<br>
+	 * This method currently always returns {@code false}.
+	 * @param player The {@code Player} attempting the action.
+	 * @param bypass The unique identifier for the bypass type.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean eventBypass(Player player, String bypass)
 	{
 		return false;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Rabbits} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Rabbits();

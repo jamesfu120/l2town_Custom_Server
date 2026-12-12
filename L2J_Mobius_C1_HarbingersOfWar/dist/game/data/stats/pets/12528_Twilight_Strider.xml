@@ -9,8 +9,10 @@
 			<stat level="1">
 				<set name="exp" val="0" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="12" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -27,8 +29,10 @@
 			<stat level="2">
 				<set name="exp" val="7" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="8" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -45,8 +49,10 @@
 			<stat level="3">
 				<set name="exp" val="42" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="12" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -63,8 +69,10 @@
 			<stat level="4">
 				<set name="exp" val="140" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="20" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -81,8 +89,10 @@
 			<stat level="5">
 				<set name="exp" val="357" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="24" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -99,8 +109,10 @@
 			<stat level="6">
 				<set name="exp" val="769" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="32" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -117,8 +129,10 @@
 			<stat level="7">
 				<set name="exp" val="1481" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="36" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -135,8 +149,10 @@
 			<stat level="8">
 				<set name="exp" val="2629" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="44" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -153,8 +169,10 @@
 			<stat level="9">
 				<set name="exp" val="4388" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="48" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -171,8 +189,10 @@
 			<stat level="10">
 				<set name="exp" val="6980" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="56" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -189,8 +209,10 @@
 			<stat level="11">
 				<set name="exp" val="10682" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="60" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -207,8 +229,10 @@
 			<stat level="12">
 				<set name="exp" val="15295" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="64" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -225,8 +249,10 @@
 			<stat level="13">
 				<set name="exp" val="21417" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="64" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -243,8 +269,10 @@
 			<stat level="14">
 				<set name="exp" val="29393" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="64" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -261,8 +289,10 @@
 			<stat level="15">
 				<set name="exp" val="39618" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="64" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -279,8 +309,10 @@
 			<stat level="16">
 				<set name="exp" val="51729" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="64" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -297,8 +329,10 @@
 			<stat level="17">
 				<set name="exp" val="67878" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="64" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -315,8 +349,10 @@
 			<stat level="18">
 				<set name="exp" val="87835" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="68" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -333,8 +369,10 @@
 			<stat level="19">
 				<set name="exp" val="112262" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="68" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -351,8 +389,10 @@
 			<stat level="20">
 				<set name="exp" val="141904" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="68" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -369,8 +409,10 @@
 			<stat level="21">
 				<set name="exp" val="177595" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="76" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -387,8 +429,10 @@
 			<stat level="22">
 				<set name="exp" val="212623" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="80" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -405,8 +449,10 @@
 			<stat level="23">
 				<set name="exp" val="254072" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="76" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -423,8 +469,10 @@
 			<stat level="24">
 				<set name="exp" val="302838" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="84" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -441,8 +489,10 @@
 			<stat level="25">
 				<set name="exp" val="359907" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="88" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -459,8 +509,10 @@
 			<stat level="26">
 				<set name="exp" val="426364" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="92" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -477,8 +529,10 @@
 			<stat level="27">
 				<set name="exp" val="503400" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="92" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -495,8 +549,10 @@
 			<stat level="28">
 				<set name="exp" val="592316" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="96" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -513,8 +569,10 @@
 			<stat level="29">
 				<set name="exp" val="694532" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="100" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -531,8 +589,10 @@
 			<stat level="30">
 				<set name="exp" val="811593" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="104" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -549,8 +609,10 @@
 			<stat level="31">
 				<set name="exp" val="945176" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="112" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -567,8 +629,10 @@
 			<stat level="32">
 				<set name="exp" val="1074521" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="116" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -585,8 +649,10 @@
 			<stat level="33">
 				<set name="exp" val="1220860" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="124" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -603,8 +669,10 @@
 			<stat level="34">
 				<set name="exp" val="1385938" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="128" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -621,8 +689,10 @@
 			<stat level="35">
 				<set name="exp" val="1571632" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="136" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -639,8 +709,10 @@
 			<stat level="36">
 				<set name="exp" val="1625762" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="5" />
 				<set name="max_meal" val="144" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -657,8 +729,10 @@
 			<stat level="37">
 				<set name="exp" val="1684126" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="4" />
 				<set name="max_meal" val="148" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -675,8 +749,10 @@
 			<stat level="38">
 				<set name="exp" val="1746916" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="4" />
 				<set name="max_meal" val="156" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -693,8 +769,10 @@
 			<stat level="39">
 				<set name="exp" val="1814329" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="4" />
 				<set name="max_meal" val="164" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -711,8 +789,10 @@
 			<stat level="40">
 				<set name="exp" val="1886563" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="4" />
 				<set name="max_meal" val="172" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -729,8 +809,10 @@
 			<stat level="41">
 				<set name="exp" val="1963819" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="4" />
 				<set name="max_meal" val="180" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -747,8 +829,10 @@
 			<stat level="42">
 				<set name="exp" val="2046300" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="3" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="3" />
+				<set name="consume_meal_in_normal_on_ride" val="3" />
 				<set name="max_meal" val="188" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -765,8 +849,10 @@
 			<stat level="43">
 				<set name="exp" val="2134212" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="3" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="3" />
+				<set name="consume_meal_in_normal_on_ride" val="3" />
 				<set name="max_meal" val="196" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -783,8 +869,10 @@
 			<stat level="44">
 				<set name="exp" val="2227762" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="3" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="3" />
+				<set name="consume_meal_in_normal_on_ride" val="3" />
 				<set name="max_meal" val="204" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -801,8 +889,10 @@
 			<stat level="45">
 				<set name="exp" val="2327159" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="3" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="3" />
+				<set name="consume_meal_in_normal_on_ride" val="3" />
 				<set name="max_meal" val="212" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -819,8 +909,10 @@
 			<stat level="46">
 				<set name="exp" val="2432616" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="3" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="3" />
+				<set name="consume_meal_in_normal_on_ride" val="3" />
 				<set name="max_meal" val="220" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -837,8 +929,10 @@
 			<stat level="47">
 				<set name="exp" val="2544345" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="3" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="3" />
+				<set name="consume_meal_in_normal_on_ride" val="3" />
 				<set name="max_meal" val="228" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -855,8 +949,10 @@
 			<stat level="48">
 				<set name="exp" val="2662562" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="3" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="1" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="3" />
+				<set name="consume_meal_in_normal_on_ride" val="3" />
 				<set name="max_meal" val="236" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -873,8 +969,10 @@
 			<stat level="49">
 				<set name="exp" val="2787485" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="6" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="6" />
+				<set name="consume_meal_in_normal_on_ride" val="3" />
 				<set name="max_meal" val="248" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -891,8 +989,10 @@
 			<stat level="50">
 				<set name="exp" val="2919333" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="256" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -909,8 +1009,10 @@
 			<stat level="51">
 				<set name="exp" val="3127822" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="264" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -927,8 +1029,10 @@
 			<stat level="52">
 				<set name="exp" val="3347364" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="276" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -945,8 +1049,10 @@
 			<stat level="53">
 				<set name="exp" val="3578294" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="284" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -963,8 +1069,10 @@
 			<stat level="54">
 				<set name="exp" val="3820951" />
 				<set name="get_exp_type" val="95" />
-				<set name="consume_meal_in_battle" val="5" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="296" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -981,8 +1089,10 @@
 			<stat level="55">
 				<set name="exp" val="4075677" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="308" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -999,8 +1109,10 @@
 			<stat level="56">
 				<set name="exp" val="4431860" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="316" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1017,8 +1129,10 @@
 			<stat level="57">
 				<set name="exp" val="4805052" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="328" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1035,8 +1149,10 @@
 			<stat level="58">
 				<set name="exp" val="5195717" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="340" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1053,8 +1169,10 @@
 			<stat level="59">
 				<set name="exp" val="5604322" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="352" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1071,8 +1189,10 @@
 			<stat level="60">
 				<set name="exp" val="6031335" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="3" />
+				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="6" />
+				<set name="consume_meal_in_normal_on_ride" val="2" />
 				<set name="max_meal" val="364" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1089,8 +1209,10 @@
 			<stat level="61">
 				<set name="exp" val="6700175" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="372" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1107,8 +1229,10 @@
 			<stat level="62">
 				<set name="exp" val="7398046" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="388" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1125,8 +1249,10 @@
 			<stat level="63">
 				<set name="exp" val="8125664" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="400" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1143,8 +1269,10 @@
 			<stat level="64">
 				<set name="exp" val="8883747" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="412" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1161,8 +1289,10 @@
 			<stat level="65">
 				<set name="exp" val="9673019" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="424" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1179,8 +1309,10 @@
 			<stat level="66">
 				<set name="exp" val="10767932" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="440" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1197,8 +1329,10 @@
 			<stat level="67">
 				<set name="exp" val="11906369" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="452" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1215,8 +1349,10 @@
 			<stat level="68">
 				<set name="exp" val="13089306" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="468" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1233,8 +1369,10 @@
 			<stat level="69">
 				<set name="exp" val="14317725" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="6" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="480" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1251,8 +1389,10 @@
 			<stat level="70">
 				<set name="exp" val="15592610" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="6" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="496" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1269,8 +1409,10 @@
 			<stat level="71">
 				<set name="exp" val="16914951" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="456" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1287,8 +1429,10 @@
 			<stat level="72">
 				<set name="exp" val="18628437" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="4" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="468" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1305,8 +1449,10 @@
 			<stat level="73">
 				<set name="exp" val="20758789" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="6" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="484" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1323,8 +1469,10 @@
 			<stat level="74">
 				<set name="exp" val="23332480" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="6" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="496" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1341,8 +1489,10 @@
 			<stat level="75">
 				<set name="exp" val="26376742" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="512" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1359,8 +1509,10 @@
 			<stat level="76">
 				<set name="exp" val="29919568" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="524" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1377,8 +1529,10 @@
 			<stat level="77">
 				<set name="exp" val="34803745" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="540" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1395,8 +1549,10 @@
 			<stat level="78">
 				<set name="exp" val="40272012" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="552" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1413,8 +1569,10 @@
 			<stat level="79">
 				<set name="exp" val="46355175" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="568" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1431,8 +1589,10 @@
 			<stat level="80">
 				<set name="exp" val="53084814" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="584" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1449,8 +1609,10 @@
 			<stat level="81">
 				<set name="exp" val="60493291" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="595" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1469,6 +1631,8 @@
 				<set name="get_exp_type" val="97" />
 				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="606" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1487,6 +1651,8 @@
 				<set name="get_exp_type" val="97" />
 				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="618" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1505,6 +1671,8 @@
 				<set name="get_exp_type" val="97" />
 				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="630" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1523,6 +1691,8 @@
 				<set name="get_exp_type" val="97" />
 				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="642" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1541,6 +1711,8 @@
 				<set name="get_exp_type" val="97" />
 				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="654" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1560,6 +1732,8 @@
 				<set name="get_exp_type" val="97" />
 				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
+				<set name="consume_meal_in_battle_on_ride" val="5" />
+				<set name="consume_meal_in_normal_on_ride" val="1" />
 				<set name="max_meal" val="667" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to handle {@code ExVipAttendanceReward} rewards.<br>
+ * It informs the player about their specific attendance benefits.
  * @author Serenitty
  */
 public class ExVipAttendanceReward extends ServerPacket

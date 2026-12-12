@@ -117,6 +117,10 @@
 		</stats>
 		<skills>
 			<skill id="36039" level="1" /> <!-- 7th Anniversary Event Shirt: Base Effect -->
+			<skill id="36040" level="1" type="ON_ENCHANT" type_value="1" /> <!-- 7th Anniversary Event Shirt: Enchant Effect -->
+			<skill id="36136" level="1" type="ON_ENCHANT" type_value="4" /> <!-- 7th Anniversary Event Shirt: Enchant Effect - Stats -->
+			<skill id="21236" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Power Shirt: Blessed Escape Power -->
+			<skill id="21237" level="1" type="ON_ENCHANT" type_value="9" /> <!-- Power Shirt: Invincibility -->
 		</skills>
 	</item>
 	<item id="21707" name="Blessed Scroll: Enchant Power Shirt" additionalName="Event" type="EtcItem">
@@ -280,9 +284,6 @@
 		<set name="price" val="29674485" />
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="darkRes">15</stat>
 			<stat type="earthRes">5</stat>
@@ -304,9 +305,6 @@
 		<set name="price" val="32971650" />
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="darkRes">10</stat>
 			<stat type="earthRes">10</stat>
@@ -328,9 +326,6 @@
 		<set name="price" val="29674485" />
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="darkRes">15</stat>
 			<stat type="earthRes">15</stat>
@@ -356,9 +351,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_dropable" val="false" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="darkRes">10</stat>
 			<stat type="earthRes">5</stat>
@@ -381,9 +373,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_dropable" val="false" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="darkRes">5</stat>
 			<stat type="earthRes">5</stat>
@@ -406,9 +395,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_dropable" val="false" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="darkRes">10</stat>
 			<stat type="earthRes">10</stat>

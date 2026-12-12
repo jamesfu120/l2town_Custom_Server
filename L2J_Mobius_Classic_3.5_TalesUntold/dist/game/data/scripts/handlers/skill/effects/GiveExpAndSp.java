@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Give XP and SP effect implementation.
+ * This class handles the logic for granting experience points and skill points to a creature.<br>
+ * It is an implementation of {@code AbstractEffect} used by skills to reward players.
  * @author QuangNguyen
  */
 public class GiveExpAndSp extends AbstractEffect
@@ -38,18 +39,37 @@ public class GiveExpAndSp extends AbstractEffect
 	private final int _xp;
 	private final int _sp;
 	
+	/**
+	 * Creates a new effect that grants experience and skill points.<br>
+	 * It extracts the required values from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the xp and sp values.
+	 */
 	public GiveExpAndSp(StatSet params)
 	{
 		_xp = params.getInt("xp", 0);
 		_sp = params.getInt("sp", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect to a target creature.<br>
+	 * This method grants experience and skill points to the player who performed the action.<br>
+	 * It checks if both creatures are players and that the target is alive.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

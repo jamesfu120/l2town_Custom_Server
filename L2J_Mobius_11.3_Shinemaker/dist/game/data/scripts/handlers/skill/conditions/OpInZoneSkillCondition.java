@@ -29,17 +29,32 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a {@code Creature} is currently located within a specific zone.<br>
+ * This condition ensures that a {@code Skill} can only be executed if the target is in the required area.
  * @author Mobius
  */
 public class OpInZoneSkillCondition implements ISkillCondition
 {
 	private final ZoneType _zone;
 	
+	/**
+	 * Creates a new condition to check if an action occurs in a specific zone.<br>
+	 * This constructor extracts the required zone ID from the provided data set.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public OpInZoneSkillCondition(StatSet params)
 	{
 		_zone = ZoneManager.getInstance().getZoneById(params.getInt("zoneId"));
 	}
 	
+	/**
+	 * Checks if the {@code caster} is currently inside a specific zone.<br>
+	 * This method validates the location requirement for a skill.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the caster is in the required zone, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

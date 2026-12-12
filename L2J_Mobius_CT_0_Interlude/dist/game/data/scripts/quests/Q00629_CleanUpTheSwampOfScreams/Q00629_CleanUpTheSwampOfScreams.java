@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Clean Up The Swamp Of Screams (629)
+ */
 public class Q00629_CleanUpTheSwampOfScreams extends Quest
 {
 	// NPC
@@ -58,7 +61,7 @@ public class Q00629_CleanUpTheSwampOfScreams extends Quest
 	public Q00629_CleanUpTheSwampOfScreams()
 	{
 		super(629, "Clean up the Swamp of Screams");
-		registerQuestItems(TALON_OF_STAKATO, GOLDEN_RAM_COIN);
+		registerQuestItems(TALON_OF_STAKATO);
 		addStartNpc(PIERCE);
 		addTalkId(PIERCE);
 		addKillId(CHANCES.keySet());
@@ -78,6 +81,11 @@ public class Q00629_CleanUpTheSwampOfScreams extends Quest
 		{
 			case "31553-1.htm":
 			{
+				if (!st.isCreated())
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= 66)
 				{
 					st.startQuest();
@@ -104,6 +112,11 @@ public class Q00629_CleanUpTheSwampOfScreams extends Quest
 			}
 			case "31553-5.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

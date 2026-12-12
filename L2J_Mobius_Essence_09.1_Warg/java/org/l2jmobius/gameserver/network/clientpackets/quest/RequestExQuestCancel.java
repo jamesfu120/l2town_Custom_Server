@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotificationA
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestUI;
 
 /**
+ * Handles a request from the client to cancel an active ExQuest.<br>
+ * This packet triggers the cancellation logic for the player's current quest.
  * @author Magik, Mobius
  */
 public class RequestExQuestCancel extends ClientPacket

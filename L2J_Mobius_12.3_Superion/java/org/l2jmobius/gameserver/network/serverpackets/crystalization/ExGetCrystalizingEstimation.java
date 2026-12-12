@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the request to retrieve an estimation for crystalization.<br>
+ * It allows the client to receive calculated data regarding the crystalization process.
  * @author Mobius
  */
 public class ExGetCrystalizingEstimation extends ServerPacket
 {
 	private final List<ItemChanceHolder> _items;
 	
+	/**
+	 * Creates a new {@code ExGetCrystalizingEstimation} packet.<br>
+	 * This method initializes the estimation data using a list of items.
+	 * @param items The list of {@code ItemChanceHolder} objects to include in the packet.
+	 */
 	public ExGetCrystalizingEstimation(List<ItemChanceHolder> items)
 	{
 		_items = items;

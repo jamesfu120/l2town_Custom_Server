@@ -118,7 +118,6 @@ public class TerritoryWarSuperClass extends Quest
 				message.addStringParameter(String.valueOf(max));
 				message.addStringParameter(String.valueOf(kill));
 				player.sendPacket(message);
-				
 			}
 		}
 		else if (qs.getInt("doneDate") != Calendar.getInstance().get(Calendar.DAY_OF_YEAR))

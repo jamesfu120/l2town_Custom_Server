@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantOneFail;
 import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantOneOK;
 
 /**
+ * Handles the client request to push a single item into a new enchantment.<br>
+ * This packet is used when a player attempts to initiate an enchantment process using one {@code Item}.
  * @author UnAfraid
  */
 public class RequestNewEnchantPushOne extends ClientPacket

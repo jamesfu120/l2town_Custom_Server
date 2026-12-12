@@ -583,14 +583,16 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<group chance="104.08070373535156">
-					<item id="8923" min="1" max="1" chance="0.0141" /> <!-- Scar -->
-					<item id="8913" min="1" max="1" chance="0.0141" /> <!-- Butterfly Hairpin -->
-					<item id="951" min="1" max="1" chance="0.0639" /> <!-- Scroll: Enchant Weapon (C-Grade) -->
-					<item id="952" min="1" max="1" chance="0.4688" /> <!-- Scroll: Enchant Armor (C-Grade) -->
-					<item id="1832" min="1" max="1" chance="39.0654" /> <!-- Greater Antidote -->
-					<item id="1061" min="1" max="1" chance="21.3084" /> <!-- Greater Healing Potion -->
-					<item id="1834" min="1" max="1" chance="39.0653" /> <!-- Emergency Dressing -->
+				<group chance="63.421199798583984">
+					<item id="8923" min="1" max="1" chance="0.023099999874830246" /> <!-- Scar -->
+					<item id="8913" min="1" max="1" chance="0.023099999874830246" /> <!-- Butterfly Hairpin -->
+					<item id="951" min="1" max="1" chance="0.10490000247955322" /> <!-- Scroll: Enchant Weapon (C-Grade) -->
+					<item id="952" min="1" max="1" chance="0.7692999839782715" /> <!-- Scroll: Enchant Armor (C-Grade) -->
+					<item id="1061" min="1" max="1" chance="34.96929931640625" /> <!-- Greater Healing Potion -->
+					<item id="1834" min="1" max="1" chance="64.11019897460938" /> <!-- Emergency Dressing -->
+				</group>
+				<group chance="40.65950012207031">
+					<item id="1832" min="1" max="1" chance="100" /> <!-- Greater Antidote -->
 				</group>
 			</drop>
 		</dropLists>
@@ -877,14 +879,16 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<group chance="104.08070373535156">
-					<item id="8923" min="1" max="1" chance="0.0141" /> <!-- Scar -->
-					<item id="8913" min="1" max="1" chance="0.0141" /> <!-- Butterfly Hairpin -->
-					<item id="951" min="1" max="1" chance="0.0639" /> <!-- Scroll: Enchant Weapon (C-Grade) -->
-					<item id="952" min="1" max="1" chance="0.4688" /> <!-- Scroll: Enchant Armor (C-Grade) -->
-					<item id="1832" min="1" max="1" chance="39.0654" /> <!-- Greater Antidote -->
-					<item id="1061" min="1" max="1" chance="21.3084" /> <!-- Greater Healing Potion -->
-					<item id="1834" min="1" max="1" chance="39.0653" /> <!-- Emergency Dressing -->
+				<group chance="63.421199798583984">
+					<item id="8923" min="1" max="1" chance="0.023099999874830246" /> <!-- Scar -->
+					<item id="8913" min="1" max="1" chance="0.023099999874830246" /> <!-- Butterfly Hairpin -->
+					<item id="951" min="1" max="1" chance="0.10490000247955322" /> <!-- Scroll: Enchant Weapon (C-Grade) -->
+					<item id="952" min="1" max="1" chance="0.7692999839782715" /> <!-- Scroll: Enchant Armor (C-Grade) -->
+					<item id="1061" min="1" max="1" chance="34.96929931640625" /> <!-- Greater Healing Potion -->
+					<item id="1834" min="1" max="1" chance="64.11019897460938" /> <!-- Emergency Dressing -->
+				</group>
+				<group chance="40.65950012207031">
+					<item id="1832" min="1" max="1" chance="100" /> <!-- Greater Antidote -->
 				</group>
 			</drop>
 		</dropLists>

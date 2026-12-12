@@ -27,7 +27,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 
 /**
- * This class loads all the feature related configurations.
+ * This class is responsible for loading all feature-related configurations.<br>
+ * It provides access to settings that control various game features.
  * @author Mobius
  */
 public class FeatureConfig
@@ -166,6 +167,11 @@ public class FeatureConfig
 	public static boolean ALLOW_WYVERN_DURING_SIEGE;
 	public static boolean ALLOW_MOUNTS_DURING_SIEGE;
 	
+	/**
+	 * Loads all configuration values from the {@code FEATURE_CONFIG_FILE}.<br>
+	 * It populates various static fields such as taxes, fees, and upgrade prices.<br>
+	 * This method should be called during the server initialization process.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FEATURE_CONFIG_FILE);
@@ -284,8 +290,8 @@ public class FeatureConfig
 		ALT_FESTIVAL_MIN_PLAYER = config.getInt("AltFestivalMinPlayer", 5);
 		ALT_MAXIMUM_PLAYER_CONTRIB = config.getInt("AltMaxPlayerContrib", 1000000);
 		ALT_FESTIVAL_MANAGER_START = config.getLong("AltFestivalManagerStart", 120000);
-		ALT_FESTIVAL_LENGTH = config.getLong("AltFestivalLength", 1080000);
-		ALT_FESTIVAL_CYCLE_LENGTH = config.getLong("AltFestivalCycleLength", 2280000);
+		ALT_FESTIVAL_LENGTH = config.getLong("AltFestivalLength", 1200000);
+		ALT_FESTIVAL_CYCLE_LENGTH = config.getLong("AltFestivalCycleLength", 3600000);
 		ALT_FESTIVAL_FIRST_SPAWN = config.getLong("AltFestivalFirstSpawn", 120000);
 		ALT_FESTIVAL_FIRST_SWARM = config.getLong("AltFestivalFirstSwarm", 300000);
 		ALT_FESTIVAL_SECOND_SPAWN = config.getLong("AltFestivalSecondSpawn", 540000);

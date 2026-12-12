@@ -25,6 +25,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleWarCastleInfo;
 
 /**
+ * This packet sends information about a castle siege to the client.<br>
+ * It is specifically used for the {@code ExMercenaryCastleWar} event.<br>
+ * The data is derived from the {@code MercenaryCastleWarCastleInfo} server packet.
  * @author Serenitty
  */
 public class ExMercenaryCastleWarCastleSiegeInfo extends ClientPacket

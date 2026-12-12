@@ -23,12 +23,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to reset a specific list of items or entities.<br>
+ * It handles the synchronization of data when a collection needs to be cleared or refreshed.
  * @author Sdw
  */
 public class ExResponseResetList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * This packet handles the reset list response.<br>
+	 * It stores the {@code Player} who triggered the action.
+	 * @param player The {@code Player} instance associated with this request.
+	 */
 	public ExResponseResetList(Player player)
 	{
 		_player = player;

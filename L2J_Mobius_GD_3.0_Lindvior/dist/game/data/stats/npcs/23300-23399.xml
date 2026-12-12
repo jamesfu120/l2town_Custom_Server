@@ -1,0 +1,2359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
+	<npc id="23300" level="98" type="Monster" name="Commander of Operations">
+		<parameters>
+			<skill name="Skill01_ID" id="15494" level="1" />
+			<param name="Skill01_Probablity" value="1000" />
+		</parameters>
+		<race>DIVINE</race>
+		<sex>FEMALE</sex>
+		<acquire exp="2799200" sp="12263" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="15761.2716763006" hpRegen="10.5" mp="2317.49174917492" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="200" />
+			</speed>
+			<attack physical="45078.6767896626" magical="6640.91595152975" critical="4" attackSpeed="253" range="40" />
+			<defence physical="618.792971734148" magical="258.87633856938" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="19" /> <!-- Extremely Strong P. Atk. -->
+			<skill id="4411" level="19" /> <!-- Extremely Strong M. Atk. -->
+			<skill id="4412" level="21" /> <!-- Extremely Strong P. Def. -->
+			<skill id="4413" level="8" /> <!-- Weak M. Def. -->
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="8" /> <!-- Angels -->
+			<skill id="5466" level="1" /> <!-- Holy Attacks -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="542" max="1263" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0116">
+					<item id="17448" min="1" max="1" chance="5.6604" /> <!-- Eternal Earring -->
+					<item id="35356" min="1" max="1" chance="94.3396" /> <!-- Eternal Earring Gem -->
+				</group>
+				<group chance="0.0077">
+					<item id="35480" min="1" max="1" chance="1.4173" /> <!-- Recipe:  Eternal Earring (60%) -->
+					<item id="19447" min="1" max="1" chance="1.169" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="9556" min="1" max="1" chance="43.8362" /> <!-- Dark Crystal -->
+					<item id="9554" min="1" max="1" chance="43.8362" /> <!-- Earth Crystal -->
+					<item id="19448" min="1" max="1" chance="9.7413" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36533" min="1" max="1" chance="3.7121" /> <!-- Synthetic Braid -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="33" />
+		</collision>
+	</npc>
+	<npc id="23301" level="95" type="Monster" name="Laido Destruction Golem">
+		<parameters>
+			<minions name="Privates">
+				<npc id="23302" count="1" respawnTime="360" weightPoint="1" /> <!-- Laido Golem of Repairs -->
+			</minions>
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>FEMALE</sex>
+		<acquire exp="4120132" sp="988" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="14806.3583815029" hpRegen="10.5" mp="2205.28052805281" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="190" />
+			</speed>
+			<attack physical="11148.647658784" magical="1656.07756046082" critical="4" attackSpeed="553" range="40" />
+			<defence physical="1165.76086956522" magical="480.388303480632" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="985" max="2298" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0428">
+					<item id="35308" min="1" max="1" chance="100" /> <!-- Seraph Breastplate Ingredient -->
+				</group>
+				<group chance="0.1236">
+					<item id="35432" min="1" max="1" chance="0.433" /> <!-- Recipe:  Seraph Breastplate (60%) -->
+					<item id="9546" min="1" max="1" chance="99.567" /> <!-- Fire Stone -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="36" />
+		</collision>
+	</npc>
+	<npc id="23302" level="94" type="Monster" name="Laido Golem of Repairs">
+		<race>CONSTRUCT</race>
+		<sex>FEMALE</sex>
+		<acquire exp="4365175" sp="1047" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="14547.3988439306" hpRegen="10.5" mp="2169.63696369637" mpRegen="3.6" />
+			<speed>
+				<walk ground="18" />
+				<run ground="190" />
+			</speed>
+			<attack physical="10624.4179328067" magical="1581.74669054034" critical="4" attackSpeed="553" range="40" />
+			<defence physical="1143.1693989071" magical="468.585703901823" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="953" max="2224" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.7407">
+					<item id="36563" min="1" max="1" chance="42.4271" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="3.9322" /> <!-- Greater Synthetic Cokes -->
+					<item id="9548" min="1" max="1" chance="53.6407" /> <!-- Earth Stone -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="19" />
+		</collision>
+	</npc>
+	<npc id="23303" level="94" type="Monster" name="Spicula Elite Guard">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="1583690" sp="380" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="14547.3988439306" hpRegen="10.5" mp="2169.63696369637" mpRegen="3.6" />
+			<speed>
+				<walk ground="40" />
+				<run ground="180" />
+			</speed>
+			<attack physical="10624.3442825489" magical="1581.79825942747" critical="4" attackSpeed="253" range="40" />
+			<defence physical="762.295081967213" magical="633.968893514231" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="1000" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="835" max="1949" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.5679">
+					<item id="36528" min="1" max="1" chance="84.7457" /> <!-- Metallic Fiber -->
+					<item id="36529" min="1" max="1" chance="7.8545" /> <!-- Quality Fiber -->
+					<item id="36778" min="1" max="1" chance="2.0958" /> <!-- Recipe: Twilight Boots (60%) -->
+					<item id="36784" min="1" max="1" chance="2.4375" /> <!-- Recipe: Twilight Leather Boots (60%) -->
+					<item id="36789" min="1" max="1" chance="2.4375" /> <!-- Recipe: Twilight Shoes (60%) -->
+					<item id="36868" min="1" max="1" chance="0.1175" /> <!-- Recipe: Adamantite - Upgrade -->
+					<item id="36895" min="1" max="1" chance="0.0766" /> <!-- Recipe: Durable Leather Braid - Combination -->
+					<item id="36934" min="1" max="1" chance="0.2349" /> <!-- Recipe: Accessory Gem (Mid-grade) - Upgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36528" min="1" max="1" chance="4.7024" /> <!-- Metallic Fiber -->
+				<item id="36529" min="1" max="1" chance="0.4358" /> <!-- Quality Fiber -->
+				<item id="36883" min="1" max="1" chance="0.0007" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0057" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="26" />
+		</collision>
+	</npc>
+	<npc id="23304" level="96" type="Monster" name="Spicula Larva">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6985683" sp="1676" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="14890.1734104046" hpRegen="10.5" mp="2242.24422442244" mpRegen="3.6" />
+			<speed>
+				<walk ground="50" />
+				<run ground="160" />
+			</speed>
+			<attack physical="11691.1425881033" magical="1731.47414593765" critical="4" attackSpeed="253" range="40" />
+			<defence physical="792.928266612477" magical="665.928385635341" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1100" max="2569" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0987">
+					<item id="17411" min="1" max="1" chance="2.9125" /> <!-- Seraph Shoes - Robe -->
+					<item id="35322" min="1" max="1" chance="97.0875" /> <!-- Seraph Shoe Ingredient -->
+				</group>
+				<group chance="0.0693">
+					<item id="36563" min="1" max="1" chance="78.5724" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="7.2822" /> <!-- Greater Synthetic Cokes -->
+					<item id="35446" min="1" max="1" chance="1.728" /> <!-- Recipe:  Seraph Shoes (60%) -->
+					<item id="9552" min="1" max="1" chance="12.4174" /> <!-- Fire Crystal -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="9554" min="1" max="1" chance="0.0669" /> <!-- Earth Crystal -->
+				<item id="17526" min="1" max="1" chance="0.0167" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="18" grown="12" />
+			<height normal="35" grown="42" />
+		</collision>
+	</npc>
+	<npc id="23305" level="55" type="Monster" name="Corroded Skeleton">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="31989" sp="7" />
+		<equipment rhand="78" /> <!-- Great Sword -->
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="1673.41040462428" hpRegen="6.5" mp="889.108910891089" mpRegen="2.4" />
+			<speed>
+				<walk ground="40" />
+				<run ground="128" />
+			</speed>
+			<attack physical="388.14759904456" magical="234.050598509668" critical="4" attackSpeed="253" range="40" />
+			<defence physical="268.75" magical="142.695428963186" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="210" max="488" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.02">
+					<item id="195" min="1" max="1" chance="15.3852" /> <!-- Cursed Staff -->
+					<item id="197" min="1" max="1" chance="10.2886" /> <!-- Paradia Staff -->
+					<item id="198" min="1" max="1" chance="10.2886" /> <!-- Inferno Staff -->
+					<item id="199" min="1" max="1" chance="10.2886" /> <!-- Pa'agrio Hammer -->
+					<item id="200" min="1" max="1" chance="10.2886" /> <!-- Sage's Staff -->
+					<item id="7882" min="1" max="1" chance="10.2886" /> <!-- Pa'agrian Sword -->
+					<item id="7898" min="1" max="1" chance="10.2886" /> <!-- Karik Horn -->
+					<item id="299" min="1" max="1" chance="7.2126" /> <!-- Orcish Poleaxe -->
+					<item id="5286" min="1" max="1" chance="7.2126" /> <!-- Berserker Blade -->
+					<item id="78" min="1" max="1" chance="5.0889" /> <!-- Great Sword -->
+					<item id="7883" min="1" max="1" chance="3.3691" /> <!-- Guardian's Sword -->
+				</group>
+				<group chance="0.0056">
+					<item id="36524" min="1" max="1" chance="100" /> <!-- Orichalcum -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36553" min="1" max="1" chance="0.0377" /> <!-- Armor Fragment (Mid-grade) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="25" />
+		</collision>
+	</npc>
+	<npc id="23306" level="57" type="Monster" name="Rotten Corpse">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="34010" sp="8" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="1776.30057803468" hpRegen="6.5" mp="948.514851485149" mpRegen="2.4" />
+			<speed>
+				<walk ground="15" />
+				<run ground="128" />
+			</speed>
+			<attack physical="424.464595793942" magical="255.026205291415" critical="4" attackSpeed="253" range="40" />
+			<defence physical="280.13698630137" magical="148.603305833859" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="214" max="500" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3732">
+					<item id="2413" min="1" max="1" chance="24.4664" /> <!-- Chain Hood -->
+					<item id="498" min="1" max="1" chance="22.5332" /> <!-- Steel Plate Helmet -->
+					<item id="500" min="1" max="1" chance="19.1859" /> <!-- Great Helmet -->
+					<item id="1149" min="1" max="1" chance="12.5874" /> <!-- Shining Circlet -->
+					<item id="517" min="1" max="1" chance="12.5874" /> <!-- Compound Helmet -->
+					<item id="499" min="1" max="1" chance="8.6397" /> <!-- Mithril Helmet -->
+				</group>
+				<group chance="0.0008">
+					<item id="36549" min="1" max="1" chance="100" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36522" min="1" max="1" chance="0.885" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="0.1712" /> <!-- Adamantite -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="30" grown="15.5" />
+			<height normal="40" grown="48.5" />
+		</collision>
+	</npc>
+	<npc id="23307" level="54" type="Monster" name="Corpse Spider">
+		<race>HUMAN</race>
+		<sex>FEMALE</sex>
+		<acquire exp="30999" sp="7" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="1621.38728323699" hpRegen="6.5" mp="861.386138613861" mpRegen="2.4" />
+			<speed>
+				<walk ground="72" />
+				<run ground="128" />
+			</speed>
+			<attack physical="371.16330667109" magical="223.9662008424" critical="4" attackSpeed="253" range="40" />
+			<defence physical="262.937062937063" magical="139.679519791444" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="207" max="483" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3711">
+					<item id="1126" min="1" max="1" chance="15.7336" /> <!-- Crimson Boots -->
+					<item id="2434" min="1" max="1" chance="15.7336" /> <!-- Rind Leather Boots -->
+					<item id="1127" min="1" max="1" chance="10.3252" /> <!-- Forgotten Boots -->
+					<item id="2435" min="1" max="1" chance="10.3252" /> <!-- Demon's Boots -->
+					<item id="64" min="1" max="1" chance="10.3252" /> <!-- Compound Boots -->
+					<item id="2436" min="1" max="1" chance="9.2126" /> <!-- Theca Leather Boots -->
+					<item id="1128" min="1" max="1" chance="7.0861" /> <!-- Adamantite Boots -->
+					<item id="603" min="1" max="1" chance="7.0861" /> <!-- Divine Boots -->
+					<item id="2437" min="1" max="1" chance="7.0861" /> <!-- Drake Leather Boots -->
+					<item id="2438" min="1" max="1" chance="7.0863" /> <!-- Full Plate Boots -->
+				</group>
+				<group chance="1.5377">
+					<item id="36564" min="1" max="1" chance="0.0115" /> <!-- Greater Synthetic Cokes -->
+					<item id="1539" min="1" max="1" chance="86.9465" /> <!-- Major Healing Potion -->
+					<item id="8724" min="1" max="1" chance="13.042" /> <!-- Life Stone - Level 49 -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36522" min="1" max="1" chance="0.8021" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="0.1552" /> <!-- Adamantite -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="26" />
+			<height normal="25.5" />
+		</collision>
+	</npc>
+	<npc id="23308" level="57" type="Monster" name="Explosive Spider">
+		<race>HUMAN</race>
+		<sex>FEMALE</sex>
+		<acquire exp="34010" sp="8" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="1776.30057803468" hpRegen="6.5" mp="948.514851485149" mpRegen="2.4" />
+			<speed>
+				<walk ground="60" />
+				<run ground="128" />
+			</speed>
+			<attack physical="424.464595793942" magical="255.026205291415" critical="4" attackSpeed="253" range="40" />
+			<defence physical="280.13698630137" magical="148.603305833859" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="214" max="500" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.511">
+					<item id="2432" min="1" max="1" chance="40.2156" /> <!-- Dwarven Chain Boots -->
+					<item id="2433" min="1" max="1" chance="40.2156" /> <!-- Boots of Seal -->
+					<item id="554" min="1" max="1" chance="9.7844" /> <!-- Sealed Zubei's Boots -->
+					<item id="600" min="1" max="1" chance="9.7844" /> <!-- Sealed Avadon Boots -->
+				</group>
+				<group chance="0.0919">
+					<item id="36518" min="1" max="1" chance="45.9191" /> <!-- Durable Leather -->
+					<item id="36528" min="1" max="1" chance="50.2927" /> <!-- Metallic Fiber -->
+					<item id="36553" min="1" max="1" chance="2.0709" /> <!-- Armor Fragment (Mid-grade) -->
+					<item id="36563" min="1" max="1" chance="1.7173" /> <!-- Synthetic Cokes -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36533" min="1" max="1" chance="0.0993" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.0092" /> <!-- Durable Braid -->
+				<item id="36880" min="1" max="1" chance="0.002" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="27" />
+			<height normal="25.5" />
+		</collision>
+	</npc>
+	<npc id="23309" level="57" type="Monster" name="Corpse Looter Stakato">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="34010" sp="8" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="1776.30057803468" hpRegen="6.5" mp="948.514851485149" mpRegen="2.4" />
+			<speed>
+				<walk ground="25" />
+				<run ground="128" />
+			</speed>
+			<attack physical="424.464595793942" magical="255.026205291415" critical="4" attackSpeed="253" range="40" />
+			<defence physical="280.13698630137" magical="148.603305833859" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="214" max="500" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4729">
+					<item id="2453" min="1" max="1" chance="13.3704" /> <!-- Chain Gloves -->
+					<item id="2455" min="1" max="1" chance="11.3485" /> <!-- Plated Leather Gloves -->
+					<item id="2456" min="1" max="1" chance="10.4783" /> <!-- Dwarven Chain Gloves -->
+					<item id="2457" min="1" max="1" chance="10.4783" /> <!-- Gloves of Seal -->
+					<item id="2458" min="1" max="1" chance="10.4783" /> <!-- Rind Leather Gloves -->
+					<item id="608" min="1" max="1" chance="6.8764" /> <!-- Mithril Gauntlets -->
+					<item id="107" min="1" max="1" chance="6.547" /> <!-- Compound Shield -->
+					<item id="2460" min="1" max="1" chance="6.1355" /> <!-- Theca Leather Gloves -->
+					<item id="2461" min="1" max="1" chance="4.7193" /> <!-- Drake Leather Gloves -->
+					<item id="2462" min="1" max="1" chance="4.7193" /> <!-- Full Plate Gauntlets -->
+					<item id="2463" min="1" max="1" chance="4.7193" /> <!-- Divine Gloves -->
+					<item id="2464" min="1" max="1" chance="3.253" /> <!-- Sealed Avadon Gloves -->
+					<item id="2459" min="1" max="1" chance="6.8764" /> <!-- Demon's Gloves -->
+				</group>
+				<group chance="0.0373">
+					<item id="36523" min="1" max="1" chance="43.3978" /> <!-- Adamantite -->
+					<item id="36548" min="1" max="1" chance="5.7864" /> <!-- Weapon Fragment (Mid-grade) -->
+					<item id="36558" min="1" max="1" chance="17.3593" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="948" min="1" max="1" chance="33.4565" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36533" min="1" max="1" chance="0.0993" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.0092" /> <!-- Durable Braid -->
+				<item id="36880" min="1" max="1" chance="0.002" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="36" />
+		</collision>
+	</npc>
+	<npc id="23310" level="58" type="Monster" name="Lesser Laikel">
+		<race>HUMAN</race>
+		<sex>FEMALE</sex>
+		<acquire exp="41698" sp="10" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="1828.32369942197" hpRegen="6.5" mp="977.557755775578" mpRegen="2.4" />
+			<speed>
+				<walk ground="60" />
+				<run ground="128" />
+			</speed>
+			<attack physical="443.261070180481" magical="265.885759895827" critical="4" attackSpeed="253" range="40" />
+			<defence physical="285.714285714286" magical="151.496959811332" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="257" max="601" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0251">
+					<item id="2502" min="1" max="1" chance="11.0648" /> <!-- Dwarven War Hammer -->
+					<item id="174" min="1" max="1" chance="7.3994" /> <!-- Nirvana Axe -->
+					<item id="196" min="1" max="1" chance="7.3994" /> <!-- Stick of Eternity -->
+					<item id="201" min="1" max="1" chance="7.3994" /> <!-- Club of Nature -->
+					<item id="202" min="1" max="1" chance="7.3994" /> <!-- Mace of Underworld -->
+					<item id="203" min="1" max="1" chance="6.6481" /> <!-- Pa'agrio Axe -->
+					<item id="204" min="1" max="1" chance="5.1872" /> <!-- Deadman's Staff -->
+					<item id="205" min="1" max="1" chance="5.1872" /> <!-- Ghoul's Staff -->
+					<item id="206" min="1" max="1" chance="5.1872" /> <!-- Demon's Staff -->
+					<item id="2503" min="1" max="1" chance="5.1872" /> <!-- Yaksa Mace -->
+					<item id="7891" min="1" max="1" chance="5.1872" /> <!-- Ecliptic Axe -->
+					<item id="91" min="1" max="1" chance="3.6599" /> <!-- Heavy War Axe -->
+					<item id="92" min="1" max="1" chance="3.6599" /> <!-- Spirit's Staff -->
+					<item id="7892" min="1" max="1" chance="3.6599" /> <!-- Spell Breaker -->
+					<item id="7900" min="1" max="1" chance="3.6599" /> <!-- Ice Storm Hammer -->
+					<item id="171" min="1" max="1" chance="2.4228" /> <!-- Deadman's Glory -->
+					<item id="175" min="1" max="1" chance="2.4228" /> <!-- Art of Battle Axe -->
+					<item id="210" min="1" max="1" chance="2.4228" /> <!-- Staff of Evil Spirits -->
+					<item id="7893" min="1" max="1" chance="2.4228" /> <!-- Kaim Vanul's Bones -->
+					<item id="7901" min="1" max="1" chance="2.4227" /> <!-- Star Buster -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36533" min="1" max="1" chance="0.1219" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.0113" /> <!-- Durable Braid -->
+				<item id="36880" min="1" max="1" chance="0.0025" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="37" />
+			<height normal="64" />
+		</collision>
+	</npc>
+	<npc id="23311" level="72" type="Monster" name="Valley Buffalo">
+		<race>BEAST</race>
+		<sex>FEMALE</sex>
+		<acquire exp="61889" sp="14" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2540.46242774566" hpRegen="8.5" mp="1410.56105610561" mpRegen="3" />
+			<speed>
+				<walk ground="80" />
+				<run ground="128" />
+			</speed>
+			<attack physical="731.620846359622" magical="430.893393179856" critical="4" attackSpeed="253" range="40" />
+			<defence physical="366.68412781561" magical="194.456388658039" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4032" level="1" /> <!-- Power Strike -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="3" /> <!-- Beast -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="449" max="1048" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1692">
+					<item id="36519" min="1" max="1" chance="47.4395" /> <!-- Quality Leather -->
+					<item id="36554" min="1" max="1" chance="2.1394" /> <!-- Armor Fragment (High-grade) -->
+					<item id="730" min="1" max="1" chance="50.4211" /> <!-- Scroll: Enchant Armor (A-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36534" min="1" max="1" chance="0.0283" /> <!-- Durable Braid -->
+				<item id="36881" min="1" max="1" chance="0.0012" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0063" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="22" grown="27" />
+			<height normal="31" grown="38" />
+		</collision>
+	</npc>
+	<npc id="23312" level="73" type="Monster" name="Valley Grendel">
+		<race>ANIMAL</race>
+		<sex>FEMALE</sex>
+		<acquire exp="89707" sp="21" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2586.12716763006" hpRegen="8.5" mp="1442.24422442244" mpRegen="3" />
+			<speed>
+				<walk ground="36" />
+				<run ground="128" />
+			</speed>
+			<attack physical="753.187088744291" magical="442.80569266631" critical="4" attackSpeed="253" range="40" />
+			<defence physical="372.60151717983" magical="197.355411137659" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4032" level="1" /> <!-- Power Strike -->
+			<skill id="4412" level="9" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4416" level="4" /> <!-- Animals -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="430" max="1003" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2379">
+					<item id="36519" min="1" max="1" chance="100" /> <!-- Quality Leather -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36534" min="1" max="1" chance="0.028" /> <!-- Durable Braid -->
+				<item id="36881" min="1" max="1" chance="0.0012" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0062" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="15" grown="18" />
+			<height normal="39" grown="47.5" />
+		</collision>
+	</npc>
+	<npc id="23313" level="76" type="Monster" name="Disciple of Protection">
+		<race>DIVINE</race>
+		<sex>FEMALE</sex>
+		<acquire exp="173094" sp="41" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="2758.38150289017" hpRegen="8.5" mp="1540.59405940594" mpRegen="3" />
+			<speed>
+				<walk ground="50" />
+				<run ground="128" />
+			</speed>
+			<attack physical="824.640616299155" magical="483.243577145727" critical="4" attackSpeed="253" range="40" />
+			<defence physical="323.991797676008" magical="237.01618282129" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4085" level="1" /> <!-- Critical Damage -->
+			<skill id="4086" level="1" /> <!-- Critical Chance -->
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="8" /> <!-- Weak M. Atk. -->
+			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
+			<skill id="4416" level="8" /> <!-- Angels -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="455" max="1061" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1737">
+					<item id="36529" min="1" max="1" chance="87.7193" /> <!-- Quality Fiber -->
+					<item id="36559" min="1" max="1" chance="12.2807" /> <!-- Accessory Gem (High-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36522" min="1" max="1" chance="3.1476" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="0.609" /> <!-- Adamantite -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="8" grown="9" />
+			<height normal="30" grown="36.5" />
+		</collision>
+	</npc>
+	<npc id="23314" level="99" type="Monster" name="Nerva Orc Raider">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="17325" /> <!-- Apocalypse Cutter -->
+		<acquire exp="95996433" sp="46078" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="657171.979243884" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3280.31914893617" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="19124" max="44549" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2112">
+					<item id="36560" min="1" max="1" chance="96.7946" /> <!-- Accessory Gem (Top-grade) -->
+					<item id="36863" min="1" max="1" chance="3.2054" /> <!-- Recipe: Exquisite Leather - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36560" min="1" max="1" chance="0.1589" /> <!-- Accessory Gem (Top-grade) -->
+				<item id="36885" min="1" max="1" chance="0.0018" /> <!-- Recipe: Durable Braid - Downgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="38" />
+		</collision>
+	</npc>
+	<npc id="23315" level="99" type="Monster" name="Nerva Orc Archer">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="103650867" sp="49752" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="699231.108938063" magical="97990.2660416814" critical="8" attackSpeed="398" range="900" />
+			<defence physical="3192.02127659574" magical="3054.56077522646" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="19889" max="46330" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0038">
+					<item id="17422" min="1" max="1" chance="100" /> <!-- Amaranthine Thrower -->
+				</group>
+				<group chance="0.0109">
+					<item id="36565" min="1" max="1" chance="95.0529" /> <!-- Exquisite Synthetic Cokes -->
+					<item id="36871" min="1" max="1" chance="4.9471" /> <!-- Recipe: Durandil - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36565" min="1" max="1" chance="0.0403" /> <!-- Exquisite Synthetic Cokes -->
+				<item id="36886" min="1" max="1" chance="0.0313" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="34" />
+		</collision>
+	</npc>
+	<npc id="23316" level="99" type="Monster" name="Nerva Orc Priest">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="17332" lhand="15588" /> <!-- Apocalypse Buster / Elegia Sigil -->
+		<acquire exp="124437220" sp="59729" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="604598.362853493" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3227.12765957447" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+			<skill id="15629" level="1" /> <!-- Nerva's Mental Blow -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="24458" max="56974" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0047">
+					<item id="17426" min="1" max="1" chance="100" /> <!-- Amaranthine Retributer -->
+				</group>
+				<group chance="0.0317">
+					<item id="36879" min="1" max="1" chance="5.9859" /> <!-- Recipe: Exquisite Fiber - Upgrade -->
+					<item id="36862" min="1" max="1" chance="94.0141" /> <!-- Recipe: Quality Leather - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36535" min="1" max="1" chance="0.4419" /> <!-- Quality Braid -->
+				<item id="36887" min="1" max="1" chance="0.0022" /> <!-- Recipe: Quality Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="32" />
+		</collision>
+	</npc>
+	<npc id="23317" level="99" type="Monster" name="Nerva Orc Wizard">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="8688" /> <!-- Daimon Crystal -->
+		<acquire exp="111937319" sp="53729" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="583568.600854849" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3192.02127659574" magical="3124.7805631627" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+			<skill id="15629" level="1" /> <!-- Nerva's Mental Blow -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="20685" max="48183" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.004">
+					<item id="17426" min="1" max="1" chance="100" /> <!-- Amaranthine Retributer -->
+				</group>
+				<group chance="0.01">
+					<item id="36899" min="1" max="1" chance="3.6631" /> <!-- Recipe: Exquisite Leather Braid - Upgrade -->
+					<item id="36870" min="1" max="1" chance="96.3369" /> <!-- Recipe: Orichalcum - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36535" min="1" max="1" chance="0.3737" /> <!-- Quality Braid -->
+				<item id="36885" min="1" max="1" chance="0.0019" /> <!-- Recipe: Durable Braid - Downgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="36" />
+		</collision>
+	</npc>
+	<npc id="23318" level="99" type="Monster" name="Nerva Orc Assassin">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="15559" /> <!-- Skull Edge -->
+		<acquire exp="104493557" sp="50156" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="630884.973897134" magical="97990.2660416814" critical="8" attackSpeed="698" range="40" />
+			<defence physical="3546.27659574468" magical="3511.3404957517" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="22373" max="52115" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0043">
+					<item id="17416" min="1" max="1" chance="100" /> <!-- Amaranthine Shaper -->
+				</group>
+				<group chance="0.0301">
+					<item id="36900" min="1" max="1" chance="1.3134" /> <!-- Recipe: Exquisite Leather Braid - Combination -->
+					<item id="36878" min="1" max="1" chance="98.6866" /> <!-- Recipe: Quality Fiber - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36535" min="1" max="1" chance="0.4042" /> <!-- Quality Braid -->
+				<item id="36886" min="1" max="1" chance="0.0352" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="32" />
+		</collision>
+	</npc>
+	<npc id="23319" level="99" type="Monster" name="Nerva Orc Ambusher">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="15559" /> <!-- Skull Edge -->
+		<acquire exp="88903792" sp="42673" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="630884.973897134" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3192.02127659574" magical="3124.7805631627" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="18389" max="42835" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0035">
+					<item id="17416" min="1" max="1" chance="100" /> <!-- Amaranthine Shaper -->
+				</group>
+				<group chance="0.0059">
+					<item id="36912" min="1" max="1" chance="3.9087" /> <!-- Recipe: Durandil Wire - Upgrade -->
+					<item id="36920" min="1" max="1" chance="96.0913" /> <!-- Recipe: Weapon Fragment (High-grade) - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36535" min="1" max="1" chance="0.3322" /> <!-- Quality Braid -->
+				<item id="36887" min="1" max="1" chance="0.0017" /> <!-- Recipe: Quality Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="34" />
+		</collision>
+	</npc>
+	<npc id="23320" level="99" type="Monster" name="Nerva Orc Merchant">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="120926012" sp="58044" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="657171.979243884" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3192.02127659574" magical="3124.7805631627" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<item id="57" min="10000000" max="10000000" chance="100" /> <!-- Adena -->
+				<group chance="70">
+					<item id="57" min="21512" max="50111" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0041">
+					<item id="17422" min="1" max="1" chance="100" /> <!-- Amaranthine Thrower -->
+				</group>
+				<group chance="0.0062">
+					<item id="36913" min="1" max="1" chance="4.4069" /> <!-- Recipe: Durandil Wire - Combination -->
+					<item id="36928" min="1" max="1" chance="95.5931" /> <!-- Recipe: Armor Fragment (High-grade) - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36535" min="1" max="1" chance="0.3887" /> <!-- Quality Braid -->
+				<item id="36885" min="1" max="1" chance="0.002" /> <!-- Recipe: Durable Braid - Downgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="42" />
+		</collision>
+	</npc>
+	<npc id="23321" level="99" type="Monster" name="Nerva Orc Warrior">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="215798859" sp="103583" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="657171.979243884" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3546.27659574468" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="28899" max="67319" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0056">
+					<item id="17420" min="1" max="1" chance="100" /> <!-- Amaranthine Fighter -->
+				</group>
+				<group chance="0.0274">
+					<item id="36921" min="1" max="1" chance="1.9064" /> <!-- Recipe: Weapon Fragment (Top-grade) - Upgrade -->
+					<item id="36936" min="1" max="1" chance="98.0936" /> <!-- Recipe: Accessory Gem (High-grade) - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36535" min="1" max="1" chance="0.5221" /> <!-- Quality Braid -->
+				<item id="36886" min="1" max="1" chance="0.0455" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="42" />
+		</collision>
+	</npc>
+	<npc id="23322" level="99" type="Monster" name="Nerva Orc Prefect">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="272259087" sp="130684" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="657171.979243884" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3546.27659574468" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+			<skill id="15629" level="1" /> <!-- Nerva's Mental Blow -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="32531" max="75779" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0063">
+					<item id="17419" min="1" max="1" chance="100" /> <!-- Amaranthine Avenger -->
+				</group>
+				<group chance="0.0079">
+					<item id="36929" min="1" max="1" chance="6.5689" /> <!-- Recipe: Armor Fragment (Top-grade) - Upgrade -->
+					<item id="36944" min="1" max="1" chance="93.4311" /> <!-- Recipe: Greater Synthetic Cokes - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36535" min="1" max="1" chance="0.5878" /> <!-- Quality Braid -->
+				<item id="36887" min="1" max="1" chance="0.003" /> <!-- Recipe: Quality Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="18" />
+			<height normal="38" />
+		</collision>
+	</npc>
+	<npc id="23323" level="99" type="Monster" name="Nerva Orc Elite">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="95996433" sp="46078" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="604598.362853493" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3192.02127659574" magical="2808.79151744962" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="19124" max="44549" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0037">
+					<item id="17419" min="1" max="1" chance="100" /> <!-- Amaranthine Avenger -->
+				</group>
+				<group chance="4.6809">
+					<item id="36519" min="1" max="1" chance="99.9778" /> <!-- Quality Leather -->
+					<item id="36937" min="1" max="1" chance="0.0222" /> <!-- Recipe: Accessory Gem (Top-grade) - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36519" min="1" max="1" chance="18.1954" /> <!-- Quality Leather -->
+				<item id="36885" min="1" max="1" chance="0.0018" /> <!-- Recipe: Durable Braid - Downgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="32" />
+		</collision>
+	</npc>
+	<npc id="23324" level="99" type="Monster" name="Captain" title="Nerva Bloodlust">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="171101178" sp="82128" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="525737.741116351" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3192.02127659574" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="24458" max="56974" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0047">
+					<item id="17418" min="1" max="1" chance="100" /> <!-- Amaranthine Slasher -->
+				</group>
+				<group chance="2.2946">
+					<item id="36524" min="1" max="1" chance="99.9859" /> <!-- Orichalcum -->
+					<item id="36945" min="1" max="1" chance="0.0141" /> <!-- Recipe: Exquisite Synthetic Cokes - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36524" min="1" max="1" chance="8.9203" /> <!-- Orichalcum -->
+				<item id="36886" min="1" max="1" chance="0.0385" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="42" />
+		</collision>
+	</npc>
+	<npc id="23325" level="99" type="Monster" name="Archer" title="Nerva Bloodlust">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="30863520" sp="14814" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="552024.870979872" magical="97990.4749155651" critical="8" attackSpeed="398" range="900" />
+			<defence physical="3192.2602528523" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="8" /> <!-- Weak M. Atk. -->
+			<skill id="4412" level="7" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="7" /> <!-- Weak M. Def. -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="18354" max="42755" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0035">
+					<item id="17418" min="1" max="1" chance="100" /> <!-- Amaranthine Slasher -->
+				</group>
+				<group chance="5.1751">
+					<item id="36520" min="1" max="1" chance="4.9444" /> <!-- Exquisite Leather -->
+					<item id="36529" min="1" max="1" chance="95.0556" /> <!-- Quality Fiber -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36520" min="1" max="1" chance="0.9949" /> <!-- Exquisite Leather -->
+				<item id="36887" min="1" max="1" chance="0.0017" /> <!-- Recipe: Quality Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="34" />
+		</collision>
+	</npc>
+	<npc id="23326" level="99" type="Monster" name="Wizard" title="Nerva Bloodlust">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="8688" /> <!-- Daimon Crystal -->
+		<acquire exp="30863250" sp="14814" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="525737.824127532" magical="97990.4749155651" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3192.2602528523" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="8" /> <!-- Weak M. Atk. -->
+			<skill id="4412" level="7" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="7" /> <!-- Weak M. Def. -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+			<skill id="15629" level="1" /> <!-- Nerva's Mental Blow -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="18354" max="42755" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="6.1048">
+					<item id="36525" min="1" max="1" chance="8.0336" /> <!-- Durandil -->
+					<item id="36539" min="1" max="1" chance="91.9664" /> <!-- Quality Leather Braid -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36525" min="1" max="1" chance="0.3814" /> <!-- Durandil -->
+				<item id="36885" min="1" max="1" chance="0.0017" /> <!-- Recipe: Durable Braid - Downgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="36" />
+		</collision>
+	</npc>
+	<npc id="23327" level="99" type="Monster" name="Soldier" title="Nerva Bloodlust">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="17325" /> <!-- Apocalypse Cutter -->
+		<acquire exp="30863250" sp="14814" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="525737.824127532" magical="97990.4749155651" critical="4" attackSpeed="698" range="40" />
+			<defence physical="3192.2602528523" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="8" /> <!-- Weak M. Atk. -->
+			<skill id="4412" level="7" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="7" /> <!-- Weak M. Def. -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="18354" max="42755" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="5.4053">
+					<item id="36530" min="1" max="1" chance="25.9235" /> <!-- Exquisite Fiber -->
+					<item id="36544" min="1" max="1" chance="74.0765" /> <!-- Orichalcum Wire -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36544" min="1" max="1" chance="3.1135" /> <!-- Orichalcum Wire -->
+				<item id="36886" min="1" max="1" chance="0.0289" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" />
+			<height normal="38" />
+		</collision>
+	</npc>
+	<npc id="23328" level="99" type="Monster" name="Assassin" title="Nerva Bloodlust">
+		<race>ORC</race>
+		<sex>FEMALE</sex>
+		<acquire exp="959958945" sp="1535934" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="525737.824127532" magical="97990.4749155651" critical="8" attackSpeed="698" range="40" />
+			<defence physical="3192.2602528523" magical="3159.89045713082" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="8" /> <!-- Weak M. Atk. -->
+			<skill id="4412" level="7" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="7" /> <!-- Weak M. Def. -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="18354" max="42755" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.4677">
+					<item id="36540" min="1" max="1" chance="21.7928" /> <!-- Exquisite Leather Braid -->
+					<item id="36549" min="1" max="1" chance="78.2072" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36540" min="1" max="1" chance="0.2487" /> <!-- Exquisite Leather Braid -->
+				<item id="36887" min="1" max="1" chance="0.0017" /> <!-- Recipe: Quality Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="32" />
+		</collision>
+	</npc>
+	<npc id="23329" level="99" type="Monster" name="Nerva Kaiser">
+		<race>CONSTRUCT</race>
+		<sex>FEMALE</sex>
+		<acquire exp="959958945" sp="1535934" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="788606.217371418" magical="97990.2660416814" critical="4" attackSpeed="698" range="40" />
+			<defence physical="14184.5744680851" magical="12288.8139877818" />
+			<attribute>
+				<attack type="EARTH" value="370" />
+				<defence fire="150" water="150" wind="150" earth="300" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<ai aggroRange="600" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="18389" max="42835" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2432">
+					<item id="36545" min="1" max="1" chance="18.3825" /> <!-- Durandil Wire -->
+					<item id="36554" min="1" max="1" chance="81.6175" /> <!-- Armor Fragment (High-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36554" min="1" max="1" chance="0.789" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36887" min="1" max="1" chance="0.0017" /> <!-- Recipe: Quality Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="36.5" />
+		</collision>
+	</npc>
+	<npc id="23330" level="99" type="Monster" name="Rubble">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6555879" sp="14465" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="285150.289017341" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="20237.607053294" magical="2973.07218030154" critical="4" attackSpeed="753" range="40" />
+			<defence physical="1860.53308393734" magical="609.734556117168" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="300" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4450" level="2" /> <!-- Stun Vulnerability -->
+			<skill id="4458" level="4" /> <!-- Spear Vulnerability -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<ai aggroRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1835" max="4276" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0004">
+					<item id="17417" min="1" max="1" chance="100" /> <!-- Amaranthine Cutter -->
+				</group>
+				<group chance="0.1321">
+					<item id="36563" min="1" max="1" chance="91.458" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.4764" /> <!-- Greater Synthetic Cokes -->
+					<item id="36863" min="1" max="1" chance="0.0656" /> <!-- Recipe: Exquisite Leather - Upgrade -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="18" />
+			<height normal="29" />
+		</collision>
+	</npc>
+	<npc id="23332" level="99" type="Monster" name="One-armed Zombie">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6555879" sp="27705" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="285150.289017341" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="20237.607053294" magical="2973.07218030154" critical="4" attackSpeed="553" range="40" />
+			<defence physical="1860.53308393734" magical="609.734556117168" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4450" level="2" /> <!-- Stun Vulnerability -->
+			<skill id="4458" level="4" /> <!-- Spear Vulnerability -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<ai aggroRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1835" max="4276" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.496">
+					<item id="36563" min="1" max="1" chance="91.3583" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.4672" /> <!-- Greater Synthetic Cokes -->
+					<item id="36879" min="1" max="1" chance="0.0717" /> <!-- Recipe: Exquisite Fiber - Upgrade -->
+					<item id="35569" min="1" max="1" chance="0.1028" /> <!-- Bloody Eternal Enhancement Stone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="34" />
+		</collision>
+	</npc>
+	<npc id="23333" level="99" type="Monster" name="Putrefied Zombie">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6555879" sp="27705" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="285150.289017341" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="20237.607053294" magical="2973.07218030154" critical="4" attackSpeed="753" range="40" />
+			<defence physical="1860.53308393734" magical="609.734556117168" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4450" level="2" /> <!-- Stun Vulnerability -->
+			<skill id="4458" level="4" /> <!-- Spear Vulnerability -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<ai aggroRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1835" max="4276" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0113">
+					<item id="36899" min="1" max="1" chance="1.4325" /> <!-- Recipe: Exquisite Leather Braid - Upgrade -->
+					<item id="36862" min="1" max="1" chance="98.5675" /> <!-- Recipe: Quality Leather - Upgrade -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="32" />
+		</collision>
+	</npc>
+	<npc id="23334" level="99" type="Monster" name="Shelop">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6555879" sp="27705" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="285150.289017341" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="20237.607053294" magical="2973.07218030154" critical="4" attackSpeed="753" range="40" />
+			<defence physical="1860.53308393734" magical="609.734556117168" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4450" level="2" /> <!-- Stun Vulnerability -->
+			<skill id="4458" level="4" /> <!-- Spear Vulnerability -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<ai aggroRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1835" max="4276" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0004">
+					<item id="17423" min="1" max="1" chance="100" /> <!-- Amaranthine Shooter -->
+				</group>
+				<group chance="0.0009">
+					<item id="36900" min="1" max="1" chance="3.6631" /> <!-- Recipe: Exquisite Leather Braid - Combination -->
+					<item id="36870" min="1" max="1" chance="96.3369" /> <!-- Recipe: Orichalcum - Upgrade -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="27" />
+		</collision>
+	</npc>
+	<npc id="23335" level="99" type="Monster" name="Poras">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6555879" sp="27705" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="285150.289017341" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="20237.607053294" magical="2973.07218030154" critical="4" attackSpeed="753" range="40" />
+			<defence physical="1860.53308393734" magical="609.734556117168" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4450" level="2" /> <!-- Stun Vulnerability -->
+			<skill id="4458" level="4" /> <!-- Spear Vulnerability -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<ai aggroRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1835" max="4276" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0004">
+					<item id="17425" min="1" max="1" chance="100" /> <!-- Amaranthine Caster -->
+				</group>
+				<group chance="0.0025">
+					<item id="36912" min="1" max="1" chance="0.9402" /> <!-- Recipe: Durandil Wire - Upgrade -->
+					<item id="36878" min="1" max="1" chance="99.0598" /> <!-- Recipe: Quality Fiber - Upgrade -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="20" />
+			<height normal="53" />
+		</collision>
+	</npc>
+	<npc id="23336" level="99" type="Monster" name="Death Worm">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6555879" sp="27705" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="285150.289017341" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="20237.607053294" magical="2973.07218030154" critical="4" attackSpeed="753" range="40" />
+			<defence physical="1860.53308393734" magical="609.734556117168" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4450" level="2" /> <!-- Stun Vulnerability -->
+			<skill id="4458" level="4" /> <!-- Spear Vulnerability -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<ai aggroRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1835" max="4276" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0004">
+					<item id="17424" min="1" max="1" chance="100" /> <!-- Amaranthine Buster -->
+				</group>
+				<group chance="0.0005">
+					<item id="36913" min="1" max="1" chance="2.9086" /> <!-- Recipe: Durandil Wire - Combination -->
+					<item id="36920" min="1" max="1" chance="71.5047" /> <!-- Recipe: Weapon Fragment (High-grade) - Upgrade -->
+					<item id="35567" min="1" max="1" chance="25.5867" /> <!-- Dark Eternal Enhancement Stone -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="70" />
+			<height normal="41" />
+		</collision>
+	</npc>
+	<npc id="23337" level="99" type="Monster" name="Large Rubble">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6555879" sp="27705" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="285150.289017341" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="20237.607053294" magical="2973.07218030154" critical="4" attackSpeed="753" range="40" />
+			<defence physical="1860.53308393734" magical="609.734556117168" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4450" level="2" /> <!-- Stun Vulnerability -->
+			<skill id="4458" level="4" /> <!-- Spear Vulnerability -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<ai aggroRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1835" max="4276" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0004">
+					<item id="17421" min="1" max="1" chance="100" /> <!-- Amaranthine Stormer -->
+				</group>
+				<group chance="0.0005">
+					<item id="36921" min="1" max="1" chance="6.1982" /> <!-- Recipe: Weapon Fragment (Top-grade) - Upgrade -->
+					<item id="36928" min="1" max="1" chance="93.8018" /> <!-- Recipe: Armor Fragment (High-grade) - Upgrade -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="23" />
+			<height normal="40" />
+		</collision>
+	</npc>
+	<npc id="23348" level="99" type="Monster" name="Chaos Horn">
+		<race>UNDEAD</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6555879" sp="27705" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="316834.104046243" hpRegen="10.5" mp="23550.495049505" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="128" />
+			</speed>
+			<attack physical="60712.0325536647" magical="8918.9225702535" critical="4" attackSpeed="753" range="40" />
+			<defence physical="1051.6056561385" magical="609.734556117168" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4412" level="16" /> <!-- Very Strong P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="5467" level="1" /> <!-- Dark Attack -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1835" max="4276" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0004">
+					<item id="17421" min="1" max="1" chance="100" /> <!-- Amaranthine Stormer -->
+				</group>
+				<group chance="0.0017">
+					<item id="36929" min="1" max="1" chance="1.6859" /> <!-- Recipe: Armor Fragment (Top-grade) - Upgrade -->
+					<item id="36936" min="1" max="1" chance="98.3141" /> <!-- Recipe: Accessory Gem (High-grade) - Upgrade -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="16" />
+			<height normal="27" />
+		</collision>
+	</npc>
+	<npc id="23349" level="87" type="Monster" name="Noctum" title="Gravekeeper">
+		<parameters>
+			<minions name="Privates">
+				<npc id="22932" count="1" respawnTime="0" weightPoint="0" /> <!-- Krakia Carcass -->
+				<npc id="22938" count="2" respawnTime="0" weightPoint="0" /> <!-- Seknus -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="2042250" sp="490" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="13497.1098265896" hpRegen="9.5" mp="1917.49174917492" mpRegen="3.3" />
+			<speed>
+				<walk ground="50" />
+				<run ground="180" />
+			</speed>
+			<attack physical="8884.61776232944" magical="1350.14391499102" critical="4" attackSpeed="253" range="40" />
+			<defence physical="265.340909090909" magical="145.139513951395" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="712" max="1660" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0252">
+					<item id="17305" min="1" max="1" chance="38.4615" /> <!-- Immortal Breastplate - Heavy Armor -->
+					<item id="17312" min="1" max="1" chance="61.5385" /> <!-- Immortal Leather Leggings - Light Armor -->
+				</group>
+				<group chance="0.421">
+					<item id="36557" min="1" max="1" chance="78.7146" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="15.2295" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="9550" min="1" max="1" chance="4.6963" /> <!-- Dark Stone -->
+					<item id="9556" min="1" max="1" chance="0.587" /> <!-- Dark Crystal -->
+					<item id="35456" min="1" max="1" chance="0.0151" /> <!-- Recipe:  Amaranthine Stormer (60%) -->
+					<item id="35470" min="1" max="1" chance="0.0148" /> <!-- Recipe:  Eternal Leather Leggings (60%) -->
+					<item id="36925" min="1" max="1" chance="0.0103" /> <!-- Recipe: Armor Fragment (Mid-grade) - Downgrade -->
+					<item id="36876" min="1" max="1" chance="0.4308" /> <!-- Recipe: Metallic Fiber - Upgrade -->
+					<item id="36934" min="1" max="1" chance="0.3016" /> <!-- Recipe: Accessory Gem (Mid-grade) - Upgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36557" min="1" max="1" chance="2.8991" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="0.5609" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36883" min="1" max="1" chance="0.0006" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0048" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="50" />
+			<height normal="60.5" />
+		</collision>
+	</npc>
+	<npc id="23350" level="87" type="Monster" name="Demonic Noctum" title="Gravekeeper">
+		<parameters>
+			<minions name="Privates">
+				<npc id="22940" count="1" respawnTime="360" weightPoint="1" /> <!-- Demonic Carcass -->
+				<npc id="22946" count="2" respawnTime="360" weightPoint="1" /> <!-- Demonic Seknus -->
+			</minions>
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="3123732" sp="749" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="13497.1098265896" hpRegen="9.5" mp="1917.49174917492" mpRegen="3.3" />
+			<speed>
+				<walk ground="50" />
+				<run ground="180" />
+			</speed>
+			<attack physical="8884.61776232944" magical="1350.14391499102" critical="4" attackSpeed="253" range="40" />
+			<defence physical="265.340909090909" magical="145.139513951395" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5465" level="1" /> <!-- Earth Attack -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="841" max="1961" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.7681">
+					<item id="17305" min="1" max="1" chance="0.1521" /> <!-- Immortal Breastplate - Heavy Armor -->
+					<item id="17312" min="1" max="1" chance="0.2434" /> <!-- Immortal Leather Leggings - Light Armor -->
+					<item id="17316" min="1" max="1" chance="0.1521" /> <!-- Immortal Tunic - Robe -->
+					<item id="36810" min="1" max="1" chance="99.4524" /> <!-- Immortal Shield Ingredient -->
+				</group>
+				<group chance="3.1583">
+					<item id="36517" min="1" max="1" chance="80.8582" /> <!-- Leather -->
+					<item id="36518" min="1" max="1" chance="15.6436" /> <!-- Durable Leather -->
+					<item id="9549" min="1" max="1" chance="0.7397" /> <!-- Wind Stone -->
+					<item id="9555" min="1" max="1" chance="0.0925" /> <!-- Wind Crystal -->
+					<item id="36748" min="1" max="1" chance="1.3182" /> <!-- Recipe: Immortal Shield (60%) -->
+					<item id="36759" min="1" max="1" chance="1.3182" /> <!-- Recipe: Immortal Sigil (60%) -->
+					<item id="36867" min="1" max="1" chance="0.0028" /> <!-- Recipe: Adamantite - Downgrade -->
+					<item id="36907" min="1" max="1" chance="0.011" /> <!-- Recipe: Adamantite Wire - Upgrade -->
+					<item id="36918" min="1" max="1" chance="0.0158" /> <!-- Recipe: Weapon Fragment (Mid-grade) - Upgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Wondrous Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="50" />
+			<height normal="60.5" />
+		</collision>
+	</npc>
+	<npc id="23351" level="99" type="Monster" name="Wild Guardian Tree">
+		<race>PLANT</race>
+		<sex>FEMALE</sex>
+		<acquire exp="1464542" sp="351" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="15841.0404624277" hpRegen="10.5" mp="2355.11551155116" mpRegen="3.6" />
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+			<attack physical="34698.6735643424" magical="9701.03148761072" critical="4" attackSpeed="253" range="40" />
+			<defence physical="1404.51907860032" magical="932.518783793273" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4416" level="5" /> <!-- Plants -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1109" max="2584" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.8062">
+					<item id="36557" min="1" max="1" chance="67.7675" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="13.1115" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="9549" min="1" max="1" chance="4.0431" /> <!-- Wind Stone -->
+					<item id="9555" min="1" max="1" chance="0.5054" /> <!-- Wind Crystal -->
+					<item id="36748" min="1" max="1" chance="7.2052" /> <!-- Recipe: Immortal Shield (60%) -->
+					<item id="36759" min="1" max="1" chance="7.2052" /> <!-- Recipe: Immortal Sigil (60%) -->
+					<item id="36867" min="1" max="1" chance="0.0151" /> <!-- Recipe: Adamantite - Downgrade -->
+					<item id="36907" min="1" max="1" chance="0.0604" /> <!-- Recipe: Adamantite Wire - Upgrade -->
+					<item id="36918" min="1" max="1" chance="0.0866" /> <!-- Recipe: Weapon Fragment (Mid-grade) - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36517" min="1" max="1" chance="29.4325" /> <!-- Leather -->
+				<item id="36518" min="1" max="1" chance="5.6943" /> <!-- Durable Leather -->
+				<item id="36883" min="1" max="1" chance="0.0009" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0075" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="60" />
+			<height normal="47" />
+		</collision>
+	</npc>
+	<npc id="23352" level="98" type="Monster" name="Wild Protector Tree">
+		<race>BEAST</race>
+		<sex>FEMALE</sex>
+		<acquire exp="1435018" sp="344" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="15761.2716763006" hpRegen="10.5" mp="2317.49174917492" mpRegen="3.6" />
+			<speed>
+				<walk ground="36" />
+				<run ground="180" />
+			</speed>
+			<attack physical="34884.2279684298" magical="9816.00638343678" critical="4" attackSpeed="253" range="40" />
+			<defence physical="1412.02987581208" magical="937.505515257408" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4416" level="3" /> <!-- Beast -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1085" max="2529" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.7244">
+					<item id="36557" min="1" max="1" chance="67.7675" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="13.1115" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="9549" min="1" max="1" chance="4.0431" /> <!-- Wind Stone -->
+					<item id="9555" min="1" max="1" chance="0.5054" /> <!-- Wind Crystal -->
+					<item id="36748" min="1" max="1" chance="7.2052" /> <!-- Recipe: Immortal Shield (60%) -->
+					<item id="36759" min="1" max="1" chance="7.2052" /> <!-- Recipe: Immortal Sigil (60%) -->
+					<item id="36867" min="1" max="1" chance="0.0151" /> <!-- Recipe: Adamantite - Downgrade -->
+					<item id="36907" min="1" max="1" chance="0.0604" /> <!-- Recipe: Adamantite Wire - Upgrade -->
+					<item id="36918" min="1" max="1" chance="0.0866" /> <!-- Recipe: Weapon Fragment (Mid-grade) - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36517" min="1" max="1" chance="28.7998" /> <!-- Leather -->
+				<item id="36518" min="1" max="1" chance="5.5719" /> <!-- Durable Leather -->
+				<item id="36883" min="1" max="1" chance="0.0009" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0074" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="44" />
+			<height normal="35" />
+		</collision>
+	</npc>
+	<npc id="23353" level="99" type="Monster" name="Wilderness Protector">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="1464542" sp="351" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="15841.0404624277" hpRegen="10.5" mp="2355.11551155116" mpRegen="3.6" />
+			<speed>
+				<walk ground="57" />
+				<run ground="180" />
+			</speed>
+			<attack physical="34698.6735643424" magical="9701.03148761072" critical="4" attackSpeed="253" range="40" />
+			<defence physical="1404.51907860032" magical="932.518783793273" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+			</attribute>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="13" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1109" max="2584" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.8062">
+					<item id="36557" min="1" max="1" chance="67.7675" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="13.1115" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="9549" min="1" max="1" chance="4.0431" /> <!-- Wind Stone -->
+					<item id="9555" min="1" max="1" chance="0.5054" /> <!-- Wind Crystal -->
+					<item id="36748" min="1" max="1" chance="7.2052" /> <!-- Recipe: Immortal Shield (60%) -->
+					<item id="36759" min="1" max="1" chance="7.2052" /> <!-- Recipe: Immortal Sigil (60%) -->
+					<item id="36867" min="1" max="1" chance="0.0151" /> <!-- Recipe: Adamantite - Downgrade -->
+					<item id="36907" min="1" max="1" chance="0.0604" /> <!-- Recipe: Adamantite Wire - Upgrade -->
+					<item id="36918" min="1" max="1" chance="0.0866" /> <!-- Recipe: Weapon Fragment (Mid-grade) - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36517" min="1" max="1" chance="29.4325" /> <!-- Leather -->
+				<item id="36518" min="1" max="1" chance="5.6943" /> <!-- Durable Leather -->
+				<item id="36883" min="1" max="1" chance="0.0009" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0075" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="35" />
+			<height normal="46.5" />
+		</collision>
+	</npc>
+</list>

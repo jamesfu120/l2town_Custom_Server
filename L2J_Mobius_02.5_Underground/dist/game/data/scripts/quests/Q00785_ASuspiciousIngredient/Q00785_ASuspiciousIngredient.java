@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * A Suspicious Ingredient (785)
  * @URL https://l2wiki.com/A_Suspicious_Ingredient
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00785_ASuspiciousIngredient extends Quest
 {
@@ -110,19 +110,29 @@ public class Q00785_ASuspiciousIngredient extends Quest
 			}
 			case "31522-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "31522-09.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, MONSTER_FLESH) >= 50) && (getQuestItemsCount(player, MONSTER_BLOOD) < 100))
 				{
 					takeItems(player, MONSTER_FLESH, -1);
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 14140350, 3393);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -132,7 +142,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 28280700, 6786);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 2);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -142,7 +152,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 42421050, 10179);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 3);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -152,7 +162,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 56561400, 13572);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 4);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -162,7 +172,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 70701750, 16965);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 5);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -172,7 +182,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 84842100, 20358);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 6);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -182,7 +192,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 98982450, 23751);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 7);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -192,7 +202,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 113122800, 27144);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 8);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -202,7 +212,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 127263150, 30537);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 9);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -213,7 +223,7 @@ public class Q00785_ASuspiciousIngredient extends Quest
 					takeItems(player, MONSTER_BLOOD, -1);
 					addExpAndSp(player, 141403500, 33930);
 					giveItems(player, STEEL_DOOR_GUILD_REWARD_BOX, 10);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}

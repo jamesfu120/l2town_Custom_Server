@@ -24,18 +24,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Player Can Untransform condition implementation.
+ * This class checks if a {@code Player} is currently in a state that allows them to untransform.<br>
+ * It serves as a condition for mechanics requiring the player to be able to revert their current form.
  * @author Adry_85
  */
 public class ConditionPlayerCanUntransform extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * This condition checks if a player is allowed to untransform.<br>
+	 * It stores the required state as a boolean value.
+	 * @param value The required state for the transformation check.
+	 */
 	public ConditionPlayerCanUntransform(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is allowed to untransform.<br>
+	 * This method validates the player's state and current location.<br>
+	 * It returns {@code true} if all conditions are met.
+	 * @param effector The creature attempting the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the player can untransform, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

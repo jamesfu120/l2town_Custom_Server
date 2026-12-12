@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify it of an attack occurring in the game world.<br>
+ * It contains details about the attacker, the target, and the resulting damage.
  * @author Mobius
  */
 public class Attack extends ServerPacket
@@ -45,8 +47,11 @@ public class Attack extends ServerPacket
 	private final int _soulshotVisualSubstitute;
 	
 	/**
-	 * @param attacker
-	 * @param target
+	 * Creates a new {@code Attack} packet.<br>
+	 * This constructor initializes the attacker and target information.<br>
+	 * It also determines the visual substitute for soulshots based on active jewels.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
 	 */
 	public Attack(Creature attacker, Creature target)
 	{
@@ -61,14 +66,14 @@ public class Attack extends ServerPacket
 		else
 		{
 			final BroochJewel activeRuby = player.getActiveRubyJewel();
-			final BroochJewel activeShappire = player.getActiveShappireJewel();
+			final BroochJewel activeSapphire = player.getActiveSapphireJewel();
 			if (activeRuby != null)
 			{
 				_soulshotVisualSubstitute = activeRuby.getItemId();
 			}
-			else if (activeShappire != null)
+			else if (activeSapphire != null)
 			{
-				_soulshotVisualSubstitute = activeShappire.getItemId();
+				_soulshotVisualSubstitute = activeSapphire.getItemId();
 			}
 			else
 			{
@@ -78,21 +83,30 @@ public class Attack extends ServerPacket
 	}
 	
 	/**
-	 * Adds hit to the attack (Attacks such as dual dagger/sword/fist has two hits)
-	 * @param hit
+	 * Adds a new {@code Hit} to the list of hits.<br>
+	 * This method updates the internal collection used for attack data.
+	 * @param hit The {@code Hit} object to be added.
 	 */
 	public void addHit(Hit hit)
 	{
 		_hits.add(hit);
 	}
 	
+	/**
+	 * Retrieves the list of all hits associated with this attack.<br>
+	 * This method returns the internal {@code List} of {@code Hit} objects.
+	 * @return a {@code List} containing all {@code Hit} instances.
+	 */
 	public List<Hit> getHits()
 	{
 		return _hits;
 	}
 	
 	/**
-	 * @return {@code true} if current attack contains at least 1 hit.
+	 * Checks if the attack contains any hits.<br>
+	 * Returns {@code true} if there is at least one hit in the list.<br>
+	 * Returns {@code false} if the list is empty.
+	 * @return a boolean indicating whether the attack has hits.
 	 */
 	public boolean hasHits()
 	{
@@ -100,9 +114,10 @@ public class Attack extends ServerPacket
 	}
 	
 	/**
-	 * Writes current hit
-	 * @param hit
-	 * @param buffer
+	 * Writes the details of a single {@code Hit} into the provided buffer.<br>
+	 * This method handles serializing target ID, damage, flags, and grade.
+	 * @param hit The {@code Hit} object containing the data to write.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
 	 */
 	private void writeHit(Hit hit, WriteBuffer buffer)
 	{

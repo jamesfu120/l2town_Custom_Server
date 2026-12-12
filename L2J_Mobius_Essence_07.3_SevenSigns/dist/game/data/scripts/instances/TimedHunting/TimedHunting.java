@@ -24,19 +24,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.ai.AttackableAI;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.holders.TimedHuntingZoneHolder;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
-import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.data.xml.TimedHuntingZoneData;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.managers.InstanceManager;
@@ -50,8 +48,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZoneExit;
 import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic for timed hunting instances.<br>
+ * This class handles the lifecycle of a {@code TimedHuntingZone} and manages player interactions within it.
  * @author Berezkin Nikolay, Mobius
  */
 public class TimedHunting extends InstanceScript
@@ -176,6 +177,11 @@ public class TimedHunting extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Initializes the {@code TimedHunting} script.<br>
+	 * This constructor sets up the required NPC templates and talk IDs.<br>
+	 * It prepares the instance for hunting events.
+	 */
 	public TimedHunting()
 	{
 		super(TEMPLATES);
@@ -184,6 +190,14 @@ public class TimedHunting extends InstanceScript
 		addInstanceLeaveId(TEMPLATES);
 	}
 	
+	/**
+	 * Handles specific events triggered within the timed hunting instance.<br>
+	 * This method processes logic such as entering a zone based on an event string.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} result or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -196,16 +210,17 @@ public class TimedHunting extends InstanceScript
 				return null;
 			}
 			
+			final int instanceId = huntingZone.getInstanceId();
 			if (huntingZone.isSoloInstance())
 			{
-				enterInstance(player, npc, huntingZone.getInstanceId());
+				enterInstance(player, npc, instanceId);
 			}
 			else
 			{
 				Instance world = null;
 				for (Instance instance : InstanceManager.getInstance().getInstances())
 				{
-					if (instance.getTemplateId() == huntingZone.getInstanceId())
+					if (instance.getTemplateId() == instanceId)
 					{
 						world = instance;
 						break;
@@ -214,7 +229,7 @@ public class TimedHunting extends InstanceScript
 				
 				if (world == null)
 				{
-					world = InstanceManager.getInstance().createInstance(huntingZone.getInstanceId(), player);
+					world = InstanceManager.getInstance().createInstance(instanceId, player);
 				}
 				
 				player.teleToLocation(huntingZone.getEnterLocation(), world);
@@ -233,6 +248,83 @@ public class TimedHunting extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the spawn, cleanup and finish timers of a timed hunting instance.
+	 * @param event The name of the timer event.
+	 * @param params The {@code StatSet} holding the instance.
+	 * @param npc The {@code Npc} bound to the timer.
+	 * @param player The {@code Player} bound to the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		final Instance instance = params.getObject("instance", Instance.class);
+		if (event.startsWith("SPAWN_TASK_"))
+		{
+			if (!instance.getParameters().getBoolean("PlayerIsOut", false) && (instance.getAliveNpcCount() == 1))
+			{
+				if (getRandom(5) == 0)
+				{
+					player.getInstanceWorld().spawnGroup("treasures");
+				}
+				else
+				{
+					if (getRandom(3) == 0)
+					{
+						player.getInstanceWorld().spawnGroup("treasures");
+					}
+					
+					if (getRandom(7) == 0)
+					{
+						final List<Npc> guardian = player.getInstanceWorld().spawnGroup("guardian");
+						if (!guardian.isEmpty())
+						{
+							final KeeperType type = getRandomEntry(KeeperType.values());
+							if (type == null)
+							{
+								LOGGER.warning(String.format("[%s]: No KeeperType found for instance %d", getClass().getSimpleName(), instance.getId()));
+								return;
+							}
+							
+							instance.setParameter("KeeperType", type.name());
+							final Npc guardianNpc = guardian.get(0);
+							guardianNpc.setTitleString(type.getTitle());
+							guardianNpc.broadcastInfo();
+						}
+					}
+					
+					for (Npc monster : player.getInstanceWorld().spawnGroup("monsters"))
+					{
+						if (monster.isAttackable())
+						{
+							monster.setRunning();
+							((AttackableAI) monster.getAI()).setGlobalAggro(0);
+							monster.asAttackable().addDamageHate(player, 0, 9999);
+							monster.getAI().setIntentionAttack(player);
+						}
+					}
+				}
+			}
+		}
+		else if (event.startsWith("CLEAN_INSTANCE_"))
+		{
+			instance.getNpcs().stream().filter(WorldObject::isAttackable).forEach(Npc::deleteMe);
+			instance.getParameters().set("TimedHuntingTaskFinished", true);
+			cancelScriptTimer("SPAWN_TASK_" + instance.getId(), player);
+		}
+		else if (event.startsWith("FINISH_INSTANCE_"))
+		{
+			instance.finishInstance();
+		}
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method manages event initialization, applies buffs, and sends the appropriate HTML content.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -271,6 +363,14 @@ public class TimedHunting extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * This method checks if the instance has a {@code KeeperType} parameter.<br>
+	 * If valid, it grants a reward to the {@code killer}.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -284,9 +384,11 @@ public class TimedHunting extends InstanceScript
 	}
 	
 	/**
-	 * Gives a guardian reward to the specified player. Each reward type can be obtained only once.
-	 * @param killer the player who killed the guardian
-	 * @param type the type of guardian reward to give
+	 * Gives a specific reward to the player who defeated a guardian.<br>
+	 * This method checks if the reward for the given {@code KeeperType} has already been distributed.<br>
+	 * If not, it adds items to the {@code Player} based on the type and updates the instance parameters.
+	 * @param killer The {@code Player} who received the reward.
+	 * @param type The {@code KeeperType} of the defeated guardian.
 	 */
 	private void giveGuardianReward(Player killer, KeeperType type)
 	{
@@ -327,6 +429,14 @@ public class TimedHunting extends InstanceScript
 		instance.getParameters().setIntegerMap("GuardianReward", rewardMap);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It updates the instance parameters and handles logic for subsequent entries.<br>
+	 * If it is not the first time entering, it replaces skills and starts events.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean indicating if this is the first time the player has entered.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -340,6 +450,13 @@ public class TimedHunting extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Replaces normal skills with their transcendent versions for a player.<br>
+	 * This method checks the {@code SKILL_REPLACEMENTS} map to identify which skills to swap.<br>
+	 * It adds the new skill while maintaining the original level and sub-level.<br>
+	 * The replacement is then recorded in the player's data.
+	 * @param player The {@code Player} whose skills will be updated.
+	 */
 	private void replaceNormalSkills(Player player)
 	{
 		if (player.getInstanceWorld().getTemplateId() == 228) // Training Zone.
@@ -357,12 +474,18 @@ public class TimedHunting extends InstanceScript
 				continue;
 			}
 			
-			final Integer transcendentSkillId = entry.getValue();
-			player.addSkill(SkillData.getInstance().getSkill(transcendentSkillId, knownSkill.getLevel(), knownSkill.getSubLevel()), false);
-			player.addReplacedSkill(normalSkillId, transcendentSkillId);
+			// The player keeps the normal skill and it resolves to the transcendent one while the zone lasts.
+			player.addReplacedSkill(normalSkillId, entry.getValue());
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} leaves a {@code TimedHunting} instance.<br>
+	 * It resets instance parameters and sends exit packets to the client.<br>
+	 * This method also removes temporary buffs and restores the player's original skills.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that the player is exiting from.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
@@ -374,26 +497,25 @@ public class TimedHunting extends InstanceScript
 		player.sendPacket(new ExSendUIEvent(player, true, false, 600, 0, NpcStringId.TIME_LEFT));
 		player.sendPacket(new TimedHuntingZoneExit(player.getVariables().getInt(PlayerVariables.LAST_HUNTING_ZONE_ID, 0)));
 		
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, BUFF);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, BUFF_FOR_KAMAEL);
+		final EffectList effectList = player.getEffectList();
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, BUFF);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, BUFF_FOR_KAMAEL);
 		instance.setParameter("PlayerIsOut", true);
 		
 		// Restore normal skills.
 		for (Entry<Integer, Integer> entry : SKILL_REPLACEMENTS.entrySet())
 		{
-			final Integer transcendentSkillId = entry.getValue();
-			final Skill knownSkill = player.getKnownSkill(transcendentSkillId);
-			if (knownSkill == null)
-			{
-				continue;
-			}
-			
-			final Integer normalSkillId = entry.getKey();
-			player.addSkill(SkillData.getInstance().getSkill(normalSkillId, knownSkill.getLevel(), knownSkill.getSubLevel()), false);
-			player.removeReplacedSkill(normalSkillId);
+			player.removeReplacedSkill(entry.getKey().intValue());
 		}
 	}
 	
+	/**
+	 * Retrieves a comma-separated list of names for skills that were replaced.<br>
+	 * This method checks the {@code Player} for specific transcendent skills.<br>
+	 * It builds a string from the names of all found matching skills.
+	 * @param player The {@code Player} object to check for known skills.
+	 * @return A {@code String} containing the joined skill names or an empty string.
+	 */
 	private String getReplacedSkillNames(Player player)
 	{
 		int count = 0;
@@ -424,6 +546,13 @@ public class TimedHunting extends InstanceScript
 		return sb.toString();
 	}
 	
+	/**
+	 * Starts the instance tasks for a player.<br>
+	 * It checks if the task is already finished before starting.<br>
+	 * This method handles spawning monsters and treasures based on time.<br>
+	 * It also schedules the final completion of the instance.
+	 * @param player The {@code Player} who is participating in the event.
+	 */
 	private void startEvent(Player player)
 	{
 		// Start instance tasks.
@@ -431,72 +560,26 @@ public class TimedHunting extends InstanceScript
 		{
 			final Instance instance = player.getInstanceWorld();
 			final long remainingTime = Math.max(0, instance.getRemainingTime());
+			final StatSet params = new StatSet();
+			params.set("instance", instance);
 			if (remainingTime > 0)
 			{
 				player.sendPacket(new ExSendUIEvent(player, false, false, Math.min(600, (int) (remainingTime / 1000)), 0, NpcStringId.TIME_LEFT));
 				
-				final ScheduledFuture<?> spawnTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					if (!instance.getParameters().getBoolean("PlayerIsOut", false) && (instance.getAliveNpcCount() == 1))
-					{
-						if (getRandom(5) == 0)
-						{
-							player.getInstanceWorld().spawnGroup("treasures");
-						}
-						else
-						{
-							if (getRandom(3) == 0)
-							{
-								player.getInstanceWorld().spawnGroup("treasures");
-							}
-							
-							if (getRandom(7) == 0)
-							{
-								final List<Npc> guardian = player.getInstanceWorld().spawnGroup("guardian");
-								if (!guardian.isEmpty())
-								{
-									final KeeperType type = getRandomEntry(KeeperType.values());
-									if (type == null)
-									{
-										LOGGER.warning(String.format("[%s]: No KeeperType found for instance %d", getClass().getSimpleName(), instance.getId()));
-										return;
-									}
-									
-									instance.setParameter("KeeperType", type.name());
-									final Npc guardianNpc = guardian.get(0);
-									guardianNpc.setTitleString(type.getTitle());
-									guardianNpc.broadcastInfo();
-								}
-							}
-							
-							for (Npc npc : player.getInstanceWorld().spawnGroup("monsters"))
-							{
-								if (npc.isAttackable())
-								{
-									((AttackableAI) npc.getAI()).setGlobalAggro(0);
-									npc.asAttackable().addDamageHate(player, 0, 9999);
-									npc.getAI().setIntentionAttack(player);
-								}
-							}
-						}
-					}
-				}, 0, 10000);
+				startScriptTimer("SPAWN_TASK_" + instance.getId(), params, 0, 10000, null, player);
 				
-				ThreadPool.schedule(() ->
-				{
-					instance.getNpcs().stream().filter(WorldObject::isAttackable).forEach(Npc::deleteMe);
-					instance.getParameters().set("TimedHuntingTaskFinished", true);
-					if (spawnTask != null)
-					{
-						spawnTask.cancel(false);
-					}
-				}, Math.max(0, remainingTime - 30000));
+				startScriptTimer("CLEAN_INSTANCE_" + instance.getId(), params, Math.max(0, remainingTime - 30000), null, player);
 			}
 			
-			ThreadPool.schedule(instance::finishInstance, remainingTime);
+			startScriptTimer("FINISH_INSTANCE_" + instance.getId(), params, remainingTime, null, player);
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TimedHunting} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TimedHunting();

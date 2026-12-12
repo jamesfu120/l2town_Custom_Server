@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the transmission of extended raid boss information to the client.<br>
+ * It provides detailed data regarding active raid bosses on the server.
  * @author Mobius
  */
 public class ExRaidServerInfo extends ServerPacket

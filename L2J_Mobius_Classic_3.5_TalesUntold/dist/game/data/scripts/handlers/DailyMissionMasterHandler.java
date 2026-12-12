@@ -37,12 +37,20 @@ import handlers.dailymissions.SiegeDailyMissionHandler;
 import handlers.dailymissions.SpiritDailyMissionHandler;
 
 /**
+ * This class acts as the primary controller for managing all daily missions.<br>
+ * It coordinates various specific mission types by delegating tasks to their respective handlers.
  * @author UnAfraid, Mobius
  */
 public class DailyMissionMasterHandler
 {
 	private static final Logger LOGGER = Logger.getLogger(DailyMissionMasterHandler.class.getName());
 	
+	/**
+	 * This is the main entry point for the {@code DailyMissionMasterHandler} class.<br>
+	 * It registers all available daily mission handlers into the system.<br>
+	 * It logs the total number of loaded handlers to the console.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		DailyMissionHandler.getInstance().registerHandler("level", LevelDailyMissionHandler::new);

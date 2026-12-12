@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} kills another player in PvP.<br>
+ * It holds the necessary data for processing rewards or statistics related to this action.
  * @author UnAfraid
  */
 public class OnPlayerPvPKill implements IBaseEvent
@@ -28,22 +30,43 @@ public class OnPlayerPvPKill implements IBaseEvent
 	private final Player _player;
 	private final Player _target;
 	
+	/**
+	 * Creates a new {@code OnPlayerPvPKill} event.<br>
+	 * This event is triggered when one {@code Player} kills another {@code Player}.<br>
+	 * It stores both the attacker and the victim for processing.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param target The {@code Player} who was killed.
+	 */
 	public OnPlayerPvPKill(Player player, Player target)
 	{
 		_player = player;
 		_target = target;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who performed the action.<br>
+	 * This method returns the primary actor associated with this event.
+	 * @return The {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who was killed.
+	 * @return the {@code Player} object representing the target.
+	 */
 	public Player getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

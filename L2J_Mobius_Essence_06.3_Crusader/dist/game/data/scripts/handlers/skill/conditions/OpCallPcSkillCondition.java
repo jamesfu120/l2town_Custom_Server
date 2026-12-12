@@ -27,14 +27,30 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player has successfully executed a specific skill.<br>
+ * This condition validates the execution of a {@code Skill} by a {@code Player}.<br>
+ * It is used to verify that a required action was performed before allowing a skill to trigger.
  * @author Sdw
  */
 public class OpCallPcSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code OpCallPcSkillCondition} instance.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpCallPcSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates various restrictions such as player status, zone limitations, and game modes.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is the target of the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
@@ -56,7 +72,7 @@ public class OpCallPcSkillCondition implements ISkillCondition
 			player.sendPacket(SystemMessageId.A_USER_PARTICIPATING_IN_THE_OLYMPIAD_CANNOT_USE_SUMMONING_OR_TELEPORTING);
 			canCallPlayer = false;
 		}
-		else if (player.inObserverMode())
+		else if (player.getObserverMode().isActive())
 		{
 			canCallPlayer = false;
 		}

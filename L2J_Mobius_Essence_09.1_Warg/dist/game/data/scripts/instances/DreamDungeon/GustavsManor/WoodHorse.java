@@ -26,17 +26,32 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Represents the wood horse NPC within the Gustavs Manor instance.<br>
+ * This class handles the specific behaviors and interactions for this entity.
  * @author Index
  */
 public class WoodHorse extends Script
 {
 	private static final int WOOD_HORSE_NPC_ID = 18673;
 	
+	/**
+	 * Private constructor for the {@code WoodHorse} class.<br>
+	 * This constructor initializes the NPC script and registers its first talk ID.<br>
+	 * It prevents other classes from creating new instances of this class.
+	 */
 	private WoodHorse()
 	{
 		addFirstTalkId(WOOD_HORSE_NPC_ID);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to this {@code Npc} for the first time.<br>
+	 * It checks if the interaction occurs within the correct instance zone.<br>
+	 * If the conditions are met, it updates the instance status to start the boss fight.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return The result of the base {@code onFirstTalk} method.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -54,6 +69,11 @@ public class WoodHorse extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code WoodHorse} class.<br>
+	 * It initializes a new instance of the {@code WoodHorse} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new WoodHorse();

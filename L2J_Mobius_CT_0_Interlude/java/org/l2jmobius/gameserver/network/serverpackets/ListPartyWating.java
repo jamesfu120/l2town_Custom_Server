@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of available party matching rooms.<br>
+ * It allows players to see which groups are currently waiting for members.
  * @author Gnacik
  */
 public class ListPartyWating extends ServerPacket
@@ -36,6 +38,15 @@ public class ListPartyWating extends ServerPacket
 	private final int _lim;
 	private final List<PartyMatchRoom> _rooms;
 	
+	/**
+	 * Creates a new {@code ListPartyWating} packet.<br>
+	 * This packet sends the list of available party rooms to a player.<br>
+	 * It initializes the room data based on specific location and limit filters.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param auto A value representing the auto-match status.
+	 * @param location The specific map or area ID for filtering rooms.
+	 * @param limit The maximum number of rooms to display in the list.
+	 */
 	public ListPartyWating(Player player, int auto, int location, int limit)
 	{
 		_player = player;
@@ -60,7 +71,8 @@ public class ListPartyWating extends ServerPacket
 				continue;
 			}
 			
-			if ((_lim == 0) && ((_player.getLevel() < room.getMinLevel()) || (_player.getLevel() > room.getMaxLevel())))
+			final int playerLevel = _player.getLevel();
+			if ((_lim == 0) && ((playerLevel < room.getMinLevel()) || (playerLevel > room.getMaxLevel())))
 			{
 				continue;
 			}

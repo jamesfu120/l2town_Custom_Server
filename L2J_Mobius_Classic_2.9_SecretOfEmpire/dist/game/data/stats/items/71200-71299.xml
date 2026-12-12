@@ -385,7 +385,7 @@
 		<!-- 7-day item. Activates the power of the Agathion Hawk. Equipping it in the main slot summons the Agathion and activates both special and unique abilities. Equipping in the side slot only activates the unique abilities. Cannot be enchanted, exchanged, dropped, sold or shared within account. Can be stored in a private warehouse. Will be deleted after the event. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_hawk_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -770,6 +770,7 @@
 		<!-- When equipped, CON +1. Can be upgraded to higher level using Venir's Talisman Fragment. Does not disappear if upgrade fails. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -779,6 +780,7 @@
 		<!-- When equipped, CON, MEN +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 1. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -788,6 +790,7 @@
 		<!-- When equipped, CON, MEN, DEX +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 1. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -797,6 +800,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 1. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -806,6 +810,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 1. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -815,6 +820,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR, INT +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 6. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -824,6 +830,7 @@
 		<!-- When equipped, CON +2, MEN, DEX, WIT, STR, INT +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 6. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -833,6 +840,7 @@
 		<!-- When equipped, CON, MEN +2, DEX, WIT, STR, INT +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 6. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -842,6 +850,7 @@
 		<!-- When equipped, CON, MEN, DEX +2, WIT, STR, INT +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 6. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -851,6 +860,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT +2, STR, INT +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 6. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -860,6 +870,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR +2, INT +1. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 6. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -869,6 +880,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR, INT +2. Additionally has a chance of recovering 4% of damage inflicted on the enemy as HP or 2% as MP. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 12. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -878,6 +890,7 @@
 		<!-- When equipped, CON +3, MEN, DEX, WIT, STR, INT +2. Additionally has a chance of recovering 4% of damage inflicted on the enemy as HP or 2% as MP. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 12. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -887,6 +900,7 @@
 		<!-- When equipped, CON, MEN +3, DEX, WIT, STR, INT +2. Additionally has a chance of recovering 4% of damage inflicted on the enemy as HP or 2% as MP. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 12. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -896,6 +910,7 @@
 		<!-- When equipped, CON, MEN, DEX +3, WIT, STR, INT +2. Additionally has a chance of recovering 4% of damage inflicted on the enemy as HP or 2% as MP. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 12. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -905,6 +920,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT +3, STR, INT +2. Additionally has a chance of recovering 4% of damage inflicted on the enemy as HP or 2% as MP. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 12. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -914,6 +930,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR +3, INT +2. Additionally has a chance of recovering 4% of damage inflicted on the enemy as HP or 2% as MP. Can be upgraded to higher level using Venir's Talisman Fragment. If upgrade fails, you'll get Venir's Talisman Lv. 12. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -923,6 +940,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR, INT +2, P./ M. Skill Cooldown -7%. Additionally, has a chance of recovering 4% of damage inflicted on the enemy as HP or 2% as MP. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -932,6 +950,7 @@
 		<!-- When equipped, CON +4, MEN, DEX, WIT, STR, INT +3, P./ M. Skill Cooldown -7%. Additionally, has a chance of recovering 8% of damage inflicted on the enemy as HP or 4% as MP. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -941,6 +960,7 @@
 		<!-- When equipped, CON, MEN +4, DEX, WIT, STR, INT +3, P./ M. Skill Cooldown -7%. Additionally, has a chance of recovering 8% of damage inflicted on the enemy as HP or 4% as MP. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -950,6 +970,7 @@
 		<!-- When equipped, CON, MEN, DEX +4, WIT, STR, INT +3, P./ M. Skill Cooldown -7%. Additionally, has a chance of recovering 8% of damage inflicted on the enemy as HP or 4% as MP. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -959,6 +980,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT +4, STR, INT +3, P./ M. Skill Cooldown -7%. Additionally, has a chance of recovering 8% of damage inflicted on the enemy as HP or 4% as MP. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -968,6 +990,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR +4, INT +3, P./ M. Skill Cooldown -7%. Additionally, has a chance of recovering 8% of damage inflicted on the enemy as HP or 4% as MP. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -977,6 +1000,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR, INT +4, P./ M. Skill Cooldown -7%. Additionally, has a chance of recovering 8% of damage inflicted on the enemy as HP or 4% as MP. Effects from two such talismans do not stack. Cannot be dropped. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />

@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 import java.util.Calendar;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -33,10 +34,15 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Team;
 import org.l2jmobius.gameserver.entity.actor.enums.player.DuelResult;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.instance.OlympiadManager;
+import org.l2jmobius.gameserver.entity.groups.Party;
+import org.l2jmobius.gameserver.entity.groups.matching.PartyMatchRoom;
+import org.l2jmobius.gameserver.entity.groups.matching.PartyMatchRoomList;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.type.OlympiadStadiumZone;
 import org.l2jmobius.gameserver.managers.DuelManager;
@@ -55,6 +61,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a duel session between two players.<br>
+ * This class manages the state, rules, and lifecycle of a 1v1 combat encounter.<br>
+ * It handles data such as participants, results, and instance information for the {@code Duel} process.
+ */
 public class Duel
 {
 	protected static final Logger LOGGER = Logger.getLogger(Duel.class.getName());
@@ -80,8 +91,17 @@ public class Duel
 	private boolean _finished = false;
 	
 	private final Map<Integer, PlayerCondition> _playerConditions = new ConcurrentHashMap<>();
-	private int _duelInstanceId;
+	Instance _duelInstance;
 	
+	/**
+	 * Initializes a new {@code Duel} instance between two players.<br>
+	 * This method sets up the duel parameters and handles starting states for both participants.<br>
+	 * It also determines if the match is a party duel and schedules the start task.
+	 * @param playerA The first participant in the duel.
+	 * @param playerB The second participant in the duel.
+	 * @param partyDuel A flag where {@code 1} indicates a party duel and other values indicate a standard duel.
+	 * @param duelId The unique identifier for this specific duel.
+	 */
 	public Duel(Player playerA, Player playerB, int partyDuel, int duelId)
 	{
 		_duelId = duelId;
@@ -239,7 +259,10 @@ public class Duel
 						setFinished(true);
 						playKneelAnimation();
 						ThreadPool.schedule(new ScheduleEndDuelTask(_duel, _duel.checkEndDuelCondition()), 5000);
-						InstanceManager.getInstance().destroyInstance(_duel.getDueldInstanceId());
+						if (_duel.getDueldInstance() != null)
+						{
+							_duel.getDueldInstance().destroy();
+						}
 						break;
 					}
 				}
@@ -318,13 +341,20 @@ public class Duel
 		}
 	}
 	
-	public int getDueldInstanceId()
+	/**
+	 * Retrieves the unique identifier for this duel instance.<br>
+	 * This ID is used to distinguish between different active duels.
+	 * @return the {@code int} value of the duel instance ID.
+	 */
+	public Instance getDueldInstance()
 	{
-		return _duelInstanceId;
+		return _duelInstance;
 	}
 	
 	/**
-	 * Stops all players from attacking. Used for duel timeout / interrupt.
+	 * Stops all active combat actions for the players involved in the duel.<br>
+	 * This method clears targets and cancels casts for both individual players or their parties.<br>
+	 * It also ensures that any pets or servitors are forced to stop attacking.
 	 */
 	private void stopFighting()
 	{
@@ -339,10 +369,11 @@ public class Duel
 				temp.sendPacket(af);
 				if (temp.hasSummon() && (temp.getSummon() != null) && !temp.getSummon().isDead())
 				{
-					temp.getSummon().abortCast();
-					temp.getSummon().getAI().setIntentionActive();
-					temp.getSummon().setTarget(null);
-					temp.getSummon().sendPacket(af);
+					final Summon summon = temp.getSummon();
+					summon.abortCast();
+					summon.getAI().setIntentionActive();
+					summon.setTarget(null);
+					summon.sendPacket(af);
 				}
 			}
 			
@@ -354,10 +385,11 @@ public class Duel
 				temp.sendPacket(af);
 				if (temp.hasSummon() && (temp.getSummon() != null) && !temp.getSummon().isDead())
 				{
-					temp.getSummon().abortCast();
-					temp.getSummon().getAI().setIntentionActive();
-					temp.getSummon().setTarget(null);
-					temp.getSummon().sendPacket(af);
+					final Summon summon = temp.getSummon();
+					summon.abortCast();
+					summon.getAI().setIntentionActive();
+					summon.setTarget(null);
+					summon.sendPacket(af);
 				}
 			}
 		}
@@ -373,26 +405,30 @@ public class Duel
 			_playerB.sendPacket(af);
 			if (_playerA.hasSummon() && (_playerA.getSummon() != null) && !_playerA.getSummon().isDead())
 			{
-				_playerA.getSummon().abortCast();
-				_playerA.getSummon().getAI().setIntentionActive();
-				_playerA.getSummon().setTarget(null);
-				_playerA.getSummon().sendPacket(af);
+				final Summon summonA = _playerA.getSummon();
+				summonA.abortCast();
+				summonA.getAI().setIntentionActive();
+				summonA.setTarget(null);
+				summonA.sendPacket(af);
 			}
 			
 			if (_playerB.hasSummon() && (_playerB.getSummon() != null) && !_playerB.getSummon().isDead())
 			{
-				_playerB.getSummon().abortCast();
-				_playerB.getSummon().getAI().setIntentionActive();
-				_playerB.getSummon().setTarget(null);
-				_playerB.getSummon().sendPacket(af);
+				final Summon summonB = _playerB.getSummon();
+				summonB.abortCast();
+				summonB.getAI().setIntentionActive();
+				summonB.setTarget(null);
+				summonB.sendPacket(af);
 			}
 		}
 	}
 	
 	/**
-	 * Check if a player engaged in pvp combat (only for 1on1 duels)
-	 * @param sendMessage
-	 * @return returns true if a duelist is engaged in Pvp combat
+	 * Checks if any duelist is currently engaged in PvP combat.<br>
+	 * This check is skipped for party duels.<br>
+	 * If a conflict is found, an optional message can be sent to both players.
+	 * @param sendMessage Determines whether to send a cancellation message to the players.
+	 * @return {@code true} if a duelist is in PvP, {@code false} otherwise.
 	 */
 	public boolean isDuelistInPvp(boolean sendMessage)
 	{
@@ -417,7 +453,11 @@ public class Duel
 	}
 	
 	/**
-	 * Starts the duel
+	 * Initializes and starts the duel between players.<br>
+	 * It validates that both players are available for a match.<br>
+	 * The method handles logic for both individual and party duels.<br>
+	 * It updates player states, sends network packets, and opens doors.<br>
+	 * Finally, it schedules the main duel task using {@code ThreadPool}.
 	 */
 	public void startDuel()
 	{
@@ -430,6 +470,9 @@ public class Duel
 		
 		if (_partyDuel)
 		{
+			withdrawFromGroupings(_playerA.getParty());
+			withdrawFromGroupings(_playerB.getParty());
+			
 			// Set duel state and team.
 			for (Player temp : _playerA.getParty().getMembers())
 			{
@@ -456,7 +499,7 @@ public class Duel
 			broadcastToTeam2(ExDuelStart.PARTY_DUEL);
 			
 			// Open arena doors
-			for (Door door : InstanceManager.getInstance().getInstance(getDueldInstanceId()).getDoors())
+			for (Door door : _duelInstance.getDoors())
 			{
 				if ((door != null) && !door.isOpen())
 				{
@@ -493,7 +536,28 @@ public class Duel
 	}
 	
 	/**
-	 * Save the current player condition: hp, mp, cp, location
+	 * Withdraws a dueling party from its command channel and closes the party matching room of its leader.
+	 * @param party The {@code Party} entering the duel.
+	 */
+	private static void withdrawFromGroupings(Party party)
+	{
+		if (party.isInCommandChannel())
+		{
+			party.getCommandChannel().removeParty(party);
+		}
+		
+		final Player leader = party.getLeader();
+		final PartyMatchRoom room = PartyMatchRoomList.getInstance().getRoom(leader.getPartyRoom());
+		if ((room != null) && (room.getOwner() == leader))
+		{
+			PartyMatchRoomList.getInstance().deleteRoom(room.getId());
+		}
+	}
+	
+	/**
+	 * Saves the current conditions for players involved in a duel.<br>
+	 * This method identifies all relevant participants based on whether it is a party duel.<br>
+	 * It populates the {@code _playerConditions} map with new {@code PlayerCondition} objects.
 	 */
 	public void savePlayerConditions()
 	{
@@ -517,8 +581,10 @@ public class Duel
 	}
 	
 	/**
-	 * Restore player conditions
-	 * @param abnormalDuelEnd true if the duel was the duel canceled
+	 * Resets the duel status for all involved players.<br>
+	 * Updates their team and duel state in the game world.<br>
+	 * Restores player stats like HP and MP unless the end is abnormal.
+	 * @param abnormalDuelEnd Determines if player conditions should be skipped.
 	 */
 	public void restorePlayerConditions(boolean abnormalDuelEnd)
 	{
@@ -560,8 +626,8 @@ public class Duel
 	}
 	
 	/**
-	 * Get the duel id
-	 * @return id
+	 * Retrieves the unique identifier for this duel.
+	 * @return the {@code int} value of the duel ID.
 	 */
 	public int getId()
 	{
@@ -569,8 +635,9 @@ public class Duel
 	}
 	
 	/**
-	 * Returns the remaining time
-	 * @return remaining time
+	 * Calculates the time left until the duel ends.<br>
+	 * The result is returned in milliseconds.
+	 * @return the remaining time as an {@code int}.
 	 */
 	public int getRemainingTime()
 	{
@@ -578,8 +645,8 @@ public class Duel
 	}
 	
 	/**
-	 * Get the player that requested the duel
-	 * @return duel requester
+	 * Retrieves the first player involved in this duel.
+	 * @return the {@code Player} object for player A.
 	 */
 	public Player getPlayerA()
 	{
@@ -587,8 +654,8 @@ public class Duel
 	}
 	
 	/**
-	 * Get the player that was challenged
-	 * @return challenged player
+	 * Retrieves the second player involved in the duel.
+	 * @return the {@code Player} object for player B.
 	 */
 	public Player getPlayerB()
 	{
@@ -596,26 +663,38 @@ public class Duel
 	}
 	
 	/**
-	 * Returns whether this is a party duel or not
-	 * @return is party duel
+	 * Checks if the current duel is a party duel.
+	 * @return {@code true} if it is a party duel, {@code false} otherwise.
 	 */
 	public boolean isPartyDuel()
 	{
 		return _partyDuel;
 	}
 	
+	/**
+	 * Updates the finished status of the duel.<br>
+	 * Sets the {@code _finished} field to the provided value.
+	 * @param mode The new finished state to set.
+	 */
 	public void setFinished(boolean mode)
 	{
 		_finished = mode;
 	}
 	
+	/**
+	 * Checks if the duel has ended.
+	 * @return {@code true} if the duel is finished, {@code false} otherwise.
+	 */
 	public boolean getFinished()
 	{
 		return _finished;
 	}
 	
 	/**
-	 * Teleports all players to a free arena.
+	 * Teleports all members of both parties to the duel arena.<br>
+	 * This method is only called for party duels.<br>
+	 * It finds a valid {@code OlympiadStadiumZone} and creates a new instance.<br>
+	 * Players are moved to random spawn locations within that instance.
 	 */
 	public void teleportPlayers()
 	{
@@ -624,17 +703,18 @@ public class Duel
 			return;
 		}
 		
-		_duelInstanceId = InstanceManager.getInstance().createDynamicInstance(Rnd.get(147, 150)).getId(); // Random Olympiad arena.
-		final OlympiadStadiumZone zone = ZoneManager.getInstance().getZone(InstanceManager.getInstance().getInstance(_duelInstanceId).getNpcs().stream().findFirst().get(), OlympiadStadiumZone.class);
+		_duelInstance = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(Rnd.get(147, 150)), null); // Random Olympiad arena.
+		final OlympiadStadiumZone zone = ZoneManager.getInstance().getZone(_duelInstance.getNpcs().stream().findFirst().get(), OlympiadStadiumZone.class);
 		if (zone == null)
 		{
 			throw new RuntimeException("Unable to find a party duel arena!");
 		}
 		
 		final List<Location> spawns = zone.getSpawns();
+		final int spawnSize = spawns.size();
 		
 		// Remove Olympiad buffers
-		for (Npc buffer : InstanceManager.getInstance().getInstance(getDueldInstanceId()).getNpcs())
+		for (Npc buffer : _duelInstance.getNpcs())
 		{
 			if ((buffer instanceof OlympiadManager) && buffer.isSpawned())
 			{
@@ -642,22 +722,25 @@ public class Duel
 			}
 		}
 		
-		final Location spawn1 = spawns.get(Rnd.get(spawns.size() / 2));
+		final Location spawn1 = spawns.get(Rnd.get(spawnSize / 2));
 		for (Player temp : _playerA.getParty().getMembers())
 		{
-			temp.teleToLocation(spawn1.getX(), spawn1.getY(), spawn1.getZ(), 0, _duelInstanceId, 0);
+			temp.teleToLocation(spawn1.getX(), spawn1.getY(), spawn1.getZ(), 0, 0, _duelInstance);
 		}
 		
-		final Location spawn2 = spawns.get(Rnd.get(spawns.size() / 2, spawns.size()));
+		final Location spawn2 = spawns.get(Rnd.get(spawnSize / 2, spawnSize));
 		for (Player temp : _playerB.getParty().getMembers())
 		{
-			temp.teleToLocation(spawn2.getX(), spawn2.getY(), spawn2.getZ(), 0, _duelInstanceId, 0);
+			temp.teleToLocation(spawn2.getX(), spawn2.getY(), spawn2.getZ(), 0, 0, _duelInstance);
 		}
 	}
 	
 	/**
-	 * Broadcast a packet to the challenger team
-	 * @param packet
+	 * Sends a packet to all members of the first team.<br>
+	 * If it is a party duel, every member in {@code _playerA.getParty()} receives the packet.<br>
+	 * Otherwise, only {@code _playerA} receives the packet.<br>
+	 * This method returns early if {@code _playerA} is {@code null}.
+	 * @param packet The {@code ServerPacket} to be sent to the team members.
 	 */
 	public void broadcastToTeam1(ServerPacket packet)
 	{
@@ -680,8 +763,11 @@ public class Duel
 	}
 	
 	/**
-	 * Broadcast a packet to the challenged team
-	 * @param packet
+	 * Sends a {@code ServerPacket} to all members of team 2.<br>
+	 * If the duel is a party duel, it sends the packet to every member in the party.<br>
+	 * If it is not a party duel, it only sends the packet to {@code _playerB}.<br>
+	 * The method returns early if {@code _playerB} is {@code null}.
+	 * @param packet The {@code ServerPacket} to be sent to the team.
 	 */
 	public void broadcastToTeam2(ServerPacket packet)
 	{
@@ -704,8 +790,9 @@ public class Duel
 	}
 	
 	/**
-	 * Get the duel winner
-	 * @return winner
+	 * Retrieves the winner of the current duel.<br>
+	 * This method returns {@code null} if the duel is not finished or no winner exists.
+	 * @return the {@code Player} who won the duel, or {@code null} otherwise.
 	 */
 	public Player getWinner()
 	{
@@ -728,8 +815,9 @@ public class Duel
 	}
 	
 	/**
-	 * Get the duel looser
-	 * @return looser
+	 * Retrieves the player who lost the duel.<br>
+	 * This method returns {@code null} if the duel is not finished or no winner was determined.
+	 * @return the {@code Player} who lost the match, or {@code null} if applicable.
 	 */
 	public Player getLooser()
 	{
@@ -751,7 +839,9 @@ public class Duel
 	}
 	
 	/**
-	 * Playback the bow animation for all loosers
+	 * Plays the kneeling animation for the loser of a duel.<br>
+	 * This method identifies the losing player and broadcasts a {@code SocialAction} packet.<br>
+	 * If it is a party duel, all members of the losing party will receive the animation.
 	 */
 	public void playKneelAnimation()
 	{
@@ -775,8 +865,9 @@ public class Duel
 	}
 	
 	/**
-	 * Do the countdown and send message to players if necessary
-	 * @return current count
+	 * Decrements the duel countdown timer.<br>
+	 * Sends a system message to both teams when the time is low or finished.
+	 * @return The current value of {@code _countdown}.
 	 */
 	public int countdown()
 	{
@@ -806,8 +897,11 @@ public class Duel
 	}
 	
 	/**
-	 * The duel has reached a state in which it can no longer continue
-	 * @param result the duel result.
+	 * Finalizes the duel and handles all necessary cleanup.<br>
+	 * It determines which messages to send based on the {@code DuelResult}.<br>
+	 * Player conditions are restored depending on how the duel ended.<br>
+	 * The duel is removed from the {@code DuelManager} instance.
+	 * @param result The final outcome of the duel.
 	 */
 	public void endDuel(DuelResult result)
 	{
@@ -885,8 +979,10 @@ public class Duel
 	}
 	
 	/**
-	 * Did a situation occur in which the duel has to be ended?
-	 * @return DuelResult duel status
+	 * Checks if the current duel has met any conditions to end.<br>
+	 * It evaluates player status, surrender requests, and time limits.<br>
+	 * It also checks for interruptions or invalid zone locations in 1v1 duels.
+	 * @return The {@code DuelResult} representing the current state of the duel.
 	 */
 	public DuelResult checkEndDuelCondition()
 	{
@@ -952,8 +1048,10 @@ public class Duel
 	}
 	
 	/**
-	 * Register a surrender request
-	 * @param player the player that surrenders.
+	 * Processes a surrender request from a specific player.<br>
+	 * This method stops the current fight and updates the duel status for all participants.<br>
+	 * It handles both individual duels and party duels by assigning winner and loser states.
+	 * @param player The {@code Player} who is initiating the surrender.
 	 */
 	public void doSurrender(Player player)
 	{
@@ -969,10 +1067,11 @@ public class Duel
 		// TODO: Can every party member cancel a party duel? or only the party leaders?
 		if (_partyDuel)
 		{
-			if (_playerA.getParty().getMembers().contains(player))
+			final Collection<Player> playerAMembers = _playerA.getParty().getMembers();
+			if (playerAMembers.contains(player))
 			{
 				_surrenderRequest = 1;
-				for (Player temp : _playerA.getParty().getMembers())
+				for (Player temp : playerAMembers)
 				{
 					temp.setDuelState(DUELSTATE_DEAD);
 				}
@@ -1011,8 +1110,11 @@ public class Duel
 	}
 	
 	/**
-	 * This function is called whenever a player was defeated in a duel
-	 * @param player the player defeated.
+	 * Handles the logic when a player is defeated during a duel.<br>
+	 * It updates the {@code DuelState} of the defeated player.<br>
+	 * If it is a party duel, it checks if any team members are still active to determine the winner.<br>
+	 * For 1vs1 duels, it sets the opposing player as the winner.
+	 * @param player The {@code Player} who has been defeated.
 	 */
 	public void onPlayerDefeat(Player player)
 	{
@@ -1059,8 +1161,10 @@ public class Duel
 	}
 	
 	/**
-	 * This function is called whenever a player leaves a party
-	 * @param player the player quitting.
+	 * Handles the logic when a player leaves their party during an active party duel.<br>
+	 * If one of the main duelists leaves, the entire duel is cancelled and players are teleported back.<br>
+	 * Otherwise, only the specific player who left is removed from the duel state.
+	 * @param player The {@code Player} object that is being removed from the party.
 	 */
 	public void onRemoveFromParty(Player player)
 	{
@@ -1096,6 +1200,13 @@ public class Duel
 		}
 	}
 	
+	/**
+	 * Applies a specific debuff to the player's conditions.<br>
+	 * This method checks if the {@code Player} has an existing condition record.<br>
+	 * If found, it registers the provided {@code Skill} as a debuff.
+	 * @param player The {@code Player} who will receive the effect.
+	 * @param debuff The {@code Skill} to be applied as a debuff.
+	 */
 	public void onBuff(Player player, Skill debuff)
 	{
 		final PlayerCondition cond = _playerConditions.get(player.getObjectId());

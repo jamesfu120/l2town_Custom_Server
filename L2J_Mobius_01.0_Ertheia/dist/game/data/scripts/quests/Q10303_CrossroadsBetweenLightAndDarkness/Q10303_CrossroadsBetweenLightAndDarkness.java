@@ -104,7 +104,7 @@ public class Q10303_CrossroadsBetweenLightAndDarkness extends Quest
 			{
 				showOnScreenMsg(player, NpcStringId.S1_YOU_WILL_REGRET_NOT_GIVING_ME_THE_TRACE_OF_DECAYING_DARKNESS, ExShowScreenMessage.TOP_CENTER, 6000, false, player.getName());
 				npc.setScriptValue(1);
-				startQuestTimer("JONAH", 60000, npc, player, false);
+				startScriptTimer("JONAH", 60000, npc, player, false);
 				htmltext = event;
 				break;
 			}
@@ -112,24 +112,8 @@ public class Q10303_CrossroadsBetweenLightAndDarkness extends Quest
 			{
 				showOnScreenMsg(player, NpcStringId.S1_YOU_FOOL_YOU_WILL_REGRET_NOT_GIVING_ME_THE_TRACE_OF_DECAYING_DARKNESS, ExShowScreenMessage.TOP_CENTER, 6000, false, player.getName());
 				npc.setScriptValue(1);
-				startQuestTimer("PRIEST", 60000, npc, player, false);
+				startScriptTimer("PRIEST", 60000, npc, player, false);
 				htmltext = event;
-				break;
-			}
-			case "JONAH":
-			{
-				if (npc.getId() == JONAH)
-				{
-					npc.setScriptValue(0);
-				}
-				break;
-			}
-			case "PRIEST":
-			{
-				if (npc.getId() == MYSTERIUS_PRIEST)
-				{
-					npc.setScriptValue(0);
-				}
 				break;
 			}
 			case "32909-03.html":
@@ -138,7 +122,7 @@ public class Q10303_CrossroadsBetweenLightAndDarkness extends Quest
 				{
 					giveAdena(player, 465855, true);
 					giveItems(player, getRandomEntry(JOHAN_REWARD), 1);
-					addExpAndSp(player, 6730155, 2847330);
+					addExpAndSp(player, 6730155, 1615);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -150,7 +134,7 @@ public class Q10303_CrossroadsBetweenLightAndDarkness extends Quest
 				{
 					giveAdena(player, 465855, true);
 					giveItems(player, getRandomEntry(PRIEST_REWARD), 1);
-					addExpAndSp(player, 6730155, 2847330);
+					addExpAndSp(player, 6730155, 1615);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -159,6 +143,25 @@ public class Q10303_CrossroadsBetweenLightAndDarkness extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("JONAH"))
+		{
+			if (npc.getId() == JONAH)
+			{
+				npc.setScriptValue(0);
+			}
+		}
+		else if (event.equals("PRIEST"))
+		{
+			if (npc.getId() == MYSTERIUS_PRIEST)
+			{
+				npc.setScriptValue(0);
+			}
+		}
 	}
 	
 	@Override

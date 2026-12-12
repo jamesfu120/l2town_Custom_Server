@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet confirms the addition of a new contact to a player's list.<br>
+ * It is sent from the server to the client to synchronize the updated contact information.
  * @author mrTJO, UnAfraid
  */
 public class ExConfirmAddingContact extends ServerPacket
@@ -28,6 +30,12 @@ public class ExConfirmAddingContact extends ServerPacket
 	private final String _charName;
 	private final boolean _added;
 	
+	/**
+	 * This packet confirms the result of an attempt to add a contact.<br>
+	 * It sends the character name and whether the action was successful.
+	 * @param charName The name of the character involved in the request.
+	 * @param added A {@code true} value if the contact was successfully added, or {@code false} otherwise.
+	 */
 	public ExConfirmAddingContact(String charName, boolean added)
 	{
 		_charName = charName;

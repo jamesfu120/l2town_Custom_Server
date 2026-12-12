@@ -22,7 +22,9 @@ package quests.Q00234_FatesWhisper;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
+import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.data.xml.ItemData;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -32,6 +34,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Fate's Whisper (234)
+ */
 public class Q00234_FatesWhisper extends Quest
 {
 	// Items
@@ -78,6 +83,9 @@ public class Q00234_FatesWhisper extends Quest
 		WEAPONS.put(7901, "Star Buster");
 	}
 	
+	// Rewards offered by 31002-AGradeList.htm
+	private static final Set<Integer> A_GRADE_WEAPONS = Set.of(80, 98, 150, 212, 235, 269, 288, 2504, 5233, 7884, 7894, 7899);
+	
 	public Q00234_FatesWhisper()
 	{
 		super(234, "Fate's Whisper");
@@ -102,20 +110,20 @@ public class Q00234_FatesWhisper extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31002-03.htm"))
+		if (event.equals("31002-03.htm") && st.isCreated() && (player.getLevel() >= 75))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30182-01c.htm"))
+		else if (event.equals("30182-01c.htm") && st.isStarted() && !hasQuestItems(player, INFERNIUM_VARNISH))
 		{
 			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			giveItems(player, INFERNIUM_VARNISH, 1);
 		}
-		else if (event.equals("30178-01a.htm"))
+		else if (event.equals("30178-01a.htm") && st.isCond(5))
 		{
 			st.setCond(6, true);
 		}
-		else if (event.equals("30833-01b.htm"))
+		else if (event.equals("30833-01b.htm") && st.isCond(6))
 		{
 			st.setCond(7, true);
 			giveItems(player, PIPETTE_KNIFE, 1);
@@ -128,11 +136,21 @@ public class Q00234_FatesWhisper extends Quest
 			}
 			
 			final String bGradeId = event.replace("selectBGrade_", "");
+			if (!StringUtil.isNumeric(bGradeId) || !WEAPONS.containsKey(Integer.parseInt(bGradeId)))
+			{
+				return null;
+			}
+			
 			st.set("weaponId", bGradeId);
 			htmltext = getHtm(player, "31002-13.htm").replace("%weaponname%", WEAPONS.get(st.getInt("weaponId")));
 		}
 		else if (event.startsWith("confirmWeapon"))
 		{
+			if (!WEAPONS.containsKey(st.getInt("weaponId")))
+			{
+				return null;
+			}
+			
 			st.set("bypass", "1");
 			htmltext = getHtm(player, "31002-14.htm").replace("%weaponname%", WEAPONS.get(st.getInt("weaponId")));
 		}
@@ -143,7 +161,13 @@ public class Q00234_FatesWhisper extends Quest
 				final int itemId = st.getInt("weaponId");
 				if (hasQuestItems(player, itemId))
 				{
-					final int aGradeItemId = Integer.parseInt(event.replace("selectAGrade_", ""));
+					final String aGradeId = event.replace("selectAGrade_", "");
+					if (!StringUtil.isNumeric(aGradeId) || !A_GRADE_WEAPONS.contains(Integer.parseInt(aGradeId)))
+					{
+						return null;
+					}
+					
+					final int aGradeItemId = Integer.parseInt(aGradeId);
 					htmltext = getHtm(player, "31002-12.htm").replace("%weaponname%", ItemData.getInstance().getTemplate(aGradeItemId).getName());
 					takeItems(player, itemId, 1);
 					giveItems(player, aGradeItemId, 1);
@@ -195,7 +219,7 @@ public class Q00234_FatesWhisper extends Quest
 							{
 								htmltext = "31002-05.htm";
 								st.setCond(2, true);
-								takeItems(player, REIRIA_SOUL_ORB, 1);
+								takeItems(player, REIRIA_SOUL_ORB, -1);
 							}
 						}
 						else if (cond == 2)
@@ -223,7 +247,7 @@ public class Q00234_FatesWhisper extends Quest
 							{
 								htmltext = "31002-07.htm";
 								st.setCond(4, true);
-								takeItems(player, INFERNIUM_VARNISH, 1);
+								takeItems(player, INFERNIUM_VARNISH, -1);
 							}
 						}
 						else if (cond == 4)
@@ -236,7 +260,7 @@ public class Q00234_FatesWhisper extends Quest
 							{
 								htmltext = "31002-08.htm";
 								st.setCond(5, true);
-								takeItems(player, REORIN_HAMMER, 1);
+								takeItems(player, REORIN_HAMMER, -1);
 							}
 						}
 						else if ((cond > 4) && (cond < 8))
@@ -247,7 +271,7 @@ public class Q00234_FatesWhisper extends Quest
 						{
 							htmltext = "31002-09.htm";
 							st.setCond(9, true);
-							takeItems(player, REORIN_MOLD, 1);
+							takeItems(player, REORIN_MOLD, -1);
 						}
 						else if (cond == 9)
 						{
@@ -329,7 +353,7 @@ public class Q00234_FatesWhisper extends Quest
 							{
 								htmltext = "30833-03.htm";
 								st.setCond(8, true);
-								takeItems(player, RED_PIPETTE_KNIFE, 1);
+								takeItems(player, RED_PIPETTE_KNIFE, -1);
 								giveItems(player, REORIN_MOLD, 1);
 							}
 						}

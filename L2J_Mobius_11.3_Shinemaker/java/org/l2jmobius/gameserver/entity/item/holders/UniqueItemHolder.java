@@ -17,29 +17,53 @@
 package org.l2jmobius.gameserver.entity.item.holders;
 
 /**
- * A DTO for items; contains item ID, object ID and count.
+ * This class serves as a Data Transfer Object (DTO) for unique items.<br>
+ * It stores the item {@code id}, its specific object {@code id}, and the total count.
  * @author xban1x
  */
 public class UniqueItemHolder extends ItemHolder
 {
 	private final int _objectId;
 	
+	/**
+	 * Creates a new {@code UniqueItemHolder} with a default count of {@code 1}.<br>
+	 * This constructor initializes the item using the provided IDs.
+	 * @param id The unique identifier for the item.
+	 * @param objectId The specific object ID associated with this item.
+	 */
 	public UniqueItemHolder(int id, int objectId)
 	{
 		this(id, objectId, 1);
 	}
 	
+	/**
+	 * Creates a new {@code UniqueItemHolder} instance.<br>
+	 * This constructor initializes the item with a specific ID, object ID, and count.
+	 * @param id The unique identifier for the item.
+	 * @param objectId The specific object ID associated with this item.
+	 * @param count The total quantity of the item.
+	 */
 	public UniqueItemHolder(int id, int objectId, long count)
 	{
 		super(id, count);
 		_objectId = objectId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this item.<br>
+	 * This value is used to distinguish specific instances of an item.
+	 * @return The {@code int} object ID.
+	 */
 	public int getObjectId()
 	{
 		return _objectId;
 	}
 	
+	/**
+	 * Returns a string representation of this {@code UniqueItemHolder}.<br>
+	 * It includes the class name, item ID, object ID, and count.
+	 * @return A formatted string describing the current holder.
+	 */
 	@Override
 	public String toString()
 	{

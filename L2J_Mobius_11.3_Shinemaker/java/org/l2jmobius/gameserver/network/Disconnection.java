@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
- * Handles the disconnection process for a player or client.
+ * This class handles the logic required to disconnect a player or client from the server.<br>
+ * It ensures that all necessary cleanup tasks are performed during the disconnection process.
  * @author NB4L1, Mobius
  */
 public class Disconnection
@@ -42,10 +43,12 @@ public class Disconnection
 	private final Player _player;
 	
 	/**
-	 * Constructs a new Disconnection instance for the given client and player.<br>
-	 * Resolves the client and player references and performs initial cleanup tasks.
-	 * @param client the GameClient to disconnect (can be null if player is provided).
-	 * @param player the Player to disconnect (can be null if client is provided).
+	 * Creates a new {@code Disconnection} instance.<br>
+	 * This constructor links the {@code GameClient} and {@code Player}.<br>
+	 * It stops all active tasks for the player.<br>
+	 * It also clears the references between the client and the player.
+	 * @param client The {@code GameClient} associated with this disconnection.
+	 * @param player The {@code Player} associated with this disconnection.
 	 */
 	private Disconnection(GameClient client, Player player)
 	{
@@ -74,9 +77,10 @@ public class Disconnection
 	}
 	
 	/**
-	 * Creates a Disconnection instance for the given GameClient.
-	 * @param client the GameClient to disconnect.
-	 * @return a new Disconnection instance.
+	 * Creates a new {@code Disconnection} instance for a specific client.<br>
+	 * This method is used to start the disconnection process for a {@code GameClient}.
+	 * @param client The {@code GameClient} that is being disconnected.
+	 * @return A new {@code Disconnection} object.
 	 */
 	public static Disconnection of(GameClient client)
 	{
@@ -84,9 +88,10 @@ public class Disconnection
 	}
 	
 	/**
-	 * Creates a Disconnection instance for the given Player.
-	 * @param player the Player to disconnect.
-	 * @return a new Disconnection instance.
+	 * Creates a new {@code Disconnection} instance for a specific player.<br>
+	 * This method is used when the disconnection logic needs to be initiated based on a {@code Player} object.
+	 * @param player The {@code Player} who is being disconnected.
+	 * @return A new {@code Disconnection} instance associated with the provided {@code Player}.
 	 */
 	public static Disconnection of(Player player)
 	{
@@ -94,10 +99,12 @@ public class Disconnection
 	}
 	
 	/**
-	 * Creates a Disconnection instance for the given GameClient and Player.
-	 * @param client the GameClient to disconnect.
-	 * @param player the Player to disconnect.
-	 * @return a new Disconnection instance.
+	 * Creates a new {@code Disconnection} instance.<br>
+	 * This method links a specific {@code GameClient} and {@code Player}.<br>
+	 * It is used to initialize the disconnection process for both entities.
+	 * @param client The {@code GameClient} associated with the connection.
+	 * @param player The {@code Player} associated with the connection.
+	 * @return A new instance of {@code Disconnection}.
 	 */
 	public static Disconnection of(GameClient client, Player player)
 	{
@@ -105,8 +112,9 @@ public class Disconnection
 	}
 	
 	/**
-	 * Stores the player's data and deletes it if the player is online.<br>
-	 * If an error occurs during the process, a warning is logged.
+	 * Saves the player data and removes them from the game world.<br>
+	 * This method handles the final cleanup for a {@code Player} or {@code GameClient}.<br>
+	 * It logs the logout event to the accounting logger.
 	 */
 	public void storeAndDelete()
 	{
@@ -141,8 +149,9 @@ public class Disconnection
 	}
 	
 	/**
-	 * Stores and deletes the player's data, then closes the connection with the given packet.
-	 * @param packet the ServerPacket to send before closing the connection (can be null).
+	 * Performs the standard cleanup for a disconnection.<br>
+	 * It also closes the {@code GameClient} using the provided {@code ServerPacket}.
+	 * @param packet the {@code ServerPacket} to send during the client closure.
 	 */
 	public void storeAndDeleteWith(ServerPacket packet)
 	{
@@ -155,9 +164,9 @@ public class Disconnection
 	}
 	
 	/**
-	 * Handles the disconnection process based on the player's state.<br>
-	 * If the player can logout immediately, the player's data is stored and deleted.<br>
-	 * Otherwise, the process is scheduled after a delay.
+	 * Handles the logic for a player disconnecting from the server.<br>
+	 * It checks if the {@code Player} is allowed to logout immediately.<br>
+	 * If not, it schedules the cleanup task after a delay.
 	 */
 	public void onDisconnection()
 	{

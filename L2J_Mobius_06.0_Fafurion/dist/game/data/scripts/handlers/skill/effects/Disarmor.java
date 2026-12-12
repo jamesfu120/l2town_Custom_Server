@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Disarm by inventory slot effect implementation. At end of effect, it re-equips that item.
+ * Handles the disarmor effect applied to a specific inventory slot.<br>
+ * It removes the equipped item from the player and automatically re-equips it once the effect expires.
  * @author Nik
  */
 public class Disarmor extends AbstractEffect
@@ -40,6 +41,11 @@ public class Disarmor extends AbstractEffect
 	private final Map<Integer, Integer> _unequippedItems; // PlayerObjId, ItemObjId
 	private final BodyPart _slot;
 	
+	/**
+	 * Creates a new {@code Disarmor} effect instance.<br>
+	 * It initializes the required body part from the provided parameters.
+	 * @param params The {@code StatSet} containing configuration data for the effect.
+	 */
 	public Disarmor(StatSet params)
 	{
 		_unequippedItems = new ConcurrentHashMap<>();
@@ -52,12 +58,29 @@ public class Disarmor extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * It returns {@code true} only if the target is a {@code Player} and the slot is not {@code BodyPart.NONE}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return (_slot != BodyPart.NONE) && effected.isPlayer();
 	}
 	
+	/**
+	 * Handles the continuous application of a disarmor effect.<br>
+	 * This method removes an item from the player's body slot and blocks that slot.<br>
+	 * It also sends inventory updates and system messages to the affected player.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The specific item involved in the effect.
+	 */
 	@Override
 	public void continuousInstant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -99,6 +122,14 @@ public class Disarmor extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It re-equips the disarmed item for the player if it still exists in their inventory.<br>
+	 * The method ensures that only players are affected by this logic.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill used to trigger the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

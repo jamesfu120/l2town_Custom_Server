@@ -24,15 +24,8 @@ import org.l2jmobius.commons.network.buffer.ReadBuffer;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 
 /**
- * Stateful XOR cipher used by the game protocol.<br>
- * Uses a 16-byte session key and advances a rolling offset stored in key bytes [8..11].
- * <ul>
- * <li>{@link #setKey(byte[])} seeds inbound and outbound keys.</li>
- * <li>First {@link #encrypt(WriteBuffer, int, int)} call only enables the cipher.</li>
- * <li>{@link #decrypt(ReadBuffer, int, int)} mirrors encryption with running XOR.</li>
- * </ul>
- * <br>
- * The key bytes are mirrored in {@code _inKeyMasked} / {@code _outKeyMasked} as pre-zero-extended {@code int}s so the hot encrypt / decrypt loops avoid the byte->int sign-extend per byte. The masked mirror of bytes [8..11] is refreshed by {@link #advanceOffset} after every call.
+ * This class provides a stateful XOR cipher used for securing the game protocol.<br>
+ * It manages session keys and maintains a rolling offset to encrypt and decrypt network buffers. The {@code Encryption} class ensures efficient processing by using pre-extended integer masks for key operations.
  * @author BazookaRpm, Mobius
  */
 public class Encryption
@@ -60,10 +53,10 @@ public class Encryption
 	private boolean _isEnabled;
 	
 	/**
-	 * Copies the provided 16-byte key into inbound and outbound key buffers.<br>
-	 * Fails fast if the input is null or shorter than 16 bytes.
-	 * @param key
-	 * @throws IllegalArgumentException if key is null or key.length &lt; 16.
+	 * Sets the session keys for encryption and decryption.<br>
+	 * This method initializes both the inbound and outbound keys.<br>
+	 * The provided {@code byte[]} must be at least 16 bytes long.
+	 * @param key The byte array containing the encryption key.
 	 */
 	public void setKey(byte[] key)
 	{
@@ -83,11 +76,12 @@ public class Encryption
 	}
 	
 	/**
-	 * Encrypts in place using running XOR and advances the outbound key offset.<br>
-	 * The first call only enables the cipher.
-	 * @param data
-	 * @param offset
-	 * @param size
+	 * Encrypts a portion of the provided buffer using an XOR cipher.<br>
+	 * This method updates the internal state and advances the rolling offset.<br>
+	 * If the cipher is not yet enabled, this call will only enable it.
+	 * @param data The {@code WriteBuffer} containing the data to be encrypted.
+	 * @param offset The starting position in the buffer.
+	 * @param size The number of bytes to process.
 	 */
 	public void encrypt(WriteBuffer data, int offset, int size)
 	{
@@ -115,10 +109,12 @@ public class Encryption
 	}
 	
 	/**
-	 * Decrypts in place using running XOR and advances the inbound key offset.
-	 * @param data
-	 * @param offset
-	 * @param size
+	 * Decrypts a portion of the data in the provided buffer.<br>
+	 * This method uses an XOR cipher to reverse encryption.<br>
+	 * It updates the internal rolling offset after processing.
+	 * @param data The {@code ReadBuffer} containing the encrypted data.
+	 * @param offset The starting position in the buffer.
+	 * @param size The number of bytes to decrypt.
 	 */
 	public void decrypt(ReadBuffer data, int offset, int size)
 	{
@@ -144,6 +140,14 @@ public class Encryption
 		advanceOffset(_inKey, _inKeyMasked, size);
 	}
 	
+	/**
+	 * Updates the rolling offset used for encryption.<br>
+	 * This method increments the value stored in {@code key} at index {@code OFFSET_INDEX}.<br>
+	 * It also synchronizes the updated values with the {@code keyMasked} array.
+	 * @param key The byte array containing the session key.
+	 * @param keyMasked The masked integer array used for fast encryption operations.
+	 * @param size The number of bytes to add to the current offset.
+	 */
 	private static void advanceOffset(byte[] key, int[] keyMasked, int size)
 	{
 		// Advance rolling offset at key[8..11] by size (little-endian int).

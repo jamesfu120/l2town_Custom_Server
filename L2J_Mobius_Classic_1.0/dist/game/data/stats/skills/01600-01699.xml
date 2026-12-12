@@ -17,7 +17,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>148</mpConsume>
+		<mpConsume>118</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -51,20 +52,20 @@
 		<!-- Attempt to fish at the dock. Put on a fishing rod and bait. -->
 		<icon>icon.skill1312</icon>
 		<operateType>A1</operateType>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 	</skill>
 	<skill id="1602" toLevel="13" name="Reeling">
 		<!-- Loosen the fishing line when the fish is struggling. -->
 		<icon>icon.skill1314</icon>
 		<operateType>A1</operateType>
-		<mpConsume>2</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="1603" toLevel="13" name="Pumping">
 		<!-- Tighten the fishing line when the fish is tired. -->
 		<icon>icon.skill1313</icon>
 		<operateType>A1</operateType>
-		<mpConsume>2</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="1604" toLevel="13" name="Fishing Expertise">

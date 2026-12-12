@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.chat.commands.admin;
 
@@ -37,8 +41,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles all siege commands.
- * @author Zoey76
+ * This class handles all administrative siege commands.<br>
+ * It provides functionality for managing {@code Castle} and {@code SiegableHall} mechanics.
+ * @author Zoey76, Skache
  */
 public class AdminSiege implements IAdminCommandHandler
 {
@@ -52,7 +57,7 @@ public class AdminSiege implements IAdminCommandHandler
 		"admin_list_siege_clans",
 		"admin_clear_siege_list",
 		"admin_move_defenders",
-		"admin_spawn_doors",
+		"admin_restore_doors",
 		"admin_endsiege",
 		"admin_startsiege",
 		"admin_setsiegetime",
@@ -68,6 +73,14 @@ public class AdminSiege implements IAdminCommandHandler
 		"admin_clanhallteleportself"
 	};
 	
+	/**
+	 * Processes administrative siege and clan hall commands.<br>
+	 * Parses the {@code commandValue} to execute specific actions like managing castles or halls.<br>
+	 * Validates targets and parameters before applying changes.
+	 * @param commandValue The raw command string entered by the administrator.
+	 * @param activeChar The {@code Player} object who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String commandValue, Player activeChar)
 	{
@@ -92,6 +105,12 @@ public class AdminSiege implements IAdminCommandHandler
 				if (StringUtil.isNumeric(val))
 				{
 					clanhall = ClanHallTable.getInstance().getClanHallById(Integer.parseInt(val));
+					if (clanhall == null)
+					{
+						activeChar.sendSysMessage("Clan hall " + val + " does not exist.");
+						return false;
+					}
+					
 					Clan clan = null;
 					switch (command)
 					{
@@ -194,10 +213,21 @@ public class AdminSiege implements IAdminCommandHandler
 						}
 					}
 				}
+				else
+				{
+					activeChar.sendSysMessage("Usage: //clanhall <clanHallId>");
+				}
 			}
 			else
 			{
 				castle = CastleManager.getInstance().getCastle(val);
+				if (castle == null)
+				{
+					activeChar.sendSysMessage("Castle " + val + " does not exist.");
+					showCastleSelectPage(activeChar);
+					return false;
+				}
+				
 				switch (command)
 				{
 					case "admin_add_attacker":
@@ -293,9 +323,22 @@ public class AdminSiege implements IAdminCommandHandler
 							final Calendar calendar = Calendar.getInstance();
 							calendar.setTimeInMillis(castle.getSiegeDate().getTimeInMillis());
 							val = st.nextToken();
+							if (!st.hasMoreTokens())
+							{
+								activeChar.sendSysMessage("Usage: //setsiegetime castle <month|day|hour|min> value");
+								return false;
+							}
+							
+							final String amount = st.nextToken();
+							if (!StringUtil.isInteger(amount))
+							{
+								activeChar.sendSysMessage("Usage: //setsiegetime castle <month|day|hour|min> value");
+								return false;
+							}
+							
 							if ("month".equals(val))
 							{
-								final int month = calendar.get(Calendar.MONTH) + Integer.parseInt(st.nextToken());
+								final int month = calendar.get(Calendar.MONTH) + Integer.parseInt(amount);
 								if ((calendar.getActualMinimum(Calendar.MONTH) > month) || (calendar.getActualMaximum(Calendar.MONTH) < month))
 								{
 									activeChar.sendSysMessage("Unable to change Siege Date - Incorrect month value only " + calendar.getActualMinimum(Calendar.MONTH) + "-" + calendar.getActualMaximum(Calendar.MONTH) + " is accepted!");
@@ -306,7 +349,7 @@ public class AdminSiege implements IAdminCommandHandler
 							}
 							else if ("day".equals(val))
 							{
-								final int day = Integer.parseInt(st.nextToken());
+								final int day = Integer.parseInt(amount);
 								if ((calendar.getActualMinimum(Calendar.DAY_OF_MONTH) > day) || (calendar.getActualMaximum(Calendar.DAY_OF_MONTH) < day))
 								{
 									activeChar.sendSysMessage("Unable to change Siege Date - Incorrect day value only " + calendar.getActualMinimum(Calendar.DAY_OF_MONTH) + "-" + calendar.getActualMaximum(Calendar.DAY_OF_MONTH) + " is accepted!");
@@ -317,7 +360,7 @@ public class AdminSiege implements IAdminCommandHandler
 							}
 							else if ("hour".equals(val))
 							{
-								final int hour = Integer.parseInt(st.nextToken());
+								final int hour = Integer.parseInt(amount);
 								if ((calendar.getActualMinimum(Calendar.HOUR_OF_DAY) > hour) || (calendar.getActualMaximum(Calendar.HOUR_OF_DAY) < hour))
 								{
 									activeChar.sendSysMessage("Unable to change Siege Date - Incorrect hour value only " + calendar.getActualMinimum(Calendar.HOUR_OF_DAY) + "-" + calendar.getActualMaximum(Calendar.HOUR_OF_DAY) + " is accepted!");
@@ -328,7 +371,7 @@ public class AdminSiege implements IAdminCommandHandler
 							}
 							else if ("min".equals(val))
 							{
-								final int min = Integer.parseInt(st.nextToken());
+								final int min = Integer.parseInt(amount);
 								if ((calendar.getActualMinimum(Calendar.MINUTE) > min) || (calendar.getActualMaximum(Calendar.MINUTE) < min))
 								{
 									activeChar.sendSysMessage("Unable to change Siege Date - Incorrect minute value only " + calendar.getActualMinimum(Calendar.MINUTE) + "-" + calendar.getActualMaximum(Calendar.MINUTE) + " is accepted!");
@@ -336,6 +379,11 @@ public class AdminSiege implements IAdminCommandHandler
 								}
 								
 								calendar.set(Calendar.MINUTE, min);
+							}
+							else
+							{
+								activeChar.sendSysMessage("Usage: //setsiegetime castle <month|day|hour|min> value");
+								return false;
 							}
 							
 							if (calendar.getTimeInMillis() < currentTime)
@@ -353,9 +401,9 @@ public class AdminSiege implements IAdminCommandHandler
 						showSiegeTimePage(activeChar, castle);
 						break;
 					}
-					case "admin_spawn_doors":
+					case "admin_restore_doors":
 					{
-						castle.spawnDoor();
+						castle.restoreDoors();
 						break;
 					}
 					case "admin_startsiege":
@@ -380,8 +428,10 @@ public class AdminSiege implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Show castle select page.
-	 * @param player the player
+	 * Displays the castle selection page to the administrator.<br>
+	 * This method generates an {@code NpcHtmlMessage} containing lists of castles, siegable halls, and clan halls.<br>
+	 * It sends the populated HTML packet to the specified player.
+	 * @param player The {@code Player} who will receive the selection page.
 	 */
 	private void showCastleSelectPage(Player player)
 	{
@@ -394,7 +444,7 @@ public class AdminSiege implements IAdminCommandHandler
 			if (castle != null)
 			{
 				final String name = castle.getName();
-				cList.append("<td fixwidth=90><a action=\"bypass -h admin_siege " + name + "\">" + name + "</a></td>");
+				cList.append("<td fixwidth=90><a action=\"bypass admin_siege " + name + "\">" + name + "</a></td>");
 				i++;
 			}
 			
@@ -412,7 +462,7 @@ public class AdminSiege implements IAdminCommandHandler
 		{
 			if (hall != null)
 			{
-				cList.append("<td fixwidth=90><a action=\"bypass -h admin_chsiege_siegablehall " + hall.getId() + "\">" + hall.getName() + "</a></td>");
+				cList.append("<td fixwidth=90><a action=\"bypass admin_chsiege_siegablehall " + hall.getId() + "\">" + hall.getName() + "</a></td>");
 				i++;
 			}
 			
@@ -430,7 +480,7 @@ public class AdminSiege implements IAdminCommandHandler
 		{
 			if (clanhall != null)
 			{
-				cList.append("<td fixwidth=134><a action=\"bypass -h admin_clanhall " + clanhall.getId() + "\">" + clanhall.getName() + "</a></td>");
+				cList.append("<td fixwidth=134><a action=\"bypass admin_clanhall " + clanhall.getId() + "\">" + clanhall.getName() + "</a></td>");
 				i++;
 			}
 			
@@ -448,7 +498,7 @@ public class AdminSiege implements IAdminCommandHandler
 		{
 			if (clanhall != null)
 			{
-				cList.append("<td fixwidth=134><a action=\"bypass -h admin_clanhall " + clanhall.getId() + "\">" + clanhall.getName() + "</a></td>");
+				cList.append("<td fixwidth=134><a action=\"bypass admin_clanhall " + clanhall.getId() + "\">" + clanhall.getName() + "</a></td>");
 				i++;
 			}
 			
@@ -464,9 +514,10 @@ public class AdminSiege implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Show the siege page.
-	 * @param player the player
-	 * @param castleName the castle name
+	 * Displays the siege information page to a specific player.<br>
+	 * It sends an HTML message containing the name of the selected castle.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param castleName The name of the castle to display on the page.
 	 */
 	private void showSiegePage(Player player, String castleName)
 	{
@@ -477,9 +528,11 @@ public class AdminSiege implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Show the siege time page.
-	 * @param player the player
-	 * @param castle the castle
+	 * Displays the siege time information page to a specific player.<br>
+	 * This method sends an {@code NpcHtmlMessage} containing the castle name and dates.<br>
+	 * It calculates the next Saturday and Sunday dates for display purposes.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param castle The {@code Castle} object used to retrieve siege data.
 	 */
 	private void showSiegeTimePage(Player player, Castle castle)
 	{
@@ -524,9 +577,11 @@ public class AdminSiege implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Show the clan hall page.
-	 * @param player the player
-	 * @param clanhall the clan hall
+	 * Displays the clan hall information page to a specific player.<br>
+	 * This method sends an {@code NpcHtmlMessage} containing details about the {@code ClanHall}.<br>
+	 * It replaces placeholders with the hall name, ID, and owner name.
+	 * @param player The {@code Player} who will view the page.
+	 * @param clanhall The {@code ClanHall} object to display information for.
 	 */
 	private void showClanHallPage(Player player, ClanHall clanhall)
 	{
@@ -540,9 +595,11 @@ public class AdminSiege implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Show the siegable hall page.
-	 * @param player the player
-	 * @param hall the siegable hall
+	 * Displays the admin page for a specific {@code SiegableHall}.<br>
+	 * This method sends an HTML message to the player containing hall details.<br>
+	 * It replaces placeholders with the hall ID, name, and owner information.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param hall The {@code SiegableHall} object containing the data to display.
 	 */
 	private void showSiegableHallPage(Player player, SiegableHall hall)
 	{
@@ -563,6 +620,11 @@ public class AdminSiege implements IAdminCommandHandler
 		player.sendPacket(msg);
 	}
 	
+	/**
+	 * Retrieves the list of available admin siege commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing all valid commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

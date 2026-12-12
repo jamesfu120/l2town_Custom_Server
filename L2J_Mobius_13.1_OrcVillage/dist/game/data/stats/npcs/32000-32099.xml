@@ -3102,7 +3102,7 @@
 			<height normal="15" />
 		</collision>
 	</npc>
-	<npc id="32092" level="70" type="VillageMaster" name="Alder" title="Warehouse Chief">
+	<npc id="32092" level="70" type="Folk" name="Alder" title="Warehouse Chief">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="93" />
@@ -3143,7 +3143,7 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
-	<npc id="32093" level="70" type="VillageMaster" name="Bolin" title="Head Blacksmith">
+	<npc id="32093" level="70" type="Folk" name="Bolin" title="Head Blacksmith">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="165" />
@@ -3185,7 +3185,7 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="32094" level="70" type="VillageMaster" name="Schule" title="Grand Master">
+	<npc id="32094" level="70" type="Folk" name="Schule" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="157" />
@@ -3227,7 +3227,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="32095" level="70" type="VillageMaster" name="Marie" title="High Priestess">
+	<npc id="32095" level="70" type="Folk" name="Marie" title="High Priestess">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -3269,7 +3269,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="32096" level="70" type="VillageMaster" name="Helminter" title="Grand Master">
+	<npc id="32096" level="70" type="Folk" name="Helminter" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="103" />
@@ -3311,7 +3311,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32097" level="70" type="VillageMaster" name="Finker" title="High Prefect">
+	<npc id="32097" level="70" type="Folk" name="Finker" title="High Prefect">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="156" />
@@ -3352,7 +3352,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32098" level="70" type="VillageMaster" name="Celes" title="Grand Magister">
+	<npc id="32098" level="70" type="Folk" name="Celes" title="Grand Magister">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />

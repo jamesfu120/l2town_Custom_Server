@@ -25,8 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10831_UnbelievableSight.Q10831_UnbelievableSight;
@@ -34,7 +34,7 @@ import quests.Q10831_UnbelievableSight.Q10831_UnbelievableSight;
 /**
  * Memories of the Wind (931)
  * @URL https://l2wiki.com/Memories_of_the_Wind
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00931_MemoriesOfTheWind extends Quest
 {
@@ -108,6 +108,11 @@ public class Q00931_MemoriesOfTheWind extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if (player.getFactionLevel(Faction.UNWORLDLY_VISITORS) >= 3)
 				{
@@ -131,12 +136,22 @@ public class Q00931_MemoriesOfTheWind extends Quest
 			}
 			case "34055-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34055-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
@@ -148,7 +163,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 				{
 					case 4:
 					{
-						if ((getQuestItemsCount(player, MEMORIES_OF_THE_WIND) == 12) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MEMORIES_OF_THE_WIND) >= 12) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -165,7 +180,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 							
 							addExpAndSp(player, 22_221_427_950L, 22_221_360);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -176,7 +191,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 					}
 					case 5:
 					{
-						if ((getQuestItemsCount(player, MEMORIES_OF_THE_WIND) == 24) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MEMORIES_OF_THE_WIND) >= 24) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -193,7 +208,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 							
 							addExpAndSp(player, 44_442_855_900L, 44_442_720);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -260,7 +275,7 @@ public class Q00931_MemoriesOfTheWind extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

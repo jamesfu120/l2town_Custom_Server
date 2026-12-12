@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeItemMakeInfo;
 
 /**
+ * Handles a request from the client to craft an item using a recipe.<br>
+ * This packet triggers the creation of an item for the player based on the provided {@code RecipeManager} data.
  * @author Nik
  */
 public class RequestRecipeItemMakeSelf extends ClientPacket
@@ -118,7 +120,7 @@ public class RequestRecipeItemMakeSelf extends ClientPacket
 			return;
 		}
 		
-		if (!player.hasRecipeList(recipe.getId()))
+		if (!player.getRecipeBook().has(recipe.getId()))
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " sent a false recipe id.", GeneralConfig.DEFAULT_PUNISH);
 			return;
@@ -131,7 +133,9 @@ public class RequestRecipeItemMakeSelf extends ClientPacket
 		}
 		
 		// Check if all offerings are legit.
-		if ((_offeredItems != null) && (recipe.getMaxOffering() > 0) && (recipe.getMaxOfferingBonus() > 0))
+		final long maxOffering = recipe.getMaxOffering();
+		final double maxOfferingBonus = recipe.getMaxOfferingBonus();
+		if ((_offeredItems != null) && (maxOffering > 0) && (maxOfferingBonus > 0))
 		{
 			for (ItemHolder offer : _offeredItems)
 			{
@@ -153,7 +157,7 @@ public class RequestRecipeItemMakeSelf extends ClientPacket
 		
 		// Take offerings to increase chance
 		double offeringBonus = 0;
-		if ((_offeredItems != null) && (recipe.getMaxOffering() > 0) && (recipe.getMaxOfferingBonus() > 0))
+		if ((_offeredItems != null) && (maxOffering > 0) && (maxOfferingBonus > 0))
 		{
 			long offeredAdenaWorth = 0;
 			for (ItemHolder offer : _offeredItems)
@@ -165,7 +169,7 @@ public class RequestRecipeItemMakeSelf extends ClientPacket
 				}
 			}
 			
-			offeringBonus = Math.min((offeredAdenaWorth / recipe.getMaxOffering()) * recipe.getMaxOfferingBonus(), recipe.getMaxOfferingBonus());
+			offeringBonus = Math.min((offeredAdenaWorth / maxOffering) * maxOfferingBonus, maxOfferingBonus);
 		}
 		
 		final PlayerStat stat = player.getStat();
@@ -187,7 +191,7 @@ public class RequestRecipeItemMakeSelf extends ClientPacket
 		recipe.doCraft(player, player, success, craftingCritical, true);
 		
 		// Send craft window. Must be sent after crafting so it properly counts the items.
-		player.sendPacket(new RecipeItemMakeInfo(recipe.getId(), player, success, recipe.getMaxOffering()));
+		player.sendPacket(new RecipeItemMakeInfo(recipe.getId(), player, success, maxOffering));
 		player.setCrafting(false);
 	}
 }

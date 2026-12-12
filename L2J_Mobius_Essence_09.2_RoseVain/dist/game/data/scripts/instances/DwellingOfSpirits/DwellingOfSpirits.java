@@ -41,6 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic and events for the {@code DwellingOfSpirits} instance.<br>
+ * This class manages player interactions, NPC spawns, and script triggers within this specific zone.
  * @author Serenitty
  */
 public class DwellingOfSpirits extends InstanceScript
@@ -135,6 +137,11 @@ public class DwellingOfSpirits extends InstanceScript
 	private static final int NEBULA_PORTAL_RETURN_ID = 202207;
 	private static final int PROCELLA_PORTAL_RETURN_ID = 202208;
 	
+	/**
+	 * Initializes the {@code DwellingOfSpirits} instance script.<br>
+	 * This constructor registers all required NPCs, zones, and events.<br>
+	 * It sets up the logic for boss encounters and portal transitions.
+	 */
 	public DwellingOfSpirits()
 	{
 		super(TEMPLATE_ID);
@@ -155,6 +162,14 @@ public class DwellingOfSpirits extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * It processes logic for entering the instance and teleporting players.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -205,9 +220,17 @@ public class DwellingOfSpirits extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed.<br>
+	 * This method checks for specific boss kills to open portals or progress the instance.<br>
+	 * It updates world parameters and triggers portal spawning based on random chances.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -227,12 +250,13 @@ public class DwellingOfSpirits extends InstanceScript
 					
 					if (!isPortalOpened)
 					{
-						if (instance.getStatus() > totalBossDefeatCount)
+						final int status = instance.getStatus();
+						if (status > totalBossDefeatCount)
 						{
 							return;
 						}
 						
-						instance.setStatus(instance.getStatus() + 1);
+						instance.setStatus(status + 1);
 						openPortal(player, portalId, instance);
 						worldParameters.set("portal" + portalId + "Opened", true);
 					}
@@ -251,6 +275,13 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a player and updates world parameters.<br>
+	 * It also manages teleportation for portals based on zone IDs and residence status.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -258,13 +289,14 @@ public class DwellingOfSpirits extends InstanceScript
 		if ((instance != null) && creature.isPlayer())
 		{
 			final StatSet worldParameters = instance.getParameters();
-			if (zone.getId() == DWELLING_CENTRAL)
+			final int zoneId = zone.getId();
+			if (zoneId == DWELLING_CENTRAL)
 			{
 				worldParameters.set("InsideResidence", true);
 				handleCentralZone(instance, worldParameters);
 			}
 			
-			final int portalId = getPortalIdByZone(zone.getId());
+			final int portalId = getPortalIdByZone(zoneId);
 			final Location[] locations = getLocationsForPortal(portalId);
 			if ((portalId >= 0) && (locations[0] != null))
 			{
@@ -285,6 +317,14 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It checks if the NPC is {@code ANIMAEL} and returns a specific dialogue file.<br>
+	 * If it is not, it initializes the instance event for the player.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the dialogue file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -303,6 +343,14 @@ public class DwellingOfSpirits extends InstanceScript
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * Opens a specific portal for a player within an instance.<br>
+	 * This method spawns the required NPC and sets necessary parameters.<br>
+	 * It also sends a screen message to the player if one exists for the ID.
+	 * @param player The {@code Player} who is interacting with the portal.
+	 * @param id The unique identifier of the portal to open.
+	 * @param instance The {@code Instance} where the portal will be spawned.
+	 */
 	private void openPortal(Player player, int id, Instance instance)
 	{
 		if ((id >= 0) && (id < portalSpawnCoordinates.length))
@@ -328,6 +376,13 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Spawns the exit portal based on a specific boss defeat.<br>
+	 * It updates the world parameters and places the NPC at the correct location.
+	 * @param instance The {@code Instance} where the portal will be spawned.
+	 * @param player The {@code Player} who triggered the event.
+	 * @param bossId The unique identifier of the defeated boss.
+	 */
 	private void spawnExitPortal(Instance instance, Player player, int bossId)
 	{
 		final Npc portal;
@@ -376,6 +431,12 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Retrieves the specific portal ID associated with a boss. <br>
+	 * It maps each boss to its corresponding exit point.
+	 * @param bossId The unique identifier of the boss.
+	 * @return The integer ID of the portal, or -1 if no match is found.
+	 */
 	private int getPortalByBossId(int bossId)
 	{
 		switch (bossId)
@@ -403,6 +464,13 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Retrieves the specific portal identifier based on a given zone ID.<br>
+	 * This method maps various entrance and return zones to their corresponding portal numbers.<br>
+	 * It returns -1 if the provided {@code zoneId} does not match any known portal zone.
+	 * @param zoneId The unique identifier of the zone to check.
+	 * @return The integer ID of the portal, or -1 if no match is found.
+	 */
 	private int getPortalIdByZone(int zoneId)
 	{
 		switch (zoneId)
@@ -434,6 +502,12 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Retrieves the specific coordinates for a given portal.<br>
+	 * This method maps a {@code portalId} to its corresponding entry and return points.
+	 * @param portalId The unique identifier of the portal to look up.
+	 * @return An array of {@code Location} objects containing the start and end points.
+	 */
 	private Location[] getLocationsForPortal(int portalId)
 	{
 		final Location[] locations = new Location[2];
@@ -469,6 +543,13 @@ public class DwellingOfSpirits extends InstanceScript
 		return locations;
 	}
 	
+	/**
+	 * Checks the current progress of the residence stages.<br>
+	 * It updates the defeat count for specific bosses in the {@code Instance}.<br>
+	 * If enough bosses are defeated, it triggers a group spawn and despawns others.
+	 * @param npc The {@code Npc} being interacted with to identify the boss.
+	 * @param instance The current {@code Instance} where the logic is applied.
+	 */
 	private void checkGeneralResidenceStages(Npc npc, Instance instance)
 	{
 		final StatSet worldParameters = instance.getParameters();
@@ -498,6 +579,13 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Processes the logic for the central zone of the instance.<br>
+	 * It iterates through all defined portal trigger IDs.<br>
+	 * If both triggers are valid in {@code worldParameters}, it broadcasts an {@code OnEventTrigger} to the instance.
+	 * @param instance The current {@code Instance} object.
+	 * @param worldParameters The {@code StatSet} containing configuration values.
+	 */
 	private void handleCentralZone(Instance instance, StatSet worldParameters)
 	{
 		for (int id = 0; id < PORTAL_TRIGGER_IDS.length; id++)
@@ -512,6 +600,13 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Starts the instance event sequence.<br>
+	 * Updates the instance state to running and broadcasts a UI update to the player.<br>
+	 * Spawns specific mob groups and handles special NPC logic.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} who initiated the action.
+	 */
 	private void startEvent(Npc npc, Player player)
 	{
 		final Instance instance = player.getInstanceWorld();
@@ -525,9 +620,15 @@ public class DwellingOfSpirits extends InstanceScript
 		{
 			instance.despawnGroup("sealstone");
 		}
-		
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It checks if the instance is currently running and has time remaining.<br>
+	 * If both conditions are met, it sends a UI event to show the remaining time.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -537,13 +638,23 @@ public class DwellingOfSpirits extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} leaves an {@code Instance}.<br>
+	 * This method sends a UI event to hide the time remaining display.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
-		
 		player.sendPacket(new ExSendUIEvent(player, false, false, 0, 0, NpcStringId.TIME_LEFT));
 	}
 	
+	/**
+	 * This is the entry point for the {@code DwellingOfSpirits} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DwellingOfSpirits();

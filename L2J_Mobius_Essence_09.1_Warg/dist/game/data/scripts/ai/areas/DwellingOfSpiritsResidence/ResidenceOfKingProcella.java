@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * Defines the AI behavior and logic for the {@code ResidenceOfKingProcella} area.<br>
+ * This script handles specific interactions and NPC behaviors within this instance zone.
  * @author RobikBobik, Mobius
  */
 public class ResidenceOfKingProcella extends Script
@@ -47,26 +49,26 @@ public class ResidenceOfKingProcella extends Script
 	// Misc
 	private static final int STORM_MAX_COUNT = 16;
 	
+	/**
+	 * Initializes the {@code ResidenceOfKingProcella} script.<br>
+	 * This constructor registers specific NPC IDs for spawning and killing.<br>
+	 * It sets up the required entities for the area.
+	 */
 	public ResidenceOfKingProcella()
 	{
 		addKillId(PROCELLA, PROCELLA_GUARDIAN_1, PROCELLA_GUARDIAN_2, PROCELLA_GUARDIAN_3);
 		addSpawnId(PROCELLA);
 	}
 	
+	/**
+	 * Handles specific timer events for the Residence of King Procella.<br>
+	 * This method manages minion spawning, storm mechanics, and NPC behavior logic.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance associated with the action.
+	 */
 	@Override
-	public void onSpawn(Npc npc)
-	{
-		final Instance world = npc.getInstanceWorld();
-		if (world != null)
-		{
-			startQuestTimer("SPAWN_MINION", 300000 + getRandom(-15000, 15000), npc, null);
-			startQuestTimer("SPAWN_STORM", 5000, npc, null);
-			world.setParameter("stormCount", 0);
-		}
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -75,10 +77,11 @@ public class ResidenceOfKingProcella extends Script
 				final Instance world = npc.getInstanceWorld();
 				if ((world != null) && (npc.getId() == PROCELLA))
 				{
-					world.setParameter("minion1", addSpawn(PROCELLA_GUARDIAN_1, 212663, 179421, -15486, 31011, true, 0, true, npc.getInstanceId()));
-					world.setParameter("minion2", addSpawn(PROCELLA_GUARDIAN_2, 213258, 179822, -15486, 12001, true, 0, true, npc.getInstanceId()));
-					world.setParameter("minion3", addSpawn(PROCELLA_GUARDIAN_3, 212558, 179974, -15486, 12311, true, 0, true, npc.getInstanceId()));
-					startQuestTimer("HIDE_PROCELLA", 1000, world.getNpc(PROCELLA), null);
+					final int npcId = npc.getInstanceId();
+					world.setParameter("minion1", addSpawn(PROCELLA_GUARDIAN_1, 212663, 179421, -15486, 31011, true, 0, true, npcId));
+					world.setParameter("minion2", addSpawn(PROCELLA_GUARDIAN_2, 213258, 179822, -15486, 12001, true, 0, true, npcId));
+					world.setParameter("minion3", addSpawn(PROCELLA_GUARDIAN_3, 212558, 179974, -15486, 12311, true, 0, true, npcId));
+					startScriptTimer("HIDE_PROCELLA", 1000, world.getNpc(PROCELLA));
 				}
 				break;
 			}
@@ -87,12 +90,13 @@ public class ResidenceOfKingProcella extends Script
 				final Instance world = npc.getInstanceWorld();
 				if ((world != null) && (world.getParameters().getInt("stormCount", 0) < STORM_MAX_COUNT))
 				{
-					world.getNpc(PROCELLA).doCast(HURRICANE_SUMMON.getSkill());
-					final Npc procellaStorm = addSpawn(PROCELLA_STORM, world.getNpc(PROCELLA).getX() + getRandom(-500, 500), world.getNpc(PROCELLA).getY() + getRandom(-500, 500), world.getNpc(PROCELLA).getZ(), 31011, true, 0, true, npc.getInstanceId());
+					final Npc procellaNpc = world.getNpc(PROCELLA);
+					procellaNpc.doCast(HURRICANE_SUMMON.getSkill());
+					final Npc procellaStorm = addSpawn(PROCELLA_STORM, procellaNpc.getX() + getRandom(-500, 500), procellaNpc.getY() + getRandom(-500, 500), procellaNpc.getZ(), 31011, true, 0, true, npc.getInstanceId());
 					procellaStorm.setRandomWalking(true);
 					world.getParameters().increaseInt("stormCount", 1);
-					startQuestTimer("SPAWN_STORM", 60000, world.getNpc(PROCELLA), null);
-					startQuestTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", 100, procellaStorm, player);
+					startScriptTimer("SPAWN_STORM", 60000, procellaNpc);
+					startScriptTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", 100, procellaStorm, player);
 				}
 				break;
 			}
@@ -101,14 +105,15 @@ public class ResidenceOfKingProcella extends Script
 				final Instance world = npc.getInstanceWorld();
 				if (world != null)
 				{
-					if (world.getNpc(PROCELLA).isInvisible())
+					final Npc procellaNpc = world.getNpc(PROCELLA);
+					if (procellaNpc.isInvisible())
 					{
-						world.getNpc(PROCELLA).setInvisible(false);
+						procellaNpc.setInvisible(false);
 					}
 					else
 					{
-						world.getNpc(PROCELLA).setInvisible(true);
-						startQuestTimer("SPAWN_MINION", 300000 + getRandom(-15000, 15000), world.getNpc(PROCELLA), player);
+						procellaNpc.setInvisible(true);
+						startScriptTimer("SPAWN_MINION", 300000 + getRandom(-15000, 15000), procellaNpc, player);
 					}
 				}
 				break;
@@ -130,7 +135,7 @@ public class ResidenceOfKingProcella extends Script
 							if (plr.getAffectedSkillLevel(HURRICANE_BOLT) == 1)
 							{
 								npc.abortCast();
-								startQuestTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", 100, npc, player);
+								startScriptTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", 100, npc, player);
 							}
 							else
 							{
@@ -141,20 +146,43 @@ public class ResidenceOfKingProcella extends Script
 							}
 						}
 						
-						startQuestTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", 100, npc, player);
+						startScriptTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", 100, npc, player);
 					}
 					else
 					{
-						startQuestTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", 100, npc, player);
+						startScriptTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", 100, npc, player);
 					}
 				}
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes quest timers and sets the initial storm count.<br>
+	 * The logic only executes if the world instance is not {@code null}.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
+		{
+			startScriptTimer("SPAWN_MINION", 300000 + getRandom(-15000, 15000), npc);
+			startScriptTimer("SPAWN_STORM", 5000, npc);
+			world.setParameter("stormCount", 0);
+		}
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages quest timers and spawn conditions based on the specific NPC.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -166,16 +194,21 @@ public class ResidenceOfKingProcella extends Script
 		
 		if (npc.getId() == PROCELLA)
 		{
-			cancelQuestTimer("SPAWN_MINION", npc, player);
-			cancelQuestTimer("SPAWN_STORM", npc, player);
-			cancelQuestTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", npc, player);
+			cancelScriptTimer("SPAWN_MINION", npc, player);
+			cancelScriptTimer("SPAWN_STORM", npc, player);
+			cancelScriptTimer("CHECK_CHAR_INSIDE_RADIUS_NPC", npc, player);
 		}
 		else if ((world.getParameters().getObject("minion1", Npc.class).isDead()) && (world.getParameters().getObject("minion2", Npc.class).isDead()) && (world.getParameters().getObject("minion3", Npc.class).isDead()))
 		{
-			startQuestTimer("HIDE_PROCELLA", 1000, world.getNpc(PROCELLA), null);
+			startScriptTimer("HIDE_PROCELLA", 1000, world.getNpc(PROCELLA));
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ResidenceOfKingProcella} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ResidenceOfKingProcella();

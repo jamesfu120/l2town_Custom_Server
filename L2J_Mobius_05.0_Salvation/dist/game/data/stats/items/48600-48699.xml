@@ -9,6 +9,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39231" level="1" /> <!-- Master Fisherman's Blessing - 1-hr -->
 		</skills>
@@ -22,6 +23,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39231" level="2" /> <!-- Master Fisherman's Blessing - 2-hr -->
 		</skills>
@@ -35,6 +37,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39231" level="3" /> <!-- Master Fisherman's Blessing - 4-hr -->
 		</skills>
@@ -48,6 +51,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39231" level="4" /> <!-- Master Fisherman's Blessing - 8-hr -->
 		</skills>

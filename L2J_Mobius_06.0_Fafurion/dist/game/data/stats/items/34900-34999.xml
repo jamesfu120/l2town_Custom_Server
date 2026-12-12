@@ -458,13 +458,10 @@
 		<conditions msgId="1518">
 			<and>
 				<player castle="-1" />
-				<player pledgeClass="100" /> <!-- Elite member -->
+				<player pledgeClass="8" /> <!-- Marquis or higher -->
 				<player isOnSide="LIGHT" />
-				<player cloakStatus="true" />
+				<player chaotic="false" />
 			</and>
-		</conditions>
-		<conditions>
-			<player level="80" />
 		</conditions>
 		<stats>
 			<stat type="pDef">80</stat>
@@ -494,13 +491,9 @@
 		<conditions msgId="1518">
 			<and>
 				<player castle="-1" />
-				<player pledgeClass="100" /> <!-- Elite member -->
+				<player pledgeClass="8" /> <!-- Marquis or higher -->
 				<player isOnSide="DARK" />
-				<player cloakStatus="true" />
 			</and>
-		</conditions>
-		<conditions>
-			<player level="80" />
 		</conditions>
 		<stats>
 			<stat type="pDef">80</stat>
@@ -1627,7 +1620,6 @@
 				<player castle="-1" />
 				<player isClanLeader="true" />
 				<player isOnSide="LIGHT" />
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>
@@ -1664,7 +1656,6 @@
 				<player castle="-1" />
 				<player isClanLeader="true" />
 				<player isOnSide="DARK" />
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>

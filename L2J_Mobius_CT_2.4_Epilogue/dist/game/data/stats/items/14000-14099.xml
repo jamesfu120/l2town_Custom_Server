@@ -734,6 +734,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="20" />
+		<set name="price" val="1200" />
 		<set name="is_stackable" val="true" />
 		<set name="for_npc" val="true" />
 	</item>
@@ -783,6 +784,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="80" />
+		<set name="price" val="40" />
 		<set name="shared_reuse_group" val="15" />
 		<set name="reuse_delay" val="3600000" />
 		<set name="is_tradable" val="false" />

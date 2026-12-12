@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to confirm the deletion of a commission.<br>
+ * It informs the player that their request to remove a commission was successful.
  * @author NosBit
  */
 public class ExResponseCommissionDelete extends ServerPacket
@@ -31,6 +33,11 @@ public class ExResponseCommissionDelete extends ServerPacket
 	
 	private final int _result;
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionDelete} packet.<br>
+	 * This constructor sets the internal result code.
+	 * @param result The integer status of the operation.
+	 */
 	private ExResponseCommissionDelete(int result)
 	{
 		_result = result;

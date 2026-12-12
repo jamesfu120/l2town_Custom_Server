@@ -1,85 +1,87 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+ * DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.loginserver.network.clientpackets;
 
-import org.l2jmobius.loginserver.network.AbstractClientPacket;
-import org.l2jmobius.loginserver.network.LoginClient;
-import org.l2jmobius.loginserver.network.LoginClient.LoginClientState;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import org.l2jmobius.loginserver.enums.LoginFailReason;
+import org.l2jmobius.loginserver.network.ConnectionState;
 import org.l2jmobius.loginserver.network.serverpackets.GGAuth;
-import org.l2jmobius.loginserver.network.serverpackets.LoginFail;
 
 /**
- * Format: ddddd
- * @author -Wooden-
+ * Handles the client GameGuard authentication packet.<br>
+ * Validates the received session identifier and advances the connection state when successful.<br>
+ * This class verifies that the received session id matches the client session id and manages the transition to {@code ConnectionState#AUTHED_GG}.
+ * @author BazookaRpm
  */
-public class AuthGameGuard extends AbstractClientPacket
+public class AuthGameGuard extends LoginClientPacket
 {
-	private int _sessionId = 0;
-	private final int _data1;
-	private final int _data2;
-	private final int _data3;
-	private final int _data4;
+	private static final Logger LOGGER = Logger.getLogger(AuthGameGuard.class.getName());
 	
-	public int getSessionId()
-	{
-		return _sessionId;
-	}
+	private static final int GAME_GUARD_PAYLOAD_SIZE = 20;
+	private static final int GAME_GUARD_RESERVED_DWORD_COUNT = 4;
 	
-	public int getData1()
-	{
-		return _data1;
-	}
+	private int _receivedSessionId;
 	
-	public int getData2()
+	@Override
+	protected boolean readImpl()
 	{
-		return _data2;
-	}
-	
-	public int getData3()
-	{
-		return _data3;
-	}
-	
-	public int getData4()
-	{
-		return _data4;
-	}
-	
-	public AuthGameGuard(byte[] rawPacket, LoginClient client)
-	{
-		super(rawPacket, client);
-		_sessionId = readInt();
-		_data1 = readInt();
-		_data2 = readInt();
-		_data3 = readInt();
-		_data4 = readInt();
+		final int remainingBytes = remaining();
+		if (remainingBytes < GAME_GUARD_PAYLOAD_SIZE)
+		{
+			if (LOGGER.isLoggable(Level.FINE))
+			{
+				LOGGER.fine("AuthGameGuard: Invalid payload length " + remainingBytes + " (expected " + GAME_GUARD_PAYLOAD_SIZE + ").");
+			}
+			return false;
+		}
+		
+		_receivedSessionId = readInt();
+		
+		for (int i = 0; i < GAME_GUARD_RESERVED_DWORD_COUNT; i++)
+		{
+			readInt(); // Reserved GameGuard data.
+		}
+		
+		return true;
 	}
 	
 	@Override
 	public void run()
 	{
-		if (_sessionId == getClient().getSessionId())
+		final int clientSessionId = getClient().getSessionId();
+		if (_receivedSessionId != clientSessionId)
 		{
-			getClient().setState(LoginClientState.AUTHED_GG);
-			getClient().sendPacket(new GGAuth(_sessionId));
+			if (LOGGER.isLoggable(Level.FINE))
+			{
+				LOGGER.fine("AuthGameGuard: Session mismatch. Received=" + _receivedSessionId + ", expected=" + clientSessionId + ".");
+			}
+			
+			getClient().close(LoginFailReason.REASON_ACCESS_FAILED);
+			return;
 		}
-		else
-		{
-			getClient().sendPacket(new LoginFail(LoginFail.REASON_ACCESS_FAILED));
-		}
+		
+		getClient().setConnectionState(ConnectionState.AUTHED_GG);
+		getClient().sendPacket(new GGAuth(clientSessionId));
 	}
 }

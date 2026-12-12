@@ -33,7 +33,7 @@ import quests.Q11023_RedGemNecklace3.Q11023_RedGemNecklace3;
 
 /**
  * Future: Future Orcs (10994)
- * @author Stayway
+ * @author Stayway, Mobius
  */
 public class Q10994_FutureOrcs extends Quest
 {
@@ -84,6 +84,11 @@ public class Q10994_FutureOrcs extends Quest
 			}
 			case "a_raider.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2, true);
 				htmltext = event;
@@ -91,6 +96,11 @@ public class Q10994_FutureOrcs extends Quest
 			}
 			case "a_monk.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(3, true);
 				htmltext = event;
@@ -98,6 +108,11 @@ public class Q10994_FutureOrcs extends Quest
 			}
 			case "a_shaman.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(4, true);
 				htmltext = event;

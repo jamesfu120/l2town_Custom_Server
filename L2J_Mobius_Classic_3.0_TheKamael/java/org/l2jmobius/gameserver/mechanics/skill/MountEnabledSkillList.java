@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.skill;
 
 /**
+ * This class manages a list of skills that can be used while on a mount.<br>
+ * It helps the game engine determine which abilities are valid in this state.
  * @author Mobius
  */
 public class MountEnabledSkillList
@@ -28,6 +30,12 @@ public class MountEnabledSkillList
 	private static final int STRIDER_SIEGE_ASSAULT = 325;
 	private static final int WYVERN_BREATH = 4289;
 	
+	/**
+	 * Checks if a specific skill is part of the allowed mount list.<br>
+	 * This method verifies the provided {@code skillId}.
+	 * @param skillId The unique identifier of the skill to check.
+	 * @return {@code true} if the skill is in the list, otherwise {@code false}.
+	 */
 	public static boolean contains(int skillId)
 	{
 		return (skillId == STRIDER_SIEGE_ASSAULT) || (skillId == WYVERN_BREATH);

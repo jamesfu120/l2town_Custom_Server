@@ -33,6 +33,8 @@ import org.l2jmobius.loginserver.network.clientpackets.RequestServerList;
 import org.l2jmobius.loginserver.network.clientpackets.RequestServerLogin;
 
 /**
+ * This class defines the set of supported client packets for the login server.<br>
+ * It serves as a central registry for identifying various {@code Request} and {@code Auth} packet types.
  * @author Mobius
  */
 public enum LoginClientPackets
@@ -59,6 +61,14 @@ public enum LoginClientPackets
 	private final Supplier<LoginClientPacket> _packetSupplier;
 	private final Set<ConnectionState> _connectionStates;
 	
+	/**
+	 * Creates a new instance of a {@code LoginClientPackets} entry.<br>
+	 * This constructor initializes the packet ID and its associated supplier.<br>
+	 * It also defines which {@code ConnectionState} values are valid for this packet.
+	 * @param packetId The unique identifier for the packet, which must not exceed {@code 0xFF}.
+	 * @param packetSupplier A {@code Supplier} used to create new instances of {@code LoginClientPacket}.
+	 * @param connectionStates A variable number of {@code ConnectionState} values allowed for this packet.
+	 */
 	LoginClientPackets(int packetId, Supplier<LoginClientPacket> packetSupplier, ConnectionState... connectionStates)
 	{
 		// Packet id is an unsigned byte.
@@ -75,16 +85,31 @@ public enum LoginClientPackets
 		_connectionStates = states;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this packet.<br>
+	 * This ID is used to identify the specific {@code LoginClientPackets} type.
+	 * @return The integer value of the packet ID.
+	 */
 	public int getPacketId()
 	{
 		return _packetId;
 	}
 	
+	/**
+	 * Creates a new instance of the packet associated with this enum constant.<br>
+	 * This method uses the internal {@code Supplier} to generate the object.
+	 * @return A new instance of {@code LoginClientPacket}.
+	 */
 	public LoginClientPacket newPacket()
 	{
 		return _packetSupplier.get();
 	}
 	
+	/**
+	 * Retrieves the set of allowed connection states for this packet.<br>
+	 * This helps determine if a client is in the correct state to send this specific packet.
+	 * @return A {@code Set} containing all valid {@code ConnectionState} values.
+	 */
 	public Set<ConnectionState> getConnectionStates()
 	{
 		return _connectionStates;

@@ -21,15 +21,26 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Effect that blocks all incoming debuffs.
+ * This effect prevents the target from receiving any incoming debuffs.<br>
+ * It acts as a protective layer against negative status effects.
  * @author Nik
  */
 public class DebuffBlock extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code DebuffBlock} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public DebuffBlock(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * This method returns the value associated with {@code EffectFlag.DEBUFF_BLOCK}.
+	 * @return The {@code long} bitmask representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

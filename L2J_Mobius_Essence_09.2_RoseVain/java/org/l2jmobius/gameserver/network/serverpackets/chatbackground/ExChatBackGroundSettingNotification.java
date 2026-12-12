@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client about changes to the chat background settings.<br>
+ * It ensures that the user interface remains synchronized with the server-side configuration.
  * @author Liamxroy, Mobius
  */
 public class ExChatBackGroundSettingNotification extends ServerPacket
@@ -34,6 +36,11 @@ public class ExChatBackGroundSettingNotification extends ServerPacket
 	private final int _activeBackground;
 	private final boolean _enabled;
 	
+	/**
+	 * Creates a new notification for chat background settings.<br>
+	 * It retrieves the active background and enabled status from the player's variables.
+	 * @param variables The {@code PlayerVariables} object containing the player's data.
+	 */
 	public ExChatBackGroundSettingNotification(PlayerVariables variables)
 	{
 		_activeBackground = variables.getInt(PlayerVariables.ACTIVE_CHAT_BACKGROUND, 0);

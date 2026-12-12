@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Give XP effect implementation.
+ * This class handles the logic for granting experience points to a target.<br>
+ * It is an implementation of {@code AbstractEffect} used within skill mechanics.
  * @author Mobius
  */
 public class GiveXp extends AbstractEffect
@@ -37,6 +38,12 @@ public class GiveXp extends AbstractEffect
 	private final int _level;
 	private final double _percentage;
 	
+	/**
+	 * Creates a new instance of the {@code GiveXp} effect.<br>
+	 * This method initializes the experience points, level, and percentage values.<br>
+	 * It extracts these values from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public GiveXp(StatSet params)
 	{
 		_xp = params.getLong("xp", 0);
@@ -44,12 +51,26 @@ public class GiveXp extends AbstractEffect
 		_percentage = params.getDouble("percentage", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the experience point gain to a target creature.<br>
+	 * This method checks if both creatures are players and not dead.<br>
+	 * It calculates the amount based on the player's level.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the experience.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

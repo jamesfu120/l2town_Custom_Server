@@ -23,7 +23,9 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom chat moderation related configurations.
+ * This class loads all the custom chat moderation related configurations.<br>
+ * It provides access to settings used for managing and filtering in-game chat.<br>
+ * Use {@code ChatModerationConfig} to retrieve these configuration values.
  * @author Mobius
  */
 public class ChatModerationConfig
@@ -34,6 +36,11 @@ public class ChatModerationConfig
 	// Constants
 	public static boolean CHAT_ADMIN;
 	
+	/**
+	 * Loads the custom chat moderation settings from the configuration file.<br>
+	 * This method reads values into the {@code CHAT_ADMIN} variable.<br>
+	 * It uses a default value of {@code true} if no setting is found.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CHAT_MODERATION_CONFIG_FILE);

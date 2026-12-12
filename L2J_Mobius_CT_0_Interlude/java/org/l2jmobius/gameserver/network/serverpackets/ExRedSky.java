@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send the "Red Sky" visual effect to the client.<br>
+ * It handles the synchronization of environmental atmospheric changes.
  * @author KenM
  */
 public class ExRedSky extends ServerPacket
 {
 	private final int _duration;
 	
+	/**
+	 * Creates a new {@code ExRedSky} packet.<br>
+	 * Sets the duration for the red sky effect.
+	 * @param duration The length of time the effect lasts.
+	 */
 	public ExRedSky(int duration)
 	{
 		_duration = duration;

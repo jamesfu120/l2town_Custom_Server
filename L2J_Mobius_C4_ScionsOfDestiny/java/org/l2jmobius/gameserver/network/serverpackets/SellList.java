@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of items available for sale.<br>
+ * It allows the player to view and interact with various tradeable objects.
  * @author Mobius
  */
 public class SellList extends ServerPacket
@@ -37,6 +39,12 @@ public class SellList extends ServerPacket
 	private final int _money;
 	private final List<Item> _items = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code SellList} for a specific player.<br>
+	 * This method identifies all sellable items in the player's inventory.<br>
+	 * It excludes equipped items and certain summon-related objects.
+	 * @param player The {@code Player} whose inventory will be scanned.
+	 */
 	public SellList(Player player)
 	{
 		_money = player.getAdena();

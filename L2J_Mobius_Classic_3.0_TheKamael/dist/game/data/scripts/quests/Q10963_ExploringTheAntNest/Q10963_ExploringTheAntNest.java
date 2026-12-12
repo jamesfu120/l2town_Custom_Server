@@ -102,6 +102,11 @@ public class Q10963_ExploringTheAntNest extends Quest
 			}
 			case "30289-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -22,6 +22,7 @@ package org.l2jmobius.gameserver.network.clientpackets.newhenna;
 
 import org.l2jmobius.gameserver.data.xml.HennaPatternPotentialData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.henna.DyePotentialFee;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
@@ -32,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaList;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaPotenEnchantReset;
 
 /**
+ * Handles the client request to reset the enchantment of a new henna item.<br>
+ * This packet triggers the logic required to clear existing potential data from an {@code ItemHolder}.
  * @author Serenitty
  */
 public class ExRequestNewHennaEnchantReset extends ClientPacket
@@ -51,7 +54,8 @@ public class ExRequestNewHennaEnchantReset extends ClientPacket
 			return;
 		}
 		
-		final int dailyReset = player.getDyePotentialDailyEnchantReset();
+		final HennaList hennas = player.getHennaList();
+		final int dailyReset = hennas.getDyePotentialDailyEnchantReset();
 		final ItemHolder enchant;
 		try
 		{
@@ -67,8 +71,8 @@ public class ExRequestNewHennaEnchantReset extends ClientPacket
 			if (player.destroyItemByItemId(ItemProcessType.FEE, enchant.getId(), enchant.getCount(), player, true))
 			{
 				final DyePotentialFee newFee = HennaPatternPotentialData.getInstance().getFee(1 /* daily step */);
-				player.setDyePotentialDailyCount(newFee.getDailyCount());
-				player.setDyePotentialDailyEnchantReset(dailyReset + 1);
+				hennas.setDyePotentialDailyCount(newFee.getDailyCount());
+				hennas.setDyePotentialDailyEnchantReset(dailyReset + 1);
 				player.sendPacket(new NewHennaPotenEnchantReset(true));
 				player.sendPacket(new NewHennaList(player, 1));
 			}

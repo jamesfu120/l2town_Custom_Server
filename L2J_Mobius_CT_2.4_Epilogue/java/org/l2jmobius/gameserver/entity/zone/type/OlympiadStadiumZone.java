@@ -26,18 +26,32 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * An olympiad stadium
+ * Represents a specific zone configuration for an olympiad stadium.<br>
+ * This class handles the unique behaviors and settings required for olympiad events.
  * @author durgus
  */
 public class OlympiadStadiumZone extends ZoneType
 {
 	private int _stadiumId;
 	
+	/**
+	 * Creates a new {@code OlympiadStadiumZone} instance.<br>
+	 * This constructor initializes the zone with a specific ID.<br>
+	 * It also loads or creates the default settings for this zone.
+	 * @param id The unique identifier for the stadium zone.
+	 */
 	public OlympiadStadiumZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * It handles the {@code stadiumId} property specifically.<br>
+	 * Other parameters are passed to the parent class.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value associated with the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -51,6 +65,13 @@ public class OlympiadStadiumZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates various zone flags for the character.<br>
+	 * It sends a system message to players who enter.<br>
+	 * It teleports unauthorized players back to town.
+	 * @param character The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature character)
 	{
@@ -69,7 +90,7 @@ public class OlympiadStadiumZone extends ZoneType
 		{
 			// Only participants, observers and GMs allowed.
 			final Player player = character.asPlayer();
-			if ((player != null) && !player.isGM() && !player.isInOlympiadMode() && !player.inObserverMode())
+			if ((player != null) && !player.isGM() && !player.isInOlympiadMode() && !player.getObserverMode().isActive())
 			{
 				if (character instanceof Summon)
 				{
@@ -81,6 +102,12 @@ public class OlympiadStadiumZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It resets various zone-specific flags for the character.<br>
+	 * It also sends a system message if the character is a {@code Player}.
+	 * @param character The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature character)
 	{
@@ -96,19 +123,30 @@ public class OlympiadStadiumZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} dies within the stadium.<br>
+	 * It handles any specific logic required for deaths in this zone.
+	 * @param character The {@code Creature} that died inside the zone.
+	 */
 	@Override
 	public void onDieInside(Creature character)
 	{
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} is revived inside the stadium.<br>
+	 * It handles any specific logic required for resurrection in this zone.
+	 * @param character The {@code Creature} that was revived.
+	 */
 	@Override
 	public void onReviveInside(Creature character)
 	{
 	}
 	
 	/**
-	 * Returns this zones stadium id (if any)
-	 * @return
+	 * Retrieves the unique identifier for this stadium.<br>
+	 * This ID is used to distinguish between different olympiad locations.
+	 * @return The {@code int} value of the stadium ID.
 	 */
 	public int getStadiumId()
 	{

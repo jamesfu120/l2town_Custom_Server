@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10413_EmbryoInTheForestOfTheDead;
 
@@ -22,7 +26,6 @@ import java.util.Set;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -35,62 +38,104 @@ import quests.Q10412_ASuspiciousVagabondInTheForest.Q10412_ASuspiciousVagabondIn
 
 /**
  * Embryo in the Forest of the Dead (10413)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10413_EmbryoInTheForestOfTheDead extends Quest
 {
 	// NPCs
 	private static final int HATUBA = 33849;
 	private static final int EMBRYO = 27509;
+	private static final int CORRUPTED_KNIGHT = 21547;
+	private static final int CORRUPTED_ROYAL_GUARD = 21549;
+	private static final int RESURRECTED_ROYAL_GUARD = 21551;
+	private static final int TRAMPLED_MAN = 21553;
+	private static final int SLAUGHTER_EXECUTIONER = 21555;
+	private static final int BONE_SNATCHER = 21557;
+	private static final int BONE_MAKER = 21559;
+	private static final int BONE_SHAPER = 21560;
+	private static final int SACRIFICED_MAN = 21561;
+	private static final int GUILLOTINES_GHOST = 21562;
+	private static final int BONE_COLLECTOR = 21563;
+	private static final int SKULL_COLLECTOR = 21564;
+	private static final int BONE_ANIMATOR = 21565;
+	private static final int SKULL_ANIMATOR = 21566;
+	private static final int BONE_SLAYER = 21567;
+	private static final int DEVIL_BAT = 21568;
+	private static final int GHOST_OF_BETRAYER = 21570;
+	private static final int GHOST_OF_REBEL_SOLDIER = 21571;
+	private static final int BONE_SWEEPER = 21572;
+	private static final int ATROX = 21573;
+	private static final int BONE_GRINDER = 21574;
+	private static final int GHOST_OF_GUILLOTINE = 21576;
+	private static final int BEHEMOTH_ZOMBIE = 21578;
+	private static final int GHOST_OF_REBEL_LEADER = 21579;
+	private static final int BONE_CASTER = 21580;
+	private static final int BONE_PUPPETEER = 21581;
+	private static final int VAMPIRE_SOLDIER = 21582;
+	private static final int BONE_SCAVENGER = 21583;
+	private static final int VAMPIRE_MAGICIAN = 21585;
+	private static final int VAMPIRE_ADEPT = 21586;
+	private static final int VAMPIRE_WARRIOR = 21587;
+	private static final int VAMPIRE_WIZARD = 21588;
+	private static final int VAMPIRE_MAGISTER = 21590;
+	private static final int VAMPIRE_MAGISTER_II = 21591;
+	private static final int VAMPIRE_WARLORD = 21593;
+	private static final int VAMPIRE_WARLORD_II = 21595;
+	private static final int REQUIEM_LORD = 21596;
+	private static final int REQUIEM_PRIEST = 21599;
 	private static final int[] MONSTERS =
 	{
-		21547, // Corrupted Knight
-		21551, // Resurrected Royal Guard
-		21553, // Trampled Man
-		21557, // Bone Snatcher
-		21559, // Bone Maker
-		21561, // Sacrificed Man
-		21563, // Bone Collector
-		21565, // Bone Animator
-		21567, // Bone Slayer
-		21570, // Ghost of Betrayer
-		21572, // Bone Sweeper
-		21574, // Bone Grinder
-		21578, // Behemoth Zombie
-		21580, // Bone Caster
-		21581, // Bone Puppeteer
-		21583, // Bone Scavenger
-		21587, // Vampire Warrior
-		21590, // Vampire Magister
-		21593, // Vampire Warlord
-		21596, // Requiem Lord
-		21599, // Requiem Priest
-		21549, // Corrupted Royal Guard
-		21555, // Slaughter Executioner
-		21560, // Bone Shaper
-		21562, // Guillotine's Ghost
-		21564, // Skull Collector
-		21566, // Skull Animator
-		21568, // Devil Bat
-		21571, // Ghost of Rebel Soldier
-		21573, // Atrox
-		21576, // Ghost of Guillotine
-		21579, // Ghost of Rebel Leader
-		21582, // Vampire Soldier
-		21585, // Vampire Magician
-		21586, // Vampire Adept
-		21588, // Vampire Wizard
-		21591, // Vampire Magister
-		21595, // Vampire Warlord
-		21599, // Requiem Priest
+		CORRUPTED_KNIGHT,
+		CORRUPTED_ROYAL_GUARD,
+		RESURRECTED_ROYAL_GUARD,
+		TRAMPLED_MAN,
+		SLAUGHTER_EXECUTIONER,
+		BONE_SNATCHER,
+		BONE_MAKER,
+		BONE_SHAPER,
+		SACRIFICED_MAN,
+		GUILLOTINES_GHOST,
+		BONE_COLLECTOR,
+		SKULL_COLLECTOR,
+		BONE_ANIMATOR,
+		SKULL_ANIMATOR,
+		BONE_SLAYER,
+		DEVIL_BAT,
+		GHOST_OF_BETRAYER,
+		GHOST_OF_REBEL_SOLDIER,
+		BONE_SWEEPER,
+		ATROX,
+		BONE_GRINDER,
+		GHOST_OF_GUILLOTINE,
+		BEHEMOTH_ZOMBIE,
+		GHOST_OF_REBEL_LEADER,
+		BONE_CASTER,
+		BONE_PUPPETEER,
+		VAMPIRE_SOLDIER,
+		BONE_SCAVENGER,
+		VAMPIRE_MAGICIAN,
+		VAMPIRE_ADEPT,
+		VAMPIRE_WARRIOR,
+		VAMPIRE_WIZARD,
+		VAMPIRE_MAGISTER,
+		VAMPIRE_MAGISTER_II,
+		VAMPIRE_WARLORD,
+		VAMPIRE_WARLORD_II,
+		REQUIEM_LORD,
+		REQUIEM_PRIEST,
 	};
 	
 	// Items
-	private static final int EAA = 730; // Scroll: Enchant Armor (A-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 65;
 	private static final int MAX_LEVEL = 70;
+	
+	// Rewards
+	private static final int EXP_REWARD = 16968420;
+	private static final int SP_REWARD = 4072;
+	private static final int GUILD_COINS_REWARD = 63;
 	
 	public Q10413_EmbryoInTheForestOfTheDead()
 	{
@@ -99,7 +144,6 @@ public class Q10413_EmbryoInTheForestOfTheDead extends Quest
 		addTalkId(HATUBA);
 		addKillId(MONSTERS);
 		addKillId(EMBRYO);
-		addCondNotRace(Race.ERTHEIA, "33849-08.html");
 		addCondInCategory(CategoryType.MAGE_GROUP, "33849-09.htm");
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33849-09.htm");
 		addCondCompletedQuest(Q10412_ASuspiciousVagabondInTheForest.class.getSimpleName(), "33849-09.htm");
@@ -125,6 +169,11 @@ public class Q10413_EmbryoInTheForestOfTheDead extends Quest
 			}
 			case "33849-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -134,13 +183,8 @@ public class Q10413_EmbryoInTheForestOfTheDead extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAA, 5);
-					giveStoryQuestReward(player, 63);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 16_968_420, 4072);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -185,8 +229,8 @@ public class Q10413_EmbryoInTheForestOfTheDead extends Quest
 		{
 			if (npc.getId() == EMBRYO)
 			{
-				int count = qs.getInt("KillCount");
-				qs.set("KillCount", ++count);
+				final int count = qs.getInt("KillCount");
+				
 				if (count >= 50)
 				{
 					qs.setCond(2, true);
@@ -194,6 +238,7 @@ public class Q10413_EmbryoInTheForestOfTheDead extends Quest
 				else
 				{
 					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					qs.set("KillCount", count + 1);
 				}
 			}
 			else

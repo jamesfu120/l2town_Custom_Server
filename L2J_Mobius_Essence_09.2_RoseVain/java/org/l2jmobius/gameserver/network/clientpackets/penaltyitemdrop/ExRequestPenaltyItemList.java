@@ -24,6 +24,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.penaltyitemdrop.ExPenaltyItemList;
 
+/**
+ * This packet is sent by the client to request a list of penalty items.<br>
+ * It allows the server to provide information about specific items associated with a penalty.<br>
+ * The data received from this request is typically used to populate an {@code ExPenaltyItemList}.
+ */
 public class ExRequestPenaltyItemList extends ClientPacket
 {
 	@Override

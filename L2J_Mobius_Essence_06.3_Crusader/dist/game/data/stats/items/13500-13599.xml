@@ -4,7 +4,7 @@
 		<!-- Refined Romantic Chapeau. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_archer_hat2_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -16,12 +16,16 @@
 		<!-- A mask worn only by elegant fighters for the Truth. When equipped, STR/ INT +1, enables the Blessed Escape skill (cooldown: 2 h.). <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_jjoro_masj_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<skills>
+			<skill id="39062" level="1" /> <!-- Black Mask Teleport -->
+			<skill id="35009" level="1" /> <!-- Black Mask Power -->
+		</skills>
 	</item>
 	<item id="13520" name="Event - Jindo Dog Hat" type="Armor">
 		<!-- Hat of a Jindo Dog. Uses 2 hair accessory slots. -->

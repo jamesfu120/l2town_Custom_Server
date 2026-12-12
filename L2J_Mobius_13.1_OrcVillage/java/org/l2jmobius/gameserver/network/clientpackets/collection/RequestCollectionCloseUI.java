@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.collection.ExCollectionCloseUI;
 
 /**
+ * This packet is sent by the client to request closing a collection user interface.<br>
+ * It triggers the server to send an {@code ExCollectionCloseUI} response to the player.
  * @author Berezkin Nikolay
  */
 public class RequestCollectionCloseUI extends ClientPacket

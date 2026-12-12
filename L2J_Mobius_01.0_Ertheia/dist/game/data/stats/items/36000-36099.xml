@@ -1004,9 +1004,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="220" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1027,9 +1024,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="price" val="5000000" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1050,9 +1044,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="price" val="15000000" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>

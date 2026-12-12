@@ -1,35 +1,34 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00258_BringWolfPelts;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Map.Entry;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Bring Wolf Pelts (258)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00258_BringWolfPelts extends Quest
 {
@@ -47,15 +46,11 @@ public class Q00258_BringWolfPelts extends Quest
 	};
 	
 	// Rewards
-	private static final Map<Integer, Integer> REWARDS = new HashMap<>();
-	static
-	{
-		REWARDS.put(390, 1); // Cotton Shirt
-		REWARDS.put(29, 6); // Leather Pants
-		REWARDS.put(22, 9); // Leather Shirt
-		REWARDS.put(1119, 13); // Short Leather Gloves
-		REWARDS.put(426, 16); // Tunic
-	}
+	private static final int COTTON_SHIRT = 390;
+	private static final int LEATHER_PANTS = 29;
+	private static final int LEATHER_SHIRT = 22;
+	private static final int SHORT_LEATHER_GLOVES = 1119;
+	private static final int TUNIC = 426;
 	
 	// Misc
 	private static final int MIN_LEVEL = 3;
@@ -74,7 +69,7 @@ public class Q00258_BringWolfPelts extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30001-03.html"))
+		if ((qs != null) && qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && "30001-03.html".equals(event))
 		{
 			qs.startQuest();
 			return event;
@@ -87,17 +82,19 @@ public class Q00258_BringWolfPelts extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1))
+		if ((qs == null) || !qs.isCond(1) || (getQuestItemsCount(killer, WOLF_PELT) >= WOLF_PELT_COUNT))
 		{
-			giveItems(killer, WOLF_PELT, 1);
-			if (getQuestItemsCount(killer, WOLF_PELT) >= WOLF_PELT_COUNT)
-			{
-				qs.setCond(2, true);
-			}
-			else
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
+			return;
+		}
+		
+		giveItems(killer, WOLF_PELT, 1);
+		if (getQuestItemsCount(killer, WOLF_PELT) >= WOLF_PELT_COUNT)
+		{
+			qs.setCond(2, true);
+		}
+		else
+		{
+			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 	
@@ -105,47 +102,50 @@ public class Q00258_BringWolfPelts extends Quest
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30001-02.htm" : "30001-01.html";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "30001-04.html";
-						break;
-					}
-					case 2:
-					{
-						if (getQuestItemsCount(player, WOLF_PELT) >= WOLF_PELT_COUNT)
-						{
-							final int chance = getRandom(16);
-							for (Entry<Integer, Integer> reward : REWARDS.entrySet())
-							{
-								if (chance < reward.getValue())
-								{
-									giveItems(player, reward.getKey(), 1);
-									break;
-								}
-							}
-							
-							qs.exitQuest(true, true);
-							htmltext = "30001-05.html";
-							break;
-						}
-					}
-				}
-				break;
-			}
+			return (player.getLevel() >= MIN_LEVEL) ? "30001-02.htm" : "30001-01.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (qs.isCond(1))
+		{
+			return "30001-04.html";
+		}
+		
+		if (!qs.isCond(2) || (getQuestItemsCount(player, WOLF_PELT) < WOLF_PELT_COUNT))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final int chance = getRandom(16);
+		if (chance == 0)
+		{
+			giveItems(player, COTTON_SHIRT, 1);
+			playSound(player, QuestSound.ITEMSOUND_QUEST_JACKPOT);
+		}
+		else if (chance < 6)
+		{
+			giveItems(player, LEATHER_PANTS, 1);
+		}
+		else if (chance < 9)
+		{
+			giveItems(player, LEATHER_SHIRT, 1);
+		}
+		else if (chance < 13)
+		{
+			giveItems(player, SHORT_LEATHER_GLOVES, 1);
+		}
+		else
+		{
+			giveItems(player, TUNIC, 1);
+		}
+		
+		qs.exitQuest(true, true);
+		return "30001-05.html";
 	}
 }

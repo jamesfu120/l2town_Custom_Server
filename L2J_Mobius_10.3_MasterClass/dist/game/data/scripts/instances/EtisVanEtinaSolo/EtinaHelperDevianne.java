@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Etina Helper Devianne AI.
+ * This class handles the artificial intelligence for the {@code EtinaHelperDevianne} NPC.<br>
+ * It defines the behaviors and actions of this helper during the instance.
  * @author CostyKiller
  */
 public class EtinaHelperDevianne extends Script
@@ -73,6 +74,11 @@ public class EtinaHelperDevianne extends Script
 		293, // Fall of Etina (Solo)
 	};
 	
+	/**
+	 * Initializes the {@code EtinaHelperDevianne} script.<br>
+	 * This constructor registers all necessary event listeners for the NPC.<br>
+	 * It sets up handlers for spells, visibility, attacks, and instance changes.
+	 */
 	private EtinaHelperDevianne()
 	{
 		addSpellFinishedId(ETINA_HELPER_DEVIANNE);
@@ -81,8 +87,16 @@ public class EtinaHelperDevianne extends Script
 		setInstanceStatusChangeId(this::onInstanceStatusChange, ETINA_SOLO_INSTANCES);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method processes logic when the {@code event} is equal to {@code CHECK_ACTION}.<br>
+	 * It manages movement and target selection based on the distance to the player.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance that is triggering the event.
+	 * @param player The {@code Player} instance involved in the interaction.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if ((instance != null) && event.equals("CHECK_ACTION"))
@@ -129,6 +143,12 @@ public class EtinaHelperDevianne extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is attacked.<br>
+	 * This method checks if a {@code FriendlyNpc} was attacked by a non-playable entity.<br>
+	 * It triggers a specific broadcast message based on a random chance.
+	 * @param event The {@code OnCreatureAttacked} event containing attacker and target details.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final FriendlyNpc npc = (FriendlyNpc) event.getTarget();
@@ -142,16 +162,29 @@ public class EtinaHelperDevianne extends Script
 		}
 	}
 	
+	/**
+	 * Handles changes to the instance status.<br>
+	 * This method checks if the instance is in a specific state.<br>
+	 * It starts a repeating timer for {@code ETINA_HELPER_DEVIANNE} NPCs if the conditions are met.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current status and world data.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final int status = event.getStatus();
 		if ((status == 1) || (status == 2) || (status == 3))
 		{
 			final Instance instance = event.getWorld();
-			instance.getAliveNpcs(ETINA_HELPER_DEVIANNE).forEach(etinaHelperDevianne -> getTimers().addRepeatingTimer("CHECK_ACTION", 3000, etinaHelperDevianne, null));
+			instance.getAliveNpcs(ETINA_HELPER_DEVIANNE).forEach(etinaHelperDevianne -> startScriptTimer("CHECK_ACTION", 3000, etinaHelperDevianne, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the seen entity is a {@code Player}.<br>
+	 * If it is a player, it saves the player object into the NPC variables.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -161,6 +194,11 @@ public class EtinaHelperDevianne extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EtinaHelperDevianne} script.<br>
+	 * It initializes a new instance of the class.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new EtinaHelperDevianne();

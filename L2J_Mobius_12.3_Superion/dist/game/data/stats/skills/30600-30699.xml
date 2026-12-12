@@ -131,7 +131,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait" fromLevel="5" toLevel="5">
-				<KNOCKDOWN>50</KNOCKDOWN>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -147,7 +147,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1800</abnormalTime>
-		<abnormalType>POLEARM_ATTACK</abnormalType>
+		<abnormalType>WARRIOR_DEBUFF1</abnormalType>
 		<abnormalVisualEffect>AVE_ATTACK_ALL_ANGLE</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
@@ -181,13 +181,6 @@
 					<item>POLE</item>
 				</weaponType>
 			</effect>
-			<effect name="PhysicalAttackRange">
-				<amount>100</amount>
-				<mode>DIFF</mode>
-				<weaponType>
-					<item>POLE</item>
-				</weaponType>
-			</effect>
 			<effect name="DispelBySlot">
 				<dispel>FOCUS_ATTACK,-1</dispel>
 			</effect>
@@ -200,7 +193,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
-		<abnormalType>POLEARM_ATTACK</abnormalType>
+		<abnormalType>WARRIOR_DEBUFF1</abnormalType>
 		<abnormalVisualEffect>AVE_ATTACK_ALL_ANGLE</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
@@ -234,13 +227,6 @@
 					<item>POLE</item>
 				</weaponType>
 			</effect>
-			<effect name="PhysicalAttackRange">
-				<amount>100</amount>
-				<mode>DIFF</mode>
-				<weaponType>
-					<item>POLE</item>
-				</weaponType>
-			</effect>
 		</effects>
 	</skill>
 	<skill id="30612" toLevel="1" name="Cancel Edge of Storm">
@@ -252,7 +238,7 @@
 		<effects>
 			<effect name="DispelBySlotProbability">
 				<!-- Sharpen/Edge of Storm -->
-				<dispel>POLEARM_ATTACK</dispel>
+				<dispel>WARRIOR_DEBUFF1</dispel>
 				<rate>100</rate>
 			</effect>
 		</effects>
@@ -280,14 +266,15 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>20</magicLevel>
 		<mpConsume>12</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>DUAL</item>
+					<item>SWORD</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -325,9 +312,10 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>20</magicLevel>
 		<mpConsume>15</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -367,9 +355,11 @@
 		<hitTime>1090</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>20</magicLevel>
 		<mpConsume>5</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>2000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -498,10 +488,11 @@
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>20</magicLevel>
 		<mpConsume>5</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -665,9 +656,11 @@
 		<hitTime>910</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>20</magicLevel>
 		<mpConsume>4</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>7000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -712,9 +705,11 @@
 		<hitTime>1010</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>20</magicLevel>
 		<mpConsume>5</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>7000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -783,9 +778,10 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>40</magicLevel>
 		<mpConsume>6</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PHYSICAL_BLOCKADE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>33</power>
@@ -1364,7 +1360,7 @@
 		<magicLevel>40</magicLevel>
 		<mpConsume>8</mpConsume>
 		<reuseDelay>15000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1651,7 +1647,7 @@
 		<mpConsume>16</mpConsume>
 		<mpInitialConsume>4</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25</power>
@@ -1683,7 +1679,7 @@
 		<icon>icon.skill11034</icon>
 		<operateType>T</operateType>
 		<magicLevel>40</magicLevel>
-		<mpConsume>3</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<effects>
 			<effect name="MagicalAttack">
 				<amount>15</amount>
@@ -1716,8 +1712,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1762,8 +1758,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageReceived">
@@ -1787,7 +1783,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceCriticalDamage">
@@ -1813,8 +1809,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1859,8 +1855,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1918,8 +1914,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -1982,8 +1978,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -2034,8 +2030,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -2114,6 +2110,7 @@
 		<mpConsume>5</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>MARK_DEBUF_B</subordinationAbnormalType>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamageOverTime">
 				<power>17</power>
@@ -2214,8 +2211,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="HpCpHeal">
@@ -2244,10 +2241,10 @@
 		<lvlBonusRate>3</lvlBonusRate> <!-- Guessing -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>6</mpConsume>
-		<mpInitialConsume>2</mpInitialConsume>
+		<mpConsume>7</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AirBind" />
 			<effect name="MagicalDamage">
@@ -2276,9 +2273,10 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
+					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>DUAL</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2314,7 +2312,7 @@
 		<magicLevel>40</magicLevel>
 		<mpConsume>12</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2516,6 +2514,7 @@
 		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>6700</reuseDelay>
 		<reuseDelayGroup>11023</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>86</power>
@@ -2559,6 +2558,7 @@
 		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>6700</reuseDelay>
 		<reuseDelayGroup>11023</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>86</power>
@@ -2607,6 +2607,7 @@
 			<value level="2">76</value>
 		</magicLevel>
 		<mpConsume>28</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -2666,8 +2667,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -2717,8 +2718,8 @@
 		<hitTime>700</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -2780,8 +2781,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -2860,8 +2861,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -2908,8 +2909,8 @@
 		<effectPoint>696</effectPoint>
 		<hitTime>700</hitTime>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -2962,8 +2963,8 @@
 		<effectPoint>696</effectPoint>
 		<hitTime>700</hitTime>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -3021,7 +3022,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3135,6 +3136,7 @@
 		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>6700</reuseDelay>
 		<reuseDelayGroup>11023</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>86</power>
@@ -3167,6 +3169,7 @@
 			<value level="2">76</value>
 		</magicLevel>
 		<mpConsume>28</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -3244,8 +3247,8 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -3293,8 +3296,8 @@
 		<effectPoint>696</effectPoint>
 		<hitTime>700</hitTime>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -3347,8 +3350,8 @@
 		<effectPoint>696</effectPoint>
 		<hitTime>700</hitTime>
 		<magicLevel>40</magicLevel>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -3399,6 +3402,7 @@
 		<effectPoint>-709</effectPoint>
 		<hitTime>2030</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>40</magicLevel>
 		<mpConsume>9</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>8000</reuseDelay>
@@ -3495,6 +3499,7 @@
 		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>6700</reuseDelay>
 		<reuseDelayGroup>11023</reuseDelayGroup>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>86</power>
@@ -3519,6 +3524,7 @@
 			<value level="2">76</value>
 		</magicLevel>
 		<mpConsume>28</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -3641,12 +3647,19 @@
 		<effectRange>1100</effectRange>
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>40</magicLevel>
 		<mpConsume>5</mpConsume>
 		<nextAction>ATTACK</nextAction>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
+					<item>DUAL</item>
+					<item>POLE</item>
+					<item>SWORD</item>
+					<item>BLUNT</item>
 					<item>DUALFIST</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -3677,8 +3690,8 @@
 		<coolTime>300</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -3725,8 +3738,8 @@
 		<coolTime>300</coolTime>
 		<effectPoint>696</effectPoint>
 		<hitTime>700</hitTime>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -3773,8 +3786,8 @@
 		<coolTime>300</coolTime>
 		<effectPoint>696</effectPoint>
 		<hitTime>700</hitTime>
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>11</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -3859,9 +3872,10 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
+		<magicLevel>40</magicLevel>
 		<mpConsume>9</mpConsume>
 		<reuseDelay>7000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3902,9 +3916,10 @@
 		<fanRange>0;0;600;60</fanRange>
 		<hitTime>800</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>40</magicLevel>
 		<mpConsume>8</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3954,6 +3969,7 @@
 		<mpConsume>10</mpConsume>
 		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>6700</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>86</power>

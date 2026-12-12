@@ -87,26 +87,35 @@ public class Q00350_EnhanceYourWeapon extends Quest
 	{
 		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
-		if (event.endsWith("-04.htm"))
+		if (event.endsWith("-04.htm") && (qs != null) && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 		}
 		else if (event.endsWith("-09.htm"))
 		{
-			giveItems(player, RED_SOUL_CRYSTAL0_ID, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			if ((qs != null) && qs.isStarted() && !check(player))
+			{
+				giveItems(player, RED_SOUL_CRYSTAL0_ID, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			}
 		}
 		else if (event.endsWith("-10.htm"))
 		{
-			giveItems(player, GREEN_SOUL_CRYSTAL0_ID, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			if ((qs != null) && qs.isStarted() && !check(player))
+			{
+				giveItems(player, GREEN_SOUL_CRYSTAL0_ID, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			}
 		}
 		else if (event.endsWith("-11.htm"))
 		{
-			giveItems(player, BLUE_SOUL_CRYSTAL0_ID, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			if ((qs != null) && qs.isStarted() && !check(player))
+			{
+				giveItems(player, BLUE_SOUL_CRYSTAL0_ID, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			}
 		}
-		else if (event.equalsIgnoreCase("exit.htm"))
+		else if (event.equalsIgnoreCase("exit.htm") && (qs != null) && qs.isStarted())
 		{
 			qs.exitQuest(true, true);
 			

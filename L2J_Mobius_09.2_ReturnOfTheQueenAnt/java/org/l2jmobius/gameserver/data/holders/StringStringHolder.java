@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class acts as a data holder for two {@code String} values.<br>
+ * It is used to store and manage pairs of strings within the game server.
  * @author Mobius
  */
 public class StringStringHolder
@@ -28,17 +30,33 @@ public class StringStringHolder
 	private final String _string1;
 	private final String _string2;
 	
+	/**
+	 * Creates a new instance of {@code StringStringHolder}.<br>
+	 * This constructor initializes the internal strings.
+	 * @param string1 The first string to store.
+	 * @param string2 The second string to store.
+	 */
 	public StringStringHolder(String string1, String string2)
 	{
 		_string1 = string1;
 		_string2 = string2;
 	}
 	
+	/**
+	 * Retrieves the first string value.<br>
+	 * This method returns the value stored in {@code _string1}.
+	 * @return The first string value.
+	 */
 	public String getString1()
 	{
 		return _string1;
 	}
 	
+	/**
+	 * Retrieves the second string stored in this holder.<br>
+	 * This method returns the value of {@code _string2}.
+	 * @return The {@code String} value of the second field.
+	 */
 	public String getString2()
 	{
 		return _string2;

@@ -35,6 +35,10 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.managers.ClanHallAuctionManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Represents a clan hall that can be listed on the auction house.<br>
+ * This class extends {@code ClanHall} to provide specific functionality for trading residence properties.
+ */
 public class AuctionableHall extends ClanHall
 {
 	private static final int CH_RATE = 604800000;
@@ -44,6 +48,12 @@ public class AuctionableHall extends ClanHall
 	protected boolean _paid;
 	final int _lease;
 	
+	/**
+	 * Creates a new instance of {@code AuctionableHall}.<br>
+	 * This constructor initializes the hall properties from a {@code StatSet}.<br>
+	 * It sets values for payment status, grade, and lease duration.
+	 * @param set The {@code StatSet} containing the initial data.
+	 */
 	public AuctionableHall(StatSet set)
 	{
 		super(set);
@@ -60,34 +70,54 @@ public class AuctionableHall extends ClanHall
 	}
 	
 	/**
-	 * @return if clanHall is paid or not
+	 * Checks if the hall has been paid for.<br>
+	 * Returns {@code true} if it is currently paid.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The payment status of the hall.
 	 */
 	public boolean getPaid()
 	{
 		return _paid;
 	}
 	
-	/** Return lease */
+	/**
+	 * Retrieves the lease duration of the hall.<br>
+	 * This value represents how long the hall is currently leased for.
+	 * @return The current {@code int} lease value.
+	 */
 	@Override
 	public int getLease()
 	{
 		return _lease;
 	}
 	
-	/** Return PaidUntil */
+	/**
+	 * Returns the timestamp when the payment for this hall expires.<br>
+	 * This value is stored in the {@code _paidUntil} field.
+	 * @return The expiration timestamp as a {@code long}.
+	 */
 	@Override
 	public long getPaidUntil()
 	{
 		return _paidUntil;
 	}
 	
-	/** Return Grade */
+	/**
+	 * Retrieves the grade of this auctionable hall.<br>
+	 * The value is stored in the {@code _grade} field.
+	 * @return the current grade as an {@code int}.
+	 */
 	@Override
 	public int getGrade()
 	{
 		return _grade;
 	}
 	
+	/**
+	 * Resets the payment status of this hall.<br>
+	 * It sets {@code _paidUntil} to {@code 0}.<br>
+	 * It sets {@code _paid} to {@code false}.
+	 */
 	@Override
 	public void free()
 	{
@@ -96,6 +126,11 @@ public class AuctionableHall extends ClanHall
 		_paid = false;
 	}
 	
+	/**
+	 * Sets the owner of this hall to a specific {@code Clan}.<br>
+	 * This method updates the ownership and resets the payment status.
+	 * @param clan The {@code Clan} that will own the hall.
+	 */
 	@Override
 	public void setOwner(Clan clan)
 	{
@@ -105,8 +140,9 @@ public class AuctionableHall extends ClanHall
 	}
 	
 	/**
-	 * Initialize Fee Task
-	 * @param forced
+	 * Sets up the scheduling for the {@code FeeTask}.<br>
+	 * It calculates the delay based on the current payment status.
+	 * @param forced Determines if the task should be scheduled immediately regardless of payment status.
 	 */
 	private void initialyzeTask(boolean forced)
 	{
@@ -117,13 +153,18 @@ public class AuctionableHall extends ClanHall
 		}
 		else if (!_paid && !forced)
 		{
-			if ((System.currentTimeMillis() + (3600000 * 24)) <= (_paidUntil + CH_RATE))
+			final long now = System.currentTimeMillis();
+			final long gracePeriodEnd = _paidUntil + CH_RATE;
+			final long remaining = gracePeriodEnd - now;
+			if (remaining <= 0)
 			{
-				ThreadPool.schedule(new FeeTask(), System.currentTimeMillis() + (3600000 * 24));
+				// The grace period has already expired. Process the fee/revocation immediately.
+				ThreadPool.schedule(new FeeTask(), 0);
 			}
 			else
 			{
-				ThreadPool.schedule(new FeeTask(), (_paidUntil + CH_RATE) - System.currentTimeMillis());
+				// Check at most once per day, but never schedule beyond the end of the grace period.
+				ThreadPool.schedule(new FeeTask(), Math.min(3600000L * 24, remaining));
 			}
 		}
 		else
@@ -197,7 +238,7 @@ public class AuctionableHall extends ClanHall
 						clan.broadcastToOnlineMembers("Payment for your clan hall has not been made. Please make payment to your clan warehouse by " + _lease + " tomorrow.");
 						if ((_time + (3600000 * 24)) <= (_paidUntil + CH_RATE))
 						{
-							ThreadPool.schedule(new FeeTask(), _time + (3600000 * 24));
+							ThreadPool.schedule(new FeeTask(), 3600000 * 24);
 						}
 						else
 						{
@@ -213,6 +254,11 @@ public class AuctionableHall extends ClanHall
 		}
 	}
 	
+	/**
+	 * Updates the current hall information in the database.<br>
+	 * It saves the owner ID, payment expiration, and paid status.<br>
+	 * This method handles the SQL execution for the {@code clanhall} table.
+	 */
 	@Override
 	public void updateDb()
 	{

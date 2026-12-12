@@ -22,15 +22,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Lucky effect implementation.
+ * This class handles the {@code Lucky} effect implementation.<br>
+ * It defines how the lucky status affects creatures in the game world.
  * @author Zoey76
  */
 public class Lucky extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code Lucky} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public Lucky(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * It verifies that both creatures are not {@code null}.<br>
+	 * The target must be a player character.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{

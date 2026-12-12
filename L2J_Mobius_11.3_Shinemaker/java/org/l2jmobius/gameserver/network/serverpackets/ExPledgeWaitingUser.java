@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify it of a user waiting for pledge approval.<br>
+ * It contains information regarding the {@code PledgeApplicantInfo}.
  * @author Sdw
  */
 public class ExPledgeWaitingUser extends ServerPacket
 {
 	private final PledgeApplicantInfo _pledgeRecruitInfo;
 	
+	/**
+	 * Creates a new {@code ExPledgeWaitingUser} packet.<br>
+	 * This constructor initializes the packet with specific recruitment data.
+	 * @param pledgeRecruitInfo The {@code PledgeApplicantInfo} containing the applicant details.
+	 */
 	public ExPledgeWaitingUser(PledgeApplicantInfo pledgeRecruitInfo)
 	{
 		_pledgeRecruitInfo = pledgeRecruitInfo;

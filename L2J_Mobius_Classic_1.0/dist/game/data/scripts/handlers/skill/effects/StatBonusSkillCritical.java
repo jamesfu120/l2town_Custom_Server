@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a critical hit chance bonus from a skill effect.<br>
+ * It modifies the {@code BaseStat} of the target to increase their critical strike probability.
  * @author Sdw
  */
 public class StatBonusSkillCritical extends AbstractEffect
@@ -36,6 +38,11 @@ public class StatBonusSkillCritical extends AbstractEffect
 	private final Double _stat;
 	private final Condition _armorTypeCondition;
 	
+	/**
+	 * Creates a new {@code StatBonusSkillCritical} effect.<br>
+	 * This constructor initializes the stat and armor type conditions from a configuration set.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public StatBonusSkillCritical(StatSet params)
 	{
 		_stat = Double.valueOf(params.getEnum("stat", BaseStat.class, BaseStat.DEX).ordinal());
@@ -62,6 +69,13 @@ public class StatBonusSkillCritical extends AbstractEffect
 		_armorTypeCondition = armorTypesMask != 0 ? new ConditionUsingItemType(armorTypesMask) : null;
 	}
 	
+	/**
+	 * Applies a stat bonus to the target creature.<br>
+	 * This effect checks if the {@code _armorTypeCondition} is met before applying the change.<br>
+	 * The bonus is added to the {@code Stat.STAT_BONUS_SKILL_CRITICAL} stat.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

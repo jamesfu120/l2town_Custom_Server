@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.data.xml.CategoryData;
 
 /**
+ * Defines the different types of mounts available to players.<br>
+ * This enum is used to categorize and identify various mount varieties within the game.
  * @author UnAfraid
  */
 public enum MountType
@@ -29,6 +31,13 @@ public enum MountType
 	WYVERN,
 	WOLF;
 	
+	/**
+	 * Finds the {@code MountType} associated with a specific NPC ID.<br>
+	 * This method checks which category the {@code npcId} belongs to.<br>
+	 * It returns {@code NONE} if no matching mount is found.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return The corresponding {@code MountType} enum value.
+	 */
 	public static MountType findByNpcId(int npcId)
 	{
 		if (CategoryData.getInstance().isInCategory(CategoryType.STRIDER, npcId))

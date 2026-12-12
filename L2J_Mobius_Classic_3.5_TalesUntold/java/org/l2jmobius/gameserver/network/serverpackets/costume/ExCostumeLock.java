@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to notify the client about an {@code ExCostumeLock} status.<br>
+ * It handles the synchronization of costume locking states between the server and the client.
  * @author JoeAlisson
  */
 public class ExCostumeLock extends ServerPacket
@@ -33,6 +35,12 @@ public class ExCostumeLock extends ServerPacket
 	private final int _costumeId;
 	private final boolean _lock;
 	
+	/**
+	 * Creates a new {@code ExCostumeLock} packet.<br>
+	 * This packet handles the locking status of a specific costume.
+	 * @param costumeId The unique identifier for the costume.
+	 * @param lock The state to set whether the costume is locked or not.
+	 */
 	public ExCostumeLock(int costumeId, boolean lock)
 	{
 		_costumeId = costumeId;

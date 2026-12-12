@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * URL https://l2wiki.com/Atelia_Fortress
+ * Manages the logic and events for the {@code AteliaFortress} area.<br>
+ * This class handles specific scripts, NPC behaviors, and environmental interactions within this zone.
  * @author hlwrave, Stayway, Mobius
  */
 public class AteliaManager extends Script
@@ -181,139 +182,27 @@ public class AteliaManager extends Script
 	};
 	static final int[][] FORTESS_SPY =
 	{
-		{
-			23589,
-			-41659,
-			44081,
-			-1448,
-			0
-		},
-		{
-			23589,
-			-50091,
-			48822,
-			-1760,
-			0
-		},
-		{
-			23589,
-			-49263,
-			50204,
-			-2400,
-			0
-		},
-		{
-			23589,
-			-48556,
-			45595,
-			-1768,
-			0
-		},
-		{
-			23589,
-			-44548,
-			58729,
-			-2928,
-			0
-		},
-		{
-			23589,
-			-44636,
-			45261,
-			-1528,
-			0
-		},
-		{
-			23589,
-			-45055,
-			44769,
-			-1544,
-			0
-		},
-		{
-			23589,
-			-45729,
-			41010,
-			-1512,
-			0
-		},
-		{
-			23589,
-			-46178,
-			49001,
-			-2400,
-			0
-		},
-		{
-			23589,
-			-46466,
-			56947,
-			-3184,
-			0
-		},
-		{
-			23589,
-			-46619,
-			43794,
-			-1560,
-			0
-		},
-		{
-			23589,
-			-46814,
-			50187,
-			-2376,
-			0
-		},
-		{
-			23589,
-			-47309,
-			55932,
-			-3184,
-			0
-		},
-		{
-			23589,
-			-47470,
-			52576,
-			-2392,
-			0
-		},
-		{
-			23589,
-			-47503,
-			58967,
-			-3192,
-			0
-		},
-		{
-			23589,
-			-47815,
-			51378,
-			-2400,
-			0
-		},
-		{
-			23589,
-			-48077,
-			55335,
-			-3160,
-			0
-		},
-		{
-			23589,
-			-43866,
-			47379,
-			-2048,
-			0
-		},
-		{
-			23589,
-			-43866,
-			47379,
-			-2048,
-			0
-		}
+		// @formatter:off
+		{ 23589, -41659, 44081, -1448, 0 },
+		{ 23589, -50091, 48822, -1760, 0 },
+		{ 23589, -49263, 50204, -2400, 0 },
+		{ 23589, -48556, 45595, -1768, 0 },
+		{ 23589, -44548, 58729, -2928, 0 },
+		{ 23589, -44636, 45261, -1528, 0 },
+		{ 23589, -45055, 44769, -1544, 0 },
+		{ 23589, -45729, 41010, -1512, 0 },
+		{ 23589, -46178, 49001, -2400, 0 },
+		{ 23589, -46466, 56947, -3184, 0 },
+		{ 23589, -46619, 43794, -1560, 0 },
+		{ 23589, -46814, 50187, -2376, 0 },
+		{ 23589, -47309, 55932, -3184, 0 },
+		{ 23589, -47470, 52576, -2392, 0 },
+		{ 23589, -47503, 58967, -3192, 0 },
+		{ 23589, -47815, 51378, -2400, 0 },
+		{ 23589, -48077, 55335, -3160, 0 },
+		{ 23589, -43866, 47379, -2048, 0 },
+		{ 23589, -43866, 47379, -2048, 0 }
+		// @formatter:on
 	};
 	
 	// Infusers
@@ -339,6 +228,11 @@ public class AteliaManager extends Script
 	
 	static List<Npc> FortessSpawns = new ArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code AteliaManager} class.<br>
+	 * This constructor initializes all necessary NPCs, talk IDs, and spawn data.<br>
+	 * It ensures that the manager is properly configured when the script starts.
+	 */
 	private AteliaManager()
 	{
 		addStartNpc(BARTON, GLENKI, HAYUK, HURAK, ELISE, LAFFIAN, JULIA, MION, ELIYAH, SHERRY, SAYLEM, NIKA);
@@ -355,6 +249,14 @@ public class AteliaManager extends Script
 		addAttackId(ATELIA_CURSE);
 	}
 	
+	/**
+	 * Handles various game events for the Atelia Fortress area.<br>
+	 * It shows the dialogue pages and gives the teleport device items.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} object associated with the current action.
+	 * @param player The {@code Player} object interacting with the script.
+	 * @return A {@code String} containing HTML text if applicable, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -394,7 +296,7 @@ public class AteliaManager extends Script
 				}
 				else
 				{
-					htmltext = "34059-2.htm"; // fix
+					htmltext = "34059-2.htm"; // fix.
 				}
 				break;
 			}
@@ -407,7 +309,7 @@ public class AteliaManager extends Script
 				}
 				else
 				{
-					htmltext = "34060-2.htm"; // todo off html text
+					htmltext = "34060-2.htm"; // todo off html text.
 				}
 				break;
 			}
@@ -420,7 +322,7 @@ public class AteliaManager extends Script
 				}
 				else
 				{
-					htmltext = "34061-2.htm"; // fix
+					htmltext = "34061-2.htm"; // fix.
 				}
 				break;
 			}
@@ -433,11 +335,28 @@ public class AteliaManager extends Script
 				}
 				else
 				{
-					htmltext = "34062-2.htm"; // fix
+					htmltext = "34062-2.htm"; // fix.
 				}
 				break;
 			}
-			// Stronghold's
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timers of the Atelia Fortress area.<br>
+	 * It spawns and despawns the stronghold monsters, handles the blockade, poison and curse effects, and manages the alert and spy spawns.
+	 * @param event The unique identifier for the timer to be processed.
+	 * @param npc The {@code Npc} object associated with the current action.
+	 * @param player The {@code Player} object interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			// Stronghold's.
 			case "SH_1":
 			{
 				if (npc == null)
@@ -625,87 +544,142 @@ public class AteliaManager extends Script
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It may trigger special skills or broadcast messages based on the NPC type.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		final int chance = getRandom(1000);
-		if (ArrayUtil.contains(ATELIA_CURSE, npc.getId()))
+		switch (npc.getId())
 		{
-			if (!npc.isCastingNow() && (chance <= 20))
+			// The mobs of the floor that carry the curse cast it rather than speak.
+			case 23506:
+			case 23508:
+			case 23511:
+			case 23512:
 			{
-				npc.setTarget(attacker);
-				npc.doCast(getRandomEntry(ATELIA_POISON).getSkill());
+				if (!npc.isCastingNow() && (chance <= 20))
+				{
+					npc.setTarget(attacker);
+					npc.doCast(getRandomEntry(ATELIA_POISON).getSkill());
+				}
+				break;
 			}
-		}
-		else if (ArrayUtil.contains(FLOOR_MOBS, npc.getId()) && (chance > 90))
-		{
-			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), ATELIA_MSG[getRandom(1)]));
+			case 23505:
+			case 23507:
+			case 23509:
+			case 23510:
+			{
+				if (chance > 90)
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), ATELIA_MSG[getRandom(1)]));
+				}
+				break;
+			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles quest progress and triggers specific events based on the NPC type.<br>
+	 * It can also check if the kill was performed by a summon.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the NPC.
+	 * @param isSummon A boolean indicating if the kill was made by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if ((npc.getZ() <= -2804) && (npc.getZ() >= -2999) && (npc.getId() == INFUSER_1))
+		final int npcZ = npc.getZ();
+		final int npcId = npc.getId();
+		
+		if ((npcZ <= -2804) && (npcZ >= -2999) && (npcId == INFUSER_1))
 		{
-			startQuestTimer("SH_1", 100, null, null);
+			startScriptTimer("SH_1", 100);
 		}
 		
-		if ((npc.getZ() <= -2029) && (npc.getZ() >= -2050) && (npc.getId() == INFUSER_1))
+		if ((npcZ <= -2029) && (npcZ >= -2050) && (npcId == INFUSER_1))
 		{
-			startQuestTimer("SH_2", 100, null, null);
+			startScriptTimer("SH_2", 100);
 		}
 		
-		if ((npc.getZ() <= -1419) && (npc.getZ() >= -1520) && (npc.getId() == INFUSER_2))
+		if ((npcZ <= -1419) && (npcZ >= -1520) && (npcId == INFUSER_2))
 		{
-			startQuestTimer("SH_3", 100, null, null);
+			startScriptTimer("SH_3", 100);
 		}
 		
-		if ((npc.getZ() <= -1552) && (npc.getZ() >= -1580) && (npc.getId() == INFUSER_2))
+		if ((npcZ <= -1552) && (npcZ >= -1580) && (npcId == INFUSER_2))
 		{
-			startQuestTimer("SH_4", 100, null, null);
+			startScriptTimer("SH_4", 100);
 		}
 		
-		if (npc.getId() == GUARD)
+		switch (npcId)
 		{
-			_killCount++;
-			if (_killCount == 2)
+			case GUARD:
 			{
-				openDoor(18190002, 0);
-				openDoor(18190004, 0);
-				startQuestTimer("DOOR_CLOSE", SBCANCEL, npc, killer);
+				_killCount++;
+				if (_killCount == 2)
+				{
+					openDoor(18190002, 0);
+					openDoor(18190004, 0);
+					startScriptTimer("DOOR_CLOSE", SBCANCEL, npc, killer);
+				}
+				break;
 			}
-		}
-		else if (npc.getId() == HUMMEL)
-		{
-			startQuestTimer("SB_1", 100, npc, killer);
-		}
-		else if (npc.getId() == GEORK)
-		{
-			startQuestTimer("SB_2", 100, npc, killer);
-		}
-		else if (npc.getId() == BURNSTEIN)
-		{
-			addSpawn(DEVIANNE, DEVIANNE_LOC, false, DDESPAWN);
-			startQuestTimer("SPY_CLEAR", 100, npc, null);
-			startQuestTimer("SB_3", 100, npc, killer);
-		}
-		else if (ArrayUtil.contains(FLOOR_MOBS, npc.getId()) && (getRandom(100) <= 6))
-		{
-			startQuestTimer("ALERT", 100, npc, killer);
+			case HUMMEL:
+			{
+				startScriptTimer("SB_1", 100, npc, killer);
+				break;
+			}
+			case GEORK:
+			{
+				startScriptTimer("SB_2", 100, npc, killer);
+				break;
+			}
+			case BURNSTEIN:
+			{
+				addSpawn(DEVIANNE, DEVIANNE_LOC, false, DDESPAWN);
+				startScriptTimer("SPY_CLEAR", 100, npc);
+				startScriptTimer("SB_3", 100, npc, killer);
+				break;
+			}
+			default:
+			{
+				if (ArrayUtil.contains(FLOOR_MOBS, npcId) && (getRandom(100) <= 6))
+				{
+					startScriptTimer("ALERT", 100, npc, killer);
+				}
+				break;
+			}
 		}
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * This method determines which dialogue file should be displayed.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-1.htm";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific quest timers based on the NPC ID.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -713,23 +687,28 @@ public class AteliaManager extends Script
 		{
 			case HUMMEL:
 			{
-				startQuestTimer("SB_1_C", 100, npc, null);
+				startScriptTimer("SB_1_C", 100, npc);
 				break;
 			}
 			case GEORK:
 			{
-				startQuestTimer("SB_2_C", 100, npc, null);
+				startScriptTimer("SB_2_C", 100, npc);
 				break;
 			}
 			case BURNSTEIN:
 			{
-				startQuestTimer("SB_3_C", 100, npc, null);
-				startQuestTimer("SPY_SPAWN", 100, npc, null);
+				startScriptTimer("SB_3_C", 100, npc);
+				startScriptTimer("SPY_SPAWN", 100, npc);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AteliaManager} class.<br>
+	 * It initializes a new instance of the manager to start the script logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AteliaManager();

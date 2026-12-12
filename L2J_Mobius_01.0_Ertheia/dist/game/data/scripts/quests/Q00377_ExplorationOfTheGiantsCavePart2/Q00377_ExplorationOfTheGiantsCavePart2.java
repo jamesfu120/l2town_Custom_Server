@@ -30,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Exploration of the Giants' Cave Part 2 (377)
- * @author nonom
+ * @author nonom, Mobius
  */
 public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 {
@@ -85,6 +85,11 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 		{
 			case "31147-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 79))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -97,6 +102,11 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 			}
 			case "31147-quit.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.areas.Hellbound.AI.Zones.TowerOfNaia;
 
@@ -26,7 +30,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.DoorData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -45,8 +48,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Tower Of Naia.
- * @author GKR
+ * This class handles the logic for the Tower of Naia area.<br>
+ * It manages specific zone behaviors and scripts related to this location.
+ * @author GKR, Mobius
  */
 public class TowerOfNaia extends Script
 {
@@ -112,9 +116,9 @@ public class TowerOfNaia extends Script
 		"Wind",
 		"Earth"
 	};
-	// @formatter:off
 	private static final int[][] SPORES_MOVE_POINTS =
 	{
+		// @formatter:off
 		{-46080, 246368, -14183},
 		{-44816, 246368, -14183},
 		{-44224, 247440, -14184},
@@ -128,8 +132,8 @@ public class TowerOfNaia extends Script
 		{-44767, 247419, -14183},
 		{-46207, 247417, -14183},
 		{-45462, 248174, -14183},
+		// @formatter:on
 	};
-	// @formatter:on
 	private static final String[] SPORES_NPCSTRING_ID =
 	{
 		"...It's $s1...",
@@ -139,7 +143,9 @@ public class TowerOfNaia extends Script
 	};
 	
 	private static Map<Integer, int[]> DOORS = new HashMap<>();
-	private static Map<Integer, Integer> ZONES = new HashMap<>();
+	private static Map<Integer, ZoneType> ZONES = new HashMap<>();
+	private static final ZoneType CORE_ZONE = ZoneManager.getInstance().getZoneById(200100);
+	private static final ZoneType PILLAR_ZONE = ZoneManager.getInstance().getZoneById(200101);
 	private static Map<Integer, int[][]> SPAWNS = new HashMap<>();
 	
 	private Monster _lock;
@@ -221,18 +227,18 @@ public class TowerOfNaia extends Script
 			18250024
 		});
 		
-		ZONES.put(18494, 200020);
-		ZONES.put(18495, 200021);
-		ZONES.put(18496, 200022);
-		ZONES.put(18497, 200023);
-		ZONES.put(18498, 200024);
-		ZONES.put(18499, 200025);
-		ZONES.put(18500, 200026);
-		ZONES.put(18501, 200027);
-		ZONES.put(18502, 200028);
-		ZONES.put(18503, 200029);
-		ZONES.put(18504, 200030);
-		ZONES.put(18505, 200031);
+		ZONES.put(18494, ZoneManager.getInstance().getZoneById(200020));
+		ZONES.put(18495, ZoneManager.getInstance().getZoneById(200021));
+		ZONES.put(18496, ZoneManager.getInstance().getZoneById(200022));
+		ZONES.put(18497, ZoneManager.getInstance().getZoneById(200023));
+		ZONES.put(18498, ZoneManager.getInstance().getZoneById(200024));
+		ZONES.put(18499, ZoneManager.getInstance().getZoneById(200025));
+		ZONES.put(18500, ZoneManager.getInstance().getZoneById(200026));
+		ZONES.put(18501, ZoneManager.getInstance().getZoneById(200027));
+		ZONES.put(18502, ZoneManager.getInstance().getZoneById(200028));
+		ZONES.put(18503, ZoneManager.getInstance().getZoneById(200029));
+		ZONES.put(18504, ZoneManager.getInstance().getZoneById(200030));
+		ZONES.put(18505, ZoneManager.getInstance().getZoneById(200031));
 		// @formatter:off
 		SPAWNS.put(18494, new int[][]
 		{
@@ -341,6 +347,11 @@ public class TowerOfNaia extends Script
 		// @formatter:on
 	}
 	
+	/**
+	 * Initializes the {@code TowerOfNaia} script.<br>
+	 * This constructor registers all necessary NPC interactions and IDs.<br>
+	 * It also sets up the initial room states and spawns starting entities.
+	 */
 	public TowerOfNaia()
 	{
 		addFirstTalkId(CONTROLLER);
@@ -376,6 +387,196 @@ public class TowerOfNaia extends Script
 		spawnElpy();
 	}
 	
+	/**
+	 * Handles various script events for the Tower of Naia. <br>
+	 * It manages spore spawning, room transitions, and teleportation logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		String htmltext = event;
+		
+		if (npc == null)
+		{
+			return null;
+		}
+		
+		final int npcId = npc.getId();
+		if (event.equalsIgnoreCase("18492-05.htm"))
+		{
+			if ((_lock == null) || (_lock.getCurrentHp() > (_lock.getMaxHp() / 10)))
+			{
+				htmltext = null;
+				npc.setTarget(player);
+				npc.doCast(SkillData.getInstance().getSkill(5527, 1));
+			}
+		}
+		else if (event.equalsIgnoreCase("teleport") && (_lock != null))
+		{
+			htmltext = null;
+			final Party party = player.getParty();
+			if (party != null)
+			{
+				if (LocationUtil.checkIfInRange(3000, party.getLeader(), npc, true))
+				{
+					for (Player partyMember : party.getMembers())
+					{
+						if (LocationUtil.checkIfInRange(2000, partyMember, npc, true))
+						{
+							partyMember.teleToLocation(-47271, 246098, -9120, 0, true);
+						}
+					}
+					
+					_lock.deleteMe();
+					_lock = null;
+					cancelScriptTimers("spawn_lock");
+					startScriptTimer("spawn_lock", 1200000);
+				}
+				else
+				{
+					npc.setTarget(player);
+					npc.doCast(SkillData.getInstance().getSkill(5527, 1));
+				}
+			}
+			else
+			{
+				player.teleToLocation(-47271, 246098, -9120);
+				_lock.deleteMe();
+				_lock = null;
+				cancelScriptTimers("spawn_lock");
+				startScriptTimer("spawn_lock", 1200000);
+			}
+		}
+		else if (event.equalsIgnoreCase("go") && _activeRooms.containsKey(npcId) && !_activeRooms.get(npcId))
+		{
+			htmltext = null;
+			final Party party = player.getParty();
+			if (party != null)
+			{
+				removeForeigners(npcId, party);
+				startRoom(npcId);
+				startScriptTimer("STOP_ROOM_" + npcId, 300000, npc);
+			}
+			else
+			{
+				player.sendPacket(SystemMessageId.YOU_CAN_OPERATE_THE_MACHINE_WHEN_YOU_PARTICIPATE_IN_THE_PARTY);
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timers of the Tower of Naia.<br>
+	 * It manages the spawning of the Naia Lock, the spore challenge and the despawning of spores.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		// Timer. Spawns Naia Lock.
+		if (event.equalsIgnoreCase("spawn_lock"))
+		{
+			_lock = addSpawn(LOCK, 16409, 244438, 11620, -1048, false, 0, false).asMonster();
+			_counter = 90;
+		}
+		
+		// Timer. Depending of _challengeState despans all spawned spores, or spores, reached assembly point.
+		else if (event.equalsIgnoreCase("despawn_total"))
+		{
+			// Spores is not attacked too long - despawn them all, reinit values.
+			if (_challengeState == STATE_SPORE_IDLE_TOO_LONG)
+			{
+				removeSpores();
+				initSporeChallenge();
+			}
+			// Spores are moving to assembly point. Despawn all reached, check for reached spores count.
+			else if ((_challengeState == STATE_SPORE_CHALLENGE_SUCCESSFULL) && (_winIndex >= 0))
+			{
+				// Requirements are met, despawn all spores, spawn Epidos.
+				if ((_despawnedSporesCount.get() >= 10) || _sporeSpawn.isEmpty())
+				{
+					removeSpores();
+					_despawnedSporesCount.set(0);
+					final int[] coords = SPORES_MERGE_POSITION[_winIndex];
+					addSpawn(EPIDOSES[_winIndex], coords[0], coords[1], coords[2], 0, false, 0, false);
+					initSporeChallenge();
+				}
+				// Requirements aren't met, despawn reached spores.
+				else
+				{
+					final Iterator<Npc> it = _sporeSpawn.iterator();
+					while (it.hasNext())
+					{
+						final Npc spore = it.next();
+						if ((spore != null) && !spore.isDead() && (spore.getX() == spore.getSpawn().getX()) && (spore.getY() == spore.getSpawn().getY()))
+						{
+							spore.deleteMe();
+							it.remove();
+							_despawnedSporesCount.incrementAndGet();
+						}
+					}
+					
+					startScriptTimer("despawn_total", 3000);
+				}
+			}
+		}
+		
+		else if (event.equals("SPAWN_ELPY"))
+		{
+			addSpawn(MUTATED_ELPY, -45474, 247450, -13994, 49152, false, 0, false);
+		}
+		
+		else if (event.startsWith("STOP_ROOM_"))
+		{
+			initRoom(npc.getId());
+		}
+		
+		else if ((npc != null) && event.equalsIgnoreCase("despawn_spore") && !npc.isDead() && (_challengeState == STATE_SPORE_CHALLENGE_IN_PROGRESS))
+		{
+			final int npcId = npc.getId();
+			_sporeSpawn.remove(npc);
+			
+			if (npcId == SPORE_BASIC)
+			{
+				spawnRandomSpore();
+				spawnRandomSpore();
+			}
+			
+			else if ((npcId >= SPORE_FIRE) && (npcId <= SPORE_EARTH))
+			{
+				_despawnedSporesCount.incrementAndGet();
+				
+				if (_despawnedSporesCount.get() < SELF_DESPAWN_LIMIT)
+				{
+					spawnOppositeSpore(npcId);
+				}
+				else
+				{
+					_challengeState = STATE_SPORE_IDLE_TOO_LONG;
+					startScriptTimer("despawn_total", 60000);
+				}
+			}
+			
+			npc.deleteMe();
+		}
+	}
+	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue to show based on the {@code Npc} ID.<br>
+	 * If the {@code Npc} is a room manager, it checks if the player is in a party.<br>
+	 * Otherwise, it falls back to the default behavior.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return The name of the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -403,158 +604,16 @@ public class TowerOfNaia extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		String htmltext = event;
-		
-		// Timer. Spawns Naia Lock
-		if (event.equalsIgnoreCase("spawn_lock"))
-		{
-			htmltext = null;
-			_lock = addSpawn(LOCK, 16409, 244438, 11620, -1048, false, 0, false).asMonster();
-			_counter = 90;
-		}
-		
-		// Timer. Depending of _challengeState despans all spawned spores, or spores, reached assembly point
-		else if (event.equalsIgnoreCase("despawn_total"))
-		{
-			// Spores is not attacked too long - despawn them all, reinit values
-			if (_challengeState == STATE_SPORE_IDLE_TOO_LONG)
-			{
-				removeSpores();
-				initSporeChallenge();
-			}
-			// Spores are moving to assembly point. Despawn all reached, check for reached spores count.
-			else if ((_challengeState == STATE_SPORE_CHALLENGE_SUCCESSFULL) && (_winIndex >= 0))
-			{
-				// Requirements are met, despawn all spores, spawn Epidos
-				if ((_despawnedSporesCount.get() >= 10) || _sporeSpawn.isEmpty())
-				{
-					removeSpores();
-					_despawnedSporesCount.set(0);
-					final int[] coords = SPORES_MERGE_POSITION[_winIndex];
-					addSpawn(EPIDOSES[_winIndex], coords[0], coords[1], coords[2], 0, false, 0, false);
-					initSporeChallenge();
-				}
-				// Requirements aren't met, despawn reached spores
-				else
-				{
-					final Iterator<Npc> it = _sporeSpawn.iterator();
-					while (it.hasNext())
-					{
-						final Npc spore = it.next();
-						if ((spore != null) && !spore.isDead() && (spore.getX() == spore.getSpawn().getX()) && (spore.getY() == spore.getSpawn().getY()))
-						{
-							spore.deleteMe();
-							it.remove();
-							_despawnedSporesCount.incrementAndGet();
-						}
-					}
-					
-					startQuestTimer("despawn_total", 3000, null, null);
-				}
-			}
-		}
-		
-		if (npc == null)
-		{
-			return null;
-		}
-		
-		final int npcId = npc.getId();
-		if (event.equalsIgnoreCase("despawn_spore") && !npc.isDead() && (_challengeState == STATE_SPORE_CHALLENGE_IN_PROGRESS))
-		{
-			htmltext = null;
-			_sporeSpawn.remove(npc);
-			
-			if (npcId == SPORE_BASIC)
-			{
-				spawnRandomSpore();
-				spawnRandomSpore();
-			}
-			
-			else if ((npcId >= SPORE_FIRE) && (npcId <= SPORE_EARTH))
-			{
-				_despawnedSporesCount.incrementAndGet();
-				
-				if (_despawnedSporesCount.get() < SELF_DESPAWN_LIMIT)
-				{
-					spawnOppositeSpore(npcId);
-				}
-				else
-				{
-					_challengeState = STATE_SPORE_IDLE_TOO_LONG;
-					startQuestTimer("despawn_total", 60000, null, null);
-				}
-			}
-			
-			npc.deleteMe();
-		}
-		else if (event.equalsIgnoreCase("18492-05.htm"))
-		{
-			if ((_lock == null) || (_lock.getCurrentHp() > (_lock.getMaxHp() / 10)))
-			{
-				htmltext = null;
-				npc.setTarget(player);
-				npc.doCast(SkillData.getInstance().getSkill(5527, 1));
-			}
-		}
-		else if (event.equalsIgnoreCase("teleport") && (_lock != null))
-		{
-			htmltext = null;
-			final Party party = player.getParty();
-			if (party != null)
-			{
-				if (LocationUtil.checkIfInRange(3000, party.getLeader(), npc, true))
-				{
-					for (Player partyMember : party.getMembers())
-					{
-						if (LocationUtil.checkIfInRange(2000, partyMember, npc, true))
-						{
-							partyMember.teleToLocation(-47271, 246098, -9120, true);
-						}
-					}
-					
-					_lock.deleteMe();
-					_lock = null;
-					cancelQuestTimers("spawn_lock");
-					startQuestTimer("spawn_lock", 1200000, null, null);
-				}
-				else
-				{
-					npc.setTarget(player);
-					npc.doCast(SkillData.getInstance().getSkill(5527, 1));
-				}
-			}
-			else
-			{
-				player.teleToLocation(-47271, 246098, -9120);
-				_lock.deleteMe();
-				_lock = null;
-				cancelQuestTimers("spawn_lock");
-				startQuestTimer("spawn_lock", 1200000, null, null);
-			}
-		}
-		else if (event.equalsIgnoreCase("go") && _activeRooms.containsKey(npcId) && !_activeRooms.get(npcId))
-		{
-			htmltext = null;
-			final Party party = player.getParty();
-			if (party != null)
-			{
-				removeForeigners(npcId, party);
-				startRoom(npcId);
-				ThreadPool.schedule(new StopRoomTask(npcId), 300000);
-			}
-			else
-			{
-				player.sendPacket(SystemMessageId.YOU_CAN_OPERATE_THE_MACHINE_WHEN_YOU_PARTICIPATE_IN_THE_PARTY);
-			}
-		}
-		
-		return htmltext;
-	}
-	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * This method checks if the target is a specific lock and triggers events based on its remaining health.<br>
+	 * It can spawn minions or broadcast messages to players.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -580,6 +639,14 @@ public class TowerOfNaia extends Script
 		}
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It manages quest timers, door states, and spore challenge progression.<br>
+	 * The behavior changes based on the specific ID of the {@code Npc} killed.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -587,20 +654,19 @@ public class TowerOfNaia extends Script
 		if (npcId == LOCK)
 		{
 			_lock = null;
-			cancelQuestTimers("spawn_lock");
-			startQuestTimer("spawn_lock", 300000, null, null);
+			cancelScriptTimers("spawn_lock");
+			startScriptTimer("spawn_lock", 300000);
 		}
-		
 		else if (Arrays.binarySearch(TOWER_MONSTERS, npcId) >= 0)
 		{
 			int managerId = 0;
 			for (ZoneType zone : ZoneManager.getInstance().getZones(npc.getX(), npc.getY(), npc.getZ()))
 			{
-				if (ZONES.containsValue(zone.getId()))
+				if (ZONES.containsValue(zone))
 				{
-					for (Entry<Integer, Integer> entry : ZONES.entrySet())
+					for (Entry<Integer, ZoneType> entry : ZONES.entrySet())
 					{
-						if (entry.getValue() == zone.getId())
+						if (entry.getValue() == zone)
 						{
 							managerId = entry.getKey();
 							break;
@@ -626,7 +692,7 @@ public class TowerOfNaia extends Script
 			_challengeState = STATE_SPORE_CHALLENGE_IN_PROGRESS;
 			markElpyRespawn();
 			DoorData.getInstance().getDoor(18250025).closeMe();
-			ZoneManager.getInstance().getZoneById(200100).setEnabled(true);
+			CORE_ZONE.setEnabled(true);
 			
 			for (int i = 0; i < 10; i++)
 			{
@@ -658,16 +724,18 @@ public class TowerOfNaia extends Script
 						_indexCount[sporeGroup] -= 2;
 					}
 					
-					if (_indexCount[Math.abs(sporeGroup - 1)] > 0)
+					final int absSporeGroupMinusOne = Math.abs(sporeGroup - 1);
+					if (_indexCount[absSporeGroupMinusOne] > 0)
 					{
-						_indexCount[Math.abs(sporeGroup - 1)]--;
+						_indexCount[absSporeGroupMinusOne]--;
 					}
-					else if (_indexCount[Math.abs(sporeGroup - 1)] < 0)
+					else if (_indexCount[absSporeGroupMinusOne] < 0)
 					{
-						_indexCount[Math.abs(sporeGroup - 1)]++;
+						_indexCount[absSporeGroupMinusOne]++;
 					}
 					
-					if ((Math.abs(_indexCount[sporeGroup]) < ELEMENT_INDEX_LIMIT) && (Math.abs(_indexCount[sporeGroup]) > 0) && ((_indexCount[sporeGroup] % 20) == 0) && (getRandom(100) < 50))
+					final int absIndexCountSporeGroup = Math.abs(_indexCount[sporeGroup]);
+					if ((absIndexCountSporeGroup < ELEMENT_INDEX_LIMIT) && (absIndexCountSporeGroup > 0) && ((_indexCount[sporeGroup] % 20) == 0) && (getRandom(100) < 50))
 					{
 						final String el = ELEMENTS_NAME[Arrays.binarySearch(ELEMENTS, npcId)];
 						for (Npc spore : _sporeSpawn)
@@ -679,7 +747,7 @@ public class TowerOfNaia extends Script
 						}
 					}
 					
-					if (Math.abs(_indexCount[sporeGroup]) < ELEMENT_INDEX_LIMIT)
+					if (absIndexCountSporeGroup < ELEMENT_INDEX_LIMIT)
 					{
 						if ((((_indexCount[sporeGroup] > 0) && ((npcId == SPORE_FIRE) || (npcId == SPORE_WIND))) || ((_indexCount[sporeGroup] <= 0) && ((npcId == SPORE_WATER) || (npcId == SPORE_EARTH)))) && (getRandom(1000) > 200))
 						{
@@ -691,7 +759,7 @@ public class TowerOfNaia extends Script
 						}
 					}
 					else
-					// index value was reached
+					// Index value was reached.
 					{
 						_challengeState = STATE_SPORE_CHALLENGE_SUCCESSFULL;
 						_despawnedSporesCount.set(0);
@@ -705,13 +773,19 @@ public class TowerOfNaia extends Script
 							}
 						}
 						
-						startQuestTimer("despawn_total", 3000, null, null);
+						startScriptTimer("despawn_total", 3000);
 					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles specific logic for the mutated Elpy and spore NPCs.<br>
+	 * If a spore spawns during a challenge, it is added to the active list and moved to a random location.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -719,9 +793,9 @@ public class TowerOfNaia extends Script
 		if (npcId == MUTATED_ELPY)
 		{
 			DoorData.getInstance().getDoor(18250025).openMe();
-			ZoneManager.getInstance().getZoneById(200100).setEnabled(false);
-			ZoneManager.getInstance().getZoneById(200101).setEnabled(true);
-			ZoneManager.getInstance().getZoneById(200101).setEnabled(false);
+			CORE_ZONE.setEnabled(false);
+			PILLAR_ZONE.setEnabled(true);
+			PILLAR_ZONE.setEnabled(false);
 		}
 		else if (((npcId == SPORE_BASIC) || ((npcId >= SPORE_FIRE) && (npcId <= SPORE_EARTH))) && (_challengeState == STATE_SPORE_CHALLENGE_IN_PROGRESS))
 		{
@@ -730,10 +804,17 @@ public class TowerOfNaia extends Script
 			final int[] coord = getRandomEntry(SPORES_MOVE_POINTS);
 			npc.getSpawn().setXYZ(coord[0], coord[1], coord[2]);
 			npc.getAI().setIntentionMoveTo(new Location(coord[0], coord[1], coord[2]));
-			startQuestTimer("despawn_spore", 60000, npc, null);
+			startScriptTimer("despawn_spore", 60000, npc);
 		}
 	}
 	
+	/**
+	 * Determines the group category for a specific spore.<br>
+	 * It maps different {@code SPORE_*} types to numeric group IDs.<br>
+	 * Returns -1 if the ID does not match any known spore type.
+	 * @param sporeId The unique identifier of the spore.
+	 * @return The integer group index or -1 if invalid.
+	 */
 	private int getSporeGroup(int sporeId)
 	{
 		int ret;
@@ -754,12 +835,19 @@ public class TowerOfNaia extends Script
 			default:
 			{
 				ret = -1;
+				break;
 			}
 		}
 		
 		return ret;
 	}
 	
+	/**
+	 * Initializes the room state for a specific manager.<br>
+	 * This method removes all players and clears active spawns.<br>
+	 * It also updates the door states based on the provided ID.
+	 * @param managerId The unique identifier for the room manager.
+	 */
 	protected void initRoom(int managerId)
 	{
 		removeAllPlayers(managerId);
@@ -787,6 +875,11 @@ public class TowerOfNaia extends Script
 		}
 	}
 	
+	/**
+	 * Resets the spore challenge variables to their default values.<br>
+	 * Disables and enables specific zones via {@code ZoneManager}.<br>
+	 * Clears the current progress for spores and win indices.
+	 */
 	private void initSporeChallenge()
 	{
 		_despawnedSporesCount.set(0);
@@ -794,17 +887,30 @@ public class TowerOfNaia extends Script
 		_winIndex = -1;
 		_indexCount[0] = 0;
 		_indexCount[1] = 0;
-		ZoneManager.getInstance().getZoneById(200100).setEnabled(false);
-		ZoneManager.getInstance().getZoneById(200101).setEnabled(false);
-		ZoneManager.getInstance().getZoneById(200101).setEnabled(true);
+		CORE_ZONE.setEnabled(false);
+		PILLAR_ZONE.setEnabled(false);
+		PILLAR_ZONE.setEnabled(true);
 	}
 	
+	/**
+	 * Calculates a random time for the next Elpy respawn.<br>
+	 * Saves this timestamp into the {@code elpy_respawn_time} global variable.<br>
+	 * The calculation uses a range between 43200 and 216000 milliseconds.
+	 */
 	private void markElpyRespawn()
 	{
 		final long respawnTime = (getRandom(43200, 216000) * 1000) + System.currentTimeMillis();
 		GlobalVariablesManager.getInstance().set("elpy_respawn_time", respawnTime);
 	}
 	
+	/**
+	 * Moves an {@code Npc} to a specific set of coordinates.<br>
+	 * This method calculates the travel time and updates the NPC's movement state.<br>
+	 * It disables core AI while the NPC is moving to its destination.
+	 * @param npc The {@code Npc} entity to move.
+	 * @param coords An array containing the target X, Y, and Z coordinates.
+	 * @return The estimated time in milliseconds to reach the destination, or 100 if the NPC is null.
+	 */
 	private int moveTo(Npc npc, int[] coords)
 	{
 		int time = 0;
@@ -823,6 +929,11 @@ public class TowerOfNaia extends Script
 		return time == 0 ? 100 : time;
 	}
 	
+	/**
+	 * Spawns the {@code MUTATED_ELPY} entity.<br>
+	 * Checks the current time against the stored respawn timestamp.<br>
+	 * Schedules the spawn with a script timer if the timer has not expired.
+	 */
 	private void spawnElpy()
 	{
 		final long respawnTime = GlobalVariablesManager.getInstance().getLong("elpy_respawn_time", 0);
@@ -832,21 +943,41 @@ public class TowerOfNaia extends Script
 		}
 		else
 		{
-			ThreadPool.schedule(() -> addSpawn(MUTATED_ELPY, -45474, 247450, -13994, 49152, false, 0, false), respawnTime - System.currentTimeMillis());
+			startScriptTimer("SPAWN_ELPY", respawnTime - System.currentTimeMillis());
 		}
 	}
 	
+	/**
+	 * Creates and spawns a random spore NPC.<br>
+	 * It selects either the fire or earth type randomly.<br>
+	 * The NPC is placed at a specific set of coordinates.
+	 * @return The newly created {@code Npc} object.
+	 */
 	private Npc spawnRandomSpore()
 	{
 		return addSpawn(getRandom(SPORE_FIRE, SPORE_EARTH), -45474, 247450, -13994, 49152, false, 0, false);
 	}
 	
+	/**
+	 * Spawns an NPC that is the elemental opposite of a given spore.<br>
+	 * It finds the index of the source spore in the {@code ELEMENTS} array.<br>
+	 * Then it spawns the corresponding element from the {@code OPPOSITE_ELEMENTS} list.
+	 * @param srcSporeId The ID of the original spore used to determine the opposite type.
+	 * @return The spawned {@code Npc} object, or {@code null} if the ID is not found.
+	 */
 	private Npc spawnOppositeSpore(int srcSporeId)
 	{
 		final int idx = Arrays.binarySearch(ELEMENTS, srcSporeId);
 		return idx >= 0 ? addSpawn(OPPOSITE_ELEMENTS[idx], -45474, 247450, -13994, 49152, false, 0, false) : null;
 	}
 	
+	/**
+	 * Activates a specific room instance.<br>
+	 * Sets the room status to active in the internal map.<br>
+	 * Closes the entry door if it exists for this manager.<br>
+	 * Spawns all NPCs associated with the given manager ID.
+	 * @param managerId The unique identifier for the room manager.
+	 */
 	private void startRoom(int managerId)
 	{
 		_activeRooms.put(managerId, true);
@@ -874,11 +1005,18 @@ public class TowerOfNaia extends Script
 		}
 	}
 	
+	/**
+	 * Removes players who are not part of the specified party from a zone.<br>
+	 * This method checks if a player belongs to the same group as the provided {@code Party}.<br>
+	 * If they do not belong, they are teleported to a specific location.
+	 * @param managerId The unique identifier for the zone manager.
+	 * @param party The party that is allowed to remain in the zone.
+	 */
 	private void removeForeigners(int managerId, Party party)
 	{
-		if ((party != null) && ZONES.containsKey(managerId) && (ZoneManager.getInstance().getZoneById(ZONES.get(managerId)) != null))
+		final ZoneType zone = ZONES.get(managerId);
+		if ((party != null) && (zone != null))
 		{
-			final ZoneType zone = ZoneManager.getInstance().getZoneById(ZONES.get(managerId));
 			for (Player player : zone.getPlayersInside())
 			{
 				if (player != null)
@@ -893,11 +1031,17 @@ public class TowerOfNaia extends Script
 		}
 	}
 	
+	/**
+	 * Removes all players from a specific zone.<br>
+	 * This method teleports every {@code Player} inside the zone to a default location.<br>
+	 * It checks if the zone exists and is valid before proceeding.
+	 * @param managerId The unique identifier for the zone manager.
+	 */
 	private void removeAllPlayers(int managerId)
 	{
-		if (ZONES.containsKey(managerId) && (ZoneManager.getInstance().getZoneById(ZONES.get(managerId)) != null))
+		final ZoneType zone = ZONES.get(managerId);
+		if (zone != null)
 		{
-			final ZoneType zone = ZoneManager.getInstance().getZoneById(ZONES.get(managerId));
 			for (Player player : zone.getPlayersInside())
 			{
 				if (player != null)
@@ -908,6 +1052,12 @@ public class TowerOfNaia extends Script
 		}
 	}
 	
+	/**
+	 * Removes all active spores from the current area.<br>
+	 * This method iterates through the {@code _sporeSpawn} collection.<br>
+	 * It deletes any living {@code Npc} objects found in that list.<br>
+	 * Finally, it clears the list and cancels the {@code "despawn_spore"} quest timers.
+	 */
 	private void removeSpores()
 	{
 		for (Npc spore : _sporeSpawn)
@@ -919,22 +1069,6 @@ public class TowerOfNaia extends Script
 		}
 		
 		_sporeSpawn.clear();
-		cancelQuestTimers("despawn_spore");
-	}
-	
-	private class StopRoomTask implements Runnable
-	{
-		private final int _managerId;
-		
-		public StopRoomTask(int managerId)
-		{
-			_managerId = managerId;
-		}
-		
-		@Override
-		public void run()
-		{
-			initRoom(_managerId);
-		}
+		cancelScriptTimers("despawn_spore");
 	}
 }

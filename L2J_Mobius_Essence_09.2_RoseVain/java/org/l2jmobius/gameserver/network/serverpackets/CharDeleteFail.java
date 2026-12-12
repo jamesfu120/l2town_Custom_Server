@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.CharacterDeleteFailType;
 
+/**
+ * This packet is sent to the client when a character deletion attempt fails.<br>
+ * It contains information regarding the specific reason for the failure.
+ */
 public class CharDeleteFail extends ServerPacket
 {
 	private final int _error;
 	
+	/**
+	 * This constructor creates a new {@code CharDeleteFail} packet.<br>
+	 * It sets the internal error code based on the provided type.
+	 * @param type The specific reason why the character deletion failed.
+	 */
 	public CharDeleteFail(CharacterDeleteFailType type)
 	{
 		_error = type.ordinal();

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client about an {@code AbnormalVisualEffect} associated with an {@code Npc}.<br>
+ * It is used to synchronize visual status effects between the server and the client.
  * @author Sdw
  */
 public class NpcInfoAbnormalVisualEffect extends ServerPacket
@@ -35,6 +37,11 @@ public class NpcInfoAbnormalVisualEffect extends ServerPacket
 	private final Set<AbnormalVisualEffect> _abnormalVisualEffects;
 	private final Team _team;
 	
+	/**
+	 * Creates a new {@code NpcInfoAbnormalVisualEffect} packet.<br>
+	 * This constructor initializes the packet with a specific {@code Npc}.
+	 * @param npc The {@code Npc} entity to associate with this effect.
+	 */
 	public NpcInfoAbnormalVisualEffect(Npc npc)
 	{
 		_npc = npc;

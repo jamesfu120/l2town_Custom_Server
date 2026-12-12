@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a question mark during the tutorial.<br>
+ * It helps guide the player by highlighting specific UI elements or actions.
  * @author Mobius
  */
 public class TutorialShowQuestionMark extends ServerPacket
@@ -32,6 +34,12 @@ public class TutorialShowQuestionMark extends ServerPacket
 	private final int _markId;
 	private final int _markType;
 	
+	/**
+	 * This constructor initializes a new {@code TutorialShowQuestionMark} packet.<br>
+	 * It sets the specific identification and type for the tutorial marker.
+	 * @param markId The unique identifier for the tutorial mark.
+	 * @param markType The category or style of the tutorial mark.
+	 */
 	public TutorialShowQuestionMark(int markId, int markType)
 	{
 		_markId = markId;

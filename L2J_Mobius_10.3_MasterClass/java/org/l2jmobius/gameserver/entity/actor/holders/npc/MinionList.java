@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.entity.actor.holders.npc;
 
 import java.util.Collection;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
@@ -33,16 +34,11 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.geoengine.GeoEngine;
 
 /**
- * Manages minion spawning, tracking and lifecycle for monster masters.<br>
- * Handles automatic minion spawning, respawning, combat assistance and teleportation synchronization.
- * <ul>
- * <li>Spawns minions based on master configuration and tracks alive minions.</li>
- * <li>Manages minion respawning with configurable timers for raids and regular monsters.</li>
- * <li>Coordinates combat assistance between master and minions during attacks.</li>
- * <li>Synchronizes minion positions when master teleports to maintain formation.</li>
- * </ul>
+ * Manages the spawning, tracking, and lifecycle of minions for monster masters.<br>
+ * This class handles automatic respawning, combat assistance, and position synchronization during teleports.
  * @author luisantonioa, DS, Mobius
  */
 public class MinionList
@@ -64,8 +60,9 @@ public class MinionList
 	private final Set<ScheduledFuture<?>> _respawnTasks = ConcurrentHashMap.newKeySet();
 	
 	/**
-	 * Creates a new minion list for the specified master monster.
-	 * @param master the monster that will control the minions
+	 * Creates a new {@code MinionList} for a specific master.<br>
+	 * This constructor initializes the list with the provided {@code Monster}.
+	 * @param master The {@code Monster} that will own these minions.
 	 */
 	public MinionList(Monster master)
 	{
@@ -78,8 +75,9 @@ public class MinionList
 	}
 	
 	/**
-	 * Gets the list of currently spawned and alive minions.
-	 * @return list of spawned minions
+	 * Retrieves all currently active minions.<br>
+	 * This method returns the collection of {@code Monster} objects that have been spawned.
+	 * @return a {@code Collection} of {@code Monster} objects representing the spawned minions.
 	 */
 	public Collection<Monster> getSpawnedMinions()
 	{
@@ -87,9 +85,11 @@ public class MinionList
 	}
 	
 	/**
-	 * Spawns all required minions based on the master's minion configuration.<br>
-	 * Only spawns minions that are missing to reach the required count for each minion type.
-	 * @param minions the minion configuration holders specifying types and counts
+	 * Spawns the required number of minions for a master.<br>
+	 * This method checks if the master is alive before spawning.<br>
+	 * It compares the desired count with currently spawned minions.<br>
+	 * Only missing minions are created based on their unique IDs.
+	 * @param minions The collection of {@code MinionHolder} objects to process.
 	 */
 	public void spawnMinions(Collection<MinionHolder> minions)
 	{
@@ -117,8 +117,9 @@ public class MinionList
 	}
 	
 	/**
-	 * Registers a newly spawned minion to the tracking list.
-	 * @param minion the minion that was spawned
+	 * This method is called when a new minion is spawned.<br>
+	 * It adds the {@code minion} to the internal list of active minions.
+	 * @param minion The {@code Monster} instance that was just spawned.
 	 */
 	public void onMinionSpawn(Monster minion)
 	{
@@ -126,9 +127,10 @@ public class MinionList
 	}
 	
 	/**
-	 * Handles master death by cleaning up minions and respawn tasks.<br>
-	 * Minions are deleted for raid bosses or when forced, otherwise they remain alive.
-	 * @param force when true, forces deletion of spawned minions regardless of master type
+	 * Handles the logic when the master monster dies.<br>
+	 * It removes all active minions and cancels their respawn tasks.<br>
+	 * This action occurs if the master is a raid boss, if {@code force} is {@code true}, or if global config allows it.
+	 * @param force Set to {@code true} to manually trigger the removal of all minions regardless of other conditions.
 	 */
 	public void onMasterDie(boolean force)
 	{
@@ -164,10 +166,11 @@ public class MinionList
 	}
 	
 	/**
-	 * Handles minion death by removing from tracking and scheduling respawn if configured.<br>
-	 * Respawn behavior depends on master type and the specified respawn time parameter.
-	 * @param minion the minion that died
-	 * @param respawnTime respawn delay in milliseconds, -1 uses default values, 0 disables respawn
+	 * Handles the logic when a minion dies.<br>
+	 * Removes the dead minion from the active list.<br>
+	 * Schedules a respawn task if the time is valid.
+	 * @param minion The {@code Monster} that has died.
+	 * @param respawnTime The time in milliseconds until the minion should respawn.
 	 */
 	public void onMinionDie(Monster minion, int respawnTime)
 	{
@@ -187,10 +190,10 @@ public class MinionList
 	}
 	
 	/**
-	 * Handles combat assistance by distributing aggro to master and available minions.<br>
-	 * Master receives aggro if not in combat, and free minions receive scaled aggro amounts.
-	 * @param caller the creature that was attacked (master or minion)
-	 * @param attacker the creature that initiated the attack
+	 * Handles the logic for when a creature assists in an attack.<br>
+	 * This method updates the hate levels of the master and its minions based on the attacker.
+	 * @param caller The {@code Creature} that initiated the action or call.
+	 * @param attacker The {@code Creature} being attacked.
 	 */
 	public void onAssist(Creature caller, Creature attacker)
 	{
@@ -221,8 +224,9 @@ public class MinionList
 	}
 	
 	/**
-	 * Teleports all alive and mobile minions to positions around the master.<br>
-	 * Called when master teleports to maintain minion formation and proximity.
+	 * This method is called when the master monster teleports.<br>
+	 * It updates the positions of all active minions to maintain their formation.<br>
+	 * Each minion is moved to a new random location relative to the master's position.
 	 */
 	public void onMasterTeleported()
 	{
@@ -235,32 +239,37 @@ public class MinionList
 				int newX = Rnd.get(minimumRadius * 2, spawnRadius * 2); // x
 				int newY = Rnd.get(newX, spawnRadius * 2); // distance
 				newY = (int) Math.sqrt((newY * newY) - (newX * newX)); // y
+				final int masterX = _master.getX();
 				if (newX > (spawnRadius + minimumRadius))
 				{
-					newX = (_master.getX() + newX) - spawnRadius;
+					newX = (masterX + newX) - spawnRadius;
 				}
 				else
 				{
-					newX = (_master.getX() - newX) + minimumRadius;
+					newX = (masterX - newX) + minimumRadius;
 				}
 				
+				final int masterY = _master.getY();
 				if (newY > (spawnRadius + minimumRadius))
 				{
-					newY = (_master.getY() + newY) - spawnRadius;
+					newY = (masterY + newY) - spawnRadius;
 				}
 				else
 				{
-					newY = (_master.getY() - newY) + minimumRadius;
+					newY = (masterY - newY) + minimumRadius;
 				}
 				
-				minion.teleToLocation(new Location(newX, newY, _master.getZ()));
+				// The drawn point may hang over a wall or a hole of a cave with several floors, the minion stays on the floor of the master.
+				minion.teleToLocation(_master.isFlying() ? new Location(newX, newY, _master.getZ()) : GeoEngine.getInstance().getValidLocation(masterX, masterY, _master.getZ(), newX, newY, _master.getZ(), _master.getInstanceWorld()));
 			}
 		}
 	}
 	
 	/**
-	 * Spawns a single minion by template ID using the master as reference.
-	 * @param minionTemplateId the NPC template ID of the minion to spawn
+	 * Spawns a single minion based on the provided template ID.<br>
+	 * This method checks if the {@code minionTemplateId} is valid before spawning.<br>
+	 * It uses the internal master reference to handle the creation process.
+	 * @param minionTemplateId The unique identifier for the minion type to spawn.
 	 */
 	private void spawnMinion(int minionTemplateId)
 	{
@@ -299,21 +308,24 @@ public class MinionList
 				initializeNpc(_master, _minion);
 				
 				// Assist master with existing aggro targets.
-				if (!_master.getAggroList().isEmpty())
+				final Map<Creature, AggroInfo> masterAggro = _master.getAggroList();
+				if (!masterAggro.isEmpty())
 				{
-					_minion.getAggroList().putAll(_master.getAggroList());
-					_minion.getAI().setIntentionAttack(_minion.getAggroList().keySet().iterator().next());
+					final Map<Creature, AggroInfo> minionAggro = _minion.getAggroList();
+					minionAggro.putAll(masterAggro);
+					_minion.getAI().setIntentionAttack(minionAggro.keySet().iterator().next());
 				}
 			}
 		}
 	}
 	
 	/**
-	 * Creates and initializes a new minion instance in the world.<br>
-	 * Sets up the minion's stats, position, leadership and spawns it near the master.
-	 * @param master the monster that will control this minion
-	 * @param minionTemplateId the NPC template ID for the minion type
-	 * @return the spawned minion instance or null if template not found
+	 * Creates and initializes a new minion for a specific master.<br>
+	 * This method retrieves the template from {@code NpcData} based on the provided ID.<br>
+	 * It returns the newly created {@code Monster} or {@code null} if the template is invalid.
+	 * @param master The {@code Monster} that will act as the owner of the minion.
+	 * @param minionTemplateId The unique identifier for the minion type to spawn.
+	 * @return The spawned {@code Monster} instance, or {@code null} if it failed to load.
 	 */
 	public static Monster spawnMinion(Monster master, int minionTemplateId)
 	{
@@ -328,11 +340,13 @@ public class MinionList
 	}
 	
 	/**
-	 * Initializes a minion monster with full stats and spawns it near the master.<br>
-	 * Resets the minion's state, assigns leadership, sets instance and broadcasts spawn.
-	 * @param master the controlling monster
-	 * @param minion the minion to initialize and spawn
-	 * @return the initialized and spawned minion
+	 * Sets up the initial state for a new minion.<br>
+	 * This method resets the health and mana of the {@code minion}.<br>
+	 * It links the {@code minion} to its {@code master} leader.<br>
+	 * It also calculates a random spawn position near the {@code master}.
+	 * @param master The monster that acts as the owner of the minion.
+	 * @param minion The monster being initialized as a minion.
+	 * @return The fully initialized {@code Monster} object.
 	 */
 	protected static Monster initializeNpc(Monster master, Monster minion)
 	{
@@ -341,7 +355,7 @@ public class MinionList
 		minion.setDecayed(false);
 		
 		// Set the Minion HP, MP and Heading.
-		minion.setCurrentHpMp(minion.getMaxHp(), minion.getMaxMp());
+		minion.fullRestore();
 		minion.setHeading(master.getHeading());
 		
 		// Set the Minion leader to this RaidBoss.
@@ -351,14 +365,15 @@ public class MinionList
 		minion.setInstance(master.getInstanceWorld());
 		
 		// Set custom Npc server side name and title.
-		if (minion.getTemplate().isUsingServerSideName())
+		final NpcTemplate template = minion.getTemplate();
+		if (template.isUsingServerSideName())
 		{
-			minion.setName(minion.getTemplate().getName());
+			minion.setName(template.getName());
 		}
 		
-		if (minion.getTemplate().isUsingServerSideTitle())
+		if (template.isUsingServerSideTitle())
 		{
-			minion.setTitle(minion.getTemplate().getTitle());
+			minion.setTitle(template.getTitle());
 		}
 		
 		// Initialize the position of the Minion and add it in the world as a visible object.
@@ -367,25 +382,29 @@ public class MinionList
 		int newX = Rnd.get(minimumRadius * 2, spawnRadius * 2); // x
 		int newY = Rnd.get(newX, spawnRadius * 2); // distance
 		newY = (int) Math.sqrt((newY * newY) - (newX * newX)); // y
+		final int masterX = master.getX();
 		if (newX > (spawnRadius + minimumRadius))
 		{
-			newX = (master.getX() + newX) - spawnRadius;
+			newX = (masterX + newX) - spawnRadius;
 		}
 		else
 		{
-			newX = (master.getX() - newX) + minimumRadius;
+			newX = (masterX - newX) + minimumRadius;
 		}
 		
+		final int masterY = master.getY();
 		if (newY > (spawnRadius + minimumRadius))
 		{
-			newY = (master.getY() + newY) - spawnRadius;
+			newY = (masterY + newY) - spawnRadius;
 		}
 		else
 		{
-			newY = (master.getY() - newY) + minimumRadius;
+			newY = (masterY - newY) + minimumRadius;
 		}
 		
-		minion.spawnMe(newX, newY, master.getZ());
+		// The drawn point may hang over a wall or a hole of a cave with several floors, the minion is born on the floor of the master.
+		final Location location = master.isFlying() ? new Location(newX, newY, master.getZ()) : GeoEngine.getInstance().getValidLocation(masterX, masterY, master.getZ(), newX, newY, master.getZ(), master.getInstanceWorld());
+		minion.spawnMe(location.getX(), location.getY(), location.getZ());
 		
 		// Make sure info is broadcasted in instances.
 		if (minion.getInstanceId() > 0)
@@ -397,9 +416,10 @@ public class MinionList
 	}
 	
 	/**
-	 * Counts the number of spawned minions matching the specified template ID.
-	 * @param minionTemplateId the template ID to count
-	 * @return number of spawned minions with matching ID
+	 * Counts how many active minions match a specific template ID.<br>
+	 * It iterates through the list of spawned minions and checks their IDs.
+	 * @param minionTemplateId The unique identifier for the minion type to count.
+	 * @return The total number of spawned minions that match the given {@code minionTemplateId}.
 	 */
 	private int countSpawnedMinionsById(int minionTemplateId)
 	{
@@ -416,8 +436,9 @@ public class MinionList
 	}
 	
 	/**
-	 * Gets the total number of spawned minions.
-	 * @return total spawned minion count
+	 * Returns the total number of minions currently spawned.<br>
+	 * This count is based on the size of the internal minion collection.
+	 * @return The current number of active minions as an {@code int}.
 	 */
 	public int getSpawnedMinionCount()
 	{

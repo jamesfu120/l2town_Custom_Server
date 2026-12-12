@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio01_qm1921_01" minZ="-3848" maxZ="-3348">
+				<node x="-3792" y="109752" />
+				<node x="-552" y="109284" />
+				<node x="-448" y="113748" />
+				<node x="-5032" y="112820" />
+			</territory>
+		</territories>
+		<npc id="20775" count="8" respawnTime="3min" /> <!-- Bugbear Raider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_01" minZ="-3832" maxZ="-3032">
+				<node x="-20928" y="98480" />
+				<node x="-15540" y="98376" />
+				<node x="-17040" y="102480" />
+				<node x="-19416" y="101496" />
+			</territory>
+		</territories>
+		<npc id="20011" count="2" respawnTime="30sec" /> <!-- Vuku Orc Archer -->
+		<npc id="20023" count="3" respawnTime="30sec" /> <!-- Shadow Beast -->
+		<npc id="20028" count="5" respawnTime="30sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_02" minZ="-3632" maxZ="-2232">
+				<node x="-15440" y="98408" />
+				<node x="-12488" y="98384" />
+				<node x="-13264" y="102632" />
+				<node x="-16636" y="101676" />
+			</territory>
+		</territories>
+		<npc id="20009" count="3" respawnTime="30sec" /> <!-- Vuku Orc -->
+		<npc id="20011" count="3" respawnTime="30sec" /> <!-- Vuku Orc Archer -->
+		<npc id="20023" count="4" respawnTime="30sec" /> <!-- Shadow Beast -->
+		<npc id="20028" count="4" respawnTime="30sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_03" minZ="-3400" maxZ="-2200">
+				<node x="-12396" y="98388" />
+				<node x="-9924" y="98464" />
+				<node x="-8944" y="102784" />
+				<node x="-11448" y="102760" />
+				<node x="-12952" y="101404" />
+			</territory>
+		</territories>
+		<npc id="20009" count="6" respawnTime="30sec" /> <!-- Vuku Orc -->
+		<npc id="20011" count="4" respawnTime="30sec" /> <!-- Vuku Orc Archer -->
+		<npc id="20023" count="5" respawnTime="30sec" /> <!-- Shadow Beast -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_04" minZ="-3796" maxZ="-2296">
+				<node x="-7564" y="116652" />
+				<node x="-2776" y="115216" />
+				<node x="-5656" y="121756" />
+				<node x="-6296" y="121904" />
+			</territory>
+		</territories>
+		<npc id="20358" count="2" respawnTime="30sec" /> <!-- Ratman Hunter -->
+		<npc id="21093" count="3" respawnTime="30sec" /> <!-- Ratman Chieftain -->
+		<npc id="21094" count="3" respawnTime="30sec" /> <!-- Ratman Chief -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_05" minZ="-3884" maxZ="-3284">
+				<node x="-3840" y="98392" />
+				<node x="-252" y="98392" />
+				<node x="-272" y="101760" />
+				<node x="-3780" y="99368" />
+			</territory>
+		</territories>
+		<npc id="20032" count="5" respawnTime="30sec" /> <!-- Pinrul -->
+		<npc id="20360" count="5" respawnTime="30sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_06" minZ="-3916" maxZ="-2516">
+				<node x="-6888" y="102688" />
+				<node x="-5968" y="101288" />
+				<node x="-3816" y="100204" />
+				<node x="-192" y="102464" />
+				<node x="-196" y="103664" />
+				<node x="-5328" y="104428" />
+			</territory>
+		</territories>
+		<npc id="20032" count="5" respawnTime="30sec" /> <!-- Pinrul -->
+		<npc id="20358" count="7" respawnTime="30sec" /> <!-- Ratman Hunter -->
+		<npc id="20360" count="9" respawnTime="30sec" /> <!-- Ratman Spy -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_07" minZ="-4064" maxZ="-2564">
+				<node x="-5264" y="104808" />
+				<node x="-316" y="103952" />
+				<node x="-380" y="108424" />
+				<node x="-6756" y="108288" />
+			</territory>
+		</territories>
+		<npc id="20032" count="6" respawnTime="30sec" /> <!-- Pinrul -->
+		<npc id="20358" count="5" respawnTime="30sec" /> <!-- Ratman Hunter -->
+		<npc id="20360" count="7" respawnTime="30sec" /> <!-- Ratman Spy -->
+		<npc id="21093" count="7" respawnTime="30sec" /> <!-- Ratman Chieftain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_08" minZ="-3972" maxZ="-2472">
+				<node x="-6760" y="108756" />
+				<node x="-560" y="108744" />
+				<node x="-548" y="114180" />
+				<node x="-7600" y="116580" />
+				<node x="-8472" y="114620" />
+			</territory>
+		</territories>
+		<npc id="20358" count="12" respawnTime="30sec" /> <!-- Ratman Hunter -->
+		<npc id="21093" count="11" respawnTime="30sec" /> <!-- Ratman Chieftain -->
+		<npc id="21094" count="16" respawnTime="30sec" /> <!-- Ratman Chief -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio38_1921_09s" minZ="-3689" maxZ="-3089">
+				<node x="-4759" y="111595" />
+				<node x="-2442" y="111751" />
+				<node x="-2264" y="113730" />
+				<node x="-4604" y="114162" />
+			</territory>
+		</territories>
+		<npc id="20775" count="12" respawnTime="30sec" /> <!-- Bugbear Raider -->
+	</spawn>
+	<spawn name="EvilHuntingGrounds">
+		<group>
+			<npc id="21093" x="265" y="107585" z="-3720" heading="55488" respawnTime="60sec" /> <!-- Ratman Chieftain -->
+		</group>
+	</spawn>
+</list>

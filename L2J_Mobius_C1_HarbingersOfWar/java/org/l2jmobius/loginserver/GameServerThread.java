@@ -27,7 +27,6 @@ import java.io.OutputStream;
 import java.net.InetAddress;
 import java.net.Socket;
 import java.net.UnknownHostException;
-import java.security.KeyPair;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.util.Set;
@@ -35,36 +34,24 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.crypt.NewCrypt;
+import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 import org.l2jmobius.commons.util.TraceUtil;
-import org.l2jmobius.loginserver.config.LoginConfig;
 import org.l2jmobius.loginserver.controller.LoginController;
-import org.l2jmobius.loginserver.controller.SessionKey;
+import org.l2jmobius.loginserver.controller.ScrambledKeyPair;
 import org.l2jmobius.loginserver.data.GameServerTable;
-import org.l2jmobius.loginserver.network.AbstractServerPacket;
-import org.l2jmobius.loginserver.network.gameserverpackets.receive.BlowFishKey;
-import org.l2jmobius.loginserver.network.gameserverpackets.receive.ChangeAccessLevel;
-import org.l2jmobius.loginserver.network.gameserverpackets.receive.GameServerAuth;
-import org.l2jmobius.loginserver.network.gameserverpackets.receive.PlayerAuthRequest;
-import org.l2jmobius.loginserver.network.gameserverpackets.receive.PlayerInGame;
-import org.l2jmobius.loginserver.network.gameserverpackets.receive.PlayerLogout;
-import org.l2jmobius.loginserver.network.gameserverpackets.receive.ServerStatus;
-import org.l2jmobius.loginserver.network.gameserverpackets.send.AuthResponse;
+import org.l2jmobius.loginserver.data.GameServerTable.GameServerInfo;
+import org.l2jmobius.loginserver.network.GameServerPacketHandler;
+import org.l2jmobius.loginserver.network.GameServerPacketHandler.GameServerState;
+import org.l2jmobius.loginserver.network.gameserverpackets.send.ChangePasswordResponse;
 import org.l2jmobius.loginserver.network.gameserverpackets.send.InitLS;
 import org.l2jmobius.loginserver.network.gameserverpackets.send.KickPlayer;
 import org.l2jmobius.loginserver.network.gameserverpackets.send.LoginServerFail;
-import org.l2jmobius.loginserver.network.gameserverpackets.send.PlayerAuthResponse;
+import org.l2jmobius.loginserver.network.gameserverpackets.send.RequestCharacters;
 
 /**
- * Handles connection and communication between login server and game server.<br>
- * Manages authentication, packet exchange and player account tracking for a single game server connection.
- * <ul>
- * <li>RSA key exchange for secure communication</li>
- * <li>Blowfish encryption setup for packet encryption</li>
- * <li>Game server authentication and registration</li>
- * <li>Continuous packet processing and forwarding</li>
- * <li>Player account management and tracking</li>
- * </ul>
- * @author -Wooden-, Mobius
+ * Handles the connection and communication between the login server and a single game server.<br>
+ * This class manages authentication, packet exchange, and player account tracking for each active connection.
+ * @author -Wooden-, KenM, Mobius
  */
 public class GameServerThread extends Thread
 {
@@ -72,10 +59,13 @@ public class GameServerThread extends Thread
 	
 	// Constants.
 	private static final int PACKET_HEADER_SIZE = 2;
+	private static final int BLOWFISH_BLOCK_SIZE = 8;
 	private static final int HIGH_BYTE_MULTIPLIER = 256;
-	private static final String DEFAULT_BLOWFISH_KEY = "_;v.]05-31!|+-%xT!^[$\00";
 	private static final String WILDCARD_HOST = "*";
-	private static final String LOCALHOST_IP = "127.0.0.1";
+	private static final String DEFAULT_BLOWFISH_KEY = "_;v.]05-31!|+-%xT!^[$\00";
+	
+	// Player Account Management.
+	private final Set<String> _accountsOnGameServer = ConcurrentHashMap.newKeySet();
 	
 	// Network Communication.
 	private final Socket _socket;
@@ -86,32 +76,18 @@ public class GameServerThread extends Thread
 	private final RSAPublicKey _publicKey;
 	private final RSAPrivateKey _privateKey;
 	private NewCrypt _blowfishCipher;
-	private byte[] _blowfishKey;
 	
 	// Connection State Management.
-	private boolean _isAuthed = false;
 	private final String _connectionIp;
 	private String _connectionIpAddress;
-	
-	// Player Account Management.
-	private final Set<String> _accountsInGame = ConcurrentHashMap.newKeySet();
-	
-	// Game Server Configuration.
-	private int _serverId;
-	private int _maxPlayers;
-	private boolean _isTestServer;
-	private boolean _pvpServer;
-	private int _gamePort;
-	private byte[] _hexID;
-	private String _gameExternalHost;
-	private String _gameInternalHost;
-	private String _gameExternalIP;
-	private String _gameInternalIP;
+	private GameServerInfo _gameServerInfo;
+	private GameServerState _loginConnectionState = GameServerState.CONNECTED;
 	
 	/**
-	 * Constructs a new GameServerThread for handling communication with a game server.<br>
-	 * Initializes the network streams, RSA key pair and Blowfish encryption. The thread automatically starts upon construction.
-	 * @param socket the TCP socket connection to the game server
+	 * Initializes a new {@code GameServerThread} for a specific connection.<br>
+	 * This constructor sets up the network streams and encryption keys.<br>
+	 * It also starts the thread automatically.
+	 * @param socket The {@code Socket} object representing the connection to the game server.
 	 */
 	public GameServerThread(Socket socket)
 	{
@@ -130,41 +106,41 @@ public class GameServerThread extends Thread
 		}
 		
 		// Retrieve RSA key pair for secure initial communication.
-		final KeyPair keyPair = GameServerTable.getInstance().getKeyPair();
-		_privateKey = (RSAPrivateKey) keyPair.getPrivate();
-		_publicKey = (RSAPublicKey) keyPair.getPublic();
+		final ScrambledKeyPair keyPair = LoginController.getInstance().getScrambledRSAKeyPair();
+		_privateKey = (RSAPrivateKey) keyPair.getPrivateKey();
+		_publicKey = (RSAPublicKey) keyPair.getPublicKey();
 		
 		// Initialize Blowfish cipher with default key for packet encryption.
 		_blowfishCipher = new NewCrypt(DEFAULT_BLOWFISH_KEY);
+		
+		// Set thread name for easier debugging and monitoring.
+		// Java 18: setName(getClass().getSimpleName() + "-" + getId() + "@" + _connectionIp);
+		// Java 19+: Using threadId() method.
+		setName(getClass().getSimpleName() + "-" + threadId() + "@" + _connectionIp);
 		
 		// Start the thread to begin processing.
 		start();
 	}
 	
-	/**
-	 * Main thread execution method that handles the game server connection lifecycle.<br>
-	 * Processes incoming packets continuously until connection is terminated.
-	 */
 	@Override
 	public void run()
 	{
+		// Resolve and store the connection IP address.
+		_connectionIpAddress = _socket.getInetAddress().getHostAddress();
+		
+		// Check if the connecting IP is banned.
+		if (isBannedGameserverIP(_connectionIpAddress))
+		{
+			LOGGER.info("GameServerRegistration: IP Address " + _connectionIpAddress + " is on the banned IP list. Connection rejected.");
+			forceClose(LoginServerFail.REASON_IP_BANNED);
+			return; // Terminate processing for banned IP.
+		}
+		
+		// Send initial packet with RSA public key for secure key exchange.
+		final InitLS initializationPacket = new InitLS(_publicKey.getModulus().toByteArray());
 		try
 		{
-			// Send initial packet with RSA public key for secure key exchange.
-			final InitLS initializationPacket = new InitLS(_publicKey.getModulus().toByteArray());
 			sendPacket(initializationPacket);
-			
-			// Resolve and store the connection IP address.
-			_connectionIpAddress = _socket.getInetAddress().getHostAddress();
-			
-			// Check if the connecting IP is banned.
-			if (isBannedGameserverIP(_connectionIpAddress))
-			{
-				final LoginServerFail bannedPacket = new LoginServerFail(LoginServerFail.REASON_IP_BANNED);
-				sendPacket(bannedPacket);
-				LOGGER.info("GameServerRegistration: IP Address " + _connectionIpAddress + " is on the banned IP list. Connection rejected.");
-				return; // Terminate processing for banned IP.
-			}
 			
 			// Main packet processing loop.
 			int lengthHighByte = 0;
@@ -186,9 +162,16 @@ public class GameServerThread extends Thread
 					break;
 				}
 				
-				// Allocate buffer for packet data (excluding header).
-				byte[] packetData = new byte[packetLength - PACKET_HEADER_SIZE];
+				// Reject lengths that cannot hold an encrypted packet (Blowfish works on whole 8 byte blocks).
+				final int dataLength = packetLength - PACKET_HEADER_SIZE;
+				if ((dataLength < 8) || ((dataLength % 8) != 0))
+				{
+					LOGGER.warning("Invalid packet length " + packetLength + " received from game server (" + _connectionIpAddress + "). Closing connection.");
+					break;
+				}
 				
+				// Allocate buffer for packet data (excluding header).
+				final byte[] packetData = new byte[packetLength - PACKET_HEADER_SIZE];
 				int totalBytesReceived = 0;
 				int bytesRead = 0;
 				int remainingBytes = packetLength - PACKET_HEADER_SIZE;
@@ -197,14 +180,15 @@ public class GameServerThread extends Thread
 				while ((bytesRead != -1) && (totalBytesReceived < (packetLength - PACKET_HEADER_SIZE)))
 				{
 					bytesRead = _inputStream.read(packetData, totalBytesReceived, remainingBytes);
-					totalBytesReceived = totalBytesReceived + bytesRead;
+					totalBytesReceived += bytesRead;
 					remainingBytes -= bytesRead;
 				}
 				
 				// Validate that we received the complete packet.
-				if (totalBytesReceived != (packetLength - PACKET_HEADER_SIZE))
+				final int expectedLength = packetLength - PACKET_HEADER_SIZE;
+				if (totalBytesReceived != expectedLength)
 				{
-					LOGGER.warning("Incomplete packet received from game server. Expected " + (packetLength - PACKET_HEADER_SIZE) + " bytes, got " + totalBytesReceived + ". Closing connection.");
+					LOGGER.warning("Incomplete packet received from game server. Expected " + expectedLength + " bytes, got " + totalBytesReceived + ". Closing connection.");
 					break;
 				}
 				
@@ -219,288 +203,164 @@ public class GameServerThread extends Thread
 					return;
 				}
 				
-				// Process packet based on type.
-				final int packetType = packetData[0] & 0xff;
-				switch (packetType)
-				{
-					case 0x00:
-					{
-						// Handle Blowfish key exchange packet.
-						final BlowFishKey blowfishKeyPacket = new BlowFishKey(packetData, _privateKey);
-						_blowfishKey = blowfishKeyPacket.getKey();
-						_blowfishCipher = new NewCrypt(_blowfishKey);
-						break;
-					}
-					case 0x01:
-					{
-						// Handle game server authentication request.
-						final GameServerAuth authPacket = new GameServerAuth(packetData);
-						handleRegistrationProcess(authPacket);
-						if (_isAuthed)
-						{
-							final AuthResponse authResponse = new AuthResponse(_serverId);
-							sendPacket(authResponse);
-						}
-						else
-						{
-							LOGGER.info("Game server authentication failed. Closing connection.");
-							_socket.close();
-						}
-						break;
-					}
-					case 0x02:
-					{
-						if (!_isAuthed)
-						{
-							final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.NOT_AUTHED);
-							sendPacket(failPacket);
-							_socket.close();
-							break;
-						}
-						
-						// Handle player login notification.
-						final PlayerInGame playerInGamePacket = new PlayerInGame(packetData);
-						for (String accountName : playerInGamePacket.getAccounts())
-						{
-							_accountsInGame.add(accountName);
-						}
-						break;
-					}
-					case 0x03:
-					{
-						if (!_isAuthed)
-						{
-							final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.NOT_AUTHED);
-							sendPacket(failPacket);
-							_socket.close();
-							break;
-						}
-						
-						// Handle player logout notification.
-						final PlayerLogout logoutPacket = new PlayerLogout(packetData);
-						_accountsInGame.remove(logoutPacket.getAccount());
-						break;
-					}
-					case 0x04:
-					{
-						if (!_isAuthed)
-						{
-							final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.NOT_AUTHED);
-							sendPacket(failPacket);
-							_socket.close();
-							break;
-						}
-						
-						// Handle access level change request.
-						final ChangeAccessLevel accessLevelPacket = new ChangeAccessLevel(packetData);
-						LoginController.getInstance().setAccountAccessLevel(accessLevelPacket.getAccount(), accessLevelPacket.getLevel());
-						LOGGER.info("Changed " + accessLevelPacket.getAccount() + " access level to " + accessLevelPacket.getLevel());
-						break;
-					}
-					case 0x05:
-					{
-						if (!_isAuthed)
-						{
-							final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.NOT_AUTHED);
-							sendPacket(failPacket);
-							_socket.close();
-							break;
-						}
-						
-						// Handle player authentication verification.
-						final PlayerAuthRequest authRequest = new PlayerAuthRequest(packetData);
-						final SessionKey sessionKey = LoginController.getInstance().getKeyForAccount(authRequest.getAccount());
-						if ((sessionKey != null) && sessionKey.equals(authRequest.getKey()))
-						{
-							sendPacket(new PlayerAuthResponse(authRequest.getAccount(), true));
-						}
-						else
-						{
-							sendPacket(new PlayerAuthResponse(authRequest.getAccount(), false));
-						}
-						
-						LoginController.getInstance().removeLoginClient(authRequest.getAccount());
-						break;
-					}
-					case 0x06:
-					{
-						if (!_isAuthed)
-						{
-							final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.NOT_AUTHED);
-							sendPacket(failPacket);
-							_socket.close();
-							break;
-						}
-						
-						// Handle server status update.
-						@SuppressWarnings("unused")
-						final ServerStatus serverStatusPacket = new ServerStatus(packetData, _serverId); // Performs actions automatically.
-						break;
-					}
-				}
+				// Forward the validated packet to the packet handler.
+				GameServerPacketHandler.handle(packetData, this);
 			}
 		}
 		catch (IOException e)
 		{
 			// Log connection loss with server identification.
-			final String serverIdentification = (_serverId != -1 ? "[" + _serverId + "] " + GameServerTable.getInstance()._serverNames.get(_serverId) : "(" + _connectionIpAddress + ")");
+			final int serverId = getServerId();
+			final String serverIdentification = serverId != -1 ? "[" + serverId + "] " + GameServerTable.getInstance().getServerNameById(serverId) : "(" + _connectionIpAddress + ")";
 			final String connectionLostMessage = "GameServer " + serverIdentification + ": Connection lost - " + e.getMessage();
 			LOGGER.info(connectionLostMessage);
 		}
 		finally
 		{
 			// Cleanup operations when thread terminates.
-			if (_isAuthed)
+			if (isAuthed())
 			{
-				GameServerTable.getInstance().setServerReallyDown(_serverId);
-				LOGGER.info("Server " + GameServerTable.getInstance()._serverNames.get(_serverId) + " (" + _serverId + ") is now marked as disconnected.");
+				// Mark the game server as offline.
+				if (_gameServerInfo != null)
+				{
+					_gameServerInfo.setDown();
+				}
+				
+				final int serverId = getServerId();
+				LOGGER.info("Server [" + serverId + "] " + GameServerTable.getInstance().getServerNameById(serverId) + " is now marked as disconnected.");
 			}
 			
 			// Remove this game server from active connections and cleanup flood protection.
-			LoginServer.getGameServerListener().removeGameServer(this);
-			LoginServer.getGameServerListener().removeFloodProtection(_connectionIp);
+			LoginServer.getInstance().getGameServerListener().removeGameServer(this);
+			LoginServer.getInstance().getGameServerListener().removeFloodProtection(_connectionIp);
 		}
 	}
 	
 	/**
-	 * Handles the game server registration and authentication process.<br>
-	 * Validates server credentials and configures server settings based on registration type.
-	 * @param gameServerAuth the authentication packet containing server details
+	 * Checks if a specific account is currently connected to this game server.<br>
+	 * This method looks up the {@code accountName} in the internal tracking set.
+	 * @param accountName The name of the account to check.
+	 * @return {@code true} if the account exists on this server, {@code false} otherwise.
 	 */
-	private void handleRegistrationProcess(GameServerAuth gameServerAuth)
+	public boolean hasAccountOnGameServer(String accountName)
 	{
+		return _accountsOnGameServer.contains(accountName);
+	}
+	
+	/**
+	 * Retrieves the current number of players on this game server.<br>
+	 * This method counts the entries in the internal account set.
+	 * @return The total count of accounts currently on the game server as an {@code int}.
+	 */
+	public int getPlayerCount()
+	{
+		return _accountsOnGameServer.size();
+	}
+	
+	/**
+	 * Links the current thread to a specific {@code GameServerInfo} object.<br>
+	 * This method configures the network settings and player capacity for the server.<br>
+	 * It also marks the server as authenticated.
+	 * @param gameServerInfo The {@code GameServerInfo} object to associate with this thread.
+	 * @param port The network port used by the game server.
+	 * @param externalHost The hostname given to clients outside the local network.
+	 * @param internalHost The hostname given to clients on the local network.
+	 * @param maxPlayers The maximum number of players allowed on the server.
+	 */
+	public void attachGameServerInfo(GameServerInfo gameServerInfo, int port, String externalHost, String internalHost, int maxPlayers)
+	{
+		// Establish bidirectional relationship between thread and server info.
+		setGameServerInfo(gameServerInfo);
+		gameServerInfo.setGameServerThread(this);
+		
+		// Configure server network settings.
+		gameServerInfo.setPort(port);
+		setGameHosts(externalHost, internalHost);
+		
+		// Set player capacity and mark as authenticated.
+		gameServerInfo.setMaxPlayers(maxPlayers);
+		gameServerInfo.setAuthed(true);
+	}
+	
+	/**
+	 * Closes the connection to the game server immediately.<br>
+	 * This method sends a {@code LoginServerFail} packet before closing the socket.<br>
+	 * It handles any {@code IOException} that occurs during the closure process.
+	 * @param reasonCode The integer code representing the reason for the forced closure.
+	 */
+	public void forceClose(int reasonCode)
+	{
+		// Send failure notification to the game server.
+		sendPacket(new LoginServerFail(reasonCode));
+		
 		try
 		{
-			if (GameServerTable.getInstance().isARegisteredServer(gameServerAuth.getHexID()))
-			{
-				// Handle registered server authentication.
-				_serverId = GameServerTable.getInstance().getServerIDforHex(gameServerAuth.getHexID());
-				if (GameServerTable.getInstance().isServerAuthed(_serverId))
-				{
-					final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.REASON_ALREADY_LOGGED8IN);
-					sendPacket(failPacket);
-					_socket.close();
-					return;
-				}
-				
-				// Configure server settings for registered server.
-				_gamePort = gameServerAuth.getPort();
-				setGameHosts(gameServerAuth.getExternalHost(), gameServerAuth.getInternalHost());
-				_maxPlayers = gameServerAuth.getMaxPlayers();
-				_hexID = gameServerAuth.getHexID();
-				GameServerTable.getInstance().addServer(this);
-			}
-			else if (LoginConfig.ACCEPT_NEW_GAMESERVER)
-			{
-				// Handle new server registration.
-				if (!gameServerAuth.acceptAlternateID())
-				{
-					// Server requests specific ID without alternatives.
-					if (!GameServerTable.getInstance().hasRegisteredGameServerOnId(gameServerAuth.getDesiredID()))
-					{
-						_serverId = gameServerAuth.getDesiredID();
-						_gamePort = gameServerAuth.getPort();
-						setGameHosts(gameServerAuth.getExternalHost(), gameServerAuth.getInternalHost());
-						_maxPlayers = gameServerAuth.getMaxPlayers();
-						_hexID = gameServerAuth.getHexID();
-						GameServerTable.getInstance().createServer(this);
-						GameServerTable.getInstance().addServer(this);
-					}
-					else
-					{
-						final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.REASON_ID_RESERVED);
-						sendPacket(failPacket);
-						_socket.close();
-						return;
-					}
-				}
-				else
-				{
-					// Server accepts alternative ID if desired ID is taken.
-					int availableId;
-					if (GameServerTable.getInstance().hasRegisteredGameServerOnId(gameServerAuth.getDesiredID()))
-					{
-						availableId = GameServerTable.getInstance().findFreeID();
-						if (availableId < 0)
-						{
-							final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.REASON_NO_FREE_ID);
-							sendPacket(failPacket);
-							_socket.close();
-							return;
-						}
-					}
-					else
-					{
-						availableId = gameServerAuth.getDesiredID();
-					}
-					
-					// Configure server settings for new server.
-					_serverId = availableId;
-					_gamePort = gameServerAuth.getPort();
-					setGameHosts(gameServerAuth.getExternalHost(), gameServerAuth.getInternalHost());
-					_maxPlayers = gameServerAuth.getMaxPlayers();
-					_hexID = gameServerAuth.getHexID();
-					GameServerTable.getInstance().createServer(this);
-					GameServerTable.getInstance().addServer(this);
-				}
-			}
-			else
-			{
-				// New servers not accepted, reject connection.
-				LOGGER.info("Unregistered game server with invalid HexID attempted to connect. Connection rejected.");
-				final LoginServerFail failPacket = new LoginServerFail(LoginServerFail.REASON_WRONG_HEXID);
-				sendPacket(failPacket);
-				_socket.close();
-				return;
-			}
-			
-			// Mark server as authenticated.
-			_isAuthed = true;
+			// Close the socket connection immediately.
+			_socket.close();
 		}
 		catch (IOException e)
 		{
-			LOGGER.warning("Error occurred while registering GameServer " + GameServerTable.getInstance()._serverNames.get(_serverId) + " (ID: " + _serverId + ") - " + e.getMessage());
+			LOGGER.finer("GameServerThread: Failed to close socket for banned server. Socket may already be closed - " + e.getMessage());
 		}
 	}
 	
 	/**
-	 * Checks if the specified IP address is banned from connecting as a game server
-	 * @param ipAddress the IP address to check
-	 * @return true if the IP address is banned, false otherwise
+	 * Checks if the provided IP address is on the banned list.<br>
+	 * @param ipAddress The IP address to check.
+	 * @return {@code true} if the IP is banned, otherwise {@code false}.
 	 */
 	public static boolean isBannedGameserverIP(String ipAddress)
 	{
-		// TODO: Implement IP banning logic here.
-		return false;
+		return LoginController.getInstance().isBannedAddress(ipAddress);
 	}
 	
 	/**
-	 * Sends a packet to the connected game server with proper encryption and checksums.<br>
-	 * Packet is automatically encrypted using Blowfish cipher with integrity verification.
-	 * @param packet the packet to send to the game server
+	 * Sends a network packet to the connected game server.<br>
+	 * This method handles padding, checksum calculation, and encryption.<br>
+	 * It ensures thread-safe transmission over the output stream.
+	 * @param packet The {@code SimpleWritablePacket} to be sent.
 	 */
-	private void sendPacket(AbstractServerPacket packet)
+	public void sendPacket(SimpleWritablePacket packet)
 	{
+		// Verify connection is still valid.
+		if ((_blowfishCipher == null) || (_socket == null) || _socket.isClosed())
+		{
+			return;
+		}
+		
 		try
 		{
-			// Get packet data and prepare for transmission.
-			final byte[] packetData = packet.getContent();
+			// Prepare packet data.
+			packet.write(); // Write the packet content.
+			packet.writeInt(0); // Reserve space for checksum.
+			
+			int dataSize = packet.getLength() - PACKET_HEADER_SIZE; // Size without header.
+			final int paddingNeeded = dataSize % BLOWFISH_BLOCK_SIZE; // Calculate padding for 8-byte blocks.
+			
+			// Add padding bytes to align with Blowfish block size.
+			if (paddingNeeded != 0)
+			{
+				for (int i = paddingNeeded; i < BLOWFISH_BLOCK_SIZE; i++)
+				{
+					packet.writeByte(0);
+				}
+			}
+			
+			// Get the complete packet data including header.
+			final byte[] packetData = packet.getSendableBytes();
+			dataSize = packetData.length - PACKET_HEADER_SIZE; // Recalculate size after padding.
 			
 			// Thread-safe packet transmission.
 			synchronized (_outputStream)
 			{
 				// Append checksum for integrity verification.
-				NewCrypt.appendChecksum(packetData);
+				NewCrypt.appendChecksum(packetData, PACKET_HEADER_SIZE, dataSize);
 				
-				// Encrypt the packet data.
-				_blowfishCipher.crypt(packetData, 0, packetData.length);
+				// Encrypt the data portion (excluding header).
+				_blowfishCipher.crypt(packetData, PACKET_HEADER_SIZE, dataSize);
 				
-				// Send packet with length header.
-				final int totalLength = packetData.length + PACKET_HEADER_SIZE;
-				_outputStream.write(totalLength & 0xff);
-				_outputStream.write((totalLength >> 8) & 0xff);
+				// Send the complete packet.
 				_outputStream.write(packetData);
-				
 				try
 				{
 					_outputStream.flush();
@@ -520,8 +380,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Sends a kick command to the game server to disconnect a specific player.
-	 * @param accountName the account name of the player to kick
+	 * Disconnects a specific player from the game server.<br>
+	 * This method sends a {@code KickPlayer} packet to the target user.
+	 * @param accountName The name of the account to be kicked.
 	 */
 	public void kickPlayer(String accountName)
 	{
@@ -529,206 +390,190 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Configures the game server's host addresses.<br>
-	 * Updates server network configuration and resolves IP addresses for external and internal hosts.
-	 * @param gameExternalHost the external host address
-	 * @param gameInternalHost the internal host address
+	 * Sends a request to the game server for character data.<br>
+	 * This method uses the {@code accountName} to identify the user.<br>
+	 * It creates and sends a new {@code RequestCharacters} packet.
+	 * @param accountName The name of the account to request characters for.
 	 */
-	public void setGameHosts(String gameExternalHost, String gameInternalHost)
+	public void requestCharacters(String accountName)
 	{
-		final String oldInternalHost = _gameInternalHost;
-		final String oldExternalHost = _gameExternalHost;
-		_gameExternalHost = gameExternalHost;
-		_gameInternalHost = gameInternalHost;
+		sendPacket(new RequestCharacters(accountName));
+	}
+	
+	/**
+	 * Sends a password change result to the game server.<br>
+	 * This method creates and sends a {@code ChangePasswordResponse} packet.
+	 * @param characterName The name of the character attempting to change the password.
+	 * @param responseMessage The message to display to the user regarding the result.
+	 */
+	public void changePasswordResponse(String characterName, String responseMessage)
+	{
+		sendPacket(new ChangePasswordResponse(characterName, responseMessage));
+	}
+	
+	/**
+	 * Updates the game server host addresses.<br>
+	 * Each host is resolved to an IP address before it is stored.
+	 * @param externalHost The hostname given to clients outside the local network.
+	 * @param internalHost The hostname given to clients on the local network.
+	 */
+	public void setGameHosts(String externalHost, String internalHost)
+	{
+		final String externalIp = resolveHost(externalHost);
+		final String internalIp = resolveHost(internalHost);
+		_gameServerInfo.setHosts(externalIp, internalIp);
 		
-		// Resolve external host IP address.
-		if (!_gameExternalHost.equals(WILDCARD_HOST))
+		final int serverId = getServerId();
+		final String serverName = GameServerTable.getInstance().getServerNameById(serverId);
+		LOGGER.info("Updated Gameserver [" + serverId + "] " + serverName + " external IP to: " + externalIp);
+		LOGGER.info("Updated Gameserver [" + serverId + "] " + serverName + " internal IP to: " + internalIp);
+	}
+	
+	/**
+	 * Resolves a host reported by the game server to an IP address.<br>
+	 * The wildcard host and any host that cannot be resolved fall back to the address the game server connected from.
+	 * @param host The hostname or IP address to resolve.
+	 * @return The resolved IP address.
+	 */
+	private String resolveHost(String host)
+	{
+		if (WILDCARD_HOST.equals(host))
 		{
-			try
-			{
-				_gameExternalIP = InetAddress.getByName(_gameExternalHost).getHostAddress();
-			}
-			catch (UnknownHostException e)
-			{
-				LOGGER.warning("Failed to resolve external hostname \"" + _gameExternalHost + "\" - " + e.getMessage());
-			}
-		}
-		else
-		{
-			_gameExternalIP = _connectionIp;
-		}
-		
-		// Resolve internal host IP address.
-		if (!_gameInternalHost.equals(WILDCARD_HOST))
-		{
-			try
-			{
-				_gameInternalIP = InetAddress.getByName(_gameInternalHost).getHostAddress();
-			}
-			catch (UnknownHostException e)
-			{
-				LOGGER.warning("Failed to resolve internal hostname \"" + _gameInternalHost + "\" - " + e.getMessage());
-			}
-		}
-		else
-		{
-			_gameInternalIP = _connectionIp;
+			return _connectionIp;
 		}
 		
-		// Log IP address updates.
-		final String serverName = GameServerTable.getInstance()._serverNames.get(_serverId);
-		if ((oldInternalHost == null) || !oldInternalHost.equalsIgnoreCase(_gameInternalIP))
+		try
 		{
-			LOGGER.info("Updated Gameserver " + serverName + " Internal IP to: " + getGameInternalIP());
+			return InetAddress.getByName(host).getHostAddress();
+		}
+		catch (UnknownHostException e)
+		{
+			LOGGER.warning("Failed to resolve hostname \"" + host + "\" - " + e.getMessage());
 		}
 		
-		if ((oldExternalHost == null) || !oldExternalHost.equalsIgnoreCase(_gameExternalIP))
-		{
-			LOGGER.info("Updated Gameserver " + serverName + " External IP to: " + getGameExternalIP());
-		}
+		return _connectionIp;
 	}
 	
 	/**
-	 * Returns the unique hex ID of this game server.
-	 * @return the hex ID as byte array
-	 */
-	public byte[] getHexID()
-	{
-		return _hexID;
-	}
-	
-	/**
-	 * Returns the set of player accounts currently logged into this game server.
-	 * @return set of account names in game
-	 */
-	public Set<String> getPlayersInGame()
-	{
-		return _accountsInGame;
-	}
-	
-	/**
-	 * Returns the maximum number of players this server can accommodate.
-	 * @return the maximum player count
-	 */
-	public int getMaxPlayers()
-	{
-		return _maxPlayers;
-	}
-	
-	/**
-	 * Returns the current number of players logged into this game server.
-	 * @return the current player count
-	 */
-	public int getCurrentPlayers()
-	{
-		return _accountsInGame.size();
-	}
-	
-	/**
-	 * Returns the unique server ID of this game server.
-	 * @return the server ID
-	 */
-	public int getServerID()
-	{
-		return _serverId;
-	}
-	
-	/**
-	 * Returns the external game host address.
-	 * @return the external host address
-	 */
-	public String getGameExternalHost()
-	{
-		return _gameExternalHost;
-	}
-	
-	/**
-	 * Returns the internal game host address.
-	 * @return the internal host address
-	 */
-	public String getGameInternalHost()
-	{
-		return _gameInternalHost;
-	}
-	
-	/**
-	 * Returns the game server port number.
-	 * @return the port number
-	 */
-	public int getPort()
-	{
-		return _gamePort;
-	}
-	
-	/**
-	 * Returns whether this is a PvP server.
-	 * @return true if PvP server, false otherwise
-	 */
-	public boolean getPvP()
-	{
-		return _pvpServer;
-	}
-	
-	/**
-	 * Returns whether this is a test server.
-	 * @return true if test server, false otherwise
-	 */
-	public boolean isTestServer()
-	{
-		return _isTestServer;
-	}
-	
-	/**
-	 * Returns the game server's external IP address.
-	 * @return the external IP address, or localhost if not set
-	 */
-	public String getGameExternalIP()
-	{
-		return _gameExternalIP == null ? LOCALHOST_IP : _gameExternalIP;
-	}
-	
-	/**
-	 * Returns the game server's internal IP address.
-	 * @return the internal IP address, or localhost if not set
-	 */
-	public String getGameInternalIP()
-	{
-		return _gameInternalIP == null ? LOCALHOST_IP : _gameInternalIP;
-	}
-	
-	/**
-	 * Returns whether this game server is authenticated.
-	 * @return true if authenticated, false otherwise
+	 * Checks if the game server is currently authenticated.<br>
+	 * This method returns {@code true} only if the game server information exists and is authenticated.
+	 * @return {@code true} if the server is authenticated, {@code false} otherwise.
 	 */
 	public boolean isAuthed()
 	{
-		return _isAuthed;
+		if (_gameServerInfo == null)
+		{
+			return false;
+		}
+		
+		return _gameServerInfo.isAuthed();
 	}
 	
 	/**
-	 * Sets the authentication status of this game server.
-	 * @param isAuthed the authentication status to set
+	 * Updates the internal game server information.<br>
+	 * This method assigns a new {@code GameServerInfo} object to the current instance.
+	 * @param gameServerInfo The {@code GameServerInfo} data to set.
 	 */
-	public void setAuthed(boolean isAuthed)
+	public void setGameServerInfo(GameServerInfo gameServerInfo)
 	{
-		_isAuthed = isAuthed;
+		_gameServerInfo = gameServerInfo;
 	}
 	
 	/**
-	 * Sets the maximum number of players this server can accommodate.
-	 * @param value the maximum player count
+	 * Retrieves the current information for this game server.<br>
+	 * This method returns the {@code GameServerInfo} object associated with this instance.
+	 * @return The {@code GameServerInfo} of the current game server.
 	 */
-	public void setMaxPlayers(int value)
+	public GameServerInfo getGameServerInfo()
 	{
-		_maxPlayers = value;
+		return _gameServerInfo;
 	}
 	
 	/**
-	 * Returns the IP address of the connected game server.
-	 * @return the connection IP address
+	 * Retrieves the IP address of the current connection.
+	 * @return The {@code String} representing the connection IP address.
 	 */
 	public String getConnectionIpAddress()
 	{
 		return _connectionIpAddress;
+	}
+	
+	/**
+	 * Retrieves the unique identifier for this game server.<br>
+	 * It returns the ID from {@code GameServerInfo}.<br>
+	 * If no information is available, it returns -1.
+	 * @return The integer ID of the server or -1 if not set.
+	 */
+	public int getServerId()
+	{
+		if (_gameServerInfo != null)
+		{
+			return _gameServerInfo.getId();
+		}
+		
+		return -1;
+	}
+	
+	/**
+	 * Retrieves the private RSA key.<br>
+	 * This key is used for secure communication.
+	 * @return the {@code RSAPrivateKey} object.
+	 */
+	public RSAPrivateKey getPrivateKey()
+	{
+		return _privateKey;
+	}
+	
+	/**
+	 * Sets the {@code NewCrypt} instance used for BlowFish encryption.<br>
+	 * This method updates the internal cipher object.
+	 * @param blowfishCipher The {@code NewCrypt} object to use for encryption.
+	 */
+	public void setBlowFish(NewCrypt blowfishCipher)
+	{
+		_blowfishCipher = blowfishCipher;
+	}
+	
+	/**
+	 * Adds a specific account to the list of active accounts on this game server.<br>
+	 * This method also removes any existing authenticated login clients for that account.
+	 * @param accountName The name of the account to add.
+	 */
+	public void addAccountOnGameServer(String accountName)
+	{
+		_accountsOnGameServer.add(accountName);
+		LoginController.getInstance().removeAuthedLoginClient(accountName);
+	}
+	
+	/**
+	 * Removes an account from the current game server.<br>
+	 * This method updates the internal tracking of active accounts.<br>
+	 * It also notifies the {@code LoginController} to remove the authenticated client.
+	 * @param accountName The name of the account to remove.
+	 */
+	public void removeAccountOnGameServer(String accountName)
+	{
+		_accountsOnGameServer.remove(accountName);
+		LoginController.getInstance().removeAuthedLoginClient(accountName);
+	}
+	
+	/**
+	 * Retrieves the current connection state of the game server.<br>
+	 * This is used to check if the login server is connected properly.
+	 * @return The current {@code GameServerState}.
+	 */
+	public GameServerState getLoginConnectionState()
+	{
+		return _loginConnectionState;
+	}
+	
+	/**
+	 * Updates the current connection status of the game server.<br>
+	 * This method sets the internal {@code _loginConnectionState} variable.
+	 * @param state The new {@code GameServerState} to apply.
+	 */
+	public void setLoginConnectionState(GameServerState state)
+	{
+		_loginConnectionState = state;
 	}
 }

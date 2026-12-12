@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Revenge of the Redbonnet (291).
+ */
 public class Q00291_RevengeOfTheRedbonnet extends Quest
 {
 	// Quest items
@@ -58,7 +61,7 @@ public class Q00291_RevengeOfTheRedbonnet extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30553-03.htm"))
+		if (event.equals("30553-03.htm") && st.isCreated() && (player.getLevel() >= 4))
 		{
 			st.startQuest();
 		}

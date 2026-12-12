@@ -23,17 +23,35 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
- * TODO: Target item.
+ * This class handles skill targets that are specific items.<br>
+ * It allows skills to interact with {@code WorldObject} instances that represent items.
  * @author Nik
  */
 public class Item implements ITargetTypeHandler
 {
+	/**
+	 * Returns the target type associated with this handler.<br>
+	 * This method identifies that the current target is an {@code ITEM}.
+	 * @return The {@code TargetType} enum value for items.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.ITEM;
 	}
 	
+	/**
+	 * Determines the valid target for a skill based on the selected object.<br>
+	 * It checks if the {@code selectedTarget} is an item.<br>
+	 * Returns the object if it is an item, otherwise returns {@code null}.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to force the use of the target.
+	 * @param dontMove Whether to prevent movement during the action.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return The {@code WorldObject} if it is an item, or {@code null} otherwise.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00222_TestOfTheDuelist;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of The Duelist (222)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00222_TestOfTheDuelist extends Quest
 {
@@ -143,12 +147,22 @@ public class Q00222_TestOfTheDuelist extends Quest
 			}
 			case "30623-08.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "30623-16.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				takeItems(player, PUNCHERS_SHARD, -1);
 				takeItems(player, NOBLE_ANTS_FEELER, -1);
 				takeItems(player, DEAD_SEEKER_FANG, -1);
@@ -159,11 +173,11 @@ public class Q00222_TestOfTheDuelist extends Quest
 				takeItems(player, ENCHANTED_EYE_MEAT, -1);
 				takeItems(player, TAMRIN_ORCS_RING, -1);
 				takeItems(player, TAMRIN_ORCS_ARROW, -1);
-				takeItems(player, ORDER_GLUDIO, 1);
-				takeItems(player, ORDER_DION, 1);
-				takeItems(player, ORDER_GIRAN, 1);
-				takeItems(player, ORDER_OREN, 1);
-				takeItems(player, ORDER_ADEN, 1);
+				takeItems(player, ORDER_GLUDIO, -1);
+				takeItems(player, ORDER_DION, -1);
+				takeItems(player, ORDER_GIRAN, -1);
+				takeItems(player, ORDER_OREN, -1);
+				takeItems(player, ORDER_ADEN, -1);
 				giveItems(player, FINAL_ORDER, 1);
 				qs.setMemoState(2);
 				qs.setCond(4, true);
@@ -189,7 +203,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, PUNCHERS_SHARD, 1, 10, 1, true) && (getQuestItemsCount(killer, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, PUNCHERS_SHARD, 1, 10, 1, true) && (getQuestItemsCount(killer, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -207,7 +221,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, NOBLE_ANTS_FEELER, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, NOBLE_ANTS_FEELER, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -225,7 +239,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, DEAD_SEEKER_FANG, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, DEAD_SEEKER_FANG, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -243,7 +257,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, EXCUROS_SKIN, 1, 3, 1, true) && (getQuestItemsCount(killer, KRATORS_SHARD, LAKINS_MACE, GRANDIS_SKIN, TIMAK_ORCS_BELT) == 12))
+						if (giveItemRandomly(killer, npc, EXCUROS_SKIN, 1, 3, 1, true) && (getQuestItemsCount(killer, KRATORS_SHARD, LAKINS_MACE, GRANDIS_SKIN, TIMAK_ORCS_BELT) >= 12))
 						{
 							if (i0 >= 5)
 							{
@@ -261,7 +275,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, KRATORS_SHARD, 1, 3, 1, true) && (getQuestItemsCount(killer, EXCUROS_SKIN, LAKINS_MACE, GRANDIS_SKIN, TIMAK_ORCS_BELT) == 12))
+						if (giveItemRandomly(killer, npc, KRATORS_SHARD, 1, 3, 1, true) && (getQuestItemsCount(killer, EXCUROS_SKIN, LAKINS_MACE, GRANDIS_SKIN, TIMAK_ORCS_BELT) >= 12))
 						{
 							if (i0 >= 5)
 							{
@@ -279,7 +293,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, DRONES_CHITIN, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, DRONES_CHITIN, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -297,7 +311,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, OVERLORD_NECKLACE, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, OVERLORD_NECKLACE, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -315,7 +329,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, FETTERED_SOULS_CHAIN, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, FETTERED_SOULS_CHAIN, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -333,7 +347,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, GRANDIS_SKIN, 1, 3, 1, true) && (getQuestItemsCount(killer, EXCUROS_SKIN, KRATORS_SHARD, LAKINS_MACE, TIMAK_ORCS_BELT) == 12))
+						if (giveItemRandomly(killer, npc, GRANDIS_SKIN, 1, 3, 1, true) && (getQuestItemsCount(killer, EXCUROS_SKIN, KRATORS_SHARD, LAKINS_MACE, TIMAK_ORCS_BELT) >= 12))
 						{
 							if (i0 >= 5)
 							{
@@ -351,7 +365,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, ENCHANTED_EYE_MEAT, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, ENCHANTED_EYE_MEAT, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -369,7 +383,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, CHIEDS_AMULET, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, CHIEDS_AMULET, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -387,7 +401,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, TIMAK_ORCS_BELT, 1, 3, 1, true) && (getQuestItemsCount(killer, EXCUROS_SKIN, KRATORS_SHARD, LAKINS_MACE, GRANDIS_SKIN) == 12))
+						if (giveItemRandomly(killer, npc, TIMAK_ORCS_BELT, 1, 3, 1, true) && (getQuestItemsCount(killer, EXCUROS_SKIN, KRATORS_SHARD, LAKINS_MACE, GRANDIS_SKIN) >= 12))
 						{
 							if (i0 >= 5)
 							{
@@ -405,7 +419,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, TAMRIN_ORCS_RING, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_ARROW) == 90))
+						if (giveItemRandomly(killer, npc, TAMRIN_ORCS_RING, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_ARROW) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -423,7 +437,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, TAMRIN_ORCS_ARROW, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING) == 90))
+						if (giveItemRandomly(killer, npc, TAMRIN_ORCS_ARROW, 1, 10, 1, true) && (getQuestItemsCount(killer, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING) >= 90))
 						{
 							if (i0 >= 9)
 							{
@@ -441,7 +455,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 					{
 						final int i0 = qs.getMemoStateEx(1);
 						qs.setMemoStateEx(1, i0 + 1);
-						if (giveItemRandomly(killer, npc, LAKINS_MACE, 1, 3, 1, true) && (getQuestItemsCount(killer, EXCUROS_SKIN, KRATORS_SHARD, GRANDIS_SKIN, TIMAK_ORCS_BELT) == 12))
+						if (giveItemRandomly(killer, npc, LAKINS_MACE, 1, 3, 1, true) && (getQuestItemsCount(killer, EXCUROS_SKIN, KRATORS_SHARD, GRANDIS_SKIN, TIMAK_ORCS_BELT) >= 12))
 						{
 							if (i0 >= 5)
 							{
@@ -484,7 +498,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 		{
 			if (hasQuestItems(player, ORDER_GLUDIO, ORDER_DION, ORDER_GIRAN, ORDER_OREN, ORDER_ADEN))
 			{
-				if (getQuestItemsCount(player, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) == 100)
+				if (getQuestItemsCount(player, PUNCHERS_SHARD, NOBLE_ANTS_FEELER, DRONES_CHITIN, DEAD_SEEKER_FANG, OVERLORD_NECKLACE, FETTERED_SOULS_CHAIN, CHIEDS_AMULET, ENCHANTED_EYE_MEAT, TAMRIN_ORCS_RING, TAMRIN_ORCS_ARROW) >= 100)
 				{
 					htmltext = "30623-13.html";
 				}
@@ -495,7 +509,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 			}
 			else if (hasQuestItems(player, FINAL_ORDER))
 			{
-				if (getQuestItemsCount(player, EXCUROS_SKIN, KRATORS_SHARD, LAKINS_MACE, GRANDIS_SKIN, TIMAK_ORCS_BELT) == 15)
+				if (getQuestItemsCount(player, EXCUROS_SKIN, KRATORS_SHARD, LAKINS_MACE, GRANDIS_SKIN, TIMAK_ORCS_BELT) >= 15)
 				{
 					giveAdena(player, 161806, true);
 					giveItems(player, MARK_OF_DUELIST, 1);

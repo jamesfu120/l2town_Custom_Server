@@ -66,6 +66,11 @@ public class Q00169_OffspringOfNightmares extends Quest
 			{
 				case "30145-03.htm":
 				{
+					if (!qs.isCreated() || (player.getRace() != Race.DARK_ELF) || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;

@@ -76,6 +76,11 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 		{
 			case "31555-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

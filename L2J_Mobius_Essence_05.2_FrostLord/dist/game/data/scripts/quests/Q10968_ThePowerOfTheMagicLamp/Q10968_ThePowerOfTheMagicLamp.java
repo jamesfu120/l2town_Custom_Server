@@ -78,12 +78,22 @@ public class Q10968_ThePowerOfTheMagicLamp extends Quest
 			}
 			case "30120-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30120-05.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				if (player.getLampCount() >= 0)
 				{
 					giveItems(player, MAGIC_FIRE);

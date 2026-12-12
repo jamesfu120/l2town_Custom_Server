@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items associated with an exceptional quest.<br>
+ * It allows the client to display the required items for specific quest objectives.
  * @author Mobius
  */
 public class ExQuestItemList extends AbstractItemPacket
@@ -38,6 +40,12 @@ public class ExQuestItemList extends AbstractItemPacket
 	private final Player _player;
 	private final List<Item> _items = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExQuestItemList} packet.<br>
+	 * This constructor identifies the player and collects all quest items from their inventory.
+	 * @param sendType The type of packet being sent.
+	 * @param player The {@code Player} instance whose inventory will be checked.
+	 */
 	public ExQuestItemList(int sendType, Player player)
 	{
 		_sendType = sendType;

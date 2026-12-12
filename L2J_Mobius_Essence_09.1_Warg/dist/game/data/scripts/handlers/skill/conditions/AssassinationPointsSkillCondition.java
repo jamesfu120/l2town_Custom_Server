@@ -27,17 +27,33 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player has enough assassination points to perform a skill.<br>
+ * This condition validates the required point cost against the current {@code StatSet}.
  * @author Mobius
  */
 public class AssassinationPointsSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition for checking assassination points.<br>
+	 * It extracts the required amount from the provided {@code StatSet}.<br>
+	 * The value is multiplied by {@code 10000} to convert it to the internal format.
+	 * @param params The {@code StatSet} containing the skill configuration data.
+	 */
 	public AssassinationPointsSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount") * 10000;
 	}
 	
+	/**
+	 * Checks if the {@code caster} has enough assassination points to use a skill.<br>
+	 * This method validates the required amount against the player's current points.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

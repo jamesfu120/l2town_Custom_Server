@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.clan;
 
 /**
+ * Defines the different permission levels available for members within a {@code Clan}.<br>
+ * This enum is used to control what actions specific roles can perform.
  * @author Mobius
  */
 public enum ClanAccess
@@ -50,6 +52,11 @@ public enum ClanAccess
 	CASTLE_MERCENARIES,
 	CASTLE_MANAGE_FUNCTIONS;
 	
+	/**
+	 * Retrieves the bitmask associated with this {@code ClanAccess} value.<br>
+	 * This mask is used to check for specific permissions.
+	 * @return The integer bitmask representing the permission.
+	 */
 	public int getMask()
 	{
 		return 1 << ordinal();

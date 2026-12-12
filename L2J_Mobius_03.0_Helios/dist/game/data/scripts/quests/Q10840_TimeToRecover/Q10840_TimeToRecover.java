@@ -35,7 +35,7 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 /**
  * Time to Recover (10840)
  * @URL https://l2wiki.com/Time_to_Recover
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10840_TimeToRecover extends Quest
 {
@@ -88,12 +88,22 @@ public class Q10840_TimeToRecover extends Quest
 			}
 			case "34066-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34066-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, BLACKBIRD_REPORT_SHERRY, 1);
 				addExpAndSp(player, 14524603380L, 34858800);
 				qs.exitQuest(false, true);

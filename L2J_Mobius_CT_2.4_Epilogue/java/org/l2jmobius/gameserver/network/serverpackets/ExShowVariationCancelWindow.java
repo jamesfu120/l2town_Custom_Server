@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to cancel the {@code ExShowVariation} window.<br>
+ * It informs the game client that the variation selection process has been interrupted.
  * @author KenM
  */
 public class ExShowVariationCancelWindow extends ServerPacket
 {
 	public static final ExShowVariationCancelWindow STATIC_PACKET = new ExShowVariationCancelWindow();
 	
+	/**
+	 * Private constructor for the {@code ExShowVariationCancelWindow} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExShowVariationCancelWindow.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExShowVariationCancelWindow()
 	{
 	}

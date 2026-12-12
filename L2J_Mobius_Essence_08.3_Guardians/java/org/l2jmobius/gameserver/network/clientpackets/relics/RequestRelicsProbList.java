@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.RelicsProbList;
 
 /**
+ * This packet is sent by the client to request a list of probabilities for relics.<br>
+ * It allows the server to provide data regarding relic drop rates or generation chances.
  * @author Mobius, Brado
  */
 public class RequestRelicsProbList extends ClientPacket
@@ -90,16 +92,17 @@ public class RequestRelicsProbList extends ClientPacket
 			}
 			case TYPE_COMBINE:
 			{
-				for (RelicDataHolder relicHolder : RelicData.getInstance().getRelicsByGrade(RelicGrade.values()[_value]))
+				final RelicGrade[] gradeValues = RelicGrade.values();
+				for (RelicDataHolder relicHolder : RelicData.getInstance().getRelicsByGrade(gradeValues[_value]))
 				{
-					relics.put(relicHolder.getRelicId(), RelicData.getInstance().calculateCompoundChance(relicHolder.getRelicId(), RelicGrade.values()[_value]));
+					relics.put(relicHolder.getRelicId(), RelicData.getInstance().calculateCompoundChance(relicHolder.getRelicId(), gradeValues[_value]));
 				}
 				
-				if ((_value + 1) != RelicGrade.values().length)
+				if ((_value + 1) != gradeValues.length)
 				{
-					for (RelicDataHolder relicHolder : RelicData.getInstance().getRelicsByGrade(RelicGrade.values()[_value + 1]))
+					for (RelicDataHolder relicHolder : RelicData.getInstance().getRelicsByGrade(gradeValues[_value + 1]))
 					{
-						relics.put(relicHolder.getRelicId(), RelicData.getInstance().calculateCompoundChance(relicHolder.getRelicId(), RelicGrade.values()[_value]));
+						relics.put(relicHolder.getRelicId(), RelicData.getInstance().calculateCompoundChance(relicHolder.getRelicId(), gradeValues[_value]));
 					}
 				}
 				break;

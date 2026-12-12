@@ -1599,9 +1599,9 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">20</value>
-					<value level="2">20</value>
-					<value level="3">30</value>
+					<value level="1">2</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -1971,6 +1971,17 @@
 	<skill id="51083" toLevel="1" name="High-grade Maliss' HP Recovery Potion">
 		<icon>icon.etc_bm_hero_red_potion</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91028</itemConsumeId> <!-- High-grade Maliss' HP Recovery Potion -->
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="HpCpHeal">
+				<power>1000</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="51084" toLevel="1" name="Improved Stone: Enchant B-grade Armor">
 		<icon>icon.skill0000</icon>

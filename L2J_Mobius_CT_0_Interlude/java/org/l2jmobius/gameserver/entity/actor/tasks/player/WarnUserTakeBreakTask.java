@@ -20,13 +20,19 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Task dedicated to warn user to take a break.
+ * This task is responsible for sending a notification to the player.<br>
+ * It reminds the user to take a break from gameplay periodically.
  * @author UnAfraid
  */
 public class WarnUserTakeBreakTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new task to notify a player about taking a break.<br>
+	 * This constructor initializes the task with the target {@code Player}.
+	 * @param player The {@code Player} who will receive the warning.
+	 */
 	public WarnUserTakeBreakTask(Player player)
 	{
 		_player = player;

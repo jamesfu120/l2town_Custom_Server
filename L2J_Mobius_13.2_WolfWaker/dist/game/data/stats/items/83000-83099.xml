@@ -251,6 +251,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39886" level="1" /> <!-- C-grade Relic Compounding Point -->
+		</skills>
 	</item>
 	<item id="83012" name="A-grade Relic Shard" type="EtcItem">
 		<!-- A shard left after a failed compounding of B-grade relics. Can be used if you have up to 19 B-grade points. When used, grants a B-grade point. -->
@@ -261,6 +264,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39887" level="1" /> <!-- B-grade Relic Compounding Point -->
+		</skills>
 	</item>
 	<item id="83013" name="Coatl's Essence" type="EtcItem">
 		<!-- Can be obtained after defeating Coatl. Add to a collection to boost your stats. -->
@@ -1267,6 +1273,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39869" level="1" /> <!-- Sleep Cannonball Shot -->
+		</skills>
 	</item>
 	<item id="83067" name="Karion's Skull" type="EtcItem">
 		<!-- A skull of Antharas' Watcher Karion obtained for killing Bizarre Worm Velask in the Dragon Valley - Watcher's Tomb. -->
@@ -1461,6 +1470,7 @@
 		<!-- Required for enchanting the 20th Anniversary Toy Hammer. Cannot be used with Toy Hammers enchanted to +20 and higher. <Event clan mission>. Join a clan and complete the missions 'Successful Toy Hammer Enchant (3 times/ 6 times/ 10 times)' to get Heart Shard 2/5/8. Note!. You cannot complete the clan mission if you do not join a clan or if you make the enchantment on the world server. -->
 		<set name="icon" val="icon.ev_20th_weapon_scroll" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_WP" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />

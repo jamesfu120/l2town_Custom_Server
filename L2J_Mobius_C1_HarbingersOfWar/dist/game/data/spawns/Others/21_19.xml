@@ -1,15 +1,667 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="21_19">
-		<npc id="27017" x="34357" y="36004" z="-3624" heading="51333" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34630" y="35928" z="-3632" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34721" y="35472" z="-3624" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34721" y="36156" z="-3640" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34721" y="36308" z="-3648" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34812" y="36156" z="-3664" heading="50841" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34994" y="35244" z="-3624" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34994" y="35928" z="-3632" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34994" y="36156" z="-3672" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27060" x="36910" y="61471" z="-3616" heading="0" respawnDelay="180" /> <!-- Kracha -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren_t21_19_001">
+		<territories>
+			<territory name="oren_t21_19_001" minZ="-3780" maxZ="-3380">
+				<node x="46324" y="42336" />
+				<node x="49700" y="40892" />
+				<node x="51644" y="43768" />
+				<node x="49324" y="46348" />
+				<node x="46076" y="44344" />
+			</territory>
+		</territories>
+		<npc id="20530" count="4" respawnTime="15sec" /> <!-- Young Red Keltir -->
+		<npc id="20534" count="4" respawnTime="15sec" /> <!-- Red Keltir -->
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_002">
+		<territories>
+			<territory name="oren_t21_19_002" minZ="-3760" maxZ="-3360">
+				<node x="49788" y="39148" />
+				<node x="52068" y="37188" />
+				<node x="53692" y="41928" />
+				<node x="51644" y="43760" />
+				<node x="49768" y="40900" />
+			</territory>
+		</territories>
+		<npc id="20530" count="3" respawnTime="15sec" /> <!-- Young Red Keltir -->
+		<npc id="20534" count="3" respawnTime="15sec" /> <!-- Red Keltir -->
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_003">
+		<territories>
+			<territory name="oren_t21_19_003" minZ="-3772" maxZ="-3372">
+				<node x="49680" y="35308" />
+				<node x="51808" y="37188" />
+				<node x="49780" y="39156" />
+				<node x="47820" y="38908" />
+				<node x="46252" y="38152" />
+				<node x="46412" y="36024" />
+			</territory>
+		</territories>
+		<npc id="20530" count="4" respawnTime="15sec" /> <!-- Young Red Keltir -->
+		<npc id="20534" count="3" respawnTime="15sec" /> <!-- Red Keltir -->
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_004">
+		<territories>
+			<territory name="oren_t21_19_004" minZ="-3652" maxZ="-3452">
+				<node x="42012" y="36240" />
+				<node x="46260" y="36020" />
+				<node x="46124" y="38080" />
+				<node x="43972" y="39308" />
+				<node x="42544" y="39248" />
+			</territory>
+		</territories>
+		<npc id="20530" count="3" respawnTime="15sec" /> <!-- Young Red Keltir -->
+		<npc id="20534" count="3" respawnTime="15sec" /> <!-- Red Keltir -->
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_005">
+		<territories>
+			<territory name="oren_t21_19_005" minZ="-3684" maxZ="-3284">
+				<node x="41988" y="36360" />
+				<node x="42460" y="39220" />
+				<node x="42356" y="41284" />
+				<node x="39876" y="41172" />
+				<node x="39304" y="37752" />
+			</territory>
+		</territories>
+		<npc id="20530" count="3" respawnTime="15sec" /> <!-- Young Red Keltir -->
+		<npc id="20534" count="3" respawnTime="15sec" /> <!-- Red Keltir -->
+		<npc id="20537" count="3" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_006">
+		<territories>
+			<territory name="oren_t21_19_006" minZ="-3788" maxZ="-3388">
+				<node x="44384" y="41492" />
+				<node x="45748" y="42384" />
+				<node x="45588" y="44892" />
+				<node x="43724" y="45284" />
+				<node x="40576" y="43232" />
+				<node x="39864" y="41168" />
+			</territory>
+		</territories>
+		<npc id="20530" count="3" respawnTime="15sec" /> <!-- Young Red Keltir -->
+		<npc id="20534" count="4" respawnTime="15sec" /> <!-- Red Keltir -->
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_007">
+		<territories>
+			<territory name="oren_t21_19_007" minZ="-3792" maxZ="-3392">
+				<node x="54712" y="37424" />
+				<node x="59236" y="40488" />
+				<node x="57676" y="43956" />
+				<node x="53724" y="41940" />
+				<node x="52128" y="37212" />
+			</territory>
+		</territories>
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+		<npc id="20525" count="6" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="6" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_008">
+		<territories>
+			<territory name="oren_t21_19_008" minZ="-3768" maxZ="-3368">
+				<node x="53708" y="41984" />
+				<node x="57652" y="44116" />
+				<node x="56188" y="48700" />
+				<node x="50376" y="49176" />
+				<node x="49412" y="46324" />
+			</territory>
+		</territories>
+		<npc id="20537" count="5" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+		<npc id="20525" count="7" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="6" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_009">
+		<territories>
+			<territory name="oren_t21_19_009" minZ="-3788" maxZ="-3388">
+				<node x="50296" y="49300" />
+				<node x="56156" y="48824" />
+				<node x="57708" y="49724" />
+				<node x="58396" y="52292" />
+				<node x="55712" y="54244" />
+				<node x="49944" y="52184" />
+			</territory>
+		</territories>
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+		<npc id="20525" count="5" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="6" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_010">
+		<territories>
+			<territory name="oren_t21_19_010" minZ="-3704" maxZ="-3304">
+				<node x="50596" y="52560" />
+				<node x="55600" y="54320" />
+				<node x="55336" y="56828" />
+				<node x="54288" y="58536" />
+				<node x="51456" y="57324" />
+				<node x="50372" y="56272" />
+				<node x="50108" y="55472" />
+			</territory>
+		</territories>
+		<npc id="20525" count="4" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="5" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="4" respawnTime="15sec" /> <!-- Kaboo Orc -->
+	</spawn>
+	<spawn name="oren_t21_19_011">
+		<territories>
+			<territory name="oren_t21_19_011" minZ="-3744" maxZ="-3344">
+				<node x="47524" y="54072" />
+				<node x="49392" y="54060" />
+				<node x="49920" y="56764" />
+				<node x="48508" y="57584" />
+			</territory>
+		</territories>
+		<npc id="20537" count="2" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+		<npc id="20525" count="3" respawnTime="15sec" /> <!-- Gray Wolf -->
+	</spawn>
+	<spawn name="oren_t21_19_012">
+		<territories>
+			<territory name="oren_t21_19_012" minZ="-3776" maxZ="-3376">
+				<node x="53048" y="58884" />
+				<node x="53664" y="60240" />
+				<node x="52104" y="61684" />
+				<node x="48760" y="61636" />
+				<node x="48624" y="57632" />
+				<node x="50060" y="56840" />
+				<node x="52200" y="58036" />
+			</territory>
+		</territories>
+		<npc id="20525" count="4" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="4" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="4" respawnTime="15sec" /> <!-- Kaboo Orc -->
+	</spawn>
+	<spawn name="oren_t21_19_013">
+		<territories>
+			<territory name="oren_t21_19_013" minZ="-3768" maxZ="-3368">
+				<node x="48536" y="63020" />
+				<node x="54244" y="62444" />
+				<node x="54444" y="63444" />
+				<node x="54152" y="65244" />
+				<node x="47068" y="65232" />
+				<node x="47012" y="64580" />
+			</territory>
+		</territories>
+		<npc id="20468" count="6" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="6" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t21_19_014">
+		<territories>
+			<territory name="oren_t21_19_014" minZ="-3612" maxZ="-3212">
+				<node x="56744" y="60912" />
+				<node x="58228" y="61448" />
+				<node x="59192" y="63660" />
+				<node x="59136" y="65248" />
+				<node x="54896" y="65280" />
+				<node x="55224" y="62700" />
+			</territory>
+		</territories>
+		<npc id="20468" count="6" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="6" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t21_19_015">
+		<territories>
+			<territory name="oren_t21_19_015" minZ="-3776" maxZ="-3376">
+				<node x="46912" y="32936" />
+				<node x="48572" y="33788" />
+				<node x="49528" y="35208" />
+				<node x="46292" y="35976" />
+				<node x="41996" y="36188" />
+				<node x="40620" y="32880" />
+			</territory>
+		</territories>
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+		<npc id="20525" count="8" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="6" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_016">
+		<territories>
+			<territory name="oren_t21_19_016" minZ="-3820" maxZ="-3420">
+				<node x="36308" y="32916" />
+				<node x="40516" y="32924" />
+				<node x="41940" y="36340" />
+				<node x="36976" y="38972" />
+			</territory>
+		</territories>
+		<npc id="20537" count="6" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+		<npc id="20525" count="5" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="6" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_017">
+		<territories>
+			<territory name="oren_t21_19_017" minZ="-3720" maxZ="-3320">
+				<node x="36628" y="39212" />
+				<node x="39228" y="37780" />
+				<node x="40504" y="43276" />
+				<node x="38556" y="42784" />
+				<node x="37068" y="41396" />
+				<node x="36352" y="40092" />
+			</territory>
+		</territories>
+		<npc id="20534" count="3" respawnTime="15sec" /> <!-- Red Keltir -->
+		<npc id="20537" count="4" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+		<npc id="20525" count="3" respawnTime="15sec" /> <!-- Gray Wolf -->
+	</spawn>
+	<spawn name="oren_t21_18_018">
+		<territories>
+			<territory name="oren_t21_18_018" minZ="-3816" maxZ="-3416">
+				<node x="32872" y="33748" />
+				<node x="36296" y="33276" />
+				<node x="36588" y="35468" />
+				<node x="34428" y="36752" />
+				<node x="32884" y="36932" />
+			</territory>
+		</territories>
+		<npc id="20525" count="3" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="3" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_019">
+		<territories>
+			<territory name="oren_t21_19_019" minZ="-3776" maxZ="-3376">
+				<node x="32924" y="37016" />
+				<node x="34320" y="36872" />
+				<node x="35200" y="41216" />
+				<node x="32916" y="41236" />
+			</territory>
+		</territories>
+		<npc id="20525" count="3" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="3" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_020">
+		<territories>
+			<territory name="oren_t21_19_020" minZ="-3768" maxZ="-3368">
+				<node x="32996" y="41508" />
+				<node x="35128" y="41580" />
+				<node x="40944" y="45752" />
+				<node x="40056" y="50152" />
+				<node x="33020" y="50052" />
+			</territory>
+		</territories>
+		<npc id="20325" count="8" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="8" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="8" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t21_19_021">
+		<territories>
+			<territory name="oren_t21_19_021" minZ="-3764" maxZ="-3264">
+				<node x="33080" y="50156" />
+				<node x="40052" y="50216" />
+				<node x="40360" y="52688" />
+				<node x="37724" y="53816" />
+				<node x="33016" y="52080" />
+			</territory>
+		</territories>
+		<npc id="20525" count="2" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="3" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="3" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t21_19_1022">
+		<territories>
+			<territory name="oren_t21_19_1022" minZ="-3764" maxZ="-3364">
+				<node x="43212" y="54120" />
+				<node x="45000" y="54396" />
+				<node x="46564" y="55816" />
+				<node x="47584" y="58572" />
+				<node x="40652" y="61728" />
+				<node x="37828" y="57444" />
+			</territory>
+		</territories>
+		<npc id="20325" count="7" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="7" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="7" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t21_19_023">
+		<territories>
+			<territory name="oren_t21_19_023" minZ="-3788" maxZ="-3388">
+				<node x="40648" y="61836" />
+				<node x="47524" y="58700" />
+				<node x="47548" y="60764" />
+				<node x="46444" y="63032" />
+				<node x="44412" y="65232" />
+				<node x="40688" y="65288" />
+			</territory>
+		</territories>
+		<npc id="20325" count="6" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="5" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="6" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t21_19_024">
+		<territories>
+			<territory name="oren_t21_19_024" minZ="-3752" maxZ="-3352">
+				<node x="33028" y="61096" />
+				<node x="37404" y="57800" />
+				<node x="40632" y="61828" />
+				<node x="40572" y="65232" />
+				<node x="32988" y="65176" />
+			</territory>
+		</territories>
+		<npc id="20468" count="7" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="8" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20336" count="7" respawnTime="15sec" /> <!-- Green Dryad -->
+	</spawn>
+	<spawn name="oren_t21_19_025">
+		<territories>
+			<territory name="oren_t21_19_025" minZ="-3792" maxZ="-3392">
+				<node x="33024" y="53304" />
+				<node x="36736" y="54392" />
+				<node x="37316" y="57604" />
+				<node x="33044" y="60888" />
+			</territory>
+		</territories>
+		<npc id="20468" count="5" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="5" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20336" count="5" respawnTime="15sec" /> <!-- Green Dryad -->
+	</spawn>
+	<spawn name="oren_t21_19_026">
+		<territories>
+			<territory name="oren_t21_19_026" minZ="-3736" maxZ="-3236">
+				<node x="36876" y="54816" />
+				<node x="40636" y="53256" />
+				<node x="42828" y="54292" />
+				<node x="39308" y="56388" />
+				<node x="37256" y="56824" />
+			</territory>
+		</territories>
+		<npc id="20325" count="3" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="4" respawnTime="15sec" /> <!-- Kaboo Orc -->
+		<npc id="20470" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t21_19_027">
+		<territories>
+			<territory name="oren_t21_19_027" minZ="-3584" maxZ="-3284">
+				<node x="47492" y="42776" />
+				<node x="49448" y="41944" />
+				<node x="50416" y="43524" />
+				<node x="49076" y="44948" />
+			</territory>
+		</territories>
+		<npc id="18003" count="3" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20534" count="1" respawnTime="15sec" /> <!-- Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_028">
+		<territories>
+			<territory name="oren_t21_19_028" minZ="-3608" maxZ="-3308">
+				<node x="50132" y="39744" />
+				<node x="51300" y="38576" />
+				<node x="52388" y="39988" />
+				<node x="50876" y="41216" />
+			</territory>
+		</territories>
+		<npc id="18003" count="3" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20534" count="1" respawnTime="15sec" /> <!-- Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_029">
+		<territories>
+			<territory name="oren_t21_19_029" minZ="-3564" maxZ="-3264">
+				<node x="50976" y="41680" />
+				<node x="52612" y="40564" />
+				<node x="53316" y="41840" />
+				<node x="51872" y="42900" />
+			</territory>
+		</territories>
+		<npc id="18003" count="3" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20534" count="1" respawnTime="15sec" /> <!-- Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_030">
+		<territories>
+			<territory name="oren_t21_19_030" minZ="-3764" maxZ="-3364">
+				<node x="47176" y="36924" />
+				<node x="49208" y="36080" />
+				<node x="50956" y="37508" />
+				<node x="49012" y="38060" />
+			</territory>
+		</territories>
+		<npc id="20537" count="2" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_031">
+		<territories>
+			<territory name="oren_t21_19_031" minZ="-3604" maxZ="-3304">
+				<node x="42812" y="36804" />
+				<node x="44788" y="36428" />
+				<node x="45580" y="37320" />
+				<node x="43028" y="38128" />
+			</territory>
+		</territories>
+		<npc id="20537" count="2" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_032">
+		<territories>
+			<territory name="oren_t21_19_032" minZ="-3624" maxZ="-3324">
+				<node x="40136" y="38856" />
+				<node x="41456" y="37952" />
+				<node x="41856" y="40516" />
+				<node x="40368" y="40368" />
+			</territory>
+		</territories>
+		<npc id="18003" count="3" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20534" count="1" respawnTime="15sec" /> <!-- Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_033">
+		<territories>
+			<territory name="oren_t21_19_033" minZ="-3732" maxZ="-3332">
+				<node x="41088" y="42060" />
+				<node x="44248" y="41952" />
+				<node x="44320" y="43816" />
+			</territory>
+		</territories>
+		<npc id="18003" count="3" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20534" count="1" respawnTime="15sec" /> <!-- Red Keltir -->
+	</spawn>
+	<spawn name="oren_t21_19_034">
+		<territories>
+			<territory name="oren_t21_19_034" minZ="-3704" maxZ="-3404">
+				<node x="53772" y="42936" />
+				<node x="55684" y="44044" />
+				<node x="54660" y="45244" />
+				<node x="52352" y="44756" />
+			</territory>
+		</territories>
+		<npc id="20525" count="3" respawnTime="15sec" /> <!-- Gray Wolf -->
+	</spawn>
+	<spawn name="oren_t21_19_035">
+		<territories>
+			<territory name="oren_t21_19_035" minZ="-3580" maxZ="-3280">
+				<node x="51036" y="45528" />
+				<node x="52744" y="45700" />
+				<node x="52892" y="48264" />
+				<node x="50768" y="47896" />
+			</territory>
+		</territories>
+		<npc id="20525" count="3" respawnTime="15sec" /> <!-- Gray Wolf -->
+	</spawn>
+	<spawn name="oren_t21_19_036">
+		<territories>
+			<territory name="oren_t21_19_036" minZ="-3744" maxZ="-3344">
+				<node x="53572" y="49772" />
+				<node x="55908" y="50608" />
+				<node x="55724" y="52616" />
+				<node x="53412" y="52436" />
+				<node x="52560" y="51232" />
+			</territory>
+		</territories>
+		<npc id="20525" count="2" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="2" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_037">
+		<territories>
+			<territory name="oren_t21_19_037" minZ="-3544" maxZ="-3144">
+				<node x="50916" y="53656" />
+				<node x="53448" y="54388" />
+				<node x="54680" y="56560" />
+				<node x="53004" y="57312" />
+				<node x="51376" y="55764" />
+			</territory>
+		</territories>
+		<npc id="20525" count="3" respawnTime="15sec" /> <!-- Gray Wolf -->
+	</spawn>
+	<spawn name="oren_t21_19_038">
+		<territories>
+			<territory name="oren_t21_19_038" minZ="-3568" maxZ="-3168">
+				<node x="49704" y="58496" />
+				<node x="51828" y="58500" />
+				<node x="52496" y="60172" />
+				<node x="50848" y="60648" />
+			</territory>
+		</territories>
+		<npc id="20525" count="2" respawnTime="15sec" /> <!-- Gray Wolf -->
+	</spawn>
+	<spawn name="oren_t21_19_039">
+		<territories>
+			<territory name="oren_t21_19_039" minZ="-3788" maxZ="-3388">
+				<node x="41032" y="56092" />
+				<node x="45076" y="55492" />
+				<node x="45732" y="58844" />
+			</territory>
+		</territories>
+		<npc id="20325" count="3" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_040">
+		<territories>
+			<territory name="oren_t21_19_040" minZ="-3712" maxZ="-3312">
+				<node x="38932" y="57892" />
+				<node x="41648" y="58092" />
+				<node x="42176" y="60252" />
+				<node x="38812" y="60924" />
+			</territory>
+		</territories>
+		<npc id="20468" count="3" respawnTime="15sec" /> <!-- Kaboo Orc -->
+	</spawn>
+	<spawn name="oren_t21_19_041">
+		<territories>
+			<territory name="oren_t21_19_041" minZ="-3760" maxZ="-3360">
+				<node x="42104" y="61900" />
+				<node x="45788" y="60472" />
+				<node x="45140" y="63212" />
+				<node x="42120" y="63656" />
+			</territory>
+		</territories>
+		<npc id="20470" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+	</spawn>
+	<spawn name="oren_t21_19_042">
+		<territories>
+			<territory name="oren_t21_19_042" minZ="-3776" maxZ="-3376">
+				<node x="34528" y="61768" />
+				<node x="37484" y="60576" />
+				<node x="38256" y="62488" />
+				<node x="37548" y="64008" />
+				<node x="35840" y="64156" />
+				<node x="34440" y="63312" />
+			</territory>
+		</territories>
+		<npc id="20470" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20336" count="2" respawnTime="15sec" /> <!-- Green Dryad -->
+	</spawn>
+	<spawn name="oren_t21_19_043">
+		<territories>
+			<territory name="oren_t21_19_043" minZ="-3784" maxZ="-3484">
+				<node x="33712" y="58636" />
+				<node x="36352" y="56892" />
+				<node x="37576" y="59268" />
+				<node x="35636" y="60284" />
+			</territory>
+		</territories>
+		<npc id="20470" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Grunt -->
+		<npc id="20336" count="1" respawnTime="15sec" /> <!-- Green Dryad -->
+	</spawn>
+	<spawn name="oren_t21_19_044">
+		<territories>
+			<territory name="oren_t21_19_044" minZ="-3696" maxZ="-3396">
+				<node x="36748" y="48264" />
+				<node x="39652" y="47620" />
+				<node x="39076" y="49720" />
+				<node x="36800" y="49700" />
+			</territory>
+		</territories>
+		<npc id="20525" count="2" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="2" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_045">
+		<territories>
+			<territory name="oren_t21_19_045" minZ="-3760" maxZ="-3460">
+				<node x="36964" y="44636" />
+				<node x="38960" y="45200" />
+				<node x="39592" y="46888" />
+				<node x="37384" y="47608" />
+			</territory>
+		</territories>
+		<npc id="20525" count="2" respawnTime="15sec" /> <!-- Gray Wolf -->
+		<npc id="20325" count="2" respawnTime="15sec" /> <!-- Goblin Raider -->
+	</spawn>
+	<spawn name="oren_t21_19_046">
+		<territories>
+			<territory name="oren_t21_19_046" minZ="-3880" maxZ="-3480">
+				<node x="35304" y="46048" />
+				<node x="36148" y="46140" />
+				<node x="36360" y="46964" />
+				<node x="35180" y="48852" />
+				<node x="34280" y="48700" />
+				<node x="34224" y="46864" />
+			</territory>
+		</territories>
+		<npc id="20325" count="2" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20468" count="2" respawnTime="15sec" /> <!-- Kaboo Orc -->
+	</spawn>
+	<spawn name="oren_t21_19_047">
+		<territories>
+			<territory name="oren_t21_19_047" minZ="-3764" maxZ="-3564">
+				<node x="34280" y="41900" />
+				<node x="35984" y="42684" />
+				<node x="36660" y="45204" />
+				<node x="34500" y="45396" />
+			</territory>
+		</territories>
+		<npc id="20325" count="2" respawnTime="15sec" /> <!-- Goblin Raider -->
+		<npc id="20525" count="2" respawnTime="15sec" /> <!-- Gray Wolf -->
+	</spawn>
+	<spawn name="oren_t21_19_048">
+		<territories>
+			<territory name="oren_t21_19_048" minZ="-3740" maxZ="-3440">
+				<node x="37036" y="39608" />
+				<node x="38748" y="38932" />
+				<node x="39648" y="42028" />
+				<node x="38156" y="41536" />
+			</territory>
+		</territories>
+		<npc id="20537" count="2" respawnTime="15sec" /> <!-- Elder Red Keltir -->
+		<npc id="20468" count="2" respawnTime="15sec" /> <!-- Kaboo Orc -->
+	</spawn>
+	<spawn name="oren_t21_19_049">
+		<territories>
+			<territory name="oren_t21_19_049" minZ="-3776" maxZ="-3376">
+				<node x="39340" y="33344" />
+				<node x="40660" y="34048" />
+				<node x="40420" y="36360" />
+				<node x="38232" y="36872" />
+				<node x="37964" y="34864" />
+			</territory>
+		</territories>
+		<npc id="20525" count="3" respawnTime="15sec" /> <!-- Gray Wolf -->
+	</spawn>
+	<spawn name="quest_21_19_001">
+		<territories>
+			<territory name="quest_21_19_001" minZ="-3764" maxZ="-3544">
+				<node x="34084" y="35788" />
+				<node x="35328" y="34940" />
+				<node x="35904" y="35860" />
+				<node x="34640" y="36460" />
+			</territory>
+		</territories>
+		<npc id="27017" count="9" respawnTime="180sec" /> <!-- Plague Zombie -->
+	</spawn>
+	<spawn name="quest_0306_002">
+		<territories>
+			<territory name="quest_0306_002" minZ="-3776" maxZ="-3376">
+				<node x="34528" y="61768" />
+				<node x="37484" y="60576" />
+				<node x="38256" y="62488" />
+				<node x="37548" y="64008" />
+				<node x="35840" y="64156" />
+				<node x="34440" y="63312" />
+			</territory>
+		</territories>
+		<npc id="27060" count="1" respawnTime="180sec" /> <!-- Kracha -->
 	</spawn>
 </list>

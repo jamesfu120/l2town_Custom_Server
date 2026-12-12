@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet updates the information displayed for a pledge in the client UI.<br>
+ * It is used to synchronize changes to the pledge's status or attributes.
  * @author Atronic
  */
 public class ExPledgeShowInfoUpdate extends AbstractItemPacket
 {
 	final Clan _clan;
 	
+	/**
+	 * This constructor initializes the packet for a specific player.<br>
+	 * It retrieves the {@code Clan} associated with the provided {@code Player}.
+	 * @param player The {@code Player} object used to fetch clan data.
+	 */
 	public ExPledgeShowInfoUpdate(Player player)
 	{
 		_clan = player.getClan();
@@ -52,8 +59,9 @@ public class ExPledgeShowInfoUpdate extends AbstractItemPacket
 		buffer.writeInt(_clan.getId());
 		
 		final ClanLevelData data = ClanLevelData.getInstance();
-		buffer.writeInt(data.getLevelExp(_clan.getLevel())); // Next level cost.
-		buffer.writeInt(data.getCommonMemberLimit(_clan.getLevel())); // Max pledge members.
-		buffer.writeInt(data.getEliteMemberLimit(_clan.getLevel())); // Max elite members.
+		final int clanLevel = _clan.getLevel();
+		buffer.writeInt(data.getLevelExp(clanLevel)); // Next level cost.
+		buffer.writeInt(data.getCommonMemberLimit(clanLevel)); // Max pledge members.
+		buffer.writeInt(data.getEliteMemberLimit(clanLevel)); // Max elite members.
 	}
 }

@@ -6,7 +6,7 @@
 		<acquire exp="44" sp="2" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="39.1167192429022" hpRegen="2" mp="40.551500405515" mpRegen="0.9" />
-			<attack physical="12.037037037037" magical="7.73786917593707" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="12.037037037037" magical="7.73786917593707" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="44.4444444444444" magical="33.3423447778679" />
 			<speed>
 				<walk ground="20" />
@@ -237,7 +237,7 @@
 			<param name="MoveAroundSocial" value="104" />
 			<param name="MoveAroundSocial1" value="104" />
 			<param name="MoveAroundSocial2" value="104" />
-			<param name="SetHateRace" value="race_human" />
+			<param name="SetHateRace" value="HUMAN" />
 			<param name="SetHateRaceRatio" value="10" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -353,7 +353,7 @@
 			<param name="MoveAroundSocial" value="138" />
 			<param name="MoveAroundSocial1" value="138" />
 			<param name="MoveAroundSocial2" value="138" />
-			<param name="SetHateRace" value="race_elf" />
+			<param name="SetHateRace" value="ELF" />
 			<param name="SetHateRaceRatio" value="10" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -478,7 +478,7 @@
 			<param name="MoveAroundSocial" value="104" />
 			<param name="MoveAroundSocial1" value="104" />
 			<param name="MoveAroundSocial2" value="104" />
-			<param name="SetHateRace" value="race_dark_elf" />
+			<param name="SetHateRace" value="DARK_ELF" />
 			<param name="SetHateRaceRatio" value="10" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -732,7 +732,7 @@
 			<param name="MoveAroundSocial" value="75" />
 			<param name="MoveAroundSocial1" value="75" />
 			<param name="MoveAroundSocial2" value="75" />
-			<param name="SetHateRace" value="race_orc" />
+			<param name="SetHateRace" value="ORC" />
 			<param name="SetHateRaceRatio" value="10" />
 			<param name="SetAggressiveTime" value="0" />
 		</parameters>
@@ -3547,7 +3547,7 @@
 		<acquire exp="1506" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="435.331230283912" hpRegen="3.5" mp="245.742092457421" mpRegen="1.5" />
-			<attack physical="83.4711011702162" magical="42.3110575231447" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="83.4711011702162" magical="42.3110575231447" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="98.9541432019308" magical="72.4250449720381" />
 			<speed>
 				<walk ground="60" />
@@ -4315,7 +4315,7 @@
 			<param name="MoveAroundSocial" value="75" />
 			<param name="MoveAroundSocial1" value="75" />
 			<param name="MoveAroundSocial2" value="75" />
-			<param name="SetHateRace" value="race_dwarf" />
+			<param name="SetHateRace" value="DWARF" />
 			<param name="SetHateRaceRatio" value="10" />
 			<param name="SetAggressiveTime" value="0" />
 		</parameters>

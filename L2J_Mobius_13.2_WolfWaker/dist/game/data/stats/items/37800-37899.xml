@@ -20,12 +20,14 @@
 		<set name="icon" val="icon.energy_condenser_fragment_pvp" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37802" name="Dark Armor Enhancement Stone Fragment" type="EtcItem">
 		<!-- Bring 10 fragments to the Blacksmith of Mammon to obtain Dark Armor Upgrade Stone. -->
 		<set name="icon" val="icon.energy_condenser_fragment_pve" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37803" name="Master Yogi's Special Scroll: Enchant Weapon" type="EtcItem">
 		<!-- A special weapon enchant scroll imbued with Master Yogi's power. Can be used only with Master Yogi's Staff. In case of failure, the item is not destroyed, and its enchant value remains the same. Cannot be used with a staff enchanted to +15 or higher. Cannot be used with items that increase enchant success rate. -->
@@ -285,6 +287,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17208" level="1" /> <!-- Transformation Potion: Metal Suit -->
 		</skills>
@@ -297,6 +300,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17264" level="1" /> <!-- Scroll of Escape: Hellbound -->
 		</skills>
@@ -311,6 +315,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17262" level="1" /> <!-- Leona's Gift -->
 		</skills>
@@ -324,6 +329,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37825" name="Hair Accessory Appearance Stone Coupon" additionalName="30-day" type="EtcItem">
 		<!-- Can be exchanged to Appearance Stone: Head Accessory (30-day) through Adventurers' Guide. -->
@@ -334,6 +340,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37826" name="NC Dinos Hat Appearance Stone" additionalName="15-day" type="EtcItem">
 		<!-- Changes a head accessory's appearance to that of NC Dinos Hat (15-day). Works for items that use the same number of head accessory slots. You need an appearance item, which remains intact after its appearance is extracted. No change in stats. Double-click to use. Note!. If you extract an appearance of a female-only accessory, you won't be able to equip it on male characters. -->
@@ -346,6 +353,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17258" level="1" /> <!-- Appearance Stone: NC Dinos Cap -->
 		</skills>
@@ -361,6 +369,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17259" level="1" /> <!-- Appearance Stone: NC Dinos Cap -->
 		</skills>
@@ -376,6 +385,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17260" level="1" /> <!-- Appearance Stone: Vigilante Hat -->
 		</skills>
@@ -391,6 +401,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17261" level="1" /> <!-- Appearance Stone: Vigilante Hat -->
 		</skills>
@@ -404,6 +415,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37831" name="Valentine Appearance Stone Coupon: Weapon" additionalName="30-day" type="EtcItem">
 		<!-- Can be exchanged to Appearance Stone: Weapon (30-day) through Adventurers' Guide. -->
@@ -418,6 +430,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37832" name="Valentine Appearance Stone: Dagger" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a dagger to that of a Valentine's Day weapon. 15-day. -->
@@ -430,6 +443,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17224" level="1" /> <!-- Appearance Stone: Valentine Dagger -->
 		</skills>
@@ -445,6 +459,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17225" level="1" /> <!-- Appearance Stone: Valentine One-handed Sword -->
 		</skills>
@@ -460,6 +475,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17226" level="1" /> <!-- Appearance Stone: Valentine Two-handed Sword -->
 		</skills>
@@ -475,6 +491,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17227" level="1" /> <!-- Appearance Stone: Valentine One-handed Blunt Weapon -->
 		</skills>
@@ -490,6 +507,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17228" level="1" /> <!-- Appearance Stone: Valentine Fist Weapon -->
 		</skills>
@@ -505,6 +523,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17229" level="1" /> <!-- Appearance Stone: Valentine Spear -->
 		</skills>
@@ -520,6 +539,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17230" level="1" /> <!-- Appearance Stone: Valentine Bow -->
 		</skills>
@@ -535,6 +555,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17231" level="1" /> <!-- Appearance Stone: Valentine Crossbow -->
 		</skills>
@@ -550,6 +571,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17232" level="1" /> <!-- Appearance Stone: Valentine Magic Sword -->
 		</skills>
@@ -565,6 +587,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17233" level="1" /> <!-- Appearance Stone: Valentine One-handed Staff -->
 		</skills>
@@ -580,6 +603,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17234" level="1" /> <!-- Appearance Stone: Valentine Two-handed Staff -->
 		</skills>
@@ -595,6 +619,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17235" level="1" /> <!-- Appearance Stone: Valentine Dual Swords -->
 		</skills>
@@ -610,6 +635,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17236" level="1" /> <!-- Appearance Stone: Valentine Dual Daggers -->
 		</skills>
@@ -625,6 +651,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17237" level="1" /> <!-- Appearance Stone: Valentine Dual Blunt Weapons -->
 		</skills>
@@ -640,6 +667,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17238" level="1" /> <!-- Appearance Stone: Valentine Shield -->
 		</skills>
@@ -655,6 +683,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17239" level="1" /> <!-- Appearance Stone: Valentine Sigil -->
 		</skills>
@@ -670,6 +699,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17240" level="1" /> <!-- Appearance Stone: Valentine Dagger -->
 		</skills>
@@ -685,6 +715,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17241" level="1" /> <!-- Appearance Stone: Valentine One-handed Sword -->
 		</skills>
@@ -700,6 +731,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17242" level="1" /> <!-- Appearance Stone: Valentine Two-handed Sword -->
 		</skills>
@@ -715,6 +747,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17243" level="1" /> <!-- Appearance Stone: Valentine One-handed Blunt Weapon -->
 		</skills>
@@ -730,6 +763,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17244" level="1" /> <!-- Appearance Stone: Valentine Fist Weapon -->
 		</skills>
@@ -745,6 +779,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17245" level="1" /> <!-- Appearance Stone: Valentine Spear -->
 		</skills>
@@ -760,6 +795,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17246" level="1" /> <!-- Appearance Stone: Valentine Bow -->
 		</skills>
@@ -775,6 +811,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17247" level="1" /> <!-- Appearance Stone: Valentine Crossbow -->
 		</skills>
@@ -790,6 +827,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17248" level="1" /> <!-- Appearance Stone: Valentine Magic Sword -->
 		</skills>
@@ -805,6 +843,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17249" level="1" /> <!-- Appearance Stone: Valentine One-handed Staff -->
 		</skills>
@@ -820,6 +859,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17250" level="1" /> <!-- Appearance Stone: Valentine Two-handed Staff -->
 		</skills>
@@ -835,6 +875,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17251" level="1" /> <!-- Appearance Stone: Valentine Dual Swords -->
 		</skills>
@@ -850,6 +891,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17252" level="1" /> <!-- Appearance Stone: Valentine Dual Daggers -->
 		</skills>
@@ -865,6 +907,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17253" level="1" /> <!-- Appearance Stone: Valentine Dual Blunt Weapons -->
 		</skills>
@@ -880,6 +923,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17254" level="1" /> <!-- Appearance Stone: Valentine Shield -->
 		</skills>
@@ -895,6 +939,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17255" level="1" /> <!-- Appearance Stone: Valentine Sigil -->
 		</skills>
@@ -909,6 +954,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17221" level="1" /> <!-- Hero's SP Scroll - Low-grade -->
 		</skills>
@@ -923,6 +969,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17222" level="2" /> <!-- Hero's SP Scroll - Mid-grade -->
 		</skills>
@@ -937,6 +984,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17223" level="3" /> <!-- Hero's SP Scroll - High-grade -->
 		</skills>
@@ -1388,6 +1436,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37883" name="Valiant Chest" type="EtcItem">
 		<!-- A reward bow with the Hero's gift. Double-click to obtain any appearance stone/ SP scroll. -->
@@ -1397,6 +1446,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17218" level="1" /> <!-- Valiant Chest -->
 		</skills>
@@ -1409,6 +1459,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37885" name="Hero's Energy" type="EtcItem">
 		<!-- Hero's episode event item. After the event ends, characters will be allowed to exchange them for XP scrolls and SP runes through the Adventurers' Guide on the live server. -->
@@ -1418,6 +1469,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37886" name="Hero's XP Scroll" type="EtcItem">
 		<!-- A scroll that gives 10,000 XP. Required level: 85+. If your level is lower than 98, gives only 30% XP bonus. Cannot be used by chaotic characters. -->
@@ -1431,6 +1483,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17256" level="1" /> <!-- Hero's XP Scroll -->
 		</skills>
@@ -1466,6 +1519,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16174" level="1" /> <!-- Herb Drink of Growth -->
 		</skills>
@@ -1479,6 +1533,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16175" level="1" /> <!-- Potent Herb Drink of Growth -->
 		</skills>
@@ -1492,6 +1547,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16176" level="1" /> <!-- Great Herb Drink of Growth -->
 		</skills>
@@ -1506,6 +1562,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17265" level="1" /> <!-- Leona's Reward Box -->
 		</skills>
@@ -1520,6 +1577,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37894" name="Hero's Recovery Potion" type="EtcItem">
 		<!-- Recovers 5000 HP. If HP is full, recovers CP. No cooldown. -->
@@ -1547,6 +1605,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTRT_RUNE_SELECT" />
 		<set name="time" val="10080" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17266" level="1" /> <!-- SP Rune 10% -->
 		</skills>
@@ -1561,6 +1620,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTRT_RUNE_SELECT" />
 		<set name="time" val="10080" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17266" level="2" /> <!-- SP Rune 20% -->
 		</skills>

@@ -117,6 +117,11 @@ public class Q10331_StartOfFate extends Quest
 			}
 			case "32978-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

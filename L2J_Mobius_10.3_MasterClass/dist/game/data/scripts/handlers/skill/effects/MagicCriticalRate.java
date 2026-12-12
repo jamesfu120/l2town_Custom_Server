@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a magic critical rate effect to a character.<br>
+ * It modifies the {@code Stat} associated with magic critical chance.<br>
+ * This class is used by the skill system to apply temporary or permanent buffs.
  * @author Sdw
  */
 public class MagicCriticalRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code MagicCriticalRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicCriticalRate(StatSet params)
 	{
 		super(params, Stat.MAGIC_CRITICAL_RATE);

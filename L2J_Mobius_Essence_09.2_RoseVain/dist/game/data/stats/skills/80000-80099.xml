@@ -408,6 +408,7 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>-2500</effectPoint>
 		<isDebuff>true</isDebuff>
+		<magicLevel>43</magicLevel>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -446,6 +447,7 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>-2500</effectPoint>
 		<isDebuff>true</isDebuff>
+		<magicLevel>43</magicLevel>
 		<effects>
 			<effect name="MagicalAttack">
 				<amount>

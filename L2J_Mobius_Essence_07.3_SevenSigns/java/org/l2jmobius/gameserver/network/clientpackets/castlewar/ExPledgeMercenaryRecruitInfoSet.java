@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
+/**
+ * This packet sends information regarding the recruitment of mercenary pledges to the client.<br>
+ * It is used during Castle Siege events to update the UI with relevant pledge data.
+ */
 public class ExPledgeMercenaryRecruitInfoSet extends ClientPacket
 {
 	private boolean _isRecruit;

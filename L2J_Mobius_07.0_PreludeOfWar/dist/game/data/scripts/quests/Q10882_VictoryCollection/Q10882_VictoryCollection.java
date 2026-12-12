@@ -104,6 +104,11 @@ public class Q10882_VictoryCollection extends Quest
 			}
 			case "34180-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_5))
 				{
 					qs.startQuest();

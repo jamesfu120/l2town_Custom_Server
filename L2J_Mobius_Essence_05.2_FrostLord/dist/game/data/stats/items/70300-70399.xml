@@ -677,6 +677,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70357" name="Straw Hat" type="Armor">
 		<!-- Straw Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or sold. Can be stored in private warehouse -->

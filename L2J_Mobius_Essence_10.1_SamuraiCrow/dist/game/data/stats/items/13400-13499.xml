@@ -9,6 +9,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13435" name="Vesper Noble Breastplate - Not Available" additionalName="Not used" type="Armor">
 		<!-- The item is not available. Appearance for Kamael Female -->

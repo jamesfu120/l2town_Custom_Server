@@ -22,6 +22,7 @@ import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.data.xml.ItemCrystallizationData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
@@ -34,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.crystalization.ExGetCrystalizingEstimation;
 
 /**
+ * This packet is sent by the client to request an estimation of the crystallization process.<br>
+ * It allows the server to calculate and return potential results based on current game data.
  * @author UnAfraid
  */
 public class RequestCrystallizeEstimate extends ClientPacket
@@ -90,10 +93,11 @@ public class RequestCrystallizeEstimate extends ClientPacket
 			return;
 		}
 		
-		if (!item.getTemplate().isCrystallizable() || (item.getTemplate().getCrystalCount() <= 0) || (item.getTemplate().getCrystalType() == CrystalType.NONE))
+		final ItemTemplate template = item.getTemplate();
+		if (!template.isCrystallizable() || (template.getCrystalCount() <= 0) || (template.getCrystalType() == CrystalType.NONE))
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
-			PacketLogger.warning(player + ": tried to crystallize " + item.getTemplate());
+			PacketLogger.warning(player + ": tried to crystallize " + template);
 			return;
 		}
 		
@@ -111,7 +115,7 @@ public class RequestCrystallizeEstimate extends ClientPacket
 		// Check if the char can crystallize items and return if false;
 		boolean canCrystallize = true;
 		
-		switch (item.getTemplate().getCrystalTypePlus())
+		switch (template.getCrystalTypePlus())
 		{
 			case D:
 			{

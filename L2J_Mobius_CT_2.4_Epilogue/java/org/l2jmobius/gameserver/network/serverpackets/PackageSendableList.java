@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a collection of items that can be sent to the client.<br>
+ * It facilitates the transmission of multiple {@code Item} objects within a single network packet.
  * @author -Wooden-, UnAfraid, mrTJO
  */
 public class PackageSendableList extends AbstractItemPacket
@@ -32,6 +34,13 @@ public class PackageSendableList extends AbstractItemPacket
 	private final int _playerObjId;
 	private final long _adena;
 	
+	/**
+	 * Creates a new {@code PackageSendableList} object.<br>
+	 * This constructor initializes the list of items, the player ID, and the adena amount.
+	 * @param items The collection of {@code Item} objects to be sent.
+	 * @param playerObjId The unique identifier for the player.
+	 * @param adena The amount of currency associated with this package.
+	 */
 	public PackageSendableList(Collection<Item> items, int playerObjId, long adena)
 	{
 		_items = items;

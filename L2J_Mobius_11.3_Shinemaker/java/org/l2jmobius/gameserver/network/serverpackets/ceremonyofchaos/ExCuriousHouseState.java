@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet represents the state of an {@code ExCuriousHouse} during the Ceremony of Chaos.<br>
+ * It is used to synchronize house data between the server and the client.
  * @author Sdw
  */
 public class ExCuriousHouseState extends ServerPacket
@@ -33,6 +35,11 @@ public class ExCuriousHouseState extends ServerPacket
 	
 	private final int _state;
 	
+	/**
+	 * Creates a new {@code ExCuriousHouseState} object.<br>
+	 * This constructor sets the internal state of the packet.
+	 * @param state The integer value representing the current house state.
+	 */
 	public ExCuriousHouseState(int state)
 	{
 		_state = state;

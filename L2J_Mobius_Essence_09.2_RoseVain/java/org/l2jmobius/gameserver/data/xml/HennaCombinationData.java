@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.entity.item.combination.CombinationItemType;
@@ -34,6 +35,8 @@ import org.l2jmobius.gameserver.entity.item.henna.CombinationHennaReward;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and storage of henna combination data from XML files.<br>
+ * It defines how different items combine to produce specific {@code CombinationHenna} rewards.
  * @author Index
  */
 public class HennaCombinationData implements IXmlReader
@@ -42,11 +45,20 @@ public class HennaCombinationData implements IXmlReader
 	
 	private final List<CombinationHenna> _henna = new ArrayList<>();
 	
+	/**
+	 * This is the default constructor for {@code HennaCombinationData}.<br>
+	 * It initializes the data by calling the {@code load()} method.
+	 */
 	protected HennaCombinationData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the henna combination data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of loaded items to the console.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -55,6 +67,12 @@ public class HennaCombinationData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _henna.size() + " henna combinations.");
 	}
 	
+	/**
+	 * Parses the XML content from a file into {@code CombinationHenna} objects.<br>
+	 * This method populates the internal list of henna data.
+	 * @param document The {@code Document} object containing the parsed XML structure.
+	 * @param file The {@code File} source used for identifying the data being loaded.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -65,10 +83,11 @@ public class HennaCombinationData implements IXmlReader
 				final CombinationHenna henna = new CombinationHenna(new StatSet(parseAttributes(hennaNode)));
 				forEach(hennaNode, "reward", rewardNode ->
 				{
-					final int hennaId = parseInteger(rewardNode.getAttributes(), "dyeId");
-					final int id = parseInteger(rewardNode.getAttributes(), "id", -1);
-					final int count = parseInteger(rewardNode.getAttributes(), "count", 0);
-					final CombinationItemType type = parseEnum(rewardNode.getAttributes(), CombinationItemType.class, "type");
+					final NamedNodeMap rewardAttrs = rewardNode.getAttributes();
+					final int hennaId = parseInteger(rewardAttrs, "dyeId");
+					final int id = parseInteger(rewardAttrs, "id", -1);
+					final int count = parseInteger(rewardAttrs, "count", 0);
+					final CombinationItemType type = parseEnum(rewardAttrs, CombinationItemType.class, "type");
 					henna.addReward(new CombinationHennaReward(hennaId, id, count, type));
 					if ((id != -1) && (ItemData.getInstance().getTemplate(id) == null))
 					{
@@ -85,11 +104,23 @@ public class HennaCombinationData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Retrieves the list of all loaded hennas.<br>
+	 * This method returns the internal collection of {@code CombinationHenna} objects.
+	 * @return a {@code List} containing all {@code CombinationHenna} data.
+	 */
 	public List<CombinationHenna> getHenna()
 	{
 		return _henna;
 	}
 	
+	/**
+	 * Retrieves a {@code CombinationHenna} object based on its unique ID.<br>
+	 * This method searches through the loaded list of hennas.<br>
+	 * It returns the first matching henna found in the data.
+	 * @param hennaId The unique identifier for the henna to find.
+	 * @return The {@code CombinationHenna} object, or {@code null} if no match exists.
+	 */
 	public CombinationHenna getByHenna(int hennaId)
 	{
 		for (CombinationHenna henna : _henna)
@@ -103,6 +134,12 @@ public class HennaCombinationData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Provides the global instance of {@code HennaCombinationData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the loaded henna combination data.
+	 * @return The single instance of {@code HennaCombinationData}.
+	 */
 	public static HennaCombinationData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

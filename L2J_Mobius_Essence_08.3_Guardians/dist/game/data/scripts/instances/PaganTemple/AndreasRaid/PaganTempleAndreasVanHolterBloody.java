@@ -21,9 +21,7 @@
 package instances.PaganTemple.AndreasRaid;
 
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.World;
@@ -38,6 +36,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import instances.PaganTemple.PaganTempleManager;
 
 /**
+ * This class handles the script logic for the {@code AndreasVanHolterBloody} boss in the Pagan Temple instance.<br>
+ * It manages specific behaviors, skills, and events triggered during the raid.
  * @author Index
  */
 public class PaganTempleAndreasVanHolterBloody extends Script
@@ -49,6 +49,10 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 	private static final SkillHolder FORCE_SIT = new SkillHolder(48701, 2);
 	private static final SkillHolder TRIOL_HOLD = new SkillHolder(48703, 1);
 	
+	/**
+	 * Initializes the script for the Andreas Van Holter Bloody instance.<br>
+	 * Registers necessary event listeners for NPC actions and status changes.
+	 */
 	public PaganTempleAndreasVanHolterBloody()
 	{
 		setInstanceStatusChangeId(this::onInstanceStatusChange, PaganTempleManager.INSTANCE_TEMPLATE_ID);
@@ -57,6 +61,26 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 		addSpellFinishedId(ANDREAS_NPC_ID);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "ANDREAS_THINK":
+			{
+				thinkAction(npc.getInstanceWorld(), npc);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles changes to the instance status.<br>
+	 * This method despawns specific NPC groups when the world enters certain states.<br>
+	 * It checks if the {@code world} is {@code null} before proceeding.<br>
+	 * The logic applies to {@code NORMAL}, {@code CLOSED}, and {@code ANDREAS_DEAD} statuses.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current world state.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance world = event.getWorld();
@@ -82,6 +106,15 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method starts a periodic task for the boss if it is in the correct instance.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -90,12 +123,20 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 		{
 			super.onAttack(npc, attacker, damage, isSummon, skill);
 		}
-		else if (!world.getParameters().contains(PaganTempleManager.VARIABLE_ANDREAS_BOSS_THINK_TASK))
+		else if (!hasScriptTimer("ANDREAS_THINK", npc))
 		{
-			world.getParameters().set(PaganTempleManager.VARIABLE_ANDREAS_BOSS_THINK_TASK, ThreadPool.scheduleAtFixedRate(() -> thinkAction(world, npc), 2_000, 2_000));
+			startScriptTimer("ANDREAS_THINK", 2_000, 2_000, npc);
 		}
 	}
 	
+	/**
+	 * Handles logic when a spell is completed by an {@code Npc}.<br>
+	 * This method checks if the action occurs within the correct instance.<br>
+	 * It starts a periodic task to manage boss behavior if it is not already running.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was involved in the spell.
+	 * @param skill The {@code Skill} that was just finished.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -105,12 +146,19 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 			return;
 		}
 		
-		if (!world.getParameters().contains(PaganTempleManager.VARIABLE_ANDREAS_BOSS_THINK_TASK))
+		if (!hasScriptTimer("ANDREAS_THINK", npc))
 		{
-			world.getParameters().set(PaganTempleManager.VARIABLE_ANDREAS_BOSS_THINK_TASK, ThreadPool.scheduleAtFixedRate(() -> thinkAction(world, npc), 2_000, 2_000));
+			startScriptTimer("ANDREAS_THINK", 2_000, 2_000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the instance status to dead if the kill happens in the correct zone.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -123,6 +171,12 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 		world.setStatus(PaganTempleManager.ANDREAS_DEAD);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} despawns.<br>
+	 * It checks if the npc belongs to the correct instance world.<br>
+	 * If it does, it cancels and removes the boss think task from the world parameters.
+	 * @param npc The {@code Npc} that has despawned.
+	 */
 	@Override
 	public void onNpcDespawn(Npc npc)
 	{
@@ -133,18 +187,16 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 			return;
 		}
 		
-		if (world.getParameters().contains(PaganTempleManager.VARIABLE_ANDREAS_BOSS_THINK_TASK))
-		{
-			final ScheduledFuture<?> task = world.getParameters().getObject(PaganTempleManager.VARIABLE_ANDREAS_BOSS_THINK_TASK, ScheduledFuture.class, null);
-			if (task != null)
-			{
-				task.cancel(true);
-			}
-			
-			world.getParameters().remove(PaganTempleManager.VARIABLE_ANDREAS_BOSS_THINK_TASK);
-		}
+		cancelScriptTimer("ANDREAS_THINK", npc);
 	}
 	
+	/**
+	 * Determines and executes the next action for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is available to perform actions.<br>
+	 * It randomly selects a skill from various options to cast.
+	 * @param world The current {@code Instance} where the action occurs.
+	 * @param npc The {@code Npc} that will perform the action.
+	 */
 	public static void thinkAction(Instance world, Npc npc)
 	{
 		checkAndAddGuard(world, npc);
@@ -170,6 +222,13 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 		}
 	}
 	
+	/**
+	 * Checks the health of an {@code Npc} and spawns guards if it falls below a certain threshold.<br>
+	 * The method identifies nearby {@code Player} objects to assign as targets for the new guards.<br>
+	 * It ensures that multiple groups of guards are initialized and set to attack randomly selected players.
+	 * @param world The current {@code Instance} where the action occurs.
+	 * @param npc The {@code Npc} whose health is being monitored.
+	 */
 	private static void checkAndAddGuard(Instance world, Npc npc)
 	{
 		final int hpPercent = npc.getCurrentHpPercent();
@@ -238,6 +297,11 @@ public class PaganTempleAndreasVanHolterBloody extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code PaganTempleAndreasVanHolterBloody} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new PaganTempleAndreasVanHolterBloody();

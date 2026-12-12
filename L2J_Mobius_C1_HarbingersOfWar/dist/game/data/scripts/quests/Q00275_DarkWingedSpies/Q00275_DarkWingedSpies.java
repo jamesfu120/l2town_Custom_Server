@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Dark Winged Spies (275)
+ */
 public class Q00275_DarkWingedSpies extends Quest
 {
 	// Monsters
@@ -57,7 +60,7 @@ public class Q00275_DarkWingedSpies extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30567-03.htm"))
+		if (event.equals("30567-03.htm") && st.isCreated() && (player.getRace() == Race.ORC) && (player.getLevel() >= 11))
 		{
 			st.startQuest();
 		}

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneServerInfo;
 
 /**
+ * This packet is sent by the client to request information regarding the {@code ExDethrone} server.<br>
+ * It allows the client to retrieve necessary data from the {@code GlobalVariablesManager}.
  * @author CostyKiller
  */
 public class RequestExDethroneServerInfo extends ClientPacket

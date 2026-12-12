@@ -43,6 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoInvenWeight;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
+ * This class provides advice to players regarding additional services and class changes.<br>
+ * It helps users understand the requirements and benefits of different character paths.
  * @author Mobius
  * @URL https://l2.wiki/essence/wiki/gameplay/class-change/en
  */
@@ -69,6 +71,11 @@ public class AdditionalServicesAdvisor extends Script
 	private static final Location TELEPORT_GIRAN_LOCATION = new Location(83386, 148014, -3400);
 	private static final int INSTANCE_ID = 190;
 	
+	/**
+	 * Private constructor for the {@code AdditionalServicesAdvisor} class.<br>
+	 * This constructor initializes the required NPCs and talk IDs.<br>
+	 * It should not be called from outside this class.
+	 */
 	private AdditionalServicesAdvisor()
 	{
 		addStartNpc(JUNI, HERMIN);
@@ -76,6 +83,15 @@ public class AdditionalServicesAdvisor extends Script
 		addTalkId(JUNI, HERMIN);
 	}
 	
+	/**
+	 * Handles specific events for NPCs related to class changes and teleportation.<br>
+	 * It processes requests like choosing a class, selecting gender, and confirming the change.<br>
+	 * The method also manages item consumption, skill resets, and appearance updates during transitions.
+	 * @param event The name of the event or HTML file being requested.
+	 * @param npc The {@code Npc} object triggering the event.
+	 * @param player The {@code Player} object interacting with the NPC.
+	 * @return A {@code String} containing the HTML response or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -426,12 +442,26 @@ public class AdditionalServicesAdvisor extends Script
 		return html;
 	}
 	
+	/**
+	 * Determines the dialogue file to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method returns the filename based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Validates if the {@code Player} meets all requirements for a class change.<br>
+	 * Checks for required items, equipped gear, weight limits, and character status.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} attempting to change classes.
+	 * @return A string containing the HTML file name for the error message, or {@code null} if all conditions are met.
+	 */
 	private String checkConditions(Npc npc, Player player)
 	{
 		if (!hasQuestItems(player, CLASS_CHANGE_COUPON))
@@ -465,6 +495,12 @@ public class AdditionalServicesAdvisor extends Script
 		return null;
 	}
 	
+	/**
+	 * Checks if a specific class is restricted to male characters.<br>
+	 * Returns {@code true} for Death Knight classes and {@code false} otherwise.
+	 * @param playerClass The {@code PlayerClass} to check.
+	 * @return {@code true} if the class is male only, {@code false} if it is not or if the input is {@code null}.
+	 */
 	private boolean isMaleOnlyClass(PlayerClass playerClass)
 	{
 		if (playerClass == null)
@@ -498,10 +534,6 @@ public class AdditionalServicesAdvisor extends Script
 			case ASSASSIN_MALE_1:
 			case ASSASSIN_MALE_2:
 			case ASSASSIN_MALE_3:
-			case DIVINE_TEMPLAR_0:
-			case DIVINE_TEMPLAR_1:
-			case DIVINE_TEMPLAR_2:
-			case DIVINE_TEMPLAR_3:
 			{
 				return true;
 			}
@@ -512,6 +544,13 @@ public class AdditionalServicesAdvisor extends Script
 		}
 	}
 	
+	/**
+	 * Checks if a specific class is restricted to female characters.<br>
+	 * Returns {@code true} for female assassin variants.<br>
+	 * Returns {@code false} for all other classes or if the input is {@code null}.
+	 * @param playerClass The {@code PlayerClass} to check.
+	 * @return {@code true} if the class is female only, otherwise {@code false}.
+	 */
 	private boolean isFemaleOnlyClass(PlayerClass playerClass)
 	{
 		if (playerClass == null)
@@ -539,6 +578,11 @@ public class AdditionalServicesAdvisor extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AdditionalServicesAdvisor} class.<br>
+	 * It initializes a new instance of the advisor script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AdditionalServicesAdvisor();

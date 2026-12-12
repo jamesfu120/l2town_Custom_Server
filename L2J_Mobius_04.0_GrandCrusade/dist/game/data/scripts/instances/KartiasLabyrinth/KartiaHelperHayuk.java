@@ -20,6 +20,8 @@
  */
 package instances.KartiasLabyrinth;
 
+import java.util.List;
+
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -40,7 +42,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kartia Helper Hayuk AI. Archer
+ * This class defines the artificial intelligence for the {@code KartiaHelperHayuk} NPC.<br>
+ * It handles the behavior of an Archer-type helper within the Kartias Labyrinth instance.
  * @author flanagak, Notorion
  */
 public class KartiaHelperHayuk extends Script
@@ -90,6 +93,10 @@ public class KartiaHelperHayuk extends Script
 		207, // Solo 95
 	};
 	
+	/**
+	 * Initializes the AI behavior for the Hayuk helper.<br>
+	 * This constructor registers all necessary event listeners and IDs.
+	 */
 	private KartiaHelperHayuk()
 	{
 		addCreatureSeeId(KARTIA_HAYUK);
@@ -98,8 +105,16 @@ public class KartiaHelperHayuk extends Script
 		setInstanceStatusChangeId(this::onInstanceStatusChange, KARTIA_SOLO_INSTANCES);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method manages movement logic and skill usage based on specific event types.<br>
+	 * It checks for actions like following a target or using skills during combat.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (instance == null)
@@ -175,26 +190,42 @@ public class KartiaHelperHayuk extends Script
 		}
 	}
 	
+	/**
+	 * Handles changes to the instance status.<br>
+	 * This method checks if the instance is active.<br>
+	 * It starts repeating timers for specific NPCs when the status is 1.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current world and status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
 		final int status = event.getStatus();
 		if (status == 1)
 		{
+			final List<Npc> aliveHayuks = instance.getAliveNpcs(KARTIA_HAYUK);
+			
 			// Helpers follow Adolph even before they have seen him.
 			for (Npc adolph : instance.getAliveNpcs(KARTIA_ADOLPH))
 			{
-				for (Npc hayuk : instance.getAliveNpcs(KARTIA_HAYUK))
+				for (Npc hayuk : aliveHayuks)
 				{
 					hayuk.getVariables().set("ADOLPH_OBJECT", adolph);
 				}
 			}
 			
-			instance.getAliveNpcs(KARTIA_HAYUK).forEach(hayuk -> getTimers().addRepeatingTimer("CHECK_ACTION", 1000, hayuk, null));
-			instance.getAliveNpcs(KARTIA_HAYUK).forEach(hayuk -> getTimers().addRepeatingTimer("USE_SKILL", 6000, hayuk, null));
+			aliveHayuks.forEach(hayuk -> startScriptTimer("CHECK_ACTION", 1000, hayuk, true));
+			aliveHayuks.forEach(hayuk -> startScriptTimer("USE_SKILL", 6000, hayuk, true));
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It updates the NPC variables based on the type of creature seen.<br>
+	 * If the creature is a {@code Player}, it stores them in {@code PLAYER_OBJECT}.<br>
+	 * If the creature is part of the {@code KARTIA_ADOLPH} list, it stores them in {@code ADOLPH_OBJECT}.
+	 * @param npc The NPC that sees the creature.
+	 * @param creature The creature that was seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -208,6 +239,12 @@ public class KartiaHelperHayuk extends Script
 		}
 	}
 	
+	/**
+	 * Causes the {@code Npc} to use a random skill from its available set.<br>
+	 * This method checks if the target is valid and not a friend before casting.<br>
+	 * It selects one of three specific skills based on instance parameters.
+	 * @param npc The {@code Npc} that will perform the action.
+	 */
 	public void useRandomSkill(Npc npc)
 	{
 		final WorldObject target = npc.getTarget();
@@ -260,6 +297,12 @@ public class KartiaHelperHayuk extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is attacked.<br>
+	 * This method checks if an NPC should target the attacker based on specific conditions.<br>
+	 * It ensures the NPC is not already in combat and the attacker is not a friend.
+	 * @param event The {@code OnCreatureAttacked} event containing details about the attack.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final Npc npc = event.getTarget().asNpc();
@@ -280,17 +323,27 @@ public class KartiaHelperHayuk extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature dies.<br>
+	 * This method cancels timers for the {@code Npc} and triggers its death animation.
+	 * @param event The {@code OnCreatureDeath} event containing the target and attacker.
+	 */
 	public void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{
-			getTimers().cancelTimersOf(npc);
+			cancelScriptTimersOf(npc);
 			npc.doDie(event.getAttacker());
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code KartiaHelperHayuk} script.<br>
+	 * It initializes a new instance of the class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KartiaHelperHayuk();

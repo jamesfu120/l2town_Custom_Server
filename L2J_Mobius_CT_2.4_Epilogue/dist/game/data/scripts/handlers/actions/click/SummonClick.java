@@ -31,8 +31,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.PetStatusShow;
 
+/**
+ * Handles the interaction when a player clicks on a summon object.<br>
+ * This class manages the logic for summoning pets and displaying their status.<br>
+ * It ensures that the correct {@code PetStatusShow} packets are sent to the player.
+ */
 public class SummonClick implements IActionClickHandler
 {
+	/**
+	 * Handles the logic when a {@code Player} clicks on a {@code WorldObject}.<br>
+	 * This method manages target locking, pet interactions, and movement intentions.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being clicked.
+	 * @param interact Whether the interaction key was pressed.
+	 * @return {@code true} if the action was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -43,7 +56,8 @@ public class SummonClick implements IActionClickHandler
 			return false;
 		}
 		
-		if ((player == target.asSummon().getOwner()) && (player.getTarget() == target))
+		final WorldObject playerTarget = player.getTarget();
+		if ((player == target.asSummon().getOwner()) && (playerTarget == target))
 		{
 			player.sendPacket(new PetStatusShow(target.asSummon()));
 			player.updateNotMoveUntil();
@@ -55,7 +69,7 @@ public class SummonClick implements IActionClickHandler
 				EventDispatcher.getInstance().notifyEventAsync(new OnPlayerSummonTalk(target.asSummon()), target);
 			}
 		}
-		else if (player.getTarget() != target)
+		else if (playerTarget != target)
 		{
 			player.setTarget(target);
 		}
@@ -85,6 +99,11 @@ public class SummonClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance associated with this action.<br>
+	 * This method returns a constant value from {@code InstanceType}.
+	 * @return the {@code InstanceType} for this click action.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

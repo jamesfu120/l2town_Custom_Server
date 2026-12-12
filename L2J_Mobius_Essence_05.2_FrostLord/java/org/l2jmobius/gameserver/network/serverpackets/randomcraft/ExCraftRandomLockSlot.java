@@ -26,10 +26,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to notify the client about a locked slot in the random crafting system.<br>
+ * It handles the synchronization of specific slot states during the crafting process.
  * @author Mode
  */
 public class ExCraftRandomLockSlot extends ServerPacket
 {
+	/**
+	 * Creates a new instance of {@code ExCraftRandomLockSlot}.<br>
+	 * This packet is used to handle random lock slots.
+	 */
 	public ExCraftRandomLockSlot()
 	{
 	}

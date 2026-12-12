@@ -48,6 +48,7 @@ public class Q10398_ASuspiciousBadge extends Quest
 	
 	// Items
 	private static final int BADGE = 36666; // Unidentified Suspicious Badge
+	private static final int EAB = 948; // Scroll: Enchant Armor (B-grade)
 	
 	// Misc
 	private static final int MIN_LEVEL = 52;
@@ -83,6 +84,11 @@ public class Q10398_ASuspiciousBadge extends Quest
 			}
 			case "33845-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -92,6 +98,7 @@ public class Q10398_ASuspiciousBadge extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
+					giveItems(player, EAB, 5);
 					giveStoryQuestReward(npc, player);
 					if (player.getLevel() >= MIN_LEVEL)
 					{

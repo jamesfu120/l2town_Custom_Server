@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the execution of admin commands that display HTML content to players.<br>
+ * It processes requests to send {@code NpcHtmlMessage} packets based on specific command inputs.
  * @author NosBit
  */
 public class AdminHtml implements IAdminCommandHandler
@@ -36,6 +38,13 @@ public class AdminHtml implements IAdminCommandHandler
 		"admin_loadhtml"
 	};
 	
+	/**
+	 * Processes administrative commands for displaying HTML content.<br>
+	 * It checks the {@code command} string and executes the corresponding action.
+	 * @param command The full command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -73,9 +82,10 @@ public class AdminHtml implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Shows a html message to activeChar
-	 * @param activeChar activeChar where html is shown
-	 * @param path relative path from directory data/html/admin/ to html
+	 * Displays an HTML page to a specific player.<br>
+	 * This method loads the file from the admin directory.
+	 * @param activeChar The {@code Player} who will view the content.
+	 * @param path The relative file path of the HTML to display.
 	 */
 	public static void showAdminHtml(Player activeChar, String path)
 	{
@@ -83,10 +93,11 @@ public class AdminHtml implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Shows a html message to activeChar.
-	 * @param activeChar activeChar where html message is shown.
-	 * @param path relative path from Config.DATAPACK_ROOT to html.
-	 * @param reload {@code true} will reload html and show it {@code false} will show it from cache.
+	 * Displays an HTML message to a specific player.<br>
+	 * This method handles both cached and fresh file loads.
+	 * @param activeChar The {@code Player} who will receive the message.
+	 * @param path The file path of the HTML content to display.
+	 * @param reload If {@code true}, the system loads the file from disk instead of using the cache.
 	 */
 	private static void showHtml(Player activeChar, String path, boolean reload)
 	{
@@ -113,6 +124,11 @@ public class AdminHtml implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Returns the list of available admin commands.<br>
+	 * This method provides the strings used to identify valid commands for this handler.
+	 * @return an array of {@code String} containing all supported command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

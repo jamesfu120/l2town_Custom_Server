@@ -21,6 +21,9 @@
 package org.l2jmobius.gameserver.cache;
 
 /**
+ * This class manages the caching of relationships between entities.<br>
+ * It provides fast access to pre-calculated data to improve performance.<br>
+ * Use {@code RelationCache} to retrieve or store specific relational links.
  * @author Sahar
  */
 public class RelationCache
@@ -28,17 +31,33 @@ public class RelationCache
 	private final int _relation;
 	private final boolean _isAutoAttackable;
 	
+	/**
+	 * Creates a new instance of {@code RelationCache}.<br>
+	 * This constructor initializes the relation and attack status.
+	 * @param relation The unique identifier for the relation.
+	 * @param isAutoAttackable Whether the entity can be attacked automatically.
+	 */
 	public RelationCache(int relation, boolean isAutoAttackable)
 	{
 		_relation = relation;
 		_isAutoAttackable = isAutoAttackable;
 	}
 	
+	/**
+	 * Retrieves the current relation value.<br>
+	 * This value represents the relationship status between entities.
+	 * @return The {@code int} value of the relation.
+	 */
 	public int getRelation()
 	{
 		return _relation;
 	}
 	
+	/**
+	 * Checks if the entity can be targeted by an auto-attack.<br>
+	 * This method returns the current status of the auto-attack flag.
+	 * @return {@code true} if the entity is auto-attackable, {@code false} otherwise.
+	 */
 	public boolean isAutoAttackable()
 	{
 		return _isAutoAttackable;

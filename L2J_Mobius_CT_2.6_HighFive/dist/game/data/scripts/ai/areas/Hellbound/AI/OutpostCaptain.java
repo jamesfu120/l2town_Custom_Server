@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Outpost Captain's AI.
+ * This class defines the artificial intelligence behavior for the {@code OutpostCaptain} NPC.<br>
+ * It handles the logic for how this specific entity interacts with players and its environment.
  * @author DS
  */
 public class OutpostCaptain extends Script
@@ -38,6 +39,10 @@ public class OutpostCaptain extends Script
 		22358, // Enceinte Defender
 	};
 	
+	/**
+	 * Initializes the {@code OutpostCaptain} script.<br>
+	 * Registers the required NPC IDs for spawning and killing.
+	 */
 	public OutpostCaptain()
 	{
 		addKillId(CAPTAIN);
@@ -45,6 +50,13 @@ public class OutpostCaptain extends Script
 		addSpawnId(DEFENDERS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It opens a specific door and updates the world level if necessary.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -60,6 +72,13 @@ public class OutpostCaptain extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles the initial setup for specific NPCs.<br>
+	 * It checks the current level of the {@code HellboundEngine}.<br>
+	 * It may delete the NPC or close a door based on the game state.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{

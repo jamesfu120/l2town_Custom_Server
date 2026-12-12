@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the buff logic for the NPC {@code Sayha} on Primeval Isle.<br>
+ * It manages how players receive specific status effects from this entity.
  * @author petryxa
  */
 public class SayhaBuff extends Script
@@ -52,11 +54,23 @@ public class SayhaBuff extends Script
 	// Skill
 	private static final SkillHolder BENEFACTION_OF_BLUE_HAWK = new SkillHolder(50123, 1);
 	
+	/**
+	 * Initializes the {@code SayhaBuff} script.<br>
+	 * This constructor registers the required monster IDs for the buff logic.
+	 */
 	private SayhaBuff()
 	{
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It checks if the {@code Player} has a specific buff.<br>
+	 * If they do not have it, the buff is applied to them.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param attacker The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player attacker, boolean isSummon)
 	{
@@ -66,6 +80,11 @@ public class SayhaBuff extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SayhaBuff} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SayhaBuff();

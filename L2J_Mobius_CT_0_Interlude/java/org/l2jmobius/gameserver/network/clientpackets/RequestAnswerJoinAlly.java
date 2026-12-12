@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles the server response to a client's request to join an ally.<br>
+ * This packet informs the {@code Player} whether the join action was successful or failed.
+ */
 public class RequestAnswerJoinAlly extends ClientPacket
 {
 	private int _response;

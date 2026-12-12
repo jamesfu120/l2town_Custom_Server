@@ -20,6 +20,8 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
+ * This packet is sent to the client when a login one-time password (OTP) verification fails.<br>
+ * It informs the user that the provided code was incorrect or invalid.
  * @author UnAfraid
  */
 public class LoginOtpFail extends LoginServerPacket

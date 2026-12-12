@@ -23,11 +23,17 @@ package org.l2jmobius.gameserver.entity.actor.instance;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 
+/**
+ * Represents a storage area where players can deposit and retrieve items.<br>
+ * This {@code Warehouse} instance acts as a container for player inventory management.
+ */
 public class Warehouse extends Folk
 {
 	/**
-	 * Creates a warehouse NPC.
-	 * @param template the warehouse NPC template
+	 * Creates a new {@code Warehouse} instance.<br>
+	 * This constructor initializes the warehouse using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code Warehouse}.
+	 * @param template The {@code NpcTemplate} used to create this warehouse.
 	 */
 	public Warehouse(NpcTemplate template)
 	{
@@ -35,12 +41,24 @@ public class Warehouse extends Folk
 		setInstanceType(InstanceType.Warehouse);
 	}
 	
+	/**
+	 * Checks if the current entity is a warehouse.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the entity is a warehouse.
+	 */
 	@Override
 	public boolean isWarehouse()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the file path for a warehouse HTML template.<br>
+	 * It constructs a path based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate templates.
+	 * @return A {@code String} representing the full file path.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
 	{

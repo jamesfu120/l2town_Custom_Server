@@ -89,7 +89,7 @@
 		<mpConsume>1</mpConsume>
 		<reuseDelay>2000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>150000</power>
@@ -121,9 +121,10 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 		</effects>
@@ -151,9 +152,10 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="PhysicalAttackSpeed">
@@ -215,7 +217,8 @@
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -311,9 +314,10 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>80</mpConsume>
+		<mpConsume>64</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-50</amount>
@@ -438,7 +442,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<mpPerChanneling>15</mpPerChanneling>
 		<reuseDelay>120000</reuseDelay>
 	</skill>
@@ -528,7 +533,8 @@
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -786,7 +792,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10373</power>
@@ -918,6 +924,7 @@
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>63230</power>
@@ -949,7 +956,7 @@
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>63230</power>
@@ -982,7 +989,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>77103</power>
@@ -1013,7 +1020,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>77103</power>
@@ -1045,7 +1052,7 @@
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>77103</power>
@@ -1082,7 +1089,7 @@
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>472</power>
@@ -1203,7 +1210,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<mpConsume>87</mpConsume>
 		<specialLevel>-1</specialLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
@@ -1315,7 +1322,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1358,7 +1366,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
@@ -1692,10 +1700,7 @@
 			<value level="1">0</value>
 			<value level="2">-1</value>
 		</specialLevel>
-		<trait>
-			<value level="1">NONE</value>
-			<value level="2">SHOCK</value>
-		</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -1729,7 +1734,7 @@
 		<mpConsume>1</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>44</power>
@@ -1771,13 +1776,14 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1830,7 +1836,7 @@
 		<magicLevel>97</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>144191</power>
@@ -1858,16 +1864,17 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>98</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>150609</power>
 			</effect>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1894,7 +1901,7 @@
 		<magicLevel>98</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Fear" />
 			<effect name="BlockControl" />
@@ -1921,16 +1928,17 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>98</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>100609</power>
 			</effect>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="DamOverTime">
 				<power>432</power>
@@ -1981,7 +1989,7 @@
 		<magicLevel>98</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalSoulDamage">
 				<power>150609</power>
@@ -2076,7 +2084,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="14278" toLevel="1" name="Orbis De-spawn">
 		<!-- none. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -2098,7 +2106,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<stayAfterDeath>true</stayAfterDeath>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="14279" toLevel="1" name="Octavis' Influence">
 		<!-- Octavis' influence. -->
@@ -2160,7 +2168,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="14282" toLevel="1" name="Octavis' Obedience">
 		<icon>icon.skill0000</icon>
@@ -2197,7 +2205,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="14284" toLevel="1" name="Golem Connection Break">
 		<!-- none. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -2217,7 +2225,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="14285" toLevel="1" name="Octavis' Arrow Shaft">
 		<!-- Octavis' arrow shaft. Throw a spear on the floor to inflict powerful attack damage. -->
@@ -2469,7 +2477,7 @@
 			<value level="6">71</value>
 			<value level="7">74</value>
 		</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2517,7 +2525,7 @@
 			<value level="6">71</value>
 			<value level="7">74</value>
 		</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2598,7 +2606,7 @@
 			<value level="6">71</value>
 			<value level="7">74</value>
 		</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2646,7 +2654,7 @@
 			<value level="7">74</value>
 		</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="FatalBlow">
 				<power>

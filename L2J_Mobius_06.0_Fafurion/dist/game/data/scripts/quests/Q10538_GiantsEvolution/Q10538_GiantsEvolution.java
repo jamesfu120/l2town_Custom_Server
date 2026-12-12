@@ -32,7 +32,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Giantβ€™s Evolution (10538)
+ * Giant's Evolution (10538)
  * @URL https://l2wiki.com/Giant%E2%80%99s_Evolution
  * @author Dmitri
  */
@@ -90,6 +90,11 @@ public class Q10538_GiantsEvolution extends Quest
 			}
 			case "34218-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

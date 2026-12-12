@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when an {@code Npc} becomes visible to a {@code Player}.<br>
+ * It holds the necessary data for processing visibility logic between these two entities.
  * @author UnAfraid
  */
 public class OnNpcCanBeSeen implements IBaseEvent
@@ -29,22 +31,42 @@ public class OnNpcCanBeSeen implements IBaseEvent
 	private final Npc _npc;
 	private final Player _player;
 	
+	/**
+	 * Creates a new event for when an {@code Npc} becomes visible to a {@code Player}.<br>
+	 * This constructor initializes the required actors for the event.
+	 * @param npc The {@code Npc} that can be seen.
+	 * @param player The {@code Player} who sees the NPC.
+	 */
 	public OnNpcCanBeSeen(Npc npc, Player player)
 	{
 		_npc = npc;
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.
+	 * @return the {@code Npc} object.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the visibility check.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

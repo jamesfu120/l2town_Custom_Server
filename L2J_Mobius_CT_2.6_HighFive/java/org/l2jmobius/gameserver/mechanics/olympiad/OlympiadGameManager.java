@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
@@ -21,21 +25,31 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.zone.type.OlympiadStadiumZone;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @author GodKratos, DS
+ * Manages the core logic and lifecycle of the {@code Olympiad} game mode.<br>
+ * It handles event progression, participant tracking, and stadium state updates.
+ * @author GodKratos, DS, Mobius
  */
 public class OlympiadGameManager implements Runnable
 {
 	private static final Logger LOGGER = Logger.getLogger(OlympiadGameManager.class.getName());
 	
 	private volatile boolean _battleStarted = false;
+	private int _delay = 0;
 	private final OlympiadGameTask[] _tasks;
 	
+	/**
+	 * Initializes the {@code OlympiadGameManager}.<br>
+	 * This constructor loads all available {@code OlympiadStadiumZone} zones.<br>
+	 * It populates the internal task list with a fixed number of stadiums.
+	 */
 	protected OlympiadGameManager()
 	{
 		final Collection<OlympiadStadiumZone> zones = ZoneManager.getInstance().getAllZones(OlympiadStadiumZone.class);
@@ -53,22 +67,22 @@ public class OlympiadGameManager implements Runnable
 			{
 				case "Grassy Arena":
 				{
-					instanceId = InstanceManager.getInstance().createDynamicInstance(147).getId();
+					instanceId = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(147), null).getId();
 					break;
 				}
 				case "Three Bridges Arena":
 				{
-					instanceId = InstanceManager.getInstance().createDynamicInstance(148).getId();
+					instanceId = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(148), null).getId();
 					break;
 				}
 				case "Heros's Vestiges Arena":
 				{
-					instanceId = InstanceManager.getInstance().createDynamicInstance(149).getId();
+					instanceId = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(149), null).getId();
 					break;
 				}
 				case "Orbis Arena":
 				{
-					instanceId = InstanceManager.getInstance().createDynamicInstance(150).getId();
+					instanceId = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(150), null).getId();
 					break;
 				}
 			}
@@ -79,11 +93,21 @@ public class OlympiadGameManager implements Runnable
 		LOGGER.log(Level.INFO, "Olympiad System: Loaded " + _tasks.length + " stadiums.");
 	}
 	
+	/**
+	 * Checks if the olympiad battle has begun.<br>
+	 * Returns {@code true} if the battle is active.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The current status of the battle.
+	 */
 	protected boolean isBattleStarted()
 	{
 		return _battleStarted;
 	}
 	
+	/**
+	 * Starts the olympiad battle.<br>
+	 * Sets the {@code _battleStarted} flag to {@code true}.
+	 */
 	protected void startBattle()
 	{
 		_battleStarted = true;
@@ -106,6 +130,8 @@ public class OlympiadGameManager implements Runnable
 			boolean readyTeams = OlympiadManager.getInstance().hasEnoughRegisteredTeams();
 			if ((readyClassed != null) || readyNonClassed || readyTeams)
 			{
+				_delay = 0;
+				
 				// set up the games queue
 				for (int i = 0; i < _tasks.length; i++)
 				{
@@ -114,8 +140,7 @@ public class OlympiadGameManager implements Runnable
 					{
 						if (!task.isRunning())
 						{
-							// Fair arena distribution
-							// 0,2,4,6,8.. arenas checked for classed or teams first.
+							// Check even-numbered arenas (0, 2, 4, 6, 8) for classes or teams first to ensure fair distribution.
 							if (((readyClassed != null) || readyTeams) && ((i % 2) == 0))
 							{
 								// 0,4,8.. arenas checked for teams first
@@ -168,6 +193,36 @@ public class OlympiadGameManager implements Runnable
 					}
 				}
 			}
+			else
+			{
+				// Games are delayed for lack of combatants, notify the waiting nobles every 5 minutes.
+				_delay++;
+				if (_delay >= 10)
+				{
+					for (Integer id : OlympiadManager.getInstance().getRegisteredNonClassBased())
+					{
+						final Player noble = World.getPlayer(id);
+						if (noble != null)
+						{
+							noble.sendPacket(SystemMessageId.THE_GAMES_MAY_BE_DELAYED_DUE_TO_AN_INSUFFICIENT_NUMBER_OF_PLAYERS_WAITING);
+						}
+					}
+					
+					for (List<Integer> classed : OlympiadManager.getInstance().getRegisteredClassBased().values())
+					{
+						for (Integer id : classed)
+						{
+							final Player noble = World.getPlayer(id);
+							if (noble != null)
+							{
+								noble.sendPacket(SystemMessageId.THE_GAMES_MAY_BE_DELAYED_DUE_TO_AN_INSUFFICIENT_NUMBER_OF_PLAYERS_WAITING);
+							}
+						}
+					}
+					
+					_delay = 0;
+				}
+			}
 		}
 		// not in competition period
 		else if (isAllTasksFinished())
@@ -178,6 +233,11 @@ public class OlympiadGameManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Checks if every olympiad task has completed.<br>
+	 * It iterates through all stadiums to verify their status.
+	 * @return {@code true} if no tasks are currently running, otherwise {@code false}.
+	 */
 	public boolean isAllTasksFinished()
 	{
 		for (OlympiadGameTask task : _tasks)
@@ -191,16 +251,35 @@ public class OlympiadGameManager implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Retrieves a specific task from the list of olympiad stadiums.<br>
+	 * It uses the provided index to find the correct {@code OlympiadGameTask}.<br>
+	 * Returns {@code null} if the ID is out of bounds.
+	 * @param id The unique index of the stadium task.
+	 * @return The {@code OlympiadGameTask} associated with the given ID, or {@code null}.
+	 */
 	public OlympiadGameTask getOlympiadTask(int id)
 	{
 		return (id < 0) || (id >= _tasks.length) ? null : _tasks[id];
 	}
 	
+	/**
+	 * Retrieves the total count of stadiums currently in the game.<br>
+	 * This method returns the size of the internal {@code _tasks} list.
+	 * @return The number of active stadiums as an {@code int}.
+	 */
 	public int getNumberOfStadiums()
 	{
 		return _tasks.length;
 	}
 	
+	/**
+	 * Updates the damage recorded for a specific player in an olympiad.<br>
+	 * This method checks if the {@code Player} is part of a valid game task.<br>
+	 * If valid, it adds the specified amount to that game's total damage.
+	 * @param player The {@code Player} who dealt or received the damage.
+	 * @param damage The amount of damage to record.
+	 */
 	public void notifyCompetitorDamage(Player player, int damage)
 	{
 		if (player == null)
@@ -221,6 +300,12 @@ public class OlympiadGameManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Retrieves the global instance of the {@code OlympiadGameManager}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the manager from anywhere in the code.
+	 * @return The single instance of {@code OlympiadGameManager}.
+	 */
 	public static OlympiadGameManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

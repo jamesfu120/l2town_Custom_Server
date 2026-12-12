@@ -41,10 +41,12 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle.CastleFunction;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.mechanics.siege.Fort.FortFunction;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
+import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
- * @version $Revision: 1.7.2.3.2.6 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to restart a specific point.<br>
+ * This packet is used to trigger the reset of game mechanics or locations.
  */
 public class RequestRestartPoint extends ClientPacket
 {
@@ -114,10 +116,11 @@ public class RequestRestartPoint extends ClientPacket
 		if ((castle != null) && castle.getSiege().isInProgress() && (player.getClan() != null) && castle.getSiege().checkIsAttacker(player.getClan()))
 		{
 			// Schedule respawn delay for attacker.
-			ThreadPool.schedule(new DeathTask(player), castle.getSiege().getAttackerRespawnDelay());
-			if (castle.getSiege().getAttackerRespawnDelay() > 0)
+			final int attackerRespawnDelay = castle.getSiege().getAttackerRespawnDelay();
+			ThreadPool.schedule(new DeathTask(player), attackerRespawnDelay);
+			if (attackerRespawnDelay > 0)
 			{
-				player.sendMessage("You will be re-spawned in " + (castle.getSiege().getAttackerRespawnDelay() / 1000) + " seconds");
+				player.sendMessage("You will be re-spawned in " + (attackerRespawnDelay / 1000) + " seconds");
 			}
 			return;
 		}
@@ -125,6 +128,13 @@ public class RequestRestartPoint extends ClientPacket
 		portPlayer(player);
 	}
 	
+	/**
+	 * Handles the teleportation logic for a {@code Player} based on the requested point type.<br>
+	 * It checks various conditions such as clan ownership and siege status to determine the destination.<br>
+	 * The method also handles special cases like jail, castle, fortress, and festival resurrection.<br>
+	 * If a valid location is found, it teleports the player and sets their revive status.
+	 * @param player The {@code Player} object to be teleported.
+	 */
 	protected void portPlayer(Player player)
 	{
 		Location loc = null;
@@ -140,14 +150,15 @@ public class RequestRestartPoint extends ClientPacket
 		{
 			case 1: // to clanhall
 			{
-				if ((player.getClan() == null) || (player.getClan().getHideoutId() == 0))
+				final Clan playerClan = player.getClan();
+				if ((playerClan == null) || (playerClan.getHideoutId() == 0))
 				{
 					PacketLogger.warning("Player [" + player.getName() + "] called RestartPointPacket - To Clanhall and he doesn't have Clanhall!");
 					return;
 				}
 				
 				loc = MapRegionData.getInstance().getTeleToLocation(player, TeleportWhereType.CLANHALL);
-				final ClanHall residense = ClanHallData.getInstance().getClanHallByClan(player.getClan());
+				final ClanHall residense = ClanHallData.getInstance().getClanHallByClan(playerClan);
 				if ((residense != null) && (residense.hasFunction(ResidenceFunctionType.EXP_RESTORE)))
 				{
 					player.restoreExp(residense.getFunction(ResidenceFunctionType.EXP_RESTORE).getValue());
@@ -252,9 +263,20 @@ public class RequestRestartPoint extends ClientPacket
 					return;
 				}
 				
-				if (player.isGM() || player.destroyItemByItemId(ItemProcessType.FEE, 10649, 1, player, false) || player.destroyItemByItemId(ItemProcessType.FEE, 13300, 1, player, false) || player.destroyItemByItemId(ItemProcessType.FEE, 13128, 1, player, false))
+				// Feather of Blessing can be used once every 5 minutes.
+				if (!player.isGM() && player.isAffectedBySkill(CommonSkill.FEATHER_OF_BLESSING.getId()))
+				{
+					return;
+				}
+				
+				if (player.isGM())
 				{
 					player.doRevive(100.00);
+				}
+				else if (player.destroyItemByItemId(ItemProcessType.FEE, 10649, 1, player, false) || player.destroyItemByItemId(ItemProcessType.FEE, 13300, 1, player, false) || player.destroyItemByItemId(ItemProcessType.FEE, 13128, 1, player, false))
+				{
+					player.doRevive(100.00);
+					CommonSkill.FEATHER_OF_BLESSING.getSkill().applyEffects(player, player);
 				}
 				else
 				{

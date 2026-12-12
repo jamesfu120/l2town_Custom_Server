@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about an {@code ItemAuction} to the client.<br>
+ * It provides details such as the current bid and auction state.
  * @author Forsaiken
  */
 public class ExItemAuctionInfoPacket extends AbstractItemPacket
@@ -34,6 +36,13 @@ public class ExItemAuctionInfoPacket extends AbstractItemPacket
 	private final ItemAuction _currentAuction;
 	private final ItemAuction _nextAuction;
 	
+	/**
+	 * Creates a new packet to update the client about an item auction.<br>
+	 * It handles both the active and upcoming auctions.
+	 * @param refresh A {@code boolean} indicating if this is a periodic update.
+	 * @param currentAuction The {@code ItemAuction} currently being displayed.
+	 * @param nextAuction The {@code ItemAuction} that will follow the current one.
+	 */
 	public ExItemAuctionInfoPacket(boolean refresh, ItemAuction currentAuction, ItemAuction nextAuction)
 	{
 		if (currentAuction == null)
@@ -73,10 +82,17 @@ public class ExItemAuctionInfoPacket extends AbstractItemPacket
 		}
 	}
 	
+	/**
+	 * Writes the basic properties of an {@code ItemInfo} object into a {@code WriteBuffer}.<br>
+	 * This method handles the serialization of item data for network transmission.
+	 * @param info The {@code ItemInfo} containing the data to be written.
+	 * @param buffer The {@code WriteBuffer} where the data will be stored.
+	 */
 	private void writeItemInfo(ItemInfo info, WriteBuffer buffer)
 	{
-		buffer.writeInt(info.getItem().getId());
-		buffer.writeInt(info.getItem().getId());
+		final int itemId = info.getItem().getId();
+		buffer.writeInt(itemId);
+		buffer.writeInt(itemId);
 		buffer.writeInt(info.getLocation());
 		buffer.writeLong(info.getCount());
 		buffer.writeShort(info.getEnchant());

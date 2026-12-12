@@ -36,14 +36,7 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.commons.util.StringUtil;
 
 /**
- * A UNIX cron-like pattern parser for scheduling tasks.<br>
- * Supports extended syntax with randomization and time offset modifiers for flexible task scheduling.
- * <ul>
- * <li>Standard cron format with 5 or 6 space-separated fields (minute, hour, day, month, weekday, optional week offset).</li>
- * <li>Extended modifiers: ~N for random delays, +N for time offsets, L for last day of month.</li>
- * <li>Multiple pattern support using pipe (|) separator for OR conditions.</li>
- * <li>Month and weekday name aliases (jan-dec, sun-sat) for improved readability.</li>
- * </ul>
+ * Parser for cron-like scheduling patterns with extended modifiers (randomization, offsets, OR conditions).
  * @author Mobius
  */
 public class SchedulingPattern
@@ -107,9 +100,9 @@ public class SchedulingPattern
 	private final List<CronExpression> _cronExpressions;
 	
 	/**
-	 * Creates a new scheduling pattern from a cron-like string.
-	 * @param pattern The cron pattern string
-	 * @throws RuntimeException if the pattern is invalid.
+	 * Creates a {@code SchedulingPattern} by parsing the given cron-like string.
+	 * @param pattern The cron-style string to parse.
+	 * @throws RuntimeException If the pattern is invalid.
 	 */
 	public SchedulingPattern(String pattern) throws RuntimeException
 	{
@@ -125,9 +118,9 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Validates whether a string is a valid scheduling pattern.
-	 * @param schedulingPattern The pattern to validate
-	 * @return true if valid, false otherwise
+	 * Checks whether the given string is a valid scheduling pattern.
+	 * @param schedulingPattern The cron-like string to validate.
+	 * @return {@code true} if valid, {@code false} otherwise.
 	 */
 	public static boolean validate(String schedulingPattern)
 	{
@@ -174,9 +167,9 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Lightweight field validation for pattern syntax checking.
-	 * @param field the field to validate
-	 * @return true if field has valid basic syntax
+	 * Checks whether a single cron field is non-empty and matches the required syntax.
+	 * @param field The cron field.
+	 * @return {@code true} if valid, {@code false} otherwise.
 	 */
 	private static boolean isValidField(String field)
 	{
@@ -190,10 +183,10 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Checks if the given timestamp matches this pattern.
-	 * @param timezone The timezone to use
-	 * @param millis The timestamp in milliseconds
-	 * @return true if the timestamp matches
+	 * Checks whether the given time, resolved in the timezone, matches any expression.
+	 * @param timezone The {@code TimeZone} used.
+	 * @param millis The time in milliseconds.
+	 * @return {@code true} if matched, {@code false} otherwise.
 	 */
 	public boolean match(TimeZone timezone, long millis)
 	{
@@ -217,9 +210,9 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Checks if the given timestamp matches this pattern using system timezone.
-	 * @param millis The timestamp in milliseconds
-	 * @return true if the timestamp matches
+	 * Checks whether the given time matches the pattern using the default timezone.
+	 * @param millis The time in milliseconds.
+	 * @return {@code true} if matched, {@code false} otherwise.
 	 */
 	public boolean match(long millis)
 	{
@@ -227,10 +220,10 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Finds the next matching time after the given timestamp.
-	 * @param timezone The timezone to use
-	 * @param millis The timestamp to search after
-	 * @return The next matching timestamp in milliseconds
+	 * Retrieves the earliest match strictly after the given time across all expressions.
+	 * @param timezone The {@code TimeZone} used.
+	 * @param millis The starting time in milliseconds.
+	 * @return The next match in milliseconds, or {@code -1} if none.
 	 */
 	public long next(TimeZone timezone, long millis)
 	{
@@ -250,9 +243,9 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Finds the next matching time after the given timestamp using system timezone.
-	 * @param millis The timestamp to search after
-	 * @return The next matching timestamp in milliseconds
+	 * Retrieves the next scheduled time after the given time using the default timezone.
+	 * @param millis The time in milliseconds.
+	 * @return The next scheduled time in milliseconds.
 	 */
 	public long next(long millis)
 	{
@@ -260,9 +253,9 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Gets delay from a specific time until next match.
-	 * @param millis The base timestamp
-	 * @return Delay in milliseconds until next match after millis
+	 * Retrieves the delay until the next match after the given time.
+	 * @param millis The starting time in milliseconds.
+	 * @return The delay in milliseconds, or {@code -1} if none.
 	 */
 	public long nextFrom(long millis)
 	{
@@ -271,8 +264,8 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Gets delay from current time until next match.
-	 * @return Delay in milliseconds until next match from now
+	 * Retrieves the timestamp of the next occurrence relative to now.
+	 * @return The next occurrence in milliseconds.
 	 */
 	public long nextFromNow()
 	{
@@ -280,8 +273,8 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Gets the delay in milliseconds until the next match from now.
-	 * @return Delay in milliseconds until next match
+	 * Retrieves the delay until the next scheduled event relative to now.
+	 * @return The delay in milliseconds.
 	 */
 	public long getDelayToNextFromNow()
 	{
@@ -289,9 +282,9 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Gets delay with offset subtraction.
-	 * @param offsetInMinutes Offset to subtract from delay
-	 * @return Adjusted delay in milliseconds
+	 * Retrieves the delay to the next event reduced by the given minutes, clamped to zero.
+	 * @param offsetInMinutes The minutes to subtract.
+	 * @return The adjusted delay in milliseconds.
 	 */
 	public long getOffsettedDelayToNextFromNow(int offsetInMinutes)
 	{
@@ -301,8 +294,8 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Gets the next matching time from now as a formatted date string.
-	 * @return Formatted date string of next match
+	 * Retrieves the next occurrence as a formatted date string.
+	 * @return The next date as a {@code String}, or a failure message if none.
 	 */
 	public String getNextAsFormattedDateString()
 	{
@@ -310,6 +303,10 @@ public class SchedulingPattern
 		return nextMatch > 0 ? new Date(nextMatch).toString() : NO_FUTURE_MATCH_MESSAGE;
 	}
 	
+	/**
+	 * Returns the original pattern string.
+	 * @return The raw pattern string.
+	 */
 	@Override
 	public String toString()
 	{
@@ -317,9 +314,9 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Parses the pattern string into cron expressions.
-	 * @param pattern the pattern string to parse
-	 * @return list of cron expressions
+	 * Parses a raw pattern into a list of cron expressions, split on the pipe character.
+	 * @param pattern The cron-like string.
+	 * @return A {@code List} of parsed expressions.
 	 */
 	private List<CronExpression> parsePattern(String pattern)
 	{
@@ -376,7 +373,7 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Result of parsing an extended field with modifiers.
+	 * Result of parsing an extended field with its modifiers.
 	 */
 	private static class ExtendedFieldResult
 	{
@@ -393,10 +390,9 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Parses a field that may contain extended syntax modifiers.<br>
-	 * Format: [modifier:]pattern where modifier can be ~N or +N.
-	 * @param field the field to parse
-	 * @return extended field result with pattern and modifiers
+	 * Parses a field that may carry a random or additive modifier before a colon.
+	 * @param field The raw field string.
+	 * @return The parsed extended-field result.
 	 */
 	private ExtendedFieldResult parseExtendedField(String field)
 	{
@@ -434,12 +430,12 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Parses a field value with support for wildcards, ranges, lists and step values.
-	 * @param field the field string to parse
-	 * @param min minimum allowed value
-	 * @param max maximum allowed value
-	 * @param aliases optional aliases map for named values
-	 * @return field matcher for the parsed field
+	 * Parses a cron field into a matcher, handling wildcards and comma-separated values.
+	 * @param field The cron field.
+	 * @param min The minimum allowed value.
+	 * @param max The maximum allowed value.
+	 * @param aliases The name-to-int alias map.
+	 * @return The parsed field matcher.
 	 */
 	private FieldMatcher parseField(String field, int min, int max, Map<String, Integer> aliases)
 	{
@@ -459,12 +455,12 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Parses a single field part with support for ranges and step values.
-	 * @param part the field part to parse
-	 * @param min minimum allowed value
-	 * @param max maximum allowed value
-	 * @param aliases optional aliases map for named values
-	 * @return set of integer values matching the part
+	 * Parses a single field segment, handling wildcards, ranges, steps and wrap-around.
+	 * @param part The segment.
+	 * @param min The minimum value.
+	 * @param max The maximum value.
+	 * @param aliases The name-to-int alias map.
+	 * @return A {@code Set} of resolved values.
 	 */
 	private Set<Integer> parseFieldPart(String part, int min, int max, Map<String, Integer> aliases)
 	{
@@ -519,10 +515,10 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Parses a single value with support for aliases and special markers.
-	 * @param value the value string to parse
-	 * @param aliases optional aliases map for named values
-	 * @return parsed integer value
+	 * Converts a string into an integer, resolving the {@code L} marker, aliases or a numeric literal.
+	 * @param value The string value.
+	 * @param aliases The alias map.
+	 * @return The parsed value, or the last-day-of-month marker.
 	 */
 	private int parseValue(String value, Map<String, Integer> aliases)
 	{
@@ -547,7 +543,7 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Interface for matching field values against calendar dates.
+	 * Matches a field value against a calendar date.
 	 */
 	private interface FieldMatcher
 	{
@@ -555,7 +551,7 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Matcher that accepts any value (wildcard).
+	 * Field matcher accepting any value.
 	 */
 	private static class WildcardMatcher implements FieldMatcher
 	{
@@ -567,7 +563,7 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Matcher that checks against a predefined set of values.
+	 * Field matcher checking a value against a set, with last-day-of-month support.
 	 */
 	private static class ValueSetMatcher implements FieldMatcher
 	{
@@ -596,9 +592,9 @@ public class SchedulingPattern
 		}
 		
 		/**
-		 * Checks if the calendar date is the last day of the month.
-		 * @param calendar the calendar to check
-		 * @return true if it's the last day of the month
+		 * Checks whether the date is the last day of its month.
+		 * @param calendar The calendar to check.
+		 * @return {@code true} if the last day, {@code false} otherwise.
 		 */
 		private boolean isLastDayOfMonth(Calendar calendar)
 		{
@@ -609,7 +605,7 @@ public class SchedulingPattern
 	}
 	
 	/**
-	 * Represents a single cron expression with extended modifiers.
+	 * A single cron expression with extended modifiers.
 	 */
 	private static class CronExpression
 	{
@@ -642,9 +638,9 @@ public class SchedulingPattern
 		}
 		
 		/**
-		 * Checks if the calendar date matches this cron expression.
-		 * @param calendar the calendar to test
-		 * @return true if the date matches
+		 * Checks whether the date matches this expression after reversing applied offsets.
+		 * @param calendar The calendar to test.
+		 * @return {@code true} if matched, {@code false} otherwise.
 		 */
 		boolean matches(Calendar calendar)
 		{
@@ -677,10 +673,10 @@ public class SchedulingPattern
 		}
 		
 		/**
-		 * Finds the next matching time after the specified timestamp.
-		 * @param afterMillis timestamp to search after
-		 * @param timeZone timezone for calculation
-		 * @return next matching timestamp in milliseconds
+		 * Finds the next matching time after the given timestamp, applying fixed and random offsets.
+		 * @param afterMillis The timestamp to search after.
+		 * @param timeZone The {@code TimeZone} used.
+		 * @return The next match in milliseconds, or {@code -1} if none within the search limit.
 		 */
 		long getNextMatch(long afterMillis, TimeZone timeZone)
 		{

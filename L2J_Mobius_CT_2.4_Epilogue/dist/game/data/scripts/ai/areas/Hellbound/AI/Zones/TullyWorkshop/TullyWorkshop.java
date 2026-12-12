@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.areas.Hellbound.AI.Zones.TullyWorkshop;
 
@@ -24,9 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.data.xml.DoorData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -43,7 +45,7 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
-import org.l2jmobius.gameserver.managers.RaidBossSpawnManager;
+import org.l2jmobius.gameserver.managers.DatabaseSpawnManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -52,8 +54,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Tully's Workshop.
- * @author GKR
+ * Defines the logic and behavior for Tully's Workshop.<br>
+ * This class handles the specific mechanics and scripts associated with this zone.
+ * @author GKR, Mobius
  */
 public class TullyWorkshop extends Script
 {
@@ -100,8 +103,10 @@ public class TullyWorkshop extends Script
 	private static final byte STATE_OPEN = 0;
 	private static final byte STATE_CLOSE = 1;
 	
-	// Them are teleporting players to themselves
-	// Master Zelos - 22377, Zelos' Minions - 22378, 22379, Tully's Toy - 22383
+	// Zone
+	private static final ZoneType DAMAGE_ZONE = ZoneManager.getInstance().getZoneById(200011);
+	
+	// They teleport players to Master Zelos (22377), Zelos' Minions (22378, 22379), and Tully's Toy (22383).
 	private static final int[] TELEPORTING_MONSTERS =
 	{
 		22377,
@@ -120,8 +125,6 @@ public class TullyWorkshop extends Script
 	private boolean allowAgentSpawn = true;
 	private boolean allowAgentSpawn_7th = true;
 	private boolean is7thFloorAttackBegan = false;
-	
-	protected ScheduledFuture<?> _countdown = null;
 	
 	// NPCs, spawned after Tully's death are stored here
 	protected static List<Npc> postMortemSpawn = new ArrayList<>();
@@ -454,6 +457,11 @@ public class TullyWorkshop extends Script
 	}
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code TullyWorkshop} script.<br>
+	 * This constructor registers all necessary NPCs, talk IDs, and kill IDs.<br>
+	 * It also sets up initial spawn data and death counters.
+	 */
 	public TullyWorkshop()
 	{
 		addStartNpc(DORIAN);
@@ -535,6 +543,559 @@ public class TullyWorkshop extends Script
 		doOnLoadSpawn();
 	}
 	
+	/**
+	 * Handles various events for the Tully Workshop script.<br>
+	 * It manages zone states, NPC spawning, door interactions, and player teleportation.<br>
+	 * This method processes specific logic based on the provided event string.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		String htmltext = event;
+		if (npc == null)
+		{
+			return null;
+		}
+		
+		int npcId = npc.getId();
+		if (event.equalsIgnoreCase("despawn_agent"))
+		{
+			despawnAgent(npc);
+		}
+		
+		if (player == null)
+		{
+			return null;
+		}
+		
+		if (event.equalsIgnoreCase("enter") && (npcId == DORIAN))
+		{
+			final Party party = player.getParty();
+			if ((party != null) && (party.getLeaderObjectId() == player.getObjectId()))
+			{
+				for (Player partyMember : party.getMembers())
+				{
+					if (!LocationUtil.checkIfInRange(300, partyMember, npc, true))
+					{
+						return "32373-02.htm";
+					}
+				}
+				
+				for (Player partyMember : party.getMembers())
+				{
+					partyMember.teleToLocation(-13400, 272827, -15300, 0, true);
+				}
+				
+				htmltext = null;
+			}
+			else
+			{
+				htmltext = "32373-02a.htm";
+			}
+		}
+		else if (event.equalsIgnoreCase("open") && TULLY_DOORLIST.containsKey(npcId))
+		{
+			// Second instance of 18455
+			if ((npcId == 18455) && (npc.getX() == -14610))
+			{
+				npcId = 99999;
+			}
+			
+			final int[] doors = TULLY_DOORLIST.get(npcId);
+			for (int doorId : doors)
+			{
+				DoorData.getInstance().getDoor(doorId).openMe();
+			}
+			
+			startScriptTimer("close", 120000, npc);
+			htmltext = null;
+		}
+		else if ((event.equalsIgnoreCase("up") || event.equalsIgnoreCase("down")) && TELE_COORDS.containsKey(npcId))
+		{
+			final int direction = event.equalsIgnoreCase("up") ? 0 : 1;
+			final Party party = player.getParty();
+			if (party == null)
+			{
+				player.sendPacket(SystemMessageId.YOU_ARE_NOT_CURRENTLY_IN_A_PARTY_SO_YOU_CANNOT_ENTER);
+			}
+			else if (party.getLeaderObjectId() != player.getObjectId())
+			{
+				player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
+			}
+			else if (!LocationUtil.checkIfInRange(4000, player, npc, true))
+			{
+				player.sendPacket(SystemMessageId.IT_S_TOO_FAR_FROM_THE_NPC_TO_WORK);
+			}
+			else
+			{
+				final Location loc = TELE_COORDS.get(npcId)[direction];
+				for (Player partyMember : party.getMembers())
+				{
+					if (LocationUtil.checkIfInRange(4000, partyMember, npc, true))
+					{
+						partyMember.teleToLocation(loc, true);
+					}
+				}
+			}
+			
+			htmltext = null;
+		}
+		else if (npcId == INGENIOUS_CONTRAPTION)
+		{
+			if (event.equalsIgnoreCase("touch_device"))
+			{
+				final int i0 = talkedContraptions.contains(npc.getObjectId()) ? 0 : 1;
+				final int i1 = player.getPlayerClass().equalsOrChildOf(PlayerClass.MAESTRO) ? 6 : 3;
+				if (getRandom(1000) < ((i1 - i0) * 100))
+				{
+					talkedContraptions.add(npc.getObjectId());
+					htmltext = player.getPlayerClass().equalsOrChildOf(PlayerClass.MAESTRO) ? "32371-03a.htm" : "32371-03.htm";
+				}
+				else
+				{
+					brokenContraptions.add(npc.getObjectId());
+					startScriptTimer("repair_device", 60000, npc);
+					htmltext = "32371-04.htm";
+				}
+			}
+			else if (event.equalsIgnoreCase("take_reward"))
+			{
+				boolean alreadyHaveItem = false;
+				for (int itemId : REWARDS)
+				{
+					if (player.getInventory().getInventoryItemCount(itemId, -1, false) > 0)
+					{
+						alreadyHaveItem = true;
+						break;
+					}
+				}
+				
+				if (!alreadyHaveItem && !rewardedContraptions.contains(npc.getObjectId()))
+				{
+					final int idx = postMortemSpawn.indexOf(npc);
+					if ((idx > -1) && (idx < 5))
+					{
+						player.addItem(ItemProcessType.QUEST, REWARDS[idx], 1, npc, true);
+						rewardedContraptions.add(npc.getObjectId());
+						if (idx != 0)
+						{
+							npc.deleteMe();
+						}
+					}
+					
+					htmltext = null;
+				}
+				else
+				{
+					htmltext = "32371-05.htm";
+				}
+			}
+		}
+		else if (npcId == AGENT)
+		{
+			if (event.equalsIgnoreCase("tele_to_7th_floor") && !allowAgentSpawn)
+			{
+				htmltext = null;
+				final Party party = player.getParty();
+				if (party == null)
+				{
+					player.teleToLocation(-12501, 281397, -11936);
+					if (allowAgentSpawn_7th)
+					{
+						if (spawnedAgent != null)
+						{
+							spawnedAgent.deleteMe();
+						}
+						
+						spawnedAgent = addSpawn(AGENT, -12527, 279714, -11622, 16384, false, 0, false);
+						allowAgentSpawn_7th = false;
+					}
+				}
+				else
+				{
+					if (party.getLeaderObjectId() != player.getObjectId())
+					{
+						player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
+					}
+					else
+					{
+						for (Player partyMember : party.getMembers())
+						{
+							if (LocationUtil.checkIfInRange(6000, partyMember, npc, true))
+							{
+								partyMember.teleToLocation(-12501, 281397, -11936, 0, true);
+							}
+						}
+						
+						if (allowAgentSpawn_7th)
+						{
+							if (spawnedAgent != null)
+							{
+								spawnedAgent.deleteMe();
+							}
+							
+							spawnedAgent = addSpawn(AGENT, -12527, 279714, -11622, 16384, false, 0, false);
+							allowAgentSpawn_7th = false;
+						}
+					}
+				}
+			}
+			else if (event.equalsIgnoreCase("buff") && !allowAgentSpawn_7th)
+			{
+				htmltext = null;
+				final Party party = player.getParty();
+				if (party == null)
+				{
+					if (!LocationUtil.checkIfInRange(400, player, npc, true))
+					{
+						htmltext = "32372-01b.htm";
+					}
+					else
+					{
+						npc.setTarget(player);
+					}
+					
+					npc.doCast(SkillData.getInstance().getSkill(5526, 1));
+				}
+				else
+				{
+					for (Player partyMember : party.getMembers())
+					{
+						if (!LocationUtil.checkIfInRange(400, partyMember, npc, true))
+						{
+							return "32372-01b.htm";
+						}
+					}
+					
+					for (Player partyMember : party.getMembers())
+					{
+						npc.setTarget(partyMember);
+						npc.doCast(SkillData.getInstance().getSkill(5526, 1));
+					}
+					
+					startScriptTimer("despawn_agent_7", 60000, npc);
+				}
+			}
+			else if (event.equalsIgnoreCase("refuse") && !allowAgentSpawn_7th)
+			{
+				allowAgentSpawn_7th = true;
+				spawnedAgent = null;
+				for (Monster monster : spawnedFollowers)
+				{
+					if ((monster != null) && !monster.isDead())
+					{
+						if (!monster.hasMinions())
+						{
+							MinionList.spawnMinion(monster, 25596);
+							MinionList.spawnMinion(monster, 25596);
+						}
+						
+						final Player target = player.getParty() == null ? player : getRandomEntry(player.getParty().getMembers());
+						if ((target != null) && !target.isDead())
+						{
+							monster.addDamageHate(target, 0, 999);
+							monster.getAI().setIntentionAttack(target);
+						}
+					}
+				}
+				
+				if (!is7thFloorAttackBegan)
+				{
+					is7thFloorAttackBegan = true;
+					startScriptTimer("end_7th_floor_attack", 1200000);
+				}
+				
+				npc.deleteMe();
+			}
+		}
+		else if (event.equalsIgnoreCase("teleport") && (npcId == DWARVEN_GHOST))
+		{
+			htmltext = null;
+			final Party party = player.getParty();
+			if (party == null)
+			{
+				player.teleToLocation(-12176, 279696, -13596);
+			}
+			else
+			{
+				if (party.getLeaderObjectId() != player.getObjectId())
+				{
+					player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
+					return null;
+				}
+				
+				for (Player partyMember : party.getMembers())
+				{
+					if (!LocationUtil.checkIfInRange(3000, partyMember, npc, true))
+					{
+						return "32370-01f.htm";
+					}
+				}
+				
+				for (Player partyMember : party.getMembers())
+				{
+					if (LocationUtil.checkIfInRange(6000, partyMember, npc, true))
+					{
+						partyMember.teleToLocation(-12176, 279696, -13596, 0, true);
+					}
+				}
+			}
+		}
+		else if ((npcId == CUBE_68) && event.startsWith("cube68_tp"))
+		{
+			htmltext = null;
+			final int tpId = Integer.parseInt(event.substring(10));
+			final Party party = player.getParty();
+			if (party != null)
+			{
+				if (!party.isLeader(player))
+				{
+					player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
+				}
+				else if (!LocationUtil.checkIfInRange(3000, player, npc, true))
+				{
+					htmltext = "32467-04.htm";
+				}
+				else
+				{
+					for (Player partyMember : party.getMembers())
+					{
+						if (LocationUtil.checkIfInRange(6000, partyMember, npc, true))
+						{
+							partyMember.teleToLocation(CUBE_68_TELEPORTS[tpId][0], CUBE_68_TELEPORTS[tpId][1], CUBE_68_TELEPORTS[tpId][2], 0, true);
+						}
+					}
+				}
+			}
+			else
+			{
+				player.teleToLocation(CUBE_68_TELEPORTS[tpId][0], CUBE_68_TELEPORTS[tpId][1], CUBE_68_TELEPORTS[tpId][2]);
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timers of the Tully Workshop script.<br>
+	 * It manages the zone state, the cube spawns, the seventh floor attack, the doors and the agents.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} of the timer.
+	 * @param player The {@code Player} of the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "COUNTDOWN":
+			{
+				countdownTime -= 10000;
+				Npc npcSpawn = null;
+				if ((postMortemSpawn != null) && !postMortemSpawn.isEmpty())
+				{
+					npcSpawn = postMortemSpawn.get(0);
+				}
+				
+				if (countdownTime > 60000)
+				{
+					if (((countdownTime % 60000) == 0) && (npcSpawn != null) && (npcSpawn.getId() == INGENIOUS_CONTRAPTION))
+					{
+						npcSpawn.broadcastSay(ChatType.NPC_SHOUT, (countdownTime / 60000) + " minute(s) are remaining.");
+					}
+				}
+				else if (countdownTime <= 0)
+				{
+					cancelScriptTimer("COUNTDOWN");
+					
+					for (Npc spawnedNpc : postMortemSpawn)
+					{
+						final int spawnedNpcId = (spawnedNpc != null) ? spawnedNpc.getId() : -1;
+						if ((spawnedNpc != null) && ((spawnedNpcId == INGENIOUS_CONTRAPTION) || (spawnedNpcId == TIMETWISTER_GOLEM)))
+						{
+							spawnedNpc.deleteMe();
+						}
+					}
+					
+					brokenContraptions.clear();
+					rewardedContraptions.clear();
+					talkedContraptions.clear();
+					if (DAMAGE_ZONE != null)
+					{
+						DAMAGE_ZONE.setEnabled(true);
+					}
+					
+					startScriptTimer("disable_zone", 300000);
+				}
+				else
+				{
+					if ((npcSpawn != null) && (npcSpawn.getId() == INGENIOUS_CONTRAPTION))
+					{
+						npcSpawn.broadcastSay(ChatType.NPC_SHOUT, (countdownTime / 1000) + " second(s) remaining.");
+					}
+				}
+				break;
+			}
+			case "DEATH_DOOR_1":
+			{
+				new DoorTask(new int[]
+				{
+					20250006,
+					20250007
+				}, STATE_OPEN).run();
+				break;
+			}
+			case "DEATH_DOOR_2":
+			{
+				new DoorTask(new int[]
+				{
+					20250778
+				}, STATE_CLOSE).run();
+				break;
+			}
+			case "DEATH_DOOR_3":
+			{
+				new DoorTask(new int[]
+				{
+					20250777
+				}, STATE_CLOSE).run();
+				break;
+			}
+			case "DEATH_DOOR_4":
+			{
+				new DoorTask(new int[]
+				{
+					20250009,
+					20250008
+				}, STATE_OPEN).run();
+				break;
+			}
+			case "RESPAWN_DOOR_1":
+			{
+				new DoorTask(new int[]
+				{
+					20250777,
+					20250778
+				}, STATE_OPEN).run();
+				break;
+			}
+			case "RESPAWN_DOOR_2":
+			{
+				new DoorTask(new int[]
+				{
+					20250005,
+					20250004,
+					20250006,
+					20250007
+				}, STATE_CLOSE).run();
+				break;
+			}
+		}
+		
+		if (event.equalsIgnoreCase("disable_zone"))
+		{
+			if (DAMAGE_ZONE != null)
+			{
+				DAMAGE_ZONE.setEnabled(false);
+			}
+		}
+		else if (event.equalsIgnoreCase("cube_68_spawn"))
+		{
+			final Npc spawnedNpc = addSpawn(CUBE_68, 12527, 279714, -11622, 16384, false, 0, false);
+			startScriptTimer("cube_68_despawn", 600000, spawnedNpc);
+		}
+		else if (event.equalsIgnoreCase("end_7th_floor_attack"))
+		{
+			do7thFloorDespawn();
+		}
+		else if (event.equalsIgnoreCase("start_7th_floor_spawn"))
+		{
+			do7thFloorSpawn();
+		}
+		
+		if (npc == null)
+		{
+			return;
+		}
+		
+		int npcId = npc.getId();
+		if (event.equalsIgnoreCase("close") && TULLY_DOORLIST.containsKey(npcId))
+		{
+			// Second instance of 18455
+			if ((npcId == 18455) && (npc.getX() == -14610))
+			{
+				npcId = 99999;
+			}
+			
+			final int[] doors = TULLY_DOORLIST.get(npcId);
+			for (int doorId : doors)
+			{
+				DoorData.getInstance().getDoor(doorId).closeMe();
+			}
+		}
+		
+		if (event.equalsIgnoreCase("repair_device"))
+		{
+			npc.broadcastSay(ChatType.NPC_SHOUT, "De-activate the alarm.");
+			brokenContraptions.remove(npc.getObjectId());
+		}
+		else if (event.equalsIgnoreCase("despawn_servant") && !npc.isDead())
+		{
+			if ((npc.getAI().getIntention() != Intention.ATTACK) && (npc.getAI().getIntention() != Intention.CAST) && (npc.getCurrentHp() == npc.getMaxHp()))
+			{
+				allowServantSpawn = true;
+				npc.deleteMe();
+			}
+			else
+			{
+				startScriptTimer("despawn_servant", 180000, npc);
+			}
+		}
+		else if (event.equalsIgnoreCase("despawn_agent"))
+		{
+			despawnAgent(npc);
+		}
+		else if (event.equalsIgnoreCase("despawn_agent_7"))
+		{
+			World.forEachVisibleObjectInRange(npc, Player.class, 300, pl ->
+			{
+				if (pl != null)
+				{
+					pl.teleToLocation(-12176, 279696, -10492, 0, true);
+				}
+			});
+			
+			allowAgentSpawn_7th = true;
+			spawnedAgent = null;
+			npc.deleteMe();
+		}
+		else if (event.equalsIgnoreCase("cube_68_despawn"))
+		{
+			World.forEachVisibleObjectInRange(npc, Player.class, 500, pl ->
+			{
+				if (pl != null)
+				{
+					pl.teleToLocation(-12176, 279696, -10492, 0, true);
+				}
+			});
+			
+			startScriptTimer("start_7th_floor_spawn", 120000);
+			npc.deleteMe();
+		}
+	}
+	
+	/**
+	 * Determines the initial dialogue for a player interacting with an {@code Npc}.<br>
+	 * It checks the {@code Npc} ID and the {@code PlayerClass} of the {@code Player}.<br>
+	 * The method returns different HTML files based on specific conditions like location or party status.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The name of the HTML file to display, or {@code null} if no dialogue is available.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -551,11 +1112,12 @@ public class TullyWorkshop extends Script
 		}
 		else if (npcId == INGENIOUS_CONTRAPTION)
 		{
-			if (talkedContraptions.contains(npc.getObjectId()))
+			final int objectId = npc.getObjectId();
+			if (talkedContraptions.contains(objectId))
 			{
 				return "32371-02.htm";
 			}
-			else if (!brokenContraptions.contains(npc.getObjectId()))
+			else if (!brokenContraptions.contains(objectId))
 			{
 				if (playerClass.equalsOrChildOf(PlayerClass.MAESTRO))
 				{
@@ -633,6 +1195,15 @@ public class TullyWorkshop extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method checks if the party has the required medals for teleportation.<br>
+	 * It returns different HTML files based on the number of medals collected.<br>
+	 * If all five medals are present, it teleports the party to a new location.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML file to display or the result of the super method.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -701,427 +1272,34 @@ public class TullyWorkshop extends Script
 		return super.onTalk(npc, player);
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	private void despawnAgent(Npc npc)
 	{
-		String htmltext = event;
-		if (event.equalsIgnoreCase("disable_zone"))
-		{
-			final ZoneType dmgZone = ZoneManager.getInstance().getZoneById(200011);
-			if (dmgZone != null)
-			{
-				dmgZone.setEnabled(false);
-			}
-		}
-		else if (event.equalsIgnoreCase("cube_68_spawn"))
-		{
-			final Npc spawnedNpc = addSpawn(CUBE_68, 12527, 279714, -11622, 16384, false, 0, false);
-			startQuestTimer("cube_68_despawn", 600000, spawnedNpc, null);
-		}
-		else if (event.equalsIgnoreCase("end_7th_floor_attack"))
-		{
-			do7thFloorDespawn();
-		}
-		else if (event.equalsIgnoreCase("start_7th_floor_spawn"))
-		{
-			do7thFloorSpawn();
-		}
-		
-		if (npc == null)
-		{
-			return null;
-		}
-		
-		int npcId = npc.getId();
-		if (event.equalsIgnoreCase("close") && TULLY_DOORLIST.containsKey(npcId))
-		{
-			// Second instance of 18455
-			if ((npcId == 18455) && (npc.getX() == -14610))
-			{
-				npcId = 99999;
-			}
-			
-			final int[] doors = TULLY_DOORLIST.get(npcId);
-			for (int doorId : doors)
-			{
-				DoorData.getInstance().getDoor(doorId).closeMe();
-			}
-		}
-		
-		if (event.equalsIgnoreCase("repair_device"))
-		{
-			npc.broadcastSay(ChatType.NPC_SHOUT, "De-activate the alarm.");
-			brokenContraptions.remove(npc.getObjectId());
-		}
-		else if (event.equalsIgnoreCase("despawn_servant") && !npc.isDead())
-		{
-			if ((npc.getAI().getIntention() != Intention.ATTACK) && (npc.getAI().getIntention() != Intention.CAST) && (npc.getCurrentHp() == npc.getMaxHp()))
-			{
-				allowServantSpawn = true;
-				npc.deleteMe();
-			}
-			else
-			{
-				startQuestTimer("despawn_servant", 180000, npc, null);
-			}
-		}
-		else if (event.equalsIgnoreCase("despawn_agent"))
-		{
-			allowServantSpawn = true;
-			allowAgentSpawn = true;
-			npc.deleteMe();
-		}
-		else if (event.equalsIgnoreCase("despawn_agent_7"))
-		{
-			World.forEachVisibleObjectInRange(npc, Player.class, 300, pl ->
-			{
-				if (pl != null)
-				{
-					pl.teleToLocation(-12176, 279696, -10492, true);
-				}
-			});
-			
-			allowAgentSpawn_7th = true;
-			spawnedAgent = null;
-			npc.deleteMe();
-		}
-		else if (event.equalsIgnoreCase("cube_68_despawn"))
-		{
-			World.forEachVisibleObjectInRange(npc, Player.class, 500, pl ->
-			{
-				if (pl != null)
-				{
-					pl.teleToLocation(-12176, 279696, -10492, true);
-				}
-			});
-			
-			startQuestTimer("start_7th_floor_spawn", 120000, null, null);
-			npc.deleteMe();
-		}
-		
-		if (player == null)
-		{
-			return null;
-		}
-		
-		if (event.equalsIgnoreCase("enter") && (npcId == DORIAN))
-		{
-			final Party party = player.getParty();
-			if ((party != null) && (party.getLeaderObjectId() == player.getObjectId()))
-			{
-				for (Player partyMember : party.getMembers())
-				{
-					if (!LocationUtil.checkIfInRange(300, partyMember, npc, true))
-					{
-						return "32373-02.htm";
-					}
-				}
-				
-				for (Player partyMember : party.getMembers())
-				{
-					partyMember.teleToLocation(-13400, 272827, -15300, true);
-				}
-				
-				htmltext = null;
-			}
-			else
-			{
-				htmltext = "32373-02a.htm";
-			}
-		}
-		else if (event.equalsIgnoreCase("open") && TULLY_DOORLIST.containsKey(npcId))
-		{
-			// Second instance of 18455
-			if ((npcId == 18455) && (npc.getX() == -14610))
-			{
-				npcId = 99999;
-			}
-			
-			final int[] doors = TULLY_DOORLIST.get(npcId);
-			for (int doorId : doors)
-			{
-				DoorData.getInstance().getDoor(doorId).openMe();
-			}
-			
-			startQuestTimer("close", 120000, npc, null);
-			htmltext = null;
-		}
-		else if ((event.equalsIgnoreCase("up") || event.equalsIgnoreCase("down")) && TELE_COORDS.containsKey(npcId))
-		{
-			final int direction = event.equalsIgnoreCase("up") ? 0 : 1;
-			final Party party = player.getParty();
-			if (party == null)
-			{
-				player.sendPacket(SystemMessageId.YOU_ARE_NOT_CURRENTLY_IN_A_PARTY_SO_YOU_CANNOT_ENTER);
-			}
-			else if (party.getLeaderObjectId() != player.getObjectId())
-			{
-				player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
-			}
-			else if (!LocationUtil.checkIfInRange(4000, player, npc, true))
-			{
-				player.sendPacket(SystemMessageId.IT_S_TOO_FAR_FROM_THE_NPC_TO_WORK);
-			}
-			else
-			{
-				final Location loc = TELE_COORDS.get(npcId)[direction];
-				for (Player partyMember : party.getMembers())
-				{
-					if (LocationUtil.checkIfInRange(4000, partyMember, npc, true))
-					{
-						partyMember.teleToLocation(loc, true);
-					}
-				}
-			}
-			
-			htmltext = null;
-		}
-		else if (npcId == INGENIOUS_CONTRAPTION)
-		{
-			if (event.equalsIgnoreCase("touch_device"))
-			{
-				final int i0 = talkedContraptions.contains(npc.getObjectId()) ? 0 : 1;
-				final int i1 = player.getPlayerClass().equalsOrChildOf(PlayerClass.MAESTRO) ? 6 : 3;
-				if (getRandom(1000) < ((i1 - i0) * 100))
-				{
-					talkedContraptions.add(npc.getObjectId());
-					htmltext = player.getPlayerClass().equalsOrChildOf(PlayerClass.MAESTRO) ? "32371-03a.htm" : "32371-03.htm";
-				}
-				else
-				{
-					brokenContraptions.add(npc.getObjectId());
-					startQuestTimer("repair_device", 60000, npc, null);
-					htmltext = "32371-04.htm";
-				}
-			}
-			else if (event.equalsIgnoreCase("take_reward"))
-			{
-				boolean alreadyHaveItem = false;
-				for (int itemId : REWARDS)
-				{
-					if (player.getInventory().getInventoryItemCount(itemId, -1, false) > 0)
-					{
-						alreadyHaveItem = true;
-						break;
-					}
-				}
-				
-				if (!alreadyHaveItem && !rewardedContraptions.contains(npc.getObjectId()))
-				{
-					final int idx = postMortemSpawn.indexOf(npc);
-					if ((idx > -1) && (idx < 5))
-					{
-						player.addItem(ItemProcessType.QUEST, REWARDS[idx], 1, npc, true);
-						rewardedContraptions.add(npc.getObjectId());
-						if (idx != 0)
-						{
-							npc.deleteMe();
-						}
-					}
-					
-					htmltext = null;
-				}
-				else
-				{
-					htmltext = "32371-05.htm";
-				}
-			}
-		}
-		else if (npcId == AGENT)
-		{
-			if (event.equalsIgnoreCase("tele_to_7th_floor") && !allowAgentSpawn)
-			{
-				htmltext = null;
-				final Party party = player.getParty();
-				if (party == null)
-				{
-					player.teleToLocation(-12501, 281397, -11936);
-					if (allowAgentSpawn_7th)
-					{
-						if (spawnedAgent != null)
-						{
-							spawnedAgent.deleteMe();
-						}
-						
-						spawnedAgent = addSpawn(AGENT, -12527, 279714, -11622, 16384, false, 0, false);
-						allowAgentSpawn_7th = false;
-					}
-				}
-				else
-				{
-					if (party.getLeaderObjectId() != player.getObjectId())
-					{
-						player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
-					}
-					else
-					{
-						for (Player partyMember : party.getMembers())
-						{
-							if (LocationUtil.checkIfInRange(6000, partyMember, npc, true))
-							{
-								partyMember.teleToLocation(-12501, 281397, -11936, true);
-							}
-						}
-						
-						if (allowAgentSpawn_7th)
-						{
-							if (spawnedAgent != null)
-							{
-								spawnedAgent.deleteMe();
-							}
-							
-							spawnedAgent = addSpawn(AGENT, -12527, 279714, -11622, 16384, false, 0, false);
-							allowAgentSpawn_7th = false;
-						}
-					}
-				}
-			}
-			else if (event.equalsIgnoreCase("buff") && !allowAgentSpawn_7th)
-			{
-				htmltext = null;
-				final Party party = player.getParty();
-				if (party == null)
-				{
-					if (!LocationUtil.checkIfInRange(400, player, npc, true))
-					{
-						htmltext = "32372-01b.htm";
-					}
-					else
-					{
-						npc.setTarget(player);
-					}
-					
-					npc.doCast(SkillData.getInstance().getSkill(5526, 1));
-				}
-				else
-				{
-					for (Player partyMember : party.getMembers())
-					{
-						if (!LocationUtil.checkIfInRange(400, partyMember, npc, true))
-						{
-							return "32372-01b.htm";
-						}
-					}
-					
-					for (Player partyMember : party.getMembers())
-					{
-						npc.setTarget(partyMember);
-						npc.doCast(SkillData.getInstance().getSkill(5526, 1));
-					}
-					
-					startQuestTimer("despawn_agent_7", 60000, npc, null);
-				}
-			}
-			else if (event.equalsIgnoreCase("refuse") && !allowAgentSpawn_7th)
-			{
-				allowAgentSpawn_7th = true;
-				spawnedAgent = null;
-				for (Monster monster : spawnedFollowers)
-				{
-					if ((monster != null) && !monster.isDead())
-					{
-						if (!monster.hasMinions())
-						{
-							MinionList.spawnMinion(monster, 25596);
-							MinionList.spawnMinion(monster, 25596);
-						}
-						
-						final Player target = player.getParty() == null ? player : getRandomEntry(player.getParty().getMembers());
-						if ((target != null) && !target.isDead())
-						{
-							monster.addDamageHate(target, 0, 999);
-							monster.getAI().setIntentionAttack(target);
-						}
-					}
-				}
-				
-				if (!is7thFloorAttackBegan)
-				{
-					is7thFloorAttackBegan = true;
-					startQuestTimer("end_7th_floor_attack", 1200000, null, null);
-				}
-				
-				npc.deleteMe();
-			}
-		}
-		else if (event.equalsIgnoreCase("teleport") && (npcId == DWARVEN_GHOST))
-		{
-			htmltext = null;
-			final Party party = player.getParty();
-			if (party == null)
-			{
-				player.teleToLocation(-12176, 279696, -13596);
-			}
-			else
-			{
-				if (party.getLeaderObjectId() != player.getObjectId())
-				{
-					player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
-					return null;
-				}
-				
-				for (Player partyMember : party.getMembers())
-				{
-					if (!LocationUtil.checkIfInRange(3000, partyMember, npc, true))
-					{
-						return "32370-01f.htm";
-					}
-				}
-				
-				for (Player partyMember : party.getMembers())
-				{
-					if (LocationUtil.checkIfInRange(6000, partyMember, npc, true))
-					{
-						partyMember.teleToLocation(-12176, 279696, -13596, true);
-					}
-				}
-			}
-		}
-		else if ((npcId == CUBE_68) && event.startsWith("cube68_tp"))
-		{
-			htmltext = null;
-			final int tpId = Integer.parseInt(event.substring(10));
-			final Party party = player.getParty();
-			if (party != null)
-			{
-				if (!party.isLeader(player))
-				{
-					player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
-				}
-				else if (!LocationUtil.checkIfInRange(3000, player, npc, true))
-				{
-					htmltext = "32467-04.htm";
-				}
-				else
-				{
-					for (Player partyMember : party.getMembers())
-					{
-						if (LocationUtil.checkIfInRange(6000, partyMember, npc, true))
-						{
-							partyMember.teleToLocation(CUBE_68_TELEPORTS[tpId][0], CUBE_68_TELEPORTS[tpId][1], CUBE_68_TELEPORTS[tpId][2], true);
-						}
-					}
-				}
-			}
-			else
-			{
-				player.teleToLocation(CUBE_68_TELEPORTS[tpId][0], CUBE_68_TELEPORTS[tpId][1], CUBE_68_TELEPORTS[tpId][2]);
-			}
-		}
-		
-		return htmltext;
+		allowServantSpawn = true;
+		allowAgentSpawn = true;
+		npc.deleteMe();
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It manages teleportation for specific monsters and health transfers between followers.<br>
+	 * It also triggers special interactions like casting skills between certain entities.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
 		final int npcId = npc.getId();
 		if (Arrays.binarySearch(TELEPORTING_MONSTERS, npcId) >= 0)
 		{
-			if (Math.abs(npc.getZ() - attacker.getZ()) > 150)
+			final int npcZ = npc.getZ();
+			if (Math.abs(npcZ - attacker.getZ()) > 150)
 			{
 				npc.asMonster().clearAggroList();
-				attacker.teleToLocation(npc.getX() + 50, npc.getY() - 50, npc.getZ());
+				attacker.teleToLocation(npc.getX() + 50, npc.getY() - 50, npcZ);
 			}
 		}
 		else if (((npcId == TEMENIR) || (npcId == KIRETCENAH)) && spawnedFollowers.contains(npc))
@@ -1161,6 +1339,15 @@ public class TullyWorkshop extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a faction call is triggered by an NPC.<br>
+	 * This method checks if specific bosses are involved and spawns minions if necessary.<br>
+	 * It also manages the start of the 7th floor attack sequence.
+	 * @param npc The {@code Npc} that receives the call.
+	 * @param caller The {@code Npc} who initiated the call.
+	 * @param attacker The {@code Player} currently attacking.
+	 * @param isSummon Whether the action was triggered by a summon.
+	 */
 	@Override
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isSummon)
 	{
@@ -1176,7 +1363,7 @@ public class TullyWorkshop extends Script
 			if (!is7thFloorAttackBegan)
 			{
 				is7thFloorAttackBegan = true;
-				startQuestTimer("end_7th_floor_attack", 1200000, null, null);
+				startScriptTimer("end_7th_floor_attack", 1200000);
 				if (spawnedAgent != null)
 				{
 					spawnedAgent.deleteMe();
@@ -1187,6 +1374,14 @@ public class TullyWorkshop extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages specific events like spawning new entities, opening doors, and updating timers.<br>
+	 * It also handles unique dialogue for certain NPCs based on their ID.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -1203,60 +1398,10 @@ public class TullyWorkshop extends Script
 			DoorData.getInstance().getDoor(19260052).openMe();
 			
 			countdownTime = 600000;
-			_countdown = ThreadPool.scheduleAtFixedRate(() ->
-			{
-				countdownTime -= 10000;
-				Npc npcSpawn = null;
-				if ((postMortemSpawn != null) && !postMortemSpawn.isEmpty())
-				{
-					npcSpawn = postMortemSpawn.get(0);
-				}
-				
-				if (countdownTime > 60000)
-				{
-					if (((countdownTime % 60000) == 0) && (npcSpawn != null) && (npcSpawn.getId() == INGENIOUS_CONTRAPTION))
-					{
-						npcSpawn.broadcastSay(ChatType.NPC_SHOUT, (countdownTime / 60000) + " minute(s) are remaining.");
-					}
-				}
-				else if (countdownTime <= 0)
-				{
-					if (_countdown != null)
-					{
-						_countdown.cancel(false);
-						_countdown = null;
-					}
-					
-					for (Npc spawnedNpc : postMortemSpawn)
-					{
-						if ((spawnedNpc != null) && ((spawnedNpc.getId() == INGENIOUS_CONTRAPTION) || (spawnedNpc.getId() == TIMETWISTER_GOLEM)))
-						{
-							spawnedNpc.deleteMe();
-						}
-					}
-					
-					brokenContraptions.clear();
-					rewardedContraptions.clear();
-					talkedContraptions.clear();
-					final ZoneType dmgZone = ZoneManager.getInstance().getZoneById(200011);
-					if (dmgZone != null)
-					{
-						dmgZone.setEnabled(true);
-					}
-					
-					startQuestTimer("disable_zone", 300000, null, null);
-				}
-				else
-				{
-					if ((npcSpawn != null) && (npcSpawn.getId() == INGENIOUS_CONTRAPTION))
-					{
-						npcSpawn.broadcastSay(ChatType.NPC_SHOUT, (countdownTime / 1000) + " second(s) remaining.");
-					}
-				}
-			}, 60000, 10000);
+			startScriptTimer("COUNTDOWN", 60000, 10000);
 			postMortemSpawn.get(0).broadcastSay(ChatType.NPC_SHOUT, "Detonator initialization- time set for " + (countdownTime / 60000) + " minute(s) from now-");
 		}
-		else if ((npcId == TIMETWISTER_GOLEM) && (_countdown != null))
+		else if ((npcId == TIMETWISTER_GOLEM) && hasScriptTimer("COUNTDOWN"))
 		{
 			if (getRandom(1000) >= 700)
 			{
@@ -1264,9 +1409,12 @@ public class TullyWorkshop extends Script
 				if (countdownTime > 180000)
 				{
 					countdownTime = Math.max(countdownTime - 180000, 60000);
-					if ((postMortemSpawn != null) && !postMortemSpawn.isEmpty() && (postMortemSpawn.get(0) != null) && (postMortemSpawn.get(0).getId() == INGENIOUS_CONTRAPTION))
+					if ((postMortemSpawn != null) && !postMortemSpawn.isEmpty() && (postMortemSpawn.get(0) != null))
 					{
-						postMortemSpawn.get(0).broadcastSay(ChatType.NPC_SHOUT, "Zzzz- city interference error - forward effect created-");
+						if (postMortemSpawn.get(0).getId() == INGENIOUS_CONTRAPTION)
+						{
+							postMortemSpawn.get(0).broadcastSay(ChatType.NPC_SHOUT, "Zzzz- city interference error - forward effect created-");
+						}
 					}
 				}
 			}
@@ -1276,9 +1424,12 @@ public class TullyWorkshop extends Script
 				if ((countdownTime > 0) && (countdownTime <= 420000))
 				{
 					countdownTime += 180000;
-					if ((postMortemSpawn != null) && !postMortemSpawn.isEmpty() && (postMortemSpawn.get(0) != null) && (postMortemSpawn.get(0).getId() == INGENIOUS_CONTRAPTION))
+					if ((postMortemSpawn != null) && !postMortemSpawn.isEmpty() && (postMortemSpawn.get(0) != null))
 					{
-						postMortemSpawn.get(0).broadcastSay(ChatType.NPC_SHOUT, "Zzzz- city interference error - recurrence effect created-");
+						if (postMortemSpawn.get(0).getId() == INGENIOUS_CONTRAPTION)
+						{
+							postMortemSpawn.get(0).broadcastSay(ChatType.NPC_SHOUT, "Zzzz- city interference error - recurrence effect created-");
+						}
 					}
 				}
 			}
@@ -1311,7 +1462,7 @@ public class TullyWorkshop extends Script
 						final int[] coords = SERVANT_COORDINATES[(room + cf)];
 						final Npc spawnedNpc = addSpawn(servantId, coords[0], coords[1], coords[2], 0, false, 0, false);
 						allowServantSpawn = false;
-						startQuestTimer("despawn_servant", 180000, spawnedNpc, null);
+						startScriptTimer("despawn_servant", 180000, spawnedNpc);
 					}
 				}
 			}
@@ -1326,14 +1477,14 @@ public class TullyWorkshop extends Script
 				{
 					nextServantIdx = 0;
 					initDeathCounter(roomData[0]);
-					if (RaidBossSpawnManager.getInstance().getRaidBossStatusId(DARION) == RaidBossStatus.ALIVE)
+					if (DatabaseSpawnManager.getInstance().getStatus(DARION) == RaidBossStatus.ALIVE)
 					{
 						allowAgentSpawn = false;
 						allowServantSpawn = false;
 						final int cf = roomData[0] == 1 ? 3 : 0;
 						final int[] coords = AGENT_COORDINATES[(roomData[1] + cf)];
 						final Npc spawnedNpc = addSpawn(AGENT, coords[0], coords[1], coords[2], 0, false, 0, false);
-						startQuestTimer("despawn_agent", 180000, spawnedNpc, null);
+						startScriptTimer("despawn_agent", 180000, spawnedNpc);
 					}
 				}
 				else
@@ -1357,7 +1508,8 @@ public class TullyWorkshop extends Script
 				}
 			}
 			
-			if (((npc.getId() - 22404) == 3) || ((npc.getId() - 22404) == 6))
+			final int currentNpcId = npc.getId();
+			if (((currentNpcId - 22404) == 3) || ((currentNpcId - 22404) == 6))
 			{
 				npc.broadcastSay(ChatType.NPC_SHOUT, "I failed... Please forgive me, Darion...");
 			}
@@ -1389,10 +1541,17 @@ public class TullyWorkshop extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is spawned.<br>
+	 * This method manages specific behaviors for different NPC IDs.<br>
+	 * It handles post-mortem cleanup, invulnerability states, and door updates.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if ((npc.getId() == TULLY) && npc.isInsideRadius3D(-12557, 273901, -9000, 1000))
+		final int npcId = npc.getId();
+		if ((npcId == TULLY) && npc.isInsideRadius3D(-12557, 273901, -9000, 1000))
 		{
 			for (Npc spawnedNpc : postMortemSpawn)
 			{
@@ -1404,7 +1563,7 @@ public class TullyWorkshop extends Script
 			
 			postMortemSpawn.clear();
 		}
-		else if (npc.getId() == DARION)
+		else if (npcId == DARION)
 		{
 			if (pillarSpawn != null)
 			{
@@ -1413,12 +1572,19 @@ public class TullyWorkshop extends Script
 			
 			handleDoorsOnRespawn();
 		}
-		else if (npc.getId() == PILLAR)
+		else if (npcId == PILLAR)
 		{
-			npc.setInvul(RaidBossSpawnManager.getInstance().getRaidBossStatusId(DARION) == RaidBossStatus.ALIVE);
+			npc.setInvul(DatabaseSpawnManager.getInstance().getStatus(DARION) == RaidBossStatus.ALIVE);
 		}
 	}
 	
+	/**
+	 * Handles logic that occurs after an {@code Npc} finishes casting a {@code Skill} on a {@code Player}.<br>
+	 * This method checks specific NPC and skill IDs to trigger unique effects like teleportation or healing.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted by the action.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -1426,7 +1592,7 @@ public class TullyWorkshop extends Script
 		final int skillId = skill.getId();
 		if ((npcId == AGENT) && (skillId == 5526))
 		{
-			player.teleToLocation(21935, 243923, 11088, true); // to the roof
+			player.teleToLocation(21935, 243923, 11088, 0, true); // to the roof
 		}
 		else if ((npcId == TEMENIR) && (skillId == 5331))
 		{
@@ -1438,12 +1604,19 @@ public class TullyWorkshop extends Script
 		else if ((npcId >= SERVANT_FIRST) && (npcId <= SERVANT_LAST) && (skillId == 5392))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, player.getName() + ", thank you... for giving me your life...");
-			final int dmg = (int) (player.getCurrentHp() / (npc.getId() - 22404));
+			final int dmg = (int) (player.getCurrentHp() / (npcId - 22404));
 			player.reduceCurrentHp(dmg, null, null);
-			npc.setCurrentHp((npc.getCurrentHp() + 10) - (npc.getId() - 22404));
+			npc.setCurrentHp((npc.getCurrentHp() + 10) - (npcId - 22404));
 		}
 	}
 	
+	/**
+	 * Retrieves the floor and room index for a specific {@code Npc}.<br>
+	 * It checks the {@code Spawn} location against known zone IDs.<br>
+	 * Returns an array where the first value is the floor and the second is the room number.
+	 * @param npc The {@code Npc} to check for location data.
+	 * @return An {@code int[]} containing the floor index and room index, or {-1, -1} if not found.
+	 */
 	private int[] getRoomData(Npc npc)
 	{
 		final int[] ret =
@@ -1477,6 +1650,12 @@ public class TullyWorkshop extends Script
 		return ret;
 	}
 	
+	/**
+	 * Initializes the death counters for a specific floor.<br>
+	 * This method populates the {@code deathCount} array with random values.<br>
+	 * It uses the data provided in {@code DEATH_COUNTS}.
+	 * @param floor The floor number to initialize.
+	 */
 	private void initDeathCounter(int floor)
 	{
 		for (int i = 0; i < 4; i++)
@@ -1485,6 +1664,12 @@ public class TullyWorkshop extends Script
 		}
 	}
 	
+	/**
+	 * Handles the spawning of monsters for the 7th floor.<br>
+	 * It resets the follower count and attack status.<br>
+	 * It iterates through {@code SPAWNLIST_7TH_FLOOR} to create each monster.<br>
+	 * Monsters are added to either {@code spawnedFollowers} or {@code spawnedFollowerMinions} based on their type.
+	 */
 	private void do7thFloorSpawn()
 	{
 		killedFollowersCount = 0;
@@ -1503,9 +1688,14 @@ public class TullyWorkshop extends Script
 		}
 	}
 	
+	/**
+	 * Removes all active followers and minions from the 7th floor.<br>
+	 * This method clears the {@code spawnedFollowers} and {@code spawnedFollowerMinions} lists.<br>
+	 * It also restarts the quest timer for the cube spawn.
+	 */
 	private void do7thFloorDespawn()
 	{
-		cancelQuestTimers("end_7th_floor_attack");
+		cancelScriptTimers("end_7th_floor_attack");
 		for (Monster monster : spawnedFollowers)
 		{
 			if ((monster != null) && !monster.isDead())
@@ -1524,16 +1714,18 @@ public class TullyWorkshop extends Script
 		
 		spawnedFollowers.clear();
 		spawnedFollowerMinions.clear();
-		startQuestTimer("cube_68_spawn", 60000, null, null);
+		startScriptTimer("cube_68_spawn", 60000);
 	}
 	
 	/**
-	 * Spawns Crystal Pillar (we can't track initial spawn if it done from spawn table) and opens / closes doors according to Darion's state
+	 * Handles the initial spawning logic when the zone loads.<br>
+	 * It checks if {@code TULLY} is dead to spawn specific post-mortem NPCs.<br>
+	 * This method also initializes the {@code PILLAR} spawn and manages door states based on {@code DARION} status.
 	 */
 	private void doOnLoadSpawn()
 	{
 		// Ghost of Tully and Spooky Tombstone should be spawned, if Tully isn't alive
-		if (RaidBossSpawnManager.getInstance().getRaidBossStatusId(TULLY) != RaidBossStatus.ALIVE)
+		if (DatabaseSpawnManager.getInstance().getStatus(TULLY) != RaidBossStatus.ALIVE)
 		{
 			for (int i = 12; i <= 13; i++)
 			{
@@ -1550,7 +1742,7 @@ public class TullyWorkshop extends Script
 		pillarSpawn.startRespawn();
 		
 		// Doors related
-		if (RaidBossSpawnManager.getInstance().getRaidBossStatusId(DARION) != RaidBossStatus.ALIVE)
+		if (DatabaseSpawnManager.getInstance().getStatus(DARION) != RaidBossStatus.ALIVE)
 		{
 			handleDoorsOnDeath();
 		}
@@ -1558,46 +1750,32 @@ public class TullyWorkshop extends Script
 		// addSpawn(BRIDGE_CONTROLLER, 12527, 279714, -11622, 16384, false, 0, false);
 	}
 	
+	/**
+	 * Manages the opening and closing of doors when a death occurs.<br>
+	 * It triggers immediate actions for specific door IDs.<br>
+	 * It schedules delayed door state changes using script timers.
+	 */
 	private void handleDoorsOnDeath()
 	{
 		DoorData.getInstance().getDoor(20250005).openMe();
 		DoorData.getInstance().getDoor(20250004).openMe();
-		ThreadPool.schedule(new DoorTask(new int[]
-		{
-			20250006,
-			20250007
-		}, STATE_OPEN), 2000);
-		ThreadPool.schedule(new DoorTask(new int[]
-		{
-			20250778
-		}, STATE_CLOSE), 3000);
-		ThreadPool.schedule(new DoorTask(new int[]
-		{
-			20250777
-		}, STATE_CLOSE), 6000);
-		ThreadPool.schedule(new DoorTask(new int[]
-		{
-			20250009,
-			20250008
-		}, STATE_OPEN), 11000);
+		startScriptTimer("DEATH_DOOR_1", 2000);
+		startScriptTimer("DEATH_DOOR_2", 3000);
+		startScriptTimer("DEATH_DOOR_3", 6000);
+		startScriptTimer("DEATH_DOOR_4", 11000);
 	}
 	
+	/**
+	 * Resets the door states when a respawn occurs.<br>
+	 * Closes specific doors immediately.<br>
+	 * Schedules other doors to open or close after a delay.
+	 */
 	private void handleDoorsOnRespawn()
 	{
 		DoorData.getInstance().getDoor(20250009).closeMe();
 		DoorData.getInstance().getDoor(20250008).closeMe();
-		ThreadPool.schedule(new DoorTask(new int[]
-		{
-			20250777,
-			20250778
-		}, STATE_OPEN), 1000);
-		ThreadPool.schedule(new DoorTask(new int[]
-		{
-			20250005,
-			20250004,
-			20250006,
-			20250007
-		}, STATE_CLOSE), 4000);
+		startScriptTimer("RESPAWN_DOOR_1", 1000);
+		startScriptTimer("RESPAWN_DOOR_2", 4000);
 	}
 	
 	private static class DoorTask implements Runnable

@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.huntpass.HuntPassSayhasSup
 import org.l2jmobius.gameserver.network.serverpackets.huntpass.HuntPassSimpleInfo;
 
 /**
+ * Handles the client request to claim all available rewards from a {@code HuntPass}.<br>
+ * This packet triggers the distribution of items and updates the player's pass status.
  * @author Serenitty, Mobius, Fakee
  */
 public class RequestHuntPassRewardAll extends ClientPacket
@@ -160,6 +162,13 @@ public class RequestHuntPassRewardAll extends ClientPacket
 		ThreadPool.schedule(() -> player.removeRequest(RewardRequest.class), 300);
 	}
 	
+	/**
+	 * Gives a specific reward to the {@code Player}.<br>
+	 * If the item is a Vitality Sustention Point, it adds time to the hunt pass.<br>
+	 * Otherwise, it adds the item to the player inventory.
+	 * @param player The {@code Player} receiving the reward.
+	 * @param reward The {@code ItemHolder} containing the reward data.
+	 */
 	private void rewardItem(Player player, ItemHolder reward)
 	{
 		if (reward.getId() == 72286) // Sayha's Grace Sustention Points
@@ -177,6 +186,13 @@ public class RequestHuntPassRewardAll extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Grants a premium reward to the player.<br>
+	 * This method checks if the {@code Player} has an active premium hunt pass.<br>
+	 * It gives the next available item from the premium rewards list.<br>
+	 * The reward step is incremented after a successful grant.
+	 * @param player The {@code Player} receiving the reward.
+	 */
 	private void premiumReward(Player player)
 	{
 		final HuntPass huntPass = player.getHuntPass();
@@ -195,6 +211,13 @@ public class RequestHuntPassRewardAll extends ClientPacket
 		huntPass.setPremiumRewardStep(premiumRewardIndex + 1);
 	}
 	
+	/**
+	 * Grants a standard reward to the player based on their current hunt pass progress.<br>
+	 * This method checks if the player is eligible for the next reward step.<br>
+	 * It verifies that the reward index is within the valid range.<br>
+	 * It also ensures premium players receive their specific rewards correctly.
+	 * @param player The {@code Player} who will receive the reward.
+	 */
 	private void normalReward(Player player)
 	{
 		final HuntPass huntPass = player.getHuntPass();

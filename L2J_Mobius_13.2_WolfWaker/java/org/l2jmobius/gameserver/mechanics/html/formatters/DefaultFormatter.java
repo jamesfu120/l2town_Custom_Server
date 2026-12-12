@@ -19,12 +19,21 @@ package org.l2jmobius.gameserver.mechanics.html.formatters;
 import org.l2jmobius.gameserver.mechanics.html.IBypassFormatter;
 
 /**
+ * Provides the default implementation for formatting HTML bypasses.<br>
+ * This class handles standard text processing when no specific rules are applied.
  * @author UnAfraid
  */
 public class DefaultFormatter implements IBypassFormatter
 {
 	public static final DefaultFormatter INSTANCE = new DefaultFormatter();
 	
+	/**
+	 * Formats a bypass string with its corresponding page number.<br>
+	 * This method joins the two values into a single {@code String}.
+	 * @param bypass The original bypass text to be formatted.
+	 * @param page The page number associated with the bypass.
+	 * @return A formatted {@code String} containing both the bypass and the page.
+	 */
 	@Override
 	public String formatBypass(String bypass, int page)
 	{

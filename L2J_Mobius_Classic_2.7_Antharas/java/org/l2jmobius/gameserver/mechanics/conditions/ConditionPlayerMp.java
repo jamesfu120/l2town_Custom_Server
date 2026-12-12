@@ -25,24 +25,36 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerMp.
+ * This class checks if a player meets specific Mana Point (MP) requirements.<br>
+ * It is used to validate whether an actor has enough {@code mp} to perform an action or trigger a mechanic.
  */
 public class ConditionPlayerMp extends Condition
 {
 	private final int _mp;
 	
 	/**
-	 * Instantiates a new condition player mp.
-	 * @param mp the mp
+	 * Creates a new instance of {@code ConditionPlayerMp}.<br>
+	 * This condition checks for a specific amount of mana.
+	 * @param mp The required amount of mana.
 	 */
 	public ConditionPlayerMp(int mp)
 	{
 		_mp = mp;
 	}
 	
+	/**
+	 * Checks if the {@code effector} has a low enough MP percentage.<br>
+	 * This method compares current MP against a required threshold.<br>
+	 * It returns {@code true} if the condition is met.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the MP requirement is satisfied, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
-		return ((effector.getCurrentMp() * 100) / effector.getMaxMp()) <= _mp;
+		return (effector != null) && (((effector.getCurrentMp() * 100) / effector.getMaxMp()) <= _mp);
 	}
 }

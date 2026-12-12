@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to request boss records from the server.<br>
+ * It allows the client to retrieve specific data regarding boss encounters.
  * @author KenM
  */
 public class ExGetBossRecord extends ServerPacket
@@ -32,6 +34,14 @@ public class ExGetBossRecord extends ServerPacket
 	private final int _ranking;
 	private final int _totalPoints;
 	
+	/**
+	 * Creates a new {@code ExGetBossRecord} packet.<br>
+	 * This constructor initializes the boss record data.<br>
+	 * It sets the ranking, total score, and the information list.
+	 * @param ranking The current rank of the player.
+	 * @param totalScore The total score achieved by the player.
+	 * @param list A {@code Map} containing the specific boss record details.
+	 */
 	public ExGetBossRecord(int ranking, int totalScore, Map<Integer, Integer> list)
 	{
 		_ranking = ranking;

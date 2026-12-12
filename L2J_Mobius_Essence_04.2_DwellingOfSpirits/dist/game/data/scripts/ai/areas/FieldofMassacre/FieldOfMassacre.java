@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Field of Massacre AI.
+ * This class handles the artificial intelligence for the {@code FieldOfMassacre} area.<br>
+ * It defines the behaviors and logic for NPCs within this specific zone.
  * @author QuangNguyen
  */
 public class FieldOfMassacre extends Script
@@ -47,11 +48,24 @@ public class FieldOfMassacre extends Script
 	// Guard
 	private static final int GUARD_BUTCHER = 22101;
 	
+	/**
+	 * Private constructor for the {@code FieldOfMassacre} class.<br>
+	 * This constructor initializes the script and registers specific monster IDs.<br>
+	 * It ensures that the required NPCs are correctly handled by the system.
+	 */
 	private FieldOfMassacre()
 	{
 		addKillId(ACHER_OF_DESTRUCTION, GRAVEYARD_LICH, DISMAL_POLE, GRAVEYARD_PREDATOR, DOOM_KNIGHT, DOOM_SCOUT, DOOM_SERVANT, DOOM_GUARD, DOOM_ARCHER, DOOM_TROOPER, DOOM_WARRIOR);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for spawning new entities.<br>
+	 * It determines the correct attacker based on whether a summon was used.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -64,6 +78,11 @@ public class FieldOfMassacre extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code FieldOfMassacre} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FieldOfMassacre();

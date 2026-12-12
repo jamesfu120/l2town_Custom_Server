@@ -303,7 +303,7 @@
 			<value level="9">94</value>
 			<value level="10">95</value>
 		</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>100</distance>
@@ -647,7 +647,7 @@
 			<value level="9">90</value>
 			<value level="10">92</value>
 		</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>100</distance>
@@ -943,7 +943,6 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>FIST</item>
 					<item>DUALFIST</item>
 				</weaponType>
 			</condition>

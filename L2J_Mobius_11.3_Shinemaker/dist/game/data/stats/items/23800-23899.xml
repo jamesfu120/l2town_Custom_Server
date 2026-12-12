@@ -69,6 +69,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22977" level="1" /> <!-- Transformation Potion: Uthanka -->
 		</skills>
@@ -208,6 +209,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22972" level="1" /> <!-- Uthanka's Treasure Chest -->
 		</skills>
@@ -221,6 +223,7 @@
 		<set name="commissionItemType" val="RING" />
 		<set name="material" val="BRONZE" />
 		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21383" level="1" /> <!-- Uthanka Transformation -->
 		</skills>
@@ -236,6 +239,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="BRONZE" />
 		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21383" level="1" /> <!-- Uthanka Transformation -->
 		</skills>
@@ -260,6 +264,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21285" level="1" /> <!-- Pirate Captain Uthanka's Tombstone - Teleport -->
 		</skills>
@@ -271,6 +276,7 @@
 		<set name="default_action" val="EQUIP" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
 			<skill id="21325" level="1" /> <!-- Summon Agathion Uthanka -->
@@ -288,6 +294,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
 			<skill id="21325" level="1" /> <!-- Summon Agathion Uthanka -->
@@ -316,6 +323,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22995" level="1" /> <!-- Uthanka's Blessed Scroll of Resurrection -->
 		</skills>
@@ -395,6 +403,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35985" min="1" max="1" chance="100" /> <!-- Nevit's Rune 100% (1-hour) - Event -->
 		</capsuled_items>
@@ -410,6 +419,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36329" min="1" max="1" chance="100" /> <!-- Pa'agrio's Warm Breeze (1-hour) -->
 		</capsuled_items>
@@ -422,6 +432,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" /> <!-- Talisman of Abundance -->
 		</skills>
@@ -434,6 +445,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="2001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -446,6 +458,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="3001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -458,6 +471,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="4001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -470,6 +484,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="5001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -482,6 +497,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="6001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -494,6 +510,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="7001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -506,6 +523,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="8001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -519,6 +537,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- TODO : Verify Chance -->
 			<item id="19448" min="1" max="1" chance="1" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -548,6 +567,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- TODO : Verify Chance -->
 			<item id="19448" min="1" max="1" chance="1" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -577,6 +597,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- TODO : Verify Chance -->
 			<item id="19448" min="1" max="1" chance="1" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -606,6 +627,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- TODO : Verify Chance -->
 			<item id="19448" min="1" max="1" chance="1" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -970,6 +992,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
 			<skill id="21387" level="1" /> <!-- Agathion Seal Bracelet - Van Halter's Memory -->
@@ -1004,6 +1027,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26107" level="1" /> <!-- Angel Cat's Blessing -->
 		</skills>

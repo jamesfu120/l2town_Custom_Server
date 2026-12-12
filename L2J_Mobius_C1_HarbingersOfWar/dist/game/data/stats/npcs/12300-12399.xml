@@ -5,12 +5,12 @@
 			<skill name="PhysicalSpecial" id="4710" level="1" /> <!-- Wild Stun -->
 			<skill name="Buff" id="4711" level="1" /> <!-- Wild Defense -->
 		</parameters>
-		<race>DRAGON</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="123" sp="1" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="347.732108" hpRegen="4.5" mp="201.3" mpRegen="1.8" />
-			<attack physical="32" magical="22" random="10" critical="4" accuracy="4.75" attackSpeed="257" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="32" magical="22" random="7" critical="4" accuracy="3.75" attackSpeed="257" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="34" magical="25" />
 			<speed>
 				<walk ground="80" />
@@ -23,7 +23,7 @@
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
 		<shots soul="2" spirit="2" />
-		<corpseTime>86400</corpseTime>
+		<corpseTime>180</corpseTime>
 		<exCrtEffect>false</exCrtEffect>
 		<collision>
 			<radius normal="9" />
@@ -35,12 +35,12 @@
 			<skill name="DDMagic" id="4712" level="1" /> <!-- Bright Burst -->
 			<skill name="Heal" id="4713" level="1" /> <!-- Bright Heal -->
 		</parameters>
-		<race>DRAGON</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="123" sp="1" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="1545.476034" hpRegen="4.5" mp="201.3" mpRegen="1.8" />
-			<attack physical="32" magical="22" random="10" critical="4" accuracy="4.75" attackSpeed="257" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="32" magical="22" random="7" critical="4" accuracy="3.75" attackSpeed="257" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="34" magical="25" />
 			<speed>
 				<walk ground="80" />
@@ -53,7 +53,7 @@
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
 		<shots soul="2" spirit="2" />
-		<corpseTime>86400</corpseTime>
+		<corpseTime>180</corpseTime>
 		<exCrtEffect>false</exCrtEffect>
 		<collision>
 			<radius normal="9" />
@@ -61,12 +61,12 @@
 		</collision>
 	</npc>
 	<npc id="12313" level="35" type="Pet" name="Hatchling of Twilight">
-		<race>DRAGON</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="123" sp="1" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="772.738017" hpRegen="9" mp="201.3" mpRegen="1.8" />
-			<attack physical="32" magical="22" random="10" critical="4" accuracy="4.75" attackSpeed="257" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="32" magical="22" random="7" critical="4" accuracy="3.75" attackSpeed="257" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="34" magical="25" />
 			<speed>
 				<walk ground="80" />
@@ -79,7 +79,7 @@
 			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
 		</skillList>
 		<shots soul="2" spirit="2" />
-		<corpseTime>86400</corpseTime>
+		<corpseTime>180</corpseTime>
 		<exCrtEffect>false</exCrtEffect>
 		<collision>
 			<radius normal="9" />

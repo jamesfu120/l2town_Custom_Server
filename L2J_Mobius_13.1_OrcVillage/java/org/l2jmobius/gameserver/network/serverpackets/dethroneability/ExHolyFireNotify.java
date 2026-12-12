@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client about an {@code ExHolyFire} event.<br>
+ * It is used to synchronize visual effects or state changes related to this specific ability.
  * @author Serenitty
  */
 public class ExHolyFireNotify extends ServerPacket
 {
 	private final int _type;
 	
+	/**
+	 * This constructor initializes a new {@code ExHolyFireNotify} packet.<br>
+	 * It sets the specific notification type for the client.
+	 * @param type The integer value representing the type of holy fire notification.
+	 */
 	public ExHolyFireNotify(int type)
 	{
 		_type = type;

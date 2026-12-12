@@ -24,17 +24,34 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance reenter conditions
+ * Defines the requirements for a player to re-enter an instance.<br>
+ * This class checks if specific criteria are met before allowing access.
  * @author malyelfik
  */
 public class ConditionReenter extends Condition
 {
+	/**
+	 * Creates a new {@code ConditionReenter} object.<br>
+	 * This constructor initializes the re-entry rules for an instance.<br>
+	 * It sets the system message to notify players when they cannot re-enter yet.
+	 * @param template The {@code InstanceTemplate} associated with this condition.
+	 * @param parameters The {@code StatSet} containing specific configuration values.
+	 * @param onlyLeader Determines if the rule applies only to the party leader.
+	 * @param showMessageAndHtml Determines if a message and HTML should be displayed to the player.
+	 */
 	public ConditionReenter(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, onlyLeader, showMessageAndHtml);
 		setSystemMessage(SystemMessageId.C1_CANNOT_ENTER_YET, (message, player) -> message.addString(player.getName()));
 	}
 	
+	/**
+	 * Checks if a player is allowed to re-enter an instance.<br>
+	 * It compares the current system time against the instance's cooldown.
+	 * @param player The {@code Player} attempting to enter.
+	 * @param npc The {@code Npc} associated with the check.
+	 * @return {@code true} if the cooldown has expired, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean test(Player player, Npc npc)
 	{

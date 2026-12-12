@@ -86,7 +86,7 @@ public final class Q10552_ChallengeBalthusKnight extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated())
 		{
 			qs.startQuest();
 			final ServerPacket packet = new ExTutorialShowId(13);

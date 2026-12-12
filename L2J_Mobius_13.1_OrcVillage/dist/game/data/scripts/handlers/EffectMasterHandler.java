@@ -27,13 +27,20 @@ import org.l2jmobius.gameserver.handler.EffectHandler;
 import handlers.skill.effects.*;
 
 /**
- * Effect Master handler.
+ * This class serves as the primary handler for managing game effects.<br>
+ * It coordinates how various effects are processed and applied within the {@code handlers} package.
  * @author NosBit, Mobius
  */
 public class EffectMasterHandler
 {
 	private static final Logger LOGGER = Logger.getLogger(EffectMasterHandler.class.getName());
 	
+	/**
+	 * This method serves as the entry point for registering effect handlers.<br>
+	 * It initializes various game effects by linking them to the {@code EffectHandler} instance.<br>
+	 * Each handler is registered using its unique string identifier.
+	 * @param args The command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		EffectHandler.getInstance().registerHandler("AbnormalShield", AbnormalShield::new);
@@ -47,6 +54,8 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("AddHomunculusEvolutionPoints", AddHomunculusEvolutionPoints::new);
 		EffectHandler.getInstance().registerHandler("AddHomunculusPoints", AddHomunculusPoints::new);
 		EffectHandler.getInstance().registerHandler("AddHuntingTime", AddHuntingTime::new);
+		EffectHandler.getInstance().registerHandler("AddIllusoryPoints", AddIllusoryPoints::new);
+		EffectHandler.getInstance().registerHandler("AddIllusoryMaxPoints", AddIllusoryMaxPoints::new);
 		EffectHandler.getInstance().registerHandler("AdditionalPotionCp", AdditionalPotionCp::new);
 		EffectHandler.getInstance().registerHandler("AdditionalPotionHp", AdditionalPotionHp::new);
 		EffectHandler.getInstance().registerHandler("AdditionalPotionMp", AdditionalPotionMp::new);
@@ -96,6 +105,7 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("BonusDropRate", BonusDropRate::new);
 		EffectHandler.getInstance().registerHandler("BonusRaidPoints", BonusRaidPoints::new);
 		EffectHandler.getInstance().registerHandler("BonusSpoilRate", BonusSpoilRate::new);
+		EffectHandler.getInstance().registerHandler("BookmarkTeleport", BookmarkTeleport::new);
 		EffectHandler.getInstance().registerHandler("Breath", Breath::new);
 		EffectHandler.getInstance().registerHandler("BuffBlock", BuffBlock::new);
 		EffectHandler.getInstance().registerHandler("CallLearnedSkill", CallLearnedSkill::new);
@@ -182,6 +192,7 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("EnergyDamage", EnergyDamage::new);
 		EffectHandler.getInstance().registerHandler("EnlargeAbnormalSlot", EnlargeAbnormalSlot::new);
 		EffectHandler.getInstance().registerHandler("EnlargeSlot", EnlargeSlot::new);
+		EffectHandler.getInstance().registerHandler("EquipmentBreak", EquipmentBreak::new);
 		EffectHandler.getInstance().registerHandler("Escape", Escape::new);
 		EffectHandler.getInstance().registerHandler("ExpModify", ExpModify::new);
 		EffectHandler.getInstance().registerHandler("Faceoff", Faceoff::new);
@@ -229,7 +240,6 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("HpRegen", HpRegen::new);
 		EffectHandler.getInstance().registerHandler("HpToOwner", HpToOwner::new);
 		EffectHandler.getInstance().registerHandler("Ignition", Ignition::new);
-		EffectHandler.getInstance().registerHandler("IllusoryPoints", IllusoryPoints::new);
 		EffectHandler.getInstance().registerHandler("IgnoreDeath", IgnoreDeath::new);
 		EffectHandler.getInstance().registerHandler("IgnoreReduceDamage", IgnoreReduceDamage::new);
 		EffectHandler.getInstance().registerHandler("ImmobileDamageBonus", ImmobileDamageBonus::new);
@@ -357,6 +367,7 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("RestorationRandom", RestorationRandom::new);
 		EffectHandler.getInstance().registerHandler("RestoreSymbolSeal", RestoreSymbolSeal::new);
 		EffectHandler.getInstance().registerHandler("Resurrection", Resurrection::new);
+		EffectHandler.getInstance().registerHandler("ResurrectionHpBonus", ResurrectionHpBonus::new);
 		EffectHandler.getInstance().registerHandler("ResurrectionSpecial", ResurrectionSpecial::new);
 		EffectHandler.getInstance().registerHandler("Reuse", Reuse::new);
 		EffectHandler.getInstance().registerHandler("ReuseSkillById", ReuseSkillById::new);

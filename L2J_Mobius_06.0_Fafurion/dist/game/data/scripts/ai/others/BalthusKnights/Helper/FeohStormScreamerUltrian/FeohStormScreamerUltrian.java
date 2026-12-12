@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Helper.FeohStormScreamerUltrian;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -31,9 +30,11 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Feoh Storm Screamer Ultrian AI
+ * This class defines the artificial intelligence behavior for the {@code FeohStormScreamerUltrian} NPC.<br>
+ * It handles the specific actions and logic required for this entity to interact with players and other NPCs.
  * @author Kazumi
  */
 public final class FeohStormScreamerUltrian extends Script
@@ -54,12 +55,112 @@ public final class FeohStormScreamerUltrian extends Script
 	private static final int p_CheckInterval = 4000;
 	private static final int p_TalkInterval = 15000;
 	
+	/**
+	 * Initializes the {@code FeohStormScreamerUltrian} script.<br>
+	 * This constructor registers the required spawn IDs and talk IDs.
+	 */
 	public FeohStormScreamerUltrian()
 	{
 		addSpawnId(ULTRIAN, INVISIBLE_NPC);
 		addFirstTalkId(ULTRIAN);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "TALK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						startScriptTimer("TALK", p_TalkInterval, npc);
+						switch (Rnd.get(1, 4))
+						{
+							case 1:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_1", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THAT_DRAGON_IS_JUST_BIG_NOTHING_ELSE);
+								break;
+							}
+							case 2:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_2", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HEY_DON_T_YOU_HAVE_ANY_STRONGER_ATTACKS);
+								break;
+							}
+							case 3:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_3", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DON_T_REST_ATTACK_THAT_S_THE_SMARTEST_THING_YOU_CAN_DO);
+								break;
+							}
+							case 4:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_4", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.OH_NOW_IT_S_TIME_TO_REALLY_SHOW_WHAT_YOU_CAN_DO);
+								break;
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "ENGAGE":
+			{
+				startScriptTimer("CHECK", p_CheckInterval, npc);
+				npc.setRandomWalking(false);
+				npc.setTargetable(false);
+				npc.setTarget(params.getObject("antharas", Npc.class));
+				break;
+			}
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						startScriptTimer("CHECK", p_CheckInterval, npc);
+						final Npc antharas = instance.getNpc(ANTHARAS);
+						npc.setTarget(antharas);
+						if (Rnd.get(100) <= 60)
+						{
+							addSkillCastDesire(npc, npc.getTarget(), ElementalSpikeSkill, 20000);
+						}
+						else
+						{
+							if (Rnd.get(100) <= 60)
+							{
+								addSkillCastDesire(npc, npc.getTarget(), UpdraftDestructionSkill, 20000);
+							}
+							else
+							{
+								addSkillCastDesire(npc, npc.getTarget(), QuadrupleBlasterSkill, 20000);
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "DECAY":
+			{
+				npc.decayMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the behavior for specific NPC IDs based on the current instance.<br>
+	 * It sets properties like invulnerability and targetable status.<br>
+	 * It schedules various tasks depending on the player class present.
+	 * @param npc The {@code Npc} object that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -73,19 +174,15 @@ public final class FeohStormScreamerUltrian extends Script
 				{
 					npc.setInvul(true);
 					npc.setTalkable(false);
-					final Npc antharas = instance.getNpc(ANTHARAS);
+					final StatSet params = new StatSet();
+					params.set("antharas", instance.getNpc(ANTHARAS));
 					if (instance.getFirstPlayer().getPlayerClass() == PlayerClass.FEOH_WIZARD)
 					{
-						ThreadPool.schedule(new TalkTask(npc, instance), p_TalkInterval);
+						startScriptTimer("TALK", p_TalkInterval, npc);
 					}
 					
-					ThreadPool.schedule(() ->
-					{
-						ThreadPool.schedule(new CheckTask(npc, instance), p_CheckInterval);
-						npc.setRandomWalking(false);
-						npc.setTargetable(false);
-						npc.setTarget(antharas);
-					}, 7000L); // 7 sec
+					// Seven seconds after Ultrian appears.
+					startScriptTimer("ENGAGE", params, 7000L, npc);
 				}
 				break;
 			}
@@ -105,10 +202,8 @@ public final class FeohStormScreamerUltrian extends Script
 					}
 					else
 					{
-						ThreadPool.schedule(() ->
-						{
-							ultrian.decayMe();
-						}, 5000L); // 5 sec
+						// Five seconds before Ultrian decays out of sight.
+						startScriptTimer("DECAY", 5000L, ultrian);
 					}
 				}
 				break;
@@ -116,99 +211,13 @@ public final class FeohStormScreamerUltrian extends Script
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					final Npc antharas = _instance.getNpc(ANTHARAS);
-					_npc.setTarget(antharas);
-					if (Rnd.get(100) <= 60)
-					{
-						addSkillCastDesire(_npc, _npc.getTarget(), ElementalSpikeSkill, 20000);
-					}
-					else
-					{
-						if (Rnd.get(100) <= 60)
-						{
-							addSkillCastDesire(_npc, _npc.getTarget(), UpdraftDestructionSkill, 20000);
-						}
-						else
-						{
-							addSkillCastDesire(_npc, _npc.getTarget(), QuadrupleBlasterSkill, 20000);
-						}
-					}
-				}
-			}
-		}
-	}
-	
-	private class TalkTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public TalkTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new TalkTask(_npc, _instance), p_TalkInterval);
-					switch (Rnd.get(1, 4))
-					{
-						case 1:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_1", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THAT_DRAGON_IS_JUST_BIG_NOTHING_ELSE);
-							break;
-						}
-						case 2:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_2", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HEY_DON_T_YOU_HAVE_ANY_STRONGER_ATTACKS);
-							break;
-						}
-						case 3:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_3", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DON_T_REST_ATTACK_THAT_S_THE_SMARTEST_THING_YOU_CAN_DO);
-							break;
-						}
-						case 4:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.oltrian_ep50_battle_4", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.OH_NOW_IT_S_TIME_TO_REALLY_SHOW_WHAT_YOU_CAN_DO);
-							break;
-						}
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * Handles the initial interaction between an {@code Npc} and a {@code Player}.<br>
+	 * This method determines which dialogue file to display.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -217,6 +226,11 @@ public final class FeohStormScreamerUltrian extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code FeohStormScreamerUltrian} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FeohStormScreamerUltrian();

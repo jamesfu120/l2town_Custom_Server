@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * This class manages the logic for the {@code WatermelonNinja} event.<br>
+ * It handles the spawning of NPCs and the distribution of rewards to players.
  * @URL https://eu.4gameforum.com/threads/653089/
  * @author Mobius, vGodFather, Galagard
  */
@@ -347,6 +349,11 @@ public class WatermelonNinja extends LongTimeEvent
 	// Drop configuration.
 	private static final int MAX_DROP_COUNT = 1;
 	
+	/**
+	 * Initializes the {@code WatermelonNinja} event.<br>
+	 * This constructor registers all required NPC IDs for attacks, kills, and spawns.<br>
+	 * It also sets up the manager NPC and its associated dialogue IDs.
+	 */
 	public WatermelonNinja()
 	{
 		addAttackId(INITIAL_WATERMELONS);
@@ -364,6 +371,15 @@ public class WatermelonNinja extends LongTimeEvent
 		addTalkId(MANAGER);
 	}
 	
+	/**
+	 * Handles specific events for the {@code WatermelonNinja} activity.<br>
+	 * It checks if the provided {@code event} matches a specific HTML file name.<br>
+	 * If it matches, it returns that string as the result.
+	 * @param event The name of the event to check.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return The HTML text if it matches, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -377,22 +393,38 @@ public class WatermelonNinja extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the path to the specific dialogue file for that NPC.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the filename of the dialogue.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles the logic when an entity attacks a specific {@code Npc}.<br>
+	 * It checks for special weapon interactions and updates the NPC health.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt by the attack.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
-		if (ArrayUtil.contains(INITIAL_WATERMELONS, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(INITIAL_WATERMELONS, npcId))
 		{
 			dontHitMeText(npc);
 			return;
 		}
 		
-		if ((attacker.getActiveWeaponItem() != null) && ArrayUtil.contains(CHRONO_LIST, attacker.getActiveWeaponItem().getId()) && ArrayUtil.contains(HONEY_WATERMELONS_LIST, npc.getId()))
+		if ((attacker.getActiveWeaponItem() != null) && ArrayUtil.contains(CHRONO_LIST, attacker.getActiveWeaponItem().getId()) && ArrayUtil.contains(HONEY_WATERMELONS_LIST, npcId))
 		{
 			chronoText(npc);
 			npc.setInvul(false);
@@ -402,7 +434,7 @@ public class WatermelonNinja extends LongTimeEvent
 			final double newHp = Math.max(currentHp - 30, 1);
 			npc.getStatus().setCurrentHp(newHp);
 		}
-		else if ((attacker.getActiveWeaponItem() != null) && ArrayUtil.contains(WATERMELONS_LIST, npc.getId()))
+		else if ((attacker.getActiveWeaponItem() != null) && ArrayUtil.contains(WATERMELONS_LIST, npcId))
 		{
 			watermelonText(npc);
 			npc.setInvul(false);
@@ -419,6 +451,15 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is targeted by a specific skill.<br>
+	 * This method checks if the skill used is the nectar skill and triggers spawning.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object used by the player.
+	 * @param targets A list of {@code WorldObject} entities targeted by the skill.
+	 * @param isSummon A boolean indicating if the action was performed by a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -441,6 +482,13 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets the NPC to be invincible and immobilized.<br>
+	 * It disables the core AI of the NPC.<br>
+	 * It displays specific spawn text based on the NPC ID.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -458,6 +506,14 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for dropping items based on loot tables.<br>
+	 * It also triggers the death text for the NPC.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -489,6 +545,16 @@ public class WatermelonNinja extends LongTimeEvent
 		dieText(npc);
 	}
 	
+	/**
+	 * Handles the random spawning of new items based on a percentage chance.<br>
+	 * It checks if the {@code Npc} is fully grown before proceeding.<br>
+	 * A success sound is sent to the {@code Player} when an item spawns.
+	 * @param low The ID for the low-tier spawn.
+	 * @param medium The ID for the medium-tier spawn.
+	 * @param high The ID for the high-tier spawn.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param attacker The {@code Player} who triggered the action.
+	 */
 	private void randomSpawn(int low, int medium, int high, Npc npc, Player attacker)
 	{
 		final int npcId = npc.getId();
@@ -515,6 +581,11 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Displays a random "don't hit me" message from the {@code Npc}.<br>
+	 * This action occurs for the {@code Npc} with an 80% chance.
+	 * @param npc The {@code Npc} that will broadcast the text.
+	 */
 	private void dontHitMeText(Npc npc)
 	{
 		if (getRandom(100) < 80)
@@ -523,21 +594,42 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method broadcasts a random initial spawn message for an {@code Npc}.<br>
+	 * It uses the {@code CreatureSay} packet to display text to all players.
+	 * @param npc The {@code Npc} instance that will broadcast the message.
+	 */
 	private void initialSpawnText(Npc npc)
 	{
 		npc.broadcastPacket(new CreatureSay(npc, ChatType.NPC_GENERAL, npc.getName(), getRandomEntry(INITIAL_SPAWN_TEXT)));
 	}
 	
+	/**
+	 * Broadcasts a random evolution message to all nearby players.<br>
+	 * This method uses the {@code EVOLVE_SPAWN_TEXT} list to select the text.
+	 * @param npc The {@code Npc} object that will send the broadcast.
+	 */
 	private void evolveSpawnText(Npc npc)
 	{
 		npc.broadcastPacket(new CreatureSay(npc, ChatType.NPC_GENERAL, npc.getName(), getRandomEntry(EVOLVE_SPAWN_TEXT)));
 	}
 	
+	/**
+	 * Displays a random death message from the {@code DIE_TEXT} list.<br>
+	 * This message is broadcast to all nearby players by the {@code Npc}.
+	 * @param npc The {@code Npc} that is dying.
+	 */
 	private void dieText(Npc npc)
 	{
 		npc.broadcastPacket(new CreatureSay(npc, ChatType.NPC_GENERAL, npc.getName(), getRandomEntry(DIE_TEXT)));
 	}
 	
+	/**
+	 * Sends a random dialogue message to all players.<br>
+	 * This method broadcasts text from the {@code WATERMELON_TEXT} list.<br>
+	 * It has an 80% chance of triggering for the given {@code Npc}.
+	 * @param npc The {@code Npc} that will broadcast the message.
+	 */
 	private void watermelonText(Npc npc)
 	{
 		if (getRandom(100) < 80)
@@ -546,6 +638,11 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Displays a random message about Chrono items to all players.<br>
+	 * This method broadcasts a {@code CreatureSay} packet if a random check passes.
+	 * @param npc The {@code Npc} that will broadcast the text.
+	 */
 	private void chronoText(Npc npc)
 	{
 		if (getRandom(100) < 80)
@@ -554,6 +651,11 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method handles the random display of text for NPCs without Chrono items.<br>
+	 * It broadcasts a message to all players if a random check succeeds.
+	 * @param npc The {@code Npc} object that will broadcast the message.
+	 */
 	private void noChronoText(Npc npc)
 	{
 		if (getRandom(100) < 80)
@@ -562,6 +664,11 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Displays a random nectar message from the NPC.<br>
+	 * This action occurs for approximately 80% of the time.
+	 * @param npc The {@code Npc} that will broadcast the text.
+	 */
 	private void nectarText(Npc npc)
 	{
 		if (getRandom(100) < 80)
@@ -570,12 +677,24 @@ public class WatermelonNinja extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Spawns the next NPC in the sequence.<br>
+	 * It uses the coordinates of the current {@code Npc}.<br>
+	 * The old {@code Npc} is removed from the world after spawning.
+	 * @param npcId The ID of the new NPC to spawn.
+	 * @param npc The current NPC used as a reference for location.
+	 */
 	private void spawnNext(int npcId, Npc npc)
 	{
 		addSpawn(npcId, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, (npcId == 13274) || (npcId == 13278) ? 30000 : 180000);
 		npc.deleteMe();
 	}
 	
+	/**
+	 * This is the entry point for the {@code WatermelonNinja} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args A list of command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new WatermelonNinja();

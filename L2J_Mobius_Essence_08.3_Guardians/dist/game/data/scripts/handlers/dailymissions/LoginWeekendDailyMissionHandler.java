@@ -33,15 +33,28 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLo
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions specifically active during weekend login events.<br>
+ * This class manages how players receive and complete these unique tasks when they log in.
  * @author Iris, Mobius
  */
 public class LoginWeekendDailyMissionHandler extends AbstractDailyMissionHandler
 {
+	/**
+	 * Initializes a new instance of the {@code LoginWeekendDailyMissionHandler}.<br>
+	 * This constructor sets up the handler with the required mission data.
+	 * @param holder The {@code DailyMissionDataHolder} containing the necessary mission information.
+	 */
 	public LoginWeekendDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
 	}
 	
+	/**
+	 * Checks if the daily mission is available for a specific player.<br>
+	 * It verifies that the player has an entry and its status is {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the mission is available, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -49,12 +62,23 @@ public class LoginWeekendDailyMissionHandler extends AbstractDailyMissionHandler
 		return (entry != null) && (entry.getStatus() == DailyMissionStatus.AVAILABLE);
 	}
 	
+	/**
+	 * Initializes the handler by registering necessary events.<br>
+	 * This method sets up a listener for {@code EventType.ON_PLAYER_LOGIN}.<br>
+	 * It ensures that the {@code onPlayerLogin} logic is triggered correctly.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(this, EventType.ON_PLAYER_LOGIN, (OnPlayerLogin event) -> onPlayerLogin(event), this));
 	}
 	
+	/**
+	 * Handles the logic for daily missions when a player logs in.<br>
+	 * It checks if the mission is incomplete and meets specific time requirements.<br>
+	 * If conditions are met, it updates the progress to 1 and sets the status to {@code DailyMissionStatus.AVAILABLE}.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	private void onPlayerLogin(OnPlayerLogin event)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(event.getPlayer().getObjectId(), true);

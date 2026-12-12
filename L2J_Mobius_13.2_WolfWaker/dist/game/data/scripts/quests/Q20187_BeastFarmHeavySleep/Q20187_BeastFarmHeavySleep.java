@@ -22,7 +22,6 @@ package quests.Q20187_BeastFarmHeavySleep;
 
 import java.util.Collection;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.TeleportListData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -31,9 +30,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuestLocation;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuestLocation;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
@@ -101,9 +100,12 @@ public class Q20187_BeastFarmHeavySleep extends Quest
 				final NewQuestLocation questLocation = getQuestData().getLocation();
 				if (questState == null)
 				{
-					final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
-					teleportToQuestLocation(player, location);
-					sendAcceptDialog(player);
+					if (questLocation.getStartLocationId() > 0)
+					{
+						final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
+						teleportToQuestLocation(player, location);
+						sendAcceptDialog(player);
+					}
 				}
 				else if (questState.isCond(QuestCondType.STARTED))
 				{
@@ -144,6 +146,20 @@ public class Q20187_BeastFarmHeavySleep extends Quest
 		}
 		
 		return null;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "SLEEP_END":
+			{
+				npc.setDisplayEffect(3);
+				npc.setImmobilized(false);
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -209,11 +225,7 @@ public class Q20187_BeastFarmHeavySleep extends Quest
 				npc.setImmobilized(true);
 				npc.getAI().setIntentionRest();
 				
-				ThreadPool.schedule(() ->
-				{
-					npc.setDisplayEffect(3);
-					npc.setImmobilized(false);
-				}, SLEEP_DURATION * 60 * 1000);
+				startScriptTimer("SLEEP_END", SLEEP_DURATION * 60 * 1000, npc);
 			}
 			else
 			{

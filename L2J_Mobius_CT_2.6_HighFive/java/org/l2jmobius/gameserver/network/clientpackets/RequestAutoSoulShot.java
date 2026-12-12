@@ -22,6 +22,7 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.config.OlympiadConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.ActionType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -29,7 +30,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAutoSoulShot;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.0.0.0 $ $Date: 2005/07/11 15:29:30 $
+ * Handles the client request to activate an auto soul shot.<br>
+ * This packet is sent when a player wants to use a {@code ShotType} on a target.<br>
+ * It triggers the server to process the automated shooting logic for the specified item.
  */
 public class RequestAutoSoulShot extends ClientPacket
 {
@@ -119,7 +122,8 @@ public class RequestAutoSoulShot extends ClientPacket
 					}
 					else
 					{
-						if ((player.getActiveWeaponItem() != player.getFistsWeaponItem()) && (item.getTemplate().getCrystalType() == player.getActiveWeaponItem().getCrystalTypePlus()))
+						final Weapon activeWeaponItem = player.getActiveWeaponItem();
+						if ((activeWeaponItem != player.getFistsWeaponItem()) && (item.getTemplate().getCrystalType() == activeWeaponItem.getCrystalTypePlus()))
 						{
 							player.addAutoSoulShot(_itemId);
 							player.sendPacket(new ExAutoSoulShot(_itemId, _type));

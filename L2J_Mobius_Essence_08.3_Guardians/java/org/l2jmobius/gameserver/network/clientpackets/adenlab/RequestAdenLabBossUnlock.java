@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the client request to unlock a boss within the Aden Laboratory.<br>
+ * This packet communicates with {@code AdenLaboratoryManager} to process the unlocking logic.
  * @author SaltyMike
  */
 public class RequestAdenLabBossUnlock extends ClientPacket

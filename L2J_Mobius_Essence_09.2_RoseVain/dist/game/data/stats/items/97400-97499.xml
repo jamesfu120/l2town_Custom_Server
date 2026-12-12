@@ -1076,6 +1076,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="8" />
 		<stats>
 			<stat type="pDef">30</stat>
 		</stats>
@@ -1086,6 +1087,9 @@
 			<skill id="50620" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Heavenly Cloak -->
 			<skill id="50620" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Heavenly Cloak -->
 			<skill id="50620" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Heavenly Cloak -->
+			<skill id="50620" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Heavenly Cloak -->
+			<skill id="50620" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Heavenly Cloak -->
+			<skill id="50620" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Heavenly Cloak -->
 		</skills>
 	</item>
 	<item id="97453" name="Spellbook: Overwhelming Power" type="EtcItem">

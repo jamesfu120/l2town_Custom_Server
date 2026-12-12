@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.collection.ExCollectionOpenUI;
 
 /**
+ * This packet is sent by the client to request opening the Ex Collection user interface.<br>
+ * It allows the player to view their collected items and rewards.
  * @author Berezkin Nikolay
  */
 public class RequestExCollectionOpenUI extends ClientPacket

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
 /**
+ * This packet handles the management of items listed for sale in a private store.<br>
+ * It is used to update or synchronize the list of sellable items with the client.
  * @author Mobius
  */
 public class PrivateStoreManageListSell extends ServerPacket
@@ -40,6 +42,13 @@ public class PrivateStoreManageListSell extends ServerPacket
 	private final Collection<TradeItem> _itemList;
 	private final Collection<TradeItem> _sellList;
 	
+	/**
+	 * This method initializes a new {@code PrivateStoreManageListSell} packet.<br>
+	 * It prepares the list of items for sale based on the provided player and sale type.<br>
+	 * The internal lists are updated to reflect the current state of the player's sell list.
+	 * @param player The {@code Player} object who owns the private store.
+	 * @param isPackageSale A boolean indicating if the items are sold as a package.
+	 */
 	public PrivateStoreManageListSell(Player player, boolean isPackageSale)
 	{
 		_objId = player.getObjectId();

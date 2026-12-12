@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to inform the client about the specific attack type of an {@code ElementalSpirit}.<br>
+ * It helps synchronize the visual animations and effects triggered by the spirit's actions.
  * @author Magik
  */
 public class ExElementalSpiritAttackType extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExElementalSpiritAttackType} packet.<br>
+	 * This constructor initializes the packet with the specific {@code Player} who triggered it.
+	 * @param player The {@code Player} instance associated with this attack type.
+	 */
 	public ExElementalSpiritAttackType(Player player)
 	{
 		_player = player;

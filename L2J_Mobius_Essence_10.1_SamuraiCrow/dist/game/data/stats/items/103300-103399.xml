@@ -8,6 +8,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="9" /> <!-- Wolf's Rune Lv. 9 -->
+		</skills>
 	</item>
 	<item id="103301" name="Wolf's Rune Lv. 10 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+120</font>. M. Atk. <font color="FFBB00">+120</font>. P. Def. <font color="FFBB00">+120</font>. M. Def. <font color="FFBB00">+120</font>. Max HP <font color="FFBB00">+120</font>. Max MP <font color="FFBB00">+120</font>. Acquired XP <font color="FFBB00">+10%</font>. Acquired SP <font color="FFBB00">+10%</font>. MP Recovery Rate <font color="FFBB00">+10</font>. MEN <font color="FFBB00">+1</font> -->
@@ -17,6 +20,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="10" /> <!-- Wolf's Rune Lv. 10 -->
+		</skills>
 	</item>
 	<item id="103302" name="Wolf's Rune Lv. 11 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+140</font>. M. Atk. <font color="FFBB00">+140</font>. P. Def. <font color="FFBB00">+140</font>. M. Def. <font color="FFBB00">+140</font>. Max HP <font color="FFBB00">+140</font>. Max MP <font color="FFBB00">+140</font>. Acquired XP <font color="FFBB00">+12%</font>. Acquired SP <font color="FFBB00">+12%</font>. MP Recovery Rate <font color="FFBB00">+11</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font> -->
@@ -26,6 +32,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="11" /> <!-- Wolf's Rune Lv. 11 -->
+		</skills>
 	</item>
 	<item id="103303" name="Wolf's Rune Lv. 12 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+160</font>. M. Atk. <font color="FFBB00">+160</font>. P. Def. <font color="FFBB00">+160</font>. M. Def. <font color="FFBB00">+160</font>. Max HP <font color="FFBB00">+160</font>. Max MP <font color="FFBB00">+160</font>. Acquired XP <font color="FFBB00">+15%</font>. Acquired SP <font color="FFBB00">+15%</font>. MP Recovery Rate <font color="FFBB00">+12</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font> -->
@@ -35,6 +44,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="12" /> <!-- Wolf's Rune Lv. 12 -->
+		</skills>
 	</item>
 	<item id="103304" name="Wolf's Rune Lv. 13 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+200</font>. M. Atk. <font color="FFBB00">+200</font>. P. Def. <font color="FFBB00">+200</font>. M. Def. <font color="FFBB00">+200</font>. Max HP <font color="FFBB00">+200</font>. Max MP <font color="FFBB00">+200</font>. Acquired XP <font color="FFBB00">+20%</font>. Acquired SP <font color="FFBB00">+20%</font>. MP Recovery Rate <font color="FFBB00">+13</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. <font color="FF8000">Wolf's Protection Lv. 1</font>. Buff: triggered when damage is taken. All received Critical Rate <font color="FFBB00">-5%</font>. All received Critical Damage <font color="FFBB00">-5%</font>. Trigger rate: <font color="FFBB00">1%</font>. Duration: <font color="FFBB00">5 sec.</font>. Trigger cooldown: 15 sec. -->
@@ -44,6 +56,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="13" /> <!-- Wolf's Rune Lv. 13 -->
+		</skills>
 	</item>
 	<item id="103305" name="Wolf's Rune Lv. 14 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Its level can be increased through compounding if <font color=EEAA22>Full Moon Energy</font> is used as a material. <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+250</font>. M. Atk. <font color="FFBB00">+250</font>. P. Def. <font color="FFBB00">+250</font>. M. Def. <font color="FFBB00">+250</font>. Max HP <font color="FFBB00">+250</font>. Max MP <font color="FFBB00">+250</font>. Acquired XP <font color="FFBB00">+25%</font>. Acquired SP <font color="FFBB00">+25%</font>. MP Recovery Rate <font color="FFBB00">+14</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. INT <font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. <font color="FF8000">Wolf's Protection Lv. 2</font>. Buff: triggered when damage is taken. All received Critical Rate <font color="FFBB00">-5%</font>. All received Critical Damage <font color="FFBB00">-5%</font>. The target's Skill Power when hit <font color="FFBB00">-5%</font>. Trigger rate: <font color="FFBB00">1%</font>. Duration: <font color="FFBB00">5 sec.</font>. Trigger cooldown: 15 sec. -->
@@ -53,6 +68,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="14" /> <!-- Wolf's Rune Lv. 14 -->
+		</skills>
 	</item>
 	<item id="103306" name="Wolf's Rune Lv. 15 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- <font color="00FF00"><Base effect></font>. P. Atk. <font color="FFBB00">+300</font>. M. Atk. <font color="FFBB00">+300</font>. P. Def. <font color="FFBB00">+300</font>. M. Def. <font color="FFBB00">+300</font>. Max HP <font color="FFBB00">+300</font>. Max MP <font color="FFBB00">+300</font>. Acquired XP <font color="FFBB00">+30%</font>. Acquired SP <font color="FFBB00">+30%</font>. MP Recovery Rate <font color="FFBB00">+15</font>. MEN <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. INT <font color="FFBB00">+1</font>. STR <font color="FFBB00">+1</font>. <font color="00FF00"><Special effect></font>. <font color="FF8000">Wolf's Protection Lv. 3</font>. Buff: triggered when damage is taken. All received Critical Rate <font color="FFBB00">-5%</font>. All received Critical Damage <font color="FFBB00">-5%</font>. The target's Skill Power when hit <font color="FFBB00">-5%</font>. Removes debuffs/ anomalies, Debuff/ Anomaly Resistance <font color="FFBB00">+3%</font>. Resistance Trigger rate: <font color="FFBB00">1%</font>. Duration: <font color="FFBB00">5 sec.</font>. Trigger cooldown: 15 sec. -->
@@ -62,6 +80,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50835" level="15" /> <!-- Wolf's Rune Lv. 15 -->
+		</skills>
 	</item>
 	<item id="103307" name="Tear of Witch" type="EtcItem">
 		<!-- That's what you've found while looking for the Fafurion's witch. It's imbued with magic energy. -->
@@ -537,6 +558,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40600" level="1" /> <!-- Extra Pass: Frintezza's Dungeon (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103334" name="Package: Venir's Talisman Fragment (5-100 pcs.)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

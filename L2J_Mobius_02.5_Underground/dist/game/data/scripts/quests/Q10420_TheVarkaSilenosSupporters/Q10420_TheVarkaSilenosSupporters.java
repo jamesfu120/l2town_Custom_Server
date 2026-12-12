@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10420_TheVarkaSilenosSupporters;
 
@@ -22,7 +26,6 @@ import java.util.Set;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -34,48 +37,55 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
  * The Varka Silenos Supporters (10420)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10420_TheVarkaSilenosSupporters extends Quest
 {
 	// NPCs
 	private static final int HANSEN = 33853;
-	private static final int EMBRYO_SHOOTER = 27514;
-	private static final int EMBRYO_WIZARD = 27515;
-	private static final int[] SHOOTER_MONSTERS =
+	private static final int VARKA_SILENOS_FOOTMAN = 21351;
+	private static final int VARKA_SILENOS_HUNTER = 21354;
+	private static final int VARKA_SILENOS_WARRIOR = 21358;
+	private static final int VARKA_SILENOS_SHAMAN = 21355;
+	private static final int VARKA_SILENOS_PRIEST = 21357;
+	private static final int VARKA_SILENOS_MEDIUM = 21360;
+	private static final int VARKA_BACKUP_SHOOTER = 27514;
+	private static final int VARKA_BACKUP_WIZARD = 27515;
+	private static final int[] SHOOTER_SPAWN_TRIGGER =
 	{
-		21350, // Varka Silenos Recruit
-		21351, // Varka Silenos Footman
-		21353, // Varka Silenos Scout
-		21354, // Varka Silenos Hunter
-		21356, // Grazing Nepenthes
-		21358, // Varka Silenos Warrior
-		21369, // Varka's Commander
-		27514, // Varka Backup Shooter
+		VARKA_SILENOS_FOOTMAN,
+		VARKA_SILENOS_HUNTER,
+		VARKA_SILENOS_WARRIOR,
 	};
-	private static final int[] WIZARD_MONSTERS =
+	private static final int[] WIZARD_SPAWN_TRIGGER =
 	{
-		21355, // Varka Silenos Shaman
-		21357, // Varka Silenos Priest
-		27515, // Varka Backup Wizard
+		VARKA_SILENOS_SHAMAN,
+		VARKA_SILENOS_PRIEST,
+		VARKA_SILENOS_MEDIUM,
 	};
 	
 	// Items
-	private static final int EAS = 26353; // Scroll: Enchant Armor (S-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 76;
+	private static final int MAX_LEVEL = 80;
+	
+	// Rewards
+	private static final int EXP_REWARD = 22997520;
+	private static final int SP_REWARD = 5519;
+	private static final int GUILD_COINS_REWARD = 89;
 	
 	public Q10420_TheVarkaSilenosSupporters()
 	{
 		super(10420);
 		addStartNpc(HANSEN);
 		addTalkId(HANSEN);
-		addKillId(SHOOTER_MONSTERS);
-		addKillId(WIZARD_MONSTERS);
-		addCondNotRace(Race.ERTHEIA, "33853-09.html");
+		addKillId(SHOOTER_SPAWN_TRIGGER);
+		addKillId(WIZARD_SPAWN_TRIGGER);
+		addKillId(VARKA_BACKUP_SHOOTER, VARKA_BACKUP_WIZARD);
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33853-08.htm");
 		addCondInCategory(CategoryType.FIGHTER_GROUP, "33853-08.htm");
-		addCondMinLevel(MIN_LEVEL, "33853-08.htm");
 	}
 	
 	@Override
@@ -98,6 +108,11 @@ public class Q10420_TheVarkaSilenosSupporters extends Quest
 			}
 			case "33853-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -107,13 +122,8 @@ public class Q10420_TheVarkaSilenosSupporters extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAS, 2);
-					giveStoryQuestReward(player, 89);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 22_997_520, 5519);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -156,43 +166,41 @@ public class Q10420_TheVarkaSilenosSupporters extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isCond(1))
 		{
-			if ((npc.getId() == EMBRYO_SHOOTER) || (npc.getId() == EMBRYO_WIZARD))
+			final int shooterCount = qs.getInt("KillCount_" + VARKA_BACKUP_SHOOTER);
+			final int wizardCount = qs.getInt("KillCount_" + VARKA_BACKUP_WIZARD);
+			
+			if (ArrayUtil.contains(SHOOTER_SPAWN_TRIGGER, npc.getId()) && (shooterCount < 50))
 			{
-				int shooterCount = qs.getInt("KillCount_" + EMBRYO_SHOOTER);
-				int wizardCount = qs.getInt("KillCount_" + EMBRYO_WIZARD);
-				if (npc.getId() == EMBRYO_SHOOTER)
-				{
-					if (shooterCount < 50)
-					{
-						qs.set("KillCount_" + EMBRYO_SHOOTER, ++shooterCount);
-						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-				}
-				else if (wizardCount < 50)
-				{
-					qs.set("KillCount_" + EMBRYO_WIZARD, ++wizardCount);
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-				
-				if ((shooterCount >= 50) && (wizardCount >= 50))
-				{
-					qs.setCond(2, true);
-				}
-			}
-			else if (ArrayUtil.contains(WIZARD_MONSTERS, npc.getId()))
-			{
-				if (qs.getInt("KillCount_" + EMBRYO_WIZARD) < 50)
-				{
-					final Npc embryo = addSpawn(EMBRYO_WIZARD, npc, false, 60000);
-					addAttackPlayerDesire(embryo, killer);
-					embryo.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_DARE_INTERFERE_WITH_EMBRYO_SURELY_YOU_WISH_FOR_DEATH);
-				}
-			}
-			else if (qs.getInt("KillCount_" + EMBRYO_SHOOTER) < 50)
-			{
-				final Npc embryo = addSpawn(EMBRYO_SHOOTER, npc, false, 60000);
+				final Npc embryo = addSpawn(VARKA_BACKUP_SHOOTER, npc, false, 60000);
 				addAttackPlayerDesire(embryo, killer);
 				embryo.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_DARE_INTERFERE_WITH_EMBRYO_SURELY_YOU_WISH_FOR_DEATH);
+			}
+			else if (ArrayUtil.contains(WIZARD_SPAWN_TRIGGER, npc.getId()) && (wizardCount < 50))
+			{
+				final Npc embryo = addSpawn(VARKA_BACKUP_WIZARD, npc, false, 60000);
+				addAttackPlayerDesire(embryo, killer);
+				embryo.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_DARE_INTERFERE_WITH_EMBRYO_SURELY_YOU_WISH_FOR_DEATH);
+			}
+			else if (npc.getId() == VARKA_BACKUP_SHOOTER)
+			{
+				if (shooterCount < 50)
+				{
+					qs.set("KillCount_" + VARKA_BACKUP_SHOOTER, shooterCount + 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+			else if (npc.getId() == VARKA_BACKUP_WIZARD)
+			{
+				if (wizardCount < 50)
+				{
+					qs.set("KillCount_" + VARKA_BACKUP_WIZARD, wizardCount + 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+			
+			if ((shooterCount >= 50) && (wizardCount >= 50))
+			{
+				qs.setCond(2, true);
 			}
 		}
 	}
@@ -204,8 +212,8 @@ public class Q10420_TheVarkaSilenosSupporters extends Quest
 		if ((qs != null) && qs.isCond(1))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(2);
-			npcLogList.add(new NpcLogListHolder(EMBRYO_SHOOTER, false, qs.getInt("KillCount_" + EMBRYO_SHOOTER)));
-			npcLogList.add(new NpcLogListHolder(EMBRYO_WIZARD, false, qs.getInt("KillCount_" + EMBRYO_WIZARD)));
+			npcLogList.add(new NpcLogListHolder(VARKA_BACKUP_SHOOTER, false, qs.getInt("KillCount_" + VARKA_BACKUP_SHOOTER)));
+			npcLogList.add(new NpcLogListHolder(VARKA_BACKUP_WIZARD, false, qs.getInt("KillCount_" + VARKA_BACKUP_WIZARD)));
 			return npcLogList;
 		}
 		

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the transcendence enchantment process within the Aden Lab.<br>
+ * It communicates the results of an enchantment attempt to the client.
  * @author SaltyMike
  */
 public class ExAdenLabTranscendEnchant extends ServerPacket
@@ -33,6 +35,12 @@ public class ExAdenLabTranscendEnchant extends ServerPacket
 	private final int _bossId;
 	private final byte _success;
 	
+	/**
+	 * Creates a new {@code ExAdenLabTranscendEnchant} packet.<br>
+	 * This packet handles the result of a transcendence enchantment.
+	 * @param bossID The unique identifier for the boss.
+	 * @param success The status of the enchantment attempt.
+	 */
 	public ExAdenLabTranscendEnchant(int bossID, byte success)
 	{
 		_bossId = bossID;

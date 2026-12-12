@@ -32,18 +32,34 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Player Can Create Base condition implementation.
+ * This class checks if a {@code Player} meets the requirements to create a base.<br>
+ * It validates conditions such as ownership, location, and current siege status.
  * @author Adry_85
  */
 public class ConditionPlayerCanCreateBase extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new instance of the {@code ConditionPlayerCanCreateBase} condition.<br>
+	 * This sets whether a player is allowed to create a base.
+	 * @param value The boolean state determining if creation is permitted.
+	 */
 	public ConditionPlayerCanCreateBase(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the effector is allowed to create a base.<br>
+	 * This method validates player status, clan leadership, and siege conditions.<br>
+	 * It also verifies if the player is in the correct zone.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

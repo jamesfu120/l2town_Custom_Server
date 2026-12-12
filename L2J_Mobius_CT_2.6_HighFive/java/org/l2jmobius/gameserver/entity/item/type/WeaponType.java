@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.entity.item.type;
 import org.l2jmobius.gameserver.mechanics.stats.TraitType;
 
 /**
- * Weapon Type enumerated.
+ * This enum defines the different categories of weapons available in the game.<br>
+ * It is used to identify and categorize various weapon types for mechanics and logic.
  * @author mkizub
  */
 public enum WeaponType implements ItemType
@@ -46,8 +47,9 @@ public enum WeaponType implements ItemType
 	private final TraitType _traitType;
 	
 	/**
-	 * Constructor of the WeaponType.
-	 * @param traitType
+	 * Creates a new {@code WeaponType} instance.<br>
+	 * This constructor initializes the internal mask and the associated {@code TraitType}.
+	 * @param traitType The {@code TraitType} assigned to this weapon type.
 	 */
 	WeaponType(TraitType traitType)
 	{
@@ -56,7 +58,9 @@ public enum WeaponType implements ItemType
 	}
 	
 	/**
-	 * @return the ID of the item after applying the mask.
+	 * Returns the bitmask associated with this {@code WeaponType}.<br>
+	 * This value is used for internal logic checks.
+	 * @return The integer mask value.
 	 */
 	@Override
 	public int mask()
@@ -65,13 +69,20 @@ public enum WeaponType implements ItemType
 	}
 	
 	/**
-	 * @return TraitType the type of the WeaponType
+	 * Retrieves the {@code TraitType} associated with this weapon type.<br>
+	 * This value determines how the item interacts with specific game mechanics.
+	 * @return The {@code TraitType} of this weapon.
 	 */
 	public TraitType getTraitType()
 	{
 		return _traitType;
 	}
 	
+	/**
+	 * Checks if the weapon type is considered a ranged weapon.<br>
+	 * It returns {@code true} for bows and crossbows.
+	 * @return {@code true} if it is a ranged weapon, {@code false} otherwise.
+	 */
 	public boolean isRanged()
 	{
 		return (this == BOW) || (this == CROSSBOW);

@@ -79,6 +79,11 @@ public class Q10306_TheCorruptedLeader extends Quest
 			}
 			case "32896-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

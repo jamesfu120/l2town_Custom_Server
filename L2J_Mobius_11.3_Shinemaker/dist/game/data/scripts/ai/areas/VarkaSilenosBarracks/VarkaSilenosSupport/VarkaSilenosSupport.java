@@ -29,8 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Varka Silenos Support AI.<br>
- * Original Jython script by Emperorc and Kerberos.
+ * This class handles the artificial intelligence for the {@code VarkaSilenosSupport} NPC.<br>
+ * It manages support behaviors and logic originally derived from a Jython script.
  * @author Nyaran
  */
 public class VarkaSilenosSupport extends Script
@@ -91,6 +91,11 @@ public class VarkaSilenosSupport extends Script
 		BUFF.put(8, new BuffsData(4357, 6)); // Haste: Requires 6 Nepenthese Seeds
 	}
 	
+	/**
+	 * Private constructor for the {@code VarkaSilenosSupport} class.<br>
+	 * This constructor initializes the NPC IDs and talk requirements.<br>
+	 * It is not intended to be called from outside this class.
+	 */
 	private VarkaSilenosSupport()
 	{
 		addFirstTalkId(ASHAS, NARAN, UDAN, DIYABU, HAGOS, SHIKON, TERANU);
@@ -98,6 +103,14 @@ public class VarkaSilenosSupport extends Script
 		addStartNpc(HAGOS, TERANU);
 	}
 	
+	/**
+	 * Determines the current alliance level of a player.<br>
+	 * This method checks for specific quest items in the inventory.<br>
+	 * It returns a negative value based on the highest mark found.<br>
+	 * If no marks are found, it returns 0.
+	 * @param player The {@code Player} to check.
+	 * @return An {@code int} representing the alliance level.
+	 */
 	private int getAllianceLevel(Player player)
 	{
 		for (int i = 0; i < VARKA_MARKS.length; i++)
@@ -111,6 +124,14 @@ public class VarkaSilenosSupport extends Script
 		return 0;
 	}
 	
+	/**
+	 * Handles specific events triggered by the NPC.<br>
+	 * It processes buff requests and teleport actions based on player data.
+	 * @param event The name or ID of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string containing HTML text if a condition is not met, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -143,6 +164,14 @@ public class VarkaSilenosSupport extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and an NPC.<br>
+	 * This method determines which HTML dialogue file to display based on the player's alliance level.<br>
+	 * It checks the unique ID of the {@code Npc} to select the correct response.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The filename of the HTML text to be displayed to the player.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -238,6 +267,11 @@ public class VarkaSilenosSupport extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It initializes a new instance of {@code VarkaSilenosSupport}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new VarkaSilenosSupport();

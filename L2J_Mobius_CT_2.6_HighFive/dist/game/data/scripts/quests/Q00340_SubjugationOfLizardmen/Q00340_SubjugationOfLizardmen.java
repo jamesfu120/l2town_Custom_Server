@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00340_SubjugationOfLizardmen;
 
@@ -26,7 +30,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Subjugation Of Lizardmen (340)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00340_SubjugationOfLizardmen extends Quest
 {
@@ -77,7 +81,7 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30385-03.htm":
+			case "guard_weisz_q0340_03.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -87,13 +91,13 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 				}
 				break;
 			}
-			case "30385-04.html":
-			case "30385-08.html":
+			case "guard_weisz_q0340_04.html":
+			case "guard_weisz_q0340_08.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30385-07.html":
+			case "guard_weisz_q0340_07.html":
 			{
 				takeItems(player, TRADE_CARGO, -1);
 				qs.setMemoState(2);
@@ -101,7 +105,7 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30385-09.html":
+			case "guard_weisz_q0340_09.html":
 			{
 				if (getQuestItemsCount(player, TRADE_CARGO) >= 30)
 				{
@@ -112,7 +116,7 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 				}
 				break;
 			}
-			case "30385-10.html":
+			case "guard_weisz_q0340_10.html":
 			{
 				if (getQuestItemsCount(player, TRADE_CARGO) >= 30)
 				{
@@ -123,21 +127,21 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 				}
 				break;
 			}
-			case "30037-02.html":
+			case "levian_q0340_02.html":
 			{
 				qs.setMemoState(5);
 				qs.setCond(5, true);
 				htmltext = event;
 				break;
 			}
-			case "30375-02.html":
+			case "priest_adonius_q0340_02.html":
 			{
 				qs.setMemoState(3);
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
-			case "30989-02.html":
+			case "chest_of_bifrons_q0340_02.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -148,9 +152,130 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 				}
 				else
 				{
-					htmltext = "30989-03.html";
+					htmltext = "chest_of_bifrons_q0340_03.html";
 				}
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		final int memoState = qs.getMemoState();
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			if (npc.getId() == GUARD_WEISZ)
+			{
+				htmltext = (player.getLevel() >= MIN_LEVEL) ? "guard_weisz_q0340_02.htm" : "guard_weisz_q0340_01.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case GUARD_WEISZ:
+				{
+					if (memoState == 1)
+					{
+						if (getQuestItemsCount(player, TRADE_CARGO) < 30)
+						{
+							htmltext = "guard_weisz_q0340_05.html";
+						}
+						else
+						{
+							htmltext = "guard_weisz_q0340_06.html";
+						}
+					}
+					else if (memoState == 2)
+					{
+						htmltext = "guard_weisz_q0340_11.html";
+					}
+					else if ((memoState >= 3) && (memoState < 7))
+					{
+						htmltext = "guard_weisz_q0340_12.html";
+					}
+					else if (memoState == 7)
+					{
+						giveAdena(player, 14700, true);
+						qs.exitQuest(false, true);
+						htmltext = "guard_weisz_q0340_13.html";
+					}
+					break;
+				}
+				case HIGH_PRIESTESS_LEVIAN:
+				{
+					if (memoState == 4)
+					{
+						htmltext = "levian_q0340_01.html";
+					}
+					else if (memoState == 5)
+					{
+						htmltext = "levian_q0340_03.html";
+					}
+					else if (memoState == 6)
+					{
+						takeItems(player, SINISTER_TOTEM, -1);
+						qs.setMemoState(7);
+						qs.setCond(7, true);
+						htmltext = "levian_q0340_04.html";
+					}
+					else if (memoState == 7)
+					{
+						htmltext = "levian_q0340_05.html";
+					}
+					break;
+				}
+				case PRIEST_ADONIUS:
+				{
+					if (memoState == 2)
+					{
+						htmltext = "priest_adonius_q0340_01.html";
+					}
+					else if (memoState == 3)
+					{
+						if (hasQuestItems(player, AGNESS_HOLY_SYMBOL, AGNESS_ROSARY))
+						{
+							takeItems(player, AGNESS_HOLY_SYMBOL, -1);
+							takeItems(player, AGNESS_ROSARY, -1);
+							qs.setMemoState(4);
+							qs.setCond(4, true);
+							htmltext = "priest_adonius_q0340_04.html";
+						}
+						else
+						{
+							htmltext = "priest_adonius_q0340_03.html";
+						}
+					}
+					else if (memoState == 4)
+					{
+						htmltext = "priest_adonius_q0340_05.html";
+					}
+					else if (memoState >= 5)
+					{
+						htmltext = "priest_adonius_q0340_06.html";
+					}
+					break;
+				}
+				case CHEST_OF_BIFRONS:
+				{
+					if (memoState == 5)
+					{
+						htmltext = "chest_of_bifrons_q0340_01.html";
+					}
+					break;
+				}
+			}
+		}
+		else if (qs.isCompleted())
+		{
+			if (npc.getId() == GUARD_WEISZ)
+			{
+				htmltext = getAlreadyCompletedMsg(player);
 			}
 		}
 		
@@ -191,7 +316,7 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 							giveItems(killer, AGNESS_HOLY_SYMBOL, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
-						else if (hasQuestItems(killer, AGNESS_HOLY_SYMBOL) && !hasQuestItems(killer, AGNESS_ROSARY) && (getRandom(100) <= 18))
+						else if (hasQuestItems(killer, AGNESS_HOLY_SYMBOL) && !hasQuestItems(killer, AGNESS_ROSARY) && (getRandom(100) <= 19))
 						{
 							giveItems(killer, AGNESS_ROSARY, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
@@ -224,126 +349,5 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		final int memoState = qs.getMemoState();
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			if (npc.getId() == GUARD_WEISZ)
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30385-02.htm" : "30385-01.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case GUARD_WEISZ:
-				{
-					if (memoState == 1)
-					{
-						if (getQuestItemsCount(player, TRADE_CARGO) < 30)
-						{
-							htmltext = "30385-05.html";
-						}
-						else
-						{
-							htmltext = "30385-06.html";
-						}
-					}
-					else if (memoState == 2)
-					{
-						htmltext = "30385-11.html";
-					}
-					else if ((memoState >= 3) && (memoState < 7))
-					{
-						htmltext = "30385-12.html";
-					}
-					else if (memoState == 7)
-					{
-						giveAdena(player, 14700, true);
-						qs.exitQuest(false, true);
-						htmltext = "30385-13.html";
-					}
-					break;
-				}
-				case HIGH_PRIESTESS_LEVIAN:
-				{
-					if (memoState == 4)
-					{
-						htmltext = "30037-01.html";
-					}
-					else if (memoState == 5)
-					{
-						htmltext = "30037-03.html";
-					}
-					else if (memoState == 6)
-					{
-						takeItems(player, SINISTER_TOTEM, 1);
-						qs.setMemoState(7);
-						qs.setCond(7, true);
-						htmltext = "30037-04.html";
-					}
-					else if (memoState == 7)
-					{
-						htmltext = "30037-05.html";
-					}
-					break;
-				}
-				case PRIEST_ADONIUS:
-				{
-					if (memoState == 2)
-					{
-						htmltext = "30375-01.html";
-					}
-					else if (memoState == 3)
-					{
-						if (hasQuestItems(player, AGNESS_HOLY_SYMBOL, AGNESS_ROSARY))
-						{
-							takeItems(player, AGNESS_HOLY_SYMBOL, 1);
-							takeItems(player, AGNESS_ROSARY, 1);
-							qs.setMemoState(4);
-							qs.setCond(4, true);
-							htmltext = "30375-04.html";
-						}
-						else
-						{
-							htmltext = "30375-03.html";
-						}
-					}
-					else if (memoState == 4)
-					{
-						htmltext = "30375-05.html";
-					}
-					else if (memoState >= 5)
-					{
-						htmltext = "30375-06.html";
-					}
-					break;
-				}
-				case CHEST_OF_BIFRONS:
-				{
-					if (memoState == 5)
-					{
-						htmltext = "30989-01.html";
-					}
-					break;
-				}
-			}
-		}
-		else if (qs.isCompleted())
-		{
-			if (npc.getId() == GUARD_WEISZ)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
-		}
-		
-		return htmltext;
 	}
 }

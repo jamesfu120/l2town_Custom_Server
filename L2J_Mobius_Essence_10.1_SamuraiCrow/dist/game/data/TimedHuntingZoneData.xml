@@ -7,7 +7,7 @@
 		<maxAddedTime>50400</maxAddedTime> <!-- 14 hours -->
 		<remainRefillTime>43200</remainRefillTime> <!-- 12 hours -->
 		<refillTimeMax>43200</refillTimeMax>
-		<entryFee>10000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>76</minLevel>
 		<maxLevel>999</maxLevel>
 	</zone>
@@ -18,7 +18,7 @@
 		<maxAddedTime>72000</maxAddedTime> <!-- 20 hours -->
 		<remainRefillTime>46800</remainRefillTime> <!-- 13 hours -->
 		<refillTimeMax>46800</refillTimeMax>
-		<entryFee>200000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>76</minLevel>
 		<maxLevel>999</maxLevel>
 		<weekly>true</weekly>
@@ -31,7 +31,7 @@
 		<maxAddedTime>10800</maxAddedTime> <!-- 3 hours -->
 		<remainRefillTime>7200</remainRefillTime> <!-- 2 hours -->
 		<refillTimeMax>7200</refillTimeMax>
-		<entryFee>10000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>70</minLevel>
 		<maxLevel>999</maxLevel>
 	</zone>
@@ -42,7 +42,7 @@
 		<maxAddedTime>64800</maxAddedTime> <!-- 18 hours -->
 		<remainRefillTime>46800</remainRefillTime> <!-- 13 hours -->
 		<refillTimeMax>46800</refillTimeMax>
-		<entryFee>1000000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>80</minLevel>
 		<maxLevel>999</maxLevel>
 		<weekly>true</weekly>
@@ -55,7 +55,7 @@
 		<maxAddedTime>64800</maxAddedTime> <!-- 18 hours -->
 		<remainRefillTime>46800</remainRefillTime> <!-- 13 hours -->
 		<refillTimeMax>46800</refillTimeMax>
-		<entryFee>1000000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>85</minLevel>
 		<maxLevel>999</maxLevel>
 		<weekly>true</weekly>
@@ -67,7 +67,7 @@
 		<maxAddedTime>10800</maxAddedTime> <!-- 3 hours -->
 		<remainRefillTime>7200</remainRefillTime> <!-- 2 hours -->
 		<refillTimeMax>7200</refillTimeMax>
-		<entryFee>10000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>55</minLevel>
 		<maxLevel>999</maxLevel>
 		<useWorldPrefix>true</useWorldPrefix>
@@ -79,7 +79,7 @@
 		<maxAddedTime>604800</maxAddedTime> <!-- 168 hours -->
 		<remainRefillTime>554400</remainRefillTime> <!-- 154 hours -->
 		<refillTimeMax>554400</refillTimeMax>
-		<entryFee>50000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>80</minLevel>
 		<maxLevel>999</maxLevel>
 		<weekly>true</weekly>
@@ -92,7 +92,7 @@
 		<maxAddedTime>360000</maxAddedTime> <!-- 100 hours -->
 		<remainRefillTime>43200</remainRefillTime>
 		<refillTimeMax>3600</refillTimeMax>
-		<entryFee>10000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>85</minLevel>
 		<maxLevel>999</maxLevel>
 		<instanceId>1020</instanceId>
@@ -108,7 +108,7 @@
 		<maxAddedTime>360000</maxAddedTime> <!-- 100 hours -->
 		<remainRefillTime>43200</remainRefillTime>
 		<refillTimeMax>3600</refillTimeMax>
-		<entryFee>10000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>85</minLevel>
 		<maxLevel>999</maxLevel>
 		<instanceId>1021</instanceId>
@@ -125,7 +125,7 @@
 		<maxAddedTime>360000</maxAddedTime> <!-- 100 hours -->
 		<remainRefillTime>43200</remainRefillTime>
 		<refillTimeMax>3600</refillTimeMax>
-		<entryFee>10000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>90</minLevel>
 		<maxLevel>999</maxLevel>
 		<weekly>true</weekly>
@@ -138,7 +138,7 @@
 		<maxAddedTime>10800</maxAddedTime> <!-- 3 hours -->
 		<remainRefillTime>7200</remainRefillTime> <!-- 2 hours -->
 		<refillTimeMax>7200</refillTimeMax>
-		<entryFee>10000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>60</minLevel>
 		<maxLevel>999</maxLevel>
 	</zone>
@@ -149,7 +149,7 @@
 		<maxAddedTime>10800</maxAddedTime> <!-- 3 hours -->
 		<remainRefillTime>7200</remainRefillTime> <!-- 2 hours -->
 		<refillTimeMax>7200</refillTimeMax>
-		<entryFee>10000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>55</minLevel>
 		<maxLevel>999</maxLevel>
 		<soloInstance>false</soloInstance>
@@ -162,7 +162,7 @@
 		<maxAddedTime>565200</maxAddedTime> <!-- 157 hours -->
 		<remainRefillTime>540000</remainRefillTime> <!-- 150 hours -->
 		<refillTimeMax>540000</refillTimeMax> <!-- 150 hours -->
-		<entryFee>50000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>90</minLevel>
 		<maxLevel>999</maxLevel>
 		<instanceId>1032</instanceId>
@@ -174,7 +174,7 @@
 		<initialTime>3600</initialTime> <!-- 1 hour -->
 		<resetDelay>86400</resetDelay> <!-- 1 day -->
 		<maxAddedTime>0</maxAddedTime>
-		<entryFee>100000</entryFee>
+		<entryFee>0</entryFee>
 		<minLevel>76</minLevel>
 		<maxLevel>999</maxLevel>
 		<instanceId>228</instanceId>
@@ -184,9 +184,24 @@
 		<initialTime>3600</initialTime> <!-- 1 hour -->
 		<resetDelay>86400</resetDelay> <!-- 1 day -->
 		<maxAddedTime>0</maxAddedTime>
-		<entryFee>100000</entryFee>
-		<minLevel>40</minLevel>
+		<entryFee>0</entryFee>
+		<minLevel>75</minLevel>
 		<maxLevel>999</maxLevel>
 		<instanceId>229</instanceId>
+	</zone>
+	<zone id="119" name="Mafia's Secret Hideout">
+		<enterLocation>180353,-146950,-15328</enterLocation>
+		<exitLocation>82604,148281,-3472</exitLocation>
+		<initialTime>3600</initialTime>
+		<resetDelay>86400</resetDelay>
+		<maxAddedTime>36000</maxAddedTime>
+		<remainRefillTime>3600</remainRefillTime>
+		<refillTimeMax>3600</refillTimeMax>
+		<entryFee>0</entryFee>
+		<minLevel>76</minLevel>
+		<maxLevel>99</maxLevel>
+		<instanceId>2039</instanceId>
+		<startTime>21:00</startTime>
+		<endTime>21:30</endTime>
 	</zone>
 </list>

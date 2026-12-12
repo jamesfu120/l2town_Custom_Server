@@ -29,16 +29,15 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * TODO: System messages:<br>
- * ADD: 3223: The previous name is being registered. Please try again later.<br>
- * DEL 3219: $s1 was successfully deleted from your Contact List.<br>
- * DEL 3217: The name is not currently registered.
+ * Manages the collection of contacts for a {@code Player}.<br>
+ * It handles adding, removing, and retrieving players from the user's contact list.<br>
+ * This class interacts with the database to persist contact information.
  * @author UnAfraid, mrTJO, JankisLT
  */
 public class ContactList
@@ -52,12 +51,23 @@ public class ContactList
 	private static final String QUERY_REMOVE = "DELETE FROM character_contacts WHERE charId = ? and contactId = ?";
 	private static final String QUERY_LOAD = "SELECT contactId FROM character_contacts WHERE charId = ?";
 	
+	/**
+	 * Creates a new {@code ContactList} for a specific player.<br>
+	 * This constructor initializes the list and loads existing data from the database.
+	 * @param player The {@code Player} object associated with this contact list.
+	 */
 	public ContactList(Player player)
 	{
 		_player = player;
 		restore();
 	}
 	
+	/**
+	 * Reloads the contact list from the database.<br>
+	 * This method clears the current {@code _contacts} set.<br>
+	 * It then fetches all valid contacts for the associated {@code Player}.<br>
+	 * Any errors during the database operation are logged as a warning.
+	 */
 	public void restore()
 	{
 		_contacts.clear();
@@ -65,7 +75,8 @@ public class ContactList
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement(QUERY_LOAD))
 		{
-			statement.setInt(1, _player.getObjectId());
+			final int objectId = _player.getObjectId();
+			statement.setInt(1, objectId);
 			try (ResultSet rset = statement.executeQuery())
 			{
 				int contactId;
@@ -73,8 +84,8 @@ public class ContactList
 				while (rset.next())
 				{
 					contactId = rset.getInt(1);
-					contactName = CharInfoTable.getInstance().getNameById(contactId);
-					if ((contactName == null) || contactName.equals(_player.getName()) || (contactId == _player.getObjectId()))
+					contactName = PlayerInfoTable.getInstance().getNameById(contactId);
+					if ((contactName == null) || contactName.equals(_player.getName()) || (contactId == objectId))
 					{
 						continue;
 					}
@@ -89,6 +100,13 @@ public class ContactList
 		}
 	}
 	
+	/**
+	 * Adds a new name to the player's contact list.<br>
+	 * This method checks if the name is valid and not already present.<br>
+	 * It also verifies that the list does not exceed the maximum size of 100.
+	 * @param name The name of the contact to add.
+	 * @return {@code true} if the name was added successfully, or {@code false} otherwise.
+	 */
 	public boolean add(String name)
 	{
 		if (_contacts.contains(name))
@@ -97,8 +115,9 @@ public class ContactList
 			return false;
 		}
 		
+		final String playerName = _player.getName();
 		// Names are found case-insensitively, so a case-sensitive self check let a player add themselves.
-		if (_player.getName().equalsIgnoreCase(name))
+		if (playerName.equalsIgnoreCase(name))
 		{
 			_player.sendPacket(SystemMessageId.YOU_CANNOT_ADD_YOUR_OWN_NAME);
 			return false;
@@ -110,7 +129,7 @@ public class ContactList
 			return false;
 		}
 		
-		final int contactId = CharInfoTable.getInstance().getIdByName(name);
+		final int contactId = PlayerInfoTable.getInstance().getIdByName(name);
 		SystemMessage sm;
 		if (contactId < 1)
 		{
@@ -137,7 +156,7 @@ public class ContactList
 			statement.execute();
 			
 			// Keep the stored spelling; the typed one only matched until the list was reloaded on login.
-			final String contactName = CharInfoTable.getInstance().getNameById(contactId);
+			final String contactName = PlayerInfoTable.getInstance().getNameById(contactId);
 			_contacts.add(contactName != null ? contactName : name);
 			
 			sm = new SystemMessage(SystemMessageId.S1_WAS_SUCCESSFULLY_ADDED_TO_YOUR_CONTACT_LIST);
@@ -146,13 +165,19 @@ public class ContactList
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, "Error found in " + _player.getName() + "'s ContactsList: " + e.getMessage(), e);
+			LOGGER.log(Level.WARNING, "Error found in " + playerName + "'s ContactsList: " + e.getMessage(), e);
 			return false;
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Removes a contact from the player's list.<br>
+	 * This method deletes the entry from the database and updates the local set.<br>
+	 * If the name is not found, it sends a system message to the {@code Player}.
+	 * @param name The name of the contact to remove.
+	 */
 	public void remove(String name)
 	{
 		// The client may still list the name as it was typed, while the stored entry has the real spelling.
@@ -172,7 +197,7 @@ public class ContactList
 			return;
 		}
 		
-		final int contactId = CharInfoTable.getInstance().getIdByName(name);
+		final int contactId = PlayerInfoTable.getInstance().getIdByName(name);
 		if (contactId < 1)
 		{
 			// TODO: Message?
@@ -198,6 +223,11 @@ public class ContactList
 		}
 	}
 	
+	/**
+	 * Retrieves all contacts for the current player.<br>
+	 * This method returns a {@code Set} of contact names.
+	 * @return A {@code Set<String>} containing all registered contacts.
+	 */
 	public Set<String> getAllContacts()
 	{
 		return _contacts;

@@ -310,7 +310,7 @@
 		<hitTime>6000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>
-			<value level="1">14</value>
+			<value level="1">12</value>
 			<value level="2">14</value>
 			<value level="3">14</value>
 			<value level="4">14</value>
@@ -340,10 +340,21 @@
 			<value level="4">132</value>
 			<value level="5">136</value>
 			<value level="6">140</value>
-			<value level="7">143</value>
-			<value level="8">146</value>
-			<value level="9">149</value>
+			<value level="7">144</value>
+			<value level="8">147</value>
+			<value level="9">150</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">29</value>
+			<value level="2">32</value>
+			<value level="3">32</value>
+			<value level="4">33</value>
+			<value level="5">34</value>
+			<value level="6">35</value>
+			<value level="7">35</value>
+			<value level="8">36</value>
+			<value level="9">36</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -373,7 +384,7 @@
 		<hitTime>6000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>
-			<value level="1">14</value>
+			<value level="1">12</value>
 			<value level="2">14</value>
 			<value level="3">14</value>
 			<value level="4">14</value>
@@ -403,10 +414,21 @@
 			<value level="4">132</value>
 			<value level="5">136</value>
 			<value level="6">140</value>
-			<value level="7">143</value>
-			<value level="8">146</value>
-			<value level="9">149</value>
+			<value level="7">144</value>
+			<value level="8">147</value>
+			<value level="9">150</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">29</value>
+			<value level="2">32</value>
+			<value level="3">32</value>
+			<value level="4">33</value>
+			<value level="5">34</value>
+			<value level="6">35</value>
+			<value level="7">35</value>
+			<value level="8">36</value>
+			<value level="9">36</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -438,7 +460,7 @@
 		<inheritPercent>1.00</inheritPercent>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>
-			<value level="1">14</value>
+			<value level="1">12</value>
 			<value level="2">14</value>
 			<value level="3">14</value>
 			<value level="4">14</value>
@@ -468,10 +490,21 @@
 			<value level="4">132</value>
 			<value level="5">136</value>
 			<value level="6">140</value>
-			<value level="7">143</value>
-			<value level="8">146</value>
-			<value level="9">149</value>
+			<value level="7">144</value>
+			<value level="8">147</value>
+			<value level="9">150</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">29</value>
+			<value level="2">32</value>
+			<value level="3">32</value>
+			<value level="4">33</value>
+			<value level="5">34</value>
+			<value level="6">35</value>
+			<value level="7">35</value>
+			<value level="8">36</value>
+			<value level="9">36</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -533,12 +566,12 @@
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>100</itemConsumeCount>
+		<itemConsumeCount>50</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>70</mpConsume>
-		<mpInitialConsume>17</mpInitialConsume>
+		<mpConsume>69</mpConsume>
+		<mpInitialConsume>18</mpInitialConsume>
 		<reuseDelay>3600000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -557,39 +590,55 @@
 		<!-- Level 3: If the character takes damage while the effect is active,. there is a certain chance to remove a debuff from them. Debuff Resistance +10%. Anomaly Resistance +10% -->
 		<icon>icon.skill1411_a</icon>
 		<operateType>A2</operateType>
-		<targetType>TARGET</targetType>
-		<abnormalLevel>3</abnormalLevel>
-		<abnormalTime>
-			<value level="1">5</value>
-			<value level="2">10</value>
-			<value level="3">15</value>
-		</abnormalTime>
+		<targetType>SELF</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
 		<abnormalType>ABNORMAL_INVINCIBILITY</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>400</castRange>
-		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<itemConsumeCount>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">51</value>
 			<value level="2">60</value>
 			<value level="3">69</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">59</value>
-			<value level="2">66</value>
-			<value level="3">73</value>
-		</mpConsume>
 		<reuseDelay>150000</reuseDelay>
-		<conditions>
-			<condition name="TargetMyParty">
-				<includeMe>true</includeMe>
-			</condition>
-		</conditions>
 		<effects>
-			<effect name="DebuffBlock" />
+			<effect name="ResistAbnormalByCategory">
+				<amount>
+					<value level="1">-3</value>
+					<value level="2">-5</value>
+					<value level="3">-10</value>
+				</amount>
+				<slot>DEBUFF</slot>
+			</effect>
+			<effect name="DefenceTrait">
+				<ANOMALY>
+					<value level="1">3</value>
+					<value level="2">5</value>
+					<value level="3">10</value>
+				</ANOMALY>
+			</effect>
+			<effect name="TriggerSkillByDamageReceived">
+				<attackerType>Creature</attackerType>
+				<skillId>87027</skillId> <!-- Mystic Resilience -->
+				<skillLevel>1</skillLevel>
+				<minDamage>1</minDamage>
+				<chance>10</chance> <!-- Unconfirmed: "a certain chance" in the notes and client, no value anywhere -->
+				<targetType>SELF</targetType>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="1412" toLevel="1" name="Spell Turning">
@@ -639,9 +688,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">30</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -659,11 +708,14 @@
 		<affectLimit>50-100</affectLimit>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
-		<affectScope>PARTY_PLEDGE</affectScope>
+		<affectScope>PARTY_PLEDGE_ALLY</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">6</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -671,8 +723,13 @@
 			<value level="2">82</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">58</value>
+			<value level="1">57</value>
+			<value level="2">74</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">20</value>
+		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MaxCp">
@@ -804,8 +861,6 @@
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>6</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
 		<mpConsume>100</mpConsume>
@@ -858,14 +913,14 @@
 		<mpConsume>
 			<value level="1">43</value>
 			<value level="2">46</value>
-			<value level="3">50</value>
+			<value level="3">49</value>
 			<value level="4">52</value>
 			<value level="5">55</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">11</value>
 			<value level="2">12</value>
-			<value level="3">12</value>
+			<value level="3">13</value>
 			<value level="4">13</value>
 			<value level="5">14</value>
 		</mpInitialConsume>
@@ -949,7 +1004,7 @@
 		<itemConsumeId>8876</itemConsumeId> <!-- Magic Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpConsume>0</mpConsume>
 		<mpInitialConsume>36</mpInitialConsume>
 		<mpPerChanneling>80</mpPerChanneling>
 		<reuseDelay>1800000</reuseDelay>
@@ -983,7 +1038,7 @@
 		<itemConsumeId>8876</itemConsumeId> <!-- Magic Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpConsume>0</mpConsume>
 		<mpInitialConsume>36</mpInitialConsume>
 		<mpPerChanneling>80</mpPerChanneling>
 		<reuseDelay>1800000</reuseDelay>
@@ -1017,7 +1072,7 @@
 		<itemConsumeId>8876</itemConsumeId> <!-- Magic Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpConsume>0</mpConsume>
 		<mpInitialConsume>36</mpInitialConsume>
 		<mpPerChanneling>80</mpPerChanneling>
 		<reuseDelay>1800000</reuseDelay>
@@ -1093,7 +1148,7 @@
 		<itemConsumeId>8876</itemConsumeId> <!-- Magic Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpConsume>0</mpConsume>
 		<mpInitialConsume>36</mpInitialConsume>
 		<mpPerChanneling>80</mpPerChanneling>
 		<reuseDelay>1800000</reuseDelay>
@@ -1119,7 +1174,7 @@
 		<itemConsumeId>8876</itemConsumeId> <!-- Magic Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>0</mpConsume>
 		<mpInitialConsume>70</mpInitialConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
@@ -1158,7 +1213,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>140</mpConsume>
 		<mpInitialConsume>70</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
@@ -1186,8 +1241,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>3600000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1219,7 +1274,7 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>37</mpConsume>
 		<mpInitialConsume>36</mpInitialConsume>
 		<removedOnAnyActionExceptMove>true</removedOnAnyActionExceptMove>
 		<reuseDelay>1800000</reuseDelay>
@@ -1300,12 +1355,12 @@
 		<effectPoint>467</effectPoint>
 		<hitTime>15000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>500</itemConsumeCount>
+		<itemConsumeCount>50</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>306</mpConsume>
-		<mpInitialConsume>77</mpInitialConsume>
+		<mpConsume>295</mpConsume>
+		<mpInitialConsume>88</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions msgId="113" addName="1">
@@ -1347,14 +1402,14 @@
 			<value level="5">72</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">22</value>
+			<value level="1">21</value>
 			<value level="2">22</value>
 			<value level="3">24</value>
 			<value level="4">26</value>
 			<value level="5">27</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">5</value>
+			<value level="1">6</value>
 			<value level="2">6</value>
 			<value level="3">6</value>
 			<value level="4">7</value>
@@ -1367,13 +1422,13 @@
 			<effect name="BlockActions" />
 			<effect name="ManaHealOverTime">
 				<power>
-					<value level="1">27</value>
-					<value level="2">30</value>
-					<value level="3">34</value>
-					<value level="4">37</value>
-					<value level="5">42</value>
+					<value level="1">54</value>
+					<value level="2">60</value>
+					<value level="3">68</value>
+					<value level="4">74</value>
+					<value level="5">84</value>
 				</power>
-				<ticks>5</ticks>
+				<ticks>1</ticks>
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>-90</amount>
@@ -2207,9 +2262,14 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">40</value>
-			<value level="2">48</value>
-			<value level="3">56</value>
+			<value level="2">45</value>
+			<value level="3">50</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">15</value>
+			<value level="3">20</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
@@ -2625,18 +2685,31 @@
 			<value level="11">91</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">24</value>
-			<value level="2">28</value>
-			<value level="3">32</value>
-			<value level="4">36</value>
-			<value level="5">40</value>
-			<value level="6">44</value>
-			<value level="7">48</value>
-			<value level="8">52</value>
-			<value level="9">56</value>
-			<value level="10">60</value>
-			<value level="11">68</value>
+			<value level="1">20</value>
+			<value level="2">23</value>
+			<value level="3">25</value>
+			<value level="4">28</value>
+			<value level="5">30</value>
+			<value level="6">32</value>
+			<value level="7">34</value>
+			<value level="8">36</value>
+			<value level="9">38</value>
+			<value level="10">40</value>
+			<value level="11">45</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">12</value>
+			<value level="3">15</value>
+			<value level="4">17</value>
+			<value level="5">20</value>
+			<value level="6">23</value>
+			<value level="7">26</value>
+			<value level="8">29</value>
+			<value level="9">32</value>
+			<value level="10">35</value>
+			<value level="11">40</value>
+		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<trait>ANOMALY</trait>
 		<effects>
@@ -2691,18 +2764,31 @@
 			<value level="11">91</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">24</value>
-			<value level="2">28</value>
-			<value level="3">32</value>
-			<value level="4">36</value>
-			<value level="5">40</value>
-			<value level="6">44</value>
-			<value level="7">48</value>
-			<value level="8">52</value>
-			<value level="9">56</value>
-			<value level="10">60</value>
-			<value level="11">68</value>
+			<value level="1">20</value>
+			<value level="2">23</value>
+			<value level="3">25</value>
+			<value level="4">28</value>
+			<value level="5">30</value>
+			<value level="6">32</value>
+			<value level="7">34</value>
+			<value level="8">36</value>
+			<value level="9">38</value>
+			<value level="10">40</value>
+			<value level="11">45</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">12</value>
+			<value level="3">15</value>
+			<value level="4">17</value>
+			<value level="5">20</value>
+			<value level="6">23</value>
+			<value level="7">26</value>
+			<value level="8">29</value>
+			<value level="9">32</value>
+			<value level="10">35</value>
+			<value level="11">40</value>
+		</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<trait>SILENCE</trait>
 		<effects>
@@ -2824,11 +2910,11 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">94</value>
-			<value level="2">107</value>
+			<value level="2">102</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">24</value>
-			<value level="2">27</value>
+			<value level="2">32</value>
 		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<conditions>
@@ -2907,11 +2993,11 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">94</value>
-			<value level="2">107</value>
+			<value level="2">102</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">24</value>
-			<value level="2">27</value>
+			<value level="2">32</value>
 		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<conditions>
@@ -3022,11 +3108,11 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">94</value>
-			<value level="2">107</value>
+			<value level="2">102</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">24</value>
-			<value level="2">27</value>
+			<value level="2">32</value>
 		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<conditions>
@@ -3151,6 +3237,11 @@
 			<value level="2">70</value>
 			<value level="3">87</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">18</value>
+			<value level="3">22</value>
+		</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="HealEffect">
@@ -3306,11 +3397,9 @@
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>6</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>100</mpConsume>
+		<mpConsume>289</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="DefenceCriticalDamage">
@@ -3351,10 +3440,15 @@
 			<value level="3">83</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">80</value>
-			<value level="2">104</value>
-			<value level="3">136</value>
+			<value level="1">90</value>
+			<value level="2">110</value>
+			<value level="3">140</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+		</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<trait>SILENCE</trait>
 		<pvpEffects>
@@ -3494,7 +3588,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpInitialConsume>72</mpInitialConsume>
+		<mpInitialConsume>145</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<trait>INFECTION</trait>
 		<effects>
@@ -3530,7 +3624,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpInitialConsume>72</mpInitialConsume>
+		<mpInitialConsume>145</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<trait>INFECTION</trait>
 		<effects>
@@ -3692,8 +3786,8 @@
 			<effect name="MagicalAttack">
 				<amount>
 					<value level="1">80</value>
-					<value level="1">120</value>
-					<value level="1">200</value>
+					<value level="2">120</value>
+					<value level="3">200</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -4321,10 +4415,10 @@
 			<value level="4">74</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">51</value>
-			<value level="2">52</value>
-			<value level="3">53</value>
-			<value level="4">54</value>
+			<value level="1">64</value>
+			<value level="2">65</value>
+			<value level="3">67</value>
+			<value level="4">68</value>
 		</mpConsume>
 		<reuseDelay>2000</reuseDelay>
 		<trait>DERANGEMENT</trait>

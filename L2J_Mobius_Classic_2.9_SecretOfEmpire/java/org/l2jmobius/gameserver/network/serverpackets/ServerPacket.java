@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
+ * This is the base class for all packets sent from the server to the client.<br>
+ * It provides the foundation for handling network communication and data serialization.
  * @author Mobius
  */
 public abstract class ServerPacket extends WritablePacket<GameClient>
@@ -116,21 +118,43 @@ public abstract class ServerPacket extends WritablePacket<GameClient>
 		Inventory.PAPERDOLL_HAIR2
 	};
 	
+	/**
+	 * Retrieves the default order of the paperdoll slots.<br>
+	 * This array defines how items are sequenced in the inventory UI.
+	 * @return an {@code int[]} containing the slot indices.
+	 */
 	protected int[] getPaperdollOrder()
 	{
 		return PAPERDOLL_ORDER;
 	}
 	
+	/**
+	 * Retrieves the order of slots for augmented paperdoll items.<br>
+	 * This array defines how augmented items are displayed on the character.
+	 * @return an {@code int[]} containing the slot indices.
+	 */
 	protected int[] getPaperdollOrderAugument()
 	{
 		return PAPERDOLL_ORDER_AUGMENT;
 	}
 	
+	/**
+	 * Retrieves the visual order of the paperdoll slots.<br>
+	 * This array defines how items are displayed on the character model.
+	 * @return an {@code int[]} containing the visual IDs in order.
+	 */
 	protected int[] getPaperdollOrderVisualId()
 	{
 		return PAPERDOLL_ORDER_VISUAL_ID;
 	}
 	
+	/**
+	 * Writes an integer to the {@code WriteBuffer} using a variable length format.<br>
+	 * If the value is smaller than {@code Short.MAX_VALUE}, it is written as a short.<br>
+	 * If the value is larger, it writes the maximum short followed by the full integer.
+	 * @param value The integer value to write.
+	 * @param buffer The buffer where the data will be stored.
+	 */
 	protected void writeOptionalInt(int value, WriteBuffer buffer)
 	{
 		if (value >= Short.MAX_VALUE)
@@ -144,6 +168,37 @@ public abstract class ServerPacket extends WritablePacket<GameClient>
 		}
 	}
 	
+	/**
+	 * Writes a {@code CharSequence} to the {@code WriteBuffer} as a field of a fixed width.<br>
+	 * Each character is written as a 2-byte {@code short} and the rest of the field is padded with null characters.<br>
+	 * The text is truncated where it would leave no room for a terminator, so the field always ends with at least one null.
+	 * @param text The {@code CharSequence} to write.
+	 * @param length The width of the field, in characters.
+	 * @param buffer The buffer where the data will be stored.
+	 */
+	protected void writeFixedString(CharSequence text, int length, WriteBuffer buffer)
+	{
+		final CharSequence value = text == null ? "" : text;
+		final int count = Math.min(value.length(), length - 1);
+		for (int i = 0; i < count; i++)
+		{
+			buffer.writeChar(value.charAt(i));
+		}
+		
+		for (int i = count; i < length; i++)
+		{
+			buffer.writeChar('\000');
+		}
+	}
+	
+	/**
+	 * Writes the packet data to the specified client.<br>
+	 * This method checks if the {@code GameClient} is active before sending.<br>
+	 * It catches any exceptions during the writing process and logs them.
+	 * @param client The {@code GameClient} receiving the packet.
+	 * @param buffer The {@code WriteBuffer} used to store the data.
+	 * @return {@code true} if the write was successful or the client is disconnected, and {@code false} if an error occurred.
+	 */
 	@Override
 	protected boolean write(GameClient client, WriteBuffer buffer)
 	{
@@ -167,6 +222,11 @@ public abstract class ServerPacket extends WritablePacket<GameClient>
 		return false;
 	}
 	
+	/**
+	 * Executes the core logic for this packet.<br>
+	 * This method is called to process the server-side actions.
+	 * @param player The {@code Player} object associated with this request.
+	 */
 	public void runImpl(Player player)
 	{
 	}

@@ -22,14 +22,14 @@ package ai.bosses.Lindvior;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.util.StatSet;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 
 /**
- * Lionel Hunter AI
+ * This class defines the artificial intelligence behavior for the {@code LindviorHerald} boss.<br>
+ * It handles the logic for how this NPC interacts with players and other entities during combat.
  * @author Gigi
  * @date 2017-07-23 - [22:54:59]
  */
@@ -41,28 +41,50 @@ public class LindviorHerald extends Script
 	// Misc
 	private static final String ROUTE_NAME = "Rune_Lionel";
 	
+	/**
+	 * Initializes a new instance of the {@code LindviorHerald} class.<br>
+	 * This constructor registers the spawn ID for the boss.
+	 */
 	public LindviorHerald()
 	{
 		addSpawnId(LIONEL_HUNTER);
 	}
 	
+	/**
+	 * Handles periodic events triggered by the timer system.<br>
+	 * This method checks for specific event types and executes corresponding logic.<br>
+	 * It can trigger NPC actions like broadcasting messages.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_SHOUT") && (npc != null))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WE_JUST_LOCATED_LINDVIOR_THOSE_WHO_ARE_WILLING_TO_FIGHT_CAN_DO_SO_AT_ANY_TIME_NOW);
-			getTimers().addTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes the NPC's timers and starts its movement path.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		getTimers().addTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
-		WalkingManager.getInstance().startMoving(npc, ROUTE_NAME);
+		startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
+		WalkingTaskManager.getInstance().startMoving(npc, ROUTE_NAME);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code LindviorHerald} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LindviorHerald();

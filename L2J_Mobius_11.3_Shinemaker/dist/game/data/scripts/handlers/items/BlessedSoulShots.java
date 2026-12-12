@@ -28,6 +28,7 @@ import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.item.Weapon;
+import org.l2jmobius.gameserver.entity.item.enums.BroochJewel;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
@@ -38,10 +39,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
+ * Handles the logic for the {@code BlessedSoulShots} item.<br>
+ * This class manages how the item interacts with players and other entities in the game world.
  * @author Mobius
  */
 public class BlessedSoulShots implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a Blessed Soul Shot item.<br>
+	 * This method checks if the user is a {@code Player} and has a valid weapon equipped.<br>
+	 * It verifies the soul shot grade, consumes the required amount of items, and charges the shot.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the soul shot was successfully charged, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -101,15 +113,16 @@ public class BlessedSoulShots implements IItemHandler
 		player.chargeShot(ShotType.BLESSED_SOULSHOTS);
 		
 		// Send message to client.
-		if (!player.getAutoSoulShot().contains(item.getId()))
+		if (!player.getAutoSoulShot().contains(itemId))
 		{
 			player.sendPacket(SystemMessageId.YOUR_SOULSHOTS_ARE_ENABLED);
 		}
 		
 		// Visual effect change if player has equipped Ruby level 3 or higher.
-		if (player.getActiveRubyJewel() != null)
+		final BroochJewel ruby = player.getActiveRubyJewel();
+		if (ruby != null)
 		{
-			player.broadcastSkillPacket(new MagicSkillUse(player, player, player.getActiveRubyJewel().getSkillId(), player.getActiveRubyJewel().getSkillLevel(), 0, 0), player);
+			player.broadcastSkillPacket(new MagicSkillUse(player, player, ruby.getSkillId(), ruby.getSkillLevel(), 0, 0), player);
 		}
 		else
 		{
@@ -119,6 +132,15 @@ public class BlessedSoulShots implements IItemHandler
 		return true;
 	}
 	
+	/**
+	 * Checks if a {@code Playable} can use the specified {@code Item} to charge soulshots.<br>
+	 * This method validates that the user is a {@code Player} with an active pet or servitor.<br>
+	 * It also verifies that there are enough items available to cover the required shot consumption.<br>
+	 * If successful, it charges the shots and broadcasts the visual effects.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The item being used for soulshots.
+	 * @return {@code true} if the item was successfully used; {@code false} otherwise.
+	 */
 	private boolean summonUseItem(Playable playable, Item item)
 	{
 		if (!playable.isPlayer())
@@ -208,9 +230,10 @@ public class BlessedSoulShots implements IItemHandler
 			pet.chargeShot(ShotType.SOULSHOTS);
 			
 			// Visual effect change if player has equipped Ruby level 3 or higher.
-			if (activeOwner.getActiveRubyJewel() != null)
+			final BroochJewel ruby = activeOwner.getActiveRubyJewel();
+			if (ruby != null)
 			{
-				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, activeOwner.getActiveRubyJewel().getSkillId(), activeOwner.getActiveRubyJewel().getSkillLevel(), 0, 0), pet);
+				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, ruby.getSkillId(), ruby.getSkillLevel(), 0, 0), pet);
 			}
 			else
 			{
@@ -226,9 +249,10 @@ public class BlessedSoulShots implements IItemHandler
 				s.chargeShot(ShotType.SOULSHOTS);
 				
 				// Visual effect change if player has equipped Ruby level 3 or higher.
-				if (activeOwner.getActiveRubyJewel() != null)
+				final BroochJewel ruby = activeOwner.getActiveRubyJewel();
+				if (ruby != null)
 				{
-					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, activeOwner.getActiveRubyJewel().getSkillId(), activeOwner.getActiveRubyJewel().getSkillLevel(), 0, 0), s);
+					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, ruby.getSkillId(), ruby.getSkillLevel(), 0, 0), s);
 				}
 				else
 				{

@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format: (ch) dSS
+ * Handles the client request to set an academy master for a pledge.<br>
+ * This packet processes the transition of leadership within the clan structure.
  * @author -Wooden-
  */
 public class RequestPledgeSetAcademyMaster extends ClientPacket
@@ -114,27 +115,29 @@ public class RequestPledgeSetAcademyMaster extends ClientPacket
 				return;
 			}
 			
+			final int objectId = sponsorMember.getObjectId();
 			if (apprentice != null)
 			{
-				apprentice.setSponsor(sponsorMember.getObjectId());
+				apprentice.setSponsor(objectId);
 			}
 			else
 			{
-				apprenticeMember.setApprenticeAndSponsor(0, sponsorMember.getObjectId());
+				apprenticeMember.setApprenticeAndSponsor(0, objectId);
 			}
 			
+			final int apprenticeObjectId = apprenticeMember.getObjectId();
 			if (sponsor != null)
 			{
-				sponsor.setApprentice(apprenticeMember.getObjectId());
+				sponsor.setApprentice(apprenticeObjectId);
 			}
 			else
 			{
-				sponsorMember.setApprenticeAndSponsor(apprenticeMember.getObjectId(), 0);
+				sponsorMember.setApprenticeAndSponsor(apprenticeObjectId, 0);
 			}
 			
 			// saving to database even if online, since both must match
-			apprenticeMember.saveApprenticeAndSponsor(0, sponsorMember.getObjectId());
-			sponsorMember.saveApprenticeAndSponsor(apprenticeMember.getObjectId(), 0);
+			apprenticeMember.saveApprenticeAndSponsor(0, objectId);
+			sponsorMember.saveApprenticeAndSponsor(apprenticeObjectId, 0);
 			sm = new SystemMessage(SystemMessageId.S2_HAS_BEEN_DESIGNATED_AS_THE_APPRENTICE_OF_CLAN_MEMBER_S1);
 		}
 		

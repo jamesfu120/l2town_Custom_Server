@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadMatchList;
 
 /**
- * Format: (ch)d d: unknown (always 0?)
+ * This packet is sent by the client to request a refresh of the Ex Olympiad match list.<br>
+ * It allows the client to update the current list of available matches.
  * @author mrTJO
  */
 public class RequestExOlympiadMatchListRefresh extends ClientPacket

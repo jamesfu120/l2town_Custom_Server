@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Wedding March (431)
+ */
 public class Q00431_WeddingMarch extends Quest
 {
 	// NPC
@@ -57,7 +60,7 @@ public class Q00431_WeddingMarch extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31042-02.htm"))
+		if (event.equals("31042-02.htm") && st.isCreated() && (player.getLevel() >= 38))
 		{
 			st.startQuest();
 		}

@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path of the Orc Shaman (416)
+ */
 public class Q00416_PathOfTheOrcShaman extends Quest
 {
 	// NPCs
@@ -108,55 +111,100 @@ public class Q00416_PathOfTheOrcShaman extends Quest
 			}
 			case "30585-06.htm":
 			{
+				if (!st.isCreated() || (player.getPlayerClass() != PlayerClass.ORC_MAGE) || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, FIRE_CHARM, 1);
 				break;
 			}
 			case "30585-11b.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, TOTEM_SPIRIT_CLAW))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, TOTEM_SPIRIT_CLAW, 1);
+				takeItems(player, TOTEM_SPIRIT_CLAW, -1);
 				giveItems(player, TATARU_LETTER, 1);
 				break;
 			}
 			case "30585-11c.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, TOTEM_SPIRIT_CLAW))
+				{
+					break;
+				}
+				
 				st.setCond(12, true);
-				takeItems(player, TOTEM_SPIRIT_CLAW, 1);
+				takeItems(player, TOTEM_SPIRIT_CLAW, -1);
 				break;
 			}
 			case "30592-03.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, HESTUI_MASK, FIERY_EGG_2))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, HESTUI_MASK, 1);
-				takeItems(player, FIERY_EGG_2, 1);
+				takeItems(player, HESTUI_MASK, -1);
+				takeItems(player, FIERY_EGG_2, -1);
 				giveItems(player, TOTEM_SPIRIT_CLAW, 1);
 				break;
 			}
 			case "30593-03.htm":
 			{
+				if (!st.isCond(8) || !hasQuestItems(player, BLOOD_CAULDRON))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
-				takeItems(player, BLOOD_CAULDRON, 1);
+				takeItems(player, BLOOD_CAULDRON, -1);
 				giveItems(player, SPIRIT_NET, 1);
 				break;
 			}
 			case "32057-02.htm":
 			{
+				if (!st.isCond(13))
+				{
+					break;
+				}
+				
 				st.setCond(14, true);
 				break;
 			}
 			case "32057-05.htm":
 			{
+				if (!st.isCond(20))
+				{
+					break;
+				}
+				
 				st.setCond(21, true);
 				break;
 			}
 			case "32090-04.htm":
 			{
+				if (!st.isCond(17))
+				{
+					break;
+				}
+				
 				st.setCond(18, true);
 				break;
 			}
 			case "30502-07.htm":
 			{
+				if (!st.isCond(21) || !hasQuestItems(player, TOTEM_SPIRIT_BLOOD))
+				{
+					break;
+				}
+				
 				takeItems(player, TOTEM_SPIRIT_BLOOD, -1);
 				giveItems(player, MASK_OF_MEDIUM, 1);
 				addExpAndSp(player, 3200, 2600);
@@ -197,10 +245,10 @@ public class Q00416_PathOfTheOrcShaman extends Quest
 						{
 							htmltext = "30585-08.htm";
 							st.setCond(3, true);
-							takeItems(player, FIERY_EGG_1, 1);
-							takeItems(player, FIRE_CHARM, 1);
-							takeItems(player, KASHA_BEAR_PELT, 1);
-							takeItems(player, KASHA_BLADE_SPIDER_HUSK, 1);
+							takeItems(player, FIERY_EGG_1, -1);
+							takeItems(player, FIRE_CHARM, -1);
+							takeItems(player, KASHA_BEAR_PELT, -1);
+							takeItems(player, KASHA_BLADE_SPIDER_HUSK, -1);
 							giveItems(player, FIERY_EGG_2, 1);
 							giveItems(player, HESTUI_MASK, 1);
 						}
@@ -248,7 +296,7 @@ public class Q00416_PathOfTheOrcShaman extends Quest
 						{
 							htmltext = "30502-01.htm";
 							st.setCond(6, true);
-							takeItems(player, TATARU_LETTER, 1);
+							takeItems(player, TATARU_LETTER, -1);
 							giveItems(player, FLAME_CHARM, 1);
 						}
 						else if (cond == 6)
@@ -259,7 +307,7 @@ public class Q00416_PathOfTheOrcShaman extends Quest
 						{
 							htmltext = "30502-03.htm";
 							st.setCond(8, true);
-							takeItems(player, FLAME_CHARM, 1);
+							takeItems(player, FLAME_CHARM, -1);
 							takeItems(player, GRIZZLY_BLOOD, 3);
 							giveItems(player, BLOOD_CAULDRON, 1);
 						}
@@ -328,7 +376,7 @@ public class Q00416_PathOfTheOrcShaman extends Quest
 						{
 							htmltext = "30593-05.htm";
 							st.setCond(11, true);
-							takeItems(player, BOUND_DURKA_SPIRIT, 1);
+							takeItems(player, BOUND_DURKA_SPIRIT, -1);
 							giveItems(player, TOTEM_SPIRIT_BLOOD, 1);
 						}
 						else if (cond == 11)
@@ -481,7 +529,7 @@ public class Q00416_PathOfTheOrcShaman extends Quest
 				{
 					st.setCond(10, true);
 					takeItems(player, DURKA_PARASITE, -1);
-					takeItems(player, SPIRIT_NET, 1);
+					takeItems(player, SPIRIT_NET, -1);
 					giveItems(player, BOUND_DURKA_SPIRIT, 1);
 				}
 				break;

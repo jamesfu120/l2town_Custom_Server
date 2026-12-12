@@ -16,6 +16,8 @@
  */
 package handlers.actions.user;
 
+import java.util.Collection;
+
 import org.l2jmobius.gameserver.data.holders.ActionDataHolder;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
@@ -23,18 +25,29 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Unsummon Servitor player action handler.
+ * Handles the player action for unsummoning a servitor.<br>
+ * This class manages the logic required to remove a {@code Summon} entity from the world.
  * @author St3eT
  */
 public class UnsummonServitor implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for unsummoning a player's servitor.<br>
+	 * It checks if the servitor is available to be deactivated.<br>
+	 * If valid, it unsummons either a specific target or all current servitors.
+	 * @param player The {@code Player} who initiated the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed Whether the {@code ctrl} key is pressed.
+	 * @param shiftPressed Whether the {@code shift} key is pressed.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
 		boolean canUnsummon = true;
 		if (player.hasServitors())
 		{
-			for (Summon s : player.getServitors().values())
+			final Collection<Summon> servitors = player.getServitors().values();
+			for (Summon s : servitors)
 			{
 				if (s.isBetrayed())
 				{
@@ -52,7 +65,7 @@ public class UnsummonServitor implements IActionUserHandler
 			
 			if (canUnsummon)
 			{
-				player.getServitors().values().forEach(s -> s.unSummon(player));
+				servitors.forEach(s -> s.unSummon(player));
 			}
 		}
 		else
@@ -61,6 +74,11 @@ public class UnsummonServitor implements IActionUserHandler
 		}
 	}
 	
+	/**
+	 * Checks if this action is related to a pet.<br>
+	 * This method returns {@code true} for the unsummon servitor action.
+	 * @return {@code true} if the action involves a pet, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isPetAction()
 	{

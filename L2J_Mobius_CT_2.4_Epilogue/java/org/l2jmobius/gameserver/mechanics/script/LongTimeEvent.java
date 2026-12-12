@@ -37,6 +37,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
@@ -60,8 +61,7 @@ import org.l2jmobius.gameserver.mechanics.events.holders.OnServerStart;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
- * Parent class for long time events.<br>
- * Maintains config reading, spawn of NPCs, adding of event's drop.
+ * Base class for long-running game events handling configuration, NPC spawning and event drops.
  * @author GKR, Mobius
  */
 public class LongTimeEvent extends Script
@@ -90,6 +90,9 @@ public class LongTimeEvent extends Script
 	// Items to destroy when event ends.
 	protected final List<Integer> _destroyItemsOnEnd = new ArrayList<>();
 	
+	// Player variables to clear when event ends, so they don't persist into the next occurrence.
+	protected final Set<String> _clearVariablesOnEnd = new HashSet<>();
+	
 	protected class NpcSpawn
 	{
 		protected final int npcId;
@@ -104,6 +107,9 @@ public class LongTimeEvent extends Script
 		}
 	}
 	
+	/**
+	 * Loads the event configuration and starts, schedules or expires the event based on its active period.
+	 */
 	public LongTimeEvent()
 	{
 		loadConfig();
@@ -119,13 +125,15 @@ public class LongTimeEvent extends Script
 			else if (_startDate.after(now))
 			{
 				final long delay = _startDate.getTime() - System.currentTimeMillis();
-				ThreadPool.schedule(new ScheduleStart(), delay);
+				ThreadPool.schedule(this::startEvent, delay);
 				LOGGER.info("Event " + _eventName + " will be started at " + _startDate);
 			}
 			else
 			{
 				// Destroy items that must exist only on event period.
 				destroyItemsOnEnd();
+				// Clear leftover player variables from a previous run of this event.
+				clearVariablesOnEnd();
 				LOGGER.info("Event " + _eventName + " has passed... Ignored ");
 			}
 		}
@@ -134,23 +142,42 @@ public class LongTimeEvent extends Script
 	}
 	
 	/**
-	 * Checks if the given date is within the event period.
-	 * @param date the date to check
-	 * @return {@code true} if the date is within range
+	 * Registers one or more player variable names to be cleared automatically when this event ends,<br>
+	 * so they don't persist into the next occurrence of the same event (e.g. months later).<br>
+	 * Call this from the event subclass constructor, before or after {@code addStartNpc}/{@code addTalkId}.
+	 * @param variableNames the variable keys set by this event via {@code player.getVariables()}.
+	 */
+	protected void addVariableToClear(String... variableNames)
+	{
+		for (String variableName : variableNames)
+		{
+			_clearVariablesOnEnd.add(variableName);
+		}
+	}
+	
+	/**
+	 * Tests whether a date falls inclusively between the event start and end dates.
+	 * @param date The date to check.
+	 * @return {@code true} if within range, {@code false} otherwise.
 	 */
 	private boolean isWithinRange(Date date)
 	{
 		return (date.equals(_startDate) || date.after(_startDate)) && (date.equals(_endDate) || date.before(_endDate));
 	}
 	
+	/**
+	 * Tests whether a date falls inclusively within the drop period.
+	 * @param date The date to check.
+	 * @return {@code true} if within the drop period, {@code false} otherwise.
+	 */
 	private boolean isWithinDropPeriod(Date date)
 	{
 		return (date.equals(_dropStartDate) || date.after(_dropStartDate)) && (date.equals(_dropEndDate) || date.before(_dropEndDate));
 	}
 	
 	/**
-	 * Checks if the event period is valid (start before end).
-	 * @return {@code true} if the period is valid
+	 * Tests whether both dates are set and the start precedes the end.
+	 * @return {@code true} if the period is valid, {@code false} otherwise.
 	 */
 	private boolean isValidPeriod()
 	{
@@ -158,10 +185,10 @@ public class LongTimeEvent extends Script
 	}
 	
 	/**
-	 * Parses a date range string into start and end dates.
-	 * @param dateRange the date range string
-	 * @param format the date format to use
-	 * @return
+	 * Parses a hyphen-separated date range into a start and end date array.
+	 * @param dateRange The string holding the start and end dates.
+	 * @param format The formatter used to parse each date.
+	 * @return A two-element {@code Date} array, or {@code null} if invalid.
 	 */
 	private Date[] parseDateRange(String dateRange, DateTimeFormatter format)
 	{
@@ -188,7 +215,7 @@ public class LongTimeEvent extends Script
 	}
 	
 	/**
-	 * Load event configuration file
+	 * Loads the active and drop periods, shrine settings, drops, spawns, messages and destroy-on-end items from the XML config.
 	 */
 	private void loadConfig()
 	{
@@ -291,16 +318,17 @@ public class LongTimeEvent extends Script
 								{
 									try
 									{
-										final int itemId = Integer.parseInt(d.getAttributes().getNamedItem("item").getNodeValue());
-										final int minCount = Integer.parseInt(d.getAttributes().getNamedItem("min").getNodeValue());
-										final int maxCount = Integer.parseInt(d.getAttributes().getNamedItem("max").getNodeValue());
-										final String chance = d.getAttributes().getNamedItem("chance").getNodeValue();
+										final NamedNodeMap dAttrs = d.getAttributes();
+										final int itemId = Integer.parseInt(dAttrs.getNamedItem("item").getNodeValue());
+										final int minCount = Integer.parseInt(dAttrs.getNamedItem("min").getNodeValue());
+										final int maxCount = Integer.parseInt(dAttrs.getNamedItem("max").getNodeValue());
+										final String chance = dAttrs.getNamedItem("chance").getNodeValue();
 										final double finalChance = !chance.isEmpty() && chance.endsWith("%") ? Double.parseDouble(chance.substring(0, chance.length() - 1)) : 0;
-										final Node minLevelNode = d.getAttributes().getNamedItem("minLevel");
+										final Node minLevelNode = dAttrs.getNamedItem("minLevel");
 										final int minLevel = minLevelNode == null ? 1 : Integer.parseInt(minLevelNode.getNodeValue());
-										final Node maxLevelNode = d.getAttributes().getNamedItem("maxLevel");
+										final Node maxLevelNode = dAttrs.getNamedItem("maxLevel");
 										final int maxLevel = maxLevelNode == null ? Integer.MAX_VALUE : Integer.parseInt(maxLevelNode.getNodeValue());
-										final Node monsterIdsNode = d.getAttributes().getNamedItem("monsterIds");
+										final Node monsterIdsNode = dAttrs.getNamedItem("monsterIds");
 										final Set<Integer> monsterIds = new HashSet<>();
 										if (monsterIdsNode != null)
 										{
@@ -346,20 +374,21 @@ public class LongTimeEvent extends Script
 								{
 									try
 									{
-										final int npcId = Integer.parseInt(d.getAttributes().getNamedItem("npc").getNodeValue());
+										final NamedNodeMap dAttrs = d.getAttributes();
+										final int npcId = Integer.parseInt(dAttrs.getNamedItem("npc").getNodeValue());
 										if (NpcData.getInstance().getTemplate(npcId) == null)
 										{
 											LOGGER.warning(getName() + " event: " + npcId + " is wrong NPC id, NPC was not added in spawnlist");
 											continue;
 										}
 										
-										final int xPos = Integer.parseInt(d.getAttributes().getNamedItem("x").getNodeValue());
-										final int yPos = Integer.parseInt(d.getAttributes().getNamedItem("y").getNodeValue());
-										final int zPos = Integer.parseInt(d.getAttributes().getNamedItem("z").getNodeValue());
-										final Node headingNode = d.getAttributes().getNamedItem("heading");
+										final int xPos = Integer.parseInt(dAttrs.getNamedItem("x").getNodeValue());
+										final int yPos = Integer.parseInt(dAttrs.getNamedItem("y").getNodeValue());
+										final int zPos = Integer.parseInt(dAttrs.getNamedItem("z").getNodeValue());
+										final Node headingNode = dAttrs.getNamedItem("heading");
 										final String headingValue = headingNode == null ? null : headingNode.getNodeValue();
 										final int heading = headingValue != null ? Integer.parseInt(headingValue) : 0;
-										final Node respawnTimeNode = d.getAttributes().getNamedItem("respawnTime");
+										final Node respawnTimeNode = dAttrs.getNamedItem("respawnTime");
 										final String respawnTimeValue = respawnTimeNode == null ? null : respawnTimeNode.getNodeValue();
 										final int respawnTime = respawnTimeValue != null ? Integer.parseInt(respawnTimeValue) : 0;
 										_spawnList.add(new NpcSpawn(npcId, new Location(xPos, yPos, zPos, heading), respawnTime * 1000));
@@ -378,8 +407,9 @@ public class LongTimeEvent extends Script
 							{
 								if (d.getNodeName().equalsIgnoreCase("add"))
 								{
-									final String msgType = d.getAttributes().getNamedItem("type").getNodeValue();
-									final String msgText = d.getAttributes().getNamedItem("text").getNodeValue();
+									final NamedNodeMap dAttrs = d.getAttributes();
+									final String msgType = dAttrs.getNamedItem("type").getNodeValue();
+									final String msgText = dAttrs.getNamedItem("text").getNodeValue();
 									if ((msgType != null) && (msgText != null))
 									{
 										if (msgType.equalsIgnoreCase("onEnd"))
@@ -429,15 +459,9 @@ public class LongTimeEvent extends Script
 		}.load();
 	}
 	
-	protected class ScheduleStart implements Runnable
-	{
-		@Override
-		public void run()
-		{
-			startEvent();
-		}
-	}
-	
+	/**
+	 * Activates the event, registering drops, spawning NPCs, enabling shrines, announcing entry and scheduling the end.
+	 */
 	protected void startEvent()
 	{
 		// Set Active.
@@ -476,7 +500,7 @@ public class LongTimeEvent extends Script
 		
 		// Schedule event end.
 		final Long millisToEventEnd = _endDate.getTime() - System.currentTimeMillis();
-		ThreadPool.schedule(new ScheduleEnd(), millisToEventEnd);
+		ThreadPool.schedule(this::stopEvent, millisToEventEnd);
 	}
 	
 	/**
@@ -488,6 +512,9 @@ public class LongTimeEvent extends Script
 		Containers.Global().removeListenerIf(EventType.ON_SERVER_START, listener -> listener.getOwner() == this);
 	};
 	
+	/**
+	 * Spawns all configured event NPCs and starts their respawn handling until the event ends.
+	 */
 	protected void spawnNpcs()
 	{
 		final Long millisToEventEnd = _endDate.getTime() - System.currentTimeMillis();
@@ -504,15 +531,9 @@ public class LongTimeEvent extends Script
 		}
 	}
 	
-	protected class ScheduleEnd implements Runnable
-	{
-		@Override
-		public void run()
-		{
-			stopEvent();
-		}
-	}
-	
+	/**
+	 * Deactivates the event, removing drops, disabling shrines, destroying items and clearing announcements.
+	 */
 	protected void stopEvent()
 	{
 		// Set Active.
@@ -523,6 +544,9 @@ public class LongTimeEvent extends Script
 		
 		// Destroy items that must exist only on event period.
 		destroyItemsOnEnd();
+		
+		// Clear player variables set during this event, so they don't carry over to the next run.
+		clearVariablesOnEnd();
 		
 		// Send message on end.
 		if (!_endMsg.isEmpty())
@@ -537,6 +561,9 @@ public class LongTimeEvent extends Script
 		}
 	}
 	
+	/**
+	 * Destroys the configured event items from online players and the database.
+	 */
 	protected void destroyItemsOnEnd()
 	{
 		if (!_destroyItemsOnEnd.isEmpty())
@@ -568,7 +595,51 @@ public class LongTimeEvent extends Script
 	}
 	
 	/**
-	 * @return the event start date
+	 * Clears all variable names registered via {@link #addVariableToClear(String...)} for every player,<br>
+	 * both online (memory + persisted) and offline (direct database delete), so leftover event state<br>
+	 * doesn't persist into the next occurrence of this event.
+	 */
+	protected void clearVariablesOnEnd()
+	{
+		if (_clearVariablesOnEnd.isEmpty())
+		{
+			return;
+		}
+		
+		// Remove from online players.
+		for (Player player : World.getPlayers())
+		{
+			if (player != null)
+			{
+				for (String variableName : _clearVariablesOnEnd)
+				{
+					player.getVariables().remove(variableName);
+				}
+				player.getVariables().storeMe();
+			}
+		}
+		
+		// Remove from database, covering offline players.
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement statement = con.prepareStatement("DELETE FROM character_variables WHERE var=?"))
+		{
+			for (String variableName : _clearVariablesOnEnd)
+			{
+				statement.setString(1, variableName);
+				statement.addBatch();
+			}
+			statement.executeBatch();
+			LOGGER.info("Event " + _eventName + " cleared " + _clearVariablesOnEnd.size() + " player variable(s) on end.");
+		}
+		catch (SQLException e)
+		{
+			LOGGER.warning(e.toString());
+		}
+	}
+	
+	/**
+	 * Retrieves the event start date.
+	 * @return The start {@code Date}.
 	 */
 	public Date getStartDate()
 	{
@@ -576,7 +647,8 @@ public class LongTimeEvent extends Script
 	}
 	
 	/**
-	 * @return the event end date
+	 * Retrieves the event end date.
+	 * @return The end {@code Date}.
 	 */
 	public Date getEndDate()
 	{
@@ -584,7 +656,8 @@ public class LongTimeEvent extends Script
 	}
 	
 	/**
-	 * @return {@code true} if now is event period
+	 * Indicates whether the event is currently active.
+	 * @return {@code true} if active, {@code false} otherwise.
 	 */
 	public boolean isEventPeriod()
 	{

@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.network.clientpackets.newhenna;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.henna.Henna;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
@@ -32,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaUnequip;
 
 /**
+ * Handles the client request to unequip a {@code Henna} item.<br>
+ * This packet triggers the removal of the specific henna from the player's equipment.
  * @author Index, Serenitty
  */
 public class RequestNewHennaUnequip extends ClientPacket
@@ -62,12 +65,13 @@ public class RequestNewHennaUnequip extends ClientPacket
 			return;
 		}
 		
-		if (_slotId > player.getHennaPotenList().length)
+		final HennaList hennas = player.getHennaList();
+		if (_slotId > hennas.getPotenList().length)
 		{
 			return;
 		}
 		
-		final Henna henna = player.getHenna(_slotId);
+		final Henna henna = hennas.get(_slotId);
 		if (henna == null)
 		{
 			PacketLogger.warning(getClass().getSimpleName() + ": " + player + " requested Henna Draw remove without any henna.");
@@ -89,7 +93,7 @@ public class RequestNewHennaUnequip extends ClientPacket
 		
 		if (((_itemId == Inventory.ADENA_ID) || (_itemId == Inventory.LCOIN_ID)) && player.destroyItemByItemId(ItemProcessType.FEE, _itemId, feeType, player, false)) // Any other id had a 0 fee.
 		{
-			player.removeHenna(_slotId);
+			hennas.remove(_slotId);
 			player.getStat().recalculateStats(true);
 			player.sendPacket(new NewHennaUnequip(_slotId, 1));
 			player.sendPacket(new UserInfo(player));

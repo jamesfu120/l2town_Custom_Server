@@ -129,6 +129,11 @@ public class Q10966_ATripBegins extends Quest
 			}
 			case "30332-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.USING_THE_GATEKEEPER));
 				htmltext = event;
@@ -136,6 +141,11 @@ public class Q10966_ATripBegins extends Quest
 			}
 			case "30256-01.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
@@ -163,6 +173,11 @@ public class Q10966_ATripBegins extends Quest
 			}
 			case "34139-07.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

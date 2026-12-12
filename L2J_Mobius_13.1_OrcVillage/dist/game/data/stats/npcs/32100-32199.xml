@@ -1561,7 +1561,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="32139" level="70" type="VillageMaster" name="Casca" title="Vice Hierarch">
+	<npc id="32139" level="70" type="Folk" name="Casca" title="Vice Hierarch">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -1813,7 +1813,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32145" level="70" type="VillageMaster" name="Maynard" title="Grand Master">
+	<npc id="32145" level="70" type="Folk" name="Maynard" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="130" />
@@ -1857,7 +1857,7 @@
 			<height normal="22.25" />
 		</collision>
 	</npc>
-	<npc id="32146" level="70" type="VillageMaster" name="Valfar" title="Grand Master">
+	<npc id="32146" level="70" type="Folk" name="Valfar" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="125" />
@@ -1900,7 +1900,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32147" level="70" type="VillageMaster" name="Rivian" title="Grand Master">
+	<npc id="32147" level="70" type="Folk" name="Rivian" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2026,7 +2026,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="32150" level="70" type="VillageMaster" name="Took" title="High Prefect">
+	<npc id="32150" level="70" type="Folk" name="Took" title="High Prefect">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="95" />
@@ -2149,7 +2149,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="32153" level="70" type="VillageMaster" name="Prana" title="High Priest">
+	<npc id="32153" level="70" type="Folk" name="Prana" title="High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2190,7 +2190,7 @@
 			<height normal="24.5" />
 		</collision>
 	</npc>
-	<npc id="32154" level="70" type="VillageMaster" name="Aldenia" title="Grand Master">
+	<npc id="32154" level="70" type="Folk" name="Aldenia" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="157" />
@@ -2318,7 +2318,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32157" level="70" type="VillageMaster" name="Moka" title="Head Blacksmith">
+	<npc id="32157" level="70" type="Folk" name="Moka" title="Head Blacksmith">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -2359,7 +2359,7 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="32158" level="70" type="VillageMaster" name="Fisler" title="Warehouse Chief">
+	<npc id="32158" level="70" type="Folk" name="Fisler" title="Warehouse Chief">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="130" />
@@ -2441,7 +2441,7 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="32160" level="70" type="VillageMaster" name="Devon" title="Grand Magister">
+	<npc id="32160" level="70" type="Folk" name="Devon" title="Grand Magister">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="156" />
@@ -2898,7 +2898,7 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="32171" level="70" type="VillageMaster" name="Hoffa" title="Warehouse Chief">
+	<npc id="32171" level="70" type="Folk" name="Hoffa" title="Warehouse Chief">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="150" />
@@ -3749,7 +3749,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32191" level="70" type="VillageMaster" name="Hanarin" title="Grand Master">
+	<npc id="32191" level="70" type="Folk" name="Hanarin" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="130" />
@@ -3836,7 +3836,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32193" level="70" type="VillageMaster" name="Yeniche" title="Grand Master">
+	<npc id="32193" level="70" type="Folk" name="Yeniche" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="130" />
@@ -3965,7 +3965,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32196" level="70" type="VillageMaster" name="Gershwin" title="Grand Master">
+	<npc id="32196" level="70" type="Folk" name="Gershwin" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="125" />
@@ -4093,7 +4093,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32199" level="70" type="VillageMaster" name="Holst" title="Grand Master">
+	<npc id="32199" level="70" type="Folk" name="Holst" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="125" />

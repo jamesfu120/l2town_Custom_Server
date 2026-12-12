@@ -23,8 +23,8 @@ package quests.Q00589_ASecretChange;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -83,6 +83,11 @@ public class Q00589_ASecretChange extends Quest
 			}
 			case "34424-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -93,7 +98,7 @@ public class Q00589_ASecretChange extends Quest
 				{
 					giveAdena(player, 680100, true);
 					addExpAndSp(player, 1793099880L, 1793070);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				break;

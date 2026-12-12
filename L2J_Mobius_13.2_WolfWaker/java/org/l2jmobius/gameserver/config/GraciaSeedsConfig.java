@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the Gracia seed related configurations.
+ * This class handles the loading of all configuration settings related to Gracia seeds.<br>
+ * It provides a centralized way to access these values throughout the server.
  * @author Mobius
  */
 public class GraciaSeedsConfig
@@ -35,6 +36,11 @@ public class GraciaSeedsConfig
 	public static int SOD_TIAT_KILL_COUNT;
 	public static long SOD_STAGE_2_LENGTH;
 	
+	/**
+	 * Loads the configuration values from the file.<br>
+	 * This method populates the static fields in {@code GraciaSeedsConfig}.<br>
+	 * It reads settings for SOD Tiat kill counts and stage lengths.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(GRACIA_SEEDS_CONFIG_FILE);

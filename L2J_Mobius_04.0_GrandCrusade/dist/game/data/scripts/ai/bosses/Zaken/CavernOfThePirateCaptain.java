@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Cavern Of The Pirate Captain (Day Dream) instance Zone.
+ * Handles the logic for the {@code CavernOfThePirateCaptain} instance zone.<br>
+ * This script manages the Day Dream scenario events and mechanics.
  * @author St3eT
  */
 public class CavernOfThePirateCaptain extends InstanceScript
@@ -102,9 +103,9 @@ public class CavernOfThePirateCaptain extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID_60 = 133;
 	private static final int TEMPLATE_ID_83 = 135;
-	// @formatter:off
 	private static final int[][] ROOM_DATA =
 	{
+		// @formatter:off
 		// Floor 1
 		{54240, 220133, -3498, 1, 3, 4, 6},
 		{54240, 218073, -3498, 2, 5, 4, 7},
@@ -123,9 +124,13 @@ public class CavernOfThePirateCaptain extends InstanceScript
 		{55265, 219095, -2954, 33, 28, 31, 30},
 		{56289, 220133, -2954, 32, 35, 30, 33},
 		{56289, 218073, -2954, 34, 36, 31, 33}
+		// @formatter:on
 	};
-	// @formatter:on
 	
+	/**
+	 * Initializes the {@code CavernOfThePirateCaptain} instance script.<br>
+	 * This constructor sets up the required NPCs and event IDs for the zone.
+	 */
 	public CavernOfThePirateCaptain()
 	{
 		super(TEMPLATE_ID_60, TEMPLATE_ID_83);
@@ -138,6 +143,117 @@ public class CavernOfThePirateCaptain extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID_60, TEMPLATE_ID_83);
 	}
 	
+	/**
+	 * Handles specific events within the instance.<br>
+	 * It manages transitions to different levels.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the event.
+	 * @return The result of the super class method call.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("enter60"))
+		{
+			enterInstance(player, npc, TEMPLATE_ID_60);
+		}
+		else if (event.equals("enter83"))
+		{
+			enterInstance(player, npc, TEMPLATE_ID_83);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific timer events within the instance.<br>
+	 * It manages visual effects and NPC spawns based on quest progress.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
+		{
+			final StatSet templParams = world.getTemplateParameters();
+			final StatSet parameters = world.getParameters();
+			switch (event)
+			{
+				case "BURN_BLUE":
+				{
+					if (npc.hasDisplayEffect(0))
+					{
+						npc.setDisplayEffect(1); // Burning
+						startScriptTimer("BURN_BLUE2", 3000, npc, player);
+						if (parameters.getInt("blueFounded") == 4)
+						{
+							startScriptTimer("SHOW_ZAKEN", 5000, npc, player);
+						}
+					}
+					break;
+				}
+				case "BURN_BLUE2":
+				{
+					if (npc.hasDisplayEffect(1)) // Burning
+					{
+						npc.setDisplayEffect(3); // Blue glow
+					}
+					break;
+				}
+				case "BURN_RED":
+				{
+					if (npc.hasDisplayEffect(0))
+					{
+						npc.setDisplayEffect(1); // Burning
+						startScriptTimer("BURN_RED2", 3000, npc, player);
+					}
+					break;
+				}
+				case "BURN_RED2":
+				{
+					if (npc.hasDisplayEffect(1)) // Burning
+					{
+						final int room = getRoomByCandle(npc);
+						npc.setDisplayEffect(2); // Red glow
+						showOnScreenMsg(world, NpcStringId.THE_CANDLES_CAN_LEAD_YOU_TO_ZAKEN_DESTROY_HIM, ExShowScreenMessage.MIDDLE_CENTER, 6000);
+						spawnNpc(templParams.getInt("DollBlader"), room, player, world);
+						spawnNpc(templParams.getInt("ValeMaster"), room, player, world);
+						spawnNpc(templParams.getInt("PiratesZombie"), room, player, world);
+						spawnNpc(templParams.getInt("PiratesZombieCaptain"), room, player, world);
+					}
+					break;
+				}
+				case "SHOW_ZAKEN":
+				{
+					if (world.getTemplateId() == ZAKEN_83)
+					{
+						showOnScreenMsg(world, NpcStringId.WHO_DARES_AWAKEN_THE_MIGHTY_ZAKEN, ExShowScreenMessage.MIDDLE_CENTER, 6000);
+					}
+					
+					final int zakenRoom = parameters.getInt("zakenRoom");
+					final Npc zaken = parameters.getObject("zaken", Npc.class);
+					zaken.setInvisible(false);
+					zaken.setBlockActions(false);
+					spawnNpc(templParams.getInt("DollBlader"), zakenRoom, player, world);
+					spawnNpc(templParams.getInt("PiratesZombie"), zakenRoom, player, world);
+					spawnNpc(templParams.getInt("PiratesZombieCaptain"), zakenRoom, player, world);
+					break;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when the instance is first created.<br>
+	 * It initializes the candles and spawns the Zaken boss.<br>
+	 * It also sets the required parameters for the instance.
+	 * @param instance The {@code Instance} object being created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -162,6 +278,12 @@ public class CavernOfThePirateCaptain extends InstanceScript
 		instance.setParameter("zaken", zaken);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It sends the elapsed and remaining time to the player's UI.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -170,99 +292,25 @@ public class CavernOfThePirateCaptain extends InstanceScript
 		player.sendPacket(new ExSendUIEvent(player, false, true, startTime, endTime, NpcStringId.ELAPSED_TIME));
 	}
 	
+	/**
+	 * This method is called when a {@code Player} leaves an {@code Instance}.<br>
+	 * It sends a UI event to the player to hide the elapsed time.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
 		player.sendPacket(new ExSendUIEvent(player, true, true, 0, 0, NpcStringId.ELAPSED_TIME));
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if (event.equals("enter60"))
-		{
-			enterInstance(player, npc, TEMPLATE_ID_60);
-		}
-		else if (event.equals("enter83"))
-		{
-			enterInstance(player, npc, TEMPLATE_ID_83);
-		}
-		else
-		{
-			final Instance world = npc.getInstanceWorld();
-			if (world != null)
-			{
-				final StatSet templParams = world.getTemplateParameters();
-				final StatSet params = world.getParameters();
-				switch (event)
-				{
-					case "BURN_BLUE":
-					{
-						if (npc.hasDisplayEffect(0))
-						{
-							npc.setDisplayEffect(1); // Burning
-							startQuestTimer("BURN_BLUE2", 3000, npc, player);
-							if (params.getInt("blueFounded") == 4)
-							{
-								startQuestTimer("SHOW_ZAKEN", 5000, npc, player);
-							}
-						}
-						break;
-					}
-					case "BURN_BLUE2":
-					{
-						if (npc.hasDisplayEffect(1)) // Burning
-						{
-							npc.setDisplayEffect(3); // Blue glow
-						}
-						break;
-					}
-					case "BURN_RED":
-					{
-						if (npc.hasDisplayEffect(0))
-						{
-							npc.setDisplayEffect(1); // Burning
-							startQuestTimer("BURN_RED2", 3000, npc, player);
-						}
-						break;
-					}
-					case "BURN_RED2":
-					{
-						if (npc.hasDisplayEffect(1)) // Burning
-						{
-							final int room = getRoomByCandle(npc);
-							npc.setDisplayEffect(2); // Red glow
-							showOnScreenMsg(world, NpcStringId.THE_CANDLES_CAN_LEAD_YOU_TO_ZAKEN_DESTROY_HIM, ExShowScreenMessage.MIDDLE_CENTER, 6000);
-							spawnNpc(templParams.getInt("DollBlader"), room, player, world);
-							spawnNpc(templParams.getInt("ValeMaster"), room, player, world);
-							spawnNpc(templParams.getInt("PiratesZombie"), room, player, world);
-							spawnNpc(templParams.getInt("PiratesZombieCaptain"), room, player, world);
-						}
-						break;
-					}
-					case "SHOW_ZAKEN":
-					{
-						if (world.getTemplateId() == ZAKEN_83)
-						{
-							showOnScreenMsg(world, NpcStringId.WHO_DARES_AWAKEN_THE_MIGHTY_ZAKEN, ExShowScreenMessage.MIDDLE_CENTER, 6000);
-						}
-						
-						final int zakenRoom = params.getInt("zakenRoom");
-						final Npc zaken = params.getObject("zaken", Npc.class);
-						zaken.setInvisible(false);
-						zaken.setBlockActions(false);
-						spawnNpc(templParams.getInt("DollBlader"), zakenRoom, player, world);
-						spawnNpc(templParams.getInt("PiratesZombie"), zakenRoom, player, world);
-						spawnNpc(templParams.getInt("PiratesZombieCaptain"), zakenRoom, player, world);
-						break;
-					}
-				}
-			}
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special rewards and instance completion logic.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the {@code Npc} was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -292,6 +340,13 @@ public class CavernOfThePirateCaptain extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method updates script values and starts specific quest timers based on NPC variables.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -303,17 +358,24 @@ public class CavernOfThePirateCaptain extends InstanceScript
 			{
 				final int blueCandles = world.getParameters().getInt("blueFounded", 0);
 				world.setParameter("blueFounded", blueCandles + 1);
-				startQuestTimer("BURN_BLUE", 500, npc, player);
+				startScriptTimer("BURN_BLUE", 500, npc, player);
 			}
 			else
 			{
-				startQuestTimer("BURN_RED", 500, npc, player);
+				startScriptTimer("BURN_RED", 500, npc, player);
 			}
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Determines the room number based on a candle identifier.<br>
+	 * It checks the {@code npc} variables to find the matching room index.<br>
+	 * If no match is found in the data table, it uses fallback logic for specific IDs.
+	 * @param npc The {@code Npc} object containing the candle information.
+	 * @return The room number as an {@code int}, or 0 if not found.
+	 */
 	private int getRoomByCandle(Npc npc)
 	{
 		final int candleId = npc.getVariables().getInt("candleId", 0);
@@ -341,6 +403,16 @@ public class CavernOfThePirateCaptain extends InstanceScript
 		return 0;
 	}
 	
+	/**
+	 * Spawns a new {@code Npc} into the instance.<br>
+	 * This method determines the spawn coordinates based on the provided {@code roomId}.<br>
+	 * It adds an attack desire to the player if the NPC is not a boss.
+	 * @param npcId The unique identifier for the NPC to spawn.
+	 * @param roomId The index of the room where the NPC will appear.
+	 * @param player The player who triggered the spawning event.
+	 * @param world The {@code Instance} where the NPC will be created.
+	 * @return The newly created {@code Npc} object.
+	 */
 	private Npc spawnNpc(int npcId, int roomId, Player player, Instance world)
 	{
 		if ((player != null) && (npcId != ZAKEN_60) && (npcId != ZAKEN_83))
@@ -353,6 +425,11 @@ public class CavernOfThePirateCaptain extends InstanceScript
 		return addSpawn(npcId, ROOM_DATA[roomId - 1][0], ROOM_DATA[roomId - 1][1], ROOM_DATA[roomId - 1][2], 0, false, 0, false, world.getId());
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CavernOfThePirateCaptain} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new CavernOfThePirateCaptain();

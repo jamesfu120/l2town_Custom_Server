@@ -19,18 +19,31 @@ package org.l2jmobius.gameserver.entity.actor.transform;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 
 /**
+ * This class represents an additional item holder for a {@code transform}.<br>
+ * It extends {@code ItemHolder} to manage extra items associated with the entity.
  * @author UnAfraid
  */
 public class AdditionalItemHolder extends ItemHolder
 {
 	private final boolean _allowed;
 	
+	/**
+	 * Creates a new instance of {@code AdditionalItemHolder}.<br>
+	 * This constructor initializes the item with a specific ID and permission status.
+	 * @param id The unique identifier for the item.
+	 * @param allowed A boolean indicating if the item is permitted to be used.
+	 */
 	public AdditionalItemHolder(int id, boolean allowed)
 	{
 		super(id, 0);
 		_allowed = allowed;
 	}
 	
+	/**
+	 * Checks if the item can be used.<br>
+	 * This method returns the value of the {@code _allowed} flag.
+	 * @return {@code true} if the item is allowed to be used, {@code false} otherwise.
+	 */
 	public boolean isAllowedToUse()
 	{
 		return _allowed;

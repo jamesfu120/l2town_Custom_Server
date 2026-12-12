@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a player's clan leader status changes.<br>
+ * It provides data regarding the {@code Clan} and the involved {@code ClanMember} entities.
  * @author UnAfraid
  */
 public class OnPlayerClanLeaderChange implements IBaseEvent
@@ -30,6 +32,13 @@ public class OnPlayerClanLeaderChange implements IBaseEvent
 	private final ClanMember _newLeader;
 	private final Clan _clan;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerClanLeaderChange} event.<br>
+	 * It stores the details of the leadership change within a {@code Clan}.
+	 * @param oldLeader The {@code ClanMember} who was previously the leader.
+	 * @param newLeader The {@code ClanMember} who is now the leader.
+	 * @param clan The {@code Clan} where the leadership change occurred.
+	 */
 	public OnPlayerClanLeaderChange(ClanMember oldLeader, ClanMember newLeader, Clan clan)
 	{
 		_oldLeader = oldLeader;
@@ -37,21 +46,41 @@ public class OnPlayerClanLeaderChange implements IBaseEvent
 		_clan = clan;
 	}
 	
+	/**
+	 * Retrieves the member who was previously the leader of the clan.<br>
+	 * This is used during a leadership change event.
+	 * @return the {@code ClanMember} who held the leader position before the change.
+	 */
 	public ClanMember getOldLeader()
 	{
 		return _oldLeader;
 	}
 	
+	/**
+	 * Retrieves the member who became the new leader.<br>
+	 * This method returns the {@code ClanMember} object associated with the new leadership role.
+	 * @return The {@code ClanMember} who is now the leader of the clan.
+	 */
 	public ClanMember getNewLeader()
 	{
 		return _newLeader;
 	}
 	
+	/**
+	 * Retrieves the {@code Clan} associated with this event.<br>
+	 * This method returns the clan where the leader change occurred.
+	 * @return the {@code Clan} object.
+	 */
 	public Clan getClan()
 	{
 		return _clan;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this change.
+	 */
 	@Override
 	public EventType getType()
 	{

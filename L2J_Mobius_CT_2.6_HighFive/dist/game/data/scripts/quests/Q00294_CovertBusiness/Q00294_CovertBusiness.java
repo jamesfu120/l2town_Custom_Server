@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00294_CovertBusiness;
 
@@ -31,7 +35,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Covert Business (294)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00294_CovertBusiness extends Quest
 {
@@ -54,6 +58,7 @@ public class Q00294_CovertBusiness extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 10;
+	private static final int FANG_COUNT = 100;
 	
 	public Q00294_CovertBusiness()
 	{
@@ -68,71 +73,86 @@ public class Q00294_CovertBusiness extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCreated() && event.equals("30534-03.htm"))
+		if ((qs == null) || !event.equals("30534-03.htm"))
 		{
-			qs.startQuest();
-			return event;
+			return null;
 		}
 		
-		return null;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		// Retail only ever offers this from the page it serves to a dwarf of the right level.
+		if (!qs.isCreated() || (player.getRace() != Race.DWARF) || (player.getLevel() < MIN_LEVEL))
 		{
-			final int chance = getRandom(10);
-			int count = 0;
-			for (int i : MONSTER_DROP_CHANCE.get(npc.getId()))
-			{
-				count++;
-				if (chance > i)
-				{
-					if (giveItemRandomly(killer, npc, BAT_FANG, count, 100, 1, true))
-					{
-						qs.setCond(2);
-					}
-					break;
-				}
-			}
+			return null;
 		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
-		String html = getNoQuestMsg(talker);
 		if (qs.isCreated())
 		{
-			html = (talker.getRace() == Race.DWARF) ? (talker.getLevel() >= MIN_LEVEL) ? "30534-02.htm" : "30534-01.htm" : "30534-00.htm";
-		}
-		else if (qs.isStarted())
-		{
-			if (qs.isCond(2))
+			if (talker.getRace() != Race.DWARF)
 			{
-				if (hasQuestItems(talker, RING_OF_RACCOON))
-				{
-					giveAdena(talker, 2400, true);
-					html = "30534-06.html";
-				}
-				else
-				{
-					giveItems(talker, RING_OF_RACCOON, 1);
-					html = "30534-05.html";
-				}
-				
-				addExpAndSp(talker, 0, 600);
-				qs.exitQuest(true, true);
+				return "30534-00.htm";
 			}
-			else
-			{
-				html = "30534-04.html";
-			}
+			
+			return (talker.getLevel() >= MIN_LEVEL) ? "30534-02.htm" : "30534-01.htm";
 		}
 		
-		return html;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		if (!qs.isCond(2))
+		{
+			return "30534-04.html";
+		}
+		
+		// Retail hands the ring over once and settles in adena on every later run.
+		final String htmltext;
+		if (hasQuestItems(talker, RING_OF_RACCOON))
+		{
+			giveAdena(talker, 2400, true);
+			htmltext = "30534-06.html";
+		}
+		else
+		{
+			giveItems(talker, RING_OF_RACCOON, 1);
+			htmltext = "30534-05.html";
+		}
+		
+		addExpAndSp(talker, 0, 600);
+		qs.exitQuest(true, true);
+		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isCond(1) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		final int chance = getRandom(10);
+		int count = 0;
+		for (int rollFloor : MONSTER_DROP_CHANCE.get(npc.getId()))
+		{
+			count++;
+			if (chance > rollFloor)
+			{
+				if (giveItemRandomly(killer, npc, BAT_FANG, count, FANG_COUNT, 1, true))
+				{
+					qs.setCond(2);
+				}
+				
+				break;
+			}
+		}
 	}
 }

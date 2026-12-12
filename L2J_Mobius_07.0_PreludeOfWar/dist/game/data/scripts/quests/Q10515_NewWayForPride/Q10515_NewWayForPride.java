@@ -133,6 +133,11 @@ public class Q10515_NewWayForPride extends Quest
 			}
 			case "30657-05.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_5))
 				{
 					qs.startQuest();

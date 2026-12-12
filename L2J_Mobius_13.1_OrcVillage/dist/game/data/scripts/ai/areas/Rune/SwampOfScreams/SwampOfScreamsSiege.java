@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Manages the siege event logic for the {@code SwampOfScreams} area.<br>
+ * This class handles the spawning and behavior of NPCs during the siege.
  * @author Tanatos
  */
 public class SwampOfScreamsSiege extends Script
@@ -64,6 +66,11 @@ public class SwampOfScreamsSiege extends Script
 	private static final long DESPAWN_DELAY = 3600000;
 	private static boolean _daytime = false;
 	
+	/**
+	 * Initializes the {@code SwampOfScreamsSiege} script.<br>
+	 * Registers monster IDs for killing.<br>
+	 * Schedules the day and night time events.
+	 */
 	private SwampOfScreamsSiege()
 	{
 		addKillId(SWAMP_MONSTERS);
@@ -72,8 +79,16 @@ public class SwampOfScreamsSiege extends Script
 		LOGGER.info("Swamp of Screams siege starts from 12:00 to 13:00 and from 19:00 to 20:00.");
 	}
 	
+	/**
+	 * Handles specific script events for the Swamp of Screams siege.<br>
+	 * It manages monster spawning and despawning based on time cycles.<br>
+	 * This method processes messages and updates world states for players.
+	 * @param event The name of the timer to be processed.
+	 * @param npc The {@code Npc} instance associated with the timer.
+	 * @param player The {@code Player} instance associated with the timer.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -83,7 +98,7 @@ public class SwampOfScreamsSiege extends Script
 				SPAWN_SWAMP_MONSTERS.set(SpawnData.getInstance().getSpawnByName("SwampOfScreamsMonsters"));
 				SPAWN_SWAMP_MONSTERS.get().getGroups().forEach(SpawnGroup::spawnAll);
 				_daytime = true;
-				startQuestTimer("despawn", DESPAWN_DELAY, null, null);
+				startScriptTimer("despawn", DESPAWN_DELAY);
 				break;
 			}
 			case "night_time_spawn":
@@ -92,7 +107,7 @@ public class SwampOfScreamsSiege extends Script
 				SPAWN_SWAMP_MONSTERS.set(SpawnData.getInstance().getSpawnByName("SwampOfScreamsMonsters"));
 				SPAWN_SWAMP_MONSTERS.get().getGroups().forEach(SpawnGroup::spawnAll);
 				_daytime = false;
-				startQuestTimer("despawn", DESPAWN_DELAY, null, null);
+				startScriptTimer("despawn", DESPAWN_DELAY);
 				break;
 			}
 			case "despawn":
@@ -113,10 +128,16 @@ public class SwampOfScreamsSiege extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * This method checks if the killed entity is a specific monster type.<br>
+	 * It may trigger the spawning of a new entity based on a random chance.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -126,18 +147,33 @@ public class SwampOfScreamsSiege extends Script
 		}
 	}
 	
+	/**
+	 * Schedules the next daytime event.<br>
+	 * It calculates the time until the next day based on {@code DAY_TIME}.<br>
+	 * The method starts a quest timer for the {@code day_time_spawn} event.
+	 */
 	private void scheduleDayTime()
 	{
 		final Calendar nextDayTime = TimeUtil.getNextTime(DAY_TIME[0], DAY_TIME[1]);
-		startQuestTimer("day_time_spawn", nextDayTime.getTimeInMillis() - System.currentTimeMillis(), null, null);
+		startScriptTimer("day_time_spawn", nextDayTime.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Schedules the start of the night time event.<br>
+	 * It calculates the duration until the next {@code NIGHT_TIME}.<br>
+	 * Then it starts a quest timer for the {@code night_time_spawn} event.
+	 */
 	private void scheduleNightTime()
 	{
 		final Calendar nextNightTime = TimeUtil.getNextTime(NIGHT_TIME[0], NIGHT_TIME[1]);
-		startQuestTimer("night_time_spawn", nextNightTime.getTimeInMillis() - System.currentTimeMillis(), null, null);
+		startScriptTimer("night_time_spawn", nextNightTime.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * This is the entry point for the {@code SwampOfScreamsSiege} script.<br>
+	 * It initializes a new instance of the class to start the siege logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SwampOfScreamsSiege();

@@ -27,8 +27,22 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.IActionShiftHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the logic for when a player shift-clicks an {@code Item} in the game world.<br>
+ * This class processes the interaction to determine if the item should be moved or used.<br>
+ * It ensures that the action is performed correctly according to the server rules.
+ */
 public class ItemShiftClick implements IActionShiftHandler
 {
+	/**
+	 * Handles the action when a player shift-clicks an object.<br>
+	 * If the {@code Player} is a GM, it sends a packet with item details.<br>
+	 * This method always returns {@code true}.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the interaction was successful.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -41,6 +55,11 @@ public class ItemShiftClick implements IActionShiftHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance for this action.<br>
+	 * This method returns a constant value from {@code InstanceType}.
+	 * @return the {@code InstanceType} associated with this handler.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

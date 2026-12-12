@@ -25,8 +25,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
@@ -39,7 +41,7 @@ import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.communitybbs.BB.Mail;
 import org.l2jmobius.gameserver.config.GeneralConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
@@ -56,7 +58,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
- * Mail board.
+ * Handles the logic for the mail board system.<br>
+ * This class manages how players interact with and write to the community mail board.
  * @author Skache
  */
 public class MailBoard implements IWriteBoardHandler
@@ -67,12 +70,19 @@ public class MailBoard implements IWriteBoardHandler
 	private static final String SELECT_MAILS = "SELECT * FROM bbs_mail ORDER BY id ASC";
 	private static final String INSERT_MAIL = "INSERT INTO bbs_mail (id,receiver_id,sender_id,location,recipients,subject,message,sent_date,is_unread) VALUES (?,?,?,?,?,?,?,?,?)";
 	private static final String DELETE_MAIL = "DELETE FROM bbs_mail WHERE id=?";
+	private static final long MAIL_EXPIRE_TIME = 90L * 24 * 60 * 60 * 1000;
 	private static final String UPDATE_MAIL_AS_READ = "UPDATE bbs_mail SET is_unread=0 WHERE id=?";
 	private static final String UPDATE_MAIL_LOCATION = "UPDATE bbs_mail SET location=? WHERE id=?";
 	
 	private final Map<Integer, Set<Mail>> _mails = new ConcurrentHashMap<>();
 	private int _lastMailId = 0;
 	
+	/**
+	 * Initializes the {@code MailBoard} instance.<br>
+	 * Registers a login listener for players.<br>
+	 * Loads all mail data from the database into memory.<br>
+	 * Updates the internal cache of mails and the last known mail ID.
+	 */
 	public MailBoard()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_PLAYER_LOGIN, (OnPlayerLogin event) -> onPlayerLogin(event), this));
@@ -80,10 +90,19 @@ public class MailBoard implements IWriteBoardHandler
 			PreparedStatement ps = con.prepareStatement(SELECT_MAILS);
 			ResultSet rs = ps.executeQuery())
 		{
+			// Mail is deleted automatically after 90 days.
+			final List<Integer> expired = new ArrayList<>();
+			final long expireBefore = System.currentTimeMillis() - MAIL_EXPIRE_TIME;
 			while (rs.next())
 			{
 				int receiverId = rs.getInt("receiver_id");
 				Mail mail = new Mail(rs);
+				if (mail.getSentDate().getTime() < expireBefore)
+				{
+					expired.add(mail.getId());
+					continue;
+				}
+				
 				Set<Mail> mails = _mails.computeIfAbsent(receiverId, k -> new TreeSet<>(Comparator.comparing(Mail::getSentDate).reversed()));
 				mails.add(mail);
 				
@@ -93,6 +112,17 @@ public class MailBoard implements IWriteBoardHandler
 				{
 					_lastMailId = mailId;
 				}
+			}
+			
+			try (PreparedStatement delete = con.prepareStatement(DELETE_MAIL))
+			{
+				for (int mailId : expired)
+				{
+					delete.setInt(1, mailId);
+					delete.addBatch();
+				}
+				
+				delete.executeBatch();
 			}
 		}
 		catch (Exception e)
@@ -107,12 +137,25 @@ public class MailBoard implements IWriteBoardHandler
 		"_maillist_0_1_0_",
 	};
 	
+	/**
+	 * Retrieves the list of valid commands for this board.<br>
+	 * This method returns all available command strings.
+	 * @return An array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * Handles the execution of a specific command.<br>
+	 * This method processes the input from a {@code Player}.<br>
+	 * It sends an HTML message to the user.
+	 * @param command The string representing the command entered by the player.
+	 * @param player The {@code Player} object who executed the command.
+	 * @return {@code false} as this method handles bypass commands and does not consume them.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -136,15 +179,20 @@ public class MailBoard implements IWriteBoardHandler
 					case "sentbox":
 					case "archive":
 					case "temparchive":
+					{
 						final int page = st.hasMoreTokens() ? Integer.parseInt(st.nextToken()) : 1;
 						final String sType = st.hasMoreTokens() ? st.nextToken() : "";
 						final String search = st.hasMoreTokens() ? st.nextToken() : "";
 						showMailList(player, page, MailType.valueOf(action.toUpperCase()), sType, search);
 						break;
+					}
 					case "write":
+					{
 						showWriteView(player);
 						break;
+					}
 					case "view":
+					{
 						final int viewLetterId = st.hasMoreTokens() ? Integer.parseInt(st.nextToken()) : -1;
 						final Mail viewMail = getMail(player, viewLetterId);
 						if (viewMail != null)
@@ -160,7 +208,9 @@ public class MailBoard implements IWriteBoardHandler
 							showLastForum(player);
 						}
 						break;
+					}
 					case "reply":
+					{
 						final int replyLetterId = st.hasMoreTokens() ? Integer.parseInt(st.nextToken()) : -1;
 						final Mail replyMail = getMail(player, replyLetterId);
 						if (replyMail != null)
@@ -172,7 +222,9 @@ public class MailBoard implements IWriteBoardHandler
 							showLastForum(player);
 						}
 						break;
+					}
 					case "del":
+					{
 						final int delLetterId = st.hasMoreTokens() ? Integer.parseInt(st.nextToken()) : -1;
 						final Mail delMail = getMail(player, delLetterId);
 						if (delMail != null)
@@ -182,7 +234,9 @@ public class MailBoard implements IWriteBoardHandler
 						
 						showLastForum(player);
 						break;
+					}
 					case "store":
+					{
 						final int storeLetterId = st.hasMoreTokens() ? Integer.parseInt(st.nextToken()) : -1;
 						final Mail storeMail = getMail(player, storeLetterId);
 						if (storeMail != null)
@@ -192,9 +246,12 @@ public class MailBoard implements IWriteBoardHandler
 						
 						showMailList(player, 1, MailType.ARCHIVE);
 						break;
+					}
 					default:
+					{
 						LOGGER.warning("Unknown action: " + action);
 						break;
+					}
 				}
 			}
 			catch (IllegalArgumentException e)
@@ -206,6 +263,18 @@ public class MailBoard implements IWriteBoardHandler
 		return false;
 	}
 	
+	/**
+	 * Processes a command to manage mail actions for the community board.<br>
+	 * This method handles sending mail or searching through different mail types.<br>
+	 * It returns {@code false} regardless of whether the action was performed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param arg1 The first argument, used to identify the "Send" or "Search" action.
+	 * @param arg2 The second argument of the command.
+	 * @param arg3 The third argument of the command.
+	 * @param arg4 The fourth argument of the command.
+	 * @param arg5 The fifth argument of the command.
+	 * @return {@code false} as this method does not return a success status.
+	 */
 	@Override
 	public boolean writeCommunityBoardCommand(Player player, String arg1, String arg2, String arg3, String arg4, String arg5)
 	{
@@ -225,31 +294,73 @@ public class MailBoard implements IWriteBoardHandler
 		return false;
 	}
 	
+	/**
+	 * Generates a unique identifier for a new mail.<br>
+	 * This method increments the internal counter and returns the next value.
+	 * @return The newly generated {@code int} ID for the mail.
+	 */
 	private synchronized int getNewMailId()
 	{
 		return ++_lastMailId;
 	}
 	
+	/**
+	 * Retrieves the set of {@code Mail} objects for a specific object ID.<br>
+	 * This method uses a cache to store and manage these mails.
+	 * @param objectId The unique identifier for the object.
+	 * @return A {@code Set} containing all {@code Mail} objects associated with the given {@code objectId}.
+	 */
 	private Set<Mail> getMails(int objectId)
 	{
 		return _mails.computeIfAbsent(objectId, m -> ConcurrentHashMap.newKeySet());
 	}
 	
+	/**
+	 * Retrieves a specific {@code Mail} object for a given player.<br>
+	 * It searches through the player's mail list using the provided ID.
+	 * @param player The {@code Player} who owns the mail.
+	 * @param mailId The unique identifier of the mail to retrieve.
+	 * @return The matching {@code Mail} object, or {@code null} if not found.
+	 */
 	private Mail getMail(Player player, int mailId)
 	{
 		return getMails(player.getObjectId()).stream().filter(l -> l.getId() == mailId).findFirst().orElse(null);
 	}
 	
+	/**
+	 * Checks if the specified player has any unread mail.<br>
+	 * This method retrieves all mails for the {@code Player}.<br>
+	 * It returns {@code true} if at least one mail is marked as unread.
+	 * @param player The {@code Player} to check for unread mail.
+	 * @return {@code true} if there is an unread mail, otherwise {@code false}.
+	 */
 	public boolean checkIfUnreadMail(Player player)
 	{
 		return getMails(player.getObjectId()).stream().anyMatch(Mail::isUnread);
 	}
 	
+	/**
+	 * Displays the list of mails to a specific player.<br>
+	 * This method handles pagination and filters by mail type.
+	 * @param player The {@code Player} who will view the mail list.
+	 * @param page The page number to display.
+	 * @param type The {@code MailType} used to filter the results.
+	 */
 	private void showMailList(Player player, int page, MailType type)
 	{
 		showMailList(player, page, type, "", "");
 	}
 	
+	/**
+	 * Displays the list of mails to a player based on specific filters.<br>
+	 * It handles pagination and generates HTML content for the community board.<br>
+	 * The method processes search queries for titles or sender names.
+	 * @param player The {@code Player} who will view the mail list.
+	 * @param pageValue The current page number to display.
+	 * @param type The {@code MailType} category of mails to show.
+	 * @param sType The search type such as "title" or empty.
+	 * @param search The string used to filter the mail results.
+	 */
 	private void showMailList(Player player, int pageValue, MailType type, String sType, String search)
 	{
 		Set<Mail> mails;
@@ -280,7 +391,8 @@ public class MailBoard implements IWriteBoardHandler
 			mails = getMails(player.getObjectId());
 		}
 		
-		final int countMails = getMailCount(player.getObjectId(), type, sType, search);
+		final int objectId = player.getObjectId();
+		final int countMails = getMailCount(objectId, type, sType, search);
 		final int maxpage = getPagesCount(countMails);
 		int page = pageValue;
 		if (page > maxpage)
@@ -303,10 +415,10 @@ public class MailBoard implements IWriteBoardHandler
 		
 		String content = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/mail/mail.html");
 		
-		int inboxCount = getMailCount(player.getObjectId(), MailType.INBOX, "", "");
-		int sentboxCount = getMailCount(player.getObjectId(), MailType.SENTBOX, "", "");
-		int archiveCount = getMailCount(player.getObjectId(), MailType.ARCHIVE, "", "");
-		int tempArchiveCount = getMailCount(player.getObjectId(), MailType.TEMPARCHIVE, "", "");
+		int inboxCount = getMailCount(objectId, MailType.INBOX, "", "");
+		int sentboxCount = getMailCount(objectId, MailType.SENTBOX, "", "");
+		int archiveCount = getMailCount(objectId, MailType.ARCHIVE, "", "");
+		int tempArchiveCount = getMailCount(objectId, MailType.TEMPARCHIVE, "", "");
 		
 		String inbox = (type == MailType.INBOX) ? MailType.INBOX.getDescription() + "&nbsp;(" + inboxCount + ")" : MailType.INBOX.getBypass() + "&nbsp;(" + inboxCount + ")";
 		String sentbox = (type == MailType.SENTBOX) ? MailType.SENTBOX.getDescription() + "&nbsp;(" + sentboxCount + ")" : MailType.SENTBOX.getBypass() + "&nbsp;(" + sentboxCount + ")";
@@ -336,7 +448,8 @@ public class MailBoard implements IWriteBoardHandler
 				}
 				
 				sb.append("<table width=610><tr><td width=5></td><td width=150>");
-				sb.append(getPlayerName(mail.getSenderId()));
+				final String writer = getPlayerName(mail.getSenderId());
+				sb.append(writer);
 				sb.append("</td><td width=300><a action=\"bypass _bbsmail;view;");
 				sb.append(mail.getId());
 				sb.append("\">");
@@ -359,12 +472,12 @@ public class MailBoard implements IWriteBoardHandler
 		
 		content = content.replace("%maillist%", sb.toString());
 		
-		// CLeanup sb.
+		// Cleanup sb..
 		sb.setLength(0);
 		
 		final String fullSearch = (!sType.isEmpty() && !search.isEmpty()) ? ";" + sType + ";" + search : "";
 		
-		// Previous page button
+		// Previous page button.
 		sb.append("<td><table><tr><td></td></tr><tr><td><button action=\"bypass _bbsmail;");
 		sb.append(type);
 		sb.append(';');
@@ -484,7 +597,7 @@ public class MailBoard implements IWriteBoardHandler
 			}
 		}
 		
-		// Next page button
+		// Next page button.
 		sb.append("<td><table><tr><td></td></tr><tr><td><button action=\"bypass _bbsmail;");
 		sb.append(type).append(';');
 		sb.append((page == maxpage ? page : page + 1));
@@ -494,11 +607,25 @@ public class MailBoard implements IWriteBoardHandler
 		HtmlUtil.sendCBHtml(player, content);
 	}
 	
+	/**
+	 * Shortens a string if it exceeds a specific length.<br>
+	 * It returns the original string if it is already short enough.
+	 * @param s The input {@code String} to be shortened.
+	 * @param maxWidth The maximum allowed length for the result.
+	 * @return A truncated or original {@code String}.
+	 */
 	private static String abbreviate(String s, int maxWidth)
 	{
 		return s.length() > maxWidth ? s.substring(0, maxWidth) : s;
 	}
 	
+	/**
+	 * Displays the content of a specific mail to the player.<br>
+	 * If the provided {@code Mail} object is {@code null}, it shows the inbox list instead.<br>
+	 * It replaces placeholders in an HTML template with actual mail data before sending it to the client.
+	 * @param player The {@code Player} who will view the mail.
+	 * @param mail The {@code Mail} object containing the content to display.
+	 */
 	private void showMailView(Player player, Mail mail)
 	{
 		if (mail == null)
@@ -509,38 +636,62 @@ public class MailBoard implements IWriteBoardHandler
 		
 		String content = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/mail/mail-show.html");
 		
-		String link = mail.getMailType().getBypass() + "&nbsp;&gt;&nbsp;" + mail.getSubject();
+		final String subject = mail.getSubject();
+		String link = mail.getMailType().getBypass() + "&nbsp;&gt;&nbsp;" + subject;
 		content = content.replace("%maillink%", link);
 		
 		content = content.replace("%writer%", getPlayerName(mail.getSenderId()));
-		content = content.replace("%sentDate%", mail.getFormattedSentDate());
+		content = content.replace("%sentDate%", mail.getFormattedSentDate() + " (" + Math.max(0, (mail.getSentDate().getTime() + MAIL_EXPIRE_TIME - System.currentTimeMillis()) / 86400000) + " days left)");
 		content = content.replace("%receiver%", mail.getRecipients());
 		content = content.replace("%delDate%", "Unknown");
-		content = content.replace("%title%", mail.getSubject().replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;"));
+		content = content.replace("%title%", subject.replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;"));
 		content = content.replace("%mes%", mail.getMessage().replaceAll("\r\n", "<br>").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;"));
 		content = content.replace("%mailId%", String.valueOf(mail.getId()));
 		
 		HtmlUtil.sendCBHtml(player, content);
 	}
 	
+	/**
+	 * Displays the mail writing interface to the player.<br>
+	 * This method retrieves the required HTML from {@code HtmCache}.<br>
+	 * It then sends the content to the {@code Player} using {@code HtmlUtil}.
+	 * @param player The {@code Player} who will see the write view.
+	 */
 	private static void showWriteView(Player player)
 	{
 		String content = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/mail/mail-write.html");
 		HtmlUtil.sendCBHtml(player, content);
 	}
 	
+	/**
+	 * Displays the mail reply interface to a specific player.<br>
+	 * This method generates an HTML view for replying to a message.<br>
+	 * It replaces placeholders in the template with actual mail data.
+	 * @param player The {@code Player} who will see the reply screen.
+	 * @param mail The {@code Mail} object being replied to.
+	 */
 	private static void showWriteView(Player player, Mail mail)
 	{
 		String content = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/mail/mail-reply.html");
 		
-		String link = mail.getMailType().getBypass() + "&nbsp;&gt;&nbsp;<a action=\"bypass _bbsmail;view;" + mail.getId() + "\">" + mail.getSubject() + "</a>&nbsp;&gt;&nbsp;";
+		final int mailId = mail.getId();
+		String link = mail.getMailType().getBypass() + "&nbsp;&gt;&nbsp;<a action=\"bypass _bbsmail;view;" + mailId + "\">" + mail.getSubject() + "</a>&nbsp;&gt;&nbsp;";
 		content = content.replace("%maillink%", link);
 		
 		content = content.replace("%recipients%", mail.getSenderId() == player.getObjectId() ? mail.getRecipients() : getPlayerName(mail.getSenderId()));
-		content = content.replace("%mailId%", String.valueOf(mail.getId()));
+		content = content.replace("%mailId%", String.valueOf(mailId));
 		HtmlUtil.sendCBHtml(player, content);
 	}
 	
+	/**
+	 * Sends a new mail message to multiple recipients.<br>
+	 * This method validates the sender's daily limit and recipient count.<br>
+	 * It also checks for blocked players and full mailboxes before delivery.
+	 * @param recipients The semicolon-separated list of player names to receive the mail.
+	 * @param subject The title of the mail message.
+	 * @param message The content of the mail body.
+	 * @param player The {@code Player} object who is sending the mail.
+	 */
 	public void sendMail(String recipients, String subject, String message, Player player)
 	{
 		// Current time.
@@ -550,7 +701,8 @@ public class MailBoard implements IWriteBoardHandler
 		final Timestamp ts = new Timestamp(currentDate - 86400000L);
 		
 		// Check sender mails based on previous timestamp. If more than 10 mails have been found for today, then cancel the use.
-		if (getMails(player.getObjectId()).stream().filter(l -> l.getSentDate().after(ts) && (l.getMailType() == MailType.SENTBOX)).count() >= 10)
+		final int objectId = player.getObjectId();
+		if (getMails(objectId).stream().filter(l -> l.getSentDate().after(ts) && (l.getMailType() == MailType.SENTBOX)).count() >= 10)
 		{
 			player.sendPacket(SystemMessageId.NO_MORE_MESSAGES_MAY_BE_SENT_AT_THIS_TIME_EACH_ACCOUNT_IS_ALLOWED_10_MESSAGES_PER_DAY);
 			return;
@@ -580,7 +732,7 @@ public class MailBoard implements IWriteBoardHandler
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(INSERT_MAIL))
 		{
-			ps.setInt(3, player.getObjectId());
+			ps.setInt(3, objectId);
 			ps.setString(4, "inbox");
 			ps.setString(5, recipients);
 			ps.setString(6, subject);
@@ -591,8 +743,8 @@ public class MailBoard implements IWriteBoardHandler
 			for (String recipientName : recipientNames)
 			{
 				// Recipient is an invalid player, or is the sender.
-				final int recipientId = CharInfoTable.getInstance().getIdByName(recipientName);
-				if ((recipientId <= 0) || (recipientId == player.getObjectId()))
+				final int recipientId = PlayerInfoTable.getInstance().getIdByName(recipientName);
+				if ((recipientId <= 0) || (recipientId == objectId))
 				{
 					player.sendPacket(SystemMessageId.INCORRECT_TARGET);
 					continue;
@@ -603,7 +755,7 @@ public class MailBoard implements IWriteBoardHandler
 				if (!player.isGM())
 				{
 					// Sender is a regular player, while recipient is a GM.
-					if (CharInfoTable.getInstance().getAccessLevelById(recipientId) > 0)
+					if (PlayerInfoTable.getInstance().getAccessLevelById(recipientId) > 0)
 					{
 						final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_CANNOT_SEND_MAIL_TO_A_GM_SUCH_AS_S1);
 						sm.addString(recipientName);
@@ -652,7 +804,7 @@ public class MailBoard implements IWriteBoardHandler
 				ps.setInt(2, recipientId);
 				ps.addBatch();
 				
-				getMails(recipientId).add(new Mail(id, recipientId, player.getObjectId(), MailType.INBOX, recipients, subject, message, time, formattedTime, true));
+				getMails(recipientId).add(new Mail(id, recipientId, objectId, MailType.INBOX, recipients, subject, message, time, formattedTime, true));
 				
 				if (recipientPlayer != null)
 				{
@@ -668,8 +820,8 @@ public class MailBoard implements IWriteBoardHandler
 				final int id = getNewMailId();
 				
 				ps.setInt(1, id);
-				ps.setInt(2, player.getObjectId());
-				ps.setInt(3, player.getObjectId());
+				ps.setInt(2, objectId);
+				ps.setInt(3, objectId);
 				ps.setString(4, "sentbox");
 				ps.setString(5, recipients);
 				ps.setString(6, subject);
@@ -678,7 +830,7 @@ public class MailBoard implements IWriteBoardHandler
 				ps.setInt(9, 0);
 				ps.execute();
 				
-				getMails(player.getObjectId()).add(new Mail(id, player.getObjectId(), player.getObjectId(), MailType.SENTBOX, recipients, subject, message, time, formattedTime, false));
+				getMails(objectId).add(new Mail(id, objectId, objectId, MailType.SENTBOX, recipients, subject, message, time, formattedTime, false));
 				
 				player.sendPacket(SystemMessageId.YOU_VE_SENT_MAIL);
 			}
@@ -689,6 +841,15 @@ public class MailBoard implements IWriteBoardHandler
 		}
 	}
 	
+	/**
+	 * Calculates the number of mails that match specific criteria.<br>
+	 * It filters mails based on their location, type, and search terms.
+	 * @param objectId The unique identifier for the mail container.
+	 * @param location The {@code MailType} to filter by.
+	 * @param type The category of the search, such as "title" or sender name.
+	 * @param search The string used to filter the results.
+	 * @return The total count of mails matching the provided filters.
+	 */
 	private int getMailCount(int objectId, MailType location, String type, String search)
 	{
 		int count = 0;
@@ -702,14 +863,15 @@ public class MailBoard implements IWriteBoardHandler
 					continue;
 				}
 				
-				if (byTitle && mail.getSubject().toLowerCase().contains(search.toLowerCase()))
+				final String searchLower = search.toLowerCase();
+				if (byTitle && mail.getSubject().toLowerCase().contains(searchLower))
 				{
 					count++;
 				}
 				else if (!byTitle)
 				{
 					String writer = getPlayerName(mail.getSenderId());
-					if (writer.toLowerCase().contains(search.toLowerCase()))
+					if (writer.toLowerCase().contains(searchLower))
 					{
 						count++;
 					}
@@ -730,6 +892,12 @@ public class MailBoard implements IWriteBoardHandler
 		return count;
 	}
 	
+	/**
+	 * Removes a specific mail from the player's list.<br>
+	 * This method cleans up both the memory cache and the database.
+	 * @param player The {@code Player} who owns the mail.
+	 * @param mailId The unique identifier of the mail to delete.
+	 */
 	private void deleteMail(Player player, int mailId)
 	{
 		// Cleanup memory.
@@ -748,6 +916,13 @@ public class MailBoard implements IWriteBoardHandler
 		}
 	}
 	
+	/**
+	 * Marks a specific mail as read in the database.<br>
+	 * This method updates the status of the mail associated with the provided {@code mailId}.<br>
+	 * It also updates the {@code Mail} object in the current session if it exists.
+	 * @param player The {@code Player} who is viewing the mail.
+	 * @param mailId The unique identifier of the mail to be marked as read.
+	 */
 	private void setMailAsRead(Player player, int mailId)
 	{
 		final Mail mail = getMail(player, mailId);
@@ -768,6 +943,14 @@ public class MailBoard implements IWriteBoardHandler
 		}
 	}
 	
+	/**
+	 * Updates the storage location of a specific mail for a player.<br>
+	 * This method modifies the {@code MailType} in memory and updates the database.<br>
+	 * If the mail does not exist, no changes are made.
+	 * @param player The {@code Player} who owns the mail.
+	 * @param mailId The unique identifier of the mail to update.
+	 * @param location The new {@code MailType} for the mail.
+	 */
 	private void setMailLocation(Player player, int mailId, MailType location)
 	{
 		final Mail mail = getMail(player, mailId);
@@ -789,25 +972,50 @@ public class MailBoard implements IWriteBoardHandler
 		}
 	}
 	
+	/**
+	 * Checks if the inbox for a specific object is full.<br>
+	 * It returns {@code true} if there are 100 or more mails in the inbox.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if the inbox is full, {@code false} otherwise.
+	 */
 	private boolean isInboxFull(int objectId)
 	{
 		return getMailCount(objectId, MailType.INBOX, "", "") >= 100;
 	}
 	
+	/**
+	 * Displays the last forum page for a specific player.<br>
+	 * This method calculates the correct page and type based on the {@code Player} mail position.<br>
+	 * It then calls {@code showMailList} to render the content.
+	 * @param player The {@code Player} object whose mail list will be displayed.
+	 */
 	private void showLastForum(Player player)
 	{
-		final int page = player.getMailPosition() % 1000;
-		final int type = player.getMailPosition() / 1000;
+		final int mailPosition = player.getMailPosition();
+		final int page = mailPosition % 1000;
+		final int type = mailPosition / 1000;
 		
 		showMailList(player, page, MailType.VALUES[type]);
 	}
 	
+	/**
+	 * Retrieves the display name of a player based on their unique ID.<br>
+	 * It returns {@code Unknown} if no name is found in the database.
+	 * @param objectId The unique identifier for the player.
+	 * @return The name of the player as a {@code String}.
+	 */
 	private static String getPlayerName(int objectId)
 	{
-		final String name = CharInfoTable.getInstance().getNameById(objectId);
+		final String name = PlayerInfoTable.getInstance().getNameById(objectId);
 		return (name == null) ? "Unknown" : name;
 	}
 	
+	/**
+	 * Calculates the total number of pages based on the amount of mail.<br>
+	 * Each page displays up to {@code 10} items.
+	 * @param mailCount The total number of mails to be displayed.
+	 * @return The calculated number of pages as an {@code int}.
+	 */
 	private static int getPagesCount(int mailCount)
 	{
 		if (mailCount < 1)
@@ -823,6 +1031,12 @@ public class MailBoard implements IWriteBoardHandler
 		return (mailCount / 10) + 1;
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * It checks if the community board feature is enabled in {@code GeneralConfig}.<br>
+	 * If the player has unread mail, it sends them a notification message.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	private void onPlayerLogin(OnPlayerLogin event)
 	{
 		if (GeneralConfig.ENABLE_COMMUNITY_BOARD)
@@ -836,6 +1050,11 @@ public class MailBoard implements IWriteBoardHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code MailBoard} class.<br>
+	 * This method provides a global access point for the mail board system.
+	 * @return The single instance of {@code MailBoard}.
+	 */
 	public static MailBoard getInstance()
 	{
 		return SingletonHolder.INSTANCE;

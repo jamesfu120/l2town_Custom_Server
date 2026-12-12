@@ -115,6 +115,11 @@ public class Q11000_MoonKnight extends Quest
 			}
 			case "30939-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -164,7 +169,7 @@ public class Q11000_MoonKnight extends Quest
 				{
 					qs.setCond(9, true);
 					takeItems(player, TUREK_ORC_ORDER, 1);
-					takeItems(player, ROLENTO_BAG, 1);
+					takeItems(player, ROLENTO_BAG, -1);
 					takeItems(player, IRON_SCALE_GUILD_CERTIFICATE, 1);
 					htmltext = event;
 				}
@@ -305,7 +310,7 @@ public class Q11000_MoonKnight extends Quest
 						{
 							if (hasQuestItems(talker, AMORA_RECEIPT))
 							{
-								takeItems(talker, AMORA_RECEIPT, 1);
+								takeItems(talker, AMORA_RECEIPT, -1);
 								htmltext = "30208-03.html";
 								qs.setCond(4, true);
 							}

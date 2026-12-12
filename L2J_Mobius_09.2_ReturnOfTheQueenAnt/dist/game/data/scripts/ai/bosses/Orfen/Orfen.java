@@ -28,7 +28,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -56,8 +55,9 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
- * Orfen's AI
- * @author Notorion
+ * This class handles the AI logic for the {@code Orfen} grand boss.<br>
+ * It manages spawn cycles, minion behavior, and teleport mechanics based on health thresholds.
+ * @author Notorion, Mobius
  */
 public class Orfen extends Script
 {
@@ -180,6 +180,12 @@ public class Orfen extends Script
 	private boolean _hp75SpeechDone = false;
 	private boolean _hp60SpeechDone = false;
 	
+	/**
+	 * Private constructor for the {@code Orfen} class.<br>
+	 * Initializes boss IDs and faction relations.<br>
+	 * Sets up the initial spawn state based on current status.<br>
+	 * Handles immediate respawn or timer initialization.
+	 */
 	private Orfen()
 	{
 		addAttackId(ORFEN, ARIMA, TORFEDO, HARANA);
@@ -208,136 +214,15 @@ public class Orfen extends Script
 		initializeRespawn();
 	}
 	
-	private void initializeRespawn()
-	{
-		try
-		{
-			final int status = GrandBossManager.getInstance().getStatus(ORFEN);
-			if (status == ALIVE) // Status 0
-			{
-				spawnOrfen();
-			}
-			else if (status == DEAD) // Status 1
-			{
-				scheduleNextRespawn();
-			}
-			else
-			{
-				scheduleNextRespawn();
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.severe("Orfen: Error during initialization: " + e.getMessage());
-		}
-	}
-	
-	private void scheduleNextRespawn()
-	{
-		final long currentTime = System.currentTimeMillis();
-		final Calendar nextRespawn = getNextRespawnTime();
-		final long delay = nextRespawn.getTimeInMillis() - currentTime;
-		
-		LOGGER.info("Orfen: Next respawn scheduled for " + nextRespawn.getTime() + " in " + delay + "ms");
-		
-		ThreadPool.schedule(() ->
-		{
-			if (GrandBossManager.getInstance().getStatus(ORFEN) == DEAD)
-			{
-				spawnOrfen();
-			}
-		}, delay);
-	}
-	
-	private void spawnOrfen()
-	{
-		try
-		{
-			if ((_orfenInstance != null) && !_orfenInstance.isDead())
-			{
-				LOGGER.info("Orfen: Attempted to spawn Orfen but she is already alive.");
-				return;
-			}
-			
-			_orfenInstance = null;
-			
-			final Npc bossNpc = addSpawn(ORFEN, SPAWN_LOCATION, false, 0);
-			
-			if (bossNpc == null)
-			{
-				LOGGER.severe("Orfen: Failed to spawn boss via addSpawn()");
-				return;
-			}
-			
-			final GrandBoss orfen = (GrandBoss) bossNpc;
-			GrandBossManager.getInstance().setStatus(ORFEN, ALIVE);
-			orfen.setRandomWalking(false);
-			orfen.setRandomAnimation(false);
-			_orfenInstance = orfen;
-			spawnBoss(orfen);
-			cancelQuestTimer("DISTANCE_CHECK", orfen, null);
-			startQuestTimer("DISTANCE_CHECK", 5000, orfen, null, true);
-			
-			LOGGER.info("Orfen: Boss spawned successfully at " + SPAWN_LOCATION + " with ObjectId: " + orfen.getObjectId());
-		}
-		catch (Exception e)
-		{
-			LOGGER.severe("Orfen: Error spawning boss: " + e.getMessage());
-			e.printStackTrace();
-		}
-	}
-	
-	private Calendar getNextRespawnTime()
-	{
-		final Calendar nextRespawn = Calendar.getInstance();
-		
-		// Orfen Spawn Thursday 21:00
-		nextRespawn.set(Calendar.DAY_OF_WEEK, SPAWN_DAY);
-		nextRespawn.set(Calendar.HOUR_OF_DAY, SPAWN_HOUR);
-		nextRespawn.set(Calendar.MINUTE, SPAWN_MINUTE);
-		nextRespawn.set(Calendar.SECOND, 0);
-		nextRespawn.set(Calendar.MILLISECOND, 0);
-		
-		if (nextRespawn.getTimeInMillis() < System.currentTimeMillis())
-		{
-			nextRespawn.add(Calendar.WEEK_OF_YEAR, 1);
-		}
-		
-		return nextRespawn;
-	}
-	
-	public void spawnBoss(GrandBoss npc)
-	{
-		GrandBossManager.getInstance().addBoss(npc);
-		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
-		GlobalVariablesManager.getInstance().set(FOG_VARIABLE, false);
-		
-		if (FOG_EFFECT_ZONE != null)
-		{
-			FOG_EFFECT_ZONE.setEnabled(false);
-		}
-		
-		_firstWaveDone = false;
-		_fogWaveAt50HP = false;
-		_arimaActive = false;
-		_arimaOnCooldown = false;
-		_arimaLockedIn = false;
-		_lastAttackTime = 0;
-		_minions.clear();
-		
-		_firstAttackSpeechDone = false;
-		_hp75SpeechDone = false;
-		_hp60SpeechDone = false;
-		
-		_arimaShroudLevel.clear();
-		_arimaHitCount.clear();
-		_arimaDegradeTimerStart.clear();
-		_arimaRegressTimerRemain.clear();
-		_arimaRegressTimerStart.clear();
-	}
-	
+	/**
+	 * Handles specific logic for various boss events.<br>
+	 * This method processes actions like spawning the boss, checking positions, and managing minions.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.startsWith("SHROUD_REGRESS_CHECK_"))
 		{
@@ -346,7 +231,7 @@ public class Orfen extends Script
 				levelUpShroud(npc);
 			}
 			
-			return null;
+			return;
 		}
 		
 		switch (event)
@@ -355,11 +240,11 @@ public class Orfen extends Script
 			{
 				if ((npc == null) || npc.isDead())
 				{
-					cancelQuestTimers("DISTANCE_CHECK");
+					cancelScriptTimers("DISTANCE_CHECK");
 				}
 				else if (npc.calculateDistance2D(npc.getSpawn()) > 3000)
 				{
-					LOGGER.info("Orfen AI: Maximum distance (3000) reached. Returning to spawn.");
+					// LOGGER.info("Orfen AI: Maximum distance (3000) reached. Returning to spawn.");
 					npc.teleToLocation(SPAWN_LOCATION, true);
 					if (npc.isAttackable())
 					{
@@ -389,7 +274,7 @@ public class Orfen extends Script
 						if (shroudVisual != null)
 						{
 							shroudVisual.applyEffects(npc, npc);
-							LOGGER.info("Orfen AI: Visual shield Lv." + level + " applied to Arima [" + npc.getObjectId() + "]");
+							// LOGGER.info("Orfen AI: Visual shield Lv." + level + " applied to Arima [" + npc.getObjectId() + "]");
 						}
 					}
 				}
@@ -425,13 +310,13 @@ public class Orfen extends Script
 				
 				if ((npc == null) || npc.isDead() || !_arimaActive)
 				{
-					cancelQuestTimer("arima_check_timer", npc, null);
+					cancelScriptTimer("arima_check_timer", npc);
 					break;
 				}
 				
 				if (_arimaLockedIn)
 				{
-					cancelQuestTimer("arima_check_timer", npc, null);
+					cancelScriptTimer("arima_check_timer", npc);
 					break;
 				}
 				
@@ -451,12 +336,12 @@ public class Orfen extends Script
 				
 				if (timeout)
 				{
-					LOGGER.info("Orfen AI: Arima Check: Timeout (3 min) reached. Deleting Arimas.");
+					// LOGGER.info("Orfen AI: Arima Check: Timeout (3 min) reached. Deleting Arimas.");
 					despawnMinionsById(true, ARIMA);
 					_arimaActive = false;
-					cancelQuestTimer("arima_check_timer", npc, null);
+					cancelScriptTimer("arima_check_timer", npc);
 					_arimaOnCooldown = true;
-					startQuestTimer("arima_respawn_cooldown", 60000, npc, null);
+					startScriptTimer("arima_respawn_cooldown", 60000, npc);
 				}
 				break;
 			}
@@ -469,17 +354,180 @@ public class Orfen extends Script
 			{
 				if ((npc != null) && !npc.isDead() && !_firstWaveDone)
 				{
-					LOGGER.info("Orfen AI: 1-minute timer reached. Spawning monsters and activating fog.");
+					// LOGGER.info("Orfen AI: 1-minute timer reached. Spawning monsters and activating fog.");
 					_firstWaveDone = true;
 					spawnTorfedoAndHarana(npc);
 				}
 				break;
 			}
+			case "RESPAWN_ORFEN":
+			{
+				if (GrandBossManager.getInstance().getStatus(ORFEN) == DEAD)
+				{
+					spawnOrfen();
+				}
+				break;
+			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Sets up the initial state for the boss respawn logic.<br>
+	 * It checks the current status of {@code ORFEN} via {@code GrandBossManager}.<br>
+	 * If the boss is alive, it calls {@code spawnOrfen()}.<br>
+	 * Otherwise, it schedules the next respawn time.
+	 */
+	private void initializeRespawn()
+	{
+		try
+		{
+			final int status = GrandBossManager.getInstance().getStatus(ORFEN);
+			if (status == ALIVE) // Status 0
+			{
+				spawnOrfen();
+			}
+			else if (status == DEAD) // Status 1
+			{
+				scheduleNextRespawn();
+			}
+			else
+			{
+				scheduleNextRespawn();
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.severe("Orfen: Error during initialization: " + e.getMessage());
+		}
+	}
+	
+	/**
+	 * Calculates the time until the next respawn.<br>
+	 * Schedules a task to spawn {@code Orfen} if it is currently dead.<br>
+	 * Uses a script timer to handle the delayed execution.
+	 */
+	private void scheduleNextRespawn()
+	{
+		final long currentTime = System.currentTimeMillis();
+		final Calendar nextRespawn = getNextRespawnTime();
+		final long delay = nextRespawn.getTimeInMillis() - currentTime;
+		
+		// LOGGER.info("Orfen: Next respawn scheduled for " + nextRespawn.getTime() + " in " + delay + "ms");
+		
+		startScriptTimer("RESPAWN_ORFEN", delay);
+	}
+	
+	/**
+	 * Handles the logic for spawning the Orfen boss.<br>
+	 * It checks if the boss is already alive before creating a new instance.<br>
+	 * The method initializes the boss state and starts required quest timers.
+	 */
+	private void spawnOrfen()
+	{
+		try
+		{
+			if ((_orfenInstance != null) && !_orfenInstance.isDead())
+			{
+				LOGGER.info("Orfen: Attempted to spawn Orfen but she is already alive.");
+				return;
+			}
+			
+			_orfenInstance = null;
+			
+			final Npc bossNpc = addSpawn(ORFEN, SPAWN_LOCATION, false, 0);
+			
+			if (bossNpc == null)
+			{
+				LOGGER.severe("Orfen: Failed to spawn boss via addSpawn()");
+				return;
+			}
+			
+			final GrandBoss orfen = (GrandBoss) bossNpc;
+			GrandBossManager.getInstance().setStatus(ORFEN, ALIVE);
+			orfen.setRandomWalking(false);
+			orfen.setRandomAnimation(false);
+			_orfenInstance = orfen;
+			spawnBoss(orfen);
+			startScriptTimer("DISTANCE_CHECK", 5000, orfen, true);
+			
+			// LOGGER.info("Orfen: Boss spawned successfully at " + SPAWN_LOCATION + " with ObjectId: " + orfen.getObjectId());
+		}
+		catch (Exception e)
+		{
+			LOGGER.severe("Orfen: Error spawning boss: " + e.getMessage());
+			e.printStackTrace();
+		}
+	}
+	
+	/**
+	 * Calculates the date and time for the next boss respawn.<br>
+	 * It checks if the scheduled spawn time has already passed today.<br>
+	 * If it has passed, it adds one week to the result.
+	 * @return a {@code Calendar} object representing the next spawn time.
+	 */
+	private Calendar getNextRespawnTime()
+	{
+		final Calendar nextRespawn = Calendar.getInstance();
+		
+		// Orfen Spawn Thursday 21:00
+		nextRespawn.set(Calendar.DAY_OF_WEEK, SPAWN_DAY);
+		nextRespawn.set(Calendar.HOUR_OF_DAY, SPAWN_HOUR);
+		nextRespawn.set(Calendar.MINUTE, SPAWN_MINUTE);
+		nextRespawn.set(Calendar.SECOND, 0);
+		nextRespawn.set(Calendar.MILLISECOND, 0);
+		
+		if (nextRespawn.getTimeInMillis() < System.currentTimeMillis())
+		{
+			nextRespawn.add(Calendar.WEEK_OF_YEAR, 1);
+		}
+		
+		return nextRespawn;
+	}
+	
+	/**
+	 * Spawns the boss into the game world.<br>
+	 * Registers the {@code GrandBoss} with the manager and plays a sound.<br>
+	 * This method also spawns four minions around the boss location.<br>
+	 * It starts timers to monitor both the boss and minion positions.
+	 * @param npc The {@code GrandBoss} instance to spawn.
+	 */
+	public void spawnBoss(GrandBoss npc)
+	{
+		GrandBossManager.getInstance().addBoss(npc);
+		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
+		GlobalVariablesManager.getInstance().set(FOG_VARIABLE, false);
+		
+		if (FOG_EFFECT_ZONE != null)
+		{
+			FOG_EFFECT_ZONE.setEnabled(false);
+		}
+		
+		_firstWaveDone = false;
+		_fogWaveAt50HP = false;
+		_arimaActive = false;
+		_arimaOnCooldown = false;
+		_arimaLockedIn = false;
+		_lastAttackTime = 0;
+		_minions.clear();
+		
+		_firstAttackSpeechDone = false;
+		_hp75SpeechDone = false;
+		_hp60SpeechDone = false;
+		
+		_arimaShroudLevel.clear();
+		_arimaHitCount.clear();
+		_arimaDegradeTimerStart.clear();
+		_arimaRegressTimerRemain.clear();
+		_arimaRegressTimerStart.clear();
+	}
+	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It handles logic specific to the boss's behavior upon detection.
+	 * @param npc The {@code Npc} instance that has been entered by the player.
+	 * @param player The {@code Player} instance that triggered the aggro.
+	 * @param isSummon A boolean indicating if the action was performed by a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -489,16 +537,32 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks the current shroud level for the specific {@code Npc}.<br>
+	 * If the level is greater than {@code 0}, it starts a quest timer.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		final int level = _arimaShroudLevel.getOrDefault(npc, 0);
 		if (level > 0)
 		{
-			startQuestTimer("REAPPLY_SHROUD", 100, npc, null);
+			startScriptTimer("REAPPLY_SHROUD", 100, npc);
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It validates player requirements like level and zone location.<br>
+	 * It triggers specific boss behaviors, sounds, and skills based on health thresholds.<br>
+	 * It manages minion spawning and shroud degradation for specific entities.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -508,241 +572,250 @@ public class Orfen extends Script
 		}
 		
 		final int npcId = npc.getId();
-		if (npcId == ORFEN)
+		switch (npcId)
 		{
-			if (ARENA_ZONE == null)
+			case ORFEN:
 			{
-				LOGGER.warning("Orfen: ARENA_ZONE is null in onAttack.");
-				return;
-			}
-			
-			if (!ARENA_ZONE.isInsideZone(attacker))
-			{
-				attacker.teleToLocation(TELEPORT_OUT_LOCATION, false);
-				return;
-			}
-			
-			if (REQUIRE_CC_CHECK)
-			{
-				if (isPlayerInValidCommandChannel(attacker))
+				if (ARENA_ZONE == null)
 				{
-					final CommandChannel cc = attacker.getParty().getCommandChannel();
-					for (Player member : cc.getMembers())
-					{
-						if (member.getLevel() < ORFEN_MIN_LEVEL)
-						{
-							attacker.teleToLocation(TELEPORT_OUT_LOCATION, false);
-							return;
-						}
-					}
+					LOGGER.warning("Orfen: ARENA_ZONE is null in onAttack.");
+					return;
 				}
-				else if (attacker.getLevel() < ORFEN_MIN_LEVEL)
+				
+				if (!ARENA_ZONE.isInsideZone(attacker))
 				{
 					attacker.teleToLocation(TELEPORT_OUT_LOCATION, false);
 					return;
 				}
 				
-				if (!isPlayerInValidCommandChannel(attacker))
+				if (REQUIRE_CC_CHECK)
 				{
-					attacker.teleToLocation(TELEPORT_OUT_LOCATION, false);
-					return;
-				}
-			}
-			
-			_lastAttackTime = System.currentTimeMillis();
-			
-			if (!_firstAttackSpeechDone)
-			{
-				_firstAttackSpeechDone = true;
-				
-				broadcastPacketToZone(new PlaySound(3, FIRST_ATTACK_VOICE, 0, 0, 0, 0, 0));
-				npc.broadcastSay(ChatType.NPC_GENERAL, FIRST_ATTACK_MESSAGE);
-			}
-			
-			if (!_arimaActive && !_arimaOnCooldown)
-			{
-				_arimaActive = true;
-				
-				final boolean hasExistingArimas = _minions.stream().anyMatch(m -> (m != null) && !m.isDead() && (m.getId() == ARIMA));
-				if (hasExistingArimas)
-				{
-					for (Npc minion : _minions)
+					if (isPlayerInValidCommandChannel(attacker))
 					{
-						if ((minion != null) && !minion.isDead() && (minion.getId() == ARIMA))
+						final CommandChannel cc = attacker.getParty().getCommandChannel();
+						for (Player member : cc.getMembers())
 						{
-							minion.setTarget(attacker);
-							minion.getAI().setIntentionAttack(attacker);
-						}
-					}
-				}
-				else
-				{
-					spawnArima(npc);
-				}
-				
-				startQuestTimer("arima_check_timer", 10000, npc, null, true);
-				
-				if (!_firstWaveDone)
-				{
-					startQuestTimer("spawn_wave_and_fog", 60000, npc, null);
-				}
-			}
-			
-			if (!_arimaActive && _firstWaveDone && !_arimaLockedIn)
-			{
-				_arimaActive = true;
-				_arimaLockedIn = true;
-				
-				final boolean hasExistingArimas = _minions.stream().anyMatch(m -> (m != null) && !m.isDead() && (m.getId() == ARIMA));
-				if (hasExistingArimas)
-				{
-					final WorldObject orfenTarget = npc.getTarget();
-					for (Npc minion : _minions)
-					{
-						if ((minion != null) && !minion.isDead() && (minion.getId() == ARIMA) && (orfenTarget != null) && orfenTarget.isPlayer())
-						{
-							minion.setTarget(orfenTarget);
-							minion.getAI().setIntentionAttack(orfenTarget);
-						}
-					}
-				}
-				else
-				{
-					spawnArima(npc);
-				}
-			}
-			
-			final double hpPercent = npc.getCurrentHpPercent();
-			if ((hpPercent <= 75) && (hpPercent > 70) && !_hp75SpeechDone)
-			{
-				_hp75SpeechDone = true;
-				
-				broadcastPacketToZone(new PlaySound(3, HP_75_VOICE, 0, 0, 0, 0, 0));
-				npc.broadcastSay(ChatType.NPC_GENERAL, HP_75_MESSAGE);
-			}
-			
-			if ((hpPercent <= 65) && (hpPercent > 60) && !_hp60SpeechDone)
-			{
-				_hp60SpeechDone = true;
-				
-				broadcastPacketToZone(new PlaySound(3, HP_60_VOICE, 0, 0, 0, 0, 0));
-				npc.broadcastSay(ChatType.NPC_GENERAL, HP_60_MESSAGE);
-			}
-			
-			if ((hpPercent <= 50) && !_fogWaveAt50HP)
-			{
-				_fogWaveAt50HP = true;
-				
-				if (hpPercent > 30)
-				{
-					
-					final SkillHolder buff50 = ORFEN_50HP_BUFF;
-					final Skill buffSkill = buff50.getSkill();
-					if (buffSkill != null)
-					{
-						buffSkill.applyEffects(npc, npc);
-						LOGGER.info("Orfen AI: 50% HP reached, applying self-buff (Skill ID: " + buff50.getSkillId() + ").");
-					}
-					
-					if (ARENA_ZONE != null)
-					{
-						for (Player p : ARENA_ZONE.getPlayersInside())
-						{
-							if (p != null)
+							if (member.getLevel() < ORFEN_MIN_LEVEL)
 							{
-								p.sendPacket(new PlaySound(3, HP_50_VOICE, 0, 0, 0, 0, 0));
+								attacker.teleToLocation(TELEPORT_OUT_LOCATION, false);
+								return;
 							}
 						}
 					}
-					
-					npc.broadcastSay(ChatType.NPC_GENERAL, HP_50_MESSAGE);
-				}
-				
-				final boolean hadOldMinions = _minions.stream().anyMatch(m -> (m != null) && !m.isDead() && ((m.getId() == TORFEDO) || (m.getId() == HARANA)));
-				if (hadOldMinions)
-				{
-					despawnMinionsById(true, TORFEDO, HARANA);
-				}
-				
-				spawnTorfedoAndHarana(npc);
-			}
-			
-			if (manageSkills(npc) && npc.isInsideRadius2D(attacker, 1000))
-			{
-				
-				final int chance = getRandom(1000);
-				SkillHolder skillToUse = null;
-				
-				if (chance < 100) // 10% (0-99)
-				{
-					skillToUse = ORFEN_SLASHER;
-				}
-				else if (chance < 370) // 27% (100-369)
-				{
-					skillToUse = ORFEN_FATAL_SLASHER;
-				}
-				else if (chance < 780) // 41% (370-779)
-				{
-					skillToUse = ORFEN_ENERGY_SCATTER;
-				}
-				else if (chance < 1000) // 22% (780-999)
-				{
-					skillToUse = ORFEN_FURY_ENERGY_WAVE;
-				}
-				
-				if (skillToUse != null)
-				{
-					final Skill skill = skillToUse.getSkill();
-					if (skill != null)
+					else if (attacker.getLevel() < ORFEN_MIN_LEVEL)
 					{
-						npc.setTarget(attacker);
-						npc.doCast(skill);
+						attacker.teleToLocation(TELEPORT_OUT_LOCATION, false);
+						return;
+					}
+					
+					if (!isPlayerInValidCommandChannel(attacker))
+					{
+						attacker.teleToLocation(TELEPORT_OUT_LOCATION, false);
+						return;
+					}
+				}
+				
+				_lastAttackTime = System.currentTimeMillis();
+				
+				if (!_firstAttackSpeechDone)
+				{
+					_firstAttackSpeechDone = true;
+					
+					broadcastPacketToZone(new PlaySound(3, FIRST_ATTACK_VOICE, 0, 0, 0, 0, 0));
+					npc.broadcastSay(ChatType.NPC_GENERAL, FIRST_ATTACK_MESSAGE);
+				}
+				
+				if (!_arimaActive && !_arimaOnCooldown)
+				{
+					_arimaActive = true;
+					
+					final boolean hasExistingArimas = _minions.stream().anyMatch(m -> (m != null) && !m.isDead() && (m.getId() == ARIMA));
+					if (hasExistingArimas)
+					{
+						for (Npc minion : _minions)
+						{
+							if ((minion != null) && !minion.isDead() && (minion.getId() == ARIMA))
+							{
+								minion.setTarget(attacker);
+								minion.getAI().setIntentionAttack(attacker);
+							}
+						}
+					}
+					else
+					{
+						spawnArima(npc);
+					}
+					
+					startScriptTimer("arima_check_timer", 10000, npc, true);
+					
+					if (!_firstWaveDone)
+					{
+						startScriptTimer("spawn_wave_and_fog", 60000, npc);
+					}
+				}
+				
+				if (!_arimaActive && _firstWaveDone && !_arimaLockedIn)
+				{
+					_arimaActive = true;
+					_arimaLockedIn = true;
+					
+					final boolean hasExistingArimas = _minions.stream().anyMatch(m -> (m != null) && !m.isDead() && (m.getId() == ARIMA));
+					if (hasExistingArimas)
+					{
+						final WorldObject orfenTarget = npc.getTarget();
+						for (Npc minion : _minions)
+						{
+							if ((minion != null) && !minion.isDead() && (minion.getId() == ARIMA) && (orfenTarget != null) && orfenTarget.isPlayer())
+							{
+								minion.setTarget(orfenTarget);
+								minion.getAI().setIntentionAttack(orfenTarget);
+							}
+						}
+					}
+					else
+					{
+						spawnArima(npc);
+					}
+				}
+				
+				final double hpPercent = npc.getCurrentHpPercent();
+				if ((hpPercent <= 75) && (hpPercent > 70) && !_hp75SpeechDone)
+				{
+					_hp75SpeechDone = true;
+					
+					broadcastPacketToZone(new PlaySound(3, HP_75_VOICE, 0, 0, 0, 0, 0));
+					npc.broadcastSay(ChatType.NPC_GENERAL, HP_75_MESSAGE);
+				}
+				
+				if ((hpPercent <= 65) && (hpPercent > 60) && !_hp60SpeechDone)
+				{
+					_hp60SpeechDone = true;
+					
+					broadcastPacketToZone(new PlaySound(3, HP_60_VOICE, 0, 0, 0, 0, 0));
+					npc.broadcastSay(ChatType.NPC_GENERAL, HP_60_MESSAGE);
+				}
+				
+				if ((hpPercent <= 50) && !_fogWaveAt50HP)
+				{
+					_fogWaveAt50HP = true;
+					
+					if (hpPercent > 30)
+					{
+						final SkillHolder buff50 = ORFEN_50HP_BUFF;
+						final Skill buffSkill = buff50.getSkill();
+						if (buffSkill != null)
+						{
+							buffSkill.applyEffects(npc, npc);
+							// LOGGER.info("Orfen AI: 50% HP reached, applying self-buff (Skill ID: " + buff50.getSkillId() + ").");
+						}
+						
+						if (ARENA_ZONE != null)
+						{
+							for (Player p : ARENA_ZONE.getPlayersInside())
+							{
+								if (p != null)
+								{
+									p.sendPacket(new PlaySound(3, HP_50_VOICE, 0, 0, 0, 0, 0));
+								}
+							}
+						}
+						
+						npc.broadcastSay(ChatType.NPC_GENERAL, HP_50_MESSAGE);
+					}
+					
+					final boolean hadOldMinions = _minions.stream().anyMatch(m -> (m != null) && !m.isDead() && ((m.getId() == TORFEDO) || (m.getId() == HARANA)));
+					if (hadOldMinions)
+					{
+						despawnMinionsById(true, TORFEDO, HARANA);
+					}
+					
+					spawnTorfedoAndHarana(npc);
+				}
+				
+				if (manageSkills(npc) && npc.isInsideRadius2D(attacker, 1000))
+				{
+					final int chance = getRandom(1000);
+					SkillHolder skillToUse = null;
+					
+					if (chance < 100) // 10% (0-99)
+					{
+						skillToUse = ORFEN_SLASHER;
+					}
+					else if (chance < 370) // 27% (100-369)
+					{
+						skillToUse = ORFEN_FATAL_SLASHER;
+					}
+					else if (chance < 780) // 41% (370-779)
+					{
+						skillToUse = ORFEN_ENERGY_SCATTER;
+					}
+					else if (chance < 1000) // 22% (780-999)
+					{
+						skillToUse = ORFEN_FURY_ENERGY_WAVE;
+					}
+					
+					if (skillToUse != null)
+					{
+						final Skill skill = skillToUse.getSkill();
+						if (skill != null)
+						{
+							npc.setTarget(attacker);
+							npc.doCast(skill);
+						}
 					}
 				}
 			}
-		}
-		else if (npcId == ARIMA)
-		{
-			if (_orfenInstance != null)
+			case ARIMA:
 			{
-				_lastAttackTime = System.currentTimeMillis();
-			}
-			
-			if (getRandom(10) != 0)
-			{
-				return;
-			}
-			
-			final int currentLevel = _arimaShroudLevel.getOrDefault(npc, 0);
-			if (currentLevel > 0)
-			{
-				int hits = _arimaHitCount.getOrDefault(npc, 0) + 1;
-				long degradeStartTime = _arimaDegradeTimerStart.getOrDefault(npc, 0L);
-				if (degradeStartTime == 0L)
+				if (_orfenInstance != null)
 				{
-					degradeStartTime = System.currentTimeMillis();
-					_arimaDegradeTimerStart.put(npc, degradeStartTime);
+					_lastAttackTime = System.currentTimeMillis();
 				}
 				
-				if ((System.currentTimeMillis() - degradeStartTime) > ARIMA_DEGRADE_TIMER_MS)
+				if (getRandom(10) != 0)
 				{
-					hits = 1;
-					_arimaDegradeTimerStart.put(npc, System.currentTimeMillis());
+					return;
 				}
 				
-				final int hitsNeeded = ARIMA_HITS_PER_LEVEL.getOrDefault(currentLevel, 10);
-				if (hits >= hitsNeeded)
+				final int currentLevel = _arimaShroudLevel.getOrDefault(npc, 0);
+				if (currentLevel > 0)
 				{
-					levelDownShroud(npc);
-				}
-				else
-				{
-					_arimaHitCount.put(npc, hits);
+					int hits = _arimaHitCount.getOrDefault(npc, 0) + 1;
+					long degradeStartTime = _arimaDegradeTimerStart.getOrDefault(npc, 0L);
+					if (degradeStartTime == 0L)
+					{
+						degradeStartTime = System.currentTimeMillis();
+						_arimaDegradeTimerStart.put(npc, degradeStartTime);
+					}
+					
+					final long currentTime = System.currentTimeMillis();
+					if ((currentTime - degradeStartTime) > ARIMA_DEGRADE_TIMER_MS)
+					{
+						hits = 1;
+						_arimaDegradeTimerStart.put(npc, currentTime);
+					}
+					
+					final int hitsNeeded = ARIMA_HITS_PER_LEVEL.getOrDefault(currentLevel, 10);
+					if (hits >= hitsNeeded)
+					{
+						levelDownShroud(npc);
+					}
+					else
+					{
+						_arimaHitCount.put(npc, hits);
+					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Checks if the {@code Npc} is currently allowed to use skills.<br>
+	 * It returns {@code false} if the {@code Npc} is already casting a skill.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param npc The {@code Npc} instance to check.
+	 * @return {@code true} if the {@code Npc} can cast skills, or {@code false} otherwise.
+	 */
 	private boolean manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow())
@@ -753,6 +826,14 @@ public class Orfen extends Script
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method updates the boss status and schedules the next respawn time.<br>
+	 * It also manages quest timers and minion spawning states.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -767,16 +848,16 @@ public class Orfen extends Script
 				_orfenInstance = null;
 				final long currentTime = System.currentTimeMillis();
 				GlobalVariablesManager.getInstance().set("ORFEN_LAST_DEATH_TIME", currentTime);
-				LOGGER.info("Orfen: Boss killed. Last death time recorded: " + currentTime + " / " + new java.util.Date(currentTime));
+				// LOGGER.info("Orfen: Boss killed. Last death time recorded: " + currentTime + " / " + new java.util.Date(currentTime));
 				
 				scheduleNextRespawn();
 				deactivateFog();
 				despawnAllMinions();
 				
-				cancelQuestTimer("arima_check_timer", npc, null);
-				cancelQuestTimer("arima_respawn_cooldown", npc, null);
-				cancelQuestTimer("spawn_wave_and_fog", npc, null);
-				cancelQuestTimers("DISTANCE_CHECK");
+				cancelScriptTimer("arima_check_timer", npc);
+				cancelScriptTimer("arima_respawn_cooldown", npc);
+				cancelScriptTimer("spawn_wave_and_fog", npc);
+				cancelScriptTimers("DISTANCE_CHECK");
 				
 				_arimaActive = false;
 				_arimaOnCooldown = false;
@@ -798,23 +879,23 @@ public class Orfen extends Script
 				_arimaRegressTimerRemain.remove(npc);
 				_arimaRegressTimerStart.remove(npc);
 				
-				cancelQuestTimer("SHROUD_REGRESS_CHECK_" + npc.getObjectId(), npc, null);
+				cancelScriptTimer("SHROUD_REGRESS_CHECK_" + npc.getObjectId(), npc);
 				
 				if (_arimaActive && !_arimaLockedIn && _minions.stream().noneMatch(m -> (m != null) && !m.isDead() && (m.getId() == ARIMA)))
 				{
 					_arimaActive = false;
 					if (_orfenInstance != null)
 					{
-						cancelQuestTimer("arima_check_timer", _orfenInstance, null);
+						cancelScriptTimer("arima_check_timer", _orfenInstance);
 						if (!_firstWaveDone)
 						{
 							_firstWaveDone = true;
 							spawnTorfedoAndHarana(_orfenInstance);
-							cancelQuestTimer("spawn_wave_and_fog", _orfenInstance, null);
+							cancelScriptTimer("spawn_wave_and_fog", _orfenInstance);
 						}
 						
 						_arimaOnCooldown = true;
-						startQuestTimer("arima_respawn_cooldown", 60000, _orfenInstance, null);
+						startScriptTimer("arima_respawn_cooldown", 60000, _orfenInstance);
 					}
 				}
 				break;
@@ -834,6 +915,12 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * Spawns four {@code ARIMA} minions at random locations in the arena.<br>
+	 * Sets initial shroud levels and quest timers for each new minion.<br>
+	 * Targets players if the {@code npc} currently has a player target.
+	 * @param npc The boss entity used to determine the current target.
+	 */
 	private void spawnArima(Npc npc)
 	{
 		if (npc == null)
@@ -859,7 +946,7 @@ public class Orfen extends Script
 				
 				_arimaRegressTimerRemain.remove(minion);
 				_arimaRegressTimerStart.put(minion, System.currentTimeMillis() - (ARIMA_REGRESS_TIMER_MS - remainingTime));
-				startQuestTimer("SHROUD_REGRESS_CHECK_" + minion.getObjectId(), remainingTime, minion, null);
+				startScriptTimer("SHROUD_REGRESS_CHECK_" + minion.getObjectId(), remainingTime, minion);
 				
 				final WorldObject orfenTarget = npc.getTarget();
 				if ((orfenTarget != null) && orfenTarget.isPlayer())
@@ -875,6 +962,13 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * Spawns a group of {@code TORFEDO} and {@code HARANA} minions.<br>
+	 * These mobs are placed at random locations within the arena.<br>
+	 * If the {@code Npc} has a player target, the new minions will attack that player.<br>
+	 * This method also starts a quest timer to activate the fog effect.
+	 * @param npc The boss entity used to determine the current target and context for spawning.
+	 */
 	private void spawnTorfedoAndHarana(Npc npc)
 	{
 		if (npc == null)
@@ -924,9 +1018,16 @@ public class Orfen extends Script
 			}
 		}
 		
-		startQuestTimer("ACTIVATE_FOG", 500, npc, null);
+		startScriptTimer("ACTIVATE_FOG", 500, npc);
 	}
 	
+	/**
+	 * Removes specific minions from the active list based on their IDs.<br>
+	 * If {@code delete} is {@code true}, it removes them from the world.<br>
+	 * If {@code delete} is {@code false}, it resets their AI and aggro status.
+	 * @param delete Determines whether to remove the NPCs or just reset them.
+	 * @param npcIds The IDs of the minions to process.
+	 */
 	private void despawnMinionsById(boolean delete, int... npcIds)
 	{
 		final List<Integer> idsToDespawn = new ArrayList<>();
@@ -963,6 +1064,10 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * Removes all active minions from the world.<br>
+	 * This method cleans up minion data and clears internal tracking variables.
+	 */
 	private void despawnAllMinions()
 	{
 		final Iterator<Npc> iterator = _minions.iterator();
@@ -989,6 +1094,12 @@ public class Orfen extends Script
 		_arimaRegressTimerRemain.clear();
 	}
 	
+	/**
+	 * Cleans up the data associated with a specific {@code Npc}.<br>
+	 * This method updates the regress timer and removes various tracking maps for the entity.<br>
+	 * It ensures that old state data is cleared from memory.
+	 * @param arima The {@code Npc} instance to be cleaned.
+	 */
 	private void cleanArimaData(Npc arima)
 	{
 		if (arima == null)
@@ -1008,7 +1119,7 @@ public class Orfen extends Script
 			_arimaRegressTimerRemain.put(arima, remainingTime);
 		}
 		
-		cancelQuestTimer("SHROUD_REGRESS_CHECK_" + arima.getObjectId(), arima, null);
+		cancelScriptTimer("SHROUD_REGRESS_CHECK_" + arima.getObjectId(), arima);
 		
 		_arimaShroudLevel.remove(arima);
 		_arimaHitCount.remove(arima);
@@ -1016,6 +1127,12 @@ public class Orfen extends Script
 		_arimaRegressTimerStart.remove(arima);
 	}
 	
+	/**
+	 * Generates a random coordinate within the arena boundaries.<br>
+	 * It attempts to find a valid position inside the {@code ARENA_ZONE}.<br>
+	 * If no valid location is found after 100 tries, it returns the default {@code SPAWN_LOCATION}.
+	 * @return A new {@code Location} object with random coordinates or the fallback spawn point.
+	 */
 	private Location getRandomLocationInArena()
 	{
 		if (ARENA_ZONE == null)
@@ -1044,13 +1161,14 @@ public class Orfen extends Script
 	}
 	
 	/**
-	 * Applies the Shield Level (Visual + Stats) to an Arima.
-	 * @param npc The Arima
-	 * @param level The shield level (1-4). If 0, removes everything.
+	 * Updates the shroud effect for a specific {@code Npc}.<br>
+	 * This method manages the visual effects and invulnerability of the shroud.<br>
+	 * It resets the hit count and degradation timer when a new level is set.
+	 * @param npc The {@code Npc} instance to modify.
+	 * @param level The new shroud level to apply.
 	 */
 	private void setArimaShroudLevel(Npc npc, int level)
 	{
-		
 		if (npc.getEffectList().getBuffInfoBySkillId(ARIMA_SHROUD_ID) != null)
 		{
 			npc.stopSkillEffects(SkillData.getInstance().getSkill(ARIMA_SHROUD_ID, 1));
@@ -1078,8 +1196,10 @@ public class Orfen extends Script
 	}
 	
 	/**
-	 * Called by onAttack when enough hits are dealt. Lowers the shield level of the Arima.
-	 * @param npc The Arima whose shield will be downgraded
+	 * Decreases the shroud level of a specific {@code Npc}.<br>
+	 * This method updates the level and resets associated quest timers.<br>
+	 * It ensures that the new level remains valid before restarting any timers.
+	 * @param npc The {@code Npc} instance to update.
 	 */
 	private void levelDownShroud(Npc npc)
 	{
@@ -1095,19 +1215,23 @@ public class Orfen extends Script
 		}
 		
 		final int newLevel = currentLevel - 1;
-		cancelQuestTimer("SHROUD_REGRESS_CHECK_" + npc.getObjectId(), npc, null);
+		final int objectId = npc.getObjectId();
+		cancelScriptTimer("SHROUD_REGRESS_CHECK_" + objectId, npc);
 		_arimaRegressTimerStart.remove(npc);
 		setArimaShroudLevel(npc, newLevel);
 		if (newLevel > 0)
 		{
 			_arimaRegressTimerStart.put(npc, System.currentTimeMillis());
-			startQuestTimer("SHROUD_REGRESS_CHECK_" + npc.getObjectId(), ARIMA_REGRESS_TIMER_MS, npc, null);
+			startScriptTimer("SHROUD_REGRESS_CHECK_" + objectId, ARIMA_REGRESS_TIMER_MS, npc);
 		}
 	}
 	
 	/**
-	 * Called by the "SHROUD_REGRESS_CHECK_" timer (60 minutes). Raises the shield level of the Arima.
-	 * @param npc The Arima whose shield will be regenerated
+	 * Increases the shroud level for a specific {@code Npc}.<br>
+	 * This method updates the current level and starts a new quest timer.<br>
+	 * It checks if the {@code Npc} is valid and not currently locked.<br>
+	 * If the maximum level is reached, it triggers a regression check.
+	 * @param npc The {@code Npc} instance to update.
 	 */
 	private void levelUpShroud(Npc npc)
 	{
@@ -1122,7 +1246,7 @@ public class Orfen extends Script
 			setArimaShroudLevel(npc, ARIMA_SHROUD_MAX_LEVEL);
 			
 			_arimaRegressTimerStart.put(npc, System.currentTimeMillis());
-			startQuestTimer("SHROUD_REGRESS_CHECK_" + npc.getObjectId(), ARIMA_REGRESS_TIMER_MS, npc, null);
+			startScriptTimer("SHROUD_REGRESS_CHECK_" + npc.getObjectId(), ARIMA_REGRESS_TIMER_MS, npc);
 			return;
 		}
 		
@@ -1130,9 +1254,15 @@ public class Orfen extends Script
 		setArimaShroudLevel(npc, newLevel);
 		
 		_arimaRegressTimerStart.put(npc, System.currentTimeMillis());
-		startQuestTimer("SHROUD_REGRESS_CHECK_" + npc.getObjectId(), ARIMA_REGRESS_TIMER_MS, npc, null);
+		startScriptTimer("SHROUD_REGRESS_CHECK_" + npc.getObjectId(), ARIMA_REGRESS_TIMER_MS, npc);
 	}
 	
+	/**
+	 * Enables the fog effect for the boss encounter.<br>
+	 * This method updates the global variable to {@code true}.<br>
+	 * It also enables the {@code FOG_EFFECT_ZONE} if it exists.<br>
+	 * Finally, it sends a broadcast packet to all players.
+	 */
 	private void activateFog()
 	{
 		if (!GlobalVariablesManager.getInstance().getBoolean(FOG_VARIABLE, false))
@@ -1148,6 +1278,12 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * Disables the fog effect in the game world.<br>
+	 * Checks if the {@code FOG_VARIABLE} is currently true.<br>
+	 * Sets the variable to {@code false} and disables the {@code FOG_EFFECT_ZONE}.<br>
+	 * Sends a packet to notify players that the fog is gone.
+	 */
 	private void deactivateFog()
 	{
 		if (GlobalVariablesManager.getInstance().getBoolean(FOG_VARIABLE, false))
@@ -1163,17 +1299,21 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * Sends a fog effect packet to all players inside the designated zone.<br>
+	 * It also displays a screen message if the state is {@code true}.
+	 * @param state The current status of the fog effect.
+	 */
 	private void broadcastFogPacket(boolean state)
 	{
-		final ScriptZone fogZone = ZoneManager.getInstance().getZoneById(FOG_TRIGGER_ZONE_ID, ScriptZone.class);
-		if (fogZone == null)
+		if (FOG_SCRIPT_ZONE == null)
 		{
 			return;
 		}
 		
 		final OnEventTrigger fogEmitterPacket = new OnEventTrigger(FOG_EMITTER_ID, state);
 		final ExShowScreenMessage screenMessagePacket = state ? new ExShowScreenMessage(FOG_ACTIVATED_MESSAGE, ExShowScreenMessage.TOP_CENTER, 7000, true) : null;
-		for (Creature creature : fogZone.getCharactersInside())
+		for (Creature creature : FOG_SCRIPT_ZONE.getCharactersInside())
 		{
 			if ((creature != null) && creature.isPlayer())
 			{
@@ -1187,6 +1327,12 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * Sends a specific packet to all players currently inside the arena zone.<br>
+	 * This method checks if {@code ARENA_ZONE} is null before proceeding.<br>
+	 * It iterates through all players in the zone and sends the {@code packet}.
+	 * @param packet The {@code ServerPacket} to be sent to the players.
+	 */
 	private void broadcastPacketToZone(ServerPacket packet)
 	{
 		if (ARENA_ZONE == null)
@@ -1203,6 +1349,13 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a player entering the fog trigger zone.<br>
+	 * If active, it sends a packet to the player and manages shroud timers for minions.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -1220,7 +1373,7 @@ public class Orfen extends Script
 					final int level = _arimaShroudLevel.getOrDefault(minion, 0);
 					if ((level > 0) && (minion.getEffectList().getBuffInfoBySkillId(ARIMA_SHROUD_ID) == null))
 					{
-						startQuestTimer("REAPPLY_SHROUD_FOR_PLAYER", 500, minion, creature.asPlayer());
+						startScriptTimer("REAPPLY_SHROUD_FOR_PLAYER", 500, minion, creature.asPlayer());
 					}
 				}
 			}
@@ -1229,6 +1382,13 @@ public class Orfen extends Script
 		super.onEnterZone(creature, zone);
 	}
 	
+	/**
+	 * Checks if the player is in a valid command channel for this boss.<br>
+	 * It verifies that the player belongs to a {@code Party}.<br>
+	 * It also checks if the {@code CommandChannel} has enough members.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	private boolean isPlayerInValidCommandChannel(Player player)
 	{
 		final Party party = player.getParty();
@@ -1246,6 +1406,11 @@ public class Orfen extends Script
 		return true;
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Orfen} class.<br>
+	 * It initializes a new instance of the {@code Orfen} handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Orfen();

@@ -52,7 +52,9 @@ import org.l2jmobius.gameserver.util.MathUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Antharas World Raid
+ * This class manages the AI behavior for the boss {@code Antharas}.<br>
+ * It handles state transitions, cinematic sequences, and minion management.<br>
+ * The script also controls advanced skill rotations and scripted movement phases.
  * @URL https://l2central.info/essence/articles/835.html?lang=en
  */
 public class Antharas extends Script
@@ -128,6 +130,11 @@ public class Antharas extends Script
 	private static AtomicInteger _claimedRewardsCount = new AtomicInteger();
 	private static int _rewardsStage = -1;
 	
+	/**
+	 * Initializes the {@code Antharas} boss logic.<br>
+	 * Registers all necessary NPC IDs and event handlers.<br>
+	 * Sets up the initial state of the boss based on its current status.
+	 */
 	private Antharas()
 	{
 		for (int[] stagesNpcs : STAGES_NPCS)
@@ -157,8 +164,9 @@ public class Antharas extends Script
 				}
 				else
 				{
-					_antharas = (GrandBoss) addSpawn(STAGES_NPCS[getAntharasStage() - 1][0], ANTHARAS_LOC, false, 0);
-					if (getAntharasPreviousSpawnStage() == getAntharasStage())
+					final int antharasStage = getAntharasStage();
+					_antharas = (GrandBoss) addSpawn(STAGES_NPCS[antharasStage - 1][0], ANTHARAS_LOC, false, 0);
+					if (getAntharasPreviousSpawnStage() == antharasStage)
 					{
 						_antharas.setCurrentHpMp(info.getDouble("currentHP"), info.getDouble("currentMP"));
 					}
@@ -168,10 +176,10 @@ public class Antharas extends Script
 					}
 					
 					addBoss(ANTHARAS_CLIENT_ID, _antharas);
-					setAntharasPreviousSpawnStage(getAntharasStage());
+					setAntharasPreviousSpawnStage(antharasStage);
 					notifyEvent("SPAWN_MINION", _antharas, null);
-					startQuestTimer("SYNCHRONIZE_EGG_POSITION", 300, _antharas, null);
-					startQuestTimer("DESPAWN_ANTHARAS", calcMillisToAntharasEnd(), _antharas, null);
+					startScriptTimer("SYNCHRONIZE_EGG_POSITION", 300, _antharas);
+					startScriptTimer("DESPAWN_ANTHARAS", calcMillisToAntharasEnd(), _antharas);
 				}
 				break;
 			}
@@ -180,7 +188,7 @@ public class Antharas extends Script
 				final long remain = respawnTime - System.currentTimeMillis();
 				if (remain > 0)
 				{
-					startQuestTimer("CLEAR_STATUS", remain, null, null);
+					startScriptTimer("CLEAR_STATUS", remain);
 				}
 				else
 				{
@@ -192,12 +200,13 @@ public class Antharas extends Script
 					else
 					{
 						setStatus(ALIVE);
-						_antharas = (GrandBoss) addSpawn(STAGES_NPCS[getAntharasStage() - 1][0], ANTHARAS_LOC, false, 0);
+						final int antharasStage = getAntharasStage();
+						_antharas = (GrandBoss) addSpawn(STAGES_NPCS[antharasStage - 1][0], ANTHARAS_LOC, false, 0);
 						addBoss(ANTHARAS_CLIENT_ID, _antharas);
-						setAntharasPreviousSpawnStage(getAntharasStage());
+						setAntharasPreviousSpawnStage(antharasStage);
 						notifyEvent("SPAWN_MINION", _antharas, null);
-						startQuestTimer("SYNCHRONIZE_EGG_POSITION", 300, _antharas, null);
-						startQuestTimer("DESPAWN_ANTHARAS", calcMillisToAntharasEnd(), _antharas, null);
+						startScriptTimer("SYNCHRONIZE_EGG_POSITION", 300, _antharas);
+						startScriptTimer("DESPAWN_ANTHARAS", calcMillisToAntharasEnd(), _antharas);
 					}
 				}
 				break;
@@ -205,11 +214,15 @@ public class Antharas extends Script
 		}
 	}
 	
-	public static void main(String[] args)
-	{
-		new Antharas();
-	}
-	
+	/**
+	 * Handles various game events for the Antharas boss encounter.<br>
+	 * This method processes logic such as entering/exiting the nest, camera sequences, and combat mechanics.<br>
+	 * It manages player teleportation, quest timers, and NPC behaviors based on the provided event type.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance associated with the boss or encounter.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} representing the HTML text for UI display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -217,130 +230,14 @@ public class Antharas extends Script
 		{
 			switch (event)
 			{
-				case "SET_REGEN":
-				{
-					if (npc != null)
-					{
-						if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
-						{
-							if (!npc.isAffectedBySkill(ANTH_REGEN_4.getSkillId()))
-							{
-								npc.getAI().setIntentionCast(ANTH_REGEN_4.getSkill(), npc);
-							}
-						}
-						else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
-						{
-							if (!npc.isAffectedBySkill(ANTH_REGEN_3.getSkillId()))
-							{
-								npc.getAI().setIntentionCast(ANTH_REGEN_3.getSkill(), npc);
-							}
-						}
-						else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
-						{
-							if (!npc.isAffectedBySkill(ANTH_REGEN_2.getSkillId()))
-							{
-								npc.getAI().setIntentionCast(ANTH_REGEN_2.getSkill(), npc);
-							}
-						}
-						else if (!npc.isAffectedBySkill(ANTH_REGEN_1.getSkillId()))
-						{
-							npc.getAI().setIntentionCast(ANTH_REGEN_1.getSkill(), npc);
-						}
-						
-						startQuestTimer("SET_REGEN", 60000, npc, null);
-					}
-					break;
-				}
 				case "SPAWN_MINION":
 				{
-					if ((_antharas == null) || _antharas.isDead())
-					{
-						break;
-					}
-					
-					_antharas.setInvul(true);
-					for (int i = 1; i <= ANTHARAS_EGG_COUNT; i++)
-					{
-						if ((_eggs[i - 1] == null) || _eggs[i - 1].isDead())
-						{
-							Location eggLoc = calcEggPosition(i);
-							if (eggLoc == null)
-							{
-								eggLoc = _antharas.getLocation();
-							}
-							
-							final Npc egg = addSpawn(ANTHARAS_EGG_ID, eggLoc, false, calcMillisToAntharasEnd());
-							egg.disableCoreAI(true);
-							egg.setImmobilized(true);
-							_eggs[i - 1] = egg;
-						}
-					}
-					
-					startQuestTimer("SPAWN_MINION", 900000, npc, null);
-					break;
-				}
-				case "SYNCHRONIZE_EGG_POSITION":
-				{
-					// _antharas.teleToLocation(loc.getX(), loc.getY(), loc.getZ() + 250);
-					for (int i = 1; i <= ANTHARAS_EGG_COUNT; i++)
-					{
-						final Npc egg = _eggs[i - 1];
-						if ((egg != null) && !egg.isDead())
-						{
-							Location newLoc = calcEggPosition(i);
-							if (newLoc == null)
-							{
-								continue;
-							}
-							
-							if ((LocationUtil.calculateDistance(newLoc, egg, true, false) > 100) && !egg.isMoving())
-							{
-								egg.stopMove(null);
-								newLoc = GeoEngine.getInstance().getValidLocation(egg.getX(), egg.getY(), egg.getZ(), newLoc.getX(), newLoc.getY(), newLoc.getZ(), _antharas.getInstanceWorld());
-								if ((newLoc != null) && GeoEngine.getInstance().canSeeTarget(egg, _antharas))
-								{
-									egg.getAI().setIntentionMoveTo(newLoc);
-								}
-								else
-								{
-									egg.teleToLocation(_antharas);
-								}
-							}
-						}
-					}
-					
-					startQuestTimer("SYNCHRONIZE_EGG_POSITION", 300, _antharas, null);
+					spawnMinion(npc);
 					break;
 				}
 				case "CLEAR_STATUS":
 				{
-					_antharas = (GrandBoss) addSpawn(STAGES_NPCS[getAntharasStage() - 1][0], ANTHARAS_LOC, false, 0);
-					addBoss(ANTHARAS_CLIENT_ID, _antharas);
-					World.broadcastToAllOnlinePlayers(new Earthquake(ANTHARAS_LOC.getX(), ANTHARAS_LOC.getY(), ANTHARAS_LOC.getZ(), 20, 10));
-					setStatus(ALIVE);
-					setAntharasPreviousSpawnStage(getAntharasStage());
-					notifyEvent("SPAWN_MINION", _antharas, null);
-					startQuestTimer("SYNCHRONIZE_EGG_POSITION", 300, _antharas, null);
-					startQuestTimer("DESPAWN_ANTHARAS", calcMillisToAntharasEnd(), _antharas, null);
-					break;
-				}
-				case "DESPAWN_ANTHARAS":
-				{
-					if ((_antharas != null) && !_antharas.isDead())
-					{
-						notifyEvent("DESPAWN_MINIONS", null, null);
-						cancelQuestTimer("CLEAR_STATUS", null, null);
-						cancelQuestTimer("SET_REGEN", npc, null);
-						cancelQuestTimer("SPAWN_MINION", npc, null);
-						cancelQuestTimer("SYNCHRONIZE_EGG_POSITION", npc, null);
-						cancelQuestTimer("DESPAWN_ANTHARAS", npc, null);
-						setAntharasStage(1);
-						_antharas.deleteMe();
-						_antharas = null;
-						setStatus(DEAD);
-						LOGGER.info(getClass().getSimpleName() + " Despawned, because not killed in time.");
-						scheduleNextRespawn();
-					}
+					clearStatus();
 					break;
 				}
 				case "RESPAWN_ANTHARAS":
@@ -348,7 +245,7 @@ public class Antharas extends Script
 					if (getStatus() == DEAD)
 					{
 						setRespawn(0);
-						cancelQuestTimer("CLEAR_STATUS", null, null);
+						cancelScriptTimer("CLEAR_STATUS");
 						notifyEvent("CLEAR_STATUS", null, null);
 						player.sendMessage(getClass().getSimpleName() + ": Antharas has been respawned.");
 					}
@@ -386,7 +283,7 @@ public class Antharas extends Script
 					if (getStatus() == ALIVE)
 					{
 						setStatus(ALIVE);
-						cancelQuestTimer("SPAWN_MINION", _antharas, null);
+						cancelScriptTimer("SPAWN_MINION", _antharas);
 						for (Creature creature : ZONE.getCharactersInside())
 						{
 							if (creature != null)
@@ -415,11 +312,6 @@ public class Antharas extends Script
 					{
 						player.sendMessage(getClass().getSimpleName() + ": You can't abort fight right now!");
 					}
-					break;
-				}
-				case "MANAGE_SKILL":
-				{
-					manageSkills(npc);
 					break;
 				}
 			}
@@ -481,17 +373,201 @@ public class Antharas extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timers of the Antharas boss encounter.<br>
+	 * It processes the regeneration, the minion eggs, the egg positions and the despawn of Antharas.
+	 * @param event The name of the timer to be processed.
+	 * @param npc The {@code Npc} instance associated with the timer.
+	 * @param player The {@code Player} who triggered the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ((npc == null) || isAntharasId(npc.getId()))
+		{
+			switch (event)
+			{
+				case "SET_REGEN":
+				{
+					if (npc != null)
+					{
+						if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
+						{
+							if (!npc.isAffectedBySkill(ANTH_REGEN_4.getSkillId()))
+							{
+								npc.getAI().setIntentionCast(ANTH_REGEN_4.getSkill(), npc);
+							}
+						}
+						else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
+						{
+							if (!npc.isAffectedBySkill(ANTH_REGEN_3.getSkillId()))
+							{
+								npc.getAI().setIntentionCast(ANTH_REGEN_3.getSkill(), npc);
+							}
+						}
+						else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
+						{
+							if (!npc.isAffectedBySkill(ANTH_REGEN_2.getSkillId()))
+							{
+								npc.getAI().setIntentionCast(ANTH_REGEN_2.getSkill(), npc);
+							}
+						}
+						else if (!npc.isAffectedBySkill(ANTH_REGEN_1.getSkillId()))
+						{
+							npc.getAI().setIntentionCast(ANTH_REGEN_1.getSkill(), npc);
+						}
+						
+						startScriptTimer("SET_REGEN", 60000, npc);
+					}
+					break;
+				}
+				case "SPAWN_MINION":
+				{
+					spawnMinion(npc);
+					break;
+				}
+				case "SYNCHRONIZE_EGG_POSITION":
+				{
+					// _antharas.teleToLocation(loc.getX(), loc.getY(), loc.getZ() + 250);
+					for (int i = 1; i <= ANTHARAS_EGG_COUNT; i++)
+					{
+						final Npc egg = _eggs[i - 1];
+						if ((egg != null) && !egg.isDead())
+						{
+							Location newLoc = calcEggPosition(i);
+							if (newLoc == null)
+							{
+								continue;
+							}
+							
+							if ((LocationUtil.calculateDistance(newLoc, egg, true, false) > 100) && !egg.isMoving())
+							{
+								egg.stopMove(null);
+								newLoc = GeoEngine.getInstance().getValidLocation(egg.getX(), egg.getY(), egg.getZ(), newLoc.getX(), newLoc.getY(), newLoc.getZ(), _antharas.getInstanceWorld());
+								if ((newLoc != null) && GeoEngine.getInstance().canSeeTarget(egg, _antharas))
+								{
+									egg.getAI().setIntentionMoveTo(newLoc);
+								}
+								else
+								{
+									egg.teleToLocation(_antharas);
+								}
+							}
+						}
+					}
+					
+					startScriptTimer("SYNCHRONIZE_EGG_POSITION", 300, _antharas);
+					break;
+				}
+				case "CLEAR_STATUS":
+				{
+					clearStatus();
+					break;
+				}
+				case "DESPAWN_ANTHARAS":
+				{
+					if ((_antharas != null) && !_antharas.isDead())
+					{
+						notifyEvent("DESPAWN_MINIONS", null, null);
+						cancelScriptTimer("CLEAR_STATUS");
+						cancelScriptTimer("SET_REGEN", npc);
+						cancelScriptTimer("SPAWN_MINION", npc);
+						cancelScriptTimer("SYNCHRONIZE_EGG_POSITION", npc);
+						cancelScriptTimer("DESPAWN_ANTHARAS", npc);
+						setAntharasStage(1);
+						_antharas.deleteMe();
+						_antharas = null;
+						setStatus(DEAD);
+						LOGGER.info(getClass().getSimpleName() + " Despawned, because not killed in time.");
+						scheduleNextRespawn();
+					}
+					break;
+				}
+				case "MANAGE_SKILL":
+				{
+					manageSkills(npc);
+					break;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * This is the entry point for the {@code Antharas} class.<br>
+	 * It initializes a new instance of the boss entity.
+	 * @param args Command line arguments passed to the application.
+	 */
+	public static void main(String[] args)
+	{
+		new Antharas();
+	}
+	
+	/**
+	 * Spawns the minion eggs of the current Antharas stage and schedules the next wave.
+	 * @param npc The {@code Npc} instance the next wave is scheduled for.
+	 */
+	private void spawnMinion(Npc npc)
+	{
+		if ((_antharas == null) || _antharas.isDead())
+		{
+			return;
+		}
+		
+		_antharas.setInvul(true);
+		for (int i = 1; i <= ANTHARAS_EGG_COUNT; i++)
+		{
+			if ((_eggs[i - 1] == null) || _eggs[i - 1].isDead())
+			{
+				Location eggLoc = calcEggPosition(i);
+				if (eggLoc == null)
+				{
+					eggLoc = _antharas.getLocation();
+				}
+				
+				final Npc egg = addSpawn(ANTHARAS_EGG_ID, eggLoc, false, calcMillisToAntharasEnd());
+				egg.disableCoreAI(true);
+				egg.setImmobilized(true);
+				_eggs[i - 1] = egg;
+			}
+		}
+		
+		startScriptTimer("SPAWN_MINION", 900000, npc);
+	}
+	
+	/**
+	 * Spawns Antharas at its current stage location and starts the egg and despawn timers.
+	 */
+	private void clearStatus()
+	{
+		_antharas = (GrandBoss) addSpawn(STAGES_NPCS[getAntharasStage() - 1][0], ANTHARAS_LOC, false, 0);
+		addBoss(ANTHARAS_CLIENT_ID, _antharas);
+		World.broadcastToAllOnlinePlayers(new Earthquake(ANTHARAS_LOC.getX(), ANTHARAS_LOC.getY(), ANTHARAS_LOC.getZ(), 20, 10));
+		setStatus(ALIVE);
+		setAntharasPreviousSpawnStage(getAntharasStage());
+		notifyEvent("SPAWN_MINION", _antharas, null);
+		startScriptTimer("SYNCHRONIZE_EGG_POSITION", 300, _antharas);
+		startScriptTimer("DESPAWN_ANTHARAS", calcMillisToAntharasEnd(), _antharas);
+	}
+	
+	/**
+	 * Handles the logic for when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which dialogue file should be displayed.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		if (npc.calculateDistance2D(OUTSIDE_HERPHAH_LOC) > 200)
 		{
-			if (UNCLAIMED_REWARDS.contains(player.getObjectId()) && (_claimedRewardsCount.getAndIncrement() < 200))
+			final int objectId = player.getObjectId();
+			if (UNCLAIMED_REWARDS.contains(objectId) && (_claimedRewardsCount.getAndIncrement() < 200))
 			{
-				UNCLAIMED_REWARDS.remove(player.getObjectId());
+				UNCLAIMED_REWARDS.remove(objectId);
 				player.addItem(ItemProcessType.REWARD, 96350, _rewardsStage == 1 ? 1 : _rewardsStage == 2 ? 5 : 10, player, true);
 			}
 			
@@ -501,6 +577,16 @@ public class Antharas extends Script
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on health and checks for specific conditions.<br>
+	 * It also handles special interactions for different NPC types like bombers.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of {@code int} damage dealt.
+	 * @param isSummon Whether the attacker is a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -542,13 +628,23 @@ public class Antharas extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the death logic for Antharas and his minions.<br>
+	 * If Antharas dies, it triggers respawn timers and visual effects.<br>
+	 * If a minion dies inside the nest zone, it updates the minion count.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final Player killerPlayer = killer.asPlayer();
 		if (killerPlayer != null)
 		{
-			if (isAntharasId(npc.getId()))
+			final int npcId = npc.getId();
+			if (isAntharasId(npcId))
 			{
 				final int currentStage = getAntharasStage();
 				_antharas = null;
@@ -557,10 +653,10 @@ public class Antharas extends Script
 				World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.THE_EVIL_EARTH_DRAGON_ANTHARAS_HAS_BEEN_DEFEATED_BY_BRAVE_HEROES, 2, 15000, true));
 				ZONE.broadcastPacket(new PlaySound("BS01_D"));
 				scheduleNextRespawn();
-				cancelQuestTimer("SET_REGEN", npc, null);
-				cancelQuestTimer("SPAWN_MINION", npc, null);
-				cancelQuestTimer("SYNCHRONIZE_EGG_POSITION", npc, null);
-				cancelQuestTimer("DESPAWN_ANTHARAS", npc, null);
+				cancelScriptTimer("SET_REGEN", npc);
+				cancelScriptTimer("SPAWN_MINION", npc);
+				cancelScriptTimer("SYNCHRONIZE_EGG_POSITION", npc);
+				cancelScriptTimer("DESPAWN_ANTHARAS", npc);
 				setStatus(DEAD);
 				// LOGGER.info(getClass().getSimpleName() + ": Stage " + currentStage + " rewards.");
 				addSpawn(HERPHAH, npc, false, 20 * 60 * 1000);
@@ -582,7 +678,7 @@ public class Antharas extends Script
 				
 				setAntharasStage(currentStage + 1);
 			}
-			else if (npc.getId() == ANTHARAS_EGG_ID)
+			else if (npcId == ANTHARAS_EGG_ID)
 			{
 				if ((_antharas != null) && !_antharas.isDead())
 				{
@@ -607,33 +703,53 @@ public class Antharas extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the boss behavior if the NPC matches the main boss ID.<br>
+	 * If it is a different NPC, it spawns bombers and deletes the original entity.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (isAntharasId(npc.getId()))
+		final int npcId = npc.getId();
+		if (isAntharasId(npcId))
 		{
 			npc.asAttackable().setCanReturnToSpawnPoint(false);
 			npc.setRandomWalking(false);
-			cancelQuestTimer("SET_REGEN", npc, null);
-			startQuestTimer("SET_REGEN", 60000, npc, null);
+			startScriptTimer("SET_REGEN", 60000, npc);
 		}
-		else if (isAntharasMinionId(npc.getId()))
+		else if (isAntharasMinionId(npcId))
 		{
 			npc.asAttackable().setCanReturnToSpawnPoint(false);
 			npc.setRandomWalking(false);
 		}
-		else if (npc.getId() == HERPHAH)
+		else if (npcId == HERPHAH)
 		{
 			npc.setRandomAnimation(false);
 		}
 	}
 	
+	/**
+	 * Handles logic that occurs after a spell is completed.<br>
+	 * This method checks if the finished skill was a fear effect.<br>
+	 * It starts specific quest timers based on the skill used.
+	 * @param npc The {@code Npc} that cast the skill.
+	 * @param player The {@code Player} who was targeted by the skill.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILL", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILL", 1000, npc);
 	}
 	
+	/**
+	 * Removes the boss from the game world.<br>
+	 * This method deletes the {@code _antharasBoss} instance if it exists.<br>
+	 * It then calls the superclass {@code unload} method.
+	 * @param removeFromList Determines whether to remove this object from the internal list.
+	 */
 	@Override
 	public void unload(boolean removeFromList)
 	{
@@ -646,26 +762,54 @@ public class Antharas extends Script
 		super.unload(removeFromList);
 	}
 	
+	/**
+	 * Retrieves the current status of the boss.<br>
+	 * This method queries the {@code GrandBossManager} for the specific NPC ID.
+	 * @return The integer status value of the boss.
+	 */
 	private int getStatus()
 	{
 		return GrandBossManager.getInstance().getStatus(ANTHARAS_CLIENT_ID);
 	}
 	
+	/**
+	 * Updates the current status of the boss in the {@code GrandBossManager}.<br>
+	 * This method synchronizes the internal state with the global manager.
+	 * @param status The new status value to apply.
+	 */
 	private void setStatus(int status)
 	{
 		GrandBossManager.getInstance().setStatus(ANTHARAS_CLIENT_ID, status);
 	}
 	
+	/**
+	 * Registers a new boss into the global manager.<br>
+	 * This method uses {@code GrandBossManager} to track the entity.
+	 * @param bossId The unique identifier for the boss.
+	 * @param grandboss The {@code GrandBoss} instance to be added.
+	 */
 	private void addBoss(int bossId, GrandBoss grandboss)
 	{
 		GrandBossManager.getInstance().addBoss(bossId, grandboss);
 	}
 	
+	/**
+	 * Sets the time when the boss will reappear.<br>
+	 * This updates the {@code respawn_time} in the {@code GrandBossManager}.
+	 * @param respawnTime The amount of time to wait before the next spawn.
+	 */
 	private void setRespawn(long respawnTime)
 	{
 		GrandBossManager.getInstance().getStatSet(ANTHARAS_CLIENT_ID).set("respawn_time", System.currentTimeMillis() + respawnTime);
 	}
 	
+	/**
+	 * Updates the hate levels for the primary, secondary, and tertiary attackers.<br>
+	 * This method determines which player should be targeted based on the damage dealt.<br>
+	 * It assigns a new hate value if the current damage exceeds the existing threshold.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt by the attack.
+	 */
 	private void refreshAiParams(Player attacker, int damage)
 	{
 		if ((_attacker1 != null) && (attacker == _attacker1))
@@ -710,6 +854,12 @@ public class Antharas extends Script
 		}
 	}
 	
+	/**
+	 * This method handles the logic for selecting and casting skills based on the NPC's health and target threat.<br>
+	 * It identifies the most threatening attacker and chooses a skill from various options depending on current conditions.<br>
+	 * The method updates the AI intention or adds a cast desire for the chosen {@code Skill}.
+	 * @param npc The {@code Npc} instance whose skills are being managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow() || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -783,7 +933,8 @@ public class Antharas extends Script
 			final double direction = npc.calculateDirectionTo(c2);
 			SkillHolder skillToCast = null;
 			boolean castOnTarget = false;
-			if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
+			final int maxHp = npc.getMaxHp();
+			if (npc.getCurrentHp() < (maxHp * 0.25))
 			{
 				if (getRandom(100) < 30)
 				{
@@ -828,7 +979,7 @@ public class Antharas extends Script
 					skillToCast = ANTH_NORM_ATTACK;
 				}
 			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
+			else if (npc.getCurrentHp() < (maxHp * 0.5))
 			{
 				if ((getRandom(100) < 80) && (((distance < 1423) && (direction < 188) && (direction > 172)) || ((distance < 802) && (direction < 194) && (direction > 166))))
 				{
@@ -868,7 +1019,7 @@ public class Antharas extends Script
 					skillToCast = ANTH_NORM_ATTACK;
 				}
 			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
+			else if (npc.getCurrentHp() < (maxHp * 0.75))
 			{
 				if ((getRandom(100) < 80) && (((distance < 1423) && (direction < 188) && (direction > 172)) || ((distance < 802) && (direction < 194) && (direction > 166))))
 				{
@@ -948,6 +1099,12 @@ public class Antharas extends Script
 		}
 	}
 	
+	/**
+	 * Checks if the given {@code npcId} belongs to an Antharas boss.<br>
+	 * It compares the ID against all known stages in {@code STAGES_NPCS}.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return {@code true} if the ID matches a boss, otherwise {@code false}.
+	 */
 	private boolean isAntharasId(int npcId)
 	{
 		for (int[] stagesNpcs : STAGES_NPCS)
@@ -961,6 +1118,12 @@ public class Antharas extends Script
 		return false;
 	}
 	
+	/**
+	 * Checks if the given NPC belongs to Antharas's minions.<br>
+	 * It iterates through all defined stages to find a matching ID.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return {@code true} if the NPC is a minion, otherwise {@code false}.
+	 */
 	private boolean isAntharasMinionId(int npcId)
 	{
 		for (int[] stagesNpcs : STAGES_NPCS)
@@ -974,30 +1137,55 @@ public class Antharas extends Script
 		return false;
 	}
 	
+	/**
+	 * Retrieves the current stage of the Antharas boss.<br>
+	 * It fetches the value from the {@code GlobalVariablesManager}.<br>
+	 * If no value is set, it defaults to {@code 1}.
+	 * @return The current integer stage of the boss.
+	 */
 	private int getAntharasStage()
 	{
 		return GlobalVariablesManager.getInstance().getInt(ANTHARAS_STAGE, 1);
 	}
 	
+	/**
+	 * Updates the current stage of the Antharas boss.<br>
+	 * This method ensures the stage value does not exceed {@code 3}.
+	 * @param newStage The new stage number to set.
+	 */
 	private void setAntharasStage(int newStage)
 	{
 		GlobalVariablesManager.getInstance().set(ANTHARAS_STAGE, Math.min(newStage, 3));
 	}
 	
 	/**
-	 * This is previous spawn stage, not previous antharas stage. Used to set HP properly after server restart.
-	 * @return At which stage antharas spawned last time.
+	 * Retrieves the stage number from the previous spawn of Antharas.<br>
+	 * It fetches this value from the {@code GlobalVariablesManager}.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer representing the previous spawn stage.
 	 */
 	private int getAntharasPreviousSpawnStage()
 	{
 		return GlobalVariablesManager.getInstance().getInt(ANTHARAS_PREVIOUS_STAGE, 0);
 	}
 	
+	/**
+	 * Updates the previous spawn stage for {@code Antharas}.<br>
+	 * This value is stored in the global variables.<br>
+	 * The value is capped at a maximum of {@code 3}.
+	 * @param newStage The new stage to be saved as the previous spawn stage.
+	 */
 	private void setAntharasPreviousSpawnStage(int newStage)
 	{
 		GlobalVariablesManager.getInstance().set(ANTHARAS_PREVIOUS_STAGE, Math.min(newStage, 3));
 	}
 	
+	/**
+	 * Calculates the remaining time until the Antharas boss event ends.<br>
+	 * It determines the end time based on the scheduled respawn hour and minute.<br>
+	 * The result is the difference between that end time and the current system time.
+	 * @return The number of milliseconds remaining until the boss fight concludes.
+	 */
 	private long calcMillisToAntharasEnd()
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -1021,6 +1209,13 @@ public class Antharas extends Script
 		return Math.max(0, calendar.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Calculates the spawn location for a specific egg.<br>
+	 * This method determines coordinates based on the boss position and an angle.<br>
+	 * It returns {@code null} if the boss is dead or missing.
+	 * @param eggNum The index of the egg to calculate.
+	 * @return A new {@code Location} object or {@code null}.
+	 */
 	private Location calcEggPosition(int eggNum)
 	{
 		if ((_antharas == null) || _antharas.isDead())
@@ -1035,6 +1230,12 @@ public class Antharas extends Script
 		return new Location(posX, posY, posZ);
 	}
 	
+	/**
+	 * Calculates and schedules the next respawn time for the boss.<br>
+	 * It checks for the next occurrence of the scheduled day and time.<br>
+	 * If no future date is found, it defaults to the current time.<br>
+	 * The calculated delay is used to update the spawn timer.
+	 */
 	public void scheduleNextRespawn()
 	{
 		long respawnTime = -1;
@@ -1061,7 +1262,7 @@ public class Antharas extends Script
 		
 		final long respawnDelay = respawnTime - System.currentTimeMillis();
 		setRespawn(respawnDelay);
-		startQuestTimer("CLEAR_STATUS", respawnDelay, null, null);
+		startScriptTimer("CLEAR_STATUS", respawnDelay);
 		// LOGGER.info(getClass().getSimpleName() + ": Scheduled Antharas respawn time to " + Util.formatDate(new Date(respawnTime), "dd.MM.yyyy HH:mm"));
 	}
 }

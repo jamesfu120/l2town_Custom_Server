@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to handle the transition of a character into an awakened class.<br>
+ * It informs the game client that the player's class has been successfully changed.
  * @author Sdw
  */
 public class ExChangeToAwakenedClass extends ServerPacket
 {
 	private final int _classId;
 	
+	/**
+	 * Creates a new {@code ExChangeToAwakenedClass} packet.<br>
+	 * This packet is used to notify the client about a class change.
+	 * @param classId The unique identifier for the awakened class.
+	 */
 	public ExChangeToAwakenedClass(int classId)
 	{
 		_classId = classId;

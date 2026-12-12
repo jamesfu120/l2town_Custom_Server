@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a bonus to the {@code range} stat.<br>
+ * It allows skills to increase the effective distance of an effect or attack.
  * @author NasSeKa
  */
 public class SkillBonusRange extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code SkillBonusRange} effect.<br>
+	 * This constructor initializes the range bonus based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public SkillBonusRange(StatSet params)
 	{
 		super(params, Stat.MAGIC_ATTACK_RANGE);

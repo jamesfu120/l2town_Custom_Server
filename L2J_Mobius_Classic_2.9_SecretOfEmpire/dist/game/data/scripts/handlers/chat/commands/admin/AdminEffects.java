@@ -30,6 +30,7 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Team;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.MovieHolder;
 import org.l2jmobius.gameserver.entity.actor.instance.Chest;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
@@ -52,20 +53,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SunRise;
 import org.l2jmobius.gameserver.network.serverpackets.SunSet;
 
 /**
- * This class handles following admin commands:
- * <li>invis/invisible/vis/visible = makes yourself invisible or visible
- * <li>earthquake = causes an earthquake of a given intensity and duration around you
- * <li>bighead/shrinkhead = changes head size
- * <li>gmspeed = temporary Super Haste effect.
- * <li>para/unpara = paralyze/remove paralysis from target
- * <li>para_all/unpara_all = same as para/unpara, affects the whole world.
- * <li>changename = temporary change name
- * <li>clearteams/setteam_close/setteam = team related commands
- * <li>social = forces an Creature instance to broadcast social action packets.
- * <li>effect = forces an Creature instance to broadcast MSU packets.
- * <li>abnormal = force changes over an Creature instance's abnormal state.
- * <li>play_sound/play_sounds = Music broadcasting related commands
- * <li>atmosphere = sky change related commands.
+ * This class handles various administrative commands for manipulating game effects and world states.<br>
+ * It manages actions such as invisibility, earthquakes, character appearance, and status effects.<br>
+ * Additionally, it provides controls for social actions, sound broadcasting, and atmospheric changes.
  */
 public class AdminEffects implements IAdminCommandHandler
 {
@@ -109,6 +99,13 @@ public class AdminEffects implements IAdminCommandHandler
 		"admin_playmovie",
 	};
 	
+	/**
+	 * Processes administrative commands sent by a {@code Player}.<br>
+	 * It handles actions like invisibility, atmosphere changes, and team management.
+	 * @param commandValue The raw string input from the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String commandValue, Player activeChar)
 	{
@@ -665,22 +662,28 @@ public class AdminEffects implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param ave the abnormal visual effect
-	 * @param target the target
-	 * @return {@code true} if target's abnormal state was affected, {@code false} otherwise.
+	 * Triggers or stops an abnormal visual effect on a target creature.<br>
+	 * This method checks if the {@code target} is a {@code Creature}.<br>
+	 * If it is, it toggles the state of the provided {@code ave}.<br>
+	 * It returns {@code true} if the effect was applied to a creature.<br>
+	 * It returns {@code false} if the target is not a creature.
+	 * @param ave The {@code AbnormalVisualEffect} to toggle.
+	 * @param target The {@code WorldObject} where the effect should occur.
+	 * @return {@code true} if the operation succeeded on a creature, otherwise {@code false}.
 	 */
 	private boolean performAbnormalVisualEffect(AbnormalVisualEffect ave, WorldObject target)
 	{
 		if (target.isCreature())
 		{
 			final Creature creature = target.asCreature();
-			if (!creature.getEffectList().hasAbnormalVisualEffect(ave))
+			final EffectList effectList = creature.getEffectList();
+			if (!effectList.hasAbnormalVisualEffect(ave))
 			{
-				creature.getEffectList().startAbnormalVisualEffect(ave);
+				effectList.startAbnormalVisualEffect(ave);
 			}
 			else
 			{
-				creature.getEffectList().stopAbnormalVisualEffect(ave);
+				effectList.stopAbnormalVisualEffect(ave);
 			}
 			
 			return true;
@@ -689,6 +692,15 @@ public class AdminEffects implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Executes a social action on a specific target.<br>
+	 * Validates the action type based on whether the target is an NPC or a {@code Player}.<br>
+	 * Broadcasts the resulting packet to all nearby observers.
+	 * @param action The ID of the social action to perform.
+	 * @param target The {@code WorldObject} that will receive the action.
+	 * @param activeChar The {@code Player} who is initiating the action.
+	 * @return {@code true} if the action was successfully performed, otherwise {@code false}.
+	 */
 	private boolean performSocial(int action, WorldObject target, Player activeChar)
 	{
 		try
@@ -729,10 +741,13 @@ public class AdminEffects implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param type - atmosphere type (signssky,sky)
-	 * @param state - atmosphere state(night,day)
-	 * @param duration
-	 * @param activeChar
+	 * Changes the global atmosphere for all online players.<br>
+	 * This method handles sky effects like day, night, and red sky states.<br>
+	 * It broadcasts the resulting packet to every player in the world.
+	 * @param type The category of atmosphere change, such as "sky".
+	 * @param state The specific state to apply, such as "day", "night", or "red".
+	 * @param duration The length of time for the effect in seconds.
+	 * @param activeChar The {@code Player} who executed the command.
 	 */
 	private void adminAtmosphere(String type, String state, int duration, Player activeChar)
 	{
@@ -770,6 +785,13 @@ public class AdminEffects implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Plays a specific sound for an administrator.<br>
+	 * This method sends the sound packet to both the player and all other players.<br>
+	 * It also displays a system message to the active player.
+	 * @param activeChar The {@code Player} who triggered the command.
+	 * @param sound The name of the {@code String} sound to play.
+	 */
 	private void playAdminSound(Player activeChar, String sound)
 	{
 		final PlaySound snd = new PlaySound(1, sound, 0, 0, 0, 0, 0);
@@ -778,12 +800,23 @@ public class AdminEffects implements IAdminCommandHandler
 		activeChar.sendSysMessage("Playing " + sound + ".");
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns a static array of strings representing all valid commands.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Displays the main admin menu page to a player.<br>
+	 * It determines which HTML file to load based on the provided command.
+	 * @param activeChar The {@code Player} who will view the page.
+	 * @param command The {@code String} command used to select the specific menu.
+	 */
 	private void showMainPage(Player activeChar, String command)
 	{
 		String filename = "effects_menu";

@@ -50,7 +50,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="13003" level="20" type="ControlTower" name="Life Control Tower">
+	<npc id="13003" level="20" type="Folk" name="Life Control Tower">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<acquire sp="10" />
@@ -63,7 +63,7 @@
 				<run ground="1" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status attackable="false" undying="true" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4416" level="19" /> <!-- Others -->
@@ -100,7 +100,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="13005" level="20" type="FlameTower" name="Flame Control Tower">
+	<npc id="13005" level="20" type="Folk" name="Flame Control Tower">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<acquire sp="10" />
@@ -113,7 +113,7 @@
 				<run ground="1" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status attackable="false" undying="true" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4416" level="19" /> <!-- Others -->
@@ -214,7 +214,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2444" hpRegen="11.85" mp="1493" mpRegen="2.78" />
-			<attack physical="683.28" magical="468" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="683.28" magical="468" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="296.1" magical="206.28" />
 			<speed>
 				<walk ground="10" />
@@ -642,11 +642,11 @@
 		</collision>
 	</npc>
 	<npc id="13031" level="70" type="Folk" name="Huge Pig">
-		<race>ANIMAL</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="680" hpRegen="0" mp="2000" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="60000" magical="200000" />
 			<speed>
 				<walk ground="60" />
@@ -673,11 +673,11 @@
 		</collision>
 	</npc>
 	<npc id="13032" level="70" type="Folk" name="Huge Pig">
-		<race>ANIMAL</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="680" hpRegen="0" mp="2000" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="60000" magical="200000" />
 			<speed>
 				<walk ground="60" />
@@ -697,11 +697,11 @@
 		</collision>
 	</npc>
 	<npc id="13033" level="70" type="Folk" name="Huge Pig">
-		<race>ANIMAL</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="680" hpRegen="0" mp="2000" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="60000" magical="200000" />
 			<speed>
 				<walk ground="60" />
@@ -720,12 +720,12 @@
 			<height normal="18.3" />
 		</collision>
 	</npc>
-	<npc id="13034" level="70" type="Monster" name="Super Huge Pig">
-		<race>ANIMAL</race>
+	<npc id="13034" level="80" type="Monster" name="Super Huge Pig">
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3400" hpRegen="0" mp="6000" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="60000" magical="200000" />
 			<speed>
 				<walk ground="60" />
@@ -755,11 +755,11 @@
 		</collision>
 	</npc>
 	<npc id="13035" level="70" type="Folk" name="Golden Pig">
-		<race>ANIMAL</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="680" hpRegen="0" mp="2000" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="60000" magical="200000" />
 			<speed>
 				<walk ground="60" />
@@ -793,7 +793,7 @@
 		<sex>ETC</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2444" hpRegen="11.85" mp="1493" mpRegen="2.78" />
-			<attack physical="683.28" magical="468" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="683.28" magical="468" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="296.1" magical="206.28" />
 			<speed>
 				<walk ground="80" />

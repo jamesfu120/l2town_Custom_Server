@@ -33,7 +33,7 @@ import quests.Q11017_PrepareForTrade3.Q11017_PrepareForTrade3;
 
 /**
  * Future: Dark Elves (11018)
- * @author Stayway
+ * @author Stayway, Mobius
  */
 public class Q11018_FutureDarkElves extends Quest
 {
@@ -86,6 +86,11 @@ public class Q11018_FutureDarkElves extends Quest
 			}
 			case "a_PalusKnight.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2, true);
 				htmltext = event;
@@ -93,6 +98,11 @@ public class Q11018_FutureDarkElves extends Quest
 			}
 			case "a_assassin.html": // Custom html
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(3, true);
 				htmltext = event;
@@ -100,6 +110,11 @@ public class Q11018_FutureDarkElves extends Quest
 			}
 			case "a_wizard.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(4, true);
 				htmltext = event;
@@ -107,6 +122,11 @@ public class Q11018_FutureDarkElves extends Quest
 			}
 			case "a_shillien.html": // Custom html
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(5, true);
 				htmltext = event;

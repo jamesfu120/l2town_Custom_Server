@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.Earthquake;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
- * Beleths Magic Circle
+ * Handles the logic for the {@code EnchantedMegaliths} area within Beleths Magic Circle.<br>
+ * This class manages specific script behaviors and environmental interactions for this zone.
  * @URL https://l2wiki.com/Beleths_Magic_Circle
  * @author Screw, Gigi, Mobius
  * @date 2017-10-26 - [16:06:10]
@@ -76,17 +77,30 @@ public class EnchantedMegaliths extends Script
 	private static int stage = 1;
 	private static int kills = 0;
 	
+	/**
+	 * Private constructor for the {@code EnchantedMegaliths} class.<br>
+	 * It initializes the required monster IDs and zone triggers.<br>
+	 * It also starts the quest timer and sets the initial stage value.
+	 */
 	private EnchantedMegaliths()
 	{
 		addKillId(MONSTERS);
 		addSpawnId(MONSTERS);
 		addEnterZoneId(HELLBOUND_ZONE.getId());
-		startQuestTimer("CHECK_STATUS", 60000, null, null, true);
+		startScriptTimer("CHECK_STATUS", 60000, true);
 		stage = GlobalVariablesManager.getInstance().getInt(HB_MEGALITH_STAGE, 1);
 	}
 	
+	/**
+	 * Handles specific events triggered by the script.<br>
+	 * This method checks for the {@code CHECK_STATUS} event to update the current stage.<br>
+	 * It increments or resets the stage based on the kill count.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -109,10 +123,15 @@ public class EnchantedMegaliths extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a {@code Player} and updates visual effects based on the current stage.<br>
+	 * If no spawn template exists, it triggers an update for the megalith stage.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of the zone entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -205,6 +224,12 @@ public class EnchantedMegaliths extends Script
 		}
 	}
 	
+	/**
+	 * Updates the current stage of the Enchanted Megaliths event.<br>
+	 * This method updates the global variable {@code HB_MEGALITH_STAGE}.<br>
+	 * It sends specific packets to all players inside the {@code HELLBOUND_ZONE}.<br>
+	 * It also manages the spawning and despawning of different monster templates based on the current stage.
+	 */
 	private void updateMegalithStage()
 	{
 		GlobalVariablesManager.getInstance().set(HB_MEGALITH_STAGE, stage);
@@ -322,12 +347,26 @@ public class EnchantedMegaliths extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It increments the kill counter for the current script instance.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		kills++;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the current stage is {@code 2}.<br>
+	 * It verifies if the NPC name matches a specific template.<br>
+	 * If both conditions are met, it sets the NPC title to {@code ABNORMAL_MAGIC_CIRCLE}.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -337,6 +376,11 @@ public class EnchantedMegaliths extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code EnchantedMegaliths} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed during execution.
+	 */
 	public static void main(String[] args)
 	{
 		new EnchantedMegaliths();

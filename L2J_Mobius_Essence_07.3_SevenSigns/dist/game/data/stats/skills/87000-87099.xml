@@ -20,6 +20,7 @@
 		<itemConsumeId>3031</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
+		<mpConsume>200</mpConsume>
 		<reuseDelay>60000</reuseDelay> <!-- 3600000 -->
 		<stayAfterDeath>true</stayAfterDeath>
 		<conditions>
@@ -334,8 +335,9 @@
 				<weaponType>
 					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>POLE</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
+					<item>POLE</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -419,11 +421,17 @@
 			<value level="4">91</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">91</value>
-			<value level="2">96</value>
-			<value level="3">101</value>
-			<value level="4">105</value>
+			<value level="1">68</value>
+			<value level="2">71</value>
+			<value level="3">74</value>
+			<value level="4">76</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">23</value>
+			<value level="2">25</value>
+			<value level="3">27</value>
+			<value level="4">29</value>
+		</mpInitialConsume>
 		<reuseDelay>
 			<value level="1">120000</value>
 			<value level="2">110000</value>
@@ -577,8 +585,9 @@
 				<weaponType>
 					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>POLE</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
+					<item>POLE</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -704,27 +713,49 @@
 			<value level="20">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">56</value>
-			<value level="2">57</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">59</value>
-			<value level="7">60</value>
-			<value level="8">60</value>
-			<value level="9">62</value>
-			<value level="10">62</value>
-			<value level="11">63</value>
-			<value level="12">63</value>
-			<value level="13">64</value>
-			<value level="14">64</value>
-			<value level="15">65</value>
-			<value level="16">68</value>
-			<value level="17">71</value>
-			<value level="18">74</value>
-			<value level="19">77</value>
-			<value level="20">80</value>
+			<value level="1">43</value>
+			<value level="2">43</value>
+			<value level="3">44</value>
+			<value level="4">44</value>
+			<value level="5">45</value>
+			<value level="6">45</value>
+			<value level="7">46</value>
+			<value level="8">46</value>
+			<value level="9">47</value>
+			<value level="10">47</value>
+			<value level="11">48</value>
+			<value level="12">48</value>
+			<value level="13">49</value>
+			<value level="14">49</value>
+			<value level="15">50</value>
+			<value level="16">52</value>
+			<value level="17">54</value>
+			<value level="18">56</value>
+			<value level="19">58</value>
+			<value level="20">60</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">14</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">14</value>
+			<value level="6">14</value>
+			<value level="7">14</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">15</value>
+			<value level="12">15</value>
+			<value level="13">15</value>
+			<value level="14">15</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -803,9 +834,13 @@
 			<value level="2">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">67</value>
-			<value level="2">71</value>
+			<value level="1">53</value>
+			<value level="2">55</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">16</value>
+		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDefence">
@@ -845,25 +880,26 @@
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic>
 		<itemConsumeCount>
-			<value level="1">5</value>
-			<value level="2">10</value>
-			<value level="3">15</value>
-			<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">17</value>
+			<value fromLevel="1" toLevel="1">5</value>
+			<value fromLevel="2" toLevel="2">10</value>
+			<value fromLevel="3" toLevel="3">15</value>
+			<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">16</value>
 			<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">17</value>
-			<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">17</value>
+			<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">18</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">40</value>
 			<value level="2">60</value>
 			<value level="3">80</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">85</value>
-			<value level="2">88</value>
-			<value level="3">91</value>
-		</mpConsume>
+		<mpConsume>70</mpConsume>
+		<mpInitialConsume>
+			<value level="1">15</value>
+			<value level="2">18</value>
+			<value level="3">21</value>
+		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -985,13 +1021,14 @@
 			<value level="6">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">75</value>
-			<value level="2">76</value>
-			<value level="3">77</value>
-			<value level="4">78</value>
-			<value level="5">79</value>
-			<value level="6">80</value>
+			<value level="1">65</value>
+			<value level="2">66</value>
+			<value level="3">67</value>
+			<value level="4">68</value>
+			<value level="5">69</value>
+			<value level="6">70</value>
 		</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>20000</reuseDelay>
 		<reuseDelayGroup>47250</reuseDelayGroup>
@@ -1451,8 +1488,9 @@
 				<weaponType>
 					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>POLE</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
+					<item>POLE</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1826,6 +1864,23 @@
 	<skill id="87027" toLevel="1" name="Mystic Resilience">
 		<icon>icon.skill1411_a</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<effectPoint>1</effectPoint>
+		<hitTime>0</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>90</magicLevel>
+		<mpConsume>0</mpConsume>
+		<reuseDelay>5000</reuseDelay>
+		<effects>
+			<effect name="DispelByCategory">
+				<slot>DEBUFF</slot>
+				<rate>100</rate>
+				<max>1</max>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="87028" toLevel="40" name="Essential Fatal Crush">
 		<icon>icon.essential_fatal_smash</icon>
@@ -2040,6 +2095,12 @@
 		<hitTime>0</hitTime>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">85</value>
+			<value level="3">88</value>
+			<value level="4">91</value>
+		</magicLevel>
 		<reuseDelay>90000</reuseDelay>
 	</skill>
 	<skill id="87038" toLevel="1" name="Crusader's Purple Seal">

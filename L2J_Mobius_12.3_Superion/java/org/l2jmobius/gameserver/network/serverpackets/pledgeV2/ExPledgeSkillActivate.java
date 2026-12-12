@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify it that a pledge skill has been activated.<br>
+ * It handles the synchronization of skill effects for {@code PledgeV2} entities.
  * @author Mobius
  */
 public class ExPledgeSkillActivate extends ServerPacket
 {
 	private final int _specialtyId;
 	
+	/**
+	 * This method creates a new {@code ExPledgeSkillActivate} packet.<br>
+	 * It sets the specific skill ID for the pledge.
+	 * @param specialtyId The unique identifier for the pledge skill.
+	 */
 	public ExPledgeSkillActivate(int specialtyId)
 	{
 		_specialtyId = specialtyId;

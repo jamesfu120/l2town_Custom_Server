@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMissionIn
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMissionRewardCount;
 
 /**
+ * This packet is sent by the client to request information about experience pledge missions.<br>
+ * It allows the server to return details regarding available rewards and mission requirements.
  * @author Bonux
  */
 public class RequestExPledgeMissionInfo extends ClientPacket

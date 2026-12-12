@@ -79,7 +79,7 @@ public class Q00266_PleasOfPixies extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("31852-04.htm"))
+		if ((qs != null) && event.equals("31852-04.htm") && qs.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;

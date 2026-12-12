@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.clan.Clan.RankPrivs;
 import org.l2jmobius.gameserver.network.serverpackets.PledgePowerGradeList;
 
 /**
- * Format: (ch)
+ * This packet is sent by the client to request a list of pledge power grades.<br>
+ * It allows the server to provide the necessary data for displaying pledge information.
  * @author -Wooden-
  */
 public class RequestPledgePowerGradeList extends ClientPacket

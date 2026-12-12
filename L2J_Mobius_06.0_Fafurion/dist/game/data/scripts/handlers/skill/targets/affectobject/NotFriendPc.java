@@ -27,10 +27,21 @@ import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
+ * Handles skill effects targeting players who are not friends.<br>
+ * This includes checking for clan, party, and friendship status.<br>
+ * It ensures the target is a {@code Player} but does not belong to the same group as the caster.
  * @author Nik
  */
 public class NotFriendPc implements IAffectObjectHandler
 {
+	/**
+	 * Checks if the {@code target} is a valid non-friend player for the {@code creature}.<br>
+	 * This method validates various conditions like zones, parties, clans, and PvP flags.<br>
+	 * It returns {@code true} if the target can be affected by the skill.
+	 * @param creature The entity casting the skill.
+	 * @param target The entity being targeted.
+	 * @return {@code true} if the target is a valid non-friend, {@code false} otherwise.
+	 */
 	@Override
 	public boolean checkAffectedObject(Creature creature, Creature target)
 	{
@@ -85,7 +96,7 @@ public class NotFriendPc implements IAffectObjectHandler
 			}
 			
 			// Olympiad observer.
-			if (targetPlayer.inObserverMode())
+			if (targetPlayer.getObserverMode().isActive())
 			{
 				return false;
 			}
@@ -133,7 +144,8 @@ public class NotFriendPc implements IAffectObjectHandler
 			}
 			
 			// Alliance.
-			if ((player.getAllyId() != 0) && (player.getAllyId() == targetPlayer.getAllyId()))
+			final int playerAllyId = player.getAllyId();
+			if ((playerAllyId != 0) && (playerAllyId == targetPlayer.getAllyId()))
 			{
 				return false;
 			}
@@ -155,6 +167,11 @@ public class NotFriendPc implements IAffectObjectHandler
 		return target.isAutoAttackable(creature);
 	}
 	
+	/**
+	 * Retrieves the type of affect object associated with this handler.<br>
+	 * This method identifies which {@code AffectObject} category is being handled.
+	 * @return The {@code AffectObject} enum value representing the target type.
+	 */
 	@Override
 	public Enum<AffectObject> getAffectObjectType()
 	{

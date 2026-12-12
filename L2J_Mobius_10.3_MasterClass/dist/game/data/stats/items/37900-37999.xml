@@ -63,6 +63,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17270" level="1" /> <!-- Scroll: 1,000,000,000 SP -->
 		</skills>
@@ -108,6 +109,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37908" name="Chrono Cithara Appearance Stone: One-handed Sword" type="EtcItem">
 		<!-- Changes the appearance of a one-handed sword to that of a Chrono Cithara. It has been retouched by Celdion, the master of the Black Anvil Guild. -->
@@ -118,6 +120,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37909" name="Chrono Unitus Appearance Stone: Fist Weapon" type="EtcItem">
 		<!-- Changes the appearance of a fist weapon into that of a Chrono Unitus. It has been retouched by Celdion, the master of the Black Anvil Guild. -->
@@ -128,6 +131,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37910" name="Chrono Campana Appearance Stone: Spear" type="EtcItem">
 		<!-- Changes the appearance of a spear into that of a Chrono Campana. It has been retouched by Celdion, the master of the Black Anvil Guild. -->
@@ -138,6 +142,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37911" name="Chrono Darbuka Appearance Stone: Two-handed Blunt Weapon" type="EtcItem">
 		<!-- Changes the appearance of a two-handed blunt weapon into that of a Chrono Darbuka. It has been retouched by Celdion, the master of the Black Anvil Guild. -->
@@ -148,6 +153,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37912" name="Chrono Maracas Appearance Stone: Dual Sword" type="EtcItem">
 		<!-- Changes the appearance of a dual sword into that of a Chrono Maracas. It has been retouched by Celdion, the master of the Black Anvil Guild. -->
@@ -158,6 +164,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37913" name="Pumpkin Dagger Appearance Stone: Dagger" type="EtcItem">
 		<!-- Changes the appearance of a dagger into that of a Pumpkin Dagger. -->
@@ -168,6 +175,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37914" name="Pumpkin Dual Dagger Appearance Stone: Dual Dagger" type="EtcItem">
 		<!-- Changes the appearance of a dual dagger into that of a Pumpkin Dual Dagger. -->
@@ -178,6 +186,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37915" name="Scarecrow Magic Sword Appearance Stone: Magic Sword" type="EtcItem">
 		<!-- Changes the appearance of a magic sword to that of Scarecrow Magic Sword. -->
@@ -188,6 +197,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37916" name="Pumpkin Dagger" type="Weapon">
 		<!-- Cute, pumpkin-shaped dagger. -->
@@ -252,6 +262,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37920" name="Chrono Cithara Appearance Stone: One-handed Sword" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed sword to that of a Chrono Cithara. It has been retouched by Celdion, the master of the Black Anvil Guild. 15-day. -->
@@ -263,6 +274,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37921" name="Chrono Unitus Appearance Stone: Fist Weapon" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a fist weapon into that of a Chrono Unitus. It has been retouched by Celdion, the master of the Black Anvil Guild. 15-day. -->
@@ -274,6 +286,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37922" name="Chrono Campana Appearance Stone: Spear" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a spear into that of a Chrono Campana. It has been retouched by Celdion, the master of the Black Anvil Guild. 15-day. -->
@@ -285,6 +298,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37923" name="Chrono Darbuka Appearance Stone: Two-handed Blunt Weapon" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a two-handed blunt weapon into that of a Chrono Darbuka. It has been retouched by Celdion, the master of the Black Anvil Guild. 15-day. -->
@@ -296,6 +310,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37924" name="Chrono Maracas Appearance Stone: Dual Sword" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of dual swords into that of a Chrono Maracas. It has been retouched by Celdion, the master of the Black Anvil Guild. 15-day. -->
@@ -307,6 +322,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37925" name="Pumpkin Dagger Appearance Stone: Dagger" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a dagger into that of a Pumpkin Dagger. 15-day. -->
@@ -318,6 +334,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37926" name="Pumpkin Dual Dagger Appearance Stone: Dual Dagger" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a dual dagger into that of a Pumpkin Dual Dagger. 15-day. -->
@@ -329,6 +346,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37927" name="Scarecrow Sword Appearance Stone: Magic Sword" additionalName="15-day" type="EtcItem">
 		<!-- Changes the appearance of a magic sword to that of Scarecrow Magic Sword. Available for 15 d. -->
@@ -340,6 +358,7 @@
 		<set name="time" val="21600" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37928" name="PA - Art of Seduction" type="EtcItem">
 		<!-- When used, increases Max HP/ MP/ CP 30%, P. Atk. 10%, M. Atk. 20%, P./ M. Def. 30% for 30 min. Cooldown time is 5 min. Cannot be stacked with 'Art of Seduction'. Cannot be used in the Olympiad. -->
@@ -373,6 +392,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">435</stat>
 			<stat type="mAtk">189</stat>
@@ -395,6 +415,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">529</stat>
 			<stat type="mAtk">189</stat>
@@ -417,6 +438,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">435</stat>
 			<stat type="mAtk">189</stat>
@@ -441,6 +463,7 @@
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">348</stat>
 			<stat type="mAtk">252</stat>
@@ -464,6 +487,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">643</stat>
 			<stat type="mAtk">230</stat>
@@ -488,6 +512,7 @@
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">423</stat>
 			<stat type="mAtk">278</stat>
@@ -511,6 +536,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">380</stat>
 			<stat type="mAtk">189</stat>
@@ -534,6 +560,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">529</stat>
 			<stat type="mAtk">189</stat>
@@ -558,6 +585,7 @@
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
 		<set name="mp_consume" val="6" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">856</stat>
 			<stat type="mAtk">189</stat>
@@ -581,6 +609,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">529</stat>
 			<stat type="mAtk">189</stat>
@@ -604,6 +633,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">435</stat>
 			<stat type="mAtk">189</stat>
@@ -630,6 +660,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">479</stat>
 			<stat type="mAtk">230</stat>
@@ -653,6 +684,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">572</stat>
 			<stat type="mAtk">230</stat>
@@ -677,6 +709,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1300" />
 		<set name="material" val="ADAMANTAITE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">771</stat>
 			<stat type="mAtk">189</stat>
@@ -696,6 +729,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37944" name="Emperor's Cookie" type="EtcItem">
 		<!-- Double-click to apply Sonata Performance buffs for 1 h. Cooldown: 60 min. The effect remains after death. Cannot be used in the Olympiad. -->
@@ -813,6 +847,7 @@
 		<set name="commissionItemType" val="DAGGER" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -832,6 +867,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -851,6 +887,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -871,6 +908,7 @@
 		<set name="commissionItemType" val="BLUNT_WEAPON" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -890,6 +928,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -910,6 +949,7 @@
 		<set name="commissionItemType" val="SPEAR" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -929,6 +969,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -948,6 +989,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -967,6 +1009,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -986,6 +1029,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1006,6 +1050,7 @@
 		<set name="commissionItemType" val="TWO_HAND_MAGIC_BLUNT_WEAPON" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="28" max="28" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="13" max="13" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1025,6 +1070,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="4" max="4" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="2" max="2" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1045,6 +1091,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="9" max="9" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="5" max="5" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1064,6 +1111,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="6" max="6" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="3" max="3" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1083,6 +1131,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="3" max="3" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="2" max="2" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1102,6 +1151,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="3" max="3" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="2" max="2" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1122,6 +1172,7 @@
 		<set name="commissionItemType" val="SHIELD" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="3" max="3" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="2" max="2" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1141,6 +1192,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="23" max="23" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36811" min="10" max="10" chance="100" /> <!-- Corroded Immortal Leather Helmet Ingredient -->
@@ -1161,6 +1213,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="59" max="59" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36812" min="10" max="10" chance="100" /> <!-- Corroded Immortal Leather Armor Ingredient -->
@@ -1180,6 +1233,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="37" max="37" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36813" min="10" max="10" chance="100" /> <!-- Corroded Immortal Leather Legging Ingredient -->
@@ -1199,6 +1253,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="15" max="15" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36814" min="10" max="10" chance="100" /> <!-- Corroded Immortal Leather Glove Ingredient -->
@@ -1219,6 +1274,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="15" max="15" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36815" min="10" max="10" chance="100" /> <!-- Corroded Immortal Leather Boot Ingredient -->
@@ -1238,6 +1294,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="23" max="23" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36816" min="10" max="10" chance="100" /> <!-- Corroded Immortal Circlet Ingredient -->
@@ -1257,6 +1314,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="59" max="59" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36817" min="10" max="10" chance="100" /> <!-- Corroded Immortal Tunic Ingredient -->
@@ -1276,6 +1334,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="37" max="37" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36818" min="10" max="10" chance="100" /> <!-- Corroded Immortal Stocking Ingredient -->
@@ -1296,6 +1355,7 @@
 		<set name="commissionItemType" val="GLOVES" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="15" max="15" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36819" min="10" max="10" chance="100" /> <!-- Corroded Immortal Glove Ingredient -->
@@ -1316,6 +1376,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="15" max="15" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36820" min="10" max="10" chance="100" /> <!-- Corroded Immortal Shoe Ingredient -->
@@ -1336,6 +1397,7 @@
 		<set name="commissionItemType" val="SIGIL" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="15" max="15" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36821" min="10" max="10" chance="100" /> <!-- Corroded Immortal Sigil Ingredient -->
@@ -1355,6 +1417,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="6" max="6" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36822" min="10" max="10" chance="100" /> <!-- Corroded Corroded Immortal Necklace Gem -->
@@ -1373,6 +1436,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="5" max="5" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36823" min="10" max="10" chance="100" /> <!-- Corroded Corroded Immortal Earring Gem -->
@@ -1391,6 +1455,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="3" max="3" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36824" min="10" max="10" chance="100" /> <!-- Corroded Corroded Immortal Ring Gem -->
@@ -1410,6 +1475,7 @@
 		<set name="commissionItemType" val="DAGGER" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1430,6 +1496,7 @@
 		<set name="commissionItemType" val="ONE_HAND_SWORD" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1450,6 +1517,7 @@
 		<set name="commissionItemType" val="TWO_HAND_SWORD" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1470,6 +1538,7 @@
 		<set name="commissionItemType" val="BLUNT_WEAPON" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1490,6 +1559,7 @@
 		<set name="commissionItemType" val="FIST_WEAPON" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1510,6 +1580,7 @@
 		<set name="commissionItemType" val="SPEAR" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1530,6 +1601,7 @@
 		<set name="commissionItemType" val="BOW" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1549,6 +1621,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1569,6 +1642,7 @@
 		<set name="commissionItemType" val="ONE_HAND_MAGIC_SWORD" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1589,6 +1663,7 @@
 		<set name="commissionItemType" val="ONE_HAND_MAGIC_BLUNT_WEAPON" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1608,6 +1683,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="75" max="75" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="35" max="35" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1628,6 +1704,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="10" max="10" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="5" max="5" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1648,6 +1725,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="25" max="25" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="12" max="12" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1667,6 +1745,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="16" max="16" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="8" max="8" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1686,6 +1765,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="7" max="7" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="3" max="3" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1706,6 +1786,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="7" max="7" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="3" max="3" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1726,6 +1807,7 @@
 		<set name="commissionItemType" val="SHIELD" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36523" min="7" max="7" chance="100" /> <!-- Corroded Adamantite Nugget -->
 			<item id="36543" min="3" max="3" chance="100" /> <!-- Corroded Adamantite Wire -->
@@ -1746,6 +1828,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="60" max="60" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36842" min="10" max="10" chance="100" /> <!-- Corroded Twilight Leather Helmet Ingredient -->
@@ -1766,6 +1849,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="160" max="160" chance="100" /> <!-- R-grade Crystal -->
 			<item id="36843" min="10" max="10" chance="100" /> <!-- Corroded Twilight Leather Armor Ingredient -->

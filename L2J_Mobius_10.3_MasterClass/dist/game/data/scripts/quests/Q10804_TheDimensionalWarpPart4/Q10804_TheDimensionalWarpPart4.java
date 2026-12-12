@@ -82,6 +82,11 @@ public class Q10804_TheDimensionalWarpPart4 extends Quest
 			}
 			case "33974-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

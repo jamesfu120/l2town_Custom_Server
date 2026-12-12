@@ -67,6 +67,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23807" name="High-grade Maphr's Rune 30%" additionalName="30-day" type="EtcItem">
 		<!-- When in the inventory, Drop and Spoil rate +30%, amount of dropped Adena +30%. -->
@@ -202,6 +203,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23817" name="Uthanka's Ring" type="Armor">
 		<!-- Ring acquired when you mourn for Pirate Captain Uthanka's spirit. Use it to turn into Pirate Captain Uthanka. -->
@@ -212,6 +214,7 @@
 		<set name="commissionItemType" val="RING" />
 		<set name="material" val="BRONZE" />
 		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23818" name="Uthanka's Ring" additionalName="7-day" type="Armor">
 		<!-- Can transform into Pirate Captain Uthanka (7-day). -->
@@ -224,6 +227,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="BRONZE" />
 		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23819" name="Package: Uthanka's Ring" additionalName="7-day" type="EtcItem">
 		<!-- Double-click to obtain Uthanka's Ring (7-day). -->
@@ -244,6 +248,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23821" name="Agathion Pirate Captain Uthanka" type="Armor">
 		<!-- A bracelet for summoning Agathion Pirate Captain Uthanka. -->
@@ -252,6 +257,7 @@
 		<set name="default_action" val="EQUIP" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23822" name="Agathion Pirate Captain Uthanka" additionalName="7-day" type="Armor">
 		<!-- A bracelet for summoning Agathion Pirate Captain Uthanka (7-day). -->
@@ -263,6 +269,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23823" name="Package: Agathion Uthanka" additionalName="7-day" type="EtcItem">
 		<!-- Double-click to obtain Agathion Pirate Captain Uthanka (7-day). -->
@@ -284,6 +291,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23825" name="Wondrous Human Dye" additionalName="Unbind / 7-day" type="EtcItem">
 		<!-- A wondrous dye imbued with the Human power. Take it to the Dye Merchant in town to get a 7-day tattoo that grants the power of the Human race (Fire/ Water/ Wind/ Earth Resistance +10, Debuff Resistance +1%, active skill: Unbind). The active skill cannot be used along with the Unbind revelation skill. Requirements: all classes. -->
@@ -360,6 +368,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35985" min="1" max="1" chance="100" /> <!-- Nevit's Rune 100% (1-hour) - Event -->
 		</capsuled_items>
@@ -375,6 +384,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36329" min="1" max="1" chance="100" /> <!-- Pa'agrio's Warm Breeze (1-hour) -->
 		</capsuled_items>
@@ -387,6 +397,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" /> <!-- Talisman of Abundance -->
 		</skills>
@@ -399,6 +410,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="2001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -411,6 +423,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="3001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -423,6 +436,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="4001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -435,6 +449,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="5001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -447,6 +462,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="6001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -459,6 +475,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="7001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -471,6 +488,7 @@
 		<set name="weight" val="150" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="8001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -484,6 +502,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- TODO : Verify Chance -->
 			<item id="19448" min="1" max="1" chance="1" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -510,6 +529,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- TODO : Verify Chance -->
 			<item id="19448" min="1" max="1" chance="1" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -536,6 +556,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- TODO : Verify Chance -->
 			<item id="19448" min="1" max="1" chance="1" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -562,6 +583,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- TODO : Verify Chance -->
 			<item id="19448" min="1" max="1" chance="1" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -905,6 +927,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23869" name="Package: Angel Cat's Blessing" type="EtcItem">
 		<!-- Double-click to obtain Angel Cat's Blessing (1-hour). -->
@@ -932,6 +955,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23871" name="High-grade Maphr's Rune 100%" additionalName="1-hour" type="EtcItem">
 		<!-- When in the inventory, Drop and Spoil rate +100%, amount of dropped Adena +100%. -->

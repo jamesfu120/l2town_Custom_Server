@@ -47,6 +47,8 @@ import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchRe
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadUserInfo;
 
 /**
+ * Handles the core logic for standard olympiad matches.<br>
+ * This class manages the progression and rules of a typical olympiad event. It serves as the base implementation for {@code OlympiadGame} types that follow normal gameplay flow.
  * @author GodKratos, Pere, DS
  */
 public abstract class OlympiadGameNormal extends AbstractOlympiadGame
@@ -66,6 +68,13 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 	int _player2Wins = 0;
 	boolean _matchEnd;
 	
+	/**
+	 * Initializes a new normal olympiad game instance.<br>
+	 * This constructor assigns the first two participants to the players.<br>
+	 * It also sets the unique game ID for both players.
+	 * @param id The unique identifier for this olympiad game.
+	 * @param opponents An array containing the {@code Participant} objects for the match.
+	 */
 	protected OlympiadGameNormal(int id, Participant[] opponents)
 	{
 		super(id);
@@ -77,6 +86,13 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		_playerTwo.getPlayer().setOlympiadGameId(id);
 	}
 	
+	/**
+	 * Creates an array of {@code Participant} objects from a set of player IDs.<br>
+	 * This method randomly selects two online players to form a match.<br>
+	 * It returns {@code null} if the input is invalid or no valid pair is found.
+	 * @param set A {@code Set} of unique player IDs to choose from.
+	 * @return An array containing two {@code Participant} objects, or {@code null}.
+	 */
 	protected static Participant[] createListOfParticipants(Set<Integer> set)
 	{
 		if ((set == null) || set.isEmpty() || (set.size() < 2))
@@ -138,12 +154,23 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return null;
 	}
 	
+	/**
+	 * Checks if a specific player is participating in the current olympiad.<br>
+	 * It verifies if the {@code playerId} matches either of the two active participants.
+	 * @param playerId The unique ID of the player to check.
+	 * @return {@code true} if the player is a participant, {@code false} otherwise.
+	 */
 	@Override
 	public boolean containsParticipant(int playerId)
 	{
 		return ((_playerOne != null) && (_playerOne.getObjectId() == playerId)) || ((_playerTwo != null) && (_playerTwo.getObjectId() == playerId));
 	}
 	
+	/**
+	 * Sends the information of both participants to a specific creature.<br>
+	 * This method sends {@code ExOlympiadUserInfo} packets for both {@code _playerOne} and {@code _playerTwo}.
+	 * @param creature The {@code Creature} that will receive the olympiad data.
+	 */
 	@Override
 	public void sendOlympiadInfo(Creature creature)
 	{
@@ -151,6 +178,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		creature.sendPacket(new ExOlympiadUserInfo(_playerTwo));
 	}
 	
+	/**
+	 * Sends the information of both participants to all players in the stadium.<br>
+	 * This method uses {@code ExOlympiadUserInfo} packets for each player.
+	 * @param stadium The {@code OlympiadStadium} where the broadcast will occur.
+	 */
 	@Override
 	public void broadcastOlympiadInfo(OlympiadStadium stadium)
 	{
@@ -158,6 +190,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		stadium.broadcastPacket(new ExOlympiadUserInfo(_playerTwo));
 	}
 	
+	/**
+	 * Sends a {@code ServerPacket} to both players in the match.<br>
+	 * This method checks if each player is updated before sending the packet.
+	 * @param packet The {@code ServerPacket} to be sent to the participants.
+	 */
 	@Override
 	protected void broadcastPacket(ServerPacket packet)
 	{
@@ -172,6 +209,14 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Moves the players to their designated spawn locations within an arena.<br>
+	 * This method handles teleporting both participants to specific coordinates.<br>
+	 * It returns {@code true} if all players were moved successfully.
+	 * @param spawns A {@code List} of {@code Location} objects containing the target coordinates.
+	 * @param instance The {@code Instance} where the movement should occur.
+	 * @return {@code true} if both players were teleported, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean portPlayersToArena(List<Location> spawns, Instance instance)
 	{
@@ -190,6 +235,14 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return result;
 	}
 	
+	/**
+	 * Teleports the primary players to their designated starting positions.<br>
+	 * This method uses specific indices from the provided list of locations.<br>
+	 * It returns {@code true} if both teleportations succeed, otherwise {@code false}.
+	 * @param spawns A {@code List} of {@code Location} objects containing valid spawn points.
+	 * @param instance The {@code Instance} where the teleportation occurs.
+	 * @return {@code true} if all players were moved successfully, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean portPlayersToSpots(List<Location> spawns, Instance instance)
 	{
@@ -208,12 +261,22 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return result;
 	}
 	
+	/**
+	 * Checks if the game requires buffers.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if buffers are needed, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean needBuffers()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the removal of items or effects for participants.<br>
+	 * This method is called when a match is finished.<br>
+	 * It checks if the game was aborted before proceeding.
+	 */
 	@Override
 	protected void removals()
 	{
@@ -226,6 +289,13 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		removals(_playerTwo.getPlayer(), true);
 	}
 	
+	/**
+	 * Initializes the start of a competition.<br>
+	 * This method checks if the base game can start.<br>
+	 * It verifies that both players are not {@code null}.<br>
+	 * If successful, it sets the olympiad status to {@code true} for both participants.
+	 * @return {@code true} if the competition started successfully, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean makeCompetitionStart()
 	{
@@ -234,60 +304,88 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 			return false;
 		}
 		
-		if ((_playerOne.getPlayer() == null) || (_playerTwo.getPlayer() == null))
+		final Player p1 = _playerOne.getPlayer();
+		final Player p2 = _playerTwo.getPlayer();
+		if ((p1 == null) || (p2 == null))
 		{
 			return false;
 		}
 		
-		_playerOne.getPlayer().setOlympiadStart(true);
-		_playerOne.getPlayer().updateEffectIcons();
-		_playerTwo.getPlayer().setOlympiadStart(true);
-		_playerTwo.getPlayer().updateEffectIcons();
+		p1.setOlympiadStart(true);
+		p1.updateEffectIcons();
+		p2.setOlympiadStart(true);
+		p2.updateEffectIcons();
 		return true;
 	}
 	
+	/**
+	 * Removes active effects from the participants of the olympiad.<br>
+	 * This method checks if both players are still connected and active.<br>
+	 * It then calls {@code cleanEffects} for each valid player.
+	 */
 	@Override
 	protected void cleanEffects()
 	{
-		if ((_playerOne.getPlayer() != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (_playerOne.getPlayer().getOlympiadGameId() == _stadiumId))
+		final Player p1 = _playerOne.getPlayer();
+		if ((p1 != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (p1.getOlympiadGameId() == _stadiumId))
 		{
-			cleanEffects(_playerOne.getPlayer());
+			cleanEffects(p1);
 		}
 		
-		if ((_playerTwo.getPlayer() != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (_playerTwo.getPlayer().getOlympiadGameId() == _stadiumId))
+		final Player p2 = _playerTwo.getPlayer();
+		if ((p2 != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (p2.getOlympiadGameId() == _stadiumId))
 		{
-			cleanEffects(_playerTwo.getPlayer());
+			cleanEffects(p2);
 		}
 	}
 	
+	/**
+	 * Moves the players back to their original locations.<br>
+	 * This method checks if both {@code _playerOne} and {@code _playerTwo} are still active.<br>
+	 * It ensures they have not defaulted or disconnected before teleporting them.
+	 */
 	@Override
 	protected void portPlayersBack()
 	{
-		if ((_playerOne.getPlayer() != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected())
+		final Player p1 = _playerOne.getPlayer();
+		if ((p1 != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected())
 		{
-			portPlayerBack(_playerOne.getPlayer());
+			portPlayerBack(p1);
 		}
 		
-		if ((_playerTwo.getPlayer() != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected())
+		final Player p2 = _playerTwo.getPlayer();
+		if ((p2 != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected())
 		{
-			portPlayerBack(_playerTwo.getPlayer());
+			portPlayerBack(p2);
 		}
 	}
 	
+	/**
+	 * Restores the status of players for both participants.<br>
+	 * This method checks if each player is active and belongs to the current stadium.<br>
+	 * If valid, it calls {@code playerStatusBack(Player)} for that specific player.
+	 */
 	@Override
 	protected void playersStatusBack()
 	{
-		if ((_playerOne.getPlayer() != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (_playerOne.getPlayer().getOlympiadGameId() == _stadiumId))
+		final Player p1 = _playerOne.getPlayer();
+		if ((p1 != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (p1.getOlympiadGameId() == _stadiumId))
 		{
-			playerStatusBack(_playerOne.getPlayer());
+			playerStatusBack(p1);
 		}
 		
-		if ((_playerTwo.getPlayer() != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (_playerTwo.getPlayer().getOlympiadGameId() == _stadiumId))
+		final Player p2 = _playerTwo.getPlayer();
+		if ((p2 != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (p2.getOlympiadGameId() == _stadiumId))
 		{
-			playerStatusBack(_playerTwo.getPlayer());
+			playerStatusBack(p2);
 		}
 	}
 	
+	/**
+	 * Resets the participants for this olympiad game.<br>
+	 * It sets both {@code _playerOne} and {@code _playerTwo} to {@code null}.<br>
+	 * This method is used to clear the current players from the game state.
+	 */
 	@Override
 	protected void clearPlayers()
 	{
@@ -297,19 +395,31 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		_playerTwo = null;
 	}
 	
+	/**
+	 * Handles the disconnection of a player from an olympiad match.<br>
+	 * It updates the disconnected status for either {@code _playerOne} or {@code _playerTwo}.
+	 * @param player The {@code Player} object that has disconnected.
+	 */
 	@Override
 	protected void handleDisconnect(Player player)
 	{
-		if (player.getObjectId() == _playerOne.getObjectId())
+		final int objectId = player.getObjectId();
+		if (objectId == _playerOne.getObjectId())
 		{
 			_playerOne.setDisconnected(true);
 		}
-		else if (player.getObjectId() == _playerTwo.getObjectId())
+		else if (objectId == _playerTwo.getObjectId())
 		{
 			_playerTwo.setDisconnected(true);
 		}
 	}
 	
+	/**
+	 * Checks if the battle is currently active and valid.<br>
+	 * It verifies that the game was not aborted.<br>
+	 * It also ensures both players are still connected to the server.
+	 * @return {@code true} if the battle is ongoing, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean checkBattleStatus()
 	{
@@ -331,6 +441,12 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return true;
 	}
 	
+	/**
+	 * Checks if the match has ended because a winner was determined.<br>
+	 * It verifies if either {@code _playerOne} or {@code _playerTwo} is dead.<br>
+	 * This method also returns {@code true} if the battle status is invalid.
+	 * @return {@code true} if there is a winner, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean haveWinner()
 	{
@@ -342,9 +458,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		boolean playerOneLost = true;
 		try
 		{
-			if (_playerOne.getPlayer().getOlympiadGameId() == _stadiumId)
+			final Player p1 = _playerOne.getPlayer();
+			if (p1.getOlympiadGameId() == _stadiumId)
 			{
-				playerOneLost = _playerOne.getPlayer().isDead();
+				playerOneLost = p1.isDead();
 			}
 		}
 		catch (Exception e)
@@ -355,9 +472,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		boolean playerTwoLost = true;
 		try
 		{
-			if (_playerTwo.getPlayer().getOlympiadGameId() == _stadiumId)
+			final Player p2 = _playerTwo.getPlayer();
+			if (p2.getOlympiadGameId() == _stadiumId)
 			{
-				playerTwoLost = _playerTwo.getPlayer().isDead();
+				playerTwoLost = p2.isDead();
 			}
 		}
 		catch (Exception e)
@@ -368,6 +486,12 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return playerOneLost || playerTwoLost;
 	}
 	
+	/**
+	 * Checks if a winner has been determined for the current round.<br>
+	 * This method returns {@code true} if either of the two players is dead or if the battle status is invalid.<br>
+	 * It ensures that the game can proceed to the next phase by verifying the loss condition.
+	 * @return {@code true} if a winner exists, {@code false} otherwise.
+	 */
 	@Override
 	public boolean roundWinner()
 	{
@@ -379,9 +503,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		boolean playerOneLost = true;
 		try
 		{
-			if (_playerOne.getPlayer().getOlympiadGameId() == _stadiumId)
+			final Player p1 = _playerOne.getPlayer();
+			if (p1.getOlympiadGameId() == _stadiumId)
 			{
-				playerOneLost = _playerOne.getPlayer().isDead();
+				playerOneLost = p1.isDead();
 			}
 		}
 		catch (Exception e)
@@ -392,9 +517,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		boolean playerTwoLost = true;
 		try
 		{
-			if (_playerTwo.getPlayer().getOlympiadGameId() == _stadiumId)
+			final Player p2 = _playerTwo.getPlayer();
+			if (p2.getOlympiadGameId() == _stadiumId)
 			{
-				playerTwoLost = _playerTwo.getPlayer().isDead();
+				playerTwoLost = p2.isDead();
 			}
 		}
 		catch (Exception e)
@@ -405,18 +531,33 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return playerOneLost || playerTwoLost;
 	}
 	
+	/**
+	 * Updates the status of whether the match has ended.<br>
+	 * Sets the internal {@code _matchEnd} variable to the provided value.
+	 * @param value The boolean state indicating if the match is finished.
+	 */
 	@Override
 	public void matchEnd(boolean value)
 	{
 		_matchEnd = value;
 	}
 	
+	/**
+	 * Checks if the current olympiad match has finished.
+	 * @return {@code true} if the match is over, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isMatchEnd()
 	{
 		return _matchEnd;
 	}
 	
+	/**
+	 * Validates the winner of the first round of an Olympiad match.<br>
+	 * This method checks player health and damage to determine if a player won, lost, or tied.<br>
+	 * It updates statistics and sends victory or defeat packets to the participants.
+	 * @param stadium The {@code OlympiadStadium} where the match is taking place.
+	 */
 	@Override
 	protected void validateRound1Winner(OlympiadStadium stadium)
 	{
@@ -432,7 +573,8 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 			double playerOneHp = 0;
 			if ((_playerOne.getPlayer() != null) && !_playerOne.getPlayer().isDead())
 			{
-				playerOneHp = _playerOne.getPlayer().getCurrentHp() + _playerOne.getPlayer().getCurrentCp();
+				final Player p = _playerOne.getPlayer();
+				playerOneHp = p.getCurrentHp() + p.getCurrentCp();
 				if (playerOneHp < 0.5)
 				{
 					playerOneHp = 0;
@@ -442,7 +584,8 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 			double playerTwoHp = 0;
 			if ((_playerTwo.getPlayer() != null) && !_playerTwo.getPlayer().isDead())
 			{
-				playerTwoHp = _playerTwo.getPlayer().getCurrentHp() + _playerTwo.getPlayer().getCurrentCp();
+				final Player p2 = _playerTwo.getPlayer();
+				playerTwoHp = p2.getCurrentHp() + p2.getCurrentCp();
 				if (playerTwoHp < 0.5)
 				{
 					playerTwoHp = 0;
@@ -456,77 +599,85 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 			_damageP1Final += _damageP1;
 			_damageP2Final += _damageP2;
 			
-			if (((_playerOne.getPlayer() == null) || !_playerOne.getPlayer().isOnline()) && ((_playerTwo.getPlayer() == null) || !_playerTwo.getPlayer().isOnline()))
+			final Player p = _playerOne.getPlayer();
+			final Player p2 = _playerTwo.getPlayer();
+			if (((p == null) || !p.isOnline()) && ((p2 == null) || !p2.isOnline()))
 			{
 				_playerOne.updateStat(COMP_DRAWN, 1);
 				_playerTwo.updateStat(COMP_DRAWN, 1);
 				sm = new SystemMessage(SystemMessageId.THE_DUEL_HAS_ENDED_IN_A_TIE);
 				stadium.broadcastPacket(sm);
 			}
-			else if ((_playerTwo.getPlayer() == null) || !_playerTwo.getPlayer().isOnline() || ((playerTwoHp == 0) && (playerOneHp != 0)))
+			else if ((p2 == null) || !p2.isOnline() || ((playerTwoHp == 0) && (playerOneHp != 0)))
 			{
-				_winnerRound1 = _playerOne.getName();
+				final String p1Name = _playerOne.getName();
+				final String p2Name = _playerTwo.getName();
+				_winnerRound1 = p1Name;
 				_player1Wins += 1;
 				
 				final SystemMessage ko = new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_KNOCK_DOWN);
 				
-				if (_playerOne != null)
+				if (p != null)
 				{
-					_playerOne.getPlayer().sendPacket(ko);
-					_playerOne.getPlayer().sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_VICTORY));
-					_playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 1, 0, 1, 20));
-					ThreadPool.schedule(() -> SkillCaster.triggerCast(_playerOne.getPlayer(), _playerOne.getPlayer(), CommonSkill.OLYMPIAD_WIN.getSkill()), 2000);
-					ThreadPool.schedule(() -> _playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 1, 0, 2, 100)), 20000);
+					p.sendPacket(ko);
+					p.sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_VICTORY));
+					p.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 1, 0, 1, 20));
+					ThreadPool.schedule(() -> SkillCaster.triggerCast(p, p, CommonSkill.OLYMPIAD_WIN.getSkill()), 2000);
+					ThreadPool.schedule(() -> p.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 1, 0, 2, 100)), 20000);
 				}
 				
-				if (_playerTwo.getPlayer() != null)
+				if (p2 != null)
 				{
-					_playerTwo.getPlayer().sendPacket(ko);
-					_playerTwo.getPlayer().setCurrentCp(_playerTwo.getPlayer().getMaxCp() * 0.7);
-					_playerTwo.getPlayer().setCurrentHp(_playerTwo.getPlayer().getMaxHp() * 0.7);
-					_playerTwo.getPlayer().setCurrentMp(_playerTwo.getPlayer().getMaxMp() * 0.7);
-					_playerTwo.getPlayer().sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_DEFEAT));
-					_playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 1, 0, 1, 20));
-					ThreadPool.schedule(() -> _playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 1, 0, 2, 100)), 20000);
+					p2.sendPacket(ko);
+					p2.setCurrentCp(p2.getMaxCp() * 0.7);
+					p2.setCurrentHp(p2.getMaxHp() * 0.7);
+					p2.setCurrentMp(p2.getMaxMp() * 0.7);
+					p2.sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_DEFEAT));
+					p2.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 1, 0, 1, 20));
+					ThreadPool.schedule(() -> p2.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 1, 0, 2, 100)), 20000);
 				}
 			}
-			else if ((_playerOne.getPlayer() == null) || !_playerOne.getPlayer().isOnline() || ((playerOneHp == 0) && (playerTwoHp != 0)))
+			else if ((p == null) || !p.isOnline() || ((playerOneHp == 0) && (playerTwoHp != 0)))
 			{
-				_winnerRound1 = _playerTwo.getName();
+				final String p1Name = _playerOne.getName();
+				final String p2Name = _playerTwo.getName();
+				_winnerRound1 = p2Name;
 				_player2Wins += 1;
 				
 				final SystemMessage ko = new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_KNOCK_DOWN);
-				if (_playerTwo != null)
-				{
-					_playerTwo.getPlayer().sendPacket(ko);
-					_playerTwo.getPlayer().sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_VICTORY));
-					_playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 0, 1, 1, 20));
-					ThreadPool.schedule(() -> SkillCaster.triggerCast(_playerTwo.getPlayer(), _playerTwo.getPlayer(), CommonSkill.OLYMPIAD_WIN.getSkill()), 2000);
-					ThreadPool.schedule(() -> _playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 0, 1, 2, 100)), 20000);
-				}
+				// if (p2 != null)
+				// {
+				p2.sendPacket(ko);
+				p2.sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_VICTORY));
+				p2.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 0, 1, 1, 20));
+				ThreadPool.schedule(() -> SkillCaster.triggerCast(p2, p2, CommonSkill.OLYMPIAD_WIN.getSkill()), 2000);
+				ThreadPool.schedule(() -> p2.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 0, 1, 2, 100)), 20000);
+				// }
 				
-				if (_playerOne.getPlayer() != null)
+				if (p != null)
 				{
-					_playerOne.getPlayer().sendPacket(ko);
-					_playerOne.getPlayer().sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_DEFEAT));
-					_playerOne.getPlayer().setCurrentCp(_playerOne.getPlayer().getMaxCp() * 0.7);
-					_playerOne.getPlayer().setCurrentHp(_playerOne.getPlayer().getMaxHp() * 0.7);
-					_playerOne.getPlayer().setCurrentMp(_playerOne.getPlayer().getMaxMp() * 0.7);
-					_playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 0, 1, 1, 20));
-					ThreadPool.schedule(() -> _playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 0, 1, 2, 100)), 20000);
+					p.sendPacket(ko);
+					p.sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_DEFEAT));
+					p.setCurrentCp(p.getMaxCp() * 0.7);
+					p.setCurrentHp(p.getMaxHp() * 0.7);
+					p.setCurrentMp(p.getMaxMp() * 0.7);
+					p.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 0, 1, 1, 20));
+					ThreadPool.schedule(() -> p.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 0, 1, 2, 100)), 20000);
 				}
 			}
 			else
 			{
+				final String p1Name = _playerOne.getName();
+				final String p2Name = _playerTwo.getName();
 				_winnerRound1 = "";
 				final SystemMessage tie = new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_TIE);
-				_playerTwo.getPlayer().broadcastPacket(tie);
-				_playerOne.getPlayer().broadcastPacket(tie);
+				p2.broadcastPacket(tie);
+				p.broadcastPacket(tie);
 				
-				_playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 0, 0, 1, 20));
-				ThreadPool.schedule(() -> _playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 0, 0, 2, 100)), 20000);
-				_playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 0, 0, 1, 20));
-				ThreadPool.schedule(() -> _playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 0, 0, 2, 100)), 20000);
+				p.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 0, 0, 1, 20));
+				ThreadPool.schedule(() -> p.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 0, 0, 2, 100)), 20000);
+				p2.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 0, 0, 1, 20));
+				ThreadPool.schedule(() -> p2.sendPacket(new ExOlympiadMatchInfo(p1Name, p2Name, 0, 0, 2, 100)), 20000);
 			}
 			
 			resetDamage();
@@ -537,6 +688,12 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Validates the winner of the second round of an olympiad match.<br>
+	 * This method checks player health and damage to determine the victor.<br>
+	 * It handles victory conditions, ties, and sends relevant packets to players.
+	 * @param stadium The {@code OlympiadStadium} where the match is taking place.
+	 */
 	@Override
 	protected void validateRound2Winner(OlympiadStadium stadium)
 	{
@@ -714,6 +871,12 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Validates the winner of the third round in an olympiad match.<br>
+	 * This method checks player health and damage to determine if a player won, lost, or tied.<br>
+	 * It updates statistics and sends victory or defeat packets to the participants.
+	 * @param stadium The {@code OlympiadStadium} where the match is taking place.
+	 */
 	@Override
 	protected void validateRound3Winner(OlympiadStadium stadium)
 	{
@@ -729,7 +892,8 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 			double playerOneHp = 0;
 			if ((_playerOne.getPlayer() != null) && !_playerOne.getPlayer().isDead())
 			{
-				playerOneHp = _playerOne.getPlayer().getCurrentHp() + _playerOne.getPlayer().getCurrentCp();
+				final Player p = _playerOne.getPlayer();
+				playerOneHp = p.getCurrentHp() + p.getCurrentCp();
 				if (playerOneHp < 0.5)
 				{
 					playerOneHp = 0;
@@ -739,7 +903,8 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 			double playerTwoHp = 0;
 			if ((_playerTwo.getPlayer() != null) && !_playerTwo.getPlayer().isDead())
 			{
-				playerTwoHp = _playerTwo.getPlayer().getCurrentHp() + _playerTwo.getPlayer().getCurrentCp();
+				final Player p2 = _playerTwo.getPlayer();
+				playerTwoHp = p2.getCurrentHp() + p2.getCurrentCp();
 				if (playerTwoHp < 0.5)
 				{
 					playerTwoHp = 0;
@@ -762,69 +927,75 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 			}
 			else if ((_playerTwo.getPlayer() == null) || !_playerTwo.getPlayer().isOnline() || ((playerTwoHp == 0) && (playerOneHp != 0)))
 			{
-				_winnerRound3 = _playerOne.getName();
+				final String p1Name = _playerOne.getName();
+				_winnerRound3 = p1Name;
 				_player1Wins += 1;
 				
 				final SystemMessage ko = new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_KNOCK_DOWN);
 				
-				_playerOne.getPlayer().sendPacket(ko);
-				_playerOne.getPlayer().sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_VICTORY));
-				if (_winnerRound3.toLowerCase().equalsIgnoreCase(_playerOne.getName()))
+				final Player p1Obj = _playerOne.getPlayer();
+				p1Obj.sendPacket(ko);
+				p1Obj.sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_VICTORY));
+				if (p1Name.toLowerCase().equalsIgnoreCase(p1Name))
 				{
-					_playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 2, 1, 3, 0));
+					p1Obj.sendPacket(new ExOlympiadMatchInfo(p1Name, _playerTwo.getName(), 2, 1, 3, 0));
 				}
 				else
 				{
-					_playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 1, 2, 3, 0));
+					p1Obj.sendPacket(new ExOlympiadMatchInfo(p1Name, _playerTwo.getName(), 1, 2, 3, 0));
 				}
 				
-				ThreadPool.schedule(() -> SkillCaster.triggerCast(_playerOne.getPlayer(), _playerOne.getPlayer(), CommonSkill.OLYMPIAD_WIN.getSkill()), 2000);
+				ThreadPool.schedule(() -> SkillCaster.triggerCast(p1Obj, p1Obj, CommonSkill.OLYMPIAD_WIN.getSkill()), 2000);
 				
 				if (_playerTwo.getPlayer() != null)
 				{
-					_playerTwo.getPlayer().sendPacket(ko);
-					_playerTwo.getPlayer().sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_DEFEAT));
-					if (_winnerRound3.toLowerCase().equalsIgnoreCase(_playerOne.getName()))
+					final Player p2Obj = _playerTwo.getPlayer();
+					p2Obj.sendPacket(ko);
+					p2Obj.sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_DEFEAT));
+					if (p1Name.toLowerCase().equalsIgnoreCase(p1Name))
 					{
-						_playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 2, 1, 3, 0));
+						p2Obj.sendPacket(new ExOlympiadMatchInfo(p1Name, _playerTwo.getName(), 2, 1, 3, 0));
 					}
 					else
 					{
-						_playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 1, 2, 3, 0));
+						p2Obj.sendPacket(new ExOlympiadMatchInfo(p1Name, _playerTwo.getName(), 1, 2, 3, 0));
 					}
 				}
 			}
 			else if ((_playerOne.getPlayer() == null) || !_playerOne.getPlayer().isOnline() || ((playerOneHp == 0) && (playerTwoHp != 0)))
 			{
-				_winnerRound3 = _playerTwo.getName();
+				final String p2Name = _playerTwo.getName();
+				_winnerRound3 = p2Name;
 				_player2Wins += 1;
 				
 				final SystemMessage ko = new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_KNOCK_DOWN);
 				
-				_playerTwo.getPlayer().sendPacket(ko);
-				_playerTwo.getPlayer().sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_VICTORY));
-				if (_winnerRound3.toLowerCase().equalsIgnoreCase(_playerTwo.getName()))
+				final Player p2Obj = _playerTwo.getPlayer();
+				p2Obj.sendPacket(ko);
+				p2Obj.sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_VICTORY));
+				if (p2Name.toLowerCase().equalsIgnoreCase(p2Name))
 				{
-					_playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 1, 2, 3, 0));
+					p2Obj.sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), p2Name, 1, 2, 3, 0));
 				}
 				else
 				{
-					_playerTwo.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 2, 1, 3, 0));
+					p2Obj.sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), p2Name, 2, 1, 3, 0));
 				}
 				
-				ThreadPool.schedule(() -> SkillCaster.triggerCast(_playerTwo.getPlayer(), _playerTwo.getPlayer(), CommonSkill.OLYMPIAD_WIN.getSkill()), 2000);
+				ThreadPool.schedule(() -> SkillCaster.triggerCast(p2Obj, p2Obj, CommonSkill.OLYMPIAD_WIN.getSkill()), 2000);
 				
 				if (_playerOne.getPlayer() != null)
 				{
-					_playerOne.getPlayer().sendPacket(ko);
-					_playerOne.getPlayer().sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_DEFEAT));
-					if (_winnerRound3.toLowerCase().equalsIgnoreCase(_playerTwo.getName()))
+					final Player p1Obj = _playerOne.getPlayer();
+					p1Obj.sendPacket(ko);
+					p1Obj.sendPacket(new SystemMessage(SystemMessageId.HIDDEN_MSG_OLYMPIAD_DEFEAT));
+					if (p2Name.toLowerCase().equalsIgnoreCase(p2Name))
 					{
-						_playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 1, 2, 3, 0));
+						p1Obj.sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), p2Name, 1, 2, 3, 0));
 					}
 					else
 					{
-						_playerOne.getPlayer().sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), _playerTwo.getName(), 2, 1, 3, 0));
+						p1Obj.sendPacket(new ExOlympiadMatchInfo(_playerOne.getName(), p2Name, 2, 1, 3, 0));
 					}
 				}
 			}
@@ -844,6 +1015,12 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Validates the match results and determines the winner of an olympiad.<br>
+	 * This method handles scenarios such as player defaults, crashes, or normal completion.<br>
+	 * It updates participant statistics and broadcasts the final result to the stadium.
+	 * @param stadium The {@code OlympiadStadium} where the match took place.
+	 */
 	@Override
 	protected void validateWinner(OlympiadStadium stadium)
 	{
@@ -1264,6 +1441,13 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Adds a specific amount of damage to the total score for a player.<br>
+	 * This method checks if the target is not invincible or protected before adding the value.<br>
+	 * It updates either {@code _damageP1} or {@code _damageP2} based on which participant is hit.
+	 * @param player The {@code Player} who received the damage.
+	 * @param damage The amount of damage to add to the score.
+	 */
 	@Override
 	protected void addDamage(Player player, int damage)
 	{
@@ -1290,6 +1474,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Retrieves the names of the players in this match.<br>
+	 * It returns an array containing two names.
+	 * @return a {@code String[]} containing the name of player one and player two.
+	 */
 	@Override
 	public String[] getPlayerNames()
 	{
@@ -1300,6 +1489,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		};
 	}
 	
+	/**
+	 * Checks if either participant has defaulted during the match.<br>
+	 * This method updates player statuses and sends notification packets if a default occurs.
+	 * @return {@code true} if at least one player has defaulted, otherwise {@code false}.
+	 */
 	@Override
 	public boolean checkDefaulted()
 	{
@@ -1311,9 +1505,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		if (reason != null)
 		{
 			_playerOne.setDefaulted(true);
-			if (_playerTwo.getPlayer() != null)
+			final Player playerTwo = _playerTwo.getPlayer();
+			if (playerTwo != null)
 			{
-				_playerTwo.getPlayer().sendPacket(reason);
+				playerTwo.sendPacket(reason);
 			}
 		}
 		
@@ -1321,15 +1516,20 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		if (reason != null)
 		{
 			_playerTwo.setDefaulted(true);
-			if (_playerOne.getPlayer() != null)
+			final Player playerOne = _playerOne.getPlayer();
+			if (playerOne != null)
 			{
-				_playerOne.getPlayer().sendPacket(reason);
+				playerOne.sendPacket(reason);
 			}
 		}
 		
 		return _playerOne.isDefaulted() || _playerTwo.isDefaulted();
 	}
 	
+	/**
+	 * Resets the damage values for both participants.<br>
+	 * Sets {@code _damageP1} and {@code _damageP2} to {@code 0}.
+	 */
 	@Override
 	public void resetDamage()
 	{
@@ -1337,6 +1537,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		_damageP2 = 0;
 	}
 	
+	/**
+	 * Resets the final damage values for both participants.<br>
+	 * This method sets {@code _damageP1Final} and {@code _damageP2Final} to {@code 0}.
+	 */
 	@Override
 	public void resetDamageFinal()
 	{
@@ -1344,6 +1548,17 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		_damageP2Final = 0;
 	}
 	
+	/**
+	 * Saves the results of an olympiad fight to the database.<br>
+	 * This method records participant details and match statistics.<br>
+	 * It handles the SQL insertion into the {@code olympiad_fights} table.
+	 * @param one The first participant in the fight.
+	 * @param two The second participant in the fight.
+	 * @param winner The ID of the winning participant.
+	 * @param startTime The timestamp when the fight began.
+	 * @param fightTime The total duration of the fight.
+	 * @param type The category of the competition.
+	 */
 	protected void saveResults(Participant one, Participant two, int winner, long startTime, long fightTime, CompetitionType type)
 	{
 		final int winnerFormat1 = one.getPlayer().getOlympiadFightHistory().getWinnerFormat(one, two, winner);
@@ -1372,6 +1587,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Restores the health and mana of all active players.<br>
+	 * This method sets the current {@code Cp}, {@code Hp}, and {@code Mp} to their maximum values.<br>
+	 * It checks if both {@code _playerOne} and {@code _playerTwo} are not {@code null} before applying changes.
+	 */
 	@Override
 	protected void healPlayers()
 	{
@@ -1392,43 +1612,61 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Triggers various olympiad music skills for both players.<br>
+	 * This method checks if {@code _playerOne} and {@code _playerTwo} are active.<br>
+	 * It applies multiple {@code CommonSkill} effects to each player.
+	 */
 	@Override
 	protected void buffPlayers()
 	{
 		final Player player1 = _playerOne.getPlayer();
 		if (player1 != null)
 		{
-			SkillCaster.triggerCast(player1, player1, CommonSkill.OLYMPIAD_MELODY.getSkill());
-			SkillCaster.triggerCast(player1, player1, CommonSkill.OLYMPIAD_SERENITY.getSkill());
-			SkillCaster.triggerCast(player1, player1, CommonSkill.OLYMPIAD_HARMONY.getSkill());
+			SkillCaster.triggerCast(player1, player1, CommonSkill.OLYMPIAD_FEVER_MELODY.getSkill());
+			SkillCaster.triggerCast(player1, player1, CommonSkill.OLYMPIAD_DRUMBEAT_OF_SERENITY.getSkill());
+			SkillCaster.triggerCast(player1, player1, CommonSkill.OLYMPIAD_FANTASIA_HARMONY.getSkill());
 		}
 		
 		final Player player2 = _playerTwo.getPlayer();
 		if (player2 != null)
 		{
-			SkillCaster.triggerCast(player2, player2, CommonSkill.OLYMPIAD_MELODY.getSkill());
-			SkillCaster.triggerCast(player2, player2, CommonSkill.OLYMPIAD_SERENITY.getSkill());
-			SkillCaster.triggerCast(player2, player2, CommonSkill.OLYMPIAD_HARMONY.getSkill());
+			SkillCaster.triggerCast(player2, player2, CommonSkill.OLYMPIAD_FEVER_MELODY.getSkill());
+			SkillCaster.triggerCast(player2, player2, CommonSkill.OLYMPIAD_DRUMBEAT_OF_SERENITY.getSkill());
+			SkillCaster.triggerCast(player2, player2, CommonSkill.OLYMPIAD_FANTASIA_HARMONY.getSkill());
 		}
 	}
 	
+	/**
+	 * Cleans up the state for players after round two.<br>
+	 * This method schedules a task to run after 1000 milliseconds.<br>
+	 * It checks if both {@code _playerOne} and {@code _playerTwo} are active and connected.<br>
+	 * If they are valid, it calls {@code roundTwoClean} for each player.
+	 */
 	@Override
 	protected void roundTwoCleanUp()
 	{
 		ThreadPool.schedule(() ->
 		{
-			if ((_playerOne.getPlayer() != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (_playerOne.getPlayer().getOlympiadGameId() == _stadiumId))
+			final Player p = _playerOne.getPlayer();
+			if ((p != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (p.getOlympiadGameId() == _stadiumId))
 			{
-				roundTwoClean(_playerOne.getPlayer());
+				roundTwoClean(p);
 			}
 			
-			if ((_playerTwo.getPlayer() != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (_playerTwo.getPlayer().getOlympiadGameId() == _stadiumId))
+			final Player p2 = _playerTwo.getPlayer();
+			if ((p2 != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (p2.getOlympiadGameId() == _stadiumId))
 			{
-				roundTwoClean(_playerTwo.getPlayer());
+				roundTwoClean(p2);
 			}
 		}, 1000);
 	}
 	
+	/**
+	 * Reverts the transformation state of players in a match.<br>
+	 * This method checks if {@code _playerOne} or {@code _playerTwo} are transformed.<br>
+	 * If they are, it calls {@code stopTransformation(true)} on their respective {@code Player} objects.
+	 */
 	@Override
 	protected void untransformPlayers()
 	{
@@ -1445,6 +1683,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Sets the invulnerability status for all participants.<br>
+	 * This method checks if {@code _playerOne} and {@code _playerTwo} are not {@code null}.<br>
+	 * If they exist, it sets their invulnerability to {@code true}.
+	 */
 	@Override
 	public void makePlayersInvul()
 	{
@@ -1459,6 +1702,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Removes the invulnerability status from all players in the match.<br>
+	 * This method checks if {@code _playerOne} and {@code _playerTwo} are active.<br>
+	 * It sets their invulnerability state to {@code false}.
+	 */
 	@Override
 	public void removePlayersInvul()
 	{

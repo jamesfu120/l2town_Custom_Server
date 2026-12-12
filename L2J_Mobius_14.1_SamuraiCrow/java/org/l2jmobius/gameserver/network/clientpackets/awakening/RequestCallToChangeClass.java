@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerCa
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request a change of character class.<br>
+ * It triggers the {@code OnPlayerCallToChangeClass} event for the associated {@code Player}.
  * @author Sdw
  */
 public class RequestCallToChangeClass extends ClientPacket

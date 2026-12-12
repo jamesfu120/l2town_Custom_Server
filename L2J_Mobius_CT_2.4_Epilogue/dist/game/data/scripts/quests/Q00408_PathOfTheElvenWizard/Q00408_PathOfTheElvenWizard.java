@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00408_PathOfTheElvenWizard;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Elven Wizard (408)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00408_PathOfTheElvenWizard extends Quest
 {
@@ -91,20 +95,20 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 				{
 					if (player.getPlayerClass() == PlayerClass.ELVEN_WIZARD)
 					{
-						htmltext = "30414-02a.htm";
+						htmltext = "rogellia_q0408_02a.htm";
 					}
 					else
 					{
-						htmltext = "30414-03.htm";
+						htmltext = "rogellia_q0408_03.htm";
 					}
 				}
 				else if (player.getLevel() < MIN_LEVEL)
 				{
-					htmltext = "30414-04.htm";
+					htmltext = "rogellia_q0408_04.htm";
 				}
 				else if (hasQuestItems(player, ETERNITY_DIAMOND))
 				{
-					htmltext = "30414-05.htm";
+					htmltext = "rogellia_q0408_05.htm";
 				}
 				else
 				{
@@ -114,16 +118,16 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 					}
 					
 					qs.startQuest();
-					htmltext = "30414-06.htm";
+					htmltext = "rogellia_q0408_06.htm";
 				}
 				break;
 			}
-			case "30414-02.htm":
+			case "rogellia_q0408_02.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30414-10.html":
+			case "rogellia_q0408_10.html":
 			{
 				if (hasQuestItems(player, MAGICAL_POWERS_RUBY))
 				{
@@ -136,11 +140,11 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						giveItems(player, ROSELLAS_LETTER, 1);
 					}
 					
-					htmltext = "30414-07.html";
+					htmltext = "rogellia_q0408_07.html";
 				}
 				break;
 			}
-			case "30414-12.html":
+			case "rogellia_q0408_13.html":
 			{
 				if (hasQuestItems(player, PURE_AQUAMARINE))
 				{
@@ -153,11 +157,11 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						giveItems(player, APPETIZING_APPLE, 1);
 					}
 					
-					htmltext = "30414-13.html";
+					htmltext = "rogellia_q0408_14.html";
 				}
 				break;
 			}
-			case "30414-16.html":
+			case "rogellia_q0408_17.html":
 			{
 				if (hasQuestItems(player, NOBILITY_AMETHYST))
 				{
@@ -170,15 +174,15 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 						giveItems(player, IMMORTAL_LOVE, 1);
 					}
 					
-					htmltext = "30414-17.html";
+					htmltext = "rogellia_q0408_18.html";
 				}
 				break;
 			}
-			case "30157-02.html":
+			case "grain_q0408_02.html":
 			{
 				if (hasQuestItems(player, ROSELLAS_LETTER))
 				{
-					takeItems(player, ROSELLAS_LETTER, 1);
+					takeItems(player, ROSELLAS_LETTER, -1);
 					if (!hasQuestItems(player, GREENISS_CHARM))
 					{
 						giveItems(player, GREENISS_CHARM, 1);
@@ -188,11 +192,11 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30371-02.html":
+			case "thalya_q0408_02.html":
 			{
 				if (hasQuestItems(player, APPETIZING_APPLE))
 				{
-					takeItems(player, APPETIZING_APPLE, 1);
+					takeItems(player, APPETIZING_APPLE, -1);
 					if (!hasQuestItems(player, SAP_OF_THE_MOTHER_TREE))
 					{
 						giveItems(player, SAP_OF_THE_MOTHER_TREE, 1);
@@ -208,66 +212,6 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			switch (npc.getId())
-			{
-				case DRYAD_ELDER:
-				{
-					if (hasQuestItems(killer, SAP_OF_THE_MOTHER_TREE) && (getQuestItemsCount(killer, GOLD_LEAVES) < 5) && (getRandom(100) < 40))
-					{
-						giveItems(killer, GOLD_LEAVES, 1);
-						if (getQuestItemsCount(killer, GOLD_LEAVES) == 5)
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case SUKAR_WERERAT_LEADER:
-				{
-					if (hasQuestItems(killer, LUCKY_POTPOURRI) && (getQuestItemsCount(killer, AMETHYST) < 2) && (getRandom(100) < 40))
-					{
-						giveItems(killer, AMETHYST, 1);
-						if (getQuestItemsCount(killer, AMETHYST) == 2)
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case PINCER_SPIDER:
-				{
-					if (hasQuestItems(killer, GREENISS_CHARM) && (getQuestItemsCount(killer, RED_DOWN) < 5) && (getRandom(100) < 70))
-					{
-						giveItems(killer, RED_DOWN, 1);
-						if (getQuestItemsCount(killer, RED_DOWN) == 5)
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -276,7 +220,7 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 		{
 			if (npc.getId() == ROSSELA)
 			{
-				htmltext = "30414-01.htm";
+				htmltext = "rogellia_q0408_01.htm";
 			}
 		}
 		else if (qs.isStarted())
@@ -287,51 +231,51 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 				{
 					if (!hasAtLeastOneQuestItem(player, ROSELLAS_LETTER, APPETIZING_APPLE, IMMORTAL_LOVE, GREENISS_CHARM, SAP_OF_THE_MOTHER_TREE, LUCKY_POTPOURRI) && hasQuestItems(player, FERTILITY_PERIDOT) && !hasQuestItems(player, MAGICAL_POWERS_RUBY, NOBILITY_AMETHYST, PURE_AQUAMARINE))
 					{
-						htmltext = "30414-11.html";
+						htmltext = "rogellia_q0408_11.html";
 					}
 					else if (hasQuestItems(player, ROSELLAS_LETTER))
 					{
-						htmltext = "30414-08.html";
+						htmltext = "rogellia_q0408_08.html";
 					}
 					else if (hasQuestItems(player, GREENISS_CHARM))
 					{
 						if (getQuestItemsCount(player, RED_DOWN) < 5)
 						{
-							htmltext = "30414-09.html";
+							htmltext = "rogellia_q0408_09.html";
 						}
 						else
 						{
-							htmltext = "30414-21.html";
+							htmltext = "rogellia_q0408_25.html";
 						}
 					}
 					else if (hasQuestItems(player, APPETIZING_APPLE))
 					{
-						htmltext = "30414-14.html";
+						htmltext = "rogellia_q0408_15.html";
 					}
 					else if (hasQuestItems(player, SAP_OF_THE_MOTHER_TREE))
 					{
 						if (getQuestItemsCount(player, GOLD_LEAVES) < 5)
 						{
-							htmltext = "30414-15.html";
+							htmltext = "rogellia_q0408_16.html";
 						}
 						else
 						{
-							htmltext = "30414-22.html";
+							htmltext = "rogellia_q0408_26.html";
 						}
 					}
 					else if (hasQuestItems(player, IMMORTAL_LOVE))
 					{
-						htmltext = "30414-18.html";
+						htmltext = "rogellia_q0408_19.html";
 					}
 					else if (hasQuestItems(player, LUCKY_POTPOURRI))
 					{
 						if (getQuestItemsCount(player, AMETHYST) < 2)
 						{
-							htmltext = "30414-19.html";
+							htmltext = "rogellia_q0408_20.html";
 						}
 						else
 						{
-							htmltext = "30414-23.html";
+							htmltext = "rogellia_q0408_27.html";
 						}
 					}
 					else
@@ -360,7 +304,7 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 							
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
-							htmltext = "30414-20.html";
+							htmltext = "rogellia_q0408_24.html";
 						}
 					}
 					break;
@@ -369,13 +313,13 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 				{
 					if (hasQuestItems(player, ROSELLAS_LETTER))
 					{
-						htmltext = "30157-01.html";
+						htmltext = "grain_q0408_01.html";
 					}
 					else if (hasQuestItems(player, GREENISS_CHARM))
 					{
 						if (getQuestItemsCount(player, RED_DOWN) < 5)
 						{
-							htmltext = "30157-03.html";
+							htmltext = "grain_q0408_03.html";
 						}
 						else
 						{
@@ -385,8 +329,8 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 								giveItems(player, MAGICAL_POWERS_RUBY, 1);
 							}
 							
-							takeItems(player, GREENISS_CHARM, 1);
-							htmltext = "30157-04.html";
+							takeItems(player, GREENISS_CHARM, -1);
+							htmltext = "grain_q0408_04.html";
 						}
 					}
 					break;
@@ -395,13 +339,13 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 				{
 					if (hasQuestItems(player, APPETIZING_APPLE))
 					{
-						htmltext = "30371-01.html";
+						htmltext = "thalya_q0408_01.html";
 					}
 					else if (hasQuestItems(player, SAP_OF_THE_MOTHER_TREE))
 					{
 						if (getQuestItemsCount(player, GOLD_LEAVES) < 5)
 						{
-							htmltext = "30371-03.html";
+							htmltext = "thalya_q0408_03.html";
 						}
 						else
 						{
@@ -411,8 +355,8 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 							}
 							
 							takeItems(player, GOLD_LEAVES, -1);
-							takeItems(player, SAP_OF_THE_MOTHER_TREE, 1);
-							htmltext = "30371-04.html";
+							takeItems(player, SAP_OF_THE_MOTHER_TREE, -1);
+							htmltext = "thalya_q0408_04.html";
 						}
 					}
 					break;
@@ -421,19 +365,19 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 				{
 					if (hasQuestItems(player, IMMORTAL_LOVE))
 					{
-						takeItems(player, IMMORTAL_LOVE, 1);
+						takeItems(player, IMMORTAL_LOVE, -1);
 						if (!hasQuestItems(player, LUCKY_POTPOURRI))
 						{
 							giveItems(player, LUCKY_POTPOURRI, 1);
 						}
 						
-						htmltext = "30423-01.html";
+						htmltext = "northwindel_q0408_01.html";
 					}
 					else if (hasQuestItems(player, LUCKY_POTPOURRI))
 					{
 						if (getQuestItemsCount(player, AMETHYST) < 2)
 						{
-							htmltext = "30423-02.html";
+							htmltext = "northwindel_q0408_02.html";
 						}
 						else
 						{
@@ -443,8 +387,8 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 								giveItems(player, NOBILITY_AMETHYST, 1);
 							}
 							
-							takeItems(player, LUCKY_POTPOURRI, 1);
-							htmltext = "30423-03.html";
+							takeItems(player, LUCKY_POTPOURRI, -1);
+							htmltext = "northwindel_q0408_03.html";
 						}
 					}
 					break;
@@ -453,5 +397,65 @@ public class Q00408_PathOfTheElvenWizard extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			switch (npc.getId())
+			{
+				case DRYAD_ELDER:
+				{
+					if (hasQuestItems(killer, SAP_OF_THE_MOTHER_TREE) && (getQuestItemsCount(killer, GOLD_LEAVES) < 5) && (getRandom(100) < 40))
+					{
+						giveItems(killer, GOLD_LEAVES, 1);
+						if (getQuestItemsCount(killer, GOLD_LEAVES) >= 5)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case SUKAR_WERERAT_LEADER:
+				{
+					if (hasQuestItems(killer, LUCKY_POTPOURRI) && (getQuestItemsCount(killer, AMETHYST) < 2) && (getRandom(100) < 40))
+					{
+						giveItems(killer, AMETHYST, 1);
+						if (getQuestItemsCount(killer, AMETHYST) >= 2)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case PINCER_SPIDER:
+				{
+					if (hasQuestItems(killer, GREENISS_CHARM) && (getQuestItemsCount(killer, RED_DOWN) < 5) && (getRandom(100) < 70))
+					{
+						giveItems(killer, RED_DOWN, 1);
+						if (getQuestItemsCount(killer, RED_DOWN) >= 5)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+			}
+		}
 	}
 }

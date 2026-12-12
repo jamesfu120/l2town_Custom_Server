@@ -17,8 +17,9 @@
 package handlers.actions.user;
 
 import org.l2jmobius.gameserver.data.holders.ActionDataHolder;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.handler.IActionUserHandler;
@@ -28,15 +29,26 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Pet skill use player action handler.
+ * Handles the logic for a player using a skill through their pet.<br>
+ * This class processes the interaction between a {@code Player} and a {@code Pet} when a skill is activated.
  * @author Nik
  */
 public class PetSkillUse implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for a player using a skill through their pet.<br>
+	 * This method checks if the player has a valid pet and meets all requirements to use it.<br>
+	 * It then executes the specific pet skill or switches the pet stance.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param data The {@code ActionDataHolder} containing information about the chosen option.
+	 * @param ctrlPressed A boolean indicating if the {@code Ctrl} key is held down.
+	 * @param shiftPressed A boolean indicating if the {@code Shift} key is held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
-		if (player.getTarget() == null)
+		final WorldObject playerTarget = player.getTarget();
+		if (playerTarget == null)
 		{
 			return;
 		}
@@ -60,13 +72,13 @@ public class PetSkillUse implements IActionUserHandler
 		}
 		else
 		{
-			final int skillLevel = PetDataTable.getInstance().getPetData(pet.getId()).getAvailableLevel(data.getOptionId(), pet.getLevel());
+			final int skillLevel = PetData.getInstance().getPetData(pet.getId()).getAvailableLevel(data.getOptionId(), pet.getLevel());
 			if (skillLevel > 0)
 			{
 				final Skill skill = SkillData.getInstance().getSkill(data.getOptionId(), skillLevel);
 				if (skill != null)
 				{
-					pet.setTarget(player.getTarget());
+					pet.setTarget(playerTarget);
 					pet.useMagic(skill, null, (skill.getTargetType() == TargetType.SELF) || ctrlPressed, shiftPressed);
 				}
 			}

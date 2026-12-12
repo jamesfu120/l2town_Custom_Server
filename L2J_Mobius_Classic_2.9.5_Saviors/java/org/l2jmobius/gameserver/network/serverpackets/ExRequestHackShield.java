@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Trigger packet
+ * This packet is used to trigger the hack shield mechanism.<br>
+ * It handles requests related to anti-cheat protections on the server side.
  * @author KenM
  */
 public class ExRequestHackShield extends ServerPacket
 {
 	public static final ExRequestHackShield STATIC_PACKET = new ExRequestHackShield();
 	
+	/**
+	 * Private constructor for the {@code ExRequestHackShield} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExRequestHackShield.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExRequestHackShield()
 	{
 	}

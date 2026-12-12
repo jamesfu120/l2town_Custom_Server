@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.options.Augmentation;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the admin command for augmenting items.<br>
+ * This class allows administrators to modify item properties using {@code Options}.<br>
+ * It processes requests to apply specific augmentations to an {@code Item} instance.
  * @author Mobius
  */
 public class AdminAugment implements IAdminCommandHandler
@@ -37,6 +40,14 @@ public class AdminAugment implements IAdminCommandHandler
 		"admin_augment"
 	};
 	
+	/**
+	 * Processes the admin augment command to modify an item's augmentation.<br>
+	 * It checks if the target is a {@code Player} and validates the provided IDs.<br>
+	 * The method updates the item variation based on the specified slot and option.
+	 * @param command The full command string containing the item ID, slot, and option ID.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the augmentation was successfully applied, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -95,6 +106,11 @@ public class AdminAugment implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all command strings registered for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

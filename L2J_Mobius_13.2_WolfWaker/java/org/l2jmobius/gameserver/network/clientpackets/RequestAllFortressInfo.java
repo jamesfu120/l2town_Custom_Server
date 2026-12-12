@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowFortressInfo;
 
 /**
+ * This packet is sent by the client to request information about all fortresses.<br>
+ * The server responds with a {@code ExShowFortressInfo} packet containing the requested data.
  * @author KenM
  */
 public class RequestAllFortressInfo extends ClientPacket

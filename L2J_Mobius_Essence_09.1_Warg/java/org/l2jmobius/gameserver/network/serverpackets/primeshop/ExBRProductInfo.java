@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the transmission of extended product information for the Prime Shop.<br>
+ * It sends details about {@code PrimeShopItem} objects to the client.
  * @author Gnacik
  */
 public class ExBRProductInfo extends ServerPacket
@@ -34,6 +36,13 @@ public class ExBRProductInfo extends ServerPacket
 	private final long _charAdena;
 	private final long _charCoins;
 	
+	/**
+	 * Creates a new {@code ExBRProductInfo} packet.<br>
+	 * This constructor initializes the product data and captures the current player's currency.<br>
+	 * It retrieves points, adena, and coins from the provided {@code Player}.
+	 * @param item The {@code PrimeShopGroup} containing the shop items.
+	 * @param player The {@code Player} whose currency values will be recorded.
+	 */
 	public ExBRProductInfo(PrimeShopGroup item, Player player)
 	{
 		_item = item;

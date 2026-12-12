@@ -25,12 +25,18 @@ import java.sql.PreparedStatement;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Friends;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.friend.FriendAddRequestResult;
 
+/**
+ * Handles the client's response to a friend invitation request.<br>
+ * This packet processes whether the player accepts or declines an incoming invite.<br>
+ * It updates the friendship status and notifies both parties of the result.
+ */
 public class RequestAnswerFriendInvite extends ClientPacket
 {
 	private int _response;
@@ -63,39 +69,57 @@ public class RequestAnswerFriendInvite extends ClientPacket
 			return;
 		}
 		
-		if (player.getFriendList().contains(requestor.getObjectId()) //
-			|| requestor.getFriendList().contains(player.getObjectId()))
+		final String playerName = player.getName();
+		final int objectId = player.getObjectId();
+		final int requestorObjectId = requestor.getObjectId();
+		final Friends friends = player.getFriends();
+		final Friends requestorFriends = requestor.getFriends();
+		if (friends.contains(requestorObjectId) //
+			|| requestorFriends.contains(objectId))
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.C1_IS_ALREADY_ON_YOUR_FRIEND_LIST);
-			sm.addString(player.getName());
+			sm.addString(playerName);
 			requestor.sendPacket(sm);
 			return;
 		}
 		
 		if (_response == 1)
 		{
+			// Friend lists are limited to 128 names.
+			if (requestorFriends.getIds().size() >= 128)
+			{
+				requestor.sendPacket(SystemMessageId.YOU_CAN_ONLY_ENTER_UP_128_NAMES_IN_YOUR_FRIENDS_LIST);
+				return;
+			}
+			
+			if (friends.getIds().size() >= 128)
+			{
+				player.sendPacket(SystemMessageId.YOU_CAN_ONLY_ENTER_UP_128_NAMES_IN_YOUR_FRIENDS_LIST);
+				return;
+			}
+			
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement statement = con.prepareStatement("INSERT INTO character_friends (charId, friendId) VALUES (?, ?), (?, ?)"))
 			{
-				statement.setInt(1, requestor.getObjectId());
-				statement.setInt(2, player.getObjectId());
-				statement.setInt(3, player.getObjectId());
-				statement.setInt(4, requestor.getObjectId());
+				statement.setInt(1, requestorObjectId);
+				statement.setInt(2, objectId);
+				statement.setInt(3, objectId);
+				statement.setInt(4, requestorObjectId);
 				statement.execute();
 				SystemMessage msg = new SystemMessage(SystemMessageId.THAT_PERSON_HAS_BEEN_SUCCESSFULLY_ADDED_TO_YOUR_FRIEND_LIST);
 				requestor.sendPacket(msg);
 				
 				// Player added to your friend list.
 				msg = new SystemMessage(SystemMessageId.S1_HAS_BEEN_ADDED_TO_YOUR_FRIENDS_LIST);
-				msg.addString(player.getName());
+				msg.addString(playerName);
 				requestor.sendPacket(msg);
-				requestor.getFriendList().add(player.getObjectId());
+				requestorFriends.add(objectId);
 				
 				// has joined as friend.
 				msg = new SystemMessage(SystemMessageId.S1_HAS_BEEN_ADDED_TO_YOUR_FRIENDS_LIST_2);
 				msg.addString(requestor.getName());
 				player.sendPacket(msg);
-				player.getFriendList().add(requestor.getObjectId());
+				friends.add(requestorObjectId);
 				
 				// Send notifications for both player in order to show them online.
 				player.sendPacket(new FriendAddRequestResult(requestor, 1));

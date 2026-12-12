@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Orc Raider (414)
+ */
 public class Q00414_PathOfTheOrcRaider extends Quest
 {
 	// NPCs
@@ -96,8 +99,13 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 			}
 			case "30570-07a.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, GOBLIN_DWELLING_MAP))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, GOBLIN_DWELLING_MAP, 1);
+				takeItems(player, GOBLIN_DWELLING_MAP, -1);
 				takeItems(player, KURUKA_RATMAN_TOOTH, -1);
 				giveItems(player, BETRAYER_REPORT_1, 1);
 				giveItems(player, BETRAYER_REPORT_2, 1);
@@ -105,13 +113,23 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 			}
 			case "30570-07b.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, GOBLIN_DWELLING_MAP))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, GOBLIN_DWELLING_MAP, 1);
+				takeItems(player, GOBLIN_DWELLING_MAP, -1);
 				takeItems(player, KURUKA_RATMAN_TOOTH, -1);
 				break;
 			}
 			case "31978-03.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				break;
 			}
@@ -167,8 +185,8 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 						else if (cond == 4)
 						{
 							htmltext = "30501-03.htm";
-							takeItems(player, BETRAYER_REPORT_1, 1);
-							takeItems(player, BETRAYER_REPORT_2, 1);
+							takeItems(player, BETRAYER_REPORT_1, -1);
+							takeItems(player, BETRAYER_REPORT_2, -1);
 							takeItems(player, HEAD_OF_BETRAYER, -1);
 							giveItems(player, MARK_OF_RAIDER, 1);
 							addExpAndSp(player, 3200, 2360);
@@ -190,7 +208,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 						else if (cond == 7)
 						{
 							htmltext = "31978-05.htm";
-							takeItems(player, TIMORA_ORC_HEAD, 1);
+							takeItems(player, TIMORA_ORC_HEAD, -1);
 							giveItems(player, MARK_OF_RAIDER, 1);
 							addExpAndSp(player, 3200, 2360);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.util.MathUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a magic mana cost effect to an actor.<br>
+ * It ensures that the required amount of {@code mp} is deducted when a skill is cast.
  * @author Sdw, Mobius
  */
 public class MagicMpCost extends AbstractEffect
@@ -36,18 +38,40 @@ public class MagicMpCost extends AbstractEffect
 	private final int _magicType;
 	private final double _amount;
 	
+	/**
+	 * Creates a new {@code MagicMpCost} effect.<br>
+	 * This constructor initializes the magic type and amount from a set of parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MagicMpCost(StatSet params)
 	{
 		_magicType = params.getInt("magicType", 0);
 		_amount = params.getDouble("amount", 0);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It modifies the MP consumption of the {@code effected} creature.<br>
+	 * The change is based on the {@code _magicType} and {@code _amount} fields.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The item involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.getStat().mergeMpConsumeTypeValue(_magicType, (_amount / 100) + 1, MathUtil::mul);
 	}
 	
+	/**
+	 * This method is called when a {@code MagicMpCost} effect ends.<br>
+	 * It removes the magic MP cost modification from the {@code effected} creature.<br>
+	 * The logic handles both normal removal and cases with 100% resistance.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

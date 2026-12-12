@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_07" minZ="-11862" maxZ="-11662">
+				<node x="173933" y="142284" />
+				<node x="174597" y="141433" />
+				<node x="175041" y="142174" />
+				<node x="174766" y="142508" />
+			</territory>
+		</territories>
+		<npc id="22967" count="2" respawnTime="36sec" /> <!-- Median Phantom -->
+		<npc id="22968" count="2" respawnTime="36sec" /> <!-- Median Escort Swordsman -->
+		<npc id="22970" count="1" respawnTime="36sec" /> <!-- Wraith Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_10" minZ="-11852" maxZ="-11652">
+				<node x="174981" y="141233" />
+				<node x="175846" y="141180" />
+				<node x="175785" y="142048" />
+				<node x="175165" y="142054" />
+			</territory>
+		</territories>
+		<npc id="22967" count="3" respawnTime="1min" /> <!-- Median Phantom -->
+		<npc id="22968" count="2" respawnTime="1min" /> <!-- Median Escort Swordsman -->
+		<npc id="22970" count="1" respawnTime="1min" /> <!-- Wraith Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_11" minZ="-11878" maxZ="-11678">
+				<node x="175903" y="142152" />
+				<node x="176399" y="141442" />
+				<node x="177020" y="142280" />
+				<node x="176148" y="142496" />
+			</territory>
+		</territories>
+		<npc id="22967" count="4" respawnTime="1min" /> <!-- Median Phantom -->
+		<npc id="22968" count="2" respawnTime="1min" /> <!-- Median Escort Swordsman -->
+		<npc id="22970" count="1" respawnTime="1min" /> <!-- Wraith Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_12" minZ="-11895" maxZ="-11695">
+				<node x="176004" y="143268" />
+				<node x="176236" y="142786" />
+				<node x="177067" y="142894" />
+				<node x="176618" y="143833" />
+			</territory>
+		</territories>
+		<npc id="22967" count="4" respawnTime="1min" /> <!-- Median Phantom -->
+		<npc id="22968" count="2" respawnTime="1min" /> <!-- Median Escort Swordsman -->
+		<npc id="22970" count="1" respawnTime="1min" /> <!-- Wraith Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_13" minZ="-11872" maxZ="-11672">
+				<node x="175151" y="143409" />
+				<node x="175884" y="143384" />
+				<node x="176073" y="144191" />
+				<node x="174906" y="144215" />
+			</territory>
+		</territories>
+		<npc id="22967" count="2" respawnTime="1min" /> <!-- Median Phantom -->
+		<npc id="22968" count="1" respawnTime="1min" /> <!-- Median Escort Swordsman -->
+		<npc id="22970" count="1" respawnTime="1min" /> <!-- Wraith Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_14" minZ="-11877" maxZ="-11677">
+				<node x="173919" y="143068" />
+				<node x="174664" y="142898" />
+				<node x="174928" y="143298" />
+				<node x="174524" y="143976" />
+			</territory>
+		</territories>
+		<npc id="22967" count="2" respawnTime="1min" /> <!-- Median Phantom -->
+		<npc id="22968" count="2" respawnTime="1min" /> <!-- Median Escort Swordsman -->
+		<npc id="22970" count="1" respawnTime="1min" /> <!-- Wraith Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_15" minZ="-12013" maxZ="-11413">
+				<node x="173858" y="140905" />
+				<node x="174762" y="140408" />
+				<node x="175014" y="141113" />
+				<node x="174400" y="141426" />
+			</territory>
+		</territories>
+		<npc id="22965" count="3" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="3" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_16" minZ="-11998" maxZ="-11498">
+				<node x="174991" y="140343" />
+				<node x="176031" y="140347" />
+				<node x="175835" y="141086" />
+				<node x="175122" y="141083" />
+			</territory>
+		</territories>
+		<npc id="22965" count="2" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="2" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_17" minZ="-12020" maxZ="-11420">
+				<node x="175985" y="141137" />
+				<node x="176269" y="140425" />
+				<node x="177067" y="140926" />
+				<node x="176618" y="141484" />
+			</territory>
+		</territories>
+		<npc id="22965" count="5" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="6" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_18" minZ="-11965" maxZ="-11365">
+				<node x="176723" y="141536" />
+				<node x="177316" y="141062" />
+				<node x="177840" y="141959" />
+				<node x="177107" y="142261" />
+			</territory>
+		</territories>
+		<npc id="22965" count="6" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="4" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_19" minZ="-11973" maxZ="-11373">
+				<node x="177133" y="142344" />
+				<node x="177873" y="142190" />
+				<node x="177867" y="143247" />
+				<node x="177123" y="143129" />
+			</territory>
+		</territories>
+		<npc id="22965" count="4" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="5" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_20" minZ="-11981" maxZ="-11381">
+				<node x="177122" y="143226" />
+				<node x="177839" y="143426" />
+				<node x="177474" y="144431" />
+				<node x="176718" y="143902" />
+			</territory>
+		</territories>
+		<npc id="22965" count="3" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="4" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_21" minZ="-12020" maxZ="-11420">
+				<node x="175957" y="144351" />
+				<node x="176659" y="143956" />
+				<node x="177135" y="144624" />
+				<node x="176375" y="144975" />
+			</territory>
+		</territories>
+		<npc id="22965" count="4" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="4" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_22" minZ="-11987" maxZ="-11387">
+				<node x="174355" y="143973" />
+				<node x="174995" y="144348" />
+				<node x="174723" y="145034" />
+				<node x="173744" y="144469" />
+			</territory>
+		</territories>
+		<npc id="22965" count="2" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="2" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_23" minZ="-11985" maxZ="-11385">
+				<node x="173841" y="143200" />
+				<node x="174279" y="143938" />
+				<node x="173594" y="144351" />
+				<node x="173036" y="143420" />
+			</territory>
+		</territories>
+		<npc id="22965" count="4" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="3" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_24" minZ="-11989" maxZ="-11389">
+				<node x="173814" y="142294" />
+				<node x="173789" y="143131" />
+				<node x="173007" y="143280" />
+				<node x="173021" y="142172" />
+			</territory>
+		</territories>
+		<npc id="22965" count="2" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="3" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="magmeld_2522_25" minZ="-12012" maxZ="-11412">
+				<node x="174194" y="141515" />
+				<node x="173863" y="142172" />
+				<node x="173120" y="142002" />
+				<node x="173702" y="141067" />
+			</territory>
+		</territories>
+		<npc id="22965" count="4" respawnTime="1min" /> <!-- Novice Phantom -->
+		<npc id="22966" count="4" respawnTime="1min" /> <!-- Novice Phantom Wizard -->
+		<npc id="22969" count="1" respawnTime="1min" /> <!-- Wraith Guardian -->
+	</spawn>
+	<spawn name="PrisonOfDarkness">
+		<group name="NPCs">
+			<npc id="32939" x="175882" y="143122" z="-11768" heading="11476" respawnTime="60sec"> <!-- Cannon -->
+				<parameters>
+					<param name="TRIGGER_ID" value="25220500" />
+					<param name="LIGHT_ZONE_POS_X" value="176859" />
+					<param name="LIGHT_ZONE_POS_Y" value="143717" />
+					<param name="LIGHT_ZONE_POS_Z" value="-11386" />
+				</parameters>
+			</npc>
+			<npc id="32940" x="175975" y="142257" z="-11768" heading="60752" respawnTime="60sec"> <!-- Cannon -->
+				<parameters>
+					<param name="TRIGGER_ID" value="25220502" />
+					<param name="LIGHT_ZONE_POS_X" value="176501" />
+					<param name="LIGHT_ZONE_POS_Y" value="141798" />
+					<param name="LIGHT_ZONE_POS_Z" value="-11751" />
+				</parameters>
+			</npc>
+			<npc id="32941" x="175024" y="142216" z="-11768" heading="40952" respawnTime="60sec"> <!-- Cannon -->
+				<parameters>
+					<param name="TRIGGER_ID" value="25220504" />
+					<param name="LIGHT_ZONE_POS_X" value="174464" />
+					<param name="LIGHT_ZONE_POS_Y" value="141747" />
+					<param name="LIGHT_ZONE_POS_Z" value="-11751" />
+				</parameters>
+			</npc>
+			<npc id="32942" x="175076" y="143197" z="-11768" heading="25000" respawnTime="60sec"> <!-- Cannon -->
+				<parameters>
+					<param name="TRIGGER_ID" value="25220506" />
+					<param name="LIGHT_ZONE_POS_X" value="174377" />
+					<param name="LIGHT_ZONE_POS_Y" value="143509" />
+					<param name="LIGHT_ZONE_POS_Z" value="-11751" />
+				</parameters>
+			</npc>
+			<npc id="32945" x="175476" y="143259" z="-11752" heading="16420" respawnTime="60sec" /> <!-- Spezion's Headstone -->
+			<npc id="32946" x="175467" y="148287" z="-11648" heading="49462" respawnTime="60sec" /> <!-- Opera -->
+			<npc id="32948" x="175466" y="142727" z="-11314" heading="16384" respawnTime="60sec" /> <!-- -->
+		</group>
+		<group name="monsters">
+			<npc id="22968" x="175240" y="144386" z="-11808" heading="18910" respawnTime="60sec" /> <!-- Median Escort Swordsman -->
+		</group>
+	</spawn>
+</list>

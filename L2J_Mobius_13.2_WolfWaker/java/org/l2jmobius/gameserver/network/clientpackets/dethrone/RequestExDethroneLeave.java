@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneLeave;
 
 /**
+ * This packet is sent by the client to request leaving an {@code ExDethrone} instance.<br>
+ * It informs the server that the player wants to exit the current dethrone session.
  * @author CostyKiller
  */
 public class RequestExDethroneLeave extends ClientPacket

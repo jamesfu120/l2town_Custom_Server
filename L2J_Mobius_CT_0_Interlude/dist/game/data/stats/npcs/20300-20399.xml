@@ -193,7 +193,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="74" /> <!-- rhand: Katana -->
 		<acquire exp="1906" sp="115" />
@@ -845,7 +845,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2180" sp="145" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -911,7 +911,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="391" sp="15" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2076,7 +2076,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="326" sp="12" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2414,7 +2414,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 		</parameters>
-		<race>FAIRY</race>
+		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="284" sp="10" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -3141,7 +3141,7 @@
 			<param name="MoveAroundSocial2" value="0" />
 			<param name="HalfAggressive" value="2" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="385" sp="15" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4569,7 +4569,7 @@
 			<param name="MoveAroundSocial2" value="0" />
 			<param name="HalfAggressive" value="2" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="427" sp="16" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5989,7 +5989,7 @@
 			<param name="MoveAroundSocial2" value="0" />
 			<param name="HalfAggressive" value="2" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="534" sp="22" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">

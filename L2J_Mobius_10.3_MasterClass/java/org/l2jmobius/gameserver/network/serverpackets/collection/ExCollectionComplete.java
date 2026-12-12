@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify them that a collection task has been completed.<br>
+ * It informs the user that the requirements for an {@code ExCollection} have been met.
  * @author Berezkin Nikolay
  */
 public class ExCollectionComplete extends ServerPacket
 {
 	private final int _collectionId;
 	
+	/**
+	 * This constructor initializes a new {@code ExCollectionComplete} packet.<br>
+	 * It sets the unique identifier for the completed collection.
+	 * @param collectionId The unique ID of the collection that was finished.
+	 */
 	public ExCollectionComplete(int collectionId)
 	{
 		_collectionId = collectionId;

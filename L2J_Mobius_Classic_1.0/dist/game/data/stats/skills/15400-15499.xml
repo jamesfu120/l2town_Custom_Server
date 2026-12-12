@@ -425,7 +425,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>65</mpConsume>
+		<mpConsume>52</mpConsume>
+		<mpInitialConsume>13</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="DefenceAttribute">
@@ -453,7 +454,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>300</power>
@@ -542,7 +544,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<trait>HOLD</trait>
 		<effects>
@@ -564,7 +567,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>109</mpConsume>
+		<mpConsume>87</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>300</power>
@@ -585,7 +589,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>10</mpConsume>
+		<mpConsume>8</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>400</power>
@@ -658,7 +663,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>102</mpConsume>
+		<mpConsume>81</mpConsume>
+		<mpInitialConsume>21</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="HpDrain">
@@ -690,7 +696,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>120</mpConsume>
+		<mpConsume>96</mpConsume>
+		<mpInitialConsume>24</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
 		<trait>BLEED</trait>
@@ -737,7 +744,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>282</mpConsume>
+		<mpConsume>225</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>400</power>
@@ -791,7 +799,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>3</mpConsume>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 	</skill>
 	<skill id="15449" toLevel="1" name="Wind Strike">
 		<icon>icon.skill0000</icon>
@@ -808,7 +817,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>7</mpConsume>
+		<mpConsume>5</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>400</power>
@@ -835,7 +845,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>20</mpConsume>
+		<mpConsume>16</mpConsume>
+		<mpInitialConsume>4</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1035,7 +1046,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>450</power>
@@ -1063,7 +1075,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>109</mpConsume>
+		<mpConsume>87</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>POISON</trait>
 		<effects>
@@ -1088,7 +1101,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>52</mpConsume>
+		<mpConsume>41</mpConsume>
+		<mpInitialConsume>11</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>400</power>
@@ -1108,7 +1122,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>127</mpConsume>
+		<mpConsume>101</mpConsume>
+		<mpInitialConsume>26</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -1131,7 +1146,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>37</mpConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>450</power>
@@ -1153,7 +1169,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<mpConsume>37</mpConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<effects>
 			<effect name="DeathLink">
 				<power>350</power>

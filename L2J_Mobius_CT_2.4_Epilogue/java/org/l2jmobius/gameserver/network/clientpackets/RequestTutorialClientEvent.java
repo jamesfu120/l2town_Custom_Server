@@ -23,6 +23,10 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
+/**
+ * This packet is sent by the client to request a tutorial event.<br>
+ * It allows the server to initiate specific tutorial sequences for the player.
+ */
 public class RequestTutorialClientEvent extends ClientPacket
 {
 	private int _eventId = 0;

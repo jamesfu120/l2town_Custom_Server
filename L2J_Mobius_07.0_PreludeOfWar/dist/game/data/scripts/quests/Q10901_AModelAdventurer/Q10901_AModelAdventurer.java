@@ -32,7 +32,7 @@ import quests.Q10900_PathToStrength.Q10900_PathToStrength;
 /**
  * A Model Adventurer (10901)
  * @URL https://l2wiki.com/A_Model_Adventurer
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10901_AModelAdventurer extends Quest
 {
@@ -74,12 +74,22 @@ public class Q10901_AModelAdventurer extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				addExpAndSp(player, 103817700000L, 103817700);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, 100); // add FP points to ADVENTURE_GUILD Faction

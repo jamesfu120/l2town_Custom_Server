@@ -290,6 +290,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="Book" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6318" name="Blood Fire" type="EtcItem">
 		<!-- Dark flames from Purgatory. The only way to melt true gold. -->
@@ -302,6 +303,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6319" name="Mimir's Elixir" type="EtcItem">
 		<!-- Legendary elixir said to bestow ultimate wisdom. Take it to Magister Ladd. -->
@@ -314,6 +316,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6320" name="Pure Silver" type="EtcItem">
 		<!-- Essential ingredient of Mimir's Elixir. Take it to Magister Ladd. -->
@@ -325,6 +328,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6321" name="True Gold" type="EtcItem">
 		<!-- Essential ingredient of Mimir's Elixir. Take it to Magister Ladd. -->
@@ -337,6 +341,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6322" name="Philosopher's Stone" type="EtcItem">
 		<!-- Essential ingredient of Mimir's Elixir. Take it to Magister Joan. -->
@@ -349,6 +354,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6323" name="Sealed Phoenix Necklace" type="Armor">
 		<!-- The seal can be released by the blacksmith in Aden. After seal release: M. Def. +14, Max MP +26. -->
@@ -465,6 +471,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6330" name="Recipe: Sealed Phoenix Necklace (100%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Phoenix Necklace. Requires Create Item Lv. 7. The success rate is 100%. -->
@@ -479,6 +486,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6331" name="Recipe: Sealed Phoenix Earring (70%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Phoenix Earring. Requires Create Item Lv. 7. The success rate is 70%. -->
@@ -493,6 +501,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6332" name="Recipe: Sealed Phoenix Earring (100%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Phoenix Earring. Requires Create Item Lv. 7. The success rate is 100%. -->
@@ -507,6 +516,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6333" name="Recipe: Sealed Phoenix Ring (70%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Phoenix Ring. Requires Create Item Lv. 7. The success rate is 70%. -->
@@ -521,6 +531,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6334" name="Recipe: Sealed Phoenix Ring (100%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Phoenix Ring. Requires Create Item Lv. 7. The success rate is 100%. -->
@@ -535,6 +546,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6335" name="Recipe: Sealed Majestic Necklace (70%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Majestic Necklace. Requires Create Item Lv. 8. The success rate is 70%. -->
@@ -549,6 +561,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6336" name="Recipe: Sealed Majestic Necklace (100%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Majestic Necklace. Requires Create Item Lv. 8. The success rate is 100%. -->
@@ -563,6 +576,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6337" name="Recipe: Sealed Majestic Earring (70%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Majestic Earring. Requires Create Item Lv. 8. The success rate is 70%. -->
@@ -577,6 +591,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6338" name="Recipe: Sealed Majestic Earring (100%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Majestic Earring. Requires Create Item Lv. 8. The success rate is 100%. -->
@@ -591,6 +606,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6339" name="Recipe: Sealed Majestic Ring (70%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Majestic Ring. Requires Create Item Lv. 8. The success rate is 70%. -->
@@ -605,6 +621,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6340" name="Recipe: Sealed Majestic Ring (100%)" type="EtcItem">
 		<!-- For Dwarves only. The recipe for Majestic Ring. Requires Create Item Lv. 8. The success rate is 100%. -->
@@ -619,6 +636,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6341" name="Sealed Phoenix Earring Gemstone" type="EtcItem">
 		<!-- An essential ingredient which is used to make Sealed Phoenix Earring. Can be sold. -->
@@ -630,6 +648,7 @@
 		<set name="price" val="7231" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6342" name="Sealed Majestic Earring Gemstone" type="EtcItem">
 		<!-- An essential ingredient which is used to make Sealed Majestic Earring. Can be sold. -->
@@ -641,6 +660,7 @@
 		<set name="price" val="8829" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6343" name="Sealed Phoenix Necklace Beads" type="EtcItem">
 		<!-- An essential ingredient which is used to make Sealed Phoenix Earring. Can be sold. -->
@@ -652,6 +672,7 @@
 		<set name="price" val="9354" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6344" name="Sealed Majestic Necklace Beads" type="EtcItem">
 		<!-- An essential ingredient which is used to make Sealed Majestic Necklace. Can be sold. -->
@@ -663,6 +684,7 @@
 		<set name="price" val="13643" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6345" name="Sealed Phoenix Ring Gemstone" type="EtcItem">
 		<!-- An essential ingredient which is used to make Sealed Phoenix Ring. Can be sold. -->
@@ -674,6 +696,7 @@
 		<set name="price" val="5228" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6346" name="Sealed Majestic Ring Gemstone" type="EtcItem">
 		<!-- An essential ingredient which is used to make Sealed Majestic Ring. Can be sold. -->
@@ -685,6 +708,7 @@
 		<set name="price" val="6143" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6347" name="Berserker Blade" additionalName="Focus" type="Weapon">
 		<!-- <Soul Crystal Enhancement>. P. Critical Rate +32. -->
@@ -789,6 +813,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6351" name="Amulet: Ritual of Life" type="EtcItem">
 		<!-- The Amulet needed to learn Ritual of Life. Used by Overlords. Required level: 48. -->
@@ -800,6 +825,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6352" name="Spellbook: Prayer" type="EtcItem">
 		<!-- Spellbook needed to learn Prayer. Used by Bishops. Required level: 66 -->
@@ -810,6 +836,7 @@
 		<set name="price" val="8700" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6353" name="Blue Gemstone" type="EtcItem">
 		<!-- Gemstone obtained from gremlins. Take it to a Newbie Helper. -->
@@ -818,6 +845,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6356" name="Needle Wolverine" additionalName="Focus" type="Weapon">
 		<!-- <Soul Crystal Enhancement>. P. Critical Rate +70. -->
@@ -953,6 +981,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6364" name="Forgotten Blade" type="Weapon">
 		<set name="icon" val="icon.weapon_forgotten_blade_i00" />
@@ -1389,6 +1418,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6389" name="Squash Seed" type="EtcItem">
 		<!-- Autumn Harvest Event - double-click to make a Young Squash appear. -->
@@ -1435,6 +1465,7 @@
 		<set name="material" val="STEEL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6393" name="Event - Glittering Medal" type="EtcItem">
 		<!-- L2 Medal Collection Event - If you take it to an Event Manager, he will trade it for a prize item of your choice. -->
@@ -1442,6 +1473,7 @@
 		<set name="material" val="STEEL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6394" name="Red Party Mask" type="Armor">
 		<!-- A fashion item used to display a unique appearance. -->
@@ -1466,6 +1498,7 @@
 		<set name="price" val="4600" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6396" name="Amulet: Chant of Eagle" type="EtcItem">
 		<!-- Amulet needed to learn Chant of Eagle. Used by Warcryers. Required level: 48. -->
@@ -1476,6 +1509,7 @@
 		<set name="price" val="4600" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6397" name="Amulet: Chant of Vampire" type="EtcItem">
 		<!-- Amulet required for the Chant of Vampire spell. Used by Warcryers. Required level: 44 -->
@@ -1487,6 +1521,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6398" name="Spellbook: Body of Avatar" type="EtcItem">
 		<!-- Spellbook needed to learn Body of Avatar. Used by Bishops. Required level: 48 -->
@@ -1498,6 +1533,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6399" name="Rabbit Crest" type="EtcItem">
 		<!-- The crest indicating that its bearer's event collector is "rabbit." Without this badge, one cannot prove one's grade. -->
@@ -1510,5 +1546,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Totem of the Hestui (276)
+ */
 public class Q00276_TotemOfTheHestui extends Quest
 {
 	// Items
@@ -57,7 +60,7 @@ public class Q00276_TotemOfTheHestui extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30571-03.htm"))
+		if (event.equals("30571-03.htm") && st.isCreated() && (player.getRace() == Race.ORC) && (player.getLevel() >= 15))
 		{
 			st.startQuest();
 		}

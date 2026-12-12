@@ -24,9 +24,7 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Simple class containing all necessary information to maintain<br>
- * valid time stamps and reuse for skills and items reuse upon re-login.<br>
- * <b>Filter this carefully as it becomes redundant to store reuse for small delays.</b>
+ * Stores skill and item reuse data so it survives a player relog.
  * @author Yesod, Zoey76, Mobius
  */
 public class TimeStamp
@@ -45,10 +43,10 @@ public class TimeStamp
 	private final int _group;
 	
 	/**
-	 * Skill time stamp constructor.
-	 * @param skill the skill upon the stamp will be created.
-	 * @param reuse the reuse time for this skill.
-	 * @param systime overrides the system time with a customized one.
+	 * Creates a reuse timestamp for a skill.
+	 * @param skill The {@code Skill} to track.
+	 * @param reuse The reuse delay.
+	 * @param systime The stamp time, or {@code <= 0} to use the current time plus the reuse delay.
 	 */
 	public TimeStamp(Skill skill, long reuse, long systime)
 	{
@@ -61,10 +59,10 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Item time stamp constructor.
-	 * @param item the item upon the stamp will be created.
-	 * @param reuse the reuse time for this item.
-	 * @param systime overrides the system time with a customized one.
+	 * Creates a reuse timestamp for an item.
+	 * @param item The {@code Item} to track.
+	 * @param reuse The reuse delay.
+	 * @param systime The stamp time, or {@code <= 0} to use the current time plus the reuse delay.
 	 */
 	public TimeStamp(Item item, long reuse, long systime)
 	{
@@ -77,8 +75,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Gets the time stamp.
-	 * @return the time stamp, either the system time where this time stamp was created or the custom time assigned
+	 * Retrieves the reuse timestamp.
+	 * @return The stamp as a {@code long}.
 	 */
 	public long getStamp()
 	{
@@ -86,8 +84,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Gets the item ID.
-	 * @return the item ID
+	 * Retrieves the item id.
+	 * @return The item id as an {@code int}.
 	 */
 	public int getItemId()
 	{
@@ -95,8 +93,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Gets the item object ID.
-	 * @return the item object ID
+	 * Retrieves the item object id.
+	 * @return The object id as an {@code int}.
 	 */
 	public int getItemObjectId()
 	{
@@ -104,8 +102,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Gets the skill ID.
-	 * @return the skill ID
+	 * Retrieves the skill id.
+	 * @return The skill id as an {@code int}.
 	 */
 	public int getSkillId()
 	{
@@ -113,8 +111,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Gets the skill level.
-	 * @return the skill level
+	 * Retrieves the skill level.
+	 * @return The skill level as an {@code int}.
 	 */
 	public int getSkillLevel()
 	{
@@ -122,8 +120,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Gets the skill sub level.
-	 * @return the skill level
+	 * Retrieves the skill sub-level.
+	 * @return The sub-level as an {@code int}.
 	 */
 	public int getSkillSubLevel()
 	{
@@ -131,8 +129,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Gets the reuse.
-	 * @return the reuse
+	 * Retrieves the reuse delay.
+	 * @return The reuse delay as a {@code long}.
 	 */
 	public long getReuse()
 	{
@@ -140,9 +138,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Get the shared reuse group.<br>
-	 * Only used on items.
-	 * @return the shared reuse group
+	 * Retrieves the shared reuse group id.
+	 * @return The group id as an {@code int}.
 	 */
 	public int getSharedReuseGroup()
 	{
@@ -150,8 +147,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Gets the remaining time.
-	 * @return the remaining time for this time stamp to expire
+	 * Retrieves the time left before reuse, clearing the stamp once it elapses.
+	 * @return The remaining milliseconds, or {@code 0} if already elapsed.
 	 */
 	public long getRemaining()
 	{
@@ -171,8 +168,8 @@ public class TimeStamp
 	}
 	
 	/**
-	 * Verifies if the reuse delay has passed.
-	 * @return {@code true} if this time stamp has expired, {@code false} otherwise
+	 * Indicates whether the reuse time has not yet elapsed, clearing the stamp once it has.
+	 * @return {@code true} if still on cooldown, {@code false} otherwise.
 	 */
 	public boolean hasNotPassed()
 	{

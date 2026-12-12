@@ -67,7 +67,7 @@ public class Q00165_ShilensHunt extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30348-03.htm"))
+		if ((qs != null) && event.equalsIgnoreCase("30348-03.htm") && qs.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;

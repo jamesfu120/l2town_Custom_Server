@@ -55,42 +55,49 @@
 		<icon>icon.skill3080</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33106" toLevel="2" name="Tauti's Whirlwind">
 		<!-- Throws nearby enemies in the air dealing them physical damage. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill4107</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33107" toLevel="2" name="Tauti's Typhoon">
 		<!-- Throws distant enemies in the air dealing them physical damage. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill3080</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33108" toLevel="2" name="Tauti's Shock Blast">
 		<!-- Tauti smashes an axe to inflict physical damage and stun enemies. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0100</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33109" toLevel="2" name="Tauti Rush">
 		<!-- Charges into the enemy, deals physical damage and knocks him down. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0100</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33110" toLevel="2" name="Tauti's Ultra Whirlwind">
 		<!-- Tauti throws nearby enemies up and deals them fixed damage. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill3080</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33111" toLevel="2" name="Tauti's Ultra Typhoon">
 		<!-- Tauti throws distant enemies up and deals them fixed damage. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill3080</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33112" toLevel="1" name="Dark Energy">
 		<!-- Increases P. Atk./ M. Atk./ P. Def./ M. Def. at night. -->
@@ -865,6 +872,7 @@
 		<icon>icon.skill10027</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-10330</effectPoint>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="33147" toLevel="6" name="Chain Galaxy">
 		<!-- Level 1: Attacks nearby targets. Healing Power received -90%. Inflicted status: Debilitation. -->
@@ -876,18 +884,28 @@
 		<icon>icon.skill10014</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1378</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">NONE</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33148" toLevel="6" name="Chain Hydra">
 		<!-- Pulls the target to you and provokes nearby enemies into attacking you. Inflicted status: Pull. -->
 		<icon>icon.skill10016</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-2093</effectPoint>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="33149" toLevel="6" name="Shield Wave">
 		<!-- Attacks nearby enemies stunning them for 9 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10012</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1378</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33150" toLevel="6" name="Armor Destruction">
 		<!-- Level 1: Attacks the target weakening its defense. Over-hit. Critical. Inflicted status: Debilitation. -->
@@ -899,12 +917,21 @@
 		<icon>icon.skill10258</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-687</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">NONE</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33151" toLevel="6" name="Sonic Star">
 		<!-- Attacks enemies with wind gust knocking them down. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10281</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-700</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33152" toLevel="6" name="Jump Attack">
 		<!-- Level 1: Jumps to attack frontal enemies and decreases their Speed by 180 for 5 sec. Over-hit. Critical. Inflicted status: Debilitation. -->
@@ -916,6 +943,14 @@
 		<icon>icon.skill10269</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-711</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">NONE</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33153" toLevel="6" name="Eruption">
 		<!-- Level 1: Attacks enemies with wind gust knocking them down. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -934,12 +969,14 @@
 		</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-700</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33154" toLevel="6" name="Shadow Chase">
 		<!-- Moves behind the enemy canceling their target and stunning them for 3 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10516</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-687</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33155" toLevel="6" name="Mass Bullseye">
 		<!-- Level 1: Decreases target's and nearby enemies' Bow/ Crossbow Resistance by 60% and M. Def. by 25%. Inflicted status: Debilitation. -->
@@ -951,24 +988,35 @@
 		<icon>icon.skill10782</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-714</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">NONE</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33156" toLevel="6" name="Impact Shot">
 		<!-- Stuns. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10769</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33157" toLevel="6" name="Mass Hell Binding">
 		<!-- Lifts the target and nearby enemies in the air immobilizing them for 9 sec. Also deals 100 damage per sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11052</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-707</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33158" toLevel="6" name="Mass Death Fear">
 		<!-- Inflicts Fear on the target and nearby enemies for 10 sec. Speed -55%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11056</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-705</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33159" toLevel="6" name="Mass Ruin">
 		<!-- Level 1: For 20 sec., P./ M. Skill Power -15%, P./ M. Def. -30%, Speed -20%. Inflicted status: Debilitation. -->
@@ -980,6 +1028,14 @@
 		<icon>icon.skill11048</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-687</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">NONE</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33160" toLevel="6" name="Magical Evasion">
 		<!-- Attacks enemies with wind gust knocking them down. Critical. Over-hit. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -993,12 +1049,14 @@
 		</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-700</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33161" toLevel="6" name="Dash Assault">
 		<!-- Rushes to the enemy stunning him for 1 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11508</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-712</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33162" toLevel="6" name="Chaos Symphony">
 		<!-- Level 1: Strikes the target and nearby enemies. For 20 sec., P. Atk./ M. Atk./ P. Def./ M. Def. -40%, Critical Rate for basic attacks and P./ M. skills -50%. Requires a sword, a blunt weapon, dual swords or dual blunt weapons. Critical. Over-hit. Inflicted status: Debilitation. -->
@@ -1010,6 +1068,14 @@
 		<icon>icon.skill11533</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-707</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">NONE</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33163" toLevel="6" name="Summon Demonic Crucifix">
 		<!-- Level 1: Attacks the target and enemies around them. Casting Spd./ Atk. Spd. -30%, Speed -180. Inflicted status: Debilitation. -->
@@ -1021,12 +1087,21 @@
 		<icon>icon.skill11365</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-700</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">NONE</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33164" toLevel="6" name="Mass Exile">
 		<!-- Banishes nearby enemies surrounding the target to another dimension. The exiled enemy becomes incapacitated and invincible against attacks, skills, and debuffs. The enemy's HP -282 per second. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill11296</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-687</effectPoint>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="33165" toLevel="6" name="Mark of Lumi">
 		<!-- Level 1: For 1 min., the target's P./ M. Def. -10%. Also, applies a mark that consumes 113 HP per sec. Inflicted status: Debilitation. -->
@@ -1038,6 +1113,14 @@
 		<icon>icon.skill11777</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-867</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">NONE</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33166" toLevel="3" name="Nine Aegis">
 		<!-- Creates the protection barrier for 15 sec. with 9 shields. For all party members in the area of effect: P./ M. Def. and Bow/ Crossbow Resistance +50%, M. Damage Reflection +25%. Grants immunity to Confusion and Danger Zone. -->
@@ -1059,6 +1142,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-687</effectPoint>
 		<mpConsume>1</mpConsume>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33169" toLevel="3" name="Shadow Chase">
 		<!-- Moves behind the enemy canceling their target and stunning them for 3 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1066,6 +1150,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-687</effectPoint>
 		<mpConsume>1</mpConsume>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33170" toLevel="3" name="Angel of Death">
 		<!-- For 30 sec., Vital Point Attack Rate +45%, P. Skill Power +15%, P. Accuracy +8, P. Evasion +40. Protects from debuffs (up to 7). Requires a dagger or dual daggers. -->
@@ -1143,13 +1228,22 @@
 			<value level="6">-922</value>
 		</effectPoint>
 		<mpConsume>
-			<value level="1">87</value>
-			<value level="2">87</value>
+			<value level="1">70</value>
+			<value level="2">70</value>
 			<value level="3">0</value>
 			<value level="4">0</value>
 			<value level="5">0</value>
 			<value level="6">0</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">17</value>
+			<value level="2">17</value>
+			<value level="3">0</value>
+			<value level="4">0</value>
+			<value level="5">0</value>
+			<value level="6">0</value>
+		</mpInitialConsume>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33176" toLevel="2" name="Phantom Sword Attack">
 		<icon>icon.skill0121</icon>
@@ -1321,6 +1415,7 @@
 		<icon>icon.skill1201</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1</effectPoint>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="33191" toLevel="3" name="Fatal Drain Status">
 		<!-- A lot of HP is being absorbed. -->

@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_01" minZ="-3756" maxZ="-2756">
+				<node x="176140" y="-24540" />
+				<node x="178952" y="-24176" />
+				<node x="180216" y="-22556" />
+				<node x="179172" y="-21132" />
+				<node x="176132" y="-21396" />
+				<node x="175116" y="-22760" />
+			</territory>
+		</territories>
+		<npc id="20674" count="10" respawnTime="75sec" /> <!-- Doom Knight -->
+		<npc id="21009" count="7" respawnTime="75sec" /> <!-- Doom Trooper -->
+		<npc id="21010" count="10" respawnTime="75sec" /> <!-- Doom Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_02" minZ="-3260" maxZ="-2160">
+				<node x="180408" y="-22436" />
+				<node x="183144" y="-22036" />
+				<node x="181252" y="-19936" />
+				<node x="179116" y="-20680" />
+			</territory>
+		</territories>
+		<npc id="21004" count="4" respawnTime="75sec" /> <!-- Dismal Pole -->
+		<npc id="21005" count="3" respawnTime="75sec" /> <!-- Graveyard Predator -->
+		<npc id="21006" count="3" respawnTime="75sec" /> <!-- Doom Servant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_03" minZ="-3076" maxZ="-2276">
+				<node x="179912" y="-23408" />
+				<node x="182984" y="-25660" />
+				<node x="185464" y="-23036" />
+				<node x="183304" y="-22152" />
+				<node x="180656" y="-22564" />
+			</territory>
+		</territories>
+		<npc id="20674" count="8" respawnTime="75sec" /> <!-- Doom Knight -->
+		<npc id="21009" count="5" respawnTime="75sec" /> <!-- Doom Trooper -->
+		<npc id="21010" count="8" respawnTime="75sec" /> <!-- Doom Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_07" minZ="-2868" maxZ="-1968">
+				<node x="183360" y="-21944" />
+				<node x="185420" y="-22504" />
+				<node x="186232" y="-18980" />
+				<node x="184084" y="-18076" />
+				<node x="182364" y="-20832" />
+			</territory>
+		</territories>
+		<npc id="21004" count="2" respawnTime="75sec" /> <!-- Dismal Pole -->
+		<npc id="21005" count="5" respawnTime="75sec" /> <!-- Graveyard Predator -->
+		<npc id="21006" count="5" respawnTime="75sec" /> <!-- Doom Servant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_08" minZ="-2932" maxZ="-2332">
+				<node x="180908" y="-18880" />
+				<node x="181848" y="-20488" />
+				<node x="184040" y="-17980" />
+				<node x="183428" y="-16904" />
+				<node x="181340" y="-17600" />
+			</territory>
+		</territories>
+		<npc id="21004" count="4" respawnTime="75sec" /> <!-- Dismal Pole -->
+		<npc id="21005" count="1" respawnTime="75sec" /> <!-- Graveyard Predator -->
+		<npc id="21006" count="3" respawnTime="75sec" /> <!-- Doom Servant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_09" minZ="-1488" maxZ="-888">
+				<node x="187212" y="-17564" />
+				<node x="189024" y="-16960" />
+				<node x="190196" y="-14860" />
+				<node x="189636" y="-12848" />
+				<node x="185708" y="-15252" />
+				<node x="185748" y="-16392" />
+			</territory>
+		</territories>
+		<npc id="21007" count="10" respawnTime="75sec" /> <!-- Doom Guard -->
+		<npc id="21008" count="4" respawnTime="75sec" /> <!-- Doom Archer -->
+		<npc id="21009" count="10" respawnTime="75sec" /> <!-- Doom Trooper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_10" minZ="-2160" maxZ="-1560">
+				<node x="186688" y="-13504" />
+				<node x="188636" y="-12524" />
+				<node x="188544" y="-10264" />
+				<node x="187364" y="-9284" />
+				<node x="185960" y="-11000" />
+				<node x="185940" y="-12556" />
+			</territory>
+		</territories>
+		<npc id="20674" count="7" respawnTime="75sec" /> <!-- Doom Knight -->
+		<npc id="21009" count="7" respawnTime="75sec" /> <!-- Doom Trooper -->
+		<npc id="21010" count="5" respawnTime="75sec" /> <!-- Doom Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_11" minZ="-3000" maxZ="-2000">
+				<node x="183796" y="-8752" />
+				<node x="185328" y="-9728" />
+				<node x="186848" y="-8744" />
+				<node x="185596" y="-6740" />
+				<node x="183340" y="-5000" />
+				<node x="183132" y="-5708" />
+			</territory>
+		</territories>
+		<npc id="20674" count="14" respawnTime="75sec" /> <!-- Doom Knight -->
+		<npc id="21009" count="14" respawnTime="75sec" /> <!-- Doom Trooper -->
+		<npc id="21010" count="8" respawnTime="75sec" /> <!-- Doom Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_12" minZ="-3340" maxZ="-2740">
+				<node x="182948" y="-14360" />
+				<node x="184052" y="-13696" />
+				<node x="184052" y="-12344" />
+				<node x="182964" y="-11240" />
+				<node x="181804" y="-12076" />
+				<node x="182032" y="-13992" />
+			</territory>
+		</territories>
+		<npc id="21001" count="3" respawnTime="75sec" /> <!-- Archer of Destruction -->
+		<npc id="21002" count="3" respawnTime="75sec" /> <!-- Doom Scout -->
+		<npc id="21003" count="5" respawnTime="75sec" /> <!-- Graveyard Lich -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_13" minZ="-3500" maxZ="-3200">
+				<node x="181744" y="-12004" />
+				<node x="182928" y="-11124" />
+				<node x="181892" y="-8792" />
+				<node x="180740" y="-8804" />
+				<node x="180720" y="-10704" />
+			</territory>
+		</territories>
+		<npc id="21001" count="3" respawnTime="75sec" /> <!-- Archer of Destruction -->
+		<npc id="21002" count="3" respawnTime="75sec" /> <!-- Doom Scout -->
+		<npc id="21003" count="5" respawnTime="75sec" /> <!-- Graveyard Lich -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_14" minZ="-3648" maxZ="-3048">
+				<node x="177084" y="-11056" />
+				<node x="180512" y="-11292" />
+				<node x="180492" y="-8720" />
+				<node x="179084" y="-8020" />
+				<node x="177848" y="-8664" />
+			</territory>
+		</territories>
+		<npc id="21001" count="5" respawnTime="75sec" /> <!-- Archer of Destruction -->
+		<npc id="21002" count="3" respawnTime="75sec" /> <!-- Doom Scout -->
+		<npc id="21003" count="5" respawnTime="75sec" /> <!-- Graveyard Lich -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_15" minZ="-3464" maxZ="-2664">
+				<node x="170704" y="-9476" />
+				<node x="173916" y="-11524" />
+				<node x="176060" y="-9952" />
+				<node x="175700" y="-8136" />
+				<node x="173676" y="-6452" />
+				<node x="171924" y="-7276" />
+			</territory>
+		</territories>
+		<npc id="21004" count="9" respawnTime="75sec" /> <!-- Dismal Pole -->
+		<npc id="21005" count="13" respawnTime="75sec" /> <!-- Graveyard Predator -->
+		<npc id="21006" count="8" respawnTime="75sec" /> <!-- Doom Servant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_16" minZ="-3104" maxZ="-2504">
+				<node x="167196" y="-7096" />
+				<node x="170076" y="-7148" />
+				<node x="170052" y="-5484" />
+				<node x="166708" y="-4364" />
+			</territory>
+		</territories>
+		<npc id="21001" count="5" respawnTime="75sec" /> <!-- Archer of Destruction -->
+		<npc id="21002" count="3" respawnTime="75sec" /> <!-- Doom Scout -->
+		<npc id="21003" count="5" respawnTime="75sec" /> <!-- Graveyard Lich -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_17" minZ="-3204" maxZ="-2604">
+				<node x="164028" y="-9148" />
+				<node x="167116" y="-7088" />
+				<node x="166608" y="-4216" />
+				<node x="165408" y="-4000" />
+				<node x="164020" y="-5196" />
+			</territory>
+		</territories>
+		<npc id="21001" count="6" respawnTime="75sec" /> <!-- Archer of Destruction -->
+		<npc id="21002" count="4" respawnTime="75sec" /> <!-- Doom Scout -->
+		<npc id="21003" count="7" respawnTime="75sec" /> <!-- Graveyard Lich -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_18" minZ="-3124" maxZ="-2524">
+				<node x="166864" y="-10088" />
+				<node x="170448" y="-9524" />
+				<node x="170696" y="-7400" />
+				<node x="167252" y="-7320" />
+				<node x="165200" y="-8848" />
+			</territory>
+		</territories>
+		<npc id="21001" count="6" respawnTime="75sec" /> <!-- Archer of Destruction -->
+		<npc id="21002" count="4" respawnTime="75sec" /> <!-- Doom Scout -->
+		<npc id="21003" count="7" respawnTime="75sec" /> <!-- Graveyard Lich -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_19" minZ="-3588" maxZ="-2588">
+				<node x="164224" y="-11732" />
+				<node x="166192" y="-12124" />
+				<node x="167468" y="-11164" />
+				<node x="164248" y="-10012" />
+			</territory>
+		</territories>
+		<npc id="21001" count="3" respawnTime="75sec" /> <!-- Archer of Destruction -->
+		<npc id="21002" count="2" respawnTime="75sec" /> <!-- Doom Scout -->
+		<npc id="21003" count="4" respawnTime="75sec" /> <!-- Graveyard Lich -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_20" minZ="-3300" maxZ="-2500">
+				<node x="167336" y="-12540" />
+				<node x="173980" y="-13676" />
+				<node x="173980" y="-12100" />
+				<node x="170128" y="-9824" />
+				<node x="167692" y="-10548" />
+			</territory>
+		</territories>
+		<npc id="21004" count="9" respawnTime="75sec" /> <!-- Dismal Pole -->
+		<npc id="21005" count="10" respawnTime="75sec" /> <!-- Graveyard Predator -->
+		<npc id="21006" count="9" respawnTime="75sec" /> <!-- Doom Servant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_21" minZ="-3528" maxZ="-2528">
+				<node x="171400" y="-15744" />
+				<node x="174172" y="-17104" />
+				<node x="174528" y="-14016" />
+				<node x="171424" y="-13380" />
+			</territory>
+		</territories>
+		<npc id="21004" count="5" respawnTime="75sec" /> <!-- Dismal Pole -->
+		<npc id="21005" count="5" respawnTime="75sec" /> <!-- Graveyard Predator -->
+		<npc id="21006" count="5" respawnTime="75sec" /> <!-- Doom Servant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_23" minZ="-3232" maxZ="-2232">
+				<node x="167948" y="-15808" />
+				<node x="171300" y="-15840" />
+				<node x="171368" y="-13324" />
+				<node x="167292" y="-12560" />
+			</territory>
+		</territories>
+		<npc id="21004" count="5" respawnTime="75sec" /> <!-- Dismal Pole -->
+		<npc id="21005" count="7" respawnTime="75sec" /> <!-- Graveyard Predator -->
+		<npc id="21006" count="5" respawnTime="75sec" /> <!-- Doom Servant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_24" minZ="-3484" maxZ="-2484">
+				<node x="172512" y="-19420" />
+				<node x="174388" y="-19504" />
+				<node x="174136" y="-17184" />
+				<node x="171224" y="-15860" />
+				<node x="170112" y="-15940" />
+				<node x="170312" y="-18464" />
+			</territory>
+		</territories>
+		<npc id="21004" count="5" respawnTime="75sec" /> <!-- Dismal Pole -->
+		<npc id="21005" count="7" respawnTime="75sec" /> <!-- Graveyard Predator -->
+		<npc id="21006" count="7" respawnTime="75sec" /> <!-- Doom Servant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_p01" minZ="-3756" maxZ="-2756">
+				<node x="176140" y="-24540" />
+				<node x="178952" y="-24176" />
+				<node x="180216" y="-22556" />
+				<node x="179172" y="-21132" />
+				<node x="176132" y="-21396" />
+				<node x="175116" y="-22760" />
+			</territory>
+		</territories>
+		<npc id="20974" count="2" respawnTime="110sec" respawnRandom="50sec" /> <!-- Spiteful Soul Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_p03" minZ="-3076" maxZ="-2276">
+				<node x="179912" y="-23408" />
+				<node x="182984" y="-25660" />
+				<node x="185464" y="-23036" />
+				<node x="183304" y="-22152" />
+				<node x="180656" y="-22564" />
+			</territory>
+		</territories>
+		<npc id="20974" count="2" respawnTime="110sec" respawnRandom="50sec" /> <!-- Spiteful Soul Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_p04" minZ="-2700" maxZ="-2000">
+				<node x="183016" y="-25796" />
+				<node x="185672" y="-27000" />
+				<node x="186312" y="-26104" />
+				<node x="185488" y="-23136" />
+			</territory>
+		</territories>
+		<npc id="20974" count="1" respawnTime="110sec" respawnRandom="50sec" /> <!-- Spiteful Soul Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_p07" minZ="-2868" maxZ="-1968">
+				<node x="183360" y="-21944" />
+				<node x="185420" y="-22504" />
+				<node x="186232" y="-18980" />
+				<node x="184084" y="-18076" />
+				<node x="182364" y="-20832" />
+			</territory>
+		</territories>
+		<npc id="20974" count="2" respawnTime="110sec" respawnRandom="50sec" /> <!-- Spiteful Soul Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden26_2517_p09" minZ="-1488" maxZ="-888">
+				<node x="187212" y="-17564" />
+				<node x="189024" y="-16960" />
+				<node x="190196" y="-14860" />
+				<node x="189636" y="-12848" />
+				<node x="185708" y="-15252" />
+				<node x="185748" y="-16392" />
+			</territory>
+		</territories>
+		<npc id="20974" count="2" respawnTime="110sec" respawnRandom="50sec" /> <!-- Spiteful Soul Leader -->
+	</spawn>
+	<spawn name="FieldsOfMassacre">
+		<group>
+			<npc id="20974" x="170880" y="-21066" z="-3128" heading="57109" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="173288" y="-21180" z="-3688" heading="3632" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="174130" y="-20737" z="-3608" heading="46605" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="171161" y="-22970" z="-3200" heading="54398" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="173601" y="-23245" z="-3528" heading="42704" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="173601" y="-25441" z="-3528" heading="38039" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="187928" y="-22884" z="-1688" heading="61141" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="188794" y="-23548" z="-1704" heading="63244" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="188818" y="-21010" z="-1272" heading="22728" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="189102" y="-19021" z="-1120" heading="46676" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="188909" y="-18685" z="-1096" heading="24182" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="20974" x="188804" y="-17294" z="-1224" heading="50302" respawnTime="60sec" /> <!-- Spiteful Soul Leader -->
+			<npc id="21004" x="186440" y="-12694" z="-1912" heading="3176" respawnTime="60sec" /> <!-- Dismal Pole -->
+			<npc id="21004" x="186413" y="-12945" z="-1864" heading="45872" respawnTime="60sec" /> <!-- Dismal Pole -->
+			<npc id="21004" x="186613" y="-10973" z="-1992" heading="34160" respawnTime="60sec" /> <!-- Dismal Pole -->
+			<npc id="21004" x="188443" y="-10950" z="-1928" heading="57884" respawnTime="60sec" /> <!-- Dismal Pole -->
+			<npc id="21004" x="188432" y="-11733" z="-1800" heading="51385" respawnTime="60sec" /> <!-- Dismal Pole -->
+			<npc id="21005" x="187548" y="-12449" z="-1808" heading="23374" respawnTime="60sec" /> <!-- Graveyard Predator -->
+			<npc id="21005" x="188191" y="-12569" z="-1704" heading="47430" respawnTime="60sec" /> <!-- Graveyard Predator -->
+			<npc id="21005" x="188288" y="-12491" z="-1704" heading="17732" respawnTime="60sec" /> <!-- Graveyard Predator -->
+			<npc id="21005" x="188430" y="-11464" z="-1848" heading="1465" respawnTime="60sec" /> <!-- Graveyard Predator -->
+			<npc id="21005" x="186883" y="-12316" z="-1920" heading="50633" respawnTime="60sec" /> <!-- Graveyard Predator -->
+			<npc id="21006" x="186472" y="-12924" z="-1856" heading="36673" respawnTime="60sec" /> <!-- Doom Servant -->
+			<npc id="21006" x="186820" y="-12618" z="-1864" heading="42441" respawnTime="60sec" /> <!-- Doom Servant -->
+			<npc id="21006" x="186709" y="-12359" z="-1928" heading="16557" respawnTime="60sec" /> <!-- Doom Servant -->
+			<npc id="21006" x="186473" y="-11248" z="-1984" heading="5875" respawnTime="60sec" /> <!-- Doom Servant -->
+			<npc id="21006" x="186663" y="-11854" z="-1944" heading="20606" respawnTime="60sec" /> <!-- Doom Servant -->
+			<npc id="21006" x="187520" y="-9710" z="-1992" heading="14519" respawnTime="60sec" /> <!-- Doom Servant -->
+			<npc id="21007" x="174984" y="-10031" z="-2936" heading="36834" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21007" x="173176" y="-11010" z="-2872" heading="28161" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21007" x="173395" y="-9442" z="-2968" heading="18938" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21007" x="173617" y="-7072" z="-3216" heading="51024" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21007" x="171999" y="-9856" z="-2872" heading="53515" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21007" x="171676" y="-8134" z="-2888" heading="47507" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21007" x="171935" y="-7676" z="-2920" heading="41597" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21007" x="172573" y="-7223" z="-3032" heading="22525" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21007" x="174583" y="-10446" z="-2872" heading="28233" respawnTime="60sec" /> <!-- Doom Guard -->
+			<npc id="21008" x="173908" y="-9753" z="-2936" heading="12901" respawnTime="60sec" /> <!-- Doom Archer -->
+			<npc id="21008" x="172256" y="-10165" z="-2872" heading="19411" respawnTime="60sec" /> <!-- Doom Archer -->
+			<npc id="21008" x="173653" y="-6767" z="-3240" heading="46428" respawnTime="60sec" /> <!-- Doom Archer -->
+			<npc id="21008" x="172207" y="-7940" z="-3024" heading="12479" respawnTime="60sec" /> <!-- Doom Archer -->
+			<npc id="21008" x="173908" y="-11271" z="-2872" heading="46246" respawnTime="60sec" /> <!-- Doom Archer -->
+			<npc id="21009" x="175040" y="-9088" z="-3136" heading="39760" respawnTime="60sec" /> <!-- Doom Trooper -->
+			<npc id="21009" x="172640" y="-10675" z="-2872" heading="47336" respawnTime="60sec" /> <!-- Doom Trooper -->
+			<npc id="21009" x="174024" y="-10462" z="-2872" heading="12641" respawnTime="60sec" /> <!-- Doom Trooper -->
+			<npc id="21009" x="173337" y="-10517" z="-2872" heading="492" respawnTime="60sec" /> <!-- Doom Trooper -->
+			<npc id="21009" x="173960" y="-10977" z="-2872" heading="22321" respawnTime="60sec" /> <!-- Doom Trooper -->
+			<npc id="21009" x="173731" y="-10620" z="-2872" heading="55012" respawnTime="60sec" /> <!-- Doom Trooper -->
+			<npc id="21009" x="172479" y="-9622" z="-2896" heading="45758" respawnTime="60sec" /> <!-- Doom Trooper -->
+			<npc id="21009" x="173797" y="-6680" z="-3248" heading="2456" respawnTime="60sec" /> <!-- Doom Trooper -->
+			<npc id="21009" x="172573" y="-8994" z="-3024" heading="31992" respawnTime="60sec" /> <!-- Doom Trooper -->
+		</group>
+	</spawn>
+</list>

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.AskJoinAlly;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles a request from the client to join an ally.<br>
+ * This packet is processed by the server to initiate the joining procedure for a {@code Clan}.
  * @author Norvox
  */
 public class RequestJoinAlly extends ClientPacket
@@ -75,9 +77,11 @@ public class RequestJoinAlly extends ClientPacket
 		}
 		
 		final SystemMessage sm = new SystemMessage(SystemMessageId.S1_LEADER_S2_HAS_REQUESTED_AN_ALLIANCE);
-		sm.addString(player.getClan().getAllyName());
-		sm.addString(player.getName());
+		final String allyName = player.getClan().getAllyName();
+		final String name = player.getName();
+		sm.addString(allyName);
+		sm.addString(name);
 		target.sendPacket(sm);
-		target.sendPacket(new AskJoinAlly(player.getObjectId(), player.getName(), player.getClan().getAllyName()));
+		target.sendPacket(new AskJoinAlly(player.getObjectId(), name, allyName));
 	}
 }

@@ -464,6 +464,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_premium" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="8247" level="1" /> <!-- Mount Darkmane Pacer -->
 			<skill id="619" level="1" type="ON_UNEQUIP" /> <!-- Transform Dispel -->
@@ -517,6 +518,7 @@
 		<set name="weight" val="5" />
 		<set name="is_stackable" val="true" />
 		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="20034" type="EtcItem" name="Revita-Pop">
 		<!-- Tasty candy that fully replenishes your Vitality. Re-use time is 60 minutes. Cannot be exchanged or dropped. -->
@@ -1221,6 +1223,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="240" />
@@ -1238,6 +1241,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="240" />
@@ -1255,6 +1259,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="240" />
@@ -1272,6 +1277,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="240" />

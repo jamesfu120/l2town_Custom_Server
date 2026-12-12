@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.MoveToLocation;
 
 /**
+ * This packet informs the client to stop moving toward a specific target.<br>
+ * It is used to cancel an ongoing movement action initiated by the server.
  * @author Mobius
  */
 public class StopMoveToward extends ClientPacket

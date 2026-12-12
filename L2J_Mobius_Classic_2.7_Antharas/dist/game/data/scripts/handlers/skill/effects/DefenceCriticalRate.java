@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a critical rate bonus to a character's defense.<br>
+ * This effect modifies the {@code Stat} associated with defensive critical hits.
  * @author Sdw
  */
 public class DefenceCriticalRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code DefenceCriticalRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the initial values.
+	 */
 	public DefenceCriticalRate(StatSet params)
 	{
 		super(params, Stat.DEFENCE_CRITICAL_RATE, Stat.DEFENCE_CRITICAL_RATE_ADD);

@@ -26,7 +26,7 @@
 		</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="PullBack">
@@ -62,7 +62,7 @@
 		</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>90000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>SLEEP</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;11264;11093;1904;1912;13314;13542;30010;30018;30516;461;35016;35045</allowedSkills>
@@ -491,6 +491,8 @@
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>100</effectPoint>
 		<effectRange>100</effectRange> <!-- TODO new system Range atac to all weapon!! -->
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
 		<mpConsume>63</mpConsume>
@@ -586,7 +588,6 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>DUAL</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -657,10 +658,10 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
+		<trait>SHOCK</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>DUAL</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -812,7 +813,6 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>FIST</item>
 					<item>DUALFIST</item>
 				</weaponType>
 			</condition>
@@ -879,10 +879,10 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
+		<trait>BOSS</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>FIST</item>
 					<item>DUALFIST</item>
 				</weaponType>
 			</condition>
@@ -941,7 +941,7 @@
 		</magicLevel>
 		<mpConsume>64</mpConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Disarmor">
 			</effect>
@@ -1033,7 +1033,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>HOLD</trait>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-30</amount>
@@ -1054,6 +1054,7 @@
 		<!-- Cancels recovery effects for a certain period of time. -->
 		<icon>icon.war_roar</icon>
 		<operateType>A1</operateType>
+		<trait>BOSS</trait>
 	</skill>
 	<skill id="45444" toLevel="1" name="Cacophony of War">
 		<icon>icon.war_roar</icon>

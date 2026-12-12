@@ -34,12 +34,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of exchangeable relics to the client.<br>
+ * It is used to display available items for relic trading.
  * @author CostyKiller
  */
 public class ExRelicsExchangeList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExRelicsExchangeList} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExRelicsExchangeList(Player player)
 	{
 		_player = player;
@@ -52,27 +59,29 @@ public class ExRelicsExchangeList extends ServerPacket
 		
 		final int maxRelicsOnConfirmationList = RelicSystemConfig.RELIC_UNCONFIRMED_LIST_LIMIT;
 		final long defaultReplacementTime = RelicSystemConfig.RELIC_UNCONFIRMED_TIME_LIMIT * 86400000L; // 1 day in ms
+		
 		final List<PlayerRelicData> unconfirmedRelics = new ArrayList<>();
-		for (PlayerRelicData relic : _player.getRelics())
+		for (PlayerRelicData relic : _player.getRelicList().getRelics())
 		{
-			if ((relic.getRelicIndex() >= 300) && (relic.getRelicCount() == 1))
+			if ((relic.getRelicIndex() >= 300) && (relic.getRelicCount() == 1)) // Unconfirmed relics are set on summon to index 300 and up.
 			{
 				unconfirmedRelics.add(relic);
 			}
 		}
 		
 		buffer.writeInt(maxRelicsOnConfirmationList);
-		buffer.writeInt(unconfirmedRelics.size());
-		for (int i = 0; i < unconfirmedRelics.size(); i++)
+		final int unconfirmedRelicsSize = unconfirmedRelics.size();
+		buffer.writeInt(unconfirmedRelicsSize); // Confirmation relics array size.
+		for (int i = 0; i < unconfirmedRelicsSize; i++)
 		{
 			final PlayerRelicData relic = unconfirmedRelics.get(i);
 			final RelicGrade grade = RelicData.getInstance().getRelic(relic.getRelicId()).getGrade();
 			final int maxAttempts = RelicData.getInstance().getReplaceAttempts(grade);
 			buffer.writeInt(i); // List position.
-			buffer.writeInt(relic.getRelicId());
-			buffer.writeInt(Math.max(0, maxAttempts - relic.getReplaceAttemptsUsed()));
-			buffer.writeInt(maxAttempts);
-			buffer.writeInt((int) ((relic.getRelicSummonTime() + defaultReplacementTime) / 1000));
+			buffer.writeInt(relic.getRelicId()); // Relic Id.
+			buffer.writeInt(Math.max(0, maxAttempts - relic.getReplaceAttemptsUsed())); // Exchange attempts remaining.
+			buffer.writeInt(maxAttempts); // Exchange attempts max (from XML).
+			buffer.writeInt((int) ((relic.getRelicSummonTime() + defaultReplacementTime) / 1000)); // Replacement Time.
 		}
 	}
 }

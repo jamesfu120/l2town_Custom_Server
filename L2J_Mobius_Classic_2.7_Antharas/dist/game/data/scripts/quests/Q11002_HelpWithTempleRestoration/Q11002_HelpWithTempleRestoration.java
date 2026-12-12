@@ -91,6 +91,11 @@ public class Q11002_HelpWithTempleRestoration extends Quest
 		{
 			case "30283-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

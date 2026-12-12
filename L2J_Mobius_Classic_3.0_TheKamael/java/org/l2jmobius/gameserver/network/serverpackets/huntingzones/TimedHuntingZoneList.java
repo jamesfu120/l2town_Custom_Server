@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of active timed hunting zones to the client.<br>
+ * It allows players to see which areas currently have active time-limited events.
  * @author Mobius
  */
 public class TimedHuntingZoneList extends ServerPacket
@@ -38,6 +40,11 @@ public class TimedHuntingZoneList extends ServerPacket
 	private final Player _player;
 	private final boolean _isInTimedHuntingZone;
 	
+	/**
+	 * Creates a new {@code TimedHuntingZoneList} packet for a specific player.<br>
+	 * This constructor initializes the player data and checks if they are currently in a timed hunting zone.
+	 * @param player The {@code Player} object to associate with this packet.
+	 */
 	public TimedHuntingZoneList(Player player)
 	{
 		_player = player;
@@ -56,19 +63,20 @@ public class TimedHuntingZoneList extends ServerPacket
 			buffer.writeInt(holder.getEntryItemId());
 			buffer.writeLong(holder.getEntryFee());
 			buffer.writeInt(holder.isWeekly()); // reset cycle
-			buffer.writeInt(holder.getZoneId());
+			final int zoneId = holder.getZoneId();
+			buffer.writeInt(zoneId);
 			buffer.writeInt(holder.getMinLevel());
 			buffer.writeInt(holder.getMaxLevel());
 			buffer.writeInt(holder.getInitialTime() / 1000); // remain time base
-			int remainingTime = _player.getTimedHuntingZoneRemainingTime(holder.getZoneId());
-			if ((remainingTime == 0) && ((_player.getTimedHuntingZoneInitialEntry(holder.getZoneId()) + holder.getResetDelay()) < currentTime))
+			int remainingTime = _player.getTimedHuntingZoneRemainingTime(zoneId);
+			if ((remainingTime == 0) && ((_player.getTimedHuntingZoneInitialEntry(zoneId) + holder.getResetDelay()) < currentTime))
 			{
 				remainingTime = holder.getInitialTime();
 			}
 			
 			buffer.writeInt(remainingTime / 1000); // remain time
 			buffer.writeInt(holder.getMaximumAddedTime() / 1000);
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + holder.getZoneId(), holder.getRemainRefillTime()));
+			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + zoneId, holder.getRemainRefillTime()));
 			buffer.writeInt(holder.getRefillTimeMax());
 			buffer.writeByte(!_isInTimedHuntingZone); // field activated
 		}

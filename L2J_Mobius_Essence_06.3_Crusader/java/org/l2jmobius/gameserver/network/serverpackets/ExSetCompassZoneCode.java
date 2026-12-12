@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to update the compass zone code for a client.<br>
+ * It ensures that the player's map orientation and navigation data are synchronized with the server.
  * @author Mobius
  */
 public class ExSetCompassZoneCode extends ServerPacket
@@ -39,6 +41,11 @@ public class ExSetCompassZoneCode extends ServerPacket
 	
 	private final int _zoneType;
 	
+	/**
+	 * Creates a new {@code ExSetCompassZoneCode} packet.<br>
+	 * This method sets the zone type for the compass.
+	 * @param value The integer code representing the specific zone type.
+	 */
 	public ExSetCompassZoneCode(int value)
 	{
 		_zoneType = value;

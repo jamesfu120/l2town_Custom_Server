@@ -40,17 +40,15 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.RelicsProbList;
 
 /**
+ * This packet is sent by the client to request a list of probabilities for relics.<br>
+ * It allows the server to provide data regarding relic drop rates or generation chances.
  * @author Mobius, Brado
  */
 public class RequestRelicsProbList extends ClientPacket
 {
 	// type value is relics ui section ( summon - 0, compound - 1, guaranteed compound - 3, confirmation replace - 2)
 	// private final int _type;
-	// key value
-	// summon section is coupon order from 1 to 10
-	// compound section is relic grade(no, d, c, b) from 1 to 4
-	// guaranteed compound is relic grade ( C, B ) 3, 4
-	// confirmation replace is relic id
+	// The key-value summon section represents coupon orders from 1 to 10, the compound section represents relic grades (N, D, C, B) from 1 to 4, and the guaranteed compound represents relic grades (C, B) for confirmations 3 and 4, where replacement is the relic ID.
 	// private final int _key;
 	
 	private static final int TYPE_COUPON = 4;
@@ -256,7 +254,6 @@ public class RequestRelicsProbList extends ClientPacket
 			}
 			default:
 			{
-				
 				break;
 			}
 		}

@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if the player is using a firecracker skill.<br>
+ * This condition validates specific requirements for firecracker-related abilities.
+ */
 public class OpUseFirecrackerSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for using firecracker skills.<br>
+	 * This constructor initializes the requirements using a {@code StatSet}.
+	 * @param params The set of statistics used to define the skill conditions.
+	 */
 	public OpUseFirecrackerSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates all requirements for using firecracker skills.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is being targeted.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

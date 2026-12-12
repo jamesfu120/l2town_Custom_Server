@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies a user that they have exceeded the allowed time limit in a hunting zone.<br>
+ * It is used to alert players who are staying in restricted areas for too long.
  * @author NasSeKa
  */
 public class TimeRestrictFieldUserAlarm extends ServerPacket
@@ -34,6 +36,12 @@ public class TimeRestrictFieldUserAlarm extends ServerPacket
 	private final Player _player;
 	private final int _zoneId;
 	
+	/**
+	 * Creates a new {@code TimeRestrictFieldUserAlarm} packet.<br>
+	 * This packet notifies a user about time restrictions in a specific zone.
+	 * @param player The {@code Player} who will receive the alarm.
+	 * @param zoneId The unique identifier for the hunting zone.
+	 */
 	public TimeRestrictFieldUserAlarm(Player player, int zoneId)
 	{
 		_player = player;

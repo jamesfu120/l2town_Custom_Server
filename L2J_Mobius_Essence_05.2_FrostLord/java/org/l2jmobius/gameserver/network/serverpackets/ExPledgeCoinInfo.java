@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information regarding the {@code PledgeCoin} to the client.<br>
+ * It is used to synchronize pledge coin data between the server and the player.
  * @author Mobius
  */
 public class ExPledgeCoinInfo extends ServerPacket
 {
 	private final long _count;
 	
+	/**
+	 * Creates a new {@code ExPledgeCoinInfo} packet for a specific player.<br>
+	 * This constructor retrieves the current honor coin count from the {@code Player}.
+	 * @param player The {@code Player} object used to fetch the coin count.
+	 */
 	public ExPledgeCoinInfo(Player player)
 	{
 		_count = player.getHonorCoins();

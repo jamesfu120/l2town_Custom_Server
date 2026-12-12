@@ -4,7 +4,7 @@
 		<set name="icon" val="icon.weapon_vesper_cutter_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="STEEL" />
@@ -24,7 +24,7 @@
 		<set name="icon" val="icon.weapon_vesper_shaper_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="DAGGER" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="STEEL" />
@@ -128,7 +128,7 @@
 		<set name="icon" val="icon.weapon_vesper_avenger_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="BLUNT" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="STEEL" />
@@ -168,7 +168,7 @@
 		<set name="icon" val="icon.weapon_vesper_caster_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="BLUNT" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="STEEL" />
@@ -275,7 +275,7 @@
 		<set name="icon" val="icon.weapon_vesper_pincer_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="RAPIER" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="STEEL" />
@@ -446,6 +446,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40632" level="1" /> <!-- Scroll: Boost Attack (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104022" name="Scroll: Boost Defense (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Def. +200. M. Def. +200. All received Critical Damage -50. Acquired XP/ SP +10%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -457,6 +460,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40633" level="1" /> <!-- Scroll: Boost Defense (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104023" name="XP Growth Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Acquired XP/ SP +30%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -468,6 +474,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40634" level="1" /> <!-- XP Growth Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104024" name="Life Control Tower's Scroll of Blessing (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Max HP/ MP +5%. Acquired XP/ SP +30%. Paralysis/ Silence/ Fear Resistance +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -479,6 +488,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40635" level="1" /> <!-- Life Control Tower's Scrolls of Blessing (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104025" name="Einhasad's Blessing Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Acquired XP +50%. Acquired SP +50%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. <font color=ff6666>(When used with Einhasad's Protection, Dandy's Home Run Ball, Dandy's Golden Ball, a more powerful effect is active.)</font> -->
@@ -490,6 +502,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40636" level="1" /> <!-- Einhasad's Blessing Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104026" name="XP Growth Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Acquired XP/ SP +30%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -501,6 +516,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40637" level="1" /> <!-- XP Growth Scroll - Event -->
+		</skills>
 	</item>
 	<item id="104027" name="Life Control Tower's Scroll of Blessing (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Max HP/ MP +5%. Acquired XP/ SP +30%. Paralysis/ Silence/ Fear Resistance +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -512,6 +530,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40638" level="1" /> <!-- Life Control Tower's Scroll of Blessing -->
+		</skills>
 	</item>
 	<item id="104028" name="Einhasad's Blessing Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Acquired XP +50%. Acquired SP +50%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. <font color=ff6666>(When used with Einhasad's Protection, Dandy's Home Run Ball, Dandy's Golden Ball, a more powerful effect is active.)</font> -->
@@ -523,6 +544,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40639" level="1" /> <!-- Einhasad's Blessing Scroll - Event -->
+		</skills>
 	</item>
 	<item id="104029" name="Not Available - Berserker's Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.bereserker_scroll_i00" />
@@ -533,6 +557,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40640" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104030" name="Cherry Blossom Petal (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Required for creating various items through the special craft. -->
@@ -847,6 +874,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40641" level="1" /> <!-- Guardian's Essence (High-grade) (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104051" name="Guardian's Essence (Mid-grade) (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- When used, applies the following effect. <Effect>. XP +1,000,000 for a summoned guardian. <font color=ff6666>Note!</font>. Can only be used when a guardian is summoned. The item will be deleted after the scheduled maintenance. -->
@@ -858,6 +888,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40642" level="1" /> <!-- Guardian's Essence (Mid-grade) (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104052" name="Guardian's Essence (Low-grade) (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- When used, applies the following effect. <Effect>. XP +10,000 for a summoned guardian. <font color=ff6666>Note!</font>. Can only be used when a guardian is summoned. The item will be deleted after the scheduled maintenance. -->
@@ -869,6 +902,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40643" level="1" /> <!-- Guardian's Essence (Low-grade) (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104053" name="Talisman of Aden Supply Pack" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1161,6 +1197,14 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="18024" level="31" /> <!-- Venir's Transcendent Talisman -->
+			<skill id="18024" level="32" type="ON_ENCHANT" type_value="1" /> <!-- +1 Venir's Transcendent Talisman -->
+			<skill id="18024" level="33" type="ON_ENCHANT" type_value="2" /> <!-- +2 Venir's Transcendent Talisman -->
+			<skill id="18024" level="34" type="ON_ENCHANT" type_value="3" /> <!-- +3 Venir's Transcendent Talisman -->
+			<skill id="18024" level="35" type="ON_ENCHANT" type_value="4" /> <!-- +4 Venir's Transcendent Talisman -->
+			<skill id="18024" level="36" type="ON_ENCHANT" type_value="5" /> <!-- +5 Venir's Transcendent Talisman -->
+		</skills>
 	</item>
 	<item id="104066" name="Package: Venir's Talisman Fragment (5000 pcs.) (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

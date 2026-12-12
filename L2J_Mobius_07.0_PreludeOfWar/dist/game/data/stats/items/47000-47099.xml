@@ -1016,6 +1016,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47047" name="Destroyed Gargoyle Fragment" type="EtcItem">
 		<!-- A Broken Gargoyle Fragment obtained after defeating the Hunter Gargoyle in the Outlaw Forest area. Take fragments to Paterson at the Town of Aden. -->
@@ -1026,6 +1027,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47048" name="Basilisk Scale" type="EtcItem">
 		<!-- A Basilisk Scale obtained after defeating the Tarlk Basilisk or Elder Tarlk Basilisk in the Outlaw Forest area. Take scales to Paterson at the Town of Aden. -->
@@ -1036,6 +1038,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47049" name="Mahum ID Tag" type="EtcItem">
 		<!-- ID Tag obtained after defeating the Mahum monsters in the Outlaw Forest area. Collect these and take them to Captain Mouen in the Town of Oren. -->
@@ -1046,6 +1049,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47050" name="Spore Pocket" type="EtcItem">
 		<!-- A pocket containing spores, obtained after defeating monsters in the Sea of Spores area. Take this to Paterson at the Town of Aden. -->
@@ -1056,6 +1060,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47051" name="Mark of the Plains Monsters" type="EtcItem">
 		<!-- Obtained after defeating monsters in the Forsaken Plains area. Take it to Head Blacksmith Flutter in the Town of Oren. -->
@@ -1066,6 +1071,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47052" name="Mark of the Plateau Monsters" type="EtcItem">
 		<!-- Obtained after defeating monsters in the Forsaken Plains area. Take it to Head Blacksmith Flutter in the Town of Oren. -->
@@ -1076,6 +1082,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47053" name="Slaughterer Mark" type="EtcItem">
 		<!-- A mark of proof obtained after defeating monsters in the Fields of Massacre. Collect and take it to Captain Mathias in the Town of Rune. -->
@@ -1086,6 +1093,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47054" name="Scroll of Escape - Arms of Timiniel" type="EtcItem">
 		<!-- Teleports to the Fairy Citizen in the Arms of Timiniel. -->
@@ -1097,6 +1105,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17945" level="2" /> <!-- Scroll of Escape: Arms of Timiniel -->
 		</skills>
@@ -1111,6 +1120,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17946" level="2" /> <!-- Scroll of Escape: Arms of Timiniel -->
 		</skills>
@@ -1125,6 +1135,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17991" level="1" /> <!-- Scroll of Escape: Harnak Underground Ruins -->
 		</skills>
@@ -1139,6 +1150,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17989" level="1" /> <!-- Scroll of Escape: Bloody Swampland -->
 		</skills>
@@ -1153,6 +1165,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17992" level="1" /> <!-- Scroll of Escape: Kartia's Labyrinth -->
 		</skills>
@@ -1167,6 +1180,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17997" level="1" /> <!-- Scroll of Escape: Isle of Souls -->
 		</skills>
@@ -1181,6 +1195,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17999" level="1" /> <!-- Scroll of Escape: Seal of Shilen -->
 		</skills>
@@ -1195,6 +1210,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18124" level="1" /> <!-- Scroll of Escape: Pagan Temple -->
 		</skills>
@@ -1209,6 +1225,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18000" level="1" /> <!-- Scroll of Escape: Cemetery -->
 		</skills>
@@ -1223,6 +1240,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18220" level="1" /> <!-- Scroll of Escape: Blazing Swamp -->
 		</skills>
@@ -1636,6 +1654,7 @@
 		<set name="weight" val="5" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47089" name="Anakim Soul Crystal" additionalName="Stage 1" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. -->
@@ -1644,6 +1663,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47090" name="Anakim Soul Crystal" additionalName="Stage 2" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. -->
@@ -1652,6 +1672,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47091" name="Anakim Soul Crystal" additionalName="Stage 3" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. -->
@@ -1660,6 +1681,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47092" name="Anakim Soul Crystal" additionalName="Stage 4" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. Combine it with a Lilith Soul Crystal Stage 4 to obtain a Seven Signs Soul Crystal Stage 4. -->
@@ -1668,6 +1690,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47093" name="Anakim Soul Crystal" additionalName="Stage 5" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. Combine it with a Lilith Soul Crystal Stage 5 to obtain a Seven Signs Soul Crystal Stage 5. -->
@@ -1676,6 +1699,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47094" name="Anakim Soul Crystal" additionalName="Stage 6" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. Combine it with a Lilith Soul Crystal Stage 6 to obtain a Seven Signs Soul Crystal Stage 6. -->
@@ -1684,6 +1708,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47095" name="Anakim Soul Crystal" additionalName="Stage 7" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. -->
@@ -1692,6 +1717,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47096" name="Anakim Soul Crystal" additionalName="Stage 8" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. -->
@@ -1700,6 +1726,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47097" name="Anakim Soul Crystal" additionalName="Stage 9" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. Can be upgraded to the next stage by compounding with a monster's soul. If upgrade is successful, the power of the soul sealed into the Soul Crystal becomes stronger. -->
@@ -1708,6 +1735,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47098" name="Anakim Soul Crystal" additionalName="Stage 10" type="EtcItem">
 		<!-- A special Soul Crystal with Anakim's Soul. Can assign the soul crystal enhancement ability to weapons. -->
@@ -1716,6 +1744,7 @@
 		<set name="weight" val="20" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47099" name="Crystal with Lilith's Energy" type="EtcItem">
 		<!-- A crystal with Lilith's Energy. When compounded with the Shining Soul of Monster Spirit, the crystal absorbs the monster's soul and becomes Lilith's Soul Crystal, which releases the seal of power and is able to assign special abilities to weapons. -->
@@ -1723,5 +1752,6 @@
 		<set name="weight" val="5" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

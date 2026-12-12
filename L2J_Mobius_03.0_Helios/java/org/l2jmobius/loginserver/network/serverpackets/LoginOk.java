@@ -25,14 +25,8 @@ import org.l2jmobius.loginserver.controller.SessionKey;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * LoginOk packet sent after successful authentication.<br>
- * Serializes the LoginOk pair along with protocol-reserved values.
- * <ul>
- * <li>Opcode 0x03.</li>
- * <li>Writes two LoginOk integers.</li>
- * <li>Fills reserved fields and a 16-byte block.</li>
- * </ul>
- * author Mobius, BazookaRpm
+ * This packet is sent to the client after a successful authentication.<br>
+ * It serializes two {@code LoginOk} integers and fills the protocol-reserved fields.
  */
 public class LoginOk extends LoginServerPacket
 {
@@ -48,8 +42,9 @@ public class LoginOk extends LoginServerPacket
 	private final int _loginOkPart2;
 	
 	/**
-	 * Constructs the packet with the LoginOk pair.
-	 * @param sessionKey
+	 * Creates a new {@code LoginOk} packet.<br>
+	 * This constructor extracts the required IDs from the provided {@code SessionKey}.
+	 * @param sessionKey The {@code SessionKey} containing the login identifiers.
 	 */
 	public LoginOk(SessionKey sessionKey)
 	{
@@ -57,11 +52,6 @@ public class LoginOk extends LoginServerPacket
 		_loginOkPart2 = sessionKey.getLoginOkID2();
 	}
 	
-	/**
-	 * Writes the LoginOk packet to the client buffer.
-	 * @param client
-	 * @param buffer
-	 */
 	@Override
 	protected void writeImpl(LoginClient client, WriteBuffer buffer)
 	{

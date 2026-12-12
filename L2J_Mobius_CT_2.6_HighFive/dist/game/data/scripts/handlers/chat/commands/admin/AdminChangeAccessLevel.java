@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
- * Change access level command handler.
+ * Handles the admin command to change a user's access level.<br>
+ * This class updates the {@code AccessLevel} for specific accounts in the database.
  */
 public class AdminChangeAccessLevel implements IAdminCommandHandler
 {
@@ -45,6 +46,13 @@ public class AdminChangeAccessLevel implements IAdminCommandHandler
 		"admin_changelvl"
 	};
 	
+	/**
+	 * Processes the command to change a player's access level.<br>
+	 * It supports targeting a selected object or a specific name.
+	 * @param command The full command string provided by the user.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -107,6 +115,11 @@ public class AdminChangeAccessLevel implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of commands associated with this handler.<br>
+	 * This method returns the {@code ADMIN_COMMANDS} array.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
@@ -114,9 +127,12 @@ public class AdminChangeAccessLevel implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param activeChar the active GM
-	 * @param player the online target
-	 * @param lvl the access level
+	 * Updates the access level of a player in real-time.<br>
+	 * This method handles both valid level assignments and banning.<br>
+	 * It sends confirmation messages to both the administrator and the target player.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param player The {@code Player} whose access level will be modified.
+	 * @param lvl The new access level or a negative value to ban the player.
 	 */
 	private void onlineChange(Player activeChar, Player player, int lvl)
 	{
@@ -126,8 +142,10 @@ public class AdminChangeAccessLevel implements IAdminCommandHandler
 			{
 				final AccessLevel acccessLevel = AdminData.getInstance().getAccessLevel(lvl);
 				player.setAccessLevel(lvl);
-				player.sendMessage("Your access level has been changed to " + acccessLevel.getName() + " (" + acccessLevel.getLevel() + ").");
-				activeChar.sendMessage(player.getName() + "'s access level has been changed to " + acccessLevel.getName() + " (" + acccessLevel.getLevel() + ").");
+				final String accessLevelName = acccessLevel.getName();
+				final int accessLevelValue = acccessLevel.getLevel();
+				player.sendMessage("Your access level has been changed to " + accessLevelName + " (" + accessLevelValue + ").");
+				activeChar.sendMessage(player.getName() + "'s access level has been changed to " + accessLevelName + " (" + accessLevelValue + ").");
 			}
 			else
 			{

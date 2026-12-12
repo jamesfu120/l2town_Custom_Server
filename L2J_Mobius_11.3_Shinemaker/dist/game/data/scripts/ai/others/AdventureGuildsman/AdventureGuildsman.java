@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowQuestInfo;
 
 /**
- * Adventure Guildsman AI.
+ * This class defines the artificial intelligence for the {@code AdventureGuildsman} NPC.<br>
+ * It handles the behavior and logic for this specific entity within the game world.
  * @author ChaosPaladin
  */
 public class AdventureGuildsman extends Script
@@ -123,6 +124,11 @@ public class AdventureGuildsman extends Script
 	// @formatter:on
 	private static final String USED_PC_LOTTERY_TICKET = "USED_PC_LOTTERY_TICKET";
 	
+	/**
+	 * Private constructor for the {@code AdventureGuildsman} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs.<br>
+	 * It registers the required data into the script system.
+	 */
 	private AdventureGuildsman()
 	{
 		addStartNpc(ADVENTURE_GUILDSMAN);
@@ -130,6 +136,14 @@ public class AdventureGuildsman extends Script
 		addFirstTalkId(ADVENTURE_GUILDSMAN);
 	}
 	
+	/**
+	 * Handles specific events for the {@code AdventureGuildsman} script.<br>
+	 * It returns HTML content based on the event name or sends a quest info packet.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -411,11 +425,12 @@ public class AdventureGuildsman extends Script
 		
 		if (event.startsWith("melody"))
 		{
-			if (player.getPcCafePoints() >= 20)
+			final int pcCafePoints = player.getPcCafePoints();
+			if (pcCafePoints >= 20)
 			{
 				npc.setTarget(player);
 				npc.doCast(MELODY.getSkill());
-				player.setPcCafePoints(player.getPcCafePoints() - 20);
+				player.setPcCafePoints(pcCafePoints - 20);
 				htmltext = "pccafe_buff_1001.htm";
 			}
 			else
@@ -427,6 +442,16 @@ public class AdventureGuildsman extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Applies a series of buffs to the {@code Player}.<br>
+	 * It triggers multiple skills from predefined groups.<br>
+	 * It also applies the specific {@code Skill} provided as an argument.<br>
+	 * Finally, it deducts 200 points from the player's PC Cafe points.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param player The {@code Player} receiving the buffs.
+	 * @param skill The specific {@code Skill} to be applied last.
+	 * @return Always returns {@code null}.
+	 */
 	private String applyBuffs(Npc npc, Player player, Skill skill)
 	{
 		SkillCaster.triggerCast(npc, player, MELODY.getSkill());
@@ -436,6 +461,14 @@ public class AdventureGuildsman extends Script
 		return null;
 	}
 	
+	/**
+	 * Applies a group of skills to the {@code Player}.<br>
+	 * This method triggers all skills defined in the {@code GROUP_MELODY} collection.<br>
+	 * It also deducts 120 points from the player's {@code PcCafePoints}.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param player The {@code Player} receiving the buffs.
+	 * @return Always returns {@code null}.
+	 */
 	private String applyBuffsGroup(Npc npc, Player player)
 	{
 		SkillCaster.triggerCast(npc, player, MELODY.getSkill());
@@ -443,28 +476,50 @@ public class AdventureGuildsman extends Script
 		return null;
 	}
 	
+	/**
+	 * Processes a trade between the player and the NPC.<br>
+	 * It checks if the player has enough points to continue.<br>
+	 * If successful, it removes an item and adds points to the player's balance.
+	 * @param player The {@code Player} performing the trade.
+	 * @param itemId The unique ID of the item to be traded.
+	 * @param points The amount of points to add to the player.
+	 * @return A string representing the HTML file to display to the player.
+	 */
 	private String tradeItem(Player player, int itemId, int points)
 	{
-		if (player.getPcCafePoints() >= 200000)
+		final int pcCafePoints = player.getPcCafePoints();
+		if (pcCafePoints >= 200000)
 		{
 			return "pccafe_help_lottery_fail2.htm";
 		}
 		
 		if (takeItems(player, itemId, 1))
 		{
-			player.setPcCafePoints(player.getPcCafePoints() + points);
+			player.setPcCafePoints(pcCafePoints + points);
 			return "pccafe_help_lottery003.htm";
 		}
 		
 		return "pccafe_help_lottery_fail.htm";
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an NPC.<br>
+	 * It determines which dialogue file to display based on the NPC ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return player.getLevel() < 40 ? "adventurer_agent_town_77001.htm" : "adventurer_agent_town_77001e.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code AdventureGuildsman} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new AdventureGuildsman();

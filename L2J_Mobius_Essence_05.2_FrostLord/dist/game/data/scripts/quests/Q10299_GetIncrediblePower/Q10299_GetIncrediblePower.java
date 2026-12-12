@@ -116,6 +116,11 @@ public class Q10299_GetIncrediblePower extends Quest
 			}
 			case "30857-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = "30857-04.htm";
 				break;

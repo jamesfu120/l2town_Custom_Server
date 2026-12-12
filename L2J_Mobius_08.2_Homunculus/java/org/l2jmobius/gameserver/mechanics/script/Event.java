@@ -23,7 +23,7 @@ package org.l2jmobius.gameserver.mechanics.script;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Abstract event class.
+ * Abstract base class for all script-based events.
  * @author JIV, Mobius
  */
 public abstract class Event extends Script

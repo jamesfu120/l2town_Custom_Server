@@ -28,14 +28,7 @@ import java.util.Set;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 
 /**
- * <p>
- * This enum defines all the classes that a player can choose in the game. Each class has a unique ID, a flag indicating if it is a mage class, a flag indicating if it is a summoner class, a race associated with it and a parent class from which it is derived.
- * </p>
- * <p>
- * The class hierarchy is structured such that each class can have a parent class, forming a tree-like structure.<br>
- * This allows for class progression and specialization as players advance in the game.
- * </p>
- * It also utility methods to retrieve information, check relationships and determine possible class transfers.
+ * Defines all player classes, each carrying its id, race, mage/summoner flags and parent to form the progression hierarchy.
  */
 public enum PlayerClass
 {
@@ -261,11 +254,11 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Constructs a new PlayerClass instance.
-	 * @param id the class ID.
-	 * @param isMage {@code true} if the class is a mage class.
-	 * @param race the race associated with the class.
-	 * @param parent the parent PlayerClass, or {@code null} if this is a root class.
+	 * Constructs a non-summoner player class and registers it under its parent when present.
+	 * @param id The player class id.
+	 * @param isMage {@code true} if a mage class.
+	 * @param race The associated {@code Race}.
+	 * @param parent The parent {@code PlayerClass}, or {@code null}.
 	 */
 	private PlayerClass(int id, boolean isMage, Race race, PlayerClass parent)
 	{
@@ -282,12 +275,12 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Constructs a new PlayerClass instance with summoner flag.
-	 * @param id the class ID.
-	 * @param isMage {@code true} if the class is a mage class.
-	 * @param isSummoner {@code true} if the class is a summoner class.
-	 * @param race the race associated with the class.
-	 * @param parent the parent PlayerClass, or {@code null} if this is a root class.
+	 * Constructs a player class with an explicit summoner flag and registers it under its parent when present.
+	 * @param id The player class id.
+	 * @param isMage {@code true} if a mage class.
+	 * @param isSummoner {@code true} if a summoner class.
+	 * @param race The associated {@code Race}.
+	 * @param parent The parent {@code PlayerClass}, or {@code null}.
 	 */
 	private PlayerClass(int id, boolean isMage, boolean isSummoner, Race race, PlayerClass parent)
 	{
@@ -304,9 +297,9 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Retrieves the PlayerClass instance by its ID.
-	 * @param id the ID of the class to retrieve.
-	 * @return the PlayerClass instance corresponding to the given ID, or {@code null} if not found.
+	 * Retrieves the player class registered for the given id.
+	 * @param id The player class id.
+	 * @return The matching {@code PlayerClass}, or {@code null} if none.
 	 */
 	public static PlayerClass getPlayerClass(int id)
 	{
@@ -314,8 +307,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Gets the ID of the class.
-	 * @return the ID of the class.
+	 * Retrieves the player class id.
+	 * @return The id as an {@code int}.
 	 */
 	public int getId()
 	{
@@ -323,8 +316,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Checks if the class is a mage class.
-	 * @return {@code true} if the class is a mage class.
+	 * Indicates whether this is a mage class.
+	 * @return {@code true} if a mage, {@code false} otherwise.
 	 */
 	public boolean isMage()
 	{
@@ -332,8 +325,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Checks if the class is a summoner class.
-	 * @return {@code true} if the class is a summoner class.
+	 * Indicates whether this is a summoner class.
+	 * @return {@code true} if a summoner, {@code false} otherwise.
 	 */
 	public boolean isSummoner()
 	{
@@ -341,8 +334,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Gets the race associated with the class.
-	 * @return the Race object of the class.
+	 * Retrieves the race of this class.
+	 * @return The {@code Race} of the class.
 	 */
 	public Race getRace()
 	{
@@ -350,9 +343,9 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Checks if this class is a child of the specified class.
-	 * @param id the parent PlayerClass to check.
-	 * @return {@code true} if this class is a child of the specified class.
+	 * Determines whether the given class is an ancestor of this class by walking up the hierarchy.
+	 * @param id The {@code PlayerClass} to check against.
+	 * @return {@code true} if this class descends from the given class, {@code false} otherwise.
 	 */
 	public boolean childOf(PlayerClass id)
 	{
@@ -370,9 +363,9 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Checks if this class is equal to or a child of the specified class.
-	 * @param playerClass the PlayerClass to check.
-	 * @return {@code true} if this class is equal to or a child of the specified class.
+	 * Determines whether this class equals the given class or descends from it.
+	 * @param playerClass The {@code PlayerClass} to compare against.
+	 * @return {@code true} if equal or a descendant, {@code false} otherwise.
 	 */
 	public boolean equalsOrChildOf(PlayerClass playerClass)
 	{
@@ -380,8 +373,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Gets the level of this class in the class hierarchy.
-	 * @return the child level of this PlayerClass (0=root, 1=first class, etc.).
+	 * Calculates the depth of this class within the hierarchy.
+	 * @return The level as an {@code int}, {@code 0} for a root class.
 	 */
 	public int level()
 	{
@@ -394,8 +387,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Gets the parent class of this class.
-	 * @return the parent PlayerClass, or {@code null} if this is a root class.
+	 * Retrieves the parent of this class.
+	 * @return The parent {@code PlayerClass}, or {@code null} if a root.
 	 */
 	public PlayerClass getParent()
 	{
@@ -403,8 +396,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Gets the root class of this class.
-	 * @return the root PlayerClass of this class.
+	 * Retrieves the root class by following parents until one without a parent is reached.
+	 * @return The root {@code PlayerClass}.
 	 */
 	public PlayerClass getRootClass()
 	{
@@ -417,8 +410,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Gets the set of possible class transfers for this class.
-	 * @return a set of PlayerClass instances representing possible class transfers.
+	 * Retrieves the classes a player may advance to from this class.
+	 * @return A {@code Set} of next {@code PlayerClass} values.
 	 */
 	public Set<PlayerClass> getNextClasses()
 	{
@@ -426,8 +419,8 @@ public enum PlayerClass
 	}
 	
 	/**
-	 * Adds a class to the list of possible class transfers for this class.
-	 * @param playerClass the PlayerClass to add.
+	 * Adds a class to the set of available next classes.
+	 * @param playerClass The {@code PlayerClass} to add.
 	 */
 	private void addNextClass(PlayerClass playerClass)
 	{

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00182_NewRecruits;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * New Recruits (182)
- * @author Gnacik
+ * @author Gnacik, Mobius
  * @version 2010-10-15 Based on official server Naia
  */
 public class Q00182_NewRecruits extends Quest
@@ -33,6 +37,10 @@ public class Q00182_NewRecruits extends Quest
 	// NPCs
 	private static final int KEKROPUS = 32138;
 	private static final int MENACING_MACHINE = 32258;
+	
+	// Rewards
+	private static final int RED_CRESCENT_EARRING = 10122;
+	private static final int RING_OF_DEVOTION = 10124;
 	
 	public Q00182_NewRecruits()
 	{
@@ -44,35 +52,43 @@ public class Q00182_NewRecruits extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		if (npc.getId() == KEKROPUS)
 		{
-			if (event.equalsIgnoreCase("32138-03.html"))
+			if (event.equals("kekrops_q0182_06.html"))
 			{
 				qs.startQuest();
+				return event;
 			}
-		}
-		else if (npc.getId() == MENACING_MACHINE)
-		{
-			if (event.equalsIgnoreCase("32258-04.html"))
-			{
-				giveItems(player, 847, 2);
-				qs.exitQuest(false, true);
-			}
-			else if (event.equalsIgnoreCase("32258-05.html"))
-			{
-				giveItems(player, 890, 2);
-				qs.exitQuest(false, true);
-			}
+			
+			return null;
 		}
 		
-		return htmltext;
+		if ((npc.getId() != MENACING_MACHINE) || !qs.isCond(1))
+		{
+			return null;
+		}
+		
+		if (event.equals("mother_nornil_q0182_04.html"))
+		{
+			giveItems(player, RED_CRESCENT_EARRING, 2);
+			qs.exitQuest(false, true);
+			return event;
+		}
+		
+		if (event.equals("mother_nornil_q0182_05.html"))
+		{
+			giveItems(player, RING_OF_DEVOTION, 2);
+			qs.exitQuest(false, true);
+			return event;
+		}
+		
+		return null;
 	}
 	
 	@Override
@@ -91,15 +107,15 @@ public class Q00182_NewRecruits extends Quest
 					final int level = player.getLevel();
 					if (player.getRace() == Race.KAMAEL)
 					{
-						htmltext = "32138-00.html";
+						htmltext = "kekrops_q0182_03.html";
 					}
 					else if ((level >= 17) && (level <= 21) && (player.getPlayerClass().level() == 0))
 					{
-						htmltext = "32138-01.htm";
+						htmltext = "kekrops_q0182_01.htm";
 					}
 					else
 					{
-						htmltext = "32138-00b.html";
+						htmltext = "kekrops_q0182_02a.html";
 					}
 					break;
 				}
@@ -107,7 +123,7 @@ public class Q00182_NewRecruits extends Quest
 				{
 					if (qs.isCond(1))
 					{
-						htmltext = "32138-04.html";
+						htmltext = "kekrops_q0182_05.html";
 					}
 					break;
 				}
@@ -120,7 +136,7 @@ public class Q00182_NewRecruits extends Quest
 		}
 		else if ((npcId == MENACING_MACHINE) && qs.isStarted())
 		{
-			htmltext = "32258-01.html";
+			htmltext = "mother_nornil_q0182_01.html";
 		}
 		
 		return htmltext;

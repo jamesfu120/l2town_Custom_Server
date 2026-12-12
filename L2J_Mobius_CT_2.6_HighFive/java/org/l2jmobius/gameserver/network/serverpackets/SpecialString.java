@@ -24,6 +24,11 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * Represents a special string packet sent from the server to the client.<br>
+ * This class is used for handling specific text data that requires unique processing.<br>
+ * It extends {@code ServerPacket} to facilitate network communication.
+ */
 public class SpecialString extends ServerPacket
 {
 	private final int _strId;
@@ -34,6 +39,17 @@ public class SpecialString extends ServerPacket
 	private final boolean _isDraw;
 	private final String _text;
 	
+	/**
+	 * Creates a new {@code SpecialString} packet.<br>
+	 * This constructor initializes all properties for displaying special text on the client.
+	 * @param strId The unique identifier for the string.
+	 * @param isDraw Determines if the string should be drawn.
+	 * @param fontSize The size of the font to use.
+	 * @param x The horizontal position on the screen.
+	 * @param y The vertical position on the screen.
+	 * @param color The color value for the text.
+	 * @param text The actual string content to display.
+	 */
 	public SpecialString(int strId, boolean isDraw, int fontSize, int x, int y, int color, String text)
 	{
 		_strId = strId;

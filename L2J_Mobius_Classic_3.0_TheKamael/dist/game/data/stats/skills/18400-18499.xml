@@ -39,7 +39,8 @@
 		<effectPoint>204</effectPoint>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 	</skill>
 	<skill id="18451" toLevel="2" name="11th Anniversary Buff">
 		<!-- Level 1: Acquired XP/ SP +50%. Receive a 5th Anniversary Coins once the buff ends. <Warning> You cannot receive the item if your character dies when receiving or if there is no empty slot in your Inventory. -->

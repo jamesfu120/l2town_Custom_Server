@@ -6,7 +6,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="33571" hpRegen="11" mp="26409" mpRegen="10" />
 			<attack physical="793" magical="738" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="520" magical="367" />
+			<defence physical="520" magical="367" evasion="-18" />
 			<speed>
 				<walk ground="70" />
 				<run ground="190" />

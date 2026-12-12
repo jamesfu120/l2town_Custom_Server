@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Collector's Dream (261)
+ */
 public class Q00261_CollectorsDream extends Quest
 {
 	// Items
@@ -51,7 +54,7 @@ public class Q00261_CollectorsDream extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30222-03.htm"))
+		if (event.equals("30222-03.htm") && st.isCreated() && (player.getLevel() >= 15))
 		{
 			st.startQuest();
 		}

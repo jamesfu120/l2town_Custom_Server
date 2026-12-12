@@ -41,8 +41,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.config.FeatureConfig;
 import org.l2jmobius.gameserver.config.OlympiadConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.World;
@@ -65,7 +65,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Hero entity.
+ * Represents a {@code Hero} entity within the Olympiad mechanics.<br>
+ * This class handles the data and behavior for heroes used during events.
  * @author godson, JankisLT
  */
 public class Hero
@@ -103,6 +104,11 @@ public class Hero
 	public static final int ACTION_HERO_GAINED = 2;
 	public static final int ACTION_CASTLE_TAKEN = 3;
 	
+	/**
+	 * Initializes the {@code Hero} object.<br>
+	 * This constructor checks if olympiad features are enabled in the configuration.<br>
+	 * If enabled, it calls the internal {@code init()} method to load data.
+	 */
 	protected Hero()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -111,6 +117,11 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Initializes the hero system by clearing existing data.<br>
+	 * Loads hero information from the database into memory.<br>
+	 * Populates the {@code HEROES} and {@code COMPLETE_HEROES} maps.
+	 */
 	private void init()
 	{
 		HEROES.clear();
@@ -167,6 +178,15 @@ public class Hero
 		LOGGER.info("Hero System: Loaded " + COMPLETE_HEROS.size() + " all time Heroes.");
 	}
 	
+	/**
+	 * Updates the {@code StatSet} with clan and ally information from the database.<br>
+	 * It uses the provided {@code PreparedStatement} to fetch data for a specific character.<br>
+	 * The results are mapped to the hero's crest and name fields.
+	 * @param ps The {@code PreparedStatement} used to execute the query.
+	 * @param charId The unique identifier of the character.
+	 * @param hero The {@code StatSet} object where the data will be stored.
+	 * @throws SQLException If a database access error occurs.
+	 */
 	private void processHeros(PreparedStatement ps, int charId, StatSet hero) throws SQLException
 	{
 		ps.setInt(1, charId);
@@ -201,6 +221,12 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Converts a raw millisecond value into a formatted time string.<br>
+	 * The result follows the {@code mm:ss} format.
+	 * @param fightTimeValue The duration of the fight in milliseconds.
+	 * @return A formatted string representing minutes and seconds.
+	 */
 	private String calcFightTime(long fightTimeValue)
 	{
 		final String format = String.format("%%0%dd", 2);
@@ -209,8 +235,10 @@ public class Hero
 	}
 	
 	/**
-	 * Restore hero message from Db.
-	 * @param charId
+	 * Loads the custom message for a specific hero from the database.<br>
+	 * The retrieved message is stored in the {@code HERO_MESSAGE} map using the provided character ID.<br>
+	 * If an error occurs during the database query, a warning is logged.
+	 * @param charId The unique identifier of the character to load the message for.
 	 */
 	public void loadMessage(int charId)
 	{
@@ -232,6 +260,12 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Loads the hero diary entries from the database for a specific character.<br>
+	 * It retrieves all actions performed by the hero and stores them in a list.<br>
+	 * The data is then cached in the {@code HERO_DIARY} map.
+	 * @param charId The unique identifier of the character to load.
+	 */
 	public void loadDiary(int charId)
 	{
 		final List<StatSet> diary = new ArrayList<>();
@@ -278,7 +312,7 @@ public class Hero
 			
 			HERO_DIARY.put(charId, diary);
 			
-			LOGGER.info("Hero System: Loaded " + diaryentries + " diary entries for Hero: " + CharInfoTable.getInstance().getNameById(charId));
+			LOGGER.info("Hero System: Loaded " + diaryentries + " diary entries for Hero: " + PlayerInfoTable.getInstance().getNameById(charId));
 		}
 		catch (SQLException e)
 		{
@@ -286,6 +320,13 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Loads the fight history for a specific character from the database.<br>
+	 * This method retrieves all matches involving the given {@code charId}.<br>
+	 * It calculates total victories, losses, and draws for the hero.<br>
+	 * The results are stored in the {@code HERO_COUNTS} and {@code HERO_FIGHTS} maps.
+	 * @param charId The unique identifier of the character to load.
+	 */
 	public void loadFights(int charId)
 	{
 		final List<StatSet> fights = new ArrayList<>();
@@ -330,7 +371,7 @@ public class Hero
 					classed = rset.getInt("classed");
 					if (charId == charOneId)
 					{
-						final String name = CharInfoTable.getInstance().getNameById(charTwoId);
+						final String name = PlayerInfoTable.getInstance().getNameById(charTwoId);
 						final String cls = ClassListData.getInstance().getClass(charTwoClass).getClassName();
 						if ((name != null) && (cls != null))
 						{
@@ -341,20 +382,26 @@ public class Hero
 							final String date = FIGHT_DATE_FORMAT.format(Instant.ofEpochMilli(start).atZone(ZoneId.systemDefault()));
 							fight.set("start", date);
 							fight.set("classed", classed);
-							if (winner == 1)
+							switch (winner)
 							{
-								fight.set("result", "<font color=\"00ff00\">victory</font>");
-								victories++;
-							}
-							else if (winner == 2)
-							{
-								fight.set("result", "<font color=\"ff0000\">loss</font>");
-								losses++;
-							}
-							else if (winner == 0)
-							{
-								fight.set("result", "<font color=\"ffff00\">draw</font>");
-								draws++;
+								case 1:
+								{
+									fight.set("result", "<font color=\"00ff00\">victory</font>");
+									victories++;
+									break;
+								}
+								case 2:
+								{
+									fight.set("result", "<font color=\"ff0000\">loss</font>");
+									losses++;
+									break;
+								}
+								case 0:
+								{
+									fight.set("result", "<font color=\"ffff00\">draw</font>");
+									draws++;
+									break;
+								}
 							}
 							
 							fights.add(fight);
@@ -363,7 +410,7 @@ public class Hero
 					}
 					else if (charId == charTwoId)
 					{
-						final String name = CharInfoTable.getInstance().getNameById(charOneId);
+						final String name = PlayerInfoTable.getInstance().getNameById(charOneId);
 						final String cls = ClassListData.getInstance().getClass(charOneClass).getClassName();
 						if ((name != null) && (cls != null))
 						{
@@ -374,20 +421,26 @@ public class Hero
 							final String date = FIGHT_DATE_FORMAT.format(Instant.ofEpochMilli(start).atZone(ZoneId.systemDefault()));
 							fight.set("start", date);
 							fight.set("classed", classed);
-							if (winner == 1)
+							switch (winner)
 							{
-								fight.set("result", "<font color=\"ff0000\">loss</font>");
-								losses++;
-							}
-							else if (winner == 2)
-							{
-								fight.set("result", "<font color=\"00ff00\">victory</font>");
-								victories++;
-							}
-							else if (winner == 0)
-							{
-								fight.set("result", "<font color=\"ffff00\">draw</font>");
-								draws++;
+								case 1:
+								{
+									fight.set("result", "<font color=\"ff0000\">loss</font>");
+									losses++;
+									break;
+								}
+								case 2:
+								{
+									fight.set("result", "<font color=\"00ff00\">victory</font>");
+									victories++;
+									break;
+								}
+								case 0:
+								{
+									fight.set("result", "<font color=\"ffff00\">draw</font>");
+									draws++;
+									break;
+								}
 							}
 							
 							fights.add(fight);
@@ -403,7 +456,7 @@ public class Hero
 			HERO_COUNTS.put(charId, heroCountData);
 			HERO_FIGHTS.put(charId, fights);
 			
-			LOGGER.info("Hero System: Loaded " + numberOfFights + " fights for Hero: " + CharInfoTable.getInstance().getNameById(charId));
+			LOGGER.info("Hero System: Loaded " + numberOfFights + " fights for Hero: " + PlayerInfoTable.getInstance().getNameById(charId));
 		}
 		catch (SQLException e)
 		{
@@ -411,16 +464,33 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Retrieves the collection of heroes. <br>
+	 * This method returns a map where the key is the character ID and the value is the {@code StatSet}.
+	 * @return A {@code Map} containing all hero data.
+	 */
 	public Map<Integer, StatSet> getHeroes()
 	{
 		return HEROES;
 	}
 	
+	/**
+	 * Retrieves the collection of completed heroes.<br>
+	 * This method returns a map containing all hero data that has been finished.
+	 * @return A {@code Map<Integer, StatSet>} where the key is the character ID and the value is the {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getCompleteHeroes()
 	{
 		return COMPLETE_HEROS;
 	}
 	
+	/**
+	 * Finds a hero based on their specific class ID.<br>
+	 * It searches through the internal list of heroes.<br>
+	 * Returns the unique identifier for the matching hero.
+	 * @param classid The {@code int} value representing the class to search for.
+	 * @return The {@code int} ID of the found hero, or 0 if no match is found.
+	 */
 	public int getHeroByClass(int classid)
 	{
 		for (Entry<Integer, StatSet> e : HEROES.entrySet())
@@ -434,6 +504,10 @@ public class Hero
 		return 0;
 	}
 	
+	/**
+	 * Clears all internal data structures for heroes.<br>
+	 * This method empties the {@code HERO_DIARY}, {@code HERO_FIGHTS}, {@code HERO_COUNTS}, and {@code HERO_MESSAGE} maps.
+	 */
 	public void resetData()
 	{
 		HERO_DIARY.clear();
@@ -442,6 +516,15 @@ public class Hero
 		HERO_MESSAGE.clear();
 	}
 	
+	/**
+	 * Displays the hero diary to a specific player.<br>
+	 * It retrieves the diary entries for a character and formats them into an HTML message.<br>
+	 * The method handles pagination and replaces placeholders with actual data like dates and actions.
+	 * @param player The {@code Player} who will receive the diary message.
+	 * @param heroclass The class ID of the hero.
+	 * @param charid The unique character ID for the hero.
+	 * @param page The specific page number to display.
+	 */
 	public void showHeroDiary(Player player, int heroclass, int charid, int page)
 	{
 		final int perpage = 10;
@@ -454,7 +537,7 @@ public class Hero
 			if ((htmContent != null) && (heroMessage != null))
 			{
 				diaryReply.setHtml(htmContent);
-				diaryReply.replace("%heroname%", CharInfoTable.getInstance().getNameById(charid));
+				diaryReply.replace("%heroname%", PlayerInfoTable.getInstance().getNameById(charid));
 				// Typed by the hero and shown to others: tags and links went into the page as written.
 				diaryReply.replace("%message%", heroMessage.replaceAll("<.*?>", "").replace("<", "&lt;").replace(">", "&gt;"));
 				diaryReply.disableValidation();
@@ -468,7 +551,8 @@ public class Hero
 					final StringBuilder fList = new StringBuilder(500);
 					int counter = 0;
 					int breakat = 0;
-					for (int i = (page - 1) * perpage; i < list.size(); i++)
+					final int listSize = list.size();
+					for (int i = (page - 1) * perpage; i < listSize; i++)
 					{
 						breakat = i;
 						final StatSet diaryEntry = list.get(i);
@@ -493,7 +577,7 @@ public class Hero
 						}
 					}
 					
-					if (breakat < (list.size() - 1))
+					if (breakat < (listSize - 1))
 					{
 						diaryReply.replace("%buttprev%", "<button value=\"Prev\" action=\"bypass _diary?class=" + heroclass + "&page=" + (page + 1) + "\" width=60 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">");
 					}
@@ -525,6 +609,15 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Displays the hero fight history to a specific player.<br>
+	 * It retrieves records from the database and formats them into an HTML message.<br>
+	 * The method handles pagination for long lists of fights.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param heroclass The ID of the hero class to filter by.
+	 * @param charid The unique identifier of the character whose history is being viewed.
+	 * @param page The specific page number to display.
+	 */
 	public void showHeroFights(Player player, int heroclass, int charid, int page)
 	{
 		final int perpage = 20;
@@ -540,7 +633,8 @@ public class Hero
 			if (htmContent != null)
 			{
 				fightReply.setHtml(htmContent);
-				fightReply.replace("%heroname%", CharInfoTable.getInstance().getNameById(charid));
+				fightReply.replace("%heroname%", PlayerInfoTable.getInstance().getNameById(charid));
+				final int heroFightSize = heroFights.size();
 				if (!heroFights.isEmpty())
 				{
 					final StatSet heroCount = HERO_COUNTS.get(charid);
@@ -555,7 +649,7 @@ public class Hero
 					final StringBuilder fList = new StringBuilder(500);
 					int counter = 0;
 					int breakat = 0;
-					for (int i = (page - 1) * perpage; i < heroFights.size(); i++)
+					for (int i = (page - 1) * perpage; i < heroFightSize; i++)
 					{
 						breakat = i;
 						final StatSet fight = heroFights.get(i);
@@ -580,7 +674,7 @@ public class Hero
 						}
 					}
 					
-					if (breakat < (heroFights.size() - 1))
+					if (breakat < (heroFightSize - 1))
 					{
 						fightReply.replace("%buttprev%", "<button value=\"Prev\" action=\"bypass _match?class=" + heroclass + "&page=" + (page + 1) + "\" width=60 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">");
 					}
@@ -615,6 +709,12 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Updates the hero data for all players in the world.<br>
+	 * This method clears existing heroes and removes associated items from inventories.<br>
+	 * It then populates the {@code HEROES} map with the provided new hero statistics.
+	 * @param newHeroes The list of {@code StatSet} objects containing the new hero data to be processed.
+	 */
 	public synchronized void computeNewHeroes(List<StatSet> newHeroes)
 	{
 		updateHeroes(true);
@@ -708,6 +808,12 @@ public class Hero
 		updateHeroes(false);
 	}
 	
+	/**
+	 * Updates the hero data in the database.<br>
+	 * If {@code setDefault} is {@code true}, it resets all heroes using a bulk update.<br>
+	 * If {@code setDefault} is {@code false}, it synchronizes individual hero stats and clan information.
+	 * @param setDefault Determines whether to perform a full reset or a detailed synchronization.
+	 */
 	public void updateHeroes(boolean setDefault)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -798,11 +904,23 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Updates the diary data for a specific character.<br>
+	 * This method marks that a hero has been gained by the player.
+	 * @param charId The unique identifier of the character.
+	 */
 	public void setHeroGained(int charId)
 	{
 		setDiaryData(charId, ACTION_HERO_GAINED, 0);
 	}
 	
+	/**
+	 * Records a Raid Boss kill for a specific character.<br>
+	 * This method updates the hero diary with the defeat of an NPC.<br>
+	 * It adds a new entry containing the date and the defeated monster name.
+	 * @param charId The unique identifier of the player character.
+	 * @param npcId The unique identifier of the Raid Boss NPC.
+	 */
 	public void setRBkilled(int charId, int npcId)
 	{
 		setDiaryData(charId, ACTION_RAID_KILLED, npcId);
@@ -824,6 +942,13 @@ public class Hero
 		list.add(diaryEntry);
 	}
 	
+	/**
+	 * Records that a specific character has captured a castle.<br>
+	 * This method updates the hero diary with a new entry.<br>
+	 * It also adds a success message to the character's history.
+	 * @param charId The unique identifier of the character.
+	 * @param castleId The unique identifier of the castle taken.
+	 */
 	public void setCastleTaken(int charId, int castleId)
 	{
 		setDiaryData(charId, ACTION_CASTLE_TAKEN, castleId);
@@ -845,6 +970,13 @@ public class Hero
 		list.add(diaryEntry);
 	}
 	
+	/**
+	 * Saves a new entry into the hero diary database.<br>
+	 * This method records an action performed by a character at the current time.
+	 * @param charId The unique identifier of the character.
+	 * @param action The type of action to record.
+	 * @param param An additional parameter associated with the action.
+	 */
 	public void setDiaryData(int charId, int action, int param)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -863,9 +995,10 @@ public class Hero
 	}
 	
 	/**
-	 * Set new hero message for hero
-	 * @param player the player instance
-	 * @param message String to set
+	 * Sets a custom message for a specific {@code Player}.<br>
+	 * This message is stored using the player's unique object ID.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param message The {@code String} content to be displayed or stored.
 	 */
 	public void setHeroMessage(Player player, String message)
 	{
@@ -873,8 +1006,10 @@ public class Hero
 	}
 	
 	/**
-	 * Update hero message in database
-	 * @param charId character objid
+	 * Saves the hero message for a specific character to the database.<br>
+	 * This method updates the {@code heroes} table using the {@code charId}.<br>
+	 * It only performs an update if a message exists for that ID.
+	 * @param charId The unique identifier of the character.
 	 */
 	public void saveHeroMessage(int charId)
 	{
@@ -896,6 +1031,11 @@ public class Hero
 		}
 	}
 	
+	/**
+	 * Removes items from the database.<br>
+	 * This method executes a SQL delete query to clear specific data.<br>
+	 * It catches any {@code SQLException} and logs a warning message.
+	 */
 	private void deleteItemsInDb()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -910,8 +1050,9 @@ public class Hero
 	}
 	
 	/**
-	 * Saving task for {@link Hero}<br>
-	 * Save all hero messages to DB.
+	 * Saves all hero messages to the database.<br>
+	 * This method iterates through the {@code HERO_MESSAGE} map.<br>
+	 * It calls {@code saveHeroMessage} for every entry.
 	 */
 	public void shutdown()
 	{
@@ -919,9 +1060,11 @@ public class Hero
 	}
 	
 	/**
-	 * Verifies if the given object ID belongs to a claimed hero.
-	 * @param objectId the player's object ID to verify
-	 * @return {@code true} if there are heros and the player is in the list, {@code false} otherwise
+	 * Checks if a specific object is currently claimed as a hero.<br>
+	 * It verifies the existence of the ID in the {@code HEROES} map.<br>
+	 * It also checks if the {@code CLAIMED} status is true.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if the object is a claimed hero, {@code false} otherwise.
 	 */
 	public boolean isHero(int objectId)
 	{
@@ -929,9 +1072,10 @@ public class Hero
 	}
 	
 	/**
-	 * Verifies if the given object ID belongs to an unclaimed hero.
-	 * @param objectId the player's object ID to verify
-	 * @return {@code true} if player is unclaimed hero
+	 * Checks if a specific hero is currently available for claiming.<br>
+	 * It verifies that the hero exists in the {@code HEROES} map and has not been claimed.
+	 * @param objectId The unique identifier of the hero to check.
+	 * @return {@code true} if the hero exists and is unclaimed, {@code false} otherwise.
 	 */
 	public boolean isUnclaimedHero(int objectId)
 	{
@@ -939,16 +1083,19 @@ public class Hero
 	}
 	
 	/**
-	 * Claims the hero status for the given player.
-	 * @param player the player to become hero
+	 * Marks a {@code Player} as a hero.<br>
+	 * This method updates the player status and grants clan reputation points if applicable.<br>
+	 * It also triggers animations and reloads relevant hero data.
+	 * @param player The {@code Player} who is claiming the hero status.
 	 */
 	public void claimHero(Player player)
 	{
-		StatSet hero = HEROES.get(player.getObjectId());
+		final int objectId = player.getObjectId();
+		StatSet hero = HEROES.get(objectId);
 		if (hero == null)
 		{
 			hero = new StatSet();
-			HEROES.put(player.getObjectId(), hero);
+			HEROES.put(objectId, hero);
 		}
 		
 		hero.set(CLAIMED, true);
@@ -958,20 +1105,20 @@ public class Hero
 		{
 			clan.addReputationScore(FeatureConfig.HERO_POINTS);
 			final SystemMessage sm = new SystemMessage(SystemMessageId.CLAN_MEMBER_C1_HAS_BECOME_THE_HERO_CLAN_REPUTATION_POINTS_S2);
-			sm.addString(CharInfoTable.getInstance().getNameById(player.getObjectId()));
+			sm.addString(PlayerInfoTable.getInstance().getNameById(objectId));
 			sm.addInt(FeatureConfig.HERO_POINTS);
 			clan.broadcastToOnlineMembers(sm);
 		}
 		
 		player.setHero(true);
-		player.broadcastPacket(new SocialAction(player.getObjectId(), 20016)); // Hero Animation
+		player.broadcastPacket(new SocialAction(objectId, 20016)); // Hero Animation
 		player.broadcastUserInfo();
 		
 		// Set Gained hero and reload data.
-		setHeroGained(player.getObjectId());
-		loadFights(player.getObjectId());
-		loadDiary(player.getObjectId());
-		HERO_MESSAGE.put(player.getObjectId(), "");
+		setHeroGained(objectId);
+		loadFights(objectId);
+		loadDiary(objectId);
+		HERO_MESSAGE.put(objectId, "");
 		
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_TAKE_HERO))
 		{
@@ -981,6 +1128,11 @@ public class Hero
 		updateHeroes(false);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code Hero} class.<br>
+	 * This method ensures that only one instance of {@code Hero} exists in memory.
+	 * @return The single instance of {@code Hero}.
+	 */
 	public static Hero getInstance()
 	{
 		return SingletonHolder.INSTANCE;

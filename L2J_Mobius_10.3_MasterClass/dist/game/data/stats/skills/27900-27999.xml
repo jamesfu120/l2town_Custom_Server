@@ -438,7 +438,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -448,7 +448,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -466,7 +466,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -476,7 +476,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -494,7 +494,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>
+				<INFECTION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -504,7 +504,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</BLEED>
+				</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -522,7 +522,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<PARALYZE>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -532,7 +532,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</PARALYZE>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -550,7 +550,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<DERANGEMENT>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -560,7 +560,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</DERANGEMENT>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -578,7 +578,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -588,7 +588,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -606,7 +606,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>
+				<INFECTION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -616,7 +616,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</POISON>
+				</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -634,7 +634,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -644,10 +644,10 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</KNOCKBACK>
+				</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -657,7 +657,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</KNOCKDOWN>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -675,7 +675,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -685,7 +685,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</AIRBIND>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -731,7 +731,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<TURN_STONE>
+				<PETRIFICATION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -741,7 +741,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -1731,7 +1731,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1741,7 +1741,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1759,7 +1759,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1769,7 +1769,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1787,7 +1787,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>
+				<INFECTION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1797,7 +1797,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</BLEED>
+				</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1815,7 +1815,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<PARALYZE>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1825,7 +1825,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</PARALYZE>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1843,7 +1843,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<DERANGEMENT>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1853,7 +1853,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</DERANGEMENT>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1871,7 +1871,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1881,7 +1881,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1899,7 +1899,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>
+				<INFECTION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1909,7 +1909,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</POISON>
+				</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1927,7 +1927,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1937,10 +1937,10 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</KNOCKBACK>
+				</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1950,7 +1950,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</KNOCKDOWN>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1968,7 +1968,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>
+				<CONFUSION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -1978,7 +1978,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</AIRBIND>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2024,7 +2024,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<TURN_STONE>
+				<PETRIFICATION>
 					<value level="1">1.5</value>
 					<value level="2">2.5</value>
 					<value level="3">3</value>
@@ -2034,7 +2034,7 @@
 					<value level="7">6</value>
 					<value level="8">7.5</value>
 					<value level="9">15</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>

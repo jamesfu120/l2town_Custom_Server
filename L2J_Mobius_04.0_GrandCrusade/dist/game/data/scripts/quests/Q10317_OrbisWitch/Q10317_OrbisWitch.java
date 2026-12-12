@@ -25,12 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
-import quests.Q10316_UndecayingMemoryOfThePast.Q10316_UndecayingMemoryOfThePast;
-
 /**
  * Orbis' Witch (10317)
  * @URL https://l2wiki.com/Orbis%27_Witch
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10317_OrbisWitch extends Quest
 {
@@ -47,7 +45,7 @@ public class Q10317_OrbisWitch extends Quest
 		addStartNpc(OPERA);
 		addTalkId(OPERA, LYDIA);
 		addCondMinLevel(MIN_LEVEL, "32946-09.html");
-		addCondCompletedQuest(Q10316_UndecayingMemoryOfThePast.class.getSimpleName(), "32946-09.html");
+		// addCondCompletedQuest(Q10316_UndecayingMemoryOfThePast.class.getSimpleName(), "32946-09.html");
 	}
 	
 	@Override
@@ -72,12 +70,22 @@ public class Q10317_OrbisWitch extends Quest
 			}
 			case "32946-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "32892-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveAdena(player, 506760, false);
 				addExpAndSp(player, 7412805, 1779);
 				qs.exitQuest(false, true);
@@ -117,7 +125,6 @@ public class Q10317_OrbisWitch extends Quest
 				if (qs.isCond(1))
 				{
 					htmltext = "32892-01.html";
-					break;
 				}
 			}
 		}

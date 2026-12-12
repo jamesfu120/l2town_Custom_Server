@@ -67,6 +67,11 @@ public class Q00157_RecoverSmuggledGoods extends Quest
 				}
 				case "30005-04.htm":
 				{
+					if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;

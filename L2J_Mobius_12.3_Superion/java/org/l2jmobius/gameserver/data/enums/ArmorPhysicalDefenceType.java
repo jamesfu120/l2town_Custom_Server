@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.enums;
 
 /**
+ * Defines the different types of physical defense categories for armor.<br>
+ * This enum is used to categorize how various equipment pieces mitigate physical damage.
  * @author Norvox
  */
 public enum ArmorPhysicalDefenceType

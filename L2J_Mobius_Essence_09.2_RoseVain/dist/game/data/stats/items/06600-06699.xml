@@ -487,6 +487,7 @@
 			<skill id="50445" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Core's Ring -->
 			<skill id="50445" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Core's Ring -->
 			<skill id="50445" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Core's Ring -->
+			<skill id="35016" level="1" type="ON_ENCHANT" type_value="2" /> <!-- Core's Blessing -->
 		</skills>
 	</item>
 	<item id="6674" name="Sealed Imperial Crusader Breastplate" type="Armor">
@@ -555,6 +556,7 @@
 		<!-- Sealed Imperial Crusader Shield. The seal can be removed by a blacksmith in any village. <Unavailable to Death Knights/ Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Element Weavers/ Wargs></font> -->
 		<set name="icon" val="icon.shield_imperial_crusader_shield_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="S" />
 		<set name="material" val="BONE" />

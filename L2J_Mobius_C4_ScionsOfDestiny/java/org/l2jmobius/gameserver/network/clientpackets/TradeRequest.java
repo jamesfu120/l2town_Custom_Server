@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SendTradeRequest;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * This packet manages the trade request.
+ * This packet handles requests sent from a client to initiate a trade.<br>
+ * It allows players to exchange items with one another in the game world.
  */
 public class TradeRequest extends ClientPacket
 {
@@ -62,8 +63,7 @@ public class TradeRequest extends ClientPacket
 		
 		final WorldObject target = World.findObject(_objectId);
 		
-		// If there is no target, target is far away or
-		// they are in different instances (except multiverse)
+		// If there is no target, the target is too far away, or they are in different instances (excluding the multiverse).
 		// trade request is ignored and there is no system message.
 		if ((target == null) || !player.isInSurroundingRegion(target) || ((target.getInstanceId() != player.getInstanceId()) && (player.getInstanceId() != -1)))
 		{
@@ -72,7 +72,8 @@ public class TradeRequest extends ClientPacket
 		
 		// If target and acting player are the same, trade request is ignored.
 		// and the following system message is sent to acting player.
-		if (target.getObjectId() == player.getObjectId())
+		final int objectId = player.getObjectId();
+		if (target.getObjectId() == objectId)
 		{
 			player.sendPacket(SystemMessageId.TARGET_IS_INCORRECT);
 			return;
@@ -137,6 +138,19 @@ public class TradeRequest extends ClientPacket
 			return;
 		}
 		
+		// Nobody can trade while blocking everything, or with a player who blocks everything.
+		if (player.getMessageRefusal())
+		{
+			player.sendPacket(SystemMessageId.YOU_CANNOT_EXCHANGE_WHILE_BLOCKING_EVERYTHING);
+			return;
+		}
+		
+		if (partner.getMessageRefusal())
+		{
+			player.sendPacket(new SystemMessage(SystemMessageId.S1_IS_BLOCKING_EVERYTHING).addString(partner.getName()));
+			return;
+		}
+		
 		if (BlockList.isBlocked(partner, player))
 		{
 			sm = new SystemMessage(SystemMessageId.S1_HAS_PLACED_YOU_ON_HIS_HER_IGNORE_LIST);
@@ -152,7 +166,7 @@ public class TradeRequest extends ClientPacket
 		}
 		
 		player.onTransactionRequest(partner);
-		partner.sendPacket(new SendTradeRequest(player.getObjectId()));
+		partner.sendPacket(new SendTradeRequest(objectId));
 		sm = new SystemMessage(SystemMessageId.REQUEST_S1_FOR_TRADE);
 		sm.addString(partner.getName());
 		player.sendPacket(sm);

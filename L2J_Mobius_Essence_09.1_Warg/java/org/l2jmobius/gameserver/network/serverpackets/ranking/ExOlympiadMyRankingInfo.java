@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet sends the personal ranking information of a player to their client.<br>
+ * It contains details regarding the player's current standing in the {@code Olympiad} rankings.
  * @author NviX, dontknowdontcare, Mobius
  */
 public class ExOlympiadMyRankingInfo extends ServerPacket
@@ -52,6 +54,11 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 	
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExOlympiadMyRankingInfo} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference used to fetch ranking data.
+	 * @param player The {@code Player} object associated with this ranking information.
+	 */
 	public ExOlympiadMyRankingInfo(Player player)
 	{
 		_player = player;
@@ -134,16 +141,17 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 		
 		int heroCount = 0;
 		int legendCount = 0;
-		if (Hero.getInstance().getCompleteHeroes().containsKey(_player.getObjectId()))
+		final int objectId = _player.getObjectId();
+		if (Hero.getInstance().getCompleteHeroes().containsKey(objectId))
 		{
-			final StatSet hero = Hero.getInstance().getCompleteHeroes().get(_player.getObjectId());
+			final StatSet hero = Hero.getInstance().getCompleteHeroes().get(objectId);
 			heroCount = hero.getInt("count", 0);
 			legendCount = hero.getInt("legend_count", 0);
 		}
 		
 		buffer.writeInt(year); // Year
 		buffer.writeInt(month); // Month
-		buffer.writeInt(Math.min(Olympiad.getInstance().getCurrentCycle() - 1, 0)); // cycle ?
+		buffer.writeInt(Math.max(Olympiad.getInstance().getCurrentCycle() - 1, 0)); // cycle ?
 		buffer.writeInt(currentPlace); // Place on current cycle ?
 		buffer.writeInt(currentWins); // Wins
 		buffer.writeInt(currentLoses); // Loses

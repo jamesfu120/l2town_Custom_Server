@@ -28,7 +28,7 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Punitive Operation on the Devil Isle (10866)
- * @author Stayway
+ * @author Stayway, Mobius
  */
 public class Q10866_PunitiveOperationOnTheDevilIsle extends Quest
 {
@@ -70,18 +70,33 @@ public class Q10866_PunitiveOperationOnTheDevilIsle extends Quest
 		{
 			case "30756-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34017-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34019-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;

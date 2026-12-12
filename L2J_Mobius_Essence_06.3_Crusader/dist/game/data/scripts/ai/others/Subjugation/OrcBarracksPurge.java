@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationSidebar;
 
 /**
+ * Handles the logic for purging players from the Orc Barracks during a Subjugation event.<br>
+ * This script manages the removal of {@code Player} entities and updates their {@code PlayerPurgeHolder}.
  * @author Berezkin Nikolay, Serenitty
  */
 public class OrcBarracksPurge extends Script
@@ -41,11 +43,24 @@ public class OrcBarracksPurge extends Script
 	private static final int PURGE_MAX_POINT = 1000000;
 	private static final SubjugationHolder PURGE_DATA = SubjugationData.getInstance().getSubjugation(CATEGORY);
 	
+	/**
+	 * Private constructor for the {@code OrcBarracksPurge} class.<br>
+	 * This constructor initializes the script and registers required NPC IDs.
+	 */
 	private OrcBarracksPurge()
 	{
 		addKillId(PURGE_DATA.getNpcs().keySet().stream().mapToInt(it -> it).toArray());
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the purge points for the {@code Player} who performed the kill.<br>
+	 * The points awarded depend on whether it is currently a hot time.<br>
+	 * It also checks if the player has completed the purge requirements.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates whether the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -63,10 +78,12 @@ public class OrcBarracksPurge extends Script
 				}
 			}
 			
-			final int pointsForMob = isHotTime ? PURGE_DATA.getNpcs().get(npc.getId()) * 2 : PURGE_DATA.getNpcs().get(npc.getId());
-			final int currentPurgePoints = (killer.getPurgePoints().get(CATEGORY) == null) ? 0 : killer.getPurgePoints().get(CATEGORY).getPoints();
-			final int currentKeys = (killer.getPurgePoints().get(CATEGORY) == null) ? 0 : killer.getPurgePoints().get(CATEGORY).getKeys();
-			final int remainingKeys = (killer.getPurgePoints().get(CATEGORY) == null) ? 0 : killer.getPurgePoints().get(CATEGORY).getRemainingKeys();
+			final int npcId = npc.getId();
+			final int pointsForMob = isHotTime ? PURGE_DATA.getNpcs().get(npcId) * 2 : PURGE_DATA.getNpcs().get(npcId);
+			final PlayerPurgeHolder purgeData = (killer.getPurgePoints().get(CATEGORY) == null) ? null : killer.getPurgePoints().get(CATEGORY);
+			final int currentPurgePoints = (purgeData == null) ? 0 : purgeData.getPoints();
+			final int currentKeys = (purgeData == null) ? 0 : purgeData.getKeys();
+			final int remainingKeys = (purgeData == null) ? 0 : purgeData.getRemainingKeys();
 			killer.getPurgePoints().put(CATEGORY, new PlayerPurgeHolder(Math.min(PURGE_MAX_POINT, currentPurgePoints + pointsForMob), currentKeys, remainingKeys));
 			lastCategory(killer);
 			checkPurgeComplete(killer);
@@ -74,6 +91,12 @@ public class OrcBarracksPurge extends Script
 		}
 	}
 	
+	/**
+	 * Checks if the player has completed a purge action.<br>
+	 * It verifies if the points meet the required threshold and keys are available.<br>
+	 * If successful, it updates the player's purge points for the current category.
+	 * @param player The {@code Player} object to check.
+	 */
 	private void checkPurgeComplete(Player player)
 	{
 		final int points = player.getPurgePoints().get(CATEGORY).getPoints();
@@ -84,6 +107,12 @@ public class OrcBarracksPurge extends Script
 		}
 	}
 	
+	/**
+	 * Updates the last processed category for a player.<br>
+	 * This method checks if the current category is already set.<br>
+	 * If not, it updates the {@code PlayerVariables.PURGE_LAST_CATEGORY} to {@code CATEGORY}.
+	 * @param player The {@code Player} object to update.
+	 */
 	private void lastCategory(Player player)
 	{
 		if (player.getPurgeLastCategory() == CATEGORY)
@@ -95,6 +124,11 @@ public class OrcBarracksPurge extends Script
 		player.getVariables().set(PlayerVariables.PURGE_LAST_CATEGORY, CATEGORY);
 	}
 	
+	/**
+	 * This is the entry point for the {@code OrcBarracksPurge} script.<br>
+	 * It initializes a new instance of the class to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new OrcBarracksPurge();

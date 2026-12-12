@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExClosePartyRoom;
 
 /**
+ * Handles a request from the client to leave a party room.<br>
+ * This packet is used when a player wants to withdraw from an active {@code MatchingRoom}.
  * @author Gnacik
  */
 public class RequestWithdrawPartyRoom extends ClientPacket
@@ -55,8 +57,7 @@ public class RequestWithdrawPartyRoom extends ClientPacket
 		
 		if ((player.isInParty() && room.getOwner().isInParty()) && (player.getParty().getLeaderObjectId() == room.getOwner().getParty().getLeaderObjectId()))
 		{
-			// If user is in party with Room Owner
-			// is not removed from Room
+			// If the user is in a party with the room owner, they are not removed from the room.
 			
 			// _activeChar.setPartyMatching(0);
 			player.broadcastUserInfo();

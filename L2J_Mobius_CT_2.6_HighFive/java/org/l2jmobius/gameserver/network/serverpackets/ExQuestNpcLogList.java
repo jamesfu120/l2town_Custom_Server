@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of NPC logs to the client.<br>
+ * It contains data related to {@code NpcLogListHolder} for quest-related NPCs.
  * @author UnAfraid
  */
 public class ExQuestNpcLogList extends ServerPacket
@@ -31,16 +33,34 @@ public class ExQuestNpcLogList extends ServerPacket
 	private final int _questId;
 	private final List<NpcHolder> _npcs = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExQuestNpcLogList} for a specific quest.<br>
+	 * This constructor initializes the internal quest identifier.
+	 * @param questId The unique ID of the quest.
+	 */
 	public ExQuestNpcLogList(int questId)
 	{
 		_questId = questId;
 	}
 	
+	/**
+	 * Adds a new NPC entry to the quest log list.<br>
+	 * This method creates a new {@code NpcHolder} and stores it in the internal list.
+	 * @param npcId The unique identifier for the NPC.
+	 * @param count The number of times this NPC appears in the log.
+	 */
 	public void addNpc(int npcId, int count)
 	{
 		_npcs.add(new NpcHolder(npcId, 0, count));
 	}
 	
+	/**
+	 * Adds a new NPC entry to the quest log list.<br>
+	 * This method creates an {@code NpcHolder} and stores it in the internal list.
+	 * @param npcId The unique identifier for the NPC.
+	 * @param unknown A value representing the unknown status of the NPC.
+	 * @param count The number of items or instances required for this NPC.
+	 */
 	public void addNpc(int npcId, int unknown, int count)
 	{
 		_npcs.add(new NpcHolder(npcId, unknown, count));

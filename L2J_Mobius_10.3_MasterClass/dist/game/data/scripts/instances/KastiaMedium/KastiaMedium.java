@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This class handles the logic for the {@code KastiaMedium} instance.<br>
+ * It manages script events, NPC interactions, and rewards for players entering this zone.
  * @author Mobius
  */
 public class KastiaMedium extends InstanceScript
@@ -54,6 +56,11 @@ public class KastiaMedium extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 299;
 	
+	/**
+	 * Initializes the {@code KastiaMedium} instance script.<br>
+	 * Sets up the required NPC and monster IDs.<br>
+	 * Configures the starting conditions for this instance.
+	 */
 	public KastiaMedium()
 	{
 		super(TEMPLATE_ID);
@@ -62,6 +69,14 @@ public class KastiaMedium extends InstanceScript
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * Handles specific events for the Kastia Medium instance.<br>
+	 * It manages entry requirements and progresses through different stages of the dungeon.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return A {@code String} value or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -81,19 +96,37 @@ public class KastiaMedium extends InstanceScript
 				}
 				
 				enterInstance(player, npc, TEMPLATE_ID);
-				if (player.getInstanceWorld() != null)
+				final Instance world = player.getInstanceWorld();
+				if (world != null)
 				{
-					startQuestTimer("check_status", 10000, null, player);
+					startScriptTimer("check_status", 10000, player);
 				}
 				
 				return null;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the {@code KastiaMedium} instance.<br>
+	 * It advances the instance through its waves and finishes it once the last one is cleared.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "check_status":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -103,7 +136,7 @@ public class KastiaMedium extends InstanceScript
 						showOnScreenMsg(world, NpcStringId.LV_1_2, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						world.setStatus(1);
 						world.spawnGroup("wave_1");
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 1:
@@ -115,7 +148,7 @@ public class KastiaMedium extends InstanceScript
 							world.spawnGroup("wave_2");
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 2:
@@ -127,7 +160,7 @@ public class KastiaMedium extends InstanceScript
 							world.spawnGroup("wave_3");
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 3:
@@ -139,7 +172,7 @@ public class KastiaMedium extends InstanceScript
 							world.spawnGroup("wave_4");
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 4:
@@ -151,7 +184,7 @@ public class KastiaMedium extends InstanceScript
 							world.spawnGroup("wave_5");
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 5:
@@ -163,7 +196,7 @@ public class KastiaMedium extends InstanceScript
 							world.spawnGroup("wave_6");
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 6:
@@ -175,7 +208,7 @@ public class KastiaMedium extends InstanceScript
 							world.spawnGroup("wave_7");
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 7:
@@ -188,19 +221,20 @@ public class KastiaMedium extends InstanceScript
 						}
 						else
 						{
-							startQuestTimer("check_status", 10000, null, player);
+							startScriptTimer("check_status", 10000, player);
 						}
 						break;
 					}
 				}
-				
-				return null;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code KastiaMedium} script.<br>
+	 * It initializes a new instance of the class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KastiaMedium();

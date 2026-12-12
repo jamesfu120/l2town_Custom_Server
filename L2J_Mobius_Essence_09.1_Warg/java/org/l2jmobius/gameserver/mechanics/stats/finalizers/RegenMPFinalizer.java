@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.stats.finalizers;
 
@@ -44,73 +48,100 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * @author UnAfraid
+ * This class handles the final calculation of Mana Regeneration stats.<br>
+ * It applies specific modifiers based on the player's location and active buffs. It ensures that {@code RegenMP} values are correctly adjusted for various game mechanics.
+ * @author UnAfraid, Mobius
  */
 public class RegenMPFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final value for a specific statistic based on the creature's state.<br>
+	 * This method applies various multipliers and bonuses from zones, clan properties, and movement states.<br>
+	 * It handles different logic for players, pets, and NPCs.
+	 * @param creature The {@code Creature} whose stat is being calculated.
+	 * @param base An {@code OptionalDouble} containing the base value.
+	 * @param stat The {@code Stat} type to calculate.
+	 * @return The final calculated double value for the statistic.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{
 		throwIfPresent(base);
 		
-		double baseValue = creature.isPlayer() ? creature.asPlayer().getTemplate().getBaseMpRegen(creature.getLevel()) : creature.getTemplate().getBaseMpReg();
+		final boolean playerCreature = creature.isPlayer();
+		double baseValue = playerCreature ? creature.asPlayer().getTemplate().getBaseMpRegen(creature.getLevel()) : creature.getTemplate().getBaseMpReg();
 		baseValue *= creature.isRaid() ? NpcConfig.RAID_MP_REGEN_MULTIPLIER : PlayerConfig.MP_REGEN_MULTIPLIER;
-		if (creature.isPlayer())
+		if (playerCreature)
 		{
 			final Player player = creature.asPlayer();
+			final double siegeModifier = RegenHPFinalizer.calcSiegeRegenModifier(player);
+			if (siegeModifier > 0)
+			{
+				baseValue *= siegeModifier;
+			}
+			
 			final Clan clan = player.getClan();
-			if (player.isInsideZone(ZoneId.CLAN_HALL) && (clan != null) && (clan.getHideoutId() > 0))
+			if (player.isInsideZone(ZoneId.CLAN_HALL) && (clan != null))
 			{
-				final ClanHallZone zone = ZoneManager.getInstance().getZone(player, ClanHallZone.class);
-				final int posChIndex = zone == null ? -1 : zone.getResidenceId();
 				final int clanHallIndex = clan.getHideoutId();
-				if ((clanHallIndex > 0) && (clanHallIndex == posChIndex))
+				if (clanHallIndex > 0)
 				{
-					final AbstractResidence residense = ClanHallData.getInstance().getClanHallById(clan.getHideoutId());
-					if (residense != null)
+					final ClanHallZone zone = ZoneManager.getInstance().getZone(player, ClanHallZone.class);
+					final int posChIndex = zone == null ? -1 : zone.getResidenceId();
+					if (clanHallIndex == posChIndex)
 					{
-						final ResidenceFunction func = residense.getFunction(ResidenceFunctionType.MP_REGEN);
-						if (func != null)
+						final AbstractResidence residense = ClanHallData.getInstance().getClanHallById(clanHallIndex);
+						if (residense != null)
 						{
-							baseValue *= func.getValue();
+							final ResidenceFunction func = residense.getFunction(ResidenceFunctionType.MP_REGEN);
+							if (func != null)
+							{
+								baseValue *= func.getValue();
+							}
 						}
 					}
 				}
 			}
 			
-			if (player.isInsideZone(ZoneId.CASTLE) && (clan != null) && (clan.getCastleId() > 0))
+			if (player.isInsideZone(ZoneId.CASTLE) && (clan != null))
 			{
-				final CastleZone zone = ZoneManager.getInstance().getZone(player, CastleZone.class);
-				final int posCastleIndex = zone == null ? -1 : zone.getResidenceId();
 				final int castleIndex = clan.getCastleId();
-				if ((castleIndex > 0) && (castleIndex == posCastleIndex))
+				if (castleIndex > 0)
 				{
-					final Castle castle = CastleManager.getInstance().getCastleById(clan.getCastleId());
-					if (castle != null)
+					final CastleZone zone = ZoneManager.getInstance().getZone(player, CastleZone.class);
+					final int posCastleIndex = zone == null ? -1 : zone.getResidenceId();
+					if (castleIndex == posCastleIndex)
 					{
-						final CastleFunction func = castle.getCastleFunction(Castle.FUNC_RESTORE_MP);
-						if (func != null)
+						final Castle castle = CastleManager.getInstance().getCastleById(castleIndex);
+						if (castle != null)
 						{
-							baseValue *= (func.getLvl() / 100);
+							final CastleFunction func = castle.getCastleFunction(Castle.FUNC_RESTORE_MP);
+							if (func != null)
+							{
+								baseValue *= (func.getLvl() / 100);
+							}
 						}
 					}
 				}
 			}
 			
-			if (player.isInsideZone(ZoneId.FORT) && (clan != null) && (clan.getFortId() > 0))
+			if (player.isInsideZone(ZoneId.FORT) && (clan != null))
 			{
-				final FortZone zone = ZoneManager.getInstance().getZone(player, FortZone.class);
-				final int posFortIndex = zone == null ? -1 : zone.getResidenceId();
 				final int fortIndex = clan.getFortId();
-				if ((fortIndex > 0) && (fortIndex == posFortIndex))
+				if (fortIndex > 0)
 				{
-					final Fort fort = FortManager.getInstance().getFortById(clan.getCastleId());
-					if (fort != null)
+					final FortZone zone = ZoneManager.getInstance().getZone(player, FortZone.class);
+					final int posFortIndex = zone == null ? -1 : zone.getResidenceId();
+					if (fortIndex == posFortIndex)
 					{
-						final FortFunction func = fort.getFortFunction(Fort.FUNC_RESTORE_MP);
-						if (func != null)
+						final Fort fort = FortManager.getInstance().getFortById(clan.getCastleId());
+						if (fort != null)
 						{
-							baseValue *= (func.getLevel() / 100);
+							final FortFunction func = fort.getFortFunction(Fort.FUNC_RESTORE_MP);
+							if (func != null)
+							{
+								baseValue *= (func.getLevel() / 100);
+							}
 						}
 					}
 				}

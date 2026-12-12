@@ -28,52 +28,29 @@ import javax.swing.text.Document;
 import javax.swing.text.Element;
 
 /**
- * A {@link DocumentListener} to limit the maximum number of lines in a Document.<br>
- * If the number of lines exceeds the specified limit, excess lines will be removed either from the start or the end of the Document, depending on the specified configuration:<br>
- * a) Removing from the start is typically used when appending text.<br>
- * b) Removing from the end is used when inserting text at the beginning.
+ * A {@code DocumentListener} that enforces a maximum line count on a {@code Document}.<br>
+ * It automatically removes excess lines from the start of the document.
  * @author Mobius
  */
 public class LineLimitListener implements DocumentListener
 {
-	private final boolean _removeFromStart;
 	private final int _maxLines;
 	
 	/**
-	 * Constructs a LineLimitListener with a specified maximum line count.<br>
-	 * By default, this configuration removes excess lines from the start of the Document.
-	 * @param maxLines the maximum number of lines to retain in the Document
+	 * Creates a new {@code LineLimitListener} with a specific line limit.<br>
+	 * Excess lines are removed from the start of the document.
+	 * @param maxLines The maximum number of lines allowed in the document.
 	 */
 	public LineLimitListener(int maxLines)
 	{
-		this(maxLines, true);
-	}
-	
-	/**
-	 * Constructs a LineLimitListener with a specified maximum line count<br>
-	 * and a setting to control where excess lines are removed from.
-	 * @param maxLines the maximum number of lines to retain in the Document
-	 * @param removeFromStart if true, excess lines are removed from the start; if false, from the end
-	 */
-	public LineLimitListener(int maxLines, boolean removeFromStart)
-	{
-		_removeFromStart = removeFromStart;
 		_maxLines = maxLines;
 	}
 	
 	/**
-	 * Returns the maximum number of lines that this listener will retain in the Document.
-	 * @return the maximum line count allowed in the Document
-	 */
-	public int getLimitLines()
-	{
-		return _maxLines;
-	}
-	
-	/**
-	 * Removes excess lines from the Document when the line count exceeds the maximum limit.<br>
-	 * This method determines whether to remove lines from the start or end based on the configured setting.
-	 * @param event the DocumentEvent that triggered this method call
+	 * This method handles the removal of excess lines from a {@code Document}.<br>
+	 * It checks if the current line count exceeds the allowed limit.<br>
+	 * If it does, it calls {@code removeFromStart} until the limit is met.
+	 * @param event the {@code DocumentEvent} containing the document information
 	 */
 	private void removeLines(DocumentEvent event)
 	{
@@ -83,30 +60,23 @@ public class LineLimitListener implements DocumentListener
 		
 		while (root.getElementCount() > _maxLines)
 		{
-			if (_removeFromStart)
-			{
-				removeFromStart(document, root);
-			}
-			else
-			{
-				removeFromEnd(document, root);
-			}
+			removeFromStart(document, root);
 		}
 	}
 	
 	/**
-	 * Removes lines from the start of the Document until the line count is within the limit.
-	 * @param document the Document to be modified
-	 * @param root the root Element representing all lines in the Document
+	 * Removes the first line from the {@code Document}.<br>
+	 * This method identifies the end offset of the first element.<br>
+	 * It then deletes everything from index 0 to that offset.
+	 * @param document The {@code Document} to modify.
+	 * @param root The {@code Element} representing the content of the document.
 	 */
 	private void removeFromStart(Document document, Element root)
 	{
 		final Element line = root.getElement(0);
-		final int end = line.getEndOffset();
-		
 		try
 		{
-			document.remove(0, end);
+			document.remove(0, line.getEndOffset());
 		}
 		catch (BadLocationException ble)
 		{
@@ -115,32 +85,10 @@ public class LineLimitListener implements DocumentListener
 	}
 	
 	/**
-	 * Removes lines from the end of the Document until the line count is within the limit.<br>
-	 * The newline character preceding the last line is also removed to maintain line integrity.
-	 * @param document the Document to be modified
-	 * @param root the root Element representing all lines in the Document
-	 */
-	private void removeFromEnd(Document document, Element root)
-	{
-		// We use start minus 1 to make sure we remove the newline character of the previous line.
-		final Element line = root.getElement(root.getElementCount() - 1);
-		final int start = line.getStartOffset();
-		final int end = line.getEndOffset();
-		
-		try
-		{
-			document.remove(start - 1, end - start);
-		}
-		catch (BadLocationException e)
-		{
-			System.out.println(e);
-		}
-	}
-	
-	/**
-	 * Handles the insertion of new text into the Document. After text is inserted,<br>
-	 * this method schedules a check (on the EDT) to remove lines if the maximum line count is exceeded.
-	 * @param event the DocumentEvent representing the text insertion
+	 * Handles the insertion of text into the document.<br>
+	 * This method ensures that line limits are enforced after an insert operation.<br>
+	 * It schedules the {@code removeLines} task to run on the event dispatch thread.
+	 * @param event the {@code DocumentEvent} containing details about the change
 	 */
 	@Override
 	public void insertUpdate(DocumentEvent event)
@@ -149,8 +97,9 @@ public class LineLimitListener implements DocumentListener
 	}
 	
 	/**
-	 * No action taken on text removal, as this event does not affect line limit enforcement.
-	 * @param event the DocumentEvent representing the text removal
+	 * This method handles the removal of text from a {@code Document}.<br>
+	 * It is currently a placeholder and performs no actions.
+	 * @param event the {@code DocumentEvent} containing information about the change
 	 */
 	@Override
 	public void removeUpdate(DocumentEvent event)
@@ -159,8 +108,9 @@ public class LineLimitListener implements DocumentListener
 	}
 	
 	/**
-	 * No action taken on attribute changes, as this event does not affect line limit enforcement.
-	 * @param event the DocumentEvent representing the attribute change
+	 * Handles updates to the {@code Document} when text is modified.<br>
+	 * This method is currently a placeholder and performs no actions.
+	 * @param event the {@code DocumentEvent} containing details about the change
 	 */
 	@Override
 	public void changedUpdate(DocumentEvent event)

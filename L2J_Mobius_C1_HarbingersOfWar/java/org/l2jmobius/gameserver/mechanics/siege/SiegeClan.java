@@ -25,28 +25,67 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 
+/**
+ * Represents a clan participating in siege warfare.<br>
+ * This class manages the state and data for a specific group during a siege event.
+ */
 public class SiegeClan
 {
 	private int _clanId = 0;
 	private final Set<Npc> _flag = ConcurrentHashMap.newKeySet();
 	private SiegeClanType _type;
+	private boolean _builtFlag = false;
 	
+	/**
+	 * Creates a new instance of {@code SiegeClan}.<br>
+	 * This constructor initializes the clan with a specific ID and type.
+	 * @param clanId The unique identifier for the clan.
+	 * @param type The {@code SiegeClanType} assigned to this clan.
+	 */
 	public SiegeClan(int clanId, SiegeClanType type)
 	{
 		_clanId = clanId;
 		_type = type;
 	}
 	
+	/**
+	 * Returns the total number of flags currently assigned to this clan.<br>
+	 * This count includes all {@code Npc} objects stored in the internal flag set.
+	 * @return The size of the flags collection as an {@code int}.
+	 */
 	public int getNumFlags()
 	{
 		return _flag.size();
 	}
 	
+	/**
+	 * Adds a new {@code Npc} to the clan's flag collection.<br>
+	 * This method updates the internal set of flags.
+	 * @param flag The {@code Npc} object to be added as a flag.
+	 */
 	public void addFlag(Npc flag)
 	{
 		_flag.add(flag);
+		_builtFlag = true;
 	}
 	
+	/**
+	 * Checks if this clan already built a flag during the current siege.
+	 * @return {@code true} if a flag was built, even when it was destroyed since.
+	 */
+	public boolean hasBuiltFlag()
+	{
+		return _builtFlag;
+	}
+	
+	/**
+	 * Removes a specific {@code Npc} from the clan flags.<br>
+	 * This method deletes the {@code Npc} entity if it exists.<br>
+	 * It returns {@code true} if the flag was successfully removed.<br>
+	 * It returns {@code false} if the provided {@code flag} is {@code null}.
+	 * @param flag The {@code Npc} to be removed from the flags.
+	 * @return {@code true} if the removal was successful, otherwise {@code false}.
+	 */
 	public boolean removeFlag(Npc flag)
 	{
 		final boolean ret = _flag.remove(flag);
@@ -54,27 +93,52 @@ public class SiegeClan
 		return ret;
 	}
 	
+	/**
+	 * Removes all flags associated with this {@code SiegeClan}.<br>
+	 * It iterates through the internal set of {@code Npc} objects.<br>
+	 * Each flag is removed using the {@code removeFlag} method.
+	 */
 	public void removeFlags()
 	{
 		_flag.forEach(Npc::decayMe);
 		_flag.clear();
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this clan.<br>
+	 * This value is assigned when the {@code SiegeClan} is created.
+	 * @return The {@code int} ID of the clan.
+	 */
 	public int getClanId()
 	{
 		return _clanId;
 	}
 	
+	/**
+	 * Retrieves the collection of flags associated with this siege clan.<br>
+	 * The returned {@code Set} contains all {@code Npc} objects currently acting as flags.
+	 * @return A {@code Set} of {@code Npc} objects representing the flags.
+	 */
 	public Set<Npc> getFlag()
 	{
 		return _flag;
 	}
 	
+	/**
+	 * Retrieves the type of the siege clan.<br>
+	 * This method returns the {@code SiegeClanType} associated with this instance.
+	 * @return the current {@code SiegeClanType}
+	 */
 	public SiegeClanType getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Updates the type of the siege clan.<br>
+	 * This method sets the {@code _type} field to the provided value.
+	 * @param setType The new {@code SiegeClanType} to assign.
+	 */
 	public void setType(SiegeClanType setType)
 	{
 		_type = setType;

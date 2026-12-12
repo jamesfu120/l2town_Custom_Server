@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.communitybbs;
 
+/**
+ * Defines the different types of constructors available for creating new topics.<br>
+ * This enum helps determine how a topic is initialized within the community board system.
+ */
 public enum TopicConstructorType
 {
 	RESTORE,

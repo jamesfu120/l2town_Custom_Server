@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the complete list of items available in the {@code ExFestivalBm} secret shop to the client.<br>
+ * It is used to populate the user interface with all relevant reward data.
  * @author Serenitty
  */
 public class ExFestivalBmAllItemInfo extends ServerPacket
 {
 	private final List<SecretShopRewardHolder> _activeRewards;
 	
+	/**
+	 * This constructor initializes the packet with a list of rewards.<br>
+	 * It stores the data needed to send reward information to the client.
+	 * @param activeRewards The list of {@code SecretShopRewardHolder} objects to include in the packet.
+	 */
 	public ExFestivalBmAllItemInfo(List<SecretShopRewardHolder> activeRewards)
 	{
 		_activeRewards = activeRewards;

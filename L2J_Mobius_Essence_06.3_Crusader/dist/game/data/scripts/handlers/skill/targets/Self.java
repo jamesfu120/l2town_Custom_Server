@@ -25,17 +25,35 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target yourself.
+ * This handler is used to target the caster of a skill.<br>
+ * It allows a {@code Skill} to be applied directly to the player who initiated it.
  * @author Nik
  */
 public class Self implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.SELF} value.
+	 * @return The {@code TargetType} enum constant for self-targeting.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.SELF;
 	}
 	
+	/**
+	 * Determines the target for a skill when targeting oneself.<br>
+	 * It checks if the action is allowed in peace zones.<br>
+	 * Returns {@code null} if the skill is blocked by zone rules.
+	 * @param creature The creature attempting to use the skill.
+	 * @param selectedTarget The object currently selected by the user.
+	 * @param skill The skill being executed.
+	 * @param forceUse Whether to force the skill usage regardless of conditions.
+	 * @param dontMove Whether to prevent the creature from moving during the action.
+	 * @param sendMessage Whether to send a system message to the player if blocked.
+	 * @return The {@code Creature} object as the target, or {@code null} if invalid.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

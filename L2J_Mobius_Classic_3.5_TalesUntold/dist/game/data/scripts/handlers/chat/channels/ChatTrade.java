@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Trade chat handler.
+ * Handles messages sent within the trade chat channel.<br>
+ * This class manages how trade-related communications are processed and broadcast to players.
  * @author durgus
  */
 public class ChatTrade implements IChatHandler
@@ -43,6 +44,16 @@ public class ChatTrade implements IChatHandler
 		ChatType.TRADE,
 	};
 	
+	/**
+	 * Handles chat messages sent in the trade channel.<br>
+	 * This method validates player level, chat bans, and location sharing costs.<br>
+	 * It then broadcasts the message to eligible players based on configuration settings.
+	 * @param type The {@code ChatType} of the message.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The target of the message, if any.
+	 * @param text The content of the chat message.
+	 * @param shareLocation Whether the player wants to share their location for a fee.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
@@ -72,7 +83,7 @@ public class ChatTrade implements IChatHandler
 				return;
 			}
 			
-			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.inObserverMode() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
+			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.getObserverMode().isActive() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
 			{
 				activeChar.sendPacket(SystemMessageId.THE_SELECTED_SHARE_LOCATION_MESSAGE_CANNOT_BE_USED_BECAUSE_THE_CONDITIONS_HAVE_NOT_BEEN_MET);
 				return;
@@ -145,6 +156,11 @@ public class ChatTrade implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of chat types handled by this class.<br>
+	 * This method returns an array of {@code ChatType}.
+	 * @return An array containing all supported {@code ChatType} values.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

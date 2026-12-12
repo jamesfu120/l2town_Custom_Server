@@ -94,6 +94,11 @@ public class Q10958_ExploringNewOpportunities extends Quest
 			}
 			case "34138-04.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

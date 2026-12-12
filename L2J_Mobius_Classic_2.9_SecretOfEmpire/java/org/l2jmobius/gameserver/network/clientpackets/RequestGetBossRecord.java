@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
- * Format: (ch) d
+ * This packet is sent by the client to request boss record information.<br>
+ * It contains a {@code char} identifier and a {@code double} value.
  * @author -Wooden-
  */
 public class RequestGetBossRecord extends ClientPacket

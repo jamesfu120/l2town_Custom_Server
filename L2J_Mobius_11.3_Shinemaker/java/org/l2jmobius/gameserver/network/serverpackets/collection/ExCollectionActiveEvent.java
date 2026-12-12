@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client about an active event related to a collection.<br>
+ * It is used to synchronize collection-based events between the server and the player.
  * @author Fakee
  */
 public class ExCollectionActiveEvent extends ServerPacket
 {
 	private final List<CollectionDataHolder> _collections;
 	
+	/**
+	 * Initializes a new {@code ExCollectionActiveEvent}.<br>
+	 * This constructor populates the collection list using tab ID {@code 7}.<br>
+	 * It retrieves data from the {@code CollectionData} instance.
+	 */
 	public ExCollectionActiveEvent()
 	{
 		_collections = CollectionData.getInstance().getCollectionsByTabId(7);

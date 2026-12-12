@@ -26,6 +26,11 @@ import org.l2jmobius.gameserver.managers.events.BlackCouponManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.blackcoupon.ItemRestoreList;
 
+/**
+ * This packet is sent by the client to request a list of items that can be restored.<br>
+ * It allows the {@code BlackCouponManager} to provide the necessary data for item restoration.<br>
+ * The server responds with an {@code ItemRestoreList}.
+ */
 public class RequestItemRestoreList extends ClientPacket
 {
 	private short _category;

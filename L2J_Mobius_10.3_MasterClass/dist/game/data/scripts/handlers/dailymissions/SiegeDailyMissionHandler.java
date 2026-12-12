@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
 
 /**
+ * Handles the logic for daily missions related to castle sieges.<br>
+ * It manages mission progress and rewards based on {@code SiegeClan} activities.<br>
+ * This class extends {@code AbstractDailyMissionHandler} to process specific siege events.
  * @author UnAfraid
  */
 public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
@@ -41,22 +44,42 @@ public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _minClanMasteryLevel;
 	private int _ownerId;
 	
+	/**
+	 * Initializes the handler with specific mission data.<br>
+	 * It sets the minimum and maximum level requirements from the {@code DailyMissionDataHolder}.
+	 * @param holder The data container for this daily mission.
+	 */
 	public SiegeDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
 		_missionId = holder.getId();
-		_minLevel = holder.getParams().getInt("minLevel", 0);
-		_maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
-		_minClanLevel = holder.getParams().getInt("minClanLevel", 0);
-		_minClanMasteryLevel = holder.getParams().getInt("minClanMasteryLevel", 0);
+		final int minLevel = holder.getParams().getInt("minLevel", 0);
+		_minLevel = minLevel;
+		final int maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
+		_maxLevel = maxLevel;
+		final int minClanLevel = holder.getParams().getInt("minClanLevel", 0);
+		_minClanLevel = minClanLevel;
+		final int minClanMasteryLevel = holder.getParams().getInt("minClanMasteryLevel", 0);
+		_minClanMasteryLevel = minClanMasteryLevel;
 	}
 	
+	/**
+	 * Initializes the handler for siege daily missions.<br>
+	 * This method registers a listener for the {@code ON_CASTLE_SIEGE_OWNER_CHANGE} event.<br>
+	 * It ensures that the system can respond when a castle siege owner changes.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(this, EventType.ON_CASTLE_SIEGE_OWNER_CHANGE, (OnCastleSiegeOwnerChange event) -> onSiegeOwnerChange(event), this));
 	}
 	
+	/**
+	 * Checks if the siege daily mission is available for a specific player.<br>
+	 * It verifies that the player has an active entry with the {@code AVAILABLE} status.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the mission is available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -75,6 +98,12 @@ public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a castle siege owner changes.<br>
+	 * This method checks if the current mission is for attacking or defending.<br>
+	 * It identifies the winning clans and processes their rewards.
+	 * @param event The {@code OnCastleSiegeOwnerChange} event containing siege details.
+	 */
 	private void onSiegeOwnerChange(OnCastleSiegeOwnerChange event)
 	{
 		if (_missionId == 2103) // Castle Siege: Successful Attack
@@ -89,6 +118,13 @@ public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Verifies if the player belongs to a clan that meets the required level and mastery.<br>
+	 * This method checks both the {@code Clan} level and specific mastery levels.<br>
+	 * It returns {@code false} if the {@code Player} object is {@code null}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the clan requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkClan(Player player)
 	{
 		if (player == null)
@@ -101,6 +137,12 @@ public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
 		return ((clan.getLevel() >= _minClanLevel) && (clanMastery >= _minClanMasteryLevel));
 	}
 	
+	/**
+	 * Processes the {@code SiegeClan} to update daily missions for its members.<br>
+	 * It checks if each online member is within the required level range.<br>
+	 * Valid members will have their mission status set to {@code AVAILABLE}.
+	 * @param siegeClan The {@code SiegeClan} object containing the clan ID.
+	 */
 	private void processSiegeClan(SiegeClan siegeClan)
 	{
 		final Clan clan = ClanTable.getInstance().getClan(siegeClan.getClanId());
@@ -110,7 +152,8 @@ public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
 			{
 				clan.getOnlineMembers(0).forEach(player ->
 				{
-					if ((player.getLevel() < _minLevel) || (player.getLevel() > _maxLevel) || !checkClan(player))
+					final int playerLevel = player.getLevel();
+					if ((playerLevel < _minLevel) || (playerLevel > _maxLevel) || !checkClan(player))
 					{
 						return;
 					}

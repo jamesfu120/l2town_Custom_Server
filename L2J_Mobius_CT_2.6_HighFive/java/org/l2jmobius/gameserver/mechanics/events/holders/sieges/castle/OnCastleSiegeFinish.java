@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.siege.Siege;
 
 /**
+ * This class represents an event triggered when a castle siege has concluded.<br>
+ * It holds the necessary data to handle logic following the end of a {@code Siege}.
  * @author UnAfraid
  */
 public class OnCastleSiegeFinish implements IBaseEvent
 {
 	private final Siege _siege;
 	
+	/**
+	 * This constructor initializes a new {@code OnCastleSiegeFinish} event.<br>
+	 * It stores the specific {@code Siege} that has just ended.
+	 * @param siege The {@code Siege} object associated with this event.
+	 */
 	public OnCastleSiegeFinish(Siege siege)
 	{
 		_siege = siege;
 	}
 	
+	/**
+	 * Retrieves the {@code Siege} object associated with this event.<br>
+	 * This method provides access to the specific siege data.
+	 * @return The {@code Siege} instance.
+	 */
 	public Siege getSiege()
 	{
 		return _siege;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from the {@code EventType} enum.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

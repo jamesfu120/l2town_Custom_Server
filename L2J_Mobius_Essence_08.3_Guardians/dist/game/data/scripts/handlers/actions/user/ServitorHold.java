@@ -23,11 +23,21 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Servitor hold position player action handler.
+ * Handles the player action for commanding a servitor to hold its current position.<br>
+ * This class processes the logic when a {@code Player} interacts with a servitor to stay put.
  * @author Nik
  */
 public class ServitorHold implements IActionUserHandler
 {
+	/**
+	 * Handles the action for a player to hold their servitors.<br>
+	 * It checks if the player owns any servitors.<br>
+	 * It notifies all non-betrayed servitors to change their follow status.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param data The {@code ActionDataHolder} containing information about the action.
+	 * @param ctrlPressed A boolean indicating if the {@code Ctrl} key is pressed.
+	 * @param shiftPressed A boolean indicating if the {@code Shift} key is pressed.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -49,6 +59,11 @@ public class ServitorHold implements IActionUserHandler
 		});
 	}
 	
+	/**
+	 * Checks if the current action is related to a pet.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if this is a pet action.
+	 */
 	@Override
 	public boolean isPetAction()
 	{

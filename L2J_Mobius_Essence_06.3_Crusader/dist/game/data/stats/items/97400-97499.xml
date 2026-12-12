@@ -324,7 +324,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="40099" level="1" /> <!-- Red Lantern - 1st Place -->
+			<skill id="40099" level="2" /> <!-- Red Lantern - 1st Place -->
 		</skills>
 	</item>
 	<item id="97416" name="Purple Lantern (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -339,7 +339,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="40100" level="1" /> <!-- Purple Lantern - 2nd Place -->
+			<skill id="40100" level="2" /> <!-- Purple Lantern - 2nd Place -->
 		</skills>
 	</item>
 	<item id="97417" name="Blue Lantern (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -354,7 +354,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="40101" level="1" /> <!-- Blue Lantern - 3rd Place -->
+			<skill id="40101" level="2" /> <!-- Blue Lantern - 3rd Place -->
 		</skills>
 	</item>
 	<item id="97418" name="Green Lantern (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -369,7 +369,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="40102" level="1" /> <!-- Green Lantern - 4th Place -->
+			<skill id="40102" level="2" /> <!-- Green Lantern - 4th Place -->
 		</skills>
 	</item>
 	<item id="97419" name="Rare Accessory Pack" additionalName="Sealed" type="EtcItem">
@@ -963,6 +963,8 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="97450" name="Shining Seal Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -1053,6 +1055,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="5" />
 		<stats>
 			<stat type="pDef">30</stat>
 		</stats>

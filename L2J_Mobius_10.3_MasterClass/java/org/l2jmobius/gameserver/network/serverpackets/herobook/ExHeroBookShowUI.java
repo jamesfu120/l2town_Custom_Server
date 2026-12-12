@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to display the Hero Book user interface.<br>
+ * It handles the visual representation of hero books for the player.
  * @author Index
  */
 public class ExHeroBookShowUI extends ServerPacket

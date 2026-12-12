@@ -69,7 +69,7 @@
 		<stats str="164" int="188" dex="48" wit="71" con="111" men="149">
 			<vitals hp="1277698.80533405" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="42936.9452133851" magical="5005.58282010264" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2959.60951220743" magical="1625.94816873311" />
+			<defence physical="2959.60951220743" magical="1625.94816873311" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="270" />
@@ -161,7 +161,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="242366.202507064" hpRegen="108.35639820142" mp="610.8" mpRegen="2.1" />
 			<attack physical="667.348949019213" magical="142.928040387499" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="533.36238" magical="260.2" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="150" />
@@ -201,7 +201,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="242366.202507064" hpRegen="108.35639820142" mp="610.8" mpRegen="2.1" />
 			<attack physical="667.348949019213" magical="142.928040387499" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="533.36238" magical="260.2" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="150" />
@@ -257,7 +257,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="242366.202507064" hpRegen="108.35639820142" mp="610.8" mpRegen="2.1" />
 			<attack physical="667.348949019213" magical="142.928040387499" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="533.36238" magical="260.2" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="300" />
@@ -723,7 +723,7 @@
 			<skill id="14519" level="1" /> <!-- Fire Pit of Hell -->
 			<skill id="14520" level="1" /> <!-- Ice Box of Hell -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="400">
+		<ai clanHelpRange="400" aggroRange="300">
 			<clanList>
 				<clan>EMBRYO_BOSS</clan>
 			</clanList>
@@ -2227,7 +2227,7 @@
 			<skill id="15599" level="1" /> <!-- Cyclone -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<collision>
 			<radius normal="60" />
 			<height normal="50" />
@@ -2240,7 +2240,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="322249137" hpRegen="36277" mp="47100" mpRegen="30" />
 			<attack physical="47220" magical="8305" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="11040" magical="5333" />
+			<defence physical="11040" magical="5333" evasion="10" />
 			<speed>
 				<walk ground="100" />
 				<run ground="270" />
@@ -2269,7 +2269,7 @@
 			<skill id="15638" level="1" /> <!-- Lindvior -->
 			<skill id="14804" level="10" /> <!-- Damage Reflection Resistance -->
 		</skillList>
-		<ai clanHelpRange="300" aggroRange="300" />
+		<ai clanHelpRange="300" aggroRange="2000" />
 		<collision>
 			<radius normal="350" />
 			<height normal="210" />

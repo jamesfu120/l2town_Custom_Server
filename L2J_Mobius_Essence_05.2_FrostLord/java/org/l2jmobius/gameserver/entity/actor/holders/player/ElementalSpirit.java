@@ -47,6 +47,9 @@ import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.Elemental
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ExElementalSpiritGetExp;
 
 /**
+ * Represents the data and logic for a player's {@code ElementalSpirit}.<br>
+ * This class manages spirit progression, experience, and various attributes.<br>
+ * It handles interactions between the {@code Player} and their specific spirit type.
  * @author JoeAlisson
  */
 public class ElementalSpirit
@@ -59,13 +62,26 @@ public class ElementalSpirit
 	private ElementalSpiritTemplateHolder _template;
 	private final ElementalSpiritDataHolder _data;
 	
+	/**
+	 * Creates a new {@code ElementalSpirit} instance for a specific player.<br>
+	 * This constructor initializes the spirit data based on its type.
+	 * @param type The {@code ElementalSpiritType} of the spirit to create.
+	 * @param owner The {@code Player} who owns this spirit.
+	 */
 	public ElementalSpirit(ElementalSpiritType type, Player owner)
 	{
-		_data = new ElementalSpiritDataHolder(type.getId(), owner.getObjectId());
-		_template = ElementalSpiritData.getInstance().getSpirit(type.getId(), _data.getStage());
+		final byte typeId = type.getId();
+		_data = new ElementalSpiritDataHolder(typeId, owner.getObjectId());
+		_template = ElementalSpiritData.getInstance().getSpirit(typeId, _data.getStage());
 		_owner = owner;
 	}
 	
+	/**
+	 * Creates a new {@code ElementalSpirit} instance using specific data.<br>
+	 * This constructor initializes the spirit with its owner and template information.
+	 * @param data The {@code ElementalSpiritDataHolder} containing the spirit's properties.
+	 * @param owner The {@code Player} who owns this spirit.
+	 */
 	public ElementalSpirit(ElementalSpiritDataHolder data, Player owner)
 	{
 		_owner = owner;
@@ -73,6 +89,12 @@ public class ElementalSpirit
 		_template = ElementalSpiritData.getInstance().getSpirit(data.getType(), data.getStage());
 	}
 	
+	/**
+	 * Adds a specific amount of experience to the {@code ElementalSpirit}.<br>
+	 * This method updates the current experience and checks if a level up occurs.<br>
+	 * It also sends necessary network packets to notify the owner of changes.
+	 * @param experience The amount of experience to add.
+	 */
 	public void addExperience(int experience)
 	{
 		if ((_data.getLevel() == _template.getMaxLevel()) && (_data.getExperience() >= _template.getMaxExperienceAtLevel(_template.getMaxLevel())))
@@ -81,10 +103,11 @@ public class ElementalSpirit
 		}
 		
 		_data.addExperience(experience);
-		_owner.sendPacket(new ExElementalSpiritGetExp(_data.getType(), _data.getExperience()));
+		final long dataExp = _data.getExperience();
+		_owner.sendPacket(new ExElementalSpiritGetExp(_data.getType(), dataExp));
 		_owner.sendPacket(new SystemMessage(SystemMessageId.YOU_HAVE_ACQUIRED_S1_S2_ATTRIBUTE_XP).addInt(experience).addElementalSpirit(_data.getType()));
 		
-		if (_data.getExperience() > getExperienceToNextLevel())
+		if (dataExp > getExperienceToNextLevel())
 		{
 			levelUp();
 			_owner.sendPacket(new SystemMessage(SystemMessageId.S1_ATTRIBUTE_SPIRIT_BECAME_LEVEL_S2).addElementalSpirit(_data.getType()).addByte(_data.getLevel()));
@@ -95,6 +118,11 @@ public class ElementalSpirit
 		}
 	}
 	
+	/**
+	 * Increases the level of the {@code ElementalSpirit}.<br>
+	 * This method checks if the current level is below the maximum allowed.<br>
+	 * It handles experience overflow by resetting it to the required amount for the next level.
+	 */
 	private void levelUp()
 	{
 		do
@@ -111,13 +139,25 @@ public class ElementalSpirit
 		while (_data.getExperience() > getExperienceToNextLevel());
 	}
 	
+	/**
+	 * Decreases the level of the {@code ElementalSpirit} by one.<br>
+	 * This method updates the experience to match the new level.<br>
+	 * It also calls {@code resetCharacteristics()} to clear points.
+	 */
 	public void reduceLevel()
 	{
-		_data.setLevel(Math.max(1, _data.getLevel() - 1));
-		_data.setExperience(ElementalSpiritData.getInstance().getSpirit(_data.getType(), _data.getStage()).getMaxExperienceAtLevel(_data.getLevel() - 1));
+		final int currentLevel = _data.getLevel();
+		_data.setLevel(Math.max(1, currentLevel - 1));
+		_data.setExperience(ElementalSpiritData.getInstance().getSpirit(_data.getType(), _data.getStage()).getMaxExperienceAtLevel(currentLevel - 1));
 		resetCharacteristics();
 	}
 	
+	/**
+	 * Calculates the number of remaining characteristics points for this spirit.<br>
+	 * It subtracts used points from the total allowed by the current stage and level.<br>
+	 * The result is never less than {@code 0}.
+	 * @return the amount of available characteristic points.
+	 */
 	public int getAvailableCharacteristicsPoints()
 	{
 		final int stage = _data.getStage();
@@ -126,6 +166,12 @@ public class ElementalSpirit
 		return max(points - _data.getAttackPoints() - _data.getDefensePoints() - _data.getCritDamagePoints() - _data.getCritRatePoints(), 0);
 	}
 	
+	/**
+	 * Retrieves a specific absorption item from the list of available items.<br>
+	 * It searches for an item that matches the provided {@code itemId}.
+	 * @param itemId The unique identifier of the item to find.
+	 * @return The matching {@code ElementalSpiritAbsorbItemHolder} or {@code null} if not found.
+	 */
 	public ElementalSpiritAbsorbItemHolder getAbsorbItem(int itemId)
 	{
 		for (ElementalSpiritAbsorbItemHolder absorbItem : getAbsorbItems())
@@ -139,6 +185,11 @@ public class ElementalSpirit
 		return null;
 	}
 	
+	/**
+	 * Calculates the total number of fragments that can be extracted from this spirit.<br>
+	 * It uses the current experience and level to determine the amount.
+	 * @return The total extractable amount as an {@code int}.
+	 */
 	public int getExtractAmount()
 	{
 		int amount = Math.round(_data.getExperience() / ElementalSpiritData.FRAGMENT_XP_CONSUME);
@@ -150,6 +201,11 @@ public class ElementalSpirit
 		return amount;
 	}
 	
+	/**
+	 * Resets the {@code ElementalSpirit} to its initial state.<br>
+	 * This method sets the level to {@code 1}.<br>
+	 * It also clears all experience and resets characteristics.
+	 */
 	public void resetStage()
 	{
 		_data.setLevel(1);
@@ -157,11 +213,23 @@ public class ElementalSpirit
 		resetCharacteristics();
 	}
 	
+	/**
+	 * Checks if the spirit is ready to evolve.<br>
+	 * The spirit must be at stage {@code 4} or lower.<br>
+	 * It must also be level {@code 10} with enough experience.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	public boolean canEvolve()
 	{
 		return (_data.getStage() < 5) && (_data.getLevel() == 10) && (_data.getExperience() == getExperienceToNextLevel());
 	}
 	
+	/**
+	 * Upgrades the {@code ElementalSpirit} to the next stage.<br>
+	 * This method resets the level and experience to {@code 0}.<br>
+	 * It also updates the template data based on the new stage.<br>
+	 * Finally, it notifies any listeners of the upgrade event.
+	 */
 	public void upgrade()
 	{
 		_data.increaseStage();
@@ -175,6 +243,10 @@ public class ElementalSpirit
 		}
 	}
 	
+	/**
+	 * Resets all characteristic points to {@code 0}.<br>
+	 * This method clears the current values for attack, defense, critical rate, and critical damage.
+	 */
 	public void resetCharacteristics()
 	{
 		_data.setAttackPoints((byte) 0);
@@ -183,91 +255,180 @@ public class ElementalSpirit
 		_data.setCritDamagePoints((byte) 0);
 	}
 	
+	/**
+	 * Retrieves the type of this elemental spirit.<br>
+	 * This value is obtained from the underlying template.
+	 * @return the {@code byte} type of the spirit.
+	 */
 	public byte getType()
 	{
 		return _template.getType();
 	}
 	
+	/**
+	 * Retrieves the current stage of the elemental spirit.<br>
+	 * This value is obtained from the underlying template.
+	 * @return The current stage as a {@code byte}.
+	 */
 	public byte getStage()
 	{
 		return _template.getStage();
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the NPC associated with this spirit.<br>
+	 * This value is fetched from the internal template.
+	 * @return The {@code int} ID of the NPC.
+	 */
 	public int getNpcId()
 	{
 		return _template.getNpcId();
 	}
 	
+	/**
+	 * Retrieves the current experience points of this {@code ElementalSpirit}.
+	 * @return The total amount of experience as a {@code long}.
+	 */
 	public long getExperience()
 	{
 		return _data.getExperience();
 	}
 	
+	/**
+	 * Calculates the total experience required to reach the next level.<br>
+	 * This value is based on the current level of the {@code ElementalSpirit}.
+	 * @return The amount of experience needed for the next level as a {@code long}.
+	 */
 	public long getExperienceToNextLevel()
 	{
 		return _template.getMaxExperienceAtLevel(_data.getLevel());
 	}
 	
+	/**
+	 * Retrieves the current level of the {@code ElementalSpirit}.<br>
+	 * This value is fetched from the underlying data holder.
+	 * @return the current level as an {@code int}.
+	 */
 	public int getLevel()
 	{
 		return _data.getLevel();
 	}
 	
+	/**
+	 * Retrieves the maximum level for this spirit.<br>
+	 * This value is obtained from the underlying template.
+	 * @return The maximum level as an {@code int}.
+	 */
 	public int getMaxLevel()
 	{
 		return _template.getMaxLevel();
 	}
 	
+	/**
+	 * Retrieves the total attack value of this spirit.<br>
+	 * This calculation combines the base attack from the template and the bonus points.
+	 * @return The total attack value as an {@code int}.
+	 */
 	public int getAttack()
 	{
 		return _template.getAttackAtLevel(_data.getLevel()) + (_data.getAttackPoints() * 5);
 	}
 	
+	/**
+	 * Retrieves the total defense value of the {@code ElementalSpirit}.<br>
+	 * This calculation combines the base defense from the template and the points earned.
+	 * @return The total defense as an {@code int}.
+	 */
 	public int getDefense()
 	{
 		return _template.getDefenseAtLevel(_data.getLevel()) + (_data.getDefensePoints() * 5);
 	}
 	
+	/**
+	 * Retrieves the maximum number of characteristics allowed for this spirit.<br>
+	 * This value is fetched from the underlying {@code ElementalSpiritTemplateHolder}.
+	 * @return The maximum characteristic points as an {@code int}.
+	 */
 	public int getMaxCharacteristics()
 	{
 		return _template.getMaxCharacteristics();
 	}
 	
+	/**
+	 * Retrieves the current attack points for this spirit.<br>
+	 * This value is fetched from the underlying {@code ElementalSpiritData}.
+	 * @return The number of attack points as an {@code int}.
+	 */
 	public int getAttackPoints()
 	{
 		return _data.getAttackPoints();
 	}
 	
+	/**
+	 * Retrieves the current defense points for this spirit.<br>
+	 * This value is fetched from the underlying data holder.
+	 * @return the number of defense points as an {@code int}
+	 */
 	public int getDefensePoints()
 	{
 		return _data.getDefensePoints();
 	}
 	
+	/**
+	 * Retrieves the number of points allocated to critical rate.<br>
+	 * This value is stored in the {@code ElementalSpiritData}.
+	 * @return The current critical rate points as an {@code int}.
+	 */
 	public int getCriticalRatePoints()
 	{
 		return _data.getCritRatePoints();
 	}
 	
+	/**
+	 * Retrieves the current critical damage points for this spirit.<br>
+	 * This value is fetched from the internal data holder.
+	 * @return the number of critical damage points as an {@code int}.
+	 */
 	public int getCriticalDamagePoints()
 	{
 		return _data.getCritDamagePoints();
 	}
 	
+	/**
+	 * Retrieves the list of items required for evolution.<br>
+	 * This method fetches data from the underlying {@code ItemHolder} template.
+	 * @return a {@code List} of {@code ItemHolder} objects needed to evolve.
+	 */
 	public List<ItemHolder> getItemsToEvolve()
 	{
 		return _template.getItemsToEvolve();
 	}
 	
+	/**
+	 * Retrieves the list of items used to absorb this spirit.<br>
+	 * This method returns data from the underlying {@code ElementalSpiritTemplateHolder}.
+	 * @return a {@code List} of {@code ElementalSpiritAbsorbItemHolder} objects.
+	 */
 	public List<ElementalSpiritAbsorbItemHolder> getAbsorbItems()
 	{
 		return _template.getAbsorbItems();
 	}
 	
+	/**
+	 * Retrieves the item ID used for extraction.<br>
+	 * This value is obtained from the internal {@code _template}.
+	 * @return The integer ID of the extract item.
+	 */
 	public int getExtractItem()
 	{
 		return _template.getExtractItem();
 	}
 	
+	/**
+	 * Saves the current state of the elemental spirit to the database.<br>
+	 * This method updates all relevant statistics for the player's character.<br>
+	 * It handles the connection and execution of the SQL query automatically.
+	 */
 	public void save()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -291,36 +452,71 @@ public class ElementalSpirit
 		}
 	}
 	
+	/**
+	 * Increases the attack points of the {@code ElementalSpirit}.<br>
+	 * This method updates the internal data associated with the spirit.
+	 * @param attackPoints The amount of points to add.
+	 */
 	public void addAttackPoints(byte attackPoints)
 	{
 		_data.addAttackPoints(attackPoints);
 	}
 	
+	/**
+	 * Increases the defense points of the elemental spirit.<br>
+	 * This method updates the internal data of the {@code ElementalSpirit}.
+	 * @param defensePoints The amount of defense points to add.
+	 */
 	public void addDefensePoints(byte defensePoints)
 	{
 		_data.addDefensePoints(defensePoints);
 	}
 	
+	/**
+	 * Increases the critical rate points for this spirit.<br>
+	 * This method updates the underlying data structure.
+	 * @param critRatePoints The number of points to add to the critical rate.
+	 */
 	public void addCritRatePoints(byte critRatePoints)
 	{
 		_data.addCritRatePoints(critRatePoints);
 	}
 	
+	/**
+	 * Increases the critical damage points for this spirit.<br>
+	 * This updates the underlying data of the {@code ElementalSpirit}.
+	 * @param critDamagePoints The amount of damage to add.
+	 */
 	public void addCritDamage(byte critDamagePoints)
 	{
 		_data.addCritDamagePoints(critDamagePoints);
 	}
 	
+	/**
+	 * Calculates the total critical rate for this spirit.<br>
+	 * It combines the base rate from the template with any additional points.
+	 * @return The total critical rate as an {@code int}.
+	 */
 	public int getCriticalRate()
 	{
 		return _template.getCriticalRateAtLevel(_data.getLevel()) + getCriticalRatePoints();
 	}
 	
+	/**
+	 * Calculates the total critical damage for this spirit.<br>
+	 * It combines the base value from the template and the added points.
+	 * @return The total critical damage as an {@code int}.
+	 */
 	public int getCriticalDamage()
 	{
 		return _template.getCriticalDamageAtLevel(_data.getLevel()) + getCriticalDamagePoints();
 	}
 	
+	/**
+	 * Updates the usage status of the elemental spirit.<br>
+	 * This method sets whether the spirit is currently active or in use.
+	 * @param value The new status to set as {@code true} for in use or {@code false} otherwise.
+	 */
 	public void setInUse(boolean value)
 	{
 		_data.setInUse(value);

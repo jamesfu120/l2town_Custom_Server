@@ -602,7 +602,7 @@
 		<abnormalType>SHIELD_ATTACK</abnormalType>
 		<activateRate>
 			<value fromLevel="1" toLevel="11">80</value>
-			<value fromLevel="7" toLevel="11" fromSubLevel="2001" toSubLevel="2030">{base + (base / 100 * subIndex)}</value>
+			<value fromLevel="7" toLevel="11" fromSubLevel="201" toSubLevel="230">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectScope>SINGLE</affectScope>
@@ -674,7 +674,7 @@
 					<value level="9">22354</value>
 					<value level="10">23444</value>
 					<value level="11">24534</value>
-					<value fromLevel="7" toLevel="11" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 				</power>
 			</effect>
 			<effect name="PhysicalDefence">
@@ -692,7 +692,7 @@
 			<effect name="Speed">
 				<amount>
 					<value fromLevel="1" toLevel="11">-120</value>
-					<value fromLevel="7" toLevel="11" fromSubLevel="3001" toSubLevel="3030">{base + (-2 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="301" toSubLevel="330">{base + (-2 * subIndex)}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -805,7 +805,7 @@
 		<abnormalType>SPEED_DOWN</abnormalType>
 		<activateRate>
 			<value fromLevel="1" toLevel="11">100</value>
-			<value fromLevel="7" toLevel="11" fromSubLevel="2001" toSubLevel="2030">{base + (base / 100 * subIndex)}</value>
+			<value fromLevel="7" toLevel="11" fromSubLevel="201" toSubLevel="230">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
@@ -879,7 +879,7 @@
 					<value level="9">27148</value>
 					<value level="10">28472</value>
 					<value level="11">29796</value>
-					<value fromLevel="7" toLevel="11" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 				</power>
 				<overHit>true</overHit>
 			</effect>
@@ -887,9 +887,9 @@
 				<amount>-70</amount>
 				<mode>DIFF</mode>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="7" toLevel="11" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="PhysicalDefence" fromLevel="7" toLevel="11" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="7" toLevel="11" fromSubLevel="3001" toSubLevel="3030">{-0.6 - (0.4 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="301" toSubLevel="330">{-0.6 - (0.4 * subIndex)}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -1002,7 +1002,7 @@
 		<abnormalType>CRITICAL_DMG_DOWN</abnormalType>
 		<activateRate>
 			<value fromLevel="1" toLevel="11">200</value>
-			<value fromLevel="7" toLevel="11" fromSubLevel="2001" toSubLevel="2030">{base + (base / 100 * subIndex)}</value>
+			<value fromLevel="7" toLevel="11" fromSubLevel="201" toSubLevel="230">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>MAGIC</basicProperty>
@@ -1078,7 +1078,7 @@
 					<value level="9">34357</value>
 					<value level="10">35175</value>
 					<value level="11">36811</value>
-					<value fromLevel="7" toLevel="11" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 				</power>
 				<overHit>true</overHit>
 			</effect>
@@ -1093,9 +1093,9 @@
 				<amount>-20</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="7" toLevel="11" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="PhysicalDefence" fromLevel="7" toLevel="11" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="7" toLevel="11" fromSubLevel="3001" toSubLevel="3030">{-0.6 - 0.4 * subIndex}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="301" toSubLevel="330">{-0.6 - 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -1206,7 +1206,7 @@
 		<abnormalVisualEffect>STUN</abnormalVisualEffect>
 		<activateRate>
 			<value fromLevel="1" toLevel="8">90</value>
-			<value fromLevel="4" toLevel="8" fromSubLevel="2001" toSubLevel="2030">{base + base / 100 * subIndex}</value>
+			<value fromLevel="4" toLevel="8" fromSubLevel="201" toSubLevel="230">{base + base / 100 * subIndex}</value>
 		</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -1267,15 +1267,15 @@
 					<value level="6">18453</value>
 					<value level="7">19353</value>
 					<value level="8">20253</value>
-					<value fromLevel="4" toLevel="8" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+					<value fromLevel="4" toLevel="8" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 				</power>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="4" toLevel="8" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="PhysicalDefence" fromLevel="4" toLevel="8" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="4" toLevel="8" fromSubLevel="3001" toSubLevel="3030">{-0.6 - (0.4 * subIndex)}</value>
+					<value fromLevel="4" toLevel="8" fromSubLevel="301" toSubLevel="330">{-0.6 - (0.4 * subIndex)}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -1388,7 +1388,7 @@
 		<abnormalVisualEffect>STUN</abnormalVisualEffect>
 		<activateRate>
 			<value fromLevel="1" toLevel="10">70</value>
-			<value fromLevel="6" toLevel="10" fromSubLevel="2001" toSubLevel="2030">{base + (base / 100 * subIndex)}</value>
+			<value fromLevel="6" toLevel="10" fromSubLevel="201" toSubLevel="230">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -1458,15 +1458,15 @@
 					<value level="8">14897</value>
 					<value level="9">15623</value>
 					<value level="10">16349</value>
-					<value fromLevel="6" toLevel="10" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+					<value fromLevel="6" toLevel="10" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 				</power>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="4" toLevel="8" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="PhysicalDefence" fromLevel="4" toLevel="8" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="4" toLevel="8" fromSubLevel="3001" toSubLevel="3030">{-0.6 - 0.4 * subIndex}</value>
+					<value fromLevel="4" toLevel="8" fromSubLevel="301" toSubLevel="330">{-0.6 - 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -1634,6 +1634,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1651,16 +1652,16 @@
 					<value level="9">18045</value>
 					<value level="10">19013</value>
 					<value level="11">19981</value>
-					<value fromLevel="7" toLevel="11" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 				</power>
 				<overHit>true</overHit>
 				<criticalChance>
 					<value fromLevel="1" toLevel="11">10</value>
-					<value fromLevel="7" toLevel="11" fromSubLevel="2001" toSubLevel="2030">{base + (base / 100 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="201" toSubLevel="230">{base + (base / 100 * subIndex)}</value>
 				</criticalChance>
 				<pDefMod>
 					<value fromLevel="1" toLevel="11">1</value>
-					<value fromLevel="7" toLevel="11" fromSubLevel="3001" toSubLevel="3030">{0.99 - 0.006 * (subIndex - 1)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="301" toSubLevel="330">{0.99 - 0.006 * (subIndex - 1)}</value>
 				</pDefMod>
 			</effect>
 		</effects>
@@ -1772,7 +1773,7 @@
 		<abnormalType>HEAL_EFFECT_DOWN</abnormalType>
 		<activateRate>
 			<value fromLevel="1" toLevel="11">80</value>
-			<value fromLevel="7" toLevel="11" fromSubLevel="2001" toSubLevel="2030">{base + (base / 100 * subIndex)}</value>
+			<value fromLevel="7" toLevel="11" fromSubLevel="201" toSubLevel="230">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
@@ -1840,16 +1841,16 @@
 					<value level="9">23468</value>
 					<value level="10">24612</value>
 					<value level="11">25756</value>
-					<value fromLevel="7" toLevel="11" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 				</power>
 			</effect>
 			<effect name="HealEffect">
 				<amount>-90</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="7" toLevel="11" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="PhysicalDefence" fromLevel="7" toLevel="11" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="7" toLevel="11" fromSubLevel="3001" toSubLevel="3030">{-0.6 - (0.4 * subIndex)}</value>
+					<value fromLevel="7" toLevel="11" fromSubLevel="301" toSubLevel="330">{-0.6 - (0.4 * subIndex)}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -2084,8 +2085,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="7">30</value>
-			<value fromLevel="3" toLevel="7" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="3" toLevel="7" fromSubLevel="1011" toSubLevel="1030">{base + 10 + (subIndex - 10 * 0.5)}</value>
+			<value fromLevel="3" toLevel="7" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="3" toLevel="7" fromSubLevel="111" toSubLevel="130">{base + 10 + (subIndex - 10 * 0.5)}</value>
 		</abnormalTime>
 		<abnormalType>PD_UP_SPECIAL</abnormalType>
 		<abnormalVisualEffect>ULTIMATE_DEFENCE</abnormalVisualEffect>
@@ -2178,15 +2179,15 @@
 					<value level="7">100</value>
 				</amount>
 			</effect>
-			<effect name="PhysicalAttack" fromLevel="3" toLevel="7" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="PhysicalAttack" fromLevel="3" toLevel="7" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="3" toLevel="7" fromSubLevel="2001" toSubLevel="2030">{0.6 + (0.4 * subIndex)}</value>
+					<value fromLevel="3" toLevel="7" fromSubLevel="201" toSubLevel="230">{0.6 + (0.4 * subIndex)}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="3" toLevel="7" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="Speed" fromLevel="3" toLevel="7" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="3" toLevel="7" fromSubLevel="3001" toSubLevel="3030">{2 * subIndex}</value>
+					<value fromLevel="3" toLevel="7" fromSubLevel="301" toSubLevel="330">{2 * subIndex}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -2241,7 +2242,7 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="2">10</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1030">{base + (0.5 * subIndex)}</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="101" toSubLevel="130">{base + (0.5 * subIndex)}</value>
 		</abnormalTime>
 		<abnormalType>SACRIFICE</abnormalType>
 		<affectObject>FRIEND_PC</affectObject>
@@ -2279,9 +2280,9 @@
 					<value level="2">90</value>
 				</amount>
 			</effect>
-			<effect name="DefenceCriticalDamage" fromLevel="1" toLevel="2" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="DefenceCriticalDamage" fromLevel="1" toLevel="2" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="2" fromSubLevel="2001" toSubLevel="2030">{1 + ((subIndex - 1) * 0.5)}</value>
+					<value fromLevel="1" toLevel="2" fromSubLevel="201" toSubLevel="230">{1 + ((subIndex - 1) * 0.5)}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -2336,7 +2337,7 @@
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="5">15</value>
-			<value fromLevel="1" toLevel="5" fromSubLevel="1001" toSubLevel="1030">{base + (0.5 * subIndex)}</value>
+			<value fromLevel="1" toLevel="5" fromSubLevel="101" toSubLevel="130">{base + (0.5 * subIndex)}</value>
 		</abnormalTime>
 		<abnormalType>TRANSFER_DAMAGE</abnormalType>
 		<affectObject>FRIEND</affectObject>
@@ -2407,7 +2408,7 @@
 			<effect name="Speed">
 				<amount>
 					<value fromLevel="1" toLevel="5">80</value>
-					<value fromLevel="1" toLevel="5" fromSubLevel="2001" toSubLevel="2030">{base + (2 * subIndex)}</value>
+					<value fromLevel="1" toLevel="5" fromSubLevel="201" toSubLevel="230">{base + (2 * subIndex)}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -2516,7 +2517,7 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="7">10</value>
-			<value fromLevel="3" toLevel="7" fromSubLevel="1001" toSubLevel="1030">{base + 0.5 * subIndex}</value>
+			<value fromLevel="3" toLevel="7" fromSubLevel="101" toSubLevel="130">{base + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>REFLECT_MAGIC_DD</abnormalType>
 		<affectScope>SINGLE</affectScope>
@@ -2560,9 +2561,9 @@
 				<amount>50</amount>
 				<type>MAGIC</type>
 			</effect>
-			<effect name="PhysicalAttack" fromLevel="3" toLevel="7" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="PhysicalAttack" fromLevel="3" toLevel="7" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="3" toLevel="7" fromSubLevel="2001" toSubLevel="2030">{0.6 + 0.4 * subIndex}</value>
+					<value fromLevel="3" toLevel="7" fromSubLevel="201" toSubLevel="230">{0.6 + 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -2616,7 +2617,7 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">10</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1030">{base + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="130">{base + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>RESIST_DEATH</abnormalType>
 		<affectScope>SINGLE</affectScope>
@@ -2632,15 +2633,15 @@
 		<staticReuse>true</staticReuse>
 		<effects>
 			<effect name="IgnoreDeath" />
-			<effect name="PhysicalAttack" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="PhysicalAttack" fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">{0.6 + 0.4 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">{0.6 + 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="3001" toSubLevel="3030">{2 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="301" toSubLevel="330">{2 * subIndex}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -2788,16 +2789,16 @@
 					<value level="3">43471</value>
 					<value level="4">45591</value>
 					<value level="5">47711</value>
-					<value fromLevel="1" toLevel="5" fromSubLevel="1001" toSubLevel="1030">{base + base / 100 * subIndex}</value>
+					<value fromLevel="1" toLevel="5" fromSubLevel="101" toSubLevel="130">{base + base / 100 * subIndex}</value>
 				</power>
 				<overHit>true</overHit>
 				<criticalChance>
 					<value fromLevel="1" toLevel="5">1</value>
-					<value fromLevel="1" toLevel="5" fromSubLevel="2001" toSubLevel="2030">{base + base / 100 * subIndex}</value>
+					<value fromLevel="1" toLevel="5" fromSubLevel="201" toSubLevel="230">{base + base / 100 * subIndex}</value>
 				</criticalChance>
 				<pDefMod>
 					<value fromLevel="1" toLevel="5">1</value>
-					<value fromLevel="1" toLevel="5" fromSubLevel="3001" toSubLevel="3030">{0.99 - 0.006 * (subIndex - 1)}</value>
+					<value fromLevel="1" toLevel="5" fromSubLevel="301" toSubLevel="330">{0.99 - 0.006 * (subIndex - 1)}</value>
 				</pDefMod>
 			</effect>
 		</effects>
@@ -2830,7 +2831,7 @@
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">15</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1030">{base + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="130">{base + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>TRANSFER_DAMAGE</abnormalType>
 		<affectObject>FRIEND</affectObject>
@@ -2860,9 +2861,9 @@
 			<effect name="GetDamageLimit">
 				<amount>10</amount>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">{2 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">{2 * subIndex}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -3080,7 +3081,7 @@
 		<abnormalType>TARGET_LOCK</abnormalType>
 		<activateRate>
 			<value fromLevel="1" toLevel="9">90</value>
-			<value fromLevel="5" toLevel="9" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+			<value fromLevel="5" toLevel="9" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectScope>SINGLE</affectScope>
@@ -3130,15 +3131,15 @@
 				<skillId>10060</skillId> <!-- Aggression Attack -->
 				<skillLevel>1</skillLevel>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="5" toLevel="9" fromSubLevel="2001" toSubLevel="3030">
+			<effect name="PhysicalDefence" fromLevel="5" toLevel="9" fromSubLevel="201" toSubLevel="330">
 				<amount>
-					<value fromLevel="5" toLevel="9" fromSubLevel="2001" toSubLevel="2030">{-0.6 - (0.4 * subIndex)}</value>
+					<value fromLevel="5" toLevel="9" fromSubLevel="201" toSubLevel="230">{-0.6 - (0.4 * subIndex)}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="5" toLevel="9" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="Speed" fromLevel="5" toLevel="9" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="5" toLevel="9" fromSubLevel="3001" toSubLevel="3030">{-2 * subIndex}</value>
+					<value fromLevel="5" toLevel="9" fromSubLevel="301" toSubLevel="330">{-2 * subIndex}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -3194,7 +3195,7 @@
 		<abnormalType>TARGET_LOCK</abnormalType>
 		<activateRate>
 			<value fromLevel="1" toLevel="8">80</value>
-			<value fromLevel="4" toLevel="8" fromSubLevel="1001" toSubLevel="1030">{base + (base / 100 * subIndex)}</value>
+			<value fromLevel="4" toLevel="8" fromSubLevel="101" toSubLevel="130">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectLimit>10-10</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -3250,15 +3251,15 @@
 				<skillId>10060</skillId> <!-- Aggression Attack -->
 				<skillLevel>1</skillLevel>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="5" toLevel="9" fromSubLevel="2001" toSubLevel="3030">
+			<effect name="PhysicalDefence" fromLevel="5" toLevel="9" fromSubLevel="201" toSubLevel="330">
 				<amount>
-					<value fromLevel="5" toLevel="8" fromSubLevel="2001" toSubLevel="2030">{-0.6 - (0.4 * subIndex)}</value>
+					<value fromLevel="5" toLevel="8" fromSubLevel="201" toSubLevel="230">{-0.6 - (0.4 * subIndex)}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="5" toLevel="9" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="Speed" fromLevel="5" toLevel="9" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="5" toLevel="8" fromSubLevel="3001" toSubLevel="3030">{-2 * subIndex}</value>
+					<value fromLevel="5" toLevel="8" fromSubLevel="301" toSubLevel="330">{-2 * subIndex}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -5302,7 +5303,7 @@
 			<value level="3">95</value>
 			<value level="4">99</value>
 		</magicLevel>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -5633,7 +5634,15 @@
 			<value level="6">103</value>
 			<value level="7">105</value>
 		</magicLevel>
-		<mpConsume>96</mpConsume>
+		<mpConsume>
+			<value level="1">96</value>
+			<value level="2">96</value>
+			<value level="3">96</value>
+			<value level="4">96</value>
+			<value level="5">48</value>
+			<value level="6">51</value>
+			<value level="7">53</value>
+		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonCubic" />
@@ -6159,7 +6168,8 @@
 		<effectPoint>867</effectPoint>
 		<hitTime>200</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>35</mpConsume>
+		<mpConsume>28</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="DispelByCategory">

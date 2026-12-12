@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * LindviorBoss AI
+ * This class handles the artificial intelligence for the {@code Lindvior} boss.<br>
+ * It defines the behaviors and logic used by the boss during combat.
  * @author Gigi
  * @date 2017-08-02 - [11:05:21]
  */
@@ -59,6 +60,10 @@ public class LindviorBoss extends Script
 	private static final int CHANCE_TORNADO = 6;
 	private static final int CHANCE_LINDVIORS_ATTACK = 1;
 	
+	/**
+	 * Initializes a new instance of the {@code LindviorBoss} class.<br>
+	 * This constructor registers the required attack and spawn IDs for the boss.
+	 */
 	public LindviorBoss()
 	{
 		super();
@@ -66,6 +71,15 @@ public class LindviorBoss extends Script
 		addSpawnId(LINDVIOR_FLY);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} performs an attack.<br>
+	 * This method determines which skill to cast based on the NPC type and random chance.<br>
+	 * It ensures the NPC is not currently casting before selecting a new action.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param attacker The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt by the attack.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -155,6 +169,12 @@ public class LindviorBoss extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when the boss first appears in the world.<br>
+	 * It enables random walking for the {@code Npc}.<br>
+	 * It also triggers the initial cast of a skill.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -162,6 +182,11 @@ public class LindviorBoss extends Script
 		npc.doCast(MASS_HELL_BINDING.getSkill());
 	}
 	
+	/**
+	 * This is the entry point for the {@code LindviorBoss} class.<br>
+	 * It initializes a new instance of the boss script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LindviorBoss();

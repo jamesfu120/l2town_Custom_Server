@@ -28,15 +28,29 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.managers.FortSiegeManager;
+import org.l2jmobius.gameserver.mechanics.siege.Fort;
+import org.l2jmobius.gameserver.mechanics.siege.FortSiege;
 import org.l2jmobius.gameserver.mechanics.siege.FortSpawnHolder;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
+/**
+ * Represents the commander of a fort during siege events.<br>
+ * This class handles specific behaviors and logic for the fort leader entity.<br>
+ * It extends {@code Defender} to provide specialized functionality for fort defense.
+ */
 public class FortCommander extends Defender
 {
 	private boolean _canTalk;
 	
+	/**
+	 * Creates a new {@code FortCommander} instance.<br>
+	 * This constructor initializes the commander using a specific template.<br>
+	 * It sets the instance type to {@code InstanceType.FortCommander}.<br>
+	 * It also enables the ability for the commander to talk.
+	 * @param template The {@code NpcTemplate} used to define the commander's properties.
+	 */
 	public FortCommander(NpcTemplate template)
 	{
 		super(template);
@@ -45,8 +59,11 @@ public class FortCommander extends Defender
 	}
 	
 	/**
-	 * Return True if a siege is in progress and the Creature attacker isn't a Defender.
-	 * @param attacker The Creature that the Commander try to attack
+	 * Checks if the commander can be attacked by a specific creature.<br>
+	 * The attacker must be a player and not a defender during an active siege.<br>
+	 * This method returns {@code false} if the attacker is {@code null}.
+	 * @param attacker The {@code Creature} attempting to perform the attack.
+	 * @return {@code true} if the commander can be attacked, otherwise {@code false}.
 	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
@@ -57,9 +74,25 @@ public class FortCommander extends Defender
 		}
 		
 		// Attackable during siege by all except defenders.
-		return ((getFort() != null) && (getFort().getResidenceId() > 0) && getFort().getSiege().isInProgress() && !getFort().getSiege().checkIsDefender(attacker.getClan()));
+		final Fort fort = getFort();
+		if (fort != null)
+		{
+			final FortSiege siege = fort.getSiege();
+			final boolean isInProgress = siege.isInProgress();
+			return ((fort.getResidenceId() > 0) && isInProgress && !siege.checkIsDefender(attacker.getClan()));
+		}
+		
+		return false;
 	}
 	
+	/**
+	 * Updates the hate level of a target based on an attack.<br>
+	 * This method checks if the {@code attacker} is a {@code FortCommander}.<br>
+	 * If it is not, the damage and aggro are passed to the parent class.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param damage The amount of damage dealt.
+	 * @param aggro The amount of hate to add.
+	 */
 	@Override
 	public void addDamageHate(Creature attacker, long damage, long aggro)
 	{
@@ -74,6 +107,13 @@ public class FortCommander extends Defender
 		}
 	}
 	
+	/**
+	 * Handles the logic for when this commander dies.<br>
+	 * It checks if the death is successful before updating the siege status.<br>
+	 * If a siege is active, it notifies the system that the commander was killed.
+	 * @param killer The {@code Creature} that caused the death.
+	 * @return {@code true} if the death was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -91,22 +131,33 @@ public class FortCommander extends Defender
 	}
 	
 	/**
-	 * This method forces guard to return to home location previously set
+	 * Moves the commander back to its original spawn location.<br>
+	 * This method clears all current aggro targets.<br>
+	 * It updates the AI intention if the entity has one.
 	 */
 	@Override
 	public void returnHome()
 	{
-		if (!isInsideRadius2D(getSpawn(), 200))
+		final Spawn spawn = getSpawn();
+		if (!isInsideRadius2D(spawn, 200))
 		{
 			clearAggroList();
 			
 			if (hasAI())
 			{
-				getAI().setIntentionMoveTo(getSpawn().getLocation());
+				getAI().setIntentionMoveTo(spawn.getLocation());
 			}
 		}
 	}
 	
+	/**
+	 * Applies damage to a {@code Creature}.<br>
+	 * This method also triggers specific NPC shouts based on the current spawn.<br>
+	 * It calls the superclass {@code addDamage} method to process the actual health reduction.
+	 * @param creature The {@code Creature} receiving the damage.
+	 * @param damage The amount of damage to apply.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void addDamage(Creature creature, int damage, Skill skill)
 	{
@@ -170,16 +221,31 @@ public class FortCommander extends Defender
 		}
 	}
 	
+	/**
+	 * Sets whether the {@code FortCommander} is allowed to speak.<br>
+	 * Use {@code true} to enable speech and {@code false} to disable it.
+	 * @param value The new status for speaking.
+	 */
 	void setCanTalk(boolean value)
 	{
 		_canTalk = value;
 	}
 	
+	/**
+	 * Checks if the commander is allowed to speak.<br>
+	 * This method returns the current state of the {@code _canTalk} flag.
+	 * @return {@code true} if the commander can talk, {@code false} otherwise.
+	 */
 	private boolean canTalk()
 	{
 		return _canTalk;
 	}
 	
+	/**
+	 * Checks if the commander plays random animations.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if random animations are enabled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean hasRandomAnimation()
 	{

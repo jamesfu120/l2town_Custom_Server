@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.bosses.Beleth;
 
@@ -33,6 +37,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.instance.GrandBoss;
+import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.GrandBossManager;
@@ -51,7 +56,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Beleth's AI.
+ * This class handles the artificial intelligence for the boss {@code Beleth}.<br>
+ * It manages the boss behaviors and logic by extending the {@code Script} class.
  * @author Treat, Sahar
  */
 public class Beleth extends Script
@@ -101,6 +107,11 @@ public class Beleth extends Script
 	private long _lastAttack;
 	private final List<Npc> _minions = new CopyOnWriteArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code Beleth} class.<br>
+	 * This method initializes all necessary event IDs and NPC data.<br>
+	 * It also manages the boss status and opens the initial door.
+	 */
 	private Beleth()
 	{
 		addEnterZoneId(ZONE.getId());
@@ -121,7 +132,7 @@ public class Beleth extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("BELETH_UNLOCK", time, null, null);
+				startScriptTimer("BELETH_UNLOCK", time);
 			}
 			else
 			{
@@ -136,8 +147,15 @@ public class Beleth extends Script
 		DoorData.getInstance().getDoor(DOOR1).openMe();
 	}
 	
+	/**
+	 * Handles specific game events for the boss encounter.<br>
+	 * It manages sequence triggers like spawning, camera movements, and skill casting.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -172,31 +190,31 @@ public class Beleth extends Script
 				ZONE.broadcastPacket(new PlaySound(1, "BS07_A", 1, _camera1.getObjectId(), _camera1.getX(), _camera1.getY(), _camera1.getZ()));
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 400, 75, -25, 0, 2500, 0, 0, 1, 0, 0));
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 400, 75, -25, 0, 2500, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN2", 300, null, null);
+				startScriptTimer("SPAWN2", 300);
 				break;
 			}
 			case "SPAWN2":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 1800, -45, -45, 5000, 5000, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN3", 4900, null, null);
+				startScriptTimer("SPAWN3", 4900);
 				break;
 			}
 			case "SPAWN3":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 2500, -120, -45, 5000, 5000, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN4", 4900, null, null);
+				startScriptTimer("SPAWN4", 4900);
 				break;
 			}
 			case "SPAWN4":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera2, 2200, 130, 0, 0, 1500, -20, 15, 1, 0, 0));
-				startQuestTimer("SPAWN5", 1400, null, null);
+				startScriptTimer("SPAWN5", 1400);
 				break;
 			}
 			case "SPAWN5":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera2, 2300, 100, 0, 2000, 4500, 0, 10, 1, 0, 0));
-				startQuestTimer("SPAWN6", 2500, null, null);
+				startScriptTimer("SPAWN6", 2500);
 				break;
 			}
 			case "SPAWN6":
@@ -206,27 +224,27 @@ public class Beleth extends Script
 				
 				ZONE.broadcastPacket(new StaticObjectInfo(door, false));
 				ZONE.broadcastPacket(new DoorStatusUpdate(door));
-				startQuestTimer("SPAWN7", 1700, null, null);
+				startScriptTimer("SPAWN7", 1700);
 				break;
 			}
 			case "SPAWN7":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera4, 1500, 210, 0, 0, 1500, 0, 0, 1, 0, 0));
 				ZONE.broadcastPacket(new SpecialCamera(_camera4, 900, 255, 0, 5000, 6500, 0, 10, 1, 0, 0));
-				startQuestTimer("SPAWN8", 6000, null, null);
+				startScriptTimer("SPAWN8", 6000);
 				break;
 			}
 			case "SPAWN8":
 			{
 				_whirpool = addSpawn(WHIRPOOL, new Location(16323, 214917, -9356));
 				ZONE.broadcastPacket(new SpecialCamera(_camera4, 900, 255, 0, 0, 1500, 0, 10, 1, 0, 0));
-				startQuestTimer("SPAWN9", 1000, null, null);
+				startScriptTimer("SPAWN9", 1000);
 				break;
 			}
 			case "SPAWN9":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera4, 1000, 255, 0, 7000, 17000, 0, 25, 1, 0, 0));
-				startQuestTimer("SPAWN10", 3000, null, null);
+				startScriptTimer("SPAWN10", 3000);
 				break;
 			}
 			case "SPAWN10":
@@ -236,7 +254,7 @@ public class Beleth extends Script
 				_beleth.setInvul(true);
 				_beleth.setImmobilized(true);
 				
-				startQuestTimer("SPAWN11", 200, null, null);
+				startScriptTimer("SPAWN11", 200);
 				break;
 			}
 			case "SPAWN11":
@@ -253,51 +271,51 @@ public class Beleth extends Script
 					_minions.add(minion);
 				}
 				
-				startQuestTimer("SPAWN12", 6800, null, null);
+				startScriptTimer("SPAWN12", 6800);
 				break;
 			}
 			case "SPAWN12":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_beleth, 0, 270, -5, 0, 4000, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN13", 3500, null, null);
+				startScriptTimer("SPAWN13", 3500);
 				break;
 			}
 			case "SPAWN13":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_beleth, 800, 270, 10, 3000, 6000, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN14", 5000, null, null);
+				startScriptTimer("SPAWN14", 5000);
 				break;
 			}
 			case "SPAWN14":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera3, 100, 270, 15, 0, 5000, 0, 0, 1, 0, 0));
 				ZONE.broadcastPacket(new SpecialCamera(_camera3, 100, 270, 15, 0, 5000, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN15", 100, null, null);
+				startScriptTimer("SPAWN15", 100);
 				break;
 			}
 			case "SPAWN15":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera3, 100, 270, 15, 3000, 6000, 0, 5, 1, 0, 0));
-				startQuestTimer("SPAWN16", 1400, null, null);
+				startScriptTimer("SPAWN16", 1400);
 				break;
 			}
 			case "SPAWN16":
 			{
 				_beleth.teleToLocation(BELETH_SPAWN);
 				
-				startQuestTimer("SPAWN17", 200, null, null);
+				startScriptTimer("SPAWN17", 200);
 				break;
 			}
 			case "SPAWN17":
 			{
 				ZONE.broadcastPacket(new MagicSkillUse(_beleth, _beleth, 5532, 1, 2000, 0));
-				startQuestTimer("SPAWN18", 2000, null, null);
+				startScriptTimer("SPAWN18", 2000);
 				break;
 			}
 			case "SPAWN18":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera3, 700, 270, 20, 1500, 8000, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN19", 6900, null, null);
+				startScriptTimer("SPAWN19", 6900);
 				break;
 			}
 			case "SPAWN19":
@@ -311,31 +329,31 @@ public class Beleth extends Script
 					fakeBeleth.setImmobilized(true);
 				}
 				
-				startQuestTimer("SPAWN20", 3000, null, null);
+				startScriptTimer("SPAWN20", 3000);
 				break;
 			}
 			case "SPAWN20":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera3, 40, 280, 0, 0, 4000, 5, 0, 1, 0, 0));
-				startQuestTimer("SPAWN21", 3000, null, null);
+				startScriptTimer("SPAWN21", 3000);
 				break;
 			}
 			case "SPAWN21":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera3, 5, 250, 5, 0, 13000, 20, 15, 1, 0, 0));
-				startQuestTimer("SPAWN22", 1000, null, null);
+				startScriptTimer("SPAWN22", 1000);
 				break;
 			}
 			case "SPAWN22":
 			{
 				ZONE.broadcastPacket(new SocialAction(_beleth.getObjectId(), 3));
-				startQuestTimer("SPAWN23", 4000, null, null);
+				startScriptTimer("SPAWN23", 4000);
 				break;
 			}
 			case "SPAWN23":
 			{
 				ZONE.broadcastPacket(new MagicSkillUse(_beleth, _beleth, 5533, 1, 2000, 0));
-				startQuestTimer("SPAWN24", 6800, null, null);
+				startScriptTimer("SPAWN24", 6800);
 				break;
 			}
 			case "SPAWN24":
@@ -362,8 +380,8 @@ public class Beleth extends Script
 				}
 				
 				_lastAttack = System.currentTimeMillis();
-				startQuestTimer("CHECK_ATTACK", 60000, null, null);
-				startQuestTimer("SPAWN25", 60000, null, null);
+				startScriptTimer("CHECK_ATTACK", 60000);
+				startScriptTimer("SPAWN25", 60000);
 				break;
 			}
 			case "SPAWN25":
@@ -462,26 +480,26 @@ public class Beleth extends Script
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 400, 290, 25, 0, 10000, 0, 0, 1, 0, 0));
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 400, 110, 25, 4000, 10000, 0, 0, 1, 0, 0));
 				ZONE.broadcastPacket(new SocialAction(_beleth.getObjectId(), 5));
-				startQuestTimer("SPAWN27", 4000, null, null);
+				startScriptTimer("SPAWN27", 4000);
 				break;
 			}
 			case "SPAWN27":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 400, 295, 25, 4000, 5000, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN28", 4500, null, null);
+				startScriptTimer("SPAWN28", 4500);
 				break;
 			}
 			case "SPAWN28":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 400, 295, 10, 4000, 11000, 0, 25, 1, 0, 0));
-				startQuestTimer("SPAWN29", 9000, null, null);
+				startScriptTimer("SPAWN29", 9000);
 				break;
 			}
 			case "SPAWN29":
 			{
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 250, 90, 25, 0, 1000, 0, 0, 1, 0, 0));
 				ZONE.broadcastPacket(new SpecialCamera(_camera1, 250, 90, 25, 0, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("SPAWN30", 2000, null, null);
+				startScriptTimer("SPAWN30", 2000);
 				break;
 			}
 			case "SPAWN30":
@@ -490,7 +508,7 @@ public class Beleth extends Script
 				_beleth.deleteMe();
 				
 				_camera2 = addSpawn(29121, new Location(14056, 213170, -9357));
-				startQuestTimer("SPAWN31", 3500, null, null);
+				startScriptTimer("SPAWN31", 3500);
 				break;
 			}
 			case "SPAWN31":
@@ -540,19 +558,24 @@ public class Beleth extends Script
 					_minions.clear();
 					_killedCount = 0;
 					
-					cancelQuestTimer("CHECK_ATTACK", null, null);
+					cancelScriptTimer("CHECK_ATTACK");
 				}
 				else
 				{
-					startQuestTimer("CHECK_ATTACK", 60000, null, null);
+					startScriptTimer("CHECK_ATTACK", 60000);
 				}
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a player and updates the boss status.<br>
+	 * If conditions are met, it removes certain entities and starts a quest timer.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of {@code ZoneType} entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -569,10 +592,19 @@ public class Beleth extends Script
 			}
 			
 			GrandBossManager.getInstance().setStatus(REAL_BELETH, FIGHT);
-			startQuestTimer("SPAWN1", GrandBossConfig.BELETH_WAIT_TIME * 60 * 1000, null, null);
+			startScriptTimer("SPAWN1", GrandBossConfig.BELETH_WAIT_TIME * 60 * 1000);
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a specific skill used by a {@code Player}.<br>
+	 * This method checks if the boss should react to healing skills.
+	 * @param npc The {@code Npc} instance performing the action.
+	 * @param player The {@code Player} who triggered the event.
+	 * @param skill The {@code Skill} being used by the player.
+	 * @param targets A collection of {@code WorldObject} entities targeted by the skill.
+	 * @param isSummon A boolean indicating if the action involves a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player player, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -583,6 +615,14 @@ public class Beleth extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a player enters the aggro range of an {@code Npc}.<br>
+	 * It has a 40% chance to make the {@code Npc} target the {@code Player} and cast a skill.<br>
+	 * The action only occurs if the {@code Npc} is alive and not currently casting.
+	 * @param npc The {@code Npc} entity that detects the player.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon Indicates whether the player is a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -593,6 +633,15 @@ public class Beleth extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a spell finishes casting.<br>
+	 * It handles the logic for selecting the next target or action.<br>
+	 * The {@code npc} will chase the {@code player} if they are far away.<br>
+	 * If the {@code player} is close, the {@code npc} casts a fireball.
+	 * @param npc The {@code Npc} that finished casting the spell.
+	 * @param player The {@code Player} who was targeted by the spell.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -605,7 +654,7 @@ public class Beleth extends Script
 				{
 					npc.setTarget(player);
 					npc.getAI().setIntentionFollow(player);
-					startQuestTimer("CAST", (int) (((distance2 - 890) / (npc.isRunning() ? npc.getRunSpeed() : npc.getWalkSpeed())) * 1000), npc, null);
+					startScriptTimer("CAST", (int) (((distance2 - 890) / (npc.isRunning() ? npc.getRunSpeed() : npc.getWalkSpeed())) * 1000), npc);
 				}
 				else if (distance2 < 890)
 				{
@@ -633,6 +682,13 @@ public class Beleth extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first spawns.<br>
+	 * It initializes the NPC state and handles initial actions.<br>
+	 * It may cast a skill if players are nearby.<br>
+	 * It sets the respawn delay for specific boss IDs.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -648,6 +704,15 @@ public class Beleth extends Script
 		}
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the player is the one who killed the boss.<br>
+	 * If they are, it rewards them with a ring and shows a specific message.<br>
+	 * Otherwise, it displays a standard message.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the talk.
+	 * @return The HTML content to be displayed to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -666,12 +731,28 @@ public class Beleth extends Script
 		return HtmCache.getInstance().getHtm(player, "data/html/default/" + html);
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method delegates the logic to the standard {@code onTalk} method.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The dialogue string to be displayed to the player.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return onTalk(npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers specific skills based on distance and random chances.<br>
+	 * It can cause minions or the boss to cast {@code FIREBALL} or {@code LIGHTENING}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -710,12 +791,21 @@ public class Beleth extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for resetting boss states and spawning new entities.<br>
+	 * If the killed entity is the main boss, it updates the respawn timer and clears the area.<br>
+	 * It also tracks kill counts for specific objects to trigger progression timers.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		if (npc.getId() == REAL_BELETH)
 		{
-			cancelQuestTimer("CHECK_ATTACK", null, null);
+			cancelScriptTimer("CHECK_ATTACK");
 			setBelethKiller(killer);
 			
 			GrandBossManager.getInstance().setStatus(REAL_BELETH, DEAD);
@@ -726,7 +816,7 @@ public class Beleth extends Script
 			final StatSet info = GrandBossManager.getInstance().getStatSet(REAL_BELETH);
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(REAL_BELETH, info);
-			startQuestTimer("BELETH_UNLOCK", respawnTime, null, null);
+			startScriptTimer("BELETH_UNLOCK", respawnTime);
 			
 			deleteAll();
 			npc.deleteMe();
@@ -751,7 +841,7 @@ public class Beleth extends Script
 			
 			_killedCount = 0;
 			
-			startQuestTimer("SPAWN26", 1000, null, null);
+			startScriptTimer("SPAWN26", 1000);
 		}
 		else if (npc.getObjectId() == _allowedObjId)
 		{
@@ -760,26 +850,34 @@ public class Beleth extends Script
 			_killedCount++;
 			if (_killedCount >= 5)
 			{
-				startQuestTimer("SPAWN_REAL", 60000, null, null);
+				startScriptTimer("SPAWN_REAL", 60000);
 			}
 			else
 			{
-				startQuestTimer("SPAWN25", 60000, null, null);
+				startScriptTimer("SPAWN25", 60000);
 			}
 		}
 	}
 	
+	/**
+	 * Sets the primary killer for the boss.<br>
+	 * This method determines if the {@code Player} is in a party.<br>
+	 * If they are, it sets the leader as the killer.<br>
+	 * Otherwise, it sets the individual {@code Player} as the killer.
+	 * @param killer The {@code Player} who defeated the boss.
+	 */
 	private void setBelethKiller(Player killer)
 	{
 		if (killer.getParty() != null)
 		{
-			if (killer.getParty().getCommandChannel() != null)
+			final Party party = killer.getParty();
+			if (party.getCommandChannel() != null)
 			{
-				_killer = killer.getParty().getCommandChannel().getLeader();
+				_killer = party.getCommandChannel().getLeader();
 			}
 			else
 			{
-				_killer = killer.getParty().getLeader();
+				_killer = party.getLeader();
 			}
 		}
 		else
@@ -788,6 +886,11 @@ public class Beleth extends Script
 		}
 	}
 	
+	/**
+	 * Removes all active minions from the world.<br>
+	 * This method stops their actions and clears the internal list.<br>
+	 * It also resets the {@code _allowedObjId} to {@code 0}.
+	 */
 	private void deleteAll()
 	{
 		for (Npc minion : _minions)
@@ -805,6 +908,11 @@ public class Beleth extends Script
 		_allowedObjId = 0;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Beleth} class.<br>
+	 * It initializes a new instance of the {@code Beleth} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Beleth();

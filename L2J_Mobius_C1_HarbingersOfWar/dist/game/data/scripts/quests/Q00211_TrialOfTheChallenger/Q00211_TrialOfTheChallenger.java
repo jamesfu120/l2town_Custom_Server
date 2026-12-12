@@ -27,8 +27,11 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Trial of the Challenger (211)
+ * @author Mobius
+ */
 public class Q00211_TrialOfTheChallenger extends Quest
 {
 	// NPCs
@@ -52,7 +55,6 @@ public class Q00211_TrialOfTheChallenger extends Quest
 	private static final int BROKEN_KEY = 2632;
 	
 	// Rewards
-	private static final int ADENA = 57;
 	private static final int ELVEN_NECKLACE_BEADS = 1904;
 	private static final int WHITE_TUNIC_PATTERN = 1936;
 	private static final int IRON_BOOTS_DESIGN = 1940;
@@ -62,7 +64,10 @@ public class Q00211_TrialOfTheChallenger extends Quest
 	private static final int MITHRIL_SCALE_GAITERS_MATERIAL = 2918;
 	private static final int BRIGANDINE_GAUNTLETS_PATTERN = 2927;
 	private static final int MARK_OF_CHALLENGER = 2627;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
+	
+	// Misc
+	private static final int MIN_LEVEL = 35;
+	private static final int FILAUR_LEVEL = 36;
 	
 	public Q00211_TrialOfTheChallenger()
 	{
@@ -76,100 +81,82 @@ public class Q00211_TrialOfTheChallenger extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
+			case "30644-04.htm":
+			case "30645-06a.htm":
+			case "30645-06b.htm":
+			case "30646-02.htm":
+			case "30646-03.htm":
+			{
+				return event;
+			}
 			case "30644-05.htm":
 			{
-				st.startQuest();
-				if (!player.getVariables().getBoolean("secondClassChange35", false))
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					htmltext = "30644-05a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_35.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange35", true);
+					return null;
 				}
-				break;
+				
+				qs.startQuest();
+				return event;
 			}
 			case "30645-02.htm":
 			{
-				st.setCond(4, true);
-				takeItems(player, LETTER_OF_KASH, 1);
-				break;
+				if (!hasQuestItems(player, LETTER_OF_KASH))
+				{
+					return null;
+				}
+				
+				qs.setCond(4, true);
+				takeItems(player, LETTER_OF_KASH, -1);
+				return event;
 			}
 			case "30646-04.htm":
 			case "30646-06.htm":
 			{
-				st.setCond(8, true);
-				takeItems(player, WATCHER_EYE_2, 1);
-				break;
+				if (!hasQuestItems(player, WATCHER_EYE_2))
+				{
+					return null;
+				}
+				
+				qs.setCond(8, true);
+				takeItems(player, WATCHER_EYE_2, -1);
+				return event;
 			}
 			case "30647-04.htm":
 			{
-				if (hasQuestItems(player, BROKEN_KEY))
-				{
-					if (getRandom(10) < 2)
-					{
-						htmltext = "30647-03.htm";
-						playSound(player, QuestSound.ITEMSOUND_QUEST_JACKPOT);
-						takeItems(player, BROKEN_KEY, 1);
-						final int chance = getRandom(100);
-						if (chance > 90)
-						{
-							rewardItems(player, BRIGANDINE_GAUNTLETS_PATTERN, 1);
-							rewardItems(player, IRON_BOOTS_DESIGN, 1);
-							rewardItems(player, MANTICOR_SKIN_GAITERS_PATTERN, 1);
-							rewardItems(player, MITHRIL_SCALE_GAITERS_MATERIAL, 1);
-							rewardItems(player, RIP_GAUNTLETS_PATTERN, 1);
-						}
-						else if (chance > 70)
-						{
-							rewardItems(player, ELVEN_NECKLACE_BEADS, 1);
-							rewardItems(player, TOME_OF_BLOOD_PAGE, 1);
-						}
-						else if (chance > 40)
-						{
-							rewardItems(player, WHITE_TUNIC_PATTERN, 1);
-						}
-						else
-						{
-							rewardItems(player, IRON_BOOTS_DESIGN, 1);
-						}
-					}
-					else
-					{
-						htmltext = "30647-02.htm";
-						takeItems(player, BROKEN_KEY, 1);
-						rewardItems(player, ADENA, getRandom(1, 1000));
-					}
-				}
-				break;
+				return openChest(player);
+			}
+			default:
+			{
+				return null;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		String htmltext = getNoQuestMsg(player);
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.CREATED:
 			{
-				if ((player.getPlayerClass() != PlayerClass.WARRIOR) && (player.getPlayerClass() != PlayerClass.ELVEN_KNIGHT) && (player.getPlayerClass() != PlayerClass.PALUS_KNIGHT) && (player.getPlayerClass() != PlayerClass.ORC_RAIDER) && (player.getPlayerClass() != PlayerClass.ORC_MONK))
+				final PlayerClass playerClass = player.getPlayerClass();
+				if ((playerClass != PlayerClass.WARRIOR) && (playerClass != PlayerClass.ELVEN_KNIGHT) && (playerClass != PlayerClass.PALUS_KNIGHT) && (playerClass != PlayerClass.ORC_RAIDER) && (playerClass != PlayerClass.ORC_MONK))
 				{
 					htmltext = "30644-02.htm";
 				}
-				else if (player.getLevel() < 35)
+				else if (player.getLevel() < MIN_LEVEL)
 				{
 					htmltext = "30644-01.htm";
 				}
@@ -181,29 +168,44 @@ public class Q00211_TrialOfTheChallenger extends Quest
 			}
 			case State.STARTED:
 			{
-				final int cond = st.getCond();
+				final int cond = qs.getCond();
 				switch (npc.getId())
 				{
 					case KASH:
 					{
-						if (cond == 1)
+						switch (cond)
 						{
-							htmltext = "30644-06.htm";
-						}
-						else if (cond == 2)
-						{
-							htmltext = "30644-07.htm";
-							st.setCond(3, true);
-							takeItems(player, SCROLL_OF_SHYSLASSYS, 1);
-							giveItems(player, LETTER_OF_KASH, 1);
-						}
-						else if (cond == 3)
-						{
-							htmltext = "30644-08.htm";
-						}
-						else if (cond > 3)
-						{
-							htmltext = "30644-09.htm";
+							case 1:
+							{
+								htmltext = "30644-06.htm";
+								break;
+							}
+							case 2:
+							{
+								if (!hasQuestItems(player, SCROLL_OF_SHYSLASSYS))
+								{
+									break;
+								}
+								
+								htmltext = "30644-07.htm";
+								qs.setCond(3, true);
+								takeItems(player, SCROLL_OF_SHYSLASSYS, -1);
+								giveItems(player, LETTER_OF_KASH, 1);
+								break;
+							}
+							case 3:
+							{
+								htmltext = "30644-08.htm";
+								break;
+							}
+							default:
+							{
+								if (cond >= 8)
+								{
+									htmltext = "30644-09.htm";
+								}
+								break;
+							}
 						}
 						break;
 					}
@@ -214,78 +216,117 @@ public class Q00211_TrialOfTheChallenger extends Quest
 					}
 					case MARTIEN:
 					{
-						if (cond == 3)
+						switch (cond)
 						{
-							htmltext = "30645-01.htm";
-						}
-						else if (cond == 4)
-						{
-							htmltext = "30645-03.htm";
-						}
-						else if (cond == 5)
-						{
-							htmltext = "30645-04.htm";
-							st.setCond(6, true);
-							takeItems(player, WATCHER_EYE_1, 1);
-						}
-						else if (cond == 6)
-						{
-							htmltext = "30645-05.htm";
-						}
-						else if (cond == 7)
-						{
-							htmltext = "30645-07.htm";
-						}
-						else if (cond > 7)
-						{
-							htmltext = "30645-06.htm";
+							case 3:
+							{
+								htmltext = "30645-01.htm";
+								break;
+							}
+							case 4:
+							{
+								htmltext = "30645-03.htm";
+								break;
+							}
+							case 5:
+							{
+								if (!hasQuestItems(player, WATCHER_EYE_1))
+								{
+									break;
+								}
+								
+								htmltext = "30645-04.htm";
+								qs.setCond(6, true);
+								takeItems(player, WATCHER_EYE_1, -1);
+								break;
+							}
+							case 6:
+							{
+								htmltext = "30645-05.htm";
+								break;
+							}
+							case 7:
+							{
+								htmltext = "30645-07.htm";
+								break;
+							}
+							default:
+							{
+								if (cond >= 8)
+								{
+									htmltext = "30645-06.htm";
+								}
+								break;
+							}
 						}
 						break;
 					}
 					case RALDO:
 					{
-						if (cond == 7)
+						switch (cond)
 						{
-							htmltext = "30646-01.htm";
-						}
-						else if (cond == 8)
-						{
-							htmltext = "30646-06a.htm";
-						}
-						else if (cond == 10)
-						{
-							htmltext = "30646-07.htm";
-							takeItems(player, BROKEN_KEY, 1);
-							giveItems(player, MARK_OF_CHALLENGER, 1);
-							addExpAndSp(player, 72394, 11250);
-							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
-							st.exitQuest(false, true);
+							case 7:
+							{
+								htmltext = "30646-01.htm";
+								break;
+							}
+							case 8:
+							{
+								htmltext = "30646-06a.htm";
+								break;
+							}
+							case 10:
+							{
+								htmltext = "30646-07.htm";
+								takeItems(player, BROKEN_KEY, -1);
+								giveItems(player, MARK_OF_CHALLENGER, 1);
+								addExpAndSp(player, 26000, 3100);
+								qs.exitQuest(false, true);
+								break;
+							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case FILAUR:
 					{
-						if (cond == 8)
+						switch (cond)
 						{
-							if (player.getLevel() >= 36)
+							case 8:
 							{
-								htmltext = "30535-01.htm";
-								st.setCond(9, true);
+								if (player.getLevel() < FILAUR_LEVEL)
+								{
+									htmltext = "30535-03.htm";
+								}
+								else
+								{
+									htmltext = "30535-01.htm";
+									qs.setCond(9, true);
+								}
+								break;
 							}
-							else
+							case 9:
 							{
-								htmltext = "30535-03.htm";
+								htmltext = "30535-02.htm";
+								break;
+							}
+							case 10:
+							{
+								htmltext = "30535-04.htm";
+								break;
+							}
+							default:
+							{
+								break;
 							}
 						}
-						else if (cond == 9)
-						{
-							htmltext = "30535-02.htm";
-							// addRadar(player, 176560, -184969, -3729);
-						}
-						else if (cond == 10)
-						{
-							htmltext = "30535-04.htm";
-						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -302,10 +343,10 @@ public class Q00211_TrialOfTheChallenger extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted())
 		{
 			return;
 		}
@@ -314,30 +355,30 @@ public class Q00211_TrialOfTheChallenger extends Quest
 		{
 			case SHYSLASSYS:
 			{
-				if (st.isCond(1))
+				if (qs.isCond(1) && !hasAtLeastOneQuestItem(killer, SCROLL_OF_SHYSLASSYS, BROKEN_KEY))
 				{
-					st.setCond(2, true);
-					giveItems(player, BROKEN_KEY, 1);
-					giveItems(player, SCROLL_OF_SHYSLASSYS, 1);
+					giveItems(killer, SCROLL_OF_SHYSLASSYS, 1);
+					giveItems(killer, BROKEN_KEY, 1);
 					addSpawn(CHEST_OF_SHYSLASSYS, npc, false, 200000);
+					qs.setCond(2, true);
 				}
 				break;
 			}
 			case GORR:
 			{
-				if (st.isCond(4))
+				if (qs.isCond(4) && !hasQuestItems(killer, WATCHER_EYE_1))
 				{
-					giveItems(player, WATCHER_EYE_1, 1);
-					st.setCond(5, true);
+					giveItems(killer, WATCHER_EYE_1, 1);
+					qs.setCond(5, true);
 				}
 				break;
 			}
 			case BARAHAM:
 			{
-				if (st.isCond(6))
+				if (qs.isCond(6) && !hasQuestItems(killer, WATCHER_EYE_2))
 				{
-					giveItems(player, WATCHER_EYE_2, 1);
-					st.setCond(7, true);
+					giveItems(killer, WATCHER_EYE_2, 1);
+					qs.setCond(7, true);
 				}
 				
 				addSpawn(RALDO, npc, false, 100000);
@@ -345,14 +386,64 @@ public class Q00211_TrialOfTheChallenger extends Quest
 			}
 			case SUCCUBUS_QUEEN:
 			{
-				if (st.isCond(9))
+				if (qs.isCond(9))
 				{
-					st.setCond(10, true);
+					qs.setCond(10, true);
 				}
 				
 				addSpawn(RALDO, npc, false, 100000);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
+	}
+	
+	/**
+	 * Spends one broken key on the box of Shyslassys.
+	 * @param player the player opening the box
+	 * @return the page describing what the box held
+	 */
+	private String openChest(Player player)
+	{
+		if (!hasQuestItems(player, BROKEN_KEY))
+		{
+			return "30647-04.htm";
+		}
+		
+		takeItems(player, BROKEN_KEY, 1);
+		if (getRandom(10) >= 2)
+		{
+			giveAdena(player, getRandom(1, 1000), true);
+			return "30647-02.htm";
+		}
+		
+		playSound(player, QuestSound.ITEMSOUND_QUEST_JACKPOT);
+		final int chance = getRandom(100);
+		if (chance > 90)
+		{
+			giveItems(player, MITHRIL_SCALE_GAITERS_MATERIAL, 1);
+			giveItems(player, BRIGANDINE_GAUNTLETS_PATTERN, 1);
+			giveItems(player, MANTICOR_SKIN_GAITERS_PATTERN, 1);
+			giveItems(player, RIP_GAUNTLETS_PATTERN, 1);
+			giveItems(player, IRON_BOOTS_DESIGN, 1);
+		}
+		else if (chance > 70)
+		{
+			giveItems(player, TOME_OF_BLOOD_PAGE, 1);
+			giveItems(player, ELVEN_NECKLACE_BEADS, 1);
+		}
+		else if (chance > 40)
+		{
+			giveItems(player, WHITE_TUNIC_PATTERN, 1);
+		}
+		else
+		{
+			giveItems(player, IRON_BOOTS_DESIGN, 1);
+		}
+		
+		return "30647-03.htm";
 	}
 }

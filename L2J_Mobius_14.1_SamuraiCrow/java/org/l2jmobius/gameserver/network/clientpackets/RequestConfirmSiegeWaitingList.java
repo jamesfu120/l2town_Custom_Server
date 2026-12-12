@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeDefenderList;
 
 /**
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to confirm a player's presence on the siege waiting list.<br>
+ * It allows the server to validate and process the request for joining a {@code Castle} siege.
  */
 public class RequestConfirmSiegeWaitingList extends ClientPacket
 {

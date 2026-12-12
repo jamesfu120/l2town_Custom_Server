@@ -32,8 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAcquirableSkillListByCla
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Avant-Garde AI.<br>
- * Transformation skill learning and transformation scroll sell.
+ * Handles the AI logic for the {@code AvantGarde} NPC.<br>
+ * This script manages transformation skill learning and the selling of transformation scrolls.
  * @author Zoey76
  */
 public class AvantGarde extends Script
@@ -41,6 +41,11 @@ public class AvantGarde extends Script
 	// NPC
 	private static final int AVANT_GARDE = 32323;
 	
+	/**
+	 * Initializes the {@code AvantGarde} script.<br>
+	 * This constructor registers the necessary NPC and talk IDs.<br>
+	 * It sets up the requirements for skill acquisition and interaction.
+	 */
 	public AvantGarde()
 	{
 		addStartNpc(AVANT_GARDE);
@@ -49,6 +54,15 @@ public class AvantGarde extends Script
 		addAcquireSkillId(AVANT_GARDE);
 	}
 	
+	/**
+	 * Handles the logic when a player attempts to acquire a skill.<br>
+	 * This method checks if the acquisition type is {@code AcquireSkillType.TRANSFORM}.<br>
+	 * If it is, it displays the transformation skill list to the player.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} attempting to learn a skill.
+	 * @param skill The {@code Skill} being acquired.
+	 * @param type The {@code AcquireSkillType} of the acquisition.
+	 */
 	@Override
 	public void onAcquireSkill(Npc npc, Player player, Skill skill, AcquireSkillType type)
 	{
@@ -58,6 +72,14 @@ public class AvantGarde extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events for the Avant-Garde NPC.<br>
+	 * It manages skill learning and item sales based on the provided event name.
+	 * @param event The unique identifier or HTML file path for the current event.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -105,12 +127,26 @@ public class AvantGarde extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method triggers when the player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML file path to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "32323-01.html";
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It returns the path to the HTML file for the dialogue.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the filename of the dialogue.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -118,8 +154,11 @@ public class AvantGarde extends Script
 	}
 	
 	/**
-	 * This displays Transformation Skill List to the player.
-	 * @param player the active character.
+	 * Displays the list of available transformation skills to a player.<br>
+	 * It checks if any skills can be learned based on the current level.<br>
+	 * If no skills are available, it sends a message regarding the required level.<br>
+	 * Otherwise, it sends the list of acquirable transform skills.
+	 * @param player The {@code Player} who will receive the skill list or notification.
 	 */
 	public static void showTransformSkillList(Player player)
 	{
@@ -145,6 +184,11 @@ public class AvantGarde extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AvantGarde} class.<br>
+	 * It initializes a new instance of the {@code AvantGarde} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new AvantGarde();

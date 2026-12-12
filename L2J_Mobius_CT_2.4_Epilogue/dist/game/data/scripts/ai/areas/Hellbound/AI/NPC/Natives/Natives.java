@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Natives AI.
+ * This class defines the artificial intelligence behavior for {@code Natives} NPCs.<br>
+ * It handles their specific actions and interactions within the Hellbound area.
  * @author DS, GKR
  */
 public class Natives extends Script
@@ -48,6 +49,11 @@ public class Natives extends Script
 		19250004,
 	};
 	
+	/**
+	 * Initializes the {@code Natives} script.<br>
+	 * This constructor registers various IDs for NPCs and events.<br>
+	 * It sets up the initial talk, spawn, and start conditions.
+	 */
 	public Natives()
 	{
 		addFirstTalkId(NATIVE);
@@ -60,6 +66,121 @@ public class Natives extends Script
 		addSpawnId(NATIVE);
 	}
 	
+	/**
+	 * Handles specific events for different NPC types.<br>
+	 * This method processes logic for opening doors, freeing slaves, and npc deaths.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML text to display, or {@code null} if no text is required.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		String htmltext = null;
+		final int npcId = npc.getId();
+		if (npcId == TRAITOR)
+		{
+			if (event.equalsIgnoreCase("open_door"))
+			{
+				if (getQuestItemsCount(player, MARK_OF_BETRAYAL) >= 10)
+				{
+					takeItems(player, MARK_OF_BETRAYAL, 10);
+					npc.broadcastSay(ChatType.NPC_GENERAL, "Alright, now Leodas is yours!");
+					HellboundEngine.getInstance().updateTrust(-50, true);
+					
+					for (int doorId : DOORS)
+					{
+						final Door door = DoorData.getInstance().getDoor(doorId);
+						if (door != null)
+						{
+							door.openMe();
+						}
+					}
+					
+					cancelScriptTimers("close_doors");
+					startScriptTimer("close_doors", 1800000, npc, player); // 30 min
+				}
+				else if (hasQuestItems(player, MARK_OF_BETRAYAL))
+				{
+					htmltext = "32364-01.htm";
+				}
+				else
+				{
+					htmltext = "32364-02.htm";
+				}
+			}
+		}
+		else if (npcId == INCASTLE)
+		{
+			if (event.equalsIgnoreCase("FreeSlaves"))
+			{
+				if (getQuestItemsCount(player, BADGES) >= 5)
+				{
+					takeItems(player, BADGES, 5);
+					npc.setBusy(true); // Prevent Native from take items more, than once
+					HellboundEngine.getInstance().updateTrust(100, true);
+					htmltext = "32357-02.htm";
+					startScriptTimer("delete_me", 3000, npc);
+				}
+				else
+				{
+					htmltext = "32357-02a.htm";
+				}
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timer events for different NPC types.<br>
+	 * This method processes logic for closing doors, starving natives and freed slaves leaving.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final int npcId = npc.getId();
+		if (npcId == TRAITOR)
+		{
+			if (event.equalsIgnoreCase("close_doors"))
+			{
+				for (int doorId : DOORS)
+				{
+					final Door door = DoorData.getInstance().getDoor(doorId);
+					if (door != null)
+					{
+						door.closeMe();
+					}
+				}
+			}
+		}
+		else if ((npcId == NATIVE) && event.equalsIgnoreCase("hungry_death"))
+		{
+			npc.broadcastSay(ChatType.NPC_GENERAL, "Hun... hungry");
+			npc.doDie(null);
+		}
+		else if (npcId == INCASTLE)
+		{
+			if (event.equalsIgnoreCase("delete_me"))
+			{
+				npc.setBusy(false); // TODO: Does it really need?
+				npc.getSpawn().decreaseCount(npc);
+				npc.deleteMe();
+			}
+		}
+	}
+	
+	/**
+	 * Determines the correct dialogue file for an {@code Npc} when first spoken to by a {@code Player}.<br>
+	 * The selection depends on the current hellbound level and specific NPC IDs.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The filename of the HTML dialogue to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -98,92 +219,18 @@ public class Natives extends Script
 		return htmltext;
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		String htmltext = null;
-		if (npc.getId() == TRAITOR)
-		{
-			if (event.equalsIgnoreCase("open_door"))
-			{
-				if (getQuestItemsCount(player, MARK_OF_BETRAYAL) >= 10)
-				{
-					takeItems(player, MARK_OF_BETRAYAL, 10);
-					npc.broadcastSay(ChatType.NPC_GENERAL, "Alright, now Leodas is yours!");
-					HellboundEngine.getInstance().updateTrust(-50, true);
-					
-					for (int doorId : DOORS)
-					{
-						final Door door = DoorData.getInstance().getDoor(doorId);
-						if (door != null)
-						{
-							door.openMe();
-						}
-					}
-					
-					cancelQuestTimers("close_doors");
-					startQuestTimer("close_doors", 1800000, npc, player); // 30 min
-				}
-				else if (hasQuestItems(player, MARK_OF_BETRAYAL))
-				{
-					htmltext = "32364-01.htm";
-				}
-				else
-				{
-					htmltext = "32364-02.htm";
-				}
-			}
-			else if (event.equalsIgnoreCase("close_doors"))
-			{
-				for (int doorId : DOORS)
-				{
-					final Door door = DoorData.getInstance().getDoor(doorId);
-					if (door != null)
-					{
-						door.closeMe();
-					}
-				}
-			}
-		}
-		else if ((npc.getId() == NATIVE) && event.equalsIgnoreCase("hungry_death"))
-		{
-			npc.broadcastSay(ChatType.NPC_GENERAL, "Hun... hungry");
-			npc.doDie(null);
-		}
-		else if (npc.getId() == INCASTLE)
-		{
-			if (event.equalsIgnoreCase("FreeSlaves"))
-			{
-				if (getQuestItemsCount(player, BADGES) >= 5)
-				{
-					takeItems(player, BADGES, 5);
-					npc.setBusy(true); // Prevent Native from take items more, than once
-					HellboundEngine.getInstance().updateTrust(100, true);
-					htmltext = "32357-02.htm";
-					startQuestTimer("delete_me", 3000, npc, null);
-				}
-				else
-				{
-					htmltext = "32357-02a.htm";
-				}
-			}
-			else if (event.equalsIgnoreCase("delete_me"))
-			{
-				npc.setBusy(false); // TODO: Does it really need?
-				npc.getSpawn().decreaseCount(npc);
-				npc.deleteMe();
-			}
-		}
-		
-		return htmltext;
-	}
-	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is a native and starts a quest timer.<br>
+	 * The timer only triggers if the current level is below 6.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		if ((npc.getId() == NATIVE) && (HellboundEngine.getInstance().getLevel() < 6))
 		{
-			startQuestTimer("hungry_death", 600000, npc, null);
+			startScriptTimer("hungry_death", 600000, npc);
 		}
 	}
 }

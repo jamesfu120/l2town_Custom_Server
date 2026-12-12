@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.skillenchantguarantee.ExRequestSkillEnchantConfirm;
 
 /**
+ * This packet is sent by the client to confirm a skill enchantment request.<br>
+ * It allows the server to process the final step of the guaranteed skill enchantment mechanic.
  * @author Liamxroy
  */
 public class RequestSkillEnchantConfirm extends ClientPacket

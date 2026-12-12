@@ -25,9 +25,9 @@ import java.util.Map.Entry;
 
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.enums.EvolveLevel;
-import org.l2jmobius.gameserver.data.holders.PetData;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
 import org.l2jmobius.gameserver.data.xml.NpcData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.PetTypeData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client packet for extra pet evolution.<br>
+ * This class processes requests to evolve a {@code Pet} beyond its standard limits.
  * @author Berezkin Nikolay, Mobius
  */
 public class ExEvolvePet extends ClientPacket
@@ -64,8 +66,9 @@ public class ExEvolvePet extends ClientPacket
 		
 		if (!activeChar.isMounted() && !pet.isDead() && !activeChar.isDead() && !pet.isHungry() && !activeChar.isControlBlocked() && !activeChar.isInDuel() && !activeChar.isSitting() && !activeChar.isFishing() && !activeChar.isInCombat() && !pet.isInCombat())
 		{
-			final boolean isAbleToEvolveLevel1 = (pet.getLevel() >= 40) && (pet.getEvolveLevel() == EvolveLevel.None.ordinal());
-			final boolean isAbleToEvolveLevel2 = (pet.getLevel() >= 76) && (pet.getEvolveLevel() == EvolveLevel.First.ordinal());
+			final int petLevel = pet.getLevel();
+			final boolean isAbleToEvolveLevel1 = (petLevel >= 40) && (pet.getEvolveLevel() == EvolveLevel.None.ordinal());
+			final boolean isAbleToEvolveLevel2 = (petLevel >= 76) && (pet.getEvolveLevel() == EvolveLevel.First.ordinal());
 			
 			final EvolveLevel evolveLevel = isAbleToEvolveLevel1 ? EvolveLevel.First : isAbleToEvolveLevel2 ? EvolveLevel.Second : null;
 			if (evolveLevel == null)
@@ -74,14 +77,14 @@ public class ExEvolvePet extends ClientPacket
 			}
 			
 			// The evolved pet is resolved before the stone is taken: missing data threw or returned after the stone and the unsummon.
-			final List<PetData> pets = PetDataTable.getInstance().getPetDatasByEvolve(pet.getControlItem().getId(), evolveLevel);
+			final List<PetDataHolder> pets = PetData.getInstance().getPetDataHoldersByEvolve(pet.getControlItem().getId(), evolveLevel);
 			if ((pets == null) || pets.isEmpty())
 			{
 				return;
 			}
 			
-			final PetData targetPet = pets.get(Rnd.get(pets.size()));
-			final PetData petData = PetDataTable.getInstance().getPetData(targetPet.getNpcId());
+			final PetDataHolder targetPet = pets.get(Rnd.get(pets.size()));
+			final PetDataHolder petData = PetData.getInstance().getPetData(targetPet.getNpcId());
 			if ((petData == null) || (petData.getNpcId() == -1))
 			{
 				return;
@@ -108,6 +111,15 @@ public class ExEvolvePet extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Handles the evolution process for a pet.<br>
+	 * This method unsummons the current pet and spawns its evolved version.<br>
+	 * It also handles skill assignment and naming for first-level evolutions.
+	 * @param activeChar The {@code Player} who owns the pet.
+	 * @param pet The current {@code Pet} instance being evolved.
+	 * @param evolveLevel The target {@code EvolveLevel} to reach.
+	 * @param npcTemplate The {@code NpcTemplate} of the evolved pet.
+	 */
 	private void doEvolve(Player activeChar, Pet pet, EvolveLevel evolveLevel, NpcTemplate npcTemplate)
 	{
 		final Item controlItem = pet.getControlItem();
@@ -124,7 +136,7 @@ public class ExEvolvePet extends ClientPacket
 			final String name = PetTypeData.getInstance().getNamePrefix(skillType.getKey()) + " " + PetTypeData.getInstance().getRandomName();
 			evolved.addSkill(skillType.getValue().getSkill());
 			evolved.setName(name);
-			PetDataTable.getInstance().setPetName(controlItem.getObjectId(), name);
+			PetData.getInstance().setPetName(controlItem.getObjectId(), name);
 		}
 		
 		activeChar.setPet(evolved);

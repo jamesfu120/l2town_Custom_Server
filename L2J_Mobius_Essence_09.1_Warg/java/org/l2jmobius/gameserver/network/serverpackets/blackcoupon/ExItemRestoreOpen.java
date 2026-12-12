@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to open the special item restoration interface.<br>
+ * It handles the initialization of the {@code blackcoupon} related item recovery UI.
+ */
 public class ExItemRestoreOpen extends ServerPacket
 {
 	private final int _itemId;
 	
+	/**
+	 * This method creates a new {@code ExItemRestoreOpen} packet.<br>
+	 * It sets the item identifier for the restoration process.
+	 * @param itemId The unique ID of the item to be restored.
+	 */
 	public ExItemRestoreOpen(int itemId)
 	{
 		_itemId = itemId;

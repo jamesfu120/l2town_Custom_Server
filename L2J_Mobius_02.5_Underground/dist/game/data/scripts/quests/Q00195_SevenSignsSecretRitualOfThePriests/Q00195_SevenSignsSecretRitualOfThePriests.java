@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00195_SevenSignsSecretRitualOfThePriests;
 
@@ -27,7 +31,7 @@ import quests.Q00194_SevenSignsMammonsContract.Q00194_SevenSignsMammonsContract;
 
 /**
  * Seven Signs, Secret Ritual of the Priests (195)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 {
@@ -59,8 +63,6 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 		addFirstTalkId(IDENTITY_CONFIRM_DEVICE, PASSWORD_ENTRY_DEVICE, DARKNESS_OF_DAWN, SHELF);
 		addStartNpc(CLAUDIA_ATHEBALDT);
 		addTalkId(CLAUDIA_ATHEBALDT, JOHN, RAYMOND, IASON_HEINE, LIGHT_OF_DAWN, DARKNESS_OF_DAWN, IDENTITY_CONFIRM_DEVICE, PASSWORD_ENTRY_DEVICE, SHELF);
-		addCondMinLevel(MIN_LEVEL, "31001-02.html");
-		addCondCompletedQuest(Q00194_SevenSignsMammonsContract.class.getSimpleName(), "31001-02.html");
 		registerQuestItems(IDENTITY_CARD, SHUNAIMANS_CONTRACT);
 	}
 	
@@ -76,21 +78,26 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "31001-03.html":
-			case "31001-04.html":
-			case "31001-05.html":
-			case "32580-03.html":
+			case "claudia_a_q0195_04.html":
+			case "claudia_a_q0195_05.html":
+			case "claudia_a_q0195_06.html":
+			case "bookshelf2_dawn_q0195_02a.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "31001-06.html":
+			case "claudia_a_q0195_07.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "32576-02.html":
+			case "master_guard_john_q0195_02.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -100,9 +107,9 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
-			case "30289-02.html":
-			case "30289-03.html":
-			case "30289-05.html":
+			case "bishop_raimund_q0195_02.html":
+			case "bishop_raimund_q0195_03.html":
+			case "bishop_raimund_q0195_05.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -110,7 +117,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
-			case "30289-04.html":
+			case "bishop_raimund_q0195_04.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -121,7 +128,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
-			case "30289-07.html":
+			case "bishop_raimund_q0195_10.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -129,7 +136,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
-			case "30289-08.html":
+			case "bishop_raimund_q0195_11.html":
 			{
 				if (qs.isCond(3) && hasQuestItems(player, IDENTITY_CARD) && hasQuestItems(player, SHUNAIMANS_CONTRACT))
 				{
@@ -144,7 +151,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
-			case "30289-10.html":
+			case "bishop_raimund_q0195_07.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -154,7 +161,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
-			case "30289-11.html":
+			case "bishop_raimund_q0195_08.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -164,7 +171,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
-			case "30969-02.html":
+			case "iason_haine_q0195_02.html":
 			{
 				if (qs.isCond(4) && hasQuestItems(player, SHUNAIMANS_CONTRACT))
 				{
@@ -180,7 +187,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 					{
 						addExpAndSp(player, 52518015, 5817677);
 						qs.exitQuest(false, true);
-						htmltext = "30969-03.html";
+						htmltext = "iason_haine_q0195_03.html";
 					}
 					else
 					{
@@ -202,22 +209,22 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 		{
 			case IDENTITY_CONFIRM_DEVICE:
 			{
-				htmltext = "32578-01.html";
+				htmltext = "identification_device_q0195_01.html";
 				break;
 			}
 			case PASSWORD_ENTRY_DEVICE:
 			{
-				htmltext = "32577-01.html";
+				htmltext = "code_input_device_q0195_01.html";
 				break;
 			}
 			case DARKNESS_OF_DAWN:
 			{
-				htmltext = "32579-01.html";
+				htmltext = "darkness_of_dawn_q0195_01.html";
 				break;
 			}
 			case SHELF:
 			{
-				htmltext = "32580-01.html";
+				htmltext = "bookshelf4_dawn_q0195_01.html";
 				break;
 			}
 		}
@@ -228,7 +235,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(player, true);
+		QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		switch (qs.getState())
 		{
@@ -241,7 +248,8 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 			{
 				if (npc.getId() == CLAUDIA_ATHEBALDT)
 				{
-					htmltext = "31001-01.htm";
+					qs = player.getQuestState(Q00194_SevenSignsMammonsContract.class.getSimpleName());
+					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "claudia_a_q0195_01.htm" : "claudia_a_q0195_03.html";
 				}
 				break;
 			}
@@ -253,7 +261,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 					{
 						if (qs.isCond(1))
 						{
-							htmltext = "31001-07.html";
+							htmltext = "claudia_a_q0195_08.html";
 						}
 						break;
 					}
@@ -263,12 +271,12 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 						{
 							case 1:
 							{
-								htmltext = "32576-01.html";
+								htmltext = "master_guard_john_q0195_01.html";
 								break;
 							}
 							case 2:
 							{
-								htmltext = "32576-03.html";
+								htmltext = "master_guard_john_q0195_03.html";
 								break;
 							}
 						}
@@ -282,7 +290,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 							{
 								if (hasQuestItems(player, IDENTITY_CARD) && (player.getTransformationId() != 113))
 								{
-									htmltext = "30289-01.html";
+									htmltext = "bishop_raimund_q0195_01.html";
 								}
 								break;
 							}
@@ -290,13 +298,13 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 							{
 								if (hasQuestItems(player, IDENTITY_CARD))
 								{
-									htmltext = hasQuestItems(player, SHUNAIMANS_CONTRACT) ? "30289-06.html" : "30289-09.html";
+									htmltext = hasQuestItems(player, SHUNAIMANS_CONTRACT) ? "bishop_raimund_q0195_09.html" : "bishop_raimund_q0195_06.html";
 								}
 								break;
 							}
 							case 4:
 							{
-								htmltext = "30289-12.html";
+								htmltext = "bishop_raimund_q0195_12.html";
 								break;
 							}
 						}
@@ -306,7 +314,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 					{
 						if (qs.isCond(3) && hasQuestItems(player, IDENTITY_CARD))
 						{
-							htmltext = "31001-07.html";
+							htmltext = "claudia_a_q0195_08.html";
 						}
 						break;
 					}
@@ -314,7 +322,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 					{
 						if (qs.isCond(3) && hasQuestItems(player, IDENTITY_CARD))
 						{
-							htmltext = "32577-02.html";
+							htmltext = "code_input_device_q0195_03.html";
 							player.teleToLocation(-78240, 205858, -7856);
 						}
 						break;
@@ -324,7 +332,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 						if (qs.isCond(3) && !hasQuestItems(player, SHUNAIMANS_CONTRACT))
 						{
 							giveItems(player, SHUNAIMANS_CONTRACT, 1);
-							htmltext = "32580-02.html";
+							htmltext = "bookshelf2_dawn_q0195_02.html";
 						}
 						break;
 					}
@@ -332,7 +340,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 					{
 						if (qs.isCond(3) && !hasQuestItems(player, SHUNAIMANS_CONTRACT))
 						{
-							htmltext = "32579-02.html";
+							htmltext = "darkness_of_dawn_q0195_03.html";
 						}
 						break;
 					}
@@ -340,7 +348,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 					{
 						if (qs.isCond(4) && hasQuestItems(player, SHUNAIMANS_CONTRACT))
 						{
-							htmltext = "30969-01.html";
+							htmltext = "iason_haine_q0195_01.html";
 						}
 						break;
 					}

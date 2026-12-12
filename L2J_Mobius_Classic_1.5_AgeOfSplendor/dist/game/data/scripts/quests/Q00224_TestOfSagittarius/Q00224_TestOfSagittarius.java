@@ -125,7 +125,7 @@ public class Q00224_TestOfSagittarius extends Quest
 			{
 				if (hasQuestItems(player, HAMILS_2ND_LETTER))
 				{
-					takeItems(player, HAMILS_2ND_LETTER, 1);
+					takeItems(player, HAMILS_2ND_LETTER, -1);
 					qs.setMemoState(6);
 					qs.setCond(6, true);
 					htmltext = event;
@@ -142,7 +142,7 @@ public class Q00224_TestOfSagittarius extends Quest
 			{
 				if (hasQuestItems(player, BERNARDS_INTRODUCTION))
 				{
-					takeItems(player, BERNARDS_INTRODUCTION, 1);
+					takeItems(player, BERNARDS_INTRODUCTION, -1);
 					giveItems(player, HAMILS_1ST_LETTER, 1);
 					qs.setMemoState(2);
 					qs.setCond(2, true);
@@ -166,7 +166,7 @@ public class Q00224_TestOfSagittarius extends Quest
 			{
 				if (hasQuestItems(player, HAMILS_1ST_LETTER))
 				{
-					takeItems(player, HAMILS_1ST_LETTER, 1);
+					takeItems(player, HAMILS_1ST_LETTER, -1);
 					qs.setMemoState(3);
 					qs.setCond(3, true);
 					htmltext = event;
@@ -197,7 +197,7 @@ public class Q00224_TestOfSagittarius extends Quest
 				{
 					if (qs.isMemoState(3) && (getQuestItemsCount(killer, HUNTERS_1ST_RUNE) < 10))
 					{
-						if (getQuestItemsCount(killer, HUNTERS_1ST_RUNE) == 9)
+						if (getQuestItemsCount(killer, HUNTERS_1ST_RUNE) >= 9)
 						{
 							giveItems(killer, HUNTERS_1ST_RUNE, 1);
 							qs.setMemoState(4);
@@ -254,7 +254,7 @@ public class Q00224_TestOfSagittarius extends Quest
 				{
 					if (qs.isMemoState(6) && (getQuestItemsCount(killer, HUNTERS_2ND_RUNE) < 10))
 					{
-						if (getQuestItemsCount(killer, HUNTERS_2ND_RUNE) == 9)
+						if (getQuestItemsCount(killer, HUNTERS_2ND_RUNE) >= 9)
 						{
 							giveItems(killer, HUNTERS_2ND_RUNE, 1);
 							giveItems(killer, TALISMAN_OF_SNAKE, 1);
@@ -405,7 +405,7 @@ public class Q00224_TestOfSagittarius extends Quest
 					{
 						if (hasQuestItems(player, TALISMAN_OF_SNAKE))
 						{
-							takeItems(player, TALISMAN_OF_SNAKE, 1);
+							takeItems(player, TALISMAN_OF_SNAKE, -1);
 							qs.setMemoState(8);
 							qs.setCond(8, true);
 							htmltext = "30514-04.html";
@@ -435,7 +435,7 @@ public class Q00224_TestOfSagittarius extends Quest
 					}
 					else if (memoState == 4)
 					{
-						if (getQuestItemsCount(player, HUNTERS_1ST_RUNE) == 10)
+						if (getQuestItemsCount(player, HUNTERS_1ST_RUNE) >= 10)
 						{
 							htmltext = "30626-05.html";
 						}
@@ -510,7 +510,7 @@ public class Q00224_TestOfSagittarius extends Quest
 					{
 						if (hasQuestItems(player, HAMILS_3RD_LETTER))
 						{
-							takeItems(player, HAMILS_3RD_LETTER, 1);
+							takeItems(player, HAMILS_3RD_LETTER, -1);
 							qs.setMemoState(10);
 							qs.setCond(10, true);
 							htmltext = "30717-01.html";
@@ -530,10 +530,10 @@ public class Q00224_TestOfSagittarius extends Quest
 						{
 							giveItems(player, WOODEN_ARROW, 10);
 							giveItems(player, CRESCENT_MOON_BOW, 1);
-							takeItems(player, MITHRIL_CLIP, 1);
-							takeItems(player, STAKATO_CHITIN, 1);
-							takeItems(player, REINFORCED_BOWSTRING, 1);
-							takeItems(player, MANASHENS_HORN, 1);
+							takeItems(player, MITHRIL_CLIP, -1);
+							takeItems(player, STAKATO_CHITIN, -1);
+							takeItems(player, REINFORCED_BOWSTRING, -1);
+							takeItems(player, MANASHENS_HORN, -1);
 							qs.setMemoState(12);
 							qs.setCond(12, true);
 							htmltext = "30717-02.html";

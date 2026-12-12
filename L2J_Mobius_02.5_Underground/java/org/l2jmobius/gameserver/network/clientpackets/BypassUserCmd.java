@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 import org.l2jmobius.gameserver.handler.UserCommandHandler;
 
 /**
- * @version $Revision: 1.1.2.1.2.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the {@code BypassUserCmd} packet sent from the client.<br>
+ * This packet is used to bypass standard user command restrictions.
  */
 public class BypassUserCmd extends ClientPacket
 {

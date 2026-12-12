@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ListPartyWating;
 import org.l2jmobius.gameserver.network.serverpackets.PartyMatchDetail;
 
 /**
- * @version $Revision: 1.1.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request specific configuration settings for a party match.<br>
+ * It allows the player to define their preferences before entering a {@code CommandChannelMatchingRoom}.
  */
 public class RequestPartyMatchConfig extends ClientPacket
 {
@@ -56,14 +57,21 @@ public class RequestPartyMatchConfig extends ClientPacket
 			return;
 		}
 		
-		if (!player.isInPartyMatchRoom() && (player.getParty() != null) && (player.getParty().getLeader() != player))
+		// A cursed weapon owner cannot use party matching.
+		if (player.isCursedWeaponEquipped())
+		{
+			return;
+		}
+		
+		final boolean inPartyMatchRoom = player.isInPartyMatchRoom();
+		if (!inPartyMatchRoom && (player.getParty() != null) && (player.getParty().getLeader() != player))
 		{
 			player.sendPacket(SystemMessageId.THE_LIST_OF_PARTY_ROOMS_CAN_ONLY_BE_VIEWED_BY_A_PERSON_WHO_HAS_NOT_JOINED_A_PARTY_OR_WHO_IS_CURRENTLY_THE_LEADER_OF_A_PARTY);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
-		if (player.isInPartyMatchRoom())
+		if (inPartyMatchRoom)
 		{
 			// If Player is in Room show him room, not list
 			final PartyMatchRoomList list = PartyMatchRoomList.getInstance();

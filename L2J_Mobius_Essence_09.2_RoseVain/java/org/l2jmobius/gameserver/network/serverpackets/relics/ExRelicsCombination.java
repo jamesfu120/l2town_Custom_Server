@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the results of combining relics.<br>
+ * It informs the client about the outcome of a relic combination attempt.
  * @author Brado
  */
 public class ExRelicsCombination extends ServerPacket
@@ -36,6 +38,14 @@ public class ExRelicsCombination extends ServerPacket
 	private final ArrayList<Integer> _successCompoundIds;
 	private final ArrayList<Integer> _failCompoundIds;
 	
+	/**
+	 * Creates a new {@code ExRelicsCombination} packet.<br>
+	 * This packet handles the results of a relic combination.<br>
+	 * It stores IDs for both successful and failed outcomes.
+	 * @param player The {@code Player} who performed the action.
+	 * @param successCompoundIds A list of {@code Integer} IDs for successful combinations.
+	 * @param failCompoundIds A list of {@code Integer} IDs for failed combinations.
+	 */
 	public ExRelicsCombination(Player player, ArrayList<Integer> successCompoundIds, ArrayList<Integer> failCompoundIds)
 	{
 		_successCompoundIds = successCompoundIds;

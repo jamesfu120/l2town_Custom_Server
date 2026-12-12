@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles administrative commands related to clans.<br>
+ * This class allows administrators to manage clan data and properties via chat commands.
  * @author UnAfraid, Zoey76
  */
 public class AdminClan implements IAdminCommandHandler
@@ -45,6 +47,13 @@ public class AdminClan implements IAdminCommandHandler
 		"admin_clan_force_pending"
 	};
 	
+	/**
+	 * Processes administrative commands related to clan management.<br>
+	 * This method handles actions like viewing info, changing leaders, and managing pending changes.
+	 * @param command The full command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -166,9 +175,12 @@ public class AdminClan implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param activeChar
-	 * @param st
-	 * @return
+	 * Retrieves a {@code Player} object based on the provided command tokens.<br>
+	 * It checks for a numeric ID, a name string, or the current target of the active character.<br>
+	 * If no valid player is found, it sends an error message to the {@code activeChar}.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param st A {@code StringTokenizer} containing the command arguments.
+	 * @return The found {@code Player} object or {@code null} if no player is identified.
 	 */
 	private Player getPlayer(Player activeChar, StringTokenizer st)
 	{
@@ -213,6 +225,11 @@ public class AdminClan implements IAdminCommandHandler
 		return player;
 	}
 	
+	/**
+	 * Retrieves the list of available admin clan commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

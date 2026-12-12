@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Adept Of Taste (330)
+ */
 public class Q00330_AdeptOfTaste extends Quest
 {
 	// NPCs
@@ -117,14 +120,24 @@ public class Q00330_AdeptOfTaste extends Quest
 		{
 			case "30469-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 24))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, INGREDIENT_LIST, 1);
 				break;
 			}
 			case "30062-05.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, SONIA_BOTANY_BOOK))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, SONIA_BOTANY_BOOK, 1);
+				takeItems(player, SONIA_BOTANY_BOOK, -1);
 				takeItems(player, RED_MANDRAGORA_ROOT, -1);
 				takeItems(player, WHITE_MANDRAGORA_ROOT, -1);
 				giveItems(player, RED_MANDRAGORA_SAP, 1);
@@ -132,8 +145,13 @@ public class Q00330_AdeptOfTaste extends Quest
 			}
 			case "30073-05.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, JACOB_INSECT_BOOK))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, JACOB_INSECT_BOOK, 1);
+				takeItems(player, JACOB_INSECT_BOOK, -1);
 				takeItems(player, NECTAR, -1);
 				takeItems(player, ROYAL_JELLY, -1);
 				giveItems(player, HONEY, 1);
@@ -141,8 +159,13 @@ public class Q00330_AdeptOfTaste extends Quest
 			}
 			case "30067-05.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, GLYVKA_BOTANY_BOOK))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, GLYVKA_BOTANY_BOOK, 1);
+				takeItems(player, GLYVKA_BOTANY_BOOK, -1);
 				takeItems(player, GREEN_MARSH_MOSS, -1);
 				takeItems(player, BROWN_MARSH_MOSS, -1);
 				giveItems(player, GREEN_MOSS_BUNDLE, 1);
@@ -196,15 +219,15 @@ public class Q00330_AdeptOfTaste extends Quest
 								
 								// Sound according dish.
 								playSound(player, (dish == JONAS_STEAK_DISH_5) ? QuestSound.ITEMSOUND_QUEST_JACKPOT : QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								takeItems(player, INGREDIENT_LIST, 1);
-								takeItems(player, RED_MANDRAGORA_SAP, 1);
-								takeItems(player, WHITE_MANDRAGORA_SAP, 1);
-								takeItems(player, HONEY, 1);
-								takeItems(player, GOLDEN_HONEY, 1);
-								takeItems(player, DIONIAN_POTATO, 1);
-								takeItems(player, GREEN_MOSS_BUNDLE, 1);
-								takeItems(player, BROWN_MOSS_BUNDLE, 1);
-								takeItems(player, MONSTER_EYE_MEAT, 1);
+								takeItems(player, INGREDIENT_LIST, -1);
+								takeItems(player, RED_MANDRAGORA_SAP, -1);
+								takeItems(player, WHITE_MANDRAGORA_SAP, -1);
+								takeItems(player, HONEY, -1);
+								takeItems(player, GOLDEN_HONEY, -1);
+								takeItems(player, DIONIAN_POTATO, -1);
+								takeItems(player, GREEN_MOSS_BUNDLE, -1);
+								takeItems(player, BROWN_MOSS_BUNDLE, -1);
+								takeItems(player, MONSTER_EYE_MEAT, -1);
 								giveItems(player, dish, 1);
 							}
 						}
@@ -217,21 +240,21 @@ public class Q00330_AdeptOfTaste extends Quest
 							if (hasQuestItems(player, MIRIEN_REVIEW_1))
 							{
 								htmltext = "30469-06t1.htm";
-								takeItems(player, MIRIEN_REVIEW_1, 1);
+								takeItems(player, MIRIEN_REVIEW_1, -1);
 								giveAdena(player, 7500, true);
 								addExpAndSp(player, 6000, 0);
 							}
 							else if (hasQuestItems(player, MIRIEN_REVIEW_2))
 							{
 								htmltext = "30469-06t2.htm";
-								takeItems(player, MIRIEN_REVIEW_2, 1);
+								takeItems(player, MIRIEN_REVIEW_2, -1);
 								giveAdena(player, 9000, true);
 								addExpAndSp(player, 7000, 0);
 							}
 							else if (hasQuestItems(player, MIRIEN_REVIEW_3))
 							{
 								htmltext = "30469-06t3.htm";
-								takeItems(player, MIRIEN_REVIEW_3, 1);
+								takeItems(player, MIRIEN_REVIEW_3, -1);
 								giveAdena(player, 5800, true);
 								giveItems(player, JONAS_SALAD_RECIPE, 1);
 								addExpAndSp(player, 9000, 0);
@@ -239,7 +262,7 @@ public class Q00330_AdeptOfTaste extends Quest
 							else if (hasQuestItems(player, MIRIEN_REVIEW_4))
 							{
 								htmltext = "30469-06t4.htm";
-								takeItems(player, MIRIEN_REVIEW_4, 1);
+								takeItems(player, MIRIEN_REVIEW_4, -1);
 								giveAdena(player, 6800, true);
 								giveItems(player, JONAS_SAUCE_RECIPE, 1);
 								addExpAndSp(player, 10500, 0);
@@ -247,7 +270,7 @@ public class Q00330_AdeptOfTaste extends Quest
 							else if (hasQuestItems(player, MIRIEN_REVIEW_5))
 							{
 								htmltext = "30469-06t5.htm";
-								takeItems(player, MIRIEN_REVIEW_5, 1);
+								takeItems(player, MIRIEN_REVIEW_5, -1);
 								giveAdena(player, 7800, true);
 								giveItems(player, JONAS_STEAK_RECIPE, 1);
 								addExpAndSp(player, 12000, 0);
@@ -322,7 +345,7 @@ public class Q00330_AdeptOfTaste extends Quest
 								else if (getQuestItemsCount(player, WHITE_MANDRAGORA_ROOT) >= 40)
 								{
 									htmltext = "30062-06.htm";
-									takeItems(player, SONIA_BOTANY_BOOK, 1);
+									takeItems(player, SONIA_BOTANY_BOOK, -1);
 									takeItems(player, RED_MANDRAGORA_ROOT, -1);
 									takeItems(player, WHITE_MANDRAGORA_ROOT, -1);
 									giveItems(player, WHITE_MANDRAGORA_SAP, 1);
@@ -365,7 +388,7 @@ public class Q00330_AdeptOfTaste extends Quest
 									else
 									{
 										htmltext = "30073-06.htm";
-										takeItems(player, JACOB_INSECT_BOOK, 1);
+										takeItems(player, JACOB_INSECT_BOOK, -1);
 										takeItems(player, NECTAR, -1);
 										takeItems(player, ROYAL_JELLY, -1);
 										giveItems(player, GOLDEN_HONEY, 1);
@@ -399,7 +422,7 @@ public class Q00330_AdeptOfTaste extends Quest
 								else
 								{
 									htmltext = "30078-03.htm";
-									takeItems(player, PANO_CONTRACT, 1);
+									takeItems(player, PANO_CONTRACT, -1);
 									takeItems(player, HOBGOBLIN_AMULET, -1);
 									giveItems(player, DIONIAN_POTATO, 1);
 									playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
@@ -431,7 +454,7 @@ public class Q00330_AdeptOfTaste extends Quest
 								else if (getQuestItemsCount(player, BROWN_MARSH_MOSS) >= 20)
 								{
 									htmltext = "30067-06.htm";
-									takeItems(player, GLYVKA_BOTANY_BOOK, 1);
+									takeItems(player, GLYVKA_BOTANY_BOOK, -1);
 									takeItems(player, GREEN_MARSH_MOSS, -1);
 									takeItems(player, BROWN_MARSH_MOSS, -1);
 									giveItems(player, BROWN_MOSS_BUNDLE, 1);
@@ -468,7 +491,7 @@ public class Q00330_AdeptOfTaste extends Quest
 								else
 								{
 									htmltext = "30069-03.htm";
-									takeItems(player, ROLANT_CREATURE_BOOK, 1);
+									takeItems(player, ROLANT_CREATURE_BOOK, -1);
 									takeItems(player, MONSTER_EYE_BODY, -1);
 									giveItems(player, MONSTER_EYE_MEAT, 1);
 									playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);

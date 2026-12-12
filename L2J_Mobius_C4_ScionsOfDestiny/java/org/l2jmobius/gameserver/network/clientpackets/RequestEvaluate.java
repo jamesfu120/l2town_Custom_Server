@@ -21,11 +21,15 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This packet is sent by the client to request an evaluation of a specific action.<br>
+ * It allows the server to process and validate game logic based on player input.
  * @author Mobius
  */
 public class RequestEvaluate extends ClientPacket
@@ -45,18 +49,14 @@ public class RequestEvaluate extends ClientPacket
 			return;
 		}
 		
-		final Player target = player.getTarget().asPlayer();
-		if (target == null)
+		final WorldObject object = player.getTarget();
+		if ((object == null) || !object.isPlayer())
 		{
 			player.sendPacket(SystemMessageId.SELECT_TARGET);
 			return;
 		}
 		
-		if (!(player.getTarget() instanceof Player))
-		{
-			player.sendPacket(SystemMessageId.INCORRECT_TARGET);
-			return;
-		}
+		final Player target = object.asPlayer();
 		
 		if (player.getLevel() < 10)
 		{
@@ -64,36 +64,38 @@ public class RequestEvaluate extends ClientPacket
 			return;
 		}
 		
-		if (player.getTarget() == player)
+		if (target == player)
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_RECOMMEND_YOURSELF);
 			return;
 		}
 		
-		if (player.getRecomLeft() <= 0)
+		final Recommendations recommendations = player.getRecommendations();
+		final int recomLeft = recommendations.getLeft();
+		if (recomLeft <= 0)
 		{
 			player.sendPacket(SystemMessageId.YOU_ARE_NOT_AUTHORIZED_TO_MAKE_FURTHER_RECOMMENDATIONS_AT_THIS_TIME_YOU_WILL_RECEIVE_MORE_RECOMMENDATION_CREDITS_EACH_DAY_AT_1_P_M);
 			return;
 		}
 		
-		if (target.getRecomHave() >= 255)
+		if (target.getRecommendations().getHave() >= 255)
 		{
 			player.sendPacket(SystemMessageId.YOUR_SELECTED_TARGET_CAN_NO_LONGER_RECEIVE_A_RECOMMENDATION);
 			return;
 		}
 		
-		if (!PlayerConfig.ALT_RECOMMEND && !player.canRecom(target))
+		if (!PlayerConfig.ALT_RECOMMEND && !recommendations.canGive(target))
 		{
 			player.sendPacket(SystemMessageId.THAT_CHARACTER_HAS_ALREADY_BEEN_RECOMMENDED);
 			return;
 		}
 		
-		player.giveRecom(target);
+		recommendations.give(target);
 		
 		SystemMessage sm = null;
 		sm = new SystemMessage(SystemMessageId.YOU_HAVE_RECOMMENDED_S1_YOU_ARE_AUTHORIZED_TO_MAKE_S2_MORE_RECOMMENDATIONS);
 		sm.addPcName(target);
-		sm.addInt(player.getRecomLeft());
+		sm.addInt(recomLeft - 1);
 		player.sendPacket(sm);
 		
 		sm = new SystemMessage(SystemMessageId.YOU_HAVE_BEEN_RECOMMENDED_BY_S1);

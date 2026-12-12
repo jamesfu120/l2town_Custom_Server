@@ -23,11 +23,8 @@ package org.l2jmobius.gameserver.network.loginserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Notifies the login server that a player has logged out.
- * <ul>
- * <li>Opcode: 0x03.</li>
- * <li>Payload: player name (String).</li>
- * </ul>
+ * Notifies the login server that a player has logged out.<br>
+ * This packet uses opcode {@code 0x03} and contains the player name as a {@code String}.
  * @author BazookaRpm
  */
 public class PlayerLogout extends SimpleWritablePacket
@@ -39,7 +36,10 @@ public class PlayerLogout extends SimpleWritablePacket
 	private final String _player;
 	
 	/**
-	 * @param player player name
+	 * This constructor initializes a new {@code PlayerLogout} packet.<br>
+	 * It sets the name of the player who is logging out.<br>
+	 * If the provided value is {@code null}, it defaults to an empty string.
+	 * @param player The name of the player logging out.
 	 */
 	public PlayerLogout(String player)
 	{
@@ -47,7 +47,8 @@ public class PlayerLogout extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode and player name.
+	 * Writes the packet data to the output stream.<br>
+	 * This method encodes the {@code OPCODE} and the player name string.
 	 */
 	@Override
 	public void write()

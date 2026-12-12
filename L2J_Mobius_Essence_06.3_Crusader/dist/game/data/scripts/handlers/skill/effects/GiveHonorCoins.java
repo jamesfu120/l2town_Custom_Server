@@ -28,23 +28,44 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for awarding {@code HonorCoins} to a player.<br>
+ * This effect is triggered when a specific skill condition is met.
  * @author Mobius
  */
 public class GiveHonorCoins extends AbstractEffect
 {
 	private final long _amount;
 	
+	/**
+	 * This method creates a new effect to grant honor coins.<br>
+	 * It extracts the amount from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public GiveHonorCoins(StatSet params)
 	{
 		_amount = params.getLong("amount", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect instantly to a target.<br>
+	 * This method checks if both creatures are players and not dead.<br>
+	 * It then adds honor coins to the {@code effected} player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

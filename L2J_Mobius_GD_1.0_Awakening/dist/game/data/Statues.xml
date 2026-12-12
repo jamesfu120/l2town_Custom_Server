@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/Statues.xsd">
+	<!-- Talking Island museum, statistics hall. Pedestal top height is resolved from geodata at spawn. -->
+	<!-- stat: StatisticType id, param: grade, class or raid id, social: 3 victory or 5 no. -->
+	<statue id="1" stat="0" x="-115562" y="244297" z="-8002" heading="4461" />
+	<statue id="2" stat="1" x="-115434" y="244059" z="-8002" heading="7443" />
+	<statue id="3" stat="2" x="-115221" y="243849" z="-8002" heading="10670" />
+	<statue id="4" stat="3" x="-115036" y="243700" z="-8002" heading="13059" />
+	<statue id="5" stat="12" x="-114381" y="243710" z="-8002" heading="19788" />
+	<statue id="6" stat="1000" x="-114190" y="243842" z="-8002" heading="22157" />
+	<statue id="7" stat="1001" x="-113988" y="244045" z="-8002" heading="25210" />
+	<statue id="8" stat="2005" x="-113855" y="244297" z="-8002" heading="28329" />
+	<statue id="9" stat="2004" x="-113859" y="245072" z="-8002" heading="37215" />
+	<statue id="10" stat="21" param="8" x="-113978" y="245330" z="-8002" heading="40294" />
+	<statue id="11" stat="23" param="8" x="-114179" y="245523" z="-8002" heading="43252" />
+	<statue id="12" stat="11" x="-114371" y="245671" z="-8002" heading="45688" />
+	<statue id="13" stat="18" x="-115036" y="245632" z="-8002" heading="52600" />
+	<statue id="14" stat="4" x="-115236" y="245523" z="-8002" heading="54989" />
+	<statue id="15" stat="13" param="8" x="-115436" y="245327" z="-8002" heading="57976" />
+	<statue id="16" stat="5" x="-115558" y="245075" z="-8002" heading="61035" />
+	<!-- Museum entrance road, clan statues on the outdoor pedestals. -->
+	<statue id="17" stat="3000" x="-114673" y="251296" z="-1700" heading="0" />
+	<statue id="18" stat="3001" x="-114673" y="251488" z="-1700" heading="0" />
+	<statue id="19" stat="3002" x="-114673" y="251680" z="-1700" heading="0" />
+	<statue id="20" stat="3003" x="-114673" y="251872" z="-1700" heading="0" />
+	<statue id="21" stat="3004" x="-114113" y="251296" z="-1700" heading="32767" />
+	<statue id="22" stat="3005" x="-114113" y="251488" z="-1700" heading="32767" />
+	<statue id="23" stat="3006" x="-114113" y="251680" z="-1700" heading="32767" />
+</list>

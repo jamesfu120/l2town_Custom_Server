@@ -23,6 +23,9 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a player interacts with a {@code Trap}.<br>
+ * It holds the data necessary to process specific {@code TrapAction} effects.<br>
+ * Use this class to handle logic for traps such as damage, teleportation, or status effects.
  * @author UnAfraid
  */
 public class OnTrapAction implements IBaseEvent
@@ -31,6 +34,13 @@ public class OnTrapAction implements IBaseEvent
 	private final Creature _trigger;
 	private final TrapAction _action;
 	
+	/**
+	 * Creates a new {@code OnTrapAction} event.<br>
+	 * This constructor initializes the trap, the creature that triggered it, and the resulting action.
+	 * @param trap The {@code Trap} instance involved in the event.
+	 * @param trigger The {@code Creature} that activated the trap.
+	 * @param action The specific {@code TrapAction} to be performed.
+	 */
 	public OnTrapAction(Trap trap, Creature trigger, TrapAction action)
 	{
 		_trap = trap;
@@ -38,21 +48,40 @@ public class OnTrapAction implements IBaseEvent
 		_action = action;
 	}
 	
+	/**
+	 * Retrieves the {@code Trap} associated with this event.
+	 * @return the {@code Trap} object.
+	 */
 	public Trap getTrap()
 	{
 		return _trap;
 	}
 	
+	/**
+	 * Returns the {@code Creature} that triggered this event.<br>
+	 * This is the entity that interacted with the trap.
+	 * @return the {@code Creature} that caused the trigger
+	 */
 	public Creature getTrigger()
 	{
 		return _trigger;
 	}
 	
+	/**
+	 * Retrieves the specific action triggered by a trap.<br>
+	 * This returns the {@code TrapAction} associated with this event.
+	 * @return the {@code TrapAction} performed by the trap.
+	 */
 	public TrapAction getAction()
 	{
 		return _action;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the trap action.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

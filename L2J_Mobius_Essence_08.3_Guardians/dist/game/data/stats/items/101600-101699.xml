@@ -633,6 +633,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40553" level="1" /> <!-- Whispering Woods' Time Stone -->
+		</skills>
 	</item>
 	<item id="101642" name="Whispering Woods' Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Whispering Woods - World Hunting Zone. <font color=ff6666>Note!</font>. Required level: 80+. -->
@@ -645,6 +648,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40559" level="1" /> <!-- Whispering Woods' Time Stone -->
+		</skills>
 	</item>
 	<item id="101643" name="Scent of Greenery (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A subtle scent of spring greenery that can be obtained for killing monsters. <How to use>. Take it to an event NPC to get a buff. <Event NPC>. Event NPC - Pomira -->
@@ -666,6 +672,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40558" level="1" /> <!-- Flower of Spring Arrival -->
+		</skills>
 	</item>
 	<item id="101645" name="Package: Stable Scroll: Enchant Rare Accessories (10 pcs.) (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1032,6 +1041,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="40521" level="3" /> <!-- Kill Effect - Flying Petals -->
+		</skills>
 	</item>
 	<item id="101678" name="Package: Eva's Earring (MP Recovery) (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

@@ -9735,7 +9735,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>58</mpConsume>
+		<mpInitialConsume>58</mpInitialConsume>
 		<effects>
 			<effect name="DamOverTime">
 				<power>30</power>
@@ -10243,7 +10243,7 @@
 			<value level="5">105</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">559</value>
+			<value level="1">552</value>
 			<value level="2">579</value>
 			<value level="3">607</value>
 			<value level="4">634</value>

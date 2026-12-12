@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PetItemList;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles a request from the client to use an item on a specific pet.<br>
+ * This packet allows players to interact with their pets using items from their inventory.
+ */
 public class RequestPetUseItem extends ClientPacket
 {
 	private int _objectId;
@@ -99,6 +103,14 @@ public class RequestPetUseItem extends ClientPacket
 		useItem(pet, item, player);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} uses an {@code Item} on a {@code Pet}.<br>
+	 * It checks if the item is equipable or requires a specific handler.<br>
+	 * The method updates the pet status and sends feedback to the player.
+	 * @param pet The {@code Pet} entity using the item.
+	 * @param item The {@code Item} instance being used.
+	 * @param player The {@code Player} who initiated the action.
+	 */
 	private void useItem(Pet pet, Item item, Player player)
 	{
 		if (item.isEquipable())

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class represents a list of probabilities for extra blessing options.<br>
+ * It is used to send these probability values from the server to the client.
  * @author Mobius
  */
 public class ExBlessOptionProbList extends ServerPacket
@@ -33,6 +35,12 @@ public class ExBlessOptionProbList extends ServerPacket
 	private final int _scrollId;
 	private final int _itemId;
 	
+	/**
+	 * Creates a new {@code ExBlessOptionProbList} packet.<br>
+	 * This constructor initializes the required IDs for the blessing options.
+	 * @param scrollId The unique identifier for the scroll.
+	 * @param itemId The unique identifier for the item.
+	 */
 	public ExBlessOptionProbList(int scrollId, int itemId)
 	{
 		_scrollId = scrollId;

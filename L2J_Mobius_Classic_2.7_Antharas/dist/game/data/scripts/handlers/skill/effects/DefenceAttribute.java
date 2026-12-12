@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of defense attributes to a {@code Creature}.<br>
+ * It modifies specific stats such as physical or magical defense when an effect is active.
  * @author Mobius
  */
 public class DefenceAttribute extends AbstractEffect
@@ -38,6 +40,12 @@ public class DefenceAttribute extends AbstractEffect
 	private final Stat _singleStat;
 	private final Set<Stat> _multipleStats;
 	
+	/**
+	 * Creates a new {@code DefenceAttribute} effect.<br>
+	 * This constructor initializes the defense values from a {@code StatSet}.<br>
+	 * It determines whether to apply a single resistance or multiple resistances based on the provided attributes.
+	 * @param params The {@code StatSet} containing the amount and attribute names.
+	 */
 	public DefenceAttribute(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
@@ -58,6 +66,12 @@ public class DefenceAttribute extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies the attribute changes to a target creature.<br>
+	 * This method updates the stats of the {@code effected} entity based on the defined effect amount.
+	 * @param effected The {@code Creature} receiving the stat modification.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

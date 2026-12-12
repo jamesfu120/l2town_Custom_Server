@@ -72,6 +72,11 @@ public class Q10738_AnInnerBeauty extends Quest
 			}
 			case "33947-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);

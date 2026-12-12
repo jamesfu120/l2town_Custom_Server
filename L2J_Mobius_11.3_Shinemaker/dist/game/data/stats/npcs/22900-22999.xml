@@ -2006,7 +2006,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
@@ -2078,7 +2078,7 @@
 			<skill id="4415" level="9" /> <!-- Bow -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai type="ARCHER" aggroRange="300" isAggressive="false" />
+		<ai type="ARCHER" aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="25" grown="32" />
 			<height normal="36" grown="55" />
@@ -2148,7 +2148,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
@@ -2218,7 +2218,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="65" grown="48" />
 			<height normal="79" grown="93" />
@@ -2288,7 +2288,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="16" grown="18" />
 			<height normal="42.5" grown="46" />
@@ -2358,7 +2358,7 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14609" level="1" /> <!-- Cry of Destiny - Dark Blast -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="18" grown="12" />
 			<height normal="35" grown="42" />
@@ -2428,7 +2428,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="19" grown="14" />
 			<height normal="43" grown="50" />
@@ -2497,7 +2497,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="18" grown="21" />
 			<height normal="50" grown="76" />

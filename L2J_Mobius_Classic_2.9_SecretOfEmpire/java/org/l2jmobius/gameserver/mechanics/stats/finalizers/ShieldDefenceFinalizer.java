@@ -23,10 +23,21 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class handles the final calculation of the shield defense statistic.<br>
+ * It ensures that shield defense values are correctly processed before being applied to a {@code Creature}.
  * @author Sdw
  */
 public class ShieldDefenceFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final value for a specific statistic.<br>
+	 * This method uses the weapon plus base value calculation.<br>
+	 * It ensures that the {@code base} value is present before proceeding.
+	 * @param creature The {@code Creature} instance to calculate stats for.
+	 * @param base The {@code OptionalDouble} containing the base value.
+	 * @param stat The {@code Stat} type being calculated.
+	 * @return The final calculated double value.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{

@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pledgeV3.ExPledgeClassicRa
 import org.l2jmobius.gameserver.network.serverpackets.pledgebonus.ExPledgeBonusOpen;
 
 /**
+ * This packet is sent by the client to request opening a pledge bonus.<br>
+ * It allows the player to access specific rewards associated with their pledge.
  * @author UnAfraid
  */
 public class RequestPledgeBonusOpen extends ClientPacket

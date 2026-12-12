@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Scavenger (417)
+ */
 public class Q00417_PathOfTheScavenger extends Quest
 {
 	// NPCs
@@ -65,32 +68,37 @@ public class Q00417_PathOfTheScavenger extends Quest
 	private static final int BEAD = 1656;
 	private static final int BEAD_PARCEL_1 = 1657;
 	
+	// Misc
+	private static final String FIRST_ATTACKER = "FIRST_ATTACKER";
+	
 	public Q00417_PathOfTheScavenger()
 	{
 		super(417, "Path to become a Scavenger");
 		registerQuestItems(PIPPI_LETTER, RAUT_TELEPORT_SCROLL, SUCCUBUS_UNDIES, MION_LETTER, BRONK_INGOT, SHARI_AXE, ZIMENF_POTION, BRONK_PAY, SHARI_PAY, ZIMENF_PAY, BEAR_PICTURE, TARANTULA_PICTURE, HONEY_JAR, BEAD, BEAD_PARCEL_1);
 		addStartNpc(PIPPI);
 		addTalkId(RAUT, SHARI, MION, PIPPI, BRONK, ZIMENF, TOMA, TORAI);
+		addAttackId(HUNTER_BEAR);
 		addKillId(HUNTER_TARANTULA, PLUNDER_TARANTULA, HUNTER_BEAR, HONEY_BEAR);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState st = getQuestState(player, false);
 		if (st == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "30524-05.htm":
 			{
-				if (player.getPlayerClass() != PlayerClass.DWARVEN_FIGHTER)
+				final PlayerClass playerClass = player.getPlayerClass();
+				if (playerClass != PlayerClass.DWARVEN_FIGHTER)
 				{
-					htmltext = (player.getPlayerClass() == PlayerClass.SCAVENGER) ? "30524-02a.htm" : "30524-08.htm";
+					htmltext = (playerClass == PlayerClass.SCAVENGER) ? "30524-02a.htm" : "30524-08.htm";
 				}
 				else if (player.getLevel() < 19)
 				{
@@ -100,50 +108,67 @@ public class Q00417_PathOfTheScavenger extends Quest
 				{
 					htmltext = "30524-04.htm";
 				}
-				else
+				else if (st.isCreated())
 				{
 					st.startQuest();
 					giveItems(player, PIPPI_LETTER, 1);
+					htmltext = event;
 				}
 				break;
 			}
 			case "30519_1":
 			{
-				final int random = getRandom(3);
-				htmltext = "30519-0" + (random + 2) + ".htm";
-				st.setCond(2, true);
-				takeItems(player, PIPPI_LETTER, -1);
-				giveItems(player, ZIMENF_POTION - random, 1);
+				if (hasQuestItems(player, PIPPI_LETTER))
+				{
+					final int random = getRandom(3);
+					htmltext = "30519-0" + (random + 2) + ".htm";
+					takeItems(player, PIPPI_LETTER, -1);
+					giveItems(player, ZIMENF_POTION - random, 1);
+				}
 				break;
 			}
 			case "30519_2":
 			{
-				final int random = getRandom(3);
-				htmltext = "30519-0" + (random + 2) + ".htm";
-				takeItems(player, BRONK_PAY, -1);
-				takeItems(player, SHARI_PAY, -1);
-				takeItems(player, ZIMENF_PAY, -1);
-				giveItems(player, ZIMENF_POTION - random, 1);
+				if (hasAtLeastOneQuestItem(player, BRONK_PAY, SHARI_PAY, ZIMENF_PAY))
+				{
+					final int random = getRandom(3);
+					htmltext = "30519-0" + (random + 2) + ".htm";
+					takeItems(player, BRONK_PAY, -1);
+					takeItems(player, SHARI_PAY, -1);
+					takeItems(player, ZIMENF_PAY, -1);
+					giveItems(player, ZIMENF_POTION - random, 1);
+				}
 				break;
 			}
 			case "30519-07.htm":
 			{
 				st.set("id", String.valueOf(st.getInt("id") + 1));
+				htmltext = event;
 				break;
 			}
 			case "30519-09.htm":
 			{
+				// Tens of id count the errands run, units the times Mion was pressed for news.
+				// Cond 3 stands in for the retail memo state, set on the third errand.
 				final int id = st.getInt("id");
-				if ((id / 10) < 2)
+				if ((id % 10) < 2)
 				{
 					htmltext = "30519-07.htm";
 					st.set("id", String.valueOf(id + 1));
 				}
-				else if ((id / 10) == 2)
+				else if ((id % 10) == 2)
 				{
-					st.set("id", String.valueOf(id + 1));
+					if (st.isCond(3))
+					{
+						htmltext = event;
+						st.set("id", String.valueOf(id + 1));
+					}
+					else
+					{
+						htmltext = "30519-07.htm";
+					}
 				}
-				else if ((id / 10) >= 3)
+				else if (st.isCond(3))
 				{
 					htmltext = "30519-10.htm";
 					st.setCond(4, true);
@@ -156,33 +181,37 @@ public class Q00417_PathOfTheScavenger extends Quest
 			}
 			case "30519-11.htm":
 			{
-				if (getRandomBoolean())
-				{
-					htmltext = "30519-06.htm";
-				}
-				break;
-			}
-			case "30556-05b.htm":
-			{
-				st.setCond(9, true);
-				takeItems(player, BEAD, -1);
-				takeItems(player, TARANTULA_PICTURE, 1);
-				giveItems(player, BEAD_PARCEL_1, 1);
+				htmltext = getRandomBoolean() ? "30519-06.htm" : event;
 				break;
 			}
 			case "30316-02.htm":
 			case "30316-03.htm":
 			{
-				st.setCond(10, true);
-				takeItems(player, BEAD_PARCEL_1, 1);
-				giveItems(player, RAUT_TELEPORT_SCROLL, 1);
+				if (hasQuestItems(player, BEAD_PARCEL_1))
+				{
+					st.setCond(10, true);
+					takeItems(player, BEAD_PARCEL_1, -1);
+					giveItems(player, RAUT_TELEPORT_SCROLL, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30557-03.htm":
 			{
-				st.setCond(11, true);
-				takeItems(player, RAUT_TELEPORT_SCROLL, 1);
-				giveItems(player, SUCCUBUS_UNDIES, 1);
+				if (hasQuestItems(player, RAUT_TELEPORT_SCROLL))
+				{
+					st.setCond(11, true);
+					takeItems(player, RAUT_TELEPORT_SCROLL, -1);
+					giveItems(player, SUCCUBUS_UNDIES, 1);
+					htmltext = event;
+				}
+				break;
+			}
+			case "30519-06.htm":
+			case "30524-03.htm":
+			case "30557-02.htm":
+			{
+				htmltext = event;
 				break;
 			}
 		}
@@ -200,7 +229,10 @@ public class Q00417_PathOfTheScavenger extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = "30524-01.htm";
+				if (npc.getId() == PIPPI)
+				{
+					htmltext = "30524-01.htm";
+				}
 				break;
 			}
 			case State.STARTED:
@@ -225,18 +257,14 @@ public class Q00417_PathOfTheScavenger extends Quest
 						if (hasQuestItems(player, PIPPI_LETTER))
 						{
 							htmltext = "30519-01.htm";
+							if (st.isCond(1))
+							{
+								st.setCond(2, true);
+							}
 						}
 						else if (hasAtLeastOneQuestItem(player, BRONK_INGOT, SHARI_AXE, ZIMENF_POTION))
 						{
-							final int id = st.getInt("id");
-							if ((id / 10) == 0)
-							{
-								htmltext = "30519-05.htm";
-							}
-							else
-							{
-								htmltext = "30519-08.htm";
-							}
+							htmltext = ((st.getInt("id") % 10) == 0) ? "30519-05.htm" : "30519-08.htm";
 						}
 						else if (hasAtLeastOneQuestItem(player, BRONK_PAY, SHARI_PAY, ZIMENF_PAY))
 						{
@@ -346,7 +374,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 						{
 							htmltext = "30556-01.htm";
 							st.setCond(5, true);
-							takeItems(player, MION_LETTER, 1);
+							takeItems(player, MION_LETTER, -1);
 							giveItems(player, BEAR_PICTURE, 1);
 						}
 						else if (cond == 5)
@@ -358,7 +386,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 							htmltext = "30556-03.htm";
 							st.setCond(7, true);
 							takeItems(player, HONEY_JAR, -1);
-							takeItems(player, BEAR_PICTURE, 1);
+							takeItems(player, BEAR_PICTURE, -1);
 							giveItems(player, TARANTULA_PICTURE, 1);
 						}
 						else if (cond == 7)
@@ -367,19 +395,19 @@ public class Q00417_PathOfTheScavenger extends Quest
 						}
 						else if (cond == 8)
 						{
-							htmltext = "30556-05a.htm";
+							htmltext = "30556-05.htm";
+							st.setCond(9, true);
+							takeItems(player, BEAD, -1);
+							takeItems(player, TARANTULA_PICTURE, -1);
+							giveItems(player, BEAD_PARCEL_1, 1);
 						}
 						else if (cond == 9)
 						{
-							htmltext = "30556-06a.htm";
+							htmltext = "30556-06.htm";
 						}
 						else if ((cond == 10) || (cond == 11))
 						{
 							htmltext = "30556-07.htm";
-						}
-						else if (cond == 12)
-						{
-							htmltext = "30556-06c.htm";
 						}
 						break;
 					}
@@ -396,7 +424,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 						else if (cond == 11)
 						{
 							htmltext = "30316-05.htm";
-							takeItems(player, SUCCUBUS_UNDIES, 1);
+							takeItems(player, SUCCUBUS_UNDIES, -1);
 							giveItems(player, RING_OF_RAVEN, 1);
 							addExpAndSp(player, 3200, 7080);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -421,6 +449,27 @@ public class Q00417_PathOfTheScavenger extends Quest
 	}
 	
 	@Override
+	public void onAttack(Npc npc, Player player, int damage, boolean isPet)
+	{
+		// Retail tags the first attacker and voids the honey bear spawn once anyone else joins in.
+		final QuestState st = getQuestState(player, false);
+		if ((st == null) || !st.isStarted())
+		{
+			return;
+		}
+		
+		if (npc.isScriptValue(0))
+		{
+			npc.setScriptValue(1);
+			npc.getVariables().set(FIRST_ATTACKER, player.getObjectId());
+		}
+		else if (npc.isScriptValue(1) && (npc.getVariables().getInt(FIRST_ATTACKER) != player.getObjectId()))
+		{
+			npc.setScriptValue(2);
+		}
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
 		final QuestState st = getQuestState(player, false);
@@ -433,7 +482,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 		{
 			case HUNTER_BEAR:
 			{
-				if (st.isCond(5))
+				if (st.isCond(5) && npc.isScriptValue(1))
 				{
 					final int step = st.getInt("step");
 					if (step > 20)
@@ -478,7 +527,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 			case HUNTER_TARANTULA:
 			case PLUNDER_TARANTULA:
 			{
-				if (st.isCond(7) && (npc.asAttackable().getSpoilerObjectId() == player.getObjectId()) && (getRandom(100) < (npc.getId() == HUNTER_TARANTULA ? 33 : 60)))
+				if (st.isCond(7) && (npc.asAttackable().getSpoilerObjectId() == player.getObjectId()) && (getRandom(100) < (npc.getId() == HUNTER_TARANTULA ? 50 : 60)))
 				{
 					if (getQuestItemsCount(player, BEAD) < 20)
 					{

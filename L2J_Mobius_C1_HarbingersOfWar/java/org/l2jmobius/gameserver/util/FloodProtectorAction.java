@@ -37,14 +37,7 @@ import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Flood protector implementation for preventing client request spam and abuse.<br>
- * Provides configurable protection intervals and punishment systems for violating clients.
- * <ul>
- * <li>Configurable protection intervals and punishment limits.</li>
- * <li>Multiple punishment types: kick, ban, and jail.</li>
- * <li>Automatic logging and monitoring of flood attempts.</li>
- * <li>GM immunity and per-client tracking.</li>
- * </ul>
+ * Enforces per-client request rate limits and applies punishment on flooding.
  * @author fordfrog, Mobius
  */
 public class FloodProtectorAction
@@ -71,9 +64,9 @@ public class FloodProtectorAction
 	private volatile boolean _logged;
 	
 	/**
-	 * Creates a new flood protector action for the specified client and settings.
-	 * @param client
-	 * @param settings
+	 * Creates a flood protector for a client using the given settings.
+	 * @param client client being monitored
+	 * @param settings settings configuring limits and punishments
 	 */
 	public FloodProtectorAction(GameClient client, FloodProtectorSettings settings)
 	{
@@ -82,9 +75,8 @@ public class FloodProtectorAction
 	}
 	
 	/**
-	 * Checks whether the request is flood protected or not.<br>
-	 * Applies punishment if violation limits are exceeded.
-	 * @return true if action is allowed, otherwise false.
+	 * Determines whether an action is allowed, applying configured punishment on excessive requests.
+	 * @return {@code true} if the action is permitted, {@code false} if blocked by flood protection
 	 */
 	public synchronized boolean canPerformAction()
 	{
@@ -200,8 +192,8 @@ public class FloodProtectorAction
 	}
 	
 	/**
-	 * Logs flood protection violation with timing information.
-	 * @param timeUntilNext
+	 * Logs a flood protection violation warning.
+	 * @param timeUntilNext milliseconds elapsed since the previous command
 	 */
 	private void logFlooding(int timeUntilNext)
 	{
@@ -211,8 +203,8 @@ public class FloodProtectorAction
 	}
 	
 	/**
-	 * Logs punishment action applied to violating client.
-	 * @param message
+	 * Logs a punishment event at warning level.
+	 * @param message punishment details to log
 	 */
 	private void logPunishment(String message)
 	{
@@ -222,8 +214,8 @@ public class FloodProtectorAction
 	}
 	
 	/**
-	 * Builds log message prefix with client identification information.
-	 * @return StringBuilder containing client identification details
+	 * Builds a log prefix identifying the client from its connection state.
+	 * @return the constructed log prefix
 	 */
 	private StringBuilder buildLogPrefix()
 	{

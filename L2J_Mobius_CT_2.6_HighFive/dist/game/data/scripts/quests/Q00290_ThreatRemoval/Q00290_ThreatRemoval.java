@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00290_ThreatRemoval;
 
@@ -24,13 +28,12 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00251_NoSecrets.Q00251_NoSecrets;
 
 /**
  * Threat Removal (290)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00290_ThreatRemoval extends Quest
 {
@@ -45,12 +48,15 @@ public class Q00290_ThreatRemoval extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 82;
+	private static final int TAG_COUNT = 400;
 	
+	// The training officer is the one that yields a tag outright before the roll for a second.
+	private static final int SEL_MAHUM_TRAINING_OFFICER = 22776;
 	private static final Map<Integer, Integer> MOBS_TAG = new HashMap<>();
 	static
 	{
 		MOBS_TAG.put(22775, 932); // Sel Mahum Drill Sergeant
-		MOBS_TAG.put(22776, 397); // Sel Mahum Training Officer
+		MOBS_TAG.put(SEL_MAHUM_TRAINING_OFFICER, 397); // Sel Mahum Training Officer
 		MOBS_TAG.put(22777, 932); // Sel Mahum Drill Sergeant
 		MOBS_TAG.put(22778, 932); // Sel Mahum Drill Sergeant
 		MOBS_TAG.put(22780, 363); // Sel Mahum Recruit
@@ -79,141 +85,155 @@ public class Q00290_ThreatRemoval extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
 		switch (event)
 		{
 			case "30201-02.html":
 			{
+				if (!qs.isCreated() || !canStart(player))
+				{
+					break;
+				}
+				
 				qs.startQuest();
-				htmltext = event;
-				break;
+				return event;
 			}
 			case "30201-06.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1) || (getQuestItemsCount(player, SEL_MAHUM_ID_TAG) < TAG_COUNT))
 				{
-					takeItems(player, SEL_MAHUM_ID_TAG, 400);
-					switch (getRandom(10))
-					{
-						case 0:
-						{
-							rewardItems(player, ENCHANT_WEAPON_S, 1);
-							break;
-						}
-						case 1:
-						case 2:
-						case 3:
-						{
-							rewardItems(player, ENCHANT_ARMOR_S, 1);
-							break;
-						}
-						case 4:
-						case 5:
-						{
-							rewardItems(player, ENCHANT_ARMOR_S, 2);
-							break;
-						}
-						case 6:
-						{
-							rewardItems(player, ENCHANT_ARMOR_S, 3);
-							break;
-						}
-						case 7:
-						case 8:
-						{
-							rewardItems(player, FIRE_CRYSTAL, 1);
-							break;
-						}
-						case 9:
-						case 10:
-						{
-							rewardItems(player, FIRE_CRYSTAL, 2);
-							break;
-						}
-					}
-					
-					htmltext = event;
+					break;
 				}
-				break;
+				
+				takeItems(player, SEL_MAHUM_ID_TAG, TAG_COUNT);
+				switch (getRandom(10))
+				{
+					case 0:
+					{
+						rewardItems(player, ENCHANT_WEAPON_S, 1);
+						break;
+					}
+					case 1:
+					case 2:
+					case 3:
+					{
+						rewardItems(player, ENCHANT_ARMOR_S, 1);
+						break;
+					}
+					case 4:
+					case 5:
+					{
+						rewardItems(player, ENCHANT_ARMOR_S, 2);
+						break;
+					}
+					case 6:
+					{
+						rewardItems(player, ENCHANT_ARMOR_S, 3);
+						break;
+					}
+					case 7:
+					case 8:
+					{
+						rewardItems(player, FIRE_CRYSTAL, 1);
+						break;
+					}
+					default:
+					{
+						rewardItems(player, FIRE_CRYSTAL, 2);
+						break;
+					}
+				}
+				
+				return event;
 			}
 			case "30201-07.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1))
 				{
-					htmltext = event;
+					break;
 				}
-				break;
+				
+				return event;
 			}
 			case "exit":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1))
 				{
-					if (hasQuestItems(player, SEL_MAHUM_ID_TAG))
-					{
-						htmltext = "30201-08.html";
-					}
-					else
-					{
-						qs.exitQuest(true, true);
-						htmltext = "30201-09.html";
-					}
+					break;
 				}
-				break;
+				
+				if (hasQuestItems(player, SEL_MAHUM_ID_TAG))
+				{
+					return "30201-08.html";
+				}
+				
+				qs.exitQuest(true, true);
+				return "30201-09.html";
 			}
 			case "30201-10.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1))
 				{
-					qs.exitQuest(true, true);
-					htmltext = event;
+					break;
 				}
-				break;
+				
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		final int npcId = npc.getId();
-		if (getRandom(1000) < MOBS_TAG.get(npcId))
-		{
-			rewardItems(player, SEL_MAHUM_ID_TAG, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		final QuestState qs = getQuestState(player, true);
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				qs = player.getQuestState(Q00251_NoSecrets.class.getSimpleName());
-				htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && (qs.isCompleted())) ? "30201-01.htm" : "30201-03.html";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.isCond(1))
-				{
-					htmltext = (getQuestItemsCount(player, SEL_MAHUM_ID_TAG) < 400) ? "30201-04.html" : "30201-05.html";
-				}
-				break;
-			}
+			return canStart(player) ? "30201-01.htm" : "30201-03.html";
 		}
 		
-		return htmltext;
+		if (!qs.isCond(1))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		return (getQuestItemsCount(player, SEL_MAHUM_ID_TAG) < TAG_COUNT) ? "30201-04.html" : "30201-05.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail registers the killer twice at the top of MY_DYING plus once in the party loop, then picks one within 1500.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		final Player member = qs.getPlayer();
+		if (npcId == SEL_MAHUM_TRAINING_OFFICER)
+		{
+			giveItems(member, SEL_MAHUM_ID_TAG, 1);
+		}
+		
+		// Only the rolled tag carries the sound in retail, the outright one is silent.
+		if (getRandom(1000) < MOBS_TAG.get(npcId).intValue())
+		{
+			giveItems(member, SEL_MAHUM_ID_TAG, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		if (player.getLevel() < MIN_LEVEL)
+		{
+			return false;
+		}
+		
+		final QuestState prev = player.getQuestState(Q00251_NoSecrets.class.getSimpleName());
+		return (prev != null) && prev.isCompleted();
 	}
 }

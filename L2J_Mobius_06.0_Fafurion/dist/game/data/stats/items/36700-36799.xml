@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36701" name="Ragna Orc's Greater Amulet" type="EtcItem">
 		<!-- Doll used in shamanism to control evil creatures by the Ragna Orcs. It has a spell more powerful than a regular amulet. Collect and bring it to Beacon Town Manager Chairen at the Den of Evil. -->
@@ -19,6 +20,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36702" name="Mucrokian Hide" type="EtcItem">
 		<!-- Proof of defeating a Mucrokian. Collect and bring it to Katensa at the Field of Silence Research Center. -->
@@ -30,6 +32,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36703" name="Quality Mucrokian Hide" type="EtcItem">
 		<!-- Proof of defeating a Mucrokian, which is very valuable as leather. Collect and bring it to Katensa at the Field of Silence Research Center. -->
@@ -41,6 +44,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36704" name="Mucrokian Hide" type="EtcItem">
 		<!-- Proof of defeating a Mucrokian. Collect and bring it to Apprentice Atra at the Purified Ceremony Hall. -->
@@ -52,6 +56,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36705" name="Quality Mucrokian Hide" type="EtcItem">
 		<!-- Proof of defeating a Mucrokian, which is very valuable as leather. Collect and bring it to Apprentice Atra at the Purified Ceremony Hall. -->
@@ -63,6 +68,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36706" name="Kekropus' Letter" type="EtcItem">
 		<!-- Letter from Hierarch Kekropus of Kamaels. -->
@@ -73,6 +79,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36707" name="Forged Identification Card" type="EtcItem">
 		<!-- Forged Identification Card from Baron's Personal Escort Eli on Alligator Island for a secret mission. Take it to Workman Chen on Alligator Island to get a mission. -->
@@ -83,6 +90,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36708" name="Experiment Material" type="EtcItem">
 		<!-- Pouch containing unknown experiment material from Workman Chen on Alligator Island. Take it to the "Superior" he mentioned. -->
@@ -93,6 +101,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36709" name="Suspicious Fragment" type="EtcItem">
 		<!-- Fragment obtained after killing monsters on Alligator Island. Take it to Iason Heine on Alligator Island. -->
@@ -103,6 +112,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36710" name="Alligator Leather" type="EtcItem">
 		<!-- Alligator Leather obtained after hunting an alligator on Alligator Island. Can be sold to Enron. -->
@@ -113,6 +123,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36711" name="Blue Alligator Leather" type="EtcItem">
 		<!-- Blue Alligator Leather obtained after hunting an alligator on Alligator Island. Can be sold to Enron at a high price. -->
@@ -123,6 +134,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36712" name="Bejeweled Alligator Leather" type="EtcItem">
 		<!-- Bejeweled Alligator's leather obtained after hunting an alligator on Alligator Island. Can be sold to Enron at a very high price. -->
@@ -133,6 +145,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36713" name="Guardian Giant's Nucleus Fragment" type="EtcItem">
 		<!-- Guardian Giant's Nucleus Fragment obtained after killing monsters in the valley area of the Forsaken Plains. Keep collecting it and a Guardian Giant might appear. -->
@@ -144,6 +157,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36714" name="Kartia's Mutated Seed" type="EtcItem">
 		<!-- Kartia's Mutated Seed obtained after killing monsters in the Fields of Massacre. Collect and bring it to Shuvann in the Fields of Massacre. -->
@@ -155,6 +169,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36715" name="Evil Freed Soul" type="EtcItem">
 		<!-- Soul Core of a monster with an evil soul. In the form of a small jewel with dark purple evil force. Used to summon Dark Shaman Varangka. -->
@@ -165,6 +180,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36716" name="Guardian Soul's Pendant" type="EtcItem">
 		<!-- Amulet with protection from the evil spirits of the altar. Embedded in a pendant, it shines with red light with the evil soul of the Soul Core purified. -->
@@ -175,6 +191,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36717" name="Augmentation Practice Stormbringer" type="Weapon">
 		<!-- Temporary practice weapon for learning about augmentation. Very inefficient as a weapon. -->
@@ -212,6 +229,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36719" name="Augmentation Practice Gemstone (R-grade)" type="EtcItem">
 		<!-- Temporary practice gemstone for learning about augmentation. -->
@@ -225,6 +243,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36720" name="Soul Crystal Practice Stormbringer" type="Weapon">
 		<!-- Temporary practice weapon for learning about soul crystal enhancement. Very inefficient as a weapon. -->
@@ -263,6 +282,7 @@
 		<set name="weight" val="20" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36722" name="Soul Crystal Practice Gemstone" type="EtcItem">
 		<!-- Temporary practice gemstone for learning about soul crystal enhancement. -->
@@ -277,6 +297,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36723" name="Soul Crystal Option Stormbringer" additionalName="Focus" type="Weapon">
 		<!-- <Soul Crystal Enhancement>. Increases Critical by 86. -->
@@ -331,6 +352,7 @@
 		<set name="weight" val="20" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36726" name="Flutter's Magic Pin Leather Belt (Low-grade)" type="Armor">
 		<set name="icon" val="icon.armor_belt_i01" />
@@ -357,12 +379,14 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="10" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36728" name="Hero's Signet" type="EtcItem">
 		<!-- Mark obtained after killing monsters at Raider's Crossroads and in the Land of Chaos. -->
 		<set name="icon" val="icon.etc_i.yogi_scroll_of_enchant_weapon_grade_i00" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36729" name="Dimensional Teleport Orb" type="EtcItem">
 		<!-- Scroll for dimensional teleport. Item required for dimensional teleport through Mermoden's Minion. 14-day. -->
@@ -373,6 +397,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="20160" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36730" name="Used Dimensional Teleport Orb" type="EtcItem">
 		<!-- Mark received upon dimensional teleport. It disappears after 4 hours. -->
@@ -383,6 +408,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36731" name="Life Stone Instilled with Giants' Power" type="EtcItem">
 		<!-- Mineral with mysterious power. Can get an advanced augmentation effect. Can be used by characters of level 85 or above. -->
@@ -392,6 +418,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="85" />
 		</conditions>

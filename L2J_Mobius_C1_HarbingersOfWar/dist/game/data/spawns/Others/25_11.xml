@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="t25_11_001">
+		<territories>
+			<territory name="t25_11_001" minZ="-3748" maxZ="-3348">
+				<node x="163900" y="-217172" />
+				<node x="165376" y="-215296" />
+				<node x="164324" y="-213716" />
+				<node x="163904" y="-214252" />
+			</territory>
+		</territories>
+		<npc id="20324" count="2" respawnTime="15sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20153" count="3" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="3" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_11_002">
+		<territories>
+			<territory name="t25_11_002" minZ="-3792" maxZ="-3392">
+				<node x="165400" y="-215236" />
+				<node x="166308" y="-214348" />
+				<node x="166528" y="-213032" />
+				<node x="166128" y="-211504" />
+				<node x="164980" y="-211920" />
+				<node x="164656" y="-212420" />
+				<node x="164276" y="-213652" />
+			</territory>
+		</territories>
+		<npc id="20324" count="4" respawnTime="15sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20153" count="4" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="3" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_11_003">
+		<territories>
+			<territory name="t25_11_003" minZ="-3768" maxZ="-3368">
+				<node x="163952" y="-212200" />
+				<node x="166004" y="-211012" />
+				<node x="165844" y="-209160" />
+				<node x="163996" y="-207908" />
+			</territory>
+		</territories>
+		<npc id="20324" count="4" respawnTime="15sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20153" count="4" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="3" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_11_004">
+		<territories>
+			<territory name="t25_11_004" minZ="-3764" maxZ="-3364">
+				<node x="163968" y="-207848" />
+				<node x="165852" y="-209060" />
+				<node x="166676" y="-208108" />
+				<node x="166584" y="-206796" />
+				<node x="165896" y="-206320" />
+				<node x="163932" y="-206324" />
+			</territory>
+		</territories>
+		<npc id="20324" count="4" respawnTime="15sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20153" count="4" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="3" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_11_005">
+		<territories>
+			<territory name="t25_11_005" minZ="-3792" maxZ="-3392">
+				<node x="163936" y="-205932" />
+				<node x="166184" y="-206048" />
+				<node x="168440" y="-202388" />
+				<node x="163968" y="-199828" />
+			</territory>
+		</territories>
+		<npc id="20324" count="5" respawnTime="15sec" /> <!-- Goblin Brigand Lieutenant -->
+		<npc id="20153" count="5" respawnTime="15sec" /> <!-- Magical Weaver -->
+		<npc id="20370" count="5" respawnTime="15sec" /> <!-- Barbed Bat -->
+	</spawn>
+	<spawn name="t25_11_006">
+		<territories>
+			<territory name="t25_11_006" minZ="-3640" maxZ="-3340">
+				<node x="164064" y="-204320" />
+				<node x="165220" y="-204544" />
+				<node x="166192" y="-202816" />
+				<node x="164476" y="-201896" />
+			</territory>
+		</territories>
+		<npc id="20528" count="4" respawnTime="15sec" /> <!-- Goblin Lord -->
+	</spawn>
+	<spawn name="t25_11_007">
+		<territories>
+			<territory name="t25_11_007" minZ="-3700" maxZ="-3300">
+				<node x="171932" y="-216184" />
+				<node x="174296" y="-213924" />
+				<node x="172932" y="-211876" />
+				<node x="170020" y="-212684" />
+				<node x="171180" y="-215596" />
+			</territory>
+		</territories>
+		<npc id="20323" count="4" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="4" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="4" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+	</spawn>
+	<spawn name="t25_11_008">
+		<territories>
+			<territory name="t25_11_008" minZ="-3716" maxZ="-3516">
+				<node x="170916" y="-213804" />
+				<node x="171928" y="-215440" />
+				<node x="173256" y="-214008" />
+				<node x="172260" y="-212688" />
+			</territory>
+		</territories>
+		<npc id="20502" count="3" respawnTime="15sec" /> <!-- Twink Puma -->
+	</spawn>
+	<spawn name="t25_11_009">
+		<territories>
+			<territory name="t25_11_009" minZ="-3740" maxZ="-3340">
+				<node x="169948" y="-212624" />
+				<node x="172904" y="-211812" />
+				<node x="173240" y="-208032" />
+				<node x="172356" y="-207788" />
+				<node x="171124" y="-208276" />
+				<node x="167736" y="-211632" />
+				<node x="168640" y="-212588" />
+			</territory>
+		</territories>
+		<npc id="20323" count="4" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="4" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="5" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+	</spawn>
+	<spawn name="t25_11_010">
+		<territories>
+			<territory name="t25_11_010" minZ="-3700" maxZ="-3400">
+				<node x="170196" y="-212020" />
+				<node x="172572" y="-211752" />
+				<node x="171944" y="-210280" />
+				<node x="170100" y="-211212" />
+			</territory>
+		</territories>
+		<npc id="20502" count="3" respawnTime="15sec" /> <!-- Twink Puma -->
+	</spawn>
+	<spawn name="t25_11_011">
+		<territories>
+			<territory name="t25_11_011" minZ="-3772" maxZ="-3372">
+				<node x="174336" y="-213784" />
+				<node x="176552" y="-212848" />
+				<node x="177148" y="-210220" />
+				<node x="173280" y="-208232" />
+				<node x="173012" y="-211896" />
+			</territory>
+		</territories>
+		<npc id="20323" count="4" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="4" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="4" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+	</spawn>
+	<spawn name="t25_11_012">
+		<territories>
+			<territory name="t25_11_012" minZ="-3768" maxZ="-3468">
+				<node x="173896" y="-212344" />
+				<node x="175176" y="-211696" />
+				<node x="174552" y="-210500" />
+				<node x="173396" y="-210824" />
+			</territory>
+		</territories>
+		<npc id="20502" count="4" respawnTime="15sec" /> <!-- Twink Puma -->
+	</spawn>
+	<spawn name="t25_11_013">
+		<territories>
+			<territory name="t25_11_013" minZ="-3732" maxZ="-3332">
+				<node x="177720" y="-213736" />
+				<node x="178560" y="-213784" />
+				<node x="179488" y="-212336" />
+				<node x="179592" y="-210044" />
+				<node x="177164" y="-210236" />
+				<node x="176524" y="-212852" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="4" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+	</spawn>
+	<spawn name="t25_11_014">
+		<territories>
+			<territory name="t25_11_014" minZ="-3720" maxZ="-3420">
+				<node x="177164" y="-212428" />
+				<node x="178420" y="-213452" />
+				<node x="179076" y="-211584" />
+				<node x="177996" y="-210840" />
+			</territory>
+		</territories>
+		<npc id="20502" count="3" respawnTime="15sec" /> <!-- Twink Puma -->
+	</spawn>
+	<spawn name="t25_11_015">
+		<territories>
+			<territory name="t25_11_015" minZ="-3772" maxZ="-3372">
+				<node x="179496" y="-211912" />
+				<node x="182216" y="-211220" />
+				<node x="183760" y="-209388" />
+				<node x="182124" y="-208644" />
+				<node x="179588" y="-210588" />
+			</territory>
+		</territories>
+		<npc id="20323" count="2" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="3" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+	</spawn>
+	<spawn name="t25_11_016">
+		<territories>
+			<territory name="t25_11_016" minZ="-3704" maxZ="-3304">
+				<node x="170916" y="-207664" />
+				<node x="172872" y="-207284" />
+				<node x="170952" y="-203776" />
+				<node x="169348" y="-206292" />
+			</territory>
+		</territories>
+		<npc id="20528" count="4" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="3" respawnTime="15sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="3" respawnTime="15sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn name="t25_11_017">
+		<territories>
+			<territory name="t25_11_017" minZ="-3688" maxZ="-3188">
+				<node x="173024" y="-207088" />
+				<node x="175612" y="-206520" />
+				<node x="177556" y="-204764" />
+				<node x="172892" y="-202632" />
+				<node x="171256" y="-203912" />
+			</territory>
+		</territories>
+		<npc id="20528" count="5" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="5" respawnTime="15sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="3" respawnTime="15sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn name="t25_11_018">
+		<territories>
+			<territory name="t25_11_018" minZ="-3704" maxZ="-3304">
+				<node x="173048" y="-205220" />
+				<node x="175260" y="-206044" />
+				<node x="175864" y="-204616" />
+				<node x="174300" y="-204104" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+	</spawn>
+	<spawn name="t25_11_019">
+		<territories>
+			<territory name="t25_11_019" minZ="-3412" maxZ="-3012">
+				<node x="178664" y="-209332" />
+				<node x="179636" y="-208728" />
+				<node x="177672" y="-205888" />
+				<node x="173444" y="-207036" />
+			</territory>
+		</territories>
+		<npc id="20528" count="4" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="4" respawnTime="15sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="4" respawnTime="15sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn name="t25_11_020">
+		<territories>
+			<territory name="t25_11_020" minZ="-3744" maxZ="-2644">
+				<node x="173776" y="-203012" />
+				<node x="177584" y="-204700" />
+				<node x="178356" y="-200956" />
+				<node x="177184" y="-200400" />
+			</territory>
+		</territories>
+		<npc id="20528" count="4" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="3" respawnTime="15sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="3" respawnTime="15sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn name="t25_11_021">
+		<territories>
+			<territory name="t25_11_021" minZ="-3656" maxZ="-3156">
+				<node x="170928" y="-201260" />
+				<node x="174552" y="-200376" />
+				<node x="175284" y="-199808" />
+				<node x="175452" y="-199112" />
+				<node x="174848" y="-196876" />
+				<node x="170220" y="-196876" />
+				<node x="169400" y="-199876" />
+			</territory>
+		</territories>
+		<npc id="20528" count="4" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="5" respawnTime="15sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="4" respawnTime="15sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn name="t25_11_022">
+		<territories>
+			<territory name="t25_11_022" minZ="-3644" maxZ="-3244">
+				<node x="171784" y="-199956" />
+				<node x="173276" y="-199776" />
+				<node x="173516" y="-198812" />
+				<node x="172520" y="-197736" />
+				<node x="171296" y="-198244" />
+				<node x="171068" y="-199300" />
+			</territory>
+		</territories>
+		<npc id="20323" count="4" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+	</spawn>
+	<spawn name="t25_11_023">
+		<territories>
+			<territory name="t25_11_023" minZ="-3680" maxZ="-3280">
+				<node x="166916" y="-198228" />
+				<node x="169364" y="-199852" />
+				<node x="170208" y="-196856" />
+				<node x="166948" y="-196844" />
+			</territory>
+		</territories>
+		<npc id="20370" count="3" respawnTime="15sec" /> <!-- Barbed Bat -->
+		<npc id="20528" count="3" respawnTime="15sec" /> <!-- Goblin Lord -->
+		<npc id="20521" count="4" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_11_024">
+		<territories>
+			<territory name="t25_11_024" minZ="-3580" maxZ="-2980">
+				<node x="181492" y="-207800" />
+				<node x="185384" y="-208604" />
+				<node x="186364" y="-202680" />
+				<node x="183220" y="-203652" />
+				<node x="181616" y="-205552" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="4" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="3" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_11_025">
+		<territories>
+			<territory name="t25_11_025" minZ="-3544" maxZ="-3244">
+				<node x="182924" y="-207360" />
+				<node x="184828" y="-207424" />
+				<node x="184196" y="-205840" />
+				<node x="182744" y="-205676" />
+			</territory>
+		</territories>
+		<npc id="20521" count="2" respawnTime="15sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn name="t25_11_026">
+		<territories>
+			<territory name="t25_11_026" minZ="-3424" maxZ="-2424">
+				<node x="182972" y="-203656" />
+				<node x="186212" y="-202620" />
+				<node x="187352" y="-199336" />
+				<node x="183568" y="-199568" />
+				<node x="182632" y="-201308" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="3" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="3" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_11_027">
+		<territories>
+			<territory name="t25_11_027" minZ="-3184" maxZ="-1784">
+				<node x="183536" y="-199532" />
+				<node x="187368" y="-199252" />
+				<node x="188244" y="-196932" />
+				<node x="182576" y="-196992" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="3" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="3" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_11_028">
+		<territories>
+			<territory name="t25_11_028" minZ="-3452" maxZ="-2852">
+				<node x="183688" y="-202244" />
+				<node x="185768" y="-202336" />
+				<node x="185548" y="-200212" />
+				<node x="183824" y="-200772" />
+			</territory>
+		</territories>
+		<npc id="20526" count="3" respawnTime="15sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn name="t25_11_029">
+		<territories>
+			<territory name="t25_11_029" minZ="-3216" maxZ="-2216">
+				<node x="186108" y="-205020" />
+				<node x="187204" y="-205144" />
+				<node x="189028" y="-203344" />
+				<node x="186332" y="-202924" />
+			</territory>
+		</territories>
+		<npc id="20323" count="1" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="1" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="1" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="1" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_11_030">
+		<territories>
+			<territory name="t25_11_030" minZ="-3648" maxZ="-3148">
+				<node x="185476" y="-208128" />
+				<node x="187264" y="-210456" />
+				<node x="188856" y="-211344" />
+				<node x="189064" y="-207868" />
+				<node x="185780" y="-206416" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="15sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20526" count="3" respawnTime="15sec" /> <!-- Obsidian Golem -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="3" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_11_031">
+		<territories>
+			<territory name="t25_11_031" minZ="-3760" maxZ="-3360">
+				<node x="185644" y="-211904" />
+				<node x="186892" y="-211220" />
+				<node x="185872" y="-209184" />
+				<node x="183796" y="-208756" />
+				<node x="184988" y="-211404" />
+			</territory>
+		</territories>
+		<npc id="20521" count="3" respawnTime="15sec" /> <!-- Whinstone Golem -->
+		<npc id="20502" count="2" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+	</spawn>
+	<spawn name="t25_11_032">
+		<territories>
+			<territory name="t25_11_032" minZ="-3792" maxZ="-3392">
+				<node x="187420" y="-215944" />
+				<node x="189012" y="-214584" />
+				<node x="188324" y="-211964" />
+				<node x="186960" y="-211276" />
+				<node x="185692" y="-211920" />
+			</territory>
+		</territories>
+		<npc id="20521" count="4" respawnTime="15sec" /> <!-- Whinstone Golem -->
+		<npc id="20502" count="3" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+	</spawn>
+	<spawn name="t25_11_033">
+		<territories>
+			<territory name="t25_11_033" minZ="-3732" maxZ="-3432">
+				<node x="188448" y="-219776" />
+				<node x="190264" y="-219336" />
+				<node x="189820" y="-216904" />
+				<node x="188728" y="-214852" />
+				<node x="187784" y="-215832" />
+			</territory>
+		</territories>
+		<npc id="20521" count="3" respawnTime="15sec" /> <!-- Whinstone Golem -->
+		<npc id="20502" count="4" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="4" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+	</spawn>
+	<spawn name="t25_11_034">
+		<territories>
+			<territory name="t25_11_034" minZ="-3720" maxZ="-3120">
+				<node x="192416" y="-219992" />
+				<node x="193016" y="-220124" />
+				<node x="193744" y="-219856" />
+				<node x="194292" y="-219420" />
+				<node x="194080" y="-218608" />
+				<node x="192180" y="-219320" />
+			</territory>
+		</territories>
+		<npc id="20502" count="1" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="1" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="2" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_11_035">
+		<territories>
+			<territory name="t25_11_035" minZ="-3752" maxZ="-3352">
+				<node x="194264" y="-219312" />
+				<node x="196408" y="-218480" />
+				<node x="196316" y="-211532" />
+				<node x="195688" y="-211100" />
+			</territory>
+		</territories>
+		<npc id="20502" count="3" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="3" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="3" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="t25_11_036">
+		<territories>
+			<territory name="t25_11_036" minZ="-3680" maxZ="-3080">
+				<node x="195376" y="-210260" />
+				<node x="196336" y="-211340" />
+				<node x="196336" y="-206612" />
+				<node x="194988" y="-208828" />
+			</territory>
+		</territories>
+		<npc id="20502" count="2" respawnTime="15sec" /> <!-- Twink Puma -->
+		<npc id="20403" count="2" respawnTime="15sec" /> <!-- Hunter Tarantula -->
+		<npc id="20508" count="2" respawnTime="15sec" /> <!-- Plunder Tarantula -->
+	</spawn>
+	<spawn name="quest_t25_11_001">
+		<territories>
+			<territory name="quest_t25_11_001" minZ="-3704" maxZ="-3354">
+				<node x="170760" y="-207700" />
+				<node x="173348" y="-207320" />
+				<node x="172076" y="-203624" />
+				<node x="170536" y="-204416" />
+				<node x="169504" y="-205908" />
+			</territory>
+		</territories>
+		<npc id="20777" count="7" respawnTime="60sec" /> <!-- Hunter Bear -->
+	</spawn>
+	<spawn name="quest_t25_11_002">
+		<territories>
+			<territory name="quest_t25_11_002" minZ="-3680" maxZ="-3480">
+				<node x="169364" y="-209764" />
+				<node x="170408" y="-208188" />
+				<node x="168944" y="-206824" />
+				<node x="168524" y="-206888" />
+				<node x="168500" y="-210400" />
+			</territory>
+		</territories>
+		<npc id="20777" count="3" respawnTime="60sec" /> <!-- Hunter Bear -->
+	</spawn>
+	<spawn name="quest_t25_11_003">
+		<territories>
+			<territory name="quest_t25_11_003" minZ="-3748" maxZ="-3348">
+				<node x="168484" y="-212372" />
+				<node x="174152" y="-213816" />
+				<node x="176708" y="-212812" />
+				<node x="177520" y="-210104" />
+				<node x="172460" y="-207900" />
+				<node x="171104" y="-208352" />
+				<node x="167944" y="-211568" />
+			</territory>
+		</territories>
+		<npc id="20777" count="2" respawnTime="60sec" /> <!-- Hunter Bear -->
+	</spawn>
+	<spawn name="quest_t25_11_004">
+		<territories>
+			<territory name="quest_t25_11_004" minZ="-3700" maxZ="-3400">
+				<node x="171248" y="-215720" />
+				<node x="171972" y="-216348" />
+				<node x="174220" y="-213888" />
+				<node x="170296" y="-212896" />
+			</territory>
+		</territories>
+		<npc id="20777" count="7" respawnTime="60sec" /> <!-- Hunter Bear -->
+	</spawn>
+	<spawn name="quest_t25_11_005">
+		<territories>
+			<territory name="quest_t25_11_005" minZ="-3760" maxZ="-3410">
+				<node x="176732" y="-212836" />
+				<node x="177864" y="-213780" />
+				<node x="178672" y="-213856" />
+				<node x="179616" y="-211940" />
+				<node x="179256" y="-209808" />
+				<node x="177536" y="-210020" />
+			</territory>
+		</territories>
+		<npc id="20777" count="2" respawnTime="60sec" /> <!-- Hunter Bear -->
+	</spawn>
+</list>

@@ -22,15 +22,26 @@ package quests.Q00696_ConquerTheHallOfErosion;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.managers.SeedOfInfinityManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Conquer the Hall of Erosion (696)
+ * @author Mobius
+ */
 public class Q00696_ConquerTheHallOfErosion extends Quest
 {
+	// NPC
 	private static final int TEPIOS = 32603;
+	
+	// Items
 	private static final int MARK_OF_KEUCEREUS_STAGE_1 = 13691;
 	private static final int MARK_OF_KEUCEREUS_STAGE_2 = 13692;
+	
+	// Misc
+	private static final int MIN_LEVEL = 80;
+	private static final int ATTACK_STAGE = 1;
 	
 	public Q00696_ConquerTheHallOfErosion()
 	{
@@ -42,70 +53,58 @@ public class Q00696_ConquerTheHallOfErosion extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState qs = player.getQuestState(getName());
-		if (qs == null)
+		if (!event.equals("32603-02.html"))
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equalsIgnoreCase("32603-02.html"))
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 		{
-			qs.startQuest();
+			return null;
 		}
 		
-		return htmltext;
+		// Tepios wants the proof of the Hall of Suffering run before he opens this one.
+		if (getQuestItemsCount(player, MARK_OF_KEUCEREUS_STAGE_1) != 1)
+		{
+			return "32603-05.html";
+		}
+		
+		if (SeedOfInfinityManager.getCurrentStage() != ATTACK_STAGE)
+		{
+			return "32603-03.html";
+		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				if (player.getLevel() >= 75)
-				{
-					if ((getQuestItemsCount(player, MARK_OF_KEUCEREUS_STAGE_1) > 0) || (getQuestItemsCount(player, MARK_OF_KEUCEREUS_STAGE_2) > 0))
-					{
-						htmltext = "32603-01.htm";
-					}
-					else
-					{
-						htmltext = "32603-05.html";
-						qs.exitQuest(true);
-					}
-				}
-				else
-				{
-					htmltext = "32603-00.html";
-					qs.exitQuest(true);
-				}
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.getInt("cohemenes") != 0)
-				{
-					if (getQuestItemsCount(player, MARK_OF_KEUCEREUS_STAGE_2) < 1)
-					{
-						takeItems(player, MARK_OF_KEUCEREUS_STAGE_1, 1);
-						giveItems(player, MARK_OF_KEUCEREUS_STAGE_2, 1);
-					}
-					
-					htmltext = "32603-04.html";
-					qs.exitQuest(true);
-				}
-				else
-				{
-					htmltext = "32603-01a.html";
-				}
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32603-01.htm" : "32603-00.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (qs.getInt("cohemenes") == 0)
+		{
+			return "32603-01a.html";
+		}
+		
+		// The first phase proof stays in the inventory, the second one is added to it.
+		if (!hasQuestItems(player, MARK_OF_KEUCEREUS_STAGE_2))
+		{
+			giveItems(player, MARK_OF_KEUCEREUS_STAGE_2, 1);
+		}
+		
+		qs.exitQuest(true, true);
+		return "32603-04.html";
 	}
 }

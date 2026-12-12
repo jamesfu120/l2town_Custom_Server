@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.mechanics.fishing;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Class for the Fishing Rod object.
+ * Represents a fishing rod used by players to perform the fishing mechanic.<br>
+ * This class handles the logic and properties associated with the fishing tool.
  * @author nonom
  */
 public class FishingRod
@@ -34,6 +35,11 @@ public class FishingRod
 	private final String _fishingRodName;
 	private final double _fishingRodDamage;
 	
+	/**
+	 * Creates a new {@code FishingRod} instance.<br>
+	 * This constructor initializes the rod properties from a {@code StatSet}.
+	 * @param set The {@code StatSet} containing all required fishing rod data.
+	 */
 	public FishingRod(StatSet set)
 	{
 		_fishingRodId = set.getInt("fishingRodId");
@@ -44,7 +50,9 @@ public class FishingRod
 	}
 	
 	/**
-	 * @return the fishing rod Id.
+	 * Retrieves the unique identifier for this fishing rod.<br>
+	 * This ID is used to distinguish different types of rods in the system.
+	 * @return The {@code int} ID of the fishing rod.
 	 */
 	public int getFishingRodId()
 	{
@@ -52,7 +60,9 @@ public class FishingRod
 	}
 	
 	/**
-	 * @return the fishing rod Item Id.
+	 * Retrieves the unique item ID for this fishing rod.<br>
+	 * This value is used to identify the specific item in the game database.
+	 * @return The {@code int} representing the fishing rod's item ID.
 	 */
 	public int getFishingRodItemId()
 	{
@@ -60,7 +70,9 @@ public class FishingRod
 	}
 	
 	/**
-	 * @return the fishing rod Level.
+	 * Retrieves the current level of the fishing rod.<br>
+	 * This value determines the effectiveness of the rod.
+	 * @return The integer level of the {@code FishingRod}.
 	 */
 	public int getFishingRodLevel()
 	{
@@ -68,7 +80,9 @@ public class FishingRod
 	}
 	
 	/**
-	 * @return the fishing rod Item Name.
+	 * Retrieves the display name of the fishing rod.<br>
+	 * This method returns the {@code String} value stored in the private field.
+	 * @return The name of the fishing rod.
 	 */
 	public String getFishingRodItemName()
 	{
@@ -76,7 +90,9 @@ public class FishingRod
 	}
 	
 	/**
-	 * @return the fishing rod Damage.
+	 * Returns the damage value of the fishing rod.<br>
+	 * This value is used to calculate combat stats.
+	 * @return The {@code double} damage value.
 	 */
 	public double getFishingRodDamage()
 	{

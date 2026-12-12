@@ -1,122 +1,53 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00511_AwlUnderFoot;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import org.l2jmobius.commons.threads.ThreadPool;
-import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.RaidBoss;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
  * Awl Under Foot (511)
- * @author Gigiikun
+ * @author Mobius
  */
 public class Q00511_AwlUnderFoot extends Quest
 {
-	protected class FAUWorld extends InstanceWorld
-	{
-	}
-	
-	public static class FortDungeon
-	{
-		private final int INSTANCEID;
-		private long _reEnterTime = 0;
-		
-		public FortDungeon(int iId)
-		{
-			INSTANCEID = iId;
-		}
-		
-		public int getInstanceId()
-		{
-			return INSTANCEID;
-		}
-		
-		public long getReEnterTime()
-		{
-			return _reEnterTime;
-		}
-		
-		public void setReEnterTime(long time)
-		{
-			_reEnterTime = time;
-		}
-	}
-	
-	private class spawnRaid implements Runnable
-	{
-		private final FAUWorld _world;
-		
-		public spawnRaid(FAUWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			try
-			{
-				int spawnId;
-				if (_world.getStatus() == 0)
-				{
-					spawnId = getRandomEntry(RAIDS1);
-				}
-				else if (_world.getStatus() == 1)
-				{
-					spawnId = getRandomEntry(RAIDS2);
-				}
-				else
-				{
-					spawnId = getRandomEntry(RAIDS3);
-				}
-				
-				final Npc raid = addSpawn(spawnId, 53319, 245814, -6576, 0, false, 0, false, _world.getInstanceId());
-				if (raid instanceof RaidBoss)
-				{
-					((RaidBoss) raid).setUseRaidCurse(false);
-				}
-			}
-			catch (Exception e)
-			{
-				LOGGER.warning("Fortress AwlUnderFoot Raid Spawn error: " + e);
-			}
-		}
-	}
-	
-	private static final boolean DEBUG = false;
 	private static final long REENTERTIME = 14400000;
 	
 	private static final long RAID_SPAWN_DELAY = 120000;
@@ -150,8 +81,38 @@ public class Q00511_AwlUnderFoot extends Quest
 		25593
 	};
 	
+	// Dungeon Leader Mark payout per RAIDS3 boss: the solo amount, then the pool a party shares.
+	private static final Map<Integer, int[]> MARK_REWARD = new HashMap<>();
+	static
+	{
+		MARK_REWARD.put(25589, new int[]
+		{
+			143,
+			1256
+		});
+		MARK_REWARD.put(25592, new int[]
+		{
+			144,
+			1260
+		});
+		MARK_REWARD.put(25593, new int[]
+		{
+			145,
+			1264
+		});
+	}
+	
 	// Skill
 	private static final SkillHolder RAID_CURSE = new SkillHolder(5456, 1);
+	
+	// Misc
+	private static final int MIN_LEVEL = 60;
+	private static final int[] ENTER_LOC =
+	{
+		53322,
+		246380,
+		-6580
+	};
 	
 	public Q00511_AwlUnderFoot()
 	{
@@ -194,13 +155,207 @@ public class Q00511_AwlUnderFoot extends Quest
 		}
 	}
 	
-	private String checkConditions(Player player)
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
 	{
-		if (DEBUG)
+		if (event.equalsIgnoreCase("enter"))
 		{
-			return null;
+			return enterInstance(player, ENTER_LOC, _fortDungeons.get(npc.getId()), checkFortCondition(player, npc, true));
 		}
 		
+		final QuestState qs = getQuestState(player, true);
+		switch (event)
+		{
+			case "FortressWarden-10.htm":
+			{
+				if (!qs.isCond(0) || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				qs.startQuest();
+				break;
+			}
+			case "FortressWarden-11.htm":
+			case "FortressWarden-12.htm":
+			case "FortressWarden-13.htm":
+			{
+				break;
+			}
+			case "FortressWarden-15.htm":
+			{
+				qs.exitQuest(true, true);
+				break;
+			}
+			default:
+			{
+				return null;
+			}
+		}
+		
+		return event;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("SPAWN_RAID_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			try
+			{
+				final int status = world.getStatus();
+				int spawnId;
+				if (status == 0)
+				{
+					spawnId = getRandomEntry(RAIDS1);
+				}
+				else if (status == 1)
+				{
+					spawnId = getRandomEntry(RAIDS2);
+				}
+				else
+				{
+					spawnId = getRandomEntry(RAIDS3);
+				}
+				
+				final Npc raid = addSpawn(spawnId, 53319, 245814, -6576, 0, false, 0, false, world.getId());
+				if (raid instanceof RaidBoss)
+				{
+					((RaidBoss) raid).setUseRaidCurse(false);
+				}
+			}
+			catch (Exception e)
+			{
+				LOGGER.warning("Fortress AwlUnderFoot Raid Spawn error: " + e);
+			}
+		}
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final String ret = checkFortCondition(player, npc, false);
+		if (ret != null)
+		{
+			return ret;
+		}
+		
+		final QuestState qs = getQuestState(player, true);
+		if (!_fortDungeons.containsKey(npc.getId()))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final int cond = qs.getCond();
+		if (cond == 0)
+		{
+			if (player.getLevel() >= MIN_LEVEL)
+			{
+				return "FortressWarden-09.htm";
+			}
+			
+			qs.exitQuest(true);
+			return "FortressWarden-00.htm";
+		}
+		
+		if ((cond != 1) || !qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final long count = getQuestItemsCount(player, DL_MARK);
+		if (count == 0)
+		{
+			return "FortressWarden-10.htm";
+		}
+		
+		takeItems(player, DL_MARK, -1);
+		rewardItems(player, KNIGHT_EPALUETTE, count);
+		return "FortressWarden-14.htm";
+	}
+	
+	@Override
+	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
+	{
+		final Playable attacker = (isSummon ? player.getSummon() : player);
+		if ((attacker.getLevel() - npc.getLevel()) < 9)
+		{
+			return;
+		}
+		
+		if ((attacker.getBuffCount() > 0) || (attacker.getDanceCount() > 0))
+		{
+			npc.setTarget(attacker);
+			SkillCaster.triggerCast(npc, attacker, RAID_CURSE.getSkill());
+			return;
+		}
+		
+		final Party party = player.getParty();
+		if (party == null)
+		{
+			return;
+		}
+		
+		for (Player pmember : party.getMembers())
+		{
+			if ((pmember.getBuffCount() > 0) || (pmember.getDanceCount() > 0))
+			{
+				npc.setTarget(pmember);
+				SkillCaster.triggerCast(npc, pmember, RAID_CURSE.getSkill());
+			}
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
+		{
+			final int npcId = npc.getId();
+			if (ArrayUtil.contains(RAIDS3, npcId))
+			{
+				final int[] marks = MARK_REWARD.get(npcId);
+				final Party party = player.getParty();
+				if (party == null)
+				{
+					rewardPlayer(player, marks[0]);
+				}
+				else
+				{
+					int questing = 0;
+					for (Player pl : party.getMembers())
+					{
+						final QuestState memberQs = getQuestState(pl, false);
+						if ((memberQs != null) && memberQs.isCond(1))
+						{
+							questing++;
+						}
+					}
+					
+					final int amount = (questing > 0) ? (marks[1] / questing) : marks[1];
+					for (Player pl : party.getMembers())
+					{
+						rewardPlayer(pl, amount);
+					}
+				}
+				
+				world.setDuration(6);
+				world.removeNpcs();
+			}
+			else
+			{
+				world.incStatus();
+				final StatSet params = new StatSet();
+				params.set("world", world);
+				startScriptTimer("SPAWN_RAID_" + world.getId(), params, RAID_SPAWN_DELAY, null, world.getFirstPlayer());
+			}
+		}
+	}
+	
+	private String checkConditions(Player player)
+	{
 		final Party party = player.getParty();
 		if (party == null)
 		{
@@ -238,19 +393,24 @@ public class Q00511_AwlUnderFoot extends Quest
 			return "FortressWarden-01.htm";
 		}
 		
-		if ((player.getClan() == null) || (player.getClan().getFortId() != fortress.getResidenceId()))
+		final Clan clan = player.getClan();
+		if ((clan == null) || (clan.getFortId() != fortress.getResidenceId()))
 		{
 			return "FortressWarden-01.htm";
 		}
-		else if (fortress.getFortState() == 0)
+		
+		final int fortState = fortress.getFortState();
+		if (fortState == 0)
 		{
 			return "FortressWarden-02a.htm";
 		}
-		else if (fortress.getFortState() == 2)
+		
+		if (fortState == 2)
 		{
 			return "FortressWarden-02b.htm";
 		}
-		else if (isEnter && (dungeon.getReEnterTime() > System.currentTimeMillis()))
+		
+		if (isEnter && (dungeon.getReEnterTime() > System.currentTimeMillis()))
 		{
 			return "FortressWarden-07.htm";
 		}
@@ -263,7 +423,8 @@ public class Q00511_AwlUnderFoot extends Quest
 		
 		for (Player partyMember : party.getMembers())
 		{
-			if ((partyMember.getClan() == null) || (partyMember.getClan().getFortId() == 0) || (partyMember.getClan().getFortId() != fortress.getResidenceId()))
+			final Clan memberClan = partyMember.getClan();
+			if ((memberClan == null) || (memberClan.getFortId() != fortress.getResidenceId()))
 			{
 				return getHtm(player, "FortressWarden-05.htm").replace("%player%", partyMember.getName());
 			}
@@ -275,18 +436,28 @@ public class Q00511_AwlUnderFoot extends Quest
 	protected String enterInstance(Player player, int[] coords, FortDungeon dungeon, String retValue)
 	{
 		// check for existing instances for this player
-		InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 		
 		// existing instance
 		if (world != null)
 		{
-			if (!(world instanceof FAUWorld))
+			boolean fortDungeon = false;
+			for (FortDungeon existing : _fortDungeons.values())
+			{
+				if (existing.getInstanceId() == world.getTemplateId())
+				{
+					fortDungeon = true;
+					break;
+				}
+			}
+			
+			if (!fortDungeon)
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
 				return "";
 			}
 			
-			teleportPlayer(player, coords, world.getInstanceId());
+			teleportPlayer(player, coords, world);
 			return "";
 		}
 		
@@ -303,27 +474,24 @@ public class Q00511_AwlUnderFoot extends Quest
 		}
 		
 		final Party party = player.getParty();
-		world = new FAUWorld();
-		final Instance instance = InstanceManager.getInstance().createDynamicInstance(dungeon.getInstanceId());
-		world.setInstance(instance);
-		instance.setExitLoc(new Location(player));
+		world = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(dungeon.getInstanceId()), player);
 		dungeon.setReEnterTime(System.currentTimeMillis() + REENTERTIME);
-		InstanceManager.getInstance().addWorld(world);
-		final int instanceId = world.getInstanceId();
-		LOGGER.info("Fortress AwlUnderFoot started " + dungeon.getInstanceId() + " Instance: " + instanceId + " created by player: " + player.getName());
-		ThreadPool.schedule(new spawnRaid((FAUWorld) world), RAID_SPAWN_DELAY);
+		LOGGER.info("Fortress AwlUnderFoot started " + dungeon.getInstanceId() + " Instance: " + world.getId() + " created by player: " + player.getName());
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SPAWN_RAID_" + world.getId(), params, RAID_SPAWN_DELAY, null, player);
 		
 		// teleport players
-		if (player.getParty() == null)
+		if (party == null)
 		{
-			teleportPlayer(player, coords, instanceId);
+			teleportPlayer(player, coords, world);
 			world.addAllowed(player);
 		}
 		else
 		{
 			for (Player partyMember : party.getMembers())
 			{
-				teleportPlayer(partyMember, coords, instanceId);
+				teleportPlayer(partyMember, coords, world);
 				world.addAllowed(partyMember);
 				getQuestState(partyMember, true);
 			}
@@ -332,153 +500,44 @@ public class Q00511_AwlUnderFoot extends Quest
 		return getHtm(player, "FortressWarden-08.htm").replace("%clan%", player.getClan().getName());
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		final String htmltext = event;
-		if (event.equalsIgnoreCase("enter"))
-		{
-			final int[] tele = new int[3];
-			tele[0] = 53322;
-			tele[1] = 246380;
-			tele[2] = -6580;
-			return enterInstance(player, tele, _fortDungeons.get(npc.getId()), checkFortCondition(player, npc, true));
-		}
-		
-		final QuestState qs = getQuestState(player, true);
-		if (event.equalsIgnoreCase("FortressWarden-10.htm"))
-		{
-			if (qs.isCond(0))
-			{
-				qs.startQuest();
-			}
-		}
-		else if (event.equalsIgnoreCase("FortressWarden-15.htm"))
-		{
-			qs.exitQuest(true, true);
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
-	{
-		final Playable attacker = (isSummon ? player.getSummon() : player);
-		if ((attacker.getLevel() - npc.getLevel()) >= 9)
-		{
-			if ((attacker.getBuffCount() > 0) || (attacker.getDanceCount() > 0))
-			{
-				npc.setTarget(attacker);
-				npc.doSimultaneousCast(RAID_CURSE.getSkill());
-			}
-			else if (player.getParty() != null)
-			{
-				for (Player pmember : player.getParty().getMembers())
-				{
-					if ((pmember.getBuffCount() > 0) || (pmember.getDanceCount() > 0))
-					{
-						npc.setTarget(pmember);
-						npc.doSimultaneousCast(RAID_CURSE.getSkill());
-					}
-				}
-			}
-		}
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof FAUWorld)
-		{
-			final FAUWorld world = (FAUWorld) tmpworld;
-			if (ArrayUtil.contains(RAIDS3, npc.getId()))
-			{
-				final Party party = player.getParty();
-				if (party != null)
-				{
-					for (Player pl : party.getMembers())
-					{
-						rewardPlayer(pl);
-					}
-				}
-				else
-				{
-					rewardPlayer(player);
-				}
-				
-				final Instance instanceObj = InstanceManager.getInstance().getInstance(world.getInstanceId());
-				instanceObj.setDuration(360000);
-				instanceObj.removeNpcs();
-			}
-			else
-			{
-				world.incStatus();
-				ThreadPool.schedule(new spawnRaid(world), RAID_SPAWN_DELAY);
-			}
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final String ret = checkFortCondition(player, npc, false);
-		if (ret != null)
-		{
-			return ret;
-		}
-		
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs != null)
-		{
-			final int npcId = npc.getId();
-			final int cond = qs.getCond();
-			if (_fortDungeons.containsKey(npcId) && (cond == 0))
-			{
-				if (player.getLevel() >= 60)
-				{
-					htmltext = "FortressWarden-09.htm";
-				}
-				else
-				{
-					htmltext = "FortressWarden-00.htm";
-					qs.exitQuest(true);
-				}
-			}
-			else if (_fortDungeons.containsKey(npcId) && (cond > 0) && (qs.getState() == State.STARTED))
-			{
-				final long count = getQuestItemsCount(player, DL_MARK);
-				if ((cond == 1) && (count > 0))
-				{
-					htmltext = "FortressWarden-14.htm";
-					takeItems(player, DL_MARK, -1);
-					rewardItems(player, KNIGHT_EPALUETTE, count);
-				}
-				else if ((cond == 1) && (count == 0))
-				{
-					htmltext = "FortressWarden-10.htm";
-				}
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	private void rewardPlayer(Player player)
+	private void rewardPlayer(Player player, int count)
 	{
 		final QuestState qs = getQuestState(player, false);
 		if ((qs != null) && qs.isCond(1))
 		{
-			giveItems(player, DL_MARK, 140);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			giveItems(player, DL_MARK, count);
+			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 		}
 	}
 	
-	private void teleportPlayer(Player player, int[] coords, int instanceId)
+	private void teleportPlayer(Player player, int[] coords, Instance instance)
 	{
-		player.setInstanceId(instanceId);
-		player.teleToLocation(coords[0], coords[1], coords[2]);
+		player.teleToLocation(coords[0], coords[1], coords[2], instance);
+	}
+	
+	public static class FortDungeon
+	{
+		private final int INSTANCEID;
+		private long _reEnterTime = 0;
+		
+		public FortDungeon(int iId)
+		{
+			INSTANCEID = iId;
+		}
+		
+		public int getInstanceId()
+		{
+			return INSTANCEID;
+		}
+		
+		public long getReEnterTime()
+		{
+			return _reEnterTime;
+		}
+		
+		public void setReEnterTime(long time)
+		{
+			_reEnterTime = time;
+		}
 	}
 }

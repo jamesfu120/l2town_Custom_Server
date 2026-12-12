@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a player leaves the game world.<br>
+ * It informs the {@code GameClient} that the session is ending.
+ */
 public class LeaveWorld extends ServerPacket
 {
 	public static final LeaveWorld STATIC_PACKET = new LeaveWorld();
 	
+	/**
+	 * Private constructor for the {@code LeaveWorld} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code LeaveWorld.STATIC_PACKET} to access the singleton instance.
+	 */
 	private LeaveWorld()
 	{
 	}

@@ -32,8 +32,8 @@
 				<!-- P. Atk. +5.57% -->
 				<!-- P. Def. +5.57% -->
 				<!-- Max HP +531 -->
-				<SLEEP>70</SLEEP>
-				<HOLD>70</HOLD>
+				<STUPOR>70</STUPOR>
+				<OBSTRUCTION>70</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>5.57</amount>
@@ -84,8 +84,8 @@
 				<!-- Increases Accuracy by 4 -->
 				<!-- Increases Speed by 5 -->
 				<!-- Resistance to magic damage by 1% -->
-				<SLEEP>70</SLEEP>
-				<HOLD>70</HOLD>
+				<STUPOR>70</STUPOR>
+				<OBSTRUCTION>70</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -248,7 +248,7 @@
 				<!-- Casting Speed 15% -->
 				<!-- MP Recovery Rate by 5.57% -->
 				<!-- decreases the damage to be cancelled by magic by 30 -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>8.47</amount>
@@ -297,7 +297,7 @@
 				<skillLevel>1</skillLevel>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">
@@ -1347,10 +1347,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>15</BLEED>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1373,10 +1373,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>15</POISON>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1399,10 +1399,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>15</BLEED>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1425,10 +1425,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1451,10 +1451,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<DERANGEMENT>15</DERANGEMENT>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1477,10 +1477,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1503,10 +1503,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1529,10 +1529,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>15</POISON>
+				<INFECTION>15</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1555,10 +1555,10 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>15</DERANGEMENT>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -1662,12 +1662,10 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>20</SHOCK>
-				<DERANGEMENT>20</DERANGEMENT>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>20</SHOCK>
-				<DERANGEMENT>20</DERANGEMENT>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2532,7 +2530,7 @@
 				<!-- resistance to water attributes +3 -->
 				<!-- resistance to wind attributes +3 -->
 				<!-- resistance to earth attributes +3 -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -2580,7 +2578,7 @@
 				<!-- resistance to water attributes +3 -->
 				<!-- resistance to wind attributes +3 -->
 				<!-- resistance to earth attributes +3 -->
-				<HOLD>50</HOLD>
+				<OBSTRUCTION>50</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -2627,7 +2625,7 @@
 				<!-- resistance to water attributes +5 -->
 				<!-- resistance to wind attributes +5 -->
 				<!-- resistance to earth attributes +5 -->
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">

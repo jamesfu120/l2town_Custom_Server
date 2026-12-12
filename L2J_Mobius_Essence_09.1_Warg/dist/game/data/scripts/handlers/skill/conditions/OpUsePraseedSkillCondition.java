@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if the player has previously used a specific skill.<br>
+ * This condition ensures that a {@code Skill} can only be cast based on its prior usage history.
+ */
 public class OpUsePraseedSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for checking if a skill can be used based on stats.<br>
+	 * This constructor initializes the condition using the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the required statistics.
+	 */
 	public OpUsePraseedSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates all requirements for performing the action.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the action.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

@@ -7,15 +7,15 @@
 		<acquire exp="381103202" sp="381203" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="63066.4739884393" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="333994.155065416" magical="207907.777974305" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="333994.155065416" magical="207907.777974305" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -54,15 +54,15 @@
 		<acquire exp="444700149" sp="444771" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="333994.155065416" magical="207907.777974305" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="333994.155065416" magical="207907.777974305" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -100,15 +100,15 @@
 		<acquire exp="444700149" sp="444771" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="333994.155065416" magical="207907.777974305" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="333994.155065416" magical="207907.777974305" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -144,11 +144,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="1001982.07708638" magical="155930.833480729" critical="4" attackSpeed="253" range="40" />
-			<defence physical="6693.19371727749" magical="3880.22048278126" />
+			<attack physical="1001982.07708638" magical="155930.833480729" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="6693.19371727749" magical="3880.22048278126" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -174,11 +174,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="500991.232598124" magical="311861.666961458" critical="4" attackSpeed="253" range="40" />
-			<defence physical="6693.19371727749" magical="3880.22048278126" />
+			<attack physical="500991.232598124" magical="311861.666961458" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="6693.19371727749" magical="3880.22048278126" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -204,11 +204,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="667987.922020966" magical="103953.888987153" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="667987.922020966" magical="103953.888987153" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="35" />
@@ -234,11 +234,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="667987.922020966" magical="103953.888987153" critical="4" attackSpeed="253" range="80" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="667987.922020966" magical="103953.888987153" random="10" critical="4" accuracy="5" attackSpeed="253" range="80" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="35" />
@@ -265,11 +265,11 @@
 		<equipment rhand="15302" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="667987.922020966" magical="103953.888987153" critical="8" attackSpeed="253" range="1100" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="667987.922020966" magical="103953.888987153" random="5" critical="8" accuracy="0" attackSpeed="253" range="1100" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="48" />
@@ -293,11 +293,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="333994.155065416" magical="207907.777974305" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="333994.155065416" magical="207907.777974305" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="32" />
@@ -323,11 +323,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="512263.005780347" hpRegen="7.5" mp="25074.5874587459" mpRegen="2.7" />
-			<attack physical="748963.738571782" magical="118675.876040372" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5003.125" magical="2900.50880088009" />
+			<attack physical="748963.738571782" magical="118675.876040372" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="5003.125" magical="2900.50880088009" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -350,11 +350,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="512263.005780347" hpRegen="7.5" mp="25074.5874587459" mpRegen="2.7" />
-			<attack physical="340438.133185075" magical="215774.25629553" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4548.4375" magical="2636.82618261826" />
+			<attack physical="340438.133185075" magical="215774.25629553" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="4548.4375" magical="2636.82618261826" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -380,11 +380,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="667987.922020966" magical="103953.888987153" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="667987.922020966" magical="103953.888987153" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -410,11 +410,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="333994.155065416" magical="207907.777974305" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="333994.155065416" magical="207907.777974305" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -438,11 +438,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="667987.922020966" magical="103953.888987153" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="667987.922020966" magical="103953.888987153" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -468,11 +468,11 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="667987.922020966" magical="103953.888987153" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="667987.922020966" magical="103953.888987153" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -498,18 +498,18 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="473004.046242775" hpRegen="7.5" mp="24690.4290429043" mpRegen="2.7" />
-			<attack physical="333994.155065416" magical="207907.777974305" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4462.30366492147" magical="2587.04404471861" />
+			<attack physical="333994.155065416" magical="207907.777974305" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="4462.30366492147" magical="2587.04404471861" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="300" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -541,10 +541,10 @@
 		<acquire exp="616164100" sp="1232400" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -552,7 +552,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -594,10 +594,10 @@
 		<acquire exp="616164100" sp="1232400" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="95" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -605,7 +605,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -647,10 +647,10 @@
 		<acquire exp="616164100" sp="1232400" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="DAGGER" distance="80" width="120" random="5" accuracy="0" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="633" range="40" type="DAGGER" distance="80" width="120" random="10" accuracy="5" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -658,7 +658,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -700,10 +700,10 @@
 		<acquire exp="616164100" sp="1232400" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="378" range="900" type="BOW" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="8" attackSpeed="633" range="900" type="BOW" distance="80" width="120" random="5" accuracy="0" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -711,7 +711,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -754,10 +754,10 @@
 		<acquire exp="616164100" sp="1232400" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="20" critical="4" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -765,7 +765,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -809,10 +809,10 @@
 		<acquire exp="616164100" sp="1232400" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="DUAL" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -820,7 +820,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -866,10 +866,10 @@
 		<acquire exp="616164100" sp="1232400" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -877,7 +877,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -918,10 +918,10 @@
 		<acquire exp="616164100" sp="1232400" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -929,7 +929,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -971,10 +971,10 @@
 		<acquire exp="693184600" sp="1386399" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -982,7 +982,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1024,10 +1024,10 @@
 		<acquire exp="693184600" sp="1386399" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="95" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1035,7 +1035,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1077,10 +1077,10 @@
 		<acquire exp="693184600" sp="1386399" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="DAGGER" distance="80" width="120" random="5" accuracy="0" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="633" range="40" type="DAGGER" distance="80" width="120" random="10" accuracy="5" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1088,7 +1088,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1130,10 +1130,10 @@
 		<acquire exp="693184600" sp="1386399" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="378" range="900" type="BOW" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="8" attackSpeed="633" range="900" type="BOW" distance="80" width="120" random="5" accuracy="0" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1141,7 +1141,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1184,10 +1184,10 @@
 		<acquire exp="693184600" sp="1386399" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="20" critical="4" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1195,7 +1195,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1239,10 +1239,10 @@
 		<acquire exp="693184600" sp="1386399" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="DUAL" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1250,7 +1250,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="500" aggroRange="400" isAggressive="true">
+		<ai clanHelpRange="500" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1296,10 +1296,10 @@
 		<acquire exp="693184600" sp="1386399" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1307,7 +1307,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1348,10 +1348,10 @@
 		<acquire exp="693184600" sp="1386399" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1359,7 +1359,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1401,10 +1401,10 @@
 		<acquire exp="847225600" sp="1694500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1412,7 +1412,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1454,10 +1454,10 @@
 		<acquire exp="847225600" sp="1694500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="95" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1465,7 +1465,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1507,10 +1507,10 @@
 		<acquire exp="847225600" sp="1694500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="DAGGER" distance="80" width="120" random="5" accuracy="0" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="633" range="40" type="DAGGER" distance="80" width="120" random="10" accuracy="5" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1518,7 +1518,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1560,10 +1560,10 @@
 		<acquire exp="847225600" sp="1694500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="378" range="900" type="BOW" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="8" attackSpeed="633" range="900" type="BOW" distance="80" width="120" random="5" accuracy="0" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1571,7 +1571,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1614,10 +1614,10 @@
 		<acquire exp="847225600" sp="1694500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="20" critical="4" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1625,7 +1625,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1669,10 +1669,10 @@
 		<acquire exp="847225600" sp="1694500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="DUAL" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1680,7 +1680,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1726,10 +1726,10 @@
 		<acquire exp="847225600" sp="1694500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1737,7 +1737,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1778,10 +1778,10 @@
 		<acquire exp="847225600" sp="1694500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1789,7 +1789,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1831,10 +1831,10 @@
 		<acquire exp="924246100" sp="1848500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1842,7 +1842,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1884,10 +1884,10 @@
 		<acquire exp="924246100" sp="1848500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="95" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1895,7 +1895,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1937,10 +1937,10 @@
 		<acquire exp="924246100" sp="1848500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="DAGGER" distance="80" width="120" random="5" accuracy="0" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="633" range="40" type="DAGGER" distance="80" width="120" random="10" accuracy="5" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1948,7 +1948,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -1990,10 +1990,10 @@
 		<acquire exp="924246100" sp="1848500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="378" range="900" type="BOW" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="8" attackSpeed="633" range="900" type="BOW" distance="80" width="120" random="5" accuracy="0" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2001,7 +2001,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2044,10 +2044,10 @@
 		<acquire exp="924246100" sp="1848500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="20" critical="4" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="20" critical="1" accuracy="9" attackSpeed="633" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2055,7 +2055,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2099,10 +2099,10 @@
 		<acquire exp="924246100" sp="1848500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="DUAL" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2110,7 +2110,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2156,10 +2156,10 @@
 		<acquire exp="924246100" sp="1848500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2167,7 +2167,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2208,10 +2208,10 @@
 		<acquire exp="924246100" sp="1848500" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2219,7 +2219,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2262,10 +2262,10 @@
 				<walk ground="50" />
 				<run ground="200" />
 			</speed>
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="4.75" attackSpeed="415" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="5" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2273,7 +2273,7 @@
 		<shots soul="2" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.331</sNpcPropHpRate>
-		<ai clanHelpRange="400" aggroRange="600" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2301,10 +2301,10 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="4.75" attackSpeed="290" type="BOW" range="1000" distance="80" width="120" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="4" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="5" critical="8" accuracy="0" attackSpeed="633" type="BOW" range="1000" distance="80" width="120" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2312,7 +2312,7 @@
 		<shots soul="2" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.331</sNpcPropHpRate>
-		<ai type="MAGE" clanHelpRange="400" aggroRange="600">
+		<ai type="MAGE" clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2331,10 +2331,10 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" range="40" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2342,7 +2342,7 @@
 			</speed>
 		</stats>
 		<status attackable="false" />
-		<ai aggroRange="600" isAggressive="true" />
+		<ai aggroRange="700" isAggressive="true" />
 		<skillList>
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 			<skill id="4416" level="18" /> <!-- Undead -->
@@ -2366,10 +2366,10 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" type="FIST" distance="80" width="120" random="10" accuracy="9" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="633" range="40" type="FIST" distance="80" width="120" random="10" accuracy="5" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2397,14 +2397,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
-			<attack physical="265208.012205788" magical="39741.082892845" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3543.38624338624" magical="2054.23716974872" />
+			<attack physical="265208.012205788" magical="39741.082892845" critical="8" attackSpeed="253" range="40" />
+			<defence physical="3543.38624338624" magical="2054.23716974872" evasion="28" />
 		</stats>
 		<status attackable="false" targetable="false" canMove="false" />
 		<collision>
@@ -2425,10 +2425,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2445,7 +2445,7 @@
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2477,10 +2477,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2497,7 +2497,7 @@
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2529,10 +2529,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="95" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2540,7 +2540,7 @@
 			</speed>
 		</stats>
 		<status randomWalk="false" />
-		<ai clanHelpRange="400" aggroRange="800">
+		<ai clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2581,10 +2581,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="4.75" attackSpeed="150" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" type="POLE" range="80" distance="80" width="120" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2601,7 +2601,7 @@
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2632,10 +2632,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" type="DAGGER" distance="80" width="120" random="5" accuracy="0" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="633" range="40" type="DAGGER" distance="80" width="120" random="10" accuracy="5" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2652,7 +2652,7 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2681,10 +2681,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" attackSpeed="378" range="900" type="BOW" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" attackSpeed="633" range="900" type="BOW" distance="80" width="120" random="5" accuracy="0" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2701,7 +2701,7 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai type="ARCHER" clanHelpRange="400" aggroRange="800">
+		<ai type="ARCHER" clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2730,10 +2730,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" attackSpeed="378" range="900" type="BOW" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" attackSpeed="633" range="900" type="BOW" distance="80" width="120" random="5" accuracy="0" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2750,7 +2750,7 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai type="ARCHER" clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai type="ARCHER" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2784,10 +2784,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="20" critical="1" accuracy="9" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2805,7 +2805,7 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2839,10 +2839,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" type="DUAL" range="40" distance="80" width="120" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2860,7 +2860,7 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2892,13 +2892,13 @@
 		</parameters>
 		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
-		<equipment rhand="37016" />
+		<equipment rhand="46335" /> <!-- Shadow Retributer -->
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2911,7 +2911,7 @@
 			<skill id="23759" level="1" /> <!-- Mass Exile -->
 			<skill id="23760" level="1" /> <!-- Spectral Rage -->
 		</skillList>
-		<ai type="ARCHER" clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai type="ARCHER" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -2945,10 +2945,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" critical="1" attackSpeed="633" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2968,7 +2968,7 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3003,10 +3003,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="20" critical="1" accuracy="9" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3026,7 +3026,7 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3058,10 +3058,10 @@
 		<acquire exp="4194161041" sp="8388384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="90953.3247945561" random="30" critical="4" accuracy="95.25" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3077,7 +3077,7 @@
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3109,14 +3109,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3129,7 +3129,7 @@
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 			<skill id="4285" level="3" /> <!-- Resist Sleep Attacks -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800">
+		<ai clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3161,14 +3161,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3180,7 +3180,7 @@
 			<skill id="23460" level="1" /> <!-- (Hurricane Storm) -->
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3212,14 +3212,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3231,7 +3231,7 @@
 			<skill id="23460" level="1" /> <!-- (Hurricane Storm) -->
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3261,14 +3261,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3278,7 +3278,7 @@
 			<skill id="23468" level="1" /> <!-- (Chain Blow) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3309,14 +3309,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="8" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="5" critical="8" accuracy="0" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3327,7 +3327,7 @@
 			<skill id="23466" level="1" /> <!-- (Heavy Arrow Rain) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai type="ARCHER" clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai type="ARCHER" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3358,14 +3358,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="8" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="5" critical="8" accuracy="0" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3376,7 +3376,7 @@
 			<skill id="23466" level="1" /> <!-- (Heavy Arrow Rain) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai type="ARCHER" clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai type="ARCHER" clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3408,14 +3408,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="20" critical="1" accuracy="9" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3426,7 +3426,7 @@
 			<skill id="23470" level="2" /> <!-- (Death Howl) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3458,14 +3458,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="200" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3481,7 +3481,7 @@
 			<skill id="23474" level="1" /> <!-- (Death Strike) -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3506,20 +3506,20 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="20" critical="1" accuracy="9" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
 			<skill id="4416" level="16" /> <!-- Dark Elfs -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3551,14 +3551,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="20" critical="1" accuracy="9" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3575,7 +3575,7 @@
 			<skill id="23456" level="1" /> <!-- (Fairy of Life) -->
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800" isAggressive="true">
+		<ai clanHelpRange="400" aggroRange="700" isAggressive="true">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3607,14 +3607,14 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="638514.450867052" hpRegen="9.5" mp="49380.198019802" mpRegen="3.3" />
 			<attribute>
-				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="550" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="297710.974991222" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="5303.15789473684" magical="3074.5179781136" />
+			<attack physical="297710.974991222" magical="90953.3247945561" random="20" critical="1" accuracy="9" attackSpeed="633" range="40" />
+			<defence physical="5303.15789473684" magical="3074.5179781136" evasion="28" />
 		</stats>
 		<status randomWalk="false" />
 		<skillList>
@@ -3631,7 +3631,7 @@
 			<skill id="23456" level="1" /> <!-- (Fairy of Life) -->
 			<skill id="14765" level="5" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai clanHelpRange="400" aggroRange="800">
+		<ai clanHelpRange="400" aggroRange="700">
 			<clanList>
 				<clan>REVOLUTIONARIES</clan>
 			</clanList>
@@ -3647,11 +3647,11 @@
 		<equipment rhand="17421" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="58233.5260115607" hpRegen="7.5" mp="24308.2508250825" mpRegen="2.7" />
-			<attack physical="595421.949982443" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3977.36842105263" magical="2306.06218516589" />
+			<attack physical="595421.949982443" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3977.36842105263" magical="2306.06218516589" evasion="28" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3696,11 +3696,11 @@
 		<equipment rhand="17417" lhand="17435" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="468366.751671767" hpRegen="7.5" mp="24448.3660130719" mpRegen="2.7" />
-			<attack physical="601308.375433741" magical="93577.0174164863" critical="4" attackSpeed="253" range="40" />
-			<defence physical="4016.77445847449" magical="2328.64524518359" />
+			<attack physical="601308.375433741" magical="93577.0174164863" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="4016.77445847449" magical="2328.64524518359" evasion="28" />
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3745,11 +3745,11 @@
 		<equipment rhand="17329" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="58233.5260115607" hpRegen="7.5" mp="24308.2508250825" mpRegen="2.7" />
-			<attack physical="595421.949982443" magical="90953.3247945561" critical="4" attackSpeed="253" range="40" />
-			<defence physical="3977.36842105263" magical="2306.06218516589" />
+			<attack physical="595421.949982443" magical="90953.3247945561" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="3977.36842105263" magical="2306.06218516589" evasion="28" />
 			<attribute>
-				<attack type="DARK" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3794,11 +3794,11 @@
 		<acquire exp="8154641452" sp="16309358" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2511960.11560694" hpRegen="9.5" mp="47856.1056105611" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="45476.7341932766" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1988.94736842105" magical="1153.03109258294" />
+			<attack physical="297710.974991222" magical="45476.7341932766" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1988.94736842105" magical="1153.03109258294" evasion="28" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="450" />
+				<defence fire="550" water="500" wind="550" earth="550" holy="550" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="13" />
@@ -3820,11 +3820,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="53771.098265896" hpRegen="9.5" mp="23928.0528052805" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1771.95767195767" magical="1027.11858487436" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1771.95767195767" magical="1027.11858487436" evasion="28" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="400" />
+				<defence fire="500" water="450" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="25" />
@@ -3847,11 +3847,11 @@
 		<acquire exp="499622600" sp="999300" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="107542.196531792" hpRegen="9.5" mp="23928.0528052805" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1771.95767195767" magical="1027.11858487436" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1771.95767195767" magical="1027.11858487436" evasion="28" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="400" />
+				<defence fire="500" water="450" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="37" />
@@ -3873,11 +3873,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="12498818.4971098" hpRegen="9.5" mp="47856.1056105611" mpRegen="3.3" />
-			<attack physical="333994.155065416" magical="51976.9444935764" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2231.41361256545" magical="1293.5220223593" />
+			<attack physical="333994.155065416" magical="51976.9444935764" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="2231.41361256545" magical="1293.5220223593" evasion="28" />
 			<attribute>
-				<attack type="HOLY" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="400" dark="350" />
+				<attack type="HOLY" value="450" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="550" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3900,11 +3900,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1771.95767195767" magical="1027.11858487436" />
+			<attack physical="265208.012205788" magical="39741.082892845" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1771.95767195767" magical="1027.11858487436" evasion="28" />
 			<attribute>
-				<attack type="HOLY" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="300" />
+				<attack type="HOLY" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="500" dark="450" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3927,11 +3927,11 @@
 		<acquire exp="2038660363" sp="4077339" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="45476.7341932766" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1988.94736842105" magical="1153.03109258294" />
+			<attack physical="297710.974991222" magical="45476.7341932766" random="20" critical="1" accuracy="9" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1988.94736842105" magical="1153.03109258294" evasion="28" />
 			<attribute>
-				<attack type="HOLY" value="350" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="300" />
+				<attack type="HOLY" value="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="500" dark="450" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4022,11 +4022,11 @@
 		<acquire exp="1528257600" sp="3056600" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="403282.080924855" hpRegen="9.5" mp="23928.0528052805" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5314.81481481481" magical="3081.35575462308" />
+			<attack physical="265208.012205788" magical="119222.958130003" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5314.81481481481" magical="3081.35575462308" evasion="28" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4034,7 +4034,7 @@
 			</speed>
 		</stats>
 		<status attackable="true" randomWalk="false" />
-		<ai clanHelpRange="800" aggroRange="400">
+		<ai clanHelpRange="800" aggroRange="450">
 			<clanList>
 				<clan>FROST_GOLEM</clan>
 			</clanList>
@@ -4059,11 +4059,11 @@
 		<acquire exp="1528257600" sp="3056600" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="403282.234355313" hpRegen="9.5" mp="23928.0719280719" mpRegen="3.3" />
-			<attack physical="297711.153397051" magical="119340.098774464" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5966.31578947368" magical="3458.90951154109" />
+			<attack physical="297711.153397051" magical="119340.098774464" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5966.31578947368" magical="3458.90951154109" evasion="28" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4071,7 +4071,7 @@
 			</speed>
 		</stats>
 		<status attackable="false" randomWalk="false" />
-		<ai clanHelpRange="800" aggroRange="400">
+		<ai clanHelpRange="800" aggroRange="450">
 			<clanList>
 				<clan>FROST_GOLEM</clan>
 			</clanList>
@@ -4095,11 +4095,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="53771.098265896" hpRegen="9.5" mp="23928.0528052805" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5314.81481481481" magical="3081.35575462308" />
+			<attack physical="265208.012205788" magical="119222.958130003" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5314.81481481481" magical="3081.35575462308" evasion="28" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -4107,7 +4107,7 @@
 			</speed>
 		</stats>
 		<status attackable="false" />
-		<ai clanHelpRange="1000" aggroRange="600">
+		<ai clanHelpRange="1000" aggroRange="450">
 			<clanList>
 				<clan>FROST_GOLEM</clan>
 			</clanList>
@@ -4134,15 +4134,15 @@
 		<sex>FEMALE</sex>
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="12498818.1436371" hpRegen="9.5" mp="47856.1438561439" mpRegen="3.3" />
-			<attack physical="1001981.95717733" magical="409194.773105296" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6693.19371727749" magical="3880.41278093634" />
+			<attack physical="1001981.95717733" magical="409194.773105296" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6693.19371727749" magical="3880.41278093634" evasion="28" />
 			<speed>
 				<walk ground="54" />
 				<run ground="180" />
 			</speed>
 			<attribute>
-				<attack type="WATER" value="400" />
-				<defence fire="350" water="400" wind="400" earth="400" holy="400" dark="400" />
+				<attack type="WATER" value="450" />
+				<defence fire="500" water="550" wind="550" earth="550" holy="550" dark="550" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 		</stats>
@@ -4167,10 +4167,10 @@
 		<equipment rhand="16152" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="12498818.1436371" hpRegen="7.5" mp="47856.1438561439" mpRegen="2.7" />
-			<attack physical="1001981.95717733" magical="409194.773105296" critical="4" attackSpeed="253" range="40" />
-			<defence physical="6693.19371727749" magical="3880.41278093634" />
+			<attack physical="1001981.95717733" magical="409194.773105296" random="10" critical="4" accuracy="5" attackSpeed="633" range="40" />
+			<defence physical="6693.19371727749" magical="3880.41278093634" evasion="28" />
 			<attribute>
-				<defence fire="400" water="400" wind="400" earth="400" holy="400" dark="400" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4197,10 +4197,10 @@
 		<acquire exp="1893041700" sp="3786101" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="837320.231213873" hpRegen="9.5" mp="47856.1056105611" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="136429.915395836" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4972.1052631579" magical="2882.40402987667" />
+			<attack physical="297710.974991222" magical="136429.915395836" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4972.1052631579" magical="2882.40402987667" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="550" water="550" wind="500" earth="550" holy="550" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4224,10 +4224,10 @@
 		<acquire exp="1893041700" sp="3786101" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="837320.231213873" hpRegen="9.5" mp="47856.1056105611" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="136429.915395836" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4972.1052631579" magical="2882.40402987667" />
+			<attack physical="297710.974991222" magical="136429.915395836" random="20" critical="1" accuracy="9" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4972.1052631579" magical="2882.40402987667" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="550" water="550" wind="550" earth="550" holy="500" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4252,10 +4252,10 @@
 		<acquire exp="1893041700" sp="3786101" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2511960.11560694" hpRegen="9.5" mp="47856.1056105611" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="136429.915395836" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4972.1052631579" magical="2882.40402987667" />
+			<attack physical="297710.974991222" magical="136429.915395836" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4972.1052631579" magical="2882.40402987667" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="550" water="500" wind="550" earth="550" holy="550" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4340,10 +4340,10 @@
 		<acquire exp="463935300" sp="927900" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1771.95767195767" magical="1027.11858487436" />
+			<attack physical="265208.012205788" magical="119222.958130003" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1771.95767195767" magical="1027.11858487436" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4367,10 +4367,10 @@
 		<acquire exp="463935300" sp="927900" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1771.95767195767" magical="1027.11858487436" />
+			<attack physical="265208.012205788" magical="119222.958130003" random="20" critical="1" accuracy="9" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1771.95767195767" magical="1027.11858487436" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4394,10 +4394,10 @@
 		<acquire exp="946520799" sp="1893101" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="297710.974991222" magical="136429.915395836" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4972.1052631579" magical="2882.40402987667" />
+			<attack physical="297710.974991222" magical="136429.915395836" random="20" critical="1" accuracy="9" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4972.1052631579" magical="2882.40402987667" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="450" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4428,10 +4428,10 @@
 		<acquire exp="463935300" sp="927900" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1771.95767195767" magical="1027.11858487436" />
+			<attack physical="265208.012205788" magical="119222.958130003" random="10" critical="4" accuracy="5" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1771.95767195767" magical="1027.11858487436" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="450" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4455,10 +4455,10 @@
 		<acquire exp="463935300" sp="927900" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="106083.204882315" magical="119222.958130003" random="30" critical="8" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1771.95767195767" magical="1027.11858487436" />
+			<attack physical="106083.204882315" magical="119222.958130003" random="5" critical="8" accuracy="0" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1771.95767195767" magical="1027.11858487436" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4482,10 +4482,10 @@
 		<acquire exp="463935300" sp="927900" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="436754.335260116" hpRegen="9.5" mp="24308.2508250825" mpRegen="3.3" />
-			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1771.95767195767" magical="1027.11858487436" />
+			<attack physical="265208.012205788" magical="119222.958130003" random="20" critical="1" accuracy="9" attackSpeed="633" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1771.95767195767" magical="1027.11858487436" evasion="28" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />

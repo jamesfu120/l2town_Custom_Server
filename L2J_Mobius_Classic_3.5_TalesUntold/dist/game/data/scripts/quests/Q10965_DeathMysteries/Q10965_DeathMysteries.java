@@ -35,7 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
  * Death Mysteries (10965)
- * @author RobikBobik
+ * @author RobikBobik, Mobius
  * @Note: Based on NA server September 2019
  */
 public class Q10965_DeathMysteries extends Quest
@@ -108,6 +108,11 @@ public class Q10965_DeathMysteries extends Quest
 			}
 			case "30289-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -124,6 +129,11 @@ public class Q10965_DeathMysteries extends Quest
 			}
 			case "30120-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;

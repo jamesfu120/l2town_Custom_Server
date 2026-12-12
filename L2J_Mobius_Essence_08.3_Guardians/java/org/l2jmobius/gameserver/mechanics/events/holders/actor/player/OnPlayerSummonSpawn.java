@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Summon} is spawned by a player.<br>
+ * It holds the necessary data for handling logic related to new summon appearances.
  * @author UnAfraid
  */
 public class OnPlayerSummonSpawn implements IBaseEvent
 {
 	private final Summon _summon;
 	
+	/**
+	 * Creates a new event for when a player's summon spawns.<br>
+	 * This constructor initializes the event with the specific {@code Summon} object.
+	 * @param summon The {@code Summon} instance that was spawned.
+	 */
 	public OnPlayerSummonSpawn(Summon summon)
 	{
 		_summon = summon;
 	}
 	
+	/**
+	 * Retrieves the {@code Summon} associated with this event.<br>
+	 * This method returns the summon object that was spawned.
+	 * @return the {@code Summon} instance.
+	 */
 	public Summon getSummon()
 	{
 		return _summon;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the summon spawn.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

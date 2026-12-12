@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExOlympiadHeroAndLegendInfo;
 
 /**
+ * This packet is sent by the client to request information about Olympiad heroes and legends.<br>
+ * It allows the server to return relevant ranking data to the player.
  * @author NviX
  */
 public class RequestOlympiadHeroAndLegendInfo extends ClientPacket

@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to display a channeling effect for an item.<br>
+ * It informs the client to render the specific visual animation associated with the action.
  * @author Sdw
  */
 public class ExShowChannelingEffect extends AbstractItemPacket
@@ -30,6 +32,13 @@ public class ExShowChannelingEffect extends AbstractItemPacket
 	private final Creature _target;
 	private final int _state;
 	
+	/**
+	 * Creates a packet to show a channeling effect.<br>
+	 * This is used to visualize skills that take time to cast.
+	 * @param caster The {@code Creature} performing the action.
+	 * @param target The {@code Creature} receiving the effect.
+	 * @param state The current progress or status of the channeling effect.
+	 */
 	public ExShowChannelingEffect(Creature caster, Creature target, int state)
 	{
 		_caster = caster;

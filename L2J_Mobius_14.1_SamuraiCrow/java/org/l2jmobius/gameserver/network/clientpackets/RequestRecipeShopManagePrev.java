@@ -20,12 +20,14 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopSellList;
 
 /**
- * @version $Revision: 1.1.2.1.2.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to view the previous page of items in a recipe shop.<br>
+ * This packet allows players to navigate through large inventories of recipes.
  */
 public class RequestRecipeShopManagePrev extends ClientPacket
 {
@@ -49,12 +51,13 @@ public class RequestRecipeShopManagePrev extends ClientPacket
 			return;
 		}
 		
-		if (player.calculateDistance2D(player.getTarget()) > 250)
+		final WorldObject target = player.getTarget();
+		if (player.calculateDistance2D(target) > 250)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
-		player.sendPacket(new RecipeShopSellList(player, player.getTarget().asPlayer()));
+		player.sendPacket(new RecipeShopSellList(player, target.asPlayer()));
 	}
 }

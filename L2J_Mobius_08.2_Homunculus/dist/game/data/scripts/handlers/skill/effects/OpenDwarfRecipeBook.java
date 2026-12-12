@@ -31,21 +31,42 @@ import org.l2jmobius.gameserver.network.serverpackets.RecipeBookItemList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Open Dwarf Recipe Book effect implementation.
+ * Handles the logic for the Dwarf Recipe Book skill effect.<br>
+ * This class allows a player to view available recipes when triggered.
  * @author Adry_85, Mobius
  */
 public class OpenDwarfRecipeBook extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code OpenDwarfRecipeBook} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the necessary parameters for this effect.
+	 */
 	public OpenDwarfRecipeBook(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for opening a dwarf recipe book.<br>
+	 * This method checks if the {@code effector} is a {@code Player}.<br>
+	 * It also ensures the player is not currently engaged in a trade.<br>
+	 * If all conditions are met, it requests to open the recipe book.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

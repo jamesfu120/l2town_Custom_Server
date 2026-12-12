@@ -155,20 +155,6 @@
 			<radius normal="54" />
 			<height normal="77.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29104" level="83" type="Monster" name="Crystal Prison Guard">
 		<!-- Confirmed CT2.5 -->
@@ -625,6 +611,37 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="57.1093">
+					<item id="6676" min="1" max="1" chance="1.2148" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="1.2148" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="1.2148" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="1.2148" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="1.2148" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="1.2148" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6703" min="8" max="24" chance="19.3494" /> <!-- Sealed Imperial Crusader Gauntlet Design -->
+					<item id="6704" min="14" max="40" chance="11.4663" /> <!-- Sealed Imperial Crusader Boot Design -->
+					<item id="6708" min="20" max="60" chance="7.7398" /> <!-- Sealed Draconic Leather Glove Fabric -->
+					<item id="6709" min="28" max="82" chance="5.6289" /> <!-- Sealed Draconic Leather Boots Design -->
+					<item id="6712" min="36" max="108" chance="4.2999" /> <!-- Sealed Major Arcana Gloves Fabric -->
+					<item id="6713" min="4" max="10" chance="44.2269" /> <!-- Sealed Major Arcana Boots Design -->
+				</group>
+				<group chance="2.3326">
+					<item id="9458" min="1" max="1" chance="14.2857" /> <!-- Dynasty Earring - Stun Resistance -->
+					<item id="9461" min="1" max="1" chance="14.2857" /> <!-- Dynasty Earring - Poison Resistance -->
+					<item id="9464" min="1" max="1" chance="14.2857" /> <!-- Dynasty Earring - Bleed Resistance -->
+					<item id="9467" min="1" max="1" chance="14.2857" /> <!-- Dynasty Earring - Sleep Resistance -->
+					<item id="9470" min="1" max="1" chance="14.2857" /> <!-- Dynasty Earring - Paralysis Resistance -->
+					<item id="9473" min="1" max="1" chance="14.2857" /> <!-- Dynasty Earring - Hold Resistance -->
+					<item id="9476" min="1" max="1" chance="14.2858" /> <!-- Dynasty Earring - Fear Resistance -->
+				</group>
+				<group chance="4.1076">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8.5" />
 			<height normal="8.5" />
@@ -659,6 +676,27 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70.3913">
+					<item id="6678" min="1" max="1" chance="2.8152" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="1.9712" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="1.9712" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="1.9712" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="6705" min="23" max="67" chance="16.4024" /> <!-- Sealed Imperial Crusader Shield Fragment -->
+					<item id="6706" min="60" max="180" chance="7.1547" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+					<item id="6710" min="11" max="31" chance="40.884" /> <!-- Sealed Draconic Leather Helmet Pattern -->
+					<item id="6714" min="16" max="48" chance="26.8301" /> <!-- Sealed Major Arcana Circlet Pattern -->
+				</group>
+				<group chance="8.4497">
+					<item id="10170" min="1" max="1" chance="100" /> <!-- Baylor's Earring -->
+				</group>
+				<group chance="8.2151">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8.5" />
 			<height normal="8.5" />
@@ -670,8 +708,8 @@
 		<acquire exp="16447436" sp="3947" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3105498.79518072" hpRegen="200" mp="1192771.08433735" mpRegen="1000" />
-			<attack physical="77725.3617708374" magical="8428.20266964889" random="50" critical="4" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3511.73998318857" magical="2993.60000443866" />
+			<attack physical="77725.3617708374" magical="8428.20266964889" random="20" critical="4" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="3511.73998318857" magical="2993.60000443866" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -701,30 +739,45 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="13893" min="1" max="1" chance="38.2799" /> <!-- Sealed Holy Spirit's Cloak -->
-				<item id="10215" min="1" max="1" chance="5.662" /> <!-- Icarus Sawsword -->
-				<item id="10216" min="1" max="1" chance="5.483" /> <!-- Icarus Disperser -->
-				<item id="10217" min="1" max="1" chance="5.506" /> <!-- Icarus Spirit -->
-				<item id="10218" min="1" max="1" chance="5.508" /> <!-- Icarus Heavy Arms -->
-				<item id="14219" min="1" max="1" chance="19.47" /> <!-- Forgotten Scroll: Magician's Will -->
-				<item id="10219" min="1" max="1" chance="5.592" /> <!-- Icarus Trident -->
-				<item id="10220" min="1" max="1" chance="5.491" /> <!-- Icarus Hammer -->
-				<item id="10221" min="1" max="1" chance="5.57" /> <!-- Icarus Hand -->
-				<item id="10222" min="1" max="1" chance="5.5359" /> <!-- Icarus Hall -->
-				<item id="10223" min="1" max="1" chance="5.489" /> <!-- Icarus Spitter -->
-				<item id="13457" min="1" max="1" chance="3.808" /> <!-- Vesper Cutter -->
-				<item id="13458" min="1" max="1" chance="3.7859" /> <!-- Vesper Slasher -->
-				<item id="13459" min="1" max="1" chance="3.817" /> <!-- Vesper Buster -->
-				<item id="13460" min="1" max="1" chance="3.8219" /> <!-- Vesper Shaper -->
-				<item id="13461" min="1" max="1" chance="3.825" /> <!-- Vesper Fighter -->
-				<item id="13462" min="1" max="1" chance="3.743" /> <!-- Vesper Stormer -->
-				<item id="13463" min="1" max="1" chance="3.798" /> <!-- Vesper Avenger -->
-				<item id="10552" min="1" max="1" chance="19.86" /> <!-- Forgotten Scroll: Fighter's Will -->
-				<item id="13464" min="1" max="1" chance="3.697" /> <!-- Vesper Retributer -->
-				<item id="10553" min="1" max="1" chance="19.38" /> <!-- Forgotten Scroll: Archer's Will -->
-				<item id="13465" min="1" max="1" chance="3.714" /> <!-- Vesper Caster -->
-				<item id="13466" min="1" max="1" chance="3.82" /> <!-- Vesper Singer -->
-				<item id="13467" min="1" max="1" chance="3.766" /> <!-- Vesper Thrower -->
+				<group chance="7">
+					<item id="17382" min="1" max="1" chance="7.14" /> <!-- Specter Shaper -->
+					<item id="17383" min="1" max="1" chance="7.14" /> <!-- Specter Cutter -->
+					<item id="17384" min="1" max="1" chance="7.15" /> <!-- Specter Slasher -->
+					<item id="17385" min="1" max="1" chance="7.14" /> <!-- Specter Avenger -->
+					<item id="17386" min="1" max="1" chance="7.15" /> <!-- Specter Fighter -->
+					<item id="17387" min="1" max="1" chance="7.14" /> <!-- Specter Stormer -->
+					<item id="17388" min="1" max="1" chance="7.15" /> <!-- Specter Thrower -->
+					<item id="17389" min="1" max="1" chance="7.14" /> <!-- Specter Shooter -->
+					<item id="17390" min="1" max="1" chance="7.14" /> <!-- Specter Buster -->
+					<item id="17391" min="1" max="1" chance="7.14" /> <!-- Specter Caster -->
+					<item id="17392" min="1" max="1" chance="7.14" /> <!-- Specter Retributer -->
+					<item id="17393" min="1" max="1" chance="7.14" /> <!-- Specter Dual Sword -->
+					<item id="17394" min="1" max="1" chance="7.15" /> <!-- Specter Dual Dagger -->
+					<item id="17395" min="1" max="1" chance="7.14" /> <!-- Specter Dual Blunt Weapon -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="50">
+					<item id="10215" min="1" max="1" chance="11.2" /> <!-- Icarus Sawsword -->
+					<item id="10216" min="1" max="1" chance="11.1" /> <!-- Icarus Disperser -->
+					<item id="10217" min="1" max="1" chance="11.1" /> <!-- Icarus Spirit -->
+					<item id="10218" min="1" max="1" chance="11.1" /> <!-- Icarus Heavy Arms -->
+					<item id="10219" min="1" max="1" chance="11.1" /> <!-- Icarus Trident -->
+					<item id="10220" min="1" max="1" chance="11.1" /> <!-- Icarus Hammer -->
+					<item id="10221" min="1" max="1" chance="11.1" /> <!-- Icarus Hand -->
+					<item id="10222" min="1" max="1" chance="11.1" /> <!-- Icarus Hall -->
+					<item id="10223" min="1" max="1" chance="11.1" /> <!-- Icarus Spitter -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -1079,8 +1132,8 @@
 	<npc id="29129" level="29" type="RaidBoss" name="Lost Guard Captain">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29130" count="2" respawnTime="300" weightPoint="1" />
-				<npc id="29131" count="2" respawnTime="300" weightPoint="1" />
+				<npc id="29130" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Guard -->
+				<npc id="29131" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Assistant Guard -->
 			</minions>
 			<param name="PCCafe_Reward" value="13002" />
 			<param name="PCCafe_Number" value="5" />
@@ -1094,7 +1147,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="41302.393952121" hpRegen="3.5" mp="315.184815184815" mpRegen="1.5" />
 			<attack physical="551.85716474242" magical="73.279896978998" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1035.59322033898" magical="505.003471105166" />
+			<defence physical="1035.59322033898" magical="505.003471105166" evasion="7" />
 			<speed>
 				<walk ground="84" />
 				<run ground="120" />
@@ -1117,6 +1170,19 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="60000" max="100000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="60000" max="100000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="60000" max="100000" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="48" />
 			<height normal="73.5" />
@@ -1183,8 +1249,8 @@
 	<npc id="29132" level="39" type="RaidBoss" name="Lost Guard Captain">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29133" count="2" respawnTime="300" weightPoint="1" />
-				<npc id="29134" count="2" respawnTime="300" weightPoint="1" />
+				<npc id="29133" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Guard -->
+				<npc id="29134" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Assistant Guard -->
 			</minions>
 			<param name="PCCafe_Reward" value="13002" />
 			<param name="PCCafe_Number" value="7" />
@@ -1199,7 +1265,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="67609.4078118438" hpRegen="11.2987890263208" mp="463.036963036963" mpRegen="1.8" />
 			<attack physical="1178.29447411668" magical="153.833518842784" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="1372.65625" magical="669.642857142857" />
+			<defence physical="1372.65625" magical="669.642857142857" evasion="7" />
 			<speed>
 				<walk ground="48" />
 				<run ground="170" />
@@ -1223,21 +1289,16 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="71" min="1" max="1" chance="6.65900000000017" /> <!-- Flamberge -->
-				<item id="72" min="1" max="1" chance="6.57300000000012" /> <!-- Stormbringer -->
-				<item id="2059" min="8" max="22" chance="29.8700000000002" /> <!-- Flamberge Blade -->
-				<item id="2060" min="24" max="72" chance="9.70900000000008" /> <!-- Stormbringer Blade -->
-				<item id="439" min="1" max="1" chance="25.81" /> <!-- Karmian Tunic -->
-				<item id="471" min="5" max="13" chance="4.719" /> <!-- Karmian Stockings -->
-				<item id="1962" min="53" max="157" chance="12.03" /> <!-- Karmian Tunic Pattern -->
-				<item id="1954" min="192" max="576" chance="5.3579999999999" /> <!-- Karmian Stocking Design -->
-				<item id="6574" min="1" max="1" chance="28.3900000000001" /> <!-- Blessed Scroll: Enchant Armor (C-grade) -->
-				<item id="4589" min="4" max="12" chance="21.53" /> <!-- Greater STR Dye <STR +2 CON -2> -->
-				<item id="4590" min="8" max="22" chance="10.8099999999999" /> <!-- Greater STR Dye <STR +2 DEX -2> -->
+				<group chance="100">
+					<item id="57" min="100000" max="120000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="100000" max="120000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="100000" max="120000" chance="100" /> <!-- Adena -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="50.53" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="40" />
@@ -1328,8 +1389,8 @@
 	<npc id="29135" level="49" type="RaidBoss" name="Lost Guard Captain">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29136" count="2" respawnTime="300" weightPoint="1" />
-				<npc id="29137" count="2" respawnTime="300" weightPoint="1" />
+				<npc id="29136" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Guard -->
+				<npc id="29137" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Assistant Guard -->
 			</minions>
 			<param name="PCCafe_Reward" value="13002" />
 			<param name="PCCafe_Number" value="8" />
@@ -1344,7 +1405,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="110715.245695086" hpRegen="16.9003565842148" mp="720.27972027972" mpRegen="2.1" />
 			<attack physical="2309.37325092589" magical="296.739585990912" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2113.76811594203" magical="747.204905995076" />
+			<defence physical="2113.76811594203" magical="747.204905995076" evasion="7" />
 			<speed>
 				<walk ground="60" />
 				<run ground="160" />
@@ -1369,22 +1430,16 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="286" min="1" max="1" chance="7.04299999999982" /> <!-- Eminence Bow -->
-				<item id="2121" min="12" max="36" chance="32.0900000000002" /> <!-- Eminence Bow Shaft -->
-				<item id="855" min="1" max="1" chance="21.5600000000001" /> <!-- Nassen's Earring -->
-				<item id="119" min="1" max="1" chance="17.1099999999999" /> <!-- Necklace of Seal -->
-				<item id="886" min="6" max="16" chance="3.03999999999997" /> <!-- Ring of Seal -->
-				<item id="1918" min="81" max="243" chance="9.77899999999996" /> <!-- Nassen's Earring Gemstone -->
-				<item id="1920" min="140" max="420" chance="4.521" /> <!-- Necklace of Seal Chain -->
-				<item id="2917" min="480" max="1440" chance="2.13399999999999" /> <!-- Ring of Seal Gemstone -->
-				<item id="4608" min="2" max="4" chance="39.8700000000003" /> <!-- Greater INT Dye <Int +3 Wit -3> -->
-				<item id="4609" min="2" max="6" chance="30.4499999999998" /> <!-- Greater MEN Dye <Men +3 Int -3> -->
-				<item id="4607" min="5" max="15" chance="12.2199999999998" /> <!-- Greater INT Dye <Int +3 Men -3> -->
-				<item id="6573" min="1" max="1" chance="3.51500000000004" /> <!-- Blessed Scroll: Enchant Weapon (C-grade) -->
+				<group chance="100">
+					<item id="57" min="150000" max="180000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="150000" max="180000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="150000" max="180000" chance="100" /> <!-- Adena -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="60.27" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="45" />
@@ -1465,8 +1520,8 @@
 	<npc id="29138" level="59" type="RaidBoss" name="Lost Guard Captain">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29139" count="2" respawnTime="300" weightPoint="1" />
-				<npc id="29140" count="2" respawnTime="300" weightPoint="1" />
+				<npc id="29139" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Guard -->
+				<npc id="29140" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Assistant Guard -->
 			</minions>
 			<param name="PCCafe_Reward" value="13002" />
 			<param name="PCCafe_Number" value="12" />
@@ -1482,7 +1537,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="157355.312893742" hpRegen="22.4624319931485" mp="1007.49250749251" mpRegen="2.4" />
 			<attack physical="4016.02300739523" magical="508.62311579668" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2185.81081081081" magical="1066.16356616357" />
+			<defence physical="2185.81081081081" magical="1066.16356616357" evasion="7" />
 			<speed>
 				<walk ground="70" />
 				<run ground="150" />
@@ -1507,26 +1562,16 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="175" min="1" max="1" chance="1.50000000000001" /> <!-- Art of Battle Axe -->
-				<item id="171" min="1" max="1" chance="1.49499999999999" /> <!-- Deadman's Glory -->
-				<item id="210" min="1" max="1" chance="1.43300000000001" /> <!-- Staff of Evil Spirits -->
-				<item id="4117" min="9" max="27" chance="17.3899999999999" /> <!-- Art of Battle Axe Blade -->
-				<item id="4118" min="14" max="42" chance="10.9299999999999" /> <!-- Evil Spirit Head -->
-				<item id="895" min="1" max="1" chance="19.9399999999998" /> <!-- Black Ore Ring -->
-				<item id="864" min="1" max="1" chance="14.63" /> <!-- Black Ore Earring -->
-				<item id="926" min="1" max="1" chance="10.5500000000001" /> <!-- Black Ore Necklace -->
-				<item id="4052" min="81" max="243" chance="11.2100000000002" /> <!-- Black Ore Earring Piece -->
-				<item id="4053" min="280" max="840" chance="3.75799999999999" /> <!-- Black Ore Ring Gemstone -->
-				<item id="4054" min="220" max="660" chance="2.22500000000001" /> <!-- Black Ore Necklace Beads -->
-				<item id="4617" min="2" max="4" chance="27.5468121196" /> <!-- Greater DEX Dye <Dex +4 Str -4> -->
-				<item id="4116" min="5" max="15" chance="26.973093424685" /> <!-- Deadman's Glory Stone -->
-				<item id="4618" min="2" max="6" chance="20.953204509928" /> <!-- Greater DEX Dye <Dex +4 CON -4> -->
-				<item id="6572" min="1" max="1" chance="16.222103967805" /> <!-- Blessed Scroll: Enchant Armor (B-grade) -->
-				<item id="4616" min="5" max="15" chance="8.3047859779825" /> <!-- Greater CON Dye <Con +4 DEX -4> -->
+				<group chance="100">
+					<item id="57" min="200000" max="260000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="200000" max="260000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="200000" max="260000" chance="100" /> <!-- Adena -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="70.99" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="35" />
@@ -1615,8 +1660,8 @@
 	<npc id="29141" level="69" type="RaidBoss" name="Lost Guard Captain">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29142" count="2" respawnTime="300" weightPoint="1" />
-				<npc id="29143" count="2" respawnTime="300" weightPoint="1" />
+				<npc id="29142" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Guard -->
+				<npc id="29143" count="2" respawnTime="300" weightPoint="1" /> <!-- Lost Assistant Guard -->
 			</minions>
 			<param name="PCCafe_Reward" value="13002" />
 			<param name="PCCafe_Number" value="15" />
@@ -1631,7 +1676,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="191797.144057119" hpRegen="25.9708291743063" mp="1314.18581418581" mpRegen="2.7" />
 			<attack physical="6082.29527830969" magical="754.027402945592" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="2096.83544303797" magical="1504.08043185407" />
+			<defence physical="2096.83544303797" magical="1504.08043185407" evasion="7" />
 			<speed>
 				<walk ground="38" />
 				<run ground="150" />
@@ -1657,19 +1702,16 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="289" min="1" max="1" chance="2.06399999999999" /> <!-- Soul Bow -->
-				<item id="5534" min="12" max="36" chance="24.77" /> <!-- Soul Bow Shaft -->
-				<item id="5326" min="1" max="1" chance="2.217" /> <!-- Sealed Robe of Nightmare -->
-				<item id="5329" min="1" max="1" chance="2.20500000000003" /> <!-- Sealed Majestic Robe -->
-				<item id="5487" min="4" max="12" chance="39.6300000000003" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="5488" min="8" max="22" chance="21.9599999999998" /> <!-- Sealed Majestic Robe Fabric -->
-				<item id="730" min="1" max="1" chance="79.2100000000002" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<item id="729" min="1" max="1" chance="10.31" /> <!-- Scroll: Enchant Weapon (A-grade) -->
-				<item id="6569" min="1" max="1" chance="1.18000000000002" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
+				<group chance="100">
+					<item id="57" min="280000" max="330000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="280000" max="330000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="1" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="81.69" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="40" />
@@ -1758,8 +1800,8 @@
 	<npc id="29144" level="78" type="RaidBoss" name="Lost Guard Captain">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29145" count="2" respawnTime="150" weightPoint="1" />
-				<npc id="29146" count="2" respawnTime="150" weightPoint="1" />
+				<npc id="29145" count="2" respawnTime="150" weightPoint="1" /> <!-- Lost Guard -->
+				<npc id="29146" count="2" respawnTime="150" weightPoint="1" /> <!-- Lost Assistant Guard -->
 			</minions>
 			<param name="PCCafe_Reward" value="13002" />
 			<param name="PCCafe_Number" value="18" />
@@ -1775,7 +1817,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="213658.126837463" hpRegen="28.1290857057966" mp="1607.39260739261" mpRegen="3" />
 			<attack physical="7535.95520544777" magical="930.75232183816" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="2994.61077844311" magical="1460.81463446733" />
+			<defence physical="2994.61077844311" magical="1460.81463446733" evasion="7" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -1805,17 +1847,16 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="7575" min="1" max="1" chance="1.859" /> <!-- Draconic Bow -->
-				<item id="7579" min="12" max="36" chance="36.63" /> <!-- Draconic Bow Shaft -->
-				<item id="6680" min="1" max="1" chance="3.35999999999999" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="6707" min="12" max="36" chance="54.1699999999999" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="960" min="1" max="1" chance="67.2899999999998" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="959" min="1" max="1" chance="6.658" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="1.16300000000003" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				<group chance="100">
+					<item id="57" min="50000" max="120000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="90">
+					<item id="19440" min="1" max="3" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="90">
+					<item id="19440" min="1" max="3" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="79.27" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="15" />
@@ -1916,8 +1957,8 @@
 	<npc id="29147" level="81" type="RaidBoss" name="Lost Guard Captain">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29148" count="2" respawnTime="150" weightPoint="1" />
-				<npc id="29149" count="2" respawnTime="150" weightPoint="1" />
+				<npc id="29148" count="2" respawnTime="150" weightPoint="1" /> <!-- Lost Guard -->
+				<npc id="29149" count="2" respawnTime="150" weightPoint="1" /> <!-- Lost Assistant Guard -->
 			</minions>
 			<param name="PCCafe_Reward" value="13002" />
 			<param name="PCCafe_Number" value="19" />
@@ -1932,7 +1973,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="220301.13397732" hpRegen="28.9319782589769" mp="1708.29170829171" mpRegen="3" />
 			<attack physical="7847.40683454976" magical="965.646061122692" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="3110.58823529412" magical="1517.60004701181" />
+			<defence physical="3110.58823529412" magical="1517.60004701181" evasion="7" />
 			<attribute>
 				<attack type="WIND" value="200" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -1961,23 +2002,16 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="6678" min="1" max="1" chance="3.60999999999999" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6371" min="1" max="1" chance="1.66799999999999" /> <!-- Demon Splinter -->
-				<item id="6695" min="12" max="36" chance="33.3499999999999" /> <!-- Demon Splinter Blade -->
-				<item id="6687" min="1" max="1" chance="2.61900000000001" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6679" min="1" max="1" chance="2.61600000000003" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6683" min="1" max="1" chance="2.60999999999998" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6714" min="16" max="48" chance="31.9399999999999" /> <!-- Sealed Major Arcana Circlet Pattern -->
-				<item id="6705" min="23" max="67" chance="19.75" /> <!-- Sealed Imperial Crusader Shield Fragment -->
-				<item id="6706" min="60" max="180" chance="8.27100000000012" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
-				<item id="6710" min="116" max="346" chance="4.27699999999998" /> <!-- Sealed Draconic Leather Helmet Pattern -->
-				<item id="960" min="1" max="1" chance="62.97" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="959" min="1" max="1" chance="6.35899999999998" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="1.07600000000003" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				<group chance="100">
+					<item id="57" min="50000" max="120000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="82">
+					<item id="19440" min="1" max="3" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="82">
+					<item id="19440" min="1" max="3" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="90.785" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="44" />
@@ -2080,8 +2114,8 @@
 		<acquire exp="17393795496" sp="27830072" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1422722.01165733" hpRegen="1754.50097962536" mp="222967.34119539" mpRegen="1000" />
-			<attack physical="41311.3982003538" magical="7471.32350373509" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="8886.13607188703" magical="5150.65807106886" />
+			<attack physical="41311.3982003538" magical="7471.32350373509" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="8886.13607188703" magical="5150.65807106886" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -2114,93 +2148,52 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="38592" min="1" max="1" chance="0.75" /> <!-- Ekimus' Belt -->
-				<item id="17397" min="1" max="1" chance="0.3" /> <!-- Seraph Breastplate - Heavy Armor -->
-				<item id="17398" min="1" max="1" chance="0.3" /> <!-- Seraph Gaiters - Heavy Armor -->
-				<item id="17403" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Armor - Light Armor -->
-				<item id="17404" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Leggings - Light Armor -->
-				<item id="17408" min="1" max="1" chance="0.3" /> <!-- Seraph Tunic - Robe -->
-				<item id="17409" min="1" max="1" chance="0.3" /> <!-- Seraph Stockings - Robe -->
-				<item id="39738" min="1" max="1" chance="100" /> <!-- Rune Stone -->
-				<item id="19448" min="1" max="1" chance="49.58" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="49.15" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="37086" min="1" max="1" chance="5.067" /> <!-- Monster Weapon Appearance Stone: Shield of Corruption -->
-				<item id="37084" min="1" max="1" chance="5.051" /> <!-- Monster Weapon Appearance Stone: Spicula's Crossbow -->
-				<item id="37083" min="1" max="1" chance="5.049" /> <!-- Monster Weapon Appearance Stone: Centaur's Bow -->
-				<item id="37081" min="1" max="1" chance="5.044" /> <!-- Monster Weapon Appearance Stone: Kanadis' Hand -->
-				<item id="37077" min="1" max="1" chance="5.042" /> <!-- Monster Weapon Appearance Stone: Guillotine's Greatsword -->
-				<item id="37080" min="1" max="1" chance="5.04" /> <!-- Monster Weapon Appearance Stone: Satyr's Staff -->
-				<item id="37073" min="1" max="1" chance="5.038" /> <!-- Monster Weapon Appearance Stone: Glakias' Hammer -->
-				<item id="37071" min="1" max="1" chance="5.03" /> <!-- Monster Weapon Appearance Stone: Seknus' Magic Sword -->
-				<item id="37068" min="1" max="1" chance="5.021" /> <!-- Monster Weapon Appearance Stone: Sword of Corruption -->
-				<item id="37082" min="1" max="1" chance="4.997" /> <!-- Monster Weapon Appearance Stone: Kanadis' Bow -->
-				<item id="37074" min="1" max="1" chance="4.988" /> <!-- Monster Weapon Appearance Stone: Tebot's Dual Blunt Weapon -->
-				<item id="37078" min="1" max="1" chance="4.984" /> <!-- Monster Weapon Appearance Stone: Thesakar's Spear -->
-				<item id="37076" min="1" max="1" chance="4.972" /> <!-- Monster Weapon Appearance Stone: Drakos' Dual Dagger -->
-				<item id="37079" min="1" max="1" chance="4.971" /> <!-- Monster Weapon Appearance Stone: Mimilead's Staff -->
-				<item id="37085" min="1" max="1" chance="4.965" /> <!-- Monster Weapon Appearance Stone: Theor's Shield -->
-				<item id="37070" min="1" max="1" chance="4.957" /> <!-- Monster Weapon Appearance Stone: Tegaffe's Dual Sword -->
-				<item id="37069" min="1" max="1" chance="4.953" /> <!-- Monster Weapon Appearance Stone: Octavis' Sword -->
-				<item id="37072" min="1" max="1" chance="4.947" /> <!-- Monster Weapon Appearance Stone: Tebot's Axe -->
-				<item id="37067" min="1" max="1" chance="4.945" /> <!-- Monster Weapon Appearance Stone: Theor's Sword -->
-				<item id="37075" min="1" max="1" chance="4.944" /> <!-- Monster Weapon Appearance Stone: Drakos' Dagger -->
-				<item id="46490" min="1" max="1" chance="1.17" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46505" min="1" max="1" chance="1.164" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46491" min="1" max="1" chance="1.161" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46476" min="1" max="1" chance="1.119" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46506" min="1" max="1" chance="1.082" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="1" chance="1.071" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
-				<item id="38066" min="1" max="1" chance="0.75" /> <!-- Eternal Tunic Crafting Pack - Robe -->
-				<item id="38067" min="1" max="1" chance="0.75" /> <!-- Eternal Stockings Crafting Pack - Robe -->
-				<item id="38069" min="1" max="1" chance="0.75" /> <!-- Eternal Shoes Crafting Pack - Robe -->
-				<item id="38070" min="1" max="1" chance="0.75" /> <!-- Eternal Sigil Crafting Pack - Robe -->
-				<item id="46508" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 5 -->
-				<item id="46445" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46446" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 4 -->
-				<item id="46493" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 4 -->
-				<item id="46478" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 5 -->
-				<item id="46461" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="38065" min="1" max="1" chance="0.75" /> <!-- Eternal Circlet Crafting Pack - Robe -->
-				<item id="38064" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
-				<item id="38055" min="1" max="1" chance="0.75" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38056" min="1" max="1" chance="0.75" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38054" min="1" max="1" chance="0.75" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
-				<item id="38068" min="1" max="1" chance="0.75" /> <!-- Eternal Gloves Crafting Pack - Robe -->
-				<item id="38057" min="1" max="1" chance="0.75" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38058" min="1" max="1" chance="0.75" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
-				<item id="38059" min="1" max="1" chance="0.75" /> <!-- Eternal Shield Crafting Box - Heavy Armor -->
-				<item id="38060" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38061" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
-				<item id="38062" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38063" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
-				<item id="46479" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 6 -->
-				<item id="46494" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
-				<item id="46509" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 6 -->
-				<item id="46463" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
-				<item id="46448" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 5 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 4 -->
-				<item id="38043" min="1" max="1" chance="0.075" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="0.075" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="0.075" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="0.075" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="0.075" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="0.075" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="0.075" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38049" min="1" max="1" chance="0.075" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="0.075" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="0.075" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="0.075" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="46449" min="1" max="1" chance="0.075" /> <!-- Kain's Soul Crystal - Stage 6 -->
-				<item id="46464" min="1" max="1" chance="0.075" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+				<item id="14160" min="1" max="1" chance="35" /> <!-- Sealed Vesper Earring -->
+				<item id="14161" min="1" max="1" chance="30" /> <!-- Sealed Vesper Necklace -->
+				<item id="14162" min="1" max="1" chance="35" /> <!-- Sealed Vesper Ring -->
+				<group chance="100">
+					<item id="13143" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Helmet -->
+					<item id="13144" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Leather Helmet -->
+					<item id="13145" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Circlet -->
+					<item id="13887" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Sigil -->
+					<item id="14105" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Breastplate -->
+					<item id="14106" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Leather Breastplate -->
+					<item id="14107" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Tunic -->
+					<item id="14108" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Gaiters -->
+					<item id="14109" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Gauntlets -->
+					<item id="14110" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Boots -->
+					<item id="14111" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Shield -->
+					<item id="14112" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Leather Leggings -->
+					<item id="14113" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Leather Gloves -->
+					<item id="14114" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Leather Boots -->
+					<item id="14115" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Stockings -->
+					<item id="14116" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Gloves -->
+					<item id="14117" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Shoes -->
+					<item id="13146" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Helmet -->
+					<item id="13147" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Leather Helmet -->
+					<item id="13148" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Circlet -->
+					<item id="13886" min="1" max="1" chance="2.94" /> <!-- Sealed Dynasty Sigil -->
+					<item id="17006" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Breastplate -->
+					<item id="17007" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Leather Breastplate -->
+					<item id="17008" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Tunic -->
+					<item id="17009" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Gaiters -->
+					<item id="17010" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Gauntlets -->
+					<item id="17011" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Boots -->
+					<item id="9529" min="1" max="1" chance="2.94" /> <!-- Sealed Dynasty Shield -->
+					<item id="17012" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Leather Leggings -->
+					<item id="17013" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Leather Gloves -->
+					<item id="17014" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Leather Boots -->
+					<item id="17015" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Stockings -->
+					<item id="17016" min="1" max="1" chance="2.94" /> <!-- Sealed Vesper Noble Gloves -->
+					<item id="17017" min="1" max="1" chance="2.98" /> <!-- Sealed Vesper Noble Shoes -->
+				</group>
+				<group chance="100">
+					<item id="13893" min="1" max="1" chance="10" /> <!-- Sealed Holy Spirit's Cloak -->
+					<item id="10552" min="1" max="1" chance="30" /> <!-- Forgotten Scroll: Fighter's Will -->
+					<item id="10553" min="1" max="1" chance="30" /> <!-- Forgotten Scroll: Archer's Will -->
+					<item id="14219" min="1" max="1" chance="30" /> <!-- Forgotten Scroll: Magician's Will -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="3" max="3" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="25" />
@@ -2612,10 +2605,10 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1039115" hpRegen="187.260794107867" mp="44116" mpRegen="1000" />
-			<attack physical="7904.12813555973" magical="5397.49487872189" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="7904.12813555973" magical="5397.49487872189" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="578.861024" magical="635.378064" />
 			<attribute>
-				<attack type="FIRE" value="200" />
+				<attack type="FIRE" value="300" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" default="150" />
 			</attribute>
 			<speed>
@@ -2658,11 +2651,11 @@
 		<acquire exp="10771181568" sp="2585083" raidPoints="21" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="50661670.3065939" hpRegen="371.5754571" mp="44856.1438561439" mpRegen="3" />
-			<attack physical="28275.4978192798" magical="5064.23087642122" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3400" magical="1159.65115965116" />
+			<attack physical="28275.4978192798" magical="5064.23087642122" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3400" magical="1159.65115965116" evasion="7" />
 			<attribute>
-				<attack type="FIRE" value="200" />
-				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
+				<attack type="FIRE" value="350" />
+				<defence fire="400" water="350" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 			<speed>
 				<walk ground="80" />
@@ -2693,97 +2686,125 @@
 				<clan>DES_DRAGON</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="1">
+					<item id="17397" min="1" max="1" chance="16.66" /> <!-- Seraph Breastplate - Heavy Armor -->
+					<item id="17398" min="1" max="1" chance="16.66" /> <!-- Seraph Gaiters - Heavy Armor -->
+					<item id="17403" min="1" max="1" chance="16.66" /> <!-- Seraph Leather Armor - Light Armor -->
+					<item id="17404" min="1" max="1" chance="16.66" /> <!-- Seraph Leather Leggings - Light Armor -->
+					<item id="17408" min="1" max="1" chance="16.68" /> <!-- Seraph Tunic - Robe -->
+					<item id="17409" min="1" max="1" chance="16.68" /> <!-- Seraph Stockings - Robe -->
+				</group>
+				<group chance="4">
+					<item id="38012" min="1" max="1" chance="9.09" /> <!-- Specter Shaper Crafting Pack -->
+					<item id="38013" min="1" max="1" chance="9.09" /> <!-- Specter Cutter Crafting Pack -->
+					<item id="38014" min="1" max="1" chance="9.09" /> <!-- Specter Slasher Crafting Pack -->
+					<item id="38017" min="1" max="1" chance="9.09" /> <!-- Specter Stormer Crafting Pack -->
+					<item id="38018" min="1" max="1" chance="9.09" /> <!-- Specter Thrower Crafting Pack -->
+					<item id="38019" min="1" max="1" chance="9.09" /> <!-- Specter Shooter Crafting Pack -->
+					<item id="38016" min="1" max="1" chance="9.09" /> <!-- Specter Fighter Crafting Pack -->
+					<item id="38020" min="1" max="1" chance="9.09" /> <!-- Specter Buster Crafting Pack -->
+					<item id="38021" min="1" max="1" chance="9.09" /> <!-- Specter Caster Crafting Pack -->
+					<item id="38022" min="1" max="1" chance="9.09" /> <!-- Specter Retributer Crafting Pack -->
+					<item id="38015" min="1" max="1" chance="9.1" /> <!-- Specter Avenger Crafting Pack -->
+				</group>
+				<group chance="20">
+					<item id="38023" min="1" max="1" chance="5.88" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="5.88" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="5.88" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="5.88" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="5.88" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="5.88" /> <!-- Seraph Shield Crafting Box - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="5.88" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="5.88" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="5.88" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="5.88" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="5.88" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="5.92" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="100">
+					<item id="19448" min="1" max="1" chance="50" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="19447" min="1" max="1" chance="50" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="37067" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Theor's Sword -->
+					<item id="37068" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Sword of Corruption -->
+					<item id="37069" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Octavis' Sword -->
+					<item id="37070" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Tegaffe's Dual Sword -->
+					<item id="37071" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Seknus' Magic Sword -->
+					<item id="37072" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Tebot's Axe -->
+					<item id="37073" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Glakias' Hammer -->
+					<item id="37074" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Tebot's Dual Blunt Weapon -->
+					<item id="37075" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Drakos' Dagger -->
+					<item id="37076" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Drakos' Dual Dagger -->
+					<item id="37077" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Guillotine's Greatsword -->
+					<item id="37078" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Thesakar's Spear -->
+					<item id="37079" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Mimilead's Staff -->
+					<item id="37080" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Satyr's Staff -->
+					<item id="37081" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Kanadis' Hand -->
+					<item id="37082" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Kanadis' Bow -->
+					<item id="37083" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Centaur's Bow -->
+					<item id="37084" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Spicula's Crossbow -->
+					<item id="37085" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Theor's Shield -->
+					<item id="37086" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Shield of Corruption -->
+				</group>
+				<group chance="100">
+					<item id="39738" min="1" max="1" chance="100" /> <!-- Rune Stone -->
+				</group>
+				<group chance="1">
+					<item id="38591" min="1" max="1" chance="100" /> <!-- Tiat's Belt -->
+				</group>
+				<group chance="100">
+					<item id="47951" min="1" max="1" chance="50" /> <!-- Crystal of Determination -->
+					<item id="47952" min="2" max="3" chance="50" /> <!-- Crystal of Protection -->
+				</group>
+				<group chance="19.11">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+				</group>
+				<group chance="16.102">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="13.447">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+				<group chance="6.723">
+					<item id="46447" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+				<group chance="2.831">
+					<item id="46448" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="55" grown="66" />
 			<height normal="104" grown="124.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="38591" min="1" max="1" chance="0.75" /> <!-- Tiat's Belt -->
-				<item id="17397" min="1" max="1" chance="0.3" /> <!-- Seraph Breastplate - Heavy Armor -->
-				<item id="17398" min="1" max="1" chance="0.3" /> <!-- Seraph Gaiters - Heavy Armor -->
-				<item id="17403" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Armor - Light Armor -->
-				<item id="17404" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Leggings - Light Armor -->
-				<item id="17408" min="1" max="1" chance="0.3" /> <!-- Seraph Tunic - Robe -->
-				<item id="17409" min="1" max="1" chance="0.3" /> <!-- Seraph Stockings - Robe -->
-				<item id="39738" min="1" max="1" chance="100" /> <!-- Rune Stone -->
-				<item id="19447" min="1" max="1" chance="50.24" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="48.89" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="37075" min="1" max="1" chance="5.067" /> <!-- Monster Weapon Appearance Stone: Drakos' Dagger -->
-				<item id="37085" min="1" max="1" chance="5.055" /> <!-- Monster Weapon Appearance Stone: Theor's Shield -->
-				<item id="37086" min="1" max="1" chance="5.05" /> <!-- Monster Weapon Appearance Stone: Shield of Corruption -->
-				<item id="37082" min="1" max="1" chance="5.049" /> <!-- Monster Weapon Appearance Stone: Kanadis' Bow -->
-				<item id="37080" min="1" max="1" chance="5.044" /> <!-- Monster Weapon Appearance Stone: Satyr's Staff -->
-				<item id="37076" min="1" max="1" chance="5.039" /> <!-- Monster Weapon Appearance Stone: Drakos' Dual Dagger -->
-				<item id="37073" min="1" max="1" chance="5.036" /> <!-- Monster Weapon Appearance Stone: Glakias' Hammer -->
-				<item id="37083" min="1" max="1" chance="5.026" /> <!-- Monster Weapon Appearance Stone: Centaur's Bow -->
-				<item id="37067" min="1" max="1" chance="5.016" /> <!-- Monster Weapon Appearance Stone: Theor's Sword -->
-				<item id="37084" min="1" max="1" chance="5.013" /> <!-- Monster Weapon Appearance Stone: Spicula's Crossbow -->
-				<item id="37068" min="1" max="1" chance="5.012" /> <!-- Monster Weapon Appearance Stone: Sword of Corruption -->
-				<item id="37081" min="1" max="1" chance="5.007" /> <!-- Monster Weapon Appearance Stone: Kanadis' Hand -->
-				<item id="37072" min="1" max="1" chance="4.993" /> <!-- Monster Weapon Appearance Stone: Tebot's Axe -->
-				<item id="37079" min="1" max="1" chance="4.983" /> <!-- Monster Weapon Appearance Stone: Mimilead's Staff -->
-				<item id="37069" min="1" max="1" chance="4.977" /> <!-- Monster Weapon Appearance Stone: Octavis' Sword -->
-				<item id="37074" min="1" max="1" chance="4.973" /> <!-- Monster Weapon Appearance Stone: Tebot's Dual Blunt Weapon -->
-				<item id="37078" min="1" max="1" chance="4.958" /> <!-- Monster Weapon Appearance Stone: Thesakar's Spear -->
-				<item id="37071" min="1" max="1" chance="4.948" /> <!-- Monster Weapon Appearance Stone: Seknus' Magic Sword -->
-				<item id="37077" min="1" max="1" chance="4.942" /> <!-- Monster Weapon Appearance Stone: Guillotine's Greatsword -->
-				<item id="37070" min="1" max="1" chance="4.936" /> <!-- Monster Weapon Appearance Stone: Tegaffe's Dual Sword -->
-				<item id="46474" min="1" max="1" chance="4.398" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46489" min="1" max="1" chance="4.381" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="4.363" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="3.766" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="3.766" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46490" min="1" max="1" chance="3.644" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46491" min="1" max="1" chance="3.162" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46476" min="1" max="1" chance="3.066" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46459" min="1" max="1" chance="3.024" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="3.025" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<item id="46444" min="1" max="1" chance="2.992" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46460" min="1" max="1" chance="2.505" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46445" min="1" max="1" chance="2.497" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46446" min="1" max="1" chance="2.137" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46461" min="1" max="1" chance="2.015" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46507" min="1" max="1" chance="1.587" /> <!-- Lionel's Soul Crystal - Stage 4 -->
-				<item id="46477" min="1" max="1" chance="1.537" /> <!-- Leona's Soul Crystal - Stage 4 -->
-				<item id="46492" min="1" max="1" chance="1.497" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
-				<item id="38029" min="1" max="1" chance="1.243" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38028" min="1" max="1" chance="1.231" /> <!-- Seraph Shield Crafting Box - Heavy Armor -->
-				<item id="38025" min="1" max="1" chance="1.223" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="1.222" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="1.22" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="1.217" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38030" min="1" max="1" chance="1.204" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38031" min="1" max="1" chance="1.197" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38035" min="1" max="1" chance="1.186" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="1.173" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="1.167" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38037" min="1" max="1" chance="1.167" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38038" min="1" max="1" chance="1.162" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="1.142" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38032" min="1" max="1" chance="1.135" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38024" min="1" max="1" chance="1.118" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38033" min="1" max="1" chance="1.117" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="46447" min="1" max="1" chance="1.101" /> <!-- Kain's Soul Crystal - Stage 4 -->
-				<item id="46462" min="1" max="1" chance="1.012" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
-				<item id="46478" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 5 -->
-				<item id="46508" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 5 -->
-				<item id="46493" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
-				<item id="38022" min="1" max="1" chance="0.3" /> <!-- Specter Retributer Crafting Pack -->
-				<item id="38012" min="1" max="1" chance="0.3" /> <!-- Specter Shaper Crafting Pack -->
-				<item id="38013" min="1" max="1" chance="0.3" /> <!-- Specter Cutter Crafting Pack -->
-				<item id="38014" min="1" max="1" chance="0.3" /> <!-- Specter Slasher Crafting Pack -->
-				<item id="46448" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 5 -->
-				<item id="38018" min="1" max="1" chance="0.3" /> <!-- Specter Thrower Crafting Pack -->
-				<item id="38015" min="1" max="1" chance="0.3" /> <!-- Specter Avenger Crafting Pack -->
-				<item id="38016" min="1" max="1" chance="0.3" /> <!-- Specter Fighter Crafting Pack -->
-				<item id="38021" min="1" max="1" chance="0.3" /> <!-- Specter Caster Crafting Pack -->
-				<item id="38020" min="1" max="1" chance="0.3" /> <!-- Specter Buster Crafting Pack -->
-				<item id="46463" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
-				<item id="38017" min="1" max="1" chance="0.3" /> <!-- Specter Stormer Crafting Pack -->
-				<item id="38019" min="1" max="1" chance="0.3" /> <!-- Specter Shooter Crafting Pack -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29164" level="73" type="Folk">
 		<!-- Confirmed CT2.5 -->
@@ -3160,7 +3181,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="5523846.28307434" hpRegen="319.2293199" mp="184680.31968032" mpRegen="3" />
 			<attack physical="4269.43831778845" magical="1574.22274976263" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="530.994152046784" magical="353.155616313511" />
+			<defence physical="530.994152046784" magical="353.155616313511" evasion="7" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -3189,30 +3210,36 @@
 				<clan>DES_DRAGON</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="21.7047">
+					<item id="7575" min="1" max="1" chance="4.8834" /> <!-- Draconic Bow -->
+					<item id="7579" min="12" max="36" chance="95.1166" /> <!-- Draconic Bow Shaft -->
+				</group>
+				<group chance="62.8633">
+					<item id="6676" min="1" max="1" chance="5.6413" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="5.6413" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="5.6413" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="5.6413" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="5.6413" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="5.6413" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6703" min="112" max="336" chance="5.7282" /> <!-- Sealed Imperial Crusader Gauntlet Design -->
+					<item id="6704" min="203" max="607" chance="3.1682" /> <!-- Sealed Imperial Crusader Boot Design -->
+					<item id="6708" min="320" max="960" chance="2.0049" /> <!-- Sealed Draconic Leather Glove Fabric -->
+					<item id="6709" min="28" max="82" chance="23.3295" /> <!-- Sealed Draconic Leather Boots Design -->
+					<item id="6712" min="36" max="108" chance="17.8211" /> <!-- Sealed Major Arcana Gloves Fabric -->
+					<item id="6713" min="46" max="136" chance="14.1003" /> <!-- Sealed Major Arcana Boots Design -->
+				</group>
+				<group chance="64.8705">
+					<item id="6578" min="1" max="1" chance="15.0943" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="3" chance="84.9057" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="55" grown="66" />
 			<height normal="104" grown="124.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6681" min="1" max="1" chance="3.59" /> <!-- Sealed Draconic Leather Gloves -->
-				<item id="6677" min="1" max="1" chance="3.568" /> <!-- Sealed Imperial Crusader Boots -->
-				<item id="6676" min="1" max="1" chance="3.56" /> <!-- Sealed Imperial Crusader Gauntlets -->
-				<item id="6686" min="1" max="1" chance="3.557" /> <!-- Sealed Major Arcana Boots -->
-				<item id="6685" min="1" max="1" chance="3.548" /> <!-- Sealed Major Arcana Gloves -->
-				<item id="6682" min="1" max="1" chance="3.516" /> <!-- Sealed Draconic Leather Boots -->
-				<item id="7575" min="1" max="1" chance="1.009" /> <!-- Draconic Bow -->
-				<item id="3936" min="1" max="3" chance="55.77" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="7579" min="12" max="36" chance="21.37" /> <!-- Draconic Bow Shaft -->
-				<item id="6709" min="28" max="82" chance="13.98" /> <!-- Sealed Draconic Leather Boot Design -->
-				<item id="6712" min="36" max="108" chance="11.35" /> <!-- Sealed Major Arcana Gloves fabric -->
-				<item id="6578" min="1" max="1" chance="9.731" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6713" min="46" max="136" chance="8.898" /> <!-- Sealed Major Arcana Boot Design -->
-				<item id="6703" min="112" max="336" chance="3.562" /> <!-- Sealed Imperial Crusader Gauntlet Design -->
-				<item id="6704" min="203" max="607" chance="2.054" /> <!-- Sealed Imperial Crusader Boot Design -->
-				<item id="6708" min="320" max="960" chance="1.262" /> <!-- Sealed Draconic Leather Glove Fabric -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29176" level="60" type="GrandBoss" name="Zaken">
 		<race>UNDEAD</race>
@@ -3221,7 +3248,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="90456.1108777825" hpRegen="101.2977436" mp="30000" mpRegen="2.4" />
 			<attack physical="1672.06189717261" magical="252.06453823323" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="247.651006711409" magical="181.362261899175" />
+			<defence physical="247.651006711409" magical="181.362261899175" evasion="7" />
 			<speed>
 				<walk ground="42" />
 				<run ground="190" />
@@ -3245,23 +3272,26 @@
 		<corpseTime>300</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="1000" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="100000" max="150000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="73">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="0.09">
+					<item id="6659" min="1" max="1" chance="100" /> <!-- Zaken's Earring -->
+				</group>
+				<group chance="0.09">
+					<item id="6659" min="1" max="1" chance="100" /> <!-- Zaken's Earring -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="16" />
 			<height normal="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="150" min="1" max="1" chance="2.08" /> <!-- Elemental Sword -->
-				<item id="80" min="1" max="1" chance="2.074" /> <!-- Tallum Blade -->
-				<item id="6659" min="1" max="1" chance="0.075" /> <!-- Zaken's Earring -->
-				<item id="8922" min="1" max="1" chance="0.075" /> <!-- Pirate Hat -->
-				<item id="730" min="1" max="1" chance="65.07" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<item id="5547" min="8" max="22" chance="35.28" /> <!-- Elemental Sword Edge -->
-				<item id="5548" min="24" max="72" chance="11.02" /> <!-- Tallum Blade Edge -->
-				<item id="729" min="1" max="1" chance="8.691" /> <!-- Scroll: Enchant Weapon (A-grade) -->
-				<item id="6569" min="1" max="1" chance="0.989" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29177" level="85" type="GrandBoss" name="Freya" title="Ice Queen">
 		<race>HUMANOID</race>
@@ -3269,10 +3299,10 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1989104.15791684" hpRegen="556.482123682282" mp="184680.31968032" mpRegen="300" />
 			<attack physical="11294.260429358" magical="1914.82581448176" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1085.63218390805" magical="529.642771022081" />
+			<defence physical="1085.63218390805" magical="529.642771022081" evasion="7" />
 			<attribute>
-				<attack type="WATER" value="200" />
-				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
+				<attack type="WATER" value="250" />
+				<defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
 			</attribute>
 			<speed>
 				<walk ground="45" />
@@ -3306,10 +3336,10 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1989104.15791684" hpRegen="556.482123682282" mp="184680.31968032" mpRegen="300" />
 			<attack physical="11294.260429358" magical="1914.82581448176" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1085.63218390805" magical="529.642771022081" />
+			<defence physical="1085.63218390805" magical="529.642771022081" evasion="7" />
 			<attribute>
-				<attack type="WATER" value="200" />
-				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
+				<attack type="WATER" value="250" />
+				<defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
 			</attribute>
 			<speed>
 				<walk ground="45" />
@@ -3344,10 +3374,10 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2662001.2599748" hpRegen="319.2293199" mp="184680.31968032" mpRegen="3" />
 			<attack physical="12423.6156367174" magical="2316.89271746349" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1194.25287356322" magical="582.463513497996" />
+			<defence physical="1194.25287356322" magical="582.463513497996" evasion="7" />
 			<attribute>
-				<attack type="WATER" value="200" />
-				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
+				<attack type="WATER" value="250" />
+				<defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
 			</attribute>
 			<speed>
 				<walk ground="54" />
@@ -3371,66 +3401,75 @@
 				<clan>FREYA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="2.8">
+					<item id="17382" min="1" max="1" chance="7.14" /> <!-- Specter Shaper -->
+					<item id="17383" min="1" max="1" chance="7.14" /> <!-- Specter Cutter -->
+					<item id="17384" min="1" max="1" chance="7.15" /> <!-- Specter Slasher -->
+					<item id="17385" min="1" max="1" chance="7.14" /> <!-- Specter Avenger -->
+					<item id="17386" min="1" max="1" chance="7.15" /> <!-- Specter Fighter -->
+					<item id="17387" min="1" max="1" chance="7.14" /> <!-- Specter Stormer -->
+					<item id="17388" min="1" max="1" chance="7.15" /> <!-- Specter Thrower -->
+					<item id="17389" min="1" max="1" chance="7.14" /> <!-- Specter Shooter -->
+					<item id="17390" min="1" max="1" chance="7.14" /> <!-- Specter Buster -->
+					<item id="17391" min="1" max="1" chance="7.14" /> <!-- Specter Caster -->
+					<item id="17392" min="1" max="1" chance="7.14" /> <!-- Specter Retributer -->
+					<item id="17393" min="1" max="1" chance="7.14" /> <!-- Specter Dual Sword -->
+					<item id="17394" min="1" max="1" chance="7.15" /> <!-- Specter Dual Dagger -->
+					<item id="17395" min="1" max="1" chance="7.14" /> <!-- Specter Dual Blunt Weapon -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="2" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="3">
+					<item id="21894" min="1" max="1" chance="100" /> <!-- Ice Queen's Tiara -->
+				</group>
+				<group chance="3">
+					<item id="21714" min="1" max="1" chance="100" /> <!-- Sealed Cloak of Freya -->
+				</group>
+				<group chance="4.025">
+					<item id="16025" min="1" max="1" chance="100" /> <!-- Freya's Necklace -->
+				</group>
+				<group chance="2.134">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+				</group>
+				<group chance="1.802">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="1.517">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="22" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="14160" min="1" max="1" chance="9.946" /> <!-- Sealed Vesper Earring -->
-				<item id="14161" min="1" max="1" chance="9.934" /> <!-- Sealed Vesper Necklace -->
-				<item id="14162" min="1" max="1" chance="9.67" /> <!-- Sealed Vesper Ring -->
-				<item id="14106" min="1" max="1" chance="8.398" /> <!-- Sealed Vesper Leather Breastplate -->
-				<item id="14108" min="1" max="1" chance="8.356" /> <!-- Sealed Vesper Gaiters -->
-				<item id="14115" min="1" max="1" chance="8.305" /> <!-- Sealed Vesper Stockings -->
-				<item id="14105" min="1" max="1" chance="8.301" /> <!-- Sealed Vesper Breastplate -->
-				<item id="14112" min="1" max="1" chance="8.281" /> <!-- Sealed Vesper Leather Leggings -->
-				<item id="14107" min="1" max="1" chance="8.273" /> <!-- Sealed Vesper Tunic -->
-				<item id="16025" min="1" max="1" chance="3.981" /> <!-- Freya's Necklace -->
-				<item id="21894" min="1" max="1" chance="3.028" /> <!-- Ice Queen's Tiara -->
-				<item id="14113" min="1" max="1" chance="2.775" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="13145" min="1" max="1" chance="2.771" /> <!-- Sealed Vesper Circlet -->
-				<item id="14109" min="1" max="1" chance="2.753" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="2.726" /> <!-- Sealed Vesper Boots -->
-				<item id="14117" min="1" max="1" chance="2.724" /> <!-- Sealed Vesper Shoes -->
-				<item id="13144" min="1" max="1" chance="2.711" /> <!-- Sealed Vesper Leather Helmet -->
-				<item id="14114" min="1" max="1" chance="2.686" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14111" min="1" max="1" chance="2.682" /> <!-- Sealed Vesper Shield -->
-				<item id="13143" min="1" max="1" chance="2.672" /> <!-- Sealed Vesper Helmet -->
-				<item id="13887" min="1" max="1" chance="2.667" /> <!-- Sealed Vesper Sigil -->
-				<item id="14116" min="1" max="1" chance="2.661" /> <!-- Sealed Vesper Gloves -->
-				<item id="15562" min="1" max="1" chance="1.828" /> <!-- Feather Eye Blade -->
-				<item id="15561" min="1" max="1" chance="1.826" /> <!-- Devilish Maul -->
-				<item id="15565" min="1" max="1" chance="1.821" /> <!-- Rising Star -->
-				<item id="15563" min="1" max="1" chance="1.815" /> <!-- Octo Claw -->
-				<item id="15566" min="1" max="1" chance="1.802" /> <!-- Black Visage -->
-				<item id="15564" min="1" max="1" chance="1.728" /> <!-- Doubletop Spear -->
-				<item id="15568" min="1" max="1" chance="1.721" /> <!-- Skull Carnium Bow -->
-				<item id="15559" min="1" max="1" chance="1.71" /> <!-- Skull Edge -->
-				<item id="15560" min="1" max="1" chance="1.699" /> <!-- Vigwik Axe -->
-				<item id="15558" min="1" max="1" chance="1.698" /> <!-- Periel Sword -->
-				<item id="15567" min="1" max="1" chance="1.691" /> <!-- Veniplant Sword -->
-				<item id="45929" min="1" max="6" chance="60.92" /> <!-- Spirit Stone -->
-				<item id="6578" min="1" max="1" chance="3.514" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="21714" min="1" max="1" chance="2.99" /> <!-- Sealed Cloak of Freya -->
-				<item id="6577" min="1" max="1" chance="0.75" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29180" level="88" type="GrandBoss" name="Freya" title="Ice Queen">
 		<race>HUMANOID</race>
@@ -3439,10 +3478,10 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="47212840.4031919" hpRegen="6121.3033605051" mp="184680.31968032" mpRegen="1000" />
 			<attack physical="29268.275698787" magical="4090.03948414678" random="10" critical="4" accuracy="7" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1589.26553672316" magical="1194.00373637662" evasion="11" />
+			<defence physical="1589.26553672316" magical="1194.00373637662" evasion="18" />
 			<attribute>
-				<attack type="WATER" value="200" />
-				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
+				<attack type="WATER" value="250" />
+				<defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
 			</attribute>
 			<speed>
 				<walk ground="54" />
@@ -3466,6 +3505,77 @@
 				<clan>FREYA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="27">
+					<item id="15544" min="1" max="1" chance="9.1" /> <!-- Eternal Core Sword -->
+					<item id="15545" min="1" max="1" chance="9.09" /> <!-- Mamba Edge -->
+					<item id="15546" min="1" max="1" chance="9.09" /> <!-- Eversor Mace -->
+					<item id="15547" min="1" max="1" chance="9.09" /> <!-- Contristo Hammer -->
+					<item id="15548" min="1" max="1" chance="9.09" /> <!-- Lava Saw -->
+					<item id="15549" min="1" max="1" chance="9.09" /> <!-- Jade Claw -->
+					<item id="15550" min="1" max="1" chance="9.09" /> <!-- Demitelum -->
+					<item id="15551" min="1" max="1" chance="9.09" /> <!-- Sacredium -->
+					<item id="15552" min="1" max="1" chance="9.09" /> <!-- Cyclic Cane -->
+					<item id="15553" min="1" max="1" chance="9.09" /> <!-- Archangel Sword -->
+					<item id="15554" min="1" max="1" chance="9.09" /> <!-- Recurve Thorne Bow -->
+				</group>
+				<group chance="60">
+					<item id="15572" min="1" max="1" chance="5.88" /> <!-- Elegia Helmet -->
+					<item id="15573" min="1" max="1" chance="5.88" /> <!-- Elegia Leather Helmet -->
+					<item id="15574" min="1" max="1" chance="5.88" /> <!-- Elegia Circlet -->
+					<item id="15575" min="1" max="1" chance="5.88" /> <!-- Elegia Breastplate -->
+					<item id="15576" min="1" max="1" chance="5.88" /> <!-- Elegia Leather Breastplate -->
+					<item id="15577" min="1" max="1" chance="5.88" /> <!-- Elegia Tunic -->
+					<item id="15578" min="1" max="1" chance="5.88" /> <!-- Elegia Gaiters -->
+					<item id="15579" min="1" max="1" chance="5.88" /> <!-- Elegia Leather Leggings -->
+					<item id="15580" min="1" max="1" chance="5.88" /> <!-- Elegia Stockings -->
+					<item id="15581" min="1" max="1" chance="5.88" /> <!-- Elegia Gauntlets -->
+					<item id="15582" min="1" max="1" chance="5.88" /> <!-- Elegia Leather Gloves -->
+					<item id="15583" min="1" max="1" chance="5.88" /> <!-- Elegia Gloves -->
+					<item id="15584" min="1" max="1" chance="5.88" /> <!-- Elegia Boots -->
+					<item id="15585" min="1" max="1" chance="5.88" /> <!-- Elegia Leather Boots -->
+					<item id="15586" min="1" max="1" chance="5.88" /> <!-- Elegia Shoes -->
+					<item id="15587" min="1" max="1" chance="5.88" /> <!-- Elegia Shield -->
+					<item id="15588" min="1" max="1" chance="5.92" /> <!-- Elegia Sigil -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="30" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="17527" min="1" max="2" chance="70" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="21714" min="1" max="1" chance="100" /> <!-- Sealed Cloak of Freya -->
+				</group>
+				<group chance="4.025">
+					<item id="16026" min="1" max="1" chance="100" /> <!-- Blessed Freya's Necklace -->
+				</group>
+				<group chance="100">
+					<item id="36575" min="1" max="1" chance="20" /> <!-- Scroll: Modify Weapon (S-grade) -->
+					<item id="36587" min="1" max="4" chance="80" /> <!-- Scroll: Modify Armor (S-grade) -->
+				</group>
+				<group chance="2.134">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+				</group>
+				<group chance="1.802">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="1.517">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="22" />
 			<height normal="55" />
@@ -3478,7 +3588,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="3155900.04199916" hpRegen="319.2293199" mp="177740.25974026" mpRegen="3" />
 			<attack physical="11071.5923639908" magical="1905.24520314744" random="10" critical="4" accuracy="7" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1061.62790697674" magical="518.086564598193" evasion="-18" />
+			<defence physical="1061.62790697674" magical="518.086564598193" evasion="-25" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -3504,73 +3614,78 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="1000" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="0.65">
+					<item id="17382" min="1" max="1" chance="7.14" /> <!-- Specter Shaper -->
+					<item id="17383" min="1" max="1" chance="7.14" /> <!-- Specter Cutter -->
+					<item id="17384" min="1" max="1" chance="7.15" /> <!-- Specter Slasher -->
+					<item id="17385" min="1" max="1" chance="7.14" /> <!-- Specter Avenger -->
+					<item id="17386" min="1" max="1" chance="7.15" /> <!-- Specter Fighter -->
+					<item id="17387" min="1" max="1" chance="7.14" /> <!-- Specter Stormer -->
+					<item id="17388" min="1" max="1" chance="7.15" /> <!-- Specter Thrower -->
+					<item id="17389" min="1" max="1" chance="7.14" /> <!-- Specter Shooter -->
+					<item id="17390" min="1" max="1" chance="7.14" /> <!-- Specter Buster -->
+					<item id="17391" min="1" max="1" chance="7.14" /> <!-- Specter Caster -->
+					<item id="17392" min="1" max="1" chance="7.14" /> <!-- Specter Retributer -->
+					<item id="17393" min="1" max="1" chance="7.14" /> <!-- Specter Dual Sword -->
+					<item id="17394" min="1" max="1" chance="7.15" /> <!-- Specter Dual Dagger -->
+					<item id="17395" min="1" max="1" chance="7.14" /> <!-- Specter Dual Blunt Weapon -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="1" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="1" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="1" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="1" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="19440" min="1" max="1" chance="100" /> <!-- Gemstone (R-grade) -->
+				</group>
+				<group chance="3">
+					<item id="21713" min="1" max="1" chance="100" /> <!-- Zaken's Sealed Cloak -->
+				</group>
+				<group chance="3">
+					<item id="21892" min="1" max="1" chance="100" /> <!-- Pirate King Hat -->
+				</group>
+				<group chance="0.09">
+					<item id="21935" min="1" max="1" chance="100" /> <!-- Butcher Blades -->
+				</group>
+				<group chance="0.06">
+					<item id="21712" min="1" max="1" chance="100" /> <!-- Blessed Zaken's Earring -->
+				</group>
+				<group chance="0.284">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+				</group>
+				<group chance="0.24">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="0.202">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="16" />
 			<height normal="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="14162" min="1" max="1" chance="9.433" /> <!-- Sealed Vesper Ring -->
-				<item id="14160" min="1" max="1" chance="8.319" /> <!-- Sealed Vesper Earring -->
-				<item id="14161" min="1" max="1" chance="7.204" /> <!-- Sealed Vesper Necklace -->
-				<item id="15695" min="1" max="1" chance="3.007" /> <!-- Sealed Moirai Leather Helmet -->
-				<item id="15697" min="1" max="1" chance="2.998" /> <!-- Sealed Moirai Breastplate -->
-				<item id="15704" min="1" max="1" chance="2.995" /> <!-- Sealed Moirai Leather Gloves -->
-				<item id="15698" min="1" max="1" chance="2.989" /> <!-- Sealed Moirai Leather Breastplate -->
-				<item id="15700" min="1" max="1" chance="2.986" /> <!-- Sealed Moirai Gaiters -->
-				<item id="15701" min="1" max="1" chance="2.985" /> <!-- Sealed Moirai Leather Leggings -->
-				<item id="15702" min="1" max="1" chance="2.981" /> <!-- Sealed Moirai Stockings -->
-				<item id="15709" min="1" max="1" chance="2.975" /> <!-- Sealed Moirai Sigil -->
-				<item id="15706" min="1" max="1" chance="2.975" /> <!-- Sealed Moirai Boots -->
-				<item id="15696" min="1" max="1" chance="2.975" /> <!-- Sealed Moirai Circlet -->
-				<item id="15707" min="1" max="1" chance="2.959" /> <!-- Sealed Moirai Leather Boots -->
-				<item id="21892" min="1" max="1" chance="2.958" /> <!-- Pirate King Hat -->
-				<item id="15699" min="1" max="1" chance="2.935" /> <!-- Sealed Moirai Tunic -->
-				<item id="15694" min="1" max="1" chance="2.93" /> <!-- Sealed Moirai Helmet -->
-				<item id="15708" min="1" max="1" chance="2.921" /> <!-- Sealed Moirai Shoes -->
-				<item id="15705" min="1" max="1" chance="2.92" /> <!-- Sealed Moirai Gloves -->
-				<item id="15703" min="1" max="1" chance="2.912" /> <!-- Sealed Moirai Gauntlets -->
-				<item id="15710" min="1" max="1" chance="2.898" /> <!-- Sealed Moirai Shield -->
-				<item id="13887" min="1" max="1" chance="1.244" /> <!-- Sealed Vesper Sigil -->
-				<item id="14106" min="1" max="1" chance="1.241" /> <!-- Sealed Vesper Leather Breastplate -->
-				<item id="14105" min="1" max="1" chance="1.216" /> <!-- Sealed Vesper Breastplate -->
-				<item id="13143" min="1" max="1" chance="1.207" /> <!-- Sealed Vesper Helmet -->
-				<item id="14112" min="1" max="1" chance="1.205" /> <!-- Sealed Vesper Leather Leggings -->
-				<item id="14111" min="1" max="1" chance="1.193" /> <!-- Sealed Vesper Shield -->
-				<item id="13145" min="1" max="1" chance="1.186" /> <!-- Sealed Vesper Circlet -->
-				<item id="13144" min="1" max="1" chance="1.183" /> <!-- Sealed Vesper Leather Helmet -->
-				<item id="14110" min="1" max="1" chance="1.179" /> <!-- Sealed Vesper Boots -->
-				<item id="14115" min="1" max="1" chance="1.178" /> <!-- Sealed Vesper Stockings -->
-				<item id="14114" min="1" max="1" chance="1.177" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="1.174" /> <!-- Sealed Vesper Gloves -->
-				<item id="14113" min="1" max="1" chance="1.172" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14108" min="1" max="1" chance="1.169" /> <!-- Sealed Vesper Gaiters -->
-				<item id="14109" min="1" max="1" chance="1.149" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14107" min="1" max="1" chance="1.121" /> <!-- Sealed Vesper Tunic -->
-				<item id="14117" min="1" max="1" chance="1.113" /> <!-- Sealed Vesper Shoes -->
-				<item id="21712" min="1" max="1" chance="0.075" /> <!-- Blessed Zaken's Earring -->
-				<item id="21935" min="1" max="1" chance="0.075" /> <!-- Butcher Blades -->
-				<item id="1538" min="1" max="30" chance="100" /> <!-- Blessed Scroll of Escape -->
-				<item id="3936" min="1" max="10" chance="100" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="45929" min="1" max="6" chance="60.15" /> <!-- Spirit Stone -->
-				<item id="21713" min="1" max="1" chance="3.028" /> <!-- Zaken's Sealed Cloak -->
-				<item id="46474" min="1" max="1" chance="0.075" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46489" min="1" max="1" chance="0.075" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.075" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.075" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46504" min="1" max="1" chance="0.075" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.075" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46476" min="1" max="1" chance="0.03" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46491" min="1" max="1" chance="0.03" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46461" min="1" max="1" chance="0.03" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.03" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.03" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.03" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.03" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.03" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="0.03" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29182" level="81" type="Monster" name="Doll Blader">
 		<!-- Confirmed CT2.5 -->
@@ -3768,10 +3883,10 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="985293.154136917" hpRegen="378.673670134" mp="1955.04495504496" mpRegen="300" />
 			<attack physical="5278.66715779333" magical="1381.62827366078" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="1655.1724137931" magical="1182.15118215118" />
+			<defence physical="1655.1724137931" magical="1182.15118215118" evasion="7" />
 			<attribute>
-				<attack type="DARK" value="280" />
-				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
+				<attack type="DARK" value="250" />
+				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
 			</attribute>
 			<speed>
 				<walk ground="34" />
@@ -3800,24 +3915,32 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="13143" min="1" max="1" chance="8.37" /> <!-- Sealed Vesper Helmet -->
+					<item id="13144" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Leather Helmet -->
+					<item id="13145" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Circlet -->
+					<item id="14109" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Gauntlets -->
+					<item id="14113" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Leather Gloves -->
+					<item id="14116" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Gloves -->
+					<item id="14110" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Boots -->
+					<item id="14114" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Leather Boots -->
+					<item id="14117" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Shoes -->
+					<item id="14111" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Shield -->
+					<item id="13887" min="1" max="1" chance="8.33" /> <!-- Sealed Vesper Sigil -->
+					<item id="10170" min="1" max="1" chance="8.33" /> <!-- Baylor's Earring -->
+				</group>
+				<group chance="4.1076">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="54" />
 			<height normal="77.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29187" level="85" type="Monster" name="Crystal Prison Guard">
 		<!-- Confirmed CT2.5 -->
@@ -3836,7 +3959,7 @@
 			<attack physical="1834.58348056988" magical="1252.78269443248" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="602.794704" magical="441.099" />
 			<attribute>
-				<attack type="EARTH" value="280" />
+				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" default="220" />
 			</attribute>
 			<speed>
@@ -3880,7 +4003,7 @@
 			<attack physical="983.0479" magical="671.29428" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
-				<attack type="EARTH" value="280" />
+				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" default="220" />
 			</attribute>
 			<speed>
@@ -3923,7 +4046,7 @@
 			<attack physical="983.0479" magical="671.29428" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
-				<attack type="EARTH" value="280" />
+				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" default="220" />
 			</attribute>
 			<speed>
@@ -3967,9 +4090,9 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="55365782.418015" hpRegen="9.5" mp="38264.602" mpRegen="3.3" />
 			<attack physical="14312" magical="3509" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3537" magical="2031" />
+			<defence physical="3537" magical="2031" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="280" />
+				<attack type="EARTH" value="740" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" default="220" />
 			</attribute>
 			<speed>
@@ -3988,23 +4111,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="8952" min="10" max="20" chance="100" /> <!-- Major Herb of Life -->
+				</group>
+				<group chance="100">
+					<item id="8953" min="10" max="20" chance="100" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="63" />
 			<height normal="54" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29191" level="98" type="RaidBoss" name="Octavis">
 		<parameters>
@@ -4021,9 +4141,9 @@
 				<run ground="300" />
 			</speed>
 			<attack physical="62137.9828543055" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-11" />
 			<attribute>
-				<attack type="DARK" value="430" />
+				<attack type="DARK" value="300" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
@@ -4065,7 +4185,7 @@
 			<defence physical="1803.87374037213" magical="1040.67556022981" />
 			<attribute>
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
-				<attack type="DARK" value="430" />
+				<attack type="DARK" value="300" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 		</stats>
@@ -4101,9 +4221,9 @@
 				<run ground="180" />
 			</speed>
 			<attack physical="62137.9828543055" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="2886.63101604278" magical="1665.17974004605" />
+			<defence physical="2886.63101604278" magical="1665.17974004605" evasion="-11" />
 			<attribute>
-				<attack type="DARK" value="430" />
+				<attack type="DARK" value="300" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
@@ -4147,10 +4267,10 @@
 				<run ground="180" />
 			</speed>
 			<attack physical="62137.9828543055" magical="5802.89828311159" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="2309.09090909091" magical="1332.09036952352" />
+			<defence physical="2309.09090909091" magical="1332.09036952352" evasion="-11" />
 			<attribute>
-				<attack type="DARK" value="430" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="350" />
+				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 		</stats>
@@ -4170,86 +4290,108 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 		</skillList>
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="500" />
+		<dropLists>
+			<drop>
+				<item id="17747" min="1" max="1" chance="10" /> <!-- Trace of Decaying Darkness -->
+				<group chance="2">
+					<item id="17396" min="1" max="1" chance="9.09" /> <!-- Seraph Helmet - Heavy Armor -->
+					<item id="17399" min="1" max="1" chance="9.09" /> <!-- Seraph Gauntlets - Heavy Armor -->
+					<item id="17400" min="1" max="1" chance="9.09" /> <!-- Seraph Boots - Heavy Armor -->
+					<item id="17401" min="1" max="1" chance="9.09" /> <!-- Seraph Shield - Heavy Armor -->
+					<item id="17402" min="1" max="1" chance="9.09" /> <!-- Seraph Leather Helmet - Light Armor -->
+					<item id="17405" min="1" max="1" chance="9.09" /> <!-- Seraph Leather Gloves - Light Armor -->
+					<item id="17406" min="1" max="1" chance="9.09" /> <!-- Seraph Leather Boots - Light Armor -->
+					<item id="17407" min="1" max="1" chance="9.09" /> <!-- Seraph Circlet - Robe -->
+					<item id="17410" min="1" max="1" chance="9.09" /> <!-- Seraph Gloves - Robe -->
+					<item id="17411" min="1" max="1" chance="9.09" /> <!-- Seraph Shoes - Robe -->
+					<item id="17412" min="1" max="1" chance="9.1" /> <!-- Seraph Sigil - Robe -->
+				</group>
+				<group chance="1">
+					<item id="38012" min="1" max="1" chance="9.09" /> <!-- Specter Shaper Crafting Pack -->
+					<item id="38013" min="1" max="1" chance="9.09" /> <!-- Specter Cutter Crafting Pack -->
+					<item id="38014" min="1" max="1" chance="9.09" /> <!-- Specter Slasher Crafting Pack -->
+					<item id="38017" min="1" max="1" chance="9.09" /> <!-- Specter Stormer Crafting Pack -->
+					<item id="38018" min="1" max="1" chance="9.09" /> <!-- Specter Thrower Crafting Pack -->
+					<item id="38019" min="1" max="1" chance="9.09" /> <!-- Specter Shooter Crafting Pack -->
+					<item id="38016" min="1" max="1" chance="9.09" /> <!-- Specter Fighter Crafting Pack -->
+					<item id="38020" min="1" max="1" chance="9.09" /> <!-- Specter Buster Crafting Pack -->
+					<item id="38021" min="1" max="1" chance="9.09" /> <!-- Specter Caster Crafting Pack -->
+					<item id="38022" min="1" max="1" chance="9.09" /> <!-- Specter Retributer Crafting Pack -->
+					<item id="38015" min="1" max="1" chance="9.1" /> <!-- Specter Avenger Crafting Pack -->
+				</group>
+				<group chance="20">
+					<item id="38023" min="1" max="1" chance="5.88" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="5.88" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="5.88" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="5.88" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="5.88" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="5.88" /> <!-- Seraph Shield Crafting Box - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="5.88" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="5.88" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="5.88" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="5.88" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="5.88" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="5.92" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="30">
+					<item id="19448" min="1" max="1" chance="80" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="19447" min="1" max="1" chance="20" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="39738" min="1" max="1" chance="100" /> <!-- Rune Stone -->
+				</group>
+				<group chance="2">
+					<item id="19457" min="1" max="1" chance="10" /> <!-- Octavis' Ring -->
+					<item id="19458" min="1" max="1" chance="10" /> <!-- Octavis' Earring -->
+					<item id="19459" min="1" max="1" chance="10" /> <!-- Octavis' Necklace -->
+					<item id="19462" min="1" max="1" chance="70" /> <!-- Octavis' Shirt -->
+				</group>
+				<group chance="6.688">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+				</group>
+				<group chance="5.635">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="4.706">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+				<group chance="2.353">
+					<item id="46447" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+				<group chance="0.99">
+					<item id="46448" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="81" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="19462" min="1" max="1" chance="1.465" /> <!-- Octavis' Shirt -->
-				<item id="19459" min="1" max="1" chance="0.3" /> <!-- Octavis' Necklace -->
-				<item id="19458" min="1" max="1" chance="0.3" /> <!-- Octavis' Earring -->
-				<item id="19457" min="1" max="1" chance="0.3" /> <!-- Octavis' Ring -->
-				<item id="17412" min="1" max="1" chance="0.3" /> <!-- Seraph Sigil - Robe -->
-				<item id="17411" min="1" max="1" chance="0.3" /> <!-- Seraph Shoes - Robe -->
-				<item id="17410" min="1" max="1" chance="0.3" /> <!-- Seraph Gloves - Robe -->
-				<item id="17407" min="1" max="1" chance="0.3" /> <!-- Seraph Circlet - Robe -->
-				<item id="17406" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Boots - Light Armor -->
-				<item id="17405" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Gloves - Light Armor -->
-				<item id="17402" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Helmet - Light Armor -->
-				<item id="17401" min="1" max="1" chance="0.3" /> <!-- Seraph Shield - Heavy Armor -->
-				<item id="17400" min="1" max="1" chance="0.3" /> <!-- Seraph Boots - Heavy Armor -->
-				<item id="17399" min="1" max="1" chance="0.3" /> <!-- Seraph Gauntlets - Heavy Armor -->
-				<item id="17396" min="1" max="1" chance="0.3" /> <!-- Seraph Helmet - Heavy Armor -->
-				<item id="39738" min="1" max="1" chance="100" /> <!-- Rune Stone -->
-				<item id="19448" min="1" max="1" chance="22.81" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="17747" min="1" max="1" chance="10.048" /> <!-- Trace of Decaying Darkness -->
-				<item id="19447" min="1" max="1" chance="5.972" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="46504" min="1" max="1" chance="1.569" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46474" min="1" max="1" chance="1.501" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46489" min="1" max="1" chance="1.477" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="1.361" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="1.29" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46505" min="1" max="1" chance="1.263" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="38036" min="1" max="1" chance="1.231" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38038" min="1" max="1" chance="1.228" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="1.222" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38025" min="1" max="1" chance="1.215" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38026" min="1" max="1" chance="1.213" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38029" min="1" max="1" chance="1.209" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="1.198" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38028" min="1" max="1" chance="1.175" /> <!-- Seraph Shield Crafting Box - Heavy Armor -->
-				<item id="38034" min="1" max="1" chance="1.173" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38037" min="1" max="1" chance="1.164" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="1.158" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38031" min="1" max="1" chance="1.148" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="1.147" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38039" min="1" max="1" chance="1.137" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38030" min="1" max="1" chance="1.132" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38027" min="1" max="1" chance="1.12" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38023" min="1" max="1" chance="1.114" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="46444" min="1" max="1" chance="1.083" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46459" min="1" max="1" chance="1.062" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="1.064" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<item id="46476" min="1" max="1" chance="1.061" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46491" min="1" max="1" chance="1.041" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 4 -->
-				<item id="46445" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46446" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 4 -->
-				<item id="46461" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46508" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 5 -->
-				<item id="46478" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 5 -->
-				<item id="46493" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
-				<item id="46463" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
-				<item id="46448" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 5 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 4 -->
-				<item id="38012" min="1" max="1" chance="0.075" /> <!-- Specter Shaper Crafting Pack -->
-				<item id="38013" min="1" max="1" chance="0.075" /> <!-- Specter Cutter Crafting Pack -->
-				<item id="38014" min="1" max="1" chance="0.075" /> <!-- Specter Slasher Crafting Pack -->
-				<item id="38015" min="1" max="1" chance="0.075" /> <!-- Specter Avenger Crafting Pack -->
-				<item id="38017" min="1" max="1" chance="0.075" /> <!-- Specter Stormer Crafting Pack -->
-				<item id="38018" min="1" max="1" chance="0.075" /> <!-- Specter Thrower Crafting Pack -->
-				<item id="38019" min="1" max="1" chance="0.075" /> <!-- Specter Shooter Crafting Pack -->
-				<item id="38020" min="1" max="1" chance="0.075" /> <!-- Specter Buster Crafting Pack -->
-				<item id="38021" min="1" max="1" chance="0.075" /> <!-- Specter Caster Crafting Pack -->
-				<item id="38022" min="1" max="1" chance="0.075" /> <!-- Specter Retributer Crafting Pack -->
-				<item id="38016" min="1" max="1" chance="0.075" /> <!-- Specter Fighter Crafting Pack -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29195" level="94" type="RaidBoss" name="Istina" title="Queen of Annihilation">
 		<parameters>
@@ -4275,10 +4417,10 @@
 				<run ground="200" />
 			</speed>
 			<attack physical="92366.5647408525" magical="4842.52032732453" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3333.33333333333" magical="1885.81909893385" />
+			<defence physical="3333.33333333333" magical="1885.81909893385" evasion="-18" />
 			<attribute>
-				<attack type="WATER" value="200" />
-				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
+				<attack type="WATER" value="250" />
+				<defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 		</stats>
@@ -4293,108 +4435,132 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="10">
+					<item id="17338" min="1" max="1" chance="9.09" /> <!-- Twilight Helmet - Heavy Armor -->
+					<item id="17341" min="1" max="1" chance="9.09" /> <!-- Twilight Gauntlets - Heavy Armor -->
+					<item id="17342" min="1" max="1" chance="9.09" /> <!-- Twilight Boots - Heavy Armor -->
+					<item id="17343" min="1" max="1" chance="9.09" /> <!-- Twilight Shield - Heavy Armor -->
+					<item id="17344" min="1" max="1" chance="9.09" /> <!-- Twilight Leather Helmet - Light Armor -->
+					<item id="17347" min="1" max="1" chance="9.09" /> <!-- Twilight Leather Gloves - Light Armor -->
+					<item id="17348" min="1" max="1" chance="9.09" /> <!-- Twilight Leather Boots - Light Armor -->
+					<item id="17349" min="1" max="1" chance="9.09" /> <!-- Twilight Circlet - Robe -->
+					<item id="17352" min="1" max="1" chance="9.09" /> <!-- Twilight Gloves - Robe -->
+					<item id="17353" min="1" max="1" chance="9.09" /> <!-- Twilight Shoes - Robe -->
+					<item id="17354" min="1" max="1" chance="9.1" /> <!-- Twilight Sigil - Robe -->
+				</group>
+				<group chance="1">
+					<item id="38012" min="1" max="1" chance="9.09" /> <!-- Specter Shaper Crafting Pack -->
+					<item id="38013" min="1" max="1" chance="9.09" /> <!-- Specter Cutter Crafting Pack -->
+					<item id="38014" min="1" max="1" chance="9.09" /> <!-- Specter Slasher Crafting Pack -->
+					<item id="38017" min="1" max="1" chance="9.09" /> <!-- Specter Stormer Crafting Pack -->
+					<item id="38018" min="1" max="1" chance="9.09" /> <!-- Specter Thrower Crafting Pack -->
+					<item id="38019" min="1" max="1" chance="9.09" /> <!-- Specter Shooter Crafting Pack -->
+					<item id="38016" min="1" max="1" chance="9.09" /> <!-- Specter Fighter Crafting Pack -->
+					<item id="38020" min="1" max="1" chance="9.09" /> <!-- Specter Buster Crafting Pack -->
+					<item id="38021" min="1" max="1" chance="9.09" /> <!-- Specter Caster Crafting Pack -->
+					<item id="38022" min="1" max="1" chance="9.09" /> <!-- Specter Retributer Crafting Pack -->
+					<item id="38015" min="1" max="1" chance="9.1" /> <!-- Specter Avenger Crafting Pack -->
+				</group>
+				<group chance="5">
+					<item id="38023" min="1" max="1" chance="5.88" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="5.88" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="5.88" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="5.88" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="5.88" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="5.88" /> <!-- Seraph Shield Crafting Box - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="5.88" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="5.88" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="5.88" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="5.88" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="5.88" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="5.92" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="5">
+					<item id="37981" min="1" max="1" chance="9.09" /> <!-- Apocalypse Shaper Crafting Pack -->
+					<item id="37982" min="1" max="1" chance="9.09" /> <!-- Apocalypse Cutter Crafting Pack -->
+					<item id="37983" min="1" max="1" chance="9.09" /> <!-- Apocalypse Slasher Crafting Pack -->
+					<item id="37984" min="1" max="1" chance="9.09" /> <!-- Apocalypse Avenger Crafting Pack -->
+					<item id="37985" min="1" max="1" chance="9.09" /> <!-- Apocalypse Fighter Crafting Pack -->
+					<item id="37986" min="1" max="1" chance="9.09" /> <!-- Apocalypse Stormer Crafting Pack -->
+					<item id="37987" min="1" max="1" chance="9.09" /> <!-- Apocalypse Thrower Crafting Pack -->
+					<item id="37988" min="1" max="1" chance="9.09" /> <!-- Apocalypse Shooter Crafting Pack -->
+					<item id="37989" min="1" max="1" chance="9.09" /> <!-- Apocalypse Buster Crafting Pack -->
+					<item id="37990" min="1" max="1" chance="9.09" /> <!-- Apocalypse Caster Crafting Pack -->
+					<item id="37991" min="1" max="1" chance="9.1" /> <!-- Apocalypse Retributer Crafting Pack -->
+				</group>
+				<group chance="80">
+					<item id="38003" min="1" max="1" chance="5.88" /> <!-- Twilight Circlet Crafting Pack - Robe -->
+					<item id="38004" min="1" max="1" chance="5.88" /> <!-- Twilight Tunic Crafting Pack - Robe -->
+					<item id="38005" min="1" max="1" chance="5.88" /> <!-- Twilight Stockings Crafting Pack - Robe -->
+					<item id="38006" min="1" max="1" chance="5.88" /> <!-- Twilight Gloves Crafting Pack - Robe -->
+					<item id="38007" min="1" max="1" chance="5.88" /> <!-- Twilight Shoes Crafting Pack - Robe -->
+					<item id="38008" min="1" max="1" chance="5.88" /> <!-- Twilight Sigil Crafting Pack - Robe -->
+					<item id="37998" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Helmet Crafting Pack - Light Armor -->
+					<item id="37999" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Armor Crafting Pack - Light Armor -->
+					<item id="38000" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38001" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38002" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Boots Crafting Pack - Light Armor -->
+					<item id="37992" min="1" max="1" chance="5.88" /> <!-- Twilight Helmet Crafting Pack - Heavy Armor -->
+					<item id="37993" min="1" max="1" chance="5.88" /> <!-- Twilight Breastplate Crafting Pack - Heavy Armor -->
+					<item id="37994" min="1" max="1" chance="5.88" /> <!-- Twilight Gaiters Crafting Pack - Heavy Armor -->
+					<item id="37995" min="1" max="1" chance="5.88" /> <!-- Twilight Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="37996" min="1" max="1" chance="5.88" /> <!-- Twilight Boots Crafting Pack - Heavy Armor -->
+					<item id="37997" min="1" max="1" chance="5.92" /> <!-- Twilight Shield Crafting Box - Heavy Armor -->
+				</group>
+				<group chance="10">
+					<item id="19448" min="1" max="1" chance="80" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="19447" min="1" max="1" chance="20" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="39738" min="1" max="1" chance="100" /> <!-- Rune Stone -->
+				</group>
+				<group chance="2">
+					<item id="19451" min="1" max="1" chance="10" /> <!-- Istina's Ring -->
+					<item id="19452" min="1" max="1" chance="10" /> <!-- Istina's Earring -->
+					<item id="19453" min="1" max="1" chance="10" /> <!-- Istina's Necklace -->
+					<item id="19456" min="1" max="1" chance="70" /> <!-- Istina's Shirt -->
+				</group>
+				<group chance="4.206">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+				</group>
+				<group chance="3.552">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="2.991">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+				<group chance="1.495">
+					<item id="46447" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="100" />
 			<height normal="111.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="19456" min="1" max="1" chance="1.404" /> <!-- Istina's Shirt -->
-				<item id="17354" min="1" max="1" chance="0.75" /> <!-- Twilight Sigil - Robe -->
-				<item id="17353" min="1" max="1" chance="0.75" /> <!-- Twilight Shoes - Robe -->
-				<item id="17352" min="1" max="1" chance="0.75" /> <!-- Twilight Gloves - Robe -->
-				<item id="17349" min="1" max="1" chance="0.75" /> <!-- Twilight Circlet - Robe -->
-				<item id="17348" min="1" max="1" chance="0.75" /> <!-- Twilight Leather Boots - Light Armor -->
-				<item id="17347" min="1" max="1" chance="0.75" /> <!-- Twilight Leather Gloves - Light Armor -->
-				<item id="17344" min="1" max="1" chance="0.75" /> <!-- Twilight Leather Helmet - Light Armor -->
-				<item id="17343" min="1" max="1" chance="0.75" /> <!-- Twilight Shield - Heavy Armor -->
-				<item id="17342" min="1" max="1" chance="0.75" /> <!-- Twilight Boots - Heavy Armor -->
-				<item id="17341" min="1" max="1" chance="0.75" /> <!-- Twilight Gauntlets - Heavy Armor -->
-				<item id="17338" min="1" max="1" chance="0.75" /> <!-- Twilight Helmet - Heavy Armor -->
-				<item id="19451" min="1" max="1" chance="0.3" /> <!-- Istina's Ring -->
-				<item id="19452" min="1" max="1" chance="0.3" /> <!-- Istina's Earring -->
-				<item id="19453" min="1" max="1" chance="0.3" /> <!-- Istina's Necklace -->
-				<item id="39738" min="1" max="1" chance="100" /> <!-- Rune Stone -->
-				<item id="19448" min="1" max="1" chance="7.932" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="37997" min="1" max="1" chance="4.804" /> <!-- Twilight Shield Crafting Box - Heavy Armor -->
-				<item id="38000" min="1" max="1" chance="4.772" /> <!-- Twilight Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38005" min="1" max="1" chance="4.766" /> <!-- Twilight Stockings Crafting Pack - Robe -->
-				<item id="38004" min="1" max="1" chance="4.763" /> <!-- Twilight Tunic Crafting Pack - Robe -->
-				<item id="38001" min="1" max="1" chance="4.758" /> <!-- Twilight Leather Gloves Crafting Pack - Light Armor -->
-				<item id="37995" min="1" max="1" chance="4.743" /> <!-- Twilight Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="37992" min="1" max="1" chance="4.743" /> <!-- Twilight Helmet Crafting Pack - Heavy Armor -->
-				<item id="37999" min="1" max="1" chance="4.738" /> <!-- Twilight Leather Armor Crafting Pack - Light Armor -->
-				<item id="38007" min="1" max="1" chance="4.73" /> <!-- Twilight Shoes Crafting Pack - Robe -->
-				<item id="38006" min="1" max="1" chance="4.723" /> <!-- Twilight Gloves Crafting Pack - Robe -->
-				<item id="37994" min="1" max="1" chance="4.714" /> <!-- Twilight Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38003" min="1" max="1" chance="4.707" /> <!-- Twilight Circlet Crafting Pack - Robe -->
-				<item id="37993" min="1" max="1" chance="4.685" /> <!-- Twilight Breastplate Crafting Pack - Heavy Armor -->
-				<item id="37998" min="1" max="1" chance="4.683" /> <!-- Twilight Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38008" min="1" max="1" chance="4.676" /> <!-- Twilight Sigil Crafting Pack - Robe -->
-				<item id="37996" min="1" max="1" chance="4.654" /> <!-- Twilight Boots Crafting Pack - Heavy Armor -->
-				<item id="38002" min="1" max="1" chance="4.651" /> <!-- Twilight Leather Boots Crafting Pack - Light Armor -->
-				<item id="19447" min="1" max="1" chance="2.021" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="46505" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<item id="46491" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46490" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46445" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46489" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46475" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46460" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46476" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46507" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 4 -->
-				<item id="37990" min="1" max="1" chance="0.3" /> <!-- Apocalypse Caster Crafting Pack -->
-				<item id="37991" min="1" max="1" chance="0.3" /> <!-- Apocalypse Retributer Crafting Pack -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 4 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="37988" min="1" max="1" chance="0.3" /> <!-- Apocalypse Shooter Crafting Pack -->
-				<item id="38030" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38039" min="1" max="1" chance="0.3" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38038" min="1" max="1" chance="0.3" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
-				<item id="37989" min="1" max="1" chance="0.3" /> <!-- Apocalypse Buster Crafting Pack -->
-				<item id="37981" min="1" max="1" chance="0.3" /> <!-- Apocalypse Shaper Crafting Pack -->
-				<item id="37982" min="1" max="1" chance="0.3" /> <!-- Apocalypse Cutter Crafting Pack -->
-				<item id="37983" min="1" max="1" chance="0.3" /> <!-- Apocalypse Slasher Crafting Pack -->
-				<item id="46492" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
-				<item id="37985" min="1" max="1" chance="0.3" /> <!-- Apocalypse Fighter Crafting Pack -->
-				<item id="37986" min="1" max="1" chance="0.3" /> <!-- Apocalypse Stormer Crafting Pack -->
-				<item id="46477" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 4 -->
-				<item id="37987" min="1" max="1" chance="0.3" /> <!-- Apocalypse Thrower Crafting Pack -->
-				<item id="38037" min="1" max="1" chance="0.3" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38036" min="1" max="1" chance="0.3" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="0.3" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="37984" min="1" max="1" chance="0.3" /> <!-- Apocalypse Avenger Crafting Pack -->
-				<item id="38023" min="1" max="1" chance="0.3" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38024" min="1" max="1" chance="0.3" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38026" min="1" max="1" chance="0.3" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="0.3" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38028" min="1" max="1" chance="0.3" /> <!-- Seraph Shield Crafting Box - Heavy Armor -->
-				<item id="38029" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="0.3" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38033" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38031" min="1" max="1" chance="0.3" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38034" min="1" max="1" chance="0.3" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38016" min="1" max="1" chance="0.075" /> <!-- Specter Fighter Crafting Pack -->
-				<item id="38017" min="1" max="1" chance="0.075" /> <!-- Specter Stormer Crafting Pack -->
-				<item id="38018" min="1" max="1" chance="0.075" /> <!-- Specter Thrower Crafting Pack -->
-				<item id="38019" min="1" max="1" chance="0.075" /> <!-- Specter Shooter Crafting Pack -->
-				<item id="38020" min="1" max="1" chance="0.075" /> <!-- Specter Buster Crafting Pack -->
-				<item id="38014" min="1" max="1" chance="0.075" /> <!-- Specter Slasher Crafting Pack -->
-				<item id="38022" min="1" max="1" chance="0.075" /> <!-- Specter Retributer Crafting Pack -->
-				<item id="38021" min="1" max="1" chance="0.075" /> <!-- Specter Caster Crafting Pack -->
-				<item id="38013" min="1" max="1" chance="0.075" /> <!-- Specter Cutter Crafting Pack -->
-				<item id="38015" min="1" max="1" chance="0.075" /> <!-- Specter Avenger Crafting Pack -->
-				<item id="38012" min="1" max="1" chance="0.075" /> <!-- Specter Shaper Crafting Pack -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29196" level="99" type="RaidBoss" name="Istina" title="Queen of Annihilation">
 		<parameters>
@@ -4420,10 +4586,10 @@
 				<run ground="200" />
 			</speed>
 			<attack physical="143360.679382507" magical="6067.91848418731" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
-			<defence physical="3680.31914893617" magical="2133.50479307926" />
+			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="-18" />
 			<attribute>
-				<attack type="WATER" value="450" />
-				<defence fire="400" water="450" wind="450" earth="450" holy="450" dark="450" />
+				<attack type="WATER" value="350" />
+				<defence fire="350" water="400" wind="400" earth="400" holy="400" dark="400" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 		</stats>
@@ -4438,103 +4604,133 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="10">
+					<item id="17397" min="1" max="1" chance="16.66" /> <!-- Seraph Breastplate - Heavy Armor -->
+					<item id="17398" min="1" max="1" chance="16.66" /> <!-- Seraph Gaiters - Heavy Armor -->
+					<item id="17403" min="1" max="1" chance="16.66" /> <!-- Seraph Leather Armor - Light Armor -->
+					<item id="17404" min="1" max="1" chance="16.66" /> <!-- Seraph Leather Leggings - Light Armor -->
+					<item id="17408" min="1" max="1" chance="16.68" /> <!-- Seraph Tunic - Robe -->
+					<item id="17409" min="1" max="1" chance="16.68" /> <!-- Seraph Stockings - Robe -->
+				</group>
+				<group chance="1">
+					<item id="38043" min="1" max="1" chance="9.09" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="9.09" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="9.09" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="9.09" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="9.09" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="9.09" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="9.09" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="9.09" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="9.09" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="9.09" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="9.1" /> <!-- Helios Avenger Crafting Pack -->
+				</group>
+				<group chance="10">
+					<item id="38054" min="1" max="1" chance="5.88" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
+					<item id="38055" min="1" max="1" chance="5.88" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38056" min="1" max="1" chance="5.88" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38057" min="1" max="1" chance="5.88" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38058" min="1" max="1" chance="5.88" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
+					<item id="38059" min="1" max="1" chance="5.88" /> <!-- Eternal Shield Crafting Box - Heavy Armor -->
+					<item id="38060" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38061" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
+					<item id="38062" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38063" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38064" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
+					<item id="38065" min="1" max="1" chance="5.88" /> <!-- Eternal Circlet Crafting Pack - Robe -->
+					<item id="38066" min="1" max="1" chance="5.88" /> <!-- Eternal Tunic Crafting Pack - Robe -->
+					<item id="38067" min="1" max="1" chance="5.88" /> <!-- Eternal Stockings Crafting Pack - Robe -->
+					<item id="38068" min="1" max="1" chance="5.88" /> <!-- Eternal Gloves Crafting Pack - Robe -->
+					<item id="38069" min="1" max="1" chance="5.88" /> <!-- Eternal Shoes Crafting Pack - Robe -->
+					<item id="38070" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="100">
+					<item id="19448" min="1" max="1" chance="50" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="19447" min="1" max="1" chance="50" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="37067" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Theor's Sword -->
+					<item id="37068" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Sword of Corruption -->
+					<item id="37069" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Octavis' Sword -->
+					<item id="37070" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Tegaffe's Dual Sword -->
+					<item id="37071" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Seknus' Magic Sword -->
+					<item id="37072" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Tebot's Axe -->
+					<item id="37073" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Glakias' Hammer -->
+					<item id="37074" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Tebot's Dual Blunt Weapon -->
+					<item id="37075" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Drakos' Dagger -->
+					<item id="37076" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Drakos' Dual Dagger -->
+					<item id="37077" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Guillotine's Greatsword -->
+					<item id="37078" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Thesakar's Spear -->
+					<item id="37079" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Mimilead's Staff -->
+					<item id="37080" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Satyr's Staff -->
+					<item id="37081" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Kanadis' Hand -->
+					<item id="37082" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Kanadis' Bow -->
+					<item id="37083" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Centaur's Bow -->
+					<item id="37084" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Spicula's Crossbow -->
+					<item id="37085" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Theor's Shield -->
+					<item id="37086" min="1" max="1" chance="5" /> <!-- Monster Weapon Appearance Stone: Shield of Corruption -->
+				</group>
+				<group chance="5">
+					<item id="39483" min="1" max="1" chance="33.33" /> <!-- Alchemic Tome: Enchant Scroll -->
+					<item id="39484" min="1" max="1" chance="33.33" /> <!-- Alchemic Tome: Life Stone -->
+					<item id="39485" min="1" max="1" chance="33.34" /> <!-- Alchemic Tome: Dye -->
+				</group>
+				<group chance="20">
+					<item id="19451" min="1" max="1" chance="10" /> <!-- Istina's Ring -->
+					<item id="19452" min="1" max="1" chance="10" /> <!-- Istina's Earring -->
+					<item id="19453" min="1" max="1" chance="10" /> <!-- Istina's Necklace -->
+					<item id="19456" min="1" max="1" chance="70" /> <!-- Istina's Shirt -->
+				</group>
+				<group chance="100">
+					<item id="47951" min="1" max="1" chance="50" /> <!-- Crystal of Determination -->
+					<item id="47952" min="2" max="5" chance="50" /> <!-- Crystal of Protection -->
+				</group>
+				<group chance="15">
+					<item id="48346" min="1" max="1" chance="100" /> <!-- Istina Reflect Appearance Stone - 30 days -->
+				</group>
+				<group chance="4.962">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="4.962">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+				<group chance="2.481">
+					<item id="46447" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+				<group chance="2.481">
+					<item id="46448" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+				<group chance="0.62">
+					<item id="46449" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="100" />
 			<height normal="135" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="19456" min="1" max="1" chance="13.47" /> <!-- Istina's Shirt -->
-				<item id="19452" min="1" max="1" chance="2.03" /> <!-- Istina's Earring -->
-				<item id="19451" min="1" max="1" chance="1.979" /> <!-- Istina's Ring -->
-				<item id="19453" min="1" max="1" chance="1.962" /> <!-- Istina's Necklace -->
-				<item id="17408" min="1" max="1" chance="1.716" /> <!-- Seraph Tunic - Robe -->
-				<item id="17397" min="1" max="1" chance="1.683" /> <!-- Seraph Breastplate - Heavy Armor -->
-				<item id="17404" min="1" max="1" chance="1.658" /> <!-- Seraph Leather Leggings - Light Armor -->
-				<item id="17409" min="1" max="1" chance="1.656" /> <!-- Seraph Stockings - Robe -->
-				<item id="17403" min="1" max="1" chance="1.653" /> <!-- Seraph Leather Armor - Light Armor -->
-				<item id="17398" min="1" max="1" chance="1.597" /> <!-- Seraph Gaiters - Heavy Armor -->
-				<item id="19447" min="1" max="1" chance="50.79" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="49.82" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="48346" min="1" max="1" chance="14.83" /> <!-- Istina Reflect Appearance Stone - 30-day -->
-				<item id="37079" min="1" max="1" chance="5.069" /> <!-- Monster Weapon Appearance Stone: Mimilead's Staff -->
-				<item id="37083" min="1" max="1" chance="5.063" /> <!-- Monster Weapon Appearance Stone: Centaur's Bow -->
-				<item id="37069" min="1" max="1" chance="5.05" /> <!-- Monster Weapon Appearance Stone: Octavis' Sword -->
-				<item id="37072" min="1" max="1" chance="5.048" /> <!-- Monster Weapon Appearance Stone: Tebot's Axe -->
-				<item id="37080" min="1" max="1" chance="5.038" /> <!-- Monster Weapon Appearance Stone: Satyr's Staff -->
-				<item id="37084" min="1" max="1" chance="5.033" /> <!-- Monster Weapon Appearance Stone: Spicula's Crossbow -->
-				<item id="37074" min="1" max="1" chance="5.025" /> <!-- Monster Weapon Appearance Stone: Tebot's Dual Blunt Weapon -->
-				<item id="37068" min="1" max="1" chance="5.022" /> <!-- Monster Weapon Appearance Stone: Sword of Corruption -->
-				<item id="37067" min="1" max="1" chance="5.021" /> <!-- Monster Weapon Appearance Stone: Theor's Sword -->
-				<item id="37076" min="1" max="1" chance="5.02" /> <!-- Monster Weapon Appearance Stone: Drakos' Dual Dagger -->
-				<item id="37082" min="1" max="1" chance="5.016" /> <!-- Monster Weapon Appearance Stone: Kanadis' Bow -->
-				<item id="37070" min="1" max="1" chance="5.011" /> <!-- Monster Weapon Appearance Stone: Tegaffe's Dual Sword -->
-				<item id="37071" min="1" max="1" chance="5.007" /> <!-- Monster Weapon Appearance Stone: Seknus' Magic Sword -->
-				<item id="37086" min="1" max="1" chance="5.004" /> <!-- Monster Weapon Appearance Stone: Shield of Corruption -->
-				<item id="37078" min="1" max="1" chance="4.996" /> <!-- Monster Weapon Appearance Stone: Thesakar's Spear -->
-				<item id="37075" min="1" max="1" chance="4.996" /> <!-- Monster Weapon Appearance Stone: Drakos' Dagger -->
-				<item id="37073" min="1" max="1" chance="4.99" /> <!-- Monster Weapon Appearance Stone: Glakias' Hammer -->
-				<item id="37081" min="1" max="1" chance="4.985" /> <!-- Monster Weapon Appearance Stone: Kanadis' Hand -->
-				<item id="37085" min="1" max="1" chance="4.982" /> <!-- Monster Weapon Appearance Stone: Theor's Shield -->
-				<item id="37077" min="1" max="1" chance="4.957" /> <!-- Monster Weapon Appearance Stone: Guillotine's Greatsword -->
-				<item id="39484" min="1" max="1" chance="1.717" /> <!-- Alchemic Tome: Life Stone -->
-				<item id="39483" min="1" max="1" chance="1.671" /> <!-- Alchemic Tome: Enchant Scroll -->
-				<item id="39485" min="1" max="1" chance="1.656" /> <!-- Alchemic Tome: Dye -->
-				<item id="46491" min="1" max="1" chance="1.197" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46505" min="1" max="1" chance="1.189" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46506" min="1" max="1" chance="1.166" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<item id="46490" min="1" max="1" chance="1.137" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46476" min="1" max="1" chance="1.11" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="1" chance="1.084" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="38067" min="1" max="1" chance="0.75" /> <!-- Eternal Stockings Crafting Pack - Robe -->
-				<item id="38068" min="1" max="1" chance="0.75" /> <!-- Eternal Gloves Crafting Pack - Robe -->
-				<item id="38070" min="1" max="1" chance="0.75" /> <!-- Eternal Sigil Crafting Pack - Robe -->
-				<item id="46493" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
-				<item id="38060" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Helmet Crafting Pack - Light Armor -->
-				<item id="46446" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46478" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 5 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 4 -->
-				<item id="46460" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46461" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="38066" min="1" max="1" chance="0.75" /> <!-- Eternal Tunic Crafting Pack - Robe -->
-				<item id="38065" min="1" max="1" chance="0.75" /> <!-- Eternal Circlet Crafting Pack - Robe -->
-				<item id="38064" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Boots Crafting Pack - Light Armor -->
-				<item id="38069" min="1" max="1" chance="0.75" /> <!-- Eternal Shoes Crafting Pack - Robe -->
-				<item id="46508" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 5 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 4 -->
-				<item id="46445" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="38055" min="1" max="1" chance="0.75" /> <!-- Eternal Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38056" min="1" max="1" chance="0.75" /> <!-- Eternal Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38057" min="1" max="1" chance="0.75" /> <!-- Eternal Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38063" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38062" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38061" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Armor Crafting Pack - Light Armor -->
-				<item id="38059" min="1" max="1" chance="0.75" /> <!-- Eternal Shield Crafting Box - Heavy Armor -->
-				<item id="38058" min="1" max="1" chance="0.75" /> <!-- Eternal Boots Crafting Pack - Heavy Armor -->
-				<item id="38054" min="1" max="1" chance="0.75" /> <!-- Eternal Helmet Crafting Pack - Heavy Armor -->
-				<item id="46479" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 6 -->
-				<item id="46509" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 6 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 4 -->
-				<item id="46463" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
-				<item id="46448" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 5 -->
-				<item id="46494" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
-				<item id="38047" min="1" max="1" chance="0.075" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="0.075" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="46464" min="1" max="1" chance="0.075" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
-				<item id="38052" min="1" max="1" chance="0.075" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="0.075" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="0.075" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="0.075" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="0.075" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="0.075" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="0.075" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="46449" min="1" max="1" chance="0.075" /> <!-- Kain's Soul Crystal - Stage 6 -->
-				<item id="38043" min="1" max="1" chance="0.075" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38049" min="1" max="1" chance="0.075" /> <!-- Helios Thrower Crafting Pack -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29197" level="99" type="GrandBoss" name="Earth Wyrm Trasken" title="Hell's Gate">
 		<parameters>
@@ -4553,19 +4749,152 @@
 		<mpReward value="53" type="DIFF" ticks="10" affects="PARTY" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="365847722.385552" hpRegen="395.225454" mp="47100.3996003996" mpRegen="3" />
-			<attack physical="65163.9325173828" magical="6067.90691850885" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3680.07064815576" magical="2133.43298449681" />
+			<attack physical="65163.9325173828" magical="6067.90691850885" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3680.07064815576" magical="2133.43298449681" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
 			<attribute>
-				<attack type="EARTH" value="450" />
-				<defence fire="450" water="450" wind="400" earth="450" holy="450" dark="450" />
+				<attack type="EARTH" value="350" />
+				<defence fire="400" water="400" wind="350" earth="400" holy="400" dark="400" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="false" showName="false" undying="false" isDeathPenalty="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="17430" min="1" max="1" chance="5.88" /> <!-- Eternal Helmet - Heavy Armor -->
+					<item id="17431" min="1" max="1" chance="5.88" /> <!-- Eternal Breastplate - Heavy Armor -->
+					<item id="17432" min="1" max="1" chance="5.88" /> <!-- Eternal Gaiters - Heavy Armor -->
+					<item id="17433" min="1" max="1" chance="5.88" /> <!-- Eternal Gauntlets - Heavy Armor -->
+					<item id="17434" min="1" max="1" chance="5.88" /> <!-- Eternal Boots - Heavy Armor -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17436" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Helmet - Light Armor -->
+					<item id="17437" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Armor - Light Armor -->
+					<item id="17438" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Leggings - Light Armor -->
+					<item id="17439" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Gloves - Light Armor -->
+					<item id="17440" min="1" max="1" chance="5.88" /> <!-- Eternal Leather Boots - Light Armor -->
+					<item id="17441" min="1" max="1" chance="5.88" /> <!-- Eternal Circlet - Robe -->
+					<item id="17442" min="1" max="1" chance="5.88" /> <!-- Eternal Tunic - Robe -->
+					<item id="17443" min="1" max="1" chance="5.88" /> <!-- Eternal Stockings - Robe -->
+					<item id="17444" min="1" max="1" chance="5.88" /> <!-- Eternal Gloves - Robe -->
+					<item id="17445" min="1" max="1" chance="5.88" /> <!-- Eternal Shoes - Robe -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17416" min="1" max="1" chance="9.09" /> <!-- Helios Shaper -->
+					<item id="17417" min="1" max="1" chance="9.09" /> <!-- Helios Cutter -->
+					<item id="17418" min="1" max="1" chance="9.09" /> <!-- Helios Slasher -->
+					<item id="17419" min="1" max="1" chance="9.09" /> <!-- Helios Avenger -->
+					<item id="17420" min="1" max="1" chance="9.09" /> <!-- Helios Fighter -->
+					<item id="17421" min="1" max="1" chance="9.09" /> <!-- Helios Stormer -->
+					<item id="17422" min="1" max="1" chance="9.09" /> <!-- Helios Thrower -->
+					<item id="17423" min="1" max="1" chance="9.09" /> <!-- Helios Shooter -->
+					<item id="17424" min="1" max="1" chance="9.09" /> <!-- Helios Buster -->
+					<item id="17425" min="1" max="1" chance="9.09" /> <!-- Helios Caster -->
+					<item id="17426" min="1" max="1" chance="9.1" /> <!-- Helios Retributer -->
+				</group>
+				<group chance="100">
+					<item id="19448" min="5" max="5" chance="30" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="19447" min="2" max="2" chance="20" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="36389" min="5" max="5" chance="30" /> <!-- Giant's Scroll: Enchant Armor (R-grade) -->
+					<item id="36386" min="2" max="2" chance="20" /> <!-- Giant's Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="1" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="1" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="1" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="1" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="1" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="1" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="1" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="10">
+					<item id="17623" min="1" max="1" chance="100" /> <!-- Earth Wyrm Heart Ring -->
+				</group>
+				<group chance="10">
+					<item id="36162" min="1" max="1" chance="100" /> <!-- Scroll of Blessing: (R99-grade) -->
+				</group>
+				<group chance="100">
+					<item id="37772" min="1" max="1" chance="50" /> <!-- Scroll of Blessing: Weapon (R99-grade) -->
+					<item id="37781" min="1" max="1" chance="50" /> <!-- Scroll of Blessing: Armor (R99-grade) -->
+				</group>
+				<group chance="10">
+					<item id="39483" min="1" max="1" chance="33.33" /> <!-- Alchemic Tome: Enchant Scroll -->
+					<item id="39484" min="1" max="1" chance="33.33" /> <!-- Alchemic Tome: Life Stone -->
+					<item id="39485" min="1" max="1" chance="33.34" /> <!-- Alchemic Tome: Dye -->
+				</group>
+				<group chance="30">
+					<item id="35568" min="1" max="1" chance="100" /> <!-- Bloody Weapon Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="72.151">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+				<group chance="72.151">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+				</group>
+				<group chance="86.075">
+					<item id="46447" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+				<group chance="86.075">
+					<item id="46448" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+				<group chance="21.518">
+					<item id="46449" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="500" />
 			<height normal="1450" />
@@ -4589,93 +4918,6 @@
 				<clan>EARTH_WORM</clan>
 			</clanList>
 		</ai>
-		<dropLists>
-			<drop>
-				<item id="17623" min="1" max="1" chance="9.96" /> <!-- Earth Wyrm Heart Ring -->
-				<item id="17424" min="1" max="1" chance="9.149" /> <!-- Helios Buster -->
-				<item id="17417" min="1" max="1" chance="9.104" /> <!-- Helios Cutter -->
-				<item id="17420" min="1" max="1" chance="9.096" /> <!-- Helios Fighter -->
-				<item id="17426" min="1" max="1" chance="9.097" /> <!-- Helios Retributer -->
-				<item id="17418" min="1" max="1" chance="9.086" /> <!-- Helios Slasher -->
-				<item id="17425" min="1" max="1" chance="9.081" /> <!-- Helios Caster -->
-				<item id="17419" min="1" max="1" chance="9.079" /> <!-- Helios Avenger -->
-				<item id="17421" min="1" max="1" chance="9.072" /> <!-- Helios Stormer -->
-				<item id="17416" min="1" max="1" chance="9.044" /> <!-- Helios Shaper -->
-				<item id="17423" min="1" max="1" chance="9.041" /> <!-- Helios Shooter -->
-				<item id="17422" min="1" max="1" chance="9.024" /> <!-- Helios Thrower -->
-				<item id="17438" min="1" max="1" chance="5.949" /> <!-- Eternal Leather Leggings - Light Armor -->
-				<item id="17446" min="1" max="1" chance="5.947" /> <!-- Eternal Sigil - Robe -->
-				<item id="17436" min="1" max="1" chance="5.932" /> <!-- Eternal Leather Helmet - Light Armor -->
-				<item id="17435" min="1" max="1" chance="5.93" /> <!-- Eternal Shield - Heavy Armor -->
-				<item id="17442" min="1" max="1" chance="5.93" /> <!-- Eternal Tunic - Robe -->
-				<item id="17430" min="1" max="1" chance="5.924" /> <!-- Eternal Helmet - Heavy Armor -->
-				<item id="17439" min="1" max="1" chance="5.917" /> <!-- Eternal Leather Gloves - Light Armor -->
-				<item id="17445" min="1" max="1" chance="5.912" /> <!-- Eternal Shoes - Robe -->
-				<item id="17443" min="1" max="1" chance="5.903" /> <!-- Eternal Stockings - Robe -->
-				<item id="17432" min="1" max="1" chance="5.888" /> <!-- Eternal Gaiters - Heavy Armor -->
-				<item id="17440" min="1" max="1" chance="5.884" /> <!-- Eternal Leather Boots - Light Armor -->
-				<item id="17434" min="1" max="1" chance="5.879" /> <!-- Eternal Boots - Heavy Armor -->
-				<item id="17431" min="1" max="1" chance="5.852" /> <!-- Eternal Breastplate - Heavy Armor -->
-				<item id="17437" min="1" max="1" chance="5.838" /> <!-- Eternal Leather Armor - Light Armor -->
-				<item id="17433" min="1" max="1" chance="5.831" /> <!-- Eternal Gauntlets - Heavy Armor -->
-				<item id="17444" min="1" max="1" chance="5.815" /> <!-- Eternal Gloves - Robe -->
-				<item id="17441" min="1" max="1" chance="5.814" /> <!-- Eternal Circlet - Robe -->
-				<item id="37772" min="1" max="1" chance="50.83" /> <!-- Scroll of Blessing: Weapon (R99-grade) -->
-				<item id="37781" min="1" max="1" chance="50.15" /> <!-- Scroll of Blessing: Armor (R99-grade) -->
-				<item id="36389" min="5" max="5" chance="30.72" /> <!-- Giant's Scroll: Enchant Armor (R-grade) -->
-				<item id="35568" min="1" max="1" chance="30.38" /> <!-- Bloody Weapon Enhancement Stone -->
-				<item id="19448" min="5" max="5" chance="29.94" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="46506" min="1" max="2" chance="24.14" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<item id="46491" min="1" max="2" chance="23.98" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46505" min="1" max="2" chance="23.53" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46490" min="1" max="2" chance="23.31" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46476" min="1" max="2" chance="22.91" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="2" chance="22.71" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46478" min="1" max="1" chance="20.79" /> <!-- Leona's Soul Crystal - Stage 5 -->
-				<item id="46492" min="1" max="1" chance="20.45" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
-				<item id="46493" min="1" max="1" chance="20.37" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
-				<item id="19447" min="2" max="2" chance="20.16" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="46477" min="1" max="1" chance="19.43" /> <!-- Leona's Soul Crystal - Stage 4 -->
-				<item id="36386" min="2" max="2" chance="19.4" /> <!-- Giant's Scroll: Enchant Weapon (R-grade) -->
-				<item id="46507" min="1" max="1" chance="18.94" /> <!-- Lionel's Soul Crystal - Stage 4 -->
-				<item id="46508" min="1" max="1" chance="18.85" /> <!-- Lionel's Soul Crystal - Stage 5 -->
-				<item id="17709" min="1" max="1" chance="17.41" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
-				<item id="17702" min="1" max="1" chance="17.4" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
-				<item id="17697" min="1" max="1" chance="17.22" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
-				<item id="17703" min="1" max="1" chance="17.15" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
-				<item id="17710" min="1" max="1" chance="17.03" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
-				<item id="17711" min="1" max="1" chance="16.92" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
-				<item id="17705" min="1" max="1" chance="16.74" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
-				<item id="17713" min="1" max="1" chance="16.7" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
-				<item id="17706" min="1" max="1" chance="16.69" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
-				<item id="17698" min="1" max="1" chance="16.54" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
-				<item id="46445" min="1" max="2" chance="16.27" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="17714" min="1" max="1" chance="16.37" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
-				<item id="17700" min="1" max="1" chance="16.29" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
-				<item id="46446" min="1" max="2" chance="16.1" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="17699" min="1" max="1" chance="16.2" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
-				<item id="17701" min="1" max="1" chance="16.18" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
-				<item id="17704" min="1" max="1" chance="16.15" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
-				<item id="17712" min="1" max="1" chance="16.02" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
-				<item id="17708" min="1" max="1" chance="15.95" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
-				<item id="17707" min="1" max="1" chance="15.88" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
-				<item id="46461" min="1" max="2" chance="15.16" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="2" chance="14.74" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46447" min="1" max="1" chance="13.14" /> <!-- Kain's Soul Crystal - Stage 4 -->
-				<item id="46462" min="1" max="1" chance="13.08" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
-				<item id="46448" min="1" max="1" chance="13.06" /> <!-- Kain's Soul Crystal - Stage 5 -->
-				<item id="46463" min="1" max="1" chance="12.91" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
-				<item id="36162" min="1" max="1" chance="9.976" /> <!-- Scroll of Blessing: (R99-grade) -->
-				<item id="46479" min="1" max="1" chance="5.012" /> <!-- Leona's Soul Crystal - Stage 6 -->
-				<item id="46509" min="1" max="1" chance="4.891" /> <!-- Lionel's Soul Crystal - Stage 6 -->
-				<item id="46494" min="1" max="1" chance="4.887" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
-				<item id="46449" min="1" max="1" chance="3.358" /> <!-- Kain's Soul Crystal - Stage 6 -->
-				<item id="39484" min="1" max="1" chance="3.341" /> <!-- Alchemic Tome: Life Stone -->
-				<item id="39483" min="1" max="1" chance="3.315" /> <!-- Alchemic Tome: Enchant Scroll -->
-				<item id="46464" min="1" max="1" chance="3.284" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
-				<item id="39485" min="1" max="1" chance="3.271" /> <!-- Alchemic Tome: Dye -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="29198" level="99" type="Monster" name="Tentacle">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -4695,8 +4937,8 @@
 			<attack physical="47220.2058789866" magical="8304.88513767892" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="1839.95121517957" magical="1066.69244923556" />
 			<attribute>
-				<defence fire="450" water="450" wind="400" earth="450" holy="450" dark="450" />
-				<attack type="EARTH" value="450" />
+				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
+				<attack type="EARTH" value="300" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -4741,8 +4983,8 @@
 			<attack physical="47220.2058789866" magical="8304.88513767892" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="1839.95121517957" magical="1066.69244923556" />
 			<attribute>
-				<defence fire="450" water="450" wind="400" earth="450" holy="450" dark="450" />
-				<attack type="EARTH" value="450" />
+				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
+				<attack type="EARTH" value="300" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>

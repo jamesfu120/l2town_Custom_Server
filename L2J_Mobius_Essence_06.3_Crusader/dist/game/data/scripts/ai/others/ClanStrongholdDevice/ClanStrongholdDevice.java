@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
+ * Handles the logic for the {@code ClanStrongholdDevice} interactive object.<br>
+ * This script manages player interactions and responses related to clan stronghold mechanics.
  * @author Index
  */
 public class ClanStrongholdDevice extends Script
@@ -69,6 +71,11 @@ public class ClanStrongholdDevice extends Script
 	private static final Map<Integer, Long> LAST_ATTACK = new ConcurrentHashMap<>(); // NPC object id key - Time value
 	private static final Map<Integer, Location> DEVICE_LOCATION = new ConcurrentHashMap<>();
 	
+	/**
+	 * Private constructor for the {@code ClanStrongholdDevice} class.<br>
+	 * This constructor initializes the script by registering various event IDs.<br>
+	 * It links specific actions like spawning, talking, and attacking to the device.
+	 */
 	private ClanStrongholdDevice()
 	{
 		addCreatureSeeId(CLAN_STRONGHOLD_DEVICE);
@@ -80,19 +87,28 @@ public class ClanStrongholdDevice extends Script
 		addKillId(NEARBY_MONSTER_IDS);
 	}
 	
+	/**
+	 * Handles specific events for the Clan Stronghold Device.<br>
+	 * This method processes logic for capturing and backing out of a stronghold.<br>
+	 * It updates NPC states based on the {@code Player} clan information.
+	 * @param event The name of the event to trigger, such as "capture" or "back".
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string representing the HTML file to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		if ((npc.getTemplate().getId() != CLAN_STRONGHOLD_DEVICE) || (player == null) || (event == null))
 		{
-			return super.onEvent(event, npc, player);
+			return null;
 		}
 		
 		if (event.equals("capture"))
 		{
 			if (npc.isAlikeDead())
 			{
-				return super.onEvent(event, npc, player);
+				return null;
 			}
 			
 			if (CURRENT_CLAN_ID.containsKey(npc.getScriptValue()))
@@ -106,10 +122,11 @@ public class ClanStrongholdDevice extends Script
 				return "34156-03.htm";
 			}
 			
-			CURRENT_CLAN_ID.put(player.getClanId(), npc.getObjectId());
-			npc.setScriptValue(player.getClanId());
+			final int clanId = player.getClanId();
+			CURRENT_CLAN_ID.put(clanId, npc.getObjectId());
+			npc.setScriptValue(clanId);
 			npc.setTitle(clan.getName());
-			npc.setClanId(player.getClanId());
+			npc.setClanId(clanId);
 			npc.setDisplayEffect(2);
 			npc.setInvul(false);
 			npc.broadcastInfo();
@@ -119,15 +136,23 @@ public class ClanStrongholdDevice extends Script
 		{
 			if (npc.isAlikeDead())
 			{
-				return super.onEvent(event, npc, player);
+				return null;
 			}
 			
 			return npc.getId() + (CURRENT_CLAN_ID.containsKey(npc.getScriptValue()) ? "-02" : "") + ".htm";
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Npc} is alive before returning a specific HTML file path.<br>
+	 * The returned string determines which dialogue screen to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -139,6 +164,13 @@ public class ClanStrongholdDevice extends Script
 		return npc.getId() + (CURRENT_CLAN_ID.containsKey(npc.getScriptValue()) ? "-01" : "") + ".htm";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the {@code Npc} is a {@code ClanStrongholdDevice}.<br>
+	 * If it matches, it sends a state packet to the {@code Creature}.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -148,6 +180,13 @@ public class ClanStrongholdDevice extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the state of the Clan Stronghold Device.<br>
+	 * It sets specific properties like invulnerability and immobilization.<br>
+	 * It also broadcasts a message to all players.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -170,6 +209,15 @@ public class ClanStrongholdDevice extends Script
 		DEVICE_LOCATION.put(npc.getObjectId(), npc.getLocation());
 	}
 	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * It triggers a specific dialogue if the attack occurs after a cooldown.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -180,6 +228,14 @@ public class ClanStrongholdDevice extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It triggers a special skill effect for the killer and their clan mates.<br>
+	 * The effect only activates if the killer belongs to the correct clan.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -187,8 +243,9 @@ public class ClanStrongholdDevice extends Script
 		{
 			npc.setClanId(0);
 			CURRENT_CLAN_ID.remove(npc.getScriptValue());
-			LAST_ATTACK.remove(npc.getObjectId());
-			DEVICE_LOCATION.remove(npc.getObjectId());
+			final int objectId = npc.getObjectId();
+			LAST_ATTACK.remove(objectId);
+			DEVICE_LOCATION.remove(objectId);
 			return;
 		}
 		
@@ -200,12 +257,13 @@ public class ClanStrongholdDevice extends Script
 		CLAN_STRONGHOLD_EFFECT.getSkill().activateSkill(npc, killer);
 		World.forEachVisibleObject(killer, Player.class, clanMate ->
 		{
-			if (clanMate.getClanId() != killer.getClanId())
+			final int clanId = killer.getClanId();
+			if (clanMate.getClanId() != clanId)
 			{
 				return;
 			}
 			
-			final Location deviceLocation = DEVICE_LOCATION.get(CURRENT_CLAN_ID.get(killer.getClanId()));
+			final Location deviceLocation = DEVICE_LOCATION.get(CURRENT_CLAN_ID.get(clanId));
 			if ((clanMate.calculateDistance2D(deviceLocation) < 900) && (Math.abs(clanMate.getZ() - deviceLocation.getZ()) < 200))
 			{
 				clanMate.doCast(CLAN_STRONGHOLD_EFFECT.getSkill());
@@ -213,6 +271,11 @@ public class ClanStrongholdDevice extends Script
 		});
 	}
 	
+	/**
+	 * This is the main entry point for the {@code ClanStrongholdDevice} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ClanStrongholdDevice();

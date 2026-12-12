@@ -23,15 +23,29 @@ package org.l2jmobius.gameserver.entity.actor.request;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles the request for a player to perform a random crafting action.<br>
+ * This class processes the logic required when an actor initiates a random craft.<br>
+ * It ensures that the {@code Player} can successfully trigger the crafting sequence.
  * @author Mobius
  */
 public class RandomCraftRequest extends AbstractRequest
 {
+	/**
+	 * Creates a new {@code RandomCraftRequest} for a specific player.<br>
+	 * This constructor initializes the request with the provided {@code Player} object.
+	 * @param player The {@code Player} who is initiating the craft request.
+	 */
 	public RandomCraftRequest(Player player)
 	{
 		super(player);
 	}
 	
+	/**
+	 * Checks if the request is currently being used by a specific object.<br>
+	 * This method always returns {@code false}.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if the object is using the request, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isUsing(int objectId)
 	{

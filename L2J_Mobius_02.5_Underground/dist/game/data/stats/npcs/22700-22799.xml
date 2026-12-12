@@ -83,6 +83,12 @@
 	<npc id="22702" level="82" type="Monster" name="Varangka's Destroyer">
 		<parameters>
 			<param name="DeBuffProb" value="2000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4158" level="9" />
 			<skill name="Skill02_ID" id="4160" level="9" />
 			<skill name="DeBuff" id="4046" level="9" />
@@ -656,6 +662,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" />
 			<skill name="Skill02_ID" id="5375" level="4" />
 			<skill name="Skill03_ID" id="4046" level="10" />
@@ -1309,6 +1321,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" />
 			<skill name="Skill02_ID" id="5375" level="4" />
 			<skill name="Skill03_ID" id="4046" level="10" />
@@ -1962,6 +1980,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" />
 			<skill name="Skill02_ID" id="5375" level="4" />
 			<skill name="Skill03_ID" id="4046" level="10" />
@@ -2824,6 +2848,8 @@
 			<skill name="Skill02_ID" id="6384" level="1" />
 			<skill name="SpecialSkill01_ID" id="6383" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2833,8 +2859,8 @@
 			<attack physical="38567.4680826441" magical="4233.58817505812" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="422.954879653278" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="56" />
@@ -2895,6 +2921,8 @@
 			<skill name="Skill02_ID" id="6385" level="1" />
 			<skill name="SpecialSkill01_ID" id="6381" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2904,8 +2932,8 @@
 			<attack physical="38567.4680826441" magical="4233.58817505812" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="422.954879653278" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="37.5" />
@@ -2963,6 +2991,8 @@
 			<skill name="Skill02_ID" id="6387" level="1" />
 			<skill name="SpecialSkill01_ID" id="6381" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="3" />
+			<param name="Skill02_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2972,8 +3002,8 @@
 			<attack physical="38567.2579218605" magical="4233.61468656774" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="422.851528231042" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="56" />
@@ -3031,6 +3061,8 @@
 			<skill name="Skill02_ID" id="6388" level="1" />
 			<skill name="SpecialSkill01_ID" id="6385" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3040,8 +3072,8 @@
 			<attack physical="38567.4680826441" magical="4233.61468656774" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="422.954879653278" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="88" />
@@ -3101,6 +3133,8 @@
 			<skill name="Skill02_ID" id="6384" level="1" />
 			<skill name="SpecialSkill01_ID" id="6383" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="15" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3110,8 +3144,8 @@
 			<attack physical="40440.5955794526" magical="4425.59326563293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="431.352932122518" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="56" />
@@ -3179,6 +3213,8 @@
 			<skill name="Skill02_ID" id="6385" level="1" />
 			<skill name="SpecialSkill01_ID" id="6381" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3188,8 +3224,8 @@
 			<attack physical="40440.5955794526" magical="4425.59326563293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="431.352932122518" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="37.5" />
@@ -3254,6 +3290,8 @@
 			<skill name="Skill02_ID" id="6387" level="1" />
 			<skill name="SpecialSkill01_ID" id="6381" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3263,8 +3301,8 @@
 			<attack physical="40440.5955794526" magical="4425.59960704167" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="431.274816254118" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="56" />
@@ -3328,6 +3366,8 @@
 			<skill name="Skill02_ID" id="6388" level="1" />
 			<skill name="SpecialSkill01_ID" id="6385" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="15" />
+			<param name="Skill02_Probability" value="15" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3337,8 +3377,8 @@
 			<attack physical="40440.5955794526" magical="4425.59326563293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="431.352932122518" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="88" />
@@ -3403,6 +3443,8 @@
 			<skill name="SpecialSkill01_ID" id="6411" level="1" />
 			<skill name="SpecialSkill02_ID" id="6412" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3412,8 +3454,8 @@
 			<attack physical="38567.4680826441" magical="4233.58817505812" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="422.954879653278" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="29" />
@@ -3475,6 +3517,8 @@
 			<skill name="Skill02_ID" id="6414" level="1" />
 			<skill name="SpecialSkill01_ID" id="6415" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3484,8 +3528,8 @@
 			<attack physical="38567.4680826441" magical="4233.58817505812" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="422.954879653278" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="42" />
@@ -3545,6 +3589,8 @@
 			<skill name="Skill02_ID" id="6417" level="1" />
 			<skill name="SpecialSkill01_ID" id="6418" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3554,8 +3600,8 @@
 			<attack physical="38567.2579218605" magical="8509.34021359361" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="338.281222584833" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="25" />
@@ -3619,6 +3665,8 @@
 			<skill name="SpecialSkill01_ID" id="6411" level="1" />
 			<skill name="SpecialSkill02_ID" id="6412" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3628,8 +3676,8 @@
 			<attack physical="40440.5955794526" magical="4425.59326563293" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="431.352932122518" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="29" />
@@ -3703,6 +3751,8 @@
 			<skill name="Skill02_ID" id="6414" level="1" />
 			<skill name="SpecialSkill01_ID" id="6415" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3712,8 +3762,8 @@
 			<attack physical="40440.5955794526" magical="4425.59960704167" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="431.274816254118" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="42" />
@@ -3782,6 +3832,8 @@
 			<skill name="Skill02_ID" id="6417" level="1" />
 			<skill name="SpecialSkill01_ID" id="6418" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3791,8 +3843,8 @@
 			<attack physical="40440.3641399473" magical="8912.29509299624" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="345.15930429429" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="25" />
@@ -3859,6 +3911,9 @@
 			<skill name="Skill03_ID" id="6395" level="1" />
 			<skill name="SpecialSkill01_ID" id="6392" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3868,8 +3923,8 @@
 			<attack physical="38567.4680826441" magical="8509.37998085804" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="338.596083894435" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="75" />
@@ -3931,6 +3986,9 @@
 			<skill name="Skill02_ID" id="6397" level="1" />
 			<skill name="Skill03_ID" id="6398" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3940,8 +3998,8 @@
 			<attack physical="38567.4680826441" magical="8509.37998085804" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="338.596083894435" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="24" />
@@ -3999,6 +4057,9 @@
 			<skill name="Skill02_ID" id="6400" level="1" />
 			<skill name="Skill03_ID" id="6401" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -4008,8 +4069,8 @@
 			<attack physical="38567.2579218605" magical="8509.34021359361" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="338.281222584833" magical="232.583472441803" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="94" />
@@ -4069,6 +4130,9 @@
 			<skill name="Skill03_ID" id="6395" level="1" />
 			<skill name="SpecialSkill01_ID" id="6392" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -4078,8 +4142,8 @@
 			<attack physical="40440.3641399473" magical="8912.29509299624" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="345.15930429429" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="75" />
@@ -4148,6 +4212,9 @@
 			<skill name="Skill02_ID" id="6397" level="1" />
 			<skill name="Skill03_ID" id="6398" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -4157,8 +4224,8 @@
 			<attack physical="40440.3656013466" magical="8912.29509299624" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="345.104333868379" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="24" />
@@ -4223,6 +4290,9 @@
 			<skill name="Skill02_ID" id="6400" level="1" />
 			<skill name="Skill03_ID" id="6401" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -4232,8 +4302,8 @@
 			<attack physical="40440.3641399473" magical="8912.29509299624" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="345.15930429429" magical="238.107784758369" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<speed>
 				<walk ground="94" />
@@ -4404,6 +4474,8 @@
 	<npc id="22768" level="82" type="Monster" name="Tanta Lizardman Scout">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Max" value="200" />
 			<skill name="Skill01_ID" id="6419" level="1" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -4478,6 +4550,8 @@
 	</npc>
 	<npc id="22769" level="83" type="Monster" name="Tanta Lizardman Warrior">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Max" value="200" />
 			<skill name="Skill01_ID" id="6420" level="1" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -4555,6 +4629,8 @@
 	</npc>
 	<npc id="22770" level="84" type="Monster" name="Tanta Lizardman Soldier">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Max" value="200" />
 			<skill name="Skill01_ID" id="6421" level="1" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -4643,6 +4719,8 @@
 	</npc>
 	<npc id="22771" level="84" type="Monster" name="Tanta Lizardman Berserker">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Max" value="200" />
 			<skill name="Skill01_ID" id="6422" level="1" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -4808,6 +4886,7 @@
 	<npc id="22773" level="83" type="Monster" name="Tanta Lizardman Magician">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6676" level="1" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -4899,6 +4978,8 @@
 	</npc>
 	<npc id="22774" level="84" type="Monster" name="Tanta Lizardman Summoner">
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6679" level="1" />
 			<skill name="Skill02_ID" id="6425" level="1" />
 		</parameters>
@@ -6373,6 +6454,9 @@
 	</npc>
 	<npc id="22791" level="83" type="Monster" name="Savior Solina">
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6307" level="1" />
 			<skill name="Skill02_ID" id="6308" level="1" />
 		</parameters>
@@ -6881,6 +6965,11 @@
 	<npc id="22798" level="84" type="Monster" name="Divinity Protector">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="100" />
+			<param name="Skill02_Probablity" value="100" />
+			<param name="Skill03_Probablity" value="100" />
+			<param name="Skill04_Probablity" value="10000" />
+			<param name="Skill05_Probablity" value="100" />
 			<skill name="Skill01_ID" id="6318" level="1" />
 			<skill name="Skill02_ID" id="6319" level="1" />
 			<skill name="Skill03_ID" id="6316" level="1" />
@@ -6957,6 +7046,8 @@
 	<npc id="22799" level="84" type="Monster" name="Divinity Fighter">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="100" />
+			<param name="Skill02_Probablity" value="100" />
 			<skill name="Skill01_ID" id="6328" level="1" />
 			<skill name="Skill02_ID" id="6329" level="1" />
 		</parameters>

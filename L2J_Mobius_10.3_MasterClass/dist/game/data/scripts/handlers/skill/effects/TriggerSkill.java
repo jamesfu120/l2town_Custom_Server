@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger Skill effect implementation.
+ * This class handles the execution of a skill effect that is triggered by another action.<br>
+ * It manages how specific skills are activated and applied within the game mechanics.
  * @author Mobius
  */
 public class TriggerSkill extends AbstractEffect
@@ -42,6 +43,12 @@ public class TriggerSkill extends AbstractEffect
 	private final TargetType _targetType;
 	private final boolean _adjustLevel;
 	
+	/**
+	 * Creates a new {@code TriggerSkill} effect.<br>
+	 * This constructor initializes the skill properties from a provided data set.<br>
+	 * It sets the skill ID, level, target type, and level adjustment flags.
+	 * @param params The {@code StatSet} containing all necessary configuration values.
+	 */
 	public TriggerSkill(StatSet params)
 	{
 		_skill = new SkillHolder(params.getInt("skillId"), params.getInt("skillLevel", 1));
@@ -49,12 +56,25 @@ public class TriggerSkill extends AbstractEffect
 		_adjustLevel = params.getBoolean("adjustLevel", false);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Triggers an instant skill effect between two creatures.<br>
+	 * This method validates the participants and executes the skill cast.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} data used to determine the effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

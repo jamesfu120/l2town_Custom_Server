@@ -2,10 +2,10 @@
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/teleporterData.xsd">
 	<npc id="30716"> <!-- Cecile -->
 		<teleport type="NORMAL">
-			<location name="Underground Shopping Area" x="84915" y="15969" z="-4289" feeCount="0" />
-			<location name="1st Floor Lobby" x="85399" y="16197" z="-3674" feeCount="0" />
-			<location name="3rd Floor Elven Wizard Guild" x="85399" y="16197" z="-2288" feeCount="0" />
-			<location name="4th Floor Dark Wizard Guild" x="85399" y="16197" z="-1771" feeCount="0" />
+			<location name="Underground Shopping Area" x="84856" y="15912" z="-4270" feeCount="0" />
+			<location name="1st Floor Lobby" x="85336" y="16137" z="-3640" feeCount="0" />
+			<location name="3rd Floor Elven Wizard Guild" x="85391" y="16228" z="-2270" feeCount="0" />
+			<location name="4th Floor Dark Wizard Guild" x="85391" y="16228" z="-1750" feeCount="0" />
 		</teleport>
 	</npc>
 </list>

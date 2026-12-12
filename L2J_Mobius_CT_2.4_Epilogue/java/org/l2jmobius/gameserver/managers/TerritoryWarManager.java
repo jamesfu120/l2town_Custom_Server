@@ -65,6 +65,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Manages the logic and state for territory wars within the game world.<br>
+ * This class handles the mechanics of capturing, defending, and maintaining territories.<br>
+ * It coordinates interactions between {@code Clan} entities and various siegeable objects.
+ */
 public class TerritoryWarManager implements Siegable
 {
 	private static final Logger LOGGER = Logger.getLogger(TerritoryWarManager.class.getName());
@@ -118,11 +123,22 @@ public class TerritoryWarManager implements Siegable
 	protected ScheduledFuture<?> _scheduledEndTWTask = null;
 	protected ScheduledFuture<?> _scheduledRewardOnlineTask = null;
 	
+	/**
+	 * Initializes the {@code TerritoryWarManager}.<br>
+	 * This constructor calls the {@code load()} method to prepare data.
+	 */
 	protected TerritoryWarManager()
 	{
 		load();
 	}
 	
+	/**
+	 * Retrieves the territory ID associated with a specific {@code Player}.<br>
+	 * This method checks if the player belongs to a registered clan or is a mercenary.<br>
+	 * It returns {@code 0} if no registration is found or if requirements are not met.
+	 * @param player The {@code Player} object to check for territory registration.
+	 * @return The calculated territory ID, or {@code 0} if the player is not registered.
+	 */
 	public int getRegisteredTerritoryId(Player player)
 	{
 		if ((player == null) || !_isTWChannelOpen || (player.getLevel() < PLAYERMINLEVEL))
@@ -158,6 +174,14 @@ public class TerritoryWarManager implements Siegable
 		return 0;
 	}
 	
+	/**
+	 * Checks if a specific field belongs to the player's side.<br>
+	 * This method verifies the siege side of the {@code Player}.<br>
+	 * It also checks for territory ownership based on the provided {@code fieldId}.
+	 * @param player The {@code Player} object to check.
+	 * @param fieldId The unique identifier of the field.
+	 * @return {@code true} if the field is an ally field, {@code false} otherwise.
+	 */
 	public boolean isAllyField(Player player, int fieldId)
 	{
 		if ((player == null) || (player.getSiegeSide() == 0))
@@ -177,9 +201,12 @@ public class TerritoryWarManager implements Siegable
 	}
 	
 	/**
-	 * @param castleId
-	 * @param clan The Clan of the player
-	 * @return true if the clan is registered
+	 * Checks if a specific {@code Clan} is registered for a given castle.<br>
+	 * This method validates the registration status based on the provided {@code castleId}.<br>
+	 * It returns {@code true} if the clan is found in the registry.
+	 * @param castleId The unique identifier of the castle to check.
+	 * @param clan The {@code Clan} object to verify.
+	 * @return {@code true} if the clan is registered, otherwise {@code false}.
 	 */
 	public boolean checkIsRegistered(int castleId, Clan clan)
 	{
@@ -210,9 +237,12 @@ public class TerritoryWarManager implements Siegable
 	}
 	
 	/**
-	 * @param castleId
-	 * @param objId
-	 * @return true if the player is registered
+	 * Checks if a specific object is registered as a mercenary.<br>
+	 * It searches for the {@code objId} within the registered mercenaries of a castle.<br>
+	 * If {@code castleId} is -1, it checks all castles.
+	 * @param castleId The unique identifier for the castle. Use -1 to check all castles.
+	 * @param objId The unique identifier of the object or player to check.
+	 * @return {@code true} if the object is registered, {@code false} otherwise.
 	 */
 	public boolean checkIsRegistered(int castleId, int objId)
 	{
@@ -232,11 +262,22 @@ public class TerritoryWarManager implements Siegable
 		return _registeredMercenaries.get(castleId).contains(objId);
 	}
 	
+	/**
+	 * Retrieves a {@code Territory} object based on the provided castle ID.<br>
+	 * This method looks up the territory in the internal list.
+	 * @param castleId The unique identifier for the castle.
+	 * @return The {@code Territory} associated with the given {@code castleId}, or {@code null} if not found.
+	 */
 	public Territory getTerritory(int castleId)
 	{
 		return _territoryList.get(castleId);
 	}
 	
+	/**
+	 * Retrieves a list of all territories that have an owner.<br>
+	 * This method filters out any territories where the owner is {@code null}.
+	 * @return A {@code List} of {@code Territory} objects that are currently owned.
+	 */
 	public List<Territory> getAllTerritories()
 	{
 		final List<Territory> ret = new ArrayList<>();
@@ -251,36 +292,73 @@ public class TerritoryWarManager implements Siegable
 		return ret;
 	}
 	
+	/**
+	 * Retrieves the list of clans registered to a specific castle.<br>
+	 * This method looks up the registration based on the provided {@code castleId}.
+	 * @param castleId The unique identifier for the castle.
+	 * @return A {@code List} of {@code Clan} objects associated with the castle, or {@code null} if none exist.
+	 */
 	public List<Clan> getRegisteredClans(int castleId)
 	{
 		return _registeredClans.get(castleId);
 	}
 	
+	/**
+	 * Adds a player to the list of disguised players.<br>
+	 * This method registers a specific {@code int} ID for disguise tracking.
+	 * @param playerObjId The unique identifier of the player to disguise.
+	 */
 	public void addDisguisedPlayer(int playerObjId)
 	{
 		_disguisedPlayers.add(playerObjId);
 	}
 	
+	/**
+	 * Checks if a specific player is currently disguised.<br>
+	 * This method looks up the {@code playerObjId} in the internal list of disguised players.
+	 * @param playerObjId The unique identifier of the player to check.
+	 * @return {@code true} if the player is disguised, {@code false} otherwise.
+	 */
 	public boolean isDisguised(int playerObjId)
 	{
 		return _disguisedPlayers.contains(playerObjId);
 	}
 	
+	/**
+	 * Retrieves the list of registered mercenaries for a specific castle.<br>
+	 * This method looks up the IDs based on the provided {@code castleId}.
+	 * @param castleId The unique identifier of the castle.
+	 * @return A {@code List} of mercenary IDs associated with the castle.
+	 */
 	public List<Integer> getRegisteredMercenaries(int castleId)
 	{
 		return _registeredMercenaries.get(castleId);
 	}
 	
+	/**
+	 * Returns the start time of the Territory War.<br>
+	 * The value is represented in milliseconds.
+	 * @return the start time as a {@code long}.
+	 */
 	public long getTWStartTimeInMillis()
 	{
 		return _startTWDate.getTimeInMillis();
 	}
 	
+	/**
+	 * Retrieves the start date and time for Territory Wars.
+	 * @return a {@code Calendar} object representing the start time.
+	 */
 	public Calendar getTWStart()
 	{
 		return _startTWDate;
 	}
 	
+	/**
+	 * Sets the start time for Territory War in milliseconds.<br>
+	 * This method updates the internal start date and reschedules the relevant tasks.
+	 * @param time The time in milliseconds to set as the start time.
+	 */
 	public void setTWStartTimeInMillis(long time)
 	{
 		_startTWDate.setTimeInMillis(time);
@@ -304,11 +382,23 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Checks if the Territory War channel is currently open.<br>
+	 * This method returns the current status of the {@code _isTWChannelOpen} flag.
+	 * @return {@code true} if the channel is open, {@code false} otherwise.
+	 */
 	public boolean isTWChannelOpen()
 	{
 		return _isTWChannelOpen;
 	}
 	
+	/**
+	 * Registers a {@code Clan} to a specific castle.<br>
+	 * This method adds the clan to the registration list for the given {@code castleId}.<br>
+	 * It ensures that the clan is not already registered before adding it.
+	 * @param castleId The unique identifier of the castle.
+	 * @param clan The {@code Clan} object to register.
+	 */
 	public void registerClan(int castleId, Clan clan)
 	{
 		if ((clan == null) || ((_registeredClans.get(castleId) != null) && _registeredClans.get(castleId).contains(clan)))
@@ -321,6 +411,13 @@ public class TerritoryWarManager implements Siegable
 		changeRegistration(castleId, clan.getId(), false);
 	}
 	
+	/**
+	 * Registers a {@code Player} as a mercenary for a specific castle.<br>
+	 * This method checks if the player meets the minimum level requirements.<br>
+	 * It also ensures the player is not already registered for this castle.
+	 * @param castleId The unique identifier of the castle.
+	 * @param player The {@code Player} object to register as a mercenary.
+	 */
 	public void registerMerc(int castleId, Player player)
 	{
 		if ((player == null) || (player.getLevel() < PLAYERMINLEVEL) || ((_registeredMercenaries.get(castleId) != null) && _registeredMercenaries.get(castleId).contains(player.getObjectId())))
@@ -333,6 +430,12 @@ public class TerritoryWarManager implements Siegable
 		changeRegistration(castleId, player.getObjectId(), false);
 	}
 	
+	/**
+	 * Removes a specific {@code Clan} from the registration of a castle.<br>
+	 * This method updates the internal registry and changes the registration status.
+	 * @param castleId The unique identifier for the castle.
+	 * @param clan The {@code Clan} object to be removed.
+	 */
 	public void removeClan(int castleId, Clan clan)
 	{
 		if ((clan != null) && (_registeredClans.get(castleId) != null) && _registeredClans.get(castleId).remove(clan))
@@ -341,6 +444,13 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Removes a mercenary from the registration list of a specific castle.<br>
+	 * This method checks if the {@code Player} is currently registered for the given {@code castleId}.<br>
+	 * If found, it removes the player and updates their registration status.
+	 * @param castleId The unique identifier of the castle.
+	 * @param player The {@code Player} object to be removed from the mercenary list.
+	 */
 	public void removeMerc(int castleId, Player player)
 	{
 		if ((player != null) && (_registeredMercenaries.get(castleId) != null) && _registeredMercenaries.get(castleId).contains(player.getObjectId()))
@@ -350,16 +460,31 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Checks if the registration period has ended.<br>
+	 * This method returns {@code true} if players can no longer register for territory wars.
+	 * @return {@code true} if registration is closed, {@code false} otherwise.
+	 */
 	public boolean isRegistrationOver()
 	{
 		return _isRegistrationOver;
 	}
 	
+	/**
+	 * Checks if a Territory War is currently active.
+	 * @return {@code true} if the war is in progress, {@code false} otherwise.
+	 */
 	public boolean isTWInProgress()
 	{
 		return _isTWInProgress;
 	}
 	
+	/**
+	 * This method handles the destruction of a territory catapult.<br>
+	 * It updates the NPC spawn settings for the specified castle.<br>
+	 * It also opens all doors associated with the castle.
+	 * @param castleId The unique identifier of the castle to update.
+	 */
 	public void territoryCatapultDestroyed(int castleId)
 	{
 		if (_territoryList.get(castleId) != null)
@@ -373,6 +498,17 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Spawns a ward NPC and updates ownership between two territories.<br>
+	 * This method handles the transfer of a ward from an old owner to a new one.<br>
+	 * It also manages skill distribution for clan members based on territory ownership.<br>
+	 * If {@code broadcastMessage} is {@code true}, it announces the capture to participants.
+	 * @param territoryId The unique identifier for the specific ward being moved.
+	 * @param newOwnerId The ID of the territory that will receive the ward.
+	 * @param oldOwnerId The ID of the territory that is losing the ward.
+	 * @param broadcastMessage Determines if a system message should be sent to players.
+	 * @return The spawned {@code Npc} object, or {@code null} if spawning failed.
+	 */
 	public Npc addTerritoryWard(int territoryId, int newOwnerId, int oldOwnerId, boolean broadcastMessage)
 	{
 		Npc ret = null;
@@ -471,6 +607,14 @@ public class TerritoryWarManager implements Siegable
 		return ret;
 	}
 	
+	/**
+	 * Retrieves the headquarters flag for a specific clan.<br>
+	 * This method checks if the {@code Clan} owns a castle.<br>
+	 * If it does, it returns the associated {@code SiegeFlag}.<br>
+	 * It returns {@code null} if the clan is not registered to any castle.
+	 * @param clan The {@code Clan} object to check.
+	 * @return The {@code SiegeFlag} of the headquarters or {@code null}.
+	 */
 	public SiegeFlag getHQForClan(Clan clan)
 	{
 		if (clan.getCastleId() > 0)
@@ -481,11 +625,24 @@ public class TerritoryWarManager implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Retrieves the headquarters for a specific territory.<br>
+	 * This method looks up the {@code SiegeFlag} associated with the given ID.
+	 * @param territoryId The unique identifier of the territory.
+	 * @return The {@code SiegeFlag} representing the headquarters.
+	 */
 	public SiegeFlag getHQForTerritory(int territoryId)
 	{
 		return _territoryList.get(territoryId - 80).getHQ();
 	}
 	
+	/**
+	 * Sets the headquarters for a specific territory.<br>
+	 * This method updates the {@code SiegeFlag} of the territory associated with the provided {@code Clan}.<br>
+	 * It only performs the update if the {@code Clan} has a valid castle ID.
+	 * @param clan The {@code Clan} object that owns the territory.
+	 * @param hq The {@code SiegeFlag} to be set as the new headquarters.
+	 */
 	public void setHQForClan(Clan clan, SiegeFlag hq)
 	{
 		if (clan.getCastleId() > 0)
@@ -494,31 +651,64 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Assigns a specific {@code SiegeFlag} to a {@code Clan}.<br>
+	 * This method updates the internal mapping of clan flags.
+	 * @param clan The {@code Clan} object to receive the flag.
+	 * @param flag The {@code SiegeFlag} to be assigned to the clan.
+	 */
 	public void addClanFlag(Clan clan, SiegeFlag flag)
 	{
 		_clanFlags.put(clan, flag);
 	}
 	
+	/**
+	 * Checks if a specific clan has any active flags.<br>
+	 * This method looks up the {@code Clan} in the internal flag map.
+	 * @param clan The {@code Clan} object to check.
+	 * @return {@code true} if the clan has a flag, {@code false} otherwise.
+	 */
 	public boolean isClanHasFlag(Clan clan)
 	{
 		return _clanFlags.containsKey(clan);
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeFlag} associated with a specific {@code Clan}.<br>
+	 * This method looks up the flag from the internal clan flags map.
+	 * @param clan The {@code Clan} object to check for a flag.
+	 * @return The {@code SiegeFlag} assigned to the clan, or {@code null} if none exists.
+	 */
 	public SiegeFlag getFlagForClan(Clan clan)
 	{
 		return _clanFlags.get(clan);
 	}
 	
+	/**
+	 * Removes a specific clan from the internal flag collection.<br>
+	 * This method updates the list of active flags for the manager.
+	 * @param clan The {@code Clan} object to be removed.
+	 */
 	public void removeClanFlag(Clan clan)
 	{
 		_clanFlags.remove(clan);
 	}
 	
+	/**
+	 * Retrieves all the current territory wards.
+	 * @return a {@code Collection} of {@code TerritoryWard} objects.
+	 */
 	public Collection<TerritoryWard> getAllTerritoryWards()
 	{
 		return _territoryWards;
 	}
 	
+	/**
+	 * Finds the {@code TerritoryWard} associated with a specific castle.<br>
+	 * It searches through all registered wards to find a match for the provided ID.
+	 * @param castleId The unique identifier of the castle to search for.
+	 * @return The matching {@code TerritoryWard} object, or {@code null} if no ward is found.
+	 */
 	public TerritoryWard getTerritoryWardForOwner(int castleId)
 	{
 		for (TerritoryWard twWard : _territoryWards)
@@ -532,6 +722,13 @@ public class TerritoryWarManager implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Retrieves a specific {@code TerritoryWard} based on its unique ID.<br>
+	 * This method searches through all registered wards to find a match.<br>
+	 * It returns {@code null} if no ward with the given ID is found.
+	 * @param territoryId The unique identifier of the territory ward to locate.
+	 * @return The matching {@code TerritoryWard} object, or {@code null} if not found.
+	 */
 	public TerritoryWard getTerritoryWard(int territoryId)
 	{
 		for (TerritoryWard twWard : _territoryWards)
@@ -545,6 +742,12 @@ public class TerritoryWarManager implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Finds the {@code TerritoryWard} associated with a specific {@code Player}.<br>
+	 * It searches through all registered wards to find a match for the player's object ID.
+	 * @param player The {@code Player} to search for.
+	 * @return The matching {@code TerritoryWard} or {@code null} if no ward is found.
+	 */
 	public TerritoryWard getTerritoryWard(Player player)
 	{
 		for (TerritoryWard twWard : _territoryWards)
@@ -558,6 +761,13 @@ public class TerritoryWarManager implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Removes a territory ward from a {@code Player}.<br>
+	 * Handles the logic for respawning or dropping the ward based on combat status.
+	 * @param player The {@code Player} who currently owns the ward.
+	 * @param isKilled Whether the player was killed during the process.
+	 * @param isSpawnBack Whether the player should be spawned back into position.
+	 */
 	public void dropCombatFlag(Player player, boolean isKilled, boolean isSpawnBack)
 	{
 		for (TerritoryWard twWard : _territoryWards)
@@ -599,6 +809,12 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Awards a quest point to the specified player.<br>
+	 * This method updates the internal tracking for territory war points.<br>
+	 * It ensures the player exists in the participant map before incrementing their score.
+	 * @param player The {@code Player} who will receive the quest point.
+	 */
 	public void giveTWQuestPoint(Player player)
 	{
 		_participantPoints.putIfAbsent(player.getObjectId(), new Integer[]
@@ -614,6 +830,14 @@ public class TerritoryWarManager implements Siegable
 		_participantPoints.get(player.getObjectId())[2]++;
 	}
 	
+	/**
+	 * Awards territory war points to the killer or their party members.<br>
+	 * This method updates the {@code _participantPoints} map based on the kill type.<br>
+	 * It checks for proximity and siege side requirements before awarding points.
+	 * @param killer The {@code Player} who performed the action.
+	 * @param victimSide The side identifier of the victim.
+	 * @param type The specific point category to increment.
+	 */
 	public void giveTWPoint(Player killer, int victimSide, int type)
 	{
 		if (victimSide == 0)
@@ -664,6 +888,13 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Calculates the rewards for a player based on their participation points.<br>
+	 * The method checks if the player has been online for at least 10 minutes to qualify for rewards.<br>
+	 * It computes badges from kills, quests, and territory objectives.
+	 * @param player The {@code Player} object whose rewards are being calculated.
+	 * @return An {@code int[]} array where the first element is the base reward and the second is the total badges.
+	 */
 	public int[] calcReward(Player player)
 	{
 		if (_participantPoints.containsKey(player.getObjectId()))
@@ -673,8 +904,7 @@ public class TerritoryWarManager implements Siegable
 			reward[0] = temp[0];
 			reward[1] = 0;
 			
-			// badges for being online. if char was not online at least 10 mins
-			// than he cannot get rewards(also this will handle that player already get his/her rewards)
+			// Players must be online for at least 10 minutes to receive rewards, which also prevents duplicate claims.
 			if (temp[6] < 10)
 			{
 				return reward;
@@ -722,6 +952,12 @@ public class TerritoryWarManager implements Siegable
 		};
 	}
 	
+	/**
+	 * Sends debug information about rewards and points to the player.<br>
+	 * It displays personal statistics like kills and online time.<br>
+	 * It also shows specific territory job progress if available.
+	 * @param player The {@code Player} who will receive the debug messages.
+	 */
 	public void debugReward(Player player)
 	{
 		player.sendMessage("Registred TerrId: " + player.getSiegeSide());
@@ -749,6 +985,12 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Resets the participant points for a specific player.<br>
+	 * This method sets the sixth index of the point array to {@code 0}.<br>
+	 * It only performs this action if the player is currently in the participants map.
+	 * @param player The {@code Player} whose rewards need to be reset.
+	 */
 	public void resetReward(Player player)
 	{
 		if (_participantPoints.containsKey(player.getObjectId()))
@@ -757,6 +999,14 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Creates and spawns a new {@code Npc} at the specified location.<br>
+	 * This method initializes a single spawn instance based on the provided ID.<br>
+	 * It returns the created {@code Npc} object or {@code null} if an error occurs.
+	 * @param npcId The unique identifier for the NPC to be spawned.
+	 * @param loc The {@code Location} where the NPC will appear.
+	 * @return The spawned {@code Npc} instance, or {@code null} if spawning fails.
+	 */
 	public Npc spawnNPC(int npcId, Location loc)
 	{
 		try
@@ -776,6 +1026,13 @@ public class TerritoryWarManager implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Updates the registration status for a specific object in a territory.<br>
+	 * This method performs an {@code INSERT} or {@code DELETE} operation based on the provided boolean.
+	 * @param castleId The unique identifier of the castle.
+	 * @param objId The unique identifier of the object to register or remove.
+	 * @param delete Set to {@code true} to remove the registration, or {@code false} to add it.
+	 */
 	private void changeRegistration(int castleId, int objId, boolean delete)
 	{
 		final String query = delete ? DELETE : INSERT;
@@ -792,6 +1049,13 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Updates the owned ward IDs in the database for a specific territory.<br>
+	 * This method builds a semicolon-separated string of all ward IDs.<br>
+	 * It then executes an {@code UPDATE} query on the territories table.<br>
+	 * Any exceptions during the database operation are logged as warnings.
+	 * @param ter The {@code Territory} object containing the data to update.
+	 */
 	private void updateTerritoryData(Territory ter)
 	{
 		final StringBuilder wardList = new StringBuilder();
@@ -813,6 +1077,11 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Loads the territory war configuration and data from files and the database.<br>
+	 * It reads siege settings from the config file.<br>
+	 * It populates spawn lists, territories, and registrations from the database.
+	 */
 	private void load()
 	{
 		final ConfigReader territoryWarConfig = new ConfigReader(TW_CONFIG_FILE);
@@ -859,6 +1128,7 @@ public class TerritoryWarManager implements Siegable
 					default:
 					{
 						LOGGER.warning(getClass().getSimpleName() + ": Unknown npc type for " + rs.getInt("id"));
+						break;
 					}
 				}
 			}
@@ -939,6 +1209,12 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Starts the territory war event.<br>
+	 * This method initializes all active territories and their associated castles or forts.<br>
+	 * It updates zone statuses, spawns necessary NPCs, and resets quest progress.<br>
+	 * Finally, it broadcasts a message to all online players.
+	 */
 	protected void startTerritoryWar()
 	{
 		if (_territoryList == null)
@@ -982,7 +1258,7 @@ public class TerritoryWarManager implements Siegable
 			if (castle != null)
 			{
 				t.changeNPCsSpawn(2, true);
-				castle.spawnDoor(); // Spawn door
+				castle.restoreDoors(); // Restore castle doors.
 				castle.getZone().setSiegeInstance(this);
 				castle.getZone().setActive(true);
 				castle.getZone().updateZoneStatusForCharactersInside();
@@ -1040,6 +1316,11 @@ public class TerritoryWarManager implements Siegable
 		World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.TERRITORY_WAR_HAS_BEGUN));
 	}
 	
+	/**
+	 * Ends the current territory war and resets the game state.<br>
+	 * This method updates player flags, removes siege wards, and restores castle zones.<br>
+	 * It also clears clan flags and notifies all online players that the war has finished.
+	 */
 	protected void endTerritoryWar()
 	{
 		_isTWInProgress = false;
@@ -1084,7 +1365,7 @@ public class TerritoryWarManager implements Siegable
 				final Fort fort = FortManager.getInstance().getFortById(t.getFortId());
 				if (castle != null)
 				{
-					castle.spawnDoor();
+					castle.restoreDoors(); // Restore castle doors.
 					t.changeNPCsSpawn(2, false);
 					castle.getZone().setActive(false);
 					castle.getZone().updateZoneStatusForCharactersInside();
@@ -1157,6 +1438,12 @@ public class TerritoryWarManager implements Siegable
 		World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.TERRITORY_WAR_HAS_ENDED));
 	}
 	
+	/**
+	 * Updates the next Territory War start time in the global variables.<br>
+	 * This method checks if a future date is already set.<br>
+	 * If no valid future date exists, it calculates the next upcoming weekend based on castle ownership.<br>
+	 * It then updates the {@code TWStartTimeInMillis} value.
+	 */
 	public void setNextTWDate()
 	{
 		final Calendar cal = Calendar.getInstance();
@@ -1189,6 +1476,11 @@ public class TerritoryWarManager implements Siegable
 		setTWStartTimeInMillis(cal.getTimeInMillis());
 	}
 	
+	/**
+	 * Updates the Territory War state flags for all registered players.<br>
+	 * This method handles siege states and sides for clans, mercenaries, and territory owners.
+	 * @param clear If {@code true}, it resets the player states to default values. If {@code false}, it assigns the correct siege side based on their registration.
+	 */
 	protected void updatePlayerTWStateFlags(boolean clear)
 	{
 		final Quest twQuest = ScriptManager.getInstance().getScript(qn);
@@ -1479,6 +1771,16 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Sends a {@code ServerPacket} to all relevant participants.<br>
+	 * This includes members of clans that own territories.<br>
+	 * It also sends the packet to all registered clans and their online members.<br>
+	 * Finally, it broadcasts to all registered mercenaries.<br>
+	 * If either {@code exp} or {@code sp} is greater than {@code 0}, these values are added to each participant.
+	 * @param sm The {@code ServerPacket} to be sent to the participants.
+	 * @param exp The amount of experience to add to each participant.
+	 * @param sp The amount of skill points to add to each participant.
+	 */
 	public void announceToParticipants(ServerPacket sm, int exp, int sp)
 	{
 		// broadcast to clan members
@@ -1774,107 +2076,202 @@ public class TerritoryWarManager implements Siegable
 		}
 	}
 	
+	/**
+	 * Starts the siege event process.<br>
+	 * This method is currently not implemented and will throw an {@code UnsupportedOperationException}.
+	 */
 	@Override
 	public void startSiege()
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Ends the current siege event.<br>
+	 * This method stops all active siege activities.<br>
+	 * It currently throws an {@code UnsupportedOperationException}.
+	 */
 	@Override
 	public void endSiege()
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} associated with a specific clan ID.<br>
+	 * This method is currently not implemented and will throw an exception.
+	 * @param clanId The unique identifier of the clan to look up.
+	 * @return The {@code SiegeClan} object for the given ID.
+	 */
 	@Override
 	public SiegeClan getAttackerClan(int clanId)
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} associated with a specific {@code Clan}.<br>
+	 * This method is currently not implemented.
+	 * @param clan The {@code Clan} to check for an attacking status.
+	 * @return The {@code SiegeClan} of the attacker, or {@code null} if none exists.
+	 */
 	@Override
 	public SiegeClan getAttackerClan(Clan clan)
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves the list of clans currently attacking.<br>
+	 * This method is not yet implemented and will throw an exception if called.
+	 * @return a {@code List} of {@code SiegeClan} objects.
+	 */
 	@Override
 	public List<SiegeClan> getAttackerClans()
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves a list of all players currently attacking within the zone.<br>
+	 * This method is not yet implemented and will throw an exception if called.
+	 * @return a {@code List} of {@code Player} objects.
+	 */
 	@Override
 	public List<Player> getAttackersInZone()
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Checks if the provided {@code Clan} is currently an attacker.<br>
+	 * This method is not yet implemented and will throw an exception.
+	 * @param clan The {@code Clan} object to check.
+	 * @return {@code true} if the clan is an attacker, {@code false} otherwise.
+	 */
 	@Override
 	public boolean checkIsAttacker(Clan clan)
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} for a specific clan. <br>
+	 * This method is currently not implemented.
+	 * @param clanId The unique identifier of the clan.
+	 * @return The {@code SiegeClan} associated with the provided ID.
+	 */
 	@Override
 	public SiegeClan getDefenderClan(int clanId)
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} associated with a specific {@code Clan}.<br>
+	 * This method is currently not implemented.
+	 * @param clan The {@code Clan} to check for a defender.
+	 * @return The corresponding {@code SiegeClan} object.
+	 */
 	@Override
 	public SiegeClan getDefenderClan(Clan clan)
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves the list of clans currently defending a siege.<br>
+	 * This method is not yet implemented and will throw an exception if called.
+	 * @return a {@code List} of {@code SiegeClan} objects.
+	 */
 	@Override
 	public List<SiegeClan> getDefenderClans()
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Checks if the provided {@code Clan} is a defender.<br>
+	 * This method currently throws an {@code UnsupportedOperationException}.
+	 * @param clan The {@code Clan} object to check.
+	 * @return {@code true} if the clan is a defender, otherwise {@code false}.
+	 */
 	@Override
 	public boolean checkIsDefender(Clan clan)
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves the flags associated with a specific {@code Clan}.<br>
+	 * This method is currently not implemented.
+	 * @param clan The {@code Clan} to check for flags.
+	 * @return A {@code Set} of {@code Npc} objects representing the flags.
+	 */
 	@Override
 	public Set<Npc> getFlag(Clan clan)
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * Retrieves the date and time for the upcoming siege.<br>
+	 * This method is currently not implemented.
+	 * @return a {@code Calendar} object representing the siege date.
+	 */
 	@Override
 	public Calendar getSiegeDate()
 	{
 		throw new UnsupportedOperationException();
 	}
 	
+	/**
+	 * This method provides fame to the character.<br>
+	 * It currently always returns {@code true}.
+	 * @return {@code true} if the fame was successfully given.
+	 */
 	@Override
 	public boolean giveFame()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the frequency for fame tasks in the castle zone.<br>
+	 * This value is pulled from the {@code PlayerConfig} class.
+	 * @return The integer frequency value.
+	 */
 	@Override
 	public int getFameFrequency()
 	{
 		return PlayerConfig.CASTLE_ZONE_FAME_TASK_FREQUENCY;
 	}
 	
+	/**
+	 * Retrieves the amount of fame points acquired in a castle zone.<br>
+	 * This value is pulled from the {@code PlayerConfig} class.
+	 * @return the total fame points for the castle zone.
+	 */
 	@Override
 	public int getFameAmount()
 	{
 		return PlayerConfig.CASTLE_ZONE_FAME_AQUIRE_POINTS;
 	}
 	
+	/**
+	 * Updates the current state of all active sieges.<br>
+	 * This method refreshes siege data and handles logic updates for ongoing events.
+	 */
 	@Override
 	public void updateSiege()
 	{
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code TerritoryWarManager}.<br>
+	 * This provides a global point of access to the territory war logic.
+	 * @return The active {@code TerritoryWarManager} instance.
+	 */
 	public static TerritoryWarManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

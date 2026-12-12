@@ -44,6 +44,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLo
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Manages the premium status and related features for players.<br>
+ * It handles the registration, verification, and expiration of premium accounts.<br>
+ * This class ensures that premium benefits are correctly applied to {@code Player} entities.
  * @author Mobius
  */
 public class PremiumManager
@@ -102,6 +105,10 @@ public class PremiumManager
 		stopExpireTask(event.getPlayer());
 	};
 	
+	/**
+	 * Initializes the {@code PremiumManager} with necessary event listeners.<br>
+	 * It registers listeners for both login and logout events.
+	 */
 	protected PremiumManager()
 	{
 		_listenerContainer.addListener(new ConsumerEventListener(_listenerContainer, EventType.ON_PLAYER_LOGIN, _playerLoginEvent, this));
@@ -109,8 +116,11 @@ public class PremiumManager
 	}
 	
 	/**
-	 * @param player
-	 * @param delay
+	 * Schedules a task to handle premium expiration for a specific player.<br>
+	 * This method uses the {@code ThreadPool} to run the task after a set delay.<br>
+	 * It stores the scheduled future in the internal task map.
+	 * @param player The {@code Player} object for whom the task is being scheduled.
+	 * @param delay The amount of time to wait before executing the task in milliseconds.
 	 */
 	private void startExpireTask(Player player, long delay)
 	{
@@ -118,7 +128,10 @@ public class PremiumManager
 	}
 	
 	/**
-	 * @param player
+	 * Stops the scheduled expiration task for a specific {@code Player}.<br>
+	 * This method removes the task from the internal tracking map.<br>
+	 * If the task exists, it is cancelled without interrupting it.
+	 * @param player The {@code Player} whose expiration task should be stopped.
 	 */
 	private void stopExpireTask(Player player)
 	{
@@ -129,6 +142,12 @@ public class PremiumManager
 		}
 	}
 	
+	/**
+	 * Fetches premium data from the database for a specific account.<br>
+	 * It updates the internal {@code _premiumData} map with the results.<br>
+	 * Any {@code SQLException} is logged as a warning.
+	 * @param accountName The name of the account to load.
+	 */
 	private void loadPremiumData(String accountName)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -149,11 +168,26 @@ public class PremiumManager
 		}
 	}
 	
+	/**
+	 * Retrieves the expiration timestamp for a specific account.<br>
+	 * It looks up the data using the provided {@code accountName}.<br>
+	 * If no premium data exists, it returns {@code 0L}.
+	 * @param accountName The name of the account to check.
+	 * @return The expiration time as a {@code long} value.
+	 */
 	public long getPremiumExpiration(String accountName)
 	{
 		return _premiumData.getOrDefault(accountName.toLowerCase(), 0L);
 	}
 	
+	/**
+	 * Adds premium time to a specific account.<br>
+	 * This method updates the database and the internal cache.<br>
+	 * It also refreshes the status for any online players.
+	 * @param accountName The name of the account to update.
+	 * @param timeValue The amount of time to add.
+	 * @param timeUnit The unit of measurement for the time value.
+	 */
 	public void addPremiumTime(String accountName, int timeValue, TimeUnit timeUnit)
 	{
 		final long addTime = timeUnit.toMillis(timeValue);
@@ -164,10 +198,11 @@ public class PremiumManager
 		final long newPremiumExpiration = oldPremiumExpiration + addTime;
 		
 		// UPDATE DATABASE
+		final String lowerAccountName = accountName.toLowerCase();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement stmt = con.prepareStatement(UPDATE_SQL))
 		{
-			stmt.setString(1, accountName.toLowerCase());
+			stmt.setString(1, lowerAccountName);
 			stmt.setLong(2, newPremiumExpiration);
 			stmt.execute();
 		}
@@ -177,7 +212,7 @@ public class PremiumManager
 		}
 		
 		// UPDATE CACHE
-		_premiumData.put(accountName.toLowerCase(), newPremiumExpiration);
+		_premiumData.put(lowerAccountName, newPremiumExpiration);
 		
 		// UPDATE PlAYER PREMIUMSTATUS
 		for (Player player : World.getPlayers())
@@ -195,6 +230,13 @@ public class PremiumManager
 		}
 	}
 	
+	/**
+	 * Removes the premium status from a specific account.<br>
+	 * This method updates both the database and the internal cache.<br>
+	 * It can also update the live status of an online player.
+	 * @param accountName The name of the account to modify.
+	 * @param checkOnline Set to {@code true} to update the status for currently logged-in players.
+	 */
 	public void removePremiumStatus(String accountName, boolean checkOnline)
 	{
 		if (checkOnline)
@@ -211,13 +253,14 @@ public class PremiumManager
 		}
 		
 		// UPDATE CACHE
-		_premiumData.remove(accountName.toLowerCase());
+		final String lowerAccountName = accountName.toLowerCase();
+		_premiumData.remove(lowerAccountName);
 		
 		// UPDATE DATABASE
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement stmt = con.prepareStatement(DELETE_SQL))
 		{
-			stmt.setString(1, accountName.toLowerCase());
+			stmt.setString(1, lowerAccountName);
 			stmt.execute();
 		}
 		catch (SQLException e)
@@ -226,6 +269,11 @@ public class PremiumManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code PremiumManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.
+	 * @return The single shared instance of {@code PremiumManager}.
+	 */
 	public static PremiumManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

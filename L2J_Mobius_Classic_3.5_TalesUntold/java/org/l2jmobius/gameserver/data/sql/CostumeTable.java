@@ -33,6 +33,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This class handles database operations for costumes.<br>
+ * It provides methods to manage costume data within the {@code sql} system.
  * @author JoeAlisson, GolbergSoft
  */
 public class CostumeTable
@@ -44,6 +46,14 @@ public class CostumeTable
 	private boolean _locked;
 	private boolean _isNew;
 	
+	/**
+	 * Creates a new {@code CostumeTable} instance for a specific player.<br>
+	 * This method initializes the table with the provided {@code costumeId}.<br>
+	 * It automatically sets the player ID and marks the entry as new.
+	 * @param costumeId The unique identifier of the costume.
+	 * @param player The {@code Player} object associated with this costume.
+	 * @return A new {@code CostumeTable} instance.
+	 */
 	public static CostumeTable of(int costumeId, Player player)
 	{
 		final CostumeTable data = new CostumeTable();
@@ -53,69 +63,135 @@ public class CostumeTable
 		return data;
 	}
 	
+	/**
+	 * Increases the {@code _amount} value by 1.<br>
+	 * This method also triggers an update to the database.
+	 */
 	public void increaseAmount()
 	{
 		_amount++;
 		update();
 	}
 	
+	/**
+	 * Updates the locked status of this costume.<br>
+	 * This method sets the {@code _locked} field to the provided value.<br>
+	 * It then calls the internal {@code update()} method to save changes.
+	 * @param lock The new lock state to apply.
+	 */
 	public void setLockedAndUpdate(boolean lock)
 	{
 		_locked = lock;
 		update();
 	}
 	
+	/**
+	 * Sets the locked status of this costume.<br>
+	 * This method updates the {@code _locked} field.
+	 * @param lock The new lock state to apply. Use {@code true} to lock and {@code false} to unlock.
+	 */
 	public void setLocked(boolean lock)
 	{
 		_locked = lock;
 	}
 	
+	/**
+	 * Checks if the costume is currently locked.<br>
+	 * This method returns the current status of the {@code _locked} field.
+	 * @return {@code true} if the costume is locked, {@code false} otherwise.
+	 */
 	public boolean isLocked()
 	{
 		return _locked;
 	}
 	
+	/**
+	 * Decreases the current quantity of a costume.<br>
+	 * This method updates the internal {@code _amount} field.<br>
+	 * It also triggers an update to the database.
+	 * @param amount The number to subtract from the total count.
+	 */
 	public void reduceCount(long amount)
 	{
 		_amount -= amount;
 		update();
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the player.<br>
+	 * This value is stored in the {@code _playerId} field.
+	 * @return The {@code int} ID of the player associated with this costume.
+	 */
 	public int getPlayerId()
 	{
 		return _playerId;
 	}
 	
+	/**
+	 * Sets the unique identifier for the player.<br>
+	 * This value is stored in the {@code _playerId} field.
+	 * @param playerId The unique ID of the player to associate with this costume.
+	 */
 	public void setPlayerId(int playerId)
 	{
 		_playerId = playerId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this costume.<br>
+	 * This value is used to identify the specific costume record.
+	 * @return The {@code int} id of the costume.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Sets the unique identifier for this costume.<br>
+	 * This updates the {@code _id} field of the {@code CostumeTable}.
+	 * @param id The new integer ID to assign.
+	 */
 	public void setId(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Retrieves the current amount of the costume.<br>
+	 * This value represents the total count stored in the {@code CostumeTable}.
+	 * @return The current amount as a {@code long}.
+	 */
 	public long getAmount()
 	{
 		return _amount;
 	}
 	
+	/**
+	 * Sets the total quantity of the costume.<br>
+	 * This updates the {@code _amount} field for this {@code CostumeTable}.
+	 * @param amount The new quantity to set.
+	 */
 	public void setAmount(long amount)
 	{
 		_amount = amount;
 	}
 	
+	/**
+	 * Updates the new status of the costume.<br>
+	 * This method sets the {@code _isNew} field to the provided value.
+	 * @param isNew The boolean value to set for the new status.
+	 */
 	public void setNew(boolean isNew)
 	{
 		_isNew = isNew;
 	}
 	
+	/**
+	 * Checks if the costume is marked as new.<br>
+	 * It then updates the {@code _isNew} status to {@code false}.
+	 * @return {@code true} if the costume was new before the change, otherwise {@code false}.
+	 */
 	public boolean checkIsNewAndChange()
 	{
 		final boolean ret = _isNew;
@@ -123,6 +199,11 @@ public class CostumeTable
 		return ret;
 	}
 	
+	/**
+	 * Updates the costume data in the database.<br>
+	 * It saves the current values of {@code _amount}, {@code _locked}, {@code _playerId}, and {@code _id}.<br>
+	 * Any {@code SQLException} is logged as a warning.
+	 */
 	private void update()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -140,6 +221,11 @@ public class CostumeTable
 		}
 	}
 	
+	/**
+	 * Loads the costume data from the database.<br>
+	 * It fetches the {@code amount} and {@code locked} status for a specific player.<br>
+	 * If an error occurs, it logs a warning to the logger.
+	 */
 	public void load()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -162,19 +248,27 @@ public class CostumeTable
 		}
 	}
 	
+	/**
+	 * Retrieves all costume records for a specific player from the database.<br>
+	 * It fetches data based on the {@code Player} object ID.<br>
+	 * If an error occurs, it logs a warning and returns an empty list.
+	 * @param player The {@code Player} whose costumes need to be loaded.
+	 * @return A {@code List} of {@code CostumeTable} objects associated with the player.
+	 */
 	public static List<CostumeTable> getCostumesForPlayer(Player player)
 	{
 		final List<CostumeTable> costumes = new ArrayList<>();
+		final int playerId = player.getObjectId();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("SELECT id, amount, locked FROM character_costumes WHERE player_id = ?"))
 		{
-			ps.setInt(1, player.getObjectId());
+			ps.setInt(1, playerId);
 			try (ResultSet rs = ps.executeQuery())
 			{
 				while (rs.next())
 				{
 					final CostumeTable data = new CostumeTable();
-					data._playerId = player.getObjectId();
+					data._playerId = playerId;
 					data._id = rs.getInt("id");
 					data._amount = rs.getLong("amount");
 					data._locked = rs.getBoolean("locked");

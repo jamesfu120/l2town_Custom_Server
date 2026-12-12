@@ -2025,7 +2025,7 @@
 	<item id="60893" name="Illusory Equipment Points - 10" type="EtcItem">
 		<!-- Double-click to obtain 10 illusory equipment points. <font color=ff6666>Note!</font>. Deleted after the illusory equipment season. -->
 		<set name="icon" val="BranchIcon.icon.g_ev_virtual_point_i00" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="is_tradable" val="false" />
@@ -2040,7 +2040,7 @@
 	<item id="60894" name="Illusory Equipment Points Coupon" type="EtcItem">
 		<!-- Double-click to increase max illusory equipment points by 100. <font color=ff6666>Note!</font>. Deleted after the illusory equipment season. -->
 		<set name="icon" val="icon.armor_trade_ticket_i01" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="is_tradable" val="false" />

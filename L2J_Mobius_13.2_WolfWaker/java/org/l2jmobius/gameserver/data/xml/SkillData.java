@@ -33,6 +33,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.StringTokenizer;
+import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -42,8 +43,10 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
 
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.commons.util.StringUtil;
@@ -60,7 +63,7 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillConditionScope;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * The {@code SkillData} class is responsible for parsing, loading, and managing skill data within the game server.
+ * Loads skill definitions from XML and builds {@code Skill} objects.
  * @author NosBit, Mobius
  */
 public class SkillData implements IXmlReader
@@ -68,6 +71,7 @@ public class SkillData implements IXmlReader
 	private static final Logger LOGGER = Logger.getLogger(SkillData.class.getName());
 	
 	private static final Pattern SUB_LEVEL_VALUES_PATTERN = Pattern.compile("subLevel\\d+Values");
+	private static final Pattern ROUTE_INDEX_PATTERN = Pattern.compile("subIndex\\s*-\\s*\\d");
 	
 	private final Map<Long, Skill> _skillsByHash = new ConcurrentHashMap<>();
 	private final Map<Integer, Integer> _maxSkillLevels = new ConcurrentHashMap<>();
@@ -122,17 +126,27 @@ public class SkillData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Creates the {@code SkillData} singleton and loads the skill data.
+	 */
 	protected SkillData()
 	{
 		load();
 	}
 	
+	/**
+	 * Indicates whether XML validation is enabled.
+	 * @return {@code false}; validation is always disabled.
+	 */
 	@Override
 	public boolean isValidating()
 	{
 		return false;
 	}
 	
+	/**
+	 * Clears existing data and parses the default and custom skill directories.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -148,6 +162,9 @@ public class SkillData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _skillsByHash.size() + " Skills.");
 	}
 	
+	/**
+	 * Reloads skill data and refreshes the {@code SkillTreeData} instance.
+	 */
 	public void reload()
 	{
 		load();
@@ -156,6 +173,11 @@ public class SkillData implements IXmlReader
 		SkillTreeData.getInstance().load();
 	}
 	
+	/**
+	 * Parses every skill in the document, resolving levels, sublevels, effects and conditions.
+	 * @param document The {@code Document} to parse.
+	 * @param file The source {@code File}.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -293,14 +315,18 @@ public class SkillData implements IXmlReader
 							});
 							
 							// Also handle standard level/sublevel ranges if provided.
-							if ((namedParamInfo.getFromLevel() != null) && (namedParamInfo.getToLevel() != null))
+							final Integer npFromLevel = namedParamInfo.getFromLevel();
+							final Integer npToLevel = namedParamInfo.getToLevel();
+							if ((npFromLevel != null) && (npToLevel != null))
 							{
-								for (int i = namedParamInfo.getFromLevel(); i <= namedParamInfo.getToLevel(); i++)
+								final Integer npFromSubLevel = namedParamInfo.getFromSubLevel();
+								final Integer npToSubLevel = namedParamInfo.getToSubLevel();
+								for (int i = npFromLevel; i <= npToLevel; i++)
 								{
-									if ((namedParamInfo.getFromSubLevel() != null) && (namedParamInfo.getToSubLevel() != null))
+									if ((npFromSubLevel != null) && (npToSubLevel != null))
 									{
 										// Standard level and sublevel ranges.
-										for (int j = namedParamInfo.getFromSubLevel(); j <= namedParamInfo.getToSubLevel(); j++)
+										for (int j = npFromSubLevel; j <= npToSubLevel; j++)
 										{
 											levels.computeIfAbsent(i, _ -> new HashSet<>()).add(j);
 										}
@@ -317,8 +343,9 @@ public class SkillData implements IXmlReader
 						levels.forEach((level, subLevels) -> subLevels.forEach(subLevel ->
 						{
 							final StatSet statSet = Optional.ofNullable(skillInfo.getOrDefault(level, Collections.emptyMap()).get(subLevel)).orElseGet(StatSet::new);
-							skillInfo.getOrDefault(level, Collections.emptyMap()).getOrDefault(-1, StatSet.EMPTY_STATSET).getSet().forEach(statSet.getSet()::putIfAbsent);
-							skillInfo.getOrDefault(-1, Collections.emptyMap()).getOrDefault(-1, StatSet.EMPTY_STATSET).getSet().forEach(statSet.getSet()::putIfAbsent);
+							final Map<String, Object> statSetMap = statSet.getSet();
+							skillInfo.getOrDefault(level, Collections.emptyMap()).getOrDefault(-1, StatSet.EMPTY_STATSET).getSet().forEach(statSetMap::putIfAbsent);
+							skillInfo.getOrDefault(-1, Collections.emptyMap()).getOrDefault(-1, StatSet.EMPTY_STATSET).getSet().forEach(statSetMap::putIfAbsent);
 							statSet.set(".level", level);
 							statSet.set(".subLevel", subLevel);
 							final Skill skill = new Skill(statSet);
@@ -379,10 +406,13 @@ public class SkillData implements IXmlReader
 							}));
 							
 							_skillsByHash.put(getSkillHashCode(skill), skill);
-							_maxSkillLevels.merge(skill.getId(), skill.getLevel(), Integer::max);
-							if ((skill.getSubLevel() % 1000) == 1)
+							final Integer skillIdLocal = skill.getId();
+							final Integer skillLevelLocal = skill.getLevel();
+							final int skillSubLevel = skill.getSubLevel();
+							_maxSkillLevels.merge(skillIdLocal, skillLevelLocal, Integer::max);
+							if ((skillSubLevel % 1000) == 1)
 							{
-								EnchantSkillGroupsData.getInstance().addRouteForSkill(skill.getId(), skill.getLevel(), skill.getSubLevel());
+								EnchantSkillGroupsData.getInstance().addRouteForSkill(skillIdLocal, skillLevelLocal, skillSubLevel);
 							}
 						}));
 					}
@@ -392,27 +422,26 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if a NamedParamInfo matches a specific level and sublevel.<br>
-	 * This checks the _info map directly to see if the level/sublevel combination exists.
-	 * @param namedParamInfo The parameter information to check
-	 * @param level The level to match
-	 * @param subLevel The sublevel to match
-	 * @return True if the level and sublevel match the ranges or exist in _info
+	 * Checks whether the level and sublevel match the parameter info by explicit entry or range.
+	 * @param namedParamInfo The {@code NamedParamInfo} to check.
+	 * @param level The current level.
+	 * @param subLevel The current sublevel.
+	 * @return {@code true} if matched, {@code false} otherwise.
 	 */
 	private boolean matchesLevelAndSubLevel(NamedParamInfo namedParamInfo, int level, int subLevel)
 	{
 		// First check if this exact level/sublevel combination exists in _info.
-		if (namedParamInfo.getInfo().containsKey(level))
+		final Map<Integer, Map<Integer, StatSet>> info = namedParamInfo.getInfo();
+		final Map<Integer, StatSet> subLevelMap = info.get(level);
+		if ((subLevelMap != null) && subLevelMap.containsKey(subLevel))
 		{
-			final Map<Integer, StatSet> subLevelMap = namedParamInfo.getInfo().get(level);
-			if (subLevelMap.containsKey(subLevel))
-			{
-				return true;
-			}
+			return true;
 		}
 		
 		// If not found in _info, check the range-based matching.
-		final boolean levelMatches = ((namedParamInfo.getFromLevel() == null) && (namedParamInfo.getToLevel() == null)) || ((namedParamInfo.getFromLevel() != null) && (namedParamInfo.getToLevel() != null) && (namedParamInfo.getFromLevel() <= level) && (namedParamInfo.getToLevel() >= level));
+		final Integer fromLevel = namedParamInfo.getFromLevel();
+		final Integer toLevel = namedParamInfo.getToLevel();
+		final boolean levelMatches = ((fromLevel == null) && (toLevel == null)) || ((fromLevel != null) && (toLevel != null) && (fromLevel <= level) && (toLevel >= level));
 		if (!levelMatches)
 		{
 			return false;
@@ -423,15 +452,136 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Iterates over a map of parameter info entries and applies a specified consumer action on each entry that matches the provided level and subLevel.
-	 * <p>
-	 * The method filters each {@link NamedParamInfo} entry based on level and subLevel ranges. If a match is found, it creates or retrieves a {@link StatSet} for the given levels, fills in parameter values, and applies the specified action.
-	 * </p>
-	 * @param paramInfo The map containing scope keys and corresponding lists of {@link NamedParamInfo}.
-	 * @param level The level to filter and process the named parameter information.
-	 * @param subLevel The sub-level to filter and process the named parameter information.
-	 * @param consumer The consumer action to apply on each matching parameter information and {@link StatSet}.
-	 * @param <T> The type of the scope keys used in the map.
+	 * Resolves a parameter value of a named entry without mutating its stored data.
+	 * @param namedParamInfo The {@code NamedParamInfo} to read.
+	 * @param level The current level.
+	 * @param subLevel The current sublevel.
+	 * @param key The parameter key to resolve.
+	 * @return The resolved value, {@code null} when the parameter is not present.
+	 */
+	private Object getNamedParamValue(NamedParamInfo namedParamInfo, int level, int subLevel, String key)
+	{
+		final Map<Integer, Map<Integer, StatSet>> info = namedParamInfo.getInfo();
+		final Map<Integer, StatSet> levelMap = info.getOrDefault(level, Collections.emptyMap());
+		final Map<String, Object> exactSet = levelMap.getOrDefault(subLevel, StatSet.EMPTY_STATSET).getSet();
+		if (exactSet.containsKey(key))
+		{
+			return exactSet.get(key);
+		}
+		
+		final Map<String, Object> levelDefaultSet = levelMap.getOrDefault(-1, StatSet.EMPTY_STATSET).getSet();
+		if (levelDefaultSet.containsKey(key))
+		{
+			return levelDefaultSet.get(key);
+		}
+		
+		final Map<String, Object> globalDefaultSet = info.getOrDefault(-1, Collections.emptyMap()).getOrDefault(-1, StatSet.EMPTY_STATSET).getSet();
+		if (globalDefaultSet.containsKey(key))
+		{
+			return globalDefaultSet.get(key);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Checks whether an enchanted entry replaces a generic entry of the same effect slot.
+	 * @param current The generic effect entry.
+	 * @param candidate The sublevel specific effect entry.
+	 * @param level The current level.
+	 * @param subLevel The current sublevel.
+	 * @return {@code true} if the candidate replaces the current entry, {@code false} otherwise.
+	 */
+	private boolean isMatchingEnchantedEffectReplacement(NamedParamInfo current, NamedParamInfo candidate, int level, int subLevel)
+	{
+		final String effectName = current.getName();
+		if (!effectName.equalsIgnoreCase(candidate.getName()))
+		{
+			return false;
+		}
+		
+		// Summon variants replace the base summon even when the enchanted NPC id changes.
+		if ("Summon".equalsIgnoreCase(effectName))
+		{
+			return true;
+		}
+		
+		// Cubic enchants replace the base cubic with the same cubic id and enhanced power.
+		if ("SummonCubic".equalsIgnoreCase(effectName))
+		{
+			final Object currentCubicId = getNamedParamValue(current, level, subLevel, "cubicId");
+			final Object candidateCubicId = getNamedParamValue(candidate, level, subLevel, "cubicId");
+			return (currentCubicId != null) && (candidateCubicId != null) && String.valueOf(currentCubicId).equals(String.valueOf(candidateCubicId));
+		}
+		
+		// StatModify enchants carry the final enchanted value, adding the base value on top doubles the bonus.
+		// Match by stat so unrelated StatModify entries of the same skill stay active.
+		if ("StatModify".equalsIgnoreCase(effectName))
+		{
+			final Object currentStat = getNamedParamValue(current, level, subLevel, "stat");
+			final Object candidateStat = getNamedParamValue(candidate, level, subLevel, "stat");
+			return (currentStat != null) && (candidateStat != null) && String.valueOf(currentStat).equalsIgnoreCase(String.valueOf(candidateStat));
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Checks whether a generic entry has a matching enchanted sublevel replacement.
+	 * @param namedParamInfos All named parameter entries of the current scope.
+	 * @param current The currently evaluated entry.
+	 * @param level The current level.
+	 * @param subLevel The current sublevel.
+	 * @return {@code true} if the generic entry must be skipped, {@code false} otherwise.
+	 */
+	private boolean hasMatchingEnchantedEffectOverride(List<NamedParamInfo> namedParamInfos, NamedParamInfo current, int level, int subLevel)
+	{
+		if (subLevel <= 0)
+		{
+			return false;
+		}
+		
+		// Only a generic entry is suppressed, a sublevel specific entry is already the replacement.
+		if ((current.getFromSubLevel() != null) || (current.getToSubLevel() != null))
+		{
+			return false;
+		}
+		
+		final String effectName = current.getName();
+		if (!"Summon".equalsIgnoreCase(effectName) && !"SummonCubic".equalsIgnoreCase(effectName) && !"StatModify".equalsIgnoreCase(effectName))
+		{
+			return false;
+		}
+		
+		for (NamedParamInfo candidate : namedParamInfos)
+		{
+			if (candidate == current)
+			{
+				continue;
+			}
+			
+			// The replacement must explicitly target one or more sublevels.
+			if ((candidate.getFromSubLevel() == null) && (candidate.getToSubLevel() == null))
+			{
+				continue;
+			}
+			
+			if (matchesLevelAndSubLevel(candidate, level, subLevel) && isMatchingEnchantedEffectReplacement(current, candidate, level, subLevel))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Applies the consumer to each parameter entry matching the level and sublevel, merging defaults.
+	 * @param <T> The scope key type.
+	 * @param paramInfo The map of scopes to {@code NamedParamInfo} lists.
+	 * @param level The current level.
+	 * @param subLevel The current sublevel.
+	 * @param consumer The {@code BiConsumer} processing the scope and resulting {@code StatSet}.
 	 */
 	private <T> void forEachNamedParamInfoParam(Map<T, List<NamedParamInfo>> paramInfo, int level, int subLevel, BiConsumer<T, StatSet> consumer)
 	{
@@ -440,9 +590,19 @@ public class SkillData implements IXmlReader
 			// Check if we have a match with level and sublevel ranges or table values.
 			if (matchesLevelAndSubLevel(namedParamInfo, level, subLevel))
 			{
-				final StatSet params = Optional.ofNullable(namedParamInfo.getInfo().getOrDefault(level, Collections.emptyMap()).get(subLevel)).orElseGet(StatSet::new);
-				namedParamInfo.getInfo().getOrDefault(level, Collections.emptyMap()).getOrDefault(-1, StatSet.EMPTY_STATSET).getSet().forEach(params.getSet()::putIfAbsent);
-				namedParamInfo.getInfo().getOrDefault(-1, Collections.emptyMap()).getOrDefault(-1, StatSet.EMPTY_STATSET).getSet().forEach(params.getSet()::putIfAbsent);
+				// An enchanted variant may declare a generic base entry plus a sublevel specific replacement.
+				// Applying both stacks the base value on top of the enchanted one.
+				if (hasMatchingEnchantedEffectOverride(namedParamInfos, namedParamInfo, level, subLevel))
+				{
+					return;
+				}
+				
+				final Map<Integer, Map<Integer, StatSet>> info = namedParamInfo.getInfo();
+				final Map<Integer, StatSet> levelMap = info.getOrDefault(level, Collections.emptyMap());
+				final StatSet params = Optional.ofNullable(levelMap.get(subLevel)).orElseGet(StatSet::new);
+				final Map<String, Object> paramsMap = params.getSet();
+				levelMap.getOrDefault(-1, StatSet.EMPTY_STATSET).getSet().forEach(paramsMap::putIfAbsent);
+				info.getOrDefault(-1, Collections.emptyMap()).getOrDefault(-1, StatSet.EMPTY_STATSET).getSet().forEach(paramsMap::putIfAbsent);
 				params.set(".name", namedParamInfo.getName());
 				consumer.accept(scope, params);
 			}
@@ -450,13 +610,10 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Parses a {@link NamedParamInfo} from a given XML node, setting up ranges and level mappings.
-	 * <p>
-	 * This method reads attribute data such as name, level, and sub-level ranges from the node to create a {@link NamedParamInfo}. Nested XML elements are also parsed into a structure of {@link StatSet} entries mapped by level and sub-level.
-	 * </p>
-	 * @param node The XML node representing the parameter information.
-	 * @param variableValues A map containing variable values for substitution.
-	 * @return A {@link NamedParamInfo} object containing parsed data.
+	 * Extracts named parameter info from a node, resolving level and sublevel ranges and value lists.
+	 * @param node The {@code Node} to parse.
+	 * @param variableValues The map of global variable values.
+	 * @return A new {@code NamedParamInfo}.
 	 */
 	private NamedParamInfo parseNamedParamInfo(Node node, Map<String, Map<Integer, Map<Integer, Object>>> variableValues)
 	{
@@ -489,19 +646,26 @@ public class SkillData implements IXmlReader
 			}
 		}
 		
+		// Value rows for levels outside the effect's own range are never read.
+		if ((fromLevel != null) && (toLevel != null))
+		{
+			warnValuesOutsideRange(node, name, fromLevel, toLevel);
+		}
+		
 		// Check for numbered subLevel*Values attributes.
 		Integer[] parsedSubLevelValues = null;
 		int subLevelCategory = 0;
 		for (int i = 0; i < attributes.getLength(); i++)
 		{
-			final String attrName = attributes.item(i).getNodeName();
+			final Node item = attributes.item(i);
+			final String attrName = item.getNodeName();
 			if (SUB_LEVEL_VALUES_PATTERN.matcher(attrName).matches())
 			{
 				// Extract category number.
 				subLevelCategory = extractCategoryNumber(attrName);
 				
 				// Found a numbered subLevel attribute, parse it.
-				final String subLevelValuesStr = attributes.item(i).getNodeValue();
+				final String subLevelValuesStr = item.getNodeValue();
 				if ((subLevelValuesStr != null) && !subLevelValuesStr.isEmpty())
 				{
 					final String[] subLevelValues = subLevelValuesStr.trim().split("\\s+");
@@ -555,14 +719,15 @@ public class SkillData implements IXmlReader
 			
 			// Validate we have enough values for the level range.
 			final int expectedCount = (endLevel - startLevel) + 1;
-			if (parsedLevelValues.size() != expectedCount)
+			final int currentParsedSize = parsedLevelValues.size();
+			if (currentParsedSize != expectedCount)
 			{
-				LOGGER.warning(getClass().getSimpleName() + ": levelValues count (" + parsedLevelValues.size() + ") does not match level range " + startLevel + "-" + endLevel + " (" + expectedCount + " expected)");
+				LOGGER.warning(getClass().getSimpleName() + ": levelValues count (" + currentParsedSize + ") does not match level range " + startLevel + "-" + endLevel + " (" + expectedCount + " expected)");
 				return new NamedParamInfo(name, fromLevel, toLevel, fromSubLevel, toSubLevel, info);
 			}
 			
 			// Map each value to its corresponding level.
-			for (int i = 0; i < parsedLevelValues.size(); i++)
+			for (int i = 0; i < currentParsedSize; i++)
 			{
 				final int actualLevel = startLevel + i;
 				final Integer value = parsedLevelValues.get(i);
@@ -636,13 +801,10 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Parses detailed information from a node into a level-subLevel mapping structure, applying variable values if defined.
-	 * <p>
-	 * The method interprets nested nodes as specific level and sub-level entries. Values can reference variables with "@" syntax, which are resolved using the provided variable values map.
-	 * </p>
-	 * @param node The XML node containing information entries.
-	 * @param variableValues A map containing variable values for substitution within the node's attributes.
-	 * @param info A map that organizes {@link StatSet} entries by levels and sub-levels.
+	 * Parses a node into the info map, handling table values and resolving variable references.
+	 * @param node The {@code Node} to parse.
+	 * @param variableValues The map of global variable definitions.
+	 * @param info The nested map where parsed {@code StatSet} data is stored.
 	 */
 	private void parseInfo(Node node, Map<String, Map<Integer, Map<Integer, Object>>> variableValues, Map<Integer, Map<Integer, StatSet>> info)
 	{
@@ -799,11 +961,9 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Extracts the category number from a numbered subLevel attribute name.<br>
-	 * For example, "subLevel1Values" would return 1, "subLevel2Values" would return 2, etc.<br>
-	 * Returns 0 if no valid category number is found.
-	 * @param tableName The subLevel attribute name
-	 * @return The category number, or 0 if parsing fails
+	 * Extracts the numeric category from a table name.
+	 * @param tableName The table name.
+	 * @return The category, or {@code 0} if extraction fails.
 	 */
 	private int extractCategoryNumber(String tableName)
 	{
@@ -825,17 +985,15 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Parses values from an XML node into a hierarchical map of levels and sub-levels, supporting variable substitution.
-	 * <p>
-	 * This method processes each nested "value" node to build a mapping of level and sub-level to specific values. It supports referencing base values and calculating new ones using variables such as "index" and "subIndex".
-	 * </p>
-	 * @param node The XML node containing value definitions.
-	 * @return A map with values organized by level and sub-level, potentially using variable substitutions.
+	 * Parses value nodes into a nested level/sublevel map.
+	 * @param node The {@code Node} to parse.
+	 * @return A nested {@code Map} of level and sublevel values.
 	 */
 	private Map<Integer, Map<Integer, Object>> parseValues(Node node)
 	{
 		Node n = node;
 		final Map<Integer, Map<Integer, Object>> values = new HashMap<>();
+		final Set<String> definedTwice = new TreeSet<>();
 		Object parsedValue = parseValue(n, true, false, Collections.emptyMap());
 		if (parsedValue != null)
 		{
@@ -855,7 +1013,10 @@ public class SkillData implements IXmlReader
 						if (parsedValue != null)
 						{
 							final Integer subLevel = parseInteger(attributes, "subLevel", -1);
-							values.computeIfAbsent(level, _ -> new HashMap<>()).put(subLevel, parsedValue);
+							if (values.computeIfAbsent(level, _ -> new HashMap<>()).put(subLevel, parsedValue) != null)
+							{
+								definedTwice.add(subLevel < 0 ? String.valueOf(level) : level + "." + subLevel);
+							}
 						}
 					}
 					else
@@ -864,6 +1025,8 @@ public class SkillData implements IXmlReader
 						final int toLevel = parseInteger(attributes, "toLevel");
 						final int fromSubLevel = parseInteger(attributes, "fromSubLevel", -1);
 						final int toSubLevel = parseInteger(attributes, "toSubLevel", -1);
+						// An expression written as "(subIndex - N)" counts from the start of its enchant route (subLevel 1001 is 1), any other from the start of its own band.
+						final boolean routeIndex = (fromSubLevel >= 1000) && ROUTE_INDEX_PATTERN.matcher(n.getTextContent()).find();
 						for (int i = fromLevel; i <= toLevel; i++)
 						{
 							for (int j = fromSubLevel; j <= toSubLevel; j++)
@@ -871,7 +1034,7 @@ public class SkillData implements IXmlReader
 								final Map<Integer, Object> subValues = values.computeIfAbsent(i, _ -> new HashMap<>());
 								final Map<String, Double> variables = new HashMap<>();
 								variables.put("index", (i - fromLevel) + 1d);
-								variables.put("subIndex", (j - fromSubLevel) + 1d);
+								variables.put("subIndex", routeIndex ? (double) (j % 1000) : ((j - fromSubLevel) + 1d));
 								final Object base = values.getOrDefault(i, Collections.emptyMap()).get(-1);
 								final String baseText = String.valueOf(base);
 								if ((base != null) && !(base instanceof StatSet) && (!baseText.equalsIgnoreCase("true") && !baseText.equalsIgnoreCase("false")))
@@ -880,9 +1043,9 @@ public class SkillData implements IXmlReader
 								}
 								
 								parsedValue = parseValue(n, false, false, variables);
-								if (parsedValue != null)
+								if ((parsedValue != null) && (subValues.put(j, parsedValue) != null))
 								{
-									subValues.put(j, parsedValue);
+									definedTwice.add(j < 0 ? String.valueOf(i) : i + "." + j);
 								}
 							}
 						}
@@ -891,19 +1054,72 @@ public class SkillData implements IXmlReader
 			}
 		}
 		
+		// The map keeps the last row written for a level, so a level defined twice depends on row order.
+		if (!definedTwice.isEmpty())
+		{
+			LOGGER.warning(getClass().getSimpleName() + ": Skill Id[" + skillIdOf(node) + "] " + node.getNodeName() + " defines level(s) " + definedTwice + " more than once, the last row is used.");
+		}
+		
 		return values;
 	}
 	
 	/**
-	 * Parses a single value or nested values from an XML node into a corresponding data structure.
-	 * <p>
-	 * This method examines the node's content and attributes to construct a {@link StatSet}, list, or basic text. If expressions are enclosed in "{}" within the value, they are evaluated with the given variables.
-	 * </p>
-	 * @param node The node containing the value or nested values.
-	 * @param blockValue If {@code true}, prevents further parsing of nested values within the node.
-	 * @param parseAttributes Whether to parse the node's attributes into the result.
-	 * @param variables A map of variables for evaluating expressions within the value.
-	 * @return An object representing the parsed value, which may be a {@link StatSet}, list, or plain text.
+	 * Warns when value rows inside a level ranged effect or condition name levels outside that range, rows that are never read.
+	 * @param node The effect or condition {@code Node}.
+	 * @param name The effect or condition name.
+	 * @param fromLevel The first level of the range.
+	 * @param toLevel The last level of the range.
+	 */
+	private void warnValuesOutsideRange(Node node, String name, int fromLevel, int toLevel)
+	{
+		final NodeList rows = ((Element) node).getElementsByTagName("value");
+		final Set<Integer> outside = new TreeSet<>();
+		for (int i = 0; i < rows.getLength(); i++)
+		{
+			final NamedNodeMap attributes = rows.item(i).getAttributes();
+			final Integer level = parseInteger(attributes, "level");
+			final int rowFrom = (level != null) ? level : parseInteger(attributes, "fromLevel", fromLevel);
+			final int rowTo = (level != null) ? level : parseInteger(attributes, "toLevel", toLevel);
+			for (int rowLevel = rowFrom; rowLevel <= rowTo; rowLevel++)
+			{
+				if ((rowLevel < fromLevel) || (rowLevel > toLevel))
+				{
+					outside.add(rowLevel);
+				}
+			}
+		}
+		
+		if (!outside.isEmpty())
+		{
+			LOGGER.warning(getClass().getSimpleName() + ": Skill Id[" + skillIdOf(node) + "] " + name + " levels " + fromLevel + "-" + toLevel + " has values for level(s) " + outside + " that are never read.");
+		}
+	}
+	
+	/**
+	 * Finds the id of the skill a node belongs to, for load warnings.
+	 * @param node The {@code Node} inside a skill.
+	 * @return The skill id, or {@code ?} when the node is outside a skill.
+	 */
+	private String skillIdOf(Node node)
+	{
+		for (Node parent = node; parent != null; parent = parent.getParentNode())
+		{
+			if ("skill".equals(parent.getNodeName()))
+			{
+				return parseString(parent.getAttributes(), "id");
+			}
+		}
+		
+		return "?";
+	}
+	
+	/**
+	 * Recursively parses a node into an object from its attributes, text and nested items.
+	 * @param node The {@code Node} to parse.
+	 * @param blockValue {@code true} to skip the value tag.
+	 * @param parseAttributes {@code true} to parse attributes.
+	 * @param variables The map of variable values.
+	 * @return The parsed object, which may be a {@code StatSet}, a {@code List} or a {@code String}.
 	 */
 	protected Object parseValue(Node node, boolean blockValue, boolean parseAttributes, Map<String, Double> variables)
 	{
@@ -920,7 +1136,7 @@ public class SkillData implements IXmlReader
 		for (n = n.getFirstChild(); n != null; n = n.getNextSibling())
 		{
 			final String nodeName = n.getNodeName();
-			switch (n.getNodeName())
+			switch (nodeName)
 			{
 				case "#text":
 				{
@@ -951,7 +1167,7 @@ public class SkillData implements IXmlReader
 					{
 						break;
 					}
-					// fallthrough
+					// Fallthrough.
 				}
 				default:
 				{
@@ -965,6 +1181,7 @@ public class SkillData implements IXmlReader
 						
 						statSet.set(nodeName, value);
 					}
+					break;
 				}
 			}
 		}
@@ -1007,13 +1224,10 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Parses the attributes of an XML node into a {@link StatSet} without any variable substitutions.
-	 * <p>
-	 * This method iterates through each attribute of the node, storing them in the specified {@link StatSet}. Each attribute name is prefixed with the specified string. This overload of the method does not support variable evaluation within attribute values.
-	 * </p>
-	 * @param attributes The attributes to parse.
-	 * @param prefix A prefix to add to each attribute name when storing in the {@link StatSet}.
-	 * @param statSet The {@link StatSet} where parsed attributes will be stored.
+	 * Parses node attributes into a {@code StatSet} using the prefix.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param prefix The attribute key prefix.
+	 * @param statSet The target {@code StatSet}.
 	 */
 	private void parseAttributes(NamedNodeMap attributes, String prefix, StatSet statSet)
 	{
@@ -1021,14 +1235,11 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Parses the attributes of an XML node into a {@link StatSet}, optionally using variable substitution.
-	 * <p>
-	 * This method iterates over the attributes of the node, creating entries in the StatSet for each one. If any attribute value is an expression enclosed in "{}", it is evaluated using the provided variables map.
-	 * </p>
-	 * @param attributes The attributes of the XML node.
-	 * @param prefix A prefix to prepend to each attribute name in the StatSet.
-	 * @param statSet The StatSet in which to store parsed attributes.
-	 * @param variables A map of variables for evaluating expressions within attribute values.
+	 * Parses node attributes into a {@code StatSet}, prefixing keys and resolving variables.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param prefix The attribute key prefix.
+	 * @param statSet The target {@code StatSet}.
+	 * @param variables The map of variable values.
 	 */
 	private void parseAttributes(NamedNodeMap attributes, String prefix, StatSet statSet, Map<String, Double> variables)
 	{
@@ -1040,14 +1251,10 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Parses a value string and evaluates it if it contains an expression in curly braces.
-	 * <p>
-	 * If the value string is enclosed in "{}", the inner expression is extracted, trimmed, and evaluated using the provided variables. Otherwise, the method returns the original value string.
-	 * </p>
-	 * @param value The value string to be parsed, which may contain an expression in curly braces.
-	 * @param variables A map of variables to be used in expression evaluation.
-	 * @return The evaluated expression result if in curly braces; otherwise, the original value string.
-	 * @throws IllegalArgumentException if the expression within curly braces is empty.
+	 * Parses a string value, evaluating it as an expression when wrapped in braces.
+	 * @param value The string value.
+	 * @param variables The map of variable values.
+	 * @return The parsed object, or the original string.
 	 */
 	private Object parseNodeValue(String value, Map<String, Double> variables)
 	{
@@ -1066,13 +1273,10 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Evaluates a mathematical expression given in infix notation using variables.
-	 * <p>
-	 * The method first converts the infix expression to postfix notation, then evaluates it to return the result.
-	 * </p>
-	 * @param expression The mathematical expression in infix notation.
-	 * @param variables A map of variable names and their values to be used in the expression.
-	 * @return The evaluated result of the expression.
+	 * Evaluates a mathematical expression by converting it to postfix.
+	 * @param expression The expression.
+	 * @param variables The map of variable values.
+	 * @return The result as a {@code double}.
 	 */
 	private double evaluateExpression(String expression, Map<String, Double> variables)
 	{
@@ -1081,14 +1285,10 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Converts an infix expression to postfix notation for easier evaluation.
-	 * <p>
-	 * This method uses the Shunting Yard algorithm to handle operator precedence and parentheses. Variable names are replaced by their corresponding values from the variables map.
-	 * </p>
-	 * @param expression The infix expression to convert.
-	 * @param variables A map of variable names and their values for substitution in the expression.
-	 * @return The expression in postfix notation as a space-separated string.
-	 * @throws IllegalArgumentException if there is an invalid syntax, such as an isolated minus sign.
+	 * Converts an infix expression to postfix, substituting variables.
+	 * @param expression The infix expression.
+	 * @param variables The map of variable values.
+	 * @return The postfix expression as a {@code String}.
 	 */
 	private String toPostfix(String expression, Map<String, Double> variables)
 	{
@@ -1166,13 +1366,9 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Evaluates a mathematical expression in postfix notation.
-	 * <p>
-	 * Operators are applied sequentially to operands using a stack. The final result is left on top of the stack if the postfix expression is valid.
-	 * </p>
-	 * @param postfix The postfix notation expression as a space-separated string.
-	 * @return The evaluated result of the postfix expression.
-	 * @throws IllegalStateException if there are insufficient operands for an operator or if the result is not a single value.
+	 * Evaluates a postfix expression.
+	 * @param postfix The postfix expression.
+	 * @return The result as a {@code double}.
 	 */
 	private double evaluatePostfix(String postfix)
 	{
@@ -1229,9 +1425,9 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if a given string is numeric, representing a valid double value.
-	 * @param token The string to check.
-	 * @return {@code true} if the string is numeric; {@code false} otherwise.
+	 * Checks whether the token parses as a number.
+	 * @param token The token.
+	 * @return {@code true} if numeric, {@code false} otherwise.
 	 */
 	private boolean isNumeric(String token)
 	{
@@ -1247,9 +1443,9 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if a given string is a mathematical operator.
-	 * @param token The string to check.
-	 * @return {@code true} if the string is one of "+", "-", "*", or "/"; {@code false} otherwise.
+	 * Checks whether the token is one of the {@code + - * /} operators.
+	 * @param token The token.
+	 * @return {@code true} if an operator, {@code false} otherwise.
 	 */
 	private boolean isOperator(String token)
 	{
@@ -1257,12 +1453,9 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Returns the precedence level of a mathematical operator.
-	 * <p>
-	 * Operators "*" and "/" have higher precedence (2) than "+" and "-" (1).
-	 * </p>
-	 * @param operator The operator whose precedence level is to be determined.
-	 * @return The precedence level of the operator, or -1 if it is not a recognized operator.
+	 * Retrieves the precedence of the operator.
+	 * @param operator The operator.
+	 * @return The precedence, or {@code -1} if unknown.
 	 */
 	private int precedence(String operator)
 	{
@@ -1286,9 +1479,9 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Generates a unique hash code for a skill based on its ID, level, and sub-level.
-	 * @param skill The {@link Skill} instance to be hashed.
-	 * @return A unique hash code combining skill ID, level, and sub-level.
+	 * Generates a hash code from the skill id, level and sublevel.
+	 * @param skill The {@code Skill}.
+	 * @return The hash code as a {@code long}.
 	 */
 	public static long getSkillHashCode(Skill skill)
 	{
@@ -1296,10 +1489,10 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Generates a unique hash code for a skill based on its ID and level, with sub-level defaulted to zero.
-	 * @param skillId The ID of the skill.
-	 * @param skillLevel The level of the skill.
-	 * @return A unique hash code combining skill ID and level.
+	 * Generates a hash code for the skill id and level, defaulting the sublevel to {@code 0}.
+	 * @param skillId The skill id.
+	 * @param skillLevel The skill level.
+	 * @return The hash code as a {@code long}.
 	 */
 	public static long getSkillHashCode(int skillId, int skillLevel)
 	{
@@ -1307,11 +1500,11 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Generates a unique hash code for a skill based on its ID, level, and sub-level.
-	 * @param skillId The ID of the skill.
-	 * @param skillLevel The level of the skill.
-	 * @param subSkillLevel The sub-level of the skill.
-	 * @return A unique hash code combining skill ID, level, and sub-level.
+	 * Generates a hash code from the skill id, level and sublevel.
+	 * @param skillId The skill id.
+	 * @param skillLevel The skill level.
+	 * @param subSkillLevel The skill sublevel.
+	 * @return The hash code as a {@code long}.
 	 */
 	public static long getSkillHashCode(int skillId, int skillLevel, int subSkillLevel)
 	{
@@ -1319,10 +1512,10 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a skill based on its ID and level, defaulting the sub-level to zero.
-	 * @param skillId The ID of the skill.
-	 * @param level The level of the skill.
-	 * @return The {@link Skill} object if found, or null if not found.
+	 * Retrieves the skill for the id and level, defaulting the sublevel to {@code 0}.
+	 * @param skillId The skill id.
+	 * @param level The skill level.
+	 * @return The matching {@code Skill}, or {@code null} if none.
 	 */
 	public Skill getSkill(int skillId, int level)
 	{
@@ -1330,14 +1523,23 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a skill based on its ID, level, and sub-level.
-	 * <p>
-	 * If the specified skill level is not found, and the requested level is greater than the maximum level for the skill ID, the method will return the highest available level. Logs a warning if the requested skill level exceeds the maximum available level or if no skill data is found.
-	 * </p>
-	 * @param skillId The ID of the skill.
-	 * @param level The level of the skill.
-	 * @param subLevel The sub-level of the skill.
-	 * @return The {@link Skill} object if found, or null if not found.
+	 * Retrieves the skill by id, level and sublevel, without any fallback or warning when there is no match.
+	 * @param skillId The skill id.
+	 * @param level The skill level.
+	 * @param subLevel The skill sublevel.
+	 * @return The matching {@code Skill}, or {@code null} if none.
+	 */
+	public Skill getSkillQuietly(int skillId, int level, int subLevel)
+	{
+		return _skillsByHash.get(getSkillHashCode(skillId, level, subLevel));
+	}
+	
+	/**
+	 * Retrieves the skill by id, level and sublevel, falling back to the max level when the level is too high.
+	 * @param skillId The skill id.
+	 * @param level The skill level.
+	 * @param subLevel The skill sublevel.
+	 * @return The matching {@code Skill}, or {@code null} if none.
 	 */
 	public Skill getSkill(int skillId, int level, int subLevel)
 	{
@@ -1362,9 +1564,9 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the maximum level available for a skill based on its ID.
-	 * @param skillId The ID of the skill.
-	 * @return The maximum level for the specified skill ID, or 0 if the skill ID is not found.
+	 * Retrieves the maximum level recorded for the skill.
+	 * @param skillId The skill id.
+	 * @return The maximum level, or {@code 0} if not found.
 	 */
 	public int getMaxLevel(int skillId)
 	{
@@ -1373,12 +1575,9 @@ public class SkillData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a list of siege-related skills based on certain conditions.
-	 * <p>
-	 * If {@code addNoble} is true, the list will include the Advanced Headquarters skill. If {@code hasCastle} is true, additional castle-specific skills such as Outpost Construction and Outpost Demolition are added.
-	 * </p>
-	 * @param addNoble Whether to include Advanced Headquarters skill.
-	 * @return A {@link List} of siege-related {@link Skill} objects.
+	 * Builds the list of siege skills, optionally including the advanced headquarters skill.
+	 * @param addNoble {@code true} to include the advanced headquarters skill.
+	 * @return A {@code List} of {@code Skill}.
 	 */
 	public List<Skill> getSiegeSkills(boolean addNoble)
 	{
@@ -1397,6 +1596,10 @@ public class SkillData implements IXmlReader
 		return result;
 	}
 	
+	/**
+	 * Retrieves the singleton {@code SkillData} instance.
+	 * @return The single {@code SkillData} instance.
+	 */
 	public static SkillData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

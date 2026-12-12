@@ -20,11 +20,16 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
+import java.util.Set;
+
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.data.xml.HennaData;
+import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.Henna;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -33,10 +38,16 @@ import org.l2jmobius.gameserver.network.serverpackets.HennaEquipList;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
+ * Handles the client request to equip a specific {@code Henna} item.<br>
+ * This packet triggers the logic for applying henna effects to the player.<br>
+ * It validates the request and sends back an {@code InventoryUpdate} or {@code ActionFailed} response.
  * @author Mobius
  */
 public class RequestHennaEquip extends ClientPacket
 {
+	// Symbol makers served by the SymbolMaker script.
+	private static final Set<Integer> SYMBOL_MAKERS = Set.of(31046, 31047, 31048, 31049, 31050, 31051, 31052, 31053);
+	
 	private int _symbolId;
 	
 	@Override
@@ -59,7 +70,14 @@ public class RequestHennaEquip extends ClientPacket
 			return;
 		}
 		
-		if (player.getHennaEmptySlots() == 0)
+		if (!isAtSymbolMaker(player))
+		{
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
+		final HennaList hennas = player.getHennaList();
+		if (hennas.getEmptySlots() == 0)
 		{
 			player.sendPacket(SystemMessageId.NO_SLOT_EXISTS_TO_DRAW_THE_SYMBOL);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -75,12 +93,15 @@ public class RequestHennaEquip extends ClientPacket
 		}
 		
 		final long _count = player.getInventory().getInventoryItemCount(henna.getDyeItemId(), -1);
-		if (henna.isAllowedClass(player.getPlayerClass()) && (_count >= henna.getWearCount()) && (player.getAdena() >= henna.getWearFee()) && player.addHenna(henna))
+		if (henna.isAllowedClass(player.getPlayerClass()) && (_count >= henna.getWearCount()) && (player.getAdena() >= henna.getWearFee()) && hennas.add(henna))
 		{
 			player.destroyItemByItemId(ItemProcessType.FEE, henna.getDyeItemId(), henna.getWearCount(), player, true);
+			
+			// Keep the item reference, paying the exact amount destroys the stack.
+			final Item adenaItem = player.getInventory().getAdenaInstance();
 			player.getInventory().reduceAdena(ItemProcessType.FEE, henna.getWearFee(), player, player.getLastFolkNPC());
 			final InventoryUpdate iu = new InventoryUpdate();
-			iu.addModifiedItem(player.getInventory().getAdenaInstance());
+			iu.addItem(adenaItem);
 			player.sendInventoryUpdate(iu);
 			player.sendPacket(new HennaEquipList(player));
 			player.sendPacket(SystemMessageId.THE_SYMBOL_HAS_BEEN_ADDED);
@@ -95,5 +116,21 @@ public class RequestHennaEquip extends ClientPacket
 			
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 		}
+	}
+	
+	/**
+	 * Checks that the player talks to a symbol maker in reach and is not in the Olympiad, so a crafted packet cannot draw or remove symbols anywhere.
+	 * @param player The {@code Player} sending the henna packet.
+	 * @return {@code true} if the henna request may be handled.
+	 */
+	static boolean isAtSymbolMaker(Player player)
+	{
+		if (player.isInOlympiadMode())
+		{
+			return false;
+		}
+		
+		final Npc npc = player.getLastFolkNPC();
+		return (npc != null) && SYMBOL_MAKERS.contains(npc.getId()) && (npc.canInteract(player) || player.isGM());
 	}
 }

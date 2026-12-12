@@ -36,8 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * A holder representing a craftable recipe based on the former RecipeList.<br>
- * It contains all the recipe data and methods required for crafting this recipe.
+ * This class represents a single entry within a {@code RecipeList}.<br>
+ * It stores the specific item and quantity required for a crafting recipe.
  * @author Nik
  */
 public class RecipeHolder
@@ -62,6 +62,15 @@ public class RecipeHolder
 	private final double _maxOfferingBonus;
 	private final long _maxOffering;
 	
+	/**
+	 * Creates a new {@code RecipeHolder} instance using the provided data.<br>
+	 * This constructor initializes all recipe properties including requirements and products.
+	 * @param set The {@code StatSet} containing the raw configuration values.
+	 * @param ingredients The list of required items to craft this recipe.
+	 * @param productGroup The group of possible items that can result from crafting.
+	 * @param npcFee The list of items required as a fee for NPC crafting.
+	 * @param statUse A map defining the stats and amounts needed to perform the craft.
+	 */
 	public RecipeHolder(StatSet set, List<ItemHolder> ingredients, List<ItemChanceHolder> productGroup, List<ItemHolder> npcFee, Map<StatusUpdateType, Double> statUse)
 	{
 		_id = set.getInt("id");
@@ -79,7 +88,8 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the recipe id, NOT the recipe's item id
+	 * Retrieves the unique identifier for this recipe.
+	 * @return The {@code int} ID of the recipe.
 	 */
 	public int getId()
 	{
@@ -87,7 +97,8 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the crafting level needed to use this RecipeList.
+	 * Retrieves the level required for this recipe.
+	 * @return The integer value of the recipe level.
 	 */
 	public int getLevel()
 	{
@@ -95,7 +106,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the recipe's item id.
+	 * Retrieves the unique identifier for the item.<br>
+	 * This value corresponds to the {@code _itemId} field.
+	 * @return The integer ID of the item.
 	 */
 	public int getItemId()
 	{
@@ -103,7 +116,8 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the name of the RecipeList.
+	 * Retrieves the display name of this recipe.
+	 * @return The {@code String} name of the recipe.
 	 */
 	public String getName()
 	{
@@ -111,7 +125,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the crafting success rate when using the RecipeList.
+	 * Retrieves the success rate for this recipe.<br>
+	 * The value is returned as a {@code double}.
+	 * @return The success rate of the recipe.
 	 */
 	public double getSuccessRate()
 	{
@@ -119,7 +135,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return {@code true} if this a Dwarven recipe or {@code false} if it is a Common recipe
+	 * Checks if the recipe is a Dwarven recipe.<br>
+	 * It returns {@code true} if it is not a common recipe.
+	 * @return {@code true} if this is a Dwarven recipe, {@code false} otherwise.
 	 */
 	public boolean isDwarvenRecipe()
 	{
@@ -127,7 +145,8 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return list of materials required to complete the recipe.
+	 * Retrieves the list of materials required for this recipe.
+	 * @return a {@code List} of {@code ItemHolder} objects.
 	 */
 	public List<ItemHolder> getMaterials()
 	{
@@ -135,7 +154,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the whole group of products from which one random item will result in being crafted.
+	 * Retrieves the list of possible products for this recipe.<br>
+	 * A single product from this group is selected randomly during crafting.
+	 * @return a {@code List} of {@code ItemChanceHolder} objects.
 	 */
 	public List<ItemChanceHolder> getProductGroup()
 	{
@@ -143,7 +164,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return list of items that NPCs take for crafting this recipe.
+	 * Retrieves the list of items required as a fee for this recipe.<br>
+	 * These items are typically consumed by an NPC during the crafting process.
+	 * @return A {@code List} of {@code ItemHolder} objects representing the fees.
 	 */
 	public List<ItemHolder> getNpcFee()
 	{
@@ -151,7 +174,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return the table containing all RecipeStatHolder of the statUse parameter of the RecipeList.
+	 * Retrieves the statistics required to perform this craft.<br>
+	 * The map contains {@code StatusUpdateType} keys and their corresponding double values.
+	 * @return A {@code Map<StatusUpdateType, Double>} of the required stats.
 	 */
 	public Map<StatusUpdateType, Double> getStatUse()
 	{
@@ -159,7 +184,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return Maximum bonus success rate when maximum offering is reached. Default is the rate needed to reach 100% success rate.
+	 * Retrieves the maximum offering bonus for this recipe.<br>
+	 * This value represents the highest possible bonus a player can receive.
+	 * @return The maximum offering bonus as a {@code double}.
 	 */
 	public double getMaxOfferingBonus()
 	{
@@ -167,7 +194,9 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @return Maximum amount of items' adena worth offering. {@code 0} if this recipe does not allow offering.
+	 * Retrieves the maximum offering value for this recipe.<br>
+	 * This value is used to determine limits during the crafting process.
+	 * @return The maximum offering as a {@code long}.
 	 */
 	public long getMaxOffering()
 	{
@@ -175,26 +204,37 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * Picks a random number then attempts to get a product from the group based on it.
-	 * @return {@code ItemChanceHolder} that is the randomly picked product from the group,<br>
-	 *         or {@code null} if the whole chance sum of the products in the group didn't manage to outnumber the random.
+	 * Selects a random product from the recipe group.<br>
+	 * This method uses a weighted random selection based on individual chances.<br>
+	 * It returns {@code null} if no product is selected.
+	 * @return The selected {@code ItemChanceHolder} or {@code null}.
 	 */
 	public ItemChanceHolder getRandomProduct()
 	{
 		double random = Rnd.get(100);
 		for (ItemChanceHolder product : _productGroup)
 		{
-			if (product.getChance() > random)
+			final double chance = product.getChance();
+			if (chance > random)
 			{
 				return product;
 			}
 			
-			random -= product.getChance();
+			random -= chance;
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Checks if the manufacturer has enough stats to perform the craft.<br>
+	 * It compares the required values against the current stats of the {@code manufacturer}.<br>
+	 * If a stat is missing, it may send a message to the {@code player} if {@code sendMessage} is {@code true}.
+	 * @param player The player who will receive any error messages.
+	 * @param manufacturer The player attempting to perform the craft.
+	 * @param sendMessage Whether to notify the player of missing stats.
+	 * @return {@code true} if all requirements are met, {@code false} otherwise.
+	 */
 	public boolean checkNecessaryStats(Player player, Player manufacturer, boolean sendMessage)
 	{
 		for (Entry<StatusUpdateType, Double> entry : _statUse.entrySet())
@@ -235,22 +275,26 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @param player the player's inventory to check.
-	 * @param sendMessage send system messages for item requirements if there is missing ingredient.
-	 * @return {@code true} if all necessary ingredients are met, {@code false} if there are missing ingredients.
+	 * Checks if the {@code Player} has enough materials to craft this recipe.<br>
+	 * If an ingredient is missing, it sends a message if {@code sendMessage} is {@code true}.
+	 * @param player The {@code Player} whose inventory will be checked.
+	 * @param sendMessage Whether to notify the player of missing items.
+	 * @return {@code true} if all ingredients are present, {@code false} otherwise.
 	 */
 	public boolean checkNecessaryIngredients(Player player, boolean sendMessage)
 	{
 		for (ItemHolder ingredient : _materials)
 		{
-			final long count = player.getInventory().getInventoryItemCount(ingredient.getId(), -1);
-			if (count < ingredient.getCount())
+			final int ingredientId = ingredient.getId();
+			final long ingredientCount = ingredient.getCount();
+			final long count = player.getInventory().getInventoryItemCount(ingredientId, -1);
+			if (count < ingredientCount)
 			{
 				if (sendMessage)
 				{
 					final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_NEED_S2_MORE_S1_S);
-					sm.addItemName(ingredient.getId());
-					sm.addLong(ingredient.getCount() - count);
+					sm.addItemName(ingredientId);
+					sm.addLong(ingredientCount - count);
 					player.sendPacket(sm);
 				}
 				
@@ -262,12 +306,15 @@ public class RecipeHolder
 	}
 	
 	/**
-	 * @param player the player requesting the craft.
-	 * @param manufacturer the player doing the craft (either the same player or manufacture shop).
-	 * @param success {@code true} to give the product item to the player, {@code false} otherwise.
-	 * @param craftingCritical {@code true} to give double of the product (if success), {@code false} otherwise.
-	 * @param sendMessage send system messages of the process.
-	 * @return {@code ItemHolder} of the randomly created product (even if it is failing craft), {@code null} if the item creation was not performed due to failed checks.
+	 * Executes the crafting process for a recipe.<br>
+	 * This method validates requirements and consumes resources from the players.<br>
+	 * It then awards the resulting item based on the success status.
+	 * @param player The player providing the materials.
+	 * @param manufacturer The player performing the craft.
+	 * @param success Whether the crafting attempt was successful.
+	 * @param craftingCritical Whether a critical success occurred to award extra items.
+	 * @param sendMessage Whether to send messages during the process.
+	 * @return The resulting {@code ItemHolder} or {@code null} if requirements are not met.
 	 */
 	public ItemHolder doCraft(Player player, Player manufacturer, boolean success, boolean craftingCritical, boolean sendMessage)
 	{

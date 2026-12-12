@@ -42,7 +42,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExBuySellList;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
 /**
- * RequestRefundItem client packet class.
+ * This class handles the client request to refund an item.<br>
+ * It is used when a player wants to return an item for a refund through a merchant or system.<br>
+ * The {@code RequestRefundItem} packet triggers the server-side logic to process this transaction.
  */
 public class RequestRefundItem extends ClientPacket
 {

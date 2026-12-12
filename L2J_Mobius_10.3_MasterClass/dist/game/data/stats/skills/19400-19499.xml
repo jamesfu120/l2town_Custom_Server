@@ -114,7 +114,8 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>696</effectPoint>
 		<isMagic>4</isMagic>
-		<mpConsume>70</mpConsume>
+		<mpConsume>56</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<effects>
 			<effect name="CallSkill">
 				<skillId>19403</skillId> <!-- Elemental Harmony -->
@@ -144,15 +145,25 @@
 			<value level="8">116</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">386</value>
-			<value level="2">396</value>
-			<value level="3">406</value>
-			<value level="4">415</value>
-			<value level="5">424</value>
-			<value level="6">434</value>
-			<value level="7">443</value>
-			<value level="8">453</value>
+			<value level="1">393</value>
+			<value level="2">404</value>
+			<value level="3">414</value>
+			<value level="4">425</value>
+			<value level="5">435</value>
+			<value level="6">445</value>
+			<value level="7">455</value>
+			<value level="8">465</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">90</value>
+			<value level="2">91</value>
+			<value level="3">93</value>
+			<value level="4">94</value>
+			<value level="5">95</value>
+			<value level="6">97</value>
+			<value level="7">99</value>
+			<value level="8">101</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -230,7 +241,7 @@
 		<!-- Level 3: M. Atk. +50%, P. Def. +50%, M. Skill Critical Rate +50%. -->
 		<icon>icon.skill11034</icon>
 		<operateType>T</operateType>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="MagicalAttack">
 				<amount>
@@ -264,7 +275,7 @@
 		<icon>icon.skill11065</icon>
 		<operateType>T</operateType>
 		<abnormalVisualEffect>MP_SHIELD</abnormalVisualEffect>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="DamageShield">
@@ -294,6 +305,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="MagicalDefence">
 				<amount>-50</amount>
@@ -343,7 +355,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>KNOCKDOWN</trait> <!-- Guessed -->
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>600</speed>
@@ -368,7 +380,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>HOLD</trait> <!-- Guessed -->
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockMove" />
 		</effects>
@@ -391,7 +403,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>SHOCK</trait> <!-- Guessed -->
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -423,7 +435,7 @@
 			<value level="8">107</value>
 			<value level="9">109</value>
 		</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -459,7 +471,7 @@
 			<value level="10">111</value>
 			<value level="11">116</value>
 		</magicLevel>
-		<trait>KNOCKBACK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>250</distance>
@@ -494,7 +506,7 @@
 			<value level="8">107</value>
 			<value level="9">109</value>
 		</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockMove" />
 		</effects>
@@ -527,7 +539,7 @@
 			<value level="10">111</value>
 			<value level="11">116</value>
 		</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -563,7 +575,7 @@
 			<value level="10">111</value>
 			<value level="11">116</value>
 		</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -599,7 +611,7 @@
 			<value level="10">111</value>
 			<value level="11">116</value>
 		</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -636,7 +648,7 @@
 			<value level="10">111</value>
 			<value level="11">116</value>
 		</magicLevel>
-		<trait>KNOCKBACK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -659,6 +671,7 @@
 		<affectScope>RANGE</affectScope>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1399,7 +1412,17 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">10</value>
+			<value level="5">10</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">0</value>
+			<value level="9">0</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1485,8 +1508,8 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>202</mpConsume>
-		<mpInitialConsume>50</mpInitialConsume>
+		<mpConsume>224</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 		<effects>
 			<effect name="ManaHealPercent">
@@ -1503,7 +1526,8 @@
 		<operateType>A1</operateType>
 		<effectPoint>696</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>252</mpConsume>
+		<mpConsume>224</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 	</skill>
 	<skill id="19430" toLevel="13" name="Resonant Halo">
 		<!-- Level 1: Increases P. Atk. by 300 and Atk. Spd. by 5% and allows casting Radiant Crash/ Resolving Bash over an area, which increases MP Consumption by 35%. Using the skill again cancels the effect. -->
@@ -2611,34 +2635,34 @@
 			<value level="13">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">440</value>
-			<value level="2">446</value>
-			<value level="3">490</value>
-			<value level="4">533</value>
-			<value level="5">576</value>
-			<value level="6">619</value>
-			<value level="7">662</value>
-			<value level="8">701</value>
-			<value level="9">739</value>
-			<value level="10">778</value>
-			<value level="11">816</value>
-			<value level="12">854</value>
-			<value level="13">893</value>
+			<value level="1">490</value>
+			<value level="2">496</value>
+			<value level="3">544</value>
+			<value level="4">592</value>
+			<value level="5">640</value>
+			<value level="6">688</value>
+			<value level="7">736</value>
+			<value level="8">784</value>
+			<value level="9">832</value>
+			<value level="10">880</value>
+			<value level="11">928</value>
+			<value level="12">976</value>
+			<value level="13">1024</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">110</value>
-			<value level="2">112</value>
-			<value level="3">122</value>
-			<value level="4">133</value>
-			<value level="5">144</value>
-			<value level="6">155</value>
-			<value level="7">166</value>
-			<value level="8">175</value>
-			<value level="9">185</value>
-			<value level="10">194</value>
-			<value level="11">204</value>
-			<value level="12">214</value>
-			<value level="13">223</value>
+			<value level="1">60</value>
+			<value level="2">62</value>
+			<value level="3">68</value>
+			<value level="4">74</value>
+			<value level="5">80</value>
+			<value level="6">86</value>
+			<value level="7">92</value>
+			<value level="8">92</value>
+			<value level="9">92</value>
+			<value level="10">92</value>
+			<value level="11">92</value>
+			<value level="12">92</value>
+			<value level="13">92</value>
 		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
@@ -2897,8 +2921,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>89</magicLevel>
-		<mpConsume>733</mpConsume>
-		<mpInitialConsume>183</mpInitialConsume>
+		<mpConsume>734</mpConsume>
+		<mpInitialConsume>182</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<conditions>
 			<condition name="OpNotAffectedBySkill">
@@ -3605,8 +3629,7 @@
 				<power>5</power>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 			<effect name="CallLearnedSkill">
 				<skillId>11517</skillId> <!-- Horn Melody -->

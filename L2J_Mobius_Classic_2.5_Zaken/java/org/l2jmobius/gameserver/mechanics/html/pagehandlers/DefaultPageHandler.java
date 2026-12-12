@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.mechanics.html.IHtmlStyle;
 import org.l2jmobius.gameserver.mechanics.html.IPageHandler;
 
 /**
- * Creates pager with links 1 2 3 | 9 10 | 998 | 999
+ * Handles the generation of pagination links for HTML content.<br>
+ * It creates a pager that displays specific page numbers, such as {@code 1 2 3 | 9 10 | 998 | 999}.
  * @author UnAfraid
  */
 public class DefaultPageHandler implements IPageHandler
@@ -29,16 +30,34 @@ public class DefaultPageHandler implements IPageHandler
 	public static final DefaultPageHandler INSTANCE = new DefaultPageHandler(2);
 	protected final int _pagesOffset;
 	
+	/**
+	 * Initializes a new instance of the {@code DefaultPageHandler}.<br>
+	 * Sets the starting offset for page navigation.
+	 * @param pagesOffset The number of pages to skip before showing links.
+	 */
 	public DefaultPageHandler(int pagesOffset)
 	{
 		_pagesOffset = pagesOffset;
 	}
 	
+	/**
+	 * This method generates HTML pagination links.<br>
+	 * It appends the formatted page numbers to a {@code StringBuilder}.<br>
+	 * The output includes the current page, nearby pages, and the first or last pages.
+	 * @param bypass The prefix string for the bypass command.
+	 * @param currentPage The index of the page currently being viewed.
+	 * @param pages The index of the last available page.
+	 * @param sb The {@code StringBuilder} where the HTML content will be added.
+	 * @param bypassFormatter The formatter used to create the bypass text.
+	 * @param style The style object used to apply CSS and separators.
+	 */
 	@Override
 	public void apply(String bypass, int currentPage, int pages, StringBuilder sb, IBypassFormatter bypassFormatter, IHtmlStyle style)
 	{
+		// The last page index is given, while the loops below work with the page count.
+		final int pageCount = pages + 1;
 		final int pagerStart = Math.max(currentPage - _pagesOffset, 0);
-		final int pagerFinish = Math.min(currentPage + _pagesOffset + 1, pages);
+		final int pagerFinish = Math.min(currentPage + _pagesOffset + 1, pageCount);
 		
 		// Show the initial pages in case we are in the middle or at the end.
 		if (pagerStart > _pagesOffset)
@@ -59,12 +78,12 @@ public class DefaultPageHandler implements IPageHandler
 		}
 		
 		// Show the last pages.
-		if (pages > pagerFinish)
+		if (pageCount > pagerFinish)
 		{
 			// Separator
 			sb.append(style.applySeparator());
 			
-			for (int i = pages - _pagesOffset; i < pages; i++)
+			for (int i = pageCount - _pagesOffset; i < pageCount; i++)
 			{
 				sb.append(style.applyBypass(bypassFormatter.formatBypass(bypass, i), String.valueOf(i + 1), currentPage == i));
 			}

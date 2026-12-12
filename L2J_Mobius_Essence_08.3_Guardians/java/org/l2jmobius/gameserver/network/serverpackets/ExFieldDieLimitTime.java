@@ -25,12 +25,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * Shows the client countdown before a dead player is disconnected.<br>
+ * A value of 0 closes the countdown.
  * @author Notorion
  */
 public class ExFieldDieLimitTime extends ServerPacket
 {
 	private final int _seconds;
 	
+	/**
+	 * Creates the countdown with the remaining time.
+	 * @param seconds The remaining seconds, or 0 to close the countdown.
+	 */
 	public ExFieldDieLimitTime(int seconds)
 	{
 		_seconds = seconds;

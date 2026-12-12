@@ -90,6 +90,11 @@ public class Q10538_GiantsEvolution extends Quest
 			}
 			case "34218-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

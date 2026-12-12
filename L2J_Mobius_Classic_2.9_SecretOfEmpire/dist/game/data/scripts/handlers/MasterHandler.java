@@ -145,6 +145,7 @@ import handlers.chat.commands.admin.AdminAdmin;
 import handlers.chat.commands.admin.AdminAnnouncements;
 import handlers.chat.commands.admin.AdminAugment;
 import handlers.chat.commands.admin.AdminBuffs;
+import handlers.chat.commands.admin.AdminCalendar;
 import handlers.chat.commands.admin.AdminCamera;
 import handlers.chat.commands.admin.AdminCastle;
 import handlers.chat.commands.admin.AdminChangeAccessLevel;
@@ -167,6 +168,7 @@ import handlers.chat.commands.admin.AdminFakePlayers;
 import handlers.chat.commands.admin.AdminFence;
 import handlers.chat.commands.admin.AdminFightCalculator;
 import handlers.chat.commands.admin.AdminFortSiege;
+import handlers.chat.commands.admin.AdminFreeCam;
 import handlers.chat.commands.admin.AdminGeodata;
 import handlers.chat.commands.admin.AdminGm;
 import handlers.chat.commands.admin.AdminGmChat;
@@ -180,6 +182,7 @@ import handlers.chat.commands.admin.AdminHtml;
 import handlers.chat.commands.admin.AdminHwid;
 import handlers.chat.commands.admin.AdminInstance;
 import handlers.chat.commands.admin.AdminInstanceZone;
+import handlers.chat.commands.admin.AdminInventory;
 import handlers.chat.commands.admin.AdminInvul;
 import handlers.chat.commands.admin.AdminKick;
 import handlers.chat.commands.admin.AdminKill;
@@ -323,6 +326,7 @@ import handlers.skill.targets.affectscope.Fan;
 import handlers.skill.targets.affectscope.FanPB;
 import handlers.skill.targets.affectscope.Party;
 import handlers.skill.targets.affectscope.PartyPledge;
+import handlers.skill.targets.affectscope.PartyPledgeAlly;
 import handlers.skill.targets.affectscope.Pledge;
 import handlers.skill.targets.affectscope.PointBlank;
 import handlers.skill.targets.affectscope.Range;
@@ -336,7 +340,9 @@ import handlers.skill.targets.affectscope.SummonExceptMaster;
 import handlers.skill.targets.affectscope.ValakasScope;
 
 /**
- * Master handler.
+ * This class serves as the master handler for managing various game actions and commands.<br>
+ * It coordinates the registration and execution of multiple {@code IHandler} implementations.<br>
+ * Use this class to access core logic for user interactions, chat systems, and administrative commands.
  * @author UnAfraid, Mobius
  */
 public class MasterHandler
@@ -391,6 +397,7 @@ public class MasterHandler
 			AdminAnnouncements.class,
 			AdminAugment.class,
 			AdminBuffs.class,
+			AdminCalendar.class,
 			AdminCamera.class,
 			AdminChangeAccessLevel.class,
 			AdminClan.class,
@@ -413,6 +420,7 @@ public class MasterHandler
 			AdminFence.class,
 			AdminFightCalculator.class,
 			AdminFortSiege.class,
+			AdminFreeCam.class,
 			AdminGeodata.class,
 			AdminGm.class,
 			AdminGmChat.class,
@@ -426,6 +434,7 @@ public class MasterHandler
 			AdminHwid.class,
 			AdminInstance.class,
 			AdminInstanceZone.class,
+			AdminInventory.class,
 			AdminInvul.class,
 			AdminKick.class,
 			AdminKill.class,
@@ -649,6 +658,7 @@ public class MasterHandler
 			FanPB.class,
 			Party.class,
 			PartyPledge.class,
+			PartyPledgeAlly.class,
 			Pledge.class,
 			PointBlank.class,
 			Range.class,
@@ -688,6 +698,12 @@ public class MasterHandler
 		}
 	};
 	
+	/**
+	 * This is the main entry point for loading game handlers.<br>
+	 * It initializes all required {@code IHandler} instances and registers them.<br>
+	 * The method logs the progress of the loading process to the console.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		LOGGER.info("Loading Handlers...");

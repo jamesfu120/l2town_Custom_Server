@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to initiate the fishing action.<br>
+ * It informs the player that they have successfully started fishing.
  * @author -Wooden-
  */
 public class ExFishingStart extends ServerPacket
@@ -33,6 +35,16 @@ public class ExFishingStart extends ServerPacket
 	private final int _fishType;
 	private final boolean _isNightLure;
 	
+	/**
+	 * This constructor initializes a new {@code ExFishingStart} packet.<br>
+	 * It sets the data for a fishing action started by a creature.
+	 * @param creature The {@code Creature} who is performing the action.
+	 * @param fishType The unique identifier for the type of fish caught.
+	 * @param x The X coordinate of the fishing location.
+	 * @param y The Y coordinate of the fishing location.
+	 * @param z The Z coordinate of the fishing location.
+	 * @param isNightLure A boolean indicating if a night lure was used.
+	 */
 	public ExFishingStart(Creature creature, int fishType, int x, int y, int z, boolean isNightLure)
 	{
 		_creature = creature;

@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.ElementalSpiritType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the stat modifications for an {@code ElementalSpirit} attack.<br>
+ * This class applies specific bonuses to a character based on their spirit type.
  * @author JoeAlisson
  */
 public class ElementalSpiritAttack extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code ElementalSpiritAttack} effect.<br>
+	 * This constructor initializes the attack stats based on the provided parameters.<br>
+	 * It retrieves the specific attack type from the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public ElementalSpiritAttack(StatSet params)
 	{
 		super(params, params.getEnum("type", ElementalSpiritType.class).getAttackStat());

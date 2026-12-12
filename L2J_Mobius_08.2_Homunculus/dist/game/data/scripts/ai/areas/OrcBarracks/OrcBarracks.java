@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Orc Barracks AI
+ * This class defines the artificial intelligence behavior for the {@code OrcBarracks} area.<br>
+ * It handles specific logic and interactions for NPCs within this zone.
  * @author malyelfik
  */
 public class OrcBarracks extends Script
@@ -50,6 +51,11 @@ public class OrcBarracks extends Script
 	private static final int MINION_COUNT = 2;
 	private static final int SPAWN_RATE = 80;
 	
+	/**
+	 * Initializes the {@code OrcBarracks} script.<br>
+	 * This constructor registers the required spawn and kill IDs.<br>
+	 * It sets up the behavior for various orc mobs.
+	 */
 	public OrcBarracks()
 	{
 		addSpawnId(TUREK_ORC_FOOTMAN);
@@ -57,6 +63,12 @@ public class OrcBarracks extends Script
 		addKillId(MOBS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC has minions enabled in its parameters.<br>
+	 * If true, it spawns a specific number of hounds as minions.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -70,6 +82,13 @@ public class OrcBarracks extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It checks if the killer is a specific race and handles special spawn logic.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -81,6 +100,11 @@ public class OrcBarracks extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code OrcBarracks} script.<br>
+	 * It initializes a new instance of the {@code OrcBarracks} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new OrcBarracks();

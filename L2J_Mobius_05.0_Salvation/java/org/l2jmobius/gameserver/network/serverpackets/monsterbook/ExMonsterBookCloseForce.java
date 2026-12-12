@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to force the closure of the monster book interface.<br>
+ * It ensures that the client UI returns to the normal state.
  * @author Mobius
  */
 public class ExMonsterBookCloseForce extends ServerPacket

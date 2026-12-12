@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * To Talking Island (45)
+ */
 public class Q00045_ToTalkingIsland extends Quest
 {
 	// NPCs
@@ -67,49 +70,84 @@ public class Q00045_ToTalkingIsland extends Quest
 		{
 			case "30097-03.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.HUMAN) || (player.getLevel() < 3))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ORDER_DOCUMENT_1, 1);
 				break;
 			}
 			case "30094-02.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, ORDER_DOCUMENT_1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, ORDER_DOCUMENT_1, 1);
+				takeItems(player, ORDER_DOCUMENT_1, -1);
 				giveItems(player, MAGIC_SWORD_HILT, 1);
 				break;
 			}
 			case "30097-06.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, MAGIC_SWORD_HILT))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, MAGIC_SWORD_HILT, 1);
+				takeItems(player, MAGIC_SWORD_HILT, -1);
 				giveItems(player, ORDER_DOCUMENT_2, 1);
 				break;
 			}
 			case "30090-02.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, ORDER_DOCUMENT_2))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, ORDER_DOCUMENT_2, 1);
+				takeItems(player, ORDER_DOCUMENT_2, -1);
 				giveItems(player, GEMSTONE_POWDER, 1);
 				break;
 			}
 			case "30097-09.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, GEMSTONE_POWDER))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, GEMSTONE_POWDER, 1);
+				takeItems(player, GEMSTONE_POWDER, -1);
 				giveItems(player, ORDER_DOCUMENT_3, 1);
 				break;
 			}
 			case "30116-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, ORDER_DOCUMENT_3))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, ORDER_DOCUMENT_3, 1);
+				takeItems(player, ORDER_DOCUMENT_3, -1);
 				giveItems(player, PURIFIED_MAGIC_NECKLACE, 1);
 				break;
 			}
 			case "30097-12.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, PURIFIED_MAGIC_NECKLACE))
+				{
+					break;
+				}
+				
 				takeItems(player, MARK_OF_TRAVELER, -1);
-				takeItems(player, PURIFIED_MAGIC_NECKLACE, 1);
+				takeItems(player, PURIFIED_MAGIC_NECKLACE, -1);
 				rewardItems(player, SCROLL_OF_ESCAPE_SPECIAL, 1);
 				st.exitQuest(false, true);
 				break;

@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ExManagePartyRoomMember;
 import org.l2jmobius.gameserver.network.serverpackets.JoinParty;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the client request to join a party after receiving an invitation.<br>
+ * This packet processes the {@code PartyRequest} and updates the player's group status.
+ */
 public class RequestAnswerJoinParty extends ClientPacket
 {
 	private int _response;

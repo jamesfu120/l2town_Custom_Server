@@ -41,6 +41,8 @@ import org.l2jmobius.gameserver.mechanics.variables.ItemVariables;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
+ * Represents a generic container that can hold {@code Item} instances.<br>
+ * This abstract class provides the base functionality for inventories, bags, and other storage types.
  * @author Advi
  */
 public abstract class ItemContainer
@@ -49,6 +51,10 @@ public abstract class ItemContainer
 	
 	protected final Set<Item> _items = ConcurrentHashMap.newKeySet(1);
 	
+	/**
+	 * Creates a new instance of an {@code ItemContainer}.<br>
+	 * This constructor is protected for internal use by subclasses.
+	 */
 	protected ItemContainer()
 	{
 	}
@@ -57,21 +63,36 @@ public abstract class ItemContainer
 	
 	protected abstract ItemLocation getBaseLocation();
 	
+	/**
+	 * Returns the name of the container type.<br>
+	 * This method provides a constant string identifier for the {@code ItemContainer}.
+	 * @return The name of the container as a {@code String}.
+	 */
 	public String getName()
 	{
 		return "ItemContainer";
 	}
 	
 	/**
-	 * @return int the owner object Id
+	 * Retrieves the unique identifier of the owner.<br>
+	 * Returns {@code 0} if there is no owner.
+	 * @return The {@code int} object ID of the owner.
 	 */
 	public int getOwnerId()
 	{
-		return getOwner() == null ? 0 : getOwner().getObjectId();
+		final Creature owner = getOwner();
+		if (owner == null)
+		{
+			return 0;
+		}
+		
+		return owner.getObjectId();
 	}
 	
 	/**
-	 * @return the quantity of items in the inventory
+	 * Returns the total number of items currently held in this container.<br>
+	 * This method counts all entries within the {@code _items} set.
+	 * @return The size of the item collection as an {@code int}.
 	 */
 	public int getSize()
 	{
@@ -79,8 +100,9 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Gets the items in inventory.
-	 * @return the items in inventory.
+	 * Retrieves all items currently stored in this container.<br>
+	 * This method returns the internal collection of {@code Item} objects.
+	 * @return a {@code Collection} of {@code Item} objects.
 	 */
 	public Collection<Item> getItems()
 	{
@@ -88,8 +110,11 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * @param itemId the item Id
-	 * @return the item from inventory by itemId
+	 * Finds an {@code Item} within this container based on its unique ID.<br>
+	 * It searches through all stored items and returns the first match found.<br>
+	 * If no item with the specified ID exists, it returns {@code null}.
+	 * @param itemId The unique identifier of the item to search for.
+	 * @return The matching {@code Item} object or {@code null} if not found.
 	 */
 	public Item getItemByItemId(int itemId)
 	{
@@ -105,8 +130,11 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * @param itemId the item Id
-	 * @return the items list from inventory by using its itemId
+	 * Retrieves all items that match a specific ID.<br>
+	 * This method searches through the container's collection.<br>
+	 * It returns a new {@code Collection} containing the matching {@code Item} objects.
+	 * @param itemId The unique identifier of the item to search for.
+	 * @return A {@code Collection} of items that match the provided {@code itemId}.
 	 */
 	public Collection<Item> getAllItemsByItemId(int itemId)
 	{
@@ -123,8 +151,11 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * @param objectId the item object Id
-	 * @return item from inventory by objectId
+	 * Finds an {@code Item} within this container using its unique object ID.<br>
+	 * It searches through all stored items and returns the first match found.<br>
+	 * If no item matches the provided ID, it returns {@code null}.
+	 * @param objectId The unique identifier of the item to find.
+	 * @return The matching {@code Item} instance or {@code null} if not found.
 	 */
 	public Item getItemByObjectId(int objectId)
 	{
@@ -140,10 +171,12 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Gets the inventory item count by item Id and enchant level including equipped items.
-	 * @param itemId the item Id
-	 * @param enchantLevel the item enchant level, use -1 to match any enchant level
-	 * @return the inventory item count
+	 * Calculates the total number of items in this container.<br>
+	 * It filters by a specific {@code itemId} and {@code enchantLevel}.<br>
+	 * This method includes all equipped items in the count.
+	 * @param itemId The unique identifier for the item type.
+	 * @param enchantLevel The level of enchantment to match.
+	 * @return The total count of matching items as a {@code long}.
 	 */
 	public long getInventoryItemCount(int itemId, int enchantLevel)
 	{
@@ -151,11 +184,13 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Gets the inventory item count by item Id and enchant level, may include equipped items.
-	 * @param itemId the item Id
-	 * @param enchantLevel the item enchant level, use -1 to match any enchant level
-	 * @param includeEquipped if {@code true} includes equipped items in the result
-	 * @return the inventory item count
+	 * Calculates the total number of items in this container.<br>
+	 * It filters by a specific ID and enchantment level.<br>
+	 * You can choose whether to include currently equipped items.
+	 * @param itemId The unique identifier for the item type.
+	 * @param enchantLevel The required enchantment level. Use -1 to ignore this check.
+	 * @param includeEquipped Set to {@code true} to count equipped items, or {@code false} to exclude them.
+	 * @return The total count of matching items found in the container.
 	 */
 	public long getInventoryItemCount(int itemId, int enchantLevel, boolean includeEquipped)
 	{
@@ -177,7 +212,10 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * @return true if player got item for self resurrection
+	 * Checks if the container holds any item that allows self-resurrection.<br>
+	 * It iterates through all items in the {@code _items} set.<br>
+	 * Returns {@code true} if at least one valid item is found.
+	 * @return {@code true} if a self-resurrection item exists, otherwise {@code false}.
 	 */
 	public boolean haveItemForSelfResurrection()
 	{
@@ -193,12 +231,15 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Adds item to inventory
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be added
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Adds an {@code Item} to this container.<br>
+	 * If the item is stackable and already exists, it updates the count of the existing item.<br>
+	 * Otherwise, it sets the owner and location for a new item instance.<br>
+	 * <p>
+	 * @param process The type of operation being performed.
+	 * @param item The {@code Item} to be added or merged.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used for tracking the source of the change.
+	 * @return The resulting {@code Item} after it has been added or updated.
 	 */
 	public Item addItem(ItemProcessType process, Item item, Player actor, Object reference)
 	{
@@ -232,13 +273,15 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Adds item to inventory
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item Identifier of the item to be added
-	 * @param count : long Quantity of items to be added
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Adds an item to this container based on the provided ID and count.<br>
+	 * If the item is stackable, it updates the existing quantity.<br>
+	 * Otherwise, it creates a new item instance.
+	 * @param process The type of process being performed.
+	 * @param itemId The unique identifier for the item template.
+	 * @param count The amount of the item to add.
+	 * @param actor The player performing the action.
+	 * @param reference An optional object used as a reference for the operation.
+	 * @return The resulting {@code Item} instance, or {@code null} if the item is invalid.
 	 */
 	public Item addItem(ItemProcessType process, int itemId, long count, Player actor, Object reference)
 	{
@@ -262,7 +305,8 @@ public abstract class ItemContainer
 					return null;
 				}
 				
-				item = ItemManager.createItem(process, itemId, template.isStackable() ? count : 1, actor, reference);
+				final boolean templateStackable = template.isStackable();
+				item = ItemManager.createItem(process, itemId, templateStackable ? count : 1, actor, reference);
 				item.setOwnerId(getOwnerId());
 				item.setItemLocation(getBaseLocation());
 				item.setLastChange(Item.ADDED);
@@ -277,7 +321,7 @@ public abstract class ItemContainer
 				}
 				
 				// If stackable, end loop as entire count is included in 1 instance of item.
-				if (template.isStackable() || !GeneralConfig.MULTIPLE_ITEM_DROP)
+				if (templateStackable || !GeneralConfig.MULTIPLE_ITEM_DROP)
 				{
 					break;
 				}
@@ -295,14 +339,16 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Transfers item to another inventory
-	 * @param process ItemProcessType identifier of process triggering this action
-	 * @param objectId Item Identifier of the item to be transfered
-	 * @param countValue Quantity of items to be transfered
-	 * @param target the item container where the item will be moved.
-	 * @param actor Player requesting the item transfer
-	 * @param reference Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Transfers a specific quantity of an item from this container to another.<br>
+	 * It handles both stackable and non-stackable items automatically.<br>
+	 * The method updates the database and refreshes weights for both containers.
+	 * @param process The type of process used for the transfer.
+	 * @param objectId The unique identifier of the item to move.
+	 * @param countValue The amount of the item to transfer.
+	 * @param target The {@code ItemContainer} where the item will be moved.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used for additional context.
+	 * @return The resulting {@code Item} in the target container, or {@code null} if the transfer fails.
 	 */
 	public Item transferItem(ItemProcessType process, int objectId, long countValue, ItemContainer target, Player actor, Object reference)
 	{
@@ -317,7 +363,8 @@ public abstract class ItemContainer
 			return null;
 		}
 		
-		Item targetitem = sourceitem.isStackable() ? target.getItemByItemId(sourceitem.getId()) : null;
+		final boolean sourceIsStackable = sourceitem.isStackable();
+		Item targetitem = sourceIsStackable ? target.getItemByItemId(sourceitem.getId()) : null;
 		synchronized (sourceitem)
 		{
 			// Check if this item still present in this container.
@@ -327,14 +374,15 @@ public abstract class ItemContainer
 			}
 			
 			// Check if requested quantity is available.
+			final long sourceCount = sourceitem.getCount();
 			long count = countValue;
-			if (count > sourceitem.getCount())
+			if (count > sourceCount)
 			{
-				count = sourceitem.getCount();
+				count = sourceCount;
 			}
 			
 			// If possible, move entire item object.
-			if ((sourceitem.getCount() == count) && (targetitem == null) && !sourceitem.isStackable())
+			if ((sourceCount == count) && (targetitem == null) && !sourceIsStackable)
 			{
 				removeItem(sourceitem);
 				target.addItem(process, sourceitem, actor, reference);
@@ -342,7 +390,7 @@ public abstract class ItemContainer
 			}
 			else
 			{
-				if (sourceitem.getCount() > count) // If possible, only update counts.
+				if (sourceCount > count) // If possible, only update counts.
 				{
 					sourceitem.changeCount(process, -count, actor, reference);
 				}
@@ -369,7 +417,7 @@ public abstract class ItemContainer
 				targetitem.updateDatabase();
 			}
 			
-			if (sourceitem.isAugmented())
+			if ((actor != null) && sourceitem.isAugmented())
 			{
 				sourceitem.getAugmentation().removeBonus(actor);
 			}
@@ -382,14 +430,16 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Detaches the item from this item container so it can be used as a single instance.
-	 * @param process ItemProcessType identifier of process triggering this action
-	 * @param item the item instance to be detached
-	 * @param count the count of items to be detached
-	 * @param newLocation the new item location
-	 * @param actor Player requesting the item detach
-	 * @param reference Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return the detached item instance if operation completes successfully, {@code null} if the item does not exist in this container anymore or item count is not available
+	 * Removes an item from this container and moves it to a new location.<br>
+	 * If the count is equal to the total amount, the original item is removed.<br>
+	 * If the count is less than the total, the remaining amount stays here and a new item is created.
+	 * @param process The type of process being performed on the item.
+	 * @param item The {@code Item} to be detached from this container.
+	 * @param count The quantity of the item to remove.
+	 * @param newLocation The {@code ItemLocation} where the removed items will be placed.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the operation.
+	 * @return The detached {@code Item} or {@code null} if the operation fails.
 	 */
 	public Item detachItem(ItemProcessType process, Item item, long count, ItemLocation newLocation, Player actor, Object reference)
 	{
@@ -405,12 +455,13 @@ public abstract class ItemContainer
 				return null;
 			}
 			
-			if (count > item.getCount())
+			final long itemCount = item.getCount();
+			if (count > itemCount)
 			{
 				return null;
 			}
 			
-			if (count == item.getCount())
+			if (count == itemCount)
 			{
 				removeItem(item);
 				
@@ -435,14 +486,16 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Detaches the item from this item container so it can be used as a single instance.
-	 * @param process ItemProcessType identifier of process triggering this action
-	 * @param itemObjectId the item object id to be detached
-	 * @param count the count of items to be detached
-	 * @param newLocation the new item location
-	 * @param actor Player requesting the item detach
-	 * @param reference Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return the detached item instance if operation completes successfully, {@code null} if the item does not exist in this container anymore or item count is not available
+	 * Removes a specific quantity of an item from this container based on its unique object ID.<br>
+	 * This method finds the {@code Item} by its {@code itemObjectId} and then performs the detachment.<br>
+	 * It returns the resulting {@code Item} or {@code null} if the item is not found.
+	 * @param process The type of process being performed on the item.
+	 * @param itemObjectId The unique identifier of the item to detach.
+	 * @param count The amount of the item to remove.
+	 * @param newLocation The new {@code ItemLocation} for the detached items.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the operation.
+	 * @return The resulting {@code Item} after detachment, or {@code null} if not found.
 	 */
 	public Item detachItem(ItemProcessType process, int itemObjectId, long count, ItemLocation newLocation, Player actor, Object reference)
 	{
@@ -456,12 +509,14 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Destroy item from inventory and updates database
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be destroyed
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes an {@code Item} from the container.<br>
+	 * This method handles the destruction logic based on the provided {@code ItemProcessType}.<br>
+	 * It returns the resulting {@code Item} after the process is complete.
+	 * @param process The type of process used to destroy the item.
+	 * @param item The {@code Item} instance to be destroyed.
+	 * @param actor The {@code Player} who initiated the destruction.
+	 * @param reference An optional object used as a reference for the action.
+	 * @return The resulting {@code Item} after destruction.
 	 */
 	public Item destroyItem(ItemProcessType process, Item item, Player actor, Object reference)
 	{
@@ -469,20 +524,24 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Destroy item from inventory and updates database
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be destroyed
-	 * @param count
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes or reduces the quantity of an {@code Item} from the container.<br>
+	 * If the count is greater than the requested amount, it only decreases the quantity.<br>
+	 * If the count matches the requested amount, the item is destroyed.<br>
+	 * Returns {@code null} if the operation fails or the item is insufficient.
+	 * @param process The type of process being performed on the item.
+	 * @param item The {@code Item} instance to be modified or removed.
+	 * @param count The quantity to remove from the item.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used for additional context during the process.
+	 * @return The modified {@code Item} if successful, or {@code null} otherwise.
 	 */
 	public Item destroyItem(ItemProcessType process, Item item, long count, Player actor, Object reference)
 	{
 		synchronized (item)
 		{
 			// Adjust item quantity
-			if (item.getCount() > count)
+			final long itemCount = item.getCount();
+			if (itemCount > count)
 			{
 				item.changeCount(process, -count, actor, reference);
 				item.setLastChange(Item.MODIFIED);
@@ -490,7 +549,7 @@ public abstract class ItemContainer
 			}
 			else
 			{
-				if (item.getCount() < count)
+				if (itemCount < count)
 				{
 					return null;
 				}
@@ -513,13 +572,15 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Destroy item from inventory by using its <b>objectID</b> and updates database
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param objectId : int Item Instance identifier of the item to be destroyed
-	 * @param count : int Quantity of items to be destroyed
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes an item from the container based on its unique object ID.<br>
+	 * This method first retrieves the {@code Item} and then calls the internal destruction logic.<br>
+	 * It returns {@code null} if the specified {@code objectId} does not exist.
+	 * @param process The type of process being performed to destroy the item.
+	 * @param objectId The unique identifier of the item to remove.
+	 * @param count The amount of the item to destroy.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a context reference for the operation.
+	 * @return The destroyed {@code Item} instance, or {@code null} if not found.
 	 */
 	public Item destroyItem(ItemProcessType process, int objectId, long count, Player actor, Object reference)
 	{
@@ -528,13 +589,15 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Destroy item from inventory by using its <b>itemId</b> and updates database
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item identifier of the item to be destroyed
-	 * @param count : int Quantity of items to be destroyed
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes an item from the container based on its unique ID.<br>
+	 * This method first finds the {@code Item} by its {@code itemId}.<br>
+	 * If the item exists, it calls {@code destroyItem} to remove it.
+	 * @param process The type of process used for destruction.
+	 * @param itemId The unique ID of the item to be removed.
+	 * @param count The amount of the item to destroy.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a context reference.
+	 * @return The destroyed {@code Item} object, or {@code null} if no item was found.
 	 */
 	public Item destroyItemByItemId(ItemProcessType process, int itemId, long count, Player actor, Object reference)
 	{
@@ -543,10 +606,12 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Destroy all items from inventory and updates database
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
+	 * Removes all items from this container.<br>
+	 * It iterates through every {@code Item} in the internal set.<br>
+	 * Each item is destroyed using the provided process and references.
+	 * @param process The type of process used to destroy the items.
+	 * @param actor The {@code Player} who initiated the destruction.
+	 * @param reference An object used as a reference for the action.
 	 */
 	public void destroyAllItems(ItemProcessType process, Player actor, Object reference)
 	{
@@ -557,7 +622,10 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * @return warehouse Adena.
+	 * Retrieves the total amount of {@code Adena} currency in this container.<br>
+	 * It searches for an item with the ID matching {@code Inventory.ADENA_ID}.<br>
+	 * If no such item is found, it returns {@code 0}.
+	 * @return The count of {@code Adena} items as a {@code long}.
 	 */
 	public long getAdena()
 	{
@@ -572,6 +640,12 @@ public abstract class ItemContainer
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the total count of beauty tickets in this container.<br>
+	 * It searches through all items for a specific ID.<br>
+	 * Returns 0 if no beauty tickets are found.
+	 * @return The number of beauty tickets held.
+	 */
 	public long getBeautyTickets()
 	{
 		for (Item item : _items)
@@ -586,8 +660,9 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Adds item to inventory for further adjustments.
-	 * @param item : Item to be added from inventory
+	 * Adds a new {@code Item} to the container.<br>
+	 * This method updates the internal collection of items.
+	 * @param item The {@code Item} object to be added.
 	 */
 	protected void addItem(Item item)
 	{
@@ -595,9 +670,10 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Removes item from inventory for further adjustments.
-	 * @param item : Item to be removed from inventory
-	 * @return
+	 * Removes a specific {@code Item} from the container.<br>
+	 * This method updates the internal collection of items.
+	 * @param item The {@code Item} object to be removed.
+	 * @return {@code true} if the item was successfully removed, {@code false} otherwise.
 	 */
 	protected boolean removeItem(Item item)
 	{
@@ -605,14 +681,18 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Refresh the weight of equipment loaded
+	 * Updates the weight of the {@code ItemContainer}.<br>
+	 * This method recalculates the total weight based on the current items.
 	 */
 	protected void refreshWeight()
 	{
 	}
 	
 	/**
-	 * Delete item object from world
+	 * Removes all items from this container.<br>
+	 * This method saves the current state of each item to the database before removal.<br>
+	 * It also stops any active tasks and removes the objects from the {@code World}.<br>
+	 * Finally, it clears the internal item collection.
 	 */
 	public void deleteMe()
 	{
@@ -640,7 +720,9 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Update database with items in inventory
+	 * Updates the database for all items in this container.<br>
+	 * This method checks if the container has an owner before proceeding.<br>
+	 * It iterates through every {@code Item} and calls its update method.
 	 */
 	public void updateDatabase()
 	{
@@ -654,7 +736,10 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * Get back items in container from database
+	 * Restores items from the database to this container.<br>
+	 * It fetches all items belonging to the owner at the base location.<br>
+	 * Stackable items are merged into existing quantities.<br>
+	 * Non-stackable items are added as new entries.
 	 */
 	public void restore()
 	{
@@ -692,21 +777,36 @@ public abstract class ItemContainer
 		}
 	}
 	
+	/**
+	 * Checks if the provided capacity is valid.<br>
+	 * This method currently always returns {@code true}.
+	 * @param slots The number of slots to validate.
+	 * @return {@code true} if the capacity is valid, otherwise {@code false}.
+	 */
 	public boolean validateCapacity(long slots)
 	{
 		return true;
 	}
 	
+	/**
+	 * Checks if the provided weight is valid.<br>
+	 * This method currently always returns {@code true}.
+	 * @param weight The weight value to validate.
+	 * @return {@code true} if the weight is valid.
+	 */
 	public boolean validateWeight(long weight)
 	{
 		return true;
 	}
 	
 	/**
-	 * If the item is stackable validates 1 slot, if the item isn't stackable validates the item count.
-	 * @param itemId the item Id to verify
-	 * @param count amount of item's weight to validate
-	 * @return {@code true} if the item doesn't exist or it validates its slot count
+	 * Checks if there is enough space to add an item based on its ID.<br>
+	 * It determines the required capacity by checking if the item is stackable.<br>
+	 * If it is stackable, it validates for a count of 1.<br>
+	 * Otherwise, it validates for the full {@code count}.
+	 * @param itemId The unique identifier of the item to check.
+	 * @param count The amount of the item being added.
+	 * @return {@code true} if there is enough capacity or the item template is missing, {@code false} otherwise.
 	 */
 	public boolean validateCapacityByItemId(int itemId, long count)
 	{
@@ -715,9 +815,12 @@ public abstract class ItemContainer
 	}
 	
 	/**
-	 * @param itemId the item Id to verify
-	 * @param count amount of item's weight to validate
-	 * @return {@code true} if the item doesn't exist or it validates its weight
+	 * Checks if the total weight of a specific item quantity is valid.<br>
+	 * This method calculates weight based on the {@code ItemTemplate} data.<br>
+	 * It returns {@code true} if the template does not exist or if the weight is within limits.
+	 * @param itemId The unique identifier for the item type.
+	 * @param count The number of items to calculate weight for.
+	 * @return {@code true} if the weight is valid, otherwise {@code false}.
 	 */
 	public boolean validateWeightByItemId(int itemId, long count)
 	{

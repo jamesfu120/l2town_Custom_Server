@@ -48,6 +48,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.templates.DoorTemplate;
 import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.spawns.SpawnGroup;
 import org.l2jmobius.gameserver.entity.spawns.SpawnTemplate;
 import org.l2jmobius.gameserver.interfaces.ILocational;
@@ -67,7 +68,7 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance world.
+ * A private instance world holding its players, NPCs, doors, spawns and lifecycle timers.
  * @author malyelfik
  */
 public class Instance
@@ -94,10 +95,10 @@ public class Instance
 	private final List<SpawnTemplate> _spawns;
 	
 	/**
-	 * Create instance world.
-	 * @param id ID of instance world
-	 * @param template template of instance world
-	 * @param player player who create instance world.
+	 * Creates an instance from a template, registers it with the {@code InstanceManager}, spawns doors and default entities, and notifies scripts.
+	 * @param id the unique identifier for this instance
+	 * @param template the {@code InstanceTemplate} used to configure the instance
+	 * @param player the {@code Player} who triggered the creation
 	 */
 	public Instance(int id, InstanceTemplate template, Player player)
 	{
@@ -105,10 +106,12 @@ public class Instance
 		_id = id;
 		_template = template;
 		_startTime = System.currentTimeMillis();
-		_spawns = new ArrayList<>(template.getSpawns().size());
+		
+		final List<SpawnTemplate> templateSpawns = template.getSpawns();
+		_spawns = new ArrayList<>(templateSpawns.size());
 		
 		// Clone and add the spawn templates.
-		for (SpawnTemplate spawn : template.getSpawns())
+		for (SpawnTemplate spawn : templateSpawns)
 		{
 			_spawns.add(spawn.clone());
 		}
@@ -137,19 +140,27 @@ public class Instance
 		}
 	}
 	
+	/**
+	 * Retrieves the unique id of this instance.
+	 * @return the {@code int} id of the instance
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the display name of this instance from its template.
+	 * @return the name as a {@code String}
+	 */
 	public String getName()
 	{
 		return _template.getName();
 	}
 	
 	/**
-	 * Check if instance has been created dynamically or have XML template.
-	 * @return {@code true} if instance is dynamic or {@code false} if instance has static template
+	 * Indicates whether this instance is dynamic (template id is {@code -1}).
+	 * @return {@code true} if dynamic, {@code false} otherwise
 	 */
 	public boolean isDynamic()
 	{
@@ -157,9 +168,9 @@ public class Instance
 	}
 	
 	/**
-	 * Set instance world parameter.
-	 * @param key parameter name
-	 * @param value parameter value
+	 * Sets or removes a parameter, removing the key when {@code value} is {@code null}.
+	 * @param key the parameter name
+	 * @param value the data to store, or {@code null} to delete the entry
 	 */
 	public void setParameter(String key, Object value)
 	{
@@ -174,9 +185,9 @@ public class Instance
 	}
 	
 	/**
-	 * Set instance world parameter.
-	 * @param key parameter name
-	 * @param value parameter value
+	 * Sets a {@code boolean} parameter for this instance.
+	 * @param key the parameter name
+	 * @param value the {@code boolean} value to assign
 	 */
 	public void setParameter(String key, boolean value)
 	{
@@ -184,8 +195,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get instance world parameters.
-	 * @return instance parameters
+	 * Retrieves the parameters of this instance.
+	 * @return a {@code StatSet} of all parameters
 	 */
 	public StatSet getParameters()
 	{
@@ -193,8 +204,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get status of instance world.
-	 * @return instance status, otherwise 0
+	 * Retrieves the current status, returning {@code 0} when the status key is absent.
+	 * @return the status as an {@code int}
 	 */
 	public int getStatus()
 	{
@@ -202,9 +213,9 @@ public class Instance
 	}
 	
 	/**
-	 * Check if instance status is equal to {@code status}.
-	 * @param status number used for status comparison
-	 * @return {@code true} when instance status and {@code status} are equal, otherwise {@code false}
+	 * Checks whether the current status matches the given value.
+	 * @param status the status to check against
+	 * @return {@code true} if the status matches, {@code false} otherwise
 	 */
 	public boolean isStatus(int status)
 	{
@@ -212,8 +223,8 @@ public class Instance
 	}
 	
 	/**
-	 * Set status of instance world.
-	 * @param value new world status
+	 * Sets the status parameter and notifies status-change listeners.
+	 * @param value the new status value
 	 */
 	public void setStatus(int value)
 	{
@@ -226,8 +237,8 @@ public class Instance
 	}
 	
 	/**
-	 * Increment instance world status
-	 * @return new world status
+	 * Increments the current status by {@code 1} and applies it.
+	 * @return the updated status as an {@code int}
 	 */
 	public int incStatus()
 	{
@@ -237,21 +248,22 @@ public class Instance
 	}
 	
 	/**
-	 * Add player who can enter to instance.
-	 * @param player player instance
+	 * Adds a player to the allowed list if not already present.
+	 * @param player the {@code Player} to add
 	 */
 	public void addAllowed(Player player)
 	{
-		if (!_allowed.contains(player.getObjectId()))
+		final Integer playerId = player.getObjectId();
+		if (!_allowed.contains(playerId))
 		{
-			_allowed.add(player.getObjectId());
+			_allowed.add(playerId);
 		}
 	}
 	
 	/**
-	 * Check if player can enter to instance.
-	 * @param player player itself
-	 * @return {@code true} when can enter, otherwise {@code false}
+	 * Checks whether a player is allowed in this instance.
+	 * @param player the {@code Player} to check
+	 * @return {@code true} if allowed, {@code false} otherwise
 	 */
 	public boolean isAllowed(Player player)
 	{
@@ -259,8 +271,8 @@ public class Instance
 	}
 	
 	/**
-	 * Returns all players who can enter to instance.
-	 * @return allowed players list
+	 * Retrieves all allowed players still active in the world.
+	 * @return a {@code List} of valid {@code Player} instances
 	 */
 	public List<Player> getAllowed()
 	{
@@ -278,8 +290,8 @@ public class Instance
 	}
 	
 	/**
-	 * Add player to instance
-	 * @param player player instance
+	 * Adds a player to this instance and cancels any pending empty-destroy task.
+	 * @param player the {@code Player} to add
 	 */
 	public void addPlayer(Player player)
 	{
@@ -292,8 +304,8 @@ public class Instance
 	}
 	
 	/**
-	 * Remove player from instance.
-	 * @param player player instance
+	 * Removes a player and, when none remain, destroys or schedules destruction of the instance.
+	 * @param player the {@code Player} to remove
 	 */
 	public void removePlayer(Player player)
 	{
@@ -313,9 +325,9 @@ public class Instance
 	}
 	
 	/**
-	 * Check if player is inside instance.
-	 * @param player player to be checked
-	 * @return {@code true} if player is inside, otherwise {@code false}
+	 * Checks whether a player is currently in this instance.
+	 * @param player the {@code Player} to check
+	 * @return {@code true} if present, {@code false} otherwise
 	 */
 	public boolean containsPlayer(Player player)
 	{
@@ -323,8 +335,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get all players inside instance.
-	 * @return players within instance
+	 * Retrieves all players currently in this instance.
+	 * @return a {@code Set} of {@code Player}
 	 */
 	public Set<Player> getPlayers()
 	{
@@ -332,8 +344,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get count of players inside instance.
-	 * @return players count inside instance
+	 * Retrieves the number of players currently in this instance.
+	 * @return the player count as an {@code int}
 	 */
 	public int getPlayersCount()
 	{
@@ -341,9 +353,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get first found player from instance world.<br>
-	 * <i>This method is useful for instances with one player inside.</i>
-	 * @return first found player, otherwise {@code null}
+	 * Retrieves the first player in this instance, or {@code null} if none.
+	 * @return the first {@code Player}, or {@code null}
 	 */
 	public Player getFirstPlayer()
 	{
@@ -356,9 +367,9 @@ public class Instance
 	}
 	
 	/**
-	 * Get player by ID from instance.
-	 * @param id objectId of player
-	 * @return first player by ID, otherwise {@code null}
+	 * Finds a player in this instance by object id.
+	 * @param id the player object id
+	 * @return the matching {@code Player}, or {@code null} if not found
 	 */
 	public Player getPlayerById(int id)
 	{
@@ -374,10 +385,10 @@ public class Instance
 	}
 	
 	/**
-	 * Get all players from instance world inside specified radius.
-	 * @param object location of target
-	 * @param radius radius around target
-	 * @return players within radius
+	 * Retrieves all players within a 3D radius of the given center.
+	 * @param object the {@code ILocational} center
+	 * @param radius the distance from the center
+	 * @return a {@code List} of {@code Player} within the radius
 	 */
 	public List<Player> getPlayersInsideRadius(ILocational object, int radius)
 	{
@@ -394,7 +405,7 @@ public class Instance
 	}
 	
 	/**
-	 * Spawn doors inside instance world.
+	 * Spawns every door defined in the template and registers it.
 	 */
 	private void spawnDoors()
 	{
@@ -406,8 +417,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get all doors spawned inside instance world.
-	 * @return collection of spawned doors
+	 * Retrieves all doors of this instance.
+	 * @return a {@code Collection} of {@code Door}
 	 */
 	public Collection<Door> getDoors()
 	{
@@ -415,9 +426,9 @@ public class Instance
 	}
 	
 	/**
-	 * Get spawned door by template ID.
-	 * @param id template ID of door
-	 * @return instance of door if found, otherwise {@code null}
+	 * Retrieves a door by its id.
+	 * @param id the door id
+	 * @return the matching {@code Door}, or {@code null} if not found
 	 */
 	public Door getDoor(int id)
 	{
@@ -425,9 +436,9 @@ public class Instance
 	}
 	
 	/**
-	 * Handle open/close status of instance doors.
-	 * @param id ID of doors
-	 * @param open {@code true} means open door, {@code false} means close door
+	 * Opens or closes the door with the given id, doing nothing when it is not found.
+	 * @param id the door id
+	 * @param open {@code true} to open, {@code false} to close
 	 */
 	public void openCloseDoor(int id, boolean open)
 	{
@@ -449,9 +460,9 @@ public class Instance
 	}
 	
 	/**
-	 * Check if spawn group with name {@code name} exists.
-	 * @param name name of group to be checked
-	 * @return {@code true} if group exist, otherwise {@code false}
+	 * Checks whether a spawn group with the given name exists, case-insensitively.
+	 * @param name the spawn group name
+	 * @return {@code true} if found, {@code false} otherwise
 	 */
 	public boolean isSpawnGroupExist(String name)
 	{
@@ -470,9 +481,9 @@ public class Instance
 	}
 	
 	/**
-	 * Get spawn group by group name.
-	 * @param name name of group
-	 * @return list which contains spawn data from spawn group
+	 * Retrieves all spawn groups matching the given name.
+	 * @param name the spawn group name
+	 * @return a {@code List} of matching {@code SpawnGroup}, or empty if none
 	 */
 	public List<SpawnGroup> getSpawnGroup(String name)
 	{
@@ -486,8 +497,9 @@ public class Instance
 	}
 	
 	/**
-	 * @param name
-	 * @return {@code List} of NPCs that are part of specified group
+	 * Retrieves all NPCs of the named spawn group.
+	 * @param name the spawn group name
+	 * @return a {@code List} of {@code Npc} in that group
 	 */
 	public List<Npc> getNpcsOfGroup(String name)
 	{
@@ -495,9 +507,10 @@ public class Instance
 	}
 	
 	/**
-	 * @param groupName
-	 * @param filterValue
-	 * @return {@code List} of NPCs that are part of specified group and matches filter specified
+	 * Retrieves the NPCs of the named spawn group matching the filter.
+	 * @param groupName the spawn group name
+	 * @param filterValue the {@code Predicate} filter; when {@code null}, all non-null NPCs are returned
+	 * @return a {@code List} of matching {@code Npc}
 	 */
 	public List<Npc> getNpcsOfGroup(String groupName, Predicate<Npc> filterValue)
 	{
@@ -529,9 +542,10 @@ public class Instance
 	}
 	
 	/**
-	 * @param groupName
-	 * @param filterValue
-	 * @return {@code Npc} instance of an NPC that is part of a group and matches filter specified
+	 * Retrieves the first NPC of the named spawn group matching the filter.
+	 * @param groupName the spawn group name
+	 * @param filterValue the {@code Predicate} filter; when {@code null}, defaults to a non-null check
+	 * @return the first matching {@code Npc}, or {@code null} if none
 	 */
 	public Npc getNpcOfGroup(String groupName, Predicate<Npc> filterValue)
 	{
@@ -562,9 +576,9 @@ public class Instance
 	}
 	
 	/**
-	 * Spawn NPCs from group (defined in XML template) into instance world.
-	 * @param name name of group which should be spawned
-	 * @return list that contains NPCs spawned by this method
+	 * Spawns every NPC of the named spawn group, returning empty when the group is absent.
+	 * @param name the spawn group name
+	 * @return a {@code List} of spawned {@code Npc}
 	 */
 	public List<Npc> spawnGroup(String name)
 	{
@@ -593,8 +607,8 @@ public class Instance
 	}
 	
 	/**
-	 * De-spawns NPCs from group (defined in XML template) from the instance world.
-	 * @param name of group which should be de-spawned
+	 * Despawns every entity of the named spawn group, logging a warning when it does not exist.
+	 * @param name the spawn group name
 	 */
 	public void despawnGroup(String name)
 	{
@@ -616,8 +630,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get spawned NPCs from instance.
-	 * @return set of NPCs from instance
+	 * Retrieves all NPCs currently in this instance.
+	 * @return a {@code Set} of {@code Npc}
 	 */
 	public Set<Npc> getNpcs()
 	{
@@ -625,9 +639,9 @@ public class Instance
 	}
 	
 	/**
-	 * Get spawned NPCs from instance with specific IDs.
-	 * @param id IDs of NPCs which should be found
-	 * @return list of filtered NPCs from instance
+	 * Retrieves all NPCs whose id matches one of the given ids.
+	 * @param id the ids to search for
+	 * @return a {@code List} of matching {@code Npc}
 	 */
 	public List<Npc> getNpcs(int... id)
 	{
@@ -644,11 +658,11 @@ public class Instance
 	}
 	
 	/**
-	 * Get spawned NPCs from instance with specific IDs and class type.
-	 * @param <T>
-	 * @param clazz
-	 * @param ids IDs of NPCs which should be found
-	 * @return list of filtered NPCs from instance
+	 * Retrieves all NPCs of the given type, optionally filtered by id.
+	 * @param <T> the {@code Creature} subtype
+	 * @param clazz the class to filter by
+	 * @param ids the ids to retrieve, or none for all of the type
+	 * @return a {@code List} of matching NPCs
 	 */
 	@SafeVarargs
 	@SuppressWarnings("unchecked")
@@ -667,8 +681,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get alive NPCs from instance.
-	 * @return set of NPCs from instance
+	 * Retrieves all NPCs whose current HP is above {@code 0}.
+	 * @return a {@code List} of living {@code Npc}
 	 */
 	public List<Npc> getAliveNpcs()
 	{
@@ -685,9 +699,9 @@ public class Instance
 	}
 	
 	/**
-	 * Get alive NPCs from instance with specific IDs.
-	 * @param id IDs of NPCs which should be found
-	 * @return list of filtered NPCs from instance
+	 * Retrieves all living NPCs whose id matches one of the given ids.
+	 * @param id the ids to filter by
+	 * @return a {@code List} of matching living {@code Npc}
 	 */
 	public List<Npc> getAliveNpcs(int... id)
 	{
@@ -704,11 +718,11 @@ public class Instance
 	}
 	
 	/**
-	 * Get spawned and alive NPCs from instance with specific IDs and class type.
-	 * @param <T>
-	 * @param clazz
-	 * @param ids IDs of NPCs which should be found
-	 * @return list of filtered NPCs from instance
+	 * Retrieves all living NPCs of the given type, optionally filtered by id.
+	 * @param <T> the {@code Creature} subtype
+	 * @param clazz the class to filter by
+	 * @param ids optional ids to include
+	 * @return a {@code List} of matching living NPCs
 	 */
 	@SafeVarargs
 	@SuppressWarnings("unchecked")
@@ -727,8 +741,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get alive NPC count from instance.
-	 * @return count of filtered NPCs from instance
+	 * Counts the NPCs whose current HP is above {@code 0}.
+	 * @return the count of living NPCs
 	 */
 	public int getAliveNpcCount()
 	{
@@ -745,9 +759,9 @@ public class Instance
 	}
 	
 	/**
-	 * Get alive NPC count from instance with specific IDs.
-	 * @param id IDs of NPCs which should be counted
-	 * @return count of filtered NPCs from instance
+	 * Counts the living NPCs whose id matches one of the given ids.
+	 * @param id the ids to check
+	 * @return the count of matching living NPCs
 	 */
 	public int getAliveNpcCount(int... id)
 	{
@@ -764,9 +778,9 @@ public class Instance
 	}
 	
 	/**
-	 * Get first found spawned NPC with specific ID.
-	 * @param id ID of NPC to be found
-	 * @return first found NPC with specified ID, otherwise {@code null}
+	 * Retrieves an NPC in this instance by its id.
+	 * @param id the NPC object id
+	 * @return the matching {@code Npc}, or {@code null} if not found
 	 */
 	public Npc getNpc(int id)
 	{
@@ -781,18 +795,26 @@ public class Instance
 		return null;
 	}
 	
+	/**
+	 * Adds an NPC to this instance.
+	 * @param npc the {@code Npc} to add
+	 */
 	public void addNpc(Npc npc)
 	{
 		_npcs.add(npc);
 	}
 	
+	/**
+	 * Removes an NPC from this instance.
+	 * @param npc the {@code Npc} to remove
+	 */
 	public void removeNpc(Npc npc)
 	{
 		_npcs.remove(npc);
 	}
 	
 	/**
-	 * Remove all players from instance world.
+	 * Ejects every player and clears the player collection.
 	 */
 	private void removePlayers()
 	{
@@ -801,7 +823,7 @@ public class Instance
 	}
 	
 	/**
-	 * Despawn doors inside instance world.
+	 * Decays every door and clears the door collection.
 	 */
 	private void removeDoors()
 	{
@@ -817,18 +839,29 @@ public class Instance
 	}
 	
 	/**
-	 * Despawn NPCs inside instance world.
+	 * Despawns all spawn templates, stops every NPC respawn, deletes the NPCs and clears the collection.
 	 */
 	public void removeNpcs()
 	{
 		_spawns.forEach(SpawnTemplate::despawnAll);
-		_npcs.forEach(Npc::deleteMe);
+		for (Npc npc : _npcs)
+		{
+			// A script built spawn is not one of the templates, so deleting the npc would only have it come back.
+			final Spawn spawn = npc.getSpawn();
+			if (spawn != null)
+			{
+				spawn.stopRespawn();
+			}
+			
+			npc.deleteMe();
+		}
+		
 		_npcs.clear();
 	}
 	
 	/**
-	 * Change instance duration.
-	 * @param minutes remaining time to destroy instance
+	 * Sets the remaining lifetime, scheduling cleanup or destroying immediately; a negative value never ends.
+	 * @param minutes the minutes before the instance is destroyed
 	 */
 	public void setDuration(int minutes)
 	{
@@ -874,8 +907,7 @@ public class Instance
 	}
 	
 	/**
-	 * Destroy current instance world.<br>
-	 * <b><font color=red>Use this method to destroy instance world properly.</font></b>
+	 * Shuts down the instance, cancelling tasks, removing players, doors and NPCs, and unregistering it.
 	 */
 	public synchronized void destroy()
 	{
@@ -914,8 +946,8 @@ public class Instance
 	}
 	
 	/**
-	 * Teleport player out of instance.
-	 * @param player player that should be moved out
+	 * Ejects a player to the template exit location, or to a town when none is defined.
+	 * @param player the {@code Player} to remove
 	 */
 	public void ejectPlayer(Player player)
 	{
@@ -935,8 +967,8 @@ public class Instance
 	}
 	
 	/**
-	 * Send packet to each player from instance world.
-	 * @param packets packets to be send
+	 * Sends the given packets to every player in this instance.
+	 * @param packets the {@code ServerPacket} objects to send
 	 */
 	public void broadcastPacket(ServerPacket... packets)
 	{
@@ -950,8 +982,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get instance creation time.
-	 * @return creation time in milliseconds
+	 * Retrieves the creation time of this instance.
+	 * @return the start time as a {@code long}
 	 */
 	public long getStartTime()
 	{
@@ -959,8 +991,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get elapsed time since instance create.
-	 * @return elapsed time in milliseconds
+	 * Retrieves the time elapsed since this instance was created.
+	 * @return the elapsed time in milliseconds
 	 */
 	public long getElapsedTime()
 	{
@@ -968,8 +1000,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get remaining time before instance will be destroyed.
-	 * @return remaining time in milliseconds if duration is not equal to -1, otherwise -1
+	 * Retrieves the time remaining until expiry, or {@code -1} when it has no end time.
+	 * @return the remaining time in milliseconds, or {@code -1}
 	 */
 	public long getRemainingTime()
 	{
@@ -977,8 +1009,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get instance destroy time.
-	 * @return destroy time in milliseconds if duration is not equal to -1, otherwise -1
+	 * Retrieves the end time of this instance.
+	 * @return the end time as a {@code long}
 	 */
 	public long getEndTime()
 	{
@@ -986,8 +1018,7 @@ public class Instance
 	}
 	
 	/**
-	 * Set reenter penalty for players associated with current instance.<br>
-	 * Penalty time is calculated from XML reenter data.
+	 * Sets the re-entry time using the value from the template.
 	 */
 	public void setReenterTime()
 	{
@@ -995,13 +1026,14 @@ public class Instance
 	}
 	
 	/**
-	 * Set reenter penalty for players associated with current instance.
-	 * @param time penalty time in milliseconds since January 1, 1970
+	 * Persists and applies the re-entry restriction and notifies allowed players.
+	 * @param time the timestamp when re-entry is allowed
 	 */
 	public void setReenterTime(long time)
 	{
 		// Cannot store reenter data for instance without template id.
-		if ((_template.getId() == -1) && (time > 0))
+		final int templateId = _template.getId();
+		if ((templateId == -1) && (time > 0))
 		{
 			return;
 		}
@@ -1013,7 +1045,7 @@ public class Instance
 			for (Integer playerId : _allowed)
 			{
 				ps.setInt(1, playerId);
-				ps.setInt(2, _template.getId());
+				ps.setInt(2, templateId);
 				ps.setLong(3, time);
 				ps.addBatch();
 			}
@@ -1022,9 +1054,10 @@ public class Instance
 			
 			// Save to memory and send message to player.
 			final SystemMessage msg = new SystemMessage(SystemMessageId.INSTANCE_ZONE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_POSSIBLE_ENTRY_TIME_BY_USING_THE_COMMAND_INSTANCEZONE);
-			if (InstanceManager.getInstance().getInstanceName(getTemplateId()) != null)
+			final int templateIdLocal = getTemplateId();
+			if (InstanceManager.getInstance().getInstanceName(templateIdLocal) != null)
 			{
-				msg.addInstanceName(_template.getId());
+				msg.addInstanceName(templateId);
 			}
 			else
 			{
@@ -1033,7 +1066,7 @@ public class Instance
 			
 			_allowed.forEach(playerId ->
 			{
-				InstanceManager.getInstance().setReenterPenalty(playerId, getTemplateId(), time);
+				InstanceManager.getInstance().setReenterPenalty(playerId, templateIdLocal, time);
 				final Player player = World.getPlayer(playerId);
 				if ((player != null) && player.isOnline())
 				{
@@ -1048,8 +1081,7 @@ public class Instance
 	}
 	
 	/**
-	 * Set instance world to finish state.<br>
-	 * Calls method {@link Instance#finishInstance(int)} with {@link GeneralConfig#INSTANCE_FINISH_TIME} as argument.
+	 * Finishes the instance after the configured delay.
 	 */
 	public void finishInstance()
 	{
@@ -1057,10 +1089,8 @@ public class Instance
 	}
 	
 	/**
-	 * Set instance world to finish state.<br>
-	 * Set re-enter for allowed players if required data are defined in template.<br>
-	 * Change duration of instance and set empty destroy time to 0 (instant effect).
-	 * @param delay delay in minutes
+	 * Finishes the instance, updating re-entry time when required and setting the new duration.
+	 * @param delay the new duration to set
 	 */
 	public void finishInstance(int delay)
 	{
@@ -1078,16 +1108,22 @@ public class Instance
 	// Listeners
 	// ---------------------------------------------
 	/**
-	 * This method is called when player dies inside instance.
-	 * @param player
+	 * Handles a player death, scheduling an ejection task when configured and the player is not on an event.
+	 * @param player the {@code Player} who died
 	 */
 	public void onDeath(Player player)
 	{
-		if (!player.isOnEvent() && (_template.getEjectTime() > 0))
+		if (player.isOnEvent())
+		{
+			return;
+		}
+		
+		final int ejectTime = _template.getEjectTime();
+		if (ejectTime > 0)
 		{
 			// Send message
 			final SystemMessage sm = new SystemMessage(SystemMessageId.IF_YOU_ARE_NOT_RESURRECTED_WITHIN_S1_MINUTE_S_YOU_WILL_BE_EXPELLED_FROM_THE_INSTANCE_ZONE);
-			sm.addInt(_template.getEjectTime());
+			sm.addInt(ejectTime);
 			player.sendPacket(sm);
 			
 			// Start eject task
@@ -1097,7 +1133,7 @@ public class Instance
 				{
 					ejectPlayer(player.asPlayer());
 				}
-			}, _template.getEjectTime() * 60 * 1000)); // minutes to milliseconds
+			}, ejectTime * 60 * 1000)); // Minutes to milliseconds.
 			if (oldTAsk != null)
 			{
 				oldTAsk.cancel(true);
@@ -1106,8 +1142,8 @@ public class Instance
 	}
 	
 	/**
-	 * This method is called when player was resurrected inside instance.
-	 * @param player resurrected player
+	 * Cancels and removes the scheduled ejection task for the given player.
+	 * @param player the {@code Player} whose ejection task is stopped
 	 */
 	public void doRevive(Player player)
 	{
@@ -1119,9 +1155,9 @@ public class Instance
 	}
 	
 	/**
-	 * This method is called when object enter or leave this instance.
-	 * @param object instance of object which enters/leaves instance
-	 * @param enter {@code true} when object enter, {@code false} when object leave
+	 * Handles a world object entering or leaving, managing registration, buffs, return location, NPC spawning and events.
+	 * @param object the {@code WorldObject} changing state
+	 * @param enter {@code true} if entering, {@code false} if leaving
 	 */
 	public void onInstanceChange(WorldObject object, boolean enter)
 	{
@@ -1178,9 +1214,10 @@ public class Instance
 			}
 			else
 			{
-				if (npc.getSpawn() != null)
+				final Spawn npcSpawn = npc.getSpawn();
+				if (npcSpawn != null)
 				{
-					npc.getSpawn().stopRespawn();
+					npcSpawn.stopRespawn();
 				}
 				
 				removeNpc(npc);
@@ -1189,8 +1226,8 @@ public class Instance
 	}
 	
 	/**
-	 * This method is called when player logout inside instance world.
-	 * @param player player who logout
+	 * Handles a player logout, removing them and marking for restore or moving them and any pet to the exit location.
+	 * @param player the {@code Player} logging out
 	 */
 	public void onPlayerLogout(Player player)
 	{
@@ -1220,8 +1257,8 @@ public class Instance
 	// Template methods
 	// ----------------------------------------------
 	/**
-	 * Get parameters from instance template.
-	 * @return template parameters
+	 * Retrieves the parameters defined in the template.
+	 * @return the template {@code StatSet}
 	 */
 	public StatSet getTemplateParameters()
 	{
@@ -1229,8 +1266,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get template ID of instance world.
-	 * @return instance template ID
+	 * Retrieves the id of the template for this instance.
+	 * @return the template id as an {@code int}
 	 */
 	public int getTemplateId()
 	{
@@ -1238,8 +1275,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get type of re-enter data.
-	 * @return type of re-enter (see {@link InstanceReenterType} for possible values)
+	 * Retrieves the re-entry type from the template.
+	 * @return the {@code InstanceReenterType}
 	 */
 	public InstanceReenterType getReenterType()
 	{
@@ -1247,8 +1284,8 @@ public class Instance
 	}
 	
 	/**
-	 * Check if instance world is PvP zone.
-	 * @return {@code true} when instance is PvP zone, otherwise {@code false}
+	 * Indicates whether PvP is enabled in this instance.
+	 * @return {@code true} if PvP is allowed, {@code false} otherwise
 	 */
 	public boolean isPvP()
 	{
@@ -1256,8 +1293,8 @@ public class Instance
 	}
 	
 	/**
-	 * Check if summoning players to instance world is allowed.
-	 * @return {@code true} when summon is allowed, otherwise {@code false}
+	 * Indicates whether players may use summons in this instance.
+	 * @return {@code true} if summoning is permitted, {@code false} otherwise
 	 */
 	public boolean isPlayerSummonAllowed()
 	{
@@ -1265,8 +1302,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get enter location for instance world.
-	 * @return {@link Location} object if instance has enter location defined, otherwise {@code null}
+	 * Retrieves the entry location from the template.
+	 * @return the entry {@code Location}
 	 */
 	public Location getEnterLocation()
 	{
@@ -1274,8 +1311,8 @@ public class Instance
 	}
 	
 	/**
-	 * Get all enter locations defined in XML template.
-	 * @return list of enter locations
+	 * Retrieves the entry points from the template.
+	 * @return a {@code List} of entry {@code Location}
 	 */
 	public List<Location> getEnterLocations()
 	{
@@ -1283,9 +1320,9 @@ public class Instance
 	}
 	
 	/**
-	 * Get exit location for player from instance world.
-	 * @param player instance of player who wants to leave instance world
-	 * @return {@link Location} object if instance has exit location defined, otherwise {@code null}
+	 * Retrieves the exit location for the given player.
+	 * @param player the {@code Player} to resolve for
+	 * @return the exit {@code Location}
 	 */
 	public Location getExitLocation(Player player)
 	{
@@ -1293,7 +1330,8 @@ public class Instance
 	}
 	
 	/**
-	 * @return the exp rate of the instance
+	 * Retrieves the experience rate from the template.
+	 * @return the experience rate as a {@code float}
 	 */
 	public float getExpRate()
 	{
@@ -1301,7 +1339,8 @@ public class Instance
 	}
 	
 	/**
-	 * @return the sp rate of the instance
+	 * Retrieves the SP rate from the template.
+	 * @return the SP rate as a {@code float}
 	 */
 	public float getSPRate()
 	{
@@ -1309,7 +1348,8 @@ public class Instance
 	}
 	
 	/**
-	 * @return the party exp rate of the instance
+	 * Retrieves the party experience rate from the template.
+	 * @return the party experience rate as a {@code float}
 	 */
 	public float getExpPartyRate()
 	{
@@ -1317,7 +1357,8 @@ public class Instance
 	}
 	
 	/**
-	 * @return the party sp rate of the instance
+	 * Retrieves the party SP rate from the template.
+	 * @return the party SP rate as a {@code float}
 	 */
 	public float getSPPartyRate()
 	{
@@ -1328,7 +1369,7 @@ public class Instance
 	// Tasks
 	// ----------------------------------------------
 	/**
-	 * Clean up instance.
+	 * Reschedules cleanup, scheduling destruction when one minute or less remains, otherwise re-running in five minutes.
 	 */
 	private void cleanUp()
 	{
@@ -1350,8 +1391,8 @@ public class Instance
 	}
 	
 	/**
-	 * Show instance destroy messages to players inside instance world.
-	 * @param delay time in minutes
+	 * Broadcasts a destruction warning when the delay is {@code 5} minutes or less.
+	 * @param delay the minutes until destruction
 	 */
 	private void sendWorldDestroyMessage(int delay)
 	{
@@ -1366,12 +1407,21 @@ public class Instance
 		broadcastPacket(sm);
 	}
 	
+	/**
+	 * Compares by instance id.
+	 * @param obj the object to compare
+	 * @return {@code true} if equal, {@code false} otherwise
+	 */
 	@Override
 	public boolean equals(Object obj)
 	{
 		return (obj instanceof Instance) && (((Instance) obj).getId() == getId());
 	}
 	
+	/**
+	 * Returns a string of the form {@code name(id)}.
+	 * @return a string with the name and id
+	 */
 	@Override
 	public String toString()
 	{

@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify it of a failed attempt to put an item into a variation.<br>
+ * It informs the player that the action was cancelled.
+ */
 public class ExPutItemResultForVariationCancel extends ServerPacket
 {
 	private final int _itemObjId;
@@ -33,13 +37,21 @@ public class ExPutItemResultForVariationCancel extends ServerPacket
 	private final int _itemAug2;
 	private final int _price;
 	
+	/**
+	 * Creates a result packet for canceling an item variation.<br>
+	 * This method stores the object ID of the {@code Item}.<br>
+	 * It also records the final {@code price} of the transaction.
+	 * @param item The {@code Item} instance involved in the cancellation.
+	 * @param price The {@code int} value representing the cost or price.
+	 */
 	public ExPutItemResultForVariationCancel(Item item, int price)
 	{
 		_itemObjId = item.getObjectId();
 		_itemId = item.getDisplayId();
 		_price = price;
-		_itemAug1 = ((short) item.getAugmentation().getAugmentationId());
-		_itemAug2 = item.getAugmentation().getAugmentationId() >> 16;
+		final int augmentationId = item.getAugmentation().getAugmentationId();
+		_itemAug1 = ((short) augmentationId);
+		_itemAug2 = augmentationId >> 16;
 	}
 	
 	@Override

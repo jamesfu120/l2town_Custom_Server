@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
@@ -36,7 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRProductInfo;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Gnacik, UnAfraid
+ * This class handles the loading and parsing of {@code PrimeShop} data from XML files.<br>
+ * It maps configuration entries to {@code PrimeShopItem} objects for use in the game server.
+ * @author Gnacik, UnAfraid, BazookaRpm
  */
 public class PrimeShopData implements IXmlReader
 {
@@ -44,11 +50,20 @@ public class PrimeShopData implements IXmlReader
 	
 	private final Map<Integer, PrimeShopGroup> _primeItems = new LinkedHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code PrimeShopData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected PrimeShopData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the prime shop data from the configuration file.<br>
+	 * This method clears existing items and parses {@code data/PrimeShop.xml}.<br>
+	 * It logs a message indicating how many items were loaded or if the system is disabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -65,6 +80,13 @@ public class PrimeShopData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load shop data.<br>
+	 * This method reads XML nodes and populates the internal item map.<br>
+	 * It checks for enabled lists and processes each item entry.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -72,36 +94,29 @@ public class PrimeShopData implements IXmlReader
 		{
 			if ("list".equalsIgnoreCase(n.getNodeName()))
 			{
-				final NamedNodeMap at = n.getAttributes();
-				final Node attribute = at.getNamedItem("enabled");
+				final Node attribute = n.getAttributes().getNamedItem("enabled");
 				if ((attribute != null) && Boolean.parseBoolean(attribute.getNodeValue()))
 				{
 					for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
 					{
 						if ("item".equalsIgnoreCase(d.getNodeName()))
 						{
-							NamedNodeMap attrs = d.getAttributes();
-							Node att;
-							final StatSet set = new StatSet();
-							for (int i = 0; i < attrs.getLength(); i++)
-							{
-								att = attrs.item(i);
-								set.set(att.getNodeName(), att.getNodeValue());
-							}
-							
+							final StatSet set = new StatSet(parseAttributes(d));
+							final Integer productId = set.getInt("id");
 							final List<PrimeShopItem> items = new ArrayList<>();
+							boolean valid = true;
 							for (Node b = d.getFirstChild(); b != null; b = b.getNextSibling())
 							{
 								if ("item".equalsIgnoreCase(b.getNodeName()))
 								{
-									attrs = b.getAttributes();
-									
+									final NamedNodeMap attrs = b.getAttributes();
 									final int itemId = parseInteger(attrs, "itemId");
 									final ItemTemplate item = ItemData.getInstance().getTemplate(itemId);
 									if (item == null)
 									{
-										LOGGER.severe(getClass().getSimpleName() + ": Item template null for itemId: " + itemId + " brId: " + set.getInt("id"));
-										return;
+										LOGGER.severe(getClass().getSimpleName() + ": Item template null for itemId: " + itemId + " brId: " + productId);
+										valid = false;
+										break;
 									}
 									
 									final int count = parseInteger(attrs, "count");
@@ -109,7 +124,12 @@ public class PrimeShopData implements IXmlReader
 								}
 							}
 							
-							_primeItems.put(set.getInt("id"), new PrimeShopGroup(set, items));
+							if (!valid)
+							{
+								continue;
+							}
+							
+							_primeItems.put(productId, new PrimeShopGroup(set, items));
 						}
 					}
 				}
@@ -118,9 +138,11 @@ public class PrimeShopData implements IXmlReader
 	}
 	
 	/**
-	 * Displays product information for a specified item to a player.
-	 * @param player the {@link Player} to whom the product information will be shown.
-	 * @param productId the unique identifier of the item in the Prime Shop.
+	 * Displays the information for a specific product to a player.<br>
+	 * This method sends an {@code ExBRProductInfo} packet to the user.<br>
+	 * It checks if both the {@code Player} and the item exist before sending.
+	 * @param player The {@code Player} who will receive the information.
+	 * @param productId The unique ID of the product to display.
 	 */
 	public void showProductInfo(Player player, int productId)
 	{
@@ -134,9 +156,11 @@ public class PrimeShopData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a {@link PrimeShopGroup} item from the Prime Shop based on its unique ID.
-	 * @param productId the unique identifier of the item in the Prime Shop.
-	 * @return the {@link PrimeShopGroup} item associated with the specified ID, or {@code null} if not found.
+	 * Retrieves a {@code PrimeShopGroup} based on the provided ID.<br>
+	 * This method looks up the item in the internal data map.<br>
+	 * It returns {@code null} if no matching ID is found.
+	 * @param productId The unique identifier of the product to retrieve.
+	 * @return The {@code PrimeShopGroup} associated with the ID, or {@code null}.
 	 */
 	public PrimeShopGroup getItem(int productId)
 	{
@@ -144,14 +168,20 @@ public class PrimeShopData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves all items available in the Prime Shop.
-	 * @return a {@link Map} containing all Prime Shop items, where the key is the item ID and the value is the {@link PrimeShopGroup} item.
+	 * Retrieves all items available in the prime shop.<br>
+	 * This method returns a map of product IDs to their corresponding groups.
+	 * @return A {@code Map} containing all {@code PrimeShopGroup} objects.
 	 */
 	public Map<Integer, PrimeShopGroup> getPrimeItems()
 	{
 		return _primeItems;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code PrimeShopData}.<br>
+	 * This method ensures that only one instance of the data is used throughout the application.
+	 * @return The global instance of {@code PrimeShopData}.
+	 */
 	public static PrimeShopData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

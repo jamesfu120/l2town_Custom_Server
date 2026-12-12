@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of magical skill power effects to a character.<br>
+ * It modifies the {@code Stat} values associated with magical abilities.<br>
+ * Use this effect to dynamically adjust how much power is applied to magic skills.
  * @author Mobius
  */
 public class MagicalSkillPower extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code MagicalSkillPower} effect.<br>
+	 * This constructor initializes the power based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicalSkillPower(StatSet params)
 	{
 		super(params, Stat.MAGICAL_SKILL_POWER, Stat.SKILL_POWER_ADD);

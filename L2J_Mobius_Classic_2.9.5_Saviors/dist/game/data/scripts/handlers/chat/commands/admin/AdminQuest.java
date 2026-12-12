@@ -23,7 +23,7 @@ package handlers.chat.commands.admin;
 import java.io.File;
 import java.nio.file.Paths;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.TreeSet;
@@ -39,10 +39,15 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
 import org.l2jmobius.gameserver.mechanics.events.listeners.AbstractEventListener;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
+import org.l2jmobius.gameserver.mechanics.script.ScriptTimer;
+import org.l2jmobius.gameserver.mechanics.script.ScriptTimer.ScriptTimerKey;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.scripting.ScriptEngine;
 
+/**
+ * Handles the admin command for managing and interacting with quests.<br>
+ * This class allows administrators to trigger or manipulate {@code Quest} objects via chat commands.
+ */
 public class AdminQuest implements IAdminCommandHandler
 {
 	private static final Logger LOGGER = Logger.getLogger(AdminQuest.class.getName());
@@ -57,6 +62,13 @@ public class AdminQuest implements IAdminCommandHandler
 		"admin_quest_info"
 	};
 	
+	/**
+	 * Locates a {@code Quest} based on the provided identifier.<br>
+	 * It checks if the input is a number to fetch by ID.<br>
+	 * Otherwise, it searches for the script by its name.
+	 * @param script The unique identifier or name of the quest.
+	 * @return The matching {@code Quest} object or {@code null}.
+	 */
 	private static Quest findScript(String script)
 	{
 		if (StringUtil.isNumeric(script))
@@ -67,6 +79,13 @@ public class AdminQuest implements IAdminCommandHandler
 		return ScriptManager.getInstance().getScript(script);
 	}
 	
+	/**
+	 * Processes administrative commands related to quests and scripts.<br>
+	 * It handles reloading, loading, unloading, and displaying quest information.
+	 * @param command The raw string input from the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -255,9 +274,9 @@ public class AdminQuest implements IAdminCommandHandler
 				items = quest.getRegisteredItemIds().length + ":" + items.substring(2);
 			}
 			
-			for (List<QuestTimer> list : quest.getQuestTimers().values())
+			for (Map<ScriptTimerKey, ScriptTimer> list : quest.getScriptTimers().values())
 			{
-				for (QuestTimer timer : list)
+				for (ScriptTimer timer : list.values())
 				{
 					timers += "<tr><td colspan=\"4\"><table width=270 border=0 bgcolor=131210><tr><td width=270><font color=\"LEVEL\">" + timer.toString() + ":</font> <font color=00FF00>Active: " + timer.isActive() + " Repeatable: " + timer.isRepeating() + " Player: " + timer.getPlayer() + " Npc: " + timer.getNpc() + "</font></td></tr></table></td></tr>";
 					counter++;
@@ -299,6 +318,13 @@ public class AdminQuest implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Displays a list of scripts and directories to the player.<br>
+	 * This method generates an HTML message showing files in the specified path.<br>
+	 * It handles navigation and filters out hidden system files.
+	 * @param dir The directory path to display.
+	 * @param activeChar The {@code Player} who will receive the message.
+	 */
 	private void showDir(String dir, Player activeChar)
 	{
 		String replace = null;
@@ -382,6 +408,13 @@ public class AdminQuest implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Extracts the parent directory path from a given file path.<br>
+	 * It looks for the last occurrence of the {@code /} character.<br>
+	 * If no slash is found, it returns an empty string.
+	 * @param full The full path string to process.
+	 * @return The path leading up to the final directory or an empty string.
+	 */
 	private String getUpPath(String full)
 	{
 		final int index = full.lastIndexOf('/');
@@ -393,11 +426,22 @@ public class AdminQuest implements IAdminCommandHandler
 		return full.substring(0, index);
 	}
 	
+	/**
+	 * Extracts the quest name from a full path string.<br>
+	 * It splits the {@code String} by underscores and returns the first part.
+	 * @param full The full path of the quest script.
+	 * @return The extracted quest name as a {@code String}.
+	 */
 	private String getQuestName(String full)
 	{
 		return full.split("_")[0];
 	}
 	
+	/**
+	 * Retrieves the list of available admin quest commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

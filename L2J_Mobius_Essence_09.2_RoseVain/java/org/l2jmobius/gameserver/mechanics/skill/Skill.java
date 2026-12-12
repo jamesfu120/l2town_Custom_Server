@@ -42,12 +42,14 @@ import org.l2jmobius.gameserver.data.xml.SkillTreeData;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.AffectScopeHandler;
 import org.l2jmobius.gameserver.handler.IAffectScopeHandler;
 import org.l2jmobius.gameserver.handler.ITargetTypeHandler;
 import org.l2jmobius.gameserver.handler.TargetHandler;
+import org.l2jmobius.gameserver.managers.DuelManager;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -65,6 +67,11 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Represents a skill in the game world and handles its execution logic.<br>
+ * This class manages how skills interact with {@code Creature} entities and apply effects.<br>
+ * It serves as the primary data model for all skill mechanics.
+ */
 public class Skill
 {
 	private static final Logger LOGGER = Logger.getLogger(Skill.class.getName());
@@ -203,6 +210,7 @@ public class Skill
 	private final boolean _isNecessaryToggle;
 	private final boolean _deleteAbnormalOnLeave;
 	private final boolean _irreplaceableBuff; // Stays after death, on subclass change, cannot be canceled.
+	private final boolean _ignoreDebuffResist; // Debuff that Debuff Resistance cannot stop.
 	private final boolean _blockActionUseSkill; // Blocks the use skill client action and is not showed on skill list.
 	
 	private final int _toggleGroupId;
@@ -218,6 +226,12 @@ public class Skill
 	private final int _alternateEnemySkillId;
 	private final int _alternateAllySkillId;
 	
+	/**
+	 * Creates a new {@code Skill} instance using the provided data set.<br>
+	 * This constructor initializes all skill properties such as costs, ranges, and effects.<br>
+	 * It also parses complex strings for fan ranges, affect limits, and heights.
+	 * @param set The {@code StatSet} containing the raw skill configuration data.
+	 */
 	public Skill(StatSet set)
 	{
 		_id = set.getInt(".id");
@@ -373,6 +387,7 @@ public class Skill
 		_isNecessaryToggle = set.getBoolean("isNecessaryToggle", false);
 		_deleteAbnormalOnLeave = set.getBoolean("deleteAbnormalOnLeave", false);
 		_irreplaceableBuff = set.getBoolean("irreplaceableBuff", false);
+		_ignoreDebuffResist = set.getBoolean("ignoreDebuffResist", false);
 		_blockActionUseSkill = set.getBoolean("blockActionUseSkill", false);
 		_toggleGroupId = set.getInt("toggleGroupId", -1);
 		_attachToggleGroupId = set.getInt("attachToggleGroupId", -1);
@@ -416,21 +431,41 @@ public class Skill
 		_alternateAllySkillId = set.getInt("alternateAllySkillId", 0);
 	}
 	
+	/**
+	 * Retrieves the trait type associated with this skill.
+	 * @return the {@code TraitType} of the skill.
+	 */
 	public TraitType getTraitType()
 	{
 		return _traitType;
 	}
 	
+	/**
+	 * Retrieves the attribute type associated with this skill.<br>
+	 * This value determines which specific attribute is affected by the skill.
+	 * @return the {@code AttributeType} of the skill.
+	 */
 	public AttributeType getAttributeType()
 	{
 		return _attributeType;
 	}
 	
+	/**
+	 * Retrieves the numerical value of the attribute. <br>
+	 * This value corresponds to the {@code AttributeType} defined for this skill.
+	 * @return The current integer value of the attribute.
+	 */
 	public int getAttributeValue()
 	{
 		return _attributeValue;
 	}
 	
+	/**
+	 * Checks if the skill has an Area of Effect (AOE).<br>
+	 * This method returns {@code true} for various scope types like {@code FAN}, {@code RANGE}, or {@code SQUARE}.<br>
+	 * It returns {@code false} if the skill is not an AOE.
+	 * @return {@code true} if the skill is an AOE, otherwise {@code false}.
+	 */
 	public boolean isAOE()
 	{
 		switch (_affectScope)
@@ -450,20 +485,30 @@ public class Skill
 		return false;
 	}
 	
+	/**
+	 * Checks if the skill is a suicide attack.<br>
+	 * A suicide attack typically harms the user as well as the target.
+	 * @return {@code true} if it is a suicide attack, {@code false} otherwise.
+	 */
 	public boolean isSuicideAttack()
 	{
 		return _isSuicideAttack;
 	}
 	
+	/**
+	 * Checks if the skill can be used while a creature is transformed.<br>
+	 * This method returns {@code true} if the skill is passive.
+	 * @return {@code true} if the skill is allowed during transformation, {@code false} otherwise.
+	 */
 	public boolean allowOnTransform()
 	{
 		return isPassive();
 	}
 	
 	/**
-	 * Verify if this skill is abnormal instant.<br>
-	 * Herb buff skills yield {@code true} for this check.
-	 * @return {@code true} if the skill is abnormal instant, {@code false} otherwise
+	 * Checks if the skill is an abnormal instant effect.<br>
+	 * This determines if the abnormal status applies immediately.
+	 * @return {@code true} if it is an instant effect, {@code false} otherwise.
 	 */
 	public boolean isAbnormalInstant()
 	{
@@ -471,8 +516,9 @@ public class Skill
 	}
 	
 	/**
-	 * Gets the skill abnormal type.
-	 * @return the abnormal type
+	 * Retrieves the {@code AbnormalType} associated with this skill.<br>
+	 * This value determines how abnormal effects are handled for the skill.
+	 * @return the {@code AbnormalType} of the skill.
 	 */
 	public AbnormalType getAbnormalType()
 	{
@@ -480,8 +526,9 @@ public class Skill
 	}
 	
 	/**
-	 * Gets the skill subordination abnormal type.
-	 * @return the abnormal type
+	 * Retrieves the abnormal type associated with subordination.<br>
+	 * This value defines how a specific subordinate effect behaves.
+	 * @return the {@code AbnormalType} for this skill's subordination.
 	 */
 	public AbnormalType getSubordinationAbnormalType()
 	{
@@ -489,8 +536,9 @@ public class Skill
 	}
 	
 	/**
-	 * Gets the skill abnormal level.
-	 * @return the skill abnormal level
+	 * Retrieves the current level of the abnormal effect.<br>
+	 * This value represents the intensity or tier of the status.
+	 * @return The integer value of the {@code abnormalLevel}.
 	 */
 	public int getAbnormalLevel()
 	{
@@ -498,9 +546,9 @@ public class Skill
 	}
 	
 	/**
-	 * Gets the skill abnormal time.<br>
-	 * Is the base to calculate the duration of the continuous effects of this skill.
-	 * @return the abnormal time
+	 * Retrieves the duration of the abnormal effect.<br>
+	 * This value represents how long the effect lasts in time units.
+	 * @return The total time for the abnormal effect as an {@code int}.
 	 */
 	public int getAbnormalTime()
 	{
@@ -508,8 +556,9 @@ public class Skill
 	}
 	
 	/**
-	 * Gets the skill abnormal visual effect.
-	 * @return the abnormal visual effect
+	 * Retrieves the set of visual effects associated with abnormal actions.<br>
+	 * Returns an empty {@code Set} if no effects are defined.
+	 * @return A {@code Set} of {@code AbnormalVisualEffect} objects.
 	 */
 	public Set<AbnormalVisualEffect> getAbnormalVisualEffects()
 	{
@@ -517,8 +566,10 @@ public class Skill
 	}
 	
 	/**
-	 * Verify if the skill has abnormal visual effects.
-	 * @return {@code true} if the skill has abnormal visual effects, {@code false} otherwise
+	 * Checks if the skill has any abnormal visual effects.<br>
+	 * It returns {@code true} if the effect list is not {@code null} and contains items.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if there are abnormal visual effects, {@code false} otherwise.
 	 */
 	public boolean hasAbnormalVisualEffects()
 	{
@@ -526,27 +577,39 @@ public class Skill
 	}
 	
 	/**
-	 * Gets the skill magic level.
-	 * @return the skill magic level
+	 * Retrieves the magic level of the skill.<br>
+	 * This value determines how the skill interacts with magic-based mechanics.
+	 * @return the current {@code int} magic level.
 	 */
 	public int getMagicLevel()
 	{
 		return _magicLevel;
 	}
 	
+	/**
+	 * Retrieves the level bonus rate for this skill.<br>
+	 * This value determines how much the skill scales with the character's level.
+	 * @return the current level bonus rate as an {@code int}.
+	 */
 	public int getLvlBonusRate()
 	{
 		return _lvlBonusRate;
 	}
 	
+	/**
+	 * Retrieves the activation rate for this skill.<br>
+	 * This value determines how often the skill triggers successfully.
+	 * @return The current {@code int} activation rate.
+	 */
 	public int getActivateRate()
 	{
 		return _activateRate;
 	}
 	
 	/**
-	 * Return custom minimum skill/effect chance.
-	 * @return
+	 * Retrieves the minimum chance value for this skill.<br>
+	 * This value represents the lower bound of the activation probability.
+	 * @return The minimum chance as an {@code int}.
 	 */
 	public int getMinChance()
 	{
@@ -554,8 +617,9 @@ public class Skill
 	}
 	
 	/**
-	 * Return custom maximum skill/effect chance.
-	 * @return
+	 * Retrieves the maximum activation chance for this skill.<br>
+	 * This value represents the upper limit of the random chance range.
+	 * @return the maximum chance as an {@code int}.
 	 */
 	public int getMaxChance()
 	{
@@ -563,8 +627,9 @@ public class Skill
 	}
 	
 	/**
-	 * Return true if skill effects should be removed on any action except movement
-	 * @return
+	 * Checks if the skill effect is removed by any action.<br>
+	 * This check excludes movement actions from triggering removal.
+	 * @return {@code true} if the effect is removed on actions other than moving, {@code false} otherwise.
 	 */
 	public boolean isRemovedOnAnyActionExceptMove()
 	{
@@ -572,7 +637,10 @@ public class Skill
 	}
 	
 	/**
-	 * @return {@code true} if skill effects should be removed on damage
+	 * Checks if the skill effect is removed when damage is taken.<br>
+	 * Returns {@code true} if the effect should be cleared upon receiving damage.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating if the effect is removed on damage.
 	 */
 	public boolean isRemovedOnDamage()
 	{
@@ -580,7 +648,8 @@ public class Skill
 	}
 	
 	/**
-	 * @return {@code true} if skill effects should be removed on unequip weapon
+	 * Checks if the skill effect should be removed when a weapon is unequipped.
+	 * @return {@code true} if the effect is removed on unequipping, {@code false} otherwise.
 	 */
 	public boolean isRemovedOnUnequipWeapon()
 	{
@@ -588,7 +657,10 @@ public class Skill
 	}
 	
 	/**
-	 * @return {@code true} if skill can not be used in olympiad.
+	 * Checks if the skill is restricted during an Olympiad.<br>
+	 * Returns {@code true} if the skill cannot be used in an Olympiad.<br>
+	 * Returns {@code false} if the skill is allowed to be used.
+	 * @return a boolean indicating if the skill is blocked in an Olympiad.
 	 */
 	public boolean isBlockedInOlympiad()
 	{
@@ -596,8 +668,9 @@ public class Skill
 	}
 	
 	/**
-	 * Return the additional effect Id.
-	 * @return
+	 * Retrieves the unique identifier for the channeling skill.<br>
+	 * This value is used to identify specific skills that require continuous casting.
+	 * @return the {@code int} ID of the channeling skill.
 	 */
 	public int getChannelingSkillId()
 	{
@@ -605,8 +678,9 @@ public class Skill
 	}
 	
 	/**
-	 * Return character action after cast
-	 * @return
+	 * Retrieves the next action to be performed.<br>
+	 * This value determines what happens after the current skill action finishes.
+	 * @return the {@code NextActionType} of the next action.
 	 */
 	public NextActionType getNextAction()
 	{
@@ -614,7 +688,8 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the castRange.
+	 * Retrieves the maximum distance for casting this skill.
+	 * @return The cast range as an {@code int}.
 	 */
 	public int getCastRange()
 	{
@@ -622,7 +697,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the effectRange.
+	 * Retrieves the range of the effect.<br>
+	 * This value determines how far the skill's impact can reach.
+	 * @return the effect range as an {@code int}.
 	 */
 	public int getEffectRange()
 	{
@@ -630,7 +707,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the hpConsume.
+	 * Returns the amount of health consumed by this skill.<br>
+	 * This value represents the HP cost for the user.
+	 * @return The {@code int} value of the HP consumption.
 	 */
 	public int getHpConsume()
 	{
@@ -638,8 +717,8 @@ public class Skill
 	}
 	
 	/**
-	 * Gets the skill ID.
-	 * @return the skill ID
+	 * Retrieves the unique identifier for this skill.
+	 * @return The {@code int} ID of the skill.
 	 */
 	public int getId()
 	{
@@ -647,8 +726,8 @@ public class Skill
 	}
 	
 	/**
-	 * Verify if this skill is a debuff.
-	 * @return {@code true} if this skill is a debuff, {@code false} otherwise
+	 * Checks if the skill is classified as a debuff.
+	 * @return {@code true} if it is a debuff, {@code false} otherwise.
 	 */
 	public boolean isDebuff()
 	{
@@ -656,27 +735,37 @@ public class Skill
 	}
 	
 	/**
-	 * Verify if this skill is coming from Recovery Herb.
-	 * @return {@code true} if this skill is a recover herb, {@code false} otherwise
+	 * Checks if the skill is classified as a recovery herb.
+	 * @return {@code true} if it is a recovery herb, {@code false} otherwise.
 	 */
 	public boolean isRecoveryHerb()
 	{
 		return _isRecoveryHerb;
 	}
 	
+	/**
+	 * Retrieves the unique identifier used for displaying this skill.<br>
+	 * This ID is typically used in the user interface.
+	 * @return the {@code int} display ID of the skill.
+	 */
 	public int getDisplayId()
 	{
 		return _displayId;
 	}
 	
+	/**
+	 * Retrieves the display level of the skill.<br>
+	 * This value is used for showing the level to the user.
+	 * @return The current display level as an {@code int}.
+	 */
 	public int getDisplayLevel()
 	{
 		return _displayLevel;
 	}
 	
 	/**
-	 * Return skill basic property type.
-	 * @return
+	 * Retrieves the basic property of this skill.
+	 * @return the {@code BasicProperty} object.
 	 */
 	public BasicProperty getBasicProperty()
 	{
@@ -684,7 +773,8 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the how much items will be consumed.
+	 * Retrieves the number of items consumed by this skill.
+	 * @return The total count of items used.
 	 */
 	public int getItemConsumeCount()
 	{
@@ -692,7 +782,8 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the ID of item for consume.
+	 * Retrieves the unique identifier for the item consumed by this skill.
+	 * @return the {@code int} ID of the required item.
 	 */
 	public int getItemConsumeId()
 	{
@@ -700,7 +791,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Fame points consumed by this skill from caster
+	 * Retrieves the amount of fame points consumed by this skill.<br>
+	 * This value is used to determine the cost when a player activates the skill.
+	 * @return The number of fame points required for activation.
 	 */
 	public int getFamePointConsume()
 	{
@@ -708,7 +801,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Clan points consumed by this skill from caster's clan
+	 * Retrieves the amount of clan reputation consumed by this skill.<br>
+	 * This value determines how much reputation is deducted from the player.
+	 * @return the {@code int} value representing the clan reputation cost.
 	 */
 	public int getClanRepConsume()
 	{
@@ -716,7 +811,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the level.
+	 * Retrieves the current level of the skill.<br>
+	 * This value represents the progression level assigned to this {@code Skill}.
+	 * @return The integer level of the skill.
 	 */
 	public int getLevel()
 	{
@@ -724,7 +821,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the sub level.
+	 * Retrieves the current sub-level of the skill.<br>
+	 * This value represents a specific subdivision within the skill's hierarchy.
+	 * @return The integer value of the {@code _subLevel}.
 	 */
 	public int getSubLevel()
 	{
@@ -732,7 +831,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return isMagic integer value from the XML.
+	 * Retrieves the magic type of the skill.<br>
+	 * This value identifies how the skill interacts with magic mechanics.
+	 * @return the {@code int} value representing the magic type.
 	 */
 	public int getMagicType()
 	{
@@ -740,7 +841,10 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns true to set physical skills.
+	 * Checks if the skill is a physical attack.<br>
+	 * Returns {@code true} if the magic level is {@code 0}.<br>
+	 * Returns {@code false} otherwise.
+	 * @return {@code true} if the skill is physical, {@code false} otherwise.
 	 */
 	public boolean isPhysical()
 	{
@@ -748,7 +852,8 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns true to set magic skills.
+	 * Checks if the skill is classified as a magic type.
+	 * @return {@code true} if the skill is magic, {@code false} otherwise.
 	 */
 	public boolean isMagic()
 	{
@@ -756,7 +861,10 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns true to set static skills.
+	 * Checks if the skill is a static type.<br>
+	 * This method returns {@code true} if the magic level is equal to {@code 2}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the skill is static, {@code false} otherwise.
 	 */
 	public boolean isStatic()
 	{
@@ -764,7 +872,10 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns true to set dance skills.
+	 * Checks if the skill is classified as a dance.<br>
+	 * This method returns {@code true} if the magic level is equal to {@code 3}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the skill is a dance, {@code false} otherwise.
 	 */
 	public boolean isDance()
 	{
@@ -772,7 +883,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns true to set static reuse.
+	 * Checks if the skill allows for static reuse.<br>
+	 * This determines whether a skill can be reused immediately.
+	 * @return {@code true} if static reuse is enabled, {@code false} otherwise.
 	 */
 	public boolean isStaticReuse()
 	{
@@ -780,7 +893,8 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the mpConsume.
+	 * Retrieves the amount of mana consumed by this skill.
+	 * @return the {@code int} value representing the mana cost.
 	 */
 	public int getMpConsume()
 	{
@@ -788,7 +902,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Returns the mpInitialConsume.
+	 * Retrieves the initial mana cost for this skill.<br>
+	 * This value represents the base amount of {@code mp} consumed when the skill is first cast.
+	 * @return The initial mana consumption as an {@code int}.
 	 */
 	public int getMpInitialConsume()
 	{
@@ -796,7 +912,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return Mana consumption per channeling tick.
+	 * Retrieves the amount of mana consumed per channeling tick.<br>
+	 * This value determines how much {@code mp} is deducted during a continuous skill cast.
+	 * @return The mana cost per channeling interval as an {@code int}.
 	 */
 	public int getMpPerChanneling()
 	{
@@ -804,7 +922,8 @@ public class Skill
 	}
 	
 	/**
-	 * @return the skill name
+	 * Retrieves the name of the skill.
+	 * @return The {@code String} name of the skill.
 	 */
 	public String getName()
 	{
@@ -812,7 +931,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return the reuse delay
+	 * Gets the cooldown time for reusing this skill.<br>
+	 * This value determines how long a player must wait before using the skill again.
+	 * @return The reuse delay in milliseconds.
 	 */
 	public int getReuseDelay()
 	{
@@ -820,30 +941,48 @@ public class Skill
 	}
 	
 	/**
-	 * @return the skill ID from which the reuse delay should be taken.
+	 * Retrieves the reuse delay group for this skill.<br>
+	 * This value determines which category of cooldown applies to the skill.
+	 * @return The integer ID of the reuse delay group.
 	 */
 	public int getReuseDelayGroup()
 	{
 		return _reuseDelayGroup;
 	}
 	
+	/**
+	 * Retrieves the unique hash code for skill reuse.<br>
+	 * This value is used to identify specific reuse mechanics.
+	 * @return The {@code long} hash code of the reuse mechanic.
+	 */
 	public long getReuseHashCode()
 	{
 		return _reuseHashCode;
 	}
 	
+	/**
+	 * Retrieves the hit time for this skill.<br>
+	 * This value represents how long it takes for the skill to land.
+	 * @return the hit time as an {@code int}.
+	 */
 	public int getHitTime()
 	{
 		return _hitTime;
 	}
 	
+	/**
+	 * Retrieves the time required to cancel a hit.<br>
+	 * This value determines how long an action can be interrupted.
+	 * @return The {@code double} value representing the hit cancel time.
+	 */
 	public double getHitCancelTime()
 	{
 		return _hitCancelTime;
 	}
 	
 	/**
-	 * @return the cool time
+	 * Retrieves the current cooldown time for this skill.
+	 * @return The cooldown value as an {@code int}.
 	 */
 	public int getCoolTime()
 	{
@@ -851,7 +990,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return the target type of the skill : SELF, TARGET, SUMMON, GROUND...
+	 * Retrieves the target type for this skill.<br>
+	 * This indicates what kind of entity can be targeted by the skill.
+	 * @return the {@code TargetType} of the skill.
 	 */
 	public TargetType getTargetType()
 	{
@@ -859,7 +1000,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return the affect scope of the skill : SINGLE, FAN, SQUARE, PARTY, PLEDGE...
+	 * Retrieves the scope of the effect for this skill.<br>
+	 * This defines which targets or areas are affected by the skill.
+	 * @return the {@code AffectScope} associated with this skill.
 	 */
 	public AffectScope getAffectScope()
 	{
@@ -867,7 +1010,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return the affect object of the skill : All, Clan, Friend, NotFriend, Invisible...
+	 * Retrieves the {@code AffectObject} associated with this skill.<br>
+	 * This object contains specific data regarding how the effect is applied.
+	 * @return the {@code AffectObject} instance.
 	 */
 	public AffectObject getAffectObject()
 	{
@@ -875,7 +1020,9 @@ public class Skill
 	}
 	
 	/**
-	 * @return the AOE range of the skill.
+	 * Retrieves the range of the effect. <br>
+	 * This value determines how far the skill's impact can reach.
+	 * @return The effect range as an {@code int}.
 	 */
 	public int getAffectRange()
 	{
@@ -883,7 +1030,8 @@ public class Skill
 	}
 	
 	/**
-	 * @return the AOE fan range of the skill.
+	 * Retrieves the range of the fan effect.
+	 * @return an {@code int[]} containing the fan range values.
 	 */
 	public int[] getFanRange()
 	{
@@ -891,7 +1039,10 @@ public class Skill
 	}
 	
 	/**
-	 * @return the maximum amount of targets the skill can affect or 0 if unlimited.
+	 * Retrieves the current limit for effects.<br>
+	 * This method calculates a value based on the defined limits.<br>
+	 * It adds a random value to the base limit if any are set.
+	 * @return The calculated effect limit as an {@code int}.
 	 */
 	public int getAffectLimit()
 	{
@@ -903,187 +1054,344 @@ public class Skill
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the minimum height for an effect.<br>
+	 * This value is used to determine vertical positioning.
+	 * @return The minimum height as an {@code int}.
+	 */
 	public int getAffectHeightMin()
 	{
 		return _affectHeight[0];
 	}
 	
+	/**
+	 * Retrieves the maximum height for an effect.<br>
+	 * This value is stored in the {@code _affectHeight} array.
+	 * @return The maximum height as an {@code int}.
+	 */
 	public int getAffectHeightMax()
 	{
 		return _affectHeight[1];
 	}
 	
+	/**
+	 * Checks if the current operation type is active.<br>
+	 * This method delegates the check to the internal {@code _operateType} object.
+	 * @return {@code true} if the operation is active, {@code false} otherwise.
+	 */
 	public boolean isActive()
 	{
 		return _operateType.isActive();
 	}
 	
+	/**
+	 * Checks if the skill is a passive type.<br>
+	 * This method returns {@code true} if the skill does not require activation.<br>
+	 * It returns {@code false} if the skill is an active ability.
+	 * @return {@code true} if the skill is passive, {@code false} otherwise.
+	 */
 	public boolean isPassive()
 	{
 		return _operateType.isPassive();
 	}
 	
+	/**
+	 * Checks if the skill operation type is a toggle.<br>
+	 * This method returns {@code true} if the skill can be toggled on or off.
+	 * @return {@code true} if it is a toggle, {@code false} otherwise.
+	 */
 	public boolean isToggle()
 	{
 		return _operateType.isToggle();
 	}
 	
+	/**
+	 * Checks if the skill operates as an aura.<br>
+	 * An aura effect typically stays active around a creature.
+	 * @return {@code true} if the skill is an aura, {@code false} otherwise.
+	 */
 	public boolean isAura()
 	{
 		return _operateType.isAura();
 	}
 	
+	/**
+	 * Checks if messages for this skill should be hidden.<br>
+	 * This returns {@code true} if either the local flag or the operation type requires hiding messages.
+	 * @return {@code true} if messages are hidden, {@code false} otherwise.
+	 */
 	public boolean isHidingMessages()
 	{
 		return _isHidingMessages || _operateType.isHidingMessages();
 	}
 	
+	/**
+	 * Checks if the operation type prevents broadcasting.<br>
+	 * This method returns {@code true} if the action should not be sent to other clients.
+	 * @return {@code true} if the operation is not broadcastable, {@code false} otherwise.
+	 */
 	public boolean isNotBroadcastable()
 	{
 		return _operateType.isNotBroadcastable();
 	}
 	
+	/**
+	 * Checks if the skill has a continuous effect.<br>
+	 * This returns {@code true} if either the operation type or the self-continuous property is active.
+	 * @return {@code true} if the skill is continuous, otherwise {@code false}.
+	 */
 	public boolean isContinuous()
 	{
 		return _operateType.isContinuous() || isSelfContinuous();
 	}
 	
+	/**
+	 * Checks if the skill operation type allows for flying.<br>
+	 * This method returns {@code true} if the action can be performed while flying.
+	 * @return {@code true} if it is a fly type, {@code false} otherwise.
+	 */
 	public boolean isFlyType()
 	{
 		return _operateType.isFlyType();
 	}
 	
+	/**
+	 * Checks if the skill's operation type is self-continuous.<br>
+	 * This determines if the effect applies to the caster continuously.
+	 * @return {@code true} if the operation is self-continuous, {@code false} otherwise.
+	 */
 	public boolean isSelfContinuous()
 	{
 		return _operateType.isSelfContinuous();
 	}
 	
+	/**
+	 * Checks if the skill requires channeling.<br>
+	 * This method returns {@code true} if the skill's operation type is a channeling action.
+	 * @return {@code true} if the skill is a channeling skill, {@code false} otherwise.
+	 */
 	public boolean isChanneling()
 	{
 		return _operateType.isChanneling();
 	}
 	
+	/**
+	 * Checks if the skill is a triggered skill.<br>
+	 * This returns {@code true} if the skill can be activated automatically.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the skill is triggered, {@code false} otherwise.
+	 */
 	public boolean isTriggeredSkill()
 	{
 		return _isTriggeredSkill;
 	}
 	
+	/**
+	 * Checks if the skill belongs to a synergy type.<br>
+	 * This method returns {@code true} if the skill is part of a synergy.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if it is a synergy skill, {@code false} otherwise.
+	 */
 	public boolean isSynergySkill()
 	{
 		return _operateType.isSynergy();
 	}
 	
+	/**
+	 * Retrieves the operation type of the skill.<br>
+	 * This value determines how the skill behaves during execution.
+	 * @return the {@code SkillOperateType} of this skill.
+	 */
 	public SkillOperateType getOperateType()
 	{
 		return _operateType;
 	}
 	
 	/**
-	 * Verify if the skill is a transformation skill.
-	 * @return {@code true} if the skill is a transformation, {@code false} otherwise
+	 * Checks if the skill results in a transformation.<br>
+	 * This returns {@code true} if the {@code abnormalType} is either {@code TRANSFORM} or {@code CHANGEBODY}.
+	 * @return {@code true} if the skill is a transformation, {@code false} otherwise.
 	 */
 	public boolean isTransformation()
 	{
 		return (_abnormalType == AbnormalType.TRANSFORM) || (_abnormalType == AbnormalType.CHANGEBODY);
 	}
 	
+	/**
+	 * Retrieves the current effect point value.<br>
+	 * This value represents the specific point assigned to the effect.
+	 * @return the current {@code int} value of the effect point.
+	 */
 	public int getEffectPoint()
 	{
 		return _effectPoint;
 	}
 	
+	/**
+	 * Checks if the skill contains specific physical attack effects.<br>
+	 * It verifies if the skill includes {@code PHYSICAL_ATTACK} or {@code PHYSICAL_ATTACK_HP_LINK}.
+	 * @return {@code true} if any of these effect types are present, otherwise {@code false}.
+	 */
 	public boolean useSoulShot()
 	{
 		return hasEffectType(EffectType.PHYSICAL_ATTACK, EffectType.PHYSICAL_ATTACK_HP_LINK);
 	}
 	
+	/**
+	 * Checks if the skill is a spirit shot.<br>
+	 * This method returns {@code true} if the magic level is equal to {@code 1}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the skill is a spirit shot, {@code false} otherwise.
+	 */
 	public boolean useSpiritShot()
 	{
 		return _magic == 1;
 	}
 	
+	/**
+	 * Checks if the skill includes a fishing effect.<br>
+	 * This method returns {@code true} if the skill is associated with {@code EffectType.FISHING}.
+	 * @return {@code true} if the skill has a fishing effect, otherwise {@code false}.
+	 */
 	public boolean useFishShot()
 	{
 		return hasEffectType(EffectType.FISHING);
 	}
 	
+	/**
+	 * Retrieves the minimum pledge class required for this skill.<br>
+	 * This value determines if a player meets the necessary requirements to use it.
+	 * @return the minimum pledge class level as an {@code int}.
+	 */
 	public int getMinPledgeClass()
 	{
 		return _minPledgeClass;
 	}
 	
+	/**
+	 * Checks if the skill is classified as a hero skill.<br>
+	 * This method queries the {@code SkillTreeData} based on the current ID and level.
+	 * @return {@code true} if it is a hero skill, {@code false} otherwise.
+	 */
 	public boolean isHeroSkill()
 	{
 		return SkillTreeData.getInstance().isHeroSkill(_id, _level);
 	}
 	
+	/**
+	 * Checks if the skill is a GMS skill.<br>
+	 * This method verifies the skill status based on its ID and level.
+	 * @return {@code true} if it is a GMS skill, {@code false} otherwise.
+	 */
 	public boolean isGMSkill()
 	{
 		return SkillTreeData.getInstance().isGMSkill(_id, _level);
 	}
 	
+	/**
+	 * Checks if the skill belongs to the 7 Signs group.<br>
+	 * This is determined by comparing the {@code id}.
+	 * @return {@code true} if the ID is between 4361 and 4366 inclusive, otherwise {@code false}.
+	 */
 	public boolean is7Signs()
 	{
 		return (_id > 4360) && (_id < 4367);
 	}
 	
 	/**
-	 * Verify if this is a healing potion skill.
-	 * @return {@code true} if this is a healing potion skill, {@code false} otherwise
+	 * Checks if the skill provides health recovery.<br>
+	 * This method returns {@code true} if the {@code AbnormalType} is set to {@code HP_RECOVER}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if this is a healing skill, {@code false} otherwise.
 	 */
 	public boolean isHealingPotionSkill()
 	{
 		return _abnormalType == AbnormalType.HP_RECOVER;
 	}
 	
+	/**
+	 * Returns the maximum amount of light souls that can be consumed.<br>
+	 * This value is retrieved from the internal configuration of the skill.
+	 * @return the maximum light soul consumption count as an {@code int}.
+	 */
 	public int getMaxLightSoulConsumeCount()
 	{
 		return _lightSoulMaxConsume;
 	}
 	
+	/**
+	 * Returns the maximum number of Shadow Souls that can be consumed.<br>
+	 * This value is retrieved from the internal configuration.
+	 * @return the maximum consumption count as an {@code int}.
+	 */
 	public int getMaxShadowSoulConsumeCount()
 	{
 		return _shadowSoulMaxConsume;
 	}
 	
+	/**
+	 * Retrieves the amount of charge consumed by this skill.
+	 * @return the {@code int} value representing the charge consumption.
+	 */
 	public int getChargeConsumeCount()
 	{
 		return _chargeConsume;
 	}
 	
+	/**
+	 * Checks if the skill effect persists after the owner dies.<br>
+	 * This returns {@code true} if any of the stay-after-death conditions are met.
+	 * @return {@code true} if the effect remains active, {@code false} otherwise.
+	 */
 	public boolean isStayAfterDeath()
 	{
 		return _stayAfterDeath || _irreplaceableBuff || _isNecessaryToggle;
 	}
 	
+	/**
+	 * Checks if the skill has a negative effect.<br>
+	 * This method returns {@code true} if the internal effect point is less than {@code 0}.
+	 * @return {@code true} if the effect is negative, otherwise {@code false}.
+	 */
 	public boolean hasNegativeEffect()
 	{
 		return _effectPoint < 0;
 	}
 	
+	/**
+	 * Retrieves the ID of the alternate skill used against enemies.<br>
+	 * This value is returned when an enemy performs a specific counter action.
+	 * @return the {@code int} identifier for the alternate enemy skill.
+	 */
 	public int getAlternateEnemySkillId()
 	{
 		return _alternateEnemySkillId;
 	}
 	
+	/**
+	 * Retrieves the ID of the alternate ally skill.<br>
+	 * This value is used to determine which secondary skill is triggered for allies.
+	 * @return the {@code int} ID of the alternate ally skill.
+	 */
 	public int getAlternateAllySkillId()
 	{
 		return _alternateAllySkillId;
 	}
 	
+	/**
+	 * Checks if the {@code creature} can use a skill on the specified {@code object}.<br>
+	 * It validates the general and the target conditions of the skill.<br>
+	 * If requirements are not met, it may send a system message to the {@code creature}.
+	 * @param creature The entity attempting to use the skill.
+	 * @param object The target of the skill.
+	 * @param sendMessage Whether to notify the {@code creature} if the skill fails.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	public boolean checkCondition(Creature creature, WorldObject object, boolean sendMessage)
 	{
 		if (creature.isFakePlayer() || (creature.isGM() && !GeneralConfig.GM_SKILL_RESTRICTION))
 		{
 			return true;
-		}
-		
-		if (creature.isPlayer() && creature.asPlayer().isMounted() && hasNegativeEffect() && !MountEnabledSkillList.contains(_id))
-		{
-			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_CANNOT_BE_USED_THE_REQUIREMENTS_ARE_NOT_MET);
-			sm.addSkillName(_id);
-			creature.sendPacket(sm);
-			return false;
 		}
 		
 		if (!checkConditions(SkillConditionScope.GENERAL, creature, object) || !checkConditions(SkillConditionScope.TARGET, creature, object))
@@ -1102,11 +1410,13 @@ public class Skill
 	}
 	
 	/**
-	 * @param creature the creature that requests getting the skill target.
-	 * @param forceUse if character pressed ctrl (force pick target)
-	 * @param dontMove if character pressed shift (do not move and pick target only if in range)
-	 * @param sendMessage send SystemMessageId packet if target is incorrect.
-	 * @return {@code WorldObject} this skill can be used on, or {@code null} if there is no such.
+	 * Finds the target {@code WorldObject} for a specific {@code Creature}.<br>
+	 * This method determines which object will be affected by an action.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param forceUse Whether to ignore normal restrictions and force the use of the target.
+	 * @param dontMove Whether to prevent the actor from moving toward the target.
+	 * @param sendMessage Whether to send a message to the player regarding the target selection.
+	 * @return The {@code WorldObject} selected as the target, or {@code null} if no target is found.
 	 */
 	public WorldObject getTarget(Creature creature, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
@@ -1114,12 +1424,15 @@ public class Skill
 	}
 	
 	/**
-	 * @param creature the creature that requests getting the skill target.
-	 * @param seletedTarget the target that has been selected by this character to be checked.
-	 * @param forceUse if character pressed ctrl (force pick target)
-	 * @param dontMove if character pressed shift (do not move and pick target only if in range)
-	 * @param sendMessage send SystemMessageId packet if target is incorrect.
-	 * @return the selected {@code WorldObject} this skill can be used on, or {@code null} if there is no such.
+	 * Determines the target for a specific skill based on its target type.<br>
+	 * This method uses the appropriate {@code TargetHandler} to find the valid {@code WorldObject}.<br>
+	 * If no handler is found, it sends an error message to the {@code Creature}.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param seletedTarget The currently selected {@code WorldObject} target.
+	 * @param forceUse Whether to ignore certain restrictions when forcing the use of the skill.
+	 * @param dontMove Whether the {@code Creature} should remain stationary during the process.
+	 * @param sendMessage Whether to send a confirmation message to the user.
+	 * @return The resulting {@code WorldObject} target, or {@code null} if no target is found.
 	 */
 	public WorldObject getTarget(Creature creature, WorldObject seletedTarget, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
@@ -1141,9 +1454,12 @@ public class Skill
 	}
 	
 	/**
-	 * @param creature the creature that needs to gather targets.
-	 * @param target the initial target activeChar is focusing upon.
-	 * @return list containing objects gathered in a specific geometric way that are valid to be affected by this skill.
+	 * Determines which {@code WorldObject} instances are affected by the skill.<br>
+	 * This method uses the appropriate {@code IAffectScopeHandler} based on the skill's scope.<br>
+	 * It also ensures that monsters cannot apply positive effects to playable characters.
+	 * @param creature The {@code Creature} casting the skill.
+	 * @param target The primary {@code WorldObject} targeted by the skill.
+	 * @return A list of affected {@code WorldObject} instances, or {@code null} if no handler is found or the target is invalid.
 	 */
 	public List<WorldObject> getTargetsAffected(Creature creature, WorldObject target)
 	{
@@ -1183,9 +1499,12 @@ public class Skill
 	}
 	
 	/**
-	 * @param creature the creature that needs to gather targets.
-	 * @param target the initial target activeChar is focusing upon.
-	 * @param action for each affected target.
+	 * Executes an action for all objects affected by the skill's scope.<br>
+	 * This method uses the {@code AffectScopeHandler} to determine which targets are impacted.<br>
+	 * If no handler is found, a message is sent to the {@code creature}.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param target The primary {@code WorldObject} being targeted.
+	 * @param action The {@code Consumer} defining what to do with each affected object.
 	 */
 	public void forEachTargetAffected(Creature creature, WorldObject target, Consumer<? super WorldObject> action)
 	{
@@ -1213,9 +1532,11 @@ public class Skill
 	}
 	
 	/**
-	 * Adds an effect to the effect list for the given effect scope.
-	 * @param effectScope the effect scope
-	 * @param effect the effect
+	 * Adds a specific effect to an existing scope.<br>
+	 * This method stores the {@code AbstractEffect} inside the provided {@code EffectScope}.<br>
+	 * If the scope does not exist yet, it will be created automatically.
+	 * @param effectScope The category or scope where the effect should be stored.
+	 * @param effect The specific effect to add to the list.
 	 */
 	public void addEffect(EffectScope effectScope, AbstractEffect effect)
 	{
@@ -1223,9 +1544,10 @@ public class Skill
 	}
 	
 	/**
-	 * Gets the skill effects.
-	 * @param effectScope the effect scope
-	 * @return the list of effects for the give scope
+	 * Retrieves the list of effects associated with a specific scope.<br>
+	 * This method looks up the {@code AbstractEffect} objects based on the provided {@code EffectScope}.
+	 * @param effectScope The scope used to identify which effects to return.
+	 * @return A {@code List} of {@code AbstractEffect} objects matching the given scope.
 	 */
 	public List<AbstractEffect> getEffects(EffectScope effectScope)
 	{
@@ -1233,9 +1555,11 @@ public class Skill
 	}
 	
 	/**
-	 * Verify if this skill has effects for the given scope.
-	 * @param effectScope the effect scope
-	 * @return {@code true} if this skill has effects for the given scope, {@code false} otherwise
+	 * Checks if there are any active effects for a specific scope.<br>
+	 * It returns {@code true} if the list of effects is not empty.<br>
+	 * It returns {@code false} if no effects exist or the list is {@code null}.
+	 * @param effectScope The {@code EffectScope} to check for active effects.
+	 * @return {@code true} if effects are present, otherwise {@code false}.
 	 */
 	public boolean hasEffects(EffectScope effectScope)
 	{
@@ -1244,11 +1568,13 @@ public class Skill
 	}
 	
 	/**
-	 * Applies the effects from this skill to the target for the given effect scope.
-	 * @param effectScope the effect scope
-	 * @param info the buff info
-	 * @param applyInstantEffects if {@code true} instant effects will be applied to the effected
-	 * @param addContinuousEffects if {@code true} continuous effects will be applied to the effected
+	 * Applies effects to a target based on the provided scope and information.<br>
+	 * This method processes both instant and continuous effects depending on the boolean flags.<br>
+	 * It checks for success before applying any changes to the creatures.
+	 * @param effectScope The scope used to determine which effects should be applied.
+	 * @param info The data containing the effector, effected creature, and other context.
+	 * @param applyInstantEffects Set to {@code true} to allow the application of instant effects.
+	 * @param addContinuousEffects Set to {@code true} to allow the addition of continuous effects.
 	 */
 	public void applyEffectScope(EffectScope effectScope, BuffInfo info, boolean applyInstantEffects, boolean addContinuousEffects)
 	{
@@ -1258,28 +1584,35 @@ public class Skill
 			{
 				if (effect.isInstant())
 				{
-					if (applyInstantEffects && effect.calcSuccess(info.getEffector(), info.getEffected(), this))
+					if (applyInstantEffects)
 					{
-						effect.instant(info.getEffector(), info.getEffected(), this, info.getItem());
+						final Creature effector = info.getEffector();
+						final Creature effected = info.getEffected();
+						if (effect.calcSuccess(effector, effected, this))
+						{
+							effect.instant(effector, effected, this, info.getItem());
+						}
 					}
 				}
 				else if (addContinuousEffects)
 				{
+					final Creature effector = info.getEffector();
+					final Creature effected = info.getEffected();
 					if (applyInstantEffects)
 					{
-						effect.continuousInstant(info.getEffector(), info.getEffected(), this, info.getItem());
+						effect.continuousInstant(effector, effected, this, info.getItem());
 					}
 					
-					if (effect.canStart(info.getEffector(), info.getEffected(), this))
+					if (effect.canStart(effector, effected, this))
 					{
 						info.addEffect(effect);
 					}
 					
 					// Tempfix for hp/mp regeneration.
 					// TODO: Find where regen stops and make a proper fix
-					if (info.getEffected().isPlayer() && !hasNegativeEffect())
+					if (effected.isPlayer() && !hasNegativeEffect())
 					{
-						info.getEffected().asPlayer().getStatus().startHpMpRegeneration();
+						effected.asPlayer().getStatus().startHpMpRegeneration();
 					}
 				}
 			}
@@ -1287,10 +1620,10 @@ public class Skill
 	}
 	
 	/**
-	 * Method overload for {@link Skill#applyEffects(Creature, Creature, boolean, boolean, boolean, int, Item)}.<br>
-	 * Simplify the calls.
-	 * @param effector the caster of the skill
-	 * @param effected the target of the effect
+	 * Applies the effects of a skill from one creature to another.<br>
+	 * This method handles the logic for transferring status changes or buffs.
+	 * @param effector The {@code Creature} that is casting or initiating the effect.
+	 * @param effected The {@code Creature} that will receive the effect.
 	 */
 	public void applyEffects(Creature effector, Creature effected)
 	{
@@ -1298,11 +1631,12 @@ public class Skill
 	}
 	
 	/**
-	 * Method overload for {@link Skill#applyEffects(Creature, Creature, boolean, boolean, boolean, int, Item)}.<br>
-	 * Simplify the calls.
-	 * @param effector the caster of the skill
-	 * @param effected the target of the effect
-	 * @param item
+	 * Applies the effects of a skill to a target.<br>
+	 * This method processes the interaction between an effector and an affected creature.<br>
+	 * It uses the provided {@code Item} to determine specific effect parameters.
+	 * @param effector The {@code Creature} that is casting or triggering the effect.
+	 * @param effected The {@code Creature} that receives the effect.
+	 * @param item The {@code Item} used to trigger the effect.
 	 */
 	public void applyEffects(Creature effector, Creature effected, Item item)
 	{
@@ -1310,12 +1644,12 @@ public class Skill
 	}
 	
 	/**
-	 * Method overload for {@link Skill#applyEffects(Creature, Creature, boolean, boolean, boolean, int, Item)}.<br>
-	 * Simplify the calls, allowing abnormal time time customization.
-	 * @param effector the caster of the skill
-	 * @param effected the target of the effect
-	 * @param instant if {@code true} instant effects will be applied to the effected
-	 * @param abnormalTime custom abnormal time, if equal or lesser than zero will be ignored
+	 * Applies the effects of a skill from one creature to another.<br>
+	 * This method handles both immediate and delayed effect logic.
+	 * @param effector The {@code Creature} that is casting or triggering the effect.
+	 * @param effected The {@code Creature} that will receive the effect.
+	 * @param instant A boolean indicating if the effect should happen immediately.
+	 * @param abnormalTime The duration of the abnormal effect in milliseconds.
 	 */
 	public void applyEffects(Creature effector, Creature effected, boolean instant, int abnormalTime)
 	{
@@ -1323,14 +1657,16 @@ public class Skill
 	}
 	
 	/**
-	 * Applies the effects from this skill to the target.
-	 * @param effector the caster of the skill
-	 * @param effected the target of the effect
-	 * @param self if {@code true} self-effects will be casted on the caster
-	 * @param passive if {@code true} passive effects will be applied to the effector
-	 * @param instant if {@code true} instant effects will be applied to the effected
-	 * @param abnormalTime custom abnormal time, if equal or lesser than zero will be ignored
-	 * @param item
+	 * Applies the effects of a skill to a target creature.<br>
+	 * This method handles different scopes such as self, passive, and continuous effects.<br>
+	 * It also manages special logic for aura resets and buff sharing with summons.
+	 * @param effector The {@code Creature} who is casting or initiating the effect.
+	 * @param effected The {@code Creature} who will receive the effect.
+	 * @param self Whether the effect is being applied to the caster themselves.
+	 * @param passive Whether the effect is a passive buff.
+	 * @param instant Whether the effect should be applied instantly rather than as a duration.
+	 * @param abnormalTime The amount of time for abnormal effects, if applicable.
+	 * @param item The {@code Item} associated with this effect application.
 	 */
 	public void applyEffects(Creature effector, Creature effected, boolean self, boolean passive, boolean instant, int abnormalTime, Item item)
 	{
@@ -1366,19 +1702,38 @@ public class Skill
 			
 			applyEffectScope(EffectScope.GENERAL, info, instant, addContinuousEffects);
 			
-			final EffectScope pvpOrPveEffectScope = effector.isPlayable() && effected.isAttackable() ? EffectScope.PVE : effector.isPlayable() && effected.isPlayable() ? EffectScope.PVP : null;
-			applyEffectScope(pvpOrPveEffectScope, info, instant, addContinuousEffects);
+			final boolean effectorIsPlayable = effector.isPlayable();
+			if (effectorIsPlayable && effected.isAttackable())
+			{
+				applyEffectScope(EffectScope.PVE, info, instant, addContinuousEffects);
+			}
+			else if (effectorIsPlayable)
+			{
+				applyEffectScope(EffectScope.PVP, info, instant, addContinuousEffects);
+			}
+			else
+			{
+				applyEffectScope(null, info, instant, addContinuousEffects);
+			}
+			
 			if (addContinuousEffects)
 			{
 				// Aura skills reset the abnormal time.
-				final BuffInfo existingInfo = _operateType.isAura() ? effected.getEffectList().getBuffInfoBySkillId(skillId) : null;
+				final EffectList effectedEffectList = effected.getEffectList();
+				final BuffInfo existingInfo = _operateType.isAura() ? effectedEffectList.getBuffInfoBySkillId(skillId) : null;
 				if (existingInfo != null)
 				{
 					existingInfo.resetAbnormalTime(info.getAbnormalTime());
 				}
 				else
 				{
-					effected.getEffectList().add(info);
+					effectedEffectList.add(info);
+				}
+				
+				// Debuffs received during a duel are removed when the duel ends.
+				if (_isDebuff && effected.isPlayer() && effected.asPlayer().isInDuel())
+				{
+					DuelManager.getInstance().onBuff(effected.asPlayer(), this);
 				}
 				
 				// Check for mesmerizing debuffs and increase resist level.
@@ -1440,9 +1795,12 @@ public class Skill
 			
 			// Support for buff sharing feature.
 			// Avoiding Servitor Share since it's implementation already "shares" the effect.
-			if (addContinuousEffects && _isSharedWithSummon && info.getEffected().isPlayer() && isContinuous() && !_isDebuff && info.getEffected().hasServitors())
+			if (addContinuousEffects && _isSharedWithSummon)
 			{
-				info.getEffected().getServitors().values().forEach(s -> applyEffects(effector, s, false, 0));
+				if (effector.isPlayer() && isContinuous() && !_isDebuff && effector.hasServitors())
+				{
+					effector.getServitors().values().forEach(s -> applyEffects(effector, s, false, 0));
+				}
 			}
 		}
 		
@@ -1464,9 +1822,11 @@ public class Skill
 	}
 	
 	/**
-	 * Applies the channeling effects from this skill to the target.
-	 * @param effector the caster of the skill
-	 * @param effected the target of the effect
+	 * Applies channeling effects to a target creature.<br>
+	 * This method checks if the {@code effected} target is {@code null}.<br>
+	 * If the target exists, it applies the effect using the {@code CHANNELING} scope.
+	 * @param effector The {@code Creature} casting or initiating the effect.
+	 * @param effected The {@code Creature} receiving the effect.
 	 */
 	public void applyChannelingEffects(Creature effector, Creature effected)
 	{
@@ -1481,9 +1841,10 @@ public class Skill
 	}
 	
 	/**
-	 * Activates a skill for the given creature and targets.
-	 * @param caster the caster
-	 * @param targets the targets
+	 * Activates a skill for a specific caster on a group of targets.<br>
+	 * This method processes the skill logic and applies effects to all objects in the collection.
+	 * @param caster The {@code Creature} who is performing the skill action.
+	 * @param targets A {@code Collection} of {@code WorldObject} entities that will be affected by the skill.
 	 */
 	public void activateSkill(Creature caster, Collection<WorldObject> targets)
 	{
@@ -1491,10 +1852,12 @@ public class Skill
 	}
 	
 	/**
-	 * Activates the skill to the targets.
-	 * @param caster the caster
-	 * @param item
-	 * @param targets the targets
+	 * Activates a skill and applies its effects to the specified targets.<br>
+	 * This method handles reflection logic, self-effects, and special shot types.<br>
+	 * It also processes suicide attacks if the skill is configured for them.
+	 * @param caster The {@code Creature} who is performing the skill action.
+	 * @param item The {@code Item} used to activate the skill.
+	 * @param targets A {@code Collection} of {@code WorldObject} entities affected by the skill.
 	 */
 	public void activateSkill(Creature caster, Item item, Collection<WorldObject> targets)
 	{
@@ -1503,6 +1866,8 @@ public class Skill
 			caster.asPlayer().setLastSkillUsed(this);
 		}
 		
+		// The bar above a creature refreshes only for whoever has it selected, so an area hit has to announce the rest.
+		final boolean areaHit = targets.size() > 1;
 		for (WorldObject target : targets)
 		{
 			if (!target.isCreature() || (target.isSummon() && !isSharedWithSummon()))
@@ -1511,6 +1876,13 @@ public class Skill
 			}
 			
 			final Creature skillTarget = target.asCreature();
+			
+			// A cursed weapon owner can neither give nor receive buffs and heals from other players.
+			if (!hasNegativeEffect() && skillTarget.isPlayable() && caster.isPlayable() && (skillTarget.asPlayer() != caster.asPlayer()) && (caster.asPlayer().isCursedWeaponEquipped() || skillTarget.asPlayer().isCursedWeaponEquipped()))
+			{
+				continue;
+			}
+			final double healthBefore = skillTarget.getCurrentHp();
 			if (Formulas.calcBuffDebuffReflection(skillTarget, this))
 			{
 				// If skill is reflected instant effects should be casted on target and continuous effects on caster.
@@ -1519,12 +1891,19 @@ public class Skill
 				final BuffInfo info = new BuffInfo(caster, skillTarget, this, false, item, null);
 				applyEffectScope(EffectScope.GENERAL, info, true, false);
 				
-				final EffectScope pvpOrPveEffectScope = caster.isPlayable() && skillTarget.isAttackable() ? EffectScope.PVE : caster.isPlayable() && skillTarget.isPlayable() ? EffectScope.PVP : null;
+				final boolean isPlayable = caster.isPlayable();
+				final boolean isAttackable = skillTarget.isAttackable();
+				final EffectScope pvpOrPveEffectScope = isPlayable && isAttackable ? EffectScope.PVE : isPlayable && skillTarget.isPlayable() ? EffectScope.PVP : null;
 				applyEffectScope(pvpOrPveEffectScope, info, true, false);
 			}
 			else
 			{
 				applyEffects(caster, skillTarget, item);
+			}
+			
+			if (areaHit && (skillTarget.getCurrentHp() != healthBefore))
+			{
+				skillTarget.broadcastStatusUpdate(caster);
 			}
 		}
 		
@@ -1558,9 +1937,10 @@ public class Skill
 	}
 	
 	/**
-	 * Activates the skill to the target.
-	 * @param caster the caster
-	 * @param target the target WorldObject
+	 * Activates a skill using the default effect. <br>
+	 * This method triggers the skill logic for a specific {@code Creature} and {@code WorldObject}.
+	 * @param caster The {@code Creature} who is casting the skill.
+	 * @param target The {@code WorldObject} that is being targeted by the skill.
 	 */
 	public void activateSkill(Creature caster, WorldObject target)
 	{
@@ -1568,10 +1948,12 @@ public class Skill
 	}
 	
 	/**
-	 * Activates the skill to the target.
-	 * @param caster the caster
-	 * @param target the target WorldObject
-	 * @param item the item using this skill
+	 * Activates the skill and applies its effects to the target and caster.<br>
+	 * This method handles reflection logic, self-effects, and special shot types.<br>
+	 * It also manages suicide attack mechanics if applicable.
+	 * @param caster The {@code Creature} performing the skill action.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @param item The {@code Item} used to activate the skill.
 	 */
 	public void activateSkill(Creature caster, WorldObject target, Item item)
 	{
@@ -1591,7 +1973,9 @@ public class Skill
 				final BuffInfo info = new BuffInfo(caster, skillTarget, this, false, item, null);
 				applyEffectScope(EffectScope.GENERAL, info, true, false);
 				
-				final EffectScope pvpOrPveEffectScope = caster.isPlayable() && skillTarget.isAttackable() ? EffectScope.PVE : caster.isPlayable() && skillTarget.isPlayable() ? EffectScope.PVP : null;
+				final boolean isPlayable = caster.isPlayable();
+				final boolean isAttackable = skillTarget.isAttackable();
+				final EffectScope pvpOrPveEffectScope = isPlayable && isAttackable ? EffectScope.PVE : isPlayable && skillTarget.isPlayable() ? EffectScope.PVP : null;
 				applyEffectScope(pvpOrPveEffectScope, info, true, false);
 			}
 			else
@@ -1630,9 +2014,10 @@ public class Skill
 	}
 	
 	/**
-	 * Adds a condition to the condition list for the given condition scope.
-	 * @param skillConditionScope the condition scope
-	 * @param skillCondition the condition
+	 * Adds a specific skill condition to a defined scope.<br>
+	 * This method stores the {@code ISkillCondition} inside the list associated with the {@code SkillConditionScope}.
+	 * @param skillConditionScope The scope where the condition will be added.
+	 * @param skillCondition The condition to add to the specified scope.
 	 */
 	public void addCondition(SkillConditionScope skillConditionScope, ISkillCondition skillCondition)
 	{
@@ -1640,11 +2025,13 @@ public class Skill
 	}
 	
 	/**
-	 * Checks the conditions of this skills for the given condition scope.
-	 * @param skillConditionScope the condition scope
-	 * @param caster the caster
-	 * @param target the target
-	 * @return {@code false} if at least one condition returns false, {@code true} otherwise
+	 * Checks if all required conditions for a skill are met.<br>
+	 * It validates the requirements based on the provided {@code SkillConditionScope}.<br>
+	 * If no conditions exist for the scope, it returns {@code true}.
+	 * @param skillConditionScope The specific scope used to determine which conditions to check.
+	 * @param caster The creature casting the skill.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if all conditions are satisfied, otherwise {@code false}.
 	 */
 	public boolean checkConditions(SkillConditionScope skillConditionScope, Creature caster, WorldObject target)
 	{
@@ -1665,6 +2052,11 @@ public class Skill
 		return true;
 	}
 	
+	/**
+	 * Returns a string representation of the skill.<br>
+	 * This includes the name, ID, level, and sub-level.
+	 * @return A formatted string describing the skill.
+	 */
 	@Override
 	public String toString()
 	{
@@ -1672,46 +2064,72 @@ public class Skill
 	}
 	
 	/**
-	 * used for tracking item id in case that item consume cannot be used
-	 * @return reference item id
+	 * Retrieves the unique reference identifier for this skill.<br>
+	 * This ID is used to distinguish between different versions of a skill.
+	 * @return The {@code int} value of the reference item ID.
 	 */
 	public int getReferenceItemId()
 	{
 		return _refId;
 	}
 	
+	/**
+	 * Checks if the skill effect can be removed by a dispel action.
+	 * @return {@code true} if the effect is dispellable, {@code false} otherwise.
+	 */
 	public boolean canBeDispelled()
 	{
 		return _canBeDispelled;
 	}
 	
 	/**
-	 * Verify if the skill can be stolen.
-	 * @return {@code true} if skill can be stolen, {@code false} otherwise
+	 * Checks if the skill can be stolen by other players.<br>
+	 * This method evaluates several conditions including whether the skill is passive, a toggle, or a debuff.<br>
+	 * It also verifies specific flags like hero skills and game master skills.
+	 * @return {@code true} if the skill meets all requirements to be stolen, {@code false} otherwise.
 	 */
 	public boolean canBeStolen()
 	{
 		return !isPassive() && !isToggle() && !_isDebuff && !_irreplaceableBuff && !isHeroSkill() && !isGMSkill() && !(isStatic() && (getId() != CommonSkill.CARAVANS_SECRET_MEDICINE.getId())) && _canBeDispelled;
 	}
 	
+	/**
+	 * Checks if the skill belongs to a clan.<br>
+	 * It verifies this based on the skill ID and level.
+	 * @return {@code true} if it is a clan skill, {@code false} otherwise.
+	 */
 	public boolean isClanSkill()
 	{
 		return SkillTreeData.getInstance().isClanSkill(_id, _level);
 	}
 	
+	/**
+	 * Checks if this skill is excluded from specific validation checks.<br>
+	 * Returns {@code true} if the skill should be skipped during processing.<br>
+	 * Returns {@code false} if the skill should be checked normally.
+	 * @return a boolean indicating the exclusion status.
+	 */
 	public boolean isExcludedFromCheck()
 	{
 		return _excludedFromCheck;
 	}
 	
+	/**
+	 * Checks if the skill is performed without an action.<br>
+	 * This indicates whether the skill can be triggered automatically.
+	 * @return {@code true} if the skill has no associated action, {@code false} otherwise.
+	 */
 	public boolean isWithoutAction()
 	{
 		return _withoutAction;
 	}
 	
 	/**
-	 * Parses all the abnormal visual effects.
-	 * @param abnormalVisualEffects the abnormal visual effects list
+	 * Parses a semicolon-separated string of visual effects.<br>
+	 * It converts each name into an {@code AbnormalVisualEffect} object.<br>
+	 * Valid effects are stored in the internal collection.<br>
+	 * Invalid effect names will trigger a warning log.
+	 * @param abnormalVisualEffects A string containing effect names separated by semicolons.
 	 */
 	private void parseAbnormalVisualEffect(String abnormalVisualEffects)
 	{
@@ -1740,9 +2158,11 @@ public class Skill
 	}
 	
 	/**
-	 * @param effectType Effect type to check if it is present on this skill effects.
-	 * @param effectTypes Effect types to check if are present on this skill effects.
-	 * @return {@code true} if at least one of specified {@link EffectType} types is present on this skill effects, {@code false} otherwise.
+	 * Checks if the skill contains a specific effect type or any of the provided types.<br>
+	 * This method searches through all effects associated with the skill.
+	 * @param effectType The primary {@code EffectType} to check for.
+	 * @param effectTypes A variable number of additional {@code EffectType} values to check.
+	 * @return {@code true} if any of the requested types are found, otherwise {@code false}.
 	 */
 	public boolean hasEffectType(EffectType effectType, EffectType... effectTypes)
 	{
@@ -1788,10 +2208,13 @@ public class Skill
 	}
 	
 	/**
-	 * @param effectScope Effect Scope to look inside for the specific effect type.
-	 * @param effectType Effect type to check if it is present on this skill effects.
-	 * @param effectTypes Effect types to check if are present on this skill effects.
-	 * @return {@code true} if at least one of specified {@link EffectType} types is present on this skill effects, {@code false} otherwise.
+	 * Checks if the skill contains specific effects for a given scope.<br>
+	 * This method returns {@code true} if any of the provided effect types match.<br>
+	 * It ignores cases where the scope already has active effects.
+	 * @param effectScope The scope to check for effects.
+	 * @param effectType The primary effect type to look for.
+	 * @param effectTypes A variable number of additional effect types to check.
+	 * @return {@code true} if a matching effect is found, otherwise {@code false}.
 	 */
 	public boolean hasEffectType(EffectScope effectScope, EffectType effectType, EffectType... effectTypes)
 	{
@@ -1802,14 +2225,15 @@ public class Skill
 		
 		for (AbstractEffect effect : _effectLists.get(effectScope))
 		{
-			if (effectType == effect.getEffectType())
+			final EffectType currentType = effect.getEffectType();
+			if (effectType == currentType)
 			{
 				return true;
 			}
 			
 			for (EffectType type : effectTypes)
 			{
-				if (type == effect.getEffectType())
+				if (type == currentType)
 				{
 					return true;
 				}
@@ -1820,31 +2244,51 @@ public class Skill
 	}
 	
 	/**
-	 * @return icon of the current skill.
+	 * Retrieves the icon associated with this skill.<br>
+	 * This method returns the internal icon identifier.
+	 * @return The {@code String} representing the skill icon.
 	 */
 	public String getIcon()
 	{
 		return _icon;
 	}
 	
+	/**
+	 * Returns the interval between channeling ticks.<br>
+	 * This value determines how often a channeled skill updates.
+	 * @return The tick interval as a {@code long}.
+	 */
 	public long getChannelingTickInterval()
 	{
 		return _channelingTickInterval;
 	}
 	
+	/**
+	 * Gets the initial delay for a channeling skill.<br>
+	 * This value represents the time before the channeling starts.
+	 * @return The initial delay as a {@code long}.
+	 */
 	public long getChannelingTickInitialDelay()
 	{
 		return _channelingStart;
 	}
 	
+	/**
+	 * Checks if the skill is currently in a mentoring state.
+	 * @return {@code true} if the skill is mentoring, {@code false} otherwise.
+	 */
 	public boolean isMentoring()
 	{
 		return _isMentoring;
 	}
 	
 	/**
-	 * @param creature
-	 * @return alternative skill that has been attached due to the effect of toggle skills on the player (e.g Fire Stance, Water Stance).
+	 * Retrieves the skill attached to a specific toggle group for a creature.<br>
+	 * This method checks if the {@code Creature} has an active effect matching the required toggle group ID.<br>
+	 * It then returns the corresponding {@code Skill} based on the current level and sub-level.<br>
+	 * Returns {@code null} if no valid attached skill is found.
+	 * @param creature The {@code Creature} to check for active effects.
+	 * @return The associated {@code Skill} object, or {@code null} if none exists.
 	 */
 	public Skill getAttachedSkill(Creature creature)
 	{
@@ -1863,9 +2307,10 @@ public class Skill
 		int toggleSkillId = 0;
 		for (BuffInfo info : creature.getEffectList().getEffects())
 		{
-			if (info.getSkill().getToggleGroupId() == _attachToggleGroupId)
+			final Skill infoSkill = info.getSkill();
+			if (infoSkill.getToggleGroupId() == _attachToggleGroupId)
 			{
-				toggleSkillId = info.getSkill().getId();
+				toggleSkillId = infoSkill.getId();
 				break;
 			}
 		}
@@ -1895,88 +2340,168 @@ public class Skill
 		return SkillData.getInstance().getSkill(attachedSkill.getSkillId(), Math.min(SkillData.getInstance().getMaxLevel(attachedSkill.getSkillId()), _level), _subLevel);
 	}
 	
+	/**
+	 * Checks if the skill can be cast twice in a row.
+	 * @return {@code true} if double casting is allowed, {@code false} otherwise.
+	 */
 	public boolean canDoubleCast()
 	{
 		return _canDoubleCast;
 	}
 	
+	/**
+	 * Retrieves the double cast skill status.<br>
+	 * This value indicates if the skill can be cast twice.
+	 * @return the {@code int} value of the double cast skill.
+	 */
 	public int getDoubleCastSkill()
 	{
 		return _doubleCastSkill;
 	}
 	
+	/**
+	 * Checks if the skill can be cast while the character is disabled.
+	 * @return {@code true} if casting is allowed while disabled, {@code false} otherwise.
+	 */
 	public boolean canCastWhileDisabled()
 	{
 		return _canCastWhileDisabled;
 	}
 	
+	/**
+	 * Checks if the skill can be shared with a summon.<br>
+	 * Returns {@code true} if it is shared, and {@code false} otherwise.
+	 * @return The share status of the skill.
+	 */
 	public boolean isSharedWithSummon()
 	{
 		return _isSharedWithSummon;
 	}
 	
+	/**
+	 * Checks if the skill requires a toggle to be active.<br>
+	 * Returns {@code true} if the skill must be toggled on or off.<br>
+	 * Returns {@code false} otherwise.
+	 * @return the status of the necessary toggle.
+	 */
 	public boolean isNecessaryToggle()
 	{
 		return _isNecessaryToggle;
 	}
 	
+	/**
+	 * Checks if the abnormal effect should be removed when a player leaves.<br>
+	 * Returns {@code true} if the effect is deleted on leave.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The status of deletion on leave.
+	 */
 	public boolean isDeleteAbnormalOnLeave()
 	{
 		return _deleteAbnormalOnLeave;
 	}
 	
 	/**
-	 * @return {@code true} if the buff cannot be replaced, canceled, removed on death, etc.<br>
-	 *         It can be only overriden by higher stack, but buff still remains ticking and activates once the higher stack buff has passed away.
+	 * Checks if the skill provides an irreplaceable buff.<br>
+	 * This determines if the effect cannot be overwritten by other buffs.
+	 * @return {@code true} if the buff is irreplaceable, {@code false} otherwise.
 	 */
 	public boolean isIrreplaceableBuff()
 	{
 		return _irreplaceableBuff;
 	}
 	
+	/**
+	 * Checks if Debuff Resistance cannot stop this debuff when it always lands.
+	 * @return {@code true} if the debuff ignores Debuff Resistance, {@code false} otherwise.
+	 */
+	public boolean isIgnoreDebuffResist()
+	{
+		return _ignoreDebuffResist;
+	}
+	
+	/**
+	 * Checks if this skill should be shown in the list.
+	 * @return {@code true} if it is displayed, {@code false} otherwise.
+	 */
 	public boolean isDisplayInList()
 	{
 		return _displayInList;
 	}
 	
 	/**
-	 * @return if skill could not be requested for use by players.
+	 * Checks if the skill prevents other actions from being performed.<br>
+	 * This determines if the action is considered a blocking move.
+	 * @return {@code true} if the skill blocks other actions, {@code false} otherwise.
 	 */
 	public boolean isBlockActionUseSkill()
 	{
 		return _blockActionUseSkill;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the toggle group.<br>
+	 * This ID determines which skills are linked together in a toggle system.
+	 * @return The {@code int} value of the toggle group ID.
+	 */
 	public int getToggleGroupId()
 	{
 		return _toggleGroupId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the attach toggle group.<br>
+	 * This ID determines which skills are grouped together for toggling.
+	 * @return the {@code int} value of the attach toggle group ID.
+	 */
 	public int getAttachToggleGroupId()
 	{
 		return _attachToggleGroupId;
 	}
 	
+	/**
+	 * Retrieves the list of skills attached to this object.
+	 * @return a {@code List} of {@code AttachSkillHolder} objects.
+	 */
 	public List<AttachSkillHolder> getAttachSkills()
 	{
 		return _attachSkills;
 	}
 	
+	/**
+	 * Retrieves the set of abnormal resistances.<br>
+	 * This method returns all {@code AbnormalType} values that are resisted.
+	 * @return a {@code Set} containing the {@code AbnormalType} resists.
+	 */
 	public Set<AbnormalType> getAbnormalResists()
 	{
 		return _abnormalResists;
 	}
 	
+	/**
+	 * Retrieves the magic critical rate for this skill.<br>
+	 * This value determines how often a magic attack triggers a critical hit.
+	 * @return The current {@code double} value of the magic critical rate.
+	 */
 	public double getMagicCriticalRate()
 	{
 		return _magicCriticalRate;
 	}
 	
+	/**
+	 * Retrieves the type of the skill buff.<br>
+	 * This value determines how the buff behaves in the game.
+	 * @return the {@code SkillBuffType} associated with this skill.
+	 */
 	public SkillBuffType getBuffType()
 	{
 		return _buffType;
 	}
 	
+	/**
+	 * Checks if this skill can be used for enchanting.<br>
+	 * It queries the {@code EnchantSkillGroupsData} instance to verify eligibility.
+	 * @return {@code true} if the skill is enchantable, {@code false} otherwise.
+	 */
 	public boolean isEnchantable()
 	{
 		return SkillEnchantData.getInstance().getSkillEnchant(getId()) != null;

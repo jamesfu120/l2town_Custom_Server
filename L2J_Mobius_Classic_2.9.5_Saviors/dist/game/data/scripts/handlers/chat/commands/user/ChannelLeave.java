@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Channel Leave user command.
+ * Handles the user command to leave a specific channel.<br>
+ * This class processes the request and updates the player's group status accordingly.
  * @author Chris, Zoey76
  */
 public class ChannelLeave implements IUserCommandHandler
@@ -34,6 +35,14 @@ public class ChannelLeave implements IUserCommandHandler
 		96
 	};
 	
+	/**
+	 * Handles the logic for a player leaving a command channel.<br>
+	 * This method checks if the {@code Player} is the leader of a party.<br>
+	 * It removes the party from the channel and sends notifications to nearby players.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who attempted to execute the command.
+	 * @return {@code true} if the command was successfully executed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -50,8 +59,8 @@ public class ChannelLeave implements IUserCommandHandler
 		
 		if (player.getParty().isInCommandChannel())
 		{
-			final CommandChannel channel = player.getParty().getCommandChannel();
 			final Party party = player.getParty();
+			final CommandChannel channel = party.getCommandChannel();
 			channel.removeParty(party);
 			party.getLeader().sendPacket(SystemMessageId.YOU_HAVE_QUIT_THE_COMMAND_CHANNEL);
 			
@@ -64,6 +73,11 @@ public class ChannelLeave implements IUserCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing the valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

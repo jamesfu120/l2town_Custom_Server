@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.holders.TradeItem;
 import org.l2jmobius.gameserver.network.holders.TradeList;
 
 /**
+ * This packet updates the client on changes occurring within a trade window.<br>
+ * It synchronizes item movements and status updates between players.
  * @author Beetle
  */
 public class TradeUpdate extends ServerPacket
@@ -38,12 +40,26 @@ public class TradeUpdate extends ServerPacket
 	private final Collection<Item> _items;
 	private final Collection<TradeItem> _tradeItems;
 	
+	/**
+	 * Creates a new {@code TradeUpdate} packet.<br>
+	 * This constructor initializes the items for the trade update.<br>
+	 * It gathers data from both the {@code TradeList} and the {@code Player}.
+	 * @param trade The list of items currently in the trade.
+	 * @param player The player who is receiving the update.
+	 */
 	public TradeUpdate(TradeList trade, Player player)
 	{
 		_items = player.getInventory().getItems();
 		_tradeItems = trade.getItems();
 	}
 	
+	/**
+	 * Retrieves the quantity of a specific item from the collection.<br>
+	 * It searches for an {@code Item} that matches the provided {@code objectId}.<br>
+	 * If no match is found, it returns 0.
+	 * @param objectId The unique identifier of the item to count.
+	 * @return The total count of the matching item or 0 if not found.
+	 */
 	private int getItemCount(int objectId)
 	{
 		for (Item item : _items)
@@ -64,7 +80,8 @@ public class TradeUpdate extends ServerPacket
 		buffer.writeShort(_tradeItems.size());
 		for (TradeItem item : _tradeItems)
 		{
-			int aveCount = getItemCount(item.getObjectId()) - item.getCount();
+			final int objectId = item.getObjectId();
+			int aveCount = getItemCount(objectId) - item.getCount();
 			boolean stackable = item.getItem().isStackable();
 			if (aveCount == 0)
 			{
@@ -74,7 +91,7 @@ public class TradeUpdate extends ServerPacket
 			
 			buffer.writeShort(stackable ? 3 : 2);
 			buffer.writeShort(item.getItem().getType1()); // item type1
-			buffer.writeInt(item.getObjectId());
+			buffer.writeInt(objectId);
 			buffer.writeInt(item.getItem().getId());
 			buffer.writeInt(aveCount);
 			buffer.writeShort(item.getItem().getType2()); // item type2

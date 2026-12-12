@@ -27,13 +27,20 @@ import org.l2jmobius.gameserver.handler.EffectHandler;
 import handlers.skill.effects.*;
 
 /**
- * Effect Master handler.
+ * This class serves as the primary handler for managing game effects.<br>
+ * It coordinates how various effects are processed and applied within the {@code handlers} package.
  * @author NosBit, Mobius
  */
 public class EffectMasterHandler
 {
 	private static final Logger LOGGER = Logger.getLogger(EffectMasterHandler.class.getName());
 	
+	/**
+	 * This method serves as the entry point for registering effect handlers.<br>
+	 * It initializes various game effects by linking them to the {@code EffectHandler} instance.<br>
+	 * Each handler is registered using its unique string identifier.
+	 * @param args The command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		EffectHandler.getInstance().registerHandler("AbnormalShield", AbnormalShield::new);
@@ -184,6 +191,7 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("EnergyDamage", EnergyDamage::new);
 		EffectHandler.getInstance().registerHandler("EnlargeAbnormalSlot", EnlargeAbnormalSlot::new);
 		EffectHandler.getInstance().registerHandler("EnlargeSlot", EnlargeSlot::new);
+		EffectHandler.getInstance().registerHandler("EquipmentBreak", EquipmentBreak::new);
 		EffectHandler.getInstance().registerHandler("Escape", Escape::new);
 		EffectHandler.getInstance().registerHandler("ExpModify", ExpModify::new);
 		EffectHandler.getInstance().registerHandler("ExpModifyPet", ExpModifyPet::new);

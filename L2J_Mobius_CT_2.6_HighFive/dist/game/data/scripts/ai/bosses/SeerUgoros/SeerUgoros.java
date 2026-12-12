@@ -20,9 +20,6 @@
  */
 package ai.bosses.SeerUgoros;
 
-import java.util.concurrent.ScheduledFuture;
-
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
@@ -41,6 +38,8 @@ import quests.Q00288_HandleWithCare.Q00288_HandleWithCare;
 import quests.Q00423_TakeYourBestShot.Q00423_TakeYourBestShot;
 
 /**
+ * This class handles the artificial intelligence and behavior for the {@code SeerUgoros} boss.<br>
+ * It manages specific quest interactions and combat logic for this entity.
  * @author RobikBobik
  */
 public class SeerUgoros extends Script
@@ -77,8 +76,12 @@ public class SeerUgoros extends Script
 	protected static Attackable _weed = null;
 	protected static Attackable _ugoros = null;
 	protected static Player _attacker = null;
-	protected static ScheduledFuture<?> _thinkTask = null;
 	
+	/**
+	 * Private constructor for the {@code SeerUgoros} class.<br>
+	 * This constructor initializes the NPC data and quest timers.<br>
+	 * It sets up IDs for NPCs, skills, and regional events.
+	 */
 	private SeerUgoros()
 	{
 		addStartNpc(BATRACOS);
@@ -86,97 +89,22 @@ public class SeerUgoros extends Script
 		addKillId(SEER_UGOROS);
 		addAttackId(WEED_ID);
 		
-		startQuestTimer("ugoros_respawn", 60000, null, null);
+		startScriptTimer("ugoros_respawn", 60000);
 	}
 	
+	/**
+	 * Handles various script events for the Seer Ugoros NPC.<br>
+	 * It manages spawning, quest timers, and combat logic based on specific event strings.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string message or HTML content for the player, or null if no message is required.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
-			case "ugoros_respawn":
-			{
-				if (_ugoros == null)
-				{
-					_ugoros = addSpawn(SEER_UGOROS, UGOROS_SPAWN_LOCATION, false, 0).asAttackable();
-					_state = ALIVE;
-					broadcastInRegion(_ugoros, NpcStringId.LISTEN_OH_TANTAS_I_HAVE_RETURNED_THE_PROPHET_YUGOROS_OF_THE_BLACK_ABYSS_IS_WITH_ME_SO_DO_NOT_BE_AFRAID);
-					startQuestTimer("ugoros_shout", 120000, null, null);
-				}
-				break;
-			}
-			case "ugoros_shout":
-			{
-				if (_state == FIGHTING)
-				{
-					if (_attacker == null)
-					{
-						_state = ALIVE;
-					}
-					else if ((_ugoros == null) || (_attacker.calculateDistance2D(_ugoros) > 2000))
-					{
-						_state = ALIVE;
-						_attacker = null;
-					}
-				}
-				else if (_state == ALIVE)
-				{
-					broadcastInRegion(_ugoros, NpcStringId.LISTEN_OH_TANTAS_THE_BLACK_ABYSS_IS_FAMISHED_FIND_SOME_FRESH_OFFERINGS);
-				}
-				
-				startQuestTimer("ugoros_shout", 120000, null, null);
-				break;
-			}
-			case "ugoros_attack":
-			{
-				if (_attacker != null)
-				{
-					changeAttackTarget(_attacker);
-					final NpcSay packet = new NpcSay(_ugoros.getObjectId(), ChatType.NPC_GENERAL, _ugoros.getId(), NpcStringId.WELCOME_S1_LET_US_SEE_IF_YOU_HAVE_BROUGHT_A_WORTHY_OFFERING_FOR_THE_BLACK_ABYSS);
-					packet.addStringParameter(_attacker.getName());
-					_ugoros.broadcastPacket(packet);
-					if (_thinkTask != null)
-					{
-						_thinkTask.cancel(true);
-					}
-					
-					_thinkTask = ThreadPool.scheduleAtFixedRate(new ThinkTask(), 1000, 3000);
-				}
-				break;
-			}
-			case "weed_check":
-			{
-				if (_weedAttack && (_ugoros != null) && (_weed != null))
-				{
-					if (_weed.isDead() && !_weedKilledByPlayer)
-					{
-						_killedOneWeed = true;
-						_weed = null;
-						_weedAttack = false;
-						_ugoros.getStatus().setCurrentHp(_ugoros.getStatus().getCurrentHp() + (_ugoros.getMaxHp() * 0.2));
-						_ugoros.broadcastPacket(new NpcSay(_ugoros.getObjectId(), ChatType.NPC_GENERAL, _ugoros.getId(), NpcStringId.WHAT_A_FORMIDABLE_FOE_BUT_I_HAVE_THE_ABYSS_WEED_GIVEN_TO_ME_BY_THE_BLACK_ABYSS_LET_ME_SEE));
-					}
-					else
-					{
-						startQuestTimer("weed_check", 2000, null, null);
-					}
-				}
-				else
-				{
-					_weed = null;
-					_weedAttack = false;
-				}
-				break;
-			}
-			case "ugoros_expel":
-			{
-				if (_attacker != null)
-				{
-					_attacker.teleToLocation(EXIT_LOCATION);
-					_attacker = null;
-				}
-				break;
-			}
 			case "teleportInside":
 			{
 				if ((player != null) && (_state == ALIVE))
@@ -188,7 +116,7 @@ public class SeerUgoros extends Script
 						_killedOneWeed = false;
 						takeItems(player, SEER_UGOROS_PASS, 1);
 						player.teleToLocation(ENTER_LOCATION);
-						startQuestTimer("ugoros_attack", 2000, null, null);
+						startScriptTimer("ugoros_attack", 2000);
 						
 						final QuestState qs = player.getQuestState(Q00288_HandleWithCare.class.getSimpleName());
 						if (qs != null)
@@ -224,9 +152,149 @@ public class SeerUgoros extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timed steps of the Seer Ugoros fight.
+	 * @param event The name of the event triggered.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} associated with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "ugoros_respawn":
+			{
+				if (_ugoros == null)
+				{
+					_ugoros = addSpawn(SEER_UGOROS, UGOROS_SPAWN_LOCATION, false, 0).asAttackable();
+					_state = ALIVE;
+					broadcastInRegion(_ugoros, NpcStringId.LISTEN_OH_TANTAS_I_HAVE_RETURNED_THE_PROPHET_YUGOROS_OF_THE_BLACK_ABYSS_IS_WITH_ME_SO_DO_NOT_BE_AFRAID);
+					startScriptTimer("ugoros_shout", 120000);
+				}
+				break;
+			}
+			case "ugoros_shout":
+			{
+				if (_state == FIGHTING)
+				{
+					if (_attacker == null)
+					{
+						_state = ALIVE;
+					}
+					else if ((_ugoros == null) || (_attacker.calculateDistance2D(_ugoros) > 2000))
+					{
+						_state = ALIVE;
+						_attacker = null;
+					}
+				}
+				else if (_state == ALIVE)
+				{
+					broadcastInRegion(_ugoros, NpcStringId.LISTEN_OH_TANTAS_THE_BLACK_ABYSS_IS_FAMISHED_FIND_SOME_FRESH_OFFERINGS);
+				}
+				
+				startScriptTimer("ugoros_shout", 120000);
+				break;
+			}
+			case "ugoros_attack":
+			{
+				if (_attacker != null)
+				{
+					changeAttackTarget(_attacker);
+					final NpcSay packet = new NpcSay(_ugoros.getObjectId(), ChatType.NPC_GENERAL, _ugoros.getId(), NpcStringId.WELCOME_S1_LET_US_SEE_IF_YOU_HAVE_BROUGHT_A_WORTHY_OFFERING_FOR_THE_BLACK_ABYSS);
+					packet.addStringParameter(_attacker.getName());
+					_ugoros.broadcastPacket(packet);
+					cancelScriptTimer("THINK_ATTACK", _ugoros);
+					
+					startScriptTimer("THINK_ATTACK", 1000, 3000, _ugoros);
+				}
+				break;
+			}
+			case "weed_check":
+			{
+				if (_weedAttack && (_ugoros != null) && (_weed != null))
+				{
+					if (_weed.isDead() && !_weedKilledByPlayer)
+					{
+						_killedOneWeed = true;
+						_weed = null;
+						_weedAttack = false;
+						_ugoros.getStatus().setCurrentHp(_ugoros.getStatus().getCurrentHp() + (_ugoros.getMaxHp() * 0.2));
+						_ugoros.broadcastPacket(new NpcSay(_ugoros.getObjectId(), ChatType.NPC_GENERAL, _ugoros.getId(), NpcStringId.WHAT_A_FORMIDABLE_FOE_BUT_I_HAVE_THE_ABYSS_WEED_GIVEN_TO_ME_BY_THE_BLACK_ABYSS_LET_ME_SEE));
+					}
+					else
+					{
+						startScriptTimer("weed_check", 2000);
+					}
+				}
+				else
+				{
+					_weed = null;
+					_weedAttack = false;
+				}
+				break;
+			}
+			case "ugoros_expel":
+			{
+				if (_attacker != null)
+				{
+					_attacker.teleToLocation(EXIT_LOCATION);
+					_attacker = null;
+				}
+				break;
+			}
+			case "THINK_ATTACK":
+			{
+				if ((_state == FIGHTING) && (_attacker != null) && !_attacker.isDead())
+				{
+					if (_weedAttack && (_weed != null))
+					{
+						// Dummy, just wait.
+					}
+					else if (getRandom(10) < 6)
+					{
+						_weed = null;
+						World.forFirstVisibleObjectInRange(_ugoros, Attackable.class, 2000, attackable -> !attackable.isDead() && (attackable.getId() == WEED_ID), attackable ->
+						{
+							_weedAttack = true;
+							_weed = attackable;
+							changeAttackTarget(_weed);
+							startScriptTimer("weed_check", 1000);
+						});
+						
+						if (_weed == null)
+						{
+							changeAttackTarget(_attacker);
+						}
+					}
+					else
+					{
+						changeAttackTarget(_attacker);
+					}
+				}
+				else
+				{
+					_state = ALIVE;
+					_attacker = null;
+					cancelScriptTimer("THINK_ATTACK", _ugoros);
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the target is a specific weed and triggers unique events.<br>
+	 * It also handles the death of the {@code Npc} after it takes damage.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -250,26 +318,27 @@ public class SeerUgoros extends Script
 			_ugoros.broadcastPacket(new NpcSay(_ugoros.getObjectId(), ChatType.NPC_GENERAL, _ugoros.getId(), NpcStringId.NO_HOW_DARE_YOU_STOP_ME_FROM_USING_THE_ABYSS_WEED_DO_YOU_KNOW_WHAT_YOU_HAVE_DONE));
 			
 			// Cancel current think-task
-			if (_thinkTask != null)
-			{
-				_thinkTask.cancel(true);
-			}
+			cancelScriptTimer("THINK_ATTACK", _ugoros);
 			
 			// Re-setup task to re-think attack again
-			_thinkTask = ThreadPool.scheduleAtFixedRate(new ThinkTask(), 500, 3000);
+			startScriptTimer("THINK_ATTACK", 500, 3000, _ugoros);
 		}
 		
 		npc.doDie(attacker);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles the death logic for the boss.<br>
+	 * It manages quest rewards and spawns new entities.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (_thinkTask != null)
-		{
-			_thinkTask.cancel(true);
-			_thinkTask = null;
-		}
+		cancelScriptTimer("THINK_ATTACK", _ugoros);
 		
 		_state = DEAD;
 		broadcastInRegion(_ugoros, NpcStringId.AH_HOW_COULD_I_LOSE_OH_BLACK_ABYSS_RECEIVE_ME);
@@ -277,8 +346,8 @@ public class SeerUgoros extends Script
 		
 		addSpawn(BATRACOS, BATRACOS_SPAWN_LOCATION, false, 60000);
 		
-		startQuestTimer("ugoros_expel", 50000, null, null);
-		startQuestTimer("ugoros_respawn", 60000, null, null);
+		startScriptTimer("ugoros_expel", 50000);
+		startScriptTimer("ugoros_respawn", 60000);
 		
 		final QuestState qs = killer.getQuestState(Q00288_HandleWithCare.class.getSimpleName());
 		if ((qs != null) && qs.isCond(1) && (qs.getInt("drop") == 1))
@@ -298,6 +367,12 @@ public class SeerUgoros extends Script
 		}
 	}
 	
+	/**
+	 * Sends a shout message from an {@code Npc} to all nearby players.<br>
+	 * The message is sent to everyone within a range of 6000 units.
+	 * @param npc The {@code Npc} that will perform the broadcast.
+	 * @param npcString The {@code NpcStringId} containing the text to display.
+	 */
 	private void broadcastInRegion(Npc npc, NpcStringId npcString)
 	{
 		if (npc == null)
@@ -312,55 +387,12 @@ public class SeerUgoros extends Script
 		});
 	}
 	
-	private class ThinkTask implements Runnable
-	{
-		public ThinkTask()
-		{
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_state == FIGHTING) && (_attacker != null) && !_attacker.isDead())
-			{
-				if (_weedAttack && (_weed != null))
-				{
-					// Dummy, just wait.
-				}
-				else if (getRandom(10) < 6)
-				{
-					_weed = null;
-					World.forFirstVisibleObjectInRange(_ugoros, Attackable.class, 2000, attackable -> !attackable.isDead() && (attackable.getId() == WEED_ID), attackable ->
-					{
-						_weedAttack = true;
-						_weed = attackable;
-						changeAttackTarget(_weed);
-						startQuestTimer("weed_check", 1000, null, null);
-					});
-					
-					if (_weed == null)
-					{
-						changeAttackTarget(_attacker);
-					}
-				}
-				else
-				{
-					changeAttackTarget(_attacker);
-				}
-			}
-			else
-			{
-				_state = ALIVE;
-				_attacker = null;
-				if (_thinkTask != null)
-				{
-					_thinkTask.cancel(true);
-					_thinkTask = null;
-				}
-			}
-		}
-	}
-	
+	/**
+	 * Updates the boss's current target to a specific creature.<br>
+	 * This method resets the AI intentions and clears existing aggro.<br>
+	 * It handles different behaviors based on whether the attacker is an {@code Attackable}.
+	 * @param attacker The {@code Creature} that the boss will now target.
+	 */
 	protected void changeAttackTarget(Creature attacker)
 	{
 		_ugoros.getAI().setIntentionIdle();
@@ -384,6 +416,11 @@ public class SeerUgoros extends Script
 		_ugoros.getAI().setIntentionAttack(attacker);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SeerUgoros} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new SeerUgoros();

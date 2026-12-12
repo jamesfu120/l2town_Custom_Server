@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.serverpackets.shuttle.ExMoveToLocationIn
 import org.l2jmobius.gameserver.network.serverpackets.shuttle.ExStopMoveInShuttle;
 
 /**
+ * Handles the client request to move a character to a specific location within a shuttle.<br>
+ * This packet processes coordinates provided by the {@code Player} to update their position inside the vehicle.
  * @author UnAfraid
  */
 public class MoveToLocationInShuttle extends ClientPacket
@@ -71,6 +73,12 @@ public class MoveToLocationInShuttle extends ClientPacket
 		}
 		
 		if (player.isSitting() || player.isMovementDisabled())
+		{
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
+		if (player.getShuttle() == null)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="10" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="90" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="1200" />
-	<exitPoint x="149442" y="173520" z="-5024" />
-	<reenter additionStyle="ON_ENTER">
+	<time duration="90" empty="20" />
+	<locations>
+		<exit type="FIXED">
+			<location x="149442" y="173520" z="-5024" />
+		</exit>
+	</locations>
+	<reenter apply="ON_ENTER">
 		<reset time="86400000" />
 	</reenter>
 	<doorlist>

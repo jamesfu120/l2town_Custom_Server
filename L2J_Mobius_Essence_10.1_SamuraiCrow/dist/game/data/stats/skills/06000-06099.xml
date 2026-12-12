@@ -986,7 +986,7 @@
 			<value level="6">88</value>
 			<value level="7">104</value>
 			<value level="8">106</value>
-			<value level="9">110</value>
+			<value level="9">109</value>
 			<value level="10">111</value>
 			<value level="11">112</value>
 			<value level="12">114</value>
@@ -1002,7 +1002,7 @@
 			<value level="6">22</value>
 			<value level="7">26</value>
 			<value level="8">27</value>
-			<value level="9">27</value>
+			<value level="9">28</value>
 			<value level="10">28</value>
 			<value level="11">28</value>
 			<value level="12">29</value>
@@ -1083,7 +1083,7 @@
 			<value level="6">88</value>
 			<value level="7">104</value>
 			<value level="8">106</value>
-			<value level="9">110</value>
+			<value level="9">109</value>
 			<value level="10">111</value>
 			<value level="11">112</value>
 			<value level="12">114</value>
@@ -1099,7 +1099,7 @@
 			<value level="6">22</value>
 			<value level="7">26</value>
 			<value level="8">27</value>
-			<value level="9">27</value>
+			<value level="9">28</value>
 			<value level="10">28</value>
 			<value level="11">28</value>
 			<value level="12">29</value>
@@ -1157,13 +1157,13 @@
 		<mpConsume>
 			<value level="1">72</value>
 			<value level="2">104</value>
-			<value level="3">110</value>
+			<value level="3">109</value>
 			<value level="4">116</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">18</value>
 			<value level="2">26</value>
-			<value level="3">27</value>
+			<value level="3">28</value>
 			<value level="4">29</value>
 		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
@@ -1597,7 +1597,7 @@
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>5</abnormalTime>
+		<abnormalTime>3</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>

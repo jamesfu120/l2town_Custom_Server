@@ -27,6 +27,7 @@ import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.data.xml.DoorData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -55,8 +56,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Frintezza AI
- * @author Darki699, sandman, JOJO, Skache
+ * Handles the artificial intelligence logic for the {@code Frintezza} boss.<br>
+ * This class manages combat behaviors and special mechanics for this specific encounter.
+ * @author Darki699, sandman, JOJO, Skache, Mobius
  */
 public class Frintezza extends Script
 {
@@ -64,6 +66,68 @@ public class Frintezza extends Script
 	private static final int SCARLET1 = 29046;
 	private static final int SCARLET2 = 29047;
 	private static final int FRINTEZZA = 29045;
+	private static final int SOUL_BREAKING_ARROW_SKILL_ID = 2234;
+	
+	// Songs by level (retail frintezza ai, frintezza_pc_skill1-5 and frintezza_npc_skill1-4 areas).
+	private static final String[] SONG_NAMES =
+	{
+		"",
+		"Frintezza's Healing Rhapsody",
+		"Frintezza's Rampaging Opus",
+		"Frintezza's Power Concerto",
+		"Frintezza's Plagued Concerto",
+		"Frintezza's Psycho Symphony"
+	};
+	private static final int[] SONG_CAST_TIMES =
+	{
+		0,
+		32000,
+		32000,
+		32000,
+		31000,
+		35000
+	};
+	private static final int[] SONG_REPLAY_TIMES =
+	{
+		0,
+		36000,
+		36000,
+		36000,
+		35000,
+		39000
+	};
+	
+	// Chance of the player song per tick: Mournful Chorale Prelude lands at 80%, the Hypnotic Mazurka area at 50%.
+	private static final int[] SONG_PLAYER_CHANCES =
+	{
+		0,
+		100,
+		100,
+		100,
+		80,
+		50
+	};
+	
+	// Monster song skills: Greater Heal, Wind Walk, Haste and Angelic Icon, Psycho Symphony has none.
+	private static final int[] SONG_NPC_SKILL_IDS =
+	{
+		0,
+		1217,
+		1204,
+		1086,
+		406,
+		0
+	};
+	private static final int[] SONG_NPC_SKILL_LEVELS =
+	{
+		0,
+		33,
+		2,
+		2,
+		3,
+		0
+	};
+	private static final int SONG_TICK = 9000;
 	private static final int GUIDE = 32011;
 	private static final int TELEPORT_CUBE = 29061;
 	
@@ -73,9 +137,9 @@ public class Frintezza extends Script
 	private static final byte FIGHTING = 2; // Frintezza is engaged in battle, annihilating his foes. Entry is locked.
 	private static final byte DEAD = 3; // Frintezza has been killed. Entry is locked.
 	
-	// @formatter:off
 	private static final int[][] _invadeLoc =
 	{
+		// @formatter:off
 		{174102, -76039, -5105},
 		{173235, -76884, -5105},
 		{175003, -76933, -5105},
@@ -231,8 +295,8 @@ public class Frintezza extends Script
 		{18338, 175041, -80834, -5107, 25420},
 		{18338, 175071, -82549, -5107, 39163},
 		{18338, 175154, -82619, -5107, 36345}
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	private static long _lastAction = 0;
 	private static int _angle = 0;
@@ -241,6 +305,7 @@ public class Frintezza extends Script
 	private static int _checkDie = 0;
 	private static int _onCheck = 0;
 	private static int _onSong = 0;
+	private static long _songEnd = 0;
 	private static int _abnormal = 0;
 	private static int _onMorph = 0;
 	private static int _scarletX = 0;
@@ -254,7 +319,7 @@ public class Frintezza extends Script
 	private static int _killDarkChoirCaptain = 0;
 	
 	private static BossZone _zone;
-	private GrandBoss _frintezza, _weakScarlet, _strongScarlet, _activeScarlet;
+	private GrandBoss _frintezza, _weakScarlet, _strongScarlet;
 	private Monster _demon1, _demon2, _demon3, _demon4, _portrait1, _portrait2, _portrait3, _portrait4;
 	private Npc _frintezzaDummy, _overheadDummy, _portraitDummy1, _portraitDummy3, _scarletDummy;
 	private static List<Player> _playersInside = new CopyOnWriteArrayList<>();
@@ -262,6 +327,12 @@ public class Frintezza extends Script
 	private static List<Npc> _room2Mobs = new CopyOnWriteArrayList<>();
 	private static List<Attackable> _minions = new CopyOnWriteArrayList<>();
 	
+	/**
+	 * Initializes the {@code Frintezza} boss logic.<br>
+	 * Registers required mob IDs and NPCs for interaction.<br>
+	 * Sets up the boss zone and initial status.<br>
+	 * Configures door accessibility to prevent coordinate issues.
+	 */
 	private Frintezza()
 	{
 		final int[] mobs =
@@ -288,6 +359,7 @@ public class Frintezza extends Script
 		};
 		addAttackId(mobs);
 		addKillId(mobs);
+		addSkillSeeId(FRINTEZZA);
 		addStartNpc(GUIDE);
 		addTalkId(GUIDE);
 		addStartNpc(TELEPORT_CUBE);
@@ -302,7 +374,7 @@ public class Frintezza extends Script
 			final long temp = (info.getLong("respawn_time") - System.currentTimeMillis());
 			if (temp > 0)
 			{
-				startQuestTimer("frintezza_unlock", temp, null, null);
+				startScriptTimer("frintezza_unlock", temp);
 			}
 			else
 			{
@@ -322,16 +394,52 @@ public class Frintezza extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific game events for the Frintezza boss encounter.<br>
+	 * This method executes logic such as spawning mobs, managing camera transitions, and cleaning up entities based on the provided event string.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the action.
+	 * @return A {@code String} representing the result or status of the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "EXIT":
+			{
+				if (npc.getId() == TELEPORT_CUBE)
+				{
+					final int x = 150037 + getRandom(500);
+					final int y = -57720 + getRandom(500);
+					player.teleToLocation(x, y, -2976);
+					return null;
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Frintezza boss encounter.<br>
+	 * This method executes the timed steps of the encounter such as spawning mobs, managing camera transitions and cleaning up entities.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the action.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		long temp = 0;
 		switch (event)
 		{
 			case "waiting":
 			{
-				startQuestTimer("close", 27000, npc, null);
-				startQuestTimer("camera_1", 30000, npc, null);
+				startScriptTimer("close", 27000, npc);
+				startScriptTimer("camera_1", 30000, npc);
 				_zone.broadcastPacket(new Earthquake(174232, -88020, -5116, 45, 27));
 				break;
 			}
@@ -413,7 +521,7 @@ public class Frintezza extends Script
 				}
 				
 				_room2Mobs.clear();
-				startQuestTimer("waiting", 180000, npc, null);
+				startScriptTimer("waiting", 180000, npc);
 				break;
 			}
 			case "room3_del":
@@ -484,7 +592,6 @@ public class Frintezza extends Script
 				_frintezza = null;
 				_weakScarlet = null;
 				_strongScarlet = null;
-				_activeScarlet = null;
 				break;
 			}
 			case "clean":
@@ -557,20 +664,20 @@ public class Frintezza extends Script
 				_scarletDummy = addSpawn(29053, 174232, -88020, -5110, 16384, false, 0);
 				_scarletDummy.setInvul(true);
 				_scarletDummy.setImmobilized(true);
-				startQuestTimer("stop_pc", 0, npc, null);
-				startQuestTimer("camera_2", 1000, _overheadDummy, null);
+				startScriptTimer("stop_pc", 0, npc);
+				startScriptTimer("camera_2", 1000, _overheadDummy);
 				break;
 			}
 			case "camera_2":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_overheadDummy, 0, 75, -89, 0, 100, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_2b", 0, _overheadDummy, null);
+				startScriptTimer("camera_2b", 0, _overheadDummy);
 				break;
 			}
 			case "camera_2b":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_overheadDummy, 0, 75, -89, 0, 100, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_3", 0, _overheadDummy, null);
+				startScriptTimer("camera_3", 0, _overheadDummy);
 				break;
 			}
 			case "camera_3":
@@ -593,42 +700,42 @@ public class Frintezza extends Script
 				_demon4 = addSpawn(29050, 172634, -87165, -5100, 57730, false, 0).asMonster();
 				_demon4.setImmobilized(true);
 				_demon4.disableAllSkills();
-				startQuestTimer("camera_4", 6500, _overheadDummy, null);
+				startScriptTimer("camera_4", 6500, _overheadDummy);
 				break;
 			}
 			case "camera_4":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezzaDummy, 1800, 90, 8, 6500, 7000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_5", 900, _frintezzaDummy, null);
+				startScriptTimer("camera_5", 900, _frintezzaDummy);
 				break;
 			}
 			case "camera_5":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezzaDummy, 140, 90, 10, 2500, 4500, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_5b", 4000, _frintezzaDummy, null);
+				startScriptTimer("camera_5b", 4000, _frintezzaDummy);
 				break;
 			}
 			case "camera_5b":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 40, 75, -10, 0, 1000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_6", 0, _frintezza, null);
+				startScriptTimer("camera_6", 0, _frintezza);
 				break;
 			}
 			case "camera_6":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 40, 75, -10, 0, 12000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_7", 1350, _frintezza, null);
+				startScriptTimer("camera_7", 1350, _frintezza);
 				break;
 			}
 			case "camera_7":
 			{
 				_zone.broadcastPacket(new SocialAction(_frintezza.getObjectId(), 2));
-				startQuestTimer("camera_8", 7000, _frintezza, null);
+				startScriptTimer("camera_8", 7000, _frintezza);
 				break;
 			}
 			case "camera_8":
 			{
-				startQuestTimer("camera_9", 1000, _frintezza, null);
+				startScriptTimer("camera_9", 1000, _frintezza);
 				_frintezzaDummy.deleteMe();
 				_frintezzaDummy = null;
 				break;
@@ -637,7 +744,7 @@ public class Frintezza extends Script
 			{
 				_zone.broadcastPacket(new SocialAction(_demon2.getObjectId(), 1));
 				_zone.broadcastPacket(new SocialAction(_demon3.getObjectId(), 1));
-				startQuestTimer("camera_9b", 400, _frintezza, null);
+				startScriptTimer("camera_9b", 400, _frintezza);
 				break;
 			}
 			case "camera_9b":
@@ -659,7 +766,7 @@ public class Frintezza extends Script
 					}
 				}
 				
-				startQuestTimer("camera_9c", 0, _frintezza, null);
+				startScriptTimer("camera_9c", 0, _frintezza);
 				break;
 			}
 			case "camera_9c":
@@ -679,13 +786,13 @@ public class Frintezza extends Script
 					}
 				}
 				
-				startQuestTimer("camera_10", 2000, _frintezza, null);
+				startScriptTimer("camera_10", 2000, _frintezza);
 				break;
 			}
 			case "camera_10":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 240, 90, 0, 0, 1000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_11", 0, _frintezza, null);
+				startScriptTimer("camera_11", 0, _frintezza);
 				break;
 			}
 			case "camera_11":
@@ -696,44 +803,44 @@ public class Frintezza extends Script
 				_portraitDummy3.deleteMe();
 				_portraitDummy1 = null;
 				_portraitDummy3 = null;
-				startQuestTimer("camera_12", 4500, _frintezza, null);
+				startScriptTimer("camera_12", 4500, _frintezza);
 				break;
 			}
 			case "camera_12":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 100, 195, 35, 0, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_13", 700, _frintezza, null);
+				startScriptTimer("camera_13", 700, _frintezza);
 				break;
 			}
 			case "camera_13":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 100, 195, 35, 0, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_14", 1300, _frintezza, null);
+				startScriptTimer("camera_14", 1300, _frintezza);
 				break;
 			}
 			case "camera_14":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 120, 180, 45, 1500, 10000, 0, 0, 1, 0, 0));
 				_zone.broadcastPacket(new MagicSkillUse(_frintezza, _frintezza, 5006, 1, 34000, 0));
-				startQuestTimer("camera_16", 1500, _frintezza, null);
+				startScriptTimer("camera_16", 1500, _frintezza);
 				break;
 			}
 			case "camera_16":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 520, 135, 45, 8000, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_17", 7500, _frintezza, null);
+				startScriptTimer("camera_17", 7500, _frintezza);
 				break;
 			}
 			case "camera_17":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 1500, 110, 25, 10000, 13000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_18", 9500, _frintezza, null);
+				startScriptTimer("camera_18", 9500, _frintezza);
 				break;
 			}
 			case "camera_18":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_overheadDummy, 930, 160, -20, 0, 1000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_18b", 0, _overheadDummy, null);
+				startScriptTimer("camera_18b", 0, _overheadDummy);
 				break;
 			}
 			case "camera_18b":
@@ -744,9 +851,8 @@ public class Frintezza extends Script
 				_weakScarlet.setInvul(true);
 				_weakScarlet.setImmobilized(true);
 				_weakScarlet.disableAllSkills();
-				_activeScarlet = _weakScarlet;
-				startQuestTimer("camera_19", 2400, _scarletDummy, null);
-				startQuestTimer("camera_19b", 5000, _scarletDummy, null);
+				startScriptTimer("camera_19", 2400, _scarletDummy);
+				startScriptTimer("camera_19b", 5000, _scarletDummy);
 				break;
 			}
 			case "camera_19":
@@ -757,19 +863,19 @@ public class Frintezza extends Script
 			case "camera_19b":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_scarletDummy, 800, 180, 10, 1000, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_20", 2100, _scarletDummy, null);
+				startScriptTimer("camera_20", 2100, _scarletDummy);
 				break;
 			}
 			case "camera_20":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_weakScarlet, 300, 60, 8, 0, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_21", 2000, _weakScarlet, null);
+				startScriptTimer("camera_21", 2000, _weakScarlet);
 				break;
 			}
 			case "camera_21":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_weakScarlet, 500, 90, 10, 3000, 5000, 0, 0, 1, 0, 0));
-				startQuestTimer("camera_22", 3000, _weakScarlet, null);
+				startScriptTimer("camera_22", 3000, _weakScarlet);
 				break;
 			}
 			case "camera_22":
@@ -790,11 +896,11 @@ public class Frintezza extends Script
 				_scarletDummy.deleteMe();
 				_overheadDummy = null;
 				_scarletDummy = null;
-				startQuestTimer("camera_23", 2000, _weakScarlet, null);
-				startQuestTimer("start_pc", 2000, _weakScarlet, null);
-				startQuestTimer("loc_check", 60000, _weakScarlet, null, true);
-				startQuestTimer("songs_play", 10000 + getRandom(10000), _frintezza, null);
-				startQuestTimer("skill01", 10000 + getRandom(10000), _weakScarlet, null);
+				startScriptTimer("camera_23", 2000, _weakScarlet);
+				startScriptTimer("start_pc", 2000, _weakScarlet);
+				startScriptTimer("loc_check", 60000, _weakScarlet, true);
+				startScriptTimer("songs_play", 10000 + getRandom(10000), _frintezza);
+				startScriptTimer("skill01", 10000 + getRandom(10000), _weakScarlet);
 				break;
 			}
 			case "camera_23":
@@ -819,10 +925,10 @@ public class Frintezza extends Script
 				_weakScarlet.setImmobilized(false);
 				_weakScarlet.enableAllSkills();
 				_weakScarlet.setRunning();
-				startQuestTimer("spawn_minion", 20000, _portrait1, null);
-				startQuestTimer("spawn_minion", 20000, _portrait2, null);
-				startQuestTimer("spawn_minion", 20000, _portrait3, null);
-				startQuestTimer("spawn_minion", 20000, _portrait4, null);
+				startScriptTimer("spawn_minion", 20000, _portrait1);
+				startScriptTimer("spawn_minion", 20000, _portrait2);
+				startScriptTimer("spawn_minion", 20000, _portrait3);
+				startScriptTimer("spawn_minion", 20000, _portrait4);
 				break;
 			}
 			case "stop_pc":
@@ -878,19 +984,19 @@ public class Frintezza extends Script
 			case "morph_01":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_weakScarlet, 250, _angle, 12, 2000, 15000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_02", 3000, _weakScarlet, null);
+				startScriptTimer("morph_02", 3000, _weakScarlet);
 				break;
 			}
 			case "morph_02":
 			{
 				_zone.broadcastPacket(new SocialAction(_weakScarlet.getObjectId(), 1));
 				_weakScarlet.setRHandId(7903);
-				startQuestTimer("morph_03", 4000, _weakScarlet, null);
+				startScriptTimer("morph_03", 4000, _weakScarlet);
 				break;
 			}
 			case "morph_03":
 			{
-				startQuestTimer("morph_04", 1500, _weakScarlet, null);
+				startScriptTimer("morph_04", 1500, _weakScarlet);
 				break;
 			}
 			case "morph_04":
@@ -902,14 +1008,14 @@ public class Frintezza extends Script
 					skill.applyEffects(_weakScarlet, _weakScarlet);
 				}
 				
-				_weakScarlet.setCollisionHeight(109.4);
+				_weakScarlet.setCollisionHeight(109.4f);
 				_weakScarlet.setCollisionRadius(54);
 				_weakScarlet.broadcastInfo();
-				startQuestTimer("morph_end", 6000, _weakScarlet, null);
-				startQuestTimer("start_pc", 3000, _weakScarlet, null);
-				startQuestTimer("start_npc", 3000, _weakScarlet, null);
-				startQuestTimer("songs_play", 10000 + getRandom(10000), _frintezza, null);
-				startQuestTimer("skill02", 10000 + getRandom(10000), _weakScarlet, null);
+				startScriptTimer("morph_end", 6000, _weakScarlet);
+				startScriptTimer("start_pc", 3000, _weakScarlet);
+				startScriptTimer("start_npc", 3000, _weakScarlet);
+				startScriptTimer("songs_play", 10000 + getRandom(10000), _frintezza);
+				startScriptTimer("skill02", 10000 + getRandom(10000), _weakScarlet);
 				break;
 			}
 			case "morph_05a":
@@ -920,59 +1026,58 @@ public class Frintezza extends Script
 			case "morph_05":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 250, 120, 15, 0, 1000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_06", 0, _frintezza, null);
+				startScriptTimer("morph_06", 0, _frintezza);
 				break;
 			}
 			case "morph_06":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 250, 120, 15, 0, 10000, 0, 0, 1, 0, 0));
-				cancelQuestTimers("loc_check");
+				cancelScriptTimers("loc_check");
 				_scarletX = _weakScarlet.getX();
 				_scarletY = _weakScarlet.getY();
 				_scarletZ = _weakScarlet.getZ();
 				_scarletH = _weakScarlet.getHeading();
 				_weakScarlet.deleteMe();
 				_weakScarlet = null;
-				_activeScarlet = null;
 				_weakScarlet = (GrandBoss) addSpawn(SCARLET1, _scarletX, _scarletY, _scarletZ, _scarletH, false, 0);
 				_weakScarlet.setInvul(true);
 				_weakScarlet.setImmobilized(true);
 				_weakScarlet.disableAllSkills();
 				_weakScarlet.setRHandId(7903);
-				startQuestTimer("morph_07", 7000, _frintezza, null);
+				startScriptTimer("morph_07", 7000, _frintezza);
 				break;
 			}
 			case "morph_07":
 			{
 				_zone.broadcastPacket(new MagicSkillUse(_frintezza, _frintezza, 5006, 1, 34000, 0));
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 500, 70, 15, 3000, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_08", 3000, _frintezza, null);
+				startScriptTimer("morph_08", 3000, _frintezza);
 				break;
 			}
 			case "morph_08":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 2500, 90, 12, 6000, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_09", 3000, _frintezza, null);
+				startScriptTimer("morph_09", 3000, _frintezza);
 				break;
 			}
 			case "morph_09":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_weakScarlet, 250, _angle, 12, 0, 1000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_10", 0, _weakScarlet, null);
+				startScriptTimer("morph_10", 0, _weakScarlet);
 				break;
 			}
 			case "morph_10":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_weakScarlet, 250, _angle, 12, 0, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_11", 500, _weakScarlet, null);
+				startScriptTimer("morph_11", 500, _weakScarlet);
 				break;
 			}
 			case "morph_11":
 			{
 				_weakScarlet.doDie(_weakScarlet);
 				_zone.broadcastPacket(new SpecialCamera(_weakScarlet, 450, _angle, 14, 8000, 8000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_12", 6250, _weakScarlet, null);
-				startQuestTimer("morph_13", 6250, _weakScarlet, null);
+				startScriptTimer("morph_12", 6250, _weakScarlet);
+				startScriptTimer("morph_13", 6250, _weakScarlet);
 				break;
 			}
 			case "morph_12":
@@ -987,15 +1092,14 @@ public class Frintezza extends Script
 				_strongScarlet.setInvul(true);
 				_strongScarlet.setImmobilized(true);
 				_strongScarlet.disableAllSkills();
-				_activeScarlet = _strongScarlet;
 				_zone.broadcastPacket(new SpecialCamera(_strongScarlet, 450, _angle, 12, 500, 14000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_14", 3000, _strongScarlet, null);
-				startQuestTimer("loc_check", 60000, _strongScarlet, null, true);
+				startScriptTimer("morph_14", 3000, _strongScarlet);
+				startScriptTimer("loc_check", 60000, _strongScarlet, true);
 				break;
 			}
 			case "morph_14":
 			{
-				startQuestTimer("morph_15", 5100, _strongScarlet, null);
+				startScriptTimer("morph_15", 5100, _strongScarlet);
 				break;
 			}
 			case "morph_15":
@@ -1010,24 +1114,24 @@ public class Frintezza extends Script
 				_strongScarlet.setCollisionHeight(130);
 				_strongScarlet.setCollisionRadius(115);
 				_strongScarlet.broadcastInfo();
-				startQuestTimer("morph_end", 9000, _strongScarlet, null);
-				startQuestTimer("start_pc", 6000, _strongScarlet, null);
-				startQuestTimer("start_npc", 6000, _strongScarlet, null);
-				startQuestTimer("songs_play", 10000 + getRandom(10000), _frintezza, null);
-				startQuestTimer("skill03", 10000 + getRandom(10000), _strongScarlet, null);
+				startScriptTimer("morph_end", 9000, _strongScarlet);
+				startScriptTimer("start_pc", 6000, _strongScarlet);
+				startScriptTimer("start_npc", 6000, _strongScarlet);
+				startScriptTimer("songs_play", 10000 + getRandom(10000), _frintezza);
+				startScriptTimer("skill03", 10000 + getRandom(10000), _strongScarlet);
 				break;
 			}
 			case "morph_16":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_strongScarlet, 300, _angle - 180, 5, 0, 7000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_17", 0, _strongScarlet, null);
+				startScriptTimer("morph_17", 0, _strongScarlet);
 				break;
 			}
 			case "morph_17":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_strongScarlet, 200, _angle, 85, 4000, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_17b", 7400, _frintezza, null);
-				startQuestTimer("morph_18", 7500, _frintezza, null);
+				startScriptTimer("morph_17b", 7400, _frintezza);
+				startScriptTimer("morph_18", 7500, _frintezza);
 				break;
 			}
 			case "morph_17b":
@@ -1038,118 +1142,77 @@ public class Frintezza extends Script
 			case "morph_18":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 100, 120, 5, 0, 7000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_19", 0, _frintezza, null);
+				startScriptTimer("morph_19", 0, _frintezza);
 				break;
 			}
 			case "morph_19":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 100, 90, 5, 5000, 15000, 0, 0, 1, 0, 0));
-				startQuestTimer("morph_20", 7000, _frintezza, null);
-				startQuestTimer("spawn_cubes", 7000, _frintezza, null);
+				startScriptTimer("morph_20", 7000, _frintezza);
+				startScriptTimer("spawn_cubes", 7000, _frintezza);
 				break;
 			}
 			case "morph_20":
 			{
 				_zone.broadcastPacket(new SpecialCamera(_frintezza, 900, 90, 25, 7000, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("start_pc", 7000, _frintezza, null);
+				startScriptTimer("start_pc", 7000, _frintezza);
 				break;
 			}
 			case "songs_play":
 			{
 				if ((_frintezza != null) && !_frintezza.isDead() && (_onMorph == 0))
 				{
+					// One of the five songs at random, Psycho Symphony waits while Disrupting Arrow holds Frintezza.
 					_onSong = getRandom(1, 5);
-					if ((_onSong == 1) && (_thirdMorph == 1) && (_strongScarlet.getCurrentHp() < (_strongScarlet.getMaxHp() * 0.6)) && (getRandom(100) < 80))
+					if ((_onSong == 5) && _frintezza.isAffectedBySkill(SOUL_BREAKING_ARROW_SKILL_ID))
 					{
-						_zone.broadcastPacket(new MagicSkillUse(_frintezza, _frintezza, 5007, 1, 32000, 0));
-						_zone.broadcastPacket(new ExShowScreenMessage("Requiem of Hatred", ExShowScreenMessage.TOP_CENTER, 3000));
-						startQuestTimer("songs_effect", 5000, _frintezza, null);
-						startQuestTimer("songs_play", 32000 + getRandom(10000), _frintezza, null);
+						startScriptTimer("songs_play", 10000, _frintezza);
+						break;
 					}
-					else if ((_onSong == 2) || (_onSong == 3))
-					{
-						_zone.broadcastPacket(new MagicSkillUse(_frintezza, _frintezza, 5007, _onSong, 32000, 0));
-						if (_onSong == 2)
-						{
-							_zone.broadcastPacket(new ExShowScreenMessage("Frenetic Toccata", ExShowScreenMessage.TOP_CENTER, 3000));
-						}
-						else
-						{
-							_zone.broadcastPacket(new ExShowScreenMessage("Fugue of Jubilation", ExShowScreenMessage.TOP_CENTER, 3000));
-						}
-						
-						startQuestTimer("songs_effect", 5000, _frintezza, null);
-						startQuestTimer("songs_play", 32000 + getRandom(10000), _frintezza, null);
-					}
-					else if ((_onSong == 4) && (_secondMorph == 1))
-					{
-						_zone.broadcastPacket(new MagicSkillUse(_frintezza, _frintezza, 5007, 4, 31000, 0));
-						_zone.broadcastPacket(new ExShowScreenMessage("Mournful Chorale Prelude", ExShowScreenMessage.TOP_CENTER, 3000));
-						startQuestTimer("songs_effect", 5000, _frintezza, null);
-						startQuestTimer("songs_play", 31000 + getRandom(10000), _frintezza, null);
-					}
-					else if ((_onSong == 5) && (_thirdMorph == 1) && (_abnormal == 0))
-					{
-						_abnormal = 1;
-						_zone.broadcastPacket(new MagicSkillUse(_frintezza, _frintezza, 5007, 5, 35000, 0));
-						_zone.broadcastPacket(new ExShowScreenMessage("Hypnotic Mazurka", ExShowScreenMessage.TOP_CENTER, 3000));
-						startQuestTimer("songs_effect", 5000, _frintezza, null);
-						startQuestTimer("songs_play", 35000 + getRandom(10000), _frintezza, null);
-					}
-					else
-					{
-						startQuestTimer("songs_play", 5000 + getRandom(5000), _frintezza, null);
-					}
+					
+					_songEnd = System.currentTimeMillis() + SONG_CAST_TIMES[_onSong];
+					_zone.broadcastPacket(new MagicSkillUse(_frintezza, _frintezza, 5007, _onSong, SONG_CAST_TIMES[_onSong], 0));
+					_zone.broadcastPacket(new ExShowScreenMessage(SONG_NAMES[_onSong], ExShowScreenMessage.TOP_CENTER, 3000));
+					startScriptTimer("songs_effect", SONG_TICK, _frintezza);
+					startScriptTimer("songs_play", SONG_REPLAY_TIMES[_onSong], _frintezza);
 				}
 				break;
 			}
 			case "songs_effect":
 			{
-				final Skill skill = SkillData.getInstance().getSkill(5008, _onSong);
-				if (skill == null)
+				// While the song plays, its areas hit the hall every 9 seconds: 5008 of the song on the players, the song skill on the monsters.
+				if ((_frintezza == null) || _frintezza.isDead() || (System.currentTimeMillis() >= _songEnd))
 				{
-					return null;
+					break;
 				}
 				
-				if ((_onSong == 1) || (_onSong == 2) || (_onSong == 3))
+				final Skill playerSkill = SkillData.getInstance().getSkill(5008, _onSong);
+				final Skill npcSkill = SONG_NPC_SKILL_IDS[_onSong] == 0 ? null : SkillData.getInstance().getSkill(SONG_NPC_SKILL_IDS[_onSong], SONG_NPC_SKILL_LEVELS[_onSong]);
+				for (Creature cha : _zone.getCharactersInside())
 				{
-					if ((_frintezza != null) && !_frintezza.isDead() && (_activeScarlet != null) && !_activeScarlet.isDead())
+					if (cha.isDead())
 					{
-						skill.applyEffects(_frintezza, _activeScarlet);
-					}
-				}
-				else if (_onSong == 4)
-				{
-					for (Creature cha : _zone.getCharactersInside())
-					{
-						if ((cha instanceof Player) && (getRandom(100) < 80))
-						{
-							skill.applyEffects(_frintezza, cha);
-							cha.sendPacket(new SystemMessage(SystemMessageId.THE_EFFECTS_OF_S1_FLOW_THROUGH_YOU).addSkillName(5008, 4));
-						}
-					}
-				}
-				else if (_onSong == 5)
-				{
-					for (Creature cha : _zone.getCharactersInside())
-					{
-						if ((cha instanceof Player) && (getRandom(100) < 70))
-						{
-							cha.abortAttack();
-							cha.abortCast();
-							cha.disableAllSkills();
-							cha.stopMove(null);
-							cha.setParalyzed(true);
-							cha.setImmobilized(true);
-							cha.getAI().setIntentionIdle();
-							skill.applyEffects(_frintezza, cha);
-							cha.startAbnormalVisualEffect(true, AbnormalVisualEffect.DANCE_ROOT);
-							cha.sendPacket(new SystemMessage(SystemMessageId.THE_EFFECTS_OF_S1_FLOW_THROUGH_YOU).addSkillName(5008, 5));
-						}
+						continue;
 					}
 					
-					startQuestTimer("stop_effect", 25000, _frintezza, null);
+					if (cha.isPlayer())
+					{
+						if ((playerSkill != null) && (getRandom(100) < SONG_PLAYER_CHANCES[_onSong]))
+						{
+							playerSkill.applyEffects(_frintezza, cha);
+							if (_onSong >= 4)
+							{
+								cha.sendPacket(new SystemMessage(SystemMessageId.THE_EFFECTS_OF_S1_FLOW_THROUGH_YOU).addSkillName(5008, _onSong));
+							}
+						}
+					}
+					else if ((npcSkill != null) && cha.isMonster())
+					{
+						npcSkill.applyEffects(_frintezza, cha);
+					}
 				}
+				
+				startScriptTimer("songs_effect", SONG_TICK, _frintezza);
 				break;
 			}
 			case "stop_effect":
@@ -1158,7 +1221,7 @@ public class Frintezza extends Script
 				{
 					if (cha instanceof Player)
 					{
-						cha.stopAbnormalVisualEffect(true, AbnormalVisualEffect.DANCE_ROOT);
+						cha.stopAbnormalVisualEffect(true, AbnormalVisualEffect.DANCE_STUN);
 						cha.stopAbnormalVisualEffect(true, AbnormalVisualEffect.FLOATING_ROOT);
 						cha.enableAllSkills();
 						cha.setImmobilized(false);
@@ -1171,11 +1234,11 @@ public class Frintezza extends Script
 			}
 			case "attack_stop":
 			{
-				cancelQuestTimers("skill01");
-				cancelQuestTimers("skill02");
-				cancelQuestTimers("skill03");
-				cancelQuestTimers("songs_play");
-				cancelQuestTimers("songs_effect");
+				cancelScriptTimers("skill01");
+				cancelScriptTimers("skill02");
+				cancelScriptTimers("skill03");
+				cancelScriptTimers("songs_play");
+				cancelScriptTimers("songs_effect");
 				if (_frintezza != null)
 				{
 					_zone.broadcastPacket(new MagicSkillCanceled(_frintezza.getObjectId()));
@@ -1188,17 +1251,17 @@ public class Frintezza extends Script
 				{
 					_onMorph = 1;
 					_zone.broadcastPacket(new PlaySound(1, "BS01_D", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
-					startQuestTimer("attack_stop", 0, _frintezza, null);
-					startQuestTimer("stop_pc", 0, npc, null);
-					startQuestTimer("stop_npc", 0, npc, null);
-					startQuestTimer("morph_16", 0, npc, null);
+					startScriptTimer("attack_stop", 0, _frintezza);
+					startScriptTimer("stop_pc", 0, npc);
+					startScriptTimer("stop_npc", 0, npc);
+					startScriptTimer("morph_16", 0, npc);
 				}
 				else
 				{
 					_checkDie = _checkDie + 10;
 					if (_checkDie < 3000)
 					{
-						startQuestTimer("check_hp", 10, npc, null);
+						startScriptTimer("check_hp", 10, npc);
 					}
 					else
 					{
@@ -1217,11 +1280,11 @@ public class Frintezza extends Script
 					if (skill != null)
 					{
 						_weakScarlet.stopMove(null);
-						_weakScarlet.setCastingNow(true);
+						// _weakScarlet.setCastingNow(true);
 						_weakScarlet.doCast(skill);
 					}
 					
-					startQuestTimer("skill01", _skill[i][2] + 5000 + getRandom(10000), npc, null);
+					startScriptTimer("skill01", _skill[i][2] + 5000 + getRandom(10000), npc);
 				}
 				break;
 			}
@@ -1243,15 +1306,15 @@ public class Frintezza extends Script
 					if (skill != null)
 					{
 						_weakScarlet.stopMove(null);
-						_weakScarlet.setCastingNow(true);
+						// _weakScarlet.setCastingNow(true);
 						_weakScarlet.doCast(skill);
 					}
 					
-					startQuestTimer("skill02", _skill[i][2] + 5000 + getRandom(10000), npc, null);
+					startScriptTimer("skill02", _skill[i][2] + 5000 + getRandom(10000), npc);
 					if (i == 5)
 					{
 						_abnormal = 1;
-						startQuestTimer("float_effect", 4000, _weakScarlet, null);
+						startScriptTimer("float_effect", 4000, _weakScarlet);
 					}
 				}
 				break;
@@ -1274,15 +1337,15 @@ public class Frintezza extends Script
 					if (skill != null)
 					{
 						_strongScarlet.stopMove(null);
-						_strongScarlet.setCastingNow(true);
+						// _strongScarlet.setCastingNow(true);
 						_strongScarlet.doCast(skill);
 					}
 					
-					startQuestTimer("skill03", _skill[i][2] + 5000 + getRandom(10000), npc, null);
+					startScriptTimer("skill03", _skill[i][2] + 5000 + getRandom(10000), npc);
 					if (i == 10)
 					{
 						_abnormal = 1;
-						startQuestTimer("float_effect", 3000, npc, null);
+						startScriptTimer("float_effect", 3000, npc);
 					}
 				}
 				break;
@@ -1291,7 +1354,7 @@ public class Frintezza extends Script
 			{
 				if (npc.isCastingNow())
 				{
-					startQuestTimer("float_effect", 500, npc, null);
+					startScriptTimer("float_effect", 500, npc);
 				}
 				else
 				{
@@ -1310,7 +1373,7 @@ public class Frintezza extends Script
 						}
 					}
 					
-					startQuestTimer("stop_effect", 25000, npc, null);
+					startScriptTimer("stop_effect", 25000, npc);
 				}
 				break;
 			}
@@ -1328,12 +1391,12 @@ public class Frintezza extends Script
 			{
 				_zone.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.SHOUT, npc.getId(), "Exceeded his time limit, challenge failed!"));
 				_zone.oustAllPlayers();
-				cancelQuestTimers("waiting");
-				cancelQuestTimers("frintezza_despawn");
-				startQuestTimer("clean", 1000, npc, null);
-				startQuestTimer("close", 1000, npc, null);
-				startQuestTimer("room1_del", 1000, npc, null);
-				startQuestTimer("room2_del", 1000, npc, null);
+				cancelScriptTimers("waiting");
+				cancelScriptTimers("frintezza_despawn");
+				startScriptTimer("clean", 1000, npc);
+				startScriptTimer("close", 1000, npc);
+				startScriptTimer("room1_del", 1000, npc);
+				startScriptTimer("room2_del", 1000, npc);
 				GrandBossManager.getInstance().setStatus(FRINTEZZA, DORMANT);
 				break;
 			}
@@ -1344,17 +1407,17 @@ public class Frintezza extends Script
 				{
 					_zone.oustAllPlayers();
 					
-					cancelQuestTimers("loc_check");
-					cancelQuestTimers("room_final");
-					cancelQuestTimers("spawn_minion");
-					startQuestTimer("clean", 1000, npc, null);
-					startQuestTimer("close", 1000, npc, null);
-					startQuestTimer("attack_stop", 1000, npc, null);
-					startQuestTimer("room1_del", 1000, npc, null);
-					startQuestTimer("room3_del", 1000, npc, null);
-					startQuestTimer("minions_despawn", 1000, npc, null);
+					cancelScriptTimers("loc_check");
+					cancelScriptTimers("room_final");
+					cancelScriptTimers("spawn_minion");
+					startScriptTimer("clean", 1000, npc);
+					startScriptTimer("close", 1000, npc);
+					startScriptTimer("attack_stop", 1000, npc);
+					startScriptTimer("room1_del", 1000, npc);
+					startScriptTimer("room3_del", 1000, npc);
+					startScriptTimer("minions_despawn", 1000, npc);
 					GrandBossManager.getInstance().setStatus(FRINTEZZA, DORMANT);
-					cancelQuestTimers("frintezza_despawn");
+					cancelScriptTimers("frintezza_despawn");
 				}
 				break;
 			}
@@ -1380,8 +1443,8 @@ public class Frintezza extends Script
 					
 					// mob.setIsRaidMinion(true);
 					_minions.add(mob.asAttackable());
-					startQuestTimer("action", 200, mob, null);
-					startQuestTimer("spawn_minion", 18000, npc, null);
+					startScriptTimer("action", 200, mob);
+					startScriptTimer("spawn_minion", 18000, npc);
 				}
 				break;
 			}
@@ -1400,26 +1463,21 @@ public class Frintezza extends Script
 				_zone.oustAllPlayers();
 				break;
 			}
-			case "EXIT":
-			{
-				if (npc.getId() == TELEPORT_CUBE)
-				{
-					final int x = 150037 + getRandom(500);
-					final int y = -57720 + getRandom(500);
-					player.teleToLocation(x, y, -2976);
-					return null;
-				}
-				break;
-			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks for weight penalties and validates boss status.<br>
+	 * It manages entry requirements such as party size, leader status, and specific items.<br>
+	 * If all conditions are met, it teleports players into the boss area and starts quest timers.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string containing the HTML response message to display to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		
 		if (player.getWeightPenalty() >= 3)
 		{
 			player.sendPacket(SystemMessageId.PROGRESS_IN_A_QUEST_IS_POSSIBLE_ONLY_WHEN_YOUR_INVENTORY_S_WEIGHT_AND_VOLUME_ARE_LESS_THAN_80_PERCENT_OF_CAPACITY);
@@ -1427,19 +1485,20 @@ public class Frintezza extends Script
 		}
 		
 		String htmltext = "";
-		if (GrandBossManager.getInstance().getStatus(FRINTEZZA) == DEAD)
+		final int status = GrandBossManager.getInstance().getStatus(FRINTEZZA);
+		if (status == DEAD)
 		{
 			htmltext = "<html><body>There is nothing beyond the Magic Force Field. Come back later.<br>(You may not enter because Frintezza is not inside the Imperial Tomb.)</body></html>";
 		}
-		else if (GrandBossManager.getInstance().getStatus(FRINTEZZA) == DORMANT)
+		else if (status == DORMANT)
 		{
 			if (player.isGM() && (player.getParty() == null)) // For single GM testing. Will lock boss for all other players.
 			{
 				GrandBossManager.getInstance().setStatus(FRINTEZZA, WAITING);
-				startQuestTimer("close", 0, npc, null);
-				startQuestTimer("room1_spawn", 5000, npc, null);
-				startQuestTimer("room_final", 2100000, npc, null);
-				startQuestTimer("frintezza_despawn", 60000, npc, null, true);
+				startScriptTimer("close", 0, npc);
+				startScriptTimer("room1_spawn", 5000, npc);
+				startScriptTimer("room_final", 2100000, npc);
+				startScriptTimer("frintezza_despawn", 60000, npc, true);
 				_lastAction = System.currentTimeMillis();
 				_playersInside.add(player);
 				_zone.allowPlayerEntry(player, 300);
@@ -1447,11 +1506,12 @@ public class Frintezza extends Script
 			}
 			else
 			{
-				if ((!player.isInParty() || !player.getParty().isLeader(player)) || (player.getParty().getCommandChannel() == null) || (player.getParty().getCommandChannel().getLeader() != player))
+				final Party party = player.getParty();
+				if ((!player.isInParty() || !party.isLeader(player)) || (party.getCommandChannel() == null) || (party.getCommandChannel().getLeader() != player))
 				{
 					htmltext = "<html><body>No reaction. Contact must be initiated by the Command Channel Leader.</body></html>";
 				}
-				else if ((player.getParty().getCommandChannel().getParties().size() < 4) || (player.getParty().getCommandChannel().getParties().size() > 5))
+				else if ((party.getCommandChannel().getParties().size() < 4) || (party.getCommandChannel().getParties().size() > 5))
 				{
 					htmltext = "<html><body>Your command channel needs to have at least 4 parties and a maximum of 5.</body></html>";
 				}
@@ -1462,21 +1522,21 @@ public class Frintezza extends Script
 				else
 				{
 					player.destroyItemByItemId(ItemProcessType.QUEST, 8073, 1, player, true);
-					final CommandChannel cc = player.getParty().getCommandChannel();
+					final CommandChannel cc = party.getCommandChannel();
 					GrandBossManager.getInstance().setStatus(FRINTEZZA, WAITING);
-					startQuestTimer("close", 0, npc, null);
-					startQuestTimer("room1_spawn", 5000, npc, null);
-					startQuestTimer("room_final", 2100000, npc, null);
-					startQuestTimer("frintezza_despawn", 60000, npc, null, true);
+					startScriptTimer("close", 0, npc);
+					startScriptTimer("room1_spawn", 5000, npc);
+					startScriptTimer("room_final", 2100000, npc);
+					startScriptTimer("frintezza_despawn", 60000, npc, true);
 					_lastAction = System.currentTimeMillis();
-					for (Party party : cc.getParties())
+					for (Party parties : cc.getParties())
 					{
-						if (party == null)
+						if (parties == null)
 						{
 							continue;
 						}
 						
-						for (Player member : party.getMembers())
+						for (Player member : parties.getMembers())
 						{
 							if ((member == null) || (member.getLevel() < 74))
 							{
@@ -1521,77 +1581,116 @@ public class Frintezza extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Stops the current song when Frintezza is hit by Soul Breaking Arrow; the next song follows after 35 seconds.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} casting the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param targets The targets of the skill.
+	 * @param isSummon Indicates if the skill was cast by a summon.
+	 */
+	@Override
+	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
+	{
+		// Disrupting Arrow on Frintezza stops the current song; the next one follows after 1 second.
+		if ((npc.getId() == FRINTEZZA) && (skill.getId() == SOUL_BREAKING_ARROW_SKILL_ID) && targets.contains(npc))
+		{
+			cancelScriptTimers("songs_play");
+			cancelScriptTimers("songs_effect");
+			npc.abortCast();
+			_zone.broadcastPacket(new MagicSkillCanceled(npc.getObjectId()));
+			startScriptTimer("songs_play", 1000, npc);
+		}
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages boss morphs and special abilities based on health and damage.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		_lastAction = System.currentTimeMillis();
 		
-		if (npc.getId() == FRINTEZZA)
+		final int npcId = npc.getId();
+		if (npcId == FRINTEZZA)
 		{
 			npc.setCurrentHpMp(npc.getMaxHp(), 0);
 		}
-		else if ((npc.getId() == SCARLET1) && (_secondMorph == 0) && (_thirdMorph == 0) && (_onMorph == 0) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.75)) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
+		else if ((npcId == SCARLET1) && (_secondMorph == 0) && (_thirdMorph == 0) && (_onMorph == 0) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.75)) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
 		{
-			startQuestTimer("attack_stop", 0, _frintezza, null);
+			startScriptTimer("attack_stop", 0, _frintezza);
 			_secondMorph = 1;
 			_onMorph = 1;
-			startQuestTimer("stop_pc", 1000, npc, null);
-			startQuestTimer("stop_npc", 1000, npc, null);
-			startQuestTimer("morph_01", 1100, npc, null);
+			startScriptTimer("stop_pc", 1000, npc);
+			startScriptTimer("stop_npc", 1000, npc);
+			startScriptTimer("morph_01", 1100, npc);
 		}
-		else if ((npc.getId() == SCARLET1) && (_secondMorph == 1) && (_thirdMorph == 0) && (_onMorph == 0) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.5)) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
+		else if ((npcId == SCARLET1) && (_secondMorph == 1) && (_thirdMorph == 0) && (_onMorph == 0) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.5)) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
 		{
-			startQuestTimer("attack_stop", 0, _frintezza, null);
+			startScriptTimer("attack_stop", 0, _frintezza);
 			_thirdMorph = 1;
 			_onMorph = 1;
-			startQuestTimer("stop_pc", 2000, npc, null);
-			startQuestTimer("stop_npc", 2000, npc, null);
-			startQuestTimer("morph_05a", 2000, npc, null);
-			startQuestTimer("morph_05", 2100, npc, null);
+			startScriptTimer("stop_pc", 2000, npc);
+			startScriptTimer("stop_npc", 2000, npc);
+			startScriptTimer("morph_05a", 2000, npc);
+			startScriptTimer("morph_05", 2100, npc);
 		}
-		else if ((npc.getId() == SCARLET2) && (_secondMorph == 1) && (_thirdMorph == 1) && (_onCheck == 0) && (damage >= npc.getCurrentHp()) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
+		else if ((npcId == SCARLET2) && (_secondMorph == 1) && (_thirdMorph == 1) && (_onCheck == 0) && (damage >= npc.getCurrentHp()) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
 		{
 			_onCheck = 1;
-			startQuestTimer("check_hp", 0, npc, null);
+			startScriptTimer("check_hp", 0, npc);
 		}
-		else if (((npc.getId() == 29050) || (npc.getId() == 29051)) && (_bomber == 0) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.1)) && (getRandom(100) < 30))
+		else if (((npcId == 29050) || (npcId == 29051)) && (_bomber == 0) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.1)) && (getRandom(100) < 30))
 		{
 			_bomber = 1;
-			startQuestTimer("bomber", 3000, npc, null);
+			startScriptTimer("bomber", 3000, npc);
 			
 			final Skill skill = SkillData.getInstance().getSkill(5011, 1);
 			if (skill != null)
 			{
-				npc.setCastingNow(true);
+				// npc.setCastingNow(true);
 				npc.doCast(skill);
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages quest timers, door states, and boss respawn logic.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (npc.getId() == FRINTEZZA)
+		final int npcId = npc.getId();
+		if (npcId == FRINTEZZA)
 		{
 			return;
 		}
-		else if ((npc.getId() == SCARLET2) && (_onCheck == 0) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
+		else if ((npcId == SCARLET2) && (_onCheck == 0) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
 		{
 			_onCheck = 1;
-			startQuestTimer("stop_pc", 0, npc, null);
-			startQuestTimer("stop_npc", 0, npc, null);
-			startQuestTimer("morph_16", 0, npc, null);
+			startScriptTimer("stop_pc", 0, npc);
+			startScriptTimer("stop_npc", 0, npc);
+			startScriptTimer("morph_16", 0, npc);
 		}
-		else if ((npc.getId() == SCARLET2) && (_onCheck == 1) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
+		else if ((npcId == SCARLET2) && (_onCheck == 1) && (GrandBossManager.getInstance().getStatus(FRINTEZZA) == FIGHTING))
 		{
-			cancelQuestTimers("loc_check");
-			cancelQuestTimers("spawn_minion");
-			cancelQuestTimers("frintezza_despawn");
-			startQuestTimer("clean", 30000, npc, null);
-			startQuestTimer("close", 30000, npc, null);
-			startQuestTimer("room3_del", 60000, npc, null);
-			startQuestTimer("minions_despawn", 60000, npc, null);
-			startQuestTimer("remove_players", 900000, npc, null);
+			cancelScriptTimers("loc_check");
+			cancelScriptTimers("spawn_minion");
+			cancelScriptTimers("frintezza_despawn");
+			startScriptTimer("clean", 30000, npc);
+			startScriptTimer("close", 30000, npc);
+			startScriptTimer("room3_del", 60000, npc);
+			startScriptTimer("minions_despawn", 60000, npc);
+			startScriptTimer("remove_players", 900000, npc);
 			GrandBossManager.getInstance().setStatus(FRINTEZZA, DEAD);
 			
 			final long baseIntervalMillis = GrandBossConfig.FRINTEZZA_SPAWN_INTERVAL * 3600000;
@@ -1602,20 +1701,20 @@ public class Frintezza extends Script
 			final long nextRespawnTime = System.currentTimeMillis() + respawnTime;
 			LOGGER.info("Frintezza will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
 			
-			startQuestTimer("frintezza_unlock", respawnTime, npc, null);
+			startScriptTimer("frintezza_unlock", respawnTime, npc);
 			
 			// Also save the respawn time so that the info is maintained past reboots.
 			final StatSet info = GrandBossManager.getInstance().getStatSet(FRINTEZZA);
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(FRINTEZZA, info);
 		}
-		else if (npc.getId() == 18328)
+		else if (npcId == 18328)
 		{
 			_killHallAlarmDevice++;
 			if (_killHallAlarmDevice == 4)
 			{
-				startQuestTimer("room1_del", 100, npc, null);
-				startQuestTimer("room2_spawn", 100, npc, null);
+				startScriptTimer("room1_del", 100, npc);
+				startScriptTimer("room2_spawn", 100, npc);
 				DoorData.getInstance().getDoor(25150042).openMe();
 				DoorData.getInstance().getDoor(25150043).openMe();
 				// DoorData.getInstance().getDoor(25150045).openMe();
@@ -1626,7 +1725,7 @@ public class Frintezza extends Script
 				}
 			}
 		}
-		else if (npc.getId() == 18339)
+		else if (npcId == 18339)
 		{
 			_killDarkChoirPlayer++;
 			if (_killDarkChoirPlayer == 2)
@@ -1646,8 +1745,8 @@ public class Frintezza extends Script
 				
 				if (outside == 0)
 				{
-					startQuestTimer("room2_del", 100, npc, null);
-					cancelQuestTimers("room_final");
+					startScriptTimer("room2_del", 100, npc);
+					cancelScriptTimers("room_final");
 				}
 				else
 				{
@@ -1656,23 +1755,28 @@ public class Frintezza extends Script
 						DoorData.getInstance().getDoor(i).openMe();
 					}
 					
-					startQuestTimer("room2_spawn2", 1000, npc, null);
+					startScriptTimer("room2_spawn2", 1000, npc);
 				}
 			}
 		}
-		else if (npc.getId() == 18334)
+		else if (npcId == 18334)
 		{
 			_killDarkChoirCaptain++;
 			if (_killDarkChoirCaptain == 8)
 			{
-				startQuestTimer("room2_del", 100, npc, null);
+				startScriptTimer("room2_del", 100, npc);
 				DoorData.getInstance().getDoor(25150045).openMe();
 				DoorData.getInstance().getDoor(25150046).openMe();
-				cancelQuestTimers("room_final");
+				cancelScriptTimers("room_final");
 			}
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Frintezza} class.<br>
+	 * It initializes a new instance of the {@code Frintezza} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Frintezza();

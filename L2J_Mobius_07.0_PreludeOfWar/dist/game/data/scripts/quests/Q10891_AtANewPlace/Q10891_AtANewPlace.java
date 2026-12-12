@@ -29,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * At a New Place (10891)
  * @URL https://l2wiki.com/At_a_New_Place
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10891_AtANewPlace extends Quest
 {
@@ -80,30 +80,55 @@ public class Q10891_AtANewPlace extends Quest
 			}
 			case "34057-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34235-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34054-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34057-07.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
 			}
 			case "34427-03.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				htmltext = event;
 				break;

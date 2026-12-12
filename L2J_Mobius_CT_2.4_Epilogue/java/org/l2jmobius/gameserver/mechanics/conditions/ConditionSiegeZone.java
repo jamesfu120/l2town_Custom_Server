@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionSiegeZone.
+ * Checks if a creature is currently located within a designated siege zone.<br>
+ * This condition is used to verify proximity to {@code Castle} or {@code Fort} areas.
  * @author Gigiikun
  */
 public class ConditionSiegeZone extends Condition
@@ -47,9 +48,10 @@ public class ConditionSiegeZone extends Condition
 	private final boolean _self;
 	
 	/**
-	 * Instantiates a new condition siege zone.
-	 * @param value the value
-	 * @param self the self
+	 * Creates a new instance of {@code ConditionSiegeZone}.<br>
+	 * This constructor initializes the zone condition with specific settings.
+	 * @param value The integer value representing the siege zone type.
+	 * @param self A boolean indicating if the condition applies to the source entity.
 	 */
 	public ConditionSiegeZone(int value, boolean self)
 	{
@@ -57,6 +59,16 @@ public class ConditionSiegeZone extends Condition
 		_self = self;
 	}
 	
+	/**
+	 * Checks if the siege zone condition is met for a specific action.<br>
+	 * It determines the target based on whether the condition is self-oriented.<br>
+	 * The result depends on the {@code Castle} or {@code Fort} status of that target.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is satisfied, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
@@ -87,11 +99,13 @@ public class ConditionSiegeZone extends Condition
 	}
 	
 	/**
-	 * Check if ok.
-	 * @param creature the creature
-	 * @param castle the castle
-	 * @param value the value
-	 * @return true, if successful
+	 * Checks if a player meets the requirements for a specific siege zone condition.<br>
+	 * This method validates the {@code creature} status and compares it against the {@code castle} state.<br>
+	 * It evaluates the provided {@code value} bitmask to determine the allowed action.
+	 * @param creature The {@code Creature} being checked.
+	 * @param castle The {@code Castle} associated with the siege zone.
+	 * @param value The integer bitmask representing the required condition.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
 	 */
 	public static boolean checkIfOk(Creature creature, Castle castle, int value)
 	{
@@ -132,11 +146,13 @@ public class ConditionSiegeZone extends Condition
 	}
 	
 	/**
-	 * Check if ok.
-	 * @param creature the creature
-	 * @param fort the fort
-	 * @param value the value
-	 * @return true, if successful
+	 * Checks if a player meets the requirements for a specific siege zone condition.<br>
+	 * This method validates the {@code creature} status and compares it against the {@code fort} state.<br>
+	 * It evaluates the provided {@code value} bitmask to determine the required action.
+	 * @param creature The {@code Creature} being checked. Must be a valid {@code Player}.
+	 * @param fort The {@code Fort} associated with the siege zone.
+	 * @param value The integer bitmask representing the condition type.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
 	 */
 	public static boolean checkIfOk(Creature creature, Fort fort, int value)
 	{

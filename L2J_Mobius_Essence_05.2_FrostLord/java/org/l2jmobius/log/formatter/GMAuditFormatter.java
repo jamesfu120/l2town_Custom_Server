@@ -23,8 +23,16 @@ package org.l2jmobius.log.formatter;
 import java.util.logging.Formatter;
 import java.util.logging.LogRecord;
 
+/**
+ * Formats log records for GM audit events.
+ */
 public class GMAuditFormatter extends Formatter
 {
+	/**
+	 * Formats a GM audit log record by appending a line separator to its message.
+	 * @param record the log record to format
+	 * @return the formatted log entry
+	 */
 	@Override
 	public String format(LogRecord record)
 	{

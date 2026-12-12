@@ -107,6 +107,7 @@ import quests.Q00336_CoinsOfMagic.Q00336_CoinsOfMagic;
 import quests.Q00337_AudienceWithTheLandDragon.Q00337_AudienceWithTheLandDragon;
 import quests.Q00344_1000YearsTheEndOfLamentation.Q00344_1000YearsTheEndOfLamentation;
 import quests.Q00350_EnhanceYourWeapon.Q00350_EnhanceYourWeapon;
+import quests.Q00353_PowerOfDarkness.Q00353_PowerOfDarkness;
 import quests.Q00357_WarehouseKeepersAmbition.Q00357_WarehouseKeepersAmbition;
 import quests.Q00359_ForASleeplessDeadman.Q00359_ForASleeplessDeadman;
 import quests.Q00371_ShrieksOfGhosts.Q00371_ShrieksOfGhosts;
@@ -164,6 +165,7 @@ import quests.Q00499_IncarnationOfGluttonyKaliosSolo.Q00499_IncarnationOfGlutton
 import quests.Q00500_BrothersBoundInChains.Q00500_BrothersBoundInChains;
 import quests.Q00501_ProofOfClanAlliance.Q00501_ProofOfClanAlliance;
 import quests.Q00503_PursuitOfClanAmbition.Q00503_PursuitOfClanAmbition;
+import quests.Q00504_CompetitionForTheBanditStronghold.Q00504_CompetitionForTheBanditStronghold;
 import quests.Q00508_AClansReputation.Q00508_AClansReputation;
 import quests.Q00509_AClansFame.Q00509_AClansFame;
 import quests.Q00510_AClansPrestige.Q00510_AClansPrestige;
@@ -190,6 +192,7 @@ import quests.Q00647_InfluxOfMachines.Q00647_InfluxOfMachines;
 import quests.Q00648_AnIceMerchantsDream.Q00648_AnIceMerchantsDream;
 import quests.Q00650_ABrokenDream.Q00650_ABrokenDream;
 import quests.Q00652_AnAgedExAdventurer.Q00652_AnAgedExAdventurer;
+import quests.Q00655_AGrandPlanForTamingWildBeasts.Q00655_AGrandPlanForTamingWildBeasts;
 import quests.Q00662_AGameOfCards.Q00662_AGameOfCards;
 import quests.Q00663_SeductiveWhispers.Q00663_SeductiveWhispers;
 import quests.Q00688_DefeatTheElrokianRaiders.Q00688_DefeatTheElrokianRaiders;
@@ -213,6 +216,8 @@ import quests.Q00762_AnOminousRequest.Q00762_AnOminousRequest;
 import quests.Q00763_ADauntingTask.Q00763_ADauntingTask;
 import quests.Q00764_WeakeningTheVarkaSilenosForces.Q00764_WeakeningTheVarkaSilenosForces;
 import quests.Q00765_WeakeningTheKetraOrcForces.Q00765_WeakeningTheKetraOrcForces;
+import quests.Q00770_MaintainingTheFieldBusiness.Q00770_MaintainingTheFieldBusiness;
+import quests.Q00771_PartakingInThePurificationCampaign.Q00771_PartakingInThePurificationCampaign;
 import quests.Q00772_PurifyingSouls.Q00772_PurifyingSouls;
 import quests.Q00775_RetrievingTheChaosFragment.Q00775_RetrievingTheChaosFragment;
 import quests.Q00776_SlayDarkLordEkimus.Q00776_SlayDarkLordEkimus;
@@ -381,6 +386,7 @@ import quests.Q10450_ADarkAmbition.Q10450_ADarkAmbition;
 import quests.Q10452_IsItEdible.Q10452_IsItEdible;
 import quests.Q10453_StoppingTheWindDragon.Q10453_StoppingTheWindDragon;
 import quests.Q10455_ElikiasLetter.Q10455_ElikiasLetter;
+import quests.Q10456_OperationRescue.Q10456_OperationRescue;
 import quests.Q10457_KefensisIllusion.Q10457_KefensisIllusion;
 import quests.Q10459_ASickAmbition.Q10459_ASickAmbition;
 import quests.Q10460_ReturnOfTheAlligatorHunter.Q10460_ReturnOfTheAlligatorHunter;
@@ -402,6 +408,8 @@ import quests.Q10707_FlamesOfSorrow.Q10707_FlamesOfSorrow;
 import quests.Q10708_StrengthenTheBarrier.Q10708_StrengthenTheBarrier;
 import quests.Q10709_TheStolenSeed.Q10709_TheStolenSeed;
 import quests.Q10710_LifeEnergyRepository.Q10710_LifeEnergyRepository;
+import quests.Q10726_TheMinstrelsSongPart5.Q10726_TheMinstrelsSongPart5;
+import quests.Q10731_TheMinstrelsSongPart6.Q10731_TheMinstrelsSongPart6;
 import quests.Q10732_AForeignLand.Q10732_AForeignLand;
 import quests.Q10733_TheTestForSurvival.Q10733_TheTestForSurvival;
 import quests.Q10734_DoOrDie.Q10734_DoOrDie;
@@ -463,19 +471,19 @@ import quests.Q10798_LettersFromTheQueenDragonValley.Q10798_LettersFromTheQueenD
 import quests.Q10799_StrangeThingsAfootInTheValley.Q10799_StrangeThingsAfootInTheValley;
 import quests.Q10800_ReconnaissanceAtDragonValley.Q10800_ReconnaissanceAtDragonValley;
 import quests.Q10801_TheDimensionalWarpPart1.Q10801_TheDimensionalWarpPart1;
-import quests.not_done.Q00353_PowerOfDarkness;
+import quests.Q10802_TheDimensionalWarpPart2.Q10802_TheDimensionalWarpPart2;
+import quests.Q10803_TheDimensionalWarpPart3.Q10803_TheDimensionalWarpPart3;
+import quests.Q10804_TheDimensionalWarpPart4.Q10804_TheDimensionalWarpPart4;
+import quests.Q10805_TheDimensionalWarpPart5.Q10805_TheDimensionalWarpPart5;
+import quests.Q10806_TheDimensionalWarpPart6.Q10806_TheDimensionalWarpPart6;
+import quests.Q10807_TheDimensionalWarpPart7.Q10807_TheDimensionalWarpPart7;
 import quests.not_done.Q00480_AnotherLegacyOfCrumaTower;
-import quests.not_done.Q00504_CompetitionForTheBanditStronghold;
-import quests.not_done.Q00655_AGrandPlanForTamingWildBeasts;
 import quests.not_done.Q00750_SevenFlowers;
 import quests.not_done.Q00767_BanishingEvil;
 import quests.not_done.Q00768_TerrorOfTown;
 import quests.not_done.Q00769_TheTruthConcealedInBeauty;
-import quests.not_done.Q00770_MaintainingTheFieldBusiness;
-import quests.not_done.Q00771_PartakingInThePurificationCampaign;
 import quests.not_done.Q10352_LegacyOfCrumaTower;
 import quests.not_done.Q10357_AltarOfBloodThatAwakensDestruction;
-import quests.not_done.Q10456_OperationRescue;
 import quests.not_done.Q10458_ToTheDesertQuarry;
 import quests.not_done.Q10463_TheSoulOfASword;
 import quests.not_done.Q10506_PaddysRequest;
@@ -590,7 +598,7 @@ public class QuestMasterHandler
 		Q00337_AudienceWithTheLandDragon.class,
 		Q00344_1000YearsTheEndOfLamentation.class,
 		Q00350_EnhanceYourWeapon.class,
-		Q00353_PowerOfDarkness.class, // TODO: Not done.
+		Q00353_PowerOfDarkness.class,
 		Q00357_WarehouseKeepersAmbition.class,
 		Q00359_ForASleeplessDeadman.class,
 		Q00371_ShrieksOfGhosts.class,
@@ -649,7 +657,7 @@ public class QuestMasterHandler
 		Q00500_BrothersBoundInChains.class,
 		Q00501_ProofOfClanAlliance.class,
 		Q00503_PursuitOfClanAmbition.class,
-		Q00504_CompetitionForTheBanditStronghold.class, // TODO: Not done.
+		Q00504_CompetitionForTheBanditStronghold.class,
 		Q00508_AClansReputation.class,
 		Q00509_AClansFame.class,
 		Q00510_AClansPrestige.class,
@@ -676,7 +684,7 @@ public class QuestMasterHandler
 		Q00648_AnIceMerchantsDream.class,
 		Q00650_ABrokenDream.class,
 		Q00652_AnAgedExAdventurer.class,
-		Q00655_AGrandPlanForTamingWildBeasts.class, // TODO: Not done.
+		Q00655_AGrandPlanForTamingWildBeasts.class,
 		Q00662_AGameOfCards.class,
 		Q00663_SeductiveWhispers.class,
 		Q00688_DefeatTheElrokianRaiders.class,
@@ -704,8 +712,8 @@ public class QuestMasterHandler
 		Q00767_BanishingEvil.class, // TODO: Not done.
 		Q00768_TerrorOfTown.class, // TODO: Not done.
 		Q00769_TheTruthConcealedInBeauty.class, // TODO: Not done.
-		Q00770_MaintainingTheFieldBusiness.class, // TODO: Not done.
-		Q00771_PartakingInThePurificationCampaign.class, // TODO: Not done.
+		Q00770_MaintainingTheFieldBusiness.class,
+		Q00771_PartakingInThePurificationCampaign.class,
 		Q00772_PurifyingSouls.class,
 		Q00775_RetrievingTheChaosFragment.class,
 		Q00776_SlayDarkLordEkimus.class,
@@ -876,7 +884,7 @@ public class QuestMasterHandler
 		Q10452_IsItEdible.class,
 		Q10453_StoppingTheWindDragon.class,
 		Q10455_ElikiasLetter.class,
-		Q10456_OperationRescue.class, // TODO: Not done.
+		Q10456_OperationRescue.class,
 		Q10457_KefensisIllusion.class,
 		Q10458_ToTheDesertQuarry.class, // TODO: Not done.
 		Q10459_ASickAmbition.class,
@@ -912,10 +920,12 @@ public class QuestMasterHandler
 		Q10722_TheHerosJourneyFortuna.class, // TODO: Not done.
 		Q10724_TheHerosJourneyIsleOfSouls.class, // TODO: Not done.
 		Q10725_TheHerosJourneyNornilsCave.class, // TODO: Not done.
+		Q10726_TheMinstrelsSongPart5.class,
 		Q10727_TheHerosJourneySealOfShilen.class, // TODO: Not done.
 		Q10728_TheHerosJourneyCemetary.class, // TODO: Not done.
 		Q10729_TheHerosJourneyGuillotineFortress.class, // TODO: Not done.
 		Q10730_TheHerosJourneyOrbisTemple.class, // TODO: Not done.
+		Q10731_TheMinstrelsSongPart6.class,
 		Q10732_AForeignLand.class,
 		Q10733_TheTestForSurvival.class,
 		Q10734_DoOrDie.class,
@@ -978,6 +988,12 @@ public class QuestMasterHandler
 		Q10799_StrangeThingsAfootInTheValley.class,
 		Q10800_ReconnaissanceAtDragonValley.class,
 		Q10801_TheDimensionalWarpPart1.class,
+		Q10802_TheDimensionalWarpPart2.class,
+		Q10803_TheDimensionalWarpPart3.class,
+		Q10804_TheDimensionalWarpPart4.class,
+		Q10805_TheDimensionalWarpPart5.class,
+		Q10806_TheDimensionalWarpPart6.class,
+		Q10807_TheDimensionalWarpPart7.class,
 		Q10809_TheHerosJourneyBlazingSwamp.class, // TODO: Not done.
 	};
 	

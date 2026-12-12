@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Close the CommandChannel Information window
+ * Closes the CommandChannel Information window for the client.<br>
+ * This packet is sent to handle the UI interaction of closing specific information displays.
  * @author chris_00
  */
 public class ExCloseMPCC extends ServerPacket
 {
 	public static final ExCloseMPCC STATIC_PACKET = new ExCloseMPCC();
 	
+	/**
+	 * Private constructor for the {@code ExCloseMPCC} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExCloseMPCC.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExCloseMPCC()
 	{
 	}

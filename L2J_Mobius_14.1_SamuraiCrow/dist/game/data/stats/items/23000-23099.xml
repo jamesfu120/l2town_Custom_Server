@@ -1081,6 +1081,10 @@
 		</stats>
 		<skills>
 			<skill id="36039" level="1" /> <!-- 7th Anniversary Event Shirt: Base Effect -->
+			<skill id="36040" level="1" type="ON_ENCHANT" type_value="1" /> <!-- 7th Anniversary Event Shirt: Enchant Effect -->
+			<skill id="36136" level="1" type="ON_ENCHANT" type_value="4" /> <!-- 7th Anniversary Event Shirt: Enchant Effect - Stats -->
+			<skill id="21236" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Power Shirt: Blessed Escape Power -->
+			<skill id="21237" level="1" type="ON_ENCHANT" type_value="9" /> <!-- Power Shirt: Invincibility -->
 		</skills>
 	</item>
 	<item id="23086" name="Easter Egg" additionalName="Event" type="EtcItem">

@@ -46,6 +46,8 @@ import org.l2jmobius.gameserver.entity.actor.instance.FortCommander;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
+import org.l2jmobius.gameserver.entity.zone.type.SiegeZone;
+import org.l2jmobius.gameserver.interfaces.IPositionable;
 import org.l2jmobius.gameserver.managers.FortManager;
 import org.l2jmobius.gameserver.managers.FortSiegeManager;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
@@ -57,6 +59,11 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Manages the logic and state for a fort siege event.<br>
+ * This class handles the progression of the siege, including objective tracking and victory conditions.<br>
+ * It interacts with {@code FortSiegeManager} to coordinate active siege instances.
+ */
 public class FortSiege implements Siegable
 {
 	protected static final Logger LOGGER = Logger.getLogger(FortSiege.class.getName());
@@ -234,6 +241,12 @@ public class FortSiege implements Siegable
 	ScheduledFuture<?> _siegeRestore = null;
 	ScheduledFuture<?> _siegeStartTask = null;
 	
+	/**
+	 * Creates a new {@code FortSiege} instance for a specific fort.<br>
+	 * This constructor initializes the siege data and registers it with the manager.<br>
+	 * It also triggers an initial check for any automated tasks.
+	 * @param fort The {@code Fort} object associated with this siege.
+	 */
 	public FortSiege(Fort fort)
 	{
 		_fort = fort;
@@ -242,7 +255,9 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * When siege ends.
+	 * Ends the current siege for a fort.<br>
+	 * This method resets all siege flags and clears active tasks.<br>
+	 * It also restores the fort to its default state and notifies listeners.
 	 */
 	@Override
 	public void endSiege()
@@ -256,15 +271,17 @@ public class FortSiege implements Siegable
 			updatePlayerSiegeStateFlags(true);
 			
 			int ownerId = -1;
-			if (_fort.getOwnerClan() != null)
+			final Clan ownerClan = _fort.getOwnerClan();
+			if (ownerClan != null)
 			{
-				ownerId = _fort.getOwnerClan().getId();
+				ownerId = ownerClan.getId();
 			}
 			
-			_fort.getZone().banishForeigners(ownerId);
-			_fort.getZone().setActive(false);
-			_fort.getZone().updateZoneStatusForCharactersInside();
-			_fort.getZone().setSiegeInstance(null);
+			final SiegeZone fortZone = _fort.getZone();
+			fortZone.banishForeigners(ownerId);
+			fortZone.setActive(false);
+			fortZone.updateZoneStatusForCharactersInside();
+			fortZone.setSiegeInstance(null);
 			
 			saveFortSiege(); // Save fort specific data.
 			clearSiegeClan(); // Clear siege clan from db.
@@ -294,15 +311,19 @@ public class FortSiege implements Siegable
 			LOGGER.info(getClass().getSimpleName() + ": Siege of " + _fort.getName() + " fort finished.");
 			
 			// Notify to scripts.
-			if (EventDispatcher.getInstance().hasListener(EventType.ON_FORT_SIEGE_FINISH, getFort()))
+			final Fort fort = getFort();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_FORT_SIEGE_FINISH, fort))
 			{
-				EventDispatcher.getInstance().notifyEventAsync(new OnFortSiegeFinish(this), getFort());
+				EventDispatcher.getInstance().notifyEventAsync(new OnFortSiegeFinish(this), fort);
 			}
 		}
 	}
 	
 	/**
-	 * When siege starts
+	 * Starts the siege process for a specific fort.<br>
+	 * This method initializes all necessary game objects and states.<br>
+	 * It handles NPC spawning, player teleportation, and zone activation.<br>
+	 * A scheduled task is created to automatically end the siege after the set duration.
 	 */
 	@Override
 	public void startSiege()
@@ -330,9 +351,10 @@ public class FortSiege implements Siegable
 			_fort.resetDoors(); // Spawn door
 			spawnSiegeGuard(); // Spawn siege guard
 			_fort.setVisibleFlag(false);
-			_fort.getZone().setSiegeInstance(this);
-			_fort.getZone().setActive(true);
-			_fort.getZone().updateZoneStatusForCharactersInside();
+			final SiegeZone fortZone = _fort.getZone();
+			fortZone.setSiegeInstance(this);
+			fortZone.setActive(true);
+			fortZone.updateZoneStatusForCharactersInside();
 			
 			// Schedule a task to prepare auto siege end.
 			_siegeEnd = ThreadPool.schedule(new ScheduleEndSiegeTask(), FortSiegeManager.getInstance().getSiegeLength() * 60 * 1000); // Prepare auto end task.
@@ -345,16 +367,19 @@ public class FortSiege implements Siegable
 			LOGGER.info(getClass().getSimpleName() + ": Siege of " + _fort.getName() + " fort started.");
 			
 			// Notify to scripts.
-			if (EventDispatcher.getInstance().hasListener(EventType.ON_FORT_SIEGE_START, getFort()))
+			final Fort fort = getFort();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_FORT_SIEGE_START, fort))
 			{
-				EventDispatcher.getInstance().notifyEventAsync(new OnFortSiegeStart(this), getFort());
+				EventDispatcher.getInstance().notifyEventAsync(new OnFortSiegeStart(this), fort);
 			}
 		}
 	}
 	
 	/**
-	 * Announce to player.
-	 * @param sm the system message to send to player
+	 * Sends a system message to all participants in the siege.<br>
+	 * This includes members of attacking clans and the owner clan.<br>
+	 * The method ensures that only online players receive the {@code SystemMessage}.
+	 * @param sm The {@code SystemMessage} to be sent to the players.
 	 */
 	public void announceToPlayer(SystemMessage sm)
 	{
@@ -385,12 +410,24 @@ public class FortSiege implements Siegable
 		}
 	}
 	
+	/**
+	 * Sends a system message to the player with an additional string appended.<br>
+	 * This method modifies the {@code SystemMessage} object before sending it.
+	 * @param sm The {@code SystemMessage} to be sent to the player.
+	 * @param s The extra text to append to the message.
+	 */
 	public void announceToPlayer(SystemMessage sm, String s)
 	{
 		sm.addString(s);
 		announceToPlayer(sm);
 	}
 	
+	/**
+	 * Updates the siege status and fame tasks for all online members of attacking and owning clans.<br>
+	 * If {@code clear} is {@code true}, it resets all siege-related flags for these players.<br>
+	 * If {@code clear} is {@code false}, it sets the correct siege side and starts fame tasks if they are in the zone.
+	 * @param clear Determines whether to reset the siege state or apply new siege values.
+	 */
 	public void updatePlayerSiegeStateFlags(boolean clear)
 	{
 		Clan clan;
@@ -428,7 +465,7 @@ public class FortSiege implements Siegable
 		
 		if (_fort.getOwnerClan() != null)
 		{
-			clan = ClanTable.getInstance().getClan(getFort().getOwnerClan().getId());
+			clan = ClanTable.getInstance().getClan(_fort.getOwnerClan().getId());
 			for (Player member : clan.getOnlineMembers(0))
 			{
 				if (member == null)
@@ -460,8 +497,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * @param object
-	 * @return true if object is inside the zone
+	 * Checks if a specific {@code WorldObject} is located within the siege zone.<br>
+	 * This method retrieves the coordinates from the provided object and validates them.
+	 * @param object The {@code WorldObject} to check.
+	 * @return {@code true} if the object is inside the zone, {@code false} otherwise.
 	 */
 	public boolean checkIfInZone(WorldObject object)
 	{
@@ -469,10 +508,12 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @return true if object is inside the zone
+	 * Checks if the specified coordinates are within the active siege zone.<br>
+	 * This method verifies both the current siege status and the spatial boundaries.
+	 * @param x The x coordinate to check.
+	 * @param y The y coordinate to check.
+	 * @param z The z coordinate to check.
+	 * @return {@code true} if the coordinates are inside the zone during a siege, {@code false} otherwise.
 	 */
 	public boolean checkIfInZone(int x, int y, int z)
 	{
@@ -480,8 +521,11 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * @param clan The Clan of the player
-	 * @return true if clan is attacker
+	 * Checks if the specified clan is currently attacking.<br>
+	 * This method returns {@code true} if the clan is registered as an attacker.<br>
+	 * It returns {@code false} if the clan is not found in the attacker list.
+	 * @param clan The {@code Clan} object to check.
+	 * @return {@code true} if the clan is an attacker, otherwise {@code false}.
 	 */
 	@Override
 	public boolean checkIsAttacker(Clan clan)
@@ -490,8 +534,11 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * @param clan The Clan of the player
-	 * @return true if clan is defender
+	 * Checks if the provided {@code Clan} is the current owner of the fort.<br>
+	 * This method returns {@code true} if the clan matches the fort's owner.<br>
+	 * It returns {@code false} if the clan is {@code null} or does not match.
+	 * @param clan The {@code Clan} to check.
+	 * @return {@code true} if the clan is the defender, {@code false} otherwise.
 	 */
 	@Override
 	public boolean checkIsDefender(Clan clan)
@@ -499,7 +546,13 @@ public class FortSiege implements Siegable
 		return (clan != null) && (_fort.getOwnerClan() == clan);
 	}
 	
-	/** Clear all registered siege clans from database for fort */
+	/**
+	 * Clears all clan data associated with the current fort siege.<br>
+	 * This method removes records from the database for both the fort and its owner.<br>
+	 * It also clears the internal list of attacker clans.<br>
+	 * If a siege is active, it calls {@code endSiege()} to stop it.<br>
+	 * Any pending tasks to start a siege are cancelled.
+	 */
 	public void clearSiegeClan()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -508,11 +561,12 @@ public class FortSiege implements Siegable
 			ps.setInt(1, _fort.getResidenceId());
 			ps.execute();
 			
-			if (_fort.getOwnerClan() != null)
+			final Clan clearSiegeOwnerClan = _fort.getOwnerClan();
+			if (clearSiegeOwnerClan != null)
 			{
 				try (PreparedStatement delete = con.prepareStatement("DELETE FROM fortsiege_clans WHERE clan_id=?"))
 				{
-					delete.setInt(1, _fort.getOwnerClan().getId());
+					delete.setInt(1, clearSiegeOwnerClan.getId());
 					delete.execute();
 				}
 			}
@@ -538,14 +592,19 @@ public class FortSiege implements Siegable
 		}
 	}
 	
-	/** Set the date for the next siege. */
+	/**
+	 * Resets the siege date to its default value.<br>
+	 * This method sets the time in milliseconds for the {@code _fort} siege date to {@code 0}.
+	 */
 	private void clearSiegeDate()
 	{
 		_fort.getSiegeDate().setTimeInMillis(0);
 	}
 	
 	/**
-	 * @return list of Player registered as attacker in the zone.
+	 * Retrieves a list of all players who are currently attacking the siege.<br>
+	 * This method filters online members from attacker clans who are also in a siege state.
+	 * @return A {@code List} of {@code Player} objects who are participating as attackers.
 	 */
 	@Override
 	public List<Player> getAttackersInZone()
@@ -572,7 +631,9 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * @return list of Player in the zone.
+	 * Retrieves all players currently located within the siege zone.<br>
+	 * This method fetches the list from the associated {@code SiegeZone}.
+	 * @return A {@code List} of {@code Player} objects found in the zone.
 	 */
 	public List<Player> getPlayersInZone()
 	{
@@ -580,7 +641,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * @return list of Player owning the fort in the zone.
+	 * Retrieves a list of online members belonging to the fort owner clan.<br>
+	 * It checks if the members are currently participating in a siege.<br>
+	 * Returns {@code null} if the owner clan is not correctly loaded.
+	 * @return A {@code List} of {@code Player} objects who own the fort and are in a siege.
 	 */
 	public List<Player> getOwnersInZone()
 	{
@@ -611,9 +675,11 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * TODO: To DP AI<br>
-	 * Commander was killed
-	 * @param instance
+	 * Handles the logic when a {@code FortCommander} is defeated.<br>
+	 * It broadcasts specific NPC messages based on the spawn location.<br>
+	 * If no commanders remain, it spawns fort flags and opens the doors.<br>
+	 * Otherwise, it announces that the barracks have been seized.
+	 * @param instance The {@code FortCommander} instance that was killed.
 	 */
 	public void killedCommander(FortCommander instance)
 	{
@@ -661,16 +727,16 @@ public class FortSiege implements Siegable
 				_commanders.remove(spawn);
 				if (_commanders.isEmpty())
 				{
-					// spawn fort flags
+					// Spawn fort flags.
 					spawnFlag(_fort.getResidenceId());
 					
-					// cancel door/commanders respawn
+					// Cancel door/commanders respawn.
 					if (_siegeRestore != null)
 					{
 						_siegeRestore.cancel(true);
 					}
 					
-					// open doors in main building
+					// Open doors in main building.
 					for (Door door : _fort.getDoors())
 					{
 						if (door.isShowHp())
@@ -684,7 +750,7 @@ public class FortSiege implements Siegable
 					
 					_fort.getSiege().announceToPlayer(new SystemMessage(SystemMessageId.ALL_BARRACKS_ARE_OCCUPIED));
 				}
-				// schedule restoring doors/commanders respawn
+				// Schedule restoring doors/commanders respawn.
 				else if (_siegeRestore == null)
 				{
 					_fort.getSiege().announceToPlayer(new SystemMessage(SystemMessageId.THE_BARRACKS_HAVE_BEEN_SEIZED));
@@ -703,8 +769,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Remove the flag that was killed
-	 * @param flag
+	 * Removes a specific flag from the attacker clans.<br>
+	 * This method checks all clans in the {@code _attackerClans} list.<br>
+	 * It stops processing as soon as the flag is successfully removed.
+	 * @param flag The {@code Npc} object representing the flag to be removed.
 	 */
 	public void killedFlag(Npc flag)
 	{
@@ -723,15 +791,12 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Register clan as attacker.
-	 * @param player The Player of the player trying to register.
-	 * @param checkConditions True if should be checked conditions, false otherwise
-	 * @return Number that defines what happened.<br>
-	 *         0 - Player don't have clan.<br>
-	 *         1 - Player don't have enough adena to register.<br>
-	 *         2 - Is not right time to register Fortress now.<br>
-	 *         3 - Players clan is already registered to siege.<br>
-	 *         4 - Players clan is successfully registered to siege.
+	 * Registers a {@code Player} as an attacker for the current siege.<br>
+	 * This method checks if the player belongs to a clan and validates registration requirements.<br>
+	 * It handles adena costs and starts auto tasks when necessary.
+	 * @param player The {@code Player} attempting to join the siege.
+	 * @param checkConditions Whether to perform full validation checks like adena balance and existing registrations.
+	 * @return An integer status code: 0 for no clan, 1 for insufficient adena, 3 for already registered, or 4 for success.
 	 */
 	public int addAttacker(Player player, boolean checkConditions)
 	{
@@ -750,12 +815,13 @@ public class FortSiege implements Siegable
 			
 			for (Fort fort : FortManager.getInstance().getForts())
 			{
-				if (fort.getSiege().getAttackerClan(player.getClanId()) != null)
+				final FortSiege fortSiege = fort.getSiege();
+				if (fortSiege.getAttackerClan(player.getClanId()) != null)
 				{
 					return 3; // Players clan is already registered to siege.
 				}
 				
-				if ((fort.getOwnerClan() == clan) && (fort.getSiege().isInProgress() || (fort.getSiege()._siegeStartTask != null)))
+				if ((fort.getOwnerClan() == clan) && (fortSiege.isInProgress() || (fortSiege._siegeStartTask != null)))
 				{
 					return 3; // Players clan is already registered to siege.
 				}
@@ -777,8 +843,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Remove clan from siege
-	 * @param clan The clan being removed
+	 * Removes a specific clan from the current siege.<br>
+	 * This method checks if the {@code Clan} is valid and registered for this fort.<br>
+	 * If the conditions are met, it calls {@code removeSiegeClan}.
+	 * @param clan The {@code Clan} to be removed from the siege.
 	 */
 	public void removeAttacker(Clan clan)
 	{
@@ -791,8 +859,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * This function does not do any checks and should not be called from bypass !
-	 * @param clanId
+	 * Removes a specific clan or all clans from the fort siege data.<br>
+	 * This method updates the database and refreshes the internal state.<br>
+	 * If no attacker clans remain, it may end the current siege.
+	 * @param clanId The unique identifier of the clan to remove. Use 0 to remove all clans.
 	 */
 	private void removeSiegeClan(int clanId)
 	{
@@ -834,7 +904,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Start the auto tasks
+	 * Checks and manages the automated tasks for a siege event.<br>
+	 * It determines if a siege should start based on the current time.<br>
+	 * If the siege time has passed, it clears existing clans and spawns a merchant.<br>
+	 * Otherwise, it schedules the {@code ScheduleStartSiegeTask} or spawns a merchant depending on the remaining delay.
 	 */
 	public void checkAutoTask()
 	{
@@ -895,8 +968,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Start the auto task
-	 * @param setTime
+	 * Starts the automated task to begin a siege.<br>
+	 * This method schedules a {@code ScheduleStartSiegeTask} to run after a delay.<br>
+	 * It also broadcasts an attack message if the fort has an owner clan.
+	 * @param setTime If {@code true}, it resets the siege date and time.
 	 */
 	public void startAutoTask(boolean setTime)
 	{
@@ -910,9 +985,10 @@ public class FortSiege implements Siegable
 			setSiegeDateTime(false);
 		}
 		
-		if (_fort.getOwnerClan() != null)
+		final Clan broadcastOwnerClan = _fort.getOwnerClan();
+		if (broadcastOwnerClan != null)
 		{
-			_fort.getOwnerClan().broadcastToOnlineMembers(new SystemMessage(SystemMessageId.A_FORTRESS_IS_UNDER_ATTACK));
+			broadcastOwnerClan.broadcastToOnlineMembers(new SystemMessage(SystemMessageId.A_FORTRESS_IS_UNDER_ATTACK));
 		}
 		
 		// Execute siege auto start.
@@ -920,9 +996,11 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Teleport players
-	 * @param teleportWho
-	 * @param teleportWhere
+	 * Teleports a specific group of players to a new location.<br>
+	 * The selection depends on the {@code teleportWho} type provided.<br>
+	 * Players who are GMs or in jail will not be moved.
+	 * @param teleportWho The category of players to teleport, such as owners or attackers.
+	 * @param teleportWhere The destination where the selected players will be sent.
 	 */
 	public void teleportPlayer(FortTeleportWhoType teleportWho, TeleportWhereType teleportWhere)
 	{
@@ -942,6 +1020,7 @@ public class FortSiege implements Siegable
 			default:
 			{
 				players = _fort.getZone().getPlayersInside();
+				break;
 			}
 		}
 		
@@ -957,8 +1036,9 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Add clan as attacker<
-	 * @param clanId
+	 * Adds a new clan to the list of attackers.<br>
+	 * This method registers the clan for the current siege.
+	 * @param clanId The unique identifier of the clan to add.
 	 */
 	private void addAttacker(int clanId)
 	{
@@ -966,8 +1046,11 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * @param clan
-	 * @return {@code true} if the clan has already registered to a siege for the same day, {@code false} otherwise.
+	 * Checks if the provided {@code Clan} is already registered for a siege on the same day.<br>
+	 * It iterates through all active sieges in the manager.<br>
+	 * If any other siege occurs on the same day of the week and involves this clan as an attacker or defender, it returns {@code true}.
+	 * @param clan The {@code Clan} to check for registration status.
+	 * @return {@code true} if the clan is already registered for a siege on the same day; {@code false} otherwise.
 	 */
 	public boolean checkIfAlreadyRegisteredForSameDay(Clan clan)
 	{
@@ -995,6 +1078,13 @@ public class FortSiege implements Siegable
 		return false;
 	}
 	
+	/**
+	 * Updates the siege date for the fort.<br>
+	 * It calculates the new time based on whether the merchant is involved.<br>
+	 * If {@code merchant} is {@code true}, it uses a specific delay from {@code FortSiegeManager}.<br>
+	 * Otherwise, it adds 60 minutes to the current time.
+	 * @param merchant Determines if the suspicious merchant respawn delay should be applied.
+	 */
 	private void setSiegeDateTime(boolean merchant)
 	{
 		final Calendar newDate = Calendar.getInstance();
@@ -1011,7 +1101,11 @@ public class FortSiege implements Siegable
 		saveSiegeDate();
 	}
 	
-	/** Load siege clans. */
+	/**
+	 * Loads the list of attacker clans from the database.<br>
+	 * It clears the current {@code _attackerClans} collection before loading.<br>
+	 * The method fetches all {@code clan_id} values for the specific fort residence.
+	 */
 	private void loadSiegeClan()
 	{
 		_attackerClans.clear();
@@ -1033,7 +1127,12 @@ public class FortSiege implements Siegable
 		}
 	}
 	
-	/** Remove commanders. */
+	/**
+	 * Removes all instances of commanders for this fort.<br>
+	 * Stops the respawn process for each {@code Spawn}.<br>
+	 * Deletes any existing {@code Npc} from the last spawn point.<br>
+	 * Clears the internal {@code _commanders} list.
+	 */
 	private void removeCommanders()
 	{
 		// Remove all instance of commanders for this fort.
@@ -1042,9 +1141,10 @@ public class FortSiege implements Siegable
 			if (spawn != null)
 			{
 				spawn.stopRespawn();
-				if (spawn.getLastSpawn() != null)
+				final Npc lastSpawn = spawn.getLastSpawn();
+				if (lastSpawn != null)
 				{
-					spawn.getLastSpawn().deleteMe();
+					lastSpawn.deleteMe();
 				}
 			}
 		}
@@ -1052,7 +1152,10 @@ public class FortSiege implements Siegable
 		_commanders.clear();
 	}
 	
-	/** Remove all flags. */
+	/**
+	 * Iterates through all attacker clans.<br>
+	 * Removes flags from each non-null {@code SiegeClan}.
+	 */
 	private void removeFlags()
 	{
 		for (SiegeClan sc : _attackerClans)
@@ -1064,14 +1167,21 @@ public class FortSiege implements Siegable
 		}
 	}
 	
-	/** Save fort siege related to database. */
+	/**
+	 * Saves the current siege date to the database.<br>
+	 * This method clears the old date before saving a new one.
+	 */
 	private void saveFortSiege()
 	{
 		clearSiegeDate(); // clear siege date
 		saveSiegeDate(); // Save the new date.
 	}
 	
-	/** Save siege date to database. */
+	/**
+	 * Saves the current siege date to the database.<br>
+	 * This method updates the {@code siegeDate} for a specific fort.<br>
+	 * It uses the {@code residenceId} to identify the correct record.
+	 */
 	private void saveSiegeDate()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1088,8 +1198,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Save registration to database.
-	 * @param clan
+	 * Saves a {@code Clan} to the database for a siege.<br>
+	 * This method checks if the maximum number of attacker clans is reached before saving.<br>
+	 * It inserts the clan data into the {@code fortsiege_clans} table and updates the internal list.
+	 * @param clan The {@code Clan} object to be saved.
 	 */
 	private void saveSiegeClan(Clan clan)
 	{
@@ -1101,11 +1213,12 @@ public class FortSiege implements Siegable
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement("INSERT INTO fortsiege_clans (clan_id,fort_id) values (?,?)"))
 		{
-			statement.setInt(1, clan.getId());
+			final int clanId = clan.getId();
+			statement.setInt(1, clanId);
 			statement.setInt(2, _fort.getResidenceId());
 			statement.execute();
 			
-			addAttacker(clan.getId());
+			addAttacker(clanId);
 		}
 		catch (Exception e)
 		{
@@ -1113,7 +1226,12 @@ public class FortSiege implements Siegable
 		}
 	}
 	
-	/** Spawn commanders. */
+	/**
+	 * Initializes and spawns the commanders for the current fort.<br>
+	 * This method retrieves all commander spawn data from the {@code FortSiegeManager}.<br>
+	 * It creates a new {@code Spawn} object for each location found.<br>
+	 * Any errors during the spawning process are logged as warnings.
+	 */
 	private void spawnCommanders()
 	{
 		// Set commanders array size if one does not exist.
@@ -1124,8 +1242,9 @@ public class FortSiege implements Siegable
 			{
 				final Spawn spawnDat = new Spawn(_sp.getId());
 				spawnDat.setAmount(1);
-				spawnDat.setXYZ(_sp.getLocation());
-				spawnDat.setHeading(_sp.getLocation().getHeading());
+				final IPositionable spLocation = _sp.getLocation();
+				spawnDat.setXYZ(spLocation);
+				spawnDat.setHeading(spLocation.getHeading());
 				spawnDat.setRespawnDelay(60);
 				spawnDat.doSpawn(false);
 				spawnDat.stopRespawn();
@@ -1139,6 +1258,12 @@ public class FortSiege implements Siegable
 		}
 	}
 	
+	/**
+	 * Spawns all flags associated with a specific ID.<br>
+	 * It iterates through the list of {@code CombatFlag} objects for the given {@code id}.<br>
+	 * Each flag is then instructed to spawn into the world.
+	 * @param id The unique identifier for the set of flags to spawn.
+	 */
 	private void spawnFlag(int id)
 	{
 		for (CombatFlag cf : FortSiegeManager.getInstance().getFlagList(id))
@@ -1147,19 +1272,30 @@ public class FortSiege implements Siegable
 		}
 	}
 	
+	/**
+	 * Removes the current object from all active flags.<br>
+	 * This method checks if any {@code CombatFlag} objects exist for the fort residence.<br>
+	 * It iterates through these flags and calls {@code unSpawnMe()} on each one.
+	 */
 	private void unSpawnFlags()
 	{
-		if (FortSiegeManager.getInstance().getFlagList(getFort().getResidenceId()) == null)
+		final int residenceId = getFort().getResidenceId();
+		if (FortSiegeManager.getInstance().getFlagList(residenceId) == null)
 		{
 			return;
 		}
 		
-		for (CombatFlag cf : FortSiegeManager.getInstance().getFlagList(getFort().getResidenceId()))
+		for (CombatFlag cf : FortSiegeManager.getInstance().getFlagList(residenceId))
 		{
 			cf.unSpawnMe();
 		}
 	}
 	
+	/**
+	 * Loads the siege guards from the database for the current fort.<br>
+	 * It clears existing guards and populates them based on the fort ID.<br>
+	 * Any errors during loading are logged as warnings.
+	 */
 	public void loadSiegeGuard()
 	{
 		_siegeGuards.clear();
@@ -1190,7 +1326,10 @@ public class FortSiege implements Siegable
 	}
 	
 	/**
-	 * Spawn siege guard.
+	 * Spawns the siege guards for the current fort.<br>
+	 * It iterates through all registered {@code Spawn} objects in the {@code _siegeGuards} list.<br>
+	 * Each guard is spawned and its respawn logic is initialized based on its delay.<br>
+	 * Any errors during the spawning process are logged as a warning.
 	 */
 	private void spawnSiegeGuard()
 	{
@@ -1215,6 +1354,11 @@ public class FortSiege implements Siegable
 		}
 	}
 	
+	/**
+	 * Stops the respawn of all active siege guards.<br>
+	 * Kills any existing siege guard NPCs that are currently alive.<br>
+	 * Logs a warning if an error occurs during this process.
+	 */
 	private void unspawnSiegeGuard()
 	{
 		try
@@ -1222,9 +1366,10 @@ public class FortSiege implements Siegable
 			for (Spawn spawnDat : _siegeGuards)
 			{
 				spawnDat.stopRespawn();
-				if (spawnDat.getLastSpawn() != null)
+				final Npc lastSpawn = spawnDat.getLastSpawn();
+				if (lastSpawn != null)
 				{
-					spawnDat.getLastSpawn().doDie(spawnDat.getLastSpawn());
+					lastSpawn.doDie(lastSpawn);
 				}
 			}
 		}
@@ -1234,6 +1379,12 @@ public class FortSiege implements Siegable
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} associated with a specific {@code Clan}.<br>
+	 * This method checks if the provided {@code clan} is null before searching.
+	 * @param clan The {@code Clan} object to check.
+	 * @return The corresponding {@code SiegeClan} or {@code null} if not found.
+	 */
 	@Override
 	public SiegeClan getAttackerClan(Clan clan)
 	{
@@ -1245,6 +1396,13 @@ public class FortSiege implements Siegable
 		return getAttackerClan(clan.getId());
 	}
 	
+	/**
+	 * Retrieves a {@code SiegeClan} based on the provided unique identifier.<br>
+	 * It searches through all registered attacker clans.<br>
+	 * Returns {@code null} if no matching clan is found.
+	 * @param clanId The unique ID of the clan to find.
+	 * @return The matching {@code SiegeClan} object or {@code null}.
+	 */
 	@Override
 	public SiegeClan getAttackerClan(int clanId)
 	{
@@ -1259,28 +1417,53 @@ public class FortSiege implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Retrieves the collection of clans currently attacking.
+	 * @return A {@code Collection} of {@code SiegeClan} objects.
+	 */
 	@Override
 	public Collection<SiegeClan> getAttackerClans()
 	{
 		return _attackerClans;
 	}
 	
+	/**
+	 * Retrieves the current {@code Fort} instance.
+	 * @return The {@code Fort} object associated with this siege.
+	 */
 	public Fort getFort()
 	{
 		return _fort;
 	}
 	
+	/**
+	 * Checks if the siege is currently active.
+	 * @return {@code true} if the siege is in progress, {@code false} otherwise.
+	 */
 	public boolean isInProgress()
 	{
 		return _isInProgress;
 	}
 	
+	/**
+	 * Retrieves the scheduled date for the siege.<br>
+	 * This method fetches the date from the associated {@code Fort} object.
+	 * @return a {@code Calendar} object representing the siege date.
+	 */
 	@Override
 	public Calendar getSiegeDate()
 	{
 		return _fort.getSiegeDate();
 	}
 	
+	/**
+	 * Retrieves the flag associated with a specific clan.<br>
+	 * This method checks if the provided {@code Clan} is currently an attacker in a siege.<br>
+	 * If it is, it returns the set of flags for that clan.<br>
+	 * It returns {@code null} if the clan is not found or is not part of the current siege.
+	 * @param clan The {@code Clan} to check for siege flags.
+	 * @return A {@code Set} of {@code Npc} objects representing the flags, or {@code null}.
+	 */
 	@Override
 	public Set<Npc> getFlag(Clan clan)
 	{
@@ -1296,6 +1479,11 @@ public class FortSiege implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Resets the siege components to their default state.<br>
+	 * This method removes existing commanders and spawns new ones.<br>
+	 * It also repairs all doors in the {@code Fort}.
+	 */
 	public void resetSiege()
 	{
 		// Reload commanders and repair doors.
@@ -1304,47 +1492,86 @@ public class FortSiege implements Siegable
 		_fort.resetDoors();
 	}
 	
+	/**
+	 * Retrieves the current set of commanders.
+	 * @return A {@code Set} containing all {@code Spawn} objects for the commanders.
+	 */
 	public Set<Spawn> getCommanders()
 	{
 		return _commanders;
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} for a specific clan. <br>
+	 * This method currently returns {@code null}.
+	 * @param clanId The unique identifier of the clan.
+	 * @return The {@code SiegeClan} object or {@code null}.
+	 */
 	@Override
 	public SiegeClan getDefenderClan(int clanId)
 	{
 		return null;
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} associated with a specific {@code Clan}.<br>
+	 * This method currently returns {@code null}.
+	 * @param clan The {@code Clan} to check.
+	 * @return The {@code SiegeClan} object or {@code null}.
+	 */
 	@Override
 	public SiegeClan getDefenderClan(Clan clan)
 	{
 		return null;
 	}
 	
+	/**
+	 * Retrieves the list of clans currently defending the siege.
+	 * @return A {@code List} of {@code SiegeClan} objects.
+	 */
 	@Override
 	public List<SiegeClan> getDefenderClans()
 	{
 		return null;
 	}
 	
+	/**
+	 * Checks if the siege can grant fame.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if fame can be given.
+	 */
 	@Override
 	public boolean giveFame()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the frequency for the fortress zone fame task.<br>
+	 * This value is pulled from the {@code PlayerConfig} class.
+	 * @return The integer frequency of the fame task.
+	 */
 	@Override
 	public int getFameFrequency()
 	{
 		return PlayerConfig.FORTRESS_ZONE_FAME_TASK_FREQUENCY;
 	}
 	
+	/**
+	 * Retrieves the amount of fame points acquired within the fortress zone.<br>
+	 * This value is pulled from the {@code PlayerConfig} class.
+	 * @return the total fame points as an {@code int}.
+	 */
 	@Override
 	public int getFameAmount()
 	{
 		return PlayerConfig.FORTRESS_ZONE_FAME_AQUIRE_POINTS;
 	}
 	
+	/**
+	 * Updates the current state of the siege.<br>
+	 * This method refreshes all active siege mechanics and data.
+	 */
 	@Override
 	public void updateSiege()
 	{

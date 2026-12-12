@@ -24,13 +24,18 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This class represents a packet used to update the camera mode for a client.<br>
+ * It informs the game client how to render the 3D environment based on the current view state.
+ */
 public class CameraMode extends ServerPacket
 {
 	private final int _mode;
 	
 	/**
-	 * Forces client camera mode change
-	 * @param mode 0 - third person cam 1 - first person cam
+	 * Creates a new {@code CameraMode} packet.<br>
+	 * This sets the camera view for the player.
+	 * @param mode The camera type, where {@code 0} is third person and {@code 1} is first person.
 	 */
 	public CameraMode(int mode)
 	{

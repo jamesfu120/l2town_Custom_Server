@@ -82,6 +82,11 @@ public class Q10707_FlamesOfSorrow extends Quest
 			}
 			case "33863-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -171,7 +176,7 @@ public class Q10707_FlamesOfSorrow extends Quest
 			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			final Npc spirit = addSpawn(SPIRIT, npc, false, 5000);
 			spirit.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THANK_YOU_DELIVER_THIS_MARK_OF_GRATITUDE_TO_LEO);
-			if (getQuestItemsCount(killer, MARK) == 5)
+			if (getQuestItemsCount(killer, MARK) >= 5)
 			{
 				qs.setCond(2, true);
 			}

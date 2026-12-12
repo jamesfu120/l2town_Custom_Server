@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Lumi AI.
+ * Defines the artificial intelligence behavior for the {@code Lumi} NPC.<br>
+ * This class handles the logic for interactions and actions within the Talking Island area.
  * @author Gladicek
  */
 public class Lumi extends Script
@@ -39,28 +40,48 @@ public class Lumi extends Script
 		NpcStringId.HAVE_YOU_BEEN_TO_RUINS_OF_YE_SAGIRA_YOU_HAVE_TO_GO_AT_LEAST_ONCE,
 	};
 	
+	/**
+	 * Private constructor for the {@code Lumi} class.<br>
+	 * It initializes the script by registering the spawn ID.<br>
+	 * This prevents other classes from creating new instances.
+	 */
 	private Lumi()
 	{
 		addSpawnId(LUMI);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Lumi} script.<br>
+	 * It checks for a {@code SPAM_TEXT} event to trigger random NPC dialogue.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAM_TEXT") && (npc != null))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, LUMI_SHOUT[getRandom(3)], 1000);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("SPAM_TEXT", 8000, npc, null, true);
+		startScriptTimer("SPAM_TEXT", 8000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Lumi} class.<br>
+	 * It initializes a new instance of the {@code Lumi} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Lumi();

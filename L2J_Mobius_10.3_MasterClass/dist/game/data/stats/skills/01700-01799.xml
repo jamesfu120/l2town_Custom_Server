@@ -13,7 +13,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<effects>
 			<effect name="HealPercent">
@@ -34,7 +35,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<effects>
 			<effect name="HealPercent">
@@ -92,6 +94,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>40000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="GetAgro" />
 			<effect name="TargetMe" />
@@ -161,7 +164,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>381</power>
@@ -189,7 +192,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>381</power>
@@ -220,7 +223,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>305</power>
@@ -251,7 +254,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>305</power>
@@ -339,6 +342,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PullBack">
 				<speed>90</speed>
@@ -820,17 +824,13 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -984,7 +984,7 @@
 		<hitCancelTime>0</hitCancelTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="TargetCancel" />
 		</effects>
@@ -1278,16 +1278,13 @@
 		<magicLevel>97</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1298,7 +1295,7 @@
 		<magicLevel>97</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1309,7 +1306,7 @@
 		<magicLevel>97</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1320,7 +1317,7 @@
 		<magicLevel>97</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<AIRBIND>100</AIRBIND>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1331,7 +1328,7 @@
 		<magicLevel>97</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<CHANGEBODY>100</CHANGEBODY>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>

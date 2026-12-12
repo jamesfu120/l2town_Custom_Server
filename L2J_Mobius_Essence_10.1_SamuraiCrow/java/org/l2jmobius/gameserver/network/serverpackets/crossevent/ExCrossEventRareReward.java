@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify them of a rare reward obtained during a cross event.<br>
+ * It handles the data required to display the specific reward details to the player.
  * @author Smoto
  */
 public class ExCrossEventRareReward extends ServerPacket
@@ -33,6 +35,12 @@ public class ExCrossEventRareReward extends ServerPacket
 	private final int _itemId;
 	private final boolean _isAvailable;
 	
+	/**
+	 * Creates a new {@code ExCrossEventRareReward} packet.<br>
+	 * This constructor initializes the reward data for the client.
+	 * @param isAvailable The availability status of the reward.
+	 * @param itemId The unique identifier for the reward item.
+	 */
 	public ExCrossEventRareReward(boolean isAvailable, int itemId)
 	{
 		_isAvailable = isAvailable;

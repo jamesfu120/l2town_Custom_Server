@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
 /**
+ * This class handles the distribution of special buffs to new players upon their first login.<br>
+ * It listens for the {@code OnPlayerLogin} event to apply these rewards automatically.
  * @author Mobius
  */
 public class FirstLoginBuffs extends Script
@@ -53,6 +55,12 @@ public class FirstLoginBuffs extends Script
 		new SkillHolder(1085, 1), // Acumen
 	};
 	
+	/**
+	 * Handles the logic for applying buffs to a player when they first log in.<br>
+	 * This method checks if the feature is enabled and if the player has the required variable.<br>
+	 * It applies specific skills based on the player's class.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -106,6 +114,11 @@ public class FirstLoginBuffs extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code FirstLoginBuffs} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FirstLoginBuffs();

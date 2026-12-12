@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
 /**
- * Get all information from Item to generate ItemInfo.
+ * This class serves as a data container that aggregates all relevant properties of an {@code Item}.<br>
+ * It is used to simplify the retrieval and handling of item information across different game systems.
  */
 public class ItemInfo
 {
@@ -78,8 +79,10 @@ public class ItemInfo
 	private int[] _option;
 	
 	/**
-	 * Get all information from Item to generate ItemInfo.
-	 * @param item
+	 * Creates a new {@code ItemInfo} instance from an {@code Item}.<br>
+	 * This constructor copies all relevant data from the provided {@code Item} object.<br>
+	 * The input {@code item} parameter must not be {@code null}.
+	 * @param item The {@code Item} to extract information from.
 	 */
 	public ItemInfo(Item item)
 	{
@@ -144,12 +147,25 @@ public class ItemInfo
 		_option = item.getEnchantOptions();
 	}
 	
+	/**
+	 * Creates a new {@code ItemInfo} object from an {@code Item}.<br>
+	 * This constructor also sets the specific change action.<br>
+	 * It calculates the visual expiration based on the item's life time.
+	 * @param item The {@code Item} to use for creating the information.
+	 * @param change The integer value representing the client-side action.
+	 */
 	public ItemInfo(Item item, int change)
 	{
 		this(item);
 		_change = change;
 	}
 	
+	/**
+	 * Creates a new {@code ItemInfo} instance from a {@code TradeItem}.<br>
+	 * This constructor extracts all necessary data from the provided {@code TradeItem}.<br>
+	 * It handles null checks and populates fields like quantity, price, and attributes.
+	 * @param item The {@code TradeItem} to copy information from.
+	 */
 	public ItemInfo(TradeItem item)
 	{
 		if (item == null)
@@ -196,86 +212,168 @@ public class ItemInfo
 		_option = item.getEnchantOptions();
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the item.<br>
+	 * This value corresponds to the {@code objectId} field.
+	 * @return The integer ID of the item.
+	 */
 	public int getObjectId()
 	{
 		return _objectId;
 	}
 	
+	/**
+	 * Retrieves the {@code ItemTemplate} associated with this item.<br>
+	 * This provides access to the base properties of the item.
+	 * @return the {@code ItemTemplate} object.
+	 */
 	public ItemTemplate getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the enchantment level of the item.<br>
+	 * This value represents how many times the item has been enchanted.
+	 * @return The current enchant level as an {@code int}.
+	 */
 	public int getEnchant()
 	{
 		return _enchant;
 	}
 	
+	/**
+	 * Retrieves the augmentation bonus of the item.<br>
+	 * This value is stored in the {@code _augmentation} field.
+	 * @return The integer value of the augmentation bonus.
+	 */
 	public int getAugmentationBonus()
 	{
 		return _augmentation;
 	}
 	
+	/**
+	 * Retrieves the total quantity of the item.
+	 * @return The number of items as a {@code long}.
+	 */
 	public long getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the price of the item.<br>
+	 * This value is stored in the {@code _price} field.
+	 * @return The current price as an {@code int}.
+	 */
 	public int getPrice()
 	{
 		return _price;
 	}
 	
+	/**
+	 * Retrieves the first custom type identifier for the item.<br>
+	 * This value is used for specific items like loto or race tickets.
+	 * @return The integer value of {@code _type1}.
+	 */
 	public int getCustomType1()
 	{
 		return _type1;
 	}
 	
+	/**
+	 * Retrieves the second custom type of the item.<br>
+	 * This value is used for specific items like race tickets.
+	 * @return the value of {@code _type2} as an {@code int}.
+	 */
 	public int getCustomType2()
 	{
 		return _type2;
 	}
 	
+	/**
+	 * Checks if the item is currently equipped.
+	 * @return The equipment status of the item as an {@code int}.
+	 */
 	public int getEquipped()
 	{
 		return _equipped;
 	}
 	
+	/**
+	 * Retrieves the client-side action type for this item.<br>
+	 * The value represents an action such as {@code 1} for ADD, {@code 2} for MODIFY, or {@code 3} for REMOVE.
+	 * @return the integer value of the change action.
+	 */
 	public int getChange()
 	{
 		return _change;
 	}
 	
+	/**
+	 * Retrieves the mana value of this item.
+	 * @return the current {@code int} mana value.
+	 */
 	public int getMana()
 	{
 		return _mana;
 	}
 	
+	/**
+	 * Retrieves the time value associated with this item.
+	 * @return The current {@code _time} as an {@code int}.
+	 */
 	public int getTime()
 	{
 		return _time;
 	}
 	
+	/**
+	 * Retrieves the location of the item.<br>
+	 * This value is stored in the {@code _location} field.
+	 * @return The integer location of the item.
+	 */
 	public int getLocation()
 	{
 		return _location;
 	}
 	
+	/**
+	 * Retrieves the attack element type of the item.<br>
+	 * This value is used to determine the elemental properties of an attack.
+	 * @return The integer representation of the attack element type.
+	 */
 	public int getAttackElementType()
 	{
 		return _elemAtkType;
 	}
 	
+	/**
+	 * Retrieves the power of the attack element.<br>
+	 * This value is used to calculate elemental damage.
+	 * @return The integer value of the attack element power.
+	 */
 	public int getAttackElementPower()
 	{
 		return _elemAtkPower;
 	}
 	
+	/**
+	 * Retrieves a specific element defense attribute.<br>
+	 * This method returns the value from the internal array based on the provided index.
+	 * @param i The index of the attribute to retrieve.
+	 * @return The integer value of the requested element defense attribute.
+	 */
 	public int getElementDefAttr(byte i)
 	{
 		return _elemDefAttr[i];
 	}
 	
+	/**
+	 * Retrieves the enchantment options for this item.<br>
+	 * These values are used to determine how the item appears in the game.
+	 * @return an {@code int[]} array containing the enchantment options.
+	 */
 	public int[] getEnchantOptions()
 	{
 		return _option;

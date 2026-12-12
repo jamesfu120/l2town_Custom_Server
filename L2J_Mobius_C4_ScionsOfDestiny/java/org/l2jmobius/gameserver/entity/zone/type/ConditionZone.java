@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
+ * Represents a zone that applies specific conditions to entities within its boundaries.<br>
+ * This {@code ConditionZone} type is used to trigger effects or state changes based on location.
  * @author UnAfraid
  */
 public class ConditionZone extends ZoneType
@@ -28,11 +30,23 @@ public class ConditionZone extends ZoneType
 	private boolean NO_ITEM_DROP = false;
 	private boolean NO_BOOKMARK = false;
 	
+	/**
+	 * Creates a new {@code ConditionZone} instance.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public ConditionZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * This method handles special keys like {@code NoBookmark} and {@code NoItemDrop}.<br>
+	 * If the name is not recognized, it passes the value to the parent class.
+	 * @param name The name of the parameter to set.
+	 * @param value The value associated with the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -50,6 +64,12 @@ public class ConditionZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It checks if the creature is a player.<br>
+	 * It updates specific zone flags for players based on the current settings.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -67,6 +87,12 @@ public class ConditionZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates specific status flags for players.<br>
+	 * It checks if the player should be removed from the {@code NO_BOOKMARK} or {@code NO_ITEM_DROP} zones.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

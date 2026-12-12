@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of limiting a character's maximum MP.<br>
+ * It modifies the {@code Stat} value to enforce a specific upper bound.
  * @author Sdw
  */
 public class LimitMp extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code LimitMp} effect.<br>
+	 * This effect limits the maximum recoverable mana of an entity.<br>
+	 * It uses the provided statistics to configure the limit.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public LimitMp(StatSet params)
 	{
 		super(params, Stat.MAX_RECOVERABLE_MP);

@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if a player is allowed to mount their pet or mount for an event-specific skill.<br>
+ * This condition ensures that the {@code Skill} can only be executed while the user is in a valid mounting state.
+ */
 public class CanMountForEventSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if an event skill can be mounted.<br>
+	 * This constructor initializes the requirements using a {@code StatSet}.
+	 * @param params The set of statistics used to evaluate the condition.
+	 */
 	public CanMountForEventSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates the requirements for performing an action.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the action.
+	 * @return {@code true} if the action is allowed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

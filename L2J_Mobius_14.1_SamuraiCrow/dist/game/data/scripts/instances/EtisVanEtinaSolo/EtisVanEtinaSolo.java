@@ -34,8 +34,11 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code EtisVanEtinaSolo} instance.<br>
+ * This script manages the progression and events of the solo boss fight.
  * @author CostyKiller
  * @URL: https://l2wiki.com/Fall_of_Etina_(Solo)
  * @URL: https://youtu.be/3flFpg0KGcA
@@ -98,6 +101,11 @@ public class EtisVanEtinaSolo extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 293;
 	
+	/**
+	 * Initializes the {@code EtisVanEtinaSolo} instance script.<br>
+	 * This constructor sets up the required NPCs and event IDs.<br>
+	 * It also registers specific attack and kill triggers for the instance.
+	 */
 	public EtisVanEtinaSolo()
 	{
 		super(TEMPLATE_ID);
@@ -117,23 +125,14 @@ public class EtisVanEtinaSolo extends InstanceScript
 		addKillId(PARAGON, CAMILLE, KAIN_VAN_HALTER, ETIS_VAN_ETINA1, ETIS_VAN_ETINA2);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance world, Player player)
-	{
-		world.setStatus(0);
-		world.getParameters().set("BARRICADE_DESTROYED", false);
-		world.getParameters().set("CORRIDOR_MOBS_1_SPAWNED", false);
-		world.getParameters().set("CORRIDOR_MOBS_2_SPAWNED", false);
-		world.getParameters().set("CORRIDOR_MOBS_3_SPAWNED", false);
-		world.getParameters().set("CORRIDOR_MOBS_4_SPAWNED", false);
-		world.getParameters().set("CAMILLE_30", false);
-		world.getParameters().set("CAMILLE_60", false);
-		world.getParameters().set("KAIN_30", false);
-		world.getParameters().set("KAIN_60", false);
-		world.getParameters().set("ETINA_80", false);
-		world.getParameters().set("ETINA_15", false);
-	}
-	
+	/**
+	 * Handles various script events for the Etis Van Etina solo instance.<br>
+	 * It manages movie playback, quest timers, NPC spawning, and door states.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} performing the action.
+	 * @return A string representing the HTML file to display or null if no dialog is needed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -142,11 +141,50 @@ public class EtisVanEtinaSolo extends InstanceScript
 			case "enterInstance":
 			{
 				playMovie(player, Movie.EP5_ETINA_QST_START_A);
-				startQuestTimer("enterEtina", 20000, npc, player);
-				startQuestTimer("intro_movie", 20000, npc, player);
-				startQuestTimer("talkLeona", 25000, npc, player);
+				startScriptTimer("enterEtina", 20000, npc, player);
+				startScriptTimer("intro_movie", 20000, npc, player);
+				startScriptTimer("talkLeona", 25000, npc, player);
 				break;
 			}
+			case "startStage1":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (isInInstance(world))
+				{
+					showOnScreenMsg(world, NpcStringId.ALRIGHT_LET_S_GO_DEFEAT_ETIS_VAN_ETINA, ExShowScreenMessage.TOP_CENTER, 7000, true);
+					startScriptTimer("checkProgress", 5000, npc, player, true);
+					world.setStatus(1);
+					return "34471-01.html";
+				}
+				break;
+			}
+			case "startStage2":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (isInInstance(world))
+				{
+					startScriptTimer("show_intro_movie_camille", 5000, player);
+					return "34471-03.html";
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Etis Van Etina solo instance.<br>
+	 * It manages movie playback, NPC spawning, seal casts and door states.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} performing the action.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "enterEtina":
 			{
 				enterInstance(player, npc, TEMPLATE_ID);
@@ -166,25 +204,14 @@ public class EtisVanEtinaSolo extends InstanceScript
 				// Check distance from Camille spawn.
 				if (player.calculateDistance2D(-245766, 192148, 3054) > 2300)
 				{
-					return "34471-01.html";
+					showResult(player, "34471-01.html", npc);
+					return;
 				}
 				
 				final Instance world = player.getInstanceWorld();
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(world, NpcStringId.TALK_TO_LEONA_BLACKBIRD_13, ExShowScreenMessage.TOP_CENTER, 10000, true);
-				}
-				break;
-			}
-			case "startStage1":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (isInInstance(world))
-				{
-					showOnScreenMsg(world, NpcStringId.ALRIGHT_LET_S_GO_DEFEAT_ETIS_VAN_ETINA, ExShowScreenMessage.TOP_CENTER, 7000, true);
-					startQuestTimer("checkProgress", 5000, npc, player, true);
-					world.setStatus(1);
-					return "34471-01.html";
 				}
 				break;
 			}
@@ -284,8 +311,8 @@ public class EtisVanEtinaSolo extends InstanceScript
 					
 					if ((world.getStatus() == 1) && world.getNpcsOfGroup("BARRICADES_4").isEmpty() && (world.getAliveNpcCount(PARAGON) == 0))
 					{
-						startQuestTimer("openInnerDoors", 5000, null, player);
-						cancelQuestTimer("checkProgress", npc, player);
+						startScriptTimer("openInnerDoors", 5000, player);
+						cancelScriptTimer("checkProgress", npc, player);
 					}
 				}
 				break;
@@ -300,17 +327,7 @@ public class EtisVanEtinaSolo extends InstanceScript
 					openDoor(DOOR3, world.getId());
 					openDoor(DOOR4, world.getId());
 					world.setStatus(2);
-					startQuestTimer("talkLeona", 5000, null, player);
-				}
-				break;
-			}
-			case "startStage2":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (isInInstance(world))
-				{
-					startQuestTimer("show_intro_movie_camille", 5000, null, player);
-					return "34471-03.html";
+					startScriptTimer("talkLeona", 5000, player);
 				}
 				break;
 			}
@@ -320,7 +337,7 @@ public class EtisVanEtinaSolo extends InstanceScript
 				if (isInInstance(world))
 				{
 					playMovie(world.getPlayers(), Movie.SC_INZONE_CAMILLE_INTRO);
-					startQuestTimer("spawn_camille", 5000, null, player);
+					startScriptTimer("spawn_camille", 5000, player);
 				}
 				break;
 			}
@@ -490,10 +507,41 @@ public class EtisVanEtinaSolo extends InstanceScript
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method initializes the instance state when it is first created.<br>
+	 * It sets the initial status and resets all required parameters to {@code false}.
+	 * @param world The {@code Instance} object representing the current world.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance world, Player player)
+	{
+		world.setStatus(0);
+		final StatSet params = world.getParameters();
+		params.set("BARRICADE_DESTROYED", false);
+		params.set("CORRIDOR_MOBS_1_SPAWNED", false);
+		params.set("CORRIDOR_MOBS_2_SPAWNED", false);
+		params.set("CORRIDOR_MOBS_3_SPAWNED", false);
+		params.set("CORRIDOR_MOBS_4_SPAWNED", false);
+		params.set("CAMILLE_30", false);
+		params.set("CAMILLE_60", false);
+		params.set("KAIN_30", false);
+		params.set("KAIN_60", false);
+		params.set("ETINA_80", false);
+		params.set("ETINA_15", false);
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the health of specific bosses to trigger special events.<br>
+	 * It can spawn minions or display messages based on damage thresholds.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -508,12 +556,14 @@ public class EtisVanEtinaSolo extends InstanceScript
 			final boolean etina15 = world.getParameters().getBoolean("ETINA_15", false);
 			if (npc.getId() == CAMILLE)
 			{
-				if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.3)) && !camille30)
+				final double currentHp = npc.getCurrentHp();
+				final long maxHp = npc.getMaxHp();
+				if ((currentHp <= (maxHp * 0.3)) && !camille30)
 				{
 					world.getParameters().set("CAMILLE_30", true);
 					world.spawnGroup("CAMILLE_MINIONS");
 				}
-				else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.6)) && !camille60)
+				else if ((currentHp <= (maxHp * 0.6)) && !camille60)
 				{
 					world.getParameters().set("CAMILLE_60", true);
 					world.spawnGroup("CAMILLE_MINIONS");
@@ -521,13 +571,15 @@ public class EtisVanEtinaSolo extends InstanceScript
 			}
 			else if (npc.getId() == KAIN_VAN_HALTER)
 			{
-				if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.3)) && !kain30)
+				final double currentHp = npc.getCurrentHp();
+				final long maxHp = npc.getMaxHp();
+				if ((currentHp <= (maxHp * 0.3)) && !kain30)
 				{
 					world.getParameters().set("KAIN_30", true);
 					showOnScreenMsg(world, NpcStringId.ETIS_VAN_ETINA_SUMMONS_HIS_APOSTLES_MINIONS, ExShowScreenMessage.TOP_CENTER, 7000, true);
 					world.spawnGroup("KAIN_MINIONS");
 				}
-				else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.6)) && !kain60)
+				else if ((currentHp <= (maxHp * 0.6)) && !kain60)
 				{
 					world.getParameters().set("KAIN_60", true);
 					showOnScreenMsg(world, NpcStringId.ETIS_VAN_ETINA_SUMMONS_HIS_APOSTLES_MINIONS, ExShowScreenMessage.TOP_CENTER, 7000, true);
@@ -536,7 +588,9 @@ public class EtisVanEtinaSolo extends InstanceScript
 			}
 			else if ((npc.getId() == ETIS_VAN_ETINA1))
 			{
-				if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.8)) && !etina80)
+				final double currentHp = npc.getCurrentHp();
+				final long maxHp = npc.getMaxHp();
+				if ((currentHp <= (maxHp * 0.8)) && !etina80)
 				{
 					final Npc etina1 = world.getNpc(ETIS_VAN_ETINA1);
 					world.getParameters().set("ETINA_80", true);
@@ -545,15 +599,15 @@ public class EtisVanEtinaSolo extends InstanceScript
 					etina1.broadcastPacket(new MagicSkillUse(etina1, etina1, CALL_OF_SEVEN_SIGNS.getSkillId(), CALL_OF_SEVEN_SIGNS.getSkillLevel(), 3000, 0));
 					showOnScreenMsg(world, NpcStringId.ETIS_VAN_ETINA_USES_THE_POWER_OF_THE_SEVEN_SIGNS_TO_SUMMON_ALL_7_SEALS_INSIDE_THE_TEMPLE, ExShowScreenMessage.TOP_CENTER, 7000, true);
 					world.spawnGroup("SEALS");
-					startQuestTimer("gnosisCastTimer", 120000, npc, attacker, true);
-					startQuestTimer("strifeCastTimer", 120000, npc, attacker, true);
-					startQuestTimer("avariceCastTimer", 120000, npc, attacker, true);
-					startQuestTimer("punishmentCastTimer", 120000, npc, attacker, true);
-					startQuestTimer("awakeningCastTimer", 120000, npc, attacker, true);
-					startQuestTimer("calamityCastTimer", 120000, npc, attacker, true);
-					startQuestTimer("destructionCastTimer", 120000, npc, attacker, true);
+					startScriptTimer("gnosisCastTimer", 120000, npc, attacker, true);
+					startScriptTimer("strifeCastTimer", 120000, npc, attacker, true);
+					startScriptTimer("avariceCastTimer", 120000, npc, attacker, true);
+					startScriptTimer("punishmentCastTimer", 120000, npc, attacker, true);
+					startScriptTimer("awakeningCastTimer", 120000, npc, attacker, true);
+					startScriptTimer("calamityCastTimer", 120000, npc, attacker, true);
+					startScriptTimer("destructionCastTimer", 120000, npc, attacker, true);
 				}
-				else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.15)) && !etina15)
+				else if ((currentHp <= (maxHp * 0.15)) && !etina15)
 				{
 					world.getParameters().set("ETINA_15", true);
 					world.spawnGroup("ETINA_MINIONS");
@@ -563,98 +617,109 @@ public class EtisVanEtinaSolo extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed.<br>
+	 * It triggers specific events based on the unique ID of the dead NPC.<br>
+	 * These actions include playing movies, starting timers, or modifying world states.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet instead of the player.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			if (npc.getId() == ETIS_VAN_ETINA1)
+			final int npcId = npc.getId();
+			if (npcId == ETIS_VAN_ETINA1)
 			{
 				playMovie(world.getPlayers(), Movie.SC_ETIS_VAN_ETINA_TRANS);
-				startQuestTimer("spawnTransformedEtina", 15000, null, killer);
+				startScriptTimer("spawnTransformedEtina", 15000, killer);
 			}
-			else if (npc.getId() == ETIS_VAN_ETINA2)
+			else if (npcId == ETIS_VAN_ETINA2)
 			{
 				world.getAliveNpcs().forEach(Npc::deleteMe);
 				playMovie(world.getPlayers(), Movie.SC_ETIS_VAN_ETINA_ENDING);
-				if (getQuestTimer("gnosisCastTimer", npc, killer) != null)
+				if (hasScriptTimer("gnosisCastTimer", npc, killer))
 				{
-					cancelQuestTimer("gnosisCastTimer", npc, killer);
+					cancelScriptTimer("gnosisCastTimer", npc, killer);
 				}
 				
-				if (getQuestTimer("strifeCastTimer", npc, killer) != null)
+				if (hasScriptTimer("strifeCastTimer", npc, killer))
 				{
-					cancelQuestTimer("strifeCastTimer", npc, killer);
+					cancelScriptTimer("strifeCastTimer", npc, killer);
 				}
 				
-				if (getQuestTimer("avariceCastTimer", npc, killer) != null)
+				if (hasScriptTimer("avariceCastTimer", npc, killer))
 				{
-					cancelQuestTimer("avariceCastTimer", npc, killer);
+					cancelScriptTimer("avariceCastTimer", npc, killer);
 				}
 				
-				if (getQuestTimer("punishmentCastTimer", npc, killer) != null)
+				if (hasScriptTimer("punishmentCastTimer", npc, killer))
 				{
-					cancelQuestTimer("punishmentCastTimer", npc, killer);
+					cancelScriptTimer("punishmentCastTimer", npc, killer);
 				}
 				
-				if (getQuestTimer("awakeningCastTimer", npc, killer) != null)
+				if (hasScriptTimer("awakeningCastTimer", npc, killer))
 				{
-					cancelQuestTimer("awakeningCastTimer", npc, killer);
+					cancelScriptTimer("awakeningCastTimer", npc, killer);
 				}
 				
-				if (getQuestTimer("calamityCastTimer", npc, killer) != null)
+				if (hasScriptTimer("calamityCastTimer", npc, killer))
 				{
-					cancelQuestTimer("calamityCastTimer", npc, killer);
+					cancelScriptTimer("calamityCastTimer", npc, killer);
 				}
 				
-				if (getQuestTimer("destructionCastTimer", npc, killer) != null)
+				if (hasScriptTimer("destructionCastTimer", npc, killer))
 				{
-					cancelQuestTimer("destructionCastTimer", npc, killer);
+					cancelScriptTimer("destructionCastTimer", npc, killer);
 				}
 				
-				closeDoor(DOOR1, world.getId());
-				closeDoor(DOOR2, world.getId());
-				closeDoor(DOOR3, world.getId());
-				closeDoor(DOOR4, world.getId());
+				final int worldId = world.getId();
+				closeDoor(DOOR1, worldId);
+				closeDoor(DOOR2, worldId);
+				closeDoor(DOOR3, worldId);
+				closeDoor(DOOR4, worldId);
 				world.finishInstance(2);
 			}
-			else if (ArrayUtil.contains(CORRIDOR_MOBS_1, npc.getId()))
+			else if (ArrayUtil.contains(CORRIDOR_MOBS_1, npcId))
 			{
 				if (world.getAliveNpcCount(CORRIDOR_MOBS_1) == 0)
 				{
 					world.getParameters().set("BARRICADE_DESTROYED", false);
 				}
 			}
-			else if (ArrayUtil.contains(CORRIDOR_MOBS_2, npc.getId()))
+			else if (ArrayUtil.contains(CORRIDOR_MOBS_2, npcId))
 			{
 				if (world.getAliveNpcCount(CORRIDOR_MOBS_2) == 0)
 				{
 					world.getParameters().set("BARRICADE_DESTROYED", false);
 				}
 			}
-			else if (ArrayUtil.contains(CORRIDOR_MOBS_3, npc.getId()))
+			else if (ArrayUtil.contains(CORRIDOR_MOBS_3, npcId))
 			{
 				if (world.getAliveNpcCount(CORRIDOR_MOBS_3) == 0)
 				{
 					world.getParameters().set("BARRICADE_DESTROYED", false);
 				}
 			}
-			else if (ArrayUtil.contains(CORRIDOR_MOBS_4, npc.getId()))
+			else if (ArrayUtil.contains(CORRIDOR_MOBS_4, npcId))
 			{
 				if (world.getAliveNpcCount(CORRIDOR_MOBS_4) == 0)
 				{
-					world.getNpc(PARAGON).setInvul(false);
-					world.getNpc(PARAGON).getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.INVINCIBILITY);
+					final Npc paragon = world.getNpc(PARAGON);
+					paragon.setInvul(false);
+					paragon.getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.INVINCIBILITY);
 					showOnScreenMsg(world, NpcStringId.PARAGON_IS_NO_LONGER_INVINCIBLE, ExShowScreenMessage.TOP_CENTER, 7000, true);
 					world.getNpc(LEONA_BLACKBIRD).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TODAY_IS_THE_DAY_THAT_I_WILL_ENTER);
 				}
 			}
-			else if (npc.getId() == PARAGON)
+			else if (npcId == PARAGON)
 			{
-				startQuestTimer("openInnerDoors", 5000, null, killer);
+				startScriptTimer("openInnerDoors", 5000, killer);
 			}
-			else if (npc.getId() == CAMILLE)
+			else if (npcId == CAMILLE)
 			{
 				world.getNpcsOfGroup("CAMILLE_MINIONS").forEach(minion ->
 				{
@@ -666,9 +731,9 @@ public class EtisVanEtinaSolo extends InstanceScript
 				world.getNpc(CAMILLE).deleteMe();
 				world.getNpc(LEONA_BLACKBIRD).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.KAIN_IS_OUR_ENEMY_NOW_BE_ON_GUARD);
 				playMovie(world.getPlayers(), Movie.SC_INZONE_KAIN_INTRO);
-				startQuestTimer("spawn_kain", 5000, null, killer);
+				startScriptTimer("spawn_kain", 5000, killer);
 			}
-			else if (npc.getId() == KAIN_VAN_HALTER)
+			else if (npcId == KAIN_VAN_HALTER)
 			{
 				world.getNpcsOfGroup("KAIN_MINIONS").forEach(minion ->
 				{
@@ -677,9 +742,10 @@ public class EtisVanEtinaSolo extends InstanceScript
 						minion.doDie(null);
 					}
 				});
-				world.getNpc(ETIS_VAN_ETINA1).setInvul(false);
-				world.getNpc(ETIS_VAN_ETINA1).setImmobilized(false);
-				world.getNpc(ETIS_VAN_ETINA1).setTargetable(true);
+				final Npc etis = world.getNpc(ETIS_VAN_ETINA1);
+				etis.setInvul(false);
+				etis.setImmobilized(false);
+				etis.setTargetable(true);
 				showOnScreenMsg(world, NpcStringId.ETIS_VAN_ETINA_APPROACHES, ExShowScreenMessage.TOP_CENTER, 7000, true);
 				world.getNpc(KAIN_VAN_HALTER).deleteMe();
 				playMovie(world.getPlayers(), Movie.SC_KAIN_BOSS_ENDING);
@@ -688,6 +754,13 @@ public class EtisVanEtinaSolo extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Determines the correct HTML text to display when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks the {@code Npc} ID and the current instance status to select the appropriate file.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file, or {@code null} if no match is found.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -695,14 +768,15 @@ public class EtisVanEtinaSolo extends InstanceScript
 		String htmltext = null;
 		if (isInInstance(world))
 		{
-			switch (npc.getId())
+			final int npcId = npc.getId();
+			switch (npcId)
 			{
 				case DEVIANNE:
 				case ELIKIA:
 				case SPORCHA:
 				case ALIBER:
 				{
-					htmltext = npc.getId() + ".html";
+					htmltext = npcId + ".html";
 					break;
 				}
 				case LEONA_BLACKBIRD:
@@ -738,6 +812,11 @@ public class EtisVanEtinaSolo extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code EtisVanEtinaSolo} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EtisVanEtinaSolo();

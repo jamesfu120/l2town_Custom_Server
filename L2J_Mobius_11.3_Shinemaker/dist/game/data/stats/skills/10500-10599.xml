@@ -486,11 +486,10 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>30</HOLD>
-				<DERANGEMENT>30</DERANGEMENT>
-				<BLEED>30</BLEED>
-				<SLEEP>30</SLEEP>
-				<POISON>30</POISON>
+				<OBSTRUCTION>30</OBSTRUCTION>
+				<CONFUSION>30</CONFUSION>
+				<INFECTION>30</INFECTION>
+				<STUPOR>30</STUPOR>
 			</effect>
 			<effect name="StatUp">
 				<amount>2</amount>
@@ -981,7 +980,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3383,6 +3382,7 @@
 			<value level="14">201</value>
 		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3869,7 +3869,7 @@
 			<value level="12">60</value>
 		</mpConsume>
 		<reuseDelay>120000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-23</amount>
@@ -3941,7 +3941,7 @@
 			<value level="5">97</value>
 			<value level="6">99</value>
 		</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -4390,7 +4390,7 @@
 			<value level="13">61</value>
 		</mpConsume>
 		<reuseDelay>7000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="TeleportToTarget" />
 			<effect name="TargetCancel" />
@@ -4880,7 +4880,7 @@
 			<value level="13">119</value>
 		</magicLevel>
 		<mpConsume>1</mpConsume>
-		<trait>POISON</trait>
+		<trait>DANGER_ZONE</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -5933,7 +5933,7 @@
 			<value level="9">53</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="DeleteTopAgro">
 				<chance>100</chance>
@@ -6311,9 +6311,18 @@
 			<value level="7">112</value>
 			<value level="8">117</value>
 		</magicLevel>
-		<mpConsume>92</mpConsume>
+		<mpConsume>
+			<value level="1">92</value>
+			<value level="2">92</value>
+			<value level="3">92</value>
+			<value level="4">92</value>
+			<value level="5">97</value>
+			<value level="6">102</value>
+			<value level="7">107</value>
+			<value level="8">112</value>
+		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="DeleteHateOfMe">
 				<chance>80</chance>
@@ -6380,8 +6389,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>93</magicLevel>
-		<mpConsume>160</mpConsume>
-		<mpInitialConsume>40</mpInitialConsume>
+		<mpInitialConsume>200</mpInitialConsume>
 		<reuseDelay>1500</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -6759,9 +6767,18 @@
 			<value level="7">113</value>
 			<value level="8">118</value>
 		</magicLevel>
-		<mpConsume>71</mpConsume>
+		<mpConsume>
+			<value level="1">71</value>
+			<value level="2">71</value>
+			<value level="3">71</value>
+			<value level="4">71</value>
+			<value level="5">75</value>
+			<value level="6">79</value>
+			<value level="7">83</value>
+			<value level="8">87</value>
+		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TeleportToTarget" />
 			<effect name="DefenceCriticalDamage">
@@ -7167,7 +7184,7 @@
 		</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 			<effect name="Speed">
@@ -8172,7 +8189,7 @@
 			<value level="8">52</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -8328,6 +8345,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
+		<mpInitialConsume>50</mpInitialConsume>
 		<effects>
 			<effect name="ManaDamOverTime">
 				<power>10</power>
@@ -8404,7 +8422,7 @@
 		</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>120000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-23</amount>
@@ -8669,7 +8687,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -8685,11 +8703,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>100</DERANGEMENT>
-				<SLEEP>100</SLEEP>
-				<CHANGEBODY>100</CHANGEBODY>
-				<SHOCK>100</SHOCK>
-				<HOLD>100</HOLD>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions" />
 		</effects>
@@ -8721,7 +8737,7 @@
 		<magicLevel>99</magicLevel>
 		<mpConsume>114</mpConsume>
 		<reuseDelay>7000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -8942,18 +8958,16 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>60000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>400</speed>
 				<distance>100</distance>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<AIRBIND>100</AIRBIND>
-				<SHOCK>100</SHOCK>
-				<KNOCKBACK>100</KNOCKBACK>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 			<effect name="BlockActions" />
 		</effects>
@@ -9011,9 +9025,11 @@
 			<value level="7">154</value>
 			<value level="8">162</value>
 			<value level="9">170</value>
+			<value level="10">178</value>
+			<value level="11">186</value>
 		</mpConsume>
 		<reuseDelay>4000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="FatalBlow">
 				<power>
@@ -9090,9 +9106,11 @@
 			<value level="7">84</value>
 			<value level="8">88</value>
 			<value level="9">92</value>
+			<value level="10">96</value>
+			<value level="11">100</value>
 		</mpConsume>
 		<reuseDelay>4000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="TargetCancel" />
 			<effect name="DisableTargeting" />
@@ -9527,9 +9545,21 @@
 			<value level="10">111</value>
 			<value level="11">116</value>
 		</magicLevel>
-		<mpConsume>40</mpConsume>
+		<mpConsume>
+			<value level="1">40</value>
+			<value level="2">40</value>
+			<value level="3">40</value>
+			<value level="4">40</value>
+			<value level="5">40</value>
+			<value level="6">40</value>
+			<value level="7">40</value>
+			<value level="8">42</value>
+			<value level="9">44</value>
+			<value level="10">46</value>
+			<value level="11">48</value>
+		</mpConsume>
 		<reuseDelay>8000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -9568,11 +9598,11 @@
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -9794,7 +9824,7 @@
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="DeleteHateOfMe">
 				<!-- Guessed -->
@@ -9897,7 +9927,10 @@
 		<effectPoint>549</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>22</isMagic>
-		<mpConsume>38</mpConsume>
+		<mpConsume>
+			<value level="1">38</value>
+			<value level="2">44</value>
+		</mpConsume>
 		<reuseDelay>150000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -9960,27 +9993,20 @@
 		</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>
+				<INFECTION>
 					<value level="1">10</value>
 					<value level="2">11</value>
 					<value level="3">13</value>
 					<value level="4">15</value>
 					<value level="5">15</value>
-				</POISON>
-				<SHOCK>
+				</INFECTION>
+				<CONFUSION>
 					<value level="1">10</value>
 					<value level="2">11</value>
 					<value level="3">13</value>
 					<value level="4">15</value>
 					<value level="5">15</value>
-				</SHOCK>
-				<BLEED>
-					<value level="1">10</value>
-					<value level="2">11</value>
-					<value level="3">13</value>
-					<value level="4">15</value>
-					<value level="5">15</value>
-				</BLEED>
+				</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>
@@ -10122,7 +10148,10 @@
 			<value level="1">85</value>
 			<value level="2">120</value>
 		</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpConsume>
+			<value level="1">36</value>
+			<value level="2">42</value>
+		</mpConsume>
 		<reuseDelay>290000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">

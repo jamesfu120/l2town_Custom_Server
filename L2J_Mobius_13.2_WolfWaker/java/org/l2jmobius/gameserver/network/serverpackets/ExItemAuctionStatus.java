@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the client on the current status of an item auction.<br>
+ * It is used to synchronize auction details between the server and the player.
  * @author Index, Gaikotsu
  */
 public class ExItemAuctionStatus extends ServerPacket
@@ -41,6 +43,11 @@ public class ExItemAuctionStatus extends ServerPacket
 	private int _z = 0;
 	private int _status = 0;
 	
+	/**
+	 * Initializes the status of an exchange item auction.<br>
+	 * This constructor retrieves coordinates from a spawn and checks if an active auction exists.<br>
+	 * It sets the {@code _status} field to {@code 1} if an auction is currently running.
+	 */
 	public ExItemAuctionStatus()
 	{
 		final Spawn spawn = SpawnTable.getInstance().getAnySpawn(AUCTION_MANAGER);

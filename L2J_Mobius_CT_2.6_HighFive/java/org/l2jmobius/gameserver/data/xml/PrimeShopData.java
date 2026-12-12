@@ -27,7 +27,6 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
-import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
@@ -36,18 +35,29 @@ import org.l2jmobius.gameserver.data.holders.PrimeShopProductHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Mobius
+ * This class handles the loading and parsing of {@code PrimeShop} data from XML files.<br>
+ * It maps configuration entries to {@code PrimeShopItem} objects for use in the game server.
+ * @author Mobius, BazookaRpm
  */
 public class PrimeShopData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(PrimeShopData.class.getName());
 	private final Map<Integer, PrimeShopProductHolder> _products = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code PrimeShopData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected PrimeShopData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the prime shop data from the configuration file.<br>
+	 * This method clears existing items and parses {@code data/PrimeShop.xml}.<br>
+	 * It logs a message indicating how many items were loaded or if the system is disabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -61,12 +71,16 @@ public class PrimeShopData implements IXmlReader
 		parseDatapackFile("data/PrimeShop.xml");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load shop data.<br>
+	 * This method reads XML nodes and populates the internal item map.<br>
+	 * It checks for enabled lists and processes each item entry.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
-		NamedNodeMap attrs;
-		Node att;
-		StatSet set = null;
 		for (Node a = document.getFirstChild(); a != null; a = a.getNextSibling())
 		{
 			if ("list".equalsIgnoreCase(a.getNodeName()))
@@ -75,16 +89,9 @@ public class PrimeShopData implements IXmlReader
 				{
 					if ("product".equalsIgnoreCase(b.getNodeName()))
 					{
-						attrs = b.getAttributes();
-						set = new StatSet();
-						for (int i = 0; i < attrs.getLength(); i++)
-						{
-							att = attrs.item(i);
-							set.set(att.getNodeName(), att.getNodeValue());
-						}
-						
-						final PrimeShopProductHolder product = new PrimeShopProductHolder(set.getInt("id"), set.getInt("category"), set.getInt("points"), set.getInt("item"), set.getInt("count"));
-						_products.put(set.getInt("id"), product);
+						final StatSet set = new StatSet(parseAttributes(b));
+						final Integer productId = set.getInt("id");
+						_products.put(productId, new PrimeShopProductHolder(productId, set.getInt("category"), set.getInt("points"), set.getInt("item"), set.getInt("count")));
 					}
 				}
 			}
@@ -93,16 +100,32 @@ public class PrimeShopData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _products.size() + " products.");
 	}
 	
+	/**
+	 * Retrieves all products from the shop.<br>
+	 * This method returns a collection of every item loaded into the data.
+	 * @return A {@code Collection} containing all {@code PrimeShopProductHolder} objects.
+	 */
 	public Collection<PrimeShopProductHolder> getAllItems()
 	{
 		return _products.values();
 	}
 	
+	/**
+	 * Retrieves a product from the shop based on its unique identifier.<br>
+	 * This method looks up the ID in the internal product map.
+	 * @param id The unique integer ID of the product to find.
+	 * @return The {@code PrimeShopProductHolder} associated with the ID, or {@code null} if not found.
+	 */
 	public PrimeShopProductHolder getProduct(int id)
 	{
 		return _products.get(id);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code PrimeShopData}.<br>
+	 * This method ensures that only one instance of the data is used throughout the application.
+	 * @return The global instance of {@code PrimeShopData}.
+	 */
 	public static PrimeShopData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

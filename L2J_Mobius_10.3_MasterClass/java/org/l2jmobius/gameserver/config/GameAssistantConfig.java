@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the game assistant related configurations.
+ * This class loads all the game assistant related configurations.<br>
+ * It provides access to settings used by the {@code GameAssistant} system.
  * @author Mobius
  */
 public class GameAssistantConfig
@@ -35,6 +36,11 @@ public class GameAssistantConfig
 	public static boolean GAME_ASSISTANT_ENABLED;
 	public static boolean EINHASAD_STORE_ENABLED;
 	
+	/**
+	 * Loads the game assistant configuration settings.<br>
+	 * This method reads values from the {@code GAME_ASSISTANT_CONFIG_FILE}.<br>
+	 * It updates the {@code GAME_ASSISTANT_ENABLED} and {@code EINHASAD_STORE_ENABLED} variables.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(GAME_ASSISTANT_CONFIG_FILE);

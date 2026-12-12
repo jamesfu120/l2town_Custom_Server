@@ -22,6 +22,7 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
@@ -33,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * An effect that pulls effected target back to the effector.
+ * This effect pulls an affected target back toward the effector.<br>
+ * It is used to handle knockback or pulling mechanics in skills.
  * @author Nik, Atronic
  */
 public class PullBack extends AbstractEffect
@@ -43,6 +45,12 @@ public class PullBack extends AbstractEffect
 	private final int _animationSpeed;
 	private final FlyType _type;
 	
+	/**
+	 * Creates a new {@code PullBack} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets properties like speed, delay, and animation type.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public PullBack(StatSet params)
 	{
 		_speed = params.getInt("speed", 0);
@@ -51,23 +59,45 @@ public class PullBack extends AbstractEffect
 		_type = params.getEnum("type", FlyType.class, FlyType.WARP_FORWARD); // type 9
 	}
 	
+	/**
+	 * Calculates the success probability of the pull back effect.<br>
+	 * It uses {@code Formulas.calcProbability} to determine if the action succeeds.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being pulled.
+	 * @param skill The skill used to trigger the effect.
+	 * @return {@code true} if the success roll is successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(100, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the pull back effect immediately.<br>
+	 * This method checks if the target is valid and can move to the effector's location.<br>
+	 * If successful, it moves the {@code effected} creature to a valid destination.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being pulled back.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The item associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		// Prevent pulling raids and town NPCs.
-		if ((effected == null) || effected.isRaid() || (effected.isNpc() && !effected.isAttackable()))
+		// Prevent pulling raids, town NPCs and anything a script pinned in place.
+		if ((effected == null) || effected.isRaid() || (effected.isNpc() && !effected.isAttackable()) || effected.isImmobilized())
 		{
 			return;
 		}
@@ -79,11 +109,19 @@ public class PullBack extends AbstractEffect
 		}
 		
 		// In retail, you get debuff, but you are not even moved if there is obstacle. You are still disabled from using skills and moving though.
-		if (GeoEngine.getInstance().canMoveToTarget(effected.getX(), effected.getY(), effected.getZ(), effector.getX(), effector.getY(), effector.getZ(), effected.getInstanceWorld()))
+		final int ex = effected.getX();
+		final int ey = effected.getY();
+		final int ez = effected.getZ();
+		final int ex2 = effector.getX();
+		final int ey2 = effector.getY();
+		final int ez2 = effector.getZ();
+		final Instance world = effected.getInstanceWorld();
+		
+		if (GeoEngine.getInstance().canMoveToTarget(ex, ey, ez, ex2, ey2, ez2, world))
 		{
 			// Stop in front of the caster instead of on top of it.
-			final double dx = effected.getX() - effector.getX();
-			final double dy = effected.getY() - effector.getY();
+			final double dx = ex - ex2;
+			final double dy = ey - ey2;
 			final double distance = Math.hypot(dx, dy);
 			final double stopDistance = effector.getCollisionRadius() + effected.getCollisionRadius() + 20;
 			final int targetX;
@@ -91,16 +129,16 @@ public class PullBack extends AbstractEffect
 			if (distance > stopDistance)
 			{
 				final double ratio = stopDistance / distance;
-				targetX = (int) (effector.getX() + (dx * ratio));
-				targetY = (int) (effector.getY() + (dy * ratio));
+				targetX = (int) (ex2 + (dx * ratio));
+				targetY = (int) (ey2 + (dy * ratio));
 			}
 			else
 			{
-				targetX = effected.getX();
-				targetY = effected.getY();
+				targetX = ex;
+				targetY = ey;
 			}
 			
-			final Location dest = GeoEngine.getInstance().getValidLocation(effected.getX(), effected.getY(), effected.getZ(), targetX, targetY, effector.getZ() + 20, effected.getInstanceWorld());
+			final Location dest = GeoEngine.getInstance().getValidLocation(ex, ey, ez, targetX, targetY, ez2 + 20, world);
 			effected.broadcastPacket(new FlyToLocation(effected, dest, _type, _speed, _delay, _animationSpeed));
 			effected.setXYZ(dest);
 			effected.broadcastPacket(new ValidateLocation(effected), false);

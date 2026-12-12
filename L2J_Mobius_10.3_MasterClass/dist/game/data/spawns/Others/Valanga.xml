@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="Valanga">
-		<group>
-			<npc id="24220" x="110071" y="-151039" z="-2229" heading="13400" respawnTime="50sec" chaseRange="1000" /> <!-- Valanga Orc Slaughterer -->
-		</group>
+	<spawn>
+		<territories>
+			<territory name="schuttgart11_2313_80" minZ="-2285" maxZ="-1785">
+				<node x="109995" y="-151729" />
+				<node x="111016" y="-151734" />
+				<node x="111023" y="-150787" />
+				<node x="110008" y="-150777" />
+			</territory>
+		</territories>
+		<npc id="24220" count="1" respawnTime="10sec" chaseRange="1000" /> <!-- Valanga Orc Slaughterer -->
 	</spawn>
 </list>

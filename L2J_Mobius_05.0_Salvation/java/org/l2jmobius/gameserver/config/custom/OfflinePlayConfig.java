@@ -27,7 +27,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 
 /**
- * This class loads all the custom offline play related configurations.
+ * This class loads all the custom offline play related configurations.<br>
+ * It provides settings for managing player behavior and mechanics while they are offline.
  * @author Mobius
  */
 public class OfflinePlayConfig
@@ -46,6 +47,11 @@ public class OfflinePlayConfig
 	public static int OFFLINE_PLAY_NAME_COLOR;
 	public static List<AbnormalVisualEffect> OFFLINE_PLAY_ABNORMAL_EFFECTS = new ArrayList<>();
 	
+	/**
+	 * Loads the configuration settings from the offline play file.<br>
+	 * This method populates all static fields in {@code OfflinePlayConfig}.<br>
+	 * It reads values like boolean flags and strings into memory.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(OFFLINE_PLAY_CONFIG_FILE);

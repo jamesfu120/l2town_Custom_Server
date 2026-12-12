@@ -39,10 +39,22 @@ import org.l2jmobius.gameserver.network.serverpackets.classchange.ExClassChangeU
 import ai.others.ClassChange.ClassChangeManager;
 
 /**
+ * Handles the logic for {@code ClassChangeCoupon} items.<br>
+ * This class allows players to use a coupon to initiate a class change process.<br>
+ * It interacts with the {@code ClassChangeManager} to manage character transitions.
  * @author Galagard, JankisLT
  */
 public class ClassChangeCoupon implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a class change coupon.<br>
+	 * This method validates if the user is a {@code Player}.<br>
+	 * It checks if the player can perform the action and opens the class change UI.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item being used.
+	 * @param forceUse Whether the usage of the item is forced.
+	 * @return {@code true} if the coupon was successfully activated, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -53,7 +65,7 @@ public class ClassChangeCoupon implements IItemHandler
 		
 		final Player player = playable.asPlayer();
 		final ClassChangeManager classChange = ClassChangeManager.getInstance();
-		if (!classChange.canCheckAction(player))
+		if (!classChange.canCheckAction(player) || !classChange.canUseCoupon(player))
 		{
 			player.sendPacket(ExClassChangeFail.STATIC_PACKET);
 			return false;

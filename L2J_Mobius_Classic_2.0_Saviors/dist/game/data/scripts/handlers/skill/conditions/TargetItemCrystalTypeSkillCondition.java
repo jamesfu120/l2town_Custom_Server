@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if the target of a skill is a specific type of crystal.<br>
+ * This condition validates whether the {@code WorldObject} matches the required crystal type.
+ */
 public class TargetItemCrystalTypeSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code TargetItemCrystalTypeSkillCondition} object.<br>
+	 * This constructor initializes the condition using provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public TargetItemCrystalTypeSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill} on the {@code target}.<br>
+	 * This method validates all requirements for the action.
+	 * @param caster The creature attempting to perform the action.
+	 * @param skill The skill being used.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

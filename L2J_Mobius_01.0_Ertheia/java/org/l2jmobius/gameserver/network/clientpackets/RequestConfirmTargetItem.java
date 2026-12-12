@@ -16,14 +16,16 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
-import org.l2jmobius.gameserver.data.xml.VariationData;
+import org.l2jmobius.gameserver.data.xml.AugmentationData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.SystemMessageId;
-import org.l2jmobius.gameserver.network.serverpackets.ExPutItemResultForVariationMake;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.AbstractRefinePacket;
+import org.l2jmobius.gameserver.network.serverpackets.augmentation.ExPutItemResultForVariationMake;
 
 /**
- * Format:(ch) d
+ * This packet is sent by the client to confirm a target item for a augmentation craft.<br>
+ * It contains the {@code long} ID of the item being targeted.
  * @author -Wooden-
  */
 public class RequestConfirmTargetItem extends AbstractRefinePacket
@@ -51,7 +53,8 @@ public class RequestConfirmTargetItem extends AbstractRefinePacket
 			return;
 		}
 		
-		if (!VariationData.getInstance().hasFeeData(item.getId()))
+		final int itemId = item.getId();
+		if (!AugmentationData.getInstance().hasFeeData(itemId))
 		{
 			player.sendPacket(SystemMessageId.THIS_IS_NOT_A_SUITABLE_ITEM);
 			return;
@@ -70,6 +73,6 @@ public class RequestConfirmTargetItem extends AbstractRefinePacket
 			return;
 		}
 		
-		player.sendPacket(new ExPutItemResultForVariationMake(_itemObjId, item.getId()));
+		player.sendPacket(new ExPutItemResultForVariationMake(_itemObjId, itemId));
 	}
 }

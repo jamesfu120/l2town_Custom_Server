@@ -36,6 +36,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.actor.enums.player.SubclassInfoType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.SubClassHolder;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
@@ -53,7 +54,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Raina AI.
+ * This class handles the artificial intelligence and behaviors for the {@code Raina} NPC.<br>
+ * It manages interactions, scripts, and logic specific to this character on Talking Island.
  * @author St3eT
  */
 public class Raina extends Script
@@ -143,6 +145,10 @@ public class Raina extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Private constructor for the {@code Raina} class.<br>
+	 * This constructor initializes the NPC data and talk IDs.
+	 */
 	private Raina()
 	{
 		addStartNpc(RAINA);
@@ -150,6 +156,15 @@ public class Raina extends Script
 		addTalkId(RAINA);
 	}
 	
+	/**
+	 * Handles various NPC interaction events for the Raina system.<br>
+	 * It processes logic for adding, removing, and changing subclasses.<br>
+	 * It also manages dual class requirements and reawaken mechanics.
+	 * @param event The unique identifier of the event being triggered.
+	 * @param npc The {@code Npc} entity interacting with the player.
+	 * @param player The {@code Player} entity triggering the event.
+	 * @return A string representing the HTML content to be displayed or a null value.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -184,7 +199,7 @@ public class Raina extends Script
 				{
 					htmltext = "addFailed.html";
 				}
-				else if (!player.isInventoryUnder90(true) || (player.getWeightPenalty() >= 2))
+				else if (!player.isInventoryUnder90(true) || (player.getWeightPenalty() >= 3))
 				{
 					htmltext = "inventoryLimit.html";
 				}
@@ -224,7 +239,7 @@ public class Raina extends Script
 				{
 					htmltext = "noSummon.html";
 				}
-				else if (!player.isInventoryUnder90(true) || (player.getWeightPenalty() >= 2))
+				else if (!player.isInventoryUnder90(true) || (player.getWeightPenalty() >= 3))
 				{
 					htmltext = "inventoryLimit.html";
 				}
@@ -261,7 +276,7 @@ public class Raina extends Script
 				{
 					htmltext = "noSummon.html";
 				}
-				else if (!player.isInventoryUnder80(true) || (player.getWeightPenalty() >= 2))
+				else if (!player.isInventoryUnder80(true) || (player.getWeightPenalty() >= 3))
 				{
 					htmltext = "inventoryLimit.html";
 				}
@@ -358,7 +373,7 @@ public class Raina extends Script
 				{
 					htmltext = "reawakenNoDual.html";
 				}
-				else if (!player.isInventoryUnder80(true) || (player.getWeightPenalty() >= 2))
+				else if (!player.isInventoryUnder80(true) || (player.getWeightPenalty() >= 3))
 				{
 					htmltext = "inventoryLimit.html";
 				}
@@ -440,7 +455,7 @@ public class Raina extends Script
 					{
 						htmltext = "noSummon.html";
 					}
-					else if (!player.isInventoryUnder90(true) || (player.getWeightPenalty() >= 2))
+					else if (!player.isInventoryUnder90(true) || (player.getWeightPenalty() >= 3))
 					{
 						htmltext = "inventoryLimit.html";
 					}
@@ -468,6 +483,12 @@ public class Raina extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic for NPC menu selections.<br>
+	 * This method processes various actions such as adding, removing, or changing subclasses.<br>
+	 * It also manages dual class reawakening and specific quest-related subclass additions.
+	 * @param event The {@code OnNpcMenuSelect} event containing the player, NPC, and selection data.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MENU_SELECT)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(RAINA)
@@ -477,6 +498,7 @@ public class Raina extends Script
 		final Npc npc = event.getNpc();
 		final int ask = event.getAsk();
 		
+		final CubicList cubicList = player.getCubicList();
 		switch (ask)
 		{
 			case 0: // Add subclass confirm menu
@@ -576,7 +598,7 @@ public class Raina extends Script
 					player.abortCast();
 					player.stopAllEffectsExceptThoseThatLastThroughDeath();
 					player.stopAllEffects();
-					player.stopCubics();
+					cubicList.stopAll();
 					player.setActiveClass(classIndex);
 					player.sendPacket(new ExSubjobInfo(player, SubclassInfoType.CLASS_CHANGED));
 					player.sendPacket(getNpcHtmlMessage(player, npc, "addSuccess.html"));
@@ -618,7 +640,7 @@ public class Raina extends Script
 					player.abortCast();
 					player.stopAllEffectsExceptThoseThatLastThroughDeath();
 					player.stopAllEffects();
-					player.stopCubics();
+					cubicList.stopAll();
 					player.setActiveClass(classIndex);
 					player.sendPacket(new ExSubjobInfo(player, SubclassInfoType.CLASS_CHANGED));
 					player.sendPacket(getNpcHtmlMessage(player, npc, "reawakenSuccess.html"));
@@ -737,7 +759,7 @@ public class Raina extends Script
 						player.abortCast();
 						player.stopAllEffectsExceptThoseThatLastThroughDeath();
 						player.stopAllEffects();
-						player.stopCubics();
+						cubicList.stopAll();
 						player.setActiveClass(classIndex);
 						
 						final SubClassHolder newClass = player.getSubClasses().get(classIndex);
@@ -758,9 +780,10 @@ public class Raina extends Script
 	}
 	
 	/**
-	 * Returns list of available subclasses Base class and already used subclasses removed
-	 * @param player
-	 * @return
+	 * Retrieves the list of subclasses a player can currently choose.<br>
+	 * It checks the player's base class and filters out already used subclasses.
+	 * @param player The {@code Player} object to check.
+	 * @return A {@code Set} of available {@code PlayerClass} objects.
 	 */
 	private Set<PlayerClass> getAvailableSubClasses(Player player)
 	{
@@ -790,6 +813,14 @@ public class Raina extends Script
 		return availSubs;
 	}
 	
+	/**
+	 * Checks if the player has completed a specific quest.<br>
+	 * The quest depends on whether the {@code isErtheia} flag is {@code true} or {@code false}.<br>
+	 * It also returns {@code true} if the server configuration allows subclasses without quests.
+	 * @param player The {@code Player} object to check.
+	 * @param isErtheia A boolean indicating which quest to verify.
+	 * @return {@code true} if the quest is finished or allowed by config, {@code false} otherwise.
+	 */
 	private boolean haveDoneQuest(Player player, boolean isErtheia)
 	{
 		// final QuestState qs = isErtheia ? player.getQuestState(Q10472_WindsOfFateEncroachingShadows.class.getSimpleName()) : player.getQuestState(Q10385_RedThreadOfFate.class.getSimpleName());
@@ -798,10 +829,12 @@ public class Raina extends Script
 	}
 	
 	/**
-	 * Check new subclass classId for validity. Base class not added into allowed subclasses.
-	 * @param player
-	 * @param classId
-	 * @return
+	 * Checks if a player can acquire a specific subclass.<br>
+	 * It verifies that the player does not already own the class or its children.<br>
+	 * It also ensures the requested class is available based on the player's base class.
+	 * @param player The {@code Player} object to check.
+	 * @param classId The unique identifier for the subclass.
+	 * @return {@code true} if the subclass is valid and available, {@code false} otherwise.
 	 */
 	private boolean isValidNewSubClass(Player player, int classId)
 	{
@@ -841,6 +874,12 @@ public class Raina extends Script
 		return found;
 	}
 	
+	/**
+	 * Checks if the {@code Player} has reached the required level for all subclasses.<br>
+	 * It verifies that every subclass has a level of at least 75.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if all subclasses are leveled, otherwise {@code false}.
+	 */
 	private boolean hasAllSubclassLeveled(Player player)
 	{
 		boolean leveled = true;
@@ -855,6 +894,13 @@ public class Raina extends Script
 		return leveled;
 	}
 	
+	/**
+	 * Retrieves a list of valid dual classes for a specific player.<br>
+	 * It filters out the {@code Race.ERTHEIA} race and the player's current class.<br>
+	 * Only classes belonging to the {@code CategoryType.SIXTH_CLASS_GROUP} are included.
+	 * @param player The {@code Player} object to check for dual class eligibility.
+	 * @return A {@code List} of available {@code PlayerClass} objects.
+	 */
 	public List<PlayerClass> getAvailableDualclasses(Player player)
 	{
 		final List<PlayerClass> dualClasses = new ArrayList<>();
@@ -869,6 +915,14 @@ public class Raina extends Script
 		return dualClasses;
 	}
 	
+	/**
+	 * Retrieves a list of dual classes for a specific player.<br>
+	 * It filters out the player's current base and dual classes.<br>
+	 * If a category is provided, it only includes classes in that category.
+	 * @param player The {@code Player} object to check.
+	 * @param cType The {@code CategoryType} to filter by, or {@code null} for all categories.
+	 * @return A {@code List} of valid {@code PlayerClass} objects.
+	 */
 	private List<PlayerClass> getDualClasses(Player player, CategoryType cType)
 	{
 		final List<PlayerClass> tempList = new ArrayList<>();
@@ -876,7 +930,8 @@ public class Raina extends Script
 		final int dualClassId = player.getPlayerClass().getId();
 		for (PlayerClass temp : dualClassList)
 		{
-			if ((temp.getId() != baseClassId) && (temp.getId() != dualClassId) && ((cType == null) || CategoryData.getInstance().isInCategory(cType, temp.getId())))
+			final int tempId = temp.getId();
+			if ((tempId != baseClassId) && (tempId != dualClassId) && ((cType == null) || CategoryData.getInstance().isInCategory(cType, tempId)))
 			{
 				tempList.add(temp);
 			}
@@ -885,6 +940,14 @@ public class Raina extends Script
 		return tempList;
 	}
 	
+	/**
+	 * Retrieves the valid subclasses for a specific class ID based on player restrictions.<br>
+	 * This method filters out classes based on race, gender, and current progression.<br>
+	 * It also removes any classes that are parents of the player's current class.
+	 * @param player The {@code Player} object to check requirements against.
+	 * @param classId The unique identifier for the class being checked.
+	 * @return A {@code Set} of available {@code PlayerClass} subclasses.
+	 */
 	public Set<PlayerClass> getSubclasses(Player player, int classId)
 	{
 		Set<PlayerClass> subclasses = null;
@@ -897,7 +960,8 @@ public class Raina extends Script
 			// Ertheia classes cannot be subclassed and only Kamael can take Kamael classes as subclasses.
 			for (PlayerClass cid : PlayerClass.values())
 			{
-				if ((cid.getRace() == Race.ERTHEIA) || ((cid.getRace() == Race.KAMAEL) && (player.getRace() != Race.KAMAEL)))
+				final Race race = cid.getRace();
+				if ((race == Race.ERTHEIA) || ((race == Race.KAMAEL) && (player.getRace() != Race.KAMAEL)))
 				{
 					subclasses.remove(cid);
 				}
@@ -914,7 +978,8 @@ public class Raina extends Script
 					subclasses.remove(PlayerClass.FEMALE_SOULBREAKER);
 				}
 				
-				if (!player.getSubClasses().containsKey(2) || (player.getSubClasses().get(2).getLevel() < 75))
+				final Map<Integer, SubClassHolder> subClasses = player.getSubClasses();
+				if (!subClasses.containsKey(2) || (subClasses.get(2).getLevel() < 75))
 				{
 					subclasses.remove(PlayerClass.INSPECTOR);
 				}
@@ -942,6 +1007,13 @@ public class Raina extends Script
 		return subclasses;
 	}
 	
+	/**
+	 * Determines the HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if dual classes are enabled without quests in the configuration.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be shown.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -953,6 +1025,15 @@ public class Raina extends Script
 		return "33491.html";
 	}
 	
+	/**
+	 * Retrieves the HTML message for a specific NPC interaction.<br>
+	 * This method loads the content from a file and creates an {@code NpcHtmlMessage}.<br>
+	 * It returns {@code null} if the requested file cannot be found.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param fileName The name of the HTML file to load.
+	 * @return The populated {@code NpcHtmlMessage} or {@code null} if the file is missing.
+	 */
 	private NpcHtmlMessage getNpcHtmlMessage(Player player, Npc npc, String fileName)
 	{
 		final String text = getHtm(player, fileName);
@@ -968,16 +1049,35 @@ public class Raina extends Script
 		return html;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for a cloak based on the player's category.<br>
+	 * It checks which category the {@code Player} belongs to and returns the corresponding ID.<br>
+	 * If no matching category is found, it returns 0.
+	 * @param player The {@code Player} whose category will be checked.
+	 * @return The integer ID of the cloak or 0 if none exists.
+	 */
 	private int getCloakId(Player player)
 	{
 		return classCloak.entrySet().stream().filter(e -> player.isInCategory(e.getKey())).mapToInt(Entry::getValue).findFirst().orElse(0);
 	}
 	
+	/**
+	 * Retrieves the unique ID of the power item for a specific category.<br>
+	 * It checks which category the {@code Player} belongs to.<br>
+	 * If no matching category is found, it returns {@code 0}.
+	 * @param player The {@code Player} whose category will be checked.
+	 * @return The integer ID of the power item or {@code 0} if not found.
+	 */
 	private int getPowerItemId(Player player)
 	{
 		return powerItem.entrySet().stream().filter(e -> player.isInCategory(e.getKey())).mapToInt(Entry::getValue).findFirst().orElse(0);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Raina} class.<br>
+	 * It initializes a new instance of the {@code Raina} object.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Raina();

@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -34,7 +34,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 /**
  * In Nomine Patris (491)
  * @URL https://l2wiki.com/In_Nomine_Patris
- * @author Gigi, Trevor The Third
+ * @author Gigi, Trevor The Third, Mobius
  */
 public class Q00491_InNominePatris extends Quest
 {
@@ -94,6 +94,11 @@ public class Q00491_InNominePatris extends Quest
 			}
 			case "33649-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, SIRIK, NpcStringId.HURRY_AND_DEFEAT_THOSE_MONSTERS));
 				htmltext = event;
@@ -101,9 +106,14 @@ public class Q00491_InNominePatris extends Quest
 			}
 			case "33649-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, SIRIK, NpcStringId.HMM_THANK_YOU_SO_THEN_MAYBE_I_WON_T_HAVE_TO_GET_INVOLVED));
 				addExpAndSp(player, (EXP_REWARD * player.getLevel()), (SP_REWARD * player.getLevel()));
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}

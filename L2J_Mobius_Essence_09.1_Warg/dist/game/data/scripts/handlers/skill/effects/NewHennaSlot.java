@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for adding a new henna slot to a character.<br>
+ * This effect modifies the available slots based on specific skill requirements.
  * @author Serenitty
  */
 public class NewHennaSlot extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code NewHennaSlot}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public NewHennaSlot(StatSet params)
 	{
 		super(params, Stat.HENNA_SLOTS_AVAILABLE);

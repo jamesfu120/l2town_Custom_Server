@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * For a Sleepless Deadman (359)
+ */
 public class Q00359_ForASleeplessDeadman extends Quest
 {
 	// Monsters
@@ -81,11 +84,11 @@ public class Q00359_ForASleeplessDeadman extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30857-06.htm"))
+		if (event.equals("30857-06.htm") && st.isCreated() && (player.getLevel() >= 60))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30857-10.htm"))
+		else if (event.equals("30857-10.htm") && st.isCond(3))
 		{
 			giveItems(player, getRandomEntry(REWARD), 4);
 			st.exitQuest(true, true);

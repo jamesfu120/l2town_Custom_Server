@@ -609,6 +609,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17829" level="1" /> <!-- Anniversary Festival's Cake -->
 		</skills>

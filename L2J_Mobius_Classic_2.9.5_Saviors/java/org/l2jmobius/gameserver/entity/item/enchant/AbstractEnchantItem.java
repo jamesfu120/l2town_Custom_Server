@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class serves as a base for items that can be used to apply enchantments.<br>
+ * It provides common functionality for handling enchantment logic and data.<br>
+ * Subclasses should extend this class to define specific enchantment behaviors.
  * @author UnAfraid
  */
 public abstract class AbstractEnchantItem
@@ -65,14 +68,21 @@ public abstract class AbstractEnchantItem
 	private final int _randomEnchantMax;
 	private final double _bonusRate;
 	
+	/**
+	 * Creates a new instance of an enchantment item.<br>
+	 * This constructor initializes the internal fields from a {@code StatSet}.<br>
+	 * It validates that the associated item belongs to a supported enchantment type.
+	 * @param set The {@code StatSet} containing all required configuration data.
+	 */
 	public AbstractEnchantItem(StatSet set)
 	{
 		_id = set.getInt("id");
-		if (getItem() == null)
+		final ItemTemplate item = getItem();
+		if (item == null)
 		{
 			throw new NullPointerException();
 		}
-		else if (!ENCHANT_TYPES.contains(getItem().getItemType()))
+		else if (!ENCHANT_TYPES.contains(item.getItemType()))
 		{
 			throw new IllegalAccessError();
 		}
@@ -87,7 +97,8 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @return id of current item
+	 * Retrieves the unique identifier for this enchantment item.
+	 * @return The {@code int} ID of the enchantment item.
 	 */
 	public int getId()
 	{
@@ -95,7 +106,9 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @return bonus chance that would be added
+	 * Retrieves the bonus rate for this enchantment item.<br>
+	 * This value is used to calculate specific bonuses during the enchanting process.
+	 * @return The current {@code double} value of the bonus rate.
 	 */
 	public double getBonusRate()
 	{
@@ -103,7 +116,9 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @return {@link ItemTemplate} current item/scroll
+	 * Retrieves the {@code ItemTemplate} associated with this item.<br>
+	 * It uses the internal ID to fetch data from {@code ItemData}.
+	 * @return The {@code ItemTemplate} for this enchantment.
 	 */
 	public ItemTemplate getItem()
 	{
@@ -111,7 +126,9 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @return grade of the item/scroll.
+	 * Retrieves the grade of the enchantment crystal.<br>
+	 * This value determines the quality level of the item.
+	 * @return the {@code CrystalType} representing the current grade.
 	 */
 	public CrystalType getGrade()
 	{
@@ -124,7 +141,9 @@ public abstract class AbstractEnchantItem
 	public abstract boolean isWeapon();
 	
 	/**
-	 * @return the minimum enchant level that this scroll/item can be used with
+	 * Retrieves the minimum enchantment level for this item.<br>
+	 * This value is used to determine the lowest possible level an item can reach.
+	 * @return The minimum enchantment level as an {@code int}.
 	 */
 	public int getMinEnchantLevel()
 	{
@@ -132,7 +151,9 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @return the maximum enchant level that this scroll/item can be used with
+	 * Retrieves the maximum enchantment level allowed for this item.<br>
+	 * This value is used to cap the enhancement process.
+	 * @return The maximum enchantment level as an {@code int}.
 	 */
 	public int getMaxEnchantLevel()
 	{
@@ -140,7 +161,9 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @return the safe enchant level of this scroll/item
+	 * Retrieves the safe enchantment level for this item.<br>
+	 * This value represents the maximum level that can be reached without risk of failure.
+	 * @return The {@code int} value of the safe enchantment level.
 	 */
 	public int getSafeEnchant()
 	{
@@ -148,7 +171,9 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @return the minimum random enchant level of this scroll/item
+	 * Retrieves the minimum level for a random enchantment.<br>
+	 * This value is used to determine the lower bound of an enchantment range.
+	 * @return The minimum enchantment level as an {@code int}.
 	 */
 	public int getRandomEnchantMin()
 	{
@@ -156,7 +181,9 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @return the maximum random enchant level of this scroll/item
+	 * Retrieves the maximum level for a random enchantment.<br>
+	 * This value is used to determine the upper limit of the enchantment range.
+	 * @return the maximum enchantment level as an {@code int}.
 	 */
 	public int getRandomEnchantMax()
 	{
@@ -164,9 +191,11 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @param itemToEnchant the item to be enchanted
-	 * @param supportItem
-	 * @return {@code true} if this support item can be used with the item to be enchanted, {@code false} otherwise
+	 * Checks if an item can be enchanted using the current support item.<br>
+	 * This method verifies the enchantment level, type, and grade requirements.
+	 * @param itemToEnchant The {@code Item} that the player wants to enchant.
+	 * @param supportItem The {@code EnchantSupportItem} being used for the process.
+	 * @return {@code true} if the item meets all requirements; {@code false} otherwise.
 	 */
 	public boolean isValid(Item itemToEnchant, EnchantSupportItem supportItem)
 	{
@@ -195,8 +224,11 @@ public abstract class AbstractEnchantItem
 	}
 	
 	/**
-	 * @param type2
-	 * @return {@code true} if current type2 is valid to be enchanted, {@code false} otherwise
+	 * Checks if the provided item type is valid for enchantment.<br>
+	 * It verifies if a weapon type matches the {@code isWeapon()} check.<br>
+	 * It also checks if shield, armor, or accessory types are not weapons.
+	 * @param type2 The item type identifier from {@code ItemTemplate}.
+	 * @return {@code true} if the item type is valid for this enchantment, {@code false} otherwise.
 	 */
 	private boolean isValidItemType(int type2)
 	{

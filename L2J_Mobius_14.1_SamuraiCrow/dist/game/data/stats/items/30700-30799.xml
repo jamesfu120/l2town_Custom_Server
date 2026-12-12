@@ -2364,7 +2364,6 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 		<skills>
-			<skill id="3552" level="1" /> <!-- Special Property: PvP Damage -->
 			<skill id="3411" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Special Property: Focus -->
 		</skills>
 	</item>
@@ -2398,7 +2397,6 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 		<skills>
-			<skill id="3552" level="1" /> <!-- Special Property: PvP Damage -->
 			<skill id="8296" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Special Property: Focus -->
 		</skills>
 	</item>

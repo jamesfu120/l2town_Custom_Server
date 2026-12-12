@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.groups.PartyDistributionType;
 
 /**
+ * This packet handles requests from the client to modify party loot distribution.<br>
+ * It allows players to change how loot is shared among members of a {@code Party}.
  * @author JIV
  */
 public class RequestPartyLootModification extends ClientPacket

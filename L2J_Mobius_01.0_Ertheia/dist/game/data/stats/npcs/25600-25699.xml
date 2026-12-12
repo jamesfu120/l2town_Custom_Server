@@ -7,7 +7,7 @@
 			<param name="Party_Type" value="2" />
 			<param name="OutOfTerritory" value="1" />
 			<minions name="Privates">
-				<npc id="25596" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="25596" count="2" respawnTime="0" weightPoint="1" /> <!-- Ocular Servitor -->
 			</minions>
 			<param name="Skill01_Probablity" value="1000" />
 			<param name="Skill02_Probablity" value="1000" />
@@ -58,22 +58,29 @@
 				<clan>CASTLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="12.5091">
+					<item id="6364" min="1" max="1" chance="1.7624" /> <!-- Forgotten Blade -->
+					<item id="6372" min="1" max="1" chance="1.7624" /> <!-- Heaven's Divider -->
+					<item id="6688" min="14" max="42" chance="10.4908" /> <!-- Forgotten Blade Edge -->
+					<item id="6696" min="2" max="6" chance="58.7483" /> <!-- Heaven's Divider Edge -->
+					<item id="6680" min="1" max="1" chance="4.838" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="18" max="54" chance="22.3981" /> <!-- Sealed Draconic Leather Armor Part -->
+				</group>
+				<group chance="10.8298">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="25" grown="32" />
 			<height normal="37.5" grown="46.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="3936" min="1" max="1" chance="10" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6696" min="2" max="6" chance="7.5" /> <!-- Heaven's Divider Edge -->
-				<item id="6707" min="18" max="54" chance="3" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="6688" min="14" max="42" chance="1.5" /> <!-- Forgotten Blade Edge -->
-				<item id="6578" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6680" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="6364" min="1" max="1" chance="0.3003003003003" /> <!-- Forgotten Blade -->
-				<item id="6372" min="1" max="1" chance="0.3003003003003" /> <!-- Heaven's Divider -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25601" level="82" type="Monster" name="Draksius" title="Darion's Challenger">
 		<parameters>
@@ -81,7 +88,7 @@
 			<param name="Party_Type" value="2" />
 			<param name="OutOfTerritory" value="1" />
 			<minions name="Privates">
-				<npc id="25596" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="25596" count="2" respawnTime="0" weightPoint="1" /> <!-- Ocular Servitor -->
 			</minions>
 			<param name="Skill01_Probablity" value="1000" />
 			<param name="Skill02_Probablity" value="1000" />
@@ -133,22 +140,27 @@
 				<clan>CASTLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="398.719">
+					<item id="6364" min="1" max="1" chance="0.0557" /> <!-- Forgotten Blade -->
+					<item id="6372" min="1" max="1" chance="0.0557" /> <!-- Heaven's Divider -->
+					<item id="6688" min="3" max="9" chance="9.2914" /> <!-- Forgotten Blade Edge -->
+					<item id="6696" min="3" max="9" chance="9.2914" /> <!-- Heaven's Divider Edge -->
+					<item id="6674" min="1" max="1" chance="0.1865" /> <!-- Sealed Imperial Crusader Breastplate -->
+					<item id="6675" min="1" max="1" chance="0.2984" /> <!-- Sealed Imperial Crusader Gaiters -->
+					<item id="6701" min="67" max="201" chance="31.0846" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+					<item id="6702" min="32" max="96" chance="49.7363" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="47.2" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6702" min="32" max="96" chance="30" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
-				<item id="6701" min="67" max="201" chance="30" /> <!-- Sealed Imperial Crusader Breastplate Part -->
-				<item id="6688" min="3" max="9" chance="20" /> <!-- Forgotten Blade Edge -->
-				<item id="6696" min="3" max="9" chance="20" /> <!-- Heaven's Divider Edge -->
-				<item id="6674" min="1" max="1" chance="1" /> <!-- Sealed Imperial Crusader Breastplate -->
-				<item id="6675" min="1" max="1" chance="1" /> <!-- Sealed Imperial Crusader Gaiters -->
-				<item id="6364" min="1" max="1" chance="0.3003003003003" /> <!-- Forgotten Blade -->
-				<item id="6372" min="1" max="1" chance="0.3003003003003" /> <!-- Heaven's Divider -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25602" level="82" type="Monster" name="Kiretcenah" title="Darion's Challenger">
 		<parameters>
@@ -157,7 +169,7 @@
 			<param name="Party_Type" value="2" />
 			<param name="OutOfTerritory" value="1" />
 			<minions name="Privates">
-				<npc id="25596" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="25596" count="2" respawnTime="0" weightPoint="1" /> <!-- Ocular Servitor -->
 			</minions>
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
@@ -168,6 +180,8 @@
 			<param name="Skill02_Dist_Max" value="200" />
 			<param name="Skill03_Target" value="4" />
 			<param name="Skill03_Type" value="3" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5316" level="5" />
 			<skill name="Skill02_ID" id="5318" level="5" />
 			<skill name="Skill03_ID" id="4065" level="11" />
@@ -209,25 +223,32 @@
 				<clan>CASTLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="39.0111">
+					<item id="6724" min="1" max="1" chance="5.2128" /> <!-- Sealed Tateossian Earring -->
+					<item id="6725" min="1" max="1" chance="7.8192" /> <!-- Sealed Tateossian Ring -->
+					<item id="6726" min="1" max="1" chance="3.9087" /> <!-- Sealed Tateossian Necklace -->
+					<item id="6698" min="9" max="27" chance="41.3715" /> <!-- Sealed Tateossian Earring Part -->
+					<item id="6699" min="28" max="84" chance="19.947" /> <!-- Sealed Tateossian Ring Gem -->
+					<item id="6700" min="20" max="60" chance="13.9597" /> <!-- Sealed Tateossian Necklace Chain -->
+					<item id="6370" min="1" max="1" chance="0.3986" /> <!-- Saint Spear -->
+					<item id="6694" min="4" max="12" chance="7.3825" /> <!-- Saint Spear Blade -->
+				</group>
+				<group chance="5.5711">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="39" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6698" min="9" max="27" chance="15" /> <!-- Sealed Tateossian Earring Part -->
-				<item id="6699" min="28" max="84" chance="7.5" /> <!-- Sealed Tateossian Ring Gem -->
-				<item id="960" min="1" max="1" chance="5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6700" min="20" max="60" chance="5" /> <!-- Sealed Tateossian Necklace Chain -->
-				<item id="6725" min="1" max="1" chance="3" /> <!-- Sealed Tateossian Ring -->
-				<item id="6694" min="4" max="12" chance="3" /> <!-- Saint Spear Blade -->
-				<item id="6724" min="1" max="1" chance="2" /> <!-- Sealed Tateossian Earring -->
-				<item id="6726" min="1" max="1" chance="1.5" /> <!-- Sealed Tateossian Necklace -->
-				<item id="959" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6370" min="1" max="1" chance="0.3003003003003" /> <!-- Saint Spear -->
-				<item id="6577" min="1" max="1" chance="0.0750187546886722" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25603" level="99" type="RaidBoss" name="Darion">
 		<parameters>
@@ -242,6 +263,10 @@
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="600" />
 			<param name="Skill04_Target" value="3" />
+			<param name="Skill01_Probablity" value="500" />
+			<param name="Skill02_Probablity" value="500" />
+			<param name="Skill03_Probablity" value="300" />
+			<param name="Skill04_Probablity" value="50" />
 			<skill name="Skill01_ID" id="5501" level="1" />
 			<skill name="Skill02_ID" id="5500" level="1" />
 			<skill name="Skill03_ID" id="5502" level="1" />
@@ -253,8 +278,8 @@
 		<acquire exp="4712138" sp="1130" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="970000" hpRegen="100" mp="1917.08291708292" mpRegen="3" />
-			<attack physical="47220.2311229217" magical="6067.91848418731" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
-			<defence physical="4415.95744680851" magical="1855.22155919936" />
+			<attack physical="47220.2311229217" magical="6067.91848418731" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<defence physical="4415.95744680851" magical="1855.22155919936" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -288,18 +313,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="462.9103">
+					<item id="21919" min="1" max="1" chance="0.0476" /> <!-- Hellblade -->
+					<item id="6691" min="96" max="288" chance="26.5725" /> <!-- Angel Slayer Blade -->
+					<item id="6680" min="1" max="1" chance="0.4377" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="105" max="315" chance="72.9422" /> <!-- Sealed Draconic Leather Armor Part -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="50" />
 			<height normal="81.2165" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6691" min="96" max="288" chance="50" /> <!-- Angel Slayer Blade -->
-				<item id="6707" min="105" max="315" chance="50" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="6680" min="1" max="1" chance="2" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="21919" min="1" max="1" chance="0.3003003003003" /> <!-- Hellblade -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25604" level="50" type="Monster" name="Mutated Elpy" title="Naia's Creature">
 		<!-- Confirmed CT2.5 -->
@@ -583,6 +613,12 @@
 			<param name="Skill03_Dist_Max" value="250" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill03_Probablity" value="10000" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5505" level="1" />
 			<skill name="Skill02_ID" id="5509" level="1" />
 			<skill name="Skill03_ID" id="5513" level="1" />
@@ -594,7 +630,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="986096.178076439" hpRegen="287.940361385434" mp="1917.08291708292" mpRegen="3" />
 			<attack physical="8003.8153449908" magical="3580.70462188394" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1140.93567251462" magical="834.83767694294" />
+			<defence physical="1140.93567251462" magical="834.83767694294" evasion="7" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -628,22 +664,29 @@
 				<clan>CASTLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="16.7896">
+					<item id="7575" min="1" max="1" chance="8.0019" /> <!-- Draconic Bow -->
+					<item id="6676" min="1" max="1" chance="6.6932" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="3.9664" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="26.7729" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="21.4183" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="17.8486" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="15.2987" /> <!-- Sealed Major Arcana Boots -->
+				</group>
+				<group chance="12.5708">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="60" />
 			<height normal="99.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6578" min="1" max="1" chance="12.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6681" min="1" max="1" chance="3" /> <!-- Sealed Draconic Leather Gloves -->
-				<item id="6685" min="1" max="1" chance="3" /> <!-- Sealed Major Arcana Gloves -->
-				<item id="6676" min="1" max="1" chance="3" /> <!-- Sealed Imperial Crusader Gauntlets -->
-				<item id="6682" min="1" max="1" chance="3" /> <!-- Sealed Draconic Leather Boots -->
-				<item id="6677" min="1" max="1" chance="3" /> <!-- Sealed Imperial Crusader Boots -->
-				<item id="6686" min="1" max="1" chance="3" /> <!-- Sealed Major Arcana Boots -->
-				<item id="7575" min="1" max="1" chance="1.5" /> <!-- Draconic Bow -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25610" level="82" type="RaidBoss" name="Epidos" title="Naia Shambler">
 		<parameters>
@@ -662,6 +705,12 @@
 			<param name="Skill03_Dist_Max" value="250" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill03_Probablity" value="10000" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5506" level="1" />
 			<skill name="Skill02_ID" id="5510" level="1" />
 			<skill name="Skill03_ID" id="5514" level="1" />
@@ -673,7 +722,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="986096.178076439" hpRegen="287.940361385434" mp="1917.08291708292" mpRegen="3" />
 			<attack physical="8003.8153449908" magical="3580.70462188394" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1140.93567251462" magical="834.83767694294" />
+			<defence physical="1140.93567251462" magical="834.83767694294" evasion="7" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -707,23 +756,30 @@
 				<clan>CASTLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="18.3582">
+					<item id="6365" min="1" max="1" chance="7.3182" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="7.3182" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="7.3182" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="7.3182" /> <!-- Arcana Mace -->
+					<item id="6679" min="1" max="1" chance="32.6434" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="21.7623" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="16.3215" /> <!-- Sealed Major Arcana Circlet -->
+				</group>
+				<group chance="6.5997">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="60" />
 			<height normal="99.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6687" min="1" max="1" chance="6" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="6" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6679" min="1" max="1" chance="6" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="959" min="1" max="1" chance="5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6365" min="1" max="1" chance="1.5" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="1.5" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="1.5" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="1.5" /> <!-- Dragon Hunter Axe -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25611" level="82" type="RaidBoss" name="Epidos" title="Naia Shambler">
 		<parameters>
@@ -742,6 +798,12 @@
 			<param name="Skill03_Dist_Max" value="250" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill03_Probablity" value="10000" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5507" level="1" />
 			<skill name="Skill02_ID" id="5511" level="1" />
 			<skill name="Skill03_ID" id="5515" level="1" />
@@ -753,7 +815,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="986096.178076439" hpRegen="287.940361385434" mp="1917.08291708292" mpRegen="3" />
 			<attack physical="8003.8153449908" magical="3580.70462188394" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1140.93567251462" magical="834.83767694294" />
+			<defence physical="1140.93567251462" magical="834.83767694294" evasion="7" />
 			<attribute>
 				<attack type="WIND" value="200" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -787,19 +849,24 @@
 				<clan>CASTLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="14.4713">
+					<item id="6365" min="1" max="1" chance="14.8257" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="14.8257" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="14.8257" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="14.8257" /> <!-- Arcana Mace -->
+					<item id="6680" min="1" max="1" chance="40.6972" /> <!-- Sealed Draconic Leather Armor -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="60" />
 			<height normal="99.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6680" min="1" max="1" chance="6" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="6365" min="1" max="1" chance="2" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="2" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="2" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="2" /> <!-- Dragon Hunter Axe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25612" level="82" type="RaidBoss" name="Epidos" title="Naia Shambler">
 		<parameters>
@@ -818,6 +885,12 @@
 			<param name="Skill03_Dist_Max" value="250" />
 			<param name="Skill04_Target" value="3" />
 			<param name="aspect_myself" value="3" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill03_Probablity" value="10000" />
+			<param name="Skill04_Probablity" value="5000" />
 			<skill name="Skill01_ID" id="5508" level="1" />
 			<skill name="Skill02_ID" id="5512" level="1" />
 			<skill name="Skill03_ID" id="5516" level="1" />
@@ -829,7 +902,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="986096.178076439" hpRegen="287.940361385434" mp="1917.08291708292" mpRegen="3" />
 			<attack physical="8003.8153449908" magical="3580.70462188394" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1140.93567251462" magical="834.83767694294" />
+			<defence physical="1140.93567251462" magical="834.83767694294" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -863,18 +936,25 @@
 				<clan>CASTLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="17.6099">
+					<item id="7575" min="1" max="1" chance="26.702" /> <!-- Draconic Bow -->
+					<item id="6684" min="1" max="1" chance="73.298" /> <!-- Sealed Major Arcana Robe -->
+				</group>
+				<group chance="6.5997">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="60" />
 			<height normal="99.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6684" min="1" max="1" chance="12.5" /> <!-- Sealed Major Arcana Robe -->
-				<item id="7575" min="1" max="1" chance="5" /> <!-- Draconic Bow -->
-				<item id="959" min="1" max="1" chance="5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25613" level="83" type="Monster" name="Naia Spore">
 		<!-- Confirmed CT2.5 -->
@@ -1015,7 +1095,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="34349.0130197396" hpRegen="19.3181280532518" mp="315.184815184815" mpRegen="1.5" />
 			<attack physical="239.892483600964" magical="95.4021300292615" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="345.762711864407" magical="168.475592204406" evasion="-18" />
+			<defence physical="345.762711864407" magical="168.475592204406" evasion="-11" />
 			<speed>
 				<walk ground="70" />
 				<run ground="130" />
@@ -1055,7 +1135,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="54850.06299874" hpRegen="28.2485521161601" mp="463.036963036963" mpRegen="1.8" />
 			<attack physical="509.499641099746" magical="197.821322245791" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="366.40625" magical="262.605042016807" evasion="-18" />
+			<defence physical="366.40625" magical="262.605042016807" evasion="-11" />
 			<speed>
 				<walk ground="53" />
 				<run ground="140" />
@@ -1095,7 +1175,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="87788.3242335153" hpRegen="42.2533095780035" mp="720.27972027972" mpRegen="2.1" />
 			<attack physical="990.496945446751" magical="381.811924306799" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="705.072463768116" magical="249.278132075864" evasion="-18" />
+			<defence physical="705.072463768116" magical="249.278132075864" evasion="-11" />
 			<speed>
 				<walk ground="140" />
 				<run ground="140" />
@@ -1136,7 +1216,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="123223.015539689" hpRegen="56.1593276493463" mp="1007.49250749251" mpRegen="2.4" />
 			<attack physical="1738.32419107686" magical="660.473262839971" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="729.054054054054" magical="355.387855387855" evasion="-18" />
+			<defence physical="729.054054054054" magical="355.387855387855" evasion="-11" />
 			<speed>
 				<walk ground="33" />
 				<run ground="110" />
@@ -1175,7 +1255,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="149502.309953801" hpRegen="64.9308627495522" mp="1314.18581418581" mpRegen="2.7" />
 			<attack physical="2633.3170381619" magical="986.945233645056" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="874.050632911392" magical="426.156122358654" evasion="-18" />
+			<defence physical="874.050632911392" magical="426.156122358654" evasion="-11" />
 			<speed>
 				<walk ground="35" />
 				<run ground="170" />
@@ -1215,7 +1295,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="166351.11297774" hpRegen="70.3268407340133" mp="1607.39260739261" mpRegen="3" />
 			<attack physical="3298.08747336879" magical="1221.9766248555" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="998.203592814371" magical="486.93821148911" evasion="-18" />
+			<defence physical="998.203592814371" magical="486.93821148911" evasion="-11" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -1260,7 +1340,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="171511.129777404" hpRegen="72.3341915395764" mp="1708.29170829171" mpRegen="3" />
 			<attack physical="3434.91710570835" magical="1268.05840289235" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1244.70588235294" magical="439.969237923202" evasion="-18" />
+			<defence physical="1244.70588235294" magical="439.969237923202" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1328,7 +1408,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="309907.181856363" hpRegen="33.2475941841315" mp="1674.32567432567" mpRegen="3" />
 			<attack physical="820.234060863604" magical="86.1696653856886" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="921.89349112426" magical="449.84601197619" evasion="-18" />
+			<defence physical="921.89349112426" magical="449.84601197619" evasion="-11" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -1387,8 +1467,8 @@
 		<acquire exp="3539612" sp="849" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="319298.194036119" hpRegen="34.2550295355049" mp="1777.22277722278" mpRegen="3" />
-			<attack physical="4928.24520838509" magical="1835.98622753378" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="732.558139534884" magical="354.006458657622" evasion="-18" />
+			<attack physical="4928.24520838509" magical="1835.98622753378" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="732.558139534884" magical="354.006458657622" evasion="-11" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -1466,8 +1546,8 @@
 		<acquire exp="3745533" sp="898" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="325715.245695086" hpRegen="34.9435556291686" mp="1846.15384615385" mpRegen="3" />
-			<attack physical="887.573964497041" magical="98.7286259527936" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1005.91715976331" magical="490.633626728301" evasion="-18" />
+			<attack physical="887.573964497041" magical="98.7286259527936" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1005.91715976331" magical="490.633626728301" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1526,8 +1606,8 @@
 		<acquire exp="3745533" sp="898" />
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="325715.457413249" hpRegen="34.9435556291686" mp="1846.10169491525" mpRegen="3" />
-			<attack physical="10937.2605363985" magical="7472.01064419626" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="579.310344827586" magical="635.495811416326" evasion="-18" />
+			<attack physical="10937.2605363985" magical="7472.01064419626" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="579.310344827586" magical="635.495811416326" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -1909,7 +1989,7 @@
 	<npc id="25634" level="81" type="Monster" name="Cohemenes" title="Soul Collector">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25635" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25635" count="1" respawnTime="360" weightPoint="1" /> <!-- Argekunte -->
 			</minions>
 			<param name="raise" value="5" />
 			<skill name="Skill01_ID" id="5898" level="2" />
@@ -1953,28 +2033,35 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="31.294">
+					<item id="9991" min="9" max="27" chance="9.6778" /> <!-- Sealed Dynasty Earring Gemstone -->
+					<item id="9992" min="2" max="6" chance="33.4235" /> <!-- Sealed Dynasty Necklace Gemstone -->
+					<item id="9993" min="5" max="15" chance="24.4811" /> <!-- Sealed Dynasty Ring Gemstone -->
+					<item id="9452" min="1" max="1" chance="4.9137" /> <!-- Sealed Dynasty Earring -->
+					<item id="9453" min="1" max="1" chance="3.6853" /> <!-- Sealed Dynasty Necklace -->
+					<item id="9454" min="1" max="1" chance="7.3706" /> <!-- Sealed Dynasty Ring -->
+					<item id="9442" min="1" max="1" chance="0.2644" /> <!-- Dynasty Sword -->
+					<item id="9443" min="1" max="1" chance="0.2644" /> <!-- Dynasty Blade -->
+					<item id="9444" min="1" max="1" chance="0.2644" /> <!-- Dynasty Phantom -->
+					<item id="9616" min="3" max="9" chance="5.9014" /> <!-- Dynasty Sword Piece -->
+					<item id="9617" min="4" max="12" chance="5.1637" /> <!-- Dynasty Blade Piece -->
+					<item id="9618" min="4" max="12" chance="4.5897" /> <!-- Dynasty Phantom Piece -->
+				</group>
+				<group chance="11.5128">
+					<item id="960" min="1" max="1" chance="90.9091" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="959" min="1" max="1" chance="9.0909" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="31.68" />
 			<height normal="60.72" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9992" min="2" max="6" chance="10" /> <!-- Sealed Dynasty Necklace Gemstone -->
-				<item id="960" min="1" max="1" chance="10" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="9993" min="5" max="15" chance="7.5" /> <!-- Sealed Dynasty Ring Gemstone -->
-				<item id="9991" min="9" max="27" chance="5" /> <!-- Sealed Dynasty Earring Gemstone -->
-				<item id="9454" min="1" max="1" chance="2.5" /> <!-- Sealed Dynasty Ring -->
-				<item id="959" min="1" max="1" chance="2" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9617" min="4" max="12" chance="2" /> <!-- Dynasty Blade Piece -->
-				<item id="9616" min="3" max="9" chance="2" /> <!-- Dynasty Sword Piece -->
-				<item id="9618" min="4" max="12" chance="2" /> <!-- Dynasty Phantom Piece -->
-				<item id="9452" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Earring -->
-				<item id="9453" min="1" max="1" chance="1" /> <!-- Sealed Dynasty Necklace -->
-				<item id="9443" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Blade -->
-				<item id="9442" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Sword -->
-				<item id="9444" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Phantom -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25635" level="81" type="Monster" name="Argekunte" title="Vacuous Soul">
 		<!-- Confirmed CT2.5 -->
@@ -2029,6 +2116,26 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="18.545">
+					<item id="6676" min="1" max="1" chance="8.9691" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="17.9381" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="17.9381" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="17.9381" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="17.9381" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="17.9381" /> <!-- Sealed Major Arcana Boots -->
+					<item id="7575" min="1" max="1" chance="1.3404" /> <!-- Draconic Bow -->
+				</group>
+				<group chance="1.2211">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="40.8" />
@@ -2076,16 +2183,20 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="14052" min="60" max="180" chance="10" /> <!-- Vesper Noble Enhancement Stone -->
-				<item id="14117" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Shoes -->
-				<item id="14113" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14114" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Gloves -->
-				<item id="14109" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Boots -->
+				<group chance="6.4691">
+					<item id="14109" min="1" max="1" chance="16.6667" /> <!-- Sealed Vesper Gauntlets -->
+					<item id="14113" min="1" max="1" chance="16.6667" /> <!-- Sealed Vesper Leather Gloves -->
+					<item id="14116" min="1" max="1" chance="16.6667" /> <!-- Sealed Vesper Gloves -->
+					<item id="14110" min="1" max="1" chance="16.6667" /> <!-- Sealed Vesper Boots -->
+					<item id="14114" min="1" max="1" chance="16.6667" /> <!-- Sealed Vesper Leather Boots -->
+					<item id="14117" min="1" max="1" chance="16.6665" /> <!-- Sealed Vesper Shoes -->
+				</group>
+				<group chance="11.0598">
+					<item id="14052" min="60" max="180" chance="100" /> <!-- Vesper Noble Enhancement Stone -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="91.03" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -2137,18 +2248,22 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="6691" min="3" max="9" chance="8" /> <!-- Angel Slayer Blade -->
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6702" min="28" max="84" chance="5" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6674" min="1" max="1" chance="1.5" /> <!-- Sealed Imperial Crusader Breastplate -->
-				<item id="6675" min="1" max="1" chance="1.5" /> <!-- Sealed Imperial Crusader Gaiters -->
-				<item id="6701" min="60" max="180" chance="1.5" /> <!-- Sealed Imperial Crusader Breastplate Part -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="6367" min="1" max="1" chance="0.75187969924812" /> <!-- Angel Slayer -->
+				<group chance="17.0787">
+					<item id="6674" min="1" max="1" chance="5.7628" /> <!-- Sealed Imperial Crusader Breastplate -->
+					<item id="6675" min="1" max="1" chance="9.2206" /> <!-- Sealed Imperial Crusader Gaiters -->
+					<item id="6701" min="60" max="180" chance="8.0039" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+					<item id="6702" min="28" max="84" chance="27.4423" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
+					<item id="6367" min="1" max="1" chance="1.7225" /> <!-- Angel Slayer -->
+					<item id="6691" min="3" max="9" chance="47.8479" /> <!-- Angel Slayer Blade -->
+				</group>
+				<group chance="7.9041">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="89.81" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -2200,22 +2315,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="6695" min="1" max="3" chance="30" /> <!-- Demon Splinter Blade -->
-				<item id="6705" min="6" max="18" chance="30" /> <!-- Sealed Imperial Crusader Shield Part -->
-				<item id="6706" min="10" max="30" chance="12.5" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
-				<item id="6710" min="16" max="48" chance="10" /> <!-- Sealed Draconic Leather Helmet Pattern -->
-				<item id="6714" min="22" max="66" chance="7.5" /> <!-- Sealed Major Arcana Circlet Pattern -->
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6687" min="1" max="1" chance="2" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="2" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6679" min="1" max="1" chance="2" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6678" min="1" max="1" chance="2" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="6371" min="1" max="1" chance="0.75187969924812" /> <!-- Demon Splinter -->
+				<group chance="94.3441">
+					<item id="6678" min="1" max="1" chance="2.3845" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="1.6691" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="1.6691" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="1.6691" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="6705" min="6" max="18" chance="33.1177" /> <!-- Sealed Imperial Crusader Shield Part -->
+					<item id="6706" min="10" max="30" chance="13.2467" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+					<item id="6710" min="16" max="48" chance="8.6931" /> <!-- Sealed Draconic Leather Helmet Pattern -->
+					<item id="6714" min="22" max="66" chance="6.1818" /> <!-- Sealed Major Arcana Circlet Pattern -->
+					<item id="6371" min="1" max="1" chance="0.1871" /> <!-- Demon Splinter -->
+					<item id="6695" min="1" max="1" chance="31.1818" /> <!-- Demon Splinter Blade -->
+				</group>
+				<group chance="7.9041">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="86.43" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -2269,20 +2388,24 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="6688" min="3" max="9" chance="7.5" /> <!-- Forgotten Blade Edge -->
-				<item id="6696" min="3" max="9" chance="7.5" /> <!-- Heaven's Divider Edge -->
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6702" min="32" max="96" chance="3" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6674" min="1" max="1" chance="1.5" /> <!-- Sealed Imperial Crusader Breastplate -->
-				<item id="6675" min="1" max="1" chance="1.5" /> <!-- Sealed Imperial Crusader Gaiters -->
-				<item id="6701" min="67" max="201" chance="1.5" /> <!-- Sealed Imperial Crusader Breastplate Part -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="6364" min="1" max="1" chance="0.75187969924812" /> <!-- Forgotten Blade -->
-				<item id="6372" min="1" max="1" chance="0.75187969924812" /> <!-- Heaven's Divider -->
+				<group chance="17.7297">
+					<item id="6674" min="1" max="1" chance="4.1634" /> <!-- Sealed Imperial Crusader Breastplate -->
+					<item id="6675" min="1" max="1" chance="6.6615" /> <!-- Sealed Imperial Crusader Gaiters -->
+					<item id="6701" min="67" max="201" chance="5.14" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+					<item id="6702" min="32" max="96" chance="17.3477" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
+					<item id="6364" min="1" max="1" chance="1.2445" /> <!-- Forgotten Blade -->
+					<item id="6372" min="1" max="1" chance="1.2445" /> <!-- Heaven's Divider -->
+					<item id="6688" min="3" max="9" chance="34.5684" /> <!-- Forgotten Blade Edge -->
+					<item id="6696" min="3" max="9" chance="29.63" /> <!-- Heaven's Divider Edge -->
+				</group>
+				<group chance="7.9041">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="86.45" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -2334,16 +2457,20 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6707" min="15" max="45" chance="7.5" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="7579" min="12" max="36" chance="3" /> <!-- Draconic Bow Shaft -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6680" min="1" max="1" chance="1.5" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="7575" min="1" max="1" chance="0.75187969924812" /> <!-- Draconic Bow -->
+				<group chance="11.4466">
+					<item id="6680" min="1" max="1" chance="10.5824" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="15" max="45" chance="58.791" /> <!-- Sealed Draconic Leather Armor Part -->
+					<item id="7575" min="1" max="1" chance="3.8551" /> <!-- Draconic Bow -->
+					<item id="7579" min="12" max="36" chance="26.7715" /> <!-- Draconic Bow Shaft -->
+				</group>
+				<group chance="7.9041">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="86.08" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -2398,21 +2525,25 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="3936" min="1" max="1" chance="15" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6690" min="2" max="6" chance="7.5" /> <!-- Imperial Staff Head -->
-				<item id="6693" min="3" max="9" chance="5" /> <!-- Dragon Hunter Axe Blade -->
-				<item id="6697" min="3" max="9" chance="5" /> <!-- Arcana Mace Head -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6689" min="18" max="54" chance="1.5" /> <!-- Basalt Battlehammer Head -->
-				<item id="6711" min="24" max="72" chance="1.5" /> <!-- Sealed Major Arcana Robe Part -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6684" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Major Arcana Robe -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="0.75187969924812" /> <!-- Dragon Hunter Axe -->
+				<group chance="18.6796">
+					<item id="6684" min="1" max="1" chance="2.5939" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6711" min="24" max="72" chance="9.0066" /> <!-- Sealed Major Arcana Robe Part -->
+					<item id="6365" min="1" max="1" chance="0.9449" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="0.9449" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="0.9449" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="0.9449" /> <!-- Arcana Mace -->
+					<item id="6689" min="18" max="54" chance="4.3747" /> <!-- Basalt Battlehammer Head -->
+					<item id="6690" min="2" max="6" chance="31.4981" /> <!-- Imperial Staff Head -->
+					<item id="6693" min="3" max="9" chance="26.2484" /> <!-- Dragon Hunter Axe Blade -->
+					<item id="6697" min="3" max="9" chance="22.4987" /> <!-- Arcana Mace Head -->
+				</group>
+				<group chance="14.4514">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="92.285" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -2467,17 +2598,21 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="3936" min="1" max="1" chance="15" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6696" min="2" max="6" chance="10" /> <!-- Heaven's Divider Edge -->
-				<item id="6711" min="18" max="54" chance="4" /> <!-- Sealed Major Arcana Robe Part -->
-				<item id="6688" min="14" max="42" chance="2" /> <!-- Forgotten Blade Edge -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6684" min="1" max="1" chance="1.5" /> <!-- Sealed Major Arcana Robe -->
-				<item id="6364" min="1" max="1" chance="0.75187969924812" /> <!-- Forgotten Blade -->
-				<item id="6372" min="1" max="1" chance="0.75187969924812" /> <!-- Heaven's Divider -->
+				<group chance="16.6918">
+					<item id="6684" min="1" max="1" chance="4.838" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6711" min="18" max="54" chance="22.398" /> <!-- Sealed Major Arcana Robe Part -->
+					<item id="6364" min="1" max="1" chance="1.7624" /> <!-- Forgotten Blade -->
+					<item id="6372" min="1" max="1" chance="1.7624" /> <!-- Heaven's Divider -->
+					<item id="6688" min="14" max="42" chance="10.4908" /> <!-- Forgotten Blade Edge -->
+					<item id="6696" min="2" max="6" chance="58.7484" /> <!-- Heaven's Divider Edge -->
+				</group>
+				<group chance="14.4514">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="90.005" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -2498,7 +2633,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2547.24732949877" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -2529,21 +2664,28 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="11.4466">
+					<item id="6680" min="1" max="1" chance="10.5824" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="15" max="45" chance="58.791" /> <!-- Sealed Draconic Leather Armor Part -->
+					<item id="6367" min="1" max="1" chance="3.8551" /> <!-- Angel Slayer -->
+					<item id="6691" min="12" max="36" chance="26.7715" /> <!-- Angel Slayer Blade -->
+				</group>
+				<group chance="7.9041">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="27.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6707" min="15" max="45" chance="6.7" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="6691" min="12" max="36" chance="3.3" /> <!-- Angel Slayer Blade -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6680" min="1" max="1" chance="1.5" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="6367" min="1" max="1" chance="0.75187969924812" /> <!-- Angel Slayer -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25644" level="81" type="RaidBoss" name="Awakened Ancient Severer" title="Raid Boss">
 		<parameters>
@@ -2557,7 +2699,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2547.24732949877" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -2588,26 +2730,33 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="14.8798">
+					<item id="6676" min="1" max="1" chance="15.8758" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="15.8758" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="15.8758" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="15.8758" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="15.8758" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="15.8758" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6365" min="1" max="1" chance="1.1862" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="1.1862" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="1.1862" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="1.1866" /> <!-- Arcana Mace -->
+				</group>
+				<group chance="14.4514">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="51.6" />
 			<height normal="57" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="3936" min="1" max="1" chance="15" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6681" min="1" max="1" chance="2.5" /> <!-- Sealed Draconic Leather Gloves -->
-				<item id="6685" min="1" max="1" chance="2.5" /> <!-- Sealed Major Arcana Gloves -->
-				<item id="6676" min="1" max="1" chance="2.5" /> <!-- Sealed Imperial Crusader Gauntlets -->
-				<item id="6682" min="1" max="1" chance="2.5" /> <!-- Sealed Draconic Leather Boots -->
-				<item id="6677" min="1" max="1" chance="2.5" /> <!-- Sealed Imperial Crusader Boots -->
-				<item id="6686" min="1" max="1" chance="2.5" /> <!-- Sealed Major Arcana Boots -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="0.75187969924812" /> <!-- Dragon Hunter Axe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25645" level="81" type="RaidBoss" name="Awakened Ancient Soul Extractor" title="Raid Boss">
 		<parameters>
@@ -2622,7 +2771,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2547.24732949877" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -2653,22 +2802,29 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="16.6918">
+					<item id="6684" min="1" max="1" chance="4.838" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6711" min="18" max="54" chance="22.398" /> <!-- Sealed Major Arcana Robe Part -->
+					<item id="6364" min="1" max="1" chance="1.7624" /> <!-- Forgotten Blade -->
+					<item id="6372" min="1" max="1" chance="1.7624" /> <!-- Heaven's Divider -->
+					<item id="6688" min="14" max="42" chance="10.4908" /> <!-- Forgotten Blade Edge -->
+					<item id="6696" min="2" max="6" chance="58.7484" /> <!-- Heaven's Divider Edge -->
+				</group>
+				<group chance="14.4514">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="27.6" />
 			<height normal="37.2" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="3936" min="1" max="1" chance="15" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6696" min="2" max="6" chance="10" /> <!-- Heaven's Divider Edge -->
-				<item id="6711" min="18" max="54" chance="4" /> <!-- Sealed Major Arcana Robe Part -->
-				<item id="6688" min="14" max="42" chance="2" /> <!-- Forgotten Blade Edge -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6684" min="1" max="1" chance="1.5" /> <!-- Sealed Major Arcana Robe -->
-				<item id="6364" min="1" max="1" chance="0.75187969924812" /> <!-- Forgotten Blade -->
-				<item id="6372" min="1" max="1" chance="0.75187969924812" /> <!-- Heaven's Divider -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25646" level="81" type="RaidBoss" name="Awakened Ancient Soul Devourer" title="Raid Boss">
 		<parameters>
@@ -2681,7 +2837,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2547.24732949877" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -2713,21 +2869,28 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="11.4466">
+					<item id="6684" min="1" max="1" chance="10.5824" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6711" min="15" max="45" chance="58.791" /> <!-- Sealed Major Arcana Robe Part -->
+					<item id="6367" min="1" max="1" chance="3.8551" /> <!-- Angel Slayer -->
+					<item id="6691" min="12" max="36" chance="26.7715" /> <!-- Angel Slayer Blade -->
+				</group>
+				<group chance="7.9041">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="70" />
 			<height normal="44.2" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6711" min="15" max="45" chance="6.7" /> <!-- Sealed Major Arcana Robe Part -->
-				<item id="6691" min="12" max="36" chance="3.3" /> <!-- Angel Slayer Blade -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6684" min="1" max="1" chance="1.5" /> <!-- Sealed Major Arcana Robe -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="6367" min="1" max="1" chance="0.75187969924812" /> <!-- Angel Slayer -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25647" level="81" type="RaidBoss" name="Awakened Ancient Fighter" title="Raid Boss">
 		<parameters>
@@ -2744,7 +2907,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2547.24732949877" magical="823.32918080921" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -2776,20 +2939,27 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="19.1937">
+					<item id="6724" min="1" max="1" chance="30.0634" /> <!-- Sealed Tateossian Earring -->
+					<item id="6725" min="1" max="1" chance="45.0951" /> <!-- Sealed Tateossian Ring -->
+					<item id="6726" min="1" max="1" chance="22.5424" /> <!-- Sealed Tateossian Necklace -->
+					<item id="6371" min="1" max="1" chance="2.2991" /> <!-- Demon Splinter -->
+				</group>
+				<group chance="1.2387">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="34.32" />
 			<height normal="62.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6725" min="1" max="1" chance="9" /> <!-- Sealed Tateossian Ring -->
-				<item id="6724" min="1" max="1" chance="6" /> <!-- Sealed Tateossian Earring -->
-				<item id="6726" min="1" max="1" chance="4" /> <!-- Sealed Tateossian Necklace -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="6371" min="1" max="1" chance="0.75187969924812" /> <!-- Demon Splinter -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25648" level="81" type="RaidBoss" name="Awakened Ancient Fighter" title="Raid Boss">
 		<parameters>
@@ -2806,7 +2976,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2577.78996334884" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -2838,20 +3008,27 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="11.4466">
+					<item id="6680" min="1" max="1" chance="10.5824" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="15" max="45" chance="58.791" /> <!-- Sealed Draconic Leather Armor Part -->
+					<item id="6371" min="1" max="1" chance="3.8551" /> <!-- Demon Splinter -->
+					<item id="6695" min="12" max="36" chance="26.7715" /> <!-- Demon Splinter Blade -->
+				</group>
+				<group chance="14.4514">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="34.32" />
 			<height normal="62.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="3936" min="1" max="1" chance="15" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6707" min="15" max="45" chance="6.7" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="6695" min="12" max="36" chance="3.3" /> <!-- Demon Splinter Blade -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6680" min="1" max="1" chance="1.5" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="6371" min="1" max="1" chance="0.75187969924812" /> <!-- Demon Splinter -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25649" level="81" type="RaidBoss" name="Awakened Ancient Executor" title="Raid Boss">
 		<parameters>
@@ -2867,7 +3044,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2577.78996334884" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -2900,21 +3077,25 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="6694" min="1" max="3" chance="30" /> <!-- Saint Spear Blade -->
-				<item id="6705" min="6" max="18" chance="30" /> <!-- Sealed Imperial Crusader Shield Part -->
-				<item id="6706" min="10" max="30" chance="15" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
-				<item id="3936" min="1" max="1" chance="15" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6710" min="16" max="48" chance="10" /> <!-- Sealed Draconic Leather Helmet Pattern -->
-				<item id="6714" min="22" max="66" chance="7.5" /> <!-- Sealed Major Arcana Circlet Pattern -->
-				<item id="6687" min="1" max="1" chance="2" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="2" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6679" min="1" max="1" chance="2" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6678" min="1" max="1" chance="2" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6370" min="1" max="1" chance="0.75187969924812" /> <!-- Saint Spear -->
+				<group chance="94.3441">
+					<item id="6678" min="1" max="1" chance="2.3845" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="1.6691" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="1.6691" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="1.6691" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="6705" min="6" max="18" chance="33.1177" /> <!-- Sealed Imperial Crusader Shield Part -->
+					<item id="6706" min="10" max="30" chance="13.2467" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+					<item id="6710" min="16" max="48" chance="8.6931" /> <!-- Sealed Draconic Leather Helmet Pattern -->
+					<item id="6714" min="22" max="66" chance="6.1818" /> <!-- Sealed Major Arcana Circlet Pattern -->
+					<item id="6370" min="1" max="1" chance="0.1871" /> <!-- Saint Spear -->
+					<item id="6694" min="1" max="1" chance="31.1818" /> <!-- Saint Spear Blade -->
+				</group>
+				<group chance="14.4514">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="91.45" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -2935,7 +3116,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2547.24732949877" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -2966,21 +3147,26 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="13.3736">
+					<item id="6724" min="1" max="1" chance="28.1237" /> <!-- Sealed Tateossian Earring -->
+					<item id="6725" min="1" max="1" chance="42.1855" /> <!-- Sealed Tateossian Ring -->
+					<item id="6726" min="1" max="1" chance="21.0879" /> <!-- Sealed Tateossian Necklace -->
+					<item id="6365" min="1" max="1" chance="2.1507" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="2.1507" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="2.1507" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="2.1508" /> <!-- Arcana Mace -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="40.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6725" min="1" max="1" chance="6" /> <!-- Sealed Tateossian Ring -->
-				<item id="6724" min="1" max="1" chance="4" /> <!-- Sealed Tateossian Earring -->
-				<item id="6726" min="1" max="1" chance="3" /> <!-- Sealed Tateossian Necklace -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="0.75187969924812" /> <!-- Dragon Hunter Axe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25651" level="81" type="RaidBoss" name="Awakened Ancient Prophet" title="Raid Boss">
 		<parameters>
@@ -2995,7 +3181,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2547.24732949877" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -3027,26 +3213,33 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="18.6796">
+					<item id="6684" min="1" max="1" chance="2.5939" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6711" min="24" max="72" chance="9.0066" /> <!-- Sealed Major Arcana Robe Part -->
+					<item id="6365" min="1" max="1" chance="0.9449" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="0.9449" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="0.9449" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="0.9449" /> <!-- Arcana Mace -->
+					<item id="6689" min="18" max="54" chance="4.3747" /> <!-- Basalt Battlehammer Head -->
+					<item id="6690" min="2" max="6" chance="31.4981" /> <!-- Imperial Staff Head -->
+					<item id="6693" min="3" max="9" chance="26.2484" /> <!-- Dragon Hunter Axe Blade -->
+					<item id="6697" min="3" max="9" chance="22.4987" /> <!-- Arcana Mace Head -->
+				</group>
+				<group chance="14.4514">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="31.68" />
 			<height normal="60.72" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="3936" min="1" max="1" chance="15" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6690" min="2" max="6" chance="6" /> <!-- Imperial Staff Head -->
-				<item id="6693" min="3" max="9" chance="5" /> <!-- Dragon Hunter Axe Blade -->
-				<item id="6697" min="3" max="9" chance="5" /> <!-- Arcana Mace Head -->
-				<item id="6711" min="24" max="72" chance="2.5" /> <!-- Sealed Major Arcana Robe Part -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6684" min="1" max="1" chance="1.5" /> <!-- Sealed Major Arcana Robe -->
-				<item id="6689" min="18" max="54" chance="1.5" /> <!-- Basalt Battlehammer Head -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="0.75187969924812" /> <!-- Dragon Hunter Axe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25652" level="81" type="RaidBoss" name="Awakened Ancient Prophet" title="Raid Boss">
 		<parameters>
@@ -3061,7 +3254,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="440657.286854263" hpRegen="188.168628266824" mp="1846.15384615385" mpRegen="3" />
 			<attack physical="2547.24732949877" magical="823.32918080921" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-18" />
+			<defence physical="1111.17647058824" magical="542.10495386966" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -3093,22 +3286,29 @@
 				<clan>ACEED</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="18.813">
+					<item id="6676" min="1" max="1" chance="8.9691" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="17.9381" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="17.9381" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="17.9381" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="17.9381" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="17.9381" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6367" min="1" max="1" chance="1.3404" /> <!-- Angel Slayer -->
+				</group>
+				<group chance="2.3594">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="31.68" />
 			<height normal="60.72" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6681" min="1" max="1" chance="3" /> <!-- Sealed Draconic Leather Gloves -->
-				<item id="6685" min="1" max="1" chance="3" /> <!-- Sealed Major Arcana Gloves -->
-				<item id="6676" min="1" max="1" chance="3" /> <!-- Sealed Imperial Crusader Gauntlets -->
-				<item id="6682" min="1" max="1" chance="3" /> <!-- Sealed Draconic Leather Boots -->
-				<item id="6677" min="1" max="1" chance="3" /> <!-- Sealed Imperial Crusader Boots -->
-				<item id="6686" min="1" max="1" chance="3" /> <!-- Sealed Major Arcana Boots -->
-				<item id="6578" min="1" max="1" chance="2.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6367" min="1" max="1" chance="0.75187969924812" /> <!-- Angel Slayer -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25653" level="95" type="RaidBoss" name="Kanadis Herald" title="Invading Forces">
 		<parameters>
@@ -3131,7 +3331,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1073425.45149097" hpRegen="8.5" mp="44116.3836163836" mpRegen="30" />
 			<attack physical="53847.665320996" magical="5069.94445647767" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="3400.31464530892" magical="1932.77832007809" evasion="-18" />
+			<defence physical="3400.31464530892" magical="1932.77832007809" evasion="0" />
 			<attribute>
 				<attack type="HOLY" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="300" />
@@ -3190,7 +3390,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1169343.13313734" hpRegen="8.5" mp="45600.3996003996" mpRegen="30" />
 			<attack physical="59253.0990183865" magical="5549.61994289209" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3537.06847764573" magical="2030.72253157143" evasion="-18" />
+			<defence physical="3537.06847764573" magical="2030.72253157143" evasion="0" />
 			<attribute>
 				<attack type="HOLY" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="300" />
@@ -3250,7 +3450,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1222866.02267955" hpRegen="8.5" mp="47100.3996003996" mpRegen="30" />
 			<attack physical="65163.9451738667" magical="6067.91848418731" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="2944.42889137738" magical="2510.08789642608" evasion="-18" />
+			<defence physical="2944.42889137738" magical="2510.08789642608" evasion="0" />
 			<attribute>
 				<attack type="HOLY" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="300" />
@@ -3287,7 +3487,9 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="36310" min="7" max="14" chance="100" /> <!-- Battleground Scroll: Remove Invincibility -->
+				<group chance="100">
+					<item id="36310" min="7" max="14" chance="100" /> <!-- Battleground Scroll: Remove Invincibility -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3479,7 +3681,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1073425.45149097" hpRegen="8.5" mp="44116.3836163836" mpRegen="30" />
 			<attack physical="53847.665320996" magical="5069.94445647767" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="3400.31464530892" magical="1932.77832007809" evasion="-18" />
+			<defence physical="3400.31464530892" magical="1932.77832007809" evasion="0" />
 			<attribute>
 				<attack type="HOLY" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="150" />
@@ -3538,7 +3740,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1169343.13313734" hpRegen="8.5" mp="45600.3996003996" mpRegen="30" />
 			<attack physical="59253.0990183865" magical="5549.61994289209" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3537.06847764573" magical="2030.72253157143" evasion="-18" />
+			<defence physical="3537.06847764573" magical="2030.72253157143" evasion="0" />
 			<attribute>
 				<attack type="HOLY" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="150" />
@@ -3598,7 +3800,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1222866.02267955" hpRegen="8.5" mp="47100.3996003996" mpRegen="30" />
 			<attack physical="65163.9451738667" magical="6067.91848418731" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="2944.42889137738" magical="2510.08789642608" evasion="-18" />
+			<defence physical="2944.42889137738" magical="2510.08789642608" evasion="0" />
 			<attribute>
 				<attack type="HOLY" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="300" />
@@ -3635,7 +3837,9 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="36310" min="7" max="14" chance="100" /> <!-- Battleground Scroll: Remove Invincibility -->
+				<group chance="100">
+					<item id="36310" min="7" max="14" chance="100" /> <!-- Battleground Scroll: Remove Invincibility -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3818,8 +4022,8 @@
 		<acquire exp="7534864" sp="1210" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="148936.161276774" hpRegen="53.2190190842186" mp="1743.25674325674" mpRegen="3" />
-			<attack physical="65163.9451738667" magical="6067.91848418731" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="3680.31914893617" magical="2133.50479307926" />
+			<attack physical="65163.9451738667" magical="6067.91848418731" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -3853,15 +4057,19 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="6725" min="1" max="1" chance="9" /> <!-- Sealed Tateossian Ring -->
-				<item id="6724" min="1" max="1" chance="7" /> <!-- Sealed Tateossian Earring -->
-				<item id="6726" min="1" max="1" chance="5" /> <!-- Sealed Tateossian Necklace -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6371" min="1" max="1" chance="1" /> <!-- Demon Splinter -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				<group chance="18.0565">
+					<item id="6724" min="1" max="1" chance="24.7439" /> <!-- Sealed Tateossian Earring -->
+					<item id="6725" min="1" max="1" chance="13.9184" /> <!-- Sealed Tateossian Ring -->
+					<item id="6726" min="1" max="1" chance="55.6609" /> <!-- Sealed Tateossian Necklace -->
+					<item id="6371" min="1" max="1" chance="5.6768" /> <!-- Demon Splinter -->
+				</group>
+				<group chance="2.8773">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="92.19" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -3882,8 +4090,8 @@
 		<acquire exp="7534864" sp="1210" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="148936.161276774" hpRegen="53.2190190842186" mp="1743.25674325674" mpRegen="3" />
-			<attack physical="65945.4725818091" magical="6067.91848418731" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
-			<defence physical="3680.31914893617" magical="2133.50479307926" />
+			<attack physical="65945.4725818091" magical="6067.91848418731" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -3917,20 +4125,24 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="6578" min="1" max="1" chance="7.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6676" min="1" max="1" chance="2.50001" /> <!-- Sealed Imperial Crusader Gauntlets -->
-				<item id="6681" min="1" max="1" chance="2.5" /> <!-- Sealed Draconic Leather Gloves -->
-				<item id="6685" min="1" max="1" chance="2.5" /> <!-- Sealed Major Arcana Gloves -->
-				<item id="6682" min="1" max="1" chance="2.5" /> <!-- Sealed Draconic Leather Boots -->
-				<item id="6677" min="1" max="1" chance="2.5" /> <!-- Sealed Imperial Crusader Boots -->
-				<item id="6686" min="1" max="1" chance="2.5" /> <!-- Sealed Major Arcana Boots -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="21959" min="1" max="1" chance="0.3003003003003" /> <!-- Blood Brother -->
+				<group chance="19.4806">
+					<item id="6676" min="1" max="1" chance="14.084" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="9.3893" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="7.042" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="5.6336" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="28.168" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="28.168" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6365" min="1" max="1" chance="2.1047" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="2.1047" /> <!-- Imperial Staff -->
+					<item id="21959" min="1" max="1" chance="1.2008" /> <!-- Blood Brother -->
+					<item id="6579" min="1" max="1" chance="2.1049" /> <!-- Arcana Mace -->
+				</group>
+				<group chance="5.4806">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="90.745" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -3940,6 +4152,8 @@
 	</npc>
 	<npc id="25667" level="84" type="RaidBoss" name="Cannibalistic Stakato Captain" title="Shadow of Violence">
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" />
 			<skill name="Skill02_ID" id="5352" level="1" />
 			<skill name="summon_display_skill" id="4161" level="1" />
@@ -3956,8 +4170,8 @@
 		<acquire exp="4292367" sp="1030" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="436294.414111718" hpRegen="18.630557254141" mp="1812.18781218781" mpRegen="3" />
-			<attack physical="5534.78894847084" magical="1576.35401891693" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="536.994219653179" magical="523.753702944454" />
+			<attack physical="5534.78894847084" magical="1576.35401891693" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="536.994219653179" magical="523.753702944454" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -3997,6 +4211,8 @@
 	</npc>
 	<npc id="25668" level="82" type="RaidBoss" name="Cannibalistic Stakato Captain" title="Shadow of Violence">
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" />
 			<skill name="Skill02_ID" id="5352" level="1" />
 			<skill name="summon_display_skill" id="4161" level="1" />
@@ -4014,7 +4230,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="436294.414111718" hpRegen="18.630557254141" mp="1812.18781218781" mpRegen="3" />
 			<attack physical="4199.76262211266" magical="909.808340148853" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1086.54970760234" magical="529.879477247898" />
+			<defence physical="1086.54970760234" magical="529.879477247898" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -4053,6 +4269,8 @@
 	</npc>
 	<npc id="25669" level="82" type="RaidBoss" name="Cannibalistic Stakato Captain" title="Shadow of Violence">
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" />
 			<skill name="Skill02_ID" id="5352" level="1" />
 			<skill name="summon_display_skill" id="4161" level="1" />
@@ -4070,7 +4288,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="373966.400671987" hpRegen="18.630557254141" mp="1812.18781218781" mpRegen="3" />
 			<attack physical="4199.76262211266" magical="909.808340148853" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1086.54970760234" magical="529.879477247898" />
+			<defence physical="1086.54970760234" magical="529.879477247898" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -4109,6 +4327,8 @@
 	</npc>
 	<npc id="25670" level="82" type="RaidBoss" name="Cannibalistic Stakato Captain" title="Shadow of Violence">
 		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="5350" level="1" />
 			<skill name="Skill02_ID" id="5352" level="1" />
 			<skill name="summon_display_skill" id="4161" level="1" />
@@ -4126,7 +4346,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="373966.400671987" hpRegen="18.630557254141" mp="1812.18781218781" mpRegen="3" />
 			<attack physical="4199.76262211266" magical="909.808340148853" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1086.54970760234" magical="529.879477247898" />
+			<defence physical="1086.54970760234" magical="529.879477247898" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -4166,8 +4386,8 @@
 	<npc id="25671" level="84" type="RaidBoss" name="Queen Shyeed" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25673" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25672" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="25673" count="1" respawnTime="360" weightPoint="1" /> <!-- Spiked Stakato -->
+				<npc id="25672" count="3" respawnTime="360" weightPoint="1" /> <!-- Spiked Stakato -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="9" />
@@ -4178,7 +4398,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="312521.209575808" hpRegen="96.0880871925918" mp="1812.18781218781" mpRegen="3" />
 			<attack physical="2075.60522653545" magical="221.68871108008" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1288.43930635838" magical="455.438002560395" />
+			<defence physical="1288.43930635838" magical="455.438002560395" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -4206,20 +4426,24 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="9531" min="14" max="14" chance="12.5" /> <!-- Sealed Dynasty Gaiters Piece -->
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="9530" min="10" max="30" chance="7.5" /> <!-- Sealed Dynasty Breastplate Piece -->
-				<item id="9541" min="16" max="48" chance="5" /> <!-- Sealed Dynasty Stockings Piece -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9540" min="22" max="66" chance="2.5" /> <!-- Sealed Dynasty Tunic Piece -->
-				<item id="9514" min="1" max="1" chance="1" /> <!-- Sealed Dynasty Breastplate -->
-				<item id="9524" min="1" max="1" chance="1" /> <!-- Sealed Dynasty Tunic -->
-				<item id="9515" min="1" max="1" chance="1" /> <!-- Sealed Dynasty Gaiters -->
-				<item id="9525" min="1" max="1" chance="1" /> <!-- Sealed Dynasty Stockings -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				<group chance="28.3901">
+					<item id="9524" min="1" max="1" chance="2.5575" /> <!-- Sealed Dynasty Tunic -->
+					<item id="9525" min="1" max="1" chance="4.092" /> <!-- Sealed Dynasty Stockings -->
+					<item id="9540" min="22" max="66" chance="6.9766" /> <!-- Sealed Dynasty Tunic Piece -->
+					<item id="9541" min="16" max="48" chance="14.4213" /> <!-- Sealed Dynasty Stockings Piece -->
+					<item id="9514" min="1" max="1" chance="1.918" /> <!-- Sealed Dynasty Breastplate -->
+					<item id="9515" min="1" max="1" chance="3.069" /> <!-- Sealed Dynasty Gaiters -->
+					<item id="9530" min="10" max="30" chance="24.3404" /> <!-- Sealed Dynasty Breastplate Piece -->
+					<item id="9531" min="6" max="18" chance="42.6252" /> <!-- Sealed Dynasty Gaiters Piece -->
+				</group>
+				<group chance="11.1307">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="87.3" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -4321,8 +4545,8 @@
 	<npc id="25674" level="83" type="RaidBoss" name="Gwindorr" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25675" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25676" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25675" count="3" respawnTime="360" weightPoint="1" /> <!-- Gwindorr's Escort -->
+				<npc id="25676" count="2" respawnTime="360" weightPoint="1" /> <!-- Gwindorr's Follower -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="PhysicalSpecial_b" id="4743" level="9" />
@@ -4334,7 +4558,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="309427.131457371" hpRegen="237.841799981663" mp="1777.22277722278" mpRegen="3" />
 			<attack physical="4110.13548374768" magical="877.10839259458" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1061.62790697674" magical="518.086564598193" />
+			<defence physical="1061.62790697674" magical="518.086564598193" evasion="7" />
 			<attribute>
 				<attack type="WIND" value="200" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -4361,16 +4585,20 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="3936" min="1" max="1" chance="15" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="9531" min="24" max="72" chance="5" /> <!-- Sealed Dynasty Gaiters Piece -->
-				<item id="9530" min="52" max="156" chance="2.5" /> <!-- Sealed Dynasty Breastplate Piece -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="9514" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Breastplate -->
-				<item id="9515" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Gaiters -->
-				<item id="10223" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Spitter -->
+				<group chance="8.7952">
+					<item id="10223" min="1" max="1" chance="2.158" /> <!-- Icarus Spitter -->
+					<item id="9514" min="1" max="1" chance="9.1493" /> <!-- Sealed Dynasty Breastplate -->
+					<item id="9515" min="1" max="1" chance="14.6395" /> <!-- Sealed Dynasty Gaiters -->
+					<item id="9530" min="52" max="156" chance="23.2214" /> <!-- Sealed Dynasty Breastplate Piece -->
+					<item id="9531" min="24" max="72" chance="50.8318" /> <!-- Sealed Dynasty Gaiters Piece -->
+				</group>
+				<group chance="18.7956">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="86.71" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -4414,7 +4642,7 @@
 			<skill id="4196" level="1" /> <!-- Decrease Speed -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="300" />
+		<ai type="ARCHER" clanHelpRange="300" aggroRange="300" />
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />
@@ -4465,8 +4693,8 @@
 	<npc id="25677" level="84" type="RaidBoss" name="Water Spirit Lian" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25678" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25679" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25678" count="3" respawnTime="360" weightPoint="1" /> <!-- Gildor's Spirit -->
+				<npc id="25679" count="1" respawnTime="360" weightPoint="1" /> <!-- Gildor's Guardian -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeHold_a" id="4197" level="9" />
@@ -4477,7 +4705,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="312521.209575808" hpRegen="240.220217981479" mp="1812.18781218781" mpRegen="3" />
 			<attack physical="4151.2104530709" magical="886.754844320321" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1073.98843930636" magical="523.753702944454" />
+			<defence physical="1073.98843930636" magical="523.753702944454" evasion="7" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -4504,20 +4732,24 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="10114" min="18" max="35" chance="5" /> <!-- Sealed Dynasty Sigil Piece -->
-				<item id="13885" min="1" max="1" chance="3" /> <!-- Sealed Arcana Sigil -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9545" min="40" max="120" chance="2.5" /> <!-- Sealed Dynasty Shield Fragment -->
-				<item id="9516" min="1" max="1" chance="2" /> <!-- Sealed Dynasty Helmet -->
-				<item id="9529" min="1" max="1" chance="2" /> <!-- Sealed Dynasty Shield -->
-				<item id="9532" min="81" max="243" chance="1.5" /> <!-- Sealed Dynasty Helmet Piece -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="10220" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Hammer -->
-				<item id="10222" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Hall -->
+				<group chance="14.934">
+					<item id="10220" min="1" max="1" chance="0.8063" /> <!-- Icarus Hammer -->
+					<item id="10222" min="1" max="1" chance="0.8063" /> <!-- Icarus Hall -->
+					<item id="9516" min="1" max="1" chance="9.1157" /> <!-- Sealed Dynasty Helmet -->
+					<item id="9529" min="1" max="1" chance="13.023" /> <!-- Sealed Dynasty Shield -->
+					<item id="13885" min="1" max="1" chance="24.8582" /> <!-- Sealed Arcana Sigil -->
+					<item id="9532" min="81" max="243" chance="6.9417" /> <!-- Sealed Dynasty Helmet Piece -->
+					<item id="9545" min="40" max="120" chance="16.7554" /> <!-- Sealed Dynasty Shield Fragment -->
+					<item id="10114" min="14" max="42" chance="27.6934" /> <!-- Sealed Dynasty Sigil Piece -->
+				</group>
+				<group chance="10.435">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="91.625" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -4630,7 +4862,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="855234.355312894" hpRegen="328.667996016813" mp="1743.25674325674" mpRegen="3" />
 			<attack physical="7521.85173973004" magical="2974.906047319" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1259.64912280702" magical="445.270468153763" />
+			<defence physical="1259.64912280702" magical="445.270468153763" evasion="7" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -4662,18 +4894,22 @@
 		<dropLists>
 			<drop>
 				<item id="14851" min="1" max="1" chance="100" /> <!-- Cave Exploration Text 1 Sheet -->
-				<item id="13885" min="1" max="1" chance="8" /> <!-- Sealed Arcana Sigil -->
-				<item id="9516" min="1" max="1" chance="4" /> <!-- Sealed Dynasty Helmet -->
-				<item id="9529" min="1" max="1" chance="4" /> <!-- Sealed Dynasty Shield -->
-				<item id="959" min="1" max="1" chance="3" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="9449" min="1" max="1" chance="0.75187969924812" /> <!-- Dynasty Mace -->
-				<item id="9448" min="1" max="1" chance="0.75187969924812" /> <!-- Dynasty Cudgel -->
-				<item id="10253" min="1" max="1" chance="0.75187969924812" /> <!-- Dynasty Crusher -->
-				<item id="10252" min="1" max="1" chance="0.75187969924812" /> <!-- Dynasty Staff -->
+				<group chance="17.0629">
+					<item id="9448" min="1" max="1" chance="2.1629" /> <!-- Dynasty Cudgel -->
+					<item id="9449" min="1" max="1" chance="2.1629" /> <!-- Dynasty Mace -->
+					<item id="10252" min="1" max="1" chance="2.1629" /> <!-- Dynasty Staff -->
+					<item id="10253" min="1" max="1" chance="2.1629" /> <!-- Dynasty Crusher -->
+					<item id="9516" min="1" max="1" chance="17.7182" /> <!-- Sealed Dynasty Helmet -->
+					<item id="9529" min="1" max="1" chance="25.3129" /> <!-- Sealed Dynasty Shield -->
+					<item id="13885" min="1" max="1" chance="48.3173" /> <!-- Sealed Arcana Sigil -->
+				</group>
+				<group chance="3.1776">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="87.89" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -4684,9 +4920,9 @@
 	<npc id="25681" level="82" type="RaidBoss" name="Gorgolos" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25683" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25682" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25682" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="25683" count="1" respawnTime="360" weightPoint="1" /> <!-- Cursed Soul -->
+				<npc id="25682" count="1" respawnTime="360" weightPoint="1" /> <!-- Cursed Life -->
+				<npc id="25682" count="3" respawnTime="360" weightPoint="1" /> <!-- Cursed Life -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="DDMagic_a" id="4196" level="8" />
@@ -4699,7 +4935,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="306363.292734145" hpRegen="94.1947722699655" mp="1743.25674325674" mpRegen="3" />
 			<attack physical="4069.30088848525" magical="1543.43419450295" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="525.146198830409" magical="512.061038376828" />
+			<defence physical="525.146198830409" magical="512.061038376828" evasion="7" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -4730,19 +4966,21 @@
 		<dropLists>
 			<drop>
 				<item id="14852" min="1" max="1" chance="100" /> <!-- Cave Exploration Text 2 Sheet -->
-				<item id="9530" min="13" max="20" chance="30" /> <!-- Sealed Dynasty Breastplate Piece -->
-				<item id="9531" min="48" max="97" chance="20" /> <!-- Sealed Dynasty Gaiters Piece -->
-				<item id="9618" min="4" max="12" chance="20" /> <!-- Dynasty Phantom Piece -->
-				<item id="9617" min="3" max="9" chance="15" /> <!-- Dynasty Blade Piece -->
-				<item id="9616" min="3" max="9" chance="15" /> <!-- Dynasty Sword Piece -->
-				<item id="9514" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Breastplate -->
-				<item id="9515" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Gaiters -->
-				<item id="9443" min="1" max="1" chance="0.75187969924812" /> <!-- Dynasty Blade -->
-				<item id="9442" min="1" max="1" chance="0.75187969924812" /> <!-- Dynasty Sword -->
-				<item id="9444" min="1" max="1" chance="0.75187969924812" /> <!-- Dynasty Phantom -->
+				<group chance="332.4166">
+					<item id="9442" min="1" max="1" chance="0.0472" /> <!-- Dynasty Sword -->
+					<item id="9443" min="1" max="1" chance="0.0472" /> <!-- Dynasty Blade -->
+					<item id="9444" min="1" max="1" chance="0.0472" /> <!-- Dynasty Phantom -->
+					<item id="9616" min="3" max="9" chance="7.3795" /> <!-- Dynasty Sword Piece -->
+					<item id="9617" min="3" max="9" chance="7.3795" /> <!-- Dynasty Blade Piece -->
+					<item id="9618" min="4" max="12" chance="7.3795" /> <!-- Dynasty Phantom Piece -->
+					<item id="9514" min="1" max="1" chance="0.1451" /> <!-- Sealed Dynasty Breastplate -->
+					<item id="9515" min="1" max="1" chance="0.2321" /> <!-- Sealed Dynasty Gaiters -->
+					<item id="9530" min="7" max="21" chance="38.6581" /> <!-- Sealed Dynasty Breastplate Piece -->
+					<item id="9531" min="36" max="108" chance="38.6846" /> <!-- Sealed Dynasty Gaiters Piece -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="92.325" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -4839,9 +5077,9 @@
 	<npc id="25684" level="83" type="RaidBoss" name="Last Titan Utenus" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25685" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25686" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25685" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="25685" count="1" respawnTime="360" weightPoint="1" /> <!-- Utenus' Wizard -->
+				<npc id="25686" count="1" respawnTime="360" weightPoint="1" /> <!-- Utenus' Escort -->
+				<npc id="25685" count="3" respawnTime="360" weightPoint="1" /> <!-- Utenus' Wizard -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="8" />
@@ -4853,7 +5091,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="309427.131457371" hpRegen="95.1367199926651" mp="1777.22277722278" mpRegen="3" />
 			<attack physical="4110.13548374768" magical="877.10839259458" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1274.41860465116" magical="450.510056172341" />
+			<defence physical="1274.41860465116" magical="450.510056172341" evasion="7" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -4885,20 +5123,24 @@
 		<dropLists>
 			<drop>
 				<item id="14853" min="1" max="1" chance="100" /> <!-- Cave Exploration Text 3 Sheet -->
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="9535" min="7" max="21" chance="6" /> <!-- Sealed Dynasty Leather Armor Fragment -->
-				<item id="10402" min="4" max="7" chance="4" /> <!-- Icarus Hammer Piece -->
-				<item id="10404" min="3" max="9" chance="3" /> <!-- Icarus Hall Piece -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9536" min="32" max="96" chance="2" /> <!-- Sealed Dynasty Leather Leggings Piece -->
-				<item id="9520" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Leather Leggings -->
-				<item id="9519" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Leather Armor -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="10220" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Hammer -->
-				<item id="10222" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Hall -->
+				<group chance="16.4758">
+					<item id="9519" min="1" max="1" chance="4.3415" /> <!-- Sealed Dynasty Leather Armor -->
+					<item id="9520" min="1" max="1" chance="6.9465" /> <!-- Sealed Dynasty Leather Leggings -->
+					<item id="9535" min="7" max="21" chance="35.5301" /> <!-- Sealed Dynasty Leather Armor Fragment -->
+					<item id="9536" min="32" max="96" chance="12.2407" /> <!-- Sealed Dynasty Leather Leggings Piece -->
+					<item id="10220" min="1" max="1" chance="0.768" /> <!-- Icarus Hammer -->
+					<item id="10222" min="1" max="1" chance="0.768" /> <!-- Icarus Hall -->
+					<item id="10402" min="3" max="9" chance="21.2181" /> <!-- Icarus Hammer Piece -->
+					<item id="10404" min="3" max="9" chance="18.1871" /> <!-- Icarus Hall Piece -->
+				</group>
+				<group chance="10.9655">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="91.79" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -5005,8 +5247,8 @@
 	<npc id="25687" level="83" type="RaidBoss" name="Hekaton Prime" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25688" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25689" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25688" count="1" respawnTime="360" weightPoint="1" /> <!-- Hekaton Cottus -->
+				<npc id="25689" count="2" respawnTime="360" weightPoint="1" /> <!-- Hekaton Chires -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="DDMagic_a" id="4195" level="8" />
@@ -5019,7 +5261,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="431893.322133557" hpRegen="132.781870390792" mp="1777.22277722278" mpRegen="3" />
 			<attack physical="3798.65662800252" magical="3005.30644957965" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1061.62790697674" magical="518.086564598193" />
+			<defence physical="1061.62790697674" magical="518.086564598193" evasion="7" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -5048,17 +5290,21 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="3936" min="1" max="1" chance="60" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="9536" min="28" max="84" chance="6" /> <!-- Sealed Dynasty Leather Leggings Piece -->
-				<item id="6578" min="1" max="1" chance="3" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="9520" min="1" max="1" chance="3" /> <!-- Sealed Dynasty Leather Leggings -->
-				<item id="9519" min="1" max="1" chance="3" /> <!-- Sealed Dynasty Leather Armor -->
-				<item id="9535" min="60" max="180" chance="2" /> <!-- Sealed Dynasty Leather Armor Fragment -->
-				<item id="10403" min="27" max="81" chance="1.5" /> <!-- Icarus Hand Piece -->
-				<item id="10221" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Hand -->
+				<group chance="13.3723">
+					<item id="9519" min="1" max="1" chance="13.2184" /> <!-- Sealed Dynasty Leather Armor -->
+					<item id="9520" min="1" max="1" chance="21.1499" /> <!-- Sealed Dynasty Leather Leggings -->
+					<item id="9535" min="60" max="180" chance="13.5222" /> <!-- Sealed Dynasty Leather Armor Fragment -->
+					<item id="9536" min="28" max="84" chance="42.5932" /> <!-- Sealed Dynasty Leather Leggings Piece -->
+					<item id="10221" min="1" max="1" chance="2.3383" /> <!-- Icarus Hand -->
+					<item id="10403" min="27" max="81" chance="7.178" /> <!-- Icarus Hand Piece -->
+				</group>
+				<group chance="37.1572">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="90.48" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -5174,7 +5420,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="436294.414111718" hpRegen="186.30557254141" mp="18120.3796203796" mpRegen="30" />
 			<attack physical="2463.86968920682" magical="773.169759570391" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="1074.11764705882" magical="523.887876829053" />
+			<defence physical="1074.11764705882" magical="523.887876829053" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -5201,29 +5447,36 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="24.5037">
+					<item id="9452" min="1" max="1" chance="4.9137" /> <!-- Sealed Dynasty Earring -->
+					<item id="9453" min="1" max="1" chance="3.6853" /> <!-- Sealed Dynasty Necklace -->
+					<item id="9454" min="1" max="1" chance="7.3706" /> <!-- Sealed Dynasty Ring -->
+					<item id="9991" min="9" max="27" chance="9.6778" /> <!-- Sealed Dynasty Earring Gemstone -->
+					<item id="9992" min="2" max="6" chance="33.4235" /> <!-- Sealed Dynasty Necklace Gemstone -->
+					<item id="9993" min="5" max="15" chance="24.4811" /> <!-- Sealed Dynasty Ring Gemstone -->
+					<item id="9442" min="1" max="1" chance="0.2644" /> <!-- Dynasty Sword -->
+					<item id="9443" min="1" max="1" chance="0.2644" /> <!-- Dynasty Blade -->
+					<item id="9444" min="1" max="1" chance="0.2644" /> <!-- Dynasty Phantom -->
+					<item id="9616" min="3" max="9" chance="5.9014" /> <!-- Dynasty Sword Piece -->
+					<item id="9617" min="4" max="12" chance="5.1637" /> <!-- Dynasty Blade Piece -->
+					<item id="9618" min="4" max="12" chance="4.5897" /> <!-- Dynasty Phantom Piece -->
+				</group>
+				<group chance="6.1008">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="31.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9992" min="2" max="6" chance="7.5" /> <!-- Sealed Dynasty Necklace Gemstone -->
-				<item id="9993" min="5" max="15" chance="6" /> <!-- Sealed Dynasty Ring Gemstone -->
-				<item id="960" min="1" max="1" chance="5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="9991" min="9" max="27" chance="2.5" /> <!-- Sealed Dynasty Earring Gemstone -->
-				<item id="9616" min="3" max="9" chance="2" /> <!-- Dynasty Sword Piece -->
-				<item id="9454" min="1" max="1" chance="1.75" /> <!-- Sealed Dynasty Ring -->
-				<item id="9452" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Earring -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9617" min="4" max="12" chance="1.5" /> <!-- Dynasty Blade Piece -->
-				<item id="9618" min="4" max="12" chance="1.5" /> <!-- Dynasty Phantom Piece -->
-				<item id="9453" min="1" max="1" chance="1" /> <!-- Sealed Dynasty Necklace -->
-				<item id="6577" min="1" max="1" chance="0.3003003003003" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="9443" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Blade -->
-				<item id="9442" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Sword -->
-				<item id="9444" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Phantom -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25691" level="81" type="RaidBoss" name="Aenkinel" title="Invader of Dream">
 		<parameters>
@@ -5248,7 +5501,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="436294.414111718" hpRegen="186.30557254141" mp="18120.3796203796" mpRegen="30" />
 			<attack physical="2463.86968920682" magical="773.169759570391" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1074.11764705882" magical="523.887876829053" />
+			<defence physical="1074.11764705882" magical="523.887876829053" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -5277,24 +5530,28 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="9992" min="2" max="6" chance="8" /> <!-- Sealed Dynasty Necklace Gemstone -->
-				<item id="9993" min="5" max="15" chance="6" /> <!-- Sealed Dynasty Ring Gemstone -->
-				<item id="960" min="1" max="1" chance="5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="9991" min="9" max="27" chance="2.5" /> <!-- Sealed Dynasty Earring Gemstone -->
-				<item id="9454" min="1" max="1" chance="1.75" /> <!-- Sealed Dynasty Ring -->
-				<item id="9452" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Earring -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9616" min="3" max="9" chance="1.5" /> <!-- Dynasty Sword Piece -->
-				<item id="9453" min="1" max="1" chance="1.25" /> <!-- Sealed Dynasty Necklace -->
-				<item id="9617" min="4" max="12" chance="1.25" /> <!-- Dynasty Blade Piece -->
-				<item id="9618" min="4" max="12" chance="1.25" /> <!-- Dynasty Phantom Piece -->
-				<item id="6577" min="1" max="1" chance="0.3003003003003" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="9443" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Blade -->
-				<item id="9442" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Sword -->
-				<item id="9444" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Phantom -->
+				<group chance="24.5037">
+					<item id="9452" min="1" max="1" chance="4.9137" /> <!-- Sealed Dynasty Earring -->
+					<item id="9453" min="1" max="1" chance="3.6853" /> <!-- Sealed Dynasty Necklace -->
+					<item id="9454" min="1" max="1" chance="7.3706" /> <!-- Sealed Dynasty Ring -->
+					<item id="9991" min="9" max="27" chance="9.6778" /> <!-- Sealed Dynasty Earring Gemstone -->
+					<item id="9992" min="2" max="6" chance="33.4235" /> <!-- Sealed Dynasty Necklace Gemstone -->
+					<item id="9993" min="5" max="15" chance="24.4811" /> <!-- Sealed Dynasty Ring Gemstone -->
+					<item id="9442" min="1" max="1" chance="0.2644" /> <!-- Dynasty Sword -->
+					<item id="9443" min="1" max="1" chance="0.2644" /> <!-- Dynasty Blade -->
+					<item id="9444" min="1" max="1" chance="0.2644" /> <!-- Dynasty Phantom -->
+					<item id="9616" min="3" max="9" chance="5.9014" /> <!-- Dynasty Sword Piece -->
+					<item id="9617" min="4" max="12" chance="5.1637" /> <!-- Dynasty Blade Piece -->
+					<item id="9618" min="4" max="12" chance="4.5897" /> <!-- Dynasty Phantom Piece -->
+				</group>
+				<group chance="6.1008">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="90.645" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -5325,7 +5582,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="436294.414111718" hpRegen="186.30557254141" mp="18120.3796203796" mpRegen="30" />
 			<attack physical="2463.86968920682" magical="773.169759570391" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1074.11764705882" magical="523.887876829053" />
+			<defence physical="1074.11764705882" magical="523.887876829053" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -5354,24 +5611,28 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="9992" min="2" max="6" chance="8" /> <!-- Sealed Dynasty Necklace Gemstone -->
-				<item id="9993" min="5" max="15" chance="6" /> <!-- Sealed Dynasty Ring Gemstone -->
-				<item id="960" min="1" max="1" chance="5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="9991" min="9" max="27" chance="2.5" /> <!-- Sealed Dynasty Earring Gemstone -->
-				<item id="9454" min="1" max="1" chance="1.75" /> <!-- Sealed Dynasty Ring -->
-				<item id="9452" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Earring -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9616" min="3" max="9" chance="1.5" /> <!-- Dynasty Sword Piece -->
-				<item id="9453" min="1" max="1" chance="1.25" /> <!-- Sealed Dynasty Necklace -->
-				<item id="9617" min="4" max="12" chance="1.25" /> <!-- Dynasty Blade Piece -->
-				<item id="9618" min="4" max="12" chance="1.25" /> <!-- Dynasty Phantom Piece -->
-				<item id="6577" min="1" max="1" chance="0.3003003003003" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="9443" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Blade -->
-				<item id="9442" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Sword -->
-				<item id="9444" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Phantom -->
+				<group chance="24.5037">
+					<item id="9452" min="1" max="1" chance="4.9137" /> <!-- Sealed Dynasty Earring -->
+					<item id="9453" min="1" max="1" chance="3.6853" /> <!-- Sealed Dynasty Necklace -->
+					<item id="9454" min="1" max="1" chance="7.3706" /> <!-- Sealed Dynasty Ring -->
+					<item id="9991" min="9" max="27" chance="9.6778" /> <!-- Sealed Dynasty Earring Gemstone -->
+					<item id="9992" min="2" max="6" chance="33.4235" /> <!-- Sealed Dynasty Necklace Gemstone -->
+					<item id="9993" min="5" max="15" chance="24.4811" /> <!-- Sealed Dynasty Ring Gemstone -->
+					<item id="9442" min="1" max="1" chance="0.2644" /> <!-- Dynasty Sword -->
+					<item id="9443" min="1" max="1" chance="0.2644" /> <!-- Dynasty Blade -->
+					<item id="9444" min="1" max="1" chance="0.2644" /> <!-- Dynasty Phantom -->
+					<item id="9616" min="3" max="9" chance="5.9014" /> <!-- Dynasty Sword Piece -->
+					<item id="9617" min="4" max="12" chance="5.1637" /> <!-- Dynasty Blade Piece -->
+					<item id="9618" min="4" max="12" chance="4.5897" /> <!-- Dynasty Phantom Piece -->
+				</group>
+				<group chance="6.1008">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="90.24" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -5402,7 +5663,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="436294.414111718" hpRegen="186.30557254141" mp="18120.3796203796" mpRegen="30" />
 			<attack physical="2463.86968920682" magical="773.169759570391" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1074.11764705882" magical="523.887876829053" />
+			<defence physical="1074.11764705882" magical="523.887876829053" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -5431,24 +5692,28 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="9992" min="2" max="6" chance="8" /> <!-- Sealed Dynasty Necklace Gemstone -->
-				<item id="9993" min="5" max="15" chance="6" /> <!-- Sealed Dynasty Ring Gemstone -->
-				<item id="960" min="1" max="1" chance="5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="9991" min="9" max="27" chance="2.5" /> <!-- Sealed Dynasty Earring Gemstone -->
-				<item id="9454" min="1" max="1" chance="1.75" /> <!-- Sealed Dynasty Ring -->
-				<item id="9452" min="1" max="1" chance="1.5" /> <!-- Sealed Dynasty Earring -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9616" min="3" max="9" chance="1.5" /> <!-- Dynasty Sword Piece -->
-				<item id="9453" min="1" max="1" chance="1.25" /> <!-- Sealed Dynasty Necklace -->
-				<item id="9617" min="4" max="12" chance="1.25" /> <!-- Dynasty Blade Piece -->
-				<item id="9618" min="4" max="12" chance="1.25" /> <!-- Dynasty Phantom Piece -->
-				<item id="6577" min="1" max="1" chance="0.3003003003003" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="9443" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Blade -->
-				<item id="9442" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Sword -->
-				<item id="9444" min="1" max="1" chance="0.149925037481259" /> <!-- Dynasty Phantom -->
+				<group chance="24.5037">
+					<item id="9452" min="1" max="1" chance="4.9137" /> <!-- Sealed Dynasty Earring -->
+					<item id="9453" min="1" max="1" chance="3.6853" /> <!-- Sealed Dynasty Necklace -->
+					<item id="9454" min="1" max="1" chance="7.3706" /> <!-- Sealed Dynasty Ring -->
+					<item id="9991" min="9" max="27" chance="9.6778" /> <!-- Sealed Dynasty Earring Gemstone -->
+					<item id="9992" min="2" max="6" chance="33.4235" /> <!-- Sealed Dynasty Necklace Gemstone -->
+					<item id="9993" min="5" max="15" chance="24.4811" /> <!-- Sealed Dynasty Ring Gemstone -->
+					<item id="9442" min="1" max="1" chance="0.2644" /> <!-- Dynasty Sword -->
+					<item id="9443" min="1" max="1" chance="0.2644" /> <!-- Dynasty Blade -->
+					<item id="9444" min="1" max="1" chance="0.2644" /> <!-- Dynasty Phantom -->
+					<item id="9616" min="3" max="9" chance="5.9014" /> <!-- Dynasty Sword Piece -->
+					<item id="9617" min="4" max="12" chance="5.1637" /> <!-- Dynasty Blade Piece -->
+					<item id="9618" min="4" max="12" chance="4.5897" /> <!-- Dynasty Phantom Piece -->
+				</group>
+				<group chance="6.1008">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="88.02" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -5479,7 +5744,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="436294.414111718" hpRegen="186.30557254141" mp="18120.3796203796" mpRegen="30" />
 			<attack physical="2493.53656433039" magical="772.239675275685" random="10" critical="4" accuracy="5" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
-			<defence physical="1073.68421052632" magical="523.745260587366" />
+			<defence physical="1073.68421052632" magical="523.745260587366" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -5509,17 +5774,22 @@
 		<dropLists>
 			<drop>
 				<item id="15341" min="1" max="3" chance="100" /> <!-- Guiding Tea Leaves -->
-				<item id="9454" min="1" max="1" chance="8" /> <!-- Sealed Dynasty Ring -->
-				<item id="959" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9452" min="1" max="1" chance="6" /> <!-- Sealed Dynasty Earring -->
-				<item id="9453" min="1" max="1" chance="4" /> <!-- Sealed Dynasty Necklace -->
-				<item id="9442" min="1" max="1" chance="1" /> <!-- Dynasty Sword -->
-				<item id="9444" min="1" max="1" chance="1" /> <!-- Dynasty Phantom -->
-				<item id="21955" min="1" max="1" chance="0.75187969924812" /> <!-- Blades of Delusion -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				<item id="21955" min="1" max="1" chance="0.5" /> <!-- Blades of Delusion -->
+				<group chance="13.9082">
+					<item id="9452" min="1" max="1" chance="40.0531" /> <!-- Sealed Dynasty Earring -->
+					<item id="9453" min="1" max="1" chance="22.5298" /> <!-- Sealed Dynasty Necklace -->
+					<item id="9454" min="1" max="1" chance="18.0239" /> <!-- Sealed Dynasty Ring -->
+					<item id="9442" min="1" max="1" chance="6.4644" /> <!-- Dynasty Sword -->
+					<item id="21955" min="1" max="1" chance="6.4644" /> <!-- Blades of Delusion -->
+					<item id="9444" min="1" max="1" chance="6.4644" /> <!-- Dynasty Phantom -->
+				</group>
+				<group chance="6.6353">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="87.4" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -5550,7 +5820,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="449514.069718606" hpRegen="191.950817694987" mp="19170.3296703297" mpRegen="30" />
 			<attack physical="2538.69792581967" magical="804.709223313659" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="1108.09248554913" magical="540.788691077708" />
+			<defence physical="1108.09248554913" magical="540.788691077708" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -5579,18 +5849,22 @@
 		<ai aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="15341" min="3" max="3" chance="100" /> <!-- Guiding Tea Leaves -->
-				<item id="9454" min="1" max="1" chance="8" /> <!-- Sealed Dynasty Ring -->
-				<item id="959" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="9452" min="1" max="1" chance="6" /> <!-- Sealed Dynasty Earring -->
-				<item id="9453" min="1" max="1" chance="4" /> <!-- Sealed Dynasty Necklace -->
-				<item id="6577" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="10217" min="1" max="1" chance="1" /> <!-- Icarus Spirit -->
-				<item id="10215" min="1" max="1" chance="1" /> <!-- Icarus Sawsword -->
-				<item id="10218" min="1" max="1" chance="1" /> <!-- Icarus Heavy Arms -->
+				<item id="15341" min="2" max="3" chance="100" /> <!-- Guiding Tea Leaves -->
+				<group chance="15.4412">
+					<item id="9452" min="1" max="1" chance="42.3134" /> <!-- Sealed Dynasty Earring -->
+					<item id="9453" min="1" max="1" chance="23.8013" /> <!-- Sealed Dynasty Necklace -->
+					<item id="9454" min="1" max="1" chance="19.041" /> <!-- Sealed Dynasty Ring -->
+					<item id="10215" min="1" max="1" chance="4.9481" /> <!-- Icarus Sawsword -->
+					<item id="10217" min="1" max="1" chance="4.9481" /> <!-- Icarus Spirit -->
+					<item id="10218" min="1" max="1" chance="4.9481" /> <!-- Icarus Heavy Arms -->
+				</group>
+				<group chance="7.7823">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="86.18" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -5607,14 +5881,16 @@
 			<skill name="CurseOfTacrakhan" id="6650" level="1" />
 			<param name="Attack_DecayRatio" value="5387" />
 			<param name="Attack_BoostValue" value="135" />
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="20" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="386354696" sp="92725" raidPoints="30" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="763865.182696346" hpRegen="9.5" mp="18468.031968032" mpRegen="3.3" />
-			<attack physical="31718.4201469751" magical="1290.31227704767" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="17480.3370786517" magical="8527.42762855122" evasion="-18" />
+			<attack physical="31718.4201469751" magical="1290.31227704767" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="17480.3370786517" magical="8527.42762855122" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -5645,16 +5921,20 @@
 		<ai aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="17526" min="1" max="1" chance="10" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17315" min="1" max="1" chance="2.5" /> <!-- Immortal Circlet - Robe -->
-				<item id="17305" min="1" max="1" chance="2.5" /> <!-- Immortal Breastplate - Heavy Armor -->
-				<item id="17312" min="1" max="1" chance="2.5" /> <!-- Immortal Leather Leggings - Light Armor -->
-				<item id="17314" min="1" max="1" chance="2.5" /> <!-- Immortal Leather Boots - Light Armor -->
-				<item id="17307" min="1" max="1" chance="2.5" /> <!-- Immortal Gauntlets - Heavy Armor -->
-				<item id="17316" min="1" max="1" chance="2.5" /> <!-- Immortal Tunic - Robe -->
-				<item id="17295" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Stormer -->
-				<item id="17299" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Caster -->
-				<item id="17298" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Buster -->
+				<group chance="19.761">
+					<item id="17305" min="1" max="1" chance="14.3336" /> <!-- Immortal Breastplate - Heavy Armor -->
+					<item id="17312" min="1" max="1" chance="22.9337" /> <!-- Immortal Leather Leggings - Light Armor -->
+					<item id="17316" min="1" max="1" chance="14.3336" /> <!-- Immortal Tunic - Robe -->
+					<item id="17307" min="1" max="1" chance="5.7334" /> <!-- Immortal Gauntlets - Heavy Armor -->
+					<item id="17314" min="1" max="1" chance="19.1114" /> <!-- Immortal Leather Boots - Light Armor -->
+					<item id="17315" min="1" max="1" chance="9.5557" /> <!-- Immortal Circlet - Robe -->
+					<item id="17295" min="1" max="1" chance="4.6662" /> <!-- Requiem Stormer -->
+					<item id="17298" min="1" max="1" chance="4.6662" /> <!-- Requiem Buster -->
+					<item id="17299" min="1" max="1" chance="4.6662" /> <!-- Requiem Caster -->
+				</group>
+				<group chance="10.9593">
+					<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -5678,8 +5958,8 @@
 		<acquire raidPoints="30" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="6312935.32129357" hpRegen="9.5" mp="18468.031968032" mpRegen="3.3" />
-			<attack physical="8485.94287882787" magical="1290.31227704767" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1085.39325842697" magical="529.526653122159" evasion="-18" />
+			<attack physical="8485.94287882787" magical="1290.31227704767" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1085.39325842697" magical="529.526653122159" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -5706,16 +5986,20 @@
 		<ai aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="17526" min="1" max="1" chance="10" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17311" min="1" max="1" chance="2.5" /> <!-- Immortal Leather Armor - Light Armor -->
-				<item id="17306" min="1" max="1" chance="2.5" /> <!-- Immortal Gaiters - Heavy Armor -->
-				<item id="17320" min="1" max="1" chance="2.5" /> <!-- Immortal Sigil - Robe -->
-				<item id="17317" min="1" max="1" chance="2.5" /> <!-- Immortal Stockings - Robe -->
-				<item id="17309" min="1" max="1" chance="2.5" /> <!-- Immortal Shield - Heavy Armor -->
-				<item id="17294" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Fighter -->
-				<item id="17293" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Avenger -->
-				<item id="17297" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Shooter -->
-				<item id="17292" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Slasher -->
+				<group chance="17.1518">
+					<item id="17306" min="1" max="1" chance="5.2845" /> <!-- Immortal Gaiters - Heavy Armor -->
+					<item id="17311" min="1" max="1" chance="16.5139" /> <!-- Immortal Leather Armor - Light Armor -->
+					<item id="17317" min="1" max="1" chance="26.4223" /> <!-- Immortal Stockings - Robe -->
+					<item id="17320" min="1" max="1" chance="8.257" /> <!-- Immortal Sigil - Robe -->
+					<item id="17309" min="1" max="1" chance="22.0186" /> <!-- Immortal Shield - Heavy Armor -->
+					<item id="17292" min="1" max="1" chance="5.376" /> <!-- Requiem Slasher -->
+					<item id="17294" min="1" max="1" chance="5.376" /> <!-- Requiem Fighter -->
+					<item id="17297" min="1" max="1" chance="5.376" /> <!-- Requiem Shooter -->
+					<item id="17293" min="1" max="1" chance="5.3757" /> <!-- Requiem Avenger -->
+				</group>
+				<group chance="10.9593">
+					<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -5734,14 +6018,16 @@
 			<skill name="SpecialSkill02_ID" id="6376" level="1" />
 			<param name="Attack_DecayRatio" value="5387" />
 			<param name="Attack_BoostValue" value="135" />
+			<param name="Skill01_Probability" value="15" />
+			<param name="Skill02_Probability" value="20" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="386354696" sp="92725" raidPoints="30" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="631293.154136917" hpRegen="9.5" mp="18468.031968032" mpRegen="3.3" />
-			<attack physical="31718.4201469751" magical="1290.31227704767" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="17480.3370786517" magical="8527.42762855122" evasion="-18" />
+			<attack physical="31718.4201469751" magical="1290.31227704767" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="17480.3370786517" magical="8527.42762855122" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -5771,17 +6057,21 @@
 		<ai aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="17526" min="1" max="1" chance="10" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17319" min="1" max="1" chance="2.5" /> <!-- Immortal Shoes - Robe -->
-				<item id="17313" min="1" max="1" chance="2.5" /> <!-- Immortal Leather Gloves - Light Armor -->
-				<item id="17310" min="1" max="1" chance="2.5" /> <!-- Immortal Leather Helmet - Light Armor -->
-				<item id="17318" min="1" max="1" chance="2.5" /> <!-- Immortal Gloves - Robe -->
-				<item id="17308" min="1" max="1" chance="2.5" /> <!-- Immortal Boots - Heavy Armor -->
-				<item id="17304" min="1" max="1" chance="2.5" /> <!-- Immortal Helmet - Heavy Armor -->
-				<item id="17296" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Thrower -->
-				<item id="17300" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Retributer -->
-				<item id="17290" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Shaper -->
-				<item id="17291" min="1" max="1" chance="0.75187969924812" /> <!-- Requiem Cutter -->
+				<group chance="18.5095">
+					<item id="17304" min="1" max="1" chance="6.1211" /> <!-- Immortal Helmet - Heavy Armor -->
+					<item id="17313" min="1" max="1" chance="27.5448" /> <!-- Immortal Leather Gloves - Light Armor -->
+					<item id="17319" min="1" max="1" chance="18.3632" /> <!-- Immortal Shoes - Robe -->
+					<item id="17308" min="1" max="1" chance="13.7724" /> <!-- Immortal Boots - Heavy Armor -->
+					<item id="17310" min="1" max="1" chance="5.2466" /> <!-- Immortal Leather Helmet - Light Armor -->
+					<item id="17318" min="1" max="1" chance="11.0179" /> <!-- Immortal Gloves - Robe -->
+					<item id="17291" min="1" max="1" chance="4.4835" /> <!-- Requiem Cutter -->
+					<item id="17296" min="1" max="1" chance="4.4835" /> <!-- Requiem Thrower -->
+					<item id="17290" min="1" max="1" chance="4.4835" /> <!-- Requiem Shaper -->
+					<item id="17300" min="1" max="1" chance="4.4835" /> <!-- Requiem Retributer -->
+				</group>
+				<group chance="10.9593">
+					<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -5805,7 +6095,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="780461.150776985" hpRegen="139.120530920571" mp="18468.031968032" mpRegen="500" />
 			<attack physical="11294.2313188472" magical="1914.82581448176" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1876.4367816092" magical="640.738571773055" evasion="-18" />
+			<defence physical="1876.4367816092" magical="640.738571773055" evasion="-11" />
 			<attribute>
 				<attack type="WATER" value="280" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />

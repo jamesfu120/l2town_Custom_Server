@@ -10,6 +10,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40215" level="1" /> <!-- Random Teleport -->
 		</skills>
@@ -22,6 +23,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94202" name="Transformation Scroll: Queen Ant (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Transforms into Queen Ant for 15 min. <Appearance skills>. - Queen Ant's Ground Shaker. Deals minor damage to nearby enemies. (Consumes 4 Dark Bezoars). - Queen Ant's Rain of Stones. Deals minor damage to the target and nearby enemies. (Consumes 4 Dark Bezoars). Can be used only in Black Anvil Guild Camp. -->
@@ -34,6 +36,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="48103" level="1" /> <!-- Queen Ant Transformation -->
 		</skills>
@@ -49,6 +52,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="48104" level="1" /> <!-- Orfen Transformation -->
 		</skills>
@@ -64,6 +68,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="48105" level="1" /> <!-- Baium Transformation -->
 		</skills>
@@ -79,6 +84,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="48106" level="1" /> <!-- Zaken Transformation -->
 		</skills>
@@ -94,6 +100,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="48107" level="1" /> <!-- Anakim Transformation -->
 		</skills>
@@ -109,6 +116,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="48108" level="1" /> <!-- Lilith Transformation -->
 		</skills>
@@ -141,6 +149,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94210" name="Life Stone Lv. 2 - Weapon" additionalName="Sealed" type="EtcItem">
 		<!-- Augments weapons. Adena required. -->
@@ -152,6 +161,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94211" name="Life Stone Lv. 1 - Armor" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.renewal_mineral_r95" />
@@ -162,6 +172,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94212" name="Life Stone Lv. 2 - Armor" additionalName="Sealed" type="EtcItem">
 		<!-- Augments armor/ shield/ sigil. Adena required. -->
@@ -173,6 +184,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94213" name="Talisman Lucky Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. <Random>. Enchant Kit: Talisman of Aden. Enchant Kit: Talisman of Speed. Enchant Kit: Talisman of Eva -->
@@ -187,6 +199,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91767" min="1" max="1" chance="33.33" /> <!-- Enchant Kit: Talisman of Aden - Sealed -->
 			<item id="93685" min="1" max="1" chance="33.33" /> <!-- Enchant Kit: Talisman of Speed - Sealed -->
@@ -201,6 +214,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94215" name="Jewelry Box Lv. 1 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -215,6 +229,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92036" min="1" max="1" chance="14.29" /> <!-- Amber Lv. 1 - Sealed -->
 			<item id="92046" min="1" max="1" chance="14.285" /> <!-- Opal Lv. 1 - Sealed -->
@@ -236,6 +251,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90405" min="50" max="50" chance="100" /> <!-- My Teleport Scroll - Sealed -->
 			<item id="91641" min="100" max="100" chance="100" /> <!-- Sayha's Blessing - Sealed -->
@@ -255,6 +271,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92314" min="20" max="20" chance="100" /> <!-- Giran Seal -->
 		</capsuled_items>
@@ -272,6 +289,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94385" min="1" max="1" chance="9.090909" /> <!-- Improved Scroll: Enchant Rare Accessories -->
 			<item id="94383" min="1" max="1" chance="9.090909" /> <!-- Scroll: Enchant Rare Accessories -->
@@ -294,6 +312,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94220" name="Special Growth Support Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain the following items. <Guaranteed>. Valakas' Necklace. Refined Romantic Chapeau: Gold. Dragon Belt Pack (3 pcs.). Package: Cloak of Protection (3 pcs.). Soulshot Ticket (200 pcs.). Spirit Ore (2000 pcs.) -->
@@ -306,6 +325,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93421" min="1" max="1" chance="100" /> <!-- Valakas' Necklace - Sealed -->
 			<item id="91640" min="1" max="1" chance="100" /> <!-- Refined Gold Romantic Chapeau - Sealed -->
@@ -340,6 +360,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="6" max="6" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94223" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 61 (Time-limited) - Sealed -->
@@ -356,6 +377,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="7" max="7" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94224" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 62 (Time-limited) - Sealed -->
@@ -372,6 +394,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="8" max="8" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94225" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 63 (Time-limited) - Sealed -->
@@ -388,6 +411,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="9" max="9" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94226" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 64 (Time-limited) - Sealed -->
@@ -404,6 +428,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="11" max="11" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -419,6 +444,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="13" max="13" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94228" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 66 (Time-limited) - Sealed -->
@@ -435,6 +461,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="15" max="15" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94229" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 67 (Time-limited) - Sealed -->
@@ -451,6 +478,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="18" max="18" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -466,6 +494,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="21" max="21" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94231" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 69 (Time-limited) - Sealed -->
@@ -482,6 +511,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="25" max="25" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94232" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 70 (Time-limited) - Sealed -->
@@ -498,6 +528,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="29" max="29" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -513,6 +544,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="33" max="33" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94234" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 72 (Time-limited) - Sealed -->
@@ -529,6 +561,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="38" max="38" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94235" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 73 (Time-limited) - Sealed -->
@@ -545,6 +578,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="43" max="43" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -560,6 +594,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="48" max="48" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94237" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 75 (Time-limited) - Sealed -->
@@ -576,6 +611,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="55" max="55" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -591,6 +627,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="62" max="62" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 			<item id="94239" min="1" max="1" chance="100" /> <!-- Growth Formula's Pack - Lv. 77 (Time-limited) - Sealed -->
@@ -607,6 +644,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="70" max="70" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -622,6 +660,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="80" max="80" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -637,6 +676,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="95" max="95" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -652,6 +692,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="120" max="120" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -667,6 +708,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="150" max="150" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -682,6 +724,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94221" min="200" max="200" chance="100" /> <!-- Growth Potion (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -697,6 +740,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93848" min="10" max="10" chance="100" /> <!-- Sayha's Cookie (Time-limited) - Sealed -->
 			<item id="91975" min="20" max="20" chance="100" /> <!-- Combat Scroll (Time-limited) - Sealed -->
@@ -713,6 +757,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93848" min="10" max="10" chance="100" /> <!-- Sayha's Cookie (Time-limited) - Sealed -->
 			<item id="91975" min="20" max="20" chance="100" /> <!-- Combat Scroll (Time-limited) - Sealed -->
@@ -730,6 +775,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93848" min="20" max="20" chance="100" /> <!-- Sayha's Cookie (Time-limited) - Sealed -->
 			<item id="91975" min="50" max="50" chance="100" /> <!-- Combat Scroll (Time-limited) - Sealed -->
@@ -747,6 +793,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93848" min="20" max="20" chance="100" /> <!-- Sayha's Cookie (Time-limited) - Sealed -->
 			<item id="91975" min="50" max="50" chance="100" /> <!-- Combat Scroll (Time-limited) - Sealed -->
@@ -765,6 +812,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93848" min="20" max="20" chance="100" /> <!-- Sayha's Cookie (Time-limited) - Sealed -->
 			<item id="91975" min="50" max="50" chance="100" /> <!-- Combat Scroll (Time-limited) - Sealed -->
@@ -783,6 +831,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93848" min="20" max="20" chance="100" /> <!-- Sayha's Cookie (Time-limited) - Sealed -->
 			<item id="91975" min="50" max="50" chance="100" /> <!-- Combat Scroll (Time-limited) - Sealed -->
@@ -801,6 +850,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92035" min="3" max="3" chance="100" /> <!-- Shiny Jewelry Box - Sealed -->
 		</capsuled_items>
@@ -816,6 +866,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93134" min="1" max="1" chance="100" /> <!-- Package: Agathion Ignis - Sealed -->
 			<item id="93135" min="1" max="1" chance="100" /> <!-- Package: Agathion Nebula - Sealed -->
@@ -835,6 +886,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93330" min="2" max="2" chance="100" /> <!-- Enchant Kit: Talisman of Authority - Sealed -->
 			<item id="93685" min="2" max="2" chance="100" /> <!-- Enchant Kit: Talisman of Speed - Sealed -->
@@ -851,6 +903,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94168" min="2" max="2" chance="100" /> <!-- Enchant Kit: Circlet of Hero - Sealed -->
 		</capsuled_items>
@@ -866,6 +919,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93448" min="1" max="1" chance="100" /> <!-- A-grade Weapon Coupon - Sealed -->
 		</capsuled_items>
@@ -881,6 +935,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94257" min="5" max="5" chance="100" /> <!-- Master's Seal (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -893,6 +948,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94258" name="Package: Einhasad's Pendant Lv. 1" additionalName="Sealed" type="EtcItem">
 		<!-- <font color=bbaa88><Compounding></font>. Materials: pendants and packages of the same level. In case of failure, the current level remains the same, but materials disappear. Double-click to obtain various items. -->
@@ -905,6 +961,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93296" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -920,6 +977,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93297" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 2 - Sealed -->
 		</capsuled_items>
@@ -935,6 +993,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93298" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -950,6 +1009,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93299" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -965,6 +1025,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93300" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -990,16 +1051,17 @@
 		<skills>
 			<skill id="50428" level="1" /> <!-- A-grade Equipment: Stun Gauntlets -->
 			<skill id="50430" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Stun Gauntlets -->
-			<skill id="50430" level="2" type="ON_ENCHANT" type_value="2" /> <!-- +1 Stun Gauntlets -->
-			<skill id="50430" level="3" type="ON_ENCHANT" type_value="3" /> <!-- +2 Stun Gauntlets -->
-			<skill id="50430" level="4" type="ON_ENCHANT" type_value="4" /> <!-- +3 Stun Gauntlets -->
-			<skill id="50430" level="5" type="ON_ENCHANT" type_value="5" /> <!-- +4 Stun Gauntlets -->
-			<skill id="50430" level="6" type="ON_ENCHANT" type_value="6" /> <!-- +5 Stun Gauntlets -->
-			<skill id="50430" level="7" type="ON_ENCHANT" type_value="7" /> <!-- +6 Stun Gauntlets -->
-			<skill id="50430" level="8" type="ON_ENCHANT" type_value="8" /> <!-- +7 Stun Gauntlets -->
-			<skill id="50430" level="9" type="ON_ENCHANT" type_value="9" /> <!-- +8 Stun Gauntlets -->
-			<skill id="50430" level="10" type="ON_ENCHANT" type_value="10" /> <!-- +9 Stun Gauntlets -->
-			<skill id="83222" level="3" type="ON_BLESSING" /> <!-- Glove Blessing Effect -->
+			<skill id="50430" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Stun Gauntlets -->
+			<skill id="50430" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Stun Gauntlets -->
+			<skill id="50430" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Stun Gauntlets -->
+			<skill id="50430" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Stun Gauntlets -->
+			<skill id="50430" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Stun Gauntlets -->
+			<skill id="50430" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Stun Gauntlets -->
+			<skill id="50430" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Stun Gauntlets -->
+			<skill id="50430" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Stun Gauntlets -->
+			<skill id="50430" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Stun Gauntlets -->
+			<skill id="50430" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Stun Gauntlets -->
+			<skill id="83222" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Gloves -->
 			<skill id="83197" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Gloves - 6 Item Effect -->
 			<skill id="83198" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Gloves - 7 Item Effect -->
 			<skill id="83199" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Gloves - 8 Item Effect -->
@@ -1029,16 +1091,17 @@
 		<skills>
 			<skill id="50428" level="1" /> <!-- A-grade Equipment: Stun Gauntlets -->
 			<skill id="50430" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Stun Gauntlets -->
-			<skill id="50430" level="2" type="ON_ENCHANT" type_value="2" /> <!-- +1 Stun Gauntlets -->
-			<skill id="50430" level="3" type="ON_ENCHANT" type_value="3" /> <!-- +2 Stun Gauntlets -->
-			<skill id="50430" level="4" type="ON_ENCHANT" type_value="4" /> <!-- +3 Stun Gauntlets -->
-			<skill id="50430" level="5" type="ON_ENCHANT" type_value="5" /> <!-- +4 Stun Gauntlets -->
-			<skill id="50430" level="6" type="ON_ENCHANT" type_value="6" /> <!-- +5 Stun Gauntlets -->
-			<skill id="50430" level="7" type="ON_ENCHANT" type_value="7" /> <!-- +6 Stun Gauntlets -->
-			<skill id="50430" level="8" type="ON_ENCHANT" type_value="8" /> <!-- +7 Stun Gauntlets -->
-			<skill id="50430" level="9" type="ON_ENCHANT" type_value="9" /> <!-- +8 Stun Gauntlets -->
-			<skill id="50430" level="10" type="ON_ENCHANT" type_value="10" /> <!-- +9 Stun Gauntlets -->
-			<skill id="83222" level="3" type="ON_BLESSING" /> <!-- Glove Blessing Effect -->
+			<skill id="50430" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Stun Gauntlets -->
+			<skill id="50430" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Stun Gauntlets -->
+			<skill id="50430" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Stun Gauntlets -->
+			<skill id="50430" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Stun Gauntlets -->
+			<skill id="50430" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Stun Gauntlets -->
+			<skill id="50430" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Stun Gauntlets -->
+			<skill id="50430" level="8" type="ON_ENCHANT" type_value="7" /> <!-- +7 Stun Gauntlets -->
+			<skill id="50430" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Stun Gauntlets -->
+			<skill id="50430" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Stun Gauntlets -->
+			<skill id="50430" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Stun Gauntlets -->
+			<skill id="83222" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Gloves -->
 			<skill id="83197" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Gloves - 6 Item Effect -->
 			<skill id="83198" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Gloves - 7 Item Effect -->
 			<skill id="83199" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Gloves - 8 Item Effect -->
@@ -1055,6 +1118,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3031" min="5000" max="5000" chance="100" /> <!-- Spirit Ore - Sealed -->
 			<item id="90907" min="1000" max="1000" chance="100" /> <!-- Soulshot Ticket - Sealed -->
@@ -1075,6 +1139,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="9591" min="1" max="1" chance="100" /> <!-- Talisman Bracelet Lv. 3 -->
 			<item id="90934" min="1" max="1" chance="100" /> <!-- Brooch Lv. 3 -->
@@ -1097,6 +1162,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49674" min="100" max="100" chance="100" /> <!-- XP Growth Scroll - Sealed -->
 			<item id="91689" min="100" max="100" chance="100" /> <!-- Blessed Scroll of Escape - Sealed -->
@@ -1192,6 +1258,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49080" min="2" max="2" chance="100" /> <!-- Rice Cake of Fighting Spirit -->
 			<item id="49082" min="1" max="1" chance="100" /> <!-- Get-Rich-Quick Supply Pack -->
@@ -1210,6 +1277,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94274" name="White Chocolate (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Chocolate lost by Marshmallow. Required for creating Chocolate Dolls. -->
@@ -1443,6 +1511,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94291" name="White Day's Gift Basket (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A Marshmallow's gift basket that was prepared specially for Dark Chocolate. You may look what's inside, when the White Day comes. -->
@@ -1452,6 +1521,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94292" name="Jewel Essence Lv. 5 - Amber (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Amber Lv. 4 to get Amber Lv. 5. There is a 100% chance of success. -->
@@ -1461,6 +1531,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94293" name="Jewel Essence Lv. 5 - Opal (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Opal Lv. 4 to get Opal Lv. 5. There is a 100% chance of success. -->
@@ -1470,6 +1541,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94294" name="Jewel Essence Lv. 5 - Coral (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Coral Lv. 4 to get Coral Lv. 5. There is a 100% chance of success. -->
@@ -1479,6 +1551,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94295" name="Jewel Essence Lv. 5 - Onyx (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Onyx Lv. 4 to get Onyx Lv. 5. There is a 100% chance of success. -->
@@ -1488,6 +1561,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94296" name="Jewel Essence Lv. 5 - Spinel (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Spinel Lv. 4 to get Spinel Lv. 5. There is a 100% chance of success. -->
@@ -1497,6 +1571,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94297" name="Jewel Essence Lv. 5 - Zircon (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Zircon Lv. 4 to get Zircon Lv. 5. There is a 100% chance of success. -->
@@ -1506,6 +1581,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94298" name="Jewel Essence Lv. 5 - Moonstone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Moonstone Lv. 4 to get Moonstone Lv. 5. There is a 100% chance of success. -->
@@ -1515,6 +1591,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94299" name="Sigil of Inevitability" type="Armor">
 		<!-- A sigil imbued with the energy of destruction. <font color=ff6666><Unavailable to Divine Templars.></font> -->

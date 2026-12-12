@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to confirm a successful item purchase at the world exchange.<br>
+ * It contains the details of the purchased item and updates the player's inventory accordingly.
  * @author Index
  */
 public class WorldExchangeBuyItem extends ServerPacket
@@ -36,6 +38,13 @@ public class WorldExchangeBuyItem extends ServerPacket
 	private final long _itemAmount;
 	private final byte _type;
 	
+	/**
+	 * Creates a new {@code WorldExchangeBuyItem} packet.<br>
+	 * This packet is used to notify the client about an item purchase in the world exchange.
+	 * @param itemObjectId The unique identifier of the item being purchased.
+	 * @param itemAmount The quantity of the item being purchased.
+	 * @param type The specific type associated with the purchase transaction.
+	 */
 	public WorldExchangeBuyItem(int itemObjectId, long itemAmount, byte type)
 	{
 		_itemObjectId = itemObjectId;

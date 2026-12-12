@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a stat bonus specifically for Maximum MP.<br>
+ * It modifies the {@code Stat} value of a {@code Creature} when an effect is active.
  * @author Mobius
  */
 public class StatAddForMp extends AbstractEffect
@@ -35,6 +37,12 @@ public class StatAddForMp extends AbstractEffect
 	private final Stat _stat;
 	private final double _amount;
 	
+	/**
+	 * Creates a new {@code StatAddForMp} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the MP value, the target stat, and the amount.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public StatAddForMp(StatSet params)
 	{
 		_mp = params.getInt("mp", 0);
@@ -42,12 +50,24 @@ public class StatAddForMp extends AbstractEffect
 		_amount = params.getDouble("amount", 0);
 	}
 	
+	/**
+	 * Checks if the effect should be delayed before pumping.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the pump is not delayed.
+	 */
 	@Override
 	public boolean delayPump()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies a stat modification to a {@code Creature}.<br>
+	 * This method checks if the target has enough maximum MP.<br>
+	 * If the requirement is met, it merges the specified amount into the target's stats.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

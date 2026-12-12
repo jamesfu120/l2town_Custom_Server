@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of physical attack effects to a target.<br>
+ * This class manages how {@code PhysicalAttack} modifies combat statistics.
  * @author Sdw
  */
 public class PhysicalAttack extends AbstractConditionalHpEffect
 {
+	/**
+	 * Creates a new {@code PhysicalAttack} effect.<br>
+	 * This constructor initializes the physical attack stats from a provided set.<br>
+	 * It ensures that the correct parameter names are used.
+	 * @param params The {@code StatSet} containing the attributes for this effect.
+	 */
 	public PhysicalAttack(StatSet params)
 	{
 		super(params, Stat.PHYSICAL_ATTACK);

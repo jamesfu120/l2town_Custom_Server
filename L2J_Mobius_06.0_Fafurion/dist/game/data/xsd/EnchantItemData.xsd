@@ -2,7 +2,7 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 	<xs:element name="list">
 		<xs:complexType>
-			<xs:sequence minOccurs="1" maxOccurs="1">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
 				<xs:element name="enchant" minOccurs="1" maxOccurs="unbounded">
 					<xs:complexType>
 						<xs:sequence minOccurs="1" maxOccurs="1">
@@ -93,6 +93,7 @@
 									<xs:enumeration value="D" />
 									<xs:enumeration value="S" />
 									<xs:enumeration value="R" />
+									<xs:enumeration value="EVENT" />
 								</xs:restriction>
 							</xs:simpleType>
 						</xs:attribute>
@@ -127,6 +128,15 @@
 							</xs:simpleType>
 						</xs:attribute>
 						<xs:attribute name="randomEnchantMax" use="optional">
+							<xs:simpleType>
+								<xs:restriction base="xs:positiveInteger">
+									<xs:minInclusive value="1" />
+									<xs:maxInclusive value="127" />
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="randomEnchantChances" type="xs:string" use="optional" />
+						<xs:attribute name="failDecrease" use="optional">
 							<xs:simpleType>
 								<xs:restriction base="xs:positiveInteger">
 									<xs:minInclusive value="1" />
@@ -172,7 +182,7 @@
 						</xs:attribute>
 					</xs:complexType>
 				</xs:element>
-			</xs:sequence>
+			</xs:choice>
 		</xs:complexType>
 	</xs:element>
 </xs:schema>

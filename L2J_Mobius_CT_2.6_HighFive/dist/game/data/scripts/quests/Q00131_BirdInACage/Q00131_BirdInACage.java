@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00131_BirdInACage;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Bird in a Cage (131)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q00131_BirdInACage extends Quest
 {
@@ -64,7 +68,7 @@ public class Q00131_BirdInACage extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32264-04.html":
+			case "priest_kanis_q0131_04.html":
 			{
 				if (player.getLevel() >= MIN_LEVEL)
 				{
@@ -73,7 +77,7 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-06.html":
+			case "priest_kanis_q0131_06.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -81,7 +85,7 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-07.html":
+			case "priest_kanis_q0131_07.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -90,9 +94,9 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-09.html":
-			case "32264-10.html":
-			case "32264-11.html":
+			case "priest_kanis_q0131_09.html":
+			case "priest_kanis_q0131_10.html":
+			case "priest_kanis_q0131_11.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -100,7 +104,7 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-12.html":
+			case "priest_kanis_q0131_12.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -110,8 +114,8 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-14.html":
-			case "32264-15.html":
+			case "priest_kanis_q0131_14.html":
+			case "priest_kanis_q0131_15.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -119,7 +123,7 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-17.html":
+			case "priest_kanis_q0131_17.html":
 			{
 				if (qs.isCond(4) && hasQuestItems(player, PARMES_LETTER))
 				{
@@ -129,7 +133,7 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-19.html":
+			case "priest_kanis_q0131_19.html":
 			{
 				if (qs.isCond(5) && hasQuestItems(player, ECHO_CRYSTAL_OF_FREE_THOUGHT))
 				{
@@ -140,7 +144,7 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32271-03.html":
+			case "parme_131y_q0131_03.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -148,13 +152,13 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32271-04.html":
+			case "parme_131y_q0131_04.html":
 			{
 				if (qs.isCond(3))
 				{
 					giveItems(player, PARMES_LETTER, 1);
 					qs.setCond(4, true);
-					player.setInstanceId(0);
+					player.setInstanceById(0);
 					player.teleToLocation(INSTANCE_EXIT, true);
 					htmltext = event;
 				}
@@ -181,52 +185,53 @@ public class Q00131_BirdInACage extends Quest
 			{
 				if (npc.getId() == KANIS)
 				{
-					htmltext = (player.getLevel() >= MIN_LEVEL) ? "32264-01.htm" : "32264-02.html";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "priest_kanis_q0131_01.htm" : "priest_kanis_q0131_02.html";
 				}
 				break;
 			}
 			case State.STARTED:
 			{
-				if (npc.getId() == KANIS)
+				final int npcId = npc.getId();
+				if (npcId == KANIS)
 				{
 					switch (qs.getCond())
 					{
 						case 1:
 						{
-							htmltext = "32264-05.html";
+							htmltext = "priest_kanis_q0131_05.html";
 							break;
 						}
 						case 2:
 						{
-							htmltext = "32264-08.html";
+							htmltext = "priest_kanis_q0131_08.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "32264-13.html";
+							htmltext = "priest_kanis_q0131_13.html";
 							break;
 						}
 						case 4:
 						{
-							htmltext = "32264-16.html";
+							htmltext = "priest_kanis_q0131_16.html";
 							break;
 						}
 						case 5:
 						{
-							htmltext = "32264-18.html";
+							htmltext = "priest_kanis_q0131_18.html";
 							break;
 						}
 					}
 				}
-				else if (npc.getId() == PARME)
+				else if (npcId == PARME)
 				{
 					if (qs.getCond() < 3)
 					{
-						htmltext = "32271-01.html";
+						htmltext = "parme_131y_q0131_01.html";
 					}
 					else if (qs.isCond(3))
 					{
-						htmltext = "32271-02.html";
+						htmltext = "parme_131y_q0131_02.html";
 					}
 				}
 				break;

@@ -27,7 +27,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -42,6 +41,9 @@ import instances.DreamDungeon.CatGuildsLair.CatGuildsLair;
 import instances.DreamDungeon.DraconidFortress.DraconidFortress;
 
 /**
+ * Handles the script logic for the {@code DreamPriestess} instance.<br>
+ * This class manages NPC interactions and events within the dungeon.<br>
+ * It ensures that players follow the correct progression through the instance.
  * @author Index
  */
 public class DreamPriestess extends InstanceScript
@@ -50,6 +52,11 @@ public class DreamPriestess extends InstanceScript
 	private static final List<Integer> INSTANCE_IDS = new ArrayList<>(List.of(221, 222, 223, 224));
 	private static final int DREAM_PRIESTESS = 34304;
 	
+	/**
+	 * Private constructor for the {@code DreamPriestess} class.<br>
+	 * It initializes the script with required levels and NPC IDs.<br>
+	 * This prevents direct instantiation of the class.
+	 */
 	private DreamPriestess()
 	{
 		super(0);
@@ -60,12 +67,27 @@ public class DreamPriestess extends InstanceScript
 		addInstanceCreatedId(INSTANCE_IDS);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the dialogue file to display.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return DREAM_PRIESTESS + ".htm";
 	}
 	
+	/**
+	 * Handles specific events for the Dream Priestess instance script.<br>
+	 * It processes requests to enter dungeons, handle GM commands, and manage resets.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object involved in the interaction.
+	 * @param player The {@code Player} object interacting with the script.
+	 * @return A string representing the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -84,8 +106,9 @@ public class DreamPriestess extends InstanceScript
 			}
 			
 			// For don't call many methods.
-			PLAYER_LIST_TO_ENTER.put(player.getObjectId(), new HashSet<>());
-			PLAYER_LIST_TO_ENTER.get(player.getObjectId()).add(player);
+			final int objectId = player.getObjectId();
+			PLAYER_LIST_TO_ENTER.put(objectId, new HashSet<>());
+			PLAYER_LIST_TO_ENTER.get(objectId).add(player);
 			
 			final int dungeonId;
 			if (player.isGM())
@@ -93,7 +116,7 @@ public class DreamPriestess extends InstanceScript
 				final String[] split = event.split(" ");
 				if (split.length <= 1)
 				{
-					PLAYER_LIST_TO_ENTER.remove(player.getObjectId());
+					PLAYER_LIST_TO_ENTER.remove(objectId);
 					return DREAM_PRIESTESS + "-gm.htm";
 				}
 				
@@ -101,13 +124,13 @@ public class DreamPriestess extends InstanceScript
 				if (dungeonId == 999999)
 				{
 					enterInstance(player, npc, DraconidFortress.INSTANCE_ID);
-					ThreadPool.schedule(() -> CatGuildsLair.startCatLairInstance(player), 5000);
-					return super.onEvent(event, npc, player);
+					startScriptTimer("START_CAT_LAIR", 5000, player);
+					return null;
 				}
 				
 				if (!INSTANCE_IDS.contains(dungeonId))
 				{
-					PLAYER_LIST_TO_ENTER.remove(player.getObjectId());
+					PLAYER_LIST_TO_ENTER.remove(objectId);
 					player.sendMessage("Wrong instance ID");
 					return DREAM_PRIESTESS + "-gm.htm";
 				}
@@ -121,31 +144,31 @@ public class DreamPriestess extends InstanceScript
 			// Zone will be work if comment this check.
 			if (!player.isInParty() && !player.isGM())
 			{
-				PLAYER_LIST_TO_ENTER.remove(player.getObjectId());
+				PLAYER_LIST_TO_ENTER.remove(objectId);
 				return DREAM_PRIESTESS + "-noreq.htm";
 			}
 			
 			if (!player.isInCommandChannel() && (event.split(" ").length == 1))
 			{
-				PLAYER_LIST_TO_ENTER.remove(player.getObjectId());
+				PLAYER_LIST_TO_ENTER.remove(objectId);
 				return DREAM_PRIESTESS + "-02.htm";
 			}
 			
 			if (checkRequirementsForEnter(player))
 			{
-				PLAYER_LIST_TO_ENTER.remove(player.getObjectId());
+				PLAYER_LIST_TO_ENTER.remove(objectId);
 				return DREAM_PRIESTESS + "-noreq.htm";
 			}
 			
 			if (InstanceManager.getInstance().getWorldCount(dungeonId) > InstanceManager.getInstance().getInstanceTemplate(dungeonId).getMaxWorlds())
 			{
-				PLAYER_LIST_TO_ENTER.remove(player.getObjectId());
+				PLAYER_LIST_TO_ENTER.remove(objectId);
 				player.sendPacket(SystemMessageId.THE_MAXIMUM_NUMBER_OF_INSTANCE_ZONES_HAS_BEEN_EXCEEDED_YOU_CANNOT_ENTER);
 				return DREAM_PRIESTESS + "-noreq.htm";
 			}
 			
-			PLAYER_LIST_TO_ENTER.get(player.getObjectId()).forEach(p -> enterInstance(p, npc, dungeonId));
-			PLAYER_LIST_TO_ENTER.remove(player.getObjectId());
+			PLAYER_LIST_TO_ENTER.get(objectId).forEach(p -> enterInstance(p, npc, dungeonId));
+			PLAYER_LIST_TO_ENTER.remove(objectId);
 		}
 		else if (event.equalsIgnoreCase("back"))
 		{
@@ -161,9 +184,30 @@ public class DreamPriestess extends InstanceScript
 			return DREAM_PRIESTESS + "-gm.htm";
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "START_CAT_LAIR":
+			{
+				CatGuildsLair.startCatLairInstance(player);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Verifies if a {@code Player} meets the criteria to enter the instance.<br>
+	 * Checks group size, leader status, and minimum level requirements.<br>
+	 * Returns {@code true} if entry is denied or requires further checks.<br>
+	 * Returns {@code false} if all requirements are met successfully.
+	 * @param requestor The {@code Player} attempting to enter the instance.
+	 * @return {@code true} if the player cannot enter, {@code false} otherwise.
+	 */
 	private static boolean checkRequirementsForEnter(Player requestor)
 	{
 		final AbstractPlayerGroup group = requestor.isInParty() ? requestor.getParty() : requestor.isInCommandChannel() ? requestor.getCommandChannel() : null;
@@ -208,6 +252,12 @@ public class DreamPriestess extends InstanceScript
 		return false;
 	}
 	
+	/**
+	 * Checks if the {@code Player} is allowed to enter an instance.<br>
+	 * It verifies that enough time has passed and that the player is not already in another zone.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the entry is blocked, or {@code false} if they can proceed.
+	 */
 	private static boolean checkInstanceStatus(Player player)
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -235,6 +285,12 @@ public class DreamPriestess extends InstanceScript
 		return false;
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It sets the status of the {@code Instance} to {@code 0}.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -242,6 +298,11 @@ public class DreamPriestess extends InstanceScript
 		instance.setStatus(0);
 	}
 	
+	/**
+	 * This is the entry point for the {@code DreamPriestess} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DreamPriestess();

@@ -9,6 +9,7 @@
 		<set name="price" val="1250" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1401" name="Spellbook: Acumen" type="EtcItem">
 		<!-- Spellbook needed to learn Acumen. Used by Clerics. Required level: 20. -->
@@ -20,6 +21,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1402" name="Spellbook: Agility" type="EtcItem">
 		<!-- Spellbook needed to learn Agility. Used by Elven Oracles. Required level: 25 -->
@@ -30,6 +32,7 @@
 		<set name="price" val="1250" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1403" name="Spellbook: Summon Kat the Cat" type="EtcItem">
 		<!-- Spellbook needed to learn Summon Kat the Cat. Used by Human Wizards. Required level: 20 -->
@@ -40,6 +43,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1404" name="Spellbook: Servitor Recharge" type="EtcItem">
 		<!-- Spellbook needed to learn Servitor Recharge. Used by Human Wizards, Elven Wizards, and Dark Wizards. Required level: 25 -->
@@ -50,6 +54,7 @@
 		<set name="price" val="1250" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1405" name="Spellbook: Servitor Heal" type="EtcItem">
 		<!-- Spellbook needed to learn Servitor Heal. Used by Human Wizards, Elven Wizards, and Dark Wizards. Required level: 20 -->
@@ -60,6 +65,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1406" name="Spellbook: Servitor Wind Walk" type="EtcItem">
 		<!-- Spellbook needed to learn Servitor Wind Walk. Used by Human Wizards. Required level: 35 -->
@@ -70,6 +76,7 @@
 		<set name="price" val="2450" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1407" name="Spellbook: Servitor Magic Boost" type="EtcItem">
 		<!-- Spellbook needed to learn Servitor Magic Boost. Used by Elven Wizards. Required level: 35 -->
@@ -80,6 +87,7 @@
 		<set name="price" val="2450" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1408" name="Spellbook: Mighty Servitor" type="EtcItem">
 		<!-- Spellbook needed to learn Mighty Servitor. Used by Dark Wizards. Required level: 35 -->
@@ -90,6 +98,7 @@
 		<set name="price" val="2450" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1409" name="Spellbook: Slow" type="EtcItem">
 		<!-- Spellbook needed to learn Slow. Used by Human Wizards and Dark Wizards. Required level: 35 -->
@@ -101,6 +110,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1410" name="Spellbook: Poisonous Cloud" type="EtcItem">
 		<!-- Spellbook needed to learn Poisonous Cloud. Used by Human Wizards and Dark Wizards. Required level: 25 -->
@@ -111,6 +121,7 @@
 		<set name="price" val="1250" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1411" name="Spellbook: Aura Burn" type="EtcItem">
 		<!-- Spellbook needed to learn Aura Burn. Used by Wizards, Elven Wizards and Dark Wizards. Required level: 20 -->
@@ -121,6 +132,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1412" name="Spellbook: Water Resistance" type="EtcItem">
 		<!-- Spellbook needed to learn Water Resistance. Used by Elven Wizards and Prophets. Required level: Elven Wizard - 20, Prophet - 58 -->
@@ -131,6 +143,7 @@
 		<set name="price" val="2450" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1413" name="Spellbook: Wind Resistance" type="EtcItem">
 		<!-- Spellbook needed to learn Wind Resistance. Used by Shillien Oracles and Prophets. Required level: Shillien Oracle - 35, Prophet - 58 -->
@@ -141,6 +154,7 @@
 		<set name="price" val="2450" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1414" name="Spellbook: Fire Resistance" type="EtcItem">
 		<!-- Spellbook needed to learn Fire Resistance. Used by Clerics. Required level: 30 -->
@@ -151,6 +165,7 @@
 		<set name="price" val="1800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1415" name="Spellbook: Dryad Root" type="EtcItem">
 		<!-- Spellbook needed to learn Dryard Root. Used by Clerics, Oracles and Shillien Oracles. Required level: 23. -->
@@ -162,6 +177,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1416" name="Spellbook: Curse Chaos" type="EtcItem">
 		<!-- Spellbook needed to learn Curse Chaos. Used by Human Wizards and Dark Wizards. Required level: 35. -->
@@ -173,6 +189,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1417" name="Spellbook: Surrender to Earth" type="EtcItem">
 		<!-- Spellbook needed to learn Surrender to Earth. Used by Elven Wizards. Required level: 35 -->
@@ -183,6 +200,7 @@
 		<set name="price" val="1250" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1418" name="Spellbook: Surrender to Poison" type="EtcItem">
 		<!-- Spellbook needed to learn Surrender to Poison. Used by Dark Wizards. Required level: 25 -->
@@ -193,6 +211,7 @@
 		<set name="price" val="1250" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1419" name="Proof of Blood" type="EtcItem">
 		<!-- Item needed to upgrade a clan to level 3-5. -->
@@ -201,6 +220,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1420" name="Ingredient List" type="EtcItem">
 		<!-- List of cooking ingredients from Jonas. Mandragora essence. Honey. Dionian Potato. Marsh moss. Monster Eye's Meat. -->
@@ -213,6 +233,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1421" name="Sonia's Botany Book" type="EtcItem">
 		<!-- Picture that shows what a mandragora looks like. You need this to get mandragora roots. -->
@@ -225,6 +246,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1422" name="Red Mandragora Root" type="EtcItem">
 		<!-- Red mandragora root. Collect these to take them to Trader Sonia. -->
@@ -237,6 +259,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1423" name="White Mandragora Root" type="EtcItem">
 		<!-- Rare white mandragora root. Collect these to take them to Trader Sonia. -->
@@ -249,6 +272,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1424" name="Red Mandragora Sap" type="EtcItem">
 		<!-- Red mandragora sap. One of the five ingredients needed for Jonas' cooking. -->
@@ -261,6 +285,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1425" name="White Mandragora Sap" type="EtcItem">
 		<!-- Transparent mandragora sap. One of the ingredients needed for Jonas' cooking. -->
@@ -273,6 +298,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1426" name="Jacob's Insect Book" type="EtcItem">
 		<!-- Diagram that depicts the drawing of a bee. You must possess this in order to obtain nectar and royal jelly from the Bloody Bee or the Weird Wasp. -->
@@ -285,6 +311,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1427" name="Nectar" type="EtcItem">
 		<!-- Honey water taken from a giant bee. Collect 20 of these to take them to Guard Jacob. -->
@@ -297,6 +324,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1428" name="Royal Jelly" type="EtcItem">
 		<!-- Rare ingredient that can be taken only from newborn working bees. Collect these and take them to Guard Jacob. -->
@@ -309,6 +337,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1429" name="Honey" type="EtcItem">
 		<!-- Honey made from the nectar you collected from bees. One of the five ingredients needed for Jonas' cooking. -->
@@ -321,6 +350,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1430" name="Golden Honey" type="EtcItem">
 		<!-- Golden honey made from the nectar and the royal jelly you collected from bees. One of the five ingredients needed for Jonas' cooking. -->
@@ -333,6 +363,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1431" name="Pano's Contract" type="EtcItem">
 		<!-- Contract Grocer Pano gave you. It says, if you kill Hobgoblins and bring 30 pieces of proof, he will give you Sweet Potatoes as a reward. -->
@@ -345,6 +376,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1432" name="Hobgoblin Amulet" type="EtcItem">
 		<!-- Amulet made of a feather that Hobgoblins carry on themselves. Collect 30 of these and take them to Grocer Pano. -->
@@ -357,6 +389,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1433" name="Dionian Potato" type="EtcItem">
 		<!-- The highest-quality potatoes grown in the rich soil of southern Dion. One of the five ingredients needed for Jonas' cooking. -->
@@ -369,6 +402,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1434" name="Glyvka's Botany Book" type="EtcItem">
 		<!-- Picture that explains how to collect moss. You need this to collect marsh moss from grey ants or crimson ants. -->
@@ -381,6 +415,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1435" name="Green Marsh Moss" type="EtcItem">
 		<!-- Green marsh moss is sometimes used in cooking. Collect this and take it to Priestess Glyvka. -->
@@ -393,6 +428,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1436" name="Brown Marsh Moss" type="EtcItem">
 		<!-- Rare brown marsh moss. Its flavors are superior to the green ones. Collect this and take it to Priestess Glyvka. -->
@@ -405,6 +441,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1437" name="Green Moss Bundle" type="EtcItem">
 		<!-- Bundle of well-cared-for moss, collected from a marshy place for cooking. One of the five ingredients needed for Jonas' cooking. -->
@@ -417,6 +454,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1438" name="Brown Moss Bundle" type="EtcItem">
 		<!-- Bundle of well-cared-for moss, collected from a marshy place for cooking. One of the five ingredients needed for Jonas' cooking. -->
@@ -429,6 +467,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1439" name="Rollant's Creature Book" type="EtcItem">
 		<!-- Picture that shows what a monster eye looks like. You need this to collect the right monster eye searcher or the monster eye gazer. -->
@@ -441,6 +480,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1440" name="Body of Monster Eye" type="EtcItem">
 		<!-- Severed Deadman's Flesh body of monster eye. Take this to Magister Rollant. -->
@@ -453,6 +493,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1441" name="Monster Eye's Meat" type="EtcItem">
 		<!-- The meat of monster eye, ready to cook. One of the five ingredients needed for Jonas' cooking. -->
@@ -465,6 +506,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1442" name="Jonas' 1st Steak Dish" type="EtcItem">
 		<!-- Plate that contains Jonas' monster eye steak. Take this to Magister Mirien. -->
@@ -477,6 +519,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1443" name="Jonas' 1st Steak Dish" type="EtcItem">
 		<!-- Plate that contains Jonas' monster eye steak. Take this to Magister Mirien. -->
@@ -489,6 +532,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1444" name="Jonas' 1st Steak Dish" type="EtcItem">
 		<!-- Plate that contains Jonas' monster eye steak. Take this to Magister Mirien. -->
@@ -501,6 +545,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1445" name="Jonas' 1st Steak Dish" type="EtcItem">
 		<!-- Plate that contains Jonas' monster eye steak. Take this to Magister Mirien. -->
@@ -513,6 +558,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1446" name="Jonas' 1st Steak Dish" type="EtcItem">
 		<!-- Plate that contains Jonas' monster eye steak. Take this to Magister Mirien. -->
@@ -525,6 +571,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1447" name="Mirien's Review" type="EtcItem">
 		<!-- Letter from Magister Mirien about the taste of Jonas' dish. Take this to Jonas. -->
@@ -537,6 +584,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1452" name="Harpy's Feather" type="EtcItem">
 		<!-- Feather taken from a harpy. Collect these and take them to Guard Belton. -->
@@ -549,6 +597,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1453" name="Medusa's Venom" type="EtcItem">
 		<!-- Poison extracted from the snake hair of a medusa. Collect these and take them to Guard Belton. -->
@@ -561,6 +610,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1454" name="Wyrm's Tooth" type="EtcItem">
 		<!-- Sharp fang of a Wyrm. Collect these and take them to Guard Belton. -->
@@ -573,6 +623,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1455" name="Jonas' Salad Recipe" type="EtcItem">
 		<!-- Jonas' recipe for making marsh moss salad. -->
@@ -585,6 +636,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1456" name="Jonas' Sauce Recipe" type="EtcItem">
 		<!-- Jonas' recipe for making mandragora sauce. -->
@@ -597,6 +649,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1457" name="Jonas' Steak Recipe" type="EtcItem">
 		<!-- Jonas' recipe for making monster eye meat steak. -->
@@ -609,6 +662,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1458" name="Crystal (D-grade)" type="EtcItem">
 		<!-- Crystal of D-grade. -->
@@ -621,6 +675,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="commissionItemType" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1459" name="Crystal (C-grade)" type="EtcItem">
 		<!-- Crystal of C-grade. -->
@@ -633,6 +688,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="commissionItemType" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1460" name="Crystal (B-grade)" type="EtcItem">
 		<!-- Crystal of B-grade. -->
@@ -645,6 +701,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="commissionItemType" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1461" name="Crystal (A-grade)" type="EtcItem">
 		<!-- Crystal of A-grade. -->
@@ -657,6 +714,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="commissionItemType" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1462" name="Crystal (S-grade)" type="EtcItem">
 		<!-- Crystal of S-grade. -->
@@ -825,6 +883,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1474" name="Grave Robber's Head" type="EtcItem">
 		<!-- The head of goblin robbers, who damaged the graves of Orc ancestors. Collect 50 to take to Seer Livina. -->
@@ -837,6 +896,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1475" name="Black Soulstone" type="EtcItem">
 		<!-- Black soulstone pulled out of the heart of a Rakeclaw Imp. Collect these to take to Atuba Chief Varkees. -->
@@ -849,6 +909,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1476" name="Red Soulstone" type="EtcItem">
 		<!-- Red soulstone pulled out of the heart of a Rakeclaw Imp. Collect these to take to Atuba Chief Varkees. -->
@@ -861,6 +922,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1477" name="Maraku Werewolf Head" type="EtcItem">
 		<!-- The head of a Maraku werewolf that has been cut off after they were defeated. Collect 40 of these and take them to Prefect Brukurse. -->
@@ -873,6 +935,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1478" name="Blackwing Bat Fang" type="EtcItem">
 		<!-- Fang of a Blackwing Bat. Collect 70 of these and take them to Neruga Chief Tantus. -->
@@ -885,6 +948,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1479" name="Varangka's Parasite" type="EtcItem">
 		<!-- Evil parasite that can summon Varangka's Tracker. -->
@@ -897,6 +961,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1480" name="Kasha's Parasitic Spirit" type="EtcItem">
 		<!-- Parasite-type evil spirit that comes out of the grey bear polluted by kasha's evil spirit. This is the key calling forth the kasha totem spirit. -->
@@ -909,6 +974,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1481" name="Kasha's Crystal" type="EtcItem">
 		<!-- Crystal obtained by killing the grey bear totem polluted by kasha's evil spirit. Take this to Seer Tanapi. -->
@@ -921,6 +987,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1482" name="Black Wolf Pelt" type="EtcItem">
 		<!-- Pelt of a black wolf. Collect 40 to take to Maryse Redbonnet. -->
@@ -933,6 +1000,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1483" name="Goblin Necklace" type="EtcItem">
 		<!-- Necklace obtained by killing a low-level goblin. Collect these and take them to Golden Wheel's Spiron. -->
@@ -945,6 +1013,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1484" name="Goblin Pendant" type="EtcItem">
 		<!-- Necklace obtained by killing a high-level goblin. Collect these and take them to Golden Wheel's Spiron. -->
@@ -957,6 +1026,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1485" name="Goblin Lord Pendant" type="EtcItem">
 		<!-- Necklace obtained by killing the goblin lord. Collect these and take them to Golden Wheel's Spiron. -->
@@ -969,6 +1039,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1486" name="Suspicious Memo" type="EtcItem">
 		<!-- Suspicious memo obtained by killing a goblin brigand leader. Take this to Golden Wheel's Spiron. -->
@@ -981,6 +1052,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1487" name="Suspicious Contract" type="EtcItem">
 		<!-- Suspicious contract completed by collecting suspicious memos. This contract reveals that the Silver Scale Guild requested the brigands to attack the freight wagons. -->
@@ -993,6 +1065,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1488" name="Chrysolite Ore" type="EtcItem">
 		<!-- Chrysolite Ore received from defeating Utuku Orcs. Collect these and take them to Filaur of the Grey Pillar. -->
@@ -1005,6 +1078,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1489" name="Torn Map Piece" type="EtcItem">
 		<!-- Part of the map that reveals the hidden vein of Chrysolite. Collect 4 of these pieces to complete the map. -->
@@ -1017,6 +1091,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1490" name="Hidden Ore Map" type="EtcItem">
 		<!-- Map that reveals a hidden vein of Chrysolite. Take this to Filaur of the Grey Pillar. -->
@@ -1029,6 +1104,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1491" name="Bat Fang" type="EtcItem">
 		<!-- Fang taken by killing a blade bat or a barb bat. Collect 100 and take them to Bronze Key's Keef -->
@@ -1041,6 +1117,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1492" name="Floating Stone" type="EtcItem">
 		<!-- Stone that floats on water. Obtain it from a magical weaver. Collect 50 and take them to Black Anvil's Arin. -->
@@ -1053,6 +1130,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1493" name="Tarantula's Spider Silk" type="EtcItem">
 		<!-- The spider silk that makes when making their nests. Collect these and take them to Trader Mion. -->
@@ -1065,6 +1143,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1494" name="Tarantula Spinnerette" type="EtcItem">
 		<!-- Pocket shaped organ that makes spider silk. Take this to Defender Nathan. -->
@@ -1077,6 +1156,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1495" name="Giant Spider's Skin" type="EtcItem">
 		<!-- The husk of a giant spider that you peel off. Collect them and take them to Edmond. -->
@@ -1089,6 +1169,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1496" name="Mark of Flame" type="EtcItem">
 		<!-- This mark represents the qualification of Orc fighters. Take this and go to the Flame Guardian Vulkus. -->
@@ -1101,6 +1182,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1497" name="Necklace of Flame" type="EtcItem">
 		<!-- The Necklace of Flame given to you by Vulkus. Hand this to Pa'agrio Lord Kakai, king of the Orcs. -->
@@ -1113,6 +1195,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1498" name="Mining License" type="EtcItem">
 		<!-- License given to Dwarves to allow them to mine. Take this and go to Foreman Laferon. -->
@@ -1125,6 +1208,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1499" name="Laferon's Recommendation" type="EtcItem">
 		<!-- The recommendation of Foreman Laferon. Take this and go to First Elder Lockirin. -->
@@ -1137,5 +1221,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

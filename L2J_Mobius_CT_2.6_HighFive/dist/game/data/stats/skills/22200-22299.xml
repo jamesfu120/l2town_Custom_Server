@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="22200" levels="1" name="Transformation Scroll - Veil Master Event">
+	<skill id="22200" toLevel="1" name="Transformation Scroll - Veil Master Event">
 		<!-- Transformed into a Veil Master. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -16,7 +16,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -24,7 +24,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22201" levels="1" name="Transformation Scroll - Saber Tooth Tiger Event">
+	<skill id="22201" toLevel="1" name="Transformation Scroll - Saber Tooth Tiger Event">
 		<!-- Transformed into a Saber Tooth Tiger. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -40,7 +40,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -48,7 +48,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22202" levels="1" name="Transformation Scroll - Ol Mahum Event">
+	<skill id="22202" toLevel="1" name="Transformation Scroll - Ol Mahum Event">
 		<!-- Transformed into an Ol Mahum. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -64,7 +64,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -72,7 +72,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22203" levels="1" name="Transformation Scroll - Doll Blader Event">
+	<skill id="22203" toLevel="1" name="Transformation Scroll - Doll Blader Event">
 		<!-- Transformed into a Doll Blader. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -88,7 +88,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -96,7 +96,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22204" levels="1" name="Transformation Scroll - Zaken Event">
+	<skill id="22204" toLevel="1" name="Transformation Scroll - Zaken Event">
 		<!-- Transformed into Zaken. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -112,7 +112,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -120,7 +120,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22205" levels="1" name="Transformation Scroll - Anakim Event">
+	<skill id="22205" toLevel="1" name="Transformation Scroll - Anakim Event">
 		<!-- Transformed into Anakim. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -136,7 +136,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -144,7 +144,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22206" levels="1" name="Transformation Scroll - Venom Event">
+	<skill id="22206" toLevel="1" name="Transformation Scroll - Venom Event">
 		<!-- Transformed into Venom. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -160,7 +160,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -168,7 +168,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22207" levels="1" name="Transformation Scroll - Gordon Event">
+	<skill id="22207" toLevel="1" name="Transformation Scroll - Gordon Event">
 		<!-- Transformed into Gordon. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -184,7 +184,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -192,7 +192,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22208" levels="1" name="Transformation Scroll - Ranku Event">
+	<skill id="22208" toLevel="1" name="Transformation Scroll - Ranku Event">
 		<!-- Transformed into Ranku. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -208,7 +208,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -216,7 +216,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22209" levels="1" name="Transformation Scroll - Kechi Event">
+	<skill id="22209" toLevel="1" name="Transformation Scroll - Kechi Event">
 		<!-- Transformed into Kechi. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -232,7 +232,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -240,7 +240,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22210" levels="1" name="Transformation Scroll - Demon Prince Event">
+	<skill id="22210" toLevel="1" name="Transformation Scroll - Demon Prince Event">
 		<!-- Transformed into Demon Prince. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -256,7 +256,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -264,16 +264,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22211" levels="1" name="Blessed Scroll of Escape">
+	<skill id="22211" toLevel="1" name="Blessed Scroll of Escape">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 	</skill>
-	<skill id="22212" levels="1" name="Highest Power Quick Healing Potion">
+	<skill id="22212" toLevel="1" name="Highest Power Quick Healing Potion">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22213" levels="1" name="Mysterious Scroll - Prophecy of Wind">
+	<skill id="22213" toLevel="1" name="Mysterious Scroll - Prophecy of Wind">
 		<!-- For 60 minutes, receives help from a great spirit to increase Max HP by 20%, rate of critical attack by 20%, rate of Prominent Damage through magic damage by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, and Resistance to de-buff by 10%. Decreases Speed by 20%. Bestows the ability to recover as HP 5% of the standard short-range physical damage inflicted on the enemy. -->
 		<icon>icon.skill1357</icon>
 		<operateType>A2</operateType>
@@ -285,26 +285,72 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>21200</itemConsumeId> <!-- Mysterious Scroll - Prophecy of Wind -->
-		<magicLevel>1</magicLevel>
+		<magicLevel>3</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="critRate">1.2</mul>
-				<mul stat="critDmg">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<sub stat="debuffVuln">10</sub>
-				<mul stat="runSpd">0.8</mul>
-				<add stat="absorbDam">5</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22214" levels="1" name="MP Recovery Potion">
+	<skill id="22214" toLevel="1" name="MP Recovery Potion">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -312,7 +358,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>21210</itemConsumeId> <!-- MP Recovery Potion -->
-		<magicLevel>1</magicLevel>
+		<magicLevel>3</magicLevel>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="ManaHealPercent">
@@ -320,7 +366,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22215" levels="1" name="Vitality Replenishing Herb Tea">
+	<skill id="22215" toLevel="1" name="Vitality Replenishing Herb Tea">
 		<!-- For 30 minutes, Vitality is replenished when Exp. is acquired through hunting. -->
 		<icon>icon.etc_hot_spring_mineral_i00</icon>
 		<operateType>A2</operateType>
@@ -338,12 +384,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22216" levels="1" name="Transformation Scroll - Anakim">
+	<skill id="22216" toLevel="1" name="Transformation Scroll - Anakim">
 		<!-- Transformed into Anakim. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -359,7 +407,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>600000</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -367,7 +415,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22217" levels="1" name="Super Healthy Juice (HP)">
+	<skill id="22217" toLevel="1" name="Super Healthy Juice (HP)">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -383,7 +431,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22218" levels="1" name="Super Healthy Juice (HP)">
+	<skill id="22218" toLevel="1" name="Super Healthy Juice (HP)">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -399,7 +447,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22219" levels="1" name="Super Healthy Juice (CP)">
+	<skill id="22219" toLevel="1" name="Super Healthy Juice (CP)">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -415,7 +463,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22220" levels="1" name="Super Healthy Juice (CP)">
+	<skill id="22220" toLevel="1" name="Super Healthy Juice (CP)">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -431,7 +479,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22221" levels="1" name="Vitality Replenishing Beverage">
+	<skill id="22221" toLevel="1" name="Vitality Replenishing Beverage">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -443,11 +491,11 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22222" levels="1" name="Vitality Replenishing Beverage">
+	<skill id="22222" toLevel="1" name="Vitality Replenishing Beverage">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -459,11 +507,11 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22223" levels="1" name="Vitality Maintaining Potion">
+	<skill id="22223" toLevel="1" name="Vitality Maintaining Potion">
 		<!-- Vitality is maintained for 30 minutes. -->
 		<icon>BranchSys2.icon.br_essence_rose_i00</icon>
 		<operateType>A2</operateType>
@@ -479,12 +527,14 @@
 		<itemConsumeId>21251</itemConsumeId> <!-- Vitality Maintainig Potion (30 Minutes) -->
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="vitalityConsumeRate">0</mul>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22224" levels="1" name="Vitality Maintaining Potion">
+	<skill id="22224" toLevel="1" name="Vitality Maintaining Potion">
 		<!-- Vitality is maintained for 30 minutes. -->
 		<icon>BranchSys2.icon.br_essence_rose_i00</icon>
 		<operateType>A2</operateType>
@@ -500,122 +550,124 @@
 		<itemConsumeId>21252</itemConsumeId> <!-- Vitality Maintainig Potion (30 Minutes) - Event -->
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="vitalityConsumeRate">0</mul>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22225" levels="1" name="Gludio Homemade Cookie">
+	<skill id="22225" toLevel="1" name="Gludio Homemade Cookie">
 		<!-- Increases P. Atk. by 10% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22226" levels="1" name="Gludio Homemade Cookie">
+	<skill id="22226" toLevel="1" name="Gludio Homemade Cookie">
 		<!-- Increases P. Atk. by 10% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22227" levels="1" name="Dion Homemade Cookie">
+	<skill id="22227" toLevel="1" name="Dion Homemade Cookie">
 		<!-- Increases P. Def. by 15% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22228" levels="1" name="Dion Homemade Cookie">
+	<skill id="22228" toLevel="1" name="Dion Homemade Cookie">
 		<!-- Increases P. Def. by 15% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22229" levels="1" name="Aden Designer Cookie">
+	<skill id="22229" toLevel="1" name="Aden Designer Cookie">
 		<!-- For 60 minutes, receives help from a great spirit to recover 20% of HP, and to increase Max HP by 20%, the chance of prominent magic damage by 2, Critical Attack by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, Resistance to de-buffs by 10%, and Accuracy by 4. Decreases Speed by 20%. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22230" levels="1" name="Aden Designer Cookie">
+	<skill id="22230" toLevel="1" name="Aden Designer Cookie">
 		<!-- For 60 minutes, receives help from a great spirit to recover 20% of HP, and to increase Max HP by 20%, the chance of prominent magic damage by 2, Critical Attack by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, Resistance to de-buffs by 10%, and Accuracy by 4. Decreases Speed by 20%. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22231" levels="1" name="Giran Designer Cookie">
+	<skill id="22231" toLevel="1" name="Giran Designer Cookie">
 		<!-- Increases P. Def. against Critical by 30% for 60 minutes. When the target receives an attack above a certain amount of damage, the Critical Damage of general short-range physical attack is increased for 8 seconds. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22232" levels="1" name="Giran Designer Cookie">
+	<skill id="22232" toLevel="1" name="Giran Designer Cookie">
 		<!-- Increases P. Def. against Critical by 30% for 60 minutes. When the target receives an attack above a certain amount of damage, the Critical Damage of general short-range physical attack is increased for 8 seconds. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22233" levels="1" name="Rune Designer Cookie">
+	<skill id="22233" toLevel="1" name="Rune Designer Cookie">
 		<!-- Greatly increases the power of recharge received for 60 minutes. The amount of recovered MP may differ according to the level. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22234" levels="1" name="Rune Designer Cookie">
+	<skill id="22234" toLevel="1" name="Rune Designer Cookie">
 		<!-- Greatly increases the power of recharge received for 60 minutes. The amount of recovered MP may differ according to the level. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22235" levels="1" name="Crystal of Fortune Treasure Sack">
+	<skill id="22235" toLevel="1" name="Crystal of Fortune Treasure Sack">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22236" levels="1" name="Crystal of Fortune Treasure Sack">
+	<skill id="22236" toLevel="1" name="Crystal of Fortune Treasure Sack">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22237" levels="1" name="Enchant Scroll of Fortune Treasure Sack">
+	<skill id="22237" toLevel="1" name="Enchant Scroll of Fortune Treasure Sack">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22238" levels="1" name="Enchant Scroll of Fortune Treasure Sack">
+	<skill id="22238" toLevel="1" name="Enchant Scroll of Fortune Treasure Sack">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22239" levels="1" name="Bead of Fortune Treasure Sack">
+	<skill id="22239" toLevel="1" name="Bead of Fortune Treasure Sack">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22240" levels="1" name="Bead of Fortune Treasure Sack">
+	<skill id="22240" toLevel="1" name="Bead of Fortune Treasure Sack">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22241" levels="1" name="Rider Pouch">
+	<skill id="22241" toLevel="1" name="Rider Pouch">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22242" levels="1" name="Rider Pouch">
+	<skill id="22242" toLevel="1" name="Rider Pouch">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22243" levels="1" name="Fashion Pouch">
+	<skill id="22243" toLevel="1" name="Fashion Pouch">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22244" levels="1" name="Fashion Pouch">
+	<skill id="22244" toLevel="1" name="Fashion Pouch">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22245" levels="1" name="Buff Pouch">
+	<skill id="22245" toLevel="1" name="Buff Pouch">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22246" levels="1" name="Buff Pouch">
+	<skill id="22246" toLevel="1" name="Buff Pouch">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22247" levels="1" name="Olf's T-shirt Enchant Scroll">
+	<skill id="22247" toLevel="1" name="Olf's T-shirt Enchant Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22248" levels="1" name="Blessed Olf's T-shirt Enchant Scroll">
+	<skill id="22248" toLevel="1" name="Blessed Olf's T-shirt Enchant Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22249" levels="1" name="Birthday Cake">
+	<skill id="22249" toLevel="1" name="Birthday Cake">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
@@ -627,151 +679,174 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22250" levels="1" name="Birthday Cake Vitality Buff">
+	<skill id="22250" toLevel="1" name="Birthday Cake Vitality Buff">
 		<!-- Birthday Cake Vitality Buff. Maintains your Vitality at its current level. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
 		<abnormalType>VP_KEEP</abnormalType>
 		<affectRange>200</affectRange>
 		<effects>
-			<effect name="Buff">
-				<mul stat="vitalityConsumeRate">0</mul>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22251" levels="1" name="Honey Rice Cakes">
+	<skill id="22251" toLevel="1" name="Honey Rice Cakes">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22252" levels="1" name="Vitality Replenishing Beverage">
+	<skill id="22252" toLevel="1" name="Vitality Replenishing Beverage">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22253" levels="1" name="Energy of Prophecy">
+	<skill id="22253" toLevel="1" name="Energy of Prophecy">
 		<!-- For 60 minute(s), increases Max MP by 20%, MP recovery bonus by 20%, HP recovery bonus by 20%, the chance of prominent damage occurring through magic damage by 2, the power of critical attacks by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, and Resistance to de-buffs by 10%. Decreases Speed by 20% and MP consumption needed for skill use by 5%. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22254" levels="1" name="Blessed Olf's T-shirt Enchant Scroll">
+	<skill id="22254" toLevel="1" name="Blessed Olf's T-shirt Enchant Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22255" levels="1" name="Honey Rice Cakes">
+	<skill id="22255" toLevel="1" name="Honey Rice Cakes">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22256" levels="1" name="Might">
+	<skill id="22256" toLevel="1" name="Might">
 		<!-- Increases P. Atk. by 15% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22257" levels="1" name="Wind Walk">
+	<skill id="22257" toLevel="1" name="Wind Walk">
 		<!-- Increases Speed by 33 for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22258" levels="1" name="Haste">
+	<skill id="22258" toLevel="1" name="Haste">
 		<!-- Increases Atk. Spd. by 33% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22259" levels="1" name="Vampiric Rage">
+	<skill id="22259" toLevel="1" name="Vampiric Rage">
 		<!-- For 60 minutes, 9% of the standard short-range physical damage inflicted on the enemy is recovered as HP. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22260" levels="1" name="Berserker Spirit">
+	<skill id="22260" toLevel="1" name="Berserker Spirit">
 		<!-- Decreases P. Def. by 8%, M. Def. by 16%, and evasion by 4, and increases P. Atk. by 8%, M. Atk. by 16%, Atk. Spd. by 8%, Casting Spd. by 8%, and Speed by 8 for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22261" levels="1" name="Empower">
+	<skill id="22261" toLevel="1" name="Empower">
 		<!-- Increases M. Atk. power by 75% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22262" levels="1" name="Acumen">
+	<skill id="22262" toLevel="1" name="Acumen">
 		<!-- Increases Casting Spd. by 30% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22263" levels="1" name="Shield">
+	<skill id="22263" toLevel="1" name="Shield">
 		<!-- Increases P. Def. by 15% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22264" levels="1" name="Focus">
+	<skill id="22264" toLevel="1" name="Focus">
 		<!-- Increases Critical Rate by 30% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22265" levels="1" name="Death Whisper">
+	<skill id="22265" toLevel="1" name="Death Whisper">
 		<!-- Increases Critical Damage by 35% for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22266" levels="1" name="Guidance">
+	<skill id="22266" toLevel="1" name="Guidance">
 		<!-- Increases Accuracy by 4 for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22267" levels="1" name="Clarity">
+	<skill id="22267" toLevel="1" name="Clarity">
 		<!-- For 60 minutes, decreases physical skill exhaustion MP by 20%, magic skill exhaustion MP By 10%, and song/dance skill exhaustion MP by 20%. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22268" levels="1" name="Wild Magic">
+	<skill id="22268" toLevel="1" name="Wild Magic">
 		<!-- For 60 minutes, increases by 2 the damage rate of magic. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22269" levels="6" name="Concentration">
+	<skill id="22269" toLevel="6" name="Concentration">
 		<!-- Decreases magic cancel damage by 53 for 60 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22270" levels="1" name="Letter Collector's Gift">
+	<skill id="22270" toLevel="1" name="Letter Collector's Gift">
 		<!-- For 2 hours, increases Atk. Spd. by 15%, Casting Spd. by 15%, and Speed by 20. -->
 		<icon>BranchSys.icon.br_shield_bread_i01</icon>
-		<operateType>P</operateType>
-		<targetType>NONE</targetType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>7200</abnormalTime>
+		<abnormalType>EVENT_WIN</abnormalType>
 		<blockedInOlympiad>true</blockedInOlympiad>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<magicLevel>1</magicLevel>
+		<reuseDelay>3600000</reuseDelay>
+		<effects>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="22271" levels="1" name="Maestro's Key">
+	<skill id="22271" toLevel="1" name="Maestro's Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>40</castRange>
 		<effectPoint>-8</effectPoint>
 		<effectRange>400</effectRange>
 		<hitTime>500</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<magicLevel>85</magicLevel>
+		<magicLevel>80</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="109">
-			<target npcType="Chest" />
-		</conditions>
 		<effects>
 			<effect name="OpenChest" />
 		</effects>
 	</skill>
-	<skill id="22272" levels="1" name="Beginner Adventurer's Treasure Sack">
+	<skill id="22272" toLevel="1" name="Beginner Adventurer's Treasure Sack">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>21747</itemConsumeId> <!-- Beginner Adventurer's Treasure Sack -->
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1149,353 +1224,140 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22273" levels="1" name="Experienced Adventurer's Treasure Sack">
+	<skill id="22273" toLevel="1" name="Experienced Adventurer's Treasure Sack">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>21748</itemConsumeId> <!-- Experienced Adventurer's Treasure Sack -->
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>40</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
-					<item chance="4.16">
+					<item chance="5.45">
 						<item id="78" count="1" /> <!-- Great Sword -->
 					</item>
-					<item chance="4.16">
-						<item id="79" count="1" /> <!-- Sword of Damascus -->
+					<item chance="5.45">
+						<item id="2571" count="1" /> <!-- Stormbringer*Samurai Long sword -->
 					</item>
-					<item chance="2.5">
-						<item id="80" count="1" /> <!-- Tallum Blade -->
-					</item>
-					<item chance="2.5">
-						<item id="81" count="1" /> <!-- Dragon Slayer -->
-					</item>
-					<item chance="0.45">
-						<item id="82" count="1" /> <!-- Gaz Blade -->
-					</item>
-					<item chance="2.5">
-						<item id="85" count="1" /> <!-- Phantom Sword -->
-					</item>
-					<item chance="4.16">
-						<item id="91" count="1" /> <!-- Heavy War Axe -->
-					</item>
-					<item chance="4.16">
-						<item id="92" count="1" /> <!-- Sprite's Staff -->
-					</item>
-					<item chance="4.16">
-						<item id="97" count="1" /> <!-- Lance -->
-					</item>
-					<item chance="2.5">
-						<item id="98" count="1" /> <!-- Halberd -->
-					</item>
-					<item chance="4.16">
-						<item id="142" count="1" /> <!-- Keshanberk -->
-					</item>
-					<item chance="4.16">
-						<item id="146" count="1" /> <!-- Ghoulbane -->
-					</item>
-					<item chance="2.5">
-						<item id="147" count="1" /> <!-- Tear of Darkness -->
-					</item>
-					<item chance="4.16">
-						<item id="148" count="1" /> <!-- Sword of Valhalla -->
-					</item>
-					<item chance="2.5">
-						<item id="149" count="1" /> <!-- Sword of Life -->
-					</item>
-					<item chance="2.5">
-						<item id="150" count="1" /> <!-- Elemental Sword -->
-					</item>
-					<item chance="2.5">
-						<item id="151" count="1" /> <!-- Sword of Miracles -->
-					</item>
-					<item chance="2.5">
-						<item id="164" count="1" /> <!-- Elysian -->
-					</item>
-					<item chance="4.16">
-						<item id="171" count="1" /> <!-- Deadman's Glory -->
-					</item>
-					<item chance="4.16">
-						<item id="175" count="1" /> <!-- Art of Battle Axe -->
-					</item>
-					<item chance="4.16">
-						<item id="207" count="1" /> <!-- Staff of Phantom -->
-					</item>
-					<item chance="4.16">
-						<item id="208" count="1" /> <!-- Staff of Seal -->
-					</item>
-					<item chance="4.16">
-						<item id="209" count="1" /> <!-- Divine Staff -->
-					</item>
-					<item chance="4.16">
-						<item id="210" count="1" /> <!-- Staff of Evil Spirits -->
-					</item>
-					<item chance="4.16">
-						<item id="211" count="1" /> <!-- Staff of Nobility -->
-					</item>
-					<item chance="2.5">
-						<item id="212" count="1" /> <!-- Dasparion's Staff -->
-					</item>
-					<item chance="2.5">
-						<item id="213" count="1" /> <!-- Branch of the Mother Tree -->
-					</item>
-					<item chance="4.16">
-						<item id="229" count="1" /> <!-- Kris -->
-					</item>
-					<item chance="4.16">
-						<item id="234" count="1" /> <!-- Demon's Dagger -->
-					</item>
-					<item chance="2.5">
-						<item id="235" count="1" /> <!-- Bloody Orchid -->
-					</item>
-					<item chance="2.5">
-						<item id="236" count="1" /> <!-- Soul Separator -->
-					</item>
-					<item chance="4.16">
-						<item id="243" count="1" /> <!-- Hell Knife -->
-					</item>
-					<item chance="4.16">
-						<item id="264" count="1" /> <!-- Pata -->
-					</item>
-					<item chance="4.16">
-						<item id="267" count="1" /> <!-- Arthro Nail -->
-					</item>
-					<item chance="4.16">
-						<item id="268" count="1" /> <!-- Bellion Cestus -->
-					</item>
-					<item chance="2.5">
-						<item id="269" count="1" /> <!-- Blood Tornado -->
-					</item>
-					<item chance="2.5">
-						<item id="270" count="1" /> <!-- Dragon Grinder -->
-					</item>
-					<item chance="4.16">
-						<item id="284" count="1" /> <!-- Dark Elven Long Bow -->
-					</item>
-					<item chance="4.16">
-						<item id="287" count="1" /> <!-- Bow of Peril -->
-					</item>
-					<item chance="2.5">
-						<item id="288" count="1" /> <!-- Carnage Bow -->
-					</item>
-					<item chance="2.5">
-						<item id="289" count="1" /> <!-- Soul Bow -->
-					</item>
-					<item chance="4.16">
+					<item chance="5.45">
 						<item id="300" count="1" /> <!-- Great Axe -->
 					</item>
-					<item chance="2.5">
-						<item id="304" count="1" /> <!-- Orcish Halberd -->
+					<item chance="5.45">
+						<item id="284" count="1" /> <!-- Dark Elven Long Bow -->
 					</item>
-					<item chance="2.5">
-						<item id="305" count="1" /> <!-- Tallum Glaive -->
+					<item chance="5.45">
+						<item id="142" count="1" /> <!-- Keshanberk -->
 					</item>
-					<item chance="4.16">
-						<item id="335" count="1" /> <!-- Soul Crystal -->
+					<item chance="5.45">
+						<item id="267" count="1" /> <!-- Arthro Nail -->
 					</item>
-					<item chance="4.16">
-						<item id="336" count="1" /> <!-- Scroll of Mana -->
+					<item chance="5.45">
+						<item id="229" count="1" /> <!-- Kris -->
 					</item>
-					<item chance="4.16">
-						<item id="337" count="1" /> <!-- Scroll of Massacre -->
+					<item chance="5.45">
+						<item id="148" count="1" /> <!-- Sword of Valhalla -->
 					</item>
-					<item chance="4.16">
-						<item id="338" count="1" /> <!-- Wyvern's Skull -->
+					<item chance="5.45">
+						<item id="243" count="1" /> <!-- Hell Knife -->
 					</item>
-					<item chance="4.16">
-						<item id="339" count="1" /> <!-- Blood Crystal -->
+					<item chance="5.45">
+						<item id="92" count="1" /> <!-- Sprite's Staff -->
 					</item>
-					<item chance="4.16">
-						<item id="340" count="1" /> <!-- Unicorn's Horn -->
-					</item>
-					<item chance="2.5">
-						<item id="341" count="1" /> <!-- Forgotten Tome -->
-					</item>
-					<item chance="2.5">
-						<item id="342" count="1" /> <!-- Enchanted Flute -->
-					</item>
-					<item chance="2.5">
-						<item id="343" count="1" /> <!-- Headless Arrow -->
-					</item>
-					<item chance="2.5">
-						<item id="344" count="1" /> <!-- Proof of Overlord -->
-					</item>
-					<item chance="2.5">
-						<item id="345" count="1" /> <!-- Deathbringer Sword -->
-					</item>
-					<item chance="0.45">
-						<item id="346" count="1" /> <!-- Tears of Fallen Angel -->
-					</item>
-					<item chance="2.5">
-						<item id="2500" count="1" /> <!-- Dark Legion's Edge -->
-					</item>
-					<item chance="2.5">
-						<item id="2504" count="1" /> <!-- Meteor Shower -->
-					</item>
-					<item chance="0.45">
-						<item id="6364" count="1" /> <!-- Forgotten Blade -->
-					</item>
-					<item chance="0.45">
-						<item id="6365" count="1" /> <!-- Basalt Battlehammer -->
-					</item>
-					<item chance="0.45">
-						<item id="6366" count="1" /> <!-- Imperial Staff -->
-					</item>
-					<item chance="0.45">
-						<item id="6367" count="1" /> <!-- Angel Slayer -->
-					</item>
-					<item chance="0.45">
-						<item id="6368" count="1" /> <!-- Shining Bow -->
-					</item>
-					<item chance="0.45">
-						<item id="6369" count="1" /> <!-- Dragon Hunter Axe -->
-					</item>
-					<item chance="0.45">
-						<item id="6370" count="1" /> <!-- Saint Spear -->
-					</item>
-					<item chance="0.45">
-						<item id="6371" count="1" /> <!-- Demon Splinter -->
-					</item>
-					<item chance="0.45">
-						<item id="6372" count="1" /> <!-- Heaven's Divider -->
-					</item>
-					<item chance="0.45">
-						<item id="6579" count="1" /> <!-- Arcana Mace -->
-					</item>
-					<item chance="0.45">
-						<item id="7575" count="1" /> <!-- Draconic Bow -->
-					</item>
-					<item chance="4.16">
-						<item id="7883" count="1" /> <!-- Guardian Sword -->
-					</item>
-					<item chance="2.5">
-						<item id="7884" count="1" /> <!-- Infernal Master -->
-					</item>
-					<item chance="4.16">
-						<item id="7889" count="1" /> <!-- Wizard's Tear -->
-					</item>
-					<item chance="4.16">
+					<item chance="5.45">
 						<item id="7892" count="1" /> <!-- Spell Breaker -->
 					</item>
-					<item chance="4.16">
-						<item id="7893" count="1" /> <!-- Kaim Vanul's Bones -->
+					<item chance="5.45">
+						<item id="91" count="1" /> <!-- Heavy War Axe -->
 					</item>
-					<item chance="2.5">
-						<item id="7894" count="1" /> <!-- Spiritual Eye -->
+					<item chance="2.4">
+						<item id="98" count="1" /> <!-- Halberd -->
 					</item>
-					<item chance="2.5">
-						<item id="7895" count="1" /> <!-- Flaming Dragon Skull -->
+					<item chance="2.4">
+						<item id="5233" count="1" /> <!-- Keshanberk*Keshanberk -->
 					</item>
-					<item chance="2.5">
+					<item chance="2.4">
+						<item id="80" count="1" /> <!-- Tallum Blade -->
+					</item>
+					<item chance="2.4">
+						<item id="235" count="1" /> <!-- Bloody Orchid -->
+					</item>
+					<item chance="2.4">
+						<item id="269" count="1" /> <!-- Blood Tornado -->
+					</item>
+					<item chance="2.4">
+						<item id="288" count="1" /> <!-- Carnage Bow -->
+					</item>
+					<item chance="2.4">
+						<item id="7884" count="1" /> <!-- Infernal Master -->
+					</item>
+					<item chance="2.4">
+						<item id="2504" count="1" /> <!-- Meteor Shower -->
+					</item>
+					<item chance="2.4">
+						<item id="150" count="1" /> <!-- Elemental Sword -->
+					</item>
+					<item chance="2.4">
 						<item id="7899" count="1" /> <!-- Destroyer Hammer -->
 					</item>
-					<item chance="4.16">
-						<item id="7900" count="1" /> <!-- Ice Storm Hammer -->
+					<item chance="2.4">
+						<item id="212" count="1" /> <!-- Dasparion's Staff -->
 					</item>
-					<item chance="4.16">
-						<item id="7901" count="1" /> <!-- Star Buster -->
+					<item chance="0.7">
+						<item id="6364" count="1" /> <!-- Forgotten Blade -->
 					</item>
-					<item chance="2.5">
-						<item id="7902" count="1" /> <!-- Doom Crusher -->
+					<item chance="0.7">
+						<item id="6365" count="1" /> <!-- Basalt Battlehammer -->
 					</item>
-					<item chance="2.5">
-						<item id="8678" count="1" /> <!-- Sirra's Blade -->
+					<item chance="0.7">
+						<item id="6366" count="1" /> <!-- Imperial Staff -->
 					</item>
-					<item chance="2.5">
-						<item id="8682" count="1" /> <!-- Naga Storm -->
+					<item chance="0.7">
+						<item id="6367" count="1" /> <!-- Angel Slayer -->
 					</item>
-					<item chance="2.5">
-						<item id="8683" count="1" /> <!-- Tiphon's Spear -->
+					<item chance="0.7">
+						<item id="6368" count="1" /> <!-- Shining Bow -->
 					</item>
-					<item chance="2.5">
-						<item id="8684" count="1" /> <!-- Shyeed's Bow -->
+					<item chance="0.7">
+						<item id="6369" count="1" /> <!-- Dragon Hunter Axe -->
 					</item>
-					<item chance="2.5">
-						<item id="8685" count="1" /> <!-- Sobekk's Hurricane -->
+					<item chance="0.7">
+						<item id="6370" count="1" /> <!-- Saint Spear -->
 					</item>
-					<item chance="2.5">
-						<item id="8686" count="1" /> <!-- Themis' Tongue -->
+					<item chance="0.7">
+						<item id="6371" count="1" /> <!-- Demon Splinter -->
 					</item>
-					<item chance="2.5">
-						<item id="8688" count="1" /> <!-- Daimon Crystal -->
+					<item chance="0.7">
+						<item id="6372" count="1" /> <!-- Heaven's Divider -->
 					</item>
-					<item chance="4.16">
-						<item id="9304" count="1" /> <!-- Military Fleuret -->
+					<item chance="0.7">
+						<item id="6580" count="1" /> <!-- Tallum Blade*Dark Legion's Edge -->
 					</item>
-					<item chance="4.16">
-						<item id="9308" count="1" /> <!-- Innominate Victory -->
-					</item>
-					<item chance="4.16">
-						<item id="9312" count="1" /> <!-- Peacemaker -->
-					</item>
-					<item chance="4.16">
-						<item id="9316" count="1" /> <!-- Colichemarde -->
-					</item>
-					<item chance="4.16">
-						<item id="9320" count="1" /> <!-- Dismantler -->
-					</item>
-					<item chance="4.16">
-						<item id="9324" count="1" /> <!-- Hell Hound -->
-					</item>
-					<item chance="2.5">
-						<item id="9328" count="1" /> <!-- White Lightning -->
-					</item>
-					<item chance="2.5">
-						<item id="9332" count="1" /> <!-- Divine Pain -->
-					</item>
-					<item chance="2.5">
-						<item id="9336" count="1" /> <!-- Doomchanter -->
-					</item>
-					<item chance="2.5">
-						<item id="9340" count="1" /> <!-- Lacerator -->
-					</item>
-					<item chance="2.5">
-						<item id="9344" count="1" /> <!-- Undertaker -->
-					</item>
-					<item chance="2.5">
-						<item id="9348" count="1" /> <!-- Reaper -->
-					</item>
-					<item chance="2.5">
-						<item id="9352" count="1" /> <!-- Éclair Bijou -->
-					</item>
-					<item chance="2.5">
-						<item id="9356" count="1" /> <!-- Durendal -->
-					</item>
-					<item chance="2.5">
-						<item id="9360" count="1" /> <!-- Screaming Vengeance -->
-					</item>
-					<item chance="0.45">
-						<item id="9364" count="1" /> <!-- Laevateinn -->
-					</item>
-					<item chance="0.45">
-						<item id="9368" count="1" /> <!-- Gram -->
-					</item>
-					<item chance="0.45">
-						<item id="9372" count="1" /> <!-- Sarunga -->
+					<item chance="0.7">
+						<item id="7575" count="1" /> <!-- Draconic Bow -->
 					</item>
 				</items>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22274" levels="1" name="Great Adventurer's Treasure Sack">
+	<skill id="22274" toLevel="1" name="Great Adventurer's Treasure Sack">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>21749</itemConsumeId> <!-- Great Adventurer's Treasure Sack -->
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1624,18 +1486,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22275" levels="1" name="Rune Jewelry Box - Crystal">
+	<skill id="22275" toLevel="1" name="Rune Jewelry Box - Crystal">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>21751</itemConsumeId> <!-- Rune Jewelry Box - Crystal -->
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1662,18 +1524,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22276" levels="1" name="Rune Jewelry Box - Talisman">
+	<skill id="22276" toLevel="1" name="Rune Jewelry Box - Talisman">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>21752</itemConsumeId> <!-- Rune Jewelry Box - Talisman -->
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1949,64 +1811,100 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22277" levels="1" name="Pablo's Box">
+	<skill id="22277" toLevel="1" name="Pablo's Box">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>21753</itemConsumeId> <!-- Pablo's Box -->
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="10">
+						<item id="21122" count="1" /> <!-- Gold-rimmed Glasses -->
+					</item>
+					<item chance="16">
+						<item id="21118" count="1" /> <!-- Preying Mantis Hat -->
+					</item>
+					<item chance="16">
+						<item id="21116" count="1" /> <!-- Ladybug Hat -->
+					</item>
+					<item chance="16">
+						<item id="21114" count="1" /> <!-- Beetle Hat -->
+					</item>
+					<item chance="16">
+						<item id="21112" count="1" /> <!-- Stag Beetle Hat -->
+					</item>
+					<item chance="16">
+						<item id="21120" count="1" /> <!-- Grasshopper Hat -->
+					</item>
+					<item chance="5">
+						<item id="21126" count="1" /> <!-- Warrior's Helmet -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="22278" toLevel="1" name="Large Ancient Weapon">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22278" levels="1" name="Large Ancient Weapon">
+	<skill id="22279" toLevel="1" name="Giant Ancient Weapon">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22279" levels="1" name="Giant Ancient Weapon">
+	<skill id="22280" toLevel="1" name="Small Ancient Jewel">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22280" levels="1" name="Small Ancient Jewel">
+	<skill id="22281" toLevel="1" name="Large Ancient Jewel">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22281" levels="1" name="Large Ancient Jewel">
+	<skill id="22282" toLevel="1" name="Giant Ancient Jewel">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22282" levels="1" name="Giant Ancient Jewel">
-		<operateType>P</operateType>
-		<targetType>NONE</targetType>
-	</skill>
-	<skill id="22283" levels="1" name="PC Cafe Blessing">
+	<skill id="22283" toLevel="1" name="PC Cafe Blessing">
 		<!-- For 20 minute(s), recovers Vitality when Exp. is acquired through hunting. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22284" levels="1" name="PC Cafe Energy">
+	<skill id="22284" toLevel="1" name="PC Cafe Energy">
 		<!-- For 60 minute(s), Vitality is replenished when Exp. is acquired through hunting. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22285" levels="1" name="PC Cafe Energy">
+	<skill id="22285" toLevel="1" name="PC Cafe Energy">
 		<!-- For 2 hours, recovers Vitality when Exp. is acquired through hunting. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22286" levels="1" name="PC Cafe Energy">
+	<skill id="22286" toLevel="1" name="PC Cafe Energy">
 		<!-- For 3 hours, recovers Vitality when Exp. is acquired through hunting. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22287" levels="1" name="PC Cafe Energy">
+	<skill id="22287" toLevel="1" name="PC Cafe Energy">
 		<!-- For 4 hours, recovers Vitality when Exp. is acquired through hunting. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22288" levels="1" name="PC Cafe Energy Pack">
+	<skill id="22288" toLevel="1" name="PC Cafe Energy Pack">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22289" levels="1" name="Santa Claus's Treasure Box">
+	<skill id="22289" toLevel="1" name="Santa Claus's Treasure Box">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="22290" levels="1" name="Scroll: Valakas Call">
+	<skill id="22290" toLevel="1" name="Scroll: Valakas Call">
 		<icon>BranchSys2.icon.call_of_fire_dragon</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2016,13 +1914,16 @@
 		<itemConsumeId>21895</itemConsumeId> <!-- Scroll: Valakas Call -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -2032,7 +1933,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22291" levels="1" name="Jewel of Valakas">
+	<skill id="22291" toLevel="1" name="Jewel of Valakas">
 		<icon>BranchSys2.icon.orb_of_fire_dragon</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2040,13 +1941,16 @@
 		<isMagic>2</isMagic>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -2056,7 +1960,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22292" levels="1" name="Scroll: Antharas Call">
+	<skill id="22292" toLevel="1" name="Scroll: Antharas Call">
 		<icon>BranchSys2.icon.call_of_earth_dragon</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2067,13 +1971,16 @@
 		<itemConsumeId>21897</itemConsumeId> <!-- Scroll: Antharas Call -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -2083,7 +1990,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22293" levels="1" name="Jewel of Antharas">
+	<skill id="22293" toLevel="1" name="Jewel of Antharas">
 		<icon>BranchSys2.icon.orb_of_earth_dragon</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2092,13 +1999,16 @@
 		<isMagic>2</isMagic>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -2108,12 +2018,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22294" levels="1" name="Totem of Body">
+	<skill id="22294" toLevel="1" name="Totem of Body">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>85</magicLevel>
-		<reuseDelay>600</reuseDelay>
+		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="SummonNpc">
 				<npcId>143</npcId>
@@ -2122,12 +2032,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22295" levels="1" name="Totem of Spirit">
+	<skill id="22295" toLevel="1" name="Totem of Spirit">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>85</magicLevel>
-		<reuseDelay>600</reuseDelay>
+		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="SummonNpc">
 				<npcId>144</npcId>
@@ -2136,13 +2046,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22296" levels="1" name="Totem of Courage">
+	<skill id="22296" toLevel="1" name="Totem of Courage">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<despawnDelay>1800000</despawnDelay>
 		<magicLevel>85</magicLevel>
-		<reuseDelay>600</reuseDelay>
+		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="SummonNpc">
 				<npcId>145</npcId>
@@ -2151,12 +2061,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22297" levels="1" name="Totem of Fortitude">
+	<skill id="22297" toLevel="1" name="Totem of Fortitude">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>85</magicLevel>
-		<reuseDelay>600</reuseDelay>
+		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="SummonNpc">
 				<npcId>146</npcId>
@@ -2165,10 +2075,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22298" levels="1" name="Refined Red Dragon Blood">
+	<skill id="22298" toLevel="1" name="Refined Red Dragon Blood">
 		<icon>BranchSys2.icon.refined_red_blood_of_dragon</icon>
 		<operateType>A1</operateType>
-		<targetType>PARTY</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>PARTY</affectScope>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
@@ -2179,10 +2090,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22299" levels="1" name="Refined Blue Dragon Blood">
+	<skill id="22299" toLevel="1" name="Refined Blue Dragon Blood">
 		<icon>BranchSys2.icon.refined_blue_blood_of_dragon</icon>
 		<operateType>A1</operateType>
-		<targetType>PARTY</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>PARTY</affectScope>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>

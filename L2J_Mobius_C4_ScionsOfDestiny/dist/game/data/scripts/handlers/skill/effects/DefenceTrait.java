@@ -21,103 +21,89 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.TraitType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Defence Trait effect implementation.
+ * This class handles the logic for the {@code DefenceTrait} effect.<br>
+ * It manages how defensive traits are applied to a {@code Creature}.
  * @author NosBit
  */
 public class DefenceTrait extends AbstractEffect
 {
 	private final Map<TraitType, Float> _defenceTraits = new EnumMap<>(TraitType.class);
 	
-	public DefenceTrait(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code DefenceTrait} effect.<br>
+	 * This constructor initializes the defense traits from a provided set.<br>
+	 * It ensures that the input parameters are not empty.
+	 * @param params The {@code StatSet} containing the trait types and their values.
+	 */
+	public DefenceTrait(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		if (params.isEmpty())
 		{
-			LOGGER.warning(getClass().getSimpleName() + ": must have parameters.");
-			return;
+			throw new IllegalArgumentException(getClass().getSimpleName() + ": must have parameters.");
 		}
 		
 		for (Entry<String, Object> param : params.getSet().entrySet())
 		{
-			try
+			_defenceTraits.put(TraitType.valueOf(param.getKey()), Float.parseFloat((String) param.getValue()) / 100);
+		}
+	}
+	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies defense traits to the target creature.<br>
+	 * It checks if a trait value is less than {@code 1.0f}.<br>
+	 * If it is lower, it merges as a defense trait.<br>
+	 * Otherwise, it marks the trait as invulnerable.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used to trigger this effect.
+	 */
+	@Override
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
+	{
+		for (Entry<TraitType, Float> trait : _defenceTraits.entrySet())
+		{
+			final float traitValue = trait.getValue().floatValue();
+			if (traitValue < 1.0f)
 			{
-				final float value = Float.parseFloat((String) param.getValue());
-				if (value == 0)
-				{
-					continue;
-				}
-				
-				final TraitType traitType = TraitType.valueOf(param.getKey());
-				_defenceTraits.put(traitType, (value + 100) / 100);
+				effected.getStat().mergeDefenceTrait(trait.getKey(), traitValue);
 			}
-			catch (NumberFormatException e)
+			else
 			{
-				LOGGER.warning(getClass().getSimpleName() + ": value of " + param.getKey() + " must be float value " + param.getValue() + " found.");
-			}
-			catch (Exception e)
-			{
-				LOGGER.warning(getClass().getSimpleName() + ": value of TraitType enum required but found: " + param.getValue());
+				effected.getStat().mergeInvulnerableTrait(trait.getKey());
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes all defense traits from the {@code effected} creature.<br>
+	 * It also removes invulnerability traits if they were applied.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
-		final CreatureStat charStat = effected.getStat();
-		synchronized (charStat.getDefenceTraits())
+		for (Entry<TraitType, Float> trait : _defenceTraits.entrySet())
 		{
-			for (Entry<TraitType, Float> trait : _defenceTraits.entrySet())
+			final float traitValue = trait.getValue().floatValue();
+			if (traitValue < 1.0f)
 			{
-				if (trait.getValue() < 2.0f)
-				{
-					if (charStat.getDefenceTraitsCount()[trait.getKey().ordinal()] == 0)
-					{
-						continue;
-					}
-					
-					charStat.getDefenceTraits()[trait.getKey().ordinal()] /= trait.getValue();
-					charStat.getDefenceTraitsCount()[trait.getKey().ordinal()]--;
-				}
-				else
-				{
-					if (charStat.getTraitsInvul()[trait.getKey().ordinal()] == 0)
-					{
-						continue;
-					}
-					
-					charStat.getTraitsInvul()[trait.getKey().ordinal()]--;
-				}
+				effected.getStat().removeDefenceTrait(trait.getKey(), traitValue);
 			}
-		}
-	}
-	
-	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
-	{
-		final CreatureStat charStat = effected.getStat();
-		synchronized (charStat.getDefenceTraits())
-		{
-			for (Entry<TraitType, Float> trait : _defenceTraits.entrySet())
+			else
 			{
-				if (trait.getValue() < 2.0f)
-				{
-					charStat.getDefenceTraits()[trait.getKey().ordinal()] *= trait.getValue();
-					charStat.getDefenceTraitsCount()[trait.getKey().ordinal()]++;
-				}
-				else
-				{
-					charStat.getTraitsInvul()[trait.getKey().ordinal()]++;
-				}
+				effected.getStat().removeInvulnerableTrait(trait.getKey());
 			}
 		}
 	}

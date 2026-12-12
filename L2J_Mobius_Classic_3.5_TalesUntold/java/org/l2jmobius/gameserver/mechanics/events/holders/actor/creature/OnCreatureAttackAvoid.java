@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
- * An instantly executed event when Creature attack miss Creature.
+ * This event is triggered instantly when a {@code Creature} fails to hit another {@code Creature}.<br>
+ * It allows for custom logic to be executed specifically during an attack miss.
  * @author Zealar
  */
 public class OnCreatureAttackAvoid implements IBaseEvent
@@ -30,6 +31,12 @@ public class OnCreatureAttackAvoid implements IBaseEvent
 	private final Creature _target;
 	private final boolean _damageOverTime;
 	
+	/**
+	 * Creates the event for one dispatch.
+	 * @param attacker the attacking creature
+	 * @param target the creature that is attacked
+	 * @param damageOverTime whether the damage came from a damage over time effect
+	 */
 	public OnCreatureAttackAvoid(Creature attacker, Creature target, boolean damageOverTime)
 	{
 		_attacker = attacker;
@@ -37,21 +44,42 @@ public class OnCreatureAttackAvoid implements IBaseEvent
 		_damageOverTime = damageOverTime;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} that initiated the attack.<br>
+	 * This method returns the attacker associated with this event.
+	 * @return the {@code Creature} who performed the attack.
+	 */
 	public Creature getAttacker()
 	{
 		return _attacker;
 	}
 	
+	/**
+	 * Retrieves the creature that was targeted by the attack.<br>
+	 * Returns the {@code Creature} object associated with this event.
+	 * @return The target {@code Creature}.
+	 */
 	public Creature getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Checks if the event represents a damage over time effect.<br>
+	 * Returns {@code true} if it is a damage over time effect.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The status of the damage over time flag.
+	 */
 	public boolean isDamageOverTime()
 	{
 		return _damageOverTime;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns the {@code EventType} associated with an attack being avoided.
+	 * @return the {@code EventType} for this specific event.
+	 */
 	@Override
 	public EventType getType()
 	{

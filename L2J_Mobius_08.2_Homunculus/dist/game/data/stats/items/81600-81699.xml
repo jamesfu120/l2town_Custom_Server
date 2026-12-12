@@ -561,6 +561,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81642" name="Anniversary Happy Wishes Gift" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain Anniversary Agathion Charm: Guardian Angel Chuchu, Lilly's Special Anniversary Transformation Candy, Freya's Ice Rose (60 pcs.), Glowing Dragon's Attribute Potion (60 pcs.), Emperor's Special Cocktail (30 pcs.), Anniversary Cake (30 pcs.). -->
@@ -1124,6 +1125,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81677" name="Lucky Pumpkin Cheese" additionalName="Event" type="EtcItem">
 		<!-- A tasty cheese cooked by Stray Rat. When used, may summon either Year of the Rat, or Chatty Rat. -->
@@ -1135,6 +1137,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81678" name="Magic Dumpling Soup" additionalName="Event" type="EtcItem">
 		<!-- Hot soup cooked by rats for Year of the Rat. For 30 min., damage +10%, received damage -10%, Vitality bonus +30%. -->
@@ -1145,6 +1148,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81679" name="Night Goblin's Supply Pack" type="EtcItem">
 		<!-- Double-click to obtain one of the following rewards at random: Freya's Ice Rose (5 pcs.), Shining Nevit's Gold Hourglass (3 pcs.), Glowing Dragon's Attribute Potion (5 pcs.), Emperor's Special Cocktail (3 pcs.). Also there is a low chance to obtain a rare item. -->
@@ -1162,6 +1166,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81681" name="White Day Chocolate 72%" additionalName="Event" type="EtcItem">
 		<!-- Chocolate of 72% cocoa. For 10 min., STR/ INT/ CON/ MEN/ DEX/ WIT +1, Attribute Attack/ Resistance +15, Speed +7, P./ M. Atk. +3%, Vitality bonus +20%. -->
@@ -1172,6 +1177,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81682" name="White Day Chocolate 99%" additionalName="Event" type="EtcItem">
 		<!-- Chocolate of 99% cocoa. For 10 min., all stats +1, Attribute Attack/ Resistance +70, Speed +15, P./ M. Atk. +10%, P. Critical Damage and P./ M. Skill Critical Damage +5%, Vitality bonus +50%. -->
@@ -1182,6 +1188,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81683" name="White Day Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A present for White Day from Violet. It's carefully and lovely wrapped. Double-click to obtain one of the following items: Bloody Weapon Enhancement Stone, Blessed Valakas' Necklace, Blessed Antharas' Earring, Lindvior's Earring, +8 Fallen Angel's Ring Pack, +8 Angel Necklace/ Earring/ Ring Pack, Sayha's Talisman Lv. 9, Forgotten Spellbook Chapter 1, Jewel Energy, various supplies. -->
@@ -1206,6 +1213,7 @@
 		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
 		<set name="weight" val="10" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39679" level="1" /> <!-- Blessed Scroll: Enchant Artifact Book -->
 		</skills>
@@ -1282,6 +1290,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39682" level="1" /> <!-- Corroded Fields's Time Stone -->
 		</skills>

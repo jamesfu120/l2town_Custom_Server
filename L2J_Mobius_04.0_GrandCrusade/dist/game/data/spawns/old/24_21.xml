@@ -1,450 +1,1007 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_01" minZ="-3748" maxZ="-3548">
+				<node x="135505" y="113767" />
+				<node x="135809" y="113732" />
+				<node x="135719" y="115107" />
+				<node x="135385" y="114998" />
+				<node x="135133" y="114652" />
+				<node x="135107" y="114176" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_02" minZ="-3760" maxZ="-3560">
+				<node x="136352" y="113594" />
+				<node x="136640" y="113684" />
+				<node x="137048" y="114204" />
+				<node x="137079" y="114721" />
+				<node x="136228" y="115234" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_04" minZ="-3776" maxZ="-3576">
+				<node x="139450" y="114237" />
+				<node x="140563" y="113691" />
+				<node x="141298" y="114113" />
+				<node x="141316" y="114663" />
+				<node x="140377" y="115240" />
+				<node x="139488" y="114608" />
+			</territory>
+		</territories>
+		<npc id="22839" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_05" minZ="-3763" maxZ="-3563">
+				<node x="141349" y="114106" />
+				<node x="141762" y="114300" />
+				<node x="142202" y="114564" />
+				<node x="141943" y="114737" />
+				<node x="141353" y="114698" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_06" minZ="-3759" maxZ="-3559">
+				<node x="142241" y="113448" />
+				<node x="142818" y="113352" />
+				<node x="142227" y="114534" />
+				<node x="141803" y="114335" />
+				<node x="142176" y="113780" />
+			</territory>
+		</territories>
+		<npc id="22838" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_07" minZ="-3768" maxZ="-3568">
+				<node x="143466" y="113975" />
+				<node x="143440" y="114900" />
+				<node x="142785" y="113892" />
+				<node x="142560" y="113964" />
+				<node x="142675" y="113626" />
+				<node x="142823" y="113364" />
+				<node x="143113" y="113588" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_11" minZ="-3757" maxZ="-3557">
+				<node x="140554" y="112461" />
+				<node x="141593" y="113080" />
+				<node x="140765" y="113548" />
+				<node x="140565" y="113280" />
+			</territory>
+		</territories>
+		<npc id="22839" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_12" minZ="-3808" maxZ="-3558">
+				<node x="141212" y="112226" />
+				<node x="142017" y="111975" />
+				<node x="142074" y="112228" />
+				<node x="141586" y="113035" />
+			</territory>
+		</territories>
+		<npc id="22839" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_13" minZ="-3983" maxZ="-3783">
+				<node x="142669" y="111556" />
+				<node x="144805" y="112263" />
+				<node x="144361" y="112923" />
+				<node x="143941" y="113036" />
+				<node x="143210" y="112701" />
+				<node x="142706" y="112052" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="4" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_14" minZ="-3990" maxZ="-3790">
+				<node x="142902" y="108182" />
+				<node x="143467" y="108568" />
+				<node x="143551" y="108922" />
+				<node x="143439" y="109045" />
+				<node x="142529" y="108983" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_16" minZ="-3952" maxZ="-3752">
+				<node x="141599" y="107146" />
+				<node x="142500" y="106759" />
+				<node x="142884" y="106865" />
+				<node x="143280" y="107114" />
+				<node x="142595" y="107832" />
+				<node x="141536" y="107289" />
+			</territory>
+		</territories>
+		<npc id="22839" count="3" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="3" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Hunter -->
+		<npc id="22842" count="1" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Banshee -->
+		<npc id="22843" count="1" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_18" minZ="-3984" maxZ="-3784">
+				<node x="146990" y="109062" />
+				<node x="147827" y="109320" />
+				<node x="147773" y="110565" />
+				<node x="147772" y="110845" />
+				<node x="146803" y="110546" />
+			</territory>
+		</territories>
+		<npc id="22839" count="5" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22842" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Banshee -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_19" minZ="-3984" maxZ="-3784">
+				<node x="143268" y="109776" />
+				<node x="143900" y="109724" />
+				<node x="144196" y="109900" />
+				<node x="144288" y="110328" />
+				<node x="144148" y="110708" />
+				<node x="143808" y="110852" />
+				<node x="143524" y="110828" />
+				<node x="143072" y="110368" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_22" minZ="-3955" maxZ="-3755">
+				<node x="141619" y="118985" />
+				<node x="142002" y="118563" />
+				<node x="142880" y="118427" />
+				<node x="142905" y="119107" />
+				<node x="142454" y="119719" />
+				<node x="141921" y="119554" />
+				<node x="141585" y="119246" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_23" minZ="-3946" maxZ="-3746">
+				<node x="140368" y="120325" />
+				<node x="141286" y="120788" />
+				<node x="141491" y="121006" />
+				<node x="140159" y="121224" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_24" minZ="-3963" maxZ="-3763">
+				<node x="140080" y="121280" />
+				<node x="141534" y="121907" />
+				<node x="141160" y="122047" />
+				<node x="140158" y="121804" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_25" minZ="-3951" maxZ="-3751">
+				<node x="141016" y="121131" />
+				<node x="141547" y="121016" />
+				<node x="142101" y="121659" />
+				<node x="141573" y="121888" />
+				<node x="140939" y="121607" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="2min" respawnRandom="1min" /> <!-- Maluk Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_27" minZ="-3957" maxZ="-3757">
+				<node x="144693" y="121264" />
+				<node x="146029" y="121932" />
+				<node x="145738" y="122032" />
+				<node x="144334" y="121605" />
+			</territory>
+		</territories>
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_31" minZ="-3949" maxZ="-3749">
+				<node x="144727" y="116955" />
+				<node x="145529" y="118351" />
+				<node x="145319" y="118715" />
+				<node x="144532" y="119031" />
+				<node x="144440" y="118343" />
+			</territory>
+		</territories>
+		<npc id="22839" count="4" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22842" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Banshee -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_32" minZ="-3955" maxZ="-3755">
+				<node x="145036" y="117436" />
+				<node x="145870" y="117077" />
+				<node x="146557" y="117728" />
+				<node x="145392" y="118034" />
+			</territory>
+		</territories>
+		<npc id="22839" count="4" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22842" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Banshee -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_38" minZ="-4924" maxZ="-4724">
+				<node x="147860" y="121476" />
+				<node x="148592" y="119509" />
+				<node x="149382" y="119327" />
+				<node x="150252" y="120945" />
+				<node x="150285" y="121532" />
+				<node x="149645" y="121765" />
+				<node x="148420" y="121804" />
+			</territory>
+		</territories>
+		<npc id="22854" count="15" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karik -->
+		<npc id="22855" count="11" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Berserker -->
+		<npc id="22856" count="11" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_45" minZ="-5295" maxZ="-5095">
+				<node x="152697" y="116626" />
+				<node x="154680" y="116602" />
+				<node x="154528" y="117127" />
+				<node x="153749" y="117341" />
+				<node x="152905" y="116946" />
+			</territory>
+		</territories>
+		<npc id="22854" count="3" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karik -->
+		<npc id="22856" count="3" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_46" minZ="-5296" maxZ="-5096">
+				<node x="152925" y="115015" />
+				<node x="153414" y="114614" />
+				<node x="153643" y="115711" />
+				<node x="153343" y="116581" />
+				<node x="153193" y="116587" />
+			</territory>
+		</territories>
+		<npc id="22854" count="5" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karik -->
+		<npc id="22855" count="6" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Berserker -->
+		<npc id="22856" count="4" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_47" minZ="-5288" maxZ="-5088">
+				<node x="153475" y="114604" />
+				<node x="153890" y="114271" />
+				<node x="154512" y="114246" />
+				<node x="154845" y="114729" />
+				<node x="154878" y="115346" />
+				<node x="153540" y="114897" />
+			</territory>
+		</territories>
+		<npc id="22854" count="4" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karik -->
+		<npc id="22855" count="4" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Berserker -->
+		<npc id="22856" count="8" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_48" minZ="-5304" maxZ="-5104">
+				<node x="154518" y="115269" />
+				<node x="154920" y="115422" />
+				<node x="154739" y="116550" />
+				<node x="154440" y="116574" />
+			</territory>
+		</territories>
+		<npc id="22854" count="3" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karik -->
+		<npc id="22855" count="1" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Berserker -->
+		<npc id="22856" count="2" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_50" minZ="-5519" maxZ="-5319">
+				<node x="150694" y="114119" />
+				<node x="151755" y="114876" />
+				<node x="151878" y="115383" />
+				<node x="151158" y="115993" />
+				<node x="150340" y="116049" />
+				<node x="149924" y="115430" />
+				<node x="149834" y="114597" />
+				<node x="150161" y="114144" />
+			</territory>
+		</territories>
+		<npc id="22854" count="15" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karik -->
+		<npc id="22855" count="6" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Berserker -->
+		<npc id="22856" count="9" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_51" minZ="-5517" maxZ="-5317">
+				<node x="148817" y="114409" />
+				<node x="149761" y="114698" />
+				<node x="149798" y="115429" />
+				<node x="148817" y="115417" />
+				<node x="148365" y="115148" />
+				<node x="148374" y="114764" />
+			</territory>
+		</territories>
+		<npc id="22854" count="7" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karik -->
+		<npc id="22855" count="3" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Berserker -->
+		<npc id="22856" count="9" respawnTime="4min" respawnRandom="1min" /> <!-- Bloody Karinness -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_58" minZ="-5485" maxZ="-5035">
+				<node x="149699" y="109067" />
+				<node x="150187" y="109493" />
+				<node x="150233" y="109819" />
+				<node x="149526" y="110699" />
+				<node x="149292" y="110568" />
+				<node x="149189" y="109374" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_59" minZ="-5198" maxZ="-4998">
+				<node x="150914" y="108889" />
+				<node x="151874" y="109030" />
+				<node x="151887" y="109401" />
+				<node x="151445" y="109629" />
+				<node x="150742" y="109683" />
+				<node x="150325" y="109573" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_61" minZ="-5194" maxZ="-4994">
+				<node x="152780" y="109452" />
+				<node x="153899" y="109404" />
+				<node x="153824" y="109664" />
+				<node x="153307" y="109754" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_62" minZ="-5204" maxZ="-5004">
+				<node x="153080" y="108720" />
+				<node x="153471" y="108931" />
+				<node x="153138" y="109392" />
+				<node x="152822" y="109414" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_63" minZ="-5187" maxZ="-4987">
+				<node x="153618" y="108942" />
+				<node x="153839" y="108895" />
+				<node x="153896" y="109368" />
+				<node x="153583" y="109389" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_64" minZ="-5194" maxZ="-4994">
+				<node x="152999" y="108159" />
+				<node x="153800" y="107970" />
+				<node x="154200" y="108228" />
+				<node x="154238" y="108659" />
+				<node x="153676" y="108871" />
+				<node x="153153" y="108686" />
+			</territory>
+		</territories>
+		<npc id="22839" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_65" minZ="-5196" maxZ="-4996">
+				<node x="154251" y="108261" />
+				<node x="154590" y="108011" />
+				<node x="154811" y="108139" />
+				<node x="154936" y="108620" />
+				<node x="154751" y="108975" />
+				<node x="154751" y="108975" />
+				<node x="154313" y="108659" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_66" minZ="-5190" maxZ="-4990">
+				<node x="152211" y="107439" />
+				<node x="153831" y="107018" />
+				<node x="153984" y="107203" />
+				<node x="153790" y="107939" />
+				<node x="153001" y="108121" />
+				<node x="152116" y="107818" />
+			</territory>
+		</territories>
+		<npc id="22839" count="4" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_68" minZ="-4873" maxZ="-4603">
+				<node x="150504" y="107210" />
+				<node x="151009" y="107125" />
+				<node x="151007" y="107437" />
+				<node x="150380" y="107747" />
+				<node x="150132" y="107486" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_69" minZ="-4733" maxZ="-4433">
+				<node x="149463" y="108292" />
+				<node x="149993" y="107734" />
+				<node x="150348" y="107943" />
+				<node x="150042" y="108373" />
+				<node x="149540" y="108635" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_70" minZ="-4473" maxZ="-4153">
+				<node x="148600" y="107741" />
+				<node x="149286" y="108238" />
+				<node x="149353" y="108613" />
+				<node x="148769" y="108413" />
+				<node x="148412" y="108053" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_71" minZ="-4293" maxZ="-3993">
+				<node x="147627" y="107107" />
+				<node x="148136" y="107089" />
+				<node x="148591" y="107489" />
+				<node x="148317" y="107876" />
+				<node x="148046" y="107509" />
+				<node x="147688" y="107499" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_72" minZ="-4056" maxZ="-3686">
+				<node x="146530" y="107840" />
+				<node x="147431" y="107196" />
+				<node x="147431" y="107550" />
+				<node x="147053" y="108064" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_80" minZ="-3749" maxZ="-3549">
+				<node x="149456" y="116532" />
+				<node x="149815" y="116176" />
+				<node x="150549" y="117214" />
+				<node x="150361" y="117493" />
+			</territory>
+		</territories>
+		<npc id="22839" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_81" minZ="-3757" maxZ="-3557">
+				<node x="150428" y="117678" />
+				<node x="150601" y="117386" />
+				<node x="150937" y="117952" />
+				<node x="150691" y="118102" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_82" minZ="-3938" maxZ="-3688">
+				<node x="151133" y="118070" />
+				<node x="151653" y="118352" />
+				<node x="151472" y="118519" />
+				<node x="150887" y="118188" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_83" minZ="-3949" maxZ="-3729">
+				<node x="151506" y="118542" />
+				<node x="151683" y="118378" />
+				<node x="152058" y="118826" />
+				<node x="151818" y="118983" />
+			</territory>
+		</territories>
+		<npc id="22839" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+		<npc id="22843" count="1" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Sniper -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_84" minZ="-3856" maxZ="-3656">
+				<node x="152089" y="118903" />
+				<node x="152612" y="118856" />
+				<node x="153373" y="119626" />
+				<node x="152929" y="120295" />
+				<node x="152550" y="120512" />
+				<node x="151894" y="119967" />
+				<node x="151669" y="119444" />
+			</territory>
+		</territories>
+		<npc id="22838" count="4" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="6" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="5" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_85" minZ="-3845" maxZ="-3645">
+				<node x="153046" y="119224" />
+				<node x="153687" y="118400" />
+				<node x="154203" y="118239" />
+				<node x="154685" y="118572" />
+				<node x="154271" y="119391" />
+				<node x="153403" y="119559" />
+			</territory>
+		</territories>
+		<npc id="22838" count="6" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="8" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="4" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_86" minZ="-3851" maxZ="-3651">
+				<node x="151954" y="120179" />
+				<node x="152458" y="120593" />
+				<node x="152031" y="121102" />
+				<node x="151553" y="121034" />
+			</territory>
+		</territories>
+		<npc id="22838" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_87" minZ="-3870" maxZ="-3670">
+				<node x="151538" y="121126" />
+				<node x="151961" y="121171" />
+				<node x="152634" y="121608" />
+				<node x="152665" y="122140" />
+				<node x="151924" y="121881" />
+			</territory>
+		</territories>
+		<npc id="22838" count="3" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Leader -->
+		<npc id="22839" count="4" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Warlord -->
+		<npc id="22840" count="4" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Hunter -->
+		<npc id="22841" count="2" respawnTime="3min" respawnRandom="2min" /> <!-- Maluk Princess -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p04" minZ="-3761" maxZ="-3561">
+				<node x="140182" y="114064" />
+				<node x="140313" y="113726" />
+				<node x="140498" y="113737" />
+				<node x="140385" y="114066" />
+			</territory>
+		</territories>
+		<npc id="22844" count="1" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p13" minZ="-3986" maxZ="-3786">
+				<node x="143687" y="112201" />
+				<node x="143792" y="112250" />
+				<node x="143776" y="112432" />
+				<node x="143649" y="112417" />
+			</territory>
+		</territories>
+		<npc id="22844" count="1" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p17" minZ="-3985" maxZ="-3785">
+				<node x="144594" y="108788" />
+				<node x="145192" y="108557" />
+				<node x="145307" y="108917" />
+				<node x="145182" y="109167" />
+				<node x="144876" y="109269" />
+			</territory>
+		</territories>
+		<npc id="22844" count="2" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p18" minZ="-3984" maxZ="-3784">
+				<node x="147004" y="109066" />
+				<node x="147894" y="109324" />
+				<node x="147787" y="110569" />
+				<node x="147825" y="110849" />
+				<node x="146817" y="110550" />
+			</territory>
+		</territories>
+		<npc id="22844" count="1" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p20" minZ="-3956" maxZ="-3756">
+				<node x="140170" y="118282" />
+				<node x="140205" y="118116" />
+				<node x="140421" y="118111" />
+				<node x="140538" y="118300" />
+				<node x="140482" y="118764" />
+			</territory>
+		</territories>
+		<npc id="22844" count="1" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p21" minZ="-3953" maxZ="-3753">
+				<node x="142663" y="116851" />
+				<node x="142794" y="116756" />
+				<node x="143126" y="116851" />
+				<node x="143029" y="116959" />
+			</territory>
+		</territories>
+		<npc id="22844" count="2" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p27" minZ="-3954" maxZ="-3754">
+				<node x="142673" y="120217" />
+				<node x="143157" y="120124" />
+				<node x="143091" y="120855" />
+				<node x="142622" y="120861" />
+			</territory>
+		</territories>
+		<npc id="22844" count="1" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p38" minZ="-4924" maxZ="-4724">
+				<node x="147860" y="121476" />
+				<node x="148592" y="119509" />
+				<node x="149382" y="119327" />
+				<node x="150252" y="120945" />
+				<node x="150285" y="121532" />
+				<node x="149645" y="121765" />
+				<node x="148420" y="121804" />
+			</territory>
+		</territories>
+		<npc id="22848" count="2" respawnTime="4min" respawnRandom="1min" /> <!-- Drake Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p50" minZ="-5519" maxZ="-5319">
+				<node x="150694" y="114119" />
+				<node x="151755" y="114876" />
+				<node x="151878" y="115383" />
+				<node x="151158" y="115993" />
+				<node x="150340" y="116049" />
+				<node x="149924" y="115430" />
+				<node x="149834" y="114597" />
+				<node x="150161" y="114144" />
+			</territory>
+		</territories>
+		<npc id="22848" count="1" respawnTime="4min" respawnRandom="1min" /> <!-- Drake Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p53" minZ="-5567" maxZ="-5367">
+				<node x="152883" y="113396" />
+				<node x="153240" y="111220" />
+				<node x="154421" y="111087" />
+				<node x="154545" y="112097" />
+				<node x="154350" y="112773" />
+			</territory>
+		</territories>
+		<npc id="22844" count="1" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p66" minZ="-5190" maxZ="-4990">
+				<node x="152211" y="107439" />
+				<node x="153831" y="107018" />
+				<node x="153984" y="107203" />
+				<node x="153790" y="107939" />
+				<node x="153001" y="108121" />
+				<node x="152116" y="107818" />
+			</territory>
+		</territories>
+		<npc id="22844" count="1" respawnTime="10min" respawnRandom="2min" /> <!-- Dragon Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p84" minZ="-3856" maxZ="-3656">
+				<node x="152089" y="118903" />
+				<node x="152612" y="118856" />
+				<node x="153373" y="119626" />
+				<node x="152929" y="120295" />
+				<node x="152550" y="120512" />
+				<node x="151894" y="119967" />
+				<node x="151669" y="119444" />
+			</territory>
+		</territories>
+		<npc id="22848" count="2" respawnTime="4min" respawnRandom="1min" /> <!-- Drake Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran05_2421_p86" minZ="-3851" maxZ="-3651">
+				<node x="151954" y="120179" />
+				<node x="152458" y="120593" />
+				<node x="152031" y="121102" />
+				<node x="151553" y="121034" />
+			</territory>
+		</territories>
+		<npc id="22848" count="1" respawnTime="4min" respawnRandom="1min" /> <!-- Drake Leader -->
+	</spawn>
 	<spawn name="24_21">
 		<group>
 			<npc id="13001" x="154695" y="121097" z="-3752" respawnTime="60sec" /> <!-- Heart of Warding -->
-			<npc id="22838" x="142161" y="114240" z="-3720" heading="62868" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="142520" y="116838" z="-3912" heading="28917" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="142650" y="116701" z="-3912" heading="61235" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="142691" y="117971" z="-3912" heading="9346" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="142966" y="113731" z="-3720" heading="58330" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="143347" y="114704" z="-3720" heading="45797" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="143441" y="117592" z="-3912" heading="8809" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="143454" y="112724" z="-3944" heading="25847" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="143465" y="116617" z="-3912" heading="4417" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="143544" y="110356" z="-3944" heading="5179" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="143932" y="109922" z="-3944" heading="5251" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="144360" y="112784" z="-3944" heading="29848" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="148071" y="107208" z="-4112" heading="42395" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="148305" y="107386" z="-4168" heading="50371" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="149234" y="108441" z="-4408" heading="1643" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="149268" y="108519" z="-4416" heading="12696" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="149548" y="109890" z="-5232" heading="53156" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="149835" y="109705" z="-5200" heading="20804" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="149885" y="108337" z="-4568" heading="12242" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="149951" y="108085" z="-4584" heading="52949" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="150050" y="112140" z="-5512" heading="11565" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="150206" y="112655" z="-5512" heading="39558" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="150759" y="111748" z="-5520" heading="8174" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="151011" y="109169" z="-5144" heading="64369" respawnTime="60sec" /> <!-- Maluk Leader -->
 			<npc id="22838" x="151133" y="111025" z="-5504" heading="22246" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="151258" y="109569" z="-5152" heading="33232" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="151778" y="120915" z="-3808" heading="41618" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="151986" y="121226" z="-3808" heading="54087" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="152012" y="119187" z="-3800" heading="34466" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="152114" y="119387" z="-3800" heading="2400" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="152183" y="120455" z="-3808" heading="4148" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="152210" y="121576" z="-3808" heading="8042" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="152222" y="119713" z="-3784" heading="57336" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="152236" y="119152" z="-3800" heading="7530" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="152393" y="121801" z="-3808" heading="46907" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="153208" y="119031" z="-3792" heading="62602" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="153370" y="118899" z="-3800" heading="53288" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="153775" y="118569" z="-3808" heading="14617" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="153935" y="118590" z="-3808" heading="59598" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="153958" y="118612" z="-3808" heading="32906" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22838" x="154342" y="118701" z="-3808" heading="37416" respawnTime="60sec" /> <!-- Maluk Leader -->
-			<npc id="22839" x="135387" y="114004" z="-3720" heading="31144" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="135493" y="113954" z="-3720" heading="42129" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="136501" y="113861" z="-3720" heading="11646" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="136505" y="114034" z="-3720" heading="30759" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="139678" y="114452" z="-3720" heading="24513" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="139822" y="114769" z="-3712" heading="53450" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="139896" y="118919" z="-3912" heading="41582" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="139969" y="118984" z="-3912" heading="45988" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140049" y="119008" z="-3904" heading="43020" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140136" y="119385" z="-3896" heading="18431" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="140241" y="121532" z="-3896" heading="9249" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140280" y="119454" z="-3904" heading="8518" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140383" y="118880" z="-3912" heading="36781" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140389" y="118888" z="-3912" heading="36207" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="140463" y="120645" z="-3912" heading="1186" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="140607" y="113284" z="-3720" heading="35212" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140719" y="118905" z="-3912" heading="17037" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="140840" y="113257" z="-3720" heading="11937" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="140842" y="113010" z="-3720" heading="22782" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="140852" y="120768" z="-3896" heading="12560" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="140938" y="114846" z="-3720" heading="190" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="141038" y="121856" z="-3912" heading="11105" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="141230" y="121589" z="-3912" heading="20790" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="141299" y="112325" z="-3712" heading="5110" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="141598" y="112653" z="-3720" heading="40716" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="141631" y="112838" z="-3720" heading="17648" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="141631" y="121424" z="-3912" heading="61519" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="141777" y="114368" z="-3720" heading="42395" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="141866" y="114705" z="-3720" heading="15991" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="141936" y="117367" z="-3912" heading="42476" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="142308" y="114055" z="-3720" heading="52692" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="142433" y="121350" z="-3912" heading="57137" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="142437" y="119134" z="-3912" heading="53627" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="142499" y="117253" z="-3912" heading="53524" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="142509" y="119643" z="-3912" heading="39673" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="142645" y="121117" z="-3912" heading="52591" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="142801" y="121416" z="-3912" heading="59706" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="143043" y="121337" z="-3912" heading="37424" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="143369" y="110159" z="-3944" heading="33290" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="143384" y="117980" z="-3912" heading="13983" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="143436" y="114440" z="-3720" heading="52976" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="143450" y="117611" z="-3912" heading="14546" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="143472" y="116859" z="-3912" heading="1578" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="143491" y="117424" z="-3912" heading="5927" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="143491" y="120864" z="-3912" heading="26743" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="143623" y="112728" z="-3944" heading="31723" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="143709" y="117749" z="-3912" heading="14503" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="143742" y="112860" z="-3944" heading="48718" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="143945" y="112711" z="-3944" heading="15453" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="144013" y="109831" z="-3944" heading="40185" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="144107" y="121282" z="-3912" heading="16558" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="144115" y="109900" z="-3944" heading="4810" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="144264" y="121006" z="-3904" heading="7859" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="144265" y="119611" z="-3912" heading="51697" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="144365" y="112898" z="-3944" heading="18801" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="144390" y="119227" z="-3896" heading="55424" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="144520" y="118282" z="-3912" heading="33030" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="144554" y="118785" z="-3912" heading="9051" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="144580" y="121133" z="-3912" heading="43413" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="144735" y="107765" z="-3944" heading="7636" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="144738" y="118876" z="-3912" heading="25811" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="145029" y="109004" z="-3944" heading="33930" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="145084" y="107516" z="-3944" heading="41287" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="145101" y="118440" z="-3912" heading="16690" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="145164" y="109330" z="-3944" heading="10335" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="145215" y="109289" z="-3936" heading="62875" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="145255" y="117636" z="-3912" heading="40254" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="145312" y="117766" z="-3912" heading="55367" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="145320" y="109749" z="-3936" heading="31986" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="145333" y="117827" z="-3912" heading="57343" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="145351" y="117519" z="-3912" heading="24143" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="145476" y="109998" z="-3928" heading="63153" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="145761" y="109272" z="-3944" heading="50592" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="146898" y="110495" z="-3944" heading="20732" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="147019" y="107891" z="-3904" heading="6011" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="147211" y="109507" z="-3856" heading="36198" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="147351" y="107520" z="-3992" heading="37706" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="147536" y="109715" z="-3944" heading="54595" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="147734" y="109662" z="-3944" heading="40756" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="147772" y="110397" z="-3944" heading="31223" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="147803" y="107159" z="-4064" heading="34591" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="147891" y="107332" z="-4080" heading="62897" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="149502" y="110612" z="-5424" heading="13828" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="149664" y="116418" z="-3704" heading="35851" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="149790" y="108306" z="-4544" heading="44123" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="149817" y="110143" z="-5280" heading="25068" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="149846" y="107984" z="-4560" heading="26799" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="149962" y="117011" z="-3704" heading="29045" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="149972" y="111213" z="-5504" heading="26091" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="150128" y="112140" z="-5512" heading="46459" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="150299" y="116988" z="-3696" heading="56443" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="150372" y="107535" z="-4696" heading="47856" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="150494" y="107329" z="-4728" heading="2897" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="150518" y="110904" z="-5520" heading="35847" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="150518" y="111419" z="-5520" heading="7720" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="150580" y="117690" z="-3720" heading="19107" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="150674" y="111007" z="-5520" heading="17521" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="150674" y="111419" z="-5520" heading="60443" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="150688" y="117607" z="-3696" heading="14903" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="150702" y="109313" z="-5152" heading="30980" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="150830" y="111934" z="-5520" heading="55248" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="150830" y="112140" z="-5520" heading="2378" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="150854" y="111091" z="-5520" heading="48558" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="150977" y="109592" z="-5152" heading="20481" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="151336" y="118308" z="-3848" heading="16397" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="151581" y="118375" z="-3896" heading="1572" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="151666" y="118631" z="-3896" heading="15422" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="151675" y="118641" z="-3888" heading="52329" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="151733" y="120869" z="-3808" heading="44053" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="151958" y="120547" z="-3808" heading="41854" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="151986" y="121476" z="-3800" heading="38418" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152014" y="119512" z="-3800" heading="23303" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152179" y="119020" z="-3800" heading="9391" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152264" y="120168" z="-3808" heading="28689" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152273" y="120777" z="-3808" heading="59076" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152282" y="119149" z="-3800" heading="15683" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152322" y="121826" z="-3808" heading="56909" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152475" y="119256" z="-3792" heading="50561" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152488" y="107513" z="-5080" heading="27921" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152490" y="121826" z="-3808" heading="41413" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152658" y="122126" z="-3808" heading="41517" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="152875" y="107638" z="-5152" heading="11625" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153009" y="109343" z="-5152" heading="39028" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153029" y="119430" z="-3808" heading="11361" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153237" y="108524" z="-5128" heading="4211" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153261" y="109048" z="-5152" heading="47770" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153289" y="119361" z="-3792" heading="46621" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153451" y="118833" z="-3808" heading="4017" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153451" y="118899" z="-3808" heading="47991" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153487" y="108111" z="-5152" heading="50135" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153532" y="119229" z="-3808" heading="56344" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="153606" y="112538" z="-5520" heading="38687" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153655" y="108684" z="-5152" heading="43352" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153663" y="109022" z="-5152" heading="47501" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153673" y="109159" z="-5152" heading="54376" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153697" y="107128" z="-5152" heading="23083" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153697" y="109579" z="-5136" heading="4446" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153752" y="109451" z="-5152" heading="63213" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153765" y="107638" z="-5152" heading="14013" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="153775" y="118965" z="-3808" heading="21699" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="153891" y="112423" z="-5520" heading="51771" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="153954" y="111998" z="-5504" heading="44120" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="154018" y="118305" z="-3808" heading="12435" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="154057" y="112141" z="-5512" heading="2385" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="154099" y="118305" z="-3808" heading="45058" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="154116" y="111956" z="-5520" heading="48679" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="154180" y="119097" z="-3808" heading="61378" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="154240" y="112300" z="-5520" heading="1048" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="154647" y="108754" z="-5152" heading="14336" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="154664" y="108818" z="-5152" heading="11977" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="143275" y="108651" z="-3944" heading="39989" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="143283" y="108917" z="-3944" heading="29153" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="141311" y="109118" z="-3944" heading="55435" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="142624" y="107120" z="-3944" heading="59434" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="142414" y="107540" z="-3944" heading="22307" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22839" x="142653" y="107433" z="-3944" heading="504" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140755" y="109784" z="-3944" heading="16121" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140326" y="110174" z="-3936" heading="30422" respawnTime="60sec" /> <!-- Maluk Warlord -->
 			<npc id="22839" x="140554" y="108742" z="-3944" heading="34798" respawnTime="60sec" /> <!-- Maluk Warlord -->
-			<npc id="22840" x="143249" y="108762" z="-3944" heading="436" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="141220" y="109860" z="-3944" heading="11692" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="140847" y="109972" z="-3936" heading="29725" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141966" y="107327" z="-3936" heading="33016" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="142137" y="107532" z="-3944" heading="9132" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="142475" y="107237" z="-3944" heading="58051" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="135404" y="114232" z="-3720" heading="14985" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="135597" y="114072" z="-3720" heading="48212" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="136503" y="114030" z="-3720" heading="44884" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="137026" y="114332" z="-3720" heading="56954" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="140101" y="114769" z="-3704" heading="46957" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="140129" y="119180" z="-3896" heading="41084" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="140236" y="121369" z="-3912" heading="5312" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="140287" y="115154" z="-3720" heading="9511" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="140323" y="120924" z="-3912" heading="8438" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="140384" y="119398" z="-3912" heading="1282" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="140527" y="121665" z="-3912" heading="47071" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="140682" y="113240" z="-3720" heading="11094" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="140702" y="119210" z="-3912" heading="38806" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="140792" y="113227" z="-3720" heading="11469" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="140839" y="118840" z="-3912" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="140927" y="120917" z="-3912" heading="3466" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141009" y="112851" z="-3720" heading="1405" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141031" y="114692" z="-3720" heading="46699" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141129" y="121274" z="-3912" heading="19739" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141407" y="114312" z="-3720" heading="34492" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141494" y="112659" z="-3720" heading="11094" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141540" y="112781" z="-3720" heading="54468" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141611" y="121712" z="-3912" heading="26634" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="141697" y="112487" z="-3720" heading="11231" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="141827" y="117172" z="-3912" heading="33463" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="142071" y="114028" z="-3720" heading="52317" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="142175" y="119181" z="-3912" heading="60079" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="142502" y="117088" z="-3912" heading="38838" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="142632" y="118885" z="-3912" heading="26922" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="143013" y="121299" z="-3912" heading="55542" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="143034" y="117069" z="-3912" heading="54710" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="143236" y="117046" z="-3912" heading="10606" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="143274" y="114360" z="-3720" heading="29603" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="143281" y="120439" z="-3912" heading="64024" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="143378" y="112043" z="-3944" heading="8500" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="143559" y="110179" z="-3944" heading="32943" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="144065" y="112822" z="-3944" heading="23529" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="144173" y="110400" z="-3944" heading="1751" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="144185" y="121314" z="-3912" heading="60467" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="144469" y="119058" z="-3896" heading="56447" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="144524" y="118569" z="-3912" heading="11626" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="144559" y="107636" z="-3944" heading="2555" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="144564" y="107391" z="-3944" heading="65185" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="144574" y="118915" z="-3912" heading="20180" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="144807" y="107761" z="-3944" heading="39142" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="145178" y="109780" z="-3944" heading="29793" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="145387" y="117518" z="-3912" heading="43326" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="145405" y="109596" z="-3944" heading="14661" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="145468" y="117343" z="-3912" heading="63066" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="146947" y="110217" z="-3944" heading="42683" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="147558" y="110646" z="-3944" heading="21219" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="147735" y="110232" z="-3944" heading="87" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="148613" y="108032" z="-4248" heading="51008" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="148796" y="107943" z="-4288" heading="34050" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="149549" y="110543" z="-5400" heading="1954" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="149823" y="116640" z="-3704" heading="58335" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="149938" y="116809" z="-3704" heading="55622" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="150128" y="112552" z="-5512" heading="17790" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="150362" y="112449" z="-5512" heading="52295" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="150686" y="117732" z="-3704" heading="40961" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="150908" y="111934" z="-5520" heading="56354" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="150986" y="112037" z="-5520" heading="60721" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="151362" y="109185" z="-5136" heading="54195" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="151447" y="118423" z="-3880" heading="33980" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="151714" y="109306" z="-5152" heading="13276" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="151890" y="119321" z="-3800" heading="35031" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="151913" y="120685" z="-3808" heading="45505" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="151928" y="118714" z="-3856" heading="60467" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="151930" y="121226" z="-3808" heading="44291" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="152042" y="121776" z="-3808" heading="13927" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="152179" y="119348" z="-3800" heading="47170" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="152318" y="120547" z="-3808" heading="720" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="152363" y="120547" z="-3808" heading="21536" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="152434" y="121876" z="-3808" heading="20489" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="152507" y="121821" z="-3808" heading="34208" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="152736" y="119765" z="-3808" heading="34450" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="152782" y="120190" z="-3808" heading="6036" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153029" y="119430" z="-3808" heading="7213" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153162" y="108978" z="-5152" heading="25130" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153451" y="119427" z="-3808" heading="63222" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153604" y="107733" z="-5152" heading="14474" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153619" y="109463" z="-5152" heading="55430" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153656" y="109018" z="-5152" heading="56092" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153694" y="118899" z="-3808" heading="8963" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153776" y="107534" z="-5152" heading="15075" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="153808" y="107356" z="-5152" heading="5414" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="153844" y="112292" z="-5520" heading="36125" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="154041" y="108532" z="-5152" heading="58825" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="154100" y="111444" z="-5512" heading="51026" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="154264" y="111275" z="-5512" heading="34322" respawnTime="60sec" /> <!-- Maluk Hunter -->
 			<npc id="22840" x="154338" y="112410" z="-5520" heading="44779" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="154504" y="118503" z="-3808" heading="31626" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22840" x="154788" y="108769" z="-5152" heading="6327" respawnTime="60sec" /> <!-- Maluk Hunter -->
-			<npc id="22841" x="135212" y="114412" z="-3720" heading="47519" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="135282" y="114004" z="-3720" heading="41104" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="136585" y="114085" z="-3720" heading="46410" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="136601" y="114640" z="-3720" heading="6089" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="140161" y="114169" z="-3720" heading="51091" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="140194" y="114769" z="-3720" heading="14184" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="140668" y="113385" z="-3720" heading="37639" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="140976" y="112819" z="-3720" heading="55649" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="141386" y="114238" z="-3720" heading="35212" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="141672" y="112802" z="-3720" heading="12414" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="141973" y="112226" z="-3760" heading="51234" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="142366" y="116797" z="-3912" heading="48844" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="143015" y="120998" z="-3912" heading="17839" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="143183" y="116245" z="-3904" heading="55900" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="143311" y="112665" z="-3944" heading="4314" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="143475" y="110424" z="-3944" heading="19126" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="143595" y="117261" z="-3912" heading="15086" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="144033" y="112728" z="-3944" heading="26055" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="144281" y="119526" z="-3912" heading="51619" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="144408" y="119480" z="-3912" heading="44269" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="144442" y="112726" z="-3944" heading="13884" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="144590" y="121150" z="-3912" heading="32767" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="144773" y="107932" z="-3944" heading="50077" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="144814" y="121729" z="-3912" heading="16383" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="144930" y="121288" z="-3912" heading="43371" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="145369" y="121640" z="-3912" heading="2166" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="145377" y="108580" z="-3944" heading="41165" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="145649" y="110266" z="-3904" heading="2860" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="146910" y="107640" z="-3936" heading="64024" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="147161" y="107545" z="-3960" heading="55992" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="149767" y="109245" z="-5176" heading="55447" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="149894" y="111213" z="-5488" heading="18971" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="149894" y="111316" z="-5496" heading="55545" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="150052" y="116812" z="-3704" heading="15839" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="150413" y="107445" z="-4704" heading="4835" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="150596" y="111625" z="-5520" heading="16110" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="150674" y="112140" z="-5520" heading="13340" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="150705" y="117988" z="-3680" heading="42207" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="150843" y="107400" z="-4792" heading="11833" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22841" x="151064" y="111007" z="-5512" heading="65452" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="151125" y="109589" z="-5152" heading="9182" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="151449" y="118447" z="-3872" heading="60982" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="151800" y="118717" z="-3880" heading="3925" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="151823" y="120501" z="-3792" heading="39247" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="151839" y="119348" z="-3800" heading="6197" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="151866" y="119384" z="-3800" heading="36545" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="152042" y="121476" z="-3800" heading="33705" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="152138" y="120823" z="-3808" heading="4891" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="152210" y="121876" z="-3808" heading="56920" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="152402" y="119135" z="-3800" heading="44627" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="152767" y="107788" z="-5128" heading="56884" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="153244" y="107663" z="-5144" heading="22120" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="153321" y="109038" z="-5152" heading="28755" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="153370" y="119031" z="-3784" heading="40285" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="153370" y="119229" z="-3792" heading="40107" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="153466" y="108319" z="-5152" heading="52679" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="153613" y="109231" z="-5152" heading="33433" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="153662" y="109556" z="-5136" heading="60112" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="153694" y="118899" z="-3808" heading="36822" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="154342" y="118371" z="-3808" heading="11457" respawnTime="60sec" /> <!-- Maluk Princess -->
-			<npc id="22841" x="154430" y="108448" z="-5152" heading="14109" respawnTime="60sec" /> <!-- Maluk Princess -->
 			<npc id="22842" x="140380" y="119390" z="-3912" heading="40508" respawnTime="60sec" /> <!-- Maluk Banshee -->
 			<npc id="22842" x="140407" y="118914" z="-3912" heading="26720" respawnTime="60sec" /> <!-- Maluk Banshee -->
 			<npc id="22842" x="140433" y="119631" z="-3912" heading="59760" respawnTime="60sec" /> <!-- Maluk Banshee -->
-			<npc id="22842" x="145002" y="117535" z="-3912" heading="49847" respawnTime="60sec" /> <!-- Maluk Banshee -->
-			<npc id="22842" x="145332" y="117392" z="-3912" heading="7720" respawnTime="60sec" /> <!-- Maluk Banshee -->
-			<npc id="22842" x="147421" y="110419" z="-3944" heading="27725" respawnTime="60sec" /> <!-- Maluk Banshee -->
-			<npc id="22842" x="147489" y="109484" z="-3944" heading="57602" respawnTime="60sec" /> <!-- Maluk Banshee -->
 			<npc id="22842" x="153218" y="111842" z="-5520" heading="54195" respawnTime="60sec" /> <!-- Maluk Banshee -->
 			<npc id="22842" x="153711" y="112525" z="-5520" heading="7945" respawnTime="60sec" /> <!-- Maluk Banshee -->
-			<npc id="22842" x="142719" y="107331" z="-3944" heading="57343" respawnTime="60sec" /> <!-- Maluk Banshee -->
 			<npc id="22842" x="140761" y="110328" z="-3944" heading="15711" respawnTime="60sec" /> <!-- Maluk Banshee -->
 			<npc id="22842" x="141360" y="109748" z="-3944" heading="57736" respawnTime="60sec" /> <!-- Maluk Banshee -->
-			<npc id="22843" x="142968" y="108610" z="-3944" heading="22972" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="142490" y="106968" z="-3944" heading="50440" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="140192" y="119341" z="-3904" heading="9735" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="140231" y="119513" z="-3904" heading="5258" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="140260" y="119563" z="-3904" heading="21987" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="140512" y="119126" z="-3912" heading="29202" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="141937" y="118838" z="-3896" heading="6093" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="142385" y="120989" z="-3904" heading="50927" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="142730" y="119487" z="-3912" heading="19752" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="142847" y="120989" z="-3912" heading="45795" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="143875" y="121019" z="-3904" heading="47168" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="144209" y="119965" z="-3912" heading="60404" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="144438" y="108157" z="-3944" heading="58351" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="144725" y="121688" z="-3912" heading="5517" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="144797" y="118080" z="-3912" heading="64393" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="145295" y="109029" z="-3944" heading="30235" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="145321" y="107729" z="-3944" heading="47873" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="145405" y="108905" z="-3944" heading="20494" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="145476" y="121882" z="-3912" heading="12952" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="145563" y="117665" z="-3912" heading="62647" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="145649" y="110266" z="-3904" heading="12566" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="147514" y="110338" z="-3944" heading="10290" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="150299" y="117054" z="-3696" heading="20411" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="150576" y="117671" z="-3720" heading="43321" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="151375" y="118408" z="-3856" heading="24709" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="151778" y="118611" z="-3904" heading="43894" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="152717" y="107901" z="-5120" heading="928" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="153106" y="109051" z="-5152" heading="45594" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="153446" y="107739" z="-5152" heading="6834" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="153481" y="107307" z="-5152" heading="10999" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="153660" y="108281" z="-5152" heading="24593" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="153666" y="109147" z="-5152" heading="53989" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="153689" y="109467" z="-5152" heading="29258" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="153904" y="112091" z="-5504" heading="15287" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="153952" y="111337" z="-5512" heading="21035" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22843" x="154635" y="108715" z="-5152" heading="62542" respawnTime="60sec" /> <!-- Maluk Sniper -->
 			<npc id="22843" x="141118" y="108394" z="-3944" heading="15805" respawnTime="60sec" /> <!-- Maluk Sniper -->
-			<npc id="22844" x="140452" y="113743" z="-3720" heading="28047" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="140478" y="118582" z="-3912" heading="12565" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="142804" y="120412" z="-3912" heading="20330" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="142893" y="116826" z="-3912" heading="24640" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="142893" y="116916" z="-3912" heading="53240" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="143698" y="112344" z="-3944" heading="37829" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="144989" y="108873" z="-3944" heading="1216" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="145079" y="108958" z="-3944" heading="59504" respawnTime="60sec" /> <!-- Dragon Knight -->
 			<npc id="22844" x="145369" y="121640" z="-3912" heading="6937" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="147406" y="110523" z="-3944" heading="64642" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="153666" y="107483" z="-5152" heading="12882" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22844" x="154072" y="111178" z="-5512" heading="45319" respawnTime="60sec" /> <!-- Dragon Knight -->
-			<npc id="22848" x="146738" y="113015" z="-3725" heading="3458" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146616" y="112973" z="-3725" heading="15384" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146301" y="112849" z="-3725" heading="18230" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146726" y="112511" z="-3727" heading="48166" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146773" y="112827" z="-3725" heading="46352" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="145953" y="112750" z="-3725" heading="57109" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146538" y="112709" z="-3725" heading="11191" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="145983" y="112794" z="-3725" heading="23699" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146247" y="112541" z="-3725" heading="45701" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146438" y="112525" z="-3725" heading="31249" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146101" y="112812" z="-3725" heading="20753" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="148611" y="121436" z="-4864" heading="12777" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="147008" y="112896" z="-3725" heading="39187" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="147259" y="112937" z="-3725" heading="1688" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="147107" y="112966" z="-3725" heading="3386" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="146801" y="112863" z="-3725" heading="47057" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="149261" y="119685" z="-4864" heading="3742" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="151768" y="115130" z="-5472" heading="14565" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="152029" y="120592" z="-3808" heading="54603" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="152264" y="119512" z="-3784" heading="61701" respawnTime="60sec" /> <!-- Drake Leader -->
-			<npc id="22848" x="152698" y="119086" z="-3792" heading="41723" respawnTime="60sec" /> <!-- Drake Leader -->
+			<npc id="22848" x="146738" y="113015" z="-3725" heading="3458" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146616" y="112973" z="-3725" heading="15384" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146301" y="112849" z="-3725" heading="18230" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146726" y="112511" z="-3727" heading="48166" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146773" y="112827" z="-3725" heading="46352" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="145953" y="112750" z="-3725" heading="57109" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146538" y="112709" z="-3725" heading="11191" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="145983" y="112794" z="-3725" heading="23699" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146247" y="112541" z="-3725" heading="45701" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146438" y="112525" z="-3725" heading="31249" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146101" y="112812" z="-3725" heading="20753" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="147008" y="112896" z="-3725" heading="39187" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="147259" y="112937" z="-3725" heading="1688" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="147107" y="112966" z="-3725" heading="3386" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
+			<npc id="22848" x="146801" y="112863" z="-3725" heading="47057" respawnTime="3min" respawnRandom="1min" /> <!-- Drake Leader -->
 			<npc id="22849" x="145690" y="112729" z="-3727" heading="56649" respawnTime="60sec" /> <!-- Drake Warrior -->
 			<npc id="22849" x="145817" y="112579" z="-3725" heading="56479" respawnTime="60sec" /> <!-- Drake Warrior -->
 			<npc id="22849" x="146231" y="112710" z="-3725" heading="60039" respawnTime="60sec" /> <!-- Drake Warrior -->
@@ -579,136 +1136,7 @@
 			<npc id="22853" x="152186" y="114136" z="-5520" heading="56350" respawnTime="60sec" /> <!-- Dragon Mage -->
 			<npc id="22853" x="146598" y="118210" z="-3944" heading="43240" respawnTime="60sec" /> <!-- Dragon Mage -->
 			<npc id="22853" x="146541" y="118226" z="-3944" heading="40959" respawnTime="60sec" /> <!-- Dragon Mage -->
-			<npc id="22854" x="148373" y="121648" z="-4864" heading="30711" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="148436" y="115123" z="-5472" heading="63664" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="148436" y="115174" z="-5472" heading="2044" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="148478" y="120366" z="-4864" heading="64421" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="148580" y="120122" z="-4848" heading="24182" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="148628" y="120209" z="-4848" heading="6946" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="148649" y="114803" z="-5472" heading="60401" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="148862" y="115225" z="-5472" heading="46741" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149004" y="115327" z="-5472" heading="56302" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149029" y="121521" z="-4864" heading="21891" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149115" y="120905" z="-4864" heading="1262" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149211" y="120682" z="-4864" heading="24182" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149313" y="121673" z="-4864" heading="29608" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149369" y="119608" z="-4864" heading="3322" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149427" y="121106" z="-4864" heading="105" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149440" y="114944" z="-5472" heading="10141" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149530" y="121368" z="-4864" heading="6365" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149696" y="121024" z="-4864" heading="18060" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149737" y="115015" z="-5472" heading="33618" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149763" y="121163" z="-4864" heading="26665" respawnTime="60sec" /> <!-- Bloody Karik -->
 			<npc id="22854" x="149775" y="114691" z="-776" heading="5808" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="149861" y="120490" z="-4848" heading="17950" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150004" y="121503" z="-4864" heading="34719" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150122" y="114436" z="-5472" heading="31375" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150421" y="114251" z="-5464" heading="20134" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150650" y="114215" z="-5464" heading="17916" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150752" y="114983" z="-5464" heading="51782" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150778" y="114979" z="-5472" heading="631" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150840" y="115591" z="-5472" heading="59979" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150978" y="114834" z="-5472" heading="52411" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="150988" y="115928" z="-5472" heading="65431" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="151051" y="115430" z="-5472" heading="30667" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="151077" y="114852" z="-5472" heading="39190" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="151260" y="115332" z="-5472" heading="8339" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="151360" y="115492" z="-5472" heading="13777" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="151364" y="115463" z="-5472" heading="43586" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="151466" y="114887" z="-5472" heading="16416" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="151598" y="115245" z="-5472" heading="23100" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153280" y="115145" z="-5256" heading="5441" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153338" y="115286" z="-5256" heading="55719" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153345" y="116378" z="-5256" heading="63286" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153356" y="115116" z="-5256" heading="21892" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153399" y="115809" z="-5256" heading="14820" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153786" y="117142" z="-5256" heading="24518" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153858" y="116627" z="-776" heading="53574" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153944" y="114824" z="-5240" heading="29569" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="153984" y="116818" z="-5256" heading="7821" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="154153" y="114577" z="-5240" heading="54603" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="154410" y="114708" z="-5256" heading="41132" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="154455" y="115126" z="-5256" heading="2632" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="154512" y="115724" z="-5256" heading="28321" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="154704" y="116244" z="-5256" heading="18172" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22854" x="154781" y="116032" z="-5256" heading="8537" respawnTime="60sec" /> <!-- Bloody Karik -->
-			<npc id="22855" x="148342" y="121708" z="-4864" heading="9164" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="148450" y="120096" z="-4864" heading="25681" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="148507" y="114868" z="-5472" heading="63338" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149026" y="120516" z="-4864" heading="56844" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149075" y="115072" z="-5472" heading="8244" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149162" y="120403" z="-4864" heading="20937" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149339" y="119817" z="-4864" heading="41401" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149437" y="119907" z="-4864" heading="62314" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149441" y="120159" z="-4864" heading="36738" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149581" y="115203" z="-5472" heading="65153" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149787" y="120248" z="-4848" heading="41034" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="149808" y="120266" z="-4848" heading="59710" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="150056" y="120855" z="-4864" heading="60949" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="150073" y="121263" z="-4864" heading="7695" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="150412" y="115470" z="-5472" heading="49140" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="150881" y="115684" z="-5472" heading="2364" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="151189" y="115646" z="-5472" heading="7695" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="151269" y="114641" z="-5472" heading="32908" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="151535" y="115454" z="-5472" heading="24182" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="151737" y="115208" z="-5472" heading="62247" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="153138" y="115093" z="-5256" heading="61917" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="153269" y="116015" z="-5256" heading="13537" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="153291" y="115144" z="-5256" heading="7103" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="153338" y="115122" z="-5256" heading="19202" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="153394" y="115185" z="-5256" heading="34902" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="153395" y="115168" z="-5256" heading="32411" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="153758" y="114520" z="-5256" heading="10539" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="153895" y="115016" z="-5256" heading="35244" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="154126" y="114954" z="-5248" heading="42071" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="154385" y="115126" z="-5256" heading="65114" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22855" x="154560" y="116244" z="-5256" heading="43694" respawnTime="60sec" /> <!-- Bloody Berserker -->
-			<npc id="22856" x="148183" y="120932" z="-4808" heading="19501" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="148478" y="121372" z="-4848" heading="22259" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="148732" y="119914" z="-4864" heading="56421" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149001" y="120671" z="-4864" heading="53547" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149004" y="114664" z="-5472" heading="56093" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149112" y="115283" z="-5472" heading="57068" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149190" y="119944" z="-4864" heading="63478" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149263" y="119691" z="-4864" heading="36947" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149460" y="119603" z="-4864" heading="42760" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149501" y="115123" z="-5472" heading="42232" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149542" y="120906" z="-3480" heading="4050" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149605" y="115178" z="-5472" heading="5441" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149722" y="115244" z="-5472" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149722" y="115264" z="-5472" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149722" y="115284" z="-5472" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149722" y="115304" z="-5472" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149722" y="115324" z="-5472" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="149904" y="121036" z="-3552" heading="9985" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="150048" y="120573" z="-3704" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="150176" y="114401" z="-5472" heading="47501" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="150207" y="114206" z="-5464" heading="40778" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="150229" y="121320" z="-4864" heading="44317" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="150242" y="114791" z="-5472" heading="54275" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="150487" y="115290" z="-5464" heading="60585" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="150640" y="115745" z="-5472" heading="5225" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="150994" y="115452" z="-5472" heading="24698" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="151225" y="115450" z="-5472" heading="52229" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="151447" y="115000" z="-5472" heading="52259" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="151471" y="115245" z="-5472" heading="43516" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="153170" y="115104" z="-5256" heading="34187" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="153249" y="116038" z="-5256" heading="5448" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="153285" y="115193" z="-5256" heading="60061" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="153347" y="115131" z="-5256" heading="21817" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="153535" y="116733" z="-776" heading="50206" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="153615" y="114741" z="-5248" heading="62141" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="153786" y="117034" z="-5256" heading="8177" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="153895" y="114851" z="-5240" heading="62632" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154057" y="114782" z="-5240" heading="36404" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154096" y="114831" z="-5240" heading="35135" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154385" y="114466" z="-5256" heading="51496" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154422" y="116819" z="-776" heading="26489" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154512" y="116114" z="-5256" heading="33341" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154525" y="115071" z="-5256" heading="1387" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154643" y="115046" z="-5256" heading="61796" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154752" y="116439" z="-5256" heading="27708" respawnTime="60sec" /> <!-- Bloody Karinness -->
-			<npc id="22856" x="154755" y="114862" z="-5256" heading="57467" respawnTime="60sec" /> <!-- Bloody Karinness -->
 			<npc id="22857" x="140633" y="114472" z="-3725" heading="44315" respawnTime="300sec" /> <!-- Knoriks -->
 			<npc id="22857" x="147896" y="110033" z="-3941" heading="50191" respawnTime="300sec" /> <!-- Knoriks -->
 			<npc id="22857" x="142480" y="119635" z="-3916" heading="29350" respawnTime="300sec" /> <!-- Knoriks -->

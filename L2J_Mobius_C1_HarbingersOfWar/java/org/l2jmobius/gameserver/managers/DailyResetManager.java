@@ -20,9 +20,15 @@
  */
 package org.l2jmobius.gameserver.managers;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.util.Calendar;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
@@ -30,17 +36,29 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanMember;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.OnDailyReset;
+import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
 /**
+ * Manages the server-wide daily reset process.<br>
+ * This class handles resetting various game mechanics, rewards, and data structures at a scheduled time.<br>
+ * It ensures that daily content is refreshed for all players on the {@code World}.
  * @author Mobius
  */
 public class DailyResetManager
 {
 	private static final Logger LOGGER = Logger.getLogger(DailyResetManager.class.getName());
 	
+	public static final Set<Integer> RESET_ITEMS = new HashSet<>();
+	
+	/**
+	 * Initializes the daily reset manager.<br>
+	 * This constructor schedules the {@code onReset} task to run every day at 6:30 AM.<br>
+	 * It also schedules a global save task to run every 30 minutes.
+	 */
 	protected DailyResetManager()
 	{
 		// Schedule reset everyday at 6:30.
@@ -72,8 +90,18 @@ public class DailyResetManager
 		
 		// Global save task.
 		ThreadPool.scheduleAtFixedRate(this::onSave, 1800000, 1800000); // 1800000 = 30 minutes
+		
+		// Castle tax rates set at the chamberlain take effect at midnight, a midnight missed while offline applies now.
+		applyCastleTaxes();
+		ThreadPool.scheduleAtFixedRate(this::applyCastleTaxes, TimeUtil.getNextTime(0, 0).getTimeInMillis() - System.currentTimeMillis(), 86400000); // 86400000 = 1 day
 	}
 	
+	/**
+	 * Performs the daily reset of all game tasks.<br>
+	 * Updates global variables and resets various player mechanics.<br>
+	 * Handles specific logic for weekly and monthly events.<br>
+	 * Notifies listeners and saves current player variables.
+	 */
 	private void onReset()
 	{
 		LOGGER.info("Starting reset of daily tasks...");
@@ -87,6 +115,9 @@ public class DailyResetManager
 		{
 			clanLeaderApply();
 		}
+		
+		// Daily tasks.
+		resetDailyItems();
 		
 		// Trigger daily reset event.
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_DAILY_RESET))
@@ -104,11 +135,32 @@ public class DailyResetManager
 		LOGGER.info("Daily tasks reset completed.");
 	}
 	
+	/**
+	 * Applies the pending castle tax rates whose midnight has passed.
+	 */
+	private void applyCastleTaxes()
+	{
+		for (Castle castle : CastleManager.getInstance().getCastles())
+		{
+			castle.applyNextTaxPercent();
+		}
+	}
+	
+	/**
+	 * Saves the current state of various game systems.<br>
+	 * It stores data for {@code GlobalVariablesManager}.<br>
+	 * It also saves {@code Olympiad} status if a competition is active.
+	 */
 	private void onSave()
 	{
 		GlobalVariablesManager.getInstance().storeMe();
 	}
 	
+	/**
+	 * Updates the leader of each clan in the database.<br>
+	 * This method checks for new leader IDs and assigns them to the correct {@code ClanMember}.<br>
+	 * It logs a message once all updates are complete.
+	 */
 	private void clanLeaderApply()
 	{
 		for (Clan clan : ClanTable.getInstance().getClans())
@@ -128,6 +180,58 @@ public class DailyResetManager
 		LOGGER.info("Clan leaders have been updated.");
 	}
 	
+	/**
+	 * Resets the daily reuse timers for specific items.<br>
+	 * This method clears data for offline players in the database.<br>
+	 * It also updates the inventory of all online {@code Player} objects.
+	 */
+	private void resetDailyItems()
+	{
+		// Update data for offline players.
+		try (Connection con = DatabaseFactory.getConnection())
+		{
+			for (int itemId : RESET_ITEMS)
+			{
+				try (PreparedStatement ps = con.prepareStatement("DELETE FROM character_item_reuse_save WHERE itemId=? AND charId IN (SELECT charId FROM characters WHERE online = 0)"))
+				{
+					ps.setInt(1, itemId);
+					ps.execute();
+				}
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.SEVERE, "Could not reset daily item reuse: ", e);
+		}
+		
+		// Update data for online players.
+		boolean update;
+		for (Player player : World.getPlayers())
+		{
+			update = false;
+			for (int itemId : RESET_ITEMS)
+			{
+				for (Item item : player.getInventory().getAllItemsByItemId(itemId))
+				{
+					player.getItemReuseTimeStamps().remove(item.getObjectId());
+					update = true;
+				}
+			}
+			
+			if (update)
+			{
+				player.sendItemList(false);
+			}
+		}
+		
+		LOGGER.info("Daily item reuse cleaned.");
+	}
+	
+	/**
+	 * Retrieves the singleton instance of the {@code DailyResetManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code DailyResetManager} instance.
+	 */
 	public static DailyResetManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

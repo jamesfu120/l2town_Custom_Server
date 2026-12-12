@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.instancezone;
 
 /**
+ * Defines the different types of teleportation behaviors available within an {@code InstanceZone}.<br>
+ * This enum helps determine how entities are moved or transported between specific locations.
  * @author malyelfik
  */
 public enum InstanceTeleportType

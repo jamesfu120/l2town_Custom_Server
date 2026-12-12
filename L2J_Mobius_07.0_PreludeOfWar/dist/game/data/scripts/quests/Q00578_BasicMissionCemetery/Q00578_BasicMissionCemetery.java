@@ -24,14 +24,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Basic Mission: Cemetery (578)
  * @URL https://l2wiki.com/Basic_Mission:_Cemetery
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00578_BasicMissionCemetery extends Quest
 {
@@ -75,23 +75,38 @@ public class Q00578_BasicMissionCemetery extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33407-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveItems(player, SCROLL_OF_ESCAPE_CEMETERY, 1);
 				addExpAndSp(player, 1346064975L, 1346055);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, 140); // add FP points to ADVENTURE_GUILD Faction
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -170,7 +185,7 @@ public class Q00578_BasicMissionCemetery extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

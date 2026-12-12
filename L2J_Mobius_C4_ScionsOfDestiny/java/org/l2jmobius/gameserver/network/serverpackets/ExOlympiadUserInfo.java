@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about a {@code Participant} in an Olympiad to the client.<br>
+ * It is used to synchronize participant data during active events.
  * @author godson
  */
 public class ExOlympiadUserInfo extends ServerPacket
@@ -29,6 +31,12 @@ public class ExOlympiadUserInfo extends ServerPacket
 	private final Player _player;
 	private final int _side;
 	
+	/**
+	 * Creates a new {@code ExOlympiadUserInfo} packet.<br>
+	 * This constructor initializes the data for an Olympiad information message.
+	 * @param player The {@code Player} object associated with this packet.
+	 * @param side The integer value representing the team or side.
+	 */
 	public ExOlympiadUserInfo(Player player, int side)
 	{
 		_player = player;

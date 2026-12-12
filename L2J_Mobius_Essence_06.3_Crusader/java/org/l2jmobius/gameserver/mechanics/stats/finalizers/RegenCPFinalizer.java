@@ -26,10 +26,21 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class handles the final calculation for the {@code CP} regeneration stat.<br>
+ * It ensures that the regeneration rate is correctly applied to a {@code Player}.
  * @author UnAfraid
  */
 public class RegenCPFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the CP regeneration value for a {@code Creature}.<br>
+	 * This method applies multipliers based on movement and sitting status.<br>
+	 * It returns 0 if the creature is not a {@code Player}.
+	 * @param creature The {@code Creature} to calculate the stat for.
+	 * @param base The {@code OptionalDouble} containing the base value.
+	 * @param stat The {@code Stat} type being calculated.
+	 * @return The final calculated regeneration value as a {@code double}.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{

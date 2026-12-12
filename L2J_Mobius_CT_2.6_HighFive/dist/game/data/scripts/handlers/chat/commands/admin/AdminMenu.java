@@ -20,6 +20,7 @@
  */
 package handlers.chat.commands.admin;
 
+import java.util.List;
 import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -38,8 +39,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
- * This class handles following admin commands: - handles every admin menu command
- * @version $Revision: 1.3.2.6.2.4 $ $Date: 2005/04/11 10:06:06 $
+ * This class handles all commands associated with the admin menu.<br>
+ * It processes various administrative actions for authorized users.
  */
 public class AdminMenu implements IAdminCommandHandler
 {
@@ -59,6 +60,14 @@ public class AdminMenu implements IAdminCommandHandler
 		"admin_unban_menu"
 	};
 	
+	/**
+	 * Processes admin menu commands and executes the corresponding actions.<br>
+	 * This method handles teleportation, kicking, killing, and banning players.<br>
+	 * It also manages navigation between different admin menu pages.
+	 * @param command The raw string input from the player.
+	 * @param activeChar The {@code Player} object who sent the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -120,7 +129,8 @@ public class AdminMenu implements IAdminCommandHandler
 					return true;
 				}
 				
-				for (Player pm : player.getParty().getMembers())
+				final List<Player> members = player.getParty().getMembers();
+				for (Player pm : members)
 				{
 					teleportCharacter(pm, activeChar.getLocation(), activeChar, "Your party is being teleported by an Admin.");
 				}
@@ -158,12 +168,13 @@ public class AdminMenu implements IAdminCommandHandler
 					return true;
 				}
 				
-				for (Player member : clan.getOnlineMembers(0))
+				final List<Player> onlineMembers = clan.getOnlineMembers(0);
+				for (Player member : onlineMembers)
 				{
 					teleportCharacter(member, activeChar.getLocation(), activeChar, "Your clan is being teleported by an Admin.");
 				}
 				
-				activeChar.sendSysMessage("You have teleported the clan \"" + clan.getName() + "\" (" + clan.getOnlineMembers(0).size() + " members).");
+				activeChar.sendSysMessage("You have teleported the clan \"" + clan.getName() + "\" (" + onlineMembers.size() + " members).");
 			}
 			catch (Exception e)
 			{
@@ -182,7 +193,7 @@ public class AdminMenu implements IAdminCommandHandler
 					return true;
 				}
 				
-				activeChar.setInstanceId(player.getInstanceId());
+				activeChar.setInstanceById(player.getInstanceId());
 				teleportToCharacter(activeChar, player);
 			}
 			catch (StringIndexOutOfBoundsException e)
@@ -244,11 +255,24 @@ public class AdminMenu implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Processes the command to kill a player.<br>
+	 * This method handles the logic for removing a character from the game world.
+	 * @param activeChar The {@code Player} who is executing the admin command.
+	 */
 	private void handleKill(Player activeChar)
 	{
 		handleKill(activeChar, null);
 	}
 	
+	/**
+	 * Handles the logic for killing a target entity.<br>
+	 * It determines if the target is a player or a monster and reduces its health.<br>
+	 * If a specific player name is provided, it targets that player instead of the current target.<br>
+	 * Finally, it displays the appropriate admin HTML page based on the result.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param player The name of the player to kill, or {@code null} to use the current target.
+	 */
 	private void handleKill(Player activeChar, String player)
 	{
 		final WorldObject obj = activeChar.getTarget();
@@ -288,6 +312,15 @@ public class AdminMenu implements IAdminCommandHandler
 		AdminHtml.showAdminHtml(activeChar, filename);
 	}
 	
+	/**
+	 * Moves a player to a specific location.<br>
+	 * Sends a notification message to the target player.<br>
+	 * Opens the main page for the active character.
+	 * @param player The {@code Player} object to be teleported.
+	 * @param loc The {@code Location} where the player will move.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param message The {@code String} message to send to the target player.
+	 */
 	private void teleportCharacter(Player player, Location loc, Player activeChar, String message)
 	{
 		if (player != null)
@@ -299,6 +332,14 @@ public class AdminMenu implements IAdminCommandHandler
 		showMainPage(activeChar);
 	}
 	
+	/**
+	 * Teleports the current player to a specific target.<br>
+	 * This method checks if the target is a valid online player.<br>
+	 * It prevents teleporting to the same character.<br>
+	 * The main page is shown after the teleport completes.
+	 * @param activeChar The {@code Player} who will perform the teleport.
+	 * @param target The {@code WorldObject} that serves as the destination.
+	 */
 	private void teleportToCharacter(Player activeChar, WorldObject target)
 	{
 		Player player = null;
@@ -318,7 +359,7 @@ public class AdminMenu implements IAdminCommandHandler
 		}
 		else
 		{
-			activeChar.setInstanceId(player.getInstanceId());
+			activeChar.setInstanceById(player.getInstanceId());
 			activeChar.teleToLocation(player.getLocation(), true);
 			activeChar.sendSysMessage("You're teleporting yourself to character " + player.getName());
 		}
@@ -326,11 +367,21 @@ public class AdminMenu implements IAdminCommandHandler
 		showMainPage(activeChar);
 	}
 	
+	/**
+	 * Displays the main admin management page to the player.<br>
+	 * This method opens the {@code charmanage.htm} file for the user.
+	 * @param activeChar The {@code Player} who will view the menu.
+	 */
 	private void showMainPage(Player activeChar)
 	{
 		AdminHtml.showAdminHtml(activeChar, "charmanage.htm");
 	}
 	
+	/**
+	 * Retrieves the list of available admin menu commands.<br>
+	 * This method returns all registered command strings for this class.
+	 * @return a {@code String[]} containing all admin menu commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -21,6 +21,9 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class handles the {@code ExEventMatchMessage} packet sent from the server to the client.<br>
+ * It informs the player about a match result for an event.<br>
+ * Use this class when you need to notify clients of specific event outcomes.
  * @author janiii
  */
 public class ExEventMatchMessage extends ServerPacket
@@ -29,9 +32,10 @@ public class ExEventMatchMessage extends ServerPacket
 	private final String _message;
 	
 	/**
-	 * Create an event match message.
-	 * @param type 0 - gm, 1 - finish, 2 - start, 3 - game over, 4 - 1, 5 - 2, 6 - 3, 7 - 4, 8 - 5
-	 * @param message message to show, only when type is 0 - gm
+	 * Creates a new {@code ExEventMatchMessage} object.<br>
+	 * This constructor initializes the event type and the display message.
+	 * @param type The integer code representing the match state.
+	 * @param message The text to display to the user if the type is 0.
 	 */
 	public ExEventMatchMessage(int type, String message)
 	{

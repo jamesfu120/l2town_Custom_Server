@@ -64,16 +64,72 @@
 	<skill id="51010" toLevel="1" name="Refined Rare Accessory Pack">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90524</itemConsumeId> <!-- Lucky Enchant Stone Chest - A-grade -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="60">
+						<item id="90491" count="1" /> <!-- Lucky Enchant Stone: Armor (A-grade) -->
+					</item>
+					<item chance="35">
+						<item id="90483" count="1" /> <!-- Lucky Enchant Stone: Save Armor (A-grade) -->
+					</item>
+					<item chance="5">
+						<item id="90487" count="1" /> <!-- Lucky Enchant Stone: Protect Armor (A-grade) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="51011" toLevel="1" name="Rare Accessory Box">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90525</itemConsumeId> <!-- Lucky Enchant Stone Chest - B-grade -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="60">
+						<item id="90490" count="1" /> <!-- Lucky Enchant Stone: Armor (B-grade) -->
+					</item>
+					<item chance="35">
+						<item id="90482" count="1" /> <!-- Lucky Enchant Stone: Save Armor (B-grade) -->
+					</item>
+					<item chance="5">
+						<item id="90486" count="1" /> <!-- Lucky Enchant Stone: Protect Armor (B-grade) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="51012" toLevel="1" name="Refined Rare Accessory Pack">
 		<icon>icon.skill0000</icon>
@@ -993,6 +1049,17 @@
 	<skill id="51083" toLevel="1" name="High-grade Maliss' HP Recovery Potion">
 		<icon>icon.etc_bm_hero_red_potion</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91028</itemConsumeId> <!-- Dragon's Recovery Potion - Not Available -->
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="HpCpHeal">
+				<power>1000</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="51084" toLevel="1" name="Advanced Armor Enchant Stone (B-grade)">
 		<icon>icon.skill0000</icon>

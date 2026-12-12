@@ -14,6 +14,7 @@
 		<effectPoint>-700</effectPoint>
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16902" toLevel="3" name="Martyrdom - Faith">
 		<!-- The best means to activate faith in Etis van Etina. It inflicts enormous damage on the enemies and deprives them of their mana. -->
@@ -40,6 +41,7 @@
 		<effectPoint>-700</effectPoint>
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16905" toLevel="3" name="Martyrdom - Wish">
 		<!-- Deals significant damage using a weapon created by Etis van Etina's followers, also inflicts Silence. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -49,6 +51,7 @@
 		<effectPoint>-700</effectPoint>
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16906" toLevel="3" name="Martyrdom - Sacrifice">
 		<!-- This is the best means to activate faith about Etis van Etina, which inflicts significant damage on the enemies while decreasing their P./ M. Def. -->
@@ -85,6 +88,7 @@
 		<effectPoint>-183</effectPoint>
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16910" toLevel="1" name="Robust Chain Strike">
 		<!-- Pulls a target to you. Inflicted status: Pull. -->
@@ -95,6 +99,7 @@
 		<effectPoint>-2140</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="16911" toLevel="1" name="Robust Shield Strike">
 		<!-- Inflicts powerful attack and stimulates the enemy's desire to attack. -->
@@ -114,6 +119,7 @@
 		<effectPoint>-10330</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16913" toLevel="1" name="Mighty Fatal Strike">
 		<!-- Physical Single Target Attack -->
@@ -178,6 +184,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>101</magicLevel>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>117</power>
@@ -209,6 +216,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16922" toLevel="1" name="Mighty Rush Impact">
 		<!-- Rushes to the enemies in front stunning them for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -219,6 +227,7 @@
 		<effectPoint>-669</effectPoint>
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16923" toLevel="1" name="Keen Multiple Shot">
 		<!-- Physical Range Blunt -->
@@ -253,6 +262,7 @@
 		<effectPoint>-700</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16927" toLevel="1" name="Atelia Fatal Strike">
 		<!-- Physical Single Target Attack -->
@@ -354,6 +364,7 @@
 		<effectPoint>-669</effectPoint>
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16938" toLevel="1" name="Atelia Sonic Slash">
 		<!-- Physical Single Blunt -->
@@ -382,6 +393,7 @@
 		<effectPoint>-1378</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16941" toLevel="1" name="Curse of Vampire - Slow">
 		<!-- You are under the Curse of Vampire and your attack speed and casting speed decrease by 50% and your speed by 130 for 10 sec. -->
@@ -450,6 +462,7 @@
 		<effectPoint>-1</effectPoint>
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16950" toLevel="1" name="Power Shot">
 		<!-- Monster Attack! 200% power. -->
@@ -544,6 +557,7 @@
 		<effectPoint>-2</effectPoint>
 		<hitTime>300</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16959" toLevel="1" name="Chain of Hatred">
 		<icon>icon.skill0003</icon>
@@ -701,6 +715,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16977" toLevel="1" name="Soul Link">
 		<!-- HP is filling up. -->
@@ -756,6 +771,7 @@
 		<effectPoint>-1</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16983" toLevel="1" name="Embryo's Blessing">
 		<!-- HP is filling up. -->
@@ -857,6 +873,7 @@
 		<effectPoint>1</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16996" toLevel="1" name="Blowing up Magical Flame">
 		<!-- Makes the Bundle of Magical Firewood burn brighter. -->

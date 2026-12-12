@@ -20,9 +20,9 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
@@ -88,6 +88,11 @@ public class Q00906_TheCallOfValakas extends Quest
 				}
 				case "31540-06.html":
 				{
+					if (!qs.isCreated())
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;
@@ -140,7 +145,7 @@ public class Q00906_TheCallOfValakas extends Quest
 					{
 						giveItems(player, SCROLL_VALAKAS_CALL, 1);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						htmltext = "31540-08.html";
 						break;
 					}

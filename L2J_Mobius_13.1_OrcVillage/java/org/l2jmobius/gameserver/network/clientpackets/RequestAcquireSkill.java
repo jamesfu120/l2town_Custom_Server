@@ -63,6 +63,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 
 /**
+ * Handles the request from a client to acquire a new skill.<br>
+ * This packet processes the logic for learning skills based on various requirements.<br>
+ * It validates player eligibility and updates the {@code SkillHolder} accordingly.
  * @author Mobius
  */
 public class RequestAcquireSkill extends ClientPacket
@@ -131,7 +134,8 @@ public class RequestAcquireSkill extends ClientPacket
 			return;
 		}
 		
-		final int skillId = player.getReplacementSkill(_id);
+		// The client names the skill it sees, which may be a replacement, so the known one behind it is learned.
+		final int skillId = player.getOriginalSkill(_id);
 		final Skill existingSkill = player.getKnownSkill(skillId); // Mobius: Keep existing sublevel.
 		final Skill skill = SkillData.getInstance().getSkill(skillId, _level, existingSkill == null ? 0 : existingSkill.getSubLevel());
 		if (skill == null)
@@ -497,6 +501,13 @@ public class RequestAcquireSkill extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Displays the list of available sub-pledge skills to the player.<br>
+	 * It checks the skills available for the player's {@code Clan}.<br>
+	 * If no skills are found, it sends a system message to the player.<br>
+	 * Otherwise, it sends a packet containing the list of learnable skills.
+	 * @param player The {@code Player} who will receive the skill list.
+	 */
 	public static void showSubUnitSkillList(Player player)
 	{
 		final List<SkillLearn> skills = SkillTreeData.getInstance().getAvailableSubPledgeSkills(player.getClan());
@@ -510,6 +521,12 @@ public class RequestAcquireSkill extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Displays the list of available sub-class skills to the player.<br>
+	 * It checks for any learnable skills based on the current character.<br>
+	 * If no skills are found, it sends a notification message instead.
+	 * @param player The {@code Player} who will receive the skill list or message.
+	 */
 	public static void showSubSkillList(Player player)
 	{
 		final List<SkillLearn> skills = SkillTreeData.getInstance().getAvailableSubClassSkills(player);
@@ -523,6 +540,12 @@ public class RequestAcquireSkill extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Displays the list of available dual class skills to the player.<br>
+	 * It checks for any learnable skills from {@code SkillTreeData}.<br>
+	 * If no skills are found, it sends a system message to the player.
+	 * @param player The {@code Player} who will receive the skill list or notification.
+	 */
 	public static void showDualSkillList(Player player)
 	{
 		final List<SkillLearn> skills = SkillTreeData.getInstance().getAvailableDualClassSkills(player);
@@ -537,13 +560,13 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Perform a simple check for current player and skill.<br>
-	 * Takes the needed SP if the skill require it and all requirements are meet.<br>
-	 * Consume required items if the skill require it and all requirements are meet.
-	 * @param player the skill learning player.
-	 * @param trainer the skills teaching Npc.
-	 * @param skillLearn the skill to be learn.
-	 * @return {@code true} if all requirements are meet, {@code false} otherwise.
+	 * Validates if a {@code Player} meets all requirements to learn a specific skill.<br>
+	 * This method checks the player level, dual class level, SP, prerequisites, and required items.<br>
+	 * It also handles the consumption of items and SP upon successful validation.
+	 * @param player The {@code Player} attempting to learn the skill.
+	 * @param trainer The {@code Npc} providing the training service.
+	 * @param skillLearn The {@code SkillLearn} data object containing requirements for the skill.
+	 * @return {@code true} if all requirements are met and the skill can be learned, otherwise {@code false}.
 	 */
 	private boolean checkPlayerSkill(Player player, Npc trainer, SkillLearn skillLearn)
 	{
@@ -677,10 +700,12 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Add the skill to the player and makes proper updates.
-	 * @param player the player acquiring a skill.
-	 * @param trainer the Npc teaching a skill.
-	 * @param skill the skill to be learn.
+	 * Grants a specific skill to a {@code Player}.<br>
+	 * This method handles the logic for teaching a skill via an {@code Npc} trainer.<br>
+	 * It automatically stores the skill in the player's data.
+	 * @param player The {@code Player} who will receive the new skill.
+	 * @param trainer The {@code Npc} acting as the skill instructor.
+	 * @param skill The {@code Skill} object to be granted.
 	 */
 	private void giveSkill(Player player, Npc trainer, Skill skill)
 	{
@@ -688,11 +713,13 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Add the skill to the player and makes proper updates.
-	 * @param player the player acquiring a skill.
-	 * @param trainer the Npc teaching a skill.
-	 * @param skill the skill to be learn.
-	 * @param store
+	 * Grants a specific skill to a {@code Player}.<br>
+	 * Sends the necessary packets to update the client UI.<br>
+	 * Notifies any relevant scripts about the new skill.
+	 * @param player The {@code Player} receiving the skill.
+	 * @param trainer The {@code Npc} providing the training.
+	 * @param skill The {@code Skill} to be granted.
+	 * @param store Whether the skill should be stored in the player's data.
 	 */
 	private void giveSkill(Player player, Npc trainer, Skill skill, boolean store)
 	{
@@ -732,9 +759,10 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Wrapper for returning the skill list to the player after it's done with current skill.
-	 * @param trainer the Npc which the {@code player} is interacting
-	 * @param player the active character
+	 * Displays the appropriate skill list to the player based on the trainer type.<br>
+	 * This method checks the {@code _skillType} and handles specific logic for subclasses, dual classes, or fishermen.
+	 * @param trainer The {@code Npc} acting as the skill trainer.
+	 * @param player The {@code Player} who will view the skills.
 	 */
 	private void showSkillList(Npc trainer, Player player)
 	{
@@ -753,9 +781,11 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Verify if the player can transform.
-	 * @param player the player to verify
-	 * @return {@code true} if the player meets the required conditions to learn a transformation, {@code false} otherwise
+	 * Checks if the {@code Player} is allowed to use a transformation.<br>
+	 * This method returns {@code true} if transformations are enabled in the configuration.<br>
+	 * Otherwise, it checks if the player has completed the required quest.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the transformation is allowed, {@code false} otherwise.
 	 */
 	public static boolean canTransform(Player player)
 	{

@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to swap items between dual inventories.<br>
+ * This packet is sent when a player initiates an exchange of contents between their two inventory slots.
  * @author Mobius
  */
 public class RequestExDualInventorySwap extends ClientPacket

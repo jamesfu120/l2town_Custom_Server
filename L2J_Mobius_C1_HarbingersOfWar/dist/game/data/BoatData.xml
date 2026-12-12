@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/BoatData.xsd">
+	<!-- Talking Island - Gludin ferry -->
+	<boat id="1" name="glu_talk_ship" heading="32768" initialDelay="180000">
+		<broadcastPoint x="-96622" y="261660" z="-3610" />
+		<broadcastPoint x="-95686" y="150514" z="-3610" />
+		<station x="-96622" y="261660" z="-3610" dockId="1" moveSpeed="150" rotationSpeed="800" departDelay="10000" busyMessageId="1485">
+			<kick x="-96970" y="258945" z="-3600" />
+			<action sound="itemsound.ship_arrival_departure" messageId="979" messageId2="980" wait="300000" />
+			<action sound="itemsound.ship_5min" messageId="981" wait="240000" />
+			<action sound="itemsound.ship_1min" messageId="982" wait="40000" />
+			<action sound="itemsound.ship_1min" messageId="984" wait="20000" />
+			<action sound="itemsound.ship_arrival_departure" messageId="985" />
+			<ticket itemId="1074" x="-96970" y="258945" z="-3600" />
+		</station>
+		<station x="-121385" y="261660" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1485" />
+		<station x="-127694" y="253312" z="-3610" moveSpeed="200" rotationSpeed="800" busyMessageId="1485" />
+		<station x="-129274" y="237060" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1485">
+			<action messageId="1159" />
+		</station>
+		<station x="-118240" y="162592" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1485">
+			<action messageId="1160" />
+		</station>
+		<station x="-114688" y="139040" z="-3610" dockId="26" moveSpeed="200" rotationSpeed="800" busyMessageId="1485" />
+		<station x="-109663" y="135704" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1485" />
+		<station x="-102151" y="135704" z="-3610" dockId="25" moveSpeed="180" rotationSpeed="800" busyMessageId="1485" />
+		<station x="-96686" y="140595" z="-3610" moveSpeed="180" rotationSpeed="1800" busyMessageId="1485">
+			<action messageId="1161" />
+		</station>
+		<station x="-95686" y="147718" z="-3610" moveSpeed="180" rotationSpeed="1800" busyMessageId="1485" />
+		<station x="-95686" y="148218" z="-3610" moveSpeed="180" rotationSpeed="1800" busyMessageId="1485" />
+		<station x="-95686" y="150514" z="-3610" dockId="2" moveSpeed="150" rotationSpeed="800" departDelay="10000" busyMessageId="1486">
+			<kick x="-91170" y="150805" z="-3600" />
+			<action sound="itemsound.ship_arrival_departure" messageId="986" messageId2="987" wait="300000" />
+			<action sound="itemsound.ship_5min" messageId="988" wait="240000" />
+			<action sound="itemsound.ship_1min" messageId="989" wait="40000" />
+			<action sound="itemsound.ship_1min" messageId="990" wait="20000" />
+			<action sound="itemsound.ship_arrival_departure" messageId="991" />
+			<ticket itemId="1075" x="-91170" y="150805" z="-3600" />
+		</station>
+		<station x="-95686" y="155514" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1486" />
+		<station x="-95686" y="185514" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1486">
+			<action messageId="1191" />
+		</station>
+		<station x="-62400" y="229280" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1486" />
+		<station x="-60832" y="231360" z="-3610" dockId="22" moveSpeed="250" rotationSpeed="800" busyMessageId="1486" />
+		<station x="-60136" y="238816" z="-3610" moveSpeed="200" rotationSpeed="800" busyMessageId="1486">
+			<action messageId="1192" />
+		</station>
+		<station x="-60520" y="259609" z="-3610" moveSpeed="180" rotationSpeed="1800" busyMessageId="1486" />
+		<station x="-65344" y="261460" z="-3610" moveSpeed="180" rotationSpeed="1800" busyMessageId="1486" />
+		<station x="-67552" y="261568" z="-3610" moveSpeed="180" rotationSpeed="1800" busyMessageId="1486" />
+		<station x="-70848" y="261696" z="-3610" dockId="21" moveSpeed="180" rotationSpeed="1800" busyMessageId="1486" />
+		<station x="-83344" y="261560" z="-3610" moveSpeed="180" rotationSpeed="1800" busyMessageId="1486">
+			<action messageId="1193" />
+		</station>
+		<station x="-88344" y="261660" z="-3610" moveSpeed="180" rotationSpeed="1800" busyMessageId="1486" />
+		<station x="-92344" y="261660" z="-3610" moveSpeed="150" rotationSpeed="1800" busyMessageId="1486" />
+	</boat>
+	<!-- Giran - Talking Island ferry -->
+	<boat id="2" name="giran_talk_ship" heading="60800" initialDelay="180000">
+		<broadcastPoint x="48950" y="190613" z="-3610" />
+		<broadcastPoint x="-96622" y="261660" z="-3610" />
+		<station x="48950" y="190613" z="-3610" dockId="3" moveSpeed="150" rotationSpeed="800" departDelay="10000" busyMessageId="1487">
+			<kick x="46763" y="187041" z="-3451" />
+			<action sound="itemsound.ship_arrival_departure" messageId="992" messageId2="987" wait="300000" />
+			<action sound="itemsound.ship_5min" messageId="1223" wait="240000" />
+			<action sound="itemsound.ship_1min" messageId="1224" wait="40000" />
+			<action sound="itemsound.ship_1min" messageId="1225" wait="20000" />
+			<action sound="itemsound.ship_arrival_departure" messageId="1226" />
+			<ticket itemId="3945" x="46763" y="187041" z="-3451" />
+		</station>
+		<station x="51914" y="189023" z="-3610" moveSpeed="150" rotationSpeed="800" busyMessageId="1487">
+			<action messageId="1162" />
+		</station>
+		<station x="60567" y="189789" z="-3610" moveSpeed="200" rotationSpeed="800" busyMessageId="1487" />
+		<station x="63732" y="197457" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1487" />
+		<station x="63732" y="219946" z="-3610" moveSpeed="250" rotationSpeed="1200" busyMessageId="1487" />
+		<station x="62008" y="222240" z="-3610" dockId="23" moveSpeed="250" rotationSpeed="1200" busyMessageId="1487" />
+		<station x="56115" y="226791" z="-3610" moveSpeed="300" rotationSpeed="800" busyMessageId="1487" />
+		<station x="40384" y="226432" z="-3610" moveSpeed="300" rotationSpeed="800" busyMessageId="1487" />
+		<station x="37760" y="226432" z="-3610" dockId="24" moveSpeed="300" rotationSpeed="800" busyMessageId="1487" />
+		<station x="27153" y="226791" z="-3610" moveSpeed="300" rotationSpeed="800" busyMessageId="1487">
+			<action messageId="1163" />
+		</station>
+		<station x="12672" y="227535" z="-3610" moveSpeed="300" rotationSpeed="800" busyMessageId="1487" />
+		<station x="-1808" y="228280" z="-3610" moveSpeed="300" rotationSpeed="800" busyMessageId="1487" />
+		<station x="-22165" y="231742" z="-3610" moveSpeed="300" rotationSpeed="800" busyMessageId="1487" />
+		<station x="-42523" y="235205" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1487">
+			<action messageId="1164" />
+		</station>
+		<station x="-68451" y="259560" z="-3610" moveSpeed="200" rotationSpeed="800" busyMessageId="1487" />
+		<station x="-70848" y="261696" z="-3610" dockId="21" moveSpeed="200" rotationSpeed="800" busyMessageId="1487" />
+		<station x="-83344" y="261610" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1487">
+			<action messageId="1165" />
+		</station>
+		<station x="-88344" y="261660" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1487" />
+		<station x="-92344" y="261660" z="-3610" moveSpeed="150" rotationSpeed="800" busyMessageId="1487" />
+		<station x="-96622" y="261660" z="-3610" dockId="1" moveSpeed="150" rotationSpeed="800" departDelay="10000" busyMessageId="1488">
+			<kick x="-96970" y="258945" z="-3600" />
+			<action sound="itemsound.ship_arrival_departure" messageId="979" messageId2="993" wait="300000" />
+			<action sound="itemsound.ship_5min" messageId="994" wait="240000" />
+			<action sound="itemsound.ship_1min" messageId="995" messageId2="983" wait="40000" />
+			<action sound="itemsound.ship_1min" messageId="996" messageId2="983" wait="20000" />
+			<action sound="itemsound.ship_arrival_departure" messageId="997" />
+			<ticket itemId="3946" x="-96970" y="258945" z="-3600" />
+		</station>
+		<station x="-113925" y="261660" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1488" />
+		<station x="-126107" y="249116" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1488">
+			<action messageId="1166" />
+		</station>
+		<station x="-126107" y="234499" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1488" />
+		<station x="-126107" y="219882" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1488" />
+		<station x="-109414" y="204914" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1488">
+			<action messageId="1167" />
+		</station>
+		<station x="-92807" y="204914" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1488" />
+		<station x="-80425" y="216450" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1488" />
+		<station x="-68043" y="227987" z="-3610" moveSpeed="250" rotationSpeed="800" busyMessageId="1488" />
+		<station x="-63744" y="231168" z="-3610" moveSpeed="250" rotationSpeed="1800" busyMessageId="1488" />
+		<station x="-60844" y="231369" z="-3610" dockId="22" moveSpeed="200" rotationSpeed="800" busyMessageId="1488">
+			<action messageId="1168" />
+		</station>
+		<station x="-44915" y="231369" z="-3610" moveSpeed="200" rotationSpeed="800" busyMessageId="1488" />
+		<station x="-28986" y="231369" z="-3610" moveSpeed="200" rotationSpeed="800" busyMessageId="1488">
+			<action messageId="1169" />
+		</station>
+		<station x="8233" y="207624" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1488" />
+		<station x="21470" y="201503" z="-3610" moveSpeed="180" rotationSpeed="800" busyMessageId="1488">
+			<action messageId="1170" />
+		</station>
+		<station x="40058" y="195383" z="-3610" moveSpeed="150" rotationSpeed="800" busyMessageId="1488" />
+		<station x="43022" y="193793" z="-3610" moveSpeed="150" rotationSpeed="800" busyMessageId="1488" />
+		<station x="45986" y="192203" z="-3610" moveSpeed="150" rotationSpeed="800" busyMessageId="1488" />
+	</boat>
+</list>

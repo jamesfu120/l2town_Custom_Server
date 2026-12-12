@@ -37,7 +37,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Stolen Dignity (386)
- * @author Stayway
+ * @author Zealar, Mobius
  */
 public class Q00386_StolenDignity extends Quest
 {
@@ -47,19 +47,30 @@ public class Q00386_StolenDignity extends Quest
 	// Monsters
 	private static final int CRIMSON_DRAKE = 20670;
 	private static final int KADIOS = 20671;
+	private static final int HUNGRY_CORPSE = 20954;
+	private static final int PAST_KNIGHT = 20956;
+	private static final int BLADE_DEATH = 20958;
+	private static final int DARK_GUARD = 20959;
+	private static final int BLOODY_GHOST = 20960;
+	private static final int BLOODY_LORD = 20963;
 	private static final int PAST_CREATURE = 20967;
 	private static final int GIANT_SHADOW = 20969;
 	private static final int ANCIENTS_SOLDIER = 20970;
 	private static final int ANCIENTS_WARRIOR = 20971;
-	private static final int SPITEFUL_SOUL_LEADER = 20974;
-	private static final int SPITEFUL_SOUL_WIZARD = 20975;
-	private static final int ARCHER_OF_DESTRUCTIONS = 21001;
-	private static final int GRAVEYARD_LICH = 21003;
-	private static final int GRAVEYARD_PREDATOR = 21005;
+	private static final int SPITE_SOUL_LEADER = 20974;
+	private static final int SPITE_SOUL_WIZARD = 20975;
+	private static final int WRECKED_ARCHER = 21001;
+	private static final int FLOAT_OF_GRAVE = 21003;
+	private static final int GRAVE_PREDATOR = 21005;
 	private static final int FALLEN_ORC_SHAMAN = 21020;
 	private static final int SHARP_TALON_TIGER = 21021;
+	private static final int GLOW_WISP = 21108;
+	private static final int MARSH_PREDATOR = 21110;
 	private static final int HAMES_ORC_SNIPER = 21113;
-	private static final int HAMES_ORC_PREFECT = 21116;
+	private static final int CURSED_GUARDIAN = 21114;
+	private static final int HAMES_ORC_CHIEFTAIN = 21116;
+	private static final int FALLEN_ORC_SHAMAN_TRANS = 21258;
+	private static final int SHARP_TALON_TIGER_TRANS = 21259;
 	
 	// Items
 	private static final int Q_STOLEN_INF_ORE = 6363;
@@ -104,35 +115,7 @@ public class Q00386_StolenDignity extends Quest
 		super(386);
 		addStartNpc(WAREHOUSE_KEEPER_ROMP);
 		addTalkId(WAREHOUSE_KEEPER_ROMP);
-		addKillId(CRIMSON_DRAKE, KADIOS, PAST_CREATURE, GIANT_SHADOW, ANCIENTS_SOLDIER, ANCIENTS_WARRIOR, SPITEFUL_SOUL_LEADER, SPITEFUL_SOUL_WIZARD, ARCHER_OF_DESTRUCTIONS, GRAVEYARD_LICH, GRAVEYARD_PREDATOR, FALLEN_ORC_SHAMAN, SHARP_TALON_TIGER, HAMES_ORC_SNIPER, HAMES_ORC_PREFECT);
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		final String htmltext = getNoQuestMsg(player);
-		if (npc.getId() == WAREHOUSE_KEEPER_ROMP)
-		{
-			if (qs.isCreated())
-			{
-				if (player.getLevel() >= 58)
-				{
-					return "30843-01.htm";
-				}
-				
-				return "30843-04.html";
-			}
-			
-			if (getQuestItemsCount(player, Q_STOLEN_INF_ORE) < 100)
-			{
-				return "30843-06.html";
-			}
-			
-			return "30843-07.html";
-		}
-		
-		return htmltext;
+		addKillId(CRIMSON_DRAKE, KADIOS, HUNGRY_CORPSE, PAST_KNIGHT, BLADE_DEATH, DARK_GUARD, BLOODY_GHOST, BLOODY_LORD, PAST_CREATURE, GIANT_SHADOW, ANCIENTS_SOLDIER, ANCIENTS_WARRIOR, SPITE_SOUL_LEADER, SPITE_SOUL_WIZARD, WRECKED_ARCHER, FLOAT_OF_GRAVE, GRAVE_PREDATOR, FALLEN_ORC_SHAMAN, SHARP_TALON_TIGER /* , GLOW_WISP */, MARSH_PREDATOR, HAMES_ORC_SNIPER /* , CURSED_GUARDIAN */, HAMES_ORC_CHIEFTAIN, FALLEN_ORC_SHAMAN_TRANS, SHARP_TALON_TIGER_TRANS);
 	}
 	
 	@Override
@@ -143,12 +126,17 @@ public class Q00386_StolenDignity extends Quest
 		{
 			if (event.equals("QUEST_ACCEPTED"))
 			{
+				if (!qs.isCreated() || (player.getLevel() < 58))
+				{
+					return null;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
 				qs.setMemoState(336);
 				qs.startQuest();
-				player.sendPacket(new TutorialShowQuestionMark(336, 1)); // why not getId() ?
+				player.sendPacket(new TutorialShowQuestionMark(336, 1));
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				return "30843-05.htm";
+				return "warehouse_keeper_romp_q0386_05.htm";
 			}
 			
 			if (event.contains(".html"))
@@ -161,20 +149,25 @@ public class Q00386_StolenDignity extends Quest
 			{
 				case 3:
 				{
-					return "30843-09a.html";
+					return "warehouse_keeper_romp_q0386_09a.htm";
 				}
 				case 5:
 				{
-					return "30843-03.html";
+					return "warehouse_keeper_romp_q0386_03.html";
 				}
 				case 6:
 				{
-					qs.exitQuest(true, true);
-					return "30843-08.html";
+					if (!qs.isStarted())
+					{
+						return null;
+					}
+					
+					qs.exitQuest(true, false);
+					return "warehouse_keeper_romp_q0386_08.html";
 				}
 				case 9:
 				{
-					return "30843-09.htm";
+					return "warehouse_keeper_romp_q0386_09.html";
 				}
 				case 8:
 				{
@@ -182,10 +175,10 @@ public class Q00386_StolenDignity extends Quest
 					{
 						takeItems(player, Q_STOLEN_INF_ORE, 100);
 						createBingoBoard(qs);
-						return "30843-12.html";
+						return "warehouse_keeper_romp_q0386_12.html";
 					}
 					
-					return "30843-11.html";
+					return "warehouse_keeper_romp_q0386_11.html";
 				}
 				case 10:
 				case 11:
@@ -198,7 +191,7 @@ public class Q00386_StolenDignity extends Quest
 				case 18:
 				{
 					selectBingoNumber(qs, (ask - 10) + 1);
-					return fillBoard(qs, getHtm(player, "30843-13.html"));
+					return fillBoard(qs, getHtm(player, "warehouse_keeper_romp_q0386_13.html"));
 				}
 				case 19:
 				{
@@ -275,7 +268,7 @@ public class Q00386_StolenDignity extends Quest
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
 	private String takeHtml(Player player, QuestState qs, int num)
@@ -288,19 +281,19 @@ public class Q00386_StolenDignity extends Quest
 			i3 = getBingoSelectCount(qs);
 			if (i3 == 2)
 			{
-				html = getHtm(player, "30843-14.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_14.html");
 			}
 			else if (i3 == 3)
 			{
-				html = getHtm(player, "30843-16.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_16.html");
 			}
 			else if (i3 == 4)
 			{
-				html = getHtm(player, "30843-18.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_18.html");
 			}
 			else if (i3 == 5)
 			{
-				html = getHtm(player, "30843-20.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_20.html");
 			}
 			
 			return fillBoard(qs, html);
@@ -309,19 +302,19 @@ public class Q00386_StolenDignity extends Quest
 		i3 = getBingoSelectCount(qs);
 		if (i3 == 1)
 		{
-			html = getHtm(player, "30843-15.html");
+			html = getHtm(player, "warehouse_keeper_romp_q0386_15.html");
 		}
 		else if (i3 == 2)
 		{
-			html = getHtm(player, "30843-17.html");
+			html = getHtm(player, "warehouse_keeper_romp_q0386_17.html");
 		}
 		else if (i3 == 3)
 		{
-			html = getHtm(player, "30843-19.html");
+			html = getHtm(player, "warehouse_keeper_romp_q0386_19.html");
 		}
 		else if (i3 == 4)
 		{
-			html = getHtm(player, "30843-21.html");
+			html = getHtm(player, "warehouse_keeper_romp_q0386_21.html");
 		}
 		
 		return fillBoard(qs, html);
@@ -368,26 +361,26 @@ public class Q00386_StolenDignity extends Quest
 			String html;
 			if ((i3 == 3) && (getBingoSelectCount(qs) == 6))
 			{
-				reward(player, 4);
-				html = getHtm(player, "30843-22.html");
+				reward(player, qs, 4);
+				html = getHtm(player, "warehouse_keeper_romp_q0386_22.html");
 			}
 			else if ((i3 == 0) && (getBingoSelectCount(qs) == 6))
 			{
-				reward(player, 10);
-				html = getHtm(player, "30843-24.html");
+				reward(player, qs, 10);
+				html = getHtm(player, "warehouse_keeper_romp_q0386_24.html");
 			}
 			else
 			{
-				html = getHtm(player, "30843-23.html");
+				html = getHtm(player, "warehouse_keeper_romp_q0386_23.html");
 			}
 			
 			return colorBoard(qs, html);
 		}
 		
-		return fillBoard(qs, getHtm(player, "30843-25.html"));
+		return fillBoard(qs, getHtm(player, "warehouse_keeper_romp_q0386_25.html"));
 	}
 	
-	private void reward(Player player, int count)
+	private void reward(Player player, QuestState qs, int count)
 	{
 		switch (getRandom(33))
 		{
@@ -692,6 +685,34 @@ public class Q00386_StolenDignity extends Quest
 	}
 	
 	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		final String htmltext = getNoQuestMsg(player);
+		if (npc.getId() == WAREHOUSE_KEEPER_ROMP)
+		{
+			if (qs.isCreated())
+			{
+				if (player.getLevel() >= 58)
+				{
+					return "warehouse_keeper_romp_q0386_01.htm";
+				}
+				
+				return "warehouse_keeper_romp_q0386_04.html";
+			}
+			
+			if (getQuestItemsCount(player, Q_STOLEN_INF_ORE) < 100)
+			{
+				return "warehouse_keeper_romp_q0386_06.html";
+			}
+			
+			return "warehouse_keeper_romp_q0386_07.html";
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getRandomPlayerFromParty(killer, npc);
@@ -710,6 +731,54 @@ public class Q00386_StolenDignity extends Quest
 				case KADIOS:
 				{
 					if (getRandom(1000) < 211)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
+				case HUNGRY_CORPSE:
+				{
+					if (getRandom(1000) < 184)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
+				case PAST_KNIGHT:
+				{
+					if (getRandom(1000) < 216)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
+				case BLADE_DEATH:
+				{
+					if (getRandom(100) < 17)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
+				case DARK_GUARD:
+				{
+					if (getRandom(1000) < 273)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
+				case BLOODY_GHOST:
+				{
+					if (getRandom(1000) < 149)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
+				case BLOODY_LORD:
+				{
+					if (getRandom(1000) < 199)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
 					}
@@ -747,7 +816,7 @@ public class Q00386_StolenDignity extends Quest
 					}
 					break;
 				}
-				case SPITEFUL_SOUL_LEADER:
+				case SPITE_SOUL_LEADER:
 				{
 					if (getRandom(100) < 44)
 					{
@@ -755,7 +824,7 @@ public class Q00386_StolenDignity extends Quest
 					}
 					break;
 				}
-				case SPITEFUL_SOUL_WIZARD:
+				case SPITE_SOUL_WIZARD:
 				{
 					if (getRandom(100) < 39)
 					{
@@ -763,7 +832,7 @@ public class Q00386_StolenDignity extends Quest
 					}
 					break;
 				}
-				case ARCHER_OF_DESTRUCTIONS:
+				case WRECKED_ARCHER:
 				{
 					if (getRandom(1000) < 214)
 					{
@@ -771,7 +840,7 @@ public class Q00386_StolenDignity extends Quest
 					}
 					break;
 				}
-				case GRAVEYARD_LICH:
+				case FLOAT_OF_GRAVE:
 				{
 					if (getRandom(1000) < 173)
 					{
@@ -779,7 +848,7 @@ public class Q00386_StolenDignity extends Quest
 					}
 					break;
 				}
-				case GRAVEYARD_PREDATOR:
+				case GRAVE_PREDATOR:
 				{
 					if (getRandom(1000) < 211)
 					{
@@ -803,6 +872,22 @@ public class Q00386_StolenDignity extends Quest
 					}
 					break;
 				}
+				case GLOW_WISP:
+				{
+					if (getRandom(1000) < 245)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
+				case MARSH_PREDATOR:
+				{
+					if (getRandom(100) < 26)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
 				case HAMES_ORC_SNIPER:
 				{
 					if (getRandom(100) < 37)
@@ -811,7 +896,17 @@ public class Q00386_StolenDignity extends Quest
 					}
 					break;
 				}
-				case HAMES_ORC_PREFECT:
+				case CURSED_GUARDIAN:
+				{
+					if (getRandom(1000) < 352)
+					{
+						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
+					}
+					break;
+				}
+				case HAMES_ORC_CHIEFTAIN:
+				case FALLEN_ORC_SHAMAN_TRANS:
+				case SHARP_TALON_TIGER_TRANS:
 				{
 					if (getRandom(1000) < 487)
 					{
@@ -835,16 +930,16 @@ public class Q00386_StolenDignity extends Quest
 		
 		if (player.isInParty())
 		{
-			player.getParty().getMembers().forEach(pm ->
+			for (Player member : player.getParty().getMembers())
 			{
-				final QuestState qss = getQuestState(pm, false);
-				if ((qss != null) && qss.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, pm, true))
+				final QuestState memberQuestState = getQuestState(member, false);
+				if ((memberQuestState != null) && memberQuestState.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, member, true))
 				{
-					candidates.add(qss);
+					candidates.add(memberQuestState);
 				}
-			});
+			}
 		}
 		
-		return candidates.isEmpty() ? null : candidates.get(getRandom(candidates.size()));
+		return getRandomEntry(candidates);
 	}
 }

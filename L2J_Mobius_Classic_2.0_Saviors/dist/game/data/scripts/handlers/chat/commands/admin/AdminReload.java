@@ -27,6 +27,7 @@ import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.l2jmobius.commons.network.protection.ProtectionConfig;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.config.ConfigLoader;
@@ -37,6 +38,7 @@ import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.data.xml.AppearanceItemData;
 import org.l2jmobius.gameserver.data.xml.ArmorSetData;
 import org.l2jmobius.gameserver.data.xml.AttendanceRewardData;
+import org.l2jmobius.gameserver.data.xml.AugmentationData;
 import org.l2jmobius.gameserver.data.xml.BeautyShopData;
 import org.l2jmobius.gameserver.data.xml.BuyListData;
 import org.l2jmobius.gameserver.data.xml.CastleData;
@@ -73,12 +75,13 @@ import org.l2jmobius.gameserver.data.xml.MultisellData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.data.xml.NpcNameLocalisationData;
 import org.l2jmobius.gameserver.data.xml.OptionData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.PetSkillData;
 import org.l2jmobius.gameserver.data.xml.PlayerTemplateData;
 import org.l2jmobius.gameserver.data.xml.PrimeShopData;
 import org.l2jmobius.gameserver.data.xml.RecipeData;
 import org.l2jmobius.gameserver.data.xml.ResidenceFunctionsData;
+import org.l2jmobius.gameserver.data.xml.RouteData;
 import org.l2jmobius.gameserver.data.xml.SayuneData;
 import org.l2jmobius.gameserver.data.xml.SecondaryAuthData;
 import org.l2jmobius.gameserver.data.xml.SendMessageLocalisationData;
@@ -90,7 +93,6 @@ import org.l2jmobius.gameserver.data.xml.SpawnData;
 import org.l2jmobius.gameserver.data.xml.StaticObjectData;
 import org.l2jmobius.gameserver.data.xml.TeleporterData;
 import org.l2jmobius.gameserver.data.xml.TransformData;
-import org.l2jmobius.gameserver.data.xml.VariationData;
 import org.l2jmobius.gameserver.data.xml.VipData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
@@ -98,7 +100,6 @@ import org.l2jmobius.gameserver.managers.CursedWeaponsManager;
 import org.l2jmobius.gameserver.managers.FakePlayerChatManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.ScriptManager;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -106,6 +107,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.scripting.ScriptEngine;
 
 /**
+ * Handles the admin command to reload game data and configurations.<br>
+ * This class refreshes various XML files and manager states without restarting the server. It allows for real-time updates to game balance and settings.
  * @author NosBit, Mobius
  */
 public class AdminReload implements IAdminCommandHandler
@@ -121,6 +124,14 @@ public class AdminReload implements IAdminCommandHandler
 	
 	private static final String RELOAD_USAGE = "Usage: //reload <type> [parameters]";
 	
+	/**
+	 * Processes administrative commands for reloading game data.<br>
+	 * This method handles specific keywords like {@code admin_reload} and {@code admin_reload_menu}.<br>
+	 * It reloads various configuration files and broadcasts a success message to other GMs.
+	 * @param command The raw string input from the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was recognized and handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -177,6 +188,12 @@ public class AdminReload implements IAdminCommandHandler
 					AdminData.getInstance().broadcastMessageToGMs(activeChar.getName() + ": Reloaded Attendance Reward data.");
 					break;
 				}
+				case "augmentation":
+				{
+					AugmentationData.getInstance().load();
+					AdminData.getInstance().broadcastMessageToGMs(activeChar.getName() + ": Reloaded Augmentation data.");
+					break;
+				}
 				case "beautyshop":
 				{
 					BeautyShopData.getInstance().load();
@@ -228,6 +245,7 @@ public class AdminReload implements IAdminCommandHandler
 				case "config":
 				{
 					ConfigLoader.init();
+					ProtectionConfig.reload();
 					AdminData.getInstance().broadcastMessageToGMs(activeChar.getName() + ": Reloaded Configs.");
 					break;
 				}
@@ -471,7 +489,7 @@ public class AdminReload implements IAdminCommandHandler
 				}
 				case "petdata":
 				{
-					PetDataTable.getInstance().load();
+					PetData.getInstance().load();
 					AdminData.getInstance().broadcastMessageToGMs(activeChar.getName() + ": Reloaded Pet Data data.");
 					break;
 				}
@@ -596,12 +614,6 @@ public class AdminReload implements IAdminCommandHandler
 					AdminData.getInstance().broadcastMessageToGMs(activeChar.getName() + ": Reloaded transform data.");
 					break;
 				}
-				case "variation":
-				{
-					VariationData.getInstance().load();
-					AdminData.getInstance().broadcastMessageToGMs(activeChar.getName() + ": Reloaded Variation data.");
-					break;
-				}
 				case "vip":
 				{
 					VipData.getInstance().load();
@@ -610,7 +622,7 @@ public class AdminReload implements IAdminCommandHandler
 				}
 				case "walker":
 				{
-					WalkingManager.getInstance().load();
+					RouteData.getInstance().load();
 					activeChar.sendSysMessage("All walkers have been reloaded");
 					AdminData.getInstance().broadcastMessageToGMs(activeChar.getName() + ": Reloaded Walkers.");
 					break;
@@ -646,6 +658,7 @@ public class AdminReload implements IAdminCommandHandler
 		new String[]{"Appearance", "admin_reload appearance"},
 		new String[]{"Armor Sets", "admin_reload sets"},
 		new String[]{"Attendance", "admin_reload attendance"},
+		new String[]{"Augmentation", "admin_reload augmentation"},
 		new String[]{"Beauty Shop", "admin_reload beautyshop"},
 		new String[]{"BuyList", "admin_reload buylist"},
 		new String[]{"Castle", "admin_reload castle"},
@@ -706,13 +719,18 @@ public class AdminReload implements IAdminCommandHandler
 		new String[]{"Static Objects", "admin_reload staticobject"},
 		new String[]{"Teleport", "admin_reload teleport"},
 		new String[]{"Transform", "admin_reload transform"},
-		new String[]{"Variation", "admin_reload variation"},
 		new String[]{"VIP", "admin_reload vip"},
 		new String[]{"Walker", "admin_reload walker"},
 		new String[]{"Zone", "admin_reload zone"}
 	);
 	// @formatter:on
 	
+	/**
+	 * Displays the reload menu to a specific player.<br>
+	 * This method fetches the HTML template and replaces the button placeholder with the correct page of buttons.
+	 * @param activeChar The {@code Player} who will receive the menu.
+	 * @param page The page number used to determine which buttons to display.
+	 */
 	private void showReloadMenu(Player activeChar, int page)
 	{
 		String content = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/reload.htm");
@@ -721,6 +739,13 @@ public class AdminReload implements IAdminCommandHandler
 		activeChar.sendPacket(new NpcHtmlMessage(0, 1, content));
 	}
 	
+	/**
+	 * Generates the HTML content for the reload command buttons.<br>
+	 * This method creates a grid of buttons based on the provided page number.<br>
+	 * It also includes an input field and pagination controls.
+	 * @param page The current page index to display.
+	 * @return A {@code String} containing the generated HTML code.
+	 */
 	private String generateReloadButtons(int page)
 	{
 		final int total = RELOAD_COMMANDS.size();
@@ -793,6 +818,11 @@ public class AdminReload implements IAdminCommandHandler
 		return html.toString();
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

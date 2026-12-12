@@ -1,0 +1,293 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package org.l2jmobius.gameserver.network.serverpackets;
+
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
+import org.l2jmobius.gameserver.entity.item.WarehouseItem;
+import org.l2jmobius.gameserver.entity.item.holders.ItemInfo;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
+import org.l2jmobius.gameserver.mechanics.buylist.Product;
+import org.l2jmobius.gameserver.network.enums.ItemListType;
+import org.l2jmobius.gameserver.network.holders.TradeItem;
+
+/**
+ * This class serves as a base for all network packets related to items.<br>
+ * It provides common functionality for handling {@code ItemListType} data.<br>
+ * Subclasses should extend this to implement specific item-related communications.
+ * @author Mobius
+ */
+public abstract class AbstractItemPacket extends AbstractComponentPacket<ItemListType>
+{
+	private static final byte[] MASKS =
+	{
+		0x00
+	};
+	
+	/**
+	 * Retrieves the bitmask array for this packet type.<br>
+	 * This method is used to determine which fields are present in the data.
+	 * @return a {@code byte[]} containing the masks.
+	 */
+	@Override
+	protected byte[] getMasks()
+	{
+		return MASKS;
+	}
+	
+	/**
+	 * Writes the data of a {@code TradeItem} into the provided {@code WriteBuffer}.<br>
+	 * This method converts the item to an {@code ItemInfo} object before writing.
+	 * @param item The {@code TradeItem} to be written.
+	 * @param buffer The {@code WriteBuffer} where the data will be stored.
+	 */
+	protected void writeItem(TradeItem item, WriteBuffer buffer)
+	{
+		writeItem(new ItemInfo(item), buffer);
+	}
+	
+	/**
+	 * Writes the data of a {@code WarehouseItem} into the provided {@code WriteBuffer}.<br>
+	 * This method converts the item to an {@code ItemInfo} object before writing.
+	 * @param item The {@code WarehouseItem} to be written.
+	 * @param buffer The {@code WriteBuffer} where the data will be stored.
+	 */
+	protected void writeItem(WarehouseItem item, WriteBuffer buffer)
+	{
+		writeItem(new ItemInfo(item), buffer);
+	}
+	
+	/**
+	 * Writes the data of an {@code Item} into the provided {@code WriteBuffer}.<br>
+	 * This method converts the {@code Item} into an {@code ItemInfo} object before writing.
+	 * @param item The {@code Item} instance to be written.
+	 * @param buffer The {@code WriteBuffer} where the data will be stored.
+	 */
+	protected void writeItem(Item item, WriteBuffer buffer)
+	{
+		writeItem(new ItemInfo(item), buffer);
+	}
+	
+	/**
+	 * Writes the details of a {@code Product} into the provided {@code WriteBuffer}.<br>
+	 * This method converts the {@code Product} into an {@code ItemInfo} object before writing.
+	 * @param item The {@code Product} object to be written.
+	 * @param buffer The {@code WriteBuffer} used to store the data.
+	 */
+	protected void writeItem(Product item, WriteBuffer buffer)
+	{
+		writeItem(new ItemInfo(item), buffer);
+	}
+	
+	/**
+	 * Writes the data of a {@code TradeItem} into the provided {@code WriteBuffer}.<br>
+	 * This method serializes item details like type, ID, count, and enchant level.<br>
+	 * It also calls {@code writeItemElementalAndEnchant} to include extra properties.
+	 * @param item The {@code TradeItem} object containing the data to be written.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
+	protected void writeTradeItem(TradeItem item, WriteBuffer buffer)
+	{
+		buffer.writeShort(item.getItem().getType1());
+		buffer.writeInt(item.getObjectId()); // ObjectId
+		buffer.writeInt(item.getItem().getDisplayId()); // ItemId
+		buffer.writeLong(item.getCount()); // Quantity
+		buffer.writeShort(item.getItem().getType2()); // Item Type 2 : 00-weapon, 01-shield/armor, 02-ring/earring/necklace, 03-questitem, 04-adena, 05-item
+		buffer.writeShort(item.getCustomType1()); // Filler (always 0)
+		buffer.writeInt(item.getItem().getBodyPart().getMask()); // Slot : 0006-lr.ear, 0008-neck, 0030-lr.finger, 0040-head, 0100-l.hand, 0200-gloves, 0400-chest, 0800-pants, 1000-feet, 4000-r.hand, 8000-r.hand
+		buffer.writeShort(item.getEnchant()); // Enchant level (pet level shown in control item).
+		buffer.writeShort(0); // Equipped : 00-No, 01-yes
+		buffer.writeShort(item.getCustomType2());
+		writeItemElementalAndEnchant(new ItemInfo(item), buffer);
+	}
+	
+	/**
+	 * Writes the data of an {@code ItemInfo} object into a {@code WriteBuffer}.<br>
+	 * This method handles basic item properties and conditional attributes.
+	 * @param item The {@code ItemInfo} object containing the item data to write.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
+	protected void writeItem(ItemInfo item, WriteBuffer buffer)
+	{
+		final ItemTemplate template = item.getItem();
+		buffer.writeInt(item.getObjectId()); // ObjectId
+		buffer.writeInt(template.getDisplayId()); // ItemId
+		buffer.writeInt(template.isQuestItem() || (item.getEquipped() == 1) ? 0xFF : item.getLocation()); // T1
+		buffer.writeLong(item.getCount()); // Quantity
+		buffer.writeShort(template.getType2()); // Item Type 2 : 00-weapon, 01-shield/armor, 02-ring/earring/necklace, 03-questitem, 04-adena, 05-item
+		buffer.writeShort(item.getCustomType1()); // Filler (always 0)
+		buffer.writeShort(item.getEquipped()); // Equipped : 00-No, 01-yes
+		buffer.writeInt(template.getBodyPart().getMask()); // Slot : 0006-lr.ear, 0008-neck, 0030-lr.finger, 0040-head, 0100-l.hand, 0200-gloves, 0400-chest, 0800-pants, 1000-feet, 4000-r.hand, 8000-r.hand
+		buffer.writeShort(item.getEnchantLevel()); // Enchant level (pet level shown in control item).
+		buffer.writeShort(item.getCustomType2()); // Pet name exists or not shown in control item.
+		
+		writeItemAugment(item, buffer);
+		
+		buffer.writeInt(item.getMana());
+		buffer.writeInt(item.getTime());
+		buffer.writeShort(item.isAvailable()); // GOD Item enabled = 1 disabled (red) = 0
+		
+		writeItemElemental(item, buffer);
+		
+		writeItemEnchantEffect(item, buffer);
+		
+		buffer.writeInt(item.getVisualId()); // Item remodel visual ID
+	}
+	
+	/**
+	 * Writes the augmentation data for a specific item to the buffer.<br>
+	 * It checks if the {@code ItemInfo} contains an augmentation.<br>
+	 * If it does, it writes two short IDs to the {@code WriteBuffer}.<br>
+	 * Otherwise, it writes two zeros as integers.
+	 * @param item The {@code ItemInfo} object containing the item data.
+	 * @param buffer The {@code WriteBuffer} used to store the outgoing packet data.
+	 */
+	protected void writeItemAugment(ItemInfo item, WriteBuffer buffer)
+	{
+		if ((item != null) && (item.getAugmentation() != null))
+		{
+			buffer.writeShort(item.getAugmentation().getOption1Id());
+			buffer.writeShort(item.getAugmentation().getOption2Id());
+		}
+		else
+		{
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+		}
+	}
+	
+	/**
+	 * Writes the elemental and enchantment data for an item to the buffer.<br>
+	 * This method calls {@code writeItemElemental} and {@code writeItemEnchantEffect}.
+	 * @param item The {@code ItemInfo} object containing the item details.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
+	protected void writeItemElementalAndEnchant(ItemInfo item, WriteBuffer buffer)
+	{
+		writeItemElemental(item, buffer);
+		writeItemEnchantEffect(item, buffer);
+		buffer.writeInt(0x00); // Visible itemID
+	}
+	
+	/**
+	 * Writes the elemental properties of an item to the buffer.<br>
+	 * This includes attack element type, power, and various defense attributes.<br>
+	 * If the provided {@code ItemInfo} is {@code null}, it writes default values.
+	 * @param item The {@code ItemInfo} object containing the item data.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
+	protected void writeItemElemental(ItemInfo item, WriteBuffer buffer)
+	{
+		if (item != null)
+		{
+			buffer.writeShort(item.getAttackElementType());
+			buffer.writeShort(item.getAttackElementPower());
+			buffer.writeShort(item.getAttributeDefence(AttributeType.FIRE));
+			buffer.writeShort(item.getAttributeDefence(AttributeType.WATER));
+			buffer.writeShort(item.getAttributeDefence(AttributeType.WIND));
+			buffer.writeShort(item.getAttributeDefence(AttributeType.EARTH));
+			buffer.writeShort(item.getAttributeDefence(AttributeType.HOLY));
+			buffer.writeShort(item.getAttributeDefence(AttributeType.DARK));
+		}
+		else
+		{
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+		}
+	}
+	
+	/**
+	 * Writes the enchantment effects of an item to the buffer.<br>
+	 * This method iterates through all available enchant options for the given {@code ItemInfo}.<br>
+	 * Each option is written as a {@code short} value into the {@code WriteBuffer}.
+	 * @param item The {@code ItemInfo} object containing the enchantment data.
+	 * @param buffer The {@code WriteBuffer} used to store the outgoing packet data.
+	 */
+	protected void writeItemEnchantEffect(ItemInfo item, WriteBuffer buffer)
+	{
+		final int[] enchantEffects = item.getEnchantOptions();
+		if (enchantEffects != null)
+		{
+			for (int op : item.getEnchantOptions())
+			{
+				buffer.writeShort(op);
+			}
+		}
+		else
+		{
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+			buffer.writeShort(0);
+		}
+	}
+	
+	/**
+	 * Writes the inventory block data to the provided buffer.<br>
+	 * This method checks if the {@code PlayerInventory} contains any blocked items.<br>
+	 * It writes the count, client ID, and item IDs into the {@code WriteBuffer}.
+	 * @param inventory The {@code PlayerInventory} containing the items to write.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
+	protected void writeInventoryBlock(PlayerInventory inventory, WriteBuffer buffer)
+	{
+		if (inventory.hasInventoryBlock())
+		{
+			buffer.writeShort(inventory.getBlockItems().size());
+			buffer.writeByte(inventory.getBlockMode().getClientId());
+			for (int id : inventory.getBlockItems())
+			{
+				buffer.writeInt(id);
+			}
+		}
+		else
+		{
+			buffer.writeShort(0);
+		}
+	}
+	
+	/**
+	 * Writes the details of a commission item into the provided buffer.<br>
+	 * This method handles the serialization of basic item properties and visual data.<br>
+	 * It also calls {@code writeItemElementalAndEnchant} to include extra effects.
+	 * @param item The {@code ItemInfo} object containing the item data to be written.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized data.
+	 */
+	protected void writeCommissionItem(ItemInfo item, WriteBuffer buffer)
+	{
+		buffer.writeInt(0); // Always 0
+		buffer.writeInt(item.getItem().getId());
+		buffer.writeLong(item.getCount());
+		buffer.writeShort(item.getItem().getType2());
+		buffer.writeLong(item.getItem().getBodyPart().getMask());
+		buffer.writeShort(item.getEnchantLevel());
+		buffer.writeShort(item.getCustomType2());
+		writeItemElementalAndEnchant(item, buffer);
+		buffer.writeInt(item.getVisualId());
+	}
+}

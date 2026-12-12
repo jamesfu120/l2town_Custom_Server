@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the calculation of a magic critical rate based on the character's base critical rate.<br>
+ * It applies a percentage modifier to the {@code Stat.MAGIC_CRITICAL_RATE} value.
  * @author Mobius
  */
 public class MagicCriticalRateByCriticalRate extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new instance of {@code MagicCriticalRateByCriticalRate}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MagicCriticalRateByCriticalRate(StatSet params)
 	{
 		super(params, Stat.MAGIC_CRITICAL_RATE_BY_CRITICAL_RATE);

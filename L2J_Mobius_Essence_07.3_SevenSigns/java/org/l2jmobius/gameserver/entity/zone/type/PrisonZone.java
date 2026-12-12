@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * A simple no prison zone
+ * Represents a zone type that does not contain any prisons.<br>
+ * This class is used to define areas where the {@code PrisonManager} should not apply prison mechanics.
  * @author Liamxroy
  */
 public class PrisonZone extends ZoneType
@@ -42,11 +43,23 @@ public class PrisonZone extends ZoneType
 	private static List<SkillHolder> effectsList = new ArrayList<>();
 	private static Location entranceLoc;
 	
+	/**
+	 * Creates a new instance of a {@code PrisonZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public PrisonZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for the {@code PrisonZone}.<br>
+	 * This method handles special keys like {@code skillIdLvl} and {@code defaultSpawnLoc}.<br>
+	 * If the key is unknown, it calls the superclass method.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value associated with the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -76,10 +89,17 @@ public class PrisonZone extends ZoneType
 			default:
 			{
 				super.setParameter(name, value);
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates zone flags for players and handles prisoner logic.<br>
+	 * If the player is not a prisoner, they are teleported to a release location.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -105,6 +125,12 @@ public class PrisonZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It resets specific zone flags for players.<br>
+	 * It also handles prisoner status and teleports them if necessary.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -135,6 +161,12 @@ public class PrisonZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Applies all active skills from the {@code effectsList} to the specified player.<br>
+	 * This method checks if any effects exist before iterating through them.<br>
+	 * Each skill is activated on the target {@code Player}.
+	 * @param player The {@code Player} who will receive the effects.
+	 */
 	private void applyEffects(Player player)
 	{
 		if (!effectsList.isEmpty())
@@ -146,6 +178,12 @@ public class PrisonZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Removes all active skills from a player.<br>
+	 * This method iterates through the {@code effectsList}.<br>
+	 * It calls {@code stopSkillEffects} for each skill found.
+	 * @param player The {@code Player} whose effects need to be stopped.
+	 */
 	private void stopEffects(Player player)
 	{
 		if (!effectsList.isEmpty())

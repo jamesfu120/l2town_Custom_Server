@@ -34,10 +34,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the logic and interactions for {@code Seed} items.<br>
+ * This class manages how players interact with seeds in the game world.
  * @author l3x
  */
 public class Seed implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a seed on a target monster.<br>
+	 * Checks if the action is allowed and valid for the current location.<br>
+	 * Executes the seeding process and triggers any associated skills.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} being used by the player.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the seed was successfully sown, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

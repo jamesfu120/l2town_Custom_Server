@@ -26,17 +26,31 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the script logic for the Akolyth NPC within the Andreas Raid instance.<br>
+ * It manages specific interactions and behaviors for this entity during the raid.
  * @author Index
  */
 public class PaganTempleAndreasAkolyth extends Script
 {
 	private static final int ITEM_ID = 98231;
 	
+	/**
+	 * Initializes the {@code PaganTempleAndreasAkolyth} script.<br>
+	 * This constructor registers specific NPC IDs for kill events.
+	 */
 	public PaganTempleAndreasAkolyth()
 	{
 		addKillId(29213, 29214);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for rewards given to the killer.<br>
+	 * It checks if a random item should be dropped.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the {@code Npc} was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -46,6 +60,11 @@ public class PaganTempleAndreasAkolyth extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code PaganTempleAndreasAkolyth} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PaganTempleAndreasAkolyth();

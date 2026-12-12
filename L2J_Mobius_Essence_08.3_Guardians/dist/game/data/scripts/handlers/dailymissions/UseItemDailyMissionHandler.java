@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemUse;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions that require a player to use an item.<br>
+ * It listens for {@code OnItemUse} events and updates the corresponding mission progress.
  * @author CostyKiller
  */
 public class UseItemDailyMissionHandler extends AbstractDailyMissionHandler
@@ -43,6 +45,11 @@ public class UseItemDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _maxLevel;
 	private final Set<Integer> _itemIds = new HashSet<>();
 	
+	/**
+	 * Initializes the handler with data from a {@code DailyMissionDataHolder}.<br>
+	 * It sets up requirements like amount, level range, and item IDs.
+	 * @param holder The holder containing the mission configuration.
+	 */
 	public UseItemDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -63,12 +70,23 @@ public class UseItemDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Initializes the handler for daily missions involving item usage.<br>
+	 * This method registers a {@code ConsumerEventListener} to listen for {@code EventType.ON_ITEM_USE} events.<br>
+	 * It ensures that the system can track when players use specific items.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_ITEM_USE, (OnItemUse event) -> onItemUse(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is currently available for a specific player.<br>
+	 * It verifies if the player has met the required progress to unlock the mission.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the mission is ready to be completed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -96,6 +114,13 @@ public class UseItemDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic for when a player uses an item.<br>
+	 * It checks if the player meets the level requirements.<br>
+	 * It verifies if the used item is part of the required set.<br>
+	 * If all conditions are met, it updates the player's progress.
+	 * @param event The {@code OnItemUse} event containing the player and item details.
+	 */
 	private void onItemUse(OnItemUse event)
 	{
 		final Player player = event.getPlayer();
@@ -110,6 +135,12 @@ public class UseItemDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Updates the progress for a player's daily mission.<br>
+	 * This method checks if the player has met the required amount to complete the task.<br>
+	 * It changes the status to {@code DailyMissionStatus.AVAILABLE} if the goal is reached.
+	 * @param player The {@code Player} whose progress needs to be updated.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);

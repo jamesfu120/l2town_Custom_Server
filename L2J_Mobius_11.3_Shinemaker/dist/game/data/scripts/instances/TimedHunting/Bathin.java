@@ -22,7 +22,6 @@ package instances.TimedHunting;
 
 import java.util.Calendar;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -33,8 +32,11 @@ import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for the {@code Bathin} timed hunting instance.<br>
+ * It manages the spawning and behavior of creatures within this specific zone.
  * @author NasSeKa
  */
 public class Bathin extends Script
@@ -49,6 +51,10 @@ public class Bathin extends Script
 	private static final String BATHIN_ALIVE_VAR = "BATHIN_ALIVE";
 	private static final ScriptZone BROADCAST_ZONE = ZoneManager.getInstance().getZoneById(26000, ScriptZone.class);
 	
+	/**
+	 * Initializes the {@code Bathin} script.<br>
+	 * Registers the required IDs for instance creation, zone entry, and NPC kills.
+	 */
 	public Bathin()
 	{
 		addInstanceCreatedId(INSTANCE_ID);
@@ -56,6 +62,71 @@ public class Bathin extends Script
 		addKillId(BATHIN);
 	}
 	
+	/**
+	 * Handles the timers of the {@code Bathin} script.<br>
+	 * It opens the way to Bathin every week, seals it again and closes the door after his death.
+	 * @param event The name of the timer.
+	 * @param params The parameters of the timer.
+	 * @param npc The {@code Npc} of the timer.
+	 * @param player The {@code Player} of the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("SPAWN_BATHIN_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			instance.openCloseDoor(DOOR, true);
+			
+			if ((instance.getAliveNpcCount(BATHIN) == 0))
+			{
+				instance.spawnGroup("bathin");
+			}
+			
+			for (Player pplayer : instance.getPlayers())
+			{
+				if (pplayer.isInsideRadius3D(-147664, 13152, -9424, 10000))
+				{
+					pplayer.sendPacket(new OnEventTrigger(DOOR_EMITTER, true));
+				}
+			}
+			
+			GlobalVariablesManager.getInstance().set(BATHIN_ALIVE_VAR, true);
+		}
+		else if (event.startsWith("CLOSE_DOOR_KILL_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			instance.openCloseDoor(DOOR, false);
+			for (Player member : instance.getPlayers())
+			{
+				if (member.isInsideRadius3D(-147656, 10993, -9418, 2000))
+				{
+					member.teleToLocation(-147643, 21372, -9398, instance);
+				}
+			}
+		}
+		else if (event.startsWith("CLOSE_DOOR_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			instance.openCloseDoor(DOOR, false);
+			for (Player nearby : instance.getPlayers())
+			{
+				if (nearby.isInsideRadius3D(-147656, 10993, -9418, 10000))
+				{
+					nearby.sendPacket(new OnEventTrigger(DOOR_EMITTER, false));
+					nearby.teleToLocation(-147643, 21372, -9398, instance);
+				}
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the boss spawning logic and schedules periodic events.<br>
+	 * It handles door states and player teleportation based on specific time windows.
+	 * @param instance The {@code Instance} where the event occurs.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -84,42 +155,25 @@ public class Bathin extends Script
 		final long calendarTimeSeal = calendarSeal.getTimeInMillis();
 		final long startDelayDoor = Math.max(0, calendarTimeSeal - currentTime);
 		
-		ThreadPool.scheduleAtFixedRate(() ->
-		{
-			instance.openCloseDoor(DOOR, true);
-			
-			if ((instance.getAliveNpcCount(BATHIN) == 0))
-			{
-				instance.spawnGroup("bathin");
-			}
-			
-			for (Player pplayer : instance.getPlayers())
-			{
-				if (pplayer.isInsideRadius3D(-147664, 13152, -9424, 10000))
-				{
-					pplayer.sendPacket(new OnEventTrigger(DOOR_EMITTER, true));
-				}
-			}
-			
-			GlobalVariablesManager.getInstance().set(BATHIN_ALIVE_VAR, true);
-		}, startDelay, 604800000); // 7 days
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
 		
-		ThreadPool.scheduleAtFixedRate(() ->
-		{
-			instance.openCloseDoor(DOOR, false);
-			for (Player nearby : instance.getPlayers())
-			{
-				if (nearby.isInsideRadius3D(-147656, 10993, -9418, 10000))
-				{
-					nearby.sendPacket(new OnEventTrigger(DOOR_EMITTER, false));
-					nearby.teleToLocation(-147643, 21372, -9398, instance);
-				}
-			}
-		}, startDelayDoor, 604800000); // 7 days
+		// Repeats every seven days.
+		startScriptTimer("SPAWN_BATHIN_" + instance.getId(), params, startDelay, 604800000, null, player);
+		
+		// Repeats every seven days.
+		startScriptTimer("CLOSE_DOOR_" + instance.getId(), params, startDelayDoor, 604800000, null, player);
 		
 		instance.openCloseDoor(DOOR, (calendarTimeBathin <= currentTime) && (currentTime <= calendarTimeSeal) && GlobalVariablesManager.getInstance().getBoolean(BATHIN_ALIVE_VAR, true));
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific zone.<br>
+	 * This method checks if the creature is a {@code Player} inside an instance.<br>
+	 * It triggers a door event packet if the player enters the broadcast zone.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -140,6 +194,13 @@ public class Bathin extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method updates global variables and schedules door events if the killer is in an instance.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -147,20 +208,17 @@ public class Bathin extends Script
 		{
 			final Instance instance = killer.getInstanceWorld();
 			GlobalVariablesManager.getInstance().set(BATHIN_ALIVE_VAR, false);
-			ThreadPool.schedule(() ->
-			{
-				instance.openCloseDoor(DOOR, false);
-				for (Player player : instance.getPlayers())
-				{
-					if (player.isInsideRadius3D(-147656, 10993, -9418, 2000))
-					{
-						player.teleToLocation(-147643, 21372, -9398, instance);
-					}
-				}
-			}, 300000);
+			final StatSet params = new StatSet();
+			params.set("instance", instance);
+			startScriptTimer("CLOSE_DOOR_KILL_" + instance.getId(), params, 300000, null, killer);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Bathin} script.<br>
+	 * It initializes a new instance of the {@code Bathin} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Bathin();

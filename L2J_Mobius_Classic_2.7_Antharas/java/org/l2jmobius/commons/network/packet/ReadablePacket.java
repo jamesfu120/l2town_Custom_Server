@@ -27,17 +27,10 @@ import org.l2jmobius.commons.network.Connection;
 import org.l2jmobius.commons.network.buffer.ReadBuffer;
 
 /**
- * Base class for all packets received from a client.<br>
- * Subclasses implement {@link #read()} to parse fields from the buffer and then override {@link #run()} (inherited from {@link Runnable}) to act on those fields.<br>
- * <br>
- * The lifecycle managed by the network layer is:
- * <ol>
- * <li>{@link PacketHandler} creates the concrete subclass instance.</li>
- * <li>{@link #init(Client, ReadBuffer)} binds the client and buffer.</li>
- * <li>{@link #read()} is called on the I/O thread to parse the payload.</li>
- * <li>If {@link #read()} returns {@code true}, the packet is submitted to a {@link PacketExecutor} which calls {@link #run()} on a worker thread.</li>
- * </ol>
- * @param <T> the client type associated with this packet
+ * This is the base class for all packets received from a client.<br>
+ * Subclasses must implement {@code read()} to parse data and implement {@code run()} to execute logic.<br>
+ * The network layer handles the lifecycle by initializing, parsing, and executing these packets.
+ * @param <T> The client type associated with this packet.
  * @author JoeAlisson, Mobius
  */
 public abstract class ReadablePacket<T extends Client<Connection<T>>> implements Runnable
@@ -45,14 +38,19 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	private ReadBuffer _buffer;
 	private T _client;
 	
+	/**
+	 * Creates a new instance of a {@code ReadablePacket}.<br>
+	 * This is the default constructor for all packet types.
+	 */
 	protected ReadablePacket()
 	{
 	}
 	
 	/**
-	 * Binds this packet to the given client and buffer before parsing begins.
-	 * @param client the client that sent this packet
-	 * @param buffer the decrypted payload buffer
+	 * Initializes the packet with the required data.<br>
+	 * This method assigns the {@code client} and {@code buffer} to internal fields.
+	 * @param client The {@code Client} instance associated with this packet.
+	 * @param buffer The {@code ReadBuffer} containing the packet data.
 	 */
 	public void init(T client, ReadBuffer buffer)
 	{
@@ -65,8 +63,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	// -------------------------------------------------------------------------
 	
 	/**
-	 * Reads a little-endian {@code char} (2 bytes).
-	 * @return the char value
+	 * Reads a {@code char} value from the current buffer.<br>
+	 * This method advances the buffer position by 2 bytes.
+	 * @return The {@code char} value read from the buffer.
 	 */
 	protected char readChar()
 	{
@@ -74,8 +73,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a single byte.
-	 * @return the byte value
+	 * Reads a {@code byte} value from the current buffer.<br>
+	 * This method advances the buffer position by 1 byte.
+	 * @return The {@code byte} value read from the buffer.
 	 */
 	protected byte readByte()
 	{
@@ -83,8 +83,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a single byte as an unsigned int (0–255).
-	 * @return the unsigned byte value
+	 * Reads the next byte from the current buffer as an unsigned {@code int}.<br>
+	 * This method advances the buffer position by 1 byte and maps the {@code byte} to the range {@code 0} to {@code 255}.
+	 * @return The value of the read byte as an unsigned {@code int}.
 	 */
 	protected int readUnsignedByte()
 	{
@@ -92,8 +93,10 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a byte and returns {@code true} if it is non-zero.
-	 * @return {@code true} if the byte is non-zero
+	 * Reads a {@code boolean} value from the current buffer.<br>
+	 * This method advances the buffer position by 1 byte.<br>
+	 * It returns {@code true} if the byte is not {@code 0}, otherwise {@code false}.
+	 * @return The {@code boolean} value read from the buffer.
 	 */
 	protected boolean readBoolean()
 	{
@@ -101,9 +104,10 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads {@code length} bytes into a new array.
-	 * @param length the number of bytes to read
-	 * @return the byte array
+	 * Reads a specific number of bytes from the current buffer.<br>
+	 * This method creates a new {@code byte[]} of the given {@code length} to store the data.
+	 * @param length The number of bytes to read.
+	 * @return A new {@code byte[]} containing the requested data.
 	 */
 	protected byte[] readBytes(int length)
 	{
@@ -111,8 +115,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads {@code dst.length} bytes into {@code dst}.
-	 * @param dst the destination array
+	 * Reads the next sequence of bytes from the current buffer into a destination array.<br>
+	 * This method reads exactly {@code dst.length} bytes and stores them in the provided array.
+	 * @param dst The destination array where the bytes will be stored.
 	 */
 	protected void readBytes(byte[] dst)
 	{
@@ -120,10 +125,12 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads {@code length} bytes into {@code dst} starting at {@code offset}.
-	 * @param dst the destination array
-	 * @param offset the starting offset within {@code dst}
-	 * @param length the number of bytes to read
+	 * Reads a specific number of bytes from the current buffer into a destination array.<br>
+	 * This method stores the data in the {@code dst} array starting at the given {@code offset}.<br>
+	 * It reads exactly {@code length} bytes from the current position.
+	 * @param dst The destination array where the bytes will be stored.
+	 * @param offset The starting index in the {@code dst} array.
+	 * @param length The number of bytes to read from the buffer.
 	 */
 	protected void readBytes(byte[] dst, int offset, int length)
 	{
@@ -131,8 +138,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a little-endian {@code short} (2 bytes).
-	 * @return the short value
+	 * Reads a {@code short} value from the current buffer.<br>
+	 * This method advances the buffer position by 2 bytes.
+	 * @return The {@code short} value read from the buffer.
 	 */
 	protected short readShort()
 	{
@@ -140,8 +148,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a little-endian {@code int} (4 bytes).
-	 * @return the int value
+	 * Reads an {@code int} value from the current buffer.<br>
+	 * This method advances the buffer position by 4 bytes.
+	 * @return The {@code int} value read from the buffer.
 	 */
 	protected int readInt()
 	{
@@ -149,8 +158,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a little-endian {@code long} (8 bytes).
-	 * @return the long value
+	 * Reads a {@code long} value from the current buffer.<br>
+	 * This method advances the buffer position by 8 bytes.
+	 * @return The {@code long} value read from the buffer.
 	 */
 	protected long readLong()
 	{
@@ -158,8 +168,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a little-endian {@code float} (4 bytes).
-	 * @return the float value
+	 * Reads a {@code float} value from the current buffer.<br>
+	 * This method advances the buffer position by 4 bytes.
+	 * @return The {@code float} value read from the buffer.
 	 */
 	protected float readFloat()
 	{
@@ -167,8 +178,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a little-endian {@code double} (8 bytes).
-	 * @return the double value
+	 * Reads a {@code double} value from the current buffer.<br>
+	 * This method advances the buffer position by 8 bytes.
+	 * @return The {@code double} value read from the buffer.
 	 */
 	protected double readDouble()
 	{
@@ -176,32 +188,28 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Reads a null-terminated UTF-16LE string from the buffer.<br>
-	 * Reads {@code short} values until a zero short is encountered.
-	 * @return the decoded string (never {@code null})
+	 * Reads a null-terminated string from the current buffer.<br>
+	 * This method reads 2-byte characters until it encounters a {@code 0} value.<br>
+	 * An unterminated string ends at the last whole character, returning what was read so far.
+	 * @return The resulting {@code String}.
 	 */
 	protected String readString()
 	{
 		final StringBuilder result = new StringBuilder();
-		try
+		int charId;
+		while ((remaining() > 1) && ((charId = readShort()) != 0))
 		{
-			int charId;
-			while ((charId = readShort()) != 0)
-			{
-				result.append((char) charId);
-			}
-		}
-		catch (Exception ignored)
-		{
+			result.append((char) charId);
 		}
 		
 		return result.toString();
 	}
 	
 	/**
-	 * Reads a length-prefixed UTF-16LE string.<br>
-	 * The first {@code short} is the character count; the following bytes are the UTF-16LE data.
-	 * @return the decoded string (never {@code null})
+	 * Reads a length-prefixed {@code String} from the current buffer.<br>
+	 * The character count is read first as a {@code short}, then the characters are decoded using {@code UTF_16LE}.<br>
+	 * Returns an empty string if an error occurs or the character count is not positive.
+	 * @return The decoded {@code String} from the buffer.
 	 */
 	protected String readSizedString()
 	{
@@ -221,8 +229,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Returns the number of unread bytes remaining in the buffer.
-	 * @return remaining byte count
+	 * Returns the number of bytes left in the buffer.<br>
+	 * This value indicates how much data is still available to read.
+	 * @return The number of remaining bytes as an {@code int}.
 	 */
 	protected int remaining()
 	{
@@ -230,8 +239,9 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	}
 	
 	/**
-	 * Returns the client that sent this packet.
-	 * @return the client instance
+	 * Retrieves the {@code Client} associated with this packet.<br>
+	 * This method returns the client instance that sent the packet.
+	 * @return The {@code Client} associated with this packet.
 	 */
 	public T getClient()
 	{
@@ -241,7 +251,7 @@ public abstract class ReadablePacket<T extends Client<Connection<T>>> implements
 	/**
 	 * Parses the packet's fields from the bound buffer.<br>
 	 * Called on the I/O thread; must not block or perform heavy work.
-	 * @return {@code true} if parsing succeeded and the packet should be executed; {@code false} to discard
+	 * @return {@code true} if parsing succeeded and the packet should be executed; {@code false} to discard.
 	 */
 	public abstract boolean read();
 }

@@ -33,11 +33,22 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Square affect scope implementation (actually more like a rectangle).
+ * This class provides an implementation of the {@code AffectScope} for square-shaped areas.<br>
+ * It defines a rectangular region to determine which entities are affected by a skill.<br>
+ * Although named {@code Square}, it functions as a rectangle.
  * @author Nik
  */
 public class Square implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all creatures affected by the square scope.<br>
+	 * It applies the provided action to each valid creature found within the area.<br>
+	 * The method checks for visibility, distance, and skill-specific limits.
+	 * @param creature The source creature casting the skill.
+	 * @param target The primary target of the skill.
+	 * @param skill The skill being executed.
+	 * @param action The operation to perform on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -47,7 +58,6 @@ public class Square implements IAffectScopeHandler
 		final int squareWidth = skill.getFanRange()[3];
 		final int radius = (int) Math.sqrt((squareLength * squareLength) + (squareWidth * squareWidth));
 		final int affectLimit = skill.getAffectLimit();
-		
 		final int rectX = creature.getX();
 		final int rectY = creature.getY() - (squareWidth / 2);
 		final double heading = Math.toRadians(squareStartAngle + LocationUtil.convertHeadingToDegree(creature.getHeading()));
@@ -70,10 +80,12 @@ public class Square implements IAffectScopeHandler
 			}
 			
 			// Check if inside square.
-			final int xp = c.getX() - creature.getX();
-			final int yp = c.getY() - creature.getY();
-			final int xr = (int) ((creature.getX() + (xp * cos)) - (yp * sin));
-			final int yr = (int) (creature.getY() + (xp * sin) + (yp * cos));
+			final int creatureX = creature.getX();
+			final int creatureY = creature.getY();
+			final int xp = c.getX() - creatureX;
+			final int yp = c.getY() - creatureY;
+			final int xr = (int) ((creatureX + (xp * cos)) - (yp * sin));
+			final int yr = (int) (creatureY + (xp * sin) + (yp * cos));
 			if ((xr > rectX) && (xr < (rectX + squareLength)) && (yr > rectY) && (yr < (rectY + squareWidth)))
 			{
 				if ((c != target) && (affectObject != null) && !affectObject.checkAffectedObject(creature, c))
@@ -109,6 +121,11 @@ public class Square implements IAffectScopeHandler
 		});
 	}
 	
+	/**
+	 * Retrieves the type of affect scope for this handler.<br>
+	 * It returns the {@code AffectScope} constant associated with this class.
+	 * @return The {@code AffectScope} enum value representing a square area.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

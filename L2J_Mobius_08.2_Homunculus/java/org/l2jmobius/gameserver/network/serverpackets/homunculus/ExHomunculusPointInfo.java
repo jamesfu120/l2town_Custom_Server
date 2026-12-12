@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about a specific homunculus point.<br>
+ * It is used to synchronize the location and state of homunculus points with the client.
  * @author Mobius
  */
 public class ExHomunculusPointInfo extends ServerPacket
 {
 	private final PlayerVariables _variables;
 	
+	/**
+	 * Creates a new {@code ExHomunculusPointInfo} packet for a specific player.<br>
+	 * This constructor initializes the internal variables from the provided {@code Player}.
+	 * @param player The {@code Player} object used to retrieve data.
+	 */
 	public ExHomunculusPointInfo(Player player)
 	{
 		_variables = player.getVariables();

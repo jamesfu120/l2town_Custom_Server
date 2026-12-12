@@ -67,6 +67,11 @@ public class Q10701_TheRoadToDestruction extends Quest
 			}
 			case "32548-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, KEUCEREUS_INTRODUCTION_SOD, 1);
 				break;

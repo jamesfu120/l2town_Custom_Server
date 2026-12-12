@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Wormhole AI (33901).
+ * Handles the artificial intelligence for the {@code Wormhole} NPC with ID {@code 33901}.<br>
+ * This class manages the specific behaviors and logic for this boss entity.
  * @author Gigi
  */
 public class Wormhole extends Script
@@ -47,12 +48,24 @@ public class Wormhole extends Script
 	// TODO: New location
 	// private static final Location BELETH_LOCATION = new Location(-17551, 245949, -832);
 	
+	/**
+	 * Initializes the {@code Wormhole} script.<br>
+	 * Registers the required talk IDs for the NPC.
+	 */
 	public Wormhole()
 	{
 		addFirstTalkId(WORMHOLE);
 		addTalkId(WORMHOLE);
 	}
 	
+	/**
+	 * Handles specific events for the Wormhole NPC.<br>
+	 * This method processes logic such as teleporting players based on boss status and party requirements.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string representing the HTML message to display, or {@code null} if no message is sent.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -87,7 +100,8 @@ public class Wormhole extends Script
 			}
 			
 			final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
-			if ((members.size() < GrandBossConfig.BELETH_MIN_PLAYERS) || (members.size() > GrandBossConfig.BELETH_MAX_PLAYERS))
+			final int memberSize = members.size();
+			if ((memberSize < GrandBossConfig.BELETH_MIN_PLAYERS) || (memberSize > GrandBossConfig.BELETH_MAX_PLAYERS))
 			{
 				final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 				packet.setHtml(getHtm(player, "33901-2.html"));
@@ -109,6 +123,14 @@ public class Wormhole extends Script
 		return null;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It sends a specific HTML message to the player.<br>
+	 * The message includes minimum and maximum player requirements from {@code GrandBossConfig}.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return This method returns {@code null} after sending the packet.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -120,6 +142,11 @@ public class Wormhole extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Wormhole} script.<br>
+	 * It initializes a new instance of the {@code Wormhole} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Wormhole();

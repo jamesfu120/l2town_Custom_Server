@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.network.serverpackets.huntpass.HuntPassInfo;
 import org.l2jmobius.gameserver.network.serverpackets.huntpass.HuntPassSayhasSupportInfo;
 
 /**
+ * Handles the client request to purchase a premium hunt pass.<br>
+ * This packet initiates the transaction process for the player.<br>
+ * It validates the request and triggers the necessary server-side logic.
  * @author Serenitty
  */
 public class RequestHuntPassBuyPremium extends ClientPacket

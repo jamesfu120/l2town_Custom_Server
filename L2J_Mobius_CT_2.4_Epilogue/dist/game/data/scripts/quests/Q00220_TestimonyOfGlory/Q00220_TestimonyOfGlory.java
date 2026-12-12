@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00220_TestimonyOfGlory;
 
@@ -31,7 +35,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Testimony Of Glory (220)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00220_TestimonyOfGlory extends Quest
 {
@@ -268,7 +272,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 			{
 				if (hasQuestItems(player, SCEPTER_BOX))
 				{
-					takeItems(player, SCEPTER_BOX, 1);
+					takeItems(player, SCEPTER_BOX, -1);
 					giveItems(player, TANAPIS_ORDER, 1);
 					qs.setCond(9, true);
 					htmltext = event;
@@ -280,7 +284,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				if (hasQuestItems(player, MANAKIA_1ST_LETTER))
 				{
 					giveItems(player, GLOVE_OF_VOLTAR, 1);
-					takeItems(player, MANAKIA_1ST_LETTER, 1);
+					takeItems(player, MANAKIA_1ST_LETTER, -1);
 					addAttackDesire(addSpawn(npc, PASHIKA_SON_OF_VOLTAR, npc, true, 200000), player);
 					addAttackDesire(addSpawn(npc, VULTUS_SON_OF_VOLTAR, npc, true, 200000), player);
 					htmltext = event;
@@ -292,7 +296,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				if (hasQuestItems(player, MANAKIA_2ND_LETTER))
 				{
 					giveItems(player, GLOVE_OF_KEPRA, 1);
-					takeItems(player, MANAKIA_2ND_LETTER, 1);
+					takeItems(player, MANAKIA_2ND_LETTER, -1);
 					addAttackDesire(addSpawn(npc, ENKU_ORC_OVERLORD, npc, true, 200000), player);
 					addAttackDesire(addSpawn(npc, ENKU_ORC_OVERLORD, npc, true, 200000), player);
 					addAttackDesire(addSpawn(npc, ENKU_ORC_OVERLORD, npc, true, 200000), player);
@@ -306,7 +310,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				if (hasQuestItems(player, KASMANS_2ND_LETTER))
 				{
 					giveItems(player, GLOVE_OF_BURAI, 1);
-					takeItems(player, KASMANS_2ND_LETTER, 1);
+					takeItems(player, KASMANS_2ND_LETTER, -1);
 					addAttackDesire(addSpawn(npc, MAKUM_BUGBEAR_THUG, npc, true, 200000), player);
 					addAttackDesire(addSpawn(npc, MAKUM_BUGBEAR_THUG, npc, true, 200000), player);
 					htmltext = event;
@@ -318,7 +322,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				if (hasQuestItems(player, KASMANS_3RD_LETTER))
 				{
 					giveItems(player, SCEPTER_OF_TUNATH, 1);
-					takeItems(player, KASMANS_3RD_LETTER, 1);
+					takeItems(player, KASMANS_3RD_LETTER, -1);
 					if (hasQuestItems(player, SCEPTER_OF_TUREK, SCEPTER_OF_ENKU, SCEPTER_OF_BREKA, SCEPTER_OF_VUKU))
 					{
 						qs.setCond(5, true);
@@ -333,7 +337,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				if (hasQuestItems(player, KASMANS_1ST_LETTER))
 				{
 					giveItems(player, DRIKOS_CONTRACT, 1);
-					takeItems(player, KASMANS_1ST_LETTER, 1);
+					takeItems(player, KASMANS_1ST_LETTER, -1);
 					htmltext = event;
 				}
 				break;
@@ -342,7 +346,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 			{
 				if (hasQuestItems(player, VOKIANS_ORDER2))
 				{
-					takeItems(player, VOKIANS_ORDER2, 1);
+					takeItems(player, VOKIANS_ORDER2, -1);
 					giveItems(player, CHIANTA_1ST_ORDER, 1);
 					qs.setCond(4, true);
 					htmltext = event;
@@ -353,15 +357,15 @@ public class Q00220_TestimonyOfGlory extends Quest
 			{
 				if (hasQuestItems(player, CHIANTA_1ST_ORDER, SCEPTER_OF_BREKA, SCEPTER_OF_VUKU, SCEPTER_OF_TUREK, SCEPTER_OF_TUNATH, SCEPTER_OF_ENKU))
 				{
-					takeItems(player, CHIANTA_1ST_ORDER, 1);
-					takeItems(player, SCEPTER_OF_BREKA, 1);
-					takeItems(player, SCEPTER_OF_ENKU, 1);
-					takeItems(player, SCEPTER_OF_VUKU, 1);
-					takeItems(player, SCEPTER_OF_TUREK, 1);
-					takeItems(player, SCEPTER_OF_TUNATH, 1);
-					takeItems(player, MANAKIA_1ST_LETTER, 1);
-					takeItems(player, MANAKIA_2ND_LETTER, 1);
-					takeItems(player, KASMANS_1ST_LETTER, 1);
+					takeItems(player, CHIANTA_1ST_ORDER, -1);
+					takeItems(player, SCEPTER_OF_BREKA, -1);
+					takeItems(player, SCEPTER_OF_ENKU, -1);
+					takeItems(player, SCEPTER_OF_VUKU, -1);
+					takeItems(player, SCEPTER_OF_TUREK, -1);
+					takeItems(player, SCEPTER_OF_TUNATH, -1);
+					takeItems(player, MANAKIA_1ST_LETTER, -1);
+					takeItems(player, MANAKIA_2ND_LETTER, -1);
+					takeItems(player, KASMANS_1ST_LETTER, -1);
 					giveItems(player, CHIANTA_3RD_ORDER, 1);
 					qs.setCond(6, true);
 					htmltext = event;
@@ -447,7 +451,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					if (hasQuestItems(killer, VOKIANS_ORDER) && (getQuestItemsCount(killer, TYRANT_TALON) < 10))
 					{
-						if (getQuestItemsCount(killer, TYRANT_TALON) == 9)
+						if (getQuestItemsCount(killer, TYRANT_TALON) >= 9)
 						{
 							giveItems(killer, TYRANT_TALON, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -468,7 +472,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					if (!hasQuestItems(killer, SCEPTER_OF_VUKU) && hasQuestItems(killer, NECKLACE_OF_AUTHORITY, CHIANTA_1ST_ORDER, DRIKOS_CONTRACT) && (getQuestItemsCount(killer, STAKATO_DRONE_HUSK) < 30))
 					{
-						if (getQuestItemsCount(killer, TYRANT_TALON) == 29)
+						if (getQuestItemsCount(killer, TYRANT_TALON) >= 29)
 						{
 							giveItems(killer, STAKATO_DRONE_HUSK, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -485,7 +489,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					if (hasQuestItems(killer, VOKIANS_ORDER) && (getQuestItemsCount(killer, GUARDIAN_BASILISK_FANG) < 10))
 					{
-						if (getQuestItemsCount(killer, GUARDIAN_BASILISK_FANG) == 9)
+						if (getQuestItemsCount(killer, GUARDIAN_BASILISK_FANG) >= 9)
 						{
 							giveItems(killer, GUARDIAN_BASILISK_FANG, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -506,7 +510,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					if (hasQuestItems(killer, VOKIANS_ORDER) && (getQuestItemsCount(killer, MANASHEN_SHARD) < 10))
 					{
-						if (getQuestItemsCount(killer, MANASHEN_SHARD) == 9)
+						if (getQuestItemsCount(killer, MANASHEN_SHARD) >= 9)
 						{
 							giveItems(killer, MANASHEN_SHARD, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -532,7 +536,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					if (hasQuestItems(killer, NECKLACE_OF_AUTHORITY, CHIANTA_3RD_ORDER) && (getQuestItemsCount(killer, TIMAK_ORC_HEAD) < 20))
 					{
-						if (getQuestItemsCount(killer, MANASHEN_SHARD) == 19)
+						if (getQuestItemsCount(killer, MANASHEN_SHARD) >= 19)
 						{
 							giveItems(killer, TIMAK_ORC_HEAD, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -554,7 +558,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					if (hasQuestItems(killer, NECKLACE_OF_AUTHORITY, CHIANTA_3RD_ORDER) && (getQuestItemsCount(killer, TAMLIN_ORC_SKULL) < 20))
 					{
-						if (getQuestItemsCount(killer, TAMLIN_ORC_SKULL) == 19)
+						if (getQuestItemsCount(killer, TAMLIN_ORC_SKULL) >= 19)
 						{
 							giveItems(killer, TAMLIN_ORC_SKULL, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -588,7 +592,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 						if (hasQuestItems(killer, VULTUS_HEAD))
 						{
 							giveItems(killer, PASHIKAS_HEAD, 1);
-							takeItems(killer, GLOVE_OF_VOLTAR, 1);
+							takeItems(killer, GLOVE_OF_VOLTAR, -1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
 						else
@@ -606,7 +610,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 						if (hasQuestItems(killer, PASHIKAS_HEAD))
 						{
 							giveItems(killer, VULTUS_HEAD, 1);
-							takeItems(killer, GLOVE_OF_VOLTAR, 1);
+							takeItems(killer, GLOVE_OF_VOLTAR, -1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
 						else
@@ -621,10 +625,10 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					if (hasQuestItems(killer, NECKLACE_OF_AUTHORITY, CHIANTA_1ST_ORDER, GLOVE_OF_KEPRA) && (getQuestItemsCount(killer, ENKU_OVERLORD_HEAD) < 4))
 					{
-						if (getQuestItemsCount(killer, ENKU_OVERLORD_HEAD) == 3)
+						if (getQuestItemsCount(killer, ENKU_OVERLORD_HEAD) >= 3)
 						{
 							giveItems(killer, ENKU_OVERLORD_HEAD, 1);
-							takeItems(killer, GLOVE_OF_KEPRA, 1);
+							takeItems(killer, GLOVE_OF_KEPRA, -1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
 						else
@@ -639,10 +643,10 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					if (hasQuestItems(killer, NECKLACE_OF_AUTHORITY, CHIANTA_1ST_ORDER, GLOVE_OF_BURAI) && (getQuestItemsCount(killer, MAKUM_BUGBEAR_HEAD) < 2))
 					{
-						if (getQuestItemsCount(killer, MAKUM_BUGBEAR_HEAD) == 1)
+						if (getQuestItemsCount(killer, MAKUM_BUGBEAR_HEAD) >= 1)
 						{
 							giveItems(killer, MAKUM_BUGBEAR_HEAD, 1);
-							takeItems(killer, GLOVE_OF_BURAI, 1);
+							takeItems(killer, GLOVE_OF_BURAI, -1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
 						else
@@ -707,7 +711,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 					{
 						if ((getQuestItemsCount(player, MANASHEN_SHARD) >= 10) && (getQuestItemsCount(player, TYRANT_TALON) >= 10) && (getQuestItemsCount(player, GUARDIAN_BASILISK_FANG) >= 10))
 						{
-							takeItems(player, VOKIANS_ORDER, 1);
+							takeItems(player, VOKIANS_ORDER, -1);
 							takeItems(player, MANASHEN_SHARD, -1);
 							takeItems(player, TYRANT_TALON, -1);
 							takeItems(player, GUARDIAN_BASILISK_FANG, -1);
@@ -765,7 +769,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 					{
 						giveAdena(player, 262720, true);
 						giveItems(player, MARK_OF_GLORY, 1);
-						addExpAndSp(player, 1448226, 96648);
+						addExpAndSp(player, 724113, 48324);
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
 						htmltext = "30565-02.html";
@@ -786,8 +790,8 @@ public class Q00220_TestimonyOfGlory extends Quest
 						}
 						else
 						{
-							takeItems(player, TANAPIS_ORDER, 1);
-							takeItems(player, SCEPTER_OF_TANTOS, 1);
+							takeItems(player, TANAPIS_ORDER, -1);
+							takeItems(player, SCEPTER_OF_TANTOS, -1);
 							giveItems(player, RITUAL_BOX, 1);
 							qs.setCond(11, true);
 							htmltext = "30571-05.html";
@@ -825,8 +829,8 @@ public class Q00220_TestimonyOfGlory extends Quest
 						else if (hasQuestItems(player, PASHIKAS_HEAD, VULTUS_HEAD))
 						{
 							giveItems(player, SCEPTER_OF_BREKA, 1);
-							takeItems(player, PASHIKAS_HEAD, 1);
-							takeItems(player, VULTUS_HEAD, 1);
+							takeItems(player, PASHIKAS_HEAD, -1);
+							takeItems(player, VULTUS_HEAD, -1);
 							if (hasQuestItems(player, SCEPTER_OF_ENKU, SCEPTER_OF_VUKU, SCEPTER_OF_TUREK, SCEPTER_OF_TUNATH))
 							{
 								qs.setCond(5, true);
@@ -980,7 +984,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 							else
 							{
 								giveItems(player, SCEPTER_OF_VUKU, 1);
-								takeItems(player, DRIKOS_CONTRACT, 1);
+								takeItems(player, DRIKOS_CONTRACT, -1);
 								takeItems(player, STAKATO_DRONE_HUSK, -1);
 								if (hasQuestItems(player, SCEPTER_OF_TUREK, SCEPTER_OF_ENKU, SCEPTER_OF_BREKA, SCEPTER_OF_TUNATH))
 								{
@@ -1028,8 +1032,8 @@ public class Q00220_TestimonyOfGlory extends Quest
 					{
 						if ((getQuestItemsCount(player, TAMLIN_ORC_SKULL) >= 20) && (getQuestItemsCount(player, TIMAK_ORC_HEAD) >= 20))
 						{
-							takeItems(player, NECKLACE_OF_AUTHORITY, 1);
-							takeItems(player, CHIANTA_3RD_ORDER, 1);
+							takeItems(player, NECKLACE_OF_AUTHORITY, -1);
+							takeItems(player, CHIANTA_3RD_ORDER, -1);
 							takeItems(player, TAMLIN_ORC_SKULL, -1);
 							takeItems(player, TIMAK_ORC_HEAD, -1);
 							giveItems(player, SCEPTER_BOX, 1);

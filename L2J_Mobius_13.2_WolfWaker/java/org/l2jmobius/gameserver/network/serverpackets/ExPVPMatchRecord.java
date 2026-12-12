@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.mechanics.undergroundColiseum.UCTeam;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends the results of an {@code UCArena} match to the client.<br>
+ * It contains details regarding the participants and their performance during the fight.
+ */
 public class ExPVPMatchRecord extends ServerPacket
 {
 	public static final int START = 0;
@@ -43,6 +47,13 @@ public class ExPVPMatchRecord extends ServerPacket
 	private final List<Member> _blueList;
 	private final List<Member> _redList;
 	
+	/**
+	 * Creates a new {@code ExPVPMatchRecord} based on the provided match details.<br>
+	 * This constructor automatically extracts kill counts and player members from the {@code UCArena}.
+	 * @param type The type of the match record.
+	 * @param winnerTeam The ID of the winning team.
+	 * @param arena The {@code UCArena} instance containing the team data.
+	 */
 	public ExPVPMatchRecord(int type, int winnerTeam, UCArena arena)
 	{
 		_type = type;
@@ -80,6 +91,13 @@ public class ExPVPMatchRecord extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code ExPVPMatchRecord} with default kill counts.<br>
+	 * This constructor initializes the match type and the winning team.<br>
+	 * It sets both blue and red kills to {@code 0}.
+	 * @param type The type of the match record.
+	 * @param winnerTeam The ID of the winning team.
+	 */
 	public ExPVPMatchRecord(int type, int winnerTeam)
 	{
 		_type = type;

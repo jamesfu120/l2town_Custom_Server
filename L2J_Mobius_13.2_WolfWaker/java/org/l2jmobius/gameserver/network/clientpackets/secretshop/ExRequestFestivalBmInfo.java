@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.managers.events.SecretShopEventManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request information about a festival bonus.<br>
+ * It allows the server to provide specific details regarding active secret shop events.
  * @author Serenitty
  */
 public class ExRequestFestivalBmInfo extends ClientPacket

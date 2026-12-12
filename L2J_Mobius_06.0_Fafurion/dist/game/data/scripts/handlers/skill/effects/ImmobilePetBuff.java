@@ -27,21 +27,43 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Immobile Pet Buff effect implementation.
+ * This class handles the {@code ImmobilePetBuff} effect.<br>
+ * It prevents a pet from moving while the buff is active.
  * @author demonia
  */
 public class ImmobilePetBuff extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code ImmobilePetBuff} effect.<br>
+	 * This constructor initializes the buff using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this buff.
+	 */
 	public ImmobilePetBuff(StatSet params)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the immobilization status from the target creature.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} who was affected by the skill.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.setImmobilized(false);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It checks if the {@code effected} creature is a summon.<br>
+	 * If it is, the summon becomes immobilized.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

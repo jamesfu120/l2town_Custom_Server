@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerRace.
+ * This class checks if a player belongs to a specific {@code Race}.<br>
+ * It is used to verify race requirements for various game mechanics.
  * @author mkizub
  */
 public class ConditionPlayerRace extends Condition
@@ -32,14 +33,25 @@ public class ConditionPlayerRace extends Condition
 	private final Set<Race> _races;
 	
 	/**
-	 * Instantiates a new condition player race.
-	 * @param races the list containing the allowed races.
+	 * Creates a new {@code ConditionPlayerRace} instance.<br>
+	 * This condition checks if an actor belongs to specific races.
+	 * @param races A {@code Set} of allowed {@code Race} types.
 	 */
 	public ConditionPlayerRace(Set<Race> races)
 	{
 		_races = races;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the race requirements.<br>
+	 * This method returns {@code false} if the {@code effector} is not a player.<br>
+	 * It verifies if the player's race is in the allowed set.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

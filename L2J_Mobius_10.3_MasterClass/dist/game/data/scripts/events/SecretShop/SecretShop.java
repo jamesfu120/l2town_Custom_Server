@@ -43,6 +43,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLo
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
+ * Manages the logic for the {@code SecretShop} long-term event.<br>
+ * This class handles reward distribution and data loading from XML files.<br>
+ * It allows players to participate in a special shop during the active event period.
  * @author Serenitty
  * @URL https://l2central.info/main/events_and_promos/986.html?lang=en
  */
@@ -52,10 +55,19 @@ public class SecretShop extends LongTimeEvent implements IXmlReader
 	
 	private boolean _initialized = false;
 	
+	/**
+	 * Creates a new instance of the {@code SecretShop} class.<br>
+	 * This constructor initializes the basic state for the secret shop event.
+	 */
 	public SecretShop()
 	{
 	}
 	
+	/**
+	 * Loads the configuration for the {@code SecretShop} event.<br>
+	 * This method reads the data from the XML file.<br>
+	 * It sets the {@code _initialized} flag to {@code true} after loading.
+	 */
 	@Override
 	public void load()
 	{
@@ -63,6 +75,13 @@ public class SecretShop extends LongTimeEvent implements IXmlReader
 		_initialized = true;
 	}
 	
+	/**
+	 * Parses the XML data from a document to initialize the secret shop.<br>
+	 * This method extracts rewards and time settings from the provided file.<br>
+	 * It then registers the configuration with the {@code SecretShopEventManager}.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -122,6 +141,12 @@ public class SecretShop extends LongTimeEvent implements IXmlReader
 		SecretShopEventManager.getInstance().init(rewardData, ticketId.get(), startHour.get(), startMinute.get(), endHour.get(), endMinute.get());
 	}
 	
+	/**
+	 * Initializes and starts the {@code SecretShop} event.<br>
+	 * This method calls the parent {@code startEvent} logic.<br>
+	 * It ensures that {@code load()} is called if the instance is not yet initialized.<br>
+	 * Finally, it triggers the global {@code SecretShopEventManager} to begin.
+	 */
 	@Override
 	protected void startEvent()
 	{
@@ -134,6 +159,10 @@ public class SecretShop extends LongTimeEvent implements IXmlReader
 		SecretShopEventManager.getInstance().startEvent();
 	}
 	
+	/**
+	 * Stops the current {@code SecretShop} event.<br>
+	 * This method shuts down both the local event and the global manager.
+	 */
 	@Override
 	protected void stopEvent()
 	{
@@ -141,6 +170,12 @@ public class SecretShop extends LongTimeEvent implements IXmlReader
 		SecretShopEventManager.getInstance().stopEvent();
 	}
 	
+	/**
+	 * This method handles the logic when a player logs into the game.<br>
+	 * It checks if the event is currently active.<br>
+	 * If valid, it sends information about the secret shop to the {@code Player}.
+	 * @param event The {@code OnPlayerLogin} event containing the login data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -159,6 +194,11 @@ public class SecretShop extends LongTimeEvent implements IXmlReader
 		SecretShopEventManager.getInstance().sendInfo(player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SecretShop} class.<br>
+	 * It creates a new instance of the event to start the application.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new SecretShop();

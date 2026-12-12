@@ -26,12 +26,18 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the request from a client to open the class change user interface.<br>
+ * It allows players to view and select available character classes.
  * @author Mobius
  */
 public class ExRequestClassChangeUi extends ServerPacket
 {
 	public static final ExRequestClassChangeUi STATIC_PACKET = new ExRequestClassChangeUi();
 	
+	/**
+	 * Creates a new instance of the {@code ExRequestClassChangeUi} packet.<br>
+	 * This packet is used to handle UI requests for class changes.
+	 */
 	public ExRequestClassChangeUi()
 	{
 	}

@@ -22,7 +22,6 @@ package instances.ContinuedRaidBattle;
 
 import java.util.List;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -38,8 +37,12 @@ import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic for a continuous raid battle instance.<br>
+ * This script handles the spawning of enemies and progression of the raid event.<br>
+ * It ensures that players can participate in an ongoing combat scenario within the {@code Instance}.
  * @URL https://l2wiki.com/essence/events_and_promos/2040.html
  * @author Serenitty
  */
@@ -82,6 +85,11 @@ public class ContinuedRaidBattle extends InstanceScript
 	private static final int EVENT_PORTALCOLOR = 15987;
 	private static final int TEMPLATE_ID = 2000;
 	
+	/**
+	 * Initializes the {@code ContinuedRaidBattle} instance script.<br>
+	 * Registers all necessary event IDs and NPC interactions.<br>
+	 * Sets up the logic for zone entries, kills, and spawns.
+	 */
 	private ContinuedRaidBattle()
 	{
 		super(TEMPLATE_ID);
@@ -101,13 +109,19 @@ public class ContinuedRaidBattle extends InstanceScript
 		
 		addTalkId(BEIRON);
 		addFirstTalkId(BEIRON);
-		
 	}
 	
+	/**
+	 * Handles specific script events for the Continued Raid Battle.<br>
+	 * It manages instance entry, boss spawning, teleportation, and rewards.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the action.
+	 * @return The result of the super method call or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		
 		switch (event)
 		{
 			case "ENTER":
@@ -140,47 +154,6 @@ public class ContinuedRaidBattle extends InstanceScript
 					}
 					
 					enterInstance(player, npc, TEMPLATE_ID);
-				}
-				break;
-			}
-			case "FINAL_BOSS":
-			{
-				final Instance world = npc.getInstanceWorld();
-				if (world != null)
-				{
-					final int randomChance = Rnd.get(100);
-					if (randomChance < 70)
-					{
-						addSpawn(GLAKIAS, 114713, -114799, -11209, 16145, false, 0, false, world.getId());
-						world.getParameters().set("finalLoc", 2);
-					}
-					else if (randomChance < 60)
-					{
-						addSpawn(BEHEMOTH, 154363, 121253, -3809, 16145, false, 0, false, world.getId());
-						world.getParameters().set("finalLoc", 3);
-					}
-					else if (randomChance < 20)
-					{
-						addSpawn(GLAKIAS_DREADFUL, 114713, -114799, -11209, 16145, false, 0, false, world.getId());
-						world.getParameters().set("finalLoc", 2);
-					}
-					else if (randomChance < 15)
-					{
-						addSpawn(IMMORTAL_BAIUM, 115740, 17146, 10075, 37604, false, 0, false, world.getId());
-						world.getParameters().set("finalLoc", 1);
-					}
-					else if (randomChance < 10)
-					{
-						addSpawn(ULTIMATE_BEHEMOTH, 154363, 121253, -3809, 16145, false, 0, false, world.getId());
-						world.getParameters().set("finalLoc", 3);
-					}
-					else
-					{
-						addSpawn(BAIUM, 115740, 17146, 10075, 37604, false, 0, false, world.getId());
-						world.getParameters().set("finalLoc", 1);
-					}
-					
-					world.spawnGroup("Stage4_Core_portal");
 				}
 				break;
 			}
@@ -225,6 +198,65 @@ public class ContinuedRaidBattle extends InstanceScript
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Runs the timed steps of the raid: the final boss spawn, the time check and the delayed UI event.
+	 * @param event The name of the timer to process.
+	 * @param params The parameters passed with the timer.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the action.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "FINAL_BOSS":
+			{
+				final Instance world = npc.getInstanceWorld();
+				if (world != null)
+				{
+					final int randomChance = Rnd.get(100);
+					final int worldId = world.getId();
+					if (randomChance < 70)
+					{
+						addSpawn(GLAKIAS, 114713, -114799, -11209, 16145, false, 0, false, worldId);
+						world.getParameters().set("finalLoc", 2);
+					}
+					else if (randomChance < 60)
+					{
+						addSpawn(BEHEMOTH, 154363, 121253, -3809, 16145, false, 0, false, worldId);
+						world.getParameters().set("finalLoc", 3);
+					}
+					else if (randomChance < 20)
+					{
+						addSpawn(GLAKIAS_DREADFUL, 114713, -114799, -11209, 16145, false, 0, false, worldId);
+						world.getParameters().set("finalLoc", 2);
+					}
+					else if (randomChance < 15)
+					{
+						addSpawn(IMMORTAL_BAIUM, 115740, 17146, 10075, 37604, false, 0, false, worldId);
+						world.getParameters().set("finalLoc", 1);
+					}
+					else if (randomChance < 10)
+					{
+						addSpawn(ULTIMATE_BEHEMOTH, 154363, 121253, -3809, 16145, false, 0, false, worldId);
+						world.getParameters().set("finalLoc", 3);
+					}
+					else
+					{
+						addSpawn(BAIUM, 115740, 17146, 10075, 37604, false, 0, false, worldId);
+						world.getParameters().set("finalLoc", 1);
+					}
+					
+					world.spawnGroup("Stage4_Core_portal");
+				}
+				break;
+			}
 			case "CHECK_TIME":
 			{
 				final Instance world = npc.getInstanceWorld();
@@ -240,11 +272,25 @@ public class ContinuedRaidBattle extends InstanceScript
 				}
 				break;
 			}
+			case "SEND_UI_EVENT":
+			{
+				final Instance world = params.getObject("world", Instance.class);
+				if ((player != null) && (player.getInstanceWorld() == world))
+				{
+					player.sendPacket(new ExSendUIEvent(player, false, false, getRemainingTime(world), 0, NpcStringId.TIME_LEFT));
+				}
+				break;
+			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method teleports players to the next location based on the zone they entered.<br>
+	 * It also triggers a UI event for the player after a short delay.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -290,6 +336,14 @@ public class ContinuedRaidBattle extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the raid stage and triggers specific rewards or events based on the NPC ID.<br>
+	 * The logic handles portal spawning, messages, and instance completion.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -319,7 +373,7 @@ public class ContinuedRaidBattle extends InstanceScript
 			}
 			case CORE:
 			{
-				startQuestTimer("FINAL_BOSS", 1000, npc, killer);
+				startScriptTimer("FINAL_BOSS", 1000, npc, killer);
 				broadcastScreenMessageToPlayers(NpcStringId.A_DIMENSIONAL_DOOR_HAS_BEEN_OPENED_TO_THE_FOLLOWING_LOCATIONS, npc, 0);
 				break;
 			}
@@ -352,23 +406,37 @@ public class ContinuedRaidBattle extends InstanceScript
 		}
 		
 		killer.sendPacket(new ExSendUIEvent(killer, false, false, 0, 0, NpcStringId.TIME_LEFT));
-		
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks the ID of the spawned {@code Npc}.<br>
+	 * If it is a specific boss, it starts a quest timer.<br>
+	 * If it is a portal, it applies a display effect.
+	 * @param npc The {@code Npc} that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if ((npc.getId() == ZAKEN))
+		final int npcId = npc.getId();
+		if (npcId == ZAKEN)
 		{
-			startQuestTimer("CHECK_TIME", BOSS_COMBAT_LIMIT, npc, null);
+			startScriptTimer("CHECK_TIME", BOSS_COMBAT_LIMIT, npc);
 		}
 		
-		if ((npc.getId() == EVENT_PORTALCOLOR))
+		if (npcId == EVENT_PORTALCOLOR)
 		{
 			npc.setDisplayEffect(1);
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the creature is a {@code Player}.<br>
+	 * It updates the NPC display effect based on the current instance stage.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} being seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -383,9 +451,15 @@ public class ContinuedRaidBattle extends InstanceScript
 		{
 			npc.setDisplayEffect(1);
 		}
-		
 	}
 	
+	/**
+	 * Sends a screen message to all players in the current instance.<br>
+	 * This method handles displaying text based on the provided NPC and message type.
+	 * @param message The {@code NpcStringId} representing the text to display.
+	 * @param npc The {@code Npc} associated with the message.
+	 * @param type The integer type used to determine how the message is displayed.
+	 */
 	private void broadcastScreenMessageToPlayers(NpcStringId message, Npc npc, int type)
 	{
 		// final Instance world = npc.getInstanceWorld();
@@ -400,6 +474,13 @@ public class ContinuedRaidBattle extends InstanceScript
 		// }
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It checks if the instance is currently running and has time remaining.<br>
+	 * If both conditions are met, it sends a UI event to the player showing the remaining time.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param world The {@code Instance} being entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance world)
 	{
@@ -414,6 +495,12 @@ public class ContinuedRaidBattle extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Calculates the time remaining for the current raid stage.<br>
+	 * It adjusts the value based on the {@code continued_raid_stage} parameter.
+	 * @param world The {@code Instance} object representing the current world.
+	 * @return The remaining time in seconds as an {@code int}.
+	 */
 	private int getRemainingTime(Instance world)
 	{
 		final int currentStage = world.getParameters().getInt("continued_raid_stage", 0);
@@ -425,17 +512,28 @@ public class ContinuedRaidBattle extends InstanceScript
 		return (int) (world.getRemainingTime() / 1000);
 	}
 	
+	/**
+	 * Sends a UI event to a specific player after a set amount of time.<br>
+	 * This method uses a script timer to schedule the packet delivery.<br>
+	 * It verifies that the player is still present in the correct {@code Instance}.
+	 * @param player The {@code Player} who will receive the UI event.
+	 * @param world The {@code Instance} where the event occurs.
+	 * @param delayInSeconds The time to wait before sending the packet in seconds.
+	 */
 	private void sendUIEventWithDelay(Player player, Instance world, int delayInSeconds)
 	{
-		ThreadPool.schedule(() ->
-		{
-			if ((player != null) && (player.getInstanceWorld() == world))
-			{
-				player.sendPacket(new ExSendUIEvent(player, false, false, getRemainingTime(world), 0, NpcStringId.TIME_LEFT));
-			}
-		}, delayInSeconds * 1000L);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SEND_UI_EVENT", params, delayInSeconds * 1000L, null, player);
 	}
 	
+	/**
+	 * Initializes the instance parameters when it is first created.<br>
+	 * Sets default values for location and raid stages.<br>
+	 * Enables the {@code Continued_Raid_Running} parameter.
+	 * @param world The {@code Instance} where the event occurs.
+	 * @param player The {@code Player} who triggered the instance creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance world, Player player)
 	{
@@ -444,16 +542,31 @@ public class ContinuedRaidBattle extends InstanceScript
 		world.setParameter("Continued_Raid_Running", true);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} leaves an {@code Instance}.<br>
+	 * This method closes the remaining time UI for the player.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param world The {@code Instance} being exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance world)
 	{
 		player.sendPacket(new ExSendUIEvent(player, false, false, 0, 0, NpcStringId.TIME_LEFT));
 	}
 	
+	/**
+	 * Determines the correct dialogue file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Npc} is {@code BEIRON} and inside an instance to return a specific file.<br>
+	 * Otherwise, it returns a file based on the {@code Npc} ID.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (npc.getId() == BEIRON)
+		final int npcId = npc.getId();
+		if (npcId == BEIRON)
 		{
 			if (npc.isInInstance())
 			{
@@ -461,9 +574,14 @@ public class ContinuedRaidBattle extends InstanceScript
 			}
 		}
 		
-		return npc.getId() + ".htm";
+		return npcId + ".htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ContinuedRaidBattle} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ContinuedRaidBattle();

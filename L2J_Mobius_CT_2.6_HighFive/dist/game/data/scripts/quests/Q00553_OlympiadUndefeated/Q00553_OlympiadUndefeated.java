@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00553_OlympiadUndefeated;
 
@@ -21,13 +25,13 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.olympiad.CompetitionType;
 import org.l2jmobius.gameserver.mechanics.olympiad.Participant;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Olympiad Undefeated (553)
- * @author lion
+ * @author Mobius
  */
 public class Q00553_OlympiadUndefeated extends Quest
 {
@@ -40,6 +44,9 @@ public class Q00553_OlympiadUndefeated extends Quest
 	private static final int WIN_CONF_10 = 17246;
 	private static final int OLY_CHEST = 17169;
 	private static final int MEDAL_OF_GLORY = 21874;
+	
+	// Misc
+	private static final int MIN_LEVEL = 75;
 	
 	public Q00553_OlympiadUndefeated()
 	{
@@ -59,97 +66,41 @@ public class Q00553_OlympiadUndefeated extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		String htmltext = event;
+		if (event.equalsIgnoreCase("31688-02.htm"))
+		{
+			return event;
+		}
+		
 		if (event.equalsIgnoreCase("31688-03.html"))
 		{
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !player.isNoble())
+			{
+				return null;
+			}
+			
 			qs.startQuest();
-		}
-		else if (event.equalsIgnoreCase("31688-04.html"))
-		{
-			final long count = getQuestItemsCount(player, WIN_CONF_2) + getQuestItemsCount(player, WIN_CONF_5);
-			if (count > 0)
-			{
-				giveItems(player, OLY_CHEST, count);
-				if (count == 2)
-				{
-					giveItems(player, MEDAL_OF_GLORY, 3);
-				}
-				
-				qs.exitQuest(QuestType.DAILY, true);
-			}
-			else
-			{
-				htmltext = getNoQuestMsg(player);
-			}
+			return event;
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onOlympiadMatchFinish(Participant winner, Participant looser, CompetitionType type)
-	{
-		if (winner != null)
+		if (!event.equalsIgnoreCase("31688-04.html") || !qs.isStarted() || !hasQuestItems(player, WIN_CONF_2))
 		{
-			final Player player = winner.getPlayer();
-			if (player == null)
-			{
-				return;
-			}
-			
-			final QuestState qs = getQuestState(player, false);
-			if ((qs != null) && qs.isStarted() && qs.isCond(1))
-			{
-				final int matches = qs.getInt("undefeatable") + 1;
-				qs.set("undefeatable", String.valueOf(matches));
-				switch (matches)
-				{
-					case 2:
-					{
-						if (!hasQuestItems(player, WIN_CONF_2))
-						{
-							giveItems(player, WIN_CONF_2, 1);
-						}
-						break;
-					}
-					case 5:
-					{
-						if (!hasQuestItems(player, WIN_CONF_5))
-						{
-							giveItems(player, WIN_CONF_5, 1);
-						}
-						break;
-					}
-					case 10:
-					{
-						if (!hasQuestItems(player, WIN_CONF_10))
-						{
-							giveItems(player, WIN_CONF_10, 1);
-							qs.setCond(2);
-						}
-						break;
-					}
-				}
-			}
+			return null;
 		}
 		
-		if (looser != null)
+		// Retail pays the partial reward off the two lowest confirmations: both are worth three
+		// chests and a medal, the two win confirmation alone is worth a single chest.
+		if (hasQuestItems(player, WIN_CONF_5))
 		{
-			final Player player = looser.getPlayer();
-			if (player == null)
-			{
-				return;
-			}
-			
-			final QuestState qs = getQuestState(player, false);
-			if ((qs != null) && qs.isStarted() && qs.isCond(1))
-			{
-				qs.unset("undefeatable");
-				takeItems(player, WIN_CONF_2, -1);
-				takeItems(player, WIN_CONF_5, -1);
-				takeItems(player, WIN_CONF_10, -1);
-			}
+			giveItems(player, OLY_CHEST, 3);
+			giveItems(player, MEDAL_OF_GLORY, 1);
 		}
+		else
+		{
+			giveItems(player, OLY_CHEST, 1);
+		}
+		
+		qs.exitQuest(QuestFinishType.DAILY, true);
+		return event;
 	}
 	
 	@Override
@@ -157,7 +108,7 @@ public class Q00553_OlympiadUndefeated extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext;
-		if ((player.getLevel() < 75) || !player.isNoble())
+		if ((player.getLevel() < MIN_LEVEL) || !player.isNoble())
 		{
 			htmltext = "31688-00.htm";
 		}
@@ -170,7 +121,7 @@ public class Q00553_OlympiadUndefeated extends Quest
 			if (qs.isNowAvailable())
 			{
 				qs.setState(State.CREATED);
-				htmltext = (player.getLevel() < 75) || !player.isNoble() ? "31688-00.htm" : "31688-01.htm";
+				htmltext = "31688-01.htm";
 			}
 			else
 			{
@@ -182,9 +133,9 @@ public class Q00553_OlympiadUndefeated extends Quest
 			final long count = getQuestItemsCount(player, WIN_CONF_2) + getQuestItemsCount(player, WIN_CONF_5) + getQuestItemsCount(player, WIN_CONF_10);
 			if ((count == 3) && qs.isCond(2))
 			{
-				giveItems(player, OLY_CHEST, 4);
-				giveItems(player, MEDAL_OF_GLORY, 5);
-				qs.exitQuest(QuestType.DAILY, true);
+				giveItems(player, OLY_CHEST, 6);
+				giveItems(player, MEDAL_OF_GLORY, 10);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = "31688-04.html";
 			}
 			else
@@ -194,5 +145,91 @@ public class Q00553_OlympiadUndefeated extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onOlympiadMatchFinish(Participant winner, Participant looser, CompetitionType type)
+	{
+		if (winner != null)
+		{
+			countWin(winner.getPlayer());
+		}
+		
+		if (looser != null)
+		{
+			resetStreak(looser.getPlayer());
+		}
+	}
+	
+	/**
+	 * Counts one Olympiad win, handing out the streak confirmations on the way.
+	 * @param player the winner, {@code null} when they already left
+	 */
+	private void countWin(Player player)
+	{
+		if (player == null)
+		{
+			return;
+		}
+		
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted() || !qs.isCond(1))
+		{
+			return;
+		}
+		
+		final int wins = qs.getInt("undefeatable") + 1;
+		qs.set("undefeatable", wins);
+		switch (wins)
+		{
+			case 2:
+			{
+				if (!hasQuestItems(player, WIN_CONF_2))
+				{
+					giveItems(player, WIN_CONF_2, 1);
+				}
+				break;
+			}
+			case 5:
+			{
+				if (!hasQuestItems(player, WIN_CONF_5))
+				{
+					giveItems(player, WIN_CONF_5, 1);
+				}
+				break;
+			}
+			case 10:
+			{
+				if (!hasQuestItems(player, WIN_CONF_10))
+				{
+					giveItems(player, WIN_CONF_10, 1);
+					qs.setCond(2);
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Wipes the win streak and the confirmations earned with it after a defeat.
+	 * @param player the loser, {@code null} when they already left
+	 */
+	private void resetStreak(Player player)
+	{
+		if (player == null)
+		{
+			return;
+		}
+		
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted() || !qs.isCond(1))
+		{
+			return;
+		}
+		
+		qs.unset("undefeatable");
+		takeItems(player, WIN_CONF_2, -1);
+		takeItems(player, WIN_CONF_5, -1);
+		takeItems(player, WIN_CONF_10, -1);
 	}
 }

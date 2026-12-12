@@ -28,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Dragon Fangs (38)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00038_DragonFangs extends Quest
 {
@@ -114,7 +114,7 @@ public class Q00038_DragonFangs extends Quest
 					if (hasQuestItems(player, TOTEM_TOOTH_1ST))
 					{
 						qs.setCond(4, true);
-						takeItems(player, TOTEM_TOOTH_1ST, 1);
+						takeItems(player, TOTEM_TOOTH_1ST, -1);
 						giveItems(player, LETTER_1ST, 1);
 						htmltext = event;
 					}
@@ -132,7 +132,7 @@ public class Q00038_DragonFangs extends Quest
 					if (hasQuestItems(player, LETTER_2ND))
 					{
 						qs.setCond(6, true);
-						takeItems(player, LETTER_2ND, 1);
+						takeItems(player, LETTER_2ND, -1);
 						htmltext = event;
 					}
 					else
@@ -144,41 +144,42 @@ public class Q00038_DragonFangs extends Quest
 			}
 			case "30034-10.html":
 			{
-				if (qs.isCond(7))
+				if (!qs.isCond(7))
 				{
-					if (hasItem(player, TOTEM_TOOTH_2ND))
-					{
-						addExpAndSp(player, 435117, 23977);
-						final int chance = getRandom(1000);
-						if (chance < 250)
-						{
-							rewardItems(player, BONE_HELMET, 1);
-							giveAdena(player, 5200, true);
-						}
-						else if (chance < 500)
-						{
-							rewardItems(player, ASPIS, 1);
-							giveAdena(player, 1500, true);
-						}
-						else if (chance < 750)
-						{
-							rewardItems(player, BLUE_BUCKSKIN_BOOTS, 1);
-							giveAdena(player, 3200, true);
-						}
-						else if (chance < 1000)
-						{
-							rewardItems(player, LEATHER_GAUNTLET, 1);
-							giveAdena(player, 3200, true);
-						}
-						
-						qs.exitQuest(false, true);
-						htmltext = event;
-					}
-					else
-					{
-						htmltext = "30034-11.html";
-					}
+					break;
 				}
+				
+				if (!hasItem(player, TOTEM_TOOTH_2ND))
+				{
+					htmltext = "30034-11.html";
+					break;
+				}
+				
+				addExpAndSp(player, 435117, 23977);
+				final int chance = getRandom(1000);
+				if (chance < 250)
+				{
+					rewardItems(player, BONE_HELMET, 1);
+					giveAdena(player, 5200, true);
+				}
+				else if (chance < 500)
+				{
+					rewardItems(player, ASPIS, 1);
+					giveAdena(player, 1500, true);
+				}
+				else if (chance < 750)
+				{
+					rewardItems(player, BLUE_BUCKSKIN_BOOTS, 1);
+					giveAdena(player, 3200, true);
+				}
+				else
+				{
+					rewardItems(player, LEATHER_GAUNTLET, 1);
+					giveAdena(player, 3200, true);
+				}
+				
+				qs.exitQuest(false, true);
+				htmltext = event;
 				break;
 			}
 			case "30344-02.html":
@@ -188,7 +189,7 @@ public class Q00038_DragonFangs extends Quest
 					if (hasQuestItems(player, LETTER_1ST))
 					{
 						qs.setCond(5, true);
-						takeItems(player, LETTER_1ST, 1);
+						takeItems(player, LETTER_1ST, -1);
 						giveItems(player, LETTER_2ND, 1);
 						htmltext = event;
 					}
@@ -217,7 +218,10 @@ public class Q00038_DragonFangs extends Quest
 				{
 					case 3:
 					{
-						htmltext = "30034-01.html";
+						if (hasQuestItems(talker, TOTEM_TOOTH_1ST))
+						{
+							htmltext = "30034-01.html";
+						}
 						break;
 					}
 					case 4:
@@ -227,7 +231,10 @@ public class Q00038_DragonFangs extends Quest
 					}
 					case 5:
 					{
-						htmltext = "30034-05.html";
+						if (hasQuestItems(talker, LETTER_2ND))
+						{
+							htmltext = "30034-05.html";
+						}
 						break;
 					}
 					case 6:
@@ -237,10 +244,7 @@ public class Q00038_DragonFangs extends Quest
 					}
 					case 7:
 					{
-						if (hasItem(talker, TOTEM_TOOTH_2ND))
-						{
-							htmltext = "30034-08.html";
-						}
+						htmltext = hasItem(talker, TOTEM_TOOTH_2ND) ? "30034-08.html" : "30034-09.html";
 						break;
 					}
 				}
@@ -248,7 +252,7 @@ public class Q00038_DragonFangs extends Quest
 			}
 			case MAGISTER_ROHMER:
 			{
-				if (qs.isCond(4))
+				if (qs.isCond(4) && hasQuestItems(talker, LETTER_1ST))
 				{
 					htmltext = "30344-01.html";
 				}
@@ -275,10 +279,7 @@ public class Q00038_DragonFangs extends Quest
 						}
 						case 2:
 						{
-							if (hasItem(talker, FEATHER))
-							{
-								htmltext = "30386-04.html";
-							}
+							htmltext = hasItem(talker, FEATHER) ? "30386-04.html" : "30386-05.html";
 							break;
 						}
 						case 3:

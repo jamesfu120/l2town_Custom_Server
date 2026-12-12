@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to retrieve a list of premium items.<br>
+ * It allows the game client to display available premium content to the player.
  * @author Mobius
  */
 public class ExGetPremiumItemList extends ServerPacket
@@ -37,10 +39,15 @@ public class ExGetPremiumItemList extends ServerPacket
 	private final Player _player;
 	private final Map<Integer, PremiumItem> _map;
 	
+	/**
+	 * This constructor initializes the packet for a specific player.<br>
+	 * It retrieves the premium item list from the {@code Player} object.
+	 * @param player The {@code Player} who is requesting their premium items.
+	 */
 	public ExGetPremiumItemList(Player player)
 	{
 		_player = player;
-		_map = _player.getPremiumItemList();
+		_map = _player.getPremiumItemList().getItems();
 	}
 	
 	@Override

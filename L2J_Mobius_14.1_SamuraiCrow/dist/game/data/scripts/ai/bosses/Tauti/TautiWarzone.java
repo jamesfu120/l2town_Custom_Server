@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
- * Tauti Warzone instance zone.
+ * This class manages the logic for the {@code Tauti} warzone instance zone.<br>
+ * It handles the specific behaviors and scripts required for this boss encounter.
  * @author Mobius
  */
 public class TautiWarzone extends InstanceScript
@@ -58,6 +59,11 @@ public class TautiWarzone extends InstanceScript
 	private static final int DOOR_1 = 15240001;
 	private static final int DOOR_2 = 15240002;
 	
+	/**
+	 * Initializes the {@code TautiWarzone} instance script.<br>
+	 * Sets up required NPCs and their associated interactions.<br>
+	 * Configures talk IDs, attack IDs, and kill IDs for the zone.
+	 */
 	public TautiWarzone()
 	{
 		super(TEMPLATE_ID, EXTREME_TEMPLATE_ID);
@@ -67,6 +73,14 @@ public class TautiWarzone extends InstanceScript
 		addKillId(ZAHAK, TAUTI_COMMON_AXE, TAUTI_EXTREME_AXE);
 	}
 	
+	/**
+	 * Handles specific script events for the Tauti Warzone instance.<br>
+	 * This method processes logic such as entering instances, using keys, and spawning bosses.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the action.
+	 * @return A string representing a file path or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -75,18 +89,20 @@ public class TautiWarzone extends InstanceScript
 			case "enterEasyInstance":
 			{
 				enterInstance(player, npc, TEMPLATE_ID);
-				if (player.getInstanceWorld() != null)
+				final Instance world = player.getInstanceWorld();
+				if (world != null)
 				{
-					startQuestTimer("WORLD_STATUS_CHECK", 5000, player.getInstanceWorld().getNpc(FINARIA), null);
+					startScriptTimer("WORLD_STATUS_CHECK", 5000, world.getNpc(FINARIA));
 				}
 				break;
 			}
 			case "enterExtremeInstance":
 			{
 				enterInstance(player, npc, EXTREME_TEMPLATE_ID);
-				if (player.getInstanceWorld() != null)
+				final Instance world = player.getInstanceWorld();
+				if (world != null)
 				{
-					startQuestTimer("WORLD_STATUS_CHECK", 5000, player.getInstanceWorld().getNpc(FINARIA), null);
+					startScriptTimer("WORLD_STATUS_CHECK", 5000, world.getNpc(FINARIA));
 				}
 				break;
 			}
@@ -113,13 +129,30 @@ public class TautiWarzone extends InstanceScript
 					member.teleToLocation(TAUTI_TELEPORT, world);
 					if ((world.getAliveNpcCount(TAUTI_EXTREME) == 0) && (world.getAliveNpcCount(TAUTI_EXTREME_AXE) == 0))
 					{
-						startQuestTimer("PLAY_OPENING_B_MOVIE", 5000, null, member, false);
+						startScriptTimer("PLAY_OPENING_B_MOVIE", 5000, member, false);
 					}
 				}
 				
-				startQuestTimer("SPAWN_TAUTI", 60000, npc, null, false);
+				startScriptTimer("SPAWN_TAUTI", 60000, npc, false);
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Tauti Warzone instance.<br>
+	 * This method processes the opening movies, the boss and axe spawns and the periodic world status checks.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the action.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "PLAY_OPENING_B_MOVIE":
 			{
 				playMovie(player, Movie.SC_TAUTI_OPENING_B);
@@ -150,7 +183,7 @@ public class TautiWarzone extends InstanceScript
 				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				if (world.isStatus(0))
@@ -163,30 +196,35 @@ public class TautiWarzone extends InstanceScript
 						takeItems(member, KEY_OF_DARKNESS, -1);
 					}
 					
-					startQuestTimer("WORLD_STATUS_CHECK", 5000, npc, null);
+					startScriptTimer("WORLD_STATUS_CHECK", 5000, npc);
 				}
 				else if (world.isStatus(1))
 				{
-					if (world.getAliveNpcs(Monster.class).isEmpty())
+					final List<Monster> monsters = world.getAliveNpcs(Monster.class);
+					if (monsters.isEmpty())
 					{
 						world.setStatus(2);
-						final List<Npc> monsters = world.spawnGroup("room2");
-						for (Npc monster : monsters)
+						for (Npc monster : world.spawnGroup("room2"))
 						{
 							monster.setRandomWalking(false);
 						}
 					}
 					
-					startQuestTimer("WORLD_STATUS_CHECK", 5000, npc, null);
+					startScriptTimer("WORLD_STATUS_CHECK", 5000, npc);
 				}
 				
-				return null;
+				return;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the dialogue text shown when a player talks to an {@code Npc} for the first time.<br>
+	 * It determines which HTML file to display based on the {@code Npc} ID and world status.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string containing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -220,6 +258,15 @@ public class TautiWarzone extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for specific health thresholds to trigger phase changes.<br>
+	 * It can also manage door states and spawn timers based on world status.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -229,7 +276,7 @@ public class TautiWarzone extends InstanceScript
 			world.setStatus(6);
 			world.setParameter("AXE_LOCATION", npc.getLocation());
 			npc.deleteMe();
-			startQuestTimer("SPAWN_AXE", 15000, null, attacker, false);
+			startScriptTimer("SPAWN_AXE", 15000, attacker, false);
 			playMovie(world.getPlayers(), Movie.SC_TAUTI_PHASE);
 		}
 		
@@ -241,6 +288,13 @@ public class TautiWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles specific rewards and instance completion logic.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -257,6 +311,12 @@ public class TautiWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It displays an HTML file to the player based on the instance type.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -266,6 +326,11 @@ public class TautiWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code TautiWarzone} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new TautiWarzone();

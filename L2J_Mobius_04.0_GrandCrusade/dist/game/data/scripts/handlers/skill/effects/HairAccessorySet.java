@@ -26,20 +26,41 @@ import org.l2jmobius.gameserver.network.enums.UserInfoType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the visual effect for setting a hair accessory on a character.<br>
+ * This class manages how the {@code HairAccessorySet} skill modifies the player's appearance.
  * @author UnAfraid
  */
 public class HairAccessorySet extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code HairAccessorySet} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public HairAccessorySet(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Toggles the hair accessory visibility for a player.<br>
+	 * This method checks if both creatures are players and that the target is alive.<br>
+	 * It updates the appearance state and sends a notification to the player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -49,8 +70,9 @@ public class HairAccessorySet extends AbstractEffect
 		}
 		
 		final Player player = effected.asPlayer();
-		player.setHairAccessoryEnabled(!player.isHairAccessoryEnabled());
+		final boolean hairAccessoryEnabled = player.isHairAccessoryEnabled();
+		player.setHairAccessoryEnabled(!hairAccessoryEnabled);
 		player.broadcastUserInfo(UserInfoType.APPAREANCE);
-		player.sendPacket(player.isHairAccessoryEnabled() ? SystemMessageId.HAIR_ACCESSORIES_WILL_BE_DISPLAYED_FROM_NOW_ON : SystemMessageId.HAIR_ACCESSORIES_WILL_NO_LONGER_BE_DISPLAYED);
+		player.sendPacket(hairAccessoryEnabled ? SystemMessageId.HAIR_ACCESSORIES_WILL_BE_DISPLAYED_FROM_NOW_ON : SystemMessageId.HAIR_ACCESSORIES_WILL_NO_LONGER_BE_DISPLAYED);
 	}
 }

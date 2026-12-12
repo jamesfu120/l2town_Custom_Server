@@ -19,6 +19,7 @@ package quests.Q00079_SagaOfTheAdventurer;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Adventurer (79)
  * @author Emperorc
  */
 public class Q00079_SagaOfTheAdventurer extends AbstractSagaQuest

@@ -25,6 +25,8 @@ import java.net.UnknownHostException;
 import java.util.Arrays;
 
 /**
+ * This class provides utility methods for handling and validating IP subnets.<br>
+ * It helps determine if a specific {@code InetAddress} belongs to a defined range.
  * @author Mobius
  */
 public class Subnet
@@ -33,6 +35,13 @@ public class Subnet
 	private final byte[] _subnetMask;
 	private final boolean _v4;
 	
+	/**
+	 * Creates a new {@code Subnet} instance from a string.<br>
+	 * The input should be in CIDR notation, such as "192.168.1.0/24".<br>
+	 * It parses the IP address and calculates the subnet mask automatically.
+	 * @param input The network address with prefix length to parse.
+	 * @throws UnknownHostException If the IP address in the string is invalid.
+	 */
 	public Subnet(String input) throws UnknownHostException
 	{
 		final String[] parts = input.split("/");
@@ -70,6 +79,13 @@ public class Subnet
 		}
 	}
 	
+	/**
+	 * Checks if the provided IP address belongs to this subnet.<br>
+	 * This method handles both IPv4 and IPv6 addresses.<br>
+	 * It also supports checking IPv4 addresses embedded within IPv6 formats.
+	 * @param address The {@code byte[]} array representing the IP address to check.
+	 * @return {@code true} if the address is in the subnet, otherwise {@code false}.
+	 */
 	public boolean isInSubnet(byte[] address)
 	{
 		// IPv4 and IPv6 address length mismatch.
@@ -108,11 +124,23 @@ public class Subnet
 		return true;
 	}
 	
+	/**
+	 * Retrieves the IP address associated with this {@code Subnet}.<br>
+	 * This method returns a copy of the internal byte array.
+	 * @return a {@code byte[]} containing the address.
+	 */
 	public byte[] getAddress()
 	{
 		return _address.clone();
 	}
 	
+	/**
+	 * Compares this {@code Subnet} to the specified object.<br>
+	 * It checks if the provided object falls within this subnet's range.<br>
+	 * This method returns {@code true} if the objects are equal or related.
+	 * @param obj The object to compare with this one.
+	 * @return {@code true} if the object is part of this subnet, {@code false} otherwise.
+	 */
 	@Override
 	public boolean equals(Object obj)
 	{
@@ -134,6 +162,12 @@ public class Subnet
 		return false;
 	}
 	
+	/**
+	 * Returns a string representation of the subnet.<br>
+	 * It displays the IP address followed by the prefix length.<br>
+	 * If the address is invalid, it returns {@code Invalid address}.
+	 * @return A string describing the subnet.
+	 */
 	@Override
 	public String toString()
 	{

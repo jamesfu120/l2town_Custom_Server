@@ -32,7 +32,7 @@ import org.l2jmobius.gameserver.config.custom.FactionSystemConfig;
 import org.l2jmobius.gameserver.config.custom.PremiumSystemConfig;
 import org.l2jmobius.gameserver.config.custom.StartingLocationConfig;
 import org.l2jmobius.gameserver.config.custom.StartingTitleConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.data.xml.InitialEquipmentData;
@@ -66,6 +66,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CharCreateOk;
 import org.l2jmobius.gameserver.network.serverpackets.CharSelectionInfo;
 
 /**
+ * Handles the request from a client to create a new character.<br>
+ * This packet processes the provided data to initialize a new {@code Player} in the world.
  * @author Mobius
  */
 public class CharacterCreate extends ClientPacket
@@ -164,48 +166,58 @@ public class CharacterCreate extends ClientPacket
 		/*
 		 * DrHouse: Since checks for duplicate names are done using SQL, lock must be held until data is written to DB as well.
 		 */
-		synchronized (CharInfoTable.getInstance())
+		synchronized (PlayerInfoTable.getInstance())
 		{
-			if ((CharInfoTable.getInstance().getAccountCharacterCount(client.getAccountName()) >= ServerConfig.MAX_CHARACTERS_NUMBER_PER_ACCOUNT) && (ServerConfig.MAX_CHARACTERS_NUMBER_PER_ACCOUNT != 0))
+			final String accountName = client.getAccountName();
+			if ((PlayerInfoTable.getInstance().getAccountCharacterCount(accountName) >= ServerConfig.MAX_CHARACTERS_NUMBER_PER_ACCOUNT) && (ServerConfig.MAX_CHARACTERS_NUMBER_PER_ACCOUNT != 0))
 			{
 				client.sendPacket(new CharCreateFail(CharCreateFail.REASON_TOO_MANY_CHARACTERS));
 				return;
 			}
-			else if (CharInfoTable.getInstance().doesCharNameExist(_name))
+			else if (PlayerInfoTable.getInstance().doesCharNameExist(_name))
 			{
 				client.sendPacket(new CharCreateFail(CharCreateFail.REASON_NAME_ALREADY_EXISTS));
 				return;
 			}
 			
 			// Balthus Knights.
-			if (BalthusKnightsConfig.BALTHUS_KNIGHTS_ENABLED && (!BalthusKnightsConfig.BALTHUS_KNIGHTS_PREMIUM || (PremiumSystemConfig.PREMIUM_SYSTEM_ENABLED && (PremiumManager.getInstance().getPremiumExpiration(client.getAccountName()) > 0))))
+			if (BalthusKnightsConfig.BALTHUS_KNIGHTS_ENABLED && (!BalthusKnightsConfig.BALTHUS_KNIGHTS_PREMIUM || (PremiumSystemConfig.PREMIUM_SYSTEM_ENABLED && (PremiumManager.getInstance().getPremiumExpiration(accountName) > 0))))
 			{
-				if (_playerClass == 190)
+				switch (_playerClass)
 				{
-					_playerClass = 188; // Eviscerator
-					balthusKnights = true;
-				}
-				else if (_playerClass == 191)
-				{
-					_playerClass = 189; // Sayha Seer
-					balthusKnights = true;
-				}
-				else if ((_playerClass > 138) && (_playerClass < 147))
-				{
-					final String properClass = PlayerClass.getPlayerClass(_playerClass).toString().split("_")[0];
-					for (PlayerClass playerClass : PlayerClass.values())
+					case 190:
 					{
-						if (playerClass.getRace() == null)
+						_playerClass = 188; // Eviscerator
+						balthusKnights = true;
+						break;
+					}
+					case 191:
+					{
+						_playerClass = 189; // Sayha Seer
+						balthusKnights = true;
+						break;
+					}
+					default:
+					{
+						if ((_playerClass > 138) && (_playerClass < 147))
 						{
-							continue;
+							final String properClass = PlayerClass.getPlayerClass(_playerClass).toString().split("_")[0];
+							for (PlayerClass playerClass : PlayerClass.values())
+							{
+								if (playerClass.getRace() == null)
+								{
+									continue;
+								}
+								
+								if ((playerClass.getRace().ordinal() == _race) && playerClass.toString().startsWith(properClass))
+								{
+									_playerClass = playerClass.getId();
+									balthusKnights = true;
+									break;
+								}
+							}
 						}
-						
-						if ((playerClass.getRace().ordinal() == _race) && playerClass.toString().startsWith(properClass))
-						{
-							_playerClass = playerClass.getId();
-							balthusKnights = true;
-							break;
-						}
+						break;
 					}
 				}
 			}
@@ -298,7 +310,7 @@ public class CharacterCreate extends ClientPacket
 				}
 			}
 			
-			newChar = Player.create(template, client.getAccountName(), _name, new PlayerAppearance(_face, _hairColor, _hairStyle, _isFemale));
+			newChar = Player.create(template, accountName, _name, new PlayerAppearance(_face, _hairColor, _hairStyle, _isFemale));
 		}
 		
 		if (balthusKnights)
@@ -322,11 +334,25 @@ public class CharacterCreate extends ClientPacket
 		LOGGER_ACCOUNTING.info("Created new character, " + newChar + ", " + client);
 	}
 	
+	/**
+	 * Checks if a given name follows the allowed format.<br>
+	 * It uses the pattern defined in {@code ServerConfig}.
+	 * @param text The name string to validate.
+	 * @return {@code true} if the name is valid, otherwise {@code false}.
+	 */
 	private static boolean isValidName(String text)
 	{
 		return ServerConfig.CHARNAME_TEMPLATE_PATTERN.matcher(text).matches();
 	}
 	
+	/**
+	 * Initializes a newly created character in the game world.<br>
+	 * Sets starting stats, items, skills, and location based on configuration.<br>
+	 * Handles special rewards for Balthus Knights if applicable.
+	 * @param client The {@code GameClient} associated with the new character.
+	 * @param newChar The {@code Player} object of the character being initialized.
+	 * @param balthusKnights A boolean indicating if the character is a Balthus Knight.
+	 */
 	private void initNewChar(GameClient client, Player newChar, boolean balthusKnights)
 	{
 		World.addObject(newChar);

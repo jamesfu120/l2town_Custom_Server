@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Willie's Special Bait (52)
+ */
 public class Q00052_WilliesSpecialBait extends Quest
 {
 	// Item
@@ -54,11 +57,11 @@ public class Q00052_WilliesSpecialBait extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31574-03.htm"))
+		if (event.equals("31574-03.htm") && st.isCreated() && (player.getLevel() >= 48))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31574-07.htm"))
+		else if (event.equals("31574-07.htm") && st.isCond(2) && hasQuestItems(player, TARLK_EYE))
 		{
 			htmltext = "31574-06.htm";
 			takeItems(player, TARLK_EYE, -1);
@@ -84,7 +87,7 @@ public class Q00052_WilliesSpecialBait extends Quest
 			}
 			case State.STARTED:
 			{
-				htmltext = (getQuestItemsCount(player, TARLK_EYE) == 100) ? "31574-04.htm" : "31574-05.htm";
+				htmltext = (getQuestItemsCount(player, TARLK_EYE) >= 100) ? "31574-04.htm" : "31574-05.htm";
 				break;
 			}
 			case State.COMPLETED:

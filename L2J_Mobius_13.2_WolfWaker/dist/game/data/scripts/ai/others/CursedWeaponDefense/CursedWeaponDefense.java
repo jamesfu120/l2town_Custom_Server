@@ -28,7 +28,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Logger;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
@@ -55,8 +54,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * CursedWeaponDefense AI
- * @version Prelude of War 2019
+ * This class handles the artificial intelligence for NPCs defending against cursed weapons.<br>
+ * It manages defensive behaviors and reactions when a {@code CursedWeapon} is detected in the vicinity.
  * @author Notorion
  */
 public class CursedWeaponDefense extends Script
@@ -175,6 +174,11 @@ public class CursedWeaponDefense extends Script
 	private static boolean _isAdminTestMode = false;
 	private static int _adminPhase = 0; // 0=Stop, 1=Normal, 2=Special
 	
+	/**
+	 * Initializes the {@code CursedWeaponDefense} script.<br>
+	 * Registers necessary event listeners and NPC IDs for defense mechanics.<br>
+	 * Starts the quest timer and schedules periodic monitoring tasks.
+	 */
 	public CursedWeaponDefense()
 	{
 		int[] npcIds =
@@ -192,14 +196,274 @@ public class CursedWeaponDefense extends Script
 		addKillId(ZARICHE_BOX, AKAMANAH_BOX, ZARICHE_PRIEST_HAND, ZARICHE_PRIEST_PRAYER, AKAMANAH_PRIEST_HAND, AKAMANAH_PRIEST_PRAYER);
 		addSpawnId(ZARICHE_PRIEST_HAND, ZARICHE_PRIEST_PRAYER, AKAMANAH_PRIEST_HAND, AKAMANAH_PRIEST_PRAYER, ZARICHE_BOX, AKAMANAH_BOX);
 		
-		startQuestTimer("INITIAL_SPAWN", 3000, null, null);
-		ThreadPool.scheduleAtFixedRate(this::monitorWeaponOwners, 1000, 1000);
+		startScriptTimer("INITIAL_SPAWN", 3000);
+		startScriptTimer("MONITOR_WEAPON_OWNERS", 1000, 1000);
 		
 		LOGGER.info(getClass().getSimpleName() + ": Script loaded successfully.");
 	}
 	
+	/**
+	 * Handles various game events for the Cursed Weapon Defense system.<br>
+	 * It processes admin commands, NPC behaviors, and quest-related logic.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} entity associated with the event.
+	 * @param player The {@code Player} entity associated with the event.
+	 * @return The result of the super class method or {@code null}.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		// GM Commands.
+		if (event.startsWith("admin_cmd_"))
+		{
+			// Only accepted if the player is GM.
+			if ((player == null) || !player.isGM())
+			{
+				return null;
+			}
+			
+			switch (event)
+			{
+				case "admin_cmd_test_toggle":
+				{
+					_isAdminTestMode = !_isAdminTestMode;
+					if (!_isAdminTestMode)
+					{
+						_adminPhase = 0;
+					}
+					
+					player.sendMessage("Cursed Defense Test Mode: " + (_isAdminTestMode ? "ON" : "OFF"));
+					break;
+				}
+				case "admin_cmd_phase_1":
+				{
+					if (!_isAdminTestMode)
+					{
+						player.sendMessage("Enable Test Mode first!");
+						return null;
+					}
+					
+					_adminPhase = 1; // Normal.
+					player.sendMessage("Phase set to: NORMAL (Coward Rules)");
+					break;
+				}
+				case "admin_cmd_phase_2":
+				{
+					if (!_isAdminTestMode)
+					{
+						player.sendMessage("Enable Test Mode first!");
+						return null;
+					}
+					
+					_adminPhase = 2; // Special.
+					player.sendMessage("Phase set to: SPECIAL (Priests Attack)");
+					break;
+				}
+				case "admin_cmd_stop":
+				{
+					_adminPhase = 0; // Stop.
+					player.sendMessage("Phase set to: STOPPED (Statues)");
+					break;
+				}
+				case "admin_cmd_reward":
+				{
+					int count = 0;
+					for (CursedWeapon cw : CursedWeaponsManager.getInstance().getCursedWeapons())
+					{
+						if (cw.isActive())
+						{
+							cw.endOfLife();
+							count++;
+						}
+					}
+					
+					if (count > 0)
+					{
+						player.sendMessage("Success: " + count + " Cursed Weapons have been finalized.");
+						player.sendMessage("Reward emails have been sent by the Core.");
+					}
+					else
+					{
+						player.sendMessage("No Cursed Weapon was active at the moment.");
+					}
+					break;
+				}
+			}
+			
+			return null;
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers for the Cursed Weapon Defense system.<br>
+	 * It processes the initial spawn, the priest attack loops, the respawn checks and the NPC speeches.
+	 * @param event The name of the timer to be processed.
+	 * @param npc The {@code Npc} entity associated with the timer.
+	 * @param player The {@code Player} entity associated with the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("INITIAL_SPAWN"))
+		{
+			// Executes the initial spawn to create the Priests.
+			spawnDefense();
+			return;
+		}
+		
+		if (event.equals("MONITOR_WEAPON_OWNERS"))
+		{
+			monitorWeaponOwners();
+			return;
+		}
+		
+		if (event.equals("ATTACK_LOOP") && (npc != null) && !npc.isDead())
+		{
+			final int npcId = npc.getId();
+			boolean isZariche = ((npcId == ZARICHE_PRIEST_HAND) || (npcId == ZARICHE_PRIEST_PRAYER));
+			
+			if (isZariche ? _isZaricheProtected : _isAkamanahProtected)
+			{
+				// Ensures the NPC is visually petrified.
+				if (!npc.isAffectedBySkill(SKILL_PETRIFICATION))
+				{
+					applySkill(npc, SKILL_PETRIFICATION);
+				}
+				
+				// Rescheduling and checking the Cursed Sword holder in peace zones.
+				startScriptTimer("ATTACK_LOOP", 3000, npc);
+				return;
+			}
+			
+			int skillToCast = 0;
+			if ((npcId == ZARICHE_PRIEST_HAND) || (npcId == AKAMANAH_PRIEST_HAND))
+			{
+				skillToCast = SKILL_HAND; // NPCs 24367, 24369.
+			}
+			else
+			{
+				skillToCast = SKILL_PRAYER; // NPCs 24366, 24368.
+			}
+			
+			Npc targetBox = isZariche ? _zaricheBoxInstance : _akamanahBoxInstance;
+			if ((targetBox != null) && !targetBox.isDead())
+			{
+				// Remove petrification if present.
+				if (npc.isAffectedBySkill(SKILL_PETRIFICATION))
+				{
+					removeSkill(npc, SKILL_PETRIFICATION);
+				}
+				
+				npc.setHeading(npc.calculateHeadingTo(targetBox));
+				npc.setTarget(targetBox);
+				npc.broadcastPacket(new MagicSkillUse(npc, targetBox, skillToCast, 1, 2500, 0));
+				
+				// Applying damage against Treasure Chest NPCs.
+				double newHp = targetBox.getCurrentHp() - DAMAGE_PRIEST_VS_BOX;
+				if (newHp <= 0)
+				{
+					targetBox.setCurrentHp(0);
+					targetBox.doDie(npc);
+				}
+				else
+				{
+					targetBox.setCurrentHp(newHp);
+				}
+			}
+			
+			startScriptTimer("ATTACK_LOOP", 3700, npc);
+		}
+		
+		else if (event.startsWith("RESPAWN_PRIEST_CHECK"))
+		{
+			boolean isZariche = event.contains("ZARICHE");
+			restoreMissingPriests(isZariche);
+			startScriptTimer(event, 30000);
+		}
+		// NPC speeches.
+		else if (event.equals("SPEECH_BOX") && (npc != null) && !npc.isDead())
+		{
+			final int npcId = npc.getId();
+			if (npcId == ZARICHE_BOX)
+			{
+				if (_isZaricheProtected)
+				{
+					return;
+				}
+			}
+			else
+			{
+				if (_isAkamanahProtected)
+				{
+					return;
+				}
+			}
+			
+			int stringId = (npcId == ZARICHE_BOX) ? MSG_BOX_ZARICHE : MSG_BOX_AKAMANAH;
+			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.getNpcStringId(stringId)));
+			
+			// Random timed speeches.
+			startScriptTimer("SPEECH_BOX", getRandom(45000, 90000), npc);
+		}
+		else if (event.equals("SPEECH_PRAYER") && (npc != null) && !npc.isDead())
+		{
+			boolean isZaricheSide = (npc.getId() == ZARICHE_PRIEST_PRAYER);
+			
+			if (isZaricheSide)
+			{
+				if (_isZaricheProtected)
+				{
+					return;
+				}
+			}
+			else
+			{
+				if (_isAkamanahProtected)
+				{
+					return;
+				}
+			}
+			
+			int stringId = isZaricheSide ? MSG_PRIEST_ZARICHE : MSG_PRIEST_AKAMANAH;
+			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.getNpcStringId(stringId)));
+			startScriptTimer("SPEECH_PRAYER", getRandom(25000, 32000), npc);
+		}
+		else if (event.equals("SPEECH_HAND") && (npc != null) && !npc.isDead())
+		{
+			boolean isZaricheSide = (npc.getId() == ZARICHE_PRIEST_HAND);
+			
+			if (isZaricheSide)
+			{
+				if (_isZaricheProtected)
+				{
+					return;
+				}
+			}
+			else
+			{
+				if (_isAkamanahProtected)
+				{
+					return;
+				}
+			}
+			
+			int stringId = isZaricheSide ? MSG_PRIEST_ZARICHE : MSG_PRIEST_AKAMANAH;
+			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.getNpcStringId(stringId)));
+			startScriptTimer("SPEECH_HAND", getRandom(25000, 65000), npc);
+		}
+	}
+	
 	// NOTE: Damage configuration (limits for players, pets, summons, and cursed weapon holders) is handled in the core file Creature.java.
 	// This method only validates conditions and applies restrictions based on NPC type.
+	/**
+	 * Handles damage logic when a creature receives an attack.<br>
+	 * This method validates if the attacker is allowed to deal damage to specific NPCs.<br>
+	 * It checks for conditions like invulnerability, pet status, and cursed weapon ownership.
+	 * @param event The {@code OnCreatureDamageReceived} event containing the attacker and target information.
+	 * @return A {@code DamageReturn} object if damage is modified or blocked, otherwise {@code null}.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DAMAGE_RECEIVED)
 	@RegisterType(ListenerRegisterType.NPC)
 	public DamageReturn onCreatureDamageReceived(OnCreatureDamageReceived event)
@@ -269,11 +533,22 @@ public class CursedWeaponDefense extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method stops the {@code Npc} from attacking back or casting spells.<br>
+	 * It specifically handles special cases for treasure chests.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
 		// Logic for Treasure Chests (Zariche/Akamanah).
-		if ((npc.getId() == ZARICHE_BOX) || (npc.getId() == AKAMANAH_BOX))
+		final int npcId = npc.getId();
+		if ((npcId == ZARICHE_BOX) || (npcId == AKAMANAH_BOX))
 		{
 			if (npc instanceof Attackable)
 			{
@@ -304,6 +579,11 @@ public class CursedWeaponDefense extends Script
 	}
 	
 	// Spawn and Config.
+	/**
+	 * Initializes the defense mechanics for both Zariche and Akamanah.<br>
+	 * This method checks if the required boxes exist and spawns them if they are {@code null}.<br>
+	 * It also ensures that all missing priests are restored for both areas.
+	 */
 	public void spawnDefense()
 	{
 		if (_zaricheBoxInstance == null)
@@ -321,6 +601,12 @@ public class CursedWeaponDefense extends Script
 		restoreMissingPriests(false);
 	}
 	
+	/**
+	 * Handles the respawning logic for the defense boxes.<br>
+	 * It checks if a box is already alive before spawning a new one.<br>
+	 * The method handles different configurations based on whether it is a Zariche box.
+	 * @param isZariche A boolean indicating if the target is a Zariche box.
+	 */
 	private void respawnBox(boolean isZariche)
 	{
 		if (isZariche)
@@ -349,6 +635,12 @@ public class CursedWeaponDefense extends Script
 		}
 	}
 	
+	/**
+	 * This method restores missing priests to their designated locations.<br>
+	 * It removes dead NPCs from the current priest list.<br>
+	 * It then spawns new groups for both the hand and prayer positions.
+	 * @param isZariche Determines if the logic should apply to Zariche or Akamanah.
+	 */
 	private void restoreMissingPriests(boolean isZariche)
 	{
 		List<Npc> currentPriests = isZariche ? _zarichePriests : _akamanahPriests;
@@ -365,6 +657,16 @@ public class CursedWeaponDefense extends Script
 		spawnGroup(currentPriests, locsPrayer, idPrayer, isZariche, "PRAYER");
 	}
 	
+	/**
+	 * Spawns a group of priests at specific locations.<br>
+	 * Checks if the location is currently occupied before spawning.<br>
+	 * Ensures that NPCs are spawned only after their respawn timers have expired.
+	 * @param priestList The list of {@code Npc} objects to manage.
+	 * @param locs An array of {@code Location} where priests can spawn.
+	 * @param npcId The unique identifier for the NPC type to spawn.
+	 * @param isZariche A boolean flag indicating if the content is Zariche.
+	 * @param typeKey A string key used to identify the specific spot ID.
+	 */
 	private void spawnGroup(List<Npc> priestList, Location[] locs, int npcId, boolean isZariche, String typeKey)
 	{
 		Location targetToLook = isZariche ? LOC_ZARICHE_BOX : LOC_AKAMANAH_BOX;
@@ -410,6 +712,12 @@ public class CursedWeaponDefense extends Script
 		}
 	}
 	
+	/**
+	 * Sets up the initial properties for a box {@code Npc}.<br>
+	 * This method disables movement and makes the entity invincible.<br>
+	 * It also applies a petrification skill and sets the visual state.
+	 * @param box The {@code Npc} object to configure.
+	 */
 	private void configureBox(Npc box)
 	{
 		if (box == null)
@@ -432,6 +740,12 @@ public class CursedWeaponDefense extends Script
 		box.broadcastInfo();
 	}
 	
+	/**
+	 * Configures the behavior and status of a specific {@code Npc} priest.<br>
+	 * This method handles immobilization and skill application based on the protection state.
+	 * @param priest The {@code Npc} object to configure.
+	 * @param protectedMode A boolean indicating if the priest should be in protected mode.
+	 */
 	private void configurePriest(Npc priest, boolean protectedMode)
 	{
 		if (priest == null)
@@ -440,7 +754,7 @@ public class CursedWeaponDefense extends Script
 		}
 		
 		priest.setImmobilized(true);
-		cancelQuestTimer("ATTACK_LOOP", priest, null);
+		cancelScriptTimer("ATTACK_LOOP", priest);
 		
 		if (protectedMode)
 		{
@@ -451,269 +765,74 @@ public class CursedWeaponDefense extends Script
 		{
 			priest.setInvul(false);
 			removeSkill(priest, SKILL_PETRIFICATION);
-			startQuestTimer("ATTACK_LOOP", 1000, priest, null);
+			startScriptTimer("ATTACK_LOOP", 1000, priest);
 		}
 		
 		priest.broadcastInfo();
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		// GM Commands.
-		if (event.startsWith("admin_cmd_"))
-		{
-			// Only accepted if the player is GM.
-			if ((player == null) || !player.isGM())
-			{
-				return null;
-			}
-			
-			if (event.equals("admin_cmd_test_toggle"))
-			{
-				_isAdminTestMode = !_isAdminTestMode;
-				if (!_isAdminTestMode)
-				{
-					_adminPhase = 0;
-				}
-				
-				player.sendMessage("Cursed Defense Test Mode: " + (_isAdminTestMode ? "ON" : "OFF"));
-			}
-			else if (event.equals("admin_cmd_phase_1"))
-			{
-				if (!_isAdminTestMode)
-				{
-					player.sendMessage("Enable Test Mode first!");
-					return null;
-				}
-				
-				_adminPhase = 1; // Normal.
-				player.sendMessage("Phase set to: NORMAL (Coward Rules)");
-			}
-			else if (event.equals("admin_cmd_phase_2"))
-			{
-				if (!_isAdminTestMode)
-				{
-					player.sendMessage("Enable Test Mode first!");
-					return null;
-				}
-				
-				_adminPhase = 2; // Special.
-				player.sendMessage("Phase set to: SPECIAL (Priests Attack)");
-			}
-			else if (event.equals("admin_cmd_stop"))
-			{
-				_adminPhase = 0; // Stop.
-				player.sendMessage("Phase set to: STOPPED (Statues)");
-			}
-			else if (event.equals("admin_cmd_reward"))
-			{
-				int count = 0;
-				for (CursedWeapon cw : CursedWeaponsManager.getInstance().getCursedWeapons())
-				{
-					if (cw.isActive())
-					{
-						cw.endOfLife();
-						count++;
-					}
-				}
-				
-				if (count > 0)
-				{
-					player.sendMessage("Success: " + count + " Cursed Weapons have been finalized.");
-					player.sendMessage("Reward emails have been sent by the Core.");
-				}
-				else
-				{
-					player.sendMessage("No Cursed Weapon was active at the moment.");
-				}
-			}
-			
-			return null;
-		}
-		
-		if (event.equals("INITIAL_SPAWN"))
-		{
-			// Executes the initial spawn to create the Priests.
-			spawnDefense();
-			return null;
-		}
-		
-		if (event.equals("ATTACK_LOOP") && (npc != null) && !npc.isDead())
-		{
-			boolean isZariche = ((npc.getId() == ZARICHE_PRIEST_HAND) || (npc.getId() == ZARICHE_PRIEST_PRAYER));
-			
-			if (isZariche ? _isZaricheProtected : _isAkamanahProtected)
-			{
-				// Ensures the NPC is visually petrified.
-				if (!npc.isAffectedBySkill(SKILL_PETRIFICATION))
-				{
-					applySkill(npc, SKILL_PETRIFICATION);
-				}
-				
-				// Rescheduling and checking the Cursed Sword holder in peace zones.
-				startQuestTimer("ATTACK_LOOP", 3000, npc, null);
-				return null;
-			}
-			
-			int skillToCast = 0;
-			if ((npc.getId() == ZARICHE_PRIEST_HAND) || (npc.getId() == AKAMANAH_PRIEST_HAND))
-			{
-				skillToCast = SKILL_HAND; // NPCs 24367, 24369.
-			}
-			else
-			{
-				skillToCast = SKILL_PRAYER; // NPCs 24366, 24368.
-			}
-			
-			Npc targetBox = isZariche ? _zaricheBoxInstance : _akamanahBoxInstance;
-			if ((targetBox != null) && !targetBox.isDead())
-			{
-				// Remove petrification if present.
-				if (npc.isAffectedBySkill(SKILL_PETRIFICATION))
-				{
-					removeSkill(npc, SKILL_PETRIFICATION);
-				}
-				
-				npc.setHeading(npc.calculateHeadingTo(targetBox));
-				npc.setTarget(targetBox);
-				npc.broadcastPacket(new MagicSkillUse(npc, targetBox, skillToCast, 1, 2500, 0));
-				
-				// Applying damage against Treasure Chest NPCs.
-				double newHp = targetBox.getCurrentHp() - DAMAGE_PRIEST_VS_BOX;
-				if (newHp <= 0)
-				{
-					targetBox.setCurrentHp(0);
-					targetBox.doDie(npc);
-				}
-				else
-				{
-					targetBox.setCurrentHp(newHp);
-				}
-			}
-			
-			startQuestTimer("ATTACK_LOOP", 3700, npc, null);
-		}
-		
-		else if (event.startsWith("RESPAWN_PRIEST_CHECK"))
-		{
-			boolean isZariche = event.contains("ZARICHE");
-			restoreMissingPriests(isZariche);
-			startQuestTimer(event, 30000, null, null);
-		}
-		// NPC speeches.
-		else if (event.equals("SPEECH_BOX") && (npc != null) && !npc.isDead())
-		{
-			if (npc.getId() == ZARICHE_BOX)
-			{
-				if (_isZaricheProtected)
-				{
-					return null;
-				}
-			}
-			else
-			{
-				if (_isAkamanahProtected)
-				{
-					return null;
-				}
-			}
-			
-			int stringId = (npc.getId() == ZARICHE_BOX) ? MSG_BOX_ZARICHE : MSG_BOX_AKAMANAH;
-			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.getNpcStringId(stringId)));
-			
-			// Random timed speeches.
-			startQuestTimer("SPEECH_BOX", getRandom(45000, 90000), npc, null);
-		}
-		else if (event.equals("SPEECH_PRAYER") && (npc != null) && !npc.isDead())
-		{
-			boolean isZaricheSide = (npc.getId() == ZARICHE_PRIEST_PRAYER);
-			
-			if (isZaricheSide)
-			{
-				if (_isZaricheProtected)
-				{
-					return null;
-				}
-			}
-			else
-			{
-				if (_isAkamanahProtected)
-				{
-					return null;
-				}
-			}
-			
-			int stringId = isZaricheSide ? MSG_PRIEST_ZARICHE : MSG_PRIEST_AKAMANAH;
-			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.getNpcStringId(stringId)));
-			startQuestTimer("SPEECH_PRAYER", getRandom(25000, 32000), npc, null);
-		}
-		else if (event.equals("SPEECH_HAND") && (npc != null) && !npc.isDead())
-		{
-			boolean isZaricheSide = (npc.getId() == ZARICHE_PRIEST_HAND);
-			
-			if (isZaricheSide)
-			{
-				if (_isZaricheProtected)
-				{
-					return null;
-				}
-			}
-			else
-			{
-				if (_isAkamanahProtected)
-				{
-					return null;
-				}
-			}
-			
-			int stringId = isZaricheSide ? MSG_PRIEST_ZARICHE : MSG_PRIEST_AKAMANAH;
-			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.getNpcStringId(stringId)));
-			startQuestTimer("SPEECH_HAND", getRandom(25000, 65000), npc, null);
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It registers the location of specific boxes in the {@code CursedWeaponsManager}.<br>
+	 * The logic checks if the {@code npc} ID matches known box IDs.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (npc.getId() == ZARICHE_BOX)
+		final int npcId = npc.getId();
+		if (npcId == ZARICHE_BOX)
 		{
 			CursedWeaponsManager.getInstance().addBoxLocation(CursedWeaponsManager.ZARICHE_BOX_NPC_ID, npc.getLocation());
 		}
-		else if (npc.getId() == AKAMANAH_BOX)
+		else if (npcId == AKAMANAH_BOX)
 		{
 			CursedWeaponsManager.getInstance().addBoxLocation(CursedWeaponsManager.AKAMANAH_BOX_NPC_ID, npc.getLocation());
 		}
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed.<br>
+	 * It manages priest removals and quest timers for specific NPCs.<br>
+	 * It also handles consequences for the owner of a cursed weapon if their box is destroyed.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the NPC.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if ((npc.getId() == ZARICHE_PRIEST_HAND) || (npc.getId() == ZARICHE_PRIEST_PRAYER))
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
-			_zarichePriests.remove(npc);
-			
-			// Individual kill registration.
-			boolean isHand = (npc.getId() == ZARICHE_PRIEST_HAND);
-			registerIndividualDeath(npc, isHand ? LOC_ZARICHE_HAND : LOC_ZARICHE_PRAYER, true, isHand ? "HAND" : "PRAYER");
-			startQuestTimer("RESPAWN_PRIEST_CHECK_ZARICHE", 10000, null, null);
-		}
-		else if ((npc.getId() == AKAMANAH_PRIEST_HAND) || (npc.getId() == AKAMANAH_PRIEST_PRAYER))
-		{
-			_akamanahPriests.remove(npc);
-			
-			// Individual kill registration.
-			boolean isHand = (npc.getId() == AKAMANAH_PRIEST_HAND);
-			registerIndividualDeath(npc, isHand ? LOC_AKAMANAH_HAND : LOC_AKAMANAH_PRAYER, false, isHand ? "HAND" : "PRAYER");
-			
-			startQuestTimer("RESPAWN_PRIEST_CHECK_AKAMANAH", 10000, null, null);
+			case ZARICHE_PRIEST_HAND:
+			case ZARICHE_PRIEST_PRAYER:
+			{
+				_zarichePriests.remove(npc);
+				
+				// Individual kill registration.
+				boolean isHand = (npcId == ZARICHE_PRIEST_HAND);
+				registerIndividualDeath(npc, isHand ? LOC_ZARICHE_HAND : LOC_ZARICHE_PRAYER, true, isHand ? "HAND" : "PRAYER");
+				startScriptTimer("RESPAWN_PRIEST_CHECK_ZARICHE", 10000);
+				break;
+			}
+			case AKAMANAH_PRIEST_HAND:
+			case AKAMANAH_PRIEST_PRAYER:
+			{
+				_akamanahPriests.remove(npc);
+				
+				// Individual kill registration.
+				boolean isHand = (npcId == AKAMANAH_PRIEST_HAND);
+				registerIndividualDeath(npc, isHand ? LOC_AKAMANAH_HAND : LOC_AKAMANAH_PRAYER, false, isHand ? "HAND" : "PRAYER");
+				
+				startScriptTimer("RESPAWN_PRIEST_CHECK_AKAMANAH", 10000);
+				break;
+			}
 		}
 		
-		if ((npc.getId() == ZARICHE_BOX) || (npc.getId() == AKAMANAH_BOX))
+		if ((npcId == ZARICHE_BOX) || (npcId == AKAMANAH_BOX))
 		{
-			boolean isZariche = (npc.getId() == ZARICHE_BOX);
+			boolean isZariche = (npcId == ZARICHE_BOX);
 			
 			try
 			{
@@ -727,9 +846,10 @@ public class CursedWeaponDefense extends Script
 						long expBefore = owner.getExp();
 						weapon.forceClearWithoutDrop();
 						owner.doDie(npc);
-						if (owner.getExp() < expBefore)
+						final long currentExp = owner.getExp();
+						if (currentExp < expBefore)
 						{
-							owner.addExpAndSp(expBefore - owner.getExp(), 0);
+							owner.addExpAndSp(expBefore - currentExp, 0);
 						}
 					}
 				}
@@ -754,12 +874,20 @@ public class CursedWeaponDefense extends Script
 			
 			// Removes from the map.
 			CursedWeaponsManager.getInstance().removeBoxLocation(isZariche ? CursedWeaponsManager.ZARICHE_BOX_NPC_ID : CursedWeaponsManager.AKAMANAH_BOX_NPC_ID, npc.getLocation());
-			
 		}
 		
 		super.onKill(npc, killer, isSummon);
 	}
 	
+	/**
+	 * Registers a respawn timer for an NPC after it dies.<br>
+	 * It checks the distance between the {@code deadNpc} and the provided locations.<br>
+	 * If the NPC is close enough, it sets a new respawn time in the internal map.
+	 * @param deadNpc The {@code Npc} that has died.
+	 * @param locs An array of {@code Location} objects to check for proximity.
+	 * @param isZariche A boolean flag indicating if the event occurs in Zariche.
+	 * @param typeKey A string used to identify the specific type of NPC spot.
+	 */
 	private void registerIndividualDeath(Npc deadNpc, Location[] locs, boolean isZariche, String typeKey)
 	{
 		for (int i = 0; i < locs.length; i++)
@@ -775,6 +903,11 @@ public class CursedWeaponDefense extends Script
 		}
 	}
 	
+	/**
+	 * Periodically updates the status of cursed weapons and manages event logic.<br>
+	 * It checks for inactive owners, handles admin test modes, and manages event phases.<br>
+	 * This method also handles NPC respawns and reward distribution based on the server time.
+	 */
 	private void monitorWeaponOwners()
 	{
 		try
@@ -1098,6 +1231,12 @@ public class CursedWeaponDefense extends Script
 		}
 	}
 	
+	/**
+	 * Updates the status of the defense area based on the weapon type.<br>
+	 * It checks if the required box instance exists and spawns it if missing.<br>
+	 * This method also restores any missing priests or defense elements.
+	 * @param isZariche A boolean indicating if the current weapon is Zariche.
+	 */
 	private void maintainStatueMode(boolean isZariche)
 	{
 		if (isZariche)
@@ -1120,6 +1259,14 @@ public class CursedWeaponDefense extends Script
 	}
 	
 	// Helpers.
+	/**
+	 * Validates the current status of a cursed weapon and its owner.<br>
+	 * This method checks if the owner is in a safe zone to determine defense behavior.<br>
+	 * It manages timers for specific weapons like Zariche or Akamanah.<br>
+	 * It can trigger {@code liftDefense} or {@code restoreDefense} based on these rules.
+	 * @param weaponId The unique identifier of the cursed weapon.
+	 * @param isZariche A boolean flag indicating if the weapon is a Zariche type.
+	 */
 	private void checkRules(int weaponId, boolean isZariche)
 	{
 		int playerId = 0;
@@ -1183,6 +1330,12 @@ public class CursedWeaponDefense extends Script
 		}
 	}
 	
+	/**
+	 * Disables the protection status for either Zariche or Akamanah.<br>
+	 * Removes invulnerability and petrification effects from the treasure chest and priests.<br>
+	 * Resets visual states and starts new quest timers for speeches and attack loops.
+	 * @param isZariche Determines whether to apply these changes to Zariche (true) or Akamanah (false).
+	 */
 	private void liftDefense(boolean isZariche)
 	{
 		if (isZariche)
@@ -1200,9 +1353,9 @@ public class CursedWeaponDefense extends Script
 			removeSkill(box, SKILL_PETRIFICATION); // Removes visual petrification.
 			box.setInvul(false); // Removes invulnerability.
 			box.setDisplayEffect(VISUAL_STATE_ACTIVE); // Sets visual state to active.
-			if (getQuestTimer("SPEECH_BOX", box, null) == null)
+			if (!hasScriptTimer("SPEECH_BOX", box))
 			{
-				startQuestTimer("SPEECH_BOX", getRandom(45000, 90000), box, null); // Starts random Treasure Chest speeches.
+				startScriptTimer("SPEECH_BOX", getRandom(45000, 90000), box); // Starts random Treasure Chest speeches.
 			}
 		}
 		
@@ -1214,29 +1367,36 @@ public class CursedWeaponDefense extends Script
 				removeSkill(priest, SKILL_PETRIFICATION); // Removes visual petrification from Priest.
 				priest.setInvul(false); // Removes invulnerability.
 				
-				if (getQuestTimer("ATTACK_LOOP", priest, null) == null)
+				if (!hasScriptTimer("ATTACK_LOOP", priest))
 				{
-					startQuestTimer("ATTACK_LOOP", 1000, priest, null); // Starts Priest attack loop.
+					startScriptTimer("ATTACK_LOOP", 1000, priest); // Starts Priest attack loop.
 				}
 				
-				if ((priest.getId() == ZARICHE_PRIEST_PRAYER) || (priest.getId() == AKAMANAH_PRIEST_PRAYER))
+				final int priestId = priest.getId();
+				if ((priestId == ZARICHE_PRIEST_PRAYER) || (priestId == AKAMANAH_PRIEST_PRAYER))
 				{
-					if (getQuestTimer("SPEECH_PRAYER", priest, null) == null)
+					if (!hasScriptTimer("SPEECH_PRAYER", priest))
 					{
-						startQuestTimer("SPEECH_PRAYER", getRandom(25000, 32000), priest, null); // Starts PRAYER Priest speeches.
+						startScriptTimer("SPEECH_PRAYER", getRandom(25000, 32000), priest); // Starts PRAYER Priest speeches.
 					}
 				}
 				else
 				{
-					if (getQuestTimer("SPEECH_HAND", priest, null) == null)
+					if (!hasScriptTimer("SPEECH_HAND", priest))
 					{
-						startQuestTimer("SPEECH_HAND", getRandom(25000, 65000), priest, null); // Starts HAND Priest speeches.
+						startScriptTimer("SPEECH_HAND", getRandom(25000, 65000), priest); // Starts HAND Priest speeches.
 					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Restores the defense state for either Zariche or Akamanah.<br>
+	 * This method sets protection flags and makes specific NPCs invulnerable.<br>
+	 * It also applies visual effects and cancels active quest timers.
+	 * @param isZariche Determines whether to restore Zariche or Akamanah defenses.
+	 */
 	private void restoreDefense(boolean isZariche)
 	{
 		if (isZariche)
@@ -1254,7 +1414,7 @@ public class CursedWeaponDefense extends Script
 			box.setInvul(true); // Makes the Treasure Chest invulnerable.
 			applySkill(box, SKILL_PETRIFICATION); // Applies petrification visual effect.
 			box.setDisplayEffect(VISUAL_STATE_PASSIVE); // Sets visual state to passive.
-			cancelQuestTimer("SPEECH_BOX", box, null); // Cancels random Treasure Chest speeches.
+			cancelScriptTimer("SPEECH_BOX", box); // Cancels random Treasure Chest speeches.
 		}
 		
 		final List<Npc> priests = isZariche ? _zarichePriests : _akamanahPriests; // Selects the corresponding Priests list.
@@ -1266,13 +1426,18 @@ public class CursedWeaponDefense extends Script
 				applySkill(priest, SKILL_PETRIFICATION); // Applies petrification visual effect.
 				
 				// CANCELS PRIESTS' SPEECHES AND ATTACKS.
-				cancelQuestTimer("ATTACK_LOOP", priest, null); // Stops attacking.
-				cancelQuestTimer("SPEECH_PRAYER", priest, null); // Stops PRAYER speeches.
-				cancelQuestTimer("SPEECH_HAND", priest, null); // Stops HAND speeches.
+				cancelScriptTimer("ATTACK_LOOP", priest); // Stops attacking.
+				cancelScriptTimer("SPEECH_PRAYER", priest); // Stops PRAYER speeches.
+				cancelScriptTimer("SPEECH_HAND", priest); // Stops HAND speeches.
 			}
 		}
 	}
 	
+	/**
+	 * Clears the current owner cache.<br>
+	 * Checks for owners of specific cursed weapons.<br>
+	 * Adds valid player IDs to the {@code _cachedOwners} collection.
+	 */
 	private void updateOwnerCache()
 	{
 		_cachedOwners.clear();
@@ -1289,6 +1454,13 @@ public class CursedWeaponDefense extends Script
 		}
 	}
 	
+	/**
+	 * Applies a specific skill effect to an {@code Npc}.<br>
+	 * This method checks if the {@code Npc} is already affected by the skill.<br>
+	 * It retrieves the skill from {@code SkillData} and applies it if found.
+	 * @param npc The {@code Npc} entity to receive the skill effect.
+	 * @param skillId The unique identifier of the skill to apply.
+	 */
 	private void applySkill(Npc npc, int skillId)
 	{
 		if (npc == null)
@@ -1308,6 +1480,12 @@ public class CursedWeaponDefense extends Script
 		}
 	}
 	
+	/**
+	 * Removes a specific skill effect from an {@code Npc}.<br>
+	 * This method checks if the skill exists before stopping it.
+	 * @param npc The {@code Npc} instance to modify.
+	 * @param skillId The unique identifier of the skill to remove.
+	 */
 	private void removeSkill(Npc npc, int skillId)
 	{
 		if (npc == null)
@@ -1322,6 +1500,11 @@ public class CursedWeaponDefense extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the main entry point for the application.<br>
+	 * It initializes a new instance of {@code CursedWeaponDefense}.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new CursedWeaponDefense();

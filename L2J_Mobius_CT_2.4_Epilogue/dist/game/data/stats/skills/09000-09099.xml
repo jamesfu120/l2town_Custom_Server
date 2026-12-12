@@ -1,70 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="9000" levels="1" name="PC room private weapon strengthening order sheet - D grade">
+	<skill id="9000" toLevel="1" name="PC room private weapon strengthening order sheet - D grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9001" levels="1" name="PC room private armor strengthening order sheet - C grade">
+	<skill id="9001" toLevel="1" name="PC room private armor strengthening order sheet - C grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9002" levels="1" name="PC room private armor strengthening order sheet - B grade">
+	<skill id="9002" toLevel="1" name="PC room private armor strengthening order sheet - B grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9003" levels="1" name="PC room private weapon strengthening order sheet - A grade">
+	<skill id="9003" toLevel="1" name="PC room private weapon strengthening order sheet - A grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9004" levels="1" name="PC room private armor strengthening order sheet - S grade">
+	<skill id="9004" toLevel="1" name="PC room private armor strengthening order sheet - S grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9005" levels="1" name="PC room private blessed weapon strengthening order sheet - D grade">
+	<skill id="9005" toLevel="1" name="PC room private blessed weapon strengthening order sheet - D grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9006" levels="1" name="PC room private blessed weapon strengthening order sheet - C grade">
+	<skill id="9006" toLevel="1" name="PC room private blessed weapon strengthening order sheet - C grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9007" levels="1" name="PC room private blessed weapon strengthening order sheet - B grade">
+	<skill id="9007" toLevel="1" name="PC room private blessed weapon strengthening order sheet - B grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9008" levels="1" name="PC room private blessed weapon strengthening order sheet - A grade">
+	<skill id="9008" toLevel="1" name="PC room private blessed weapon strengthening order sheet - A grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9009" levels="1" name="PC room private blessed weapon strengthening order sheet - S grade">
+	<skill id="9009" toLevel="1" name="PC room private blessed weapon strengthening order sheet - S grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9010" levels="1" name="Cool air cannon">
+	<skill id="9010" toLevel="1" name="Cool air cannon">
 		<!-- Fires the cool air cannon It can only be used during humid weather. -->
 		<icon>icon.skill1184</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>200</castRange>
 		<coolTime>700</coolTime>
 		<effectPoint>-10000</effectPoint>
@@ -76,14 +76,11 @@
 		<magicLevel>85</magicLevel>
 		<power>1</power>
 		<reuseDelay>1000</reuseDelay>
-		<conditions msgId="109">
-			<target npcId="13270" />
-		</conditions>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="9011" levels="1" name="Might">
+	<skill id="9011" toLevel="1" name="Might">
 		<!-- Increases P. Atk. by 15% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -95,12 +92,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9012" levels="1" name="Shield">
+	<skill id="9012" toLevel="1" name="Shield">
 		<!-- Increases P. Def. by 15% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -112,12 +111,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.15</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9013" levels="1" name="Wind Walk">
+	<skill id="9013" toLevel="1" name="Wind Walk">
 		<!-- Increases moving speed by 15% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -129,12 +130,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9014" levels="1" name="Focus">
+	<skill id="9014" toLevel="1" name="Focus">
 		<!-- Increases critical attack likelihood by 30% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -146,12 +149,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9015" levels="1" name="Death Whisper">
+	<skill id="9015" toLevel="1" name="Death Whisper">
 		<!-- Increases critical attack influence by 35% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -163,12 +168,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9016" levels="1" name="Guidance">
+	<skill id="9016" toLevel="1" name="Guidance">
 		<!-- Increases accuracy by 4 for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -180,12 +187,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">4</add>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9017" levels="1" name="Blessed Shield">
+	<skill id="9017" toLevel="1" name="Blessed Shield">
 		<!-- Increases shield defense likelihood by 30% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -197,12 +206,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.3</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9018" levels="1" name="Blessed Body">
+	<skill id="9018" toLevel="1" name="Blessed Body">
 		<!-- Increases maximum HP by 35% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -214,12 +225,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.35</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9019" levels="1" name="Haste">
+	<skill id="9019" toLevel="1" name="Haste">
 		<!-- Increases Atk. Spd. by 33% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -231,12 +244,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9020" levels="1" name="Vampiric Rage">
+	<skill id="9020" toLevel="1" name="Vampiric Rage">
 		<!-- Restores 9% of general physical damage inflicted by enemies as HP for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -248,12 +263,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="absorbDam">9</add>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9021" levels="1" name="Berserker Spirit">
+	<skill id="9021" toLevel="1" name="Berserker Spirit">
 		<!-- Decreases P. Def. by 8%, M. Def. by 16%, and evasion by 4, and increases P. Atk. by 8%, M. Atk. by 16%, Atk. Spd. by 8%, Casting Spd. by 8%, and moving speed by 8 for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -265,19 +282,49 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.08</mul>
-				<mul stat="pAtkSpd">1.08</mul>
-				<mul stat="mAtk">1.16</mul>
-				<mul stat="mAtkSpd">1.08</mul>
-				<add stat="runSpd">8</add>
-				<mul stat="pDef">0.92</mul>
-				<mul stat="mDef">0.84</mul>
-				<sub stat="rEvas">4</sub>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>8</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>-8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>-16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>-4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9022" levels="1" name="Magic Barrier">
+	<skill id="9022" toLevel="1" name="Magic Barrier">
 		<!-- Increases magic resistance by 30% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -289,12 +336,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mDef">1.3</mul>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9023" levels="1" name="Blessed Soul">
+	<skill id="9023" toLevel="1" name="Blessed Soul">
 		<!-- Increases maximum MP by 35% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -306,12 +355,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.35</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9024" levels="1" name="Empower">
+	<skill id="9024" toLevel="1" name="Empower">
 		<!-- Increases M. Atk. by 75% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -323,12 +374,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9025" levels="1" name="Acumen">
+	<skill id="9025" toLevel="1" name="Acumen">
 		<!-- Increases Casting Spd. by 30% for 60 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -340,12 +393,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.3</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9026" levels="1" name="Clarity">
+	<skill id="9026" toLevel="1" name="Clarity">
 		<!-- For 60 minutes, decreases physical skill MP consumption by 20%, magic skill's MP consumption by 10%, and song/dance skill's MP consumption by 20%. Consumes 3 Runestones. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -357,14 +412,24 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="physicalMpConsumeRate">0.8</mul>
-				<mul stat="magicalMpConsumeRate">0.9</mul>
-				<mul stat="danceMpConsumeRate">0.8</mul>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9027" levels="1" name="PC cafe personal instant lottery">
+	<skill id="9027" toLevel="1" name="PC cafe personal instant lottery">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -372,12 +437,6 @@
 		<itemConsumeId>15358</itemConsumeId> <!-- For PC Cafe exclusive Instant Lottery - 30 day limited period -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -400,7 +459,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9028" levels="1" name="Cool air cannon of fortune">
+	<skill id="9028" toLevel="1" name="Cool air cannon of fortune">
 		<!-- Fires the cool air cannon of fortune. It can only be used during humid weather. -->
 		<icon>icon.skill1184</icon>
 		<operateType>A1</operateType>
@@ -413,7 +472,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9029" levels="1" name="Watermelon Seed">
+	<skill id="9029" toLevel="1" name="Watermelon Seed">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -430,7 +489,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9030" levels="1" name="Honey Watermelon Seed">
+	<skill id="9030" toLevel="1" name="Honey Watermelon Seed">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -447,7 +506,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9031" levels="1" name="Copied Watermelon Seed">
+	<skill id="9031" toLevel="1" name="Copied Watermelon Seed">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -464,7 +523,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9032" levels="1" name="Copied Honey Watermelon Seed">
+	<skill id="9032" toLevel="1" name="Copied Honey Watermelon Seed">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -481,7 +540,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9033" levels="1" name="Herdsman's Love Scroll">
+	<skill id="9033" toLevel="1" name="Herdsman's Love Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -489,7 +548,7 @@
 		<itemConsumeId>15381</itemConsumeId> <!-- Event - Herdsman's Love Scroll - Event -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9034" levels="1" name="Vitality Belt Enchant Scroll">
+	<skill id="9034" toLevel="1" name="Vitality Belt Enchant Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -497,7 +556,7 @@
 		<itemConsumeId>15382</itemConsumeId> <!-- Event - Vitality Belt Enchant Scroll - Event -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9035" levels="1" name="Steamed Rice Cake">
+	<skill id="9035" toLevel="1" name="Steamed Rice Cake">
 		<!-- Energy is maintained for 10 minutes. Delicious steamed rice cake effect. -->
 		<icon>icon.etc.event_steamed_rice_cake_i00</icon>
 		<operateType>A2</operateType>
@@ -513,19 +572,13 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 	</skill>
-	<skill id="9036" levels="1" name="Special July 7th Parcel">
+	<skill id="9036" toLevel="1" name="Special July 7th Parcel">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>15372</itemConsumeId> <!-- Special July 7th Parcel -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -549,19 +602,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9037" levels="1" name="Special July 7th Parcel (Event)">
+	<skill id="9037" toLevel="1" name="Special July 7th Parcel (Event)">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>15376</itemConsumeId> <!-- Special July 7th Parcel (Event) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -585,7 +632,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9038" levels="1" name="Steamed Rice Cake">
+	<skill id="9038" toLevel="1" name="Steamed Rice Cake">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -595,11 +642,11 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9039" levels="1" name="Steamed Rice Cake">
+	<skill id="9039" toLevel="1" name="Steamed Rice Cake">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -609,11 +656,11 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9040" levels="1" name="PC Cafe Points">
+	<skill id="9040" toLevel="1" name="PC Cafe Points">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -622,7 +669,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>604800000</reuseDelay>
 	</skill>
-	<skill id="9041" levels="1" name="Sixth Anniversary Cake">
+	<skill id="9041" toLevel="1" name="Sixth Anniversary Cake">
 		<!-- Sixth Anniversary celebratory cake. Energy is recovered for 1 hour when acquiring Exp. -->
 		<icon>icon.event_six_party_cake_i00</icon>
 		<operateType>A2</operateType>
@@ -638,18 +685,12 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 	</skill>
-	<skill id="9042" levels="1" name="6th Anniversary Cube">
+	<skill id="9042" toLevel="1" name="6th Anniversary Cube">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1026,18 +1067,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9043" levels="1" name="6th Anniversary Cube">
+	<skill id="9043" toLevel="1" name="6th Anniversary Cube">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1414,18 +1449,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9044" levels="1" name="6th Anniversary Cube">
+	<skill id="9044" toLevel="1" name="6th Anniversary Cube">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1802,18 +1831,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9045" levels="1" name="6th Anniversary Cube">
+	<skill id="9045" toLevel="1" name="6th Anniversary Cube">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -2190,18 +2213,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9046" levels="1" name="6th Anniversary Cube">
+	<skill id="9046" toLevel="1" name="6th Anniversary Cube">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -2578,18 +2595,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9047" levels="1" name="6th Anniversary Cube">
+	<skill id="9047" toLevel="1" name="6th Anniversary Cube">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -2966,18 +2977,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9048" levels="1" name="6th Anniversary Cube">
+	<skill id="9048" toLevel="1" name="6th Anniversary Cube">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3354,7 +3359,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9061" levels="1" name="Uldie Summon Scroll">
+	<skill id="9061" toLevel="1" name="Uldie Summon Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -3363,7 +3368,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
-	<skill id="9062" levels="1" name="Belldandy Summon Scroll">
+	<skill id="9062" toLevel="1" name="Belldandy Summon Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -3372,7 +3377,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
-	<skill id="9063" levels="1" name="Skooldie Summon Scroll">
+	<skill id="9063" toLevel="1" name="Skooldie Summon Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -3381,7 +3386,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
-	<skill id="9064" levels="1" name="Halloween Toy Chest">
+	<skill id="9064" toLevel="1" name="Halloween Toy Chest">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -3389,12 +3394,6 @@
 		<itemConsumeId>15434</itemConsumeId> <!-- Halloween Toy Chest -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3417,7 +3416,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9065" levels="1" name="Shiny Halloween Toy Chest">
+	<skill id="9065" toLevel="1" name="Shiny Halloween Toy Chest">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -3425,12 +3424,6 @@
 		<itemConsumeId>15435</itemConsumeId> <!-- Shiny Halloween Toy Chest -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3453,7 +3446,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9066" levels="1" name="Scroll of Transformation Box">
+	<skill id="9066" toLevel="1" name="Scroll of Transformation Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -3461,12 +3454,6 @@
 		<itemConsumeId>15437</itemConsumeId> <!-- Transformation Scroll Box -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3483,7 +3470,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9067" levels="1" name="Potion of Energy Maintenance">
+	<skill id="9067" toLevel="1" name="Potion of Energy Maintenance">
 		<!-- Energy is maintained for 10 minutes. -->
 		<icon>icon.etc_lesser_potion_blue_i00</icon>
 		<operateType>A2</operateType>
@@ -3499,12 +3486,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="vitalityConsumeRate">0</mul>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9068" levels="2" name="Potion of Energy Maintenance">
+	<skill id="9068" toLevel="2" name="Potion of Energy Maintenance">
 		<!-- Energy is maintained for 30 minutes. -->
 		<icon>icon.etc_lesser_potion_scarlet_i00</icon>
 		<operateType>A2</operateType>
@@ -3518,12 +3507,14 @@
 		<itemConsumeId>15440</itemConsumeId> <!-- 30 minute Energy Maintaining Potion -->
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="vitalityConsumeRate">0</mul>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9069" levels="1" name="10,000 SP scroll">
+	<skill id="9069" toLevel="1" name="10,000 SP scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -3537,7 +3528,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9070" levels="1" name="Halloween Pumpkin">
+	<skill id="9070" toLevel="1" name="Halloween Pumpkin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -3545,12 +3536,6 @@
 		<itemConsumeId>15461</itemConsumeId> <!-- Halloween Nectar Pumpkin - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3566,7 +3551,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9071" levels="1" name="Halloween Pumpkin - event">
+	<skill id="9071" toLevel="1" name="Halloween Pumpkin - event">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -3574,12 +3559,6 @@
 		<itemConsumeId>15467</itemConsumeId> <!-- Halloween Nectar Pumpkin - event - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3595,7 +3574,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9072" levels="1" name="Small Halloween Pumpkin">
+	<skill id="9072" toLevel="1" name="Small Halloween Pumpkin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -3603,12 +3582,6 @@
 		<itemConsumeId>15463</itemConsumeId> <!-- Small Halloween Pumpkin - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3646,7 +3619,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9079" levels="1" name="Santa's Buff Scroll">
+	<skill id="9079" toLevel="1" name="Santa's Buff Scroll">
 		<!-- For 1 hour, receives help from a great spirit to increase Max MP by 20%, MP recovery bonus by 20%, HP recovery bonus by 20%, the rate of Prominent Damage occurring through damage magic by 2, the power of critical attacks by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, and resistance to de-buffs by 10%. Decreases moving speed by 20% and MP consumption for skill use by 5%. -->
 		<icon>icon.mysterious_wedding_i00</icon>
 		<operateType>A2</operateType>
@@ -3660,27 +3633,89 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="regMp">1.2</mul>
-				<mul stat="physicalMpConsumeRate">0.95</mul>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
-				<mul stat="danceMpConsumeRate">0.95</mul>
-				<add stat="mCritRate">2</add>
-				<mul stat="critDmg">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<sub stat="debuffVuln">10</sub>
-				<mul stat="runSpd">0.8</mul>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9080" levels="1" name="Santa's Sock">
+	<skill id="9080" toLevel="1" name="Santa's Sock">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -3688,12 +3723,6 @@
 		<itemConsumeId>16407</itemConsumeId> <!-- Santa's Stocking - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3718,7 +3747,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9081" levels="1" name="Christmas Cake">
+	<skill id="9081" toLevel="1" name="Christmas Cake">
 		<icon>icon.event_six_party_cake_i00</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -3729,11 +3758,11 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9082" levels="1" name="White Christmas Petition">
+	<skill id="9082" toLevel="1" name="White Christmas Petition">
 		<!-- Energy is maintained for 10 minutes. Petition asking for it to snow on Christmas. -->
 		<icon>icon.etc_candle_white_i00</icon>
 		<operateType>A2</operateType>
@@ -3750,12 +3779,14 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="vitalityConsumeRate">0</mul>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9083" levels="1" name="Christmas Cake - event">
+	<skill id="9083" toLevel="1" name="Christmas Cake - event">
 		<icon>icon.event_six_party_cake_i00</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -3766,11 +3797,11 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9084" levels="1" name="White Christmas Petition - event">
+	<skill id="9084" toLevel="1" name="White Christmas Petition - event">
 		<!-- Energy is maintained for 10 minutes. Petition asking for it to snow on Christmas. -->
 		<icon>icon.etc_candle_white_i00</icon>
 		<operateType>A2</operateType>
@@ -3787,12 +3818,14 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="vitalityConsumeRate">0</mul>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9085" levels="1" name="Santa Claus's Gift">
+	<skill id="9085" toLevel="1" name="Santa Claus's Gift">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -3800,12 +3833,6 @@
 		<itemConsumeId>17003</itemConsumeId> <!-- Santa Claus's Gift - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -4128,7 +4155,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9086" levels="1" name="Santa - Potion of Will">
+	<skill id="9086" toLevel="1" name="Santa - Potion of Will">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>

@@ -83,6 +83,11 @@ public class Q11039_CommunicationBreakdown extends Quest
 			}
 			case "33963-02.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

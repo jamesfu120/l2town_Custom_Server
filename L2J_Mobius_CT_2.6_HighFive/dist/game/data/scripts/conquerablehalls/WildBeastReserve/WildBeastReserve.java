@@ -32,7 +32,6 @@ import java.util.Map.Entry;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
-import org.l2jmobius.gameserver.ai.SpecialSiegeGuardAI;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.sql.ClanHallTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
@@ -42,11 +41,14 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
+import org.l2jmobius.gameserver.entity.actor.instance.Defender;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.type.ResidenceHallTeleportZone;
+import org.l2jmobius.gameserver.managers.CHSiegeManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClanType;
@@ -57,7 +59,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @author LordWinter
+ * Handles the siege mechanics and logic for the {@code WildBeastReserve} clan hall.<br>
+ * This class manages specific behaviors, NPC spawning, and zone rules unique to this location.
+ * @author LordWinter, Mobius
  */
 public class WildBeastReserve extends ClanHallSiegeEngine
 {
@@ -133,6 +137,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 	private Clan _winner;
 	private boolean _firstPhase;
 	
+	/**
+	 * Initializes the {@code WildBeastReserve} instance.<br>
+	 * Sets up required NPCs and interaction IDs for the area.<br>
+	 * Configures spawn points and kill events for allies.<br>
+	 * Retrieves the current winner from the {@code ClanTable}.
+	 */
 	public WildBeastReserve()
 	{
 		super(BEAST_FARM);
@@ -161,15 +171,30 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		_winner = ClanTable.getInstance().getClan(_hall.getOwnerId());
 	}
 	
+	/**
+	 * Handles various events for the Wild Beast Reserve hall.<br>
+	 * It processes registration, NPC selection, and member management.<br>
+	 * The method returns the appropriate HTML text based on the event type.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing the HTML response or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = event;
 		final Clan clan = player.getClan();
 		
-		if (event.startsWith("Register"))
+		// The owner clan stands on the roster for the whole registration, it registers its defenders and picks its NPC like the challengers.
+		if ((clan != null) && isRegistrationOpen() && (clan.getId() == _hall.getOwnerId()) && !_data.containsKey(clan.getId()) && (event.startsWith("RegisterMember") || event.startsWith("Select_NPC")))
 		{
-			if (!_hall.isRegistering())
+			registerClan(clan);
+		}
+		
+		if (event.startsWith("Register "))
+		{
+			if (!isRegistrationOpen())
 			{
 				if (_hall.isInSiege())
 				{
@@ -185,9 +210,14 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			{
 				htmltext = "35627-03.htm";
 			}
-			else if (getAttackers().size() >= 5)
+			else if (getChallengerCount() >= 5)
 			{
 				htmltext = "35627-04.htm";
+			}
+			else if (CHSiegeManager.getInstance().isClanBusy(clan, _hall))
+			{
+				player.sendPacket(SystemMessageId.YOUR_APPLICATION_HAS_BEEN_DENIED_BECAUSE_YOU_HAVE_ALREADY_SUBMITTED_A_REQUEST_FOR_ANOTHER_CASTLE_SIEGE);
+				return null;
 			}
 			else if (checkIsAttacker(clan))
 			{
@@ -231,7 +261,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 		else if (event.startsWith("Select_NPC"))
 		{
-			if (!player.isClanLeader())
+			if ((clan == null) || !player.isClanLeader())
 			{
 				htmltext = "35627-09.htm";
 			}
@@ -256,8 +286,9 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 					
 					if ((id > 0) && ((htmltext = getAllyHtml(id)) != null))
 					{
-						_data.get(clan.getId()).npc = id;
-						saveNpc(id, clan.getId());
+						final int clanId = clan.getId();
+						_data.get(clanId).npc = id;
+						saveNpc(id, clanId);
 					}
 				}
 				else
@@ -292,7 +323,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			{
 				htmltext = "35627-10.htm";
 			}
-			else if (!_hall.isRegistering())
+			else if (!isRegistrationOpen())
 			{
 				htmltext = "35627-02.htm";
 			}
@@ -306,9 +337,16 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			}
 			else
 			{
-				final ClanData data = _data.get(clan.getId());
-				data.players.add(player.getObjectId());
-				saveMember(clan.getId(), player.getObjectId());
+				final int clanId = clan.getId();
+				final ClanData data = _data.get(clanId);
+				final Integer objectId = player.getObjectId();
+				// The leader is listed on clan registration, nobody is stored twice.
+				if (!data.players.contains(objectId))
+				{
+					data.players.add(objectId);
+					saveMember(clanId, objectId);
+				}
+				
 				if (data.npc == 0)
 				{
 					htmltext = "35627-11.htm";
@@ -337,7 +375,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 					continue;
 				}
 				
-				htmltext = htmltext.replaceAll("%clan" + i + "%", clan.getName());
+				htmltext = htmltext.replaceAll("%clan" + i + "%", attacker.getName());
 				htmltext = htmltext.replaceAll("%clanMem" + i + "%", String.valueOf(clanData.getValue().players.size()));
 				i++;
 			}
@@ -390,10 +428,19 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks if the player is interacting with the messenger or a teleport NPC.<br>
+	 * The method returns the appropriate HTML file path based on the interaction type.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code String} representing the path to the HTML message to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (npc.getId() == MESSENGER)
+		final int npcId = npc.getId();
+		if (npcId == MESSENGER)
 		{
 			if (!checkIsAttacker(player.getClan()))
 			{
@@ -410,7 +457,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 		else
 		{
-			final int index = npc.getId() - TELEPORT_1;
+			final int index = npcId - TELEPORT_1;
 			if ((index == 0) && _firstPhase)
 			{
 				return "35612-00.htm";
@@ -423,17 +470,27 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		return "";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed during a siege.<br>
+	 * It updates the participant list and checks for mission completion.<br>
+	 * If specific conditions are met, it may end the siege or transition to the next phase.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates whether the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		if (_hall.isInSiege())
 		{
-			final int npcId = npc.getId();
-			for (int keys : _data.keySet())
+			// Only the clan whose own NPC fell leaves the area, several clans may protect the same NPC type.
+			for (Entry<Integer, ClanData> entry : _data.entrySet())
 			{
-				if (_data.get(keys).npc == npcId)
+				final ClanData data = entry.getValue();
+				if ((data.warrior != null) && (data.warrior.getSpawn() == npc.getSpawn()))
 				{
-					removeParticipant(keys, true);
+					removeParticipant(entry.getKey(), true);
+					break;
 				}
 			}
 			
@@ -442,13 +499,16 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 				final List<Integer> clanIds = new ArrayList<>(_data.keySet());
 				if (_firstPhase)
 				{
-					if (((clanIds.size() == 1) && (_hall.getOwnerId() <= 0)) || (_data.get(clanIds.get(0)).npc == 0))
+					final int hallOwnerId = _hall.getOwnerId();
+					if (clanIds.size() == 1)
 					{
+						// Without a previous owner the preliminary winner takes the hall.
 						_missionAccomplished = true;
+						_winner = ClanTable.getInstance().getClan(clanIds.get(0));
 						cancelSiegeTask();
 						endSiege();
 					}
-					else if ((_data.size() == 2) && (_hall.getOwnerId() > 0))
+					else if ((_data.size() == 2) && (hallOwnerId > 0))
 					{
 						cancelSiegeTask();
 						_firstPhase = false;
@@ -490,24 +550,40 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets the AI intention of the NPC to move toward the center.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.getAI().setIntentionMoveTo(CENTER);
 	}
 	
+	/**
+	 * Retrieves the winning clan of the siege.
+	 * @return the {@code Clan} object that won the event.
+	 */
 	@Override
 	public Clan getWinner()
 	{
 		return _winner;
 	}
 	
+	/**
+	 * Prepares the hall for a new siege event.<br>
+	 * This method registers the current owner and banishes all foreigners.<br>
+	 * It also broadcasts a system message to all online players.<br>
+	 * Finally, it updates the siege status and schedules the start task.
+	 */
 	@Override
 	public void prepareOwner()
 	{
-		if (_hall.getOwnerId() > 0)
+		final int ownerId = _hall.getOwnerId();
+		if ((ownerId > 0) && !_data.containsKey(ownerId))
 		{
-			registerClan(ClanTable.getInstance().getClan(_hall.getOwnerId()));
+			registerClan(ClanTable.getInstance().getClan(ownerId));
 		}
 		
 		_hall.banishForeigners();
@@ -519,6 +595,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		_siegeTask = ThreadPool.schedule(new SiegeStarts(), 3600000);
 	}
 	
+	/**
+	 * Initiates the siege process for the hall.<br>
+	 * This method checks if there are enough attackers to proceed.<br>
+	 * It opens the outer doors and teleports the owner's members to the spawn location.<br>
+	 * The actual siege logic starts after a 5 minute delay.
+	 */
 	@Override
 	public void startSiege()
 	{
@@ -562,12 +644,16 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 				_hall.openCloseDoor(door, false);
 			}
 			
+			super.startSiege();
 			_hall.getZone().banishNonSiegeParticipants();
-			
-			startSiege();
 		}, 300000);
 	}
 	
+	/**
+	 * This method initializes the siege for all registered clans.<br>
+	 * It triggers {@code doSpawns} and {@code fillPlayerList} for each clan in the data map.<br>
+	 * If an error occurs during initialization, it calls {@code endSiege}.
+	 */
 	@Override
 	public void onSiegeStarts()
 	{
@@ -575,9 +661,30 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		{
 			try
 			{
+				final int clanId = clan.getKey();
 				final ClanData data = clan.getValue();
-				doSpawns(clan.getKey(), data);
+				// The owner clan waits out the preliminary round, its NPC only joins the final round.
+				if (clanId != _hall.getOwnerId())
+				{
+					doSpawns(clanId, data);
+				}
+				
 				fillPlayerList(data);
+				
+				// Only the registered members take part, the rest of the clan stays out of the battle.
+				final Clan participant = ClanTable.getInstance().getClan(clanId);
+				if (participant != null)
+				{
+					for (Player member : participant.getOnlineMembers(0))
+					{
+						if (!data.players.contains(member.getObjectId()))
+						{
+							member.setSiegeState((byte) 0);
+							member.broadcastUserInfo();
+							member.setInHideoutSiege(false);
+						}
+					}
+				}
 			}
 			catch (Exception e)
 			{
@@ -587,12 +694,19 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Ends the current siege event.<br>
+	 * This method clears the hall ownership and frees resources.<br>
+	 * It also calls the superclass {@code endSiege()} method.
+	 */
 	@Override
 	public void endSiege()
 	{
-		if (_hall.getOwnerId() > 0)
+		// A draw leaves the hall with its previous owner.
+		final int ownerId = _hall.getOwnerId();
+		if ((ownerId > 0) && _missionAccomplished)
 		{
-			final Clan clan = ClanTable.getInstance().getClan(_hall.getOwnerId());
+			final Clan clan = ClanTable.getInstance().getClan(ownerId);
 			clan.setHideoutId(0);
 			_hall.free();
 		}
@@ -600,6 +714,11 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		super.endSiege();
 	}
 	
+	/**
+	 * This method is called when a siege event finishes.<br>
+	 * It removes all participants from the active data.<br>
+	 * It also clears the internal tables used during the siege.
+	 */
 	@Override
 	public void onSiegeEnds()
 	{
@@ -621,17 +740,25 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		clearTables();
 	}
 	
+	/**
+	 * Retrieves the correct spawn location for a specific player.<br>
+	 * The owner receives the primary spawn point.<br>
+	 * Challengers receive a spawn based on their assigned flag.
+	 * @param player The {@code Player} requesting the spawn location.
+	 * @return The {@code Location} where the player should spawn, or {@code null}.
+	 */
 	@Override
 	public Location getInnerSpawnLoc(Player player)
 	{
 		Location loc = null;
-		if (player.getId() == _hall.getOwnerId())
+		final int clanId = player.getClanId();
+		if (clanId == _hall.getOwnerId())
 		{
 			loc = _hall.getZone().getSpawns().get(0);
 		}
 		else
 		{
-			final ClanData cd = _data.get(player.getId());
+			final ClanData cd = _data.get(clanId);
 			if (cd != null)
 			{
 				final int index = cd.flag - FLAG_RED;
@@ -649,18 +776,35 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		return loc;
 	}
 	
+	/**
+	 * Checks if the current conditions allow for a flag to be planted.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if a flag can be planted, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canPlantFlag()
 	{
 		return false;
 	}
 	
+	/**
+	 * Checks if the door can be automatically attacked.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the door is auto-attackable, otherwise {@code false}.
+	 */
 	@Override
 	public boolean doorIsAutoAttackable()
 	{
 		return false;
 	}
 	
+	/**
+	 * Spawns the flag and warrior NPCs for a specific clan.<br>
+	 * This method handles the creation of instances based on the current phase.<br>
+	 * It also configures respawn delays and sets up ally lists for the guards.
+	 * @param clanId The unique identifier of the clan.
+	 * @param data The {@code ClanData} object containing NPC templates and player information.
+	 */
 	void doSpawns(int clanId, ClanData data)
 	{
 		try
@@ -691,14 +835,18 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			final Location loc = FLAG_COORDS[index];
 			
 			data.flagInstance = addSpawn(flagTemplate.getId(), loc);
-			data.flagInstance.getSpawn().setRespawnDelay(10000);
-			data.flagInstance.getSpawn().startRespawn();
+			final Spawn flagSpawn = data.flagInstance.getSpawn();
+			flagSpawn.setRespawnDelay(10000);
+			flagSpawn.startRespawn();
 			
 			data.warrior = addSpawn(mahumTemplate.getId(), loc);
-			data.warrior.getSpawn().setRespawnDelay(10000);
-			data.warrior.getSpawn().startRespawn();
+			data.warrior.setCrestClanId(clanId);
+			data.warrior.broadcastInfo();
+			final Spawn warriorSpawn = data.warrior.getSpawn();
+			warriorSpawn.setRespawnDelay(10000);
+			warriorSpawn.startRespawn();
 			
-			((SpecialSiegeGuardAI) data.warrior.getSpawn().getLastSpawn().getAI()).getAlly().addAll(data.players);
+			((Defender) warriorSpawn.getLastSpawn()).getAlly().addAll(data.players);
 		}
 		catch (Exception e)
 		{
@@ -706,6 +854,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Populates the {@code playersInstance} list with active {@code Player} objects.<br>
+	 * It iterates through all IDs stored in the {@code data} object.<br>
+	 * Only non-null players are added to the collection.
+	 * @param data The {@code ClanData} containing the player IDs to process.
+	 */
 	private void fillPlayerList(ClanData data)
 	{
 		for (int objId : data.players)
@@ -718,6 +872,20 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * @return the number of registered clans other than the owner clan
+	 */
+	private int getChallengerCount()
+	{
+		return _data.size() - (_data.containsKey(_hall.getOwnerId()) ? 1 : 0);
+	}
+	
+	/**
+	 * Registers a new {@code Clan} as an attacker in the siege.<br>
+	 * This method initializes the {@code SiegeClan} object and saves the leader data.<br>
+	 * It also assigns a unique flag to the clan data.
+	 * @param clan The {@code Clan} object to be registered.
+	 */
 	private void registerClan(Clan clan)
 	{
 		final int clanId = clan.getId();
@@ -725,29 +893,45 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		getAttackers().put(clanId, sc);
 		
 		final ClanData data = new ClanData();
-		data.flag = ROYAL_FLAG + _data.size();
-		data.players.add(clan.getLeaderId());
+		// Challengers take the five colour flags in order, the owner clan raises the winner flag.
+		data.flag = (clanId == _hall.getOwnerId()) ? ROYAL_FLAG : (FLAG_RED + getChallengerCount());
+		final int leaderId = clan.getLeaderId();
+		data.players.add(leaderId);
 		_data.put(clanId, data);
 		
 		saveClan(clanId, data.flag);
-		saveMember(clanId, clan.getLeaderId());
+		saveMember(clanId, leaderId);
 	}
 	
+	/**
+	 * Stops the respawning of specific entities.<br>
+	 * This method removes the last spawned instances for both the flag and the warrior.
+	 * @param data The {@code ClanData} containing the instance information.
+	 */
 	private void doUnSpawns(ClanData data)
 	{
 		if (data.flagInstance != null)
 		{
-			data.flagInstance.getSpawn().stopRespawn();
-			data.flagInstance.getSpawn().getLastSpawn().deleteMe();
+			final Spawn flagInstanceSpawn = data.flagInstance.getSpawn();
+			flagInstanceSpawn.stopRespawn();
+			flagInstanceSpawn.getLastSpawn().deleteMe();
 		}
 		
 		if (data.warrior != null)
 		{
-			data.warrior.getSpawn().stopRespawn();
-			data.warrior.getSpawn().getLastSpawn().deleteMe();
+			final Spawn warriorSpawn = data.warrior.getSpawn();
+			warriorSpawn.stopRespawn();
+			warriorSpawn.getLastSpawn().deleteMe();
 		}
 	}
 	
+	/**
+	 * Removes a participant from the reserve data.<br>
+	 * This method cleans up spawn points and clears player lists.<br>
+	 * It optionally teleports players to town if requested.
+	 * @param clanId The unique identifier of the clan to remove.
+	 * @param teleport Set to {@code true} to move all participants to town.
+	 */
 	private void removeParticipant(int clanId, boolean teleport)
 	{
 		final ClanData dat = _data.remove(clanId);
@@ -755,19 +939,21 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		{
 			if (dat.flagInstance != null)
 			{
-				dat.flagInstance.getSpawn().stopRespawn();
-				if (dat.flagInstance.getSpawn().getLastSpawn() != null)
+				final Spawn flagSpawn = dat.flagInstance.getSpawn();
+				flagSpawn.stopRespawn();
+				if (flagSpawn.getLastSpawn() != null)
 				{
-					dat.flagInstance.getSpawn().getLastSpawn().deleteMe();
+					flagSpawn.getLastSpawn().deleteMe();
 				}
 			}
 			
 			if (dat.warrior != null)
 			{
-				dat.warrior.getSpawn().stopRespawn();
-				if (dat.warrior.getSpawn().getLastSpawn() != null)
+				final Spawn warriorSpawn = dat.warrior.getSpawn();
+				warriorSpawn.stopRespawn();
+				if (warriorSpawn.getLastSpawn() != null)
 				{
-					dat.warrior.getSpawn().getLastSpawn().deleteMe();
+					warriorSpawn.getLastSpawn().deleteMe();
 				}
 			}
 			
@@ -788,11 +974,30 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Registration only opens in the last hour before it ends, retail "Registration begins an hour before the Clan Hall War".
+	 * @return {@code true} while clans can register for the war, {@code false} otherwise.
+	 */
+	private boolean isRegistrationOpen()
+	{
+		return _hall.isRegistering() && ((_hall.getNextSiegeTime() - System.currentTimeMillis()) <= (getRegistrationLeadTime() + 3600000));
+	}
+	
+	/**
+	 * Checks if the player is allowed to pay for registration.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if registration payment is allowed, {@code false} otherwise.
+	 */
 	public boolean canPayRegistration()
 	{
 		return true;
 	}
 	
+	/**
+	 * Sends the registration page data to the player.<br>
+	 * This method displays the next siege date in an HTML message.
+	 * @param player The {@code Player} who will receive the message.
+	 */
 	private void sendRegistrationPageDate(Player player)
 	{
 		final NpcHtmlMessage msg = new NpcHtmlMessage(5);
@@ -801,6 +1006,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		player.sendPacket(msg);
 	}
 	
+	/**
+	 * Retrieves the HTML file name for a specific flag.<br>
+	 * This method maps an integer {@code flag} to its corresponding web page.
+	 * @param flag The unique identifier for the flag.
+	 * @return The name of the HTML file as a {@code String}.
+	 */
 	public String getFlagHtml(int flag)
 	{
 		String result = "35627-15a.htm";
@@ -836,6 +1047,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		return result;
 	}
 	
+	/**
+	 * Retrieves the HTML file name for a specific ally.<br>
+	 * This method maps an ally ID to its corresponding web resource.
+	 * @param ally The unique identifier of the ally.
+	 * @return The name of the HTML file as a {@code String}.
+	 */
 	public String getAllyHtml(int ally)
 	{
 		String result = null;
@@ -871,6 +1088,11 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		return result;
 	}
 	
+	/**
+	 * Loads the list of attacking clans from the database.<br>
+	 * This method populates the internal attacker data for the current hall.<br>
+	 * It also triggers the loading of individual members for each clan.
+	 */
 	@Override
 	public void loadAttackers()
 	{
@@ -910,6 +1132,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Loads the list of attacker members from the database for a specific clan.<br>
+	 * It retrieves the {@code object_id} for each member and adds them to the internal data map.<br>
+	 * This method handles potential errors by logging a warning message.
+	 * @param clanId The unique identifier of the clan to load members for.
+	 */
 	private void loadAttackerMembers(int clanId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -938,6 +1166,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Saves the current clan information to the database.<br>
+	 * This method updates the hall record with the provided {@code clanId} and {@code flag}.
+	 * @param clanId The unique identifier of the clan.
+	 * @param flag The specific flag value to be saved.
+	 */
 	private void saveClan(int clanId, int flag)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -956,6 +1190,13 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Saves the NPC data to the database.<br>
+	 * This method uses a {@code PreparedStatement} to execute the save query.<br>
+	 * It logs a warning if an exception occurs during the process.
+	 * @param npc The unique identifier for the NPC.
+	 * @param clanId The unique identifier for the clan.
+	 */
 	private void saveNpc(int npc, int clanId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -972,6 +1213,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Saves a member to the database for a specific hall.<br>
+	 * This method updates the attacker records using the provided IDs.
+	 * @param clanId The unique identifier of the clan.
+	 * @param objectId The unique identifier of the object or member.
+	 */
 	private void saveMember(int clanId, int objectId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -989,17 +1236,23 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Clears the database records for a specific hall.<br>
+	 * This method removes data from both clan and attacker tables.<br>
+	 * It uses the unique ID of the current hall to identify which rows to delete.
+	 */
 	private void clearTables()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
 		{
 			final PreparedStatement stat1 = con.prepareStatement(SQL_CLEAR_CLAN);
-			stat1.setInt(1, _hall.getId());
+			final int hallId = _hall.getId();
+			stat1.setInt(1, hallId);
 			stat1.execute();
 			stat1.close();
 			
 			final PreparedStatement stat2 = con.prepareStatement(SQL_CLEAR_CLAN_ATTACKERS);
-			stat2.setInt(1, _hall.getId());
+			stat2.setInt(1, hallId);
 			stat2.execute();
 			stat2.close();
 		}
@@ -1019,6 +1272,11 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		Npc flagInstance = null;
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It initializes a new instance of {@code WildBeastReserve}.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new WildBeastReserve();

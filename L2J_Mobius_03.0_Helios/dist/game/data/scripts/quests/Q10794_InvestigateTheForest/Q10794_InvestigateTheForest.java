@@ -38,7 +38,7 @@ import quests.Q10793_SaveTheSouls.Q10793_SaveTheSouls;
 /**
  * Investigate The Forest (10794)
  * @URL https://l2wiki.com/Investigate_the_Forest
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10794_InvestigateTheForest extends Quest
 {
@@ -121,12 +121,22 @@ public class Q10794_InvestigateTheForest extends Quest
 			}
 			case "33849-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "31531-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveItems(player, OLD_JEWELRY_BOX, 1);
 				qs.setCond(2);
 				qs.setCond(4, true);

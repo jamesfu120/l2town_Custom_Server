@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.ai;
 
 /**
- * Enumeration of generic intentions of an NPC/PC, an intention may require several steps to be completed.
+ * Represents the general goals or intentions of an {@code NPC} or {@code PC}.<br>
+ * A single {@code Intention} may involve multiple sequential steps to complete.
  */
 public enum Intention
 {

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10333_DisappearedSakum;
 
@@ -21,7 +25,6 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -30,7 +33,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Disappeared Sakum (10333)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10333_DisappearedSakum extends Quest
 {
@@ -38,31 +41,31 @@ public class Q10333_DisappearedSakum extends Quest
 	private static final int BATHIS = 30332;
 	private static final int VENT = 33176;
 	private static final int SCHUNAIN = 33508;
-	private static final int LIZARDMEN = 20030;
-	private static final int VAKU_ORC = 20017;
-	private static final int[] SPIDERS =
-	{
-		23094, // Poisonous Spider
-		23021, // Giant Venomous Spider
-		23095, // Archnid Predator
-	};
+	private static final int VUKU_ORC_WARRIOR = 20017;
+	private static final int LANGK_LIZARDMEN = 20030;
+	private static final int GIANT_VENOMOUS_SPIDER = 23021;
+	private static final int POISONOUS_SPIDER = 23094;
+	private static final int ARACHNID_PREDATOR = 23095;
 	
 	// Items
-	private static final int BADGE = 17583;
+	private static final int SUSPICIOUS_BADGE = 17583;
 	
 	// Misc
 	private static final int MIN_LEVEL = 18;
 	private static final int MAX_LEVEL = 40;
+	
+	// Rewards
+	private static final int EXP_REWARD = 180000;
+	private static final int SP_REWARD = 43;
+	private static final int ADENA_REWARD = 80000;
 	
 	public Q10333_DisappearedSakum()
 	{
 		super(10333);
 		addStartNpc(BATHIS);
 		addTalkId(BATHIS, VENT, SCHUNAIN);
-		addKillId(LIZARDMEN, VAKU_ORC);
-		addKillId(SPIDERS);
-		registerQuestItems(BADGE);
-		addCondNotRace(Race.ERTHEIA, "30332-09.html");
+		addKillId(LANGK_LIZARDMEN, VUKU_ORC_WARRIOR, GIANT_VENOMOUS_SPIDER, POISONOUS_SPIDER, ARACHNID_PREDATOR);
+		registerQuestItems(SUSPICIOUS_BADGE);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "30332-10.html");
 	}
 	
@@ -89,6 +92,11 @@ public class Q10333_DisappearedSakum extends Quest
 			}
 			case "30332-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);
@@ -101,6 +109,8 @@ public class Q10333_DisappearedSakum extends Quest
 				{
 					htmltext = event;
 					qs.setCond(2, true);
+					qs.setMemoStateEx(LANGK_LIZARDMEN, 0);
+					qs.setMemoStateEx(VUKU_ORC_WARRIOR, 0);
 				}
 				break;
 			}
@@ -108,8 +118,8 @@ public class Q10333_DisappearedSakum extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					giveAdena(player, 800, true);
-					addExpAndSp(player, 180000, 43);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -205,43 +215,45 @@ public class Q10333_DisappearedSakum extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(2))
 		{
-			int killedLizardmen = qs.getInt("killed_" + LIZARDMEN);
-			int killedVakuOrc = qs.getInt("killed_" + VAKU_ORC);
-			
 			switch (npc.getId())
 			{
-				case LIZARDMEN:
+				case LANGK_LIZARDMEN:
 				{
+					final int killedLizardmen = qs.getMemoStateEx(LANGK_LIZARDMEN);
 					if (killedLizardmen < 7)
 					{
-						killedLizardmen++;
-						qs.set("killed_" + LIZARDMEN, killedLizardmen);
+						qs.setMemoStateEx(LANGK_LIZARDMEN, killedLizardmen + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
-				case VAKU_ORC:
+				case VUKU_ORC_WARRIOR:
 				{
+					final int killedVakuOrc = qs.getMemoStateEx(VUKU_ORC_WARRIOR);
 					if (killedVakuOrc < 5)
 					{
-						killedVakuOrc++;
-						qs.set("killed_" + VAKU_ORC, killedVakuOrc);
+						qs.setMemoStateEx(VUKU_ORC_WARRIOR, killedVakuOrc + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
-				default:
+				case GIANT_VENOMOUS_SPIDER:
+				case POISONOUS_SPIDER:
+				case ARACHNID_PREDATOR:
 				{
-					if ((getQuestItemsCount(killer, BADGE) < 5) && getRandomBoolean())
+					if ((getQuestItemsCount(killer, SUSPICIOUS_BADGE) < 5) && getRandomBoolean())
 					{
-						giveItems(killer, BADGE, 1);
+						giveItems(killer, SUSPICIOUS_BADGE, 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 			}
 			
-			if ((getQuestItemsCount(killer, BADGE) == 5) && (killedLizardmen == 7) && (killedVakuOrc == 5))
+			final int killedLizardmens = qs.getMemoStateEx(LANGK_LIZARDMEN);
+			final int killedVakuOrcs = qs.getMemoStateEx(VUKU_ORC_WARRIOR);
+			
+			if ((getQuestItemsCount(killer, SUSPICIOUS_BADGE) == 5) && (killedLizardmens == 7) && (killedVakuOrcs == 5))
 			{
 				qs.setCond(3, true);
 			}
@@ -255,8 +267,8 @@ public class Q10333_DisappearedSakum extends Quest
 		if ((qs != null) && qs.isStarted() && qs.isCond(2))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(2);
-			npcLogList.add(new NpcLogListHolder(LIZARDMEN, false, qs.getInt("killed_" + LIZARDMEN)));
-			npcLogList.add(new NpcLogListHolder(VAKU_ORC, false, qs.getInt("killed_" + VAKU_ORC)));
+			npcLogList.add(new NpcLogListHolder(LANGK_LIZARDMEN, false, qs.getMemoStateEx(LANGK_LIZARDMEN)));
+			npcLogList.add(new NpcLogListHolder(VUKU_ORC_WARRIOR, false, qs.getMemoStateEx(VUKU_ORC_WARRIOR)));
 			return npcLogList;
 		}
 		

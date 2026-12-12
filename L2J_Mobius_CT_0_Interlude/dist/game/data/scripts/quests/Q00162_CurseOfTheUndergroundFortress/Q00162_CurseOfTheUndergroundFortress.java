@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Curse of the Underground Fortress (162)
+ */
 public class Q00162_CurseOfTheUndergroundFortress extends Quest
 {
 	// Items
@@ -73,7 +76,7 @@ public class Q00162_CurseOfTheUndergroundFortress extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30147-04.htm"))
+		if (event.equals("30147-04.htm") && st.isCreated() && (player.getRace() != Race.DARK_ELF) && (player.getLevel() >= 12))
 		{
 			st.startQuest();
 		}

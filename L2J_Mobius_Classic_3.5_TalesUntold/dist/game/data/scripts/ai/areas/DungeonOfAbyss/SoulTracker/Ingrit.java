@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the AI behavior for the {@code Ingrit} NPC within the Soul Tracker area.<br>
+ * It handles specific script logic and interactions for this entity.
  * @author QuangNguyen
  */
 public class Ingrit extends Script
@@ -50,6 +52,10 @@ public class Ingrit extends Script
 		LOCATIONS.put("4", new Location(146945, 26764, -2200)); // Return to Aden
 	}
 	
+	/**
+	 * Private constructor for the {@code Ingrit} class.<br>
+	 * This constructor initializes the script with necessary NPC and talk IDs.
+	 */
 	private Ingrit()
 	{
 		addStartNpc(SOUL_TRACKER_INRGIT);
@@ -57,12 +63,27 @@ public class Ingrit extends Script
 		addFirstTalkId(SOUL_TRACKER_INRGIT);
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles specific events for the Ingrit NPC.<br>
+	 * This method processes teleportation and quest checks based on the provided event ID.
+	 * @param event The unique identifier for the action to perform.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display or the result of the super method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -106,9 +127,14 @@ public class Ingrit extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Ingrit} class.<br>
+	 * It initializes a new instance of the {@code Ingrit} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Ingrit();

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet announces to the client that a relic collection has been completed.<br>
+ * It is used to synchronize the UI or state when all required relics are gathered.
  * @author CostyKiller
  */
 public class ExRelicsCollectionCompleteAnnounce extends ServerPacket
 {
 	private final int _relicCollectionId;
 	
+	/**
+	 * This method creates a packet to announce the completion of a relic collection.<br>
+	 * It stores the unique identifier for the completed collection.
+	 * @param relicCollectionId The unique ID of the relic collection that was finished.
+	 */
 	public ExRelicsCollectionCompleteAnnounce(int relicCollectionId)
 	{
 		_relicCollectionId = relicCollectionId;

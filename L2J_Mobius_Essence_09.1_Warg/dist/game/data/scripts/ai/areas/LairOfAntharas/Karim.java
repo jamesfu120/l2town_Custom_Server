@@ -20,10 +20,10 @@
  */
 package ai.areas.LairOfAntharas;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
+ * This class defines the AI behavior for the NPC {@code Karim} in the Lair of Antharas.<br>
+ * It handles specific script logic and interactions for this entity.
  * @author Mobius
  */
 public class Karim extends Script
@@ -54,6 +56,10 @@ public class Karim extends Script
 	// Misc
 	private static Npc _karim;
 	
+	/**
+	 * Private constructor for the {@code Karim} class.<br>
+	 * It initializes the NPC kill ID and schedules the daily spawn cycle.
+	 */
 	private Karim()
 	{
 		addKillId(KARIM);
@@ -62,10 +68,32 @@ public class Karim extends Script
 		final long currentTime = System.currentTimeMillis();
 		final long startSpawnDelay = Math.max(0, TimeUtil.getNextTime(18, 50).getTimeInMillis() - currentTime);
 		final long startDeSpawnDelay = Math.max(0, TimeUtil.getNextTime(19, 20).getTimeInMillis() - currentTime);
-		ThreadPool.scheduleAtFixedRate(this::spawnKarim, startSpawnDelay, 86400000);
-		ThreadPool.scheduleAtFixedRate(this::despawnKarim, startDeSpawnDelay, 86400000);
+		startScriptTimer("SPAWN_KARIM", startSpawnDelay, 86400000);
+		startScriptTimer("DESPAWN_KARIM", startDeSpawnDelay, 86400000);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "SPAWN_KARIM":
+			{
+				spawnKarim();
+				break;
+			}
+			case "DESPAWN_KARIM":
+			{
+				despawnKarim();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Spawns the {@code Karim} NPC at a random location.<br>
+	 * Sends a broadcast message and plays a sound if the zone is valid.
+	 */
 	private void spawnKarim()
 	{
 		_karim = addSpawn(KARIM, getRandomEntry(LOCATIONS));
@@ -77,6 +105,11 @@ public class Karim extends Script
 		}
 	}
 	
+	/**
+	 * Removes the {@code Karim} NPC from the game world.<br>
+	 * This method checks if {@code _karim} exists and is currently spawned.<br>
+	 * If both conditions are true, it calls {@code deleteMe()} on the entity.
+	 */
 	private void despawnKarim()
 	{
 		if ((_karim != null) && _karim.isSpawned())
@@ -85,6 +118,11 @@ public class Karim extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Karim} script.<br>
+	 * It initializes a new instance of the {@code Karim} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Karim();

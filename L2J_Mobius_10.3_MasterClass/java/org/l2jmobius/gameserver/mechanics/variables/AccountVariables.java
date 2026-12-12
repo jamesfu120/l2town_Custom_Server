@@ -35,6 +35,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 
 /**
+ * This class manages persistent variables associated with a specific user account.<br>
+ * It handles the storage and retrieval of custom data from the database for {@code Account} objects.
  * @author UnAfraid, Mobius
  */
 public class AccountVariables extends AbstractVariables
@@ -64,12 +66,25 @@ public class AccountVariables extends AbstractVariables
 	private final AtomicBoolean _scheduledSave = new AtomicBoolean(false);
 	private final String _accountName;
 	
+	/**
+	 * Creates a new instance of {@code AccountVariables}.<br>
+	 * It initializes the object with the provided account name.<br>
+	 * This constructor also triggers the restoration of data from the database.
+	 * @param accountName The unique name of the account to load.
+	 */
 	public AccountVariables(String accountName)
 	{
 		_accountName = accountName;
 		restoreMe();
 	}
 	
+	/**
+	 * Restores the variables for this account from the database.<br>
+	 * This method clears any pending changes and loads data using {@code SELECT_QUERY}.<br>
+	 * It returns {@code true} if the restoration is successful.<br>
+	 * It returns {@code false} if a {@code SQLException} occurs during the process.
+	 * @return {@code true} if variables were restored successfully, otherwise {@code false}.
+	 */
 	public boolean restoreMe()
 	{
 		clearChangeTracking();
@@ -100,6 +115,12 @@ public class AccountVariables extends AbstractVariables
 		return true;
 	}
 	
+	/**
+	 * Saves the current variables to the database.<br>
+	 * This method checks if any changes have occurred before saving.<br>
+	 * It handles both scheduled asynchronous saves and immediate synchronous saves.
+	 * @return {@code true} if a save was successfully initiated or completed, otherwise {@code false}.
+	 */
 	public boolean storeMe()
 	{
 		// No changes, nothing to store.
@@ -143,8 +164,9 @@ public class AccountVariables extends AbstractVariables
 	}
 	
 	/**
-	 * Force an immediate save of the variables.
-	 * @return true if successful, false otherwise.
+	 * Saves the current variables to the database immediately.<br>
+	 * This method checks if any changes have been made before saving.
+	 * @return {@code true} if the data was saved successfully, or {@code false} otherwise.
 	 */
 	public boolean saveNow()
 	{
@@ -165,8 +187,10 @@ public class AccountVariables extends AbstractVariables
 	}
 	
 	/**
-	 * Synchronous implementation of variable saving with optimized database operations.
-	 * @return true if successful, false otherwise.
+	 * Saves the account variables to the database immediately.<br>
+	 * This method performs a synchronous update of all added, modified, and deleted changes.<br>
+	 * It clears the change tracking if the operation succeeds.
+	 * @return {@code true} if the save was successful, or {@code false} if an {@code SQLException} occurred.
 	 */
 	private boolean saveNowSync()
 	{
@@ -233,6 +257,11 @@ public class AccountVariables extends AbstractVariables
 		}
 	}
 	
+	/**
+	 * Deletes all variables associated with this account from the database.<br>
+	 * This method also clears the local variable set and change tracking.
+	 * @return {@code true} if the deletion was successful, or {@code false} if an error occurred.
+	 */
 	public boolean deleteMe()
 	{
 		_saveLock.lock();

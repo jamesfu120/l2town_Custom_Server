@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.targets;
 
 /**
- * Affect object enumerated.
+ * This enum defines the types of objects that can be affected by a skill.<br>
+ * It is used to categorize targets such as players, NPCs, or other entities.
  * @author Zoey76
  */
 public enum AffectObject

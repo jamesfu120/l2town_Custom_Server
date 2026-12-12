@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the calculation of physical attack damage bonuses specifically for PvE content.<br>
+ * This effect applies a percentage increase to the player's physical damage when attacking monsters.
  * @author Sdw
  */
 public class PvePhysicalAttackDamageBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code PvePhysicalAttackDamageBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided statistics.<br>
+	 * It applies the effect to the {@code Stat.PVE_PHYSICAL_ATTACK_DAMAGE} stat.
+	 * @param params The set of parameters used to define the bonus.
+	 */
 	public PvePhysicalAttackDamageBonus(StatSet params)
 	{
 		super(params, Stat.PVE_PHYSICAL_ATTACK_DAMAGE);

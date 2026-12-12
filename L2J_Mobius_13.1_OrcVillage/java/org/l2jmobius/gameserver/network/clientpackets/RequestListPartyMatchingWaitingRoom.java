@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.network.serverpackets.ExListPartyMatchingWaitingRoom;
 
 /**
+ * This packet is sent by the client to request a list of players currently in the party matching waiting room.<br>
+ * It allows the client to display which other players are available for group formation.
  * @author Mobius
  */
 public class RequestListPartyMatchingWaitingRoom extends ClientPacket

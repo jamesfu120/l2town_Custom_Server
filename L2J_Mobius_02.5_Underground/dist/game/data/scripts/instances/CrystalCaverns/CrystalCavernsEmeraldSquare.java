@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Crystal Caverns - Emerald Square instance zone.
+ * Defines the logic for the {@code Emerald Square} instance zone within the {@code Crystal Caverns}.<br>
+ * This class handles the specific scripts and behaviors for this area.
  * @author St3eT
  */
 public class CrystalCavernsEmeraldSquare extends InstanceScript
@@ -66,6 +67,11 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 	private static final int RAID_DOOR_1 = 24220005;
 	private static final int RAID_DOOR_2 = 24220006;
 	
+	/**
+	 * Initializes the {@code CrystalCavernsEmeraldSquare} instance script.<br>
+	 * This constructor sets up the starting NPCs and spawn locations.<br>
+	 * It also configures kill, attack, and spell events for the zone.
+	 */
 	public CrystalCavernsEmeraldSquare()
 	{
 		super(TEMPLATE_ID);
@@ -80,6 +86,14 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 		addCreatureSeeId(WATER_CANNON);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method checks for the {@code enterInstance} event to initiate entry logic.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -88,11 +102,18 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 			enterInstance(player, npc, TEMPLATE_ID);
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles specific timed events for NPCs within the instance.<br>
+	 * This method processes logic for HP regeneration, support spawning, cannon attacks, and suicide timers.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that triggered the timer.
+	 * @param player The {@code Player} associated with the event, if applicable.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
@@ -130,7 +151,7 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 					
 					if (!npcVars.getBoolean("PREVIOUS_BASE_DESTROYED", false))
 					{
-						getTimers().addTimer("SUPPORT_SPAWN_TIMER", 60000, npc, null);
+						startScriptTimer("SUPPORT_SPAWN_TIMER", 60000, npc);
 					}
 					break;
 				}
@@ -152,6 +173,15 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers specific events like opening doors or activating effects.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -179,7 +209,7 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 					{
 						npcVars.set("IS_DESTROY_ACTIVATED", true);
 						npc.setDisplayEffect(2);
-						getTimers().addTimer("SUICIDE_TIMER", 60000, npc, null);
+						startScriptTimer("SUICIDE_TIMER", 60000, npc);
 					}
 					
 					if (npc.getCurrentHpPercent() < 30)
@@ -187,7 +217,6 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 						if (!npcVars.getBoolean("IS_DESTROY_ACTIVATED", false))
 						{
 							npc.setDisplayEffect(3);
-							
 						}
 					}
 					else if (!npcVars.getBoolean("IS_DESTROY_ACTIVATED", false))
@@ -200,6 +229,14 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed.<br>
+	 * It checks the ID of the dead NPC to trigger specific instance events.<br>
+	 * For example, it can finish the instance or spawn new bosses.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the NPC.
+	 * @param isSummon Whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -229,10 +266,11 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 				case WATER_CANNON:
 				{
 					npc.setDisplayEffect(4);
-					showOnScreenMsg(instance, NpcStringId.SUCCESSFUL_DESTRUCTION_OF_STRONGHOLD_S1, ExShowScreenMessage.MIDDLE_CENTER, 4000, String.valueOf(npc.getParameters().getInt("base_id", -1)));
+					showOnScreenMsg(instance, NpcStringId.SUCCESSFUL_DESTRUCTION_OF_STRONGHOLD_S1, ExShowScreenMessage.MIDDLE_CENTER, 4000, String.valueOf(npcParams.getInt("base_id", -1)));
 					World.forEachVisibleObjectInRange(npc, Monster.class, 400, monster ->
 					{
-						if ((monster.getId() == STRONGHOLD_PROTECTOR) || (monster.getId() == SQUARE_INTRUDER) || (monster.getId() == SQUARE_ATTACKER))
+						final int monsterId = monster.getId();
+						if ((monsterId == STRONGHOLD_PROTECTOR) || (monsterId == SQUARE_INTRUDER) || (monsterId == SQUARE_ATTACKER))
 						{
 							monster.doDie(null);
 						}
@@ -341,6 +379,14 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic after a spell has finished.<br>
+	 * This method checks if the {@code Npc} is a specific water cannon.<br>
+	 * It deletes the {@code Npc} if it used the correct skill within an instance.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who cast the spell.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -351,6 +397,12 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the {@code Npc} is inside an instance zone.<br>
+	 * It initializes specific timers and targetable status for the {@code WATER_CANNON} NPC.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -368,10 +420,10 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 						npc.setTargetable(false);
 					}
 					
-					getTimers().addTimer("HP_REGEN_TIMER", 10000, npc, null);
+					startScriptTimer("HP_REGEN_TIMER", 10000, npc);
 					if (baseId > 0)
 					{
-						getTimers().addTimer("SUPPORT_SPAWN_TIMER", (baseId * 60) * 1000, npc, null);
+						startScriptTimer("SUPPORT_SPAWN_TIMER", (baseId * 60) * 1000, npc);
 					}
 					break;
 				}
@@ -379,6 +431,13 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the creature is a {@code Player} and triggers specific behaviors.<br>
+	 * It sets script values, displays effects, and starts a repeating timer for the NPC.
+	 * @param npc The {@code Npc} that detects the creature.
+	 * @param creature The {@code Creature} that was seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -387,10 +446,16 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 		{
 			npc.setScriptValue(1);
 			npc.setDisplayEffect(1);
-			getTimers().addRepeatingTimer("CANNON_LOOP_ATTACK", 1000, npc, null);
+			startScriptTimer("CANNON_LOOP_ATTACK", 1000, npc, true);
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It sends a UI event to the player showing the elapsed and remaining time.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -399,12 +464,23 @@ public class CrystalCavernsEmeraldSquare extends InstanceScript
 		player.sendPacket(new ExSendUIEvent(player, false, true, startTime, endTime, NpcStringId.ELAPSED_TIME));
 	}
 	
+	/**
+	 * This method is called when a {@code Player} leaves an {@code Instance}.<br>
+	 * It sends a UI event packet to the player.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
 		player.sendPacket(new ExSendUIEvent(player, true, true, 0, 0, NpcStringId.ELAPSED_TIME));
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CrystalCavernsEmeraldSquare} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new CrystalCavernsEmeraldSquare();

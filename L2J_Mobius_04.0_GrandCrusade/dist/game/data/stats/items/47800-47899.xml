@@ -9,6 +9,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47801" name="Red Libra Request - Crystal Prison (Baylor)" type="EtcItem">
 		<!-- A request letter from the Red Libra merchants to kill Warden Baylor in the Crystal Prison. It will be deleted when the Red Libra merchants leave. -->
@@ -19,6 +20,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47802" name="Red Libra Request - Nightmare Kamaloka" type="EtcItem">
 		<!-- A request letter from the Red Libra merchants to kill the lead Dark Rider in Nightmare Kamaloka. It will be deleted when the Red Libra merchants leave.nt monsters in Superion. -->
@@ -29,6 +31,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47803" name="Red Libra Request - Embryo Command Post" type="EtcItem">
 		<!-- A request letter from the Red Libra merchants to kill Commander Burnstein in the Embryo Command Post. It will be deleted when the Red Libra merchants leave. -->
@@ -39,22 +42,27 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47804" name="Scroll: Enchant Faint Elemental Shirt" type="EtcItem">
 		<!-- An Enchant Scroll for Shirts. In case of Enhance failure, the Enchantment count is Paused. May not be used on +7 Shirts or higher. -->
 		<set name="icon" val="icon.g_scrl_of_ench_wolf_shirt" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="47805" name="Scroll: Enchant Brilliant Elemental Shirt" type="EtcItem">
 		<!-- An Enchant Scroll for Shirts. In case of Enhance failure, the Enchantment count is Paused. -->
 		<set name="icon" val="icon.g_scrl_of_ench_wolf_shirt" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="47806" name="Einhasad's Charisma Potion" type="EtcItem">
 		<!-- When used, grants CHA +5 for 30 minutes. Cannot stack with Maphr's Luck Potion. Cooldown 5 minutes. Buff persists through death. Cannot be used in the Olympiad. -->
@@ -63,6 +71,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47807" name="Sayha's Talisman Stage 1" type="Armor">
 		<!-- When equipped, through Sayha's strength, grants P. Def 112, M. Def 74, XP/SP Obtained 1% increases.. When identical Talismans are equipped, the higher level Talisman's effects are applied. -->
@@ -312,6 +321,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47824" min="10" max="10" chance="100" /> <!-- Sweet Rice Cakes - Event -->
 			<item id="47825" min="1" max="1" chance="100" /> <!-- Hanbok Outfit - Event -->
@@ -328,6 +338,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47825" name="Hanbok Outfit" additionalName="Event" type="EtcItem">
 		<!-- Formal Wear from a far east festival. When used, all basic abilities are increased by 1 for 30 minutes and the appearance is changed to wearing Hanbok. Cooldown 5 minutes. Will be deleted on September 28, 2016 (Wed), after regular maintenance. -->
@@ -339,6 +350,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47826" name="Hanbok" type="Armor">
 		<!-- Items to make a Hanbok Outfit. -->
@@ -352,6 +364,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">400</stat>
 		</stats>
@@ -384,6 +397,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47830" name="Leona's Certificate" type="EtcItem">
 		<!-- The certificate received for completing Commando Captain Sporcha's mission from Fire Dragon Bride Leona Blackbird. Take this to Lionel Hunter in Heine with other certificates and get a new Exalted Power. -->
@@ -395,6 +409,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47831" name="Kekropus' Certificate" type="EtcItem">
 		<!-- The certificate received for completing Giant Tracker Leader Krenaht's mission from Hierarch Kekropus. Take this to Lionel Hunter in Heine with other certificates and get a new Exalted Power. -->
@@ -406,6 +421,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47832" name="Santiago' Certificate" type="EtcItem">
 		<!-- The certificate received for completing Fishing Guild Leader Santiago's mission. Take this to Lionel Hunter in Heine with other certificates and get a new Exalted Power. -->
@@ -417,6 +433,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47833" name="Arcturus' Certificate" type="EtcItem">
 		<!-- The certificate received for completing Hunters Guild President Arcturus's mission. Take this to Lionel Hunter in Heine with other certificates and get a new Exalted Power. -->
@@ -428,6 +445,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47834" name="Lionel Hunter Mission List - 5" type="EtcItem">
 		<!-- List of missions received from Lionel Hunter to new Exalted Power. "Each of the following people will receive a commission and bring a certificate - search for Master Cyphona and Quartermaster Dinford in the Blackbird Campsite, Owner Settlen in Underground Gainak's Mystic Tavern, and Admiral Keucereus in the Keucereus Alliance Base. -->
@@ -439,6 +457,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47835" name="Ferin's Certificate" type="EtcItem">
 		<!-- The certificate received for completing Master Cyphona's mission from Ferin. Take this to Lionel Hunter in Heine with other certificates and get a new Exalted Power. -->
@@ -450,6 +469,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47836" name="Logart Van Dyke's Certificate" type="EtcItem">
 		<!-- The certificate received for completing Quartermaster Dinford's mission from Royal Guard Captain Logart Van Dyke. Take this to Lionel Hunter in Heine with other certificates and get a new Exalted Power. -->
@@ -461,6 +481,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47837" name="Settlen's Certificate" type="EtcItem">
 		<!-- The certificate received for completing Mystic Tavern Owner Settlen's mission. Take this to Lionel Hunter in Heine with other certificates and get a new Exalted Power. -->
@@ -472,6 +493,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47838" name="Keucereus' Certificate" type="EtcItem">
 		<!-- The certificate received for completing Admiral Keucereus's mission. Take this to Lionel Hunter in Heine with other certificates and get a new Exalted Power. -->
@@ -483,6 +505,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47839" name="Proof of Qualification" type="EtcItem">
 		<!-- Proof obtained after killing the monsters spoken of by Commando Captain Sporcha in Hellbound. All you have to do is take it to Fire Dragon Bride Leona Blackbird in the Hellbound Refugee Camp. -->
@@ -494,6 +517,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47840" name="Blackbird Clan's Certification" type="EtcItem">
 		<!-- Proof of reaching Amity Level 6 with the Blackbird Clan. Take this with the other certifications to Kekropus, and you can receive Kekropus' Certification. -->
@@ -505,6 +529,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47841" name="Giant Trackers Certification" type="EtcItem">
 		<!-- Proof of reaching Amity Level 6 with the Giant Trackers. Take this with the other certifications to Kekropus, and you can receive Kekropus' Certification. -->
@@ -516,6 +541,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47842" name="Special Fish Stew" type="EtcItem">
 		<!-- A special fish stew of a special recipe commissioned by Fishing Guild Leader Santiago. The taste is excellent, but it has no other effect. -->
@@ -527,6 +553,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47843" name="Proof of Strength" type="EtcItem">
 		<!-- Proof obtained after killing the monsters spoken of by Master Cyphona in Blackbird Campsite. All you have to do is take it to Ferin in the Blackbird Campsite. -->
@@ -539,6 +566,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47844" name="Mother Tree Guardian's Certification" type="EtcItem">
 		<!-- Proof of reaching Amity Level 6 with the Mother Tree Guardians. Take this with the other certifications to Logart Van Dyke in the Blackbird Campsite, and you can receive Logart Van Dyke' Certification. -->
@@ -550,6 +578,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47845" name="Unworldly Visitors' Certification" type="EtcItem">
 		<!-- Proof of reaching Amity Level 6 with the Unworldly Visitors. Take this with the other certifications to Logart Van Dyke in the Blackbird Campsite, and you can receive Logart Van Dyke' Certification. -->
@@ -561,6 +590,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47846" name="Kingdom's Royal Guard's Certification" type="EtcItem">
 		<!-- Proof of reaching Amity Level 6 with the Kingdom's Royal Guard. Take this with the other certifications to Logart Van Dyke in the Blackbird Campsite, and you can receive Logart Van Dyke' Certification. -->
@@ -572,6 +602,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47847" name="Story Book - Tauti" type="EtcItem">
 		<!-- A story book containing all the stories of Tauti in the Mystic Tavern -->
@@ -583,6 +614,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47848" name="Story Book - Kelbim" type="EtcItem">
 		<!-- A story book containing all the stories of Kelbim in the Mystic Tavern -->
@@ -594,6 +626,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47849" name="Story Book - Freya" type="EtcItem">
 		<!-- A story book containing all the stories of Freya in the Mystic Tavern -->
@@ -605,6 +638,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47850" name="Story Book - Kain van Halter" type="EtcItem">
 		<!-- A story book containing all the stories of Kain van Halter in the Mystic Tavern -->
@@ -616,6 +650,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47851" name="Sayha's Energy" type="EtcItem">
 		<!-- You can increase your stage by combining it with Sayha's Talisman. Can be combined with Sayha's Talismans 1 through 8. In the event of failure, Sayha's Talisman is not destroyed, and Sayha's energy is lost. -->
@@ -636,6 +671,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18345" level="4" /> <!-- Spellbook: Dignity of the Exalted Lv. 4 -->
 		</skills>
@@ -652,6 +688,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18345" level="5" /> <!-- Spellbook: Dignity of the Exalted Lv. 5 -->
 		</skills>
@@ -668,6 +705,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18793" level="1" /> <!-- Spellbook: Vitality of the Exalted Lv. 1 -->
 		</skills>
@@ -684,6 +722,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18793" level="2" /> <!-- Spellbook: Vitality of the Exalted Lv. 2 -->
 		</skills>
@@ -1251,6 +1290,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mAtk">1</stat>
 			<stat type="pAtkSpd">379</stat>
@@ -1268,6 +1308,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47892" name="Ore with Giant's Energy" type="EtcItem">
 		<!-- Ore received after destroying the Giant's Cave Monsters. It seems to have Giant's Energy. If you collect this and bring it to Ishuma, you can get Ishuma's minerals. -->
@@ -1279,6 +1320,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47893" name="Shadai's Solution" type="EtcItem">
 		<!-- A solution with magic powers made by Shadai heating crystals in a laboratory. Take this and the Ishuma's minerals together to find the Blacksmith of Mammon. -->
@@ -1290,6 +1332,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47894" name="Ishuma's Minerals" type="EtcItem">
 		<!-- Minerals made by Ishuma's synthesis in the lab using the Giant's ore. Let's go to the Blacksmith of Mammon with this and Shadai's Solution. -->
@@ -1301,6 +1344,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47895" name="Shadow Ingot Fragment" type="EtcItem">
 		<!-- A sculpture created by the Blacksmith of Mammon during the study of the Shadow Ingot. It feels like it can be restored through compounding. You can exchange 10 Shadow Ingot Fragments for a Shadow Ingot by visiting Neti in the Town of Gludio. Items made through compounding cannot be exchanged/traded, so be careful when combining. -->

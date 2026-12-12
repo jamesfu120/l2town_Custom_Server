@@ -261,6 +261,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<specialLevel>-1</specialLevel>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="15154" toLevel="1" name="Attention to Draco Incubation">
 		<!-- You are concentrating on incubating the summoned Draco Egg. Other Draco Eggs cannot be summoned. -->
@@ -281,6 +282,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<specialLevel>-1</specialLevel>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="15155" toLevel="1" name="Petrified">
 		<!-- Petrified -->
@@ -633,6 +635,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>HATE</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -656,6 +659,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>HATE</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -679,6 +683,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>HATE</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />

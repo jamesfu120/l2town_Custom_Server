@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 
 /**
+ * This packet is sent to the client to confirm that an item has been successfully posted.<br>
+ * It contains the details of the {@code Item} that was moved into the mail system.
  * @author Mobius
  */
 public class ExReplySentPost extends AbstractItemPacket
@@ -38,6 +40,12 @@ public class ExReplySentPost extends AbstractItemPacket
 	private final MailMessage _msg;
 	private Collection<Item> _items = null;
 	
+	/**
+	 * Creates a new {@code ExReplySentPost} packet.<br>
+	 * This constructor initializes the packet with a {@code MailMessage}.<br>
+	 * It also extracts any attached items from the message if they exist.
+	 * @param msg The {@code MailMessage} to be sent to the client.
+	 */
 	public ExReplySentPost(MailMessage msg)
 	{
 		_msg = msg;

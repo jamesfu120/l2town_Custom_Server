@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the logic for distributing {@code Aether} drops to players.<br>
+ * This script manages specific loot mechanics and rewards within the game world.
  * @author Mobius
  */
 public class AetherDrops extends Script
@@ -87,11 +89,23 @@ public class AetherDrops extends Script
 	private static final int DROP_MAX = 1;
 	private static final double CHANCE = 1.5;
 	
+	/**
+	 * Initializes the {@code AetherDrops} script.<br>
+	 * This constructor registers the required monster IDs for loot drops.
+	 */
 	private AetherDrops()
 	{
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * This method handles the logic when an {@code Npc} is killed.<br>
+	 * It checks if a random party member meets the requirements to receive a drop.<br>
+	 * The reward is given if the player has not exceeded their daily limit.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -117,6 +131,12 @@ public class AetherDrops extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic for resetting Aether drop counts during a daily reset.<br>
+	 * This method clears variables for both offline and online players.<br>
+	 * It removes the {@code AETHER_DROP_COUNT_VAR} from the database and active sessions.
+	 * @param event The {@code OnDailyReset} event object containing reset details.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -142,6 +162,11 @@ public class AetherDrops extends Script
 		LOGGER.info(getClass().getSimpleName() + " drop count has been reset.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code AetherDrops} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AetherDrops();

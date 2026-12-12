@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ExServerPrimitive;
 
 /**
+ * This class handles administrative commands related to {@code WorldRegion} management.<br>
+ * It allows administrators to modify region properties and visibility within the game world.
  * @author Mobius
  */
 public class AdminRegions implements IAdminCommandHandler
@@ -47,13 +49,23 @@ public class AdminRegions implements IAdminCommandHandler
 		"admin_regionsclear"
 	};
 	
+	/**
+	 * Handles the execution of admin region commands.<br>
+	 * This method visualizes world regions for the player.<br>
+	 * It can also clear existing debug visuals.
+	 * @param command The command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
 		if (command.contains("clear"))
 		{
-			final ExServerPrimitive exsp = new ExServerPrimitive("DebugRegion", activeChar.getX(), activeChar.getY(), -16000);
-			exsp.addLine(Color.BLACK, activeChar.getX(), activeChar.getY(), -16000, activeChar.getX(), activeChar.getY(), -16000);
+			final int activeCharX = activeChar.getX();
+			final int activeCharY = activeChar.getY();
+			final ExServerPrimitive exsp = new ExServerPrimitive("DebugRegion", activeCharX, activeCharY, -16000);
+			exsp.addLine(Color.BLACK, activeCharX, activeCharY, -16000, activeCharX, activeCharY, -16000);
 			activeChar.sendPacket(exsp);
 		}
 		else
@@ -62,13 +74,13 @@ public class AdminRegions implements IAdminCommandHandler
 			if (region != null)
 			{
 				final ExServerPrimitive exsp = new ExServerPrimitive("DebugRegion", activeChar.getX(), activeChar.getY(), -16000);
+				final int z = activeChar.getZ();
 				
 				for (WorldRegion wr : region.getSurroundingRegions())
 				{
 					// Calculate region boundaries.
 					final int regionX = wr.getRegionX();
 					final int regionY = wr.getRegionY();
-					final int regionZ = wr.getRegionZ();
 					
 					// Convert region coordinates to world coordinates.
 					final int minX = ((regionX - World.OFFSET_X) << World.SHIFT_BY);
@@ -76,30 +88,14 @@ public class AdminRegions implements IAdminCommandHandler
 					final int minY = ((regionY - World.OFFSET_Y) << World.SHIFT_BY);
 					final int maxY = minY + (1 << World.SHIFT_BY);
 					
-					// Calculate Z boundaries from region Z index.
-					final int minZ = World.WORLD_Z_MIN + (regionZ * World.Z_REGION_SIZE);
-					final int maxZ = minZ + World.Z_REGION_SIZE;
-					
 					// Determine color - highlight current region differently.
 					final Color color = (wr == region) ? Color.ORANGE : Color.GREEN;
 					
-					// Draw bottom rectangle (minZ).
-					exsp.addLine(color, minX, minY, minZ, maxX, minY, minZ);
-					exsp.addLine(color, maxX, minY, minZ, maxX, maxY, minZ);
-					exsp.addLine(color, maxX, maxY, minZ, minX, maxY, minZ);
-					exsp.addLine(color, minX, maxY, minZ, minX, minY, minZ);
-					
-					// Draw top rectangle (maxZ).
-					exsp.addLine(color, minX, minY, maxZ, maxX, minY, maxZ);
-					exsp.addLine(color, maxX, minY, maxZ, maxX, maxY, maxZ);
-					exsp.addLine(color, maxX, maxY, maxZ, minX, maxY, maxZ);
-					exsp.addLine(color, minX, maxY, maxZ, minX, minY, maxZ);
-					
-					// Draw vertical edges connecting bottom and top.
-					exsp.addLine(color, minX, minY, minZ, minX, minY, maxZ);
-					exsp.addLine(color, maxX, minY, minZ, maxX, minY, maxZ);
-					exsp.addLine(color, maxX, maxY, minZ, maxX, maxY, maxZ);
-					exsp.addLine(color, minX, maxY, minZ, minX, maxY, maxZ);
+					// Draw region rectangle at the player height.
+					exsp.addLine(color, minX, minY, z, maxX, minY, z);
+					exsp.addLine(color, maxX, minY, z, maxX, maxY, z);
+					exsp.addLine(color, maxX, maxY, z, minX, maxY, z);
+					exsp.addLine(color, minX, maxY, z, minX, minY, z);
 				}
 				
 				activeChar.sendPacket(exsp);
@@ -109,6 +105,11 @@ public class AdminRegions implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of all supported admin region commands.<br>
+	 * This method returns the internal {@code ADMIN_COMMANDS} array.
+	 * @return An array of {@code String} values containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

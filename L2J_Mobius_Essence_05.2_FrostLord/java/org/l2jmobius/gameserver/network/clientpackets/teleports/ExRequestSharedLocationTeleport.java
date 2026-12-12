@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles a request from the client to perform a shared location teleport.<br>
+ * This packet processes the logic for moving a {@code Player} to a specific destination.<br>
+ * It interacts with the {@code SharedTeleportManager} to validate and execute the movement.
  * @author NasSeKa
  */
 public class ExRequestSharedLocationTeleport extends ClientPacket
@@ -72,7 +75,7 @@ public class ExRequestSharedLocationTeleport extends ClientPacket
 			return;
 		}
 		
-		if ((player.getMovieHolder() != null) || player.isFishing() || player.isInInstance() || player.isOnEvent() || player.isInOlympiadMode() || player.inObserverMode() || player.isInTraingCamp() || player.isInTimedHuntingZone() || player.isInsideZone(ZoneId.SIEGE))
+		if ((player.getMovieHolder() != null) || player.isFishing() || player.isInInstance() || player.isOnEvent() || player.isInOlympiadMode() || player.getObserverMode().isActive() || player.isInTraingCamp() || player.isInTimedHuntingZone() || player.isInsideZone(ZoneId.SIEGE))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_TELEPORT_RIGHT_NOW);
 			return;

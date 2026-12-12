@@ -23,14 +23,12 @@ package quests.Q00053_LinnaeusSpecialBait;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Linnaeus Special Bait (53)<br>
- * Original Jython script by Next and DooMita.
- * @author nonom
+ * Linnaeus Special Bait (53)
+ * @author nonom, Mobius
  */
 public class Q00053_LinnaeusSpecialBait extends Quest
 {
@@ -82,34 +80,14 @@ public class Q00053_LinnaeusSpecialBait extends Quest
 				}
 				break;
 			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(partyMember, false);
-		if (getQuestItemsCount(player, CRIMSON_DRAKE_HEART) < 100)
-		{
-			if (getRandom(100) < 33)
+			default:
 			{
-				rewardItems(player, CRIMSON_DRAKE_HEART, 1);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				htmltext = null;
+				break;
 			}
 		}
 		
-		if (getQuestItemsCount(player, CRIMSON_DRAKE_HEART) >= 100)
-		{
-			qs.setCond(2, true);
-		}
+		return htmltext;
 	}
 	
 	@Override
@@ -131,11 +109,26 @@ public class Q00053_LinnaeusSpecialBait extends Quest
 			}
 			case State.STARTED:
 			{
-				htmltext = (qs.isCond(1)) ? "31577-4.html" : "31577-2.html";
+				htmltext = (qs.isCond(2) && (getQuestItemsCount(player, CRIMSON_DRAKE_HEART) >= 100)) ? "31577-2.html" : "31577-4.html";
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(player, 1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (giveItemRandomly(qs.getPlayer(), npc, CRIMSON_DRAKE_HEART, 1, 100, 0.5, true))
+		{
+			qs.setCond(2, true);
+		}
 	}
 }

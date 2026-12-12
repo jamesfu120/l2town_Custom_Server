@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Soul Blow effect implementation.
+ * This class handles the logic for the {@code SoulBlow} skill effect.<br>
+ * It defines how the effect interacts with targets and applies its specific mechanics.
  * @author Adry_85
  */
 public class SoulBlow extends AbstractEffect
@@ -35,6 +36,12 @@ public class SoulBlow extends AbstractEffect
 	private final double _chanceBoost;
 	private final boolean _overHit;
 	
+	/**
+	 * Creates a new {@code SoulBlow} effect instance.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts power, chance boost, and over hit settings.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public SoulBlow(StatSet params)
 	{
 		_power = params.getDouble("power");
@@ -48,10 +55,12 @@ public class SoulBlow extends AbstractEffect
 	}
 	
 	/**
-	 * If is not evaded and blow lands.
-	 * @param effector
-	 * @param effected
-	 * @param skill
+	 * Determines if the effect successfully hits the target.<br>
+	 * It checks if the attack bypasses evasion and meets the success chance.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
 	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
@@ -59,18 +68,37 @@ public class SoulBlow extends AbstractEffect
 		return !Formulas.calcSkillEvasion(effector, effected, skill) && Formulas.calcBlowSuccess(effector, effected, skill, _chanceBoost);
 	}
 	
+	/**
+	 * Retrieves the category of this effect.<br>
+	 * This method identifies how the effect behaves in the game engine.
+	 * @return The {@code EffectType} associated with this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant damage logic for a Soul Blow effect.<br>
+	 * This method calculates and applies damage to the target creature.<br>
+	 * It handles special conditions like overhits and soul consumption.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -90,7 +118,8 @@ public class SoulBlow extends AbstractEffect
 		if (effector.isPlayer() && (skill.getMaxSoulConsumeCount() > 0))
 		{
 			// Souls Formula (each soul increase +4.8%).
-			final int chargedSouls = (effector.asPlayer().getChargedSouls() <= skill.getMaxSoulConsumeCount()) ? effector.asPlayer().getChargedSouls() : skill.getMaxSoulConsumeCount();
+			final int maxSoulConsumeCount = skill.getMaxSoulConsumeCount();
+			final int chargedSouls = (effector.asPlayer().getChargedSouls() <= maxSoulConsumeCount) ? effector.asPlayer().getChargedSouls() : maxSoulConsumeCount;
 			damage *= 1 + (chargedSouls * 0.048);
 		}
 		

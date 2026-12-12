@@ -17,8 +17,8 @@
 package org.l2jmobius.gameserver.entity.clan;
 
 /**
- * This enum is used for clan privileges.<br>
- * The ordinal of each entry is the bit index in the privilege bitmask.
+ * This enum represents the various privileges available to a clan.<br>
+ * The {@code ordinal} of each entry corresponds to its specific bit index in the privilege bitmask.
  * @author HorridoJoho
  */
 public enum ClanPrivilege
@@ -55,6 +55,11 @@ public enum ClanPrivilege
 	CS_MERCENARIES,
 	CS_MANOR_ADMIN;
 	
+	/**
+	 * Retrieves the bitmask value for this privilege.<br>
+	 * The value is calculated based on the {@code ordinal()} of the enum entry.
+	 * @return The integer bitmask representing this specific privilege.
+	 */
 	public int getBitmask()
 	{
 		return 1 << ordinal();

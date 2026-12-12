@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles effects that modify the {@code Stat} attributes related to attacking.<br>
+ * It allows for the dynamic adjustment of various attack-related properties on a {@code Creature}.
  * @author Mobius
  */
 public class AttackAttribute extends AbstractEffect
@@ -38,6 +40,12 @@ public class AttackAttribute extends AbstractEffect
 	private final Stat _singleStat;
 	private final Set<Stat> _multipleStats;
 	
+	/**
+	 * Creates a new {@code AttackAttribute} effect.<br>
+	 * This constructor initializes the attack values from a provided set of parameters.<br>
+	 * It determines whether to apply a single stat or multiple stats based on the input string.
+	 * @param params The {@code StatSet} containing the configuration for this attribute.
+	 */
 	public AttackAttribute(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
@@ -58,6 +66,12 @@ public class AttackAttribute extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies the attribute changes to a target creature.<br>
+	 * This method updates the stats of the {@code effected} entity based on the defined effect amount.
+	 * @param effected The {@code Creature} receiving the stat modification.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

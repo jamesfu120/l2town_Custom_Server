@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * (just a trigger)
+ * This packet acts as a trigger to notify the client that an external mail has arrived.<br>
+ * It is used to update the user interface when new messages are received.
  * @author -Wooden-
  */
 public class ExMailArrived extends ServerPacket
 {
 	public static final ExMailArrived STATIC_PACKET = new ExMailArrived();
 	
+	/**
+	 * Private constructor for the {@code ExMailArrived} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExMailArrived.STATIC_PACKET} to access the shared instance.
+	 */
 	private ExMailArrived()
 	{
 	}

@@ -23,15 +23,28 @@ package org.l2jmobius.gameserver.entity.actor.request;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This request handles the process of a player learning a new ability.<br>
+ * It validates and processes the {@code Player} action to acquire specific skills.
  * @author Mobius
  */
 public class AbilityLearnRequest extends AbstractRequest
 {
+	/**
+	 * Creates a new {@code AbilityLearnRequest} for a specific player.<br>
+	 * This request is used when a player tries to learn a new ability.
+	 * @param player The {@code Player} who is making the request.
+	 */
 	public AbilityLearnRequest(Player player)
 	{
 		super(player);
 	}
 	
+	/**
+	 * Checks if the request is currently being used on a specific object.<br>
+	 * This method always returns {@code false}.
+	 * @param objectId The unique identifier of the target object.
+	 * @return {@code true} if the request is in use, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isUsing(int objectId)
 	{

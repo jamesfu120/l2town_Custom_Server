@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="giran_t22_22_041" minZ="-3742" maxZ="-3342">
+				<node x="88840" y="131531" />
+				<node x="92412" y="131567" />
+				<node x="92824" y="132595" />
+				<node x="89588" y="132879" />
+			</territory>
+		</territories>
+		<npc id="20199" count="1" respawnTime="60sec" /> <!-- Amber Basilisk -->
+	</spawn>
 	<spawn name="17_21">
 		<group>
 			<npc id="25004" x="-94056" y="100805" z="-3500" heading="10589" dbSave="true" dbName="Turek Mercenary Captain" respawnTime="24hour" respawnRandom="12hour" /> <!-- Turek Mercenary Captain -->
@@ -163,19 +174,18 @@
 	<spawn name="22_22">
 		<group>
 			<npc id="25082" x="88009" y="140612" z="-3555" heading="44789" dbSave="true" dbName="Leader of Cat Gang" respawnTime="24hour" respawnRandom="12hour" /> <!-- Leader of Cat Gang -->
-			<npc id="20199" x="89679" y="132578" z="-3634" heading="30709" dbSave="true" dbName="Amber Basilisk" respawnTime="24hour" respawnRandom="12hour" /> <!-- Amber Basilisk -->
 		</group>
 	</spawn>
 	<spawn name="23_17">
 		<group>
 			<npc id="25434" x="103903" y="-17620" z="-2031" heading="16674" dbSave="true" dbName="Bandit Leader Barda" respawnTime="24hour" respawnRandom="12hour" /> <!-- Bandit Leader Barda -->
-			<npc id="25749" x="103116" y="-145" z="-3420" heading="51438" dbSave="true" dbName="Tayga Feron King" respawnTime="24hour" respawnRandom="12hour" /> <!-- Tayga Feron King -->
-			<npc id="25750" x="105134" y="-2308" z="-3384" heading="30634" dbSave="true" dbName="Tayga Marga Shaman" respawnTime="24hour" respawnRandom="12hour" /> <!-- Tayga Marga Shaman -->
-			<npc id="25751" x="103792" y="-4619" z="-3468" heading="46378" dbSave="true" dbName="Tayga Septon Champion" respawnTime="24hour" respawnRandom="12hour" /> <!-- Tayga Septon Champion -->
+			<npc id="25749" x="103116" y="-145" z="-3420" heading="51438" dbSave="true" dbName="Tayga Feron King" respawnPattern="00 21 * * *" /> <!-- Tayga Feron King -->
+			<npc id="25750" x="105134" y="-2308" z="-3384" heading="30634" dbSave="true" dbName="Tayga Marga Shaman" respawnPattern="00 21 * * *" /> <!-- Tayga Marga Shaman -->
+			<npc id="25751" x="103792" y="-4619" z="-3468" heading="46378" dbSave="true" dbName="Tayga Septon Champion" respawnPattern="00 21 * * *" /> <!-- Tayga Septon Champion -->
 			<npc id="25051" x="108290" y="-4517" z="-3132" heading="30113" dbSave="true" dbName="Rahha" respawnTime="24hour" respawnRandom="12hour" /> <!-- Rahha -->
-			<npc id="25758" x="108509" y="-1018" z="-3003" heading="43426" dbSave="true" dbName="Fiend Goblier" respawnTime="24hour" respawnRandom="12hour" /> <!-- Fiend Goblier -->
-			<npc id="25761" x="125449" y="-13038" z="-3955" heading="43426" dbSave="true" dbName="Fiend Sarboth" respawnTime="24hour" respawnRandom="12hour" /> <!-- Fiend Sarboth -->
-			<npc id="25763" x="128265" y="-1189" z="-2003" heading="43426" dbSave="true" dbName="Bloody Witch Rumilla" respawnTime="24hour" respawnRandom="12hour" /> <!-- Bloody Witch Rumilla -->
+			<npc id="25758" x="108509" y="-1018" z="-3003" heading="43426" dbSave="true" dbName="Fiend Goblier" respawnPattern="00 21 * * *" /> <!-- Fiend Goblier -->
+			<npc id="25761" x="125449" y="-13038" z="-3955" heading="43426" dbSave="true" dbName="Fiend Sarboth" respawnPattern="00 21 * * *" /> <!-- Fiend Sarboth -->
+			<npc id="25763" x="128265" y="-1189" z="-2003" heading="43426" dbSave="true" dbName="Bloody Witch Rumilla" respawnPattern="00 21 * * *" /> <!-- Bloody Witch Rumilla -->
 		</group>
 	</spawn>
 	<spawn name="23_18">
@@ -183,11 +193,11 @@
 			<npc id="25044" x="108101" y="27803" z="-3567" heading="904" dbSave="true" dbName="Barion" respawnTime="24hour" respawnRandom="12hour" /> <!-- Barion -->
 			<npc id="25047" x="116467" y="28031" z="-3371" heading="904" dbSave="true" dbName="Karte" respawnTime="24hour" respawnRandom="12hour" /> <!-- Karte -->
 			<npc id="25050" x="125621" y="26775" z="-3735" heading="12380" dbSave="true" dbName="Verfa" respawnTime="24hour" respawnRandom="12hour" /> <!-- Verfa -->
-			<npc id="25746" x="103486" y="13499" z="-3470" heading="2670" dbSave="true" dbName="Evil Magikus" respawnTime="24hour" respawnRandom="12hour" /> <!-- Evil Magikus -->
-			<npc id="25747" x="103032" y="2175" z="-3303" heading="52972" dbSave="true" dbName="Rael Mahum Radium" respawnTime="24hour" respawnRandom="12hour" /> <!-- Rael Mahum Radium -->
-			<npc id="25748" x="103343" y="8133" z="-2919" heading="13253" dbSave="true" dbName="Rael Mahum Supercium" respawnTime="24hour" respawnRandom="12hour" /> <!-- Rael Mahum Supercium -->
-			<npc id="25759" x="114409" y="2069" z="-3715" heading="43426" dbSave="true" dbName="Fiend Cherkia" respawnTime="24hour" respawnRandom="12hour" /> <!-- Fiend Cherkia -->
-			<npc id="25760" x="123499" y="516" z="-3459" heading="43426" dbSave="true" dbName="Fiend Harthemon" respawnTime="24hour" respawnRandom="12hour" /> <!-- Fiend Harthemon -->
+			<npc id="25746" x="103486" y="13499" z="-3470" heading="2670" dbSave="true" dbName="Evil Magikus" respawnPattern="00 21 * * *" /> <!-- Evil Magikus -->
+			<npc id="25747" x="103032" y="2175" z="-3303" heading="52972" dbSave="true" dbName="Rael Mahum Radium" respawnPattern="00 21 * * *" /> <!-- Rael Mahum Radium -->
+			<npc id="25748" x="103343" y="8133" z="-2919" heading="13253" dbSave="true" dbName="Rael Mahum Supercium" respawnPattern="00 21 * * *" /> <!-- Rael Mahum Supercium -->
+			<npc id="25759" x="114409" y="2069" z="-3715" heading="43426" dbSave="true" dbName="Fiend Cherkia" respawnPattern="00 21 * * *" /> <!-- Fiend Cherkia -->
+			<npc id="25760" x="123499" y="516" z="-3459" heading="43426" dbSave="true" dbName="Fiend Harthemon" respawnPattern="00 21 * * *" /> <!-- Fiend Harthemon -->
 			<npc id="25054" x="114092" y="16866" z="-645" heading="8617" dbSave="true" dbName="Kernon" respawnTime="24hour" respawnRandom="12hour" /> <!-- Kernon -->
 			<npc id="25092" x="116501" y="16004" z="-645" heading="31737" dbSave="true" dbName="Korim" respawnTime="24hour" respawnRandom="12hour" /> <!-- Korim -->
 			<npc id="25126" x="116441" y="15521" z="6997" heading="17251" dbSave="true" dbName="Longhorn Golkonda" respawnTime="24hour" respawnRandom="12hour" /> <!-- Longhorn Golkonda -->
@@ -236,7 +246,7 @@
 			<npc id="25755" x="138597" y="-16026" z="-4243" heading="43426" dbSave="true" dbName="Gross Salamander" respawnTime="24hour" respawnRandom="12hour" /> <!-- Gross Salamander -->
 			<npc id="25756" x="141688" y="-26364" z="-2011" heading="43426" dbSave="true" dbName="Gross Dre Vanul" respawnTime="24hour" respawnRandom="12hour" /> <!-- Gross Dre Vanul -->
 			<npc id="25757" x="151544" y="-23063" z="-3411" heading="43426" dbSave="true" dbName="Gross Ifrit" respawnTime="24hour" respawnRandom="12hour" /> <!-- Gross Ifrit -->
-			<npc id="25762" x="131323" y="-16332" z="-3299" heading="43426" dbSave="true" dbName="Demon Bedukel" respawnTime="24hour" respawnRandom="12hour" /> <!-- Demon Bedukel -->
+			<npc id="25762" x="131323" y="-16332" z="-3299" heading="43426" dbSave="true" dbName="Demon Bedukel" respawnPattern="00 21 * * *" /> <!-- Demon Bedukel -->
 		</group>
 	</spawn>
 	<spawn name="24_19">
@@ -247,12 +257,12 @@
 			<npc id="25768" x="135992" y="47867" z="-3503" heading="44545" dbSave="true" dbName="Dorcaus" respawnTime="24hour" respawnRandom="12hour" /> <!-- Dorcaus -->
 			<npc id="25769" x="138404" y="45017" z="-3402" heading="52371" dbSave="true" dbName="Kerfaus" respawnTime="24hour" respawnRandom="12hour" /> <!-- Kerfaus -->
 			<npc id="25770" x="137714" y="40211" z="-3626" heading="53240" dbSave="true" dbName="Milinaus" respawnTime="24hour" respawnRandom="12hour" /> <!-- Milinaus -->
-			<npc id="25779" x="141796" y="37286" z="-3459" heading="17699" dbSave="true" dbName="Gariott" respawnTime="24hour" respawnRandom="12hour" /> <!-- Gariott -->
-			<npc id="25780" x="146642" y="36087" z="-3209" heading="2300" dbSave="true" dbName="Varbasion" respawnTime="24hour" respawnRandom="12hour" /> <!-- Varbasion -->
-			<npc id="25781" x="153444" y="32881" z="-2977" heading="45514" dbSave="true" dbName="Varmoni" respawnTime="24hour" respawnRandom="12hour" /> <!-- Varmoni -->
-			<npc id="25782" x="159673" y="41027" z="-3705" heading="166" dbSave="true" dbName="Overlord Muscel" respawnTime="24hour" respawnRandom="12hour" /> <!-- Overlord Muscel -->
-			<npc id="25783" x="162483" y="46926" z="-3233" heading="10862" dbSave="true" dbName="Bathus Elbogen" respawnTime="24hour" respawnRandom="12hour" /> <!-- Bathus Elbogen -->
-			<npc id="25784" x="162108" y="52521" z="-3679" heading="23584" dbSave="true" dbName="Daumen Kshana" respawnTime="24hour" respawnRandom="12hour" /> <!-- Daumen Kshana -->
+			<npc id="25779" x="141796" y="37286" z="-3459" heading="17699" dbSave="true" dbName="Gariott" respawnPattern="00 21 * * *" /> <!-- Gariott -->
+			<npc id="25780" x="146642" y="36087" z="-3209" heading="2300" dbSave="true" dbName="Varbasion" respawnPattern="00 21 * * *" /> <!-- Varbasion -->
+			<npc id="25781" x="153444" y="32881" z="-2977" heading="45514" dbSave="true" dbName="Varmoni" respawnPattern="00 21 * * *" /> <!-- Varmoni -->
+			<npc id="25782" x="159673" y="41027" z="-3705" heading="166" dbSave="true" dbName="Overlord Muscel" respawnPattern="00 21 * * *" /> <!-- Overlord Muscel -->
+			<npc id="25783" x="162483" y="46926" z="-3233" heading="10862" dbSave="true" dbName="Bathus Elbogen" respawnPattern="00 21 * * *" /> <!-- Bathus Elbogen -->
+			<npc id="25784" x="162108" y="52521" z="-3679" heading="23584" dbSave="true" dbName="Daumen Kshana" respawnPattern="00 21 * * *" /> <!-- Daumen Kshana -->
 		</group>
 	</spawn>
 	<spawn name="24_20">
@@ -279,12 +289,12 @@
 	</spawn>
 	<spawn name="25_19">
 		<group>
-			<npc id="25772" x="185992" y="36750" z="-4192" heading="31366" dbSave="true" dbName="Evil Orc Zetahl" respawnTime="24hour" respawnRandom="12hour" /> <!-- Evil Orc Zetahl -->
-			<npc id="25773" x="173239" y="38984" z="-4651" heading="64937" dbSave="true" dbName="Evil Orc Tabris" respawnTime="24hour" respawnRandom="12hour" /> <!-- Evil Orc Tabris -->
-			<npc id="25774" x="166560" y="38409" z="-3579" heading="64937" dbSave="true" dbName="Evil Orc Ravolas" respawnTime="24hour" respawnRandom="12hour" /> <!-- Evil Orc Ravolas -->
-			<npc id="25775" x="166192" y="51582" z="-4107" heading="64937" dbSave="true" dbName="Evil Orc Dephracor" respawnTime="24hour" respawnRandom="12hour" /> <!-- Evil Orc Dephracor -->
-			<npc id="25776" x="176022" y="44770" z="-4843" heading="64937" dbSave="true" dbName="Amden Orc Turahot" respawnTime="24hour" respawnRandom="12hour" /> <!-- Amden Orc Turahot -->
-			<npc id="25777" x="173118" y="45528" z="-4787" heading="64937" dbSave="true" dbName="Amden Orc Turation" respawnTime="24hour" respawnRandom="12hour" /> <!-- Amden Orc Turation -->
+			<npc id="25772" x="185992" y="36750" z="-4192" heading="31366" dbSave="true" dbName="Evil Orc Zetahl" respawnPattern="00 21 * * *" /> <!-- Evil Orc Zetahl -->
+			<npc id="25773" x="173239" y="38984" z="-4651" heading="64937" dbSave="true" dbName="Evil Orc Tabris" respawnPattern="00 21 * * *" /> <!-- Evil Orc Tabris -->
+			<npc id="25774" x="166560" y="38409" z="-3579" heading="64937" dbSave="true" dbName="Evil Orc Ravolas" respawnPattern="00 21 * * *" /> <!-- Evil Orc Ravolas -->
+			<npc id="25775" x="166192" y="51582" z="-4107" heading="64937" dbSave="true" dbName="Evil Orc Dephracor" respawnPattern="00 21 * * *" /> <!-- Evil Orc Dephracor -->
+			<npc id="25776" x="176022" y="44770" z="-4843" heading="64937" dbSave="true" dbName="Amden Orc Turahot" respawnPattern="00 21 * * *" /> <!-- Amden Orc Turahot -->
+			<npc id="25777" x="173118" y="45528" z="-4787" heading="64937" dbSave="true" dbName="Amden Orc Turation" respawnPattern="00 21 * * *" /> <!-- Amden Orc Turation -->
 			<npc id="25140" x="192614" y="56473" z="-7623" heading="37761" dbSave="true" dbName="Hekaton Press" respawnTime="24hour" respawnRandom="12hour" /> <!-- Hekaton Press -->
 			<npc id="25162" x="194047" y="54284" z="-4370" heading="39773" dbSave="true" dbName="Giant Marpanak" respawnTime="24hour" respawnRandom="12hour" /> <!-- Giant Marpanak -->
 			<npc id="25467" x="186263" y="61339" z="-4155" heading="61548" dbSave="true" dbName="Gorgolos" respawnTime="24hour" respawnRandom="12hour" /> <!-- Gorgolos -->

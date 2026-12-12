@@ -24,16 +24,32 @@ import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExShowCommission;
 
 /**
+ * Manages the logic and interactions for commission-related NPCs.<br>
+ * This class handles how players interact with commissions within an instance.<br>
+ * It serves as a specialized {@code Npc} for processing quest-like tasks.
  * @author NosBit
  */
 public class CommissionManager extends Npc
 {
+	/**
+	 * Creates a new {@code CommissionManager} instance.<br>
+	 * This constructor initializes the manager using the provided template.<br>
+	 * It also sets the {@code InstanceType} to {@code CommissionManager}.
+	 * @param template The {@code NpcTemplate} used to create this NPC.
+	 */
 	public CommissionManager(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.CommissionManager);
 	}
 	
+	/**
+	 * Checks if a specific creature can attack this NPC automatically.<br>
+	 * This method returns {@code true} if the attacker is a monster.<br>
+	 * Otherwise, it uses the default behavior from the parent class.
+	 * @param attacker The {@code Creature} attempting to perform an auto-attack.
+	 * @return {@code true} if the attack is allowed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
@@ -45,6 +61,14 @@ public class CommissionManager extends Npc
 		return super.isAutoAttackable(attacker);
 	}
 	
+	/**
+	 * Handles feedback when a player uses a bypass command.<br>
+	 * It checks if the {@code command} is {@code show_commission}.<br>
+	 * If it matches, it sends a specific packet to the {@code player}.<br>
+	 * Otherwise, it calls the parent method.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string content of the bypass command.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{

@@ -19,9 +19,10 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillEnchantType;
 import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfoDetail;
-import org.l2jmobius.gameserver.util.SkillEnchantConverter;
 
 /**
+ * This packet is sent by the client to request detailed information about an enchanted skill.<br>
+ * It allows the server to provide specific data regarding {@code SkillEnchantType} details.
  * @author -Wooden-
  */
 public class RequestExEnchantSkillInfoDetail extends ClientPacket
@@ -57,7 +58,7 @@ public class RequestExEnchantSkillInfoDetail extends ClientPacket
 		else
 		{
 			skillLevel = player.getKnownSkill(_skillId).getLevel();
-			skillSubLevel = SkillEnchantConverter.levelToUnderground(_skillLevel);
+			skillSubLevel = _skillLevel;
 		}
 		
 		if ((_skillId <= 0) || (skillLevel <= 0) || (skillSubLevel < 0))

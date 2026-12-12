@@ -24,17 +24,32 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player belongs to a specific social class before allowing a skill to be used.<br>
+ * This condition validates the {@code Player}'s current status against required social class requirements.
  * @author UnAfraid
  */
 public class OpSocialClassSkillCondition implements ISkillCondition
 {
 	private final int _socialClass;
 	
+	/**
+	 * Creates a new condition based on a social class.<br>
+	 * This constructor extracts the required value from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the "socialClass" integer.
+	 */
 	public OpSocialClassSkillCondition(StatSet params)
 	{
 		_socialClass = params.getInt("socialClass");
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the social class requirements to use a skill.<br>
+	 * This method verifies the player's clan status and pledge level.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

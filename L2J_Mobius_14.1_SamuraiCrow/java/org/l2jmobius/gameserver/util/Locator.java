@@ -30,23 +30,21 @@ import java.text.StringCharacterIterator;
 import java.util.Locale;
 
 /**
- * The Locator is a utility class which is used to find certain items in the environment.
- * @since Ant 1.6
+ * Utility for locating files and resources within the environment.
  */
 public class Locator
 {
 	/**
-	 * Not instantiable
+	 * Prevents instantiation of this utility class.
 	 */
 	private Locator()
 	{
 	}
 	
 	/**
-	 * Find the directory or jar file the class has been loaded from.
-	 * @param c the class whose location is required.
-	 * @return the file or jar with the class or null if we cannot determine the location.
-	 * @since Ant 1.6
+	 * Finds the source file on disk for the given class.
+	 * @param c the class whose source file is located
+	 * @return the source {@code File}
 	 */
 	public static File getClassSource(Class<?> c)
 	{
@@ -55,11 +53,10 @@ public class Locator
 	}
 	
 	/**
-	 * Find the directory or jar a given resource has been loaded from.
-	 * @param classLoader the classloader to be consulted for the source.
-	 * @param resource the resource whose location is required.
-	 * @return the file with the resource source or null if we cannot determine the location.
-	 * @since Ant 1.6
+	 * Locates the {@code File} backing a resource via the given loader.
+	 * @param classLoader the loader to search with, or {@code null} for the system loader
+	 * @param resource the resource name to find
+	 * @return the resource {@code File}, or {@code null} if not found
 	 */
 	public static File getResourceSource(ClassLoader classLoader, String resource)
 	{
@@ -100,16 +97,9 @@ public class Locator
 	}
 	
 	/**
-	 * Constructs a file path from a <code>file:</code> URI.
-	 * <p>
-	 * Will be an absolute path if the given URI is absolute.
-	 * </p>
-	 * <p>
-	 * Swallows '%' that are not followed by two characters, doesn't deal with non-ASCII characters.
-	 * </p>
-	 * @param uriValue the URI designating a file in the local filesystem.
-	 * @return the local file system path for the file.
-	 * @since Ant 1.6
+	 * Converts a file URI string into a system-specific file path.
+	 * @param uriValue the URI string to convert
+	 * @return the decoded file path
 	 */
 	public static String fromURI(String uriValue)
 	{
@@ -151,9 +141,9 @@ public class Locator
 	}
 	
 	/**
-	 * Decodes an Uri with % characters.
-	 * @param uri String with the uri possibly containing % characters.
-	 * @return The decoded Uri
+	 * Decodes percent-encoded sequences in the given URI string.
+	 * @param uri the encoded string
+	 * @return the decoded string
 	 */
 	private static String decodeUri(String uri)
 	{
@@ -190,8 +180,8 @@ public class Locator
 	}
 	
 	/**
-	 * Get the File necessary to load the Sun compiler tools. If the classes are available to this class, then no additional URL is required and null is returned. This may be because the classes are explicitly in the class path or provided by the JVM directly.
-	 * @return the tools jar as a File if required, null otherwise.
+	 * Locates the {@code tools.jar} file, checking the classpath then {@code java.home}.
+	 * @return the {@code tools.jar} {@code File}, or {@code null} if unavailable
 	 */
 	public static File getToolsJar()
 	{
@@ -221,8 +211,7 @@ public class Locator
 			return null;
 		}
 		
-		// couldn't find compiler - try to find tools.jar
-		// based on java.home setting
+		// Could not find the compiler; trying to locate tools.jar based on the java.home setting.
 		String javaHome = System.getProperty("java.home");
 		if (javaHome.toLowerCase(Locale.US).endsWith("jre"))
 		{
@@ -240,10 +229,10 @@ public class Locator
 	}
 	
 	/**
-	 * Get an array of URLs representing all of the jar files in the given location. If the location is a file, it is returned as the only element of the array. If the location is a directory, it is scanned for jar files.
-	 * @param location the location to scan for Jars.
-	 * @return an array of URLs for all jars in the given location.
-	 * @exception MalformedURLException if the URLs for the jars cannot be formed.
+	 * Returns the {@code URL} array of {@code .jar} files at the given location.
+	 * @param location the directory to search
+	 * @return the matching {@code URL} array
+	 * @throws MalformedURLException if a path cannot be converted to a {@code URL}
 	 */
 	public static URL[] getLocationURLs(File location) throws MalformedURLException
 	{
@@ -254,11 +243,11 @@ public class Locator
 	}
 	
 	/**
-	 * Get an array of URLs representing all of the files of a given set of extensions in the given location. If the location is a file, it is returned as the only element of the array. If the location is a directory, it is scanned for matching files.
-	 * @param location the location to scan for files.
-	 * @param extensions an array of extension that are to match in the directory search.
-	 * @return an array of URLs of matching files.
-	 * @exception MalformedURLException if the URLs for the files cannot be formed.
+	 * Returns the {@code URL} array of files at the given location matching the extensions.
+	 * @param location the file or directory to search
+	 * @param extensions the file extensions to match
+	 * @return the matching {@code URL} array, empty if the location does not exist
+	 * @throws MalformedURLException if a path cannot be converted to a {@code URL}
 	 */
 	public static URL[] getLocationURLs(File location, String[] extensions) throws MalformedURLException
 	{
@@ -297,8 +286,10 @@ public class Locator
 			
 			return false;
 		});
-		urls = new URL[matches.length];
-		for (int i = 0; i < matches.length; ++i)
+		
+		final int matchesLength = matches.length;
+		urls = new URL[matchesLength];
+		for (int i = 0; i < matchesLength; ++i)
 		{
 			urls[i] = matches[i].toURI().toURL();
 		}

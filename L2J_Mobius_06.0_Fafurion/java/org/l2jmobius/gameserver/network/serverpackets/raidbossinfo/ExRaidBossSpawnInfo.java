@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about the spawn status of an extra raid boss to the client.<br>
+ * It is used to synchronize the visibility and state of specific world bosses.
  * @author Mobius
  */
 public class ExRaidBossSpawnInfo extends ServerPacket
 {
 	private final List<Integer> _bossIds;
 	
+	/**
+	 * Creates a new {@code ExRaidBossSpawnInfo} object.<br>
+	 * This constructor initializes the list of boss identifiers.
+	 * @param bossIds A {@code List} of {@code Integer} IDs for the raid bosses.
+	 */
 	public ExRaidBossSpawnInfo(List<Integer> bossIds)
 	{
 		_bossIds = bossIds;

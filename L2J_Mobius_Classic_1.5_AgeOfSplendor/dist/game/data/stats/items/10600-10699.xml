@@ -10,6 +10,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="10649" name="Feather of Blessing" type="EtcItem">
 		<!-- Dimensional item. Blessed feather that allows to resurrect right in the place of death. -->
@@ -19,6 +20,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="allow_self_resurrection" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="10650" name="Newbie Scroll of Escape" type="EtcItem">
 		<!-- Magic scroll that moves you to the nearest village. Item for beginner adventurers. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->

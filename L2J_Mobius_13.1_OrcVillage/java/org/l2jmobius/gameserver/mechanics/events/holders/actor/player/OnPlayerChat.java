@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * This class represents an event triggered when a {@code Player} sends a chat message.<br>
+ * It holds the necessary data for processing various types of {@code ChatType} messages.
  * @author UnAfraid
  */
 public class OnPlayerChat implements IBaseEvent
@@ -31,6 +33,15 @@ public class OnPlayerChat implements IBaseEvent
 	private final String _text;
 	private final ChatType _type;
 	
+	/**
+	 * Creates a new {@code OnPlayerChat} event.<br>
+	 * This method initializes the chat data for a specific player.<br>
+	 * It stores the sender, target, message content, and chat category.
+	 * @param player The {@code Player} who sent the message.
+	 * @param target The name of the recipient or target.
+	 * @param text The actual message string sent by the player.
+	 * @param type The {@code ChatType} of the message.
+	 */
 	public OnPlayerChat(Player player, String target, String text, ChatType type)
 	{
 		_player = player;
@@ -39,26 +50,51 @@ public class OnPlayerChat implements IBaseEvent
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this chat event.<br>
+	 * This method returns the player who sent the message.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the name of the target player.<br>
+	 * This is used when a {@code Player} sends a chat message to someone else.
+	 * @return The {@code String} representing the target's name.
+	 */
 	public String getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Retrieves the message content sent by the player.<br>
+	 * This method returns the raw {@code String} value of the chat text.
+	 * @return The chat text as a {@code String}.
+	 */
 	public String getText()
 	{
 		return _text;
 	}
 	
+	/**
+	 * Retrieves the type of chat message sent by the player.<br>
+	 * This value is used to determine how the message should be displayed.
+	 * @return the {@code ChatType} of this event.
+	 */
 	public ChatType getChatType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this chat event.
+	 */
 	@Override
 	public EventType getType()
 	{

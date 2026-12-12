@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="TrainingCamp" ai="TrainingCamp">
+		<npc id="18912" x="-56650" y="135938" z="-2672" heading="0" respawnTime="60sec" /> <!-- Scarecrow -->
+	</spawn>
+</list>

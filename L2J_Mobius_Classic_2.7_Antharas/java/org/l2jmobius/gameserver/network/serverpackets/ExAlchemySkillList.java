@@ -29,12 +29,22 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends the list of available alchemy skills to the client.<br>
+ * It contains data retrieved from {@code SkillData} and {@code SkillTreeData}.<br>
+ * Use this class to synchronize the alchemy skill tree with the player's interface.
  * @author UnAfraid
  */
 public class ExAlchemySkillList extends ServerPacket
 {
 	private final List<Skill> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExAlchemySkillList} for a specific player.<br>
+	 * This constructor filters all skills owned by the {@code Player}.<br>
+	 * It identifies which skills belong to the Alchemy tree.<br>
+	 * It also ensures the Alchemy Cube skill is included in the list.
+	 * @param player The {@code Player} whose skills will be checked.
+	 */
 	public ExAlchemySkillList(Player player)
 	{
 		for (Skill s : player.getAllSkills())
@@ -55,10 +65,11 @@ public class ExAlchemySkillList extends ServerPacket
 		buffer.writeInt(_skills.size());
 		for (Skill skill : _skills)
 		{
-			buffer.writeInt(skill.getId());
+			final int skillId = skill.getId();
+			buffer.writeInt(skillId);
 			buffer.writeInt(skill.getLevel());
 			buffer.writeLong(0); // Always 0 on Naia, SP I guess?
-			buffer.writeByte(skill.getId() != CommonSkill.ALCHEMY_CUBE.getId()); // This is type in flash, visible or not
+			buffer.writeByte(skillId != CommonSkill.ALCHEMY_CUBE.getId()); // This is type in flash, visible or not
 		}
 	}
 }

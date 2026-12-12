@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Damage categories a player can receive.
  * @author Atronic
  */
 public enum DamageTakenType
@@ -36,11 +37,19 @@ public enum DamageTakenType
 	
 	private final int _clientId;
 	
+	/**
+	 * Creates a damage type with its client id.
+	 * @param clientId The client-side id.
+	 */
 	DamageTakenType(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
+	/**
+	 * Retrieves the client-side id of this damage type.
+	 * @return The id as an {@code int}.
+	 */
 	public int getClientId()
 	{
 		return _clientId;

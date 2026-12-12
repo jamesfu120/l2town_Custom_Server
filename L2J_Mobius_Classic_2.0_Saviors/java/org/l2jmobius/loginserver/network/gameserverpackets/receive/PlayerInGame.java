@@ -24,18 +24,18 @@ import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
 import org.l2jmobius.loginserver.GameServerThread;
 
 /**
- * Reads the account list reported by a connected game server.<br>
- * Consumes the packet payload and registers each decoded account in the login server state.
- * <ul>
- * <li>Skips the packet opcode already handled by the packet dispatcher.</li>
- * <li>Reads the reported account count from the packet body.</li>
- * <li>Registers each non-empty account on the target game server thread.</li>
- * <li>Performs basic packet validation before processing.</li>
- * </ul>
+ * This class handles the account list reported by a connected game server.<br>
+ * It consumes the packet payload and registers each decoded account into the login server state. Each non-empty account is registered on the target {@code GameServerThread}.
  * @author BazookaRpm
  */
 public class PlayerInGame extends SimpleReadablePacket
 {
+	/**
+	 * Constructs a new {@code PlayerInGame} packet.<br>
+	 * This constructor initializes the packet and registers accounts on the server.
+	 * @param decrypt The raw byte array containing the decrypted packet data.
+	 * @param server The {@code GameServerThread} where accounts will be registered.
+	 */
 	public PlayerInGame(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);

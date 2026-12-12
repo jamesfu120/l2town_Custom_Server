@@ -19,19 +19,36 @@ package handlers.skill.conditions;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
 import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player meets the requirements to use a skill that summons a Cubic.<br>
+ * This condition validates whether the {@code Skill} can be executed based on specific game rules.
  * @author UnAfraid
  */
 public class CanSummonCubicSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code CanSummonCubicSkillCondition}.<br>
+	 * This constructor initializes the condition using specific statistics.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public CanSummonCubicSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * It verifies that the user is a living player and not in a restricted state.<br>
+	 * The check fails if the player is mounted, protected, or in observer mode.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
@@ -41,11 +58,12 @@ public class CanSummonCubicSkillCondition implements ISkillCondition
 		}
 		
 		final Player player = caster.asPlayer();
-		if (player.inObserverMode())
+		final ObserverMode observerMode = player.getObserverMode();
+		if (observerMode.isActive())
 		{
 			return false;
 		}
 		
-		return !player.inObserverMode() && !player.isMounted() && !player.isSpawnProtected() && !player.isTeleportProtected();
+		return !observerMode.isActive() && !player.isMounted() && !player.isSpawnProtected() && !player.isTeleportProtected();
 	}
 }

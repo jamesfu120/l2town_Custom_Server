@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
 /**
+ * This packet handles the management of items available for purchase in a private store.<br>
+ * It is used to update or synchronize the list of buyable items for the client.
  * @author Mobius
  */
 public class PrivateStoreManageListBuy extends AbstractItemPacket
@@ -40,6 +42,13 @@ public class PrivateStoreManageListBuy extends AbstractItemPacket
 	private final Collection<Item> _itemList;
 	private final Collection<TradeItem> _buyList;
 	
+	/**
+	 * This method initializes a new {@code PrivateStoreManageListBuy} packet.<br>
+	 * It captures the current state of the {@code Player} inventory and buy list.<br>
+	 * The data is used to update the client on available items for purchase.
+	 * @param sendType The type of message being sent.
+	 * @param player The {@code Player} object providing the item and currency data.
+	 */
 	public PrivateStoreManageListBuy(int sendType, Player player)
 	{
 		_sendType = sendType;
@@ -56,8 +65,9 @@ public class PrivateStoreManageListBuy extends AbstractItemPacket
 		buffer.writeByte(_sendType);
 		if (_sendType == 2)
 		{
-			buffer.writeInt(_itemList.size());
-			buffer.writeInt(_itemList.size());
+			final int itemListSize = _itemList.size();
+			buffer.writeInt(itemListSize);
+			buffer.writeInt(itemListSize);
 			for (Item item : _itemList)
 			{
 				writeItem(item, buffer);

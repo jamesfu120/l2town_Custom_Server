@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17683" level="1" /> <!-- Steel Weapon Pack -->
 		</skills>
@@ -24,6 +25,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17684" level="1" /> <!-- Steel Armor Pack -->
 		</skills>

@@ -2149,12 +2149,6 @@
 					<value level="9">-5</value>
 					<value level="10">-7</value>
 					<value level="11">-10</value>
-					<value level="12">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="13">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="14">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="15">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="16">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="17">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>PER</mode>
 				<magicType>0</magicType>
@@ -2167,12 +2161,6 @@
 					<value level="9">-5</value>
 					<value level="10">-7</value>
 					<value level="11">-10</value>
-					<value level="12">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="13">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="14">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="15">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="16">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="17">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>PER</mode>
 				<magicType>1</magicType>
@@ -2185,12 +2173,6 @@
 					<value level="9">-5</value>
 					<value level="10">-7</value>
 					<value level="11">-10</value>
-					<value level="12">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="13">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="14">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="15">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="16">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="17">-10</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>PER</mode>
 				<magicType>3</magicType>
@@ -2270,12 +2252,6 @@
 					<value level="9">-6</value>
 					<value level="10">-8</value>
 					<value level="11">-12</value>
-					<value level="12">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="13">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="14">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="15">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="16">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="17">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>PER</mode>
 				<magicType>0</magicType>
@@ -2288,12 +2264,6 @@
 					<value level="9">-6</value>
 					<value level="10">-8</value>
 					<value level="11">-12</value>
-					<value level="12">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="13">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="14">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="15">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="16">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="17">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>PER</mode>
 				<magicType>1</magicType>
@@ -2306,12 +2276,6 @@
 					<value level="9">-6</value>
 					<value level="10">-8</value>
 					<value level="11">-12</value>
-					<value level="12">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="13">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="14">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="15">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="16">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="17">-12</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>PER</mode>
 				<magicType>3</magicType>
@@ -5411,6 +5375,7 @@
 			<value level="10">97</value>
 		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="HpDrain">
 				<power>

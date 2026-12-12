@@ -22,7 +22,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -30,24 +30,43 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Harvesting effect implementation.
+ * This class handles the logic for the harvesting effect.<br>
+ * It manages how items are gathered or processed during a skill execution.
  * @author l3x, Zoey76
  */
 public class Harvesting extends AbstractEffect
 {
-	public Harvesting(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code Harvesting} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Harvesting(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when a harvesting effect begins.<br>
+	 * It checks if the {@code effector} is a player and the {@code effected} is a dead monster.<br>
+	 * It validates ownership, calculates success, and rewards the player with items.
+	 * @param effector The creature who initiated the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effector == null) || (effected == null) || !effector.isPlayer() || !effected.isMonster() || !effected.isDead())
 		{
@@ -64,24 +83,25 @@ public class Harvesting extends AbstractEffect
 		{
 			if (calcSuccess(player, monster))
 			{
-				final ItemHolder item = monster.takeHarvest();
-				if (item != null)
+				final ItemHolder harvestedItem = monster.takeHarvest();
+				if (harvestedItem != null)
 				{
 					// Add item
-					player.getInventory().addItem(ItemProcessType.REWARD, item.getId(), item.getCount(), player, monster);
+					player.getInventory().addItem(ItemProcessType.REWARD, harvestedItem.getId(), harvestedItem.getCount(), player, monster);
 					
 					// Send system msg
 					SystemMessage sm = null;
-					if (item.getCount() == 1)
+					final long count = harvestedItem.getCount();
+					if (count == 1)
 					{
 						sm = new SystemMessage(SystemMessageId.YOU_HAVE_OBTAINED_S1);
-						sm.addItemName(item.getId());
+						sm.addItemName(harvestedItem.getId());
 					}
 					else
 					{
 						sm = new SystemMessage(SystemMessageId.YOU_HAVE_OBTAINED_S2_S1);
-						sm.addItemName(item.getId());
-						sm.addLong(item.getCount());
+						sm.addItemName(harvestedItem.getId());
+						sm.addLong(count);
 					}
 					
 					player.sendPacket(sm);
@@ -89,18 +109,19 @@ public class Harvesting extends AbstractEffect
 					// Send msg to party.
 					if (player.isInParty())
 					{
-						if (item.getCount() == 1)
+						final String name = player.getName();
+						if (count == 1)
 						{
 							sm = new SystemMessage(SystemMessageId.C1_HARVESTED_S2);
-							sm.addString(player.getName());
-							sm.addItemName(item.getId());
+							sm.addString(name);
+							sm.addItemName(harvestedItem.getId());
 						}
 						else
 						{
 							sm = new SystemMessage(SystemMessageId.C1_HARVESTED_S3_S2_S);
-							sm.addString(player.getName());
-							sm.addLong(item.getCount());
-							sm.addItemName(item.getId());
+							sm.addString(name);
+							sm.addLong(count);
+							sm.addItemName(harvestedItem.getId());
 						}
 						
 						player.getParty().broadcastToPartyMembers(player, sm);
@@ -118,6 +139,15 @@ public class Harvesting extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Calculates the success rate of a harvesting action.<br>
+	 * It compares the levels of the {@code Player} and the {@code Monster}.<br>
+	 * A penalty is applied if the level difference exceeds 5.<br>
+	 * The result is determined by a random roll against the final success chance.
+	 * @param player The {@code Player} attempting the action.
+	 * @param target The {@code Monster} being targeted.
+	 * @return {@code true} if the harvest is successful, {@code false} otherwise.
+	 */
 	private static boolean calcSuccess(Player player, Monster target)
 	{
 		final int levelPlayer = player.getLevel();

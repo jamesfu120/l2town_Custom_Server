@@ -84,6 +84,11 @@ public class Q10886_SaviorsPathSearchTheRefinery extends Quest
 			}
 			case "34425-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if ((player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();

@@ -425,6 +425,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49417" name="Spirit Energy" type="EtcItem">
 		<!-- Not used. -->
@@ -432,6 +433,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49418" name="Cube of Sayha" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 d. Double-click to obtain 1 Scroll: Summon Storm and 1 Sayha's Treasure Chest. (Can be used only once a day.) -->
@@ -445,6 +447,7 @@
 		<set name="time" val="43200" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49420" min="1" max="1" chance="100" /> <!-- Scroll: Summon Storm - Sealed -->
 			<item id="49434" min="1" max="1" chance="100" /> <!-- Sayha's Treasure Chest - Sealed -->
@@ -465,6 +468,7 @@
 		<set name="time" val="129600" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49420" min="1" max="1" chance="100" /> <!-- Scroll: Summon Storm - Sealed -->
 			<item id="49434" min="1" max="1" chance="100" /> <!-- Sayha's Treasure Chest - Sealed -->
@@ -501,6 +505,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49418" min="1" max="1" chance="100" /> <!-- Cube of Sayha - 30-day -->
 		</capsuled_items>
@@ -518,6 +523,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49419" min="1" max="1" chance="100" /> <!-- Cube of Sayha - 90-day -->
 		</capsuled_items>
@@ -528,6 +534,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49424" name="Spellbook: Fell Swoop" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Fell Swoop skill. <Class>. Warlord. <Skill effect>. Increases a number of attacked enemies. -->
@@ -535,6 +542,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49425" name="Spellbook: Dynamic Recovery" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Dynamic Recovery skill. <Class>. Destroyer. <Skill effect>. Momentarily recovers HP. -->
@@ -542,6 +550,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49426" name="Spellbook: Break Duress" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Break Duress skill. <Class>. Tyrant. <Skill effect>. Uses spirit energy to remove Paralysis, Shock or Sleep debuffs. -->
@@ -549,6 +558,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49427" name="Spellbook: Shield Deflect Magic" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Shield Deflect Magic skill. <Classes>. Paladin, Dark Avenger, Temple Knight, Shillien Knight. <Skill effect>. Reflects attack magic back to the enemy. -->
@@ -556,6 +566,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49428" name="Spellbook: Aegis" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Aegis skill. <Classes>. Temple Knight, Shillien Knight. <Skill effect>. Enables Shield Defense for attacks from all directions. -->
@@ -563,6 +574,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49429" name="Spellbook: Hide" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Hide skill. <Classes>. Treasure Hunter, Plains Walker, Abyss Walker. <Skill effect>. Grants invisibility. The effect is cancelled upon any action except movement. -->
@@ -570,6 +582,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49430" name="Spellbook: Mystic Immunity" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Mystic Immunity skill. <Class>. Prophet. <Skill effect>. Grants immunity to debuffs and anomalies. -->
@@ -577,6 +590,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49431" name="Spellbook: Divine Power" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Divine Power skill. <Class>. Bishop. <Skill effect>. Increases Healing Power. -->
@@ -584,6 +598,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49432" name="Spellbook: Stigma of Shillien" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Shillien's Stigma skill. -->
@@ -591,6 +606,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49433" name="Amulet: Chant of Battle" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. An amulet for learning the Chant of Battle skill. <Class>. Warcryer. <Skill effect>. Decreases received P. Critical Rate, increases P. Atk. -->
@@ -598,6 +614,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49434" name="Sayha's Treasure Chest" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -611,6 +628,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32050" level="1" /> <!-- Sayha's Treasure Chest -->
 		</skills>
@@ -882,6 +900,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49436" min="1" max="1" chance="100" /> <!-- Blue Mackerel - One-handed Sword - 7-day -->
 		</capsuled_items>
@@ -895,6 +914,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49437" min="1" max="1" chance="100" /> <!-- Trumpetfish - Dagger - 7-day -->
 		</capsuled_items>
@@ -908,6 +928,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49438" min="1" max="1" chance="100" /> <!-- Shark - Two-handed Sword - 7-day -->
 		</capsuled_items>
@@ -921,6 +942,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49439" min="1" max="1" chance="100" /> <!-- Squid - Spear - 7-day -->
 		</capsuled_items>
@@ -934,6 +956,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49440" min="1" max="1" chance="100" /> <!-- Sea Horse - Two-handed Blunt Weapon (Magic) - 7-day -->
 		</capsuled_items>
@@ -947,6 +970,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49441" min="1" max="1" chance="100" /> <!-- Lobster - Fist Weapon - 7-day -->
 		</capsuled_items>
@@ -960,6 +984,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49442" min="1" max="1" chance="100" /> <!-- Giant Crab - Bow - 7-day -->
 		</capsuled_items>
@@ -973,6 +998,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49443" min="1" max="1" chance="100" /> <!-- Turtle - Shield - 7-day -->
 		</capsuled_items>
@@ -986,6 +1012,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49444" min="1" max="1" chance="100" /> <!-- Blue Mackerel - Dual Swords - 7-day -->
 		</capsuled_items>
@@ -999,6 +1026,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49445" min="1" max="1" chance="100" /> <!-- Blue Mackerel - One-handed Blunt Weapon - 7-day -->
 		</capsuled_items>
@@ -1012,6 +1040,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49416" min="5" max="5" chance="100" /> <!-- Razor Spirit (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -1207,6 +1236,18 @@
 		</stats>
 		<skills>
 			<skill id="35006" level="1" /> <!-- Fire Dragon Pendant -->
+			<skill id="35007" level="1" type="ON_ENCHANT" type_value="1" /> <!-- +1 Fire Dragon Pendant -->
+			<skill id="35007" level="2" type="ON_ENCHANT" type_value="2" /> <!-- +2 Fire Dragon Pendant -->
+			<skill id="35007" level="3" type="ON_ENCHANT" type_value="3" /> <!-- +3 Fire Dragon Pendant -->
+			<skill id="35007" level="4" type="ON_ENCHANT" type_value="4" /> <!-- +4 Fire Dragon Pendant -->
+			<skill id="35007" level="5" type="ON_ENCHANT" type_value="5" /> <!-- +5 Fire Dragon Pendant -->
+			<skill id="35007" level="6" type="ON_ENCHANT" type_value="6" /> <!-- +6 Fire Dragon Pendant -->
+			<skill id="35007" level="7" type="ON_ENCHANT" type_value="7" /> <!-- +7 Fire Dragon Pendant -->
+			<skill id="35007" level="8" type="ON_ENCHANT" type_value="8" /> <!-- +8 Fire Dragon Pendant -->
+			<skill id="35007" level="9" type="ON_ENCHANT" type_value="9" /> <!-- +9 Fire Dragon Pendant -->
+			<skill id="35007" level="10" type="ON_ENCHANT" type_value="10" /> <!-- +10 Fire Dragon Pendant -->
+			<skill id="35000" level="1" type="ON_ENCHANT" type_value="9" /> <!-- Fire Dragon's Blessing -->
+			<skill id="35001" level="1" type="ON_ENCHANT" type_value="10" /> <!-- Fire Dragon's Protection -->
 		</skills>
 	</item>
 	<item id="49468" name="Earth Dragon Pendant" additionalName="Sealed" type="Armor">
@@ -1226,6 +1267,18 @@
 		</stats>
 		<skills>
 			<skill id="35004" level="1" /> <!-- Earth Dragon Pendant -->
+			<skill id="35005" level="1" type="ON_ENCHANT" type_value="1" /> <!-- +1 Earth Dragon Pendant -->
+			<skill id="35005" level="2" type="ON_ENCHANT" type_value="2" /> <!-- +2 Earth Dragon Pendant -->
+			<skill id="35005" level="3" type="ON_ENCHANT" type_value="3" /> <!-- +3 Earth Dragon Pendant -->
+			<skill id="35005" level="4" type="ON_ENCHANT" type_value="4" /> <!-- +4 Earth Dragon Pendant -->
+			<skill id="35005" level="5" type="ON_ENCHANT" type_value="5" /> <!-- +5 Earth Dragon Pendant -->
+			<skill id="35005" level="6" type="ON_ENCHANT" type_value="6" /> <!-- +6 Earth Dragon Pendant -->
+			<skill id="35005" level="7" type="ON_ENCHANT" type_value="7" /> <!-- +7 Earth Dragon Pendant -->
+			<skill id="35005" level="8" type="ON_ENCHANT" type_value="8" /> <!-- +8 Earth Dragon Pendant -->
+			<skill id="35005" level="9" type="ON_ENCHANT" type_value="9" /> <!-- +9 Earth Dragon Pendant -->
+			<skill id="35005" level="10" type="ON_ENCHANT" type_value="10" /> <!-- +10 Earth Dragon Pendant -->
+			<skill id="35002" level="1" type="ON_ENCHANT" type_value="9" /> <!-- Earth Dragon's Breath -->
+			<skill id="35003" level="1" type="ON_ENCHANT" type_value="10" /> <!-- Earth Dragon's Defense -->
 		</skills>
 	</item>
 	<item id="49469" name="Pendant Polish" type="EtcItem">
@@ -1270,6 +1323,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49467" min="1" max="1" chance="100" /> <!-- Fire Dragon Pendant - Sealed -->
 			<item id="49469" min="10" max="10" chance="100" /> <!-- Pendant Polish -->
@@ -1284,6 +1338,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49468" min="1" max="1" chance="100" /> <!-- Earth Dragon Pendant - Sealed -->
 			<item id="49469" min="10" max="10" chance="100" /> <!-- Pendant Polish -->
@@ -1301,6 +1356,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13519" min="1" max="1" chance="100" /> <!-- Black Mask (STR +1, INT +1) -->
 			<item id="49081" min="30" max="30" chance="100" /> <!-- XP Growth Scroll -->
@@ -1314,6 +1370,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49475" name="Scroll Fragment: Enchant Armor" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Not used. Can be sold for adena to any trader. -->
@@ -1322,6 +1379,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49476" name="Refined Scroll Part: Enchant Weapon" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Not used. Can be sold for adena to any trader. -->
@@ -1330,6 +1388,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49477" name="Queen Ant's Ring Lv. 1" additionalName="15-day" type="Armor">
 		<!-- <Properties>. P. Atk. +4%. M. Atk. +4%. P. Accuracy +1. M. Accuracy +1. Max MP +9. Infection Atk. Rate and Resistance +10%. Available for 15 d. Effects of two identical rings do not stack. Cannot be enchanted. -->
@@ -1361,6 +1420,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49479" name="Stable Scroll Part: Enchant Weapon" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Not used. Can be sold for adena to any trader. -->
@@ -1369,6 +1429,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49480" name="Stable Scroll Part: Enchant Armor" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Not used. Can be sold for adena to any trader. -->
@@ -1377,6 +1438,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49481" name="Stable Scroll: Enchant D-grade Armor" type="EtcItem">
 		<!-- A scroll for enchanting D-grade upper armor/ lower armor/ full-body armor/ helmets/ gloves/ boots/ sigils/ shields. <font color=eeaa22>Enchanting is safe up to +4. In case of failure, the enchant value remains the same.</font>. <font color=ff6666>Cannot be used with armor and accessories enchanted to +6 and higher.</font>. <font color=ff6666>Cannot be used for mass enchanting.</font> -->
@@ -1483,6 +1545,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49488" name="Hero's Top-grade HP Replenishing Potion" additionalName="Sealed" type="EtcItem">
 		<!-- Magical potion that quickly restores HP. Lasts 15 sec. -->
@@ -1517,6 +1580,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49474" min="1" max="1" chance="20" /> <!-- Scroll Fragment: Enchant Weapon - Not Available - Not available -->
 			<item id="49475" min="1" max="1" chance="50" /> <!-- Scroll Fragment: Enchant Armor - Not Available - Not available -->
@@ -1538,6 +1602,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45492" min="1" max="1" chance="100" /> <!-- Fishing Rod - 1-day -->
 			<item id="49487" min="1" max="1" chance="100" /> <!-- Soulshot Ticket (Tradable within account) - Sealed -->
@@ -1556,6 +1621,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70" min="1" max="1" chance="7.692307" /> <!-- Claymore -->
 			<item id="159" min="1" max="1" chance="7.692307" /> <!-- Bonebreaker -->
@@ -1584,6 +1650,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="135" min="1" max="1" chance="7.692307" /> <!-- Samurai Long Sword -->
 			<item id="204" min="1" max="1" chance="7.692307" /> <!-- Deadman's Staff -->
@@ -1634,6 +1701,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3927" min="1" max="1" chance="100" /> <!-- Scroll: Death Whisper -->
 			<item id="3929" min="1" max="1" chance="100" /> <!-- Scroll: Acumen -->
@@ -1676,6 +1744,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39071" level="1" /> <!-- Luck Cube -->
 		</skills>
@@ -1692,6 +1761,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45492" min="1" max="1" chance="100" /> <!-- Fishing Rod - 1-day -->
 			<item id="49487" min="1" max="1" chance="100" /> <!-- Soulshot Ticket (Tradable within account) - Sealed -->
@@ -1709,6 +1779,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13015" min="1" max="1" chance="100" /> <!-- My Teleport Book -->
 			<item id="13016" min="30" max="30" chance="100" /> <!-- My Teleport Scroll -->

@@ -1,0 +1,105 @@
+/*
+ * This file is part of the L2J Mobius project.
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+package ai.areas.TalkingIsland;
+
+import org.l2jmobius.gameserver.entity.Location;
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.geoengine.GeoEngine;
+import org.l2jmobius.gameserver.mechanics.script.Script;
+import org.l2jmobius.gameserver.network.NpcStringId;
+import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.util.LocationUtil;
+
+/**
+ * Defines the artificial intelligence behavior for the {@code Morgan} NPC.<br>
+ * This class handles the logic and interactions for this specific character on Talking Island.
+ * @author St3eT
+ */
+public class Morgan extends Script
+{
+	// NPC
+	private static final int MORGAN = 33121;
+	
+	/**
+	 * Private constructor for the {@code Morgan} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
+	private Morgan()
+	{
+		addSpawnId(MORGAN);
+	}
+	
+	/**
+	 * Handles specific events for the {@code Morgan} script.<br>
+	 * It processes movement and shouting logic for the NPC.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("NPC_MOVE"))
+		{
+			if (getRandomBoolean())
+			{
+				final Location randomLoc = LocationUtil.getRandomLocation(npc.getSpawn().getLocation(), 0, 500);
+				addMoveToDesire(npc, GeoEngine.getInstance().getValidLocation(npc.getLocation().getX(), npc.getLocation().getY(), npc.getLocation().getZ(), randomLoc.getX(), randomLoc.getY(), randomLoc.getZ(), npc.getInstanceWorld()), 23);
+			}
+			
+			startScriptTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc);
+		}
+		else if (event.equals("NPC_SHOUT"))
+		{
+			final int rand = getRandom(3);
+			if (rand == 0)
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DON_T_GO_HUNTING_WITHOUT_SOULSHOT);
+			}
+			else if (rand == 1)
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.BELOW_LEVEL_75_BE_SURE_TO_RECEIVE_NEWBIE_BUFFS);
+			}
+			
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} is first created.<br>
+	 * It initializes the quest timers for the NPC.<br>
+	 * The timers trigger specific events like moving or shouting.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		startScriptTimer("NPC_MOVE", (10 + getRandom(5)) * 1000, npc);
+		startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
+	}
+	
+	/**
+	 * This is the entry point for the {@code Morgan} class.<br>
+	 * It initializes a new instance of the {@code Morgan} object.
+	 * @param args Command line arguments passed to the program.
+	 */
+	public static void main(String[] args)
+	{
+		new Morgan();
+	}
+}

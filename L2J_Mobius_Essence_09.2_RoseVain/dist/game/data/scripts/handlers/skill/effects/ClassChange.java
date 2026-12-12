@@ -25,6 +25,7 @@ import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.SubclassInfoType;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -45,6 +46,9 @@ import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for changing a player's character class.<br>
+ * This effect manages all necessary updates to the {@code Player} state and related data.<br>
+ * It ensures that visual effects, party status, and skill lists are synchronized correctly.
  * @author Sdw, Mobius
  */
 public class ClassChange extends AbstractEffect
@@ -53,17 +57,36 @@ public class ClassChange extends AbstractEffect
 	
 	private final int _index;
 	
+	/**
+	 * Creates a new {@code ClassChange} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public ClassChange(StatSet params)
 	{
 		_index = params.getInt("index", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the class change effect immediately.<br>
+	 * This method handles the logic for switching a player's active class.<br>
+	 * It validates the player state before applying the new class and updating all necessary data.
+	 * @param effector The creature who initiated the action.
+	 * @param effected The creature who is receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this change.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -104,32 +127,33 @@ public class ClassChange extends AbstractEffect
 			player.broadcastUserInfo();
 			player.sendStorageMaxCount();
 			
-			BuffInfo info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_COMBAT);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_PDEF);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_MDEF);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_PATK);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_MATK);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_PATK);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_STR);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_DEX);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_INT);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_WIT);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_DEX);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
-			info = player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_CON);
-			player.getEffectList().remove(info, SkillFinishType.REMOVED, true, true);
+			final EffectList effectList = player.getEffectList();
+			BuffInfo info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_COMBAT);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_PDEF);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_MDEF);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_PATK);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_MATK);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_PATK);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_STR);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_DEX);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_INT);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_WIT);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_DEX);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
+			info = effectList.getFirstBuffInfoByAbnormalType(AbnormalType.STAT_SKILL_CON);
+			effectList.remove(info, SkillFinishType.REMOVED, true, true);
 			
 			player.sendPacket(new AcquireSkillList(player));
 			player.sendPacket(new ExSubjobInfo(player, SubclassInfoType.CLASS_CHANGED));
@@ -162,24 +186,25 @@ public class ClassChange extends AbstractEffect
 				
 				player.removeAutoShortcut(shortcut.getSlot(), shortcut.getPage());
 				
-				if (player.getAutoUseSettings().isAutoSkill(shortcut.getId()))
+				final int shortcutId = shortcut.getId();
+				if (player.getAutoUseSettings().isAutoSkill(shortcutId))
 				{
-					final Skill knownSkill = player.getKnownSkill(shortcut.getId());
+					final Skill knownSkill = player.getKnownSkill(shortcutId);
 					if (knownSkill != null)
 					{
 						if (knownSkill.hasNegativeEffect())
 						{
-							AutoUseTaskManager.getInstance().removeAutoSkill(player, shortcut.getId());
+							AutoUseTaskManager.getInstance().removeAutoSkill(player, shortcutId);
 						}
 						else
 						{
-							AutoUseTaskManager.getInstance().removeAutoBuff(player, shortcut.getId());
+							AutoUseTaskManager.getInstance().removeAutoBuff(player, shortcutId);
 						}
 					}
 				}
 				else
 				{
-					final Item knownItem = player.getInventory().getItemByObjectId(shortcut.getId());
+					final Item knownItem = player.getInventory().getItemByObjectId(shortcutId);
 					if (knownItem != null)
 					{
 						if (knownItem.isPotion())

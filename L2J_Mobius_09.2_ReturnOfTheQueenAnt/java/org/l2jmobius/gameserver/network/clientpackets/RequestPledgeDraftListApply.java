@@ -24,6 +24,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to apply for a pledge draft list.<br>
+ * This packet processes the selection of a {@code Clan} entry by the player.<br>
+ * It interacts with the {@code ClanEntryManager} to update the pledge status.
  * @author Sdw
  */
 public class RequestPledgeDraftListApply extends ClientPacket
@@ -48,7 +51,8 @@ public class RequestPledgeDraftListApply extends ClientPacket
 		}
 		
 		final Clan clan = player.getClan();
-		if ((clan == null) || (clan.getLeader().getObjectId() != player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if ((clan == null) || (clan.getLeader().getObjectId() != objectId))
 		{
 			player.sendPacket(SystemMessageId.ONLY_THE_CLAN_LEADER_OR_SOMEONE_WITH_RANK_MANAGEMENT_AUTHORITY_MAY_REGISTER_THE_CLAN);
 			return;
@@ -58,7 +62,7 @@ public class RequestPledgeDraftListApply extends ClientPacket
 		{
 			case 0: // remove
 			{
-				if (ClanEntryManager.getInstance().removeFromWaitingList(player.getObjectId()))
+				if (ClanEntryManager.getInstance().removeFromWaitingList(objectId))
 				{
 					player.sendPacket(SystemMessageId.ENTRY_APPLICATION_CANCELLED_YOU_MAY_APPLY_TO_A_NEW_CLAN_AFTER_5_MINUTES);
 				}
@@ -66,15 +70,15 @@ public class RequestPledgeDraftListApply extends ClientPacket
 			}
 			case 1: // add
 			{
-				final PledgeWaitingInfo pledgeDraftList = new PledgeWaitingInfo(player.getObjectId(), player.getLevel(), _karma, player.getPlayerClass().getId(), player.getName());
-				if (ClanEntryManager.getInstance().addToWaitingList(player.getObjectId(), pledgeDraftList))
+				final PledgeWaitingInfo pledgeDraftList = new PledgeWaitingInfo(objectId, player.getLevel(), _karma, player.getPlayerClass().getId(), player.getName());
+				if (ClanEntryManager.getInstance().addToWaitingList(objectId, pledgeDraftList))
 				{
 					player.sendPacket(SystemMessageId.YOU_HAVE_JOINED_THE_WAITING_LIST_IF_YOU_DO_NOT_JOIN_ANY_CLAN_IN_30_DAYS_YOUR_CHARACTER_WILL_BE_REMOVED_FROM_THE_LIST_IF_EXIT_WAITING_LIST_IS_USED_YOU_WILL_NOT_BE_ABLE_TO_JOIN_THE_WAITING_LIST_FOR_5_MINUTES);
 				}
 				else
 				{
 					final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_MAY_APPLY_FOR_ENTRY_AFTER_S1_MINUTE_S_DUE_TO_CANCELLING_YOUR_APPLICATION);
-					sm.addLong(ClanEntryManager.getInstance().getPlayerLockTime(player.getObjectId()));
+					sm.addLong(ClanEntryManager.getInstance().getPlayerLockTime(objectId));
 					player.sendPacket(sm);
 				}
 				break;

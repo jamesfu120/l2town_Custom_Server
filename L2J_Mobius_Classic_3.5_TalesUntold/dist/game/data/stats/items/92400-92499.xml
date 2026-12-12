@@ -286,6 +286,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92412" name="Sealed Power Powder" type="EtcItem">
 		<!-- Collect Sealed Power Powder and other consumables and take them to the Store Manager to exchange for Special Dragon's Fruit Lv. 2, Dragon's Special Elixir Lv. 2. -->
@@ -294,6 +295,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92413" name="Mystery Box Lv. 1" type="EtcItem">
 		<!-- Double-click to obtain one of the following: Mystery Box Lv. 2, Sayha's Blessing, Dragon Pendant. -->
@@ -305,6 +307,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92414" name="Mystery Box Lv. 2" type="EtcItem">
 		<!-- Double-click to obtain one of various items such as Mystery Box Lv. 3, Sayha's Blessing, Dragon Pendant. -->
@@ -316,6 +319,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92415" name="Mystery Box Lv. 3" type="EtcItem">
 		<!-- Double-click to obtain one of various items such as Mystery Box Lv. 4, Sayha's Blessing, XP Boost Scroll, Dragon Pendant. -->
@@ -327,6 +331,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92416" name="Mystery Box Lv. 4" type="EtcItem">
 		<!-- Double-click to obtain one of various items such as Mystery Box Lv. 5, Sayha's Blessing, Battle Scroll, Dragon's Belt Box. -->
@@ -336,6 +341,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92417" name="Mystery Box Lv. 5" type="EtcItem">
 		<!-- Double-click to obtain one of various items such as Mystery Box Lv. 6, Sayha's Benefaction, Agathion Exchange Ticket. -->
@@ -345,6 +351,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92418" name="Mystery Box Lv. 6" type="EtcItem">
 		<!-- Double-click to obtain one of various items such as Mystery Box Lv. 7, Sayha's Storm, Magic Lamp Acceleration Potion, Lv. 3 Gem. -->
@@ -354,6 +361,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92419" name="Mystery Box Lv. 7" type="EtcItem">
 		<!-- Double-click to obtain one of various items such as Mystery Box Lv. 8, Magic Lamp Acceleration Potion, A-grade weapon. -->
@@ -363,6 +371,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92420" name="Mystery Box Lv. 8" type="EtcItem">
 		<!-- Double-click to obtain one of various items such as Antharas' Earring, Talisman of Baium, Brooch Lv. 4. -->
@@ -372,6 +381,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92421" name="Queen Ant's Stone Crasher" type="Weapon">
 		<set name="icon" val="icon.special_weapon_onehandblunt" />
@@ -419,6 +429,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92423" name="Tower of Insolence Stone of Memory: 2nd Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 2nd Floor. -->
@@ -429,6 +440,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92424" name="Tower of Insolence Stone of Memory: 3rd Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 3rd Floor. -->
@@ -439,6 +451,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92425" name="Tower of Insolence Stone of Memory: 4th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 4th Floor. -->
@@ -449,6 +462,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92426" name="Tower of Insolence Stone of Memory: 5th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 5th Floor. -->
@@ -459,6 +473,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92427" name="Tower of Insolence Stone of Memory: 6th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 6th Floor. -->
@@ -469,6 +484,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92428" name="Tower of Insolence Stone of Memory: 7th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 7th Floor. -->
@@ -479,6 +495,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92429" name="Tower of Insolence Stone of Memory: 8th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 8th Floor. -->
@@ -489,6 +506,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92430" name="Tower of Insolence Stone of Memory: 9th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 9th Floor. -->
@@ -499,6 +517,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92431" name="Tower of Insolence Stone of Memory: 10th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 10th Floor. -->
@@ -509,6 +528,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92432" name="Tower of Insolence Stone of Memory: 11th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 11th Floor. -->
@@ -519,6 +539,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92433" name="Tower of Insolence Stone of Memory: 12th Floor" type="EtcItem">
 		<!-- Takes you to the Tower of Insolence: 12th Floor. -->
@@ -529,6 +550,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92434" name="Mystery Talisman Box" type="EtcItem">
 		<!-- Double-click to obtain one of various items such as Talisman Pack Lv. 1, Talisman - Speed. -->
@@ -543,6 +565,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91076" min="1" max="1" chance="20" /> <!-- Venir's Talisman Piece -->
 			<item id="91767" min="1" max="1" chance="20" /> <!-- Aden Talisman Enchant Package -->
@@ -564,6 +587,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92436" min="1" max="1" chance="20" /> <!-- Mystery Talisman Pack Lv. 2 -->
 			<item id="92443" min="1" max="1" chance="20" /> <!-- +1 Aden Talisman Box -->
@@ -585,6 +609,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92437" min="1" max="1" chance="20" /> <!-- Mystery Talisman Pack Lv. 3 -->
 			<item id="92444" min="1" max="1" chance="20" /> <!-- +2 Aden Talisman Box -->
@@ -606,6 +631,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92438" min="1" max="1" chance="20" /> <!-- Mystery Talisman Pack Lv. 4 -->
 			<item id="92445" min="1" max="1" chance="20" /> <!-- +3 Aden Talisman Box -->
@@ -627,6 +653,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92439" min="1" max="1" chance="20" /> <!-- Mystery Talisman Pack Lv. 5 -->
 			<item id="92446" min="1" max="1" chance="20" /> <!-- +4 Aden Talisman Box -->
@@ -648,6 +675,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92440" min="1" max="1" chance="20" /> <!-- Mystery Talisman Pack Lv. 6 -->
 			<item id="92447" min="1" max="1" chance="20" /> <!-- +5 Aden Talisman Box -->
@@ -669,6 +697,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92441" min="1" max="1" chance="20" /> <!-- Mystery Talisman Pack Lv. 7 -->
 			<item id="92448" min="1" max="1" chance="20" /> <!-- +6 Aden Talisman Box -->
@@ -690,6 +719,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92442" min="1" max="1" chance="20" /> <!-- Mystery Talisman Pack Lv. 8 -->
 			<item id="92449" min="1" max="1" chance="20" /> <!-- +7 Aden Talisman Box -->
@@ -711,6 +741,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49683" min="1" max="1" chance="20" /> <!-- Talisman of Baium -->
 			<item id="92450" min="1" max="1" chance="20" /> <!-- +8 Aden Talisman Box -->
@@ -730,6 +761,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Aden Talisman -->
 		</capsuled_items>
@@ -745,6 +777,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Aden Talisman -->
 		</capsuled_items>
@@ -760,6 +793,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Aden Talisman -->
 		</capsuled_items>
@@ -775,6 +809,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Aden Talisman -->
 		</capsuled_items>
@@ -790,6 +825,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Aden Talisman -->
 		</capsuled_items>
@@ -805,6 +841,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="6" maxEnchant="6" chance="100" /> <!-- Aden Talisman -->
 		</capsuled_items>
@@ -820,6 +857,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Aden Talisman -->
 		</capsuled_items>
@@ -835,6 +873,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Aden Talisman -->
 		</capsuled_items>
@@ -850,6 +889,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -865,6 +905,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -880,6 +921,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -895,6 +937,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -910,6 +953,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -925,6 +969,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="6" maxEnchant="6" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -940,6 +985,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -955,6 +1001,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Eva's Talisman -->
 		</capsuled_items>
@@ -970,6 +1017,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -985,6 +1033,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="1" maxEnchant="1" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1000,6 +1049,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="2" maxEnchant="2" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1015,6 +1065,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="3" maxEnchant="3" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1030,6 +1081,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="4" maxEnchant="4" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1045,6 +1097,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="5" maxEnchant="5" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1060,6 +1113,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="6" maxEnchant="6" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1075,6 +1129,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="7" maxEnchant="7" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1090,6 +1145,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Talisman - Speed -->
 		</capsuled_items>
@@ -1105,6 +1161,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91077" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv1 -->
 		</capsuled_items>
@@ -1120,6 +1177,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91078" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv2 -->
 		</capsuled_items>
@@ -1135,6 +1193,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91079" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv3 -->
 		</capsuled_items>
@@ -1150,6 +1209,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91080" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv4 -->
 		</capsuled_items>
@@ -1165,6 +1225,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91081" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv5 -->
 		</capsuled_items>
@@ -1180,6 +1241,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91082" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv6 -->
 		</capsuled_items>
@@ -1195,6 +1257,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91083" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv7 -->
 		</capsuled_items>
@@ -1210,6 +1273,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91084" min="1" max="1" chance="100" /> <!-- Venir's Talisman Lv8 -->
 		</capsuled_items>
@@ -1221,6 +1285,7 @@
 		<set name="weight" val="2" />
 		<set name="price" val="1000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92477" name="Wood" type="EtcItem">
 		<!-- Ingredient to craft a Dwarven item. Ingredient for spears, swords (two-handed), blunt weapons (two-handed). -->
@@ -1229,6 +1294,7 @@
 		<set name="weight" val="2" />
 		<set name="price" val="1000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92478" name="Varnish" type="EtcItem">
 		<!-- Ingredient to craft a Dwarven item. Ingredient for accessories. -->
@@ -1237,6 +1303,7 @@
 		<set name="weight" val="2" />
 		<set name="price" val="1000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92479" name="Metallograph" type="EtcItem">
 		<!-- Ingredient to craft a Dwarven item. Ingredient for heavy armor. -->
@@ -1245,6 +1312,7 @@
 		<set name="weight" val="2" />
 		<set name="price" val="1000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92480" name="Leather" type="EtcItem">
 		<!-- Ingredient to craft a Dwarven item. Ingredient for light armor. -->
@@ -1253,6 +1321,7 @@
 		<set name="weight" val="2" />
 		<set name="price" val="1000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92481" name="Cloth" type="EtcItem">
 		<!-- Ingredient to craft a Dwarven item. Ingredient for robes. -->
@@ -1261,6 +1330,7 @@
 		<set name="weight" val="2" />
 		<set name="price" val="1000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92482" name="Item Points" type="EtcItem">
 		<set name="icon" val="icon.etc_pccafe_point_i00" />
@@ -1281,6 +1351,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="12500" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92484" name="Necklace of Wisdom Chain" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Necklace of Wisdom. Can be sold in any shop. -->
@@ -1289,6 +1360,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="12500" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92485" name="Blue Diamond Necklace Gem" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Blue Diamond Necklace. Can be sold in any shop. -->
@@ -1297,6 +1369,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="12500" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92486" name="Necklace of Devotion Chain" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Necklace of Devotion. Can be sold in any shop. -->
@@ -1305,6 +1378,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="54100" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92487" name="Necklace Chain of Magic" type="EtcItem">
 		<!-- Key material that Dwarves use to make a Magic Necklace. Can be sold in any shop. -->
@@ -1313,6 +1387,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="54100" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92488" name="Tiger's Eye Stone" type="EtcItem">
 		<!-- Key material that Dwarves use to make Tiger's Eye. Can be sold in any shop. -->
@@ -1321,6 +1396,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="54100" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92489" name="Elven Earring Beads" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Elven Earring. Can be sold in any shop. -->
@@ -1329,6 +1405,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="136000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92490" name="Elven Ring Piece" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Elven Ring. Can be sold in any shop. -->
@@ -1337,6 +1414,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="136000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92491" name="Elven Necklace Beads" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Elven Necklace. Can be sold in any shop. -->
@@ -1345,6 +1423,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="136000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92492" name="Onyx Beast's Eye Earring Gemstone" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Onyx Beast's Eye. Can be sold in any shop. -->
@@ -1353,6 +1432,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2650" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92493" name="Mithril Ring Wire" type="EtcItem">
 		<!-- Key material that Dwarves use to make a Mithril Ring. Can be sold in any shop. -->
@@ -1361,6 +1441,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="7960" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92494" name="Necklace of Darkness Gem" type="EtcItem">
 		<!-- Key material that Dwarves need to make a Necklace of Darkness. Can be sold in any shop. -->
@@ -1369,6 +1450,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="4970" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92495" name="Moonstone Earring Wire" type="EtcItem">
 		<!-- Key material that Dwarves use to make a Moonstone Earring. Can be sold in any shop. -->
@@ -1377,6 +1459,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="10200" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92496" name="Aquastone Ring Wire" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Aquastone Ring. Can be sold in any shop. -->
@@ -1385,6 +1468,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="6770" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92497" name="Aquastone Necklace Chain" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Aquastone Necklace. Can be sold in any shop. -->
@@ -1393,6 +1477,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="31800" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92498" name="Earring of Protection Gemstone" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Earring of Protection. Can be sold in any shop. -->
@@ -1401,6 +1486,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="19900" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92499" name="Ring of Protection Gemstone" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Ring of Protection. Can be sold in any shop. -->
@@ -1409,5 +1495,6 @@
 		<set name="weight" val="60" />
 		<set name="price" val="4680" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

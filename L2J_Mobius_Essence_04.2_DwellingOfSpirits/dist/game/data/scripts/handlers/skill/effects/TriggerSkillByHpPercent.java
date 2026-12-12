@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Triggers a specific skill when a creature's health falls below a certain percentage.<br>
+ * This effect listens for {@code OnCreatureHpChange} events to check the current HP threshold.
  * @author Mobius
  */
 public class TriggerSkillByHpPercent extends AbstractEffect
@@ -47,6 +49,11 @@ public class TriggerSkillByHpPercent extends AbstractEffect
 	private final Set<Integer> _isAffectedBySkillId = new HashSet<>();
 	private final Set<Integer> _isNotAffectedBySkillId = new HashSet<>();
 	
+	/**
+	 * Creates a new effect that triggers a skill based on health percentage.<br>
+	 * It reads the required values from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing configuration data.
+	 */
 	public TriggerSkillByHpPercent(StatSet params)
 	{
 		_skillId = params.getInt("skillId", 0);
@@ -71,6 +78,15 @@ public class TriggerSkillByHpPercent extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It attaches a listener to the {@code effected} creature.<br>
+	 * The listener monitors health changes to trigger skills.
+	 * @param effector The creature that caused the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -99,12 +115,27 @@ public class TriggerSkillByHpPercent extends AbstractEffect
 		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_HP_CHANGE, (OnCreatureHpChange event) -> onHpChange(event), this));
 	}
 	
+	/**
+	 * This method is called when the effect finishes.<br>
+	 * It removes the health change listener from the {@code effected} creature.<br>
+	 * This ensures that the effect no longer tracks health changes after it ends.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_HP_CHANGE, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * Handles the logic when a creature's health changes.<br>
+	 * It checks if the current health percentage is within the defined range.<br>
+	 * If it is, the skill is triggered on the creature if not already active.<br>
+	 * Otherwise, the skill effect is removed from the creature.
+	 * @param event The {@code OnCreatureHpChange} event containing the affected creature.
+	 */
 	private void onHpChange(OnCreatureHpChange event)
 	{
 		final Creature creature = event.getCreature();

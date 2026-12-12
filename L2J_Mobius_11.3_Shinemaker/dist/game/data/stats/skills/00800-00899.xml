@@ -150,7 +150,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>53</mpConsume>
 		<reuseDelay>3000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>11205</power>
@@ -1651,7 +1651,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>8</SHOCK>
+				<CONFUSION>8</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>5</amount>
@@ -1944,7 +1944,7 @@
 		<mpConsume>30</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="ManaDamOverTime">
 				<power>
@@ -2024,17 +2024,13 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -2285,6 +2281,7 @@
 		<itemConsumeId>2132</itemConsumeId> <!-- Gemstone B -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<conditions>
@@ -2303,8 +2300,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>24</mpConsume>
-		<mpInitialConsume>6</mpInitialConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -3305,7 +3301,7 @@
 		<mpConsume>25</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<soulMaxConsumeCount>1</soulMaxConsumeCount>
-		<trait>DISARM</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Disarm">
 			</effect>
@@ -3399,7 +3395,7 @@
 		<mpConsume>56</mpConsume>
 		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -3581,11 +3577,11 @@
 		<mpConsume>56</mpConsume>
 		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -3615,8 +3611,8 @@
 			<value level="10">84</value>
 			<value level="11">85</value>
 		</magicLevel>
-		<mpConsume>24</mpConsume>
-		<mpInitialConsume>6</mpInitialConsume>
+		<mpConsume>20</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>23000</reuseDelay>
 		<conditions>
@@ -3645,8 +3641,8 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>80</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>23000</reuseDelay>
 		<conditions>
 			<condition name="OpBlink">
@@ -3738,7 +3734,7 @@
 			<value level="11">75</value>
 		</mpConsume>
 		<reuseDelay>3000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -3829,7 +3825,7 @@
 			<value level="11">75</value>
 		</mpConsume>
 		<reuseDelay>3000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -4649,7 +4645,7 @@
 			<value level="6">75</value>
 		</mpConsume>
 		<reuseDelay>2000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-40</amount>

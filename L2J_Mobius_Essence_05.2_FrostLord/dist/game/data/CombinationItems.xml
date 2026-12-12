@@ -1,134 +1,134 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/CombinationItems.xsd">
-	<item one="90311" two="90311"> <!-- Brooch Lv. 1 / Brooch Lv. 1 -->
+	<item one="90311" two="90311" chance="25"> <!-- Brooch Lv. 1 / Brooch Lv. 1 -->
 		<reward id="90312" count="1" type="ON_SUCCESS" /> <!-- Brooch Lv. 2 -->
 		<reward id="90311" count="1" type="ON_FAILURE" /> <!-- Brooch Lv. 1 -->
 	</item>
-	<item one="90313" two="90313"> <!-- Topaz Lv. 1 - Sealed / Topaz Lv. 1 - Sealed -->
+	<item one="90313" two="90313" chance="65"> <!-- Topaz Lv. 1 - Sealed / Topaz Lv. 1 - Sealed -->
 		<reward id="90314" count="1" type="ON_SUCCESS" /> <!-- Topaz Lv. 2 - Sealed -->
 		<reward id="90313" count="1" type="ON_FAILURE" /> <!-- Topaz Lv. 1 - Sealed -->
 	</item>
-	<item one="90314" two="90314"> <!-- Topaz Lv. 2 - Sealed / Topaz Lv. 2 - Sealed -->
+	<item one="90314" two="90314" chance="40"> <!-- Topaz Lv. 2 - Sealed / Topaz Lv. 2 - Sealed -->
 		<reward id="90315" count="1" type="ON_SUCCESS" /> <!-- Topaz Lv. 3 - Sealed -->
 		<reward id="90314" count="1" type="ON_FAILURE" /> <!-- Topaz Lv. 2 - Sealed -->
 	</item>
-	<item one="90315" two="90315"> <!-- Topaz Lv. 3 - Sealed / Topaz Lv. 3 - Sealed -->
+	<item one="90315" two="90315" chance="20"> <!-- Topaz Lv. 3 - Sealed / Topaz Lv. 3 - Sealed -->
 		<reward id="90316" count="1" type="ON_SUCCESS" /> <!-- Topaz Lv. 4 - Sealed -->
 		<reward id="90315" count="1" type="ON_FAILURE" /> <!-- Topaz Lv. 3 - Sealed -->
 	</item>
-	<item one="90316" two="90316"> <!-- Topaz Lv. 4 - Sealed / Topaz Lv. 4 - Sealed -->
+	<item one="90316" two="90316" chance="10"> <!-- Topaz Lv. 4 - Sealed / Topaz Lv. 4 - Sealed -->
 		<reward id="90317" count="1" type="ON_SUCCESS" /> <!-- Topaz Lv. 5 - Sealed -->
 		<reward id="90316" count="1" type="ON_FAILURE" /> <!-- Topaz Lv. 4 - Sealed -->
 	</item>
-	<item one="90318" two="90318"> <!-- Garnet Lv. 1 - Sealed / Garnet Lv. 1 - Sealed -->
+	<item one="90318" two="90318" chance="65"> <!-- Garnet Lv. 1 - Sealed / Garnet Lv. 1 - Sealed -->
 		<reward id="90319" count="1" type="ON_SUCCESS" /> <!-- Garnet Lv. 2 - Sealed -->
 		<reward id="90318" count="1" type="ON_FAILURE" /> <!-- Garnet Lv. 1 - Sealed -->
 	</item>
-	<item one="90319" two="90319"> <!-- Garnet Lv. 2 - Sealed / Garnet Lv. 2 - Sealed -->
+	<item one="90319" two="90319" chance="40"> <!-- Garnet Lv. 2 - Sealed / Garnet Lv. 2 - Sealed -->
 		<reward id="90320" count="1" type="ON_SUCCESS" /> <!-- Garnet Lv. 3 - Sealed -->
 		<reward id="90319" count="1" type="ON_FAILURE" /> <!-- Garnet Lv. 2 - Sealed -->
 	</item>
-	<item one="90320" two="90320"> <!-- Garnet Lv. 3 - Sealed / Garnet Lv. 3 - Sealed -->
+	<item one="90320" two="90320" chance="20"> <!-- Garnet Lv. 3 - Sealed / Garnet Lv. 3 - Sealed -->
 		<reward id="90321" count="1" type="ON_SUCCESS" /> <!-- Garnet Lv. 4 - Sealed -->
 		<reward id="90320" count="1" type="ON_FAILURE" /> <!-- Garnet Lv. 3 - Sealed -->
 	</item>
-	<item one="90321" two="90321"> <!-- Garnet Lv. 4 - Sealed / Garnet Lv. 4 - Sealed -->
+	<item one="90321" two="90321" chance="10"> <!-- Garnet Lv. 4 - Sealed / Garnet Lv. 4 - Sealed -->
 		<reward id="90322" count="1" type="ON_SUCCESS" /> <!-- Garnet Lv. 5 - Sealed -->
 		<reward id="90321" count="1" type="ON_FAILURE" /> <!-- Garnet Lv. 4 - Sealed -->
 	</item>
-	<item one="90323" two="90323"> <!-- Jade Lv. 1 - Sealed / Jade Lv. 1 - Sealed -->
+	<item one="90323" two="90323" chance="65"> <!-- Jade Lv. 1 - Sealed / Jade Lv. 1 - Sealed -->
 		<reward id="90324" count="1" type="ON_SUCCESS" /> <!-- Jade Lv. 2 - Sealed -->
 		<reward id="90323" count="1" type="ON_FAILURE" /> <!-- Jade Lv. 1 - Sealed -->
 	</item>
-	<item one="90324" two="90324"> <!-- Jade Lv. 2 - Sealed / Jade Lv. 2 - Sealed -->
+	<item one="90324" two="90324" chance="40"> <!-- Jade Lv. 2 - Sealed / Jade Lv. 2 - Sealed -->
 		<reward id="90325" count="1" type="ON_SUCCESS" /> <!-- Jade Lv. 3 - Sealed -->
 		<reward id="90324" count="1" type="ON_FAILURE" /> <!-- Jade Lv. 2 - Sealed -->
 	</item>
-	<item one="90325" two="90325"> <!-- Jade Lv. 3 - Sealed / Jade Lv. 3 - Sealed -->
+	<item one="90325" two="90325" chance="20"> <!-- Jade Lv. 3 - Sealed / Jade Lv. 3 - Sealed -->
 		<reward id="90326" count="1" type="ON_SUCCESS" /> <!-- Jade Lv. 4 - Sealed -->
 		<reward id="90325" count="1" type="ON_FAILURE" /> <!-- Jade Lv. 3 - Sealed -->
 	</item>
-	<item one="90326" two="90326"> <!-- Jade Lv. 4 - Sealed / Jade Lv. 4 - Sealed -->
+	<item one="90326" two="90326" chance="10"> <!-- Jade Lv. 4 - Sealed / Jade Lv. 4 - Sealed -->
 		<reward id="90327" count="1" type="ON_SUCCESS" /> <!-- Jade Lv. 5 - Sealed -->
 		<reward id="90326" count="1" type="ON_FAILURE" /> <!-- Jade Lv. 4 - Sealed -->
 	</item>
-	<item one="90328" two="90328"> <!-- Ruby Lv. 1 - Sealed / Ruby Lv. 1 - Sealed -->
+	<item one="90328" two="90328" chance="65"> <!-- Ruby Lv. 1 - Sealed / Ruby Lv. 1 - Sealed -->
 		<reward id="90329" count="1" type="ON_SUCCESS" /> <!-- Ruby Lv. 2 - Sealed -->
 		<reward id="90328" count="1" type="ON_FAILURE" /> <!-- Ruby Lv. 1 - Sealed -->
 	</item>
-	<item one="90329" two="90329"> <!-- Ruby Lv. 2 - Sealed / Ruby Lv. 2 - Sealed -->
+	<item one="90329" two="90329" chance="40"> <!-- Ruby Lv. 2 - Sealed / Ruby Lv. 2 - Sealed -->
 		<reward id="90330" count="1" type="ON_SUCCESS" /> <!-- Ruby Lv. 3 - Sealed -->
 		<reward id="90329" count="1" type="ON_FAILURE" /> <!-- Ruby Lv. 2 - Sealed -->
 	</item>
-	<item one="90330" two="90330"> <!-- Ruby Lv. 3 - Sealed / Ruby Lv. 3 - Sealed -->
+	<item one="90330" two="90330" chance="20"> <!-- Ruby Lv. 3 - Sealed / Ruby Lv. 3 - Sealed -->
 		<reward id="90331" count="1" type="ON_SUCCESS" /> <!-- Ruby Lv. 4 - Sealed -->
 		<reward id="90330" count="1" type="ON_FAILURE" /> <!-- Ruby Lv. 3 - Sealed -->
 	</item>
-	<item one="90331" two="90331"> <!-- Ruby Lv. 4 - Sealed / Ruby Lv. 4 - Sealed -->
+	<item one="90331" two="90331" chance="10"> <!-- Ruby Lv. 4 - Sealed / Ruby Lv. 4 - Sealed -->
 		<reward id="90332" count="1" type="ON_SUCCESS" /> <!-- Ruby Lv. 5 - Sealed -->
 		<reward id="90331" count="1" type="ON_FAILURE" /> <!-- Ruby Lv. 4 - Sealed -->
 	</item>
-	<item one="90333" two="90333"> <!-- Sapphire Lv. 1 - Sealed / Sapphire Lv. 1 - Sealed -->
+	<item one="90333" two="90333" chance="65"> <!-- Sapphire Lv. 1 - Sealed / Sapphire Lv. 1 - Sealed -->
 		<reward id="90334" count="1" type="ON_SUCCESS" /> <!-- Sapphire Lv. 2 - Sealed -->
 		<reward id="90333" count="1" type="ON_FAILURE" /> <!-- Sapphire Lv. 1 - Sealed -->
 	</item>
-	<item one="90334" two="90334"> <!-- Sapphire Lv. 2 - Sealed / Sapphire Lv. 2 - Sealed -->
+	<item one="90334" two="90334" chance="40"> <!-- Sapphire Lv. 2 - Sealed / Sapphire Lv. 2 - Sealed -->
 		<reward id="90335" count="1" type="ON_SUCCESS" /> <!-- Sapphire Lv. 3 - Sealed -->
 		<reward id="90334" count="1" type="ON_FAILURE" /> <!-- Sapphire Lv. 2 - Sealed -->
 	</item>
-	<item one="90335" two="90335"> <!-- Sapphire Lv. 3 - Sealed / Sapphire Lv. 3 - Sealed -->
+	<item one="90335" two="90335" chance="20"> <!-- Sapphire Lv. 3 - Sealed / Sapphire Lv. 3 - Sealed -->
 		<reward id="90336" count="1" type="ON_SUCCESS" /> <!-- Sapphire Lv. 4 - Sealed -->
 		<reward id="90335" count="1" type="ON_FAILURE" /> <!-- Sapphire Lv. 3 - Sealed -->
 	</item>
-	<item one="90336" two="90336"> <!-- Sapphire Lv. 4 - Sealed / Sapphire Lv. 4 - Sealed -->
+	<item one="90336" two="90336" chance="10"> <!-- Sapphire Lv. 4 - Sealed / Sapphire Lv. 4 - Sealed -->
 		<reward id="90337" count="1" type="ON_SUCCESS" /> <!-- Sapphire Lv. 5 - Sealed -->
 		<reward id="90336" count="1" type="ON_FAILURE" /> <!-- Sapphire Lv. 4 - Sealed -->
 	</item>
-	<item one="90338" two="90338"> <!-- Diamond Lv. 1 - Sealed / Diamond Lv. 1 - Sealed -->
+	<item one="90338" two="90338" chance="65"> <!-- Diamond Lv. 1 - Sealed / Diamond Lv. 1 - Sealed -->
 		<reward id="90339" count="1" type="ON_SUCCESS" /> <!-- Diamond Lv. 2 - Sealed -->
 		<reward id="90338" count="1" type="ON_FAILURE" /> <!-- Diamond Lv. 1 - Sealed -->
 	</item>
-	<item one="90339" two="90339"> <!-- Diamond Lv. 2 - Sealed / Diamond Lv. 2 - Sealed -->
+	<item one="90339" two="90339" chance="40"> <!-- Diamond Lv. 2 - Sealed / Diamond Lv. 2 - Sealed -->
 		<reward id="90340" count="1" type="ON_SUCCESS" /> <!-- Diamond Lv. 3 - Sealed -->
 		<reward id="90339" count="1" type="ON_FAILURE" /> <!-- Diamond Lv. 2 - Sealed -->
 	</item>
-	<item one="90340" two="90340"> <!-- Diamond Lv. 3 - Sealed / Diamond Lv. 3 - Sealed -->
+	<item one="90340" two="90340" chance="20"> <!-- Diamond Lv. 3 - Sealed / Diamond Lv. 3 - Sealed -->
 		<reward id="90341" count="1" type="ON_SUCCESS" /> <!-- Diamond Lv. 4 - Sealed -->
 		<reward id="90340" count="1" type="ON_FAILURE" /> <!-- Diamond Lv. 3 - Sealed -->
 	</item>
-	<item one="90341" two="90341"> <!-- Diamond Lv. 4 - Sealed / Diamond Lv. 4 - Sealed -->
+	<item one="90341" two="90341" chance="10"> <!-- Diamond Lv. 4 - Sealed / Diamond Lv. 4 - Sealed -->
 		<reward id="90342" count="1" type="ON_SUCCESS" /> <!-- Diamond Lv. 5 - Sealed -->
 		<reward id="90341" count="1" type="ON_FAILURE" /> <!-- Diamond Lv. 4 - Sealed -->
 	</item>
-	<item one="90343" two="90343"> <!-- Pearl Lv. 1 - Sealed / Pearl Lv. 1 - Sealed -->
+	<item one="90343" two="90343" chance="65"> <!-- Pearl Lv. 1 - Sealed / Pearl Lv. 1 - Sealed -->
 		<reward id="90344" count="1" type="ON_SUCCESS" /> <!-- Pearl Lv. 2 - Sealed -->
 		<reward id="90343" count="1" type="ON_FAILURE" /> <!-- Pearl Lv. 1 - Sealed -->
 	</item>
-	<item one="90344" two="90344"> <!-- Pearl Lv. 2 - Sealed / Pearl Lv. 2 - Sealed -->
+	<item one="90344" two="90344" chance="40"> <!-- Pearl Lv. 2 - Sealed / Pearl Lv. 2 - Sealed -->
 		<reward id="90345" count="1" type="ON_SUCCESS" /> <!-- Pearl Lv. 3 - Sealed -->
 		<reward id="90344" count="1" type="ON_FAILURE" /> <!-- Pearl Lv. 2 - Sealed -->
 	</item>
-	<item one="90345" two="90345"> <!-- Pearl Lv. 3 - Sealed / Pearl Lv. 3 - Sealed -->
+	<item one="90345" two="90345" chance="20"> <!-- Pearl Lv. 3 - Sealed / Pearl Lv. 3 - Sealed -->
 		<reward id="90346" count="1" type="ON_SUCCESS" /> <!-- Pearl Lv. 4 - Sealed -->
 		<reward id="90345" count="1" type="ON_FAILURE" /> <!-- Pearl Lv. 3 - Sealed -->
 	</item>
-	<item one="90346" two="90346"> <!-- Pearl Lv. 4 - Sealed / Pearl Lv. 4 - Sealed -->
+	<item one="90346" two="90346" chance="10"> <!-- Pearl Lv. 4 - Sealed / Pearl Lv. 4 - Sealed -->
 		<reward id="90347" count="1" type="ON_SUCCESS" /> <!-- Pearl Lv. 5 - Sealed -->
 		<reward id="90346" count="1" type="ON_FAILURE" /> <!-- Pearl Lv. 4 - Sealed -->
 	</item>
-	<item one="90353" two="90353"> <!-- Vital Stone Lv. 1 - Sealed / Vital Stone Lv. 1 - Sealed -->
+	<item one="90353" two="90353" chance="65"> <!-- Vital Stone Lv. 1 - Sealed / Vital Stone Lv. 1 - Sealed -->
 		<reward id="90354" count="1" type="ON_SUCCESS" /> <!-- Vital Stone Lv. 2 - Sealed -->
 		<reward id="90353" count="1" type="ON_FAILURE" /> <!-- Vital Stone Lv. 1 - Sealed -->
 	</item>
-	<item one="90354" two="90354"> <!-- Vital Stone Lv. 2 - Sealed / Vital Stone Lv. 2 - Sealed -->
+	<item one="90354" two="90354" chance="40"> <!-- Vital Stone Lv. 2 - Sealed / Vital Stone Lv. 2 - Sealed -->
 		<reward id="90355" count="1" type="ON_SUCCESS" /> <!-- Vital Stone Lv. 3 - Sealed -->
 		<reward id="90354" count="1" type="ON_FAILURE" /> <!-- Vital Stone Lv. 2 - Sealed -->
 	</item>
-	<item one="90355" two="90355"> <!-- Vital Stone Lv. 3 - Sealed / Vital Stone Lv. 3 - Sealed -->
+	<item one="90355" two="90355" chance="20"> <!-- Vital Stone Lv. 3 - Sealed / Vital Stone Lv. 3 - Sealed -->
 		<reward id="90356" count="1" type="ON_SUCCESS" /> <!-- Vital Stone Lv. 4 - Sealed -->
 		<reward id="90355" count="1" type="ON_FAILURE" /> <!-- Vital Stone Lv. 3 - Sealed -->
 	</item>
-	<item one="90356" two="90356"> <!-- Vital Stone Lv. 4 - Sealed / Vital Stone Lv. 4 - Sealed -->
+	<item one="90356" two="90356" chance="10"> <!-- Vital Stone Lv. 4 - Sealed / Vital Stone Lv. 4 - Sealed -->
 		<reward id="90357" count="1" type="ON_SUCCESS" /> <!-- Vital Stone Lv. 5 - Sealed -->
 		<reward id="90356" count="1" type="ON_FAILURE" /> <!-- Vital Stone Lv. 4 - Sealed -->
 	</item>
@@ -580,39 +580,39 @@
 		<reward id="90688" count="1" type="ON_SUCCESS" /> <!-- Aeore's Soul Crystal Lv. 15 -->
 		<reward id="90684" count="1" type="ON_FAILURE" /> <!-- Aeore's Soul Crystal Lv. 11 -->
 	</item>
-	<item one="90312" two="90312"> <!-- Brooch Lv. 2 / Brooch Lv. 2 -->
+	<item one="90312" two="90312" chance="25"> <!-- Brooch Lv. 2 / Brooch Lv. 2 -->
 		<reward id="90934" count="1" type="ON_SUCCESS" /> <!-- Brooch Lv. 3 -->
 		<reward id="90312" count="1" type="ON_FAILURE" /> <!-- Brooch Lv. 2 -->
 	</item>
-	<item one="90924" two="90924"> <!-- Aquamarine Lv. 1 - Sealed / Aquamarine Lv. 1 - Sealed -->
+	<item one="90924" two="90924" chance="65"> <!-- Aquamarine Lv. 1 - Sealed / Aquamarine Lv. 1 - Sealed -->
 		<reward id="90925" count="1" type="ON_SUCCESS" /> <!-- Aquamarine Lv. 2 - Sealed -->
 		<reward id="90924" count="1" type="ON_FAILURE" /> <!-- Aquamarine Lv. 1 - Sealed -->
 	</item>
-	<item one="90925" two="90925"> <!-- Aquamarine Lv. 2 - Sealed / Aquamarine Lv. 2 - Sealed -->
+	<item one="90925" two="90925" chance="40"> <!-- Aquamarine Lv. 2 - Sealed / Aquamarine Lv. 2 - Sealed -->
 		<reward id="90926" count="1" type="ON_SUCCESS" /> <!-- Aquamarine Lv. 3 - Sealed -->
 		<reward id="90925" count="1" type="ON_FAILURE" /> <!-- Aquamarine Lv. 2 - Sealed -->
 	</item>
-	<item one="90926" two="90926"> <!-- Aquamarine Lv. 3 - Sealed / Aquamarine Lv. 3 - Sealed -->
+	<item one="90926" two="90926" chance="20"> <!-- Aquamarine Lv. 3 - Sealed / Aquamarine Lv. 3 - Sealed -->
 		<reward id="90927" count="1" type="ON_SUCCESS" /> <!-- Aquamarine Lv. 4 - Sealed -->
 		<reward id="90926" count="1" type="ON_FAILURE" /> <!-- Aquamarine Lv. 3 - Sealed -->
 	</item>
-	<item one="90927" two="90927"> <!-- Aquamarine Lv. 4 - Sealed / Aquamarine Lv. 4 - Sealed -->
+	<item one="90927" two="90927" chance="10"> <!-- Aquamarine Lv. 4 - Sealed / Aquamarine Lv. 4 - Sealed -->
 		<reward id="90928" count="1" type="ON_SUCCESS" /> <!-- Aquamarine Lv. 5 - Sealed -->
 		<reward id="90927" count="1" type="ON_FAILURE" /> <!-- Aquamarine Lv. 4 - Sealed -->
 	</item>
-	<item one="90929" two="90929"> <!-- Cat's Eye Lv. 1 - Sealed / Cat's Eye Lv. 1 - Sealed -->
+	<item one="90929" two="90929" chance="65"> <!-- Cat's Eye Lv. 1 - Sealed / Cat's Eye Lv. 1 - Sealed -->
 		<reward id="90930" count="1" type="ON_SUCCESS" /> <!-- Cat's Eye Lv. 2 - Sealed -->
 		<reward id="90929" count="1" type="ON_FAILURE" /> <!-- Cat's Eye Lv. 1 - Sealed -->
 	</item>
-	<item one="90930" two="90930"> <!-- Cat's Eye Lv. 2 - Sealed / Cat's Eye Lv. 2 - Sealed -->
+	<item one="90930" two="90930" chance="40"> <!-- Cat's Eye Lv. 2 - Sealed / Cat's Eye Lv. 2 - Sealed -->
 		<reward id="90931" count="1" type="ON_SUCCESS" /> <!-- Cat's Eye Lv. 3 - Sealed -->
 		<reward id="90930" count="1" type="ON_FAILURE" /> <!-- Cat's Eye Lv. 2 - Sealed -->
 	</item>
-	<item one="90931" two="90931"> <!-- Cat's Eye Lv. 3 - Sealed / Cat's Eye Lv. 3 - Sealed -->
+	<item one="90931" two="90931" chance="20"> <!-- Cat's Eye Lv. 3 - Sealed / Cat's Eye Lv. 3 - Sealed -->
 		<reward id="90932" count="1" type="ON_SUCCESS" /> <!-- Cat's Eye Lv. 4 - Sealed -->
 		<reward id="90931" count="1" type="ON_FAILURE" /> <!-- Cat's Eye Lv. 3 - Sealed -->
 	</item>
-	<item one="90932" two="90932"> <!-- Cat's Eye Lv. 4 - Sealed / Cat's Eye Lv. 4 - Sealed -->
+	<item one="90932" two="90932" chance="10"> <!-- Cat's Eye Lv. 4 - Sealed / Cat's Eye Lv. 4 - Sealed -->
 		<reward id="90933" count="1" type="ON_SUCCESS" /> <!-- Cat's Eye Lv. 5 - Sealed -->
 		<reward id="90932" count="1" type="ON_FAILURE" /> <!-- Cat's Eye Lv. 4 - Sealed -->
 	</item>

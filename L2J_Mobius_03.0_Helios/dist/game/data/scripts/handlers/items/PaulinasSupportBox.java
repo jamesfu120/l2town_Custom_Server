@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
+ * Handles the logic for the {@code PaulinasSupportBox} item.<br>
+ * This class manages what happens when a player interacts with or uses this specific support box.
  * @author Mobius
  */
 public class PaulinasSupportBox implements IItemHandler
@@ -139,6 +141,15 @@ public class PaulinasSupportBox implements IItemHandler
 	private static final int WEAPON_CROSSBOW_R = 47014;
 	private static final int ORICHALCUM_BOLT_R = 19443;
 	
+	/**
+	 * Handles the logic for using a support box item.<br>
+	 * It checks if the user is a {@code Player} and has enough inventory space.<br>
+	 * The method destroys the used {@code Item} and grants rewards based on the player's race and class.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} being used.
+	 * @param forceUse Whether the use action should be forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

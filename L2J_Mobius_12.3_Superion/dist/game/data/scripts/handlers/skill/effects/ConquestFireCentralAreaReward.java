@@ -35,22 +35,43 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the distribution of rewards for players within a central area during a conquest event.<br>
+ * This effect identifies eligible targets and grants items based on {@code ConquestConfig} settings.
  * @author CostyKiller
  */
 public class ConquestFireCentralAreaReward extends AbstractEffect
 {
 	private static final ZoneType FIRE_SOURCE_CENTRAL_AREA_ZONE = ZoneManager.getInstance().getZoneByName("central_area_fire_source");
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Creates a reward effect for the central area fire source.<br>
+	 * This constructor initializes the reward using specific statistics.
+	 * @param params The {@code StatSet} containing the reward values.
+	 */
 	public ConquestFireCentralAreaReward(StatSet params)
 	{
 	}
 	
+	/**
+	 * Executes the instant effect for a specific skill action.<br>
+	 * This method checks if the {@code effected} creature is eligible to receive rewards.<br>
+	 * It grants Fire Source points to players in the correct zone based on a random chance.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.data.enums;
 
 /**
- * Learning skill types.
+ * Defines the different types of skills that can be learned via an {@code AbsorbCrystal}.<br>
+ * This enumeration is used to categorize learning skill types within the game data.
  * @author Zoey76
  */
 public enum AbsorbCrystalType

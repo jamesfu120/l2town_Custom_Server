@@ -38,7 +38,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Merciless Punishment (107)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00107_MercilessPunishment extends Quest
 {
@@ -285,37 +285,39 @@ public class Q00107_MercilessPunishment extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
 		{
-			switch (qs.getCond())
+			return;
+		}
+		
+		switch (qs.getCond())
+		{
+			case 2:
 			{
-				case 2:
+				if (hasQuestItems(killer, HATOSS_ORDER_1))
 				{
-					if (hasQuestItems(killer, HATOSS_ORDER_1))
-					{
-						giveItems(killer, LETTER_TO_HUMAN, 1);
-						qs.setCond(3, true);
-					}
-					break;
+					giveItems(killer, LETTER_TO_HUMAN, 1);
+					qs.setCond(3, true);
 				}
-				case 4:
+				break;
+			}
+			case 4:
+			{
+				if (hasQuestItems(killer, HATOSS_ORDER_2))
 				{
-					if (hasQuestItems(killer, HATOSS_ORDER_2))
-					{
-						giveItems(killer, LETTER_TO_DARK_ELF, 1);
-						qs.setCond(5, true);
-					}
-					break;
+					giveItems(killer, LETTER_TO_DARK_ELF, 1);
+					qs.setCond(5, true);
 				}
-				case 6:
+				break;
+			}
+			case 6:
+			{
+				if (hasQuestItems(killer, HATOSS_ORDER_3))
 				{
-					if (hasQuestItems(killer, HATOSS_ORDER_3))
-					{
-						giveItems(killer, LETTER_TO_ELF, 1);
-						qs.setCond(7, true);
-					}
-					break;
+					giveItems(killer, LETTER_TO_ELF, 1);
+					qs.setCond(7, true);
 				}
+				break;
 			}
 		}
 	}

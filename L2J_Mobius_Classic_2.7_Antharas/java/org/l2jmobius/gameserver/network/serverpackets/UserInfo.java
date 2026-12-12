@@ -25,6 +25,7 @@ import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
@@ -35,9 +36,11 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.UserInfoType;
 
 /**
+ * This packet carries comprehensive information about a player to the client.<br>
+ * It contains data such as appearance, inventory, and clan details for the {@code Player} entity.
  * @author Mobius
  */
-public class UserInfo extends AbstractMaskPacket<UserInfoType>
+public class UserInfo extends AbstractComponentPacket<UserInfoType>
 {
 	private Player _player;
 	private int _relation;
@@ -63,24 +66,38 @@ public class UserInfo extends AbstractMaskPacket<UserInfoType>
 	};
 	private int _initSize = 5;
 	
+	/**
+	 * Creates a new {@code UserInfo} packet for a specific player.<br>
+	 * This constructor automatically includes all available user information components.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public UserInfo(Player player)
 	{
 		this(player, true);
 	}
 	
+	/**
+	 * Creates a new {@code UserInfo} object for a specific player.<br>
+	 * This constructor calculates movement speeds and sets appearance data.<br>
+	 * It also handles special titles for invisible game masters.
+	 * @param player The {@code Player} whose information is being gathered.
+	 * @param addAll If set to {@code true}, all available components are added to the packet.
+	 */
 	public UserInfo(Player player, boolean addAll)
 	{
 		if (!player.isSubclassLocked()) // Changing class.
 		{
 			_player = player;
 			_relation = calculateRelation(player);
-			_moveMultiplier = player.getMovementSpeedMultiplier();
-			_runSpd = (int) Math.round(player.getRunSpeed() / _moveMultiplier);
-			_walkSpd = (int) Math.round(player.getWalkSpeed() / _moveMultiplier);
-			_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / _moveMultiplier);
-			_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / _moveMultiplier);
-			_flyRunSpd = player.isFlying() ? _runSpd : 0;
-			_flyWalkSpd = player.isFlying() ? _walkSpd : 0;
+			final double moveMultiplier = player.getMovementSpeedMultiplier();
+			_moveMultiplier = moveMultiplier;
+			_runSpd = (int) Math.round(player.getRunSpeed() / moveMultiplier);
+			_walkSpd = (int) Math.round(player.getWalkSpeed() / moveMultiplier);
+			_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / moveMultiplier);
+			_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / moveMultiplier);
+			final boolean isFlying = player.isFlying();
+			_flyRunSpd = isFlying ? _runSpd : 0;
+			_flyWalkSpd = isFlying ? _walkSpd : 0;
 			_appearance = player.getAppearance();
 			_inventory = player.getInventory();
 			_enchantLevel = _inventory.getWeaponEnchant();
@@ -99,18 +116,34 @@ public class UserInfo extends AbstractMaskPacket<UserInfoType>
 		}
 	}
 	
+	/**
+	 * Retrieves the current bitmask for this packet.<br>
+	 * This mask determines which components are included in the data.
+	 * @return a {@code byte[]} array containing the masks.
+	 */
 	@Override
 	protected byte[] getMasks()
 	{
 		return _masks;
 	}
 	
+	/**
+	 * This method is called when a new mask is added to the packet.<br>
+	 * It updates the size of the data block based on the provided component.
+	 * @param component The type of information being added.
+	 */
 	@Override
-	protected void onNewMaskAdded(UserInfoType component)
+	protected void onComponentAdded(UserInfoType component)
 	{
 		calcBlockSize(component);
 	}
 	
+	/**
+	 * Calculates the required buffer size for a specific {@code UserInfoType}.<br>
+	 * It updates the internal {@code _initSize} based on the data type.<br>
+	 * The calculation accounts for variable lengths like names or titles.
+	 * @param type The type of user information to calculate the size for.
+	 */
 	private void calcBlockSize(UserInfoType type)
 	{
 		switch (type)
@@ -216,7 +249,7 @@ public class UserInfo extends AbstractMaskPacket<UserInfoType>
 			buffer.writeShort(6);
 			buffer.writeByte(_player.getMountType().ordinal());
 			buffer.writeByte(_player.getPrivateStoreType().getId());
-			buffer.writeByte(_player.hasDwarvenCraft() || (_player.getSkillLevel(248) > 0));
+			buffer.writeByte(_player.getSkillLevel(248) > 0); // Crystallize button
 			buffer.writeByte(0);
 		}
 		
@@ -318,8 +351,9 @@ public class UserInfo extends AbstractMaskPacket<UserInfoType>
 			buffer.writeByte(_player.getPledgeClass());
 			buffer.writeInt(_player.getPkKills());
 			buffer.writeInt(_player.getPvpKills());
-			buffer.writeShort(_player.getRecomLeft());
-			buffer.writeShort(_player.getRecomHave());
+			final Recommendations recommendations = _player.getRecommendations();
+			buffer.writeShort(recommendations.getLeft());
+			buffer.writeShort(recommendations.getHave());
 		}
 		
 		if (containsMask(UserInfoType.VITA_FAME))
@@ -382,6 +416,13 @@ public class UserInfo extends AbstractMaskPacket<UserInfoType>
 		}
 	}
 	
+	/**
+	 * Calculates the social relationship status of a player.<br>
+	 * This method checks if the {@code Player} is in a party, clan, or siege.<br>
+	 * It also determines if the player holds a leadership role.
+	 * @param player The {@code Player} to check for relations.
+	 * @return An integer bitmask representing the player's various social statuses.
+	 */
 	private int calculateRelation(Player player)
 	{
 		int relation = 0;

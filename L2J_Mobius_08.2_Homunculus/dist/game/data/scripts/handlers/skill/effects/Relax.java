@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Relax effect implementation.
+ * This class handles the {@code Relax} effect logic.<br>
+ * It defines how the relaxation mechanic behaves when applied to a creature.
  */
 public class Relax extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new instance of the {@code Relax} effect.<br>
+	 * It initializes the effect using values from a {@code StatSet}.<br>
+	 * This constructor sets the power and duration of the effect.
+	 * @param params The {@code StatSet} containing configuration data for this effect.
+	 */
 	public Relax(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -47,18 +54,36 @@ public class Relax extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the value associated with {@code EffectFlag.RELAXING}.
+	 * @return The bitmask of the effect flags as a {@code long}.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.RELAXING.getMask();
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.RELAXING;
 	}
 	
+	/**
+	 * This method is called when the effect first begins.<br>
+	 * It forces a player to stand up or sets an NPC to rest.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 * @param item The {@code Item} associated with the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -72,6 +97,16 @@ public class Relax extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the logic for the effect during its active duration.<br>
+	 * It checks if the target is alive and eligible to receive the effect.<br>
+	 * It manages mana consumption and toggle deactivation conditions.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used to trigger the skill, if any.
+	 * @return {@code true} if the effect continues, or {@code false} if it stops.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

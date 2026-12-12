@@ -23,6 +23,7 @@ package org.l2jmobius.gameserver.taskmanagers;
 import java.util.Iterator;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
@@ -37,7 +38,7 @@ import org.l2jmobius.gameserver.entity.spawns.SpawnGroup;
 public class SpawnGroupTaskManager implements Runnable
 {
 	private static final Queue<PendingGroupSpawn> PENDING_SPAWNS = new ConcurrentLinkedQueue<>();
-	private static boolean _working = false;
+	private static final AtomicBoolean WORKING = new AtomicBoolean();
 	
 	protected SpawnGroupTaskManager()
 	{
@@ -47,29 +48,32 @@ public class SpawnGroupTaskManager implements Runnable
 	@Override
 	public void run()
 	{
-		if (_working)
+		if (!WORKING.compareAndSet(false, true))
 		{
 			return;
 		}
 		
-		_working = true;
-		
-		if (!PENDING_SPAWNS.isEmpty())
+		try
 		{
-			final long currentTime = System.currentTimeMillis();
-			final Iterator<PendingGroupSpawn> iterator = PENDING_SPAWNS.iterator();
-			while (iterator.hasNext())
+			if (!PENDING_SPAWNS.isEmpty())
 			{
-				final PendingGroupSpawn pending = iterator.next();
-				if (currentTime > pending._time)
+				final long currentTime = System.currentTimeMillis();
+				final Iterator<PendingGroupSpawn> iterator = PENDING_SPAWNS.iterator();
+				while (iterator.hasNext())
 				{
-					iterator.remove();
-					pending._group.spawnUnits(pending._entry, 1, pending._instance);
+					final PendingGroupSpawn pending = iterator.next();
+					if (currentTime > pending._time)
+					{
+						iterator.remove();
+						pending._group.spawnUnits(pending._entry, 1, pending._instance);
+					}
 				}
 			}
 		}
-		
-		_working = false;
+		finally
+		{
+			WORKING.set(false);
+		}
 	}
 	
 	public void add(SpawnGroup group, NpcSpawnTemplate entry, Instance instance, long time)

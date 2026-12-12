@@ -24,6 +24,7 @@
 		<magicLevel>87</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<reuseDelayGroup>11050</reuseDelayGroup>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AirBind" />
 			<effect name="DamOverTime">
@@ -62,6 +63,7 @@
 		<mpConsume>80</mpConsume>
 		<mpInitialConsume>80</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DefenceAttribute">
 				<amount>10</amount>
@@ -101,6 +103,7 @@
 		<magicLevel>100</magicLevel>
 		<mpConsume>80</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DefenceAttribute">
 				<amount>150</amount>
@@ -203,7 +206,7 @@
 		<magicLevel>100</magicLevel>
 		<mpConsume>80</mpConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -249,7 +252,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>30</lvlBonusRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -260,13 +263,14 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -282,6 +286,7 @@
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>PULL</trait>
 	</skill>
 	<skill id="32710" toLevel="1" name="Fafurion's Hydro Blast">
 		<!-- Hydro Blast Presentation -->
@@ -320,7 +325,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>30</lvlBonusRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -331,13 +336,14 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -371,6 +377,7 @@
 		<mpInitialConsume>36</mpInitialConsume>
 		<mpPerChanneling>80</mpPerChanneling>
 		<reuseDelay>20000</reuseDelay>
+		<trait>PULL</trait>
 		<channelingEffects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -396,7 +403,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -425,7 +432,7 @@
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -457,7 +464,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>30</lvlBonusRate>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -468,13 +475,14 @@
 				<knockDown>false</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -508,6 +516,7 @@
 		</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -540,7 +549,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -578,7 +587,7 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>110</magicLevel>
 		<reuseDelay>60000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -627,7 +636,7 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>110</magicLevel>
 		<reuseDelay>60000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -672,7 +681,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>30</lvlBonusRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -683,13 +692,14 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -812,7 +822,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -865,6 +875,7 @@
 			<value level="2">0</value>
 		</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -900,7 +911,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicLevel>-1</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -938,7 +949,7 @@
 		</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Static Skill -->
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -990,7 +1001,7 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -1108,7 +1119,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>1</mpConsume>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -1141,6 +1152,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>30000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -1182,7 +1194,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>DEPORT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>

@@ -31,7 +31,7 @@ import quests.Q00137_TempleChampionPart1.Q00137_TempleChampionPart1;
 
 /**
  * Temple Champion - 2 (138)
- * @author nonom, Gladicek
+ * @author nonom, Gladicek, Mobius
  */
 public class Q00138_TempleChampionPart2 extends Quest
 {
@@ -84,12 +84,22 @@ public class Q00138_TempleChampionPart2 extends Quest
 		{
 			case "30070-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, TEMPLE_MANIFESTO, 1);
 				break;
 			}
 			case "30070-05.html":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= MIN_LEVEL)
 				{
 					giveAdena(player, 84593, true);
@@ -150,7 +160,7 @@ public class Q00138_TempleChampionPart2 extends Quest
 			}
 			case "30666-03.html":
 			{
-				if (hasQuestItems(player, TEMPLE_MANIFESTO))
+				if (qs.isMemoState(1) && hasQuestItems(player, TEMPLE_MANIFESTO))
 				{
 					qs.setMemoState(2);
 					takeItems(player, TEMPLE_MANIFESTO, -1);
@@ -159,7 +169,7 @@ public class Q00138_TempleChampionPart2 extends Quest
 			}
 			case "30666-08.html":
 			{
-				if (qs.isCond(6))
+				if (qs.isCond(6) && qs.isMemoState(2))
 				{
 					qs.setCond(7, true);
 					qs.setMemoState(0);

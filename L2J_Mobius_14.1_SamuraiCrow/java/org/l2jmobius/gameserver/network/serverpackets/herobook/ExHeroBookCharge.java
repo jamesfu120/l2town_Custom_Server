@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to handle the charging process of an {@code ExHeroBook}.<br>
+ * It provides necessary data for the client to display the correct animation or state during the charge.
  * @author Index
  */
 public class ExHeroBookCharge extends ServerPacket
 {
 	private final boolean _success;
 	
+	/**
+	 * This constructor initializes the {@code ExHeroBookCharge} packet.<br>
+	 * It sets whether the hero book charge was successful.
+	 * @param success The status of the charge operation. Use {@code true} for success and {@code false} for failure.
+	 */
 	public ExHeroBookCharge(boolean success)
 	{
 		_success = success;

@@ -136,28 +136,28 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<trait>ANOMALY</trait>
 		<effects>
-			<effect name="PhysicalAttack" toLevel="1" fromLevel="2" fromSubLevel="1003" toSubLevel="1003">
+			<effect name="PhysicalAttack" toLevel="2" fromLevel="1" fromSubLevel="1003" toSubLevel="1003">
 				<amount>
 					<value toLevel="1" fromLevel="1" fromSubLevel="1003" toSubLevel="1003">13</value>
 					<value toLevel="2" fromLevel="2" fromSubLevel="1003" toSubLevel="1003">18</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="MagicalAttack" toLevel="1" fromLevel="2" fromSubLevel="1003" toSubLevel="1003">
+			<effect name="MagicalAttack" toLevel="2" fromLevel="1" fromSubLevel="1003" toSubLevel="1003">
 				<amount>
 					<value toLevel="1" fromLevel="1" fromSubLevel="1003" toSubLevel="1003">13</value>
 					<value toLevel="2" fromLevel="2" fromSubLevel="1003" toSubLevel="1003">18</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="PhysicalDefence" toLevel="1" fromLevel="2" fromSubLevel="1003" toSubLevel="1003">
+			<effect name="PhysicalDefence" toLevel="2" fromLevel="1" fromSubLevel="1003" toSubLevel="1003">
 				<amount>
 					<value toLevel="1" fromLevel="1" fromSubLevel="1003" toSubLevel="1003">13</value>
 					<value toLevel="2" fromLevel="2" fromSubLevel="1003" toSubLevel="1003">18</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="MagicalDefence" toLevel="1" fromLevel="2" fromSubLevel="1003" toSubLevel="1003">
+			<effect name="MagicalDefence" toLevel="2" fromLevel="1" fromSubLevel="1003" toSubLevel="1003">
 				<amount>
 					<value toLevel="1" fromLevel="1" fromSubLevel="1003" toSubLevel="1003">13</value>
 					<value toLevel="2" fromLevel="2" fromSubLevel="1003" toSubLevel="1003">18</value>

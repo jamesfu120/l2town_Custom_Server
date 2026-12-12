@@ -157,6 +157,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39712" name="1st Liberation Fragment" type="EtcItem">
 		<!-- Found by the Ertheia upon the First Liberation. It can be somehow related to the Holy Grail. -->
@@ -169,6 +170,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39713" name="Shining Mysterious Fragment" type="EtcItem">
 		<!-- A fragment found among magical creatures' remains on the third floor of the Cruma Tower Underground. Emanates dangerous energy, so it must be destroyed. -->
@@ -181,6 +183,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39714" name="Normal Fragment Dust" type="EtcItem">
 		<!-- Powder left from crushing Shining Mysterious Fragment. Take it to Ivory Tower Wizard Janssen on the third floor of the Cruma Tower Underground. -->
@@ -193,6 +196,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39715" name="Energy of Regeneration" type="EtcItem">
 		<!-- Found among magical creatures' remains on the second floor of the Cruma Tower Underground or among the remains of the Dark Lord's minions. Can be used as a material for fixing Destroyed Device. -->
@@ -205,6 +209,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39716" name="Regeneration Device Core" type="EtcItem">
 		<!-- Can be used for fixing the Destroyed Device on the second floor of the Cruma Tower Underground. This device was created by Ivory Tower Wizard Belkadhi. Can be used for summoning Ancient Giants. -->
@@ -217,6 +222,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39717" name="Cat Fighter" type="Weapon">
 		<!-- An item for changing appearance. -->
@@ -312,6 +318,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18050" level="1" /> <!-- Freya's Luck Potion -->
 		</skills>
@@ -327,6 +334,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39722" name="Missive Scraps" type="EtcItem">
 		<!-- Obtained by killing the Embryo Predators that suddenly appeared in Forsaken Plains. Take these to Novain. -->
@@ -339,6 +347,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39723" name="Broken Magic Device Fragment" type="EtcItem">
 		<!-- Obtained by killing giants in Forsaken Plains. Seems to be a part of a lost magic device. Take these to Novain. -->
@@ -351,6 +360,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39724" name="Embryo Missives" type="EtcItem">
 		<!-- Embryo's secret orders. Double-click to read. -->
@@ -362,6 +372,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39725" name="Old Jewelry Box" type="EtcItem">
 		<!-- Obtained while investigating brkoen shelves in the Forest of the Dead area. Take this to Tracker Hatuba. -->
@@ -374,6 +385,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39726" name="Emissary's Low-grade Reward Box" type="EtcItem">
 		<!-- Reward for successfully completing missions for the Delegation. Double-click to open. -->
@@ -387,6 +399,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18151" level="1" /> <!-- Emissary's Low-grade Reward Box -->
 		</skills>
@@ -403,6 +416,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18152" level="1" /> <!-- Emissary's Mid-grade Reward Box -->
 		</skills>
@@ -416,9 +430,12 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18153" level="1" /> <!-- Emissary's High-grade Reward Box -->
 		</skills>
@@ -432,9 +449,12 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18154" level="1" /> <!-- Emissary's Top-grade Reward Box -->
 		</skills>
@@ -450,6 +470,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39731" name="Quality Stakato Chitin" type="EtcItem">
 		<!-- High-grade Stakato chitin from the Swamp of Screams. Take it to Mercenary Kahman to get a reward. -->
@@ -462,6 +483,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39732" name="Monster Flesh" type="EtcItem">
 		<!-- Obtained by killing creatures in the Forest of the Dead. Take it to the Mysterious Wizard for rewards. -->
@@ -474,6 +496,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39733" name="Monster Blood" type="EtcItem">
 		<!-- Obtained by killing Stakatos in the Swamp of Screams. Bring these to Mercenary Kahman for rrewardrs. -->
@@ -486,6 +509,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39734" name="Eye of Darkness" type="EtcItem">
 		<!-- A mark of Daimon the White-eyed ingrained in monsters of the Wall of Argos. Take it to Hermit at the Wall of Argos to get a reward. -->
@@ -498,6 +522,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39735" name="Dark Malice" type="EtcItem">
 		<!-- An evil mind of Daimon the White-eyed ingrained in monsters of the Wall of Argos. Take it to Hermit at the Wall of Argos to get a reward. -->
@@ -510,6 +535,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39736" name="Dragon Bone Dust" type="EtcItem">
 		<!-- Obtained by killing monsters in Dragon Valley. Take these to Namo at the entrance of the valley. -->
@@ -522,6 +548,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39737" name="Dragon Bone Fragment" type="EtcItem">
 		<!-- Obtained by killing monsters in Dragon Valley. Take these to Namo at the entrance of the valley. -->
@@ -534,6 +561,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39738" name="Rune Stone" type="EtcItem">
 		<!-- A rock engraved with ancient runes. Required for learning some skills for each class. -->
@@ -542,6 +570,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39739" name="Tempus Fragment: Warrior" type="EtcItem">
 		<!-- Item needed to obtain the skills of a Warrior. -->
@@ -549,6 +578,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39740" name="Tempus Fragment: Archer" type="EtcItem">
 		<!-- Item needed to obtain the skills of a Archer. -->
@@ -556,6 +586,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39741" name="Tempus Fragment: Wizard" type="EtcItem">
 		<!-- Item needed to obtain the skills of a Wizard. -->
@@ -563,6 +594,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39742" name="Tempus Fragment: Rogue" type="EtcItem">
 		<!-- Item needed to obtain the skills of a Rogue. -->
@@ -570,6 +602,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39743" name="Tempus Fragment: Summoner" type="EtcItem">
 		<!-- Item needed to obtain the skills of a Summoner. -->
@@ -577,6 +610,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39744" name="Tempus Fragment: Enchanter" type="EtcItem">
 		<!-- Item needed to obtain the skills of a Enchanter. -->
@@ -584,6 +618,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39745" name="Tempus Fragment: Healer" type="EtcItem">
 		<!-- Item needed to obtain the skills of a Healer. -->
@@ -591,6 +626,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39746" name="Sealed Pendant" type="EtcItem">
 		<!-- Key material for making a pendant. -->

@@ -256,6 +256,13 @@
 		<current enchant="8" chance="15" />
 		<current enchant="9" chance="7" />
 	</enchantRateGroup>
+	<enchantRateGroup name="HEAVENLY_CLOAK"> <!-- Heavenly Cloak -->
+		<current enchant="0" chance="50" />
+		<current enchant="1" chance="40" />
+		<current enchant="2" chance="30" />
+		<current enchant="3" chance="20" />
+		<current enchant="4" chance="10" />
+	</enchantRateGroup>
 	<enchantRateGroup name="CLAN_CLOAK"> <!-- Clan Cloak -->
 		<current enchant="0" chance="85" />
 		<current enchant="1" chance="80" />
@@ -362,6 +369,9 @@
 		</enchantRate>
 		<enchantRate group="CLOAK_PROTECTION">
 			<item itemId="93301" /> <!-- Cloak of Protection -->
+		</enchantRate>
+		<enchantRate group="HEAVENLY_CLOAK">
+			<item itemId="97452" /> <!-- Heavenly Cloak - Sealed -->
 		</enchantRate>
 		<enchantRate group="CLAN_CLOAK">
 			<item itemId="95636" /> <!-- Clan Cloak -->

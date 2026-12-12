@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to confirm that an extra notice has been successfully posted.<br>
+ * It informs the {@code GameClient} that the request was processed by the server.
  * @author Migi
  */
 public class ExNoticePostSent extends ServerPacket
@@ -28,6 +30,12 @@ public class ExNoticePostSent extends ServerPacket
 	private static final ExNoticePostSent STATIC_PACKET_TRUE = new ExNoticePostSent(true);
 	private static final ExNoticePostSent STATIC_PACKET_FALSE = new ExNoticePostSent(false);
 	
+	/**
+	 * Creates an {@code ExNoticePostSent} packet based on a boolean value.<br>
+	 * This method returns a pre-existing static instance to save memory.
+	 * @param result The boolean value determining which packet type to return.
+	 * @return An {@code ExNoticePostSent} object corresponding to the provided {@code result}.
+	 */
 	public static ExNoticePostSent valueOf(boolean result)
 	{
 		return result ? STATIC_PACKET_TRUE : STATIC_PACKET_FALSE;
@@ -35,6 +43,11 @@ public class ExNoticePostSent extends ServerPacket
 	
 	private final boolean _showAnim;
 	
+	/**
+	 * Creates a new {@code ExNoticePostSent} packet.<br>
+	 * This constructor sets the animation visibility flag.
+	 * @param showAnimation The value to determine if the animation should be shown.
+	 */
 	public ExNoticePostSent(boolean showAnimation)
 	{
 		_showAnim = showAnimation;

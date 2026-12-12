@@ -22,7 +22,6 @@ package quests.Q10398_ASuspiciousBadge;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -36,23 +35,34 @@ public class Q10398_ASuspiciousBadge extends Quest
 	// NPCs
 	private static final int ANDY = 33845;
 	private static final int BACON = 33846;
+	private static final int GIANT_FUNGUS = 20555;
+	private static final int ROTTING_TREE = 20558;
+	private static final int CORRODED_SKELETON = 23305;
+	private static final int ROTTEN_CORPSE = 23306;
+	private static final int CORPSE_SPIDER = 23307;
+	private static final int EXPLOSIVE_SPIDER = 23308;
 	private static final int[] MONSTERS =
 	{
-		20555, // Giant Fungus
-		20558, // Rotting Tree
-		23305, // Corroded Skeleton
-		23306, // Rotten Corpse
-		23307, // Corpse Spider
-		23308, // Explosive Spider
+		GIANT_FUNGUS,
+		ROTTING_TREE,
+		CORRODED_SKELETON,
+		ROTTEN_CORPSE,
+		CORPSE_SPIDER,
+		EXPLOSIVE_SPIDER,
 	};
 	
 	// Items
-	private static final int BADGE = 36666; // Unidentified Suspicious Badge
-	private static final int EAB = 948; // Scroll: Enchant Armor (B-grade)
+	private static final int UNIDENTIFIED_SUSPICIOUS_BADGE = 36666;
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 52;
 	private static final int MAX_LEVEL = 58;
+	
+	// Rewards
+	private static final int EXP_REWARD = 3811500;
+	private static final int SP_REWARD = 914;
+	private static final int GUILD_COINS_REWARD = 36;
 	
 	public Q10398_ASuspiciousBadge()
 	{
@@ -60,8 +70,7 @@ public class Q10398_ASuspiciousBadge extends Quest
 		addStartNpc(ANDY);
 		addTalkId(ANDY, BACON);
 		addKillId(MONSTERS);
-		registerQuestItems(BADGE);
-		addCondNotRace(Race.ERTHEIA, "33845-05.html");
+		registerQuestItems(UNIDENTIFIED_SUSPICIOUS_BADGE);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33845-04.htm");
 	}
 	
@@ -84,6 +93,11 @@ public class Q10398_ASuspiciousBadge extends Quest
 			}
 			case "33845-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -93,12 +107,8 @@ public class Q10398_ASuspiciousBadge extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAB, 5);
-					giveStoryQuestReward(player, 36);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 3_811_500, 914);
-					}
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -155,7 +165,7 @@ public class Q10398_ASuspiciousBadge extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
-			if (giveItemRandomly(killer, npc, BADGE, 1, 20, 0.75, true))
+			if (giveItemRandomly(killer, npc, UNIDENTIFIED_SUSPICIOUS_BADGE, 1, 20, 0.75, true))
 			{
 				qs.setCond(2);
 			}

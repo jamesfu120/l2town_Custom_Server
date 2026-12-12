@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to handle the extraction of a skill enchantment.<br>
+ * It informs the player about the results of the {@code ExExtractSkillEnchant} action.
  * @author Liamxroy
  */
 public class ExExtractSkillEnchant extends ServerPacket
@@ -35,6 +37,14 @@ public class ExExtractSkillEnchant extends ServerPacket
 	private final int _level;
 	private final int _subLevel;
 	
+	/**
+	 * Creates a new {@code ExExtractSkillEnchant} packet.<br>
+	 * This packet sends the result of a skill enchantment extraction to the client.
+	 * @param result The outcome of the extraction process.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @param skillSubLevel The sub-level of the skill.
+	 */
 	public ExExtractSkillEnchant(byte result, int skillId, int skillLevel, int skillSubLevel)
 	{
 		_result = result;

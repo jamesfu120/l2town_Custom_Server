@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.managers.WorldExchangeManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the registration of an item for the World Exchange system.<br>
+ * This packet is sent by the client to notify the server about a specific item being listed.
  * @author Index
  */
 public class ExWorldExchangeRegisterItem extends ClientPacket

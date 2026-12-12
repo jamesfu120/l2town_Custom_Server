@@ -22,18 +22,27 @@ package org.l2jmobius.gameserver.taskmanagers;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Manages the periodic updates for player PvP flags.<br>
+ * This task ensures that {@code Player} entities have their PvP status correctly synchronized.<br>
+ * It runs as a background thread to handle these checks efficiently.
  * @author Mobius
  */
 public class PvpFlagTaskManager implements Runnable
 {
 	private static final Set<Player> PLAYERS = ConcurrentHashMap.newKeySet();
-	private static boolean _working = false;
+	private static final AtomicBoolean WORKING = new AtomicBoolean();
 	
+	/**
+	 * Initializes the {@code PvpFlagTaskManager}.<br>
+	 * This constructor schedules the task to run periodically.<br>
+	 * It sets up the execution frequency for player flag updates.
+	 */
 	protected PvpFlagTaskManager()
 	{
 		ThreadPool.schedulePriorityTaskAtFixedRate(this, 1000, 1000);
@@ -42,46 +51,65 @@ public class PvpFlagTaskManager implements Runnable
 	@Override
 	public void run()
 	{
-		if (_working)
+		if (!WORKING.compareAndSet(false, true))
 		{
 			return;
 		}
 		
-		_working = true;
-		
-		if (!PLAYERS.isEmpty())
+		try
 		{
-			final long currentTime = System.currentTimeMillis();
-			for (Player player : PLAYERS)
+			if (!PLAYERS.isEmpty())
 			{
-				if (currentTime > player.getPvpFlagLasts())
+				final long currentTime = System.currentTimeMillis();
+				for (Player player : PLAYERS)
 				{
-					player.stopPvPFlag();
-				}
-				else if (currentTime > (player.getPvpFlagLasts() - 20000))
-				{
-					player.updatePvPFlag(2);
-				}
-				else
-				{
-					player.updatePvPFlag(1);
+					final long pvpFlagLasts = player.getPvpFlagLasts();
+					if (currentTime > pvpFlagLasts)
+					{
+						player.stopPvPFlag();
+					}
+					else if (currentTime > (pvpFlagLasts - 20000))
+					{
+						player.updatePvPFlag(2);
+					}
+					else
+					{
+						player.updatePvPFlag(1);
+					}
 				}
 			}
 		}
-		
-		_working = false;
+		finally
+		{
+			WORKING.set(false);
+		}
 	}
 	
+	/**
+	 * Adds a {@code Player} to the active task list.<br>
+	 * This method registers the player for PvP flag management.
+	 * @param player The {@code Player} object to add.
+	 */
 	public void add(Player player)
 	{
 		PLAYERS.add(player);
 	}
 	
+	/**
+	 * Removes a {@code Player} from the active task manager.<br>
+	 * This method updates the internal set of tracked players.
+	 * @param player The {@code Player} object to be removed.
+	 */
 	public void remove(Player player)
 	{
 		PLAYERS.remove(player);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code PvpFlagTaskManager}.<br>
+	 * Use this method to access the global task manager.
+	 * @return The active {@code PvpFlagTaskManager} instance.
+	 */
 	public static PvpFlagTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

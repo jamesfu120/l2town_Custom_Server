@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} selects an option from an {@code Npc} menu.<br>
+ * It holds the necessary data for handling interactions between players and non-player characters.
  * @author St3eT
  */
 public class OnNpcMenuSelect implements IBaseEvent
@@ -32,10 +34,13 @@ public class OnNpcMenuSelect implements IBaseEvent
 	private final int _reply;
 	
 	/**
-	 * @param player
-	 * @param npc
-	 * @param ask
-	 * @param reply
+	 * Creates a new {@code OnNpcMenuSelect} event.<br>
+	 * This represents an interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It stores the specific menu options selected by the player.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param ask The ID of the question or option chosen from the menu.
+	 * @param reply The ID of the response provided to that question.
 	 */
 	public OnNpcMenuSelect(Player player, Npc npc, int ask, int reply)
 	{
@@ -45,26 +50,50 @@ public class OnNpcMenuSelect implements IBaseEvent
 		_reply = reply;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who initiated the interaction.<br>
+	 * This method returns the player associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getTalker()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.
+	 * @return the {@code Npc} object.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Retrieves the {@code ask} value from this event.<br>
+	 * This value represents the specific request identifier.
+	 * @return The integer value of the {@code ask} field.
+	 */
 	public int getAsk()
 	{
 		return _ask;
 	}
 	
+	/**
+	 * Retrieves the reply value from this event.<br>
+	 * This value is used to identify the specific response selected by a player.
+	 * @return The {@code int} value of the reply.
+	 */
 	public int getReply()
 	{
 		return _reply;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the selection.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

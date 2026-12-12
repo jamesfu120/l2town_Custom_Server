@@ -24,11 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Bonus damage to immobile targets.
+ * Applies a bonus damage effect against targets that are currently immobile.<br>
+ * This class handles the calculation for increased damage output on stationary enemies.
  * @author Mobius
  */
 public class ImmobileDamageBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code ImmobileDamageBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ImmobileDamageBonus(StatSet params)
 	{
 		super(params, Stat.IMMOBILE_DAMAGE_BONUS);

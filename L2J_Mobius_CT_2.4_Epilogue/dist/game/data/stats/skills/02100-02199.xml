@@ -1,19 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2100" levels="1" name="Escape: 1 second">
+	<skill id="2100" toLevel="1" name="Escape: 1 second">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -21,21 +29,21 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2101" levels="1" name="Feed: General Strider">
+	<skill id="2101" toLevel="1" name="Feed: General Strider">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<feed>200</feed>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2102" levels="1" name="Feed: Clan Hall Strider">
+	<skill id="2102" toLevel="1" name="Feed: Clan Hall Strider">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<feed>450</feed>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2103" levels="1" name="Mystery Potion">
+	<skill id="2103" toLevel="1" name="Mystery Potion">
 		<!-- Enlarges the user's head. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -51,16 +59,16 @@
 			<effect name="Buff" />
 		</effects>
 	</skill>
-	<skill id="2104" levels="1" name="Greater Compressed Package of Soulshots: No-grade">
+	<skill id="2104" toLevel="1" name="Greater Compressed Package of Soulshots: No-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -69,16 +77,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2105" levels="1" name="Greater Compressed Package of Soulshots: D-grade">
+	<skill id="2105" toLevel="1" name="Greater Compressed Package of Soulshots: D-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -87,16 +95,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2106" levels="1" name="Greater Compressed Package of Soulshots: C-grade">
+	<skill id="2106" toLevel="1" name="Greater Compressed Package of Soulshots: C-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -105,16 +113,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2107" levels="1" name="Greater Compressed Package of Soulshots: B-grade">
+	<skill id="2107" toLevel="1" name="Greater Compressed Package of Soulshots: B-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -123,16 +131,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2108" levels="1" name="Greater Compressed Package of Soulshots: A-grade">
+	<skill id="2108" toLevel="1" name="Greater Compressed Package of Soulshots: A-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -141,16 +149,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2109" levels="1" name="Greater Compressed Package of Soulshots: S-grade">
+	<skill id="2109" toLevel="1" name="Greater Compressed Package of Soulshots: S-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -159,16 +167,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2110" levels="1" name="Greater Compressed Package of Spiritshots: No-grade">
+	<skill id="2110" toLevel="1" name="Greater Compressed Package of Spiritshots: No-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -177,16 +185,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2111" levels="1" name="Greater Compressed Package of Spiritshots: D-grade">
+	<skill id="2111" toLevel="1" name="Greater Compressed Package of Spiritshots: D-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -195,16 +203,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2112" levels="1" name="Greater Compressed Package of Spiritshots: C-grade">
+	<skill id="2112" toLevel="1" name="Greater Compressed Package of Spiritshots: C-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -213,16 +221,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2113" levels="1" name="Greater Compressed Package of Spiritshots: B-grade">
+	<skill id="2113" toLevel="1" name="Greater Compressed Package of Spiritshots: B-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -231,16 +239,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2114" levels="1" name="Greater Compressed Package of Spiritshots: A-grade">
+	<skill id="2114" toLevel="1" name="Greater Compressed Package of Spiritshots: A-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -249,16 +257,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2115" levels="1" name="Greater Compressed Package of Spiritshots: S-grade">
+	<skill id="2115" toLevel="1" name="Greater Compressed Package of Spiritshots: S-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -267,16 +275,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2116" levels="1" name="Greater Compressed Package of Blessed Spiritshots: No-grade">
+	<skill id="2116" toLevel="1" name="Greater Compressed Package of Blessed Spiritshots: No-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -285,16 +293,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2117" levels="1" name="Greater Compressed Package of Blessed Spiritshots: D-grade">
+	<skill id="2117" toLevel="1" name="Greater Compressed Package of Blessed Spiritshots: D-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -303,16 +311,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2118" levels="1" name="Greater Compressed Package of Blessed Spiritshots: C-grade">
+	<skill id="2118" toLevel="1" name="Greater Compressed Package of Blessed Spiritshots: C-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -321,16 +329,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2119" levels="1" name="Greater Compressed Package of Blessed Spiritshots: B-grade">
+	<skill id="2119" toLevel="1" name="Greater Compressed Package of Blessed Spiritshots: B-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -339,16 +347,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2120" levels="1" name="Greater Compressed Package of Blessed Spiritshots: A-grade">
+	<skill id="2120" toLevel="1" name="Greater Compressed Package of Blessed Spiritshots: A-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -357,16 +365,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2121" levels="1" name="Greater Compressed Package of Blessed Spiritshots: S-grade">
+	<skill id="2121" toLevel="1" name="Greater Compressed Package of Blessed Spiritshots: S-grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -375,7 +383,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2122" levels="1" name="Facelifting Potion">
+	<skill id="2122" toLevel="1" name="Facelifting Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -387,7 +395,7 @@
 			<effect name="ChangeFace" />
 		</effects>
 	</skill>
-	<skill id="2123" levels="1" name="Facelifting Potion">
+	<skill id="2123" toLevel="1" name="Facelifting Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -397,11 +405,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeFace">
-				<value>1</value>
+				<value fromLevel="1" toLevel="1">1</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2124" levels="1" name="Facelifting Potion">
+	<skill id="2124" toLevel="1" name="Facelifting Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -411,11 +419,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeFace">
-				<value>2</value>
+				<value fromLevel="1" toLevel="1">2</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2125" levels="1" name="Dye Potion">
+	<skill id="2125" toLevel="1" name="Dye Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -427,7 +435,7 @@
 			<effect name="ChangeHairColor" />
 		</effects>
 	</skill>
-	<skill id="2126" levels="1" name="Dye Potion">
+	<skill id="2126" toLevel="1" name="Dye Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -437,11 +445,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairColor">
-				<value>1</value>
+				<value fromLevel="1" toLevel="1">1</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2127" levels="1" name="Dye Potion">
+	<skill id="2127" toLevel="1" name="Dye Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -451,11 +459,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairColor">
-				<value>2</value>
+				<value fromLevel="1" toLevel="1">2</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2128" levels="1" name="Dye Potion">
+	<skill id="2128" toLevel="1" name="Dye Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -465,11 +473,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairColor">
-				<value>3</value>
+				<value fromLevel="1" toLevel="1">3</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2129" levels="1" name="Hair Style Change Potion">
+	<skill id="2129" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -481,7 +489,7 @@
 			<effect name="ChangeHairStyle" />
 		</effects>
 	</skill>
-	<skill id="2130" levels="1" name="Hair Style Change Potion">
+	<skill id="2130" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -491,11 +499,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>1</value>
+				<value fromLevel="1" toLevel="1">1</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2131" levels="1" name="Hair Style Change Potion">
+	<skill id="2131" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -505,11 +513,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>2</value>
+				<value fromLevel="1" toLevel="1">2</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2132" levels="1" name="Hair Style Change Potion">
+	<skill id="2132" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -519,11 +527,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>3</value>
+				<value fromLevel="1" toLevel="1">3</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2133" levels="1" name="Hair Style Change Potion">
+	<skill id="2133" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -533,11 +541,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>4</value>
+				<value fromLevel="1" toLevel="1">4</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2134" levels="1" name="Hair Style Change Potion">
+	<skill id="2134" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -545,16 +553,18 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>5247</itemConsumeId> <!-- Hair Style Change Potion - F -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="1518">
-			<player sex="1" />
+		<conditions>
+			<condition name="CheckSex">
+				<isFemale>true</isFemale>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>5</value>
+				<value fromLevel="1" toLevel="1">5</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2135" levels="1" name="Hair Style Change Potion">
+	<skill id="2135" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -562,16 +572,18 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>5248</itemConsumeId> <!-- Hair Style Change Potion - G -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="1518">
-			<player sex="1" />
+		<conditions>
+			<condition name="CheckSex">
+				<isFemale>true</isFemale>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>6</value>
+				<value fromLevel="1" toLevel="1">6</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2136" levels="1" name="Rice Cake">
+	<skill id="2136" toLevel="1" name="Rice Cake">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -585,7 +597,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2137" levels="1" name="Summon Regular Tree">
+	<skill id="2137" toLevel="1" name="Summon Regular Tree">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -598,7 +610,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2138" levels="1" name="Summon Special Tree">
+	<skill id="2138" toLevel="1" name="Summon Special Tree">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -611,11 +623,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2139" levels="1" name="Special Tree Recovery Bonus">
+	<skill id="2139" toLevel="1" name="Special Tree Recovery Bonus">
 		<!-- Christmas event's luxury tree effect. HP recovery power and MP recovery bonus are increased. -->
 		<icon>icon.skill1044</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>99</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>HP_REGEN_UP</abnormalType>
@@ -623,163 +637,169 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regMp">1.2</mul>
-				<mul stat="regHp">1.4</mul>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2140" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2140" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2141" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2141" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2142" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2142" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2143" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2143" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2144" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2144" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2145" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2145" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2146" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2146" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2147" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2147" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2148" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2148" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2149" levels="1" name="Item - Carol Sound Crystal">
+	<skill id="2149" toLevel="1" name="Item - Carol Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2150" levels="1" name="Soulshot: D-Grade">
+	<skill id="2150" toLevel="1" name="Soulshot: D-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2151" levels="1" name="Soulshot: C-Grade">
+	<skill id="2151" toLevel="1" name="Soulshot: C-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2152" levels="1" name="Soulshot: B-Grade">
+	<skill id="2152" toLevel="1" name="Soulshot: B-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2153" levels="1" name="Soulshot: A-Grade">
+	<skill id="2153" toLevel="1" name="Soulshot: A-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2154" levels="1" name="Soulshot: S-Grade">
+	<skill id="2154" toLevel="1" name="Soulshot: S-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2155" levels="1" name="Spiritshot: D-Grade">
+	<skill id="2155" toLevel="1" name="Spiritshot: D-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2156" levels="1" name="Spiritshot: C-Grade">
+	<skill id="2156" toLevel="1" name="Spiritshot: C-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2157" levels="1" name="Spiritshot: B-Grade">
+	<skill id="2157" toLevel="1" name="Spiritshot: B-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2158" levels="1" name="Spiritshot: A-Grade">
+	<skill id="2158" toLevel="1" name="Spiritshot: A-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2159" levels="1" name="Spiritshot: S-Grade">
+	<skill id="2159" toLevel="1" name="Spiritshot: S-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2160" levels="1" name="Blessed Spiritshot: D-Grade">
+	<skill id="2160" toLevel="1" name="Blessed Spiritshot: D-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2161" levels="1" name="Blessed Spiritshot: C-Grade">
+	<skill id="2161" toLevel="1" name="Blessed Spiritshot: C-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2162" levels="1" name="Blessed Spiritshot: B-Grade">
+	<skill id="2162" toLevel="1" name="Blessed Spiritshot: B-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2163" levels="1" name="Blessed Spiritshot: A-Grade">
+	<skill id="2163" toLevel="1" name="Blessed Spiritshot: A-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2164" levels="1" name="Blessed Spiritshot: S-Grade">
+	<skill id="2164" toLevel="1" name="Blessed Spiritshot: S-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2165" levels="1" name="Energy Stone">
+	<skill id="2165" toLevel="1" name="Energy Stone">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -790,86 +810,120 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2166" levels="2" name="CP Gauge Potion">
-		<table name="#amount">50 200</table>
+	<skill id="2166" toLevel="2" name="CP Gauge Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="CpHeal">
-				<power>#amount</power>
+				<power>
+					<value level="1">50</value>
+					<value level="2">200</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2167" levels="4" name="Scroll of SP">
-		<table name="#amount">500 5000 100000 500000</table>
-		<table name="#itemConsumeId">5593 5594 5595 9898</table>
+	<skill id="2167" toLevel="4" name="Scroll of SP">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">5593</value>
+			<value level="2">5594</value>
+			<value level="3">5595</value>
+			<value level="4">9898</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>#amount</sp>
+				<sp>
+					<value level="1">500</value>
+					<value level="2">5000</value>
+					<value level="3">100000</value>
+					<value level="4">500000</value>
+				</sp>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2168" levels="6" name="Raid Blessing">
+	<skill id="2168" toLevel="6" name="Raid Blessing">
 		<!-- Level 1: Blessing which grants an exemption from the death penalty if you are killed by Boss/Raid Monsters. Effect 1. -->
 		<!-- Level 2: Blessing which grants an exemption from the death penalty if you are killed by Boss/Raid Monsters. Effect 2. -->
 		<!-- Level 3: Blessing which grants an exemption from the death penalty if you are killed by Boss/Raid Monsters. Effect 3. -->
 		<!-- Level 4: Blessing which grants an exemption from the death penalty if you are killed by Boss/Raid Monsters. Effect 4. -->
 		<!-- Level 5: Blessing which grants an exemption from the death penalty if you are killed by Boss/Raid Monsters. Effect 5. -->
 		<!-- Level 6: Blessing which grants an exemption from the death penalty if you are killed by Boss/Raid Monsters. Effect 6. -->
-		<table name="#abnormalLevels">1 2 3 4 5 6</table>
-		<table name="#itemConsumeId">5703 5803 5804 5805 5806 5807</table>
 		<icon>icon.etc_orcish_talisman_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+		</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>REDUCE_DROP_PENALTY</abnormalType>
 		<hitTime>2000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">5703</value>
+			<value level="2">5803</value>
+			<value level="3">5804</value>
+			<value level="4">5805</value>
+			<value level="5">5806</value>
+			<value level="6">5807</value>
+		</itemConsumeId>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="reduceDeathPenaltyByRaid">0</mul>
+			<effect name="StatModify">
+				<stat>reduceDeathPenaltyByRaid</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2169" levels="2" name="Magic Haste Potion">
+	<skill id="2169" toLevel="2" name="Magic Haste Potion">
 		<!-- Level 1: Increases Casting Spd. Effect 2. -->
 		<!-- Level 2: Increases Casting Spd. Effect 3. -->
-		<table name="#abnormalLevels">2 3</table>
-		<table name="#icons">icon.etc_potion_of_acumen2_i00 icon.etc_potion_of_acumen3_i00</table>
-		<table name="#magicLevel">35 48</table>
-		<table name="#mAtkSpd">1.23 1.3</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.etc_potion_of_acumen2_i00</value>
+			<value level="2">icon.etc_potion_of_acumen3_i00</value>
+		</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">2</value>
+			<value level="2">3</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>CASTING_TIME_DOWN</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">35</value>
+			<value level="2">48</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">#mAtkSpd</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>mAtkSpd</stat>
+				<amount>
+					<value level="1">23</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2170" levels="1" name="Scroll: Cancel Sleep">
+	<skill id="2170" toLevel="1" name="Scroll: Cancel Sleep">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>400</castRange>
 		<coolTime>1000</coolTime>
 		<effectPoint>1</effectPoint>
@@ -884,18 +938,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2171" levels="1" name="Spellbook Paper">
+	<skill id="2171" toLevel="1" name="Spellbook Paper">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>5916</itemConsumeId> <!-- Spellbook Page -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -919,18 +973,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2172" levels="1" name="Scroll of Giants">
+	<skill id="2172" toLevel="1" name="Scroll of Giants">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>5944</itemConsumeId> <!-- Ancient Parchment -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1005,18 +1059,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2173" levels="1" name="Book of Giants">
+	<skill id="2173" toLevel="1" name="Book of Giants">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>5955</itemConsumeId> <!-- Ancient Titan Book -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1061,19 +1115,22 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2174" levels="3" name="Ingredient Bag">
-		<table name="#itemConsumeId">6007 6008 6009</table>
+	<skill id="2174" toLevel="3" name="Ingredient Bag">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6007</value>
+			<value level="2">6008</value>
+			<value level="3">6009</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1124,18 +1181,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2175" levels="1" name="Ingredient Box">
+	<skill id="2175" toLevel="1" name="Ingredient Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>6010</itemConsumeId> <!-- Reagent Box -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1156,19 +1213,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2176" levels="4" name="Ancient Papyrus">
-		<table name="#itemConsumeId">5966 5967 5968 5969</table>
+	<skill id="2176" toLevel="4" name="Ancient Papyrus">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">5966</value>
+			<value level="2">5967</value>
+			<value level="3">5968</value>
+			<value level="4">5969</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1389,7 +1450,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2177" levels="1" name="Blessed Scroll of Escape: Clan Hall">
+	<skill id="2177" toLevel="1" name="Blessed Scroll of Escape: Clan Hall">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
@@ -1397,14 +1458,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>5858</itemConsumeId> <!-- Blessed Scroll of Escape: Clan Hall -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<player clanHall="-1" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -1412,7 +1480,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2178" levels="1" name="Blessed Scroll of Escape: Castle">
+	<skill id="2178" toLevel="1" name="Blessed Scroll of Escape: Castle">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
@@ -1420,13 +1488,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>5859</itemConsumeId> <!-- Blessed Scroll of Escape: Castle -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -1434,7 +1510,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2179" levels="1" name="Blessed Scroll of Resurrection: Pet">
+	<skill id="2179" toLevel="1" name="Blessed Scroll of Resurrection: Pet">
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
 		<castRange>400</castRange>
@@ -1445,11 +1521,8 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>6387</itemConsumeId> <!-- Blessed Scroll of Resurrection for Pets -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<target npcType="Pet" />
-		</conditions>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -1457,58 +1530,58 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2180" levels="1" name="Feed: Castle Strider">
+	<skill id="2180" toLevel="1" name="Feed: Castle Strider">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<feed>450</feed>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2181" levels="1" name="Item - Fishing Shot">
+	<skill id="2181" toLevel="1" name="Item - Fishing Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2182" levels="1" name="Item - Fishing Shot">
+	<skill id="2182" toLevel="1" name="Item - Fishing Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2183" levels="1" name="Item - Fishing Shot">
+	<skill id="2183" toLevel="1" name="Item - Fishing Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2184" levels="1" name="Item - Fishing Shot">
+	<skill id="2184" toLevel="1" name="Item - Fishing Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2185" levels="1" name="Item - Fishing Shot">
+	<skill id="2185" toLevel="1" name="Item - Fishing Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2186" levels="1" name="Item - Fishing Shot">
+	<skill id="2186" toLevel="1" name="Item - Fishing Shot">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2187" levels="1" name="Item - Special Sound Crystal">
+	<skill id="2187" toLevel="1" name="Item - Special Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2188" levels="1" name="Golden Spice">
+	<skill id="2188" toLevel="1" name="Golden Spice">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-150</effectPoint>
 		<effectRange>400</effectRange> <!-- Epilogue Modification -->
@@ -1519,9 +1592,9 @@
 		<magicLevel>80</magicLevel>
 		<reuseDelay>500</reuseDelay>
 	</skill>
-	<skill id="2189" levels="1" name="Crystal Spice">
+	<skill id="2189" toLevel="1" name="Crystal Spice">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-150</effectPoint>
 		<effectRange>400</effectRange> <!-- Epilogue Modification -->
@@ -1532,19 +1605,28 @@
 		<magicLevel>80</magicLevel>
 		<reuseDelay>500</reuseDelay>
 	</skill>
-	<skill id="2190" levels="9" name="Item - Green Fish">
-		<table name="#itemConsumeId">6411 6412 6413 6414 6415 6416 6417 6418 6419</table>
+	<skill id="2190" toLevel="9" name="Item - Green Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6411</value>
+			<value level="2">6412</value>
+			<value level="3">6413</value>
+			<value level="4">6414</value>
+			<value level="5">6415</value>
+			<value level="6">6416</value>
+			<value level="7">6417</value>
+			<value level="8">6418</value>
+			<value level="9">6419</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1628,19 +1710,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2191" levels="9" name="Item - Jade Fish">
-		<table name="#itemConsumeId">6420 6421 6422 6423 6424 6425 6426 6427 6428</table>
+	<skill id="2191" toLevel="9" name="Item - Jade Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6420</value>
+			<value level="2">6421</value>
+			<value level="3">6422</value>
+			<value level="4">6423</value>
+			<value level="5">6424</value>
+			<value level="6">6425</value>
+			<value level="7">6426</value>
+			<value level="8">6427</value>
+			<value level="9">6428</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1730,19 +1821,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2192" levels="9" name="Item - Blue Fish">
-		<table name="#itemConsumeId">6429 6430 6431 6432 6433 6434 6435 6436 6437</table>
+	<skill id="2192" toLevel="9" name="Item - Blue Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6429</value>
+			<value level="2">6430</value>
+			<value level="3">6431</value>
+			<value level="4">6432</value>
+			<value level="5">6433</value>
+			<value level="6">6434</value>
+			<value level="7">6435</value>
+			<value level="8">6436</value>
+			<value level="9">6437</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1874,19 +1974,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2193" levels="9" name="Item - Yellow Fish">
-		<table name="#itemConsumeId">6438 6439 6440 6441 6442 6443 6444 6445 6446</table>
+	<skill id="2193" toLevel="9" name="Item - Yellow Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6438</value>
+			<value level="2">6439</value>
+			<value level="3">6440</value>
+			<value level="4">6441</value>
+			<value level="5">6442</value>
+			<value level="6">6443</value>
+			<value level="7">6444</value>
+			<value level="8">6445</value>
+			<value level="9">6446</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2039,19 +2148,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2194" levels="9" name="Item - Orange Fish">
-		<table name="#itemConsumeId">6447 6448 6449 6450 6451 6452 6453 6454 6455</table>
+	<skill id="2194" toLevel="9" name="Item - Orange Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6447</value>
+			<value level="2">6448</value>
+			<value level="3">6449</value>
+			<value level="4">6450</value>
+			<value level="5">6451</value>
+			<value level="6">6452</value>
+			<value level="7">6453</value>
+			<value level="8">6454</value>
+			<value level="9">6455</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2174,19 +2292,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2195" levels="9" name="Item - Violet Fish">
-		<table name="#itemConsumeId">6456 6457 6458 6459 6460 6461 6462 6463 6464</table>
+	<skill id="2195" toLevel="9" name="Item - Violet Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6456</value>
+			<value level="2">6457</value>
+			<value level="3">6458</value>
+			<value level="4">6459</value>
+			<value level="5">6460</value>
+			<value level="6">6461</value>
+			<value level="7">6462</value>
+			<value level="8">6463</value>
+			<value level="9">6464</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2306,19 +2433,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2196" levels="9" name="Item - Red Fish">
-		<table name="#itemConsumeId">6465 6466 6467 6468 6469 6470 6471 6472 6473</table>
+	<skill id="2196" toLevel="9" name="Item - Red Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6465</value>
+			<value level="2">6466</value>
+			<value level="3">6467</value>
+			<value level="4">6468</value>
+			<value level="5">6469</value>
+			<value level="6">6470</value>
+			<value level="7">6471</value>
+			<value level="8">6472</value>
+			<value level="9">6473</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2462,19 +2598,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2197" levels="9" name="Item - White Fish">
-		<table name="#itemConsumeId">6474 6475 6476 6477 6478 6479 6480 6481 6482</table>
+	<skill id="2197" toLevel="9" name="Item - White Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6474</value>
+			<value level="2">6475</value>
+			<value level="3">6476</value>
+			<value level="4">6477</value>
+			<value level="5">6478</value>
+			<value level="6">6479</value>
+			<value level="7">6480</value>
+			<value level="8">6481</value>
+			<value level="9">6482</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2618,19 +2763,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2198" levels="9" name="Item - Black Fish">
-		<table name="#itemConsumeId">6483 6484 6485 6486 6487 6488 6489 6490 6491</table>
+	<skill id="2198" toLevel="9" name="Item - Black Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6483</value>
+			<value level="2">6484</value>
+			<value level="3">6485</value>
+			<value level="4">6486</value>
+			<value level="5">6487</value>
+			<value level="6">6488</value>
+			<value level="7">6489</value>
+			<value level="8">6490</value>
+			<value level="9">6491</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2774,19 +2928,22 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2199" levels="3" name="Item - Green Treasure Box">
-		<table name="#itemConsumeId">6492 6493 6494</table>
+	<skill id="2199" toLevel="3" name="Item - Green Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6492</value>
+			<value level="2">6493</value>
+			<value level="3">6494</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">

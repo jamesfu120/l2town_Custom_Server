@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.data.holders.TeleportListHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of raid teleport data from XML files.<br>
+ * It maps configuration data into {@code TeleportListHolder} objects for use by the game server.
  * @author Norvox
  */
 public class RaidTeleportListData implements IXmlReader
@@ -40,11 +42,20 @@ public class RaidTeleportListData implements IXmlReader
 	
 	private final Map<Integer, TeleportListHolder> _teleports = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code RaidTeleportListData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected RaidTeleportListData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the raid teleport data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of teleports loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -53,6 +64,12 @@ public class RaidTeleportListData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _teleports.size() + " teleports.");
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document} and saves it to the internal map.<br>
+	 * This method reads teleport data from the provided file structure.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -68,11 +85,22 @@ public class RaidTeleportListData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves a specific teleport based on its unique ID.<br>
+	 * This method looks up the data in the internal map.
+	 * @param teleportId The unique identifier for the teleport to find.
+	 * @return The {@code TeleportListHolder} associated with the ID, or {@code null} if not found.
+	 */
 	public TeleportListHolder getTeleport(int teleportId)
 	{
 		return _teleports.get(teleportId);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code RaidTeleportListData}.<br>
+	 * This method provides a global access point to the teleport data.
+	 * @return The single instance of {@code RaidTeleportListData}.
+	 */
 	public static RaidTeleportListData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

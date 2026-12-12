@@ -20,18 +20,32 @@ import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents an item that provides specific support for the enchantment system.<br>
+ * This class handles logic for items used to enhance or modify enchantments.
  * @author UnAfraid
  */
 public class EnchantSupportItem extends AbstractEnchantItem
 {
 	private final boolean _isWeapon;
 	
+	/**
+	 * Creates a new {@code EnchantSupportItem} using the provided stats.<br>
+	 * This constructor initializes the item type and its specific properties.<br>
+	 * It determines if the item is a weapon, blessed, or giant based on its {@code ItemType}.
+	 * @param set The {@code StatSet} containing the statistics for this item.
+	 */
 	public EnchantSupportItem(StatSet set)
 	{
 		super(set);
 		_isWeapon = getItem().getItemType() == EtcItemType.SCRL_INC_ENCHANT_PROP_WP;
 	}
 	
+	/**
+	 * Checks if the item is a weapon.<br>
+	 * Returns {@code true} if it is a weapon.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The weapon status of this item.
+	 */
 	@Override
 	public boolean isWeapon()
 	{

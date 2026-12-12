@@ -27,10 +27,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.appearance.ExChooseShapeShiftingItem;
 
 /**
+ * Handles the logic for appearance-related items in the game.<br>
+ * This class manages how players interact with {@code AppearanceStone} and other visual modifications.
  * @author UnAfraid
  */
 public class Appearance implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity tries to use an {@code Item}.<br>
+	 * It checks if the user is a {@code Player} and if they are currently busy.<br>
+	 * It verifies if the item is a valid appearance stone before processing.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item being used.
+	 * @param forceUse A flag indicating if the use should be forced.
+	 * @return {@code true} if the action was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

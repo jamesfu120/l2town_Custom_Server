@@ -22,10 +22,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * This enum contains known sound effects used by quests.<br>
- * The idea is to have only a single object of each quest sound instead of constructing a new one every time a script calls the playSound method.<br>
- * This is pretty much just a memory and CPU cycle optimization; avoids constructing/deconstructing objects all the time if they're all the same.<br>
- * For datapack scripts written in Java and extending the Quest class, this does not need an extra import.
+ * Known quest sound effects, each backed by a single reusable {@code PlaySound} packet.
  * @author jurchiks
  */
 public enum QuestSound
@@ -134,15 +131,19 @@ public enum QuestSound
 	
 	private static final Map<String, PlaySound> SOUND_PACKETS = new ConcurrentHashMap<>();
 	
+	/**
+	 * Wraps a reusable play-sound packet.
+	 * @param playSound The {@code PlaySound} packet for this sound.
+	 */
 	private QuestSound(PlaySound playSound)
 	{
 		_playSound = playSound;
 	}
 	
 	/**
-	 * Get a {@link PlaySound} packet by its name.
-	 * @param soundName the name of the sound to look for
-	 * @return the {@link PlaySound} packet with the specified sound or {@code null} if one was not found
+	 * Retrieves the cached packet for the given sound name, creating and caching one if absent.
+	 * @param soundName The sound name.
+	 * @return The matching {@code PlaySound} packet.
 	 */
 	public static PlaySound getSound(String soundName)
 	{
@@ -166,7 +167,8 @@ public enum QuestSound
 	}
 	
 	/**
-	 * @return the name of the sound of this QuestSound object
+	 * Retrieves the sound name.
+	 * @return The sound name as a {@code String}.
 	 */
 	public String getSoundName()
 	{
@@ -174,7 +176,8 @@ public enum QuestSound
 	}
 	
 	/**
-	 * @return the {@link PlaySound} packet of this QuestSound object
+	 * Retrieves the reusable play-sound packet.
+	 * @return The {@code PlaySound} packet.
 	 */
 	public PlaySound getPacket()
 	{

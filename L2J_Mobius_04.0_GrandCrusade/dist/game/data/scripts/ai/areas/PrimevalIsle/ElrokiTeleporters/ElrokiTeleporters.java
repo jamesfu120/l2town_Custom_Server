@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Elroki teleport AI.
+ * This class handles the artificial intelligence for {@code ElrokiTeleporters}.<br>
+ * It manages the teleportation logic for NPCs within this specific area.
  * @author Plim, Skache
  */
 public class ElrokiTeleporters extends Script
@@ -39,6 +40,11 @@ public class ElrokiTeleporters extends Script
 	private static final Location TELEPORT_ORAHOCIN = new Location(5361, -2638, -3176);
 	private static final Location TELEPORT_GARIACHIN = new Location(7327, -5501, -3232);
 	
+	/**
+	 * Private constructor for the {@code ElrokiTeleporters} class.<br>
+	 * This constructor initializes the required NPC IDs and talk events.<br>
+	 * It ensures that the teleportation logic is properly registered.
+	 */
 	private ElrokiTeleporters()
 	{
 		addFirstTalkId(ORAHOCHIN, GARIACHIN);
@@ -46,6 +52,15 @@ public class ElrokiTeleporters extends Script
 		addTalkId(ORAHOCHIN, GARIACHIN);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code ElrokiTeleporters} script.<br>
+	 * It checks if a {@code Player} can be teleported based on an NPC interaction.<br>
+	 * If the player is in combat, it returns a specific error message.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity interacting with the NPC.
+	 * @return A string containing an HTML file path if teleportation fails, or {@code null} otherwise.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -63,12 +78,24 @@ public class ElrokiTeleporters extends Script
 		return null;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ElrokiTeleporters} class.<br>
+	 * It initializes a new instance of the script to start the teleport logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ElrokiTeleporters();

@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when an enchanting attempt fails.<br>
+ * It informs the player that the enchantment process was unsuccessful.
  * @author UnAfraid
  */
 public class ExEnchantFail extends ServerPacket
@@ -31,6 +33,12 @@ public class ExEnchantFail extends ServerPacket
 	private final int _itemOne;
 	private final int _itemTwo;
 	
+	/**
+	 * This constructor creates a new {@code ExEnchantFail} packet.<br>
+	 * It stores the IDs of two items involved in a failed enchantment.
+	 * @param itemOne The ID of the first item.
+	 * @param itemTwo The ID of the second item.
+	 */
 	public ExEnchantFail(int itemOne, int itemTwo)
 	{
 		_itemOne = itemOne;

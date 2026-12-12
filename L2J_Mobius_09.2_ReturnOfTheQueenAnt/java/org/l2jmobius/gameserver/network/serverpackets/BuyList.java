@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of available products to the client.<br>
+ * It contains data for {@code ProductList} objects to populate the buy list interface.
  * @author Mobius
  */
 public class BuyList extends AbstractItemPacket
@@ -40,6 +42,13 @@ public class BuyList extends AbstractItemPacket
 	private final int _inventorySlots;
 	private final double _castleTaxRate;
 	
+	/**
+	 * Creates a new {@code BuyList} packet for a specific player.<br>
+	 * This constructor initializes the list of products and calculates the required data.
+	 * @param list The {@code ProductList} containing the items to be purchased.
+	 * @param player The {@code Player} who is viewing or interacting with the list.
+	 * @param castleTaxRate The tax rate applied to the purchase based on the castle location.
+	 */
 	public BuyList(ProductList list, Player player, double castleTaxRate)
 	{
 		_listId = list.getListId();

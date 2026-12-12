@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Sirra AI.
+ * This class handles the artificial intelligence for the boss {@code Sirra}.<br>
+ * It defines the behaviors and logic for this specific NPC script.
  * @author St3eT
  */
 public class Sirra extends Script
@@ -34,22 +35,35 @@ public class Sirra extends Script
 	private static final int FREYA_INSTID = 139;
 	private static final int FREYA_HARD_INSTID = 144;
 	
+	/**
+	 * Initializes the {@code Sirra} instance.<br>
+	 * Registers the first talk ID for this NPC.
+	 */
 	private Sirra()
 	{
 		addFirstTalkId(SIRRA);
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It determines which dialogue file to show based on the current instance.<br>
+	 * The method checks if the world is in a specific state to choose between easy or hard content.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{
-			if ((world.getTemplateId() == FREYA_INSTID))
+			final int templateId = world.getTemplateId();
+			if ((templateId == FREYA_INSTID))
 			{
 				return (world.isStatus(0)) ? "32762-easy.html" : "32762-easyfight.html";
 			}
-			else if ((world.getTemplateId() == FREYA_HARD_INSTID))
+			else if ((templateId == FREYA_HARD_INSTID))
 			{
 				return (world.isStatus(0)) ? "32762-hard.html" : "32762-hardfight.html";
 			}
@@ -58,6 +72,11 @@ public class Sirra extends Script
 		return "32762.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Sirra} class.<br>
+	 * It initializes a new instance of the {@code Sirra} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Sirra();

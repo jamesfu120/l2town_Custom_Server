@@ -269,6 +269,7 @@
 	<item id="104517" name="School Uniform" type="Armor">
 		<!-- An original appearance-modifying item. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="price" val="5000000" />
 		<set name="is_dropable" val="false" />
@@ -278,6 +279,7 @@
 	<item id="104518" name="Metal Suit" type="Armor">
 		<!-- An original appearance-modifying item. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="price" val="5000000" />
 		<set name="is_dropable" val="false" />
@@ -1441,6 +1443,7 @@
 	<item id="104582" name="Immortal Ring" type="Armor">
 		<!-- A ring imbued with the power of immortality. Can be enchanted with Scroll: Enchant Rare Accessories. Max enchant value: +5. <font color=ff6666>Note!</font>. Cannot be enchanted with blessed/ stable scrolls. Effects of two identical rings do not stack. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
 		<set name="immediate_effect" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
@@ -1451,6 +1454,14 @@
 		<stats>
 			<stat type="mDef">61</stat>
 		</stats>
+		<skills>
+			<skill id="50608" level="1" /> <!-- Immortal Ring -->
+			<skill id="50608" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Immortal Ring -->
+			<skill id="50608" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Immortal Ring -->
+			<skill id="50608" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Immortal Ring -->
+			<skill id="50608" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Immortal Ring -->
+			<skill id="50608" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Immortal Ring -->
+		</skills>
 	</item>
 	<item id="104583" name="Package: Immortal Ring" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain Immortal Ring <font color=00FF00>(exchangeable)</font>. -->

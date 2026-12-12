@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the verification of a secondary password.<br>
+ * It is used by {@code Ex2ndPasswordCheck} to communicate with the client during account security checks.
  * @author mrTJO
  */
 public class Ex2ndPasswordCheck extends ServerPacket
@@ -32,6 +34,11 @@ public class Ex2ndPasswordCheck extends ServerPacket
 	
 	private final int _windowType;
 	
+	/**
+	 * This constructor initializes a new {@code Ex2ndPasswordCheck} packet.<br>
+	 * It sets the specific type of password window to display.
+	 * @param windowType The integer value representing the window type.
+	 */
 	public Ex2ndPasswordCheck(int windowType)
 	{
 		_windowType = windowType;

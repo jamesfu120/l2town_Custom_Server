@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.mechanics.fishing.Fish;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class holds the Fish information.
+ * This class holds the configuration data for fish.<br>
+ * It is used to load and store fish properties from XML files.
  * @author nonom
  */
 public class FishData implements IXmlReader
@@ -45,13 +46,20 @@ public class FishData implements IXmlReader
 	private final Map<Integer, Fish> _fishHard = new HashMap<>();
 	
 	/**
-	 * Instantiates a new fish data.
+	 * Creates a new instance of {@code FishData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes the fish data from the configuration files.
 	 */
 	protected FishData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads fish data from the XML configuration file.<br>
+	 * This method clears existing maps and populates them with new data.<br>
+	 * It logs the total number of fishes loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -62,6 +70,13 @@ public class FishData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + (_fishEasy.size() + _fishNormal.size() + _fishHard.size()) + " fishes.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate fish data.<br>
+	 * This method reads all fish entries from the XML structure.<br>
+	 * It categorizes each {@code Fish} into easy, normal, or hard groups.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -82,21 +97,22 @@ public class FishData implements IXmlReader
 						}
 						
 						final Fish fish = new Fish(set);
+						final int fishId = fish.getFishId();
 						switch (fish.getFishGrade())
 						{
 							case 0:
 							{
-								_fishEasy.put(fish.getFishId(), fish);
+								_fishEasy.put(fishId, fish);
 								break;
 							}
 							case 1:
 							{
-								_fishNormal.put(fish.getFishId(), fish);
+								_fishNormal.put(fishId, fish);
 								break;
 							}
 							case 2:
 							{
-								_fishHard.put(fish.getFishId(), fish);
+								_fishHard.put(fishId, fish);
 								break;
 							}
 						}
@@ -107,11 +123,12 @@ public class FishData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the fish.
-	 * @param level the fish Level
-	 * @param group the fish Group
-	 * @param grade the fish Grade
-	 * @return List of Fish that can be fished
+	 * Retrieves a list of {@code Fish} objects based on specific criteria.<br>
+	 * The method filters fish by their level, group, and difficulty grade.
+	 * @param level The required level for the fish.
+	 * @param group The required group ID for the fish.
+	 * @param grade The difficulty grade of the fish.
+	 * @return A {@code List} containing the matching {@code Fish} objects.
 	 */
 	public List<Fish> getFish(int level, int group, int grade)
 	{
@@ -160,8 +177,9 @@ public class FishData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of FishData.
-	 * @return single instance of FishData
+	 * Retrieves the singleton instance of {@code FishData}.<br>
+	 * This method provides a global access point to the fish data.
+	 * @return The single instance of {@code FishData}.
 	 */
 	public static FishData getInstance()
 	{

@@ -20,21 +20,30 @@
  */
 package handlers.skill.effects;
 
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Debuff effect implementation.
+ * This class provides the base implementation for debuff effects.<br>
+ * It handles negative status effects applied to characters in the game.
  */
 public class Debuff extends AbstractEffect
 {
-	public Debuff(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Debuff} effect.<br>
+	 * This constructor initializes the debuff with specific conditions and stats.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Debuff(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method always returns the {@code DEBUFF} constant.
+	 * @return the {@code EffectType} of this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{

@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * This class handles following admin commands: - targetsay <message> = makes talk a Creature
+ * Handles the {@code targetsay} admin command.<br>
+ * This command allows an administrator to make a {@code Creature} speak a specific message.
  * @author nonom
  */
 public class AdminTargetSay implements IAdminCommandHandler
@@ -40,6 +41,14 @@ public class AdminTargetSay implements IAdminCommandHandler
 		"admin_targetsay"
 	};
 	
+	/**
+	 * Processes an admin command sent by a player.<br>
+	 * This method checks if the command is {@code admin_targetsay}.<br>
+	 * It sends a message to the target creature if valid.
+	 * @param command The raw command string received from the client.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -68,6 +77,11 @@ public class AdminTargetSay implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all command strings handled by this class.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

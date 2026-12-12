@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="party_t22_17_001">
+		<territories>
+			<territory name="party_t22_17_001" minZ="-3806" maxZ="-3206">
+				<node x="94472" y="-2194" />
+				<node x="97085" y="-2485" />
+				<node x="97494" y="-219" />
+				<node x="93344" y="-223" />
+			</territory>
+		</territories>
+		<npc id="20767" count="1" respawnTime="200sec" /> <!-- Timak Orc Troop Leader -->
+	</spawn>
+	<spawn name="oren_h_22_17_001">
+		<territories>
+			<territory name="oren_h_22_17_001" minZ="-3816" maxZ="-3016">
+				<node x="96228" y="-5016" />
+				<node x="98019" y="-4530" />
+				<node x="98042" y="-255" />
+				<node x="94865" y="-257" />
+				<node x="94399" y="-4387" />
+			</territory>
+		</territories>
+		<npc id="20586" count="2" respawnTime="95sec" /> <!-- Timak Orc Warrior -->
+		<npc id="20587" count="2" respawnTime="95sec" /> <!-- Timak Orc Shaman -->
+		<npc id="20588" count="3" respawnTime="95sec" /> <!-- Timak Orc Overlord -->
+	</spawn>
+	<spawn name="oren_h_22_17_002">
+		<territories>
+			<territory name="oren_h_22_17_002" minZ="-3817" maxZ="-3017">
+				<node x="91490" y="-2995" />
+				<node x="94276" y="-4345" />
+				<node x="94796" y="-250" />
+				<node x="91651" y="-247" />
+			</territory>
+		</territories>
+		<npc id="20586" count="1" respawnTime="95sec" /> <!-- Timak Orc Warrior -->
+		<npc id="20587" count="2" respawnTime="95sec" /> <!-- Timak Orc Shaman -->
+		<npc id="20588" count="2" respawnTime="95sec" /> <!-- Timak Orc Overlord -->
+	</spawn>
+	<spawn name="oren_h_22_17_003">
+		<territories>
+			<territory name="oren_h_22_17_003" minZ="-3809" maxZ="-3209">
+				<node x="82770" y="-2648" />
+				<node x="85296" y="-1925" />
+				<node x="85433" y="-235" />
+				<node x="82020" y="-228" />
+				<node x="80957" y="-2559" />
+			</territory>
+		</territories>
+		<npc id="20568" count="5" respawnTime="95sec" /> <!-- Formor -->
+		<npc id="20569" count="2" respawnTime="95sec" /> <!-- Formor Elder -->
+	</spawn>
+	<spawn name="oren_h_22_17_004">
+		<territories>
+			<territory name="oren_h_22_17_004" minZ="-3815" maxZ="-3215">
+				<node x="76916" y="-3251" />
+				<node x="80961" y="-2218" />
+				<node x="81894" y="-258" />
+				<node x="76972" y="-264" />
+			</territory>
+		</territories>
+		<npc id="20568" count="4" respawnTime="95sec" /> <!-- Formor -->
+		<npc id="20569" count="3" respawnTime="95sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="2" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn name="oren_h_22_17_005">
+		<territories>
+			<territory name="oren_h_22_17_005" minZ="-3650" maxZ="-2350">
+				<node x="73086" y="-7312" />
+				<node x="75962" y="-6821" />
+				<node x="75903" y="-3856" />
+				<node x="73007" y="-2933" />
+			</territory>
+		</territories>
+		<npc id="20569" count="4" respawnTime="95sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn name="oren_h_22_17_006">
+		<territories>
+			<territory name="oren_h_22_17_006" minZ="-3067" maxZ="-2267">
+				<node x="75080" y="-10670" />
+				<node x="77750" y="-10171" />
+				<node x="75833" y="-6916" />
+				<node x="72882" y="-7496" />
+			</territory>
+		</territories>
+		<npc id="20569" count="3" respawnTime="95sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20571" count="1" respawnTime="95sec" /> <!-- Tarlk Bugbear Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_007">
+		<territories>
+			<territory name="oren_h_22_17_007" minZ="-3520" maxZ="-2520">
+				<node x="79919" y="-8166" />
+				<node x="82077" y="-8005" />
+				<node x="83740" y="-3786" />
+				<node x="80496" y="-3376" />
+				<node x="78874" y="-4456" />
+				<node x="78502" y="-6519" />
+			</territory>
+		</territories>
+		<npc id="20570" count="3" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20571" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear Warrior -->
+		<npc id="20572" count="2" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_008">
+		<territories>
+			<territory name="oren_h_22_17_008" minZ="-3514" maxZ="-2514">
+				<node x="82338" y="-7482" />
+				<node x="86476" y="-8654" />
+				<node x="88322" y="-3104" />
+				<node x="86431" y="-2858" />
+				<node x="83908" y="-3637" />
+			</territory>
+		</territories>
+		<npc id="20570" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20571" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear Warrior -->
+		<npc id="20572" count="1" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_009">
+		<territories>
+			<territory name="oren_h_22_17_009" minZ="-3322" maxZ="-2522">
+				<node x="87164" y="-6902" />
+				<node x="90366" y="-9576" />
+				<node x="92206" y="-6932" />
+				<node x="90790" y="-4636" />
+				<node x="88395" y="-3128" />
+			</territory>
+		</territories>
+		<npc id="20570" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20571" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_010">
+		<territories>
+			<territory name="oren_h_22_17_010" minZ="-2787" maxZ="-1987">
+				<node x="90960" y="-12166" />
+				<node x="90717" y="-10893" />
+				<node x="87950" y="-8365" />
+				<node x="87436" y="-9745" />
+			</territory>
+		</territories>
+		<npc id="20569" count="2" respawnTime="240sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="3" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn name="oren_h_22_17_011">
+		<territories>
+			<territory name="oren_h_22_17_011" minZ="-3636" maxZ="-2936">
+				<node x="95045" y="-7704" />
+				<node x="95146" y="-5903" />
+				<node x="92623" y="-4992" />
+				<node x="93684" y="-7669" />
+			</territory>
+		</territories>
+		<npc id="20570" count="2" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20572" count="1" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_012">
+		<territories>
+			<territory name="oren_h_22_17_012" minZ="-3301" maxZ="-2401">
+				<node x="93008" y="-10409" />
+				<node x="94396" y="-7766" />
+				<node x="93620" y="-7735" />
+				<node x="91775" y="-9676" />
+			</territory>
+		</territories>
+		<npc id="20569" count="2" respawnTime="95sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="1" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn name="oren_h_22_17_013">
+		<territories>
+			<territory name="oren_h_22_17_013" minZ="-2945" maxZ="-2045">
+				<node x="93353" y="-12386" />
+				<node x="93010" y="-10474" />
+				<node x="91795" y="-9767" />
+				<node x="91755" y="-11154" />
+				<node x="92651" y="-12649" />
+			</territory>
+		</territories>
+		<npc id="20569" count="1" respawnTime="95sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="2" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn name="oren_h_22_17_014">
+		<territories>
+			<territory name="oren_h_22_17_014" minZ="-2425" maxZ="-1825">
+				<node x="94819" y="-14424" />
+				<node x="93373" y="-12482" />
+				<node x="92713" y="-12695" />
+				<node x="93514" y="-14514" />
+				<node x="94429" y="-15288" />
+			</territory>
+		</territories>
+		<npc id="20570" count="2" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20572" count="1" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_015">
+		<territories>
+			<territory name="oren_h_22_17_015" minZ="-2223" maxZ="-1623">
+				<node x="95684" y="-16333" />
+				<node x="96730" y="-16019" />
+				<node x="94851" y="-14489" />
+				<node x="94487" y="-15277" />
+			</territory>
+		</territories>
+		<npc id="20570" count="2" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+		<npc id="20572" count="1" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_016">
+		<territories>
+			<territory name="oren_h_22_17_016" minZ="-2249" maxZ="-1649">
+				<node x="95743" y="-16902" />
+				<node x="98081" y="-16327" />
+				<node x="97796" y="-15732" />
+				<node x="95706" y="-16357" />
+			</territory>
+		</territories>
+		<npc id="20572" count="1" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+		<npc id="20574" count="1" respawnTime="95sec" /> <!-- Elder Tarlk Basilisk -->
+	</spawn>
+	<spawn name="oren_h_22_17_017">
+		<territories>
+			<territory name="oren_h_22_17_017" minZ="-3655" maxZ="-2855">
+				<node x="93626" y="-10536" />
+				<node x="98077" y="-10441" />
+				<node x="98061" y="-6522" />
+				<node x="96710" y="-6601" />
+				<node x="94549" y="-8215" />
+			</territory>
+		</territories>
+		<npc id="20572" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+		<npc id="20574" count="6" respawnTime="95sec" /> <!-- Elder Tarlk Basilisk -->
+	</spawn>
+	<spawn name="oren_h_22_17_018">
+		<territories>
+			<territory name="oren_h_22_17_018" minZ="-3408" maxZ="-2408">
+				<node x="97211" y="-15381" />
+				<node x="98077" y="-14245" />
+				<node x="98093" y="-10513" />
+				<node x="93523" y="-10674" />
+				<node x="94866" y="-13539" />
+			</territory>
+		</territories>
+		<npc id="20572" count="2" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+		<npc id="20573" count="4" respawnTime="95sec" /> <!-- Tarlk Basilisk -->
+		<npc id="20574" count="4" respawnTime="95sec" /> <!-- Elder Tarlk Basilisk -->
+	</spawn>
+	<spawn name="oren_h_22_17_019">
+		<territories>
+			<territory name="oren_h_22_17_019" minZ="-2143" maxZ="-1243">
+				<node x="93927" y="-20379" />
+				<node x="95056" y="-17018" />
+				<node x="93462" y="-17066" />
+				<node x="91100" y="-20320" />
+				<node x="92523" y="-21297" />
+			</territory>
+		</territories>
+		<npc id="20161" count="4" respawnTime="95sec" /> <!-- Oel Mahum -->
+		<npc id="20575" count="3" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_020">
+		<territories>
+			<territory name="oren_h_22_17_020" minZ="-2249" maxZ="-1649">
+				<node x="91474" y="-16990" />
+				<node x="92332" y="-17625" />
+				<node x="94364" y="-16365" />
+				<node x="91767" y="-14730" />
+			</territory>
+		</territories>
+		<npc id="20575" count="3" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+		<npc id="20576" count="1" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="oren_h_22_17_021">
+		<territories>
+			<territory name="oren_h_22_17_021" minZ="-2133" maxZ="-1533">
+				<node x="90064" y="-19681" />
+				<node x="90871" y="-20329" />
+				<node x="92505" y="-17807" />
+				<node x="91482" y="-17055" />
+			</territory>
+		</territories>
+		<npc id="20576" count="4" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="oren_h_22_17_022">
+		<territories>
+			<territory name="oren_h_22_17_022" minZ="-2453" maxZ="-1553">
+				<node x="89625" y="-21825" />
+				<node x="90933" y="-22023" />
+				<node x="92430" y="-21513" />
+				<node x="89992" y="-19794" />
+				<node x="88330" y="-20404" />
+			</territory>
+		</territories>
+		<npc id="20575" count="2" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+		<npc id="20576" count="5" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="oren_h_22_17_023">
+		<territories>
+			<territory name="oren_h_22_17_023" minZ="-2350" maxZ="-1750">
+				<node x="90239" y="-25017" />
+				<node x="91207" y="-25608" />
+				<node x="93464" y="-25118" />
+				<node x="92768" y="-23327" />
+				<node x="89865" y="-23567" />
+			</territory>
+		</territories>
+		<npc id="20575" count="3" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+		<npc id="20576" count="3" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="oren_h_22_17_024">
+		<territories>
+			<territory name="oren_h_22_17_024" minZ="-2569" maxZ="-1769">
+				<node x="92846" y="-23285" />
+				<node x="93550" y="-25124" />
+				<node x="95139" y="-24496" />
+				<node x="96829" y="-22912" />
+				<node x="95451" y="-21334" />
+			</territory>
+		</territories>
+		<npc id="20575" count="3" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+		<npc id="20576" count="4" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="oren_h_22_17_025">
+		<territories>
+			<territory name="oren_h_22_17_025" minZ="-2847" maxZ="-2247">
+				<node x="96089" y="-19104" />
+				<node x="98083" y="-19453" />
+				<node x="98122" y="-16852" />
+				<node x="96375" y="-17592" />
+			</territory>
+		</territories>
+		<npc id="20161" count="2" respawnTime="95sec" /> <!-- Oel Mahum -->
+		<npc id="20575" count="2" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_026">
+		<territories>
+			<territory name="oren_h_22_17_026" minZ="-2796" maxZ="-2196">
+				<node x="96264" y="-21524" />
+				<node x="97538" y="-20368" />
+				<node x="97918" y="-19496" />
+				<node x="96003" y="-19199" />
+				<node x="95760" y="-21017" />
+			</territory>
+		</territories>
+		<npc id="20161" count="2" respawnTime="95sec" /> <!-- Oel Mahum -->
+		<npc id="20575" count="2" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_027">
+		<territories>
+			<territory name="oren_h_22_17_027" minZ="-2997" maxZ="-2297">
+				<node x="97234" y="-23102" />
+				<node x="98146" y="-23191" />
+				<node x="98134" y="-19916" />
+				<node x="97779" y="-20392" />
+				<node x="97082" y="-22066" />
+			</territory>
+		</territories>
+		<npc id="20161" count="1" respawnTime="95sec" /> <!-- Oel Mahum -->
+		<npc id="20575" count="2" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_028">
+		<territories>
+			<territory name="oren_h_22_17_028" minZ="-3223" maxZ="-2423">
+				<node x="81313" y="-7028" />
+				<node x="82458" y="-4679" />
+				<node x="80412" y="-4507" />
+				<node x="79779" y="-6027" />
+			</territory>
+		</territories>
+		<npc id="20569" count="3" respawnTime="95sec" /> <!-- Formor Elder -->
+		<npc id="20572" count="3" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_029">
+		<territories>
+			<territory name="oren_h_22_17_029" minZ="-3368" maxZ="-2568">
+				<node x="85827" y="-7120" />
+				<node x="87251" y="-4631" />
+				<node x="84958" y="-4168" />
+				<node x="84121" y="-6076" />
+			</territory>
+		</territories>
+		<npc id="20569" count="4" respawnTime="95sec" /> <!-- Formor Elder -->
+		<npc id="20572" count="2" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_030">
+		<territories>
+			<territory name="oren_h_22_17_030" minZ="-3252" maxZ="-2452">
+				<node x="90174" y="-8198" />
+				<node x="91652" y="-6975" />
+				<node x="89564" y="-5216" />
+				<node x="88468" y="-7093" />
+			</territory>
+		</territories>
+		<npc id="20572" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+	</spawn>
+	<spawn name="oren_h_22_17_031">
+		<territories>
+			<territory name="oren_h_22_17_031" minZ="-3489" maxZ="-2689">
+				<node x="97857" y="-9953" />
+				<node x="97810" y="-7990" />
+				<node x="96272" y="-8114" />
+				<node x="95063" y="-9823" />
+			</territory>
+		</territories>
+		<npc id="20573" count="2" respawnTime="95sec" /> <!-- Tarlk Basilisk -->
+		<npc id="20241" count="2" respawnTime="95sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="oren_h_22_17_032">
+		<territories>
+			<territory name="oren_h_22_17_032" minZ="-3489" maxZ="-2689">
+				<node x="97865" y="-13565" />
+				<node x="97858" y="-11586" />
+				<node x="96128" y="-11334" />
+				<node x="95624" y="-13307" />
+			</territory>
+		</territories>
+		<npc id="20241" count="4" respawnTime="95sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="oren_h_22_17_033">
+		<territories>
+			<territory name="oren_h_22_17_033" minZ="-3815" maxZ="-3215">
+				<node x="76794" y="-3064" />
+				<node x="76878" y="-276" />
+				<node x="73258" y="-292" />
+				<node x="72480" y="-2890" />
+			</territory>
+		</territories>
+		<npc id="20568" count="2" respawnTime="95sec" /> <!-- Formor -->
+		<npc id="20569" count="3" respawnTime="95sec" /> <!-- Formor Elder -->
+		<npc id="20570" count="3" respawnTime="95sec" /> <!-- Tarlk Bugbear -->
+	</spawn>
+	<spawn name="oren_h_22_17_034">
+		<territories>
+			<territory name="oren_h_22_17_034" minZ="-3815" maxZ="-3215">
+				<node x="91368" y="-2947" />
+				<node x="91519" y="-260" />
+				<node x="86878" y="-276" />
+				<node x="87693" y="-1831" />
+			</territory>
+		</territories>
+		<npc id="20586" count="2" respawnTime="95sec" /> <!-- Timak Orc Warrior -->
+		<npc id="20587" count="2" respawnTime="95sec" /> <!-- Timak Orc Shaman -->
+		<npc id="20588" count="3" respawnTime="95sec" /> <!-- Timak Orc Overlord -->
+	</spawn>
+</list>

@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display the PC Cafe coupon interface.<br>
+ * It handles the visual representation of available coupons for players in a cafe environment.
  * @author -Wooden-
  */
 public class ShowPCCafeCouponShowUI extends ServerPacket
 {
 	public static final ShowPCCafeCouponShowUI STATIC_PACKET = new ShowPCCafeCouponShowUI();
 	
+	/**
+	 * Private constructor for the {@code ShowPCCafeCouponShowUI} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the static instance.
+	 */
 	private ShowPCCafeCouponShowUI()
 	{
 	}

@@ -27,12 +27,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding a teleport to an {@code ExRaid} instance.<br>
+ * It is sent to the client to synchronize the player's location and state during the transition.
  * @author Serenitty
  */
 public class ExRaidTeleportInfo extends ServerPacket
 {
 	private final boolean _available;
 	
+	/**
+	 * Creates a new {@code ExRaidTeleportInfo} packet for a specific player.<br>
+	 * This constructor checks if the player is eligible to teleport based on their last raid time.<br>
+	 * It calculates whether the time elapsed since the last free raid teleport is less than 86400000 milliseconds.
+	 * @param player The {@code Player} object used to check teleport availability.
+	 */
 	public ExRaidTeleportInfo(Player player)
 	{
 		_available = (System.currentTimeMillis() - player.getVariables().getLong("LastFreeRaidTeleportTime", 0)) < 86400000;

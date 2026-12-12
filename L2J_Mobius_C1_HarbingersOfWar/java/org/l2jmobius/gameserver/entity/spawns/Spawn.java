@@ -22,31 +22,32 @@ package org.l2jmobius.gameserver.entity.spawns;
 
 import java.lang.reflect.Constructor;
 import java.util.Deque;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.l2jmobius.commons.time.SchedulingPattern;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.config.custom.ChampionMonstersConfig;
 import org.l2jmobius.gameserver.config.custom.RandomSpawnsConfig;
 import org.l2jmobius.gameserver.data.xml.NpcData;
-import org.l2jmobius.gameserver.data.xml.NpcPersonalAIData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.holders.npc.MinionList;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
-import org.l2jmobius.gameserver.entity.zone.type.NpcSpawnTerritory;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.zone.type.WaterZone;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.taskmanagers.RespawnTaskManager;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * This class manages the spawn and respawn of a group of Npcs that are in the same are and have the same type.<br>
- * <b><u>Concept</u>:</b><br>
- * Npc can be spawned either in a random position into a location area (if Lox=0 and Locy=0), either at an exact position.<br>
- * The heading of the Npc can be a random heading if not defined (value= -1) or an exact heading (ex : merchant...).
+ * This class manages the spawning and respawning of groups of {@code Npc} entities within a specific area.<br>
+ * It handles both exact coordinate placement and random distribution within defined locations.<br>
+ * The heading can be set to an exact value or randomized if it is set to {@code -1}.
  * @author Nightmare, Mobius
  */
 public class Spawn extends Location
@@ -65,46 +66,30 @@ public class Spawn extends Location
 	public int _scheduledCount;
 	/** The identifier of the location area where Npc can be spawned */
 	private int _locationId;
-	/** Link to NPC spawn territory */
-	private NpcSpawnTerritory _spawnTerritory = null;
+	/** The spawn instance id */
+	private int _instanceId = 0;
 	/** Minimum respawn delay */
 	private int _respawnMinDelay;
 	/** Maximum respawn delay */
 	private int _respawnMaxDelay;
-	/** Maximum distance monsters can be pulled away from spawn. */
-	private int _chaseRange = 0;
+	/** Respawn Pattern **/
+	private SchedulingPattern _respawnPattern;
 	/** The generic constructor of Npc managed by this Spawn */
 	private Constructor<? extends Npc> _constructor;
 	/** If True an Npc is respawned each time that another is killed */
 	private boolean _doRespawn = true;
 	private final Deque<Npc> _spawnedNpcs = new ConcurrentLinkedDeque<>();
-	private boolean _randomWalk = false; // Is random walk
-	private int _spawnTemplateId = 0;
-	private Location _spawnLocation = null;
-	/** Spawn group this spawn is a slot of, null for regular spawns */
-	private SpawnGroup _group = null;
+	
+	private boolean _randomWalk = false; // Is no random walk
+	private NpcSpawnTemplate _spawnTemplate;
 	
 	/**
-	 * Constructor of Spawn.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * Each Spawn owns generic and static properties (ex : RewardExp, RewardSP, AggroRange...).<br>
-	 * All of those properties are stored in a different NpcTemplate for each type of Spawn. Each template is loaded once in the server cache memory (reduce memory use).<br>
-	 * When a new instance of Spawn is created, server just create a link between the instance and the template.<br>
-	 * This link is stored in <b>_template</b> Each Npc is linked to a Spawn that manages its spawn and respawn (delay, location...).<br>
-	 * This link is stored in <b>_spawn</b> of the Npc.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <ul>
-	 * <li>Set the _template of the Spawn</li>
-	 * <li>Calculate the implementationName used to generate the generic constructor of Npc managed by this Spawn</li>
-	 * <li>Create the generic constructor of Npc managed by this Spawn</li>
-	 * </ul>
-	 * @param template The NpcTemplate to link to this Spawn
-	 * @throws ClassNotFoundException
-	 * @throws NoSuchMethodException
-	 * @throws ClassCastException when template type is not subclass of Npc
+	 * Creates a new {@code Spawn} instance using the provided {@code NpcTemplate}.<br>
+	 * This constructor initializes the internal template and prepares the reflection data for spawning.
+	 * @param template The {@code NpcTemplate} used to define the NPC properties.
+	 * @throws ClassNotFoundException If the NPC class cannot be found.
+	 * @throws NoSuchMethodException If the required constructor is missing.
+	 * @throws ClassCastException If the loaded class is not a subclass of {@code Npc}.
 	 */
 	public Spawn(NpcTemplate template) throws ClassNotFoundException, NoSuchMethodException, ClassCastException
 	{
@@ -118,23 +103,35 @@ public class Spawn extends Location
 			return;
 		}
 		
-		_constructor = Class.forName("org.l2jmobius.gameserver.entity.actor.instance." + _template.getType()).asSubclass(Npc.class).getConstructor(NpcTemplate.class);
+		final String className = "org.l2jmobius.gameserver.entity.actor.instance." + _template.getType();
+		
+		// Create the generic constructor of Npc managed by this Spawn.
+		_constructor = Class.forName(className).asSubclass(Npc.class).getConstructor(NpcTemplate.class);
 	}
 	
 	/**
-	 * Creates a spawn.
-	 * @param npcId the NPC ID
-	 * @throws ClassCastException
-	 * @throws NoSuchMethodException
-	 * @throws ClassNotFoundException
+	 * Creates a new {@code Spawn} instance using a specific NPC ID.<br>
+	 * This constructor retrieves the {@code NpcTemplate} from the data manager.<br>
+	 * It also initializes the reflection constructor for the NPC class.
+	 * @param npcId The unique identifier of the NPC to spawn.
+	 * @throws ClassNotFoundException If the NPC class cannot be found.
+	 * @throws NoSuchMethodException If the required constructor is missing.
+	 * @throws ClassCastException If the loaded class is not a subclass of {@code Npc}.
 	 */
 	public Spawn(int npcId) throws ClassNotFoundException, NoSuchMethodException, ClassCastException
 	{
-		this(NpcData.getInstance().getTemplate(npcId));
+		super(0, 0, -10000);
+		_template = Objects.requireNonNull(NpcData.getInstance().getTemplate(npcId), "NpcTemplate not found for NPC ID: " + npcId);
+		
+		final String className = "org.l2jmobius.gameserver.entity.actor.instance." + _template.getType();
+		
+		// Create the generic constructor of Npc managed by this Spawn.
+		_constructor = Class.forName(className).asSubclass(Npc.class).getConstructor(NpcTemplate.class);
 	}
 	
 	/**
-	 * @return the maximum number of Npc that this Spawn can manage.
+	 * Retrieves the maximum number of NPCs allowed for this spawn.
+	 * @return The current {@code _maximumCount}.
 	 */
 	public int getAmount()
 	{
@@ -142,7 +139,8 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * @return the String Identifier of this spawn.
+	 * Retrieves the name of this spawn group.
+	 * @return The {@code String} name of the spawn.
 	 */
 	public String getName()
 	{
@@ -150,8 +148,9 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Set the String Identifier of this spawn.
-	 * @param name
+	 * Sets the display name for this spawn group.<br>
+	 * The value is stored in the {@code _name} field.
+	 * @param name The new name to assign to the spawn group.
 	 */
 	public void setName(String name)
 	{
@@ -159,7 +158,9 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * @return the Identifier of the location area where Npc can be spawned.
+	 * Retrieves the unique identifier for the spawn location.<br>
+	 * This ID identifies where a group of {@code Npc} entities will appear.
+	 * @return The {@code int} value representing the location ID.
 	 */
 	public int getLocationId()
 	{
@@ -167,8 +168,9 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Gets the NPC ID.
-	 * @return the NPC ID
+	 * Retrieves the unique identifier for this spawn.<br>
+	 * This value is obtained from the underlying {@code NpcTemplate}.
+	 * @return The {@code int} ID of the template.
 	 */
 	public int getId()
 	{
@@ -176,7 +178,9 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * @return min respawn delay.
+	 * Gets the minimum time delay for an NPC to respawn.<br>
+	 * This value is used as the lower bound for the random respawn interval.
+	 * @return The minimum respawn delay in milliseconds.
 	 */
 	public int getRespawnMinDelay()
 	{
@@ -184,7 +188,9 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * @return max respawn delay.
+	 * Retrieves the maximum time delay for an NPC to respawn.<br>
+	 * This value is used as the upper limit for random respawn intervals.
+	 * @return The maximum respawn delay in milliseconds.
 	 */
 	public int getRespawnMaxDelay()
 	{
@@ -192,8 +198,19 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Set the maximum number of Npc that this Spawn can manage.
-	 * @param amount
+	 * Retrieves the current respawn pattern for this spawn group.<br>
+	 * This pattern determines how and when NPCs are rescheduled to appear.
+	 * @return the {@code SchedulingPattern} used for respawning.
+	 */
+	public SchedulingPattern getRespawnPattern()
+	{
+		return _respawnPattern;
+	}
+	
+	/**
+	 * Sets the maximum number of NPCs for this spawn group.<br>
+	 * This updates the {@code _maximumCount} field.
+	 * @param amount The new maximum count to set.
 	 */
 	public void setAmount(int amount)
 	{
@@ -201,8 +218,9 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Set the Identifier of the location area where Npc can be spawned.
-	 * @param id
+	 * Sets the unique identifier for the location.<br>
+	 * This value determines where the {@code Npc} group will spawn.
+	 * @param id The new {@code int} ID for the location.
 	 */
 	public void setLocationId(int id)
 	{
@@ -210,8 +228,9 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Set Minimum Respawn Delay.
-	 * @param date
+	 * Sets the minimum time delay for an NPC to respawn.<br>
+	 * This value is used by the {@code RespawnTaskManager}.
+	 * @param date The new minimum delay in milliseconds.
 	 */
 	public void setRespawnMinDelay(int date)
 	{
@@ -219,8 +238,9 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Set Maximum Respawn Delay.
-	 * @param date
+	 * Sets the maximum time delay for an NPC to respawn.<br>
+	 * This value determines the upper limit of the random respawn interval.
+	 * @param date The maximum delay in milliseconds.
 	 */
 	public void setRespawnMaxDelay(int date)
 	{
@@ -228,12 +248,10 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Decrease the current number of Npc of this Spawn and if necessary create a SpawnTask to launch after the respawn Delay. <b><u>Actions</u>:</b>
-	 * <li>Decrease the current number of Npc of this Spawn</li>
-	 * <li>Check if respawn is possible to prevent multiple respawning caused by lag</li>
-	 * <li>Update the current number of SpawnTask in progress or stand by of this Spawn</li>
-	 * <li>Create a new SpawnTask to launch after the respawn Delay</li> <font color=#FF0000><b><u>Caution</u>: A respawn is possible ONLY if _doRespawn=True and _scheduledCount + _currentCount < _maximumCount</b></font>
-	 * @param oldNpc
+	 * Reduces the current count of active NPCs for this spawn.<br>
+	 * Removes the specified NPC from the internal list of spawned entities.<br>
+	 * Schedules a new respawn if the total count is below the maximum limit.
+	 * @param oldNpc The {@code Npc} instance that was removed or destroyed.
 	 */
 	public void decreaseCount(Npc oldNpc)
 	{
@@ -259,44 +277,24 @@ public class Spawn extends Location
 			RespawnTaskManager.getInstance().add(oldNpc, System.currentTimeMillis() + (hasRespawnRandom() ? Rnd.get(_respawnMinDelay, _respawnMaxDelay) : _respawnMinDelay));
 		}
 		
-		// Notify the spawn group, it rolls the replacement itself.
-		if (_group != null)
+		// Notify the spawn group, it rolls the replacement itself and the dead unit leaves the tables.
+		if (_spawnTemplate != null)
 		{
-			_group.onUnitDeath(this);
+			_spawnTemplate.releaseDeadUnit(oldNpc);
+			_spawnTemplate.getGroup().onUnitDeath(_spawnTemplate, oldNpc.getInstanceWorld());
 		}
 	}
 	
 	/**
-	 * @return the spawn group this spawn is a slot of, {@code null} for regular spawns
-	 */
-	public SpawnGroup getGroup()
-	{
-		return _group;
-	}
-	
-	/**
-	 * Sets the spawn group this spawn is a slot of.
-	 * @param group the owning spawn group
-	 */
-	public void setGroup(SpawnGroup group)
-	{
-		_group = group;
-	}
-	
-	/**
-	 * Create the initial spawning and set _doRespawn to False, if respawn time set to 0, or set it to True otherwise.
-	 * @return The number of Npc that were spawned
+	 * Initializes the spawn group by creating NPCs until the maximum count is reached.<br>
+	 * Sets whether respawning is enabled based on the minimum delay.
+	 * @return The total number of NPCs currently spawned.
 	 */
 	public int init()
 	{
 		while (_currentCount < _maximumCount)
 		{
-			final int previousCount = _currentCount;
-			if ((doSpawn() == null) && (_currentCount == previousCount))
-			{
-				// Respawn is disabled or the NPC could not be created, looping again would never end.
-				break;
-			}
+			doSpawn();
 		}
 		
 		_doRespawn = _respawnMinDelay > 0;
@@ -305,7 +303,10 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * @return true if respawn enabled
+	 * Checks if the respawn system is currently active.<br>
+	 * Returns {@code true} if respawning is enabled.<br>
+	 * Returns {@code false} if respawning is disabled.
+	 * @return The current status of the respawn system.
 	 */
 	public boolean isRespawnEnabled()
 	{
@@ -313,7 +314,8 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Set _doRespawn to False to stop respawn in this Spawn.
+	 * Stops the automatic respawning of NPCs for this spawn group.<br>
+	 * Sets the internal {@code _doRespawn} flag to {@code false}.
 	 */
 	public void stopRespawn()
 	{
@@ -321,41 +323,30 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Set _doRespawn to True to start or restart respawn in this Spawn.
+	 * Starts the respawn process for this spawn group.<br>
+	 * Sets the internal {@code _doRespawn} flag to {@code true}.
 	 */
 	public void startRespawn()
 	{
 		_doRespawn = true;
 	}
 	
+	/**
+	 * Spawns a new {@code Npc} instance if respawning is enabled.<br>
+	 * This method checks the {@code _doRespawn} flag before proceeding.
+	 * @return The spawned {@code Npc} object or {@code null} if respawning is disabled.
+	 */
 	public Npc doSpawn()
 	{
 		return _doRespawn ? doSpawn(false) : null;
 	}
 	
 	/**
-	 * Create the Npc, add it to the world and lauch its OnSpawn action.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * Npc can be spawned either in a random position into a location area (if Lox=0 and Locy=0), either at an exact position.<br>
-	 * The heading of the Npc can be a random heading if not defined (value= -1) or an exact heading (ex : merchant...).<br>
-	 * <br>
-	 * <b><u>Actions for an random spawn into location area</u>:<i> (if Locx=0 and Locy=0)</i></b>
-	 * <ul>
-	 * <li>Get Npc Init parameters and its generate an Identifier</li>
-	 * <li>Call the constructor of the Npc</li>
-	 * <li>Calculate the random position in the location area (if Locx=0 and Locy=0) or get its exact position from the Spawn</li>
-	 * <li>Set the position of the Npc</li>
-	 * <li>Set the HP and MP of the Npc to the max</li>
-	 * <li>Set the heading of the Npc (random heading if not defined : value=-1)</li>
-	 * <li>Link the Npc to this Spawn</li>
-	 * <li>Init other values of the Npc (ex : from its CreatureTemplate for INT, STR, DEX...) and add it in the world</li>
-	 * <li>Launch the action OnSpawn fo the Npc</li>
-	 * <li>Increase the current number of Npcs managed by this Spawn</li>
-	 * </ul>
-	 * @param isSummonSpawn
-	 * @return
+	 * Spawns a new {@code Npc} based on the current template.<br>
+	 * This method handles special logic for summon animations if requested.<br>
+	 * It returns {@code null} if the template is a Pet, Decoy, or Trap type.
+	 * @param isSummonSpawn Determines if the NPC should show a summon animation.
+	 * @return The initialized {@code Npc} object or {@code null} if spawning fails.
 	 */
 	public Npc doSpawn(boolean isSummonSpawn)
 	{
@@ -370,7 +361,7 @@ public class Spawn extends Location
 			
 			// Call the constructor of the Npc.
 			final Npc npc = _constructor.newInstance(_template);
-			npc.setInstanceId(getInstanceId()); // Must be done before object is spawned into visible world.
+			npc.setInstanceById(_instanceId); // Must be done before object is spawned into visible world.
 			if (isSummonSpawn)
 			{
 				npc.setShowSummonAnimation(isSummonSpawn);
@@ -380,37 +371,36 @@ public class Spawn extends Location
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, "NPC " + _template.getId() + " class not found", e);
+			LOGGER.log(Level.WARNING, "Error while spawning " + _template.getId(), e);
 		}
 		
 		return null;
 	}
 	
 	/**
-	 * @param npc
-	 * @return
+	 * Prepares and spawns an {@code Npc} instance.<br>
+	 * This method sets the location, heading, and name of the {@code Npc}.<br>
+	 * It also handles random spawning logic and updates the spawn count.
+	 * @param npc The {@code Npc} object to initialize.
+	 * @return The initialized {@code Npc} instance.
 	 */
 	private Npc initializeNpc(Npc npc)
 	{
-		// Make it alive
-		npc.setDead(false);
-		
-		// Reset decay info
-		npc.setDecayed(false);
+		// Reset some variables
+		npc.onRespawn();
 		
 		int newlocx = 0;
 		int newlocy = 0;
 		int newlocz = -10000;
 		
 		// If Locx and Locy are not defined, the Npc must be spawned in an area defined by location or spawn territory.
-		if (_spawnTerritory != null)
+		if (_spawnTemplate != null)
 		{
-			final Location loc = _spawnTerritory.getRandomPoint();
+			final Location loc = _spawnTemplate.getSpawnLocation();
 			newlocx = loc.getX();
 			newlocy = loc.getY();
 			newlocz = loc.getZ();
 			setLocation(loc);
-			setHeading(-1);
 		}
 		else if ((getX() == 0) && (getY() == 0))
 		{
@@ -420,26 +410,24 @@ public class Spawn extends Location
 		else
 		{
 			// The Npc is spawned at the exact position (Lox, Locy, Locz).
-			newlocx = _spawnLocation != null ? _spawnLocation.getX() : getX();
-			newlocy = _spawnLocation != null ? _spawnLocation.getY() : getY();
-			newlocz = _spawnLocation != null ? _spawnLocation.getZ() : getZ();
-			
-			if (_spawnLocation == null)
-			{
-				_spawnLocation = new Location(newlocx, newlocy, newlocz);
-			}
+			newlocx = getX();
+			newlocy = getY();
+			newlocz = getZ();
 		}
 		
 		// Check if npc is in water.
 		final WaterZone water = ZoneManager.getInstance().getZone(newlocx, newlocy, newlocz, WaterZone.class);
 		
 		// If random spawn system is enabled.
-		if (RandomSpawnsConfig.ENABLE_RANDOM_MONSTER_SPAWNS && (getHeading() != -1) && npc.isMonster() && !npc.isQuestMonster() && !WalkingManager.getInstance().isTargeted(npc) && (getInstanceId() == 0) && !getTemplate().isUndying() && !npc.isRaid() && !npc.isRaidMinion() && !npc.isFlying() && (water == null) && !RandomSpawnsConfig.MOBS_LIST_NOT_RANDOM.contains(npc.getId()))
+		final boolean npcIsMonster = npc.isMonster();
+		final boolean npcIsFlying = npc.isFlying();
+		if (RandomSpawnsConfig.ENABLE_RANDOM_MONSTER_SPAWNS && (getHeading() != -1) && npcIsMonster && !npc.isQuestMonster() && !WalkingTaskManager.getInstance().isTargeted(npc) && (getInstanceId() == 0) && !getTemplate().isUndying() && !npc.isRaid() && !npc.isRaidMinion() && !npcIsFlying && (water == null) && !RandomSpawnsConfig.MOBS_LIST_NOT_RANDOM.contains(npc.getId()))
 		{
 			final int randX = newlocx + Rnd.get(RandomSpawnsConfig.MOB_MIN_SPAWN_RANGE, RandomSpawnsConfig.MOB_MAX_SPAWN_RANGE);
 			final int randY = newlocy + Rnd.get(RandomSpawnsConfig.MOB_MIN_SPAWN_RANGE, RandomSpawnsConfig.MOB_MAX_SPAWN_RANGE);
-			if (GeoEngine.getInstance().canMoveToTarget(newlocx, newlocy, newlocz, randX, randY, newlocz, getInstanceId()) //
-				&& GeoEngine.getInstance().canSeeTarget(newlocx, newlocy, newlocz, randX, randY, newlocz, getInstanceId()))
+			final Instance npcInstanceWorld = npc.getInstanceWorld();
+			if (GeoEngine.getInstance().canMoveToTarget(newlocx, newlocy, newlocz, randX, randY, newlocz, npcInstanceWorld) //
+				&& GeoEngine.getInstance().canSeeTarget(newlocx, newlocy, newlocz, randX, randY, newlocz, npcInstanceWorld))
 			{
 				newlocx = randX;
 				newlocy = randY;
@@ -449,7 +437,7 @@ public class Spawn extends Location
 		}
 		
 		// Correct Z of monsters.
-		if (npc.isMonster() && !npc.isFlying() && (water == null))
+		if (npcIsMonster && !npcIsFlying && (water == null))
 		{
 			// Do not correct Z distances greater than 300.
 			final int geoZ = GeoEngine.getInstance().getHeight(newlocx, newlocy, newlocz);
@@ -459,45 +447,41 @@ public class Spawn extends Location
 			}
 			
 			// Prevent new z exceeding spawn territory high z.
-			if (_spawnTerritory != null)
+			if (_spawnTemplate != null)
 			{
-				final int highZ = _spawnTerritory.getHighZ();
-				if (highZ < newlocz)
+				final int highZ = _spawnTemplate.getHighZ();
+				if ((highZ != Integer.MAX_VALUE) && (highZ < newlocz))
 				{
 					newlocz = highZ;
 				}
 			}
 		}
 		
-		npc.stopAllEffects();
-		
-		// Set the HP and MP of the Npc to the max.
-		npc.setCurrentHpMp(npc.getMaxHp(), npc.getMaxMp());
-		
-		// Clear script variables
-		if (npc.hasVariables())
-		{
-			npc.getVariables().getSet().clear();
-		}
-		
 		// Set is not random walk default value.
 		npc.setRandomWalking(_randomWalk);
 		
 		// Set the heading of the Npc (random heading if not defined).
-		if (getHeading() == -1)
+		final int currentHeading = getHeading();
+		if (currentHeading == -1)
 		{
 			npc.setHeading(Rnd.get(61794));
 		}
 		else
 		{
-			npc.setHeading(getHeading());
+			npc.setHeading(currentHeading);
 		}
 		
-		// Reset summoner
-		npc.setSummoner(null);
+		// Set custom Npc server side name and title.
+		final NpcTemplate npcTemplate = npc.getTemplate();
+		if (npcTemplate.isUsingServerSideName())
+		{
+			npc.setName(npcTemplate.getName());
+		}
 		
-		// Reset summoned list
-		npc.resetSummonedNpcs();
+		if (npcTemplate.isUsingServerSideTitle())
+		{
+			npc.setTitle(npcTemplate.getTitle());
+		}
 		
 		// Link the Npc to this Spawn.
 		npc.setSpawn(this);
@@ -506,15 +490,14 @@ public class Spawn extends Location
 		npc.spawnMe(newlocx, newlocy, newlocz);
 		
 		// Make sure info is broadcasted in instances.
-		if (npc.isInInstance())
+		if (npc.getInstanceId() > 0)
 		{
 			npc.broadcastInfo();
 		}
 		
-		// Check for overriden by spawnlist AIData.
-		if (_name != null)
+		if (_spawnTemplate != null)
 		{
-			NpcPersonalAIData.getInstance().initializeNpcParameters(npc, this, _name);
+			_spawnTemplate.notifySpawnNpc(npc);
 		}
 		
 		_spawnedNpcs.add(npc);
@@ -523,9 +506,19 @@ public class Spawn extends Location
 		_currentCount++;
 		
 		// Minions
-		if (npc.isMonster() && NpcData.getMasterMonsterIDs().contains(npc.getId()))
+		if (npcIsMonster)
 		{
-			npc.asMonster().getMinionList().spawnMinions(npc.getTemplate().getParameters().getMinionList("Privates"));
+			final MinionList minionList = npc.asMonster().getMinionList();
+			if (NpcData.getMasterMonsterIDs().contains(npc.getId()))
+			{
+				minionList.spawnMinions(npc.getParameters().getMinionList("Privates"));
+			}
+			
+			// The privates declared by the spawn entry itself come back with the leader as well.
+			if (_spawnTemplate != null)
+			{
+				minionList.spawnMinions(_spawnTemplate.getMinions());
+			}
 		}
 		
 		if (npc.isAttackable())
@@ -534,7 +527,7 @@ public class Spawn extends Location
 		}
 		
 		// Set champion on next spawn.
-		if (ChampionMonstersConfig.CHAMPION_ENABLE && npc.isMonster() && !npc.isQuestMonster() && !_template.isUndying() && !npc.isRaid() && !npc.isRaidMinion() && (ChampionMonstersConfig.CHAMPION_FREQUENCY > 0) && (npc.getLevel() >= ChampionMonstersConfig.CHAMP_MIN_LEVEL) && (npc.getLevel() <= ChampionMonstersConfig.CHAMP_MAX_LEVEL) && (ChampionMonstersConfig.CHAMPION_ENABLE_IN_INSTANCES || (getInstanceId() == 0)) && (Rnd.get(100) < ChampionMonstersConfig.CHAMPION_FREQUENCY))
+		if (ChampionMonstersConfig.CHAMPION_ENABLE && npcIsMonster && !npc.isQuestMonster() && !_template.isUndying() && !npc.isRaid() && !npc.isRaidMinion() && (ChampionMonstersConfig.CHAMPION_FREQUENCY > 0) && (npc.getLevel() >= ChampionMonstersConfig.CHAMP_MIN_LEVEL) && (npc.getLevel() <= ChampionMonstersConfig.CHAMP_MAX_LEVEL) && (ChampionMonstersConfig.CHAMPION_ENABLE_IN_INSTANCES || (getInstanceId() == 0)) && (Rnd.get(100) < ChampionMonstersConfig.CHAMPION_FREQUENCY))
 		{
 			npc.asAttackable().setChampion(true);
 		}
@@ -543,9 +536,11 @@ public class Spawn extends Location
 	}
 	
 	/**
-	 * Set bounds for random calculation and delay for respawn
-	 * @param delay delay in seconds
-	 * @param randomInterval random interval in seconds
+	 * Sets the respawn delay for this spawn group.<br>
+	 * This method calculates a minimum and maximum delay based on a base value and an interval.<br>
+	 * If {@code delay} is {@code 0}, both min and max delays are set to {@code 0}.
+	 * @param delay The base time in milliseconds for the respawn delay.
+	 * @param randomInterval The amount to add or subtract from the base delay to create a range.
 	 */
 	public void setRespawnDelay(int delay, int randomInterval)
 	{
@@ -569,95 +564,211 @@ public class Spawn extends Location
 		}
 	}
 	
+	/**
+	 * Sets the scheduling pattern for this spawn group.<br>
+	 * This determines how often and when NPCs will reappear.
+	 * @param respawnPattern The {@code SchedulingPattern} to apply.
+	 */
+	public void setRespawnPattern(SchedulingPattern respawnPattern)
+	{
+		_respawnPattern = respawnPattern;
+	}
+	
+	/**
+	 * Sets the time delay for an NPC to respawn.<br>
+	 * This method uses a fixed delay without any random variation.
+	 * @param delay The amount of time to wait before the NPC respawns.
+	 */
 	public void setRespawnDelay(int delay)
 	{
 		setRespawnDelay(delay, 0);
 	}
 	
+	/**
+	 * Calculates the average respawn delay.<br>
+	 * This value is derived from {@code getRespawnMinDelay()} and {@code getRespawnMaxDelay()}.
+	 * @return The calculated average delay as an {@code int}.
+	 */
 	public int getRespawnDelay()
 	{
 		return (_respawnMinDelay + _respawnMaxDelay) / 2;
 	}
 	
+	/**
+	 * Checks if the respawn delay is randomized.<br>
+	 * This returns {@code true} if the minimum and maximum delays are different.<br>
+	 * It returns {@code false} if both values are equal.
+	 * @return {@code true} if the respawn delay varies, {@code false} otherwise.
+	 */
 	public boolean hasRespawnRandom()
 	{
 		return _respawnMinDelay != _respawnMaxDelay;
 	}
 	
-	public void setChaseRange(int chaseRange)
-	{
-		_chaseRange = chaseRange;
-	}
-	
+	/**
+	 * Retrieves the chase range for this spawn.<br>
+	 * This value is taken from the associated {@code NpcTemplate}.<br>
+	 * If no template exists, it returns {@code 0}.
+	 * @return The chase range as an {@code int}.
+	 */
 	public int getChaseRange()
 	{
-		return _chaseRange;
+		if (_spawnTemplate == null)
+		{
+			return 0;
+		}
+		
+		return _spawnTemplate.getChaseRange();
 	}
 	
-	public void setSpawnTerritory(NpcSpawnTerritory territory)
-	{
-		_spawnTerritory = territory;
-	}
-	
-	public NpcSpawnTerritory getSpawnTerritory()
-	{
-		return _spawnTerritory;
-	}
-	
-	public boolean isTerritoryBased()
-	{
-		return (_spawnTerritory != null) && (getX() == 0) && (getY() == 0);
-	}
-	
+	/**
+	 * Retrieves the most recently spawned {@code Npc}.<br>
+	 * This method looks at the end of the internal spawn list.<br>
+	 * It returns {@code null} if no NPCs have been spawned yet.
+	 * @return The last {@code Npc} object spawned, or {@code null} if empty.
+	 */
 	public Npc getLastSpawn()
 	{
-		return _spawnedNpcs.peekLast();
+		if (!_spawnedNpcs.isEmpty())
+		{
+			return _spawnedNpcs.peekLast();
+		}
+		
+		return null;
 	}
 	
+	/**
+	 * Removes the most recently spawned {@code Npc} from the current spawn group.<br>
+	 * This method checks if any NPCs are currently active before attempting deletion.
+	 * @return {@code true} if an NPC was successfully deleted, or {@code false} otherwise.
+	 */
+	public boolean deleteLastNpc()
+	{
+		return !_spawnedNpcs.isEmpty() && _spawnedNpcs.getLast().deleteMe();
+	}
+	
+	/**
+	 * Retrieves the collection of {@code Npc} entities that have been spawned.
+	 * @return a {@code Deque} containing all currently spawned {@code Npc} objects.
+	 */
 	public Deque<Npc> getSpawnedNpcs()
 	{
 		return _spawnedNpcs;
 	}
 	
+	/**
+	 * Respawns an existing {@code Npc} if respawning is enabled.<br>
+	 * This method initializes the NPC and adds it back to its instance world.
+	 * @param oldNpc The {@code Npc} object to be respawned.
+	 */
 	public void respawnNpc(Npc oldNpc)
 	{
 		if (_doRespawn)
 		{
-			// oldNpc.refreshId();
+			// oldNpc.refreshID();
 			initializeNpc(oldNpc);
+			
+			// Register NPC back to instance world.
+			final Instance instance = oldNpc.getInstanceWorld();
+			if (instance != null)
+			{
+				instance.addNpc(oldNpc);
+			}
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code NpcTemplate} associated with this spawn.
+	 * @return the {@code NpcTemplate} object.
+	 */
 	public NpcTemplate getTemplate()
 	{
 		return _template;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this instance.<br>
+	 * This ID distinguishes this specific spawn group from others.
+	 * @return The {@code int} value of the instance ID.
+	 */
+	public int getInstanceId()
+	{
+		return _instanceId;
+	}
+	
+	/**
+	 * Sets the unique identifier for this specific spawn instance.<br>
+	 * This value is used to distinguish between different instances of the same spawn type.
+	 * @param instanceId The unique {@code int} ID to assign to this instance.
+	 */
+	public void setInstanceId(int instanceId)
+	{
+		_instanceId = instanceId;
+	}
+	
+	/**
+	 * Checks if the entity is currently performing a random walk.
+	 * @return {@code true} if the entity is walking randomly, {@code false} otherwise.
+	 */
 	public boolean getRandomWalking()
 	{
 		return _randomWalk;
 	}
 	
+	/**
+	 * Enables or disables the random walking behavior for this spawn.<br>
+	 * Set to {@code true} to allow NPCs to move randomly.<br>
+	 * Set to {@code false} to keep them stationary.
+	 * @param value The boolean flag to enable or disable random walking.
+	 */
 	public void setRandomWalking(boolean value)
 	{
 		_randomWalk = value;
 	}
 	
-	public void setSpawnTemplateId(int npcSpawnTemplateId)
+	/**
+	 * Sets the template for the NPC spawn.<br>
+	 * This method updates the {@code _spawnTemplate} field with the provided data.
+	 * @param npcSpawnTemplate The {@code NpcSpawnTemplate} to use for spawning.
+	 */
+	public void setSpawnTemplate(NpcSpawnTemplate npcSpawnTemplate)
 	{
-		_spawnTemplateId = npcSpawnTemplateId;
+		_spawnTemplate = npcSpawnTemplate;
 	}
 	
-	public int getNpcSpawnTemplateId()
+	/**
+	 * Retrieves the template used for spawning NPCs.<br>
+	 * This returns the {@code NpcSpawnTemplate} associated with this spawn group.
+	 * @return the {@code NpcSpawnTemplate} object.
+	 */
+	public NpcSpawnTemplate getNpcSpawnTemplate()
 	{
-		return _spawnTemplateId;
+		return _spawnTemplate;
 	}
 	
-	public Location getSpawnLocation()
+	/**
+	 * @return {@code true} when this spawn is bound to a territory instead of a fixed point
+	 */
+	public boolean hasSpawnTerritory()
 	{
-		return _spawnLocation;
+		return (_spawnTemplate != null) && _spawnTemplate.hasTerritory();
 	}
 	
+	/**
+	 * @param x
+	 * @param y
+	 * @return {@code true} if the point lies inside the territory of this spawn
+	 */
+	public boolean isInsideSpawnTerritory(int x, int y)
+	{
+		return (_spawnTemplate != null) && _spawnTemplate.isInsideTerritory(x, y);
+	}
+	
+	/**
+	 * Returns a string representation of the spawn data.<br>
+	 * This includes the {@code NpcTemplate} ID, coordinates, and heading.
+	 * @return A formatted string containing the spawn details.
+	 */
 	@Override
 	public String toString()
 	{

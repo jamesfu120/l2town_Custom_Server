@@ -32,11 +32,17 @@ import org.l2jmobius.gameserver.entity.teleporter.TeleportHolder;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Represents a doorman NPC that handles teleportation requests.<br>
+ * This class manages the interaction between players and teleporters within an instance.
+ */
 public class Doorman extends Folk
 {
 	/**
-	 * Creates a doorman.
-	 * @param template the doorman NPC template
+	 * Creates a new {@code Doorman} instance.<br>
+	 * This constructor initializes the actor using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code Doorman}.
+	 * @param template The {@code NpcTemplate} used to create this doorman.
 	 */
 	public Doorman(NpcTemplate template)
 	{
@@ -44,6 +50,13 @@ public class Doorman extends Folk
 		setInstanceType(InstanceType.Doorman);
 	}
 	
+	/**
+	 * Handles specific commands sent by a {@code Player} to the doorman.<br>
+	 * This method processes actions like opening doors, closing doors, or teleporting.<br>
+	 * If no specific command is recognized, it passes the request to the superclass.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string content of the command received.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -99,12 +112,20 @@ public class Doorman extends Folk
 		super.onBypassFeedback(player, command);
 	}
 	
+	/**
+	 * Displays a chat window to the specified player.<br>
+	 * This method sends an {@code ActionFailed} packet first.<br>
+	 * It then determines which HTML file to show based on clan ownership.<br>
+	 * Finally, it sends the {@code NpcHtmlMessage} to the player.
+	 * @param player The {@code Player} who will see the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		if (!isOwnerClan(player))
 		{
 			html.setFile(player, "data/html/doorman/" + getTemplate().getId() + "-no.htm");
@@ -114,10 +135,17 @@ public class Doorman extends Folk
 			html.setFile(player, "data/html/doorman/" + getTemplate().getId() + ".htm");
 		}
 		
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Opens specific doors based on the provided command.<br>
+	 * This method parses a string to find door IDs.<br>
+	 * It then calls {@code openMe()} on each matching door.
+	 * @param player The {@code Player} who is interacting with the doorman.
+	 * @param command The command string containing the door identifiers.
+	 */
 	protected void openDoors(Player player, String command)
 	{
 		final StringTokenizer st = new StringTokenizer(command.substring(10), ", ");
@@ -129,6 +157,13 @@ public class Doorman extends Folk
 		}
 	}
 	
+	/**
+	 * Closes specific doors based on the provided command.<br>
+	 * This method parses a list of door IDs from the {@code command} string.<br>
+	 * It iterates through each ID and calls {@code closeMe()} on the corresponding {@code DoorData}.
+	 * @param player The {@code Player} who issued the command.
+	 * @param command The full command string containing the door IDs to be closed.
+	 */
 	protected void closeDoors(Player player, String command)
 	{
 		final StringTokenizer st = new StringTokenizer(command.substring(11), ", ");
@@ -140,6 +175,12 @@ public class Doorman extends Folk
 		}
 	}
 	
+	/**
+	 * This method prevents a {@code Player} from interacting with doors.<br>
+	 * It sends an {@code ActionFailed} packet to the player.<br>
+	 * It also displays a busy status message via {@code NpcHtmlMessage}.
+	 * @param player The {@code Player} who tried to manage the doors.
+	 */
 	protected void cannotManageDoors(Player player)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -149,11 +190,22 @@ public class Doorman extends Folk
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Checks if the specified {@code Player} belongs to the owner clan.<br>
+	 * This method currently always returns {@code true}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is an owner, otherwise {@code false}.
+	 */
 	protected boolean isOwnerClan(Player player)
 	{
 		return true;
 	}
 	
+	/**
+	 * Checks if the doorman is currently under siege.<br>
+	 * This method returns {@code false} by default.
+	 * @return {@code true} if the doorman is under siege, otherwise {@code false}.
+	 */
 	protected boolean isUnderSiege()
 	{
 		return false;

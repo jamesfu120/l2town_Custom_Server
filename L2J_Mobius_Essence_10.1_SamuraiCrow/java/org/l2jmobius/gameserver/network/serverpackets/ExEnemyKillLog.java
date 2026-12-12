@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display an enemy kill log.<br>
+ * It provides information about a specific kill event for the player.
  * @author Norvox
  */
 public class ExEnemyKillLog extends ServerPacket
@@ -42,6 +44,14 @@ public class ExEnemyKillLog extends ServerPacket
 	private final int _targetSex;
 	private final int _targetKills;
 	
+	/**
+	 * Creates a new {@code ExEnemyKillLog} packet.<br>
+	 * This records details about a player killing another entity.<br>
+	 * It captures names, classes, races, sexes, and kill streaks for both parties.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param victim The {@code Player} who was killed.
+	 * @param isEnemy A boolean indicating if the target was an enemy.
+	 */
 	public ExEnemyKillLog(Player killer, Player victim, boolean isEnemy)
 	{
 		_isEnemy = isEnemy;

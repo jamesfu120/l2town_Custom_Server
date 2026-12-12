@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * Sends the full list of party members to a client.<br>
+ * This packet is used to update the small party window UI.<br>
+ * It contains data for all {@code Player} and {@code Summon} entities in the group.
  * @author Mobius
  */
 public class PartySmallWindowAll extends ServerPacket
@@ -40,6 +43,13 @@ public class PartySmallWindowAll extends ServerPacket
 	private final Party _party;
 	private final Player _exclude;
 	
+	/**
+	 * This constructor initializes a new {@code PartySmallWindowAll} packet.<br>
+	 * It sets the player to be excluded from the update.<br>
+	 * It also sets the {@code Party} object to be processed.
+	 * @param exclude The {@code Player} who should not receive this specific update.
+	 * @param party The {@code Party} group associated with this packet.
+	 */
 	public PartySmallWindowAll(Player exclude, Party party)
 	{
 		_exclude = exclude;

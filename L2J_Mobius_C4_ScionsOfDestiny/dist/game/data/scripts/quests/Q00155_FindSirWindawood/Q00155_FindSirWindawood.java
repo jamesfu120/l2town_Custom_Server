@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Find Sir Windawood (155)
+ */
 public class Q00155_FindSirWindawood extends Quest
 {
 	// NPCs
@@ -54,7 +57,7 @@ public class Q00155_FindSirWindawood extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30042-02.htm"))
+		if (event.equals("30042-02.htm") && st.isCreated() && (player.getLevel() >= 3))
 		{
 			st.startQuest();
 			giveItems(player, OFFICIAL_LETTER, 1);
@@ -90,7 +93,7 @@ public class Q00155_FindSirWindawood extends Quest
 						if (hasQuestItems(player, OFFICIAL_LETTER))
 						{
 							htmltext = "30311-01.htm";
-							takeItems(player, OFFICIAL_LETTER, 1);
+							takeItems(player, OFFICIAL_LETTER, -1);
 							rewardItems(player, HASTE_POTION, 1);
 							st.exitQuest(false, true);
 						}

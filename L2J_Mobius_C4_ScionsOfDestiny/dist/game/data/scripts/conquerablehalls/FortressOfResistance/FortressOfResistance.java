@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.mechanics.siege.clanhalls.ClanHallSiegeEngine;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Fortress of Resistance clan hall siege Script.
+ * This class handles the logic for the Fortress of Resistance clan hall siege.<br>
+ * It manages the mechanics and events associated with this specific conquerable hall.
  * @author BiggBoss
  */
 public class FortressOfResistance extends ClanHallSiegeEngine
@@ -51,6 +52,11 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 	private final Map<Integer, Long> _damageToNurka = new HashMap<>();
 	private NpcHtmlMessage _messengerMsg;
 	
+	/**
+	 * Private constructor for the {@code FortressOfResistance} class.<br>
+	 * It initializes the siege engine settings and sets up the initial spawns.<br>
+	 * This method handles the setup for the messenger and the Bloody Lord Nurka NPC.
+	 */
 	private FortressOfResistance()
 	{
 		super(FORTRESS_RESSISTANCE);
@@ -87,6 +93,11 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Constructs the {@code NpcHtmlMessage} for the messenger.<br>
+	 * It retrieves the HTML content from the {@code HtmCache}.<br>
+	 * The message replaces the {@code %nextSiege%} placeholder with a formatted date.
+	 */
 	private void buildMessengerMessage()
 	{
 		final String html = HtmCache.getInstance().getHtm(null, "data/scripts/conquerablehalls/FortressOfResistance/partisan_ordery_brakel001.htm");
@@ -99,6 +110,13 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method sends a specific message packet to the player.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -106,6 +124,15 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * This method updates the total damage dealt by a clan during a siege.<br>
+	 * It only processes damage if the current siege is active.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param player The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in this instance.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
@@ -119,10 +146,18 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 		{
 			final long clanDmg = (_damageToNurka.containsKey(clanId)) ? _damageToNurka.get(clanId) + damage : damage;
 			_damageToNurka.put(clanId, clanDmg);
-			
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed during a siege.<br>
+	 * This method checks if the siege is active before proceeding.<br>
+	 * It marks the mission as accomplished and removes the target.<br>
+	 * Finally, it stops respawns and ends the current siege.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -142,6 +177,12 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Identifies the winning clan based on total damage dealt.<br>
+	 * This method finds the clan with the highest damage value in {@code _damageToNurka}.<br>
+	 * It returns the corresponding {@code Clan} object from the database.
+	 * @return The {@code Clan} that won the siege, or {@code null} if no winner is found.
+	 */
 	@Override
 	public Clan getWinner()
 	{
@@ -160,18 +201,32 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 		return ClanTable.getInstance().getClan(winnerId);
 	}
 	
+	/**
+	 * This method is called when a new siege begins.<br>
+	 * It initializes the {@code _nurka} spawn object.
+	 */
 	@Override
 	public void onSiegeStarts()
 	{
 		_nurka.init();
 	}
 	
+	/**
+	 * This method is called when the siege event finishes.<br>
+	 * It triggers the final logic for ending the siege.<br>
+	 * It also builds the messenger message to notify players.
+	 */
 	@Override
 	public void onSiegeEnds()
 	{
 		buildMessengerMessage();
 	}
 	
+	/**
+	 * This is the main entry point for the {@code FortressOfResistance} class.<br>
+	 * It initializes a new instance of the siege engine.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FortressOfResistance();

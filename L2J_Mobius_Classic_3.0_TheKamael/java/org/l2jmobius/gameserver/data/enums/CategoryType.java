@@ -20,8 +20,12 @@
  */
 package org.l2jmobius.gameserver.data.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * This class defines all category types.
+ * This enum defines the various categories used throughout the game data.<br>
+ * It serves as a central reference for grouping different types of items or entities.
  * @author xban1x, Mobius
  */
 public enum CategoryType
@@ -60,21 +64,23 @@ public enum CategoryType
 	SUB_GROUP_BLACK,
 	SUB_GROUP_DE;
 	
-	/**
-	 * Finds category by it's name
-	 * @param categoryName
-	 * @return A {@code CategoryType} if category was found, {@code null} if category was not found
-	 */
-	public static CategoryType findByName(String categoryName)
+	private static final Map<String, CategoryType> BY_NAME = new HashMap<>(values().length);
+	static
 	{
 		for (CategoryType type : values())
 		{
-			if (type.name().equalsIgnoreCase(categoryName))
-			{
-				return type;
-			}
+			BY_NAME.put(type.name().toLowerCase(), type);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Finds a {@code CategoryType} based on its string name.<br>
+	 * The search is case-insensitive.
+	 * @param categoryName The name of the category to find.
+	 * @return The matching {@code CategoryType} or {@code null} if not found.
+	 */
+	public static CategoryType findByName(String categoryName)
+	{
+		return categoryName == null ? null : BY_NAME.get(categoryName.toLowerCase());
 	}
 }

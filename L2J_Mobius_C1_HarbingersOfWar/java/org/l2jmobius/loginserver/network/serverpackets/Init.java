@@ -20,32 +20,55 @@
  */
 package org.l2jmobius.loginserver.network.serverpackets;
 
-import org.l2jmobius.loginserver.network.AbstractServerPacket;
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * Format: dd b dddd s d: session id d: protocol revision b: 0x90 bytes : 0x80 bytes for the scrambled RSA public key 0x10 bytes at 0x00 d: unknown d: unknown d: unknown d: unknown s: blowfish key
+ * This packet handles the initial handshake between the client and the server.<br>
+ * It contains the session ID, protocol revision, RSA public key, and the Blowfish key.
  */
-public class Init extends AbstractServerPacket
+public class Init extends LoginServerPacket
 {
+	private final int _sessionId;
+	
+	private final byte[] _publicKey;
+	
+	/**
+	 * Initializes a new {@code Init} packet using data from the provided client.<br>
+	 * This constructor extracts the public key and session ID automatically.
+	 * @param client The {@code LoginClient} instance used to retrieve the required connection data.
+	 */
 	public Init(LoginClient client)
 	{
-		writeByte(0x00);
-		writeInt(client.getSessionId());
-		writeInt(0x0000c621); // protocol revision
-		
-		writeBytes(client.getScrambledModulus());
-		
-		// unk GG related?
-		writeInt(0x29DD954E);
-		writeInt(0x77C39CFC);
-		writeInt(0x97ADB620);
-		writeInt(0x07BDE0F7);
+		this(client.getScrambledModulus(), client.getSessionId());
+	}
+	
+	/**
+	 * Initializes a new {@code Init} packet.<br>
+	 * This constructor sets the required security key and session identifier.
+	 * @param publickey The RSA public key as a {@code byte[]} array.
+	 * @param sessionId The unique identifier for the current session.
+	 */
+	public Init(byte[] publickey, int sessionId)
+	{
+		_sessionId = sessionId;
+		_publicKey = publickey;
 	}
 	
 	@Override
-	public byte[] getContent()
+	protected void writeImpl(LoginClient client, WriteBuffer buffer)
 	{
-		return getBytes();
+		buffer.writeByte(0x00); // Init packet id.
+		
+		buffer.writeInt(_sessionId); // Session id.
+		buffer.writeInt(0x0000c621); // Protocol revision.
+		
+		buffer.writeBytes(_publicKey); // RSA Public Key.
+		
+		// GG related.
+		buffer.writeInt(0x29DD954E);
+		buffer.writeInt(0x77C39CFC);
+		buffer.writeInt(0x97ADB620);
+		buffer.writeInt(0x07BDE0F7);
 	}
 }

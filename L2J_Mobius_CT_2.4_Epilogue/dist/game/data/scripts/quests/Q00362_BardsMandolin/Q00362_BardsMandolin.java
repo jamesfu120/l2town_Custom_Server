@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00362_BardsMandolin;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Bard's Mandolin (362)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00362_BardsMandolin extends Quest
 {
@@ -62,15 +66,15 @@ public class Q00362_BardsMandolin extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30957-02.htm":
+			case "swan_q0362_03.htm":
 			{
 				qs.startQuest();
 				qs.setMemoState(1);
 				htmltext = event;
 				break;
 			}
-			case "30957-07.html":
-			case "30957-08.html":
+			case "swan_q0362_07.html":
+			case "swan_q0362_08.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -97,7 +101,7 @@ public class Q00362_BardsMandolin extends Quest
 			{
 				if (npc.getId() == SWAN)
 				{
-					htmltext = (player.getLevel() >= MIN_LEVEL) ? "30957-01.htm" : "30957-03.html";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "swan_q0362_01.htm" : "swan_q0362_02.html";
 				}
 				break;
 			}
@@ -112,7 +116,7 @@ public class Q00362_BardsMandolin extends Quest
 							case 1:
 							case 2:
 							{
-								htmltext = "30957-04.html";
+								htmltext = "swan_q0362_04.html";
 								break;
 							}
 							case 3:
@@ -120,17 +124,17 @@ public class Q00362_BardsMandolin extends Quest
 								qs.setCond(4, true);
 								qs.setMemoState(4);
 								giveItems(player, SWANS_LETTER, 1);
-								htmltext = "30957-05.html";
+								htmltext = "swan_q0362_05.html";
 								break;
 							}
 							case 4:
 							{
-								htmltext = "30957-05.html";
+								htmltext = "swan_q0362_05.html";
 								break;
 							}
 							case 5:
 							{
-								htmltext = "30957-06.html";
+								htmltext = "swan_q0362_06.html";
 								break;
 							}
 						}
@@ -143,11 +147,11 @@ public class Q00362_BardsMandolin extends Quest
 							qs.setMemoState(3);
 							qs.setCond(3, true);
 							giveItems(player, SWANS_FLUTE, 1);
-							htmltext = "30958-01.html";
+							htmltext = "galion_q0362_01.html";
 						}
 						else if (qs.getMemoState() >= 3)
 						{
-							htmltext = "30958-02.html";
+							htmltext = "galion_q0362_02.html";
 						}
 						break;
 					}
@@ -157,15 +161,15 @@ public class Q00362_BardsMandolin extends Quest
 						{
 							qs.setMemoState(2);
 							qs.setCond(2, true);
-							htmltext = "30837-01.html";
+							htmltext = "woodrow_q0362_01.html";
 						}
 						else if (qs.isMemoState(2))
 						{
-							htmltext = "30837-02.html";
+							htmltext = "woodrow_q0362_02.html";
 						}
 						else if (qs.getMemoState() >= 3)
 						{
-							htmltext = "30837-03.html";
+							htmltext = "woodrow_q0362_03.html";
 						}
 						break;
 					}
@@ -177,11 +181,11 @@ public class Q00362_BardsMandolin extends Quest
 							qs.setCond(5, true);
 							takeItems(player, SWANS_FLUTE, -1);
 							takeItems(player, SWANS_LETTER, -1);
-							htmltext = "30956-01.html";
+							htmltext = "nanarin_q0362_01.html";
 						}
 						else if (qs.getMemoState() >= 5)
 						{
-							htmltext = "30956-02.html";
+							htmltext = "nanarin_q0362_02.html";
 						}
 						break;
 					}

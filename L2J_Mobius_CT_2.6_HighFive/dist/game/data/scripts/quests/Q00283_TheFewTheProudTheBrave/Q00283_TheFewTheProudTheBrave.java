@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00283_TheFewTheProudTheBrave;
 
@@ -28,7 +32,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * The Few, The Proud, The Brave (283)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00283_TheFewTheProudTheBrave extends Quest
 {
@@ -60,103 +64,111 @@ public class Q00283_TheFewTheProudTheBrave extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
 			case "32133-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
-				htmltext = event;
-				break;
+				return event;
 			}
 			case "32133-06.html":
 			{
-				htmltext = event;
-				break;
+				return event;
 			}
 			case "32133-08.html":
 			{
-				if (hasQuestItems(player, CRIMSON_SPIDER_CLAW))
+				if (!qs.isStarted())
 				{
-					final long claws = getQuestItemsCount(player, CRIMSON_SPIDER_CLAW);
-					giveAdena(player, (claws * CLAW_PRICE) + ((claws >= 10) ? BONUS : 0), true);
-					takeItems(player, CRIMSON_SPIDER_CLAW, -1);
-					
-					// Newbie Guide.
-					final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-					if (newbieGuide != null)
+					break;
+				}
+				
+				if (!hasQuestItems(player, CRIMSON_SPIDER_CLAW))
+				{
+					return "32133-07.html";
+				}
+				
+				final long claws = getQuestItemsCount(player, CRIMSON_SPIDER_CLAW);
+				giveAdena(player, (claws * CLAW_PRICE) + ((claws >= 10) ? BONUS : 0), true);
+				takeItems(player, CRIMSON_SPIDER_CLAW, -1);
+				
+				// Newbie Guide.
+				final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+				if (newbieGuide != null)
+				{
+					final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+					if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
 					{
-						final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-						if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
+						setNRMemo(newbieGuideQs, GUIDE_MISSION);
+						setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
+						showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
+					}
+					else
+					{
+						final int memoState = getNRMemoState(newbieGuideQs, GUIDE_MISSION);
+						if (((memoState % 100000000) / 10000000) != 1)
 						{
-							setNRMemo(newbieGuideQs, GUIDE_MISSION);
-							setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
+							setNRMemoState(newbieGuideQs, GUIDE_MISSION, memoState + 10000000);
 							showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
 						}
-						else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 100000000) / 10000000) != 1)
-						{
-							setNRMemo(newbieGuideQs, GUIDE_MISSION);
-							setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 10000000);
-							showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-						}
-						
-						newbieGuideQs.setState(State.COMPLETED);
 					}
 					
-					htmltext = event;
+					newbieGuideQs.setState(State.COMPLETED);
 				}
-				else
-				{
-					htmltext = "32133-07.html";
-				}
-				break;
+				
+				return event;
 			}
 			case "32133-09.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
-				htmltext = event;
-				break;
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs != null)
-		{
-			giveItemRandomly(killer, npc, CRIMSON_SPIDER_CLAW, 1, 0, 0.6, true);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
-		String htmltext = getNoQuestMsg(talker);
-		
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (talker.getLevel() >= MIN_LEVEL) ? "32133-01.htm" : "32133-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				htmltext = hasQuestItems(talker, CRIMSON_SPIDER_CLAW) ? "32133-04.html" : "32133-05.html";
-				break;
-			}
+			return (talker.getLevel() >= MIN_LEVEL) ? "32133-01.htm" : "32133-02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		return hasQuestItems(talker, CRIMSON_SPIDER_CLAW) ? "32133-04.html" : "32133-05.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail registers the killer twice against one entry per party member, then picks one within 1500.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		giveItemRandomly(qs.getPlayer(), npc, CRIMSON_SPIDER_CLAW, 1, 0, 0.6, true);
 	}
 }

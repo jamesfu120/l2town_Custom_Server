@@ -25,17 +25,35 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target door or treasure chest.
+ * Handles skill targets for doors and treasure chests.<br>
+ * This class allows skills to interact with {@code WorldObject} types like {@code Chest}.
  * @author UnAfraid
  */
 public class DoorTreasure implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.DOOR_TREASURE} value.
+	 * @return The {@code TargetType} enum constant for doors and treasure chests.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.DOOR_TREASURE;
 	}
 	
+	/**
+	 * Determines if the current target is a valid door or chest.<br>
+	 * It checks the {@code creature}'s current target object.<br>
+	 * If the target is invalid, it may send an error message to the player.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently being interacted with.
+	 * @param skill The {@code Skill} being used.
+	 * @param forceUse Whether to force the use of the target.
+	 * @param dontMove Whether to prevent the creature from moving.
+	 * @param sendMessage Whether to send a system message if the target is invalid.
+	 * @return The valid {@code WorldObject} if it is a door or chest, otherwise {@code null}.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

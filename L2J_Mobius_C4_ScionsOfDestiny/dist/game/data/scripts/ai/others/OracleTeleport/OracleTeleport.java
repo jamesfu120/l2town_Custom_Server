@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Oracle teleport AI.
+ * Handles the artificial intelligence for the Oracle teleport script.<br>
+ * This class manages the logic required to execute teleportation actions.
  * @author Charus
  */
 public class OracleTeleport extends Script
@@ -136,6 +137,10 @@ public class OracleTeleport extends Script
 	// Item
 	private static final int DIMENSIONAL_FRAGMENT = 7079;
 	
+	/**
+	 * Private constructor for the {@code OracleTeleport} class.<br>
+	 * It initializes the script by registering all required NPCs and talk IDs.
+	 */
 	private OracleTeleport()
 	{
 		addStartNpc(RIFT_POSTERS);
@@ -150,6 +155,15 @@ public class OracleTeleport extends Script
 		addTalkId(TOWN_DUSK);
 	}
 	
+	/**
+	 * Handles specific script events for the Oracle teleport system.<br>
+	 * It processes logic for returning from rifts, entering festivals, and dimensional travel.<br>
+	 * The method updates quest states and teleports the player based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} who interacted with the NPC.
+	 * @return The name of the HTML file to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -158,13 +172,14 @@ public class OracleTeleport extends Script
 		final int npcId = npc.getId();
 		if (event.equalsIgnoreCase("Return"))
 		{
-			if (ArrayUtil.contains(TEMPLE_PRIEST, npcId) && (qs.getState() == State.STARTED))
+			final byte qsState = qs.getState();
+			if (ArrayUtil.contains(TEMPLE_PRIEST, npcId) && (qsState == State.STARTED))
 			{
 				player.teleToLocation(RETURN_LOCS[qs.getInt("id")]);
 				player.setIn7sDungeon(false);
 				qs.exitQuest(true);
 			}
-			else if (ArrayUtil.contains(RIFT_POSTERS, npcId) && (qs.getState() == State.STARTED))
+			else if (ArrayUtil.contains(RIFT_POSTERS, npcId) && (qsState == State.STARTED))
 			{
 				player.teleToLocation(RETURN_LOCS[qs.getInt("id")]);
 				htmltext = "rift_back.htm";
@@ -278,6 +293,14 @@ public class OracleTeleport extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks the NPC ID to determine if the player should be teleported or shown specific quest text.<br>
+	 * The method validates player level, active quests, and required items before proceeding.
+	 * @param npc The {@code Npc} that the player is talking to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML text to display to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -332,8 +355,11 @@ public class OracleTeleport extends Script
 			}
 			else if (player.getAllActiveQuests().size() > 23)
 			{
-				htmltext = "1a.htm";
-				qs.exitQuest(true);
+				if (player.getAllActiveQuests().size() > 23)
+				{
+					htmltext = "1a.htm";
+					qs.exitQuest(true);
+				}
 			}
 			else if (!hasQuestItems(player, DIMENSIONAL_FRAGMENT))
 			{
@@ -355,8 +381,11 @@ public class OracleTeleport extends Script
 			}
 			else if (player.getAllActiveQuests().size() > 40)
 			{
-				player.sendPacket(SystemMessageId.TOO_MANY_QUESTS_IN_PROGRESS);
-				qs.exitQuest(true);
+				if (player.getAllActiveQuests().size() > 40)
+				{
+					player.sendPacket(SystemMessageId.TOO_MANY_QUESTS_IN_PROGRESS);
+					qs.exitQuest(true);
+				}
 			}
 			else if (!hasQuestItems(player, DIMENSIONAL_FRAGMENT))
 			{
@@ -365,33 +394,51 @@ public class OracleTeleport extends Script
 			}
 			else if ((playerLevel >= 20) && (playerLevel < 30) && (player.getAdena() < 2000))
 			{
-				htmltext = "ziggurat_noadena.htm";
-				qs.exitQuest(true);
+				if ((playerLevel >= 20) && (playerLevel < 30) && (player.getAdena() < 2000))
+				{
+					htmltext = "ziggurat_noadena.htm";
+					qs.exitQuest(true);
+				}
 			}
 			else if ((playerLevel >= 30) && (playerLevel < 40) && (player.getAdena() < 4500))
 			{
-				htmltext = "ziggurat_noadena.htm";
-				qs.exitQuest(true);
+				if ((playerLevel >= 30) && (playerLevel < 40) && (player.getAdena() < 4500))
+				{
+					htmltext = "ziggurat_noadena.htm";
+					qs.exitQuest(true);
+				}
 			}
 			else if ((playerLevel >= 40) && (playerLevel < 50) && (player.getAdena() < 8000))
 			{
-				htmltext = "ziggurat_noadena.htm";
-				qs.exitQuest(true);
+				if ((playerLevel >= 40) && (playerLevel < 50) && (player.getAdena() < 8000))
+				{
+					htmltext = "ziggurat_noadena.htm";
+					qs.exitQuest(true);
+				}
 			}
 			else if ((playerLevel >= 50) && (playerLevel < 60) && (player.getAdena() < 12500))
 			{
-				htmltext = "ziggurat_noadena.htm";
-				qs.exitQuest(true);
+				if ((playerLevel >= 50) && (playerLevel < 60) && (player.getAdena() < 12500))
+				{
+					htmltext = "ziggurat_noadena.htm";
+					qs.exitQuest(true);
+				}
 			}
 			else if ((playerLevel >= 60) && (playerLevel < 70) && (player.getAdena() < 18000))
 			{
-				htmltext = "ziggurat_noadena.htm";
-				qs.exitQuest(true);
+				if ((playerLevel >= 60) && (playerLevel < 70) && (player.getAdena() < 18000))
+				{
+					htmltext = "ziggurat_noadena.htm";
+					qs.exitQuest(true);
+				}
 			}
 			else if ((playerLevel >= 70) && (player.getAdena() < 24500))
 			{
-				htmltext = "ziggurat_noadena.htm";
-				qs.exitQuest(true);
+				if ((playerLevel >= 70) && (player.getAdena() < 24500))
+				{
+					htmltext = "ziggurat_noadena.htm";
+					qs.exitQuest(true);
+				}
 			}
 			else
 			{
@@ -402,6 +449,11 @@ public class OracleTeleport extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code OracleTeleport} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new OracleTeleport();

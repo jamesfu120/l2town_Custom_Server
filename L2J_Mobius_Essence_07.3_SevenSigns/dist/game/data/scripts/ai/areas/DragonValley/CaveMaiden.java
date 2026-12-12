@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Cave Maiden, Keeper AI.
+ * This class defines the artificial intelligence for the Cave Maiden NPC.<br>
+ * It handles the behavior of the Keeper within the Dragon Valley area.
  * @author proGenitor
  */
 public class CaveMaiden extends Script
@@ -36,11 +37,23 @@ public class CaveMaiden extends Script
 	private static final int CAVEKEEPER = 20246;
 	private static final int BANSHEE = 20412;
 	
+	/**
+	 * Private constructor for the {@code CaveMaiden} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private CaveMaiden()
 	{
 		addKillId(CAVEMAIDEN, CAVEKEEPER);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for spawning new entities.<br>
+	 * It determines if a {@code Banshee} should appear based on a random chance.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -53,6 +66,11 @@ public class CaveMaiden extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CaveMaiden} class.<br>
+	 * It initializes a new instance of the {@code CaveMaiden} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CaveMaiden();

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of exchangeable relics to the client.<br>
+ * It is used to display available items for relic trading.
  * @author Galagard
  */
 public class ExRelicsExchangeList extends ServerPacket
@@ -35,6 +37,11 @@ public class ExRelicsExchangeList extends ServerPacket
 	private final int maxCount = 165;
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExRelicsExchangeList} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExRelicsExchangeList(Player player)
 	{
 		_player = player;

@@ -41,6 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
+ * This class handles the logic and progression for the {@code WaterTemple} instance.<br>
+ * It manages scripts, events, and NPC interactions within this specific zone.
  * @author Serenitty
  */
 public class WaterTemple extends InstanceScript
@@ -85,6 +87,11 @@ public class WaterTemple extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 2008;
 	
+	/**
+	 * Initializes the {@code WaterTemple} instance script.<br>
+	 * This constructor registers all necessary event IDs and NPC interactions.<br>
+	 * It sets up logic for spawning, attacking, and killing specific NPCs.
+	 */
 	public WaterTemple()
 	{
 		super(TEMPLATE_ID);
@@ -100,6 +107,14 @@ public class WaterTemple extends InstanceScript
 		addFirstTalkId(AOS, ANIDA);
 	}
 	
+	/**
+	 * Handles specific script events for the Water Temple instance.<br>
+	 * It processes logic for entering the instance, spawning NPCs, and boss appearances.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -150,14 +165,30 @@ public class WaterTemple extends InstanceScript
 				}
 				break;
 			}
-			
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Water Temple instance.<br>
+	 * It spawns the erosion priests, starts the first stage and brings up the final boss.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} who triggered the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "EROSION_SPAWN":
 			{
 				final Instance world = npc.getInstanceWorld();
 				if ((world != null) && (world.getNpc(EROSION_PRIEST) == null))
 				{
 					world.spawnGroup("ErosionPriest");
-					startQuestTimer("EROSION_SPAWN", 80000, npc, null);
+					startScriptTimer("EROSION_SPAWN", 80000, npc);
 				}
 				break;
 			}
@@ -197,15 +228,20 @@ public class WaterTemple extends InstanceScript
 					
 					world.broadcastPacket(new OnEventTrigger(FLOOD_STAGE_FINAL_FLOOR_1, true));
 					world.broadcastPacket(new OnEventTrigger(FLOOD_STAGE_FINAL_FLOOR_2, true));
-					startQuestTimer("EROSION_SPAWN", 50000, npc, null);
+					startScriptTimer("EROSION_SPAWN", 50000, npc);
 				}
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} enters the instance.<br>
+	 * It checks the current stage and sends the appropriate flood event packets.<br>
+	 * This method also calls {@code Instance)} to update the UI.
+	 * @param player The {@code Player} entering the instance.
+	 * @param world The {@code Instance} being entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance world)
 	{
@@ -235,6 +271,13 @@ public class WaterTemple extends InstanceScript
 		sendResumeUi(player, world);
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the starting stage and spawns the initial NPC.<br>
+	 * It also starts the first quest timer for the instance.
+	 * @param world The {@code Instance} where the event occurs.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance world, Player player)
 	{
@@ -244,9 +287,15 @@ public class WaterTemple extends InstanceScript
 		aosNpc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.PLEASE_KILL_THE_MONSTERS_THAT_ARE_TRYING_TO_STEAL_THE_WATER_ENERGY_AND_HELP_ME_CLEAR_THIS_PLACE);
 		aosNpc.getAI().setIntentionMoveTo(new Location(70441, 243470, -9179));
 		
-		startQuestTimer("START_SPAWN", 10000, aosNpc, null);
+		startScriptTimer("START_SPAWN", 10000, aosNpc);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} leaves an {@code Instance}.<br>
+	 * This method resets the UI timer and updates the instance parameters.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that the player is exiting.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
@@ -254,6 +303,16 @@ public class WaterTemple extends InstanceScript
 		instance.getParameters().set("isOutside", true);
 	}
 	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * This method tracks if a specific {@code Player} has initiated an attack.<br>
+	 * It updates the instance parameters to record the attacker's status.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -270,6 +329,13 @@ public class WaterTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the instance stage and triggers specific events based on the NPC type.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -306,7 +372,7 @@ public class WaterTemple extends InstanceScript
 					world.getParameters().set("stage", currentStage + 1);
 					world.despawnGroup("Stage3");
 					sendEarthquake(world);
-					startQuestTimer("FINAL_BOSS", 4000, npc, killer);
+					startScriptTimer("FINAL_BOSS", 4000, npc, killer);
 				}
 				break;
 			}
@@ -321,6 +387,12 @@ public class WaterTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It identifies all players in the current world.<br>
+	 * It adds a desire for each player to attack the new {@code Npc}.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -334,6 +406,18 @@ public class WaterTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Manages the progression of instance stages.<br>
+	 * Checks if a flood event should occur based on random chance and current progress.<br>
+	 * Updates the world state by spawning or despawning NPC groups when a stage completes.
+	 * @param world The {@code Instance} where the event occurs.
+	 * @param currentStage The current stage number of the instance.
+	 * @param requiredStage The stage number required to trigger an event.
+	 * @param floodStage The ID of the flood effect to trigger.
+	 * @param despawnGroup The name of the group to remove from the world.
+	 * @param spawnGroup The name of the group to add to the world.
+	 * @param message The {@code NpcStringId} to display on the screen.
+	 */
 	private void handleStage(Instance world, int currentStage, int requiredStage, int floodStage, String despawnGroup, String spawnGroup, NpcStringId message)
 	{
 		if ((Rnd.get(100) < FLOOD_CHANCE) && (currentStage == requiredStage))
@@ -359,6 +443,11 @@ public class WaterTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Sends an earthquake packet to all players in the instance.<br>
+	 * This effect simulates a screen shake for everyone present.
+	 * @param world The {@code Instance} where the earthquake occurs.
+	 */
 	private void sendEarthquake(Instance world)
 	{
 		for (Player player : world.getPlayers())
@@ -367,6 +456,13 @@ public class WaterTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Distributes rewards to players who participated in defeating a boss.<br>
+	 * It checks if the {@code Npc} is an {@code ABER} to determine the reward ID.<br>
+	 * Only online players who attacked the boss receive the items.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param world The {@code Instance} where the kill occurred.
+	 */
 	private void rewardPlayersForBossKill(Npc npc, Instance world)
 	{
 		final int finalReward = (npc.getId() == ABER) ? 101259 : 101260;
@@ -386,6 +482,13 @@ public class WaterTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Sends the resume user interface to a specific player.<br>
+	 * This method is used when the instance state transitions from outside back to inside.<br>
+	 * It also resets the internal outside status parameter in the world.
+	 * @param player The {@code Player} who will receive the UI packet.
+	 * @param world The {@code Instance} where the action occurs.
+	 */
 	private void sendResumeUi(Player player, Instance world)
 	{
 		final boolean isOutside = world.getParameters().getBoolean("isOutside", false);
@@ -401,6 +504,12 @@ public class WaterTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Checks the current stage of the instance and moves the player to the correct location.<br>
+	 * It teleports the {@code Player} based on the stage value stored in the {@code Instance}.
+	 * @param player The {@code Player} who needs to be moved.
+	 * @param world The {@code Instance} containing the current stage parameters.
+	 */
 	public void positionCheck(Player player, Instance world)
 	{
 		final int currentStage = world.getParameters().getInt("stage", 0);
@@ -425,6 +534,11 @@ public class WaterTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code WaterTemple} class.<br>
+	 * It initializes a new instance of the {@code WaterTemple} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new WaterTemple();

@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and management of random crafting data from XML files.<br>
+ * It parses configuration data to define rewards and extraction mechanics for random crafting.
  * @author Mode, Mobius
  */
 public class RandomCraftData implements IXmlReader
@@ -48,11 +50,20 @@ public class RandomCraftData implements IXmlReader
 	private List<RandomCraftRewardDataHolder> _randomRewards = null;
 	private int _randomRewardIndex = 0;
 	
+	/**
+	 * Initializes a new instance of {@code RandomCraftData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected RandomCraftData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the random craft data from XML files.<br>
+	 * This method clears existing data and parses both extraction and reward files.<br>
+	 * It also initializes the rewards by calling {@code randomizeRewards()}.
+	 */
 	@Override
 	public void load()
 	{
@@ -80,6 +91,13 @@ public class RandomCraftData implements IXmlReader
 		randomizeRewards();
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate extract and reward data.<br>
+	 * This method reads item attributes from the XML structure.<br>
+	 * It populates internal maps with points, fees, and reward chances.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -114,6 +132,13 @@ public class RandomCraftData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves the probability of receiving a specific reward.<br>
+	 * It looks up the item in the {@code REWARD_DATA} map.<br>
+	 * If the item is not found, it returns {@code 0}.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return The chance value as a {@code double}.
+	 */
 	public double getRewardChance(int itemId)
 	{
 		final RandomCraftRewardDataHolder holder = REWARD_DATA.get(itemId);
@@ -125,11 +150,22 @@ public class RandomCraftData implements IXmlReader
 		return holder.getChance();
 	}
 	
+	/**
+	 * Checks if the reward data is empty.<br>
+	 * This method looks at the internal {@code REWARD_DATA} map.
+	 * @return {@code true} if there are no rewards, {@code false} otherwise.
+	 */
 	public boolean isEmpty()
 	{
 		return REWARD_DATA.isEmpty();
 	}
 	
+	/**
+	 * Generates a new random reward item based on defined chances.<br>
+	 * This method handles the rotation and randomization of rewards internally.<br>
+	 * It returns {@code null} if no valid reward is found.
+	 * @return A new {@code RandomCraftRewardItemHolder} object or {@code null}.
+	 */
 	public synchronized RandomCraftRewardItemHolder getNewReward()
 	{
 		RandomCraftRewardDataHolder reward = null;
@@ -153,6 +189,12 @@ public class RandomCraftData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Initializes the list of available rewards.<br>
+	 * It copies all values from {@code REWARD_DATA} into a new list.<br>
+	 * The list is then shuffled to ensure random order.<br>
+	 * The {@code _randomRewardIndex} is reset to -1.
+	 */
 	private void randomizeRewards()
 	{
 		_randomRewardIndex = -1;
@@ -160,6 +202,13 @@ public class RandomCraftData implements IXmlReader
 		Collections.shuffle(_randomRewards);
 	}
 	
+	/**
+	 * Checks if a specific reward should be announced.<br>
+	 * This method looks up the data for the given {@code id}.<br>
+	 * It returns {@code true} if the announcement is enabled.
+	 * @param id The unique identifier of the reward to check.
+	 * @return {@code true} if the reward should be announced, otherwise {@code false}.
+	 */
 	public boolean isAnnounce(int id)
 	{
 		final RandomCraftRewardDataHolder holder = REWARD_DATA.get(id);
@@ -171,6 +220,12 @@ public class RandomCraftData implements IXmlReader
 		return holder.isAnnounce();
 	}
 	
+	/**
+	 * Retrieves the points associated with a specific craft ID.<br>
+	 * It returns {@code 0} if the ID is not found in the data map.
+	 * @param id The unique identifier for the craft data.
+	 * @return The number of points for the given ID.
+	 */
 	public long getPoints(int id)
 	{
 		final RandomCraftExtractDataHolder holder = EXTRACT_DATA.get(id);
@@ -182,6 +237,13 @@ public class RandomCraftData implements IXmlReader
 		return holder.getPoints();
 	}
 	
+	/**
+	 * Retrieves the fee associated with a specific random craft.<br>
+	 * It looks up the data using the provided {@code id}.<br>
+	 * If no data is found, it returns {@code 0}.
+	 * @param id The unique identifier for the random craft.
+	 * @return The fee amount as a {@code long}.
+	 */
 	public long getFee(int id)
 	{
 		final RandomCraftExtractDataHolder holder = EXTRACT_DATA.get(id);
@@ -193,6 +255,11 @@ public class RandomCraftData implements IXmlReader
 		return holder.getFee();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code RandomCraftData}.<br>
+	 * This provides a global access point to the craft data.
+	 * @return The single instance of {@code RandomCraftData}.
+	 */
 	public static RandomCraftData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Ballista AI.
+ * This class handles the artificial intelligence for the {@code Ballista} entity.<br>
+ * It defines the behaviors and actions performed by this specific NPC script.
  * @author St3eT
  */
 public class Ballista extends Script
@@ -64,12 +65,27 @@ public class Ballista extends Script
 	// Misc
 	private static final int MIN_CLAN_LV = 5;
 	
+	/**
+	 * Private constructor for the {@code Ballista} class.<br>
+	 * This constructor initializes the script by registering necessary IDs.<br>
+	 * It adds the {@code BALLISTA} array to both skill and spawn registries.
+	 */
 	private Ballista()
 	{
 		addSkillSeeId(BALLISTA);
 		addSpawnId(BALLISTA);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a skill being used.<br>
+	 * This method checks if the {@code Skill} is a bomb and applies rewards.<br>
+	 * It grants clan reputation points to the {@code Player} if requirements are met.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A list of {@code WorldObject} targets hit by the skill.
+	 * @param isSummon A boolean indicating if the skill is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -85,13 +101,24 @@ public class Ballista extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a new {@code Npc} spawns.<br>
+	 * It disables the default core AI for the entity.<br>
+	 * It sets the entity to be undying.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.disableCoreAI(true);
-		npc.setMortal(false);
+		npc.setUndying(true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Ballista} class.<br>
+	 * It initializes a new instance of the {@code Ballista} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Ballista();

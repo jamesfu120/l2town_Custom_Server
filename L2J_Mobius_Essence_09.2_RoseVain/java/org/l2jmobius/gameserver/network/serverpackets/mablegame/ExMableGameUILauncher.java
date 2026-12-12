@@ -25,10 +25,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * Handles the launch of the Mable Game UI for the client.<br>
+ * This packet is sent to initiate the user interface components.<br>
+ * It extends {@code ServerPacket} to facilitate network communication.
+ */
 public class ExMableGameUILauncher extends ServerPacket
 {
 	public static final ExMableGameUILauncher STATIC_PACKET = new ExMableGameUILauncher();
 	
+	/**
+	 * Private constructor for the {@code ExMableGameUILauncher} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the {@code STATIC_PACKET} constant.
+	 */
 	private ExMableGameUILauncher()
 	{
 	}

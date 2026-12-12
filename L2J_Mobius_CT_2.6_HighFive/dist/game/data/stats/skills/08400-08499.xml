@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="8400" levels="1" name="Vorpal Heavy Armor Set">
+	<skill id="8400" toLevel="1" name="Vorpal Heavy Armor Set">
 		<!-- When equipped, increases P. Def. by 8.47%, P. Atk. by 5.57%, Accuracy by 4, Speed by 7, M. Def by 2%, Max HP by 541, Resistance to bleed/hold/sleep by 50%, and Resistance to Fire/Water/Wind/Earth by 5. Can equip a cloak. CON+2. STR-2 -->
 		<icon>icon.armor_t94_u_i03</icon>
 		<operateType>P</operateType>
@@ -11,21 +11,61 @@
 				<BLEED>50</BLEED>
 				<HOLD>50</HOLD>
 				<SLEEP>50</SLEEP>
-				<mul stat="pDef">1.0847</mul> <!-- Def. Power +8.47% -->
-				<mul stat="pAtk">1.0557</mul> <!-- Atk. Power +5.57% -->
-				<mul stat="magicSuccRes">1.02</mul> <!-- Resistance to Damage Magic +2% -->
-				<add stat="maxHp">541</add> <!-- Max. HP +541 -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="accCombat">4</add> <!-- Increases Accuracy by 4 -->
-				<add stat="runSpd">7</add> <!-- Increases Speed by 7 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>8.47</amount> <!-- Def. Power +8.47% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- Atk. Power +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- Resistance to Damage Magic +2% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>541</amount> <!-- Max. HP +541 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount> <!-- Increases Accuracy by 4 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Increases Speed by 7 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8401" levels="1" name="Vorpal Leather Armor Set">
+	<skill id="8401" toLevel="1" name="Vorpal Leather Armor Set">
 		<!-- When equipped, increases P. Atk./P. Def. by 5.57%, Atk. Spd. by 5%, Speed by 3%, Critical Damage by 182, Max MP by 360, Resistance to stun by 50%, and Resistance to Fire/Water/Wind/Earth by 5. Can equip a cloak. STR+1, DEX+2, CON-3 -->
 		<icon>icon.armor_t95_u_i03</icon>
 		<operateType>P</operateType>
@@ -34,21 +74,61 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="pAtk">1.0557</mul> <!-- Atk. Power + 5.57% -->
-				<mul stat="pDef">1.0557</mul> <!-- Def. Power + 5.57% -->
-				<mul stat="pAtkSpd">1.05</mul> <!-- Atk. Spd. +5% -->
-				<mul stat="runSpd">1.03</mul> <!-- Moving Spd. +3% -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="critDmgAdd">182</add> <!-- Increases Critical Damage by 182 -->
-				<add stat="maxMp">360</add> <!-- Increases Max MP by 360 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- Atk. Power + 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.57</amount> <!-- Def. Power + 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount> <!-- Atk. Spd. +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>3</amount> <!-- Moving Spd. +3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmgAdd</stat>
+				<amount>182</amount> <!-- Increases Critical Damage by 182 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>360</amount> <!-- Increases Max MP by 360 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8402" levels="1" name="Vorpal Robe Set">
+	<skill id="8402" toLevel="1" name="Vorpal Robe Set">
 		<!-- When equipped, increases M. Atk. by 8.7%, Casting Spd. by 15%, MP Recovery bonus by 5%, Speed by 7, Max MP by 92, Resistance to stun by 50%, and Resistance to Fire/Water/Wind/Earth by 5. Can equip a cloak. WIT+2, MEN-1, INT-1 -->
 		<icon>icon.armor_t96_u_i03</icon>
 		<operateType>P</operateType>
@@ -57,20 +137,56 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="mAtk">1.087</mul> <!-- M. Power +8.7% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- M. Spd. +15% -->
-				<mul stat="regMp">1.05</mul> <!-- MP Recovery Bonus +5% -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="runSpd">7</add> <!-- Increases Speed by 7 -->
-				<add stat="maxMp">92</add> <!-- Increases Max MP by 92 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.7</amount> <!-- M. Power +8.7% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- M. Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount> <!-- MP Recovery Bonus +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Increases Speed by 7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>92</amount> <!-- Increases Max MP by 92 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8403" levels="1" name="Elegia Heavy Armor Set">
+	<skill id="8403" toLevel="1" name="Elegia Heavy Armor Set">
 		<!-- STR+3, CON-2.P. Atk. increases by 6.59% when equipped; Critical rate increases by 127; Resistance to bleed/hold/sleep attacks increases by 50%; Resistance to magic damage increases by 2%; Max. HP increases by 550; Resistance to fire/water/wind/earth attributes increases by 5; Recover HP as a part of damage inflicted on the enemy. Can equip a cloak. -->
 		<icon>icon.armor_t97_u_i00</icon>
 		<operateType>P</operateType>
@@ -81,20 +197,56 @@
 				<BLEED>50</BLEED>
 				<HOLD>50</HOLD>
 				<SLEEP>50</SLEEP>
-				<mul stat="pAtk">1.0659</mul> <!-- P. Atk. +6.59% -->
-				<add stat="critRate">127.4</add> <!-- Critical rate +127.4 -->
-				<mul stat="magicSuccRes">1.02</mul> <!-- Resistance to damage magic +2% -->
-				<add stat="maxHp">550</add> <!-- Max. HP +550 -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="absorbDam">3</add> <!-- Steal opponent's HP on attack -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>6.59</amount> <!-- P. Atk. +6.59% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>127.4</amount> <!-- Critical rate +127.4 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- Resistance to damage magic +2% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>550</amount> <!-- Max. HP +550 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>3</amount> <!-- Steal opponent's HP on attack -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8404" levels="1" name="Elegia Leather Armor Set">
+	<skill id="8404" toLevel="1" name="Elegia Leather Armor Set">
 		<!-- STR+1, DEX+2, CON-2. When equipped, increases P. Atk. by 6.59%, Atk. Spd. by 6%, critical rate by 171, Resistance to paralysis attacks by 50%, Speed by 3%, and Resistance to fire/water/wind/earth attributes by 5. Can equip a cloak. -->
 		<icon>icon.armor_t98_u_i00</icon>
 		<operateType>P</operateType>
@@ -103,19 +255,51 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<PARALYZE>50</PARALYZE>
-				<mul stat="pAtk">1.0659</mul> <!-- Attack Power +6.59% -->
-				<mul stat="pAtkSpd">1.06</mul> <!-- Atk. Spd. +6% -->
-				<add stat="critRate">170.5</add> <!-- Crt. Rate +170.5 -->
-				<mul stat="runSpd">1.03</mul> <!-- Moving Spd. +3% -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>6.59</amount> <!-- Attack Power +6.59% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>6</amount> <!-- Atk. Spd. +6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>170.5</amount> <!-- Crt. Rate +170.5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>3</amount> <!-- Moving Spd. +3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8405" levels="1" name="Elegia Robe Set">
+	<skill id="8405" toLevel="1" name="Elegia Robe Set">
 		<!-- When equipped, increases M. Atk. by 10%, Casting Spd. by 15%, MP Recovery bonus by 5%, Speed by 7, Max MP by 97, Resistance to stun by 50%, and Resistance to Fire/Water/Wind/Earth by 5. Decreases MP consumption for magic skills by 3%. Can equip a cloak. WIT+2, INT+1, MEN-2 -->
 		<icon>icon.armor_t99_u_i00</icon>
 		<operateType>P</operateType>
@@ -124,21 +308,61 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="mAtk">1.1</mul> <!-- M. Power +10% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- M. Spd. +15% -->
-				<mul stat="regMp">1.05</mul> <!-- MP Recovery Bonus +5% -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="runSpd">7</add> <!-- Increases Speed by 7 -->
-				<add stat="maxMp">92</add> <!-- Increases Max MP by 97 -->
-				<mul stat="magicalMpConsumeRate">0.97</mul> <!-- Decreases MP consumption for magic skills by 3% -->
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>10</amount> <!-- M. Power +10% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- M. Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount> <!-- MP Recovery Bonus +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Increases Speed by 7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>92</amount> <!-- Increases Max MP by 97 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-3</amount> <!-- Decreases MP consumption for magic skills by 3% -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8406" levels="1" name="Moirai Armor Set - PvP">
+	<skill id="8406" toLevel="1" name="Moirai Armor Set - PvP">
 		<!-- Increases P. Atk. by 4.26%, Atk. Spd. by 4%, M. Def by 2%, Resistance to Stun by 50%, and Resistance to Fire/Water/Wind/Earth attack by 3. Decreases damage received during PvP, and has a chance to decrease the opponent's Speed. Cloak equip possible. STR+2. CON-2 -->
 		<icon>icon.armor_t100_u_i00</icon>
 		<operateType>P</operateType>
@@ -153,25 +377,65 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="pAtk">1.0426</mul> <!-- Atk Power +4.26% -->
-				<mul stat="pAtkSpd">1.04</mul> <!-- Atk. Spd. +4% -->
-				<mul stat="magicSuccRes">1.02</mul> <!-- Resistance to Damage Magic +2% -->
-				<add stat="fireRes">3</add> <!-- resistance to fire attributes +3 -->
-				<add stat="waterRes">3</add> <!-- resistance to water attributes +3 -->
-				<add stat="windRes">3</add> <!-- resistance to wind attributes +3 -->
-				<add stat="earthRes">3</add> <!-- resistance to earth attributes +3 -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4.26</amount> <!-- Atk Power +4.26% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>4</amount> <!-- Atk. Spd. +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- Resistance to Damage Magic +2% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>3</amount> <!-- resistance to fire attributes +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>3</amount> <!-- resistance to water attributes +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>3</amount> <!-- resistance to wind attributes +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>3</amount> <!-- resistance to earth attributes +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8407" levels="1" name="Moirai Leather Armor Set - PvP">
+	<skill id="8407" toLevel="1" name="Moirai Leather Armor Set - PvP">
 		<!-- Increases P. Atk. by 4.26%, Atk. Spd. by 4%, Moving Spd. by 3%, Resistance to Hold Atk. by 50% and Resistance to Fire/Water/Wind/Earth attack by 3. Damage received during PvP is decreased and removes the opponent's target with a fixed rate when under attack. Cloak equip possible. DEX+2, CON-2 -->
 		<icon>icon.armor_t101_u_i00</icon>
 		<operateType>P</operateType>
@@ -186,25 +450,65 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<HOLD>50</HOLD>
-				<mul stat="pAtk">1.0426</mul> <!-- P. Atk. +4.26% -->
-				<mul stat="pAtkSpd">1.04</mul> <!-- Atk. Spd. +4% -->
-				<mul stat="runSpd">1.03</mul> <!-- Moving Spd. +3% -->
-				<add stat="fireRes">3</add> <!-- resistance to fire attributes +3 -->
-				<add stat="waterRes">3</add> <!-- resistance to water attributes +3 -->
-				<add stat="windRes">3</add> <!-- resistance to wind attributes +3 -->
-				<add stat="earthRes">3</add> <!-- resistance to earth attributes +3 -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4.26</amount> <!-- P. Atk. +4.26% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>4</amount> <!-- Atk. Spd. +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>3</amount> <!-- Moving Spd. +3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>3</amount> <!-- resistance to fire attributes +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>3</amount> <!-- resistance to water attributes +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>3</amount> <!-- resistance to wind attributes +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>3</amount> <!-- resistance to earth attributes +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8408" levels="1" name="Moirai Robe Set - PvP">
+	<skill id="8408" toLevel="1" name="Moirai Robe Set - PvP">
 		<!-- Increases M. Atk. by 8.11%, Casting Spd. by 15%, Resistance to Paralysis Atk. by 50% and Resistance to Fire/Water/Wind/Earth attack by 5. Damage received during PvP is decreased and critical rate / Critical Damage decreases when under attack. Cloak equip possible. WIT+2, MEN-2 -->
 		<icon>icon.armor_t102_u_i00</icon>
 		<operateType>P</operateType>
@@ -223,20 +527,56 @@
 			</effect>
 			<effect name="DefenceTrait">
 				<PARALYZE>50</PARALYZE>
-				<mul stat="mAtk">1.0811</mul> <!-- M. Power +8.11% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- M. Spd. +15% -->
-				<add stat="fireRes">5</add> <!-- resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- resistance to earth attributes +5 -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.11</amount> <!-- M. Power +8.11% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- M. Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8409" levels="1" name="Vorpal Heavy Armor Set - PvP">
+	<skill id="8409" toLevel="1" name="Vorpal Heavy Armor Set - PvP">
 		<!-- When equipped, increases P. Def. by 8.47%, P. Atk. by 5.57%, Accuracy by 4, Speed by 7, M. Def by 2%, Max HP by 541, Resistance to bleed/hold/sleep by 50%, and Resistance to Fire/Water/Wind/Earth by 5. During PvP, received damage decreases, and all speeds of the attacker decrease at a fixed rate. Can equip a cloak. CON+2. STR-2 -->
 		<icon>icon.armor_t94_u_i03</icon>
 		<operateType>P</operateType>
@@ -251,30 +591,82 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<BLEED>50</BLEED>
 				<HOLD>50</HOLD>
 				<SLEEP>50</SLEEP>
-				<mul stat="pDef">1.0847</mul> <!-- Def. Power +8.47% -->
-				<mul stat="pAtk">1.0557</mul> <!-- Atk. Power +5.57% -->
-				<mul stat="magicSuccRes">1.02</mul> <!-- Resistance to Damage Magic +2% -->
-				<add stat="maxHp">541</add> <!-- Max. HP +541 -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="accCombat">4</add> <!-- Increases Accuracy by 4 -->
-				<add stat="runSpd">7</add> <!-- Increases Speed by 7 -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>8.47</amount> <!-- Def. Power +8.47% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- Atk. Power +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- Resistance to Damage Magic +2% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>541</amount> <!-- Max. HP +541 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount> <!-- Increases Accuracy by 4 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Increases Speed by 7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8410" levels="1" name="Vorpal Leather Armor Set - PvP">
+	<skill id="8410" toLevel="1" name="Vorpal Leather Armor Set - PvP">
 		<!-- When equipped, increases P. Atk./P. Def. by 5.57%, Atk. Spd. by 5%, Speed by 3%, Critical Damage by 182, Max MP by 360, Resistance to stun by 50%, and Resistance to Fire/Water/Wind/Earth by 5. During PvP, received damage decreases and the opponent's target is cancelled at a fixed rate when attacked. Can equip a cloak. STR+1, DEX+2, CON-3 -->
 		<icon>icon.armor_t95_u_i03</icon>
 		<operateType>P</operateType>
@@ -289,28 +681,80 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="pAtk">1.0557</mul> <!-- Atk. Power + 5.57% -->
-				<mul stat="pDef">1.0557</mul> <!-- Def. Power + 5.57% -->
-				<mul stat="pAtkSpd">1.05</mul> <!-- Atk. Spd. +5% -->
-				<mul stat="runSpd">1.03</mul> <!-- Moving Spd. +3% -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="critDmgAdd">182</add> <!-- Increases Critical Damage by 182 -->
-				<add stat="maxMp">360</add> <!-- Increases Max MP by 360 -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- Atk. Power + 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.57</amount> <!-- Def. Power + 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount> <!-- Atk. Spd. +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>3</amount> <!-- Moving Spd. +3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmgAdd</stat>
+				<amount>182</amount> <!-- Increases Critical Damage by 182 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>360</amount> <!-- Increases Max MP by 360 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8411" levels="1" name="Vorpal Robe Set - PvP">
+	<skill id="8411" toLevel="1" name="Vorpal Robe Set - PvP">
 		<!-- When equipped, increases M. Atk. by 8.7%, Casting Spd. by 15%, MP Recovery bonus by 5%, Speed by 7, Max MP by 92, Resistance to stun by 50%, and Resistance to Fire/Water/Wind/Earth by 5. During PvP, received damage decreases and critical rate/damage decrease at a fixed rate when attacked. Can equip a cloak. WIT+2, MEN-1, INT-1 -->
 		<icon>icon.armor_t96_u_i03</icon>
 		<operateType>P</operateType>
@@ -329,23 +773,71 @@
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="mAtk">1.087</mul> <!-- M. Power +8.7% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- M. Spd. +15% -->
-				<mul stat="regMp">1.05</mul> <!-- MP Recovery Bonus +5% -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="runSpd">7</add> <!-- Increases Speed by 7 -->
-				<add stat="maxMp">92</add> <!-- Increases Max MP by 92 -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.7</amount> <!-- M. Power +8.7% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- M. Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount> <!-- MP Recovery Bonus +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Increases Speed by 7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>92</amount> <!-- Increases Max MP by 92 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8412" levels="1" name="Elegia Armor Set - PvP">
+	<skill id="8412" toLevel="1" name="Elegia Armor Set - PvP">
 		<!-- STR+3, CON-2. P. Atk. increases by 6.59% when equipped; Critical rate increases by 127; Resistance to bleed/hold/sleep attacks increases by 50%; Resistance to magic damage increases by 2%; Max. HP increases by 550; Resistance to fire/water/wind/earth attributes increases by 5; Recover HP as a part of damage inflicted on the enemy. During PvP, incurred damage decreases and all of the attacker's speeds decrease at a fixed rate. Can equip a cloak. -->
 		<icon>icon.armor_t97_u_i00</icon>
 		<operateType>P</operateType>
@@ -360,29 +852,77 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<BLEED>50</BLEED>
 				<HOLD>50</HOLD>
 				<SLEEP>50</SLEEP>
-				<mul stat="pAtk">1.0659</mul> <!-- P. Atk. +6.59% -->
-				<add stat="critRate">127.4</add> <!-- Critical rate +127.4 -->
-				<mul stat="magicSuccRes">1.02</mul> <!-- Resistance to damage magic +2% -->
-				<add stat="maxHp">550</add> <!-- Max. HP +550 -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="absorbDam">3</add> <!-- Steal opponent's HP on attack -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>6.59</amount> <!-- P. Atk. +6.59% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>127.4</amount> <!-- Critical rate +127.4 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- Resistance to damage magic +2% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>550</amount> <!-- Max. HP +550 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>3</amount> <!-- Steal opponent's HP on attack -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8413" levels="1" name="Elegia Leather Armor Set - PvP">
+	<skill id="8413" toLevel="1" name="Elegia Leather Armor Set - PvP">
 		<!-- STR+1, DEX+2, CON-2. When equipped, increases P. Atk. by 6.59%, Atk. Spd. by 6%, critical rate by 171, Resistance to paralysis attacks by 50%, Speed by 3%, and Resistance to fire/water/wind/earth attributes by 5. During PvP, damage incurred upon attack decreases and the opponent's target is cancelled at a fixed rate. Can equip a cloak. -->
 		<icon>icon.armor_t98_u_i00</icon>
 		<operateType>P</operateType>
@@ -397,26 +937,70 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<PARALYZE>50</PARALYZE>
-				<mul stat="pAtk">1.0659</mul> <!-- Attack Power +6.59% -->
-				<mul stat="pAtkSpd">1.06</mul> <!-- Atk. Spd. +6% -->
-				<add stat="critRate">170.5</add> <!-- Crt. Rate +170.5 -->
-				<mul stat="runSpd">1.03</mul> <!-- Moving Spd. +3% -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>6.59</amount> <!-- Attack Power +6.59% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>6</amount> <!-- Atk. Spd. +6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>170.5</amount> <!-- Crt. Rate +170.5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>3</amount> <!-- Moving Spd. +3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8414" levels="1" name="Elegia Robe Set - PvP">
+	<skill id="8414" toLevel="1" name="Elegia Robe Set - PvP">
 		<!-- When equipped, increases M. Atk. by 10%, Casting Spd. by 15%, MP Recovery bonus by 5%, Speed by 7, Max MP by 97, Resistance to stun by 50%, and Resistance to Fire/Water/Wind/Earth by 5. Decreases MP consumption for magic skills by 3%. During PvP, received damage decreases and critical rate/damage decrease at a fixed rate when attacked. Can equip a cloak. WIT+2, INT+1, MEN-2 -->
 		<icon>icon.armor_t99_u_i00</icon>
 		<operateType>P</operateType>
@@ -435,51 +1019,110 @@
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="mAtk">1.1</mul> <!-- M. Power +10% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- M. Spd. +15% -->
-				<mul stat="regMp">1.05</mul> <!-- MP Recovery Bonus +5% -->
-				<add stat="fireRes">5</add> <!-- Resistance to fire attributes +5 -->
-				<add stat="waterRes">5</add> <!-- Resistance to water attributes +5 -->
-				<add stat="windRes">5</add> <!-- Resistance to wind attributes +5 -->
-				<add stat="earthRes">5</add> <!-- Resistance to earth attributes +5 -->
-				<add stat="runSpd">7</add> <!-- Increases Speed by 7 -->
-				<add stat="maxMp">92</add> <!-- Increases Max MP by 97 -->
-				<mul stat="magicalMpConsumeRate">0.97</mul> <!-- Decreases MP consumption for magic skills by 3% -->
-				<mul stat="pvpMagicalDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysSkillsDef">1.05</mul> <!-- During PvP, damage received decreased -->
-				<mul stat="pvpPhysDef">1.05</mul> <!-- During PvP, damage received decreased -->
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>10</amount> <!-- M. Power +10% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- M. Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount> <!-- MP Recovery Bonus +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount> <!-- Resistance to fire attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount> <!-- Resistance to water attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount> <!-- Resistance to wind attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount> <!-- Resistance to earth attributes +5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Increases Speed by 7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>92</amount> <!-- Increases Max MP by 97 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-3</amount> <!-- Decreases MP consumption for magic skills by 3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount> <!-- During PvP, damage received decreased -->
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8415" levels="5" name="Ring Ability - Drop Rate Up">
+	<skill id="8415" toLevel="5" name="Ring Ability - Drop Rate Up">
 		<!-- Increases item drop rate. -->
-		<table name="#bonusDropRate">10 20 30 40 50</table>
 		<icon>icon.skill3080</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="bonusDropRate">#bonusDropRate</add>
+			<effect name="StatModify" fromLevel="1" toLevel="5">
+				<stat>bonusDropRate</stat>
+				<amount>
+					<value level="1">10</value>
+					<value level="2">20</value>
+					<value level="3">30</value>
+					<value level="4">40</value>
+					<value level="5">50</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8416" levels="5" name="Earring Ability - Drop Rate Up">
+	<skill id="8416" toLevel="5" name="Earring Ability - Drop Rate Up">
 		<!-- Increases item drop rate. -->
 		<icon>icon.skill3080</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8417" levels="5" name="Necklace Ability - Drop Rate Up">
+	<skill id="8417" toLevel="5" name="Necklace Ability - Drop Rate Up">
 		<!-- Increases item drop rate. -->
 		<icon>icon.skill3080</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8418" levels="1" name="Moirai Helmet">
+	<skill id="8418" toLevel="1" name="Moirai Helmet">
 		<!-- Increases P.Atk. by 1.25%, Atk. Spd. by 1%, Resistance to shock by 5% and Resistance to fire by 3. -->
 		<icon>icon.armor_helmet_i00</icon>
 		<operateType>P</operateType>
@@ -488,13 +1131,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="pAtk">1.0125</mul>
-				<mul stat="pAtkSpd">1.01</mul>
-				<add stat="fireRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>1.25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8419" levels="1" name="Moirai Cuirass">
+	<skill id="8419" toLevel="1" name="Moirai Cuirass">
 		<!-- Increases P.Atk. by 4.26%, Atk. Spd. by 4%, Resistance to shock by 5% and Resistance to Fire/Water/Wind/Earth attack by 1. -->
 		<icon>icon.armor_t100_u_i00</icon>
 		<operateType>P</operateType>
@@ -503,16 +1158,40 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="pAtk">1.0426</mul>
-				<mul stat="pAtkSpd">1.04</mul>
-				<add stat="waterRes">1</add>
-				<add stat="fireRes">1</add>
-				<add stat="windRes">1</add>
-				<add stat="earthRes">1</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4.26</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8420" levels="1" name="Moirai Gaiter">
+	<skill id="8420" toLevel="1" name="Moirai Gaiter">
 		<!-- Increases P.Atk. by 2.08%, Atk. Spd. by 1.67%, Resistance to shock by 5% and Resistance to Water by 3. -->
 		<icon>icon.armor_t100_l_i00</icon>
 		<operateType>P</operateType>
@@ -521,13 +1200,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="pAtk">1.0208</mul>
-				<mul stat="pAtkSpd">1.0167</mul>
-				<add stat="waterRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>2.08</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>1.67</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8421" levels="1" name="Moirai Gauntlet">
+	<skill id="8421" toLevel="1" name="Moirai Gauntlet">
 		<!-- Increases P.Atk. by 0.83%, Atk. Spd. by 0.67%, Resistance to shock by 5% and Resistance to wind by 3. -->
 		<icon>icon.armor_t100_g_i00</icon>
 		<operateType>P</operateType>
@@ -536,13 +1227,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="pAtk">1.0083</mul>
-				<mul stat="pAtkSpd">1.0067</mul>
-				<add stat="windRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.83</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.67</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8422" levels="1" name="Moirai Boots">
+	<skill id="8422" toLevel="1" name="Moirai Boots">
 		<!-- Increases P.Atk. by 0.83%, Atk. Spd. by 0.67%, Resistance to shock by 5% and Resistance to Earth by 3. -->
 		<icon>icon.armor_t100_b_i00</icon>
 		<operateType>P</operateType>
@@ -551,25 +1254,39 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="pAtk">1.0083</mul>
-				<mul stat="pAtkSpd">1.0067</mul>
-				<add stat="earthRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.83</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.67</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8423" levels="1" name="Moirai Shield">
+	<skill id="8423" toLevel="1" name="Moirai Shield">
 		<!-- Increases M. Def by 2%. -->
 		<icon>icon.weapon_tysandy_shield_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>82</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicSuccRes">1.02</mul> <!-- resistance to damage magic by 2% -->
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- resistance to damage magic by 2% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8424" levels="1" name="Moirai Leather Helmet">
+	<skill id="8424" toLevel="1" name="Moirai Leather Helmet">
 		<!-- Increases P. Atk. by 1.25%, MP Recovery Bonus by 1%, Resistance to Hold by 5%, and Resistance to Fire by 3. -->
 		<icon>icon.armor_leather_helmet_i00</icon>
 		<operateType>P</operateType>
@@ -578,13 +1295,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<HOLD>5</HOLD>
-				<mul stat="pAtk">1.0125</mul>
-				<mul stat="regMp">1.01</mul>
-				<add stat="fireRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>1.25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8425" levels="1" name="Moirai Leather Hauberk">
+	<skill id="8425" toLevel="1" name="Moirai Leather Hauberk">
 		<!-- Increases P. Atk. by 4.26%, MP recovery bonus by 4%, Resistance to Hold by 5%, and Resistance to Water by 3. -->
 		<icon>icon.armor_t101_u_i00</icon>
 		<operateType>P</operateType>
@@ -593,13 +1322,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<HOLD>5</HOLD>
-				<mul stat="pAtk">1.0426</mul>
-				<mul stat="regMp">1.04</mul>
-				<add stat="waterRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4.26</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8426" levels="1" name="Moirai Leather Legging">
+	<skill id="8426" toLevel="1" name="Moirai Leather Legging">
 		<!-- Increases P. Atk. by 2.08%, MP recovery bonus by 1.67%, Resistance to Hold by 5%, and Resistance to Water by 3. -->
 		<icon>icon.armor_t101_l_i00</icon>
 		<operateType>P</operateType>
@@ -608,13 +1349,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<HOLD>5</HOLD>
-				<mul stat="pAtk">1.0208</mul>
-				<mul stat="regMp">1.0167</mul>
-				<add stat="waterRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>2.08</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>1.67</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8427" levels="1" name="Moirai Leather Gloves">
+	<skill id="8427" toLevel="1" name="Moirai Leather Gloves">
 		<!-- Increases P. Atk. by 0.83%, MP Recovery Bonus by 0.67%, Resistance to Hold by 5%, and Resistance to Earth by 3. -->
 		<icon>icon.armor_t101_g_i00</icon>
 		<operateType>P</operateType>
@@ -623,13 +1376,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<HOLD>5</HOLD>
-				<mul stat="pAtk">1.0083</mul>
-				<mul stat="regMp">1.0067</mul>
-				<add stat="windRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.83</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.67</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8428" levels="1" name="Moirai Leather Boots">
+	<skill id="8428" toLevel="1" name="Moirai Leather Boots">
 		<!-- Increases P. Atk. by 0.83%, MP Recovery Bonus by 0.67%, Resistance to Hold by 5%, and Resistance to Earth by 3. -->
 		<icon>icon.armor_t101_b_i00</icon>
 		<operateType>P</operateType>
@@ -638,13 +1403,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<HOLD>5</HOLD>
-				<mul stat="pAtk">1.0083</mul>
-				<mul stat="regMp">1.0067</mul>
-				<add stat="earthRes">3</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.83</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.67</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8429" levels="1" name="Moirai Circlet">
+	<skill id="8429" toLevel="1" name="Moirai Circlet">
 		<!-- Increases M. Atk. by 0.62%, Resistance to Paralysis by 5% and Resistance to Fire by 5. -->
 		<icon>icon.armor_circlet_i00</icon>
 		<operateType>P</operateType>
@@ -653,12 +1430,20 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<PARALYZE>5</PARALYZE>
-				<mul stat="mAtk">1.0062</mul>
-				<add stat="fireRes">5</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8430" levels="1" name="Moirai Jacket">
+	<skill id="8430" toLevel="1" name="Moirai Jacket">
 		<!-- Increases M. Atk. by 8.11%, Casting Spd. by 15%, Resistance to Paralysis by 5% and Resistance to Fire/Water/Wind/Earth by 1. -->
 		<icon>icon.armor_t102_u_i00</icon>
 		<operateType>P</operateType>
@@ -667,16 +1452,40 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<PARALYZE>5</PARALYZE>
-				<mul stat="mAtk">1.0811</mul> <!-- M. Atk. +8.11% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Cast. Spd. +15% -->
-				<add stat="waterRes">1</add>
-				<add stat="fireRes">1</add>
-				<add stat="windRes">1</add>
-				<add stat="earthRes">1</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.11</amount> <!-- M. Atk. +8.11% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Cast. Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8431" levels="1" name="Moirai Hose">
+	<skill id="8431" toLevel="1" name="Moirai Hose">
 		<!-- Increases M. Atk. by 1.03%, Resistance to Paralysis by 5% and Resistance to Water by 5. -->
 		<icon>icon.armor_t102_l_i00</icon>
 		<operateType>P</operateType>
@@ -685,12 +1494,20 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<PARALYZE>5</PARALYZE>
-				<mul stat="mAtk">1.0103</mul>
-				<add stat="waterRes">5</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>1.03</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8432" levels="1" name="Moirai Gloves">
+	<skill id="8432" toLevel="1" name="Moirai Gloves">
 		<!-- Increases M. Atk. by 0.41%, Resistance to Paralysis by 5% and Resistance to Wind by 5. -->
 		<icon>icon.armor_t102_g_i00</icon>
 		<operateType>P</operateType>
@@ -699,12 +1516,20 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<PARALYZE>5</PARALYZE>
-				<mul stat="mAtk">1.0041</mul>
-				<add stat="windRes">5</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8433" levels="1" name="Moirai Shoes">
+	<skill id="8433" toLevel="1" name="Moirai Shoes">
 		<!-- Increases M. Atk. by 0.41%, Resistance to Paralysis by 5% and Resistance to Earth by 5. -->
 		<icon>icon.armor_t102_b_i00</icon>
 		<operateType>P</operateType>
@@ -713,24 +1538,34 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<PARALYZE>5</PARALYZE>
-				<mul stat="mAtk">1.0041</mul>
-				<add stat="earthRes">5</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8434" levels="1" name="Moirai Sigil">
+	<skill id="8434" toLevel="1" name="Moirai Sigil">
 		<!-- Increases M. Def by 2%. -->
 		<icon>icon.weapon_tysandy_sigil_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>82</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicSuccRes">1.02</mul> <!-- resistance to damage magic by 2% -->
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- resistance to damage magic by 2% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8435" levels="1" name="Vesper Helmet">
+	<skill id="8435" toLevel="1" name="Vesper Helmet">
 		<!-- Increases P. Atk./P. Def. by 0.62%, Max HP by 133 and Resistance to Sleep/Hold attaks by 10.5%. -->
 		<icon>icon.armor_helmet_i00</icon>
 		<operateType>P</operateType>
@@ -740,13 +1575,25 @@
 			<effect name="DefenceTrait">
 				<SLEEP>10.5</SLEEP>
 				<HOLD>10.5</HOLD>
-				<mul stat="pAtk">1.0062</mul>
-				<mul stat="pDef">1.0062</mul>
-				<add stat="maxHp">133</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>0.62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>133</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8436" levels="1" name="Vesper Cuirass">
+	<skill id="8436" toLevel="1" name="Vesper Cuirass">
 		<!-- Increases P. Atk./P. Def. by 5.57%, Max HP by 531 and Resistance to Sleep/Hold attaks by 28%. -->
 		<icon>icon.armor_t94_u_i00</icon>
 		<operateType>P</operateType>
@@ -756,13 +1603,25 @@
 			<effect name="DefenceTrait">
 				<SLEEP>28</SLEEP>
 				<HOLD>28</HOLD>
-				<mul stat="pAtk">1.0557</mul>
-				<mul stat="pDef">1.0557</mul>
-				<add stat="maxHp">531</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.57</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>531</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8437" levels="1" name="Vesper Gaiter">
+	<skill id="8437" toLevel="1" name="Vesper Gaiter">
 		<!-- Increases P. Atk./P. Def. by 1.03%, Max HP by 55 and Resistance to Sleep/Hold attaks by 18%. -->
 		<icon>icon.armor_t94_l_i00</icon>
 		<operateType>P</operateType>
@@ -772,13 +1631,25 @@
 			<effect name="DefenceTrait">
 				<SLEEP>18</SLEEP>
 				<HOLD>18</HOLD>
-				<mul stat="pAtk">1.0103</mul>
-				<mul stat="pDef">1.0103</mul>
-				<add stat="maxHp">55</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>1.03</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>1.03</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>55</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8438" levels="1" name="Vesper Gauntlet">
+	<skill id="8438" toLevel="1" name="Vesper Gauntlet">
 		<!-- Increases P. Atk./P. Def. by 0.41%, Max HP by 22 and Resistance to Sleep/Hold attaks by 7%. -->
 		<icon>icon.armor_t94_g_i00</icon>
 		<operateType>P</operateType>
@@ -788,13 +1659,25 @@
 			<effect name="DefenceTrait">
 				<SLEEP>7</SLEEP>
 				<HOLD>7</HOLD>
-				<mul stat="pAtk">1.0041</mul>
-				<mul stat="pDef">1.0041</mul>
-				<add stat="maxHp">22</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>22</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8439" levels="1" name="Vesper Boots">
+	<skill id="8439" toLevel="1" name="Vesper Boots">
 		<!-- Increases P. Atk./P. Def. by 0.41%, Max HP by 22 and Resistance to Sleep/Hold attaks by 7%. -->
 		<icon>icon.armor_t94_b_i00</icon>
 		<operateType>P</operateType>
@@ -804,100 +1687,184 @@
 			<effect name="DefenceTrait">
 				<SLEEP>7</SLEEP>
 				<HOLD>7</HOLD>
-				<mul stat="pAtk">1.0041</mul>
-				<mul stat="pDef">1.0041</mul>
-				<add stat="maxHp">22</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>22</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8440" levels="1" name="Vesper Verteidiger">
+	<skill id="8440" toLevel="1" name="Vesper Verteidiger">
 		<!-- Increases M. Def by 2%. -->
 		<icon>icon.weapon_vesper_verteidiger_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicSuccRes">1.02</mul> <!-- resistance to damage magic by 2% -->
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- resistance to damage magic by 2% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8441" levels="1" name="Vesper Leather Helmet">
+	<skill id="8441" toLevel="1" name="Vesper Leather Helmet">
 		<!-- Increases P. Atk. by 0.41%, Atk. Spd./MP Recovery Bonus by 0.41% and Max MP by 87. -->
 		<icon>icon.armor_leather_helmet_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0041</mul>
-				<mul stat="pAtkSpd">1.0041</mul>
-				<mul stat="regMp">1.0041</mul>
-				<add stat="maxMp">87</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>87</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8442" levels="1" name="Vesper Leather Hauberk">
+	<skill id="8442" toLevel="1" name="Vesper Leather Hauberk">
 		<!-- Increases P. Atk. by 5.57%, Atk. Spd./MP Recovery Bonus by 5% and Max MP by 347. -->
 		<icon>icon.armor_t95_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0557</mul>
-				<mul stat="pAtkSpd">1.05</mul>
-				<mul stat="regMp">1.05</mul>
-				<add stat="maxMp">347</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>347</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8443" levels="1" name="Vesper Leather Legging">
+	<skill id="8443" toLevel="1" name="Vesper Leather Legging">
 		<!-- Increases P. Atk. by 0.68%, Atk. Spd./MP Recovery Bonus by 0.68% and Max MP by 145. -->
 		<icon>icon.armor_t95_l_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0068</mul>
-				<mul stat="pAtkSpd">1.0068</mul>
-				<mul stat="regMp">1.0068</mul>
-				<add stat="maxMp">145</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>145</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8444" levels="1" name="Vesper Leather Gloves">
+	<skill id="8444" toLevel="1" name="Vesper Leather Gloves">
 		<!-- Increases P. Atk. by 0.27%, Atk. Spd./MP Recovery Bonus by 0.27% and Max MP by 58. -->
 		<icon>icon.armor_t95_g_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0027</mul>
-				<mul stat="pAtkSpd">1.0027</mul>
-				<mul stat="regMp">1.0027</mul>
-				<add stat="maxMp">58</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>58</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8445" levels="1" name="Vesper Leather Boots">
+	<skill id="8445" toLevel="1" name="Vesper Leather Boots">
 		<!-- Increases P. Atk. by 0.27%, Atk. Spd./MP Recovery Bonus by 0.27% and Max MP by 58. -->
 		<icon>icon.armor_t95_b_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0027</mul>
-				<mul stat="pAtkSpd">1.0027</mul>
-				<mul stat="regMp">1.0027</mul>
-				<add stat="maxMp">58</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>58</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8446" levels="1" name="Vesper Circlet">
+	<skill id="8446" toLevel="1" name="Vesper Circlet">
 		<!-- Increases M. Atk. by 0.41%, MP recovery rate by 0.41%, Resistance to Stun by 7.5% and decreases magic cancel rate by 4.5. -->
 		<icon>icon.armor_circlet_i00</icon>
 		<operateType>P</operateType>
@@ -906,13 +1873,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>7.5</SHOCK>
-				<mul stat="mAtk">1.0041</mul>
-				<mul stat="regMp">1.0041</mul>
-				<sub stat="cancel">4.5</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-4.5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8447" levels="1" name="Vesper Jacket">
+	<skill id="8447" toLevel="1" name="Vesper Jacket">
 		<!-- Increases M. Atk. by 8.47%, Casting Spd. By 15%, MP recovery rate by 5%, Resistance to Stun by 20% and decreases magic cancel rate by 12. -->
 		<icon>icon.armor_t96_u_i00</icon>
 		<operateType>P</operateType>
@@ -921,14 +1900,30 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>20</SHOCK>
-				<mul stat="mAtk">1.0847</mul>
-				<mul stat="mAtkSpd">1.15</mul>
-				<mul stat="regMp">1.05</mul>
-				<sub stat="cancel">12</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.47</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-12</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8448" levels="1" name="Vesper Hose">
+	<skill id="8448" toLevel="1" name="Vesper Hose">
 		<!-- Increases M. Atk. by 0.68%, MP recovery bonus by 0.68%, Resistance to Stun by 5% and decreases magic cancel rate by 7.5. -->
 		<icon>icon.armor_t96_l_i00</icon>
 		<operateType>P</operateType>
@@ -937,13 +1932,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>12.5</SHOCK>
-				<mul stat="mAtk">1.0068</mul>
-				<mul stat="regMp">1.0068</mul>
-				<sub stat="cancel">7.5</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-7.5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8449" levels="1" name="Vesper Gloves">
+	<skill id="8449" toLevel="1" name="Vesper Gloves">
 		<!-- Increases M. Atk. by 0.27%, MP recovery rate by 0.27%, Resistance to Stun by 5% and decreases magic cancel rate by 3. -->
 		<icon>icon.armor_t96_g_i00</icon>
 		<operateType>P</operateType>
@@ -952,13 +1959,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="mAtk">1.0027</mul>
-				<mul stat="regMp">1.0027</mul>
-				<sub stat="cancel">3</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8450" levels="1" name="Vesper Shoes">
+	<skill id="8450" toLevel="1" name="Vesper Shoes">
 		<!-- Increases M. Atk. by 0.27%, MP recovery rate by 0.27%, Resistance to Stun by 5% and decreases magic cancel rate by 3. -->
 		<icon>icon.armor_t96_b_i00</icon>
 		<operateType>P</operateType>
@@ -967,25 +1986,39 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="mAtk">1.0027</mul>
-				<mul stat="regMp">1.0027</mul>
-				<sub stat="cancel">3</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8451" levels="1" name="Vesper Sigil">
+	<skill id="8451" toLevel="1" name="Vesper Sigil">
 		<!-- Increases M. Def by 2%. -->
 		<icon>icon.verper_sigil_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicSuccRes">1.02</mul> <!-- resistance to damage magic by 2% -->
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount> <!-- resistance to damage magic by 2% -->
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8452" levels="1" name="Moirai Earring">
+	<skill id="8452" toLevel="1" name="Moirai Earring">
 		<!-- Increases Resistance to bleed attacks. -->
 		<icon>icon.accessary_bluelycan_earring_i00</icon>
 		<operateType>P</operateType>
@@ -997,7 +2030,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8453" levels="1" name="Moirai Necklace">
+	<skill id="8453" toLevel="1" name="Moirai Necklace">
 		<!-- Increases Resistance to poison attacks. -->
 		<icon>icon.accessary_bluelycan_necklace_i00</icon>
 		<operateType>P</operateType>
@@ -1009,19 +2042,21 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8454" levels="1" name="Moirai Ring">
+	<skill id="8454" toLevel="1" name="Moirai Ring">
 		<!-- Increases Max MP. -->
 		<icon>icon.accessary_bluelycan_ring_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxMp">16</add>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>16</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8455" levels="1" name="Vesper Earring">
+	<skill id="8455" toLevel="1" name="Vesper Earring">
 		<!-- Increases Resistance to Sleep/Hold attacks. -->
 		<icon>icon.vesper_earring_i00</icon>
 		<operateType>P</operateType>
@@ -1034,19 +2069,21 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8456" levels="1" name="Vesper Necklace">
+	<skill id="8456" toLevel="1" name="Vesper Necklace">
 		<!-- Increases Max MP. -->
 		<icon>icon.vesper_necklace_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxMp">33</add>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8457" levels="1" name="Vesper Ring">
+	<skill id="8457" toLevel="1" name="Vesper Ring">
 		<!-- Increases Resistance to Stun attacks. -->
 		<icon>icon.vesper_ring_i00</icon>
 		<operateType>P</operateType>
@@ -1058,19 +2095,21 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8458" levels="1" name="Bracelet Weight Gauge Add">
+	<skill id="8458" toLevel="1" name="Bracelet Weight Gauge Add">
 		<!-- Increases weight gauge when a bracelet is equipped. -->
 		<icon>icon.skill0150</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="weightLimit">3000</add>
+			<effect name="StatModify">
+				<stat>weightLimit</stat>
+				<amount>3000</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8459" levels="1" name="Necklace of Freya">
+	<skill id="8459" toLevel="1" name="Necklace of Freya">
 		<!-- Increases Max MP by 50, MP recovery rate by 0.23, Resistance to bleed by 20%, Resistance to Paralysis/Shock/Sleep by 15%, Mental Resistance by 10% and Resistance to Water attack by 10. Decreases Magic reuse time by 5%. Reflects 4% of the target's standard short-range damage back to the enemy. -->
 		<icon>icon.accessary_queen_of_ice_necklace_i00</icon>
 		<operateType>P</operateType>
@@ -1083,15 +2122,35 @@
 				<SHOCK>15</SHOCK>
 				<SLEEP>15</SLEEP>
 				<DERANGEMENT>10</DERANGEMENT>
-				<add stat="maxMp">50</add>
-				<add stat="regMp">0.23</add>
-				<add stat="waterRes">10</add>
-				<mul stat="mReuse">0.95</mul>
-				<add stat="reflectDam">4</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>50</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.23</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mReuse</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8460" levels="1" name="Blessed Necklace of Freya">
+	<skill id="8460" toLevel="1" name="Blessed Necklace of Freya">
 		<!-- Increases Max MP by 50, MP recovery rate by 0.46, Resistance to bleed by 25%, Resistance to Paralysis/Shock/Sleep by 20%, Mental Resistance by 10%, Resistance to Water attack by 15 and Healing Power by 15. Decreases Magic reuse time by 5%, magic MP consumption by 5% and reflects 4% of the target's standard short-range damage back to the enemy. MEN +2, CON +1, STR -1 -->
 		<icon>icon.accessary_queen_of_ice_necklace_i00</icon>
 		<operateType>P</operateType>
@@ -1104,73 +2163,139 @@
 				<SHOCK>20</SHOCK>
 				<SLEEP>20</SLEEP>
 				<DERANGEMENT>10</DERANGEMENT>
-				<add stat="maxMp">50</add>
-				<add stat="regMp">0.46</add>
-				<add stat="waterRes">15</add>
-				<mul stat="mReuse">0.95</mul>
-				<add stat="reflectDam">4</add>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
-				<add stat="healEffect">15</add>
-				<add stat="MEN">2</add>
-				<add stat="CON">1</add>
-				<sub stat="STR">1</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>50</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.46</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mReuse</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>MEN</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>CON</stat>
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>STR</stat>
+				<amount>-1</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8461" levels="1" name="Enchant Heavy Armor (S Grade)">
+	<skill id="8461" toLevel="1" name="Enchant Heavy Armor (S Grade)">
 		<!-- P. Def and MP Recovery Bonus increase when a set item is enchanted. -->
 		<icon>icon.skill0231</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="pDef">
-					<value>70</value>
-					<using kind="HEAVY" />
-				</add>
-				<add stat="regMp">
-					<value>32</value>
-				</add>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">70</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>HEAVY</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">32</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8462" levels="1" name="Enchant Light Armor (S Grade)">
+	<skill id="8462" toLevel="1" name="Enchant Light Armor (S Grade)">
 		<!-- Increases M. Def. and Evasion by enchanting set items. -->
 		<icon>icon.skill0233</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">
-					<value>2</value>
-					<using kind="LIGHT" />
-				</add>
-				<add stat="mDef">
-					<value>39</value>
-					<using kind="LIGHT" />
-				</add>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>rEvas</stat>
+				<amount>
+					<value level="1">2</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>LIGHT</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>mDef</stat>
+				<amount>
+					<value level="1">39</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>LIGHT</item>
+				</armorType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8463" levels="1" name="Enchant Robe (S Grade)">
+	<skill id="8463" toLevel="1" name="Enchant Robe (S Grade)">
 		<!-- Increases P. Def. and weight capacity by enchanting set items. -->
 		<icon>icon.skill0234</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="pDef">
-					<value>45</value>
-					<using kind="MAGIC" />
-				</add>
-				<mul stat="weightLimit">1.3</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">45</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>MAGIC</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightLimit</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8464" levels="1" name="Release the Seal on Agathion - Kid Rudolph">
+	<skill id="8464" toLevel="1" name="Release the Seal on Agathion - Kid Rudolph">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1184,7 +2309,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8465" levels="1" name="Notifier">
+	<skill id="8465" toLevel="1" name="Notifier">
 		<!-- Notifies about the Rudolph Agathion's gift resupply time. -->
 		<icon>icon.skill5239</icon>
 		<operateType>A1</operateType>
@@ -1193,112 +2318,112 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>15000</reuseDelay>
 	</skill>
-	<skill id="8466" levels="2" name="Sword of Vampiric Rage">
+	<skill id="8466" toLevel="2" name="Sword of Vampiric Rage">
 		<!-- When equipped with a sword, it restores some of the user's HP using damage inflicted on your enemy. -->
 		<icon>icon.skill1268</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8467" levels="2" name="Two-handed Sword of Regeneration">
+	<skill id="8467" toLevel="2" name="Two-handed Sword of Regeneration">
 		<!-- Increases HP recovery bonus when equipped with a tow-handed sword. -->
 		<icon>icon.skill1044</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8468" levels="2" name="Magic Sword of Mana Regeneration">
+	<skill id="8468" toLevel="2" name="Magic Sword of Mana Regeneration">
 		<!-- Increases MP Recovery Bonus. -->
 		<icon>icon.skill1047</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8469" levels="2" name="Dagger of Evasion">
+	<skill id="8469" toLevel="2" name="Dagger of Evasion">
 		<!-- Increases Evasion when equipped with a dagger. -->
 		<icon>icon.skill1087</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8470" levels="2" name="Fist Weapon of Haste">
+	<skill id="8470" toLevel="2" name="Fist Weapon of Haste">
 		<!-- Increases Atk. Spd. -->
 		<icon>icon.skill1086</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8471" levels="2" name="Polearm of Focus">
+	<skill id="8471" toLevel="2" name="Polearm of Focus">
 		<!-- Increases critical rate. -->
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8472" levels="2" name="Blunt Weapon of Focus">
+	<skill id="8472" toLevel="2" name="Blunt Weapon of Focus">
 		<!-- Increases critical rate. -->
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8473" levels="2" name="Two-handed Blunt of Death Whisper">
+	<skill id="8473" toLevel="2" name="Two-handed Blunt of Death Whisper">
 		<!-- Increases Critical Damage. -->
 		<icon>icon.skill1242</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8474" levels="2" name="Blunt Weapon of Empower">
+	<skill id="8474" toLevel="2" name="Blunt Weapon of Empower">
 		<!-- Increases M. Atk. -->
 		<icon>icon.skill1059</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8475" levels="2" name="Staff of Arcane Acumen">
+	<skill id="8475" toLevel="2" name="Staff of Arcane Acumen">
 		<!-- Increases Casting Spd. -->
 		<icon>icon.skill1085</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8476" levels="2" name="Bow of Boost HP">
+	<skill id="8476" toLevel="2" name="Bow of Boost HP">
 		<!-- Increases Max HP. -->
 		<icon>icon.skill0211</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8477" levels="2" name="Rapier of Vampiric Rage">
+	<skill id="8477" toLevel="2" name="Rapier of Vampiric Rage">
 		<!-- When equipped with a rapier, restores some of the users HP using damage inflicted on your enemy. -->
 		<icon>icon.skill1268</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8478" levels="2" name="Crossbow of Boost HP">
+	<skill id="8478" toLevel="2" name="Crossbow of Boost HP">
 		<!-- Increases Max HP. -->
 		<icon>icon.skill0211</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8479" levels="2" name="Ancient Sword of Regeneration">
+	<skill id="8479" toLevel="2" name="Ancient Sword of Regeneration">
 		<!-- Increases HP Recovery Bonus when equiped with an ancient sword. -->
 		<icon>icon.skill1044</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8480" levels="2" name="Dual-Blade Weapon of Guidance">
+	<skill id="8480" toLevel="2" name="Dual-Blade Weapon of Guidance">
 		<!-- Increases Accuracy when equipped with a dual-blade weapon. -->
 		<icon>icon.skill1240</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="8481" levels="1" name="Vesper Noble Helmet">
+	<skill id="8481" toLevel="1" name="Vesper Noble Helmet">
 		<!-- Increases P. Atk./P. Def. by 0.62%, Max HP by 133 and Resistance to Sleep/Hold attaks by 10.5%. -->
 		<icon>icon.armor_helmet_i00</icon>
 		<operateType>P</operateType>
@@ -1308,13 +2433,25 @@
 			<effect name="DefenceTrait">
 				<SLEEP>10.5</SLEEP>
 				<HOLD>10.5</HOLD>
-				<mul stat="pAtk">1.0062</mul>
-				<mul stat="pDef">1.0062</mul>
-				<add stat="maxHp">133</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>0.62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>133</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8482" levels="1" name="Vesper Noble Gaiter">
+	<skill id="8482" toLevel="1" name="Vesper Noble Gaiter">
 		<!-- Increases P. Atk./P. Def. by 1.03%, Max HP by 55 and Resistance to Sleep/Hold attaks by 185%. -->
 		<icon>icon.armor_t94_l_i01</icon>
 		<operateType>P</operateType>
@@ -1324,13 +2461,25 @@
 			<effect name="DefenceTrait">
 				<SLEEP>18</SLEEP>
 				<HOLD>18</HOLD>
-				<mul stat="pAtk">1.0103</mul>
-				<mul stat="pDef">1.0103</mul>
-				<add stat="maxHp">55</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>1.03</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>1.03</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>55</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8483" levels="1" name="Vesper Noble Gauntlet">
+	<skill id="8483" toLevel="1" name="Vesper Noble Gauntlet">
 		<!-- Increases P. Atk./P. Def. by 0.41%, Max HP by 22 and Resistance to Sleep/Hold attaks by 7%. -->
 		<icon>icon.armor_t94_g_i01</icon>
 		<operateType>P</operateType>
@@ -1340,13 +2489,25 @@
 			<effect name="DefenceTrait">
 				<SLEEP>7</SLEEP>
 				<HOLD>7</HOLD>
-				<mul stat="pAtk">1.0041</mul>
-				<mul stat="pDef">1.0041</mul>
-				<add stat="maxHp">22</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>22</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8484" levels="1" name="Vesper Noble Boots">
+	<skill id="8484" toLevel="1" name="Vesper Noble Boots">
 		<!-- Increases P. Atk./P. Def. by 0.41%, Max HP by 22 and Resistance to Sleep/Hold attaks by 7%. -->
 		<icon>icon.armor_t94_b_i01</icon>
 		<operateType>P</operateType>
@@ -1356,73 +2517,141 @@
 			<effect name="DefenceTrait">
 				<SLEEP>7</SLEEP>
 				<HOLD>7</HOLD>
-				<mul stat="pAtk">1.0041</mul>
-				<mul stat="pDef">1.0041</mul>
-				<add stat="maxHp">22</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>22</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8485" levels="1" name="Vesper Noble Leather Helmet">
+	<skill id="8485" toLevel="1" name="Vesper Noble Leather Helmet">
 		<!-- Increases P.Atk. By 0.41%, Atk. Spd./MP Recovery Bonus by 0.41% and Max MP by 87. -->
 		<icon>icon.armor_leather_helmet_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0041</mul>
-				<mul stat="pAtkSpd">1.0041</mul>
-				<mul stat="regMp">1.0041</mul>
-				<add stat="maxMp">87</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>87</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8486" levels="1" name="Vesper Noble Leather Legging">
+	<skill id="8486" toLevel="1" name="Vesper Noble Leather Legging">
 		<!-- Increases P.Atk. By 0.68%, Atk. Spd./MP Recovery Bonus by 0.68% and Max MP by 145. -->
 		<icon>icon.armor_t95_l_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0068</mul>
-				<mul stat="pAtkSpd">1.0068</mul>
-				<mul stat="regMp">1.0068</mul>
-				<add stat="maxMp">145</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>145</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8487" levels="1" name="Vesper Noble Leather Gloves">
+	<skill id="8487" toLevel="1" name="Vesper Noble Leather Gloves">
 		<!-- Increases P.Atk. By 0.27%, Atk. Spd./MP Recovery Bonus by 0.27% and Max MP by 58. -->
 		<icon>icon.armor_t95_g_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0027</mul>
-				<mul stat="pAtkSpd">1.0027</mul>
-				<mul stat="regMp">1.0027</mul>
-				<add stat="maxMp">58</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>58</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8488" levels="1" name="Vesper Noble Leather Boots">
+	<skill id="8488" toLevel="1" name="Vesper Noble Leather Boots">
 		<!-- Increases P.Atk. By 0.27%, Atk. Spd./MP Recovery Bonus by 0.27% and Max MP by 58. -->
 		<icon>icon.armor_t95_b_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0027</mul>
-				<mul stat="pAtkSpd">1.0027</mul>
-				<mul stat="regMp">1.0027</mul>
-				<add stat="maxMp">58</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>58</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8489" levels="1" name="Vesper Noble Circlet">
+	<skill id="8489" toLevel="1" name="Vesper Noble Circlet">
 		<!-- Increases M. Atk. by 0.41%, MP recovery rate by 0.41%, Resistance to Stun by 7.5% and decreases magic cancel rate by 4.5. -->
 		<icon>icon.armor_circlet_i00</icon>
 		<operateType>P</operateType>
@@ -1431,13 +2660,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>7.5</SHOCK>
-				<mul stat="mAtk">1.0041</mul>
-				<mul stat="regMp">1.0041</mul>
-				<sub stat="cancel">4.5</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.41</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-4.5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8490" levels="1" name="Vesper Noble Hose">
+	<skill id="8490" toLevel="1" name="Vesper Noble Hose">
 		<!-- Increases M. Atk. by 0.68%, MP recovery bonus by 0.68%, Resistance to Stun by 12.5% and decreases magic cancel rate by 7.5. -->
 		<icon>icon.armor_t96_l_i01</icon>
 		<operateType>P</operateType>
@@ -1446,13 +2687,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>12.5</SHOCK>
-				<mul stat="mAtk">1.0068</mul>
-				<mul stat="regMp">1.0068</mul>
-				<sub stat="cancel">7.5</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.68</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-7.5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8491" levels="1" name="Vesper Noble Gloves">
+	<skill id="8491" toLevel="1" name="Vesper Noble Gloves">
 		<!-- Increases M. Atk. by 0.27%, MP recovery rate by 0.27%, Resistance to Stun by 5% and decreases magic cancel rate by 3. -->
 		<icon>icon.armor_t96_g_i01</icon>
 		<operateType>P</operateType>
@@ -1461,13 +2714,25 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="mAtk">1.0027</mul>
-				<mul stat="regMp">1.0027</mul>
-				<sub stat="cancel">3</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8492" levels="1" name="Vesper Noble Shoes">
+	<skill id="8492" toLevel="1" name="Vesper Noble Shoes">
 		<!-- Increases M. Atk. by 0.27%, MP recovery rate by 0.27%, Resistance to Stun by 5% and decreases magic cancel rate by 3. -->
 		<icon>icon.armor_t96_b_i01</icon>
 		<operateType>P</operateType>
@@ -1476,88 +2741,112 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>5</SHOCK>
-				<mul stat="mAtk">1.0027</mul>
-				<mul stat="regMp">1.0027</mul>
-				<sub stat="cancel">3</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.27</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-3</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8493" levels="1" name="Moirai Shield">
+	<skill id="8493" toLevel="1" name="Moirai Shield">
 		<!-- Shield Defense is additionally increased. -->
 		<icon>icon.weapon_tysandy_shield_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>82</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.05</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8494" levels="1" name="Vesper Verteidiger">
+	<skill id="8494" toLevel="1" name="Vesper Verteidiger">
 		<!-- Shield Defense is additionally increased. -->
 		<icon>icon.weapon_vesper_verteidiger_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>84</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.05</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8495" levels="1" name="Vorpal Shield">
+	<skill id="8495" toLevel="1" name="Vorpal Shield">
 		<!-- Shield Defense is additionally increased. -->
 		<icon>icon.Evilgate_Shield_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.05</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8496" levels="1" name="Elegia Shield">
+	<skill id="8496" toLevel="1" name="Elegia Shield">
 		<!-- Shield Defense is additionally increased. -->
 		<icon>icon.heavengate_shield_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>86</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.05</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8497" levels="1" name="Ice Hair Circlet">
+	<skill id="8497" toLevel="1" name="Ice Hair Circlet">
 		<!-- Increases Resistance to water attacks by 30. -->
 		<icon>icon.accessory_ice_circlet_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8498" levels="1" name="Pink Talisman - STR">
+	<skill id="8498" toLevel="1" name="Pink Talisman - STR">
 		<!-- Increases STR when equipped with Talisman. -->
 		<icon>icon.etc_talisman_event_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>55</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="STR">2</add>
+			<effect name="StatModify">
+				<stat>STR</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8499" levels="1" name="Pink Talisman - DEX">
+	<skill id="8499" toLevel="1" name="Pink Talisman - DEX">
 		<!-- Increases DEX when equipped with Talisman. -->
 		<icon>icon.etc_talisman_event_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>55</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="DEX">2</add>
+			<effect name="StatModify">
+				<stat>DEX</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

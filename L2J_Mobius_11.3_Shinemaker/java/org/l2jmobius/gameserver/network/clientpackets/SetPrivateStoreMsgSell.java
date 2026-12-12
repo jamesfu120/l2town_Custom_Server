@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgSell;
 
 /**
- * @version $Revision: 1.2.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to sell an item from a private store.<br>
+ * This packet processes the sale and updates the {@code Player} inventory accordingly.
  */
 public class SetPrivateStoreMsgSell extends ClientPacket
 {

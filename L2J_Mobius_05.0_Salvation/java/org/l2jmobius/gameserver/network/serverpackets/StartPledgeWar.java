@@ -24,11 +24,21 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to initiate a pledge war.<br>
+ * It notifies the player that a new war instance is starting.
+ */
 public class StartPledgeWar extends ServerPacket
 {
 	private final String _pledgeName;
 	private final String _playerName;
 	
+	/**
+	 * This method initializes a new {@code StartPledgeWar} packet.<br>
+	 * It sets the name of the pledge and the character involved in the war.
+	 * @param pledge The name of the pledge.
+	 * @param charName The name of the character.
+	 */
 	public StartPledgeWar(String pledge, String charName)
 	{
 		_pledgeName = pledge;

@@ -44,6 +44,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * This class handles the logic for linking NPC bypasses to specific scripts.<br>
+ * It ensures that when a player interacts with an {@code Npc}, the correct script or quest is triggered.
+ */
 public class ScriptLink implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -51,6 +55,14 @@ public class ScriptLink implements IBypassHandler
 		"Script"
 	};
 	
+	/**
+	 * Handles the execution of a specific command sent by a {@code Player}.<br>
+	 * This method parses the {@code command} string to trigger quest windows or script events.
+	 * @param command The raw command string received from the player.
+	 * @param player The {@code Player} instance who initiated the command.
+	 * @param target The {@code Creature} being interacted with during the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -86,13 +98,13 @@ public class ScriptLink implements IBypassHandler
 	}
 	
 	/**
-	 * Open a choose quest window on client with all quests available of the Npc.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <li>Send a Server->Client NpcHtmlMessage containing the text of the Npc to the Player</li><br>
-	 * @param player The Player that talk with the Npc
-	 * @param npc The table containing quests of the Npc
-	 * @param quests
+	 * Displays a window or message to the player showing available quests from an {@code Npc}.<br>
+	 * It checks the quest status for each item in the provided collection.<br>
+	 * If only one quest can be started, it opens that specific quest window.<br>
+	 * Otherwise, it sends an HTML message listing all relevant quest statuses.
+	 * @param player The {@code Player} who will view the quest information.
+	 * @param npc The {@code Npc} providing the quests.
+	 * @param quests A collection of {@code Quest} objects to be checked and displayed.
 	 */
 	private void showQuestChooseWindow(Player player, Npc npc, Collection<Quest> quests)
 	{
@@ -127,7 +139,8 @@ public class ScriptLink implements IBypassHandler
 		String startQuest = null;
 		for (Quest quest : questList)
 		{
-			final QuestState qs = player.getQuestState(quest.getName());
+			final String questName = quest.getName();
+			final QuestState qs = player.getQuestState(questName);
 			if ((qs == null) || qs.isCreated() || (qs.isCompleted() && qs.isNowAvailable()))
 			{
 				final String startConditionHtml = quest.getStartConditionHtml(player, npc);
@@ -138,10 +151,10 @@ public class ScriptLink implements IBypassHandler
 				else if (startingQuests.contains(quest) && quest.canStartQuest(player))
 				{
 					startCount++;
-					startQuest = quest.getName();
+					startQuest = questName;
 					
 					sbCanStart.append("<font color=\"bbaa88\">");
-					sbCanStart.append("<button icon=\"quest\" align=\"left\" action=\"bypass npc_" + npc.getObjectId() + "_Script " + quest.getName() + "\">");
+					sbCanStart.append("<button icon=\"quest\" align=\"left\" action=\"bypass npc_" + npc.getObjectId() + "_Script " + questName + "\">");
 					String localisation = quest.isCustomQuest() ? quest.getPath() : "<fstring>" + quest.getNpcStringId() + "01</fstring>";
 					if (MultilingualSupportConfig.MULTILANG_ENABLE)
 					{
@@ -162,7 +175,7 @@ public class ScriptLink implements IBypassHandler
 				else
 				{
 					sbCantStart.append("<font color=\"a62f31\">");
-					sbCantStart.append("<button icon=\"quest\" align=\"left\" action=\"bypass npc_" + npc.getObjectId() + "_Script " + quest.getName() + "\">");
+					sbCantStart.append("<button icon=\"quest\" align=\"left\" action=\"bypass npc_" + npc.getObjectId() + "_Script " + questName + "\">");
 					String localisation = quest.isCustomQuest() ? quest.getPath() : "<fstring>" + quest.getNpcStringId() + "01</fstring>";
 					if (MultilingualSupportConfig.MULTILANG_ENABLE)
 					{
@@ -188,10 +201,10 @@ public class ScriptLink implements IBypassHandler
 			else if (qs.isStarted())
 			{
 				startCount++;
-				startQuest = quest.getName();
+				startQuest = questName;
 				
 				sbStarted.append("<font color=\"ffdd66\">");
-				sbStarted.append("<button icon=\"quest\" align=\"left\" action=\"bypass npc_" + npc.getObjectId() + "_Script " + quest.getName() + "\">");
+				sbStarted.append("<button icon=\"quest\" align=\"left\" action=\"bypass npc_" + npc.getObjectId() + "_Script " + questName + "\">");
 				String localisation = quest.isCustomQuest() ? quest.getPath() + " (In Progress)" : "<fstring>" + quest.getNpcStringId() + "02</fstring>";
 				if (MultilingualSupportConfig.MULTILANG_ENABLE)
 				{
@@ -212,7 +225,7 @@ public class ScriptLink implements IBypassHandler
 			else if (qs.isCompleted())
 			{
 				sbCompleted.append("<font color=\"787878\">");
-				sbCompleted.append("<button icon=\"quest\" align=\"left\" action=\"bypass npc_" + npc.getObjectId() + "_Script " + quest.getName() + "\">");
+				sbCompleted.append("<button icon=\"quest\" align=\"left\" action=\"bypass npc_" + npc.getObjectId() + "_Script " + questName + "\">");
 				String localisation = quest.isCustomQuest() ? quest.getPath() + " (Done) " : "<fstring>" + quest.getNpcStringId() + "03</fstring>";
 				if (MultilingualSupportConfig.MULTILANG_ENABLE)
 				{
@@ -256,22 +269,18 @@ public class ScriptLink implements IBypassHandler
 		}
 		
 		// Send a Server->Client packet NpcHtmlMessage to the Player in order to display the message of the Npc.
-		content = content.replace("%objectId%", String.valueOf(npc.getObjectId()));
-		player.sendPacket(new NpcHtmlMessage(npc.getObjectId(), content));
+		final int npcObjectId = npc.getObjectId();
+		content = content.replace("%objectId%", String.valueOf(npcObjectId));
+		player.sendPacket(new NpcHtmlMessage(npcObjectId, content));
 	}
 	
 	/**
-	 * Open a quest window on client with the text of the Npc.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <ul>
-	 * <li>Get the text of the quest state in the folder data/scripts/quests/questId/stateId.htm</li>
-	 * <li>Send a Server->Client NpcHtmlMessage containing the text of the Npc to the Player</li>
-	 * <li>Send a Server->Client ActionFailed to the Player in order to avoid that the client wait another packet</li>
-	 * </ul>
-	 * @param player the Player that talk with the {@code npc}
-	 * @param npc the Npc that chats with the {@code player}
-	 * @param questId the Id of the quest to display the message
+	 * Displays a specific quest window to a {@code Player}.<br>
+	 * This method checks for inventory limits and active quest counts before showing the content.<br>
+	 * It handles both valid quest notifications and "no quest found" messages.
+	 * @param player The {@code Player} who will view the quest window.
+	 * @param npc The {@code Npc} that triggered the request.
+	 * @param questId The unique identifier for the quest to be displayed.
 	 */
 	private void showQuestWindow(Player player, Npc npc, String questId)
 	{
@@ -283,15 +292,17 @@ public class ScriptLink implements IBypassHandler
 		final QuestState qs = player.getQuestState(questId);
 		if (q != null)
 		{
-			if (((q.getId() >= 1) && (q.getId() < 20000)) && ((player.getWeightPenalty() >= 3) || !player.isInventoryUnder90(true)))
+			final int qId = q.getId();
+			if (((qId >= 1) && (qId < 20000)) && ((player.getWeightPenalty() >= 3) || !player.isInventoryUnder90(true)))
 			{
 				player.sendPacket(SystemMessageId.UNABLE_TO_PROCESS_THIS_REQUEST_UNTIL_YOUR_INVENTORY_S_WEIGHT_AND_SLOT_COUNT_ARE_LESS_THAN_80_PERCENT_OF_CAPACITY);
 				return;
 			}
 			
-			if ((qs == null) && (q.getId() >= 1) && (q.getId() < 20000) && (player.getAllActiveQuests().size() > 40))
+			if ((qs == null) && (qId >= 1) && (qId < 20000) && (player.getAllActiveQuests().size() > 40))
 			{
-				final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+				final int objectId = npc.getObjectId();
+				final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 				html.setFile(player, "data/html/fullquest.html");
 				player.sendPacket(html);
 				return;
@@ -307,8 +318,9 @@ public class ScriptLink implements IBypassHandler
 		// Send a Server->Client packet NpcHtmlMessage to the Player in order to display the message of the Npc.
 		if (content != null)
 		{
-			content = content.replace("%objectId%", String.valueOf(npc.getObjectId()));
-			player.sendPacket(new NpcHtmlMessage(npc.getObjectId(), content));
+			final int objectId = npc.getObjectId();
+			content = content.replace("%objectId%", String.valueOf(objectId));
+			player.sendPacket(new NpcHtmlMessage(objectId, content));
 		}
 		
 		// Send a Server->Client ActionFailed to the Player in order to avoid that the client wait another packet.
@@ -316,9 +328,11 @@ public class ScriptLink implements IBypassHandler
 	}
 	
 	/**
-	 * Collect awaiting quests/start points and display a QuestChooseWindow (if several available) or QuestWindow.
-	 * @param player the Player that talk with the {@code npc}.
-	 * @param npc the Npc that chats with the {@code player}.
+	 * Displays the quest window for a specific player and NPC.<br>
+	 * This method checks all active listeners on the {@code Npc}.<br>
+	 * It determines which quests to show based on the number of valid results found.
+	 * @param player The {@code Player} who will view the quest window.
+	 * @param npc The {@code Npc} that triggered the quest interaction.
 	 */
 	private void showQuestWindow(Player player, Npc npc)
 	{
@@ -329,18 +343,20 @@ public class ScriptLink implements IBypassHandler
 			if (owner instanceof Quest)
 			{
 				final Quest quest = (Quest) owner;
-				if ((quest.getId() > 0) && (quest.getId() < 20000) && (quest.getId() != 255) && !Quest.getNoQuestMsg(player).equals(quest.onTalk(npc, player, true)))
+				final int questId = quest.getId();
+				if ((questId > 0) && (questId < 20000) && (questId != 255) && !Quest.getNoQuestMsg(player).equals(quest.onTalk(npc, player, true)))
 				{
 					quests.add(quest);
 				}
 			}
 		}
 		
-		if (quests.size() > 1)
+		final int questSize = quests.size();
+		if (questSize > 1)
 		{
 			showQuestChooseWindow(player, npc, quests);
 		}
-		else if (quests.size() == 1)
+		else if (questSize == 1)
 		{
 			showQuestWindow(player, npc, quests.iterator().next().getName());
 		}
@@ -350,6 +366,11 @@ public class ScriptLink implements IBypassHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * These commands are used to trigger specific actions.
+	 * @return an array of {@code String} containing all available commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

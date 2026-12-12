@@ -436,6 +436,7 @@
 									<xs:enumeration value="NON_COMBAT" />
 									<xs:enumeration value="PURE_STAT" />
 									<xs:enumeration value="RIDING_MODE" />
+									<xs:enumeration value="VISUAL_ONLY" />
 								</xs:restriction>
 							</xs:simpleType>
 						</xs:attribute>

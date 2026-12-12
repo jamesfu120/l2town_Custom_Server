@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * A jail zone
+ * Represents a specific type of zone used to confine players.<br>
+ * This {@code JailZone} handles the logic for restricted areas where movement is limited.
  * @author durgus
  */
 public class JailZone extends ZoneType
@@ -35,11 +36,22 @@ public class JailZone extends ZoneType
 	private static final Location JAIL_IN_LOC = new Location(-114356, -249645, -2984);
 	private static final Location JAIL_OUT_LOC = new Location(17836, 170178, -3507);
 	
+	/**
+	 * Creates a new instance of a {@code JailZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public JailZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the jail zone.<br>
+	 * It updates various zone flags for players based on the current configuration.<br>
+	 * These flags can affect PvP status, summoning, and trading.
+	 * @param creature The {@code Creature} that has entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -60,6 +72,12 @@ public class JailZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Creature} leaves the jail zone.<br>
+	 * It updates various zone flags for players who exit.<br>
+	 * If a player is still jailed, they are teleported back to the jail location after 2000 milliseconds.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -89,11 +107,21 @@ public class JailZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Retrieves the entry location for the jail zone.<br>
+	 * This method returns a constant {@code Location} object.
+	 * @return The {@code Location} where players enter the jail.
+	 */
 	public static Location getLocationIn()
 	{
 		return JAIL_IN_LOC;
 	}
 	
+	/**
+	 * Retrieves the exit location for the jail zone.<br>
+	 * This method returns a constant {@code Location} object.
+	 * @return The {@code Location} where players are released from the jail.
+	 */
 	public static Location getLocationOut()
 	{
 		return JAIL_OUT_LOC;

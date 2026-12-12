@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide information about a commission.<br>
+ * It contains the necessary data for the client to display commission details.
  * @author NosBit
  */
 public class ExResponseCommissionInfo extends ServerPacket
@@ -34,6 +36,11 @@ public class ExResponseCommissionInfo extends ServerPacket
 	private final long _presetAmount;
 	private final int _presetDurationType;
 	
+	/**
+	 * Private constructor for the {@code ExResponseCommissionInfo} class.<br>
+	 * It initializes all fields to their default values.<br>
+	 * This constructor is used to create the {@code EMPTY} constant.
+	 */
 	private ExResponseCommissionInfo()
 	{
 		_result = 0;
@@ -43,6 +50,14 @@ public class ExResponseCommissionInfo extends ServerPacket
 		_presetDurationType = -1;
 	}
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionInfo} packet.<br>
+	 * This constructor initializes the commission data with specific values.
+	 * @param itemId The unique identifier for the item.
+	 * @param presetPricePerUnit The price assigned to each unit of the item.
+	 * @param presetAmount The total quantity of the item.
+	 * @param presetDurationType The type of duration applied to the commission.
+	 */
 	public ExResponseCommissionInfo(int itemId, long presetPricePerUnit, long presetAmount, int presetDurationType)
 	{
 		_result = 1;

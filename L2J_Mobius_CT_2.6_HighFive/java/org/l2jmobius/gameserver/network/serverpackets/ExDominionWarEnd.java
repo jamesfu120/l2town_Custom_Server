@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Possibly trigger packet only, need to be verified.
+ * This packet is sent to clients to signal the end of an Ex Dominion War.<br>
+ * It may serve as a trigger for client-side visual or logic updates.
  * @author JIV
  */
 public class ExDominionWarEnd extends ServerPacket

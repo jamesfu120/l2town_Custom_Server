@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2900" levels="1" name="Ancient Herb - Slayer">
+	<skill id="2900" toLevel="1" name="Ancient Herb - Slayer">
 		<!-- Possessed by those spirits who existed during the beginning of the world, this herb allows you to strike down your enemies with the strength of a bull. -->
 		<icon>icon.freed_soul_core_i00</icon>
 		<operateType>A2</operateType>
@@ -13,14 +13,16 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player level="78" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>78</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Buff" />
 		</effects>
 	</skill>
-	<skill id="2901" levels="1" name="Ancient Herb - Immortal">
+	<skill id="2901" toLevel="1" name="Ancient Herb - Immortal">
 		<!-- Possessed by those spirits who existed during the beginning of the world, this herb makes you temporarily impervious to your enemy's attacks. -->
 		<icon>icon.freed_soul_core_i00</icon>
 		<operateType>A2</operateType>
@@ -33,14 +35,16 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player level="78" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>78</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Invincible" />
 		</effects>
 	</skill>
-	<skill id="2902" levels="1" name="Ancient Herb - Terminator">
+	<skill id="2902" toLevel="1" name="Ancient Herb - Terminator">
 		<!-- Possessed by those spirits who existed during the beginning of the world, this herb allows you to cast as fast as the wind. -->
 		<icon>icon.freed_soul_core_i00</icon>
 		<operateType>A2</operateType>
@@ -53,16 +57,20 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player level="78" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>78</minLevel>
+			</condition>
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.7</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>70</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2903" levels="1" name="Ancient Herb - Guide">
+	<skill id="2903" toLevel="1" name="Ancient Herb - Guide">
 		<!-- Possessed by those spirits who existed during the beginning of the world, this herb allows you to move faster than any beast on the plains. -->
 		<icon>icon.freed_soul_core_i00</icon>
 		<operateType>A2</operateType>
@@ -75,16 +83,20 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player level="78" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>78</minLevel>
+			</condition>
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">250</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>250</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2904" levels="1" name="Guardian Spirit's Divine Protection">
+	<skill id="2904" toLevel="1" name="Guardian Spirit's Divine Protection">
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -95,9 +107,9 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
-	<skill id="2905" levels="1" name="Growth Accelerator">
+	<skill id="2905" toLevel="1" name="Growth Accelerator">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -105,11 +117,20 @@
 		<itemConsumeId>14832</itemConsumeId> <!-- Growth Accelerator -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="18793,18794,18795,18796,18797,18798" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>18793</item>
+					<item>18794</item>
+					<item>18795</item>
+					<item>18796</item>
+					<item>18797</item>
+					<item>18798</item>
+				</npcIds>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2906" levels="1" name="Incubation Accelerator">
+	<skill id="2906" toLevel="1" name="Incubation Accelerator">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>100</effectPoint>
@@ -117,14 +138,17 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
-	<skill id="2907" levels="5" name="Battlefield Use Secret Medicine of Life">
+	<skill id="2907" toLevel="5" name="Battlefield Use Secret Medicine of Life">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>600000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player levelRange="61;75" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>61</minLevel>
+				<maxLevel>75</maxLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Heal">
@@ -132,14 +156,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2908" levels="5" name="Battlefield Use Secret Medicine of Mind">
+	<skill id="2908" toLevel="5" name="Battlefield Use Secret Medicine of Mind">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>600000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player levelRange="61;75" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>61</minLevel>
+				<maxLevel>75</maxLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="ManaHeal">
@@ -147,14 +174,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2909" levels="5" name="Battlefield Use Secret Medicine of Will">
+	<skill id="2909" toLevel="5" name="Battlefield Use Secret Medicine of Will">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>600000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player levelRange="61;75" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>61</minLevel>
+				<maxLevel>75</maxLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="CpHeal">
@@ -162,7 +192,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2910" levels="1" name="Skull Key of Pain">
+	<skill id="2910" toLevel="1" name="Skull Key of Pain">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -170,7 +200,7 @@
 		<itemConsumeId>14820</itemConsumeId> <!-- Skull Key of Suffering -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2911" levels="1" name="Skull Key of Erosion">
+	<skill id="2911" toLevel="1" name="Skull Key of Erosion">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -178,7 +208,7 @@
 		<itemConsumeId>14821</itemConsumeId> <!-- Skull Key of Erosion -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2912" levels="1" name="Skull Key of the Heart">
+	<skill id="2912" toLevel="1" name="Skull Key of the Heart">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -186,7 +216,7 @@
 		<itemConsumeId>14822</itemConsumeId> <!-- Skull Key of the Heart -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2913" levels="1" name="Soul Extraction">
+	<skill id="2913" toLevel="1" name="Soul Extraction">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>-100</effectPoint>
@@ -194,25 +224,31 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>60000</reuseDelay>
 	</skill>
-	<skill id="2914" levels="3" name="Equipment Set 90 Day Pack">
-		<table name="#npcId">32702 32703 13284</table>
-		<table name="#itemConsumeId">15210 15211 16853</table>
+	<skill id="2914" toLevel="3" name="Equipment Set 90 Day Pack">
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">15210</value>
+			<value level="2">15211</value>
+			<value level="3">16853</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="SummonNpc">
-				<npcId>#npcId</npcId>
+				<npcId>
+					<value level="1">32702</value>
+					<value level="2">32703</value>
+					<value level="3">13284</value>
+				</npcId>
 				<npcCount>1</npcCount>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2915" levels="1" name="Clear Five-Colored Crystal">
+	<skill id="2915" toLevel="1" name="Clear Five-Colored Crystal">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
@@ -221,13 +257,16 @@
 		<itemConsumeId>14835</itemConsumeId> <!-- Multi-colored Jewel -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -237,7 +276,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2916" levels="1" name="Feed for Enriched Enhanced Pets">
+	<skill id="2916" toLevel="1" name="Feed for Enriched Enhanced Pets">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
@@ -245,18 +284,18 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2917" levels="1" name="Big Staccato Silk Cocoon">
+	<skill id="2917" toLevel="1" name="Big Staccato Silk Cocoon">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14834</itemConsumeId> <!-- Large Stakato Cocoon -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -322,18 +361,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2918" levels="1" name="Small Staccato Silk Cocoon">
+	<skill id="2918" toLevel="1" name="Small Staccato Silk Cocoon">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14833</itemConsumeId> <!-- Small Stakato Cocoon -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -399,18 +438,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2919" levels="1" name="Ancient Parchment">
+	<skill id="2919" toLevel="1" name="Ancient Parchment">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14841</itemConsumeId> <!-- Ancient Parchment -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -440,18 +479,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2920" levels="1" name="Titan's Ancient Book">
+	<skill id="2920" toLevel="1" name="Titan's Ancient Book">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14847</itemConsumeId> <!-- Titan Ancient Book -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -481,18 +520,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2921" levels="1" name="Gludio Supply Box - magic pin">
+	<skill id="2921" toLevel="1" name="Gludio Supply Box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13695</itemConsumeId> <!-- Gludio Supply Box - Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -507,18 +546,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2922" levels="1" name="Dion supply box - magic pin">
+	<skill id="2922" toLevel="1" name="Dion supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13696</itemConsumeId> <!-- Dion Supply Box - Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -533,18 +572,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2923" levels="1" name="Giran supply box - magic pin">
+	<skill id="2923" toLevel="1" name="Giran supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13697</itemConsumeId> <!-- Giran Supply Box - Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -559,18 +598,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2924" levels="1" name="Oren supply box - magic pin">
+	<skill id="2924" toLevel="1" name="Oren supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13698</itemConsumeId> <!-- Oren Supply Box - Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -585,18 +624,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2925" levels="1" name="Aden supply box - magic pin">
+	<skill id="2925" toLevel="1" name="Aden supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13699</itemConsumeId> <!-- Aden Supply Box - Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -611,18 +650,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2926" levels="1" name="Innadril supply box - magic pin">
+	<skill id="2926" toLevel="1" name="Innadril supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13700</itemConsumeId> <!-- Innadril Supply Box - Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -637,18 +676,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2927" levels="1" name="Goddard supply box - magic pin">
+	<skill id="2927" toLevel="1" name="Goddard supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13701</itemConsumeId> <!-- Goddard Supply Box: Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -663,18 +702,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2928" levels="1" name="Rune supply box - magic pin">
+	<skill id="2928" toLevel="1" name="Rune supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13702</itemConsumeId> <!-- Rune Supply Box - Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -689,18 +728,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2929" levels="1" name="Schuttgart supply box - magic pin">
+	<skill id="2929" toLevel="1" name="Schuttgart supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13703</itemConsumeId> <!-- Schuttgart Supply Box - Magic Pin - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -715,18 +754,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2930" levels="1" name="Gludio supply box - magic pouch">
+	<skill id="2930" toLevel="1" name="Gludio supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13704</itemConsumeId> <!-- Gludio Supply Box - Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -741,18 +780,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2931" levels="1" name="Dion supply box - magic pouch">
+	<skill id="2931" toLevel="1" name="Dion supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13705</itemConsumeId> <!-- Dion Supply Box - Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -767,18 +806,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2932" levels="1" name="Giran supply box - magic pouch">
+	<skill id="2932" toLevel="1" name="Giran supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13706</itemConsumeId> <!-- Giran Supply Box - Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -793,18 +832,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2933" levels="1" name="Oren supply box - magic pouch">
+	<skill id="2933" toLevel="1" name="Oren supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13707</itemConsumeId> <!-- Oren Supply Box - Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -819,18 +858,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2934" levels="1" name="Aden supply box - magic pouch">
+	<skill id="2934" toLevel="1" name="Aden supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13708</itemConsumeId> <!-- Aden Supply Box - Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -845,18 +884,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2935" levels="1" name="Innadril supply box - magic pouch">
+	<skill id="2935" toLevel="1" name="Innadril supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13709</itemConsumeId> <!-- Innadril Supply Box - Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -871,18 +910,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2936" levels="1" name="Goddard supply box - magic pouch">
+	<skill id="2936" toLevel="1" name="Goddard supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13710</itemConsumeId> <!-- Goddard Supply Box: Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -897,18 +936,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2937" levels="1" name="Rune supply box - magic pouch">
+	<skill id="2937" toLevel="1" name="Rune supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13711</itemConsumeId> <!-- Rune Supply Box - Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -923,18 +962,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2938" levels="1" name="Schuttgart supply box - magic pouch">
+	<skill id="2938" toLevel="1" name="Schuttgart supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13712</itemConsumeId> <!-- Schuttgart Supply Box - Magic Pouch - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -949,18 +988,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2939" levels="1" name="Gludio supply box - belt">
+	<skill id="2939" toLevel="1" name="Gludio supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13713</itemConsumeId> <!-- Gludio Supply Box - Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -975,18 +1014,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2940" levels="1" name="Dion supply box - belt">
+	<skill id="2940" toLevel="1" name="Dion supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13714</itemConsumeId> <!-- Dion Supply Box - Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1001,18 +1040,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2941" levels="1" name="Giran supply box - belt">
+	<skill id="2941" toLevel="1" name="Giran supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13715</itemConsumeId> <!-- Giran Supply Box - Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1027,18 +1066,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2942" levels="1" name="Oren supply box - belt">
+	<skill id="2942" toLevel="1" name="Oren supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13716</itemConsumeId> <!-- Oren Supply Box - Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1053,18 +1092,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2943" levels="1" name="Aden supply box - belt">
+	<skill id="2943" toLevel="1" name="Aden supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13717</itemConsumeId> <!-- Aden Supply Box - Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1079,18 +1118,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2944" levels="1" name="Innadril supply box - belt">
+	<skill id="2944" toLevel="1" name="Innadril supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13718</itemConsumeId> <!-- Innadril Supply Box - Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1105,18 +1144,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2945" levels="1" name="Goddard supply box - belt">
+	<skill id="2945" toLevel="1" name="Goddard supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13719</itemConsumeId> <!-- Goddard Supply Box: Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1131,18 +1170,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2946" levels="1" name="Rune supply box - belt">
+	<skill id="2946" toLevel="1" name="Rune supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13720</itemConsumeId> <!-- Rune Supply Box - Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1157,18 +1196,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2947" levels="1" name="Schuttgart supply box - belt">
+	<skill id="2947" toLevel="1" name="Schuttgart supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13721</itemConsumeId> <!-- Schuttgart Supply Box - Belt - Grade B, C -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1183,18 +1222,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2948" levels="1" name="Gludio Supply Box - magic pin">
+	<skill id="2948" toLevel="1" name="Gludio Supply Box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14531</itemConsumeId> <!-- Gludio Supply Box - Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1209,18 +1248,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2949" levels="1" name="Dion supply box - magic pin">
+	<skill id="2949" toLevel="1" name="Dion supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14532</itemConsumeId> <!-- Dion Supply Box - Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1235,18 +1274,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2950" levels="1" name="Giran supply box - magic pin">
+	<skill id="2950" toLevel="1" name="Giran supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14533</itemConsumeId> <!-- Giran Supply Box - Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1261,18 +1300,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2951" levels="1" name="Oren supply box - magic pin">
+	<skill id="2951" toLevel="1" name="Oren supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14534</itemConsumeId> <!-- Oren Supply Box - Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1287,18 +1326,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2952" levels="1" name="Aden supply box - magic pin">
+	<skill id="2952" toLevel="1" name="Aden supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14535</itemConsumeId> <!-- Aden Supply Box - Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1313,18 +1352,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2953" levels="1" name="Innadril supply box - magic pin">
+	<skill id="2953" toLevel="1" name="Innadril supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14536</itemConsumeId> <!-- Innadril Supply Box - Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1339,18 +1378,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2954" levels="1" name="Goddard supply box - magic pin">
+	<skill id="2954" toLevel="1" name="Goddard supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14537</itemConsumeId> <!-- Goddard Supply Box: Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1365,18 +1404,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2955" levels="1" name="Rune supply box - magic pin">
+	<skill id="2955" toLevel="1" name="Rune supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14538</itemConsumeId> <!-- Rune Supply Box - Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1391,18 +1430,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2956" levels="1" name="Schuttgart supply box - magic pin">
+	<skill id="2956" toLevel="1" name="Schuttgart supply box - magic pin">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14539</itemConsumeId> <!-- Schuttgart Supply Box - Magic Pin - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1417,18 +1456,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2957" levels="1" name="Gludio supply box - magic pouch">
+	<skill id="2957" toLevel="1" name="Gludio supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14540</itemConsumeId> <!-- Gludio Supply Box - Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1443,18 +1482,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2958" levels="1" name="Dion supply box - magic pouch">
+	<skill id="2958" toLevel="1" name="Dion supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14541</itemConsumeId> <!-- Dion Supply Box - Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1469,18 +1508,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2959" levels="1" name="Giran supply box - magic pouch">
+	<skill id="2959" toLevel="1" name="Giran supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14542</itemConsumeId> <!-- Giran Supply Box - Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1495,18 +1534,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2960" levels="1" name="Oren supply box - magic pouch">
+	<skill id="2960" toLevel="1" name="Oren supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14543</itemConsumeId> <!-- Oren Supply Box - Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1521,18 +1560,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2961" levels="1" name="Aden supply box - magic pouch">
+	<skill id="2961" toLevel="1" name="Aden supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14544</itemConsumeId> <!-- Aden Supply Box - Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1547,18 +1586,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2962" levels="1" name="Innadril supply box - magic pouch">
+	<skill id="2962" toLevel="1" name="Innadril supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14545</itemConsumeId> <!-- Innadril Supply Box - Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1573,18 +1612,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2963" levels="1" name="Goddard supply box - magic pouch">
+	<skill id="2963" toLevel="1" name="Goddard supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14546</itemConsumeId> <!-- Goddard Supply Box: Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1599,18 +1638,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2964" levels="1" name="Rune supply box - magic pouch">
+	<skill id="2964" toLevel="1" name="Rune supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14547</itemConsumeId> <!-- Rune Supply Box - Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1625,18 +1664,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2965" levels="1" name="Schuttgart supply box - magic pouch">
+	<skill id="2965" toLevel="1" name="Schuttgart supply box - magic pouch">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14548</itemConsumeId> <!-- Schuttgart Supply Box - Magic Pouch - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1651,18 +1690,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2966" levels="1" name="Gludio supply box - belt">
+	<skill id="2966" toLevel="1" name="Gludio supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14549</itemConsumeId> <!-- Gludio Supply Box - Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1677,18 +1716,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2967" levels="1" name="Dion supply box - belt">
+	<skill id="2967" toLevel="1" name="Dion supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14550</itemConsumeId> <!-- Dion Supply Box - Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1703,18 +1742,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2968" levels="1" name="Giran supply box - belt">
+	<skill id="2968" toLevel="1" name="Giran supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14551</itemConsumeId> <!-- Giran Supply Box - Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1729,18 +1768,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2969" levels="1" name="Oren supply box - belt">
+	<skill id="2969" toLevel="1" name="Oren supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14552</itemConsumeId> <!-- Oren Supply Box - Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1755,18 +1794,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2970" levels="1" name="Aden supply box - belt">
+	<skill id="2970" toLevel="1" name="Aden supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14553</itemConsumeId> <!-- Aden Supply Box - Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1781,18 +1820,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2971" levels="1" name="Innadril supply box - belt">
+	<skill id="2971" toLevel="1" name="Innadril supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14554</itemConsumeId> <!-- Innadril Supply Box - Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1807,18 +1846,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2972" levels="1" name="Goddard supply box - belt">
+	<skill id="2972" toLevel="1" name="Goddard supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14555</itemConsumeId> <!-- Goddard Supply Box: Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1833,18 +1872,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2973" levels="1" name="Rune supply box - belt">
+	<skill id="2973" toLevel="1" name="Rune supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14556</itemConsumeId> <!-- Rune Supply Box - Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1859,18 +1898,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2974" levels="1" name="Schuttgart supply box - belt">
+	<skill id="2974" toLevel="1" name="Schuttgart supply box - belt">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14557</itemConsumeId> <!-- Schuttgart Supply Box - Belt - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1885,18 +1924,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2975" levels="1" name="Gludio supply box - magic rune clip">
+	<skill id="2975" toLevel="1" name="Gludio supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14884</itemConsumeId> <!-- Gludio Supply Box - Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1911,18 +1950,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2976" levels="1" name="Dion supply box - magic rune clip">
+	<skill id="2976" toLevel="1" name="Dion supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14885</itemConsumeId> <!-- Dion Supply Box - Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1937,18 +1976,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2977" levels="1" name="Giran supply box - magic rune clip">
+	<skill id="2977" toLevel="1" name="Giran supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14886</itemConsumeId> <!-- Giran Supply Box - Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1963,18 +2002,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2978" levels="1" name="Oren supply box - magic rune clip">
+	<skill id="2978" toLevel="1" name="Oren supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14887</itemConsumeId> <!-- Oren Supply Box - Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1989,18 +2028,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2979" levels="1" name="Aden supply box - magic rune clip">
+	<skill id="2979" toLevel="1" name="Aden supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14888</itemConsumeId> <!-- Aden Supply Box - Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2015,18 +2054,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2980" levels="1" name="Innadril supply box - magic rune clip">
+	<skill id="2980" toLevel="1" name="Innadril supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14889</itemConsumeId> <!-- Innadril Supply Box - Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2041,18 +2080,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2981" levels="1" name="Goddard supply box - magic rune clip">
+	<skill id="2981" toLevel="1" name="Goddard supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14890</itemConsumeId> <!-- Goddard Supply Box: Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2067,18 +2106,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2982" levels="1" name="Rune supply box - magic rune clip">
+	<skill id="2982" toLevel="1" name="Rune supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14891</itemConsumeId> <!-- Rune Supply Box - Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2093,18 +2132,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2983" levels="1" name="Schuttgart supply box - magic rune clip">
+	<skill id="2983" toLevel="1" name="Schuttgart supply box - magic rune clip">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14892</itemConsumeId> <!-- Schuttgart Supply Box - Magic Rune Clip - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2119,18 +2158,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2984" levels="1" name="Gludio supply box - magic ornament">
+	<skill id="2984" toLevel="1" name="Gludio supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14893</itemConsumeId> <!-- Gludio Supply Box - Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2145,18 +2184,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2985" levels="1" name="Dion supply box - magic ornament">
+	<skill id="2985" toLevel="1" name="Dion supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14894</itemConsumeId> <!-- Dion Supply Box - Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2171,18 +2210,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2986" levels="1" name="Giran supply box - magic ornament">
+	<skill id="2986" toLevel="1" name="Giran supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14895</itemConsumeId> <!-- Giran Supply Box - Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2197,18 +2236,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2987" levels="1" name="Oren supply box - magic ornament">
+	<skill id="2987" toLevel="1" name="Oren supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14896</itemConsumeId> <!-- Oren Supply Box - Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2223,18 +2262,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2988" levels="1" name="Aden supply box - magic ornament">
+	<skill id="2988" toLevel="1" name="Aden supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14897</itemConsumeId> <!-- Aden Supply Box - Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2249,18 +2288,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2989" levels="1" name="Innadril supply box - magic ornament">
+	<skill id="2989" toLevel="1" name="Innadril supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14898</itemConsumeId> <!-- Innadril Supply Box - Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2275,18 +2314,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2990" levels="1" name="Goddard supply box - magic ornament">
+	<skill id="2990" toLevel="1" name="Goddard supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14899</itemConsumeId> <!-- Goddard Supply Box: Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2301,18 +2340,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2991" levels="1" name="Rune supply box - magic ornament">
+	<skill id="2991" toLevel="1" name="Rune supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14900</itemConsumeId> <!-- Rune Supply Box - Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2327,18 +2366,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2992" levels="1" name="Schuttgart supply box - magic ornament">
+	<skill id="2992" toLevel="1" name="Schuttgart supply box - magic ornament">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>14901</itemConsumeId> <!-- Schuttgart Supply Box - Magic Ornament - Grade S, A -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -2353,7 +2392,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2993" levels="1" name="Ancient herb - Deceiver">
+	<skill id="2993" toLevel="1" name="Ancient herb - Deceiver">
 		<!-- You incur the wrath of the spirits who existed in the chaos of the beginning of the world by taking the ancient herb without permission. -->
 		<icon>icon.freed_soul_core_i00</icon>
 		<operateType>A2</operateType>
@@ -2366,7 +2405,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
-	<skill id="2994" levels="1" name="Disguised Half - Aqua Elf">
+	<skill id="2994" toLevel="1" name="Disguised Half - Aqua Elf">
 		<!-- Disguised as a half aqua elf in alluring dress. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -2378,7 +2417,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2386,31 +2425,31 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2995" levels="1" name="PC room private weapon strengthening order sheet - D grade">
+	<skill id="2995" toLevel="1" name="PC room private weapon strengthening order sheet - D grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2996" levels="1" name="PC room private weapon strengthening order sheet - C grade">
+	<skill id="2996" toLevel="1" name="PC room private weapon strengthening order sheet - C grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2997" levels="1" name="PC room private weapon strengthening order sheet - B grade">
+	<skill id="2997" toLevel="1" name="PC room private weapon strengthening order sheet - B grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2998" levels="1" name="PC room private weapon strengthening order sheet - A grade">
+	<skill id="2998" toLevel="1" name="PC room private weapon strengthening order sheet - A grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2999" levels="1" name="PC room private weapon strengthening order sheet - S grade">
+	<skill id="2999" toLevel="1" name="PC room private weapon strengthening order sheet - S grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>

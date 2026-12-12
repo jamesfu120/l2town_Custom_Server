@@ -1,302 +1,333 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn zone="oren14_2118_01">
-		<territory minZ="-3868" maxZ="-3468">
-			<node x="59528" y="9936" />
-			<node x="61888" y="9412" />
-			<node x="63172" y="10616" />
-			<node x="62360" y="12392" />
-			<node x="60624" y="13384" />
-		</territory>
-		<npc id="20555" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Giant Fungus -->
-		<npc id="20556" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren_h_21_18_001">
+		<territories>
+			<territory name="oren_h_21_18_001" minZ="-4176" maxZ="-3376">
+				<node x="58424" y="10588" />
+				<node x="61200" y="9400" />
+				<node x="62576" y="9680" />
+				<node x="63264" y="10624" />
+				<node x="62336" y="12412" />
+				<node x="60916" y="13248" />
+				<node x="59696" y="13400" />
+			</territory>
+		</territories>
+		<npc id="20555" count="6" respawnTime="95sec" /> <!-- Giant Fungus -->
+		<npc id="20556" count="6" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="6" respawnTime="95sec" /> <!-- Dire Wyrm -->
 	</spawn>
-	<spawn zone="oren14_2118_02">
-		<territory minZ="-5172" maxZ="-3472">
-			<node x="56496" y="10896" />
-			<node x="59492" y="9944" />
-			<node x="60596" y="13416" />
-			<node x="58804" y="13868" />
-		</territory>
-		<npc id="20558" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20556" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+	<spawn name="oren_h_21_18_002">
+		<territories>
+			<territory name="oren_h_21_18_002" minZ="-5396" maxZ="-3596">
+				<node x="56076" y="11420" />
+				<node x="58380" y="10780" />
+				<node x="60236" y="14988" />
+				<node x="57340" y="14956" />
+			</territory>
+		</territories>
+		<npc id="20556" count="5" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="5" respawnTime="95sec" /> <!-- Dire Wyrm -->
+		<npc id="20558" count="5" respawnTime="95sec" /> <!-- Rotting tree -->
 	</spawn>
-	<spawn zone="oren14_2118_03">
-		<territory minZ="-5924" maxZ="-4524">
-			<node x="53868" y="12532" />
-			<node x="56428" y="10868" />
-			<node x="58548" y="13564" />
-			<node x="54968" y="14544" />
-		</territory>
-		<npc id="20558" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20559" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Rotting Golem -->
-		<npc id="20561" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
+	<spawn name="oren_h_21_18_003">
+		<territories>
+			<territory name="oren_h_21_18_003" minZ="-5804" maxZ="-4804">
+				<node x="52472" y="13476" />
+				<node x="56008" y="11432" />
+				<node x="57372" y="14916" />
+				<node x="53252" y="15292" />
+			</territory>
+		</territories>
+		<npc id="20558" count="5" respawnTime="95sec" /> <!-- Rotting tree -->
+		<npc id="20559" count="5" respawnTime="95sec" /> <!-- Rotting Golem -->
+		<npc id="20561" count="5" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
 	</spawn>
-	<spawn zone="oren14_2118_04">
-		<territory minZ="-5916" maxZ="-5216">
-			<node x="53856" y="12508" />
-			<node x="54944" y="14568" />
-			<node x="52824" y="15256" />
-			<node x="50560" y="15236" />
-			<node x="50724" y="14280" />
-		</territory>
-		<npc id="20560" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Spider -->
-		<npc id="20561" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
-		<npc id="20562" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Spore Zombie -->
+	<spawn name="oren_h_21_18_004">
+		<territories>
+			<territory name="oren_h_21_18_004" minZ="-5804" maxZ="-4804">
+				<node x="48592" y="14440" />
+				<node x="52340" y="13520" />
+				<node x="53180" y="15340" />
+				<node x="48368" y="15536" />
+			</territory>
+		</territories>
+		<npc id="20560" count="4" respawnTime="95sec" /> <!-- Trisalim Spider -->
+		<npc id="20561" count="4" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
+		<npc id="20562" count="4" respawnTime="95sec" /> <!-- Spore Zombie -->
 	</spawn>
-	<spawn zone="oren14_2118_05">
-		<territory minZ="-5552" maxZ="-5052">
-			<node x="48768" y="16688" />
-			<node x="52072" y="16432" />
-			<node x="52568" y="18248" />
-			<node x="48896" y="17520" />
-		</territory>
-		<npc id="20560" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Spider -->
-		<npc id="20561" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
-		<npc id="20562" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Spore Zombie -->
+	<spawn name="oren_h_21_18_005">
+		<territories>
+			<territory name="oren_h_21_18_005" minZ="-5564" maxZ="-4764">
+				<node x="48280" y="17060" />
+				<node x="53428" y="16112" />
+				<node x="53472" y="18708" />
+				<node x="48300" y="17744" />
+			</territory>
+		</territories>
+		<npc id="20560" count="5" respawnTime="95sec" /> <!-- Trisalim Spider -->
+		<npc id="20561" count="5" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
+		<npc id="20562" count="5" respawnTime="95sec" /> <!-- Spore Zombie -->
 	</spawn>
-	<spawn zone="oren14_2118_06">
-		<territory minZ="-5588" maxZ="-5188">
-			<node x="52060" y="16388" />
-			<node x="56240" y="16508" />
-			<node x="56280" y="18740" />
-			<node x="52564" y="18276" />
-		</territory>
-		<npc id="20558" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20559" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Rotting Golem -->
-		<npc id="20561" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
+	<spawn name="oren_h_21_18_006">
+		<territories>
+			<territory name="oren_h_21_18_006" minZ="-5540" maxZ="-4740">
+				<node x="53436" y="16096" />
+				<node x="57856" y="16160" />
+				<node x="58172" y="18336" />
+				<node x="53412" y="18760" />
+			</territory>
+		</territories>
+		<npc id="20558" count="6" respawnTime="95sec" /> <!-- Rotting tree -->
+		<npc id="20559" count="6" respawnTime="95sec" /> <!-- Rotting Golem -->
+		<npc id="20561" count="6" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
 	</spawn>
-	<spawn zone="oren14_2118_07">
-		<territory minZ="-5556" maxZ="-3956">
-			<node x="56228" y="16524" />
-			<node x="60536" y="16212" />
-			<node x="61068" y="18472" />
-			<node x="56260" y="18652" />
-		</territory>
-		<npc id="20556" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
-		<npc id="20558" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
+	<spawn name="oren_h_21_18_007">
+		<territories>
+			<territory name="oren_h_21_18_007" minZ="-5132" maxZ="-3932">
+				<node x="58032" y="16172" />
+				<node x="60304" y="15832" />
+				<node x="61124" y="17184" />
+				<node x="60720" y="18448" />
+				<node x="58244" y="18364" />
+			</territory>
+		</territories>
+		<npc id="20556" count="3" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="2" respawnTime="95sec" /> <!-- Dire Wyrm -->
+		<npc id="20558" count="3" respawnTime="95sec" /> <!-- Rotting tree -->
 	</spawn>
-	<spawn zone="oren14_2118_08">
-		<territory minZ="-4157" maxZ="-3557">
-			<node x="60100" y="13656" />
-			<node x="61080" y="13172" />
-			<node x="62012" y="17604" />
-			<node x="61136" y="18552" />
-		</territory>
-		<npc id="20555" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Giant Fungus -->
-		<npc id="20556" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+	<spawn name="oren_h_21_18_008">
+		<territories>
+			<territory name="oren_h_21_18_008" minZ="-4084" maxZ="-3384">
+				<node x="59632" y="13404" />
+				<node x="60948" y="13252" />
+				<node x="62204" y="15028" />
+				<node x="62392" y="16144" />
+				<node x="61168" y="17124" />
+			</territory>
+		</territories>
+		<npc id="20555" count="3" respawnTime="95sec" /> <!-- Giant Fungus -->
+		<npc id="20556" count="3" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="3" respawnTime="95sec" /> <!-- Dire Wyrm -->
 	</spawn>
-	<spawn zone="oren14_2118_09">
-		<territory minZ="-3728" maxZ="-2928">
-			<node x="63796" y="15776" />
-			<node x="64480" y="16044" />
-			<node x="64040" y="17180" />
-			<node x="61308" y="19628" />
-			<node x="61184" y="18572" />
-		</territory>
-		<npc id="20555" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Giant Fungus -->
-		<npc id="20556" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+	<spawn name="oren_h_21_18_009">
+		<territories>
+			<territory name="oren_h_21_18_009" minZ="-4168" maxZ="-3368">
+				<node x="60980" y="17804" />
+				<node x="63696" y="15892" />
+				<node x="64468" y="15896" />
+				<node x="63860" y="17488" />
+				<node x="61500" y="19400" />
+			</territory>
+		</territories>
+		<npc id="20555" count="3" respawnTime="95sec" /> <!-- Giant Fungus -->
+		<npc id="20556" count="2" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="3" respawnTime="95sec" /> <!-- Dire Wyrm -->
 	</spawn>
-	<spawn zone="oren14_2118_10">
-		<territory minZ="-4208" maxZ="-3608">
-			<node x="61248" y="19656" />
-			<node x="63116" y="19532" />
-			<node x="64212" y="20056" />
-			<node x="62832" y="23152" />
-			<node x="61972" y="23316" />
-		</territory>
-		<npc id="20555" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Giant Fungus -->
-		<npc id="20556" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+	<spawn name="oren_h_21_18_010">
+		<territories>
+			<territory name="oren_h_21_18_010" minZ="-4132" maxZ="-3332">
+				<node x="61812" y="19248" />
+				<node x="63452" y="19444" />
+				<node x="64200" y="20132" />
+				<node x="63232" y="21904" />
+				<node x="61512" y="22160" />
+				<node x="61500" y="19476" />
+			</territory>
+		</territories>
+		<npc id="20555" count="3" respawnTime="95sec" /> <!-- Giant Fungus -->
+		<npc id="20556" count="3" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="3" respawnTime="95sec" /> <!-- Dire Wyrm -->
 	</spawn>
-	<spawn zone="oren14_2118_11">
-		<territory minZ="-5340" maxZ="-3740">
-			<node x="58448" y="19860" />
-			<node x="61192" y="19428" />
-			<node x="61976" y="23336" />
-			<node x="57884" y="22808" />
-		</territory>
-		<npc id="20556" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
-		<npc id="20558" count="5" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
+	<spawn name="oren_h_21_18_011">
+		<territories>
+			<territory name="oren_h_21_18_011" minZ="-5356" maxZ="-3906">
+				<node x="58040" y="19740" />
+				<node x="61188" y="19068" />
+				<node x="61364" y="22224" />
+				<node x="60784" y="24032" />
+				<node x="57948" y="23436" />
+			</territory>
+		</territories>
+		<npc id="20556" count="6" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="6" respawnTime="95sec" /> <!-- Dire Wyrm -->
+		<npc id="20558" count="6" respawnTime="95sec" /> <!-- Rotting tree -->
 	</spawn>
-	<spawn zone="oren14_2118_12">
-		<territory minZ="-5628" maxZ="-5028">
-			<node x="53804" y="19808" />
-			<node x="58400" y="19828" />
-			<node x="57812" y="22836" />
-			<node x="52852" y="21648" />
-		</territory>
-		<npc id="20558" count="6" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20559" count="4" respawnDelay="27" respawnRandom="5" /> <!-- Rotting Golem -->
-		<npc id="20561" count="5" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
+	<spawn name="oren_h_21_18_012">
+		<territories>
+			<territory name="oren_h_21_18_012" minZ="-5596" maxZ="-4796">
+				<node x="53532" y="19776" />
+				<node x="57932" y="19792" />
+				<node x="57920" y="23492" />
+				<node x="53512" y="22180" />
+			</territory>
+		</territories>
+		<npc id="20558" count="6" respawnTime="95sec" /> <!-- Rotting tree -->
+		<npc id="20559" count="6" respawnTime="95sec" /> <!-- Rotting Golem -->
+		<npc id="20561" count="6" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
 	</spawn>
-	<spawn zone="oren14_2118_13">
-		<territory minZ="-5600" maxZ="-5300">
-			<node x="49708" y="19600" />
-			<node x="53764" y="19784" />
-			<node x="52804" y="21624" />
-			<node x="49636" y="20300" />
-		</territory>
-		<npc id="20560" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Spider -->
-		<npc id="20561" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
-		<npc id="20562" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Spore Zombie -->
+	<spawn name="oren_h_21_18_013">
+		<territories>
+			<territory name="oren_h_21_18_013" minZ="-5616" maxZ="-5016">
+				<node x="48216" y="18552" />
+				<node x="53432" y="19740" />
+				<node x="53464" y="22156" />
+				<node x="48200" y="19948" />
+			</territory>
+		</territories>
+		<npc id="20560" count="5" respawnTime="95sec" /> <!-- Trisalim Spider -->
+		<npc id="20561" count="5" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
+		<npc id="20562" count="5" respawnTime="95sec" /> <!-- Spore Zombie -->
 	</spawn>
-	<spawn zone="oren14_2118_14">
-		<territory minZ="-5572" maxZ="-5372">
-			<node x="48352" y="21928" />
-			<node x="51832" y="22652" />
-			<node x="51044" y="23760" />
-			<node x="48280" y="22376" />
-		</territory>
-		<npc id="20560" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Spider -->
-		<npc id="20561" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
-		<npc id="20562" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Spore Zombie -->
+	<spawn name="oren_h_21_18_014">
+		<territories>
+			<territory name="oren_h_21_18_014" minZ="-5480" maxZ="-4580">
+				<node x="48068" y="21128" />
+				<node x="53136" y="23196" />
+				<node x="52520" y="25260" />
+				<node x="49376" y="24028" />
+				<node x="47068" y="21860" />
+			</territory>
+		</territories>
+		<npc id="20560" count="5" respawnTime="95sec" /> <!-- Trisalim Spider -->
+		<npc id="20561" count="5" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
+		<npc id="20562" count="5" respawnTime="95sec" /> <!-- Spore Zombie -->
 	</spawn>
-	<spawn zone="oren14_2118_15">
-		<territory minZ="-5576" maxZ="-5176">
-			<node x="51812" y="22672" />
-			<node x="54696" y="23820" />
-			<node x="54464" y="25180" />
-			<node x="51068" y="23732" />
-		</territory>
-		<npc id="20558" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20559" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Rotting Golem -->
-		<npc id="20561" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
+	<spawn name="oren_h_21_18_015">
+		<territories>
+			<territory name="oren_h_21_18_015" minZ="-5448" maxZ="-4748">
+				<node x="53148" y="23100" />
+				<node x="57720" y="24420" />
+				<node x="57420" y="27128" />
+				<node x="52528" y="25300" />
+			</territory>
+		</territories>
+		<npc id="20558" count="5" respawnTime="95sec" /> <!-- Rotting tree -->
+		<npc id="20559" count="5" respawnTime="95sec" /> <!-- Rotting Golem -->
+		<npc id="20561" count="5" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
 	</spawn>
-	<spawn zone="oren14_2118_16">
-		<territory minZ="-5484" maxZ="-4884">
-			<node x="54700" y="23840" />
-			<node x="57924" y="24696" />
-			<node x="56388" y="26516" />
-			<node x="54472" y="25148" />
-		</territory>
-		<npc id="20558" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20559" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Rotting Golem -->
-		<npc id="20561" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
-		<npc id="20556" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
+	<spawn name="oren_h_21_18_016">
+		<territories>
+			<territory name="oren_h_21_18_016" minZ="-5068" maxZ="-3818">
+				<node x="57748" y="24408" />
+				<node x="60880" y="25056" />
+				<node x="60540" y="26608" />
+				<node x="59156" y="28020" />
+				<node x="57400" y="27076" />
+			</territory>
+		</territories>
+		<npc id="20556" count="4" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="4" respawnTime="95sec" /> <!-- Dire Wyrm -->
+		<npc id="20558" count="4" respawnTime="95sec" /> <!-- Rotting tree -->
 	</spawn>
-	<spawn zone="oren14_2118_17">
-		<territory minZ="-5188" maxZ="-3988">
-			<node x="57944" y="24672" />
-			<node x="60988" y="25328" />
-			<node x="59684" y="27540" />
-			<node x="56924" y="25960" />
-		</territory>
-		<npc id="20556" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
-		<npc id="20558" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
+	<spawn name="oren_h_21_18_017">
+		<territories>
+			<territory name="oren_h_21_18_017" minZ="-4160" maxZ="-3610">
+				<node x="61472" y="22340" />
+				<node x="63144" y="22084" />
+				<node x="63472" y="24676" />
+				<node x="62508" y="26224" />
+				<node x="61388" y="25708" />
+				<node x="60700" y="24500" />
+			</territory>
+		</territories>
+		<npc id="20555" count="3" respawnTime="95sec" /> <!-- Giant Fungus -->
+		<npc id="20556" count="3" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="3" respawnTime="95sec" /> <!-- Dire Wyrm -->
 	</spawn>
-	<spawn zone="oren14_2118_18">
-		<territory minZ="-3960" maxZ="-3760">
-			<node x="61960" y="23336" />
-			<node x="62872" y="23152" />
-			<node x="63488" y="24140" />
-			<node x="63104" y="25904" />
-			<node x="61164" y="25260" />
-		</territory>
-		<npc id="20555" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Giant Fungus -->
-		<npc id="20556" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+	<spawn name="oren_h_21_18_018">
+		<territories>
+			<territory name="oren_h_21_18_018" minZ="-3924" maxZ="-3424">
+				<node x="61532" y="25916" />
+				<node x="62492" y="26364" />
+				<node x="62384" y="28164" />
+				<node x="61368" y="29708" />
+				<node x="59556" y="30712" />
+				<node x="59224" y="28528" />
+			</territory>
+		</territories>
+		<npc id="20555" count="4" respawnTime="95sec" /> <!-- Giant Fungus -->
+		<npc id="20556" count="4" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="4" respawnTime="95sec" /> <!-- Dire Wyrm -->
 	</spawn>
-	<spawn zone="oren14_2118_19">
-		<territory minZ="-3908" maxZ="-3708">
-			<node x="61436" y="25352" />
-			<node x="63112" y="25912" />
-			<node x="62568" y="27808" />
-			<node x="61608" y="29260" />
-			<node x="59860" y="28524" />
-		</territory>
-		<npc id="20555" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Giant Fungus -->
-		<npc id="20556" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+	<spawn name="oren_h_21_18_019">
+		<territories>
+			<territory name="oren_h_21_18_019" minZ="-4008" maxZ="-3508">
+				<node x="56316" y="30888" />
+				<node x="59140" y="28400" />
+				<node x="59364" y="30408" />
+				<node x="57776" y="31108" />
+			</territory>
+		</territories>
+		<npc id="20555" count="2" respawnTime="95sec" /> <!-- Giant Fungus -->
+		<npc id="20556" count="2" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="2" respawnTime="95sec" /> <!-- Dire Wyrm -->
 	</spawn>
-	<spawn zone="oren14_2118_20">
-		<territory minZ="-3916" maxZ="-3716">
-			<node x="55896" y="30404" />
-			<node x="57844" y="29920" />
-			<node x="58780" y="30696" />
-			<node x="57924" y="31300" />
-			<node x="56568" y="31140" />
-		</territory>
-		<npc id="20555" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Giant Fungus -->
-		<npc id="20556" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+	<spawn name="oren_h_21_18_020">
+		<territories>
+			<territory name="oren_h_21_18_020" minZ="-5068" maxZ="-3868">
+				<node x="56964" y="27608" />
+				<node x="59088" y="28332" />
+				<node x="56576" y="30176" />
+				<node x="55440" y="29900" />
+			</territory>
+		</territories>
+		<npc id="20556" count="3" respawnTime="95sec" /> <!-- Giant Monstereye -->
+		<npc id="20557" count="2" respawnTime="95sec" /> <!-- Dire Wyrm -->
+		<npc id="20558" count="3" respawnTime="95sec" /> <!-- Rotting tree -->
 	</spawn>
-	<spawn zone="oren14_2118_21">
-		<territory minZ="-3908" maxZ="-3708">
-			<node x="59884" y="28540" />
-			<node x="61616" y="29272" />
-			<node x="60628" y="30636" />
-			<node x="58792" y="30700" />
-			<node x="57824" y="29896" />
-		</territory>
-		<npc id="20555" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Giant Fungus -->
-		<npc id="20556" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
+	<spawn name="oren_h_21_18_021">
+		<territories>
+			<territory name="oren_h_21_18_021" minZ="-5220" maxZ="-4420">
+				<node x="52568" y="25968" />
+				<node x="56876" y="27608" />
+				<node x="55816" y="29212" />
+				<node x="52240" y="27076" />
+			</territory>
+		</territories>
+		<npc id="20558" count="3" respawnTime="95sec" /> <!-- Rotting tree -->
+		<npc id="20559" count="2" respawnTime="95sec" /> <!-- Rotting Golem -->
+		<npc id="20561" count="3" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
 	</spawn>
-	<spawn zone="oren14_2118_22">
-		<territory minZ="-5308" maxZ="-4408">
-			<node x="54852" y="28692" />
-			<node x="55884" y="27400" />
-			<node x="58012" y="28440" />
-			<node x="55944" y="29296" />
-		</territory>
-		<npc id="20556" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Giant Monstereye -->
-		<npc id="20557" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
-		<npc id="20558" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
+	<spawn name="oren_h_21_18_022">
+		<territories>
+			<territory name="oren_h_21_18_022" minZ="-5240" maxZ="-4340">
+				<node x="49628" y="24608" />
+				<node x="52496" y="25828" />
+				<node x="52108" y="27112" />
+				<node x="49036" y="25684" />
+			</territory>
+		</territories>
+		<npc id="20560" count="2" respawnTime="95sec" /> <!-- Trisalim Spider -->
+		<npc id="20561" count="1" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
+		<npc id="20562" count="2" respawnTime="95sec" /> <!-- Spore Zombie -->
 	</spawn>
-	<spawn zone="oren14_2118_23">
-		<territory minZ="-5296" maxZ="-4996">
-			<node x="53344" y="26608" />
-			<node x="55952" y="27268" />
-			<node x="54748" y="28772" />
-			<node x="53096" y="27504" />
-		</territory>
-		<npc id="20557" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Dire Wyrm -->
-		<npc id="20558" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20559" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Rotting Golem -->
+	<spawn name="oren_h_21_18_023">
+		<territories>
+			<territory name="oren_h_21_18_023" minZ="-5096" maxZ="-3596">
+				<node x="50260" y="26768" />
+				<node x="52256" y="27272" />
+				<node x="55456" y="29216" />
+				<node x="53344" y="29504" />
+			</territory>
+		</territories>
+		<npc id="20558" count="3" respawnTime="95sec" /> <!-- Rotting tree -->
+		<npc id="20559" count="2" respawnTime="95sec" /> <!-- Rotting Golem -->
+		<npc id="20561" count="3" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
 	</spawn>
-	<spawn zone="oren14_2118_24">
-		<territory minZ="-5268" maxZ="-4968">
-			<node x="51628" y="25932" />
-			<node x="53344" y="26620" />
-			<node x="53108" y="27492" />
-			<node x="51628" y="26564" />
-		</territory>
-		<npc id="20558" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20559" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Rotting Golem -->
-		<npc id="20560" count="1" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Spider -->
-	</spawn>
-	<spawn zone="oren14_2118_25">
-		<territory minZ="-5148" maxZ="-4448">
-			<node x="49964" y="25308" />
-			<node x="50000" y="25708" />
-			<node x="49020" y="25880" />
-			<node x="47204" y="25156" />
-			<node x="46872" y="22660" />
-			<node x="49176" y="24460" />
-		</territory>
-		<npc id="20560" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Spider -->
-		<npc id="20561" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
-		<npc id="20562" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Spore Zombie -->
-	</spawn>
-	<spawn zone="oren14_2118_26">
-		<territory minZ="-5292" maxZ="-4592">
-			<node x="45472" y="21880" />
-			<node x="46876" y="22656" />
-			<node x="47184" y="25160" />
-			<node x="44224" y="25536" />
-			<node x="42872" y="24352" />
-		</territory>
-		<npc id="20558" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Rotting tree -->
-		<npc id="20560" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Spider -->
-		<npc id="20561" count="2" respawnDelay="27" respawnRandom="5" /> <!-- Trisalim Tarantula -->
-		<npc id="20562" count="3" respawnDelay="27" respawnRandom="5" /> <!-- Spore Zombie -->
+	<spawn name="oren_h_21_18_024">
+		<territories>
+			<territory name="oren_h_21_18_024" minZ="-5216" maxZ="-3916">
+				<node x="43044" y="21924" />
+				<node x="45328" y="21860" />
+				<node x="48528" y="24988" />
+				<node x="44496" y="26280" />
+				<node x="41752" y="25864" />
+				<node x="40972" y="24244" />
+			</territory>
+		</territories>
+		<npc id="20557" count="6" respawnTime="95sec" /> <!-- Dire Wyrm -->
+		<npc id="20559" count="6" respawnTime="95sec" /> <!-- Rotting Golem -->
+		<npc id="20561" count="6" respawnTime="95sec" /> <!-- Trisalim Tarantula -->
+		<npc id="20562" count="6" respawnTime="95sec" /> <!-- Spore Zombie -->
 	</spawn>
 </list>

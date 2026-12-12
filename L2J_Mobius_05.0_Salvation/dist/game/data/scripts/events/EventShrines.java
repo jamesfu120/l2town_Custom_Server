@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
+ * This class handles the logic for {@code EventShrine} objects within game events.<br>
+ * It manages interactions and behaviors triggered by these shrines during active events.
  * @author hlwrave, Mobius
  * @Add in event config.xml enableShrines="true" after event name to enable them.
  */
@@ -54,27 +56,44 @@ public class EventShrines extends Script
 		ZONE_TRIGGERS.put(11022, 16256292); // Talking Island
 	}
 	
+	/**
+	 * Initializes the {@code EventShrines} script.<br>
+	 * This constructor registers all required zone IDs from the {@code ZONE_TRIGGERS} map.
+	 */
 	public EventShrines()
 	{
 		addEnterZoneId(ZONE_TRIGGERS.keySet());
 	}
 	
+	/**
+	 * Handles the logic when a creature enters a specific zone.<br>
+	 * This method checks if the {@code creature} is a player and sends an {@code OnEventTrigger} packet based on the {@code ZoneType}.<br>
+	 * It determines whether to activate or deactivate shrines based on the current server configuration.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isPlayer())
 		{
+			final int zoneId = zone.getId();
 			if (EventShrineManager.getInstance().areShrinesEnabled())
 			{
-				creature.sendPacket(new OnEventTrigger(ZONE_TRIGGERS.get(zone.getId()), true));
+				creature.sendPacket(new OnEventTrigger(ZONE_TRIGGERS.get(zoneId), true));
 			}
 			else // Deactivate shrine.
 			{
-				creature.sendPacket(new OnEventTrigger(ZONE_TRIGGERS.get(zone.getId()) + 2, true));
+				creature.sendPacket(new OnEventTrigger(ZONE_TRIGGERS.get(zoneId) + 2, true));
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EventShrines} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EventShrines();

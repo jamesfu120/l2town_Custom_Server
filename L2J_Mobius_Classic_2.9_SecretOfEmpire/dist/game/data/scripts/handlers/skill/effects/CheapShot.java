@@ -21,14 +21,26 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code CheapShot} skill effect.<br>
+ * This class manages how the effect applies to targets during combat.
  * @author Sdw
  */
 public class CheapShot extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code CheapShot} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the initial values for this effect.
+	 */
 	public CheapShot(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the specific flags associated with {@code CheapShot}.
+	 * @return The {@code long} value representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

@@ -33,7 +33,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -49,6 +48,7 @@ import java.util.logging.Level;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
+import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.LoginServerThread;
 import org.l2jmobius.gameserver.ai.CreatureAI;
@@ -58,7 +58,6 @@ import org.l2jmobius.gameserver.ai.SummonAI;
 import org.l2jmobius.gameserver.cache.RelationCache;
 import org.l2jmobius.gameserver.communitybbs.BB.Forum;
 import org.l2jmobius.gameserver.communitybbs.Manager.ForumsBBSManager;
-import org.l2jmobius.gameserver.config.AttendanceRewardsConfig;
 import org.l2jmobius.gameserver.config.CeremonyOfChaosConfig;
 import org.l2jmobius.gameserver.config.FeatureConfig;
 import org.l2jmobius.gameserver.config.GeneralConfig;
@@ -67,8 +66,6 @@ import org.l2jmobius.gameserver.config.OlympiadConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.PvpConfig;
 import org.l2jmobius.gameserver.config.RatesConfig;
-import org.l2jmobius.gameserver.config.RelicSystemConfig;
-import org.l2jmobius.gameserver.config.custom.DualboxCheckConfig;
 import org.l2jmobius.gameserver.config.custom.FactionSystemConfig;
 import org.l2jmobius.gameserver.config.custom.FakePlayersConfig;
 import org.l2jmobius.gameserver.config.custom.FreeMountsConfig;
@@ -83,40 +80,31 @@ import org.l2jmobius.gameserver.config.custom.PvpTitleColorConfig;
 import org.l2jmobius.gameserver.config.custom.RebirthConfig;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.data.holders.AccessLevel;
-import org.l2jmobius.gameserver.data.holders.CollectionDataHolder;
-import org.l2jmobius.gameserver.data.holders.PetData;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
 import org.l2jmobius.gameserver.data.holders.PetLevelData;
 import org.l2jmobius.gameserver.data.holders.PreparedMultisellListHolder;
-import org.l2jmobius.gameserver.data.holders.RecipeHolder;
-import org.l2jmobius.gameserver.data.holders.RelicCollectionDataHolder;
 import org.l2jmobius.gameserver.data.holders.RelicDataHolder;
 import org.l2jmobius.gameserver.data.holders.SellBuffHolder;
 import org.l2jmobius.gameserver.data.holders.TimedHuntingZoneHolder;
 import org.l2jmobius.gameserver.data.holders.TrainingHolder;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
-import org.l2jmobius.gameserver.data.sql.CharSummonTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.sql.OfflinePlayTable;
 import org.l2jmobius.gameserver.data.sql.OfflineTraderTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
+import org.l2jmobius.gameserver.data.sql.SummonEffectTable;
+import org.l2jmobius.gameserver.data.sql.SummonInfoTable;
 import org.l2jmobius.gameserver.data.xml.AdminData;
-import org.l2jmobius.gameserver.data.xml.AttendanceRewardData;
 import org.l2jmobius.gameserver.data.xml.CategoryData;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
-import org.l2jmobius.gameserver.data.xml.CollectionData;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.data.xml.ExperienceLossData;
-import org.l2jmobius.gameserver.data.xml.HennaData;
 import org.l2jmobius.gameserver.data.xml.ItemData;
 import org.l2jmobius.gameserver.data.xml.MapRegionData;
 import org.l2jmobius.gameserver.data.xml.NewQuestData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.data.xml.NpcNameLocalisationData;
-import org.l2jmobius.gameserver.data.xml.OptionData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.PlayerTemplateData;
-import org.l2jmobius.gameserver.data.xml.RecipeData;
-import org.l2jmobius.gameserver.data.xml.RelicCollectionData;
-import org.l2jmobius.gameserver.data.xml.RelicData;
 import org.l2jmobius.gameserver.data.xml.SendMessageLocalisationData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.data.xml.SkillTreeData;
@@ -141,33 +129,42 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.Sex;
 import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.SubclassInfoType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.actor.holders.creature.TimeStamp;
 import org.l2jmobius.gameserver.entity.actor.holders.player.ArenaParticipantsHolder;
-import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceInfoHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Attendance;
 import org.l2jmobius.gameserver.entity.actor.holders.player.AutoPlaySettingsHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.player.AutoUseSettingsHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.ChallengePoint;
 import org.l2jmobius.gameserver.entity.actor.holders.player.ClientSettings;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CollectionList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.ContactList;
-import org.l2jmobius.gameserver.entity.actor.holders.player.CrossEventHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CrossEventProgress;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.CursedWeapon;
 import org.l2jmobius.gameserver.entity.actor.holders.player.DamageTakenHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.DeathPenalty;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Duel;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Friends;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.HuntPass;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Macro;
 import org.l2jmobius.gameserver.entity.actor.holders.player.MacroList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.MovieHolder;
-import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerCollectionData;
-import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicCollectionData;
-import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
+import org.l2jmobius.gameserver.entity.actor.holders.player.OfflineMode;
+import org.l2jmobius.gameserver.entity.actor.holders.player.PremiumItemList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Radar;
 import org.l2jmobius.gameserver.entity.actor.holders.player.RankingHistory;
 import org.l2jmobius.gameserver.entity.actor.holders.player.RankingHistoryDataHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcuts;
 import org.l2jmobius.gameserver.entity.actor.holders.player.SubClassHolder;
-import org.l2jmobius.gameserver.entity.actor.holders.player.TeleportBookmark;
+import org.l2jmobius.gameserver.entity.actor.holders.player.TeleportBookmarkList;
 import org.l2jmobius.gameserver.entity.actor.instance.AirShip;
 import org.l2jmobius.gameserver.entity.actor.instance.Boat;
 import org.l2jmobius.gameserver.entity.actor.instance.ControlTower;
@@ -186,10 +183,8 @@ import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
 import org.l2jmobius.gameserver.entity.actor.status.PlayerStatus;
 import org.l2jmobius.gameserver.entity.actor.tasks.player.DismountTask;
 import org.l2jmobius.gameserver.entity.actor.tasks.player.FameTask;
-import org.l2jmobius.gameserver.entity.actor.tasks.player.HennaDurationTask;
 import org.l2jmobius.gameserver.entity.actor.tasks.player.InventoryEnableTask;
 import org.l2jmobius.gameserver.entity.actor.tasks.player.PetFeedTask;
-import org.l2jmobius.gameserver.entity.actor.tasks.player.RecoGiveTask;
 import org.l2jmobius.gameserver.entity.actor.tasks.player.RentPetTask;
 import org.l2jmobius.gameserver.entity.actor.tasks.player.ResetChargesTask;
 import org.l2jmobius.gameserver.entity.actor.tasks.player.ResetSoulsTask;
@@ -224,7 +219,6 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.holders.ItemSkillHolder;
-import org.l2jmobius.gameserver.entity.item.holders.PremiumItem;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.ActionType;
 import org.l2jmobius.gameserver.entity.item.type.ArmorType;
@@ -255,7 +249,6 @@ import org.l2jmobius.gameserver.managers.FortSiegeManager;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.managers.HandysBlockCheckerManager;
 import org.l2jmobius.gameserver.managers.IdManager;
-import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.managers.ItemManager;
 import org.l2jmobius.gameserver.managers.ItemsOnGroundManager;
 import org.l2jmobius.gameserver.managers.MatchingRoomManager;
@@ -266,7 +259,7 @@ import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.managers.SellBuffsManager;
 import org.l2jmobius.gameserver.managers.SiegeManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
-import org.l2jmobius.gameserver.managers.events.CrossEventManager;
+import org.l2jmobius.gameserver.managers.games.AerialCleftManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
@@ -274,8 +267,6 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayableExpChanged;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerAbilityPointsChanged;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerFameChanged;
-import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerHennaAdd;
-import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerHennaRemove;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerItemEquip;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogout;
@@ -300,17 +291,14 @@ import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadFightHistory;
 import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadGameManager;
 import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadGameTask;
 import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
-import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadMode;
-import org.l2jmobius.gameserver.mechanics.options.Options;
 import org.l2jmobius.gameserver.mechanics.punishment.PunishmentAffect;
 import org.l2jmobius.gameserver.mechanics.punishment.PunishmentType;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
-import org.l2jmobius.gameserver.mechanics.script.timers.TimerHolder;
+import org.l2jmobius.gameserver.mechanics.script.ScriptTimer;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.siege.CastleSide;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
@@ -320,6 +308,7 @@ import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.mechanics.skill.AmmunitionSkillList;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
+import org.l2jmobius.gameserver.mechanics.skill.MountEnabledSkillList;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCastingType;
@@ -328,6 +317,7 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillUseHolder;
+import org.l2jmobius.gameserver.mechanics.skill.replacement.SkillReplacementList;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
@@ -345,12 +335,13 @@ import org.l2jmobius.gameserver.network.enums.HtmlActionScope;
 import org.l2jmobius.gameserver.network.enums.PartySmallWindowUpdateType;
 import org.l2jmobius.gameserver.network.enums.StatusUpdateType;
 import org.l2jmobius.gameserver.network.enums.UserInfoType;
+import org.l2jmobius.gameserver.network.holders.ClientHardwareInfoHolder;
 import org.l2jmobius.gameserver.network.holders.RequestPartner;
 import org.l2jmobius.gameserver.network.holders.TradeList;
-import org.l2jmobius.gameserver.network.serverpackets.AbnormalStatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractHtmlPacket;
 import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillList;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.network.serverpackets.ChairSit;
 import org.l2jmobius.gameserver.network.serverpackets.ChangeWaitType;
 import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
@@ -382,7 +373,6 @@ import org.l2jmobius.gameserver.network.serverpackets.ExUserBoostStat;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoAbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoAddMDefend;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoAddPDefend;
-import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoCubic;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoEquipSlot;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoInvenWeight;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserViewInfoParameter;
@@ -391,12 +381,9 @@ import org.l2jmobius.gameserver.network.serverpackets.GetOnVehicle;
 import org.l2jmobius.gameserver.network.serverpackets.HennaInfo;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.ItemList;
-import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.MyTargetSelected;
 import org.l2jmobius.gameserver.network.serverpackets.NicknameChanged;
-import org.l2jmobius.gameserver.network.serverpackets.ObservationMode;
-import org.l2jmobius.gameserver.network.serverpackets.ObservationReturn;
 import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListDelete;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListUpdate;
@@ -436,10 +423,8 @@ import org.l2jmobius.gameserver.network.serverpackets.friend.FriendStatus;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimeRestrictFieldDieLimitTime;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZoneExit;
 import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExBloodyCoinCount;
-import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMode;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestDialog;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotificationAll;
-import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsActiveInfo;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsCollectionInfo;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsExchangeList;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
@@ -483,12 +468,6 @@ public class Player extends Playable
 	private static final String UPDATE_CHARACTER_ACCESS = "UPDATE characters SET accesslevel = ? WHERE charId = ?";
 	private static final String RESTORE_CHARACTER = "SELECT * FROM characters WHERE charId=?";
 	
-	// Character Teleport Bookmark:
-	private static final String INSERT_TP_BOOKMARK = "INSERT INTO character_tpbookmark (charId,Id,x,y,z,icon,tag,name) values (?,?,?,?,?,?,?,?)";
-	private static final String UPDATE_TP_BOOKMARK = "UPDATE character_tpbookmark SET icon=?,tag=?,name=? where charId=? AND Id=?";
-	private static final String RESTORE_TP_BOOKMARK = "SELECT Id,x,y,z,icon,tag,name FROM character_tpbookmark WHERE charId=?";
-	private static final String DELETE_TP_BOOKMARK = "DELETE FROM character_tpbookmark WHERE charId=? AND Id=?";
-	
 	// Character Subclass SQL String Definitions:
 	private static final String RESTORE_CHAR_SUBCLASSES = "SELECT class_id,exp,sp,level,vitality_points,class_index,dual_class FROM character_subclasses WHERE charId=? ORDER BY class_index ASC";
 	private static final String ADD_CHAR_SUBCLASS = "INSERT INTO character_subclasses (charId,class_id,exp,sp,level,vitality_points,class_index,dual_class) VALUES (?,?,?,?,?,?,?,?)";
@@ -496,37 +475,10 @@ public class Player extends Playable
 	private static final String DELETE_CHAR_SUBCLASS = "DELETE FROM character_subclasses WHERE charId=? AND class_index=?";
 	
 	// Character Henna SQL String Definitions:
-	private static final String RESTORE_CHAR_HENNAS = "SELECT slot,symbol_id FROM character_hennas WHERE charId=? AND class_index=?";
-	private static final String ADD_CHAR_HENNA = "REPLACE INTO character_hennas (charId,symbol_id,slot,class_index) VALUES (?,?,?,?)";
 	private static final String DELETE_CHAR_HENNA = "DELETE FROM character_hennas WHERE charId=? AND slot=? AND class_index=?";
 	
 	// Character Shortcut SQL String Definitions:
 	private static final String DELETE_CHAR_SHORTCUTS = "DELETE FROM character_shortcuts WHERE charId=? AND class_index=?";
-	
-	// Character Collections list
-	private static final String INSERT_COLLECTION = "REPLACE INTO collections (`accountName`, `itemId`, `collectionId`, `index`) VALUES (?, ?, ?, ?)";
-	private static final String RESTORE_COLLECTION = "SELECT * FROM collections WHERE accountName=? ORDER BY `index`";
-	private static final String DELETE_COLLECTION_FAVORITE = "DELETE FROM collection_favorites WHERE accountName=?";
-	private static final String INSERT_COLLECTION_FAVORITE = "REPLACE INTO collection_favorites (`accountName`, `collectionId`) VALUES (?, ?)";
-	private static final String RESTORE_COLLECTION_FAVORITE = "SELECT * FROM collection_favorites WHERE accountName=?";
-	
-	// Character Relics list
-	private static final String INSERT_RELICS = "REPLACE INTO relics (`accountName`, `relicId`, `relicLevel`, `relicCount`, `relicIndex`, `relicSummonTime`, `replaceAttemptsUsed`) VALUES (?, ?, ?, ?, ?, ?, ?)";
-	private static final String REPLACE_PENDING_RELIC = "UPDATE relics SET relicId=?, relicIndex=?, replaceAttemptsUsed=? WHERE accountName=? AND relicId=? AND relicIndex=? AND relicCount=1 AND replaceAttemptsUsed=?";
-	private static final String CONFIRM_PENDING_RELIC = "UPDATE relics SET relicIndex=0, relicCount=0, relicSummonTime=0, replaceAttemptsUsed=0 WHERE accountName=? AND relicId=? AND relicIndex=? AND relicCount=1";
-	private static final String INCREMENT_REGISTERED_RELIC = "UPDATE relics SET relicCount=relicCount+1 WHERE accountName=? AND relicId=? AND relicIndex=0";
-	private static final String DELETE_PENDING_RELIC = "DELETE FROM relics WHERE accountName=? AND relicId=? AND relicIndex=? AND relicCount=1";
-	private static final String RESTORE_RELICS = "SELECT * FROM relics WHERE accountName=? ORDER BY `relicId`, `relicIndex`";
-	private static final String DELETE_RELICS = "DELETE FROM relics WHERE accountName=? AND relicId=? AND relicLevel=? AND relicCount=? AND relicIndex=? AND relicSummonTime=?";
-	
-	// Character Relics Collections list
-	private static final String INSERT_RELICS_COLLECTION = "REPLACE INTO relic_collections (`accountName`, `relicId`, `relicLevel`, `relicCollectionId`, `index`) VALUES (?, ?, ?, ?, ?)";
-	private static final String RESTORE_RELICS_COLLECTION = "SELECT * FROM relic_collections WHERE accountName=? ORDER BY `relicCollectionId`";
-	
-	// Character Recipe List Save
-	private static final String DELETE_CHAR_RECIPE_SHOP = "DELETE FROM character_recipeshoplist WHERE charId=?";
-	private static final String INSERT_CHAR_RECIPE_SHOP = "REPLACE INTO character_recipeshoplist (`charId`, `recipeId`, `price`, `index`) VALUES (?, ?, ?, ?)";
-	private static final String RESTORE_CHAR_RECIPE_SHOP = "SELECT * FROM character_recipeshoplist WHERE charId=? ORDER BY `index`";
 	
 	public static final String NEWBIE_KEY = "NEWBIE";
 	
@@ -548,7 +500,7 @@ public class Player extends Playable
 	private String _htmlPrefix = "";
 	
 	private volatile boolean _isOnline = false;
-	private boolean _offlinePlay = false;
+	private final OfflineMode _offlineMode = new OfflineMode(this);
 	private boolean _enteredWorld = false;
 	private long _onlineTime;
 	private long _onlineBeginTime;
@@ -563,6 +515,7 @@ public class Player extends Playable
 	private ScheduledFuture<?> _storageCountTask;
 	private ScheduledFuture<?> _userBoostStatTask;
 	private ScheduledFuture<?> _abnormalVisualEffectTask;
+	private ScheduledFuture<?> _effectUserInfoUpdateTask;
 	private ScheduledFuture<?> _updateAndBroadcastStatusTask;
 	private ScheduledFuture<?> _broadcastCharInfoTask;
 	private ScheduledFuture<?> _broadcastStatusUpdateTask;
@@ -576,7 +529,7 @@ public class Player extends Playable
 	
 	/** Data for mounted pets. */
 	private int _controlItemId;
-	private PetData _data;
+	private PetDataHolder _data;
 	private PetLevelData _leveldata;
 	private int _curFeed;
 	protected Future<?> _mountFeedTask;
@@ -592,6 +545,7 @@ public class Player extends Playable
 	
 	/** The Experience of the Player before the last Death Penalty */
 	private long _expBeforeDeath;
+	private final Object _expSpLock = new Object();
 	
 	/** The number of player killed during a PvP (the player killed was PvP Flagged) */
 	private int _pvpKills;
@@ -633,7 +587,7 @@ public class Player extends Playable
 	
 	private int _bookmarkslot = 0; // The Teleport Bookmark Slot
 	
-	private final Map<Integer, TeleportBookmark> _tpbookmarks = new ConcurrentSkipListMap<>();
+	private final TeleportBookmarkList _teleportBookmarks = new TeleportBookmarkList(this);
 	
 	private boolean _canFeed;
 	private boolean _isInSiege;
@@ -667,36 +621,27 @@ public class Player extends Playable
 	private boolean _inCrystallize;
 	private volatile boolean _isCrafting;
 	
-	private long _offlineShopStart = 0;
+	/** The recipe book and manufacture shop of the Player */
+	private final RecipeBook _recipeBook = new RecipeBook(this);
 	
-	/** The table containing all RecipeList of the Player */
-	private final Map<Integer, RecipeHolder> _dwarvenRecipeBook = new ConcurrentSkipListMap<>();
-	private final Map<Integer, RecipeHolder> _commonRecipeBook = new ConcurrentSkipListMap<>();
-	
-	/** Premium Items */
-	private final Map<Integer, PremiumItem> _premiumItems = new ConcurrentSkipListMap<>();
+	private final PremiumItemList _premiumItemList = new PremiumItemList(this);
 	
 	/** True if the Player is sitting */
 	private boolean _waitTypeSitting;
 	private boolean _sittingInProgress;
+	private int _throneId;
 	
 	/** Location before entering Observer Mode */
 	private Location _lastLoc;
-	private boolean _observerMode = false;
+	private final ObserverMode _observerMode = new ObserverMode(this);
+	private boolean _freeLook = false;
 	
 	/** Stored from last ValidatePosition **/
 	private final Location _lastServerPosition = new Location(0, 0, 0);
 	
 	private final AtomicBoolean _blinkActive = new AtomicBoolean();
 	
-	/** The number of recommendation obtained by the Player */
-	private int _recomHave; // How much I was recommended by others.
-	/** The number of recommendation that the Player can give */
-	private int _recomLeft; // How many recommendations I can give to others.
-	/** Recommendation task **/
-	private ScheduledFuture<?> _recoGiveTask;
-	/** Recommendation Two Hours bonus **/
-	protected boolean _recoTwoHoursGiven = false;
+	private final Recommendations _recommendations = new Recommendations(this);
 	
 	private final PlayerInventory _inventory = new PlayerInventory(this);
 	private final PlayerFreight _freight = new PlayerFreight(this);
@@ -705,7 +650,6 @@ public class Player extends Playable
 	private PrivateStoreType _privateStoreType = PrivateStoreType.NONE;
 	private TradeList _activeTradeList;
 	private ItemContainer _activeWarehouse;
-	private Map<Integer, Long> _manufactureItems;
 	private String _storeName = "";
 	private TradeList _sellList;
 	private TradeList _buyList;
@@ -745,10 +689,7 @@ public class Player extends Playable
 	private final Set<Player> _snoopListener = ConcurrentHashMap.newKeySet();
 	private final Set<Player> _snoopedPlayer = ConcurrentHashMap.newKeySet();
 	
-	/** Hennas */
-	private final Henna[] _henna = new Henna[4];
-	private final Map<BaseStat, Integer> _hennaBaseStats = new ConcurrentHashMap<>();
-	private final Map<Integer, ScheduledFuture<?>> _hennaRemoveSchedules = new ConcurrentHashMap<>(4);
+	private final HennaList _hennas = new HennaList(this);
 	
 	private static final String SYMBOL_POINTS_VAR = "SYMBOL_POINTS";
 	
@@ -833,6 +774,7 @@ public class Player extends Playable
 	
 	// Protects a char from aggro mobs when getting up from fake death.
 	private long _recentFakeDeathEndTime = 0;
+	private final Set<Integer> _fakeDeathWatchers = ConcurrentHashMap.newKeySet();
 	
 	/** The fists Weapon of the Player (used when no weapon is equipped) */
 	private Weapon _fistsWeaponItem;
@@ -849,12 +791,12 @@ public class Player extends Playable
 	
 	protected boolean _inventoryDisable = false;
 	/** Player's cubics. */
-	private final Map<Integer, Cubic> _cubics = new ConcurrentSkipListMap<>();
+	private final CubicList _cubics = new CubicList(this);
 	/** Active shots. */
 	protected Set<Integer> _activeSoulShots = ConcurrentHashMap.newKeySet();
 	/** Active Brooch Jewels **/
 	private BroochJewel _activeRubyJewel = null;
-	private BroochJewel _activeShappireJewel = null;
+	private BroochJewel _activeSapphireJewel = null;
 	
 	private int _lastAmmunitionId = 0;
 	
@@ -928,12 +870,6 @@ public class Player extends Playable
 	private int _clientZ;
 	private int _clientHeading;
 	
-	// During fall validations will be disabled for 1000 ms.
-	private static final int FALLING_VALIDATION_DELAY = 1000;
-	private volatile long _fallingTimestamp = 0;
-	private volatile int _fallingDamage = 0;
-	private Future<?> _fallingDamageTask = null;
-	
 	private int _multiSocialTarget = 0;
 	private int _multiSociaAction = 0;
 	
@@ -949,8 +885,7 @@ public class Player extends Playable
 	
 	/** Map containing all custom skills of this player. */
 	private Map<Integer, Skill> _customSkills = null;
-	private final Map<Integer, Integer> _replacedSkills = new ConcurrentHashMap<>(1);
-	private final Map<Integer, Integer> _originalSkills = new ConcurrentHashMap<>(1);
+	private volatile SkillReplacementList _skillReplacementList;
 	
 	private final OlympiadFightHistory _olympiadFightHistory = new OlympiadFightHistory(this);
 	
@@ -960,27 +895,50 @@ public class Player extends Playable
 	
 	private final Fishing _fishing = new Fishing(this);
 	
+	/**
+	 * Updates the last recorded timestamp for the {@code pvpFlag}.<br>
+	 * This value is used to track when the PvP status was last modified.
+	 * @param time The new timestamp to set for the PvP flag.
+	 */
 	public void setPvpFlagLasts(long time)
 	{
 		_pvpFlagLasts = time;
 	}
 	
+	/**
+	 * Retrieves the last time the {@code pvpFlag} was updated.<br>
+	 * This value is returned as a {@code long} timestamp.
+	 * @return The last update time for the PvP flag.
+	 */
 	public long getPvpFlagLasts()
 	{
 		return _pvpFlagLasts;
 	}
 	
+	/**
+	 * Enables the PvP flag for this player.<br>
+	 * This method sets the status to {@code 1}.<br>
+	 * It also registers this player with the {@code PvpFlagTaskManager}.
+	 */
 	public void startPvPFlag()
 	{
 		updatePvPFlag(1);
 		PvpFlagTaskManager.getInstance().add(this);
 	}
 	
+	/**
+	 * Stops the PvP registration task for this player.<br>
+	 * This method removes the current player from the {@code PvpFlagTaskManager}.
+	 */
 	public void stopPvpRegTask()
 	{
 		PvpFlagTaskManager.getInstance().remove(this);
 	}
 	
+	/**
+	 * Stops the PvP registration task.<br>
+	 * Sets the PvP flag value to {@code 0}.
+	 */
 	public void stopPvPFlag()
 	{
 		stopPvpRegTask();
@@ -1018,16 +976,18 @@ public class Player extends Playable
 		34501, // Conquest Ability Fire Totem
 		34500, // Conquest Ability Battle Soul
 		34495, // Conquest Ability Primordial Fire Source
+		62240, // Tenacity Reward (Cave of Trials buff)
 	};
 	
 	// Save responder name for log it.
 	private String _lastPetitionGmName = null;
 	
 	private boolean _hasCharmOfCourage = false;
+	private ScheduledFuture<?> _charmOfCourageTask;
 	
 	private final Set<Integer> _whisperers = ConcurrentHashMap.newKeySet();
 	
-	private long _attendanceDelay;
+	private final Attendance _attendance = new Attendance(this);
 	
 	private final AutoPlaySettingsHolder _autoPlaySettings = new AutoPlaySettingsHolder();
 	private final AutoUseSettingsHolder _autoUseSettings = new AutoUseSettingsHolder();
@@ -1038,14 +998,12 @@ public class Player extends Playable
 	
 	private final HomunculusList _homunculusList = new HomunculusList(this);
 	
-	private final List<PlayerCollectionData> _collections = new ArrayList<>();
-	private final List<Integer> _collectionFavorites = new ArrayList<>();
+	private final CollectionList _collections = new CollectionList(this);
 	
-	private int _crossAdvancedReward;
-	private final List<CrossEventHolder> _crossCell = new ArrayList<>();
+	private final CrossEventProgress _crossEventProgress = new CrossEventProgress(this);
 	
-	private final List<PlayerRelicCollectionData> _relicCollections = new ArrayList<>();
-	private final List<PlayerRelicData> _relics = Collections.synchronizedList(new ArrayList<>());
+	private final RelicList _relics = new RelicList(this);
+	private final DeathPenalty _deathPenalty = new DeathPenalty(this);
 	private HeroBookInfoHolder _heroBookInfo = null;
 	
 	private final HuntPass _huntPass;
@@ -1054,23 +1012,36 @@ public class Player extends Playable
 	
 	private final RankingHistory _rankingHistory;
 	
-	private final List<QuestTimer> _questTimers = new ArrayList<>();
-	private final List<TimerHolder<?>> _timerHolders = new ArrayList<>();
+	private final List<ScriptTimer> _scriptTimers = new ArrayList<>();
 	
 	// Selling buffs system
 	private boolean _isSellingBuffs = false;
 	private List<SellBuffHolder> _sellingBuffs = null;
 	
+	/**
+	 * Checks if the player is currently selling buffs.
+	 * @return {@code true} if the player is selling buffs, {@code false} otherwise.
+	 */
 	public boolean isSellingBuffs()
 	{
 		return _isSellingBuffs;
 	}
 	
+	/**
+	 * Updates the status of whether selling buffs is enabled.<br>
+	 * This method sets the internal flag to {@code true} or {@code false}.
+	 * @param value The new state for selling buffs.
+	 */
 	public void setSellingBuffs(boolean value)
 	{
 		_isSellingBuffs = value;
 	}
 	
+	/**
+	 * Retrieves the list of active selling buffs.<br>
+	 * This method ensures that a non-null {@code List} is returned.
+	 * @return a {@code List} of {@code SellBuffHolder} objects.
+	 */
 	public List<SellBuffHolder> getSellingBuffs()
 	{
 		if (_sellingBuffs == null)
@@ -1084,6 +1055,11 @@ public class Player extends Playable
 	// Player client settings
 	private ClientSettings _clientSettings;
 	
+	/**
+	 * Retrieves the settings for the current client.<br>
+	 * If the settings have not been initialized, they will be created now.
+	 * @return the {@code ClientSettings} object associated with this player.
+	 */
 	public ClientSettings getClientSettings()
 	{
 		if (_clientSettings == null)
@@ -1095,19 +1071,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Create a new Player and add it in the characters table of the database.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Create a new Player with an account name</li>
-	 * <li>Set the name, the Hair Style, the Hair Color and the Face type of the Player</li>
-	 * <li>Add the player in the characters table of the database</li>
-	 * </ul>
-	 * @param template The PlayerTemplate to apply to the Player
-	 * @param accountName The name of the Player
-	 * @param name The name of the Player
-	 * @param app the player's appearance
-	 * @return The Player added to the database or null
+	 * Creates a new {@code Player} instance based on the provided template.<br>
+	 * This method initializes the character data and saves it to the database.<br>
+	 * It returns {@code null} if the database operation fails.
+	 * @param template The {@code PlayerTemplate} used to define the character's base stats.
+	 * @param accountName The name of the account this player belongs to.
+	 * @param name The display name of the character.
+	 * @param app The {@code PlayerAppearance} data for the character.
+	 * @return A new {@code Player} object if successful, or {@code null} otherwise.
 	 */
 	public static Player create(PlayerTemplate template, String accountName, String name, PlayerAppearance app)
 	{
@@ -1127,18 +1098,23 @@ public class Player extends Playable
 		player.setBaseClass(player.getPlayerClass());
 		
 		// Give 20 recommendations.
-		player.setRecomLeft(20);
+		player.getRecommendations().setLeft(20);
 		
 		// Add the player in the characters table of the database.
 		if (player.createDb())
 		{
-			CharInfoTable.getInstance().addName(player);
+			PlayerInfoTable.getInstance().addName(player);
 			return player;
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Retrieves the name of the player.<br>
+	 * If names are hidden during an olympiad, it returns the class name instead.
+	 * @return The name of the player as a {@code String}.
+	 */
 	@Override
 	public String getName()
 	{
@@ -1150,11 +1126,21 @@ public class Player extends Playable
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the name of the current conquest.
+	 * @return The {@code String} representing the conquest name.
+	 */
 	public String getConquestName()
 	{
 		return _conquestName;
 	}
 	
+	/**
+	 * Sets the name of the current conquest for the player.<br>
+	 * This method updates the {@code PlayerVariables} and saves them to the database.<br>
+	 * If the provided value is {@code null}, it removes the conquest name from the variables.
+	 * @param conquestName The name of the conquest to set.
+	 */
 	public void setConquestName(String conquestName)
 	{
 		_conquestName = conquestName;
@@ -1172,21 +1158,43 @@ public class Player extends Playable
 		variables.storeMe();
 	}
 	
+	/**
+	 * Retrieves the name of the account associated with this player.<br>
+	 * It returns the local {@code _accountName} if no client is connected.<br>
+	 * Otherwise, it retrieves the name from the active {@code _client}.
+	 * @return The account name as a {@code String}.
+	 */
 	public String getAccountName()
 	{
 		return _client == null ? _accountName : _client.getAccountName();
 	}
 	
+	/**
+	 * Retrieves the account name associated with this player.<br>
+	 * This method returns the {@code String} value stored in the internal account name field.
+	 * @return The account name of the player as a {@code String}.
+	 */
 	public String getAccountNamePlayer()
 	{
 		return _accountName;
 	}
 	
+	/**
+	 * Retrieves the characters associated with this account.
+	 * @return a {@code Map<Integer, String>} where keys are character IDs and values are names.
+	 */
 	public Map<Integer, String> getAccountChars()
 	{
 		return _chars;
 	}
 	
+	/**
+	 * Calculates the relationship status between this player and a target {@code Player}.<br>
+	 * This method checks for various connections such as clan membership, party status, and siege states.<br>
+	 * It returns a bitmask of all applicable relations based on the current game state.
+	 * @param target The {@code Player} to check the relationship against.
+	 * @return A {@code long} value representing the combined relation flags.
+	 */
 	public long getRelation(Player target)
 	{
 		final Clan clan = getClan();
@@ -1196,7 +1204,7 @@ public class Player extends Playable
 		if (clan != null)
 		{
 			result |= RelationChanged.RELATION_CLAN_MEMBER;
-			if (clan == target.getClan())
+			if (clan == targetClan)
 			{
 				result |= RelationChanged.RELATION_CLAN_MATE;
 			}
@@ -1215,9 +1223,11 @@ public class Player extends Playable
 		if ((party != null) && (party == target.getParty()))
 		{
 			result |= RelationChanged.RELATION_HAS_PARTY;
-			for (int i = 0; i < party.getMembers().size(); i++)
+			final List<Player> members = party.getMembers();
+			final int memberCount = members.size();
+			for (int i = 0; i < memberCount; i++)
 			{
-				if (party.getMembers().get(i) != this)
+				if (members.get(i) != this)
 				{
 					continue;
 				}
@@ -1273,10 +1283,12 @@ public class Player extends Playable
 			}
 		}
 		
-		if (_siegeState != 0)
+		// Registered attackers and defenders are neutral outside the battlefield.
+		if ((_siegeState != 0) && isInsideZone(ZoneId.SIEGE))
 		{
 			result |= RelationChanged.RELATION_INSIEGE;
-			if (getSiegeState() != target.getSiegeState())
+			// A cursed weapon owner sees every siege participant as an enemy.
+			if ((getSiegeState() != target.getSiegeState()) || target.isCursedWeaponEquipped())
 			{
 				result |= RelationChanged.RELATION_ENEMY;
 			}
@@ -1293,7 +1305,7 @@ public class Player extends Playable
 		
 		if ((clan != null) && (targetClan != null))
 		{
-			final ClanWar war = clan.getWarWith(target.getClan().getId());
+			final ClanWar war = clan.getWarWith(targetClan.getId());
 			if (war != null)
 			{
 				switch (war.getState())
@@ -1337,46 +1349,40 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Retrieve a Player from the characters table of the database and add it in _allObjects of the L2world (call restore method).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Retrieve the Player from the characters table of the database</li>
-	 * <li>Add the Player object in _allObjects</li>
-	 * <li>Set the x,y,z position of the Player and make it invisible</li>
-	 * <li>Update the overloaded status of the Player</li>
-	 * </ul>
-	 * @param objectId Identifier of the object to initialized
-	 * @return The Player loaded from the database
+	 * Loads a {@code Player} object from the database using its unique identifier.<br>
+	 * This method retrieves and restores all data associated with the given ID.
+	 * @param objectId The unique database ID of the player to load.
+	 * @return The loaded {@code Player} instance.
 	 */
 	public static Player load(int objectId)
 	{
 		return restore(objectId);
 	}
 	
+	/**
+	 * Initializes the update intervals and check values for CP and MP.<br>
+	 * These values are used to calculate how often status updates occur based on maximum stats.
+	 */
 	private void initPcStatusUpdateValues()
 	{
-		_cpUpdateInterval = getMaxCp() / 352.0;
-		_cpUpdateIncCheck = getMaxCp();
-		_cpUpdateDecCheck = getMaxCp() - _cpUpdateInterval;
-		_mpUpdateInterval = getMaxMp() / 352.0;
-		_mpUpdateIncCheck = getMaxMp();
-		_mpUpdateDecCheck = getMaxMp() - _mpUpdateInterval;
+		final int maxCp = getMaxCp();
+		_cpUpdateInterval = maxCp / 352.0;
+		_cpUpdateIncCheck = maxCp;
+		_cpUpdateDecCheck = maxCp - _cpUpdateInterval;
+		
+		final int maxMp = getMaxMp();
+		_mpUpdateInterval = maxMp / 352.0;
+		_mpUpdateIncCheck = maxMp;
+		_mpUpdateDecCheck = maxMp - _mpUpdateInterval;
 	}
 	
 	/**
-	 * Constructor of Player (use Creature constructor).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Call the Creature constructor to create an empty _skills slot and copy basic Calculator set to this Player</li>
-	 * <li>Set the name of the Player</li>
-	 * </ul>
-	 * <font color=#FF0000><b><u>Caution</u>: This method SET the level of the Player to 1</b></font>
-	 * @param objectId Identifier of the object to initialized
-	 * @param template The PlayerTemplate to apply to the Player
-	 * @param accountName The name of the account including this Player
-	 * @param app
+	 * Initializes a new {@code Player} instance with the provided data.<br>
+	 * This constructor sets up the basic player properties and internal systems.
+	 * @param objectId The unique identifier for the player object.
+	 * @param template The {@code PlayerTemplate} containing base data.
+	 * @param accountName The name of the associated account.
+	 * @param app The {@code PlayerAppearance} used to define the character's look.
 	 */
 	private Player(int objectId, PlayerTemplate template, String accountName, PlayerAppearance app)
 	{
@@ -1408,57 +1414,96 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Creates a player.
-	 * @param template the player template
-	 * @param accountName the account name
-	 * @param app the player appearance
+	 * Creates a new {@code Player} instance with a generated unique ID.<br>
+	 * This constructor uses the provided template and appearance data.
+	 * @param template The {@code PlayerTemplate} containing base character data.
+	 * @param accountName The name of the user account.
+	 * @param app The {@code PlayerAppearance} defining the visual look.
 	 */
 	private Player(PlayerTemplate template, String accountName, PlayerAppearance app)
 	{
 		this(IdManager.getInstance().getNextId(), template, accountName, app);
 	}
 	
+	/**
+	 * Retrieves the statistics for the player.<br>
+	 * This method calls the parent class to get the {@code PlayerStat}.
+	 * @return the {@code PlayerStat} object.
+	 */
 	@Override
 	public PlayerStat getStat()
 	{
 		return (PlayerStat) super.getStat();
 	}
 	
+	/**
+	 * Initializes the character statistics for this player.<br>
+	 * This method creates a new {@code PlayerStat} object and assigns it to the current instance.
+	 */
 	@Override
 	public void initCharStat()
 	{
 		setStat(new PlayerStat(this));
 	}
 	
+	/**
+	 * Retrieves the current status of the player.<br>
+	 * This method calls the {@code getStatus()} method from the parent class.
+	 * @return the {@code PlayerStatus} object for this player.
+	 */
 	@Override
 	public PlayerStatus getStatus()
 	{
 		return (PlayerStatus) super.getStatus();
 	}
 	
+	/**
+	 * Initializes the {@code PlayerStatus} for this character.<br>
+	 * This method creates a new instance of {@code PlayerStatus} using the current object.<br>
+	 * It is used to set up the status data when the character is loaded.
+	 */
 	@Override
 	public void initCharStatus()
 	{
 		setStatus(new PlayerStatus(this));
 	}
 	
+	/**
+	 * Retrieves the current appearance of the player.<br>
+	 * This method returns the {@code PlayerAppearance} object associated with this character.
+	 * @return the {@code PlayerAppearance} of the player.
+	 */
 	public PlayerAppearance getAppearance()
 	{
 		return _appearance;
 	}
 	
+	/**
+	 * Checks if the hair accessory feature is currently enabled.<br>
+	 * This method retrieves the value from the player variables.<br>
+	 * It returns {@code true} by default if no value is set.
+	 * @return {@code true} if hair accessories are enabled, {@code false} otherwise.
+	 */
 	public boolean isHairAccessoryEnabled()
 	{
 		return getVariables().getBoolean(PlayerVariables.HAIR_ACCESSORY_VARIABLE_NAME, true);
 	}
 	
+	/**
+	 * Enables or disables the hair accessory feature for the player.<br>
+	 * This updates the {@code HAIR_ACCESSORY_VARIABLE_NAME} in the player variables.
+	 * @param enabled The state to set for the hair accessory.
+	 */
 	public void setHairAccessoryEnabled(boolean enabled)
 	{
 		getVariables().set(PlayerVariables.HAIR_ACCESSORY_VARIABLE_NAME, enabled);
 	}
 	
 	/**
-	 * @return the base PlayerTemplate link to the Player.
+	 * Retrieves the base template for this player.<br>
+	 * It returns the template of the original class if it exists.<br>
+	 * Otherwise, it returns the template for the base class.
+	 * @return the {@code PlayerTemplate} associated with the player's class.
 	 */
 	public PlayerTemplate getBaseTemplate()
 	{
@@ -1471,38 +1516,68 @@ public class Player extends Playable
 		return PlayerTemplateData.getInstance().getTemplate(_baseClass);
 	}
 	
+	/**
+	 * Retrieves the original class of the player.<br>
+	 * This method looks up the value stored in the {@code ORIGINAL_CLASS_VAR}.<br>
+	 * It returns a {@code PlayerClass} object or {@code null} if not found.
+	 * @return The {@code PlayerClass} representing the player's original class.
+	 */
 	public PlayerClass getOriginalClass()
 	{
 		return getVariables().getEnum(ORIGINAL_CLASS_VAR, PlayerClass.class, null);
 	}
 	
+	/**
+	 * Updates the original class of the player.<br>
+	 * This method stores the provided {@code PlayerClass} in the internal variables map.
+	 * @param newClass The {@code PlayerClass} to be set as the original class.
+	 */
 	public void setOriginalClass(PlayerClass newClass)
 	{
 		getVariables().set(ORIGINAL_CLASS_VAR, newClass);
 	}
 	
+	/**
+	 * Removes the {@code ORIGINAL_CLASS_VAR} from the variables map.<br>
+	 * This method resets the original class reference for the actor.
+	 */
 	public void resetOriginalClass()
 	{
 		getVariables().remove(ORIGINAL_CLASS_VAR);
 	}
 	
+	/**
+	 * Retrieves the current {@code HuntPass} object.
+	 * @return the {@code HuntPass} associated with this entity.
+	 */
 	public HuntPass getHuntPass()
 	{
 		return _huntPass;
 	}
 	
+	/**
+	 * Retrieves the history of ranking data.<br>
+	 * This method returns a collection of {@code RankingHistoryDataHolder} objects.
+	 * @return A {@code Collection} containing the ranking history data.
+	 */
 	public Collection<RankingHistoryDataHolder> getRankingHistoryData()
 	{
 		return _rankingHistory.getData();
 	}
 	
+	/**
+	 * Retrieves the current amount of challenge points.
+	 * @return the current {@code ChallengePoint} value.
+	 */
 	public ChallengePoint getChallengeInfo()
 	{
 		return _challengePoints;
 	}
 	
 	/**
-	 * @return the PlayerTemplate link to the Player.
+	 * Retrieves the template associated with this player.<br>
+	 * This method returns a {@code PlayerTemplate} object.
+	 * @return the {@code PlayerTemplate} for this entity
 	 */
 	@Override
 	public PlayerTemplate getTemplate()
@@ -1511,198 +1586,150 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param newclass
+	 * Updates the template for this player.<br>
+	 * This method retrieves and sets the data from a {@code PlayerTemplate}.
+	 * @param newclass The class identifier used to find the new template.
 	 */
 	public void setTemplate(PlayerClass newclass)
 	{
 		super.setTemplate(PlayerTemplateData.getInstance().getTemplate(newclass));
 	}
 	
+	/**
+	 * Initializes the artificial intelligence for this player.<br>
+	 * This method creates and returns a new {@code PlayerAI} instance.
+	 * @return the initialized {@code CreatureAI} object.
+	 */
 	@Override
 	protected CreatureAI initAI()
 	{
 		return new PlayerAI(this);
 	}
 	
-	/** Return the Level of the Player. */
+	/**
+	 * Retrieves the current level of the player.<br>
+	 * This method fetches the level from the {@code PlayerStat} object.
+	 * @return The integer value representing the player's level.
+	 */
 	@Override
 	public int getLevel()
 	{
 		return getStat().getLevel();
 	}
 	
+	/**
+	 * Sets the base class for this actor.<br>
+	 * This value determines the primary template used for the entity.
+	 * @param baseClass The {@code int} ID of the base class to set.
+	 */
 	public void setBaseClass(int baseClass)
 	{
 		_baseClass = baseClass;
 	}
 	
+	/**
+	 * Sets the base class ID for the player.<br>
+	 * This method updates the internal {@code _baseClass} field.
+	 * @param playerClass The {@code PlayerClass} object containing the new ID.
+	 */
 	public void setBaseClass(PlayerClass playerClass)
 	{
 		_baseClass = playerClass.getId();
 	}
 	
+	/**
+	 * Checks if the player is currently in a store mode.<br>
+	 * This method returns {@code true} if the private store type is not {@code NONE}.
+	 * @return {@code true} if the player is in a store; {@code false} otherwise.
+	 */
 	public boolean isInStoreMode()
 	{
 		return _privateStoreType != PrivateStoreType.NONE;
 	}
 	
+	/**
+	 * Checks if the player is currently in a store mode.<br>
+	 * This includes buy, sell, or package sell modes.
+	 * @return {@code true} if the player is in any of these modes, {@code false} otherwise.
+	 */
 	public boolean isInStoreSellOrBuyMode()
 	{
 		return (_privateStoreType == PrivateStoreType.BUY) || (_privateStoreType == PrivateStoreType.SELL) || (_privateStoreType == PrivateStoreType.PACKAGE_SELL);
 	}
 	
+	/**
+	 * Checks if the player is currently in the crafting state.
+	 * @return {@code true} if the player is crafting, {@code false} otherwise.
+	 */
 	public boolean isCrafting()
 	{
 		return _isCrafting;
 	}
 	
+	/**
+	 * Updates the crafting status of the actor.<br>
+	 * This method sets whether the character is currently engaged in crafting.
+	 * @param isCrafting The new crafting state to set. Use {@code true} for active and {@code false} for inactive.
+	 */
 	public void setCrafting(boolean isCrafting)
 	{
 		_isCrafting = isCrafting;
 	}
 	
 	/**
-	 * @return a table containing all Common RecipeList of the Player.
+	 * Retrieves the recipe book of this player.
+	 * @return the {@code RecipeBook} of this player.
 	 */
-	public Collection<RecipeHolder> getCommonRecipeBook()
+	public RecipeBook getRecipeBook()
 	{
-		return _commonRecipeBook.values();
+		return _recipeBook;
 	}
 	
 	/**
-	 * @return a table containing all Dwarf RecipeList of the Player.
-	 */
-	public Collection<RecipeHolder> getDwarvenRecipeBook()
-	{
-		return _dwarvenRecipeBook.values();
-	}
-	
-	/**
-	 * Add a new RecipList to the table _commonrecipebook containing all RecipeList of the Player
-	 * @param recipe The RecipeList to add to the _recipebook
-	 * @param saveToDb
-	 */
-	public void registerCommonRecipeList(RecipeHolder recipe, boolean saveToDb)
-	{
-		_commonRecipeBook.put(recipe.getId(), recipe);
-		
-		if (saveToDb)
-		{
-			insertNewRecipeData(recipe.getId(), false);
-		}
-	}
-	
-	/**
-	 * Add a new RecipList to the table _recipebook containing all RecipeList of the Player
-	 * @param recipe The RecipeList to add to the _recipebook
-	 * @param saveToDb
-	 */
-	public void registerDwarvenRecipeList(RecipeHolder recipe, boolean saveToDb)
-	{
-		_dwarvenRecipeBook.put(recipe.getId(), recipe);
-		
-		if (saveToDb)
-		{
-			insertNewRecipeData(recipe.getId(), true);
-		}
-	}
-	
-	/**
-	 * @param recipeId The Identifier of the RecipeList to check in the player's recipe books
-	 * @return {@code true}if player has the recipe on Common or Dwarven Recipe book else returns {@code false}
-	 */
-	public boolean hasRecipeList(int recipeId)
-	{
-		return _dwarvenRecipeBook.containsKey(recipeId) || _commonRecipeBook.containsKey(recipeId);
-	}
-	
-	/**
-	 * Tries to remove a RecipList from the table _DwarvenRecipeBook or from table _CommonRecipeBook, those table contain all RecipeList of the Player
-	 * @param recipeId The Identifier of the RecipeList to remove from the _recipebook
-	 */
-	public void unregisterRecipeList(int recipeId)
-	{
-		if (_dwarvenRecipeBook.remove(recipeId) != null)
-		{
-			deleteRecipeData(recipeId, true);
-		}
-		else if (_commonRecipeBook.remove(recipeId) != null)
-		{
-			deleteRecipeData(recipeId, false);
-		}
-		else
-		{
-			LOGGER.warning("Attempted to remove unknown RecipeList: " + recipeId);
-		}
-		
-		for (Shortcut sc : _shortcuts.getAllShortcuts())
-		{
-			if ((sc != null) && (sc.getId() == recipeId) && (sc.getType() == ShortcutType.RECIPE))
-			{
-				deleteShortcut(sc.getSlot(), sc.getPage());
-			}
-		}
-	}
-	
-	private void insertNewRecipeData(int recipeId, boolean isDwarf)
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement("INSERT INTO character_recipebook (charId, id, classIndex, type) values(?,?,?,?)"))
-		{
-			statement.setInt(1, getObjectId());
-			statement.setInt(2, recipeId);
-			statement.setInt(3, isDwarf ? _classIndex : 0);
-			statement.setInt(4, isDwarf ? 1 : 0);
-			statement.execute();
-		}
-		catch (SQLException e)
-		{
-			LOGGER.log(Level.WARNING, "SQL exception while inserting recipe: " + recipeId + " from character " + getObjectId(), e);
-		}
-	}
-	
-	private void deleteRecipeData(int recipeId, boolean isDwarf)
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement("DELETE FROM character_recipebook WHERE charId=? AND id=? AND classIndex=?"))
-		{
-			statement.setInt(1, getObjectId());
-			statement.setInt(2, recipeId);
-			statement.setInt(3, isDwarf ? _classIndex : 0);
-			statement.execute();
-		}
-		catch (SQLException e)
-		{
-			LOGGER.log(Level.WARNING, "SQL exception while deleting recipe: " + recipeId + " from character " + getObjectId(), e);
-		}
-	}
-	
-	/**
-	 * @return the Id for the last talked quest NPC.
+	 * Retrieves the ID of the last quest NPC object.<br>
+	 * This value is used to track the most recent interaction with a quest NPC.
+	 * @return The unique identifier for the last quest NPC object.
 	 */
 	public int getLastQuestNpcObject()
 	{
 		return _questNpcObject;
 	}
 	
+	/**
+	 * Updates the ID of the last quest NPC object.<br>
+	 * This value is used to track progress in quests.
+	 * @param npcId The unique identifier for the NPC object.
+	 */
 	public void setLastQuestNpcObject(int npcId)
 	{
 		_questNpcObject = npcId;
 	}
 	
+	/**
+	 * Checks if the actor is currently simulating talking.<br>
+	 * This is used to determine if the character is in a fake conversation state.
+	 * @return {@code true} if simulation is active, {@code false} otherwise.
+	 */
 	public boolean isSimulatingTalking()
 	{
 		return _simulatedTalking;
 	}
 	
+	/**
+	 * Enables or disables the simulated talking feature.<br>
+	 * This setting controls whether the actor appears to be speaking.
+	 * @param value The {@code boolean} state to set for simulated talking.
+	 */
 	public void setSimulatedTalking(boolean value)
 	{
 		_simulatedTalking = value;
 	}
 	
 	/**
-	 * @param quest The name of the quest
-	 * @return the QuestState object corresponding to the quest name.
+	 * Retrieves the current state of a specific quest.<br>
+	 * This method looks up the quest in the internal collection.
+	 * @param quest The unique identifier for the quest.
+	 * @return The {@code QuestState} associated with the provided quest, or {@code null} if not found.
 	 */
 	public QuestState getQuestState(String quest)
 	{
@@ -1710,8 +1737,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add a QuestState to the table _quest containing all quests began by the Player.
-	 * @param qs The QuestState to add to _quest
+	 * Updates the quest state for a specific quest.<br>
+	 * This method adds or replaces the {@code QuestState} in the internal quest map.
+	 * @param qs The {@code QuestState} object to be stored.
 	 */
 	public void setQuestState(QuestState qs)
 	{
@@ -1719,15 +1747,21 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Verify if the player has the quest state.
-	 * @param quest the quest state to check
-	 * @return {@code true} if the player has the quest state, {@code false} otherwise
+	 * Checks if the actor has a specific quest in their progress.
+	 * @param quest The unique identifier of the quest to check.
+	 * @return {@code true} if the quest exists, otherwise {@code false}.
 	 */
 	public boolean hasQuestState(String quest)
 	{
 		return _quests.containsKey(quest);
 	}
 	
+	/**
+	 * Checks if any of the provided quest IDs have been completed.<br>
+	 * It iterates through all active quest states for the actor.
+	 * @param questIds A {@code List<Integer>} containing the IDs to check.
+	 * @return {@code true} if at least one quest in the list is finished, otherwise {@code false}.
+	 */
 	public boolean hasAnyCompletedQuestStates(List<Integer> questIds)
 	{
 		for (QuestState questState : _quests.values())
@@ -1742,8 +1776,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Remove a QuestState from the table _quest containing all quests began by the Player.
-	 * @param quest The name of the quest
+	 * Removes a specific quest from the player's active quests.<br>
+	 * This method updates the internal {@code _quests} collection.
+	 * @param quest The unique identifier of the quest to remove.
 	 */
 	public void delQuestState(String quest)
 	{
@@ -1751,7 +1786,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return List of {@link QuestState}s of the current player.
+	 * Retrieves all quest states for the current actor.<br>
+	 * This method returns a collection of {@code QuestState} objects.
+	 * @return A {@code Collection} containing all {@code QuestState} values.
 	 */
 	public Collection<QuestState> getAllQuestStates()
 	{
@@ -1759,7 +1796,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return a table containing all Quest in progress from the table _quests.
+	 * Retrieves all quests that are currently active.<br>
+	 * This method filters out quests that have not started or have an ID of 1 or less.
+	 * @return A {@code Collection} of {@code Quest} objects.
 	 */
 	public Collection<Quest> getAllActiveQuests()
 	{
@@ -1783,6 +1822,13 @@ public class Player extends Playable
 		return activeQuests;
 	}
 	
+	/**
+	 * Processes a specific event for a given script.<br>
+	 * This method checks if the player is near the correct NPC to trigger the action.<br>
+	 * If the conditions are met, it notifies the quest of the event.
+	 * @param scriptName The name of the script to process.
+	 * @param event The specific event identifier to trigger.
+	 */
 	public void processScriptEvent(String scriptName, String event)
 	{
 		final Quest quest = ScriptManager.getInstance().getScript(scriptName);
@@ -1792,14 +1838,14 @@ public class Player extends Playable
 		}
 		
 		final Npc target = _lastFolkNpc;
-		if ((target != null) && isInsideRadius2D(target, Npc.INTERACTION_DISTANCE))
+		if ((target != null) && isInsideRadius3D(target, Npc.INTERACTION_DISTANCE))
 		{
 			quest.notifyEvent(event, target, this);
 		}
 		else if (_questNpcObject > 0)
 		{
 			final WorldObject object = World.findObject(getLastQuestNpcObject());
-			if ((object != null) && object.isNpc() && isInsideRadius2D(object, Npc.INTERACTION_DISTANCE))
+			if ((object != null) && object.isNpc() && isInsideRadius3D(object, Npc.INTERACTION_DISTANCE))
 			{
 				final Npc npc = object.asNpc();
 				quest.notifyEvent(event, npc, this);
@@ -1811,8 +1857,10 @@ public class Player extends Playable
 	private Set<QuestState> _notifyQuestOfDeathList;
 	
 	/**
-	 * Add QuestState instance that is to be notified of Player's death.
-	 * @param qs The QuestState that subscribe to this event
+	 * Adds a quest to the list of quests that notify the player upon death.<br>
+	 * This method checks if the {@code QuestState} is already present before adding it.<br>
+	 * It returns early if the provided {@code QuestState} is {@code null}.
+	 * @param qs The {@code QuestState} to be added.
 	 */
 	public void addNotifyQuestOfDeath(QuestState qs)
 	{
@@ -1821,15 +1869,18 @@ public class Player extends Playable
 			return;
 		}
 		
-		if (!getNotifyQuestOfDeath().contains(qs))
+		final Set<QuestState> notifyQuestOfDeath = getNotifyQuestOfDeath();
+		if (!notifyQuestOfDeath.contains(qs))
 		{
-			getNotifyQuestOfDeath().add(qs);
+			notifyQuestOfDeath.add(qs);
 		}
 	}
 	
 	/**
-	 * Remove QuestState instance that is to be notified of Player's death.
-	 * @param qs The QuestState that subscribe to this event
+	 * Removes a specific quest state from the notification list.<br>
+	 * This method checks if both the {@code QuestState} and the internal list are not {@code null}.<br>
+	 * If they exist, it removes the provided {@code QuestState} object.
+	 * @param qs The {@code QuestState} to be removed from the notification list.
 	 */
 	public void removeNotifyQuestOfDeath(QuestState qs)
 	{
@@ -1842,7 +1893,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return a list of QuestStates which registered for notify of death of this Player.
+	 * Retrieves the set of quest states that should be notified upon death.<br>
+	 * This method ensures the internal list is initialized before returning it.
+	 * @return a {@code Set} of {@code QuestState} objects.
 	 */
 	public Set<QuestState> getNotifyQuestOfDeath()
 	{
@@ -1860,11 +1913,21 @@ public class Player extends Playable
 		return _notifyQuestOfDeathList;
 	}
 	
+	/**
+	 * Checks if the list of quests to notify on death is empty.<br>
+	 * It returns {@code true} if the list is {@code null} or contains no items.
+	 * @return {@code true} if there are no quest notifications, {@code false} otherwise.
+	 */
 	public boolean isNotifyQuestOfDeathEmpty()
 	{
 		return (_notifyQuestOfDeathList == null) || _notifyQuestOfDeathList.isEmpty();
 	}
 	
+	/**
+	 * Sends a notification to the player about available quests.<br>
+	 * It checks for new quests that meet the starting conditions.<br>
+	 * If a valid quest is found, it sends an acceptance dialog.
+	 */
 	public void sendQuestList()
 	{
 		sendPacket(new ExQuestNotificationAll(this));
@@ -1887,7 +1950,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Restores all player shortcuts.
+	 * Restores the player's shortcut settings.<br>
+	 * This method calls {@code restoreMe()} on the {@code _shortcuts} object.
 	 */
 	private void restoreShortcuts()
 	{
@@ -1895,7 +1959,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return a collection containing all Shortcut of the Player.
+	 * Retrieves all shortcuts associated with the actor.<br>
+	 * This method returns a collection of {@code Shortcut} objects.
+	 * @return A {@code Collection} containing all {@code Shortcut} items.
 	 */
 	public Collection<Shortcut> getAllShortcuts()
 	{
@@ -1903,9 +1969,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param slot The slot in which the shortcuts is equipped
-	 * @param page The page of shortcuts containing the slot
-	 * @return the Shortcut of the Player corresponding to the position (page-slot).
+	 * Retrieves a specific shortcut based on its position.<br>
+	 * This method looks up the item in the provided slot and page.
+	 * @param slot The index of the shortcut slot.
+	 * @param page The page number where the shortcut is located.
+	 * @return The {@code Shortcut} object found at the specified location.
 	 */
 	public Shortcut getShortcut(int slot, int page)
 	{
@@ -1913,8 +1981,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add a Shortcut to the Player _shortcuts.
-	 * @param shortcut
+	 * Adds a new shortcut to the current list.<br>
+	 * This method registers the provided {@code Shortcut} object.
+	 * @param shortcut The {@code Shortcut} to be registered.
 	 */
 	public void registerShortcut(Shortcut shortcut)
 	{
@@ -1922,10 +1991,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Updates the shortcut bars with the new skill.
-	 * @param skillId the skill Id to search and update.
-	 * @param skillLevel the skill level to update.
-	 * @param skillSubLevel the skill sub level to update.
+	 * Updates the shortcut information for a specific skill.<br>
+	 * This method synchronizes the skill data with the player's shortcuts.
+	 * @param skillId The unique identifier of the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @param skillSubLevel The sub-level associated with the skill.
 	 */
 	public void updateShortcuts(int skillId, int skillLevel, int skillSubLevel)
 	{
@@ -1933,9 +2003,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Delete the Shortcut corresponding to the position (page-slot) from the Player _shortcuts.
-	 * @param slot
-	 * @param page
+	 * Removes a shortcut from the specified location.<br>
+	 * This method updates the internal shortcuts list for the player.
+	 * @param slot The index of the shortcut slot to clear.
+	 * @param page The page number where the shortcut is located.
 	 */
 	public void deleteShortcut(int slot, int page)
 	{
@@ -1943,7 +2014,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param macro the macro to add to this Player.
+	 * Adds a new macro to the internal registry.<br>
+	 * This allows the system to recognize and execute the provided {@code Macro}.
+	 * @param macro The {@code Macro} object to register.
 	 */
 	public void registerMacro(Macro macro)
 	{
@@ -1951,7 +2024,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param id the macro Id to delete.
+	 * Removes a specific macro from the player's list.<br>
+	 * This method uses the unique identifier to locate and delete the entry.
+	 * @param id The unique {@code int} identifier of the macro to be removed.
 	 */
 	public void deleteMacro(int id)
 	{
@@ -1959,7 +2034,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return all Macro of the Player.
+	 * Retrieves the list of macros associated with this actor.
+	 * @return a {@code MacroList} containing all current macros.
 	 */
 	public MacroList getMacros()
 	{
@@ -1967,8 +2043,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the siege state of the Player.
-	 * @param siegeState 1 = attacker, 2 = defender, 0 = not involved
+	 * Updates the current siege state of the player.<br>
+	 * This method sets the internal {@code _siegeState} variable.
+	 * @param siegeState The new siege state value to apply.
 	 */
 	public void setSiegeState(byte siegeState)
 	{
@@ -1976,8 +2053,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Get the siege state of the Player.
-	 * @return 1 = attacker, 2 = defender, 0 = not involved
+	 * Retrieves the current siege state of the player.
+	 * @return The {@code byte} value representing the siege state.
 	 */
 	public byte getSiegeState()
 	{
@@ -1985,24 +2062,43 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the siege Side of the Player.
-	 * @param value
+	 * Sets the side of the siege for this actor.<br>
+	 * This updates the {@code _siegeSide} field with a new value.
+	 * @param value The integer representing the siege side.
 	 */
 	public void setSiegeSide(int value)
 	{
 		_siegeSide = value;
 	}
 	
+	/**
+	 * Checks if the actor is registered on a specific siege field.<br>
+	 * It returns {@code true} if the side matches or falls within a neutral range.
+	 * @param value The siege side identifier to check against.
+	 * @return {@code true} if the actor belongs to the specified side; {@code false} otherwise.
+	 */
 	public boolean isRegisteredOnThisSiegeField(int value)
 	{
 		return (_siegeSide == value) || ((_siegeSide >= 81) && (_siegeSide <= 89));
 	}
 	
+	/**
+	 * Retrieves the current siege side of the player.<br>
+	 * This value indicates which team or faction the player belongs to during a siege event.
+	 * @return The integer representing the siege side.
+	 */
 	public int getSiegeSide()
 	{
 		return _siegeSide;
 	}
 	
+	/**
+	 * Checks if the target is an ally during a siege.<br>
+	 * This method verifies that both entities are in the same siege zone and share the same side.<br>
+	 * It also validates specific victory conditions for attackers.
+	 * @param target The {@code WorldObject} to check against.
+	 * @return {@code true} if the target is a friend, {@code false} otherwise.
+	 */
 	public boolean isSiegeFriend(WorldObject target)
 	{
 		// If i'm natural or not in siege zone, not friends.
@@ -2025,7 +2121,8 @@ public class Player extends Playable
 		}
 		
 		// If target isn't on same siege or not on same state, not friends.
-		if ((targetPlayer.getSiegeSide() != _siegeSide) || (_siegeState != targetPlayer.getSiegeState()))
+		final int targetSiegeState = targetPlayer.getSiegeState();
+		if ((targetPlayer.getSiegeSide() != _siegeSide) || (_siegeState != targetSiegeState))
 		{
 			return false;
 		}
@@ -2033,7 +2130,7 @@ public class Player extends Playable
 		if (_siegeState == 1)
 		{
 			// Check first castle mid victory.
-			if (!castle.isFirstMidVictory() && (_siegeState == targetPlayer.getSiegeState()))
+			if (!castle.isFirstMidVictory() && (_siegeState == targetSiegeState))
 			{
 				return true;
 			}
@@ -2047,20 +2144,32 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the PvP Flag of the Player.
-	 * @param pvpFlag
+	 * Sets the player's PvP flag status.<br>
+	 * This method updates the {@code _pvpFlag} field with a new value.
+	 * @param pvpFlag The new integer value for the PvP flag.
 	 */
 	public void setPvpFlag(int pvpFlag)
 	{
 		_pvpFlag = (byte) pvpFlag;
 	}
 	
+	/**
+	 * Retrieves the current PvP flag status.<br>
+	 * This value indicates if the player is currently in a PvP state.
+	 * @return The {@code byte} value of the PvP flag.
+	 */
 	@Override
 	public byte getPvpFlag()
 	{
 		return _pvpFlag;
 	}
 	
+	/**
+	 * Updates the PvP flag for this player.<br>
+	 * This method synchronizes the change with other players and summons.<br>
+	 * It broadcasts the new status to nearby visible objects.
+	 * @param value The new PvP flag value to set.
+	 */
 	@Override
 	public void updatePvPFlag(int value)
 	{
@@ -2112,7 +2221,8 @@ public class Player extends Playable
 			
 			final long relation = getRelation(player);
 			final boolean isAutoAttackable = isAutoAttackable(player);
-			final RelationCache oldrelation = getKnownRelations().get(player.getObjectId());
+			final int objectId = player.getObjectId();
+			final RelationCache oldrelation = getKnownRelations().get(objectId);
 			if ((oldrelation == null) || (oldrelation.getRelation() != relation) || (oldrelation.isAutoAttackable() != isAutoAttackable))
 			{
 				final RelationChanged rc = new RelationChanged();
@@ -2132,11 +2242,17 @@ public class Player extends Playable
 				}
 				
 				player.sendPacket(rc);
-				getKnownRelations().put(player.getObjectId(), new RelationCache(relation, isAutoAttackable));
+				getKnownRelations().put(objectId, new RelationCache(relation, isAutoAttackable));
 			}
 		});
 	}
 	
+	/**
+	 * Updates the current zone status for this entity.<br>
+	 * This method checks if the entity has moved far enough to require a new validation.<br>
+	 * It also handles specific logic for water states and special zones like Siege or PVP.
+	 * @param force If {@code true}, the validation is performed immediately regardless of distance.
+	 */
 	@Override
 	public void revalidateZone(boolean force)
 	{
@@ -2242,43 +2358,66 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the maximum dwarven recipe level this character can craft.
+	 * Retrieves the current item level for creation.<br>
+	 * This value determines the level requirement for items.
+	 * @return The integer value of the create item level.
 	 */
 	public int getCreateItemLevel()
 	{
 		return _createItemLevel;
 	}
 	
+	/**
+	 * Sets the required level to create an item.<br>
+	 * This value determines the minimum level needed for creation.
+	 * @param createItemLevel The new level requirement for creating items.
+	 */
 	public void setCreateItemLevel(int createItemLevel)
 	{
 		_createItemLevel = createItemLevel;
 	}
 	
 	/**
-	 * @return the maximum common recipe level this character can craft.
+	 * Retrieves the level required to create a common item.
+	 * @return The {@code int} value of the creation level.
 	 */
 	public int getCreateCommonItemLevel()
 	{
 		return _createCommonItemLevel;
 	}
 	
+	/**
+	 * Sets the level required to create common items.<br>
+	 * This value determines the minimum level for common item creation.
+	 * @param createCommonItemLevel The required level for creating common items.
+	 */
 	public void setCreateCommonItemLevel(int createCommonItemLevel)
 	{
 		_createCommonItemLevel = createCommonItemLevel;
 	}
 	
+	/**
+	 * Retrieves the current crystallize grade of the player.
+	 * @return the {@code ItemGrade} value representing the crystallization level.
+	 */
 	public ItemGrade getCrystallizeGrade()
 	{
 		return _crystallizeGrade;
 	}
 	
+	/**
+	 * Sets the crystallization grade for the player.<br>
+	 * If the provided value is {@code null}, it defaults to {@code ItemGrade.NONE}.
+	 * @param crystallizeGrade The new {@code ItemGrade} to assign.
+	 */
 	public void setCrystallizeGrade(ItemGrade crystallizeGrade)
 	{
 		_crystallizeGrade = crystallizeGrade != null ? crystallizeGrade : ItemGrade.NONE;
 	}
 	
 	/**
-	 * @return the PK counter of the Player.
+	 * Retrieves the total number of player kills.
+	 * @return The current count of {@code pkKills}.
 	 */
 	public int getPkKills()
 	{
@@ -2286,8 +2425,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the PK counter of the Player.
-	 * @param pkKills
+	 * Updates the player's total number of PK kills.<br>
+	 * This method notifies listeners if the kill count changes.
+	 * @param pkKills The new number of PK kills to set.
 	 */
 	public void setPkKills(int pkKills)
 	{
@@ -2303,28 +2443,48 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Retrieves the total number of kills for this character.
+	 * @return The total kill count as an {@code int}.
+	 */
 	public int getTotalKills()
 	{
 		return _totalKills;
 	}
 	
+	/**
+	 * Retrieves the total number of deaths for this character.
+	 * @return the total death count as an {@code int}.
+	 */
 	public int getTotalDeaths()
 	{
 		return _totalDeaths;
 	}
 	
+	/**
+	 * Updates the total number of kills for the player.<br>
+	 * This method sets the {@code _totalKills} field to a new value.
+	 * @param value The new total kill count to assign.
+	 */
 	public void setTotalKills(int value)
 	{
 		_totalKills = value;
 	}
 	
+	/**
+	 * Updates the total number of deaths for the player.<br>
+	 * This method sets the {@code _totalDeaths} field to a new value.
+	 * @param value The new total death count to assign.
+	 */
 	public void setTotalDeaths(int value)
 	{
 		_totalDeaths = value;
 	}
 	
 	/**
-	 * @return the _deleteTimer of the Player.
+	 * Retrieves the current delete timer value.<br>
+	 * This value represents the time remaining before an entity is removed.
+	 * @return The current {@code long} value of the delete timer.
 	 */
 	public long getDeleteTimer()
 	{
@@ -2332,8 +2492,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the _deleteTimer of the Player.
-	 * @param deleteTimer
+	 * Sets the time remaining before this actor is deleted.<br>
+	 * This value is stored in the {@code _deleteTimer} field.
+	 * @param deleteTimer The amount of time until deletion occurs.
 	 */
 	public void setDeleteTimer(long deleteTimer)
 	{
@@ -2341,89 +2502,49 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the number of recommendation obtained by the Player.
+	 * Retrieves the {@code Recommendations} of this player.
+	 * @return the {@code Recommendations} of this player.
 	 */
-	public int getRecomHave()
+	public Recommendations getRecommendations()
 	{
-		return _recomHave;
+		return _recommendations;
 	}
 	
 	/**
-	 * Increment the number of recommendation obtained by the Player (Max : 255).
-	 */
-	protected void incRecomHave()
-	{
-		if (_recomHave < 255)
-		{
-			_recomHave++;
-		}
-	}
-	
-	/**
-	 * Set the number of recommendation obtained by the Player (Max : 255).
-	 * @param value
-	 */
-	public void setRecomHave(int value)
-	{
-		_recomHave = Math.clamp(value, 0, 255);
-	}
-	
-	/**
-	 * Set the number of recommendation obtained by the Player (Max : 255).
-	 * @param value
-	 */
-	public void setRecomLeft(int value)
-	{
-		_recomLeft = Math.clamp(value, 0, 255);
-	}
-	
-	/**
-	 * @return the number of recommendation that the Player can give.
-	 */
-	public int getRecomLeft()
-	{
-		return _recomLeft;
-	}
-	
-	/**
-	 * Increment the number of recommendation that the Player can give.
-	 */
-	protected void decRecomLeft()
-	{
-		if (_recomLeft > 0)
-		{
-			_recomLeft--;
-		}
-	}
-	
-	public void giveRecom(Player target)
-	{
-		target.incRecomHave();
-		decRecomLeft();
-	}
-	
-	/**
-	 * Set the exp of the Player before a death
-	 * @param exp
+	 * Sets the experience value to be restored after death.<br>
+	 * This value determines how much {@code exp} a player keeps when they die.
+	 * @param exp The amount of experience to store before death.
 	 */
 	public void setExpBeforeDeath(long exp)
 	{
 		_expBeforeDeath = exp;
 	}
 	
+	/**
+	 * Retrieves the experience amount held by the player before their last death.<br>
+	 * This value is used to track progress lost during gameplay.
+	 * @return The experience value as a {@code long}.
+	 */
 	public long getExpBeforeDeath()
 	{
 		return _expBeforeDeath;
 	}
 	
+	/**
+	 * Sets the starting reputation value for the character.<br>
+	 * This method updates the internal reputation state.
+	 * @param reputation The new reputation value to assign.
+	 */
 	public void setInitialReputation(int reputation)
 	{
 		super.setReputation(reputation);
 	}
 	
 	/**
-	 * Set the reputation of the Player and send a Server->Client packet StatusUpdate (broadcast).
-	 * @param value
+	 * Updates the reputation value of the player.<br>
+	 * This method checks for limits defined in {@code PvpConfig}.<br>
+	 * It also notifies listeners and updates visible guards if reputation becomes negative.
+	 * @param value The new reputation value to set.
 	 */
 	@Override
 	public void setReputation(int value)
@@ -2440,48 +2561,58 @@ public class Player extends Playable
 			reputation = PvpConfig.MAX_REPUTATION;
 		}
 		
-		if (getReputation() == reputation)
+		final int currentReputation = getReputation();
+		if (currentReputation == reputation)
 		{
 			return;
 		}
 		
-		if ((getReputation() >= 0) && (reputation < 0))
+		if ((currentReputation >= 0) && (reputation < 0))
 		{
 			World.forEachVisibleObject(this, Guard.class, object ->
 			{
-				if (object.getAI().getIntention() == Intention.IDLE)
+				final CreatureAI ai = object.getAI();
+				if (ai.getIntention() == Intention.IDLE)
 				{
-					object.getAI().setIntentionActive();
+					ai.setIntentionActive();
 				}
 			});
 		}
 		
 		super.setReputation(reputation);
 		
-		sendPacket(new SystemMessage(SystemMessageId.YOUR_REPUTATION_HAS_BEEN_CHANGED_TO_S1).addInt(getReputation()));
+		sendPacket(new SystemMessage(SystemMessageId.YOUR_REPUTATION_HAS_BEEN_CHANGED_TO_S1).addInt(currentReputation));
 		broadcastReputation();
 		
-		if (getReputation() >= 0)
+		if (currentReputation >= 0)
 		{
 			World.removePkPlayer(this);
 		}
 	}
 	
+	/**
+	 * Retrieves the current weight penalty for the player.<br>
+	 * This value returns {@code 0} if the player is in diet mode.<br>
+	 * Otherwise, it returns the stored {@code _curWeightPenalty}.
+	 * @return The current weight penalty as an {@code int}.
+	 */
 	public int getWeightPenalty()
 	{
 		return _dietMode ? 0 : _curWeightPenalty;
 	}
 	
 	/**
-	 * Update the overloaded status of the Player.
-	 * @param broadcast
+	 * Updates the overloaded status based on current load.<br>
+	 * This method recalculates weight penalties and applies skills accordingly.<br>
+	 * If changes occur, it optionally sends a packet to clients.
+	 * @param broadcast Whether to notify other players of the status change.
 	 */
 	public void refreshOverloaded(boolean broadcast)
 	{
 		final int maxLoad = getMaxLoad();
 		if (maxLoad > 0)
 		{
-			final long weightproc = (((getCurrentLoad() - getBonusWeightPenalty()) * 1000) / getMaxLoad());
+			final long weightproc = (((getCurrentLoad() - getBonusWeightPenalty()) * 1000L) / maxLoad);
 			int newWeightPenalty;
 			if ((weightproc < 500) || _dietMode)
 			{
@@ -2527,6 +2658,14 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Equips or unequips an item for the player.<br>
+	 * Validates that the item is owned by the player and located in a valid slot.<br>
+	 * Handles mana consumption, shot recharging, and event notifications upon equipping.<br>
+	 * Updates inventory limits and broadcasts information to other players.
+	 * @param item The {@code Item} to be equipped or unequipped.
+	 * @param abortAttack Whether to cancel the current attack if {@code true}.
+	 */
 	public void useEquippableItem(Item item, boolean abortAttack)
 	{
 		// Check if the item is null.
@@ -2541,13 +2680,6 @@ public class Player extends Playable
 			return;
 		}
 		
-		// When manually unequipping an Illusory item from the normal Inventory, remove & destroy it (like Official) without leaving a free item in the bag.
-		if (item.isVirtual() && item.isEquipped())
-		{
-			IllusoryEquipmentManager.getInstance().onManualUnequip(this, item);
-			return;
-		}
-		
 		// Check if the item is in the inventory.
 		final ItemLocation itemLocation = item.getItemLocation();
 		if ((itemLocation != ItemLocation.INVENTORY) && (itemLocation != ItemLocation.PAPERDOLL))
@@ -2558,7 +2690,6 @@ public class Player extends Playable
 		// Equip or unEquip.
 		Collection<Item> items = null;
 		final boolean isEquiped = item.isEquipped();
-		final int oldInvLimit = getInventoryLimit();
 		final Item isFirstSlotAgathion = getInventory().getPaperdollItem(Inventory.PAPERDOLL_AGATHION1);
 		SystemMessage sm = null;
 		if (isEquiped)
@@ -2566,16 +2697,17 @@ public class Player extends Playable
 			final BodyPart bodyPart = BodyPart.fromItem(item);
 			if (item.isEnchanted())
 			{
+				final int enchantLevel = item.getEnchantLevel();
 				if (bodyPart == BodyPart.AGATHION)
 				{
 					sm = new SystemMessage(SystemMessageId.S1_S2_S_POWER_WAS_SEALED);
-					sm.addInt(item.getEnchantLevel());
+					sm.addInt(enchantLevel);
 					sm.addItemName(item);
 				}
 				else
 				{
 					sm = new SystemMessage(SystemMessageId.S1_S2_UNEQUIPPED);
-					sm.addInt(item.getEnchantLevel());
+					sm.addInt(enchantLevel);
 					sm.addItemName(item);
 				}
 			}
@@ -2595,8 +2727,8 @@ public class Player extends Playable
 			
 			sendPacket(sm);
 			
-			// We can't unequip talisman by body slot.
-			if ((bodyPart == BodyPart.DECO) || (bodyPart == BodyPart.BROOCH_JEWEL) || (bodyPart == BodyPart.AGATHION) || (bodyPart == BodyPart.ARTIFACT))
+			// We can't unequip talisman by body slot, and a virtual item only ever leaves the slot it was applied to.
+			if ((bodyPart == BodyPart.DECO) || (bodyPart == BodyPart.BROOCH_JEWEL) || (bodyPart == BodyPart.AGATHION) || (bodyPart == BodyPart.ARTIFACT) || item.isVirtual())
 			{
 				items = _inventory.unEquipItemInSlotAndRecord(item.getLocationSlot());
 			}
@@ -2613,27 +2745,28 @@ public class Player extends Playable
 				final BodyPart bodyPart = item.getTemplate().getBodyPart();
 				if (item.isEnchanted())
 				{
+					final int enchantLevel = item.getEnchantLevel();
 					if (item.isArmor() && (bodyPart == BodyPart.AGATHION))
 					{
 						if (isFirstSlotAgathion != null)
 						{
 							sm = new SystemMessage(SystemMessageId.S1_S2_IS_SUMMONED_AS_A_SECONDARY_AGATHION);
-							sm.addInt(item.getEnchantLevel());
+							sm.addInt(enchantLevel);
 							sm.addItemName(item);
 							
 							final SystemMessage sm2 = new SystemMessage(SystemMessageId.ONLY_SECONDARY_SKILLS_OF_S1_S2_ARE_AVAILABLE);
-							sm2.addInt(item.getEnchantLevel());
+							sm2.addInt(enchantLevel);
 							sm2.addItemName(item);
 							sendPacket(sm2);
 						}
 						else
 						{
 							sm = new SystemMessage(SystemMessageId.S1_S2_IS_SUMMONED_AS_A_PRIMARY_AGATHION);
-							sm.addInt(item.getEnchantLevel());
+							sm.addInt(enchantLevel);
 							sm.addItemName(item);
 							
 							final SystemMessage sm2 = new SystemMessage(SystemMessageId.S1_S2_S_POWER_WAS_UNLOCKED_THEREBY_ACTIVATING_ALL_ITS_ABILITIES);
-							sm2.addInt(item.getEnchantLevel());
+							sm2.addInt(enchantLevel);
 							sm2.addItemName(item);
 							sendPacket(sm2);
 						}
@@ -2641,7 +2774,7 @@ public class Player extends Playable
 					else
 					{
 						sm = new SystemMessage(SystemMessageId.S1_S2_EQUIPPED);
-						sm.addInt(item.getEnchantLevel());
+						sm.addInt(enchantLevel);
 						sm.addItemName(item);
 					}
 				}
@@ -2686,9 +2819,10 @@ public class Player extends Playable
 				}
 				
 				// Notify to scripts.
-				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_EQUIP, item.getTemplate()))
+				final ItemTemplate itemTemplate = item.getTemplate();
+				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_EQUIP, itemTemplate))
 				{
-					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemEquip(this, item), item.getTemplate());
+					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemEquip(this, item), itemTemplate);
 				}
 			}
 			else
@@ -2708,15 +2842,12 @@ public class Player extends Playable
 		{
 			abortAttack();
 		}
-		
-		if (getInventoryLimit() != oldInvLimit)
-		{
-			sendStorageMaxCount();
-		}
 	}
 	
 	/**
-	 * @return the the PvP Kills of the Player (Number of player killed during a PvP).
+	 * Retrieves the total number of player versus player kills.<br>
+	 * This value represents the count of opponents defeated in combat.
+	 * @return The total number of {@code pvpKills}.
 	 */
 	public int getPvpKills()
 	{
@@ -2724,8 +2855,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the the PvP Kills of the Player (Number of player killed during a PvP).
-	 * @param pvpKills
+	 * Updates the total number of player versus player kills.<br>
+	 * This method notifies listeners if the value changes.
+	 * @param pvpKills The new count of {@code pvpKills} to set.
 	 */
 	public void setPvpKills(int pvpKills)
 	{
@@ -2738,7 +2870,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Fame of this Player
+	 * Retrieves the current fame value of the actor.
+	 * @return The current {@code int} fame value.
 	 */
 	public int getFame()
 	{
@@ -2746,8 +2879,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the Fame of this PlayerInstane
-	 * @param fame
+	 * Updates the player's fame value.<br>
+	 * This method ensures the value stays between 0 and {@code PlayerConfig.MAX_PERSONAL_FAME_POINTS}.<br>
+	 * It also triggers an event if the fame value changes.
+	 * @param fame The new fame value to set for the player.
 	 */
 	public void setFame(int fame)
 	{
@@ -2770,7 +2905,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Raidboss points of this Player
+	 * Retrieves the current raid boss points for the player.
+	 * @return The total number of raid boss points as an {@code int}.
 	 */
 	public int getRaidbossPoints()
 	{
@@ -2778,8 +2914,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the Raidboss points of this Player
-	 * @param points
+	 * Sets the current raid boss points for the player.<br>
+	 * This method ensures the value stays between {@code 0} and {@code 2000000000}.
+	 * @param points The number of points to assign.
 	 */
 	public void setRaidbossPoints(int points)
 	{
@@ -2797,8 +2934,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Increase the Raidboss points of this Player
-	 * @param increasePoints
+	 * Increases the current raid boss points for the player.<br>
+	 * This method updates the internal point total by adding a specific amount.
+	 * @param increasePoints The number of points to add to the current total.
 	 */
 	public void increaseRaidbossPoints(int increasePoints)
 	{
@@ -2806,7 +2944,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Clan Contribution points of this Player
+	 * Retrieves the current clan contribution points for the player.<br>
+	 * It fetches the value from the {@code PlayerVariables} storage.<br>
+	 * Returns 0 if no contribution has been recorded.
+	 * @return The total number of clan contribution points as an {@code int}.
 	 */
 	public int getClanContribution()
 	{
@@ -2814,7 +2955,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Clan Contribution total points of this Player
+	 * Retrieves the total contribution points for the clan.<br>
+	 * This value is stored in the {@code PlayerVariables} map.
+	 * @return The total number of clan contribution points as an {@code int}.
 	 */
 	public int getClanContributionTotal()
 	{
@@ -2822,7 +2965,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Clan Contribution points from previous cycle of this Player
+	 * Retrieves the previous clan contribution value.<br>
+	 * This method fetches the integer stored in {@code PlayerVariables.CLAN_CONTRIBUTION_PREVIOUS}.<br>
+	 * It returns a default value of {@code 0} if no value is found.
+	 * @return The previous clan contribution as an {@code int}.
 	 */
 	public int getClanContributionPrevious()
 	{
@@ -2830,7 +2976,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Clan Contribution total points from previous cycle of this Player
+	 * Retrieves the total clan contribution from the previous period.<br>
+	 * This value is stored in the player's variables.
+	 * @return The total contribution as an {@code int}.
 	 */
 	public int getClanContributionTotalPrevious()
 	{
@@ -2838,8 +2986,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Increase the ClanContribution points of this Player (max 100)
-	 * @param amount
+	 * Increases the clan contribution score of the player.<br>
+	 * The amount is added to both current and total contribution variables.<br>
+	 * The value is capped at {@code FeatureConfig.CLAN_CONTRIBUTION_REQUIRED}.<br>
+	 * A system message is sent to notify the player of the increase.
+	 * @param amount The amount to add to the clan contribution.
 	 */
 	public void increaseClanContribution(int amount)
 	{
@@ -2855,7 +3006,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the PlayerClass of the Player contained in PlayerTemplate.
+	 * Retrieves the character class of the player.<br>
+	 * This method fetches the class information from the player template.
+	 * @return the {@code PlayerClass} of the current player.
 	 */
 	public PlayerClass getPlayerClass()
 	{
@@ -2863,8 +3016,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the template of the Player.
-	 * @param id The Identifier of the PlayerTemplate to set to the Player
+	 * Updates the player's class to a new one.<br>
+	 * This method handles all logic for class transfers including rewards and notifications.<br>
+	 * It also updates the player's stats and skills in the background.
+	 * @param id The {@code int} identifier of the new class.
 	 */
 	public void setPlayerClass(int id)
 	{
@@ -2877,7 +3032,7 @@ public class Player extends Playable
 		
 		try
 		{
-			if ((getLvlJoinedAcademy() != 0) && (_clan != null) && CategoryData.getInstance().isInCategory(CategoryType.THIRD_CLASS_GROUP, id))
+			if ((getLvlJoinedAcademy() != 0) && (_clan != null) && CategoryData.getInstance().isInCategory(CategoryType.SIXTH_CLASS_GROUP, id))
 			{
 				if (_lvlJoinedAcademy <= 16)
 				{
@@ -2894,7 +3049,7 @@ public class Player extends Playable
 				
 				setLvlJoinedAcademy(0);
 				
-				// Oust pledge member from the academy, cuz he has finished his 2nd class transfer.
+				// Oust pledge member from the academy, cuz he has awakened.
 				final SystemMessage msg = new SystemMessage(SystemMessageId.S1_IS_DISMISSED_FROM_THE_CLAN);
 				msg.addPcName(this);
 				_clan.broadcastToOnlineMembers(msg);
@@ -2926,10 +3081,10 @@ public class Player extends Playable
 			// Remove class permitted hennas.
 			for (int slot = 1; slot < 5; slot++)
 			{
-				final Henna henna = getHenna(slot);
+				final Henna henna = _hennas.get(slot);
 				if ((henna != null) && !henna.isAllowedClass(getPlayerClass()))
 				{
-					removeHenna(slot);
+					_hennas.remove(slot);
 				}
 			}
 			
@@ -2954,13 +3109,13 @@ public class Player extends Playable
 				checkPlayerSkills();
 			}
 			
-			notifyFriends(FriendStatus.MODE_CLASS);
+			_friends.notifyStatus(FriendStatus.MODE_CLASS);
 		}
 		finally
 		{
 			_subclassLock = false;
 			
-			CharInfoTable.getInstance().setClassId(getObjectId(), id);
+			PlayerInfoTable.getInstance().setClassId(getObjectId(), id);
 			
 			ThreadPool.schedule(() ->
 			{
@@ -2972,13 +3127,20 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Checks if the class is currently undergoing a change.<br>
+	 * This method returns the state of the {@code _subclassLock}.
+	 * @return {@code true} if the class is changing, {@code false} otherwise.
+	 */
 	public boolean isChangingClass()
 	{
 		return _subclassLock;
 	}
 	
 	/**
-	 * @return the Experience of the Player.
+	 * Retrieves the current experience points of the actor.<br>
+	 * This method fetches the value from the {@code PlayerStat} object.
+	 * @return The total experience as a {@code long}.
 	 */
 	public long getExp()
 	{
@@ -2986,8 +3148,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the fists weapon of the Player (used when no weapon is equiped).
-	 * @param weaponItem The fists Weapon to set to the Player
+	 * Sets the current fists weapon for the character.<br>
+	 * This updates the {@code _fistsWeaponItem} field with the provided item.
+	 * @param weaponItem The {@code Weapon} object to be set as the fists weapon.
 	 */
 	public void setFistsWeaponItem(Weapon weaponItem)
 	{
@@ -2995,7 +3158,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the fists weapon of the Player (used when no weapon is equipped).
+	 * Retrieves the current fists weapon item.<br>
+	 * This method returns the {@code Weapon} object associated with the character's fists.
+	 * @return the {@code Weapon} item used as a fists weapon
 	 */
 	public Weapon getFistsWeaponItem()
 	{
@@ -3003,10 +3168,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Returns the appropriate fist weapon template for a given class ID.<br>
-	 * Fist weapons are used as default weapons when a player has no weapon equipped.
-	 * @param classId the class identifier for this Player
-	 * @return the Weapon template for the fist weapon corresponding to the class ID.
+	 * Retrieves the correct fist weapon based on a character class ID.<br>
+	 * This method maps specific ranges of {@code classId} to their corresponding {@code Weapon} templates.<br>
+	 * It returns a default weapon if the provided ID does not match any known range.
+	 * @param classId The unique identifier for the character class.
+	 * @return The {@code Weapon} object associated with the given class.
 	 */
 	public Weapon findFistsWeaponItem(int classId)
 	{
@@ -3057,7 +3223,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * This method reward all AutoGet skills and Normal skills if Auto-Learn configuration is true.
+	 * Updates and grants skills to the player based on current configuration.<br>
+	 * This method handles auto-learning, race skills, and special rewards.<br>
+	 * It also checks for skill level decreases and item restrictions.
 	 */
 	public void rewardSkills()
 	{
@@ -3113,7 +3281,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Re-give all skills which aren't saved to database, like Noble, Hero, Clan Skills.
+	 * Grants temporary skills based on the actor's status.<br>
+	 * This includes noble, hero, and clan-related skills.<br>
+	 * It also handles rebirth skills and reloads passive effects from equipped items.
 	 */
 	public void regiveTemporarySkills()
 	{
@@ -3170,12 +3340,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Give all available skills to the player.
-	 * @param includeByFs if {@code true} forgotten scroll skills present in the skill tree will be added
-	 * @param includeByFp if {@code true} forgotten power skills present in the skill tree will be added
-	 * @param includeAutoGet if {@code true} auto-get skills present in the skill tree will be added
-	 * @param includeRequiredItems if {@code true} skills that have required items will be added
-	 * @return the amount of new skills earned
+	 * Calculates and updates the available skills for the player.<br>
+	 * This method checks various conditions to determine which skills can be learned.<br>
+	 * It automatically adds new skills to the character and handles shortcut updates.
+	 * @param includeByFs Whether to include skills based on FS.
+	 * @param includeByFp Whether to include skills based on FP.
+	 * @param includeAutoGet Whether to include auto-get skills.
+	 * @param includeRequiredItems Whether to check for required items.
+	 * @return The number of new skills learned by the player.
 	 */
 	public int giveAvailableSkills(boolean includeByFs, boolean includeByFp, boolean includeAutoGet, boolean includeRequiredItems)
 	{
@@ -3193,11 +3365,6 @@ public class Player extends Playable
 				continue;
 			}
 			
-			if (getReplacementSkill(skillId) != skillId)
-			{
-				continue;
-			}
-			
 			if (getSkillLevel(skillId) == 0)
 			{
 				skillCounter++;
@@ -3211,9 +3378,14 @@ public class Player extends Playable
 			
 			// Mobius: Keep sublevel on skill level increase.
 			final int skillLevel = skill.getLevel();
-			if ((oldSkill != null) && (oldSkill.getSubLevel() > 0) && (skill.getSubLevel() == 0) && (oldSkill.getLevel() < skillLevel))
+			final int currentSubLevel = skill.getSubLevel();
+			if (oldSkill != null)
 			{
-				skill = SkillData.getInstance().getSkill(skillId, skillLevel, oldSkill.getSubLevel());
+				final int oldSubLevel = oldSkill.getSubLevel();
+				if ((oldSubLevel > 0) && (currentSubLevel == 0) && (oldSkill.getLevel() < skillLevel))
+				{
+					skill = SkillData.getInstance().getSkill(skillId, skillLevel, oldSubLevel);
+				}
 			}
 			
 			addSkill(skill, false);
@@ -3221,7 +3393,7 @@ public class Player extends Playable
 			
 			if (PlayerConfig.AUTO_LEARN_SKILLS)
 			{
-				updateShortcuts(skillId, skillLevel, skill.getSubLevel());
+				updateShortcuts(skillId, skillLevel, currentSubLevel);
 			}
 		}
 		
@@ -3241,15 +3413,31 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Give all available auto-get skills to the player.
+	 * Retrieves and applies all available auto-get skills to the actor.<br>
+	 * This method identifies the highest level of each available skill.<br>
+	 * It then adds these skills to the actor's current skill set.
 	 */
 	public void giveAvailableAutoGetSkills()
 	{
 		// Get available skills.
 		final List<SkillLearn> autoGetSkills = SkillTreeData.getInstance().getAvailableAutoGetSkills(this);
 		final SkillData st = SkillData.getInstance();
-		Skill skill;
+		
+		// Keep only the highest available level per skill. When several levels of the same auto-get skill become available at once (e.g. after a level jump),
+		// the unordered skill list could otherwise leave a lower level applied, since adding a skill simply overwrites the previous level regardless of value.
+		final Map<Integer, SkillLearn> highestLevelById = new HashMap<>();
 		for (SkillLearn s : autoGetSkills)
+		{
+			final int skillId = s.getSkillId();
+			final SkillLearn current = highestLevelById.get(skillId);
+			if ((current == null) || (s.getSkillLevel() > current.getSkillLevel()))
+			{
+				highestLevelById.put(skillId, s);
+			}
+		}
+		
+		Skill skill;
+		for (SkillLearn s : highestLevelById.values())
 		{
 			skill = st.getSkill(s.getSkillId(), s.getSkillLevel());
 			if (skill != null)
@@ -3264,8 +3452,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the Experience value of the Player.
-	 * @param exp
+	 * Sets the experience points for the character.<br>
+	 * The value is clamped to a minimum of {@code 0}.
+	 * @param exp The new experience value to set.
 	 */
 	public void setExp(long exp)
 	{
@@ -3273,7 +3462,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Race object of the Player.
+	 * Retrieves the race of the player.<br>
+	 * This method checks for an original class, active subclasses, or template data.
+	 * @return the {@code Race} of the player.
 	 */
 	@Override
 	public Race getRace()
@@ -3292,13 +3483,19 @@ public class Player extends Playable
 		return PlayerTemplateData.getInstance().getTemplate(_baseClass).getRace();
 	}
 	
+	/**
+	 * Retrieves the current {@code Radar} object.
+	 * @return the {@code Radar} instance.
+	 */
 	public Radar getRadar()
 	{
 		return _radar;
 	}
 	
 	/**
-	 * @return the SP amount of the Player.
+	 * Retrieves the current SP value of the actor.<br>
+	 * This method fetches the SP from the {@code PlayerStat} object.
+	 * @return The current SP as a {@code long}.
 	 */
 	public long getSp()
 	{
@@ -3306,8 +3503,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the SP amount of the Player.
-	 * @param sp
+	 * Sets the current SP value for the actor.<br>
+	 * The value is clamped to a minimum of {@code 0}.
+	 * @param sp The new SP value to set.
 	 */
 	public void setSp(long sp)
 	{
@@ -3315,8 +3513,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param castleId
-	 * @return true if this Player is a clan leader in ownership of the passed castle
+	 * Checks if the player is the lord of a specific castle.<br>
+	 * This method verifies if the player leads the clan that owns the castle.
+	 * @param castleId The unique identifier of the castle to check.
+	 * @return {@code true} if the player is the lord, otherwise {@code false}.
 	 */
 	public boolean isCastleLord(int castleId)
 	{
@@ -3335,7 +3535,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Clan Identifier of the Player.
+	 * Retrieves the unique identifier of the player's clan.
+	 * @return The {@code int} ID of the clan.
 	 */
 	@Override
 	public int getClanId()
@@ -3344,7 +3545,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Clan Crest Identifier of the Player or 0.
+	 * Retrieves the unique identifier for the clan crest.<br>
+	 * Returns {@code 0} if the actor is not part of a clan.
+	 * @return The integer ID of the clan crest.
 	 */
 	public int getClanCrestId()
 	{
@@ -3357,7 +3560,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return The Clan CrestLarge Identifier or 0
+	 * Retrieves the unique identifier for the large clan crest.<br>
+	 * This value is only returned if the player belongs to a clan with an active castle or hideout.<br>
+	 * If no such location exists, it returns {@code 0}.
+	 * @return The {@code int} ID of the large clan crest.
 	 */
 	public int getClanCrestLargeId()
 	{
@@ -3369,39 +3575,71 @@ public class Player extends Playable
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the expiration time for joining a clan.<br>
+	 * This value represents the timestamp when the join permission expires.
+	 * @return The expiry time as a {@code long}.
+	 */
 	public long getClanJoinExpiryTime()
 	{
 		return _clanJoinExpiryTime;
 	}
 	
+	/**
+	 * Sets the expiration time for joining a clan.<br>
+	 * This value determines how long a join request remains valid.
+	 * @param time The duration in milliseconds until the join request expires.
+	 */
 	public void setClanJoinExpiryTime(long time)
 	{
 		_clanJoinExpiryTime = time;
 	}
 	
+	/**
+	 * Retrieves the expiration time for clan creation.<br>
+	 * This value represents when the ability to create a new clan expires.
+	 * @return The expiration time as a {@code long}.
+	 */
 	public long getClanCreateExpiryTime()
 	{
 		return _clanCreateExpiryTime;
 	}
 	
+	/**
+	 * Sets the expiration time for clan creation.<br>
+	 * This value determines how long a player can remain in the process of creating a clan.
+	 * @param time The expiration time in milliseconds.
+	 */
 	public void setClanCreateExpiryTime(long time)
 	{
 		_clanCreateExpiryTime = time;
 	}
 	
+	/**
+	 * Updates the total online time for the player.<br>
+	 * This method also resets the start time of the current session to the current system time.
+	 * @param time The new online time value in milliseconds.
+	 */
 	public void setOnlineTime(long time)
 	{
 		_onlineTime = time;
 		_onlineBeginTime = System.currentTimeMillis();
 	}
 	
+	/**
+	 * Calculates the total time the player has been online.<br>
+	 * This value is returned in milliseconds.
+	 * @return The elapsed time since the player logged in as an {@code int}.
+	 */
 	public int getOnlineTimeMillis()
 	{
 		return (int) (System.currentTimeMillis() - _onlineBeginTime);
 	}
 	
 	/**
-	 * Return the PcInventory Inventory of the Player contained in _inventory.
+	 * Retrieves the inventory of the player.<br>
+	 * This method returns the {@code PlayerInventory} object associated with this character.
+	 * @return The {@code PlayerInventory} instance.
 	 */
 	@Override
 	public PlayerInventory getInventory()
@@ -3410,8 +3648,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Delete a Shortcut of the Player _shortcuts.
-	 * @param objectId
+	 * Removes a specific shortcut from the player's list.<br>
+	 * This method uses the provided {@code objectId} to identify which shortcut to delete.
+	 * @param objectId The unique identifier of the object to remove from shortcuts.
 	 */
 	public void removeItemFromShortcut(int objectId)
 	{
@@ -3419,7 +3658,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return True if the Player is sitting.
+	 * Checks if the character is currently in a sitting state.
+	 * @return {@code true} if the character is sitting, {@code false} otherwise.
 	 */
 	public boolean isSitting()
 	{
@@ -3427,8 +3667,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set _waitTypeSitting to given value.
-	 * @param value
+	 * Sets whether the actor is currently in a sitting state.<br>
+	 * This updates the internal {@code _waitTypeSitting} variable.
+	 * @param value The boolean value to set for the sitting state.
 	 */
 	public void setSitting(boolean value)
 	{
@@ -3436,8 +3677,27 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set _sittingInProgress to given value.
-	 * @param value
+	 * Retrieves the id of the throne the player sits on.
+	 * @return The static object id of the throne, or 0 when the player does not sit on one.
+	 */
+	public int getThroneId()
+	{
+		return _throneId;
+	}
+	
+	/**
+	 * Sets the throne the player sits on.
+	 * @param throneId The static object id of the throne, or 0 when leaving it.
+	 */
+	public void setThroneId(int throneId)
+	{
+		_throneId = throneId;
+	}
+	
+	/**
+	 * Updates the current sitting status of the actor.<br>
+	 * Sets the internal {@code _sittingInProgress} flag to the provided value.
+	 * @param value The new sitting state to apply.
 	 */
 	public void setSittingProgress(boolean value)
 	{
@@ -3445,13 +3705,20 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Sit down the Player, set the AI Intention to REST and send a Server->Client ChangeWaitType packet (broadcast)
+	 * Changes the actor's state to a sitting position.<br>
+	 * This method updates the current animation and status of the entity.
 	 */
 	public void sitDown()
 	{
 		sitDown(true);
 	}
 	
+	/**
+	 * Causes the actor to enter a sitting state.<br>
+	 * This method checks if the actor is already sitting or performing restricted actions.<br>
+	 * It updates the character status and notifies other players of the change.
+	 * @param checkCast Determines whether to prevent sitting while currently casting a spell.
+	 */
 	public void sitDown(boolean checkCast)
 	{
 		if (_sittingInProgress)
@@ -3479,7 +3746,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Stand up the Player, set the AI Intention to IDLE and send a Server->Client ChangeWaitType packet (broadcast)
+	 * Causes the actor to stand up from a sitting position.<br>
+	 * This method checks if the actor is currently sitting and eligible to stand.<br>
+	 * It updates the wait type and schedules an animation task.
 	 */
 	public void standUp()
 	{
@@ -3490,6 +3759,7 @@ public class Player extends Playable
 		
 		if (_waitTypeSitting && !isInStoreMode() && !isAlikeDead())
 		{
+			_throneId = 0;
 			setSittingProgress(true);
 			if (getEffectList().isAffected(EffectFlag.RELAXING))
 			{
@@ -3504,7 +3774,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the PlayerWarehouse object of the Player.
+	 * Retrieves the warehouse associated with this player.
+	 * @return the {@code PlayerWarehouse} object.
 	 */
 	public PlayerWarehouse getWarehouse()
 	{
@@ -3512,7 +3783,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the PlayerFreight object of the Player.
+	 * Retrieves the freight associated with the player.
+	 * @return the {@code PlayerFreight} object.
 	 */
 	public PlayerFreight getFreight()
 	{
@@ -3520,7 +3792,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return true if refund list is not empty
+	 * Checks if the player is eligible to receive a refund.<br>
+	 * This method verifies that a refund exists and that refunds are enabled in {@code GeneralConfig}.
+	 * @return {@code true} if a refund is available, {@code false} otherwise.
 	 */
 	public boolean hasRefund()
 	{
@@ -3528,7 +3802,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return refund object or create new if not exist
+	 * Retrieves the {@code PlayerRefund} object for this player.<br>
+	 * If the refund object does not exist, it creates a new one.
+	 * @return The {@code PlayerRefund} associated with this player.
 	 */
 	public PlayerRefund getRefund()
 	{
@@ -3541,7 +3817,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Clear refund
+	 * Removes the current refund object from the system.<br>
+	 * This method deletes the {@code _refund} entity if it exists.<br>
+	 * It then sets the {@code _refund} reference to {@code null}.
 	 */
 	public void clearRefund()
 	{
@@ -3554,7 +3832,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Adena amount of the Player.
+	 * Retrieves the current amount of Adena held by the player.<br>
+	 * This value is fetched from the {@code Inventory} object.
+	 * @return The total amount of Adena as a {@code long}.
 	 */
 	public long getAdena()
 	{
@@ -3562,7 +3842,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Ancient Adena amount of the Player.
+	 * Retrieves the amount of Ancient Adena held by the player.<br>
+	 * This value is fetched from the internal inventory system.
+	 * @return the current amount of {@code AncientAdena} as a {@code long}.
 	 */
 	public long getAncientAdena()
 	{
@@ -3570,7 +3852,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Beauty Tickets of the Player.
+	 * Retrieves the current number of beauty tickets owned by the player.<br>
+	 * This value is fetched from the {@code Inventory} object.
+	 * @return The total count of beauty tickets as a {@code long}.
 	 */
 	public long getBeautyTickets()
 	{
@@ -3578,11 +3862,13 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add adena to Inventory of the Player and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int Quantity of adena to be added
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
+	 * Adds a specific amount of adena to the player's inventory.<br>
+	 * The amount is capped by the maximum allowed limit defined in {@code PlayerConfig}.<br>
+	 * It handles sending system messages and updating the client UI based on the result.
+	 * @param process The type of process that triggered this adena addition.
+	 * @param count The amount of adena to add.
+	 * @param reference The object associated with this transaction.
+	 * @param sendMessage Whether to send a confirmation or failure message to the player.
 	 */
 	public void addAdena(ItemProcessType process, long count, WorldObject reference, boolean sendMessage)
 	{
@@ -3613,12 +3899,13 @@ public class Player extends Playable
 			}
 		}
 		
+		final long adena = _inventory.getAdena();
 		if (count > 0)
 		{
 			_inventory.addAdena(process, count, this, reference);
 			
 			// Send update packet.
-			if (count == getAdena())
+			if (count == adena)
 			{
 				sendItemList();
 			}
@@ -3631,19 +3918,21 @@ public class Player extends Playable
 		}
 		
 		// If the player has reached the adena limit, inform them.
-		if ((_inventory.getAdena() == PlayerConfig.MAX_ADENA) && sendMessage)
+		if ((adena == PlayerConfig.MAX_ADENA) && sendMessage)
 		{
 			sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_YOUR_OUT_OF_POCKET_ADENA_LIMIT);
 		}
 	}
 	
 	/**
-	 * Reduce adena in Inventory of the Player and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : long Quantity of adena to be reduced
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successful
+	 * Reduces the amount of adena from the player's inventory.<br>
+	 * Checks if the player has enough currency before proceeding.<br>
+	 * Sends a notification message if requested.
+	 * @param process The type of process that is consuming the adena.
+	 * @param count The amount of adena to remove.
+	 * @param reference The object associated with this transaction.
+	 * @param sendMessage Whether to send a confirmation or error message to the player.
+	 * @return {@code true} if the reduction was successful, {@code false} otherwise.
 	 */
 	public boolean reduceAdena(ItemProcessType process, long count, WorldObject reference, boolean sendMessage)
 	{
@@ -3691,12 +3980,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Reduce Beauty Tickets in Inventory of the Player and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : long Quantity of Beauty Tickets to be reduced
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successful
+	 * Reduces the number of beauty tickets in the inventory.<br>
+	 * Checks if the requested amount is available before processing.<br>
+	 * Sends a notification message to the player if {@code sendMessage} is {@code true}.
+	 * @param process The type of process being performed.
+	 * @param count The number of beauty tickets to remove.
+	 * @param reference The object used as a reference for the transaction.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return {@code true} if the reduction was successful, {@code false} otherwise.
 	 */
 	public boolean reduceBeautyTickets(ItemProcessType process, long count, WorldObject reference, boolean sendMessage)
 	{
@@ -3745,11 +4036,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add ancient adena to Inventory of the Player and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int Quantity of ancient adena to be added
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
+	 * Adds a specific amount of Ancient Adena to the player's inventory.<br>
+	 * This method handles both the internal data update and optional notifications.<br>
+	 * If {@code sendMessage} is {@code true}, it sends a system message to the player.<br>
+	 * It also triggers an inventory update packet if the count is greater than {@code 0}.
+	 * @param process The type of process that triggered this addition.
+	 * @param count The amount of Ancient Adena to add.
+	 * @param reference The object used as a reference for the transaction.
+	 * @param sendMessage Whether to send a system message to the player.
 	 */
 	public void addAncientAdena(ItemProcessType process, long count, WorldObject reference, boolean sendMessage)
 	{
@@ -3772,12 +4066,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Reduce ancient adena in Inventory of the Player and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : long Quantity of ancient adena to be reduced
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successful
+	 * Reduces the amount of Ancient Adena in the player's inventory.<br>
+	 * Checks if the player has enough currency before processing the reduction.<br>
+	 * Updates the inventory and sends a notification to the client if required.
+	 * @param process The type of process being performed.
+	 * @param count The amount of Ancient Adena to remove.
+	 * @param reference A reference object for the transaction.
+	 * @param sendMessage Whether to send a system message to the player.
+	 * @return {@code true} if the reduction was successful, {@code false} otherwise.
 	 */
 	public boolean reduceAncientAdena(ItemProcessType process, long count, WorldObject reference, boolean sendMessage)
 	{
@@ -3793,12 +4089,13 @@ public class Player extends Playable
 		
 		if (count > 0)
 		{
+			// Keep the item reference, paying the exact amount destroys the stack.
+			final Item ancientAdenaItem = _inventory.getAncientAdenaInstance();
 			if (!_inventory.reduceAncientAdena(process, count, this, reference))
 			{
 				return false;
 			}
 			
-			final Item ancientAdenaItem = _inventory.getAncientAdenaInstance();
 			final InventoryUpdate iu = new InventoryUpdate();
 			iu.addItem(ancientAdenaItem);
 			sendInventoryUpdate(iu);
@@ -3825,24 +4122,26 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Adds item to inventory and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be added
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
+	 * Adds an {@code Item} to the inventory based on the specified {@code ItemProcessType}.<br>
+	 * This method handles system messages, capacity checks, and special item logic.
+	 * @param process The type of process used to add the item.
+	 * @param item The {@code Item} object to be added.
+	 * @param reference The {@code WorldObject} providing context for the addition.
+	 * @param sendMessage Whether to send a notification message to the player.
 	 */
 	public void addItem(ItemProcessType process, Item item, WorldObject reference, boolean sendMessage)
 	{
-		if (item.getCount() > 0)
+		final long itemCount = item.getCount();
+		if (itemCount > 0)
 		{
 			// Sends message to client if requested.
 			if (sendMessage)
 			{
-				if (item.getCount() > 1)
+				if (itemCount > 1)
 				{
 					final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_OBTAINED_S1_X_S2);
 					sm.addItemName(item);
-					sm.addLong(item.getCount());
+					sm.addLong(itemCount);
 					sendPacket(sm);
 				}
 				else if (item.isEnchanted())
@@ -3864,7 +4163,7 @@ public class Player extends Playable
 			final Item newitem = _inventory.addItem(process, item, this, reference);
 			
 			// If over capacity, drop the item.
-			if (!isGM() && !_inventory.validateCapacity(0, item.isQuestItem()) && newitem.isDropable() && (!newitem.isStackable() || (newitem.getLastChange() != Item.MODIFIED)))
+			if (!isGM() && !_inventory.validateCapacity(0, item.isQuestItem(), item.isArtifactItem()) && newitem.isDropable() && (!newitem.isStackable() || (newitem.getLastChange() != Item.MODIFIED)))
 			{
 				dropItem(ItemProcessType.DROP, newitem, null, true, true);
 			}
@@ -3881,13 +4180,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Adds item to Inventory and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item Identifier of the item to be added
-	 * @param count : long Quantity of items to be added
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return
+	 * Adds an item to the player's inventory.<br>
+	 * This method handles the logic for processing the addition.
+	 * @param process The type of process used to add the item.
+	 * @param itemId The unique identifier of the item.
+	 * @param count The amount of the item to add.
+	 * @param reference A {@code WorldObject} reference for the source or target.
+	 * @param sendMessage Whether to send a notification message to the player.
+	 * @return The resulting {@code Item} object after addition.
 	 */
 	public Item addItem(ItemProcessType process, int itemId, long count, WorldObject reference, boolean sendMessage)
 	{
@@ -3895,14 +4195,16 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Adds item to Inventory and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item Identifier of the item to be added
-	 * @param count : long Quantity of items to be added
-	 * @param enchantLevel : int EnchantLevel of the item to be added
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return
+	 * Adds an item to the player's inventory based on the provided details.<br>
+	 * This method handles messages, auto-use for herbs, and enchantment levels.<br>
+	 * If the inventory is full, the item may be dropped on the ground.
+	 * @param process The type of process used to add the item.
+	 * @param itemId The unique identifier of the item template.
+	 * @param count The amount of the item to add.
+	 * @param enchantLevel The enchantment level to apply to the new item.
+	 * @param reference A reference object for the inventory operation.
+	 * @param sendMessage Whether to send a system message to the player upon receiving the item.
+	 * @return The created {@code Item} object, or {@code null} if the addition failed.
 	 */
 	public Item addItem(ItemProcessType process, int itemId, long count, int enchantLevel, WorldObject reference, boolean sendMessage)
 	{
@@ -3916,7 +4218,8 @@ public class Player extends Playable
 			}
 			
 			// Sends message to client if requested.
-			if (sendMessage && ((!isCastingNow() && item.hasExImmediateEffect()) || !item.hasExImmediateEffect()))
+			final boolean hasExImmediateEffect = item.hasExImmediateEffect();
+			if (sendMessage && ((!isCastingNow() && hasExImmediateEffect) || !hasExImmediateEffect))
 			{
 				if (count > 1)
 				{
@@ -3960,7 +4263,7 @@ public class Player extends Playable
 			}
 			
 			// Auto-use herbs.
-			if (item.hasExImmediateEffect() && item.isEtcItem())
+			if (hasExImmediateEffect && item.isEtcItem())
 			{
 				for (SkillHolder skillHolder : item.getAllSkills())
 				{
@@ -3992,7 +4295,7 @@ public class Player extends Playable
 				}
 				
 				// If over capacity, drop the item.
-				if (!isGM() && !_inventory.validateCapacity(0, item.isQuestItem()) && createdItem.isDropable() && (!createdItem.isStackable() || (createdItem.getLastChange() != Item.MODIFIED)))
+				if (!isGM() && !_inventory.validateCapacity(0, item.isQuestItem(), item.isArtifactItem()) && createdItem.isDropable() && (!createdItem.isStackable() || (createdItem.getLastChange() != Item.MODIFIED)))
 				{
 					dropItem(ItemProcessType.DROP, createdItem, null, true);
 				}
@@ -4009,10 +4312,13 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param process the ItemProcessType identifier of process triggering this action
-	 * @param item the item holder
-	 * @param reference the reference object
-	 * @param sendMessage if {@code true} a system message will be sent
+	 * Adds an item to the specified object.<br>
+	 * This method handles the logic for processing the addition.<br>
+	 * It can optionally send a message to the player.
+	 * @param process The type of process used to add the item.
+	 * @param item The {@code ItemHolder} containing the item data.
+	 * @param reference The {@code WorldObject} that will receive the item.
+	 * @param sendMessage A boolean indicating if a message should be sent.
 	 */
 	public void addItem(ItemProcessType process, ItemHolder item, WorldObject reference, boolean sendMessage)
 	{
@@ -4020,12 +4326,13 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Destroy item from inventory and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be destroyed
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successful
+	 * Removes an {@code Item} from the world.<br>
+	 * This method handles the destruction logic based on the provided process type.
+	 * @param process The type of process used to destroy the item.
+	 * @param item The {@code Item} object to be removed.
+	 * @param reference The {@code WorldObject} that owns or holds the item.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return {@code true} if the item was successfully destroyed, {@code false} otherwise.
 	 */
 	public boolean destroyItem(ItemProcessType process, Item item, WorldObject reference, boolean sendMessage)
 	{
@@ -4033,13 +4340,15 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Destroy item from inventory and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be destroyed
-	 * @param count
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successful
+	 * Removes a specific quantity of an item from the inventory.<br>
+	 * This method handles the removal logic and updates the client.<br>
+	 * It returns {@code false} if the item could not be destroyed.
+	 * @param process The type of process used to destroy the item.
+	 * @param item The {@code Item} object to be removed.
+	 * @param count The amount of the item to remove.
+	 * @param reference The {@code WorldObject} associated with this action.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return {@code true} if the destruction was successful, {@code false} otherwise.
 	 */
 	public boolean destroyItem(ItemProcessType process, Item item, long count, WorldObject reference, boolean sendMessage)
 	{
@@ -4089,13 +4398,15 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Destroys item from inventory and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action (if null item will not be logged)
-	 * @param objectId : int Item Instance identifier of the item to be destroyed
-	 * @param count : long Quantity of items to be destroyed
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successful
+	 * Removes a specific quantity of an item from the inventory.<br>
+	 * This method checks if the item exists and has enough count before destruction.<br>
+	 * It sends an error message to the player if the operation fails due to insufficient quantity.
+	 * @param process The type of process used for destroying the item.
+	 * @param objectId The unique identifier of the item in the inventory.
+	 * @param count The amount of the item to remove.
+	 * @param reference The {@code WorldObject} associated with this action.
+	 * @param sendMessage Whether to send a system message if the destruction fails.
+	 * @return {@code true} if the item was successfully destroyed, {@code false} otherwise.
 	 */
 	@Override
 	public boolean destroyItem(ItemProcessType process, int objectId, long count, WorldObject reference, boolean sendMessage)
@@ -4115,13 +4426,16 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Destroy item from inventory by using its <b>itemId</b> and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item identifier of the item to be destroyed
-	 * @param count : long Quantity of items to be destroyed
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @return boolean informing if the action was successful
+	 * Removes a specific quantity of an item from the inventory.<br>
+	 * This method handles both stackable and non-stackable items.<br>
+	 * It also manages special cases like Adena currency.<br>
+	 * Returns true if the destruction was successful.
+	 * @param process The type of process that triggered the destruction.
+	 * @param itemId The unique identifier of the item to remove.
+	 * @param count The amount of the item to destroy.
+	 * @param reference The object used as a reference for the action.
+	 * @param sendMessage Whether to notify the player with a system message.
+	 * @return {@code true} if the item was successfully removed, {@code false} otherwise.
 	 */
 	@Override
 	public boolean destroyItemByItemId(ItemProcessType process, int itemId, long count, WorldObject reference, boolean sendMessage)
@@ -4142,7 +4456,8 @@ public class Player extends Playable
 			return false;
 		}
 		
-		final long itemCount = item.isStackable() ? item.getCount() : _inventory.getInventoryItemCount(itemId, -1);
+		final boolean isStackable = item.isStackable();
+		final long itemCount = isStackable ? item.getCount() : _inventory.getInventoryItemCount(itemId, -1);
 		final long removeCount = count < 0 ? itemCount : count;
 		if ((removeCount <= 0) || (itemCount < removeCount) || (_inventory.destroyItemByItemId(process, itemId, removeCount, this, reference) == null))
 		{
@@ -4156,7 +4471,7 @@ public class Player extends Playable
 		
 		// Send inventory update packet.
 		final InventoryUpdate playerIU = new InventoryUpdate();
-		if (item.isStackable() && (itemCount > 0) && (itemCount != removeCount))
+		if (isStackable && (itemCount > 0) && (itemCount != removeCount))
 		{
 			playerIU.addModifiedItem(item);
 		}
@@ -4195,13 +4510,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Transfers item to another ItemContainer and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param objectId : int Item Identifier of the item to be transfered
-	 * @param count : long Quantity of items to be transfered
-	 * @param target
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Transfers an item from the current inventory to a target inventory.<br>
+	 * This method validates the source item and handles network updates for both inventories.
+	 * @param process The type of transfer process being performed.
+	 * @param objectId The unique identifier of the item to move.
+	 * @param count The quantity of the item to transfer.
+	 * @param target The {@code Inventory} where the item will be moved.
+	 * @param reference A {@code WorldObject} used as a reference for the transaction.
+	 * @return The resulting {@code Item} after the transfer, or {@code null} if the operation failed.
 	 */
 	public Item transferItem(ItemProcessType process, int objectId, long count, Inventory target, WorldObject reference)
 	{
@@ -4257,16 +4573,17 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Use instead of calling {@link #addItem(ItemProcessType, Item, WorldObject, boolean)} and {@link #destroyItemByItemId(ItemProcessType, int, long, WorldObject, boolean)}<br>
-	 * This method validates slots and weight limit, for stackable and non-stackable items.
-	 * @param process a ItemProcessType representing the process that is exchanging this items
-	 * @param reference the (probably NPC) reference, could be null
-	 * @param coinId the item Id of the item given on the exchange
-	 * @param cost the amount of items given on the exchange
-	 * @param rewardId the item received on the exchange
-	 * @param count the amount of items received on the exchange
-	 * @param sendMessage if {@code true} it will send messages to the acting player
-	 * @return {@code true} if the player successfully exchanged the items, {@code false} otherwise
+	 * Exchanges items based on a specific process and cost.<br>
+	 * This method checks for inventory space and weight limits before processing the trade.<br>
+	 * It removes the cost item and adds the reward item if successful.
+	 * @param process The type of process to perform during the exchange.
+	 * @param reference The {@code WorldObject} associated with the transaction.
+	 * @param coinId The unique identifier for the currency or item being spent.
+	 * @param cost The amount of the cost item to be removed.
+	 * @param rewardId The unique identifier for the item to be received.
+	 * @param count The quantity of the reward item to be added.
+	 * @param sendMessage Whether to send a system message to the player on failure.
+	 * @return {@code true} if the exchange was successful, {@code false} otherwise.
 	 */
 	public boolean exchangeItemsById(ItemProcessType process, WorldObject reference, int coinId, long cost, int rewardId, long count, boolean sendMessage)
 	{
@@ -4300,13 +4617,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Drop item from inventory and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process ItemProcessType identifier of process triggering this action
-	 * @param item Item to be dropped
-	 * @param reference WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage boolean Specifies whether to send message to Client about this action
-	 * @param protectItem whether or not dropped item must be protected temporary against other players
-	 * @return boolean informing if the action was successful
+	 * Drops an item from the inventory into the world.<br>
+	 * This method handles spawning the item, applying auto-destroy rules, and updating the client.
+	 * @param process The type of process used for dropping the item.
+	 * @param item The {@code Item} object to be dropped.
+	 * @param reference The {@code WorldObject} that serves as a spatial reference for the drop.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @param protectItem Whether to apply retail-style drop protection to the item.
+	 * @return {@code true} if the item was successfully dropped, {@code false} otherwise.
 	 */
 	public boolean dropItem(ItemProcessType process, Item item, WorldObject reference, boolean sendMessage, boolean protectItem)
 	{
@@ -4365,23 +4683,34 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Drops an item into the world based on the specified process.<br>
+	 * This method handles the logic for placing the item and optionally sending a message.
+	 * @param process The type of process used to drop the item.
+	 * @param item The {@code Item} object to be dropped.
+	 * @param reference The {@code WorldObject} that serves as the reference point.
+	 * @param sendMessage A boolean indicating whether a message should be sent to the player.
+	 * @return {@code true} if the item was successfully dropped, {@code false} otherwise.
+	 */
 	public boolean dropItem(ItemProcessType process, Item item, WorldObject reference, boolean sendMessage)
 	{
 		return dropItem(process, item, reference, sendMessage, false);
 	}
 	
 	/**
-	 * Drop item from inventory by using its <b>objectID</b> and send a Server->Client InventoryUpdate packet to the Player.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param objectId : int Item Instance identifier of the item to be dropped
-	 * @param count : long Quantity of items to be dropped
-	 * @param x : int coordinate for drop X
-	 * @param y : int coordinate for drop Y
-	 * @param z : int coordinate for drop Z
-	 * @param reference : WorldObject Object referencing current action like NPC selling item or previous item in transformation
-	 * @param sendMessage : boolean Specifies whether to send message to Client about this action
-	 * @param protectItem
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Drops an item from the inventory into the game world.<br>
+	 * This method handles position placement, auto-destruction logic, and protection status.<br>
+	 * It also updates the player's inventory and sends notifications if requested.
+	 * @param process The type of process used for dropping the item.
+	 * @param objectId The unique identifier of the item to drop.
+	 * @param count The quantity of the item to drop.
+	 * @param x The X coordinate where the item will land.
+	 * @param y The Y coordinate where the item will land.
+	 * @param z The Z coordinate where the item will land.
+	 * @param reference A reference object used during the drop process.
+	 * @param sendMessage Whether to send a system message to the player upon dropping.
+	 * @param protectItem Whether to apply specific drop protection to the item.
+	 * @return The dropped {@code Item} object, or {@code null} if the drop failed.
 	 */
 	public Item dropItem(ItemProcessType process, int objectId, long count, int x, int y, int z, WorldObject reference, boolean sendMessage, boolean protectItem)
 	{
@@ -4440,6 +4769,15 @@ public class Player extends Playable
 		return item;
 	}
 	
+	/**
+	 * Validates if an action can be performed on a specific item.<br>
+	 * This method checks for ownership, stackability, and current status.<br>
+	 * It also prevents actions on active pets, mounts, or items being processed.
+	 * @param objectId The unique identifier of the item to check.
+	 * @param count The quantity of the item involved in the action.
+	 * @param action A string describing the type of action being performed.
+	 * @return The {@code Item} if the action is valid, or {@code null} if it fails any checks.
+	 */
 	public Item checkItemManipulation(int objectId, long count, String action)
 	{
 		// TODO: if we remove objects that are not visible from the World, we'll have to remove this check
@@ -4488,45 +4826,105 @@ public class Player extends Playable
 		return item;
 	}
 	
+	/**
+	 * Checks if the player is currently under spawn protection.<br>
+	 * This returns {@code true} if the protection period has not expired.<br>
+	 * It compares the current system time against the stored end time.
+	 * @return {@code true} if protected, {@code false} otherwise.
+	 */
 	public boolean isSpawnProtected()
 	{
 		return (_spawnProtectEndTime != 0) && (_spawnProtectEndTime > System.currentTimeMillis());
 	}
 	
+	/**
+	 * Checks if the player is currently protected from teleportation.<br>
+	 * This returns {@code true} if the protection period has not expired.<br>
+	 * It compares the current system time against the stored end time.
+	 * @return {@code true} if the player is still protected, {@code false} otherwise.
+	 */
 	public boolean isTeleportProtected()
 	{
 		return (_teleportProtectEndTime != 0) && (_teleportProtectEndTime > System.currentTimeMillis());
 	}
 	
+	/**
+	 * Enables or disables the spawn protection for the player.<br>
+	 * If {@code true}, it sets a protection period based on the configuration.<br>
+	 * If {@code false}, it removes any active protection.
+	 * @param protect The boolean value to set the protection status.
+	 */
 	public void setSpawnProtection(boolean protect)
 	{
 		_spawnProtectEndTime = protect ? System.currentTimeMillis() + (PlayerConfig.PLAYER_SPAWN_PROTECTION * 1000) : 0;
 	}
 	
+	/**
+	 * Enables or disables teleport protection for the player.<br>
+	 * If {@code true}, it sets a protection timer based on the configuration.<br>
+	 * If {@code false}, it removes any active protection.
+	 * @param protect The boolean value to set the protection status.
+	 */
 	public void setTeleportProtection(boolean protect)
 	{
 		_teleportProtectEndTime = protect ? System.currentTimeMillis() + (PlayerConfig.PLAYER_TELEPORT_PROTECTION * 1000) : 0;
 	}
 	
 	/**
-	 * Set protection from aggro mobs when getting up from fake death, according settings.
-	 * @param protect
+	 * Sets the expiration time for the recent fake death protection.<br>
+	 * If {@code protect} is {@code true}, it calculates a new end time based on configuration.<br>
+	 * If {@code protect} is {@code false}, it sets the end time to {@code 0}.
+	 * @param protect Determines whether to apply the fake death protection period.
 	 */
 	public void setRecentFakeDeath(boolean protect)
 	{
 		_recentFakeDeathEndTime = protect ? GameTimeTaskManager.getInstance().getGameTicks() + (PlayerConfig.PLAYER_FAKEDEATH_UP_PROTECTION * GameTimeTaskManager.TICKS_PER_SECOND) : 0;
 	}
 	
+	/**
+	 * Checks if the character is currently in a fake death state.<br>
+	 * It compares the last fake death end time against the current game ticks.
+	 * @return {@code true} if the fake death period has not ended yet, {@code false} otherwise.
+	 */
 	public boolean isRecentFakeDeath()
 	{
 		return _recentFakeDeathEndTime > GameTimeTaskManager.getInstance().getGameTicks();
 	}
 	
+	/**
+	 * Checks if the character is currently under a fake death effect.<br>
+	 * This method verifies if the {@code EffectFlag.FAKE_DEATH} flag is active.
+	 * @return {@code true} if the character is in a fake death state, {@code false} otherwise.
+	 */
 	public boolean isFakeDeath()
 	{
 		return isAffected(EffectFlag.FAKE_DEATH);
 	}
 	
+	/**
+	 * Returns the object ids of the monsters that saw through the current fake death and keep attacking.
+	 * @return The live set of monster object ids, refilled each time fake death starts.
+	 */
+	public Set<Integer> getFakeDeathWatchers()
+	{
+		return _fakeDeathWatchers;
+	}
+	
+	/**
+	 * Checks if the given creature saw through the current fake death of this player.
+	 * @param creature The creature to check.
+	 * @return {@code true} if this player is faking death and the creature keeps attacking regardless.
+	 */
+	public boolean isFakeDeathSeenBy(Creature creature)
+	{
+		return isFakeDeath() && _fakeDeathWatchers.contains(creature.getObjectId());
+	}
+	
+	/**
+	 * Checks if the actor is currently in a dead state.<br>
+	 * This includes both standard death and fake death states.
+	 * @return {@code true} if the actor is dead or faking death, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAlikeDead()
 	{
@@ -4534,37 +4932,69 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the client owner of this char.
+	 * Retrieves the current {@code GameClient} instance.<br>
+	 * This method provides access to the client associated with this object.
+	 * @return The current {@code GameClient} object.
 	 */
 	public GameClient getClient()
 	{
 		return _client;
 	}
 	
+	/**
+	 * Sets the {@code GameClient} associated with this actor.<br>
+	 * This method also updates the internal IP address if a valid one exists in the provided client.
+	 * @param client The {@code GameClient} to assign.
+	 */
 	public void setClient(GameClient client)
 	{
 		_client = client;
-		if ((_client != null) && (_client.getIp() != null))
+		if (_client != null)
 		{
-			_ip = _client.getIp();
+			final String ip = _client.getIp();
+			if (ip != null)
+			{
+				_ip = ip;
+			}
 		}
 	}
 	
+	/**
+	 * Retrieves the IP address of the current actor.<br>
+	 * This method returns the value stored in the internal {@code _ip} field.
+	 * @return The IP address as a {@code String}.
+	 */
 	public String getIPAddress()
 	{
 		return _ip;
 	}
 	
+	/**
+	 * Retrieves the current world position of the skill.<br>
+	 * This method returns the {@code Location} where the skill is currently active.
+	 * @return the current {@code Location} of the skill.
+	 */
 	public Location getCurrentSkillWorldPosition()
 	{
 		return _currentSkillWorldPosition;
 	}
 	
+	/**
+	 * Updates the current world position of a skill.<br>
+	 * This method stores the {@code Location} provided in the {@code _currentSkillWorldPosition} field.
+	 * @param worldPosition The new {@code Location} to set for the skill.
+	 */
 	public void setCurrentSkillWorldPosition(Location worldPosition)
 	{
 		_currentSkillWorldPosition = worldPosition;
 	}
 	
+	/**
+	 * Enables a specific skill for the actor.<br>
+	 * This method also handles optional timestamp removal.
+	 * @param skill The {@code Skill} object to enable.
+	 * @param removeTimeStamp Set to {@code true} to remove the skill's timestamp, or {@code false} to keep it.
+	 */
 	public void enableSkill(Skill skill, boolean removeTimeStamp)
 	{
 		super.enableSkill(skill);
@@ -4574,6 +5004,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Activates a specific skill for the actor.<br>
+	 * This method updates the internal state to allow the skill to be used.
+	 * @param skill The {@code Skill} object to enable.
+	 */
 	@Override
 	public void enableSkill(Skill skill)
 	{
@@ -4581,8 +5016,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Returns true if cp update should be done, false if not.
-	 * @return boolean
+	 * Checks if the current CP value requires an update.<br>
+	 * It determines if the CP has moved outside of its current update range.<br>
+	 * This helps manage how frequently the CP bar is refreshed for the player.
+	 * @return {@code true} if the CP needs to be updated, {@code false} otherwise.
 	 */
 	private boolean needCpUpdate()
 	{
@@ -4614,8 +5051,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Returns true if mp update should be done, false if not.
-	 * @return boolean
+	 * Checks if the current MP value requires an update to the UI bar.<br>
+	 * It determines if the mana level has crossed a specific threshold.<br>
+	 * This helps optimize how often the mana bar is refreshed for the player.
+	 * @return {@code true} if the mana bar needs to be updated, {@code false} otherwise.
 	 */
 	private boolean needMpUpdate()
 	{
@@ -4647,9 +5086,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Send packet StatusUpdate with current HP,MP and CP to the Player and only current HP, MP and Level to all other Player of the Party. <b><u>Actions</u>:</b>
-	 * <li>Send the Server->Client packet StatusUpdate with current HP, MP and CP to this Player</li>
-	 * <li>Send the Server->Client packet PartySmallWindowUpdate with current HP, MP and Level to all other Player of the Party</li> <font color=#FF0000><b><u>Caution</u>: This method DOESN'T SEND current HP and MP to all Player of the _statusListener</b></font>
+	 * Schedules a task to broadcast the status updates of this entity.<br>
+	 * It calculates changes for stats like HP, MP, and CP.<br>
+	 * The update is sent to relevant players based on visibility or party membership.
+	 * @param caster The {@code Creature} that performed the action causing the update.
 	 */
 	@Override
 	public void broadcastStatusUpdate(Creature caster)
@@ -4741,9 +5181,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Send a Server->Client packet UserInfo to this Player and CharInfo to all known players.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: DON'T SEND UserInfo packet to other players instead of CharInfo packet.<br>
-	 * UserInfo packet contains PRIVATE DATA as MaxHP, STR, DEX...</b></font>
+	 * Updates and broadcasts information about the user.<br>
+	 * This method calls {@code updateUserInfo()} to refresh local data.<br>
+	 * It then calls {@code broadcastCharInfo()} to notify known players.
 	 */
 	public void broadcastUserInfo()
 	{
@@ -4754,6 +5194,10 @@ public class Player extends Playable
 		broadcastCharInfo();
 	}
 	
+	/**
+	 * Updates the user information for the current player.<br>
+	 * This method sends a {@code UserInfo} packet to the client.
+	 */
 	public void updateUserInfo()
 	{
 		sendPacket(new UserInfo(this));
@@ -4762,6 +5206,27 @@ public class Player extends Playable
 		sendPacket(new ExUserInfoAddMDefend(this));
 	}
 	
+	/**
+	 * Schedules a trailing update for user information changed by effects.<br>
+	 * Repeated effect changes within the delay are combined into one update.
+	 */
+	public void scheduleEffectUserInfoUpdate()
+	{
+		if (_effectUserInfoUpdateTask == null)
+		{
+			_effectUserInfoUpdateTask = ThreadPool.schedule(() ->
+			{
+				updateUserInfo();
+				_effectUserInfoUpdateTask = null;
+			}, 3000);
+		}
+	}
+	
+	/**
+	 * Sends user information to the current player.<br>
+	 * This method also broadcasts character information to all known players.
+	 * @param types The types of user information components to include in the packet.
+	 */
 	public void broadcastUserInfo(UserInfoType... types)
 	{
 		// Send user info to the current player.
@@ -4773,6 +5238,11 @@ public class Player extends Playable
 		broadcastCharInfo();
 	}
 	
+	/**
+	 * Sends the character information to all nearby players.<br>
+	 * This method schedules a task to broadcast {@code CharInfo} packets.<br>
+	 * It also updates and synchronizes player relations with visible entities.
+	 */
 	public void broadcastCharInfo()
 	{
 		// Client is disconnected.
@@ -4785,53 +5255,62 @@ public class Player extends Playable
 		{
 			_broadcastCharInfoTask = ThreadPool.schedule(() ->
 			{
-				final ExCharInfo charInfo = new ExCharInfo(this, false);
-				charInfo.sendInBroadcast();
-				World.forEachVisibleObject(this, Player.class, player ->
+				if (!_freeLook)
 				{
-					if (isVisibleFor(player))
+					final ExCharInfo charInfo = new ExCharInfo(this, false);
+					charInfo.sendInBroadcast();
+					World.forEachVisibleObject(this, Player.class, player ->
 					{
-						if (isInvisible() && isGM())
+						if (isVisibleFor(player))
 						{
-							player.sendPacket(new ExCharInfo(this, true));
-						}
-						else
-						{
-							player.sendPacket(charInfo);
-						}
-						
-						// Update relation.
-						final long relation = getRelation(player);
-						final boolean isAutoAttackable = isAutoAttackable(player);
-						final RelationCache oldrelation = getKnownRelations().get(player.getObjectId());
-						if ((oldrelation == null) || (oldrelation.getRelation() != relation) || (oldrelation.isAutoAttackable() != isAutoAttackable))
-						{
-							final RelationChanged rc = new RelationChanged();
-							rc.addRelation(this, relation, isAutoAttackable);
-							if (hasSummon())
+							if (isInvisible() && isGM())
 							{
-								final Summon pet = getPet();
-								if (pet != null)
-								{
-									rc.addRelation(pet, relation, isAutoAttackable);
-								}
-								
-								if (hasServitors())
-								{
-									getServitors().values().forEach(s -> rc.addRelation(s, relation, isAutoAttackable));
-								}
+								player.sendPacket(new ExCharInfo(this, true));
+							}
+							else
+							{
+								player.sendPacket(charInfo);
 							}
 							
-							player.sendPacket(rc);
-							getKnownRelations().put(player.getObjectId(), new RelationCache(relation, isAutoAttackable));
+							// Update relation.
+							final long relation = getRelation(player);
+							final boolean isAutoAttackable = isAutoAttackable(player);
+							final int objectId = player.getObjectId();
+							final RelationCache oldrelation = getKnownRelations().get(objectId);
+							if ((oldrelation == null) || (oldrelation.getRelation() != relation) || (oldrelation.isAutoAttackable() != isAutoAttackable))
+							{
+								final RelationChanged rc = new RelationChanged();
+								rc.addRelation(this, relation, isAutoAttackable);
+								if (hasSummon())
+								{
+									final Summon pet = getPet();
+									if (pet != null)
+									{
+										rc.addRelation(pet, relation, isAutoAttackable);
+									}
+									
+									if (hasServitors())
+									{
+										getServitors().values().forEach(s -> rc.addRelation(s, relation, isAutoAttackable));
+									}
+								}
+								
+								player.sendPacket(rc);
+								getKnownRelations().put(objectId, new RelationCache(relation, isAutoAttackable));
+							}
 						}
-					}
-				});
+					});
+				}
+				
 				_broadcastCharInfoTask = null;
 			}, 100);
 		}
 	}
 	
+	/**
+	 * Sends the clan information to this player.<br>
+	 * Updates all other players with the current title information.
+	 */
 	public void broadcastTitleInfo()
 	{
 		// Send a Server->Client packet UserInfo to this Player.
@@ -4841,6 +5320,13 @@ public class Player extends Playable
 		broadcastPacket(new NicknameChanged(this));
 	}
 	
+	/**
+	 * Sends a {@code ServerPacket} to all visible players in the world.<br>
+	 * This method ensures that only nearby players receive the packet.<br>
+	 * It also allows for an optional local copy to be sent to the caller.
+	 * @param packet The {@code ServerPacket} to be broadcasted.
+	 * @param includeSelf Whether to send the packet back to the sender as well.
+	 */
 	@Override
 	public void broadcastPacket(ServerPacket packet, boolean includeSelf)
 	{
@@ -4868,7 +5354,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Alliance Identifier of the Player.
+	 * Retrieves the unique identifier for the player's ally group.<br>
+	 * This method checks if the player belongs to a {@code Clan}.<br>
+	 * If no clan exists, it returns 0.
+	 * @return The integer ID of the ally group or 0 if none exists.
 	 */
 	@Override
 	public int getAllyId()
@@ -4876,11 +5365,23 @@ public class Player extends Playable
 		return _clan == null ? 0 : _clan.getAllyId();
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the ally crest.<br>
+	 * This method checks if the actor has an ally first.<br>
+	 * If no ally exists, it returns {@code 0}.<br>
+	 * Otherwise, it returns the ID from the {@code _clan} object.
+	 * @return The integer ID of the ally crest or {@code 0} if none is found.
+	 */
 	public int getAllyCrestId()
 	{
 		return getAllyId() == 0 ? 0 : _clan.getAllyCrestId();
 	}
 	
+	/**
+	 * Sends a network packet to the connected client.<br>
+	 * This method checks if the {@code _client} is not {@code null} before sending.
+	 * @param packet The {@code ServerPacket} to be sent to the client.
+	 */
 	@Override
 	public void sendPacket(ServerPacket packet)
 	{
@@ -4891,8 +5392,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Send SystemMessage packet.
-	 * @param id SystemMessageId
+	 * Sends a system message to the player.<br>
+	 * This method creates a new {@code SystemMessage} using the provided ID.<br>
+	 * It then transmits that message to the client.
+	 * @param id The unique identifier for the system message to be sent.
 	 */
 	@Override
 	public void sendPacket(SystemMessageId id)
@@ -4901,11 +5404,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Manage Interact Task with another Player. <b><u>Actions</u>:</b>
-	 * <li>If the private store is a STORE_PRIVATE_SELL, send a Server->Client PrivateBuyListSell packet to the Player</li>
-	 * <li>If the private store is a STORE_PRIVATE_BUY, send a Server->Client PrivateBuyListBuy packet to the Player</li>
-	 * <li>If the private store is a STORE_PRIVATE_MANUFACTURE, send a Server->Client RecipeShopSellList packet to the Player</li><br>
-	 * @param target The Creature targeted
+	 * Performs an interaction with the specified {@code Creature}.<br>
+	 * If the target is a {@code Player}, it opens the appropriate store menu.<br>
+	 * If the target is not a player, it triggers the target's action method.
+	 * @param target The {@code Creature} to interact with.
 	 */
 	public void doInteract(Creature target)
 	{
@@ -4919,7 +5421,8 @@ public class Player extends Playable
 			final Player targetPlayer = target.asPlayer();
 			sendPacket(ActionFailed.STATIC_PACKET);
 			
-			if ((targetPlayer.getPrivateStoreType() == PrivateStoreType.SELL) || (targetPlayer.getPrivateStoreType() == PrivateStoreType.PACKAGE_SELL))
+			final PrivateStoreType targetStoreType = targetPlayer.getPrivateStoreType();
+			if ((targetStoreType == PrivateStoreType.SELL) || (targetStoreType == PrivateStoreType.PACKAGE_SELL))
 			{
 				if (_isSellingBuffs)
 				{
@@ -4930,11 +5433,11 @@ public class Player extends Playable
 					sendPacket(new PrivateStoreListSell(this, targetPlayer));
 				}
 			}
-			else if (targetPlayer.getPrivateStoreType() == PrivateStoreType.BUY)
+			else if (targetStoreType == PrivateStoreType.BUY)
 			{
 				sendPacket(new PrivateStoreListBuy(this, targetPlayer));
 			}
-			else if (targetPlayer.getPrivateStoreType() == PrivateStoreType.MANUFACTURE)
+			else if (targetStoreType == PrivateStoreType.MANUFACTURE)
 			{
 				sendPacket(new RecipeShopSellList(this, targetPlayer));
 			}
@@ -4946,17 +5449,12 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Manages AutoLoot Task.<br>
-	 * <ul>
-	 * <li>Send a system message to the player.</li>
-	 * <li>Add the item to the player's inventory.</li>
-	 * <li>Send a Server->Client packet InventoryUpdate to this player with NewItem (use a new slot) or ModifiedItem (increase amount).</li>
-	 * <li>Send a Server->Client packet StatusUpdate to this player with current weight.</li>
-	 * </ul>
-	 * <font color=#FF0000><b><u>Caution</u>: If a party is in progress, distribute the items between the party members!</b></font>
-	 * @param target the NPC dropping the item
-	 * @param itemId the item ID
-	 * @param itemCount the item count
+	 * Automatically handles the looting process for a specific item.<br>
+	 * It distributes items to party members if applicable.<br>
+	 * Otherwise, it adds the item or adena directly to the inventory.
+	 * @param target The {@code Attackable} entity that dropped the loot.
+	 * @param itemId The unique identifier of the item to be looted.
+	 * @param itemCount The amount of the item to receive.
 	 */
 	public void doAutoLoot(Attackable target, int itemId, long itemCount)
 	{
@@ -4975,9 +5473,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Method overload for {@link Player#doAutoLoot(Attackable, int, long)}
-	 * @param target the NPC dropping the item
-	 * @param item the item holder
+	 * Automatically collects an item from a target.<br>
+	 * This method handles the logic for picking up loot.
+	 * @param target The {@code Attackable} entity that dropped the item.
+	 * @param item The {@code ItemHolder} containing the item data to be looted.
 	 */
 	public void doAutoLoot(Attackable target, ItemHolder item)
 	{
@@ -4985,18 +5484,21 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Manage Pickup Task. <b><u>Actions</u>:</b>
-	 * <li>Send a Server->Client packet StopMove to this Player</li>
-	 * <li>Remove the Item from the world and send server->client GetItem packets</li>
-	 * <li>Send a System Message to the Player : YOU_PICKED_UP_S1_ADENA or YOU_PICKED_UP_S1_S2</li>
-	 * <li>Add the Item to the Player inventory</li>
-	 * <li>Send a Server->Client packet InventoryUpdate to this Player with NewItem (use a new slot) or ModifiedItem (increase amount)</li>
-	 * <li>Send a Server->Client packet StatusUpdate to this Player with current weight</li> <font color=#FF0000><b><u>Caution</u>: If a Party is in progress, distribute Items between party members</b></font>
-	 * @param object The Item to pick up
+	 * Attempts to pick up a {@code WorldObject} from the game world.<br>
+	 * This method validates if the object is an item and checks for various restrictions like inventory capacity or trade status.<br>
+	 * If successful, it adds the item to the player's inventory and handles special logic such as party distribution or auto-use effects.
+	 * @param object The {@code WorldObject} that the player is trying to pick up.
 	 */
 	@Override
 	public void doPickupItem(WorldObject object)
 	{
+		// Wyvern riders cannot pick up items.
+		if (_mountType == MountType.WYVERN)
+		{
+			sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
 		if (isAlikeDead() || isFakeDeath())
 		{
 			return;
@@ -5054,6 +5556,14 @@ public class Player extends Playable
 				return;
 			}
 			
+			// The bag has to carry the weight as well, not only the slot.
+			if (((isInParty() && (_party.getDistributionType() == PartyDistributionType.FINDERS_KEEPERS)) || !isInParty()) && !_inventory.validateWeight(target.getTemplate().getWeight() * target.getCount()))
+			{
+				sendPacket(ActionFailed.STATIC_PACKET);
+				sendPacket(SystemMessageId.WEIGHT_LIMIT_IS_EXCEEDED);
+				return;
+			}
+			
 			if (isInvul() && !isGM())
 			{
 				sendPacket(ActionFailed.STATIC_PACKET);
@@ -5063,23 +5573,28 @@ public class Player extends Playable
 				return;
 			}
 			
-			if ((target.getOwnerId() != 0) && (target.getOwnerId() != getObjectId()) && !isInLooterParty(target.getOwnerId()))
+			final int ownerId = target.getOwnerId();
+			if ((ownerId != 0) && (ownerId != getObjectId()) && !isInLooterParty(ownerId))
 			{
 				if (target.getId() == Inventory.ADENA_ID)
 				{
 					smsg = new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_PICK_UP_S1_ADENA);
 					smsg.addLong(target.getCount());
 				}
-				else if (target.getCount() > 1)
-				{
-					smsg = new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_PICK_UP_S2_S1_S);
-					smsg.addItemName(target);
-					smsg.addLong(target.getCount());
-				}
 				else
 				{
-					smsg = new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_PICK_UP_S1);
-					smsg.addItemName(target);
+					final long targetCount = target.getCount();
+					if (targetCount > 1)
+					{
+						smsg = new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_PICK_UP_S2_S1_S);
+						smsg.addItemName(target);
+						smsg.addLong(targetCount);
+					}
+					else
+					{
+						smsg = new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_PICK_UP_S1);
+						smsg.addItemName(target);
+					}
 				}
 				
 				sendPacket(ActionFailed.STATIC_PACKET);
@@ -5093,7 +5608,7 @@ public class Player extends Playable
 				return;
 			}
 			
-			if ((target.getItemLootShedule() != null) && ((target.getOwnerId() == getObjectId()) || isInLooterParty(target.getOwnerId())))
+			if ((target.getItemLootShedule() != null) && ((ownerId == getObjectId()) || isInLooterParty(ownerId)))
 			{
 				target.resetOwnerTimer();
 			}
@@ -5107,12 +5622,13 @@ public class Player extends Playable
 		}
 		
 		// Auto use herbs - pick up.
+		final int targetId = target.getId();
 		if (target.getTemplate().hasExImmediateEffect())
 		{
 			final IItemHandler handler = ItemHandler.getInstance().getHandler(target.getEtcItem());
 			if (handler == null)
 			{
-				LOGGER.warning("No item handler registered for item ID: " + target.getId() + ".");
+				LOGGER.warning("No item handler registered for item ID: " + targetId + ".");
 			}
 			else
 			{
@@ -5122,11 +5638,11 @@ public class Player extends Playable
 			ItemManager.destroyItem(ItemProcessType.NONE, target, this, null);
 		}
 		// Cursed Weapons are not distributed.
-		else if (CursedWeaponsManager.getInstance().isCursed(target.getId()))
+		else if (CursedWeaponsManager.getInstance().isCursed(targetId))
 		{
 			addItem(ItemProcessType.PICKUP, target, null, true);
 		}
-		else if (FortSiegeManager.getInstance().isCombat(target.getId()))
+		else if (FortSiegeManager.getInstance().isCombat(targetId))
 		{
 			addItem(ItemProcessType.PICKUP, target, null, true);
 		}
@@ -5140,14 +5656,14 @@ public class Player extends Playable
 					smsg = new SystemMessage(SystemMessageId.ATTENTION_C1_HAS_PICKED_UP_S2_S3);
 					smsg.addPcName(this);
 					smsg.addInt(target.getEnchantLevel());
-					smsg.addItemName(target.getId());
+					smsg.addItemName(targetId);
 					broadcastPacket(smsg);
 				}
 				else
 				{
 					smsg = new SystemMessage(SystemMessageId.ATTENTION_C1_HAS_PICKED_UP_S2);
 					smsg.addPcName(this);
-					smsg.addItemName(target.getId());
+					smsg.addItemName(targetId);
 					broadcastPacket(smsg);
 				}
 			}
@@ -5157,7 +5673,7 @@ public class Player extends Playable
 			{
 				_party.distributeItem(this, target);
 			}
-			else if ((target.getId() == Inventory.ADENA_ID) && (_inventory.getAdenaInstance() != null))
+			else if ((targetId == Inventory.ADENA_ID) && (_inventory.getAdenaInstance() != null))
 			{
 				addAdena(ItemProcessType.PICKUP, target.getCount(), null, true);
 				ItemManager.destroyItem(ItemProcessType.PICKUP, target, this, null);
@@ -5169,9 +5685,23 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Executes an automatic attack against the specified target.<br>
+	 * This method calls the parent class logic to perform the attack.<br>
+	 * It also resets the fake death status and updates PvP status if applicable.
+	 * @param target The {@code Creature} to be attacked.
+	 */
 	@Override
 	public void doAutoAttack(Creature target)
 	{
+		// Wyvern riders cannot attack monsters.
+		if ((_mountType == MountType.WYVERN) && target.isMonster())
+		{
+			getAI().setIntentionActive();
+			sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
 		super.doAutoAttack(target);
 		setRecentFakeDeath(false);
 		if (target.isFakePlayer() && !FakePlayersConfig.FAKE_PLAYER_AUTO_ATTACKABLE)
@@ -5180,6 +5710,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Executes the casting logic for a specific skill.<br>
+	 * This method calls the parent class cast logic and resets the fake death status.
+	 * @param skill The {@code Skill} object to be cast.
+	 */
 	@Override
 	public void doCast(Skill skill)
 	{
@@ -5187,6 +5722,12 @@ public class Player extends Playable
 		setRecentFakeDeath(false);
 	}
 	
+	/**
+	 * Checks if the player is allowed to open a private store.<br>
+	 * This method validates distance requirements and various status conditions.<br>
+	 * It ensures the player is not in an invalid state like casting or riding a mount.
+	 * @return {@code true} if the player can open a store, {@code false} otherwise.
+	 */
 	public boolean canOpenPrivateStore()
 	{
 		if ((PrivateStoreRangeConfig.SHOP_MIN_RANGE_FROM_NPC > 0) || (PrivateStoreRangeConfig.SHOP_MIN_RANGE_FROM_PLAYER > 0))
@@ -5201,12 +5742,24 @@ public class Player extends Playable
 		return !_isSellingBuffs && !isAlikeDead() && !_inOlympiadMode && !isMounted() && !isInsideZone(ZoneId.NO_STORE) && !isCastingNow();
 	}
 	
+	/**
+	 * Retrieves the minimum distance for a shop based on the current sitting state.<br>
+	 * It returns {@code PrivateStoreRangeConfig.SHOP_MIN_RANGE_FROM_PLAYER} if the actor is waiting to sit.<br>
+	 * Otherwise, it returns {@code 0}.
+	 * @return The minimum shop distance as an {@code int}.
+	 */
 	@Override
 	public int getMinShopDistance()
 	{
 		return _waitTypeSitting ? PrivateStoreRangeConfig.SHOP_MIN_RANGE_FROM_PLAYER : 0;
 	}
 	
+	/**
+	 * Attempts to open a private buy store for the player.<br>
+	 * Checks if the player is allowed to open a store based on their current state.<br>
+	 * If successful, it sets the store type and sends the necessary packets.<br>
+	 * If unsuccessful, it sends an error message or a failure packet.
+	 */
 	public void tryOpenPrivateBuyStore()
 	{
 		// Player shouldn't be able to set stores if he/she is alike dead (dead or fake death).
@@ -5240,24 +5793,30 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Retrieves the current multi-sell list holder.
+	 * @return the {@code PreparedMultisellListHolder} object.
+	 */
 	public PreparedMultisellListHolder getMultiSell()
 	{
 		return _currentMultiSell;
 	}
 	
+	/**
+	 * Sets the current multi-sell list for the player.<br>
+	 * This method updates the {@code _currentMultiSell} field with the provided data.
+	 * @param list The {@code PreparedMultisellListHolder} to set as the current list.
+	 */
 	public void setMultiSell(PreparedMultisellListHolder list)
 	{
 		_currentMultiSell = list;
 	}
 	
 	/**
-	 * Set a target. <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Remove the Player from the _statusListener of the old target if it was a Creature</li>
-	 * <li>Add the Player to the _statusListener of the new target if it's a Creature</li>
-	 * <li>Target the new WorldObject (add the target to the Player _target, _knownObject and Player to _KnownObject of the WorldObject)</li>
-	 * </ul>
-	 * @param worldObject The WorldObject to target
+	 * Sets the current target for this actor.<br>
+	 * This method validates if the {@code worldObject} is reachable, visible, and valid to be targeted.<br>
+	 * It handles status listener registration and sends necessary packets to update the client.
+	 * @param worldObject The {@code WorldObject} to set as the new target.
 	 */
 	@Override
 	public void setTarget(WorldObject worldObject)
@@ -5307,9 +5866,11 @@ public class Player extends Playable
 		if ((newTarget != null) && newTarget.isCreature())
 		{
 			final Creature target = newTarget.asCreature();
+			final int newTargetObjectId = newTarget.getObjectId();
+			final int objectId = getObjectId();
 			
 			// Validate location of the new target.
-			if (newTarget.getObjectId() != getObjectId())
+			if (newTargetObjectId != objectId)
 			{
 				sendPacket(new ValidateLocation(target));
 			}
@@ -5327,7 +5888,7 @@ public class Player extends Playable
 			sendPacket(su);
 			
 			// To others the new target, and not yourself!
-			World.broadcastToVisiblePlayers(this, new TargetSelected(getObjectId(), newTarget.getObjectId(), getX(), getY(), getZ()));
+			World.broadcastToVisiblePlayers(this, new TargetSelected(objectId, newTargetObjectId, getX(), getY(), getZ()));
 			
 			// Send buffs
 			sendPacket(new ExAbnormalStatusUpdateFromTarget(target));
@@ -5344,7 +5905,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Return the active weapon instance (always equipped in the right hand).
+	 * Retrieves the item currently equipped in the right hand.<br>
+	 * This method looks up the specific slot in the {@code Inventory}.
+	 * @return the {@code Item} object located in the right hand slot, or {@code null} if empty.
 	 */
 	@Override
 	public Item getActiveWeaponInstance()
@@ -5353,7 +5916,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Return the active weapon item (always equipped in the right hand).
+	 * Retrieves the current active weapon item.<br>
+	 * If no weapon is equipped, it returns the default fists weapon.
+	 * @return The {@code Weapon} template of the currently held weapon or the fists weapon.
 	 */
 	@Override
 	public Weapon getActiveWeaponItem()
@@ -5367,16 +5932,31 @@ public class Player extends Playable
 		return (Weapon) weapon.getTemplate();
 	}
 	
+	/**
+	 * Retrieves the chest armor item from the player's inventory.<br>
+	 * This method looks specifically at the {@code PAPERDOLL_CHEST} slot.
+	 * @return the {@code Item} located in the chest armor slot, or {@code null} if empty.
+	 */
 	public Item getChestArmorInstance()
 	{
 		return _inventory.getPaperdollItem(Inventory.PAPERDOLL_CHEST);
 	}
 	
+	/**
+	 * Retrieves the armor item currently equipped on the legs.<br>
+	 * This method looks up the specific slot in the {@code Inventory}.
+	 * @return The {@code Item} object for the leg armor, or {@code null} if empty.
+	 */
 	public Item getLegsArmorInstance()
 	{
 		return _inventory.getPaperdollItem(Inventory.PAPERDOLL_LEGS);
 	}
 	
+	/**
+	 * Retrieves the template of the chest armor currently worn by the actor.<br>
+	 * This method returns {@code null} if no chest armor is equipped.
+	 * @return The {@code Armor} template of the active chest piece, or {@code null}.
+	 */
 	public Armor getActiveChestArmorItem()
 	{
 		final Item armor = getChestArmorInstance();
@@ -5388,6 +5968,11 @@ public class Player extends Playable
 		return (Armor) armor.getTemplate();
 	}
 	
+	/**
+	 * Retrieves the {@code Armor} template for the current leg armor.<br>
+	 * This method returns {@code null} if no leg armor is equipped.
+	 * @return The {@code Armor} template of the active leg armor, or {@code null}.
+	 */
 	public Armor getActiveLegsArmorItem()
 	{
 		final Item legs = getLegsArmorInstance();
@@ -5399,108 +5984,211 @@ public class Player extends Playable
 		return (Armor) legs.getTemplate();
 	}
 	
+	/**
+	 * Checks if the character is currently wearing heavy armor.<br>
+	 * This method verifies both chest and leg armor types.<br>
+	 * It also checks for full body armor pieces.
+	 * @return {@code true} if the character is wearing heavy armor, {@code false} otherwise.
+	 */
 	public boolean isWearingHeavyArmor()
 	{
-		final Item legs = getLegsArmorInstance();
 		final Item armor = getChestArmorInstance();
-		if ((armor != null) && (legs != null) && (legs.getItemType() == ArmorType.HEAVY) && (armor.getItemType() == ArmorType.HEAVY))
+		if (armor == null)
+		{
+			return false;
+		}
+		
+		final ItemType armorType = armor.getItemType();
+		final Item legs = getLegsArmorInstance();
+		if ((legs != null) && (legs.getItemType() == ArmorType.HEAVY) && (armorType == ArmorType.HEAVY))
 		{
 			return true;
 		}
 		
-		return (armor != null) && ((_inventory.getPaperdollItem(Inventory.PAPERDOLL_CHEST).getTemplate().getBodyPart() == BodyPart.FULL_ARMOR) && (armor.getItemType() == ArmorType.HEAVY));
+		return (_inventory.getPaperdollItem(Inventory.PAPERDOLL_CHEST).getTemplate().getBodyPart() == BodyPart.FULL_ARMOR) && (armorType == ArmorType.HEAVY);
 	}
 	
+	/**
+	 * Checks if the character is currently wearing light armor.<br>
+	 * This method verifies both chest and leg armor types.<br>
+	 * It also considers the body part of the equipped item.
+	 * @return {@code true} if the character is wearing light armor, {@code false} otherwise.
+	 */
 	public boolean isWearingLightArmor()
 	{
-		final Item legs = getLegsArmorInstance();
 		final Item armor = getChestArmorInstance();
-		if ((armor != null) && (legs != null) && (legs.getItemType() == ArmorType.LIGHT) && (armor.getItemType() == ArmorType.LIGHT))
+		if (armor == null)
+		{
+			return false;
+		}
+		
+		final ItemType armorType = armor.getItemType();
+		final Item legs = getLegsArmorInstance();
+		if ((legs != null) && (legs.getItemType() == ArmorType.LIGHT) && (armorType == ArmorType.LIGHT))
 		{
 			return true;
 		}
 		
-		return (armor != null) && ((_inventory.getPaperdollItem(Inventory.PAPERDOLL_CHEST).getTemplate().getBodyPart() == BodyPart.FULL_ARMOR) && (armor.getItemType() == ArmorType.LIGHT));
+		return (_inventory.getPaperdollItem(Inventory.PAPERDOLL_CHEST).getTemplate().getBodyPart() == BodyPart.FULL_ARMOR) && (armorType == ArmorType.LIGHT);
 	}
 	
+	/**
+	 * Checks if the character is currently wearing magic armor.<br>
+	 * This method verifies both chest and leg armor types.<br>
+	 * It also checks for full body armor pieces.
+	 * @return {@code true} if magic armor is detected, {@code false} otherwise.
+	 */
 	public boolean isWearingMagicArmor()
 	{
-		final Item legs = getLegsArmorInstance();
 		final Item armor = getChestArmorInstance();
-		if ((armor != null) && (legs != null) && (legs.getItemType() == ArmorType.MAGIC) && (armor.getItemType() == ArmorType.MAGIC))
+		if (armor == null)
+		{
+			return false;
+		}
+		
+		final ItemType armorType = armor.getItemType();
+		final Item legs = getLegsArmorInstance();
+		if ((legs != null) && (legs.getItemType() == ArmorType.MAGIC) && (armorType == ArmorType.MAGIC))
 		{
 			return true;
 		}
 		
-		return (armor != null) && ((_inventory.getPaperdollItem(Inventory.PAPERDOLL_CHEST).getTemplate().getBodyPart() == BodyPart.FULL_ARMOR) && (armor.getItemType() == ArmorType.MAGIC));
+		return (_inventory.getPaperdollItem(Inventory.PAPERDOLL_CHEST).getTemplate().getBodyPart() == BodyPart.FULL_ARMOR) && (armorType == ArmorType.MAGIC);
 	}
 	
+	/**
+	 * Checks if the character is currently married.
+	 * @return {@code true} if the character is married, {@code false} otherwise.
+	 */
 	public boolean isMarried()
 	{
 		return _married;
 	}
 	
+	/**
+	 * Updates the marital status of the actor.<br>
+	 * Sets the internal {@code _married} flag to the provided value.
+	 * @param value The new marital status to set.
+	 */
 	public void setMarried(boolean value)
 	{
 		_married = value;
 	}
 	
+	/**
+	 * Checks if the current actor has an active engage request.
+	 * @return {@code true} if there is an engage request, {@code false} otherwise.
+	 */
 	public boolean isEngageRequest()
 	{
 		return _engagerequest;
 	}
 	
+	/**
+	 * Updates the engagement request status and ID.<br>
+	 * This method sets the internal state for a specific player's engagement.
+	 * @param state The new boolean state of the engagement request.
+	 * @param playerid The unique identifier for the player involved in the request.
+	 */
 	public void setEngageRequest(boolean state, int playerid)
 	{
 		_engagerequest = state;
 		_engageid = playerid;
 	}
 	
+	/**
+	 * Updates the marriage request status.<br>
+	 * Sets the {@code _marryrequest} field to the specified boolean value.
+	 * @param value The new status for the marriage request.
+	 */
 	public void setMarryRequest(boolean value)
 	{
 		_marryrequest = value;
 	}
 	
+	/**
+	 * Checks if there is a pending marriage request.
+	 * @return {@code true} if a marriage request exists, {@code false} otherwise.
+	 */
 	public boolean isMarryRequest()
 	{
 		return _marryrequest;
 	}
 	
+	/**
+	 * Updates the marriage acceptance status.<br>
+	 * Sets the internal {@code _marryaccepted} flag to the provided value.
+	 * @param value The new status to set as {@code true} or {@code false}.
+	 */
 	public void setMarryAccepted(boolean value)
 	{
 		_marryaccepted = value;
 	}
 	
+	/**
+	 * Checks if the marriage proposal has been accepted.<br>
+	 * Returns {@code true} if the status is accepted.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating the acceptance status.
+	 */
 	public boolean isMarryAccepted()
 	{
 		return _marryaccepted;
 	}
 	
+	/**
+	 * Retrieves the unique engagement identifier for this actor.
+	 * @return The current {@code int} value of the engage ID.
+	 */
 	public int getEngageId()
 	{
 		return _engageid;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the partner.
+	 * @return the {@code int} ID of the partner.
+	 */
 	public int getPartnerId()
 	{
 		return _partnerId;
 	}
 	
+	/**
+	 * Sets the unique identifier for the partner.<br>
+	 * This value is stored in the {@code _partnerId} field.
+	 * @param partnerid The unique ID of the partner to assign.
+	 */
 	public void setPartnerId(int partnerid)
 	{
 		_partnerId = partnerid;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the player's couple. <br>
+	 * This value identifies which couple a character belongs to.
+	 * @return The {@code int} ID of the couple.
+	 */
 	public int getCoupleId()
 	{
 		return _coupleId;
 	}
 	
+	/**
+	 * Sets the unique identifier for a couple.<br>
+	 * This value is stored in the {@code _coupleId} field.
+	 * @param coupleId The unique ID of the couple to assign.
+	 */
 	public void setCoupleId(int coupleId)
 	{
 		_coupleId = coupleId;
 	}
 	
+	/**
+	 * Processes the response to an engagement request.<br>
+	 * This method updates the request status and notifies the target player.
+	 * @param answer The response value where {@code 1} means accepted and any other value means denied.
+	 */
 	public void engageAnswer(int answer)
 	{
 		if (!_engagerequest || (_engageid == 0))
@@ -5525,7 +6213,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Return the secondary weapon instance (always equipped in the left hand).
+	 * Retrieves the item currently equipped in the left hand.<br>
+	 * This method looks up the item from the {@code Paperdoll} slot.
+	 * @return the {@code Item} object in the left hand, or {@code null} if empty.
 	 */
 	@Override
 	public Item getSecondaryWeaponInstance()
@@ -5534,8 +6224,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Return the secondary Item item (always equipped in the left hand).<br>
-	 * Arrows, Shield..
+	 * Retrieves the template of the item equipped in the left hand.<br>
+	 * This method checks the paperdoll for an item at the {@code PAPERDOLL_LHAND} slot.<br>
+	 * It returns {@code null} if no item is equipped.
+	 * @return The {@code ItemTemplate} of the left-hand item, or {@code null}.
 	 */
 	@Override
 	public ItemTemplate getSecondaryWeaponItem()
@@ -5550,17 +6242,17 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Kill the Creature, Apply Death Penalty, Manage gain/loss Karma and Item Drop. <b><u>Actions</u>:</b>
-	 * <li>Reduce the Experience of the Player in function of the calculated Death Penalty</li>
-	 * <li>If necessary, unsummon the Pet of the killed Player</li>
-	 * <li>Manage Karma gain for attacker and Karam loss for the killed Player</li>
-	 * <li>If the killed Player has Karma, manage Drop Item</li>
-	 * <li>Kill the Player</li><br>
-	 * @param killer
+	 * Handles the logic for when a {@code Creature} dies.<br>
+	 * This method processes rewards, announcements, and status updates based on the killer.<br>
+	 * It also handles item drops, pet deactivation, and reputation changes.
+	 * @param killer The {@code Creature} that caused the death.
+	 * @return {@code true} if the death was processed successfully, {@code false} otherwise.
 	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
+		AerialCleftManager.getInstance().onKill(killer, this);
+		
 		final KrateiArena arena = getKrateiArena();
 		if (arena != null)
 		{
@@ -5598,9 +6290,10 @@ public class Player extends Playable
 			final boolean fpcKill = killer.isFakePlayer();
 			if ((pk != null) || fpcKill)
 			{
-				if ((getParty() != null) && (getParty().getUCState() instanceof UCTeam))
+				final Party party = getParty();
+				if ((party != null) && (party.getUCState() instanceof UCTeam))
 				{
-					((UCTeam) getParty().getUCState()).onKill(this, pk);
+					((UCTeam) party.getUCState()).onKill(this, pk);
 				}
 				
 				if (pk != null)
@@ -5676,7 +6369,7 @@ public class Player extends Playable
 			setExpBeforeDeath(0);
 			
 			// Calculate Shilen's Breath debuff level. It must happen right before death, because buffs aren't applied on dead characters.
-			calculateShilensBreathDebuffLevel(killer);
+			_deathPenalty.calculate(killer);
 			
 			// Kill the Player.
 			if (!super.doDie(killer))
@@ -5708,7 +6401,13 @@ public class Player extends Playable
 				final boolean insidePvpZone = isInsideZone(ZoneId.PVP) || isInsideZone(ZoneId.SIEGE);
 				if ((pk == null) || !pk.isCursedWeaponEquipped())
 				{
-					droppedItems = onDieDropItem(killer); // Check if any item should be dropped.
+					// Only-PvE areas and, when enabled, peace zones (towns): no item drop and no XP loss on death.
+					final boolean peaceZoneNoPenalty = PlayerConfig.PEACE_ZONE_DEATH_NO_PENALTY && isInsideZone(ZoneId.PEACE);
+					if (!isInsideZone(ZoneId.ONLY_PVE) && !peaceZoneNoPenalty)
+					{
+						droppedItems = onDieDropItem(killer); // Check if any item should be dropped.
+					}
+					
 					if (!insidePvpZone && (pk != null))
 					{
 						final Clan pkClan = pk.getClan();
@@ -5717,14 +6416,14 @@ public class Player extends Playable
 							final ClanWar clanWar = _clan.getWarWith(pkClan.getId());
 							if ((clanWar != null) && AntiFeedManager.getInstance().check(killer, this))
 							{
-								increaseClanContribution(FeatureConfig.CLAN_CONTRIBUTION_REWARD_FOR_ENEMY);
+								pk.increaseClanContribution(FeatureConfig.CLAN_CONTRIBUTION_REWARD_FOR_ENEMY);
 								clanWar.onKill(pk, this);
 							}
 						}
 					}
 					
 					// Should not penalize player when lucky, in a PvP zone or event.
-					if (!isLucky() && !insidePvpZone && !isOnEvent())
+					if (!isLucky() && !insidePvpZone && !isOnEvent() && !isInsideZone(ZoneId.ONLY_PVE) && !peaceZoneNoPenalty)
 					{
 						calculateDeathExpPenalty(killer);
 					}
@@ -5758,7 +6457,7 @@ public class Player extends Playable
 		// Unsummon Cubics
 		if (!_cubics.isEmpty())
 		{
-			_cubics.values().forEach(Cubic::deactivate);
+			_cubics.getCubics().values().forEach(Cubic::deactivate);
 			_cubics.clear();
 		}
 		
@@ -5802,7 +6501,8 @@ public class Player extends Playable
 		// FIXME: Karma reduction tempfix.
 		if (getReputation() < 0)
 		{
-			final int newRep = getReputation() - (getReputation() / 4);
+			final int reputation = getReputation();
+			final int newRep = reputation - (reputation / 4);
 			setReputation(newRep < -20 ? newRep : 0);
 		}
 		
@@ -5820,6 +6520,16 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Records a new instance of damage received by this entity.<br>
+	 * It prevents self-inflicted damage from being added to the history.<br>
+	 * The internal list is limited to the 20 most recent entries.
+	 * @param attacker The {@code Creature} that dealt the damage.
+	 * @param skillId The unique identifier for the skill used.
+	 * @param damage The amount of damage dealt.
+	 * @param isDOT Whether the damage is from a Damage Over Time effect.
+	 * @param reflect Whether the damage was reflected by the target.
+	 */
 	public void addDamageTaken(Creature attacker, int skillId, double damage, boolean isDOT, boolean reflect)
 	{
 		if (attacker == this)
@@ -5837,6 +6547,10 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Resets the history of damage taken by this actor.<br>
+	 * This method clears all entries from the {@code _lastDamageTaken} collection.
+	 */
 	public void clearDamageTaken()
 	{
 		synchronized (_lastDamageTaken)
@@ -5845,6 +6559,13 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Determines the items to be dropped upon death based on the killer.<br>
+	 * This method checks for events, clan wars, and karma status before calculating drop rates.<br>
+	 * It filters out non-droppable items like quest items or shadow items.
+	 * @param killer The {@code Creature} that killed the entity.
+	 * @return A {@code Collection} of {@code Item} objects dropped by the entity.
+	 */
 	private Collection<Item> onDieDropItem(Creature killer)
 	{
 		final List<Item> droppedItems = new ArrayList<>();
@@ -5854,7 +6575,8 @@ public class Player extends Playable
 		}
 		
 		final Player pk = killer.asPlayer();
-		if ((getReputation() >= 0) && (pk != null) && (pk.getClan() != null) && (getClan() != null) && (pk.getClan().isAtWarWith(_clanId)
+		final int reputation = getReputation();
+		if ((reputation >= 0) && (pk != null) && (pk.getClan() != null) && (getClan() != null) && (pk.getClan().isAtWarWith(_clanId)
 		
 		// || _clan.isAtWarWith(pk.getClanId())
 		))
@@ -5871,7 +6593,7 @@ public class Player extends Playable
 			int dropItem = 0;
 			int dropLimit = 0;
 			int dropPercent = 0;
-			if ((getReputation() < 0) && (_pkKills >= pkLimit))
+			if ((reputation < 0) && (_pkKills >= pkLimit))
 			{
 				isKarmaDrop = true;
 				dropPercent = RatesConfig.KARMA_RATE_DROP;
@@ -5930,13 +6652,16 @@ public class Player extends Playable
 						droppedItems.add(itemDrop);
 						sendItemList();
 						
+						final String name = _name;
+						final int itemDropId = itemDrop.getId();
+						final long itemCount = itemDrop.getCount();
 						if (isKarmaDrop)
 						{
-							LOGGER.warning(_name + " has karma and dropped id = " + itemDrop.getId() + ", count = " + itemDrop.getCount());
+							LOGGER.warning(name + " has karma and dropped id = " + itemDropId + ", count = " + itemCount);
 						}
 						else
 						{
-							LOGGER.warning(_name + " dropped id = " + itemDrop.getId() + ", count = " + itemDrop.getCount());
+							LOGGER.warning(name + " dropped id = " + itemDropId + ", count = " + itemCount);
 						}
 						
 						if (++dropCount >= dropLimit)
@@ -5951,6 +6676,12 @@ public class Player extends Playable
 		return droppedItems;
 	}
 	
+	/**
+	 * Handles the logic triggered when this actor kills a target.<br>
+	 * It updates statistics such as reputation, PK kills, and siege counts.<br>
+	 * The method checks for specific conditions like Olympiad mode or PvP zones.
+	 * @param target The {@code Playable} entity that was killed.
+	 */
 	public void onPlayerKill(Playable target)
 	{
 		if ((target == null) || !target.isPlayable())
@@ -5985,7 +6716,8 @@ public class Player extends Playable
 		}
 		
 		// If both players are in SIEGE zone just increase siege kills/deaths.
-		if (target.isPlayer() && isInsideZone(ZoneId.SIEGE) && killedPlayer.isInsideZone(ZoneId.SIEGE))
+		final boolean targetIsPlayer = target.isPlayer();
+		if (targetIsPlayer && isInsideZone(ZoneId.SIEGE) && killedPlayer.isInsideZone(ZoneId.SIEGE))
 		{
 			if (!isSiegeFriend(killedPlayer))
 			{
@@ -6011,13 +6743,14 @@ public class Player extends Playable
 			if (killedPlayer.getReputation() < 0)
 			{
 				final int levelDiff = killedPlayer.getLevel() - getLevel();
-				if ((getReputation() >= 0) && (levelDiff < 11) && (levelDiff > -11)) // TODO: Time check, same player can't be killed again in 8 hours
+				final int myReputation = getReputation();
+				if ((myReputation >= 0) && (levelDiff < 11) && (levelDiff > -11)) // TODO: Time check, same player can't be killed again in 8 hours
 				{
-					setReputation(getReputation() + PvpConfig.REPUTATION_INCREASE);
+					setReputation(myReputation + PvpConfig.REPUTATION_INCREASE);
 				}
 			}
 			
-			if (target.isPlayer())
+			if (targetIsPlayer)
 			{
 				setPvpKills(_pvpKills + 1);
 				setTotalKills(getTotalKills() + 1);
@@ -6027,7 +6760,7 @@ public class Player extends Playable
 		else if ((getReputation() > 0) && (_pkKills == 0))
 		{
 			setReputation(0);
-			if (target.isPlayer())
+			if (targetIsPlayer)
 			{
 				setTotalKills(getTotalKills() + 1);
 				setPkKills(getPkKills() + 1);
@@ -6040,7 +6773,7 @@ public class Player extends Playable
 				if ((_isGood && killedPlayer.isGood()) || (_isEvil && killedPlayer.isEvil()))
 				{
 					setReputation(getReputation() - Formulas.calculateKarmaGain(getPkKills(), target.isSummon()));
-					if (target.isPlayer())
+					if (targetIsPlayer)
 					{
 						setPkKills(getPkKills() + 1);
 						setTotalKills(getTotalKills() + 1);
@@ -6050,7 +6783,7 @@ public class Player extends Playable
 			else
 			{
 				setReputation(getReputation() - Formulas.calculateKarmaGain(getPkKills(), target.isSummon()));
-				if (target.isPlayer())
+				if (targetIsPlayer)
 				{
 					setPkKills(getPkKills() + 1);
 					setTotalKills(getTotalKills() + 1);
@@ -6098,6 +6831,12 @@ public class Player extends Playable
 		checkItemRestriction();
 	}
 	
+	/**
+	 * Updates the player title and name color based on their total PvP kills.<br>
+	 * This method checks if the PvP color system is enabled and the faction system is disabled.<br>
+	 * It applies specific titles and colors defined in {@code PvpTitleColorConfig}.
+	 * @param broadcastInfo If {@code true}, it broadcasts the new title information to other players.
+	 */
 	public void updatePvpTitleAndColor(boolean broadcastInfo)
 	{
 		if (PvpTitleColorConfig.PVP_COLOR_SYSTEM_ENABLED && !FactionSystemConfig.FACTION_SYSTEM_ENABLED) // Faction system uses title colors.
@@ -6135,6 +6874,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Updates the current PvP status of the player.<br>
+	 * This method checks if the player is in a {@code ZoneId.PVP} zone.<br>
+	 * If not, it sets the next expiration time based on {@code PvpConfig.PVP_NORMAL_TIME}.<br>
+	 * It also starts the PvP flag if it is currently set to {@code 0}.
+	 */
 	public void updatePvPStatus()
 	{
 		if (isInsideZone(ZoneId.PVP))
@@ -6149,6 +6894,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Updates the {@code PvP} status for a specific creature.<br>
+	 * This method checks if the target is eligible for {@code PvP} based on zone, faction, and duel status.<br>
+	 * If valid, it sets the expiration time and starts the {@code PvP} flag if it is currently inactive.
+	 * @param target The {@code Creature} to update.
+	 */
 	public void updatePvPStatus(Creature target)
 	{
 		final Player targetPlayer = target.asPlayer();
@@ -6191,7 +6942,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@code true} if player has Lucky effect and is level 9 or less
+	 * Checks if the player currently has the lucky status.<br>
+	 * This returns {@code true} if the level is 9 or lower and the character has the {@code LUCKY} skill effect.
+	 * @return {@code true} if the conditions are met, {@code false} otherwise.
 	 */
 	public boolean isLucky()
 	{
@@ -6199,8 +6952,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Restore the specified % of experience this Player has lost and sends a Server->Client StatusUpdate packet.
-	 * @param restorePercent
+	 * Restores a portion of the experience lost after death.<br>
+	 * This method calculates the difference between current and previous experience.<br>
+	 * It then adds a percentage of that difference back to the player's stats.
+	 * @param restorePercent The percentage of lost experience to recover.
 	 */
 	public void restoreExp(double restorePercent)
 	{
@@ -6213,14 +6968,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Reduce the Experience (and level if necessary) of the Player in function of the calculated Death Penalty.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <li>Calculate the Experience loss</li>
-	 * <li>Set the value of _expBeforeDeath</li>
-	 * <li>Set the new Experience value of the Player and Decrease its level if necessary</li>
-	 * <li>Send a Server->Client StatusUpdate packet with its new Experience</li><br>
-	 * @param killer
+	 * Calculates and applies the experience penalty for a creature's death.<br>
+	 * This method determines the percentage of experience lost based on the level and the type of killer.<br>
+	 * It also accounts for specific stats, karma status, and war conditions to adjust the final amount.<br>
+	 * The resulting loss is capped at 10% of the current level's total experience.
+	 * @param killer The {@code Creature} that killed the entity.
 	 */
 	public void calculateDeathExpPenalty(Creature killer)
 	{
@@ -6286,9 +7038,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Stop the HP/MP/CP Regeneration task. <b><u>Actions</u>:</b>
-	 * <li>Set the RegenActive flag to False</li>
-	 * <li>Stop the HP/MP/CP Regeneration task</li>
+	 * Stops all active background tasks and timers for this actor.<br>
+	 * This method cleans up various periodic updates such as HP regeneration, pet data, and task cycles.
 	 */
 	public void stopAllTimers()
 	{
@@ -6303,42 +7054,73 @@ public class Player extends Playable
 		stopSoulTask();
 		stopChargeTask();
 		stopFameTask();
-		stopRecoGiveTask();
+		_recommendations.stopGiveTask();
 	}
 	
+	/**
+	 * Retrieves the current pet associated with this actor.
+	 * @return the {@code Pet} object or {@code null} if no pet exists.
+	 */
 	@Override
 	public Pet getPet()
 	{
 		return _pet;
 	}
 	
+	/**
+	 * Retrieves the map of all active servitors.<br>
+	 * The keys represent the unique IDs of the servitors.
+	 * @return a {@code Map<Integer, Summon>} containing the servitors.
+	 */
 	@Override
 	public Map<Integer, Summon> getServitors()
 	{
 		return _servitors;
 	}
 	
+	/**
+	 * Retrieves a random servitor from the current collection.<br>
+	 * This method returns {@code null} if no servitors are available.
+	 * @return A {@code Summon} object or {@code null}.
+	 */
 	public Summon getAnyServitor()
 	{
 		return getServitors().values().stream().findAny().orElse(null);
 	}
 	
+	/**
+	 * Retrieves the first available servitor from the list.<br>
+	 * This method returns {@code null} if no servitors exist.
+	 * @return The first {@code Summon} object found, or {@code null}.
+	 */
 	public Summon getFirstServitor()
 	{
-		if (getServitors().isEmpty())
+		final Map<Integer, Summon> servitors = getServitors();
+		if (servitors.isEmpty())
 		{
 			return null;
 		}
 		
-		return getServitors().values().iterator().next();
+		return servitors.values().iterator().next();
 	}
 	
+	/**
+	 * Retrieves a specific {@code Summon} based on its unique ID.<br>
+	 * This method looks up the servitor in the internal collection.
+	 * @param objectId The unique identifier of the servitor to find.
+	 * @return The {@code Summon} object associated with the provided ID, or {@code null} if not found.
+	 */
 	@Override
 	public Summon getServitor(int objectId)
 	{
 		return getServitors().get(objectId);
 	}
 	
+	/**
+	 * Retrieves a list of all active summons for the player.<br>
+	 * This includes all servitors and the primary pet.
+	 * @return A {@code List} containing all {@code Summon} objects.
+	 */
 	public List<Summon> getServitorsAndPets()
 	{
 		final List<Summon> summons = new ArrayList<>();
@@ -6352,7 +7134,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return any summoned trap by this player or null.
+	 * Retrieves the first {@code Trap} found among the summoned NPCs.<br>
+	 * This method iterates through all summoned NPCs to find one that is a trap.<br>
+	 * It returns {@code null} if no such NPC exists.
+	 * @return The first {@code Trap} object found, or {@code null}.
 	 */
 	public Trap getTrap()
 	{
@@ -6368,21 +7153,28 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the summoned Pet of the Player.
-	 * @param pet
+	 * Sets the current {@code Pet} for this actor.<br>
+	 * This method updates the internal {@code _pet} field.
+	 * @param pet The {@code Pet} object to assign.
 	 */
 	public void setPet(Pet pet)
 	{
 		_pet = pet;
 	}
 	
+	/**
+	 * Adds a new {@code Summon} to the internal collection.<br>
+	 * This method stores the {@code Summon} using its unique object ID as the key.
+	 * @param servitor The {@code Summon} instance to be added.
+	 */
 	public void addServitor(Summon servitor)
 	{
 		_servitors.put(servitor.getObjectId(), servitor);
 	}
 	
 	/**
-	 * @return the Summon of the Player or null.
+	 * Retrieves the set of tamed beasts owned by the player.
+	 * @return a {@code Set} containing all {@code TamedBeast} objects.
 	 */
 	public Set<TamedBeast> getTrainedBeasts()
 	{
@@ -6390,8 +7182,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the Summon of the Player.
-	 * @param tamedBeast
+	 * Adds a new {@code TamedBeast} to the internal collection.<br>
+	 * This method registers the beast so it can be managed by the owner.
+	 * @param tamedBeast The {@code TamedBeast} object to add.
 	 */
 	public void addTrainedBeast(TamedBeast tamedBeast)
 	{
@@ -6399,7 +7192,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Player requester of a transaction (ex : FriendInvite, JoinAlly, JoinParty...).
+	 * Retrieves the current {@code RequestPartner} object.
+	 * @return the {@code RequestPartner} associated with this entity.
 	 */
 	public RequestPartner getRequest()
 	{
@@ -6407,8 +7201,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the Player requester of a transaction (ex : FriendInvite, JoinAlly, JoinParty...).
-	 * @param requester
+	 * Sets the current active requester for this actor.<br>
+	 * This method updates the {@code _activeRequester} field.
+	 * @param requester The {@code Player} who is making the request.
 	 */
 	public void setActiveRequester(Player requester)
 	{
@@ -6416,7 +7211,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the Player requester of a transaction (ex : FriendInvite, JoinAlly, JoinParty...).
+	 * Retrieves the current active requester.<br>
+	 * This method checks if the request has expired and clears it if necessary.
+	 * @return the {@code Player} who made the active request, or {@code null} if none exists.
 	 */
 	public Player getActiveRequester()
 	{
@@ -6430,7 +7227,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return True if a transaction is in progress.
+	 * Checks if the actor is currently processing a request.<br>
+	 * It returns {@code true} if there is an active requester or if the request has not expired yet.
+	 * @return {@code true} if a request is being processed, {@code false} otherwise.
 	 */
 	public boolean isProcessingRequest()
 	{
@@ -6438,7 +7237,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return True if a transaction is in progress.
+	 * Checks if the player is currently involved in a transaction.<br>
+	 * This includes active requests, trade lists, or pending request times.
+	 * @return {@code true} if any transaction activity is detected, {@code false} otherwise.
 	 */
 	public boolean isProcessingTransaction()
 	{
@@ -6446,7 +7247,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Used by fake players to emulate proper behavior.
+	 * Sets the expiration time for the current request.<br>
+	 * This method calculates the deadline based on the current game ticks.<br>
+	 * It uses the {@code REQUEST_TIMEOUT} constant to determine how long the request is valid.
 	 */
 	public void blockRequest()
 	{
@@ -6454,8 +7257,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Select the Warehouse to be used in next activity.
-	 * @param partner
+	 * Handles a transaction request from another player.<br>
+	 * This method sets the expiration time for the current request.<br>
+	 * It also registers this actor as the active requester for the {@code partner}.
+	 * @param partner The {@code Player} who initiated the transaction.
 	 */
 	public void onTransactionRequest(Player partner)
 	{
@@ -6464,8 +7269,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Return true if last request is expired.
-	 * @return
+	 * Checks if the current request has expired.<br>
+	 * It compares the expiration time against the current game ticks.
+	 * @return {@code true} if the request is expired, {@code false} otherwise.
 	 */
 	public boolean isRequestExpired()
 	{
@@ -6473,7 +7279,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Select the Warehouse to be used in next activity.
+	 * Resets the request expiration time to {@code 0}.<br>
+	 * This method is called when a transaction response is received.
 	 */
 	public void onTransactionResponse()
 	{
@@ -6481,8 +7288,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Select the Warehouse to be used in next activity.
-	 * @param warehouse
+	 * Sets the current active warehouse for the player.<br>
+	 * This updates the {@code _activeWarehouse} field with the provided {@code ItemContainer}.
+	 * @param warehouse The {@code ItemContainer} to set as active.
 	 */
 	public void setActiveWarehouse(ItemContainer warehouse)
 	{
@@ -6490,7 +7298,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return active Warehouse.
+	 * Retrieves the currently active warehouse for the player.
+	 * @return the {@code ItemContainer} of the active warehouse.
 	 */
 	public ItemContainer getActiveWarehouse()
 	{
@@ -6498,8 +7307,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Select the TradeList to be used in next activity.
-	 * @param tradeList
+	 * Sets the current active list of trades.<br>
+	 * This updates the {@code _activeTradeList} field with the provided {@code TradeList}.
+	 * @param tradeList The new {@code TradeList} to set as active.
 	 */
 	public void setActiveTradeList(TradeList tradeList)
 	{
@@ -6507,13 +7317,20 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return active TradeList.
+	 * Retrieves the list of currently active trades.
+	 * @return a {@code TradeList} containing all active trade entries.
 	 */
 	public TradeList getActiveTradeList()
 	{
 		return _activeTradeList;
 	}
 	
+	/**
+	 * This method is called when a trade starts.<br>
+	 * It initializes the {@code TradeList} for the current session.<br>
+	 * It sends a system message and a packet to notify the player.
+	 * @param partner The {@code Player} that the character is starting a trade with.
+	 */
 	public void onTradeStart(Player partner)
 	{
 		_activeTradeList = new TradeList(this);
@@ -6526,6 +7343,12 @@ public class Player extends Playable
 		sendPacket(new TradeStart(2, this));
 	}
 	
+	/**
+	 * This method is called when a trade has been confirmed.<br>
+	 * It sends a confirmation message to the player.<br>
+	 * It also notifies the client that the trade with the other party is finished.
+	 * @param partner The {@code Player} who was involved in the trade.
+	 */
 	public void onTradeConfirm(Player partner)
 	{
 		final SystemMessage msg = new SystemMessage(SystemMessageId.C1_HAS_CONFIRMED_THE_TRADE);
@@ -6534,6 +7357,12 @@ public class Player extends Playable
 		sendPacket(TradeOtherDone.STATIC_PACKET);
 	}
 	
+	/**
+	 * Handles the logic when a trade is cancelled.<br>
+	 * It clears the active trade list and notifies the partner.<br>
+	 * A system message is sent to inform the player of the cancellation.
+	 * @param partner The {@code Player} who was involved in the trade.
+	 */
 	public void onTradeCancel(Player partner)
 	{
 		if (_activeTradeList == null)
@@ -6549,6 +7378,12 @@ public class Player extends Playable
 		sendPacket(msg);
 	}
 	
+	/**
+	 * Handles the completion of a trade between players.<br>
+	 * It clears the active trade list and sends a notification packet.<br>
+	 * If {@code successfull} is {@code true}, it also sends a success message.
+	 * @param successfull Indicates whether the trade was completed successfully.
+	 */
 	public void onTradeFinish(boolean successfull)
 	{
 		_activeTradeList = null;
@@ -6559,12 +7394,22 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Initiates a trade session with another player.<br>
+	 * This method notifies both participants that the trade has begun.
+	 * @param partner The {@code Player} to start trading with.
+	 */
 	public void startTrade(Player partner)
 	{
 		onTradeStart(partner);
 		partner.onTradeStart(this);
 	}
 	
+	/**
+	 * Cancels the current active trade for this player.<br>
+	 * It notifies the trading partner to cancel their trade as well.<br>
+	 * This method ensures that both parties are informed of the cancellation.
+	 */
 	public void cancelActiveTrade()
 	{
 		if (_activeTradeList == null)
@@ -6581,33 +7426,9 @@ public class Player extends Playable
 		onTradeCancel(this);
 	}
 	
-	public boolean hasManufactureShop()
-	{
-		return (_manufactureItems != null) && !_manufactureItems.isEmpty();
-	}
-	
 	/**
-	 * Get the manufacture items map of this player.
-	 * @return the the manufacture items map
-	 */
-	public Map<Integer, Long> getManufactureItems()
-	{
-		if (_manufactureItems == null)
-		{
-			return Collections.emptyMap();
-		}
-		
-		return _manufactureItems;
-	}
-	
-	public void setManufactureItems(Map<Integer, Long> manufactureItems)
-	{
-		_manufactureItems = manufactureItems;
-	}
-	
-	/**
-	 * Get the store name, if any.
-	 * @return the store name
+	 * Retrieves the name of the store.
+	 * @return The {@code String} name of the store.
 	 */
 	public String getStoreName()
 	{
@@ -6615,8 +7436,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the store name.
-	 * @param name the store name to set
+	 * Sets the store name for the player.<br>
+	 * If the provided {@code name} is {@code null}, it defaults to an empty string.
+	 * @param name The name of the store to set.
 	 */
 	public void setStoreName(String name)
 	{
@@ -6624,7 +7446,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the _buyList object of the Player.
+	 * Retrieves the list of items currently being sold.<br>
+	 * If the list does not exist, it creates a new {@code TradeList}.
+	 * @return a {@code TradeList} containing the sell items.
 	 */
 	public TradeList getSellList()
 	{
@@ -6637,7 +7461,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the _buyList object of the Player.
+	 * Retrieves the list of items currently being bought.<br>
+	 * If the list does not exist, it creates a new {@code TradeList}.
+	 * @return a {@code TradeList} containing the buy items.
 	 */
 	public TradeList getBuyList()
 	{
@@ -6650,19 +7476,14 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the Private Store type of the Player. <b><u>Values</u>:</b>
-	 * <li>0 : STORE_PRIVATE_NONE</li>
-	 * <li>1 : STORE_PRIVATE_SELL</li>
-	 * <li>2 : sellmanage</li>
-	 * <li>3 : STORE_PRIVATE_BUY</li>
-	 * <li>4 : buymanage</li>
-	 * <li>5 : STORE_PRIVATE_MANUFACTURE</li><br>
-	 * @param privateStoreType
+	 * Sets the type of private store for this player.<br>
+	 * This method also handles removing the trader if the store is set to {@code NONE}.
+	 * @param privateStoreType The new {@code PrivateStoreType} to assign.
 	 */
 	public void setPrivateStoreType(PrivateStoreType privateStoreType)
 	{
 		_privateStoreType = privateStoreType;
-		if (OfflineTradeConfig.OFFLINE_DISCONNECT_FINISHED && (privateStoreType == PrivateStoreType.NONE) && ((_client == null) || _client.isDetached()))
+		if (OfflineTradeConfig.OFFLINE_DISCONNECT_FINISHED && (privateStoreType == PrivateStoreType.NONE) && _offlineMode.isEnabled())
 		{
 			OfflineTraderTable.getInstance().removeTrader(getObjectId());
 			Disconnection.of(this).storeAndDelete();
@@ -6670,14 +7491,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * <b><u>Values</u>:</b>
-	 * <li>0 : STORE_PRIVATE_NONE</li>
-	 * <li>1 : STORE_PRIVATE_SELL</li>
-	 * <li>2 : sellmanage</li>
-	 * <li>3 : STORE_PRIVATE_BUY</li>
-	 * <li>4 : buymanage</li>
-	 * <li>5 : STORE_PRIVATE_MANUFACTURE</li>
-	 * @return the Private Store type of the Player.
+	 * Retrieves the current type of the private store.
+	 * @return the {@code PrivateStoreType} associated with this entity.
 	 */
 	public PrivateStoreType getPrivateStoreType()
 	{
@@ -6685,8 +7500,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the _clan object, _clanId, _clanLeader Flag and title of the Player.
-	 * @param clan
+	 * Sets the {@code Clan} associated with this character.<br>
+	 * If the provided {@code Clan} is {@code null}, all clan-related data is reset.<br>
+	 * This method also verifies that the character is a member of the specified {@code Clan}.
+	 * @param clan The {@code Clan} to assign to this character.
 	 */
 	public void setClan(Clan clan)
 	{
@@ -6702,7 +7519,7 @@ public class Player extends Playable
 			_apprentice = 0;
 			_sponsor = 0;
 			_activeWarehouse = null;
-			CharInfoTable.getInstance().removeClanId(getObjectId());
+			PlayerInfoTable.getInstance().removeClanId(getObjectId());
 			return;
 		}
 		
@@ -6714,11 +7531,12 @@ public class Player extends Playable
 		}
 		
 		_clanId = clan.getId();
-		CharInfoTable.getInstance().setClanId(getObjectId(), _clanId);
+		PlayerInfoTable.getInstance().setClanId(getObjectId(), _clanId);
 	}
 	
 	/**
-	 * @return the _clan object of the Player.
+	 * Retrieves the {@code Clan} associated with this actor.
+	 * @return the current {@code Clan} object.
 	 */
 	@Override
 	public Clan getClan()
@@ -6727,7 +7545,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return True if the Player is the leader of its clan.
+	 * Checks if the current player is the leader of their clan.<br>
+	 * It returns {@code false} if the player is not in a clan.<br>
+	 * Otherwise, it compares the player's ID to the clan leader ID.
+	 * @return {@code true} if the player is the clan leader, {@code false} otherwise.
 	 */
 	public boolean isClanLeader()
 	{
@@ -6740,8 +7561,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Equip arrows needed in left hand and send a Server->Client packet ItemList to the Player then return True.
-	 * @param type
+	 * Checks if the character has ammunition and equips it to the left hand.<br>
+	 * This method handles both arrows and bolts based on the provided {@code EtcItemType}.<br>
+	 * It updates the inventory and sends a notification to the client if an item is equipped.
+	 * @param type The type of ammunition to check for, such as {@code EtcItemType.ARROW} or {@code EtcItemType.BOLT}.
+	 * @return {@code true} if ammunition is already equipped or was successfully equipped; {@code false} otherwise.
 	 */
 	@Override
 	protected boolean checkAndEquipAmmunition(EtcItemType type)
@@ -6770,6 +7594,12 @@ public class Player extends Playable
 		return false;
 	}
 	
+	/**
+	 * Updates the active skills based on a new ammunition item.<br>
+	 * This method removes old skills and adds passive skills from the provided {@code Item}.<br>
+	 * It also triggers a skill list update if any new passive skills are added.
+	 * @param ammunition The {@code Item} containing the new ammunition data.
+	 */
 	private void addAmmunitionSkills(Item ammunition)
 	{
 		final int currentAmmunitionId = ammunition.getId();
@@ -6807,6 +7637,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Removes all ammunition skills from the actor.<br>
+	 * This method checks if {@code _lastAmmunitionId} is non-zero before proceeding.<br>
+	 * It iterates through {@code AmmunitionSkillList} and removes each skill.<br>
+	 * If any skill is removed, it triggers a {@code sendSkillList()} update.
+	 */
 	public void removeAmmunitionSkills()
 	{
 		if (_lastAmmunitionId == 0)
@@ -6831,6 +7667,13 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Checks if the player is allowed to equip a specific item.<br>
+	 * This method enforces class-specific restrictions for Death Knights.<br>
+	 * It also handles special cases for fishing rods and specific weapon IDs.
+	 * @param item The {@code Item} to check for equipment eligibility.
+	 * @return {@code true} if the player can equip the item, {@code false} otherwise.
+	 */
 	public boolean canUseEquipment(Item item)
 	{
 		if (item.isArmor())
@@ -6848,7 +7691,8 @@ public class Player extends Playable
 		else if (item.isWeapon())
 		{
 			// Allow equipping Sword Cursed - version Prelude of War 2019
-			if ((item.getId() == 8190) || (item.getId() == 8689))
+			final int itemId = item.getId();
+			if ((itemId == 8190) || (itemId == 8689))
 			{
 				return true;
 			}
@@ -6882,6 +7726,12 @@ public class Player extends Playable
 		return item.isEquipable();
 	}
 	
+	/**
+	 * This method checks all equipped items on the player.<br>
+	 * It removes any equipment that cannot be used by the character.<br>
+	 * The removed items are automatically unequipped from their body parts.<br>
+	 * A system message is sent to notify the player of the action.
+	 */
 	public void disarmUnusableEquipment()
 	{
 		final InventoryUpdate iu = new InventoryUpdate();
@@ -6919,8 +7769,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Disarm the player's weapon.
-	 * @return {@code true} if the player was disarmed or doesn't have a weapon to disarm, {@code false} otherwise.
+	 * Removes the weapon from the right hand slot.<br>
+	 * Returns {@code true} if the weapon was successfully disarmed or if no weapon was equipped.<br>
+	 * Returns {@code false} if the weapon cannot be removed due to restrictions like curses, combat flags, or force equip status.
+	 * @return {@code true} if successful; {@code false} otherwise.
 	 */
 	public boolean disarmWeapons()
 	{
@@ -6984,8 +7836,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Disarm the player's shield.
-	 * @return {@code true}.
+	 * Removes the shield from the left hand slot.<br>
+	 * This method handles unequipping the item and updating the inventory.<br>
+	 * It also cancels any current attacks and broadcasts updated user information.
+	 * @return {@code true} if the operation was successful.
 	 */
 	public boolean disarmShield()
 	{
@@ -7028,6 +7882,13 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Attempts to mount the provided {@code Summon} pet.<br>
+	 * Checks for siege restrictions and player status before mounting.<br>
+	 * Updates the actor's state and broadcasts the ride packet.
+	 * @param pet The {@code Summon} object to be mounted.
+	 * @return {@code true} if the mount was successful, {@code false} otherwise.
+	 */
 	public boolean mount(Summon pet)
 	{
 		// If mounts (excluding wyvern) are disallowed during siege, check if player is in a siege zone.
@@ -7036,7 +7897,8 @@ public class Player extends Playable
 			final MountType type = MountType.findByNpcId(pet.getId());
 			
 			// Only allow mounting if the pet is a Strider and the player is the castle lord of the current siege castle.
-			final boolean isAllowed = (type == MountType.STRIDER) && (CastleManager.getInstance().getCastle(this) != null) && isClanLeader() && (getClanId() == CastleManager.getInstance().getCastle(this).getOwnerId());
+			final Castle castle = CastleManager.getInstance().getCastle(this);
+			final boolean isAllowed = (type == MountType.STRIDER) && (castle != null) && isClanLeader() && (getClanId() == castle.getOwnerId());
 			
 			if (!isAllowed)
 			{
@@ -7051,10 +7913,11 @@ public class Player extends Playable
 		}
 		
 		getEffectList().stopAllToggles();
-		setMount(pet.getId(), pet.getLevel());
+		final int petId = pet.getId();
+		setMount(petId, pet.getLevel());
 		setMountObjectID(pet.getControlObjectId());
 		clearPetData();
-		startFeed(pet.getId());
+		startFeed(petId);
 		broadcastPacket(new Ride(this));
 		
 		// Notify self and others about speed change.
@@ -7064,6 +7927,15 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Mounts a specific NPC as a ride for the player.<br>
+	 * This method checks if the player is ready to mount before proceeding.<br>
+	 * It updates the player's status and broadcasts the change to others.
+	 * @param npcId The unique identifier of the NPC to be used as a mount.
+	 * @param controlItemObjId The object ID for the item that controls the mount.
+	 * @param useFood Whether to start feeding the mount automatically.
+	 * @return {@code true} if the mounting process was successful, {@code false} otherwise.
+	 */
 	public boolean mount(int npcId, int controlItemObjId, boolean useFood)
 	{
 		if (!disarmWeapons() || !disarmShield() || isTransformed())
@@ -7087,6 +7959,13 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Attempts to mount the player on a provided {@code Summon} pet.<br>
+	 * This method checks if the player and the pet meet all requirements for mounting.<br>
+	 * If the player is already mounted, it will attempt to dismount them instead.
+	 * @param pet The {@code Summon} object that the player wants to ride.
+	 * @return {@code true} if the mount or dismount action was successful, otherwise {@code false}.
+	 */
 	public boolean mountPlayer(Summon pet)
 	{
 		if ((pet != null) && pet.isMountable() && !isMounted() && !isBetrayed())
@@ -7191,11 +8070,19 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Attempts to dismount the player from their current mount.<br>
+	 * Checks if the location is valid for dismounting.<br>
+	 * Sends a failure packet and returns {@code false} if conditions are not met.<br>
+	 * Updates the player state and broadcasts the change on success.
+	 * @return {@code true} if the player successfully dismounted, or {@code false} otherwise.
+	 */
 	public boolean dismount()
 	{
 		if (ZoneManager.getInstance().getZone(getX(), getY(), getZ() - 300, WaterZone.class) == null)
 		{
-			if (!isGM() && !isInWater() && (getZ() > 10000))
+			final int z = getZ();
+			if (!isGM() && !isInWater() && (z > 10000))
 			{
 				sendPacket(SystemMessageId.YOU_ARE_NOT_ALLOWED_TO_DISMOUNT_IN_THIS_LOCATION);
 				sendPacket(ActionFailed.STATIC_PACKET);
@@ -7203,7 +8090,7 @@ public class Player extends Playable
 			}
 			
 			// Skip elevation check only in NoLandingZone.
-			if (!isInsideZone(ZoneId.NO_LANDING) && ((GeoEngine.getInstance().getHeight(getX(), getY(), getZ()) + 300) < getZ()))
+			if (!isInsideZone(ZoneId.NO_LANDING) && ((GeoEngine.getInstance().getHeight(getX(), getY(), z) + 300) < z))
 			{
 				sendPacket(SystemMessageId.YOU_CANNOT_DISMOUNT_FROM_THIS_ELEVATION);
 				sendPacket(ActionFailed.STATIC_PACKET);
@@ -7242,18 +8129,30 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Sets the current uptime for the actor.<br>
+	 * This updates the internal {@code _uptime} field with the provided value.
+	 * @param time The new uptime value to set.
+	 */
 	public void setUptime(long time)
 	{
 		_uptime = time;
 	}
 	
+	/**
+	 * Calculates the total time the server has been running.<br>
+	 * It returns the difference between the current system time and the start time.
+	 * @return The uptime in milliseconds as a {@code long}.
+	 */
 	public long getUptime()
 	{
 		return System.currentTimeMillis() - _uptime;
 	}
 	
 	/**
-	 * Return True if the Player is invulnerable.
+	 * Checks if the actor is currently invulnerable.<br>
+	 * This method returns {@code true} if the actor is invulnerable or protected from teleportation.
+	 * @return {@code true} if the actor cannot be damaged or moved, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isInvul()
@@ -7262,7 +8161,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Return True if the Player has a Party in progress.
+	 * Checks if the actor is currently in a party.<br>
+	 * Returns {@code true} if the actor belongs to a party.<br>
+	 * Returns {@code false} if the actor is not in a party.
+	 * @return {@code true} if in a party, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isInParty()
@@ -7271,8 +8173,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the _party object of the Player (without joining it).
-	 * @param party
+	 * Sets the current {@code Party} for this actor.<br>
+	 * This method updates the internal {@code _party} field.
+	 * @param party The {@code Party} object to assign.
 	 */
 	public void setParty(Party party)
 	{
@@ -7280,8 +8183,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the _party object of the Player AND join it.
-	 * @param party
+	 * Adds the current actor to a specific party.<br>
+	 * This method updates the internal {@code _party} field.<br>
+	 * It also adds this actor as a member to the provided {@code Party}.
+	 * @param party The {@code Party} object to join.
 	 */
 	public void joinParty(Party party)
 	{
@@ -7295,7 +8200,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Manage the Leave Party task of the Player.
+	 * Removes the actor from their current party.<br>
+	 * This method sets the internal {@code _party} reference to {@code null}.<br>
+	 * It notifies the party that the member has disconnected.
 	 */
 	public void leaveParty()
 	{
@@ -7307,7 +8214,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Return the _party object of the Player.
+	 * Retrieves the {@code Party} associated with this actor.
+	 * @return the current {@code Party} object.
 	 */
 	@Override
 	public Party getParty()
@@ -7315,18 +8223,30 @@ public class Player extends Playable
 		return _party;
 	}
 	
+	/**
+	 * Checks if the player is currently in a command channel.<br>
+	 * This method returns {@code true} only if the player is in a party and that party is in a command channel.
+	 * @return {@code true} if the player is in a command channel, {@code false} otherwise.
+	 */
 	public boolean isInCommandChannel()
 	{
 		return isInParty() && _party.isInCommandChannel();
 	}
 	
+	/**
+	 * Retrieves the current command channel for this actor.<br>
+	 * This method returns {@code null} if the actor is not currently in a command channel.
+	 * @return the {@code CommandChannel} object or {@code null}.
+	 */
 	public CommandChannel getCommandChannel()
 	{
 		return (isInCommandChannel()) ? _party.getCommandChannel() : null;
 	}
 	
 	/**
-	 * Return True if the Player is a GM.
+	 * Checks if the actor has Game Master privileges.<br>
+	 * This method queries the current access level of the entity.
+	 * @return {@code true} if the actor is a Game Master, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isGM()
@@ -7335,10 +8255,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the _accessLevel of the Player.
-	 * @param level
-	 * @param broadcast
-	 * @param updateInDb
+	 * Updates the access level and visual appearance of the player.<br>
+	 * This method also handles optional broadcasting and database synchronization.
+	 * @param level The numeric ID of the access level to assign.
+	 * @param broadcast Whether to send a global message when the level is changed.
+	 * @param updateInDb Whether to save the new access level to the database.
 	 */
 	public void setAccessLevel(int level, boolean broadcast, boolean updateInDb)
 	{
@@ -7383,7 +8304,7 @@ public class Player extends Playable
 			}
 		}
 		
-		CharInfoTable.getInstance().addName(this);
+		PlayerInfoTable.getInstance().addName(this);
 		
 		if (accessLevel == null)
 		{
@@ -7395,13 +8316,19 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Updates the access level for the current account.<br>
+	 * This method notifies the {@code LoginServerThread} of the new permission level.
+	 * @param level The new integer value representing the access level.
+	 */
 	public void setAccountAccesslevel(int level)
 	{
 		LoginServerThread.getInstance().sendAccessLevel(getAccountName(), level);
 	}
 	
 	/**
-	 * @return the _accessLevel of the Player.
+	 * Retrieves the current access level of the actor.
+	 * @return the {@code AccessLevel} of this actor.
 	 */
 	@Override
 	public AccessLevel getAccessLevel()
@@ -7410,7 +8337,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Update Stats of the Player client side by sending Server->Client packet UserInfo/StatusUpdate to this Player and CharInfo/StatusUpdate to all known players (broadcast).
+	 * Schedules a task to update the player status.<br>
+	 * This method refreshes overloaded and expertise penalty values.<br>
+	 * It then broadcasts updated information to all relevant players.
 	 */
 	public void updateAndBroadcastStatus()
 	{
@@ -7429,7 +8358,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Send a Server->Client StatusUpdate packet with Karma to the Player and all Player to inform (broadcast).
+	 * Sends a broadcast to all visible players regarding reputation status.<br>
+	 * This method updates the {@code RelationChanged} packet for nearby entities.<br>
+	 * It checks if the current relation or auto-attackable status has changed since the last update.
 	 */
 	public void broadcastReputation()
 	{
@@ -7444,7 +8375,8 @@ public class Player extends Playable
 			
 			final long relation = getRelation(player);
 			final boolean isAutoAttackable = isAutoAttackable(player);
-			final RelationCache oldrelation = getKnownRelations().get(player.getObjectId());
+			final int objectId = player.getObjectId();
+			final RelationCache oldrelation = getKnownRelations().get(objectId);
 			if ((oldrelation == null) || (oldrelation.getRelation() != relation) || (oldrelation.isAutoAttackable() != isAutoAttackable))
 			{
 				final RelationChanged rc = new RelationChanged();
@@ -7463,15 +8395,16 @@ public class Player extends Playable
 				}
 				
 				player.sendPacket(rc);
-				getKnownRelations().put(player.getObjectId(), new RelationCache(relation, isAutoAttackable));
+				getKnownRelations().put(objectId, new RelationCache(relation, isAutoAttackable));
 			}
 		});
 	}
 	
 	/**
-	 * Set the online Flag to True or False and update the characters table of the database with online status and lastAccess (called when login and logout).
-	 * @param isOnline
-	 * @param updateInDb
+	 * Updates the online status of the player.<br>
+	 * This method also optionally updates the database if requested.
+	 * @param isOnline The new online status to set.
+	 * @param updateInDb Whether to save the change to the database.
 	 */
 	public void setOnlineStatus(boolean isOnline, boolean updateInDb)
 	{
@@ -7488,7 +8421,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Update the characters table of the database with online status and lastAccess of this Player (called when login and logout).
+	 * Updates the online status of the character in the database.<br>
+	 * It sets the {@code online} flag and updates the {@code lastAccess} timestamp.<br>
+	 * The operation uses the current object ID to identify the correct record.
 	 */
 	public void updateOnlineStatus()
 	{
@@ -7507,8 +8442,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Create a new player in the characters table of the database.
-	 * @return
+	 * Creates a new character entry in the database.<br>
+	 * This method inserts all player statistics and appearance data into the table.<br>
+	 * It returns {@code true} if the insertion is successful.<br>
+	 * It returns {@code false} if an error occurs during the database operation.
+	 * @return {@code true} if the character was created successfully, otherwise {@code false}.
 	 */
 	private boolean createDb()
 	{
@@ -7566,13 +8504,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Retrieve a Player from the characters table of the database and add it in _allObjects of the L2world. <b><u>Actions</u>:</b>
-	 * <li>Retrieve the Player from the characters table of the database</li>
-	 * <li>Add the Player object in _allObjects</li>
-	 * <li>Set the x,y,z position of the Player and make it invisible</li>
-	 * <li>Update the overloaded status of the Player</li><br>
-	 * @param objectId Identifier of the object to initialized
-	 * @return The Player loaded from the database
+	 * This method reconstructs a {@code Player} object from the database.<br>
+	 * It loads all character data including stats, inventory, and skills.<br>
+	 * The process uses the provided unique identifier to fetch records.
+	 * @param objectId The unique ID of the player to restore.
+	 * @return The fully populated {@code Player} object or {@code null} if not found.
 	 */
 	private static Player restore(int objectId)
 	{
@@ -7730,8 +8666,7 @@ public class Player extends Playable
 					
 					if ((player.getClassIndex() == 0) && (activeClassId != player.getBaseClass()))
 					{
-						// Subclass in use but doesn't exist in DB -
-						// A possible restart-while-modifysubclass cheat has been attempted.
+						// A subclass is in use but does not exist in the database, indicating a possible restart-while-modify subclass cheat attempt.
 						// Switching to use base class.
 						player.setPlayerClass(player.getBaseClass());
 						LOGGER.warning(player + " reverted to base class. Possibly has tried a relogin exploit while subclassing.");
@@ -7769,14 +8704,13 @@ public class Player extends Playable
 					// Set Teleport Bookmark Slot.
 					player.setBookMarkSlot(rset.getInt("BookmarkSlot"));
 					
-					// Character creation Time.
 					player.getCreateDate().setTime(rset.getDate("createDate"));
 					
 					// Language
 					player.setLang(rset.getString("language"));
 					
 					// Retrieve the name and ID of the other characters assigned to this account.
-					try (PreparedStatement stmt = con.prepareStatement("SELECT charId, char_name FROM characters WHERE account_name=? AND charId<>?"))
+					try (PreparedStatement stmt = con.prepareStatement("SELECT charId, char_name FROM characters WHERE account_name=? AND charId<>? AND deletetime=0"))
 					{
 						stmt.setString(1, player._accountName);
 						stmt.setInt(2, objectId);
@@ -7813,44 +8747,46 @@ public class Player extends Playable
 		// Retrieve from the database all macros of this Player and add them to _macros.
 		player.getMacros().restoreMe();
 		
-		// Retrieve from the database all henna of this Player and add them to _henna.
-		player.restoreHenna();
+		// Retrieve from the database all henna of this Player and add them to _hennas.
+		player.getHennaList().restore();
 		
-		// Retrieve from the database all teleport bookmark of this Player and add them to _tpbookmark.
-		player.restoreTeleportBookmark();
+		// Retrieve from the database all teleport bookmark of this Player and add them to _teleportBookmarks.
+		player.getTeleportBookmarkList().restore();
 		
 		// Retrieve from the database the recipe book of this Player.
-		player.restoreRecipeBook(true);
+		player.getRecipeBook().restore(true);
 		
 		// Restore Recipe Shop list.
 		if (PlayerConfig.STORE_RECIPE_SHOPLIST)
 		{
-			player.restoreRecipeShopList();
+			player.getRecipeBook().restoreShop();
 		}
 		
 		// Restore collections.
-		player.restoreCollections();
-		player.restoreCollectionBonuses();
-		player.restoreCollectionFavorites();
+		final CollectionList collectionList = player.getCollectionList();
+		collectionList.restore();
+		collectionList.restoreBonuses();
+		collectionList.restoreFavorites();
 		
 		player.getChallengeInfo().restoreChallengePoints();
 		
 		// Cross event.
-		player.restoreCrossEvent();
+		player.getCrossEventProgress().restore();
 		
 		// Restore Relics.
-		player.restoreRelics();
-		player.restoreActiveRelicInfo();
+		final RelicList relicList = player.getRelicList();
+		relicList.restore();
+		relicList.restoreActiveInfo();
 		player.sendPacket(new ExRelicsList(player)); // Update confirmed relic list relics count.
 		player.sendPacket(new ExRelicsExchangeList(player)); // Update relic exchange/confirm list.
 		
 		// Restore Relic collections.
-		player.restoreRelicCollections();
-		player.restoreRelicCollectionBonuses();
+		relicList.restoreCollections();
+		relicList.restoreCollectionBonuses();
 		player.sendPacket(new ExRelicsCollectionInfo(player));
 		
 		// Load Premium Item List.
-		player.loadPremiumItemList();
+		player.getPremiumItemList().restore();
 		
 		// Restore items in pet inventory.
 		player.restorePetInventoryItems();
@@ -7926,10 +8862,10 @@ public class Player extends Playable
 		// Update the overloaded status of the Player.
 		player.refreshOverloaded(false);
 		
-		player.restoreFriendList();
+		player.getFriends().restore();
 		
-		player.loadRecommendations();
-		player.startRecoGiveTask();
+		player.getRecommendations().restore();
+		player.getRecommendations().startGiveTask();
 		
 		player.setOnlineStatus(true, false);
 		
@@ -7938,16 +8874,31 @@ public class Player extends Playable
 		return player;
 	}
 	
+	/**
+	 * Sets the number of symbol seal points for the player.<br>
+	 * The value is capped at {@code PlayerConfig.MAX_SYMBOL_SEAL_POINTS}.
+	 * @param value The amount of symbol seal points to set.
+	 */
 	public void setSymbolSealPoints(int value)
 	{
 		getVariables().set(SYMBOL_POINTS_VAR, Math.min(value, PlayerConfig.MAX_SYMBOL_SEAL_POINTS));
 	}
 	
+	/**
+	 * Retrieves the current number of symbol seal points.<br>
+	 * This value is stored in the player's variables.
+	 * @return The integer value of the symbol seal points.
+	 */
 	public int getSymbolSealPoints()
 	{
 		return getVariables().getInt(SYMBOL_POINTS_VAR, 0);
 	}
 	
+	/**
+	 * Removes symbol seal skills from the player.<br>
+	 * This method checks if the player belongs to a specific class group.<br>
+	 * If they do, it removes up to three unique skills associated with that class.
+	 */
 	public void removeSymbolSealSkills()
 	{
 		final int classId = getPlayerClass().getId();
@@ -8000,6 +8951,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Updates the symbol seal skills for the player.<br>
+	 * This method checks if the player belongs to a specific class group.<br>
+	 * It removes existing skills and adds new ones based on available slots.
+	 */
 	public void updateSymbolSealSkills()
 	{
 		final int classId = getPlayerClass().getId();
@@ -8009,7 +8965,7 @@ public class Player extends Playable
 			if (getSymbolSealPoints() > 0)
 			{
 				final int usedSlots;
-				switch (getHennaEmptySlots())
+				switch (_hennas.getEmptySlots())
 				{
 					case 0:
 					{
@@ -8083,6 +9039,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Retrieves the mail forum associated with this actor.<br>
+	 * It creates a new forum if one does not already exist.
+	 * @return the {@code Forum} object for the mail system.
+	 */
 	public Forum getMail()
 	{
 		if (_forumMail == null)
@@ -8099,11 +9060,21 @@ public class Player extends Playable
 		return _forumMail;
 	}
 	
+	/**
+	 * Sets the current {@code Forum} for mail. <br>
+	 * This method updates the internal {@code _forumMail} field.
+	 * @param forum The {@code Forum} object to assign.
+	 */
 	public void setMail(Forum forum)
 	{
 		_forumMail = forum;
 	}
 	
+	/**
+	 * Retrieves the memo forum associated with this account.<br>
+	 * If the memo does not exist, it will be created automatically.
+	 * @return the {@code Forum} object for the user's memo.
+	 */
 	public Forum getMemo()
 	{
 		if (_forumMemo == null)
@@ -8120,15 +9091,22 @@ public class Player extends Playable
 		return _forumMemo;
 	}
 	
+	/**
+	 * Sets the memo for the current forum.<br>
+	 * This method updates the {@code _forumMemo} field with the provided {@code Forum} object.
+	 * @param forum The {@code Forum} object to set as the memo.
+	 */
 	public void setMemo(Forum forum)
 	{
 		_forumMemo = forum;
 	}
 	
 	/**
-	 * Restores sub-class data for the Player, used to check the current class index for the character.
-	 * @param player
-	 * @return
+	 * Restores the subclass data for a specific {@code Player} from the database.<br>
+	 * It populates the player's subclass collection with information like level and experience.<br>
+	 * If an error occurs during the database operation, it logs a warning message.
+	 * @param player The {@code Player} object whose subclasses need to be restored.
+	 * @return Always returns {@code true}.
 	 */
 	private static boolean restoreSubClassData(Player player)
 	{
@@ -8163,121 +9141,19 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Restore recipe book data for this Player.
-	 * @param loadCommon
+	 * Retrieves the {@code PremiumItemList} of this player.
+	 * @return the {@code PremiumItemList} of this player.
 	 */
-	private void restoreRecipeBook(boolean loadCommon)
+	public PremiumItemList getPremiumItemList()
 	{
-		final String sql = loadCommon ? "SELECT id, type, classIndex FROM character_recipebook WHERE charId=?" : "SELECT id FROM character_recipebook WHERE charId=? AND classIndex=? AND type = 1";
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(sql))
-		{
-			statement.setInt(1, getObjectId());
-			if (!loadCommon)
-			{
-				statement.setInt(2, _classIndex);
-			}
-			
-			try (ResultSet rset = statement.executeQuery())
-			{
-				_dwarvenRecipeBook.clear();
-				
-				RecipeHolder recipe;
-				final RecipeData rd = RecipeData.getInstance();
-				while (rset.next())
-				{
-					recipe = rd.getRecipe(rset.getInt("id"));
-					if (loadCommon)
-					{
-						if (rset.getInt(2) == 1)
-						{
-							if (rset.getInt(3) == _classIndex)
-							{
-								registerDwarvenRecipeList(recipe, false);
-							}
-						}
-						else
-						{
-							registerCommonRecipeList(recipe, false);
-						}
-					}
-					else
-					{
-						registerDwarvenRecipeList(recipe, false);
-					}
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not restore recipe book data:" + e.getMessage(), e);
-		}
-	}
-	
-	public Map<Integer, PremiumItem> getPremiumItemList()
-	{
-		return _premiumItems;
-	}
-	
-	private void loadPremiumItemList()
-	{
-		final String sql = "SELECT itemNum, itemId, itemCount, itemSender FROM character_premium_items WHERE charId=?";
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(sql))
-		{
-			statement.setInt(1, getObjectId());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				while (rset.next())
-				{
-					final int itemNum = rset.getInt("itemNum");
-					final int itemId = rset.getInt("itemId");
-					final long itemCount = rset.getLong("itemCount");
-					final String itemSender = rset.getString("itemSender");
-					_premiumItems.put(itemNum, new PremiumItem(itemId, itemCount, itemSender));
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not restore premium items: " + e.getMessage(), e);
-		}
-	}
-	
-	public void updatePremiumItem(int itemNum, long newcount)
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement("UPDATE character_premium_items SET itemCount=? WHERE charId=? AND itemNum=? "))
-		{
-			statement.setLong(1, newcount);
-			statement.setInt(2, getObjectId());
-			statement.setInt(3, itemNum);
-			statement.execute();
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not update premium items: " + e.getMessage(), e);
-		}
-	}
-	
-	public void deletePremiumItem(int itemNum)
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement("DELETE FROM character_premium_items WHERE charId=? AND itemNum=? "))
-		{
-			statement.setInt(1, getObjectId());
-			statement.setInt(2, itemNum);
-			statement.execute();
-		}
-		catch (Exception e)
-		{
-			LOGGER.severe("Could not delete premium item: " + e);
-		}
+		return _premiumItemList;
 	}
 	
 	/**
-	 * Update Player stats in the characters table of the database.
-	 * @param storeActiveEffects
+	 * Saves the current character data to the database.<br>
+	 * This method handles base stats, sub-stats, and items.<br>
+	 * It also updates inventory, warehouse, and freight information.
+	 * @param storeActiveEffects Determines whether active effects should be saved when {@code true}.
 	 */
 	public synchronized void store(boolean storeActiveEffects)
 	{
@@ -8287,18 +9163,18 @@ public class Player extends Playable
 		storeItemReuseDelay();
 		if (PlayerConfig.STORE_RECIPE_SHOPLIST)
 		{
-			storeRecipeShopList();
+			_recipeBook.storeShop();
 		}
 		
 		_rankingHistory.store();
 		
 		// Store collections.
-		storeCollections();
-		storeCollectionFavorites();
+		_collections.store();
+		_collections.storeFavorites();
 		
 		_challengePoints.storeChallengePoints();
 		
-		storeCrossEvent();
+		_crossEventProgress.store();
 		
 		final PlayerVariables vars = getScript(PlayerVariables.class);
 		if (vars != null)
@@ -8322,12 +9198,22 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Saves the current state of the actor to the database.<br>
+	 * This method calls {@code store(true)} to ensure all data is persisted.
+	 */
 	@Override
 	public void storeMe()
 	{
 		store(true);
 	}
 	
+	/**
+	 * Saves the character's base statistics and appearance to the database.<br>
+	 * This method updates various fields including experience, level, and health.<br>
+	 * It also records location data and clan information.<br>
+	 * Any errors during the database update are logged as a warning.
+	 */
 	private void storeCharBase()
 	{
 		// Get the exp, level, and sp of base class to store in base table.
@@ -8376,7 +9262,7 @@ public class Player extends Playable
 				totalOnlineTime += (System.currentTimeMillis() - _onlineBeginTime) / 1000;
 			}
 			
-			statement.setLong(34, _offlineShopStart > 0 ? _onlineTime : totalOnlineTime);
+			statement.setLong(34, _offlineMode.getShopStartTime() > 0 ? _onlineTime : totalOnlineTime);
 			statement.setInt(35, _nobleLevel);
 			statement.setInt(36, _powerGrade);
 			statement.setInt(37, _pledgeType);
@@ -8413,6 +9299,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Saves the current sub-class data to the database.<br>
+	 * This method updates experience, skill points, level, and other stats.<br>
+	 * It uses a batch update to process all active sub-classes for the character.
+	 */
 	private void storeCharSub()
 	{
 		if (getTotalSubClasses() <= 0)
@@ -8444,6 +9335,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Saves the current character effects and skill reuse data to the database.<br>
+	 * This method handles both active buffs and pending skill reuses.<br>
+	 * It prevents duplicate entries by clearing existing records before saving.
+	 * @param storeEffects Determines whether active buff effects should be saved.
+	 */
 	@Override
 	public void storeEffect(boolean storeEffects)
 	{
@@ -8455,9 +9352,10 @@ public class Player extends Playable
 		try (Connection con = DatabaseFactory.getConnection())
 		{
 			// Delete all current stored effects for char to avoid dupe.
+			final int objectId = getObjectId();
 			try (PreparedStatement delete = con.prepareStatement(DELETE_SKILL_SAVE))
 			{
-				delete.setInt(1, getObjectId());
+				delete.setInt(1, objectId);
 				delete.setInt(2, _classIndex);
 				delete.execute();
 			}
@@ -8510,22 +9408,25 @@ public class Player extends Playable
 							continue;
 						}
 						
-						if (storedSkills.contains(skill.getReuseHashCode()))
+						final long reuseHashCode = skill.getReuseHashCode();
+						if (storedSkills.contains(reuseHashCode))
 						{
 							continue;
 						}
 						
-						storedSkills.add(skill.getReuseHashCode());
+						storedSkills.add(reuseHashCode);
 						
-						statement.setInt(1, getObjectId());
+						statement.setInt(1, objectId);
 						statement.setInt(2, skill.getId());
 						statement.setInt(3, skill.getLevel());
 						statement.setInt(4, skill.getSubLevel());
 						statement.setInt(5, info.getTime());
 						
-						final TimeStamp t = getSkillReuseTimeStamp(skill.getReuseHashCode());
-						statement.setLong(6, (t != null) && (currentTime < t.getStamp()) ? t.getReuse() : 0);
-						statement.setDouble(7, (t != null) && (currentTime < t.getStamp()) ? t.getStamp() : 0);
+						final TimeStamp t = getSkillReuseTimeStamp(reuseHashCode);
+						final long tStamp = (t != null) ? t.getStamp() : 0;
+						final boolean tValid = (t != null) && (currentTime < tStamp);
+						statement.setLong(6, (t != null) && tValid ? t.getReuse() : 0);
+						statement.setDouble(7, tValid ? tStamp : 0);
 						statement.setInt(8, 0); // Store type 0, active buffs/debuffs.
 						statement.setInt(9, _classIndex);
 						statement.setInt(10, ++buffIndex);
@@ -8543,17 +9444,23 @@ public class Player extends Playable
 					}
 					
 					final TimeStamp t = ts.getValue();
-					if ((t != null) && (currentTime < t.getStamp()))
+					if (t == null)
+					{
+						continue;
+					}
+					
+					final long tStamp = t.getStamp();
+					if (currentTime < tStamp)
 					{
 						storedSkills.add(hash);
 						
-						statement.setInt(1, getObjectId());
+						statement.setInt(1, objectId);
 						statement.setInt(2, t.getSkillId());
 						statement.setInt(3, t.getSkillLevel());
 						statement.setInt(4, t.getSkillSubLevel());
 						statement.setInt(5, -1);
 						statement.setLong(6, t.getReuse());
-						statement.setDouble(7, t.getStamp());
+						statement.setDouble(7, tStamp);
 						statement.setInt(8, 1); // Restore type 1, skill reuse.
 						statement.setInt(9, _classIndex);
 						statement.setInt(10, ++buffIndex);
@@ -8570,25 +9477,37 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Saves the current item reuse delay data to the database.<br>
+	 * This method clears existing records for the character and adds valid timestamps.<br>
+	 * It ensures that only items with a future timestamp are persisted.
+	 */
 	private void storeItemReuseDelay()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps1 = con.prepareStatement(DELETE_ITEM_REUSE_SAVE);
 			PreparedStatement ps2 = con.prepareStatement(ADD_ITEM_REUSE_SAVE))
 		{
-			ps1.setInt(1, getObjectId());
+			final int objectId = getObjectId();
+			ps1.setInt(1, objectId);
 			ps1.execute();
 			
 			final long currentTime = System.currentTimeMillis();
 			for (TimeStamp ts : getItemReuseTimeStamps().values())
 			{
-				if ((ts != null) && (currentTime < ts.getStamp()))
+				if (ts == null)
 				{
-					ps2.setInt(1, getObjectId());
+					continue;
+				}
+				
+				final long tsStamp = ts.getStamp();
+				if (currentTime < tsStamp)
+				{
+					ps2.setInt(1, objectId);
 					ps2.setInt(2, ts.getItemId());
 					ps2.setInt(3, ts.getItemObjectId());
 					ps2.setLong(4, ts.getReuse());
-					ps2.setDouble(5, ts.getStamp());
+					ps2.setDouble(5, tsStamp);
 					ps2.addBatch();
 				}
 			}
@@ -8602,13 +9521,19 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return True if the Player is online.
+	 * Checks if the player is currently online.
+	 * @return {@code true} if the player is online, {@code false} otherwise.
 	 */
 	public boolean isOnline()
 	{
 		return _isOnline;
 	}
 	
+	/**
+	 * Checks the current online status of the player.<br>
+	 * Returns a value based on whether the client is connected or detached.
+	 * @return {@code 1} if the player is online and connected, {@code 2} if the player is online but detached, and {@code 0} otherwise.
+	 */
 	public int isOnlineInt()
 	{
 		if (_isOnline && (_client != null))
@@ -8619,78 +9544,41 @@ public class Player extends Playable
 		return 0;
 	}
 	
-	public void startOfflinePlay()
+	/**
+	 * Retrieves the {@code OfflineMode} of this player.
+	 * @return the {@code OfflineMode} of this player.
+	 */
+	public OfflineMode getOfflineMode()
 	{
-		if (hasPremiumStatus() && (DualboxCheckConfig.DUALBOX_CHECK_MAX_OFFLINEPLAY_PREMIUM_PER_IP > 0) && !AntiFeedManager.getInstance().tryAddPlayer(AntiFeedManager.OFFLINE_PLAY, this, DualboxCheckConfig.DUALBOX_CHECK_MAX_OFFLINEPLAY_PREMIUM_PER_IP))
-		{
-			String limit = String.valueOf(AntiFeedManager.getInstance().getLimit(this, DualboxCheckConfig.DUALBOX_CHECK_MAX_OFFLINEPLAY_PER_IP));
-			sendMessage("Only " + limit + " offline players allowed per IP.");
-			return;
-		}
-		else if ((DualboxCheckConfig.DUALBOX_CHECK_MAX_OFFLINEPLAY_PER_IP > 0) && !AntiFeedManager.getInstance().tryAddPlayer(AntiFeedManager.OFFLINE_PLAY, this, DualboxCheckConfig.DUALBOX_CHECK_MAX_OFFLINEPLAY_PER_IP))
-		{
-			String limit = String.valueOf(AntiFeedManager.getInstance().getLimit(this, DualboxCheckConfig.DUALBOX_CHECK_MAX_OFFLINEPLAY_PER_IP));
-			sendMessage("Only " + limit + " offline players allowed per IP.");
-			return;
-		}
-		
-		AntiFeedManager.getInstance().removePlayer(AntiFeedManager.GAME_ID, this);
-		
-		sendPacket(LeaveWorld.STATIC_PACKET);
-		
-		if (OfflinePlayConfig.OFFLINE_PLAY_SET_NAME_COLOR)
-		{
-			getAppearance().setNameColor(OfflinePlayConfig.OFFLINE_PLAY_NAME_COLOR);
-		}
-		
-		if (!OfflinePlayConfig.OFFLINE_PLAY_ABNORMAL_EFFECTS.isEmpty())
-		{
-			getEffectList().startAbnormalVisualEffect(OfflinePlayConfig.OFFLINE_PLAY_ABNORMAL_EFFECTS.get(Rnd.get(OfflinePlayConfig.OFFLINE_PLAY_ABNORMAL_EFFECTS.size())));
-		}
-		
-		broadcastUserInfo();
-		
-		_offlinePlay = true;
-		_client.setDetached(true);
-		
-		if (OfflinePlayConfig.RESTORE_AUTO_PLAY_OFFLINERS)
-		{
-			OfflinePlayTable.getInstance().storeOfflinePlay(this);
-		}
+		return _offlineMode;
 	}
 	
-	public boolean isOfflinePlay()
-	{
-		return _offlinePlay;
-	}
-	
-	public void setOfflinePlay(boolean value)
-	{
-		_offlinePlay = value;
-	}
-	
+	/**
+	 * Sets the internal flag to indicate that the player has entered the world.<br>
+	 * This updates the {@code _enteredWorld} boolean value to {@code true}.
+	 */
 	public void setEnteredWorld()
 	{
 		_enteredWorld = true;
 	}
 	
+	/**
+	 * Checks if the player has successfully entered the game world.<br>
+	 * Returns {@code true} if the player is currently in the world.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating the entry status.
+	 */
 	public boolean hasEnteredWorld()
 	{
 		return _enteredWorld;
 	}
 	
 	/**
-	 * Verifies if the player is in offline mode.<br>
-	 * The offline mode may happen for different reasons:<br>
-	 * Abnormally: Player gets abruptly disconnected from server.<br>
-	 * Normally: The player gets into offline shop mode, only available by enabling the offline shop mod.
-	 * @return {@code true} if the player is in offline mode, {@code false} otherwise
+	 * Adds a new {@code Skill} to the actor.<br>
+	 * This method also registers the skill as a custom skill.
+	 * @param newSkill The {@code Skill} object to be added.
+	 * @return The successfully added {@code Skill} object.
 	 */
-	public boolean isInOfflineMode()
-	{
-		return (_client == null) || _client.isDetached();
-	}
-	
 	@Override
 	public Skill addSkill(Skill newSkill)
 	{
@@ -8699,13 +9587,12 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add a skill to the Player _skills and its Func objects to the calculator set of the Player and save update in the character_skills table of the database. <b><u>Concept</u>:</b> All skills own by a Player are identified in <b>_skills</b> <b><u> Actions</u>:</b>
-	 * <li>Replace oldSkill by newSkill or Add the newSkill</li>
-	 * <li>If an old skill has been replaced, remove all its Func objects of Creature calculator set</li>
-	 * <li>Add Func objects of newSkill to the calculator set of the Creature</li><br>
-	 * @param newSkill The Skill to add to the Creature
-	 * @param store
-	 * @return The Skill replaced or null if just added a new Skill
+	 * Adds a new {@code Skill} to the player.<br>
+	 * This method updates the internal skill list and calculation sets.<br>
+	 * If {@code store} is {@code true}, it also saves the change to the database.
+	 * @param newSkill The {@code Skill} object to be added.
+	 * @param store Whether to persist the new skill in the database.
+	 * @return The {@code Skill} that was previously held at this position, or {@code null}.
 	 */
 	public Skill addSkill(Skill newSkill, boolean store)
 	{
@@ -8716,10 +9603,11 @@ public class Player extends Playable
 		if (store)
 		{
 			storeSkill(newSkill, oldSkill, -1);
-			if (ArrayUtil.contains(DUAL_CLASS_SKILLS, newSkill.getId()))
+			final Integer newSkillId = newSkill.getId();
+			if (ArrayUtil.contains(DUAL_CLASS_SKILLS, newSkillId))
 			{
 				final Map<Integer, Integer> knownSkills = getVariables().getIntegerMap(KNOWN_DUAL_SKILLS_VAR);
-				knownSkills.put(newSkill.getId(), newSkill.getLevel());
+				knownSkills.put(newSkillId, newSkill.getLevel());
 				getVariables().setIntegerMap(KNOWN_DUAL_SKILLS_VAR, knownSkills);
 			}
 		}
@@ -8727,6 +9615,13 @@ public class Player extends Playable
 		return oldSkill;
 	}
 	
+	/**
+	 * Removes a specific skill from the actor.<br>
+	 * This method handles custom skills and determines whether to save the change.
+	 * @param skill The {@code Skill} object to be removed.
+	 * @param store A boolean indicating if the removal should be saved to the database.
+	 * @return The {@code Skill} object that was removed.
+	 */
 	@Override
 	public Skill removeSkill(Skill skill, boolean store)
 	{
@@ -8734,6 +9629,14 @@ public class Player extends Playable
 		return store ? removeSkill(skill) : super.removeSkill(skill, true);
 	}
 	
+	/**
+	 * Removes a specific skill from the actor.<br>
+	 * This method handles custom skills and determines whether to save the change or cancel effects.
+	 * @param skill The {@code Skill} object to be removed.
+	 * @param store If {@code true}, it uses the internal removal logic; otherwise, it calls the superclass method.
+	 * @param cancelEffect Determines if the effect of the skill should be cancelled upon removal.
+	 * @return The resulting {@code Skill} object after the removal process.
+	 */
 	public Skill removeSkill(Skill skill, boolean store, boolean cancelEffect)
 	{
 		removeCustomSkill(skill);
@@ -8741,12 +9644,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Remove a skill from the Creature and its Func objects from calculator set of the Creature and save update in the character_skills table of the database. <b><u>Concept</u>:</b> All skills own by a Creature are identified in <b>_skills</b> <b><u> Actions</u>:</b>
-	 * <li>Remove the skill from the Creature _skills</li>
-	 * <li>Remove all its Func objects from the Creature calculator set</li> <b><u> Overridden in</u>:</b>
-	 * <li>Player : Save update in the character_skills table of the database</li><br>
-	 * @param skill The Skill to remove from the Creature
-	 * @return The Skill removed
+	 * Removes a specific skill from the character.<br>
+	 * This method updates the database and removes associated shortcuts.
+	 * @param skill The {@code Skill} object to be removed.
+	 * @return The {@code Skill} that was removed, or {@code null} if no skill was found.
 	 */
 	public Skill removeSkill(Skill skill)
 	{
@@ -8780,7 +9681,8 @@ public class Player extends Playable
 		{
 			for (Shortcut sc : _shortcuts.getAllShortcuts())
 			{
-				if ((sc != null) && (sc.getId() == skill.getId()) && (sc.getType() == ShortcutType.SKILL) && !((skill.getId() >= 3080) && (skill.getId() <= 3259)))
+				final int skillId = skill.getId();
+				if ((sc != null) && (sc.getId() == skillId) && (sc.getType() == ShortcutType.SKILL) && !((skillId >= 3080) && (skillId <= 3259)))
 				{
 					deleteShortcut(sc.getSlot(), sc.getPage());
 				}
@@ -8791,11 +9693,13 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add or update a Player skill in the character_skills table of the database.<br>
-	 * If newClassIndex > -1, the skill will be stored with that class index, not the current one.
-	 * @param newSkill
-	 * @param oldSkill
-	 * @param newClassIndex
+	 * Updates the character's skill data in the database.<br>
+	 * It handles both updating an existing skill and adding a new one.<br>
+	 * If {@code oldSkill} is provided, it updates the level of that specific skill.<br>
+	 * If {@code oldSkill} is {@code null}, it adds the {@code newSkill} to the character.
+	 * @param newSkill The {@code Skill} object containing the new level and sub-level data.
+	 * @param oldSkill The existing {@code Skill} object to be updated, or {@code null} if adding a new skill.
+	 * @param newClassIndex The index of the class for which the skill is being stored.
 	 */
 	private void storeSkill(Skill newSkill, Skill oldSkill, int newClassIndex)
 	{
@@ -8838,9 +9742,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Adds or updates player's skills in the database.
-	 * @param newSkills the list of skills to store
-	 * @param newClassIndex if newClassIndex > -1, the skills will be stored for that class index, not the current one
+	 * Saves a list of new {@code Skill} objects to the database.<br>
+	 * This method uses a batch process to update the character's skills.<br>
+	 * It identifies the correct class index using the provided value or the default.
+	 * @param newSkills The list of {@code Skill} objects to be saved.
+	 * @param newClassIndex The index of the class for these skills, or -1 to use the current one.
 	 */
 	private void storeSkills(List<Skill> newSkills, int newClassIndex)
 	{
@@ -8872,7 +9778,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Retrieve from the database all skills of this Player and add them to _skills.
+	 * Loads the player's skills from the database.<br>
+	 * It populates the {@code Skill} objects for the character.<br>
+	 * This method also validates skills against the skill tree and restores dual class skills.
 	 */
 	private void restoreSkills()
 	{
@@ -8880,8 +9788,10 @@ public class Player extends Playable
 			PreparedStatement statement = con.prepareStatement(RESTORE_SKILLS_FOR_CHAR))
 		{
 			// Retrieve all skills of this Player from the database.
-			statement.setInt(1, getObjectId());
+			final int objectId = getObjectId();
+			statement.setInt(1, objectId);
 			statement.setInt(2, _classIndex);
+			final List<Skill> outdatedSkills = new ArrayList<>();
 			try (ResultSet rset = statement.executeQuery())
 			{
 				while (rset.next())
@@ -8891,11 +9801,31 @@ public class Player extends Playable
 					final int subLevel = rset.getInt("skill_sub_level");
 					
 					// Create a Skill object for each record.
-					final Skill skill = SkillData.getInstance().getSkill(id, level, subLevel);
+					Skill skill = SkillData.getInstance().getSkillQuietly(id, level, subLevel);
 					if (skill == null)
 					{
-						LOGGER.warning("Skipped null skill Id: " + id + " Level: " + level + " while restoring player skills for playerObjId: " + getObjectId());
+						// The stored level is no longer defined, fall back to the max level.
+						final int maxLevel = SkillData.getInstance().getMaxLevel(id);
+						final int lookupLevel = ((maxLevel > 0) && (level > maxLevel)) ? maxLevel : level;
+						skill = SkillData.getInstance().getSkillQuietly(id, lookupLevel, subLevel);
+						
+						// The stored sublevel is no longer defined, fall back to the base sublevel.
+						if ((skill == null) && (subLevel != 0))
+						{
+							skill = SkillData.getInstance().getSkillQuietly(id, lookupLevel, 0);
+						}
+					}
+					
+					if (skill == null)
+					{
+						LOGGER.warning("Skipped null skill Id: " + id + " Level: " + level + " while restoring player skills for playerObjId: " + objectId);
 						continue;
+					}
+					
+					// The stored level or sublevel is no longer defined, repair the record to avoid the same lookup failing on every restore.
+					if ((skill.getLevel() != level) || (skill.getSubLevel() != subLevel))
+					{
+						outdatedSkills.add(skill);
 					}
 					
 					// Add the Skill object to the Creature _skills and its Func objects to the calculator set of the Creature.
@@ -8909,6 +9839,25 @@ public class Player extends Playable
 							removeSkill(skill);
 						}
 					}
+				}
+			}
+			
+			// Store the repaired records, so the missing levels are not looked up again.
+			if (!outdatedSkills.isEmpty())
+			{
+				try (PreparedStatement ps = con.prepareStatement(UPDATE_CHARACTER_SKILL_LEVEL))
+				{
+					for (Skill skill : outdatedSkills)
+					{
+						ps.setInt(1, skill.getLevel());
+						ps.setInt(2, skill.getSubLevel());
+						ps.setInt(3, skill.getId());
+						ps.setInt(4, objectId);
+						ps.setInt(5, _classIndex);
+						ps.addBatch();
+					}
+					
+					ps.executeBatch();
 				}
 			}
 		}
@@ -8946,7 +9895,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Learn known dualclass skills.
+	 * Restores the dual skills for the character.<br>
+	 * This method checks if dual classing is active and adds known skills to the player.<br>
+	 * It retrieves skills from the {@code KNOWN_DUAL_SKILLS_VAR} map.
 	 */
 	public void restoreDualSkills()
 	{
@@ -8969,7 +9920,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Retrieve from the database all skill effects of this Player and add them to the player.
+	 * Restores active skill effects for the character from the database.<br>
+	 * This method handles skills that were still in effect or under reuse delay upon logout.<br>
+	 * It applies the remaining time and updates the timestamps for each valid skill.
 	 */
 	@Override
 	public void restoreEffects()
@@ -8977,7 +9930,8 @@ public class Player extends Playable
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement(RESTORE_SKILL_SAVE))
 		{
-			statement.setInt(1, getObjectId());
+			final int objectId = getObjectId();
+			statement.setInt(1, objectId);
 			statement.setInt(2, _classIndex);
 			try (ResultSet rset = statement.executeQuery())
 			{
@@ -9016,7 +9970,7 @@ public class Player extends Playable
 			// Remove previously restored skills.
 			try (PreparedStatement delete = con.prepareStatement(DELETE_SKILL_SAVE))
 			{
-				delete.setInt(1, getObjectId());
+				delete.setInt(1, objectId);
 				delete.setInt(2, _classIndex);
 				delete.executeUpdate();
 			}
@@ -9028,7 +9982,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Retrieve from the database all Item Reuse Time of this Player and add them to the player.
+	 * Restores the item reuse delay data from the database.<br>
+	 * This method updates items in the inventory or warehouse with their saved cooldowns.<br>
+	 * It also clears the temporary save records for this object after processing.
 	 */
 	private void restoreItemReuse()
 	{
@@ -9036,7 +9992,8 @@ public class Player extends Playable
 			PreparedStatement statement = con.prepareStatement(RESTORE_ITEM_REUSE_SAVE);
 			PreparedStatement delete = con.prepareStatement(DELETE_ITEM_REUSE_SAVE))
 		{
-			statement.setInt(1, getObjectId());
+			final int objectId = getObjectId();
+			statement.setInt(1, objectId);
 			try (ResultSet rset = statement.executeQuery())
 			{
 				int itemId;
@@ -9080,7 +10037,7 @@ public class Player extends Playable
 			}
 			
 			// Delete item reuse.
-			delete.setInt(1, getObjectId());
+			delete.setInt(1, objectId);
 			delete.executeUpdate();
 		}
 		catch (Exception e)
@@ -9090,372 +10047,18 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Retrieve from the database all Henna of this Player, add them to _henna and calculate stats of the Player.
+	 * Retrieves the hennas of this player.
+	 * @return the {@code HennaList} of this player.
 	 */
-	private void restoreHenna()
+	public HennaList getHennaList()
 	{
-		for (int i = 1; i < 5; i++)
-		{
-			_henna[i - 1] = null;
-		}
-		
-		// Cancel and remove existing running tasks.
-		for (Entry<Integer, ScheduledFuture<?>> entry : _hennaRemoveSchedules.entrySet())
-		{
-			final ScheduledFuture<?> task = entry.getValue();
-			if ((task != null) && !task.isCancelled() && !task.isDone())
-			{
-				task.cancel(true);
-			}
-			
-			_hennaRemoveSchedules.remove(entry.getKey());
-		}
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(RESTORE_CHAR_HENNAS))
-		{
-			statement.setInt(1, getObjectId());
-			statement.setInt(2, _classIndex);
-			try (ResultSet rset = statement.executeQuery())
-			{
-				int slot;
-				int symbolId;
-				final long currentTime = System.currentTimeMillis();
-				while (rset.next())
-				{
-					slot = rset.getInt("slot");
-					if ((slot < 1) || (slot > 4))
-					{
-						continue;
-					}
-					
-					symbolId = rset.getInt("symbol_id");
-					if (symbolId == 0)
-					{
-						continue;
-					}
-					
-					final Henna henna = HennaData.getInstance().getHenna(symbolId);
-					
-					// Task for henna duration.
-					if (henna.getDuration() > 0)
-					{
-						final long remainingTime = getVariables().getLong("HennaDuration" + slot, currentTime) - currentTime;
-						if (remainingTime < 0)
-						{
-							removeHenna(slot);
-							continue;
-						}
-						
-						// Add the new task.
-						_hennaRemoveSchedules.put(slot, ThreadPool.schedule(new HennaDurationTask(this, slot), currentTime + remainingTime));
-					}
-					
-					_henna[slot - 1] = henna;
-					
-					// Reward henna skills.
-					for (Skill skill : henna.getSkills())
-					{
-						addSkill(skill, false);
-					}
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Failed restoing character " + this + " hennas.", e);
-		}
-		
-		// Calculate henna modifiers of this player.
-		recalcHennaStats(false);
+		return _hennas;
 	}
 	
 	/**
-	 * @return the number of Henna empty slot of the Player.
-	 */
-	public int getHennaEmptySlots()
-	{
-		int totalSlots = 0;
-		if (getPlayerClass().level() == 1)
-		{
-			totalSlots = 2;
-		}
-		else if (getPlayerClass().level() > 1)
-		{
-			totalSlots = 3;
-		}
-		
-		for (int i = 0; i < 3; i++)
-		{
-			if (_henna[i] != null)
-			{
-				totalSlots--;
-			}
-		}
-		
-		if (totalSlots <= 0)
-		{
-			return 0;
-		}
-		
-		return totalSlots;
-	}
-	
-	/**
-	 * Remove a Henna of the Player, save update in the character_hennas table of the database and send Server->Client HennaInfo/UserInfo packet to this Player.
-	 * @param slot
-	 * @return
-	 */
-	public boolean removeHenna(int slot)
-	{
-		if ((slot < 1) || (slot > 4))
-		{
-			return false;
-		}
-		
-		final Henna henna = _henna[slot - 1];
-		if (henna == null)
-		{
-			return false;
-		}
-		
-		_henna[slot - 1] = null;
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(DELETE_CHAR_HENNA))
-		{
-			statement.setInt(1, getObjectId());
-			statement.setInt(2, slot);
-			statement.setInt(3, _classIndex);
-			statement.execute();
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Failed removing character henna.", e);
-		}
-		
-		// Calculate Henna modifiers of this Player.
-		recalcHennaStats(true);
-		
-		// Send Server->Client HennaInfo packet to this Player.
-		sendPacket(new HennaInfo(this));
-		
-		// Send Server->Client UserInfo packet to this Player.
-		broadcastUserInfo(UserInfoType.BASE_STATS, UserInfoType.MAX_HPCPMP, UserInfoType.STATS, UserInfoType.SPEED);
-		
-		final long currentTime = System.currentTimeMillis();
-		final long timeLeft = getVariables().getLong("HennaDuration" + slot, currentTime) - currentTime;
-		if ((henna.getDuration() < 0) || (timeLeft > 0))
-		{
-			// Add the recovered dyes to the player's inventory and notify them.
-			if ((henna.getCancelFee() > 0) && (hasPremiumStatus() || (slot != 4)))
-			{
-				reduceAdena(ItemProcessType.FEE, henna.getCancelFee(), this, false);
-			}
-			
-			if (henna.getCancelCount() > 0)
-			{
-				_inventory.addItem(ItemProcessType.RESTORE, henna.getDyeItemId(), henna.getCancelCount(), this, null);
-				final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_OBTAINED_S1_X_S2);
-				sm.addItemName(henna.getDyeItemId());
-				sm.addLong(henna.getCancelCount());
-				sendPacket(sm);
-			}
-		}
-		
-		sendPacket(SystemMessageId.TATTOO_WAS_REMOVED);
-		
-		// Remove henna duration task.
-		if (henna.getDuration() > 0)
-		{
-			getVariables().remove("HennaDuration" + slot);
-			if (_hennaRemoveSchedules.get(slot) != null)
-			{
-				_hennaRemoveSchedules.get(slot).cancel(false);
-				_hennaRemoveSchedules.remove(slot);
-			}
-		}
-		
-		// Remove henna skills.
-		for (Skill skill : henna.getSkills())
-		{
-			removeSkill(skill, false);
-		}
-		
-		// Notify to scripts.
-		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_HENNA_REMOVE, this))
-		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerHennaRemove(this, henna), this);
-		}
-		
-		return true;
-	}
-	
-	/**
-	 * Add a Henna to the Player, save update in the character_hennas table of the database and send Server->Client HennaInfo/UserInfo packet to this Player.
-	 * @param henna the henna to add to the player.
-	 * @return {@code true} if the henna is added to the player, {@code false} otherwise.
-	 */
-	public boolean addHenna(Henna henna)
-	{
-		for (int i = 1; i < 5; i++)
-		{
-			// Check for retail premium dyes slot.
-			if (!PremiumSystemConfig.PREMIUM_HENNA_SLOT_ALL_DYES)
-			{
-				if (i == 4)
-				{
-					if ((_henna[3] != null) || !henna.isPremium())
-					{
-						return false;
-					}
-				}
-				else if (henna.isPremium())
-				{
-					continue;
-				}
-			}
-			
-			if (_henna[i - 1] == null)
-			{
-				_henna[i - 1] = henna;
-				
-				// Calculate Henna modifiers of this Player.
-				recalcHennaStats(true);
-				
-				try (Connection con = DatabaseFactory.getConnection();
-					PreparedStatement statement = con.prepareStatement(ADD_CHAR_HENNA))
-				{
-					statement.setInt(1, getObjectId());
-					statement.setInt(2, henna.getDyeId());
-					statement.setInt(3, i);
-					statement.setInt(4, _classIndex);
-					statement.execute();
-				}
-				catch (Exception e)
-				{
-					LOGGER.log(Level.SEVERE, "Failed saving character henna.", e);
-				}
-				
-				// Task for henna duration.
-				if (henna.getDuration() > 0)
-				{
-					final long currentTime = System.currentTimeMillis();
-					final long durationInMillis = henna.getDuration() * 60000;
-					getVariables().set("HennaDuration" + i, currentTime + durationInMillis);
-					_hennaRemoveSchedules.put(i, ThreadPool.schedule(new HennaDurationTask(this, i), currentTime + durationInMillis));
-				}
-				
-				// Reward henna skills.
-				for (Skill skill : henna.getSkills())
-				{
-					addSkill(skill, false);
-				}
-				
-				// Send Server->Client HennaInfo packet to this Player.
-				sendPacket(new HennaInfo(this));
-				
-				// Send Server->Client UserInfo packet to this Player.
-				broadcastUserInfo(UserInfoType.BASE_STATS, UserInfoType.MAX_HPCPMP, UserInfoType.STATS, UserInfoType.SPEED);
-				
-				// Notify to scripts.
-				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_HENNA_ADD, this))
-				{
-					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerHennaAdd(this, henna), this);
-				}
-				
-				return true;
-			}
-		}
-		
-		return false;
-	}
-	
-	/**
-	 * Calculate Henna modifiers of this Player.
-	 * @param recalculatePlayerStat Define if player stats must be recalculated.
-	 */
-	private void recalcHennaStats(boolean recalculatePlayerStat)
-	{
-		_hennaBaseStats.clear();
-		for (Henna henna : _henna)
-		{
-			if (henna == null)
-			{
-				continue;
-			}
-			
-			for (Entry<BaseStat, Integer> entry : henna.getBaseStats().entrySet())
-			{
-				_hennaBaseStats.merge(entry.getKey(), entry.getValue(), Integer::sum);
-			}
-		}
-		
-		if (recalculatePlayerStat)
-		{
-			getStat().recalculateStats(true);
-			getStatus().startHpMpRegeneration();
-		}
-	}
-	
-	/**
-	 * @param slot the character inventory henna slot.
-	 * @return the Henna of this Player corresponding to the selected slot.
-	 */
-	public Henna getHenna(int slot)
-	{
-		if ((slot < 1) || (slot > 4))
-		{
-			return null;
-		}
-		
-		return _henna[slot - 1];
-	}
-	
-	/**
-	 * @return {@code true} if player has at least 1 henna symbol, {@code false} otherwise.
-	 */
-	public boolean hasHennas()
-	{
-		for (Henna henna : _henna)
-		{
-			if (henna != null)
-			{
-				return true;
-			}
-		}
-		
-		return false;
-	}
-	
-	/**
-	 * @return the henna holder for this player.
-	 */
-	public Henna[] getHennaList()
-	{
-		return _henna;
-	}
-	
-	/**
-	 * @param stat
-	 * @return the henna bonus of specified base stat
-	 */
-	public int getHennaValue(BaseStat stat)
-	{
-		return _hennaBaseStats.getOrDefault(stat, 0);
-	}
-	
-	/**
-	 * @return map of all henna base stats bonus
-	 */
-	public Map<BaseStat, Integer> getHennaBaseStats()
-	{
-		return _hennaBaseStats;
-	}
-	
-	/**
-	 * Checks if the player has basic property resist towards mesmerizing debuffs.
-	 * @return {@code true} if the player has resist towards mesmerizing debuffs, {@code false} otherwise
+	 * Checks if the actor belongs to a specific category.<br>
+	 * This method determines if the entity is part of the {@code SIXTH_CLASS_GROUP}.
+	 * @return {@code true} if the actor is in the specified category, {@code false} otherwise.
 	 */
 	@Override
 	public boolean hasBasicPropertyResist()
@@ -9463,10 +10066,15 @@ public class Player extends Playable
 		return isInCategory(CategoryType.SIXTH_CLASS_GROUP);
 	}
 	
+	/**
+	 * Saves the current state of the player to the database.<br>
+	 * This method calls {@code storeMe()} and {@code getRecommendations().store()}.<br>
+	 * If {@code GeneralConfig.UPDATE_ITEMS_ON_CHAR_STORE} is true, it also updates the inventory, warehouse, and freight databases.
+	 */
 	public void autoSave()
 	{
 		storeMe();
-		storeRecommendations();
+		_recommendations.store();
 		
 		if (GeneralConfig.UPDATE_ITEMS_ON_CHAR_STORE)
 		{
@@ -9476,6 +10084,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Checks if the player is allowed to log out at this moment.<br>
+	 * This method verifies several conditions such as active item requests, class changes, and event registrations.<br>
+	 * It returns {@code false} if any restriction prevents the logout.
+	 * @return {@code true} if the player can log out, or {@code false} otherwise.
+	 */
 	public boolean canLogout()
 	{
 		if (hasItemRequest())
@@ -9503,16 +10117,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Return True if the Player is autoAttackable.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Check if the attacker isn't the Player Pet</li>
-	 * <li>Check if the attacker is Monster</li>
-	 * <li>If the attacker is a Player, check if it is not in the same party</li>
-	 * <li>Check if the Player has Karma</li>
-	 * <li>If the attacker is a Player, check if it is not in the same siege clan (Attacker, Defender)</li>
-	 * </ul>
+	 * Determines if the specified attacker is allowed to auto-attack this entity.<br>
+	 * This method checks various conditions including visibility, targetable status, and friendship.<br>
+	 * It also evaluates party membership, clan relations, siege rules, and zone restrictions.
+	 * @param attacker The {@code Creature} attempting to perform the attack.
+	 * @return {@code true} if the attack is permitted; {@code false} otherwise.
 	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
@@ -9529,7 +10138,8 @@ public class Player extends Playable
 		}
 		
 		// Check if the attacker isn't the Player Pet.
-		if ((attacker == this) || (attacker == _pet) || attacker.hasServitor(attacker.getObjectId()))
+		final int objectId = attacker.getObjectId();
+		if ((attacker == this) || (attacker == _pet) || attacker.hasServitor(objectId))
 		{
 			return false;
 		}
@@ -9547,7 +10157,8 @@ public class Player extends Playable
 		}
 		
 		// is AutoAttackable if both players are in the same duel and the duel is still going on
-		if (attacker.isPlayable() && (_duelState == Duel.DUELSTATE_DUELLING) && (getDuelId() == attacker.asPlayer().getDuelId()))
+		final boolean isPlayable = attacker.isPlayable();
+		if (isPlayable && (_duelState == Duel.DUELSTATE_DUELLING) && (getDuelId() == attacker.asPlayer().getDuelId()))
 		{
 			return true;
 		}
@@ -9571,7 +10182,7 @@ public class Player extends Playable
 		}
 		
 		// Check if the attacker is a Playable.
-		if (attacker.isPlayable())
+		if (isPlayable)
 		{
 			if (isInsideZone(ZoneId.PEACE) || isInsideZone(ZoneId.NO_PVP))
 			{
@@ -9634,7 +10245,7 @@ public class Player extends Playable
 			}
 			
 			// Check if the attacker is not in the same clan.
-			if ((clan != null) && clan.isMember(attacker.getObjectId()))
+			if ((clan != null) && clan.isMember(objectId))
 			{
 				return false;
 			}
@@ -9683,33 +10294,43 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Check if the active Skill can be casted.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Check if the skill isn't toggle and is offensive</li>
-	 * <li>Check if the target is in the skill cast range</li>
-	 * <li>Check if the skill is Spoil type and if the target isn't already spoiled</li>
-	 * <li>Check if the caster owns enought consummed Item, enough HP and MP to cast the skill</li>
-	 * <li>Check if the caster isn't sitting</li>
-	 * <li>Check if all skills are enabled and this skill is enabled</li>
-	 * <li>Check if the caster own the weapon needed</li>
-	 * <li>Check if the skill is active</li>
-	 * <li>Check if all casting conditions are completed</li>
-	 * <li>Notify the AI with CAST and target</li>
-	 * </ul>
-	 * @param skill The Skill to use
-	 * @param forceUse used to force ATTACK on players
-	 * @param dontMove used to prevent movement, if not in range
+	 * Validates if a skill can be used by the actor.<br>
+	 * This method checks various conditions such as player state, cooldowns, and requirements.<br>
+	 * It handles logic for toggle skills, stance-based magic, and target validation.<br>
+	 * If all conditions are met, it notifies the AI to begin casting.
+	 * @param skill The {@code Skill} object to be used.
+	 * @param item The {@code Item} being used with the skill, or {@code null}.
+	 * @param forceUse Whether to force the use of the skill.
+	 * @param dontMove Whether to prevent movement during the action.
+	 * @return {@code true} if the skill can be cast; {@code false} otherwise.
 	 */
 	@Override
 	public boolean useMagic(Skill skill, Item item, boolean forceUse, boolean dontMove)
 	{
+		if (skill == null)
+		{
+			return false;
+		}
+		
 		Skill usedSkill = skill;
+		final SkillReplacementList replacementList = getSkillReplacementListIfPresent();
+		if ((replacementList != null) && replacementList.hasReplacement(usedSkill.getId()))
+		{
+			usedSkill = replacementList.resolveSkill(usedSkill);
+		}
 		
 		// Passive skills cannot be used.
 		if (usedSkill.isPassive())
 		{
+			sendPacket(ActionFailed.STATIC_PACKET);
+			return false;
+		}
+		
+		// Formal Wear allows no skills and no skill casting items.
+		final Item formalWear = getInventory().getPaperdollItem(Inventory.PAPERDOLL_CHEST);
+		if ((formalWear != null) && (formalWear.getTemplate().getBodyPart() == BodyPart.ALLDRESS))
+		{
+			sendPacket(SystemMessageId.YOU_CANNOT_USE_SKILL_CASTING_ITEMS_WHILE_WEARING_FORMAL_WEAR);
 			sendPacket(ActionFailed.STATIC_PACKET);
 			return false;
 		}
@@ -9726,6 +10347,38 @@ public class Player extends Playable
 		{
 			sendPacket(ActionFailed.STATIC_PACKET);
 			return false;
+		}
+		
+		// Wyvern riders cannot use character skills, only the Wyvern Breath and Wyvern Aegis, items such as potions still work.
+		if ((item == null) && (_mountType == MountType.WYVERN))
+		{
+			final int skillId = usedSkill.getId();
+			if ((skillId != CommonSkill.WYVERN_BREATH.getId()) && (skillId != CommonSkill.WYVERN_AEGIS.getId()))
+			{
+				sendPacket(ActionFailed.STATIC_PACKET);
+				return false;
+			}
+		}
+		
+		// Riders use basic attacks but no physical skills, items such as potions still work.
+		if ((item == null) && usedSkill.isPhysical() && isMounted())
+		{
+			sendPacket(ActionFailed.STATIC_PACKET);
+			return false;
+		}
+		
+		// Nor offensive skills, except the ones of the mount.
+		if (isMounted() && usedSkill.hasNegativeEffect() && (!isGM() || GeneralConfig.GM_SKILL_RESTRICTION))
+		{
+			final int skillId = usedSkill.getId();
+			if (!MountEnabledSkillList.contains(skillId))
+			{
+				final SystemMessage sm = new SystemMessage(SystemMessageId.S1_CANNOT_BE_USED_THE_REQUIREMENTS_ARE_NOT_MET);
+				sm.addSkillName(skillId);
+				sendPacket(sm);
+				sendPacket(ActionFailed.STATIC_PACKET);
+				return false;
+			}
 		}
 		
 		// Support for wizard skills with stances (Fire, Water, Wind, Earth).
@@ -9805,7 +10458,7 @@ public class Player extends Playable
 			return false;
 		}
 		
-		if (_observerMode)
+		if (_observerMode.isActive())
 		{
 			sendPacket(SystemMessageId.YOU_CANNOT_USE_THIS_FUNCTION_IN_THE_SPECTATOR_MODE);
 			sendPacket(ActionFailed.STATIC_PACKET);
@@ -9815,9 +10468,10 @@ public class Player extends Playable
 		if (isSkillDisabled(usedSkill))
 		{
 			final SystemMessage sm;
-			if (hasSkillReuse(usedSkill.getReuseHashCode()))
+			final long usedSkillHashCode = usedSkill.getReuseHashCode();
+			if (hasSkillReuse(usedSkillHashCode))
 			{
-				final int remainingTime = (int) (getSkillRemainingReuseTime(usedSkill.getReuseHashCode()) / 1000);
+				final int remainingTime = (int) (TimeUtil.roundUpToSecond(getSkillRemainingReuseTime(usedSkillHashCode)) / 1000);
 				final int hours = remainingTime / 3600;
 				final int minutes = (remainingTime % 3600) / 60;
 				final int seconds = (remainingTime % 60);
@@ -9869,19 +10523,22 @@ public class Player extends Playable
 		// Check if the skill type is toggle and disable it, unless the toggle is necessary to be on.
 		if (usedSkill.isToggle())
 		{
-			if (isAffectedBySkill(usedSkill.getId()))
+			final int usedSkillId = usedSkill.getId();
+			if (isAffectedBySkill(usedSkillId))
 			{
 				if (!usedSkill.isNecessaryToggle())
 				{
-					stopSkillEffects(SkillFinishType.REMOVED, usedSkill.getId());
+					stopSkillEffects(SkillFinishType.REMOVED, usedSkillId);
 				}
 				
 				sendPacket(ActionFailed.STATIC_PACKET);
 				return false;
 			}
-			else if (usedSkill.getToggleGroupId() > 0)
+			
+			final int toggleGroupId = usedSkill.getToggleGroupId();
+			if (toggleGroupId > 0)
 			{
-				getEffectList().stopAllTogglesOfGroup(usedSkill.getToggleGroupId());
+				getEffectList().stopAllTogglesOfGroup(toggleGroupId);
 			}
 		}
 		
@@ -9893,7 +10550,6 @@ public class Player extends Playable
 			return false;
 		}
 		
-		// ************************************* Check Target *******************************************
 		// Create and set a WorldObject containing the target of the skill.
 		final WorldObject target = usedSkill.getTarget(this, forceUse, dontMove, true);
 		final Location worldPosition = _currentSkillWorldPosition;
@@ -9932,16 +10588,17 @@ public class Player extends Playable
 			sendPacket(ActionFailed.STATIC_PACKET);
 			
 			// Upon failed conditions, next action is called.
-			if ((usedSkill.getNextAction() != NextActionType.NONE) && (target != this) && target.isAutoAttackable(this))
+			final NextActionType nextAction = usedSkill.getNextAction();
+			if ((nextAction != NextActionType.NONE) && (target != this) && target.isAutoAttackable(this))
 			{
 				final Intention nextIntention = getAI().getNextIntention();
 				if ((nextIntention == null) || (nextIntention != Intention.MOVE_TO))
 				{
-					if (usedSkill.getNextAction() == NextActionType.ATTACK)
+					if (nextAction == NextActionType.ATTACK)
 					{
 						getAI().setIntentionAttack(target);
 					}
-					else if (usedSkill.getNextAction() == NextActionType.CAST)
+					else if (nextAction == NextActionType.CAST)
 					{
 						getAI().setIntentionCast(usedSkill, target, item, false, false);
 					}
@@ -9978,6 +10635,12 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Checks if a specific player is part of the current party.<br>
+	 * This method verifies membership within both standard and command channels.
+	 * @param looterId The unique identifier of the player to check.
+	 * @return {@code true} if the player is in the party, {@code false} otherwise.
+	 */
 	public boolean isInLooterParty(int looterId)
 	{
 		final Player looter = World.getPlayer(looterId);
@@ -9997,7 +10660,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return True if the Player is a Mage.
+	 * Checks if the player belongs to a mage class.<br>
+	 * This method calls {@code getPlayerClass()} and verifies its type.
+	 * @return {@code true} if the character is a mage, {@code false} otherwise.
 	 */
 	public boolean isMageClass()
 	{
@@ -10005,36 +10670,62 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return True if the Player is a Death Knight.
+	 * Checks if the character is a Death Knight.
+	 * @return {@code true} if the character is a Death Knight, {@code false} otherwise.
 	 */
 	public boolean isDeathKnight()
 	{
 		return _isDeathKnight;
 	}
 	
+	/**
+	 * Sets whether the player is a Death Knight.<br>
+	 * Use {@code true} to enable this status.<br>
+	 * Use {@code false} to disable this status.
+	 * @param value The boolean state to set for the Death Knight status.
+	 */
 	public void setDeathKnight(boolean value)
 	{
 		_isDeathKnight = value;
 	}
 	
 	/**
-	 * @return True if the Player is a ShineMaker.
+	 * Checks if the player is currently a shine maker.<br>
+	 * This method returns {@code true} if the condition is met.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if the player is a shine maker, {@code false} otherwise.
 	 */
 	public boolean isShineMaker()
 	{
 		return _isShineMaker;
 	}
 	
+	/**
+	 * Sets whether the player is currently a shine maker.<br>
+	 * This updates the {@code _isShineMaker} field.
+	 * @param value The boolean state to set for the shine maker status.
+	 */
 	public void setShineMaker(boolean value)
 	{
 		_isShineMaker = value;
 	}
 	
+	/**
+	 * Checks if the player is currently riding a mount.<br>
+	 * Returns {@code true} if the player has a mount equipped.<br>
+	 * Returns {@code false} if the player is not on a mount.
+	 * @return {@code true} if mounted, {@code false} otherwise.
+	 */
 	public boolean isMounted()
 	{
 		return _mountType != MountType.NONE;
 	}
 	
+	/**
+	 * Checks if the character is currently in a state where landing is prohibited.<br>
+	 * This happens in no landing zones or during active sieges for non-owners.
+	 * @return {@code true} if landing is restricted, {@code false} otherwise.
+	 */
 	public boolean checkLandingState()
 	{
 		// Check if char is in a no landing zone.
@@ -10055,6 +10746,13 @@ public class Player extends Playable
 	}
 	
 	// Returns false if the change of mount type fails.
+	/**
+	 * Sets the mount information for the player.<br>
+	 * This method updates the mount type, NPC ID, and level.<br>
+	 * It also adjusts flying status and skills based on the mount type.
+	 * @param npcId The unique identifier of the mount NPC.
+	 * @param npcLevel The level of the mount NPC.
+	 */
 	public void setMount(int npcId, int npcLevel)
 	{
 		final MountType type = MountType.findByNpcId(npcId);
@@ -10086,13 +10784,19 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the type of Pet mounted (0 : none, 1 : Strider, 2 : Wyvern, 3: Wolf).
+	 * Retrieves the current mount type of the player.
+	 * @return the {@code MountType} of the player.
 	 */
 	public MountType getMountType()
 	{
 		return _mountType;
 	}
 	
+	/**
+	 * Stops all active effects on the actor.<br>
+	 * This method calls the superclass implementation to clear effects.<br>
+	 * It then updates and broadcasts the current status of the actor.
+	 */
 	@Override
 	public void stopAllEffects()
 	{
@@ -10100,6 +10804,11 @@ public class Player extends Playable
 		updateAndBroadcastStatus();
 	}
 	
+	/**
+	 * Stops all active effects on the actor.<br>
+	 * Effects that are designed to last through death will remain active.<br>
+	 * This method is typically called when an actor dies or changes state.
+	 */
 	@Override
 	public void stopAllEffectsExceptThoseThatLastThroughDeath()
 	{
@@ -10107,40 +10816,19 @@ public class Player extends Playable
 		updateAndBroadcastStatus();
 	}
 	
-	public void stopCubics()
+	/**
+	 * Retrieves the {@code CubicList} of this player.
+	 * @return the {@code CubicList} of this player.
+	 */
+	public CubicList getCubicList()
 	{
-		if (!_cubics.isEmpty())
-		{
-			_cubics.values().forEach(Cubic::deactivate);
-			_cubics.clear();
-		}
-	}
-	
-	public void stopCubicsByOthers()
-	{
-		if (!_cubics.isEmpty())
-		{
-			boolean broadcast = false;
-			for (Cubic cubic : _cubics.values())
-			{
-				if (cubic.isGivenByOther())
-				{
-					cubic.deactivate();
-					_cubics.remove(cubic.getTemplate().getId());
-					broadcast = true;
-				}
-			}
-			
-			if (broadcast)
-			{
-				sendPacket(new ExUserInfoCubic(this));
-				broadcastUserInfo();
-			}
-		}
+		return _cubics;
 	}
 	
 	/**
-	 * Send a Server->Client packet ExUserInfoAbnormalVisualEffect to this Player and broadcast char info.<br>
+	 * Schedules a task to update abnormal visual effects.<br>
+	 * This method sends an {@code ExUserInfoAbnormalVisualEffect} packet to the client.<br>
+	 * It also broadcasts the character information and clears the internal task reference.
 	 */
 	@Override
 	public void updateAbnormalVisualEffects()
@@ -10157,8 +10845,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Disable the Inventory and create a new task to enable it after 1.5s.
-	 * @param value
+	 * Updates the inventory blocking status of the player.<br>
+	 * If {@code true}, it schedules a task to re-enable the inventory after a delay.
+	 * @param value The new blocking status to set.
 	 */
 	public void setInventoryBlockingStatus(boolean value)
 	{
@@ -10170,7 +10859,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return True if the Inventory is disabled.
+	 * Checks if the inventory system is currently disabled.
+	 * @return {@code true} if the inventory is disabled, {@code false} otherwise.
 	 */
 	public boolean isInventoryDisabled()
 	{
@@ -10178,36 +10868,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add a cubic to this player.
-	 * @param cubic
-	 * @return the old cubic for this cubic ID if any, otherwise {@code null}
-	 */
-	public Cubic addCubic(Cubic cubic)
-	{
-		return _cubics.put(cubic.getTemplate().getId(), cubic);
-	}
-	
-	/**
-	 * Get the player's cubics.
-	 * @return the cubics
-	 */
-	public Map<Integer, Cubic> getCubics()
-	{
-		return _cubics;
-	}
-	
-	/**
-	 * Get the player cubic by cubic ID, if any.
-	 * @param cubicId the cubic ID
-	 * @return the cubic with the given cubic ID, {@code null} otherwise
-	 */
-	public Cubic getCubicById(int cubicId)
-	{
-		return _cubics.get(cubicId);
-	}
-	
-	/**
-	 * @return the modifier corresponding to the Enchant Effect of the Active Weapon (Min : 127).
+	 * Retrieves the enchantment level of the currently active weapon.<br>
+	 * It returns {@code 0} if no weapon is equipped.<br>
+	 * The result is capped at a maximum value of {@code 127}.
+	 * @return The enchantment level as an {@code int}.
 	 */
 	public int getEnchantEffect()
 	{
@@ -10221,8 +10885,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the _lastFolkNpc of the Player corresponding to the last Folk wich one the player talked.
-	 * @param folkNpc
+	 * Sets the most recent {@code Npc} encountered as a folk NPC.<br>
+	 * This updates the internal reference for tracking interactions.
+	 * @param folkNpc The {@code Npc} object to store as the last folk NPC.
 	 */
 	public void setLastFolkNPC(Npc folkNpc)
 	{
@@ -10230,28 +10895,53 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the _lastFolkNpc of the Player corresponding to the last Folk wich one the player talked.
+	 * Retrieves the last {@code Npc} that was interacted with by this player.<br>
+	 * This is useful for tracking recent interactions.
+	 * @return the last {@code Npc} object or {@code null} if none exists.
 	 */
 	public Npc getLastFolkNPC()
 	{
 		return _lastFolkNpc;
 	}
 	
+	/**
+	 * Adds a specific item to the list of active soul shots.<br>
+	 * This method registers an {@code itemId} for use in soul shot mechanics.
+	 * @param itemId The unique identifier of the item to add.
+	 */
 	public void addAutoSoulShot(int itemId)
 	{
 		_activeSoulShots.add(itemId);
 	}
 	
+	/**
+	 * Removes a specific auto soul shot from the active list.<br>
+	 * This method checks if the item exists in the current collection.
+	 * @param itemId The unique identifier of the item to remove.
+	 * @return {@code true} if the item was successfully removed, {@code false} otherwise.
+	 */
 	public boolean removeAutoSoulShot(int itemId)
 	{
 		return _activeSoulShots.remove(itemId);
 	}
 	
+	/**
+	 * Retrieves the set of active soul shots.
+	 * @return a {@code Set<Integer>} containing the IDs of current soul shots.
+	 */
 	public Set<Integer> getAutoSoulShot()
 	{
 		return _activeSoulShots;
 	}
 	
+	/**
+	 * Refreshes the active soul shots for the character.<br>
+	 * This method checks the inventory for valid items based on the provided types.<br>
+	 * It triggers the appropriate action for each matching item found.
+	 * @param physical Set to {@code true} to process soul shots.
+	 * @param magic Set to {@code true} to process spirit shots.
+	 * @param fish Set to {@code true} to process fishing shots.
+	 */
 	@Override
 	public void rechargeShots(boolean physical, boolean magic, boolean fish)
 	{
@@ -10279,8 +10969,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Cancel autoshot for all shots matching crystaltype {@link ItemTemplate#getCrystalType()}.
-	 * @param crystalType int type to disable
+	 * Disables auto-shot for all active soul shots of a specific crystal level.<br>
+	 * This method iterates through {@code _activeSoulShots}.<br>
+	 * It checks if the item's crystal type matches the provided {@code crystalType}.<br>
+	 * If it matches, the {@code disableAutoShot} method is called for that item.
+	 * @param crystalType The level of the crystal type to filter by.
 	 */
 	public void disableAutoShotByCrystalType(int crystalType)
 	{
@@ -10294,9 +10987,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Cancel autoshot use for shot itemId
-	 * @param itemId int id to disable
-	 * @return true if canceled.
+	 * Disables the automatic use of a specific item.<br>
+	 * This method removes the item from the active soul shots list.<br>
+	 * It also sends a notification packet to the player.
+	 * @param itemId The unique identifier of the item to disable.
+	 * @return {@code true} if the auto-shot was successfully disabled, {@code false} otherwise.
 	 */
 	public boolean disableAutoShot(int itemId)
 	{
@@ -10315,7 +11010,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Cancel all autoshots for player
+	 * Disables all currently active automatic soul shots.<br>
+	 * This method sends a packet to the client for each active item.<br>
+	 * It also clears the internal list of active soul shots.
 	 */
 	public void disableAutoShotsAll()
 	{
@@ -10330,26 +11027,49 @@ public class Player extends Playable
 		_activeSoulShots.clear();
 	}
 	
+	/**
+	 * Retrieves the currently active ruby jewel.
+	 * @return the {@code BroochJewel} object representing the active ruby jewel.
+	 */
 	public BroochJewel getActiveRubyJewel()
 	{
 		return _activeRubyJewel;
 	}
 	
+	/**
+	 * Sets the active {@code BroochJewel} for the player.<br>
+	 * This method updates the internal reference to the current ruby jewel.
+	 * @param jewel The {@code BroochJewel} object to set as active.
+	 */
 	public void setActiveRubyJewel(BroochJewel jewel)
 	{
 		_activeRubyJewel = jewel;
 	}
 	
-	public BroochJewel getActiveShappireJewel()
+	/**
+	 * Retrieves the currently active sapphire jewel.
+	 * @return the {@code BroochJewel} object representing the active sapphire.
+	 */
+	public BroochJewel getActiveSapphireJewel()
 	{
-		return _activeShappireJewel;
+		return _activeSapphireJewel;
 	}
 	
-	public void setActiveShappireJewel(BroochJewel jewel)
+	/**
+	 * Sets the currently active {@code SapphireJewel}.<br>
+	 * This method updates the internal state of the player's active jewel.
+	 * @param jewel The {@code BroochJewel} to set as active.
+	 */
+	public void setActiveSapphireJewel(BroochJewel jewel)
 	{
-		_activeShappireJewel = jewel;
+		_activeSapphireJewel = jewel;
 	}
 	
+	/**
+	 * Updates the active Ruby and Sapphire jewels for the player.<br>
+	 * This method checks the inventory for equipped {@code BroochJewel} items.<br>
+	 * It sets the active jewel based on the highest priority found in the list.
+	 */
 	public void updateActiveBroochJewel()
 	{
 		final BroochJewel[] broochJewels = BroochJewel.values();
@@ -10367,45 +11087,74 @@ public class Player extends Playable
 		}
 		
 		// Update active Sapphire jewel.
-		setActiveShappireJewel(null);
+		setActiveSapphireJewel(null);
 		for (int i = broochJewels.length - 1; i >= 0; i--)
 		{
 			final BroochJewel jewel = broochJewels[i];
 			if (jewel.isSapphire() && _inventory.isItemEquipped(jewel.getItemId()))
 			{
-				setActiveShappireJewel(jewel);
+				setActiveSapphireJewel(jewel);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the current clan privileges for this character.
+	 * @return the {@code ClanPrivileges} object containing all permissions.
+	 */
 	public ClanPrivileges getClanPrivileges()
 	{
 		return _clanPrivileges;
 	}
 	
+	/**
+	 * Updates the privileges for a specific clan.<br>
+	 * This method clones the provided {@code ClanPrivileges} object to set the new values.
+	 * @param clanPrivileges The new {@code ClanPrivileges} to apply.
+	 */
 	public void setClanPrivileges(ClanPrivileges clanPrivileges)
 	{
 		_clanPrivileges = clanPrivileges.clone();
 	}
 	
+	/**
+	 * Checks if the actor has the required permissions.<br>
+	 * It compares the provided {@code ClanAccess} against the current privileges.
+	 * @param access The {@code ClanAccess} level to check.
+	 * @return {@code true} if the actor has sufficient access, {@code false} otherwise.
+	 */
 	public boolean hasAccess(ClanAccess access)
 	{
 		return _clanPrivileges.hasMinimumPrivileges(access);
 	}
 	
 	// baron etc
+	/**
+	 * Sets the pledge class ID for the player.<br>
+	 * This method also triggers a check for item restrictions based on the new class.
+	 * @param id The unique identifier of the pledge class to set.
+	 */
 	public void setPledgeClass(int id)
 	{
 		_pledgeClass = id;
 		checkItemRestriction();
 	}
 	
+	/**
+	 * Retrieves the current pledge class of the player.
+	 * @return the {@code int} value representing the pledge class.
+	 */
 	public int getPledgeClass()
 	{
 		return _pledgeClass;
 	}
 	
+	/**
+	 * Sets the pledge type for the player.<br>
+	 * This updates the internal {@code _pledgeType} field with the provided value.
+	 * @param typeId The unique identifier for the pledge type.
+	 */
 	public void setPledgeType(int typeId)
 	{
 		if (_clan != null)
@@ -10416,43 +11165,79 @@ public class Player extends Playable
 		_pledgeType = typeId;
 	}
 	
+	/**
+	 * Retrieves the current pledge type of the player.
+	 * @return The integer value representing the {@code pledgeType}.
+	 */
 	@Override
 	public int getPledgeType()
 	{
 		return _pledgeType;
 	}
 	
+	/**
+	 * Retrieves the current apprentice value.
+	 * @return the {@code int} value of the apprentice.
+	 */
 	public int getApprentice()
 	{
 		return _apprentice;
 	}
 	
+	/**
+	 * Sets the unique identifier for the apprentice.<br>
+	 * This updates the {@code _apprentice} field with the provided value.
+	 * @param apprenticeId The unique ID of the apprentice to set.
+	 */
 	public void setApprentice(int apprenticeId)
 	{
 		_apprentice = apprenticeId;
 	}
 	
+	/**
+	 * Retrieves the sponsor ID of the actor.
+	 * @return the {@code int} value representing the sponsor.
+	 */
 	public int getSponsor()
 	{
 		return _sponsor;
 	}
 	
+	/**
+	 * Sets the unique identifier for the player's sponsor.<br>
+	 * This updates the {@code _sponsor} field with the provided value.
+	 * @param sponsorId The unique ID of the sponsor to assign.
+	 */
 	public void setSponsor(int sponsorId)
 	{
 		_sponsor = sponsorId;
 	}
 	
+	/**
+	 * Retrieves the current bookmark slot index.
+	 * @return The integer value of the {@code _bookmarkslot}.
+	 */
 	public int getBookMarkSlot()
 	{
 		return _bookmarkslot;
 	}
 	
+	/**
+	 * Updates the current bookmark slot for the player.<br>
+	 * This method also sends a packet to synchronize the change with the client.
+	 * @param slot The new {@code int} value for the bookmark slot.
+	 */
 	public void setBookMarkSlot(int slot)
 	{
 		_bookmarkslot = slot;
 		sendPacket(new ExGetBookMarkInfoPacket(this));
 	}
 	
+	/**
+	 * Sends a local system message to the player.<br>
+	 * The {@code message} is localized before being sent.
+	 * @param message The raw text content of the message to display.
+	 */
 	@Override
 	public void sendMessage(String message)
 	{
@@ -10460,11 +11245,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Sends a system message to the player.
-	 * <p>
-	 * If the GM startup builder hide configuration is enabled, the message will be sent using a localized say packet. Otherwise, the message will be sent using the standard sendMessage method.
-	 * </p>
-	 * @param message the message to send to the player.
+	 * Sends a system message to the player.<br>
+	 * This method handles localization based on the current configuration.
+	 * @param message The text content to be displayed.
 	 */
 	public void sendSysMessage(String message)
 	{
@@ -10479,12 +11262,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Toggles the hiding state for GM characters.
-	 * <p>
-	 * Only applicable for GM characters. This method sets the player's invisibility, invulnerability and silence mode based on the provided hiding state. It also updates the player's abnormal visual effects and broadcasts user info.
-	 * </p>
-	 * @param hide {@code true} to enable hiding (invisibility, silence, invulnerability), {@code false} to disable hiding.
-	 * @return {@code true} if the hiding state was changed, {@code false} if the state was already set or the player is not a GM.
+	 * Sets the visibility status of the player.<br>
+	 * This method is only available to Game Masters.<br>
+	 * It toggles silence, invulnerability, and invisibility based on the provided value.
+	 * @param hide The desired visibility state.
+	 * @return {@code true} if the status was successfully changed, or {@code false} otherwise.
 	 */
 	public boolean setHiding(boolean hide)
 	{
@@ -10493,15 +11275,17 @@ public class Player extends Playable
 			return false;
 		}
 		
-		if (hasEnteredWorld())
+		final boolean enteredWorld = hasEnteredWorld();
+		if (enteredWorld)
 		{
-			if (isInvisible() && hide)
+			final boolean invisible = isInvisible();
+			if (invisible && hide)
 			{
 				// Already hiding.
 				return false;
 			}
 			
-			if (!isInvisible() && !hide)
+			if (!invisible && !hide)
 			{
 				// Already visible.
 				return false;
@@ -10512,7 +11296,18 @@ public class Player extends Playable
 		setInvul(hide);
 		setInvisible(hide);
 		
-		if (hide && hasEnteredWorld())
+		final Pet pet = getPet();
+		if (pet != null)
+		{
+			pet.setInvisible(hide);
+		}
+		
+		for (Summon servitor : getServitors().values())
+		{
+			servitor.setInvisible(hide);
+		}
+		
+		if (hide && enteredWorld)
 		{
 			World.forEachVisibleObject(this, Player.class, player ->
 			{
@@ -10528,244 +11323,214 @@ public class Player extends Playable
 		return true;
 	}
 	
-	public void setObserving(boolean value)
+	/**
+	 * Retrieves the {@code ObserverMode} of this player.
+	 * @return the {@code ObserverMode} of this player.
+	 */
+	public ObserverMode getObserverMode()
 	{
-		_observerMode = value;
-		setTarget(null);
-		setBlockActions(value);
-		setInvul(value);
-		setInvisible(value);
-		if (hasAI() && !value)
-		{
-			getAI().setIntentionIdle();
-		}
+		return _observerMode;
 	}
 	
-	public void enterObserverMode(Location loc)
-	{
-		if (!isInOlympiadMode())
-		{
-			setLastLocation();
-		}
-		
-		// Remove Hide.
-		getEffectList().stopEffects(AbnormalType.HIDE);
-		
-		setObserving(true);
-		sendPacket(new ObservationMode(loc));
-		teleToLocation(loc, false);
-		broadcastUserInfo();
-	}
-	
+	/**
+	 * Updates the last known location of the actor.<br>
+	 * This method creates a new {@code Location} object using the current coordinates.
+	 */
 	public void setLastLocation()
 	{
 		_lastLoc = new Location(getX(), getY(), getZ());
 	}
 	
+	/**
+	 * Removes the last recorded location of the actor.<br>
+	 * This method sets the {@code _lastLoc} variable to {@code null}.
+	 */
 	public void unsetLastLocation()
 	{
 		_lastLoc = null;
 	}
 	
-	public void enterOlympiadObserverMode(Location loc, int id)
-	{
-		if (_pet != null)
-		{
-			_pet.unSummon(this);
-		}
-		
-		if (hasServitors())
-		{
-			getServitors().values().forEach(s -> s.unSummon(this));
-		}
-		
-		// Remove Hide.
-		getEffectList().stopEffects(AbnormalType.HIDE);
-		
-		if (!_cubics.isEmpty())
-		{
-			_cubics.values().forEach(Cubic::deactivate);
-			_cubics.clear();
-			sendPacket(new ExUserInfoCubic(this));
-		}
-		
-		if (_party != null)
-		{
-			_party.removePartyMember(this, PartyMessageType.EXPELLED);
-		}
-		
-		_olympiadGameId = id;
-		if (_waitTypeSitting)
-		{
-			standUp();
-		}
-		
-		if (!_observerMode && !isInOlympiadMode())
-		{
-			setLastLocation();
-		}
-		
-		_observerMode = true;
-		setTarget(null);
-		setInvul(true);
-		setInvisible(true);
-		setInstance(OlympiadGameManager.getInstance().getOlympiadTask(id).getStadium().getInstance());
-		teleToLocation(loc, false);
-		sendPacket(new ExOlympiadMode(OlympiadMode.SPECTATOR));
-		broadcastUserInfo();
-	}
-	
-	public void leaveObserverMode()
-	{
-		setTarget(null);
-		setInstance(null);
-		teleToLocation(_lastLoc, false);
-		unsetLastLocation();
-		sendPacket(new ObservationReturn(getLocation()));
-		setBlockActions(false);
-		if (!isGM())
-		{
-			setInvisible(false);
-			setInvul(false);
-		}
-		
-		if (hasAI())
-		{
-			getAI().setIntentionIdle();
-		}
-		
-		setFalling(); // Prevent receive falling damage.
-		_observerMode = false;
-		broadcastUserInfo();
-	}
-	
-	public void leaveOlympiadObserverMode()
-	{
-		if (_olympiadGameId == -1)
-		{
-			return;
-		}
-		
-		_olympiadGameId = -1;
-		_observerMode = false;
-		setTarget(null);
-		sendPacket(new ExOlympiadMode(OlympiadMode.NONE));
-		setInstance(null);
-		teleToLocation(_lastLoc, true);
-		if (!isGM())
-		{
-			setInvisible(false);
-			setInvul(false);
-		}
-		
-		if (hasAI())
-		{
-			getAI().setIntentionIdle();
-		}
-		
-		unsetLastLocation();
-		broadcastUserInfo();
-	}
-	
+	/**
+	 * Sets the side of the olympiad for this actor.<br>
+	 * This updates the {@code _olympiadSide} field with the provided value.
+	 * @param i The integer representing the olympiad side.
+	 */
 	public void setOlympiadSide(int i)
 	{
 		_olympiadSide = i;
 	}
 	
+	/**
+	 * Retrieves the side of the olympiad for the current actor.
+	 * @return The integer value representing the olympiad side.
+	 */
 	public int getOlympiadSide()
 	{
 		return _olympiadSide;
 	}
 	
+	/**
+	 * Sets the unique identifier for the Olympiad game.<br>
+	 * This value identifies which specific game instance the player is participating in.
+	 * @param id The {@code int} ID of the Olympiad game.
+	 */
 	public void setOlympiadGameId(int id)
 	{
 		_olympiadGameId = id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the current Olympiad game.
+	 * @return The {@code int} ID of the Olympiad game.
+	 */
 	public int getOlympiadGameId()
 	{
 		return _olympiadGameId;
 	}
 	
+	/**
+	 * Retrieves the most recent location of the actor.<br>
+	 * This method returns the {@code Location} stored in the internal cache.
+	 * @return the last known {@code Location} object.
+	 */
 	public Location getLastLocation()
 	{
 		return _lastLoc;
 	}
 	
-	public boolean inObserverMode()
-	{
-		return _observerMode;
-	}
-	
+	/**
+	 * Retrieves the current teleport mode for the administrator.
+	 * @return the {@code AdminTeleportType} of the current session.
+	 */
 	public AdminTeleportType getTeleMode()
 	{
 		return _teleportType;
 	}
 	
+	/**
+	 * Sets the teleport mode for the actor.<br>
+	 * This method updates the {@code _teleportType} field.
+	 * @param type The new {@code AdminTeleportType} to apply.
+	 */
 	public void setTeleMode(AdminTeleportType type)
 	{
 		_teleportType = type;
 	}
 	
+	/**
+	 * Updates the race ticket count for a specific index.<br>
+	 * This method modifies the internal {@code _raceTickets} collection.
+	 * @param i The index of the race ticket to update.
+	 * @param value The new value to assign to the ticket at the specified index.
+	 */
 	public void setRaceTicket(int i, int value)
 	{
 		_raceTickets[i] = value;
 	}
 	
+	/**
+	 * Retrieves the number of race tickets for a specific index.
+	 * @param i The index of the ticket to retrieve.
+	 * @return The integer value of the race ticket at the given index.
+	 */
 	public int getRaceTicket(int i)
 	{
 		return _raceTickets[i];
 	}
 	
+	/**
+	 * Checks if the message refusal status is active.
+	 * @return {@code true} if the message was refused, {@code false} otherwise.
+	 */
 	public boolean getMessageRefusal()
 	{
 		return _messageRefusal;
 	}
 	
+	/**
+	 * Updates the message refusal status of the actor.<br>
+	 * This method sets the {@code _messageRefusal} field to the provided value.<br>
+	 * It also sends an {@code EtcStatusUpdate} packet to synchronize the state.
+	 * @param mode The new boolean value for the message refusal status.
+	 */
 	public void setMessageRefusal(boolean mode)
 	{
 		_messageRefusal = mode;
 		sendPacket(new EtcStatusUpdate(this));
 	}
 	
+	/**
+	 * Sets the current diet mode for the actor.<br>
+	 * This method updates the {@code _dietMode} field.
+	 * @param mode The boolean value to set for the diet mode.
+	 */
 	public void setDietMode(boolean mode)
 	{
 		_dietMode = mode;
 	}
 	
+	/**
+	 * Checks if the player is currently in diet mode.
+	 * @return {@code true} if diet mode is active, {@code false} otherwise.
+	 */
 	public boolean getDietMode()
 	{
 		return _dietMode;
 	}
 	
+	/**
+	 * Sets whether the player currently refuses to trade.<br>
+	 * Use {@code true} to enable refusal and {@code false} to disable it.
+	 * @param mode The boolean value to set for trade refusal.
+	 */
 	public void setTradeRefusal(boolean mode)
 	{
 		_tradeRefusal = mode;
 	}
 	
+	/**
+	 * Checks if the player has refused a trade.
+	 * @return {@code true} if the trade was refused, {@code false} otherwise.
+	 */
 	public boolean getTradeRefusal()
 	{
 		return _tradeRefusal;
 	}
 	
+	/**
+	 * Sets whether the player is currently refusing to trade.<br>
+	 * This updates the {@code _exchangeRefusal} status.
+	 * @param mode The boolean value to set for exchange refusal.
+	 */
 	public void setExchangeRefusal(boolean mode)
 	{
 		_exchangeRefusal = mode;
 	}
 	
+	/**
+	 * Checks if the player has refused an exchange.
+	 * @return {@code true} if the exchange was refused, {@code false} otherwise.
+	 */
 	public boolean getExchangeRefusal()
 	{
 		return _exchangeRefusal;
 	}
 	
+	/**
+	 * Retrieves the current list of blocked entities.<br>
+	 * This method returns the {@code BlockList} object associated with this actor.
+	 * @return The {@code BlockList} containing all blocked entries.
+	 */
 	public BlockList getBlockList()
 	{
 		return _blockList;
 	}
 	
 	/**
-	 * @param player
-	 * @return returns {@code true} if player is current player cannot accepting messages from the target player, {@code false} otherwise
+	 * Checks if the specified player is currently blocked.<br>
+	 * This returns {@code true} if all players are blocked or if this specific player is in the block list.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is blocked, {@code false} otherwise.
 	 */
 	public boolean isBlocking(Player player)
 	{
@@ -10773,8 +11538,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param player
-	 * @return returns {@code true} if player is current player can accepting messages from the target player, {@code false} otherwise
+	 * Checks if the player is allowed to perform actions.<br>
+	 * It verifies that the global block list is inactive and the specific player is not blocked.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the player is not blocked, {@code false} otherwise.
 	 */
 	public boolean isNotBlocking(Player player)
 	{
@@ -10782,8 +11549,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param player
-	 * @return returns {@code true} if player is target player cannot accepting messages from the current player, {@code false} otherwise
+	 * Checks if the specified {@code Player} has blocked this entity.<br>
+	 * It returns {@code true} if all players are blocked or if the specific player is in the block list.
+	 * @param player The {@code Player} to check for a block status.
+	 * @return {@code true} if the player is blocking this entity, {@code false} otherwise.
 	 */
 	public boolean isBlocked(Player player)
 	{
@@ -10791,14 +11560,22 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param player
-	 * @return returns {@code true} if player is target player can accepting messages from the current player, {@code false} otherwise
+	 * Checks if the player is allowed to interact with this entity.<br>
+	 * It returns {@code true} if the player is not blocked by a global block or a specific list.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the interaction is permitted, {@code false} otherwise.
 	 */
 	public boolean isNotBlocked(Player player)
 	{
 		return !player.getBlockList().isBlockAll() && !player.getBlockList().isInBlockList(this);
 	}
 	
+	/**
+	 * Updates the hero status of the player.<br>
+	 * This method manages the addition or removal of skills based on the {@code hero} value.<br>
+	 * It also synchronizes the skill list with the client.
+	 * @param hero The boolean flag indicating if the character is a hero.
+	 */
 	public void setHero(boolean hero)
 	{
 		if (hero && (_baseClass == _activeClass))
@@ -10817,72 +11594,149 @@ public class Player extends Playable
 		}
 		
 		_hero = hero;
+		setPledgeClass(ClanMember.calculatePledgeClass(this));
 		sendSkillList();
 	}
 	
+	/**
+	 * Sets whether the player is currently in Olympiad mode.<br>
+	 * This flag determines if specific Olympiad rules apply to the actor.
+	 * @param value The boolean state to set for {@code _inOlympiadMode}.
+	 */
 	public void setInOlympiadMode(boolean value)
 	{
 		_inOlympiadMode = value;
 	}
 	
+	/**
+	 * Sets whether the olympiad has started.<br>
+	 * This updates the {@code _olympiadStart} status.
+	 * @param value The boolean state to set for the olympiad start.
+	 */
 	public void setOlympiadStart(boolean value)
 	{
 		_olympiadStart = value;
 	}
 	
+	/**
+	 * Checks if the Olympiad event has currently started.
+	 * @return {@code true} if the Olympiad is active, {@code false} otherwise.
+	 */
 	public boolean isOlympiadStart()
 	{
 		return _olympiadStart;
 	}
 	
+	/**
+	 * Checks if the player is currently in Olympiad mode.
+	 * @return {@code true} if the player is in Olympiad mode, {@code false} otherwise.
+	 */
 	public boolean isInOlympiadMode()
 	{
 		return _inOlympiadMode;
 	}
 	
+	/**
+	 * Checks if the current actor is a hero.
+	 * @return {@code true} if the actor is a hero, {@code false} otherwise.
+	 */
 	public boolean isHero()
 	{
 		return _hero;
 	}
 	
+	/**
+	 * Checks if the player has the legend status.<br>
+	 * This method retrieves the value from {@code PlayerVariables}.<br>
+	 * It returns {@code false} if the variable is not set.
+	 * @return {@code true} if the player is a legend, otherwise {@code false}.
+	 */
 	public boolean isLegend()
 	{
 		return getVariables().getBoolean(PlayerVariables.IS_LEGEND, false);
 	}
 	
+	/**
+	 * Sets whether the player has the legend status.<br>
+	 * This updates the {@code IS_LEGEND} variable in the player's variables map.
+	 * @param legend The boolean value to set for the legend status.
+	 */
 	public void setLegend(boolean legend)
 	{
 		getVariables().set(PlayerVariables.IS_LEGEND, legend);
 	}
 	
+	/**
+	 * Checks if the player cannot use escape skills, escape items or /unstuck.<br>
+	 * Escaping is not possible during a duel.
+	 * @return {@code true} if the player cannot escape, {@code false} otherwise.
+	 */
+	@Override
+	public boolean cannotEscape()
+	{
+		return super.cannotEscape() || _isInDuel;
+	}
+	
+	/**
+	 * Checks if the player is currently in a duel.
+	 * @return {@code true} if the player is in a duel, {@code false} otherwise.
+	 */
 	public boolean isInDuel()
 	{
 		return _isInDuel;
 	}
 	
+	/**
+	 * Sets the {@code _startingDuel} flag to {@code true}.<br>
+	 * This method initializes the state for a starting duel.
+	 */
 	public void setStartingDuel()
 	{
 		_startingDuel = true;
 	}
 	
+	/**
+	 * Checks whether this player is in the process of starting a duel.
+	 * @return {@code true} if a duel is starting, {@code false} otherwise.
+	 */
+	public boolean isStartingDuel()
+	{
+		return _startingDuel;
+	}
+	
+	/**
+	 * Retrieves the unique identifier for the current duel.
+	 * @return the {@code int} value of the duel ID.
+	 */
 	public int getDuelId()
 	{
 		return _duelId;
 	}
 	
+	/**
+	 * Updates the current duel state of the player.<br>
+	 * This method sets the internal {@code _duelState} variable to a new value.
+	 * @param mode The integer representing the new duel mode.
+	 */
 	public void setDuelState(int mode)
 	{
 		_duelState = mode;
 	}
 	
+	/**
+	 * Retrieves the current state of the duel.
+	 * @return The integer value representing the current {@code duelState}.
+	 */
 	public int getDuelState()
 	{
 		return _duelState;
 	}
 	
 	/**
-	 * Sets up the duel state using a non 0 duelId.
-	 * @param duelId 0=not in a duel
+	 * Sets the duel status for the player.<br>
+	 * If {@code duelId} is greater than {@code 0}, the player enters a duel state.<br>
+	 * If {@code duelId} is {@code 0} or less, the player exits the duel and resumes normal behavior.
+	 * @param duelId The unique identifier for the duel.
 	 */
 	public void setInDuel(int duelId)
 	{
@@ -10909,8 +11763,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * This returns a SystemMessage stating why the player is not available for duelling.
-	 * @return S1_CANNOT_DUEL... message
+	 * Retrieves the message sent when a duel cannot be initiated.<br>
+	 * This method creates a new {@code SystemMessage} containing the reason for the failure.<br>
+	 * It also updates the internal state to the default no-opponent message.
+	 * @return A {@code SystemMessage} object containing the duel rejection text.
 	 */
 	public SystemMessage getNoDuelReason()
 	{
@@ -10921,9 +11777,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Checks if this player might join / start a duel.<br>
-	 * To get the reason use getNoDuelReason() after calling this function.
-	 * @return true if the player might join/start a duel.
+	 * Checks if the character is eligible to start a duel.<br>
+	 * This method verifies various conditions such as health, combat status, and location.<br>
+	 * It updates {@code _noDuelReason} if the check fails.
+	 * @return {@code true} if the character can duel, {@code false} otherwise.
 	 */
 	public boolean canDuel()
 	{
@@ -10951,9 +11808,15 @@ public class Player extends Playable
 			return false;
 		}
 		
-		if (isCursedWeaponEquipped())
+		if (isCursedWeaponEquipped() || (getReputation() < 0))
 		{
 			_noDuelReason = SystemMessageId.C1_IS_IN_A_CHAOTIC_OR_PURPLE_STATE_AND_CANNOT_PARTICIPATE_IN_A_DUEL;
+			return false;
+		}
+		
+		if (getSiegeState() != 0)
+		{
+			_noDuelReason = SystemMessageId.C1_IS_PARTICIPATING_IN_THE_SIEGE_AND_THEREFORE_CANNOT_DUEL;
 			return false;
 		}
 		
@@ -10975,7 +11838,7 @@ public class Player extends Playable
 			return false;
 		}
 		
-		if (isInsideZone(ZoneId.PVP) || isInsideZone(ZoneId.PEACE) || isInsideZone(ZoneId.SIEGE) || isInsideZone(ZoneId.NO_PVP))
+		if (isInsideZone(ZoneId.PVP) || isInsideZone(ZoneId.PEACE) || isInsideZone(ZoneId.SIEGE) || isInsideZone(ZoneId.NO_PVP) || isInsideZone(ZoneId.NO_RESTART))
 		{
 			_noDuelReason = SystemMessageId.C1_IS_IN_AN_AREA_WHERE_DUEL_IS_NOT_ALLOWED_AND_YOU_CANNOT_APPLY_FOR_A_DUEL;
 			return false;
@@ -10984,11 +11847,21 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Retrieves the current noble level of the player.
+	 * @return The integer value representing the noble level.
+	 */
 	public int getNobleLevel()
 	{
 		return _nobleLevel;
 	}
 	
+	/**
+	 * Updates the noble level of the character.<br>
+	 * This method manages the acquisition or removal of noble skills based on the provided value.<br>
+	 * It also synchronizes the skill list with the client.
+	 * @param level The new noble level to set. Use 0 to remove all noble skills.
+	 */
 	public void setNobleLevel(int level)
 	{
 		if (level != 0)
@@ -11001,25 +11874,45 @@ public class Player extends Playable
 		}
 		
 		_nobleLevel = level;
+		setPledgeClass(ClanMember.calculatePledgeClass(this));
 		sendSkillList();
 	}
 	
+	/**
+	 * Sets the level at which the character joined the academy.<br>
+	 * This value is stored in the {@code _lvlJoinedAcademy} field.
+	 * @param lvl The level to set for joining the academy.
+	 */
 	public void setLvlJoinedAcademy(int lvl)
 	{
 		_lvlJoinedAcademy = lvl;
 	}
 	
+	/**
+	 * Retrieves the level at which the character joined the academy.
+	 * @return the academy join level as an {@code int}.
+	 */
 	public int getLvlJoinedAcademy()
 	{
 		return _lvlJoinedAcademy;
 	}
 	
+	/**
+	 * Checks if the player is a member of an academy.<br>
+	 * It returns {@code true} if the level joined in the academy is greater than {@code 0}.
+	 * @return {@code true} if the player is an academy member, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAcademyMember()
 	{
 		return _lvlJoinedAcademy > 0;
 	}
 	
+	/**
+	 * Sets the team for this actor.<br>
+	 * This method updates the team and broadcasts the new status to all related entities.
+	 * @param team The {@code Team} object to assign.
+	 */
 	@Override
 	public void setTeam(Team team)
 	{
@@ -11041,21 +11934,41 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Updates the peace preference for the player.<br>
+	 * This value determines if the character seeks peaceful interactions.
+	 * @param wantsPeace The new peace status to set.
+	 */
 	public void setWantsPeace(int wantsPeace)
 	{
 		_wantsPeace = wantsPeace;
 	}
 	
+	/**
+	 * Checks if the player has requested a state of peace.<br>
+	 * This value determines how the character interacts with others.
+	 * @return the current peace status as an {@code int}.
+	 */
 	public int getWantsPeace()
 	{
 		return _wantsPeace;
 	}
 	
+	/**
+	 * Sends the list of available skills to the client.<br>
+	 * This method updates the user interface with current skill data.
+	 */
 	public void sendSkillList()
 	{
 		sendSkillList(0);
 	}
 	
+	/**
+	 * Sends the current list of skills to the client.<br>
+	 * This method schedules a task to gather all available skills and their properties.<br>
+	 * It also sends an {@code AcquireSkillList} packet to update the UI.
+	 * @param lastLearnedSkillId The ID of the last skill learned by the player. Use 0 if none.
+	 */
 	public void sendSkillList(int lastLearnedSkillId)
 	{
 		if (_skillListTask == null)
@@ -11068,19 +11981,20 @@ public class Player extends Playable
 				{
 					if (_clan != null)
 					{
-						isDisabled = skill.isClanSkill() && (_clan.getReputationScore() < 0);
+						isDisabled = skill.isClanSkill() && (_clan.getReputationScore() <= 0);
 					}
 					
 					// Consider skill replacements.
+					final int skillDisplayId = skill.getDisplayId();
 					final int originalSkillId = getOriginalSkill(skill.getId());
-					if (originalSkillId != skill.getDisplayId())
+					if (originalSkillId != skillDisplayId)
 					{
 						final Skill originalSkill = SkillData.getInstance().getSkill(originalSkillId, skill.getLevel(), skill.getSubLevel());
 						skillList.addSkill(originalSkill.getDisplayId(), originalSkill.getReuseDelayGroup(), originalSkill.getDisplayLevel(), originalSkill.getSubLevel(), originalSkill.isPassive(), isDisabled, originalSkill.isEnchantable());
 					}
 					else
 					{
-						skillList.addSkill(skill.getDisplayId(), skill.getReuseDelayGroup(), skill.getDisplayLevel(), skill.getSubLevel(), skill.isPassive(), isDisabled, skill.isEnchantable());
+						skillList.addSkill(skillDisplayId, skill.getReuseDelayGroup(), skill.getDisplayLevel(), skill.getSubLevel(), skill.isPassive(), isDisabled, skill.isEnchantable());
 					}
 				}
 				
@@ -11097,6 +12011,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Schedules a task to send the maximum storage count packet.<br>
+	 * This method ensures that the {@code ExStorageMaxCount} packet is sent after a delay of {@code 300} milliseconds.<br>
+	 * It checks if the {@code _storageCountTask} is null before scheduling.
+	 */
 	public void sendStorageMaxCount()
 	{
 		if (_storageCountTask == null)
@@ -11109,6 +12028,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Schedules a task to send user boost statistics to the client.<br>
+	 * This method sends packets for vitality, buffs, and passive bonuses.<br>
+	 * It also sends the vitality effect information after a delay of 300 milliseconds.
+	 */
 	public void sendUserBoostStat()
 	{
 		if (_userBoostStatTask == null)
@@ -11125,12 +12049,13 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * 1. Add the specified class ID as a subclass (up to the maximum number of <b>three</b>) for this character.<br>
-	 * 2. This method no longer changes the active _classIndex of the player. This is only done by the calling of setActiveClass() method as that should be the only way to do so.
-	 * @param classId
-	 * @param classIndex
-	 * @param isDualClass
-	 * @return boolean subclassAdded
+	 * Adds a new sub-class to the player character.<br>
+	 * This method checks if the player has reached the maximum limit before adding.<br>
+	 * It saves the new class data to the database and initializes the skill tree.
+	 * @param classId The unique identifier for the class being added.
+	 * @param classIndex The index position of the sub-class.
+	 * @param isDualClass Whether this sub-class should be treated as a dual class.
+	 * @return {@code true} if the sub-class was successfully added, {@code false} otherwise.
 	 */
 	public boolean addSubClass(int classId, int classIndex, boolean isDualClass)
 	{
@@ -11148,7 +12073,8 @@ public class Player extends Playable
 				return false;
 			}
 			
-			if (getSubClasses().containsKey(classIndex))
+			final Map<Integer, SubClassHolder> subclasses = getSubClasses();
+			if (subclasses.containsKey(classIndex))
 			{
 				return false;
 			}
@@ -11187,7 +12113,7 @@ public class Player extends Playable
 			}
 			
 			// Commit after database INSERT in case exception is thrown.
-			getSubClasses().put(newClass.getClassIndex(), newClass);
+			subclasses.put(newClass.getClassIndex(), newClass);
 			
 			final PlayerClass subTemplate = PlayerClass.getPlayerClass(classId);
 			final Map<Long, SkillLearn> skillTree = SkillTreeData.getInstance().getCompleteClassSkillTree(subTemplate);
@@ -11258,13 +12184,13 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * 1. Completely erase all existance of the subClass linked to the classIndex.<br>
-	 * 2. Send over the newClassId to addSubClass() to create a new instance on this classIndex.<br>
-	 * 3. Upon Exception, revert the player to their BaseClass to avoid further problems.
-	 * @param classIndex the class index to delete
-	 * @param newClassId the new class Id
-	 * @param isDualClass is subclass dualclass
-	 * @return {@code true} if the sub-class was modified, {@code false} otherwise
+	 * Removes an existing sub-class and replaces it with a new one.<br>
+	 * This method handles the removal of skills, shortcuts, and database records.<br>
+	 * It also cleans up dual-class specific variables if applicable.
+	 * @param classIndex The index of the sub-class to be removed.
+	 * @param newClassId The ID of the new sub-class to add.
+	 * @param isDualClass Whether the new sub-class should be treated as a dual-class.
+	 * @return {@code true} if the modification was successful, {@code false} otherwise.
 	 */
 	public boolean modifySubClass(int classIndex, int newClassId, boolean isDualClass)
 	{
@@ -11309,13 +12235,15 @@ public class Player extends Playable
 			PreparedStatement deleteSkills = con.prepareStatement(DELETE_CHAR_SKILLS);
 			PreparedStatement deleteSubclass = con.prepareStatement(DELETE_CHAR_SUBCLASS))
 		{
+			final int objectId = getObjectId();
+			
 			// Remove class permitted hennas.
 			for (int slot = 1; slot < 5; slot++)
 			{
-				final Henna henna = getHenna(slot);
+				final Henna henna = _hennas.get(slot);
 				if (henna != null)
 				{
-					deleteHennas.setInt(1, getObjectId());
+					deleteHennas.setInt(1, objectId);
 					deleteHennas.setInt(2, slot);
 					deleteHennas.setInt(3, classIndex);
 					deleteHennas.execute();
@@ -11323,22 +12251,22 @@ public class Player extends Playable
 			}
 			
 			// Remove all shortcuts info stored for this sub-class.
-			deleteShortcuts.setInt(1, getObjectId());
+			deleteShortcuts.setInt(1, objectId);
 			deleteShortcuts.setInt(2, classIndex);
 			deleteShortcuts.execute();
 			
 			// Remove all effects info stored for this sub-class.
-			deleteSkillReuse.setInt(1, getObjectId());
+			deleteSkillReuse.setInt(1, objectId);
 			deleteSkillReuse.setInt(2, classIndex);
 			deleteSkillReuse.execute();
 			
 			// Remove all skill info stored for this sub-class.
-			deleteSkills.setInt(1, getObjectId());
+			deleteSkills.setInt(1, objectId);
 			deleteSkills.setInt(2, classIndex);
 			deleteSkills.execute();
 			
 			// Remove all basic info stored about this sub-class.
-			deleteSubclass.setInt(1, getObjectId());
+			deleteSubclass.setInt(1, objectId);
 			deleteSubclass.setInt(2, classIndex);
 			deleteSubclass.execute();
 		}
@@ -11351,16 +12279,31 @@ public class Player extends Playable
 		return addSubClass(newClassId, classIndex, isDualClass);
 	}
 	
+	/**
+	 * Checks if the current actor belongs to a subclass.<br>
+	 * It returns {@code true} if the {@code _classIndex} is greater than {@code 0}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the actor is a subclass, {@code false} otherwise.
+	 */
 	public boolean isSubClassActive()
 	{
 		return _classIndex > 0;
 	}
 	
+	/**
+	 * Checks if the character belongs to the Sixth Class group.
+	 * @return {@code true} if the class is in the Sixth Class category, {@code false} otherwise.
+	 */
 	public boolean isAwakenedClass()
 	{
 		return isInCategory(CategoryType.SIXTH_CLASS_GROUP);
 	}
 	
+	/**
+	 * Activates the dual class for a specific sub-class.<br>
+	 * This method updates the status of the sub-class at the given index.
+	 * @param classIndex The index of the sub-class to modify.
+	 */
 	public void setDualClassActive(int classIndex)
 	{
 		if (isSubClassActive())
@@ -11369,6 +12312,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Checks if the current character has a dual class active.<br>
+	 * This method verifies that the subclass system is enabled and that the specific class index corresponds to a dual class.
+	 * @return {@code true} if the dual class is active, {@code false} otherwise.
+	 */
 	public boolean isDualClassActive()
 	{
 		if (!isSubClassActive())
@@ -11390,6 +12338,11 @@ public class Player extends Playable
 		return subClass.isDualClass();
 	}
 	
+	/**
+	 * Checks if the actor has any dual classes.<br>
+	 * It iterates through all sub-classes to find a match.
+	 * @return {@code true} if at least one dual class exists, otherwise {@code false}.
+	 */
 	public boolean hasDualClass()
 	{
 		for (SubClassHolder subClass : _subClasses.values())
@@ -11403,6 +12356,13 @@ public class Player extends Playable
 		return false;
 	}
 	
+	/**
+	 * Retrieves the first dual class found in the list of subclasses.<br>
+	 * This method searches through all available subclasses.<br>
+	 * It returns the first {@code SubClassHolder} that satisfies the {@code isDualClass()} condition.<br>
+	 * Returns {@code null} if no dual class is found.
+	 * @return The first {@code SubClassHolder} representing a dual class, or {@code null}.
+	 */
 	public SubClassHolder getDualClass()
 	{
 		for (SubClassHolder subClass : _subClasses.values())
@@ -11416,36 +12376,71 @@ public class Player extends Playable
 		return null;
 	}
 	
+	/**
+	 * Retrieves the map of all registered sub-classes.<br>
+	 * The keys are unique identifiers for each sub-class.
+	 * @return a {@code Map<Integer, SubClassHolder>} containing the sub-classes.
+	 */
 	public Map<Integer, SubClassHolder> getSubClasses()
 	{
 		return _subClasses;
 	}
 	
+	/**
+	 * Calculates the total number of subclasses available.<br>
+	 * This method retrieves all subclasses and returns their count.
+	 * @return The total number of subclasses as an {@code int}.
+	 */
 	public int getTotalSubClasses()
 	{
 		return getSubClasses().size();
 	}
 	
+	/**
+	 * Retrieves the base class ID of the actor.<br>
+	 * This value identifies the primary template used for this entity.
+	 * @return The integer ID of the base class.
+	 */
 	public int getBaseClass()
 	{
 		return _baseClass;
 	}
 	
+	/**
+	 * Retrieves the ID of the currently active class.
+	 * @return the {@code int} value representing the active class.
+	 */
 	public int getActiveClass()
 	{
 		return _activeClass;
 	}
 	
+	/**
+	 * Retrieves the unique index of the class. <br>
+	 * This value identifies the specific class type in the system.
+	 * @return The integer index of the class.
+	 */
 	public int getClassIndex()
 	{
 		return _classIndex;
 	}
 	
+	/**
+	 * Sets the internal index for the character class.<br>
+	 * This value is used to identify which class a player belongs to.
+	 * @param classIndex The new index value to assign to the class.
+	 */
 	protected void setClassIndex(int classIndex)
 	{
 		_classIndex = classIndex;
 	}
 	
+	/**
+	 * Sets the active class for the player based on the provided ID.<br>
+	 * This method retrieves the corresponding {@code PlayerTemplate}.<br>
+	 * It also notifies any listeners of a profession change.
+	 * @param classId The unique identifier for the character class.
+	 */
 	private void setClassTemplate(int classId)
 	{
 		_activeClass = classId;
@@ -11468,10 +12463,37 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Changes the character's class based on the given class index.<br>
-	 * An index of zero specifies the character's original (base) class, while indexes 1-3 specifies the character's sub-classes respectively.<br>
-	 * <font color="00FF00"/>WARNING: Use only on subclase change</font>
-	 * @param classIndex
+	 * Tells whether a skill belongs to the character rather than to its current class.
+	 * @param skillId The skill to check.
+	 * @return {@code true} for hero and noblesse skills.
+	 */
+	private static boolean isCharacterWideSkill(int skillId)
+	{
+		final SkillTreeData skillTrees = SkillTreeData.getInstance();
+		for (Skill skill : skillTrees.getHeroSkillTree())
+		{
+			if ((skill != null) && (skill.getId() == skillId))
+			{
+				return true;
+			}
+		}
+		
+		for (Skill skill : skillTrees.getNobleSkillTree())
+		{
+			if ((skill != null) && (skill.getId() == skillId))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Changes the character to a new subclass based on the provided index.<br>
+	 * This method handles all necessary resets including skills, effects, and stats.<br>
+	 * It prevents switching if the character is currently transformed.
+	 * @param classIndex The index of the subclass to switch to.
 	 */
 	public void setActiveClass(int classIndex)
 	{
@@ -11491,8 +12513,7 @@ public class Player extends Playable
 			}
 			
 			// Remove active item skills before saving char to database.
-			// because next time when choosing this class, weared items can
-			// be different
+			// Because worn items may differ the next time this class is chosen.
 			for (Item item : _inventory.getPaperdollItems(Item::isAugmented))
 			{
 				if ((item != null) && item.isEquipped())
@@ -11518,7 +12539,18 @@ public class Player extends Playable
 				_sellingBuffs.clear();
 			}
 			
+			// Hero and noblesse skills belong to the character, not to the class, so their reuse survives the switch.
+			final Map<Long, TimeStamp> keptReuse = new HashMap<>();
+			for (Entry<Long, TimeStamp> entry : getSkillReuseTimeStamps().entrySet())
+			{
+				if (isCharacterWideSkill(entry.getValue().getSkillId()))
+				{
+					keptReuse.put(entry.getKey(), entry.getValue());
+				}
+			}
+			
 			resetTimeStamps();
+			getSkillReuseTimeStamps().putAll(keptReuse);
 			
 			// Clear charges.
 			_charges.set(0);
@@ -11570,27 +12602,32 @@ public class Player extends Playable
 			}
 			
 			// stopAllEffectsExceptThoseThatLastThroughDeath();
-			getEffectList().stopEffects(info -> !info.getSkill().isStayAfterDeath(), true, false);
+			final EffectList effectList = getEffectList();
+			effectList.stopEffects(info -> !info.getSkill().isStayAfterDeath(), true, false);
 			
 			// stopAllEffects();
-			getEffectList().stopEffects(info -> !info.getSkill().isNecessaryToggle() && !info.getSkill().isIrreplaceableBuff(), true, false);
+			effectList.stopEffects(info ->
+			{
+				final Skill skill = info.getSkill();
+				return !skill.isNecessaryToggle() && !skill.isIrreplaceableBuff();
+			}, true, false);
 			
 			// In controversy with isNecessaryToggle above, new class rewarded skills should be rewarded bellow.
-			getEffectList().stopAllToggles();
+			effectList.stopAllToggles();
 			
 			// Update abnormal visual effects.
 			sendPacket(new ExUserInfoAbnormalVisualEffect(this));
-			stopCubics();
+			_cubics.stopAll();
 			
-			restoreRecipeBook(false);
+			_recipeBook.restore(false);
 			
 			restoreSkills();
 			rewardSkills();
 			regiveTemporarySkills();
 			getInventory().applyItemSkills();
 			getHomunculusList().restore();
-			restoreRelicCollectionBonuses();
-			restoreCollectionBonuses();
+			_relics.restoreCollectionBonuses();
+			_collections.restoreBonuses();
 			
 			// Prevents some issues when changing between subclases that shares skills.
 			resetDisabledSkills();
@@ -11598,26 +12635,26 @@ public class Player extends Playable
 			restoreEffects();
 			
 			sendPacket(new EtcStatusUpdate(this));
-			for (int i = 0; i < 4; i++)
-			{
-				_henna[i] = null;
-			}
 			
-			restoreHenna();
+			_hennas.restore();
 			sendPacket(new HennaInfo(this));
-			if (getCurrentHp() > getMaxHp())
+			
+			final long maxHp = getMaxHp();
+			if (getCurrentHp() > maxHp)
 			{
-				setCurrentHp(getMaxHp());
+				setCurrentHp(maxHp);
 			}
 			
-			if (getCurrentMp() > getMaxMp())
+			final int maxMp = getMaxMp();
+			if (getCurrentMp() > maxMp)
 			{
-				setCurrentMp(getMaxMp());
+				setCurrentMp(maxMp);
 			}
 			
-			if (getCurrentCp() > getMaxCp())
+			final int maxCp = getMaxCp();
+			if (getCurrentCp() > maxCp)
 			{
-				setCurrentCp(getMaxCp());
+				setCurrentCp(maxCp);
 			}
 			
 			refreshOverloaded(true);
@@ -11674,11 +12711,21 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Checks if the subclass lock is currently active.<br>
+	 * This method returns the current state of the {@code _subclassLock} variable.
+	 * @return {@code true} if the subclass is locked, and {@code false} otherwise.
+	 */
 	public boolean isSubclassLocked()
 	{
 		return _subclassLock;
 	}
 	
+	/**
+	 * Stops the task that warns users to take a break.<br>
+	 * This method cancels the active {@code _taskWarnUserTakeBreak} if it exists.<br>
+	 * It then sets the task reference to {@code null}.
+	 */
 	public void stopWarnUserTakeBreak()
 	{
 		if (_taskWarnUserTakeBreak != null)
@@ -11688,6 +12735,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Starts a recurring task to remind users to take a break.<br>
+	 * This method schedules the {@code WarnUserTakeBreakTask} every 1 hour.<br>
+	 * It ensures that only one instance of the task is running at a time.
+	 */
 	public void startWarnUserTakeBreak()
 	{
 		if (_taskWarnUserTakeBreak == null)
@@ -11696,6 +12748,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Stops the active pet rental task.<br>
+	 * This method handles the logic for when a rented pet expires.<br>
+	 * It teleports the player to a town if they are in a flying zone and then cancels the {@code _taskRentPet} task.
+	 */
 	public void stopRentPet()
 	{
 		if (_taskRentPet != null)
@@ -11714,6 +12771,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Starts a recurring task to handle pet rentals.<br>
+	 * This method schedules the {@code RentPetTask} using the {@code ThreadPool}.<br>
+	 * The task repeats every {@code seconds} amount of time.
+	 * @param seconds The interval in seconds between each task execution.
+	 */
 	public void startRentPet(int seconds)
 	{
 		if (_taskRentPet == null)
@@ -11722,11 +12785,22 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Checks if the pet is currently being rented.<br>
+	 * Returns {@code true} if a rental task exists.<br>
+	 * Returns {@code false} otherwise.
+	 * @return {@code true} if the pet is rented, {@code false} otherwise.
+	 */
 	public boolean isRentedPet()
 	{
 		return _taskRentPet != null;
 	}
 	
+	/**
+	 * Stops the active water task for this player.<br>
+	 * This method cancels the {@code _taskWater} scheduled task if it exists.<br>
+	 * It also clears the reference and sends a {@code SetupGauge} packet to update the UI.
+	 */
 	public void stopWaterTask()
 	{
 		if (_taskWater != null)
@@ -11737,6 +12811,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Starts the underwater breathing task for the player.<br>
+	 * This method calculates the maximum time a player can stay underwater based on their {@code BREATH} stat.<br>
+	 * It then sends a {@code SetupGauge} packet and schedules a repeating {@code WaterTask}.
+	 */
 	public void startWaterTask()
 	{
 		if (isDead() || (_taskWater != null))
@@ -11760,11 +12839,22 @@ public class Player extends Playable
 		_taskWater = ThreadPool.scheduleAtFixedRate(new WaterTask(this), timeInWater, 1000);
 	}
 	
+	/**
+	 * Checks if the actor is currently in water.<br>
+	 * This method returns {@code true} if a water task exists.<br>
+	 * It returns {@code false} if no water task is present.
+	 * @return {@code true} if the actor is in water, {@code false} otherwise.
+	 */
 	public boolean isInWater()
 	{
 		return _taskWater != null;
 	}
 	
+	/**
+	 * Checks if the player is currently in a water zone.<br>
+	 * Starts the water task if the player is in {@code ZoneId.WATER}.<br>
+	 * Stops the water task if the player is not in a water zone.
+	 */
 	public void checkWaterState()
 	{
 		if (isInsideZone(ZoneId.WATER))
@@ -11777,6 +12867,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player enters the game world.<br>
+	 * This method initializes various states such as skills, buffs, and zone positions.<br>
+	 * It also notifies friends and triggers relevant events for scripts and mentors.
+	 */
 	public void onPlayerEnter()
 	{
 		startWarnUserTakeBreak();
@@ -11816,7 +12911,7 @@ public class Player extends Playable
 		
 		revalidateZone(true);
 		
-		notifyFriends(FriendStatus.MODE_ONLINE);
+		_friends.notifyStatus(FriendStatus.MODE_ONLINE);
 		if (!isGM() && PlayerConfig.DECREASE_SKILL_LEVEL)
 		{
 			checkPlayerSkills();
@@ -11879,11 +12974,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Fully restores the player's HP, MP, and CP to their maximum values.
-	 * <p>
-	 * This method schedules the restoration to occur after a short delay (100ms).<br>
-	 * This ensures that the restoration applies after any stat modifications.
-	 * </p>
+	 * Restores the player's current health, mana, and chaos points.<br>
+	 * This method schedules a task to set these values to their maximum amounts.<br>
+	 * It provides a small delay to allow for stat recalculations.
 	 */
 	@Override
 	public void fullRestore()
@@ -11896,16 +12989,32 @@ public class Player extends Playable
 		}, 100 /* Compensate for recalculateStats task delay. */);
 	}
 	
+	/**
+	 * Retrieves the timestamp of the last access.<br>
+	 * This value represents when the actor was last active.
+	 * @return The {@code long} value of the last access time.
+	 */
 	public long getLastAccess()
 	{
 		return _lastAccess;
 	}
 	
+	/**
+	 * Updates the timestamp of the last access.<br>
+	 * This method sets the internal {@code _lastAccess} field.
+	 * @param lastAccess The new timestamp to set for the last access.
+	 */
 	protected void setLastAccess(long lastAccess)
 	{
 		_lastAccess = lastAccess;
 	}
 	
+	/**
+	 * Resurrects the actor and resets its status.<br>
+	 * This method cancels decay tasks and updates the player's state.<br>
+	 * It also teleports summons to the player if they are in a peace zone.<br>
+	 * Finally, it notifies the current instance of the revival.
+	 */
 	@Override
 	public void doRevive()
 	{
@@ -11956,8 +13065,9 @@ public class Player extends Playable
 		// Stop Tranquil Soul effect.
 		if (isAffectedBySkill(CommonSkill.TRANQUIL_SOUL.getId()))
 		{
-			getEffectList().stopSkillEffects(SkillFinishType.REMOVED, CommonSkill.TRANQUIL_SOUL.getSkill());
-			getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.H_DEATH_EFFECT_AVE);
+			final EffectList effectList = getEffectList();
+			effectList.stopSkillEffects(SkillFinishType.REMOVED, CommonSkill.TRANQUIL_SOUL.getSkill());
+			effectList.stopAbnormalVisualEffect(AbnormalVisualEffect.H_DEATH_EFFECT_AVE);
 		}
 		else
 		{
@@ -11967,6 +13077,11 @@ public class Player extends Playable
 		clearDamageTaken();
 	}
 	
+	/**
+	 * Revives the player and restores experience.<br>
+	 * This method calls {@code doRevive()} before applying the power.
+	 * @param revivePower The amount of experience to restore.
+	 */
 	@Override
 	public void doRevive(double revivePower)
 	{
@@ -11974,6 +13089,17 @@ public class Player extends Playable
 		restoreExp(revivePower);
 	}
 	
+	/**
+	 * Requests a resurrection for the player or their pet.<br>
+	 * This method checks if resurrection is allowed and calculates restoration values.<br>
+	 * It handles specific logic for pets, owners, and special items like Charm of Courage.
+	 * @param reviver The {@code Player} who is attempting to perform the resurrection.
+	 * @param isPet A boolean indicating if the target being resurrected is a pet.
+	 * @param power The power level used to calculate experience restoration.
+	 * @param reviveHp The percentage of health to restore.
+	 * @param reviveMp The percentage of mana to restore.
+	 * @param reviveCp The percentage of cp to restore.
+	 */
 	public void reviveRequest(Player reviver, boolean isPet, int power, int reviveHp, int reviveMp, int reviveCp)
 	{
 		if (isResurrectionBlocked())
@@ -12016,13 +13142,20 @@ public class Player extends Playable
 			
 			final long restoreExp = Math.round(((_expBeforeDeath - getExp()) * _revivePower) / 100);
 			final ConfirmDlg dlg = new ConfirmDlg(SystemMessageId.C1_IS_ATTEMPTING_TO_DO_A_RESURRECTION_THAT_RESTORES_S2_S3_XP_ACCEPT.getId());
-			dlg.getSystemMessage().addPcName(reviver);
-			dlg.getSystemMessage().addLong(restoreExp);
-			dlg.getSystemMessage().addInt(power);
+			final SystemMessage dlgSm = dlg.getSystemMessage();
+			dlgSm.addPcName(reviver);
+			dlgSm.addLong(restoreExp);
+			dlgSm.addInt(power);
 			sendPacket(dlg);
 		}
 	}
 	
+	/**
+	 * Processes the resurrection of a player or their pet.<br>
+	 * This method checks if a revive is requested and valid.<br>
+	 * It restores health, mana, and cp based on defined percentages.
+	 * @param answer The response value to determine if the revive action should proceed.
+	 */
 	public void reviveAnswer(int answer)
 	{
 		if ((_reviveRequested != 1) || (!isDead() && !_revivePet) || (_revivePet && (_pet != null) && !_pet.isDead()))
@@ -12071,7 +13204,9 @@ public class Player extends Playable
 		
 		if (_reviveHpPercent > 0)
 		{
-			final double amount = (effected.getMaxHp() * _reviveHpPercent) / 100;
+			// ResurrectionHpBonus effect bonus.
+			final double percent = Math.min(100, _reviveHpPercent + effected.getStat().getValue(Stat.RESURRECTION_HP_BONUS, 0));
+			final double amount = (effected.getMaxHp() * percent) / 100;
 			if (amount > 0)
 			{
 				effected.setCurrentHp(amount, true);
@@ -12103,22 +13238,39 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Checks if a revive has been requested.
+	 * @return {@code true} if the revive request is active, {@code false} otherwise.
+	 */
 	public boolean isReviveRequested()
 	{
 		return (_reviveRequested == 1);
 	}
 	
+	/**
+	 * Checks if the pet is currently in the process of being revived.
+	 * @return {@code true} if the pet is reviving, {@code false} otherwise.
+	 */
 	public boolean isRevivingPet()
 	{
 		return _revivePet;
 	}
 	
+	/**
+	 * Resets the revival request status.<br>
+	 * Sets {@code _reviveRequested} and {@code _revivePower} to {@code 0}.
+	 */
 	public void removeReviving()
 	{
 		_reviveRequested = 0;
 		_revivePower = 0;
 	}
 	
+	/**
+	 * Handles the logic for when an action request is processed.<br>
+	 * This method removes spawn and teleport protections from the player.<br>
+	 * It also checks if any pets or servitors need to be restored based on configuration.
+	 */
 	public void onActionRequest()
 	{
 		if (isSpawnProtected())
@@ -12129,14 +13281,15 @@ public class Player extends Playable
 				sendPacket(SystemMessageId.YOU_ARE_NO_LONGER_PROTECTED_FROM_AGGRESSIVE_MONSTERS);
 			}
 			
-			if (PlayerConfig.RESTORE_SERVITOR_ON_RECONNECT && !hasSummon() && CharSummonTable.getInstance().getServitors().containsKey(getObjectId()))
+			final int objectId = getObjectId();
+			if (PlayerConfig.RESTORE_SERVITOR_ON_RECONNECT && !hasSummon() && SummonInfoTable.getInstance().getServitors().containsKey(objectId))
 			{
-				CharSummonTable.getInstance().restoreServitor(this);
+				SummonInfoTable.getInstance().restoreServitor(this);
 			}
 			
-			if (PlayerConfig.RESTORE_PET_ON_RECONNECT && !hasSummon() && CharSummonTable.getInstance().getPets().containsKey(getObjectId()))
+			if (PlayerConfig.RESTORE_PET_ON_RECONNECT && !hasSummon() && SummonInfoTable.getInstance().getPets().containsKey(objectId))
 			{
-				CharSummonTable.getInstance().restorePet(this);
+				SummonInfoTable.getInstance().restorePet(this);
 			}
 		}
 		
@@ -12150,6 +13303,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Teleports the actor to a specific location.<br>
+	 * This method handles vehicle dismounting and height adjustments during teleportation.
+	 * @param loc The destination {@code ILocational} object.
+	 * @param allowRandomOffset Whether to apply a random offset to the destination coordinates.
+	 */
 	@Override
 	public void teleToLocation(ILocational loc, boolean allowRandomOffset)
 	{
@@ -12166,6 +13325,12 @@ public class Player extends Playable
 		super.teleToLocation(loc, allowRandomOffset);
 	}
 	
+	/**
+	 * This method is called when the player is teleported.<br>
+	 * It updates the last known position and revalidates the current zone.<br>
+	 * It handles pet movements, clears tamed beasts, and manages auto-play tasks.<br>
+	 * Finally, it broadcasts the new information to nearby players.
+	 */
 	@Override
 	public void onTeleported()
 	{
@@ -12251,12 +13416,23 @@ public class Player extends Playable
 		broadcastInfo();
 	}
 	
+	/**
+	 * Sets whether the character is currently in the process of teleporting.<br>
+	 * This state helps manage movement and interaction logic during transitions.
+	 * @param teleport The {@code boolean} value to set for the teleporting state.
+	 */
 	@Override
 	public void setTeleporting(boolean teleport)
 	{
 		setTeleporting(teleport, true);
 	}
 	
+	/**
+	 * Updates the teleporting status of the actor.<br>
+	 * This method also manages the {@code TeleportWatchdogTask} if enabled.
+	 * @param teleport Set to {@code true} to start teleporting or {@code false} to stop it.
+	 * @param useWatchDog Set to {@code true} to enable the watchdog timer logic.
+	 */
 	public void setTeleporting(boolean teleport, boolean useWatchDog)
 	{
 		super.setTeleporting(teleport);
@@ -12285,47 +13461,112 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Updates the last known server position of the actor.<br>
+	 * This method sets the {@code x}, {@code y}, and {@code z} coordinates.
+	 * @param x The new X coordinate.
+	 * @param y The new Y coordinate.
+	 * @param z The new Z coordinate.
+	 */
 	public void setLastServerPosition(int x, int y, int z)
 	{
 		_lastServerPosition.setXYZ(x, y, z);
 	}
 	
+	/**
+	 * Retrieves the last known position of the server.<br>
+	 * This method returns the coordinates stored in {@code _lastServerPosition}.
+	 * @return the last recorded {@code Location} object.
+	 */
 	public Location getLastServerPosition()
 	{
 		return _lastServerPosition;
 	}
 	
+	/**
+	 * Sets whether the blink effect is currently active.<br>
+	 * This updates the {@code _blinkActive} state for the actor.
+	 * @param value The boolean state to set for the blink effect.
+	 */
 	public void setBlinkActive(boolean value)
 	{
 		_blinkActive.set(value);
 	}
 	
+	/**
+	 * Checks if the blink effect is currently active.
+	 * @return {@code true} if the blink is active, {@code false} otherwise.
+	 */
 	public boolean isBlinkActive()
 	{
 		return _blinkActive.get();
 	}
 	
+	/**
+	 * Adds experience and skill points to the character.<br>
+	 * This method updates the player's stats safely using a lock.
+	 * @param addToExp The amount of experience to add.
+	 * @param addToSp The amount of skill points to add.
+	 */
 	@Override
-	public synchronized void addExpAndSp(double addToExp, double addToSp)
+	public void addExpAndSp(double addToExp, double addToSp)
 	{
-		getStat().addExpAndSp(addToExp, addToSp, false);
+		synchronized (_expSpLock)
+		{
+			getStat().addExpAndSp(addToExp, addToSp, false);
+		}
 	}
 	
-	public synchronized void addExpAndSp(double addToExp, double addToSp, boolean useVitality)
+	/**
+	 * Updates the experience and skill points for the character.<br>
+	 * This method handles the calculation based on the provided values.
+	 * @param addToExp The amount of experience to add.
+	 * @param addToSp The amount of skill points to add.
+	 * @param useVitality Whether to use vitality for the calculation.
+	 */
+	public void addExpAndSp(double addToExp, double addToSp, boolean useVitality)
 	{
-		getStat().addExpAndSp(addToExp, addToSp, useVitality);
+		synchronized (_expSpLock)
+		{
+			getStat().addExpAndSp(addToExp, addToSp, useVitality);
+		}
 	}
 	
+	/**
+	 * Removes experience and skill points from the player.<br>
+	 * This method updates the {@code PlayerStat} of the actor.
+	 * @param removeExp The amount of experience to subtract.
+	 * @param removeSp The amount of skill points to subtract.
+	 */
 	public void removeExpAndSp(long removeExp, long removeSp)
 	{
 		getStat().removeExpAndSp(removeExp, removeSp, true);
 	}
 	
+	/**
+	 * Removes experience and skill points from the character.<br>
+	 * This method updates the player's stats based on the provided values.<br>
+	 * It can optionally send a notification message to the player.
+	 * @param removeExp The amount of experience to subtract.
+	 * @param removeSp The amount of skill points to subtract.
+	 * @param sendMessage Whether to notify the player about this change.
+	 */
 	public void removeExpAndSp(long removeExp, long removeSp, boolean sendMessage)
 	{
 		getStat().removeExpAndSp(removeExp, removeSp, sendMessage);
 	}
 	
+	/**
+	 * Reduces the current health points of this entity based on an attack.<br>
+	 * It also notifies all tamed beasts that their owner has been attacked.
+	 * @param value The amount of damage to subtract from the health.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param skill The {@code Skill} used for the attack.
+	 * @param isDOT Whether the damage is a Damage Over Time effect.
+	 * @param directlyToHp Whether the damage applies directly to health points.
+	 * @param critical Whether the hit is a critical strike.
+	 * @param reflect Whether the damage should be reflected back to the attacker.
+	 */
 	@Override
 	public void reduceCurrentHp(double value, Creature attacker, Skill skill, boolean isDOT, boolean directlyToHp, boolean critical, boolean reflect)
 	{
@@ -12338,6 +13579,14 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Sends a snoop message to all registered listeners.<br>
+	 * This method creates a new {@code Snoop} object and broadcasts it along with the provided packet.
+	 * @param type The category of the snoop message.
+	 * @param name The name associated with the snoop.
+	 * @param text The content of the snoop message.
+	 * @param cs The {@code CreatureSay} packet to be sent to listeners.
+	 */
 	public void broadcastSnoop(ChatType type, String name, String text, CreatureSay cs)
 	{
 		if (_snoopListener.isEmpty())
@@ -12356,6 +13605,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Adds a {@code Player} to the snoop listener list.<br>
+	 * This method ensures that the player is only added if they are not already present.
+	 * @param pci The {@code Player} object to add.
+	 */
 	public void addSnooper(Player pci)
 	{
 		if (!_snoopListener.contains(pci))
@@ -12364,11 +13618,21 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Removes the player from the snoop listener.<br>
+	 * This stops the system from tracking this specific player's actions.
+	 * @param pci The {@code Player} object to remove.
+	 */
 	public void removeSnooper(Player pci)
 	{
 		_snoopListener.remove(pci);
 	}
 	
+	/**
+	 * Adds a player to the list of snooped players.<br>
+	 * This method checks if the {@code Player} is already present before adding it.
+	 * @param pci The {@code Player} object to be added.
+	 */
 	public void addSnooped(Player pci)
 	{
 		if (!_snoopedPlayer.contains(pci))
@@ -12377,21 +13641,50 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Removes a player from the list of snooped players.<br>
+	 * This method updates the internal tracking for {@code _snoopedPlayer}.
+	 * @param pci The {@code Player} to remove from the snooping list.
+	 */
 	public void removeSnooped(Player pci)
 	{
 		_snoopedPlayer.remove(pci);
 	}
 	
+	/**
+	 * Adds a specific action to the HTML action cache for a given scope.<br>
+	 * This method stores the {@code action} string in the internal map.
+	 * @param scope The {@code HtmlActionScope} that defines where the action belongs.
+	 * @param action The name of the action to be added.
+	 */
 	public void addHtmlAction(HtmlActionScope scope, String action)
 	{
-		_htmlActionCaches[scope.ordinal()].add(action);
+		synchronized (_htmlActionCaches)
+		{
+			_htmlActionCaches[scope.ordinal()].add(action);
+		}
 	}
 	
+	/**
+	 * Clears the cached HTML actions for a specific scope.<br>
+	 * This method removes all entries from the internal cache associated with the provided {@code HtmlActionScope}.
+	 * @param scope The {@code HtmlActionScope} used to identify which cache to clear.
+	 */
 	public void clearHtmlActions(HtmlActionScope scope)
 	{
-		_htmlActionCaches[scope.ordinal()].clear();
+		synchronized (_htmlActionCaches)
+		{
+			_htmlActionCaches[scope.ordinal()].clear();
+		}
 	}
 	
+	/**
+	 * Sets the origin object ID for an HTML action within a specific scope.<br>
+	 * This method updates the internal mapping for the provided {@code HtmlActionScope}.<br>
+	 * It ensures that the {@code npcObjId} is not less than {@code 0}.
+	 * @param scope The {@code HtmlActionScope} to update.
+	 * @param npcObjId The unique identifier of the NPC object.
+	 */
 	public void setHtmlActionOriginObjectId(HtmlActionScope scope, int npcObjId)
 	{
 		if (npcObjId < 0)
@@ -12402,18 +13695,32 @@ public class Player extends Playable
 		_htmlActionOriginObjectIds[scope.ordinal()] = npcObjId;
 	}
 	
+	/**
+	 * Retrieves the ID of the last object that triggered an HTML action.<br>
+	 * This value is used to track the origin of specific UI interactions.
+	 * @return the {@code int} identifier of the last source object.
+	 */
 	public int getLastHtmlActionOriginId()
 	{
 		return _lastHtmlActionOriginObjId;
 	}
 	
+	/**
+	 * Checks if the given action is valid based on a collection of cached actions.<br>
+	 * It compares the {@code action} against each entry in {@code actionIter}.<br>
+	 * The method returns {@code true} if a match is found or if the action starts with a known prefix.
+	 * @param actionIter The collection of allowed HTML actions to check against.
+	 * @param action The specific action string to validate.
+	 * @return {@code true} if the action is valid, otherwise {@code false}.
+	 */
 	private boolean validateHtmlAction(Iterable<String> actionIter, String action)
 	{
 		for (String cachedAction : actionIter)
 		{
-			if (cachedAction.charAt(cachedAction.length() - 1) == AbstractHtmlPacket.VAR_PARAM_START_CHAR)
+			final int length = cachedAction.length();
+			if (cachedAction.charAt(length - 1) == AbstractHtmlPacket.VAR_PARAM_START_CHAR)
 			{
-				if (action.startsWith(cachedAction.substring(0, cachedAction.length() - 1).trim()))
+				if (action.startsWith(cachedAction.substring(0, length - 1).trim()))
 				{
 					return true;
 				}
@@ -12428,22 +13735,22 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Check if the HTML action was sent in a HTML packet.<br>
-	 * If the HTML action was not sent for whatever reason, -1 is returned.<br>
-	 * Otherwise, the NPC object ID or 0 is returned.<br>
-	 * 0 means the HTML action was not bound to an NPC<br>
-	 * and no range checks need to be made.
-	 * @param action the HTML action to check
-	 * @return NPC object ID, 0 or -1
+	 * Checks if the provided action matches a cached HTML action.<br>
+	 * It compares the input string against all stored actions.
+	 * @param action The action string to validate.
+	 * @return The object ID of the matching origin, or -1 if no match is found.
 	 */
 	public int validateHtmlAction(String action)
 	{
-		for (int i = 0; i < _htmlActionCaches.length; ++i)
+		synchronized (_htmlActionCaches)
 		{
-			if (validateHtmlAction(_htmlActionCaches[i], action))
+			for (int i = 0; i < _htmlActionCaches.length; ++i)
 			{
-				_lastHtmlActionOriginObjId = _htmlActionOriginObjectIds[i];
-				return _lastHtmlActionOriginObjId;
+				if (validateHtmlAction(_htmlActionCaches[i], action))
+				{
+					_lastHtmlActionOriginObjId = _htmlActionOriginObjectIds[i];
+					return _lastHtmlActionOriginObjId;
+				}
 			}
 		}
 		
@@ -12451,25 +13758,19 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Performs following tests:
-	 * <ul>
-	 * <li>Inventory contains item</li>
-	 * <li>Item owner id == owner id</li>
-	 * <li>It is not pet control item while mounting pet or pet summoned</li>
-	 * <li>It is not active enchant item</li>
-	 * <li>It is not cursed weapon/item</li>
-	 * <li>It is not wear item</li>
-	 * </ul>
-	 * @param objectId item object id
-	 * @param itemProcessType the item process type
-	 * @return
+	 * Checks if an action can be performed on a specific item.<br>
+	 * It verifies ownership, current usage status, and special restrictions.
+	 * @param objectId The unique identifier of the item to check.
+	 * @param itemProcessType The type of operation being attempted on the item.
+	 * @return {@code true} if the action is allowed, {@code false} otherwise.
 	 */
 	public boolean validateItemManipulation(int objectId, ItemProcessType itemProcessType)
 	{
 		final Item item = _inventory.getItemByObjectId(objectId);
-		if ((item == null) || (item.getOwnerId() != getObjectId()))
+		final int myId = getObjectId();
+		if ((item == null) || (item.getOwnerId() != myId))
 		{
-			LOGGER.finest(getObjectId() + ": player tried to " + itemProcessType + " item he is not owner of.");
+			LOGGER.finest(myId + ": player tried to " + itemProcessType + " item he is not owner of.");
 			return false;
 		}
 		
@@ -12494,7 +13795,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return Returns the inBoat.
+	 * Checks if the actor is currently inside a boat.<br>
+	 * This method returns {@code true} if the vehicle is not {@code null} and is a boat.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the actor is in a boat, {@code false} otherwise.
 	 */
 	public boolean isInBoat()
 	{
@@ -12502,7 +13806,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return
+	 * Retrieves the {@code Boat} associated with this actor.<br>
+	 * This method casts the internal vehicle object to a {@code Boat}.
+	 * @return the {@code Boat} instance.
 	 */
 	public Boat getBoat()
 	{
@@ -12510,7 +13816,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return Returns the inAirShip.
+	 * Checks if the current actor is currently on an airship.<br>
+	 * This method verifies that a vehicle exists and is of the airship type.
+	 * @return {@code true} if the actor is on an airship, {@code false} otherwise.
 	 */
 	public boolean isInAirShip()
 	{
@@ -12518,28 +13826,48 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return
+	 * Retrieves the {@code AirShip} associated with this entity.<br>
+	 * This method casts the internal vehicle object to an {@code AirShip}.
+	 * @return the {@code AirShip} instance.
 	 */
 	public AirShip getAirShip()
 	{
 		return (AirShip) _vehicle;
 	}
 	
+	/**
+	 * Checks if the current vehicle is a {@code Shuttle}.
+	 * @return {@code true} if the actor is currently in a shuttle, {@code false} otherwise.
+	 */
 	public boolean isInShuttle()
 	{
 		return _vehicle instanceof Shuttle;
 	}
 	
+	/**
+	 * Retrieves the {@code Shuttle} object associated with this entity.<br>
+	 * This method casts the internal vehicle to a {@code Shuttle}.
+	 * @return the {@code Shuttle} instance.
+	 */
 	public Shuttle getShuttle()
 	{
 		return (Shuttle) _vehicle;
 	}
 	
+	/**
+	 * Retrieves the current vehicle associated with this actor.
+	 * @return the {@code Vehicle} object, or {@code null} if no vehicle is mounted.
+	 */
 	public Vehicle getVehicle()
 	{
 		return _vehicle;
 	}
 	
+	/**
+	 * Sets the current {@code Vehicle} for this actor.<br>
+	 * If the new value is {@code null}, it removes this actor from the previous vehicle.
+	 * @param v The {@code Vehicle} to assign.
+	 */
 	public void setVehicle(Vehicle v)
 	{
 		if ((v == null) && (_vehicle != null))
@@ -12550,52 +13878,61 @@ public class Player extends Playable
 		_vehicle = v;
 	}
 	
+	/**
+	 * Checks if the actor is currently inside a vehicle.<br>
+	 * Returns {@code true} if the actor is in a vehicle.<br>
+	 * Returns {@code false} otherwise.
+	 * @return {@code true} if the actor is in a vehicle, {@code false} otherwise.
+	 */
 	public boolean isInVehicle()
 	{
 		return _vehicle != null;
 	}
 	
+	/**
+	 * Sets whether the actor is currently in a crystallized state.<br>
+	 * This updates the {@code _inCrystallize} flag for the entity.
+	 * @param inCrystallize The new crystallization status to set.
+	 */
 	public void setInCrystallize(boolean inCrystallize)
 	{
 		_inCrystallize = inCrystallize;
 	}
 	
+	/**
+	 * Checks if the character is currently in a crystallized state.
+	 * @return {@code true} if the character is crystallized, {@code false} otherwise.
+	 */
 	public boolean isInCrystallize()
 	{
 		return _inCrystallize;
 	}
 	
 	/**
-	 * @return
+	 * Retrieves the current position of the actor while inside a vehicle.
+	 * @return the {@code Location} of the vehicle.
 	 */
 	public Location getInVehiclePosition()
 	{
 		return _inVehiclePosition;
 	}
 	
+	/**
+	 * Sets the current position of the actor while it is inside a vehicle.<br>
+	 * This updates the {@code _inVehiclePosition} field with the provided coordinates.
+	 * @param pt The new {@code Location} to set for the vehicle position.
+	 */
 	public void setInVehiclePosition(Location pt)
 	{
 		_inVehiclePosition = pt;
 	}
 	
 	/**
-	 * Manage the delete task of a Player (Leave Party, Unsummon pet, Save its inventory in the database, Remove it from the world...).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>If the Player is in observer mode, set its position to its position before entering in observer mode</li>
-	 * <li>Set the online Flag to True or False and update the characters table of the database with online status and lastAccess</li>
-	 * <li>Stop the HP/MP/CP Regeneration task</li>
-	 * <li>Cancel Crafting, Attack or Cast</li>
-	 * <li>Remove the Player from the world</li>
-	 * <li>Stop Party and Unsummon Pet</li>
-	 * <li>Update database with items in its inventory and remove them from the world</li>
-	 * <li>Remove all WorldObject from _knownObjects and _knownPlayer of the Creature then cancel Attak or Cast and notify AI</li>
-	 * <li>Close the connection with the client</li>
-	 * </ul>
-	 * <br>
-	 * Remember this method is not to be used to half-ass disconnect players! This method is dedicated only to erase the player from the world.<br>
-	 * If you intend to disconnect a player please use {@link Disconnection}
+	 * Performs a full cleanup of the player's state.<br>
+	 * This method handles logout logic including database updates and stopping active tasks.<br>
+	 * It removes the player from various world systems like parties, clans, and matching rooms.<br>
+	 * All inventory items and variables are saved before the player is removed from the world.
+	 * @return {@code true} if the deletion process was successful.
 	 */
 	@Override
 	public boolean deleteMe()
@@ -12631,7 +13968,7 @@ public class Player extends Playable
 			}
 			
 			setOnlineStatus(false, true);
-			CharInfoTable.getInstance().setLastAccess(getObjectId(), System.currentTimeMillis());
+			PlayerInfoTable.getInstance().setLastAccess(getObjectId(), System.currentTimeMillis());
 		}
 		catch (Exception e)
 		{
@@ -12664,8 +14001,17 @@ public class Player extends Playable
 		
 		try
 		{
+			AerialCleftManager.getInstance().onLogout(this);
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.SEVERE, "deleteMe()", e);
+		}
+		
+		try
+		{
 			_isOnline = false;
-			_offlinePlay = false;
+			_offlineMode.setPlayRunning(false);
 			abortAttack();
 			abortCast();
 			stopMove(null);
@@ -12740,7 +14086,7 @@ public class Player extends Playable
 		// Recommendations must be saved before task (timer) is canceled.
 		try
 		{
-			storeRecommendations();
+			_recommendations.store();
 		}
 		catch (Exception e)
 		{
@@ -12750,8 +14096,8 @@ public class Player extends Playable
 		// Make sure relic/doll data is stored.
 		try
 		{
-			storeRelics();
-			storeRelicCollections();
+			_relics.store();
+			_relics.storeCollections();
 		}
 		catch (Exception e)
 		{
@@ -12815,7 +14161,7 @@ public class Player extends Playable
 			}
 		}
 		
-		stopCubics();
+		_cubics.stopAll();
 		
 		// Remove the Player from the world.
 		try
@@ -12856,6 +14202,9 @@ public class Player extends Playable
 					s.setRestoreSummon(true);
 					s.unSummon(this);
 				});
+				
+				// Servitors have stored their effects to the database during unSummon, so the in-memory cache for this player can be released now.
+				SummonEffectTable.getInstance().removeServitorEffects(getObjectId());
 			}
 			catch (Exception e)
 			{
@@ -12906,7 +14255,7 @@ public class Player extends Playable
 		{
 			// Check if the Player is in observer mode to set its position to its position.
 			// before entering in observer mode.
-			if (_observerMode)
+			if (_observerMode.isActive())
 			{
 				setLocationInvisible(_lastLoc);
 			}
@@ -12937,7 +14286,7 @@ public class Player extends Playable
 		
 		try
 		{
-			stopCubics();
+			_cubics.stopAll();
 		}
 		catch (Exception e)
 		{
@@ -13026,7 +14375,7 @@ public class Player extends Playable
 		
 		try
 		{
-			notifyFriends(FriendStatus.MODE_OFFLINE);
+			_friends.notifyStatus(FriendStatus.MODE_OFFLINE);
 			_blockList.playerLogout();
 		}
 		catch (Exception e)
@@ -13043,6 +14392,12 @@ public class Player extends Playable
 		return super.deleteMe();
 	}
 	
+	/**
+	 * Retrieves the maximum inventory capacity for the player.<br>
+	 * This value depends on the player's race and GM status.<br>
+	 * It also includes bonuses from the {@code Stat.INVENTORY_NORMAL} stat.
+	 * @return the total inventory limit as an {@code int}.
+	 */
 	public int getInventoryLimit()
 	{
 		int ivlim;
@@ -13063,6 +14418,12 @@ public class Player extends Playable
 		return ivlim;
 	}
 	
+	/**
+	 * Retrieves the total warehouse slot limit for the player.<br>
+	 * The base limit depends on whether the character is a {@code DWARF}.<br>
+	 * It also adds any bonus slots from the {@code STORAGE_PRIVATE} stat.
+	 * @return The total number of available warehouse slots as an {@code int}.
+	 */
 	public int getWareHouseLimit()
 	{
 		int whlim;
@@ -13079,6 +14440,11 @@ public class Player extends Playable
 		return whlim;
 	}
 	
+	/**
+	 * Retrieves the maximum number of items a player can sell in a private store.<br>
+	 * This value depends on the player's race and their current trade sell stat.
+	 * @return The total calculated limit for private store sales.
+	 */
 	public int getPrivateSellStoreLimit()
 	{
 		int pslim;
@@ -13095,6 +14461,11 @@ public class Player extends Playable
 		return pslim;
 	}
 	
+	/**
+	 * Retrieves the maximum number of items a player can buy from a private store.<br>
+	 * This value depends on the player's race and their current trade buy stat.
+	 * @return The total calculated purchase limit as an {@code int}.
+	 */
 	public int getPrivateBuyStoreLimit()
 	{
 		int pblim;
@@ -13111,22 +14482,10 @@ public class Player extends Playable
 		return pblim;
 	}
 	
-	public int getDwarfRecipeLimit()
-	{
-		int recdlim = PlayerConfig.DWARF_RECIPE_LIMIT;
-		recdlim += (int) getStat().getValue(Stat.RECIPE_DWARVEN, 0);
-		return recdlim;
-	}
-	
-	public int getCommonRecipeLimit()
-	{
-		int recclim = PlayerConfig.COMMON_RECIPE_LIMIT;
-		recclim += (int) getStat().getValue(Stat.RECIPE_COMMON, 0);
-		return recclim;
-	}
-	
 	/**
-	 * @return Returns the mountNpcId.
+	 * Retrieves the unique identifier of the mount NPC.<br>
+	 * This value identifies which specific mount is currently being used.
+	 * @return The {@code int} ID of the mount NPC.
 	 */
 	public int getMountNpcId()
 	{
@@ -13134,34 +14493,98 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return Returns the mountLevel.
+	 * Retrieves the P. Atk. of the ridden mount, the rider's worn items do not count.<br>
+	 * A rider more than 5 levels below the mount loses 50% plus 5% per additional level.
+	 * @return the ridden P. Atk., or 0 when not riding a mount with ride stats.
+	 */
+	public double getRidePAtk()
+	{
+		final PetLevelData data = getRideData();
+		if ((data == null) || (data.getPAtkOnRide() <= 0))
+		{
+			return 0;
+		}
+		
+		final int levelGap = getMountLevel() - getLevel();
+		return (levelGap > 5) ? data.getPAtkOnRide() * Math.max(0, 0.5 - (0.05 * (levelGap - 6))) : data.getPAtkOnRide();
+	}
+	
+	/**
+	 * Retrieves the M. Atk. of the ridden mount, the rider's worn items do not count.
+	 * @return the ridden M. Atk., or 0 when not riding a mount with ride stats.
+	 */
+	public double getRideMAtk()
+	{
+		final PetLevelData data = getRideData();
+		return (data == null) ? 0 : data.getMAtkOnRide();
+	}
+	
+	/**
+	 * Retrieves the attack speed of the ridden mount, the rider's worn items do not count.
+	 * @return the ridden attack speed, or 0 when not riding a mount with ride stats.
+	 */
+	public double getRideAttackSpeed()
+	{
+		final PetLevelData data = getRideData();
+		return (data == null) ? 0 : data.getAttackSpeedOnRide();
+	}
+	
+	/**
+	 * Retrieves the level data of the ridden mount.
+	 * @return the {@code PetLevelData} of the mount, or {@code null} when not riding.
+	 */
+	private PetLevelData getRideData()
+	{
+		return isMounted() ? PetData.getInstance().getPetLevelData(getMountNpcId(), getMountLevel()) : null;
+	}
+	
+	/**
+	 * Retrieves the current level of the player's mount.
+	 * @return The integer value representing the mount level.
 	 */
 	public int getMountLevel()
 	{
 		return _mountLevel;
 	}
 	
+	/**
+	 * Updates the unique identifier for the current mount.<br>
+	 * This method sets the {@code _mountObjectID} field to a new value.
+	 * @param newID The new ID to assign to the mount.
+	 */
 	public void setMountObjectID(int newID)
 	{
 		_mountObjectID = newID;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the current mount.<br>
+	 * This value represents the {@code objectId} of the mount being ridden.
+	 * @return The {@code int} ID of the mount.
+	 */
 	public int getMountObjectID()
 	{
 		return _mountObjectID;
 	}
 	
+	/**
+	 * Retrieves the skill currently waiting in the queue.<br>
+	 * This method returns the {@code SkillUseHolder} object for the next skill to be executed.
+	 * @return the current {@code SkillUseHolder} or {@code null} if no skill is queued.
+	 */
 	public SkillUseHolder getQueuedSkill()
 	{
 		return _queuedSkill;
 	}
 	
 	/**
-	 * Create a new SkillUseHolder object and queue it in the player _queuedSkill.
-	 * @param queuedSkill
-	 * @param item
-	 * @param ctrlPressed
-	 * @param shiftPressed
+	 * Sets the skill that is currently queued for use.<br>
+	 * If {@code queuedSkill} is {@code null}, it clears the current queue.<br>
+	 * Otherwise, it creates a new {@code SkillUseHolder} with the provided details.
+	 * @param queuedSkill The {@code Skill} to be executed next.
+	 * @param item The {@code Item} used to trigger the skill.
+	 * @param ctrlPressed Whether the {@code Ctrl} key was held during activation.
+	 * @param shiftPressed Whether the {@code Shift} key was held during activation.
 	 */
 	public void setQueuedSkill(Skill queuedSkill, Item item, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -13174,38 +14597,74 @@ public class Player extends Playable
 		_queuedSkill = new SkillUseHolder(queuedSkill, item, ctrlPressed, shiftPressed);
 	}
 	
+	/**
+	 * Checks if the alter skill is currently active.
+	 * @return {@code true} if the skill is active, {@code false} otherwise.
+	 */
 	public boolean isAlterSkillActive()
 	{
 		return _alterSkillActive;
 	}
 	
+	/**
+	 * Sets whether the alter skill is currently active.<br>
+	 * This updates the {@code _alterSkillActive} state for the actor.
+	 * @param alterSkillActive The new status to set as {@code true} or {@code false}.
+	 */
 	public void setAlterSkillActive(boolean alterSkillActive)
 	{
 		_alterSkillActive = alterSkillActive;
 	}
 	
 	/**
-	 * @return {@code true} if player is jailed, {@code false} otherwise.
+	 * Checks if the actor is currently under a jail punishment.<br>
+	 * This method verifies punishments for the character, account, IP address, and hardware ID.
+	 * @return {@code true} if any of these identifiers are jailed, {@code false} otherwise.
 	 */
 	public boolean isJailed()
 	{
-		return PunishmentManager.getInstance().hasPunishment(getObjectId(), PunishmentAffect.CHARACTER, PunishmentType.JAIL) //
-			|| PunishmentManager.getInstance().hasPunishment(getAccountName(), PunishmentAffect.ACCOUNT, PunishmentType.JAIL) //
-			|| PunishmentManager.getInstance().hasPunishment(getIPAddress(), PunishmentAffect.IP, PunishmentType.JAIL) //
-			|| ((_client != null) && (_client.getHardwareInfo() != null) && PunishmentManager.getInstance().hasPunishment(_client.getHardwareInfo().getMacAddress(), PunishmentAffect.HWID, PunishmentType.JAIL));
+		if (PunishmentManager.getInstance().hasPunishment(getObjectId(), PunishmentAffect.CHARACTER, PunishmentType.JAIL) || PunishmentManager.getInstance().hasPunishment(getAccountName(), PunishmentAffect.ACCOUNT, PunishmentType.JAIL) || PunishmentManager.getInstance().hasPunishment(getIPAddress(), PunishmentAffect.IP, PunishmentType.JAIL))
+		{
+			return true;
+		}
+		
+		if (_client == null)
+		{
+			return false;
+		}
+		
+		final ClientHardwareInfoHolder hwInfo = _client.getHardwareInfo();
+		return (hwInfo != null) && PunishmentManager.getInstance().hasPunishment(hwInfo.getMacAddress(), PunishmentAffect.HWID, PunishmentType.JAIL);
 	}
 	
 	/**
-	 * @return {@code true} if player is chat banned, {@code false} otherwise.
+	 * Checks if the player is currently restricted from using chat.<br>
+	 * This method verifies punishments for the character, account, IP address, and hardware ID.
+	 * @return {@code true} if any of these identifiers are banned from chatting, {@code false} otherwise.
 	 */
 	public boolean isChatBanned()
 	{
-		return PunishmentManager.getInstance().hasPunishment(getObjectId(), PunishmentAffect.CHARACTER, PunishmentType.CHAT_BAN) //
-			|| PunishmentManager.getInstance().hasPunishment(getAccountName(), PunishmentAffect.ACCOUNT, PunishmentType.CHAT_BAN) //
-			|| PunishmentManager.getInstance().hasPunishment(getIPAddress(), PunishmentAffect.IP, PunishmentType.CHAT_BAN) //
-			|| ((_client != null) && (_client.getHardwareInfo() != null) && PunishmentManager.getInstance().hasPunishment(_client.getHardwareInfo().getMacAddress(), PunishmentAffect.HWID, PunishmentType.CHAT_BAN));
+		if (PunishmentManager.getInstance().hasPunishment(getObjectId(), PunishmentAffect.CHARACTER, PunishmentType.CHAT_BAN) || PunishmentManager.getInstance().hasPunishment(getAccountName(), PunishmentAffect.ACCOUNT, PunishmentType.CHAT_BAN) || PunishmentManager.getInstance().hasPunishment(getIPAddress(), PunishmentAffect.IP, PunishmentType.CHAT_BAN))
+		{
+			return true;
+		}
+		
+		if (_client == null)
+		{
+			return false;
+		}
+		
+		final ClientHardwareInfoHolder hwInfo = _client.getHardwareInfo();
+		return (hwInfo != null) && PunishmentManager.getInstance().hasPunishment(hwInfo.getMacAddress(), PunishmentAffect.HWID, PunishmentType.CHAT_BAN);
 	}
 	
+	/**
+	 * Starts a recurring task to manage the player's fame.<br>
+	 * This method checks if the fame system is enabled and if the player meets the level requirements.<br>
+	 * If valid, it schedules a {@code FameTask} using the provided delay and rate.
+	 * @param delay The initial delay in milliseconds before the task starts.
+	 * @param fameFixRate The rate at which the fame fix is applied.
+	 */
 	public void startFameTask(long delay, int fameFixRate)
 	{
 		if (!PlayerConfig.FAME_SYSTEM_ENABLED)
@@ -13224,6 +14683,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Stops the active fame task for this player.<br>
+	 * This method cancels the {@code _fameTask} if it is currently running.<br>
+	 * It then sets the {@code _fameTask} reference to {@code null}.
+	 */
 	public void stopFameTask()
 	{
 		if (_fameTask != null)
@@ -13233,44 +14697,77 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Retrieves the current power grade of the actor.
+	 * @return the {@code int} value representing the power grade.
+	 */
 	public int getPowerGrade()
 	{
 		return _powerGrade;
 	}
 	
+	/**
+	 * Sets the current power grade for the actor.<br>
+	 * This value determines the character's power level.
+	 * @param power The new power grade to assign.
+	 */
 	public void setPowerGrade(int power)
 	{
 		_powerGrade = power;
 	}
 	
+	/**
+	 * Checks if the character has a cursed weapon equipped.<br>
+	 * Returns {@code true} if a cursed weapon is currently active.<br>
+	 * Returns {@code false} otherwise.
+	 * @return {@code true} if a cursed weapon is equipped, {@code false} otherwise.
+	 */
 	public boolean isCursedWeaponEquipped()
 	{
 		return _cursedWeaponEquippedId != 0;
 	}
 	
+	/**
+	 * Sets the unique identifier for the currently equipped cursed weapon.<br>
+	 * This updates the {@code _cursedWeaponEquippedId} field.
+	 * @param value The ID of the cursed weapon to equip.
+	 */
 	public void setCursedWeaponEquippedId(int value)
 	{
 		_cursedWeaponEquippedId = value;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the currently equipped cursed weapon.
+	 * @return The {@code int} ID of the cursed weapon.
+	 */
 	public int getCursedWeaponEquippedId()
 	{
 		return _cursedWeaponEquippedId;
 	}
 	
+	/**
+	 * Checks if a combat flag is currently equipped.
+	 * @return {@code true} if the flag ID is not {@code null}, otherwise {@code false}.
+	 */
 	public boolean isCombatFlagEquipped()
 	{
 		return _combatFlagEquippedId;
 	}
 	
+	/**
+	 * Sets the ID of the equipped combat flag.<br>
+	 * This updates the {@code _combatFlagEquippedId} field.
+	 * @param value The unique identifier for the combat flag.
+	 */
 	public void setCombatFlagEquipped(boolean value)
 	{
 		_combatFlagEquippedId = value;
 	}
 	
 	/**
-	 * Returns the Number of Souls this Player got.
-	 * @return
+	 * Retrieves the current number of charged souls.
+	 * @return The total count of {@code _souls}.
 	 */
 	public int getChargedSouls()
 	{
@@ -13278,8 +14775,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Increase Souls
-	 * @param count
+	 * Increases the current soul count of the player.<br>
+	 * Sends a system message to notify the player of the change.<br>
+	 * Restarts the soul task and updates the status packet.
+	 * @param count The amount of souls to add.
 	 */
 	public void increaseSouls(int count)
 	{
@@ -13293,9 +14792,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Decreases existing Souls.
-	 * @param count
-	 * @return
+	 * Reduces the current amount of souls by a specific value.<br>
+	 * Ensures that the soul count does not drop below {@code 0}.<br>
+	 * Updates the soul task status and sends a status update packet.
+	 * @param count The number of souls to remove from the character.
+	 * @return Always returns {@code true} after processing the reduction.
 	 */
 	public boolean decreaseSouls(int count)
 	{
@@ -13319,7 +14820,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Clear out all Souls from this Player
+	 * Resets the current soul count to {@code 0}.<br>
+	 * Stops any active soul tasks.<br>
+	 * Sends an {@code EtcStatusUpdate} packet to update the client.
 	 */
 	public void clearSouls()
 	{
@@ -13329,7 +14832,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Starts/Restarts the SoulTask to Clear Souls after 10 Mins.
+	 * Restarts the soul task for this entity.<br>
+	 * It cancels any existing {@code _soulTask} if it is not {@code null}.<br>
+	 * A new {@code ResetSoulsTask} is then scheduled to run after 600,000 milliseconds.
 	 */
 	private void restartSoulTask()
 	{
@@ -13343,7 +14848,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Stops the Clearing Task.
+	 * Stops the active soul task for this entity.<br>
+	 * This method cancels the {@code _soulTask} if it is not {@code null}.<br>
+	 * It then sets the {@code _soulTask} reference to {@code null}.
 	 */
 	public void stopSoulTask()
 	{
@@ -13354,93 +14861,34 @@ public class Player extends Playable
 		}
 	}
 	
-	public int getShilensBreathDebuffLevel()
+	/**
+	 * Retrieves the {@code DeathPenalty} of this player.
+	 * @return the {@code DeathPenalty} of this player.
+	 */
+	public DeathPenalty getDeathPenalty()
 	{
-		final BuffInfo buff = getEffectList().getBuffInfoBySkillId(CommonSkill.SHILENS_BREATH.getId());
-		return buff == null ? 0 : buff.getSkill().getLevel();
+		return _deathPenalty;
 	}
 	
-	public void calculateShilensBreathDebuffLevel(Creature killer)
-	{
-		if (killer == null)
-		{
-			LOGGER.warning(this + " called calculateShilensBreathDebuffLevel with killer null!");
-			return;
-		}
-		
-		if (isResurrectSpecialAffected() || isLucky() || isBlockedFromDeathPenalty() || isInsideZone(ZoneId.PVP) || isInsideZone(ZoneId.SIEGE) || isGM())
-		{
-			return;
-		}
-		
-		double percent = 1.0;
-		if (killer.isRaid())
-		{
-			percent *= getStat().getValue(Stat.REDUCE_DEATH_PENALTY_BY_RAID, 1);
-		}
-		else if (killer.isMonster())
-		{
-			percent *= getStat().getValue(Stat.REDUCE_DEATH_PENALTY_BY_MOB, 1);
-		}
-		else if (killer.isPlayable())
-		{
-			percent *= getStat().getValue(Stat.REDUCE_DEATH_PENALTY_BY_PVP, 1);
-		}
-		
-		if (((killer.isNpc() && killer.asNpc().getTemplate().isDeathPenalty()) || (Rnd.get(1, 100) <= ((PlayerConfig.DEATH_PENALTY_CHANCE) * percent))) && (!killer.isPlayable() || (getReputation() < 0)))
-		{
-			increaseShilensBreathDebuff();
-		}
-	}
-	
-	public void increaseShilensBreathDebuff()
-	{
-		int nextLv = getShilensBreathDebuffLevel() + 1;
-		if (nextLv > 5)
-		{
-			nextLv = 5;
-		}
-		
-		final Skill skill = SkillData.getInstance().getSkill(CommonSkill.SHILENS_BREATH.getId(), nextLv);
-		if (skill != null)
-		{
-			skill.applyEffects(this, this);
-			sendPacket(new SystemMessage(SystemMessageId.YOU_VE_BEEN_AFFLICTED_BY_SHILLIEN_S_BREATH_LEVEL_S1).addInt(nextLv));
-		}
-	}
-	
-	public void decreaseShilensBreathDebuff()
-	{
-		final int nextLv = getShilensBreathDebuffLevel() - 1;
-		if (nextLv > 0)
-		{
-			final Skill skill = SkillData.getInstance().getSkill(CommonSkill.SHILENS_BREATH.getId(), nextLv);
-			skill.applyEffects(this, this);
-			sendPacket(new SystemMessage(SystemMessageId.YOU_VE_BEEN_AFFLICTED_BY_SHILLIEN_S_BREATH_LEVEL_S1).addInt(nextLv));
-		}
-		else
-		{
-			sendPacket(SystemMessageId.SHILLIEN_S_BREATH_HAS_BEEN_PURIFIED);
-		}
-	}
-	
-	public void setShilensBreathDebuffLevel(int level)
-	{
-		if (level > 0)
-		{
-			final Skill skill = SkillData.getInstance().getSkill(CommonSkill.SHILENS_BREATH.getId(), level);
-			skill.applyEffects(this, this);
-			sendPacket(new SystemMessage(SystemMessageId.YOU_VE_BEEN_AFFLICTED_BY_SHILLIEN_S_BREATH_LEVEL_S1).addInt(level));
-		}
-	}
-	
+	/**
+	 * Sends a damage message to the target creature.<br>
+	 * Handles logic for missed attacks, critical hits, and blocked damage.<br>
+	 * Updates Olympiad progress if applicable.
+	 * @param target The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param crit Whether the hit was a critical strike.
+	 * @param miss Whether the attack failed to hit the target.
+	 */
 	@Override
 	public void sendDamageMessage(Creature target, Skill skill, int damage, boolean crit, boolean miss)
 	{
 		// Check if hit is missed.
 		if (miss)
 		{
-			sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), 0, ExDamagePopUp.DODGE));
+			final int objectId = getObjectId();
+			final int targetObjectId = target.getObjectId();
+			sendPacket(new ExDamagePopUp(objectId, targetObjectId, 0, ExDamagePopUp.DODGE));
 			// target.sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), 0, ExDamagePopUp.DODGE));
 			
 			if (skill == null)
@@ -13459,7 +14907,7 @@ public class Player extends Playable
 			}
 			else
 			{
-				sendPacket(new ExMagicAttackInfo(getObjectId(), target.getObjectId(), ExMagicAttackInfo.EVADED));
+				sendPacket(new ExMagicAttackInfo(objectId, targetObjectId, ExMagicAttackInfo.EVADED));
 			}
 			return;
 		}
@@ -13480,17 +14928,19 @@ public class Player extends Playable
 			
 			if (skill != null)
 			{
+				final int objectId = getObjectId();
+				final int targetObjectId = target.getObjectId();
 				if (skill.isMagic())
 				{
-					sendPacket(new ExMagicAttackInfo(getObjectId(), target.getObjectId(), ExMagicAttackInfo.M_CRITICAL));
+					sendPacket(new ExMagicAttackInfo(objectId, targetObjectId, ExMagicAttackInfo.M_CRITICAL));
 				}
 				else if (skill.isPhysical())
 				{
-					sendPacket(new ExMagicAttackInfo(getObjectId(), target.getObjectId(), ExMagicAttackInfo.P_CRITICAL));
+					sendPacket(new ExMagicAttackInfo(objectId, targetObjectId, ExMagicAttackInfo.P_CRITICAL));
 				}
 				else
 				{
-					sendPacket(new ExMagicAttackInfo(getObjectId(), target.getObjectId(), ExMagicAttackInfo.CRITICAL));
+					sendPacket(new ExMagicAttackInfo(objectId, targetObjectId, ExMagicAttackInfo.CRITICAL));
 				}
 			}
 		}
@@ -13502,23 +14952,31 @@ public class Player extends Playable
 		
 		if ((target.isHpBlocked() && !target.isNpc()) || (target.isPlayer() && target.isAffected(EffectFlag.DUELIST_FURY) && !isAffected(EffectFlag.FACEOFF)) || target.isInvul())
 		{
+			final int objectId = getObjectId();
+			final int targetObjectId = target.getObjectId();
 			if (skill == null)
 			{
-				sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), 0, ExDamagePopUp.IMMUNE));
+				sendPacket(new ExDamagePopUp(objectId, targetObjectId, 0, ExDamagePopUp.IMMUNE));
 				// target.sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), 0, ExDamagePopUp.IMMUNE));
 			}
 			else
 			{
-				sendPacket(new ExMagicAttackInfo(getObjectId(), target.getObjectId(), ExMagicAttackInfo.RESISTED));
-				// target.sendPacket(new ExMagicAttackInfo(getObjectId(), target.getObjectId(), ExMagicAttackInfo.RESISTED));
+				sendPacket(new ExMagicAttackInfo(objectId, targetObjectId, ExMagicAttackInfo.RESISTED));
+				// target.sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), 0, ExDamagePopUp.RESISTED));
 			}
 			
 			sendPacket(SystemMessageId.THE_ATTACK_HAS_BEEN_BLOCKED);
+			if (skill != null)
+			{
+				sendPacket(new ExMagicAttackInfo(getObjectId(), target.getObjectId(), ExMagicAttackInfo.BLOCKED));
+			}
 		}
 		else if (target.isDoor() || (target instanceof ControlTower))
 		{
-			sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), damage, ExDamagePopUp.NORMAL_ATTACK));
-			target.sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), damage, ExDamagePopUp.NORMAL_ATTACK));
+			final int objectId = getObjectId();
+			final int targetObjectId = target.getObjectId();
+			sendPacket(new ExDamagePopUp(objectId, targetObjectId, damage, ExDamagePopUp.NORMAL_ATTACK));
+			target.sendPacket(new ExDamagePopUp(objectId, targetObjectId, damage, ExDamagePopUp.NORMAL_ATTACK));
 			
 			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_VE_HIT_FOR_S1_DAMAGE);
 			sm.addInt(damage);
@@ -13526,20 +14984,22 @@ public class Player extends Playable
 		}
 		else if (this != target)
 		{
+			final int objectId = getObjectId();
+			final int targetObjectId = target.getObjectId();
 			if (crit)
 			{
-				sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), damage, ExDamagePopUp.CRITICAL));
-				target.sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), damage, ExDamagePopUp.CRITICAL));
+				sendPacket(new ExDamagePopUp(objectId, targetObjectId, damage, ExDamagePopUp.CRITICAL));
+				target.sendPacket(new ExDamagePopUp(objectId, targetObjectId, damage, ExDamagePopUp.CRITICAL));
 			}
 			else if (skill != null)
 			{
-				sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), damage, ExDamagePopUp.SKILL_HIT));
-				target.sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), damage, ExDamagePopUp.SKILL_HIT));
+				sendPacket(new ExDamagePopUp(objectId, targetObjectId, damage, ExDamagePopUp.SKILL_HIT));
+				target.sendPacket(new ExDamagePopUp(objectId, targetObjectId, damage, ExDamagePopUp.SKILL_HIT));
 			}
 			else
 			{
-				sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), damage, ExDamagePopUp.NORMAL_ATTACK));
-				target.sendPacket(new ExDamagePopUp(getObjectId(), target.getObjectId(), damage, ExDamagePopUp.NORMAL_ATTACK));
+				sendPacket(new ExDamagePopUp(objectId, targetObjectId, damage, ExDamagePopUp.NORMAL_ATTACK));
+				target.sendPacket(new ExDamagePopUp(objectId, targetObjectId, damage, ExDamagePopUp.NORMAL_ATTACK));
 			}
 			
 			final SystemMessage sm = new SystemMessage(SystemMessageId.C1_HAS_DEALT_S3_DAMAGE_TO_C2);
@@ -13558,13 +15018,15 @@ public class Player extends Playable
 			
 			sm.addString(targetName);
 			sm.addInt(damage);
-			sm.addPopup(target.getObjectId(), getObjectId(), -damage);
+			sm.addPopup(targetObjectId, objectId, -damage);
 			sendPacket(sm);
 		}
 	}
 	
 	/**
-	 * @param npcId
+	 * Sets the unique identifier for the Agathion.<br>
+	 * This value links the player to a specific NPC.
+	 * @param npcId The {@code int} ID of the Agathion.
 	 */
 	public void setAgathionId(int npcId)
 	{
@@ -13572,23 +15034,42 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return
+	 * Retrieves the unique identifier for the Agathion.
+	 * @return the {@code int} ID of the Agathion.
 	 */
 	public int getAgathionId()
 	{
 		return _agathionId;
 	}
 	
+	/**
+	 * Retrieves the current vitality points for the actor.<br>
+	 * This value is fetched from the {@code PlayerStat} object.
+	 * @return The number of vitality points as an {@code int}.
+	 */
 	public int getVitalityPoints()
 	{
 		return getStat().getVitalityPoints();
 	}
 	
+	/**
+	 * Updates the vitality points for the character.<br>
+	 * This method modifies the underlying {@code PlayerStat} object.
+	 * @param points The new amount of vitality points to set.
+	 * @param quiet If {@code true}, the change will not trigger any notifications.
+	 */
 	public void setVitalityPoints(int points, boolean quiet)
 	{
 		getStat().setVitalityPoints(points, quiet);
 	}
 	
+	/**
+	 * Updates the vitality points for the character.<br>
+	 * This method modifies the current vitality values based on the provided parameters.
+	 * @param points The amount of vitality points to add or subtract.
+	 * @param useRates Whether to apply specific rate multipliers to the points.
+	 * @param quiet Whether to suppress any visual feedback or messages during the update.
+	 */
 	public void updateVitalityPoints(int points, boolean useRates, boolean quiet)
 	{
 		if ((_huntPass != null) && _huntPass.toggleSayha())
@@ -13599,6 +15080,11 @@ public class Player extends Playable
 		getStat().updateVitalityPoints(points, useRates, quiet);
 	}
 	
+	/**
+	 * Checks all paperdoll slots for valid equipment.<br>
+	 * Unequips items that no longer meet their required conditions.<br>
+	 * Sends a notification to the player if an item is removed.
+	 */
 	public void checkItemRestriction()
 	{
 		for (int i = 0; i < Inventory.PAPERDOLL_TOTALSLOTS; i++)
@@ -13636,34 +15122,61 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Adds a new transformation skill to the actor.<br>
+	 * This method stores the {@code Skill} object using its unique ID as the key.
+	 * @param skill The {@code Skill} object to be added.
+	 */
 	public void addTransformSkill(Skill skill)
 	{
 		_transformSkills.put(skill.getId(), skill);
 	}
 	
+	/**
+	 * Checks if the actor possesses a specific transform skill.<br>
+	 * It verifies if the provided {@code Skill} object matches the one stored in the internal map.
+	 * @param skill The {@code Skill} to check for.
+	 * @return {@code true} if the actor has this transform skill, {@code false} otherwise.
+	 */
 	public boolean hasTransformSkill(Skill skill)
 	{
 		return _transformSkills.get(skill.getId()) == skill;
 	}
 	
+	/**
+	 * Checks if the actor has any transformation skills.<br>
+	 * Returns {@code true} if the {@code transformSkills} list is not empty.<br>
+	 * Returns {@code false} if no transformation skills are available.
+	 * @return a boolean indicating if transformation skills exist.
+	 */
 	public boolean hasTransformSkills()
 	{
 		return !_transformSkills.isEmpty();
 	}
 	
+	/**
+	 * Retrieves all skills associated with transformations.
+	 * @return a {@code Collection} of {@code Skill} objects.
+	 */
 	public Collection<Skill> getAllTransformSkills()
 	{
 		return _transformSkills.values();
 	}
 	
+	/**
+	 * Removes all active transform skills from the actor.<br>
+	 * This method clears the {@code _transformSkills} collection.
+	 */
 	public void removeAllTransformSkills()
 	{
 		_transformSkills.clear();
 	}
 	
 	/**
-	 * @param skillId the id of the skill that this player might have.
-	 * @return {@code skill} object refered to this skill id that this player has, {@code null} otherwise.
+	 * Retrieves a specific skill based on its unique identifier.<br>
+	 * This method checks for transform skills before falling back to the base class.
+	 * @param skillId The unique ID of the skill to retrieve.
+	 * @return The {@code Skill} object associated with the provided ID, or {@code null} if not found.
 	 */
 	@Override
 	public Skill getKnownSkill(int skillId)
@@ -13672,7 +15185,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return all visible skills that appear on Alt+K for this player.
+	 * Retrieves the list of skills available to the player.<br>
+	 * This method filters skills based on transformation status and class types.<br>
+	 * It also excludes blocked or hidden alchemy skills.
+	 * @return a {@code Collection} of {@code Skill} objects.
 	 */
 	public Collection<Skill> getSkillList()
 	{
@@ -13741,6 +15257,12 @@ public class Player extends Playable
 		return finalSkills;
 	}
 	
+	/**
+	 * Starts the feeding process for a pet or mount.<br>
+	 * This method checks if the actor is mounted and has a valid target.<br>
+	 * It initializes the feed gauge and schedules a periodic task to consume food.
+	 * @param npcId The unique identifier of the NPC to be fed.
+	 */
 	protected void startFeed(int npcId)
 	{
 		_canFeed = npcId > 0;
@@ -13753,7 +15275,8 @@ public class Player extends Playable
 		{
 			setCurrentFeed(_pet.getCurrentFed());
 			_controlItemId = _pet.getControlObjectId();
-			sendPacket(new SetupGauge(3, (_curFeed * 10000) / getFeedConsume(), (getMaxFeed() * 10000) / getFeedConsume()));
+			final int feedConsume = getFeedConsume();
+			sendPacket(new SetupGauge(3, (_curFeed * 10000) / feedConsume, (getMaxFeed() * 10000) / feedConsume));
 			if (!isDead())
 			{
 				_mountFeedTask = ThreadPool.scheduleAtFixedRate(new PetFeedTask(this), 10000, 10000);
@@ -13762,7 +15285,8 @@ public class Player extends Playable
 		else if (_canFeed)
 		{
 			setCurrentFeed(getMaxFeed());
-			sendPacket(new SetupGauge(3, (_curFeed * 10000) / getFeedConsume(), (getMaxFeed() * 10000) / getFeedConsume()));
+			final int feedConsume = getFeedConsume();
+			sendPacket(new SetupGauge(3, (_curFeed * 10000) / feedConsume, (getMaxFeed() * 10000) / feedConsume));
 			if (!isDead())
 			{
 				_mountFeedTask = ThreadPool.scheduleAtFixedRate(new PetFeedTask(this), 10000, 10000);
@@ -13770,6 +15294,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Stops the active mount feed task.<br>
+	 * This method cancels the {@code _mountFeedTask} if it is currently running.<br>
+	 * It then sets the task reference to {@code null}.
+	 */
 	public void stopFeed()
 	{
 		if (_mountFeedTask != null)
@@ -13779,52 +15308,87 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Resets the internal data of the player.<br>
+	 * This method sets the {@code _data} field to {@code null}.
+	 */
 	private void clearPetData()
 	{
 		_data = null;
 	}
 	
-	public PetData getPetData(int npcId)
+	/**
+	 * Retrieves the data for a specific pet based on its unique identifier.<br>
+	 * This method fetches information from the {@code PetData} instance.
+	 * @param npcId The unique identification number of the NPC pet.
+	 * @return The {@code PetDataHolder} associated with the provided {@code npcId}.
+	 */
+	public PetDataHolder getPetData(int npcId)
 	{
 		if (_data == null)
 		{
-			_data = PetDataTable.getInstance().getPetData(npcId);
+			_data = PetData.getInstance().getPetData(npcId);
 		}
 		
 		return _data;
 	}
 	
+	/**
+	 * Retrieves the level data for a specific pet.<br>
+	 * This method fetches data from {@code PetData} if it is not already cached.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return The {@code PetLevelData} associated with the given ID.
+	 */
 	private PetLevelData getPetLevelData(int npcId)
 	{
 		if (_leveldata == null)
 		{
-			_leveldata = PetDataTable.getInstance().getPetData(npcId).getPetLevelData(getMountLevel());
+			_leveldata = PetData.getInstance().getPetData(npcId).getPetLevelData(getMountLevel());
 		}
 		
 		return _leveldata;
 	}
 	
+	/**
+	 * Retrieves the current feed value.
+	 * @return The current {@code int} value of the feed.
+	 */
 	public int getCurrentFeed()
 	{
 		return _curFeed;
 	}
 	
+	/**
+	 * Retrieves the current feed consumption rate for the pet.<br>
+	 * It checks if the pet is currently attacking to determine the correct value.<br>
+	 * If attacking, it returns the battle feed rate.<br>
+	 * Otherwise, it returns the normal feed rate.
+	 * @return The integer value of the required feed consumption.
+	 */
 	public int getFeedConsume()
 	{
-		// If pet is attacking.
-		if (isAttackingNow())
+		// Fighting while riding uses the battle food rate.
+		if (isInCombat())
 		{
-			return getPetLevelData(_mountNpcId).getPetFeedBattle();
+			return getPetLevelData(_mountNpcId).getPetFeedBattleOnRide();
 		}
 		
-		return getPetLevelData(_mountNpcId).getPetFeedNormal();
+		return getPetLevelData(_mountNpcId).getPetFeedNormalOnRide();
 	}
 	
+	/**
+	 * Sets the current feed level for the actor.<br>
+	 * This method updates the {@code _curFeed} value based on the provided amount.<br>
+	 * It also sends a packet to update the gauge and broadcasts info if the hunger state changes.
+	 * @param num The new feed amount to set.
+	 */
 	public void setCurrentFeed(int num)
 	{
 		final boolean lastHungryState = isHungry();
-		_curFeed = num > getMaxFeed() ? getMaxFeed() : num;
-		sendPacket(new SetupGauge(3, (_curFeed * 10000) / getFeedConsume(), (getMaxFeed() * 10000) / getFeedConsume()));
+		final int maxFeed = getMaxFeed();
+		final int feedConsume = getFeedConsume();
+		_curFeed = num > maxFeed ? maxFeed : num;
+		sendPacket(new SetupGauge(3, (_curFeed * 10000) / feedConsume, (maxFeed * 10000) / feedConsume));
 		
 		// Broadcast move speed change when strider becomes hungry / full.
 		if (lastHungryState != isHungry())
@@ -13833,21 +15397,41 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Retrieves the maximum feed amount for the current mount.<br>
+	 * This value is fetched from the pet data associated with the mount NPC ID.
+	 * @return the maximum feed value as an {@code int}
+	 */
 	private int getMaxFeed()
 	{
 		return getPetLevelData(_mountNpcId).getPetMaxFeed();
 	}
 	
+	/**
+	 * Checks if the current pet is hungry.<br>
+	 * This method evaluates the pet's feed level against its maximum capacity.<br>
+	 * It also verifies that the pet exists and can be fed.
+	 * @return {@code true} if the pet is hungry, {@code false} otherwise.
+	 */
 	public boolean isHungry()
 	{
-		return hasPet() && _canFeed && (_curFeed < ((getPetData(_mountNpcId).getHungryLimit() / 100f) * getPetLevelData(_mountNpcId).getPetMaxFeed()));
+		return isMounted() && _canFeed && (_curFeed < ((getPetData(_mountNpcId).getHungryLimit() / 100f) * getPetLevelData(_mountNpcId).getPetMaxFeed()));
 	}
 	
+	/**
+	 * Schedules a task to dismount the player after a specific time.<br>
+	 * The delay is converted from seconds to milliseconds.
+	 * @param delay The number of seconds to wait before dismounting.
+	 */
 	public void enteredNoLanding(int delay)
 	{
 		_dismountTask = ThreadPool.schedule(new DismountTask(this), delay * 1000);
 	}
 	
+	/**
+	 * Cancels the active dismount task if one exists.<br>
+	 * Sets the {@code _dismountTask} reference to {@code null}.
+	 */
 	public void exitedNoLanding()
 	{
 		if (_dismountTask != null)
@@ -13857,6 +15441,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Saves the current feeding status of a pet to the database.<br>
+	 * This method updates the {@code fed} column for a specific item object ID.<br>
+	 * It resets the internal {@code _controlItemId} to {@code 0} after a successful update.
+	 * @param petId The unique identifier of the pet being updated.
+	 */
 	public void storePetFood(int petId)
 	{
 		if ((_controlItemId != 0) && (petId != 0))
@@ -13878,18 +15468,29 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Sets whether the player is currently in a siege. <br>
+	 * This updates the {@code _isInSiege} status flag.
+	 * @param value The new siege status to set.
+	 */
 	public void setInSiege(boolean value)
 	{
 		_isInSiege = value;
 	}
 	
+	/**
+	 * Checks if the player is currently in a siege state.
+	 * @return {@code true} if the player is in a siege, {@code false} otherwise.
+	 */
 	public boolean isInSiege()
 	{
 		return _isInSiege;
 	}
 	
 	/**
-	 * @param isInHideoutSiege sets the value of {@link #_isInHideoutSiege}.
+	 * Updates the status of whether the character is currently in a hideout siege.<br>
+	 * This method sets the {@code _isInHideoutSiege} flag to either {@code true} or {@code false}.
+	 * @param isInHideoutSiege The new siege status to apply.
 	 */
 	public void setInHideoutSiege(boolean isInHideoutSiege)
 	{
@@ -13897,13 +15498,20 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the value of {@link #_isInHideoutSiege}, {@code true} if the player is participing on a Hideout Siege, otherwise {@code false}.
+	 * Checks if the player is currently participating in a hideout siege.
+	 * @return {@code true} if the player is in a hideout siege, {@code false} otherwise.
 	 */
 	public boolean isInHideoutSiege()
 	{
 		return _isInHideoutSiege;
 	}
 	
+	/**
+	 * Checks if the character is currently riding a flying mount.<br>
+	 * This method returns {@code true} if the transformation exists and is in flight.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if the character is on a flying mount, {@code false} otherwise.
+	 */
 	public boolean isFlyingMounted()
 	{
 		final Transform transform = getTransformation();
@@ -13911,20 +15519,52 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Returns the Number of Charges this Player got.
-	 * @return
+	 * Sets whether the player is currently in free look mode.<br>
+	 * This determines if the camera can be rotated independently of character movement.
+	 * @param value The {@code boolean} state to set for free look.
+	 */
+	public void setFreeLook(boolean value)
+	{
+		_freeLook = value;
+	}
+	
+	/**
+	 * Checks if the player is currently using free look mode.
+	 * @return {@code true} if free look is active, {@code false} otherwise.
+	 */
+	public boolean isFreeLook()
+	{
+		return _freeLook;
+	}
+	
+	/**
+	 * Retrieves the current number of charges.
+	 * @return the total count of {@code charges}
 	 */
 	public int getCharges()
 	{
 		return _charges.get();
 	}
 	
+	/**
+	 * Updates the current charge count for the actor.<br>
+	 * This method restarts the associated charge task.<br>
+	 * The new value is stored in the {@code _charges} field.
+	 * @param count The new number of charges to set.
+	 */
 	public void setCharges(int count)
 	{
 		restartChargeTask();
 		_charges.set(count);
 	}
 	
+	/**
+	 * Reduces the current number of charges by a specific amount.<br>
+	 * This method checks if enough charges are available before proceeding.<br>
+	 * It updates the charge task status and sends a status update packet.
+	 * @param count The number of charges to remove.
+	 * @return {@code true} if the charges were successfully decreased, {@code false} otherwise.
+	 */
 	public boolean decreaseCharges(int count)
 	{
 		if (_charges.get() < count)
@@ -13946,6 +15586,10 @@ public class Player extends Playable
 		return true;
 	}
 	
+	/**
+	 * Resets the current charges to {@code 0}.<br>
+	 * Sends an {@code EtcStatusUpdate} packet to update the client.
+	 */
 	public void clearCharges()
 	{
 		_charges.set(0);
@@ -13953,7 +15597,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Starts/Restarts the ChargeTask to Clear Charges after 10 Mins.
+	 * Cancels the existing charge task if it is currently running.<br>
+	 * Schedules a new {@code ResetChargesTask} to run after 600000 milliseconds.
 	 */
 	private void restartChargeTask()
 	{
@@ -13967,7 +15612,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Stops the Charges Clearing Task.
+	 * Stops the active charge task for this actor.<br>
+	 * It cancels the {@code _chargeTask} if it is not {@code null}.<br>
+	 * The {@code _chargeTask} reference is then set to {@code null}.
 	 */
 	public void stopChargeTask()
 	{
@@ -13978,283 +15625,64 @@ public class Player extends Playable
 		}
 	}
 	
-	public void teleportBookmarkModify(int id, int icon, String tag, String name)
+	/**
+	 * Retrieves the teleport bookmarks of this player.
+	 * @return the {@code TeleportBookmarkList} of this player.
+	 */
+	public TeleportBookmarkList getTeleportBookmarkList()
 	{
-		if (isInTimedHuntingZone())
-		{
-			return;
-		}
-		
-		final TeleportBookmark bookmark = _tpbookmarks.get(id);
-		if (bookmark != null)
-		{
-			bookmark.setIcon(icon);
-			bookmark.setTag(tag);
-			bookmark.setName(name);
-			
-			try (Connection con = DatabaseFactory.getConnection();
-				PreparedStatement statement = con.prepareStatement(UPDATE_TP_BOOKMARK))
-			{
-				statement.setInt(1, icon);
-				statement.setString(2, tag);
-				statement.setString(3, name);
-				statement.setInt(4, getObjectId());
-				statement.setInt(5, id);
-				statement.execute();
-			}
-			catch (Exception e)
-			{
-				LOGGER.log(Level.WARNING, "Could not update character teleport bookmark data: " + e.getMessage(), e);
-			}
-		}
-		
-		sendPacket(new ExGetBookMarkInfoPacket(this));
+		return _teleportBookmarks;
 	}
 	
-	public void teleportBookmarkDelete(int id)
-	{
-		if (_tpbookmarks.remove(id) != null)
-		{
-			try (Connection con = DatabaseFactory.getConnection();
-				PreparedStatement statement = con.prepareStatement(DELETE_TP_BOOKMARK))
-			{
-				statement.setInt(1, getObjectId());
-				statement.setInt(2, id);
-				statement.execute();
-			}
-			catch (Exception e)
-			{
-				LOGGER.log(Level.WARNING, "Could not delete character teleport bookmark data: " + e.getMessage(), e);
-			}
-			
-			sendPacket(new ExGetBookMarkInfoPacket(this));
-		}
-	}
-	
-	public void teleportBookmarkGo(int id)
-	{
-		if (!teleportBookmarkCondition(0))
-		{
-			return;
-		}
-		
-		if (_inventory.getInventoryItemCount(13016, 0) == 0)
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_TELEPORT_BECAUSE_YOU_DO_NOT_HAVE_A_TELEPORT_ITEM);
-			return;
-		}
-		
-		final TeleportBookmark bookmark = _tpbookmarks.get(id);
-		if (bookmark != null)
-		{
-			if (isInTimedHuntingZone())
-			{
-				sendMessage("You cannot teleport at this location.");
-				return;
-			}
-			
-			destroyItem(null, _inventory.getItemByItemId(13016).getObjectId(), 1, null, true);
-			teleToLocation(bookmark, false);
-		}
-		
-		sendPacket(new ExGetBookMarkInfoPacket(this));
-	}
-	
-	public boolean teleportBookmarkCondition(int type)
-	{
-		if (isInCombat())
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_USE_MY_TELEPORTS_DURING_A_BATTLE);
-			return false;
-		}
-		else if (_isInSiege || (_siegeState != 0))
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_USE_MY_TELEPORTS_WHILE_PARTICIPATING_A_LARGE_SCALE_BATTLE_SUCH_AS_A_CASTLE_SIEGE_FORTRESS_SIEGE_OR_CLAN_HALL_SIEGE);
-			return false;
-		}
-		else if (_isInDuel || _startingDuel)
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_USE_MY_TELEPORTS_DURING_A_DUEL);
-			return false;
-		}
-		else if (isFlying() || hasRequest(SayuneRequest.class))
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_USE_MY_TELEPORTS_WHILE_FLYING);
-			return false;
-		}
-		else if (_inOlympiadMode)
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_USE_MY_TELEPORTS_WHILE_PARTICIPATING_IN_AN_OLYMPIAD_MATCH);
-			return false;
-		}
-		else if (hasBlockActions() && hasAbnormalType(AbnormalType.PARALYZE))
-		{
-			sendPacket(SystemMessageId.CANNOT_TELEPORT_WHILE_PETRIFIED_OR_PARALYZED);
-			return false;
-		}
-		else if (isDead())
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_USE_TELEPORT_WHILE_YOU_ARE_DEAD);
-			return false;
-		}
-		else if (isInWater())
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_USE_TELEPORT_UNDERWATER);
-			return false;
-		}
-		else if ((type == 1) && (isInsideZone(ZoneId.SIEGE) || isInsideZone(ZoneId.CLAN_HALL) || isInsideZone(ZoneId.JAIL) || isInsideZone(ZoneId.CASTLE) || isInsideZone(ZoneId.NO_SUMMON_FRIEND) || isInsideZone(ZoneId.FORT)))
-		{
-			sendPacket(SystemMessageId.YOU_CANNOT_USE_MY_TELEPORTS_TO_REACH_THIS_AREA);
-			return false;
-		}
-		else if (isInsideZone(ZoneId.NO_BOOKMARK) || isInBoat() || isInAirShip() || isInTimedHuntingZone())
-		{
-			if (type == 0)
-			{
-				sendPacket(SystemMessageId.YOU_CANNOT_USE_TELEPORT_IN_THIS_AREA);
-			}
-			else if (type == 1)
-			{
-				sendPacket(SystemMessageId.YOU_CANNOT_USE_MY_TELEPORTS_TO_REACH_THIS_AREA);
-			}
-			
-			return false;
-		}
-		/*
-		 * TODO: Instant Zone still not implemented else if (isInsideZone(ZoneId.INSTANT)) { sendPacket(new SystemMessage(2357)); return; }
-		 */
-		else
-		{
-			return true;
-		}
-	}
-	
-	public void teleportBookmarkAdd(int x, int y, int z, int icon, String tag, String name)
-	{
-		if (!teleportBookmarkCondition(1))
-		{
-			return;
-		}
-		
-		if (isInTimedHuntingZone())
-		{
-			return;
-		}
-		
-		if (_tpbookmarks.size() >= _bookmarkslot)
-		{
-			sendPacket(SystemMessageId.YOU_HAVE_NO_SPACE_TO_SAVE_THE_TELEPORT_LOCATION);
-			return;
-		}
-		
-		if (GeneralConfig.BOOKMARK_CONSUME_ITEM_ID > 0)
-		{
-			if (_inventory.getInventoryItemCount(GeneralConfig.BOOKMARK_CONSUME_ITEM_ID, -1) == 0)
-			{
-				if (GeneralConfig.BOOKMARK_CONSUME_ITEM_ID == 20033)
-				{
-					sendPacket(SystemMessageId.YOU_CANNOT_BOOKMARK_THIS_LOCATION_BECAUSE_YOU_DO_NOT_HAVE_A_MY_TELEPORT_FLAG);
-				}
-				else
-				{
-					sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
-				}
-				return;
-			}
-			
-			destroyItem(ItemProcessType.NONE, _inventory.getItemByItemId(GeneralConfig.BOOKMARK_CONSUME_ITEM_ID).getObjectId(), 1, null, true);
-		}
-		
-		int id;
-		for (id = 1; id <= _bookmarkslot; ++id)
-		{
-			if (!_tpbookmarks.containsKey(id))
-			{
-				break;
-			}
-		}
-		
-		_tpbookmarks.put(id, new TeleportBookmark(id, x, y, z, icon, tag, name));
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(INSERT_TP_BOOKMARK))
-		{
-			statement.setInt(1, getObjectId());
-			statement.setInt(2, id);
-			statement.setInt(3, x);
-			statement.setInt(4, y);
-			statement.setInt(5, z);
-			statement.setInt(6, icon);
-			statement.setString(7, tag);
-			statement.setString(8, name);
-			statement.execute();
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, "Could not insert character teleport bookmark data: " + e.getMessage(), e);
-		}
-		
-		sendPacket(new ExGetBookMarkInfoPacket(this));
-	}
-	
-	public void restoreTeleportBookmark()
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(RESTORE_TP_BOOKMARK))
-		{
-			statement.setInt(1, getObjectId());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				while (rset.next())
-				{
-					_tpbookmarks.put(rset.getInt("Id"), new TeleportBookmark(rset.getInt("Id"), rset.getInt("x"), rset.getInt("y"), rset.getInt("z"), rset.getInt("icon"), rset.getString("tag"), rset.getString("name")));
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Failed restoing character teleport bookmark.", e);
-		}
-	}
-	
-	public Collection<TeleportBookmark> getTeleportBookmarks()
-	{
-		return _tpbookmarks.values();
-	}
-	
+	/**
+	 * Sends updated information about this entity to a specific {@code Player}.<br>
+	 * This method updates the player's view of the entity's position and visibility.<br>
+	 * It also synchronizes relationship data for both entities and their summons.<br>
+	 * Finally, it sends relevant packets based on the current private store type.
+	 * @param player The {@code Player} receiving the information.
+	 */
 	@Override
 	public void sendInfo(Player player)
 	{
+		final boolean invisToTarget = isInvisible() && player.isGM();
 		if (isInBoat())
 		{
 			setXYZ(getBoat().getLocation());
-			player.sendPacket(new ExCharInfo(this, isInvisible() && player.isGM()));
+			player.sendPacket(new ExCharInfo(this, invisToTarget));
 			player.sendPacket(new GetOnVehicle(getObjectId(), getBoat().getObjectId(), _inVehiclePosition));
 		}
 		else if (isInAirShip())
 		{
 			setXYZ(getAirShip().getLocation());
-			player.sendPacket(new ExCharInfo(this, isInvisible() && player.isGM()));
+			player.sendPacket(new ExCharInfo(this, invisToTarget));
 			player.sendPacket(new ExGetOnAirShip(this, getAirShip()));
 		}
 		else
 		{
-			player.sendPacket(new ExCharInfo(this, isInvisible() && player.isGM()));
+			player.sendPacket(new ExCharInfo(this, invisToTarget));
+		}
+		
+		// Show a late arrival the player seated on the throne.
+		if ((_throneId > 0) && _waitTypeSitting)
+		{
+			player.sendPacket(new ChairSit(this, _throneId));
 		}
 		
 		final long relation1 = getRelation(player);
 		final RelationChanged rc1 = new RelationChanged();
-		rc1.addRelation(this, relation1, !isInsideZone(ZoneId.PEACE) || !isInsideZone(ZoneId.NO_PVP));
+		final boolean insidePeace = isInsideZone(ZoneId.PEACE);
+		final boolean insideNoPvp = isInsideZone(ZoneId.NO_PVP);
+		rc1.addRelation(this, relation1, !insidePeace || !insideNoPvp);
 		if (hasSummon())
 		{
 			if (_pet != null)
 			{
-				rc1.addRelation(_pet, relation1, !isInsideZone(ZoneId.PEACE) || !isInsideZone(ZoneId.NO_PVP));
+				rc1.addRelation(_pet, relation1, !insidePeace || !insideNoPvp);
 			}
 			
 			if (hasServitors())
 			{
-				getServitors().values().forEach(s -> rc1.addRelation(s, relation1, !isInsideZone(ZoneId.PEACE) || !isInsideZone(ZoneId.NO_PVP)));
+				getServitors().values().forEach(s -> rc1.addRelation(s, relation1, !insidePeace || !insideNoPvp));
 			}
 		}
 		
@@ -14262,17 +15690,18 @@ public class Player extends Playable
 		
 		final long relation2 = player.getRelation(this);
 		final RelationChanged rc2 = new RelationChanged();
-		rc2.addRelation(player, relation2, !player.isInsideZone(ZoneId.PEACE));
+		final boolean playerInsidePeace = player.isInsideZone(ZoneId.PEACE);
+		rc2.addRelation(player, relation2, !playerInsidePeace);
 		if (player.hasSummon())
 		{
 			if (_pet != null)
 			{
-				rc2.addRelation(_pet, relation2, !player.isInsideZone(ZoneId.PEACE));
+				rc2.addRelation(_pet, relation2, !playerInsidePeace);
 			}
 			
 			if (hasServitors())
 			{
-				getServitors().values().forEach(s -> rc2.addRelation(s, relation2, !player.isInsideZone(ZoneId.PEACE)));
+				getServitors().values().forEach(s -> rc2.addRelation(s, relation2, !playerInsidePeace));
 			}
 		}
 		
@@ -14305,10 +15734,16 @@ public class Player extends Playable
 		// Required for showing mount transformations to players that just entered the game.
 		if (isTransformed())
 		{
-			player.sendPacket(new ExCharInfo(this, isInvisible() && player.isGM()));
+			player.sendPacket(new ExCharInfo(this, invisToTarget));
 		}
 	}
 	
+	/**
+	 * Starts playing a movie for the character.<br>
+	 * This method stops current movement and attacks before starting the scene.<br>
+	 * It ensures that the movie only starts if one is not already active.
+	 * @param holder The {@code MovieHolder} containing the movie data to be played.
+	 */
 	public void playMovie(MovieHolder holder)
 	{
 		if (_movieHolder != null)
@@ -14327,12 +15762,22 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Stops the currently playing movie for the player.<br>
+	 * This method sends a stop packet and clears the {@code movieHolder}.
+	 */
 	public void stopMovie()
 	{
 		sendPacket(new ExStopScenePlayer(_movieHolder.getMovie()));
 		setMovieHolder(null);
 	}
 	
+	/**
+	 * Checks if the character is allowed to enchant skills.<br>
+	 * This method verifies several conditions such as transformation status and current actions.<br>
+	 * It returns {@code false} if the character is locked, transformed, casting, or in a vehicle.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
 	public boolean isAllowedToEnchantSkills()
 	{
 		if (isSubclassLocked())
@@ -14364,8 +15809,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the _createDate of the Player.
-	 * @param createDate
+	 * Sets the creation date for the actor.<br>
+	 * This method updates the {@code _createDate} field with the provided value.
+	 * @param createDate The {@code Calendar} object representing the date of creation.
 	 */
 	public void setCreateDate(Calendar createDate)
 	{
@@ -14373,7 +15819,8 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the _createDate of the Player.
+	 * Retrieves the date when this object was created.
+	 * @return the {@code Calendar} object representing the creation date.
 	 */
 	public Calendar getCreateDate()
 	{
@@ -14381,7 +15828,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return number of days to char birthday.
+	 * Checks if today is the character's birthday.<br>
+	 * It handles leap year logic for characters created on February 29.<br>
+	 * Returns a value based on how many days away the next birthday is.
+	 * @return The number of days until the next birthday, or 0 if it is today, or -1 if no match is found.
 	 */
 	public int checkBirthDay()
 	{
@@ -14411,6 +15861,12 @@ public class Player extends Playable
 		return -1;
 	}
 	
+	/**
+	 * Calculates the age of the player in years.<br>
+	 * This method compares the current system time with the creation date.<br>
+	 * It returns the total number of full years passed since the account was created.
+	 * @return The age of the player as an {@code int}.
+	 */
 	public int getBirthdays()
 	{
 		long time = (System.currentTimeMillis() - _createDate.getTimeInMillis()) / 1000;
@@ -14421,80 +15877,20 @@ public class Player extends Playable
 	/**
 	 * list of character friends
 	 */
-	private final Set<Integer> _friendList = ConcurrentHashMap.newKeySet();
+	private final Friends _friends = new Friends(this);
 	
-	public Set<Integer> getFriendList()
+	/**
+	 * Retrieves the {@code Friends} of this player.
+	 * @return the {@code Friends} of this player.
+	 */
+	public Friends getFriends()
 	{
-		return _friendList;
-	}
-	
-	public void restoreFriendList()
-	{
-		_friendList.clear();
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement("SELECT friendId FROM character_friends WHERE charId=? AND relation=0"))
-		{
-			statement.setInt(1, getObjectId());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				while (rset.next())
-				{
-					final int friendId = rset.getInt("friendId");
-					if (friendId == getObjectId())
-					{
-						continue;
-					}
-					
-					_friendList.add(friendId);
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, "Error found in " + _name + "'s FriendList: " + e.getMessage(), e);
-		}
-	}
-	
-	public void notifyFriends(int type)
-	{
-		final FriendStatus pkt = new FriendStatus(this, type);
-		for (int id : _friendList)
-		{
-			final Player friend = World.getPlayer(id);
-			if (friend != null)
-			{
-				friend.sendPacket(pkt);
-			}
-		}
-	}
-	
-	public void updateFriendMemo(String name, String memo)
-	{
-		if (memo.length() > 50)
-		{
-			return;
-		}
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement("UPDATE character_friends SET memo=? WHERE charId=? AND friendId=?"))
-		{
-			final int friendId = CharInfoTable.getInstance().getIdByName(name);
-			statement.setString(1, memo);
-			statement.setInt(2, getObjectId());
-			statement.setInt(3, friendId);
-			statement.execute();
-			
-			CharInfoTable.getInstance().setFriendMemo(getObjectId(), friendId, memo);
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, "Error occurred while updating friend memo: " + e.getMessage(), e);
-		}
+		return _friends;
 	}
 	
 	/**
-	 * Verify if this player is in silence mode.
-	 * @return the {@code true} if this player is in silence mode, {@code false} otherwise
+	 * Checks if the silence mode is currently active.
+	 * @return {@code true} if silence mode is enabled, {@code false} otherwise.
 	 */
 	public boolean isSilenceMode()
 	{
@@ -14502,9 +15898,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * While at silenceMode, checks if this player blocks PMs for this user
-	 * @param playerObjId the player object Id
-	 * @return {@code true} if the given Id is not excluded and this player is in silence mode, {@code false} otherwise
+	 * Checks if the player is currently affected by silence mode.<br>
+	 * This method accounts for specific exclusions defined in the configuration.
+	 * @param playerObjId The unique identifier of the player to check.
+	 * @return {@code true} if the player is silenced, {@code false} otherwise.
 	 */
 	public boolean isSilenceMode(int playerObjId)
 	{
@@ -14517,8 +15914,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the silence mode.
-	 * @param mode the value
+	 * Enables or disables silence mode for the actor.<br>
+	 * This method also clears any exceptions from the silence mode.<br>
+	 * It sends a status update packet to the client.
+	 * @param mode The boolean value to set for silence mode.
 	 */
 	public void setSilenceMode(boolean mode)
 	{
@@ -14532,8 +15931,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add a player to the "excluded silence mode" list.
-	 * @param playerObjId the player's object Id
+	 * Adds a player to the list of entities excluded from silence mode.<br>
+	 * This ensures that the specified player will not be affected by silence mechanics.
+	 * @param playerObjId The unique identifier of the player to exclude.
 	 */
 	public void addSilenceModeExcluded(int playerObjId)
 	{
@@ -14545,65 +15945,12 @@ public class Player extends Playable
 		_silenceModeExcluded.add(playerObjId);
 	}
 	
-	private void storeRecipeShopList()
-	{
-		if (hasManufactureShop())
-		{
-			try (Connection con = DatabaseFactory.getConnection())
-			{
-				try (PreparedStatement st = con.prepareStatement(DELETE_CHAR_RECIPE_SHOP))
-				{
-					st.setInt(1, getObjectId());
-					st.execute();
-				}
-				
-				try (PreparedStatement st = con.prepareStatement(INSERT_CHAR_RECIPE_SHOP))
-				{
-					final AtomicInteger slot = new AtomicInteger(1);
-					for (Entry<Integer, Long> entry : _manufactureItems.entrySet())
-					{
-						st.setInt(1, getObjectId());
-						st.setInt(2, entry.getKey());
-						st.setLong(3, entry.getValue());
-						st.setInt(4, slot.getAndIncrement());
-						st.addBatch();
-					}
-					
-					st.executeBatch();
-					// No need to call con.commit() as HikariCP autocommit is true.
-				}
-			}
-			catch (Exception e)
-			{
-				LOGGER.log(Level.SEVERE, "Could not store recipe shop for playerId " + getObjectId() + ": ", e);
-			}
-		}
-	}
-	
-	private void restoreRecipeShopList()
-	{
-		final Map<Integer, Long> manufactureItems = new HashMap<>();
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(RESTORE_CHAR_RECIPE_SHOP))
-		{
-			statement.setInt(1, getObjectId());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				while (rset.next())
-				{
-					manufactureItems.put(rset.getInt("recipeId"), rset.getLong("price"));
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not restore recipe shop list data for playerId: " + getObjectId(), e);
-		}
-		
-		_manufactureItems = manufactureItems;
-	}
-	
+	/**
+	 * Gets the collision radius of the actor.<br>
+	 * This value is used to determine the physical size for hit detection.<br>
+	 * It accounts for mounts, transformations, and gender-specific templates.
+	 * @return The calculated collision radius as a {@code float}.
+	 */
 	@Override
 	public float getCollisionRadius()
 	{
@@ -14622,6 +15969,12 @@ public class Player extends Playable
 		return transform.getCollisionRadius(this, defaultCollisionRadius);
 	}
 	
+	/**
+	 * Retrieves the collision height of the actor.<br>
+	 * This value is used to determine how high an entity occupies in the world.<br>
+	 * It accounts for mounts, transformations, and gender-specific templates.
+	 * @return The calculated collision height as a {@code float}.
+	 */
 	@Override
 	public float getCollisionHeight()
 	{
@@ -14640,130 +15993,126 @@ public class Player extends Playable
 		return transform.getCollisionHeight(this, defaultCollisionHeight);
 	}
 	
+	/**
+	 * Retrieves the current X coordinate of the client.
+	 * @return the {@code int} value representing the X position.
+	 */
 	public int getClientX()
 	{
 		return _clientX;
 	}
 	
+	/**
+	 * Retrieves the current Y coordinate of the client.
+	 * @return the {@code int} value representing the Y position.
+	 */
 	public int getClientY()
 	{
 		return _clientY;
 	}
 	
+	/**
+	 * Retrieves the current Z coordinate of the client.
+	 * @return the {@code int} value representing the Z position.
+	 */
 	public int getClientZ()
 	{
 		return _clientZ;
 	}
 	
+	/**
+	 * Retrieves the current heading of the client.
+	 * @return The integer value representing the client's heading.
+	 */
 	public int getClientHeading()
 	{
 		return _clientHeading;
 	}
 	
+	/**
+	 * Sets the client X coordinate for the player.<br>
+	 * This updates the internal {@code _clientX} field.
+	 * @param value The new X coordinate to set.
+	 */
 	public void setClientX(int value)
 	{
 		_clientX = value;
 	}
 	
+	/**
+	 * Sets the client Y coordinate for the player.<br>
+	 * This updates the internal {@code _clientY} field.
+	 * @param value The new Y coordinate to set.
+	 */
 	public void setClientY(int value)
 	{
 		_clientY = value;
 	}
 	
+	/**
+	 * Sets the Z coordinate of the client.<br>
+	 * This updates the vertical position in the game world.
+	 * @param value The new {@code int} value for the Z coordinate.
+	 */
 	public void setClientZ(int value)
 	{
 		_clientZ = value;
 	}
 	
+	/**
+	 * Sets the current heading for the client.<br>
+	 * This updates the {@code _clientHeading} field with a new value.
+	 * @param value The new heading value to set.
+	 */
 	public void setClientHeading(int value)
 	{
 		_clientHeading = value;
 	}
 	
 	/**
-	 * @param z
-	 * @return true if character falling now on the start of fall return false for correct coord sync!
+	 * Retail: a fall past the safe fall height deals ((height - safe fall) / 10)^2.
+	 * @param height The height fallen in one move step.
 	 */
-	public boolean isFalling(int z)
+	public void fall(int height)
 	{
-		if (isDead() || isFlying() || isFlyingMounted() || isInsideZone(ZoneId.WATER))
+		final int safeFallHeight = getBaseTemplate().getSafeFallHeight();
+		if (height <= safeFallHeight)
 		{
-			return false;
+			return;
 		}
 		
-		if ((_fallingTimestamp != 0) && (System.currentTimeMillis() < _fallingTimestamp))
+		final int damage = (int) Formulas.calcFallDam(this, height - safeFallHeight);
+		if ((damage > 0) && !isInvul())
 		{
-			return true;
+			reduceCurrentHp(Math.min(damage, getCurrentHp() - 1), this, null, false, true, false, false);
+			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_VE_RECEIVED_S1_DAMAGE_FROM_FALLING);
+			sm.addInt(damage);
+			sendPacket(sm);
 		}
-		
-		final int deltaZ = getZ() - z;
-		if (deltaZ <= getBaseTemplate().getSafeFallHeight())
-		{
-			_fallingTimestamp = 0;
-			return false;
-		}
-		
-		// If there is no geodata loaded for the place we are, client Z correction might cause falling damage.
-		if (!GeoEngine.getInstance().hasGeo(getX(), getY()))
-		{
-			_fallingTimestamp = 0;
-			return false;
-		}
-		
-		if (_fallingDamage == 0)
-		{
-			_fallingDamage = (int) Formulas.calcFallDam(this, deltaZ);
-		}
-		
-		if (_fallingDamageTask != null)
-		{
-			_fallingDamageTask.cancel(true);
-		}
-		
-		_fallingDamageTask = ThreadPool.schedule(() ->
-		{
-			if ((_fallingDamage > 0) && !isInvul())
-			{
-				reduceCurrentHp(Math.min(_fallingDamage, getCurrentHp() - 1), this, null, false, true, false, false);
-				final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_VE_RECEIVED_S1_DAMAGE_FROM_FALLING);
-				sm.addInt(_fallingDamage);
-				sendPacket(sm);
-			}
-			
-			_fallingDamage = 0;
-			_fallingDamageTask = null;
-		}, 1500);
-		
-		// Prevent falling under ground.
-		sendPacket(new ValidateLocation(this));
-		setFalling();
-		
-		return false;
 	}
 	
 	/**
-	 * Set falling timestamp
-	 */
-	public void setFalling()
-	{
-		_fallingTimestamp = System.currentTimeMillis() + FALLING_VALIDATION_DELAY;
-	}
-	
-	/**
-	 * @return the _movie
+	 * Retrieves the current movie holder instance.
+	 * @return the {@code MovieHolder} object.
 	 */
 	public MovieHolder getMovieHolder()
 	{
 		return _movieHolder;
 	}
 	
+	/**
+	 * Sets the {@code MovieHolder} for this actor.<br>
+	 * This method updates the internal reference to a {@code MovieHolder} object.
+	 * @param movie The {@code MovieHolder} to be assigned.
+	 */
 	public void setMovieHolder(MovieHolder movie)
 	{
 		_movieHolder = movie;
 	}
 	
 	/**
-	 * Update last item auction request timestamp to current
+	 * Updates the timestamp for the last item auction request.<br>
+	 * This method sets {@code _lastItemAuctionInfoRequest} to the current system time.
 	 */
 	public void updateLastItemAuctionRequest()
 	{
@@ -14771,20 +16120,32 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return true if receiving item auction requests<br>
-	 *         (last request was in 2 seconds before)
+	 * Checks if the item auction polling is currently active.<br>
+	 * It returns {@code true} if less than 2000 milliseconds have passed since the last request.<br>
+	 * This prevents the system from requesting auction data too frequently.
+	 * @return {@code true} if the poll is still active, {@code false} otherwise.
 	 */
 	public boolean isItemAuctionPolling()
 	{
 		return (System.currentTimeMillis() - _lastItemAuctionInfoRequest) < 2000;
 	}
 	
+	/**
+	 * Checks if the character is currently unable to move.<br>
+	 * This returns {@code true} if movement is restricted by a status, a movie, or fishing.
+	 * @return {@code true} if movement is disabled, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isMovementDisabled()
 	{
 		return super.isMovementDisabled() || (_movieHolder != null) || _fishing.isFishing();
 	}
 	
+	/**
+	 * Retrieves the HTML prefix for the current actor.<br>
+	 * This method returns an empty {@code String} if multilingual support is disabled.
+	 * @return The HTML prefix string.
+	 */
 	public String getHtmlPrefix()
 	{
 		if (!MultilingualSupportConfig.MULTILANG_ENABLE)
@@ -14795,11 +16156,22 @@ public class Player extends Playable
 		return _htmlPrefix;
 	}
 	
+	/**
+	 * Retrieves the current language of the actor.
+	 * @return The language code as a {@code String}.
+	 */
 	public String getLang()
 	{
 		return _lang;
 	}
 	
+	/**
+	 * Sets the language for the actor.<br>
+	 * This method checks if multilingual support is enabled and allowed.<br>
+	 * It updates the internal language and HTML prefix accordingly.
+	 * @param lang The language code to set.
+	 * @return {@code true} if the requested language was successfully set, otherwise {@code false}.
+	 */
 	public boolean setLang(String lang)
 	{
 		boolean result = false;
@@ -14826,31 +16198,42 @@ public class Player extends Playable
 		return result;
 	}
 	
-	public long getOfflineStartTime()
-	{
-		return _offlineShopStart;
-	}
-	
-	public void setOfflineStartTime(long time)
-	{
-		_offlineShopStart = time;
-	}
-	
+	/**
+	 * Retrieves the current amount of PC Cafe points.
+	 * @return The number of {@code pcCafePoints} owned by the player.
+	 */
 	public int getPcCafePoints()
 	{
 		return _pcCafePoints;
 	}
 	
+	/**
+	 * Updates the current PC Cafe points for the player.<br>
+	 * This method ensures the value does not exceed {@code PremiumSystemConfig.PC_CAFE_MAX_POINTS}.
+	 * @param count The number of points to set.
+	 */
 	public void setPcCafePoints(int count)
 	{
 		_pcCafePoints = count < PremiumSystemConfig.PC_CAFE_MAX_POINTS ? count : PremiumSystemConfig.PC_CAFE_MAX_POINTS;
 	}
 	
+	/**
+	 * Retrieves the current amount of honor coins for the player.<br>
+	 * It looks up the value associated with the key {@code HONOR_COINS}.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The number of honor coins as a {@code long}.
+	 */
 	public long getHonorCoins()
 	{
 		return getVariables().getLong("HONOR_COINS", 0);
 	}
 	
+	/**
+	 * Sets the number of honor coins for the player.<br>
+	 * This method updates the {@code HONOR_COINS} variable.<br>
+	 * It also sends a packet to update the client information.
+	 * @param value The new amount of honor coins to set.
+	 */
 	public void setHonorCoins(long value)
 	{
 		getVariables().set("HONOR_COINS", value);
@@ -14858,34 +16241,46 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Check all player skills for skill level. If player level is lower than skill learn level - 9, skill level is decreased to next possible level.
+	 * Validates the current skill levels of the player.<br>
+	 * This method checks if any skills exceed the allowed limits defined in {@code SkillTreeData}.<br>
+	 * If a skill is too high, it calls {@code deacreaseSkillLevel} to lower it.
 	 */
 	public void checkPlayerSkills()
 	{
 		SkillLearn learn;
 		for (Entry<Integer, Skill> e : getSkills().entrySet())
 		{
-			learn = SkillTreeData.getInstance().getClassSkill(e.getKey(), e.getValue().getLevel() % 100, getPlayerClass());
+			final Integer skillKey = e.getKey();
+			final Skill skillValue = e.getValue();
+			learn = SkillTreeData.getInstance().getClassSkill(skillKey, skillValue.getLevel() % 100, getPlayerClass());
 			if (learn != null)
 			{
-				final int levelDiff = e.getKey() == CommonSkill.EXPERTISE.getId() ? 0 : 9;
+				final int levelDiff = skillKey == CommonSkill.EXPERTISE.getId() ? 0 : 9;
 				if (getLevel() < (learn.getGetLevel() - levelDiff))
 				{
-					deacreaseSkillLevel(e.getValue(), levelDiff);
+					deacreaseSkillLevel(skillValue, levelDiff);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Reduces the level of a specific skill.<br>
+	 * This method finds the next lowest valid skill level based on the player's current level.<br>
+	 * If no lower level is available, the skill is removed from the character.
+	 * @param skill The {@code Skill} object to be modified.
+	 * @param levelDiff The amount of levels to subtract from the requirement check.
+	 */
 	private void deacreaseSkillLevel(Skill skill, int levelDiff)
 	{
 		int nextLevel = -1;
 		final Map<Long, SkillLearn> skillTree = SkillTreeData.getInstance().getCompleteClassSkillTree(getPlayerClass());
 		for (SkillLearn sl : skillTree.values())
 		{
-			if ((sl.getSkillId() == skill.getId()) && (nextLevel < sl.getSkillLevel()) && (getLevel() >= (sl.getGetLevel() - levelDiff)))
+			final int slSkillLevel = sl.getSkillLevel();
+			if ((sl.getSkillId() == skill.getId()) && (nextLevel < slSkillLevel) && (getLevel() >= (sl.getGetLevel() - levelDiff)))
 			{
-				nextLevel = sl.getSkillLevel(); // next possible skill level
+				nextLevel = slSkillLevel; // next possible skill level
 			}
 		}
 		
@@ -14901,32 +16296,74 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Checks if the actor is currently able to perform a social action.<br>
+	 * This method verifies that the actor is not busy, alive, or restricted by status effects.<br>
+	 * It also ensures the actor's AI intention is set to {@code IDLE}.
+	 * @return {@code true} if all conditions for a social action are met; {@code false} otherwise.
+	 */
 	public boolean canMakeSocialAction()
 	{
 		return ((_privateStoreType == PrivateStoreType.NONE) && (getActiveRequester() == null) && !isAlikeDead() && !isAllSkillsDisabled() && !isCastingNow() && (getAI().getIntention() == Intention.IDLE));
 	}
 	
+	/**
+	 * Sets the multi-social action and its corresponding target.<br>
+	 * This method updates the internal state for social interactions.
+	 * @param id The unique identifier for the social action.
+	 * @param targetId The unique identifier for the target of the action.
+	 */
 	public void setMultiSocialAction(int id, int targetId)
 	{
 		_multiSociaAction = id;
 		_multiSocialTarget = targetId;
 	}
 	
+	/**
+	 * Retrieves the current multi-social action value.
+	 * @return The integer value of {@code _multiSociaAction}.
+	 */
 	public int getMultiSociaAction()
 	{
 		return _multiSociaAction;
 	}
 	
+	/**
+	 * Retrieves the current multi-social target value.
+	 * @return The integer value of {@code _multiSocialTarget}.
+	 */
 	public int getMultiSocialTarget()
 	{
 		return _multiSocialTarget;
 	}
 	
+	/**
+	 * Retrieves the maximum number of quest items allowed in an inventory.<br>
+	 * This value is pulled from the {@code PlayerConfig} class.
+	 * @return the maximum limit for quest items as an {@code int}.
+	 */
 	public int getQuestInventoryLimit()
 	{
 		return PlayerConfig.INVENTORY_MAXIMUM_QUEST_ITEMS;
 	}
 	
+	/**
+	 * Retrieves the capacity of the dedicated Artifact inventory tab.<br>
+	 * This value is pulled from the {@code PlayerConfig} class.
+	 * @return the maximum limit for Artifacts as an {@code int}.
+	 */
+	public int getArtifactInventoryLimit()
+	{
+		return PlayerConfig.INVENTORY_MAXIMUM_ARTIFACT_ITEMS;
+	}
+	
+	/**
+	 * Checks if the current actor is allowed to attack a specific {@code Creature}.<br>
+	 * This method evaluates various conditions such as target attackability, zone types, and party status.<br>
+	 * It also considers clan relations, duel states, and PvP flags to determine eligibility.
+	 * @param creature The {@code Creature} that is being checked for a valid attack.
+	 * @return {@code true} if the attack is permitted, otherwise {@code false}.
+	 */
 	public boolean canAttackCreature(Creature creature)
 	{
 		if (creature.isAttackable())
@@ -14947,29 +16384,38 @@ public class Player extends Playable
 			}
 			else if (isInParty() && target.isInParty())
 			{
-				if (getParty() == target.getParty())
+				final Party selfParty = getParty();
+				final Party targetParty = target.getParty();
+				if (selfParty == targetParty)
 				{
 					return false;
 				}
 				
-				if (((getParty().getCommandChannel() != null) || (target.getParty().getCommandChannel() != null)) && (getParty().getCommandChannel() == target.getParty().getCommandChannel()))
+				final CommandChannel selfChannel = selfParty.getCommandChannel();
+				final CommandChannel targetChannel = targetParty.getCommandChannel();
+				if (((selfChannel != null) || (targetChannel != null)) && (selfChannel == targetChannel))
 				{
 					return false;
 				}
 			}
 			else if ((getClan() != null) && (target.getClan() != null))
 			{
-				if (getClanId() == target.getClanId())
+				final int clanId = getClanId();
+				final Clan targetClan = target.getClan();
+				final int targetClanId = target.getClanId();
+				if (clanId == targetClanId)
 				{
 					return false;
 				}
 				
-				if (((getAllyId() > 0) || (target.getAllyId() > 0)) && (getAllyId() == target.getAllyId()))
+				final int myAllyId = getAllyId();
+				final int targetAllyId = target.getAllyId();
+				if (((myAllyId > 0) || (targetAllyId > 0)) && (myAllyId == targetAllyId))
 				{
 					return false;
 				}
 				
-				if (getClan().isAtWarWith(target.getClan().getId()) && target.getClan().isAtWarWith(getClan().getId()))
+				if (getClan().isAtWarWith(targetClanId) && targetClan.isAtWarWith(clanId))
 				{
 					return true;
 				}
@@ -14987,9 +16433,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Test if player inventory is under 90% capacity
-	 * @param includeQuestInv check also quest inventory
-	 * @return
+	 * Checks if the inventory is nearly full.<br>
+	 * It returns {@code true} if the current size is less than or equal to 90% of the limit.
+	 * @param includeQuestInv Determines whether to count quest items in the total size.
+	 * @return {@code true} if the inventory is under 90% capacity, {@code false} otherwise.
 	 */
 	public boolean isInventoryUnder90(boolean includeQuestInv)
 	{
@@ -14997,27 +16444,39 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Test if player inventory is under 80% capacity
-	 * @param includeQuestInv check also quest inventory
-	 * @return
+	 * Checks if the current inventory is less than 80% full.<br>
+	 * This method calculates the capacity based on the {@code includeQuestInv} flag.
+	 * @param includeQuestInv Determines whether to count quest items in the size calculation.
+	 * @return {@code true} if the inventory is under 80% capacity, {@code false} otherwise.
 	 */
 	public boolean isInventoryUnder80(boolean includeQuestInv)
 	{
 		return (includeQuestInv ? _inventory.getSize() : _inventory.getNonQuestSize()) <= (getInventoryLimit() * 0.8);
 	}
 	
+	/**
+	 * Checks if the actor has any pet items.
+	 * @return {@code true} if there are pet items, {@code false} otherwise.
+	 */
 	public boolean havePetInvItems()
 	{
 		return _petItems;
 	}
 	
+	/**
+	 * Updates the pet inventory status.<br>
+	 * Sets whether the pet currently has items.
+	 * @param haveit The new status to set. Use {@code true} if they have items and {@code false} otherwise.
+	 */
 	public void setPetInvItems(boolean haveit)
 	{
 		_petItems = haveit;
 	}
 	
 	/**
-	 * Restore Pet's inventory items from database.
+	 * Checks the database to see if the pet has any items.<br>
+	 * Updates the internal state of the pet inventory.<br>
+	 * Logs an error if the database query fails.
 	 */
 	private void restorePetInventoryItems()
 	{
@@ -15036,130 +16495,112 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Retrieves the command used for admin confirmation.<br>
+	 * This value is stored in the {@code _adminConfirmCmd} field.
+	 * @return The string representing the admin confirmation command.
+	 */
 	public String getAdminConfirmCmd()
 	{
 		return _adminConfirmCmd;
 	}
 	
+	/**
+	 * Sets the command required for administrator confirmation.<br>
+	 * This value is used to verify actions performed by administrators.
+	 * @param adminConfirmCmd The {@code String} representing the confirmation command.
+	 */
 	public void setAdminConfirmCmd(String adminConfirmCmd)
 	{
 		_adminConfirmCmd = adminConfirmCmd;
 	}
 	
 	/**
-	 * Load Player Recommendations data.
+	 * Updates the premium status of the player.<br>
+	 * Sets the {@code _premiumStatus} field to the provided value.
+	 * @param premiumStatus The new premium status to set. Use {@code true} for premium or {@code false} for non-premium.
 	 */
-	private void loadRecommendations()
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement("SELECT rec_have, rec_left FROM character_reco_bonus WHERE charId = ?"))
-		{
-			statement.setInt(1, getObjectId());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				if (rset.next())
-				{
-					setRecomHave(rset.getInt("rec_have"));
-					setRecomLeft(rset.getInt("rec_left"));
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not restore Recommendations for player: " + getObjectId(), e);
-		}
-	}
-	
-	/**
-	 * Update Player Recommendations data.
-	 */
-	public void storeRecommendations()
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("REPLACE INTO character_reco_bonus (charId,rec_have,rec_left,time_left) VALUES (?,?,?,?)"))
-		{
-			ps.setInt(1, getObjectId());
-			ps.setInt(2, _recomHave);
-			ps.setInt(3, _recomLeft);
-			ps.setLong(4, 0);
-			ps.execute();
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not update Recommendations for player: " + getObjectId(), e);
-		}
-	}
-	
-	public void startRecoGiveTask()
-	{
-		// Create task to give new recommendations.
-		_recoGiveTask = ThreadPool.scheduleAtFixedRate(new RecoGiveTask(this), 7200000, 3600000);
-		
-		// Store new data.
-		storeRecommendations();
-	}
-	
-	public void stopRecoGiveTask()
-	{
-		if (_recoGiveTask != null)
-		{
-			_recoGiveTask.cancel(false);
-			_recoGiveTask = null;
-		}
-	}
-	
-	public boolean isRecoTwoHoursGiven()
-	{
-		return _recoTwoHoursGiven;
-	}
-	
-	public void setRecoTwoHoursGiven(boolean value)
-	{
-		_recoTwoHoursGiven = value;
-	}
-	
 	public void setPremiumStatus(boolean premiumStatus)
 	{
 		_premiumStatus = premiumStatus;
 		sendPacket(new ExBrPremiumState(this));
 	}
 	
+	/**
+	 * Checks if the player currently has an active premium status.<br>
+	 * This depends on both the global configuration and the individual player state.
+	 * @return {@code true} if the premium system is enabled and the player is a premium member, {@code false} otherwise.
+	 */
 	public boolean hasPremiumStatus()
 	{
 		return PremiumSystemConfig.PREMIUM_SYSTEM_ENABLED && _premiumStatus;
 	}
 	
+	/**
+	 * Sets the name of the last Game Master who handled a petition.<br>
+	 * This value is stored in the {@code _lastPetitionGmName} field.
+	 * @param gmName The name of the Game Master to store.
+	 */
 	public void setLastPetitionGmName(String gmName)
 	{
 		_lastPetitionGmName = gmName;
 	}
 	
+	/**
+	 * Retrieves the name of the last GM who handled a petition.<br>
+	 * This value is stored in the {@code _lastPetitionGmName} field.
+	 * @return The name of the last petition GM as a {@code String}.
+	 */
 	public String getLastPetitionGmName()
 	{
 		return _lastPetitionGmName;
 	}
 	
+	/**
+	 * Retrieves the current list of contacts.
+	 * @return a {@code ContactList} containing all contacts.
+	 */
 	public ContactList getContactList()
 	{
 		return _contactList;
 	}
 	
+	/**
+	 * Returns the timestamp when the actor is allowed to move again.<br>
+	 * This value represents a point in time used for movement restrictions.
+	 * @return The {@code long} timestamp of the next allowed movement.
+	 */
 	public long getNotMoveUntil()
 	{
 		return _notMoveUntil;
 	}
 	
+	/**
+	 * Updates the timestamp for when movement is restricted.<br>
+	 * This method sets {@code _notMoveUntil} to the current time plus a configured delay.<br>
+	 * It uses the value defined in {@code PlayerConfig.PLAYER_MOVEMENT_BLOCK_TIME}.
+	 */
 	public void updateNotMoveUntil()
 	{
 		_notMoveUntil = System.currentTimeMillis() + PlayerConfig.PLAYER_MOVEMENT_BLOCK_TIME;
 	}
 	
+	/**
+	 * Checks if the current actor is a player.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the entity is a player.
+	 */
 	@Override
 	public boolean isPlayer()
 	{
 		return true;
 	}
 	
+	/**
+	 * Converts the current actor into a {@code Player} object.<br>
+	 * This method returns the current instance cast as a {@code Player}.
+	 * @return the current {@code Player} instance.
+	 */
 	@Override
 	public Player asPlayer()
 	{
@@ -15167,8 +16608,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param skillId the display skill Id
-	 * @return the custom skill
+	 * Retrieves a specific custom skill from the internal collection.<br>
+	 * This method looks up the skill using the provided unique identifier.
+	 * @param skillId The unique ID of the custom skill to retrieve.
+	 * @return The {@code Skill} object if found, or {@code null} if it does not exist.
 	 */
 	public Skill getCustomSkill(int skillId)
 	{
@@ -15176,8 +16619,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Add a skill level to the custom skills map.
-	 * @param skill the skill to add
+	 * Adds a unique custom skill to the internal collection.<br>
+	 * This method checks if the {@code Skill} object is not {@code null}.<br>
+	 * It also ensures the display ID does not match the base ID.<br>
+	 * The skill is stored in a {@code ConcurrentSkipListMap} using its display ID as the key.
+	 * @param skill The {@code Skill} object to be added.
 	 */
 	private void addCustomSkill(Skill skill)
 	{
@@ -15193,8 +16639,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Remove a skill level from the custom skill map.
-	 * @param skill the skill to remove
+	 * Removes a specific custom skill from the internal collection.<br>
+	 * This method checks if the {@code Skill} object is not {@code null}.<br>
+	 * It also verifies that the skill has a different display ID than its unique ID.<br>
+	 * If these conditions are met, it removes the skill using its display ID.
+	 * @param skill The {@code Skill} object to be removed.
 	 */
 	private void removeCustomSkill(Skill skill)
 	{
@@ -15205,217 +16654,108 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Adds a replacement for an original skill.<br>
-	 * Both original and replacement skill IDs are stored in their respective maps.
-	 * @param originalId The ID of the original skill.
-	 * @param replacementId The ID of the replacement skill.
+	 * Registers a replacement for an existing skill.<br>
+	 * The skill stays known, only what it resolves to changes, and only while the rule lives.
+	 * @param originalId The ID of the skill to be replaced.
+	 * @param replacementId The ID of the new skill that replaces the original one.
 	 */
 	public void addReplacedSkill(int originalId, int replacementId)
 	{
-		_replacedSkills.put(originalId, replacementId);
-		_originalSkills.put(replacementId, originalId);
-		
-		final Skill knownSkill = getKnownSkill(originalId);
-		if (knownSkill == null)
-		{
-			return;
-		}
-		
-		if (knownSkill.hasNegativeEffect())
-		{
-			final List<Integer> autoSkills = _autoUseSettings.getAutoSkills();
-			if (autoSkills.contains(originalId))
-			{
-				autoSkills.add(replacementId);
-				autoSkills.remove(Integer.valueOf(originalId));
-			}
-		}
-		else
-		{
-			final Collection<Integer> autoBuffs = _autoUseSettings.getAutoBuffs();
-			if (autoBuffs.contains(originalId))
-			{
-				autoBuffs.add(replacementId);
-				autoBuffs.remove(originalId);
-			}
-		}
-		
-		// Replace continuous effects.
-		if (knownSkill.isContinuous() && isAffectedBySkill(originalId))
-		{
-			int abnormalTime = 0;
-			for (BuffInfo info : getEffectList().getEffects())
-			{
-				if (info.getSkill().getId() == originalId)
-				{
-					abnormalTime = info.getAbnormalTime();
-					break;
-				}
-			}
-			
-			if (abnormalTime > 2000)
-			{
-				final Skill replacementkill = getKnownSkill(replacementId);
-				if (replacementkill != null)
-				{
-					replacementkill.applyEffects(this, this);
-					final AbnormalStatusUpdate asu = new AbnormalStatusUpdate();
-					for (BuffInfo info : getEffectList().getEffects())
-					{
-						if (info.getSkill().getId() == replacementId)
-						{
-							info.resetAbnormalTime(abnormalTime);
-							asu.addSkill(info);
-						}
-					}
-					
-					sendPacket(asu);
-				}
-			}
-		}
-		
-		removeSkill(knownSkill, false);
-		sendSkillList();
+		getSkillReplacementList().registerReplacement(originalId, replacementId, -1, SkillReplacementList.DEFAULT_PRIORITY);
 	}
 	
 	/**
-	 * Removes a replaced skill by the original skill ID.<br>
-	 * The corresponding replacement skill ID is also removed from its map.
-	 * @param originalId The ID of the original skill to be removed.
+	 * Removes every replacement registered for one skill.<br>
+	 * What the skill resolved to is simply no longer reachable.
+	 * @param originalId The unique identifier of the skill to be restored.
 	 */
 	public void removeReplacedSkill(int originalId)
 	{
-		final Integer replacementId = _replacedSkills.remove(originalId);
-		if (replacementId == null)
+		final SkillReplacementList manager = _skillReplacementList;
+		if (manager != null)
 		{
-			return;
+			manager.unregisterReplacements(originalId);
 		}
-		
-		_originalSkills.remove(replacementId);
-		
-		final Skill knownSkill = getKnownSkill(replacementId);
-		if (knownSkill == null)
-		{
-			return;
-		}
-		
-		if (knownSkill.hasNegativeEffect())
-		{
-			final List<Integer> autoSkills = _autoUseSettings.getAutoSkills();
-			if (autoSkills.contains(replacementId))
-			{
-				autoSkills.add(originalId);
-				autoSkills.remove(Integer.valueOf(replacementId));
-			}
-		}
-		else
-		{
-			final Collection<Integer> autoBuffs = _autoUseSettings.getAutoBuffs();
-			if (autoBuffs.contains(replacementId))
-			{
-				autoBuffs.add(originalId);
-				autoBuffs.remove(replacementId);
-			}
-		}
-		
-		// Replace continuous effects.
-		if (knownSkill.isContinuous() && isAffectedBySkill(replacementId))
-		{
-			int abnormalTime = 0;
-			for (BuffInfo info : getEffectList().getEffects())
-			{
-				if (info.getSkill().getId() == replacementId)
-				{
-					abnormalTime = info.getAbnormalTime();
-					break;
-				}
-			}
-			
-			if (abnormalTime > 2000)
-			{
-				final Skill originalskill = getKnownSkill(originalId);
-				if (originalskill != null)
-				{
-					originalskill.applyEffects(this, this);
-					final AbnormalStatusUpdate asu = new AbnormalStatusUpdate();
-					for (BuffInfo info : getEffectList().getEffects())
-					{
-						if (info.getSkill().getId() == originalId)
-						{
-							info.resetAbnormalTime(abnormalTime);
-							asu.addSkill(info);
-						}
-					}
-					
-					sendPacket(asu);
-				}
-			}
-		}
-		
-		removeSkill(knownSkill, false);
-		sendSkillList();
 	}
 	
 	/**
-	 * Retrieves the replacement skill for a given original skill.
-	 * @param originalId The ID of the original skill.
-	 * @return The ID of the replacement skill if it exists, or the original skill ID.
+	 * Finds the final skill ID after all replacements are applied.<br>
+	 * This method follows the chain of IDs until it finds a terminal value.
+	 * @param originalId The starting skill ID to check for replacements.
+	 * @return The final replaced skill ID.
 	 */
 	public int getReplacementSkill(int originalId)
 	{
-		int replacedSkillId = originalId;
-		while (true)
-		{
-			final Integer nextId = _replacedSkills.get(replacedSkillId);
-			if ((nextId == null) || (nextId == replacedSkillId))
-			{
-				break;
-			}
-			
-			replacedSkillId = nextId;
-		}
-		
-		return replacedSkillId;
+		final SkillReplacementList manager = _skillReplacementList;
+		return manager == null ? originalId : manager.resolveSkillId(originalId);
 	}
 	
 	/**
-	 * Retrieves the original skill for a given replacement skill.
-	 * @param replacementId The ID of the replacement skill.
-	 * @return The ID of the original skill if it exists, or the replacement skill ID.
+	 * Retrieves the base skill ID from a chain of replacements.<br>
+	 * This method follows the replacement path until it finds the final original ID.
+	 * @param replacementId The starting skill ID to trace back from.
+	 * @return The final original skill ID.
 	 */
 	public int getOriginalSkill(int replacementId)
 	{
-		int originalSkillId = replacementId;
-		while (true)
-		{
-			final Integer nextId = _originalSkills.get(originalSkillId);
-			if ((nextId == null) || (nextId == originalSkillId))
-			{
-				break;
-			}
-			
-			originalSkillId = nextId;
-		}
-		
-		return originalSkillId;
+		final SkillReplacementList manager = _skillReplacementList;
+		return manager == null ? replacementId : manager.resolveOriginalSkillId(replacementId);
 	}
 	
 	/**
-	 * Retrieves a collection of all original skills that have been replaced.
-	 * @return The collection of all replaced skill IDs.
+	 * Retrieves the set of skills that have been replaced.
+	 * @return a {@code Collection<Integer>} containing the IDs of the replaced skills.
 	 */
 	public Collection<Integer> getReplacedSkills()
 	{
-		return _replacedSkills.keySet();
+		final SkillReplacementList manager = _skillReplacementList;
+		return manager == null ? List.of() : manager.getReplacedSkills();
 	}
 	
+	/**
+	 * Retrieves the skill replacement manager, creating it on first use.
+	 * @return The {@code SkillReplacementList} of this player.
+	 */
+	public SkillReplacementList getSkillReplacementList()
+	{
+		SkillReplacementList manager = _skillReplacementList;
+		if (manager == null)
+		{
+			synchronized (this)
+			{
+				manager = _skillReplacementList;
+				if (manager == null)
+				{
+					manager = new SkillReplacementList(this);
+					_skillReplacementList = manager;
+				}
+			}
+		}
+		
+		return manager;
+	}
+	
+	/**
+	 * Retrieves the skill replacement manager without creating one.
+	 * @return The {@code SkillReplacementList} of this player, or {@code null} when it has none yet.
+	 */
+	public SkillReplacementList getSkillReplacementListIfPresent()
+	{
+		return _skillReplacementList;
+	}
+	
+	/**
+	 * Retrieves the history of olympiad fights for this player.
+	 * @return the {@code OlympiadFightHistory} object.
+	 */
 	public OlympiadFightHistory getOlympiadFightHistory()
 	{
 		return _olympiadFightHistory;
 	}
 	
 	/**
-	 * @return {@code true} if current player can revive and shows 'To Village' button upon death, {@code false} otherwise.
+	 * Checks if the character is allowed to be revived.
+	 * @return {@code true} if revival is possible, {@code false} otherwise.
 	 */
 	@Override
 	public boolean canRevive()
@@ -15424,8 +16764,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * This method can prevent from displaying 'To Village' button upon death.
-	 * @param value
+	 * Sets whether the actor can be revived.<br>
+	 * Use {@code true} to allow revival and {@code false} to prevent it.
+	 * @param value The revive status to set.
 	 */
 	@Override
 	public void setCanRevive(boolean value)
@@ -15433,99 +16774,187 @@ public class Player extends Playable
 		_canRevive = value;
 	}
 	
+	/**
+	 * Checks if the actor is currently involved in an event.<br>
+	 * This returns {@code true} if the actor is registered for an event or is actively participating in one.
+	 * @return {@code true} if the actor is registered or on an event, {@code false} otherwise.
+	 */
 	public boolean isRegisteredOnEvent()
 	{
 		return _isRegisteredOnEvent || _isOnEvent;
 	}
 	
+	/**
+	 * Sets whether the actor is registered to receive events.<br>
+	 * This updates the internal {@code _isRegisteredOnEvent} flag.
+	 * @param value The registration status to set. Use {@code true} to register or {@code false} to unregister.
+	 */
 	public void setRegisteredOnEvent(boolean value)
 	{
 		_isRegisteredOnEvent = value;
 	}
 	
+	/**
+	 * Checks if the current actor is currently participating in an event.
+	 * @return {@code true} if the actor is on an event, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isOnEvent()
 	{
 		return _isOnEvent;
 	}
 	
+	/**
+	 * Sets whether the actor is currently processing an event.<br>
+	 * Use {@code true} to enable event processing.<br>
+	 * Use {@code false} to disable event processing.
+	 * @param value The boolean state to set for event processing.
+	 */
 	public void setOnEvent(boolean value)
 	{
 		_isOnEvent = value;
 	}
 	
+	/**
+	 * Checks if the solo event is currently active.
+	 * @return {@code true} if the solo event is enabled, {@code false} otherwise.
+	 */
 	public boolean isOnSoloEvent()
 	{
 		return _isOnSoloEvent;
 	}
 	
+	/**
+	 * Sets whether the solo event is currently active.<br>
+	 * This updates the {@code _isOnSoloEvent} flag for the actor.
+	 * @param value The boolean state to set for the solo event.
+	 */
 	public void setOnSoloEvent(boolean value)
 	{
 		_isOnSoloEvent = value;
 	}
 	
+	/**
+	 * Checks if the player is currently exempt from death penalties.<br>
+	 * This returns {@code true} if a specific event is active or if the player has a protection effect.
+	 * @return {@code true} if the player is blocked from death penalty, {@code false} otherwise.
+	 */
 	public boolean isBlockedFromDeathPenalty()
 	{
 		return _isOnEvent || isAffected(EffectFlag.PROTECT_DEATH_PENALTY);
 	}
 	
+	/**
+	 * Sets the specific arena for the block checker event.<br>
+	 * This value determines which area is used for checking blocks.
+	 * @param arena The {@code byte} value representing the target arena.
+	 */
 	public void setBlockCheckerArena(byte arena)
 	{
 		_handysBlockCheckerEventArena = arena;
 	}
 	
+	/**
+	 * Retrieves the arena identifier for the handy block checker event.
+	 * @return The {@code int} value of the event arena.
+	 */
 	public int getBlockCheckerArena()
 	{
 		return _handysBlockCheckerEventArena;
 	}
 	
+	/**
+	 * Retrieves the current {@code KrateiArena} instance.
+	 * @return The {@code KrateiArena} object.
+	 */
 	public KrateiArena getKrateiArena()
 	{
 		return _krateiArena;
 	}
 	
+	/**
+	 * Sets the current {@code KrateiArena} for this actor.<br>
+	 * This method updates the internal arena reference.
+	 * @param arena The {@code KrateiArena} to set.
+	 */
 	public void setKrateiArena(KrateiArena arena)
 	{
 		_krateiArena = arena;
 	}
 	
+	/**
+	 * Retrieves the total number of UCK kills.
+	 * @return The current count of {@code _ucKills}.
+	 */
 	public int getUCKills()
 	{
 		return _ucKills;
 	}
 	
+	/**
+	 * Increments the unique kill count for the player.<br>
+	 * This method updates the {@code _ucKills} counter.
+	 */
 	public void addKillCountUC()
 	{
 		_ucKills++;
 	}
 	
+	/**
+	 * Retrieves the total number of deaths for the user.
+	 * @return The current death count as an {@code int}.
+	 */
 	public int getUCDeaths()
 	{
 		return _ucDeaths;
 	}
 	
+	/**
+	 * Increments the total death count for this character.<br>
+	 * This method updates the {@code _ucDeaths} counter.
+	 */
 	public void addDeathCountUC()
 	{
 		_ucDeaths++;
 	}
 	
+	/**
+	 * Resets the user combat statistics to their default values.<br>
+	 * This method sets both {@code _ucDeaths} and {@code _ucKills} to {@code 0}.
+	 */
 	public void cleanUCStats()
 	{
 		_ucDeaths = 0;
 		_ucKills = 0;
 	}
 	
+	/**
+	 * Updates the current {@code UCState} for the player.<br>
+	 * This method also updates the registration status based on whether the state is not {@code UC_STATE_NONE}.
+	 * @param state The new state to set for the player.
+	 */
 	public void setUCState(int state)
 	{
 		setRegisteredOnEvent(state != UC_STATE_NONE);
 		_ucState = state;
 	}
 	
+	/**
+	 * Retrieves the current state of the user character.
+	 * @return The integer value representing the {@code _ucState}.
+	 */
 	public int getUCState()
 	{
 		return _ucState;
 	}
 	
+	/**
+	 * Sets the original character stats for the player.<br>
+	 * These values are used as a baseline for calculations.
+	 * @param cp The original character power value.
+	 * @param hp The original health points value.
+	 * @param mp The original mana points value.
+	 */
 	public void setOriginalCpHpMp(double cp, double hp, double mp)
 	{
 		_originalCp = cp;
@@ -15534,7 +16963,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@code true} if {@link PlayerVariables} instance is attached to current player's scripts, {@code false} otherwise.
+	 * Checks if the player has any variables assigned.<br>
+	 * It returns {@code true} if the variable map is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if variables exist, {@code false} otherwise.
 	 */
 	public boolean hasVariables()
 	{
@@ -15542,7 +16974,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@link PlayerVariables} instance containing parameters regarding player.
+	 * Retrieves the variables associated with this player.<br>
+	 * If no variables exist, a new {@code PlayerVariables} object is created and added.
+	 * @return the {@code PlayerVariables} instance for this player.
 	 */
 	public PlayerVariables getVariables()
 	{
@@ -15551,7 +16985,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@code true} if {@link AccountVariables} instance is attached to current player's scripts, {@code false} otherwise.
+	 * Checks if the account has any variables assigned.<br>
+	 * This method retrieves the variable map from {@code AccountVariables}.<br>
+	 * It returns {@code true} if the map is not {@code null}.
+	 * @return {@code true} if variables exist, {@code false} otherwise.
 	 */
 	public boolean hasAccountVariables()
 	{
@@ -15559,7 +16996,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@link AccountVariables} instance containing parameters regarding player.
+	 * Retrieves the variables associated with the account.<br>
+	 * It returns the existing {@code AccountVariables} if found.<br>
+	 * If none exist, it creates and adds a new one using the current account name.
+	 * @return The {@code AccountVariables} object for this account.
 	 */
 	public AccountVariables getAccountVariables()
 	{
@@ -15567,20 +17007,32 @@ public class Player extends Playable
 		return vars != null ? vars : addScript(new AccountVariables(getAccountName()));
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the player's class.<br>
+	 * This method calls {@code getId()} on the current {@code PlayerClass}.
+	 * @return the integer ID of the player's class.
+	 */
 	@Override
 	public int getId()
 	{
 		return getPlayerClass().getId();
 	}
 	
+	/**
+	 * Checks if the current character is under a party ban.<br>
+	 * This method queries the {@code PunishmentManager} for active restrictions.
+	 * @return {@code true} if the character is banned from parties, {@code false} otherwise.
+	 */
 	public boolean isPartyBanned()
 	{
 		return PunishmentManager.getInstance().hasPunishment(getObjectId(), PunishmentAffect.CHARACTER, PunishmentType.PARTY_BAN);
 	}
 	
 	/**
-	 * @param act
-	 * @return {@code true} if action was added successfully, {@code false} otherwise.
+	 * Adds a new action to the player.<br>
+	 * This method updates the internal action mask if the action is not already present.
+	 * @param act The {@code PlayerAction} to add.
+	 * @return {@code true} if the action was successfully added, or {@code false} if it already existed.
 	 */
 	public boolean addAction(PlayerAction act)
 	{
@@ -15594,8 +17046,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param act
-	 * @return {@code true} if action was removed successfully, {@code false} otherwise.
+	 * Removes a specific action from the player.<br>
+	 * This method updates the internal {@code _actionMask}.
+	 * @param act The {@code PlayerAction} to be removed.
+	 * @return {@code true} if the action was successfully removed, or {@code false} if it did not exist.
 	 */
 	public boolean removeAction(PlayerAction act)
 	{
@@ -15609,47 +17063,93 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param act
-	 * @return {@code true} if action is present, {@code false} otherwise.
+	 * Checks if the player has a specific action allowed.<br>
+	 * It compares the {@code PlayerAction} mask against the current action mask.
+	 * @param act The {@code PlayerAction} to check.
+	 * @return {@code true} if all actions in the mask are allowed, {@code false} otherwise.
 	 */
 	public boolean hasAction(PlayerAction act)
 	{
-		return (_actionMask & act.getMask()) == act.getMask();
+		final long mask = act.getMask();
+		return (_actionMask & mask) == mask;
 	}
 	
 	/**
-	 * Set true/false if character got Charm of Courage
-	 * @param value true/false
+	 * Sets whether the character possesses the Charm of Courage.<br>
+	 * This updates the {@code _hasCharmOfCourage} flag.
+	 * @param value The boolean state to set for the Charm of Courage.
 	 */
 	public void setCharmOfCourage(boolean value)
 	{
 		_hasCharmOfCourage = value;
+		if (!value && (_charmOfCourageTask != null))
+		{
+			_charmOfCourageTask.cancel(false);
+			_charmOfCourageTask = null;
+		}
 	}
 	
 	/**
-	 * @return {@code true} if effect is present, {@code false} otherwise.
+	 * Starts the Charm of Courage state for a limited time.<br>
+	 * When the time runs out the state ends and the client status icon is updated.
+	 * @param time The duration in milliseconds.
+	 */
+	public void startCharmOfCourage(long time)
+	{
+		setCharmOfCourage(false);
+		_hasCharmOfCourage = true;
+		_charmOfCourageTask = ThreadPool.schedule(() ->
+		{
+			_charmOfCourageTask = null;
+			_hasCharmOfCourage = false;
+			sendPacket(new EtcStatusUpdate(this));
+		}, time);
+	}
+	
+	/**
+	 * Checks if the character possesses the Charm of Courage.
+	 * @return {@code true} if the charm is active, {@code false} otherwise.
 	 */
 	public boolean hasCharmOfCourage()
 	{
 		return _hasCharmOfCourage;
 	}
 	
+	/**
+	 * Checks if the current state is valid.<br>
+	 * Returns {@code true} if the status is good.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean value representing the validity of the state.
+	 */
 	public boolean isGood()
 	{
 		return _isGood;
 	}
 	
+	/**
+	 * Checks if the actor is classified as evil.
+	 * @return {@code true} if the actor is evil, {@code false} otherwise.
+	 */
 	public boolean isEvil()
 	{
 		return _isEvil;
 	}
 	
+	/**
+	 * Sets the actor's alignment to good.<br>
+	 * This method sets {@code _isGood} to {@code true}.<br>
+	 * It also sets {@code _isEvil} to {@code false}.
+	 */
 	public void setGood()
 	{
 		_isGood = true;
 		_isEvil = false;
 	}
 	
+	/**
+	 * Sets the actor's alignment to evil.<br>
+	 * This method updates the {@code _isGood} and {@code _isEvil} flags.
+	 */
 	public void setEvil()
 	{
 		_isGood = false;
@@ -15657,8 +17157,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param target the target
-	 * @return {@code true} if this player got war with the target, {@code false} otherwise.
+	 * Checks if the current actor is at war with a specific target.<br>
+	 * This method verifies clan relations between two non-academy members.<br>
+	 * It returns {@code false} if either player is not in a clan or is an academy member.
+	 * @param target The {@code Playable} entity to check against.
+	 * @return {@code true} if the clans are at war, {@code false} otherwise.
 	 */
 	public boolean atWarWith(Playable target)
 	{
@@ -15669,9 +17172,10 @@ public class Player extends Playable
 		
 		if ((_clan != null) && !isAcademyMember()) // Current player
 		{
-			if ((target.getClan() != null) && !target.isAcademyMember()) // Target player
+			final Clan targetClan = target.getClan();
+			if ((targetClan != null) && !target.isAcademyMember()) // Target player
 			{
-				return _clan.isAtWarWith(target.getClan());
+				return _clan.isAtWarWith(targetClan);
 			}
 		}
 		
@@ -15679,8 +17183,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Sets the beauty shop hair
-	 * @param hairId
+	 * Updates the visual hair identifier for the character.<br>
+	 * This method stores the provided {@code hairId} in the character variables.
+	 * @param hairId The unique identifier of the hair to display.
 	 */
 	public void setVisualHair(int hairId)
 	{
@@ -15688,8 +17193,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Sets the beauty shop hair color
-	 * @param colorId
+	 * Sets the visual hair color for the character.<br>
+	 * This updates the {@code visualHairColorId} variable in the actor's variables map.
+	 * @param colorId The unique identifier for the desired hair color.
 	 */
 	public void setVisualHairColor(int colorId)
 	{
@@ -15697,8 +17203,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Sets the beauty shop modified face
-	 * @param faceId
+	 * Updates the visual face identifier for the character.<br>
+	 * This value is stored in the character's variables.
+	 * @param faceId The unique ID of the face to display.
 	 */
 	public void setVisualFace(int faceId)
 	{
@@ -15706,7 +17213,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the beauty shop hair, or his normal if not changed.
+	 * Retrieves the unique identifier for the character's visual hair.<br>
+	 * It checks if the player belongs to a specific class category first.<br>
+	 * If so, it returns the style from {@code PlayerAppearance}.<br>
+	 * Otherwise, it looks for a custom value in the variables map or defaults to the appearance style.
+	 * @return The integer ID of the current hair style.
 	 */
 	public int getVisualHair()
 	{
@@ -15719,7 +17230,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the beauty shop hair color, or his normal if not changed.
+	 * Retrieves the visual hair color ID for the character.<br>
+	 * It checks if the player belongs to a specific class category.<br>
+	 * If they do, it returns the default hair color from {@code PlayerAppearance}.<br>
+	 * Otherwise, it looks for a custom variable named {@code visualHairColorId} and falls back to the default if not found.
+	 * @return The integer ID of the current hair color.
 	 */
 	public int getVisualHairColor()
 	{
@@ -15732,7 +17247,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the beauty shop modified face, or his normal if not changed.
+	 * Retrieves the visual face ID for the character.<br>
+	 * It checks for a custom variable named {@code visualFaceId}.<br>
+	 * If that variable is not set, it returns the default face from {@code PlayerAppearance}.
+	 * @return The integer ID of the current visual face.
 	 */
 	public int getVisualFace()
 	{
@@ -15745,7 +17263,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@code true} if player has mentees, {@code false} otherwise
+	 * Checks if the current actor has mentor status.<br>
+	 * This method queries the {@code MentorManager} to verify permissions.
+	 * @return {@code true} if the actor is a mentor, {@code false} otherwise.
 	 */
 	public boolean isMentor()
 	{
@@ -15753,7 +17273,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@code true} if player has mentor, {@code false} otherwise
+	 * Checks if the current actor is currently a mentee.<br>
+	 * This method queries the {@code MentorManager} to verify status.
+	 * @return {@code true} if the actor is a mentee, {@code false} otherwise.
 	 */
 	public boolean isMentee()
 	{
@@ -15761,7 +17283,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the amount of ability points player can spend on learning skills.
+	 * Retrieves the current number of ability points for the character.<br>
+	 * It checks if dual class is active to determine which variable to use.<br>
+	 * Returns 0 if no value is found.
+	 * @return The total amount of available ability points as an {@code int}.
 	 */
 	public int getAbilityPoints()
 	{
@@ -15770,7 +17295,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return how much ability points player has spend on learning skills.
+	 * Retrieves the total number of ability points currently in use.<br>
+	 * It checks if the player is a dual class to determine which variable to read.
+	 * @return The amount of used ability points as an {@code int}.
 	 */
 	public int getAbilityPointsUsed()
 	{
@@ -15793,9 +17320,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Sets how much ability points player has spend on learning skills.
-	 * @param points
-	 * @param deleteSkills
+	 * Updates the number of ability points used by the player.<br>
+	 * This method also handles skill deletion based on the provided flag.
+	 * @param points The new amount of ability points used.
+	 * @param deleteSkills Set to {@code true} to remove associated skills from the variables.
 	 */
 	public void setAbilityPointsUsed(int points, boolean deleteSkills)
 	{
@@ -15844,6 +17372,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * This method restores the ability skills for the character.<br>
+	 * It removes current skills and reloads them from saved variables.<br>
+	 * The process includes updating stats and broadcasting information to other players.
+	 */
 	public void restoreAbilitySkills()
 	{
 		for (SkillLearn sk : SkillTreeData.getInstance().getAbilitySkillTree().values())
@@ -15905,18 +17438,31 @@ public class Player extends Playable
 		}, 100);
 	}
 	
+	/**
+	 * Retrieves the current ability preset value.<br>
+	 * This method fetches the integer stored in {@code PlayerVariables.ABILITY_PRESET}.<br>
+	 * It returns a default value of {@code 0} if no preset is set.
+	 * @return The current ability preset as an {@code int}.
+	 */
 	public int getAbilityPreset()
 	{
 		return getVariables().getInt(PlayerVariables.ABILITY_PRESET, 0);
 	}
 	
+	/**
+	 * Sets the ability preset for the player.<br>
+	 * This updates the {@code PlayerVariables.ABILITY_PRESET} variable.
+	 * @param preset The new preset value to apply.
+	 */
 	public void setAbilityPreset(int preset)
 	{
 		getVariables().set(PlayerVariables.ABILITY_PRESET, preset);
 	}
 	
 	/**
-	 * @return The amount of times player can use world chat
+	 * Retrieves the total world chat points for the player.<br>
+	 * This value is calculated based on daily limits and character stats.
+	 * @return The total number of world chat points as an {@code int}.
 	 */
 	public int getWorldChatPoints()
 	{
@@ -15924,7 +17470,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return The amount of times player has used world chat
+	 * Retrieves the current world chat usage value.<br>
+	 * This method fetches the integer stored in the {@code PlayerVariables} variable.
+	 * @return The current world chat usage as an {@code int}.
 	 */
 	public int getWorldChatUsed()
 	{
@@ -15932,8 +17480,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Sets the amount of times player can use world chat
-	 * @param timesUsed how many times world chat has been used up until now.
+	 * Updates the number of times world chat has been used.<br>
+	 * This method stores the value in the player's variables.
+	 * @param timesUsed The total count of world chat uses.
 	 */
 	public void setWorldChatUsed(int timesUsed)
 	{
@@ -15941,7 +17490,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return Side of the player.
+	 * Retrieves the side of the castle associated with the player.<br>
+	 * Returns {@code CastleSide.NEUTRAL} if the player has no clan or a valid castle is not found.
+	 * @return The {@code CastleSide} of the player's castle.
 	 */
 	public CastleSide getPlayerSide()
 	{
@@ -15966,7 +17517,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@code true} if player is on Dark side, {@code false} otherwise.
+	 * Checks if the player belongs to the dark side.<br>
+	 * This method compares the current side with {@code CastleSide#DARK}.
+	 * @return {@code true} if the player is on the dark side, {@code false} otherwise.
 	 */
 	public boolean isOnDarkSide()
 	{
@@ -15974,7 +17527,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@code true} if player is on Light side, {@code false} otherwise.
+	 * Checks if the player belongs to the light side.<br>
+	 * This method compares the current side with {@code CastleSide#LIGHT}.
+	 * @return {@code true} if the player is on the light side, {@code false} otherwise.
 	 */
 	public boolean isOnLightSide()
 	{
@@ -15982,7 +17537,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the maximum amount of points that player can use
+	 * Retrieves the maximum summon points for the player.<br>
+	 * This method fetches the value from the {@code Stat} object.<br>
+	 * It returns a default of {@code 0} if no value is found.
+	 * @return The current maximum summon points as an {@code int}.
 	 */
 	public int getMaxSummonPoints()
 	{
@@ -15990,7 +17548,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the amount of points that player used
+	 * Calculates the total sum of points for all active summons.<br>
+	 * It iterates through every {@code Summon} in the servitors collection.
+	 * @return The total number of summon points as an {@code int}.
 	 */
 	public int getSummonPoints()
 	{
@@ -16004,14 +17564,24 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param request
-	 * @return {@code true} if the request was registered successfully, {@code false} otherwise.
+	 * Adds a new request to the internal collection.<br>
+	 * This method checks if the request is valid and not already present.
+	 * @param request The {@code AbstractRequest} object to be added.
+	 * @return {@code true} if the request was successfully added, otherwise {@code false}.
 	 */
 	public boolean addRequest(AbstractRequest request)
 	{
 		return canRequest(request) && (_requests.putIfAbsent(request.getClass(), request) == null);
 	}
 	
+	/**
+	 * Checks if the given request is compatible with all existing requests.<br>
+	 * It iterates through all active requests in the internal collection.<br>
+	 * If any request cannot work with the new one, it returns {@code false}.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param request The {@code AbstractRequest} to validate.
+	 * @return {@code true} if compatible with all requests, {@code false} otherwise.
+	 */
 	public boolean canRequest(AbstractRequest request)
 	{
 		for (AbstractRequest r : _requests.values())
@@ -16026,8 +17596,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param clazz
-	 * @return {@code true} if request was successfully removed, {@code false} in case processing set is not created or not containing the request.
+	 * Removes all requests of a specific type from the internal request map.<br>
+	 * This method checks if any requests were actually removed.
+	 * @param clazz The {@code Class} type of the request to be removed.
+	 * @return {@code true} if at least one request was removed, otherwise {@code false}.
 	 */
 	public boolean removeRequest(Class<? extends AbstractRequest> clazz)
 	{
@@ -16035,9 +17607,11 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param <T>
-	 * @param requestClass
-	 * @return object that is instance of {@code requestClass} param, {@code null} if not instance or not set.
+	 * Retrieves a specific request from the internal request map.<br>
+	 * The method uses the provided class to find and cast the correct object.
+	 * @param <T> The {@code AbstractRequest} subtype to retrieve.
+	 * @param requestClass The {@code Class} type of the request to retrieve.
+	 * @return The requested object cast to type {@code T}.
 	 */
 	public <T extends AbstractRequest> T getRequest(Class<T> requestClass)
 	{
@@ -16045,13 +17619,21 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return {@code true} if player has any processing request set, {@code false} otherwise.
+	 * Checks if there are any pending requests.<br>
+	 * Returns {@code true} if the request list is not empty.<br>
+	 * Returns {@code false} if there are no requests.
+	 * @return a boolean indicating if requests exist.
 	 */
 	public boolean hasRequests()
 	{
 		return !_requests.isEmpty();
 	}
 	
+	/**
+	 * Checks if there are any pending item requests.<br>
+	 * It iterates through all active requests to find an item request.
+	 * @return {@code true} if at least one item request exists, otherwise {@code false}.
+	 */
 	public boolean hasItemRequest()
 	{
 		for (AbstractRequest request : _requests.values())
@@ -16066,9 +17648,12 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param requestClass
-	 * @param classes
-	 * @return {@code true} if player has the provided request and processing it, {@code false} otherwise.
+	 * Checks if a specific request type is currently active.<br>
+	 * It first looks through the provided list of classes.<br>
+	 * If none are found, it checks the primary {@code requestClass}.
+	 * @param requestClass The primary class to check for an active request.
+	 * @param classes A variable number of additional classes to check.
+	 * @return {@code true} if any of the provided classes have an active request; {@code false} otherwise.
 	 */
 	@SafeVarargs
 	public final boolean hasRequest(Class<? extends AbstractRequest> requestClass, Class<? extends AbstractRequest>... classes)
@@ -16085,8 +17670,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @param objectId
-	 * @return {@code true} if item object id is currently in use by some request, {@code false} otherwise.
+	 * Checks if a specific object is currently being used by any active request.<br>
+	 * It iterates through all pending requests to find a match for the given ID.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if the object is in use, otherwise {@code false}.
 	 */
 	public boolean isProcessingItem(int objectId)
 	{
@@ -16102,8 +17689,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Removing all requests associated with the item object id provided.
-	 * @param objectId
+	 * Removes all active requests associated with a specific object.<br>
+	 * This method checks the internal request map and deletes entries where the request is currently being used by {@code objectId}.
+	 * @param objectId The unique identifier of the object whose requests should be removed.
 	 */
 	public void removeRequestsThatProcessesItem(int objectId)
 	{
@@ -16111,7 +17699,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * @return the prime shop points of the player.
+	 * Retrieves the current amount of prime points for the player.<br>
+	 * This value is fetched from the account variables.<br>
+	 * It returns 0 if no points are found.
+	 * @return The number of prime points as an {@code int}.
 	 */
 	public int getPrimePoints()
 	{
@@ -16119,8 +17710,10 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Sets prime shop for current player.
-	 * @param points
+	 * Updates the prime points for the account.<br>
+	 * This method ensures that the value is never less than {@code 0}.<br>
+	 * The change is saved immediately to the database.
+	 * @param points The number of prime points to set.
 	 */
 	public void setPrimePoints(int points)
 	{
@@ -16130,6 +17723,12 @@ public class Player extends Playable
 		vars.storeMe();
 	}
 	
+	/**
+	 * Checks if the actor can receive experience based on its current state.<br>
+	 * It returns a {@code TerminateReturn} object with all flags set to {@code false} if the actor is dead.<br>
+	 * Otherwise, it returns an object with all flags set to {@code true}.
+	 * @return A {@code TerminateReturn} indicating whether experience processing should continue.
+	 */
 	private TerminateReturn onExperienceReceived()
 	{
 		if (isDead())
@@ -16140,19 +17739,29 @@ public class Player extends Playable
 		return new TerminateReturn(true, true, true);
 	}
 	
+	/**
+	 * Disables the experience gain for the player.<br>
+	 * This method adds a listener to handle changes in playable experience.<br>
+	 * It ensures that {@code onExperienceReceived()} is triggered when experience changes.
+	 */
 	public void disableExpGain()
 	{
 		addListener(new FunctionEventListener(this, EventType.ON_PLAYABLE_EXP_CHANGED, (OnPlayableExpChanged _) -> onExperienceReceived(), this));
 	}
 	
+	/**
+	 * Enables experience gain for the actor.<br>
+	 * This method removes any listeners that prevent the owner from gaining experience.
+	 */
 	public void enableExpGain()
 	{
 		removeListenerIf(EventType.ON_PLAYABLE_EXP_CHANGED, listener -> listener.getOwner() == this);
 	}
 	
 	/**
-	 * Gets the last commission infos.
-	 * @return the last commission infos
+	 * Retrieves the most recent commission information for all players.<br>
+	 * The data is mapped by player ID.
+	 * @return A {@code Map} where keys are player IDs and values are {@code ExResponseCommissionInfo} objects.
 	 */
 	public Map<Integer, ExResponseCommissionInfo> getLastCommissionInfos()
 	{
@@ -16160,34 +17769,59 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Gets the whisperers.
-	 * @return the whisperers
+	 * Retrieves the set of whisperer IDs.
+	 * @return a {@code Set<Integer>} containing all whisperer identifiers.
 	 */
 	public Set<Integer> getWhisperers()
 	{
 		return _whisperers;
 	}
 	
+	/**
+	 * Retrieves the current matching room for this actor.
+	 * @return the {@code MatchingRoom} object associated with this entity.
+	 */
 	public MatchingRoom getMatchingRoom()
 	{
 		return _matchingRoom;
 	}
 	
+	/**
+	 * Sets the current {@code MatchingRoom} for this actor.<br>
+	 * This updates the internal {@code _matchingRoom} field.
+	 * @param matchingRoom The {@code MatchingRoom} to assign.
+	 */
 	public void setMatchingRoom(MatchingRoom matchingRoom)
 	{
 		_matchingRoom = matchingRoom;
 	}
 	
+	/**
+	 * Checks if the player is currently in a matching room.<br>
+	 * Returns {@code true} if the internal room reference is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the player is in a matching room, {@code false} otherwise.
+	 */
 	public boolean isInMatchingRoom()
 	{
 		return _matchingRoom != null;
 	}
 	
+	/**
+	 * Retrieves the total number of vitality items used by the player.<br>
+	 * This value is stored in a specific player variable.
+	 * @return The count of vitality items used as an {@code int}.
+	 */
 	public int getVitalityItemsUsed()
 	{
 		return getVariables().getInt(PlayerVariables.VITALITY_ITEMS_USED_VARIABLE_NAME, 0);
 	}
 	
+	/**
+	 * Updates the number of vitality items used by the player.<br>
+	 * This method stores the value in the {@code PlayerVariables} collection.
+	 * @param used The total count of vitality items that have been consumed.
+	 */
 	public void setVitalityItemsUsed(int used)
 	{
 		final PlayerVariables vars = getVariables();
@@ -16195,6 +17829,13 @@ public class Player extends Playable
 		vars.storeMe();
 	}
 	
+	/**
+	 * Checks if the entity is visible to a specific {@code Player}.<br>
+	 * The entity is visible if it passes the base visibility check.<br>
+	 * It is also visible if both entities belong to the same party.
+	 * @param player The {@code Player} checking for visibility.
+	 * @return {@code true} if the entity is visible, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isVisibleFor(Player player)
 	{
@@ -16202,8 +17843,9 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Set the Quest zone ID.
-	 * @param id the quest zone ID
+	 * Sets the unique identifier for the quest zone.<br>
+	 * This value determines which specific quest area the actor is currently in.
+	 * @param id The {@code int} ID of the quest zone to set.
 	 */
 	public void setQuestZoneId(int id)
 	{
@@ -16211,14 +17853,21 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Gets the Quest zone ID.
-	 * @return int the quest zone ID
+	 * Retrieves the unique identifier for the current quest zone.<br>
+	 * This value identifies which specific area a player is currently in for quest purposes.
+	 * @return The {@code int} ID of the quest zone.
 	 */
 	public int getQuestZoneId()
 	{
 		return _questZoneId;
 	}
 	
+	/**
+	 * Updates the inventory data for the player.<br>
+	 * This method cancels any existing update task and schedules a new one.<br>
+	 * It sends the updated packet to the client after a short delay.
+	 * @param iu The {@code InventoryUpdate} object containing the new item entries.
+	 */
 	public void sendInventoryUpdate(InventoryUpdate iu)
 	{
 		if (_inventoryUpdateTask != null)
@@ -16251,6 +17900,12 @@ public class Player extends Playable
 		updateAdenaAndWeight();
 	}
 	
+	/**
+	 * Sends the item list and quest items to the client.<br>
+	 * This method schedules a task to run after {@code 250} milliseconds.<br>
+	 * It sends multiple {@code ItemList} and {@code ExQuestItemList} packets.<br>
+	 * Finally, it updates the player's adena and weight.
+	 */
 	public void sendItemList()
 	{
 		if (_itemListTask != null)
@@ -16269,6 +17924,11 @@ public class Player extends Playable
 		}, 250);
 	}
 	
+	/**
+	 * Updates the player's adena and weight information.<br>
+	 * This method cancels any existing task and schedules a new one.<br>
+	 * It sends packets to update the inventory count and weight every 800 milliseconds.
+	 */
 	public void updateAdenaAndWeight()
 	{
 		if (_adenaAndWeightTask != null)
@@ -16283,16 +17943,30 @@ public class Player extends Playable
 		}, 800);
 	}
 	
+	/**
+	 * Retrieves the current fishing status.
+	 * @return the {@code Fishing} object representing the player's fishing state.
+	 */
 	public Fishing getFishing()
 	{
 		return _fishing;
 	}
 	
+	/**
+	 * Checks if the actor is currently engaged in fishing.
+	 * @return {@code true} if the actor is fishing, {@code false} otherwise.
+	 */
 	public boolean isFishing()
 	{
 		return _fishing.isFishing();
 	}
 	
+	/**
+	 * Retrieves the current movement type of the actor.<br>
+	 * This method checks if the actor is currently sitting.<br>
+	 * If not sitting, it returns the base movement type from the parent class.
+	 * @return The {@code MoveType} representing the current state.
+	 */
 	@Override
 	public MoveType getMoveType()
 	{
@@ -16304,14 +17978,21 @@ public class Player extends Playable
 		return super.getMoveType();
 	}
 	
+	/**
+	 * Retrieves the current group type of the player.<br>
+	 * It checks if the player is in a party or a command channel.<br>
+	 * Returns {@code GroupType.NONE} if the player is not in any group.
+	 * @return The current {@code GroupType} of the actor.
+	 */
 	public GroupType getGroupType()
 	{
 		return isInParty() ? (_party.isInCommandChannel() ? GroupType.COMMAND_CHANNEL : GroupType.PARTY) : GroupType.NONE;
 	}
 	
 	/**
-	 * Precautionary method to end all tasks upon disconnection.
-	 * @TODO: Rework stopAllTimers() method.
+	 * Stops all active background tasks associated with this entity.<br>
+	 * This method cancels various scheduled tasks such as mount feeds, fame updates, and quest timers.<br>
+	 * It also clears the internal collections of timer holders and schedules.
 	 */
 	public void stopAllTasks()
 	{
@@ -16339,11 +18020,7 @@ public class Player extends Playable
 			_teleportWatchdog = null;
 		}
 		
-		if ((_recoGiveTask != null) && !_recoGiveTask.isDone() && !_recoGiveTask.isCancelled())
-		{
-			_recoGiveTask.cancel(false);
-			_recoGiveTask = null;
-		}
+		_recommendations.stopGiveTask();
 		
 		if ((_chargeTask != null) && !_chargeTask.isDone() && !_chargeTask.isCancelled())
 		{
@@ -16369,12 +18046,6 @@ public class Player extends Playable
 			_taskWater = null;
 		}
 		
-		if ((_fallingDamageTask != null) && !_fallingDamageTask.isDone() && !_fallingDamageTask.isCancelled())
-		{
-			_fallingDamageTask.cancel(false);
-			_fallingDamageTask = null;
-		}
-		
 		if ((_timedHuntingZoneTask != null) && !_timedHuntingZoneTask.isDone() && !_timedHuntingZoneTask.isCancelled())
 		{
 			_timedHuntingZoneTask.cancel(false);
@@ -16387,85 +18058,82 @@ public class Player extends Playable
 			_taskWarnUserTakeBreak = null;
 		}
 		
-		for (Entry<Integer, ScheduledFuture<?>> entry : _hennaRemoveSchedules.entrySet())
-		{
-			final ScheduledFuture<?> task = entry.getValue();
-			if ((task != null) && !task.isCancelled() && !task.isDone())
-			{
-				task.cancel(false);
-			}
-			
-			_hennaRemoveSchedules.remove(entry.getKey());
-		}
+		_hennas.stopSchedules();
 		
-		synchronized (_questTimers)
+		synchronized (_scriptTimers)
 		{
-			for (QuestTimer timer : _questTimers)
+			for (ScriptTimer timer : _scriptTimers)
 			{
 				timer.cancelTask();
 			}
 			
-			_questTimers.clear();
-		}
-		
-		synchronized (_timerHolders)
-		{
-			for (TimerHolder<?> timer : _timerHolders)
-			{
-				timer.cancelTask();
-			}
-			
-			_timerHolders.clear();
+			_scriptTimers.clear();
 		}
 	}
 	
-	public void addQuestTimer(QuestTimer questTimer)
+	/**
+	 * Adds a new {@code ScriptTimer} to the internal collection.<br>
+	 * This method ensures thread safety during the addition process.
+	 * @param timer The {@code ScriptTimer} instance to be added.
+	 */
+	public void addScriptTimer(ScriptTimer timer)
 	{
-		synchronized (_questTimers)
+		synchronized (_scriptTimers)
 		{
-			_questTimers.add(questTimer);
+			_scriptTimers.add(timer);
 		}
 	}
 	
-	public void removeQuestTimer(QuestTimer questTimer)
+	/**
+	 * Removes a specific timer from the internal collection.<br>
+	 * This method ensures that the {@code ScriptTimer} is no longer tracked by the system.
+	 * @param timer The {@code ScriptTimer} instance to be removed.
+	 */
+	public void removeScriptTimer(ScriptTimer timer)
 	{
-		synchronized (_questTimers)
+		synchronized (_scriptTimers)
 		{
-			_questTimers.remove(questTimer);
+			_scriptTimers.remove(timer);
 		}
 	}
 	
-	public void addTimerHolder(TimerHolder<?> timer)
-	{
-		synchronized (_timerHolders)
-		{
-			_timerHolders.add(timer);
-		}
-	}
-	
-	public void removeTimerHolder(TimerHolder<?> timer)
-	{
-		synchronized (_timerHolders)
-		{
-			_timerHolders.remove(timer);
-		}
-	}
-	
+	/**
+	 * Checks if the character has the true hero status.
+	 * @return {@code true} if the character is a true hero, {@code false} otherwise.
+	 */
 	public boolean isTrueHero()
 	{
 		return _trueHero;
 	}
 	
+	/**
+	 * Sets whether the character is considered a true hero.<br>
+	 * This updates the {@code _trueHero} status field.
+	 * @param value The boolean value to set for the true hero status.
+	 */
 	public void setTrueHero(boolean value)
 	{
 		_trueHero = value;
 	}
 	
+	/**
+	 * Retrieves the number of points associated with a specific faction.<br>
+	 * This method looks up the integer value stored in the player variables.<br>
+	 * If no value exists, it returns {@code 0}.
+	 * @param faction The {@code Faction} to check for points.
+	 * @return The current point count for the given faction.
+	 */
 	public int getFactionPoints(Faction faction)
 	{
 		return getVariables().getInt(faction.toString(), 0);
 	}
 	
+	/**
+	 * Retrieves the current level of a specific {@code Faction}.<br>
+	 * This method compares the player's faction points against the required points for each level.
+	 * @param faction The {@code Faction} to check.
+	 * @return The integer level of the provided {@code Faction}.
+	 */
 	public int getFactionLevel(Faction faction)
 	{
 		final int currentPoints = getFactionPoints(faction);
@@ -16480,6 +18148,12 @@ public class Player extends Playable
 		return 0;
 	}
 	
+	/**
+	 * Calculates the progress toward the next level for a specific faction.<br>
+	 * It returns a value between 0.0 and 1.0 based on current points.
+	 * @param faction The {@code Faction} to check the progress for.
+	 * @return The progress as a {@code float}.
+	 */
 	public float getFactionProgress(Faction faction)
 	{
 		final int currentLevel = getFactionLevel(faction);
@@ -16489,6 +18163,13 @@ public class Player extends Playable
 		return (float) (currentLevelPoints - previousLevelPoints) / (nextLevelPoints - previousLevelPoints);
 	}
 	
+	/**
+	 * Adds a specific amount of points to a faction.<br>
+	 * This method updates the player's variables and checks for level increases.<br>
+	 * It also sends a notification message to the player.
+	 * @param faction The {@code Faction} object to modify.
+	 * @param count The number of points to add.
+	 */
 	public void addFactionPoints(Faction faction, int count)
 	{
 		final int currentPoints = getFactionPoints(faction);
@@ -16509,6 +18190,11 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Initializes the cache for status updates.<br>
+	 * This method sets up the default values to be tracked for this entity.<br>
+	 * It calls the parent class initialization and adds specific types like {@code LEVEL} and {@code CP}.
+	 */
 	@Override
 	protected void initStatusUpdateCache()
 	{
@@ -16518,6 +18204,12 @@ public class Player extends Playable
 		addStatusUpdateValue(StatusUpdateType.CUR_CP);
 	}
 	
+	/**
+	 * Attempts to trigger a lucky event based on the player's luck stat.<br>
+	 * It checks if a random roll is successful and ensures the skill is not on cooldown.<br>
+	 * If successful, it triggers the {@code LUCKY_CLOVER} skill and sends a system message.
+	 * @return {@code true} if the lucky event was triggered, {@code false} otherwise.
+	 */
 	public boolean tryLuck()
 	{
 		if (((Rnd.nextDouble() * 100) < (BaseStat.LUC.getValue(getLUC()) * RatesConfig.LUCKY_CHANCE_MULTIPLIER)) && !hasSkillReuse(CommonSkill.LUCKY_CLOVER.getSkill().getReuseHashCode()))
@@ -16530,6 +18222,13 @@ public class Player extends Playable
 		return false;
 	}
 	
+	/**
+	 * Retrieves the training camp information for the player.<br>
+	 * This method fetches data from the account variables.<br>
+	 * It returns a {@code TrainingHolder} object if the data exists.<br>
+	 * If no information is found, it returns {@code null}.
+	 * @return A {@code TrainingHolder} containing the camp details or {@code null}.
+	 */
 	public TrainingHolder getTraingCampInfo()
 	{
 		final String info = getAccountVariables().getString(TRAINING_CAMP_VAR, null);
@@ -16541,289 +18240,142 @@ public class Player extends Playable
 		return new TrainingHolder(Integer.parseInt(info.split(";")[0]), Integer.parseInt(info.split(";")[1]), Integer.parseInt(info.split(";")[2]), Long.parseLong(info.split(";")[3]), Long.parseLong(info.split(";")[4]));
 	}
 	
+	/**
+	 * Updates the training camp information for the player.<br>
+	 * This method saves the training camp details into the account variables.
+	 * @param holder The {@code TrainingHolder} object containing the camp data.
+	 */
 	public void setTraingCampInfo(TrainingHolder holder)
 	{
 		getAccountVariables().set(TRAINING_CAMP_VAR, holder.getObjectId() + ";" + holder.getClassIndex() + ";" + holder.getLevel() + ";" + holder.getStartTime() + ";" + holder.getEndTime());
 	}
 	
+	/**
+	 * Removes the training camp information from the account variables.<br>
+	 * This method clears the data associated with {@code TRAINING_CAMP_VAR}.
+	 */
 	public void removeTraingCampInfo()
 	{
 		getAccountVariables().remove(TRAINING_CAMP_VAR);
 	}
 	
+	/**
+	 * Retrieves the duration of the training camp.<br>
+	 * This value is stored in the account variables.<br>
+	 * It returns {@code 0} if no duration is set.
+	 * @return The training camp duration as a {@code long}.
+	 */
 	public long getTraingCampDuration()
 	{
 		return getAccountVariables().getLong(TRAINING_CAMP_DURATION, 0);
 	}
 	
+	/**
+	 * Sets the duration for the training camp.<br>
+	 * This value is stored in the account variables.
+	 * @param duration The length of time for the training camp.
+	 */
 	public void setTraingCampDuration(long duration)
 	{
 		getAccountVariables().set(TRAINING_CAMP_DURATION, duration);
 	}
 	
+	/**
+	 * Resets the training camp duration for the player.<br>
+	 * This method removes the {@code TRAINING_CAMP_DURATION} variable from the account variables.
+	 */
 	public void resetTraingCampDuration()
 	{
 		getAccountVariables().remove(TRAINING_CAMP_DURATION);
 	}
 	
+	/**
+	 * Checks if the player is currently inside a training camp.<br>
+	 * It verifies that the training information exists and has not expired.
+	 * @return {@code true} if the player is in an active training camp, {@code false} otherwise.
+	 */
 	public boolean isInTraingCamp()
 	{
 		final TrainingHolder trainingHolder = getTraingCampInfo();
 		return (trainingHolder != null) && (trainingHolder.getEndTime() > System.currentTimeMillis());
 	}
 	
-	public AttendanceInfoHolder getAttendanceInfo()
+	/**
+	 * Retrieves the {@code Attendance} of this player.
+	 * @return the {@code Attendance} of this player.
+	 */
+	public Attendance getAttendance()
 	{
-		if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_MATCH_REAL_DAYS)
-		{
-			return getAttendanceInfoRealDays();
-		}
-		return getAttendanceInfoNormal();
+		return _attendance;
 	}
 	
 	/**
-	 * Normal mode: one reward per login day, no tie to calendar dates.
-	 * @return
+	 * Retrieves the current auto-play settings.
+	 * @return the {@code AutoPlaySettingsHolder} object containing the settings.
 	 */
-	private AttendanceInfoHolder getAttendanceInfoNormal()
-	{
-		// Get reset time.
-		final Calendar calendar = Calendar.getInstance();
-		if ((calendar.get(Calendar.HOUR_OF_DAY) < 6) || ((calendar.get(Calendar.HOUR_OF_DAY) == 6) && (calendar.get(Calendar.MINUTE) < 30)))
-		{
-			calendar.add(Calendar.DAY_OF_MONTH, -1);
-		}
-		calendar.set(Calendar.HOUR_OF_DAY, 6);
-		calendar.set(Calendar.MINUTE, 30);
-		calendar.set(Calendar.SECOND, 0);
-		calendar.set(Calendar.MILLISECOND, 0);
-		
-		// Get last player reward time.
-		final long receiveDate;
-		int rewardIndex;
-		if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_SHARE_ACCOUNT)
-		{
-			receiveDate = getAccountVariables().getLong(PlayerVariables.ATTENDANCE_DATE, 0);
-			rewardIndex = getAccountVariables().getInt(PlayerVariables.ATTENDANCE_INDEX, 0);
-		}
-		else
-		{
-			receiveDate = getVariables().getLong(PlayerVariables.ATTENDANCE_DATE, 0);
-			rewardIndex = getVariables().getInt(PlayerVariables.ATTENDANCE_INDEX, 0);
-		}
-		
-		// Check if player can receive reward today.
-		boolean canBeRewarded = false;
-		if (calendar.getTimeInMillis() > receiveDate)
-		{
-			if (rewardIndex >= AttendanceRewardData.getInstance().getRewardsCount())
-			{
-				if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_LOOP)
-				{
-					// Reset to day 1 and persist immediately so the client renders all slots as unclaimed.
-					rewardIndex = 0;
-					if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_SHARE_ACCOUNT)
-					{
-						getAccountVariables().set(PlayerVariables.ATTENDANCE_INDEX, 0);
-						getAccountVariables().set(PlayerVariables.ATTENDANCE_DATE, 0L);
-						getAccountVariables().set(PlayerVariables.ATTENDANCE_LOOP_RESET, true);
-					}
-					else
-					{
-						getVariables().set(PlayerVariables.ATTENDANCE_INDEX, 0);
-						getVariables().set(PlayerVariables.ATTENDANCE_DATE, 0L);
-						getVariables().set(PlayerVariables.ATTENDANCE_LOOP_RESET, true);
-					}
-					canBeRewarded = true;
-				}
-				// else: all rewards claimed and loop disabled -> stay false, no popup.
-			}
-			else
-			{
-				canBeRewarded = true;
-			}
-		}
-		
-		return new AttendanceInfoHolder(rewardIndex, canBeRewarded);
-	}
-	
-	/**
-	 * Real-days mode: each reward day is tied to a real calendar date. Cycle starts on Config.ATTENDANCE_CYCLE_START_DAY of each month at 00:00. First unclaimed day is claimable for free after AttendanceRewardDelay, once per real calendar day. Subsequent missed days (up to today) are purchasable
-	 * with fee in order. ATTENDANCE_DATE is used the same as normal mode - stores last free claim timestamp. Cycle reset is detected purely by comparing calculated cycle start against today's date, so no extra player variable is needed.
-	 * @return
-	 */
-	private AttendanceInfoHolder getAttendanceInfoRealDays()
-	{
-		final int rewardsCount = AttendanceRewardData.getInstance().getRewardsCount();
-		
-		// Calculate current cycle start: this month's AttendanceCycleStartDay at 00:00.
-		final Calendar cycleStart = Calendar.getInstance();
-		cycleStart.set(Calendar.DAY_OF_MONTH, AttendanceRewardsConfig.ATTENDANCE_CYCLE_START_DAY);
-		cycleStart.set(Calendar.HOUR_OF_DAY, 0);
-		cycleStart.set(Calendar.MINUTE, 0);
-		cycleStart.set(Calendar.SECOND, 0);
-		cycleStart.set(Calendar.MILLISECOND, 0);
-		
-		// If today is before the cycle start day of this month, use last month's cycle.
-		final Calendar now = Calendar.getInstance();
-		if (now.before(cycleStart))
-		{
-			cycleStart.add(Calendar.MONTH, -1);
-		}
-		
-		// Calculate which day of the cycle today is (1-based, capped at rewardsCount).
-		final long millisPerDay = 24L * 60 * 60 * 1000;
-		final long elapsed = now.getTimeInMillis() - cycleStart.getTimeInMillis();
-		final int currentCycleDay = (int) Math.min((elapsed / millisPerDay) + 1, rewardsCount);
-		
-		// Get stored values - ATTENDANCE_DATE used same as normal mode (last free claim time).
-		int rewardIndex;
-		long lastFreeClaim;
-		if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_SHARE_ACCOUNT)
-		{
-			rewardIndex = getAccountVariables().getInt(PlayerVariables.ATTENDANCE_INDEX, 0);
-			lastFreeClaim = getAccountVariables().getLong(PlayerVariables.ATTENDANCE_DATE, 0);
-		}
-		else
-		{
-			rewardIndex = getVariables().getInt(PlayerVariables.ATTENDANCE_INDEX, 0);
-			lastFreeClaim = getVariables().getLong(PlayerVariables.ATTENDANCE_DATE, 0);
-		}
-		
-		// If cycle has reset (last free claim is before cycle start), clear all progress.
-		if (lastFreeClaim < cycleStart.getTimeInMillis())
-		{
-			rewardIndex = 0;
-			if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_SHARE_ACCOUNT)
-			{
-				getAccountVariables().set(PlayerVariables.ATTENDANCE_INDEX, 0);
-				getAccountVariables().set(PlayerVariables.ATTENDANCE_DATE, 0L);
-				getAccountVariables().set(PlayerVariables.ATTENDANCE_LOOP_RESET, true);
-			}
-			else
-			{
-				getVariables().set(PlayerVariables.ATTENDANCE_INDEX, 0);
-				getVariables().set(PlayerVariables.ATTENDANCE_DATE, 0L);
-				getVariables().set(PlayerVariables.ATTENDANCE_LOOP_RESET, true);
-			}
-		}
-		
-		// All days in this cycle already claimed/purchased.
-		if (rewardIndex >= currentCycleDay)
-		{
-			return new AttendanceInfoHolder(rewardIndex, false, 0, currentCycleDay);
-		}
-		
-		// Calculate today's midnight for last-claim comparison.
-		final Calendar todayMidnight = Calendar.getInstance();
-		todayMidnight.set(Calendar.HOUR_OF_DAY, 0);
-		todayMidnight.set(Calendar.MINUTE, 0);
-		todayMidnight.set(Calendar.SECOND, 0);
-		todayMidnight.set(Calendar.MILLISECOND, 0);
-		
-		// Free claim available if timer done AND not already claimed today.
-		final boolean timerDone = getAttendanceDelay() == 0;
-		final boolean notClaimedToday = lastFreeClaim < todayMidnight.getTimeInMillis();
-		final boolean canBeRewarded = timerDone && notClaimedToday;
-		
-		// missedDays = purchasable days after the first unclaimed up to today.
-		final int missedDays = canBeRewarded ? (currentCycleDay - rewardIndex - 1) : (currentCycleDay - rewardIndex);
-		
-		return new AttendanceInfoHolder(rewardIndex, canBeRewarded, Math.max(missedDays, 0), currentCycleDay);
-	}
-	
-	public void setAttendanceInfo(int rewardIndex)
-	{
-		if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_MATCH_REAL_DAYS)
-		{
-			// Real-days mode: update index and record free claim time in ATTENDANCE_DATE,
-			// same variable as normal mode, so next login won't offer free reward again today.
-			if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_SHARE_ACCOUNT)
-			{
-				getAccountVariables().set(PlayerVariables.ATTENDANCE_INDEX, rewardIndex);
-				getAccountVariables().set(PlayerVariables.ATTENDANCE_DATE, System.currentTimeMillis());
-				getAccountVariables().set(PlayerVariables.ATTENDANCE_LOOP_RESET, false);
-			}
-			else
-			{
-				getVariables().set(PlayerVariables.ATTENDANCE_INDEX, rewardIndex);
-				getVariables().set(PlayerVariables.ATTENDANCE_DATE, System.currentTimeMillis());
-				getVariables().set(PlayerVariables.ATTENDANCE_LOOP_RESET, false);
-			}
-			return;
-		}
-		
-		// Normal mode: set next claimable time to tomorrow at 06:30.
-		final Calendar nextReward = Calendar.getInstance();
-		nextReward.set(Calendar.MINUTE, 30);
-		if (nextReward.get(Calendar.HOUR_OF_DAY) >= 6)
-		{
-			nextReward.add(Calendar.DATE, 1);
-		}
-		nextReward.set(Calendar.HOUR_OF_DAY, 6);
-		if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_SHARE_ACCOUNT)
-		{
-			getAccountVariables().set(PlayerVariables.ATTENDANCE_DATE, nextReward.getTimeInMillis());
-			getAccountVariables().set(PlayerVariables.ATTENDANCE_INDEX, rewardIndex);
-			getAccountVariables().set(PlayerVariables.ATTENDANCE_LOOP_RESET, false);
-		}
-		else
-		{
-			getVariables().set(PlayerVariables.ATTENDANCE_DATE, nextReward.getTimeInMillis());
-			getVariables().set(PlayerVariables.ATTENDANCE_INDEX, rewardIndex);
-			getVariables().set(PlayerVariables.ATTENDANCE_LOOP_RESET, false);
-		}
-	}
-	
-	public int getAttendanceDelay()
-	{
-		final long currentTime = System.currentTimeMillis();
-		final long remainingTime = _attendanceDelay - currentTime;
-		final int remainingSeconds = (int) (remainingTime / 1000);
-		return Math.max(remainingSeconds, 0);
-	}
-	
-	public void setAttendanceDelay(int timeInMinutes)
-	{
-		final long currentTime = System.currentTimeMillis();
-		_attendanceDelay = currentTime + (timeInMinutes * 60 * 1000);
-	}
-	
 	public AutoPlaySettingsHolder getAutoPlaySettings()
 	{
 		return _autoPlaySettings;
 	}
 	
+	/**
+	 * Retrieves the current auto-use settings for this actor.
+	 * @return the {@code AutoUseSettingsHolder} containing the configuration.
+	 */
 	public AutoUseSettingsHolder getAutoUseSettings()
 	{
 		return _autoUseSettings;
 	}
 	
+	/**
+	 * Sets whether the actor is currently in auto-play mode.<br>
+	 * If {@code false}, it may remove the actor from offline play if configured.
+	 * @param value The boolean state to set for auto-playing.
+	 */
 	public void setAutoPlaying(boolean value)
 	{
 		_autoPlaying.set(value);
 		
-		if (!value && _offlinePlay && OfflinePlayConfig.RESTORE_AUTO_PLAY_OFFLINERS)
+		if (!value && _offlineMode.isPlayRunning() && OfflinePlayConfig.RESTORE_AUTO_PLAY_OFFLINERS)
 		{
 			OfflinePlayTable.getInstance().removeOfflinePlay(this);
 		}
 	}
 	
+	/**
+	 * Checks if the actor is currently in auto-play mode.
+	 * @return {@code true} if auto-playing, {@code false} otherwise.
+	 */
 	public boolean isAutoPlaying()
 	{
 		return _autoPlaying.get();
 	}
 	
+	/**
+	 * Sets whether the auto-play feature should resume.<br>
+	 * This updates the {@code _resumedAutoPlay} state.
+	 * @param value The boolean value to set for resuming auto-play.
+	 */
 	public void setResumedAutoPlay(boolean value)
 	{
 		_resumedAutoPlay = value;
 	}
 	
+	/**
+	 * Checks if the auto-play feature has been resumed.
+	 * @return {@code true} if auto-play is currently resumed, {@code false} otherwise.
+	 */
 	public boolean hasResumedAutoPlay()
 	{
 		return _resumedAutoPlay;
 	}
 	
+	/**
+	 * Restores the auto-play settings for the player.<br>
+	 * This method checks if auto-play is enabled in {@code GeneralConfig}.<br>
+	 * It retrieves saved variables and updates the current {@code AutoPlaySettings}.<br>
+	 * If active, it starts the {@code AutoPlayTaskManager} task.
+	 */
 	public void restoreAutoSettings()
 	{
 		if (!GeneralConfig.ENABLE_AUTO_PLAY || !getVariables().contains(PlayerVariables.AUTO_USE_SETTINGS))
@@ -16846,13 +18398,14 @@ public class Player extends Playable
 		final boolean respectfulHunting = settings.get(6) == 1;
 		final int macroIndex = settings.size() < 9 ? 0 : settings.get(8);
 		
-		getAutoPlaySettings().setAutoPotionPercent(potionPercent);
-		getAutoPlaySettings().setOptions(options);
-		getAutoPlaySettings().setPickup(pickUp);
-		getAutoPlaySettings().setNextTargetMode(nextTargetMode);
-		getAutoPlaySettings().setShortRange(shortRange);
-		getAutoPlaySettings().setRespectfulHunting(respectfulHunting);
-		getAutoPlaySettings().setMacroIndex(macroIndex);
+		final AutoPlaySettingsHolder autoPlaySettings = getAutoPlaySettings();
+		autoPlaySettings.setAutoPotionPercent(potionPercent);
+		autoPlaySettings.setOptions(options);
+		autoPlaySettings.setPickup(pickUp);
+		autoPlaySettings.setNextTargetMode(nextTargetMode);
+		autoPlaySettings.setShortRange(shortRange);
+		autoPlaySettings.setRespectfulHunting(respectfulHunting);
+		autoPlaySettings.setMacroIndex(macroIndex);
 		
 		sendPacket(new ExAutoPlaySettingSend(options, active, pickUp, nextTargetMode, shortRange, potionPercent, respectfulHunting, macroIndex));
 		
@@ -16864,6 +18417,11 @@ public class Player extends Playable
 		_resumedAutoPlay = true;
 	}
 	
+	/**
+	 * Restores the auto-use status for shortcuts.<br>
+	 * This method checks if the {@code AUTO_USE_SHORTCUTS} variable is enabled.<br>
+	 * It then updates all valid skills, actions, and items to have their auto-use property set to {@code true}.
+	 */
 	public void restoreAutoShortcutVisual()
 	{
 		if (!getVariables().contains(PlayerVariables.AUTO_USE_SHORTCUTS))
@@ -16880,7 +18438,8 @@ public class Player extends Playable
 				continue;
 			}
 			
-			if (shortcut.getType() == ShortcutType.SKILL)
+			final ShortcutType shortcutType = shortcut.getType();
+			if (shortcutType == ShortcutType.SKILL)
 			{
 				final Skill knownSkill = getKnownSkill(shortcut.getId());
 				if (knownSkill != null)
@@ -16888,7 +18447,7 @@ public class Player extends Playable
 					shortcut.setAutoUse(true);
 				}
 			}
-			else if (shortcut.getType() == ShortcutType.ACTION)
+			else if (shortcutType == ShortcutType.ACTION)
 			{
 				shortcut.setAutoUse(true);
 			}
@@ -16903,6 +18462,12 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Restores the auto-use status for all shortcuts.<br>
+	 * This method checks if the {@code AUTO_USE_SHORTCUTS} variable is enabled.<br>
+	 * It then updates each shortcut to be active based on its type and position.<br>
+	 * Shortcuts are registered with the {@code AutoUseTaskManager} as actions, skills, or items.
+	 */
 	public void restoreAutoShortcuts()
 	{
 		if (!getVariables().contains(PlayerVariables.AUTO_USE_SHORTCUTS))
@@ -16958,6 +18523,13 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Adds a shortcut to the auto-use list.<br>
+	 * This method updates the player's saved variables for shortcuts.<br>
+	 * It checks if the shortcut exists and enables it if found.
+	 * @param slot The index of the shortcut slot.
+	 * @param page The page number where the shortcut is located.
+	 */
 	public synchronized void addAutoShortcut(int slot, int page)
 	{
 		final List<Integer> positions = getVariables().getIntegerList(PlayerVariables.AUTO_USE_SHORTCUTS);
@@ -16987,6 +18559,12 @@ public class Player extends Playable
 		getVariables().setIntegerList(PlayerVariables.AUTO_USE_SHORTCUTS, positions);
 	}
 	
+	/**
+	 * Removes the auto-use status from a specific shortcut.<br>
+	 * This method updates the player variables and sends a packet to the client.
+	 * @param slot The index of the shortcut slot.
+	 * @param page The page number where the shortcut is located.
+	 */
 	public synchronized void removeAutoShortcut(int slot, int page)
 	{
 		if (!getVariables().contains(PlayerVariables.AUTO_USE_SHORTCUTS))
@@ -17018,21 +18596,44 @@ public class Player extends Playable
 		getVariables().setIntegerList(PlayerVariables.AUTO_USE_SHORTCUTS, positions);
 	}
 	
+	/**
+	 * Checks if the player is currently in a timed hunting zone.<br>
+	 * This method retrieves the last hunting zone ID from {@code PlayerVariables}.<br>
+	 * It returns {@code true} if the ID is greater than {@code 0}.
+	 * @return {@code true} if the player is in a valid hunting zone, {@code false} otherwise.
+	 */
 	public boolean isInTimedHuntingZone()
 	{
 		return getVariables().getInt(PlayerVariables.LAST_HUNTING_ZONE_ID, 0) > 0;
 	}
 	
+	/**
+	 * Checks if the player is currently in a timed hunting zone.<br>
+	 * It compares the provided {@code zoneId} with the last recorded hunting zone.
+	 * @param zoneId The unique identifier of the zone to check.
+	 * @return {@code true} if the zone matches, otherwise {@code false}.
+	 */
 	public boolean isInTimedHuntingZone(int zoneId)
 	{
 		return getVariables().getInt(PlayerVariables.LAST_HUNTING_ZONE_ID, 0) == zoneId;
 	}
 	
+	/**
+	 * Retrieves the hunting zone data based on the player's last visited zone.<br>
+	 * It looks up the ID from {@code PlayerVariables}.
+	 * @return the {@code TimedHuntingZoneHolder} for the current zone or {@code null} if not found.
+	 */
 	public TimedHuntingZoneHolder getTimedHuntingZone()
 	{
 		return TimedHuntingZoneData.getInstance().getHuntingZone(getVariables().getInt(PlayerVariables.LAST_HUNTING_ZONE_ID, 0));
 	}
 	
+	/**
+	 * Starts a recurring task to manage the time for a specific hunting zone.<br>
+	 * This method stops any existing task before scheduling a new one.<br>
+	 * It handles countdown messages and teleports the player when time expires.
+	 * @param zoneId The unique identifier of the hunting zone.
+	 */
 	public void startTimedHuntingZone(int zoneId)
 	{
 		// Stop previous task.
@@ -17072,6 +18673,11 @@ public class Player extends Playable
 		}, 60000, 60000);
 	}
 	
+	/**
+	 * Stops the active timed hunting zone task.<br>
+	 * This method checks if {@code _timedHuntingZoneTask} is currently running.<br>
+	 * If it is active, it cancels the task and sets the reference to {@code null}.
+	 */
 	public void stopTimedHuntingZoneTask()
 	{
 		if ((_timedHuntingZoneTask != null) && !_timedHuntingZoneTask.isCancelled() && !_timedHuntingZoneTask.isDone())
@@ -17081,40 +18687,69 @@ public class Player extends Playable
 		}
 	}
 	
+	/**
+	 * Retrieves the remaining time for a specific hunting zone.<br>
+	 * This method checks the player variables to find the duration.<br>
+	 * It ensures that the returned value is never less than {@code 0}.
+	 * @param zoneId The unique identifier for the hunting zone.
+	 * @return The number of seconds remaining in the zone.
+	 */
 	public int getTimedHuntingZoneRemainingTime(int zoneId)
 	{
 		return Math.max(getVariables().getInt(PlayerVariables.HUNTING_ZONE_TIME + zoneId, 0), 0);
 	}
 	
+	/**
+	 * Retrieves the initial entry time for a specific timed hunting zone.<br>
+	 * This method looks up the value associated with the {@code zoneId}.<br>
+	 * It ensures that the returned value is never less than {@code 0}.
+	 * @param zoneId The unique identifier of the hunting zone.
+	 * @return The entry time as a {@code long} value.
+	 */
 	public long getTimedHuntingZoneInitialEntry(int zoneId)
 	{
 		return Math.max(getVariables().getLong(PlayerVariables.HUNTING_ZONE_ENTRY + zoneId, 0), 0);
 	}
 	
+	/**
+	 * Retrieves the list of homunculi associated with this player.
+	 * @return a {@code HomunculusList} containing all current homunculi.
+	 */
 	public HomunculusList getHomunculusList()
 	{
 		return _homunculusList;
 	}
 	
+	/**
+	 * Calculates the number of available homunculus slots for the player.<br>
+	 * It compares the maximum allowed count against the current opened count.
+	 * @return The total number of remaining homunculus slots.
+	 */
 	public int getAvailableHomunculusSlotCount()
 	{
 		return Math.min(PlayerConfig.MAX_HOMUNCULUS_COUNT, getVariables().getInt(PlayerVariables.HOMUNCULUS_OPENED_SLOT_COUNT, PlayerConfig.START_HOMUNCULUS_COUNT));
 	}
 	
+	/**
+	 * Calculates and updates the number of opened homunculus slots.<br>
+	 * This method checks the available slot count and current list size.<br>
+	 * It then updates {@code PlayerVariables.HOMUNCULUS_OPENED_SLOT_COUNT} based on specific logic.
+	 */
 	public void calculateHomunculusSlots()
 	{
 		final int slotCount = getAvailableHomunculusSlotCount();
 		if ((slotCount == 0) || (slotCount == 1) || (slotCount == 2))
 		{
-			if ((_homunculusList.size() != 0) && (_homunculusList.size() < 2))
+			final int listSize = _homunculusList.size();
+			if ((listSize != 0) && (listSize < 2))
 			{
 				if (getVariables().getInt(PlayerVariables.HOMUNCULUS_CREATION_TIME, 0) >= 0)
 				{
-					getVariables().set(PlayerVariables.HOMUNCULUS_OPENED_SLOT_COUNT, _homunculusList.size() + 1);
+					getVariables().set(PlayerVariables.HOMUNCULUS_OPENED_SLOT_COUNT, listSize + 1);
 				}
 				else
 				{
-					getVariables().set(PlayerVariables.HOMUNCULUS_OPENED_SLOT_COUNT, _homunculusList.size());
+					getVariables().set(PlayerVariables.HOMUNCULUS_OPENED_SLOT_COUNT, listSize);
 				}
 			}
 			else
@@ -17124,272 +18759,59 @@ public class Player extends Playable
 		}
 	}
 	
-	public List<PlayerCollectionData> getCollections()
+	/**
+	 * Retrieves the {@code CollectionList} of this player.
+	 * @return the {@code CollectionList} of this player.
+	 */
+	public CollectionList getCollectionList()
 	{
 		return _collections;
 	}
 	
-	public List<Integer> getCollectionFavorites()
-	{
-		return _collectionFavorites;
-	}
-	
-	public void addCollectionFavorite(Integer id)
-	{
-		_collectionFavorites.add(id);
-	}
-	
-	public void removeCollectionFavorite(Integer id)
-	{
-		_collectionFavorites.remove(id);
-	}
-	
-	public void storeCollections()
-	{
-		if (_collections.isEmpty())
-		{
-			return;
-		}
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement st = con.prepareStatement(INSERT_COLLECTION))
-		{
-			_collections.forEach(data ->
-			{
-				try
-				{
-					st.setString(1, getAccountName());
-					st.setInt(2, data.getItemId());
-					st.setInt(3, data.getCollectionId());
-					st.setInt(4, data.getIndex());
-					st.addBatch();
-				}
-				catch (Exception e)
-				{
-					LOGGER.log(Level.SEVERE, "Could not store collection for playerId " + getObjectId() + ": ", e);
-				}
-			});
-			st.executeBatch();
-			// No need to call con.commit() as HikariCP autocommit is true.
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not store collection for playerId " + getObjectId() + ": ", e);
-		}
-	}
-	
-	public void storeCollectionFavorites()
-	{
-		try (Connection con = DatabaseFactory.getConnection())
-		{
-			try (PreparedStatement st = con.prepareStatement(DELETE_COLLECTION_FAVORITE))
-			{
-				st.setString(1, getAccountName());
-				st.execute();
-			}
-			
-			try (PreparedStatement st = con.prepareStatement(INSERT_COLLECTION_FAVORITE))
-			{
-				_collectionFavorites.forEach(data ->
-				{
-					try
-					{
-						st.setString(1, getAccountName());
-						st.setInt(2, data);
-						st.addBatch();
-					}
-					catch (Exception e)
-					{
-						LOGGER.log(Level.SEVERE, "Could not store collection favorite for playerId " + getObjectId() + ": ", e);
-					}
-				});
-				st.executeBatch();
-				// No need to call con.commit() as HikariCP autocommit is true.
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not store collection favorite for playerId " + getObjectId() + ": ", e);
-		}
-	}
-	
-	private void restoreCollections()
-	{
-		_collections.clear();
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(RESTORE_COLLECTION))
-		{
-			statement.setString(1, getAccountName());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				while (rset.next())
-				{
-					final int collectionId = rset.getInt("collectionId");
-					if (CollectionData.getInstance().getCollection(collectionId) != null)
-					{
-						_collections.add(new PlayerCollectionData(collectionId, rset.getInt("itemId"), rset.getInt("index")));
-					}
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not restore collection list data for playerId: " + getObjectId(), e);
-		}
-	}
-	
-	private void restoreCollectionBonuses()
-	{
-		final Set<Integer> collectionIds = new HashSet<>();
-		for (PlayerCollectionData collection : _collections)
-		{
-			collectionIds.add(collection.getCollectionId());
-		}
-		
-		for (int collectionId : collectionIds)
-		{
-			final CollectionDataHolder collection = CollectionData.getInstance().getCollection(collectionId);
-			int count = 0;
-			for (PlayerCollectionData data : _collections)
-			{
-				if (data.getCollectionId() == collectionId)
-				{
-					count++;
-				}
-			}
-			
-			if (count >= collection.getCompleteCount())
-			{
-				final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
-				if (options != null)
-				{
-					options.apply(this);
-				}
-			}
-		}
-	}
-	
-	private void restoreCollectionFavorites()
-	{
-		_collectionFavorites.clear();
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(RESTORE_COLLECTION_FAVORITE))
-		{
-			statement.setString(1, getAccountName());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				while (rset.next())
-				{
-					_collectionFavorites.add(rset.getInt("collectionId"));
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not restore collection favorite list data for playerId: " + getObjectId(), e);
-		}
-	}
-	
-	public boolean isCompleteCollection(int collectionId)
-	{
-		final CollectionDataHolder collectionHolder = CollectionData.getInstance().getCollection(collectionId);
-		int count = 0;
-		for (PlayerCollectionData data : _collections)
-		{
-			if (data.getCollectionId() == collectionId)
-			{
-				count++;
-			}
-		}
-		
-		if (count >= collectionHolder.getCompleteCount())
-		{
-			return true;
-		}
-		
-		return false;
-	}
-	
+	/**
+	 * Retrieves the current PvP streak of the player.<br>
+	 * This value is stored in the {@code PlayerVariables} collection.<br>
+	 * It returns a default value of {@code 0} if no streak exists.
+	 * @return The current integer value of the PvP streak.
+	 */
 	public int getPvpStreak()
 	{
 		return getVariables().getInt(PlayerVariables.PVP_STREAK, 0);
 	}
 	
+	/**
+	 * Increases the player's current PvP streak by 1.<br>
+	 * This method updates the {@code PVP_STREAK} variable in the player's variables map.
+	 */
 	public void increasePvpStreak()
 	{
 		getVariables().set(PlayerVariables.PVP_STREAK, getPvpStreak() + 1);
 	}
 	
+	/**
+	 * Removes the current {@code PVP_STREAK} from the player's variables.<br>
+	 * This resets the count of consecutive PvP victories for the character.
+	 */
 	public void removePvpStreak()
 	{
 		getVariables().remove(PlayerVariables.PVP_STREAK);
 	}
 	
-	public int getPlayerResetCount()
+	/**
+	 * Retrieves the {@code CrossEventProgress} of this player.
+	 * @return the {@code CrossEventProgress} of this player.
+	 */
+	public CrossEventProgress getCrossEventProgress()
 	{
-		return getVariables().getInt(PlayerVariables.CROSS_EVENT_DAILY_RESET_COUNT, CrossEventManager.getInstance().getDailyResets());
+		return _crossEventProgress;
 	}
 	
-	public void setPlayerResetCount(int dailyReset)
-	{
-		getVariables().set(PlayerVariables.CROSS_EVENT_DAILY_RESET_COUNT, dailyReset);
-	}
-	
-	public int getCrossRewardsCount()
-	{
-		return _crossAdvancedReward;
-	}
-	
-	public void setCrossAdvancedRewardCount(int value)
-	{
-		_crossAdvancedReward += value;
-	}
-	
-	public List<CrossEventHolder> getCrossEventCells()
-	{
-		return _crossCell;
-	}
-	
-	private void restoreCrossEvent()
-	{
-		_crossCell.clear();
-		CrossEventManager.getInstance().resetAdvancedRewards(this);
-		
-		final List<Integer> cells = getVariables().getIntegerList(PlayerVariables.CROSS_EVENT_CELLS);
-		if (!cells.isEmpty())
-		{
-			for (int id : cells)
-			{
-				_crossCell.add(new CrossEventHolder(id));
-			}
-		}
-		
-		final List<Integer> rewards = getVariables().getIntegerList(PlayerVariables.CROSS_EVENT_REWARDS);
-		if (!rewards.isEmpty())
-		{
-			for (int id : rewards)
-			{
-				CrossEventManager.getInstance().addRewardsAvailable(this, id);
-			}
-		}
-		
-		setCrossAdvancedRewardCount(getVariables().getInt(PlayerVariables.CROSS_EVENT_ADVANCED_COUNT, 0));
-	}
-	
-	private void storeCrossEvent()
-	{
-		final List<Integer> cells = new ArrayList<>();
-		_crossCell.forEach(data ->
-		{
-			cells.add(data.cellId());
-		});
-		getVariables().setIntegerList(PlayerVariables.CROSS_EVENT_CELLS, cells);
-		getVariables().setIntegerList(PlayerVariables.CROSS_EVENT_REWARDS, CrossEventManager.getInstance().getPlayerRewardsAvailable(this));
-		getVariables().set(PlayerVariables.CROSS_EVENT_ADVANCED_COUNT, _crossAdvancedReward);
-	}
-	
+	/**
+	 * Retrieves the current hero book progress for the player.<br>
+	 * This method initializes the data if it is currently {@code null}.<br>
+	 * It also applies any level effects to the character.
+	 * @return a {@code HeroBookInfoHolder} containing the player's progress.
+	 */
 	public HeroBookInfoHolder getHeroBookProgress()
 	{
 		if (_heroBookInfo == null)
@@ -17401,526 +18823,31 @@ public class Player extends Playable
 		return _heroBookInfo;
 	}
 	
+	/**
+	 * Updates the internal hero book information.<br>
+	 * This method sets the {@code _heroBookInfo} field to the provided value.
+	 * @param holder The {@code HeroBookInfoHolder} object containing the new data.
+	 */
 	public void updateHeroBookProgress(HeroBookInfoHolder holder)
 	{
 		_heroBookInfo = holder;
 	}
 	
-	public Collection<PlayerRelicData> getRelics()
+	/**
+	 * Retrieves the {@code RelicList} of this player.
+	 * @return the {@code RelicList} of this player.
+	 */
+	public RelicList getRelicList()
 	{
 		return _relics;
 	}
 	
 	/**
-	 * Resolves the pending list position used by the relic exchange packets.
-	 * @param index The position of the relic in the confirmation list.
-	 * @param relicId The relic expected at that position.
-	 * @return The pending {@code PlayerRelicData}, or {@code null} when the position does not hold that relic.
+	 * Grants a specific skill to the actor based on the provided data.<br>
+	 * This method retrieves the skill from {@code SkillData} using the ID and level.<br>
+	 * If the skill exists, it is added to the actor's skill list.
+	 * @param holder The {@code RelicDataHolder} containing the skill information.
 	 */
-	public PlayerRelicData getPendingRelic(int index, int relicId)
-	{
-		if (index < 0)
-		{
-			return null;
-		}
-		
-		int position = 0;
-		for (PlayerRelicData relic : _relics)
-		{
-			if ((relic.getRelicIndex() >= 300) && (relic.getRelicCount() == 1))
-			{
-				if (position++ == index)
-				{
-					return relic.getRelicId() == relicId ? relic : null;
-				}
-			}
-		}
-		return null;
-	}
-	
-	/**
-	 * Allocates an unoccupied pending index for a relic.
-	 * @param relicId The relic that needs a pending index.
-	 * @return The first free index starting from 300.
-	 */
-	public int getNextPendingRelicIndex(int relicId)
-	{
-		int index = 300;
-		boolean used;
-		do
-		{
-			used = false;
-			for (PlayerRelicData relic : _relics)
-			{
-				if ((relic.getRelicId() == relicId) && (relic.getRelicIndex() == index))
-				{
-					used = true;
-					index++;
-					break;
-				}
-			}
-		}
-		while (used);
-		return index;
-	}
-	
-	/**
-	 * Replaces a single pending relic, keeping its acquisition time and its own attempt history.<br>
-	 * The database update is prepared before the fee is charged and an unsuccessful charge rolls it back.
-	 * @param relic The pending relic being replaced.
-	 * @param obtainedRelicId The relic that takes its place.
-	 * @param fee The fee charged for this attempt.
-	 * @param expectedAttempts The attempts the relic had used when the replacement was rolled.
-	 * @return {@code true} when the relic was replaced and the fee was paid.
-	 */
-	public boolean replacePendingRelic(PlayerRelicData relic, int obtainedRelicId, ItemHolder fee, int expectedAttempts)
-	{
-		synchronized (_relics)
-		{
-			if (!_relics.contains(relic) || (relic.getRelicIndex() < 300) || (relic.getRelicCount() != 1) || (relic.getReplaceAttemptsUsed() != expectedAttempts))
-			{
-				return false;
-			}
-			
-			final int oldRelicId = relic.getRelicId();
-			final int oldIndex = relic.getRelicIndex();
-			final int newIndex = obtainedRelicId == oldRelicId ? oldIndex : getNextPendingRelicIndex(obtainedRelicId);
-			final int nextAttempts = expectedAttempts + 1;
-			boolean feePaid = false;
-			boolean committed = false;
-			try (Connection con = DatabaseFactory.getConnection())
-			{
-				con.setAutoCommit(false);
-				try
-				{
-					try (PreparedStatement statement = con.prepareStatement(REPLACE_PENDING_RELIC))
-					{
-						statement.setInt(1, obtainedRelicId);
-						statement.setInt(2, newIndex);
-						statement.setInt(3, nextAttempts);
-						statement.setString(4, getAccountName());
-						statement.setInt(5, oldRelicId);
-						statement.setInt(6, oldIndex);
-						statement.setInt(7, expectedAttempts);
-						if (statement.executeUpdate() != 1)
-						{
-							con.rollback();
-							return false;
-						}
-					}
-					
-					if (!destroyItemByItemId(ItemProcessType.FEE, fee.getId(), fee.getCount(), this, true))
-					{
-						con.rollback();
-						return false;
-					}
-					feePaid = true;
-					con.commit();
-					committed = true;
-				}
-				catch (Exception e)
-				{
-					try
-					{
-						con.rollback();
-					}
-					catch (SQLException rollbackError)
-					{
-						e.addSuppressed(rollbackError);
-					}
-					throw e;
-				}
-			}
-			catch (Exception e)
-			{
-				LOGGER.log(Level.SEVERE, "Relic replacement database error for account " + getAccountName(), e);
-				// A close failure after a successful commit must not trigger a refund.
-				if (!committed)
-				{
-					if (feePaid)
-					{
-						try
-						{
-							if (addItem(ItemProcessType.REWARD, fee.getId(), fee.getCount(), this, true) == null)
-							{
-								LOGGER.severe("Relic replacement fee refund failed for account " + getAccountName() + ", item " + fee.getId());
-							}
-						}
-						catch (Exception refundError)
-						{
-							LOGGER.log(Level.SEVERE, "Could not refund relic replacement fee for account " + getAccountName(), refundError);
-						}
-					}
-					return false;
-				}
-			}
-			relic.setRelicId(obtainedRelicId);
-			relic.setRelicIndex(newIndex);
-			relic.setReplaceAttemptsUsed(nextAttempts);
-			return true;
-		}
-	}
-	
-	/**
-	 * Confirms only the selected pending copy.<br>
-	 * The database updates are committed together before memory changes.
-	 * @param pendingRelic The pending relic being confirmed.
-	 * @return The registered relic on success, {@code null} on failure.
-	 */
-	public PlayerRelicData confirmPendingRelic(PlayerRelicData pendingRelic)
-	{
-		if (!_relics.contains(pendingRelic) || (pendingRelic.getRelicIndex() < 300) || (pendingRelic.getRelicCount() != 1))
-		{
-			return null;
-		}
-		
-		final PlayerRelicData registered = _relics.stream().filter(r -> (r.getRelicId() == pendingRelic.getRelicId()) && (r.getRelicIndex() == 0)).findFirst().orElse(null);
-		boolean committed = false;
-		try (Connection con = DatabaseFactory.getConnection())
-		{
-			con.setAutoCommit(false);
-			try
-			{
-				if (registered != null)
-				{
-					try (PreparedStatement statement = con.prepareStatement(INCREMENT_REGISTERED_RELIC))
-					{
-						statement.setString(1, getAccountName());
-						statement.setInt(2, pendingRelic.getRelicId());
-						if (statement.executeUpdate() != 1)
-						{
-							con.rollback();
-							return null;
-						}
-					}
-					try (PreparedStatement statement = con.prepareStatement(DELETE_PENDING_RELIC))
-					{
-						statement.setString(1, getAccountName());
-						statement.setInt(2, pendingRelic.getRelicId());
-						statement.setInt(3, pendingRelic.getRelicIndex());
-						if (statement.executeUpdate() != 1)
-						{
-							con.rollback();
-							return null;
-						}
-					}
-				}
-				else
-				{
-					try (PreparedStatement statement = con.prepareStatement(CONFIRM_PENDING_RELIC))
-					{
-						statement.setString(1, getAccountName());
-						statement.setInt(2, pendingRelic.getRelicId());
-						statement.setInt(3, pendingRelic.getRelicIndex());
-						if (statement.executeUpdate() != 1)
-						{
-							con.rollback();
-							return null;
-						}
-					}
-				}
-				con.commit();
-				committed = true;
-			}
-			catch (Exception e)
-			{
-				try
-				{
-					con.rollback();
-				}
-				catch (SQLException rollbackError)
-				{
-					e.addSuppressed(rollbackError);
-				}
-				throw e;
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Relic confirmation database error for account " + getAccountName(), e);
-			if (!committed)
-			{
-				return null;
-			}
-		}
-		
-		final PlayerRelicData result;
-		if (registered != null)
-		{
-			registered.setRelicCount(registered.getRelicCount() + 1);
-			_relics.remove(pendingRelic);
-			result = registered;
-		}
-		else
-		{
-			pendingRelic.setRelicIndex(0);
-			pendingRelic.setRelicCount(0);
-			pendingRelic.setRelicSummonTime(0);
-			pendingRelic.setReplaceAttemptsUsed(0);
-			result = pendingRelic;
-		}
-		getAccountVariables().set(AccountVariables.UNCONFIRMED_RELICS_COUNT, Math.max(0, getAccountVariables().getInt(AccountVariables.UNCONFIRMED_RELICS_COUNT, 0) - 1));
-		getAccountVariables().storeMe();
-		return result;
-	}
-	
-	public Collection<PlayerRelicCollectionData> getRelicCollections()
-	{
-		return _relicCollections;
-	}
-	
-	public boolean isRelicRegisteredInCollection(int relicId, int relicCollectionId)
-	{
-		for (PlayerRelicCollectionData collectionData : _relicCollections)
-		{
-			if ((collectionData.getRelicId() == relicId) && (collectionData.getRelicCollectionId() == relicCollectionId))
-			{
-				return true;
-			}
-		}
-		
-		return false;
-	}
-	
-	public boolean isRelicRegistered(int relicId, int relicLevel)
-	{
-		for (RelicCollectionDataHolder collection : RelicCollectionData.getInstance().getRelicCollections())
-		{
-			for (RelicDataHolder requiredRelic : collection.getRelics())
-			{
-				if ((requiredRelic.getRelicId() == relicId) && (relicLevel >= requiredRelic.getEnchantLevel()) && !isRelicRegisteredInCollection(relicId, collection.getCollectionId()))
-				{
-					return false;
-				}
-			}
-		}
-		
-		return true;
-	}
-	
-	public boolean isCompleteRelicCollection(int relicCollectionId)
-	{
-		final RelicCollectionDataHolder collectionHolder = RelicCollectionData.getInstance().getRelicCollection(relicCollectionId);
-		if (collectionHolder == null)
-		{
-			return false;
-		}
-		
-		final int completeRelicsInCollection = collectionHolder.getCompleteCount();
-		final Set<Integer> result = new HashSet<>();
-		for (PlayerRelicCollectionData collectionData : _relicCollections)
-		{
-			if ((collectionData.getRelicCollectionId() == relicCollectionId))
-			{
-				result.add(collectionData.getRelicId());
-			}
-		}
-		
-		if (completeRelicsInCollection == result.size())
-		{
-			if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
-			{
-				sendMessage("Collection id: " + relicCollectionId + " is complete.");
-				sendMessage("Relics in collection id: " + relicCollectionId + " : " + result);
-			}
-			
-			return true;
-		}
-		
-		return false;
-	}
-	
-	public void storeRelics()
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement st = con.prepareStatement(INSERT_RELICS))
-		{
-			_relics.forEach(data ->
-			{
-				try
-				{
-					st.setString(1, getAccountName());
-					st.setInt(2, data.getRelicId());
-					st.setInt(3, data.getRelicLevel());
-					st.setInt(4, data.getRelicCount());
-					st.setInt(5, data.getRelicIndex());
-					st.setLong(6, data.getRelicSummonTime());
-					st.setInt(7, data.getReplaceAttemptsUsed());
-					st.addBatch();
-				}
-				catch (Exception e)
-				{
-					LOGGER.log(Level.SEVERE, "Could not store relics for playerId " + getObjectId() + ": ", e);
-				}
-			});
-			st.executeBatch();
-			// No need to call con.commit() as HikariCP autocommit is true.
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not store relics for playerId " + getObjectId() + ": ", e);
-		}
-	}
-	
-	private void restoreRelics()
-	{
-		_relics.clear();
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(RESTORE_RELICS))
-		{
-			statement.setString(1, getAccountName());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				while (rset.next())
-				{
-					final int relicId = rset.getInt("relicId");
-					final int relicLevel = rset.getInt("relicLevel");
-					final int relicCount = rset.getInt("relicCount");
-					final int relicIndex = rset.getInt("relicIndex");
-					final Long relicSummonTime = rset.getLong("relicSummonTime");
-					
-					final RelicDataHolder holder = RelicData.getInstance().getRelic(relicId);
-					if (holder != null)
-					{
-						_relics.add(new PlayerRelicData(relicId, relicLevel, relicCount, relicIndex, relicSummonTime, rset.getInt("replaceAttemptsUsed")));
-						// giveRelicSkill(holder);
-					}
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not restore relic data for playerId: " + getObjectId(), e);
-		}
-	}
-	
-	private void restoreActiveRelicInfo()
-	{
-		final int relicId = getVariables().getInt(PlayerVariables.ACTIVE_RELIC, 0);
-		int relicLevel1 = 0;
-		for (PlayerRelicData relic : getRelics())
-		{
-			if (relic.getRelicId() == relicId)
-			{
-				relicLevel1 = relic.getRelicLevel();
-				break;
-			}
-		}
-		
-		final int relicLevel = relicLevel1;
-		ThreadPool.schedule(() ->
-		{
-			sendPacket(new ExRelicsActiveInfo(relicId, relicLevel));
-		}, 50);
-	}
-	
-	public void deleteRelics(int relicId, int relicLevel, int relicCount, int relicIndex, long relicSummonTime)
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(DELETE_RELICS))
-		{
-			statement.setString(1, getAccountName());
-			statement.setInt(2, relicId);
-			statement.setInt(3, relicLevel);
-			statement.setInt(4, relicCount);
-			statement.setInt(5, relicIndex);
-			statement.setLong(6, relicSummonTime);
-			statement.executeUpdate();
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not delete relics data for playerId: " + getObjectId(), e);
-		}
-	}
-	
-	public void storeRelicCollections()
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement st = con.prepareStatement(INSERT_RELICS_COLLECTION))
-		{
-			_relicCollections.forEach(data ->
-			{
-				try
-				{
-					st.setString(1, getAccountName());
-					st.setInt(2, data.getRelicId());
-					st.setInt(3, data.getRelicLevel());
-					st.setInt(4, data.getRelicCollectionId());
-					st.setInt(5, data.getIndex());
-					st.addBatch();
-				}
-				catch (Exception e)
-				{
-					LOGGER.log(Level.SEVERE, "Could not store relics collection for playerId " + getObjectId() + ": ", e);
-				}
-			});
-			st.executeBatch();
-			// No need to call con.commit() as HikariCP autocommit is true.
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not store relics collection for playerId " + getObjectId() + ": ", e);
-		}
-	}
-	
-	private void restoreRelicCollections()
-	{
-		_relicCollections.clear();
-		
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(RESTORE_RELICS_COLLECTION))
-		{
-			statement.setString(1, getAccountName());
-			try (ResultSet rset = statement.executeQuery())
-			{
-				while (rset.next())
-				{
-					final int relicCollectionId = rset.getInt("relicCollectionId");
-					if (RelicCollectionData.getInstance().getRelicCollection(relicCollectionId) != null)
-					{
-						_relicCollections.add(new PlayerRelicCollectionData(relicCollectionId, rset.getInt("relicId"), rset.getInt("relicLevel"), rset.getInt("index")));
-					}
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.SEVERE, "Could not restore relics collection list data for playerId: " + getObjectId(), e);
-		}
-	}
-	
-	private void restoreRelicCollectionBonuses()
-	{
-		final Set<Integer> relicCollectionIds = new HashSet<>();
-		for (PlayerRelicCollectionData relicCollection : _relicCollections)
-		{
-			relicCollectionIds.add(relicCollection.getRelicCollectionId());
-		}
-		
-		for (int relicCollectionId : relicCollectionIds)
-		{
-			final RelicCollectionDataHolder relicCollection = RelicCollectionData.getInstance().getRelicCollection(relicCollectionId);
-			int count = 0;
-			for (PlayerRelicCollectionData data : _relicCollections)
-			{
-				if (data.getRelicCollectionId() == relicCollectionId)
-				{
-					count++;
-				}
-			}
-			
-			if (count >= relicCollection.getCompleteCount())
-			{
-				final Options options = OptionData.getInstance().getOptions(relicCollection.getOptionId());
-				if (options != null)
-				{
-					options.apply(this);
-				}
-			}
-		}
-	}
-	
 	public void giveRelicSkill(RelicDataHolder holder)
 	{
 		final int skillId = holder.getSkillId();

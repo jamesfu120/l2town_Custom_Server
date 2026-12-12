@@ -33,7 +33,7 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
  * Containing the Attribute Power (10275)
- * @author nonom
+ * @author nonom, Mobius
  */
 public class Q10275_ContainingTheAttributePower extends Quest
 {
@@ -79,27 +79,52 @@ public class Q10275_ContainingTheAttributePower extends Quest
 			case "30839-02.html":
 			case "31307-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 75))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "30839-05.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.setCond(2, true);
 				break;
 			}
 			case "31307-05.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.setCond(7, true);
 				break;
 			}
 			case "32325-03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					return null;
+				}
+				
 				qs.setCond(3, true);
 				giveItems(player, YINSWORD, 1, AttributeType.FIRE, 10);
 				break;
 			}
 			case "32326-03.html":
 			{
+				if (!qs.isCond(7))
+				{
+					return null;
+				}
+				
 				qs.setCond(8, true);
 				giveItems(player, YANGSWORD, 1, AttributeType.EARTH, 10);
 				break;
@@ -128,6 +153,11 @@ public class Q10275_ContainingTheAttributePower extends Quest
 			}
 			case "32325-09.html":
 			{
+				if (!qs.isCond(4))
+				{
+					return null;
+				}
+				
 				qs.setCond(5, true);
 				BLESSING_OF_FIRE.getSkill().applyEffects(player, player);
 				giveItems(player, YINSWORD, 1, AttributeType.FIRE, 10);
@@ -135,6 +165,11 @@ public class Q10275_ContainingTheAttributePower extends Quest
 			}
 			case "32326-09.html":
 			{
+				if (!qs.isCond(9))
+				{
+					return null;
+				}
+				
 				qs.setCond(10, true);
 				BLESSING_OF_EARTH.getSkill().applyEffects(player, player);
 				giveItems(player, YANGSWORD, 1, AttributeType.EARTH, 10);

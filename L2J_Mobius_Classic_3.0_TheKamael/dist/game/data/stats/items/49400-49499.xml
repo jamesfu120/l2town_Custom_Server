@@ -393,6 +393,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49417" name="Spirit Energy" type="EtcItem">
 		<!-- Not used. -->
@@ -400,6 +401,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49418" name="Cube of Sayha" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Double-click to obtain 1 Scroll: Summon Storm and 1 Sayha's Treasure Chest. (Can be used only once a day.) -->
@@ -411,6 +413,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49419" name="Cube of Sayha" additionalName="90-day" type="EtcItem">
 		<!-- Available for 90 days. Double-click to obtain 1 Scroll: Summon Storm and 1 Sayha's Treasure Chest. (Can be used only once a day.) -->
@@ -422,6 +425,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="129600" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49420" name="Scroll: Summon Storm" type="EtcItem">
 		<!-- Fills you with the Storm Energy. Acquired XP/ SP +50% for 2 hours. Cooldown: 2 hours. The Storm Energy effect remains after death. Required level: 1-40. -->
@@ -433,6 +437,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49421" name="Package: Cube of Sayha (30-day)" type="EtcItem">
 		<!-- Double-click to obtain Cube of Sayha (30-day). Required level: 40. -->
@@ -447,6 +452,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49418" min="1" max="1" chance="100" /> <!-- Cube of Sayha - 30 days -->
 		</capsuled_items>
@@ -464,6 +470,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49419" min="1" max="1" chance="100" /> <!-- Cube of Sayha - 90-day -->
 		</capsuled_items>
@@ -475,6 +482,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49424" name="Spellbook: Broad Sweep" type="EtcItem">
 		<!-- Spellbook needed to learn Fell Swoop. Used by Warlords. Required level: 51. -->
@@ -483,6 +491,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49425" name="Spellbook: Immortal Life" type="EtcItem">
 		<!-- Spellbook needed to learn Immortal Life. Used by Destroyers. Required level: 52. -->
@@ -491,6 +500,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49426" name="Spellbook: Break Duress" type="EtcItem">
 		<!-- Spellbook needed to learn Break Duress. Used by Tyrants. Required level: 52. -->
@@ -499,6 +509,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49427" name="Spellbook: Shield Deflect Magic" type="EtcItem">
 		<!-- Spellbook needed to learn Shield Deflect Magic. Used by Knights. Required level: 60. -->
@@ -507,6 +518,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49428" name="Spellbook: Aegis" type="EtcItem">
 		<!-- Spellbook needed to learn Aegis. Used by Eva's Templars, Shillien Knights. Required level: 52. -->
@@ -515,6 +527,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49429" name="Spellbook: Hide" type="EtcItem">
 		<!-- Spellbook needed to learn Hide. Used by Rogues. Required level: 51. -->
@@ -523,6 +536,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49430" name="Spellbook: Mystic Immunity" type="EtcItem">
 		<!-- Spellbook needed to learn Mystic Immunity. Used by Prophets. Required level: 51. -->
@@ -531,6 +545,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49431" name="Spellbook: Divine Power" type="EtcItem">
 		<!-- Spellbook needed to learn Divine Power. Used by Bishops. Required level: 51. -->
@@ -539,6 +554,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49432" name="Spellbook: Stigma of Shilen" type="EtcItem">
 		<!-- Spellbook needed to learn Stigma of Shilen. Used by Shillien Elders. Required level: 40. -->
@@ -547,6 +563,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49433" name="Amulet: Chant of Movement" type="EtcItem">
 		<!-- Amulet required for the Chant of Movement spell. Used by Warcryers. Required level: 44. -->
@@ -555,6 +572,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49434" name="Sayha's Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain some adena or Buff Scroll with a random chance. -->
@@ -567,6 +585,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49435" name="Scroll: Berserker Spirit" type="EtcItem">
 		<!-- For 20 minutes, P. Def. -5%, M. Def. -10%, P. Evasion -2, P. Atk. +5%, M. Atk. +10%, Atk. Spd. +5%, Casting Spd. +5%, Speed +5. -->
@@ -576,6 +595,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49436" name="Blue Mackerel: One-handed Sword" additionalName="7-day" type="Weapon">
 		<!-- 7 days -->
@@ -831,6 +851,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49436" min="1" max="1" chance="100" /> <!-- Blue Mackerel: One-handed Sword - 7 days -->
 		</capsuled_items>
@@ -844,6 +865,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49437" min="1" max="1" chance="100" /> <!-- Trumpetfish: Dagger - 7 days -->
 		</capsuled_items>
@@ -857,6 +879,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49438" min="1" max="1" chance="100" /> <!-- Shark: Two-handed Sword - 7 days -->
 		</capsuled_items>
@@ -870,6 +893,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49439" min="1" max="1" chance="100" /> <!-- Squid: Spear - 7 days -->
 		</capsuled_items>
@@ -883,6 +907,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49440" min="1" max="1" chance="100" /> <!-- Sea Horse: Two-handed Magic Blunt Weapon - 7 days -->
 		</capsuled_items>
@@ -896,6 +921,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49441" min="1" max="1" chance="100" /> <!-- Lobster: Fist Weapon - 7 days -->
 		</capsuled_items>
@@ -909,6 +935,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49442" min="1" max="1" chance="100" /> <!-- Giant Crab: Bow - 7 days -->
 		</capsuled_items>
@@ -922,6 +949,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49443" min="1" max="1" chance="100" /> <!-- Turtle: Shield - 7 days -->
 		</capsuled_items>
@@ -935,6 +963,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49444" min="1" max="1" chance="100" /> <!-- Blue Mackerel: Dual Sword - 7 days -->
 		</capsuled_items>
@@ -948,6 +977,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49445" min="1" max="1" chance="100" /> <!-- Blue Mackerel: One-handed Blunt Weapon - 7 days -->
 		</capsuled_items>
@@ -961,6 +991,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49416" min="5" max="5" chance="100" /> <!-- Blade Spirit -->
 		</capsuled_items>
@@ -972,6 +1003,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49458" name="Agathion - Pisces" additionalName="15-day" type="Armor">
 		<!-- Can be used to summon Agathion Pisces. Available for 15 days. <Active Skill>. Agathion's Escape: teleports to Gludio/ Dion/ Giran/ Oren. (Cooldown: 60 minutes.) -->
@@ -1208,6 +1240,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49467" min="1" max="1" chance="100" /> <!-- Fire Dragon Pendant -->
 			<item id="49469" min="10" max="10" chance="100" /> <!-- Pendant Polish -->
@@ -1222,6 +1255,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49468" min="1" max="1" chance="100" /> <!-- Land Dragon Pendant -->
 			<item id="49469" min="10" max="10" chance="100" /> <!-- Pendant Polish -->
@@ -1239,6 +1273,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13519" min="1" max="1" chance="100" /> <!-- Gran Kain's Black Mask (Str+1 Int+1) -->
 			<item id="49081" min="30" max="30" chance="100" /> <!-- Rice Cake of Flaming Fighting Spirit -->
@@ -1252,6 +1287,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49475" name="Scroll Part: Enchant Armor" type="EtcItem">
 		<!-- Not used. Can be sold for adena to any trader. -->
@@ -1260,6 +1296,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49476" name="Refined Scroll Part: Enchant Weapon" type="EtcItem">
 		<!-- Not used. Can be sold for adena to any trader. -->
@@ -1268,6 +1305,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49477" name="Queen Ant's Ring" additionalName="15-day" type="Armor">
 		<!-- Available for 15 days. MP +9, Poison Resistance and Atk. Rate +10%, P./ M. Accuracy +1, P./ M. Atk. +4%. The effect does not stack if two identical rings are equipped. Cannot be enchanted. -->
@@ -1300,6 +1338,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49479" name="Solid Scroll Part: Enchant Weapon" type="EtcItem">
 		<!-- Not used. Can be sold for adena to any trader. -->
@@ -1308,6 +1347,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49480" name="Solid Scroll Part: Enchant Armor" type="EtcItem">
 		<!-- Not used. Can be sold for adena to any trader. -->
@@ -1316,6 +1356,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49481" name="Solid Scroll: Enchant Armor (D-grade)" type="EtcItem">
 		<!-- For D-grade armor and accessories. P. Def. +1. Starting from +4, P. Def. +3, Max HP is increased with each enchant level. The enchanting is safe. In case of failure the item is not crystallized, and its enchant value remains the same. Cannot be used with equipment enchanted to +6 and higher. -->
@@ -1422,6 +1463,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49488" name="Major Healing Potion" type="EtcItem">
 		<!-- Magical potion that quickly restores HP. Lasts 15 sec. -->
@@ -1456,6 +1498,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49474" min="1" max="1" chance="20" /> <!-- Scroll Part: Enchant Weapon - Not Available -->
 			<item id="49475" min="1" max="1" chance="50" /> <!-- Scroll Part: Enchant Armor - Not Available -->
@@ -1477,6 +1520,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45492" min="1" max="1" chance="100" /> <!-- Fishing Rod - 1 day -->
 			<item id="49508" min="720" max="720" chance="100" /> <!-- Normal Bait - Event -->
@@ -1492,6 +1536,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49492" name="Weapon Supply Box (C-grade)" type="EtcItem">
 		<!-- Double-click to obtain 1 high quality C-grade weapon. -->
@@ -1502,6 +1547,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49493" name="Orfen's Earring" additionalName="15-day" type="Armor">
 		<!-- Available for 15 days. MP +19, Mental Resistance/ Atk. Rate +5%, Hold Resistance/ Atk. Rate +10%, Received Healing +2%, Skill MP Consumption -2%. Effects of two identical earrings do not stack. Cannot be enchanted. -->
@@ -1538,6 +1584,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3929" min="1" max="1" chance="100" /> <!-- Scroll: Acumen -->
 			<item id="3932" min="1" max="1" chance="100" /> <!-- Scroll: Empower -->
@@ -1579,6 +1626,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49497" name="Hero's Fishing kit" type="EtcItem">
 		<!-- Double-click to obtain 1 Fishing Rod (1-day), Normal Bait (720 pcs), 1 Hero's Dual Swords (15-day), 1 Soulshot Ticket. <Note>. The obtained items cannot be transferred. -->
@@ -1592,6 +1640,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45492" min="1" max="1" chance="100" /> <!-- Fishing Rod - 1 day -->
 			<item id="49508" min="720" max="720" chance="100" /> <!-- Normal Bait - Event -->
@@ -1610,6 +1659,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13015" min="1" max="1" chance="100" /> <!-- My Teleport Book -->
 			<item id="13016" min="30" max="30" chance="100" /> <!-- My Teleport Scroll -->

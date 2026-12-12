@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} changes into an awakened class.<br>
+ * It allows for the execution of custom logic during this specific transition.
  * @author Sdw
  */
 public class OnPlayerChangeToAwakenedClass implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerChangeToAwakenedClass} event.<br>
+	 * It sets the specific {@code Player} associated with this event.
+	 * @param player The {@code Player} who changed to an awakened class.
+	 */
 	public OnPlayerChangeToAwakenedClass(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the class change.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

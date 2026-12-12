@@ -99,27 +99,24 @@ public class Q11031_TrainingBeginsNow extends Quest
 			}
 			case "34505-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 20))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new ExTutorialShowId(9)); // Quest Progress
 				showOnScreenMsg(player, NpcStringId.TALK_TO_TARTI, ExShowScreenMessage.TOP_CENTER, 10000);
 				htmltext = event;
 				break;
 			}
-			case "reward_shots":
-			{
-				if (qs.isCond(1))
-				{
-					qs.setCond(2, true);
-					if (!player.getVariables().getBoolean(NOVICE_SHOTS_REWARDED_VAR, false))
-					{
-						player.getVariables().set(NOVICE_SHOTS_REWARDED_VAR, true);
-						giveItems(player, player.isMageClass() ? NOVICE_SPIRITSHOTS : NOVICE_SOULSHOTS);
-					}
-				}
-				break;
-			}
 			case "34505-05.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				player.sendPacket(new ExTutorialShowId(25)); // Adventurers Guide
 				giveStoryBuffReward(npc, player);
@@ -157,6 +154,33 @@ public class Q11031_TrainingBeginsNow extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "reward_shots":
+			{
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					if (!player.getVariables().getBoolean(NOVICE_SHOTS_REWARDED_VAR, false))
+					{
+						player.getVariables().set(NOVICE_SHOTS_REWARDED_VAR, true);
+						giveItems(player, player.isMageClass() ? NOVICE_SPIRITSHOTS : NOVICE_SOULSHOTS);
+					}
+				}
+				break;
+			}
+		}
+	}
+	
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -181,7 +205,7 @@ public class Q11031_TrainingBeginsNow extends Quest
 						{
 							if (!player.isSimulatingTalking())
 							{
-								startQuestTimer("reward_shots", 100, npc, player);
+								startScriptTimer("reward_shots", 100, npc, player);
 								player.sendPacket(new ExTutorialShowId(14)); // Soulshots and Spiritshots
 							}
 							

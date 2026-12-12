@@ -17,6 +17,9 @@
 package org.l2jmobius.gameserver.mechanics.stats.functions;
 
 /**
+ * Defines the types of mathematical functions used to calculate statistics.<br>
+ * These functions determine how base values are modified by various modifiers.<br>
+ * Use {@code StatFunction} to specify whether a stat should be added, multiplied, or handled via other logic.
  * @author Zealar
  */
 public enum StatFunction
@@ -32,17 +35,33 @@ public enum StatFunction
 	private final String _name;
 	private final int _order;
 	
+	/**
+	 * Creates a new instance of the {@code StatFunction} enum.<br>
+	 * This constructor sets the display name and calculation priority.
+	 * @param name The display name for the function.
+	 * @param order The numerical order used to determine calculation sequence.
+	 */
 	StatFunction(String name, int order)
 	{
 		_name = name;
 		_order = order;
 	}
 	
+	/**
+	 * Returns the display name of the {@code StatFunction}.<br>
+	 * This name is used for identification in the user interface.
+	 * @return The string representation of the function name.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the execution priority of this {@code StatFunction}.<br>
+	 * Lower values are processed before higher values.
+	 * @return The integer value representing the order.
+	 */
 	public int getOrder()
 	{
 		return _order;

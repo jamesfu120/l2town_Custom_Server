@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * This packet is sent by the client to request a list of bosses from the Aden Laboratory.<br>
+ * It allows the server to identify which boss information should be returned to the player.
  * @author SaltyMike
  */
 public class RequestAdenLabBossList extends ClientPacket

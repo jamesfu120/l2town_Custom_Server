@@ -38,6 +38,22 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="235" max="548" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0199">
+					<item id="36904" min="1" max="1" chance="100" /> <!-- Recipe: Silver Wire - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="2.4765" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.4791" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0019" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0099" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="34" />
 			<height normal="35" />
@@ -86,6 +102,24 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1246" max="2909" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5045">
+					<item id="9546" min="1" max="1" chance="90.1103" /> <!-- Fire Stone -->
+					<item id="36865" min="1" max="1" chance="2.8932" /> <!-- Recipe: Silver - Downgrade -->
+					<item id="36905" min="1" max="1" chance="6.9965" /> <!-- Recipe: Silver Wire - Combination -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="13.1493" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="2.5441" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0101" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0524" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="50.4" />
@@ -144,6 +178,22 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="749" max="1748" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0175">
+					<item id="36915" min="1" max="1" chance="100" /> <!-- Recipe: Weapon Fragment - Downgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="7.9019" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="1.5288" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0061" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0315" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="54" />
@@ -193,6 +243,24 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="781" max="1824" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0854">
+					<item id="36866" min="1" max="1" chance="55.7137" /> <!-- Recipe: Silver - Upgrade -->
+					<item id="36915" min="1" max="1" chance="7.1438" /> <!-- Recipe: Weapon Fragment - Downgrade -->
+					<item id="36916" min="1" max="1" chance="37.1425" /> <!-- Recipe: Weapon Fragment - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="8.243" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="1.5948" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0063" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0328" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="16" />
 			<height normal="35.6" />
@@ -242,6 +310,26 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="784" max="1831" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5125">
+					<item id="36923" min="1" max="1" chance="0.6327" /> <!-- Recipe: Armor Fragment - Downgrade -->
+					<item id="45929" min="1" max="1" chance="31.2519" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="31.2519" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="5.6115" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="31.252" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="8.2763" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="1.6012" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0063" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.033" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="26" />
@@ -253,7 +341,7 @@
 			<param name="MoveAroundSocial1" value="40" />
 			<param name="MoveAroundSocial2" value="40" />
 			<minions name="Privates">
-				<npc id="22308" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="22308" count="1" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="0" />
@@ -294,6 +382,26 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="182" max="425" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0823">
+					<item id="9547" min="1" max="1" chance="48.3948" /> <!-- Water Stone -->
+					<item id="5162" min="1" max="1" chance="26.886" /> <!-- Recipe: Spiritshot Compressed Package (S-grade) -->
+					<item id="36874" min="1" max="1" chance="23.0825" /> <!-- Recipe: Synthetic Fiber - Upgrade -->
+					<item id="36923" min="1" max="1" chance="0.914" /> <!-- Recipe: Armor Fragment - Downgrade -->
+					<item id="36903" min="1" max="1" chance="0.7227" /> <!-- Recipe: Silver Wire - Downgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.9197" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.3714" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0015" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0076" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="16" />
 			<height normal="36" />
@@ -305,8 +413,8 @@
 			<param name="MoveAroundSocial1" value="135" />
 			<param name="MoveAroundSocial2" value="135" />
 			<minions name="Privates">
-				<npc id="22308" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="22309" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22308" count="2" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
+				<npc id="22309" count="2" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="0" />
@@ -322,6 +430,8 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5312" level="4" />
 			<skill name="Skill02_ID" id="5314" level="4" />
 		</parameters>
@@ -360,6 +470,27 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="418" max="976" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1412">
+					<item id="959" min="1" max="1" chance="5.3986" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="9547" min="1" max="1" chance="53.9859" /> <!-- Water Stone -->
+					<item id="5167" min="1" max="1" chance="29.9922" /> <!-- Recipe: Blessed Spiritshot Compressed Package (S-grade) -->
+					<item id="36890" min="1" max="1" chance="1.1304" /> <!-- Recipe: Leather Braid - Downgrade -->
+					<item id="36924" min="1" max="1" chance="5.3012" /> <!-- Recipe: Armor Fragment - Upgrade -->
+					<item id="36904" min="1" max="1" chance="4.1917" /> <!-- Recipe: Silver Wire - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="4.411" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.8534" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0034" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0176" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="38" />
 			<height normal="45" />
@@ -371,9 +502,9 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="116" />
 			<minions name="Privates">
-				<npc id="22308" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22309" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="22310" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="22308" count="1" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
+				<npc id="22309" count="2" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
+				<npc id="22310" count="1" respawnTime="0" weightPoint="1" /> <!-- Kechi's Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="0" />
@@ -422,6 +553,32 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1011" max="2361" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5894">
+					<item id="960" min="1" max="1" chance="17.0764" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="9547" min="1" max="1" chance="17.0764" /> <!-- Water Stone -->
+					<item id="5272" min="1" max="1" chance="9.4869" /> <!-- Recipe: Greater Soulshot Compressed Package (S-grade) -->
+					<item id="36891" min="1" max="1" chance="1.8591" /> <!-- Recipe: Leather Braid - Upgrade -->
+					<item id="36931" min="1" max="1" chance="1.0966" /> <!-- Recipe: Accessory Gem - Downgrade -->
+					<item id="36857" min="1" max="1" chance="1.4303" /> <!-- Recipe: Leather - Downgrade -->
+					<item id="36905" min="1" max="1" chance="1.3259" /> <!-- Recipe: Silver Wire - Combination -->
+					<item id="45929" min="1" max="1" chance="15.9294" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="15.9294" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="2.8602" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="15.9294" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="10.6735" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="2.0651" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0082" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0425" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="35" />
 			<height normal="46.3765" />
@@ -476,6 +633,26 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="166" max="388" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0692">
+					<item id="9547" min="1" max="1" chance="52.642" /> <!-- Water Stone -->
+					<item id="36892" min="1" max="1" chance="5.7311" /> <!-- Recipe: Leather Braid - Combination -->
+					<item id="36932" min="1" max="1" chance="17.5754" /> <!-- Recipe: Accessory Gem - Upgrade -->
+					<item id="36858" min="1" max="1" chance="22.9247" /> <!-- Recipe: Leather - Upgrade -->
+					<item id="36915" min="1" max="1" chance="1.1268" /> <!-- Recipe: Weapon Fragment - Downgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.7553" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.3396" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0013" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.007" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -531,6 +708,28 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="228" max="533" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0846">
+					<item id="959" min="1" max="1" chance="4.2191" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="9547" min="1" max="1" chance="42.1911" /> <!-- Water Stone -->
+					<item id="5277" min="1" max="1" chance="23.4395" /> <!-- Recipe: Greater Spiritshot Compressed Package (S-grade) -->
+					<item id="5282" min="1" max="1" chance="23.4395" /> <!-- Recipe: Greater Blessed Spiritshot Compressed Package (S-grade) -->
+					<item id="36939" min="1" max="1" chance="0.6608" /> <!-- Recipe: Greater Cokes - Downgrade -->
+					<item id="36865" min="1" max="1" chance="1.3546" /> <!-- Recipe: Silver - Downgrade -->
+					<item id="36916" min="1" max="1" chance="4.6954" /> <!-- Recipe: Weapon Fragment - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="2.4086" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.466" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0018" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0096" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="38" />
@@ -551,6 +750,8 @@
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4157" level="10" />
 			<skill name="Skill02_ID" id="4561" level="10" />
 		</parameters>
@@ -592,6 +793,28 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="215" max="501" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0912">
+					<item id="960" min="1" max="1" chance="36.7963" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="9547" min="1" max="1" chance="36.7963" /> <!-- Water Stone -->
+					<item id="36858" min="1" max="1" chance="16.0242" /> <!-- Recipe: Leather - Upgrade -->
+					<item id="36903" min="1" max="1" chance="0.5495" /> <!-- Recipe: Silver Wire - Downgrade -->
+					<item id="36940" min="1" max="1" chance="2.9963" /> <!-- Recipe: Greater Cokes - Upgrade -->
+					<item id="36866" min="1" max="1" chance="6.1425" /> <!-- Recipe: Silver - Upgrade -->
+					<item id="36923" min="1" max="1" chance="0.6949" /> <!-- Recipe: Armor Fragment - Downgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="2.2648" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.4382" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0017" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.009" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="52" />
@@ -614,6 +837,8 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5317" level="4" />
 			<skill name="Skill02_ID" id="5318" level="4" />
 		</parameters>
@@ -654,6 +879,25 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="746" max="1740" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5121">
+					<item id="36563" min="1" max="1" chance="20.9656" /> <!-- Synthetic Cokes -->
+					<item id="36939" min="1" max="1" chance="0.4152" /> <!-- Recipe: Greater Cokes - Downgrade -->
+					<item id="45929" min="1" max="1" chance="24.7265" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="24.7265" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="4.4398" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="24.7264" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36562" min="1" max="1" chance="1.7619" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.3409" /> <!-- Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="72" />
@@ -707,6 +951,21 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="922" max="2149" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4056">
+					<item id="36563" min="1" max="1" chance="98.0583" /> <!-- Synthetic Cokes -->
+					<item id="36939" min="1" max="1" chance="1.9417" /> <!-- Recipe: Greater Cokes - Downgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36562" min="1" max="1" chance="2.1758" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.421" /> <!-- Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="37" />
 			<height normal="64" />
@@ -765,6 +1024,21 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="252" max="588" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1111">
+					<item id="36563" min="1" max="1" chance="98.0583" /> <!-- Synthetic Cokes -->
+					<item id="36939" min="1" max="1" chance="1.9417" /> <!-- Recipe: Greater Cokes - Downgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36562" min="1" max="1" chance="0.5957" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.1153" /> <!-- Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="39" />
@@ -780,6 +1054,12 @@
 			<param name="AttackRange" value="2" />
 			<param name="MoveArounding" value="0" />
 			<param name="Skill01_AttackSplash" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5333" level="4" />
 			<skill name="Skill02_ID" id="5310" level="4" />
 		</parameters>
@@ -817,6 +1097,21 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="247" max="576" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1087">
+					<item id="36563" min="1" max="1" chance="98.0583" /> <!-- Synthetic Cokes -->
+					<item id="36939" min="1" max="1" chance="1.9417" /> <!-- Recipe: Greater Cokes - Downgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36562" min="1" max="1" chance="0.5828" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.1128" /> <!-- Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="41" />
@@ -869,24 +1164,29 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="147" max="342" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1007">
+					<item id="36563" min="1" max="1" chance="20.9656" /> <!-- Synthetic Cokes -->
+					<item id="36939" min="1" max="1" chance="0.4152" /> <!-- Recipe: Greater Cokes - Downgrade -->
+					<item id="45929" min="1" max="1" chance="24.7265" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="24.7265" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="4.4398" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="24.7264" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36562" min="1" max="1" chance="0.3466" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.0671" /> <!-- Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="44" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22316" level="83" type="Monster" name="Garden Guardian Tree">
 		<parameters>
@@ -934,6 +1234,21 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="425" max="991" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1871">
+					<item id="36563" min="1" max="1" chance="98.0583" /> <!-- Synthetic Cokes -->
+					<item id="36939" min="1" max="1" chance="1.9417" /> <!-- Recipe: Greater Cokes - Downgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36562" min="1" max="1" chance="1.0035" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.1942" /> <!-- Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="60" />
 			<height normal="47" />
@@ -961,6 +1276,8 @@
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="800" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5282" level="4" />
 			<skill name="Skill02_ID" id="5318" level="4" />
 			<skill name="Skill03_ID" id="4613" level="10" />
@@ -1002,6 +1319,25 @@
 				<clan>ORACLE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="61" max="141" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0416">
+					<item id="36563" min="1" max="1" chance="20.9656" /> <!-- Synthetic Cokes -->
+					<item id="36939" min="1" max="1" chance="0.4152" /> <!-- Recipe: Greater Cokes - Downgrade -->
+					<item id="45929" min="1" max="1" chance="24.7265" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="24.7265" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="4.4398" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="24.7264" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36562" min="1" max="1" chance="0.1431" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.0277" /> <!-- Synthetic Cokes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="27.5" />

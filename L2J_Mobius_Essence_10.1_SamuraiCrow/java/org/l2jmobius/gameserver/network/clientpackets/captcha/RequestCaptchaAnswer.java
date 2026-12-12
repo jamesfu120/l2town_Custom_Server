@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.captcha.ReceiveBotCaptchaImage;
 import org.l2jmobius.gameserver.network.serverpackets.captcha.ReceiveBotCaptchaResult;
 
+/**
+ * This packet is sent by the client to submit an answer to a captcha challenge.<br>
+ * It allows the server to verify if the user is human or a bot.
+ */
 public class RequestCaptchaAnswer extends ClientPacket
 {
 	private int _answer;
@@ -75,6 +79,14 @@ public class RequestCaptchaAnswer extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player enters an incorrect captcha code.<br>
+	 * It checks if the maximum number of attempts has been reached.<br>
+	 * If exceeded, it punishes the {@code Player}.<br>
+	 * Otherwise, it generates a new {@code Captcha} and notifies the user.
+	 * @param player The {@code Player} who submitted the incorrect code.
+	 * @param request The {@code CaptchaRequest} containing the attempt details.
+	 */
 	private void onWrongCode(Player player, CaptchaRequest request)
 	{
 		if (request.isLimitReached())

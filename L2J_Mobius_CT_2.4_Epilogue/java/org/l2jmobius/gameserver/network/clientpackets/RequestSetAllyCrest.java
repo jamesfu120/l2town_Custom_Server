@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.entity.clan.enums.CrestType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Client packet for setting ally crest.
+ * This class represents a client packet used to set an ally crest.<br>
+ * It handles the request from the client to update the associated crest data.
  */
 public class RequestSetAllyCrest extends ClientPacket
 {
@@ -69,13 +70,14 @@ public class RequestSetAllyCrest extends ClientPacket
 			return;
 		}
 		
-		if (player.getAllyId() == 0)
+		final int allyId = player.getAllyId();
+		if (allyId == 0)
 		{
 			player.sendPacket(SystemMessageId.THIS_FEATURE_IS_ONLY_AVAILABLE_ALLIANCE_LEADERS);
 			return;
 		}
 		
-		final Clan leaderClan = ClanTable.getInstance().getClan(player.getAllyId());
+		final Clan leaderClan = ClanTable.getInstance().getClan(allyId);
 		if ((player.getClanId() != leaderClan.getId()) || !player.isClanLeader())
 		{
 			player.sendPacket(SystemMessageId.THIS_FEATURE_IS_ONLY_AVAILABLE_ALLIANCE_LEADERS);

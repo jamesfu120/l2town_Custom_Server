@@ -32,7 +32,7 @@ import quests.Q10897_ShowYourAbility.Q10897_ShowYourAbility;
 /**
  * Toward A Goal (10898)
  * @URL https://l2wiki.com/Toward_A_Goal
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10898_TowardAGoal extends Quest
 {
@@ -71,12 +71,22 @@ public class Q10898_TowardAGoal extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				addExpAndSp(player, 20763540000L, 20763540);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, 100); // add FP points to ADVENTURE_GUILD Faction

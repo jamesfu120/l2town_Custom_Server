@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Skirmish with the Werewolves (274)
+ */
 public class Q00274_SkirmishWithTheWerewolves extends Quest
 {
 	// Needed items
@@ -57,7 +60,7 @@ public class Q00274_SkirmishWithTheWerewolves extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30569-03.htm"))
+		if (event.equals("30569-03.htm") && st.isCreated() && (player.getRace() == Race.ORC) && (player.getLevel() >= 9))
 		{
 			st.startQuest();
 		}

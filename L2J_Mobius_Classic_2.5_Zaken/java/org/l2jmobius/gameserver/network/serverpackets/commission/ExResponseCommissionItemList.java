@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is sent to the client to provide a list of items associated with a commission.<br>
+ * It allows the game client to display the required or rewarded items for a specific task.
  * @author NosBit
  */
 public class ExResponseCommissionItemList extends AbstractItemPacket
 {
 	private final Collection<Item> _items;
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionItemList} packet.<br>
+	 * This packet contains a list of items for a commission.
+	 * @param items The collection of {@code Item} objects to include in the packet.
+	 */
 	public ExResponseCommissionItemList(Collection<Item> items)
 	{
 		_items = items;

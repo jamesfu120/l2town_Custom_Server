@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
@@ -43,7 +47,9 @@ import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchRe
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadUserInfo;
 
 /**
- * @author GodKratos, Pere, DS
+ * Handles the core logic for standard olympiad matches.<br>
+ * This class manages the progression and rules of a typical olympiad event. It serves as the base implementation for {@code OlympiadGame} types that follow normal gameplay flow.
+ * @author GodKratos, Pere, DS, Mobius
  */
 public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 {
@@ -53,6 +59,13 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 	protected Participant _playerOne;
 	protected Participant _playerTwo;
 	
+	/**
+	 * Initializes a new normal olympiad game instance.<br>
+	 * This constructor assigns the first two participants to the players.<br>
+	 * It also sets the unique game ID for both players.
+	 * @param id The unique identifier for this olympiad game.
+	 * @param opponents An array containing the {@code Participant} objects for the match.
+	 */
 	protected OlympiadGameNormal(int id, Participant[] opponents)
 	{
 		super(id);
@@ -64,6 +77,13 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		_playerTwo.getPlayer().setOlympiadGameId(id);
 	}
 	
+	/**
+	 * Creates an array of {@code Participant} objects from a set of player IDs.<br>
+	 * This method randomly selects two online players to form a match.<br>
+	 * It returns {@code null} if the input is invalid or no valid pair is found.
+	 * @param set A {@code Set} of unique player IDs to choose from.
+	 * @return An array containing two {@code Participant} objects, or {@code null}.
+	 */
 	protected static Participant[] createListOfParticipants(Set<Integer> set)
 	{
 		if ((set == null) || set.isEmpty() || (set.size() < 2))
@@ -125,12 +145,23 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return null;
 	}
 	
+	/**
+	 * Checks if a specific player is participating in the current olympiad.<br>
+	 * It verifies if the {@code playerId} matches either of the two active participants.
+	 * @param playerId The unique ID of the player to check.
+	 * @return {@code true} if the player is a participant, {@code false} otherwise.
+	 */
 	@Override
 	public boolean containsParticipant(int playerId)
 	{
 		return ((_playerOne != null) && (_playerOne.getObjectId() == playerId)) || ((_playerTwo != null) && (_playerTwo.getObjectId() == playerId));
 	}
 	
+	/**
+	 * Sends the information of both participants to a specific creature.<br>
+	 * This method sends {@code ExOlympiadUserInfo} packets for both {@code _playerOne} and {@code _playerTwo}.
+	 * @param creature The {@code Creature} that will receive the olympiad data.
+	 */
 	@Override
 	public void sendOlympiadInfo(Creature creature)
 	{
@@ -138,6 +169,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		creature.sendPacket(new ExOlympiadUserInfo(_playerTwo));
 	}
 	
+	/**
+	 * Sends the information of both participants to all players in the stadium.<br>
+	 * This method uses {@code ExOlympiadUserInfo} packets for each player.
+	 * @param stadium The {@code OlympiadStadium} where the broadcast will occur.
+	 */
 	@Override
 	public void broadcastOlympiadInfo(OlympiadStadium stadium)
 	{
@@ -145,6 +181,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		stadium.broadcastPacket(new ExOlympiadUserInfo(_playerTwo));
 	}
 	
+	/**
+	 * Sends a {@code ServerPacket} to both players in the match.<br>
+	 * This method checks if each player is updated before sending the packet.
+	 * @param packet The {@code ServerPacket} to be sent to the participants.
+	 */
 	@Override
 	protected void broadcastPacket(ServerPacket packet)
 	{
@@ -159,6 +200,14 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Moves the players to their designated spawn locations within an arena.<br>
+	 * This method handles teleporting both participants to specific coordinates.<br>
+	 * It returns {@code true} if all players were moved successfully.
+	 * @param spawns A {@code List} of {@code Location} objects containing the target coordinates.
+	 * @param instance The {@code Instance} where the movement should occur.
+	 * @return {@code true} if both players were teleported, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean portPlayersToArena(List<Location> spawns, Instance instance)
 	{
@@ -177,12 +226,22 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return result;
 	}
 	
+	/**
+	 * Checks if the game requires buffers.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if buffers are needed, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean needBuffers()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the removal of items or effects for participants.<br>
+	 * This method is called when a match is finished.<br>
+	 * It checks if the game was aborted before proceeding.
+	 */
 	@Override
 	protected void removals()
 	{
@@ -195,6 +254,13 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		removals(_playerTwo.getPlayer(), true);
 	}
 	
+	/**
+	 * Initializes the start of a competition.<br>
+	 * This method checks if the base game can start.<br>
+	 * It verifies that both players are not {@code null}.<br>
+	 * If successful, it sets the olympiad status to {@code true} for both participants.
+	 * @return {@code true} if the competition started successfully, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean makeCompetitionStart()
 	{
@@ -203,60 +269,88 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 			return false;
 		}
 		
-		if ((_playerOne.getPlayer() == null) || (_playerTwo.getPlayer() == null))
+		final Player p1 = _playerOne.getPlayer();
+		final Player p2 = _playerTwo.getPlayer();
+		if ((p1 == null) || (p2 == null))
 		{
 			return false;
 		}
 		
-		_playerOne.getPlayer().setOlympiadStart(true);
-		_playerOne.getPlayer().updateEffectIcons();
-		_playerTwo.getPlayer().setOlympiadStart(true);
-		_playerTwo.getPlayer().updateEffectIcons();
+		p1.setOlympiadStart(true);
+		p1.updateEffectIcons();
+		p2.setOlympiadStart(true);
+		p2.updateEffectIcons();
 		return true;
 	}
 	
+	/**
+	 * Removes active effects from the participants of the olympiad.<br>
+	 * This method checks if both players are still connected and active.<br>
+	 * It then calls {@code cleanEffects} for each valid player.
+	 */
 	@Override
 	protected void cleanEffects()
 	{
-		if ((_playerOne.getPlayer() != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (_playerOne.getPlayer().getOlympiadGameId() == _stadiumId))
+		final Player p1 = _playerOne.getPlayer();
+		if ((p1 != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (p1.getOlympiadGameId() == _stadiumId))
 		{
-			cleanEffects(_playerOne.getPlayer());
+			cleanEffects(p1);
 		}
 		
-		if ((_playerTwo.getPlayer() != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (_playerTwo.getPlayer().getOlympiadGameId() == _stadiumId))
+		final Player p2 = _playerTwo.getPlayer();
+		if ((p2 != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (p2.getOlympiadGameId() == _stadiumId))
 		{
-			cleanEffects(_playerTwo.getPlayer());
+			cleanEffects(p2);
 		}
 	}
 	
+	/**
+	 * Moves the players back to their original locations.<br>
+	 * This method checks if both {@code _playerOne} and {@code _playerTwo} are still active.<br>
+	 * It ensures they have not defaulted or disconnected before teleporting them.
+	 */
 	@Override
 	protected void portPlayersBack()
 	{
-		if ((_playerOne.getPlayer() != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected())
+		final Player p1 = _playerOne.getPlayer();
+		if ((p1 != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected())
 		{
-			portPlayerBack(_playerOne.getPlayer());
+			portPlayerBack(p1);
 		}
 		
-		if ((_playerTwo.getPlayer() != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected())
+		final Player p2 = _playerTwo.getPlayer();
+		if ((p2 != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected())
 		{
-			portPlayerBack(_playerTwo.getPlayer());
+			portPlayerBack(p2);
 		}
 	}
 	
+	/**
+	 * Restores the status of players for both participants.<br>
+	 * This method checks if each player is active and belongs to the current stadium.<br>
+	 * If valid, it calls {@code playerStatusBack(Player)} for that specific player.
+	 */
 	@Override
 	protected void playersStatusBack()
 	{
-		if ((_playerOne.getPlayer() != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (_playerOne.getPlayer().getOlympiadGameId() == _stadiumId))
+		final Player p1 = _playerOne.getPlayer();
+		if ((p1 != null) && !_playerOne.isDefaulted() && !_playerOne.isDisconnected() && (p1.getOlympiadGameId() == _stadiumId))
 		{
-			playerStatusBack(_playerOne.getPlayer());
+			playerStatusBack(p1);
 		}
 		
-		if ((_playerTwo.getPlayer() != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (_playerTwo.getPlayer().getOlympiadGameId() == _stadiumId))
+		final Player p2 = _playerTwo.getPlayer();
+		if ((p2 != null) && !_playerTwo.isDefaulted() && !_playerTwo.isDisconnected() && (p2.getOlympiadGameId() == _stadiumId))
 		{
-			playerStatusBack(_playerTwo.getPlayer());
+			playerStatusBack(p2);
 		}
 	}
 	
+	/**
+	 * Resets the participants for this olympiad game.<br>
+	 * It sets both {@code _playerOne} and {@code _playerTwo} to {@code null}.<br>
+	 * This method is used to clear the current players from the game state.
+	 */
 	@Override
 	protected void clearPlayers()
 	{
@@ -266,19 +360,31 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		_playerTwo = null;
 	}
 	
+	/**
+	 * Handles the disconnection of a player from an olympiad match.<br>
+	 * It updates the disconnected status for either {@code _playerOne} or {@code _playerTwo}.
+	 * @param player The {@code Player} object that has disconnected.
+	 */
 	@Override
 	protected void handleDisconnect(Player player)
 	{
-		if (player.getObjectId() == _playerOne.getObjectId())
+		final int objectId = player.getObjectId();
+		if (objectId == _playerOne.getObjectId())
 		{
 			_playerOne.setDisconnected(true);
 		}
-		else if (player.getObjectId() == _playerTwo.getObjectId())
+		else if (objectId == _playerTwo.getObjectId())
 		{
 			_playerTwo.setDisconnected(true);
 		}
 	}
 	
+	/**
+	 * Checks if the battle is currently active and valid.<br>
+	 * It verifies that the game was not aborted.<br>
+	 * It also ensures both players are still connected to the server.
+	 * @return {@code true} if the battle is ongoing, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean checkBattleStatus()
 	{
@@ -300,6 +406,12 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return true;
 	}
 	
+	/**
+	 * Checks if the match has ended because a winner was determined.<br>
+	 * It verifies if either {@code _playerOne} or {@code _playerTwo} is dead.<br>
+	 * This method also returns {@code true} if the battle status is invalid.
+	 * @return {@code true} if there is a winner, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean haveWinner()
 	{
@@ -311,9 +423,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		boolean playerOneLost = true;
 		try
 		{
-			if (_playerOne.getPlayer().getOlympiadGameId() == _stadiumId)
+			final Player p1 = _playerOne.getPlayer();
+			if (p1.getOlympiadGameId() == _stadiumId)
 			{
-				playerOneLost = _playerOne.getPlayer().isDead();
+				playerOneLost = p1.isDead();
 			}
 		}
 		catch (Exception e)
@@ -324,9 +437,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		boolean playerTwoLost = true;
 		try
 		{
-			if (_playerTwo.getPlayer().getOlympiadGameId() == _stadiumId)
+			final Player p2 = _playerTwo.getPlayer();
+			if (p2.getOlympiadGameId() == _stadiumId)
 			{
-				playerTwoLost = _playerTwo.getPlayer().isDead();
+				playerTwoLost = p2.isDead();
 			}
 		}
 		catch (Exception e)
@@ -337,6 +451,12 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		return playerOneLost || playerTwoLost;
 	}
 	
+	/**
+	 * Validates the match results and determines the winner of an olympiad.<br>
+	 * This method handles scenarios such as player defaults, crashes, or normal completion.<br>
+	 * It updates participant statistics and broadcasts the final result to the stadium.
+	 * @param stadium The {@code OlympiadStadium} where the match took place.
+	 */
 	@Override
 	protected void validateWinner(OlympiadStadium stadium)
 	{
@@ -423,6 +543,19 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 					catch (Exception e)
 					{
 						LOGGER.log(Level.WARNING, "Exception on validateWinner(): " + e.getMessage(), e);
+					}
+				}
+				
+				// Only one side defaulted: list the opponent as the winner so the result packet never gets an empty winner list.
+				if (!tie)
+				{
+					if (winside == 1)
+					{
+						list1.add(new OlympiadInfo(_playerOne.getName(), _playerOne.getClanName(), _playerOne.getClanId(), _playerOne.getBaseClass(), _damageP1, playerOnePoints, 0));
+					}
+					else
+					{
+						list2.add(new OlympiadInfo(_playerTwo.getName(), _playerTwo.getClanName(), _playerTwo.getClanId(), _playerTwo.getBaseClass(), _damageP2, playerTwoPoints, 0));
 					}
 				}
 				
@@ -747,6 +880,13 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Adds a specific amount of damage to the total score for a player.<br>
+	 * This method checks if the target is not invincible or protected before adding the value.<br>
+	 * It updates either {@code _damageP1} or {@code _damageP2} based on which participant is hit.
+	 * @param player The {@code Player} who received the damage.
+	 * @param damage The amount of damage to add to the score.
+	 */
 	@Override
 	protected void addDamage(Player player, int damage)
 	{
@@ -773,6 +913,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Retrieves the names of the players in this match.<br>
+	 * It returns an array containing two names.
+	 * @return a {@code String[]} containing the name of player one and player two.
+	 */
 	@Override
 	public String[] getPlayerNames()
 	{
@@ -783,6 +928,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		};
 	}
 	
+	/**
+	 * Checks if either participant has defaulted during the match.<br>
+	 * This method updates player statuses and sends notification packets if a default occurs.
+	 * @return {@code true} if at least one player has defaulted, otherwise {@code false}.
+	 */
 	@Override
 	public boolean checkDefaulted()
 	{
@@ -794,9 +944,10 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		if (reason != null)
 		{
 			_playerOne.setDefaulted(true);
-			if (_playerTwo.getPlayer() != null)
+			final Player playerTwo = _playerTwo.getPlayer();
+			if (playerTwo != null)
 			{
-				_playerTwo.getPlayer().sendPacket(reason);
+				playerTwo.sendPacket(reason);
 			}
 		}
 		
@@ -804,15 +955,20 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		if (reason != null)
 		{
 			_playerTwo.setDefaulted(true);
-			if (_playerOne.getPlayer() != null)
+			final Player playerOne = _playerOne.getPlayer();
+			if (playerOne != null)
 			{
-				_playerOne.getPlayer().sendPacket(reason);
+				playerOne.sendPacket(reason);
 			}
 		}
 		
 		return _playerOne.isDefaulted() || _playerTwo.isDefaulted();
 	}
 	
+	/**
+	 * Resets the damage values for both participants.<br>
+	 * Sets {@code _damageP1} and {@code _damageP2} to {@code 0}.
+	 */
 	@Override
 	public void resetDamage()
 	{
@@ -820,6 +976,17 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		_damageP2 = 0;
 	}
 	
+	/**
+	 * Saves the results of an olympiad fight to the database.<br>
+	 * This method records participant details and match statistics.<br>
+	 * It handles the SQL insertion into the {@code olympiad_fights} table.
+	 * @param one The first participant in the fight.
+	 * @param two The second participant in the fight.
+	 * @param winner The ID of the winning participant.
+	 * @param startTime The timestamp when the fight began.
+	 * @param fightTime The total duration of the fight.
+	 * @param type The category of the competition.
+	 */
 	protected void saveResults(Participant one, Participant two, int winner, long startTime, long fightTime, CompetitionType type)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -841,6 +1008,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Restores the health and mana of all active players.<br>
+	 * This method sets the current {@code Cp}, {@code Hp}, and {@code Mp} to their maximum values.<br>
+	 * It checks if both {@code _playerOne} and {@code _playerTwo} are not {@code null} before applying changes.
+	 */
 	@Override
 	protected void healPlayers()
 	{
@@ -861,6 +1033,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Reverts the transformation state of players in a match.<br>
+	 * This method checks if {@code _playerOne} or {@code _playerTwo} are transformed.<br>
+	 * If they are, it calls {@code stopTransformation(true)} on their respective {@code Player} objects.
+	 */
 	@Override
 	protected void untransformPlayers()
 	{
@@ -877,6 +1054,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Sets the invulnerability status for all participants.<br>
+	 * This method checks if {@code _playerOne} and {@code _playerTwo} are not {@code null}.<br>
+	 * If they exist, it sets their invulnerability to {@code true}.
+	 */
 	@Override
 	public void makePlayersInvul()
 	{
@@ -891,6 +1073,11 @@ public abstract class OlympiadGameNormal extends AbstractOlympiadGame
 		}
 	}
 	
+	/**
+	 * Removes the invulnerability status from all players in the match.<br>
+	 * This method checks if {@code _playerOne} and {@code _playerTwo} are active.<br>
+	 * It sets their invulnerability state to {@code false}.
+	 */
 	@Override
 	public void removePlayersInvul()
 	{

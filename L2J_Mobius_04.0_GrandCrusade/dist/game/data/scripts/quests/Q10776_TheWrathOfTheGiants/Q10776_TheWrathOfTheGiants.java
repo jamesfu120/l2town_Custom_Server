@@ -93,6 +93,11 @@ public class Q10776_TheWrathOfTheGiants extends Quest
 			}
 			case "30485-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, REGENERATION_DEVICE_CORE, 1);
 				break;
@@ -109,7 +114,7 @@ public class Q10776_TheWrathOfTheGiants extends Quest
 					final Npc narsides = addSpawn(NARSIDES, NARSIDES_LOC);
 					narsides.setSummoner(npc);
 					narsides.setScriptValue(player.getObjectId());
-					getTimers().addTimer("DESPAWN_NARSIDES", 62000, narsides, null);
+					startScriptTimer("DESPAWN_NARSIDES", 62000, narsides);
 					htmltext = null;
 				}
 				else
@@ -128,11 +133,11 @@ public class Q10776_TheWrathOfTheGiants extends Quest
 			}
 			case "spawn_mob":
 			{
-				if (!npc.isScriptValue(0) && getTimers().hasTimer("DESPAWN_NARSIDES", npc, null))
+				if (!npc.isScriptValue(0) && hasScriptTimer("DESPAWN_NARSIDES", npc))
 				{
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.CURSED_ERTHEIA_I_WILL_KILL_YOU_ALL);
-					getTimers().cancelTimer("DESPAWN_NARSIDES", npc, null);
-					getTimers().addTimer("SPAWN_MINIONS", 4000, npc, player);
+					cancelScriptTimer("DESPAWN_NARSIDES", npc);
+					startScriptTimer("SPAWN_MINIONS", 4000, npc, player);
 				}
 				
 				htmltext = null;
@@ -267,7 +272,7 @@ public class Q10776_TheWrathOfTheGiants extends Quest
 						addAttackPlayerDesire(mob, player);
 					}
 					
-					getTimers().addTimer("SPAWN_MASTER", 2000, npc, player);
+					startScriptTimer("SPAWN_MASTER", 2000, npc, player);
 				}
 				break;
 			}
@@ -279,7 +284,7 @@ public class Q10776_TheWrathOfTheGiants extends Quest
 					master.setSummoner(npc.getSummoner());
 					addAttackPlayerDesire(master, player);
 					npc.deleteMe();
-					getTimers().addTimer("MASTER_DESPAWN", 120000, master, null);
+					startScriptTimer("MASTER_DESPAWN", 120000, master);
 				}
 				break;
 			}

@@ -2363,48 +2363,18 @@
 				<attribute>FIRE,WATER,WIND,EARTH,HOLY,DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait"> <!-- Confusion Res. -->
-				<AGGRESSION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">10</value>
-				</AGGRESSION>
-				<SHOCK>
+				</OBSTRUCTION>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">10</value>
-				</SHOCK>
-				<AIRBIND>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</AIRBIND>
-				<KNOCKDOWN>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKDOWN>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKBACK>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKBACK>
-				<PARALYZE>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</PARALYZE>
+				</CONFUSION>
 			</effect>
 			<effect name="DamageShield">
 				<amount>
@@ -2590,48 +2560,18 @@
 				<attribute>FIRE,WATER,WIND,EARTH,HOLY,DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait"> <!-- Confusion Res. -->
-				<AGGRESSION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">10</value>
-				</AGGRESSION>
-				<SHOCK>
+				</OBSTRUCTION>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">10</value>
-				</SHOCK>
-				<AIRBIND>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</AIRBIND>
-				<KNOCKDOWN>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKDOWN>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKBACK>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKBACK>
-				<PARALYZE>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</PARALYZE>
+				</CONFUSION>
 			</effect>
 			<effect name="DamageShield">
 				<amount>
@@ -2804,48 +2744,18 @@
 				<attribute>FIRE,WATER,WIND,EARTH,HOLY,DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait"> <!-- Confusion Res. -->
-				<AGGRESSION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">10</value>
-				</AGGRESSION>
-				<SHOCK>
+				</OBSTRUCTION>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
 					<value level="4">10</value>
-				</SHOCK>
-				<AIRBIND>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</AIRBIND>
-				<KNOCKDOWN>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKDOWN>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKBACK>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</KNOCKBACK>
-				<PARALYZE>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">10</value>
-				</PARALYZE>
+				</CONFUSION>
 			</effect>
 			<effect name="DamageShield">
 				<amount>

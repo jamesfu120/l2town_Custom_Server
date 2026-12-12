@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Abstract instance condition
+ * Represents an abstract condition for an {@code InstanceTemplate}.<br>
+ * It defines the logic used to determine if specific requirements are met within an instance zone.
  * @author malyelfik
  */
 public abstract class Condition
@@ -40,11 +41,12 @@ public abstract class Condition
 	private BiConsumer<SystemMessage, Player> _systemMsgParams = null;
 	
 	/**
-	 * Create new condition
-	 * @param template template of instance where condition will be registered.
-	 * @param parameters parameters of current condition
-	 * @param onlyLeader flag which means if only leader should be affected (leader means player who wants to enter not group leader!)
-	 * @param showMessageAndHtml if {@code true} and HTML message is defined then both are send, otherwise only HTML or message is send
+	 * Creates a new instance of a {@code Condition}.<br>
+	 * This constructor initializes the required settings for checking instance requirements.
+	 * @param template The {@code InstanceTemplate} where this condition is registered.
+	 * @param parameters The {@code StatSet} containing specific values for this condition.
+	 * @param onlyLeader Set to {@code true} if the check should only apply to the group leader.
+	 * @param showMessageAndHtml Set to {@code true} to display both a system message and HTML content.
 	 */
 	public Condition(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
@@ -55,8 +57,9 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Gets parameters of condition.
-	 * @return set of parameters
+	 * Retrieves the parameters associated with this condition.<br>
+	 * These values are used to define specific logic for the instance condition.
+	 * @return the {@code StatSet} containing the condition parameters.
 	 */
 	protected StatSet getParameters()
 	{
@@ -64,8 +67,9 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Template of instance where condition is registered.
-	 * @return instance template
+	 * Retrieves the {@code InstanceTemplate} associated with this condition.<br>
+	 * This template defines the instance where the condition is registered.
+	 * @return the {@code InstanceTemplate} for this condition.
 	 */
 	public InstanceTemplate getInstanceTemplate()
 	{
@@ -73,11 +77,13 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Check if condition is valid for enter group {@code group}.
-	 * @param npc instance of NPC which was used to enter into instance
-	 * @param group group which contain players which wants to enter
-	 * @param htmlCallback HTML callback function used to display fail HTML to player
-	 * @return {@code true} when all conditions met, otherwise {@code false}
+	 * Checks if all members in a group meet the required conditions.<br>
+	 * If any member fails, a message is sent to the group.<br>
+	 * The check stops early if only the leader needs validation.
+	 * @param npc The {@code Npc} involved in the condition.
+	 * @param group The list of {@code Player} objects to validate.
+	 * @param htmlCallback A {@code BiConsumer} used to send HTML messages to players.
+	 * @return {@code true} if all requirements are met, {@code false} otherwise.
 	 */
 	public boolean validate(Npc npc, List<Player> group, BiConsumer<Player, String> htmlCallback)
 	{
@@ -99,10 +105,12 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Send fail message to enter player group.
-	 * @param group group which contain players from enter group
-	 * @param member player which doesn't meet condition
-	 * @param htmlCallback HTML callback function used to display fail HTML to player
+	 * Sends various types of messages to players based on the condition parameters.<br>
+	 * It handles HTML content, text messages, and system messages.<br>
+	 * The method determines whether to send messages to a single member or the entire group.
+	 * @param group The list of {@code Player} objects in the current group.
+	 * @param member The specific {@code Player} who triggered the action.
+	 * @param htmlCallback A {@code BiConsumer} used to send HTML content to the first player in the group.
 	 */
 	private void sendMessage(List<Player> group, Player member, BiConsumer<Player, String> htmlCallback)
 	{
@@ -156,9 +164,10 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Apply condition effect to enter player group.<br>
-	 * This method is called when all instance conditions are met.
-	 * @param group group of players which wants to enter into instance
+	 * Applies the condition effect to a list of players.<br>
+	 * It calls {@code onSuccess} for each member in the group.<br>
+	 * If {@code _leaderOnly} is true, it stops after the first player.
+	 * @param group The list of {@code Player} objects to receive the effect.
 	 */
 	public void applyEffect(List<Player> group)
 	{
@@ -173,8 +182,9 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Set system message which should be send to player when validation fails.
-	 * @param msg identification code of system message
+	 * Sets the system message for this condition.<br>
+	 * This method updates the {@code _systemMsg} field.
+	 * @param msg The unique identifier of the system message to set.
 	 */
 	protected void setSystemMessage(SystemMessageId msg)
 	{
@@ -182,10 +192,10 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Set system message which should be send to player when validation fails.<br>
-	 * This method also allows set system message parameters like <i>player name, item name, ...</i>.
-	 * @param msg identification code of system message
-	 * @param params function which set parameters to system message
+	 * Sets the system message and its associated parameters.<br>
+	 * This method defines what message to send and how to process it.
+	 * @param msg The unique identifier for the system message.
+	 * @param params A consumer that handles the logic between a {@code SystemMessage} and a {@code Player}.
 	 */
 	protected void setSystemMessage(SystemMessageId msg, BiConsumer<SystemMessage, Player> params)
 	{
@@ -194,12 +204,12 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Test condition for player.<br>
-	 * <i>Calls {@link Condition#test(Player, Npc)} by default.</i>
-	 * @param player instance of player which should meet condition
-	 * @param npc instance of NPC used to enter into instance
-	 * @param group group of players which wants to enter
-	 * @return {@code true} on success, {@code false} on fail
+	 * Checks if the {@code Player} meets the requirements for an action involving an {@code Npc}.<br>
+	 * This method delegates the check to the version that does not require a group.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param group The list of {@code Player} objects in the current group.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
 	 */
 	protected boolean test(Player player, Npc npc, List<Player> group)
 	{
@@ -207,10 +217,11 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Test condition for player.
-	 * @param player instance of player which should meet condition
-	 * @param npc instance of NPC used to enter into instance
-	 * @return {@code true} on success, {@code false} on fail
+	 * Performs a basic check between a {@code Player} and an {@code Npc}.<br>
+	 * This method currently always returns {@code true}.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} to check against.
+	 * @return Always returns {@code true}.
 	 */
 	protected boolean test(Player player, Npc npc)
 	{
@@ -218,9 +229,9 @@ public abstract class Condition
 	}
 	
 	/**
-	 * Apply condition effects to player.<br>
-	 * This method is called when all instance conditions are met.
-	 * @param player player which should be affected
+	 * This method is called when a condition is successfully met.<br>
+	 * It handles the logic that should occur after a successful check.
+	 * @param player The {@code Player} who triggered the success.
 	 */
 	protected void onSuccess(Player player)
 	{

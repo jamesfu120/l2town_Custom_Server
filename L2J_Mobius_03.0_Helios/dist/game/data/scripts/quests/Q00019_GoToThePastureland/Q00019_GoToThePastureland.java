@@ -58,12 +58,12 @@ public class Q00019_GoToThePastureland extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if (event.equalsIgnoreCase("31302-02.htm"))
+		if (event.equalsIgnoreCase("31302-02.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			giveItems(player, VEAL, 1);
 		}
-		else if (event.equalsIgnoreCase("31537-02.htm"))
+		else if (event.equalsIgnoreCase("31537-02.htm") && qs.isStarted())
 		{
 			if (hasQuestItems(player, YOUNG_WILD_BEAST_MEAT))
 			{

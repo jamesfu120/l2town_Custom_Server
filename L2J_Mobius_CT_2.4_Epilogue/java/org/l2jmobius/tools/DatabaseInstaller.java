@@ -68,10 +68,14 @@ import javax.swing.text.StyledDocument;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.ui.DarkTheme;
+import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.SplashScreen;
+import org.l2jmobius.commons.ui.WindowSize;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
+ * Provides a graphical user interface for installing and configuring the database.<br>
+ * This utility helps users set up the necessary database connections and tables required by {@code ClassName}.
  * @author Skache
  */
 public class DatabaseInstaller extends JFrame
@@ -91,6 +95,11 @@ public class DatabaseInstaller extends JFrame
 	private JCheckBox _gameDbCheckBox;
 	private JProgressBar _progressBar;
 	
+	/**
+	 * Private constructor for the {@code DatabaseInstaller} class.<br>
+	 * This constructor initializes the application by checking configuration settings.<br>
+	 * It determines whether to launch the graphical user interface or the console mode.
+	 */
 	private DatabaseInstaller()
 	{
 		// GUI
@@ -106,6 +115,10 @@ public class DatabaseInstaller extends JFrame
 			{
 				DarkTheme.activate();
 			}
+			else
+			{
+				LightTheme.activate();
+			}
 			
 			gui();
 		}
@@ -115,6 +128,12 @@ public class DatabaseInstaller extends JFrame
 		}
 	}
 	
+	/**
+	 * Initializes and builds the graphical user interface for the database installer.<br>
+	 * This method sets up the window title, size, and icons.<br>
+	 * It creates input fields for connection details like host, port, and credentials.<br>
+	 * It also configures the output area, progress bar, and action buttons.
+	 */
 	private void gui()
 	{
 		// Show Splash Screen for 3 seconds.
@@ -123,13 +142,21 @@ public class DatabaseInstaller extends JFrame
 		setTitle("Mobius - Database Installer");
 		setMinimumSize(new Dimension(620, 400));
 		setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		WindowSize.applyDefault(this);
 		setLocationRelativeTo(null);
 		
 		// GUI
 		final ConfigReader interfaceConfig = new ConfigReader(INTERFACE_CONFIG_FILE);
-		if (interfaceConfig.getBoolean("EnableGUI", true) && !GraphicsEnvironment.isHeadless() && interfaceConfig.getBoolean("DarkTheme", true))
+		if (interfaceConfig.getBoolean("EnableGUI", true) && !GraphicsEnvironment.isHeadless())
 		{
-			DarkTheme.activate();
+			if (interfaceConfig.getBoolean("DarkTheme", true))
+			{
+				DarkTheme.activate();
+			}
+			else
+			{
+				LightTheme.activate();
+			}
 		}
 		
 		// Set icons.
@@ -247,6 +274,11 @@ public class DatabaseInstaller extends JFrame
 		add(splitPane);
 	}
 	
+	/**
+	 * Starts the command-line interface for the database installer.<br>
+	 * Displays the main menu and handles user input via {@code System.in}.<br>
+	 * This method manages the application loop until the user chooses to exit.
+	 */
 	private void console()
 	{
 		System.out.println("=========================================================");
@@ -295,7 +327,6 @@ public class DatabaseInstaller extends JFrame
 						}
 						catch (InterruptedException e)
 						{
-							
 						}
 						
 						System.exit(0);
@@ -318,6 +349,10 @@ public class DatabaseInstaller extends JFrame
 		}
 	}
 	
+	/**
+	 * Displays the available commands to the console.<br>
+	 * It prints a list of options for the user to choose from.
+	 */
 	private void showMenu()
 	{
 		System.out.println(System.lineSeparator() + "=========================================================");
@@ -329,6 +364,12 @@ public class DatabaseInstaller extends JFrame
 		System.out.println("---------------------------------------------------------");
 	}
 	
+	/**
+	 * Displays the database installation menu to the console.<br>
+	 * Prompts the user to select which databases to install and collects connection details.<br>
+	 * Executes the installation process based on the user's selection.
+	 * @param scanner The {@code Scanner} object used to read user input from the console.
+	 */
 	private void installDatabaseMenu(Scanner scanner)
 	{
 		// Displaying the installation menu.
@@ -433,6 +474,19 @@ public class DatabaseInstaller extends JFrame
 		}
 	}
 	
+	/**
+	 * Installs the database by creating it and executing necessary scripts.<br>
+	 * This method handles the full installation process via the console.
+	 * @param dbType The type of database to install.
+	 * @param host The hostname or IP address of the database server.
+	 * @param port The port number for the database connection.
+	 * @param username The username for authentication.
+	 * @param password The password for authentication.
+	 * @param dbName The name of the database to be created.
+	 * @param scanner A {@code Scanner} object for reading user input.
+	 * @param isLogin A boolean flag indicating if this is a login attempt.
+	 * @return {@code true} if the installation was successful, {@code false} otherwise.
+	 */
 	private boolean installDatabaseConsole(String dbType, String host, String port, String username, String password, String dbName, Scanner scanner, boolean isLogin)
 	{
 		try
@@ -456,6 +510,18 @@ public class DatabaseInstaller extends JFrame
 		}
 	}
 	
+	/**
+	 * Creates a new database if it does not already exist.<br>
+	 * Connects to the server using the provided credentials.<br>
+	 * Prints status messages to the console during the process.
+	 * @param host The hostname or IP address of the database server.
+	 * @param port The port number on which the database is running.
+	 * @param username The username for the database connection.
+	 * @param password The password for the database connection.
+	 * @param dbName The name of the database to create.
+	 * @param scanner A {@code Scanner} object for handling input.
+	 * @return {@code true} if the database exists or was created successfully, and {@code false} if an error occurred.
+	 */
 	private boolean createDatabaseConsole(String host, String port, String username, String password, String dbName, Scanner scanner)
 	{
 		final String dbUrl = "jdbc:mysql://" + host + ":" + port;
@@ -472,7 +538,7 @@ public class DatabaseInstaller extends JFrame
 			}
 			
 			// Create the database if it doesn't already exist.
-			statement.execute("CREATE DATABASE `" + dbName + "`");
+			statement.execute("CREATE DATABASE `" + dbName + "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
 			
 			System.out.println("[INFO] Database '" + dbName + "' created successfully.");
 			return true;
@@ -484,6 +550,17 @@ public class DatabaseInstaller extends JFrame
 		}
 	}
 	
+	/**
+	 * Executes all SQL scripts for a specific database type via the console.<br>
+	 * It connects to the database and runs files in alphabetical order.
+	 * @param dbType The type of database used to locate the script directory.
+	 * @param host The hostname or IP address of the database server.
+	 * @param port The network port for the database connection.
+	 * @param username The database user account name.
+	 * @param password The password for the database user.
+	 * @param dbName The name of the specific database to use.
+	 * @return {@code true} if all scripts were executed successfully, otherwise {@code false}.
+	 */
 	private boolean executeDatabaseScriptsConsole(String dbType, String host, String port, String username, String password, String dbName)
 	{
 		final String sqlDirectory = "sql/" + dbType;
@@ -521,9 +598,17 @@ public class DatabaseInstaller extends JFrame
 		}
 	}
 	
+	/**
+	 * This method runs a SQL script from a file using the provided {@code Statement}.<br>
+	 * It reads the file line by line and ignores comments or empty lines.<br>
+	 * Each valid SQL command is executed individually.
+	 * @param statement The {@code Statement} object used to run the queries.
+	 * @param sqlFile The {@code File} containing the SQL commands to execute.
+	 */
 	private void executeSQLScriptConsole(Statement statement, File sqlFile)
 	{
-		System.out.println("[INFO] Executing SQL script: " + sqlFile.getName());
+		final String fileName = sqlFile.getName();
+		System.out.println("[INFO] Executing SQL script: " + fileName);
 		
 		try (Scanner fileScanner = new Scanner(sqlFile))
 		{
@@ -564,10 +649,16 @@ public class DatabaseInstaller extends JFrame
 		}
 		catch (IOException e)
 		{
-			System.out.println("[ERROR] Error reading SQL file: " + sqlFile.getName() + " - " + e.getMessage());
+			System.out.println("[ERROR] Error reading SQL file: " + fileName + " - " + e.getMessage());
 		}
 	}
 	
+	/**
+	 * Prompts the user to enter database credentials in the console.<br>
+	 * It attempts to establish a connection using the provided details.<br>
+	 * Displays a success or error message based on the result.
+	 * @param scanner The {@code Scanner} object used to read user input.
+	 */
 	private void testDatabaseConnectionConsole(Scanner scanner)
 	{
 		try
@@ -618,6 +709,11 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to test the database connection.
+	/**
+	 * Verifies the connection to the database using GUI input fields.<br>
+	 * This method runs the check in a background thread.<br>
+	 * It updates the progress bar with the result of {@code testConnection}.
+	 */
 	private void testDatabaseConnection()
 	{
 		new SwingWorker<Void, Void>()
@@ -645,6 +741,15 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to validate the database connection.
+	/**
+	 * Verifies if a connection to the database can be established.<br>
+	 * It uses the provided credentials and network details.
+	 * @param host The hostname or IP address of the database server.
+	 * @param port The port number on which the database is listening.
+	 * @param user The username for authentication.
+	 * @param password The password for authentication.
+	 * @return {@code true} if the connection is successful, {@code false} otherwise.
+	 */
 	private boolean testConnection(String host, String port, String user, String password)
 	{
 		final String dbUrlWithoutDb = "jdbc:mysql://" + host + ":" + port;
@@ -662,6 +767,11 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to start database installation.
+	/**
+	 * Starts the database installation process in a background thread.<br>
+	 * It checks the status of the login and game checkboxes to determine what to install.<br>
+	 * The method handles the execution flow for both database types based on user selection.
+	 */
 	private void installDatabase()
 	{
 		_installButton.setEnabled(false); // Disable button during installation.
@@ -715,6 +825,13 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to install a specific database (Login or Game).
+	/**
+	 * This method installs the database for a specific type.<br>
+	 * It connects to the database and executes the required scripts.<br>
+	 * It updates the progress bar with success or error messages.
+	 * @param dbType The type of database to install.
+	 * @return {@code true} if the installation was successful, otherwise {@code false}.
+	 */
 	private boolean installDatabase(String dbType)
 	{
 		boolean installationSuccessful = false;
@@ -740,6 +857,14 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to execute SQL scripts from a directory.
+	/**
+	 * Executes all SQL scripts for a specific database type.<br>
+	 * It finds files in the corresponding directory and runs them in alphabetical order.<br>
+	 * Updates the progress bar as each file is processed.
+	 * @param dbType The type of database to use for locating scripts.
+	 * @param statement The {@code Statement} object used to run the SQL commands.
+	 * @return {@code true} if all scripts were executed successfully, otherwise {@code false}.
+	 */
 	private boolean executeDatabaseScripts(String dbType, Statement statement)
 	{
 		final String sqlDirectory = Paths.get("sql", dbType).toString(); // Use Paths.get() for better path handling.
@@ -779,9 +904,18 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to execute a single SQL script.
+	/**
+	 * Executes all SQL statements contained within a specified file.<br>
+	 * It updates the progress bar as each statement completes.<br>
+	 * If an error occurs and {@code skipErrors} is {@code false}, it prompts the user to continue or abort.
+	 * @param statement The {@code Statement} object used to run the SQL queries.
+	 * @param sqlFile The {@code File} containing the SQL script to be executed.
+	 * @param skipErrors A boolean flag that determines whether to show a dialog when an error occurs.
+	 */
 	private void executeSQLScript(Statement statement, File sqlFile, boolean skipErrors)
 	{
-		installationProgress("Installing " + sqlFile.getName() + System.lineSeparator(), "Info");
+		final String fileName = sqlFile.getName();
+		installationProgress("Installing " + fileName + System.lineSeparator(), "Info");
 		
 		// First pass: Count the total number of SQL statements.
 		int totalStatements = 0;
@@ -798,7 +932,7 @@ public class DatabaseInstaller extends JFrame
 		}
 		catch (IOException e)
 		{
-			installationProgress("Error reading SQL file: " + sqlFile.getName() + " - " + e.getMessage() + System.lineSeparator(), "Error");
+			installationProgress("Error reading SQL file: " + fileName + " - " + e.getMessage() + System.lineSeparator(), "Error");
 			return;
 		}
 		
@@ -864,11 +998,18 @@ public class DatabaseInstaller extends JFrame
 		}
 		catch (IOException e)
 		{
-			installationProgress("Error reading SQL file: " + sqlFile.getName() + " - " + e.getMessage() + System.lineSeparator(), "Error");
+			installationProgress("Error reading SQL file: " + fileName + " - " + e.getMessage() + System.lineSeparator(), "Error");
 		}
 	}
 	
 	// Method to create the database.
+	/**
+	 * Creates a new database or prepares an existing one for installation.<br>
+	 * It retrieves connection details from the GUI fields and connects to the server.<br>
+	 * If the database already exists, it prompts the user to reset it.<br>
+	 * Returns {@code true} if the database is ready for use, otherwise returns {@code false}.
+	 * @return {@code true} if the database was successfully created or selected; {@code false} otherwise.
+	 */
 	private boolean createDatabase()
 	{
 		final String dbName = _dbNameField.getText().trim();
@@ -886,7 +1027,6 @@ public class DatabaseInstaller extends JFrame
 		try (Connection connection = DriverManager.getConnection(dbUrl, user, password);
 			Statement statement = connection.createStatement())
 		{
-			
 			installationProgress("Connected." + System.lineSeparator(), "Info");
 			
 			// Check if the database already exists.
@@ -909,7 +1049,7 @@ public class DatabaseInstaller extends JFrame
 					
 					statement.execute("DROP DATABASE `" + dbName + "`");
 					installationProgress("Database '" + dbName + "' deleted." + System.lineSeparator(), "Info");
-					statement.execute("CREATE DATABASE `" + dbName + "`");
+					statement.execute("CREATE DATABASE `" + dbName + "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
 					installationProgress("Database '" + dbName + "' created." + System.lineSeparator(), "Info");
 				}
 				else if (confirm == JOptionPane.NO_OPTION)
@@ -927,7 +1067,7 @@ public class DatabaseInstaller extends JFrame
 			else
 			{
 				// Create the database if it doesn't exist.
-				statement.execute("CREATE DATABASE `" + dbName + "`");
+				statement.execute("CREATE DATABASE `" + dbName + "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
 				installationProgress("Database '" + dbName + "' created successfully." + System.lineSeparator(), "Info");
 			}
 			
@@ -945,6 +1085,11 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to dump the database.
+	/**
+	 * Exports the database structure and data to a SQL file.<br>
+	 * This method creates a dump in the {@code dumps/} directory.<br>
+	 * It includes {@code CREATE TABLE} statements and {@code INSERT INTO} records.
+	 */
 	private void dumpDatabase()
 	{
 		final String host = _hostField.getText().trim();
@@ -966,7 +1111,6 @@ public class DatabaseInstaller extends JFrame
 			Statement statement = con.createStatement();
 			ResultSet result = statement.executeQuery("SHOW TABLES"))
 		{
-			
 			// Create the output file.
 			final File dumpFile = new File(filename);
 			try (BufferedWriter writer = new BufferedWriter(new FileWriter(dumpFile)))
@@ -985,7 +1129,6 @@ public class DatabaseInstaller extends JFrame
 					try (Statement descStatement = con.createStatement();
 						ResultSet descResult = descStatement.executeQuery("DESC " + tableName))
 					{
-						
 						boolean firstColumn = true;
 						while (descResult.next())
 						{
@@ -994,15 +1137,17 @@ public class DatabaseInstaller extends JFrame
 								writer.write("," + System.lineSeparator());
 							}
 							
+							final String col = descResult.getString(4);
+							
 							writer.write("\t`" + descResult.getString(1) + "` " + descResult.getString(2));
 							if (descResult.getString(3).equals("NO"))
 							{
 								writer.write(" NOT NULL");
 							}
 							
-							if (descResult.getString(4) != null)
+							if (col != null)
 							{
-								writer.write(" DEFAULT '" + descResult.getString(4) + "'");
+								writer.write(" DEFAULT '" + col + "'");
 							}
 							
 							firstColumn = false;
@@ -1064,6 +1209,11 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to ensure the 'dumps' directory exists.
+	/**
+	 * Checks if the {@code dumps} directory exists.<br>
+	 * Creates the directory if it is missing.<br>
+	 * Updates the installation progress with a success or error message.
+	 */
 	private void ensureDumpsDirectoryExists()
 	{
 		final File dumpsDirectory = new File("dumps"); // Set path to your dumps directory.
@@ -1082,6 +1232,13 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to update the output area in the GUI with colored text.
+	/**
+	 * Updates the output area with a new line of text.<br>
+	 * It applies different colors based on the provided style.<br>
+	 * The update is performed on the event dispatch thread.
+	 * @param text The message to display in the output area.
+	 * @param style The style type used to determine the text color.
+	 */
 	private void installationProgress(String text, String style)
 	{
 		SwingUtilities.invokeLater(() ->
@@ -1124,11 +1281,22 @@ public class DatabaseInstaller extends JFrame
 	}
 	
 	// Method to check both checkboxes and enable/disable the Install button.
+	/**
+	 * Updates the enabled state of the installation button.<br>
+	 * This method checks if either the login or game database checkboxes are selected.<br>
+	 * The button becomes {@code true} if at least one checkbox is checked.
+	 */
 	private void checkCheckboxesAndUpdateButtonState()
 	{
 		_installButton.setEnabled(_loginDbCheckBox.isSelected() || _gameDbCheckBox.isSelected()); // Enable button if at least one checkbox is selected.
 	}
 	
+	/**
+	 * Establishes a connection to the database using credentials from the UI.<br>
+	 * It constructs a {@code jdbc:mysql://} URL based on the provided fields.
+	 * @return A new {@code Connection} object.
+	 * @throws SQLException If a database access error occurs.
+	 */
 	private Connection getDatabaseConnection() throws SQLException
 	{
 		final String host = _hostField.getText().trim();
@@ -1141,6 +1309,11 @@ public class DatabaseInstaller extends JFrame
 		return DriverManager.getConnection(dbUrl, user, password);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code DatabaseInstaller} application.<br>
+	 * It initializes and starts the database installation process.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DatabaseInstaller();

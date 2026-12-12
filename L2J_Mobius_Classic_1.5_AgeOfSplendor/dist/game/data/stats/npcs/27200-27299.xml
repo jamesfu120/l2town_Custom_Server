@@ -11,7 +11,7 @@
 		<equipment rhand="291" /> <!-- Trident -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="809" hpRegen="4.5" mp="417" mpRegen="1.8" />
-			<attack physical="137.86467" magical="94.1437" random="30" critical="4" accuracy="0" attackSpeed="216" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="137.86467" magical="94.1437" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="140.57278" magical="102.86506" />
 			<speed>
 				<walk ground="43" />
@@ -59,7 +59,7 @@
 		<equipment rhand="2" lhand="19" /> <!-- Long Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="685" hpRegen="2" mp="273" mpRegen="0.9" />
-			<attack physical="19.33758" magical="13.20506" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="19.33758" magical="13.20506" random="10" critical="4" accuracy="5" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="61.82527" magical="45.24105" />
 			<speed>
 				<walk ground="50" />
@@ -81,7 +81,7 @@
 			<skill id="4416" level="11" /> <!-- Giants -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="false">
 		</ai>
 		<collision>
 			<radius normal="13.5" />
@@ -98,7 +98,7 @@
 		<equipment rhand="127" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="849" hpRegen="2" mp="329" mpRegen="0.9" />
-			<attack physical="19.33758" magical="13.20506" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="19.33758" magical="13.20506" random="10" critical="4" accuracy="5" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="61.82527" magical="45.24105" />
 			<speed>
 				<walk ground="45" />
@@ -120,7 +120,7 @@
 			<skill id="4416" level="11" /> <!-- Giants -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL1</clan>
 			</clanList>
@@ -140,7 +140,7 @@
 		<equipment rhand="2" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="685" hpRegen="2" mp="273" mpRegen="0.9" />
-			<attack physical="19.33758" magical="13.20506" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="19.33758" magical="13.20506" random="10" critical="4" accuracy="5" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="61.82527" magical="45.24105" />
 			<speed>
 				<walk ground="45" />
@@ -162,7 +162,7 @@
 			<skill id="4416" level="11" /> <!-- Giants -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ELEMENTAL1</clan>
 			</clanList>

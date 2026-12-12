@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet sends extended skill information to the client.<br>
+ * It is used by {@code ExMableGameSkillInfo} to synchronize specific skill data during gameplay.
+ */
 public class ExMableGameSkillInfo extends ServerPacket
 {
 	private final int _skillId;
 	private final int _skillLevel;
 	
+	/**
+	 * Creates a new {@code ExMableGameSkillInfo} packet.<br>
+	 * This constructor initializes the skill data for the client.
+	 * @param skillId The unique identifier of the skill.
+	 * @param skillLevel The current level of the skill.
+	 */
 	public ExMableGameSkillInfo(int skillId, int skillLevel)
 	{
 		_skillId = skillId;

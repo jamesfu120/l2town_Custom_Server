@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 
 /**
- * Hideout of the Dawn instance zone.
+ * This class defines the logic for the {@code SSQHideoutOfTheDawn} instance zone.<br>
+ * It handles the script execution and mechanics specific to this area.
  * @author Adry_85
  */
 public class SSQHideoutOfTheDawn extends InstanceScript
@@ -33,6 +34,10 @@ public class SSQHideoutOfTheDawn extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 113;
 	
+	/**
+	 * Initializes the {@code SSQHideoutOfTheDawn} instance script.<br>
+	 * Sets up the required NPCs and talk IDs for this zone.
+	 */
 	public SSQHideoutOfTheDawn()
 	{
 		super(TEMPLATE_ID);
@@ -40,6 +45,15 @@ public class SSQHideoutOfTheDawn extends InstanceScript
 		addTalkId(WOOD, JAINA);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks the ID of the {@code Npc} to determine the next action.<br>
+	 * If it is the wood NPC, it starts the instance.<br>
+	 * Otherwise, it finishes the instance and returns a specific message.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -53,6 +67,11 @@ public class SSQHideoutOfTheDawn extends InstanceScript
 		return "32617-01.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code SSQHideoutOfTheDawn} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQHideoutOfTheDawn();

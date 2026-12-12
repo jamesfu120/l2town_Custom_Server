@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to set the enchantment challenge point for a player.<br>
+ * It synchronizes the current progress with the client side.
  * @author Serenitty
  */
 public class ExSetEnchantChallengePoint extends ServerPacket
 {
 	private final boolean _result;
 	
+	/**
+	 * This constructor initializes the {@code ExSetEnchantChallengePoint} packet.<br>
+	 * It sets the success status of the enchantment challenge.
+	 * @param result The boolean value indicating if the action was successful.
+	 */
 	public ExSetEnchantChallengePoint(boolean result)
 	{
 		_result = result;

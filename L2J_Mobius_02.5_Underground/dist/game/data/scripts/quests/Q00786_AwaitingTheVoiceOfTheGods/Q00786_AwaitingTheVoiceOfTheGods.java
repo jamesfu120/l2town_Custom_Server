@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
@@ -33,7 +33,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 /**
  * Awaiting the Voice of the Gods (786)
  * @URL https://l2wiki.com/Awaiting_the_Voice_of_the_Gods
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 {
@@ -102,18 +102,28 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 			}
 			case "31616-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "31616-09.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && (getQuestItemsCount(player, DARK_MALICE) < 100))
 				{
 					takeItems(player, EYE_OF_DARKNESS, -1);
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 14140350, 3393);
 					giveItems(player, EMISSARY_REWARD_BOX, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && ((getQuestItemsCount(player, DARK_MALICE) >= 100) && (getQuestItemsCount(player, DARK_MALICE) <= 199)))
@@ -122,7 +132,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 28280700, 6786);
 					giveItems(player, EMISSARY_REWARD_BOX, 2);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && ((getQuestItemsCount(player, DARK_MALICE) >= 200) && (getQuestItemsCount(player, DARK_MALICE) <= 299)))
@@ -131,7 +141,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 42421050, 10179);
 					giveItems(player, EMISSARY_REWARD_BOX, 3);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && ((getQuestItemsCount(player, DARK_MALICE) >= 300) && (getQuestItemsCount(player, DARK_MALICE) <= 399)))
@@ -140,7 +150,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 56561400, 13572);
 					giveItems(player, EMISSARY_REWARD_BOX, 4);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && ((getQuestItemsCount(player, DARK_MALICE) >= 400) && (getQuestItemsCount(player, DARK_MALICE) <= 499)))
@@ -149,7 +159,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 70701750, 16965);
 					giveItems(player, EMISSARY_REWARD_BOX, 5);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && ((getQuestItemsCount(player, DARK_MALICE) >= 500) && (getQuestItemsCount(player, DARK_MALICE) <= 599)))
@@ -158,7 +168,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 84842100, 20358);
 					giveItems(player, EMISSARY_REWARD_BOX, 6);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && ((getQuestItemsCount(player, DARK_MALICE) >= 600) && (getQuestItemsCount(player, DARK_MALICE) <= 699)))
@@ -167,7 +177,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 98982450, 23751);
 					giveItems(player, EMISSARY_REWARD_BOX, 7);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && ((getQuestItemsCount(player, DARK_MALICE) >= 700) && (getQuestItemsCount(player, DARK_MALICE) <= 799)))
@@ -176,7 +186,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 113122800, 27144);
 					giveItems(player, EMISSARY_REWARD_BOX, 8);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				else if ((getQuestItemsCount(player, EYE_OF_DARKNESS) >= 50) && ((getQuestItemsCount(player, DARK_MALICE) >= 800) && (getQuestItemsCount(player, DARK_MALICE) <= 899)))
@@ -185,7 +195,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 127263150, 30537);
 					giveItems(player, EMISSARY_REWARD_BOX, 9);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 				
@@ -195,7 +205,7 @@ public class Q00786_AwaitingTheVoiceOfTheGods extends Quest
 					takeItems(player, DARK_MALICE, -1);
 					addExpAndSp(player, 141403500, 33930);
 					giveItems(player, EMISSARY_REWARD_BOX, 10);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					break;
 				}
 			}

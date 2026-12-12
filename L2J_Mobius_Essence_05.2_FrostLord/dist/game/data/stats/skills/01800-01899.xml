@@ -16,13 +16,13 @@
 		<effectPoint>1</effectPoint>
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>500</hitTime>
+		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>4</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>20</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>45</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
-		<stayAfterDeath>true</stayAfterDeath>
 		<conditions>
 			<condition name="OpNotAffectedBySkill">
 				<skillId>1801</skillId> <!-- Dark Assassin Transformation -->
@@ -69,7 +69,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="Speed">
@@ -94,13 +94,13 @@
 		<effectPoint>1</effectPoint>
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>500</hitTime>
+		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>4</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>20</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>60</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
-		<stayAfterDeath>true</stayAfterDeath>
 		<conditions>
 			<condition name="OpNotAffectedBySkill">
 				<skillId>1800</skillId> <!-- Pirate Transformation -->
@@ -147,7 +147,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="Speed">
@@ -172,13 +172,13 @@
 		<effectPoint>1</effectPoint>
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>500</hitTime>
+		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>4</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>40</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>70</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<stayAfterDeath>true</stayAfterDeath>
 		<conditions>
 			<condition name="OpNotAffectedBySkill">
 				<skillId>1800</skillId> <!-- Pirate Transformation -->
@@ -225,7 +225,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="Speed">
@@ -376,8 +376,8 @@
 		<effectPoint>301</effectPoint>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>42</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpConsume>41</mpConsume>
+		<mpInitialConsume>11</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -854,8 +854,8 @@
 		<effectPoint>666</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="1839" toLevel="1" name="PA Spirit - Prophecy of Fire">
@@ -866,8 +866,8 @@
 		<effectPoint>666</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="1840" toLevel="1" name="PA Spirit - Prophecy of Wind">
@@ -878,8 +878,8 @@
 		<effectPoint>666</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="1841" toLevel="1" name="PA Spirit - Might">
@@ -972,8 +972,8 @@
 		<effectPoint>301</effectPoint>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>42</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpConsume>41</mpConsume>
+		<mpInitialConsume>11</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="1849" toLevel="1" name="PA Spirit - Haste">
@@ -1092,8 +1092,8 @@
 		<effectPoint>646</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>42</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpConsume>41</mpConsume>
+		<mpInitialConsume>11</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="1859" toLevel="1" name="PA Spirit - Blessed Soul">
@@ -1104,8 +1104,8 @@
 		<effectPoint>635</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>42</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpConsume>41</mpConsume>
+		<mpInitialConsume>11</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="1860" toLevel="1" name="PA Spirit - Shock Resistance">
@@ -1212,7 +1212,7 @@
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="GiveExpAndSp">
+			<effect name="ExpModify">
 				<amount>
 					<value level="1">5</value>
 					<value level="2">5</value>
@@ -1220,43 +1220,21 @@
 					<value level="4">15</value>
 					<value level="5">20</value>
 				</amount>
-				<mode>PER</mode>
 			</effect>
-			<effect name="PveMagicalSkillDefenceBonus">
-				<amount>
-					<value level="1">3</value>
-					<value level="2">5</value>
-					<value level="3">7</value>
-					<value level="4">10</value>
-					<value level="5">10</value>
-				</amount>
-				<mode>PER</mode>
-			</effect>
-			<effect name="PvePhysicalAttackDefenceBonus">
-				<amount>
-					<value level="1">3</value>
-					<value level="2">5</value>
-					<value level="3">7</value>
-					<value level="4">10</value>
-					<value level="5">10</value>
-				</amount>
-				<mode>PER</mode>
-			</effect>
-			<effect name="VitalityPointsRate">
+			<effect name="SpModify">
 				<amount>
 					<value level="1">5</value>
-					<value level="2">8</value>
-					<value level="3">11</value>
+					<value level="2">5</value>
+					<value level="3">10</value>
 					<value level="4">15</value>
-					<value level="5">15</value>
+					<value level="5">20</value>
 				</amount>
-				<mode>PER</mode>
 			</effect>
 			<effect name="SpiritExpModify">
 				<amount>
 					<value level="1">0</value>
 					<value level="2">0</value>
-					<value level="3">10</value>
+					<value level="3">0</value>
 					<value level="4">15</value>
 					<value level="5">20</value>
 				</amount>
@@ -1284,6 +1262,26 @@
 					<value level="4">0</value>
 					<value level="5">5</value>
 				</SHOCK>
+			</effect>
+			<effect name="DamageByAttack">
+				<amount>
+					<value level="1">-3</value>
+					<value level="2">-5</value>
+					<value level="3">-7</value>
+					<value level="4">-10</value>
+					<value level="5">-10</value>
+				</amount>
+				<type>ENEMY_ALL</type>
+			</effect>
+			<effect name="VitalityPointsRate">
+				<amount>
+					<value level="1">-5</value>
+					<value level="2">-8</value>
+					<value level="3">-11</value>
+					<value level="4">-15</value>
+					<value level="5">-15</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -1431,14 +1429,16 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>15000</reuseDelay>
+		<trait>KNOCKBACK</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>POLE</item>
-					<item>FIST</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
+					<item>DUALFIST</item>
+					<item>POLE</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1555,22 +1555,23 @@
 			<value level="15">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">36</value>
-			<value level="2">48</value>
+			<value level="1">30</value>
+			<value level="2">45</value>
 			<value level="3">60</value>
-			<value level="4">72</value>
-			<value level="5">84</value>
-			<value level="6">89</value>
-			<value level="7">94</value>
-			<value level="8">98</value>
-			<value level="9">103</value>
-			<value level="10">108</value>
-			<value level="11">113</value>
-			<value level="12">118</value>
-			<value level="13">122</value>
-			<value level="14">127</value>
-			<value level="15">132</value>
+			<value level="4">75</value>
+			<value level="5">90</value>
+			<value level="6">96</value>
+			<value level="7">102</value>
+			<value level="8">108</value>
+			<value level="9">114</value>
+			<value level="10">120</value>
+			<value level="11">126</value>
+			<value level="12">132</value>
+			<value level="13">138</value>
+			<value level="14">144</value>
+			<value level="15">150</value>
 		</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="MagicalDefence">

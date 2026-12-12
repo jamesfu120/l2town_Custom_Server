@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Manages Darion's Enforcer's and Darion's Executioner spawn/despawn
+ * This class manages the spawning and despawning logic for Darion's Enforcer and Darion's Executioner.<br>
+ * It handles the lifecycle of these specific entities within the {@code Hellbound} area.
  * @author GKR
  */
 public class Keltas extends Script
@@ -102,12 +103,45 @@ public class Keltas extends Script
 	private Monster _spawnedKeltas = null;
 	private final Set<Spawn> _spawnedMonsters = Collections.newSetFromMap(new ConcurrentHashMap<>());
 	
+	/**
+	 * Initializes the {@code Keltas} script.<br>
+	 * Registers the required spawn and kill IDs for this entity.
+	 */
 	public Keltas()
 	{
 		addKillId(KELTAS);
 		addSpawnId(KELTAS);
 	}
 	
+	/**
+	 * Handles specific script events for the {@code Keltas} entity.<br>
+	 * This method checks if the {@code event} is "despawn".<br>
+	 * If it is, it removes the spawned {@code Npc} and its minions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("despawn"))
+		{
+			final Npc keltas = _spawnedKeltas;
+			if ((keltas != null) && !keltas.isDead())
+			{
+				keltas.broadcastSay(ChatType.NPC_SHOUT, "That is it for today... let's retreat. Everyone pull back!");
+				keltas.deleteMe();
+				keltas.getSpawn().decreaseCount(keltas);
+				despawnMinions();
+			}
+		}
+	}
+	
+	/**
+	 * Creates the minions at their designated locations.<br>
+	 * This method initializes both Enforcer and Executioner spawns.<br>
+	 * It sets the respawn delay, amount, and starts the respawn cycle for each.
+	 */
 	private void spawnMinions()
 	{
 		for (Location loc : ENFORCER_SPAWN_POINTS)
@@ -131,6 +165,11 @@ public class Keltas extends Script
 		}
 	}
 	
+	/**
+	 * Removes all currently active minions from the world.<br>
+	 * This method stops respawning for each {@code Spawn} and deletes any living {@code Npc}.<br>
+	 * It then clears the internal list of spawned monsters.
+	 */
 	private void despawnMinions()
 	{
 		if (_spawnedMonsters.isEmpty())
@@ -151,37 +190,32 @@ public class Keltas extends Script
 		_spawnedMonsters.clear();
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if (event.equalsIgnoreCase("despawn"))
-		{
-			final Npc keltas = _spawnedKeltas;
-			if ((keltas != null) && !keltas.isDead())
-			{
-				keltas.broadcastSay(ChatType.NPC_SHOUT, "That is it for today... let's retreat. Everyone pull back!");
-				keltas.deleteMe();
-				keltas.getSpawn().decreaseCount(keltas);
-				despawnMinions();
-			}
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method cancels script timers and removes minions.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Whether the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		cancelQuestTimers("despawn");
+		cancelScriptTimers("despawn");
 		despawnMinions();
 	}
 	
+	/**
+	 * This method is called when a new {@code Npc} spawns.<br>
+	 * It initializes the monster and broadcasts a shout message.<br>
+	 * It also triggers the spawning of minions and starts a despawn timer.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		_spawnedKeltas = npc.asMonster();
 		_spawnedKeltas.broadcastSay(ChatType.NPC_SHOUT, "Guys, show them our power!!!!");
 		spawnMinions();
-		startQuestTimer("despawn", 1800000, null, null);
+		startScriptTimer("despawn", 1800000);
 	}
 }

@@ -30,13 +30,16 @@ import org.l2jmobius.gameserver.config.DevelopmentConfig;
 import org.l2jmobius.gameserver.network.clientpackets.*;
 
 /**
+ * This class serves as a central registry for all client-side network packets.<br>
+ * It maps packet identifiers to their corresponding {@code Class} types.<br>
+ * Use this enum to manage and identify incoming data from the game client.
  * @author Mobius
  */
 public enum ClientPackets
 {
 	PROTOCOL_VERSION(0x00, ProtocolVersion::new, ConnectionState.CONNECTED),
 	AUTH_LOGIN(0x08, AuthLogin::new, ConnectionState.CONNECTED),
-	LOGOUT(0x09, Logout::new, ConnectionState.AUTHENTICATED, ConnectionState.IN_GAME),
+	LOGOUT(0x09, Logout::new, ConnectionState.AUTHENTICATED, ConnectionState.IN_GAME, ConnectionState.DISABLED),
 	CHARACTER_CREATE(0x0B, CharacterCreate::new, ConnectionState.AUTHENTICATED),
 	CHARACTER_DELETE(0x0C, CharacterDelete::new, ConnectionState.AUTHENTICATED),
 	CHARACTER_SELECT(0x0D, CharacterSelect::new, ConnectionState.AUTHENTICATED),
@@ -60,7 +63,7 @@ public enum ClientPackets
 	REQUEST_SELL_ITEM(0x1E, RequestSellItem::new, ConnectionState.IN_GAME),
 	REQUEST_BUY_ITEM(0x1F, RequestBuyItem::new, ConnectionState.IN_GAME),
 	REQUEST_LINK_HTML(0x20, RequestLinkHtml::new, ConnectionState.IN_GAME),
-	REQUEST_BYPASS_TO_SERVER(0x21, RequestBypassToServer::new, ConnectionState.IN_GAME),
+	REQUEST_BYPASS_TO_SERVER(0x21, RequestBypassToServer::new, ConnectionState.IN_GAME, ConnectionState.DISABLED),
 	REQUEST_B_B_SWRITE(0x22, RequestBBSwrite::new, ConnectionState.IN_GAME),
 	REQUEST_JOIN_PLEDGE(0x24, RequestJoinPledge::new, ConnectionState.IN_GAME),
 	REQUEST_ANSWER_JOIN_PLEDGE(0x25, RequestAnswerJoinPledge::new, ConnectionState.IN_GAME),
@@ -86,7 +89,7 @@ public enum ClientPackets
 	REQUEST_GET_OFF_VEHICLE(0x43, RequestGetOffVehicle::new, ConnectionState.IN_GAME),
 	ANSWER_TRADE_REQUEST(0x44, AnswerTradeRequest::new, ConnectionState.IN_GAME),
 	REQUEST_ACTION_USE(0x45, RequestActionUse::new, ConnectionState.IN_GAME),
-	REQUEST_RESTART(0x46, RequestRestart::new, ConnectionState.IN_GAME),
+	REQUEST_RESTART(0x46, RequestRestart::new, ConnectionState.IN_GAME, ConnectionState.DISABLED),
 	REQUEST_SIEGE_INFO(0x47, RequestSiegeInfo::new, ConnectionState.IN_GAME),
 	VALIDATE_POSITION(0x48, ValidatePosition::new, ConnectionState.IN_GAME),
 	START_ROTATING(0x4A, StartRotating::new, ConnectionState.IN_GAME),
@@ -160,8 +163,9 @@ public enum ClientPackets
 	REQUEST_SIEGE_DEFENDER_LIST(0xA3, RequestSiegeDefenderList::new, ConnectionState.IN_GAME),
 	REQUEST_JOIN_SIEGE(0xA4, RequestJoinSiege::new, ConnectionState.IN_GAME),
 	REQUEST_CONFIRM_SIEGE_WAITING_LIST(0xA5, RequestConfirmSiegeWaitingList::new, ConnectionState.IN_GAME),
+	REQUEST_SET_CASTLE_SIEGE_TIME(0xA6, RequestSetCastleSiegeTime::new, ConnectionState.IN_GAME),
 	MULTI_SELL_CHOOSE(0xA7, MultiSellChoose::new, ConnectionState.IN_GAME),
-	NET_PING(0xA8, RequestNetPing::new, ConnectionState.IN_GAME),
+	NET_PING(0xA8, RequestNetPing::new, ConnectionState.IN_GAME, ConnectionState.DISABLED),
 	BYPASS_USER_CMD(0xAA, BypassUserCmd::new, ConnectionState.IN_GAME),
 	SNOOP_QUIT(0xAB, SnoopQuit::new, ConnectionState.IN_GAME),
 	REQUEST_RECIPE_BOOK_OPEN(0xAC, RequestRecipeBookOpen::new, ConnectionState.IN_GAME),
@@ -190,7 +194,7 @@ public enum ClientPackets
 	DLG_ANSWER(0xC5, DlgAnswer::new, ConnectionState.IN_GAME),
 	REQUEST_PREVIEW_ITEM(0xC6, RequestPreviewItem::new, ConnectionState.IN_GAME),
 	REQUEST_S_S_Q_STATUS(0xC7, RequestSSQStatus::new, ConnectionState.IN_GAME),
-	GAME_GUARD_REPLY(0xCA, GameGuardReply::new, ConnectionState.IN_GAME),
+	GAME_GUARD_REPLY(0xCA, GameGuardReply::new, ConnectionState.IN_GAME, ConnectionState.DISABLED),
 	REQUEST_SEND_FRIEND_MSG(0xCC, RequestSendFriendMsg::new, ConnectionState.IN_GAME),
 	REQUEST_SHOW_MINI_MAP(0xCD, RequestShowMiniMap::new, ConnectionState.IN_GAME),
 	REQUEST_RECORD_INFO(0xCF, RequestRecordInfo::new, ConnectionState.IN_GAME),
@@ -211,6 +215,14 @@ public enum ClientPackets
 	private final Supplier<ClientPacket> _packetSupplier;
 	private final Set<ConnectionState> _connectionStates;
 	
+	/**
+	 * Constructs a new {@code ClientPackets} entry.<br>
+	 * Validates that the {@code packetId} is within the range of an unsigned byte.<br>
+	 * Initializes the packet supplier and the allowed connection states.
+	 * @param packetId The unique identifier for the packet.
+	 * @param packetSupplier A {@code Supplier} used to create new instances of a {@code ClientPacket}.
+	 * @param connectionStates A variable number of {@code ConnectionState} values that are allowed to receive this packet.
+	 */
 	ClientPackets(int packetId, Supplier<ClientPacket> packetSupplier, ConnectionState... connectionStates)
 	{
 		// Packet id is an unsigned byte.
@@ -227,11 +239,22 @@ public enum ClientPackets
 		_connectionStates = states;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this packet type.<br>
+	 * This ID is used to identify packets during network communication.
+	 * @return The {@code int} value of the packet ID.
+	 */
 	public int getPacketId()
 	{
 		return _packetId;
 	}
 	
+	/**
+	 * Creates a new instance of the {@code ClientPacket}.<br>
+	 * This method uses the internal supplier to generate the packet.<br>
+	 * It also logs the packet name if debug mode is enabled.
+	 * @return A new {@code ClientPacket} instance.
+	 */
 	public ClientPacket newPacket()
 	{
 		final ClientPacket packet = _packetSupplier.get();
@@ -254,6 +277,11 @@ public enum ClientPackets
 		return packet;
 	}
 	
+	/**
+	 * Retrieves the allowed connection states for this packet.<br>
+	 * This set defines which states a client can be in to send this specific packet.
+	 * @return A {@code Set} of {@code ConnectionState} values.
+	 */
 	public Set<ConnectionState> getConnectionStates()
 	{
 		return _connectionStates;

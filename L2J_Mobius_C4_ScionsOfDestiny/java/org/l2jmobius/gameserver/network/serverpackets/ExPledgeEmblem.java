@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the exchange of pledge emblems between players.<br>
+ * It is used to synchronize emblem data across the network.
  * @author -Wooden-
  */
 public class ExPledgeEmblem extends ServerPacket
@@ -30,6 +32,12 @@ public class ExPledgeEmblem extends ServerPacket
 	private final int _crestId;
 	private final byte[] _data;
 	
+	/**
+	 * Creates a new {@code ExPledgeEmblem} packet using a specific crest identifier.<br>
+	 * This constructor retrieves the corresponding data from the {@code CrestTable}.<br>
+	 * If no crest is found, the internal data will be set to {@code null}.
+	 * @param crestId The unique identifier for the crest.
+	 */
 	public ExPledgeEmblem(int crestId)
 	{
 		_crestId = crestId;
@@ -37,6 +45,12 @@ public class ExPledgeEmblem extends ServerPacket
 		_data = crest != null ? crest.getData() : null;
 	}
 	
+	/**
+	 * Creates a new {@code ExPledgeEmblem} packet.<br>
+	 * This constructor initializes the emblem with specific identification and raw data.
+	 * @param crestId The unique identifier for the crest.
+	 * @param data The byte array containing the emblem information.
+	 */
 	public ExPledgeEmblem(int crestId, byte[] data)
 	{
 		_crestId = crestId;

@@ -127,8 +127,8 @@
 			<value level="31">52</value>
 			<value level="32">53</value>
 			<value level="33">55</value>
-			<value level="34">61</value>
-			<value level="35">65</value>
+			<value level="34">60</value>
+			<value level="35">64</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">5</value>
@@ -164,8 +164,8 @@
 			<value level="31">13</value>
 			<value level="32">14</value>
 			<value level="33">14</value>
-			<value level="34">14</value>
-			<value level="35">14</value>
+			<value level="34">15</value>
+			<value level="35">15</value>
 		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<trait>HOLD</trait>
@@ -189,10 +189,10 @@
 		<abnormalLevel>
 			<value level="1">1</value>
 			<value level="2">2</value>
-			<value level="3">3</value>
-			<value level="4">4</value>
-			<value level="5">5</value>
-			<value level="6">6</value>
+			<value level="3">1</value>
+			<value level="4">2</value>
+			<value level="5">1</value>
+			<value level="6">2</value>
 		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>SPEED_UP</abnormalType>
@@ -359,48 +359,48 @@
 		<mpConsume>
 			<value level="1">2</value>
 			<value level="2">8</value>
-			<value level="3">10</value>
+			<value level="3">9</value>
 			<value level="4">11</value>
 			<value level="5">12</value>
 			<value level="6">28</value>
 			<value level="7">31</value>
 			<value level="8">35</value>
 			<value level="9">38</value>
-			<value level="10">42</value>
+			<value level="10">41</value>
 			<value level="11">43</value>
 			<value level="12">44</value>
 			<value level="13">46</value>
 			<value level="14">48</value>
-			<value level="15">50</value>
+			<value level="15">49</value>
 			<value level="16">51</value>
 			<value level="17">52</value>
-			<value level="18">54</value>
+			<value level="18">53</value>
 			<value level="19">55</value>
 			<value level="20">60</value>
-			<value level="21">63</value>
+			<value level="21">64</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">1</value>
 			<value level="2">2</value>
-			<value level="3">2</value>
+			<value level="3">3</value>
 			<value level="4">3</value>
 			<value level="5">3</value>
 			<value level="6">7</value>
 			<value level="7">8</value>
 			<value level="8">9</value>
 			<value level="9">10</value>
-			<value level="10">10</value>
+			<value level="10">11</value>
 			<value level="11">11</value>
 			<value level="12">11</value>
 			<value level="13">12</value>
 			<value level="14">12</value>
-			<value level="15">12</value>
+			<value level="15">13</value>
 			<value level="16">13</value>
 			<value level="17">13</value>
-			<value level="18">13</value>
+			<value level="18">14</value>
 			<value level="19">14</value>
 			<value level="20">15</value>
-			<value level="21">16</value>
+			<value level="21">15</value>
 		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -932,36 +932,36 @@
 			<value level="4">51</value>
 			<value level="5">52</value>
 			<value level="6">54</value>
-			<value level="7">55</value>
-			<value level="8">57</value>
-			<value level="9">58</value>
-			<value level="10">61</value>
+			<value level="7">57</value>
+			<value level="8">59</value>
+			<value level="9">61</value>
+			<value level="10">64</value>
 			<value level="11">64</value>
-			<value level="12">63</value>
-			<value level="13">65</value>
-			<value level="14">69</value>
-			<value level="15">71</value>
-			<value level="16">71</value>
-			<value level="17">74</value>
-			<value level="18">75</value>
-			<value level="19">77</value>
+			<value level="12">66</value>
+			<value level="13">69</value>
+			<value level="14">71</value>
+			<value level="15">72</value>
+			<value level="16">74</value>
+			<value level="17">76</value>
+			<value level="18">77</value>
+			<value level="19">78</value>
 			<value level="20">78</value>
-			<value level="21">78</value>
-			<value level="22">79</value>
-			<value level="23">81</value>
-			<value level="24">83</value>
-			<value level="25">83</value>
-			<value level="26">86</value>
-			<value level="27">86</value>
-			<value level="28">89</value>
-			<value level="29">90</value>
-			<value level="30">91</value>
-			<value level="31">91</value>
-			<value level="32">93</value>
+			<value level="21">80</value>
+			<value level="22">81</value>
+			<value level="23">83</value>
+			<value level="24">84</value>
+			<value level="25">86</value>
+			<value level="26">87</value>
+			<value level="27">89</value>
+			<value level="28">90</value>
+			<value level="29">91</value>
+			<value level="30">92</value>
+			<value level="31">93</value>
+			<value level="32">95</value>
 			<value level="33">96</value>
-			<value level="34">108</value>
-			<value level="35">110</value>
-			<value level="36">111</value>
+			<value level="34">106</value>
+			<value level="35">108</value>
+			<value level="36">110</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">12</value>
@@ -997,9 +997,9 @@
 			<value level="31">24</value>
 			<value level="32">24</value>
 			<value level="33">24</value>
-			<value level="34">24</value>
-			<value level="35">24</value>
-			<value level="36">25</value>
+			<value level="34">26</value>
+			<value level="35">26</value>
+			<value level="36">26</value>
 		</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
@@ -1201,9 +1201,9 @@
 			<value level="31">140</value>
 			<value level="32">142</value>
 			<value level="33">143</value>
-			<value level="34">161</value>
-			<value level="35">163</value>
-			<value level="36">164</value>
+			<value level="34">157</value>
+			<value level="35">159</value>
+			<value level="36">161</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">18</value>
@@ -1239,9 +1239,9 @@
 			<value level="31">35</value>
 			<value level="32">36</value>
 			<value level="33">36</value>
-			<value level="34">36</value>
-			<value level="35">36</value>
-			<value level="36">37</value>
+			<value level="34">40</value>
+			<value level="35">40</value>
+			<value level="36">40</value>
 		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
@@ -1444,9 +1444,9 @@
 			<value level="31">186</value>
 			<value level="32">189</value>
 			<value level="33">191</value>
-			<value level="34">215</value>
-			<value level="35">216</value>
-			<value level="36">218</value>
+			<value level="34">210</value>
+			<value level="35">212</value>
+			<value level="36">214</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">23</value>
@@ -1482,9 +1482,9 @@
 			<value level="31">47</value>
 			<value level="32">48</value>
 			<value level="33">48</value>
-			<value level="34">48</value>
-			<value level="35">49</value>
-			<value level="36">49</value>
+			<value level="34">53</value>
+			<value level="35">53</value>
+			<value level="36">53</value>
 		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
@@ -1713,7 +1713,7 @@
 			<value level="13">52</value>
 			<value level="14">53</value>
 			<value level="15">55</value>
-			<value level="16">61</value>
+			<value level="16">60</value>
 			<value level="17">62</value>
 		</mpConsume>
 		<mpInitialConsume>
@@ -1732,7 +1732,7 @@
 			<value level="13">13</value>
 			<value level="14">14</value>
 			<value level="15">14</value>
-			<value level="16">14</value>
+			<value level="16">15</value>
 			<value level="17">15</value>
 		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
@@ -3857,7 +3857,7 @@
 			<value level="28">55</value>
 			<value level="29">60</value>
 			<value level="30">62</value>
-			<value level="31">63</value>
+			<value level="31">64</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">7</value>
@@ -3890,7 +3890,7 @@
 			<value level="28">14</value>
 			<value level="29">15</value>
 			<value level="30">15</value>
-			<value level="31">16</value>
+			<value level="31">15</value>
 		</mpInitialConsume>
 		<reuseDelay>1200</reuseDelay>
 		<effects>
@@ -4201,44 +4201,44 @@
 		<mpConsume>
 			<value level="1">29</value>
 			<value level="2">31</value>
-			<value level="3">31</value>
+			<value level="3">32</value>
 			<value level="4">34</value>
-			<value level="5">35</value>
+			<value level="5">36</value>
 			<value level="6">37</value>
-			<value level="7">38</value>
+			<value level="7">39</value>
 			<value level="8">41</value>
 			<value level="9">42</value>
-			<value level="10">43</value>
+			<value level="10">44</value>
 			<value level="11">45</value>
-			<value level="12">46</value>
-			<value level="13">47</value>
+			<value level="12">47</value>
+			<value level="13">48</value>
 			<value level="14">50</value>
-			<value level="15">50</value>
+			<value level="15">51</value>
 			<value level="16">53</value>
-			<value level="17">53</value>
-			<value level="18">64</value>
-			<value level="19">66</value>
+			<value level="17">54</value>
+			<value level="18">63</value>
+			<value level="19">65</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">8</value>
 			<value level="2">8</value>
-			<value level="3">9</value>
+			<value level="3">8</value>
 			<value level="4">9</value>
-			<value level="5">10</value>
+			<value level="5">9</value>
 			<value level="6">10</value>
-			<value level="7">11</value>
+			<value level="7">10</value>
 			<value level="8">11</value>
 			<value level="9">11</value>
-			<value level="10">12</value>
+			<value level="10">11</value>
 			<value level="11">12</value>
-			<value level="12">13</value>
-			<value level="13">13</value>
+			<value level="12">12</value>
+			<value level="13">12</value>
 			<value level="14">13</value>
-			<value level="15">14</value>
+			<value level="15">13</value>
 			<value level="16">14</value>
-			<value level="17">15</value>
-			<value level="18">15</value>
-			<value level="19">15</value>
+			<value level="17">14</value>
+			<value level="18">16</value>
+			<value level="19">16</value>
 		</mpInitialConsume>
 		<reuseDelay>1200</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
@@ -4490,7 +4490,7 @@
 			<value level="28">55</value>
 			<value level="29">60</value>
 			<value level="30">62</value>
-			<value level="31">63</value>
+			<value level="31">64</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">7</value>
@@ -4523,7 +4523,7 @@
 			<value level="28">14</value>
 			<value level="29">15</value>
 			<value level="30">15</value>
-			<value level="31">16</value>
+			<value level="31">15</value>
 		</mpInitialConsume>
 		<reuseDelay>1200</reuseDelay>
 		<effects>
@@ -4854,28 +4854,28 @@
 			<value level="10">81</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">44</value>
-			<value level="2">46</value>
-			<value level="3">49</value>
-			<value level="4">51</value>
+			<value level="1">46</value>
+			<value level="2">48</value>
+			<value level="3">50</value>
+			<value level="4">52</value>
 			<value level="5">54</value>
-			<value level="6">54</value>
-			<value level="7">55</value>
-			<value level="8">56</value>
-			<value level="9">56</value>
-			<value level="10">57</value>
+			<value level="6">56</value>
+			<value level="7">58</value>
+			<value level="8">63</value>
+			<value level="9">69</value>
+			<value level="10">73</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">11</value>
-			<value level="2">12</value>
-			<value level="3">12</value>
-			<value level="4">13</value>
-			<value level="5">14</value>
+			<value level="1">9</value>
+			<value level="2">10</value>
+			<value level="3">11</value>
+			<value level="4">12</value>
+			<value level="5">13</value>
 			<value level="6">14</value>
-			<value level="7">14</value>
-			<value level="8">14</value>
-			<value level="9">14</value>
-			<value level="10">14</value>
+			<value level="7">15</value>
+			<value level="8">16</value>
+			<value level="9">17</value>
+			<value level="10">18</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -4959,39 +4959,39 @@
 			<value level="16">78</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">74</value>
+			<value level="1">73</value>
 			<value level="2">80</value>
-			<value level="3">90</value>
-			<value level="4">98</value>
-			<value level="5">107</value>
-			<value level="6">111</value>
-			<value level="7">116</value>
-			<value level="8">120</value>
-			<value level="9">124</value>
-			<value level="10">128</value>
-			<value level="11">132</value>
-			<value level="12">136</value>
-			<value level="13">139</value>
-			<value level="14">142</value>
-			<value level="15">156</value>
-			<value level="16">158</value>
+			<value level="3">89</value>
+			<value level="4">97</value>
+			<value level="5">106</value>
+			<value level="6">110</value>
+			<value level="7">115</value>
+			<value level="8">119</value>
+			<value level="9">123</value>
+			<value level="10">127</value>
+			<value level="11">131</value>
+			<value level="12">135</value>
+			<value level="13">138</value>
+			<value level="14">141</value>
+			<value level="15">155</value>
+			<value level="16">157</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">18</value>
+			<value level="1">19</value>
 			<value level="2">20</value>
-			<value level="3">22</value>
-			<value level="4">24</value>
-			<value level="5">26</value>
-			<value level="6">27</value>
-			<value level="7">28</value>
-			<value level="8">29</value>
-			<value level="9">30</value>
-			<value level="10">31</value>
-			<value level="11">32</value>
-			<value level="12">33</value>
-			<value level="13">34</value>
-			<value level="14">35</value>
-			<value level="15">39</value>
+			<value level="3">23</value>
+			<value level="4">25</value>
+			<value level="5">27</value>
+			<value level="6">28</value>
+			<value level="7">29</value>
+			<value level="8">30</value>
+			<value level="9">31</value>
+			<value level="10">32</value>
+			<value level="11">33</value>
+			<value level="12">34</value>
+			<value level="13">35</value>
+			<value level="14">36</value>
+			<value level="15">40</value>
 			<value level="16">40</value>
 		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
@@ -5179,8 +5179,8 @@
 			<value level="12">78</value>
 			<value level="13">80</value>
 			<value level="14">82</value>
-			<value level="15">92</value>
-			<value level="16">96</value>
+			<value level="15">90</value>
+			<value level="16">94</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">11</value>
@@ -5197,8 +5197,8 @@
 			<value level="12">20</value>
 			<value level="13">20</value>
 			<value level="14">21</value>
-			<value level="15">21</value>
-			<value level="16">21</value>
+			<value level="15">23</value>
+			<value level="16">23</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>BOSS</trait>
@@ -5290,7 +5290,7 @@
 			<value level="11">20</value>
 			<value level="12">21</value>
 			<value level="13">23</value>
-			<value level="14">24</value>
+			<value level="14">23</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -5766,8 +5766,8 @@
 			<value level="11">182</value>
 			<value level="12">186</value>
 			<value level="13">191</value>
-			<value level="14">214</value>
-			<value level="15">217</value>
+			<value level="14">210</value>
+			<value level="15">214</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">27</value>
@@ -5783,8 +5783,8 @@
 			<value level="11">46</value>
 			<value level="12">47</value>
 			<value level="13">48</value>
-			<value level="14">49</value>
-			<value level="15">50</value>
+			<value level="14">53</value>
+			<value level="15">53</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -6234,30 +6234,30 @@
 			<value level="1">31</value>
 			<value level="2">35</value>
 			<value level="3">38</value>
-			<value level="4">42</value>
+			<value level="4">41</value>
 			<value level="5">43</value>
 			<value level="6">44</value>
 			<value level="7">46</value>
 			<value level="8">48</value>
-			<value level="9">50</value>
+			<value level="9">49</value>
 			<value level="10">51</value>
 			<value level="11">52</value>
-			<value level="15">59</value>
-			<value level="16">61</value>
+			<value level="12">53</value>
+			<value level="13">55</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">8</value>
 			<value level="2">9</value>
 			<value level="3">10</value>
-			<value level="4">10</value>
+			<value level="4">11</value>
 			<value level="5">11</value>
 			<value level="6">11</value>
 			<value level="7">12</value>
 			<value level="8">12</value>
-			<value level="9">12</value>
+			<value level="9">13</value>
 			<value level="10">13</value>
 			<value level="11">13</value>
-			<value level="12">13</value>
+			<value level="12">14</value>
 			<value level="13">14</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -6703,7 +6703,7 @@
 			<value level="8">53</value>
 			<value level="9">55</value>
 			<value level="10">61</value>
-			<value level="11">62</value>
+			<value level="11">63</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">11</value>
@@ -6716,7 +6716,7 @@
 			<value level="8">14</value>
 			<value level="9">14</value>
 			<value level="10">15</value>
-			<value level="11">16</value>
+			<value level="11">15</value>
 		</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<effects>
@@ -6746,11 +6746,11 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">171</value>
-			<value level="2">189</value>
+			<value level="2">188</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">43</value>
-			<value level="2">46</value>
+			<value level="2">47</value>
 		</mpInitialConsume>
 		<reuseDelay>900000</reuseDelay>
 		<conditions>
@@ -6836,8 +6836,8 @@
 			<value level="11">155</value>
 			<value level="12">159</value>
 			<value level="13">163</value>
-			<value level="14">183</value>
-			<value level="15">184</value>
+			<value level="14">179</value>
+			<value level="15">181</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">24</value>
@@ -6853,8 +6853,8 @@
 			<value level="11">39</value>
 			<value level="12">40</value>
 			<value level="13">41</value>
-			<value level="14">41</value>
-			<value level="15">42</value>
+			<value level="14">45</value>
+			<value level="15">45</value>
 		</mpInitialConsume>
 		<reuseDelay>150000</reuseDelay>
 		<trait>DERANGEMENT</trait>
@@ -6906,8 +6906,8 @@
 			<value level="11">155</value>
 			<value level="12">159</value>
 			<value level="13">163</value>
-			<value level="14">182</value>
-			<value level="15">183</value>
+			<value level="14">179</value>
+			<value level="15">181</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">24</value>
@@ -6923,8 +6923,8 @@
 			<value level="11">39</value>
 			<value level="12">40</value>
 			<value level="13">41</value>
-			<value level="14">42</value>
-			<value level="15">43</value>
+			<value level="14">45</value>
+			<value level="15">45</value>
 		</mpInitialConsume>
 		<reuseDelay>900000</reuseDelay>
 		<trait>DERANGEMENT</trait>
@@ -7132,7 +7132,6 @@
 			<value level="14">10</value>
 		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId>
-		<itemConsumeSteps>14</itemConsumeSteps>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">40</value>
@@ -7480,7 +7479,7 @@
 			<value level="6">44</value>
 			<value level="7">48</value>
 			<value level="8">51</value>
-			<value level="9">54</value>
+			<value level="9">53</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">7</value>
@@ -7491,7 +7490,7 @@
 			<value level="6">11</value>
 			<value level="7">12</value>
 			<value level="8">13</value>
-			<value level="9">13</value>
+			<value level="9">14</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
@@ -7571,8 +7570,8 @@
 			<value level="3">9</value>
 			<value level="4">10</value>
 			<value level="5">11</value>
-			<value level="6">11</value>
-			<value level="7">12</value>
+			<value level="6">12</value>
+			<value level="7">13</value>
 			<value level="8">13</value>
 			<value level="9">14</value>
 		</mpInitialConsume>
@@ -7646,7 +7645,7 @@
 			<value level="6">44</value>
 			<value level="7">48</value>
 			<value level="8">51</value>
-			<value level="9">54</value>
+			<value level="9">53</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">7</value>
@@ -7657,7 +7656,7 @@
 			<value level="6">11</value>
 			<value level="7">12</value>
 			<value level="8">13</value>
-			<value level="9">13</value>
+			<value level="9">14</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
@@ -8026,7 +8025,7 @@
 		<affectScope>SINGLE</affectScope>
 		<attributeType>WATER</attributeType>
 		<attributeValue>20</attributeValue>
-		<basicProperty>MAGIC</basicProperty>
+		<basicProperty>NONE</basicProperty>
 		<castRange>900</castRange>
 		<effectPoint>-4200</effectPoint>
 		<effectRange>1400</effectRange>
@@ -8234,8 +8233,8 @@
 			<value level="7">78</value>
 			<value level="8">80</value>
 			<value level="9">82</value>
-			<value level="10">92</value>
-			<value level="11">96</value>
+			<value level="10">90</value>
+			<value level="11">94</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">16</value>
@@ -8247,8 +8246,8 @@
 			<value level="7">20</value>
 			<value level="8">20</value>
 			<value level="9">21</value>
-			<value level="10">21</value>
-			<value level="11">21</value>
+			<value level="10">23</value>
+			<value level="11">23</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
@@ -8331,8 +8330,8 @@
 			<value level="7">52</value>
 			<value level="8">53</value>
 			<value level="9">55</value>
-			<value level="8">61</value>
-			<value level="9">62</value>
+			<value level="10">60</value>
+			<value level="11">62</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">11</value>
@@ -8344,7 +8343,7 @@
 			<value level="7">13</value>
 			<value level="8">14</value>
 			<value level="9">14</value>
-			<value level="10">14</value>
+			<value level="10">15</value>
 			<value level="11">15</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>

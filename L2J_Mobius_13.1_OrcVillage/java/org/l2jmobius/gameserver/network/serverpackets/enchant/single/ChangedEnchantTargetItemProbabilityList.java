@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client about changes to the target item probabilities for enchanting.<br>
+ * It is used to update the visual or functional list of items that can be affected by an enchantment.
  * @author Index
  */
 public class ChangedEnchantTargetItemProbabilityList extends ServerPacket
@@ -42,6 +44,12 @@ public class ChangedEnchantTargetItemProbabilityList extends ServerPacket
 	private final Player _player;
 	private final boolean _isMulti;
 	
+	/**
+	 * Creates a new packet to update the enchantment target item probabilities.<br>
+	 * This constructor initializes the data for both single and multi-item enchantments.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param isMulti A {@code Boolean} indicating if the request involves multiple items.
+	 */
 	public ChangedEnchantTargetItemProbabilityList(Player player, Boolean isMulti)
 	{
 		_player = player;
@@ -116,6 +124,14 @@ public class ChangedEnchantTargetItemProbabilityList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Calculates the base success rate for an enchantment.<br>
+	 * This method retrieves data from {@code EnchantItemData}.<br>
+	 * It returns a value scaled by {@code 100}.
+	 * @param request The {@code EnchantItemRequest} containing item details.
+	 * @param iteration The current index used for multi-enchanting items.
+	 * @return The calculated base rate as an {@code int}.
+	 */
 	private int getBaseRate(EnchantItemRequest request, int iteration)
 	{
 		final EnchantScroll enchantScroll = EnchantItemData.getInstance().getEnchantScroll(request.getEnchantingScroll());
@@ -127,6 +143,13 @@ public class ChangedEnchantTargetItemProbabilityList extends ServerPacket
 		return (int) Math.min(100, enchantScroll.getChance(_player, _isMulti ? _player.getInventory().getItemByObjectId(request.getMultiEnchantingItemsBySlot(iteration)) : request.getEnchantingItem()) + enchantScroll.getBonusRate()) * 100;
 	}
 	
+	/**
+	 * Calculates the bonus rate provided by a support item.<br>
+	 * This value is only applied if the request is not for multiple items.<br>
+	 * The result is converted from a percentage to an integer.
+	 * @param request The {@code EnchantItemRequest} containing the support item information.
+	 * @return The calculated support rate as an {@code int}.
+	 */
 	private int getSupportRate(EnchantItemRequest request)
 	{
 		double supportRate = 0;
@@ -139,6 +162,15 @@ public class ChangedEnchantTargetItemProbabilityList extends ServerPacket
 		return (int) supportRate;
 	}
 	
+	/**
+	 * Calculates the passive enchantment rate for a specific item.<br>
+	 * This method checks the player's {@code ENCHANT_RATE} stat.<br>
+	 * It returns 0 if the crystal type is {@code NONE} or {@code EVENT}.<br>
+	 * Otherwise, it returns the stat value multiplied by 100.
+	 * @param request The {@code EnchantItemRequest} containing item details.
+	 * @param iteration The index used for multi-enchanting items.
+	 * @return The calculated passive rate as an {@code int}.
+	 */
 	private int getPassiveRate(EnchantItemRequest request, int iteration)
 	{
 		double passiveRate = 0;

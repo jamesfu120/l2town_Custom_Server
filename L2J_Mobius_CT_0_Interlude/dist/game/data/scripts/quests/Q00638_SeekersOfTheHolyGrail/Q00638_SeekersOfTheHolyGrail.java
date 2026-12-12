@@ -20,6 +20,8 @@
  */
 package quests.Q00638_SeekersOfTheHolyGrail;
 
+import java.util.List;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Seekers Of The Holy Grail (638)
+ */
 public class Q00638_SeekersOfTheHolyGrail extends Quest
 {
 	// NPC
@@ -34,6 +39,9 @@ public class Q00638_SeekersOfTheHolyGrail extends Quest
 	
 	// Item
 	private static final int PAGAN_TOTEM = 8068;
+	
+	// Misc
+	private static final int DROP_CHANCE = 52;
 	
 	public Q00638_SeekersOfTheHolyGrail()
 	{
@@ -57,11 +65,11 @@ public class Q00638_SeekersOfTheHolyGrail extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31328-02.htm"))
+		if (event.equals("31328-02.htm") && st.isCreated() && (player.getLevel() >= 73))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31328-06.htm"))
+		else if (event.equals("31328-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -101,7 +109,7 @@ public class Q00638_SeekersOfTheHolyGrail extends Quest
 					}
 					else
 					{
-						giveAdena(player, 3576000, true);
+						giveAdena(player, 3600000, true);
 					}
 				}
 				else
@@ -118,10 +126,14 @@ public class Q00638_SeekersOfTheHolyGrail extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs != null)
+		// Every party member on the quest near the monster rolls for a Pagan Totem.
+		for (Player member : killer.isInParty() ? killer.getParty().getMembers() : List.of(killer))
 		{
-			giveItemRandomly(qs.getPlayer(), npc, PAGAN_TOTEM, 1, 0, 1, true);
+			final QuestState qs = member.getQuestState(getName());
+			if ((qs != null) && qs.isStarted() && member.isInsideRadius3D(npc, 1500) && (getRandom(100) < DROP_CHANCE))
+			{
+				giveItemRandomly(member, npc, PAGAN_TOTEM, 1, 0, 1, true);
+			}
 		}
 	}
 }

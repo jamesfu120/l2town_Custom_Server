@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package conquerablehalls.FortressOfTheDead;
 
@@ -30,8 +34,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Fortress of the Dead clan hall siege script.
- * @author BiggBoss
+ * This class handles the siege logic for the {@code FortressOfTheDead} clan hall.<br>
+ * It manages the mechanics and progression of the fortress conquest.
+ * @author BiggBoss, Mobius
  */
 public class FortressOfTheDead extends ClanHallSiegeEngine
 {
@@ -41,6 +46,11 @@ public class FortressOfTheDead extends ClanHallSiegeEngine
 	
 	private static Map<Integer, Integer> _damageToLidia = new HashMap<>();
 	
+	/**
+	 * Initializes the {@code FortressOfTheDead} siege engine.<br>
+	 * This constructor registers specific NPC IDs for spawning, attacking, and killing.<br>
+	 * It sets up the initial state for the fortress siege mechanics.
+	 */
 	public FortressOfTheDead()
 	{
 		super(FORTRESS_OF_DEAD);
@@ -55,23 +65,50 @@ public class FortressOfTheDead extends ClanHallSiegeEngine
 		addAttackId(LIDIA);
 	}
 	
+	/**
+	 * This method is called when a new siege begins.<br>
+	 * It clears the {@code _damageToLidia} map so only damage from this war counts.
+	 */
+	@Override
+	public void onSiegeStarts()
+	{
+		_damageToLidia.clear();
+		super.onSiegeStarts();
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It triggers specific dialogue for unique NPCs based on their IDs.<br>
+	 * These messages are broadcast to all nearby players.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (npc.getId() == LIDIA)
+		final int npcId = npc.getId();
+		if (npcId == LIDIA)
 		{
 			npc.broadcastSay(ChatType.NPC_SHOUT, "Hmm, those who are not of the bloodline are coming this way to take over the castle?! Humph! The bitter grudges of the dead. You must not make light of their power!");
 		}
-		else if (npc.getId() == ALFRED)
+		else if (npcId == ALFRED)
 		{
 			npc.broadcastSay(ChatType.NPC_SHOUT, "Heh Heh... I see that the feast has begun! Be wary! The curse of the Hellmann family has poisoned this land!");
 		}
-		else if (npc.getId() == GISELLE)
+		else if (npcId == GISELLE)
 		{
 			npc.broadcastSay(ChatType.NPC_SHOUT, "Arise, my faithful servants! You, my people who have inherited the blood. It is the calling of my daughter. The feast of blood will now begin!");
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * This method updates the total damage dealt by a clan during a siege.<br>
+	 * It checks if the {@code Player} belongs to a valid attacking clan.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt in this instance.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -100,6 +137,13 @@ public class FortressOfTheDead extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed during a siege.<br>
+	 * It handles specific dialogue and logic based on which {@code Npc} died.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -126,6 +170,21 @@ public class FortressOfTheDead extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Registration closes two hours before the battle.
+	 * @return how long before the battle registration closes, in milliseconds
+	 */
+	@Override
+	protected long getRegistrationLeadTime()
+	{
+		return 7200000;
+	}
+	
+	/**
+	 * Identifies the winning clan for the siege.<br>
+	 * This method finds the clan that dealt the highest amount of damage to {@code LIDIA}.
+	 * @return the {@code Clan} object representing the winner.
+	 */
 	@Override
 	public Clan getWinner()
 	{
@@ -144,6 +203,12 @@ public class FortressOfTheDead extends ClanHallSiegeEngine
 		return ClanTable.getInstance().getClan(damagest);
 	}
 	
+	/**
+	 * Starts the siege event for the Fortress of the Dead.<br>
+	 * This method checks if the current game time is between 0 and 6.<br>
+	 * If it is not night, it schedules the siege to start later.<br>
+	 * Otherwise, it calls {@code super.startSiege()} to begin the event.
+	 */
 	@Override
 	public void startSiege()
 	{
@@ -161,6 +226,11 @@ public class FortressOfTheDead extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It initializes a new instance of {@code FortressOfTheDead}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FortressOfTheDead();

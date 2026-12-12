@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.attendance.ExVipAttendanceItemList;
 
 /**
+ * This packet is sent by the client to request a list of VIP attendance items.<br>
+ * It allows the server to identify which rewards should be displayed to the player.
  * @author Mobius
  */
 public class RequestVipAttendanceItemList extends ClientPacket

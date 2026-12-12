@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoom;
 import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoomType;
 
 /**
+ * Handles a request from the client to dismiss an existing {@code MatchingRoom}.<br>
+ * This packet is used when a player needs to cancel their current matchmaking session.
  * @author Sdw
  */
 public class RequestExDismissMpccRoom extends ClientPacket

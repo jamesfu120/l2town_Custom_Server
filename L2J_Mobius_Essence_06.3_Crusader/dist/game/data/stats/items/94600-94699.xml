@@ -11,6 +11,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92311" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Majestic Circlet (Light) - Sealed -->
 		</capsuled_items>
@@ -26,6 +27,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92287" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Majestic Gauntlets (Light) - Sealed -->
 		</capsuled_items>
@@ -41,6 +43,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92299" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Majestic Boots (Light) - Sealed -->
 		</capsuled_items>
@@ -56,6 +59,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92271" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Robe of Nightmare - Sealed -->
 		</capsuled_items>
@@ -71,6 +75,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92309" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Helm of Nightmare (Robe) - Sealed -->
 		</capsuled_items>
@@ -86,6 +91,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92285" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Gauntlets of Nightmare (Robe) - Sealed -->
 		</capsuled_items>
@@ -101,6 +107,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92297" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Boots of Nightmare (Robe) - Sealed -->
 		</capsuled_items>
@@ -116,6 +123,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92272" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Majestic Robe - Sealed -->
 		</capsuled_items>
@@ -131,6 +139,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92312" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Majestic Circlet (Robe) - Sealed -->
 		</capsuled_items>
@@ -146,6 +155,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92288" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Majestic Gauntlets (Robe) - Sealed -->
 		</capsuled_items>
@@ -161,6 +171,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92300" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Majestic Boots (Robe) - Sealed -->
 		</capsuled_items>
@@ -176,6 +187,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92408" min="1" max="1" chance="2" /> <!-- Baium's Thunder Breaker -->
 			<item id="92404" min="1" max="1" chance="2" /> <!-- Zaken's Blood Sword -->
@@ -193,6 +205,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94613" name="Forgotten Primeval Garden's Treasure Chest (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -207,6 +220,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" chance="61.779" /> <!-- Talisman of Aden - Sealed -->
 			<item id="92443" min="1" max="1" chance="20" /> <!-- +1 Talisman of Aden Pack - Sealed -->
@@ -270,6 +284,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="2" />
 		<set name="extractableCountMax" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92016" min="2" max="2" chance="85" /> <!-- Package: Sayha's Blessing (Time-limited) - Sealed -->
 			<item id="6660" min="1" max="1" chance="0.34" /> <!-- Queen Ant's Ring -->
@@ -329,6 +344,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94166" min="1" max="1" chance="100" maxEnchant="7" minEnchant="7" /> <!-- Circlet of Hero - Sealed -->
 		</capsuled_items>
@@ -344,6 +360,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94166" min="1" max="1" chance="100" maxEnchant="5" minEnchant="5" /> <!-- Circlet of Hero - Sealed -->
 		</capsuled_items>
@@ -359,6 +376,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94166" min="1" max="1" chance="100" maxEnchant="3" minEnchant="3" /> <!-- Circlet of Hero - Sealed -->
 		</capsuled_items>
@@ -403,6 +421,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91864" min="10" max="10" chance="100" /> <!-- Dragon Belt Pack - Sealed -->
 			<item id="94623" min="1" max="1" chance="100" /> <!-- Belt Craft Coupon (Time-limited) - Sealed -->
@@ -416,6 +435,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94624" name="+1 Blessed Dragon Belt Pack" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -428,6 +448,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -443,6 +464,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -458,6 +480,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -473,6 +496,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -488,6 +512,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -503,6 +528,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="6" maxEnchant="6" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -518,6 +544,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -533,6 +560,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -548,6 +576,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="9" maxEnchant="9" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -563,6 +592,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94621" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Blessed Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -580,6 +610,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94469" min="1" max="1" chance="7.142857" /> <!-- Pet Book: Blocked Target Change -->
 			<item id="94471" min="1" max="1" chance="7.142857" /> <!-- Pet Book: Strong Bite -->

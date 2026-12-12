@@ -22,6 +22,10 @@ package org.l2jmobius.gameserver.mechanics.skill.holders;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * This class handles the logic for learning enchantment skills.<br>
+ * It manages how a {@code Player} acquires specific skill types related to enchanting.
+ */
 public class EnchantSkillLearn
 {
 	// These two build the primary key.
@@ -40,6 +44,22 @@ public class EnchantSkillLearn
 	private final byte _rate79;
 	private final byte _rate80;
 	
+	/**
+	 * Creates a new {@code EnchantSkillLearn} object.<br>
+	 * This constructor initializes all skill properties and rates.
+	 * @param id The unique identifier for the skill.
+	 * @param level The current level of the skill.
+	 * @param minSkillLevel The minimum required skill level to learn this.
+	 * @param baseLevel The starting level of the skill.
+	 * @param name The display name of the skill.
+	 * @param spCost The skill point cost to learn the skill.
+	 * @param exp The experience points required for the skill.
+	 * @param rate76 The success rate for version 76.
+	 * @param rate77 The success rate for version 77.
+	 * @param rate78 The success rate for version 78.
+	 * @param rate79 The success rate for version 79.
+	 * @param rate80 The success rate for version 80.
+	 */
 	public EnchantSkillLearn(int id, int level, int minSkillLevel, int baseLevel, String name, int spCost, int exp, byte rate76, byte rate77, byte rate78, byte rate79, byte rate80)
 	{
 		_id = id;
@@ -56,41 +76,82 @@ public class EnchantSkillLearn
 		_rate80 = rate80;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code EnchantSkillLearn}.<br>
+	 * This value is part of the primary key.
+	 * @return The {@code int} id of the skill.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the current level of the skill.<br>
+	 * This value is part of the primary key for {@code EnchantSkillLearn}.
+	 * @return The integer level of the skill.
+	 */
 	public int getLevel()
 	{
 		return _level;
 	}
 	
+	/**
+	 * Retrieves the base level of the skill.<br>
+	 * This value represents the starting level for this {@code EnchantSkillLearn}.
+	 * @return The base level as an {@code int}.
+	 */
 	public int getBaseLevel()
 	{
 		return _baseLevel;
 	}
 	
+	/**
+	 * Retrieves the minimum skill level required for this enchantment.<br>
+	 * This value is used to check if a {@code Player} meets the requirements.
+	 * @return The minimum skill level as an {@code int}.
+	 */
 	public int getMinSkillLevel()
 	{
 		return _minSkillLevel;
 	}
 	
+	/**
+	 * Retrieves the name of the enchantment skill.<br>
+	 * This value is used for display purposes in the game.
+	 * @return The {@code String} name of the skill.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the skill point cost for this enchantment.<br>
+	 * This value represents how many {@code sp} are required to learn the skill.
+	 * @return The total skill point cost as an {@code int}.
+	 */
 	public int getSpCost()
 	{
 		return _spCost;
 	}
 	
+	/**
+	 * Retrieves the experience points required for this skill.<br>
+	 * This value is stored in the {@code _exp} field.
+	 * @return The amount of experience required as an {@code int}.
+	 */
 	public int getExp()
 	{
 		return _exp;
 	}
 	
+	/**
+	 * Retrieves the specific rate for an enchantment skill.<br>
+	 * The returned value depends on the level of the {@code Player}.
+	 * @param player The {@code Player} whose level is checked.
+	 * @return The applicable rate as a {@code byte}.
+	 */
 	public byte getRate(Player player)
 	{
 		switch (player.getLevel())

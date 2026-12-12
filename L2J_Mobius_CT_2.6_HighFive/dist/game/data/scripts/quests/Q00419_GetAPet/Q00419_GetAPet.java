@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00419_GetAPet;
 
@@ -30,7 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Get A Pet (419)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00419_GetAPet extends Quest
 {
@@ -82,76 +86,76 @@ public class Q00419_GetAPet extends Quest
 	private static final Map<Integer, String> LINKS = new HashMap<>();
 	static
 	{
-		LINKS.put(1110001, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Can be used for item transportation.</a><br>");
-		LINKS.put(1110002, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Can help during hunting by assisting in attacks.</a><br>");
+		LINKS.put(1110001, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Can be used for item transportation.</a><br>");
+		LINKS.put(1110002, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Can help during hunting by assisting in attacks.</a><br>");
 		LINKS.put(1110003, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">Can be sent to the village to buy items.</a><br>");
-		LINKS.put(1110004, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Can be traded or sold to a new owner for adena.</a><br>");
-		LINKS.put(1110005, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
+		LINKS.put(1110004, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Can be traded or sold to a new owner for adena.</a><br>");
+		LINKS.put(1110005, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
 		LINKS.put(1110006, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">When taking down a monster, always have a pet's company.</a><br>");
-		LINKS.put(1110007, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Tell your pet to pick up items.</a><br>");
-		LINKS.put(1110008, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Tell your pet to attack monsters first.</a><br>");
-		LINKS.put(1110009, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Let your pet do what it wants.</a><br>");
-		LINKS.put(1110010, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
-		LINKS.put(1110011, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">10 hours</a><br>");
-		LINKS.put(1110012, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">15 hours</a><br>");
+		LINKS.put(1110007, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Tell your pet to pick up items.</a><br>");
+		LINKS.put(1110008, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Tell your pet to attack monsters first.</a><br>");
+		LINKS.put(1110009, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Let your pet do what it wants.</a><br>");
+		LINKS.put(1110010, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
+		LINKS.put(1110011, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">10 hours</a><br>");
+		LINKS.put(1110012, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">15 hours</a><br>");
 		LINKS.put(1110013, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">It won't disappear.</a><br>");
-		LINKS.put(1110014, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">25 hours</a><br>");
-		LINKS.put(1110015, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
+		LINKS.put(1110014, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">25 hours</a><br>");
+		LINKS.put(1110015, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
 		LINKS.put(1110016, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">Dire Wolf</a><br>");
-		LINKS.put(1110017, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Air Wolf</a><br>");
-		LINKS.put(1110018, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Turek Wolf</a><br>");
-		LINKS.put(1110019, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Kasha Wolf</a><br>");
-		LINKS.put(1110020, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
+		LINKS.put(1110017, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Air Wolf</a><br>");
+		LINKS.put(1110018, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Turek Wolf</a><br>");
+		LINKS.put(1110019, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Kasha Wolf</a><br>");
+		LINKS.put(1110020, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
 		LINKS.put(1110021, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">It's tail is always pointing straight down.</a><br>");
-		LINKS.put(1110022, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">It's tail is always curled up.</a><br>");
-		LINKS.put(1110023, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">It's tail is always wagging back and forth.</a><br>");
-		LINKS.put(1110024, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">What are you talking about?! A wolf doesn't have a tail.</a><br>");
-		LINKS.put(1110025, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
-		LINKS.put(1110026, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Raccoon</a><br>");
-		LINKS.put(1110027, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Jackal</a><br>");
-		LINKS.put(1110028, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Fox</a><br>");
-		LINKS.put(1110029, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Shepherd Dog</a><br>");
+		LINKS.put(1110022, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">It's tail is always curled up.</a><br>");
+		LINKS.put(1110023, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">It's tail is always wagging back and forth.</a><br>");
+		LINKS.put(1110024, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">What are you talking about?! A wolf doesn't have a tail.</a><br>");
+		LINKS.put(1110025, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
+		LINKS.put(1110026, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Raccoon</a><br>");
+		LINKS.put(1110027, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Jackal</a><br>");
+		LINKS.put(1110028, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Fox</a><br>");
+		LINKS.put(1110029, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Shepherd Dog</a><br>");
 		LINKS.put(1110030, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">None of the above.</a><br>");
-		LINKS.put(1110031, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">1.4 km</a><br>");
+		LINKS.put(1110031, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">1.4 km</a><br>");
 		LINKS.put(1110032, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">2.4 km</a><br>");
-		LINKS.put(1110033, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">3.4 km</a><br>");
-		LINKS.put(1110034, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">4.4 km</a><br>");
-		LINKS.put(1110035, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
+		LINKS.put(1110033, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">3.4 km</a><br>");
+		LINKS.put(1110034, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">4.4 km</a><br>");
+		LINKS.put(1110035, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
 		LINKS.put(1110036, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">Male</a><br>");
-		LINKS.put(1110037, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Female</a><br>");
-		LINKS.put(1110038, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">A baby that was born last year</a><br>");
-		LINKS.put(1110039, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">A baby that was born two years ago</a><br>");
-		LINKS.put(1110040, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
-		LINKS.put(1110041, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Goat</a><br>");
-		LINKS.put(1110042, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Meat of a dead animal</a><br>");
-		LINKS.put(1110043, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Berries</a><br>");
-		LINKS.put(1110044, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Wild Bird</a><br>");
+		LINKS.put(1110037, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Female</a><br>");
+		LINKS.put(1110038, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">A baby that was born last year</a><br>");
+		LINKS.put(1110039, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">A baby that was born two years ago</a><br>");
+		LINKS.put(1110040, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
+		LINKS.put(1110041, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Goat</a><br>");
+		LINKS.put(1110042, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Meat of a dead animal</a><br>");
+		LINKS.put(1110043, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Berries</a><br>");
+		LINKS.put(1110044, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Wild Bird</a><br>");
 		LINKS.put(1110045, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">None of the above.</a><br>");
-		LINKS.put(1110046, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Breeding season is January-February.</a><br>");
+		LINKS.put(1110046, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Breeding season is January-February.</a><br>");
 		LINKS.put(1110047, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">Pregnancy is nine months.</a><br>");
-		LINKS.put(1110048, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Babies are born in April-June.</a><br>");
-		LINKS.put(1110049, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Has up to ten offspring at one time.</a><br>");
-		LINKS.put(1110050, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
-		LINKS.put(1110051, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">3-6 years</a><br>");
-		LINKS.put(1110052, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">6-9 years</a><br>");
-		LINKS.put(1110053, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">9-12 years</a><br>");
+		LINKS.put(1110048, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Babies are born in April-June.</a><br>");
+		LINKS.put(1110049, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Has up to ten offspring at one time.</a><br>");
+		LINKS.put(1110050, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
+		LINKS.put(1110051, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">3-6 years</a><br>");
+		LINKS.put(1110052, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">6-9 years</a><br>");
+		LINKS.put(1110053, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">9-12 years</a><br>");
 		LINKS.put(1110054, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">12-15 years</a><br>");
-		LINKS.put(1110055, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
-		LINKS.put(1110056, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Wolves gather and move in groups of 7-13 animals.</a><br>");
-		LINKS.put(1110057, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Wolves can eat a whole calf in one sitting.</a><br>");
-		LINKS.put(1110058, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">If they have water, wolves can live for 5-6 days without eating anything.</a><br>");
+		LINKS.put(1110055, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
+		LINKS.put(1110056, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Wolves gather and move in groups of 7-13 animals.</a><br>");
+		LINKS.put(1110057, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Wolves can eat a whole calf in one sitting.</a><br>");
+		LINKS.put(1110058, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">If they have water, wolves can live for 5-6 days without eating anything.</a><br>");
 		LINKS.put(1110059, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">A pregnant wolf makes its home in a wide open place to have its babies.</a><br>");
-		LINKS.put(1110060, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
+		LINKS.put(1110060, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
 		LINKS.put(1110061, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">A grown wolf is still not as heavy as a fully-grown male adult human.</a><br>");
-		LINKS.put(1110062, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">A wolf changes into a werewolf during a full-moon.</a><br>");
-		LINKS.put(1110063, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">The color of a wolf's fur is the same as the place where it lives.</a><br>");
-		LINKS.put(1110064, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">A wolf enjoys eating Dwarves.</a><br>");
-		LINKS.put(1110065, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
-		LINKS.put(1110066, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Talking Island - Wolf</a><br>");
-		LINKS.put(1110067, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Dark Forest - Ashen Wolf</a><br>");
-		LINKS.put(1110068, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">Elven Forest - Gray Wolf</a><br>");
+		LINKS.put(1110062, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">A wolf changes into a werewolf during a full-moon.</a><br>");
+		LINKS.put(1110063, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">The color of a wolf's fur is the same as the place where it lives.</a><br>");
+		LINKS.put(1110064, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">A wolf enjoys eating Dwarves.</a><br>");
+		LINKS.put(1110065, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
+		LINKS.put(1110066, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Talking Island - Wolf</a><br>");
+		LINKS.put(1110067, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Dark Forest - Ashen Wolf</a><br>");
+		LINKS.put(1110068, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">Elven Forest - Gray Wolf</a><br>");
 		LINKS.put(1110069, "<a action=\"bypass -h Script Q00419_GetAPet QUESTIONS\">Orc - Black Wolf</a><br>");
-		LINKS.put(1110070, "<a action=\"bypass -h Script Q00419_GetAPet 30731-14.html\">None of the above.</a><br>");
+		LINKS.put(1110070, "<a action=\"bypass -h Script Q00419_GetAPet pet_manager_martin_q0419_14.html\">None of the above.</a><br>");
 	}
 	
 	public Q00419_GetAPet()
@@ -183,46 +187,46 @@ public class Q00419_GetAPet extends Quest
 					if (player.getRace() == Race.HUMAN)
 					{
 						giveItems(player, ANIMAL_SLAYERS_1ST_LIST, 1);
-						htmltext = "30731-04.htm";
+						htmltext = "pet_manager_martin_q0419_04.htm";
 					}
 					else if (player.getRace() == Race.ELF)
 					{
 						giveItems(player, ANIMAL_SLAYERS_2ND_LIST, 1);
-						htmltext = "30731-05.htm";
+						htmltext = "pet_manager_martin_q0419_05.htm";
 					}
 					else if (player.getRace() == Race.DARK_ELF)
 					{
 						giveItems(player, ANIMAL_SLAYERS_3RD_LIST, 1);
-						htmltext = "30731-06.htm";
+						htmltext = "pet_manager_martin_q0419_06.htm";
 					}
 					else if (player.getRace() == Race.ORC)
 					{
 						giveItems(player, ANIMAL_SLAYERS_4TH_LIST, 1);
-						htmltext = "30731-07.htm";
+						htmltext = "pet_manager_martin_q0419_07.htm";
 					}
 					else if (player.getRace() == Race.DWARF)
 					{
 						giveItems(player, ANIMAL_SLAYERS_5TH_LIST, 1);
-						htmltext = "30731-08.htm";
+						htmltext = "pet_manager_martin_q0419_08.htm";
 					}
 					else if (player.getRace() == Race.KAMAEL)
 					{
 						giveItems(player, ANIMAL_SLAYERS_LIST, 1);
-						htmltext = "30731-08a.htm";
+						htmltext = "pet_manager_martin_q0419_08a.htm";
 					}
 				}
 				break;
 			}
-			case "30731-03.htm":
-			case "30072-02.html":
-			case "30091-02.html":
-			case "30256-02.html":
-			case "30256-03.html":
+			case "pet_manager_martin_q0419_03.htm":
+			case "metty_q0419_02.html":
+			case "elliany_q0419_02.html":
+			case "gatekeeper_belladonna_q0419_02.html":
+			case "gatekeeper_belladonna_q0419_03.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30731-12.html":
+			case "pet_manager_martin_q0419_12.html":
 			{
 				if (player.getRace() == Race.HUMAN)
 				{
@@ -291,7 +295,7 @@ public class Q00419_GetAPet extends Quest
 					takeItems(player, ANIMAL_LOVERS_LIST, -1);
 					giveItems(player, WOLF_COLLAR, 1);
 					qs.exitQuest(true, true);
-					htmltext = "30731-15.html";
+					htmltext = "pet_manager_martin_q0419_15.html";
 				}
 				else
 				{
@@ -311,7 +315,7 @@ public class Q00419_GetAPet extends Quest
 							findResponse = true;
 							qs.setMemoState((qs.getMemoState() + 1) | i7);
 							linkId = 1110000 + (5 * (randomLinkOffset - 4));
-							htmltext = "30731-" + (20 + (randomLinkOffset - 4)) + ".htm";
+							htmltext = "pet_manager_martin_q0419_" + (20 + (randomLinkOffset - 4)) + ".htm";
 						}
 					}
 					
@@ -363,11 +367,191 @@ public class Q00419_GetAPet extends Quest
 				}
 				break;
 			}
-			case "30731-14.html":
+			case "pet_manager_martin_q0419_14.html":
 			{
 				qs.setMemoState(0);
 				htmltext = event;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			if (npc.getId() == PET_MENAGER_MARTIN)
+			{
+				if (player.getLevel() < MIN_LEVEL)
+				{
+					htmltext = "pet_manager_martin_q0419_01.htm";
+				}
+				else
+				{
+					htmltext = "pet_manager_martin_q0419_02.htm";
+				}
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case PET_MENAGER_MARTIN:
+				{
+					if (hasQuestItems(player, ANIMAL_SLAYERS_LIST))
+					{
+						if (getQuestItemsCount(player, BLOODY_RED_CLAW) < 50)
+						{
+							if (!hasQuestItems(player, BLOODY_RED_CLAW))
+							{
+								htmltext = "pet_manager_martin_q0419_09.html";
+							}
+							else
+							{
+								htmltext = "pet_manager_martin_q0419_10.html";
+							}
+						}
+						else
+						{
+							htmltext = "pet_manager_martin_q0419_11.html";
+						}
+					}
+					else if (hasQuestItems(player, ANIMAL_SLAYERS_1ST_LIST))
+					{
+						if (getQuestItemsCount(player, BLOODY_FANG) < 50)
+						{
+							if (!hasQuestItems(player, BLOODY_FANG))
+							{
+								htmltext = "pet_manager_martin_q0419_09.html";
+							}
+							else
+							{
+								htmltext = "pet_manager_martin_q0419_10.html";
+							}
+						}
+						else
+						{
+							htmltext = "pet_manager_martin_q0419_11.html";
+						}
+					}
+					else if (hasQuestItems(player, ANIMAL_SLAYERS_2ND_LIST))
+					{
+						if (getQuestItemsCount(player, BLOODY_CLAW) < 50)
+						{
+							if (!hasQuestItems(player, BLOODY_CLAW))
+							{
+								htmltext = "pet_manager_martin_q0419_09.html";
+							}
+							else
+							{
+								htmltext = "pet_manager_martin_q0419_10.html";
+							}
+						}
+						else
+						{
+							htmltext = "pet_manager_martin_q0419_11.html";
+						}
+					}
+					else if (hasQuestItems(player, ANIMAL_SLAYERS_3RD_LIST))
+					{
+						if (getQuestItemsCount(player, BLOODY_NAIL) < 50)
+						{
+							if (!hasQuestItems(player, BLOODY_NAIL))
+							{
+								htmltext = "pet_manager_martin_q0419_09.html";
+							}
+							else
+							{
+								htmltext = "pet_manager_martin_q0419_10.html";
+							}
+						}
+						else
+						{
+							htmltext = "pet_manager_martin_q0419_11.html";
+						}
+					}
+					else if (hasQuestItems(player, ANIMAL_SLAYERS_4TH_LIST))
+					{
+						if (getQuestItemsCount(player, BLOODY_KASHA_FANG) < 50)
+						{
+							if (!hasQuestItems(player, BLOODY_KASHA_FANG))
+							{
+								htmltext = "pet_manager_martin_q0419_09.html";
+							}
+							else
+							{
+								htmltext = "pet_manager_martin_q0419_10.html";
+							}
+						}
+						else
+						{
+							htmltext = "pet_manager_martin_q0419_11.html";
+						}
+					}
+					else if (hasQuestItems(player, ANIMAL_SLAYERS_5TH_LIST))
+					{
+						if (getQuestItemsCount(player, BLOODY_TARANTULA_NAIL) < 50)
+						{
+							if (!hasQuestItems(player, BLOODY_TARANTULA_NAIL))
+							{
+								htmltext = "pet_manager_martin_q0419_09.html";
+							}
+							else
+							{
+								htmltext = "pet_manager_martin_q0419_10.html";
+							}
+						}
+						else
+						{
+							htmltext = "pet_manager_martin_q0419_11.html";
+						}
+					}
+					else if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
+					{
+						if ((qs.getMemoState() != 14) && (qs.getMemoState() != 1879048192))
+						{
+							htmltext = "pet_manager_martin_q0419_16.html";
+						}
+						else
+						{
+							qs.setMemoState(1879048192);
+							htmltext = "pet_manager_martin_q0419_13.html";
+						}
+					}
+					break;
+				}
+				case GUARD_METTY:
+				{
+					if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
+					{
+						qs.setMemoState(qs.getMemoState() | 4);
+						htmltext = "metty_q0419_01.html";
+					}
+					break;
+				}
+				case ACCESSORY_MERCHANT_ELICE:
+				{
+					if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
+					{
+						qs.setMemoState(qs.getMemoState() | 8);
+						htmltext = "elliany_q0419_01.html";
+					}
+					break;
+				}
+				case GATEKEEPER_BELLA:
+				{
+					if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
+					{
+						qs.setMemoState(qs.getMemoState() | 2);
+						htmltext = "gatekeeper_belladonna_q0419_01.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -624,185 +808,5 @@ public class Q00419_GetAPet extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			if (npc.getId() == PET_MENAGER_MARTIN)
-			{
-				if (player.getLevel() < MIN_LEVEL)
-				{
-					htmltext = "30731-01.htm";
-				}
-				else
-				{
-					htmltext = "30731-02.htm";
-				}
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case PET_MENAGER_MARTIN:
-				{
-					if (hasQuestItems(player, ANIMAL_SLAYERS_LIST))
-					{
-						if (getQuestItemsCount(player, BLOODY_RED_CLAW) < 50)
-						{
-							if (!hasQuestItems(player, BLOODY_RED_CLAW))
-							{
-								htmltext = "30731-09.html";
-							}
-							else
-							{
-								htmltext = "30731-10.html";
-							}
-						}
-						else
-						{
-							htmltext = "30731-11.html";
-						}
-					}
-					else if (hasQuestItems(player, ANIMAL_SLAYERS_1ST_LIST))
-					{
-						if (getQuestItemsCount(player, BLOODY_FANG) < 50)
-						{
-							if (!hasQuestItems(player, BLOODY_FANG))
-							{
-								htmltext = "30731-09.html";
-							}
-							else
-							{
-								htmltext = "30731-10.html";
-							}
-						}
-						else
-						{
-							htmltext = "30731-11.html";
-						}
-					}
-					else if (hasQuestItems(player, ANIMAL_SLAYERS_2ND_LIST))
-					{
-						if (getQuestItemsCount(player, BLOODY_CLAW) < 50)
-						{
-							if (!hasQuestItems(player, BLOODY_CLAW))
-							{
-								htmltext = "30731-09.html";
-							}
-							else
-							{
-								htmltext = "30731-10.html";
-							}
-						}
-						else
-						{
-							htmltext = "30731-11.html";
-						}
-					}
-					else if (hasQuestItems(player, ANIMAL_SLAYERS_3RD_LIST))
-					{
-						if (getQuestItemsCount(player, BLOODY_NAIL) < 50)
-						{
-							if (!hasQuestItems(player, BLOODY_NAIL))
-							{
-								htmltext = "30731-09.html";
-							}
-							else
-							{
-								htmltext = "30731-10.html";
-							}
-						}
-						else
-						{
-							htmltext = "30731-11.html";
-						}
-					}
-					else if (hasQuestItems(player, ANIMAL_SLAYERS_4TH_LIST))
-					{
-						if (getQuestItemsCount(player, BLOODY_KASHA_FANG) < 50)
-						{
-							if (!hasQuestItems(player, BLOODY_KASHA_FANG))
-							{
-								htmltext = "30731-09.html";
-							}
-							else
-							{
-								htmltext = "30731-10.html";
-							}
-						}
-						else
-						{
-							htmltext = "30731-11.html";
-						}
-					}
-					else if (hasQuestItems(player, ANIMAL_SLAYERS_5TH_LIST))
-					{
-						if (getQuestItemsCount(player, BLOODY_TARANTULA_NAIL) < 50)
-						{
-							if (!hasQuestItems(player, BLOODY_TARANTULA_NAIL))
-							{
-								htmltext = "30731-09.html";
-							}
-							else
-							{
-								htmltext = "30731-10.html";
-							}
-						}
-						else
-						{
-							htmltext = "30731-11.html";
-						}
-					}
-					else if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
-					{
-						if ((qs.getMemoState() != 14) && (qs.getMemoState() != 1879048192))
-						{
-							htmltext = "30731-16.html";
-						}
-						else
-						{
-							qs.setMemoState(1879048192);
-							htmltext = "30731-13.html";
-						}
-					}
-					break;
-				}
-				case GUARD_METTY:
-				{
-					if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
-					{
-						qs.setMemoState(qs.getMemoState() | 4);
-						htmltext = "30072-01.html";
-					}
-					break;
-				}
-				case ACCESSORY_MERCHANT_ELICE:
-				{
-					if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
-					{
-						qs.setMemoState(qs.getMemoState() | 8);
-						htmltext = "30091-01.html";
-					}
-					break;
-				}
-				case GATEKEEPER_BELLA:
-				{
-					if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
-					{
-						qs.setMemoState(qs.getMemoState() | 2);
-						htmltext = "30256-01.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

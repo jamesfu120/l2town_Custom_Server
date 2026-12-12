@@ -1,27 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Pailaka (Rune Castle) -->
 <instance id="99" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/instance.xsd">
-	<activityTime val="30" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="600" />
+	<time duration="30" empty="10" />
+	<locations>
+		<exit type="ORIGIN" />
+	</locations>
 	<spawnlist>
-		<group name="victims">
+		<group name="victims" spawnByDefault="false">
 			<npc id="36562" x="49093" y="-12077" z="-9395" heading="0" />
 			<npc id="36563" x="49094" y="-12238" z="-9386" heading="0" />
 			<npc id="36564" x="49093" y="-12401" z="-9388" heading="0" />
 			<npc id="36565" x="49232" y="-12239" z="-9386" heading="0" />
 		</group>
-		<group name="bosses_1">
+		<group name="bosses_1" spawnByDefault="false">
 			<npc id="25653" x="50943" y="-12224" z="-9321" heading="32768" />
 		</group>
-		<group name="bosses_2">
+		<group name="bosses_2" spawnByDefault="false">
 			<npc id="25654" x="50943" y="-12224" z="-9321" heading="32768" />
 		</group>
-		<group name="bosses_3">
+		<group name="bosses_3" spawnByDefault="false">
 			<npc id="25655" x="50943" y="-12004" z="-9321" heading="32768" />
 			<npc id="25655" x="50943" y="-12475" z="-9321" heading="32768" />
 		</group>
-		<group name="monsters_first_wave">
+		<group name="monsters_first_wave" spawnByDefault="false">
 			<npc id="25656" x="50343" y="-12552" z="-9388" heading="32768" />
 			<npc id="25656" x="50344" y="-12340" z="-9380" heading="32768" />
 			<npc id="25656" x="50341" y="-12134" z="-9381" heading="32768" />
@@ -32,7 +33,7 @@
 			<npc id="25656" x="50602" y="-12239" z="-9380" heading="32768" />
 			<npc id="25656" x="50606" y="-12054" z="-9390" heading="32768" />
 		</group>
-		<group name="monsters_second_wave">
+		<group name="monsters_second_wave" spawnByDefault="false">
 			<npc id="25657" x="50343" y="-12552" z="-9388" heading="32768" />
 			<npc id="25657" x="50344" y="-12340" z="-9380" heading="32768" />
 			<npc id="25657" x="50341" y="-12134" z="-9381" heading="32768" />
@@ -43,7 +44,7 @@
 			<npc id="25657" x="50602" y="-12239" z="-9380" heading="32768" />
 			<npc id="25657" x="50606" y="-12054" z="-9390" heading="32768" />
 		</group>
-		<group name="monsters_third_wave">
+		<group name="monsters_third_wave" spawnByDefault="false">
 			<npc id="25657" x="50343" y="-12552" z="-9388" heading="32768" />
 			<npc id="25657" x="50344" y="-12340" z="-9380" heading="32768" />
 			<npc id="25657" x="50341" y="-12134" z="-9381" heading="32768" />

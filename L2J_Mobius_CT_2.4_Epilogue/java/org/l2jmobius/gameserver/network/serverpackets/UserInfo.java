@@ -26,6 +26,7 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.entity.actor.instance.Cubic;
 import org.l2jmobius.gameserver.entity.item.holders.Elementals;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
@@ -35,6 +36,10 @@ import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet carries comprehensive information about a player to the client.<br>
+ * It contains data such as appearance, inventory, and clan details for the {@code Player} entity.
+ */
 public class UserInfo extends ServerPacket
 {
 	private final Player _player;
@@ -50,12 +55,18 @@ public class UserInfo extends ServerPacket
 	private final int _flyWalkSpd;
 	private final double _moveMultiplier;
 	
+	/**
+	 * Creates a new {@code UserInfo} packet for a specific player.<br>
+	 * This constructor automatically includes all available user information components.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public UserInfo(Player player)
 	{
 		_player = player;
 		final int _territoryId = TerritoryWarManager.getInstance().getRegisteredTerritoryId(player);
 		_relation = _player.isClanLeader() ? 0x40 : 0;
-		if (_player.getSiegeState() == 1)
+		final byte siegeState = _player.getSiegeState();
+		if (siegeState == 1)
 		{
 			if (_territoryId == 0)
 			{
@@ -67,7 +78,7 @@ public class UserInfo extends ServerPacket
 			}
 		}
 		
-		if (_player.getSiegeState() == 2)
+		if (siegeState == 2)
 		{
 			_relation |= 0x80;
 		}
@@ -82,13 +93,16 @@ public class UserInfo extends ServerPacket
 			_airShipHelm = 0;
 		}
 		
-		_moveMultiplier = player.getMovementSpeedMultiplier();
-		_runSpd = (int) Math.round(player.getRunSpeed() / _moveMultiplier);
-		_walkSpd = (int) Math.round(player.getWalkSpeed() / _moveMultiplier);
-		_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / _moveMultiplier);
-		_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = player.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = player.isFlying() ? _walkSpd : 0;
+		final double moveMultiplier = player.getMovementSpeedMultiplier();
+		_moveMultiplier = (int) moveMultiplier;
+		_runSpd = (int) Math.round(player.getRunSpeed() / moveMultiplier);
+		_walkSpd = (int) Math.round(player.getWalkSpeed() / moveMultiplier);
+		_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / moveMultiplier);
+		_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / moveMultiplier);
+		
+		final boolean isFlying = player.isFlying();
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 	}
 	
 	@Override
@@ -122,17 +136,18 @@ public class UserInfo extends ServerPacket
 		buffer.writeInt(_player.getMaxLoad());
 		buffer.writeInt(_player.getActiveWeaponItem() != null ? 40 : 20); // 20 no weapon, 40 weapon equipped
 		
-		for (int slot : getPaperdollOrder())
+		final int[] paperdollOrder = getPaperdollOrder();
+		for (int slot : paperdollOrder)
 		{
 			buffer.writeInt(_player.getInventory().getPaperdollObjectId(slot));
 		}
 		
-		for (int slot : getPaperdollOrder())
+		for (int slot : paperdollOrder)
 		{
 			buffer.writeInt(_player.getInventory().getPaperdollItemDisplayId(slot));
 		}
 		
-		for (int slot : getPaperdollOrder())
+		for (int slot : paperdollOrder)
 		{
 			buffer.writeInt(_player.getInventory().getPaperdollAugmentationId(slot));
 		}
@@ -166,10 +181,12 @@ public class UserInfo extends ServerPacket
 		buffer.writeInt(appearance.getHairStyle());
 		buffer.writeInt(appearance.getHairColor());
 		buffer.writeInt(appearance.getFace());
+		
+		final boolean isGM = _player.isGM();
 		buffer.writeInt(_player.isGM()); // builder level
 		
 		String title = _player.getTitle();
-		if (_player.isGM() && _player.isInvisible())
+		if (isGM && _player.isInvisible())
 		{
 			title = "[Invisible]";
 		}
@@ -181,16 +198,15 @@ public class UserInfo extends ServerPacket
 		buffer.writeInt(_player.getAllyId());
 		buffer.writeInt(_player.getAllyCrestId()); // ally crest id
 		
-		// 0x40 leader rights
-		// siege flags: attacker - 0x180 sword over name, defender - 0x80 shield, 0xC0 crown (|leader), 0x1C0 flag (|leader)
+		// The 0x40 leader rights siege flags are: attacker 0x180 sword over name, defender 0x80 shield, 0xC0 crown (|leader), and 0x1C0 flag (|leader).
 		buffer.writeInt(_relation);
 		buffer.writeByte(_player.getMountType().ordinal()); // mount type
 		buffer.writeByte(_player.getPrivateStoreType().getId());
-		buffer.writeByte(_player.hasDwarvenCraft());
+		buffer.writeByte(_player.getSkillLevel(248) > 0); // Crystallize button
 		buffer.writeInt(_player.getPkKills());
 		buffer.writeInt(_player.getPvpKills());
 		
-		final Map<Integer, Cubic> cubics = _player.getCubics();
+		final Map<Integer, Cubic> cubics = _player.getCubicList().getCubics();
 		buffer.writeShort(cubics.size());
 		for (int cubicId : cubics.keySet())
 		{
@@ -201,8 +217,9 @@ public class UserInfo extends ServerPacket
 		buffer.writeInt(_player.isInvisible() ? _player.getAbnormalVisualEffects() | AbnormalVisualEffect.STEALTH.getMask() : _player.getAbnormalVisualEffects());
 		buffer.writeByte(_player.isInsideZone(ZoneId.WATER) ? 1 : _player.isFlyingMounted() ? 2 : 0);
 		buffer.writeInt(_player.getClanPrivileges().getMask());
-		buffer.writeShort(_player.getRecomLeft()); // c2 recommendations remaining
-		buffer.writeShort(_player.getRecomHave()); // c2 recommendations received
+		final Recommendations recommendations = _player.getRecommendations();
+		buffer.writeShort(recommendations.getLeft()); // c2 recommendations remaining
+		buffer.writeShort(recommendations.getHave()); // c2 recommendations received
 		buffer.writeInt(_player.getMountNpcId() > 0 ? _player.getMountNpcId() + 1000000 : 0);
 		buffer.writeShort(_player.getInventoryLimit());
 		buffer.writeInt(_player.getPlayerClass().getId());
@@ -213,7 +230,7 @@ public class UserInfo extends ServerPacket
 		buffer.writeByte(_player.getTeam().getId());
 		buffer.writeInt(_player.getClanCrestLargeId());
 		buffer.writeByte(_player.isNoble()); // 1: symbol on char menu ctrl+I
-		buffer.writeByte(_player.isHero() || (_player.isGM() && GeneralConfig.GM_HERO_AURA)); // 1: Hero Aura
+		buffer.writeByte(_player.isHero() || (isGM && GeneralConfig.GM_HERO_AURA)); // 1: Hero Aura
 		
 		buffer.writeByte(_player.isFishing()); // Fishing Mode
 		buffer.writeInt(_player.getFishX()); // fishing x

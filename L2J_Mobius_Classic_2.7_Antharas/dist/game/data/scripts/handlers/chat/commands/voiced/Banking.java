@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 
 /**
- * This class trades Gold Bars for Adena and vice versa.
+ * This class handles the conversion between {@code Gold Bars} and {@code Adena}.<br>
+ * It allows players to trade one currency for the other via voiced commands.
  * @author Ahmed, CostyKiller, Mobius
  */
 public class Banking implements IVoicedCommandHandler
@@ -40,6 +41,14 @@ public class Banking implements IVoicedCommandHandler
 		"deposit"
 	};
 	
+	/**
+	 * Processes voiced commands for the banking system.<br>
+	 * This method handles converting Adena to Gold Bars and vice versa.
+	 * @param command The name of the command used by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @param params Additional parameters provided with the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String params)
 	{
@@ -100,6 +109,11 @@ public class Banking implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported voice commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

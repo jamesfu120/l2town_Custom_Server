@@ -10,10 +10,39 @@
 				<walk ground="48" />
 				<run ground="200" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1111" max="2594" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3969">
+					<item id="5478" min="1" max="1" chance="22.9254" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
+					<item id="5479" min="1" max="1" chance="16.1319" /> <!-- Sealed Tallum Leather Armor Pattern -->
+					<item id="5480" min="1" max="1" chance="12.2335" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5481" min="1" max="1" chance="12.2335" /> <!-- Sealed Majestic Leather Armor Fabric -->
+					<item id="5482" min="1" max="1" chance="35.9835" /> <!-- Sealed Dark Crystal Legging Design -->
+					<item id="5297" min="1" max="1" chance="0.1531" /> <!-- Sealed Dark Crystal Leather Armor -->
+					<item id="5298" min="1" max="1" chance="0.2449" /> <!-- Sealed Dark Crystal Leggings -->
+					<item id="5301" min="1" max="1" chance="0.0942" /> <!-- Sealed Tallum Leather Armor -->
+				</group>
+				<group chance="42.9579">
+					<item id="1872" min="4" max="12" chance="22.3881" /> <!-- Animal Bone -->
+					<item id="1867" min="1" max="3" chance="59.7015" /> <!-- Animal Skin -->
+					<item id="1881" min="1" max="1" chance="17.9104" /> <!-- Coarse Bone Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5332" min="1" max="1" chance="0.1419" /> <!-- Recipe: Sealed Dark Crystal Leather Armor (60%) -->
+				<item id="5334" min="1" max="1" chance="0.097" /> <!-- Recipe: Sealed Tallum Leather Armor (60%) -->
+				<item id="5336" min="1" max="1" chance="0.0637" /> <!-- Recipe: Sealed Leather Armor of Nightmare (60%) -->
+				<item id="5338" min="1" max="1" chance="0.0637" /> <!-- Recipe: Sealed Majestic Leather Armor (60%) -->
+				<item id="5340" min="1" max="1" chance="0.227" /> <!-- Recipe: Sealed Dark Crystal Leggings (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="33" />
@@ -27,29 +56,6 @@
 			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
 			<skill id="4414" level="3" /> <!-- Light Armor Type -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5298" min="1" max="1" chance="0.0075" /> <!-- Sealed Dark Crystal Leggings -->
-				<item id="5297" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal Leather Armor -->
-				<item id="5301" min="1" max="1" chance="0.003" /> <!-- Sealed Tallum Leather Armor -->
-				<item id="57" min="3039" max="7095" chance="70" /> <!-- Adena -->
-				<item id="1881" min="1" max="1" chance="23.01" /> <!-- Coarse Bone Powder -->
-				<item id="1867" min="7" max="21" chance="16.47" /> <!-- Animal Skin -->
-				<item id="1872" min="24" max="72" chance="4.989" /> <!-- Animal Bone -->
-				<item id="5482" min="1" max="1" chance="1.067" /> <!-- Sealed Dark Crystal Legging Design -->
-				<item id="5478" min="1" max="1" chance="0.75" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
-				<item id="5479" min="1" max="1" chance="0.3" /> <!-- Sealed Tallum Leather Armor Pattern -->
-				<item id="5480" min="1" max="1" chance="0.3" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
-				<item id="5481" min="1" max="1" chance="0.3" /> <!-- Sealed Majestic Leather Armor Fabric -->
-			</drop>
-			<spoil>
-				<item id="5340" min="1" max="1" chance="2.058" /> <!-- Recipe: Sealed Dark Crystal Leggings (60%) -->
-				<item id="5332" min="1" max="1" chance="1.288" /> <!-- Recipe: Sealed Dark Crystal Leather Armor (60%) -->
-				<item id="5334" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Tallum Leather Armor (60%) -->
-				<item id="5336" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Leather Armor of Nightmare (60%) -->
-				<item id="5338" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Majestic Leather Armor (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21901" level="79" type="Monster" name="Lillim Slayer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -62,10 +68,43 @@
 				<walk ground="36" />
 				<run ground="200" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1129" max="2635" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4035">
+					<item id="5485" min="1" max="1" chance="22.9056" /> <!-- Sealed Tallum Tunic Texture -->
+					<item id="5486" min="1" max="1" chance="16.118" /> <!-- Sealed Dark Crystal Robe Fabric -->
+					<item id="5487" min="1" max="1" chance="12.2661" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5488" min="1" max="1" chance="12.2661" /> <!-- Sealed Majestic Robe Fabric -->
+					<item id="5489" min="1" max="1" chance="35.9524" /> <!-- Sealed Tallum Stocking Fabric -->
+					<item id="5308" min="1" max="1" chance="0.0941" /> <!-- Sealed Dark Crystal Robe -->
+					<item id="5304" min="1" max="1" chance="0.153" /> <!-- Sealed Tallum Tunic -->
+					<item id="5305" min="1" max="1" chance="0.2447" /> <!-- Sealed Tallum Stockings -->
+				</group>
+				<group chance="47.3824">
+					<item id="1873" min="1" max="1" chance="24.7423" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="61.8557" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="6.1856" /> <!-- Steel -->
+					<item id="1874" min="1" max="1" chance="4.1237" /> <!-- Oriharukon Ore -->
+					<item id="4042" min="1" max="1" chance="1.0309" /> <!-- Enria -->
+					<item id="4039" min="1" max="1" chance="2.0618" /> <!-- Mold Glue -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1873" min="1" max="1" chance="33.3534" /> <!-- Silver Nugget -->
+				<item id="5346" min="1" max="1" chance="0.1201" /> <!-- Recipe: Sealed Tallum Tunic (60%) -->
+				<item id="5348" min="1" max="1" chance="0.0821" /> <!-- Recipe: Sealed Dark Crystal Robe (60%) -->
+				<item id="5352" min="1" max="1" chance="0.0539" /> <!-- Recipe: Sealed Majestic Robe (60%) -->
+				<item id="5354" min="1" max="1" chance="0.1921" /> <!-- Recipe: Sealed Tallum Stockings (60%) -->
+				<item id="5350" min="1" max="1" chance="0.0539" /> <!-- Recipe: Sealed Robe of Nightmare (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="44" />
@@ -79,33 +118,6 @@
 			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5305" min="1" max="1" chance="0.0075" /> <!-- Sealed Tallum Stockings -->
-				<item id="5304" min="1" max="1" chance="0.003" /> <!-- Sealed Tallum Tunic -->
-				<item id="5308" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal Robe -->
-				<item id="57" min="3078" max="7186" chance="70" /> <!-- Adena -->
-				<item id="1869" min="3" max="9" chance="14.5" /> <!-- Iron Ore -->
-				<item id="1873" min="2" max="6" chance="9.025" /> <!-- Silver Nugget -->
-				<item id="1880" min="1" max="1" chance="8.942" /> <!-- Steel -->
-				<item id="1874" min="1" max="1" chance="5.932" /> <!-- Oriharukon Ore -->
-				<item id="4039" min="1" max="1" chance="3.017" /> <!-- Mold Glue -->
-				<item id="4042" min="1" max="1" chance="1.451" /> <!-- Enria -->
-				<item id="5489" min="1" max="1" chance="1.014" /> <!-- Sealed Tallum Stocking Fabric -->
-				<item id="5485" min="1" max="1" chance="0.75" /> <!-- Sealed Tallum Tunic Texture -->
-				<item id="5486" min="1" max="1" chance="0.3" /> <!-- Sealed Dark Crystal Robe Fabric -->
-				<item id="5487" min="1" max="1" chance="0.3" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="5488" min="1" max="1" chance="0.3" /> <!-- Sealed Majestic Robe Fabric -->
-			</drop>
-			<spoil>
-				<item id="1873" min="1" max="1" chance="73.37" /> <!-- Silver Nugget -->
-				<item id="5354" min="1" max="1" chance="1.679" /> <!-- Recipe: Sealed Tallum Stockings (60%) -->
-				<item id="5346" min="1" max="1" chance="0.995" /> <!-- Recipe: Sealed Tallum Tunic (60%) -->
-				<item id="5348" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Dark Crystal Robe (60%) -->
-				<item id="5350" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Robe of Nightmare (60%) -->
-				<item id="5352" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Majestic Robe (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21902" level="80" type="Monster" name="Lillim Shaman">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -117,10 +129,43 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1198" max="2802" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2601">
+					<item id="5520" min="1" max="1" chance="23.1665" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
+					<item id="5521" min="1" max="1" chance="16.3472" /> <!-- Sealed Tallum Plate Armor Pattern -->
+					<item id="5522" min="1" max="1" chance="12.2345" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="1" max="1" chance="12.2345" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="5524" min="1" max="1" chance="35.4084" /> <!-- Sealed Dark Crystal Gaiter Pattern -->
+					<item id="5316" min="1" max="1" chance="0.0612" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5311" min="1" max="1" chance="0.0612" /> <!-- Sealed Armor of Nightmare -->
+					<item id="5293" min="1" max="1" chance="0.0931" /> <!-- Sealed Tallum Plate Armor -->
+					<item id="5287" min="1" max="1" chance="0.1513" /> <!-- Sealed Dark Crystal breastplate -->
+					<item id="5288" min="1" max="1" chance="0.2421" /> <!-- Sealed Dark Crystal Gaiters -->
+				</group>
+				<group chance="29.6403">
+					<item id="1875" min="1" max="1" chance="10.5097" /> <!-- Stone of Purity -->
+					<item id="1874" min="1" max="1" chance="10.5097" /> <!-- Oriharukon Ore -->
+					<item id="1870" min="1" max="3" chance="78.8229" /> <!-- Coal -->
+					<item id="90012" min="1" max="1" chance="0.1577" /> <!-- Low-grade Life Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1873" min="1" max="1" chance="35.4499" /> <!-- Silver Nugget -->
+				<item id="5416" min="1" max="1" chance="0.0957" /> <!-- Recipe: Sealed Dark Crystal Breastplate (60%) -->
+				<item id="5418" min="1" max="1" chance="0.0655" /> <!-- Recipe: Sealed Tallum Plate Armor (60%) -->
+				<item id="5420" min="1" max="1" chance="0.043" /> <!-- Recipe: Sealed Armor of Nightmare (60%) -->
+				<item id="5422" min="1" max="1" chance="0.043" /> <!-- Recipe: Sealed Majestic Plate Armor (60%) -->
+				<item id="5424" min="1" max="1" chance="0.1533" /> <!-- Recipe: Sealed Dark Crystal Gaiters (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="37.5" />
@@ -134,33 +179,6 @@
 			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
 			<skill id="4285" level="5" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5287" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal breastplate -->
-				<item id="5288" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal Gaiters -->
-				<item id="5293" min="1" max="1" chance="0.003" /> <!-- Sealed Tallum Plate Armor -->
-				<item id="5311" min="1" max="1" chance="0.003" /> <!-- Sealed Armor of Nightmare -->
-				<item id="5316" min="1" max="1" chance="0.003" /> <!-- Sealed Majestic Plate Armor -->
-				<item id="57" min="3326" max="7760" chance="70" /> <!-- Adena -->
-				<item id="1870" min="3" max="9" chance="24.44" /> <!-- Coal -->
-				<item id="1874" min="1" max="1" chance="9.686" /> <!-- Oriharukon Ore -->
-				<item id="1875" min="1" max="1" chance="9.686" /> <!-- Stone of Purity -->
-				<item id="5524" min="1" max="1" chance="0.75" /> <!-- Sealed Dark Crystal Gaiter Pattern -->
-				<item id="5523" min="1" max="1" chance="0.3" /> <!-- Sealed Majestic Plate Armor Pattern -->
-				<item id="5522" min="1" max="1" chance="0.3" /> <!-- Sealed Armor of Nightmare Pattern -->
-				<item id="5521" min="1" max="1" chance="0.3" /> <!-- Sealed Tallum Plate Armor Pattern -->
-				<item id="5520" min="1" max="1" chance="0.3" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
-				<item id="90012" min="1" max="1" chance="0.3" /> <!-- Common Life Stone -->
-			</drop>
-			<spoil>
-				<item id="1873" min="1" max="1" chance="79.83" /> <!-- Silver Nugget -->
-				<item id="5424" min="1" max="1" chance="1.344" /> <!-- Recipe: Sealed Dark Crystal Gaiters (60%) -->
-				<item id="5416" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Dark Crystal Breastplate (60%) -->
-				<item id="5418" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Tallum Plate Armor (60%) -->
-				<item id="5420" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Armor of Nightmare (60%) -->
-				<item id="5422" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Majestic Plate Armor (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21903" level="80" type="Monster" name="Lillim Royal Knight">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -173,10 +191,35 @@
 				<walk ground="56" />
 				<run ground="200" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1198" max="2802" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8575">
+					<item id="5525" min="1" max="1" chance="28.0789" /> <!-- Sealed Dark Crystal Helmet Design -->
+					<item id="5526" min="1" max="1" chance="28.0789" /> <!-- Sealed Tallum Helmet Design -->
+					<item id="5527" min="1" max="1" chance="21.7172" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5528" min="1" max="1" chance="21.7172" /> <!-- Sealed Majestic Circlet Design -->
+					<item id="5289" min="1" max="1" chance="0.2039" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5294" min="1" max="1" chance="0.2039" /> <!-- Sealed Tallum Helmet -->
+				</group>
+				<group chance="0.3115">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1875" min="1" max="1" chance="7.09" /> <!-- Stone of Purity -->
+				<item id="5426" min="1" max="1" chance="0.3056" /> <!-- Recipe: Sealed Dark Crystal Helmet (60%) -->
+				<item id="5428" min="1" max="1" chance="0.3056" /> <!-- Recipe: Sealed Tallum Helmet (60%) -->
+				<item id="5430" min="1" max="1" chance="0.2014" /> <!-- Recipe: Sealed Helm of Nightmare (60%) -->
+				<item id="5432" min="1" max="1" chance="0.2014" /> <!-- Recipe: Sealed Majestic Circlet (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
@@ -191,25 +234,6 @@
 			<skill id="4287" level="3" /> <!-- Hold Resistance -->
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5289" min="1" max="1" chance="0.03" /> <!-- Sealed Dark Crystal Helmet -->
-				<item id="5294" min="1" max="1" chance="0.03" /> <!-- Sealed Tallum Helmet -->
-				<item id="57" min="3326" max="7760" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="1.893" /> <!-- Gemstone (A-grade) -->
-				<item id="5525" min="1" max="1" chance="1.805" /> <!-- Sealed Dark Crystal Helmet Design -->
-				<item id="5526" min="1" max="1" chance="1.705" /> <!-- Sealed Tallum Helmet Design -->
-				<item id="5527" min="1" max="1" chance="1.388" /> <!-- Sealed Helm of Nightmare Design -->
-				<item id="5528" min="1" max="1" chance="1.321" /> <!-- Sealed Majestic Circlet Design -->
-			</drop>
-			<spoil>
-				<item id="1875" min="1" max="1" chance="62.77" /> <!-- Stone of Purity -->
-				<item id="5426" min="1" max="1" chance="2.687" /> <!-- Recipe: Sealed Dark Crystal Helmet (60%) -->
-				<item id="5428" min="1" max="1" chance="2.68" /> <!-- Recipe: Sealed Tallum Helmet (60%) -->
-				<item id="5432" min="1" max="1" chance="1.776" /> <!-- Recipe: Sealed Majestic Circlet (60%) -->
-				<item id="5430" min="1" max="1" chance="1.752" /> <!-- Recipe: Sealed Helm of Nightmare (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21904" level="76" type="Monster" name="Graveyard Prophet">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -221,10 +245,39 @@
 				<walk ground="70" />
 				<run ground="165" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="728" max="1699" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8285">
+					<item id="6343" min="1" max="1" chance="24.3576" /> <!-- Sealed Phoenix Necklace Beads -->
+					<item id="6341" min="1" max="1" chance="31.5089" /> <!-- Sealed Phoenix Earring Gemstone -->
+					<item id="6345" min="1" max="1" chance="43.5809" /> <!-- Sealed Phoenix Ring Gemstone -->
+					<item id="6325" min="1" max="1" chance="0.255" /> <!-- Sealed Phoenix Ring -->
+					<item id="6324" min="1" max="1" chance="0.17" /> <!-- Sealed Phoenix Earring -->
+					<item id="6323" min="1" max="1" chance="0.1276" /> <!-- Sealed Phoenix Necklace -->
+				</group>
+				<group chance="30.5179">
+					<item id="1873" min="1" max="1" chance="24.7423" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="61.8557" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="6.1856" /> <!-- Steel -->
+					<item id="1874" min="1" max="1" chance="4.1237" /> <!-- Oriharukon Ore -->
+					<item id="4042" min="1" max="1" chance="1.0309" /> <!-- Enria -->
+					<item id="4039" min="1" max="1" chance="2.0618" /> <!-- Mold Glue -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1880" min="1" max="1" chance="8.0558" /> <!-- Steel -->
+				<item id="6331" min="1" max="1" chance="0.3075" /> <!-- Recipe: Sealed Phoenix Earring (70%) -->
+				<item id="6333" min="1" max="1" chance="0.4624" /> <!-- Recipe: Sealed Phoenix Ring (70%) -->
+				<item id="6329" min="1" max="1" chance="0.2315" /> <!-- Recipe: Sealed Phoenix Necklace (70%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="52" />
@@ -238,29 +291,6 @@
 			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
 			<skill id="4414" level="3" /> <!-- Light Armor Type -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="6325" min="1" max="1" chance="0.03" /> <!-- Sealed Phoenix Ring -->
-				<item id="6323" min="1" max="1" chance="0.0075" /> <!-- Sealed Phoenix Necklace -->
-				<item id="6324" min="1" max="1" chance="0.0075" /> <!-- Sealed Phoenix Earring -->
-				<item id="57" min="1810" max="4222" chance="70" /> <!-- Adena -->
-				<item id="1873" min="1" max="1" chance="22.12" /> <!-- Silver Nugget -->
-				<item id="1869" min="3" max="9" chance="8.738" /> <!-- Iron Ore -->
-				<item id="1880" min="1" max="1" chance="5.305" /> <!-- Steel -->
-				<item id="1874" min="1" max="1" chance="3.523" /> <!-- Oriharukon Ore -->
-				<item id="6345" min="1" max="1" chance="2.333" /> <!-- Sealed Phoenix Ring Gemstone -->
-				<item id="6341" min="1" max="1" chance="1.754" /> <!-- Sealed Phoenix Earring Gemstone -->
-				<item id="4039" min="1" max="1" chance="1.739" /> <!-- Mold Glue -->
-				<item id="6343" min="1" max="1" chance="1.287" /> <!-- Sealed Phoenix Necklace Beads -->
-				<item id="4042" min="1" max="1" chance="0.75" /> <!-- Enria -->
-			</drop>
-			<spoil>
-				<item id="1880" min="1" max="1" chance="64.53" /> <!-- Steel -->
-				<item id="6333" min="1" max="1" chance="3.684" /> <!-- Recipe: Sealed Phoenix Ring (70%) -->
-				<item id="6331" min="1" max="1" chance="2.52" /> <!-- Recipe: Sealed Phoenix Earring (70%) -->
-				<item id="6329" min="1" max="1" chance="1.902" /> <!-- Recipe: Sealed Phoenix Necklace (70%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21905" level="77" type="Monster" name="Netherworld Gatekeeper">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -273,10 +303,37 @@
 				<walk ground="27" />
 				<run ground="200" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="766" max="1791" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6995">
+					<item id="6342" min="1" max="1" chance="32.271" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6344" min="1" max="1" chance="20.884" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6346" min="1" max="1" chance="46.3814" /> <!-- Sealed Majestic Ring Gemstone -->
+					<item id="6327" min="1" max="1" chance="0.1427" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="0.2139" /> <!-- Sealed Majestic Ring -->
+					<item id="6326" min="1" max="1" chance="0.107" /> <!-- Sealed Majestic Necklace -->
+				</group>
+				<group chance="33.9116">
+					<item id="1875" min="1" max="1" chance="5.8772" /> <!-- Stone of Purity -->
+					<item id="1874" min="1" max="1" chance="5.8772" /> <!-- Oriharukon Ore -->
+					<item id="1870" min="1" max="1" chance="88.1575" /> <!-- Coal -->
+					<item id="90012" min="1" max="1" chance="0.0881" /> <!-- Low-grade Life Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6337" min="1" max="1" chance="0.2181" /> <!-- Recipe: Sealed Majestic Earring (70%) -->
+				<item id="6339" min="1" max="1" chance="0.3271" /> <!-- Recipe: Sealed Majestic Ring (70%) -->
+				<item id="6335" min="1" max="1" chance="0.1636" /> <!-- Recipe: Sealed Majestic Necklace (70%) -->
+				<item id="1873" min="1" max="1" chance="34.0214" /> <!-- Silver Nugget -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
@@ -289,27 +346,6 @@
 			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
 			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="6327" min="1" max="1" chance="0.0075" /> <!-- Sealed Majestic Earring -->
-				<item id="6328" min="1" max="1" chance="0.0075" /> <!-- Sealed Majestic Ring -->
-				<item id="6326" min="1" max="1" chance="0.003" /> <!-- Sealed Majestic Necklace -->
-				<item id="57" min="1943" max="4537" chance="70" /> <!-- Adena -->
-				<item id="1870" min="3" max="9" chance="13.88" /> <!-- Coal -->
-				<item id="1875" min="1" max="1" chance="5.668" /> <!-- Stone of Purity -->
-				<item id="1874" min="1" max="1" chance="5.64" /> <!-- Oriharukon Ore -->
-				<item id="6346" min="1" max="1" chance="2.16" /> <!-- Sealed Majestic Ring Gemstone -->
-				<item id="6342" min="1" max="1" chance="1.5" /> <!-- Sealed Majestic Earring Gemstone -->
-				<item id="6344" min="1" max="1" chance="0.75" /> <!-- Sealed Majestic Necklace Beads -->
-				<item id="90012" min="1" max="1" chance="0.075" /> <!-- Common Life Stone -->
-			</drop>
-			<spoil>
-				<item id="1873" min="1" max="1" chance="92.895" /> <!-- Silver Nugget -->
-				<item id="6339" min="1" max="1" chance="2.726" /> <!-- Recipe: Sealed Majestic Ring (70%) -->
-				<item id="6337" min="1" max="1" chance="1.814" /> <!-- Recipe: Sealed Majestic Earring (70%) -->
-				<item id="6335" min="1" max="1" chance="1.276" /> <!-- Recipe: Sealed Majestic Necklace (70%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21906" level="77" type="Monster" name="Netherworld Guide">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -321,10 +357,39 @@
 				<walk ground="80" />
 				<run ground="165" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="751" max="1755" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6918">
+					<item id="5509" min="1" max="1" chance="24.8216" /> <!-- Sealed Tallum Glove Design -->
+					<item id="5508" min="1" max="1" chance="24.8216" /> <!-- Sealed Dark Crystal Glove Design -->
+					<item id="5497" min="1" max="1" chance="24.8216" /> <!-- Sealed Tallum Boot Lining -->
+					<item id="5496" min="1" max="1" chance="24.8216" /> <!-- Sealed Dark Crystal Boot Lining -->
+					<item id="5291" min="1" max="1" chance="0.1784" /> <!-- Sealed Dark Crystal Boots -->
+					<item id="5290" min="1" max="1" chance="0.1784" /> <!-- Sealed Dark Crystal Gloves -->
+					<item id="5296" min="1" max="1" chance="0.1784" /> <!-- Sealed Tallum Boots -->
+					<item id="5295" min="1" max="1" chance="0.1784" /> <!-- Sealed Tallum Gloves -->
+				</group>
+				<group chance="39.0615">
+					<item id="1873" min="1" max="1" chance="40" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="3" chance="50" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="10" /> <!-- Steel -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5368" min="1" max="1" chance="0.2874" /> <!-- Recipe: Sealed Dark Crystal Boots (60%) -->
+				<item id="5370" min="1" max="1" chance="0.2874" /> <!-- Recipe: Sealed Tallum Boots (60%) -->
+				<item id="5392" min="1" max="1" chance="0.2874" /> <!-- Recipe: Sealed Dark Crystal Gloves (60%) -->
+				<item id="5394" min="1" max="1" chance="0.2874" /> <!-- Recipe: Sealed Tallum Gloves (60%) -->
+				<item id="1865" min="1" max="1" chance="66.6779" /> <!-- Varnish -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="50.4" />
@@ -339,29 +404,6 @@
 			<skill id="4414" level="3" /> <!-- Light Armor Type -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5290" min="1" max="1" chance="0.0075" /> <!-- Sealed Dark Crystal Gloves -->
-				<item id="5291" min="1" max="1" chance="0.0075" /> <!-- Sealed Dark Crystal Boots -->
-				<item id="5295" min="1" max="1" chance="0.0075" /> <!-- Sealed Tallum Gloves -->
-				<item id="5296" min="1" max="1" chance="0.0075" /> <!-- Sealed Tallum Boots -->
-				<item id="57" min="1910" max="4461" chance="70" /> <!-- Adena -->
-				<item id="1869" min="3" max="9" chance="17.98" /> <!-- Iron Ore -->
-				<item id="1873" min="2" max="6" chance="11.39" /> <!-- Silver Nugget -->
-				<item id="1880" min="1" max="1" chance="10.93" /> <!-- Steel -->
-				<item id="5509" min="1" max="1" chance="1.168" /> <!-- Sealed Tallum Glove Design -->
-				<item id="5497" min="1" max="1" chance="1.139" /> <!-- Sealed Tallum Boot Lining -->
-				<item id="5496" min="1" max="1" chance="1.134" /> <!-- Sealed Dark Crystal Boot Lining -->
-				<item id="5508" min="1" max="1" chance="1.099" /> <!-- Sealed Dark Crystal Glove Design -->
-			</drop>
-			<spoil>
-				<item id="1865" min="1" max="1" chance="91.785" /> <!-- Varnish -->
-				<item id="5370" min="1" max="1" chance="2.388" /> <!-- Recipe: Sealed Tallum Boots (60%) -->
-				<item id="5394" min="1" max="1" chance="2.387" /> <!-- Recipe: Sealed Tallum Gloves (60%) -->
-				<item id="5392" min="1" max="1" chance="2.357" /> <!-- Recipe: Sealed Dark Crystal Gloves (60%) -->
-				<item id="5368" min="1" max="1" chance="2.282" /> <!-- Recipe: Sealed Dark Crystal Boots (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21907" level="78" type="Monster" name="Sepulcher Royal Guard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -373,10 +415,32 @@
 				<walk ground="27" />
 				<run ground="200" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="779" max="1824" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5542">
+					<item id="5494" min="1" max="1" chance="57.614" /> <!-- Sealed Dark Crystal Shield Fragment -->
+					<item id="5495" min="1" max="1" chance="41.6565" /> <!-- Sealed Shield of Nightmare Fragment -->
+					<item id="5315" min="1" max="1" chance="0.2894" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5292" min="1" max="1" chance="0.4401" /> <!-- Sealed Dark Crystal Shield -->
+				</group>
+				<group chance="30.1823">
+					<item id="1872" min="4" max="12" chance="22.3881" /> <!-- Animal Bone -->
+					<item id="1867" min="1" max="3" chance="59.7015" /> <!-- Animal Skin -->
+					<item id="1881" min="1" max="1" chance="17.9104" /> <!-- Coarse Bone Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5364" min="1" max="1" chance="0.7091" /> <!-- Recipe: Sealed Dark Crystal Shield (60%) -->
+				<item id="5366" min="1" max="1" chance="0.4676" /> <!-- Recipe: Sealed Shield of Nightmare (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
@@ -389,22 +453,6 @@
 			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
 			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5292" min="1" max="1" chance="0.03" /> <!-- Sealed Dark Crystal Shield -->
-				<item id="5315" min="1" max="1" chance="0.03" /> <!-- Sealed Shield of Nightmare -->
-				<item id="57" min="2022" max="4720" chance="70" /> <!-- Adena -->
-				<item id="1872" min="4" max="12" chance="20.1" /> <!-- Animal Bone -->
-				<item id="1881" min="1" max="1" chance="15.02" /> <!-- Coarse Bone Powder -->
-				<item id="1867" min="7" max="21" chance="10.16" /> <!-- Animal Skin -->
-				<item id="5494" min="1" max="1" chance="2.143" /> <!-- Sealed Dark Crystal Shield Fragment -->
-				<item id="5495" min="1" max="1" chance="1.52" /> <!-- Sealed Shield of Nightmare Fragment -->
-			</drop>
-			<spoil>
-				<item id="5364" min="1" max="1" chance="5.866" /> <!-- Recipe: Sealed Dark Crystal Shield (60%) -->
-				<item id="5366" min="1" max="1" chance="3.948" /> <!-- Recipe: Sealed Shield of Nightmare (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21908" level="78" type="Monster" name="Sepulcher Prophet">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -416,10 +464,40 @@
 				<walk ground="80" />
 				<run ground="165" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="793" max="1856" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.526">
+					<item id="5502" min="1" max="1" chance="24.8372" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5503" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Boot Lining -->
+					<item id="5514" min="1" max="1" chance="24.8372" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5515" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5313" min="1" max="1" chance="0.1628" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5314" min="1" max="1" chance="0.1628" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5318" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5319" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Boots -->
+				</group>
+				<group chance="39.266">
+					<item id="1865" min="1" max="3" chance="26.2664" /> <!-- Varnish -->
+					<item id="1864" min="4" max="12" chance="19.6998" /> <!-- Stem -->
+					<item id="1878" min="1" max="1" chance="31.5197" /> <!-- Durable Braid -->
+					<item id="1895" min="1" max="1" chance="22.5141" /> <!-- Metallic Fiber -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1873" min="1" max="1" chance="28.169" /> <!-- Silver Nugget -->
+				<item id="5380" min="1" max="1" chance="0.2001" /> <!-- Recipe: Sealed Boots of Nightmare (60%) -->
+				<item id="5382" min="1" max="1" chance="0.2001" /> <!-- Recipe: Sealed Majestic Boots (60%) -->
+				<item id="5404" min="1" max="1" chance="0.2001" /> <!-- Recipe: Sealed Gauntlets of Nightmare (60%) -->
+				<item id="5406" min="1" max="1" chance="0.2001" /> <!-- Recipe: Sealed Majestic Gauntlets (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="50.4" />
@@ -434,30 +512,6 @@
 			<skill id="4414" level="3" /> <!-- Light Armor Type -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5313" min="1" max="1" chance="0.0075" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="5314" min="1" max="1" chance="0.0075" /> <!-- Sealed Boots of Nightmare -->
-				<item id="5318" min="1" max="1" chance="0.0075" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5319" min="1" max="1" chance="0.0075" /> <!-- Sealed Majestic Boots -->
-				<item id="57" min="2052" max="4789" chance="70" /> <!-- Adena -->
-				<item id="1864" min="4" max="12" chance="22.78" /> <!-- Stem -->
-				<item id="1878" min="2" max="6" chance="7.14" /> <!-- Durable Braid -->
-				<item id="1865" min="9" max="27" chance="4.968" /> <!-- Varnish -->
-				<item id="1895" min="3" max="9" chance="3.682" /> <!-- Metallic Fiber -->
-				<item id="5502" min="1" max="1" chance="0.75" /> <!-- Sealed Boots of Nightmare Lining -->
-				<item id="5503" min="1" max="1" chance="0.75" /> <!-- Sealed Majestic Boot Lining -->
-				<item id="5514" min="1" max="1" chance="0.75" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5515" min="1" max="1" chance="0.75" /> <!-- Sealed Majestic Gauntlet Design -->
-			</drop>
-			<spoil>
-				<item id="1873" min="1" max="1" chance="79.32" /> <!-- Silver Nugget -->
-				<item id="5380" min="1" max="1" chance="1.721" /> <!-- Recipe: Sealed Boots of Nightmare (60%) -->
-				<item id="5406" min="1" max="1" chance="1.71" /> <!-- Recipe: Sealed Majestic Gauntlets (60%) -->
-				<item id="5404" min="1" max="1" chance="1.676" /> <!-- Recipe: Sealed Gauntlets of Nightmare (60%) -->
-				<item id="5382" min="1" max="1" chance="1.611" /> <!-- Recipe: Sealed Majestic Boots (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21909" level="79" type="Monster" name="Sepulcher Hermit">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -469,10 +523,39 @@
 				<walk ground="70" />
 				<run ground="165" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="750" max="1752" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.268">
+					<item id="5478" min="1" max="1" chance="22.9254" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
+					<item id="5479" min="1" max="1" chance="16.1319" /> <!-- Sealed Tallum Leather Armor Pattern -->
+					<item id="5480" min="1" max="1" chance="12.2335" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5481" min="1" max="1" chance="12.2335" /> <!-- Sealed Majestic Leather Armor Fabric -->
+					<item id="5482" min="1" max="1" chance="35.9835" /> <!-- Sealed Dark Crystal Legging Design -->
+					<item id="5297" min="1" max="1" chance="0.1531" /> <!-- Sealed Dark Crystal Leather Armor -->
+					<item id="5298" min="1" max="1" chance="0.2449" /> <!-- Sealed Dark Crystal Leggings -->
+					<item id="5301" min="1" max="1" chance="0.0942" /> <!-- Sealed Tallum Leather Armor -->
+				</group>
+				<group chance="48.4857">
+					<item id="1872" min="1" max="3" chance="53.5714" /> <!-- Animal Bone -->
+					<item id="1867" min="1" max="3" chance="35.7143" /> <!-- Animal Skin -->
+					<item id="1881" min="1" max="1" chance="10.7143" /> <!-- Coarse Bone Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5332" min="1" max="1" chance="0.0958" /> <!-- Recipe: Sealed Dark Crystal Leather Armor (60%) -->
+				<item id="5334" min="1" max="1" chance="0.0655" /> <!-- Recipe: Sealed Tallum Leather Armor (60%) -->
+				<item id="5336" min="1" max="1" chance="0.043" /> <!-- Recipe: Sealed Leather Armor of Nightmare (60%) -->
+				<item id="5338" min="1" max="1" chance="0.043" /> <!-- Recipe: Sealed Majestic Leather Armor (60%) -->
+				<item id="5340" min="1" max="1" chance="0.1532" /> <!-- Recipe: Sealed Dark Crystal Leggings (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="52" />
@@ -486,29 +569,6 @@
 			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
 			<skill id="4414" level="3" /> <!-- Light Armor Type -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5297" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal Leather Armor -->
-				<item id="5298" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal Leggings -->
-				<item id="5301" min="1" max="1" chance="0.003" /> <!-- Sealed Tallum Leather Armor -->
-				<item id="57" min="2002" max="4676" chance="70" /> <!-- Adena -->
-				<item id="1872" min="4" max="12" chance="20.4" /> <!-- Animal Bone -->
-				<item id="1881" min="1" max="1" chance="15.05" /> <!-- Coarse Bone Powder -->
-				<item id="1867" min="7" max="21" chance="10.82" /> <!-- Animal Skin -->
-				<item id="5482" min="1" max="1" chance="0.75" /> <!-- Sealed Dark Crystal Legging Design -->
-				<item id="5478" min="1" max="1" chance="0.3" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
-				<item id="5479" min="1" max="1" chance="0.3" /> <!-- Sealed Tallum Leather Armor Pattern -->
-				<item id="5480" min="1" max="1" chance="0.3" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
-				<item id="5481" min="1" max="1" chance="0.3" /> <!-- Sealed Majestic Leather Armor Fabric -->
-			</drop>
-			<spoil>
-				<item id="5340" min="1" max="1" chance="1.286" /> <!-- Recipe: Sealed Dark Crystal Leggings (60%) -->
-				<item id="5332" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Dark Crystal Leather Armor (60%) -->
-				<item id="5334" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Tallum Leather Armor (60%) -->
-				<item id="5336" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Leather Armor of Nightmare (60%) -->
-				<item id="5338" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Majestic Leather Armor (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21910" level="79" type="Monster" name="Nephilim Royal Guard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -520,10 +580,43 @@
 				<walk ground="65" />
 				<run ground="200" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="764" max="1785" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2732">
+					<item id="5485" min="1" max="1" chance="22.9056" /> <!-- Sealed Tallum Tunic Texture -->
+					<item id="5486" min="1" max="1" chance="16.118" /> <!-- Sealed Dark Crystal Robe Fabric -->
+					<item id="5487" min="1" max="1" chance="12.2661" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5488" min="1" max="1" chance="12.2661" /> <!-- Sealed Majestic Robe Fabric -->
+					<item id="5489" min="1" max="1" chance="35.9524" /> <!-- Sealed Tallum Stocking Fabric -->
+					<item id="5308" min="1" max="1" chance="0.0941" /> <!-- Sealed Dark Crystal Robe -->
+					<item id="5304" min="1" max="1" chance="0.153" /> <!-- Sealed Tallum Tunic -->
+					<item id="5305" min="1" max="1" chance="0.2447" /> <!-- Sealed Tallum Stockings -->
+				</group>
+				<group chance="32.0843">
+					<item id="1873" min="1" max="1" chance="24.7423" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="61.8557" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="6.1856" /> <!-- Steel -->
+					<item id="1874" min="1" max="1" chance="4.1237" /> <!-- Oriharukon Ore -->
+					<item id="4042" min="1" max="1" chance="1.0309" /> <!-- Enria -->
+					<item id="4039" min="1" max="1" chance="2.0618" /> <!-- Mold Glue -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1873" min="1" max="1" chance="22.5847" /> <!-- Silver Nugget -->
+				<item id="5346" min="1" max="1" chance="0.0814" /> <!-- Recipe: Sealed Tallum Tunic (60%) -->
+				<item id="5348" min="1" max="1" chance="0.0556" /> <!-- Recipe: Sealed Dark Crystal Robe (60%) -->
+				<item id="5352" min="1" max="1" chance="0.0365" /> <!-- Recipe: Sealed Majestic Robe (60%) -->
+				<item id="5354" min="1" max="1" chance="0.1301" /> <!-- Recipe: Sealed Tallum Stockings (60%) -->
+				<item id="5350" min="1" max="1" chance="0.0365" /> <!-- Recipe: Sealed Robe of Nightmare (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="39.6" />
@@ -537,33 +630,6 @@
 			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
 			<skill id="4287" level="5" /> <!-- Hold Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5304" min="1" max="1" chance="0.003" /> <!-- Sealed Tallum Tunic -->
-				<item id="5305" min="1" max="1" chance="0.003" /> <!-- Sealed Tallum Stockings -->
-				<item id="5308" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal Robe -->
-				<item id="57" min="2034" max="4749" chance="70" /> <!-- Adena -->
-				<item id="1873" min="1" max="1" chance="23.2" /> <!-- Silver Nugget -->
-				<item id="1869" min="3" max="9" chance="9.918" /> <!-- Iron Ore -->
-				<item id="1880" min="1" max="1" chance="5.879" /> <!-- Steel -->
-				<item id="1874" min="1" max="1" chance="3.946" /> <!-- Oriharukon Ore -->
-				<item id="4039" min="1" max="1" chance="2.049" /> <!-- Mold Glue -->
-				<item id="4042" min="1" max="1" chance="0.75" /> <!-- Enria -->
-				<item id="5489" min="1" max="1" chance="0.75" /> <!-- Sealed Tallum Stocking Fabric -->
-				<item id="5485" min="1" max="1" chance="0.3" /> <!-- Sealed Tallum Tunic Texture -->
-				<item id="5486" min="1" max="1" chance="0.3" /> <!-- Sealed Dark Crystal Robe Fabric -->
-				<item id="5487" min="1" max="1" chance="0.3" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="5488" min="1" max="1" chance="0.3" /> <!-- Sealed Majestic Robe Fabric -->
-			</drop>
-			<spoil>
-				<item id="1873" min="1" max="1" chance="64.36" /> <!-- Silver Nugget -->
-				<item id="5354" min="1" max="1" chance="1.179" /> <!-- Recipe: Sealed Tallum Stockings (60%) -->
-				<item id="5346" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Tallum Tunic (60%) -->
-				<item id="5348" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Dark Crystal Robe (60%) -->
-				<item id="5350" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Robe of Nightmare (60%) -->
-				<item id="5352" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Majestic Robe (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21911" level="80" type="Monster" name="Nephilim High Priest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -575,10 +641,43 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1064" max="2489" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2311">
+					<item id="5520" min="1" max="1" chance="23.1665" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
+					<item id="5521" min="1" max="1" chance="16.3472" /> <!-- Sealed Tallum Plate Armor Pattern -->
+					<item id="5522" min="1" max="1" chance="12.2345" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="1" max="1" chance="12.2345" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="5524" min="1" max="1" chance="35.4084" /> <!-- Sealed Dark Crystal Gaiter Pattern -->
+					<item id="5316" min="1" max="1" chance="0.0612" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5311" min="1" max="1" chance="0.0612" /> <!-- Sealed Armor of Nightmare -->
+					<item id="5293" min="1" max="1" chance="0.0931" /> <!-- Sealed Tallum Plate Armor -->
+					<item id="5287" min="1" max="1" chance="0.1513" /> <!-- Sealed Dark Crystal breastplate -->
+					<item id="5288" min="1" max="1" chance="0.2421" /> <!-- Sealed Dark Crystal Gaiters -->
+				</group>
+				<group chance="47.0809">
+					<item id="1875" min="1" max="1" chance="5.8772" /> <!-- Stone of Purity -->
+					<item id="1874" min="1" max="1" chance="5.8772" /> <!-- Oriharukon Ore -->
+					<item id="1870" min="1" max="1" chance="88.1575" /> <!-- Coal -->
+					<item id="90012" min="1" max="1" chance="0.0881" /> <!-- Low-grade Life Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1873" min="1" max="1" chance="31.4889" /> <!-- Silver Nugget -->
+				<item id="5416" min="1" max="1" chance="0.085" /> <!-- Recipe: Sealed Dark Crystal Breastplate (60%) -->
+				<item id="5418" min="1" max="1" chance="0.0581" /> <!-- Recipe: Sealed Tallum Plate Armor (60%) -->
+				<item id="5420" min="1" max="1" chance="0.0382" /> <!-- Recipe: Sealed Armor of Nightmare (60%) -->
+				<item id="5422" min="1" max="1" chance="0.0382" /> <!-- Recipe: Sealed Majestic Plate Armor (60%) -->
+				<item id="5424" min="1" max="1" chance="0.1362" /> <!-- Recipe: Sealed Dark Crystal Gaiters (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="44" />
@@ -592,33 +691,6 @@
 			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
 			<skill id="4285" level="5" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5287" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal breastplate -->
-				<item id="5288" min="1" max="1" chance="0.003" /> <!-- Sealed Dark Crystal Gaiters -->
-				<item id="5293" min="1" max="1" chance="0.003" /> <!-- Sealed Tallum Plate Armor -->
-				<item id="5311" min="1" max="1" chance="0.0009" /> <!-- Sealed Armor of Nightmare -->
-				<item id="5316" min="1" max="1" chance="0.0009" /> <!-- Sealed Majestic Plate Armor -->
-				<item id="57" min="2780" max="6486" chance="70" /> <!-- Adena -->
-				<item id="1870" min="3" max="9" chance="20.28" /> <!-- Coal -->
-				<item id="1875" min="1" max="1" chance="8.134" /> <!-- Stone of Purity -->
-				<item id="1874" min="1" max="1" chance="8.076" /> <!-- Oriharukon Ore -->
-				<item id="5524" min="1" max="1" chance="0.75" /> <!-- Sealed Dark Crystal Gaiter Pattern -->
-				<item id="5523" min="1" max="1" chance="0.3" /> <!-- Sealed Majestic Plate Armor Pattern -->
-				<item id="5522" min="1" max="1" chance="0.3" /> <!-- Sealed Armor of Nightmare Pattern -->
-				<item id="5521" min="1" max="1" chance="0.3" /> <!-- Sealed Tallum Plate Armor Pattern -->
-				<item id="5520" min="1" max="1" chance="0.3" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
-				<item id="90012" min="1" max="1" chance="0.3" /> <!-- Common Life Stone -->
-			</drop>
-			<spoil>
-				<item id="1873" min="1" max="1" chance="86.78" /> <!-- Silver Nugget -->
-				<item id="5424" min="1" max="1" chance="1.155" /> <!-- Recipe: Sealed Dark Crystal Gaiters (60%) -->
-				<item id="5416" min="1" max="1" chance="0.75" /> <!-- Recipe: Sealed Dark Crystal Breastplate (60%) -->
-				<item id="5418" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Tallum Plate Armor (60%) -->
-				<item id="5420" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Armor of Nightmare (60%) -->
-				<item id="5422" min="1" max="1" chance="0.3" /> <!-- Recipe: Sealed Majestic Plate Armor (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21912" level="80" type="Monster" name="Nephilim Escort">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -630,10 +702,38 @@
 				<walk ground="65" />
 				<run ground="200" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1064" max="2489" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.7617">
+					<item id="5525" min="1" max="1" chance="28.0789" /> <!-- Sealed Dark Crystal Helmet Design -->
+					<item id="5526" min="1" max="1" chance="28.0789" /> <!-- Sealed Tallum Helmet Design -->
+					<item id="5527" min="1" max="1" chance="21.7172" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5528" min="1" max="1" chance="21.7172" /> <!-- Sealed Majestic Circlet Design -->
+					<item id="5289" min="1" max="1" chance="0.2039" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5294" min="1" max="1" chance="0.2039" /> <!-- Sealed Tallum Helmet -->
+				</group>
+				<group chance="39.3908">
+					<item id="1865" min="1" max="3" chance="35.1229" /> <!-- Varnish -->
+					<item id="1864" min="4" max="12" chance="26.3422" /> <!-- Stem -->
+					<item id="1878" min="2" max="6" chance="8.4295" /> <!-- Durable Braid -->
+					<item id="1895" min="1" max="1" chance="30.1054" /> <!-- Metallic Fiber -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1875" min="1" max="1" chance="6.2978" /> <!-- Stone of Purity -->
+				<item id="5426" min="1" max="1" chance="0.2715" /> <!-- Recipe: Sealed Dark Crystal Helmet (60%) -->
+				<item id="5428" min="1" max="1" chance="0.2715" /> <!-- Recipe: Sealed Tallum Helmet (60%) -->
+				<item id="5430" min="1" max="1" chance="0.1789" /> <!-- Recipe: Sealed Helm of Nightmare (60%) -->
+				<item id="5432" min="1" max="1" chance="0.1789" /> <!-- Recipe: Sealed Majestic Circlet (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="48" />
@@ -648,28 +748,6 @@
 			<skill id="4287" level="3" /> <!-- Hold Resistance -->
 			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="5289" min="1" max="1" chance="0.03" /> <!-- Sealed Dark Crystal Helmet -->
-				<item id="5294" min="1" max="1" chance="0.03" /> <!-- Sealed Tallum Helmet -->
-				<item id="57" min="2780" max="6486" chance="70" /> <!-- Adena -->
-				<item id="1878" min="2" max="6" chance="9.671" /> <!-- Durable Braid -->
-				<item id="1865" min="9" max="27" chance="6.709" /> <!-- Varnish -->
-				<item id="1895" min="3" max="9" chance="4.916" /> <!-- Metallic Fiber -->
-				<item id="1864" min="32" max="96" chance="3.819" /> <!-- Stem -->
-				<item id="5525" min="1" max="1" chance="1.424" /> <!-- Sealed Dark Crystal Helmet Design -->
-				<item id="5526" min="1" max="1" chance="1.393" /> <!-- Sealed Tallum Helmet Design -->
-				<item id="5527" min="1" max="1" chance="1.183" /> <!-- Sealed Helm of Nightmare Design -->
-				<item id="5528" min="1" max="1" chance="1.129" /> <!-- Sealed Majestic Circlet Design -->
-			</drop>
-			<spoil>
-				<item id="1875" min="1" max="1" chance="53.56" /> <!-- Stone of Purity -->
-				<item id="5428" min="1" max="1" chance="2.231" /> <!-- Recipe: Sealed Tallum Helmet (60%) -->
-				<item id="5426" min="1" max="1" chance="2.221" /> <!-- Recipe: Sealed Dark Crystal Helmet (60%) -->
-				<item id="5432" min="1" max="1" chance="1.491" /> <!-- Recipe: Sealed Majestic Circlet (60%) -->
-				<item id="5430" min="1" max="1" chance="1.484" /> <!-- Recipe: Sealed Helm of Nightmare (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21913" level="85" type="Folk" name="Lilith" title="Apostle">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -681,8 +759,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="223" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -694,14 +772,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -719,8 +798,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -738,8 +817,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -757,8 +836,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -770,14 +849,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -795,8 +875,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -814,8 +894,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -833,8 +913,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -852,8 +932,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -871,8 +951,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -890,8 +970,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -909,8 +989,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -928,8 +1008,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -947,8 +1027,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -966,8 +1046,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -985,8 +1065,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1004,8 +1084,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1023,8 +1103,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1042,8 +1122,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1061,8 +1141,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1080,8 +1160,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1099,8 +1179,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1118,8 +1198,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1137,8 +1217,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1156,8 +1236,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1171,8 +1251,8 @@
 		<acquire exp="406258" sp="12188" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3076.85475" hpRegen="8.5" mp="3416.952" mpRegen="3" />
-			<attack physical="940.9565" magical="661.831856" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.9783" magical="237.312" />
+			<attack physical="940.9565" magical="661.831856" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="355.9783" magical="237.312" evasion="14" />
 			<speed>
 				<walk ground="20" />
 				<run ground="175" />
@@ -1203,8 +1283,8 @@
 		<acquire exp="616457" sp="18494" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2075.9586666667" hpRegen="8.5" mp="3484.677" mpRegen="3" />
-			<attack physical="1055.28566" magical="720.6233026" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="349.77477" magical="255.95" />
+			<attack physical="1055.28566" magical="720.6233026" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="349.77477" magical="255.95" evasion="14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="175" />
@@ -1236,8 +1316,8 @@
 		<acquire exp="604623" sp="18139" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2075.9586666667" hpRegen="8.5" mp="3484.677" mpRegen="3" />
-			<attack physical="1055.28566" magical="720.6233026" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="349.77477" magical="255.95" />
+			<attack physical="1055.28566" magical="720.6233026" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="349.77477" magical="255.95" evasion="14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="175" />
@@ -1270,8 +1350,8 @@
 		<acquire exp="644429" sp="19333" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2075.9586666667" hpRegen="8.5" mp="3484.677" mpRegen="3" />
-			<attack physical="1055.28566" magical="720.6233026" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="349.77477" magical="255.95" />
+			<attack physical="1055.28566" magical="720.6233026" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="349.77477" magical="255.95" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="175" />
@@ -1303,8 +1383,8 @@
 		<acquire exp="816485" sp="24495" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1574.4688125" hpRegen="8.5" mp="3554.208" mpRegen="3" />
-			<attack physical="1099.423617" magical="750.7638096" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="353.86144" magical="258.94045" />
+			<attack physical="1099.423617" magical="750.7638096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -1338,8 +1418,8 @@
 		<acquire exp="826818" sp="24805" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1574.4688125" hpRegen="8.5" mp="3554.208" mpRegen="3" />
-			<attack physical="1099.423617" magical="750.7638096" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="353.86144" magical="258.94045" />
+			<attack physical="1099.423617" magical="750.7638096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" evasion="14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="175" />
@@ -1371,8 +1451,8 @@
 		<acquire exp="836463" sp="25094" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1574.4688125" hpRegen="8.5" mp="3554.208" mpRegen="3" />
-			<attack physical="1099.423617" magical="750.7638096" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="353.86144" magical="258.94045" />
+			<attack physical="1099.423617" magical="750.7638096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" evasion="14" />
 			<speed>
 				<walk ground="43" />
 				<run ground="175" />
@@ -1404,8 +1484,8 @@
 		<acquire exp="827507" sp="24826" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1574.4688125" hpRegen="8.5" mp="3554.208" mpRegen="3" />
-			<attack physical="1099.423617" magical="750.7638096" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="353.86144" magical="258.94045" />
+			<attack physical="1099.423617" magical="750.7638096" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="175" />
@@ -1442,8 +1522,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1461,8 +1541,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1480,8 +1560,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1499,8 +1579,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1518,8 +1598,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1537,8 +1617,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1556,8 +1636,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1575,8 +1655,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1594,8 +1674,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1613,8 +1693,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1632,8 +1712,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1651,8 +1731,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1678,8 +1758,8 @@
 		<equipment rhand="3939" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17382.03" hpRegen="6.5" mp="2959.74" mpRegen="2.4" />
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -1702,50 +1782,94 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="357" max="834" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5204">
+					<item id="6343" min="1" max="1" chance="24.4929" /> <!-- Sealed Phoenix Necklace Beads -->
+					<item id="6341" min="1" max="1" chance="31.684" /> <!-- Sealed Phoenix Earring Gemstone -->
+					<item id="6345" min="1" max="1" chance="43.8231" /> <!-- Sealed Phoenix Ring Gemstone -->
+				</group>
+				<group chance="3.9741">
+					<item id="1880" min="1" max="1" chance="30" /> <!-- Steel -->
+					<item id="1874" min="1" max="1" chance="20" /> <!-- Oriharukon Ore -->
+					<item id="1879" min="1" max="1" chance="50" /> <!-- Cokes -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1875" min="1" max="1" chance="1.3568" /> <!-- Stone of Purity -->
+				<item id="4042" min="1" max="1" chance="0.3392" /> <!-- Enria -->
+				<item id="4039" min="1" max="1" chance="0.6784" /> <!-- Mold Glue -->
+				<item id="4040" min="1" max="1" chance="0.407" /> <!-- Mold Lubricant -->
+				<item id="4041" min="1" max="1" chance="0.177" /> <!-- Mold Hardener -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="28.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="5313" min="1" max="1" chance="0.01" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="5318" min="1" max="1" chance="0.01" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5514" min="1" max="1" chance="1.672" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5515" min="1" max="1" chance="1.619" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="57" min="2102" max="4904" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="0.5" /> <!-- Gemstone (A-grade) -->
-			</drop>
-			<spoil>
-				<item id="5515" min="1" max="1" chance="7.595" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="5514" min="1" max="1" chance="7.504" /> <!-- Sealed Gauntlets of Nightmare Design -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21960" level="85" type="Folk" name="Lord Ishka" title="Apostle of the Valley">
 		<!-- AUTO GENERATED NPC TODO: FIX IT SEARCH HOW TO ADD TROPHIES -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="1472" /> <!-- Dreadbane -->
 		<acquire exp="1458078" sp="43743" attributeExp="1530" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="280292" hpRegen="10.5" mp="3413" mpRegen="3.6" />
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
 		</stats>
 		<status canBeSown="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="359" max="839" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1153">
+					<item id="5545" min="1" max="1" chance="3.8924" /> <!-- Dark Legion's Edge Blade -->
+					<item id="5537" min="1" max="1" chance="3.8924" /> <!-- Soul Separator Head -->
+					<item id="5534" min="1" max="1" chance="3.8951" /> <!-- Soul Bow Shaft -->
+					<item id="5546" min="1" max="1" chance="4.2755" /> <!-- Sword of Miracles Edge -->
+					<item id="5541" min="1" max="1" chance="3.8909" /> <!-- Tallum Glaive Edge -->
+					<item id="5538" min="1" max="1" chance="3.8917" /> <!-- Dragon Grinder Edge -->
+					<item id="5532" min="1" max="1" chance="4.7845" /> <!-- Meteor Shower Head -->
+					<item id="8331" min="1" max="1" chance="24.2053" /> <!-- Infernal Master Blade -->
+					<item id="8346" min="1" max="1" chance="23.9216" /> <!-- Destroyer Hammer Piece -->
+					<item id="8342" min="1" max="1" chance="19.4582" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="5545" min="1" max="1" chance="3.8924" /> <!-- Dark Legion's Edge Blade -->
+				</group>
+				<group chance="1.0462">
+					<item id="1875" min="1" max="1" chance="45.8624" /> <!-- Stone of Purity -->
+					<item id="4042" min="1" max="1" chance="11.4656" /> <!-- Enria -->
+					<item id="4039" min="1" max="1" chance="22.9312" /> <!-- Mold Glue -->
+					<item id="4040" min="1" max="1" chance="13.7587" /> <!-- Mold Lubricant -->
+					<item id="4041" min="1" max="1" chance="5.9821" /> <!-- Mold Hardener -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5444" min="1" max="1" chance="0.0028" /> <!-- Recipe: Carnage Bow (60%) -->
+				<item id="5446" min="1" max="1" chance="0.0028" /> <!-- Recipe: Bloody Orchid (60%) -->
+				<item id="5452" min="1" max="1" chance="0.0028" /> <!-- Recipe: Blood Tornado (60%) -->
+				<item id="5458" min="1" max="1" chance="0.0028" /> <!-- Recipe: Halberd (60%) -->
+				<item id="5460" min="1" max="1" chance="0.0028" /> <!-- Recipe: Dasparion's Staff (60%) -->
+				<item id="5468" min="1" max="1" chance="0.0028" /> <!-- Recipe: Elemental Sword (60%) -->
+				<item id="5470" min="1" max="1" chance="0.0028" /> <!-- Recipe: Tallum Blade (60%) -->
+				<item id="8487" min="1" max="1" chance="0.014" /> <!-- Recipe: Destroyer Hammer (60%) -->
+				<item id="5434" min="1" max="1" chance="0.0019" /> <!-- Recipe: Dragon Slayer (60%) -->
+				<item id="5440" min="1" max="1" chance="0.0019" /> <!-- Recipe: Elysian (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4085" max="9532" chance="70" /> <!-- Adena -->
-				<item id="1873" min="1" max="1" chance="1.818" /> <!-- Earth Spirit Evolution Stone -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="21961" level="85" type="Folk" name="Pachycephalosaurus">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -1757,10 +1881,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="237" max="554" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.6688">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1776,10 +1910,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="246" max="574" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.8034">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1795,10 +1939,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="246" max="574" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.8034">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1814,10 +1968,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="255" max="596" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.9494">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1833,10 +1997,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="266" max="621" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.1081">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1852,10 +2026,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="266" max="621" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.1081">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1871,10 +2055,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="274" max="639" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.2309">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1890,10 +2084,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="274" max="639" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.2309">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1909,10 +2113,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="330" max="771" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.2795">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1928,10 +2142,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="330" max="771" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.2795">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1947,10 +2171,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="341" max="797" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.3892">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1966,10 +2200,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="341" max="797" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.3892">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -1985,10 +2229,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="352" max="820" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.4897">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2004,10 +2258,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="352" max="821" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.4944">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2023,10 +2287,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="352" max="821" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.4944">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2042,10 +2316,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="353" max="824" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.5076">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2061,10 +2345,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="353" max="824" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.5076">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2080,10 +2374,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="354" max="827" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.5197">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2099,10 +2403,20 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="354" max="827" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.5197">
+					<item id="57" min="1" max="1" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2119,7 +2433,7 @@
 		<acquire exp="30" sp="1" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="41.145" hpRegen="2" mp="44.247" mpRegen="0.9" />
-			<attack physical="8.47458" magical="5.78704" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="8.47458" magical="5.78704" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="44.44444" magical="32.52252" />
 			<speed>
 				<walk ground="60" />
@@ -2129,26 +2443,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status undying="false" canBeSown="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5" max="13" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="13.223">
+					<item id="18" min="1" max="1" chance="58.5106" /> <!-- Leather Shield -->
+					<item id="41" min="1" max="1" chance="41.4894" /> <!-- Cloth Cap -->
+				</group>
+				<group chance="1.8104">
+					<item id="1871" min="1" max="1" chance="55.5556" /> <!-- Charcoal -->
+					<item id="1788" min="1" max="1" chance="44.4444" /> <!-- Recipe: Bow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1787" min="1" max="1" chance="3.2688" /> <!-- Recipe: Willow Staff -->
+				<item id="35" min="1" max="1" chance="22.0867" /> <!-- Cloth Shoes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
 		</collision>
 		<skillList>
-			<skill id="4416" level="4" />
+			<skill id="4416" level="4" /> <!-- Undead -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="18" min="1" max="1" chance="8.527" /> <!-- Leather Shield -->
-				<item id="41" min="1" max="1" chance="3.962" /> <!-- Cloth Cap -->
-				<item id="57" min="3" max="7" chance="70" /> <!-- Adena -->
-				<item id="1871" min="1" max="1" chance="1.885" /> <!-- Charcoal -->
-				<item id="1788" min="1" max="1" chance="1.414" /> <!-- Recipe: Bow -->
-			</drop>
-			<spoil>
-				<item id="35" min="1" max="1" chance="16.9" /> <!-- Cloth Shoes -->
-				<item id="1787" min="1" max="1" chance="2.334" /> <!-- Recipe: Willow Staff -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21982" level="3" type="Monster" name="Elder Grey Keltir">
 		<parameters>
@@ -2161,7 +2481,7 @@
 		<acquire exp="89" sp="3" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="60.135" hpRegen="2" mp="60.501" mpRegen="0.9" />
-			<attack physical="10.24492" magical="6.99595" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="10.24492" magical="6.99595" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="47.91652" magical="35.06323" />
 			<speed>
 				<walk ground="60" />
@@ -2174,26 +2494,32 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7" max="18" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="17.5123">
+					<item id="35" min="1" max="1" chance="7.9848" /> <!-- Cloth Shoes -->
+					<item id="36" min="1" max="1" chance="31.9392" /> <!-- Leather Sandals -->
+					<item id="48" min="1" max="1" chance="31.9392" /> <!-- Short Gloves -->
+					<item id="1121" min="1" max="1" chance="28.1368" /> <!-- Apprentice's Shoes -->
+				</group>
+				<group chance="5.8253">
+					<item id="1868" min="1" max="1" chance="47.3684" /> <!-- Thread -->
+					<item id="1060" min="1" max="1" chance="52.6316" /> <!-- HP Replenishing Potion -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1867" min="1" max="1" chance="7.4732" /> <!-- Animal Skin -->
+				<item id="1121" min="1" max="3" chance="80.0704" /> <!-- Apprentice's Shoes -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="35" min="1" max="1" chance="3.848" /> <!-- Cloth Shoes -->
-				<item id="36" min="1" max="1" chance="3.104" /> <!-- Leather Sandals -->
-				<item id="48" min="1" max="1" chance="2.582" /> <!-- Short Gloves -->
-				<item id="1121" min="1" max="1" chance="1.896" /> <!-- Apprentice's Shoes -->
-				<item id="57" min="5" max="12" chance="70" /> <!-- Adena -->
-				<item id="1060" min="1" max="1" chance="6.908" /> <!-- Healing Potion -->
-				<item id="1868" min="1" max="1" chance="6.199" /> <!-- Thread -->
-			</drop>
-			<spoil>
-				<item id="1121" min="13" max="13" chance="73.09" /> <!-- Apprentice's Shoes -->
-				<item id="1867" min="1" max="1" chance="6.784" /> <!-- Animal Skin -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21983" level="4" type="Monster" name="Black Wolf">
 		<parameters>
@@ -2210,7 +2536,7 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11.24892" magical="7.68155" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="11.24892" magical="7.68155" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="49.73343" magical="36.39277" />
 			<hitTime>390</hitTime>
 			<abnormalResist physical="10" magical="10" />
@@ -2221,23 +2547,30 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7" max="18" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="18.1738">
+					<item id="112" min="1" max="1" chance="30.9859" /> <!-- Apprentice's Earring -->
+					<item id="116" min="1" max="1" chance="46.0094" /> <!-- Magic Ring -->
+					<item id="118" min="1" max="1" chance="23.0047" /> <!-- Magic Necklace -->
+				</group>
+				<group chance="2.9433">
+					<item id="1867" min="1" max="1" chance="62.5" /> <!-- Animal Skin -->
+					<item id="1788" min="1" max="1" chance="37.5" /> <!-- Recipe: Bow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1787" min="1" max="1" chance="4.4839" /> <!-- Recipe: Willow Staff -->
+				<item id="118" min="1" max="1" chance="16.9846" /> <!-- Magic Necklace -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="1" min="1" max="1" chance="4.965" /> <!-- Short Sword -->
-				<item id="57" min="8" max="20" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="1" chance="5.36" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="3.567" /> <!-- Animal Skin -->
-				<item id="1871" min="1" max="1" chance="2.728" /> <!-- Charcoal -->
-				<item id="1786" min="1" max="1" chance="2.098" /> <!-- Recipe: Broadsword (100 %) -->
-			</drop>
-			<spoil>
-				<item id="1867" min="12" max="12" chance="11.18" /> <!-- Animal Skin -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21984" level="5" type="Monster" name="Elder Black Wolf">
 		<parameters>
@@ -2250,7 +2583,7 @@
 		<acquire exp="147" sp="5" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="84.189" hpRegen="2" mp="76.755" mpRegen="0.9" />
-			<attack physical="12.34006" magical="8.42666" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="12.34006" magical="8.42666" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="51.60553" magical="37.76269" />
 			<speed>
 				<walk ground="60" />
@@ -2262,24 +2595,30 @@
 		<skillList>
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="14" max="34" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.9996">
+					<item id="4" min="1" max="1" chance="50" /> <!-- Club -->
+					<item id="7" min="1" max="1" chance="50" /> <!-- Apprentice's Rod -->
+				</group>
+				<group chance="6.484">
+					<item id="1868" min="1" max="1" chance="52.6316" /> <!-- Thread -->
+					<item id="1871" min="1" max="1" chance="26.3158" /> <!-- Charcoal -->
+					<item id="1787" min="1" max="1" chance="21.0526" /> <!-- Recipe: Willow Staff -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1788" min="1" max="1" chance="8.3183" /> <!-- Recipe: Bow -->
+				<item id="1864" min="1" max="1" chance="20.7957" /> <!-- Stem -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="4" min="1" max="1" chance="3.102" /> <!-- Club -->
-				<item id="7" min="1" max="1" chance="3.102" /> <!-- Apprentice's Rod -->
-				<item id="57" min="11" max="25" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="1" chance="8.634" /> <!-- Thread -->
-				<item id="1871" min="1" max="1" chance="4.243" /> <!-- Charcoal -->
-				<item id="1787" min="1" max="1" chance="3.429" /> <!-- Recipe: Willow Staff -->
-			</drop>
-			<spoil>
-				<item id="1864" min="1" max="1" chance="20.02" /> <!-- Stem -->
-				<item id="1788" min="1" max="1" chance="8.35" /> <!-- Recipe: Bow -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21985" level="16" type="Monster" name="Mountain Werewolf">
 		<race>HUMANOID</race>
@@ -2287,7 +2626,7 @@
 		<acquire exp="472" sp="15" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="277.887" hpRegen="2.5" mp="174.279" mpRegen="1.2" />
-			<attack physical="32.16396" magical="21.96382" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="32.16396" magical="21.96382" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="76.08628" magical="55.67663" />
 			<speed>
 				<walk ground="50" />
@@ -2295,6 +2634,32 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="54" max="127" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2453">
+					<item id="24" min="1" max="1" chance="19.2424" /> <!-- Bone Breastplate -->
+					<item id="31" min="1" max="1" chance="30.7576" /> <!-- Bone Gaiters -->
+					<item id="390" min="1" max="1" chance="19.2424" /> <!-- Cotton Shirt -->
+					<item id="412" min="1" max="1" chance="30.7576" /> <!-- Cotton Pants -->
+				</group>
+				<group chance="14.9642">
+					<item id="1867" min="1" max="1" chance="16.2602" /> <!-- Animal Skin -->
+					<item id="1868" min="1" max="1" chance="24.3902" /> <!-- Thread -->
+					<item id="1871" min="1" max="1" chance="12.1951" /> <!-- Charcoal -->
+					<item id="1864" min="1" max="1" chance="24.3902" /> <!-- Stem -->
+					<item id="1869" min="1" max="1" chance="12.1951" /> <!-- Iron Ore -->
+					<item id="1866" min="1" max="1" chance="8.1301" /> <!-- Suede -->
+					<item id="1817" min="1" max="1" chance="2.4391" /> <!-- Recipe: Cord -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1872" min="1" max="1" chance="34.5971" /> <!-- Animal Bone -->
+				<item id="1872" min="1" max="1" chance="34.5971" /> <!-- Animal Bone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="26" />
@@ -2302,25 +2667,6 @@
 		<skillList>
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="24" min="1" max="1" chance="0.3" /> <!-- Bone Breastplate -->
-				<item id="31" min="1" max="1" chance="0.3" /> <!-- Bone Gaiters -->
-				<item id="390" min="1" max="1" chance="0.3" /> <!-- Cotton Shirt -->
-				<item id="412" min="1" max="1" chance="0.3" /> <!-- Cotton Pants -->
-				<item id="57" min="32" max="75" chance="70" /> <!-- Adena -->
-				<item id="1864" min="1" max="1" chance="4.364" /> <!-- Stem -->
-				<item id="1868" min="1" max="1" chance="4.312" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="2.851" /> <!-- Animal Skin -->
-				<item id="1869" min="1" max="1" chance="2.115" /> <!-- Iron Ore -->
-				<item id="1871" min="1" max="1" chance="2.11" /> <!-- Charcoal -->
-				<item id="1866" min="1" max="1" chance="1.503" /> <!-- Suede -->
-				<item id="1817" min="1" max="1" chance="0.3" /> <!-- Recipe: Cord -->
-			</drop>
-			<spoil>
-				<item id="1872" min="1" max="1" chance="41.1" /> <!-- Animal Bone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21986" level="8" type="Monster" name="Mountain Fungus">
 		<race>PLANT</race>
@@ -2328,7 +2674,7 @@
 		<acquire exp="354" sp="11" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="131.031" hpRegen="2" mp="102.039" mpRegen="0.9" />
-			<attack physical="16.20165" magical="11.06363" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="16.20165" magical="11.06363" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="57.56203" magical="42.1214" />
 			<speed>
 				<walk ground="70" />
@@ -2336,6 +2682,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="42" max="98" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.3473">
+					<item id="20" min="1" max="1" chance="58.8757" /> <!-- Buckler -->
+					<item id="43" min="1" max="1" chance="41.1243" /> <!-- Wooden Helmet -->
+				</group>
+				<group chance="24.5015">
+					<item id="1869" min="1" max="1" chance="20" /> <!-- Iron Ore -->
+					<item id="1872" min="1" max="1" chance="26.6667" /> <!-- Animal Bone -->
+					<item id="1831" min="1" max="1" chance="53.3333" /> <!-- Antidote -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1872" min="1" max="1" chance="39.815" /> <!-- Animal Bone -->
+				<item id="1872" min="1" max="1" chance="39.815" /> <!-- Animal Bone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="22.5" />
@@ -2349,20 +2715,6 @@
 			<skill id="4279" level="1" /> <!-- Fire Vulnerability -->
 			<skill id="4277" level="5" /> <!-- Poison Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="29" min="1" max="1" chance="3.594" /> <!-- Leather Pants -->
-				<item id="22" min="1" max="1" chance="2.347" /> <!-- Leather Shirt -->
-				<item id="57" min="25" max="61" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="1" chance="8.247" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="5.428" /> <!-- Animal Skin -->
-				<item id="1871" min="1" max="1" chance="4.164" /> <!-- Charcoal -->
-			</drop>
-			<spoil>
-				<item id="1864" min="1" max="1" chance="51.39" /> <!-- Stem -->
-				<item id="1866" min="1" max="1" chance="16.21" /> <!-- Suede -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21987" level="17" type="Monster" name="Muertos Fighter">
 		<race>HUMANOID</race>
@@ -2370,7 +2722,7 @@
 		<acquire exp="500" sp="15" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="298.143" hpRegen="2.5" mp="185.115" mpRegen="1.2" />
-			<attack physical="34.8979" magical="23.83074" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="34.8979" magical="23.83074" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="78.68469" magical="57.57804" />
 			<speed>
 				<walk ground="36" />
@@ -2378,6 +2730,27 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="56" max="132" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0292">
+					<item id="176" min="1" max="1" chance="50" /> <!-- Apprentice's Staff -->
+					<item id="2501" min="1" max="1" chance="50" /> <!-- Bone Club -->
+				</group>
+				<group chance="5.9525">
+					<item id="1873" min="1" max="1" chance="22.2222" /> <!-- Silver Nugget -->
+					<item id="1876" min="1" max="1" chance="11.1111" /> <!-- Mithril Ore -->
+					<item id="1865" min="1" max="1" chance="55.5556" /> <!-- Varnish -->
+					<item id="2140" min="1" max="1" chance="11.1111" /> <!-- Recipe: High-grade Suede -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1869" min="1" max="1" chance="26.8691" /> <!-- Iron Ore -->
+				<item id="2013" min="1" max="1" chance="0.5799" /> <!-- Forest Bow Shaft -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
@@ -2385,21 +2758,6 @@
 		<skillList>
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="176" min="1" max="1" chance="0.03" /> <!-- Apprentice's Staff -->
-				<item id="2501" min="1" max="1" chance="0.03" /> <!-- Bone Club -->
-				<item id="57" min="33" max="78" chance="70" /> <!-- Adena -->
-				<item id="1865" min="1" max="1" chance="3.982" /> <!-- Varnish -->
-				<item id="1873" min="1" max="1" chance="1.605" /> <!-- Silver Nugget -->
-				<item id="1876" min="1" max="1" chance="0.75" /> <!-- Mithril Ore -->
-				<item id="2140" min="1" max="1" chance="0.75" /> <!-- Recipe: High-grade Suede -->
-			</drop>
-			<spoil>
-				<item id="1869" min="1" max="1" chance="33.53" /> <!-- Iron Ore -->
-				<item id="2013" min="1" max="1" chance="0.75" /> <!-- Forest Bow Shaft -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21988" level="18" type="Monster" name="Muertos Captain">
 		<race>HUMANOID</race>
@@ -2407,7 +2765,7 @@
 		<acquire exp="529" sp="16" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="317.766" hpRegen="2.5" mp="193.242" mpRegen="1.2" />
-			<attack physical="37.82932" magical="25.83252" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="37.82932" magical="25.83252" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="81.34791" magical="59.52687" />
 			<speed>
 				<walk ground="36" />
@@ -2415,6 +2773,26 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="58" max="136" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2614">
+					<item id="1101" min="1" max="1" chance="38.4848" /> <!-- Tunic of Devotion -->
+					<item id="1104" min="1" max="1" chance="61.5152" /> <!-- Stockings of Devotion -->
+				</group>
+				<group chance="14.0186">
+					<item id="1866" min="1" max="1" chance="21.5827" /> <!-- Suede -->
+					<item id="2144" min="1" max="1" chance="6.4748" /> <!-- Recipe: Synthetic Braid -->
+					<item id="1060" min="1" max="1" chance="71.9425" /> <!-- HP Replenishing Potion -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1866" min="1" max="1" chance="18.4372" /> <!-- Suede -->
+				<item id="1866" min="1" max="1" chance="18.4372" /> <!-- Suede -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
@@ -2422,19 +2800,6 @@
 		<skillList>
 			<skill id="4416" level="6" /> <!-- Humanoid -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="1104" min="1" max="1" chance="0.75" /> <!-- Stockings of Devotion -->
-				<item id="1101" min="1" max="1" chance="0.3" /> <!-- Tunic of Devotion -->
-				<item id="57" min="34" max="81" chance="70" /> <!-- Adena -->
-				<item id="1060" min="1" max="1" chance="12.39" /> <!-- HP Replenishing Potion -->
-				<item id="1866" min="1" max="1" chance="3.655" /> <!-- Suede -->
-				<item id="2144" min="1" max="1" chance="1.054" /> <!-- Recipe: Synthetic Braid -->
-			</drop>
-			<spoil>
-				<item id="1866" min="1" max="1" chance="22.28" /> <!-- Suede -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="21989" level="85" type="Folk" name="Ghost of the Tower">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -2446,8 +2811,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2465,10 +2830,34 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="113" max="264" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2612">
+					<item id="135" min="1" max="1" chance="0.0514" /> <!-- Samurai Long Sword -->
+					<item id="2115" min="1" max="1" chance="7.2219" /> <!-- Samurai Long Sword Blade -->
+					<item id="2952" min="1" max="1" chance="92.7267" /> <!-- Demon's Boot Fabric -->
+				</group>
+				<group chance="15.7236">
+					<item id="1869" min="1" max="1" chance="50.5444" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="5.0544" /> <!-- Steel -->
+					<item id="2231" min="1" max="1" chance="0.2179" /> <!-- Recipe: Full Plate Armor -->
+					<item id="2508" min="1" max="1" chance="42.1203" /> <!-- Cursed Bone -->
+					<item id="3005" min="1" max="1" chance="2.063" /> <!-- Recipe: Demon's Boots -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1874" min="1" max="1" chance="3.5874" /> <!-- Oriharukon Ore -->
+				<item id="4042" min="1" max="1" chance="0.8968" /> <!-- Enria -->
+				<item id="4039" min="1" max="1" chance="1.7937" /> <!-- Mold Glue -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2484,8 +2873,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2497,14 +2886,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="284" /> <!-- Dark Elven Longbow -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2522,8 +2912,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2541,8 +2931,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2554,14 +2944,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="79" /> <!-- Damascus Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2579,10 +2970,32 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="222" max="517" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.142">
+					<item id="95" min="1" max="1" chance="0.8486" /> <!-- Poleaxe -->
+					<item id="2093" min="1" max="1" chance="99.1514" /> <!-- Poleaxe Blade -->
+				</group>
+				<group chance="9.5321">
+					<item id="1869" min="1" max="1" chance="90.5832" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="9.0583" /> <!-- Steel -->
+					<item id="2331" min="1" max="1" chance="0.2107" /> <!-- Recipe: Poleaxe -->
+					<item id="2360" min="1" max="1" chance="0.1478" /> <!-- Recipe: Orcish Poleaxe -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1874" min="1" max="1" chance="2.1836" /> <!-- Oriharukon Ore -->
+				<item id="4042" min="1" max="1" chance="0.5459" /> <!-- Enria -->
+				<item id="4039" min="1" max="1" chance="1.0918" /> <!-- Mold Glue -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2592,16 +3005,40 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="946" lhand="945" /> <!-- Skeleton Dagger / Skeleton Buckler -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="230" max="540" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1527">
+					<item id="283" min="1" max="1" chance="0.8227" /> <!-- Akat Longbow -->
+					<item id="2109" min="1" max="1" chance="99.1773" /> <!-- Akat Longbow Shaft -->
+				</group>
+				<group chance="18.2356">
+					<item id="1869" min="1" max="1" chance="39.4862" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="3.9486" /> <!-- Steel -->
+					<item id="2347" min="1" max="1" chance="0.0918" /> <!-- Recipe: Akat Longbow -->
+					<item id="2360" min="1" max="1" chance="0.0644" /> <!-- Recipe: Orcish Poleaxe -->
+					<item id="1343" min="10" max="30" chance="56.409" /> <!-- Silver Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1874" min="1" max="1" chance="2.2762" /> <!-- Oriharukon Ore -->
+				<item id="4042" min="1" max="1" chance="0.569" /> <!-- Enria -->
+				<item id="4039" min="1" max="1" chance="1.1381" /> <!-- Mold Glue -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="12" />
@@ -2611,14 +3048,15 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
+		<equipment rhand="284" /> <!-- Dark Elven Longbow -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
 			<speed>
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -2636,8 +3074,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="14" />
 		</stats>
 		<status attackable="false" />
 		<collision>

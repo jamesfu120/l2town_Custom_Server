@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.gacha.UniqueGachaOpen;
 
+/**
+ * Handles the client request to open an Exclusive Unique Gacha.<br>
+ * This packet triggers the logic for processing a gacha pull and returns the result to the player.
+ */
 public class ExUniqueGachaOpen extends ClientPacket
 {
 	private int _fullInfo;

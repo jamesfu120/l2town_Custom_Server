@@ -33,6 +33,10 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
+/**
+ * Defines the AI behavior and logic for the {@code ResidenceOfKingPetram} area.<br>
+ * This script handles specific interactions and NPC behaviors within this location.
+ */
 public class ResidenceOfKingPetram extends Script
 {
 	// NPCs
@@ -45,14 +49,26 @@ public class ResidenceOfKingPetram extends Script
 	private static final SkillHolder EARTH_FURY = new SkillHolder(50059, 1);
 	private static final SkillHolder TEST = new SkillHolder(5712, 1);
 	
+	/**
+	 * Initializes the {@code ResidenceOfKingPetram} script.<br>
+	 * This constructor registers specific IDs for attacks and kills.<br>
+	 * It sets up the behavior for {@code PETRAM}, {@code PETRAM_PIECE}, and {@code PETRAM_FRAGMENT}.
+	 */
 	public ResidenceOfKingPetram()
 	{
 		addKillId(PETRAM_PIECE, PETRAM_FRAGMENT);
 		addAttackId(PETRAM);
 	}
 	
+	/**
+	 * Handles specific script events for the residence area.<br>
+	 * This method processes logic for spawning minions, supporting NPCs, and removing invulnerability.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -77,23 +93,27 @@ public class ResidenceOfKingPetram extends Script
 						world.setParameter("minion" + minionIndex, addSpawn(npc, minionData.getMinionId(), minionLocation.getX(), minionLocation.getY(), minionLocation.getZ(), minionLocation.getHeading(), false, -1, true, npc.getInstanceId()));
 					}
 					
-					startQuestTimer("SUPPORT_PETRAM", 200, npc, null);
+					startScriptTimer("SUPPORT_PETRAM", 200, npc);
 				}
 				break;
 			}
 			case "SUPPORT_PETRAM":
 			{
 				final Instance world = npc.getInstanceWorld();
-				if ((world != null) && (world.getNpc(PETRAM) != null) && !world.getNpc(PETRAM).isDead())
+				if (world != null)
 				{
-					final int stage = getHigherStage(world);
-					for (int minionIndex = 0; minionIndex < StageData.getMinionsStageData(stage).length; minionIndex++)
+					final Npc petram = world.getNpc(PETRAM);
+					if ((petram != null) && !petram.isDead())
 					{
-						world.getParameters().getObject("minion" + minionIndex, Npc.class).setTarget(world.getNpc(PETRAM));
-						world.getParameters().getObject("minion" + minionIndex, Npc.class).doCast(TEST.getSkill());
+						final int stage = getHigherStage(world);
+						for (int minionIndex = 0; minionIndex < StageData.getMinionsStageData(stage).length; minionIndex++)
+						{
+							world.getParameters().getObject("minion" + minionIndex, Npc.class).setTarget(petram);
+							world.getParameters().getObject("minion" + minionIndex, Npc.class).doCast(TEST.getSkill());
+						}
+						
+						startScriptTimer("SUPPORT_PETRAM", 10100, npc);
 					}
-					
-					startQuestTimer("SUPPORT_PETRAM", 10100, npc, null);
 				}
 				break;
 			}
@@ -127,10 +147,15 @@ public class ResidenceOfKingPetram extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Determines the highest active stage for the current instance.<br>
+	 * It checks all possible stages in descending order.<br>
+	 * Returns the index of the first true stage found.
+	 * @param world The {@code Instance} object containing the current parameters.
+	 * @return The integer value representing the highest active stage.
+	 */
 	private int getHigherStage(Instance world)
 	{
 		for (int stage = StageData.getMinionsStageData().size() - 1; stage >= 0; stage--)
@@ -144,6 +169,16 @@ public class ResidenceOfKingPetram extends Script
 		return 0;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the {@code Npc} health triggers a new stage.<br>
+	 * It updates world parameters and starts timers to spawn minions.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -155,12 +190,20 @@ public class ResidenceOfKingPetram extends Script
 				if ((npc.getCurrentHpPercent() < StageData.getHpPercents()[stage]) && !world.getParameters().getBoolean("stage" + stage, false))
 				{
 					world.setParameter("stage" + stage, true);
-					startQuestTimer("SPAWN_MINION", 100, npc, null);
+					startScriptTimer("SPAWN_MINION", 100, npc);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It checks the current stage and the number of remaining minions.<br>
+	 * If specific conditions are met, it starts a quest timer to remove invulnerability.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -174,7 +217,8 @@ public class ResidenceOfKingPetram extends Script
 		int aliveMinionsCount = 0;
 		for (int minionIndex = 0; minionIndex < StageData.getMinionsStageData(stage).length; minionIndex++)
 		{
-			if ((world.getParameters().getObject("minion" + minionIndex, Npc.class) != null) && !world.getParameters().getObject("minion" + minionIndex, Npc.class).isDead())
+			final Npc minion = world.getParameters().getObject("minion" + minionIndex, Npc.class);
+			if ((minion != null) && !minion.isDead())
 			{
 				aliveMinionsCount++;
 			}
@@ -211,7 +255,7 @@ public class ResidenceOfKingPetram extends Script
 		
 		if (breakInvul)
 		{
-			startQuestTimer("REMOVE_INVUL", 500, world.getNpc(PETRAM), null);
+			startScriptTimer("REMOVE_INVUL", 500, world.getNpc(PETRAM));
 		}
 	}
 	
@@ -303,6 +347,11 @@ public class ResidenceOfKingPetram extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the application.<br>
+	 * It initializes a new instance of {@code ResidenceOfKingPetram}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ResidenceOfKingPetram();

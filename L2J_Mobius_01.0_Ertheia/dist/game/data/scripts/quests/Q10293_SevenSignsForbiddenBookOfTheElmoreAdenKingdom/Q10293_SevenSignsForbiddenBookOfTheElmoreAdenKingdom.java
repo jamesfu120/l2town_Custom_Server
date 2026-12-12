@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom;
 
@@ -25,7 +29,7 @@ import quests.Q10292_SevenSignsGirlOfDoubt.Q10292_SevenSignsGirlOfDoubt;
 
 /**
  * Seven Signs, Forbidden Book of the Elmore-Aden Kingdom (10293)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 {
@@ -53,8 +57,6 @@ public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 		addFirstTalkId(SOPHIA3);
 		addStartNpc(ELCADIA);
 		addTalkId(ELCADIA, ELCADIA_INSTANCE, SOPHIA1, SOPHIA2, SOPHIA3, PILE_OF_BOOKS1, PILE_OF_BOOKS2, PILE_OF_BOOKS3, PILE_OF_BOOKS4, PILE_OF_BOOKS5);
-		addCondMinLevel(MIN_LEVEL, "32784-11.htm");
-		addCondCompletedQuest(Q10292_SevenSignsGirlOfDoubt.class.getSimpleName(), "32784-11.htm");
 		registerQuestItems(SOLINAS_BIOGRAPHY);
 	}
 	
@@ -71,18 +73,38 @@ public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 		switch (event)
 		{
 			case "32784-03.htm":
-			case "32784-05.html":
-			case "32861-13.html":
-			case "32863-02.html":
-			case "32863-03.html":
 			{
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "32784-04.html":
 			{
-				qs.startQuest();
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
+				break;
+			}
+			case "32784-05.html":
+			case "32863-02.html":
+			case "32863-03.html":
+			{
+				if (qs.isStarted())
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "32861-13.html":
+			{
+				if (qs.isCond(7))
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "32784-07.html":
@@ -96,13 +118,18 @@ public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 			}
 			case "REWARD":
 			{
+				if (!qs.isCond(8) || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if (player.isSubClassActive())
 				{
 					htmltext = "32784-10.html";
 				}
 				else
 				{
-					addExpAndSp(player, 15000000, 1500000);
+					addExpAndSp(player, 15000000, 3600);
 					qs.exitQuest(false, true);
 					htmltext = "32784-09.html";
 				}
@@ -128,7 +155,8 @@ public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 			case "32596-03.html":
 			case "32596-04.html":
 			{
-				if ((qs.getCond() >= 1) && (qs.getCond() < 8))
+				final int cond = qs.getCond();
+				if ((cond >= 1) && (cond < 8))
 				{
 					htmltext = event;
 				}
@@ -208,17 +236,8 @@ public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext;
-		if ((qs.getCond() >= 1) && (qs.getCond() < 8))
-		{
-			htmltext = "32863-01.html";
-		}
-		else
-		{
-			htmltext = "32863-04.html";
-		}
-		
-		return htmltext;
+		final int cond = qs.getCond();
+		return ((cond >= 1) && (cond < 8)) ? "32863-01.html" : "32863-04.html";
 	}
 	
 	@Override
@@ -236,7 +255,7 @@ public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 				}
 				else if (qs.isCreated())
 				{
-					htmltext = "32784-01.htm";
+					htmltext = canStart(player) ? "32784-01.htm" : "32784-11.htm";
 				}
 				else if (qs.isStarted())
 				{
@@ -304,7 +323,8 @@ public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 			{
 				if (qs.isStarted())
 				{
-					if ((qs.getCond() >= 1) && (qs.getCond() < 8))
+					final int cond = qs.getCond();
+					if ((cond >= 1) && (cond < 8))
 					{
 						htmltext = "32596-01.html";
 					}
@@ -401,5 +421,11 @@ public class Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		final QuestState previous = player.getQuestState(Q10292_SevenSignsGirlOfDoubt.class.getSimpleName());
+		return (player.getLevel() >= MIN_LEVEL) && (previous != null) && previous.isCompleted();
 	}
 }

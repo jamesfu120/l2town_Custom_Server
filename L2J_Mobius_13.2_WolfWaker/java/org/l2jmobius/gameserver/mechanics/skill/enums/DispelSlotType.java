@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the different types of slots that can be affected by dispel mechanics.<br>
+ * This enumeration helps identify which specific categories of effects are targeted during a {@code Dispel} action.
  * @author Sdw
  */
 public enum DispelSlotType

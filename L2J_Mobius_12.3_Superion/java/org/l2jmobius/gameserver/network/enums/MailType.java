@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Defines the different types of mail messages available in the game.<br>
+ * This enumeration is used to categorize and handle various mail contents sent to players.
  * @author Sdw
  */
 public enum MailType

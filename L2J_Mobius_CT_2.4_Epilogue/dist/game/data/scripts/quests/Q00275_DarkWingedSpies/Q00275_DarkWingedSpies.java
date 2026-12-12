@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00275_DarkWingedSpies;
 
@@ -23,12 +27,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Dark Winged Spies (275)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00275_DarkWingedSpies extends Quest
 {
@@ -47,6 +50,7 @@ public class Q00275_DarkWingedSpies extends Quest
 	private static final int MIN_LEVEL = 11;
 	private static final int FANG_PRICE = 60;
 	private static final int MAX_BAT_FANG_COUNT = 70;
+	private static final int PARASITE_LIMIT = 66;
 	
 	public Q00275_DarkWingedSpies()
 	{
@@ -61,105 +65,97 @@ public class Q00275_DarkWingedSpies extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30567-03.htm"))
+		if (!event.equals("30567-03.htm") || (player.getRace() != Race.ORC) || (player.getLevel() < MIN_LEVEL))
 		{
-			qs.startQuest();
-			return event;
+			return null;
 		}
 		
-		return null;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCreated())
 		{
-			final long count = getQuestItemsCount(killer, DARKWING_BAT_FANG);
-			
-			switch (npc.getId())
-			{
-				case DARKWING_BAT:
-				{
-					if (giveItemRandomly(killer, DARKWING_BAT_FANG, 1, MAX_BAT_FANG_COUNT, 1, true))
-					{
-						qs.setCond(2);
-					}
-					else if ((count > 10) && (count < 66) && (getRandom(100) < 10))
-					{
-						addSpawn(VARANGKAS_TRACKER, killer);
-						giveItems(killer, VARANGKAS_PARASITE, 1);
-					}
-					break;
-				}
-				case VARANGKAS_TRACKER:
-				{
-					if ((count < 66) && hasQuestItems(killer, VARANGKAS_PARASITE))
-					{
-						if (giveItemRandomly(killer, DARKWING_BAT_FANG, 5, MAX_BAT_FANG_COUNT, 1, true))
-						{
-							qs.setCond(2);
-						}
-						
-						takeItems(killer, VARANGKAS_PARASITE, -1);
-					}
-					break;
-				}
-			}
+			return null;
 		}
-	}
-	
-	@Override
-	public void onCreatureSee(Npc npc, Creature creature)
-	{
-		if (creature.isPlayer())
-		{
-			npc.setRunning();
-			npc.asAttackable().addDamageHate(creature, 0, 1);
-			npc.getAI().setIntentionAttack(creature);
-		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
-		String htmltext = getNoQuestMsg(talker);
-		
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (talker.getRace() != Race.ORC)
 			{
-				htmltext = (talker.getRace() == Race.ORC) ? (talker.getLevel() >= MIN_LEVEL) ? "30567-02.htm" : "30567-01.htm" : "30567-00.htm";
-				break;
+				return "30567-00.htm";
 			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "30567-05.html";
-						break;
-					}
-					case 2:
-					{
-						final long count = getQuestItemsCount(talker, DARKWING_BAT_FANG);
-						if (count >= MAX_BAT_FANG_COUNT)
-						{
-							giveAdena(talker, count * FANG_PRICE, true);
-							qs.exitQuest(true, true);
-							htmltext = "30567-05.html";
-						}
-						break;
-					}
-				}
-				break;
-			}
+			
+			return (talker.getLevel() >= MIN_LEVEL) ? "30567-02.htm" : "30567-01.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		// Retail keys the turn-in on the fang count alone, not on the cond, and page 04 is the one that asks for more.
+		final long count = getQuestItemsCount(talker, DARKWING_BAT_FANG);
+		if (count < MAX_BAT_FANG_COUNT)
+		{
+			return "30567-04.html";
+		}
+		
+		giveAdena(talker, count * FANG_PRICE, true);
+		qs.exitQuest(true, true);
+		return "30567-05.html";
+	}
+	
+	@Override
+	public void onCreatureSee(Npc npc, Creature creature)
+	{
+		if (!creature.isPlayer())
+		{
+			return;
+		}
+		
+		npc.setRunning();
+		npc.asAttackable().addDamageHate(creature, 0, 1);
+		npc.getAI().setIntentionAttack(creature);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail resolves the receiver through the last attacker on both mobs, so no party distribution here.
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isCond(1) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		// Retail reads the fang count before the grant, so the parasite window tests the pre-grant total.
+		final long count = getQuestItemsCount(killer, DARKWING_BAT_FANG);
+		if (npc.getId() == DARKWING_BAT)
+		{
+			if (giveItemRandomly(killer, DARKWING_BAT_FANG, 1, MAX_BAT_FANG_COUNT, 1, true))
+			{
+				qs.setCond(2);
+			}
+			else if ((count > 10) && (count < PARASITE_LIMIT) && (getRandom(100) < 10))
+			{
+				addSpawn(VARANGKAS_TRACKER, killer);
+				giveItems(killer, VARANGKAS_PARASITE, 1);
+			}
+		}
+		else if ((count < PARASITE_LIMIT) && hasQuestItems(killer, VARANGKAS_PARASITE))
+		{
+			if (giveItemRandomly(killer, DARKWING_BAT_FANG, 5, MAX_BAT_FANG_COUNT, 1, true))
+			{
+				qs.setCond(2);
+			}
+			
+			takeItems(killer, VARANGKAS_PARASITE, -1);
+		}
 	}
 }

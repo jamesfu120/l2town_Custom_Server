@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.config.DevelopmentConfig;
 import org.l2jmobius.gameserver.network.clientpackets.*;
 
 /**
+ * This class serves as a registry for various client-side packets.<br>
+ * It maps packet IDs to their corresponding {@code Request} implementations.<br>
+ * Use this class to handle incoming network requests from the game client.
  * @author Mobius
  */
 public enum ExClientPackets
@@ -123,7 +126,7 @@ public enum ExClientPackets
 	NOTIFY_START_MINI_GAME(0x56, null, ConnectionState.IN_GAME),
 	REQUEST_EX_JOIN_DOMINION_WAR(0x57, RequestJoinDominionWar::new, ConnectionState.IN_GAME),
 	REQUEST_EX_DOMINION_INFO(0x58, RequestDominionInfo::new, ConnectionState.IN_GAME),
-	REQUEST_EX_CLEFT_ENTER(0x59, null, ConnectionState.IN_GAME),
+	REQUEST_EX_CLEFT_ENTER(0x59, RequestExCleftEnter::new, ConnectionState.IN_GAME),
 	REQUEST_EX_CUBE_GAME_CHANGE_TEAM(0x5A, RequestExCubeGameChangeTeam::new, ConnectionState.IN_GAME),
 	END_SCENE_PLAYER(0x5B, EndScenePlayer::new, ConnectionState.IN_GAME),
 	REQUEST_EX_CUBE_GAME_READY_ANSWER(0x5C, RequestExCubeGameReadyAnswer::new, ConnectionState.IN_GAME),
@@ -195,6 +198,14 @@ public enum ExClientPackets
 	private final Supplier<ClientPacket> _packetSupplier;
 	private final Set<ConnectionState> _connectionStates;
 	
+	/**
+	 * Registers a new client packet with the system.<br>
+	 * This method assigns an ID and defines which connection states allow the packet.<br>
+	 * It also stores a supplier to create new instances of the packet.
+	 * @param packetId The unique identifier for the packet, which must be between 0 and 65535.
+	 * @param packetSupplier A {@code Supplier} used to generate new {@code ClientPacket} objects.
+	 * @param connectionStates A variable number of {@code ConnectionState} values that permit this packet.
+	 */
 	ExClientPackets(int packetId, Supplier<ClientPacket> packetSupplier, ConnectionState... connectionStates)
 	{
 		// Packet id is an unsigned short.
@@ -211,11 +222,22 @@ public enum ExClientPackets
 		_connectionStates = states;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this packet.<br>
+	 * This ID is used to identify the type of network message.
+	 * @return The {@code int} value representing the packet ID.
+	 */
 	public int getPacketId()
 	{
 		return _packetId;
 	}
 	
+	/**
+	 * Creates a new instance of a {@code ClientPacket}.<br>
+	 * This method uses the internal supplier to generate the packet.<br>
+	 * It also logs debug information if enabled in the configuration.
+	 * @return A new {@code ClientPacket} instance or {@code null}.
+	 */
 	public ClientPacket newPacket()
 	{
 		final ClientPacket packet = _packetSupplier.get();
@@ -238,6 +260,11 @@ public enum ExClientPackets
 		return packet;
 	}
 	
+	/**
+	 * Retrieves the set of allowed connection states.<br>
+	 * This method returns all valid states for a specific packet.
+	 * @return A {@code Set} containing {@code ConnectionState} values.
+	 */
 	public Set<ConnectionState> getConnectionStates()
 	{
 		return _connectionStates;

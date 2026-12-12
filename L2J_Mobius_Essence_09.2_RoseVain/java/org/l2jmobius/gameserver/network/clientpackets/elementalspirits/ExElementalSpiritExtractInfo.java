@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritExtractInfo;
 
 /**
+ * This packet handles the information sent to the client regarding the extraction of an elemental spirit.<br>
+ * It provides details necessary for the client to display the correct extraction results.
  * @author JoeAlisson
  */
 public class ExElementalSpiritExtractInfo extends ClientPacket

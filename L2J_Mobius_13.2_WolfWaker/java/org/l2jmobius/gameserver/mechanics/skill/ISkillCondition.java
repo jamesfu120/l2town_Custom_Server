@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
+ * Defines a requirement that must be met for a skill to be successfully executed.<br>
+ * Implementations are used to check specific game states or entity properties before allowing an action.
  * @author NosBit
  */
 public interface ISkillCondition

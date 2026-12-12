@@ -6,6 +6,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48601" name="Energy of Red Cat's Eye" type="EtcItem">
 		<!-- Has a chance to produce a Greater Red Cat's Eye if combined with a level 5 Red Cat's Eye. -->
@@ -13,6 +14,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48602" name="Energy of Blue Cat's Eye" type="EtcItem">
 		<!-- Has a chance to produce a Greater Blue Cat's Eye if combined with a level 5 Blue Cat's Eye. -->
@@ -20,6 +22,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48603" name="Gem Crystal" type="EtcItem">
 		<!-- A material item used to make a level 4 Gem with energy. Can be exchanged through a Black Marketeer of Mammon or Shadai in Heine. -->
@@ -28,6 +31,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48604" name="Episode Mask 2" type="Armor">
 		<set name="icon" val="icon.episode_mask_01" />
@@ -64,6 +68,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48265" min="10" max="10" chance="100" /> <!-- Giant's Scroll: Enchant Clan Cloak -->
 			<item id="35568" min="1" max="1" chance="100" /> <!-- Bloody Weapon Enhancement Stone -->
@@ -83,6 +88,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48608" name="Throne of Heroes 3rd Place Reward Box" type="EtcItem">
 		<!-- A reward box for the 3rd place clan of the Throne of Heroes. -->
@@ -93,6 +99,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48609" name="Throne of Heroes 4th Place Reward Box" type="EtcItem">
 		<!-- A reward box for the 4th place clan of the Throne of Heroes. -->
@@ -103,6 +110,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48610" name="Throne of Heroes 5th Place Reward Box" type="EtcItem">
 		<!-- A reward box for the 5th place clan of the Throne of Heroes. -->
@@ -113,6 +121,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48611" name="Throne of Heroes Lv. 1 Reward Box" type="EtcItem">
 		<!-- A reward box for the clans that reached level 1 in the Throne of Heroes. -->
@@ -123,6 +132,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48612" name="Throne of Heroes Lv. 2 Reward Box" type="EtcItem">
 		<!-- A reward box for the clans that reached level 2 in the Throne of Heroes. -->
@@ -133,6 +143,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48613" name="Throne of Heroes Lv. 3 Reward Box" type="EtcItem">
 		<!-- A reward box for the clans that reached level 3 in the Throne of Heroes. -->
@@ -143,6 +154,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48614" name="Throne of Heroes Lv. 4 Reward Box" type="EtcItem">
 		<!-- A reward box for the clans that reached level 4 in the Throne of Heroes. -->
@@ -153,6 +165,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48615" name="Throne of Heroes Lv. 5 Reward Box" type="EtcItem">
 		<!-- A reward box for the clans that reached level 5 in the Throne of Heroes. -->
@@ -163,6 +176,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48616" name="Helios Weapon Crafting Pack" type="EtcItem">
 		<!-- Use it to obtain one of the Helios Weapon Crafting Packs. -->
@@ -173,6 +187,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48617" name="Eternal Armor Crafting Pack" type="EtcItem">
 		<!-- Use it to obtain one of the Eternal Armor Crafting Packs. -->
@@ -183,6 +198,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48618" name="Specter Weapon Crafting Pack" type="EtcItem">
 		<!-- Use it to obtain one of the Specter Weapon Crafting Packs. -->
@@ -193,6 +209,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48619" name="Seraph Armor Crafting Pack" type="EtcItem">
 		<!-- Use it to obtain one of the Seraph Armor Crafting Packs. -->
@@ -203,6 +220,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48620" name="R99 Heavy Armor Crafting Pack" type="EtcItem">
 		<!-- Double-click to obtain Eternal Heavy Armor Set Pack. -->
@@ -288,6 +306,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="commissionItemType" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17263" level="1" /> <!-- Hero's Quick HP Replenishing Potion -->
 		</skills>
@@ -301,6 +320,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48626" min="1" max="1" chance="100" /> <!-- Hero's Rune - 1-hour -->
 		</capsuled_items>
@@ -352,6 +372,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39231" level="1" /> <!-- Master Fisherman's Blessing (1-hour) -->
 		</skills>
@@ -365,6 +386,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39231" level="2" /> <!-- Master Fisherman's Blessing (2-hour) -->
 		</skills>
@@ -378,6 +400,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39231" level="3" /> <!-- Master Fisherman's Blessing (4-hour) -->
 		</skills>
@@ -391,6 +414,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39231" level="4" /> <!-- Master Fisherman's Blessing (8-hour) -->
 		</skills>
@@ -405,6 +429,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48638" min="1" max="1" chance="100" /> <!-- Pass to Fishing Dock (1-hour) -->
 		</capsuled_items>
@@ -419,6 +444,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48639" min="1" max="1" chance="100" /> <!-- Pass to Fishing Dock (2-hour) -->
 		</capsuled_items>
@@ -433,6 +459,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48640" min="1" max="1" chance="100" /> <!-- Pass to Fishing Dock (4-hour) -->
 		</capsuled_items>
@@ -447,6 +474,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48641" min="1" max="1" chance="100" /> <!-- Pass to Fishing Dock (8-hour) -->
 		</capsuled_items>
@@ -623,6 +651,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39232" level="1" /> <!-- Blue Potion - Fishing XP Bonus -->
 		</skills>
@@ -634,6 +663,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48652" name="Rudolph's Red Potion" type="EtcItem">
 		<!-- When used, increases Acquired XP/ SP by 30%, Acquired XP/ SP in Vitality state by 30%, and P. Atk./ P. Def./ M. Atk./ M. Def. by 15% for 30 min. -->
@@ -642,6 +672,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48653" name="Deton's Gift Bundle" type="EtcItem">
 		<!-- Use it to receive Peeves' gift. -->
@@ -652,6 +683,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48654" name="Fresh Tuna" type="EtcItem">
 		<!-- A fresh tuna that Fisher Peeves is desperately looking for. Take it to Deton on the event platform of each town. -->
@@ -661,6 +693,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48655" name="Greater Opal Lv. 1 Box" additionalName="30-day" type="EtcItem">
 		<!-- Double-click to obtain Greater Opal Lv. 1 (30-day). -->
@@ -744,6 +777,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48661" name="Rudolph's Purple Potion" type="EtcItem">
 		<!-- When used, increases Acquired XP/ SP by 50%, Acquired XP/ SP in Vitality state by 50%, and P. Atk./ P. Def./ M. Atk./ M. Def./ Critical Damage for standard attacks/ Skill Power by +15% for 30 min. Cannot stack with Rudolph's Red Potion. -->
@@ -752,6 +786,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48662" name="Deton's Special Vitality Tonic Bundle" type="EtcItem">
 		<!-- Use it to obtain Wind Vitality Tonic and Peeves' Purple Potion. There is a chance to receive Peeves' special gift. -->
@@ -760,6 +795,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48663" name="Blue Potion - Fishing XP Bonus" additionalName="2-hour" type="EtcItem">
 		<!-- When used, Successful Fishing XP +50% for 2 hours. Applied to all bait. Can be stacked with Angler's Blessing. -->
@@ -771,6 +807,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39232" level="2" /> <!-- Blue Potion - Fishing XP Bonus -->
 		</skills>
@@ -785,6 +822,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39232" level="3" /> <!-- Blue Potion - Fishing XP Bonus -->
 		</skills>
@@ -799,6 +837,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39232" level="4" /> <!-- Blue Potion - Fishing XP Bonus -->
 		</skills>
@@ -814,6 +853,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36417" min="1" max="1" chance="3.2258" /> <!-- Antharas Shaper - Fragment -->
 			<item id="36418" min="1" max="1" chance="3.2258" /> <!-- Antharas Slasher - Fragment -->
@@ -859,6 +899,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36441" min="1" max="1" chance="3.2258" /> <!-- Antharas Shaper - Standard -->
 			<item id="36442" min="1" max="1" chance="3.2258" /> <!-- Antharas Slasher - Standard -->
@@ -1214,6 +1255,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48690" name="Red Libra Request - Atelia Refinery" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Atelia Refinery. Receive the request by double-clicking the item. Can be played once a day. -->
@@ -1225,6 +1267,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48691" name="Red Libra Request - Fallen Emperor's Throne" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate Helios in the Fallen Emperor's Throne. Receive the request by double-clicking the item. Can be played twice a day. -->
@@ -1236,6 +1279,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48692" name="Red Libra Request - Fall of Etina" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate Etis van Etina. Receive the request by double-clicking the item. Can be played twice a day. -->
@@ -1247,6 +1291,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48693" name="Red Libra Request - Silent Valley" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Silent Valley. -->
@@ -1257,6 +1302,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48694" name="Red Libra Request - Atelia Refinery" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Atelia Refinery. -->
@@ -1267,6 +1313,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48695" name="Red Libra Request - Fallen Emperor's Throne" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate Helios in the Fallen Emperor's Throne. -->
@@ -1277,6 +1324,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48696" name="Red Libra Request - Fall of Etina" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate Etis van Etina. -->
@@ -1287,6 +1335,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48697" name="Red Libra Entrance Pass - Kartia Labyrinth (Lv. 95 Party)" type="EtcItem">
 		<!-- An extra pass to a daily instance zone from the Red Libra Guild. Double-click to reset the instance zone timer for Kartia's Labyrinth (Lv. 95 Party). Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. Duration: 4 h. -->
@@ -1300,6 +1349,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39334" level="1" /> <!-- Red Libra's Extra Pass: Kartia's Labyrinth Lv. 95 (Party) -->
 		</skills>
@@ -1316,6 +1366,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39335" level="1" /> <!-- Red Libra's Extra Pass: Crystal Prison (Baylor) -->
 		</skills>
@@ -1332,6 +1383,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39336" level="1" /> <!-- Red Libra's Extra Pass: Nightmare Kamaloka -->
 		</skills>

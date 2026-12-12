@@ -17,7 +17,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -26,34 +26,59 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Heal Percent effect implementation.
+ * This class handles the logic for applying a healing effect based on a percentage.<br>
+ * It calculates and applies health restoration to a {@code Creature} based on its current maximum health.
  * @author UnAfraid
  */
 public class HealPercent extends AbstractEffect
 {
 	private final int _power;
 	
-	public HealPercent(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code HealPercent} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also extracts the power value from the {@code params} set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public HealPercent(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getInt("power", 0);
 	}
 	
+	/**
+	 * Returns the type of effect associated with this instance.<br>
+	 * This method identifies the effect as a healing action.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.HEAL;
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect happens immediately.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It calculates and applies a percentage of health to the {@code effected} creature.<br>
+	 * The healing amount is capped by the maximum recoverable health.<br>
+	 * A message is sent to the {@code effected} creature to notify them of the heal.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || effected.isDead() || effected.isDoor())
 		{
@@ -63,7 +88,8 @@ public class HealPercent extends AbstractEffect
 		double amount = 0;
 		final double power = _power;
 		final boolean full = (power == 100.0);
-		amount = full ? effected.getMaxHp() : (effected.getMaxHp() * power) / 100.0;
+		final int maxHp = effected.getMaxHp();
+		amount = full ? maxHp : (maxHp * power) / 100.0;
 		
 		// Prevents overheal and negative amount
 		amount = Math.max(Math.min(amount, effected.getMaxRecoverableHp() - effected.getCurrentHp()), 0);

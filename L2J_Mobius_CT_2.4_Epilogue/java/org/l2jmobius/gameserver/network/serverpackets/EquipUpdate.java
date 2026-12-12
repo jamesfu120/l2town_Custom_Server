@@ -26,11 +26,21 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet updates the client regarding changes to a character's equipment.<br>
+ * It is used to synchronize the visual state of items worn by an entity.
+ */
 public class EquipUpdate extends ServerPacket
 {
 	private final Item _item;
 	private final int _change;
 	
+	/**
+	 * This constructor creates a new {@code EquipUpdate} packet.<br>
+	 * It updates the equipment status for a specific item.
+	 * @param item The {@code Item} being updated.
+	 * @param change The integer value representing the type of change.
+	 */
 	public EquipUpdate(Item item, int change)
 	{
 		_item = item;

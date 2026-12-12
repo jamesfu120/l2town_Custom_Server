@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class defines the base configuration and properties for a {@code Player} entity.<br>
+ * It serves as a template used to initialize player-specific data such as stats, inventory, and classes.
  * @author mkizub, Zoey76
  */
 public class PlayerTemplate extends CreatureTemplate
@@ -50,17 +52,24 @@ public class PlayerTemplate extends CreatureTemplate
 	private final List<Location> _creationPoints;
 	private final Map<Integer, Integer> _baseSlotDef;
 	
+	/**
+	 * Creates a new {@code PlayerTemplate} using the provided statistics and spawn locations.<br>
+	 * This constructor initializes base stats, defense slots, and collision data from the {@code StatSet}.
+	 * @param set The {@code StatSet} containing all player attributes and configuration values.
+	 * @param creationPoints A {@code List} of {@code Location} objects where players can spawn.
+	 */
 	public PlayerTemplate(StatSet set, List<Location> creationPoints)
 	{
 		super(set);
 		_playerClass = PlayerClass.getPlayerClass(set.getInt("classId"));
 		setRace(_playerClass.getRace());
-		_baseHp = new float[ExperienceData.getInstance().getMaxLevel()];
-		_baseMp = new float[ExperienceData.getInstance().getMaxLevel()];
-		_baseCp = new float[ExperienceData.getInstance().getMaxLevel()];
-		_baseHpReg = new double[ExperienceData.getInstance().getMaxLevel()];
-		_baseMpReg = new double[ExperienceData.getInstance().getMaxLevel()];
-		_baseCpReg = new double[ExperienceData.getInstance().getMaxLevel()];
+		final int maxLevel = ExperienceData.getInstance().getMaxLevel();
+		_baseHp = new float[maxLevel];
+		_baseMp = new float[maxLevel];
+		_baseCp = new float[maxLevel];
+		_baseHpReg = new double[maxLevel];
+		_baseMpReg = new double[maxLevel];
+		_baseCpReg = new double[maxLevel];
 		_baseSlotDef = new HashMap<>(13);
 		_baseSlotDef.put(Inventory.PAPERDOLL_CHEST, set.getInt("basePDefchest", 0));
 		_baseSlotDef.put(Inventory.PAPERDOLL_LEGS, set.getInt("basePDeflegs", 0));
@@ -83,7 +92,9 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @return the template PlayerClass.
+	 * Retrieves the character class of the player.<br>
+	 * This method returns the {@code PlayerClass} assigned to this template.
+	 * @return the {@code PlayerClass} of the player.
 	 */
 	public PlayerClass getPlayerClass()
 	{
@@ -91,7 +102,9 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @return random Location of created character spawn.
+	 * Retrieves a random starting location for the player.<br>
+	 * This method selects one point from the list of available creation points.
+	 * @return The selected {@code Location} object.
 	 */
 	public Location getCreationPoint()
 	{
@@ -99,10 +112,11 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * Sets the value of level upgain parameter.
-	 * @param paramName name of parameter
-	 * @param level corresponding character level
-	 * @param value value of parameter
+	 * Sets a specific base statistic for a player at a given level.<br>
+	 * This method updates values like {@code hp}, {@code mp}, or regeneration rates.
+	 * @param paramName The name of the statistic to update.
+	 * @param level The character level for which the value is set.
+	 * @param value The numeric value to assign to the statistic.
 	 */
 	public void setUpgainValue(String paramName, int level, double value)
 	{
@@ -142,8 +156,10 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @param level character level to return value
-	 * @return the baseHpMax for given character level
+	 * Retrieves the base maximum health for a specific level.<br>
+	 * This value is pulled from the internal {@code _baseHp} array.
+	 * @param level The character level to check.
+	 * @return The base maximum health as a {@code float}.
 	 */
 	public float getBaseHpMax(int level)
 	{
@@ -151,8 +167,10 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @param level character level to return value
-	 * @return the baseMpMax for given character level
+	 * Retrieves the base maximum mana for a specific level.<br>
+	 * This value is used to calculate the player's starting mana pool.
+	 * @param level The character level to check.
+	 * @return The base maximum mana as a {@code float}.
 	 */
 	public float getBaseMpMax(int level)
 	{
@@ -160,8 +178,10 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @param level character level to return value
-	 * @return the baseCpMax for given character level
+	 * Retrieves the base maximum CP for a specific level.<br>
+	 * This value is used to determine the starting CP of a player.
+	 * @param level The character level to check.
+	 * @return The base maximum CP as a {@code float}.
 	 */
 	public float getBaseCpMax(int level)
 	{
@@ -169,8 +189,10 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @param level character level to return value
-	 * @return the base HP Regeneration for given character level
+	 * Calculates the base health regeneration for a specific level.<br>
+	 * This value is retrieved from the internal template data.
+	 * @param level The character level to check.
+	 * @return The base health regeneration amount as a {@code double}.
 	 */
 	public double getBaseHpRegen(int level)
 	{
@@ -178,8 +200,10 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @param level character level to return value
-	 * @return the base MP Regeneration for given character level
+	 * Calculates the base Mana Point regeneration for a specific level.<br>
+	 * This value is retrieved from the internal template data.
+	 * @param level The character level to check.
+	 * @return The base MP regeneration amount as a {@code double}.
 	 */
 	public double getBaseMpRegen(int level)
 	{
@@ -187,8 +211,10 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @param level character level to return value
-	 * @return the base HP Regeneration for given character level
+	 * Calculates the base CP regeneration rate for a specific level.<br>
+	 * This value is retrieved from the internal template data.
+	 * @param level The character level to check.
+	 * @return The base CP regeneration amount as a {@code double}.
 	 */
 	public double getBaseCpRegen(int level)
 	{
@@ -196,8 +222,11 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @param slotId id of inventory slot to return value
-	 * @return defense value of character for EMPTY given slot
+	 * Retrieves the base defense value for a specific equipment slot.<br>
+	 * It looks up the value using the provided {@code slotId}.<br>
+	 * If the slot is not found, it returns {@code 0}.
+	 * @param slotId The unique identifier of the equipment slot.
+	 * @return The base defense value for the given slot.
 	 */
 	public int getBaseDefBySlot(int slotId)
 	{
@@ -205,7 +234,9 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @return the template collision height for female characters.
+	 * Returns the collision height for female characters.<br>
+	 * This value is used to determine how high a character can stand or collide.
+	 * @return The collision height as a {@code float}.
 	 */
 	public float getFCollisionHeightFemale()
 	{
@@ -213,7 +244,9 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @return the template collision radius for female characters.
+	 * Gets the collision radius for female characters.<br>
+	 * This value is used to determine the physical size of a female character in the game world.
+	 * @return The collision radius as a {@code float}.
 	 */
 	public float getFCollisionRadiusFemale()
 	{
@@ -221,7 +254,9 @@ public class PlayerTemplate extends CreatureTemplate
 	}
 	
 	/**
-	 * @return the safe fall height.
+	 * Returns the maximum height a player can fall from without taking damage.<br>
+	 * This value is retrieved from the {@code _baseSafeFallHeight} field.
+	 * @return The safe fall height as an {@code int}.
 	 */
 	public int getSafeFallHeight()
 	{

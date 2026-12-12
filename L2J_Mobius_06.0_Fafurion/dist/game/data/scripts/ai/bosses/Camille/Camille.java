@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
- * Camille instance zone.
+ * This class handles the logic for the {@code Camille} instance zone.<br>
+ * It manages the script execution and behavior within this specific boss encounter.
  * @author Sero
  * @URL https://www.youtube.com/watch?v=jpv9S_xQVrA
  */
@@ -49,6 +50,11 @@ public class Camille extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 266;
 	
+	/**
+	 * Initializes the {@code Camille} instance script.<br>
+	 * Sets up the starting NPCs and required dialogue IDs.<br>
+	 * Configures the kill events for the boss encounter.
+	 */
 	public Camille()
 	{
 		super(TEMPLATE_ID);
@@ -58,6 +64,14 @@ public class Camille extends InstanceScript
 		addKillId(CAMILLE, MAMUT, ISBURG);
 	}
 	
+	/**
+	 * Handles specific script events for the Camille instance.<br>
+	 * This method processes logic for entering the instance and teleporting players.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity involved in the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -86,9 +100,17 @@ public class Camille extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic based on the NPC type within an instance.<br>
+	 * Actions like opening doors or finishing the instance are triggered here.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -99,8 +121,10 @@ public class Camille extends InstanceScript
 			{
 				case MAMUT:
 				{
-					world.openCloseDoor(world.getTemplateParameters().getInt("firstDoorId"), true);
-					world.openCloseDoor(world.getTemplateParameters().getInt("secondDoorId"), true);
+					final int firstDoorId = world.getTemplateParameters().getInt("firstDoorId");
+					world.openCloseDoor(firstDoorId, true);
+					final int secondDoorId = world.getTemplateParameters().getInt("secondDoorId");
+					world.openCloseDoor(secondDoorId, true);
 					world.setReenterTime();
 					break;
 				}
@@ -120,6 +144,11 @@ public class Camille extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Camille} class.<br>
+	 * It initializes a new instance of the {@code Camille} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Camille();

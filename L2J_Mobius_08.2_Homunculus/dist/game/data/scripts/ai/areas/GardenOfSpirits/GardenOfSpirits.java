@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Garden of Spirits teleport zones.
+ * This class manages the teleport zones within the {@code GardenOfSpirits} area.<br>
+ * It handles the logic for moving players between specific locations in this zone.
  * @author Mobius
  */
 public class GardenOfSpirits extends Script
@@ -51,11 +52,21 @@ public class GardenOfSpirits extends Script
 	private static final Location TELEPORT_LOC_7 = new Location(-42123, 91991, -3793);
 	private static final Location TELEPORT_LOC_8 = new Location(-39725, 80900, -3931);
 	
+	/**
+	 * Private constructor for the {@code GardenOfSpirits} class.<br>
+	 * It initializes the required zone IDs for teleportation.
+	 */
 	private GardenOfSpirits()
 	{
 		addEnterZoneId(ZONE_ID_1, ZONE_ID_2, ZONE_ID_3, ZONE_ID_4, ZONE_ID_5, ZONE_ID_6, ZONE_ID_7, ZONE_ID_8);
 	}
 	
+	/**
+	 * Handles logic when a creature enters a specific zone.<br>
+	 * This method teleports players to predefined locations based on the zone ID.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -107,6 +118,11 @@ public class GardenOfSpirits extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code GardenOfSpirits} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GardenOfSpirits();

@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="rion_t19_15_001">
+		<territories>
+			<territory name="rion_t19_15_001" minZ="-2892" maxZ="-2292">
+				<node x="-28592" y="-98156" />
+				<node x="-23260" y="-98192" />
+				<node x="-22188" y="-97148" />
+				<node x="-22520" y="-96456" />
+				<node x="-28128" y="-96476" />
+			</territory>
+		</territories>
+		<npc id="20365" count="3" respawnTime="15sec" /> <!-- Mountain Fungus -->
+		<npc id="20363" count="6" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+	</spawn>
+	<spawn name="rion_t19_15_002">
+		<territories>
+			<territory name="rion_t19_15_002" minZ="-2952" maxZ="-2552">
+				<node x="-28044" y="-96412" />
+				<node x="-26376" y="-96452" />
+				<node x="-26464" y="-91764" />
+				<node x="-28108" y="-92592" />
+			</territory>
+		</territories>
+		<npc id="20365" count="3" respawnTime="15sec" /> <!-- Mountain Fungus -->
+		<npc id="20363" count="4" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+	</spawn>
+	<spawn name="rion_t19_15_003">
+		<territories>
+			<territory name="rion_t19_15_003" minZ="-3780" maxZ="-2580">
+				<node x="-27744" y="-91368" />
+				<node x="-26312" y="-91044" />
+				<node x="-23308" y="-89144" />
+				<node x="-24916" y="-86908" />
+				<node x="-26908" y="-86080" />
+				<node x="-28412" y="-88592" />
+			</territory>
+		</territories>
+		<npc id="20365" count="5" respawnTime="15sec" /> <!-- Mountain Fungus -->
+		<npc id="20363" count="10" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+		<npc id="20313" count="2" respawnTime="15sec" /> <!-- Rakeclaw Imp Chieftain -->
+	</spawn>
+	<spawn name="rion_t19_15_004">
+		<territories>
+			<territory name="rion_t19_15_004" minZ="-3728" maxZ="-3128">
+				<node x="-23200" y="-95652" />
+				<node x="-21400" y="-94228" />
+				<node x="-21160" y="-92232" />
+				<node x="-22808" y="-90264" />
+				<node x="-25416" y="-91264" />
+				<node x="-25464" y="-93784" />
+				<node x="-24652" y="-95452" />
+			</territory>
+		</territories>
+		<npc id="20363" count="5" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+		<npc id="20426" count="7" respawnTime="15sec" /> <!-- Evil Eye -->
+		<npc id="20313" count="8" respawnTime="15sec" /> <!-- Rakeclaw Imp Chieftain -->
+	</spawn>
+	<spawn name="rion_t19_15_005">
+		<territories>
+			<territory name="rion_t19_15_005" minZ="-3620" maxZ="-2820">
+				<node x="-26880" y="-82464" />
+				<node x="-21732" y="-82524" />
+				<node x="-22480" y="-80836" />
+				<node x="-24708" y="-79208" />
+			</territory>
+		</territories>
+		<npc id="20426" count="3" respawnTime="15sec" /> <!-- Evil Eye -->
+		<npc id="20316" count="5" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="4" respawnTime="15sec" /> <!-- Grizzly -->
+	</spawn>
+	<spawn name="rion_t19_15_006">
+		<territories>
+			<territory name="rion_t19_15_006" minZ="-3008" maxZ="-2308">
+				<node x="-24604" y="-79092" />
+				<node x="-22068" y="-80344" />
+				<node x="-20800" y="-80196" />
+				<node x="-20268" y="-78300" />
+				<node x="-22692" y="-77432" />
+			</territory>
+		</territories>
+		<npc id="20426" count="2" respawnTime="15sec" /> <!-- Evil Eye -->
+		<npc id="20143" count="4" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="3" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_007">
+		<territories>
+			<territory name="rion_t19_15_007" minZ="-3480" maxZ="-2480">
+				<node x="-19812" y="-91920" />
+				<node x="-18848" y="-90880" />
+				<node x="-19752" y="-89768" />
+				<node x="-22456" y="-87808" />
+				<node x="-24448" y="-87856" />
+			</territory>
+		</territories>
+		<npc id="20365" count="3" respawnTime="15sec" /> <!-- Mountain Fungus -->
+		<npc id="20363" count="3" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+		<npc id="20313" count="3" respawnTime="15sec" /> <!-- Rakeclaw Imp Chieftain -->
+	</spawn>
+	<spawn name="rion_t19_15_008">
+		<territories>
+			<territory name="rion_t19_15_008" minZ="-2820" maxZ="-1920">
+				<node x="-21924" y="-77512" />
+				<node x="-20240" y="-78096" />
+				<node x="-16920" y="-74336" />
+				<node x="-19092" y="-72952" />
+			</territory>
+		</territories>
+		<npc id="20426" count="3" respawnTime="15sec" /> <!-- Evil Eye -->
+		<npc id="20316" count="5" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="5" respawnTime="15sec" /> <!-- Grizzly -->
+	</spawn>
+	<spawn name="rion_t19_15_009">
+		<territories>
+			<territory name="rion_t19_15_009" minZ="-2276" maxZ="-1576">
+				<node x="-17460" y="-73896" />
+				<node x="-12832" y="-74564" />
+				<node x="-11968" y="-73940" />
+				<node x="-13340" y="-72000" />
+				<node x="-15092" y="-71016" />
+				<node x="-17660" y="-71396" />
+				<node x="-19080" y="-72852" />
+			</territory>
+		</territories>
+		<npc id="20316" count="3" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="4" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20320" count="5" respawnTime="15sec" /> <!-- Goblin Tomb Raider Leader -->
+		<npc id="20333" count="5" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_010">
+		<territories>
+			<territory name="rion_t19_15_010" minZ="-2592" maxZ="-1892">
+				<node x="-11672" y="-75740" />
+				<node x="-10544" y="-76336" />
+				<node x="-9996" y="-74920" />
+				<node x="-10636" y="-74396" />
+				<node x="-12088" y="-73980" />
+				<node x="-12864" y="-74528" />
+			</territory>
+		</territories>
+		<npc id="20320" count="2" respawnTime="15sec" /> <!-- Goblin Tomb Raider Leader -->
+		<npc id="20333" count="2" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_011">
+		<territories>
+			<territory name="rion_t19_15_011" minZ="-3808" maxZ="-3408">
+				<node x="-4284" y="-75520" />
+				<node x="-2792" y="-74688" />
+				<node x="-1920" y="-73528" />
+				<node x="-2964" y="-72640" />
+				<node x="-4100" y="-72624" />
+				<node x="-5060" y="-75068" />
+			</territory>
+		</territories>
+		<npc id="20333" count="3" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="4" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t19_15_012">
+		<territories>
+			<territory name="rion_t19_15_012" minZ="-3004" maxZ="-2104">
+				<node x="-5048" y="-77864" />
+				<node x="-408" y="-78976" />
+				<node x="-424" y="-76288" />
+				<node x="-4332" y="-77372" />
+			</territory>
+		</territories>
+		<npc id="20143" count="3" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="3" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_013">
+		<territories>
+			<territory name="rion_t19_15_013" minZ="-2888" maxZ="-2488">
+				<node x="-8372" y="-77520" />
+				<node x="-5952" y="-78436" />
+				<node x="-5024" y="-77748" />
+				<node x="-8928" y="-76016" />
+				<node x="-10484" y="-76248" />
+			</territory>
+		</territories>
+		<npc id="20320" count="4" respawnTime="15sec" /> <!-- Goblin Tomb Raider Leader -->
+		<npc id="20333" count="2" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_014">
+		<territories>
+			<territory name="rion_t19_15_014" minZ="-3640" maxZ="-2740">
+				<node x="-18072" y="-81624" />
+				<node x="-14384" y="-83592" />
+				<node x="-12348" y="-79588" />
+				<node x="-12268" y="-78092" />
+				<node x="-14272" y="-76248" />
+				<node x="-16420" y="-76580" />
+				<node x="-18872" y="-78980" />
+			</territory>
+		</territories>
+		<npc id="20316" count="3" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="5" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20320" count="5" respawnTime="15sec" /> <!-- Goblin Tomb Raider Leader -->
+		<npc id="20333" count="5" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_015">
+		<territories>
+			<territory name="rion_t19_15_015" minZ="-2848" maxZ="-1848">
+				<node x="-15448" y="-98172" />
+				<node x="-11004" y="-98140" />
+				<node x="-14440" y="-95656" />
+				<node x="-18612" y="-96216" />
+				<node x="-18548" y="-96800" />
+			</territory>
+		</territories>
+		<npc id="20363" count="5" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+		<npc id="20426" count="4" respawnTime="15sec" /> <!-- Evil Eye -->
+		<npc id="20316" count="5" respawnTime="15sec" /> <!-- Darkwing Bat -->
+	</spawn>
+	<spawn name="rion_t19_15_016">
+		<territories>
+			<territory name="rion_t19_15_016" minZ="-3396" maxZ="-2896">
+				<node x="-10572" y="-96800" />
+				<node x="-9620" y="-97180" />
+				<node x="-9476" y="-95228" />
+				<node x="-10612" y="-95084" />
+			</territory>
+		</territories>
+		<npc id="20316" count="1" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="2" respawnTime="15sec" /> <!-- Grizzly -->
+	</spawn>
+	<spawn name="rion_t19_15_017">
+		<territories>
+			<territory name="rion_t19_15_017" minZ="-3480" maxZ="-2480">
+				<node x="-9196" y="-96468" />
+				<node x="-8184" y="-97820" />
+				<node x="-6996" y="-97292" />
+				<node x="-7600" y="-96208" />
+				<node x="-8456" y="-95816" />
+				<node x="-9012" y="-95972" />
+			</territory>
+		</territories>
+		<npc id="20316" count="1" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="2" respawnTime="15sec" /> <!-- Grizzly -->
+	</spawn>
+	<spawn name="rion_t19_13_018">
+		<territories>
+			<territory name="rion_t19_13_018" minZ="-3032" maxZ="-1832">
+				<node x="-4416" y="-98144" />
+				<node x="-256" y="-98160" />
+				<node x="-248" y="-95468" />
+				<node x="-1892" y="-94736" />
+				<node x="-4024" y="-96516" />
+			</territory>
+		</territories>
+		<npc id="20316" count="3" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="4" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="5" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_019">
+		<territories>
+			<territory name="rion_t19_15_019" minZ="-3180" maxZ="-2780">
+				<node x="-3888" y="-93740" />
+				<node x="-312" y="-93864" />
+				<node x="-272" y="-92660" />
+				<node x="-2584" y="-92632" />
+			</territory>
+		</territories>
+		<npc id="20333" count="2" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20426" count="2" respawnTime="15sec" /> <!-- Evil Eye -->
+	</spawn>
+	<spawn name="rion_t19_15_020">
+		<territories>
+			<territory name="rion_t19_15_020" minZ="-2884" maxZ="-2084">
+				<node x="-5300" y="-95084" />
+				<node x="-4692" y="-94332" />
+				<node x="-4648" y="-92180" />
+				<node x="-8324" y="-94424" />
+				<node x="-6128" y="-95288" />
+			</territory>
+		</territories>
+		<npc id="20316" count="2" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="2" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="2" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_021">
+		<territories>
+			<territory name="rion_t19_15_021" minZ="-2468" maxZ="-1468">
+				<node x="-4456" y="-91336" />
+				<node x="-468" y="-91324" />
+				<node x="-508" y="-86684" />
+				<node x="-7228" y="-86044" />
+				<node x="-9540" y="-87832" />
+			</territory>
+		</territories>
+		<npc id="20333" count="7" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="7" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20364" count="8" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+	</spawn>
+	<spawn name="rion_t19_15_022">
+		<territories>
+			<territory name="rion_t19_15_022" minZ="-3180" maxZ="-1880">
+				<node x="-10840" y="-94164" />
+				<node x="-9156" y="-94524" />
+				<node x="-4764" y="-92120" />
+				<node x="-4512" y="-91292" />
+				<node x="-9692" y="-87600" />
+				<node x="-12672" y="-92976" />
+			</territory>
+		</territories>
+		<npc id="20316" count="7" respawnTime="15sec" /> <!-- Darkwing Bat -->
+		<npc id="20143" count="6" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="7" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_023">
+		<territories>
+			<territory name="rion_t19_15_023" minZ="-3740" maxZ="-3440">
+				<node x="-24648" y="-93424" />
+				<node x="-23716" y="-93460" />
+				<node x="-23044" y="-92768" />
+				<node x="-23816" y="-91808" />
+				<node x="-24740" y="-92136" />
+				<node x="-24820" y="-92908" />
+			</territory>
+		</territories>
+		<npc id="20333" count="3" respawnTime="15sec" /> <!-- Greystone Golem -->
+	</spawn>
+	<spawn name="rion_t19_15_0224">
+		<territories>
+			<territory name="rion_t19_15_0224" minZ="-3644" maxZ="-2944">
+				<node x="-27240" y="-89300" />
+				<node x="-25192" y="-89064" />
+				<node x="-25376" y="-87428" />
+				<node x="-26772" y="-87192" />
+			</territory>
+		</territories>
+		<npc id="20363" count="3" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+	</spawn>
+	<spawn name="rion_t19_15_025">
+		<territories>
+			<territory name="rion_t19_15_025" minZ="-3580" maxZ="-3280">
+				<node x="-14492" y="-81768" />
+				<node x="-13312" y="-81120" />
+				<node x="-12912" y="-80028" />
+				<node x="-14084" y="-78688" />
+				<node x="-16108" y="-79216" />
+				<node x="-16168" y="-80680" />
+			</territory>
+		</territories>
+		<npc id="20364" count="4" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+	</spawn>
+	<spawn name="rion_t19_15_026">
+		<territories>
+			<territory name="rion_t19_15_026" minZ="-3032" maxZ="-2182">
+				<node x="-10196" y="-91524" />
+				<node x="-8844" y="-93272" />
+				<node x="-6896" y="-92004" />
+				<node x="-7452" y="-90212" />
+				<node x="-8960" y="-89904" />
+			</territory>
+		</territories>
+		<npc id="20364" count="4" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+	</spawn>
+	<spawn name="rion_t19_15_027">
+		<territories>
+			<territory name="rion_t19_15_027" minZ="-2664" maxZ="-2064">
+				<node x="-6764" y="-89020" />
+				<node x="-2764" y="-89400" />
+				<node x="-1336" y="-88336" />
+				<node x="-2772" y="-86928" />
+				<node x="-6852" y="-86876" />
+				<node x="-7604" y="-87972" />
+			</territory>
+		</territories>
+		<npc id="20364" count="2" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="quest_030919_19_15_001">
+		<territories>
+			<territory name="quest_030919_19_15_001" minZ="-3616" maxZ="-3316">
+				<node x="-17232" y="-79552" />
+				<node x="-16148" y="-79832" />
+				<node x="-15656" y="-78520" />
+				<node x="-16928" y="-78488" />
+			</territory>
+		</territories>
+		<npc id="27131" count="1" respawnTime="180sec" /> <!-- Crimson Werewolf -->
+	</spawn>
+</list>

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of basic actions to the client.<br>
+ * It allows the game server to communicate multiple {@code ActionData} objects in a single transmission.
  * @author KenM
  */
 public class ExBasicActionList extends ServerPacket
@@ -92,6 +94,11 @@ public class ExBasicActionList extends ServerPacket
 	
 	private final int[] _actionIds;
 	
+	/**
+	 * Creates a new {@code ExBasicActionList} with the specified actions.<br>
+	 * This constructor initializes the internal list of IDs.
+	 * @param actionIds An array of integers representing the unique identifiers for each action.
+	 */
 	public ExBasicActionList(int[] actionIds)
 	{
 		_actionIds = actionIds;

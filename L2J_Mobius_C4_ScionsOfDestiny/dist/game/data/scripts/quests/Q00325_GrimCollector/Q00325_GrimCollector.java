@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Grim Collector (325)
+ */
 public class Q00325_GrimCollector extends Quest
 {
 	// NPCs
@@ -91,17 +94,32 @@ public class Q00325_GrimCollector extends Quest
 		{
 			case "30336-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 15))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30434-03.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, ANATOMY_DIAGRAM))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, ANATOMY_DIAGRAM, 1);
 				break;
 			}
 			case "30434-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, ANATOMY_DIAGRAM, -1);
 				payback(player);
 				st.exitQuest(true, true);
@@ -109,11 +127,21 @@ public class Q00325_GrimCollector extends Quest
 			}
 			case "30434-07.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				payback(player);
 				break;
 			}
 			case "30434-09.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				final int skeletons = getQuestItemsCount(player, COMPLETE_SKELETON);
 				if (skeletons > 0)
 				{

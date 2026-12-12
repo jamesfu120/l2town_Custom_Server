@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.request.EnchantItemRequest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the completion of a multi-enchant scroll request.<br>
+ * This packet is sent by the client to finalize the enchanting process for multiple items.
  * @author Index
  */
 public class ExRequestFinishMultiEnchantScroll extends ClientPacket

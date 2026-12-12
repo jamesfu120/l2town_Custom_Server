@@ -32,7 +32,9 @@ import org.l2jmobius.gameserver.network.serverpackets.TradeOwnAdd;
 import org.l2jmobius.gameserver.network.serverpackets.TradeUpdate;
 
 /**
- * @version $Revision: 1.5.2.2.2.5 $ $Date: 2005/03/27 15:29:29 $
+ * Handles the client request to add an item to a trade window.<br>
+ * This packet processes the addition of an {@code Item} instance into a {@code TradeList}.<br>
+ * It triggers updates for both players involved in the trade.
  */
 public class AddTradeItem extends ClientPacket
 {

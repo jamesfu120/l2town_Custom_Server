@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.cubic.Cubic;
 
 /**
+ * Defines a condition that must be met for a {@code Cubic} to trigger or execute.<br>
+ * This interface allows for flexible logic checks involving {@link org.l2jmobius.gameserver.entity.WorldObject} and other entities.
  * @author UnAfraid
  */
 public interface ICubicCondition

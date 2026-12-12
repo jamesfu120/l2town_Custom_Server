@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about the {@code MagicLamp} to the client.<br>
+ * It contains data regarding the lamp's current state and properties.
  * @author Serenitty
  */
 public class ExMagicLampInfo extends ServerPacket
@@ -38,6 +40,11 @@ public class ExMagicLampInfo extends ServerPacket
 	private final int _count;
 	private final int _bonus;
 	
+	/**
+	 * Creates a new {@code ExMagicLampInfo} packet for a specific player.<br>
+	 * This constructor calculates the current lamp experience and bonus stats.
+	 * @param player The {@code Player} object used to retrieve lamp data.
+	 */
 	public ExMagicLampInfo(Player player)
 	{
 		_player = player;

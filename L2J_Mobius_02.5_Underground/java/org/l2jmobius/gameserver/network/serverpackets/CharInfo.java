@@ -26,18 +26,22 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
 import org.l2jmobius.gameserver.entity.actor.instance.Decoy;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.interfaces.ILocational;
 import org.l2jmobius.gameserver.managers.CursedWeaponsManager;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a packet containing detailed information about a character.<br>
+ * It is used to synchronize character data between the server and the client.<br>
+ * The {@code CharInfo} packet includes attributes such as appearance, inventory, and clan status.
  * @author Mobius
  */
 public class CharInfo extends ServerPacket
@@ -80,6 +84,12 @@ public class CharInfo extends ServerPacket
 	private int _vehicleId = 0;
 	private final boolean _gmSeeInvis;
 	
+	/**
+	 * Creates a new {@code CharInfo} packet for a specific {@code Player}.<br>
+	 * This constructor initializes the character's position, stats, and appearance data.
+	 * @param player The {@code Player} object to retrieve information from.
+	 * @param gmSeeInvis Determines if game masters should see invisible players as {@code true}.
+	 */
 	public CharInfo(Player player, boolean gmSeeInvis)
 	{
 		_player = player;
@@ -115,6 +125,12 @@ public class CharInfo extends ServerPacket
 		_gmSeeInvis = gmSeeInvis;
 	}
 	
+	/**
+	 * Creates a new {@code CharInfo} packet using data from a {@code Decoy}.<br>
+	 * This constructor initializes the packet with the decoy's position and orientation.
+	 * @param decoy The {@code Decoy} object to extract information from.
+	 * @param gmSeeInvis Whether game masters should be able to see invisible entities.
+	 */
 	public CharInfo(Decoy decoy, boolean gmSeeInvis)
 	{
 		this(decoy.asPlayer(), gmSeeInvis); // init
@@ -148,7 +164,7 @@ public class CharInfo extends ServerPacket
 		
 		for (int slot : getPaperdollOrderAugument())
 		{
-			final VariationInstance augment = _player.getInventory().getPaperdollAugmentation(slot);
+			final AugmentationInstance augment = _player.getInventory().getPaperdollAugmentation(slot);
 			buffer.writeInt(augment != null ? augment.getOption1Id() : 0); // Confirmed
 			buffer.writeInt(augment != null ? augment.getOption2Id() : 0); // Confirmed
 		}
@@ -192,12 +208,13 @@ public class CharInfo extends ServerPacket
 		buffer.writeByte(_player.getMountType().ordinal()); // 1-on Strider, 2-on Wyvern, 3-on Great Wolf, 0-no mount
 		buffer.writeByte(_player.getPrivateStoreType().getId()); // Confirmed
 		
-		buffer.writeShort(_player.getCubics().size()); // Confirmed
-		_player.getCubics().keySet().forEach(buffer::writeShort);
+		final CubicList cubicList = _player.getCubicList();
+		buffer.writeShort(cubicList.size()); // Confirmed
+		cubicList.getCubics().keySet().forEach(buffer::writeShort);
 		
 		buffer.writeByte(_player.isInMatchingRoom()); // Confirmed
 		buffer.writeByte(_player.isInsideZone(ZoneId.WATER) ? 1 : _player.isFlyingMounted() ? 2 : 0);
-		buffer.writeShort(_player.getRecomHave()); // Confirmed
+		buffer.writeShort(_player.getRecommendations().getHave()); // Confirmed
 		buffer.writeInt(_player.getMountNpcId() == 0 ? 0 : _player.getMountNpcId() + 1000000);
 		buffer.writeInt(_player.getPlayerClass().getId()); // Confirmed
 		buffer.writeInt(0); // TODO: Find me!
@@ -256,6 +273,11 @@ public class CharInfo extends ServerPacket
 		buffer.writeByte(_player.getAbilityPointsUsed()); // Used Ability Points
 	}
 	
+	/**
+	 * Retrieves the standard order of equipment slots for a character.<br>
+	 * This array defines how items are displayed on the paperdoll UI.
+	 * @return an {@code int[]} containing the slot indices in order.
+	 */
 	@Override
 	public int[] getPaperdollOrder()
 	{

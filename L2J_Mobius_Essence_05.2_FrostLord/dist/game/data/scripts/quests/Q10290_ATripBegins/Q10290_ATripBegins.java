@@ -127,6 +127,11 @@ public class Q10290_ATripBegins extends Quest
 			}
 			case "AutomaticHuntingSkip":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (player.isDeathKnight())
 				{
 					htmltext = "34139-03.html";
@@ -142,6 +147,11 @@ public class Q10290_ATripBegins extends Quest
 			}
 			case "30332-03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.USING_THE_GATEKEEPER));
 				htmltext = event;
@@ -149,6 +159,11 @@ public class Q10290_ATripBegins extends Quest
 			}
 			case "30256-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				showOnScreenMsg(player, NpcStringId.BEFORE_YOU_GO_FOR_A_BATTLE_CHECK_THE_SKILL_WINDOW_ALT_K_NEW_SKILLS_WILL_HELP_YOU_TO_GET_STRONGER, ExShowScreenMessage.TOP_CENTER, 10000, player.getName());
 				giveItems(player, SOE_TO_RUIN_OF_AGONY);

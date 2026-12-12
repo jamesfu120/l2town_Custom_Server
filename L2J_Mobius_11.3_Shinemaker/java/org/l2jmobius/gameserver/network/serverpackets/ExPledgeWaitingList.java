@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display the current list of pledge applicants.<br>
+ * It contains information regarding players who are waiting to join a clan.
  * @author Sdw
  */
 public class ExPledgeWaitingList extends ServerPacket
 {
 	private final Map<Integer, PledgeApplicantInfo> _pledgePlayerRecruitInfos;
 	
+	/**
+	 * Creates a new {@code ExPledgeWaitingList} packet for a specific clan.<br>
+	 * This method retrieves the list of applicants from the {@code ClanEntryManager}.
+	 * @param clanId The unique identifier of the clan.
+	 */
 	public ExPledgeWaitingList(int clanId)
 	{
 		_pledgePlayerRecruitInfos = ClanEntryManager.getInstance().getApplicantListForClan(clanId);

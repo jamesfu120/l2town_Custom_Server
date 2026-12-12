@@ -28,6 +28,7 @@ import org.l2jmobius.gameserver.data.enums.CharacterStyleCategoryType;
 import org.l2jmobius.gameserver.data.holders.CharacterStyleDataHolder;
 import org.l2jmobius.gameserver.data.xml.CharacterStylesData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CharacterStyles;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
@@ -38,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.characterstyle.ExCharacter
 import org.l2jmobius.gameserver.network.serverpackets.characterstyle.ExCharacterStyleUnregister;
 
 /**
+ * Handles a request from the client to unregister a specific character style.<br>
+ * This packet processes the removal of a style and updates the player's data accordingly.
  * @author Brado, Galagard
  */
 public class ExRequestCharacterStyleUnregister extends ClientPacket
@@ -100,31 +103,33 @@ public class ExRequestCharacterStyleUnregister extends ClientPacket
 		}
 		
 		// 5. if equiped remove the active visual style.
-		if (player.getActiveCharacterStyleId(category) == _styleId)
+		final CharacterStyles characterStyles = player.getCharacterStyles();
+		final int activeStyleId = characterStyles.getActiveId(category);
+		if (activeStyleId == _styleId)
 		{
-			player.setActiveCharacterStyle(category, 0);
+			characterStyles.setActive(category, 0);
 		}
 		
 		// 6. Remove item from collection.
-		player.modifyCharacterStyle(category, _styleId, false, false);
+		characterStyles.modify(category, _styleId, false, false);
 		player.sendPacket(ExCharacterStyleUnregister.STATIC_PACKET_SUCCESS);
 		
 		// 7. Send updated list to update interface.
 		final Map<Integer, Integer> activeMap = new HashMap<>();
 		if (category == CharacterStyleCategoryType.APPEARANCE_WEAPON)
 		{
-			activeMap.put(0, player.getActiveCharacterStyleId(category, 0));
-			activeMap.put(1, player.getActiveCharacterStyleId(category, 1));
+			activeMap.put(0, characterStyles.getActiveId(category, 0));
+			activeMap.put(1, characterStyles.getActiveId(category, 1));
 		}
 		else
 		{
-			activeMap.put(0, player.getActiveCharacterStyleId(category));
+			activeMap.put(0, activeStyleId);
 		}
 		
 		final List<Integer> favoriteStyles = player.getVariables().getIntegerList(PlayerVariables.FAVORITE_CHARACTER_STYLES + category);
 		final ItemHolder swapCosts = CharacterStylesData.getInstance().getSwapCostItemByCategory(category);
 		
-		player.sendPacket(new ExCharacterStyleList(category, swapCosts, player.getAvailableCharacterStyles(category), favoriteStyles, activeMap));
+		player.sendPacket(new ExCharacterStyleList(category, swapCosts, characterStyles.getAvailable(category), favoriteStyles, activeMap));
 		
 		// Visual update.
 		player.broadcastUserInfo();

@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify it of a successful enchantment.<br>
+ * It contains the necessary data for {@code ExEnchantSucess} to update the UI.
  * @author UnAfraid
  */
 public class ExEnchantSucess extends ServerPacket
 {
 	private final int _itemId;
 	
+	/**
+	 * This packet informs the client that an enchanting attempt was successful.<br>
+	 * It contains the unique identifier for the item involved.
+	 * @param itemId The {@code int} ID of the enchanted item.
+	 */
 	public ExEnchantSucess(int itemId)
 	{
 		_itemId = itemId;

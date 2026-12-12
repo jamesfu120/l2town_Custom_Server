@@ -813,6 +813,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="1" /> <!-- Fafurion's Rune Lv. 1 -->
+		</skills>
 	</item>
 	<item id="103464" name="Fafurion's Rune Lv. 2" additionalName="3-day" type="EtcItem">
 		<!-- The rune's level is increased each time when <font color=5599ff>Water Dragon Fafurion</font>'s HP reaches a certain point. <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+10%</font> Acquired SP <font color="FFBB00">+10%</font> MEN <font color="FFBB00">+1</font> CON <font color="FFBB00">+1</font> -->
@@ -823,6 +826,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="2" /> <!-- Fafurion's Rune Lv. 2 -->
+		</skills>
 	</item>
 	<item id="103465" name="Fafurion's Rune Lv. 3" additionalName="3-day" type="EtcItem">
 		<!-- The rune's level is increased each time when <font color=5599ff>Water Dragon Fafurion</font>'s HP reaches a certain point. <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+15%</font> Acquired SP <font color="FFBB00">+15%</font> MEN <font color="FFBB00">+1</font> CON <font color="FFBB00">+1</font> WIT <font color="FFBB00">+1</font> -->
@@ -833,6 +839,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="3" /> <!-- Fafurion's Rune Lv. 3 -->
+		</skills>
 	</item>
 	<item id="103466" name="Fafurion's Rune Lv. 4" additionalName="3-day" type="EtcItem">
 		<!-- The rune's level is increased each time when <font color=5599ff>Water Dragon Fafurion</font>'s HP reaches a certain point. <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+20%</font> Acquired SP <font color="FFBB00">+20%</font> MEN <font color="FFBB00">+1</font> CON <font color="FFBB00">+1</font> WIT <font color="FFBB00">+1</font> DEX <font color="FFBB00">+1</font> -->
@@ -843,6 +852,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="4" /> <!-- Fafurion's Rune Lv. 4 -->
+		</skills>
 	</item>
 	<item id="103467" name="Fafurion's Rune Lv. 5" additionalName="3-day" type="EtcItem">
 		<!-- The rune's level is increased each time when <font color=5599ff>Water Dragon Fafurion</font>'s HP reaches a certain point. <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+25%</font> Acquired SP <font color="FFBB00">+25%</font> MEN <font color="FFBB00">+1</font> CON <font color="FFBB00">+1</font> WIT <font color="FFBB00">+1</font> DEX <font color="FFBB00">+1</font> INT <font color="FFBB00">+1</font> -->
@@ -853,6 +865,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="5" /> <!-- Fafurion's Rune Lv. 5 -->
+		</skills>
 	</item>
 	<item id="103468" name="Fafurion's Rune Lv. 6" additionalName="3-day" type="EtcItem">
 		<!-- The rune's level is increased each time when <font color=5599ff>Water Dragon Fafurion</font>'s HP reaches a certain point. <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+30%</font> Acquired SP <font color="FFBB00">+30%</font> MEN <font color="FFBB00">+1</font> CON <font color="FFBB00">+1</font> WIT <font color="FFBB00">+1</font> DEX <font color="FFBB00">+1</font> INT <font color="FFBB00">+1</font> STR <font color="FFBB00">+1</font> -->
@@ -863,6 +878,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="6" /> <!-- Fafurion's Rune Lv. 6 -->
+		</skills>
 	</item>
 	<item id="103469" name="Fafurion's Rune Lv. 7" additionalName="3-day" type="EtcItem">
 		<!-- The rune's level is increased each time when <font color=5599ff>Water Dragon Fafurion</font>'s HP reaches a certain point. <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+35%</font> Acquired SP <font color="FFBB00">+35%</font> MEN <font color="FFBB00">+2</font> CON <font color="FFBB00">+1</font> WIT <font color="FFBB00">+1</font> DEX <font color="FFBB00">+1</font> INT <font color="FFBB00">+1</font> STR <font color="FFBB00">+1</font> -->
@@ -873,6 +891,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="7" /> <!-- Fafurion's Rune Lv. 7 -->
+		</skills>
 	</item>
 	<item id="103470" name="Fafurion's Rune Lv. 8" additionalName="3-day" type="EtcItem">
 		<!-- The rune's level is increased each time when <font color=5599ff>Water Dragon Fafurion</font>'s HP reaches a certain point. <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+50%</font> Acquired SP <font color="FFBB00">+50%</font> MEN <font color="FFBB00">+2</font> CON <font color="FFBB00">+2</font> WIT <font color="FFBB00">+1</font> DEX <font color="FFBB00">+1</font> INT <font color="FFBB00">+1</font> STR <font color="FFBB00">+1</font> -->
@@ -883,6 +904,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="8" /> <!-- Fafurion's Rune Lv. 8 -->
+		</skills>
 	</item>
 	<item id="103471" name="Fafurion's Rune Lv. 9" additionalName="3-day" type="EtcItem">
 		<!-- The rune's level is increased each time when <font color=5599ff>Water Dragon Fafurion</font>'s HP reaches a certain point. <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+70%</font> Acquired SP <font color="FFBB00">+70%</font> MEN <font color="FFBB00">+2</font> CON <font color="FFBB00">+2</font> WIT <font color="FFBB00">+2</font> DEX <font color="FFBB00">+2</font> INT <font color="FFBB00">+1</font> STR <font color="FFBB00">+1</font> -->
@@ -893,6 +917,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="9" /> <!-- Fafurion's Rune Lv. 9 -->
+		</skills>
 	</item>
 	<item id="103472" name="Fafurion's Rune Lv. 10" additionalName="3-day" type="EtcItem">
 		<!-- <font color="00FF00"><Base effect></font> Acquired XP <font color="FFBB00">+100%</font> Acquired SP <font color="FFBB00">+100%</font> MEN <font color="FFBB00">+2</font> CON <font color="FFBB00">+2</font> WIT <font color="FFBB00">+2</font> DEX <font color="FFBB00">+2</font> INT <font color="FFBB00">+2</font> STR <font color="FFBB00">+2</font> -->
@@ -903,6 +930,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
+		<skills>
+			<skill id="50851" level="10" /> <!-- Fafurion's Rune Lv. 10 -->
+		</skills>
 	</item>
 	<item id="103473" name="Ferion's Treasure Chest" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

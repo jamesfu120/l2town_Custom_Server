@@ -41,7 +41,7 @@ import quests.Q10589_WhereFatesIntersect.Q10589_WhereFatesIntersect;
 /**
  * Reawakened Fate (10590)
  * @URL https://l2wiki.com/Reawakened_Fate
- * @author NightBR
+ * @author NightBR, Mobius
  */
 public class Q10590_ReawakenedFate extends Quest
 {
@@ -109,6 +109,11 @@ public class Q10590_ReawakenedFate extends Quest
 			}
 			case "34513-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -131,6 +136,11 @@ public class Q10590_ReawakenedFate extends Quest
 			}
 			case "34513-07.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				giveStoryBuffReward(npc, player);
 				htmltext = event;
@@ -138,6 +148,11 @@ public class Q10590_ReawakenedFate extends Quest
 			}
 			case "34362-03.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				giveStoryBuffReward(npc, player);
 				htmltext = event;
@@ -145,6 +160,11 @@ public class Q10590_ReawakenedFate extends Quest
 			}
 			case "30857-03.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				qs.setCond(6, true);
 				giveStoryBuffReward(npc, player);
 				htmltext = event;

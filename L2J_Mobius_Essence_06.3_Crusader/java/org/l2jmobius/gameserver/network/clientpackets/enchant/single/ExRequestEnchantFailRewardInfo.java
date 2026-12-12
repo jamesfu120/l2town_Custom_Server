@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.ResetEnchantItemFailRewardInfo;
 
 /**
+ * This packet handles the information sent to the client regarding rewards for a failed enchantment.<br>
+ * It is used by {@code ExRequestEnchantFailRewardInfo} to notify the player of specific outcomes.<br>
+ * It facilitates communication between the server and the client during the enchantment process.
  * @author Index
  */
 public class ExRequestEnchantFailRewardInfo extends ClientPacket

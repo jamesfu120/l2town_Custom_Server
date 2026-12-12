@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides detailed information about a specific {@code PartyMatchRoom}.<br>
+ * It is sent to the client to display match details such as participants and status.
  * @author Gnacik
  */
 public class PartyMatchDetail extends ServerPacket
 {
 	private final PartyMatchRoom _room;
 	
+	/**
+	 * Creates a new {@code PartyMatchDetail} object.<br>
+	 * This constructor initializes the packet with specific room data.
+	 * @param room The {@code PartyMatchRoom} to be included in this detail packet.
+	 */
 	public PartyMatchDetail(PartyMatchRoom room)
 	{
 		_room = room;

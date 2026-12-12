@@ -20,7 +20,6 @@
  */
 package quests.Q21009_SunOfDarknessPrimalFire;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.TeleportListData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -28,8 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuestLocation;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuestLocation;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestDialog;
 
 import quests.Q21010_FlameHunting1.Q21010_FlameHunting1;
@@ -72,7 +71,7 @@ public class Q21009_SunOfDarknessPrimalFire extends Quest
 				final NewQuestLocation questLocation = getQuestData().getLocation();
 				final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
 				teleportToQuestLocation(player, location);
-				ThreadPool.schedule(() -> player.sendPacket(new ExQuestDialog(QUEST_ID, QuestDialogType.ACCEPT)), 2500);
+				startScriptTimer("ACCEPT_DIALOG", 2500, player);
 				
 				break;
 			}
@@ -91,7 +90,7 @@ public class Q21009_SunOfDarknessPrimalFire extends Quest
 					final QuestState nextQuestState = player.getQuestState(Q21010_FlameHunting1.class.getSimpleName());
 					if (nextQuestState == null)
 					{
-						player.sendPacket(new ExQuestDialog(20010, QuestDialogType.ACCEPT));
+						player.sendPacket(new ExQuestDialog(21010, QuestDialogType.ACCEPT));
 					}
 				}
 				break;
@@ -99,6 +98,19 @@ public class Q21009_SunOfDarknessPrimalFire extends Quest
 		}
 		
 		return null;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "ACCEPT_DIALOG":
+			{
+				player.sendPacket(new ExQuestDialog(QUEST_ID, QuestDialogType.ACCEPT));
+				break;
+			}
+		}
 	}
 	
 	@Override

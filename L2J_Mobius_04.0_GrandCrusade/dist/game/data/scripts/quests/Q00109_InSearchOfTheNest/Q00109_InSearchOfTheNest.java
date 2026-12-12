@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00109_InSearchOfTheNest;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * In Search of the Nest (109)
- * @author Adry_85, Gladicek
+ * @author Adry_85, Trevor The Third, Mobius
  */
 public class Q00109_InSearchOfTheNest extends Quest
 {
@@ -39,12 +43,17 @@ public class Q00109_InSearchOfTheNest extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 81;
 	
+	// Rewards
+	private static final int EXP_REWARD = 8550000;
+	private static final int SP_REWARD = 2052;
+	private static final int ADENA_REWARD = 900990;
+	
 	public Q00109_InSearchOfTheNest()
 	{
 		super(109);
 		addStartNpc(PIERCE);
 		addTalkId(PIERCE, SCOUTS_CORPSE, KAHMAN);
-		addCondMinLevel(MIN_LEVEL, "31553-04.htm");
+		addCondMinLevel(MIN_LEVEL, "31553-0a.htm");
 		registerQuestItems(SCOUTS_NOTE);
 	}
 	
@@ -57,57 +66,64 @@ public class Q00109_InSearchOfTheNest extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		final String htmltext = null;
 		switch (event)
 		{
-			case "31553-02.html":
+			case "31553-0.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				break;
 			}
-			case "32015-02.html":
+			case "32015-2.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1))
 				{
-					giveItems(player, SCOUTS_NOTE, 1);
-					qs.setCond(2, true);
+					break;
 				}
+				
+				giveItems(player, SCOUTS_NOTE, 1);
+				qs.setCond(2, true);
 				break;
 			}
-			case "31553-06.html":
+			case "31553-3.html":
 			{
-				if (qs.isCond(2))
+				if (!qs.isCond(2) || !hasQuestItems(player, SCOUTS_NOTE))
 				{
-					takeItems(player, SCOUTS_NOTE, -1);
-					qs.setCond(3, true);
+					break;
 				}
+				
+				takeItems(player, SCOUTS_NOTE, -1);
+				qs.setCond(3, true);
 				break;
 			}
-			case "31554-02.html":
+			case "31554-2.html":
 			{
-				if (qs.isCond(3))
+				if (!qs.isCond(3))
 				{
-					giveAdena(player, 900990, true);
-					addExpAndSp(player, 8550000, 2052);
-					qs.exitQuest(false, true);
+					break;
 				}
+				
+				giveAdena(player, ADENA_REWARD, true);
+				addExpAndSp(player, EXP_REWARD, SP_REWARD);
+				qs.exitQuest(false, true);
 				break;
 			}
 		}
 		
-		return htmltext;
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(player, true);
-		if (qs == null)
-		{
-			return getNoQuestMsg(player);
-		}
-		
 		String htmltext = getNoQuestMsg(player);
+		final QuestState qs = getQuestState(player, true);
 		
 		switch (qs.getState())
 		{
@@ -115,7 +131,7 @@ public class Q00109_InSearchOfTheNest extends Quest
 			{
 				if (npc.getId() == PIERCE)
 				{
-					htmltext = "31553-01.htm";
+					htmltext = "31553-0b.htm";
 				}
 				break;
 			}
@@ -129,17 +145,17 @@ public class Q00109_InSearchOfTheNest extends Quest
 						{
 							case 1:
 							{
-								htmltext = "31553-03.html";
+								htmltext = "31553-1.html";
 								break;
 							}
 							case 2:
 							{
-								htmltext = "31553-05.html";
+								htmltext = "31553-2.html";
 								break;
 							}
 							case 3:
 							{
-								htmltext = "31553-07.html";
+								htmltext = "31553-3a.html";
 								break;
 							}
 						}
@@ -149,11 +165,11 @@ public class Q00109_InSearchOfTheNest extends Quest
 					{
 						if (qs.isCond(1))
 						{
-							htmltext = "32015-01.html";
+							htmltext = "32015-1.html";
 						}
 						else if (qs.isCond(2))
 						{
-							htmltext = "32015-03.html";
+							htmltext = "32015-3.html";
 						}
 						break;
 					}
@@ -161,7 +177,7 @@ public class Q00109_InSearchOfTheNest extends Quest
 					{
 						if (qs.isCond(3))
 						{
-							htmltext = "31554-01.html";
+							htmltext = "31554-1.html";
 						}
 						break;
 					}

@@ -1,26 +1,32 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00711_PathToBecomingALordInnadril;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.FortManager;
+import org.l2jmobius.gameserver.managers.TerritoryWarManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -31,28 +37,34 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * Path to Becoming a Lord - Innadril (711)
- * @author Sacrifice
+ * @author Mobius
  */
 public class Q00711_PathToBecomingALordInnadril extends Quest
 {
+	// NPCs
 	private static final int NEURATH = 35316;
 	private static final int IASON_HEINE = 30969;
 	
+	// Monsters
 	private static final int[] MOBS =
 	{
-		20789, // Crokian
-		20790, // Dailaon
+		20135, // Alligator
 		20791, // Crokian Warrior
 		20792, // Farhite
-		20793, // Nos
 		20804, // Crokian Lad
 		20805, // Dailaon Lad
 		20806, // Crokian Lad Warrior
 		20807, // Farhite Lad
-		20808 // Nos Lad
+		20808, // Nos Lad
+		20991, // Swamp Tribe
+		20992, // Swamp Alligator
+		20993 // Swamp Warrior
 	};
 	
+	// Misc
 	private static final int INNADRIL_CASTLE = 6;
+	private static final int INNADRIL_FORT = 108; // White Sands Fortress
+	private static final int KILL_COUNT = 100;
 	
 	public Q00711_PathToBecomingALordInnadril()
 	{
@@ -65,215 +77,242 @@ public class Q00711_PathToBecomingALordInnadril extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState qs = player.getQuestState(getName());
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
 		final Castle castle = CastleManager.getInstance().getCastleById(INNADRIL_CASTLE);
-		final Player castleOwner = castle.getOwner().getLeader().getPlayer();
+		final Player castleOwner = getCastleOwner(castle);
+		if (castleOwner == null)
+		{
+			return null;
+		}
+		
 		switch (event)
 		{
+			case "35316-02.html":
+			{
+				return qs.isCreated() && (castleOwner == player) ? event : null;
+			}
 			case "35316-03.html":
 			{
+				if (!qs.isCreated() || (castleOwner != player))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
-				break;
+				return event;
 			}
 			case "35316-05.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.setCond(2);
-				break;
+				return event;
 			}
 			case "35316-08.html":
 			{
-				if (isLordAvailable(2, qs))
+				if (!isLordAvailable(2, qs, castleOwner))
 				{
-					castleOwner.getQuestState(getName()).set("confidant", String.valueOf(qs.getPlayer().getObjectId()));
-					castleOwner.getQuestState(getName()).setCond(3);
-					qs.setState(State.STARTED);
+					return "35316-07a.html";
 				}
-				else
-				{
-					htmltext = "35316-07a.html";
-				}
-				break;
+				
+				// The lord carries the quest, the confidant only runs the errands.
+				final QuestState lordState = castleOwner.getQuestState(getName());
+				lordState.set("confidant", String.valueOf(player.getObjectId()));
+				lordState.setCond(3);
+				qs.setState(State.STARTED);
+				return event;
+			}
+			case "30969-02.html":
+			{
+				return isLordAvailable(3, qs, castleOwner) ? event : "30969-00a.html";
 			}
 			case "30969-03.html":
 			{
-				if (isLordAvailable(3, qs))
+				if (!isLordAvailable(3, qs, castleOwner))
 				{
-					castleOwner.getQuestState(getName()).setCond(4);
+					return "30969-00a.html";
 				}
-				else
-				{
-					htmltext = "30969-00a.html";
-				}
-				break;
+				
+				castleOwner.getQuestState(getName()).setCond(4);
+				return event;
 			}
 			case "35316-12.html":
 			{
-				if (castleOwner != null)
+				if (!qs.isCond(6) || (castleOwner != player))
 				{
-					final NpcSay packet = new NpcSay(npc.getObjectId(), ChatType.NPC_SHOUT, npc.getId(), player.getName() + " has become the lord of the Town of Innadril. May there be glory in the territory of Innadril!");
-					npc.broadcastPacket(packet);
-					qs.exitQuest(true, true);
+					return null;
 				}
-				break;
+				
+				if (castle.getSiege().isInProgress() || TerritoryWarManager.getInstance().isTWInProgress())
+				{
+					return "35316-13.html";
+				}
+				
+				if (hasIndependentFort())
+				{
+					return "35316-14.html";
+				}
+				
+				final NpcSay packet = new NpcSay(npc.getObjectId(), ChatType.NPC_SHOUT, npc.getId(), player.getName() + " has become the lord of the Town of Innadril. May there be glory in the territory of Innadril!");
+				npc.broadcastPacket(packet);
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = killer.getQuestState(getName());
-		if ((qs != null) && qs.isCond(5))
-		{
-			if (qs.getInt("mobs") < 99)
-			{
-				qs.set("mobs", String.valueOf(qs.getInt("mobs") + 1));
-			}
-			else
-			{
-				qs.setCond(6);
-			}
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
-		final Castle castle = CastleManager.getInstance().getCastleById(INNADRIL_CASTLE);
-		if (castle.getOwner() == null)
+		final Player castleOwner = getCastleOwner(CastleManager.getInstance().getCastleById(INNADRIL_CASTLE));
+		if (castleOwner == null)
 		{
-			return "Castle has no lord.";
+			return getNoQuestMsg(talker);
 		}
 		
 		final QuestState qs = getQuestState(talker, true);
-		String htmltext = getNoQuestMsg(talker);
-		final Player castleOwner = castle.getOwner().getLeader().getPlayer();
-		
-		switch (npc.getId())
+		if (npc.getId() == IASON_HEINE)
 		{
-			case NEURATH:
-			{
-				if (qs.isCond(0))
-				{
-					if (castleOwner == qs.getPlayer())
-					{
-						if (!hasFort())
-						{
-							htmltext = "35316-01.html";
-						}
-						else
-						{
-							htmltext = "35316-00.html";
-							qs.exitQuest(true);
-						}
-					}
-					else if (isLordAvailable(2, qs))
-					{
-						if (castleOwner.calculateDistance2D(npc) <= 200)
-						{
-							htmltext = "35316-07.html";
-						}
-						else
-						{
-							htmltext = "35316-07a.html";
-						}
-					}
-					else if (qs.getState() == State.STARTED)
-					{
-						htmltext = "35316-00b.html";
-					}
-					else
-					{
-						htmltext = "35316-00a.html";
-						qs.exitQuest(true);
-					}
-				}
-				else if (qs.isCond(1))
-				{
-					htmltext = "35316-04.html";
-				}
-				else if (qs.isCond(2))
-				{
-					htmltext = "35316-06.html";
-				}
-				else if (qs.isCond(3))
-				{
-					htmltext = "35316-09.html";
-				}
-				else if (qs.isCond(4))
-				{
-					qs.setCond(5);
-					htmltext = "35316-10.html";
-				}
-				else if (qs.isCond(5))
-				{
-					htmltext = "35316-10.html";
-				}
-				else if (qs.isCond(6))
-				{
-					htmltext = "35316-11.html";
-				}
-				break;
-			}
-			case IASON_HEINE:
-			{
-				if ((qs.getState() == State.STARTED) && qs.isCond(0))
-				{
-					if (isLordAvailable(3, qs))
-					{
-						if (castleOwner.getQuestState(getName()).getInt("confidant") == qs.getPlayer().getObjectId())
-						{
-							htmltext = "30969-01.html";
-						}
-						else
-						{
-							htmltext = "30969-00.html";
-						}
-					}
-					else if (isLordAvailable(4, qs))
-					{
-						if (castleOwner.getQuestState(getName()).getInt("confidant") == qs.getPlayer().getObjectId())
-						{
-							htmltext = "30969-03.html";
-						}
-						else
-						{
-							htmltext = "30969-00.html";
-						}
-					}
-					else
-					{
-						htmltext = "30969-00a.html";
-					}
-				}
-				break;
-			}
+			return talkToIasonHeine(talker, qs, castleOwner);
 		}
 		
-		return htmltext;
+		return talkToNeurath(npc, talker, qs, castleOwner);
 	}
 	
-	private boolean hasFort()
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		for (Fort fortress : FortManager.getInstance().getForts())
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isCond(5))
 		{
-			if (fortress.getContractedCastleId() == INNADRIL_CASTLE)
-			{
-				return true;
-			}
+			return;
 		}
 		
-		return false;
+		final int kills = qs.getInt("mobs") + 1;
+		qs.set("mobs", String.valueOf(kills));
+		if (kills >= KILL_COUNT)
+		{
+			qs.setCond(6);
+		}
 	}
 	
-	private boolean isLordAvailable(int cond, QuestState qs)
+	private String talkToNeurath(Npc npc, Player talker, QuestState qs, Player castleOwner)
 	{
-		final Castle castle = CastleManager.getInstance().getCastleById(INNADRIL_CASTLE);
+		if (qs.isCond(1))
+		{
+			return "35316-04.html";
+		}
+		
+		if (qs.isCond(2))
+		{
+			return "35316-06.html";
+		}
+		
+		if (qs.isCond(3))
+		{
+			return "35316-09.html";
+		}
+		
+		if (qs.isCond(4))
+		{
+			qs.setCond(5);
+			return "35316-10.html";
+		}
+		
+		if (qs.isCond(5))
+		{
+			return "35316-10.html";
+		}
+		
+		if (qs.isCond(6))
+		{
+			return "35316-11.html";
+		}
+		
+		if (!qs.isCond(0))
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		if (castleOwner == talker)
+		{
+			return "35316-01.html";
+		}
+		
+		// A clan mate can volunteer as the lord's confidant, but only face to face.
+		if (isLordAvailable(2, qs, castleOwner))
+		{
+			return castleOwner.calculateDistance2D(npc) <= 200 ? "35316-07.html" : "35316-07a.html";
+		}
+		
+		if (qs.isStarted())
+		{
+			return "35316-00b.html";
+		}
+		
+		qs.exitQuest(true);
+		return "35316-00a.html";
+	}
+	
+	private String talkToIasonHeine(Player talker, QuestState qs, Player castleOwner)
+	{
+		if (!qs.isStarted() || !qs.isCond(0))
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		final boolean errand = isLordAvailable(3, qs, castleOwner);
+		if (!errand && !isLordAvailable(4, qs, castleOwner))
+		{
+			return "30969-00a.html";
+		}
+		
+		if (castleOwner.getQuestState(getName()).getInt("confidant") != talker.getObjectId())
+		{
+			return "30969-00.html";
+		}
+		
+		return errand ? "30969-01.html" : "30969-03.html";
+	}
+	
+	private boolean isLordAvailable(int cond, QuestState qs, Player castleOwner)
+	{
+		final Player player = qs.getPlayer();
+		if ((castleOwner == player) || (CastleManager.getInstance().getCastleById(INNADRIL_CASTLE).getOwner() != player.getClan()))
+		{
+			return false;
+		}
+		
+		final QuestState lordState = castleOwner.getQuestState(getName());
+		return (lordState != null) && lordState.isCond(cond);
+	}
+	
+	private static Player getCastleOwner(Castle castle)
+	{
 		final Clan owner = castle.getOwner();
-		final Player castleOwner = castle.getOwner().getLeader().getPlayer();
-		return (owner != null) && (castleOwner != null) && (castleOwner != qs.getPlayer()) && (owner == qs.getPlayer().getClan()) && (castleOwner.getQuestState(getName()) != null) && (castleOwner.getQuestState(getName()).isCond(cond));
+		if (owner == null)
+		{
+			return null;
+		}
+		
+		final ClanMember leader = owner.getLeader();
+		return leader == null ? null : leader.getPlayer();
+	}
+	
+	// Neurath will not crown anyone while Innadril's fort stands alone.
+	private static boolean hasIndependentFort()
+	{
+		final Fort fort = FortManager.getInstance().getFortById(INNADRIL_FORT);
+		return (fort != null) && (fort.getContractedCastleId() != INNADRIL_CASTLE);
 	}
 }

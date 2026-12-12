@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="22_22">
+		<group>
+			<npc id="32487" x="72540" y="148050" z="-3312" respawnTime="60sec" /> <!-- Mark -->
+			<npc id="32641" x="86792" y="162422" z="-3584" heading="7560" respawnTime="60sec" /> <!-- Dr. Helvetica -->
+			<npc id="32642" x="86816" y="162256" z="-3568" heading="49152" respawnTime="60sec" /> <!-- Broken Golem Control Device -->
+			<npc id="32646" x="86641" y="162261" z="-3584" heading="8072" respawnTime="60sec" /> <!-- Katensa -->
+		</group>
+	</spawn>
+</list>

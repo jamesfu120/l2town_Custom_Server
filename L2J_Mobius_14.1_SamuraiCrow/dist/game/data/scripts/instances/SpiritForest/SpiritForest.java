@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * This class handles the logic and events for the {@code SpiritForest} instance.<br>
+ * It manages script execution for players entering this specific zone.
  * @author Manax, Mobius, Tanatos
  */
 public class SpiritForest extends InstanceScript
@@ -45,6 +47,11 @@ public class SpiritForest extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 318;
 	
+	/**
+	 * Initializes the {@code SpiritForest} instance script.<br>
+	 * Sets up the required template IDs for this zone.<br>
+	 * Registers the leave ID for the instance.
+	 */
 	public SpiritForest()
 	{
 		super(TEMPLATE_ID);
@@ -53,6 +60,15 @@ public class SpiritForest extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles specific events triggered within the Spirit Forest instance.<br>
+	 * This method checks requirements for entering the instance based on party status and location.<br>
+	 * It validates if the player is a leader, meets distance requirements, and is not already in another zone.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} result or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -106,47 +122,7 @@ public class SpiritForest extends InstanceScript
 				
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("check_status", 10000, null, player);
-				}
-				break;
-			}
-			case "benusta_texts":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				final int benustaText = world.getParameters().getInt("BENUSTA_TEXT", 0);
-				if (world.getAliveNpcCount(INNER_BENUSTA) > 0)
-				{
-					switch (benustaText)
-					{
-						case 0:
-						{
-							showOnScreenMsg(world, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL);
-							startQuestTimer("benusta_texts", 4000, null, player);
-							world.getParameters().set("BENUSTA_TEXT", 1);
-							break;
-						}
-						case 1:
-						{
-							showOnScreenMsg(world, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY);
-							startQuestTimer("benusta_texts", 4000, null, player);
-							world.getParameters().set("BENUSTA_TEXT", 2);
-							break;
-						}
-						case 2:
-						{
-							showOnScreenMsg(world, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY);
-							world.getParameters().set("BENUSTA_TEXT", 0);
-							break;
-						}
-					}
+					startScriptTimer("check_status", 10000, player);
 				}
 				break;
 			}
@@ -220,12 +196,69 @@ public class SpiritForest extends InstanceScript
 				world.setStatus(1);
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Spirit Forest instance.<br>
+	 * It manages the status checks and the Benusta speeches of the instance.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "benusta_texts":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				final int benustaText = world.getParameters().getInt("BENUSTA_TEXT", 0);
+				if (world.getAliveNpcCount(INNER_BENUSTA) > 0)
+				{
+					switch (benustaText)
+					{
+						case 0:
+						{
+							showOnScreenMsg(world, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL);
+							startScriptTimer("benusta_texts", 4000, player);
+							world.getParameters().set("BENUSTA_TEXT", 1);
+							break;
+						}
+						case 1:
+						{
+							showOnScreenMsg(world, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY);
+							startScriptTimer("benusta_texts", 4000, player);
+							world.getParameters().set("BENUSTA_TEXT", 2);
+							break;
+						}
+						case 2:
+						{
+							showOnScreenMsg(world, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY);
+							world.getParameters().set("BENUSTA_TEXT", 0);
+							break;
+						}
+					}
+				}
+				break;
+			}
 			case "check_status":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				final String instanceLv = world.getParameters().getString("INSTANCE_LEVEL", null);
@@ -238,8 +271,8 @@ public class SpiritForest extends InstanceScript
 							world.spawnGroup("BENUSTA");
 						}
 						
-						startQuestTimer("benusta_texts", 5000, null, player);
-						startQuestTimer("check_status", 5000, null, player);
+						startScriptTimer("benusta_texts", 5000, player);
+						startScriptTimer("check_status", 5000, player);
 						break;
 					}
 					case 1:
@@ -280,7 +313,7 @@ public class SpiritForest extends InstanceScript
 						}
 						
 						world.setReenterTime();
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 2:
@@ -318,7 +351,7 @@ public class SpiritForest extends InstanceScript
 						}
 						else
 						{
-							startQuestTimer("check_status", 1000, null, player);
+							startScriptTimer("check_status", 1000, player);
 						}
 						break;
 					}
@@ -326,10 +359,16 @@ public class SpiritForest extends InstanceScript
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which dialogue file to display based on the NPC ID and player status.<br>
+	 * It checks if the player is in a party or has GM privileges.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The name of the HTML dialogue file to display, or {@code null} if no action is required.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -358,12 +397,24 @@ public class SpiritForest extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method is called when a {@code Player} leaves an {@code Instance}.<br>
+	 * It handles the cleanup logic for the player's session.<br>
+	 * It sends a UI event to the player to reset their timer.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that the player is exiting.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
 		player.sendPacket(new ExSendUIEvent(player, true, false, 3600, 0, NpcStringId.TIME_LEFT));
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SpiritForest} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SpiritForest();

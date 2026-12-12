@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsSummonResult;
 
 /**
+ * Handles the client request to summon a specific relic by its unique identifier.<br>
+ * This packet triggers the summoning logic defined in {@code RelicSummonRequest}.
  * @author Brado
  */
 public class RequestRelicsIdSummon extends ClientPacket
@@ -106,17 +108,18 @@ public class RequestRelicsIdSummon extends ClientPacket
 		if (obtainedRelics.isEmpty())
 		{
 			player.sendPacket(SystemMessageId.AN_ERROR_HAS_OCCURRED_PLEASE_TRY_AGAIN_LATER);
-			PacketLogger.finer("Summon Category: " + category.getCategoryId() + " generated 0 relics!");
+			final int categoryId = category.getCategoryId();
+			PacketLogger.finer("Summon Category: " + categoryId + " generated 0 relics!");
 			if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 			{
-				player.sendMessage("Summon Category: " + category.getCategoryId() + " generated 0 relics!");
+				player.sendMessage("Summon Category: " + categoryId + " generated 0 relics!");
 			}
 			return;
 		}
 		
 		for (int relicId : obtainedRelics)
 		{
-			player.handleRelicAcquisition(relicId);
+			player.getRelicList().handleAcquisition(relicId);
 			if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 			{
 				player.sendMessage("Summoned relic ID: " + relicId);

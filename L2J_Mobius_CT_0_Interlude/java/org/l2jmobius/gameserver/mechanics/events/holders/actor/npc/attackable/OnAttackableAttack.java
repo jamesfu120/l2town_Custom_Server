@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * An instantly executed event when Attackable is attacked by Player.
+ * This class represents an event triggered instantly when an {@code Attackable} entity is attacked by a {@code Player}.<br>
+ * It holds the necessary data for processing interactions between these two actors during an attack.
  * @author UnAfraid
  */
 public class OnAttackableAttack implements IBaseEvent
@@ -34,6 +35,15 @@ public class OnAttackableAttack implements IBaseEvent
 	private final Skill _skill;
 	private final boolean _isSummon;
 	
+	/**
+	 * Creates a new event for when an {@code Attackable} entity is hit by a {@code Player}.<br>
+	 * This constructor initializes all necessary data for the attack.
+	 * @param attacker The {@code Player} who performed the action.
+	 * @param target The {@code Attackable} entity receiving the damage.
+	 * @param damage The amount of damage dealt during this attack.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 * @param isSummon A boolean indicating if the attack was performed by a summon.
+	 */
 	public OnAttackableAttack(Player attacker, Attackable target, int damage, Skill skill, boolean isSummon)
 	{
 		_attacker = attacker;
@@ -43,31 +53,60 @@ public class OnAttackableAttack implements IBaseEvent
 		_isSummon = isSummon;
 	}
 	
+	/**
+	 * Retrieves the player who initiated the attack.<br>
+	 * This method returns the {@code Player} object associated with this event.
+	 * @return the {@code Player} who performed the attack.
+	 */
 	public Player getAttacker()
 	{
 		return _attacker;
 	}
 	
+	/**
+	 * Retrieves the {@code Attackable} entity that was attacked.<br>
+	 * This method returns the target of the current event.
+	 * @return the {@code Attackable} object being targeted
+	 */
 	public Attackable getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Retrieves the amount of damage dealt in this attack.<br>
+	 * This value represents the final damage calculated for the {@code Attackable} target.
+	 * @return The total damage as an {@code int}.
+	 */
 	public int getDamage()
 	{
 		return _damage;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} used for this attack.<br>
+	 * This method returns the skill object associated with the event.
+	 * @return the {@code Skill} instance.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;
 	}
 	
+	/**
+	 * Checks if the attack was performed by a summon.
+	 * @return {@code true} if the attack is from a summon, {@code false} otherwise.
+	 */
 	public boolean isSummon()
 	{
 		return _isSummon;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this attack event.
+	 */
 	@Override
 	public EventType getType()
 	{

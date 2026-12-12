@@ -23,8 +23,16 @@ package org.l2jmobius.log.filter;
 import java.util.logging.Filter;
 import java.util.logging.LogRecord;
 
+/**
+ * Filters log records, passing only those from the gmaudit logger.
+ */
 public class GMAuditFilter implements Filter
 {
+	/**
+	 * Tests whether the record originates from the gmaudit logger.
+	 * @param record the log record to test
+	 * @return {@code true} if the record is loggable, {@code false} otherwise
+	 */
 	@Override
 	public boolean isLoggable(LogRecord record)
 	{

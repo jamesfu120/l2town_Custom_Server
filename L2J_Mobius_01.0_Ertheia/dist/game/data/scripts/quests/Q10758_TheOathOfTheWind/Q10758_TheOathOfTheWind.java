@@ -74,6 +74,11 @@ public class Q10758_TheOathOfTheWind extends Quest
 			}
 			case "33963-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

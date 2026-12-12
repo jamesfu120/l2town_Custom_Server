@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.actor.instance;
 
@@ -36,8 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Olympiad NPCs Instance
- * @author godson
+ * Manages the behavior and logic for {@code Olympiad} NPC instances.<br>
+ * This class handles specific interactions related to olympiad events within the game world.
+ * @author godson, Mobius
  */
 public class OlympiadManager extends Npc
 {
@@ -61,8 +66,10 @@ public class OlympiadManager extends Npc
 	};
 	
 	/**
-	 * Creates an olympiad manager.
-	 * @param template the olympiad manager NPC template
+	 * Creates a new instance of {@code OlympiadManager}.<br>
+	 * This constructor initializes the NPC using the provided template.<br>
+	 * It also sets the specific instance type to {@code InstanceType.OlympiadManager}.
+	 * @param template The {@code NpcTemplate} used to create this manager.
 	 */
 	public OlympiadManager(NpcTemplate template)
 	{
@@ -70,6 +77,13 @@ public class OlympiadManager extends Npc
 		setInstanceType(InstanceType.OlympiadManager);
 	}
 	
+	/**
+	 * Handles bypass feedback commands from a {@code Player}.<br>
+	 * It processes specific strings to show chat windows or send HTML packets.<br>
+	 * If the command does not match known patterns, it calls the superclass method.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command received from the client.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -292,13 +306,13 @@ public class OlympiadManager extends Npc
 							reply.replace("%place" + index + "%", String.valueOf(index));
 							reply.replace("%rank" + index + "%", name);
 							index++;
-							if (index > 10)
+							if (index > 15)
 							{
 								break;
 							}
 						}
 						
-						for (; index <= 10; index++)
+						for (; index <= 15; index++)
 						{
 							reply.replace("%place" + index + "%", "");
 							reply.replace("%rank" + index + "%", "");
@@ -333,6 +347,13 @@ public class OlympiadManager extends Npc
 		}
 	}
 	
+	/**
+	 * Displays a specific chat window to a player.<br>
+	 * This method determines the correct HTML file based on the provided value and suffix.
+	 * @param player The {@code Player} who will see the window.
+	 * @param value An integer used to identify the specific description or content.
+	 * @param suffix A string appended to the filename, which can be {@code null}.
+	 */
 	public void showChatWindow(Player player, int value, String suffix)
 	{
 		String filename = Olympiad.OLYMPIAD_HTML_PATH;

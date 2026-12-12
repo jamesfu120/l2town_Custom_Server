@@ -20,6 +20,9 @@
  */
 package quests.Q00647_InfluxOfMachines;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Influx of Machines (647)
+ */
 public class Q00647_InfluxOfMachines extends Quest
 {
 	// NPC
@@ -35,16 +41,61 @@ public class Q00647_InfluxOfMachines extends Quest
 	// Item
 	private static final int DESTROYED_GOLEM_SHARD = 8100;
 	
+	// The chance out of 1000 of the shard dropping.
+	private static final Map<Integer, Integer> MOBS = new HashMap<>();
+	static
+	{
+		MOBS.put(22052, 338); // Menacing Jackhammer Golem
+		MOBS.put(22053, 331); // Horrifying Cannon Golem I
+		MOBS.put(22054, 342); // Horrifying Cannon Golem IV
+		MOBS.put(22055, 369); // Cruel Vice Golem
+		MOBS.put(22056, 331); // Probe Golem Champion I
+		MOBS.put(22058, 400); // Horrifying Excavator Golem III
+		MOBS.put(22059, 1000); // Bloodthirsty Ginzu Golem VII
+		MOBS.put(22060, 929); // Horrifying Cannon Golem
+		MOBS.put(22061, 592); // Horrifying Cannon Golem III
+		MOBS.put(22062, 860); // Horrifying Jackhammer Golem
+		MOBS.put(22063, 1000); // Ginzu Golem Prodigy X
+		MOBS.put(22064, 1000); // Bloodthirsty Ginzu Golem II
+		MOBS.put(22065, 1000); // Horrifying Ginzu Golem V
+		MOBS.put(22066, 619); // Horrifying Cannon Golem VI
+		MOBS.put(22067, 619); // Horrifying Cannon Golem VI
+		MOBS.put(22068, 619); // Horrifying Cannon Golem VI
+		MOBS.put(22069, 619); // Horrifying Cannon Golem VI
+		MOBS.put(22070, 619); // Horrifying Cannon Golem VI
+		MOBS.put(22071, 619); // Horrifying Cannon Golem VI
+		MOBS.put(22072, 619); // Horrifying Cannon Golem VI
+		MOBS.put(22073, 619); // Horrifying Cannon Golem VI
+		MOBS.put(22074, 967); // Epic Cannon Golem
+		MOBS.put(22075, 617); // Epic Cannon Golem Adjunct
+		MOBS.put(22076, 1000); // Deadly Ginzu Golem V
+		MOBS.put(22077, 1000); // Horrifying Ginzu Golem VIII
+		MOBS.put(22078, 1000); // Deadly Ginzu Golem VIII
+	}
+	
+	// Recipe rewards, retail Rand(90) upper bound and recipe.
+	private static final int[][] REWARDS =
+	{
+		// @formatter:off
+		{ 10, 4967 }, // Recipe: Sword of Valhalla (60%)
+		{ 20, 4968 }, // Recipe: Kris (60%)
+		{ 30, 4970 }, // Recipe: Arthro Nail (60%)
+		{ 40, 4971 }, // Recipe: Dark Elven Long Bow (60%)
+		{ 50, 4963 }, // Recipe: Great Sword (60%)
+		{ 60, 4966 }, // Recipe: Keshanberk (60%)
+		{ 70, 8310 }, // Recipe: Spell Breaker (60%)
+		{ 80, 8322 }, // Recipe: Ice Storm Hammer (60%)
+		{ 89, 4965 }, // Recipe: Sprite's Staff (60%)
+		// @formatter:off
+	};
+	
 	public Q00647_InfluxOfMachines()
 	{
 		super(647, "Influx of Machines");
 		registerQuestItems(DESTROYED_GOLEM_SHARD);
 		addStartNpc(GUTENHAGEN);
 		addTalkId(GUTENHAGEN);
-		for (int i = 22052; i < 22079; i++)
-		{
-			addKillId(i);
-		}
+		addKillId(MOBS.keySet());
 	}
 	
 	@Override
@@ -57,14 +108,22 @@ public class Q00647_InfluxOfMachines extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("32069-02.htm"))
+		if (event.equals("32069-02.htm") && st.isCreated() && (player.getLevel() >= 46))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("32069-06.htm"))
+		else if (event.equals("32069-06.htm") && st.isCond(2))
 		{
 			takeItems(player, DESTROYED_GOLEM_SHARD, -1);
-			giveItems(player, getRandom(4963, 4972), 1);
+			final int roll = getRandom(90);
+			for (int[] reward : REWARDS)
+			{
+				if (roll <= reward[0])
+				{
+					giveItems(player, reward[1], 1);
+					break;
+				}
+			}
 			st.exitQuest(true, true);
 		}
 		
@@ -118,7 +177,7 @@ public class Q00647_InfluxOfMachines extends Quest
 			return;
 		}
 		
-		if (getRandom(10) < 3)
+		if (getRandom(1000) < MOBS.get(npc.getId()))
 		{
 			giveItems(partyMember, DESTROYED_GOLEM_SHARD, 1);
 			if (getQuestItemsCount(partyMember, DESTROYED_GOLEM_SHARD) < 500)

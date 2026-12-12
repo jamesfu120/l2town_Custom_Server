@@ -28,24 +28,44 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Call Learned Skill by Level effect implementation.
+ * This class implements the {@code CallLearnedSkill} effect.<br>
+ * It handles the logic for triggering a learned skill based on the character's level.
  * @author Kazumi
  */
 public class CallLearnedSkill extends AbstractEffect
 {
 	private final int _skillId;
 	
+	/**
+	 * Creates a new instance of the {@code CallLearnedSkill} effect.<br>
+	 * This constructor initializes the skill ID from the provided parameters.
+	 * @param params The {@code StatSet} containing the required skill data.
+	 */
 	public CallLearnedSkill(StatSet params)
 	{
 		_skillId = params.getInt("skillId");
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Triggers an instant skill effect between two creatures.<br>
+	 * This method checks if the {@code effector} knows the required skill.<br>
+	 * If the skill is known, it triggers the cast on the {@code effected} target.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The specific {@code Skill} being used.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

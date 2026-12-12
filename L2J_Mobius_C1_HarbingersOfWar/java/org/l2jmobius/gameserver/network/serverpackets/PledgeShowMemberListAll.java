@@ -29,11 +29,21 @@ import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to display a complete list of members within a pledge.<br>
+ * It provides all necessary data for the client to render the full membership list.
+ */
 public class PledgeShowMemberListAll extends ServerPacket
 {
 	private final Clan _clan;
 	private final Player _player;
 	
+	/**
+	 * This packet shows the full list of members for a specific clan.<br>
+	 * It is sent to a {@code Player} to display all current participants.
+	 * @param clan The {@code Clan} object containing the member list.
+	 * @param player The {@code Player} who will receive this information.
+	 */
 	public PledgeShowMemberListAll(Clan clan, Player player)
 	{
 		_clan = clan;
@@ -65,7 +75,8 @@ public class PledgeShowMemberListAll extends ServerPacket
 		for (ClanMember member : members)
 		{
 			// On C4 player is not shown.
-			if (member.getObjectId() == _player.getObjectId())
+			final int objectId = member.getObjectId();
+			if (objectId == _player.getObjectId())
 			{
 				continue;
 			}
@@ -85,7 +96,7 @@ public class PledgeShowMemberListAll extends ServerPacket
 				buffer.writeInt(1); // buffer.writeInt(1);
 			}
 			
-			buffer.writeInt(member.isOnline() ? member.getObjectId() : 0); // objectId = online 0 = offline
+			buffer.writeInt(member.isOnline() ? objectId : 0); // objectId = online 0 = offline
 		}
 	}
 }

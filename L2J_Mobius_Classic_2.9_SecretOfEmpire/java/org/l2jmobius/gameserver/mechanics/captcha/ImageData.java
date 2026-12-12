@@ -20,15 +20,22 @@
  */
 package org.l2jmobius.gameserver.mechanics.captcha;
 
-import java.awt.image.BufferedImage;
-
+/**
+ * Represents the image data used for captcha verification.<br>
+ * The picture is kept in the DDS format expected by the client, so it can be sent as it is.
+ * @author Skache
+ */
 public class ImageData
 {
+	/**
+	 * Creates a new instance of {@code ImageData}.<br>
+	 * This constructor initializes the object with default values.
+	 */
 	public ImageData()
 	{
 	}
 	
-	public BufferedImage image;
+	public byte[] ddsData;
 	public String captchaText = "";
 	public int captchaID = 0;
 }

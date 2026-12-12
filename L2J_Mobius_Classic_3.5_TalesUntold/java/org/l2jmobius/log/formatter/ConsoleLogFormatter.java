@@ -29,10 +29,18 @@ import java.util.logging.LogRecord;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.commons.util.TraceUtil;
 
+/**
+ * Formats log messages for console output.
+ */
 public class ConsoleLogFormatter extends Formatter
 {
 	private static final DateTimeFormatter _dateFormat = DateTimeFormatter.ofPattern("dd/MM HH:mm:ss");
 	
+	/**
+	 * Formats a log record for console output, prefixing a timestamp and appending the stack trace when an exception is present.
+	 * @param record the log record to format
+	 * @return the formatted log entry
+	 */
 	@Override
 	public String format(LogRecord record)
 	{

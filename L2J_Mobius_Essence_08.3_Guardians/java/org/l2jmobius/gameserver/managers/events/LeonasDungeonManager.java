@@ -45,6 +45,8 @@ import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 
 /**
+ * Manages the logic and lifecycle of the Leonas Dungeon event.<br>
+ * This class handles dungeon-specific mechanics, rewards, and player interactions.
  * @author Serenitty
  */
 public class LeonasDungeonManager
@@ -59,12 +61,23 @@ public class LeonasDungeonManager
 	private final ConcurrentHashMap<Integer, AtomicInteger> _playerPoints = new ConcurrentHashMap<>();
 	private final List<Integer> _rewardedPlayers = new ArrayList<>();
 	
+	/**
+	 * Initializes the {@code LeonasDungeonManager}.<br>
+	 * This constructor restores rankings from the database.<br>
+	 * It also schedules the weekly reset for Monday.
+	 */
 	public LeonasDungeonManager()
 	{
 		restoreDungeonRankingFromDatabase();
 		scheduleMondayReset();
 	}
 	
+	/**
+	 * Schedules the weekly reset for the Leona Dungeon ranking.<br>
+	 * This method calculates the time until the next Monday at midnight.<br>
+	 * It uses {@code ThreadPool} to execute the reward and cleanup tasks.<br>
+	 * The task then calls itself recursively to schedule the following week.
+	 */
 	private void scheduleMondayReset()
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -73,36 +86,64 @@ public class LeonasDungeonManager
 		calendar.set(Calendar.MINUTE, 0);
 		calendar.set(Calendar.SECOND, 0);
 		calendar.set(Calendar.MILLISECOND, 0);
+		
 		if (calendar.getTimeInMillis() < Calendar.getInstance().getTimeInMillis())
 		{
 			calendar.add(Calendar.WEEK_OF_MONTH, 1);
 		}
 		
+		final long calendarTime = calendar.getTimeInMillis();
 		ThreadPool.schedule(() ->
 		{
 			LeonasDungeonManager.getInstance().rewardTopPlayersOnMonday();
 			LeonasDungeonManager.getInstance().deleteAllDungeonRankingData();
 			LOGGER.info(getClass().getSimpleName() + ": Leona Dungeon reset");
 			scheduleMondayReset();
-		}, calendar.getTimeInMillis() - System.currentTimeMillis());
+		}, calendarTime - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Adds a specific amount of points to a {@code Player}.<br>
+	 * This method updates the ranking and saves the data to the database.
+	 * @param player The {@code Player} who will receive the points.
+	 * @param val The number of points to add.
+	 */
 	public void addPointsForPlayer(Player player, int val)
 	{
 		_playerPoints.computeIfAbsent(player.getObjectId(), k -> new AtomicInteger()).addAndGet(val);
 		saveDungeonRankingToDatabase();
 	}
 	
+	/**
+	 * Calculates the sum of all points for every player.<br>
+	 * This method iterates through the {@code _playerPoints} map.<br>
+	 * It returns the total value as a {@code long}.
+	 * @return The total number of points accumulated by all players.
+	 */
 	public long getTotalPoints()
 	{
 		return _playerPoints.values().stream().mapToLong(AtomicInteger::get).sum();
 	}
 	
+	/**
+	 * Retrieves the highest scoring players from the dungeon ranking.<br>
+	 * The results are sorted by points in descending order.<br>
+	 * If scores are equal, players are sorted by their ID.
+	 * @param count The number of top players to retrieve.
+	 * @return A {@code Map<Integer, Integer>} containing player IDs and their corresponding points.
+	 */
 	public Map<Integer, Integer> getTopPlayers(int count)
 	{
 		return _playerPoints.entrySet().stream().sorted(Entry.<Integer, AtomicInteger> comparingByValue(Comparator.comparingInt(AtomicInteger::get).reversed()).thenComparing(Entry.comparingByKey())).limit(count).collect(Collectors.toMap(Entry::getKey, entry -> entry.getValue().get(), (e1, e2) -> e1, LinkedHashMap::new));
 	}
 	
+	/**
+	 * Retrieves the current rank of a specific player.<br>
+	 * This method compares the player's points against all other players.<br>
+	 * It returns a position based on how many players have higher scores.
+	 * @param player The {@code Player} object to check.
+	 * @return The numerical rank of the player starting from 1.
+	 */
 	public int getPlayerRank(Player player)
 	{
 		final AtomicInteger current = _playerPoints.get(player.getObjectId());
@@ -110,12 +151,23 @@ public class LeonasDungeonManager
 		return (int) _playerPoints.values().stream().filter(points -> points.get() > playerPoints).count() + 1;
 	}
 	
+	/**
+	 * Retrieves the total points for a specific player.<br>
+	 * Returns {@code 0} if the player has no recorded points.
+	 * @param player The {@code Player} object to check.
+	 * @return The current point value as an {@code int}.
+	 */
 	public int getPlayerPoints(Player player)
 	{
 		final AtomicInteger current = _playerPoints.get(player.getObjectId());
 		return current != null ? current.get() : 0;
 	}
 	
+	/**
+	 * Distributes weekly rewards to the top 150 players.<br>
+	 * This method identifies winners based on their ranking in Leonas Dungeon.<br>
+	 * It assigns different items and quantities depending on the player's rank.
+	 */
 	public void rewardTopPlayersOnMonday()
 	{
 		int rank = 1;
@@ -161,6 +213,13 @@ public class LeonasDungeonManager
 		}
 	}
 	
+	/**
+	 * Sends a reward mail to a specific player.<br>
+	 * The message includes the specified item and quantity.
+	 * @param playerId The unique identifier of the player receiving the reward.
+	 * @param item The ID of the item to be rewarded.
+	 * @param rewards The amount of the item to give.
+	 */
 	private void giveRewardToPlayer(int playerId, int item, int rewards)
 	{
 		final ItemHolder holder = new ItemHolder(item, rewards);
@@ -170,12 +229,22 @@ public class LeonasDungeonManager
 		MailManager.getInstance().sendMessage(message);
 	}
 	
+	/**
+	 * Clears all internal data stored in the manager.<br>
+	 * This method removes all entries from {@code _playerPoints}.<br>
+	 * It also clears the list of {@code _rewardedPlayers}.
+	 */
 	public void clear()
 	{
 		_playerPoints.clear();
 		_rewardedPlayers.clear();
 	}
 	
+	/**
+	 * Saves the current dungeon rankings to the database.<br>
+	 * This method iterates through all players and their points.<br>
+	 * It uses a batch statement to update the {@code leonas_dungeon_ranking} table.
+	 */
 	public void saveDungeonRankingToDatabase()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -204,6 +273,11 @@ public class LeonasDungeonManager
 		}
 	}
 	
+	/**
+	 * Loads the dungeon ranking data from the database into memory.<br>
+	 * This method clears the current points and populates them using the {@code SELECT_DUNGEON_RANKING} query.<br>
+	 * It handles any {@code SQLException} by logging a severe error message.
+	 */
 	public void restoreDungeonRankingFromDatabase()
 	{
 		_playerPoints.clear();
@@ -224,6 +298,11 @@ public class LeonasDungeonManager
 		}
 	}
 	
+	/**
+	 * Removes a specific player from the dungeon ranking.<br>
+	 * This method deletes the record from the database and clears the local cache.
+	 * @param playerId The unique identifier of the player to remove.
+	 */
 	public void deletePlayerFromDungeonRanking(int playerId)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -240,6 +319,11 @@ public class LeonasDungeonManager
 		_playerPoints.remove(playerId);
 	}
 	
+	/**
+	 * Deletes all records from the dungeon ranking table in the database.<br>
+	 * This method also clears the current rankings stored in memory.<br>
+	 * It logs an error if a {@code SQLException} occurs during the process.
+	 */
 	public void deleteAllDungeonRankingData()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -255,6 +339,11 @@ public class LeonasDungeonManager
 		clear();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code LeonasDungeonManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code LeonasDungeonManager} instance.
+	 */
 	public static LeonasDungeonManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

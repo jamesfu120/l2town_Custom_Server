@@ -23,23 +23,43 @@ package org.l2jmobius.gameserver.entity.actor.request;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles the request for a player to use a blessing item.<br>
+ * This class processes the logic required when an actor interacts with a blessing object.
  * @author Mobius
  */
 public class BlessingItemRequest extends AbstractRequest
 {
 	private volatile int _blessScrollId;
 	
+	/**
+	 * Creates a new request to use a blessing scroll.<br>
+	 * This constructor initializes the request for a specific {@code Player}.<br>
+	 * It stores the unique identifier of the item being used.
+	 * @param player The {@code Player} who is making the request.
+	 * @param itemId The unique ID of the blessing item.
+	 */
 	public BlessingItemRequest(Player player, int itemId)
 	{
 		super(player);
 		_blessScrollId = itemId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the blessing scroll.<br>
+	 * This value was provided during the request creation.
+	 * @return The {@code int} ID of the blessing scroll.
+	 */
 	public int getBlessScrollId()
 	{
 		return _blessScrollId;
 	}
 	
+	/**
+	 * Checks if the item is currently being used.<br>
+	 * This method always returns {@code false}.
+	 * @param objectId The unique identifier of the target object.
+	 * @return {@code false} regardless of the input.
+	 */
 	@Override
 	public boolean isUsing(int objectId)
 	{

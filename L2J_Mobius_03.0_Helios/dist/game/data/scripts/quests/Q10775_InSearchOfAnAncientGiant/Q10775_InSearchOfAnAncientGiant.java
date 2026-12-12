@@ -89,6 +89,11 @@ public class Q10775_InSearchOfAnAncientGiant extends Quest
 			}
 			case "30487-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

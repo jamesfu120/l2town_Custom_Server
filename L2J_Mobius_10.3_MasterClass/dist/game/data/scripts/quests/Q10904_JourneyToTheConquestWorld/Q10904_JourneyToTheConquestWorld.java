@@ -65,6 +65,11 @@ public class Q10904_JourneyToTheConquestWorld extends Quest
 		{
 			case "34600-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if ((player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();

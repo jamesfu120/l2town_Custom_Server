@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the execution of a skill when a creature is killed.<br>
+ * It listens for the {@code OnCreatureKilled} event to trigger specific skill effects.
  * @author Liamxroy
  */
 public class CallSkillByKill extends AbstractEffect
@@ -49,6 +51,12 @@ public class CallSkillByKill extends AbstractEffect
 	private final int _chance;
 	private final SkillHolder _skill;
 	
+	/**
+	 * Initializes a new effect that triggers a skill when a creature is killed.<br>
+	 * This constructor extracts configuration data from the provided {@code StatSet}.<br>
+	 * It sets up the victim types, target type, trigger chance, and the skill to be executed.
+	 * @param params The {@code StatSet} containing all necessary configuration values for this effect.
+	 */
 	public CallSkillByKill(StatSet params)
 	{
 		_victimType = params.getEnumList("victimType", InstanceType.class);
@@ -57,6 +65,13 @@ public class CallSkillByKill extends AbstractEffect
 		_skill = new SkillHolder(params.getInt("skillId", 0), params.getInt("skillLevel", 0));
 	}
 	
+	/**
+	 * Handles the logic when a creature is killed.<br>
+	 * This method checks if the kill triggers a skill based on a random chance.<br>
+	 * It validates the victim type and determines the target for the new skill cast.
+	 * @param event The {@code OnCreatureKilled} event containing attacker and target data.
+	 * @param target The {@code Creature} that was killed.
+	 */
 	private void onCreatureKilled(OnCreatureKilled event, Creature target)
 	{
 		if ((_chance == 0) || ((_skill.getSkillId() == 0) || (_skill.getSkillLevel() == 0)))
@@ -78,7 +93,7 @@ public class CallSkillByKill extends AbstractEffect
 		
 		final Creature attacker = event.getAttacker();
 		final Creature eventTarget = event.getTarget();
-		if ((((_victimType != null) && !_victimType.isEmpty()) && _victimType.contains(target.getInstanceType()) && (event.getAttacker() == target)))
+		if ((((_victimType != null) && !_victimType.isEmpty()) && _victimType.contains(target.getInstanceType()) && (attacker == target)))
 		{
 			if (_targetType != null)
 			{
@@ -99,12 +114,29 @@ public class CallSkillByKill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect finishes.<br>
+	 * It removes the specific kill event listener from the {@code effected} creature.<br>
+	 * This ensures that the skill logic does not trigger again after completion.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature that was affected by the effect.
+	 * @param skill The {@code Skill} associated with this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_KILLED, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It attaches a listener to the {@code effected} creature.<br>
+	 * The listener triggers the {@code onCreatureKilled} logic.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The item involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

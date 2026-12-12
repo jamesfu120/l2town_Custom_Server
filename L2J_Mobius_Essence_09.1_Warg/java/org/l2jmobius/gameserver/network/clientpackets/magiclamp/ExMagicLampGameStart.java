@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets.magiclamp;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the initial start packet for the Magic Lamp mini-game.<br>
+ * This packet is sent by the client to initiate the game sequence.
  * @author L2CCCP
  */
 public class ExMagicLampGameStart extends ClientPacket

@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding the evolution of an {@code ElementalSpirit}.<br>
+ * It is sent to the client to update the UI or state when a spirit evolves.
  * @author JoeAlisson
  */
 public class ElementalSpiritEvolutionInfo extends ServerPacket
@@ -39,6 +41,12 @@ public class ElementalSpiritEvolutionInfo extends ServerPacket
 	private final Player _player;
 	private final byte _type;
 	
+	/**
+	 * Creates a new {@code ElementalSpiritEvolutionInfo} packet.<br>
+	 * This packet provides information about an elemental spirit evolution.
+	 * @param player The {@code Player} who triggered the evolution.
+	 * @param type The specific type of the evolution as a {@code byte}.
+	 */
 	public ElementalSpiritEvolutionInfo(Player player, byte type)
 	{
 		_player = player;

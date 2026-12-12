@@ -123,6 +123,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39542" level="1" /> <!-- Storm Isle's Time Stone -->
 		</skills>
@@ -140,6 +141,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39543" level="1" /> <!-- Primeval Isle's Time Stone -->
 		</skills>
@@ -155,6 +157,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80908" name="Lv. 95 Achievement Reward Box" type="EtcItem">
 		<!-- A box to congratulate you for reaching Lv. 95. Obtain Talismans, bracelets, and consumables. -->
@@ -230,6 +233,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48202" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Warrior's Circlet -->
 		</capsuled_items>
@@ -245,6 +249,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48205" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Wizard's Circlet -->
 		</capsuled_items>
@@ -260,6 +265,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48208" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Knight's Circlet -->
 		</capsuled_items>
@@ -274,6 +280,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80915" name="Red Libra Request - Breka's Stronghold" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Breka's Stronghold. Double-click to accept the request. Can be used once a day. -->
@@ -285,6 +292,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80916" name="Red Libra Request - Isle of Prayer" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Isle of Prayer. Double-click to use the item and accept the request. Can be played once a day. -->
@@ -296,6 +304,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80917" name="Red Libra Request - Ivory Tower Crater" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Ivory Tower Crater. -->
@@ -306,6 +315,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80918" name="Red Libra Request - Breka's Stronghold" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Breka's Stronghold. -->
@@ -316,6 +326,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80919" name="Red Libra Request - Isle of Prayer" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Isle of Prayer. -->
@@ -326,6 +337,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80920" name="Emperor's Vitality Tonic" additionalName="Event" type="EtcItem">
 		<!-- Water of Vitality containing the strength of the emperor. Recovers 1 of the 4 Vitality bars. Cannot be used in the Olympiad. -->
@@ -339,6 +351,7 @@
 		<set name="reuse_delay" val="60000" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -364,6 +377,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80923" name="Caring Rok's Candy Full of Passion" type="EtcItem">
 		<!-- A candy emanating Caring Rok's passion. Endows with passion and vitality. Recovers 1 of 4 vitality bars. Cannot be used in the Olympiad. No usage limit. -->
@@ -374,6 +388,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80924" name="Spellbook: Renewed Energy of Power" type="EtcItem">
 		<!-- Allows to learn the dual class skill Renewed Energy of Power. Only for main class of level 85 or higher. -->
@@ -385,6 +400,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -402,6 +418,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80926" name="Potion of Protection: Infection" type="EtcItem">
 		<!-- When used, Infection Resistance +5%, Received PvP Damage -3%. Cannot be used in the Olympiad. Does not stack when used with other Potions of Protection. -->
@@ -410,6 +427,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80927" name="Potion of Protection: Obstruction" type="EtcItem">
 		<!-- When used, Obstruction Resistance +5%, Received PvP Damage -3%. Cannot be used in the Olympiad. Does not stack when used with other Potions of Protection. -->
@@ -488,6 +506,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80936" min="1" max="1" chance="8.33" /> <!-- Greater Agathion Virgo Charm -->
 			<item id="80937" min="1" max="1" chance="8.33" /> <!-- Greater Agathion Capricorn Charm -->
@@ -513,6 +532,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35551" level="1" /> <!-- Greater Zodiac Agathion's Book of Growth -->
 		</skills>
@@ -885,6 +905,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80957" min="1" max="1" chance="100" /> <!-- Heavenly Talisman -->
 		</capsuled_items>
@@ -916,6 +937,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39562" level="1" /> <!-- Golden Altar's Time Stone -->
 		</skills>
@@ -992,6 +1014,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80968" name="Red Libra Coin" additionalName="Event" type="EtcItem">
 		<!-- It seems the coins was accidentally dropped by a member of Red Libra Guild. It can be exchanged for useful items through members of Red Libra Guild in Giran. -->
@@ -999,6 +1022,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80969" name="Master Engineer's Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain one of the following: Forgotten Spellbook Chapter 1, Rune Stone, Superior Giant's Codex - Chapter 1, Superior Giant's Codex, My Teleport Scroll. -->
@@ -1011,6 +1035,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80970" name="Spellbook: Dignity of the Exalted" additionalName="Lv. 6" type="EtcItem">
 		<!-- Required for learning Dignity of the Exalted Lv. 6. Used by main classes only. Required level: 105. -->
@@ -1023,6 +1048,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -1279,6 +1305,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39565" level="1" /> <!-- Storm Isle's Time Stone -->
 		</skills>
@@ -1292,6 +1319,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39566" level="1" /> <!-- Primeval Isle's Time Stone -->
 		</skills>
@@ -1305,6 +1333,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39567" level="1" /> <!-- Golden Altar's Time Stone -->
 		</skills>
@@ -1318,5 +1347,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

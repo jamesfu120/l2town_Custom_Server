@@ -24,14 +24,30 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the specific effects for single-target polearm skills.<br>
+ * This class defines how these skills interact with a target creature.<br>
+ * It extends {@code AbstractEffect} to provide specialized logic for polearm mechanics.
  * @author Sdw
  */
 public class PolearmSingleTarget extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code PolearmSingleTarget} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public PolearmSingleTarget(StatSet params)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies a stat bonus to the target if it is a player.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -41,6 +57,13 @@ public class PolearmSingleTarget extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes specific stats from the target if they are a player.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

@@ -38,7 +38,7 @@ import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.groups.CommandChannel;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.SeedOfDestructionManager;
@@ -52,28 +52,14 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Handles the logic for the {@code SeedOfDestruction} instance zone.<br>
+ * This class manages the progression, NPC interactions, and events within this specific area.
+ */
 public class SeedOfDestruction extends Script
 {
-	private class SODWorld extends InstanceWorld
-	{
-		public Map<Npc, Boolean> npcList = new HashMap<>();
-		public int killedDevice = 0;
-		public int deviceSpawnedMobCount = 0;
-		public boolean ZoneWaitForTP = true;
-		public List<Npc> _mags = new ArrayList<>();
-		Npc _tiat;
-		Npc _naezdTR1;
-		Npc _naezdTR2;
-		Npc _naezdTL1;
-		Npc _naezdTL2;
-		
-		public SODWorld(Long time)
-		{
-			InstanceManager.getInstance();
-		}
-	}
-	
 	// @formatter:off
 	private static final boolean DEBUG = false;
 	private static final int INSTANCE_ID = 110; // this is the client number
@@ -783,6 +769,11 @@ public class SeedOfDestruction extends Script
 		int z;
 	}
 	
+	/**
+	 * Initializes the default data for the {@code SeedOfDestruction} instance.<br>
+	 * This constructor registers all required NPCs, talk IDs, and spawn locations.<br>
+	 * It also maps out specific attack and kill IDs for various mobs and devices.
+	 */
 	public SeedOfDestruction()
 	{
 		addStartNpc(ALENOS);
@@ -810,6 +801,104 @@ public class SeedOfDestruction extends Script
 		addEnterZoneId(25253);
 	}
 	
+	/**
+	 * Handles specific timers within the Seed of Destruction instance.<br>
+	 * This method processes logic for spawning bosses, playing movies, and managing mob spawns.<br>
+	 * It checks if the current world belongs to this instance before executing actions.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} associated with the timer.
+	 * @param player The {@code Player} involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc != null ? npc.getInstanceWorld() : player.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCE_ID))
+		{
+			final int worldInstanceId = world.getId();
+			final StatSet worldParams = world.getParameters();
+			switch (event)
+			{
+				case "ThroneSpawn":
+				{
+					final Npc tiat = addSpawn(TIAT, -250400, 207271, -11961, 16285, false, 0, false, worldInstanceId);
+					tiat.setRandomWalking(false);
+					world.setParameter("tiat", tiat);
+					final Npc naezdTR1 = addSpawn(NAEZD, -250154, 207203, -11970, 33818, false, 0, false, worldInstanceId);
+					naezdTR1.setRandomWalking(false);
+					world.setParameter("naezdTR1", naezdTR1);
+					final Npc naezdTR2 = addSpawn(NAEZD, -250209, 206941, -11966, 27379, false, 0, false, worldInstanceId);
+					naezdTR2.setRandomWalking(false);
+					world.setParameter("naezdTR2", naezdTR2);
+					final Npc naezdTL1 = addSpawn(NAEZD, -250652, 207203, -11970, 0, false, 0, false, worldInstanceId);
+					naezdTL1.setRandomWalking(false);
+					world.setParameter("naezdTL1", naezdTL1);
+					final Npc naezdTL2 = addSpawn(NAEZD, -250597, 206941, -11966, 6867, false, 0, false, worldInstanceId);
+					naezdTL2.setRandomWalking(false);
+					world.setParameter("naezdTL2", naezdTL2);
+					final List<Npc> mags = worldParams.getList("mags", Npc.class);
+					for (int i = 0; i < 12; i++)
+					{
+						final Npc npc1 = addSpawn(22543, ONETR[i][0], ONETR[i][1], ONETR[i][2], 16285, false, 0, false, worldInstanceId);
+						npc1.setRandomWalking(false);
+						mags.add(npc1);
+						
+						addSpawn(22541, TWOTR[i][0], TWOTR[i][1], TWOTR[i][2], 16285, false, 0, false, worldInstanceId).setRandomWalking(false);
+					}
+					
+					for (int i = 0; i < 6; i++)
+					{
+						addSpawn(FRETR[i][0], FRETR[i][1], FRETR[i][2], FRETR[i][3], 16285, false, 0, false, worldInstanceId).setRandomWalking(false);
+						addSpawn(22536, FORTR[i][0], FORTR[i][1], FORTR[i][2], 16285, false, 0, false, worldInstanceId).setRandomWalking(false);
+						addSpawn(22537, FIVETR[i][0], FIVETR[i][1], FIVETR[i][2], 16285, false, 0, false, worldInstanceId).setRandomWalking(false);
+					}
+					
+					spawn(world, FORT_PORTALS, false, true);
+					break;
+				}
+				case "KillTiatPart1":
+				{
+					playMovie(world, Movie.SC_BOSS_TIAT_ENDING_SUCCES);
+					for (Npc worldNpc : world.getNpcs())
+					{
+						worldNpc.deleteMe();
+					}
+					break;
+				}
+				case "Spawn":
+				{
+					if (world.getStatus() <= 7)
+					{
+						final List<Player> allowed = world.getAllowed();
+						final Player target = allowed.isEmpty() ? null : allowed.get(0);
+						final int deviceSpawnedMobCount = worldParams.getInt("deviceSpawnedMobCount", 0);
+						if ((deviceSpawnedMobCount < MAX_DEVICE_SPAWNED_MOB_COUNT) && (target != null) && ((npc != null) && (target.getInstanceId() == npc.getInstanceId())) && !target.isDead())
+						{
+							final Spawn spawn = npc.getSpawn();
+							final Attackable mob = addSpawn(getRandomEntry(SPAWN_MOB_IDS), spawn.getX(), spawn.getY(), spawn.getZ(), spawn.getHeading(), false, 0, false, worldInstanceId).asAttackable();
+							world.setParameter("deviceSpawnedMobCount", deviceSpawnedMobCount + 1);
+							mob.setSeeThroughSilentMove(true);
+							mob.setRunning();
+							mob.getAI().setIntentionMoveTo(MOVE_TO_TIAT);
+						}
+					}
+					break;
+				}
+				default:
+				{
+					break;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Verifies if the player meets all requirements to enter the instance.<br>
+	 * Checks for GM status, party membership, and leader permissions.<br>
+	 * Validates member levels, proximity, and cooldown timers.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
 	private boolean checkConditions(Player player)
 	{
 		if (DEBUG || player.isGM())
@@ -836,10 +925,14 @@ public class SeedOfDestruction extends Script
 			player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_MAKE_THE_REQUEST_TO_ENTER);
 			return false;
 		}
-		else if ((channel.getMemberCount() < MIN_PLAYERS) || (channel.getMemberCount() > MAX_PLAYERS))
+		else
 		{
-			player.sendPacket(SystemMessageId.YOU_CANNOT_ENTER_DUE_TO_THE_PARTY_HAVING_EXCEEDED_THE_LIMIT);
-			return false;
+			final int memberCount = channel.getMemberCount();
+			if ((memberCount < MIN_PLAYERS) || (memberCount > MAX_PLAYERS))
+			{
+				player.sendPacket(SystemMessageId.YOU_CANNOT_ENTER_DUE_TO_THE_PARTY_HAVING_EXCEEDED_THE_LIMIT);
+				return false;
+			}
 		}
 		
 		for (Player channelMember : channel.getMembers())
@@ -860,8 +953,7 @@ public class SeedOfDestruction extends Script
 				return false;
 			}
 			
-			final Long reentertime = InstanceManager.getInstance().getInstanceTime(channelMember.getObjectId(), INSTANCE_ID);
-			if (System.currentTimeMillis() < reentertime)
+			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(channelMember, INSTANCE_ID))
 			{
 				final SystemMessage sm = (new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET));
 				sm.addPcName(channelMember);
@@ -873,12 +965,19 @@ public class SeedOfDestruction extends Script
 		return true;
 	}
 	
+	/**
+	 * Verifies if the player is currently inside a valid Seed of Destruction instance.<br>
+	 * It checks the current world of the provided {@code Player}.<br>
+	 * Returns different codes based on the world status.
+	 * @param player The {@code Player} to check.
+	 * @return Returns {@code 1} if in a valid Seed of Destruction instance, {@code 0} if in another instance, or {@code 2} if no world is found.
+	 */
 	private int checkworld(Player player)
 	{
-		final InstanceWorld checkworld = InstanceManager.getInstance().getPlayerWorld(player);
+		final Instance checkworld = InstanceManager.getInstance().getPlayerInstance(player, false);
 		if (checkworld != null)
 		{
-			if (!(checkworld instanceof SODWorld))
+			if (checkworld.getTemplateId() != INSTANCE_ID)
 			{
 				return 0;
 			}
@@ -889,6 +988,14 @@ public class SeedOfDestruction extends Script
 		return 2;
 	}
 	
+	/**
+	 * Handles the logic for a player entering the Seed of Destruction instance.<br>
+	 * It checks if the player is already in an instance or meets the requirements to start a new one.<br>
+	 * If successful, it creates a new world, teleports the party, and initializes the instance state.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @param teleto The {@code teleCoord} containing destination coordinates.
+	 * @return The unique ID of the created instance or 0 if entry failed.
+	 */
 	protected int enterInstance(Player player, teleCoord teleto)
 	{
 		final int inst = checkworld(player);
@@ -898,12 +1005,13 @@ public class SeedOfDestruction extends Script
 			return 0;
 		}
 		
-		InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 		if (inst == 1)
 		{
-			teleto.instanceId = world.getInstanceId();
-			teleportplayer(player, teleto, (SODWorld) world);
-			return world.getInstanceId();
+			final int worldInstanceId = world.getId();
+			teleto.instanceId = worldInstanceId;
+			teleportplayer(player, teleto, world);
+			return worldInstanceId;
 		}
 		
 		// New instance
@@ -912,12 +1020,12 @@ public class SeedOfDestruction extends Script
 			return 0;
 		}
 		
-		world = new SODWorld(System.currentTimeMillis() + 5400000);
-		world.setInstance(InstanceManager.getInstance().createDynamicInstance(INSTANCE_ID));
-		InstanceManager.getInstance().addWorld(world);
-		spawnState((SODWorld) world);
-		final int instanceId = world.getInstanceId();
-		for (Door door : InstanceManager.getInstance().getInstance(instanceId).getDoors())
+		world = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(INSTANCE_ID), player);
+		world.setParameter("npcList", new HashMap<>());
+		world.setParameter("mags", new ArrayList<>());
+		spawnState(world);
+		final int instanceId = world.getId();
+		for (Door door : world.getDoors())
 		{
 			if (ArrayUtil.contains(ATTACKABLE_DOORS, door.getId()))
 			{
@@ -927,20 +1035,15 @@ public class SeedOfDestruction extends Script
 		
 		LOGGER.info("Seed of Destruction started " + INSTANCE_ID + " Instance: " + instanceId + " created by player: " + player.getName());
 		
-		((SODWorld) world).ZoneWaitForTP = true;
+		world.setParameter("ZoneWaitForTP", true);
 		teleto.instanceId = instanceId;
 		
 		final Party party = player.getParty();
 		if (party == null)
 		{
 			player.sendMessage("Welcome to Seed of Destruction. Time to finish the instance is 130 minutes.");
-			InstanceManager.getInstance().setInstanceTime(player.getObjectId(), INSTANCE_ID, (System.currentTimeMillis()));
-			teleportplayer(player, teleto, (SODWorld) world);
-			if (InstanceManager.getInstance().getInstance(instanceId).isRemoveBuffEnabled())
-			{
-				removeBuffs(player);
-			}
-			
+			InstanceManager.getInstance().setReenterPenalty(player.getObjectId(), INSTANCE_ID, System.currentTimeMillis());
+			teleportplayer(player, teleto, world);
 			world.addAllowed(player);
 		}
 		else if (party.getCommandChannel() != null)
@@ -948,13 +1051,8 @@ public class SeedOfDestruction extends Script
 			for (Player channelMember : party.getCommandChannel().getMembers())
 			{
 				player.sendMessage("Welcome to Seed of Destruction. Time to finish the instance is 130 minutes.");
-				InstanceManager.getInstance().setInstanceTime(channelMember.getObjectId(), INSTANCE_ID, (System.currentTimeMillis()));
-				teleportplayer(channelMember, teleto, (SODWorld) world);
-				if (InstanceManager.getInstance().getInstance(instanceId).isRemoveBuffEnabled())
-				{
-					removeBuffs(channelMember);
-				}
-				
+				InstanceManager.getInstance().setReenterPenalty(channelMember.getObjectId(), INSTANCE_ID, System.currentTimeMillis());
+				teleportplayer(channelMember, teleto, world);
 				world.addAllowed(channelMember);
 			}
 		}
@@ -963,13 +1061,8 @@ public class SeedOfDestruction extends Script
 			for (Player partyMember : party.getMembers())
 			{
 				player.sendMessage("Welcome to Seed of Destruction. Time to finish the instance is 130 minutes.");
-				InstanceManager.getInstance().setInstanceTime(partyMember.getObjectId(), INSTANCE_ID, (System.currentTimeMillis()));
-				teleportplayer(partyMember, teleto, (SODWorld) world);
-				if (InstanceManager.getInstance().getInstance(instanceId).isRemoveBuffEnabled())
-				{
-					removeBuffs(partyMember);
-				}
-				
+				InstanceManager.getInstance().setReenterPenalty(partyMember.getObjectId(), INSTANCE_ID, System.currentTimeMillis());
+				teleportplayer(partyMember, teleto, world);
 				world.addAllowed(partyMember);
 			}
 		}
@@ -977,47 +1070,54 @@ public class SeedOfDestruction extends Script
 		return instanceId;
 	}
 	
-	private void removeBuffs(Creature creature)
-	{
-		creature.stopAllEffectsExceptThoseThatLastThroughDeath();
-		if (creature.isPlayer())
-		{
-			final Player player = creature.asPlayer();
-			if (player.hasSummon())
-			{
-				player.getSummon().stopAllEffectsExceptThoseThatLastThroughDeath();
-			}
-		}
-	}
-	
+	/**
+	 * Teleports a player to a specific location and updates their instance.<br>
+	 * This method sets the player's intention to idle before moving them.
+	 * @param player The {@code Player} object to be teleported.
+	 * @param teleto The {@code teleCoord} containing the destination coordinates and instance ID.
+	 */
 	private void teleportplayerEnergy(Player player, teleCoord teleto)
 	{
 		player.getAI().setIntentionIdle();
-		player.setInstanceId(teleto.instanceId);
-		player.teleToLocation(teleto.x, teleto.y, teleto.z);
+		player.teleToLocation(teleto.x, teleto.y, teleto.z, InstanceManager.getInstance().getInstance(teleto.instanceId));
 	}
 	
-	private void teleportplayer(Player player, teleCoord teleto, SODWorld world)
+	/**
+	 * Moves a player to a specific location within the world.<br>
+	 * This method updates the instance for both the player and their pet.<br>
+	 * It also sets the player's AI intention to idle.
+	 * @param player The {@code Player} object to be moved.
+	 * @param teleto The {@code teleCoord} containing the destination coordinates and instance ID.
+	 * @param world The {@code Instance} where the teleport occurs.
+	 */
+	private void teleportplayer(Player player, teleCoord teleto, Instance world)
 	{
 		player.getAI().setIntentionIdle();
-		player.setInstanceId(teleto.instanceId);
-		player.teleToLocation(teleto.x, teleto.y, teleto.z);
+		player.teleToLocation(teleto.x, teleto.y, teleto.z, world);
 		final Summon pet = player.getSummon();
 		if (pet != null)
 		{
-			pet.setInstanceId(teleto.instanceId);
-			pet.teleToLocation(teleto.x, teleto.y, teleto.z);
+			pet.teleToLocation(teleto.x, teleto.y, teleto.z, world);
 		}
 	}
 	
-	protected boolean checkKillProgress(Npc mob, SODWorld world)
+	/**
+	 * Checks if all required NPCs have been defeated in the instance.<br>
+	 * It marks the current {@code mob} as dead in the {@code world} list.<br>
+	 * Returns {@code true} only if every NPC in the list is marked as dead.
+	 * @param mob The {@code Npc} that was just interacted with or killed.
+	 * @param world The {@code Instance} containing the progress data.
+	 * @return {@code true} if all mobs are defeated, {@code false} otherwise.
+	 */
+	protected boolean checkKillProgress(Npc mob, Instance world)
 	{
-		if (world.npcList.containsKey(mob))
+		final Map<Npc, Boolean> npcList = world.getParameters().getMap("npcList", Npc.class, Boolean.class);
+		if (npcList.containsKey(mob))
 		{
-			world.npcList.put(mob, true);
+			npcList.put(mob, true);
 		}
 		
-		for (boolean isDead : world.npcList.values())
+		for (boolean isDead : npcList.values())
 		{
 			if (!isDead)
 			{
@@ -1028,9 +1128,16 @@ public class SeedOfDestruction extends Script
 		return true;
 	}
 	
-	protected void spawnState(SODWorld world)
+	/**
+	 * Updates the current state of the instance world.<br>
+	 * Clears existing NPCs and spawns new ones based on the current status.<br>
+	 * Handles door states and sends screen messages for specific transitions.<br>
+	 * Increments the world status at the end of the method.
+	 * @param world The {@code Instance} to update.
+	 */
+	protected void spawnState(Instance world)
 	{
-		world.npcList.clear();
+		world.getParameters().getMap("npcList", Npc.class, Boolean.class).clear();
 		switch (world.getStatus())
 		{
 			case 0:
@@ -1038,8 +1145,8 @@ public class SeedOfDestruction extends Script
 				spawn(world, ENTRANCE_GROUND_SPAWNS_1, true, false);
 				spawn(world, ENTRANCE_GROUND_SPAWNS_2, false, false);
 				spawn(world, ENTRANCE_UPPER_SPAWNS, false, true);
-				world.closeDoor(SCOUTPASS_DOOR);
-				world.closeDoor(THRONE_DOOR);
+				world.openCloseDoor(SCOUTPASS_DOOR, false);
+				world.openCloseDoor(THRONE_DOOR, false);
 				break;
 			}
 			case 1:
@@ -1047,7 +1154,7 @@ public class SeedOfDestruction extends Script
 				sendScreenMessage(world, new ExShowScreenMessage(NpcStringId.THE_ENEMIES_HAVE_ATTACKED_EVERYONE_COME_OUT_AND_FIGHT_URGH, 5, 5000));
 				for (int i : ENTRANCE_ROOM_DOORS)
 				{
-					world.openDoor(i);
+					world.openCloseDoor(i, true);
 				}
 				
 				spawn(world, SQUARE_SPAWNS_STATIC, false, true);
@@ -1057,7 +1164,7 @@ public class SeedOfDestruction extends Script
 			case 2:
 			case 3:
 			{
-				// handled elsewhere
+				// Handled elsewhere.
 				return;
 			}
 			case 4:
@@ -1065,17 +1172,17 @@ public class SeedOfDestruction extends Script
 				sendScreenMessage(world, new ExShowScreenMessage(NpcStringId.OBELISK_HAS_COLLAPSED_DON_T_LET_THE_ENEMIES_JUMP_AROUND_WILDLY_ANYMORE, 5, 5000));
 				for (int i : SQUARE_DOORS)
 				{
-					world.openDoor(i);
+					world.openCloseDoor(i, true);
 				}
 				
 				spawn(world, CORRIDOR_SPAWNS_UPPER, false, true);
 				spawn(world, CORRIDOR_SPAWNS_GROUND, false, false);
-				world.killedDevice = 0;
+				world.setParameter("killedDevice", 0);
 				break;
 			}
 			case 5:
 			{
-				world.openDoor(SCOUTPASS_DOOR);
+				world.openCloseDoor(SCOUTPASS_DOOR, true);
 				spawn(world, SQUARE_SPAWNS_HALF, false, false);
 				spawn(world, SCOUTPASS_SPAWNS_UPPER, false, true);
 				spawn(world, SCOUTPASS_SPAWNS_GROUND, false, false);
@@ -1083,17 +1190,17 @@ public class SeedOfDestruction extends Script
 				sendScreenMessage(world, new ExShowScreenMessage(NpcStringId.ENEMIES_ARE_TRYING_TO_DESTROY_THE_FORTRESS_EVERYONE_DEFEND_THE_FORTRESS, 5, 5000));
 				spawn(world, FORT_SPAWNS_UPPER, false, true);
 				spawn(world, FORT_SPAWNS_GROUND, false, false);
-				world.killedDevice = 0;
+				world.setParameter("killedDevice", 0);
 				break;
 			}
 			case 6:
 			{
-				world.openDoor(THRONE_DOOR);
+				world.openCloseDoor(THRONE_DOOR, true);
 				break;
 			}
 			case 7:
 			{
-				// handled elsewhere
+				// Handled elsewhere.
 				return;
 			}
 			case 8:
@@ -1102,7 +1209,11 @@ public class SeedOfDestruction extends Script
 			}
 			case 9:
 			{
-				// instance end
+				// Instance end.
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -1110,21 +1221,32 @@ public class SeedOfDestruction extends Script
 		world.incStatus();
 	}
 	
-	protected void spawn(SODWorld world, int[][] spawnTable, boolean addToKillTable, boolean isImmobilized)
+	/**
+	 * Spawns entities based on the provided spawn table.<br>
+	 * This method handles traps and regular NPCs within an {@code Instance}.<br>
+	 * It also configures NPC behavior like immobilization and attackability.
+	 * @param world The current instance world where spawning occurs.
+	 * @param spawnTable A 2D array containing the data for mobs to be spawned.
+	 * @param addToKillTable Determines if the spawned NPCs should be added to the kill table.
+	 * @param isImmobilized Sets whether the spawned NPCs should be immobilized by default.
+	 */
+	protected void spawn(Instance world, int[][] spawnTable, boolean addToKillTable, boolean isImmobilized)
 	{
+		final Map<Npc, Boolean> npcList = world.getParameters().getMap("npcList", Npc.class, Boolean.class);
+		final int instanceId = world.getId();
 		for (int[] mob : spawnTable)
 		{
-			// traps
+			// Traps.
 			if ((mob[0] >= 18720) && (mob[0] <= 18774))
 			{
-				addTrap(mob[0], mob[1], mob[2], mob[3], mob[4], world.getInstanceId());
+				addTrap(mob[0], mob[1], mob[2], mob[3], mob[4], instanceId);
 				continue;
 			}
 			
-			final Npc npc = addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
+			final Npc npc = addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, instanceId);
 			if (addToKillTable)
 			{
-				world.npcList.put(npc, false);
+				npcList.put(npc, false);
 			}
 			
 			npc.setImmobilized(TIAT == mob[0] ? true : isImmobilized);
@@ -1137,18 +1259,24 @@ public class SeedOfDestruction extends Script
 			if (mob[0] == SPAWN_DEVICE)
 			{
 				npc.disableCoreAI(true);
-				startQuestTimer("Spawn", 30000, npc, null, true); // Edit Spawn Mob Time 30000 = 30 sec
+				startScriptTimer("Spawn", 30000, npc, true); // Edit Spawn Mob Time 30000 = 30 sec
 			}
 		}
 	}
 	
-	protected void setInstanceTimeRestrictions(SODWorld world)
+	/**
+	 * Sets the reset time restrictions for the instance.<br>
+	 * This method calculates the next available entry time based on configuration.<br>
+	 * It then sends a system message to all eligible players.
+	 * @param world The {@code Instance} object representing the current instance environment.
+	 */
+	protected void setInstanceTimeRestrictions(Instance world)
 	{
 		final Calendar reenter = Calendar.getInstance();
 		reenter.set(Calendar.MINUTE, RESET_MIN);
 		reenter.set(Calendar.HOUR_OF_DAY, RESET_HOUR);
 		
-		// if time is >= RESET_HOUR - roll to the next day
+		// If time is >= RESET_HOUR - roll to the next day.
 		if (reenter.getTimeInMillis() <= System.currentTimeMillis())
 		{
 			reenter.add(Calendar.DAY_OF_MONTH, 1);
@@ -1169,13 +1297,18 @@ public class SeedOfDestruction extends Script
 			}
 		}
 		
-		final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_FEEL_REFRESHED_EVERYTHING_APPEARS_CLEAR);
-		sm.addString(InstanceManager.getInstance().getInstanceIdName(INSTANCE_ID));
+		new SystemMessage(SystemMessageId.YOU_FEEL_REFRESHED_EVERYTHING_APPEARS_CLEAR).addString(InstanceManager.getInstance().getInstanceName(INSTANCE_ID));
 		
-		// set instance reenter time for all allowed players
+		// Set instance reenter time for all allowed players.
 	}
 	
-	private void sendScreenMessage(SODWorld world, ExShowScreenMessage message)
+	/**
+	 * Sends a screen message to all allowed players in the instance.<br>
+	 * It iterates through the {@code world} and sends the {@code message} packet to each non-null player.
+	 * @param world The {@code Instance} containing the list of allowed players.
+	 * @param message The {@code ExShowScreenMessage} packet to be sent.
+	 */
+	private void sendScreenMessage(Instance world, ExShowScreenMessage message)
 	{
 		for (Player player : world.getAllowed())
 		{
@@ -1186,37 +1319,53 @@ public class SeedOfDestruction extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables the core AI for the spawned entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.disableCoreAI(true);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for specific conditions to trigger world events or spawn new mobs.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isPet Whether the attack was performed by a pet.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet, Skill skill)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof SODWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCE_ID))
 		{
-			final SODWorld world = (SODWorld) tmpworld;
-			if ((world.getStatus() == 2) && (npc.getId() == OBELISK))
+			final int status = world.getStatus();
+			final int npcId = npc.getId();
+			if ((status == 2) && (npcId == OBELISK))
 			{
 				world.setStatus(4);
 				spawn(world, SQUARE_SPAWNS_MAIN, false, false);
 			}
-			else if ((world.getStatus() == 3) && (npc.getId() == OBELISK))
+			else if ((status == 3) && (npcId == OBELISK))
 			{
 				world.setStatus(4);
 				spawn(world, SQUARE_SPAWNS_HALF, false, false);
 			}
-			else if ((world.getStatus() <= 8) && (npc.getId() == TIAT))
+			else if ((status <= 8) && (npcId == TIAT))
 			{
 				if ((npc.getCurrentHp() < (npc.getMaxHp() / 2)) && (_numAtk < 1))
 				{
 					sendScreenMessage(world, new ExShowScreenMessage(NpcStringId.COME_OUT_WARRIORS_PROTECT_SEED_OF_DESTRUCTION, 5, 5000));
-					world._tiat.doCast(SkillData.getInstance().getSkill(5818, 1));
-					world._tiat.doCast(SkillData.getInstance().getSkill(181, 1));
-					world.deviceSpawnedMobCount = 0;
+					final Npc tiat = world.getParameters().getObject("tiat", Npc.class);
+					tiat.doCast(SkillData.getInstance().getSkill(5818, 1));
+					tiat.doCast(SkillData.getInstance().getSkill(181, 1));
+					world.setParameter("deviceSpawnedMobCount", 0);
 					spawn(world, THRONE_PORTALS, false, true);
 					_numAtk++;
 				}
@@ -1224,165 +1373,118 @@ public class SeedOfDestruction extends Script
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc != null ? npc : player);
-		if (tmpworld instanceof SODWorld)
-		{
-			final SODWorld world = (SODWorld) tmpworld;
-			switch (event)
-			{
-				case "ThroneSpawn":
-				{
-					world._tiat = addSpawn(TIAT, -250400, 207271, -11961, 16285, false, 0, false, world.getInstanceId());
-					world._tiat.setRandomWalking(false);
-					world._naezdTR1 = addSpawn(NAEZD, -250154, 207203, -11970, 33818, false, 0, false, world.getInstanceId());
-					world._naezdTR1.setRandomWalking(false);
-					world._naezdTR2 = addSpawn(NAEZD, -250209, 206941, -11966, 27379, false, 0, false, world.getInstanceId());
-					world._naezdTR2.setRandomWalking(false);
-					world._naezdTL1 = addSpawn(NAEZD, -250652, 207203, -11970, 0, false, 0, false, world.getInstanceId());
-					world._naezdTL1.setRandomWalking(false);
-					world._naezdTL2 = addSpawn(NAEZD, -250597, 206941, -11966, 6867, false, 0, false, world.getInstanceId());
-					world._naezdTL2.setRandomWalking(false);
-					for (int i = 0; i < 12; i++)
-					{
-						final Npc npc1 = addSpawn(22543, ONETR[i][0], ONETR[i][1], ONETR[i][2], 16285, false, 0, false, world.getInstanceId());
-						npc1.setRandomWalking(false);
-						world._mags.add(npc1);
-						
-						final Npc npc2 = addSpawn(22541, TWOTR[i][0], TWOTR[i][1], TWOTR[i][2], 16285, false, 0, false, world.getInstanceId());
-						npc2.setRandomWalking(false);
-					}
-					
-					for (int i = 0; i < 6; i++)
-					{
-						final Npc npc3 = addSpawn(FRETR[i][0], FRETR[i][1], FRETR[i][2], FRETR[i][3], 16285, false, 0, false, world.getInstanceId());
-						npc3.setRandomWalking(false);
-						
-						final Npc npc4 = addSpawn(22536, FORTR[i][0], FORTR[i][1], FORTR[i][2], 16285, false, 0, false, world.getInstanceId());
-						npc4.setRandomWalking(false);
-						
-						final Npc npc5 = addSpawn(22537, FIVETR[i][0], FIVETR[i][1], FIVETR[i][2], 16285, false, 0, false, world.getInstanceId());
-						npc5.setRandomWalking(false);
-					}
-					
-					spawn(world, FORT_PORTALS, false, true);
-					break;
-				}
-				case "KillTiatPart1":
-				{
-					playMovie(world, Movie.SC_BOSS_TIAT_ENDING_SUCCES);
-					InstanceManager.getInstance().getInstance(world.getInstanceId()).getNpcs().forEach(Npc::deleteMe);
-					break;
-				}
-				case "Spawn":
-				{
-					if (world.getStatus() <= 7)
-					{
-						final Player target = world.getAllowed().stream().findAny().get();
-						if ((world.deviceSpawnedMobCount < MAX_DEVICE_SPAWNED_MOB_COUNT) && (target != null) && ((npc != null) && (target.getInstanceId() == npc.getInstanceId())) && !target.isDead())
-						{
-							final Attackable mob = addSpawn(getRandomEntry(SPAWN_MOB_IDS), npc.getSpawn().getX(), npc.getSpawn().getY(), npc.getSpawn().getZ(), npc.getSpawn().getHeading(), false, 0, false, world.getInstanceId()).asAttackable();
-							world.deviceSpawnedMobCount++;
-							mob.setSeeThroughSilentMove(true);
-							mob.setRunning();
-							mob.getAI().setIntentionMoveTo(MOVE_TO_TIAT);
-						}
-					}
-					break;
-				}
-			}
-		}
-		
-		return "";
-	}
-	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the instance status and triggers specific events based on the NPC type.<br>
+	 * It manages quest timers, spawns new entities, and handles boss progression.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the entity.
+	 * @param isPet Whether the kill was performed by a pet instead of the player.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		if (npc.getId() == SPAWN_DEVICE)
+		final int npcId = npc.getId();
+		if (npcId == SPAWN_DEVICE)
 		{
-			cancelQuestTimer("Spawn", npc, null);
+			cancelScriptTimer("Spawn", npc);
 			return;
 		}
 		
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof SODWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCE_ID))
 		{
-			final SODWorld world = (SODWorld) tmpworld;
-			if (world.getStatus() == 1)
+			final int status = world.getStatus();
+			if (status == 1)
 			{
 				if (checkKillProgress(npc, world))
 				{
 					spawnState(world);
 				}
 			}
-			else if (world.getStatus() == 2)
+			else if (status == 2)
 			{
 				if (checkKillProgress(npc, world))
 				{
 					world.incStatus();
 				}
 			}
-			else if ((world.getStatus() == 4) && (npc.getId() == OBELISK))
+			else if ((status == 4) && (npcId == OBELISK))
 			{
 				spawnState(world);
 			}
-			else if ((world.getStatus() == 5) && (npc.getId() == POWERFUL_DEVICE))
+			else if ((status == 5) && (npcId == POWERFUL_DEVICE))
 			{
-				world.killedDevice++;
-				if (world.killedDevice >= 3)
+				final int killedDevice = world.getParameters().getInt("killedDevice", 0) + 1;
+				world.setParameter("killedDevice", killedDevice);
+				if (killedDevice >= 3)
 				{
 					spawnState(world);
 				}
 			}
-			else if ((world.getStatus() == 6) && (npc.getId() == THRONE_POWERFUL_DEVICE))
+			else if ((status == 6) && (npcId == THRONE_POWERFUL_DEVICE))
 			{
-				world.killedDevice++;
-				if (world.killedDevice >= 2)
+				final int killedDevice = world.getParameters().getInt("killedDevice", 0) + 1;
+				world.setParameter("killedDevice", killedDevice);
+				if (killedDevice >= 2)
 				{
 					spawnState(world);
 				}
 			}
-			else if (world.getStatus() >= 7)
+			else if (status >= 7)
 			{
-				if (npc.getId() == TIAT)
+				switch (npcId)
 				{
-					world.incStatus();
-					SeedOfDestructionManager.getInstance().increaseSoDTiatKilled();
-					for (Npc mob : InstanceManager.getInstance().getInstance(world.getInstanceId()).getNpcs())
+					case TIAT:
 					{
-						mob.deleteMe();
+						world.incStatus();
+						SeedOfDestructionManager.getInstance().increaseSoDTiatKilled();
+						for (Npc mob : world.getNpcs())
+						{
+							mob.deleteMe();
+						}
+						
+						world.setDuration(EXIT_TIME);
+						startScriptTimer("KillTiatPart1", 250, world.getParameters().getObject("tiat", Npc.class));
+						_numAtk = 0;
+						cancelScriptTimer("Spawn", npc);
+						break;
 					}
-					
-					final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
-					inst.setDuration(EXIT_TIME * 60000);
-					inst.setEmptyDestroyTime(0);
-					startQuestTimer("KillTiatPart1", 250, world._tiat, null);
-					_numAtk = 0;
-					cancelQuestTimer("Spawn", npc, null);
-				}
-				else if (npc.getId() == NAEZD)
-				{
-					final Attackable mob = addSpawn(npc.getId(), npc.getSpawn().getX(), npc.getSpawn().getY(), npc.getSpawn().getZ(), npc.getSpawn().getHeading(), false, 0, false, world.getInstanceId()).asAttackable();
-					mob.setRandomWalking(false);
-					mob.setSeeThroughSilentMove(true);
-					mob.setIsRaidMinion(true);
-				}
-				else if (npc.getId() == SPAWN_DEVICE)
-				{
-					LOGGER.info("portal kill");
-					final Skill skilla = SkillData.getInstance().getSkill(5699, 7);
-					skilla.applyEffects(world._tiat, world._tiat);
-					final Skill skillb = SkillData.getInstance().getSkill(5700, 7);
-					skillb.applyEffects(world._tiat, world._tiat);
-					cancelQuestTimer("Spawn", npc, null);
+					case NAEZD:
+					{
+						final Spawn npcSpawn = npc.getSpawn();
+						final Attackable mob = addSpawn(npcId, npcSpawn.getX(), npcSpawn.getY(), npcSpawn.getZ(), npcSpawn.getHeading(), false, 0, false, world.getId()).asAttackable();
+						mob.setRandomWalking(false);
+						mob.setSeeThroughSilentMove(true);
+						mob.setIsRaidMinion(true);
+						break;
+					}
+					case SPAWN_DEVICE:
+					{
+						LOGGER.info("portal kill");
+						final Npc tiat = world.getParameters().getObject("tiat", Npc.class);
+						SkillData.getInstance().getSkill(5699, 7).applyEffects(tiat, tiat);
+						SkillData.getInstance().getSkill(5700, 7).applyEffects(tiat, tiat);
+						cancelScriptTimer("Spawn", npc);
+						break;
+					}
+					default:
+					{
+						break;
+					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * This method checks the {@code npcId} to trigger specific teleportations.<br>
+	 * It manages transitions between different states of the Seed of Destruction instance.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} representing the result of the action, which is always empty.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -1395,7 +1497,8 @@ public class SeedOfDestruction extends Script
 		
 		if (npcId == ALENOS)
 		{
-			if (SeedOfDestructionManager.getInstance().getSoDState() == 1)
+			final int sodState = SeedOfDestructionManager.getInstance().getSoDState();
+			if (sodState == 1)
 			{
 				final teleCoord tele = new teleCoord();
 				tele.x = -242759;
@@ -1403,7 +1506,7 @@ public class SeedOfDestruction extends Script
 				tele.z = -9986;
 				enterInstance(player, tele);
 			}
-			else if (SeedOfDestructionManager.getInstance().getSoDState() == 2)
+			else if (sodState == 2)
 			{
 				final teleCoord tele = new teleCoord();
 				tele.x = -245800;
@@ -1415,10 +1518,9 @@ public class SeedOfDestruction extends Script
 		}
 		else if (npcId == TELEPORT)
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof SODWorld)
+			final Instance world = npc.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == INSTANCE_ID))
 			{
-				final SODWorld world = (SODWorld) tmpworld;
 				final teleCoord tele = new teleCoord();
 				tele.x = -245802;
 				tele.y = 220528;
@@ -1431,31 +1533,40 @@ public class SeedOfDestruction extends Script
 		return "";
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the {@code Npc} is a teleportation point and returns specific HTML files based on world status.<br>
+	 * If the conditions are not met, it may show a chat window or return an empty string.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML file path, or an empty string if no action is taken.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
+		final int npcId = npc.getId();
 		if (DEBUG)
 		{
-			LOGGER.info("FirstTalkEvent: NPC " + npc.getId() + ".");
+			LOGGER.info("FirstTalkEvent: NPC " + npcId + ".");
 		}
 		
-		if (npc.getId() == TELEPORT)
+		if (npcId == TELEPORT)
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof SODWorld)
+			final Instance world = npc.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == INSTANCE_ID))
 			{
-				final SODWorld world = (SODWorld) tmpworld;
-				if (world.getStatus() == 2)
+				final int status = world.getStatus();
+				if (status == 2)
 				{
 					return "32601-1.htm";
 				}
 				
-				if ((world.getStatus() > 2) && (world.getStatus() < 9))
+				if ((status > 2) && (status < 9))
 				{
 					return "32601-2.htm";
 				}
 				
-				if (world.getStatus() == 9)
+				if (status == 9)
 				{
 					return "32601-3.htm";
 				}
@@ -1468,20 +1579,26 @@ public class SeedOfDestruction extends Script
 		return "";
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a player and triggers special events.<br>
+	 * It can start quest timers and play movies for specific zone IDs.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isPlayer())
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(creature);
-			if (tmpworld instanceof SODWorld)
+			final Instance world = creature.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == INSTANCE_ID))
 			{
-				final SODWorld world = (SODWorld) tmpworld;
-				if ((zone.getId() == 25253) && world.ZoneWaitForTP)
+				if ((zone.getId() == 25253) && world.getParameters().getBoolean("ZoneWaitForTP", true))
 				{
-					startQuestTimer("ThroneSpawn", 55000, null, creature.asPlayer());
+					startScriptTimer("ThroneSpawn", 55000, creature.asPlayer());
 					playMovie(world, Movie.SC_BOSS_TIAT_OPENING);
-					world.ZoneWaitForTP = false;
+					world.setParameter("ZoneWaitForTP", false);
 				}
 			}
 		}

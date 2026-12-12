@@ -57,7 +57,7 @@
 			<value level="2">96</value>
 			<value level="3">97</value>
 		</magicLevel>
-		<mpConsume>20</mpConsume>
+		<mpInitialConsume>20</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">

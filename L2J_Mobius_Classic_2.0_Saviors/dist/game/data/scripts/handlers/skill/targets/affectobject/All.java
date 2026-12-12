@@ -21,16 +21,30 @@ import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
+ * This handler applies an effect to all valid targets within the specified range.<br>
+ * It is used when a skill needs to affect every {@code Creature} in its vicinity.
  * @author Nik
  */
 public class All implements IAffectObjectHandler
 {
+	/**
+	 * Checks if the {@code target} is a valid object for the skill effect.<br>
+	 * This method currently returns {@code true} for all inputs.
+	 * @param creature The {@code Creature} casting the skill.
+	 * @param target The {@code Creature} being targeted by the skill.
+	 * @return {@code true} if the target is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean checkAffectedObject(Creature creature, Creature target)
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of affected object for this handler.<br>
+	 * This method returns a constant representing all possible types.
+	 * @return The {@code Enum<AffectObject>} value returned by this method.
+	 */
 	@Override
 	public Enum<AffectObject> getAffectObjectType()
 	{

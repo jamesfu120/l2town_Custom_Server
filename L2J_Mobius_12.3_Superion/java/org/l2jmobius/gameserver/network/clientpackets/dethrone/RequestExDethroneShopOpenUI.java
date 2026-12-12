@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethronePointInfo;
 
 /**
+ * Handles the client request to open the Ex-Dethrone shop user interface.<br>
+ * This packet is sent by the player to initiate the display of available items.
  * @author Negrito8
  */
 public class RequestExDethroneShopOpenUI extends ClientPacket

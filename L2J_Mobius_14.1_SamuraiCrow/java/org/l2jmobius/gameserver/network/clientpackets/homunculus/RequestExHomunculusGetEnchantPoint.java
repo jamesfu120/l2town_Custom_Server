@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusHPS
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusPointInfo;
 
 /**
+ * This packet is sent by the client to request information about a specific enchantment point for an ex-homunculus.<br>
+ * It allows the game client to retrieve data required to display available enchantments.
  * @author Mobius
  */
 public class RequestExHomunculusGetEnchantPoint extends ClientPacket
@@ -50,56 +52,63 @@ public class RequestExHomunculusGetEnchantPoint extends ClientPacket
 			return;
 		}
 		
-		if (_type == 0) // mobs
+		switch (_type)
 		{
-			int killedMobs = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_KILLED_MOBS, 0);
-			if (killedMobs < 500)
+			case 0: // Mobs.
 			{
-				return;
+				int killedMobs = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_KILLED_MOBS, 0);
+				if (killedMobs < 500)
+				{
+					return;
+				}
+				
+				int usedKillConverts = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_KILL_CONVERT, 0);
+				if (usedKillConverts >= 5)
+				{
+					return;
+				}
+				
+				int upgradePoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, 0) + 1;
+				player.getVariables().set(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, upgradePoints);
+				player.getVariables().set(PlayerVariables.HOMUNCULUS_KILLED_MOBS, 0);
+				player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_KILL_CONVERT, usedKillConverts + 1);
+				break;
 			}
-			
-			int usedKillConverts = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_KILL_CONVERT, 0);
-			if (usedKillConverts >= 5)
+			case 1: // Vitality.
 			{
-				return;
+				int usedVpPoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_VP_POINTS, 0);
+				if (usedVpPoints < 2)
+				{
+					return;
+				}
+				
+				int usedVpConverts = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_VP_CONVERT, 0);
+				if (usedVpConverts >= 5)
+				{
+					return;
+				}
+				
+				int upgradePoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, 0) + 1;
+				player.getVariables().set(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, upgradePoints);
+				player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_VP_POINTS, 0);
+				player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_VP_CONVERT, usedVpConverts + 1);
+				break;
 			}
-			
-			int upgradePoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, 0) + 1;
-			player.getVariables().set(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, upgradePoints);
-			player.getVariables().set(PlayerVariables.HOMUNCULUS_KILLED_MOBS, 0);
-			player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_KILL_CONVERT, usedKillConverts + 1);
-		}
-		else if (_type == 1) // vitality
-		{
-			int usedVpPoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_VP_POINTS, 0);
-			if (usedVpPoints < 2)
+			case 2: // Vitality consume.
 			{
-				return;
-			}
-			
-			int usedVpConverts = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_VP_CONVERT, 0);
-			if (usedVpConverts >= 5)
-			{
-				return;
-			}
-			
-			int upgradePoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, 0) + 1;
-			player.getVariables().set(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, upgradePoints);
-			player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_VP_POINTS, 0);
-			player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_VP_CONVERT, usedVpConverts + 1);
-		}
-		else if (_type == 2) // vitality consume
-		{
-			int usedVpPoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_VP_POINTS, 0);
-			if (usedVpPoints >= 2)
-			{
-				return;
-			}
-			
-			if (player.getVitalityPoints() >= (PlayerStat.MAX_VITALITY_POINTS / 4))
-			{
-				player.setVitalityPoints(player.getVitalityPoints() - (PlayerStat.MAX_VITALITY_POINTS / 4), false);
-				player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_VP_POINTS, usedVpPoints + 1);
+				int usedVpPoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_USED_VP_POINTS, 0);
+				if (usedVpPoints >= 2)
+				{
+					return;
+				}
+				
+				final int vitalityPoints = player.getVitalityPoints();
+				if (vitalityPoints >= (PlayerStat.MAX_VITALITY_POINTS / 4))
+				{
+					player.setVitalityPoints(vitalityPoints - (PlayerStat.MAX_VITALITY_POINTS / 4), false);
+					player.getVariables().set(PlayerVariables.HOMUNCULUS_USED_VP_POINTS, usedVpPoints + 1);
+				}
+				break;
 			}
 		}
 		

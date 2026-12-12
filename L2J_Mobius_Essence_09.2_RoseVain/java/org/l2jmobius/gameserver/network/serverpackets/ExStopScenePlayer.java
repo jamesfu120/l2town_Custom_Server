@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
+ * This packet is used to stop a scene player for a specific client.<br>
+ * It informs the {@code GameClient} to cease playback of a cinematic or scene.
  * @author St3eT
  */
 public class ExStopScenePlayer extends ServerPacket
 {
 	private final Movie _movie;
 	
+	/**
+	 * Creates a new {@code ExStopScenePlayer} packet.<br>
+	 * This packet is used to stop a specific scene for the player.
+	 * @param movie The {@code Movie} type that needs to be stopped.
+	 */
 	public ExStopScenePlayer(Movie movie)
 	{
 		_movie = movie;

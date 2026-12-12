@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Dragon Valley summoner NPC AI
+ * This class handles the artificial intelligence for Summoner NPCs in the {@code DragonValley} area.<br>
+ * It defines the behaviors and logic specific to these entities.
  * @author Gigi, Mobius
  */
 public class DragonValleySummoners extends Script
@@ -41,11 +42,24 @@ public class DragonValleySummoners extends Script
 	// Config
 	private static final int CHANCE = 15;
 	
+	/**
+	 * Private constructor for the {@code DragonValleySummoners} class.<br>
+	 * This constructor initializes the script and registers specific NPC IDs.<br>
+	 * It ensures that the required NPCs are correctly linked to the AI logic.
+	 */
 	private DragonValleySummoners()
 	{
 		addKillId(BLOODY_GRAVE_WARRIOR, DARK_GRAVE_WARRIOR, CAVE_SERVANT_ARCHER, CAVE_SERVANT_WARRIOR);
 	}
 	
+	/**
+	 * Handles the logic that occurs when an {@code Npc} is killed.<br>
+	 * This method may spawn new NPCs based on a random chance.<br>
+	 * It also triggers a specific broadcast message for the killed NPC.
+	 * @param npc The {@code Npc} instance that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -83,6 +97,11 @@ public class DragonValleySummoners extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code DragonValleySummoners} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DragonValleySummoners();

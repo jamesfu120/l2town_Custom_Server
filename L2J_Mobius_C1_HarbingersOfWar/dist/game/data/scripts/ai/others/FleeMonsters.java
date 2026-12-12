@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Flee Monsters AI.
+ * Handles the artificial intelligence for monsters that flee from players.<br>
+ * This {@code Script} determines how these entities behave when threatened.
  * @author Mobius, NosBit
  */
 public class FleeMonsters extends Script
@@ -45,11 +46,24 @@ public class FleeMonsters extends Script
 	// Misc
 	private static final int FLEE_DISTANCE = 500;
 	
+	/**
+	 * Initializes the {@code FleeMonsters} script.<br>
+	 * Registers the list of monster IDs to the attack system.
+	 */
 	private FleeMonsters()
 	{
 		addAttackId(MOBS);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * This method makes the {@code Npc} flee from the attacker.<br>
+	 * It calculates a destination based on the {@code FLEE_DISTANCE}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who initiated the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon A boolean indicating if the attack came from a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -59,13 +73,20 @@ public class FleeMonsters extends Script
 		final Summon summon = isSummon ? attacker.getSummon() : null;
 		final ILocational attackerLoc = summon == null ? attacker : summon;
 		final double radians = Math.toRadians(LocationUtil.calculateAngleFrom(attackerLoc, npc));
-		final int posX = (int) (npc.getX() + (FLEE_DISTANCE * Math.cos(radians)));
-		final int posY = (int) (npc.getY() + (FLEE_DISTANCE * Math.sin(radians)));
+		final int npcX = npc.getX();
+		final int posX = (int) (npcX + (FLEE_DISTANCE * Math.cos(radians)));
+		final int npcY = npc.getY();
+		final int posY = (int) (npcY + (FLEE_DISTANCE * Math.sin(radians)));
 		final int posZ = npc.getZ();
-		final Location destination = GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npc.getZ(), posX, posY, posZ, npc.getInstanceId());
+		final Location destination = GeoEngine.getInstance().getValidLocation(npcX, npcY, posZ, posX, posY, posZ, npc.getInstanceWorld());
 		npc.getAI().setIntentionMoveTo(destination);
 	}
 	
+	/**
+	 * This is the entry point for the {@code FleeMonsters} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FleeMonsters();

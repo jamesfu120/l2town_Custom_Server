@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.StringTokenizer;
 
 import org.l2jmobius.gameserver.data.enums.CategoryType;
@@ -31,7 +32,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Hermuncus' Minion AI.
+ * This class handles the artificial intelligence for {@code HermuncusMinion}.<br>
+ * It defines the behaviors and logic for this specific NPC type.
  * @author St3eT
  */
 public class HermuncusMinion extends Script
@@ -77,13 +79,26 @@ public class HermuncusMinion extends Script
 		TELEPORTS_90.put(1010729, new Location(149358, 172479, -952)); // Parnassus (Lv. 97)
 	}
 	
+	/**
+	 * Private constructor for the {@code HermuncusMinion} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private HermuncusMinion()
 	{
-		addStartNpc(HERMUNCUS_MINIONS.keySet());
-		addTalkId(HERMUNCUS_MINIONS.keySet());
-		addFirstTalkId(HERMUNCUS_MINIONS.keySet());
+		final Set<Integer> minionKeys = HERMUNCUS_MINIONS.keySet();
+		addStartNpc(minionKeys);
+		addTalkId(minionKeys);
+		addFirstTalkId(minionKeys);
 	}
 	
+	/**
+	 * Handles specific events triggered by the Hermuncus Minion script.<br>
+	 * It processes teleport requests and generates HTML content for players.
+	 * @param eventValue The string containing the event type and optional data.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string of HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String eventValue, Npc npc, Player player)
 	{
@@ -141,17 +156,35 @@ public class HermuncusMinion extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines which HTML file to show when a player talks to the NPC for the first time.<br>
+	 * It checks if the {@code Player} belongs to the {@code CategoryType.SIXTH_CLASS_GROUP}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return player.isInCategory(CategoryType.SIXTH_CLASS_GROUP) ? "HermuncusMinion.html" : "HermuncusMinion-no.html";
 	}
 	
+	/**
+	 * Creates a button string for teleporting to a specific area.<br>
+	 * The button includes the location ID and the required cost.
+	 * @param locationId The unique identifier for the destination.
+	 * @return A formatted HTML-like button string.
+	 */
 	private String generateButton(Integer locationId)
 	{
 		return "<Button align=LEFT icon=TELEPORT action=\"bypass -h Script HermuncusMinion teleport " + locationId + "\" msg=\"811;F;" + locationId + "\"><fstring>" + locationId + "</fstring> - 150000 <fstring>1000308</fstring></Button>";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code HermuncusMinion} class.<br>
+	 * It initializes a new instance of the script to register it with the server.
+	 * @param args A list of command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new HermuncusMinion();

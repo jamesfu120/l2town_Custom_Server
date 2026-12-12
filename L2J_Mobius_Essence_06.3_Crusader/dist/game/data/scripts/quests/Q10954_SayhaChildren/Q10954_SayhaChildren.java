@@ -94,6 +94,11 @@ public class Q10954_SayhaChildren extends Quest
 			}
 			case "34209-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -206,7 +211,6 @@ public class Q10954_SayhaChildren extends Quest
 				qs.set(KILL_COUNT_VAR, killCount);
 				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				sendNpcLogList(killer);
-				
 			}
 			else
 			{
@@ -222,7 +226,6 @@ public class Q10954_SayhaChildren extends Quest
 				qs.set(KILL_COUNT_VAR, killCount);
 				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				sendNpcLogList(killer);
-				
 			}
 			else
 			{

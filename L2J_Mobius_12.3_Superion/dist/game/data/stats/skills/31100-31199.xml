@@ -310,11 +310,12 @@
 		<icon>icon.s_ability_b_resur_hp_bonus</icon>
 		<operateType>P</operateType>
 		<effects>
-			<effect name="Resurrection">
-				<power>
+			<effect name="ResurrectionHpBonus">
+				<amount>
 					<value level="1">10</value>
 					<value level="2">20</value>
-				</power>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -448,6 +449,7 @@
 		<magicLevel>110</magicLevel>
 		<mpConsume>125</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -832,6 +834,7 @@
 		<mpConsume>83</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -928,7 +931,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -960,7 +964,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage"> <!-- TODO: Damage increases when there are more enemies within range. -->
@@ -993,7 +998,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage"> <!-- TODO: Damage increases when there are more enemies within range. -->
@@ -1020,7 +1026,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage"> <!-- TODO: Damage increases when there are more enemies within range. -->
@@ -1048,7 +1055,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -1086,8 +1094,6 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>SWORD</item>
-					<item>BLUNT</item>
 					<item>DUAL</item>
 					<item>DUALBLUNT</item>
 				</weaponType>
@@ -1118,11 +1124,11 @@
 		<magicLevel>110</magicLevel>
 		<mpConsume>125</mpConsume>
 		<reuseDelay>15000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>BLUNT</item>
-					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1913,7 +1919,8 @@
 		<itemConsumeCount>20</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>215</mpConsume>
+		<mpInitialConsume>55</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -1957,7 +1964,8 @@
 		<itemConsumeCount>20</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>332</mpConsume>
+		<mpConsume>266</mpConsume>
+		<mpInitialConsume>66</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -1993,15 +2001,16 @@
 		<abnormalType>SONG_OF_REDEMPTION</abnormalType>
 		<affectObject>FRIEND_PC</affectObject>
 		<affectRange>1000</affectRange>
-		<affectScope>PARTY_PLEDGE</affectScope>
+		<affectScope>PARTY_PLEDGE_ALLY</affectScope>
 		<castRange>800</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
 		<hitTime>5000</hitTime>
-		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeCount>20</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>332</mpConsume>
+		<mpConsume>266</mpConsume>
+		<mpInitialConsume>66</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -2040,7 +2049,8 @@
 		<itemConsumeCount>20</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -2092,7 +2102,8 @@
 		<itemConsumeCount>20</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -2145,6 +2156,7 @@
 		<magicLevel>110</magicLevel>
 		<mpConsume>61</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2257,6 +2269,7 @@
 		<magicLevel>110</magicLevel>
 		<mpConsume>61</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2369,6 +2382,7 @@
 		<magicLevel>110</magicLevel>
 		<mpConsume>61</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2503,6 +2517,7 @@
 		<magicLevel>110</magicLevel>
 		<mpConsume>61</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2632,7 +2647,10 @@
 		<icon>icon.skill31161</icon>
 		<operateType>A1</operateType>
 		<effectPoint>712</effectPoint>
-		<mpConsume>332</mpConsume>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>266</mpConsume>
+		<mpInitialConsume>66</mpInitialConsume>
 	</skill>
 	<skill id="31180" toLevel="1" name="Momentum Power of Valor">
 		<!-- Allows to manage momentum better. Brave Spear additionally increases power of skills that consume momentum by 20%. -->
@@ -2662,6 +2680,7 @@
 		<effectPoint>-687</effectPoint>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDefence">
 				<amount>
@@ -2900,6 +2919,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="Reuse">
 				<amount>7</amount>
@@ -3668,6 +3688,7 @@
 			<value level="14">356</value>
 		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31197" toLevel="11" name="Naviarope's Rage">
 		<!-- Level 1: Naviarope's power deals magic damage to the target when Spectral Rage is used. Power 292. When the skill is used, there is a certain chance a passive effect of Superior Resistance removes buffs from the character. -->

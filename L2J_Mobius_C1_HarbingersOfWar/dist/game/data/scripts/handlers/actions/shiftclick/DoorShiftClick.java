@@ -27,8 +27,20 @@ import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.handler.IActionShiftHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the logic for a shift-click action performed on a {@code Door} object.<br>
+ * This class determines how players interact with doors when holding the shift key.
+ */
 public class DoorShiftClick implements IActionShiftHandler
 {
+	/**
+	 * Handles the shift-click action on a {@code WorldObject}.<br>
+	 * If the {@code Player} is an administrator, it displays detailed door information.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact The interaction state of the action.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -56,6 +68,11 @@ public class DoorShiftClick implements IActionShiftHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the instance type associated with this action.<br>
+	 * This method returns the {@code InstanceType.Door} value.
+	 * @return The {@code InstanceType} for the door interaction.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

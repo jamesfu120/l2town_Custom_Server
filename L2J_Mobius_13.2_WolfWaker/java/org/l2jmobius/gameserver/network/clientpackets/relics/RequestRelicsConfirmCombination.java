@@ -29,6 +29,7 @@ import org.l2jmobius.gameserver.data.xml.RelicData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RelicGrade;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.mechanics.variables.AccountVariables;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -42,7 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsPointInfo;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsUpdateList;
 
 /**
- * Handles the confirmation signal from the client regarding relic combinations. This packet is unidirectional and does not require a ServerPacket response.
+ * Handles the confirmation signal sent by the client for relic combinations.<br>
+ * This packet is unidirectional and does not require a {@code ServerPacket} response.
  * @author Galagard
  */
 public class RequestRelicsConfirmCombination extends ClientPacket
@@ -84,7 +86,8 @@ public class RequestRelicsConfirmCombination extends ClientPacket
 			return;
 		}
 		
-		final Collection<PlayerRelicData> storedRelics = player.getRelics();
+		final RelicList relicList = player.getRelicList();
+		final Collection<PlayerRelicData> storedRelics = relicList.getRelics();
 		final int availableAttempts = currentPity / pointsPerAttempt;
 		final long unconfirmedCount = storedRelics.stream().filter(relic -> (relic.getRelicIndex() >= 300) && (relic.getRelicCount() == 1)).count();
 		if (availableAttempts > (RelicSystemConfig.RELIC_UNCONFIRMED_LIST_LIMIT - unconfirmedCount))
@@ -114,7 +117,7 @@ public class RequestRelicsConfirmCombination extends ClientPacket
 			final RelicDataHolder obtainedRelic = RelicData.getInstance().getRelic(obtainedRelicId);
 			if ((obtainedRelic != null) && ((obtainedRelic.getGrade() == RelicGrade.BGRADE) || (obtainedRelic.getGrade() == RelicGrade.AGRADE)))
 			{
-				storedRelics.add(new PlayerRelicData(obtainedRelicId, 0, 1, player.getNextPendingRelicIndex(obtainedRelicId), System.currentTimeMillis()));
+				storedRelics.add(new PlayerRelicData(obtainedRelicId, 0, 1, relicList.getNextPendingRelicIndex(obtainedRelicId), System.currentTimeMillis()));
 				player.getAccountVariables().set(AccountVariables.UNCONFIRMED_RELICS_COUNT, player.getAccountVariables().getInt(AccountVariables.UNCONFIRMED_RELICS_COUNT, 0) + 1);
 				player.getAccountVariables().storeMe();
 				player.sendPacket(new ExRelicsAnnounce(player, obtainedRelicId));
@@ -133,9 +136,10 @@ public class RequestRelicsConfirmCombination extends ClientPacket
 			
 			if (existingRelic != null)
 			{
-				existingRelic.setRelicCount(existingRelic.getRelicCount() + 1);
-				player.sendPacket(new ExRelicsUpdateList(1, existingRelic.getRelicId(), 0, existingRelic.getRelicCount() + 1));
-				if (!player.isRelicRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
+				final int existingRelicCount = existingRelic.getRelicCount();
+				existingRelic.setRelicCount(existingRelicCount + 1);
+				player.sendPacket(new ExRelicsUpdateList(1, existingRelic.getRelicId(), 0, existingRelicCount + 1));
+				if (!relicList.isRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
 				{
 					player.sendPacket(new ExRelicsCollectionUpdate(player, existingRelic.getRelicId(), existingRelic.getRelicLevel()));
 				}
@@ -146,7 +150,7 @@ public class RequestRelicsConfirmCombination extends ClientPacket
 				newRelic.setRelicIndex(0);
 				storedRelics.add(newRelic);
 				player.sendPacket(new ExRelicsUpdateList(1, newRelic.getRelicId(), 0, 0));
-				if (!player.isRelicRegistered(newRelic.getRelicId(), newRelic.getRelicLevel()))
+				if (!relicList.isRegistered(newRelic.getRelicId(), newRelic.getRelicLevel()))
 				{
 					player.sendPacket(new ExRelicsCollectionUpdate(player, newRelic.getRelicId(), newRelic.getRelicLevel()));
 				}
@@ -165,6 +169,6 @@ public class RequestRelicsConfirmCombination extends ClientPacket
 		player.sendPacket(new ExRelicsPointInfo(player));
 		player.sendPacket(new ExRelicsList(player));
 		player.sendPacket(new ExRelicsExchangeList(player));
-		player.storeRelics();
+		relicList.store();
 	}
 }

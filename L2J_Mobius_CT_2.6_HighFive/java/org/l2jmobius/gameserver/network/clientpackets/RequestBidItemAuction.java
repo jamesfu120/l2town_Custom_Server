@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.managers.ItemAuctionManager;
 
 /**
+ * Handles the client request to place a bid on an existing auction item.<br>
+ * This packet allows a {@code Player} to interact with an {@link org.l2jmobius.gameserver.entity.item.auction.ItemAuctionInstance}.
  * @author Forsaiken
  */
 public class RequestBidItemAuction extends ClientPacket

@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.cubic;
 
 /**
+ * Defines the different types of targets available for {@code Cubic} entities.<br>
+ * This enumeration is used to categorize how an entity interacts with its surroundings.
  * @author UnAfraid
  */
 public enum CubicTargetType

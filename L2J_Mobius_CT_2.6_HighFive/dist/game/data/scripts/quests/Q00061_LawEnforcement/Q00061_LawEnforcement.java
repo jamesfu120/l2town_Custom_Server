@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00061_LawEnforcement;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Law Enforcement (61)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00061_LawEnforcement extends Quest
 {
@@ -62,9 +66,12 @@ public class Q00061_LawEnforcement extends Quest
 			}
 			case "32222-03.htm":
 			{
-				qs.setMemoState(1);
-				qs.startQuest();
-				htmltext = event;
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (player.getPlayerClass() == PlayerClass.INSPECTOR))
+				{
+					qs.setMemoState(1);
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "32138-01.html":
@@ -139,7 +146,7 @@ public class Q00061_LawEnforcement extends Quest
 			case "32469-08.html":
 			case "32469-09.html":
 			{
-				if (qs.isMemoState(5))
+				if (qs.isMemoState(5) && (player.getPlayerClass() == PlayerClass.INSPECTOR))
 				{
 					player.setPlayerClass(136);
 					
@@ -160,30 +167,30 @@ public class Q00061_LawEnforcement extends Quest
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
+		final int npcId = npc.getId();
 		String htmltext = getNoQuestMsg(player);
-		if (qs.isCompleted() && (npc.getId() == LIANE))
+		if (qs.isCompleted() && (npcId == LIANE))
 		{
 			htmltext = getAlreadyCompletedMsg(player);
 		}
 		else if (qs.isCreated())
 		{
-			if (player.getLevel() >= MIN_LEVEL)
+			if (player.getLevel() < MIN_LEVEL)
 			{
-				if (player.getPlayerClass() == PlayerClass.INSPECTOR)
-				{
-					return getHtm(player, "32222-01.htm").replace("%name%", player.getName());
-				}
-				
-				htmltext = "32222-04.htm";
+				htmltext = "32222-05.htm";
+			}
+			else if (player.getPlayerClass() == PlayerClass.INSPECTOR)
+			{
+				return getHtm(player, "32222-01.htm").replace("%name%", player.getName());
 			}
 			else
 			{
-				htmltext = "32222-05.htm";
+				htmltext = "32222-04.htm";
 			}
 		}
 		else if (qs.isStarted())
 		{
-			switch (npc.getId())
+			switch (npcId)
 			{
 				case LIANE:
 				{

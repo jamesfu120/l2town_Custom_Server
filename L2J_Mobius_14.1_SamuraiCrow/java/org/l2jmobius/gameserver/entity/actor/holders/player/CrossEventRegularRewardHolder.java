@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 /**
+ * This class holds the reward data for regular cross-event rewards.<br>
+ * It is used to manage and store information related to these specific player rewards.
  * @author Smoto
  */
 public class CrossEventRegularRewardHolder
@@ -29,6 +31,13 @@ public class CrossEventRegularRewardHolder
 	private final int _rewardId;
 	private final int _rewardAmount;
 	
+	/**
+	 * Creates a new instance of {@code CrossEventRegularRewardHolder}.<br>
+	 * This constructor initializes the reward data for a specific event cell.
+	 * @param cellId The unique identifier for the event cell.
+	 * @param rewardId The unique identifier for the reward type.
+	 * @param rewardAmount The quantity of the reward to be given.
+	 */
 	public CrossEventRegularRewardHolder(int cellId, int rewardId, int rewardAmount)
 	{
 		_cellId = cellId;
@@ -36,16 +45,31 @@ public class CrossEventRegularRewardHolder
 		_rewardAmount = rewardAmount;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the cell.<br>
+	 * This value is used to identify specific reward locations.
+	 * @return The {@code int} value of the cell ID.
+	 */
 	public int cellId()
 	{
 		return _cellId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the reward associated with a specific cell.<br>
+	 * This value corresponds to the {@code _rewardId} field.
+	 * @return The integer ID of the reward.
+	 */
 	public int cellReward()
 	{
 		return _rewardId;
 	}
 	
+	/**
+	 * Gets the total amount of the reward.<br>
+	 * This value represents how many items are given for a specific cell.
+	 * @return The number of rewards as an {@code int}.
+	 */
 	public int cellAmount()
 	{
 		return _rewardAmount;

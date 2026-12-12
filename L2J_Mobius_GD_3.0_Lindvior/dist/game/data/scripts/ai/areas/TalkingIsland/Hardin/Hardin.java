@@ -1,0 +1,271 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package ai.areas.TalkingIsland.Hardin;
+
+import java.util.List;
+
+import org.l2jmobius.gameserver.config.PlayerConfig;
+import org.l2jmobius.gameserver.data.enums.CategoryType;
+import org.l2jmobius.gameserver.data.xml.ClassListData;
+import org.l2jmobius.gameserver.data.xml.SkillData;
+import org.l2jmobius.gameserver.data.xml.SkillTreeData;
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
+import org.l2jmobius.gameserver.entity.actor.enums.player.SubclassInfoType;
+import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
+import org.l2jmobius.gameserver.mechanics.script.Script;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
+import org.l2jmobius.gameserver.network.serverpackets.ExSubjobInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoInvenWeight;
+import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
+
+/**
+ * Defines the artificial intelligence behavior for the Hardin (Agent of Chaos) NPC.<br>
+ * This class handles the specific actions and logic for this character within its designated area.
+ * @author Mobius
+ */
+public class Hardin extends Script
+{
+	// NPC
+	private static final int HARDIN = 33870;
+	
+	// Items
+	private static final int CHAOS_ESSENCE = 36949;
+	private static final int CHAOS_ESSENCE_DUAL_CLASS = 37494;
+	private static final int CHAOS_POMANDER = 37374;
+	private static final int CHAOS_POMANDER_DUAL_CLASS = 37375;
+	
+	/**
+	 * Initializes the {@code Hardin} script.<br>
+	 * Registers the starting NPC and first talk ID for this character.
+	 */
+	private Hardin()
+	{
+		addStartNpc(HARDIN);
+		addFirstTalkId(HARDIN);
+	}
+	
+	/**
+	 * Handles events for the Hardin NPC script.<br>
+	 * It processes class list requests and handles character class changes.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML message to be sent to the player or {@code null}.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final String htmltext = getHtmlMessage(player);
+		if (htmltext != null)
+		{
+			return htmltext;
+		}
+		
+		if (event.equals("list"))
+		{
+			final StringBuilder classes = new StringBuilder();
+			for (PlayerClass c : PlayerClass.values())
+			{
+				if ((c.level() != 4) || (c == player.getPlayerClass()))
+				{
+					continue;
+				}
+				
+				final boolean isDualActive = player.isDualClassActive();
+				if (!isDualActive || (isDualActive && PlayerConfig.HARDIN_ENABLE_DUALCLASS_CHECKS))
+				{
+					if (!PlayerConfig.HARDIN_ENABLE_ALL_RACES && (c.getRace() != player.getPlayerClass().getRace()))
+					{
+						continue;
+					}
+					
+					if (!PlayerConfig.HARDIN_ENABLE_ALL_SPECS && (c.isMage() != player.isMageClass()))
+					{
+						continue;
+					}
+					
+					if (PlayerConfig.HARDIN_SAME_AWAKEN_GROUP)
+					{
+						final String original = c.toString().contains("_") ? c.toString().substring(0, c.toString().indexOf('_') - 1) : c.toString();
+						final PlayerClass pClass = player.getPlayerClass();
+						final String search = pClass.toString().contains("_") ? pClass.toString().substring(0, pClass.toString().indexOf('_') - 1) : pClass.toString();
+						if (!original.equals(search))
+						{
+							continue;
+						}
+					}
+					
+					if (PlayerConfig.HARDIN_RETAIL_LIMITATIONS)
+					{
+						final Race playerRace = player.getRace();
+						if ((c == PlayerClass.TYRR_MAESTRO) && (playerRace != Race.DWARF))
+						{
+							continue;
+						}
+						
+						if ((c == PlayerClass.ISS_DOMINATOR) && (playerRace != Race.ORC))
+						{
+							continue;
+						}
+					}
+				}
+				
+				classes.append("<button value=\"");
+				classes.append(ClassListData.getInstance().getClass(c.getId()).getClassName());
+				classes.append("\" action=\"bypass -h Script Hardin try_");
+				classes.append(String.valueOf(c.getId()));
+				classes.append("\" width=\"200\" height=\"31\" back=\"L2UI_CT1.HtmlWnd_DF_Awake_Down\" fore=\"L2UI_CT1.HtmlWnd_DF_Awake\"><br1>");
+			}
+			classes.append("<br><br><br><br><br>"); // prettify
+			final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+			html.setHtml(getHtm(player, "33870-reawake_list.html"));
+			html.replace("%CLASS_LIST%", classes.toString());
+			player.sendPacket(html);
+		}
+		else if (event.contains("try"))
+		{
+			// Take item
+			takeItems(player, player.isDualClassActive() ? CHAOS_ESSENCE_DUAL_CLASS : CHAOS_ESSENCE, 1);
+			
+			// Give item
+			giveItems(player, player.isDualClassActive() ? CHAOS_POMANDER_DUAL_CLASS : CHAOS_POMANDER, 2);
+			
+			// Save original ClassId
+			final boolean isDualActive = player.isDualClassActive();
+			if (!isDualActive && (player.getOriginalClass() == null))
+			{
+				player.setOriginalClass(player.getPlayerClass());
+			}
+			
+			// Change class
+			final PlayerClass newClass = PlayerClass.getPlayerClass(Integer.parseInt(event.replace("try_", "")));
+			player.setPlayerClass(newClass.getId());
+			if (isDualActive)
+			{
+				player.getSubClasses().get(player.getClassIndex()).setPlayerClass(player.getActiveClass());
+			}
+			else
+			{
+				player.setBaseClass(player.getActiveClass());
+			}
+			
+			// Adjustments
+			SkillTreeData.getInstance().cleanSkillUponAwakening(player);
+			for (SkillLearn skill : SkillTreeData.getInstance().getRaceSkillTree(player.getRace()))
+			{
+				player.addSkill(SkillData.getInstance().getSkill(skill.getSkillId(), skill.getSkillLevel()), true);
+			}
+			
+			final List<Integer> removedSkillIds = PlayerConfig.HARDIN_REMOVED_SKILLS.get(newClass.getId());
+			if (removedSkillIds != null)
+			{
+				for (int skillId : removedSkillIds)
+				{
+					final Skill skill = player.getKnownSkill(skillId);
+					if (skill != null)
+					{
+						player.removeSkill(skill);
+					}
+				}
+			}
+			
+			player.restoreDualSkills();
+			player.store(false);
+			player.broadcastUserInfo();
+			player.sendSkillList();
+			player.sendPacket(new ExSubjobInfo(player, SubclassInfoType.CLASS_CHANGED));
+			player.sendPacket(new ExUserInfoInvenWeight(player));
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the initial interaction between a player and an {@code Npc}.<br>
+	 * It retrieves the appropriate HTML message for the {@code Player}.<br>
+	 * If no specific message is found, it returns a default file.
+	 * @param npc The {@code Npc} entity involved in the conversation.
+	 * @param player The {@code Player} entity initiating the talk.
+	 * @return The name of the HTML file to display.
+	 */
+	@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		final String htmltext = getHtmlMessage(player);
+		return htmltext == null ? "33870-01.html" : htmltext;
+	}
+	
+	/**
+	 * Determines the correct HTML message to display based on player requirements.<br>
+	 * It checks for race, quest progress, class type, and item ownership.
+	 * @param player The {@code Player} object to check.
+	 * @return A {@code String} representing the filename of the HTML message or {@code null}.
+	 */
+	private String getHtmlMessage(Player player)
+	{
+		if (!player.isInCategory(CategoryType.SIXTH_CLASS_GROUP))
+		{
+			return "33870-no.html";
+		}
+		
+		if (player.isDualClassActive()) // dual class
+		{
+			if (!ownsAtLeastOneItem(player, CHAOS_ESSENCE_DUAL_CLASS))
+			{
+				return "33870-no_already_reawakened.html";
+			}
+		}
+		else if (player.isSubClassActive()) // subclass
+		{
+			return "33870-no.html";
+		}
+		else if (!ownsAtLeastOneItem(player, CHAOS_ESSENCE)) // main class
+		{
+			return "33870-no_already_reawakened.html";
+		}
+		
+		if (player.hasSummon())
+		{
+			return "33870-no_summon.html";
+		}
+		
+		if (player.isInOlympiadMode() || (Olympiad.getInstance().getCompetitionDone(player.getObjectId()) > 0))
+		{
+			return "33870-no_olympiad.html";
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * This is the entry point for the {@code Hardin} class.<br>
+	 * It initializes a new instance of the {@code Hardin} object.
+	 * @param args Command line arguments passed to the application.
+	 */
+	public static void main(String[] args)
+	{
+		new Hardin();
+	}
+}

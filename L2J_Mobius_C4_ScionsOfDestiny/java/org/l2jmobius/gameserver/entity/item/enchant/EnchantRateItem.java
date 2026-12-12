@@ -26,6 +26,8 @@ import java.util.Set;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 
 /**
+ * Represents an item that modifies the success rate of enchanting.<br>
+ * This class handles the logic for applying specific enchantment bonuses to players or items.
  * @author UnAfraid, Mobius
  */
 public class EnchantRateItem
@@ -35,13 +37,20 @@ public class EnchantRateItem
 	private int _slot;
 	private Boolean _isMagicWeapon = null;
 	
+	/**
+	 * Creates a new {@code EnchantRateItem} instance.<br>
+	 * This constructor initializes the object with a specific name.
+	 * @param name The name of the enchantment rate item.
+	 */
 	public EnchantRateItem(String name)
 	{
 		_name = name;
 	}
 	
 	/**
-	 * @return name of enchant group.
+	 * Retrieves the name of the {@code EnchantRateItem}.<br>
+	 * This value is used to identify the item in the system.
+	 * @return The name of the item as a {@code String}.
 	 */
 	public String getName()
 	{
@@ -49,8 +58,9 @@ public class EnchantRateItem
 	}
 	
 	/**
-	 * Adds item id verification.
-	 * @param id
+	 * Adds a new item ID to the internal collection.<br>
+	 * This method updates the set of items associated with this {@code EnchantRateItem}.
+	 * @param id The unique identifier of the item to add.
 	 */
 	public void addItemId(int id)
 	{
@@ -58,8 +68,9 @@ public class EnchantRateItem
 	}
 	
 	/**
-	 * Adds body slot verification.
-	 * @param slot
+	 * Adds a specific slot bit to the current configuration.<br>
+	 * This method updates the {@code _slot} field using a bitwise OR operation.
+	 * @param slot The bit value to add to the existing slots.
 	 */
 	public void addSlot(int slot)
 	{
@@ -67,8 +78,9 @@ public class EnchantRateItem
 	}
 	
 	/**
-	 * Adds magic weapon verification.
-	 * @param magicWeapon
+	 * Sets whether the item is considered a magic weapon.<br>
+	 * This updates the {@code _isMagicWeapon} field.
+	 * @param magicWeapon The value to set for the magic weapon status.
 	 */
 	public void setMagicWeapon(boolean magicWeapon)
 	{
@@ -76,8 +88,10 @@ public class EnchantRateItem
 	}
 	
 	/**
-	 * @param item
-	 * @return {@code true} if item can be used with this rate group, {@code false} otherwise.
+	 * Checks if an {@code ItemTemplate} is valid for this enchantment.<br>
+	 * It verifies the item ID, body part slot, and magic weapon status.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item meets all requirements, otherwise {@code false}.
 	 */
 	public boolean validate(ItemTemplate item)
 	{

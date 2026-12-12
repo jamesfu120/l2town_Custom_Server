@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to display commission information.<br>
+ * It handles the visual representation of commissions for the player.
  * @author NosBit
  */
 public class ExShowCommission extends ServerPacket
 {
 	public static final ExShowCommission STATIC_PACKET = new ExShowCommission();
 	
+	/**
+	 * Private constructor for the {@code ExShowCommission} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExShowCommission.STATIC_PACKET} to access the shared instance.
+	 */
 	private ExShowCommission()
 	{
 	}

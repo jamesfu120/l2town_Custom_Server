@@ -35,7 +35,7 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 /**
  * The Reason For Not Being Able to Get Out (10838)
  * @URL https://l2wiki.com/The_Reason_For_Not_Being_Able_to_Get_Out
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10838_TheReasonForNotBeingAbleToGetOut extends Quest
 {
@@ -90,12 +90,22 @@ public class Q10838_TheReasonForNotBeingAbleToGetOut extends Quest
 			}
 			case "34064-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34064-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, BLACKBIRD_REPORT_HURAK, 1);
 				addExpAndSp(player, 9683068920L, 23239200);
 				qs.exitQuest(false, true);

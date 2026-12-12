@@ -22,13 +22,15 @@ package org.l2jmobius.gameserver.network.clientpackets.storereview;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.l2jmobius.gameserver.data.holders.CollectionDataHolder;
+import org.l2jmobius.gameserver.data.xml.AugmentationData;
 import org.l2jmobius.gameserver.data.xml.CollectionData;
 import org.l2jmobius.gameserver.data.xml.EnsoulData;
 import org.l2jmobius.gameserver.data.xml.HennaData;
-import org.l2jmobius.gameserver.data.xml.VariationData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
@@ -47,6 +49,9 @@ import org.l2jmobius.gameserver.network.serverpackets.storereview.ExPrivateStore
 import org.l2jmobius.gameserver.network.serverpackets.storereview.ExPrivateStoreSearchItem;
 
 /**
+ * Handles the client request to search for items within a private store.<br>
+ * This packet allows players to filter and view specific items in a {@code PrivateStore}.<br>
+ * It processes the search criteria provided by the client to return matching results.
  * @author Mobius
  */
 public class ExRequestPrivateStoreSearchList extends ClientPacket
@@ -120,13 +125,14 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 		});
 		
 		int page = 1;
-		maxPage = Math.max(1, (history.size() / (MAX_ITEM_PER_PAGE * 1F)) > (history.size() / MAX_ITEM_PER_PAGE) ? (history.size() / MAX_ITEM_PER_PAGE) + 1 : history.size() / MAX_ITEM_PER_PAGE);
+		final int historySize = history.size();
+		maxPage = Math.max(1, (historySize / (MAX_ITEM_PER_PAGE * 1F)) > (historySize / MAX_ITEM_PER_PAGE) ? (historySize / MAX_ITEM_PER_PAGE) + 1 : historySize / MAX_ITEM_PER_PAGE);
 		
-		for (int index = 0; index < history.size(); index++)
+		for (int index = 0; index < historySize; index++)
 		{
 			historyTemp.add(history.get(index));
 			
-			if ((index == (history.size() - 1)) || (((index + 1) % MAX_ITEM_PER_PAGE) == 0))
+			if ((index == (historySize - 1)) || (((index + 1) % MAX_ITEM_PER_PAGE) == 0))
 			{
 				player.sendPacket(new ExPrivateStoreSearchHistory(page, maxPage, new ArrayList<>(historyTemp)));
 				page++;
@@ -140,6 +146,13 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Checks if an item should be displayed in the shop based on current filters.<br>
+	 * It validates the item against types like equipment, enhancement items, and groceries.<br>
+	 * The method also handles specific collection search logic.
+	 * @param item The {@code TradeItem} to check for visibility.
+	 * @return {@code true} if the item matches the shop filters, {@code false} otherwise.
+	 */
 	private boolean isItemVisibleForShop(TradeItem item)
 	{
 		/**
@@ -283,6 +296,13 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 		return true;
 	}
 	
+	/**
+	 * Checks if the given item is a piece of armor.<br>
+	 * It verifies that the {@code ItemTemplate} is classified as armor.<br>
+	 * It also checks if it belongs to specific body parts like head, chest, or legs.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a valid piece of armor, {@code false} otherwise.
+	 */
 	private boolean isEquipmentArmor(ItemTemplate item)
 	{
 		if (!item.isArmor())
@@ -299,6 +319,12 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 			|| (bodyPart == BodyPart.GLOVES);
 	}
 	
+	/**
+	 * Checks if the given item is an accessory.<br>
+	 * It verifies that the item is armor and matches specific body parts.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is an accessory, {@code false} otherwise.
+	 */
 	private boolean isAccessory(ItemTemplate item)
 	{
 		if (!item.isArmor())
@@ -319,6 +345,13 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 			|| (bodyPart == BodyPart.LR_EAR));
 	}
 	
+	/**
+	 * Checks if the given {@code ItemTemplate} is an enchantment scroll.<br>
+	 * It verifies if the item is an {@code EtcItem}.<br>
+	 * It also checks if its handler class name matches {@code EnchantScrolls}.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is an enchantment scroll, {@code false} otherwise.
+	 */
 	private boolean isEnchantScroll(ItemTemplate item)
 	{
 		if (!(item instanceof EtcItem))
@@ -330,44 +363,93 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 		return (ih != null) && ih.getClass().getSimpleName().equals("EnchantScrolls");
 	}
 	
+	/**
+	 * Checks if the given item is a crystal.<br>
+	 * This method verifies if the item ID exists in the {@code EnsoulData} collection.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a crystal, {@code false} otherwise.
+	 */
 	private boolean isCrystal(ItemTemplate item)
 	{
 		return EnsoulData.getInstance().getStone(item.getId()) != null;
 	}
 	
+	/**
+	 * Checks if the given item is a Life Stone.<br>
+	 * This method verifies the item against the {@code AugmentationData} collection.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a Life Stone, {@code false} otherwise.
+	 */
 	private boolean isLifeStone(ItemTemplate item)
 	{
-		return VariationData.getInstance().hasVariation(item.getId());
+		return AugmentationData.getInstance().hasAugmentation(item.getId());
 	}
 	
+	/**
+	 * Checks if the given item is a dye.<br>
+	 * This method verifies if the item exists in the {@code HennaData} collection.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a dye, {@code false} otherwise.
+	 */
 	private boolean isDye(ItemTemplate item)
 	{
 		return HennaData.getInstance().getHennaByItemId(item.getId()) != null;
 	}
 	
+	/**
+	 * Checks if the given item is a spellbook.<br>
+	 * This method looks for the prefix "Spellbook: " in the item name.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if it is a spellbook, {@code false} otherwise.
+	 */
 	private boolean isSpellBook(ItemTemplate item)
 	{
 		return item.getName().contains("Spellbook: ");
 	}
 	
+	/**
+	 * Checks if the given {@code ItemTemplate} is a miscellaneous enhancement item.<br>
+	 * This method verifies if the item ID falls within the specific range of 91031 to 91038.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a miscellaneous enhancement, {@code false} otherwise.
+	 */
 	private boolean isEnhancementMisc(ItemTemplate item)
 	{
 		return (item.getId() >= 91031) && (item.getId() <= 91038);
 	}
 	
+	/**
+	 * Checks if the given item is an enhancement type.<br>
+	 * This includes scrolls, crystals, life stones, dyes, spell books, and miscellaneous enhancements.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is an enhancement item, {@code false} otherwise.
+	 */
 	private boolean isEnhancementItem(ItemTemplate item)
 	{
 		return isEnchantScroll(item) || isCrystal(item) || isLifeStone(item) || isDye(item) || isSpellBook(item) || isEnhancementMisc(item);
 	}
 	
+	/**
+	 * Checks if the given item is a ticket.<br>
+	 * This method verifies specific IDs for ticket items.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a ticket, {@code false} otherwise.
+	 */
 	private boolean isTicket(ItemTemplate item)
 	{
 		return (item.getId() == 90045) || (item.getId() == 91462) || (item.getId() == 91463) || (item.getId() == 91972) || (item.getId() == 93903);
 	}
 	
+	/**
+	 * Checks if the given {@code ItemTemplate} is a pack or a craftable item.<br>
+	 * It verifies specific IDs and checks if the item belongs to the {@code ExtractableItems} handler.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a pack or craftable, {@code false} otherwise.
+	 */
 	private boolean isPackOrCraft(ItemTemplate item)
 	{
-		if ((item.getId() == 92477) || (item.getId() == 91462) || (item.getId() == 92478) || (item.getId() == 92479) || (item.getId() == 92480) || (item.getId() == 92481) || (item.getId() == 49756) || (item.getId() == 93906) || (item.getId() == 93907) || (item.getId() == 93908) || (item.getId() == 93909) || (item.getId() == 93910) || (item.getId() == 91076))
+		final int itemId = item.getId();
+		if ((itemId == 92477) || (itemId == 91462) || (itemId == 92478) || (itemId == 92479) || (itemId == 92480) || (itemId == 92481) || (itemId == 49756) || (itemId == 93906) || (itemId == 93907) || (itemId == 93908) || (itemId == 93909) || (itemId == 93910) || (itemId == 91076))
 		{
 			return true;
 		}
@@ -381,12 +463,24 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 		return (ih != null) && ih.getClass().getSimpleName().equals("ExtractableItems");
 	}
 	
+	/**
+	 * Checks if an item belongs to the miscellaneous grocery category.<br>
+	 * This acts as a fallback for items that do not fit into any other specific categories.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a miscellaneous grocery, {@code false} otherwise.
+	 */
 	private boolean isGroceryMisc(ItemTemplate item)
 	{
 		// Kinda fallback trash category to ensure no skipping any items.
 		return !item.isEquipable() && !isEnhancementItem(item) && !isCollection(item) && !item.isPotion() && !item.isScroll() && !isTicket(item) && !isPackOrCraft(item);
 	}
 	
+	/**
+	 * Checks if the given {@code ItemTemplate} belongs to a collection.<br>
+	 * It iterates through all registered collections in {@code CollectionData}.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is part of any collection, otherwise {@code false}.
+	 */
 	private boolean isCollection(ItemTemplate item)
 	{
 		for (CollectionDataHolder collectionHolder : CollectionData.getInstance().getCollections())
@@ -403,16 +497,33 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 		return false;
 	}
 	
+	/**
+	 * Checks if an item belongs to a collection and can be equipped.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is both a collection item and equippable, {@code false} otherwise.
+	 */
 	private boolean isCollectionEquipement(ItemTemplate item)
 	{
 		return isCollection(item) && item.isEquipable();
 	}
 	
+	/**
+	 * Checks if the given item belongs to a collection and is a spellbook.<br>
+	 * This method returns {@code true} only if both conditions are met.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a collection spellbook, {@code false} otherwise.
+	 */
 	private boolean isCollectionEnchanted(ItemTemplate item)
 	{
 		return isCollection(item) && item.getName().contains("Spellbook: ");
 	}
 	
+	/**
+	 * Checks if the given {@code ItemTemplate} belongs to a specific collection of miscellaneous items.<br>
+	 * This method verifies if the item ID falls within the range of {@code 93906} to {@code 93910}.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a collection miscellaneous item, {@code false} otherwise.
+	 */
 	private boolean isCollectionMisc(ItemTemplate item)
 	{
 		return (item.getId() >= 93906) && (item.getId() <= 93910);
@@ -431,17 +542,18 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 			_storeType = storeType;
 		}
 		
-		public static StoreType findById(int id)
+		private static final Map<Integer, StoreType> BY_ID = new HashMap<>(values().length);
+		static
 		{
 			for (StoreType storeType : values())
 			{
-				if (storeType.getValue() == id)
-				{
-					return storeType;
-				}
+				BY_ID.put((int) storeType.getValue(), storeType);
 			}
-			
-			return null;
+		}
+		
+		public static StoreType findById(int id)
+		{
+			return BY_ID.get(id);
 		}
 		
 		public byte getValue()
@@ -464,17 +576,18 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 			_storeItemType = storeItemType;
 		}
 		
-		public static StoreItemType findById(int id)
+		private static final Map<Integer, StoreItemType> BY_ID = new HashMap<>(values().length);
+		static
 		{
 			for (StoreItemType storeItemType : values())
 			{
-				if (storeItemType.getValue() == id)
-				{
-					return storeItemType;
-				}
+				BY_ID.put((int) storeItemType.getValue(), storeItemType);
 			}
-			
-			return null;
+		}
+		
+		public static StoreItemType findById(int id)
+		{
+			return BY_ID.get(id);
 		}
 		
 		public byte getValue()
@@ -508,17 +621,18 @@ public class ExRequestPrivateStoreSearchList extends ClientPacket
 			_storeSubItemType = storeSubItemType;
 		}
 		
-		public static StoreSubItemType findById(int id)
+		private static final Map<Integer, StoreSubItemType> BY_ID = new HashMap<>(values().length);
+		static
 		{
 			for (StoreSubItemType storeSubItemType : values())
 			{
-				if (storeSubItemType.getValue() == id)
-				{
-					return storeSubItemType;
-				}
+				BY_ID.put((int) storeSubItemType.getValue(), storeSubItemType);
 			}
-			
-			return null;
+		}
+		
+		public static StoreSubItemType findById(int id)
+		{
+			return BY_ID.get(id);
 		}
 		
 		public byte getValue()

@@ -11,6 +11,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="2" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48502" min="5" max="5" chance="100" /> <!-- Scroll: Enchant Miraculous Weapon -->
 			<item id="29379" min="1" max="1" chance="3.03" /> <!-- Peeves' Purple Potion -->
@@ -59,6 +60,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39201" level="3" /> <!-- Shining Dragon's Relic Pack -->
 		</skills>
@@ -74,6 +76,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39204" level="1" /> <!-- Scroll: Enchant Miraculous Weapon -->
 		</skills>
@@ -89,6 +92,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39204" level="2" /> <!-- Scroll: Enchant Miraculous Special Weapon -->
 		</skills>
@@ -106,6 +110,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48505" min="1" max="1" chance="30.33" /> <!-- Capsule: +10 Bloody Heavy Armor -->
 			<item id="48506" min="1" max="1" chance="30.33" /> <!-- Capsule: +10 Bloody Light Armor -->
@@ -128,6 +133,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="6" />
 		<set name="extractableCountMax" val="6" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17435" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Eternal Shield -->
 			<item id="35079" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Helmet - Heavy armor -->
@@ -153,6 +159,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="5" />
 		<set name="extractableCountMax" val="5" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35085" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Leather Helmet - Light armor -->
 			<item id="35086" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Leather Armor - Light armor -->
@@ -177,6 +184,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="6" />
 		<set name="extractableCountMax" val="6" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35090" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Circlet - Robe -->
 			<item id="35091" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Tunic - Robe -->
@@ -201,6 +209,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="2" /> <!-- +5 Zodiac Agathion Cube -->
 		</skills>
@@ -217,6 +226,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="3" /> <!-- +6 Zodiac Agathion Cube -->
 		</skills>
@@ -233,6 +243,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="4" /> <!-- +7 Zodiac Agathion Cube -->
 		</skills>
@@ -245,6 +256,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39206" level="1" /> <!-- Royal Red Save Ticket Box -->
 		</skills>
@@ -281,6 +293,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17263" level="1" /> <!-- Hero's Quick HP Replenishing Potion -->
 		</skills>
@@ -295,6 +308,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48515" name="Red Libra Request - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters in the Shadow of the Mother Tree. -->
@@ -305,6 +319,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48516" name="Medal of Honor" type="EtcItem">
 		<!-- A medal awarded to those who contributed to a faction. Can be exchanged for 100 Faction Points of a desired faction through Ivory Tower Wizard Valleria in the Blackbird Campsite. -->
@@ -315,6 +330,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48517" name="Grand Medal of Honor" type="EtcItem">
 		<!-- An honorable medal awarded to those who contributed greatly to a faction. Can be exchanged for 1000 Faction Points of a desired faction through Ivory Tower Wizard Valleria in the Blackbird Campsite. -->
@@ -325,6 +341,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48518" name="Adventure Guild Cube" type="EtcItem">
 		<!-- Given to the graduates of the Adventurers' Guild. Double-click to obtain Adventurers' Guild Supply Box. When used 5 and 10 times, Home Run Ball (2 pcs.) is obtained. -->
@@ -334,6 +351,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48519" name="Adventure Guild Supply Box" type="EtcItem">
 		<!-- Double-click to obtain PA Points Coupon (720 Points), Beora's Ancient Energy (1 pc.), Emperor's Rune (2-hour). -->
@@ -346,6 +364,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45819" min="1" max="1" chance="100" /> <!-- PA Points Coupon (720 Points) -->
 			<item id="36094" min="2" max="2" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -376,6 +395,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="1" /> <!-- Red Libra's Adena Gift Box -->
 		</skills>
@@ -388,6 +408,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="2" /> <!-- Red Libra's Scroll of Blessing Gift Box -->
 		</skills>
@@ -400,6 +421,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="3" /> <!-- Red Libra's Rare Earring Gift Box -->
 		</skills>
@@ -412,6 +434,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="4" /> <!-- Red Libra's Rare Ring Gift Box -->
 		</skills>
@@ -424,6 +447,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="5" /> <!-- Red Libra's Rare Necklace Gift Box -->
 		</skills>
@@ -436,6 +460,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="6" /> <!-- Red Libra's Talisman Gift Box -->
 		</skills>
@@ -448,6 +473,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="7" /> <!-- Red Libra's Suit Appearance Stone Gift Box -->
 		</skills>
@@ -460,6 +486,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="8" /> <!-- Red Libra's Outfit Appearance Stone Gift Box -->
 		</skills>
@@ -472,6 +499,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="9" /> <!-- Red Libra's Soul Crystal Gift Box -->
 		</skills>
@@ -484,6 +512,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="10" /> <!-- Red Libra's Spirit Stone Gift Box -->
 		</skills>
@@ -496,6 +525,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="11" /> <!-- Red Libra's Lv. 5 Legendary Dye Gift Box -->
 		</skills>
@@ -508,6 +538,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39208" level="12" /> <!-- Red Libra's Seed Bracelet Gift Box -->
 		</skills>
@@ -523,6 +554,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48534" name="Dust of Destroyed Demon" type="EtcItem">
 		<!-- The item that Corzet asked you to gather as evidence of defeating demons in the Silent Valley. -->
@@ -535,6 +567,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48535" name="Scroll of Escape: Silent Valley" type="EtcItem">
 		<!-- When used, teleports to the Silent Valley. -->
@@ -547,6 +580,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35100" level="3" /> <!-- Scroll of Escape: Silent Valley -->
 		</skills>
@@ -560,6 +594,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48537" name="Bait" type="EtcItem">
 		<!-- Fishing time: 105 sec. Standby time: 15 sec. A common fishing bait. Fishing with this bait has a low chance of yielding Bluish Box. -->
@@ -571,6 +606,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="price" val="4000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48538" name="Bait" additionalName="R102" type="EtcItem">
 		<!-- Fishing time: 105 sec. Standby time: 15 sec. Fishing bait available from level 102. Fishing with this bait has a low chance of yielding a Reddish Box. -->
@@ -582,6 +618,7 @@
 		<set name="bodypart" val="lhand" />
 		<set name="price" val="25000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48539" name="Bait" additionalName="R105" type="EtcItem">
 		<!-- Fishing time: 105 sec. Standby time: 15 sec. Fishing bait available from level 105. Fishing with this bait has a low chance of yielding a Reddish Box. -->
@@ -593,6 +630,7 @@
 		<set name="bodypart" val="lhand" />
 		<set name="price" val="30000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48540" name="Rotten Fried Fish" type="EtcItem">
 		<!-- Has no effects. Can be exchanged for fish through the Fishing Guild members in any town. -->
@@ -660,6 +698,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48545" name="Leona Blackbird's Message" type="EtcItem">
 		<!-- A message from Leona Blackbird, seeking the help of warriors in defeating Etis van Etina and restoring peace. -->
@@ -671,6 +710,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48546" name="Token of Etina" type="EtcItem">
 		<!-- A token Etis van Etina gives to those assigned with important missions. Only those carrying out an important mission for Etis van Etina possess it. Take the token to Devianne for further investigation. -->
@@ -682,6 +722,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48547" name="Raw Atelia" type="EtcItem">
 		<!-- Dark Atelia that demons were extracting. It is not fully extracted yet. Gather and take this Dark Atelia to Devianne at the entrance of the Atelia Refinery. -->
@@ -693,6 +734,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48548" name="Origin of Giants" type="EtcItem">
 		<!-- An item you found near the destroyed throne after defeating Helios. It is a part of the life and power source of the Giants. If you gather many, you can use some of the Giants' power. Gather and take them to Leona Blackbird. -->
@@ -704,6 +746,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48549" name="Fragment of Condensed Energy" type="EtcItem">
 		<!-- A fragment of Condensed Energy you can obtain by defeating demons in charge of the key process of refining the Dimensional Energy. Gather these fragments and take them to Devianne at the Atelia Refinery. -->
@@ -716,6 +759,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48550" name="Crystal of Condensed Energy" type="EtcItem">
 		<!-- A crystal of Condensed Energy you can obtain by defeating Dark Atelia Guardians including Atelia Guardian Harke, Atelia Guardian Ergalion and Atelia Guardian Spira. Take it to Devianne to receive an additional reward. -->
@@ -727,6 +771,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48551" name="Olympiad Class Winner's Rune" type="EtcItem">
 		<!-- A reward for the mighty warrior who has taken the first place at the Olympiad. When in inventory, acquired XP/ SP +30%, damage +5%, Speed +7, received damage -5%. Will be deleted once the Olympiad cycle ends. Cannot be used in the Olympiad. -->
@@ -755,6 +800,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39220" level="1" /> <!-- Olympiad Rune - 2nd Place -->
 		</skills>
@@ -768,6 +814,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="120" />
 		<skills>
 			<skill id="39221" level="1" /> <!-- Legend Celebration Rune -->
@@ -1313,6 +1360,7 @@
 		<set name="weight" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48569" name="Angel's Breath" type="EtcItem">
 		<!-- A material item required to infuse the Guard Agathion's Breath. -->
@@ -1321,6 +1369,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="price" val="4500000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48570" name="Guard Agathion's Book of Growth" type="EtcItem">
 		<!-- Required for upgrading Guard agathions. Increases the agathion's M. Def. Starting from +4, enables its primary skills. Enchanting is safe up to +3, the maximum enchant value is +10. Starting from +1, the agathion's secondary skills are enhanced with each enchant value. -->
@@ -1364,12 +1413,22 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="39225" level="1" /> <!-- Primary Skill: Agathion Masia's Guardian -->
 			<skill id="39225" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Primary Skill: Agathion Masia's Guardian -->
 			<skill id="39225" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Primary Skill: Agathion Masia's Guardian -->
 			<skill id="39225" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Primary Skill: Agathion Masia's Guardian -->
 			<skill id="39222" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Masia's Guardian -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="39223" level="1" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
+			<skill id="39223" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Masia's Guardian -->
 		</skills>
 	</item>
 	<item id="48573" name="Paulina's Guard Agathion Charm" type="Armor">
@@ -1384,12 +1443,22 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="39229" level="1" /> <!-- Primary Skill: Agathion Paulina's Guardian -->
 			<skill id="39229" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Primary Skill: Agathion Paulina's Guardian -->
 			<skill id="39229" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Primary Skill: Agathion Paulina's Guardian -->
 			<skill id="39229" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Primary Skill: Agathion Paulina's Guardian -->
 			<skill id="39226" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Paulina's Guardian -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="39227" level="1" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
+			<skill id="39227" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Paulina's Guardian -->
 		</skills>
 	</item>
 	<item id="48574" name="Tersi's Guard Agathion Charm" type="Armor">
@@ -1404,12 +1473,22 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="39333" level="1" /> <!-- Primary Skill: Agathion Tersi's Guardian -->
 			<skill id="39333" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Primary Skill: Agathion Tersi's Guardian -->
 			<skill id="39333" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Primary Skill: Agathion Tersi's Guardian -->
 			<skill id="39333" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Primary Skill: Agathion Tersi's Guardian -->
 			<skill id="39330" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Tersi's Guardian -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="39331" level="1" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
+			<skill id="39331" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Tersi's Guardian -->
 		</skills>
 	</item>
 	<item id="48575" name="Superior Seed Bracelet Lv. 2" type="Armor">
@@ -1488,6 +1567,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48579" name="Blackbird Clan Basic Box" additionalName="Atelia Refinery" type="EtcItem">
 		<!-- Given as a reward for helping the Blackbird Clan in the Atelia Refinery. Double-click to obtain what is inside. -->
@@ -1499,6 +1579,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39237" level="1" /> <!-- Blackbird Clan's Small Pack -->
 		</skills>
@@ -1513,6 +1594,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39237" level="2" /> <!-- Blackbird Clan's Normal Pack -->
 		</skills>
@@ -1527,6 +1609,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39237" level="3" /> <!-- Blackbird Clan's Large Pack -->
 		</skills>
@@ -1545,6 +1628,7 @@
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39238" level="1" /> <!-- Episode Enchant Scroll -->
 		</skills>
@@ -1563,6 +1647,7 @@
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39239" level="1" /> <!-- Episode Special Enchant Scroll -->
 		</skills>
@@ -1602,6 +1687,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48586" name="Scroll Fragment: Enchant Savior's Mask" type="EtcItem">
 		<!-- Take several of these to Elikia in Gludio to get Scroll: Enchant Savior's Mask. -->
@@ -1610,6 +1696,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48587" name="Goblin Liquor" type="EtcItem">
 		<!-- For 2 min., P. Atk./ M. Atk./ Atk. Spd./ Casting Spd. +100%, acquired XP/ SP +10%. The effect disappears on logout. -->
@@ -1617,6 +1704,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48588" name="Goblin Cudgel" type="EtcItem">
 		<!-- Double-click to obtain a rare item. -->
@@ -1626,6 +1714,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39240" level="1" /> <!-- Goblin Cudgel -->
 		</skills>
@@ -1636,6 +1725,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48590" name="Energy of Ruby" type="EtcItem">
 		<!-- Has a chance to produce a Greater Ruby if combined with a level 5 Ruby. -->
@@ -1643,6 +1733,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48591" name="Energy of Obsidian" type="EtcItem">
 		<!-- Has a chance to produce a Greater Obsidian if combined with a level 5 Obsidian. -->
@@ -1650,6 +1741,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48592" name="Energy of Opal" type="EtcItem">
 		<!-- Has a chance to produce a Greater Opal if combined with a level 5 Opal. -->
@@ -1657,6 +1749,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48593" name="Energy of Emerald" type="EtcItem">
 		<!-- Has a chance to produce a Greater Emerald if combined with a level 5 Emerald. -->
@@ -1664,6 +1757,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48594" name="Energy of Aquamarine" type="EtcItem">
 		<!-- Has a chance to produce a Greater Aquamarine if combined with a level 5 Aquamarine. -->
@@ -1671,6 +1765,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48595" name="Energy of Diamond" type="EtcItem">
 		<!-- Has a chance to produce a Greater Diamond if combined with a level 5 Diamond. -->
@@ -1678,6 +1773,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48596" name="Energy of Pearl" type="EtcItem">
 		<!-- Has a chance to produce a Greater Pearl if combined with a level 5 Pearl. -->
@@ -1685,6 +1781,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48597" name="Energy of Sapphire" type="EtcItem">
 		<!-- Has a chance to produce a Greater Sapphire if combined with a level 5 Sapphire. -->
@@ -1692,6 +1789,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48598" name="Energy of Vital Stone" type="EtcItem">
 		<!-- Has a chance to produce a Greater Vital Stone if combined with a level 5 Vital Stone. -->
@@ -1699,6 +1797,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48599" name="Energy of Garnet" type="EtcItem">
 		<!-- Has a chance to produce a Greater Garnet if combined with a level 5 Garnet. -->
@@ -1706,5 +1805,6 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

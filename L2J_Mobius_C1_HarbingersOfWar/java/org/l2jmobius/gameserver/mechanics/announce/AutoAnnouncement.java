@@ -29,6 +29,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.World;
 
 /**
+ * Schedules and broadcasts an announcement to all online players at a fixed interval.
  * @author UnAfraid
  */
 public class AutoAnnouncement extends Announcement implements Runnable
@@ -42,6 +43,15 @@ public class AutoAnnouncement extends Announcement implements Runnable
 	private int _currentState;
 	private ScheduledFuture<?> _task;
 	
+	/**
+	 * Creates an {@code AutoAnnouncement} with the given timing and starts its task.
+	 * @param type The announcement type.
+	 * @param content The message text.
+	 * @param author The author name.
+	 * @param initial The delay before the first broadcast, in milliseconds.
+	 * @param delay The delay between repeats, in milliseconds.
+	 * @param repeat The repeat count, or {@code -1} for unlimited.
+	 */
 	public AutoAnnouncement(AnnouncementType type, String content, String author, long initial, long delay, int repeat)
 	{
 		super(type, content, author);
@@ -51,6 +61,11 @@ public class AutoAnnouncement extends Announcement implements Runnable
 		restartMe();
 	}
 	
+	/**
+	 * Creates an {@code AutoAnnouncement} from a database row and starts its task.
+	 * @param rset The {@code ResultSet} positioned on the announcement row.
+	 * @throws SQLException If the row cannot be read.
+	 */
 	public AutoAnnouncement(ResultSet rset) throws SQLException
 	{
 		super(rset);
@@ -60,36 +75,64 @@ public class AutoAnnouncement extends Announcement implements Runnable
 		restartMe();
 	}
 	
+	/**
+	 * Retrieves the delay before the first broadcast.
+	 * @return The initial delay in milliseconds as a {@code long}.
+	 */
 	public long getInitial()
 	{
 		return _initial;
 	}
 	
+	/**
+	 * Sets the delay before the first broadcast.
+	 * @param initial The initial delay in milliseconds.
+	 */
 	public void setInitial(long initial)
 	{
 		_initial = initial;
 	}
 	
+	/**
+	 * Retrieves the delay between repeats.
+	 * @return The repeat delay in milliseconds as a {@code long}.
+	 */
 	public long getDelay()
 	{
 		return _delay;
 	}
 	
+	/**
+	 * Sets the delay between repeats.
+	 * @param delay The repeat delay in milliseconds.
+	 */
 	public void setDelay(long delay)
 	{
 		_delay = delay;
 	}
 	
+	/**
+	 * Retrieves the repeat count.
+	 * @return The repeat count as an {@code int}, or {@code -1} for unlimited.
+	 */
 	public int getRepeat()
 	{
 		return _repeat;
 	}
 	
+	/**
+	 * Sets the repeat count.
+	 * @param repeat The repeat count, or {@code -1} for unlimited.
+	 */
 	public void setRepeat(int repeat)
 	{
 		_repeat = repeat;
 	}
 	
+	/**
+	 * Inserts this announcement into the database.
+	 * @return {@code true} on success, {@code false} on error.
+	 */
 	@Override
 	public boolean storeMe()
 	{
@@ -120,6 +163,10 @@ public class AutoAnnouncement extends Announcement implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Updates this announcement in the database.
+	 * @return {@code true} on success, {@code false} on error.
+	 */
 	@Override
 	public boolean updateMe()
 	{
@@ -144,6 +191,10 @@ public class AutoAnnouncement extends Announcement implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Cancels the scheduled task and deletes this announcement from the database.
+	 * @return {@code true} on success, {@code false} otherwise.
+	 */
 	@Override
 	public boolean deleteMe()
 	{
@@ -155,6 +206,9 @@ public class AutoAnnouncement extends Announcement implements Runnable
 		return super.deleteMe();
 	}
 	
+	/**
+	 * Cancels any running task and reschedules this announcement after its initial delay.
+	 */
 	public void restartMe()
 	{
 		if ((_task != null) && !_task.isCancelled())

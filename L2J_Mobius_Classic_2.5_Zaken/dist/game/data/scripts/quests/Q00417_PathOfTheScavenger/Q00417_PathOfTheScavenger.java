@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00417_PathOfTheScavenger;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Scavenger (417)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00417_PathOfTheScavenger extends Quest
 {
@@ -142,7 +146,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 			{
 				if (hasQuestItems(player, PIPPIS_LETTER_OF_RECOMMENDATION))
 				{
-					takeItems(player, PIPPIS_LETTER_OF_RECOMMENDATION, 1);
+					takeItems(player, PIPPIS_LETTER_OF_RECOMMENDATION, -1);
 					switch (getRandom(3))
 					{
 						case 0:
@@ -169,6 +173,11 @@ public class Q00417_PathOfTheScavenger extends Quest
 			}
 			case "30519-07.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 1);
 				htmltext = event;
 				break;
@@ -209,9 +218,9 @@ public class Q00417_PathOfTheScavenger extends Quest
 				else if (((qs.getMemoStateEx(1) % 10) >= 3) && qs.isMemoState(1))
 				{
 					giveItems(player, MIONS_LETTER, 1);
-					takeItems(player, SHARIS_AXE, 1);
-					takeItems(player, ZIMENFS_POTION, 1);
-					takeItems(player, BRONKS_INGOT, 1);
+					takeItems(player, SHARIS_AXE, -1);
+					takeItems(player, ZIMENFS_POTION, -1);
+					takeItems(player, BRONKS_INGOT, -1);
 					qs.setCond(4, true);
 					htmltext = "30519-10.html";
 				}
@@ -219,9 +228,14 @@ public class Q00417_PathOfTheScavenger extends Quest
 			}
 			case "reply_4":
 			{
-				takeItems(player, ZIMENFS_PAY, 1);
-				takeItems(player, SHARIS_PAY, 1);
-				takeItems(player, BRONKS_PAY, 1);
+				if (!qs.isStarted() || ((getQuestItemsCount(player, SHARIS_PAY) + getQuestItemsCount(player, BRONKS_PAY) + getQuestItemsCount(player, ZIMENFS_PAY)) != 1))
+				{
+					break;
+				}
+				
+				takeItems(player, ZIMENFS_PAY, -1);
+				takeItems(player, SHARIS_PAY, -1);
+				takeItems(player, BRONKS_PAY, -1);
 				switch (getRandom(3))
 				{
 					case 0:
@@ -249,7 +263,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 			{
 				if (hasQuestItems(player, TARANTULA_PICTURE) && (getQuestItemsCount(player, BEAD) >= 20))
 				{
-					takeItems(player, TARANTULA_PICTURE, 1);
+					takeItems(player, TARANTULA_PICTURE, -1);
 					takeItems(player, BEAD, -1);
 					giveItems(player, BEAD_PARCEL, 1);
 					qs.setCond(9, true);
@@ -261,7 +275,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 			{
 				if (hasQuestItems(player, TARANTULA_PICTURE) && (getQuestItemsCount(player, BEAD) >= 20))
 				{
-					takeItems(player, TARANTULA_PICTURE, 1);
+					takeItems(player, TARANTULA_PICTURE, -1);
 					takeItems(player, BEAD, -1);
 					giveItems(player, BEAD_PARCEL2, 1);
 					qs.setMemoState(2);
@@ -274,7 +288,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 			{
 				if (hasQuestItems(player, BEAD_PARCEL))
 				{
-					takeItems(player, BEAD_PARCEL, 1);
+					takeItems(player, BEAD_PARCEL, -1);
 					giveItems(player, ROUTS_TELEPORT_SCROLL, 1);
 					qs.setCond(10, true);
 					htmltext = event;
@@ -286,7 +300,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 				if (hasQuestItems(player, BEAD_PARCEL))
 				{
 					giveItems(player, ROUTS_TELEPORT_SCROLL, 1);
-					takeItems(player, BEAD_PARCEL, 1);
+					takeItems(player, BEAD_PARCEL, -1);
 					qs.setCond(10, true);
 					htmltext = event;
 				}
@@ -296,7 +310,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 			{
 				if (hasQuestItems(player, ROUTS_TELEPORT_SCROLL))
 				{
-					takeItems(player, ROUTS_TELEPORT_SCROLL, 1);
+					takeItems(player, ROUTS_TELEPORT_SCROLL, -1);
 					giveItems(player, SUCCUBUS_UNDIES, 1);
 					qs.setCond(11, true);
 					npc.deleteMe();
@@ -478,7 +492,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 						qs.setCond(2, true);
 						htmltext = "30519-01.html";
 					}
-					else if ((getQuestItemsCount(player, SHARIS_AXE) + getQuestItemsCount(player, BRONKS_INGOT) + getQuestItemsCount(player, ZIMENFS_POTION)) == 1)
+					else if ((getQuestItemsCount(player, SHARIS_AXE) + getQuestItemsCount(player, BRONKS_INGOT) + getQuestItemsCount(player, ZIMENFS_POTION)) >= 1)
 					{
 						if ((qs.getMemoStateEx(1) % 10) == 0)
 						{
@@ -489,7 +503,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 							htmltext = "30519-08.html";
 						}
 					}
-					else if ((getQuestItemsCount(player, SHARIS_PAY) + getQuestItemsCount(player, BRONKS_PAY) + getQuestItemsCount(player, ZIMENFS_PAY)) == 1)
+					else if ((getQuestItemsCount(player, SHARIS_PAY) + getQuestItemsCount(player, BRONKS_PAY) + getQuestItemsCount(player, ZIMENFS_PAY)) >= 1)
 					{
 						if (qs.getMemoStateEx(1) < 50)
 						{
@@ -498,9 +512,9 @@ public class Q00417_PathOfTheScavenger extends Quest
 						else
 						{
 							giveItems(player, MIONS_LETTER, 1);
-							takeItems(player, SHARIS_PAY, 1);
-							takeItems(player, ZIMENFS_PAY, 1);
-							takeItems(player, BRONKS_PAY, 1);
+							takeItems(player, SHARIS_PAY, -1);
+							takeItems(player, ZIMENFS_PAY, -1);
+							takeItems(player, BRONKS_PAY, -1);
 							qs.setCond(4, true);
 							htmltext = "30519-15.html";
 						}
@@ -521,14 +535,14 @@ public class Q00417_PathOfTheScavenger extends Quest
 					{
 						if (qs.getMemoStateEx(1) < 20)
 						{
-							takeItems(player, SHARIS_AXE, 1);
+							takeItems(player, SHARIS_AXE, -1);
 							giveItems(player, SHARIS_PAY, 1);
 							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
 							htmltext = "30517-01.html";
 						}
 						else
 						{
-							takeItems(player, SHARIS_AXE, 1);
+							takeItems(player, SHARIS_AXE, -1);
 							giveItems(player, SHARIS_PAY, 1);
 							qs.setMemoState(1);
 							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
@@ -548,14 +562,14 @@ public class Q00417_PathOfTheScavenger extends Quest
 					{
 						if (qs.getMemoStateEx(1) < 20)
 						{
-							takeItems(player, BRONKS_INGOT, 1);
+							takeItems(player, BRONKS_INGOT, -1);
 							giveItems(player, BRONKS_PAY, 1);
 							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
 							htmltext = "30525-01.html";
 						}
 						else
 						{
-							takeItems(player, BRONKS_INGOT, 1);
+							takeItems(player, BRONKS_INGOT, -1);
 							giveItems(player, BRONKS_PAY, 1);
 							qs.setMemoState(1);
 							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
@@ -575,14 +589,14 @@ public class Q00417_PathOfTheScavenger extends Quest
 					{
 						if (qs.getMemoStateEx(1) < 20)
 						{
-							takeItems(player, ZIMENFS_POTION, 1);
+							takeItems(player, ZIMENFS_POTION, -1);
 							giveItems(player, ZIMENFS_PAY, 1);
 							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
 							htmltext = "30538-01.html";
 						}
 						else
 						{
-							takeItems(player, ZIMENFS_POTION, 1);
+							takeItems(player, ZIMENFS_POTION, -1);
 							giveItems(player, ZIMENFS_PAY, 1);
 							qs.setMemoState(1);
 							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
@@ -600,7 +614,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 				{
 					if (hasQuestItems(player, MIONS_LETTER))
 					{
-						takeItems(player, MIONS_LETTER, 1);
+						takeItems(player, MIONS_LETTER, -1);
 						giveItems(player, BEAR_PICTURE, 1);
 						qs.setCond(5, true);
 						qs.set(FLAG, 0);
@@ -614,7 +628,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 						}
 						else
 						{
-							takeItems(player, BEAR_PICTURE, 1);
+							takeItems(player, BEAR_PICTURE, -1);
 							giveItems(player, TARANTULA_PICTURE, 1);
 							takeItems(player, HONEY_JAR, -1);
 							qs.setCond(7, true);

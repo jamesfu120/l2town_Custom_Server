@@ -35,11 +35,7 @@ import java.util.logging.Level;
 import java.util.logging.LogRecord;
 
 /**
- * {@link FileHandler} that decouples log producers from disk I/O.<br>
- * Producer threads format the record (capturing live game state at call time) and enqueue the resulting string.<br>
- * A single dedicated worker thread drains the queue and writes through the underlying {@link FileHandler}, which still owns rotation and locking.<br>
- * <br>
- * Properties (pattern, limit, count, append, level, formatter, filter) are read from the configured subclass key in {@code log.cfg}, exactly like {@link FileHandler}.
+ * Asynchronous file log handler that offloads disk writes to a dedicated worker thread.
  * @author Mobius
  */
 public abstract class AsyncFileHandler extends FileHandler
@@ -68,6 +64,10 @@ public abstract class AsyncFileHandler extends FileHandler
 	private final Formatter _userFormatter;
 	private final Level _userLevel;
 	
+	/**
+	 * Captures the configured filter, formatter and level, then starts the daemon worker thread.
+	 * @throws IOException if the underlying file handler cannot be opened
+	 */
 	protected AsyncFileHandler() throws IOException
 	{
 		super();
@@ -76,10 +76,11 @@ public abstract class AsyncFileHandler extends FileHandler
 		// We apply them on the producer thread so that live game state (Item counts, Player references) is sampled at call time, not later.
 		_userFilter = getFilter();
 		_userFormatter = getFormatter();
-		_userLevel = getLevel() == null ? Level.ALL : getLevel();
 		
-		// Disable filtering and formatting on the underlying StreamHandler path: the worker hands it pre-formatted strings and must never re-filter
-		// (the synthetic LogRecord lacks the original loggerName/parameters that user filters depend on, e.g. ItemFilter checks getLoggerName()).
+		final Level level = getLevel();
+		_userLevel = level == null ? Level.ALL : level;
+		
+		// Disable filtering and formatting on the underlying StreamHandler path because the worker provides pre-formatted strings and the synthetic LogRecord lacks the logger name and parameters required by user filters.
 		setFilter(null);
 		setFormatter(PASSTHROUGH);
 		setLevel(Level.ALL);
@@ -92,6 +93,10 @@ public abstract class AsyncFileHandler extends FileHandler
 		ensureShutdownHook();
 	}
 	
+	/**
+	 * Applies the configured level and filter, formats the record, and enqueues it without blocking, dropping on overflow.
+	 * @param logRecord the record to format and enqueue
+	 */
 	@Override
 	public void publish(LogRecord logRecord)
 	{
@@ -129,6 +134,9 @@ public abstract class AsyncFileHandler extends FileHandler
 		}
 	}
 	
+	/**
+	 * Worker loop that polls queued strings and writes them through the underlying handler until stopped and drained.
+	 */
 	private void drain()
 	{
 		while (_running || !_queue.isEmpty())
@@ -165,6 +173,9 @@ public abstract class AsyncFileHandler extends FileHandler
 		}
 	}
 	
+	/**
+	 * Performs a best-effort flush of the underlying stream while the queue drains asynchronously.
+	 */
 	@Override
 	public void flush()
 	{
@@ -173,6 +184,10 @@ public abstract class AsyncFileHandler extends FileHandler
 		super.flush();
 	}
 	
+	/**
+	 * Stops the worker, awaits its completion, reports any dropped records, and closes the underlying handler.
+	 * @throws SecurityException if a security manager denies the close
+	 */
 	@Override
 	public void close() throws SecurityException
 	{
@@ -197,6 +212,9 @@ public abstract class AsyncFileHandler extends FileHandler
 		super.close();
 	}
 	
+	/**
+	 * Installs, at most once, a JVM shutdown hook that closes every registered handler.
+	 */
 	private static void ensureShutdownHook()
 	{
 		if (SHUTDOWN_HOOK_INSTALLED.compareAndSet(false, true))

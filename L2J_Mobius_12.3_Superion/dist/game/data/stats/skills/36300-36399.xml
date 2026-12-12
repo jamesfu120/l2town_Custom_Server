@@ -18,9 +18,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">50</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">5</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -372,9 +372,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">50</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">5</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -4341,7 +4341,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<ZONE>5</ZONE>
+				<DANGER_ZONE>5</DANGER_ZONE>
 			</effect>
 			<effect name="RealDamageResist">
 				<amount>

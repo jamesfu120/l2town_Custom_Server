@@ -28,7 +28,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.TradeDone;
 
 /**
- * @version $Revision: 1.5.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client's response to a trade request.<br>
+ * This packet is sent when a player accepts or declines an invitation to trade.<br>
+ * It allows the server to initiate the trade window between two players.
  */
 public class AnswerTradeRequest extends ClientPacket
 {

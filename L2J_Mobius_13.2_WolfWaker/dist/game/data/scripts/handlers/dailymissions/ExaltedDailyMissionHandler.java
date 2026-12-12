@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerBe
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to the {@code Exalted} status.<br>
+ * It processes events triggered when a {@code Player} becomes exalted.
  * @author CostyKiller
  */
 public class ExaltedDailyMissionHandler extends AbstractDailyMissionHandler
@@ -39,6 +41,11 @@ public class ExaltedDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _minLevel;
 	private final int _maxLevel;
 	
+	/**
+	 * Initializes the handler with data from a {@code DailyMissionDataHolder}.<br>
+	 * It sets the required completion amount and level limits.
+	 * @param holder The holder containing the mission configuration data.
+	 */
 	public ExaltedDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -47,12 +54,22 @@ public class ExaltedDailyMissionHandler extends AbstractDailyMissionHandler
 		_maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
 	}
 	
+	/**
+	 * Initializes the handler by registering necessary event listeners.<br>
+	 * It listens for {@code ON_PLAYER_BECOME_EXALTED} events globally.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_PLAYER_BECOME_EXALTED, (OnPlayerBecomeExalted event) -> onPlayerBecomeExalted(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is currently available for a specific player.<br>
+	 * It verifies if the player has met the required progress to unlock it.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the mission is ready, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -80,10 +97,18 @@ public class ExaltedDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a player reaches an exalted status.<br>
+	 * It checks if the {@code Player} level is within the allowed range.<br>
+	 * It verifies that the player belongs to a clan and has reached noble level 2.<br>
+	 * If all conditions are met, it updates the mission progress.
+	 * @param event The {@code OnPlayerBecomeExalted} event containing the player data.
+	 */
 	private void onPlayerBecomeExalted(OnPlayerBecomeExalted event)
 	{
 		final Player player = event.getPlayer();
-		if ((player.getLevel() < _minLevel) || (player.getLevel() > _maxLevel))
+		final int level = player.getLevel();
+		if ((level < _minLevel) || (level > _maxLevel))
 		{
 			return;
 		}
@@ -98,6 +123,12 @@ public class ExaltedDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Updates the progress for a specific player's daily mission.<br>
+	 * This method checks if the player has met the required amount to unlock the mission.<br>
+	 * It updates the {@code DailyMissionStatus} and saves the data if necessary.
+	 * @param player The {@code Player} object whose progress needs to be processed.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);

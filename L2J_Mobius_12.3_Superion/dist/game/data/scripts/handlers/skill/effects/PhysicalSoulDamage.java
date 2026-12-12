@@ -35,8 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Physical soul damage effect implementation.<br>
- * <b>Note</b>: Initial formula taken from PhysicalDamage.
+ * This class handles the application of physical soul damage to a target.<br>
+ * It uses an initial formula derived from {@code PhysicalDamage}.
  * @author Adry_85, Nik, Mobius
  */
 public class PhysicalSoulDamage extends AbstractEffect
@@ -46,6 +46,12 @@ public class PhysicalSoulDamage extends AbstractEffect
 	private final boolean _ignoreShieldDefence;
 	private final boolean _overHit;
 	
+	/**
+	 * Creates a new instance of {@code PhysicalSoulDamage}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts power, critical chance, and other boolean flags.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public PhysicalSoulDamage(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -59,24 +65,51 @@ public class PhysicalSoulDamage extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * This method checks if the {@code effector} fails to evade the attack from the {@code skill}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant physical soul damage effect.<br>
+	 * This method calculates and applies damage based on the effector's stats and souls consumed.<br>
+	 * It also handles special mechanics like fake death, overhit, and shield defense.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -171,18 +204,17 @@ public class PhysicalSoulDamage extends AbstractEffect
 			{
 				if (effector.isChargedShot(ShotType.SOULSHOTS))
 				{
-					ssmod = Math.max(1, 2 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100) - (effected.getStat().getValue(Stat.SOULSHOT_RESISTANCE, 0) / 100)); // 2.04 for dual weapon?
+					ssmod = Math.max(1, (2 * effector.getStat().getValue(Stat.SHOTS_BONUS)) - (effected.getStat().getValue(Stat.SOULSHOT_RESISTANCE, 0) / 100)); // 2.04 for dual weapon?
 				}
 				else if (effector.isChargedShot(ShotType.BLESSED_SOULSHOTS))
 				{
-					ssmod = Math.max(1, 4 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100) - (effected.getStat().getValue(Stat.SOULSHOT_RESISTANCE, 0) / 100));
+					ssmod = Math.max(1, (4 * effector.getStat().getValue(Stat.SHOTS_BONUS)) - (effected.getStat().getValue(Stat.SOULSHOT_RESISTANCE, 0) / 100));
 				}
 			}
 			
 			final double soulsMod = 1 + (souls * 0.048); // Souls Formula (each soul increase +4.8%)
 			
-			// ...................____________Melee Damage_____________......................................___________________Ranged Damage____________________
-			// ATTACK CALCULATION 77 * ((pAtk * lvlMod) + power) / pdef            RANGED ATTACK CALCULATION 70 * ((pAtk * lvlMod) + power + patk + power) / pdef
+			// Melee damage is calculated as 77 * ((pAtk * lvlMod) + power) / pdef, while ranged attack damage is calculated as 70 * ((pAtk * lvlMod) + power + patk + power) / pdef.
 			// ```````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^``````````````````````````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 			final double baseMod = (weaponMod * ((attack * effector.getLevelMod()) + power + rangedBonus)) / defence;
 			damage = baseMod * soulsMod * ssmod * critMod * weaponTraitMod * generalTraitMod * weaknessMod * attributeMod * pvpPveMod * randomMod;

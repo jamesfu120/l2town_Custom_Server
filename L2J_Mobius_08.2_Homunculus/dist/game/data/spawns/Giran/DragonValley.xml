@@ -1,14 +1,882 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_001" minZ="-3837" maxZ="-3337">
+				<node x="75161" y="117274" />
+				<node x="75928" y="117272" />
+				<node x="75928" y="118043" />
+				<node x="75159" y="118048" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_002" minZ="-3884" maxZ="-3384">
+				<node x="76939" y="116750" />
+				<node x="77705" y="116747" />
+				<node x="77705" y="117518" />
+				<node x="76937" y="117524" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_003" minZ="-3829" maxZ="-3329">
+				<node x="78757" y="116173" />
+				<node x="79523" y="116170" />
+				<node x="79523" y="116941" />
+				<node x="78754" y="116947" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_004" minZ="-3649" maxZ="-3149">
+				<node x="80568" y="115853" />
+				<node x="81335" y="115851" />
+				<node x="81335" y="116622" />
+				<node x="80566" y="116627" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_005" minZ="-3766" maxZ="-3266">
+				<node x="79733" y="113972" />
+				<node x="80500" y="113970" />
+				<node x="80500" y="114741" />
+				<node x="79731" y="114746" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_006" minZ="-3701" maxZ="-3201">
+				<node x="80746" y="111997" />
+				<node x="81512" y="111994" />
+				<node x="81512" y="112766" />
+				<node x="80743" y="112771" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_007" minZ="-3795" maxZ="-3295">
+				<node x="82478" y="110810" />
+				<node x="83244" y="110807" />
+				<node x="83244" y="111579" />
+				<node x="82476" y="111584" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_008" minZ="-3347" maxZ="-2847">
+				<node x="84199" y="108221" />
+				<node x="84966" y="108218" />
+				<node x="84966" y="108990" />
+				<node x="84197" y="108995" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_009" minZ="-3268" maxZ="-2768">
+				<node x="86047" y="108118" />
+				<node x="86814" y="108115" />
+				<node x="86814" y="108887" />
+				<node x="86045" y="108892" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_010" minZ="-3221" maxZ="-2721">
+				<node x="87145" y="106598" />
+				<node x="87911" y="106596" />
+				<node x="87911" y="107367" />
+				<node x="87142" y="107372" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_011" minZ="-3325" maxZ="-2825">
+				<node x="88934" y="105981" />
+				<node x="89701" y="105978" />
+				<node x="89701" y="106749" />
+				<node x="88932" y="106755" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_012" minZ="-3267" maxZ="-2767">
+				<node x="88412" y="108039" />
+				<node x="89178" y="108037" />
+				<node x="89178" y="108808" />
+				<node x="88409" y="108813" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_013" minZ="-3168" maxZ="-2668">
+				<node x="90193" y="107708" />
+				<node x="90959" y="107706" />
+				<node x="90959" y="108477" />
+				<node x="90190" y="108482" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_014" minZ="-3897" maxZ="-3397">
+				<node x="84516" y="110214" />
+				<node x="85282" y="110212" />
+				<node x="85282" y="110983" />
+				<node x="84513" y="110989" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_016" minZ="-3785" maxZ="-3285">
+				<node x="88772" y="110927" />
+				<node x="89538" y="110925" />
+				<node x="89538" y="111696" />
+				<node x="88769" y="111701" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_017" minZ="-3859" maxZ="-3359">
+				<node x="91738" y="109441" />
+				<node x="92504" y="109439" />
+				<node x="92504" y="110210" />
+				<node x="91735" y="110215" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_018" minZ="-3975" maxZ="-3475">
+				<node x="93914" y="109253" />
+				<node x="94680" y="109250" />
+				<node x="94680" y="110022" />
+				<node x="93911" y="110027" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_019" minZ="-3815" maxZ="-3315">
+				<node x="96080" y="109571" />
+				<node x="96846" y="109568" />
+				<node x="96846" y="110340" />
+				<node x="96078" y="110345" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_020" minZ="-3389" maxZ="-2889">
+				<node x="81714" y="113195" />
+				<node x="82480" y="113192" />
+				<node x="82480" y="113964" />
+				<node x="81712" y="113969" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_021" minZ="-3146" maxZ="-2646">
+				<node x="83756" y="112104" />
+				<node x="84522" y="112101" />
+				<node x="84522" y="112873" />
+				<node x="83753" y="112878" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_022" minZ="-3287" maxZ="-2787">
+				<node x="85786" y="111687" />
+				<node x="86552" y="111684" />
+				<node x="86552" y="112456" />
+				<node x="85783" y="112461" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_023" minZ="-3348" maxZ="-2848">
+				<node x="87810" y="111983" />
+				<node x="88576" y="111981" />
+				<node x="88576" y="112752" />
+				<node x="87807" y="112757" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_024" minZ="-3088" maxZ="-2588">
+				<node x="89751" y="112663" />
+				<node x="90517" y="112660" />
+				<node x="90517" y="113431" />
+				<node x="89748" y="113437" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_025" minZ="-3079" maxZ="-2579">
+				<node x="91724" y="111616" />
+				<node x="92490" y="111613" />
+				<node x="92490" y="112384" />
+				<node x="91722" y="112390" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_026" minZ="-3127" maxZ="-2627">
+				<node x="93712" y="112314" />
+				<node x="94478" y="112311" />
+				<node x="94478" y="113083" />
+				<node x="93709" y="113088" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_027" minZ="-3181" maxZ="-2681">
+				<node x="91341" y="114194" />
+				<node x="92107" y="114191" />
+				<node x="92107" y="114963" />
+				<node x="91338" y="114968" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_028" minZ="-3394" maxZ="-2894">
+				<node x="93479" y="114423" />
+				<node x="94246" y="114421" />
+				<node x="94246" y="115192" />
+				<node x="93477" y="115197" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_029" minZ="-3108" maxZ="-2608">
+				<node x="94621" y="116142" />
+				<node x="95388" y="116139" />
+				<node x="95388" y="116911" />
+				<node x="94619" y="116916" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_030" minZ="-3097" maxZ="-2597">
+				<node x="92598" y="117949" />
+				<node x="93364" y="117946" />
+				<node x="93364" y="118718" />
+				<node x="92595" y="118723" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_031" minZ="-3105" maxZ="-2605">
+				<node x="90460" y="120177" />
+				<node x="91226" y="120174" />
+				<node x="91226" y="120946" />
+				<node x="90457" y="120951" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_032" minZ="-3127" maxZ="-2627">
+				<node x="88798" y="119059" />
+				<node x="89564" y="119056" />
+				<node x="89564" y="119828" />
+				<node x="88795" y="119833" />
+			</territory>
+		</territories>
+		<npc id="24480" count="3" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="3" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="2" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="2" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="2" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_033" minZ="-3114" maxZ="-2614">
+				<node x="87083" y="119881" />
+				<node x="87849" y="119878" />
+				<node x="87849" y="120650" />
+				<node x="87080" y="120655" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_034" minZ="-3105" maxZ="-2605">
+				<node x="85163" y="119098" />
+				<node x="85929" y="119095" />
+				<node x="85929" y="119867" />
+				<node x="85160" y="119872" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_035" minZ="-3111" maxZ="-2611">
+				<node x="83149" y="119397" />
+				<node x="83916" y="119394" />
+				<node x="83916" y="120166" />
+				<node x="83147" y="120171" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_036" minZ="-3092" maxZ="-2592">
+				<node x="84589" y="117291" />
+				<node x="85355" y="117289" />
+				<node x="85355" y="118060" />
+				<node x="84586" y="118066" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_037" minZ="-3133" maxZ="-2633">
+				<node x="82522" y="117322" />
+				<node x="83288" y="117319" />
+				<node x="83288" y="118091" />
+				<node x="82519" y="118096" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2221_092" minZ="-3164" maxZ="-2664">
+				<node x="90611" y="117733" />
+				<node x="91377" y="117730" />
+				<node x="91377" y="118502" />
+				<node x="90608" y="118507" />
+			</territory>
+		</territories>
+		<npc id="24480" count="2" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="2" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_038" minZ="-3740" maxZ="-3240">
+				<node x="100463" y="110833" />
+				<node x="101232" y="110837" />
+				<node x="101229" y="111633" />
+				<node x="100466" y="111633" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_039" minZ="-3767" maxZ="-3267">
+				<node x="102460" y="110779" />
+				<node x="103230" y="110782" />
+				<node x="103227" y="111579" />
+				<node x="102464" y="111579" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_041" minZ="-3778" maxZ="-3278">
+				<node x="100884" y="114858" />
+				<node x="101653" y="114862" />
+				<node x="101650" y="115658" />
+				<node x="100887" y="115658" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_044" minZ="-3776" maxZ="-3276">
+				<node x="102444" y="118523" />
+				<node x="103214" y="118526" />
+				<node x="103210" y="119323" />
+				<node x="102447" y="119323" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_045" minZ="-3808" maxZ="-3308">
+				<node x="101141" y="120914" />
+				<node x="101910" y="120917" />
+				<node x="101907" y="121714" />
+				<node x="101144" y="121714" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_046" minZ="-3755" maxZ="-3255">
+				<node x="101670" y="123149" />
+				<node x="102440" y="123152" />
+				<node x="102436" y="123948" />
+				<node x="101673" y="123948" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_051" minZ="-3772" maxZ="-3272">
+				<node x="107083" y="119852" />
+				<node x="107853" y="119855" />
+				<node x="107849" y="120652" />
+				<node x="107086" y="120652" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_054" minZ="-3702" maxZ="-3202">
+				<node x="109419" y="123138" />
+				<node x="110189" y="123141" />
+				<node x="110185" y="123938" />
+				<node x="109422" y="123938" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_060" minZ="-3837" maxZ="-3337">
+				<node x="115881" y="116997" />
+				<node x="116651" y="117000" />
+				<node x="116648" y="117797" />
+				<node x="115885" y="117797" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_062" minZ="-3774" maxZ="-3274">
+				<node x="119706" y="114530" />
+				<node x="120475" y="114533" />
+				<node x="120472" y="115329" />
+				<node x="119709" y="115329" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_063" minZ="-3724" maxZ="-3224">
+				<node x="120687" y="116364" />
+				<node x="121456" y="116368" />
+				<node x="121453" y="117164" />
+				<node x="120690" y="117164" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_064" minZ="-3759" maxZ="-3259">
+				<node x="122704" y="116199" />
+				<node x="123473" y="116202" />
+				<node x="123470" y="116998" />
+				<node x="122707" y="116998" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_065" minZ="-3797" maxZ="-3297">
+				<node x="121794" y="114419" />
+				<node x="122564" y="114422" />
+				<node x="122561" y="115219" />
+				<node x="121798" y="115219" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_080" minZ="-3183" maxZ="-2683">
+				<node x="113695" y="111878" />
+				<node x="114465" y="111882" />
+				<node x="114461" y="112678" />
+				<node x="113698" y="112678" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_083" minZ="-3200" maxZ="-2700">
+				<node x="109601" y="110892" />
+				<node x="110371" y="110895" />
+				<node x="110368" y="111692" />
+				<node x="109605" y="111692" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_084" minZ="-3177" maxZ="-2677">
+				<node x="108922" y="112852" />
+				<node x="109692" y="112855" />
+				<node x="109689" y="113652" />
+				<node x="108926" y="113652" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_085" minZ="-3168" maxZ="-2668">
+				<node x="108773" y="115561" />
+				<node x="109543" y="115564" />
+				<node x="109540" y="116360" />
+				<node x="108777" y="116360" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_086" minZ="-3147" maxZ="-2647">
+				<node x="108253" y="117304" />
+				<node x="109023" y="117308" />
+				<node x="109020" y="118104" />
+				<node x="108257" y="118104" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_088" minZ="-3160" maxZ="-2660">
+				<node x="115986" y="114046" />
+				<node x="116756" y="114049" />
+				<node x="116752" y="114845" />
+				<node x="115989" y="114845" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_2321_091" minZ="-3121" maxZ="-2621">
+				<node x="111914" y="117716" />
+				<node x="112684" y="117719" />
+				<node x="112681" y="118516" />
+				<node x="111918" y="118516" />
+			</territory>
+		</territories>
+		<npc id="24480" count="1" respawnTime="18sec" /> <!-- Dragon Legionnaire -->
+		<npc id="24481" count="1" respawnTime="18sec" /> <!-- Dragon Peltast -->
+		<npc id="24482" count="1" respawnTime="18sec" /> <!-- Dragon Officer -->
+		<npc id="24483" count="1" respawnTime="18sec" /> <!-- Dragon Centurion -->
+		<npc id="24484" count="1" respawnTime="18sec" /> <!-- Dragon Elite Guard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_e_2221_001" minZ="-3575" maxZ="-3075">
+				<node x="80822" y="116162" />
+				<node x="81079" y="116164" />
+				<node x="81078" y="116421" />
+				<node x="80822" y="116421" />
+			</territory>
+		</territories>
+		<npc id="24485" count="1" respawnTime="2hour" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran03_vod_e_2221_006" minZ="-3123" maxZ="-2623">
+				<node x="90878" y="118097" />
+				<node x="91135" y="118099" />
+				<node x="91134" y="118356" />
+				<node x="90878" y="118356" />
+			</territory>
+		</territories>
+		<npc id="24485" count="1" respawnTime="2hour" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
+	</spawn>
 	<spawn name="DragonValley" ai="DayNightSpawns">
 		<group>
-			<npc id="24483" x="75435" y="117942" z="-3707" heading="31967" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24481" x="75521" y="117939" z="-3717" heading="15712" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="75226" y="117665" z="-3746" heading="35281" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24484" x="75323" y="117665" z="-3745" heading="33853" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24480" x="75370" y="117567" z="-3752" heading="33388" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="75438" y="117426" z="-3742" heading="44496" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="75417" y="117518" z="-3757" heading="31554" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24480" x="76869" y="117312" z="-3759" heading="58774" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="76869" y="117312" z="-3759" heading="58774" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24482" x="76869" y="117312" z="-3759" heading="58774" respawnTime="30sec" /> <!-- Dragon Officer -->
@@ -16,188 +884,19 @@
 			<npc id="24484" x="76869" y="117312" z="-3759" heading="58774" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24481" x="76836" y="117149" z="-3789" heading="62980" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24480" x="76910" y="117458" z="-3730" heading="30459" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="79163" y="116361" z="-3739" heading="49360" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="79407" y="116444" z="-3720" heading="3419" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="79291" y="116335" z="-3728" heading="40635" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24480" x="79065" y="116315" z="-3743" heading="33688" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="79065" y="116315" z="-3745" heading="33688" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="79164" y="116668" z="-3724" heading="7627" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="79164" y="116668" z="-3728" heading="7627" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24485" x="80906" y="116206" z="-3500" heading="1643" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="80930" y="115959" z="-3520" heading="52603" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24482" x="80848" y="115972" z="-3552" heading="31128" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="81035" y="116175" z="-3449" heading="8619" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24480" x="80857" y="116203" z="-3500" heading="21469" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="80857" y="116203" z="-3500" heading="60810" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="80857" y="116203" z="-3500" heading="60810" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="80857" y="116203" z="-3500" heading="54288" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="80038" y="114600" z="-3731" heading="12845" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="80038" y="114600" z="-3731" heading="12845" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="79966" y="114648" z="-3731" heading="26634" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24480" x="79869" y="114419" z="-3726" heading="39308" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="80001" y="114355" z="-3728" heading="60827" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="80120" y="114345" z="-3728" heading="64668" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="80038" y="114445" z="-3728" heading="24256" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24484" x="82582" y="117685" z="-3042" heading="20469" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="82667" y="117768" z="-3032" heading="8040" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="82635" y="117652" z="-3039" heading="36179" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="82865" y="117571" z="-3049" heading="62004" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="82844" y="117712" z="-3039" heading="17926" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="82721" y="117681" z="-3037" heading="35343" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="82769" y="117415" z="-3056" heading="51014" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="84840" y="117461" z="-3016" heading="64858" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="84817" y="117414" z="-3017" heading="44405" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="84741" y="117312" z="-3017" heading="44405" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="84860" y="117621" z="-3013" heading="5536" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="85064" y="117581" z="-3030" heading="61950" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="84964" y="117345" z="-3020" heading="50783" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24480" x="85057" y="117274" z="-3027" heading="60226" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="83456" y="119855" z="-2996" heading="55146" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="83471" y="119989" z="-2990" heading="15221" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="83387" y="120003" z="-3002" heading="31045" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="83417" y="119992" z="-2999" heading="29853" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="83306" y="119986" z="-3014" heading="33331" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="83255" y="120093" z="-3028" heading="20928" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="83238" y="120056" z="-3032" heading="46070" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="85717" y="119366" z="-3013" heading="18361" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="85837" y="119338" z="-3014" heading="63145" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="85875" y="119374" z="-3015" heading="7910" respawnTime="30sec" /> <!-- Dragon Officer -->
 			<npc id="24481" x="85538" y="119002" z="-3029" heading="21569" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24481" x="85463" y="119040" z="-3028" heading="27876" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="85456" y="119104" z="-3026" heading="17520" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24480" x="85687" y="118917" z="-3044" heading="58437" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24485" x="85557" y="119138" z="-3025" heading="21930" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="87234" y="120311" z="-3060" heading="63692" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="87147" y="120380" z="-3055" heading="25774" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="87237" y="120264" z="-3062" heading="56034" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="87163" y="120320" z="-3057" heading="26011" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="87178" y="120224" z="-3061" heading="50768" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="87110" y="120248" z="-3059" heading="29229" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="87248" y="120187" z="-3063" heading="61194" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="89100" y="119327" z="-3063" heading="50465" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="89177" y="119494" z="-3063" heading="11877" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="89087" y="119540" z="-3063" heading="27839" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="89187" y="119605" z="-3063" heading="6016" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="89341" y="119564" z="-3063" heading="59470" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="89141" y="119723" z="-3055" heading="26379" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="89086" y="119755" z="-3049" heading="27271" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="90562" y="120449" z="-3033" heading="45034" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="90619" y="120462" z="-3027" heading="2338" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="90721" y="120532" z="-3016" heading="1616" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="90649" y="120624" z="-3023" heading="23310" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="90767" y="120657" z="-3006" heading="2844" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="90761" y="120589" z="-3012" heading="48234" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="90704" y="120625" z="-3017" heading="26892" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24485" x="90976" y="118176" z="-3063" heading="11594" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="91059" y="118165" z="-3063" heading="64161" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="91075" y="118209" z="-3063" heading="12746" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="91133" y="118223" z="-3063" heading="2470" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="90803" y="118383" z="-3063" heading="34442" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="90785" y="118289" z="-3063" heading="47178" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="90784" y="118360" z="-3063" heading="16530" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="90846" y="118400" z="-3063" heading="5976" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="93060" y="118152" z="-3055" heading="55258" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="93044" y="118402" z="-3029" heading="18478" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="92998" y="118494" z="-3026" heading="21220" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="92958" y="118576" z="-3020" heading="21117" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="92924" y="118519" z="-3027" heading="43542" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="93146" y="118296" z="-3032" heading="57320" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="93195" y="118334" z="-3025" heading="6880" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="94883" y="116769" z="-3063" heading="21764" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="94883" y="116769" z="-3063" heading="21764" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="94932" y="116650" z="-3064" heading="53226" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="94967" y="116820" z="-3063" heading="14266" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="95007" y="116784" z="-3063" heading="57892" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="94976" y="116740" z="-3063" heading="42750" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24480" x="94982" y="116937" z="-3063" heading="17379" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="94146" y="114913" z="-3144" heading="64686" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="94096" y="114765" z="-3127" heading="45753" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="94096" y="114765" z="-3127" heading="45753" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="94204" y="114824" z="-3131" heading="5215" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="94139" y="115025" z="-3156" heading="20086" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="93983" y="114952" z="-3159" heading="37333" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="93962" y="114765" z="-3135" heading="47985" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24485" x="94163" y="114853" z="-3137" heading="4304" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="91905" y="114684" z="-3077" heading="64785" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="91794" y="114703" z="-3077" heading="30999" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="91826" y="114728" z="-3078" heading="6917" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="91711" y="114732" z="-3077" heading="32405" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="91711" y="114732" z="-3077" heading="32405" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="91822" y="114700" z="-3077" heading="62608" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="91735" y="114562" z="-3077" heading="43284" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="93835" y="112640" z="-3055" heading="22455" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="93835" y="112640" z="-3055" heading="22455" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="93835" y="112640" z="-3055" heading="22455" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="93748" y="112682" z="-3063" heading="28076" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="93748" y="112682" z="-3063" heading="28076" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="93800" y="112573" z="-3046" heading="53794" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="93800" y="112573" z="-3046" heading="53794" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="92001" y="112146" z="-2967" heading="8352" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="92043" y="112200" z="-2970" heading="9489" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="91942" y="112223" z="-2969" heading="30432" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="91876" y="112196" z="-2967" heading="36818" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="91816" y="112113" z="-2967" heading="42623" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="91997" y="112047" z="-2972" heading="61888" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="91918" y="112026" z="-2973" heading="35477" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24485" x="89975" y="113088" z="-3015" heading="56456" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="90041" y="113101" z="-3009" heading="2028" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="90107" y="113132" z="-3002" heading="4580" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="89867" y="112883" z="-3029" heading="40221" respawnTime="30sec" /> <!-- Dragon Officer -->
 			<npc id="24481" x="89713" y="113011" z="-3032" heading="25534" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24480" x="89619" y="113076" z="-3023" heading="26457" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="89716" y="113220" z="-3009" heading="10200" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="90086" y="113074" z="-3008" heading="61615" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="88109" y="112135" z="-3299" heading="56337" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="87927" y="112100" z="-3301" heading="34749" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="87955" y="112078" z="-3302" heading="58589" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="87937" y="112068" z="-3301" heading="33629" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="87827" y="112261" z="-3308" heading="21787" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="87881" y="112368" z="-3301" heading="11509" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="88186" y="112348" z="-3300" heading="64853" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="86218" y="112138" z="-3142" heading="33447" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="86095" y="112144" z="-3101" heading="32259" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="86035" y="112097" z="-3087" heading="39698" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="86113" y="112054" z="-3111" heading="60280" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="86068" y="111973" z="-3104" heading="43862" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="86046" y="111913" z="-3102" heading="45486" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="86087" y="111906" z="-3112" heading="63772" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="86119" y="111956" z="-3117" heading="22286" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="83959" y="112766" z="-3061" heading="56369" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="83899" y="112684" z="-3055" heading="42563" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="83810" y="112674" z="-3049" heading="33935" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="83834" y="112579" z="-3047" heading="51733" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="83831" y="112561" z="-3046" heading="47429" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="83782" y="112667" z="-3047" heading="20900" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="83824" y="112521" z="-3046" heading="52073" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="81992" y="113349" z="-3059" heading="31797" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="81940" y="113378" z="-3062" heading="27461" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="82058" y="113415" z="-3064" heading="15583" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="82208" y="113370" z="-3061" heading="63205" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="82277" y="113403" z="-3066" heading="4653" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="82327" y="113398" z="-3067" heading="64496" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="82318" y="113316" z="-3060" heading="48011" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="81054" y="112514" z="-3662" heading="22517" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="81140" y="112533" z="-3653" heading="2267" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="81148" y="112635" z="-3638" heading="15567" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24480" x="81082" y="112291" z="-3663" heading="44559" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="81178" y="112200" z="-3655" heading="57622" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="81339" y="112286" z="-3637" heading="5117" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="81405" y="112343" z="-3628" heading="7430" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24485" x="81308" y="112278" z="-3641" heading="38925" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="82831" y="110938" z="-3731" heading="55561" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="82816" y="111021" z="-3719" heading="18248" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="82731" y="111011" z="-3727" heading="33989" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="82837" y="110972" z="-3725" heading="61858" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24481" x="82690" y="110985" z="-3734" heading="31847" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="82728" y="110887" z="-3745" heading="53010" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="82634" y="111041" z="-3730" heading="22100" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="84574" y="110645" z="-3756" heading="29891" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="84548" y="110628" z="-3758" heading="38807" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="84698" y="110485" z="-3781" heading="57593" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="84652" y="110518" z="-3776" heading="26277" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="84652" y="110518" z="-3776" heading="26277" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="84563" y="110802" z="-3716" heading="20607" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="84622" y="110903" z="-3692" heading="10820" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24484" x="87767" y="110436" z="-3765" heading="27731" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24483" x="87747" y="110352" z="-3761" heading="46713" respawnTime="30sec" /> <!-- Dragon Centurion -->
 			<npc id="24482" x="87687" y="110430" z="-3769" heading="23223" respawnTime="30sec" /> <!-- Dragon Officer -->
@@ -205,83 +904,12 @@
 			<npc id="24480" x="87656" y="110258" z="-3753" heading="48796" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="87666" y="110649" z="-3785" heading="16187" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24480" x="87774" y="110681" z="-3773" heading="3004" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="89520" y="111378" z="-3646" heading="11961" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="89381" y="111372" z="-3638" heading="33217" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="89302" y="111235" z="-3650" heading="46204" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="89319" y="111098" z="-3663" heading="50439" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="89222" y="111152" z="-3667" heading="27469" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="89346" y="111372" z="-3637" heading="7949" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="89359" y="111341" z="-3639" heading="53293" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="91815" y="109866" z="-3780" heading="33199" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="91833" y="109998" z="-3786" heading="26356" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="91830" y="109749" z="-3778" heading="28516" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="92007" y="109722" z="-3788" heading="63998" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="91929" y="109779" z="-3785" heading="27266" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="92129" y="109971" z="-3783" heading="13621" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="92179" y="109887" z="-3784" heading="54752" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24485" x="94325" y="109522" z="-3684" heading="30615" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="94346" y="109424" z="-3673" heading="51353" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="94413" y="109373" z="-3666" heading="58749" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="94431" y="109380" z="-3667" heading="3868" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="94533" y="109426" z="-3674" heading="4419" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="94516" y="109347" z="-3661" heading="46941" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="94631" y="109422" z="-3673" heading="6027" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="94619" y="109394" z="-3669" heading="44928" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="96178" y="110145" z="-3685" heading="7945" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="96195" y="110229" z="-3709" heading="14301" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="96331" y="110248" z="-3719" heading="1447" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="96500" y="110221" z="-3726" heading="63883" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="96515" y="110163" z="-3713" heading="51791" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="96513" y="110074" z="-3686" heading="48917" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="96469" y="110149" z="-3705" heading="21917" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24484" x="84381" y="108475" z="-3190" heading="40683" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="84382" y="108472" z="-3190" heading="52507" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="84488" y="108500" z="-3203" heading="2693" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="84501" y="108586" z="-3196" heading="14819" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="84569" y="108574" z="-3201" heading="63714" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="84431" y="108454" z="-3199" heading="40322" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="84330" y="108446" z="-3184" heading="33592" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="86397" y="108801" z="-3160" heading="6729" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="86397" y="108801" z="-3160" heading="6729" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24484" x="86397" y="108801" z="-3160" heading="6729" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="86314" y="108736" z="-3179" heading="39697" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="86318" y="108639" z="-3177" heading="49581" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24480" x="86191" y="108678" z="-3195" heading="29660" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="86227" y="108615" z="-3195" heading="54566" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24485" x="86411" y="108775" z="-3157" heading="7465" respawnTime="30sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24484" x="87227" y="107191" z="-3138" heading="17012" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="87151" y="107111" z="-3141" heading="41227" respawnTime="30sec" /> <!-- Dragon Centurion -->
 			<npc id="24482" x="87134" y="107108" z="-3141" heading="34589" respawnTime="30sec" /> <!-- Dragon Officer -->
 			<npc id="24481" x="87051" y="107098" z="-3137" heading="34018" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24480" x="86970" y="107050" z="-3137" heading="38347" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="87399" y="106901" z="-3153" heading="23129" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="87402" y="106939" z="-3152" heading="15562" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24484" x="88765" y="108315" z="-3042" heading="43541" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="88812" y="108324" z="-3040" heading="1973" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="88809" y="108244" z="-3041" heading="48761" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="88743" y="108251" z="-3044" heading="31665" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="88743" y="108251" z="-3044" heading="31665" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="88815" y="108392" z="-3039" heading="11459" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="88787" y="108452" z="-3037" heading="20938" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24484" x="89362" y="106249" z="-3209" heading="19231" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="89396" y="106315" z="-3209" heading="11422" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="89538" y="106299" z="-3213" heading="64365" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="89263" y="106258" z="-3208" heading="35760" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="89222" y="106300" z="-3208" heading="24450" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="89405" y="106408" z="-3209" heading="4697" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="89318" y="106415" z="-3209" heading="31930" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24484" x="90266" y="107793" z="-3068" heading="47940" respawnTime="30sec" /> <!-- Dragon Elite Guard -->
-			<npc id="24483" x="90195" y="107878" z="-3057" heading="23642" respawnTime="30sec" /> <!-- Dragon Centurion -->
-			<npc id="24482" x="90222" y="108038" z="-3052" heading="14640" respawnTime="30sec" /> <!-- Dragon Officer -->
-			<npc id="24481" x="90205" y="107939" z="-3054" heading="47378" respawnTime="30sec" /> <!-- Dragon Peltast -->
 			<npc id="24480" x="90185" y="107850" z="-3058" heading="46846" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24480" x="90452" y="107907" z="-3068" heading="19424" respawnTime="30sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="90457" y="107822" z="-3073" heading="49764" respawnTime="30sec" /> <!-- Dragon Peltast -->
-			<npc id="24480" x="102808" y="111000" z="-3710" heading="56148" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="102808" y="111000" z="-3710" heading="56148" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="102808" y="111000" z="-3710" heading="56148" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="102808" y="111000" z="-3710" heading="56148" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="102808" y="111000" z="-3710" heading="56148" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="102808" y="111000" z="-3710" heading="56148" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="102296" y="112472" z="-3702" heading="32227" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="102296" y="112472" z="-3702" heading="32227" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -301,11 +929,6 @@
 			<npc id="24483" x="101640" y="110936" z="-3685" heading="1942" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="101640" y="110936" z="-3685" heading="1942" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="101640" y="110936" z="-3685" heading="1942" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="100504" y="111224" z="-3681" heading="39583" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="100504" y="111224" z="-3681" heading="39583" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="100504" y="111224" z="-3681" heading="39583" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="100504" y="111224" z="-3681" heading="39583" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="100504" y="111224" z="-3681" heading="39583" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="100504" y="111224" z="-3681" heading="39583" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="99272" y="110136" z="-3706" heading="4502" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="99272" y="110136" z="-3706" heading="4502" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -331,11 +954,6 @@
 			<npc id="24483" x="101832" y="114120" z="-3732" heading="52569" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="101832" y="114120" z="-3732" heading="52569" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="101832" y="114120" z="-3732" heading="52569" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="101176" y="115400" z="-3722" heading="51232" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="101176" y="115400" z="-3722" heading="51232" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="101176" y="115400" z="-3722" heading="51232" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="101176" y="115400" z="-3722" heading="51232" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="101176" y="115400" z="-3722" heading="51232" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="101176" y="115400" z="-3722" heading="51232" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="101400" y="116696" z="-3704" heading="50353" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="101400" y="116696" z="-3704" heading="50353" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -361,11 +979,6 @@
 			<npc id="24483" x="100920" y="118792" z="-3714" heading="3608" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="100920" y="118792" z="-3714" heading="3608" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="101320" y="118920" z="-3608" heading="36218" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="102568" y="118760" z="-3695" heading="22461" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="102568" y="118760" z="-3695" heading="22461" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="102568" y="118760" z="-3695" heading="22461" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="102568" y="118760" z="-3695" heading="22461" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="102568" y="118760" z="-3695" heading="22461" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="102568" y="118760" z="-3695" heading="22461" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="102072" y="119816" z="-3601" heading="10495" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="102072" y="119816" z="-3601" heading="10495" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -385,11 +998,6 @@
 			<npc id="24483" x="102696" y="120824" z="-3660" heading="19210" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="102696" y="120824" z="-3660" heading="19210" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="102696" y="120824" z="-3660" heading="19210" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="101592" y="121592" z="-3697" heading="22973" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="101592" y="121592" z="-3697" heading="22973" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="101592" y="121592" z="-3697" heading="22973" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="101592" y="121592" z="-3697" heading="22973" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="101592" y="121592" z="-3697" heading="22973" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="101592" y="121592" z="-3697" heading="22973" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="102584" y="122280" z="-3653" heading="10219" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="102584" y="122280" z="-3653" heading="10219" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -397,11 +1005,6 @@
 			<npc id="24483" x="102584" y="122280" z="-3653" heading="10219" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="102584" y="122280" z="-3653" heading="10219" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="102584" y="122280" z="-3653" heading="10219" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="102232" y="123624" z="-3699" heading="7662" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="102232" y="123624" z="-3699" heading="7662" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="102232" y="123624" z="-3699" heading="7662" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="102232" y="123624" z="-3699" heading="7662" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="102232" y="123624" z="-3699" heading="7662" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="102232" y="123624" z="-3699" heading="7662" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="103208" y="124216" z="-3734" heading="48606" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="103208" y="124216" z="-3734" heading="48606" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -469,11 +1072,6 @@
 			<npc id="24483" x="106520" y="120264" z="-3705" heading="54539" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="106520" y="120264" z="-3705" heading="54539" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="106520" y="120264" z="-3705" heading="54539" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="107736" y="120248" z="-3726" heading="2612" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="107736" y="120248" z="-3726" heading="2612" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="107736" y="120248" z="-3726" heading="2612" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="107736" y="120248" z="-3726" heading="2612" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="107736" y="120248" z="-3726" heading="2612" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="107736" y="120248" z="-3726" heading="2612" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="108904" y="121144" z="-3734" heading="42422" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="108904" y="121144" z="-3734" heading="42422" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -493,11 +1091,6 @@
 			<npc id="24483" x="109224" y="122760" z="-3674" heading="22554" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="109224" y="122760" z="-3674" heading="22554" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="109224" y="122760" z="-3674" heading="22554" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="110024" y="123544" z="-3626" heading="50319" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="110024" y="123544" z="-3626" heading="50319" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="110024" y="123544" z="-3626" heading="50319" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="110024" y="123544" z="-3626" heading="50319" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="110024" y="123544" z="-3626" heading="50319" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="110024" y="123544" z="-3626" heading="50319" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="110088" y="121608" z="-3729" heading="21968" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="110088" y="121608" z="-3729" heading="21968" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -607,11 +1200,6 @@
 			<npc id="24483" x="116536" y="118344" z="-3734" heading="49572" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="116536" y="118344" z="-3734" heading="49572" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="116536" y="118344" z="-3734" heading="49572" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="116648" y="117112" z="-3734" heading="31992" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="116648" y="117112" z="-3734" heading="31992" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="116648" y="117112" z="-3734" heading="31992" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="116648" y="117112" z="-3734" heading="31992" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="116648" y="117112" z="-3734" heading="31992" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="116648" y="117112" z="-3734" heading="31992" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="117944" y="117752" z="-3733" heading="52073" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="117944" y="117752" z="-3733" heading="52073" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -643,11 +1231,6 @@
 			<npc id="24483" x="119800" y="116776" z="-3720" heading="63602" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="119800" y="116776" z="-3720" heading="63602" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="119800" y="116776" z="-3720" heading="63602" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="120936" y="116712" z="-3641" heading="61567" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="120936" y="116712" z="-3641" heading="61567" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="120936" y="116712" z="-3641" heading="61567" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="120936" y="116712" z="-3641" heading="61567" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="120936" y="116712" z="-3641" heading="61567" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="120936" y="116712" z="-3641" heading="61567" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="122104" y="116968" z="-3673" heading="22942" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="122104" y="116968" z="-3673" heading="22942" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -661,11 +1244,6 @@
 			<npc id="24483" x="121688" y="115800" z="-3655" heading="13419" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="121688" y="115800" z="-3655" heading="13419" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="121688" y="115800" z="-3655" heading="13419" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="120232" y="115112" z="-3699" heading="31403" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="120232" y="115112" z="-3699" heading="31403" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="120232" y="115112" z="-3699" heading="31403" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="120232" y="115112" z="-3699" heading="31403" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="120232" y="115112" z="-3699" heading="31403" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="120232" y="115112" z="-3699" heading="31403" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="121112" y="114264" z="-3790" heading="58115" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="121112" y="114264" z="-3790" heading="58115" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -709,17 +1287,7 @@
 			<npc id="24483" x="122664" y="113592" z="-3826" heading="24575" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="122664" y="113592" z="-3826" heading="24575" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="122664" y="113592" z="-3826" heading="24575" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="122344" y="114792" z="-3655" heading="50387" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="122344" y="114792" z="-3655" heading="50387" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="122344" y="114792" z="-3655" heading="50387" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="122344" y="114792" z="-3655" heading="50387" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="122344" y="114792" z="-3655" heading="50387" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="122344" y="114792" z="-3655" heading="50387" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="123032" y="116536" z="-3662" heading="219" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="123032" y="116536" z="-3662" heading="219" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="123032" y="116536" z="-3662" heading="219" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="123032" y="116536" z="-3662" heading="219" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="123032" y="116536" z="-3662" heading="219" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="123032" y="116536" z="-3662" heading="219" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="123448" y="115416" z="-3660" heading="29229" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="123448" y="115416" z="-3660" heading="29229" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -877,11 +1445,6 @@
 			<npc id="24483" x="114104" y="110984" z="-3102" heading="13883" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="114104" y="110984" z="-3102" heading="13883" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="114104" y="110984" z="-3102" heading="13883" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="114456" y="112056" z="-3103" heading="11557" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="114456" y="112056" z="-3103" heading="11557" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="114456" y="112056" z="-3103" heading="11557" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="114456" y="112056" z="-3103" heading="11557" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="114456" y="112056" z="-3103" heading="11557" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="114456" y="112056" z="-3103" heading="11557" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="113656" y="112280" z="-3117" heading="35102" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="113656" y="112280" z="-3117" heading="35102" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -919,11 +1482,6 @@
 			<npc id="24483" x="111192" y="110648" z="-3064" heading="37322" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="111192" y="110648" z="-3064" heading="37322" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="111192" y="110648" z="-3064" heading="37322" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="110120" y="111096" z="-3151" heading="25610" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="110120" y="111096" z="-3151" heading="25610" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="110120" y="111096" z="-3151" heading="25610" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="110120" y="111096" z="-3151" heading="25610" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="110120" y="111096" z="-3151" heading="25610" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="110120" y="111096" z="-3151" heading="25610" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="109848" y="112280" z="-3058" heading="21372" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="109848" y="112280" z="-3058" heading="21372" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -943,11 +1501,6 @@
 			<npc id="24483" x="108824" y="112776" z="-3057" heading="3190" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="108824" y="112776" z="-3057" heading="3190" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="108824" y="112776" z="-3057" heading="3190" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="109640" y="113384" z="-3075" heading="43482" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="109640" y="113384" z="-3075" heading="43482" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="109640" y="113384" z="-3075" heading="43482" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="109640" y="113384" z="-3075" heading="43482" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="109640" y="113384" z="-3075" heading="43482" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="109640" y="113384" z="-3075" heading="43482" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="109448" y="114648" z="-3091" heading="49825" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="109448" y="114648" z="-3091" heading="49825" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -955,11 +1508,6 @@
 			<npc id="24483" x="109448" y="114648" z="-3091" heading="49825" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="109448" y="114648" z="-3091" heading="49825" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="109448" y="114648" z="-3091" heading="49825" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="109272" y="115768" z="-3125" heading="12641" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="109272" y="115768" z="-3125" heading="12641" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="109272" y="115768" z="-3125" heading="12641" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="109272" y="115768" z="-3125" heading="12641" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="109272" y="115768" z="-3125" heading="12641" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="109272" y="115768" z="-3125" heading="12641" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="108904" y="116696" z="-3072" heading="14325" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="108904" y="116696" z="-3072" heading="14325" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -967,11 +1515,6 @@
 			<npc id="24483" x="108904" y="116696" z="-3072" heading="14325" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="108904" y="116696" z="-3072" heading="14325" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="108920" y="116696" z="-3071" heading="64634" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="108728" y="117896" z="-3038" heading="55809" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="108728" y="117896" z="-3038" heading="55809" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="108728" y="117896" z="-3038" heading="55809" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="108728" y="117896" z="-3038" heading="55809" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="108728" y="117896" z="-3038" heading="55809" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="108728" y="117896" z="-3038" heading="55809" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="107896" y="117688" z="-3069" heading="27058" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="107896" y="117688" z="-3069" heading="27058" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -979,11 +1522,6 @@
 			<npc id="24483" x="107896" y="117688" z="-3069" heading="27058" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="107896" y="117688" z="-3069" heading="27058" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="107896" y="117688" z="-3069" heading="27058" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="116712" y="114088" z="-3069" heading="20698" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="116712" y="114088" z="-3069" heading="20698" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="116712" y="114088" z="-3069" heading="20698" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="116712" y="114088" z="-3069" heading="20698" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="116712" y="114088" z="-3069" heading="20698" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="116712" y="114088" z="-3069" heading="20698" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="115784" y="114856" z="-3126" heading="61465" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="115784" y="114856" z="-3126" heading="61465" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1033,11 +1571,6 @@
 			<npc id="24483" x="113480" y="117336" z="-3161" heading="15278" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="113480" y="117336" z="-3161" heading="15278" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="113480" y="117336" z="-3161" heading="15278" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="112632" y="117928" z="-3084" heading="19220" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="112632" y="117928" z="-3084" heading="19220" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="112632" y="117928" z="-3084" heading="19220" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="112632" y="117928" z="-3084" heading="19220" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="112632" y="117928" z="-3084" heading="19220" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="112632" y="117928" z="-3084" heading="19220" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="111912" y="118744" z="-3114" heading="64344" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="111912" y="118744" z="-3114" heading="64344" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1051,11 +1584,6 @@
 			<npc id="24483" x="98168" y="109512" z="-3731" heading="51895" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="98168" y="109512" z="-3731" heading="51895" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="98168" y="109512" z="-3731" heading="51895" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="96696" y="110248" z="-3734" heading="23338" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="96696" y="110248" z="-3734" heading="23338" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="96696" y="110248" z="-3734" heading="23338" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="96696" y="110248" z="-3734" heading="23338" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="96696" y="110248" z="-3734" heading="23338" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="96696" y="110248" z="-3734" heading="23338" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="95016" y="112536" z="-3053" heading="28705" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="95016" y="112536" z="-3053" heading="28705" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1081,11 +1609,6 @@
 			<npc id="24483" x="91496" y="113864" z="-3083" heading="39564" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="91496" y="113864" z="-3083" heading="39564" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="91496" y="113864" z="-3083" heading="39564" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="92424" y="112104" z="-2984" heading="60273" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="92424" y="112104" z="-2984" heading="60273" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="92424" y="112104" z="-2984" heading="60273" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="92424" y="112104" z="-2984" heading="60273" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="92424" y="112104" z="-2984" heading="60273" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="92424" y="112104" z="-2984" heading="60273" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="92728" y="113736" z="-3083" heading="14182" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="92728" y="113736" z="-3083" heading="14182" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1123,11 +1646,6 @@
 			<npc id="24483" x="89336" y="112584" z="-3140" heading="39169" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="89336" y="112584" z="-3140" heading="39169" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="89336" y="112584" z="-3140" heading="39169" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="88280" y="112344" z="-3298" heading="7023" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="88280" y="112344" z="-3298" heading="7023" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="88280" y="112344" z="-3298" heading="7023" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="88280" y="112344" z="-3298" heading="7023" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="88280" y="112344" z="-3298" heading="7023" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="88232" y="112168" z="-3298" heading="46437" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="87112" y="112152" z="-3280" heading="34378" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="87112" y="112152" z="-3280" heading="34378" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1135,11 +1653,6 @@
 			<npc id="24483" x="87112" y="112152" z="-3280" heading="34378" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="87112" y="112152" z="-3280" heading="34378" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="87112" y="112152" z="-3280" heading="34378" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="86072" y="111944" z="-3113" heading="35947" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="86072" y="111944" z="-3113" heading="35947" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="86072" y="111944" z="-3113" heading="35947" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="86072" y="111944" z="-3113" heading="35947" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="86072" y="111944" z="-3113" heading="35947" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="86072" y="111944" z="-3113" heading="35947" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="85512" y="112072" z="-3079" heading="62432" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="85512" y="112072" z="-3079" heading="62432" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1147,11 +1660,6 @@
 			<npc id="24483" x="85512" y="112072" z="-3079" heading="62432" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="85512" y="112072" z="-3079" heading="62432" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="85512" y="112072" z="-3079" heading="62432" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="84232" y="112328" z="-3060" heading="57750" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="84232" y="112328" z="-3060" heading="57750" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="84232" y="112328" z="-3060" heading="57750" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="84232" y="112328" z="-3060" heading="57750" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="84232" y="112328" z="-3060" heading="57750" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="84232" y="112328" z="-3060" heading="57750" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="83112" y="113064" z="-3069" heading="63802" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="83112" y="113064" z="-3069" heading="63802" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1159,11 +1667,6 @@
 			<npc id="24483" x="83112" y="113064" z="-3069" heading="63802" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="83112" y="113064" z="-3069" heading="63802" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="83112" y="113064" z="-3069" heading="63802" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="81848" y="113400" z="-3079" heading="55246" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="81848" y="113400" z="-3079" heading="55246" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="81848" y="113400" z="-3079" heading="55246" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="81848" y="113400" z="-3079" heading="55246" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="81848" y="113400" z="-3079" heading="55246" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="81848" y="113400" z="-3079" heading="55246" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="74520" y="117672" z="-3776" heading="1609" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="74520" y="117672" z="-3776" heading="1609" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1171,11 +1674,6 @@
 			<npc id="24483" x="74520" y="117672" z="-3776" heading="1609" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="74520" y="117672" z="-3776" heading="1609" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="74520" y="117672" z="-3776" heading="1609" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="75400" y="117688" z="-3747" heading="24043" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="75400" y="117688" z="-3747" heading="24043" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="75400" y="117688" z="-3747" heading="24043" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="75400" y="117688" z="-3747" heading="24043" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="75400" y="117688" z="-3747" heading="24043" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="75400" y="117688" z="-3747" heading="24043" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="76456" y="117384" z="-3756" heading="62125" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="76456" y="117384" z="-3756" heading="62125" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1183,11 +1681,6 @@
 			<npc id="24483" x="76456" y="117384" z="-3756" heading="62125" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="76456" y="117384" z="-3756" heading="62125" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="76456" y="117384" z="-3756" heading="62125" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="77448" y="117048" z="-3795" heading="80" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="77448" y="117048" z="-3795" heading="80" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="77448" y="117048" z="-3795" heading="80" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="77448" y="117048" z="-3795" heading="80" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="77448" y="117048" z="-3795" heading="80" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="77448" y="117048" z="-3795" heading="80" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="78408" y="116696" z="-3818" heading="60185" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="78408" y="116696" z="-3818" heading="60185" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1213,11 +1706,6 @@
 			<npc id="24483" x="78856" y="117128" z="-3737" heading="30451" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="78856" y="117128" z="-3737" heading="30451" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="78856" y="117128" z="-3737" heading="30451" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="80152" y="114488" z="-3734" heading="51094" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="80152" y="114488" z="-3734" heading="51094" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="80152" y="114488" z="-3734" heading="51094" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="80152" y="114488" z="-3734" heading="51094" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="80152" y="114488" z="-3734" heading="51094" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="80152" y="114488" z="-3734" heading="51094" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="80760" y="113064" z="-3681" heading="53914" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="80760" y="113064" z="-3681" heading="53914" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1225,11 +1713,6 @@
 			<npc id="24483" x="80760" y="113064" z="-3681" heading="53914" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="80760" y="113064" z="-3681" heading="53914" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="80760" y="113064" z="-3681" heading="53914" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="81352" y="112072" z="-3638" heading="55182" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="81352" y="112072" z="-3638" heading="55182" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="81352" y="112072" z="-3638" heading="55182" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="81352" y="112072" z="-3638" heading="55182" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="81352" y="112072" z="-3638" heading="55182" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="81352" y="112072" z="-3638" heading="55182" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="82456" y="111192" z="-3697" heading="31759" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="82456" y="111192" z="-3697" heading="31759" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1249,11 +1732,6 @@
 			<npc id="24483" x="84088" y="110920" z="-3681" heading="55375" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="84088" y="110920" z="-3681" heading="55375" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="83928" y="110680" z="-3725" heading="55375" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="84680" y="110568" z="-3776" heading="31385" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="84680" y="110568" z="-3776" heading="31385" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="84680" y="110568" z="-3776" heading="31385" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="84680" y="110568" z="-3776" heading="31385" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="84680" y="110568" z="-3776" heading="31385" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="84680" y="110568" z="-3776" heading="31385" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="85864" y="110456" z="-3760" heading="61536" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="85864" y="110456" z="-3760" heading="61536" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1279,11 +1757,6 @@
 			<npc id="24483" x="88504" y="111016" z="-3766" heading="33667" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="88504" y="111016" z="-3766" heading="33667" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="88504" y="111016" z="-3766" heading="33667" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="89528" y="111256" z="-3657" heading="29472" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="89528" y="111256" z="-3657" heading="29472" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="89528" y="111256" z="-3657" heading="29472" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="89528" y="111256" z="-3657" heading="29472" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="89528" y="111256" z="-3657" heading="29472" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="89528" y="111256" z="-3657" heading="29472" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="90744" y="110872" z="-3759" heading="57214" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="90744" y="110872" z="-3759" heading="57214" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1303,11 +1776,6 @@
 			<npc id="24483" x="92696" y="109656" z="-3750" heading="63906" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="92696" y="109656" z="-3750" heading="63906" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="92696" y="109656" z="-3750" heading="63906" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="93960" y="109608" z="-3690" heading="60813" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="93960" y="109608" z="-3690" heading="60813" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="93960" y="109608" z="-3690" heading="60813" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="93960" y="109608" z="-3690" heading="60813" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="93960" y="109608" z="-3690" heading="60813" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="93960" y="109608" z="-3690" heading="60813" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="95112" y="109864" z="-3695" heading="44647" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="95112" y="109864" z="-3695" heading="44647" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1369,17 +1837,7 @@
 			<npc id="24483" x="87720" y="108328" z="-3074" heading="58925" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="87720" y="108328" z="-3074" heading="58925" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="87720" y="108328" z="-3074" heading="58925" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="87496" y="106696" z="-3168" heading="59947" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="87496" y="106696" z="-3168" heading="59947" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="87496" y="106696" z="-3168" heading="59947" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="87496" y="106696" z="-3168" heading="59947" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="87496" y="106696" z="-3168" heading="59947" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="87496" y="106696" z="-3168" heading="59947" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="88904" y="108168" z="-3049" heading="48520" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="88904" y="108168" z="-3049" heading="48520" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="88904" y="108168" z="-3049" heading="48520" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="88904" y="108168" z="-3049" heading="48520" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="88904" y="108168" z="-3049" heading="48520" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="88904" y="108168" z="-3049" heading="48520" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="88456" y="107304" z="-3134" heading="22365" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="88456" y="107304" z="-3134" heading="22365" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1393,11 +1851,6 @@
 			<npc id="24483" x="88456" y="105992" z="-3163" heading="59043" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="88456" y="105992" z="-3163" heading="59043" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="88456" y="105992" z="-3163" heading="59043" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="89576" y="106264" z="-3221" heading="62411" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="89576" y="106264" z="-3221" heading="62411" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="89576" y="106264" z="-3221" heading="62411" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="89576" y="106264" z="-3221" heading="62411" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="89576" y="106264" z="-3221" heading="62411" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="89576" y="106264" z="-3221" heading="62411" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="89768" y="107256" z="-3144" heading="47093" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="89768" y="107256" z="-3144" heading="47093" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1405,11 +1858,6 @@
 			<npc id="24483" x="89768" y="107256" z="-3144" heading="47093" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="89768" y="107256" z="-3144" heading="47093" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="89768" y="107256" z="-3144" heading="47093" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="90264" y="108184" z="-3061" heading="34065" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="90264" y="108184" z="-3061" heading="34065" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="90264" y="108184" z="-3061" heading="34065" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="90264" y="108184" z="-3061" heading="34065" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="90264" y="108184" z="-3061" heading="34065" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="90264" y="108184" z="-3061" heading="34065" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="91304" y="107288" z="-3083" heading="57749" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="91304" y="107288" z="-3083" heading="57749" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1435,11 +1883,6 @@
 			<npc id="24483" x="83336" y="113128" z="-3069" heading="62052" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="83336" y="113128" z="-3069" heading="62052" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="83336" y="113128" z="-3069" heading="62052" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="81272" y="116536" z="-3353" heading="4758" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="81272" y="116536" z="-3353" heading="4758" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="81272" y="116536" z="-3353" heading="4758" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="81272" y="116536" z="-3353" heading="4758" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="81272" y="116536" z="-3353" heading="4758" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="81272" y="116536" z="-3353" heading="4758" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="84664" y="116776" z="-3056" heading="44688" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="84664" y="116776" z="-3056" heading="44688" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1537,11 +1980,6 @@
 			<npc id="24483" x="88312" y="119912" z="-3069" heading="15305" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="88312" y="119912" z="-3069" heading="15305" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="88312" y="119912" z="-3069" heading="15305" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="89320" y="119176" z="-3069" heading="257" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="89320" y="119176" z="-3069" heading="257" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="89320" y="119176" z="-3069" heading="257" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="89320" y="119176" z="-3069" heading="257" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="89320" y="119176" z="-3069" heading="257" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="89320" y="119176" z="-3069" heading="257" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="89608" y="120136" z="-3068" heading="2863" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="89608" y="120136" z="-3068" heading="2863" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1555,11 +1993,6 @@
 			<npc id="24483" x="94536" y="114936" z="-3115" heading="56801" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="94536" y="114936" z="-3115" heading="56801" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="94536" y="114936" z="-3115" heading="56801" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="90936" y="120664" z="-2999" heading="54761" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24481" x="90936" y="120664" z="-2999" heading="54761" respawnTime="60sec" /> <!-- Dragon Peltast -->
-			<npc id="24482" x="90936" y="120664" z="-2999" heading="54761" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="90936" y="120664" z="-2999" heading="54761" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="90936" y="120664" z="-2999" heading="54761" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="90936" y="120664" z="-2999" heading="54761" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="90632" y="117688" z="-3125" heading="10715" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="90632" y="117688" z="-3125" heading="10715" respawnTime="60sec" /> <!-- Dragon Peltast -->
@@ -1591,10 +2024,6 @@
 			<npc id="24483" x="92456" y="119240" z="-2961" heading="11897" respawnTime="60sec" /> <!-- Dragon Centurion -->
 			<npc id="24484" x="92456" y="119240" z="-2961" heading="11897" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="92456" y="119240" z="-2961" heading="11897" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
-			<npc id="24480" x="93144" y="118360" z="-3033" heading="64289" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
-			<npc id="24482" x="93144" y="118360" z="-3033" heading="64289" respawnTime="60sec" /> <!-- Dragon Officer -->
-			<npc id="24483" x="93144" y="118360" z="-3033" heading="64289" respawnTime="60sec" /> <!-- Dragon Centurion -->
-			<npc id="24484" x="93144" y="118360" z="-3033" heading="64289" respawnTime="60sec" /> <!-- Dragon Elite Guard -->
 			<npc id="24485" x="93144" y="118360" z="-3033" heading="64289" respawnTime="60sec" /> <!-- Behemoth Dragon - Emperor of the Dragon Valley -->
 			<npc id="24480" x="91560" y="118552" z="-3069" heading="24721" respawnTime="60sec" /> <!-- Dragon Legionnaire -->
 			<npc id="24481" x="91560" y="118552" z="-3069" heading="24721" respawnTime="60sec" /> <!-- Dragon Peltast -->

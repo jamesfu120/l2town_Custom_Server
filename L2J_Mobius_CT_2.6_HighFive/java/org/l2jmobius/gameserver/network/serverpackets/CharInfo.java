@@ -36,6 +36,11 @@ import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This class represents a packet containing detailed information about a character.<br>
+ * It is used to synchronize character data between the server and the client.<br>
+ * The {@code CharInfo} packet includes attributes such as appearance, inventory, and clan status.
+ */
 public class CharInfo extends ServerPacket
 {
 	private static final int[] PAPERDOLL_ORDER =
@@ -82,6 +87,12 @@ public class CharInfo extends ServerPacket
 	private int _vehicleId = 0;
 	private final boolean _gmSeeInvis;
 	
+	/**
+	 * Creates a new {@code CharInfo} packet for a specific {@code Player}.<br>
+	 * This constructor initializes the character's position, stats, and appearance data.
+	 * @param player The {@code Player} object to retrieve information from.
+	 * @param gmSeeInvis Determines if game masters should see invisible players as {@code true}.
+	 */
 	public CharInfo(Player player, boolean gmSeeInvis)
 	{
 		_player = player;
@@ -114,6 +125,12 @@ public class CharInfo extends ServerPacket
 		_gmSeeInvis = gmSeeInvis;
 	}
 	
+	/**
+	 * Creates a new {@code CharInfo} packet using data from a {@code Decoy}.<br>
+	 * This constructor initializes the packet with the decoy's position and orientation.
+	 * @param decoy The {@code Decoy} object to extract information from.
+	 * @param gmSeeInvis Whether game masters should be able to see invisible entities.
+	 */
 	public CharInfo(Decoy decoy, boolean gmSeeInvis)
 	{
 		this(decoy.asPlayer(), gmSeeInvis); // init
@@ -195,7 +212,7 @@ public class CharInfo extends ServerPacket
 		buffer.writeByte(_player.getMountType().ordinal()); // 1-on Strider, 2-on Wyvern, 3-on Great Wolf, 0-no mount
 		buffer.writeByte(_player.getPrivateStoreType().getId());
 		
-		final Map<Integer, Cubic> cubics = _player.getCubics();
+		final Map<Integer, Cubic> cubics = _player.getCubicList().getCubics();
 		buffer.writeShort(cubics.size());
 		for (int cubicId : cubics.keySet())
 		{
@@ -205,7 +222,7 @@ public class CharInfo extends ServerPacket
 		buffer.writeByte(_player.isInPartyMatchRoom());
 		buffer.writeInt(_gmSeeInvis ? (_player.getAbnormalVisualEffects() | AbnormalVisualEffect.STEALTH.getMask()) : _player.getAbnormalVisualEffects());
 		buffer.writeByte(_player.isInsideZone(ZoneId.WATER) ? 1 : _player.isFlyingMounted() ? 2 : 0);
-		buffer.writeShort(_player.getRecomHave()); // Blue value for name (0 = white, 255 = pure blue)
+		buffer.writeShort(_player.getRecommendations().getHave()); // Blue value for name (0 = white, 255 = pure blue)
 		buffer.writeInt(_player.getMountNpcId() + 1000000);
 		buffer.writeInt(_player.getPlayerClass().getId());
 		buffer.writeInt(0); // ?
@@ -239,6 +256,11 @@ public class CharInfo extends ServerPacket
 		buffer.writeInt(_player.getAbnormalVisualEffectSpecial());
 	}
 	
+	/**
+	 * Retrieves the standard order of equipment slots for a character.<br>
+	 * This array defines how items are displayed on the paperdoll UI.
+	 * @return an {@code int[]} containing the slot indices in order.
+	 */
 	@Override
 	public int[] getPaperdollOrder()
 	{

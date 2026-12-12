@@ -7,7 +7,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="275812.15839248" hpRegen="34.0387779378852" mp="478.8" mpRegen="1.8" />
 			<attack physical="1" magical="18.6629186045602" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="469.65105" magical="229.12" />
+			<defence physical="469.65105" magical="229.12" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="270" />
@@ -40,7 +40,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="465138.193425178" hpRegen="53.8546339421093" mp="747.8" mpRegen="2.1" />
 			<attack physical="1" magical="56.5276785347001" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="600.71532" magical="293.06" />
+			<defence physical="600.71532" magical="293.06" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="270" />
@@ -73,7 +73,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="465138.193425178" hpRegen="53.8546339421093" mp="747.8" mpRegen="2.1" />
 			<attack physical="1" magical="56.5276785347001" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="600.71532" magical="293.06" />
+			<defence physical="600.71532" magical="293.06" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="270" />
@@ -105,7 +105,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="8723378.73135403" hpRegen="2647.36823225113" mp="3693.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -325,13 +325,19 @@
 		</dropLists>
 	</npc>
 	<npc id="25739" level="85" type="RaidBoss" name="Baium's Angel Priest" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25740" count="1" respawnTime="120" weightPoint="1" /> <!-- Angel Blade -->
+				<npc id="25741" count="4" respawnTime="120" weightPoint="1" /> <!-- Angel's Staff -->
+			</minions>
+		</parameters>
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="98" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="8723378.73135403" hpRegen="2647.36823225113" mp="3693.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -558,7 +564,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="160460.3" hpRegen="10.2" mp="71253" mpRegen="3.6" />
 			<attack physical="3105.728" magical="1590.608" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="998.10183" magical="730.36761" />
+			<defence physical="998.10183" magical="730.36761" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -582,7 +588,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="160460.3" hpRegen="10.2" mp="71253" mpRegen="3.6" />
 			<attack physical="3105.728" magical="1590.608" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="998.10183" magical="730.36761" />
+			<defence physical="998.10183" magical="730.36761" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -605,7 +611,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="8723378.73135403" hpRegen="2647.36823225113" mp="3693.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="30" />
 				<run ground="140" />
@@ -830,7 +836,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="8723378.73135403" hpRegen="2647.36823225113" mp="3693.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="90" />
 				<run ground="140" />
@@ -1055,7 +1061,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="50675.55499615" hpRegen="1" mp="2073.6" mpRegen="4.8" />
 			<attack physical="609.961176" magical="473.3232" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1485.90048" magical="724.88" />
+			<defence physical="1485.90048" magical="724.88" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="160" />
@@ -1091,7 +1097,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1232174.03509997" hpRegen="1207.39267133816" mp="2691.6" mpRegen="5.4" />
 			<attack physical="12124.002" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="24" />
 				<run ground="160" />
@@ -1126,7 +1132,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="330000" hpRegen="1" mp="3349.6" mpRegen="6" />
 			<attack physical="1809.34202064" magical="981.225735" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -1161,7 +1167,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="64175.7309947901" hpRegen="1" mp="2691.6" mpRegen="5.4" />
 			<attack physical="992.9557638" magical="660.44862" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="175" />
@@ -1196,7 +1202,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="64175.7309947901" hpRegen="1" mp="2691.6" mpRegen="5.4" />
 			<attack physical="992.9557638" magical="660.44862" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -1231,7 +1237,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="56776.5828015099" hpRegen="1" mp="2377.6" mpRegen="5.4" />
 			<attack physical="710.8508484" magical="551.612985" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1631.34198" magical="795.84" />
+			<defence physical="1631.34198" magical="795.84" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -1267,7 +1273,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="56776.5828015099" hpRegen="1" mp="2377.6" mpRegen="5.4" />
 			<attack physical="710.8508484" magical="551.612985" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1631.34198" magical="795.84" />
+			<defence physical="1631.34198" magical="795.84" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -1303,7 +1309,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="56776.5828015099" hpRegen="1" mp="2377.6" mpRegen="5.4" />
 			<attack physical="710.8508484" magical="551.612985" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1631.34198" magical="795.84" />
+			<defence physical="1631.34198" magical="795.84" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="175" />
@@ -1340,7 +1346,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="46851.2" hpRegen="6.5" mp="33506" mpRegen="2.4" />
 			<attack physical="962.69102" magical="657.39318" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="495.30016" magical="362.43916" />
+			<defence physical="495.30016" magical="362.43916" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1365,7 +1371,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="46851.2" hpRegen="6.5" mp="33506" mpRegen="2.4" />
 			<attack physical="962.69102" magical="657.39318" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="495.30016" magical="362.43916" />
+			<defence physical="495.30016" magical="362.43916" evasion="-18" />
 			<speed>
 				<walk ground="75" />
 				<run ground="160" />
@@ -1388,7 +1394,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="64175.7309947901" hpRegen="1" mp="2691.6" mpRegen="5.4" />
 			<attack physical="992.9557638" magical="660.44862" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="13" />
 				<run ground="175" />
@@ -1423,7 +1429,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="39" />
 				<run ground="175" />
@@ -1458,7 +1464,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="175" />
@@ -1493,7 +1499,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="635386.812192" hpRegen="1" mp="3693.6" mpRegen="6" />
 			<attack physical="4372.85376" magical="1756.026816" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="56" />
 				<run ground="175" />
@@ -1523,12 +1529,17 @@
 		</skillList>
 	</npc>
 	<npc id="25758" level="80" type="RaidBoss" name="Demon Goblier" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25765" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Servant -->
+			</minions>
+		</parameters>
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -1558,12 +1569,17 @@
 		</skillList>
 	</npc>
 	<npc id="25759" level="80" type="RaidBoss" name="Fiend Cherkia" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25765" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Servant -->
+			</minions>
+		</parameters>
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -1593,12 +1609,17 @@
 		</skillList>
 	</npc>
 	<npc id="25760" level="80" type="RaidBoss" name="Fiend Harthemon" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25765" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Servant -->
+			</minions>
+		</parameters>
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="25" />
 				<run ground="175" />
@@ -1628,12 +1649,17 @@
 		</skillList>
 	</npc>
 	<npc id="25761" level="80" type="RaidBoss" name="Demon Sarboth" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25764" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Collector -->
+			</minions>
+		</parameters>
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="175" />
@@ -1663,13 +1689,18 @@
 		</skillList>
 	</npc>
 	<npc id="25762" level="80" type="RaidBoss" name="Demon Bedukel" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25765" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Servant -->
+			</minions>
+		</parameters>
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<equipment rhand="8203" lhand="8203" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="79" />
 				<run ground="175" />
@@ -1699,12 +1730,17 @@
 		</skillList>
 	</npc>
 	<npc id="25763" level="80" type="RaidBoss" name="Bloody Witch Rumilla" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25764" count="5" respawnTime="120" weightPoint="1" /> <!-- Demon Collector -->
+			</minions>
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>FEMALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -1740,7 +1776,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99633.6" hpRegen="8.5" mp="71253" mpRegen="3" />
 			<attack physical="1589.41802" magical="1085.36648" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="638.49246" magical="467.22106" />
+			<defence physical="638.49246" magical="467.22106" evasion="-18" />
 			<speed>
 				<walk ground="110" />
 				<run ground="190" />
@@ -1765,7 +1801,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99633.6" hpRegen="8.5" mp="71253" mpRegen="3" />
 			<attack physical="1589.41802" magical="1085.36648" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="638.49246" magical="467.22106" />
+			<defence physical="638.49246" magical="467.22106" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="160" />
@@ -1789,7 +1825,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="4438283.61157119" hpRegen="2647.36823225113" mp="3693.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="175" />
@@ -2011,7 +2047,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="9168358.71748168" hpRegen="2782.41061841141" mp="4047.6" mpRegen="6" />
 			<attack physical="41848.312" magical="12177.6875" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2383" magical="1058.96" />
+			<defence physical="2383" magical="1058.96" evasion="-18" />
 			<speed>
 				<walk ground="52" />
 				<run ground="175" />
@@ -2296,12 +2332,17 @@
 		</dropLists>
 	</npc>
 	<npc id="25768" level="70" type="RaidBoss" name="Dorcaus" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25771" count="5" respawnTime="120" weightPoint="1" /> <!-- Centaur Thrower -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1232174.03509997" hpRegen="1207.39267133816" mp="2691.6" mpRegen="5.4" />
 			<attack physical="12124.002" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="38" />
 				<run ground="175" />
@@ -2331,12 +2372,17 @@
 		</skillList>
 	</npc>
 	<npc id="25769" level="70" type="RaidBoss" name="Kerfaus" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25771" count="5" respawnTime="120" weightPoint="1" /> <!-- Centaur Thrower -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1232174.03509997" hpRegen="1207.39267133816" mp="2691.6" mpRegen="5.4" />
 			<attack physical="12124.002" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="175" />
@@ -2366,13 +2412,18 @@
 		</skillList>
 	</npc>
 	<npc id="25770" level="70" type="RaidBoss" name="Milinaus" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25771" count="5" respawnTime="120" weightPoint="1" /> <!-- Centaur Thrower -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="38427" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1232174.03509997" hpRegen="1207.39267133816" mp="2691.6" mpRegen="5.4" />
 			<attack physical="12124.002" magical="5644.86" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="30" />
 				<run ground="175" />
@@ -2408,8 +2459,8 @@
 		<equipment rhand="38446" /> <!-- Monster Only: Centaur Throwing Blade - Not Available -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="62353.5" hpRegen="7.5" mp="44592" mpRegen="2.7" />
-			<attack physical="1377.72746" magical="940.80926" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="591.83194" magical="433.07694" />
+			<attack physical="1377.72746" magical="940.80926" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="591.83194" magical="433.07694" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="160" />
@@ -2427,12 +2478,17 @@
 		</skillList>
 	</npc>
 	<npc id="25772" level="70" type="RaidBoss" name="Evil Orc Zetahl" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Evil Orcish Shooter -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1232174.03509997" hpRegen="1207.39267133816" mp="2691.6" mpRegen="5.4" />
 			<attack physical="12124.002" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -2462,12 +2518,17 @@
 		</skillList>
 	</npc>
 	<npc id="25773" level="85" type="RaidBoss" name="Evil Orc Tabris" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Evil Orcish Shooter -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="4438283.61157119" hpRegen="2647.36823225113" mp="3693.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -2684,12 +2745,17 @@
 		</dropLists>
 	</npc>
 	<npc id="25774" level="70" type="RaidBoss" name="Evil Orc Ravolas" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Evil Orcish Shooter -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1232174.03509997" hpRegen="1207.39267133816" mp="2691.6" mpRegen="5.4" />
 			<attack physical="12124.002" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -2719,12 +2785,17 @@
 		</skillList>
 	</npc>
 	<npc id="25775" level="90" type="RaidBoss" name="Evil Orc Dephracor" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Evil Orcish Shooter -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="9168358.71748168" hpRegen="2782.41061841141" mp="4047.6" mpRegen="6" />
 			<attack physical="41848.312" magical="12177.6875" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2383" magical="1058.96" />
+			<defence physical="2383" magical="1058.96" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -3009,12 +3080,17 @@
 		</dropLists>
 	</npc>
 	<npc id="25776" level="70" type="RaidBoss" name="Evil Orc Turahot" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Evil Orcish Shooter -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1232174.03509997" hpRegen="1207.39267133816" mp="2691.6" mpRegen="5.4" />
 			<attack physical="12124.002" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="42" />
 				<run ground="175" />
@@ -3044,13 +3120,18 @@
 		</skillList>
 	</npc>
 	<npc id="25777" level="70" type="RaidBoss" name="Evil Orc Turation" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25778" count="5" respawnTime="120" weightPoint="1" /> <!-- Evil Orcish Shooter -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="38425" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1232174.03509997" hpRegen="1207.39267133816" mp="2691.6" mpRegen="5.4" />
 			<attack physical="12124.002" magical="5644.86" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1775.49582" magical="866.16" />
+			<defence physical="1775.49582" magical="866.16" evasion="-18" />
 			<speed>
 				<walk ground="48" />
 				<run ground="175" />
@@ -3087,7 +3168,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99633.6" hpRegen="10.2" mp="71253" mpRegen="3.6" />
 			<attack physical="3105.728" magical="1590.608" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="819.3" magical="517.0998" />
+			<defence physical="819.3" magical="517.0998" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="160" />
@@ -3109,7 +3190,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2647.36823225113" mp="3349.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -3139,12 +3220,17 @@
 		</skillList>
 	</npc>
 	<npc id="25780" level="80" type="RaidBoss" name="Varbasion" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25786" count="5" respawnTime="120" weightPoint="1" /> <!-- Degraded Lesser Giant Soldier -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -3174,12 +3260,17 @@
 		</skillList>
 	</npc>
 	<npc id="25781" level="80" type="RaidBoss" name="Varmoni" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25785" count="5" respawnTime="120" weightPoint="1" /> <!-- Degraded Lesser Giant Warrior -->
+			</minions>
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="175" />
@@ -3209,12 +3300,17 @@
 		</skillList>
 	</npc>
 	<npc id="25782" level="80" type="RaidBoss" name="Overlord Muscel" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25786" count="5" respawnTime="120" weightPoint="1" /> <!-- Degraded Lesser Giant Soldier -->
+			</minions>
+		</parameters>
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="55" />
 				<run ground="175" />
@@ -3244,12 +3340,17 @@
 		</skillList>
 	</npc>
 	<npc id="25783" level="80" type="RaidBoss" name="Bathus Elbogen" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25786" count="5" respawnTime="120" weightPoint="1" /> <!-- Degraded Lesser Giant Soldier -->
+			</minions>
+		</parameters>
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="55" />
 				<run ground="175" />
@@ -3279,12 +3380,17 @@
 		</skillList>
 	</npc>
 	<npc id="25784" level="80" type="RaidBoss" name="Daumen Kshana" title="High Elite">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25785" count="5" respawnTime="120" weightPoint="1" /> <!-- Degraded Lesser Giant Warrior -->
+			</minions>
+		</parameters>
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2755824.93220855" hpRegen="2530.1828558908" mp="3349.6" mpRegen="6" />
 			<attack physical="15385.5614" magical="6675.005" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1915.47738" magical="934.44" />
+			<defence physical="1915.47738" magical="934.44" evasion="-18" />
 			<speed>
 				<walk ground="55" />
 				<run ground="175" />
@@ -3321,7 +3427,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99633.6" hpRegen="8.5" mp="71253" mpRegen="3" />
 			<attack physical="1589.41802" magical="1085.36648" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="638.49246" magical="467.22106" />
+			<defence physical="638.49246" magical="467.22106" evasion="-18" />
 			<speed>
 				<walk ground="15" />
 				<run ground="190" />
@@ -3345,8 +3451,8 @@
 		<equipment rhand="4028" /> <!-- Giant Cannon - Not Available -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99633.6" hpRegen="8.5" mp="71253" mpRegen="3" />
-			<attack physical="1589.41802" magical="1085.36648" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="638.49246" magical="467.22106" />
+			<attack physical="1589.41802" magical="1085.36648" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="638.49246" magical="467.22106" evasion="-18" />
 			<speed>
 				<walk ground="15" />
 				<run ground="160" />
@@ -3370,7 +3476,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="437200" hpRegen="424" mp="218600" mpRegen="10" />
 			<attack physical="552" magical="96" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="305" magical="149" />
+			<defence physical="305" magical="149" evasion="-18" />
 			<speed>
 				<walk ground="63" />
 				<run ground="175" />
@@ -3406,7 +3512,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="482940" hpRegen="431" mp="241470" mpRegen="10" />
 			<attack physical="1225" magical="269" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="410" magical="200" />
+			<defence physical="410" magical="200" evasion="-18" />
 			<speed>
 				<walk ground="63" />
 				<run ground="175" />
@@ -3442,7 +3548,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="533467" hpRegen="440" mp="266734" mpRegen="10" />
 			<attack physical="2495" magical="742" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="533" magical="260" />
+			<defence physical="533" magical="260" evasion="-18" />
 			<speed>
 				<walk ground="63" />
 				<run ground="175" />
@@ -3478,7 +3584,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="758696.25" hpRegen="2330" mp="303479" mpRegen="10" />
 			<attack physical="5256.65" magical="2063.82" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="670" magical="327" />
+			<defence physical="670" magical="327" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="175" />
@@ -3514,7 +3620,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1269379.65" hpRegen="5520" mp="384661" mpRegen="10" />
 			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
+			<defence physical="815" magical="397" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="175" />
@@ -3550,7 +3656,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1842350.4" hpRegen="7530" mp="558288" mpRegen="10" />
 			<attack physical="16176.6" magical="6568.38" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957" magical="467" />
+			<defence physical="957" magical="467" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="175" />
@@ -3586,7 +3692,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="220928269.1" hpRegen="10041" mp="18000" mpRegen="99" />
 			<attack physical="1" magical="4400" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3300" magical="2200" />
+			<defence physical="3300" magical="2200" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="270" />
@@ -3616,6 +3722,11 @@
 		</skillList>
 	</npc>
 	<npc id="25794" level="62" type="Monster" name="Kutis" title="Kutus' Nemesis">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25814" count="3" respawnTime="0" weightPoint="1" /> <!-- Kutis' Pawn -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="77" />
@@ -3623,7 +3734,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="774441.8" hpRegen="1079.97583140151" mp="352019" mpRegen="5.4" />
 			<attack physical="6424" magical="3232" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="772" magical="376" />
+			<defence physical="772" magical="376" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -3658,6 +3769,11 @@
 		</ai>
 	</npc>
 	<npc id="25795" level="64" type="Monster" name="Garan" title="Korim's Messenger">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25815" count="3" respawnTime="0" weightPoint="1" /> <!-- Garan's Vanguard -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="160" />
@@ -3665,7 +3781,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="853822.0845" hpRegen="1118.36289877863" mp="373457" mpRegen="5.4" />
 			<attack physical="7082.46" magical="3563.28" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="867.4192" magical="422.4736" />
+			<defence physical="867.4192" magical="422.4736" evasion="-18" />
 			<speed>
 				<walk ground="36" />
 				<run ground="170" />
@@ -3700,6 +3816,11 @@
 		</ai>
 	</npc>
 	<npc id="25796" level="66" type="Monster" name="Batur" title="Kelbar's Leader">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25816" count="3" respawnTime="0" weightPoint="1" /> <!-- Batur's Priest -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="75" />
@@ -3707,7 +3828,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="986164.5075975" hpRegen="1151.90540931605" mp="396201" mpRegen="5.4" />
 			<attack physical="7808.41215" magical="3928.5162" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="974.63221312" magical="474.69133696" />
+			<defence physical="974.63221312" magical="474.69133696" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -3742,6 +3863,11 @@
 		</ai>
 	</npc>
 	<npc id="25797" level="68" type="Monster" name="Venir" title="Kraven's Best Friend">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25817" count="3" respawnTime="0" weightPoint="1" /> <!-- Venir's Spirit -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>UNDEAD</race>
 		<equipment rhand="76" />
@@ -3749,7 +3875,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1193259.05419298" hpRegen="1181.28501318891" mp="420329" mpRegen="5.4" />
 			<attack physical="8608.774395375" magical="4331.1891105" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1095.09675466163" magical="533.363186208256" />
+			<defence physical="1095.09675466163" magical="533.363186208256" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="170" />
@@ -3784,6 +3910,11 @@
 		</ai>
 	</npc>
 	<npc id="25798" level="70" type="Monster" name="Oel" title="Blue Flag Chieftain">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25818" count="3" respawnTime="0" weightPoint="1" /> <!-- Oel's Vanguard -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="2503" />
@@ -3791,7 +3922,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1443843.4555735" hpRegen="1207.39267133816" mp="445927" mpRegen="5.4" />
 			<attack physical="6643.82163963066" magical="3342.59519602838" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1230.45071353781" magical="599.286876023597" />
+			<defence physical="1230.45071353781" magical="599.286876023597" evasion="-18" />
 			<speed>
 				<walk ground="70" />
 				<run ground="170" />
@@ -3826,6 +3957,11 @@
 		</ai>
 	</npc>
 	<npc id="25799" level="72" type="Monster" name="Taranka" title="Kandra's Adept">
+		<parameters>
+			<minions name="Privates">
+				<npc id="25819" count="3" respawnTime="0" weightPoint="1" /> <!-- Taranka's Healer -->
+			</minions>
+		</parameters>
 		<!-- Source: www.l2wiki.com -->
 		<race>HUMANOID</race>
 		<equipment rhand="2502" />
@@ -3833,7 +3969,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1747050.58124394" hpRegen="1231.25747352404" mp="482270" mpRegen="6" />
 			<attack physical="10464.0190824183" magical="5264.58743374469" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1382.53442173108" magical="673.358733900113" />
+			<defence physical="1382.53442173108" magical="673.358733900113" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="170" />

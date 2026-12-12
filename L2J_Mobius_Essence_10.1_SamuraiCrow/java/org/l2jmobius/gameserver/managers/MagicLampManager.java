@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.magiclamp.ExMagicLampInfo;
 import org.l2jmobius.gameserver.network.serverpackets.magiclamp.ExMagicLampResult;
 
 /**
+ * Manages the logic and data for the {@code MagicLamp} system.<br>
+ * It handles interactions between players and magic lamps, including processing results and rewards.
  * @author Serenitty
  */
 public class MagicLampManager
@@ -45,10 +47,20 @@ public class MagicLampManager
 	private static final List<MagicLampDataHolder> REWARDS = MagicLampData.getInstance().getLamps();
 	private static final int REWARD_COUNT = 1;
 	
+	/**
+	 * Creates a new instance of the {@code MagicLampManager}.<br>
+	 * This constructor initializes the manager to handle magic lamp mechanics.
+	 */
 	public MagicLampManager()
 	{
 	}
 	
+	/**
+	 * Processes the magic lamp reward for a specific player.<br>
+	 * This method checks the {@code REWARDS} list to find a valid lamp based on the player's level.<br>
+	 * It grants experience, skill points, and sends relevant packets to the {@code Player}.
+	 * @param player The {@code Player} who is using the magic lamp.
+	 */
 	public void useMagicLamp(Player player)
 	{
 		if (REWARDS.isEmpty())
@@ -62,7 +74,8 @@ public class MagicLampManager
 		{
 			for (MagicLampDataHolder lamp : REWARDS)
 			{
-				if ((lamp.getFromLevel() <= player.getLevel()) && (player.getLevel() <= lamp.getToLevel()) && (Rnd.get(100d) < lamp.getChance()))
+				final int playerLevel = player.getLevel();
+				if ((lamp.getFromLevel() <= playerLevel) && (playerLevel <= lamp.getToLevel()) && (Rnd.get(100d) < lamp.getChance()))
 				{
 					rewards.computeIfAbsent(lamp.getType(), _ -> new MagicLampHolder(lamp)).inc();
 					if (++count >= REWARD_COUNT)
@@ -86,6 +99,15 @@ public class MagicLampManager
 		});
 	}
 	
+	/**
+	 * Adds experience to a player's magic lamp based on the defeated mob.<br>
+	 * This method calculates the contribution percentage and level multipliers.<br>
+	 * It also checks if the player has reached the maximum lamp experience level.
+	 * @param player The {@code Player} receiving the experience.
+	 * @param exp The base amount of experience to contribute.
+	 * @param mobLevel The level of the defeated monster.
+	 * @param rateModifiers Whether to apply additional experience rate modifiers.
+	 */
 	public void addLampExp(Player player, double exp, int mobLevel, boolean rateModifiers)
 	{
 		if (!MagicLampConfig.ENABLE_MAGIC_LAMP)
@@ -147,6 +169,13 @@ public class MagicLampManager
 		player.sendPacket(new ExMagicLampInfo(player));
 	}
 	
+	/**
+	 * Handles the logic for casting a specific lamp skill.<br>
+	 * It identifies the correct {@code Skill} based on the provided {@code LampType}.<br>
+	 * If a valid skill is found, it interrupts the player's current actions and casts the skill.
+	 * @param player The {@code Player} who will perform the action.
+	 * @param lampType The type of lamp used to determine which skill to cast.
+	 */
 	private void manageSkill(Player player, LampType lampType)
 	{
 		final Skill lampSkill;
@@ -189,6 +218,11 @@ public class MagicLampManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code MagicLampManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code MagicLampManager} instance.
+	 */
 	public static MagicLampManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

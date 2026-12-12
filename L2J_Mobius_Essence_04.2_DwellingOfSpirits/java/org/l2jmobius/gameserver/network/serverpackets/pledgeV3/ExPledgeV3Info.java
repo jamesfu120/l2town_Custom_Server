@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class represents a server packet containing information about an extended pledge.<br>
+ * It is used to synchronize pledge data between the server and the client.
  * @author Berezkin Nikolay
  */
 public class ExPledgeV3Info extends ServerPacket
@@ -35,6 +37,14 @@ public class ExPledgeV3Info extends ServerPacket
 	private final String _announce;
 	private final boolean _isShowOnEnter;
 	
+	/**
+	 * Creates a new {@code ExPledgeV3Info} packet.<br>
+	 * This constructor initializes the pledge information for the client.
+	 * @param points The number of points associated with the pledge.
+	 * @param rank The rank level of the pledge.
+	 * @param announce The announcement message to display.
+	 * @param isShowOnEnter Whether to show the info when entering.
+	 */
 	public ExPledgeV3Info(int points, int rank, String announce, boolean isShowOnEnter)
 	{
 		_points = points;

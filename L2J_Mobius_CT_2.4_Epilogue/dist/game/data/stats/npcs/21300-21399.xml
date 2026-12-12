@@ -10141,6 +10141,9 @@
 			<param name="Aggressive_Time" value="3" />
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -10221,6 +10224,9 @@
 			<param name="Aggressive_Time" value="3" />
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
 		</parameters>
 		<race>CONSTRUCT</race>

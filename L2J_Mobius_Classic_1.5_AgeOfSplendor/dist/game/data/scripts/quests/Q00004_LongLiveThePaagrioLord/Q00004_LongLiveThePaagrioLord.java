@@ -78,6 +78,11 @@ public class Q00004_LongLiveThePaagrioLord extends Quest
 		{
 			case "30578-03.htm":
 			{
+				if (!qs.isCreated() || (player.getRace() != Race.ORC) || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

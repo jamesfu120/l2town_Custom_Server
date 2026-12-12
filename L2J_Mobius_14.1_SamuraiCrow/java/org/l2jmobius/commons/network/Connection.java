@@ -32,14 +32,8 @@ import org.l2jmobius.commons.network.handler.WriteHandler;
 import org.l2jmobius.commons.network.pool.ResourcePool;
 
 /**
- * Manages a single network connection backed by an {@link AsynchronousSocketChannel}.<br>
- * <br>
- * Owns the lifecycle of both the read buffer (single {@link ByteBuffer} obtained from the {@link ResourcePool}) and the write buffer array (supplied per-packet by the {@link Client}).<br>
- * All asynchronous I/O is dispatched from here; completion logic lives in {@link ReadHandler} and {@link WriteHandler}.<br>
- * <br>
- * Thread-safety: the {@code _client} reference is declared {@code volatile} because it is read by NIO completion-handler threads.<br>
- * An {@link AtomicBoolean} guards {@link #close()} against double-close races that can occur when a read failure and a write failure fire concurrently.
- * @param <T> the client type associated with this connection
+ * Manages a single network connection over an {@code AsynchronousSocketChannel}, handling read/write buffer lifecycle.
+ * @param <T> The client type bound to this connection.
  * @author JoeAlisson, Mobius
  */
 public class Connection<T extends Client<Connection<T>>>
@@ -59,11 +53,11 @@ public class Connection<T extends Client<Connection<T>>>
 	private ByteBuffer[] _writingBuffers;
 	
 	/**
-	 * Creates a new connection around an already-accepted channel.
-	 * @param channel the open async socket channel
-	 * @param readHandler completion handler for read operations
-	 * @param writeHandler completion handler for write operations
-	 * @param config shared configuration (resource pool, thresholds, etc.)
+	 * Creates a connection with its required handlers and configuration.
+	 * @param channel The {@code AsynchronousSocketChannel} used for communication.
+	 * @param readHandler The {@code ReadHandler} for incoming data.
+	 * @param writeHandler The {@code WriteHandler} for outgoing data.
+	 * @param config The {@code ConnectionConfig} for this connection.
 	 */
 	public Connection(AsynchronousSocketChannel channel, ReadHandler<T> readHandler, WriteHandler<T> writeHandler, ConnectionConfig config)
 	{
@@ -74,8 +68,8 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Binds a client to this connection. Must be called exactly once, immediately after construction.
-	 * @param client the owning client
+	 * Sets the client associated with this connection.
+	 * @param client The client to assign.
 	 */
 	public void setClient(T client)
 	{
@@ -87,8 +81,7 @@ public class Connection<T extends Client<Connection<T>>>
 	// ------------------------------------------------------------------
 	
 	/**
-	 * Submits an async read into the current reading buffer.<br>
-	 * No-op if the channel has already been closed.
+	 * Starts an asynchronous read using the current buffer when the channel is open.
 	 */
 	public void read()
 	{
@@ -99,7 +92,7 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Prepares for the next packet by recycling the old reading buffer, obtaining a fresh header-sized buffer from the pool and starting a read.
+	 * Recycles the read buffer, acquires a header buffer and begins reading when the channel is open.
 	 */
 	public void readHeader()
 	{
@@ -112,8 +105,8 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Swaps the reading buffer for one that can hold {@code size} bytes and starts a read.
-	 * @param size required capacity in bytes
+	 * Resizes the read buffer to the requested size and begins reading when the channel is open.
+	 * @param size The number of bytes to read.
 	 */
 	public void read(int size)
 	{
@@ -125,8 +118,8 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Returns the buffer that is currently receiving inbound data.
-	 * @return the reading buffer, or {@code null} between packets
+	 * Retrieves the buffer used for reading.
+	 * @return The current reading {@code ByteBuffer}.
 	 */
 	public ByteBuffer getReadingBuffer()
 	{
@@ -138,9 +131,9 @@ public class Connection<T extends Client<Connection<T>>>
 	// ------------------------------------------------------------------
 	
 	/**
-	 * Begins a gather-write of the supplied buffers to the channel.
-	 * @param buffers one or more buffers containing the outgoing packet data
-	 * @return {@code true} if the write was submitted; {@code false} if the channel is closed
+	 * Assigns the given buffers and starts writing them when the channel is open.
+	 * @param buffers The {@code ByteBuffer} array to send.
+	 * @return {@code true} if the write started, {@code false} if the channel is closed.
 	 */
 	public boolean write(ByteBuffer[] buffers)
 	{
@@ -155,8 +148,7 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Continues (or completes) a previously started gather-write.<br>
-	 * If the channel is closed or no buffers remain, signals the client via {@link Client#finishWriting()} so it can dequeue the next packet.
+	 * Writes the current buffers, or notifies the client to finish writing when none are available.
 	 */
 	public void write()
 	{
@@ -171,8 +163,8 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Returns every write buffer to the resource pool.
-	 * @return {@code true} if at least one buffer was recycled
+	 * Releases the writing buffers back to the resource pool and clears the reference.
+	 * @return {@code true} if buffers were recycled, {@code false} if there were none.
 	 */
 	public boolean releaseWritingBuffer()
 	{
@@ -196,8 +188,7 @@ public class Connection<T extends Client<Connection<T>>>
 	// ------------------------------------------------------------------
 	
 	/**
-	 * Closes the connection, releasing all pooled buffers and shutting down the channel.<br>
-	 * Safe to call from multiple threads - only the first invocation performs cleanup.
+	 * Closes the connection once, recycling buffers and shutting down the channel.
 	 */
 	public void close()
 	{
@@ -227,8 +218,8 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Returns {@code true} if the underlying channel is still open.
-	 * @return channel open state
+	 * Indicates whether the underlying channel is open.
+	 * @return {@code true} if open, {@code false} otherwise.
 	 */
 	public boolean isOpen()
 	{
@@ -240,8 +231,8 @@ public class Connection<T extends Client<Connection<T>>>
 	// ------------------------------------------------------------------
 	
 	/**
-	 * Resolves the remote peer's IP address.
-	 * @return dotted-quad (or IPv6) address string, or {@code ""} if the channel is closed
+	 * Retrieves the remote host address, or an empty string on {@code IOException}.
+	 * @return The host address as a {@code String}.
 	 */
 	public String getRemoteAddress()
 	{
@@ -257,8 +248,8 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Returns the {@link ResourcePool} shared by all connections on this acceptor.
-	 * @return the resource pool
+	 * Retrieves the resource pool managing the connection buffers.
+	 * @return The {@code ResourcePool}.
 	 */
 	public ResourcePool getResourcePool()
 	{
@@ -266,8 +257,8 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Indicates whether the server is configured to silently drop expendable packets when a client's outbound queue grows too large.
-	 * @return {@code true} if packet dropping is enabled
+	 * Indicates whether the configuration drops packets.
+	 * @return {@code true} if packets are dropped, {@code false} otherwise.
 	 */
 	public boolean dropPackets()
 	{
@@ -275,8 +266,8 @@ public class Connection<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Returns the queue depth at which expendable packets begin to be dropped.
-	 * @return the drop threshold
+	 * Retrieves the queue threshold above which packets are dropped.
+	 * @return The drop threshold as an {@code int}.
 	 */
 	public int dropPacketThreshold()
 	{
@@ -288,7 +279,7 @@ public class Connection<T extends Client<Connection<T>>>
 	// ------------------------------------------------------------------
 	
 	/**
-	 * Returns the current reading buffer to the pool and nulls the reference.
+	 * Releases the read buffer back to the resource pool and clears the reference.
 	 */
 	private void recycleReadBuffer()
 	{

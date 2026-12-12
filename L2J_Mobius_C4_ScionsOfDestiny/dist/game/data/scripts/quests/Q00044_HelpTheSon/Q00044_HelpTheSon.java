@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Help The Son! (44)
+ */
 public class Q00044_HelpTheSon extends Quest
 {
 	// NPCs
@@ -67,11 +70,21 @@ public class Q00044_HelpTheSon extends Quest
 		{
 			case "30827-01.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 24))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30827-03.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, WORK_HAMMER))
 				{
 					st.setCond(2, true);
@@ -81,6 +94,11 @@ public class Q00044_HelpTheSon extends Quest
 			}
 			case "30827-05.htm":
 			{
+				if (!st.isCond(3) || (getQuestItemsCount(player, GEMSTONE_FRAGMENT) < 30))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				takeItems(player, GEMSTONE_FRAGMENT, 30);
 				giveItems(player, GEMSTONE, 1);
@@ -88,12 +106,22 @@ public class Q00044_HelpTheSon extends Quest
 			}
 			case "30505-06.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, GEMSTONE))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, GEMSTONE, 1);
+				takeItems(player, GEMSTONE, -1);
 				break;
 			}
 			case "30827-07.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				giveItems(player, PET_TICKET, 1);
 				st.exitQuest(false, true);
 				break;
@@ -177,7 +205,7 @@ public class Q00044_HelpTheSon extends Quest
 		if ((qs != null) && qs.isCond(2))
 		{
 			giveItems(player, GEMSTONE_FRAGMENT, 1);
-			if (getQuestItemsCount(player, GEMSTONE_FRAGMENT) == 30)
+			if (getQuestItemsCount(player, GEMSTONE_FRAGMENT) >= 30)
 			{
 				qs.setCond(3, true);
 			}

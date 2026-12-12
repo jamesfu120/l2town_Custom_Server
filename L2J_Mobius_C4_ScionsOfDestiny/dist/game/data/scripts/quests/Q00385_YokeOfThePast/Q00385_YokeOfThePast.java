@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Yoke of the Past (385)
+ */
 public class Q00385_YokeOfThePast extends Quest
 {
 	// NPCs
@@ -62,8 +65,7 @@ public class Q00385_YokeOfThePast extends Quest
 		31122,
 		31123,
 		31124,
-		31125,
-		31126
+		31125
 	};
 	
 	// Item
@@ -76,6 +78,8 @@ public class Q00385_YokeOfThePast extends Quest
 	private static final Map<Integer, Integer> CHANCES = new HashMap<>();
 	static
 	{
+		CHANCES.put(21144, 160000);
+		CHANCES.put(21156, 530000);
 		CHANCES.put(21208, 70000);
 		CHANCES.put(21209, 80000);
 		CHANCES.put(21210, 110000);
@@ -138,11 +142,11 @@ public class Q00385_YokeOfThePast extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("05.htm"))
+		if (event.equals("05.htm") && st.isCreated() && (player.getLevel() >= 20))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("10.htm"))
+		else if (event.equals("10.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the location of a killer to a player who has shared an {@code ExPvpBook}.<br>
+ * It is used to update the client on where the target player is currently located.
  * @author Mobius
  */
 public class ExPvpBookShareRevengeKillerLocation extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExPvpBookShareRevengeKillerLocation} packet.<br>
+	 * This constructor initializes the packet with the specified {@code Player}.
+	 * @param player The {@code Player} who will receive this packet.
+	 */
 	public ExPvpBookShareRevengeKillerLocation(Player player)
 	{
 		_player = player;

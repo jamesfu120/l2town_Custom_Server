@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * Dinford in Blackbird Campsite
+ * This class handles the script logic for {@code Dinford} located in the Blackbird Campsite.<br>
+ * It manages interactions and behaviors for this specific NPC area.
  * @author Gigi
  * @date 2018-04-07 - [12:07:12]
  */
@@ -42,12 +43,26 @@ public class Dinford extends Script
 	// NPC
 	private static final int DINFORD = 34236;
 	
+	/**
+	 * Private constructor for the {@code Dinford} class.<br>
+	 * This constructor initializes the required talk IDs for the NPC.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Dinford()
 	{
 		addFirstTalkId(DINFORD);
 		addTalkId(DINFORD);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Dinford} script.<br>
+	 * It checks if the {@code event} matches a known HTML file name.<br>
+	 * Returns the matching string or {@code null}.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The HTML text if matched, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -69,6 +84,11 @@ public class Dinford extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player selects an option from the NPC menu.<br>
+	 * This method checks for specific request and reply IDs to trigger multisell actions.
+	 * @param event The {@code OnNpcMenuSelect} event containing the interaction details.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MENU_SELECT)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(DINFORD)
@@ -91,6 +111,14 @@ public class Dinford extends Script
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and an {@code Npc}.<br>
+	 * It plays a random sound effect to the {@code Player}.<br>
+	 * It returns the path to the first dialogue file.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the interaction.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -106,6 +134,11 @@ public class Dinford extends Script
 		return "34236.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Dinford} class.<br>
+	 * It initializes a new instance of the {@code Dinford} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Dinford();

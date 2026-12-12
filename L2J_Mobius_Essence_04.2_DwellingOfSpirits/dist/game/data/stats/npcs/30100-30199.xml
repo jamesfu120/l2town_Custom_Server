@@ -228,7 +228,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="30109" level="70" type="VillageMasterFighter" name="Hannavalt" title="Grand Master">
+	<npc id="30109" level="70" type="Folk" name="Hannavalt" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="63" />
@@ -457,7 +457,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="30115" level="70" type="VillageMasterMystic" name="Jurek" title="Grand Magister">
+	<npc id="30115" level="70" type="Folk" name="Jurek" title="Grand Magister">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="130" />
@@ -656,7 +656,7 @@
 			<height normal="21.2" />
 		</collision>
 	</npc>
-	<npc id="30120" level="70" type="VillageMasterPriest" name="Maximilian" title="High Priest">
+	<npc id="30120" level="70" type="Folk" name="Maximilian" title="High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="135" />
@@ -985,7 +985,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -1061,7 +1061,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -1896,7 +1896,7 @@
 			<height normal="21" />
 		</collision>
 	</npc>
-	<npc id="30154" level="70" type="VillageMasterPriest" name="Asterios" title="Hierarch">
+	<npc id="30154" level="70" type="Folk" name="Asterios" title="Hierarch">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="123" />
@@ -2393,7 +2393,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="30174" level="70" type="VillageMasterMystic" name="Arkenias" title="Grand Magister">
+	<npc id="30174" level="70" type="Folk" name="Arkenias" title="Grand Magister">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2432,7 +2432,7 @@
 			<height normal="21.2" />
 		</collision>
 	</npc>
-	<npc id="30175" level="70" type="VillageMasterMystic" name="Fairen" title="Grand Magister">
+	<npc id="30175" level="70" type="Folk" name="Fairen" title="Grand Magister">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -2472,7 +2472,7 @@
 			<height normal="26" />
 		</collision>
 	</npc>
-	<npc id="30176" level="70" type="VillageMasterMystic" name="Valleria" title="Grand Magister">
+	<npc id="30176" level="70" type="Folk" name="Valleria" title="Grand Magister">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -2892,7 +2892,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="30187" level="70" type="VillageMasterFighter" name="Klaus Blackbird" title="Grand Master">
+	<npc id="30187" level="70" type="Folk" name="Klaus Blackbird" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="63" />
@@ -3047,7 +3047,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="30191" level="70" type="VillageMasterPriest" name="Hollint" title="High Priest">
+	<npc id="30191" level="70" type="Folk" name="Hollint" title="High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="135" />
@@ -3164,7 +3164,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="30195" level="70" type="VillageMasterDElf" name="Brecson" title="Grand Master">
+	<npc id="30195" level="70" type="Folk" name="Brecson" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="103" />

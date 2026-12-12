@@ -22,6 +22,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
+ * Handles the admin command to hide a player from the chat system.<br>
+ * This allows administrators to silence specific users or groups.<br>
+ * It implements the {@code IAdminCommandHandler} interface.
  * @author lord_rex
  */
 public class AdminHide implements IAdminCommandHandler
@@ -31,6 +34,14 @@ public class AdminHide implements IAdminCommandHandler
 		"admin_hide"
 	};
 	
+	/**
+	 * Processes the admin hide command.<br>
+	 * This method toggles whether a {@code Player} is visible to others.<br>
+	 * It handles both "on" and "off" arguments.
+	 * @param command The full command string sent by the player.
+	 * @param player The {@code Player} instance who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -78,6 +89,11 @@ public class AdminHide implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all strings that trigger this handler.
+	 * @return a {@code String[]} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

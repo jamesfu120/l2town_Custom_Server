@@ -26,6 +26,7 @@ import org.l2jmobius.gameserver.config.RelicSystemConfig;
 import org.l2jmobius.gameserver.data.holders.RelicSummonCategoryHolder;
 import org.l2jmobius.gameserver.data.xml.RelicData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.actor.request.RelicSummonRequest;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.network.PacketLogger;
@@ -35,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsSummonResult;
 
 /**
+ * Handles the client request to summon a specific relic by its unique identifier.<br>
+ * This packet triggers the summoning logic defined in {@code RelicSummonRequest}.
  * @author Brado
  */
 public class RequestRelicsIdSummon extends ClientPacket
@@ -73,9 +76,10 @@ public class RequestRelicsIdSummon extends ClientPacket
 		
 		synchronized (player)
 		{
+			final RelicList relicList = player.getRelicList();
 			for (int relicId : obtainedRelics)
 			{
-				player.handleRelicAcquisition(relicId);
+				relicList.handleAcquisition(relicId);
 				
 				if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 				{
@@ -83,7 +87,7 @@ public class RequestRelicsIdSummon extends ClientPacket
 				}
 			}
 			
-			player.storeRelics();
+			relicList.store();
 		}
 		
 		player.sendPacket(new ExRelicsList(player));

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="gludio_t16_21_001">
+		<territories>
+			<territory name="gludio_t16_21_001" minZ="-3638" maxZ="-3238">
+				<node x="-100587" y="99798" />
+				<node x="-98527" y="99862" />
+				<node x="-98531" y="103390" />
+				<node x="-101699" y="103654" />
+				<node x="-102675" y="102190" />
+				<node x="-101931" y="100694" />
+			</territory>
+		</territories>
+		<npc id="20069" count="3" respawnTime="35sec" /> <!-- Selu Lizardman Scout -->
+		<npc id="20071" count="5" respawnTime="35sec" /> <!-- Selu Lizardman Warrior -->
+		<npc id="20073" count="4" respawnTime="35sec" /> <!-- Ol Mahum Legionnaire -->
+		<npc id="20078" count="4" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="gludio_t16_21_002">
+		<territories>
+			<territory name="gludio_t16_21_002" minZ="-3634" maxZ="-3234">
+				<node x="-101620" y="103765" />
+				<node x="-98548" y="103537" />
+				<node x="-98560" y="110549" />
+				<node x="-100388" y="109481" />
+				<node x="-101984" y="105417" />
+			</territory>
+		</territories>
+		<npc id="20065" count="3" respawnTime="35sec" /> <!-- Ol Mahum Patrolman -->
+		<npc id="20073" count="4" respawnTime="35sec" /> <!-- Ol Mahum Legionnaire -->
+		<npc id="20076" count="4" respawnTime="35sec" /> <!-- Ol Mahum Commander -->
+		<npc id="20078" count="3" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="gludio_t16_21_003">
+		<territories>
+			<territory name="gludio_t16_21_003" minZ="-3620" maxZ="-3220">
+				<node x="-102120" y="103100" />
+				<node x="-101676" y="103740" />
+				<node x="-102032" y="105528" />
+				<node x="-103908" y="105728" />
+				<node x="-104000" y="104320" />
+			</territory>
+		</territories>
+		<npc id="20069" count="1" respawnTime="35sec" /> <!-- Selu Lizardman Scout -->
+		<npc id="20071" count="1" respawnTime="35sec" /> <!-- Selu Lizardman Warrior -->
+		<npc id="20073" count="1" respawnTime="35sec" /> <!-- Ol Mahum Legionnaire -->
+		<npc id="20078" count="2" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="gludio_t16_21_004">
+		<territories>
+			<territory name="gludio_t16_21_004" minZ="-3617" maxZ="-3217">
+				<node x="-103853" y="105760" />
+				<node x="-101993" y="105536" />
+				<node x="-100421" y="109480" />
+				<node x="-102293" y="111236" />
+				<node x="-103337" y="109280" />
+			</territory>
+		</territories>
+		<npc id="20071" count="1" respawnTime="35sec" /> <!-- Selu Lizardman Warrior -->
+		<npc id="20065" count="1" respawnTime="35sec" /> <!-- Ol Mahum Patrolman -->
+		<npc id="20071" count="2" respawnTime="35sec" /> <!-- Selu Lizardman Warrior -->
+		<npc id="20073" count="2" respawnTime="35sec" /> <!-- Ol Mahum Legionnaire -->
+		<npc id="20076" count="2" respawnTime="35sec" /> <!-- Ol Mahum Commander -->
+		<npc id="20078" count="1" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="gludio_t16_21_005">
+		<territories>
+			<territory name="gludio_t16_21_005" minZ="-3670" maxZ="-3170">
+				<node x="-100398" y="109558" />
+				<node x="-98626" y="110714" />
+				<node x="-98634" y="119882" />
+				<node x="-101954" y="114234" />
+				<node x="-102470" y="113094" />
+				<node x="-102414" y="111418" />
+			</territory>
+		</territories>
+		<npc id="20071" count="2" respawnTime="35sec" /> <!-- Selu Lizardman Warrior -->
+		<npc id="20065" count="2" respawnTime="35sec" /> <!-- Ol Mahum Patrolman -->
+		<npc id="20071" count="2" respawnTime="35sec" /> <!-- Selu Lizardman Warrior -->
+		<npc id="20073" count="3" respawnTime="35sec" /> <!-- Ol Mahum Legionnaire -->
+		<npc id="20076" count="3" respawnTime="35sec" /> <!-- Ol Mahum Commander -->
+		<npc id="20078" count="2" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="gludio_t16_21_006">
+		<territories>
+			<territory name="gludio_t16_21_006" minZ="-3638" maxZ="-3238">
+				<node x="-101577" y="101976" />
+				<node x="-100121" y="102300" />
+				<node x="-100377" y="103312" />
+				<node x="-101545" y="103312" />
+			</territory>
+		</territories>
+		<npc id="20078" count="3" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="gludio_t16_21_007">
+		<territories>
+			<territory name="gludio_t16_21_007" minZ="-3574" maxZ="-3174">
+				<node x="-103345" y="104495" />
+				<node x="-102585" y="103791" />
+				<node x="-102153" y="104775" />
+				<node x="-102797" y="105415" />
+			</territory>
+		</territories>
+		<npc id="20078" count="2" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="gludio_t16_21_008">
+		<territories>
+			<territory name="gludio_t16_21_008" minZ="-3633" maxZ="-3233">
+				<node x="-102366" y="107072" />
+				<node x="-101886" y="106412" />
+				<node x="-100746" y="109344" />
+				<node x="-101906" y="109256" />
+			</territory>
+		</territories>
+		<npc id="20078" count="3" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="gludio_t16_21_009">
+		<territories>
+			<territory name="gludio_t16_21_009" minZ="-3627" maxZ="-3127">
+				<node x="-102003" y="112225" />
+				<node x="-100499" y="110213" />
+				<node x="-99719" y="111793" />
+				<node x="-100243" y="113421" />
+			</territory>
+		</territories>
+		<npc id="20078" count="4" respawnTime="35sec" /> <!-- Whispering Wind -->
+	</spawn>
+	<spawn name="quest_t16_21_001">
+		<territories>
+			<territory name="quest_t16_21_001" minZ="-3616" maxZ="-3116">
+				<node x="-102100" y="112628" />
+				<node x="-99572" y="112340" />
+				<node x="-99184" y="114132" />
+				<node x="-100708" y="114864" />
+			</territory>
+		</territories>
+		<npc id="27049" count="1" respawnTime="660sec" /> <!-- Heitafu -->
+	</spawn>
+</list>

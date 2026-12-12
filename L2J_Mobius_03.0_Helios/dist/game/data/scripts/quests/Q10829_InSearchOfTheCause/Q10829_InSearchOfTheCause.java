@@ -30,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * In Search of the Cause (10829)
  * @URL https://l2wiki.com/In_Search_of_the_Cause
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10829_InSearchOfTheCause extends Quest
 {
@@ -74,12 +74,22 @@ public class Q10829_InSearchOfTheCause extends Quest
 			}
 			case "30657-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34054-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2);
 				qs.setCond(4, true);
 				htmltext = event;
@@ -87,6 +97,11 @@ public class Q10829_InSearchOfTheCause extends Quest
 			}
 			case "34055-03.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				giveItems(player, SOE, 1);
 				addExpAndSp(player, 55369440, 132885);
 				qs.exitQuest(false, true);

@@ -20,8 +20,13 @@
  */
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author UnAfraid, CostyKiller
+ * Represents the current progress state of a player's daily mission.<br>
+ * This enum tracks whether a mission is {@code NOT_STARTED}, {@code IN_PROGRESS}, or {@code COMPLETED}.
+ * @author UnAfraid, CostyKiller, Mobius
  */
 public enum DailyMissionStatus
 {
@@ -32,26 +37,43 @@ public enum DailyMissionStatus
 	
 	private final int _clientId;
 	
+	/**
+	 * This is a private constructor for the {@code DailyMissionStatus} enum.<br>
+	 * It initializes the internal status ID.
+	 * @param clientId The unique integer identifier for the mission status.
+	 */
 	private DailyMissionStatus(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this mission status.<br>
+	 * This ID is used to map the enum to its corresponding client-side value.
+	 * @return The {@code int} value of the client ID.
+	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
-	public static DailyMissionStatus valueOf(int clientId)
+	private static final Map<Integer, DailyMissionStatus> BY_CLIENT_ID = new HashMap<>(values().length);
+	static
 	{
 		for (DailyMissionStatus type : values())
 		{
-			if (type.getClientId() == clientId)
-			{
-				return type;
-			}
+			BY_CLIENT_ID.put(type.getClientId(), type);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves a {@code DailyMissionStatus} based on the provided ID.<br>
+	 * This method looks up the status in the internal mapping.
+	 * @param clientId The unique identifier for the mission status.
+	 * @return The corresponding {@code DailyMissionStatus} enum value.
+	 */
+	public static DailyMissionStatus valueOf(int clientId)
+	{
+		return BY_CLIENT_ID.get(clientId);
 	}
 }

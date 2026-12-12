@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="23000" levels="1" name="Majo Agathion Cute Trick">
+	<skill id="23000" toLevel="1" name="Majo Agathion Cute Trick">
 		<!-- Allows you to watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -8,11 +8,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1501" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23001" levels="1" name="Gold Majo Agathion Cute Trick">
+	<skill id="23001" toLevel="1" name="Gold Majo Agathion Cute Trick">
 		<!-- Allows you to watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -20,11 +20,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1502" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23002" levels="1" name="Black Majo Agathion Cute Trick">
+	<skill id="23002" toLevel="1" name="Black Majo Agathion Cute Trick">
 		<!-- Allows you to watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -32,11 +32,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1503" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23003" levels="1" name="Plaipitak Agathion Cute Trick">
+	<skill id="23003" toLevel="1" name="Plaipitak Agathion Cute Trick">
 		<!-- Allows you to watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -44,11 +44,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1504" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23004" levels="1" name="Majo Agathion Special Skill - Mysterious Power">
+	<skill id="23004" toLevel="1" name="Majo Agathion Special Skill - Mysterious Power">
 		<!-- Confers a mysterious, unknown power. Use with caution! -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -63,11 +63,11 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1501" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23005" levels="1" name="Gold Majo Agathion Special Skill - Power of Blessed Resurrection">
+	<skill id="23005" toLevel="1" name="Gold Majo Agathion Special Skill - Power of Blessed Resurrection">
 		<!-- Power of Blessed Resurrection is available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -80,11 +80,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1502" />
-		</conditions>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpNeedAgathion" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -92,7 +90,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23006" levels="1" name="Black Majo Agathion Special Skill - Power of Blessed Return">
+	<skill id="23006" toLevel="1" name="Black Majo Agathion Special Skill - Power of Blessed Return">
 		<!-- Power of Blessed Return is available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -102,16 +100,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1503" />
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpNeedAgathion" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
+			<condition name="OpCanEscape" />
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -119,7 +123,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23007" levels="1" name="Plaipitak Agathion Special Skill - Mysterious Power">
+	<skill id="23007" toLevel="1" name="Plaipitak Agathion Special Skill - Mysterious Power">
 		<!-- Confers a mysterious, unknown power. Use with caution! -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -134,11 +138,11 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1504" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23008" levels="1" name="Plaipitak Agathion Special Skill - Power of Blessed Return">
+	<skill id="23008" toLevel="1" name="Plaipitak Agathion Special Skill - Power of Blessed Return">
 		<!-- Makes Power of Blessed Return available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -148,16 +152,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1504" />
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpNeedAgathion" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
+			<condition name="OpCanEscape" />
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -165,7 +175,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23009" levels="1" name="Plaipitak Agathion Special Skill - Power of Blessed Resurrection">
+	<skill id="23009" toLevel="1" name="Plaipitak Agathion Special Skill - Power of Blessed Resurrection">
 		<!-- Makes Power of Blessed Resurrection available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -178,11 +188,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1504" />
-		</conditions>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpNeedAgathion" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -190,7 +198,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23010" levels="1" name="Baby Panda Agathion Cute Trick">
+	<skill id="23010" toLevel="1" name="Baby Panda Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -198,11 +206,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1505" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23011" levels="1" name="Bamboo Panda Agathion Cute Trick">
+	<skill id="23011" toLevel="1" name="Bamboo Panda Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -210,11 +218,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1506" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23012" levels="1" name="Sexy Panda Agathion Cute Trick">
+	<skill id="23012" toLevel="1" name="Sexy Panda Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -222,11 +230,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1507" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23013" levels="1" name="Baby Panda Agathion Special Skill - Mysterious Power">
+	<skill id="23013" toLevel="1" name="Baby Panda Agathion Special Skill - Mysterious Power">
 		<!-- A mysterious power that no one knows. Use with caution! -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -241,11 +249,11 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1505" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23014" levels="1" name="Bamboo Panda Agathion Special Skill - Power of Blessed Resurrection">
+	<skill id="23014" toLevel="1" name="Bamboo Panda Agathion Special Skill - Power of Blessed Resurrection">
 		<!-- Power of Blessed Resurrection is available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -258,11 +266,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1506" />
-		</conditions>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpNeedAgathion" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -270,7 +276,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23015" levels="1" name="Sexy Panda Agathion Special Skill - Power of Blessed Return">
+	<skill id="23015" toLevel="1" name="Sexy Panda Agathion Special Skill - Power of Blessed Return">
 		<!-- Power of Blessed Return is available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -280,16 +286,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1507" />
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpNeedAgathion" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
+			<condition name="OpCanEscape" />
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -297,7 +309,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23016" levels="1" name="Rudolph Agathion Special Skill - Ability of Energy">
+	<skill id="23016" toLevel="1" name="Rudolph Agathion Special Skill - Ability of Energy">
 		<!-- You can recover Vitality as you gain Experience Points. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -312,20 +324,22 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="16033" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23017" levels="1" name="Holiday Festival">
+	<skill id="23017" toLevel="1" name="Holiday Festival">
 		<!-- Max HP, MP and CP are increased; P. Def., Movement Speed, P. Atk., and M. Atk. are increased; MP consumption for skills is decreased. Effect 1. -->
 		<icon>BranchSys.icon.br_xmas_reward_buff_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
@@ -333,26 +347,68 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="maxCp">1.4</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtk">1.15</mul>
-				<add stat="runSpd">20</add>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
-				<mul stat="physicalMpConsumeRate">0.95</mul>
-				<mul stat="danceMpConsumeRate">0.95</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23018" levels="1" name="Thomas D. Turkey's Mistake">
+	<skill id="23018" toLevel="1" name="Thomas D. Turkey's Mistake">
 		<!-- Max HP, MP and CP are increased; P. Def., Movement Speed, P. Atk., and M. Atk. are increased; MP consumption for skills is decreased. Effect 2. -->
 		<icon>BranchSys.icon.br_turkey_buff_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
@@ -361,48 +417,98 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="maxCp">1.4</mul>
-				<mul stat="pAtk">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtk">1.3</mul>
-				<add stat="runSpd">20</add>
-				<mul stat="magicalMpConsumeRate">0.9</mul>
-				<mul stat="physicalMpConsumeRate">0.9</mul>
-				<mul stat="danceMpConsumeRate">0.9</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23019" levels="3" name="Scissors">
+	<skill id="23019" toLevel="3" name="Scissors">
 		<!-- Level 1: Challenge opponent with "Scissors." Cannot move. -->
 		<!-- Level 2: Challenge opponent with "Rock." Cannot move. -->
 		<!-- Level 3: Challenge opponent with "Paper." Cannot move. -->
-		<table name="#icons">BranchSys.icon.br_xmas_gawi_i00 BranchSys.icon.br_xmas_bawi_i00 BranchSys.icon.br_xmas_bo_i00</table>
-		<table name="#magicLevel">1 2 3</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">BranchSys.icon.br_xmas_gawi_i00</value>
+			<value level="2">BranchSys.icon.br_xmas_bawi_i00</value>
+			<value level="3">BranchSys.icon.br_xmas_bo_i00</value>
+		</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>BR_EVENT_BUF2</abnormalType>
 		<blockedInOlympiad>true</blockedInOlympiad>
-		<canBeDispeled>false</canBeDispeled>
+		<canBeDispelled>false</canBeDispelled>
 		<castRange>500</castRange>
 		<effectRange>550</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</magicLevel>
 		<stayAfterDeath>true</stayAfterDeath>
 		<effects>
 			<effect name="ImmobileBuff" />
 		</effects>
 	</skill>
-	<skill id="23020" levels="1" name="Challenge the Turkey">
+	<skill id="23020" toLevel="1" name="Challenge the Turkey">
 		<!-- You challenge Thomas D. Turkey. -->
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>500</affectRange>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<coolTime>500</coolTime>
@@ -410,7 +516,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23021" levels="3" name="Turkey's Attack Scissors">
+	<skill id="23021" toLevel="3" name="Turkey's Attack Scissors">
 		<!-- Level 1: Thomas D. Turkey chooses "Scissors. -->
 		<!-- Level 2: Thomas D. Turkey chooses "Rock. -->
 		<!-- Level 3: Thomas D. Turkey chooses "Paper. -->
@@ -420,7 +526,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23022" levels="10" name="First Win">
+	<skill id="23022" toLevel="10" name="First Win">
 		<!-- Level 1: You've won your first "Rock-Paper-Scissors" match. -->
 		<!-- Level 2: You've won your second consecutive "Rock-Paper-Scissors" match. -->
 		<!-- Level 3: You've won your third consecutive "Rock-Paper-Scissors" match. -->
@@ -431,16 +537,36 @@
 		<!-- Level 8: You've won your eighth consecutive "Rock-Paper-Scissors" match. -->
 		<!-- Level 9: You've won your ninth consecutive "Rock-Paper-Scissors" match. -->
 		<!-- Level 10: You've won your tenth consecutive "Rock-Paper-Scissors" match. -->
-		<table name="#abnormalLevels">1 2 3 4 5 6 7 8 9 10</table>
-		<table name="#icons">BranchSys.icon.br_xmas_pcwin1_i00 BranchSys.icon.br_xmas_pcwin2_i00 BranchSys.icon.br_xmas_pcwin3_i00 BranchSys.icon.br_xmas_pcwin4_i00 BranchSys.icon.br_xmas_pcwin5_i00 BranchSys.icon.br_xmas_pcwin6_i00 BranchSys.icon.br_xmas_pcwin7_i00 BranchSys.icon.br_xmas_pcwin8_i00 BranchSys.icon.br_xmas_pcwin9_i00 BranchSys.icon.br_xmas_pcwin10_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">BranchSys.icon.br_xmas_pcwin1_i00</value>
+			<value level="2">BranchSys.icon.br_xmas_pcwin2_i00</value>
+			<value level="3">BranchSys.icon.br_xmas_pcwin3_i00</value>
+			<value level="4">BranchSys.icon.br_xmas_pcwin4_i00</value>
+			<value level="5">BranchSys.icon.br_xmas_pcwin5_i00</value>
+			<value level="6">BranchSys.icon.br_xmas_pcwin6_i00</value>
+			<value level="7">BranchSys.icon.br_xmas_pcwin7_i00</value>
+			<value level="8">BranchSys.icon.br_xmas_pcwin8_i00</value>
+			<value level="9">BranchSys.icon.br_xmas_pcwin9_i00</value>
+			<value level="10">BranchSys.icon.br_xmas_pcwin10_i00</value>
+		</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">8</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+		</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>BR_EVENT_BUF3</abnormalType>
 		<blockedInOlympiad>true</blockedInOlympiad>
-		<canBeDispeled>false</canBeDispeled>
+		<canBeDispelled>false</canBeDispelled>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<stayAfterDeath>true</stayAfterDeath>
@@ -448,7 +574,7 @@
 			<effect name="Buff" />
 		</effects>
 	</skill>
-	<skill id="23023" levels="1" name="Reset Consecutive Wins">
+	<skill id="23023" toLevel="1" name="Reset Consecutive Wins">
 		<!-- Reset Consecutive Wins -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -456,7 +582,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23024" levels="1" name="Agathion of Love Special Skill - Energy Recovery Ability">
+	<skill id="23024" toLevel="1" name="Agathion of Love Special Skill - Energy Recovery Ability">
 		<!-- Recovers energy when acquiring Exp. for 20 minutes. Reuse Delay 12 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -471,16 +597,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="16049" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23025" levels="1" name="Charming Cupid Agathion Cute Trick">
+	<skill id="23025" toLevel="1" name="Charming Cupid Agathion Cute Trick">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -488,11 +616,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1508" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23026" levels="1" name="Naughty Cupid Agathion Cute Trick">
+	<skill id="23026" toLevel="1" name="Naughty Cupid Agathion Cute Trick">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -500,11 +628,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1509" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23027" levels="1" name="White Maneki Neko Agathion Cute Trick I">
+	<skill id="23027" toLevel="1" name="White Maneki Neko Agathion Cute Trick I">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -512,11 +640,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1510" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23028" levels="1" name="Black Maneki Neko Agathion Cute Trick I">
+	<skill id="23028" toLevel="1" name="Black Maneki Neko Agathion Cute Trick I">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -524,11 +652,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1511" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23029" levels="1" name="Brown Maneki Neko Agathion Cute Trick I">
+	<skill id="23029" toLevel="1" name="Brown Maneki Neko Agathion Cute Trick I">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -536,11 +664,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1512" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23030" levels="1" name="White Maneki Neko Agathion Special Skill - Blessed Resurrection Ability">
+	<skill id="23030" toLevel="1" name="White Maneki Neko Agathion Special Skill - Blessed Resurrection Ability">
 		<!-- Allows you to use the Blessed Resurrection ability. Reuse Delay: 12 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -553,11 +681,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1510" />
-		</conditions>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpNeedAgathion" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -565,7 +691,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23031" levels="1" name="Black Maneki Neko Agathion Special Skill - Ability of Blessed Return">
+	<skill id="23031" toLevel="1" name="Black Maneki Neko Agathion Special Skill - Ability of Blessed Return">
 		<!-- Allows you to use the Blessed Return ability. Reuse Delay: 12 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -575,16 +701,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1511" />
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpNeedAgathion" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
+			<condition name="OpCanEscape" />
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -592,7 +724,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23032" levels="1" name="Brown Maneki Neko Agathion Special Skill - Ability of Energy Recovery">
+	<skill id="23032" toLevel="1" name="Brown Maneki Neko Agathion Special Skill - Ability of Energy Recovery">
 		<!-- Recovers energy when acquiring Exp. for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -607,16 +739,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1512" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23033" levels="1" name="One-Eyed Bat Drove Agathion Cute Trick">
+	<skill id="23033" toLevel="1" name="One-Eyed Bat Drove Agathion Cute Trick">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -624,11 +758,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1513" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23034" levels="1" name="One-eyed Bat Drove Agathion Special Skill - Ability of Resist Unholy">
+	<skill id="23034" toLevel="1" name="One-eyed Bat Drove Agathion Special Skill - Ability of Resist Unholy">
 		<!-- Increases resistance to darkness type attacks by 30% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -643,16 +777,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1513" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">30</add>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23035" levels="1" name="One-eyed Bat Drove Agathion Special Skill - Ability of Energy Recovery">
+	<skill id="23035" toLevel="1" name="One-eyed Bat Drove Agathion Special Skill - Ability of Energy Recovery">
 		<!-- Recovers energy when acquiring Exp. for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -667,16 +803,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1513" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23036" levels="1" name="Pegasus Agathion Cute Trick">
+	<skill id="23036" toLevel="1" name="Pegasus Agathion Cute Trick">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -684,11 +822,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1514" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23037" levels="1" name="Pegasus Agathion Special Skill - Ability of Wind Walk">
+	<skill id="23037" toLevel="1" name="Pegasus Agathion Special Skill - Ability of Wind Walk">
 		<!-- Increases moving speed by 33 for 5 minutes. Reuse Delay 4 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -703,16 +841,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>14400000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1514" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23038" levels="1" name="Pegasus Agathion Special Skill - Blessed Return Ability">
+	<skill id="23038" toLevel="1" name="Pegasus Agathion Special Skill - Blessed Return Ability">
 		<!-- Allows you to use the Blessed Resurrection ability. Reuse Delay: 12 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -722,16 +862,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1514" />
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpNeedAgathion" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
+			<condition name="OpCanEscape" />
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -739,7 +885,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23039" levels="1" name="Yellow-Robed Tojigong Agathion Cute Trick">
+	<skill id="23039" toLevel="1" name="Yellow-Robed Tojigong Agathion Cute Trick">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -747,11 +893,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1515" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23040" levels="1" name="Blue-Robed Tojigong Agathion Cute Trick">
+	<skill id="23040" toLevel="1" name="Blue-Robed Tojigong Agathion Cute Trick">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -759,11 +905,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1516" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23041" levels="1" name="Green-Robed Tojigong Agathion Cute Trick">
+	<skill id="23041" toLevel="1" name="Green-Robed Tojigong Agathion Cute Trick">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -771,11 +917,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1517" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23042" levels="1" name="Yellow-robed Tojigong Agathion Special Skill - Ability of Greater Heal">
+	<skill id="23042" toLevel="1" name="Yellow-robed Tojigong Agathion Special Skill - Ability of Greater Heal">
 		<!-- Recovers HP by 444 and increases HP Recovery by 30 for 15 seconds. Reuse Delay 4 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -790,19 +936,21 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>14400000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1515" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regHp">1.3</mul>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="Heal">
 				<power>444</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23043" levels="1" name="Blue-robed Tojigong Agathion Special Skill - Ability of Reflect Damage">
+	<skill id="23043" toLevel="1" name="Blue-robed Tojigong Agathion Special Skill - Ability of Reflect Damage">
 		<!-- For 5 minutes, returns 20% of the damage back to the enemy. Excludes skill and long-range attacks. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -817,16 +965,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1516" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="reflectDam">20</add>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23044" levels="1" name="Green-robed Tojigong Agathion Special Skill - Ability of Mana Regeneration">
+	<skill id="23044" toLevel="1" name="Green-robed Tojigong Agathion Special Skill - Ability of Mana Regeneration">
 		<!-- Increases MP Regeneration by 3% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -841,16 +991,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1517" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regMp">1.03</mul>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>3</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23045" levels="1" name="Bugbear Agathion Cute Trick">
+	<skill id="23045" toLevel="1" name="Bugbear Agathion Cute Trick">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -858,11 +1010,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1518" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23046" levels="1" name="White Maneki Neko Agathion Cute Trick II">
+	<skill id="23046" toLevel="1" name="White Maneki Neko Agathion Cute Trick II">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -870,11 +1022,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1510" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23047" levels="1" name="Black Maneki Neko Agathion Cute Trick II">
+	<skill id="23047" toLevel="1" name="Black Maneki Neko Agathion Cute Trick II">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -882,11 +1034,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1511" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23048" levels="1" name="Brown Maneki Neko Agathion Cute Trick II">
+	<skill id="23048" toLevel="1" name="Brown Maneki Neko Agathion Cute Trick II">
 		<!-- Lets you watch the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -894,11 +1046,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1512" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23049" levels="1" name="Red Sumo Wrestler Agathion Cute Trick">
+	<skill id="23049" toLevel="1" name="Red Sumo Wrestler Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -906,11 +1058,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1519" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23050" levels="1" name="Blue Sumo Wrestler Agathion Cute Trick">
+	<skill id="23050" toLevel="1" name="Blue Sumo Wrestler Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -918,11 +1070,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1520" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23051" levels="1" name="Great Sumo Match Agathion Cute Trick">
+	<skill id="23051" toLevel="1" name="Great Sumo Match Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -930,11 +1082,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1521" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23052" levels="1" name="Button-Eyed Bear Doll Agathion Cute Trick">
+	<skill id="23052" toLevel="1" name="Button-Eyed Bear Doll Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -942,11 +1094,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1522" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23053" levels="1" name="God of Fortune Agathion Cute Trick">
+	<skill id="23053" toLevel="1" name="God of Fortune Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -954,11 +1106,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1523" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23054" levels="1" name="Dryad Agathion Cute Trick">
+	<skill id="23054" toLevel="1" name="Dryad Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -966,11 +1118,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1524" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23055" levels="1" name="Wonboso Agathion Cute Trick">
+	<skill id="23055" toLevel="1" name="Wonboso Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -978,11 +1130,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1525" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23056" levels="1" name="Daewoonso Agathion Cute Trick">
+	<skill id="23056" toLevel="1" name="Daewoonso Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -990,11 +1142,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1526" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23057" levels="1" name="Red Sumo Wrestler Agathion Special Skill - Death Whisper Ability">
+	<skill id="23057" toLevel="1" name="Red Sumo Wrestler Agathion Special Skill - Death Whisper Ability">
 		<!-- Increases Critical attack power by 35% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1007,16 +1159,18 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1519" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23058" levels="1" name="Blue Sumo Wrestler Agathion Special Skill - Wild Magic Ability">
+	<skill id="23058" toLevel="1" name="Blue Sumo Wrestler Agathion Special Skill - Wild Magic Ability">
 		<!-- For 5 minutes, increases by 2% the occurrence rate of damage that is caused by damage magic. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1029,16 +1183,18 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1520" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23059" levels="1" name="Great Sumo Match Agathion Special Skill - Mysterious Power">
+	<skill id="23059" toLevel="1" name="Great Sumo Match Agathion Special Skill - Mysterious Power">
 		<!-- A mysterious power that no one knows. Use with caution! Reuse Delay 1 hour. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1053,11 +1209,11 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1521" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23060" levels="1" name="Great Sumo Match Agathion Special Skill - Ability of Firework">
+	<skill id="23060" toLevel="1" name="Great Sumo Match Agathion Special Skill - Ability of Firework">
 		<!-- Set off firecrackers. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -1065,12 +1221,12 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<reuseDelay>1000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1521" />
+		<reuseDelay>1500</reuseDelay>
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23061" levels="1" name="Button-Eyed Bear Doll Agathion Special Skill - Ability of Blessed Return">
+	<skill id="23061" toLevel="1" name="Button-Eyed Bear Doll Agathion Special Skill - Ability of Blessed Return">
 		<!-- Can use the ability of Blessed Return. Reuse Delay 12 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -1080,16 +1236,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1522" />
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpNeedAgathion" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
+			<condition name="OpCanEscape" />
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -1097,7 +1259,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23062" levels="1" name="Button-Eyed Bear Doll Agathion Special Skill - Ability of Blessed Resurrection">
+	<skill id="23062" toLevel="1" name="Button-Eyed Bear Doll Agathion Special Skill - Ability of Blessed Resurrection">
 		<!-- Can use the ability of Blessed Resurrection. Reuse Delay 12 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -1110,11 +1272,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1522" />
-		</conditions>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpNeedAgathion" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -1122,7 +1282,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23063" levels="1" name="Button-Eyed Bear Doll Agathion Special Skill - Ability of Energy Recovery">
+	<skill id="23063" toLevel="1" name="Button-Eyed Bear Doll Agathion Special Skill - Ability of Energy Recovery">
 		<!-- Recovers energy when acquiring Exp. for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1137,16 +1297,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1522" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23064" levels="1" name="God of Fortune Agathion Special Skill - Energy Recovery Ability">
+	<skill id="23064" toLevel="1" name="God of Fortune Agathion Special Skill - Energy Recovery Ability">
 		<!-- Recovers energy when acquiring Exp. for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1161,16 +1323,18 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1523" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23065" levels="1" name="Wonboso Agathion Special Skill - Wind Walk Ability">
+	<skill id="23065" toLevel="1" name="Wonboso Agathion Special Skill - Wind Walk Ability">
 		<!-- Increases moving speed by 20 for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1183,16 +1347,18 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1525" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">20</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23066" levels="1" name="Daewoonso Agathion Special Skill - New Year's Gift Ability">
+	<skill id="23066" toLevel="1" name="Daewoonso Agathion Special Skill - New Year's Gift Ability">
 		<!-- Can receive a New Year's Gift. Reuse Delay 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -1201,14 +1367,12 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
-		<conditions msgId="2292">
-			<player agathionId="1526" />
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1229,7 +1393,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23067" levels="1" name="Pomona Agathion Cute Trick">
+	<skill id="23067" toLevel="1" name="Pomona Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1237,11 +1401,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1527" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23068" levels="1" name="Pomona Agathion Special Skill - Mental Shield Ability">
+	<skill id="23068" toLevel="1" name="Pomona Agathion Special Skill - Mental Shield Ability">
 		<!-- Increases resistance to hold/sleep/abnormal mental attacks by 50 for 10 minutes. Reuse Delay 1 hours. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -1252,8 +1416,8 @@
 		<hitTime>6000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1527" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
@@ -1263,11 +1427,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23069" levels="1" name="Threatening Roar">
+	<skill id="23069" toLevel="1" name="Threatening Roar">
 		<!-- Spirit's power: Decreases moving speed and Atk. Spd. by 80% for 10 seconds. -->
 		<icon>icon.skill1289</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
@@ -1280,13 +1444,19 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtkSpd">0.2</mul>
-				<mul stat="runSpd">0.2</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>-80</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-80</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23070" levels="1" name="Red Flame">
+	<skill id="23070" toLevel="1" name="Red Flame">
 		<!-- Spirit's power: Cannot damage the spirit for 10 seconds. Exclusive use for the Reckless Spirit of Fire. -->
 		<icon>icon.skill0211</icon>
 		<operateType>A2</operateType>
@@ -1300,7 +1470,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 	</skill>
-	<skill id="23071" levels="1" name="Blue Flame">
+	<skill id="23071" toLevel="1" name="Blue Flame">
 		<!-- Spirit's power: Cannot damage the spirit for 8 seconds. Exclusive use for the Spirit of Fire. -->
 		<icon>icon.skill0213</icon>
 		<operateType>A2</operateType>
@@ -1314,11 +1484,13 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 	</skill>
-	<skill id="23072" levels="1" name="Eva's Wrath">
+	<skill id="23072" toLevel="1" name="Eva's Wrath">
 		<!-- You are endowed with the spirit of Eva's Wrath for the next 70 seconds. This allows you to do damage to a Spirit of Fire. -->
 		<icon>BranchSys.icon.br_power_of_eva_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>70</abnormalTime>
 		<abnormalType>BR_EVENT_BUF2</abnormalType>
@@ -1332,7 +1504,7 @@
 			<effect name="Buff" />
 		</effects>
 	</skill>
-	<skill id="23073" levels="1" name="Switch Mode">
+	<skill id="23073" toLevel="1" name="Switch Mode">
 		<!-- State to switch the spirit's mode. Switches to counter-attack mode or deadly mode. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -1344,7 +1516,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 	</skill>
-	<skill id="23074" levels="1" name="Icy Air Explosion">
+	<skill id="23074" toLevel="1" name="Icy Air Explosion">
 		<!-- For 4 seconds, damage inflicted on the spirit doubles. -->
 		<icon>icon.skill0279</icon>
 		<operateType>A2</operateType>
@@ -1356,7 +1528,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 	</skill>
-	<skill id="23075" levels="1" name="Flame Shock">
+	<skill id="23075" toLevel="1" name="Flame Shock">
 		<!-- Spirit's power: Loses the target. -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -1364,7 +1536,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23076" levels="1" name="Weaver Agathion Cute Trick">
+	<skill id="23076" toLevel="1" name="Weaver Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1372,15 +1544,16 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1528" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23077" levels="1" name="Weaver Agathion Special Skill - Power of the Golden Calf">
+	<skill id="23077" toLevel="1" name="Weaver Agathion Special Skill - Power of the Golden Calf">
 		<!-- For 20 minutes, receives help from the Golden Calf. Increases party members' Max HP by 60%, Max MP by 60%, Max CP by 60%, physical P. Def. by 30%, magic M. Def. by 30%, moving speed by 30, and physical P. Atk. by 20%. Decreases MP consumption during skill use by 10%. Reuse delay 5 minutes. Consumes 1 Girl's Soul Ore during skill use. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
-		<targetType>PARTY</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>PARTY</affectScope>
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>BR_EVENT_BUF5</abnormalType>
@@ -1395,29 +1568,68 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>300000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1528" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.6</mul>
-				<mul stat="maxMp">1.6</mul>
-				<mul stat="maxCp">1.6</mul>
-				<mul stat="pDef">1.3</mul>
-				<mul stat="mDef">1.3</mul>
-				<add stat="runSpd">30</add>
-				<mul stat="pAtk">1.2</mul>
-				<mul stat="physicalMpConsumeRate">0.9</mul>
-				<mul stat="magicalMpConsumeRate">0.9</mul>
-				<mul stat="danceMpConsumeRate">0.9</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>60</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>60</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>60</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23078" levels="1" name="Weaver Agathion Special Skill - Flute Sound">
+	<skill id="23078" toLevel="1" name="Weaver Agathion Special Skill - Flute Sound">
 		<!-- For 20 minutes, through the magic of the mysterious flute sound, increases Max HP by 40%, Max MP by 40%, Max CP by 40%, physical P. Def. by 30%, magic M. Def. by 30%, moving speed by 20, and M. Atk. by 45%. Decreases MP consumption during skill use by 10%. Reuse delay 5 minutes. Consumes 1 Girl's Soul Ore during skill use. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
-		<targetType>PARTY</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>PARTY</affectScope>
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>BR_EVENT_BUF5</abnormalType>
@@ -1432,25 +1644,63 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>300000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="1528" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="maxCp">1.4</mul>
-				<mul stat="pDef">1.3</mul>
-				<mul stat="mDef">1.3</mul>
-				<add stat="runSpd">20</add>
-				<mul stat="mAtk">1.45</mul>
-				<mul stat="physicalMpConsumeRate">0.9</mul>
-				<mul stat="magicalMpConsumeRate">0.85</mul>
-				<mul stat="danceMpConsumeRate">0.9</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23079" levels="1" name="Chon-chon Agathion Cute Trick">
+	<skill id="23079" toLevel="1" name="Chon-chon Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1458,11 +1708,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1529" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23080" levels="1" name="Chon-chon Agathion Special Skill - Great Warrior Soul Power">
+	<skill id="23080" toLevel="1" name="Chon-chon Agathion Special Skill - Great Warrior Soul Power">
 		<!-- For five minutes, the Great Spirit increases critical attack damage by 20%, P.Atk. by 10% and moving speed by 20%. Decreases the MP consumption of skills by 5%. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1475,20 +1725,38 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1529" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="critRate">1.2</mul>
-				<mul stat="critDmg">1.2</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23081" levels="1" name="Tang-tang Agathion Cute Trick">
+	<skill id="23081" toLevel="1" name="Tang-tang Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1496,11 +1764,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1530" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23082" levels="1" name="Tang-tang Agathion Special Skill - Great Wizard Soul Power">
+	<skill id="23082" toLevel="1" name="Tang-tang Agathion Special Skill - Great Wizard Soul Power">
 		<!-- For five minutes, the Great Spirit increases the casting speed by 20%, M.Atk. by 20%, M.Def. by 20%. Increases the probability of critical hits with magic attacks by 2% -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1513,20 +1781,38 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1530" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
-				<mul stat="mCritPower">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritPower</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23083" levels="1" name="Dancing Kid Agathion Cute Trick">
+	<skill id="23083" toLevel="1" name="Dancing Kid Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1534,11 +1820,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1531" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23084" levels="1" name="Dancing Kid Agathion Special Skill - Great Adventurer Soul Power">
+	<skill id="23084" toLevel="1" name="Dancing Kid Agathion Special Skill - Great Adventurer Soul Power">
 		<!-- For five minutes, the Great Spirit increases maximum HP by 20%, maximum MP by 20%, MP recovery bonus by 20%, HP recovery bonus by 20% and moving speed by 20% -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1551,20 +1837,38 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1531" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="regMp">1.2</mul>
-				<mul stat="runSpd">1.2</mul>
-				<mul stat="regHp">1.2</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23085" levels="1" name="Monkey King Agathion Cute Trick">
+	<skill id="23085" toLevel="1" name="Monkey King Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1572,11 +1876,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1532" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23086" levels="1" name="Monkey King Agathion Special Skill - Great Wizard Soul Power">
+	<skill id="23086" toLevel="1" name="Monkey King Agathion Special Skill - Great Wizard Soul Power">
 		<!-- For five minutes, the Great Spirit increases the casting speed by 20%, M.Atk. by 20%, M.Def. by 20%. Increases the probability of critical magic attacks by 2% -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1589,20 +1893,38 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1532" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
-				<mul stat="mCritPower">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritPower</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23087" levels="1" name="Utanka Agathion Cute Trick">
+	<skill id="23087" toLevel="1" name="Utanka Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1610,11 +1932,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1533" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23088" levels="1" name="Utanka Agathion Special Skill - Great Warrior Soul Power">
+	<skill id="23088" toLevel="1" name="Utanka Agathion Special Skill - Great Warrior Soul Power">
 		<!-- For five minutes, the Great Spirit increases critical attack damage by 20%, P.Atk. by 10% and P.Def. by 20%. Bestows the ability to recover HP equal to 5% of the melee damage -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1627,20 +1949,38 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1533" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="critRate">1.2</mul>
-				<mul stat="critDmg">1.2</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23089" levels="1" name="Bonus B Agathion Cute Trick">
+	<skill id="23089" toLevel="1" name="Bonus B Agathion Cute Trick">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1648,11 +1988,11 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1534" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="23090" levels="1" name="Bonus B Agathion Special Skill - Great Adventurer Soul Power">
+	<skill id="23090" toLevel="1" name="Bonus B Agathion Special Skill - Great Adventurer Soul Power">
 		<!-- For five minutes, the Great Spirit increases maximum HP by 20%, maximum MP by 20%, MP recovery bonus by 20%, HP recovery bonus by 20% and moving speed by 20% -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -1665,20 +2005,38 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="1534" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="regMp">1.2</mul>
-				<mul stat="runSpd">1.2</mul>
-				<mul stat="regHp">1.2</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23091" levels="1" name="Trick of Halloween Children">
+	<skill id="23091" toLevel="1" name="Trick of Halloween Children">
 		<!-- By trick of Halloween Children, increase max HP/MP/CP by 40% for 10 seconds. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -1695,12 +2053,12 @@
 		<trait>ETC</trait>
 		<effects>
 			<effect name="MaxCp">
-				<power>40</power>
-				<type>PER</type>
+				<amount>40</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="MaxHp">
-				<power>40</power>
-				<type>PER</type>
+				<amount>40</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="MpConsumePerLevel">
 				<power>40</power>
@@ -1708,7 +2066,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23092" levels="1" name="Jack O'Lantern Card">
+	<skill id="23092" toLevel="1" name="Jack O'Lantern Card">
 		<!-- Halloween Ghost Skill Presentation -->
 		<icon>BranchSys.icon.br_jack_ghost_i00</icon>
 		<operateType>A1</operateType>
@@ -1719,7 +2077,7 @@
 		<isMagic>2</isMagic>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23093" levels="1" name="Rotten Jack O'Lantern Card">
+	<skill id="23093" toLevel="1" name="Rotten Jack O'Lantern Card">
 		<!-- Halloween Ghost Skill Presentation -->
 		<icon>BranchSys.icon.br_rotten_jack_ghost_i00</icon>
 		<operateType>A1</operateType>
@@ -1730,11 +2088,11 @@
 		<isMagic>2</isMagic>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23094" levels="1" name="Jack O'Lantern Card - Confirm Skill">
+	<skill id="23094" toLevel="1" name="Jack O'Lantern Card - Confirm Skill">
 		<!-- Halloween Ghost Skill Presentation -->
 		<icon>BranchSys.icon.br_jack_ghost_i00</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>500</castRange>
 		<effectPoint>-1</effectPoint>
@@ -1742,11 +2100,11 @@
 		<isMagic>2</isMagic>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23095" levels="1" name="Rotten Jack O'Lantern Card - Confirm Skill">
+	<skill id="23095" toLevel="1" name="Rotten Jack O'Lantern Card - Confirm Skill">
 		<!-- Halloween Ghost Skill Presentation -->
 		<icon>BranchSys.icon.br_rotten_jack_ghost_i00</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>500</castRange>
 		<effectPoint>-1</effectPoint>
@@ -1754,10 +2112,10 @@
 		<isMagic>2</isMagic>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23096" levels="1" name="Halloween Defeat">
+	<skill id="23096" toLevel="1" name="Halloween Defeat">
 		<!-- Halloween Defeat Effect -->
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>500</castRange>
 		<effectPoint>-1</effectPoint>
@@ -1765,10 +2123,10 @@
 		<isMagic>2</isMagic>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23097" levels="1" name="First Consecutive Win">
+	<skill id="23097" toLevel="1" name="First Consecutive Win">
 		<!-- 1st Consecutive Win in Jack Game. -->
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>500</castRange>
 		<effectPoint>-1</effectPoint>
@@ -1776,10 +2134,10 @@
 		<isMagic>2</isMagic>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23098" levels="1" name="2nd Consecutive Win">
+	<skill id="23098" toLevel="1" name="2nd Consecutive Win">
 		<!-- 2nd Consecutive Win in Jack Game. -->
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>500</castRange>
 		<effectPoint>-1</effectPoint>
@@ -1787,10 +2145,10 @@
 		<isMagic>2</isMagic>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="23099" levels="1" name="Third Consecutive Win">
+	<skill id="23099" toLevel="1" name="Third Consecutive Win">
 		<!-- 3rd Consecutive Win in Jack Game. -->
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>500</castRange>
 		<effectPoint>-1</effectPoint>

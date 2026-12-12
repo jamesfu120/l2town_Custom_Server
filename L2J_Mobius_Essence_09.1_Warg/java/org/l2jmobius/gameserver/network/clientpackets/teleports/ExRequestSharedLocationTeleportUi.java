@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.teleports.ExShowSharedLocationTeleportUi;
 
 /**
+ * Handles the client request to display a shared location teleport user interface.<br>
+ * This packet is sent when a player interacts with a shared teleport point.<br>
+ * It allows the server to process and return the appropriate {@code ExShowSharedLocationTeleportUi} response.
  * @author NasSeKa
  */
 public class ExRequestSharedLocationTeleportUi extends ClientPacket

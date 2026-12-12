@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the calculation of physical attack damage bonuses during PvE raids.<br>
+ * It applies a percentage-based modifier to the character's stats specifically for raid content.
  * @author Mobius
  */
 public class PveRaidPhysicalAttackDamageBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code PveRaidPhysicalAttackDamageBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PveRaidPhysicalAttackDamageBonus(StatSet params)
 	{
 		super(params, Stat.PVE_RAID_PHYSICAL_ATTACK_DAMAGE);

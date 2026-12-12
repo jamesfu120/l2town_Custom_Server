@@ -20,8 +20,13 @@
  */
 package org.l2jmobius.gameserver.entity.item.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author Index
+ * Defines the primary categories for items available in the world exchange.<br>
+ * This enum is used to classify different types of tradeable goods.
+ * @author Index, Mobius
  */
 public enum WorldExchangeItemMainType
 {
@@ -33,26 +38,43 @@ public enum WorldExchangeItemMainType
 	
 	private final int _id;
 	
+	/**
+	 * Creates a new instance of {@code WorldExchangeItemMainType}.<br>
+	 * This constructor assigns the internal ID to the enum constant.
+	 * @param id The unique identifier for the item type.
+	 */
 	private WorldExchangeItemMainType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Returns the unique identifier for this {@code WorldExchangeItemMainType}.<br>
+	 * This value is used to map the enum to its corresponding database ID.
+	 * @return The integer ID of the item type.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
-	public static WorldExchangeItemMainType getWorldExchangeItemMainType(int id)
+	private static final Map<Integer, WorldExchangeItemMainType> BY_ID = new HashMap<>(values().length);
+	static
 	{
 		for (WorldExchangeItemMainType type : values())
 		{
-			if (type.getId() == id)
-			{
-				return type;
-			}
+			BY_ID.put(type.getId(), type);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves the {@code WorldExchangeItemMainType} based on a specific ID.<br>
+	 * This method looks up the type in the internal mapping.
+	 * @param id The unique identifier for the item type.
+	 * @return The corresponding {@code WorldExchangeItemMainType} or null if not found.
+	 */
+	public static WorldExchangeItemMainType getWorldExchangeItemMainType(int id)
+	{
+		return BY_ID.get(id);
 	}
 }

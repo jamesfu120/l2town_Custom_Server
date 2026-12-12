@@ -24,14 +24,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Take Up Arms (10562)
  * @URL https://l2wiki.com/Take_Up_Arms
- * @author NightBR
+ * @author NightBR, Mobius
  */
 public class Q10562_TakeUpArms extends Quest
 {
@@ -80,12 +80,22 @@ public class Q10562_TakeUpArms extends Quest
 			}
 			case "34362-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34362-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveItems(player, SOUL_SHOT_GRADE_R, 2500);
 				giveItems(player, BS_SHOT_GRADE_R, 2500);
@@ -93,12 +103,17 @@ public class Q10562_TakeUpArms extends Quest
 				giveItems(player, LA_VIE_EN_ROSES_NOBLE_BROOCH, 1);
 				giveItems(player, EMERALD, 1);
 				addExpAndSp(player, EXP, SP);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				htmltext = event;
 				break;
 			}
 			case "34413-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;

@@ -2966,7 +2966,7 @@
 		<acquire exp="32238" sp="7" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2193.05993690852" hpRegen="7.5" mp="1188.15896188159" mpRegen="2.7" />
-			<attack physical="804.65367965368" magical="378.90274609333" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="804.65367965368" magical="378.90274609333" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="272.193559864793" magical="199.07100199071" shield="131" shieldRate="20" />
 			<speed>
 				<walk ground="40" />
@@ -3042,7 +3042,7 @@
 		<acquire exp="33238" sp="7" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2244.16403785489" hpRegen="7.5" mp="1219.78913219789" mpRegen="2.7" />
-			<attack physical="833.333333333333" magical="392.175445316677" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="833.333333333333" magical="392.175445316677" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="277.065841802917" magical="203.019124610836" shield="131" shieldRate="20" />
 			<speed>
 				<walk ground="40" />
@@ -3116,7 +3116,7 @@
 		<acquire exp="39735" sp="9" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2193.05993690852" hpRegen="7.5" mp="1188.15896188159" mpRegen="2.7" />
-			<attack physical="811.066328307708" magical="378.90274609333" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="811.066328307708" magical="378.90274609333" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="272.193559864793" magical="199.07100199071" />
 			<speed>
 				<walk ground="80" />
@@ -3193,7 +3193,7 @@
 		<acquire exp="39735" sp="9" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2193.05993690852" hpRegen="7.5" mp="1188.15896188159" mpRegen="2.7" />
-			<attack physical="810.916678171021" magical="379.046349556157" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="810.916678171021" magical="379.046349556157" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="272.083288612214" magical="199.569926807729" shield="134" shieldRate="20" />
 			<speed>
 				<walk ground="80" />

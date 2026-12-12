@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Clan chat handler
+ * This class handles the logic for clan-specific chat messages.<br>
+ * It processes incoming {@code ChatType} requests to ensure only members of a specific clan can communicate within that channel.
  * @author durgus
  */
 public class ChatClan implements IChatHandler
@@ -34,6 +35,15 @@ public class ChatClan implements IChatHandler
 		ChatType.CLAN,
 	};
 	
+	/**
+	 * Handles chat messages sent within a clan.<br>
+	 * It checks if the {@code Player} is in a clan and not banned from chatting.<br>
+	 * If all conditions are met, it broadcasts the message to all online members of the clan.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name or ID of the chat target.
+	 * @param text The actual content of the message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -58,6 +68,11 @@ public class ChatClan implements IChatHandler
 		activeChar.getClan().broadcastCSToOnlineMembers(new CreatureSay(activeChar, type, activeChar.getName(), text), activeChar);
 	}
 	
+	/**
+	 * Retrieves the list of chat types supported by this handler.<br>
+	 * This method returns a static array of {@code ChatType}.
+	 * @return an array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

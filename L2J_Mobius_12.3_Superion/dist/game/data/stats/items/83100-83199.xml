@@ -762,10 +762,11 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<skills>
-			<skill id="13972" level="8" /> <!-- Sayha's Grace -->
-			<skill id="13973" level="8" /> <!-- Sayha's Encouragement -->
-			<skill id="13974" level="8" /> <!-- Sayha's Anger -->
-			<skill id="13970" level="20" /> <!-- Sayha's Enhanced Talisman Lv. 10 -->
+			<skill id="27789" level="8" /> <!-- Sayha's Grace -->
+			<skill id="27790" level="4" /> <!-- Sayha's Encouragement -->
+			<skill id="27791" level="8" /> <!-- Sayha's Anger -->
+			<skill id="27792" level="3" /> <!-- Sayha's Support -->
+			<skill id="27787" level="20" /> <!-- Sayha's Enhanced Talisman Lv. 10 -->
 		</skills>
 	</item>
 	<item id="83134" name="Ruler's Authority - Genesis" additionalName="Event" type="Armor">
@@ -1088,6 +1089,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39884" level="1" /> <!-- Magic Yut Stick Set -->
+		</skills>
 	</item>
 	<item id="83159" name="Valentine's Day Chocolate" additionalName="Event" type="EtcItem">
 		<!-- A holiday chocolate with 99% cocoa. <How to use>. Target Festival Fairy and use Chocolate to give it to her as a gift. -->
@@ -1099,6 +1103,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39885" level="1" /> <!-- Valentine's Day Chocolate -->
+		</skills>
 	</item>
 	<item id="83160" name="Blue Dragon's Lucky Coin" additionalName="Event" type="EtcItem">
 		<!-- A Lucky Coin given by Blue Dragon during the Yut game. <How to use>. Can be exchanged for various items at the Festival Fairy's shop. -->
@@ -1601,6 +1608,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="39615" level="1" /> <!-- Vitality Sustaining Rune -->
+		</skills>
 	</item>
 	<item id="83191" name="Sealed Fire Source Pack (25 pcs.)" type="EtcItem">
 		<!-- Double-click to obtain Sealed Fire Source (25 pcs.). -->

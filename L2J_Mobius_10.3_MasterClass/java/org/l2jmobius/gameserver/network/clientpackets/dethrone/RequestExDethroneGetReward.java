@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneGetReward;
 
 /**
+ * This packet is sent by the client to request rewards for an {@code ExDethrone} event.<br>
+ * It allows the server to identify which player is requesting the reward and process it accordingly.
  * @author CostyKiller
  */
 public class RequestExDethroneGetReward extends ClientPacket

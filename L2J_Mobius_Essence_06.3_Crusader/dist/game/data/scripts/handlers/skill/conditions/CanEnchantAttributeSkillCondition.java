@@ -26,12 +26,30 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if a creature meets the requirements to use an attribute enchantment skill.<br>
+ * This condition validates whether the {@code Creature} has the necessary attributes or stats.<br>
+ * It returns {@code true} if all specific criteria are met.
+ */
 public class CanEnchantAttributeSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if an enchantment can be applied.<br>
+	 * This constructor initializes the requirements using a set of statistics.
+	 * @param params The {@code StatSet} containing the required attributes.
+	 */
 	public CanEnchantAttributeSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates all requirements for executing the action.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the effect.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

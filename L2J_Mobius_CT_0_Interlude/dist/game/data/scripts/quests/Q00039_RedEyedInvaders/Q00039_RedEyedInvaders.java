@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Red-eyed Invaders (39)
+ */
 public class Q00039_RedEyedInvaders extends Quest
 {
 	// NPCs
@@ -94,16 +97,31 @@ public class Q00039_RedEyedInvaders extends Quest
 		{
 			case "30334-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 20))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30332-1.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "30332-3.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				takeItems(player, BLACK_BONE_NECKLACE, -1);
 				takeItems(player, RED_BONE_NECKLACE, -1);
@@ -111,6 +129,11 @@ public class Q00039_RedEyedInvaders extends Quest
 			}
 			case "30332-5.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				takeItems(player, INCENSE_POUCH, -1);
 				takeItems(player, GEM_OF_MAILLE, -1);
 				giveItems(player, GREEN_COLORED_LURE_HG, 60);

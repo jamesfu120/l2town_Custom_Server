@@ -21,16 +21,16 @@
 package org.l2jmobius.gameserver.util;
 
 /**
- * Utility class providing various methods for working with arrays.
+ * Helper methods for searching arrays.
  * @author Mobius
  */
 public class ArrayUtil
 {
 	/**
-	 * Checks if an int array contains a specific value.
+	 * Returns whether the array contains the given value.
 	 * @param array the array to search
-	 * @param value the value to look for
-	 * @return true if the value is found in the array, false otherwise
+	 * @param value the value to find
+	 * @return {@code true} if found, {@code false} otherwise
 	 */
 	public static boolean contains(int[] array, int value)
 	{
@@ -46,10 +46,10 @@ public class ArrayUtil
 	}
 	
 	/**
-	 * Checks if an Object array contains a specific value.
+	 * Returns whether the array contains the given object, handling {@code null} and equality.
 	 * @param array the array to search
-	 * @param value the value to look for
-	 * @return true if the value is found in the array, false otherwise
+	 * @param value the object to find
+	 * @return {@code true} if found, {@code false} otherwise
 	 */
 	public static boolean contains(Object[] array, Object value)
 	{
@@ -78,11 +78,11 @@ public class ArrayUtil
 	}
 	
 	/**
-	 * Checks if a String array contains a specific value.
+	 * Returns whether the array contains the given string, optionally ignoring case.
 	 * @param array the array to search
-	 * @param value the string to look for
-	 * @param ignoreCase true to ignore case during comparison, false for case-sensitive comparison
-	 * @return true if the value is found in the array, false otherwise
+	 * @param value the string to find
+	 * @param ignoreCase {@code true} to ignore case, {@code false} for an exact match
+	 * @return {@code true} if found, {@code false} otherwise
 	 */
 	public static boolean contains(String[] array, String value, boolean ignoreCase)
 	{

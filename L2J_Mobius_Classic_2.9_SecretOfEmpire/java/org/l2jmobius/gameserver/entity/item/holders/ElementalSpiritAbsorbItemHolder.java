@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.holders;
 
 /**
+ * This class handles the data and logic for items that absorb elemental spirits.<br>
+ * It manages how these specific items interact with the game world.
  * @author JoeAlisson
  */
 public class ElementalSpiritAbsorbItemHolder
@@ -28,17 +30,33 @@ public class ElementalSpiritAbsorbItemHolder
 	private final int _id;
 	private final int _experience;
 	
+	/**
+	 * Creates a new instance of {@code ElementalSpiritAbsorbItemHolder}.<br>
+	 * This constructor initializes the item ID and the experience amount.
+	 * @param itemId The unique identifier for the item.
+	 * @param experience The amount of experience associated with the item.
+	 */
 	public ElementalSpiritAbsorbItemHolder(int itemId, int experience)
 	{
 		_id = itemId;
 		_experience = experience;
 	}
 	
+	/**
+	 * Returns the unique identifier for this item.<br>
+	 * This value is retrieved from the internal {@code _id} field.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the amount of experience associated with this item.<br>
+	 * This value is stored as an {@code int}.
+	 * @return The total experience value.
+	 */
 	public int getExperience()
 	{
 		return _experience;

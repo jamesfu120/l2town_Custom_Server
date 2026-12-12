@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.herobook.ExHeroBookChargeProb;
 
 /**
+ * This packet is sent by the client to request the probability of charging a Hero Book.<br>
+ * It allows the server to calculate and return the success rate for the charging process.
  * @author Atronic
  */
 public class RequestHeroBookChargeProb extends ClientPacket

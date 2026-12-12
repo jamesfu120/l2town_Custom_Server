@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request opening a specific slot in the steadybox.<br>
+ * It allows the player to interact with their inventory storage.
  * @author Serenitty
  */
 public class RequestSteadyOpenSlot extends ClientPacket
@@ -34,7 +36,6 @@ public class RequestSteadyOpenSlot extends ClientPacket
 	protected void readImpl()
 	{
 		_slotId = readInt();
-		
 	}
 	
 	@Override

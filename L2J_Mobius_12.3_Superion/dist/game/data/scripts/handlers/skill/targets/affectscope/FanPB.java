@@ -32,11 +32,22 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Fan point blank affect scope implementation. Gathers objects in a certain angle of circular area around yourself without taking target into account.
+ * Implements a fan-shaped point-blank effect scope.<br>
+ * It gathers objects within a specific angle of a circular area around the caster.<br>
+ * This handler does not take a specific target into account.
  * @author Nik
  */
 public class FanPB implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all creatures affected by the skill's fan area.<br>
+	 * It filters targets based on distance, angle, visibility, and life status.<br>
+	 * The action is performed on each valid creature found.
+	 * @param creature The source {@code Creature} casting the skill.
+	 * @param target The primary {@code WorldObject} targeted by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action The {@code Consumer} to execute for each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -98,6 +109,11 @@ public class FanPB implements IAffectScopeHandler
 		});
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This method identifies the area of effect as {@code FAN_PB}.
+	 * @return The {@code AffectScope} enum value representing the fan point blank type.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

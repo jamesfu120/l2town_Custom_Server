@@ -25,17 +25,35 @@ import java.util.StringTokenizer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Represents a specific type of doorman NPC for fort instances.<br>
+ * This class handles the logic for players entering or interacting with fort areas.
+ */
 public class FortDoorman extends Doorman
 {
+	/**
+	 * Creates a new {@code FortDoorman} instance.<br>
+	 * This constructor initializes the doorman using a specific template.<br>
+	 * It sets the entity type to {@code InstanceType.FortDoorman}.
+	 * @param template The {@code NpcTemplate} used to create this doorman.
+	 */
 	public FortDoorman(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.FortDoorman);
 	}
 	
+	/**
+	 * Displays a chat window to the specified player.<br>
+	 * The content of the window depends on the player's clan and siege status.<br>
+	 * It sends an {@code ActionFailed} packet before showing the HTML message.
+	 * @param player The {@code Player} who will see the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
@@ -59,6 +77,13 @@ public class FortDoorman extends Doorman
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Opens specific doors for a player based on a command string.<br>
+	 * This method parses the {@code command} to identify door IDs.<br>
+	 * It then calls the open method on the fort for each ID found.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param command A {@code String} containing the instructions to open doors.
+	 */
 	@Override
 	protected void openDoors(Player player, String command)
 	{
@@ -71,6 +96,13 @@ public class FortDoorman extends Doorman
 		}
 	}
 	
+	/**
+	 * Closes specific doors for a player based on a command.<br>
+	 * This method parses the {@code command} string to identify door IDs.<br>
+	 * It then calls the close method on each identified door.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param command The raw command string containing the door identifiers.
+	 */
 	@Override
 	protected void closeDoors(Player player, String command)
 	{
@@ -83,12 +115,34 @@ public class FortDoorman extends Doorman
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} belongs to the clan that owns the fort.<br>
+	 * This method verifies that both the player and the fort have valid owners.<br>
+	 * It compares the unique IDs of the clans.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is in the owner clan, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean isOwnerClan(Player player)
 	{
-		return (player.getClan() != null) && (getFort() != null) && (getFort().getOwnerClan() != null) && (player.getClanId() == getFort().getOwnerClan().getId());
+		final Fort fort = getFort();
+		if ((player.getClan() != null) && (fort != null))
+		{
+			final Clan ownerClan = fort.getOwnerClan();
+			if (ownerClan != null)
+			{
+				return player.getClanId() == ownerClan.getId();
+			}
+		}
+		
+		return false;
 	}
 	
+	/**
+	 * Checks if the current fort is currently under siege.<br>
+	 * This method retrieves the status from the associated zone.
+	 * @return {@code true} if the zone is active, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean isUnderSiege()
 	{

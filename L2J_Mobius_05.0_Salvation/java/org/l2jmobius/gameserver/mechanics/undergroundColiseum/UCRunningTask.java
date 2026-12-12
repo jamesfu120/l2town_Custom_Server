@@ -23,10 +23,19 @@ package org.l2jmobius.gameserver.mechanics.undergroundColiseum;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This class handles the background execution of tasks related to the Underground Coliseum.<br>
+ * It implements {@code Runnable} to process game logic asynchronously.
+ */
 public class UCRunningTask implements Runnable
 {
 	private final UCArena _arena;
 	
+	/**
+	 * Creates a new instance of {@code UCRunningTask}.<br>
+	 * This constructor initializes the task with a specific arena.
+	 * @param arena The {@code UCArena} used by this task.
+	 */
 	public UCRunningTask(UCArena arena)
 	{
 		_arena = arena;
@@ -41,11 +50,12 @@ public class UCRunningTask implements Runnable
 		UCTeam winnerTeam = null;
 		for (UCTeam team : _arena.getTeams())
 		{
-			if (team.getStatus() == UCTeam.WIN)
+			final byte status = team.getStatus();
+			if (status == UCTeam.WIN)
 			{
 				winnerTeam = team;
 			}
-			else if (team.getStatus() == UCTeam.FAIL)
+			else if (status == UCTeam.FAIL)
 			{
 				team.cleanUp();
 			}
@@ -59,13 +69,14 @@ public class UCRunningTask implements Runnable
 		
 		if (winnerTeam != null)
 		{
-			if (!_arena.getWaitingList().isEmpty())
+			final List<UCWaiting> waitingList = _arena.getWaitingList();
+			if (!waitingList.isEmpty())
 			{
 				final UCTeam other = winnerTeam.getOtherTeam();
-				final UCWaiting otherWaiting = _arena.getWaitingList().get(0);
+				final UCWaiting otherWaiting = waitingList.get(0);
 				other.setParty(otherWaiting.getParty());
 				other.setRegisterTime(otherWaiting.getRegisterMillis());
-				_arena.getWaitingList().remove(0);
+				waitingList.remove(0);
 				_arena.prepareStart();
 				return;
 			}

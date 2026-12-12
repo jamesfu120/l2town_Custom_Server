@@ -29,13 +29,20 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Artisan (418)
+ */
 public class Q00418_PathOfTheArtisan extends Quest
 {
 	// NPCs
 	private static final int SILVERA = 30527;
 	private static final int KLUTO = 30317;
 	private static final int PINTER = 30298;
-	private static final int LOCKIRIN = 30531;
+	
+	// Monsters
+	private static final int VUKU_ORC_FIGHTER = 20017;
+	private static final int BOOGLE_RATMAN = 20389;
+	private static final int BOOGLE_RATMAN_LEADER = 20390;
 	
 	// Items
 	private static final int SILVERA_RING = 1632;
@@ -49,32 +56,37 @@ public class Q00418_PathOfTheArtisan extends Quest
 	private static final int STOLEN_SECRET_BOX = 1640;
 	private static final int SECRET_BOX = 1641;
 	
+	// Misc
+	private static final String FIRST_ATTACKER = "FIRST_ATTACKER";
+	
 	public Q00418_PathOfTheArtisan()
 	{
 		super(418, "Path to an Artisan");
 		registerQuestItems(SILVERA_RING, FIRST_PASS_CERTIFICATE, SECOND_PASS_CERTIFICATE, BOOGLE_RATMAN_TOOTH, BOOGLE_RATMAN_LEADER_TOOTH, KLUTO_LETTER, FOOTPRINT_OF_THIEF, STOLEN_SECRET_BOX, SECRET_BOX);
 		addStartNpc(SILVERA);
-		addTalkId(SILVERA, KLUTO, PINTER, LOCKIRIN);
-		addKillId(20389, 20390, 20017);
+		addTalkId(SILVERA, KLUTO, PINTER);
+		addAttackId(BOOGLE_RATMAN, BOOGLE_RATMAN_LEADER, VUKU_ORC_FIGHTER);
+		addKillId(BOOGLE_RATMAN, BOOGLE_RATMAN_LEADER, VUKU_ORC_FIGHTER);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState st = getQuestState(player, false);
 		if (st == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "30527-05.htm":
 			{
-				if (player.getPlayerClass() != PlayerClass.DWARVEN_FIGHTER)
+				final PlayerClass playerClass = player.getPlayerClass();
+				if (playerClass != PlayerClass.DWARVEN_FIGHTER)
 				{
-					htmltext = (player.getPlayerClass() == PlayerClass.ARTISAN) ? "30527-02a.htm" : "30527-02.htm";
+					htmltext = (playerClass == PlayerClass.ARTISAN) ? "30527-02a.htm" : "30527-02.htm";
 				}
 				else if (player.getLevel() < 19)
 				{
@@ -84,85 +96,82 @@ public class Q00418_PathOfTheArtisan extends Quest
 				{
 					htmltext = "30527-04.htm";
 				}
+				else
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "30527-06.htm":
 			{
-				st.startQuest();
-				giveItems(player, SILVERA_RING, 1);
-				break;
-			}
-			case "30527-08a.htm":
-			{
-				st.setCond(3, true);
-				takeItems(player, BOOGLE_RATMAN_LEADER_TOOTH, -1);
-				takeItems(player, BOOGLE_RATMAN_TOOTH, -1);
-				takeItems(player, SILVERA_RING, 1);
-				giveItems(player, FIRST_PASS_CERTIFICATE, 1);
-				break;
-			}
-			case "30527-08b.htm":
-			{
-				st.setCond(8, true);
-				takeItems(player, BOOGLE_RATMAN_LEADER_TOOTH, -1);
-				takeItems(player, BOOGLE_RATMAN_TOOTH, -1);
-				takeItems(player, SILVERA_RING, 1);
+				// Retail only offers this page behind the checks above, so repeat the whole gate here.
+				if (st.isCreated() && (player.getPlayerClass() == PlayerClass.DWARVEN_FIGHTER) && (player.getLevel() >= 19) && !hasQuestItems(player, FINAL_PASS_CERTIFICATE))
+				{
+					st.startQuest();
+					giveItems(player, SILVERA_RING, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30317-04.htm":
 			case "30317-07.htm":
 			{
-				st.setCond(4, true);
-				giveItems(player, KLUTO_LETTER, 1);
+				if (hasQuestItems(player, FIRST_PASS_CERTIFICATE) && !hasQuestItems(player, KLUTO_LETTER))
+				{
+					st.setCond(4, true);
+					giveItems(player, KLUTO_LETTER, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30317-10.htm":
-			{
-				takeItems(player, FIRST_PASS_CERTIFICATE, 1);
-				takeItems(player, SECOND_PASS_CERTIFICATE, 1);
-				takeItems(player, SECRET_BOX, 1);
-				giveItems(player, FINAL_PASS_CERTIFICATE, 1);
-				addExpAndSp(player, 3200, 6980);
-				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
-				st.exitQuest(true, true);
-				break;
-			}
 			case "30317-12.htm":
-			case "30531-05.htm":
 			{
-				takeItems(player, FIRST_PASS_CERTIFICATE, 1);
-				takeItems(player, SECOND_PASS_CERTIFICATE, 1);
-				takeItems(player, SECRET_BOX, 1);
-				giveItems(player, FINAL_PASS_CERTIFICATE, 1);
-				addExpAndSp(player, 3200, 3490);
-				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
-				st.exitQuest(true, true);
+				if (hasQuestItems(player, FIRST_PASS_CERTIFICATE, SECOND_PASS_CERTIFICATE, SECRET_BOX))
+				{
+					takeItems(player, FIRST_PASS_CERTIFICATE, -1);
+					takeItems(player, SECOND_PASS_CERTIFICATE, -1);
+					takeItems(player, SECRET_BOX, -1);
+					giveItems(player, FINAL_PASS_CERTIFICATE, 1);
+					addExpAndSp(player, 3200, 2790);
+					player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
+					st.exitQuest(true, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30298-03.htm":
 			{
-				st.setCond(5, true);
-				takeItems(player, KLUTO_LETTER, -1);
-				giveItems(player, FOOTPRINT_OF_THIEF, 1);
+				if (hasQuestItems(player, KLUTO_LETTER))
+				{
+					st.setCond(5, true);
+					takeItems(player, KLUTO_LETTER, -1);
+					giveItems(player, FOOTPRINT_OF_THIEF, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30298-06.htm":
 			{
-				st.setCond(7, true);
-				takeItems(player, FOOTPRINT_OF_THIEF, -1);
-				takeItems(player, STOLEN_SECRET_BOX, -1);
-				giveItems(player, SECOND_PASS_CERTIFICATE, 1);
-				giveItems(player, SECRET_BOX, 1);
+				if (hasQuestItems(player, FOOTPRINT_OF_THIEF, STOLEN_SECRET_BOX))
+				{
+					st.setCond(7, true);
+					takeItems(player, FOOTPRINT_OF_THIEF, -1);
+					takeItems(player, STOLEN_SECRET_BOX, -1);
+					giveItems(player, SECOND_PASS_CERTIFICATE, 1);
+					giveItems(player, SECRET_BOX, 1);
+					htmltext = event;
+				}
 				break;
 			}
-			case "31963-05.htm":
+			case "30298-02.htm":
+			case "30317-02.htm":
+			case "30317-03.htm":
+			case "30317-05.htm":
+			case "30317-06.htm":
+			case "30317-11.htm":
 			{
-				st.setCond(11, true);
-				break;
-			}
-			case "31963-07.htm":
-			{
-				st.setCond(12, true);
+				htmltext = event;
 				break;
 			}
 		}
@@ -180,7 +189,10 @@ public class Q00418_PathOfTheArtisan extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = "30527-01.htm";
+				if (npc.getId() == SILVERA)
+				{
+					htmltext = "30527-01.htm";
+				}
 				break;
 			}
 			case State.STARTED:
@@ -197,14 +209,15 @@ public class Q00418_PathOfTheArtisan extends Quest
 						else if (cond == 2)
 						{
 							htmltext = "30527-08.htm";
+							st.setCond(3, true);
+							takeItems(player, BOOGLE_RATMAN_LEADER_TOOTH, -1);
+							takeItems(player, BOOGLE_RATMAN_TOOTH, -1);
+							takeItems(player, SILVERA_RING, -1);
+							giveItems(player, FIRST_PASS_CERTIFICATE, 1);
 						}
 						else if (cond == 3)
 						{
 							htmltext = "30527-09.htm";
-						}
-						else if (cond == 8)
-						{
-							htmltext = "30527-09a.htm";
 						}
 						break;
 					}
@@ -244,14 +257,6 @@ public class Q00418_PathOfTheArtisan extends Quest
 						}
 						break;
 					}
-					case LOCKIRIN:
-					{
-						if (cond == 10)
-						{
-							htmltext = "30531-01.htm";
-						}
-						break;
-					}
 				}
 				break;
 			}
@@ -261,17 +266,38 @@ public class Q00418_PathOfTheArtisan extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	public void onAttack(Npc npc, Player player, int damage, boolean isPet)
 	{
+		// Retail tags the first attacker and voids the drop as soon as anyone else joins in.
 		final QuestState st = getQuestState(player, false);
 		if ((st == null) || !st.isStarted())
 		{
 			return;
 		}
 		
+		if (npc.isScriptValue(0))
+		{
+			npc.setScriptValue(1);
+			npc.getVariables().set(FIRST_ATTACKER, player.getObjectId());
+		}
+		else if (npc.isScriptValue(1) && (npc.getVariables().getInt(FIRST_ATTACKER) != player.getObjectId()))
+		{
+			npc.setScriptValue(2);
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isPet)
+	{
+		final QuestState st = getQuestState(player, false);
+		if ((st == null) || !st.isStarted() || !npc.isScriptValue(1))
+		{
+			return;
+		}
+		
 		switch (npc.getId())
 		{
-			case 20389:
+			case BOOGLE_RATMAN:
 			{
 				if (st.isCond(1) && (getRandom(10) < 7))
 				{
@@ -291,7 +317,7 @@ public class Q00418_PathOfTheArtisan extends Quest
 				}
 				break;
 			}
-			case 20390:
+			case BOOGLE_RATMAN_LEADER:
 			{
 				if (st.isCond(1) && (getRandom(10) < 5))
 				{
@@ -311,7 +337,7 @@ public class Q00418_PathOfTheArtisan extends Quest
 				}
 				break;
 			}
-			case 20017:
+			case VUKU_ORC_FIGHTER:
 			{
 				if (st.isCond(5) && (getRandom(10) < 2))
 				{

@@ -16,7 +16,6 @@
 		</stats>
 		<skills>
 			<skill id="36364" level="2" /> <!-- Dark Dragon's Radiant Cloak: Base Effect -->
-			<skill id="37211" level="1" /> <!-- +0 Dark Dragon's Radiant Cloak: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="83601" name="Antharas' Cloak (Death Knight)" type="Armor">
@@ -508,6 +507,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39916" level="1" /> <!-- Frog Flute -->
+		</skills>
 	</item>
 	<item id="83625" name="Kit: Crystal of Dawn" type="EtcItem">
 		<!-- Double-click to obtain 1 to 3 Crystals of Dawn with a certain chance. -->
@@ -719,12 +721,13 @@
 		<stats>
 		</stats>
 		<skills>
+			<skill id="27789" level="8" /> <!-- Sayha's Grace -->
+			<skill id="27790" level="4" /> <!-- Sayha's Encouragement -->
+			<skill id="27791" level="8" /> <!-- Sayha's Anger -->
+			<skill id="27792" level="3" /> <!-- Sayha's Support -->
 			<skill id="13569" level="4" /> <!-- Epic Talisman -->
-			<skill id="36277" level="11" /> <!-- +10 Heavenly Talisman: Enchant Effect -->
-			<skill id="35397" level="20" /> <!-- Enhanced Talisman of Protection Lv. 10 -->
-			<skill id="13972" level="8" /> <!-- Sayha's Grace -->
-			<skill id="13973" level="8" /> <!-- Sayha's Encouragement -->
-			<skill id="13974" level="8" /> <!-- Sayha's Anger -->
+			<skill id="36315" level="11" /> <!-- Epic Talisman: Enchant Effect -->
+			<skill id="27787" level="20" /> <!-- Sayha's Enhanced Talisman Lv. 10 -->
 			<skill id="37218" level="1" type="ON_EQUIP" /> <!-- Talisman of Abundance -->
 			<skill id="37219" level="1" type="ON_UNEQUIP" /> <!-- Remove Talisman of Abundance -->
 		</skills>
@@ -733,7 +736,6 @@
 		<!-- A talisman that glows with a mild inner light. <Enchanting>. Use Gran Kain's Scroll: Enchant Elysia's Accessories. -->
 		<set name="icon" val="icon.bm_sheen_talisman" />
 		<set name="default_action" val="EQUIP" />
-		<set name="armor_type" val="NONE" />
 		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="L" />
@@ -742,9 +744,6 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
-		<stats>
-		</stats>
 		<skills>
 			<skill id="37217" level="1" /> <!-- Talisman of Radiance -->
 			<skill id="37217" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Talisman of Radiance: Enchant Effect -->
@@ -1130,6 +1129,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39920" level="1" /> <!-- Maple Cake -->
+		</skills>
 	</item>
 	<item id="83656" name="Samurai Special Armor" additionalName="Basic" type="Armor">
 		<!-- Exclusive armor for the Samurai class. -->
@@ -1374,11 +1376,10 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83669" name="Talisman of Dawn" additionalName="Not for foreign partners" type="Armor">
+	<item id="83669" name="Talisman of Dawn" additionalName="Elysia" type="Armor">
 		<!-- A talisman that glows with a mild red light. <Enchanting>. Use Gran Kain's Scroll: Enchant Elysia's Accessories. -->
 		<set name="icon" val="icon.bm_dusk_talisman" />
 		<set name="default_action" val="EQUIP" />
-		<set name="armor_type" val="NONE" />
 		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="L" />
@@ -1386,9 +1387,6 @@
 		<set name="weight" val="150" />
 		<set name="enchant_enabled" val="true" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
-		<stats>
-		</stats>
 		<skills>
 			<skill id="37220" level="1" /> <!-- Talisman of Dawn -->
 			<skill id="37220" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Talisman of Dawn: Enchant Effect -->

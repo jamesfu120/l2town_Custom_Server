@@ -113,6 +113,11 @@ public class Q10294_SporeInfestedPlace extends Quest
 			}
 			case "30120-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				final ListenersContainer container = player;
 				container.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LEVEL_CHANGED, (OnPlayerLevelChanged levelChange) -> onLevelUp(levelChange, qs), this));
@@ -126,6 +131,11 @@ public class Q10294_SporeInfestedPlace extends Quest
 			}
 			case "30857-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2);
 				giveItems(player, SOE_SEA_OF_SPORES);
 				htmltext = event;

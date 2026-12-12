@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This packet is sent by the client to request specific configuration settings for a party match.<br>
+ * It allows the player to define their preferences before entering a {@code CommandChannelMatchingRoom}.
  * @author Mobius
  */
 public class RequestPartyMatchConfig extends ClientPacket

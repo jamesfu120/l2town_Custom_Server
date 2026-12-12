@@ -34,13 +34,16 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
- * This class manages all Guards in the world. It inherits all methods from Attackable and adds some more such as tracking PK and aggressive Monster.
+ * Represents a guard entity within the game world.<br>
+ * This class extends {@code Attackable} to provide specific behaviors for guards.<br>
+ * It includes additional logic for tracking {@code Player} PK status and aggressive monsters.
  */
 public class Guard extends Attackable
 {
 	/**
-	 * Creates a guard.
-	 * @param template the guard NPC template
+	 * Creates a new {@code Guard} instance based on the provided template.<br>
+	 * This constructor initializes the guard with its specific type.
+	 * @param template The {@code NpcTemplate} used to define the guard's properties.
 	 */
 	public Guard(NpcTemplate template)
 	{
@@ -48,6 +51,12 @@ public class Guard extends Attackable
 		setInstanceType(InstanceType.Guard);
 	}
 	
+	/**
+	 * Checks if the guard can be automatically attacked by a specific creature.<br>
+	 * This method evaluates monster types and faction rules to determine hostility.
+	 * @param attacker The {@code Creature} attempting to attack.
+	 * @return {@code true} if the attacker is allowed to auto-attack, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
@@ -59,7 +68,9 @@ public class Guard extends Attackable
 		if (FactionSystemConfig.FACTION_SYSTEM_ENABLED && FactionSystemConfig.FACTION_GUARDS_ENABLED && attacker.isPlayable())
 		{
 			final Player player = attacker.asPlayer();
-			if ((player.isGood() && getTemplate().isClan(FactionSystemConfig.FACTION_EVIL_TEAM_NAME)) || (player.isEvil() && getTemplate().isClan(FactionSystemConfig.FACTION_GOOD_TEAM_NAME)))
+			final boolean isGood = player.isGood();
+			final boolean isEvil = player.isEvil();
+			if ((isGood && getTemplate().isClan(FactionSystemConfig.FACTION_EVIL_TEAM_NAME)) || (isEvil && getTemplate().isClan(FactionSystemConfig.FACTION_GOOD_TEAM_NAME)))
 			{
 				return true;
 			}
@@ -68,6 +79,13 @@ public class Guard extends Attackable
 		return super.isAutoAttackable(attacker);
 	}
 	
+	/**
+	 * Applies damage to this entity from a specific attacker.<br>
+	 * This method also triggers AI behavior for nearby guards.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param damage The amount of damage to apply.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void addDamage(Creature attacker, int damage, Skill skill)
 	{
@@ -82,7 +100,9 @@ public class Guard extends Attackable
 	}
 	
 	/**
-	 * Set the home location of its GuardInstance.
+	 * This method is called when the entity is spawned into the world.<br>
+	 * It initializes the random walking behavior based on the template settings.<br>
+	 * It also activates the AI intention for the creature.
 	 */
 	@Override
 	public void onSpawn()
@@ -101,15 +121,11 @@ public class Guard extends Attackable
 	}
 	
 	/**
-	 * Return the pathfile of the selected HTML file in function of the GuardInstance Identifier and of the page number.<br>
-	 * <br>
-	 * <b><u>Format of the pathfile</u>:</b>
-	 * <ul>
-	 * <li>if page number = 0 : <b>data/html/guard/12006.htm</b> (npcId-page number)</li>
-	 * <li>if page number > 0 : <b>data/html/guard/12006-1.htm</b> (npcId-page number)</li>
-	 * </ul>
-	 * @param npcId The Identifier of the Npc whose text must be display
-	 * @param value The number of the page to display
+	 * Retrieves the file path for a specific guard HTML template.<br>
+	 * It constructs a path based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate templates.
+	 * @return A {@code String} containing the full path to the .htm file.
 	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
@@ -128,27 +144,11 @@ public class Guard extends Attackable
 	}
 	
 	/**
-	 * Manage actions when a player click on the GuardInstance.<br>
-	 * <br>
-	 * <b><u>Actions on first click on the GuardInstance (Select it)</u>:</b>
-	 * <ul>
-	 * <li>Set the GuardInstance as target of the Player player (if necessary)</li>
-	 * <li>Send a Server->Client packet MyTargetSelected to the Player player (display the select window)</li>
-	 * <li>Set the Player Intention to IDLE</li>
-	 * <li>Send a Server->Client packet ValidateLocation to correct the GuardInstance position and heading on the client</li>
-	 * </ul>
-	 * <br>
-	 * <b><u>Actions on second click on the GuardInstance (Attack it/Interact with it)</u>:</b>
-	 * <ul>
-	 * <li>If Player is in the _aggroList of the GuardInstance, set the Player Intention to ATTACK</li>
-	 * <li>If Player is NOT in the _aggroList of the GuardInstance, set the Player Intention to INTERACT (after a distance verification) and show message</li>
-	 * </ul>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>Client packet : Action, AttackRequest</li>
-	 * </ul>
-	 * @param player The Player that start an action on the GuardInstance
+	 * Handles the interaction logic between a {@code Player} and this guard.<br>
+	 * It determines if the player should attack or interact based on faction rules and aggro status.<br>
+	 * The method updates the player's target and sets their AI intention accordingly.
+	 * @param player The {@code Player} who performed the action.
+	 * @param interactValue A boolean indicating the initial interaction state.
 	 */
 	@Override
 	public void onAction(Player player, boolean interactValue)
@@ -176,7 +176,8 @@ public class Guard extends Attackable
 		}
 		
 		// Check if the Player already target the GuardInstance.
-		if (getObjectId() != player.getTargetId())
+		final int objectId = getObjectId();
+		if (objectId != player.getTargetId())
 		{
 			// Set the target of the Player player.
 			player.setTarget(this);
@@ -204,7 +205,7 @@ public class Guard extends Attackable
 					// Open a chat window on client with the text of the GuardInstance.
 					if (hasListener(EventType.ON_NPC_QUEST_START))
 					{
-						player.setLastQuestNpcObject(getObjectId());
+						player.setLastQuestNpcObject(objectId);
 					}
 					
 					if (hasListener(EventType.ON_NPC_FIRST_TALK))

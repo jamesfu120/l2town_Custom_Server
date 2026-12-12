@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00228_TestOfMagus;
 
@@ -30,7 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of Magus (228)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00228_TestOfMagus extends Quest
 {
@@ -145,10 +149,10 @@ public class Q00228_TestOfMagus extends Quest
 			{
 				if (hasQuestItems(player, GOLDEN_SEED_3RD))
 				{
-					takeItems(player, LILAC_CHARM, 1);
-					takeItems(player, GOLDEN_SEED_1ST, 1);
-					takeItems(player, GOLDEN_SEED_2ND, 1);
-					takeItems(player, GOLDEN_SEED_3RD, 1);
+					takeItems(player, LILAC_CHARM, -1);
+					takeItems(player, GOLDEN_SEED_1ST, -1);
+					takeItems(player, GOLDEN_SEED_2ND, -1);
+					takeItems(player, GOLDEN_SEED_3RD, -1);
 					giveItems(player, SCORE_OF_ELEMENTS, 1);
 					qs.setCond(5, true);
 					htmltext = event;
@@ -159,7 +163,7 @@ public class Q00228_TestOfMagus extends Quest
 			{
 				if (hasQuestItems(player, RUKALS_LETTER))
 				{
-					takeItems(player, RUKALS_LETTER, 1);
+					takeItems(player, RUKALS_LETTER, -1);
 					giveItems(player, PARINAS_LETTER, 1);
 					qs.setCond(2, true);
 					htmltext = event;
@@ -180,7 +184,7 @@ public class Q00228_TestOfMagus extends Quest
 			}
 			case "30612-02.html":
 			{
-				takeItems(player, PARINAS_LETTER, 1);
+				takeItems(player, PARINAS_LETTER, -1);
 				giveItems(player, LILAC_CHARM, 1);
 				qs.setCond(3, true);
 				htmltext = event;
@@ -434,7 +438,7 @@ public class Q00228_TestOfMagus extends Quest
 						{
 							giveAdena(player, 372154, true);
 							giveItems(player, MARK_OF_MAGUS, 1);
-							addExpAndSp(player, 2058244, 141240);
+							addExpAndSp(player, 1029122, 70620);
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
 							htmltext = "30629-12.html";
@@ -482,7 +486,7 @@ public class Q00228_TestOfMagus extends Quest
 								takeItems(player, ENCHANTED_GOLEM_POWDER, -1);
 								takeItems(player, ENCHANTED_IRON_GOLEM_SCRAP, -1);
 								giveItems(player, TONE_OF_EARTH, 1);
-								takeItems(player, SERPENT_CHARM, 1);
+								takeItems(player, SERPENT_CHARM, -1);
 								if (hasQuestItems(player, TONE_OF_FIRE, TONE_OF_WATER, TONE_OF_WIND))
 								{
 									qs.setCond(6, true);
@@ -521,7 +525,7 @@ public class Q00228_TestOfMagus extends Quest
 							{
 								takeItems(player, FLAME_CRYSTAL, -1);
 								giveItems(player, TONE_OF_FIRE, 1);
-								takeItems(player, SALAMANDER_CHARM, 1);
+								takeItems(player, SALAMANDER_CHARM, -1);
 								if (hasQuestItems(player, TONE_OF_WATER, TONE_OF_WIND, TONE_OF_EARTH))
 								{
 									qs.setCond(6, true);
@@ -553,7 +557,7 @@ public class Q00228_TestOfMagus extends Quest
 								takeItems(player, WYRMS_WINGBONE, -1);
 								takeItems(player, WINDSUS_MANE, -1);
 								giveItems(player, TONE_OF_WIND, 1);
-								takeItems(player, SYLPH_CHARM, 1);
+								takeItems(player, SYLPH_CHARM, -1);
 								if (hasQuestItems(player, TONE_OF_WATER, TONE_OF_FIRE, TONE_OF_EARTH))
 								{
 									qs.setCond(6, true);
@@ -592,7 +596,7 @@ public class Q00228_TestOfMagus extends Quest
 							{
 								takeItems(player, DAZZLING_DROP, -1);
 								giveItems(player, TONE_OF_WATER, 1);
-								takeItems(player, UNDINE_CHARM, 1);
+								takeItems(player, UNDINE_CHARM, -1);
 								if (hasQuestItems(player, TONE_OF_FIRE, TONE_OF_WIND, TONE_OF_EARTH))
 								{
 									qs.setCond(6, true);

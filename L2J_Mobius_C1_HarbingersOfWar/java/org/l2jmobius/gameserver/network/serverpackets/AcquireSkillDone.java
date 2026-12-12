@@ -25,12 +25,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to confirm that a skill has been successfully acquired.<br>
+ * It informs the player that their skill list has been updated.
  * @author Mobius
  */
 public class AcquireSkillDone extends ServerPacket
 {
 	public static final AcquireSkillDone STATIC_PACKET = new AcquireSkillDone();
 	
+	/**
+	 * This is a private constructor for the {@code AcquireSkillDone} class.<br>
+	 * It is used to instantiate the packet object internally.
+	 */
 	private AcquireSkillDone()
 	{
 	}

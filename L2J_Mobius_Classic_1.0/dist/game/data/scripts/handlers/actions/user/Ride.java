@@ -21,11 +21,20 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IActionUserHandler;
 
 /**
- * Mount/Dismount player action handler.
+ * Handles the logic for players mounting and dismounting creatures.<br>
+ * This {@code Ride} class manages the interaction between a {@code Player} and their mount.
  * @author Nik
  */
 public class Ride implements IActionUserHandler
 {
+	/**
+	 * Handles the logic when a player performs an action.<br>
+	 * This method mounts the {@code Player} onto their pet.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param data The {@code ActionDataHolder} containing information about the action.
+	 * @param ctrlPressed True if the {@code Ctrl} key is held down, false otherwise.
+	 * @param shiftPressed True if the {@code Shift} key is held down, false otherwise.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

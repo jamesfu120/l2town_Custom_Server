@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the favorite status of a character style.<br>
+ * It is sent to the client to synchronize changes made to favored styles.
  * @author Brado
  */
 public class ExCharacterStyleUpdateFavorite extends ServerPacket
@@ -34,6 +36,11 @@ public class ExCharacterStyleUpdateFavorite extends ServerPacket
 	
 	private final byte _result;
 	
+	/**
+	 * Creates a new {@code ExCharacterStyleUpdateFavorite} packet.<br>
+	 * This constructor sets the success or failure status of the update.
+	 * @param result The byte value representing the operation result.
+	 */
 	public ExCharacterStyleUpdateFavorite(byte result)
 	{
 		_result = result;

@@ -68,6 +68,11 @@ public class Q00016_TheComingDarkness extends Quest
 		{
 			case "31517-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, CRYSTAL_OF_SEAL, 5);
 				break;

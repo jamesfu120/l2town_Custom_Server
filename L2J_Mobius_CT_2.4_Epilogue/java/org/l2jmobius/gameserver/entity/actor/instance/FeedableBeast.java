@@ -26,11 +26,20 @@ import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 // This class is here mostly for convenience and for avoidance of hardcoded IDs.
 // It refers to Beast (mobs) that can be attacked but can also be fed.
 // For example, the Beast Farm's Alpen Buffalo.
-// This class is only truly used by the handlers in order to check the correctness
-// of the target.  However, no additional tasks are needed, since they are all
-// handled by scripted AI.
+// This class is only used by handlers to verify target correctness, as all other tasks are managed by scripted AI.
+/**
+ * Represents a type of monster that can be fed by players.<br>
+ * This class is primarily used by handlers to verify targets for feeding actions.<br>
+ * It serves as a convenient way to identify specific creatures like the Alpen Buffalo without using hardcoded IDs.
+ */
 public class FeedableBeast extends Monster
 {
+	/**
+	 * Creates a new {@code FeedableBeast} instance.<br>
+	 * This constructor initializes the beast using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code FeedableBeast}.
+	 * @param template The {@code NpcTemplate} used to define the beast.
+	 */
 	public FeedableBeast(NpcTemplate template)
 	{
 		super(template);

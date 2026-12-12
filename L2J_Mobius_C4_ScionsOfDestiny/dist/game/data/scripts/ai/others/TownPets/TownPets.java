@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Town Pet AI
+ * This class handles the artificial intelligence for town pets.<br>
+ * It defines the behaviors and logic for these entities within the game world.
  * @author Mobius
  */
 public class TownPets extends Script
@@ -58,13 +59,26 @@ public class TownPets extends Script
 	// Misc
 	private static final int MOVE_INTERVAL = 5000;
 	
+	/**
+	 * Private constructor for the {@code TownPets} class.<br>
+	 * This constructor initializes the script by registering spawn IDs.<br>
+	 * It ensures that all required pets are loaded into the system.
+	 */
 	private TownPets()
 	{
 		addSpawnId(PETS);
 	}
 	
+	/**
+	 * Handles specific events for town pets.<br>
+	 * This method manages the movement logic when a {@code move} event occurs.<br>
+	 * It calculates a new random location and updates the NPC's intention.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} associated with the action.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc != null) && npc.isSpawned() && event.equals("move"))
 		{
@@ -73,30 +87,40 @@ public class TownPets extends Script
 				final Spawn spawn = npc.getSpawn();
 				final int locX = spawn.getX() + getRandom(-50, 50);
 				final int locY = spawn.getY() + getRandom(-50, 50);
-				final Location moveLocation = GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npc.getZ(), locX, locY, npc.getZ(), 0);
+				final int npcZ = npc.getZ();
+				final Location moveLocation = GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npcZ, locX, locY, npcZ, npc.getInstanceWorld());
 				if (npc.calculateDistance3D(moveLocation) > 20)
 				{
 					npc.getAI().setIntentionMoveTo(moveLocation);
 				}
 				
-				startQuestTimer("move", MOVE_INTERVAL, npc, null);
+				startScriptTimer("move", MOVE_INTERVAL, npc);
 			}
 			else
 			{
-				startQuestTimer("move", MOVE_INTERVAL * 3, npc, null);
+				startScriptTimer("move", MOVE_INTERVAL * 3, npc);
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is first created.<br>
+	 * It sets the NPC to a running state.<br>
+	 * It starts a movement timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRunning();
-		startQuestTimer("move", MOVE_INTERVAL, npc, null);
+		startScriptTimer("move", MOVE_INTERVAL, npc);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TownPets} class.<br>
+	 * It initializes a new instance of the {@code TownPets} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TownPets();

@@ -16,7 +16,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -44,7 +44,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -81,7 +81,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -118,7 +118,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -155,7 +155,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -192,7 +192,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -229,7 +229,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -266,7 +266,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -287,13 +287,13 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35408" level="67" type="Monster" name="Dietrich">
+	<npc id="35408" level="76" type="Monster" name="Dietrich">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<acquire exp="576" />
+		<acquire exp="577" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2758.05923328" hpRegen="8.5" mp="1540.8" mpRegen="3" />
-			<attack physical="824.422073095" magical="562.9734023" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="824.422073095" magical="562.9734023" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="323.78455" magical="236.93149" />
 			<speed>
 				<walk ground="70" />
@@ -320,13 +320,13 @@
 			<height normal="31" grown="38" />
 		</collision>
 	</npc>
-	<npc id="35409" level="67" type="Monster" name="Mikhail">
+	<npc id="35409" level="76" type="Monster" name="Mikhail">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<acquire exp="576" />
+		<acquire exp="577" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2758.05923328" hpRegen="8.5" mp="1540.8" mpRegen="3" />
-			<attack physical="824.422073095" magical="562.9734023" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="824.422073095" magical="562.9734023" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="323.78455" magical="236.93149" />
 			<speed>
 				<walk ground="70" />
@@ -353,13 +353,13 @@
 			<height normal="31" grown="38" />
 		</collision>
 	</npc>
-	<npc id="35410" level="70" type="Monster" name="Gustav">
+	<npc id="35410" level="78" type="Monster" name="Gustav">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="608" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="4137000" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="1334.07646169389" magical="151.247042312474" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1334.07646169389" magical="151.247042312474" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="70" />
@@ -385,7 +385,7 @@
 			<height normal="31" grown="38" />
 		</collision>
 	</npc>
-	<npc id="35411" level="65" type="Defender" name="Doom Servant">
+	<npc id="35411" level="73" type="Defender" name="Doom Servant">
 		<parameters>
 			<param name="MoveAroundSocial" value="130" />
 			<param name="MoveAroundSocial1" value="130" />
@@ -395,9 +395,9 @@
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="532" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2586.66898" hpRegen="8.5" mp="1442.4" mpRegen="3" />
-			<attack physical="752.73928" magical="514.02335" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="752.73928" magical="514.02335" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="310.02959" magical="226.8662" />
 			<speed>
 				<walk ground="15" />
@@ -429,7 +429,7 @@
 			<height normal="40" grown="48.5" />
 		</collision>
 	</npc>
-	<npc id="35412" level="66" type="Defender" name="Doom Guard">
+	<npc id="35412" level="74" type="Defender" name="Doom Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="130" />
 			<param name="MoveAroundSocial1" value="130" />
@@ -438,9 +438,9 @@
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="547" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2632.19636" hpRegen="8.5" mp="1475" mpRegen="3" />
-			<attack physical="773.81598" magical="528.41601" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="773.81598" magical="528.41601" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="314.65987" magical="230.25444" />
 			<speed>
 				<walk ground="15" />
@@ -472,7 +472,7 @@
 			<height normal="40" grown="48.5" />
 		</collision>
 	</npc>
-	<npc id="35413" level="67" type="Defender" name="Doom Archer">
+	<npc id="35413" level="75" type="Defender" name="Doom Archer">
 		<parameters>
 			<param name="MoveAroundSocial" value="157" />
 			<param name="MoveAroundSocial1" value="157" />
@@ -482,10 +482,10 @@
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="286" /> <!-- rhand: Eminence Bow -->
-		<acquire exp="561" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="40" />
@@ -518,7 +518,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="35414" level="68" type="Defender" name="Doom Trooper">
+	<npc id="35414" level="76" type="Defender" name="Doom Trooper">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -528,9 +528,9 @@
 		<sex>MALE</sex>
 		<equipment rhand="301" /> <!-- rhand: Scorpion -->
 		<acquire exp="577" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2758.05923328" hpRegen="8.5" mp="1540.8" mpRegen="3" />
-			<attack physical="824.422073095" magical="562.9734023" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="824.422073095" magical="562.9734023" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="323.78455" magical="236.93149" />
 			<speed>
 				<walk ground="50" />
@@ -562,7 +562,7 @@
 			<height normal="28" grown="33" />
 		</collision>
 	</npc>
-	<npc id="35415" level="69" type="Defender" name="Doom Warrior">
+	<npc id="35415" level="77" type="Defender" name="Doom Warrior">
 		<parameters>
 			<param name="MoveAroundSocial" value="215" />
 			<param name="MoveAroundSocial1" value="215" />
@@ -572,10 +572,10 @@
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="71" /> <!-- rhand: Flamberge -->
-		<acquire exp="593" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="592" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="40" />
@@ -607,7 +607,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35416" level="70" type="Defender" name="Doom Knight">
+	<npc id="35416" level="78" type="Defender" name="Doom Knight">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -617,9 +617,9 @@
 		<sex>MALE</sex>
 		<equipment rhand="1472" /> <!-- rhand: Dreadbane -->
 		<acquire exp="608" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="100" />
@@ -651,7 +651,7 @@
 			<height normal="45" grown="52" />
 		</collision>
 	</npc>
-	<npc id="35417" level="70" type="CastleDoorman" name="Doorman of Hell">
+	<npc id="35417" level="75" type="CastleDoorman" name="Doorman of Hell">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -660,9 +660,9 @@
 		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="80" />
@@ -682,7 +682,7 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="35418" level="70" type="CastleDoorman" name="Doorman of Hell">
+	<npc id="35418" level="75" type="CastleDoorman" name="Doorman of Hell">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -691,9 +691,9 @@
 		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="80" />
@@ -713,16 +713,16 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="35419" level="70" type="Folk" name="Hephaeston" title="Wyvern Manager">
+	<npc id="35419" level="75" type="Folk" name="Hephaeston" title="Wyvern Manager">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
 		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="80" />
@@ -742,7 +742,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="35420" level="70" type="Folk" name="Loken" title="Messenger">
+	<npc id="35420" level="75" type="Folk" name="Loken" title="Messenger">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -750,9 +750,9 @@
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="74" /> <!-- rhand: Katana -->
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="80" />
@@ -772,16 +772,16 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="35421" level="70" type="ClanHallManager" name="Biggerstaff" title="Steward">
+	<npc id="35421" level="75" type="ClanHallManager" name="Biggerstaff" title="Steward">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
 		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="80" />
@@ -801,13 +801,13 @@
 			<height normal="21" />
 		</collision>
 	</npc>
-	<npc id="35422" level="56" type="Folk" name="Flag of Winner">
+	<npc id="35422" level="75" type="Folk" name="Flag of Winner">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -831,13 +831,13 @@
 			<height normal="72" />
 		</collision>
 	</npc>
-	<npc id="35423" level="56" type="Folk" name="Red Flag">
+	<npc id="35423" level="75" type="Folk" name="Red Flag">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -861,13 +861,13 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="35424" level="56" type="Folk" name="Yellow Flag">
+	<npc id="35424" level="75" type="Folk" name="Yellow Flag">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -891,13 +891,13 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="35425" level="56" type="Folk" name="Green Flag">
+	<npc id="35425" level="75" type="Folk" name="Green Flag">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -921,13 +921,13 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="35426" level="56" type="Folk" name="Blue Flag">
+	<npc id="35426" level="75" type="Folk" name="Blue Flag">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -951,13 +951,13 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="35427" level="56" type="Folk" name="Purple Flag">
+	<npc id="35427" level="75" type="Folk" name="Purple Flag">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -981,13 +981,13 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="35428" level="60" type="Defender" name="Oel Mahum Berserker">
+	<npc id="35428" level="73" type="Defender" name="Oel Mahum Berserker">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire exp="6395" sp="247" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+		<acquire exp="6394" sp="247" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="70386.6449027313" hpRegen="8.5" mp="2143.56666666667" mpRegen="3" />
-			<attack physical="293.998763258434" magical="625.529276102317" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="293.998763258434" magical="625.529276102317" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1240.61871367051" magical="226.8662" />
 			<speed>
 				<walk ground="70" />
@@ -1007,13 +1007,13 @@
 			<height normal="38" />
 		</collision>
 	</npc>
-	<npc id="35429" level="60" type="Defender" name="Oel Mahum Scout">
+	<npc id="35429" level="73" type="Defender" name="Oel Mahum Scout">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire exp="6395" sp="247" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+		<acquire exp="6394" sp="247" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="31673.9902062291" hpRegen="8.5" mp="2143.56666666667" mpRegen="3" />
-			<attack physical="293.998763258434" magical="625.529276102317" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="293.998763258434" magical="625.529276102317" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1240.61871367051" magical="226.8662" />
 			<speed>
 				<walk ground="70" />
@@ -1033,13 +1033,13 @@
 			<height normal="38" />
 		</collision>
 	</npc>
-	<npc id="35430" level="60" type="Defender" name="Oel Mahum Leader">
+	<npc id="35430" level="73" type="Defender" name="Oel Mahum Leader">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire exp="6395" sp="247" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+		<acquire exp="6394" sp="247" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35193.3224513656" hpRegen="8.5" mp="2143.56666666667" mpRegen="3" />
-			<attack physical="293.998763258434" magical="625.529276102317" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="293.998763258434" magical="625.529276102317" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1240.61871367051" magical="226.8662" />
 			<speed>
 				<walk ground="70" />
@@ -1059,13 +1059,13 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="35431" level="60" type="Defender" name="Oel Mahum Cleric">
+	<npc id="35431" level="73" type="Defender" name="Oel Mahum Cleric">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire exp="6395" sp="247" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+		<acquire exp="6394" sp="247" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35193.3224513656" hpRegen="8.5" mp="2143.56666666667" mpRegen="3" />
-			<attack physical="293.998763258434" magical="625.529276102317" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="293.998763258434" magical="625.529276102317" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1240.61871367051" magical="226.8662" />
 			<speed>
 				<walk ground="70" />
@@ -1085,13 +1085,13 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="35432" level="60" type="Defender" name="Oel Mahum Thief">
+	<npc id="35432" level="73" type="Defender" name="Oel Mahum Thief">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire exp="6395" sp="247" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+		<acquire exp="6394" sp="247" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28154.6579610925" hpRegen="8.5" mp="2143.56666666667" mpRegen="3" />
-			<attack physical="293.998763258434" magical="625.529276102317" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="293.998763258434" magical="625.529276102317" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1240.61871367051" magical="226.8662" />
 			<speed>
 				<walk ground="70" />
@@ -1111,7 +1111,7 @@
 			<height normal="19" />
 		</collision>
 	</npc>
-	<npc id="35433" level="70" type="CastleDoorman" name="Inner Doorman">
+	<npc id="35433" level="75" type="CastleDoorman" name="Inner Doorman">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -1120,10 +1120,10 @@
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="70" />
@@ -1143,7 +1143,7 @@
 			<height normal="37" grown="44.5" />
 		</collision>
 	</npc>
-	<npc id="35434" level="70" type="CastleDoorman" name="Inner Doorman">
+	<npc id="35434" level="75" type="CastleDoorman" name="Inner Doorman">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -1152,10 +1152,10 @@
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="70" />
@@ -1175,7 +1175,7 @@
 			<height normal="37" grown="44.5" />
 		</collision>
 	</npc>
-	<npc id="35435" level="70" type="CastleDoorman" name="Outer Doorman">
+	<npc id="35435" level="75" type="CastleDoorman" name="Outer Doorman">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -1184,10 +1184,10 @@
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="70" />
@@ -1207,7 +1207,7 @@
 			<height normal="37" grown="44.5" />
 		</collision>
 	</npc>
-	<npc id="35436" level="70" type="CastleDoorman" name="Outer Doorman">
+	<npc id="35436" level="75" type="CastleDoorman" name="Outer Doorman">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -1216,10 +1216,10 @@
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="70" />
@@ -1239,17 +1239,17 @@
 			<height normal="37" grown="44.5" />
 		</collision>
 	</npc>
-	<npc id="35437" level="56" type="Folk" name="Messenger">
+	<npc id="35437" level="75" type="Folk" name="Messenger">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="70" />
@@ -1274,17 +1274,17 @@
 			<height normal="37" grown="44.5" />
 		</collision>
 	</npc>
-	<npc id="35438" level="56" type="ClanHallManager" name="Chamberlain">
+	<npc id="35438" level="75" type="ClanHallManager" name="Chamberlain">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="70" />
@@ -1316,13 +1316,42 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
 			<speed>
 				<walk ground="50" />
 				<run ground="1" />
+			</speed>
+		</stats>
+		<status attackable="false" canMove="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4416" level="14" /> <!-- Humans -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false" />
+		<collision>
+			<radius normal="8" />
+			<height normal="22" />
+		</collision>
+	</npc>
+	<npc id="35440" level="70" type="ClanHallDoorman" name="Daniel" title="Clan Hall Gatekeeper">
+		<parameters>
+			<param name="Is_Wyvern" value="1" />
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="120" />
+		</parameters>
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
+			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="295.91597" magical="216.53847" />
+			<speed>
+				<walk ground="50" />
+				<run ground="120" />
 			</speed>
 		</stats>
 		<status attackable="false" canMove="false" />
@@ -1344,7 +1373,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1367,43 +1396,13 @@
 	</npc>
 	<npc id="35442" level="70" type="ClanHallDoorman" name="Jacques" title="Clan Hall Gatekeeper">
 		<parameters>
+			<param name="Is_Wyvern" value="1" />
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
-			<param name="Is_Wyvern" value="1" />
-			<param name="item_baby_pet1" value="9882" /> <!-- Great Wolf Necklace -->
-			<param name="item_grown_pet1" value="10307" /> <!-- Great Snow Wolf Necklace -->
-			<param name="id_grown_pet1" value="14" />
-			<param name="class_id_baby_pet1" value="16025" /> <!-- Great Wolf -->
-			<param name="min_lv_pet1" value="55" />
-			<param name="check_min_lv_pet1" value="1" />
-			<param name="item_baby_pet2" value="4422" /> <!-- Dragon Bugle of Wind -->
-			<param name="item_grown_pet2" value="10308" /> <!-- Red Dragon Bugle of Wind -->
-			<param name="id_grown_pet2" value="15" />
-			<param name="class_id_baby_pet2" value="12526" /> <!-- Wind Strider -->
-			<param name="min_lv_pet2" value="55" />
-			<param name="check_min_lv_pet2" value="1" />
-			<param name="item_baby_pet3" value="4423" /> <!-- Dragon Bugle of Star -->
-			<param name="item_grown_pet3" value="10309" /> <!-- Red Dragon Bugle of Star -->
-			<param name="id_grown_pet3" value="16" />
-			<param name="class_id_baby_pet3" value="12527" /> <!-- Star Strider -->
-			<param name="min_lv_pet3" value="55" />
-			<param name="check_min_lv_pet3" value="1" />
-			<param name="item_baby_pet4" value="4424" /> <!-- Dragon Bugle of Twilight -->
-			<param name="item_grown_pet4" value="10310" /> <!-- Red Dragon Bugle of Twilight -->
-			<param name="id_grown_pet4" value="17" />
-			<param name="class_id_baby_pet4" value="12528" /> <!-- Twilight Strider -->
-			<param name="min_lv_pet4" value="55" />
-			<param name="check_min_lv_pet4" value="1" />
-			<param name="item_baby_pet5" value="10426" /> <!-- Fenrir Necklace -->
-			<param name="item_grown_pet5" value="10611" /> <!-- Snow Fenrir Necklace -->
-			<param name="id_grown_pet5" value="22" />
-			<param name="class_id_baby_pet5" value="16041" /> <!-- Fenrir -->
-			<param name="min_lv_pet5" value="55" />
-			<param name="check_min_lv_pet5" value="1" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1431,7 +1430,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1454,43 +1453,13 @@
 	</npc>
 	<npc id="35444" level="70" type="ClanHallDoorman" name="Joff" title="Clan Hall Gatekeeper">
 		<parameters>
+			<param name="Is_Wyvern" value="1" />
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
-			<param name="Is_Wyvern" value="1" />
-			<param name="item_baby_pet1" value="9882" /> <!-- Great Wolf Necklace -->
-			<param name="item_grown_pet1" value="10307" /> <!-- Great Snow Wolf Necklace -->
-			<param name="id_grown_pet1" value="14" />
-			<param name="class_id_baby_pet1" value="16025" /> <!-- Great Wolf -->
-			<param name="min_lv_pet1" value="55" />
-			<param name="check_min_lv_pet1" value="1" />
-			<param name="item_baby_pet2" value="4422" /> <!-- Dragon Bugle of Wind -->
-			<param name="item_grown_pet2" value="10308" /> <!-- Red Dragon Bugle of Wind -->
-			<param name="id_grown_pet2" value="15" />
-			<param name="class_id_baby_pet2" value="12526" /> <!-- Wind Strider -->
-			<param name="min_lv_pet2" value="55" />
-			<param name="check_min_lv_pet2" value="1" />
-			<param name="item_baby_pet3" value="4423" /> <!-- Dragon Bugle of Star -->
-			<param name="item_grown_pet3" value="10309" /> <!-- Red Dragon Bugle of Star -->
-			<param name="id_grown_pet3" value="16" />
-			<param name="class_id_baby_pet3" value="12527" /> <!-- Star Strider -->
-			<param name="min_lv_pet3" value="55" />
-			<param name="check_min_lv_pet3" value="1" />
-			<param name="item_baby_pet4" value="4424" /> <!-- Dragon Bugle of Twilight -->
-			<param name="item_grown_pet4" value="10310" /> <!-- Red Dragon Bugle of Twilight -->
-			<param name="id_grown_pet4" value="17" />
-			<param name="class_id_baby_pet4" value="12528" /> <!-- Twilight Strider -->
-			<param name="min_lv_pet4" value="55" />
-			<param name="check_min_lv_pet4" value="1" />
-			<param name="item_baby_pet5" value="10426" /> <!-- Fenrir Necklace -->
-			<param name="item_grown_pet5" value="10611" /> <!-- Snow Fenrir Necklace -->
-			<param name="id_grown_pet5" value="22" />
-			<param name="class_id_baby_pet5" value="16041" /> <!-- Fenrir -->
-			<param name="min_lv_pet5" value="55" />
-			<param name="check_min_lv_pet5" value="1" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1518,7 +1487,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1541,43 +1510,13 @@
 	</npc>
 	<npc id="35446" level="70" type="ClanHallDoorman" name="Niels" title="Clan Hall Gatekeeper">
 		<parameters>
+			<param name="Is_Wyvern" value="1" />
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
-			<param name="Is_Wyvern" value="1" />
-			<param name="item_baby_pet1" value="9882" /> <!-- Great Wolf Necklace -->
-			<param name="item_grown_pet1" value="10307" /> <!-- Great Snow Wolf Necklace -->
-			<param name="id_grown_pet1" value="14" />
-			<param name="class_id_baby_pet1" value="16025" /> <!-- Great Wolf -->
-			<param name="min_lv_pet1" value="55" />
-			<param name="check_min_lv_pet1" value="1" />
-			<param name="item_baby_pet2" value="4422" /> <!-- Dragon Bugle of Wind -->
-			<param name="item_grown_pet2" value="10308" /> <!-- Red Dragon Bugle of Wind -->
-			<param name="id_grown_pet2" value="15" />
-			<param name="class_id_baby_pet2" value="12526" /> <!-- Wind Strider -->
-			<param name="min_lv_pet2" value="55" />
-			<param name="check_min_lv_pet2" value="1" />
-			<param name="item_baby_pet3" value="4423" /> <!-- Dragon Bugle of Star -->
-			<param name="item_grown_pet3" value="10309" /> <!-- Red Dragon Bugle of Star -->
-			<param name="id_grown_pet3" value="16" />
-			<param name="class_id_baby_pet3" value="12527" /> <!-- Star Strider -->
-			<param name="min_lv_pet3" value="55" />
-			<param name="check_min_lv_pet3" value="1" />
-			<param name="item_baby_pet4" value="4424" /> <!-- Dragon Bugle of Twilight -->
-			<param name="item_grown_pet4" value="10310" /> <!-- Red Dragon Bugle of Twilight -->
-			<param name="id_grown_pet4" value="17" />
-			<param name="class_id_baby_pet4" value="12528" /> <!-- Twilight Strider -->
-			<param name="min_lv_pet4" value="55" />
-			<param name="check_min_lv_pet4" value="1" />
-			<param name="item_baby_pet5" value="10426" /> <!-- Fenrir Necklace -->
-			<param name="item_grown_pet5" value="10611" /> <!-- Snow Fenrir Necklace -->
-			<param name="id_grown_pet5" value="22" />
-			<param name="class_id_baby_pet5" value="16041" /> <!-- Fenrir -->
-			<param name="min_lv_pet5" value="55" />
-			<param name="check_min_lv_pet5" value="1" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1605,7 +1544,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1628,43 +1567,13 @@
 	</npc>
 	<npc id="35448" level="70" type="ClanHallDoorman" name="Rudy" title="Clan Hall Gatekeeper">
 		<parameters>
+			<param name="Is_Wyvern" value="1" />
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
-			<param name="Is_Wyvern" value="1" />
-			<param name="item_baby_pet1" value="9882" /> <!-- Great Wolf Necklace -->
-			<param name="item_grown_pet1" value="10307" /> <!-- Great Snow Wolf Necklace -->
-			<param name="id_grown_pet1" value="14" />
-			<param name="class_id_baby_pet1" value="16025" /> <!-- Great Wolf -->
-			<param name="min_lv_pet1" value="55" />
-			<param name="check_min_lv_pet1" value="1" />
-			<param name="item_baby_pet2" value="4422" /> <!-- Dragon Bugle of Wind -->
-			<param name="item_grown_pet2" value="10308" /> <!-- Red Dragon Bugle of Wind -->
-			<param name="id_grown_pet2" value="15" />
-			<param name="class_id_baby_pet2" value="12526" /> <!-- Wind Strider -->
-			<param name="min_lv_pet2" value="55" />
-			<param name="check_min_lv_pet2" value="1" />
-			<param name="item_baby_pet3" value="4423" /> <!-- Dragon Bugle of Star -->
-			<param name="item_grown_pet3" value="10309" /> <!-- Red Dragon Bugle of Star -->
-			<param name="id_grown_pet3" value="16" />
-			<param name="class_id_baby_pet3" value="12527" /> <!-- Star Strider -->
-			<param name="min_lv_pet3" value="55" />
-			<param name="check_min_lv_pet3" value="1" />
-			<param name="item_baby_pet4" value="4424" /> <!-- Dragon Bugle of Twilight -->
-			<param name="item_grown_pet4" value="10310" /> <!-- Red Dragon Bugle of Twilight -->
-			<param name="id_grown_pet4" value="17" />
-			<param name="class_id_baby_pet4" value="12528" /> <!-- Twilight Strider -->
-			<param name="min_lv_pet4" value="55" />
-			<param name="check_min_lv_pet4" value="1" />
-			<param name="item_baby_pet5" value="10426" /> <!-- Fenrir Necklace -->
-			<param name="item_grown_pet5" value="10611" /> <!-- Snow Fenrir Necklace -->
-			<param name="id_grown_pet5" value="22" />
-			<param name="class_id_baby_pet5" value="16041" /> <!-- Fenrir -->
-			<param name="min_lv_pet5" value="55" />
-			<param name="check_min_lv_pet5" value="1" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1692,7 +1601,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1715,43 +1624,13 @@
 	</npc>
 	<npc id="35450" level="70" type="ClanHallDoorman" name="Gellar" title="Clan Hall Gatekeeper">
 		<parameters>
+			<param name="Is_Wyvern" value="1" />
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
-			<param name="Is_Wyvern" value="1" />
-			<param name="item_baby_pet1" value="9882" /> <!-- Great Wolf Necklace -->
-			<param name="item_grown_pet1" value="10307" /> <!-- Great Snow Wolf Necklace -->
-			<param name="id_grown_pet1" value="14" />
-			<param name="class_id_baby_pet1" value="16025" /> <!-- Great Wolf -->
-			<param name="min_lv_pet1" value="55" />
-			<param name="check_min_lv_pet1" value="1" />
-			<param name="item_baby_pet2" value="4422" /> <!-- Dragon Bugle of Wind -->
-			<param name="item_grown_pet2" value="10308" /> <!-- Red Dragon Bugle of Wind -->
-			<param name="id_grown_pet2" value="15" />
-			<param name="class_id_baby_pet2" value="12526" /> <!-- Wind Strider -->
-			<param name="min_lv_pet2" value="55" />
-			<param name="check_min_lv_pet2" value="1" />
-			<param name="item_baby_pet3" value="4423" /> <!-- Dragon Bugle of Star -->
-			<param name="item_grown_pet3" value="10309" /> <!-- Red Dragon Bugle of Star -->
-			<param name="id_grown_pet3" value="16" />
-			<param name="class_id_baby_pet3" value="12527" /> <!-- Star Strider -->
-			<param name="min_lv_pet3" value="55" />
-			<param name="check_min_lv_pet3" value="1" />
-			<param name="item_baby_pet4" value="4424" /> <!-- Dragon Bugle of Twilight -->
-			<param name="item_grown_pet4" value="10310" /> <!-- Red Dragon Bugle of Twilight -->
-			<param name="id_grown_pet4" value="17" />
-			<param name="class_id_baby_pet4" value="12528" /> <!-- Twilight Strider -->
-			<param name="min_lv_pet4" value="55" />
-			<param name="check_min_lv_pet4" value="1" />
-			<param name="item_baby_pet5" value="10426" /> <!-- Fenrir Necklace -->
-			<param name="item_grown_pet5" value="10611" /> <!-- Snow Fenrir Necklace -->
-			<param name="id_grown_pet5" value="22" />
-			<param name="class_id_baby_pet5" value="16041" /> <!-- Fenrir -->
-			<param name="min_lv_pet5" value="55" />
-			<param name="check_min_lv_pet5" value="1" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1779,7 +1658,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1807,7 +1686,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1835,7 +1714,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1863,7 +1742,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1891,7 +1770,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1919,7 +1798,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1947,7 +1826,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -1975,7 +1854,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2003,7 +1882,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2031,7 +1910,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2059,7 +1938,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2086,7 +1965,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2114,7 +1993,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2141,7 +2020,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2169,7 +2048,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2196,7 +2075,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2224,7 +2103,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
@@ -2251,7 +2130,7 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />

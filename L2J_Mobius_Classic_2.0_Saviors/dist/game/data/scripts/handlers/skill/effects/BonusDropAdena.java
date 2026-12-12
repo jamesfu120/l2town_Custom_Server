@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a percentage bonus to adena drops.<br>
+ * This effect modifies the amount of currency received from loot sources.
  * @author Mobius
  */
 public class BonusDropAdena extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code BonusDropAdena} effect.<br>
+	 * This constructor initializes the effect using specific statistics.<br>
+	 * It applies changes to the {@code Stat.BONUS_DROP_ADENA} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public BonusDropAdena(StatSet params)
 	{
 		super(params, Stat.BONUS_DROP_ADENA);

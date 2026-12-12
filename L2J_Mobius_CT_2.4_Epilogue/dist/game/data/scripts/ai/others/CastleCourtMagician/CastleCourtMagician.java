@@ -1,23 +1,28 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.CastleCourtMagician;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.SummonRequestHolder;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.mechanics.script.Script;
@@ -25,11 +30,10 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.RequestAcquireSkill;
 
-import handlers.skill.effects.CallPc;
-
 /**
- * Castle Court Magician AI.
- * @author St3eT
+ * This class defines the artificial intelligence behavior for the {@code CastleCourtMagician} NPC.<br>
+ * It handles the logic and actions performed by this specific entity within the game world.
+ * @author St3eT, Mobius
  */
 public class CastleCourtMagician extends Script
 {
@@ -117,6 +121,11 @@ public class CastleCourtMagician extends Script
 		10419, // White Talisman - Darkness
 	};
 	
+	/**
+	 * Private constructor for the {@code CastleCourtMagician} class.<br>
+	 * This constructor initializes the NPC data and talk IDs.<br>
+	 * It registers the required NPCs and their corresponding interaction IDs.
+	 */
 	private CastleCourtMagician()
 	{
 		addStartNpc(COURT_MAGICIAN);
@@ -124,6 +133,15 @@ public class CastleCourtMagician extends Script
 		addFirstTalkId(COURT_MAGICIAN);
 	}
 	
+	/**
+	 * Handles various events for the Castle Court Magician NPC.<br>
+	 * It manages item rewards, skill requests, and clan teleportation logic.<br>
+	 * The method checks if the player belongs to the correct castle before processing.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance interacting with the player.
+	 * @param player The {@code Player} instance triggering the event.
+	 * @return The HTML text or null based on the processed event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -275,7 +293,7 @@ public class CastleCourtMagician extends Script
 					final Player clanLeader = clan.getLeader().getPlayer();
 					if ((clanLeader != null) && clanLeader.isAffectedBySkill(CLAN_GATE))
 					{
-						if (CallPc.checkSummonTargetStatus(player, clanLeader)) // TODO: Custom one, retail does not check it but for sure lets check same conditions like when summon player by skill.
+						if (SummonRequestHolder.checkSummonTargetStatus(player, clanLeader)) // TODO: Custom one, retail does not check it but for sure lets check same conditions like when summon player by skill.
 						{
 							npc.setTarget(player);
 							npc.doCast(DISPLAY_CLAN_GATE.getSkill());
@@ -294,12 +312,26 @@ public class CastleCourtMagician extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines which HTML file to show when a player talks to the NPC for the first time.<br>
+	 * It checks if the {@code Player} belongs to the clan that owns the castle where the {@code Npc} is located.<br>
+	 * If they are in the correct clan, it returns the court magician page.<br>
+	 * Otherwise, it returns the default information page.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string containing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return ((player.getClan() != null) && (player.getClanId() == npc.getCastle().getOwnerId())) ? "courtmagician.html" : "courtmagician-01.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code CastleCourtMagician} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleCourtMagician();

@@ -27,7 +27,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.DoorData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -39,6 +38,7 @@ import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.SeedOfDestructionManager;
 import org.l2jmobius.gameserver.managers.SeedOfInfinityManager;
@@ -49,11 +49,13 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00692_HowtoOpposeEvil.Q00692_HowtoOpposeEvil;
 
 /**
- * Energy Seeds AI.
+ * Handles the artificial intelligence for {@code EnergySeeds} entities.<br>
+ * This class defines the behaviors and logic for these specific NPCs in the game world.
  * @author Gigiikun, Mobius
  */
 public class EnergySeeds extends Script
@@ -97,6 +99,7 @@ public class EnergySeeds extends Script
 	private static final Location SOD_EXIT_POINT = new Location(-248717, 250260, 4337);
 	
 	private static final int SOD_ZONE = 60009;
+	private static final ZoneType SEED_OF_DESTRUCTION_ZONE = ZoneManager.getInstance().getZoneById(SOD_ZONE);
 	private static final int SOI_ZONE = 60010;
 	
 	private static final int[][] SOI_MIDDLE_SEEDS =
@@ -278,6 +281,11 @@ public class EnergySeeds extends Script
 		ANNIHILATION_COKRAKON
 	}
 	
+	/**
+	 * Initializes the {@code EnergySeeds} AI logic.<br>
+	 * Registers all necessary event IDs and triggers.<br>
+	 * Populates the spawn list and starts the AI system.
+	 */
 	public EnergySeeds()
 	{
 		addKillId(SEED_IDS);
@@ -290,6 +298,14 @@ public class EnergySeeds extends Script
 		startAI();
 	}
 	
+	/**
+	 * Handles specific game events for the {@code GraciaSeeds} AI.<br>
+	 * It manages starting and stopping the Seed of Destruction AI.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -317,7 +333,7 @@ public class EnergySeeds extends Script
 				}
 			}
 			
-			for (Player ch : ZoneManager.getInstance().getZoneById(SOD_ZONE).getPlayersInside())
+			for (Player ch : SEED_OF_DESTRUCTION_ZONE.getPlayersInside())
 			{
 				if (ch != null)
 				{
@@ -327,21 +343,54 @@ public class EnergySeeds extends Script
 			
 			stopAI(GraciaSeeds.DESTRUCTION);
 		}
-		else if (event.equalsIgnoreCase("DeSpawnTask"))
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the {@code GraciaSeeds} AI.<br>
+	 * It despawns the surprise {@code Monster} once it is no longer in combat.<br>
+	 * It also respawns a seed NPC at its {@code ESSpawn} location.
+	 * @param event The name of the timer event.
+	 * @param params The parameters of the timer event.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("DeSpawnTask"))
 		{
 			if (npc.isInCombat())
 			{
-				startQuestTimer("DeSpawnTask", 30000, npc, null);
+				startScriptTimer("DeSpawnTask", 30000, npc);
 			}
 			else
 			{
 				npc.deleteMe();
 			}
 		}
-		
-		return null;
+		else if (event.startsWith("RESPAWN_"))
+		{
+			final ESSpawn spawn = params.getObject("spawn", ESSpawn.class);
+			// if the AI is inactive, do not spawn the NPC
+			if (isSeedActive(spawn._seedId))
+			{
+				// get a random NPC that should spawn at this location
+				final Integer spawnId = spawn._spawnId; // the map uses "Integer", not "int"
+				_spawnedNpcs.put(addSpawn(spawn._npcIds[getRandom(spawn._npcIds.length)], spawn._loc, false, 0), spawnId);
+			}
+		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method checks if the {@code Npc} is a temporary teleporter and moves the player accordingly.<br>
+	 * It then sends a failure packet to the player.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -354,6 +403,16 @@ public class EnergySeeds extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is targeted by a specific skill.<br>
+	 * This method checks if the target is valid and deletes it if necessary.<br>
+	 * It also manages rewards and respawn timers for special seed events.
+	 * @param npc The {@code Npc} being targeted or acted upon.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object used in the action.
+	 * @param targets A {@code List} of {@code WorldObject} entities hit by the skill.
+	 * @param isSummon A {@code boolean} indicating if the action was a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -427,6 +486,13 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * This method handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a player and validates their access to special zones.<br>
+	 * If the requirements for a zone are not met, the player is teleported out.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -459,6 +525,13 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles the logic for respawning specific NPCs.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -469,6 +542,10 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Initializes the AI behavior for all active seeds.<br>
+	 * This method iterates through all spawns and schedules them if they are currently active.
+	 */
 	public void startAI()
 	{
 		// spawn all NPCs
@@ -481,6 +558,11 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Initializes the AI behavior for a specific seed type.<br>
+	 * This method schedules the respawn of all NPCs associated with the provided {@code GraciaSeeds}.
+	 * @param type The {@code GraciaSeeds} type to activate.
+	 */
 	public void startAI(GraciaSeeds type)
 	{
 		// spawn all NPCs
@@ -493,6 +575,11 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Stops the AI behavior for a specific seed type.<br>
+	 * This method removes all NPCs associated with the provided {@code GraciaSeeds} type.
+	 * @param type The {@code GraciaSeeds} type to stop.
+	 */
 	public void stopAI(GraciaSeeds type)
 	{
 		for (Entry<Npc, Integer> entry : _spawnedNpcs.entrySet())
@@ -504,6 +591,14 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Handles the event when a player interacts with a seed energy source.<br>
+	 * This method checks the quest state and grants items based on the {@code GraciaSeeds} type.<br>
+	 * It may also spawn surprise monsters for specific annihilation types.
+	 * @param player The {@code Player} who triggered the event.
+	 * @param seedEnergy The {@code Npc} representing the energy source.
+	 * @param seedType The {@code GraciaSeeds} type associated with the interaction.
+	 */
 	public void seedCollectEvent(Player player, Npc seedEnergy, GraciaSeeds seedType)
 	{
 		if (player == null)
@@ -539,7 +634,8 @@ public class EnergySeeds extends Script
 				
 				if (getRandom(100) < 50)
 				{
-					final Monster mob = spawnSupriseMob(seedEnergy, ANNIHILATION_SUPRISE_MOB_IDS[0][getRandom(ANNIHILATION_SUPRISE_MOB_IDS[0].length)]);
+					final int length = ANNIHILATION_SUPRISE_MOB_IDS[0].length;
+					final Monster mob = spawnSupriseMob(seedEnergy, ANNIHILATION_SUPRISE_MOB_IDS[0][getRandom(length)]);
 					mob.setRunning();
 					mob.addDamageHate(player, 0, 999);
 					mob.getAI().setIntentionAttack(player);
@@ -555,7 +651,8 @@ public class EnergySeeds extends Script
 				
 				if (getRandom(100) < 50)
 				{
-					final Monster mob = spawnSupriseMob(seedEnergy, ANNIHILATION_SUPRISE_MOB_IDS[1][getRandom(ANNIHILATION_SUPRISE_MOB_IDS[1].length)]);
+					final int length = ANNIHILATION_SUPRISE_MOB_IDS[1].length;
+					final Monster mob = spawnSupriseMob(seedEnergy, ANNIHILATION_SUPRISE_MOB_IDS[1][getRandom(length)]);
 					mob.setRunning();
 					mob.addDamageHate(player, 0, 999);
 					mob.getAI().setIntentionAttack(player);
@@ -571,7 +668,8 @@ public class EnergySeeds extends Script
 				
 				if (getRandom(100) < 50)
 				{
-					final Monster mob = spawnSupriseMob(seedEnergy, ANNIHILATION_SUPRISE_MOB_IDS[2][getRandom(ANNIHILATION_SUPRISE_MOB_IDS[2].length)]);
+					final int length = ANNIHILATION_SUPRISE_MOB_IDS[2].length;
+					final Monster mob = spawnSupriseMob(seedEnergy, ANNIHILATION_SUPRISE_MOB_IDS[2][getRandom(length)]);
 					mob.setRunning();
 					mob.addDamageHate(player, 0, 999);
 					mob.getAI().setIntentionAttack(player);
@@ -581,19 +679,35 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Creates and spawns a surprise {@code Monster} at the location of an {@code Npc}.<br>
+	 * The monster is initialized with full health and mana.<br>
+	 * It uses the template provided by the {@code npcId}.<br>
+	 * A de-spawn timer is started for 30000 milliseconds.
+	 * @param energy The {@code Npc} used to determine the spawn location and heading.
+	 * @param npcId The unique identifier for the monster template.
+	 * @return The newly created {@code Monster} instance.
+	 */
 	private Monster spawnSupriseMob(Npc energy, int npcId)
 	{
 		final NpcTemplate surpriseMobTemplate = NpcData.getInstance().getTemplate(npcId);
 		final Monster monster = new Monster(surpriseMobTemplate);
 		monster.setCurrentHpMp(monster.getMaxHp(), monster.getMaxMp());
 		monster.setHeading(energy.getHeading());
-		monster.setInstanceId(energy.getInstanceId());
+		monster.setInstanceById(energy.getInstanceId());
 		monster.setShowSummonAnimation(true);
 		monster.spawnMe(energy.getX(), energy.getY(), energy.getZ());
-		startQuestTimer("DeSpawnTask", 30000, monster, null);
+		startScriptTimer("DeSpawnTask", 30000, monster);
 		return monster;
 	}
 	
+	/**
+	 * Processes the logic for giving quest items to a player.<br>
+	 * It calculates the number of items based on a specific chance.<br>
+	 * If any items are awarded, it plays a quest sound.
+	 * @param player The {@code Player} receiving the items.
+	 * @param itemId The unique identifier for the item to be given.
+	 */
 	private void handleQuestDrop(Player player, int itemId)
 	{
 		double chance = HOW_TO_OPPOSE_EVIL_CHANCE;
@@ -611,10 +725,14 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Populates the {@code SPAWNS} map with predefined spawn locations.<br>
+	 * This method registers various {@code ESSpawn} objects for different areas.<br>
+	 * It includes teleporters and energy seeds for the {@code GraciaSeeds.DESTRUCTION} type.
+	 */
 	private void addSpawnsToList()
 	{
-		// Seed of Destruction
-		// Temporary Teleporters
+		// Seed of Destruction temporary teleporters.
 		// @formatter:off
 		SPAWNS.put(1, new ESSpawn(1, GraciaSeeds.DESTRUCTION, new Location(-245790,220320,-12104), new int[]{TEMPORARY_TELEPORTER}));
 		SPAWNS.put(2, new ESSpawn(2, GraciaSeeds.DESTRUCTION, new Location(-249770,207300,-11952), new int[]{TEMPORARY_TELEPORTER}));
@@ -967,19 +1085,18 @@ public class EnergySeeds extends Script
 		
 		public void scheduleRespawn(long waitTime)
 		{
-			ThreadPool.schedule(() ->
-			{
-				// if the AI is inactive, do not spawn the NPC
-				if (isSeedActive(_seedId))
-				{
-					// get a random NPC that should spawn at this location
-					final Integer spawnId = _spawnId; // the map uses "Integer", not "int"
-					_spawnedNpcs.put(addSpawn(_npcIds[getRandom(_npcIds.length)], _loc, false, 0), spawnId);
-				}
-			}, waitTime);
+			final StatSet params = new StatSet();
+			params.set("spawn", this);
+			startScriptTimer("RESPAWN_" + _spawnId, params, waitTime);
 		}
 	}
 	
+	/**
+	 * Checks if a specific seed is currently active.<br>
+	 * This method evaluates the state of different {@code GraciaSeeds}.
+	 * @param seed The type of {@code GraciaSeeds} to check.
+	 * @return {@code true} if the seed is active, {@code false} otherwise.
+	 */
 	protected boolean isSeedActive(GraciaSeeds seed)
 	{
 		switch (seed)
@@ -1003,6 +1120,11 @@ public class EnergySeeds extends Script
 		return true;
 	}
 	
+	/**
+	 * Spawns the middle seeds for the Seed of Infinity.<br>
+	 * This method iterates through {@code SOI_MIDDLE_SEEDS} to create NPCs.<br>
+	 * It sets the respawn delay and amount for each spawned NPC.
+	 */
 	public static void soiSeedSpawn()
 	{
 		for (int[] spawn : SOI_MIDDLE_SEEDS)
@@ -1010,15 +1132,16 @@ public class EnergySeeds extends Script
 			for (int i = 0; i < spawn[6]; i++)
 			{
 				final Npc npc = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4]);
-				npc.getSpawn().setRespawnDelay(spawn[5]);
-				npc.getSpawn().setAmount(1);
+				final Spawn npcSpawn = npc.getSpawn();
+				npcSpawn.setRespawnDelay(spawn[5]);
+				npcSpawn.setAmount(1);
 				if (spawn[5] > 0)
 				{
-					npc.getSpawn().startRespawn();
+					npcSpawn.startRespawn();
 				}
 				else
 				{
-					npc.getSpawn().stopRespawn();
+					npcSpawn.stopRespawn();
 				}
 				
 				soiList.add(npc);
@@ -1026,6 +1149,11 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Stops the Seed of Infinity event by removing active NPCs.<br>
+	 * This method deletes all NPCs currently stored in the {@code soiList}.<br>
+	 * It then clears the {@code soiList} to reset the state.
+	 */
 	public static void soiSeedStop()
 	{
 		if (!soiList.isEmpty())
@@ -1042,6 +1170,11 @@ public class EnergySeeds extends Script
 		soiList.clear();
 	}
 	
+	/**
+	 * Spawns the NPCs for the Seed of Infinity Close Mouth area.<br>
+	 * This method iterates through {@code SOI_WORLD_CLOSEMOUTHS} to create instances.<br>
+	 * Each spawned NPC is added to the {@code soiclosemouthList}.
+	 */
 	public static void soiCloseMouthSpawn()
 	{
 		for (int[] spawn : SOI_WORLD_CLOSEMOUTHS)
@@ -1054,6 +1187,11 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Stops the "Close Mouth" event by removing all active NPCs.<br>
+	 * This method iterates through the {@code soiclosemouthList}.<br>
+	 * It deletes each NPC found in the list and then clears the list.
+	 */
 	public static void soiCloseMouthStop()
 	{
 		if (!soiclosemouthList.isEmpty())
@@ -1070,6 +1208,11 @@ public class EnergySeeds extends Script
 		soiclosemouthList.clear();
 	}
 	
+	/**
+	 * Spawns the world mouths for the Seed of Infinity event.<br>
+	 * This method iterates through {@code SOI_WORLD_MOUTHS} to create NPCs.<br>
+	 * Each spawned NPC is added to the {@code soimouthList}.
+	 */
 	public static void soiMouthSpawn()
 	{
 		for (int[] spawn : SOI_WORLD_MOUTHS)
@@ -1082,6 +1225,12 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Stops the Soi Mouth event by removing all active NPCs.<br>
+	 * This method iterates through the {@code soimouthList}.<br>
+	 * It deletes each {@code Npc} found in the list.<br>
+	 * Finally, it clears the {@code soimouthList}.
+	 */
 	public static void soiMouthStop()
 	{
 		if (!soimouthList.isEmpty())
@@ -1098,6 +1247,11 @@ public class EnergySeeds extends Script
 		soimouthList.clear();
 	}
 	
+	/**
+	 * Spawns the Abyss Gaze 2 monsters into the world.<br>
+	 * This method iterates through the {@code SOI_WORLD_ABYSSGAZE2} data.<br>
+	 * It creates each monster and adds it to the {@code soiabyssgaze2List}.
+	 */
 	public static void soiAbyssGaze2Spawn()
 	{
 		for (int[] spawn : SOI_WORLD_ABYSSGAZE2)
@@ -1110,6 +1264,11 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Stops the Abyss Gaze 2 event.<br>
+	 * This method removes all active NPCs from the {@code soiabyssgaze2List}.<br>
+	 * It calls {@code deleteMe()} on each NPC and then clears the list.
+	 */
 	public static void soiAbyssGaze2Stop()
 	{
 		if (!soiabyssgaze2List.isEmpty())
@@ -1126,6 +1285,11 @@ public class EnergySeeds extends Script
 		soiabyssgaze2List.clear();
 	}
 	
+	/**
+	 * Spawns the Abyss Gaze 1 monsters into the world.<br>
+	 * This method iterates through the {@code SOI_WORLD_ABYSSGAZE1} data.<br>
+	 * It creates each monster and adds it to the {@code soiabyssgaze1List}.
+	 */
 	public static void soiAbyssGaze1Spawn()
 	{
 		for (int[] spawn : SOI_WORLD_ABYSSGAZE1)
@@ -1138,6 +1302,11 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Stops the Abyss Gaze 1 event.<br>
+	 * This method removes all active NPCs from the {@code soiabyssgaze1List}.<br>
+	 * It calls {@code deleteMe()} on each NPC and clears the list.
+	 */
 	public static void soiAbyssGaze1Stop()
 	{
 		if (!soiabyssgaze1List.isEmpty())

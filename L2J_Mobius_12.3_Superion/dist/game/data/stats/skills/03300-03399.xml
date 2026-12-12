@@ -47,7 +47,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>10</BLEED>
+				<INFECTION>10</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -59,7 +59,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>10</SLEEP>
+				<STUPOR>10</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -71,7 +71,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -83,7 +83,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>10</DERANGEMENT>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -95,7 +95,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>10</PARALYZE>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -107,7 +107,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>10</HOLD>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -478,6 +478,7 @@
 		<magicLevel>99</magicLevel>
 		<mpConsume>200</mpConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="HpDrain">
 				<power>200</power>
@@ -738,7 +739,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>13</SHOCK>
+				<CONFUSION>13</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MaxHp">
@@ -851,7 +852,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>13</HOLD>
+				<OBSTRUCTION>13</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MaxHp">
@@ -1141,7 +1142,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>18</SHOCK>
+				<CONFUSION>18</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1153,7 +1154,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>8</SHOCK>
+				<CONFUSION>8</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1165,7 +1166,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>12</SHOCK>
+				<CONFUSION>12</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1198,7 +1199,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>11</BLEED>
+				<INFECTION>11</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1210,7 +1211,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>5</BLEED>
+				<INFECTION>5</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1222,7 +1223,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>8</BLEED>
+				<INFECTION>8</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1255,7 +1256,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>16</POISON>
+				<INFECTION>16</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1267,7 +1268,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>7</POISON>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1279,7 +1280,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>11</POISON>
+				<INFECTION>11</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1312,7 +1313,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>9</PARALYZE>
+				<CONFUSION>9</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1324,7 +1325,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>4</PARALYZE>
+				<CONFUSION>4</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1336,7 +1337,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>6</PARALYZE>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1369,7 +1370,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>18</HOLD>
+				<OBSTRUCTION>18</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1381,7 +1382,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>8</HOLD>
+				<OBSTRUCTION>8</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1393,7 +1394,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>12</HOLD>
+				<OBSTRUCTION>12</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1426,7 +1427,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>18</SLEEP>
+				<STUPOR>18</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1438,7 +1439,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>8</SLEEP>
+				<STUPOR>8</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1450,7 +1451,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>12</SLEEP>
+				<STUPOR>12</STUPOR>
 			</effect>
 		</effects>
 	</skill>

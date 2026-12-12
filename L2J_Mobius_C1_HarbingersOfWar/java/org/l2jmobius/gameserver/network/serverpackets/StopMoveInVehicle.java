@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client to stop moving a character inside a vehicle.<br>
+ * It is used to synchronize the movement state between the server and the {@code GameClient}.
  * @author Maktakien
  */
 public class StopMoveInVehicle extends ServerPacket
@@ -32,6 +34,12 @@ public class StopMoveInVehicle extends ServerPacket
 	private final Location _pos;
 	private final int _heading;
 	
+	/**
+	 * Stops a {@code Player} from moving inside a vehicle.<br>
+	 * This packet updates the current position and heading of the player.
+	 * @param player The {@code Player} who is currently in the vehicle.
+	 * @param boatId The unique identifier for the boat.
+	 */
 	public StopMoveInVehicle(Player player, int boatId)
 	{
 		_objectId = player.getObjectId();

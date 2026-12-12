@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom nobless master related configurations.
+ * This class handles the loading of all custom nobless master related configurations.<br>
+ * It provides access to settings defined in the configuration files for {@code NoblessMaster}.
  * @author Mobius
  */
 public class NoblessMasterConfig
@@ -39,6 +40,11 @@ public class NoblessMasterConfig
 	public static int NOBLESS_MASTER_ITEM_COUNT;
 	public static boolean NOBLESS_MASTER_REWARD_TIARA;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates all static fields in {@code NoblessMasterConfig}.<br>
+	 * It uses a {@code ConfigReader} to read values from the disk.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(NOBLESS_MASTER_CONFIG_FILE);

@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet contains information regarding the rankings for the Olympiad event.<br>
+ * It provides data about players categorized by their specific ranking scope and category.
  * @author Berezkin Nikolay, Mobius
  */
 public class ExOlympiadRankingInfo extends ServerPacket
@@ -53,6 +55,17 @@ public class ExOlympiadRankingInfo extends ServerPacket
 	private final Map<Integer, StatSet> _playerList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
+	/**
+	 * Creates a new {@code ExOlympiadRankingInfo} packet.<br>
+	 * This constructor initializes the ranking data for a specific player.<br>
+	 * It retrieves the current ranking lists from the {@code RankManager}.
+	 * @param player The {@code Player} object associated with this ranking info.
+	 * @param tabId The identifier for the ranking tab.
+	 * @param rankingType The type of ranking to display.
+	 * @param unk An unknown value used for packet compatibility.
+	 * @param classId The unique identifier for the character class.
+	 * @param serverId The unique identifier for the server.
+	 */
 	public ExOlympiadRankingInfo(Player player, int tabId, int rankingType, int unk, int classId, int serverId)
 	{
 		_player = player;
@@ -83,6 +96,15 @@ public class ExOlympiadRankingInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes the filtered ranking data to the provided buffer.<br>
+	 * This method handles data for different categories and scopes.<br>
+	 * It filters players based on their class if required.
+	 * @param category The category of the ranking to write.
+	 * @param scope The scope of the ranking to write.
+	 * @param playerClass The specific class used for filtering when applicable.
+	 * @param buffer The buffer where the data will be written.
+	 */
 	private void writeFilteredRankingData(RankingOlympiadCategory category, RankingOlympiadScope scope, PlayerClass playerClass, WriteBuffer buffer)
 	{
 		switch (category)
@@ -94,12 +116,22 @@ public class ExOlympiadRankingInfo extends ServerPacket
 			}
 			case CLASS:
 			{
-				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == playerClass.getId()).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == playerClass.getId()).toList(), buffer);
+				final int playerClassId = playerClass.getId();
+				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == playerClassId).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == playerClassId).toList(), buffer);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Writes the ranking data to the provided buffer based on the specified scope.<br>
+	 * It filters and sorts the player list according to the {@code RankingOlympiadScope}.<br>
+	 * The method also handles snapshot rank logic if available.
+	 * @param scope The scope used to determine which players to include in the output.
+	 * @param list The full list of ranking entries.
+	 * @param snapshot A list of historical ranking snapshots.
+	 * @param buffer The buffer where the serialized data will be written.
+	 */
 	private void writeScopeData(RankingOlympiadScope scope, List<Entry<Integer, StatSet>> list, List<Entry<Integer, StatSet>> snapshot, WriteBuffer buffer)
 	{
 		Entry<Integer, StatSet> playerData = list.stream().filter(it -> it.getValue().getInt("charId", 0) == _player.getObjectId()).findFirst().orElse(null);
@@ -130,6 +162,7 @@ public class ExOlympiadRankingInfo extends ServerPacket
 			default:
 			{
 				limited = Collections.emptyList();
+				break;
 			}
 		}
 		

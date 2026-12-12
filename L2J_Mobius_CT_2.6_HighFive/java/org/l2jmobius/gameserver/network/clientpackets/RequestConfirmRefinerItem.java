@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutIntensiveResultForVariationMake;
 
 /**
- * Fromat(ch) dd
+ * This packet is sent by the client to confirm the refinement of an item.<br>
+ * It handles the final verification step for the refining process.
  * @author -Wooden-
  */
 public class RequestConfirmRefinerItem extends AbstractRefinePacket

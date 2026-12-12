@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 
 /**
- * Heavy Medals event AI.
+ * This class handles the artificial intelligence for the {@code HeavyMedal} event.<br>
+ * It manages the behavior and logic of the event over a long duration.
  * @author Gnacik
  */
 public class HeavyMedal extends LongTimeEvent
@@ -48,6 +49,11 @@ public class HeavyMedal extends LongTimeEvent
 		6402
 	};
 	
+	/**
+	 * Private constructor for the {@code HeavyMedal} class.<br>
+	 * This constructor initializes the event NPCs and talk IDs.<br>
+	 * It prevents other classes from creating new instances of this event.
+	 */
 	private HeavyMedal()
 	{
 		addStartNpc(CAT_ROY);
@@ -58,6 +64,15 @@ public class HeavyMedal extends LongTimeEvent
 		addFirstTalkId(CAT_WINNIE);
 	}
 	
+	/**
+	 * Handles the logic for specific event interactions.<br>
+	 * It determines which HTML file to display based on the player's progress.<br>
+	 * This method updates items and levels for game, heads, tails, or talk events.
+	 * @param event The type of interaction triggered by the player.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The filename of the HTML text to be displayed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -103,6 +118,14 @@ public class HeavyMedal extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * It initializes the quest state if it does not exist.<br>
+	 * It returns the filename of the dialogue to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -114,6 +137,13 @@ public class HeavyMedal extends LongTimeEvent
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Determines the current progress level of a player.<br>
+	 * This method checks for specific quest items in the {@code Player} inventory.<br>
+	 * It returns an integer representing the highest level reached.
+	 * @param player The {@code Player} object to check.
+	 * @return The current level as an {@code int}.
+	 */
 	public int checkLevel(Player player)
 	{
 		int level = 0;
@@ -137,6 +167,11 @@ public class HeavyMedal extends LongTimeEvent
 		return level;
 	}
 	
+	/**
+	 * This is the entry point for the {@code HeavyMedal} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new HeavyMedal();

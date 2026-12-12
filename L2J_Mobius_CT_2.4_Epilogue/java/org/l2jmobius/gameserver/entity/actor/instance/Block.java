@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameChangePoints;
 import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameExtendedChangePoints;
 
 /**
+ * Represents a physical block entity within the game world.<br>
+ * This class handles the behavior and properties of static obstacles or interactable blocks.<br>
+ * It extends {@code Monster} to provide basic entity functionality.
  * @author BiggBoss
  */
 public class Block extends Monster
@@ -38,8 +41,9 @@ public class Block extends Monster
 	private int _colorEffect;
 	
 	/**
-	 * Creates a block.
-	 * @param template the block NPC template
+	 * Creates a new {@code Block} instance.<br>
+	 * This constructor initializes the object using the provided template.
+	 * @param template The {@code NpcTemplate} used to define the block properties.
 	 */
 	public Block(NpcTemplate template)
 	{
@@ -47,10 +51,13 @@ public class Block extends Monster
 	}
 	
 	/**
-	 * Will change the color of the block and update the appearance in the known players clients
-	 * @param attacker
-	 * @param holder
-	 * @param team
+	 * Toggles the color effect of this block.<br>
+	 * Updates the internal {@code _colorEffect} value and broadcasts the change to all players.<br>
+	 * Awards points to the correct team based on the interaction.<br>
+	 * Handles a random chance to drop specific items for the attacker.
+	 * @param attacker The {@code Player} who interacted with the block.
+	 * @param holder The {@code ArenaParticipantsHolder} containing the current event data.
+	 * @param team The integer ID of the team to receive points.
 	 */
 	public void changeColor(Player attacker, ArenaParticipantsHolder holder, int team)
 	{
@@ -93,8 +100,11 @@ public class Block extends Monster
 	}
 	
 	/**
-	 * Sets if the block is red or blue. Mainly used in block spawn
-	 * @param isRed
+	 * Sets the color effect of the {@code Block}.<br>
+	 * This method updates the internal color based on the provided boolean.<br>
+	 * It uses {@code 0x53} if {@code isRed} is {@code true}.<br>
+	 * Otherwise, it sets the color to {@code 0x00}.
+	 * @param isRed The value used to determine the color effect.
 	 */
 	public void setRed(boolean isRed)
 	{
@@ -102,7 +112,9 @@ public class Block extends Monster
 	}
 	
 	/**
-	 * @return {@code true} if the block is red at this moment, {@code false} otherwise
+	 * Retrieves the current color effect of the block.<br>
+	 * This value is used to determine the visual state of the entity.
+	 * @return The integer value representing the current {@code _colorEffect}.
 	 */
 	@Override
 	public int getColorEffect()
@@ -110,6 +122,13 @@ public class Block extends Monster
 		return _colorEffect;
 	}
 	
+	/**
+	 * Checks if the {@code Block} can be attacked by a specific creature.<br>
+	 * Players can only attack if they are part of an active arena.<br>
+	 * All other creatures can attack freely.
+	 * @param attacker The {@code Creature} attempting to perform the attack.
+	 * @return {@code true} if the attack is allowed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
@@ -121,12 +140,26 @@ public class Block extends Monster
 		return true;
 	}
 	
+	/**
+	 * Handles the logic for when this block is destroyed.<br>
+	 * It currently returns {@code false}.
+	 * @param killer The {@code Creature} that caused the death.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} interacts with this block.<br>
+	 * It checks if the player can target the block.<br>
+	 * If valid, it sets this block as the player's last folk NPC.<br>
+	 * The method also ensures the player targets this block and wakes up its AI.
+	 * @param player The {@code Player} who performed the action.
+	 * @param interact A boolean indicating if the player clicked to interact.
+	 */
 	@Override
 	public void onAction(Player player, boolean interact)
 	{
@@ -148,6 +181,13 @@ public class Block extends Monster
 		}
 	}
 	
+	/**
+	 * Updates the score for a specific team.<br>
+	 * Sends updated point information to all players in the game.
+	 * @param player The {@code Player} who earned the points.
+	 * @param team The ID of the team to update.
+	 * @param eng The {@code BlockCheckerManager} handling the game state.
+	 */
 	private void increaseTeamPointsAndSend(Player player, int team, BlockCheckerManager eng)
 	{
 		eng.increasePlayerPoints(player, team);
@@ -156,10 +196,18 @@ public class Block extends Monster
 		final boolean isRed = eng.getHolder().getRedPlayers().contains(player);
 		final ExCubeGameChangePoints changePoints = new ExCubeGameChangePoints(timeLeft, eng.getBluePoints(), eng.getRedPoints());
 		final ExCubeGameExtendedChangePoints secretPoints = new ExCubeGameExtendedChangePoints(timeLeft, eng.getBluePoints(), eng.getRedPoints(), isRed, player, eng.getPlayerPoints(player, isRed));
-		eng.getHolder().broadCastPacketToTeam(changePoints);
-		eng.getHolder().broadCastPacketToTeam(secretPoints);
+		final ArenaParticipantsHolder holder = eng.getHolder();
+		holder.broadCastPacketToTeam(changePoints);
+		holder.broadCastPacketToTeam(secretPoints);
 	}
 	
+	/**
+	 * Creates and drops an item at a random location near this block.<br>
+	 * The dropped item is then registered with the provided manager.
+	 * @param id The unique identifier of the item to drop.
+	 * @param eng The {@code BlockCheckerManager} used to track new drops.
+	 * @param player The {@code Player} who triggered the drop event.
+	 */
 	private void dropItem(int id, BlockCheckerManager eng, Player player)
 	{
 		final Item drop = ItemManager.createItem(ItemProcessType.LOOT, id, 1, player, this);

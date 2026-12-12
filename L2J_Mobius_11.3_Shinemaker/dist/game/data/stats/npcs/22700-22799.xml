@@ -71,6 +71,12 @@
 	<npc id="22702" level="82" type="Monster" name="Varangka's Destroyer">
 		<parameters>
 			<param name="DeBuffProb" value="2000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4158" level="9" />
 			<skill name="Skill02_ID" id="4160" level="9" />
 			<skill name="DeBuff" id="4046" level="9" />
@@ -571,6 +577,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" />
 			<skill name="Skill02_ID" id="5375" level="4" />
 			<skill name="Skill03_ID" id="4046" level="10" />
@@ -1180,6 +1192,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" />
 			<skill name="Skill02_ID" id="5375" level="4" />
 			<skill name="Skill03_ID" id="4046" level="10" />
@@ -1780,6 +1798,12 @@
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Target" value="2" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5374" level="4" />
 			<skill name="Skill02_ID" id="5375" level="4" />
 			<skill name="Skill03_ID" id="4046" level="10" />
@@ -2334,6 +2358,8 @@
 			<skill name="Skill02_ID" id="6384" level="1" />
 			<skill name="SpecialSkill01_ID" id="6383" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2395,6 +2421,8 @@
 			<skill name="Skill02_ID" id="6385" level="1" />
 			<skill name="SpecialSkill01_ID" id="6381" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2456,6 +2484,8 @@
 			<skill name="Skill02_ID" id="6387" level="1" />
 			<skill name="SpecialSkill01_ID" id="6381" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="3" />
+			<param name="Skill02_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2517,6 +2547,8 @@
 			<skill name="Skill02_ID" id="6388" level="1" />
 			<skill name="SpecialSkill01_ID" id="6385" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2579,6 +2611,8 @@
 			<skill name="Skill02_ID" id="6384" level="1" />
 			<skill name="SpecialSkill01_ID" id="6383" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="15" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2645,6 +2679,8 @@
 			<skill name="Skill02_ID" id="6385" level="1" />
 			<skill name="SpecialSkill01_ID" id="6381" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2711,6 +2747,8 @@
 			<skill name="Skill02_ID" id="6387" level="1" />
 			<skill name="SpecialSkill01_ID" id="6381" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2777,6 +2815,8 @@
 			<skill name="Skill02_ID" id="6388" level="1" />
 			<skill name="SpecialSkill01_ID" id="6385" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="15" />
+			<param name="Skill02_Probability" value="15" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2844,6 +2884,8 @@
 			<skill name="SpecialSkill01_ID" id="6411" level="1" />
 			<skill name="SpecialSkill02_ID" id="6412" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2906,6 +2948,8 @@
 			<skill name="Skill02_ID" id="6414" level="1" />
 			<skill name="SpecialSkill01_ID" id="6415" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -2967,6 +3011,8 @@
 			<skill name="Skill02_ID" id="6417" level="1" />
 			<skill name="SpecialSkill01_ID" id="6418" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3034,6 +3080,8 @@
 			<skill name="SpecialSkill01_ID" id="6411" level="1" />
 			<skill name="SpecialSkill02_ID" id="6412" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3106,6 +3154,8 @@
 			<skill name="Skill02_ID" id="6414" level="1" />
 			<skill name="SpecialSkill01_ID" id="6415" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3177,6 +3227,8 @@
 			<skill name="Skill02_ID" id="6417" level="1" />
 			<skill name="SpecialSkill01_ID" id="6418" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3244,6 +3296,9 @@
 			<skill name="Skill03_ID" id="6395" level="1" />
 			<skill name="SpecialSkill01_ID" id="6392" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3306,6 +3361,9 @@
 			<skill name="Skill02_ID" id="6397" level="1" />
 			<skill name="Skill03_ID" id="6398" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3367,6 +3425,9 @@
 			<skill name="Skill02_ID" id="6400" level="1" />
 			<skill name="Skill03_ID" id="6401" level="1" />
 			<param name="Attack_BoostValue" value="131" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3429,6 +3490,9 @@
 			<skill name="Skill03_ID" id="6395" level="1" />
 			<skill name="SpecialSkill01_ID" id="6392" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3496,6 +3560,9 @@
 			<skill name="Skill02_ID" id="6397" level="1" />
 			<skill name="Skill03_ID" id="6398" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3562,6 +3629,9 @@
 			<skill name="Skill02_ID" id="6400" level="1" />
 			<skill name="Skill03_ID" id="6401" level="1" />
 			<param name="Attack_BoostValue" value="133" />
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 		</parameters>
 		<race>BEAST</race>
 		<sex>MALE</sex>
@@ -3855,6 +3925,9 @@
 	</npc>
 	<npc id="22791" level="83" type="Monster" name="Solina's Pilgrim">
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6307" level="1" />
 			<skill name="Skill02_ID" id="6308" level="1" />
 		</parameters>
@@ -4317,6 +4390,11 @@
 	<npc id="22798" level="84" type="Monster" name="Divine Protector">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="100" />
+			<param name="Skill02_Probablity" value="100" />
+			<param name="Skill03_Probablity" value="100" />
+			<param name="Skill04_Probablity" value="10000" />
+			<param name="Skill05_Probablity" value="100" />
 			<skill name="Skill01_ID" id="6318" level="1" />
 			<skill name="Skill02_ID" id="6319" level="1" />
 			<skill name="Skill03_ID" id="6316" level="1" />
@@ -4387,6 +4465,8 @@
 	<npc id="22799" level="84" type="Monster" name="Divine Fighter">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="100" />
+			<param name="Skill02_Probablity" value="100" />
 			<skill name="Skill01_ID" id="6328" level="1" />
 			<skill name="Skill02_ID" id="6329" level="1" />
 		</parameters>

@@ -18,7 +18,7 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -27,34 +27,60 @@ import org.l2jmobius.gameserver.taskmanagers.DecayTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Resurrection effect implementation.
+ * Handles the logic for the resurrection effect.<br>
+ * This class manages how a creature is revived when affected by this skill.<br>
+ * It extends {@code AbstractEffect} to provide specific behavior for resurrection.
  * @author Adry_85
  */
 public class Resurrection extends AbstractEffect
 {
 	private final int _power;
 	
-	public Resurrection(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Resurrection} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stats.<br>
+	 * It also extracts the power value from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Resurrection(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getInt("power", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this resurrection effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.RESURRECTION;
 	}
 	
+	/**
+	 * Checks if this effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It handles the logic for reviving a creature based on who triggered it.<br>
+	 * If a player triggers it, a revive request is sent to the target.<br>
+	 * Otherwise, it cancels decay and restores health to the target.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector.isPlayer())
 		{

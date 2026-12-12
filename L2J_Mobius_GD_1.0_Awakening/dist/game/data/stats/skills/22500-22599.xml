@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
+	<skill id="22500" toLevel="1" name="Blessed Three-headed Dragon's Egg">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>22649</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="16">
+						<item id="22622" count="1" /> <!-- Blessed Scroll of Escape - 1-day -->
+					</item>
+					<item chance="15">
+						<item id="22623" count="1" /> <!-- Blessed Scroll of Resurrection - 1-day -->
+					</item>
+					<item chance="15.055">
+						<item id="22624" count="1" /> <!-- Elixir of Life - 1-day -->
+					</item>
+					<item chance="23">
+						<item id="22625" count="1" /> <!-- Elixir of Mind - 1-day -->
+					</item>
+					<item chance="20">
+						<item id="22626" count="1" /> <!-- Elixir of CP - 1-day -->
+					</item>
+					<item chance="4">
+						<item id="22621" count="1" /> <!-- Vitality Recovery Potion - 1-hour -->
+					</item>
+					<item chance="0.1">
+						<item id="22628" count="1" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					</item>
+					<item chance="0.05">
+						<item id="22627" count="1" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					</item>
+					<item chance="0.01">
+						<item id="22648" count="1" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					</item>
+					<item chance="0.005">
+						<item id="22647" count="1" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					</item>
+					<item chance="0.9">
+						<item id="22629" count="1" /> <!-- High-grade Life Stone (R-grade) -->
+					</item>
+					<item chance="0.8">
+						<item id="22630" count="1" /> <!-- Top-grade Life Stone (R-grade) -->
+					</item>
+					<item chance="0.7">
+						<item id="22631" count="1" /> <!-- High-grade Life Stone (R95-grade) -->
+					</item>
+					<item chance="0.3">
+						<item id="22632" count="1" /> <!-- Top-grade Life Stone (R95-grade) -->
+					</item>
+					<item chance="0.2">
+						<item id="22633" count="1" /> <!-- High-grade Life Stone (R99-grade) -->
+					</item>
+					<item chance="0.1">
+						<item id="22634" count="1" /> <!-- Top-grade Life Stone (R99-grade) -->
+					</item>
+					<item chance="0.2">
+						<item id="19508" count="1" /> <!-- Yellow Soul Crystal Fragment (R-grade) -->
+					</item>
+					<item chance="0.2">
+						<item id="19509" count="1" /> <!-- Teal Soul Crystal Fragment (R-grade) -->
+					</item>
+					<item chance="0.2">
+						<item id="19510" count="1" /> <!-- Purple Soul Crystal Fragment (R-grade) -->
+					</item>
+					<item chance="0.05">
+						<item id="19511" count="1" /> <!-- Yellow Soul Crystal Fragment (R95-grade) -->
+					</item>
+					<item chance="0.05">
+						<item id="19512" count="1" /> <!-- Teal Soul Crystal Fragment (R95-grade) -->
+					</item>
+					<item chance="0.05">
+						<item id="19513" count="1" /> <!-- Purple Soul Crystal Fragment (R95-grade) -->
+					</item>
+					<item chance="0.01">
+						<item id="19467" count="1" /> <!-- Yellow Soul Crystal Fragment (R99-grade) -->
+					</item>
+					<item chance="0.01">
+						<item id="19468" count="1" /> <!-- Teal Soul Crystal Fragment (R99-grade) -->
+					</item>
+					<item chance="0.01">
+						<item id="19469" count="1" /> <!-- Purple Soul Crystal Fragment (R99-grade) -->
+					</item>
+					<item chance="0.4">
+						<item id="22635" count="1" /> <!-- Fire Stone -->
+					</item>
+					<item chance="0.4">
+						<item id="22636" count="1" /> <!-- Water Stone -->
+					</item>
+					<item chance="0.4">
+						<item id="22637" count="1" /> <!-- Earth Stone -->
+					</item>
+					<item chance="0.4">
+						<item id="22638" count="1" /> <!-- Wind Stone -->
+					</item>
+					<item chance="0.4">
+						<item id="22639" count="1" /> <!-- Dark Stone -->
+					</item>
+					<item chance="0.4">
+						<item id="22640" count="1" /> <!-- Holy Stone -->
+					</item>
+					<item chance="0.1">
+						<item id="22641" count="1" /> <!-- Fire Crystal -->
+					</item>
+					<item chance="0.1">
+						<item id="22642" count="1" /> <!-- Water Crystal -->
+					</item>
+					<item chance="0.1">
+						<item id="22643" count="1" /> <!-- Earth Crystal -->
+					</item>
+					<item chance="0.1">
+						<item id="22644" count="1" /> <!-- Wind Crystal -->
+					</item>
+					<item chance="0.1">
+						<item id="22645" count="1" /> <!-- Dark Crystal -->
+					</item>
+					<item chance="0.1">
+						<item id="22646" count="1" /> <!-- Holy Crystal -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="22501" toLevel="1" name="Blessed Scroll of Escape">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<hitTime>200</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>22622</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpCanEscape" />
+		</conditions>
+		<effects>
+			<effect name="Escape">
+				<escapeType>TOWN</escapeType>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="22502" toLevel="1" name="Blessed Scroll of Resurrection">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>PC_BODY</targetType>
+		<affectScope>SINGLE</affectScope>
+		<castRange>400</castRange>
+		<effectPoint>1</effectPoint>
+		<effectRange>600</effectRange>
+		<hitTime>3000</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>22623</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpResurrection" />
+		</conditions>
+		<effects>
+			<effect name="Resurrection">
+				<power>100</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="22503" toLevel="7" name="Superior Elixir of Life (R-grade)">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>120000</reuseDelay>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>85</minLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="Hp">
+				<amount>4725</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="22504" toLevel="7" name="Superior Elixir of Mind (R-grade)">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>120000</reuseDelay>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>85</minLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="Mp">
+				<amount>1060</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="22505" toLevel="7" name="Superior Elixir of CP (R-grade)">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>120000</reuseDelay>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>85</minLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="Cp">
+				<amount>2450</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="22506" toLevel="1" name="Scroll: Enchant Weapon (R-grade)">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>ITEM</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="22507" toLevel="1" name="Scroll: Enchant Armor (R-grade)">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>ITEM</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="22508" toLevel="1" name="Fire Stone">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22509" toLevel="1" name="Water Stone">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22510" toLevel="1" name="Wind Stone">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22511" toLevel="1" name="Earth Stone">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22512" toLevel="1" name="Holy Stone">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22513" toLevel="1" name="Dark Stone">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22514" toLevel="2" name="Fire Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22515" toLevel="2" name="Water Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22516" toLevel="2" name="Wind Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22517" toLevel="2" name="Earth Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22518" toLevel="2" name="Holy Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22519" toLevel="2" name="Dark Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isDebuff>false</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="22520" toLevel="1" name="Blessed Scroll: Enchant Weapon (R-grade)">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>ITEM</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="22521" toLevel="1" name="Blessed Scroll: Enchant Armor (R-grade)">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>ITEM</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+	</skill>
+</list>

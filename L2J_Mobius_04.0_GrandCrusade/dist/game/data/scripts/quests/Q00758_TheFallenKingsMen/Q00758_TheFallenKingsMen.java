@@ -23,16 +23,16 @@ package quests.Q00758_TheFallenKingsMen;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
  * The Fallen King's Men (758)
  * @URL https://l2wiki.com/The_Fallen_King%27s_Men
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00758_TheFallenKingsMen extends Quest
 {
@@ -96,18 +96,28 @@ public class Q00758_TheFallenKingsMen extends Quest
 			}
 			case "33407-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33407-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, TRAVIS_MARK) >= 100) && (getQuestItemsCount(player, REPATRIAT_SOUL) < 100))
 				{
 					addExpAndSp(player, 3015185490L, 7236360);
 					giveItems(player, ESCORT_BOX, 1);
 					giveAdena(player, 1017856, false);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -116,7 +126,7 @@ public class Q00758_TheFallenKingsMen extends Quest
 					addExpAndSp(player, 6030370980L, 14472720);
 					giveItems(player, ESCORT_BOX, 2);
 					giveAdena(player, 2035712, false);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -125,7 +135,7 @@ public class Q00758_TheFallenKingsMen extends Quest
 					addExpAndSp(player, 9045556470L, 21709080);
 					giveItems(player, ESCORT_BOX, 3);
 					giveAdena(player, 3053568, false);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -134,7 +144,7 @@ public class Q00758_TheFallenKingsMen extends Quest
 					addExpAndSp(player, 12060741960L, 28945440);
 					giveItems(player, ESCORT_BOX, 4);
 					giveAdena(player, 4071424, false);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}

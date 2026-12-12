@@ -22,11 +22,21 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Servitor stop action player action handler.
+ * Handles the logic for a player performing the {@code ServitorStop} action.<br>
+ * This class processes the request to stop a servitor entity.
  * @author Nik
  */
 public class ServitorStop implements IActionUserHandler
 {
+	/**
+	 * Handles the action for stopping a player's servitors.<br>
+	 * Checks if the {@code Player} owns any servitors.<br>
+	 * Cancels all active actions for non-betrayed servitors.
+	 * @param player The {@code Player} performing the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed Whether the {@code Ctrl} key is pressed.
+	 * @param shiftPressed Whether the {@code Shift} key is pressed.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -49,6 +59,11 @@ public class ServitorStop implements IActionUserHandler
 		});
 	}
 	
+	/**
+	 * Checks if the current action is related to a pet.<br>
+	 * This method identifies actions performed on pets.
+	 * @return {@code true} if the action involves a pet, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isPetAction()
 	{

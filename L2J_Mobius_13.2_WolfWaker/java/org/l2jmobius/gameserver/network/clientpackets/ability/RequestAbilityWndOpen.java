@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillLi
 import org.l2jmobius.gameserver.network.serverpackets.ability.ExShowAPListWnd;
 
 /**
+ * This packet is sent by the client to request opening the ability window.<br>
+ * It triggers the server to send back the necessary data for displaying skills.
  * @author Mobius
  */
 public class RequestAbilityWndOpen extends ClientPacket

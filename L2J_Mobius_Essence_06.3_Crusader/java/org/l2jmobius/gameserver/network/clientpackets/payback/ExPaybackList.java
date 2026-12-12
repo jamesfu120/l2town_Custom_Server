@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.payback.PaybackList;
 
+/**
+ * This class handles the client-side packet for receiving a list of payback events.<br>
+ * It allows the client to display information regarding multiple payback actions from {@code PaybackManager}.
+ */
 public class ExPaybackList extends ClientPacket
 {
 	private byte _eventId;
@@ -49,12 +53,13 @@ public class ExPaybackList extends ClientPacket
 		
 		final PaybackManager manager = PaybackManager.getInstance();
 		final Map<String, String> local = manager.getLocalString(player.getLang() == null ? "en" : player.getLang());
-		if (player.getLevel() < manager.getMinLevel())
+		final int playerLevel = player.getLevel();
+		if (playerLevel < manager.getMinLevel())
 		{
 			player.sendPacket(new ExShowScreenMessage(local.get("minLevel"), 2000));
 			return;
 		}
-		else if ((manager.getMaxLevel() != -1) && (player.getLevel() > manager.getMaxLevel()))
+		else if ((manager.getMaxLevel() != -1) && (playerLevel > manager.getMaxLevel()))
 		{
 			player.sendPacket(new ExShowScreenMessage(local.get("maxLevel"), 2000));
 			return;

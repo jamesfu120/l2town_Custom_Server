@@ -27,7 +27,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Logger;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
@@ -58,9 +57,9 @@ import org.l2jmobius.gameserver.util.MathUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Baium AI<br>
- * This version of Baium is applied in Master Class Ch. 3 (October 26, 2022) linked to TimedHunting floor 9.<br>
- * Baium was removed from the game in the Shield of Kingdom version on August 6, 2024.
+ * This class implements the grand boss AI for {@code Baium} during the tower rooftop encounter.<br>
+ * It manages the entire lifecycle including cinematic sequences, combat logic, and minion spawning.<br>
+ * The controller handles state restoration from {@code GrandBossManager}, arena teleportation, and zone cleanup.
  * @author Notorion
  */
 public class Baium extends Script
@@ -230,6 +229,11 @@ public class Baium extends Script
 	private int _sealingWaveCount = 0;
 	private final List<Integer> _liveSealerIndices = new CopyOnWriteArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code Baium} class.<br>
+	 * This constructor initializes the boss logic and handles state transitions.<br>
+	 * It sets up NPC IDs, spawn locations, and restores boss stats from memory.
+	 */
 	private Baium()
 	{
 		addInstanceCreatedId(INSTANCE_ID);
@@ -246,191 +250,22 @@ public class Baium extends Script
 		
 		initializeCronograma();
 		
-		ThreadPool.scheduleAtFixedRate(this::checkHardClose, 60000, 60000);
-	}
-	
-	private void initializeCronograma()
-	{
-		if (isInsideAvailabilityWindow())
-		{
-			if (GrandBossManager.getInstance().getStatus(BAIUM) == DEAD)
-			{
-				StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
-				long respawnTime = info.getLong("respawn_time");
-				if (System.currentTimeMillis() > respawnTime)
-				{
-					GrandBossManager.getInstance().setStatus(BAIUM, ALIVE);
-					LOGGER.info("Baium AI: Server started within the active combat window. Status set to ALIVE.");
-				}
-			}
-		}
-		else
-		{
-			if (GrandBossManager.getInstance().getStatus(BAIUM) != DEAD)
-			{
-				GrandBossManager.getInstance().setStatus(BAIUM, DEAD);
-				LOGGER.info("Baium AI: Outside of combat window. Status forced to DEAD.");
-			}
-			
-			scheduleNextSpawn();
-		}
-	}
-	
-	private boolean isInsideAvailabilityWindow()
-	{
-		Calendar now = Calendar.getInstance();
-		int day = now.get(Calendar.DAY_OF_WEEK);
-		int hour = now.get(Calendar.HOUR_OF_DAY);
-		return ((day == RAID_DAY) && (hour >= SPAWN_HOUR) && (hour < CLOSE_HOUR));
-	}
-	
-	private void scheduleNextSpawn()
-	{
-		Calendar nextStart = Calendar.getInstance();
-		nextStart.set(Calendar.DAY_OF_WEEK, RAID_DAY);
-		nextStart.set(Calendar.HOUR_OF_DAY, SPAWN_HOUR);
-		nextStart.set(Calendar.MINUTE, 0);
-		nextStart.set(Calendar.SECOND, 0);
-		
-		if (Calendar.getInstance().after(nextStart))
-		{
-			nextStart.add(Calendar.WEEK_OF_YEAR, 1);
-		}
-		
-		long delay = nextStart.getTimeInMillis() - System.currentTimeMillis();
-		
-		StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
-		info.set("respawn_time", nextStart.getTimeInMillis());
-		GrandBossManager.getInstance().setStatSet(BAIUM, info);
-		
-		LOGGER.info("Baium AI: Next spawn scheduled for " + nextStart.getTime());
-		
-		startQuestTimer("SCHEDULED_UNLOCK", delay, null, null);
+		startScriptTimer("CHECK_HARD_CLOSE", 60000, 60000);
 	}
 	
 	/**
-	 * Checks if the Raid timeout has been reached. If the current time is greater than CLOSE_HOUR on the day of the RAID, and the Boss is still alive, forces the instance to close to prevent it from remaining open indefinitely.
+	 * Handles various game events related to the Baium boss logic.<br>
+	 * This method processes actions like player entry, cinematic sequences, and minion management.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return A {@code String} representing the HTML response or the event name.
 	 */
-	private void checkHardClose()
-	{
-		final Calendar now = Calendar.getInstance();
-		if ((now.get(Calendar.DAY_OF_WEEK) == RAID_DAY) && (now.get(Calendar.HOUR_OF_DAY) >= CLOSE_HOUR))
-		{
-			if (GrandBossManager.getInstance().getStatus(BAIUM) != DEAD)
-			{
-				LOGGER.info("Baium AI: Hard Close triggered (Time limit reached). Clearing zone and closing entry.");
-				
-				if (_baium != null)
-				{
-					notifyEvent("CLEAR_ZONE", _baium, null);
-				}
-				else
-				{
-					ZONE.oustAllPlayers();
-				}
-				
-				GrandBossManager.getInstance().setStatus(BAIUM, DEAD);
-				scheduleNextSpawn();
-			}
-		}
-	}
-	
-	@Override
-	public void onInstanceCreated(Instance instance, Player player)
-	{
-		if (instance.getTemplateId() != INSTANCE_ID)
-		{
-			return;
-		}
-		
-		final int status = GrandBossManager.getInstance().getStatus(BAIUM);
-		final StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
-		
-		// Check the status: ALIVE (entered the window) or IN_FIGHT (server restarted mid-fight)
-		// The script should generate a Statue/Boss on instance 1020 (TimedHunting).
-		switch (status)
-		{
-			case WAITING:
-			{
-				GrandBossManager.getInstance().setStatus(BAIUM, ALIVE);
-			}
-			case ALIVE:
-			{
-				addSpawn(BAIUM_STONE, LOCATION_BAIUM_SPAWN, false, 0, false, instance.getId());
-				spawnStaticGuards(instance.getId());
-				break;
-			}
-			case IN_FIGHT:
-			{
-				final double curr_hp = info.getDouble("currentHP");
-				final double curr_mp = info.getDouble("currentMP");
-				final int loc_x = info.getInt("loc_x");
-				final int loc_y = info.getInt("loc_y");
-				final int loc_z = info.getInt("loc_z");
-				final int heading = info.getInt("heading");
-				
-				_baium = (GrandBoss) addSpawn(BAIUM, loc_x, loc_y, loc_z, heading, false, 0, false, instance.getId());
-				_baium.setCurrentHpMp(curr_hp, curr_mp);
-				_lastAttack = System.currentTimeMillis();
-				addBoss(_baium);
-				
-				spawnStaticGuards(instance.getId());
-				
-				final Skill protectionSkill = BAIUM_BOSS_PROTECTION.getSkill();
-				if (protectionSkill != null)
-				{
-					protectionSkill.applyEffects(_baium, _baium);
-					_baium.setInvul(true);
-					_baiumHasBossProtection = true;
-				}
-				
-				if (curr_hp < (_baium.getMaxHp() * 0.70))
-				{
-					_hp70Triggered = true;
-					_sealingWaveCount = info.getInt("SealingWaveCount", 0);
-					startQuestTimer("SEAL_START_WAVE", 5000, _baium, null);
-				}
-				
-				startQuestTimer("CHECK_ATTACK", 60000, _baium, null);
-				break;
-			}
-		}
-	}
-	
-	private void resetSealerIndices()
-	{
-		_liveSealerIndices.clear();
-		for (int i = 0; i < ARCHANGEL_SEALER_SPAWNS.length; i++)
-		{
-			_liveSealerIndices.add(i);
-		}
-	}
-	
-	private void spawnStaticGuards(int instanceId)
-	{
-		addSpawn(GALAXIA, GALAXIA_SPAWN_LOC, false, 0, false, instanceId);
-		
-		for (Location loc : ANGEL_PIKEMAN_SPAWNS)
-		{
-			addSpawn(ANGEL_PIKEMAN, loc, false, 0, false, instanceId);
-		}
-		
-		for (Location loc : ANGEL_ARCHER_SPAWNS)
-		{
-			addSpawn(ANGEL_ARCHER, loc, false, 0, false, instanceId);
-		}
-	}
-	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
-			case "SCHEDULED_UNLOCK":
-			{
-				GrandBossManager.getInstance().setStatus(BAIUM, ALIVE);
-				break;
-			}
 			case "wakeUp":
 			{
 				if (getStatus() == ALIVE)
@@ -469,11 +304,124 @@ public class Baium extends Script
 					_galaxiaFirstAttack = false;
 					resetSealerIndices();
 					
-					startQuestTimer("WAKEUP_ACTION", 50, _baium, null);
-					startQuestTimer("MANAGE_EARTHQUAKE", 2000, _baium, player);
-					startQuestTimer("CHECK_ATTACK", 60000, _baium, null);
+					startScriptTimer("WAKEUP_ACTION", 50, _baium);
+					startScriptTimer("MANAGE_EARTHQUAKE", 2000, _baium, player);
+					startScriptTimer("CHECK_ATTACK", 60000, _baium);
 					npc.deleteMe();
 				}
+				break;
+			}
+			case "SEAL_MECHANIC_CANCEL":
+			{
+				_sealingActive = false;
+				cancelSealingTimers(_baium);
+				break;
+			}
+			case "CLEAR_STATUS":
+			{
+				setStatus(ALIVE);
+				addSpawn(BAIUM_STONE, LOCATION_BAIUM_SPAWN, false, 0);
+				
+				_hp70Triggered = false;
+				_hp50Triggered = false;
+				_sealingActive = false;
+				_sealingWaveCount = 0;
+				resetSealerIndices();
+				removeSealingState();
+				break;
+			}
+			case "CLEAR_ZONE":
+			{
+				clearZone(npc);
+				break;
+			}
+			case "RESPAWN_BAIUM":
+			{
+				if (getStatus() == DEAD)
+				{
+					StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
+					info.set("respawn_time", System.currentTimeMillis());
+					GrandBossManager.getInstance().setStatSet(BAIUM, info);
+					GrandBossManager.getInstance().setStatus(BAIUM, ALIVE);
+				}
+				break;
+			}
+			case "ABORT_FIGHT":
+			{
+				if (getStatus() == IN_FIGHT)
+				{
+					_baium = null;
+					notifyEvent("CLEAR_ZONE", null, null);
+					notifyEvent("CLEAR_STATUS", null, null);
+					// player.sendMessage(getClass().getSimpleName() + ": Aborting fight!");
+					
+					if (_baium != null)
+					{
+						cancelScriptTimer("APPLY_BARRIER_2", _baium);
+						cancelScriptTimer("BAIUM_BARRIER_TIMEOUT_10MIN", _baium);
+						cancelScriptTimer("BAIUM_BARRIER_REAPPLY_TIMER", _baium);
+					}
+					
+					_baiumVulnerable = false;
+					_baiumHasBossProtection = false;
+					_baiumHasTimedBarrier = false;
+					_baiumHits.clear();
+					_darkAngelsSpawned = false;
+					_angelsSpawned50 = false;
+				}
+				
+				cancelScriptTimers("CHECK_ATTACK");
+				break;
+			}
+			
+			case "REAPPLY_BARRIER_VISUAL":
+			{
+				if ((npc != null) && (npc.getId() == BAIUM) && !npc.isDead())
+				{
+					if (_baiumHasBossProtection)
+					{
+						Skill protectionSkill = BAIUM_BOSS_PROTECTION.getSkill();
+						if ((protectionSkill != null) && (npc.getEffectList().getBuffInfoBySkillId(protectionSkill.getId()) == null))
+						{
+							protectionSkill.applyEffects(npc, npc);
+						}
+					}
+					else if (_baiumHasTimedBarrier)
+					{
+						Skill barrierSkill = BAIUM_BARRIER.getSkill();
+						if ((barrierSkill != null) && (npc.getEffectList().getBuffInfoBySkillId(barrierSkill.getId()) == null))
+						{
+							barrierSkill.applyEffects(npc, npc);
+						}
+					}
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Baium boss logic.<br>
+	 * This method processes scheduled unlocks, cinematic sequences, sealing waves and barrier timers.
+	 * @param event The name of the timer event to be processed.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "SCHEDULED_UNLOCK":
+			{
+				GrandBossManager.getInstance().setStatus(BAIUM, ALIVE);
+				break;
+			}
+			case "CHECK_HARD_CLOSE":
+			{
+				checkHardClose();
 				break;
 			}
 			case "WAKEUP_ACTION":
@@ -493,7 +441,7 @@ public class Baium extends Script
 				{
 					ZONE.broadcastPacket(new Earthquake(npc.getX(), npc.getY(), npc.getZ(), 40, 10));
 					ZONE.broadcastPacket(new PlaySound("BS02_A"));
-					startQuestTimer("SOCIAL_ACTION", 8000, npc, player);
+					startScriptTimer("SOCIAL_ACTION", 8000, npc, player);
 				}
 				break;
 			}
@@ -502,7 +450,7 @@ public class Baium extends Script
 				if (npc != null)
 				{
 					ZONE.broadcastPacket(new SocialAction(npc.getObjectId(), 3));
-					startQuestTimer("ENABLE_AI", 6000, npc, player);
+					startScriptTimer("ENABLE_AI", 6000, npc, player);
 				}
 				break;
 			}
@@ -546,7 +494,7 @@ public class Baium extends Script
 				
 				if ((_baium == null) || (getStatus() != IN_FIGHT))
 				{
-					startQuestTimer("SELECT_TARGET", 5000, npc, null);
+					startScriptTimer("SELECT_TARGET", 5000, npc);
 					break;
 				}
 				
@@ -555,7 +503,7 @@ public class Baium extends Script
 					mob.asAttackable().clearAggroList();
 					mob.setTarget(_baium);
 					mob.getAI().setIntentionFollow(_baium);
-					startQuestTimer("SELECT_TARGET", 3000, npc, null);
+					startScriptTimer("SELECT_TARGET", 3000, npc);
 					break;
 				}
 				
@@ -609,7 +557,7 @@ public class Baium extends Script
 					}
 				}
 				
-				startQuestTimer("SELECT_TARGET", 5000, npc, null);
+				startScriptTimer("SELECT_TARGET", 5000, npc);
 				break;
 			}
 			case "SEAL_START_WAVE":
@@ -629,22 +577,22 @@ public class Baium extends Script
 				
 				if (_sealingWaveCount > SEAL_ATTEMPTS)
 				{
-					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.getNpcStringId(1804028), ExShowScreenMessage.TOP_CENTER, 7000, true)); // The Sealed Angels have been able to imprison Baium.
-					startQuestTimer("SEAL_FINAL_FAILURE", 7000, _baium, null);
+					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SEALED_ANGELS_HAVE_BEEN_ABLE_TO_IMPRISON_BAIUM, ExShowScreenMessage.TOP_CENTER, 7000, true)); // The Sealed Angels have been able to imprison Baium.
+					startScriptTimer("SEAL_FINAL_FAILURE", 7000, _baium);
 					break;
 				}
 				
 				if (_sealingWaveCount == 4)
 				{
-					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.getNpcStringId(1804030), ExShowScreenMessage.TOP_CENTER, 7000, true)); // I sense that Baium is trying to harness the Seal's energy. We must stop the intruders and defend the Sealed Angels.
+					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.I_SENSE_THAT_BAIUM_IS_TRYING_TO_HARNESS_THE_SEAL_S_ENERGY_WE_MUST_STOP_THE_INTRUDERS_AND_DEFEND_THE_SEALED_ANGELS, ExShowScreenMessage.TOP_CENTER, 7000, true)); // I sense that Baium is trying to harness the Seal's energy. We must stop the intruders and defend the Sealed Angels.
 				}
 				else if ((_sealingWaveCount == 10) || (_sealingWaveCount == 20))
 				{
-					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.getNpcStringId(1804031), ExShowScreenMessage.TOP_CENTER, 7000, true)); // Pour some more power to the Seal to imprison Baium. Don't give up, the victory is close!
+					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.POUR_SOME_MORE_POWER_TO_THE_SEAL_TO_IMPRISON_BAIUM_DON_T_GIVE_UP_THE_VICTORY_IS_CLOSE, ExShowScreenMessage.TOP_CENTER, 7000, true)); // Pour some more power to the Seal to imprison Baium. Don't give up, the victory is close!
 				}
 				else
 				{
-					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.getNpcStringId(1804019), ExShowScreenMessage.TOP_CENTER, 5000, true)); // Hurry up, Archangels! Seal Baium!
+					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.HURRY_UP_ARCHANGELS_SEAL_BAIUM, ExShowScreenMessage.TOP_CENTER, 5000, true)); // Hurry up, Archangels! Seal Baium!
 				}
 				
 				int instanceId = _baium.getInstanceId();
@@ -653,7 +601,7 @@ public class Baium extends Script
 					Location spawnLoc = ARCHANGEL_SEALER_SPAWNS[index];
 					final Npc sealer = addSpawn(ARCHANGEL_SEALER_ID, spawnLoc, false, 0, false, instanceId);
 					sealer.setScriptValue(index);
-					startQuestTimer("SEALER_ACT", 2000, sealer, null);
+					startScriptTimer("SEALER_ACT", 2000, sealer);
 				}
 				
 				Skill sealingSkill = DIVINE_SEALING.getSkill();
@@ -663,7 +611,7 @@ public class Baium extends Script
 				}
 				
 				saveSealingState(_baium);
-				startQuestTimer("SEAL_END_CAST", SEALER_CAST_TIME_MS + 2000, _baium, null);
+				startScriptTimer("SEAL_END_CAST", SEALER_CAST_TIME_MS + 2000, _baium);
 				break;
 			}
 			case "SEALER_ACT":
@@ -709,7 +657,7 @@ public class Baium extends Script
 					
 					if (!_liveSealerIndices.isEmpty() && _sealingActive)
 					{
-						startQuestTimer("SEAL_START_WAVE", SEALER_RESPAWN_DELAY_MS, _baium, null);
+						startScriptTimer("SEAL_START_WAVE", SEALER_RESPAWN_DELAY_MS, _baium);
 					}
 				}
 				break;
@@ -722,12 +670,6 @@ public class Baium extends Script
 				{
 					notifyEvent("CLEAR_ZONE", npc, null);
 				}
-				break;
-			}
-			case "SEAL_MECHANIC_CANCEL":
-			{
-				_sealingActive = false;
-				cancelSealingTimers(_baium);
 				break;
 			}
 			case "CHECK_ATTACK":
@@ -746,114 +688,10 @@ public class Baium extends Script
 						npc.doCast(HEAL_OF_BAIUM.getSkill());
 					}
 					
-					startQuestTimer("CHECK_ATTACK", 60000, npc, null);
+					startScriptTimer("CHECK_ATTACK", 60000, npc);
 				}
 				break;
 			}
-			case "CLEAR_STATUS":
-			{
-				setStatus(ALIVE);
-				addSpawn(BAIUM_STONE, LOCATION_BAIUM_SPAWN, false, 0);
-				
-				_hp70Triggered = false;
-				_hp50Triggered = false;
-				_sealingActive = false;
-				_sealingWaveCount = 0;
-				resetSealerIndices();
-				removeSealingState();
-				break;
-			}
-			case "CLEAR_ZONE":
-			{
-				
-				Instance world = (npc != null) ? npc.getInstanceWorld() : null;
-				if (world == null)
-				{
-					
-					for (Instance inst : InstanceManager.getInstance().getInstances())
-					{
-						if (inst.getTemplateId() == INSTANCE_ID)
-						{
-							world = inst;
-							break;
-						}
-					}
-				}
-				
-				if (world != null)
-				{
-					
-					for (Player playerInInstance : world.getPlayers())
-					{
-						if ((playerInInstance != null) && playerInInstance.isOnline())
-						{
-							playerInInstance.setInstance(null);
-							playerInInstance.teleToLocation(getRandomEntry(TELEPORT_OUT_LOCATIONS), null);
-						}
-					}
-					
-					world.destroy();
-				}
-				
-				if (_baium != null)
-				{
-					cancelQuestTimer("APPLY_BARRIER_2", _baium, null);
-					cancelQuestTimer("BAIUM_BARRIER_TIMEOUT_10MIN", _baium, null);
-					cancelQuestTimer("BAIUM_BARRIER_REAPPLY_TIMER", _baium, null);
-					cancelSealingTimers(_baium);
-				}
-				
-				_baiumVulnerable = false;
-				_baiumHasBossProtection = false;
-				_baiumHasTimedBarrier = false;
-				_baiumHits.clear();
-				_darkAngelsSpawned = false;
-				_angelsSpawned50 = false;
-				_hp50Triggered = false;
-				_hp70Triggered = false;
-				_galaxiaFirstAttack = false;
-				resetSealerIndices();
-				break;
-			}
-			case "RESPAWN_BAIUM":
-			{
-				if (getStatus() == DEAD)
-				{
-					StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
-					info.set("respawn_time", System.currentTimeMillis());
-					GrandBossManager.getInstance().setStatSet(BAIUM, info);
-					GrandBossManager.getInstance().setStatus(BAIUM, ALIVE);
-				}
-				break;
-			}
-			case "ABORT_FIGHT":
-			{
-				if (getStatus() == IN_FIGHT)
-				{
-					_baium = null;
-					notifyEvent("CLEAR_ZONE", null, null);
-					notifyEvent("CLEAR_STATUS", null, null);
-					// player.sendMessage(getClass().getSimpleName() + ": Aborting fight!");
-					
-					if (_baium != null)
-					{
-						cancelQuestTimer("APPLY_BARRIER_2", _baium, null);
-						cancelQuestTimer("BAIUM_BARRIER_TIMEOUT_10MIN", _baium, null);
-						cancelQuestTimer("BAIUM_BARRIER_REAPPLY_TIMER", _baium, null);
-					}
-					
-					_baiumVulnerable = false;
-					_baiumHasBossProtection = false;
-					_baiumHasTimedBarrier = false;
-					_baiumHits.clear();
-					_darkAngelsSpawned = false;
-					_angelsSpawned50 = false;
-				}
-				
-				cancelQuestTimers("CHECK_ATTACK");
-				break;
-			}
-			
 			case "APPLY_BARRIER_2":
 			{
 				if ((npc != null) && (_baium != null) && (npc.getObjectId() == _baium.getObjectId()))
@@ -865,7 +703,7 @@ public class Baium extends Script
 						_baium.setInvul(true);
 						_baiumHits.put(npc, 0);
 						_lastBarrierHitTime = 0;
-						startQuestTimer("BAIUM_BARRIER_TIMEOUT_10MIN", BAIUM_BARRIER_TIMEOUT_MS, npc, null);
+						startScriptTimer("BAIUM_BARRIER_TIMEOUT_10MIN", BAIUM_BARRIER_TIMEOUT_MS, npc);
 					}
 				}
 				break;
@@ -904,32 +742,14 @@ public class Baium extends Script
 						_baiumHasTimedBarrier = true;
 						_baiumHits.put(npc, 0);
 						_lastBarrierHitTime = 0;
-						startQuestTimer("BAIUM_BARRIER_TIMEOUT_10MIN", BAIUM_BARRIER_TIMEOUT_MS, npc, null);
+						startScriptTimer("BAIUM_BARRIER_TIMEOUT_10MIN", BAIUM_BARRIER_TIMEOUT_MS, npc);
 					}
 				}
 				break;
 			}
-			case "REAPPLY_BARRIER_VISUAL":
+			case "CLEAR_ZONE":
 			{
-				if ((npc != null) && (npc.getId() == BAIUM) && !npc.isDead())
-				{
-					if (_baiumHasBossProtection)
-					{
-						Skill protectionSkill = BAIUM_BOSS_PROTECTION.getSkill();
-						if ((protectionSkill != null) && (npc.getEffectList().getBuffInfoBySkillId(protectionSkill.getId()) == null))
-						{
-							protectionSkill.applyEffects(npc, npc);
-						}
-					}
-					else if (_baiumHasTimedBarrier)
-					{
-						Skill barrierSkill = BAIUM_BARRIER.getSkill();
-						if ((barrierSkill != null) && (npc.getEffectList().getBuffInfoBySkillId(barrierSkill.getId()) == null))
-						{
-							barrierSkill.applyEffects(npc, npc);
-						}
-					}
-				}
+				clearZone(npc);
 				break;
 			}
 			case "MANAGE_SKILLS":
@@ -941,10 +761,222 @@ public class Baium extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Initializes the boss status based on the current availability window.<br>
+	 * Checks if {@code Baium} should be alive or dead.<br>
+	 * Updates the status in {@code GrandBossManager}.<br>
+	 * Schedules the next spawn if the window is closed.
+	 */
+	private void initializeCronograma()
+	{
+		if (isInsideAvailabilityWindow())
+		{
+			if (GrandBossManager.getInstance().getStatus(BAIUM) == DEAD)
+			{
+				StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
+				long respawnTime = info.getLong("respawn_time");
+				if (System.currentTimeMillis() > respawnTime)
+				{
+					GrandBossManager.getInstance().setStatus(BAIUM, ALIVE);
+					LOGGER.info("Baium AI: Server started within the active combat window. Status set to ALIVE.");
+				}
+			}
+		}
+		else
+		{
+			if (GrandBossManager.getInstance().getStatus(BAIUM) != DEAD)
+			{
+				GrandBossManager.getInstance().setStatus(BAIUM, DEAD);
+				LOGGER.info("Baium AI: Outside of combat window. Status forced to DEAD.");
+			}
+			
+			scheduleNextSpawn();
+		}
+	}
+	
+	/**
+	 * Checks if the current time falls within the allowed spawn window.<br>
+	 * It verifies if today is the correct day and if the hour is between {@code SPAWN_HOUR} and {@code CLOSE_HOUR}.
+	 * @return {@code true} if the boss is currently available to spawn, {@code false} otherwise.
+	 */
+	private boolean isInsideAvailabilityWindow()
+	{
+		Calendar now = Calendar.getInstance();
+		int day = now.get(Calendar.DAY_OF_WEEK);
+		int hour = now.get(Calendar.HOUR_OF_DAY);
+		return ((day == RAID_DAY) && (hour >= SPAWN_HOUR) && (hour < CLOSE_HOUR));
+	}
+	
+	/**
+	 * Calculates the time for the next boss spawn.<br>
+	 * Updates the {@code respawn_time} in the {@code GrandBossManager}.<br>
+	 * Starts a quest timer to handle the unlock process.
+	 */
+	private void scheduleNextSpawn()
+	{
+		Calendar nextStart = Calendar.getInstance();
+		nextStart.set(Calendar.DAY_OF_WEEK, RAID_DAY);
+		nextStart.set(Calendar.HOUR_OF_DAY, SPAWN_HOUR);
+		nextStart.set(Calendar.MINUTE, 0);
+		nextStart.set(Calendar.SECOND, 0);
+		
+		if (Calendar.getInstance().after(nextStart))
+		{
+			nextStart.add(Calendar.WEEK_OF_YEAR, 1);
+		}
+		
+		final long nextStartTime = nextStart.getTimeInMillis();
+		long delay = nextStartTime - System.currentTimeMillis();
+		
+		StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
+		info.set("respawn_time", nextStartTime);
+		GrandBossManager.getInstance().setStatSet(BAIUM, info);
+		
+		LOGGER.info("Baium AI: Next spawn scheduled for " + nextStart.getTime());
+		
+		startScriptTimer("SCHEDULED_UNLOCK", delay);
+	}
+	
+	/**
+	 * Checks if the boss should be forced to close due to time limits.<br>
+	 * This method runs when the current time reaches {@code CLOSE_HOUR} on a raid day.<br>
+	 * If the boss is not already {@code DEAD}, it clears the zone and updates the status.
+	 */
+	private void checkHardClose()
+	{
+		final Calendar now = Calendar.getInstance();
+		if ((now.get(Calendar.DAY_OF_WEEK) == RAID_DAY) && (now.get(Calendar.HOUR_OF_DAY) >= CLOSE_HOUR))
+		{
+			if (GrandBossManager.getInstance().getStatus(BAIUM) != DEAD)
+			{
+				LOGGER.info("Baium AI: Hard Close triggered (Time limit reached). Clearing zone and closing entry.");
+				
+				if (_baium != null)
+				{
+					notifyEvent("CLEAR_ZONE", _baium, null);
+				}
+				else
+				{
+					ZONE.oustAllPlayers();
+				}
+				
+				GrandBossManager.getInstance().setStatus(BAIUM, DEAD);
+				scheduleNextSpawn();
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It checks if the instance matches the correct ID for this boss.<br>
+	 * Depending on the current status, it spawns the boss or restores its state from a previous fight.
+	 * @param instance The {@code Instance} where the boss will be spawned.
+	 * @param player The {@code Player} who triggered the creation of the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance instance, Player player)
+	{
+		if (instance.getTemplateId() != INSTANCE_ID)
+		{
+			return;
+		}
+		
+		final int status = GrandBossManager.getInstance().getStatus(BAIUM);
+		final StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
+		
+		// Check the status: ALIVE (entered the window) or IN_FIGHT (server restarted mid-fight)
+		// The script should generate a Statue/Boss on instance 1020 (TimedHunting).
+		switch (status)
+		{
+			case WAITING:
+			{
+				GrandBossManager.getInstance().setStatus(BAIUM, ALIVE);
+			}
+			case ALIVE:
+			{
+				addSpawn(BAIUM_STONE, LOCATION_BAIUM_SPAWN, false, 0, false, instance.getId());
+				spawnStaticGuards(instance.getId());
+				break;
+			}
+			case IN_FIGHT:
+			{
+				final double curr_hp = info.getDouble("currentHP");
+				final double curr_mp = info.getDouble("currentMP");
+				final int loc_x = info.getInt("loc_x");
+				final int loc_y = info.getInt("loc_y");
+				final int loc_z = info.getInt("loc_z");
+				final int heading = info.getInt("heading");
+				
+				_baium = (GrandBoss) addSpawn(BAIUM, loc_x, loc_y, loc_z, heading, false, 0, false, instance.getId());
+				_baium.setCurrentHpMp(curr_hp, curr_mp);
+				_lastAttack = System.currentTimeMillis();
+				addBoss(_baium);
+				
+				spawnStaticGuards(instance.getId());
+				
+				final Skill protectionSkill = BAIUM_BOSS_PROTECTION.getSkill();
+				if (protectionSkill != null)
+				{
+					protectionSkill.applyEffects(_baium, _baium);
+					_baium.setInvul(true);
+					_baiumHasBossProtection = true;
+				}
+				
+				if (curr_hp < (_baium.getMaxHp() * 0.70))
+				{
+					_hp70Triggered = true;
+					_sealingWaveCount = info.getInt("SealingWaveCount", 0);
+					startScriptTimer("SEAL_START_WAVE", 5000, _baium);
+				}
+				
+				startScriptTimer("CHECK_ATTACK", 60000, _baium);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Resets the list of active sealer indices.<br>
+	 * This method clears {@code _liveSealerIndices}.<br>
+	 * It then populates it with all indices from {@code ARCHANGEL_SEALER_SPAWNS}.
+	 */
+	private void resetSealerIndices()
+	{
+		_liveSealerIndices.clear();
+		for (int i = 0; i < ARCHANGEL_SEALER_SPAWNS.length; i++)
+		{
+			_liveSealerIndices.add(i);
+		}
+	}
+	
+	/**
+	 * Spawns the static guards for a specific boss instance.<br>
+	 * This method populates the spawn list with Galaxia and various angel units.
+	 * @param instanceId The unique identifier of the instance where guards will be spawned.
+	 */
+	private void spawnStaticGuards(int instanceId)
+	{
+		addSpawn(GALAXIA, GALAXIA_SPAWN_LOC, false, 0, false, instanceId);
+		
+		for (Location loc : ANGEL_PIKEMAN_SPAWNS)
+		{
+			addSpawn(ANGEL_PIKEMAN, loc, false, 0, false, instanceId);
+		}
+		
+		for (Location loc : ANGEL_ARCHER_SPAWNS)
+		{
+			addSpawn(ANGEL_ARCHER, loc, false, 0, false, instanceId);
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures specific behaviors based on the NPC ID.<br>
+	 * Some NPCs are set to undying or have their random movements disabled.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -952,7 +984,7 @@ public class Baium extends Script
 		{
 			case GALAXIA:
 			{
-				startQuestTimer("SELECT_TARGET", 5000, npc, null);
+				startScriptTimer("SELECT_TARGET", 5000, npc);
 				npc.setRandomWalking(false);
 				npc.setRandomAnimation(false);
 				npc.setUndying(true);
@@ -975,6 +1007,16 @@ public class Baium extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on health ratios and handles specific boss behaviors.<br>
+	 * It also manages special skill triggers for different NPC types.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null} if it was a basic attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -1008,21 +1050,23 @@ public class Baium extends Script
 			}
 			case BAIUM:
 			{
-				if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.70)) && !_hp70Triggered)
+				final double currentHp = npc.getCurrentHp();
+				final long maxHp = npc.getMaxHp();
+				if ((currentHp < (maxHp * 0.70)) && !_hp70Triggered)
 				{
 					_hp70Triggered = true;
 					_sealingWaveCount = 0;
 					resetSealerIndices();
-					startQuestTimer("SEAL_START_WAVE", 1000, npc, null);
+					startScriptTimer("SEAL_START_WAVE", 1000, npc);
 				}
 				
-				if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.50)) && !_hp50Triggered)
+				if ((currentHp < (maxHp * 0.50)) && !_hp50Triggered)
 				{
 					_hp50Triggered = true;
-					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.getNpcStringId(1804027), ExShowScreenMessage.TOP_CENTER, 7000, true)); // Fools! Now you will feel my true power!
+					ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.FOOLS_NOW_YOU_WILL_FEEL_MY_TRUE_POWER, ExShowScreenMessage.TOP_CENTER, 7000, true)); // Fools! Now you will feel my true power!
 				}
 				
-				if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.75)) && !_darkAngelsSpawned)
+				if ((currentHp < (maxHp * 0.75)) && !_darkAngelsSpawned)
 				{
 					_darkAngelsSpawned = true;
 					int instanceId = npc.getInstanceId();
@@ -1032,7 +1076,7 @@ public class Baium extends Script
 					}
 				}
 				
-				if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.50)) && !_angelsSpawned50)
+				if ((currentHp < (maxHp * 0.50)) && !_angelsSpawned50)
 				{
 					_angelsSpawned50 = true;
 					int instanceId = npc.getInstanceId();
@@ -1071,7 +1115,7 @@ public class Baium extends Script
 							_baiumHasBossProtection = false;
 							_baiumHits.put(npc, 0);
 							_lastBarrierHitTime = 0;
-							startQuestTimer("APPLY_BARRIER_2", 1000, npc, null);
+							startScriptTimer("APPLY_BARRIER_2", 1000, npc);
 						}
 					}
 					else if (_baiumHasTimedBarrier)
@@ -1088,9 +1132,9 @@ public class Baium extends Script
 							npc.setInvul(false);
 							_baiumHits.put(npc, 0);
 							_lastBarrierHitTime = 0;
-							cancelQuestTimer("BAIUM_BARRIER_TIMEOUT_10MIN", npc, null);
+							cancelScriptTimer("BAIUM_BARRIER_TIMEOUT_10MIN", npc);
 							long vulnerableTime = getRandom(BAIUM_BARRIER_VULN_MIN_MS, BAIUM_BARRIER_VULN_MAX_MS);
-							startQuestTimer("BAIUM_BARRIER_REAPPLY_TIMER", vulnerableTime, npc, null);
+							startScriptTimer("BAIUM_BARRIER_REAPPLY_TIMER", vulnerableTime, npc);
 						}
 					}
 					return;
@@ -1106,15 +1150,15 @@ public class Baium extends Script
 				{
 					refreshAiParams(attacker, npc, (damage * 1000));
 				}
-				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
+				else if (currentHp < (maxHp * 0.25))
 				{
 					refreshAiParams(attacker, npc, ((damage / 3) * 100));
 				}
-				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
+				else if (currentHp < (maxHp * 0.5))
 				{
 					refreshAiParams(attacker, npc, (damage * 20));
 				}
-				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
+				else if (currentHp < (maxHp * 0.75))
 				{
 					refreshAiParams(attacker, npc, (damage * 10));
 				}
@@ -1160,6 +1204,15 @@ public class Baium extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles the death logic for the boss.<br>
+	 * It updates the status to dead and schedules the next respawn time.<br>
+	 * It also manages quest timers and spawns new objects in the zone.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -1193,11 +1246,11 @@ public class Baium extends Script
 					
 					scheduleNextSpawn();
 					
-					startQuestTimer("CLEAR_ZONE", 900000, npc, null);
-					cancelQuestTimer("CHECK_ATTACK", npc, null);
-					cancelQuestTimer("APPLY_BARRIER_2", npc, null);
-					cancelQuestTimer("BAIUM_BARRIER_TIMEOUT_10MIN", npc, null);
-					cancelQuestTimer("BAIUM_BARRIER_REAPPLY_TIMER", npc, null);
+					startScriptTimer("CLEAR_ZONE", 900000, npc);
+					cancelScriptTimer("CHECK_ATTACK", npc);
+					cancelScriptTimer("APPLY_BARRIER_2", npc);
+					cancelScriptTimer("BAIUM_BARRIER_TIMEOUT_10MIN", npc);
+					cancelScriptTimer("BAIUM_BARRIER_REAPPLY_TIMER", npc);
 					cancelSealingTimers(npc);
 					_baiumVulnerable = false;
 					_baiumHasBossProtection = false;
@@ -1215,19 +1268,26 @@ public class Baium extends Script
 		}
 	}
 	
+	/**
+	 * Stops all active timers related to the sealing process.<br>
+	 * This method clears quest timers for the specified {@code Npc}.<br>
+	 * It also removes specific sealer entities from the world.<br>
+	 * Finally, it stops any remaining skill effects on the boss.
+	 * @param npc The {@code Npc} instance whose sealing timers need to be cancelled.
+	 */
 	private void cancelSealingTimers(Npc npc)
 	{
-		cancelQuestTimer("SEAL_START_WAVE", npc, null);
-		cancelQuestTimer("SEAL_END_CAST", npc, null);
-		cancelQuestTimer("SEAL_REAPPEAR", npc, null);
-		cancelQuestTimer("SEALER_ACT", npc, null);
+		cancelScriptTimer("SEAL_START_WAVE", npc);
+		cancelScriptTimer("SEAL_END_CAST", npc);
+		cancelScriptTimer("SEAL_REAPPEAR", npc);
+		cancelScriptTimer("SEALER_ACT", npc);
 		
 		World.forEachVisibleObject(npc, Npc.class, sealer ->
 		{
 			if (sealer.getId() == ARCHANGEL_SEALER_ID)
 			{
-				cancelQuestTimer("SEAL_CAST_END", sealer, null);
-				cancelQuestTimer("SEALER_ACT", sealer, null);
+				cancelScriptTimer("SEAL_CAST_END", sealer);
+				cancelScriptTimer("SEALER_ACT", sealer);
 				sealer.deleteMe();
 			}
 		});
@@ -1238,6 +1298,11 @@ public class Baium extends Script
 		}
 	}
 	
+	/**
+	 * Saves the current sealing wave count to the global statistics.<br>
+	 * This updates the {@code StatSet} for the {@code BAIUM} boss.
+	 * @param baium The {@code GrandBoss} instance being processed.
+	 */
 	private void saveSealingState(GrandBoss baium)
 	{
 		final StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
@@ -1245,6 +1310,11 @@ public class Baium extends Script
 		GrandBossManager.getInstance().setStatSet(BAIUM, info);
 	}
 	
+	/**
+	 * Removes the sealing state from the boss statistics.<br>
+	 * This method updates the {@code StatSet} for {@code BAIUM}.<br>
+	 * It specifically deletes the {@code SealingWaveCount} entry.
+	 */
 	private void removeSealingState()
 	{
 		final StatSet info = GrandBossManager.getInstance().getStatSet(BAIUM);
@@ -1252,16 +1322,29 @@ public class Baium extends Script
 		GrandBossManager.getInstance().setStatSet(BAIUM, info);
 	}
 	
+	/**
+	 * Handles the logic executed after a spell is finished.<br>
+	 * This method manages skill timers and boss teleportation.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was targeted by the spell.
+	 * @param skill The {@code Skill} object representing the finished ability.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 		if (!ZONE.isCharacterInZone(npc) && (_baium != null))
 		{
 			_baium.teleToLocation(LOCATION_BAIUM_SPAWN);
 		}
 	}
 	
+	/**
+	 * Removes the boss instance from the game world.<br>
+	 * This method calls {@code deleteMe()} on the internal instance if it exists.<br>
+	 * It then proceeds to call the superclass unload logic.
+	 * @param removeFromList Determines whether to remove this object from the managed list.
+	 */
 	@Override
 	public void unload(boolean removeFromList)
 	{
@@ -1273,11 +1356,80 @@ public class Baium extends Script
 		super.unload(removeFromList);
 	}
 	
+	/**
+	 * Clears the Baium instance, teleports its players out and resets the boss state.
+	 * @param npc The {@code Npc} instance that triggered the clearing, or {@code null}.
+	 */
+	private void clearZone(Npc npc)
+	{
+		Instance world = (npc != null) ? npc.getInstanceWorld() : null;
+		if (world == null)
+		{
+			for (Instance inst : InstanceManager.getInstance().getInstances())
+			{
+				if (inst.getTemplateId() == INSTANCE_ID)
+				{
+					world = inst;
+					break;
+				}
+			}
+		}
+		
+		if (world != null)
+		{
+			for (Player playerInInstance : world.getPlayers())
+			{
+				if ((playerInInstance != null) && playerInInstance.isOnline())
+				{
+					playerInInstance.setInstance(null);
+					playerInInstance.teleToLocation(getRandomEntry(TELEPORT_OUT_LOCATIONS), null);
+				}
+			}
+			
+			world.destroy();
+		}
+		
+		if (_baium != null)
+		{
+			cancelScriptTimer("APPLY_BARRIER_2", _baium);
+			cancelScriptTimer("BAIUM_BARRIER_TIMEOUT_10MIN", _baium);
+			cancelScriptTimer("BAIUM_BARRIER_REAPPLY_TIMER", _baium);
+			cancelSealingTimers(_baium);
+		}
+		
+		_baiumVulnerable = false;
+		_baiumHasBossProtection = false;
+		_baiumHasTimedBarrier = false;
+		_baiumHits.clear();
+		_darkAngelsSpawned = false;
+		_angelsSpawned50 = false;
+		_hp50Triggered = false;
+		_hp70Triggered = false;
+		_galaxiaFirstAttack = false;
+		resetSealerIndices();
+	}
+	
+	/**
+	 * Updates the AI parameters for a specific {@code Npc}.<br>
+	 * This method is called when an attack occurs to recalculate behavior.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} whose AI needs updating.
+	 * @param damage The amount of {@code int} damage dealt.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat actions.<br>
+	 * This method calculates a new aggro value and assigns it to the correct quest slot.<br>
+	 * It identifies which creature is currently being targeted by the boss.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} instance whose AI parameters are being updated.
+	 * @param damage The amount of damage dealt during the interaction.
+	 * @param aggro The current base aggro level used for threshold checks.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -1300,21 +1452,43 @@ public class Baium extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * Retrieves the current status of the boss.<br>
+	 * This method queries the {@code GrandBossManager} for the specific NPC ID.
+	 * @return The integer status value of the boss.
+	 */
 	private int getStatus()
 	{
 		return GrandBossManager.getInstance().getStatus(BAIUM);
 	}
 	
+	/**
+	 * Registers a new boss into the global manager.<br>
+	 * This method updates the {@code GrandBossManager} instance.
+	 * @param grandboss The {@code GrandBoss} object to be added.
+	 */
 	private void addBoss(GrandBoss grandboss)
 	{
 		GrandBossManager.getInstance().addBoss(grandboss);
 	}
 	
+	/**
+	 * Updates the current status of the {@code Baium} NPC.<br>
+	 * This method communicates with the {@code GrandBossManager}.
+	 * @param status The new status value to apply.
+	 */
 	private void setStatus(int status)
 	{
 		GrandBossManager.getInstance().setStatus(BAIUM, status);
 	}
 	
+	/**
+	 * Handles the logic for selecting and casting skills based on the NPC's health.<br>
+	 * It updates quest variables and identifies the primary target from {@code NpcVariables}.<br>
+	 * The method chooses a skill depending on the current health ratio of the {@code npc}.<br>
+	 * If conditions are met, it sets the target and initiates the cast.
+	 * @param npc The {@code Npc} instance to manage skills for.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -1391,12 +1565,24 @@ public class Baium extends Script
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction between an {@code Npc} and a {@code Player}.<br>
+	 * It returns the path to the dialogue file for the specific NPC.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML dialogue file path.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Baium} class.<br>
+	 * It initializes a new instance of the {@code Baium} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Baium();

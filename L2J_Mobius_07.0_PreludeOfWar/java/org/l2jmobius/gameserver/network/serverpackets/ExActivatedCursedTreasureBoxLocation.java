@@ -29,9 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Version Prelude of War 2019. <br>
- * Package responsible for displaying the icon of Treasure Chest NPCs on the Map (M). <br>
- * Related to the Cursed Weapons Defense event (Zariche/Akamanah).
+ * This packet is used to display the location of Treasure Chest NPCs on the map. <br>
+ * It is specifically related to the Cursed Weapons Defense event in Zariche and Akamanah.
  * @author Notorion
  */
 public class ExActivatedCursedTreasureBoxLocation extends ServerPacket
@@ -40,9 +39,10 @@ public class ExActivatedCursedTreasureBoxLocation extends ServerPacket
 	private final List<Location> _locs;
 	
 	/**
-	 * Constructor to display the location of a single Treasure Chest.
-	 * @param npcId The NPC ID representing the chest (e.g., 24370 or 24371).
-	 * @param loc The physical location (X, Y, Z) in the world.
+	 * Creates a location for a single cursed treasure box.<br>
+	 * This constructor initializes the packet with one {@code Location}.
+	 * @param npcId The unique identifier for the chest NPC.
+	 * @param loc The world coordinates where the chest is located.
 	 */
 	public ExActivatedCursedTreasureBoxLocation(int npcId, Location loc)
 	{
@@ -55,9 +55,10 @@ public class ExActivatedCursedTreasureBoxLocation extends ServerPacket
 	}
 	
 	/**
-	 * Constructor to display a LIST simultaneously. Used to update the map of all players with all active NPCs.
-	 * @param npcId The NPC ID.
-	 * @param locs List of locations (Location).
+	 * Creates a new {@code ExActivatedCursedTreasureBoxLocation} object.<br>
+	 * This constructor handles multiple treasure chest locations at once.
+	 * @param npcId The unique identifier for the NPC.
+	 * @param locs A list of {@code Location} objects representing where the chests are located.
 	 */
 	public ExActivatedCursedTreasureBoxLocation(int npcId, List<Location> locs)
 	{

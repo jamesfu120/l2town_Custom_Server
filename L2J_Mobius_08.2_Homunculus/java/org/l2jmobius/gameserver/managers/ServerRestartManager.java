@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.Shutdown;
 import org.l2jmobius.gameserver.config.ServerConfig;
 
 /**
+ * Manages the automated restarting of the game server.<br>
+ * It handles scheduled tasks to ensure the server reboots at specific times.
  * @author Gigi, Mobius
  */
 public class ServerRestartManager
@@ -42,11 +44,17 @@ public class ServerRestartManager
 	
 	private String nextRestartTime = "unknown";
 	
+	/**
+	 * Initializes the {@code ServerRestartManager}.<br>
+	 * This constructor calculates the next scheduled restart time based on the configuration.<br>
+	 * It schedules a new {@code ServerRestartTask} and logs the result.
+	 */
 	protected ServerRestartManager()
 	{
 		try
 		{
 			final Calendar currentTime = Calendar.getInstance();
+			final long currentTimeMs = currentTime.getTimeInMillis();
 			final Calendar restartTime = Calendar.getInstance();
 			Calendar lastRestart = null;
 			long delay = 0;
@@ -59,7 +67,7 @@ public class ServerRestartManager
 				restartTime.set(Calendar.MINUTE, Integer.parseInt(splitTime[1]));
 				restartTime.set(Calendar.SECOND, 00);
 				
-				if (restartTime.getTimeInMillis() < currentTime.getTimeInMillis())
+				if (restartTime.getTimeInMillis() < currentTimeMs)
 				{
 					restartTime.add(Calendar.DAY_OF_WEEK, 1);
 				}
@@ -72,7 +80,7 @@ public class ServerRestartManager
 					}
 				}
 				
-				delay = restartTime.getTimeInMillis() - currentTime.getTimeInMillis();
+				delay = restartTime.getTimeInMillis() - currentTimeMs;
 				if (lastDelay == 0)
 				{
 					lastDelay = delay;
@@ -107,6 +115,12 @@ public class ServerRestartManager
 		}
 	}
 	
+	/**
+	 * This method determines the correct ordinal suffix for a day of the month.<br>
+	 * It returns strings like {@code st}, {@code nd}, {@code rd}, or {@code th}.
+	 * @param day The day number to check.
+	 * @return The appropriate suffix as a {@code String}.
+	 */
 	private String getDayNumberSuffix(int day)
 	{
 		switch (day)
@@ -134,6 +148,11 @@ public class ServerRestartManager
 		}
 	}
 	
+	/**
+	 * Retrieves the scheduled time for the next server restart.<br>
+	 * This value is stored as a formatted string.
+	 * @return The next restart time or {@code unknown} if not set.
+	 */
 	public String getNextRestartTime()
 	{
 		return nextRestartTime;
@@ -148,6 +167,11 @@ public class ServerRestartManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code ServerRestartManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.
+	 * @return The single shared instance of {@code ServerRestartManager}.
+	 */
 	public static ServerRestartManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

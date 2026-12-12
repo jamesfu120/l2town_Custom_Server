@@ -12,6 +12,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="fireRes">15</stat>
@@ -32,6 +33,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80802" name="Lucky Pouch" type="EtcItem">
 		<!-- A gift from Lakfi-Lakfi to celebrate the year of the Golden Pig. Double-click to obtain Lakfi-Lakfi's Oink Scroll and the event reward. -->
@@ -72,6 +74,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39511" level="1" /> <!-- Retired Legend's Scroll -->
 		</skills>
@@ -86,6 +89,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39509" level="1" /> <!-- New Year Energy of Hope -->
 		</skills>
@@ -101,6 +105,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -116,6 +121,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80808" name="Gran Kain's Greater Cube" type="EtcItem">
 		<!-- Double-click to obtain Gran Kain's Gift Box. Grants Royal Black Save Ticket on the 1st use, and Royal Gold Save Ticket on the 10th use. Cannot be used in the Olympiad. -->
@@ -125,6 +131,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80809" name="Gran Kain's Top-grade Cube" type="EtcItem">
 		<!-- Double-click to obtain Gran Kain's Top-grade Gift Box. Grants Gran Kain's Scroll: Enchant R-grade Armor on the 1st use, and Gran Kain's Scroll: Enchant R-grade Weapon on the 10th use. Cannot be used in the Olympiad. -->
@@ -134,6 +141,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80810" name="Gran Kain's Cube Special Supply" type="EtcItem">
 		<!-- Double-click to obtain Glowing Dragon's Attribute Potions of each type (6 pcs.), Honey Vitality Beer (18 pcs.), Fallen Angel's Ring Pack (2 pcs.). -->
@@ -229,6 +237,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39512" level="1" /> <!-- Heavenly Fantasia Cookie -->
 		</skills>
@@ -244,13 +253,14 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39513" level="1" /> <!-- Fantasia Harmony - GM's Blessing -->
 			<skill id="39765" level="1" /> <!-- Musician's Melody - GM's Blessing -->
 			<skill id="39767" level="1" /> <!-- Sonata Performance - GM's Blessing -->
 		</skills>
 	</item>
-	<item id="80817" name="Emperor's Special Cocktail" type="EtcItem">
+	<item id="80817" name="Wondrous Cocktail" type="EtcItem">
 		<!-- For 60 min., applies the following effects: Fever Melody Lv. 2, Drumbeat of Serenity Lv. 2, and Fantasia Harmony Lv. 2. Note!. The effect remains after death. Cooldown: 10 sec. Cannot be used in the Olympiad. To remove the effect, press Alt + Left Mouse Button. -->
 		<set name="icon" val="icon.renewal_cocktail_lv2_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
@@ -267,7 +277,7 @@
 			<skill id="39520" level="1" /> <!-- Wondrous Cocktail -->
 		</skills>
 	</item>
-	<item id="80818" name="Emperor's Special Cocktail" additionalName="4-hour" type="EtcItem">
+	<item id="80818" name="Wondrous Cocktail" additionalName="4-hour" type="EtcItem">
 		<!-- For 4 h., applies the following effects: Fever Melody Lv. 2, Drumbeat of Serenity Lv. 2, and Fantasia Harmony Lv. 2. Note!. The effect remains after death. Cooldown: 10 sec. Cannot be used in the Olympiad. To remove the effect, press Alt + Left Mouse Button. -->
 		<set name="icon" val="icon.renewal_cocktail_lv2_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
@@ -284,7 +294,7 @@
 			<skill id="39520" level="2" /> <!-- Wondrous Cocktail -->
 		</skills>
 	</item>
-	<item id="80819" name="Emperor's Special Cocktail" additionalName="8-hour" type="EtcItem">
+	<item id="80819" name="Wondrous Cocktail" additionalName="8-hour" type="EtcItem">
 		<!-- For 8 h., applies the following effects: Fever Melody Lv. 2, Drumbeat of Serenity Lv. 2, and Fantasia Harmony Lv. 2. Note!. The effect remains after death. Cooldown: 10 sec. Cannot be used in the Olympiad. To remove the effect, press Alt + Left Mouse Button. -->
 		<set name="icon" val="icon.renewal_cocktail_lv2_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
@@ -301,7 +311,7 @@
 			<skill id="39520" level="3" /> <!-- Wondrous Cocktail -->
 		</skills>
 	</item>
-	<item id="80820" name="PA Emperor's Special Cocktail" type="EtcItem">
+	<item id="80820" name="PA Wondrous Cocktail" type="EtcItem">
 		<!-- For PA. For 60 min., applies the following effects: Fever Melody Lv. 2, Drumbeat of Serenity Lv. 2, and Fantasia Harmony Lv. 2. Note!. The effect remains after death. Cooldown: 10 sec. Cannot be used in the Olympiad. To remove the effect, press Alt + Left Mouse Button. -->
 		<set name="icon" val="icon.renewal_cocktail_lv2_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
@@ -343,6 +353,7 @@
 		</conditions>
 		<skills>
 			<skill id="39762" level="1" /> <!-- Fever Melody - Ceremony of Chaos -->
+			<skill id="39896" level="1" /> <!-- Drumbeat of Serenity - Ceremony of Chaos -->
 			<skill id="39515" level="1" /> <!-- Fantasia Harmony - Ceremony of Chaos -->
 		</skills>
 	</item>
@@ -354,6 +365,7 @@
 		<set name="weight" val="5" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39516" level="1" /> <!-- Elixir of Harmony -->
 		</skills>
@@ -369,6 +381,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80824" name="Proof of Preparation" type="EtcItem">
 		<!-- A proof of killing monsters, collected for Eva's Knight Lionel Hunter from Heine. Take it to Lionel Hunter. -->
@@ -381,6 +394,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80825" name="Proof of Settlement" type="EtcItem">
 		<!-- Item received as proof of having participated in the Olympiad or the Ceremony of Chaos. Take it to the Captain Kurtiz in the Town of Aden to receive the certificate for finishing the mission. -->
@@ -393,6 +407,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80826" name="Proof of Reputation" type="EtcItem">
 		<!-- A proof of killing monsters, collected for Eva's Knight Lionel Hunter from Heine. Take it to Lionel Hunter. -->
@@ -405,6 +420,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80827" name="Proof of Pride" type="EtcItem">
 		<!-- A proof of killing monsters, collected for Eva's Knight Lionel Hunter from Heine. Take it to Lionel Hunter. -->
@@ -417,6 +433,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80828" name="Sylvain's Certificate" type="EtcItem">
 		<!-- A certificate for completing High Priest Sylvain's mission. Take all your certificates to Lionel Hunter in Heine to get new abilities. -->
@@ -428,6 +445,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80829" name="Seresin's Certificate" type="EtcItem">
 		<!-- A certificate for completing Cardinal Seresin's mission. Take all your certificates to Lionel Hunter in Heine to get new abilities. -->
@@ -439,6 +457,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80830" name="Nevit's Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain a random rare item. -->
@@ -495,6 +514,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -690,6 +710,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80845" name="Lucy's Valentine's Day Chocolate Box" type="EtcItem">
 		<!-- Double-click to obtain Sweet Chocolate and a letter. Take them to Rok. -->
@@ -700,6 +721,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80846" name="Lucy's Opened Letter" type="EtcItem">
 		<!-- A letter from Lucy to Rok. Its wax seal is broken, but the text is legible, so you can still give it to Rok. -->
@@ -712,6 +734,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80847" name="Lucy's Return Present" type="EtcItem">
 		<!-- A reward box from Lucy. Double-click to obtain 120 Golden Pig's Lucky Coins. -->
@@ -776,6 +799,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35527" level="1" /> <!-- Enchant Scroll: PA Challenge -->
 		</skills>
@@ -824,6 +848,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80854" name="Vampire's Ichor" type="EtcItem">
 		<!-- Item obtained as proof of having defeated the monsters in Bloody Swampland at the request of Black Wizard Lapathia. Take it to Dual Class Master Joachim in the Town of Aden. -->
@@ -836,6 +861,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80855" name="Energy of Mysterious Power" type="EtcItem">
 		<!-- Mysterious energy found from a vampire's fluids. An unknown power can be felt. -->
@@ -847,6 +873,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80856" name="Hot Energy" type="EtcItem">
 		<!-- Item obtained as proof of having defeated the monsters in Blazing Swamp or War-Torn Plains. Take it to Dual Class Master Joachim in the Town of Aden. -->
@@ -859,6 +886,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80857" name="Scroll of Escape: Herphah" type="EtcItem">
 		<!-- Teleports you to where Herphah is. -->
@@ -872,6 +900,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39535" level="1" /> <!-- Scroll of Escape: Herphah -->
 		</skills>
@@ -888,6 +917,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39536" level="1" /> <!-- Scroll of Escape: Joachim -->
 		</skills>

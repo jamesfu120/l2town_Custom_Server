@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Seductive Whispers (663)
+ */
 public class Q00663_SeductiveWhispers extends Quest
 {
 	// NPC
@@ -94,33 +97,33 @@ public class Q00663_SeductiveWhispers extends Quest
 	private static final Map<Integer, Integer> CHANCES = new HashMap<>();
 	static
 	{
-		CHANCES.put(20674, 807000); // Doom Knight
-		CHANCES.put(20678, 372000); // Tortured Undead
-		CHANCES.put(20954, 460000); // Hungered Corpse
-		CHANCES.put(20955, 537000); // Ghost War
-		CHANCES.put(20956, 540000); // Past Knight
-		CHANCES.put(20957, 565000); // Nihil Invader
-		CHANCES.put(20958, 425000); // Death Agent
-		CHANCES.put(20959, 682000); // Dark Guard
-		CHANCES.put(20960, 372000); // Bloody Ghost
-		CHANCES.put(20961, 547000); // Bloody Knight
-		CHANCES.put(20962, 522000); // Bloody Priest
-		CHANCES.put(20963, 498000); // Bloody Lord
+		CHANCES.put(20674, 1000000); // Doom Knight
+		CHANCES.put(20678, 1000000); // Tortured Undead
+		CHANCES.put(20954, 1000000); // Hungered Corpse
+		CHANCES.put(20955, 1000000); // Ghost War
+		CHANCES.put(20956, 1000000); // Past Knight
+		CHANCES.put(20957, 1000000); // Nihil Invader
+		CHANCES.put(20958, 1000000); // Death Agent
+		CHANCES.put(20959, 1000000); // Dark Guard
+		CHANCES.put(20960, 1000000); // Bloody Ghost
+		CHANCES.put(20961, 1000000); // Bloody Knight
+		CHANCES.put(20962, 1000000); // Bloody Priest
+		CHANCES.put(20963, 1000000); // Bloody Lord
 		CHANCES.put(20974, 1000000); // Spiteful Soul Leader
-		CHANCES.put(20975, 975000); // Spiteful Soul Wizard
-		CHANCES.put(20976, 825000); // Spiteful Soul Fighter
-		CHANCES.put(20996, 385000); // Spiteful Ghost of Ruins
-		CHANCES.put(20997, 342000); // Soldier of Grief
-		CHANCES.put(20998, 377000); // Cruel Punisher
-		CHANCES.put(20999, 450000); // Roving Soul
-		CHANCES.put(21000, 395000); // Soul of Ruins
-		CHANCES.put(21001, 535000); // Wretched Archer
-		CHANCES.put(21002, 472000); // Doom Scout
-		CHANCES.put(21006, 502000); // Doom Servant
-		CHANCES.put(21007, 540000); // Doom Guard
-		CHANCES.put(21008, 692000); // Doom Archer
-		CHANCES.put(21009, 740000); // Doom Trooper
-		CHANCES.put(21010, 595000); // Doom Warrior
+		CHANCES.put(20975, 1000000); // Spiteful Soul Wizard
+		CHANCES.put(20976, 1000000); // Spiteful Soul Fighter
+		CHANCES.put(20996, 1000000); // Spiteful Ghost of Ruins
+		CHANCES.put(20997, 1000000); // Soldier of Grief
+		CHANCES.put(20998, 1000000); // Cruel Punisher
+		CHANCES.put(20999, 1000000); // Roving Soul
+		CHANCES.put(21000, 1000000); // Soul of Ruins
+		CHANCES.put(21001, 1000000); // Wretched Archer
+		CHANCES.put(21002, 1000000); // Doom Scout
+		CHANCES.put(21006, 1000000); // Doom Servant
+		CHANCES.put(21007, 1000000); // Doom Guard
+		CHANCES.put(21008, 1000000); // Doom Archer
+		CHANCES.put(21009, 1000000); // Doom Trooper
+		CHANCES.put(21010, 1000000); // Doom Warrior
 	}
 	
 	public Q00663_SeductiveWhispers()
@@ -147,6 +150,11 @@ public class Q00663_SeductiveWhispers extends Quest
 		{
 			case "30846-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 50))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("state", "1");
 				break;
@@ -297,6 +305,11 @@ public class Q00663_SeductiveWhispers extends Quest
 			}
 			case "30846-21.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				if (((state % 10) == 7) && ((state / 1000) == 0))
 				{
 					final int round = state / 10;
@@ -451,6 +464,11 @@ public class Q00663_SeductiveWhispers extends Quest
 			}
 			case "30846-30.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

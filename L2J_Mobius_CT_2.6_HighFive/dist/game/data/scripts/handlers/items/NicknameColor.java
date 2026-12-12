@@ -26,8 +26,21 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExRequestChangeNicknameColor;
 
+/**
+ * Handles the logic for changing a player's nickname color using an item.<br>
+ * This class processes {@code ExRequestChangeNicknameColor} packets to update the character's appearance.
+ */
 public class NicknameColor implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * It checks if the user is a player before processing.<br>
+	 * If successful, it sends a packet to change the nickname color.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse Whether the action should be forced through.
+	 * @return {@code true} if the action was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

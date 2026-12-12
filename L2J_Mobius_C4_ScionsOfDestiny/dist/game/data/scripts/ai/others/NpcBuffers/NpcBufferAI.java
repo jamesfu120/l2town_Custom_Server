@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * This class handles the artificial intelligence for NPCs that provide buffs to other entities.<br>
+ * It manages the logic for casting {@code Skill} effects and maintaining active {@code BuffInfo} states.
  * @author UnAfraid
  */
 public class NpcBufferAI implements Runnable
@@ -34,6 +36,12 @@ public class NpcBufferAI implements Runnable
 	private final Npc _npc;
 	private final NpcBufferSkillData _skillData;
 	
+	/**
+	 * Initializes a new instance of the {@code NpcBufferAI} class.<br>
+	 * This constructor sets up the required NPC and skill data for the AI task.
+	 * @param npc The {@code Npc} entity that will perform the buffering action.
+	 * @param skill The {@code NpcBufferSkillData} containing the specific skill details.
+	 */
 	protected NpcBufferAI(Npc npc, NpcBufferSkillData skill)
 	{
 		_npc = npc;
@@ -117,10 +125,13 @@ public class NpcBufferAI implements Runnable
 	}
 	
 	/**
-	 * Verifies if the character is an friend and can be affected by positive effect.
-	 * @param player the player
-	 * @param target the target
-	 * @return {@code true} if target can be affected by positive effect, {@code false} otherwise
+	 * Checks if a {@code Player} is friendly toward a specific {@code Creature}.<br>
+	 * This method returns {@code true} if the targets are the same person.<br>
+	 * It also checks for shared party, channel, clan, ally, or siege status.<br>
+	 * If none of these conditions are met, it returns {@code false}.
+	 * @param player The {@code Player} to check.
+	 * @param target The {@code Creature} being checked against the player.
+	 * @return {@code true} if the entities are friendly, otherwise {@code false}.
 	 */
 	private boolean isFriendly(Player player, Creature target)
 	{
@@ -162,10 +173,12 @@ public class NpcBufferAI implements Runnable
 	}
 	
 	/**
-	 * Verifies if the character is an enemy and can be affected by negative effect.
-	 * @param player the player
-	 * @param target the target
-	 * @return {@code true} if target can be affected by negative effect, {@code false} otherwise
+	 * Checks if a specific {@code Creature} is considered an enemy of a {@code Player}.<br>
+	 * This method evaluates friendship, tamed beast ownership, and monster status.<br>
+	 * It also checks for PvP flags, karma, war status, and zone restrictions.
+	 * @param player The {@code Player} performing the check.
+	 * @param target The {@code Creature} being checked as a potential enemy.
+	 * @return {@code true} if the target is an enemy, {@code false} otherwise.
 	 */
 	private boolean isEnemy(Player player, Creature target)
 	{
